@@ -225,7 +225,8 @@ count Size: 32, Items: \[\{Slot: 0, id: "biomesoplenty:flesh", Count: 16b\}\] ==
 @commands Climb a flesh tendon column and a strand, up and down, and stand on a strand
 @pass ladder speed both ways; can stand
 @fails `minecraft:climbable` in `tags/visceral_heap.js`; `/execute if block ~ ~ ~ #minecraft:climbable`
-@draft no batch holds this row yet
+@superseded hand check in feature_writeup/testing/user_checks.md
+
 ## CQ-FLR-02
 @group client
 @commands JEI R on flesh and porous flesh; hover each slot; R on hoglin ear and on eyebulb; U on an ore with crushing
@@ -237,4 +238,5 @@ count Size: 32, Items: \[\{Slot: 0, id: "biomesoplenty:flesh", Count: 16b\}\] ==
 @commands Crush flesh until an eyebulb drops; place it on flesh and on stone
 @pass places where BOP allows (plan 2.9); RECORD where
 @fails BOP placement rule
-@draft no batch holds this row yet
+@superseded hand check in feature_writeup/testing/user_checks.md
+

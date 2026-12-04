@@ -113,7 +113,7 @@ look bee positions change between the readings (the bees move); a carrot-hive be
 @commands `/cdevtest tag item minecraft:flowers`; `/cdevtest tag item creativecompat:physics/floats`; `/cdevtest tag item another_furniture:planter_box_placeables`; `/cdevtest tag item creativecompat:flower_box_plants`; `/cdevtest tag block creativeworldgen:ground_match/plants`; `/cdevtest tag block creativeworldgen:template_trim/plants`; `/cdevtest tag block chalk:chalk_cannot_draw_on`
 @pass `minecraft:flowers` items: no `wild_` id, no flower crown or leaf pile; physics/floats: wild plants, `botania:` special flowers, the flower crown and both azalea leaf piles; planter_box_placeables and flower_box_plants: the small-flower wild plants (for example `rusticdelight:wild_cotton` if it was a small flower); ground_match/plants, template_trim/plants and chalk_cannot_draw_on: the wild crop blocks (Farmer's Delight, Corn, Delightful, Miner's, Rustic)
 @fails `flower_tags.js` (item tags) or `animal_tags.js` (block tags) `keep(...)` runs after `t.remove`, or a tag owner script replaces the tag later (priority)
-@reviewed 2026-11-26
+@reviewed 2026-12-04
 > cdevtest tag item minecraft:flowers
 > cdevtest tag item creativecompat:physics/floats
 > cdevtest tag item another_furniture:planter_box_placeables

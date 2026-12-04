@@ -54,7 +54,7 @@ look each shot holds the special-recipe page(s), one per layout; the pack JEI or
 @commands a cycling page: press R / U on a dye or tool in it
 @pass every filled slot and the result cycle together
 @fails the link filter in `CyclingCraftingExtension`
-@reviewed 2026-11-16
+@reviewed 2026-12-04
 do {"wait": "jei"}
 do {"screen": "jei_recipes:minecraft:leather_chestplate"}
 do {"wait": 10}

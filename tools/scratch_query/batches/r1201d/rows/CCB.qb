@@ -61,11 +61,12 @@ shot jei_list_order
 do {"screen": "close"}
 look the JEI list keeps the pack order (Equipment first, by material); no dead placeholder fluids; the Magic Resistance icon draws
 ## CQ-CCB-03
-@group client, Common + Compat without JEI (CEPortTesting plus Compat and its hard dependencies)
+@group client, Common + Compat without JEI
 @commands launch, new world; `grep -nE "jei_order\|JEIEvents\|NoClassDefFound" logs/latest.log`
 @pass no line; boots clean
 @fails the `Platform.isLoaded('jei')` guards
-@reviewed 2026-11-16
-do {"wait": "jei"}
+@modset cpp_chain compat +"creativedevtools-*.jar"
+@reviewed 2026-12-04
+do {"wait": 40}
 shell ! grep -nE "jei_order|JEIEvents|NoClassDefFound" logs/latest.log
-look the client booted and joined clean on Common + Compat without JEI (the wait step returns at once when JEI is absent: record what it logged)
+look the client booted and joined clean on Common + Compat without JEI

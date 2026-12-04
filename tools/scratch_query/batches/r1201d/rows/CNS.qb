@@ -48,8 +48,7 @@ shell ! grep -hiE "(jei_order|wthittags).*(rror|xception)" logs/kubejs/server.lo
 @commands Boot 2 then boot 3: `grep -iE "item merge\|swap_merges" logs/latest.log` each time
 @pass Boot 2 runs the merge rewrite once (stamp `creativecommon:swap_merges`); boot 3 skips it
 @fails `swap/ItemMerges` STAMP
-@from batches/r1103/sB_2.qb
-@draft Common namespace check (creative_split.md 7.14): no steps yet. The steps this row carried belonged to the Comfort / Nourishment rows SQ-CSN-01 to -03 (RD.qb, FO.qb), where they now live
+@superseded covered by SQ-SWP-01 and SQ-SWP-06 (item merges live in the world, stamp respected)
 
 ## SQ-CSN-04 | no Compat / CD / Common mixin failures; Curios hands, face, feet slots registered by Equipment
 @group A

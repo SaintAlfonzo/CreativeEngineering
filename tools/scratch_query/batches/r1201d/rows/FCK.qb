@@ -552,8 +552,8 @@ look the count box is the top layer only (y -59): n=0 means no top halves left; 
 @pass one recipe makes the doormat, `creativecompat:shaped/doormat_from_straw` (or the id NCH gives), ingredients 2 `farmersdelight:straw` (owner, 2026-11-17)
 @fails `misc_mods.js` not in the Compat jar; Supplementaries' `doormat` flag off
 @jars creativecompat
-@draft no batch holds this row yet
 @code kubejs/server_scripts/other/misc_mods.js#doormat development/creativeCommon/src/main/resources/kubejs_startup/creativecommon/_lib/item_dict.js#doormat development/creativeCommon/src/main/resources/kubejs_startup/creativecommon/func/neoCraftHelper.js#shaped(
+@reviewed 2026-12-04
 > cdevtest makes supplementaries:doormat
 > cdevtest rdetail doormat_from_straw
 waitlog verb=rdetail text=doormat_from_straw 30
@@ -677,8 +677,7 @@ look a climb is 30% per try: 10 tries miss about 3 runs in 100; a rope still the
 @commands Perf suite C04 (perf_suite.md: 4096 farmland crops, mixed vanilla and modded, bot present, `randomTickSpeed` 3) with the field fully grown plus full-size colonies, waxed lanterns and Floral Enchantment bushes; run once with `[perf] idleRandomTicks = false` (before) and once `true` (after), same seed and window, JFR
 @pass after: `ServerLevel.tickChunk` random-tick share and MSPT below before; sections holding only grown crops skipped (no `randomTick` frames of the stopped blocks); growing crops grow at the same rate
 @fails no difference: rules not loaded (`[perf] idle random ticks` line) or the field not fully grown; record the numbers in perf.md
-@jars creativecommon
-@draft perf suite row (C04 scenario, two runs with the config key flipped and a restart between): a perf session, not a qrun batch
+@superseded perf suite scenario C04 (perf_suite.md), not a scratch row
 
 ## SQ-AZW-01 | rerun: azalea trees grow quark:azalea_log; logs stay azalea; 4 woods merged into oak; no item_dict Missing (sunflower_stem)
 @phase worldgen
@@ -967,15 +966,59 @@ look the shell count is 0 (no parse or condition error names a generated crop)
 
 ## SQ-BOT-07 | Nether and End pot crops grow only in their dimension (BotanyPotDimensionMixin)
 @group B
-@commands Needs the Nether and the End loaded (forceload one chunk in each). In the Overworld, the Nether and the End: place a `botanypots:terracotta_botany_pot`, fill it (fake player use: soul sand then nether wart; end stone then chorus fruit; dirt then wheat seeds as the control), forceload, wait 2 minutes of game time with `/tick`-style random ticks or real time at the scratch server's rate, then read the pot's growth time (`/data get block` on the pot)
-@pass Overworld: the wheat pot's growth time rises, the nether wart and chorus pots stay at 0; Nether: nether wart rises, chorus stays 0; End: chorus rises, nether wart stays 0; the mixin line `BotanyPotDimensionMixin` is in the applied mixins (no "Mixin apply failed" for it)
+@commands Wheat, nether wart and chorus pots in the Overworld, the Nether and the End; read `GrowthTime` after 10 s
+@pass wheat grows in all three, nether wart only in the Nether, chorus fruit only in the End
 @fails every pot grows: the mixin was not applied (CompatMixinPlugin gate `botanypots`, or Botany Pots renamed `canCropGrow`); none grows: the tag check inverted or the seed stack read empty
 @jars creativecompat
 @from plan_owner_rows_1120.md G5 (farming/crops #36, R11)
-@draft the pot's NBT field names (Bookshelf InventoryBlockEntity) and the fill commands are fixed at the first run; no batch holds this row yet
-@reviewed 2026-11-21
-shell grep -c "BotanyPotDimensionMixin" logs/latest.log; true
-look no line says the mixin failed to apply; record the pot NBT keys for the growth time
+@reviewed 2026-12-04
+> execute in minecraft:overworld run forceload add 1060 1060 1075 1075
+> execute in minecraft:overworld run setblock 1062 -60 1062 botanypots:terracotta_botany_pot
+> execute in minecraft:overworld run data merge block 1062 -60 1062 {Inventory:{Items:[{Slot:0b,id:"minecraft:dirt",Count:1b},{Slot:1b,id:"minecraft:wheat_seeds",Count:1b}]}}
+> execute in minecraft:overworld run setblock 1065 -60 1062 botanypots:terracotta_botany_pot
+> execute in minecraft:overworld run data merge block 1065 -60 1062 {Inventory:{Items:[{Slot:0b,id:"minecraft:soul_sand",Count:1b},{Slot:1b,id:"minecraft:nether_wart",Count:1b}]}}
+> execute in minecraft:overworld run setblock 1068 -60 1062 botanypots:terracotta_botany_pot
+> execute in minecraft:overworld run data merge block 1068 -60 1062 {Inventory:{Items:[{Slot:0b,id:"minecraft:end_stone",Count:1b},{Slot:1b,id:"minecraft:chorus_fruit",Count:1b}]}}
+> execute in minecraft:the_nether run forceload add 1060 1060 1075 1075
+> execute in minecraft:the_nether run setblock 1062 60 1062 botanypots:terracotta_botany_pot
+> execute in minecraft:the_nether run data merge block 1062 60 1062 {Inventory:{Items:[{Slot:0b,id:"minecraft:dirt",Count:1b},{Slot:1b,id:"minecraft:wheat_seeds",Count:1b}]}}
+> execute in minecraft:the_nether run setblock 1065 60 1062 botanypots:terracotta_botany_pot
+> execute in minecraft:the_nether run data merge block 1065 60 1062 {Inventory:{Items:[{Slot:0b,id:"minecraft:soul_sand",Count:1b},{Slot:1b,id:"minecraft:nether_wart",Count:1b}]}}
+> execute in minecraft:the_nether run setblock 1068 60 1062 botanypots:terracotta_botany_pot
+> execute in minecraft:the_nether run data merge block 1068 60 1062 {Inventory:{Items:[{Slot:0b,id:"minecraft:end_stone",Count:1b},{Slot:1b,id:"minecraft:chorus_fruit",Count:1b}]}}
+> execute in minecraft:the_end run forceload add 1060 1060 1075 1075
+> execute in minecraft:the_end run setblock 1062 61 1062 botanypots:terracotta_botany_pot
+> execute in minecraft:the_end run data merge block 1062 61 1062 {Inventory:{Items:[{Slot:0b,id:"minecraft:dirt",Count:1b},{Slot:1b,id:"minecraft:wheat_seeds",Count:1b}]}}
+> execute in minecraft:the_end run setblock 1065 61 1062 botanypots:terracotta_botany_pot
+> execute in minecraft:the_end run data merge block 1065 61 1062 {Inventory:{Items:[{Slot:0b,id:"minecraft:soul_sand",Count:1b},{Slot:1b,id:"minecraft:nether_wart",Count:1b}]}}
+> execute in minecraft:the_end run setblock 1068 61 1062 botanypots:terracotta_botany_pot
+> execute in minecraft:the_end run data merge block 1068 61 1062 {Inventory:{Items:[{Slot:0b,id:"minecraft:end_stone",Count:1b},{Slot:1b,id:"minecraft:chorus_fruit",Count:1b}]}}
+sleep 10
+> execute in minecraft:overworld run data get block 1062 -60 1062 GrowthTime
+> execute in minecraft:overworld run data get block 1065 -60 1062 GrowthTime
+> execute in minecraft:overworld run data get block 1068 -60 1062 GrowthTime
+> execute in minecraft:the_nether run data get block 1062 60 1062 GrowthTime
+> execute in minecraft:the_nether run data get block 1065 60 1062 GrowthTime
+> execute in minecraft:the_nether run data get block 1068 60 1062 GrowthTime
+> execute in minecraft:the_end run data get block 1062 61 1062 GrowthTime
+> execute in minecraft:the_end run data get block 1065 61 1062 GrowthTime
+> execute in minecraft:the_end run data get block 1068 61 1062 GrowthTime
+expect 1062, -60, 1062 has the following block data: [1-9]\d+\b
+expect 1065, -60, 1062 has the following block data: (0|-1)\b
+expect 1068, -60, 1062 has the following block data: (0|-1)\b
+expect 1062, 60, 1062 has the following block data: [1-9]\d+\b
+expect 1065, 60, 1062 has the following block data: [1-9]\d+\b
+expect 1068, 60, 1062 has the following block data: (0|-1)\b
+expect 1062, 61, 1062 has the following block data: [1-9]\d+\b
+expect 1065, 61, 1062 has the following block data: (0|-1)\b
+expect 1068, 61, 1062 has the following block data: [1-9]\d+\b
+> execute in minecraft:overworld run fill 1062 -60 1062 1068 -60 1062 minecraft:air
+> execute in minecraft:overworld run forceload remove 1060 1060 1075 1075
+> execute in minecraft:the_nether run fill 1062 60 1062 1068 60 1062 minecraft:air
+> execute in minecraft:the_nether run forceload remove 1060 1060 1075 1075
+> execute in minecraft:the_end run fill 1062 61 1062 1068 61 1062 minecraft:air
+> execute in minecraft:the_end run forceload remove 1060 1060 1075 1075
+bootreject Mixin apply.*BotanyPotDimensionMixin.*failed
 
 ## CQ-BOT-01 | generated pot crops render and harvest: one seed, one produce, one colony, one End plant
 @group client
@@ -1115,22 +1158,22 @@ reject \[cdevtest\] .*done=0
 @commands A hung skillet on all four wall faces; hold raw food near it
 @pass handle up, textures fine, flush on the wall; food does not cook
 @fails model or UV wrong
-@jars creativecommon creativedelight
-@draft no batch holds this row yet
+@superseded hand check in feature_writeup/testing/user_checks.md
+
 ## CQ-FAU-01
 @group client
 @commands Faucet on the side of a Supplementaries jar, a kettle and a cooking pot used as the source
 @pass the faucet touches the side, no gap (KT-28)
 @fails `FaucetFitModel` not applied (chunk rebuild needed after the drained block changes)
-@jars creativecommon creativedelight
-@draft no batch holds this row yet
+@superseded hand check in feature_writeup/testing/user_checks.md
+
 ## CQ-FAU-02
 @group client
 @commands Open faucet over a carpet, a cooking pot, a kettle, a full block, air
 @pass the stream ends on the carpet, on the pot and kettle tops, at the full block's top; upstream length over air
 @fails `FaucetStreamFitMixin` not applied
-@jars creativecommon creativedelight
-@draft no batch holds this row yet
+@superseded hand check in feature_writeup/testing/user_checks.md
+
 ## SQ-T1-01 | no event errors; Gelatin and Empty Terrarium ids exist (names are a client check)
 @group A
 @commands Boot; grep latest.log `Error occurred while handling event`; give `hostiledelight:refinedgelatin` and `redeco:jar`; read names in lang dump

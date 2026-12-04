@@ -45,10 +45,12 @@ sleep 60
 @commands `prep_srv.sh OUT txp A`; `qrun.py pair OUT ~/.cache/ce_capture/game BATCH RES` with rows `srv> say s1`, `cli> say c1`, `srv:expect \[Server\] s1`, `expect <PerfEval> c1|\[PerfEval\] c1`, `cli:expect CMD say c1`
 @pass "server: Done", "client: JOINED", rows PASS, "stopped both", `game_jvms.sh` empty after
 @fails `qpair.Pair` boot / `wait_join` / `stop`; join text in `RES/client_launch.out`
-@draft drives qrun.py pair itself (a server and a client booted by the harness): run that command from the instance, it is not a step inside a batch
+@superseded the paired runs of the CQ-RPS rows do this
+
 ## CQ-TXP-02
 @group client
 @commands `qrun.py matrix feature_writeup/testing/matrix_specs/txp.json RES --plan`, then without `--plan` (cases M01 to M04; bump the Power Grid gate jar name in the spec first if a newer one exists)
 @pass `--plan` prints 4 cases and launches nothing; M02 JOINED and both JVMs alive 60 s; M03 and M04 REFUSED with a Forge line in the evidence ("Terminating connection with server/client, mismatched mod list" or "Connection closed - mismatched mod channel list"); M01 JOINED and alive 60 s once TODO #90 is fixed (until then CRASH-CLIENT in `ShootableGadgetRenderHandler.onRenderPlayerHand` is the expected FAIL, the bug reproduced); `RES/matrix.md` written; `game_jvms.sh` empty after
 @fails refusal regexes `CLI_REFUSAL` / `SRV_REFUSAL` in `qpair.py` (if a refusal shows as HANG, copy the real line from `RES/<case>/cli_latest.log` into the row); `Pair.hold`; `run_captures.apply_client_changes` (M03)
-@draft drives qrun.py matrix itself (several paired boots per case): run that command from the instance, it is not a step inside a batch
+@superseded qrun.py matrix runs this itself: feature_writeup/testing/matrix_specs/txp.json, TODO generators-and-tests #18
+

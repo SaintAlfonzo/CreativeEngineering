@@ -233,7 +233,8 @@ reject verb=\S+ .*done=0
 @commands FULL BUILD. Dedicated server on the new jars: a client with the new jars joins; then a client with the old Delight jar tries to join
 @pass New client joins and sees the items; old client refused with the mod mismatch message, no crash
 @fails Network version or registry sync; aliases in the snapshot
-@draft needs a dedicated server and two real clients (new and old Delight jar) joining: the mismatch refusal is a network handshake perfBot bots do not make (client pass)
+@superseded one-off check of the namespace release (old and new Delight jar joining one server)
+
 ## CQ-CDNS-01
 @group client
 @commands FULL BUILD. On a fixture copy: textures and models of moved items and blocks, names, JEI mod name, kitchen corner and oven GUIs

@@ -64,25 +64,29 @@ look wgp_new: flat_cache 3; Overworld skips twigs:bloodstone_obelisk and the oth
 @commands In each: pregen, then `/cwglocate census 96 4000 4000`; keep `kubejs/exported/worldgen/locate_census.json` and `fill.txt`
 @pass Identical census member counts and identical `fill.txt` (same starts, same earth-fill verdicts). `wgp_df` JFR: no `ObeliskStructure` or `NetherFossilStructure` frames in the Overworld; pregen faster
 @fails Any count differs: a structure was skipped that could start. Diff the census by structure; check its `biomes()` against the dimension's `possibleBiomes()` (a mod that tests the biome its own way)
-@draft compares two levels (wgp_old, wgp_df) with different toml presets, each its own boot, plus JFR frames: a two-boot comparison the run driver sets up, not one qrun row; PASS 2026-10-27 (fill.txt compare)
+@superseded comparison of two prepared worlds with a profiler (2026-10-27), a one-off job and not a test row
+
 ## SQ-WGP-04
 @group `wgp_old` vs `wgp_tc` (option 3 is exact)
 @commands Same as SQ-WGP-03
 @pass Identical census and identical `fill.txt`; JFR: `EarthFill.predicted` -> `getBaseColumn` share well under `wgp_old`'s (eval: 8.7% of worker CPU)
 @fails `fill.txt` differs: a cached column did not match a fresh read. Offline check `tools/test_worldgen_tools.sh` (EarthFillTest 7) first; then look for a second generator or height range sharing a key
-@draft two-level comparison (wgp_old vs wgp_tc) with JFR shares, as SQ-WGP-03; PASS 2026-10-27 (fill-only)
+@superseded comparison of two prepared worlds with a profiler (2026-10-27), a one-off job and not a test row
+
 ## SQ-WGP-05
 @group `wgp_old` vs `wgp_g4` (option 4)
 @commands Pregen in each; `grep -cE '\[(earth\|water)-fill\].*CANCELLED$' logs/latest.log` (`wgp_old` logs ALL: count only the CANCELLED lines) and the census as above
 @pass Census member counts within a few percent of `wgp_old`; cancels close to the offline sim (perf.md 10.8 table); EarthFill JFR share about a quarter of `wgp_old`'s
 @fails A structure family loses many more starts: `sampleGrid` is global, so note the family and decide between 2, 3 and 4
-@draft two-level comparison (wgp_old vs wgp_g4) against the offline sim and JFR, as SQ-WGP-03; PASS 2026-10-27 (cancel count only)
+@superseded comparison of two prepared worlds with a profiler (2026-10-27), a one-off job and not a test row
+
 ## SQ-WGP-06
 @group `wgp_old` vs `wgp_cl` (option 2)
 @commands Pregen in each; `/wgp cliffs`; in the JFR compare the noise fill share and the `NormalNoise`/`BlendedNoise` frames under `NoiseChunk#fillSlice`
 @pass `wgp_cl`: flat_cache 3; noise fill per chunk down (eval: cliffs term 9.9% + 3.6% of worker CPU); pregen faster
 @fails No speedup: the wraps did not reach the per-block path (check that terratonic's `final_density` still points at `tectonic:overworld/legacy/cliffs`)
-@draft two-level JFR comparison (wgp_old vs wgp_cl, noise fill frames), as SQ-WGP-03; open since the cliffs world stalled on a corrupt chunk
+@superseded comparison of two prepared worlds with a profiler (2026-10-27), a one-off job and not a test row
+
 ## SQ-WGP-07
 @phase long
 @group `wgp_new`
@@ -102,7 +106,8 @@ look Chunky's total time (the Task finished line) against the 5:26 baseline: fas
 @commands Pregen radius 200 at 4000 4000, `stop`; copy `kubejs/data/tectonic/...` back into `OUT/srv/kubejs/`; boot; pregen radius 400
 @pass Boots with the override (`/wgp cliffs` PASS); the outer ring generates. The seam itself is CQ-WGP-01
 @fails -
-@draft needs a stop and a reboot with files copied back between two pregens (a row cannot reboot the server); run as two boots of wgp_cl_seam
+@superseded seam of the one-off cliffs switch between two prepared worlds (2026-10-27)
+
 @@text
 @@text Client checks: **CQ-WGP-01** open `wgp_cl_seam` in a throwaway client (or copy the world): fly the radius-200 boundary
 @@text (chunks 3 x 200 / 16 from 4000 4000) over mountains and note any step at cliff faces between old and new chunks

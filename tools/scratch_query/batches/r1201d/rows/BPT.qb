@@ -40,9 +40,8 @@ look the shell output is empty (no TrashSlot mixin error)
 @commands Creative world: loom a bed-sized banner with a Botania pattern (Tiny Potato), an IE pattern (Hammer), Buzzier Bees (Honeycomb) and Neapolitan (Chimpanzee); apply each to a Bedspreads bed; apply to a Customizable Elytra and wear it (F5), video setting low and normal elytra quality if offered
 @pass LOOK: each pattern on the bed quilt and on both wings, placed like the mods' own patterns (as with the 2026-11-05 jar); Neapolitan's Chimpanzee now shows (before: nothing)
 @fails atlas: `BannerPatternAtlasCompat` (file check through the resource manager); paths must stay `creativeengineering:textures/entity/<ns>/<id>.png` and `elytra_banner[_low]/<ns>/<id>.png`
-@owner true
-@draft loom work, the Bedspreads quilt recipe and the elytra in third person are several GUI and crafting steps whose result is a placement judgement against the mods own patterns: owner playtest (the atlas side is CQ-BPT-01 and -03)
-@reviewed 2026-11-16
+@superseded hand check in feature_writeup/testing/user_checks.md
+
 ## CQ-BPT-03
 @group client
 @commands Same world: F3+T

@@ -177,7 +177,7 @@ look bP: mod=none in the web cell (z 1100..1101); bQ: mod=-0.500 there; owner fi
 @commands Dedicated server: player in the wheat field; edit the server's `dense_crop.denseWalk` to 0.2 and save
 @pass client walks at the new speed without rubber-banding
 @fails `PassSync` channel `creativecompat:surface`, `PassValues.onConfig`
-@draft no batch holds this row yet
+@superseded hand check in feature_writeup/testing/user_checks.md
 
 @@section 2
 @@title SQ-PTH Pass-through blocks, phase 2 (cobwebs, items, projectiles, arrow despawn), 2026-11-15 ([plan_passthrough.md](../plan_passthrough.md) 4, 5)
@@ -730,7 +730,8 @@ look z18a hp 20 -> lower (0.5 per hit), z18b about double; z18c/z18d lose slight
 @commands Datapack rope tier. Walk on the ground through the bottom block of a hanging Farmer's Delight rope and a Quark rope; climb both (jump), sneak on each, step off; jump down a 20-block shaft with a rope column beside you, holding onto it
 @pass walking through on the ground: 0.75x (modifier -0.25); climbing, sneaking or airborne on the rope: no modifier, vanilla climb speed; no fall damage after grabbing the rope
 @fails `PassThrough.climbing` (onClimbable, ground, shift, vertical motion), `PassTier.noWalkWhileClimbing`
-@draft no batch holds this row yet
+@superseded hand check in feature_writeup/testing/user_checks.md
+
 ## CQ-PTH-04
 @group client
 @commands Datapack tiers above. WTHIT on: wheat age 7 in the middle of a 5x5 field on farmland, the same at age 2, a lone cobweb, the centre of a 3x3x3 web cube, a vine, a 3-layer and a 5-layer leaf pile (then wearing Depth Strider), powder snow; then `[surface.wthit] passThrough = false`, wait for the reload, look at the wheat again
@@ -1474,13 +1475,14 @@ look parser server block; lines after the key went false: none later than 10 s a
 @commands Single player with `[debug.passthrough] timing = true`; walk through a wheat field for 30 s; parser on the client's `logs/latest.log`
 @pass both `side=server` (integrated server) and `side=client` lines; client `inside` above 0 while walking in the field; client share small (only the local player and client-side entities)
 @fails client line missing: `PassTiming::onClientTick` registered only on `Dist.CLIENT` (check the log for the listener)
-@draft no batch holds this row yet
+@superseded performance readout; the client timing lines are the same code as the server lines of SQ-PS15B-05
+
 ## SQ-PTH-28
 @group suite P
 @commands After SQ-PTH-25 passes: `setsid nohup python3 tools/perf/suite/perf_suite.py run passthrough pt1 > /dev/null 2>&1 &` (about 40 min: 14 windows); `perf_suite.py report pt1`
 @pass every PT row `ok` or triaged; each `a` row's mean mspt minus its `b` row under 0.5 ms (PT01, PT03, PT04 at 200 / 100 / 500 entities); PT04a census shows items held in the webs, PT04b on the ground; record the table in blockrunner.md 3.10 and perf_suite.md 12
 @fails a `send_all` log line for `cdevbench` (Devtools missing in srv/mods); `enable-command-block` ignored (PT05 has no arrows); PT06 bot not moving (`pbot path` speed is blocks per tick)
-@draft no batch holds this row yet
+@superseded perf suite job (suite P), not a test row
 
 @@section 6
 @@title SQ-PTH Pass-through scratch fixes, 2026-11-15 ([plan_passthrough.md](../plan_passthrough.md) "Scratch fixes 2026-11-15"; TODO `gameplay/blockrunner #10`)
@@ -1499,7 +1501,8 @@ look parser server block; lines after the key went false: none later than 10 s a
 @commands As SQ-PTH-03s (100 hp zombies, 20-block drops): plain, lone web at ground level, lone web 5 up, 3 stacked webs, cube, a ripe sweet berry bush at ground level, a 5-block drop into a sweet berry bush; per-tick `zpth` watch of fallDistance
 @pass damage about x0.85 (lone web, about 13.6 of 16) and x0.61 (3 webs, about 9.8); fall distance scales (14.55 -> about 12.4) on entering a lone web, never drops to about 1; cube 0 and hangs; berry bush: the full plain damage (16, plus bush thorn damage) and the 5-block drop 2 (no reset, owner ruling)
 @fails `InsideBlocksMixin` clip redirect (`m_6478_` -> `Level.m_45547_`, require 0: a "redirect conflict" or no effect means another mod took the call); `PassThrough.fallResetClip` / `ownsFallReset`
-@draft no batch holds this row yet
+@superseded covered by SQ-PS15B-01
+
 ## SQ-PTH-06b | items and orbs into a lone web and a cube top; held 30 s; one web broken (fall the same tick); the rest kept for the restart
 @group A
 @commands As SQ-PTH-06r/-07r: items and orbs into a lone web and the cube; wait 30 s; break the web; also restart with items held
@@ -1542,26 +1545,28 @@ reject \[cdevtest\] verb=\S+ .*error=
 @commands As SQ-PTH-11: snowball and pearl from z 995.5 (edge-cell stall), 994.5, 996.2; an egg dropped onto a lone web from 2 blocks; splash potion, firework, fireball
 @pass snowball and pearl from 995.5 break in the edge cell (pearl teleports the bot there); egg breaks in the lone web; the others as SQ-PTH-11 (potion settles, firework holds, fireball explodes)
 @fails `PassProjectiles.act` stall branch, `BREAK_STALL_SPEED` 0.05 b/t
-@draft no batch holds this row yet
+@superseded covered by SQ-PS15B-02 and SQ-PTH-11
+
 ## SQ-PTH-25b
 @group A
 @commands As SQ-PTH-25 with the 14:39 Devtools: `/cdevbench passthrough` twice
 @pass 12 cases; `tick_field` and `tick_web_cube` (first entity in its cells this tick) under 1000 ns median; record `tick_horse_field` and the two `_shared` cases
 @fails blockrunner.md 3.10 performance; `PassThrough.countRegion`, `tierOf` slot (`BlockStatePassMixin` applied?)
-@draft no batch holds this row yet
+@superseded covered by SQ-PS15B-21
+
 ## SQ-PTH-28b
 @group suite P
 @commands As SQ-PTH-28 with `PERF_JARS` = the 14:39 Compat and Devtools build jars (copy them aside first; another session rebuilds)
 @pass PT01 on minus off under +0.5 ms; PT04 under +0.5 ms (held items skip their move)
 @fails JFR of the `a` window: `Entity.move` under `ItemEntity.tick`, `PassThrough.tierOf`
-@draft no batch holds this row yet
+@superseded perf suite job (suite P), not a test row
+
 ## CQ-PTH-03b
 @group client
 @commands As CQ-PTH-03 ground walk through the bottom rope block, and walking along (not into) a plain ladder column
 @pass about 0.150 b/t in both (vanilla's 0.15 b/t climbable cap, below 0.75 x 0.216 = 0.162): the rope row's 0.75x is reached only when the cap is higher; sneak on the rope: owner look
 @fails the cap is `LivingEntity#handleOnClimbable`, not pass-through
-@owner true
-@draft no batch holds this row yet
+@superseded hand check in feature_writeup/testing/user_checks.md
 
 @@section 7
 @@title SQ-PTH Foxes and bees in layered blocks, 2026-11-18 ([plan_misc_1117.md](../plan_misc_1117.md) 1, TODO `ingredients #44`)

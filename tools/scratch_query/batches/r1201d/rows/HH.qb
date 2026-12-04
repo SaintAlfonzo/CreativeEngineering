@@ -6856,8 +6856,8 @@ look placed: 3D potion, egg and FD milk, flat juice icon; the 6-kind crate toolt
 @commands Stomp a basin; form a 2x2 group holding fluid; break one corner
 @pass LOOK: slime squish on a stomp; the 2x2's big model and the fluid surface span all four blocks while formed and return to single basins when broken (B09, J52)
 @fails `StompingBasinRenderer`, `getRenderShape` by PART, quadrant models
-@owner true
-@draft owner playtest: the slime squish needs a real landing on a basin, and the formed-group model is judged while stomping and breaking
+@superseded hand check in feature_writeup/testing/user_checks.md
+
 @@text
 @@text ### Crow, salt lick, scarecrow, nest ([plan_hearth_crow_salt.md](../plan_hearth_crow_salt.md))
 @@text
@@ -9760,15 +9760,15 @@ look worn stages wear progressively on the raw rock salt texture (J56); waxed st
 @commands Client, real player, survival, near a wild `hearthandharvest:crow` (Boot F world, chance 1; `/summon hearthandharvest:crow` or the spawn egg, crows spawn only at generated nests). Put 4 iron nuggets in the hotbar and wait.
 @pass LOOK: action-bar text "A crow stole your Iron Nugget" (J66); bots have no client, so this message cannot be checked on a scratch server.
 @fails `CrowSeekShinyGoal.chaseVictim`, lang key `hearthandharvest.crow.stole`.
-@owner true
-@draft owner playtest: a real survival player near a wild crow over time (theft at chance 1); the action bar text is shown only to that player
+@superseded hand check in feature_writeup/testing/user_checks.md
+
 ## CQ-HH-404
 @group client
 @commands Client. Summon a few `hearthandharvest:crow` (or use `hearthandharvest:crow_spawn_egg`). Hand-feed a wild crow until it tames; let one eat a thrown corn; hit one.
 @pass LOOK: hearts on a tame, smoke on a failed try, crumb particles on eating, the H&H crow squawk on alarm (feedback the server rows cannot see).
 @fails `CrowLogic.tryTame` broadcast events, `CrowEatDroppedFoodGoal.crumbs`, `CrowEvents.raiseAlarm` (`HHSounds.CROW_SQUAWK`). Crow poses and sounds in general are CQ-HCS-01.
-@owner true
-@draft owner playtest: taming hearts, smoke, crumb particles and the squawk are feel and sound, judged while playing
+@superseded hand check in feature_writeup/testing/user_checks.md
+
 ## CQ-HH-405
 @group client
 @commands Client. A nest with 3 items in it (hand-placed or via `data merge block`).
@@ -10050,8 +10050,8 @@ reject \[cdevtest\] verb=(\S+ done=0|pbot\.\S+ .*error=)
 @commands Charge and throw a horseshoe, pick it up; in creative throw one and try in survival; shoe a horse and ride over soul sand
 @pass LOOK: shoe spins in flight, sticks; anvil sound; survival pickup returns it, a creative throw is not collectable; horse keeps speed on soul sand
 @fails `HHClient.HorseshoeRenderer`, `ThrownHorseshoe.tryPickup`
-@owner true
-@draft owner playtest: throw charge, spin, the anvil sound and riding a shod horse over soul sand are feel and sound
+@superseded hand check in feature_writeup/testing/user_checks.md
+
 ## SQ-HH-1512 | one shapeless recipe from `minecraft:sugar` + `minecraft:honey_bottle`
 @group A
 @commands `/cdevtest makes hearthandharvest:sugar_horse_treat`; `/cdevtest item hearthandharvest:sugar_horse_treat`
@@ -11063,8 +11063,8 @@ reject \[cdevtest\] verb=(\S+ done=0|pbot\.\S+ .*error=)
 @commands Hold a cooked marshmallow near a campfire 10 s, in the main hand and the off hand; also while on fire
 @pass LOOK: it chars after about 10 s each way
 @fails `RoastingEvents`
-@owner true
-@draft owner playtest: charring by a campfire over about 10 s in each hand and on fire, judged while playing
+@superseded hand check in feature_writeup/testing/user_checks.md
+
 ## SQ-HH-1573 | `"Shift Range" = 5` (N23-13)
 @group A
 @commands `grep -n "Shift Range" srv/config/quark-common.toml` (`shell`)

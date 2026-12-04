@@ -97,7 +97,8 @@ look record the unkeyed value classes (up to 20 lines) in perf.md 13.3; lines=0 
 @commands Pregen `chunky radius 400` with JFR as perf.md 12; `perf_report.py` against `ov1-pregen.summary.json`
 @pass Copycats share of Worker-Main below 3.2%, no `StringConcatHelper` under `customOcclusion`
 @fails Mixin did not apply or Copycats changed its handler
-@draft perf session: chunky radius 400 under JFR and perf_report.py against ov1-pregen.summary.json (perf.md 12); not a scratch-server check
+@superseded perf session (chunky pregen under JFR, perf.md 12): run by tools/perf, not a row
+
 ## SQ-STC-01
 @group A
 @commands `/cdevtest season minecraft:ocean,minecraft:desert,minecraft:snowy_plains,minecraft:plains` (tagged temperate, arid, frozen; plains untagged), `/reload` twice, the same again (the HUD and grass tint read the same cache)

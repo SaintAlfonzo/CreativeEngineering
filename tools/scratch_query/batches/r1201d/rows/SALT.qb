@@ -1341,7 +1341,8 @@ reject \[cdevtest\] .*done=0
 @commands A save from before this change (instance save or scratch world made with the older Creative Delight jar) holding a lightly licked stage, a waxed heavily licked stage and a Salt Dust Block in a pasture with cows; load it with the new jar; watch 10 minutes; unwax the waxed stage
 @pass no missing-block or POI errors in latest.log; cows still visit and wear the lightly licked stage; unwaxed stage keeps its stage; the Salt Dust Block is not licked; no `salt:raw_rock_salt_block` turns into a lick by itself
 @fails animals walk to an old POI record on a non-lick block: the block check in `StayNearSaltGoal.findSalt` missing
-@draft runnable steps not written yet; the next runner writes them from @commands
+@superseded old-save check; the migration shipped in 1.3.0
+
 ## SQ-SALT2-22 | every placement after world generation makes a lick: dispenser, fake player (Deployer), /fill, /place
 @group A
 @commands Dispenser holding Rock Salt Blocks facing air, powered once; a Forge fake player (`/cdevtest use`, the Deployer's actor) placing one on stone; `/fill`; `/place` is not driven (needs a template). Create's Deployer with kinetics, the Schematicannon and a contraption carrying a lick are not driven here

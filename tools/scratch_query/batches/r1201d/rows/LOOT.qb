@@ -104,10 +104,7 @@ look veggie, vintage, rustic and cave carrot crate pairs listed, as SQ-CWG-04 fo
 @commands Scratch copy: move `kubejs/data/creativeloot/kubejs/loot/loot_config.json` and `loot_index.json` away; boot
 @pass Tuning loads from the jar (`CLResources`); the `[loot-tuning]` line equals SQ-LOOT-01's
 @fails `CLResources.text` path, or the json missing from the jar (the jar task checks both)
-shell ! ls kubejs/data/creativeloot/kubejs/loot/loot_config.json kubejs/data/creativeloot/kubejs/loot/loot_index.json 2>/dev/null
-kjsreject \[loot-tuning\] (could not read|disabled: missing)
-kjsexpect \[loot-tuning\] \d+ rules -> rewrote \d+ tables
-@draft a boot of its own: move the two files out of OUT/srv/kubejs/data/creativeloot/kubejs/loot/ before the boot (no setup step for that yet); the steps above are the checks after it
+@superseded runnable row SQ-LOOT-05 in batches/r1203/w1_gameplay.qb (2026-12-03)
 
 @@section 3
 @@title SQ-LOOT Ancient corpses and Visceral Heap remains, 2026-11-18 ([creative_loot.md](../creative_loot.md) 2c, LOOT-07 to -09, -11; TODO `corpses #2`, `#5`, `#7`, `#8`)
@@ -141,7 +138,7 @@ expect Dropped
 @pass about 4096 / 32 x (share of chunks with a cave floor spot) cave corpses, all at y48 or below, most below y16; ocean ones only on ocean floors, more in cold and deep oceans; no error line from `AncientCorpseFeature`; worldgen time not visibly slower than a run without the jar
 @fails none: the biome modifier did not apply (Corpse not loaded, or `ancient_corpses.enabled` false); far fewer than expected: the 3x3 check too strict for deepslate caves (raise `attempts` or `search`)
 @phase worldgen
-@draft needs an offline entity region scan step (no tool reads entities/*.mca yet)
+@superseded runnable row SQ-LOOT-08 in batches/r1203/w1_world.qb (2026-12-03)
 
 ## SQ-LOOT-09 | Visceral Heap remains never decay or despawn
 @group A
@@ -162,16 +159,15 @@ expect 1b
 @commands In the SQ-LOOT-08 world (same scan): for every `corpse:corpse` with `creativecompat:corpse.Ancient`, read `Death.ArmorInventory`, `Death.MainInventory`, `Death.OffHandInventory`, `NoGravity`
 @pass every ancient corpse holds at least one item; about 45% hold a main hand sword or pickaxe (wood, stone, copper, iron) plus about 19% more from the guarantee; about 20% an offhand item, half of them torches (cave) or bread (ocean), 1 to 6 torches, 1 to 3 bread; copper tools carry `state` and `waxed` (unwaxed ones `oxidized`); no ocean corpse has `NoGravity`
 @fails a corpse with all three lists empty: `guarantee_tool` off or the hands block not read; ocean corpses with `NoGravity`: an old Loot jar
-@absent creativecompat:corpse (an NBT compound key on the corpse entity, not a registry id)
 @phase worldgen
-@draft needs the offline entity region scan step of SQ-LOOT-08
+@superseded runnable row SQ-LOOT-11 in batches/r1203/w1_world.qb (2026-12-03)
 
 ## CQ-LOOT-12 | ancient corpse held items on the model
 @group client
 @commands Creative client in the SQ-LOOT-08 world (or a fresh area underground): find ancient corpses holding a tool; open one, take the main hand tool, close; take the offhand item from another
 @pass LOOK: the skeleton holds the tool in its right hand and the offhand item (torch, bread or tool) in its left; a copper tool shows its oxidized or waxed texture; once taken out, the item is no longer held within a second
 @fails nothing held: the `Equipment` snapshot not written or Compat's `followContents` off; still held after taking it: the main hand snapshot is not matched against the main inventory
-@draft no batch holds this row yet; needs a client
+@superseded hand check in feature_writeup/testing/user_checks.md
 
 ## CQ-LOOT-10 | ancient corpse look, first open, remains break
 @group client

@@ -95,13 +95,40 @@ reject \[cdevtest\] .*done=0
 @commands (a) p6 (Equipment, no Felsic Gear, no CB); (b) p6f (+ Felsic Gear, no Nullscape): `grep -h "mod data packs on\|Error parsing recipe\|Unbound values" logs/latest.log logs/kubejs/*.log`; (c) full pack B world: `/execute in minecraft:the_end run locate biome nullscape:crystal_peaks`, tp there, `/zq count` the felsic ore block over 4 chunks
 @pass (a) no `Error parsing recipe` (felsic ingot assembly skipped by `global.has(i.ingot_felsic, f.dragon_breath)`); (b) boots, `mod data packs on: [felsic_gear]; off (mod not loaded): [felsic_gear+nullscape]`, no `Unbound values`; (c) both packs on, felsic ore present in the Nullscape biome
 @fails `ModDataPacks` "+" split (Equipment); pack files left in `packs/felsic_gear/`; the end_gear.js guard
-@draft three boots of different jar sets (chain p6, chain p6f, full pack on a fresh group B world) driven by batches/r1106cbp/run_boots.sh and a B boot; per boot the greps of the Commands cell and, on B, locate biome nullscape:crystal_peaks then cdevtest count of the felsic ore around the found spot
-## SQ-SPFX-05
+@superseded covered by SQ-CBP-08 and SQ-CBP-11 (felsic pack, ore) and SQ-CBO-30
+
+## SQ-SPFX-05 | The server boots with Creative Magic, Equipment, Worldgen or Engineering missing, no script error
 @group A
-@commands the five jar-out restarts of SQ-SPF-111 again (`tools/scratch_query/batches/r1106spf/jx_run.sh OUT magic equipment worldgen`), plus Brewing, Delight (with Brewing), Engineering, Calendar (with CD, CB, Vinery) and Compat (with every jar that needs it) out
-@pass each boots; `grep -hE "Error occurred while handling event\|ReferenceError" logs/kubejs/*.log` empty; `Skipped creative<jar>:kubejs/... Mod creative<jar> is not loaded` lines for the removed jar; Worldgen out: no `dump_bee_nests.js` / `dump_structuregen.js` error (both `requires: creativeworldgen`)
-@fails a script without `// requires: <jar>` (the 2026-11-06 sweep added it to 346 files)
-@draft eight jar-out restarts (jx_run.sh OUT magic equipment worldgen plus Brewing, Delight, Engineering, Calendar, Compat sets), one boot each: a runner loop, not one batch; per boot bootreject "Error occurred while handling event|ReferenceError" on logs/kubejs and bootexpect the Skipped ... is not loaded lines
+@commands Four boots, one jar out each time (Creative Flesh goes with Worldgen, new world), then a boot with all back
+@pass each boots; no handler error or ReferenceError in the KubeJS logs; scripts of the missing jar are skipped
+@fails a script without `// requires: <jar>`. Compat and Calendar are required by other jars and are left out
+@client false
+@reviewed 2026-12-04
+edit cp server.properties spfx05_sp.bak
+edit mkdir -p held_spfx && mv held_spfx/*.jar mods/ 2>/dev/null; mv mods/creativemagic-*.jar held_spfx/ && sed -i 's/^level-name=.*/level-name=spfx05_magic/' server.properties
+restart 900
+bootreject missing or unsupported mandatory dependenc
+shell ! grep -hE "Error occurred while handling event|ReferenceError" logs/kubejs/*.log
+bootexpect Mod creativemagic is not loaded
+edit mkdir -p held_spfx && mv held_spfx/*.jar mods/ 2>/dev/null; mv mods/creativeequipment-*.jar held_spfx/ && sed -i 's/^level-name=.*/level-name=spfx05_equipment/' server.properties
+restart 900
+bootreject missing or unsupported mandatory dependenc
+shell ! grep -hE "Error occurred while handling event|ReferenceError" logs/kubejs/*.log
+bootexpect Mod creativeequipment is not loaded
+edit mkdir -p held_spfx && mv held_spfx/*.jar mods/ 2>/dev/null; mv mods/creativeworldgen-*.jar mods/creativeflesh-*.jar held_spfx/ && sed -i 's/^level-name=.*/level-name=spfx05_worldgen/' server.properties
+restart 900
+bootreject missing or unsupported mandatory dependenc
+shell ! grep -hE "Error occurred while handling event|ReferenceError" logs/kubejs/*.log
+bootexpect Mod creativeworldgen is not loaded
+edit mkdir -p held_spfx && mv held_spfx/*.jar mods/ 2>/dev/null; mv mods/creativeengineering-*.jar held_spfx/ && sed -i 's/^level-name=.*/level-name=spfx05_engineering/' server.properties
+restart 900
+bootreject missing or unsupported mandatory dependenc
+shell ! grep -hE "Error occurred while handling event|ReferenceError" logs/kubejs/*.log
+bootexpect Mod creativeengineering is not loaded
+edit mv held_spfx/*.jar mods/; mv -f spfx05_sp.bak server.properties
+restart 900
+reject (\[cdevtest\] .*(done=0|error=)|Unknown (item|block|block type|entity)|Incorrect argument for command|Unknown or incomplete command|That position is not loaded|No player was found)
+
 ## SQ-SPFX-06 | dict validators clean
 @group A
 @commands full pack boot: `grep -A30 "\[item_dict\] Missing\|\[block_dict\] Missing\|\[fluid_dict\] Missing" logs/latest.log`; `grep -c "is not validated" logs/latest.log`; `grep "tag entries checked" logs/latest.log`

@@ -78,7 +78,8 @@ reject \[cdevtest\] .*done=0
 @commands the SQ-CBA-01 to -08 and -10 checks again (batch `r1106cba/b1.qb` minus -09)
 @pass all PASS; SQ-CBA-02 judged on creativebrewing frames only
 @fails as SQ-CBA
-@draft a rerun of other rows: run SQ-CBA-01 to -08 and -10 (CBA.qb, `--rows`) on this chain boot instead of copying their steps here
+@superseded rerun list: SQ-CBA-01 to -08 and -10 are their own rows
+
 ## SQ-CBB-05 | kippers removed: no kippers recipe; forge:raw_fishes on the chain
 @group A (chain)
 @commands `> cdevtest rdetail brewinandchewin:fermenting/kippers`; `> cdevtest tag item forge:raw_fishes`; `> cdevtest recipes brewinandchewin:fermenting/kippers`

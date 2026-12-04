@@ -103,14 +103,18 @@ shell grep -n "creativebrewing" logs/latest.log | grep -iE "depend|missing|unsup
 @commands JEI: search `incomplete`; open the sequenced assembly page of a cod roll, a large meal (omurice) and an enchanted golden apple
 @pass LOOK: the incomplete items keep their names and tinted sprites; the three assemblies list as before
 @fails a moved row's texture override lost
-@reviewed 2026-11-16
+@modset none
+@reviewed 2026-12-04
 do {"wait": "jei"}
 do {"screen": "jei_recipes:minecraft:enchanted_golden_apple"}
 shot egapple_assembly
-do {"screen": "jei_uses:create:sequenced_assembly"}
+do {"screen": "jei_recipes:farmersdelight:cod_roll"}
+shot cod_roll_assembly
+do {"screen": "jei_recipes:largemeals:omurice_block"}
+shot omurice_assembly
 do {"screen": "close"}
-do {"tooltip_text": "creativedelight:incomplete_omurice", "reject": "item\\.creative"}
-look incomplete items keep their names and tinted sprites; cod roll, omurice and the enchanted golden apple assemblies list as before (open the other two pages by hand if the ids differ)
+do {"tooltip_text": "kubejs:incomplete_omurice", "reject": "item\\.creative"}
+look incomplete items keep their names and tinted sprites; cod roll, omurice and the enchanted golden apple assemblies list as before
 
 @@section 2
 @@title SQ-CBC-06 Creative Worldgen without Geophilic Reforged, 2026-11-06

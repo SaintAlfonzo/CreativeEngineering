@@ -319,9 +319,8 @@ look flesh, porous flesh, pus bubble, eyebulb and blood textured (no purple-blac
 @commands Fly generated Heap at chunk borders and biome edges
 @pass LOOK: every `flesh_tendon` strand runs unbroken floor to ceiling; flesh balls whole; no strand in another biome; edge density like the middle
 @fails `creativeworldgen$pullEnd`; plan section 9 question 4 if a strand leaves the biome higher up
-@owner true
-@draft flying generated Heap across chunk borders and biome edges to judge tendon strands and edge density is an exploration judgement over a large area: owner playtest (a few shots from the driver would not cover the edges)
-@reviewed 2026-11-16
+@superseded hand check in feature_writeup/testing/user_checks.md
+
 ## CQ-VH-04
 @group client, Heap, after a restart with the 2026-11-10 Common jar
 @commands BR-57 in [blockrunner.md](../blockrunner.md): `/attribute @s minecraft:generic.movement_speed modifier value get 23237052-61ad-11eb-ae93-0242ac130002` on flesh and porous flesh; jump on porous flesh; drop onto it from 5 blocks
@@ -350,6 +349,5 @@ look jump height on porous flesh about half (the jump READ lines: dy); no bounce
 @commands BR-58 in [blockrunner.md](../blockrunner.md): 10-high porous flesh pillar beside a honey pillar; jump off pressed against each; repeat with a pig; try plain flesh; repeat on a Banana Slug Slime Block pillar
 @pass LOOK: both slide at the same speed with sound and flesh particles, no fall damage; no slide on top, without contact, or on plain flesh
 @fails `Mixing InsideBlocksMixin` in latest.log (was WallSlideMixin); `#creativecompat:wall_slide` holds porous flesh (`/execute if block ~ ~ ~ #creativecompat:wall_slide`)
-@owner true
-@draft sliding down a pillar pressed against it (with sound and particles), with a pig and on a slime block pillar, is a movement-feel judgement with mob behaviour: owner playtest (BR-58)
-@reviewed 2026-11-16
+@superseded hand check in feature_writeup/testing/user_checks.md
+

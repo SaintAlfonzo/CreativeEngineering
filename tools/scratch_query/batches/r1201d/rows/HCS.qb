@@ -64,7 +64,7 @@ look no Can't keep up during the walk worth attention; no crow / nest exception 
 ## SQ-HCS-03 | Chunky 30 x 30 chunks of forest: nests on leaves, about 1 in 6 chunks
 @phase long
 @group B
-@reviewed 2026-11-28
+@reviewed 2026-12-04
 @commands Chunky 30 x 30 chunks in `minecraft:forest` (seed with a large forest); then a script or `/cdevfind hearthandharvest:nest` count over the area
 @pass Every nest sits on leaves with nothing above (depth 0, leaves neighbor); none on grass or the ground; the rate is judged per forest: in the census line "chunks with a match by surface biome" the `minecraft:forest` chunks (and the other `crow_nest_forests` biomes) hold a nest in about 1 chunk in 6; the 900-chunk square total is not judged (r1126q: 9 nests in 961 chunks, mostly not forest)
 @fails No nests: biome tag `creativedelight:crow_nest_forests` empty or modifier `nest_tree_top` not loaded (`/cdevplace` the placed feature); nests on the ground: heightmap in `placed_feature/nest_tree_top.json`
@@ -271,18 +271,18 @@ look region census: alexsmobs:crow 0 saved in chunks, hearthandharvest:crow pres
 
 ## SQ-HCS-09
 @group A
-@reviewed 2026-11-20
 @commands 1.2.02 fixture save: boot; find both AM crows and the ground nest; stand near the nest 6 minutes (or random tick speed up)
 @pass Boots without errors; both AM crows still there, the tamed one still owned, the carrier still holding; the ground nest starts producing `hearthandharvest:crow`; no log line about `crow_wariness` beyond Forge's unknown-capability notice
 @fails Error on the AM crows: a leftover reference to `CrowAccess` or the removed mixin
-@draft no batch holds this row yet
+@superseded old save from 1.2.02, migration shipped in 1.3.0; the live crow rows are SQ-HH-401 to -502
+
 ## SQ-HCS-10
 @group A
-@reviewed 2026-11-20
 @commands H&H crow mechanics: the rewritten SQ-HH-401 to -502
 @pass All pass
 @fails The row's own failure note
-@draft no batch holds this row yet
+@superseded rerun list; the rows it names are SQ-HH-401 to -502
+
 ## SQ-HCS-11 | crow nest to straw recipes
 @group A
 @commands Craft a Crow Nest into Straw; mill one in a Millstone; JEI on the nest
@@ -341,8 +341,8 @@ reject \[cdevtest\] verb=\S+ .*error=
 
 ## CQ-HCS-01
 @group client
-@reviewed 2026-11-20
 @commands Watch a crow walk, idle, take off, fly, glide, sit (tame, right-click), ride a shoulder; give it an item
 @pass Each pose animates; flight banks and tilts; the held item shows in the beak; the shoulder crow renders on both skins; sounds play (squawk, hurt) with subtitles
 @fails Missing model: layer `hearthandharvest:crow#main` not registered (`CrowClient`); silent: `sounds.json` entries
-@draft no batch holds this row yet
+@superseded hand check in feature_writeup/testing/user_checks.md
+

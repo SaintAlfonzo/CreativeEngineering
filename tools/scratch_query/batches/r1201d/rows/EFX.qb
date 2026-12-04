@@ -256,11 +256,29 @@ expect verb=potion potion=minecraft:awkward ingredient=minecraft:cocoa_beans out
 reject \[cdevtest\] .*done=0
 
 ## SQ-EFX-12
-@group A
-@commands `/effect give <bot> vinery:double_jump 60 0`, `/effect give <bot> minecraft:jump_boost 60 1`; probe `<bot>.getJumpBoostPower()` (KubeJS `/kubejs eval` or a server script log)
-@pass 0.2 (Jump Boost II), not 0.1
+@group client
+@commands Capture client: Double Jump I and Jump Boost II at once, one jump, read the first upward step
+@pass the first tick of the jump rises 0.62 (0.42 + 0.2 from Jump Boost II), not 0.52
 @fails Vinery mixin still at HEAD (old jar)
-@draft no readback for LivingEntity.getJumpBoostPower: no /cdevtest verb reads it and a new probe script is not wanted; a jump-height measure needs a real player (client: jump on the spot with both effects, read the peak Y with F3)
+@client true
+@phase client
+@reviewed 2026-12-04
+> tp PerfEval 2600.5 102 0.5
+sleep 3
+> fill 2596 100 -4 2604 100 4 minecraft:stone
+> tp PerfEval 2600.5 101 0.5
+> gamemode survival PerfEval
+do {"wait": 20}
+> effect clear PerfEval
+> effect give PerfEval vinery:double_jump 60 0
+> effect give PerfEval minecraft:jump_boost 60 1
+do {"wait": 10}
+do {"jump": 20}
+> effect clear PerfEval
+> gamemode creative PerfEval
+expect READ move \d+ pos .* moved \S+ 0\.6[12]\d*\b
+reject READ move \d+ pos .* moved \S+ 0\.5[12]\d*\b
+
 ## SQ-EFX-13
 @group A
 @commands Bot eats `canned_goods:canned_pufferfishs` and an Immersive Weathering food; `/data get entity <bot> ActiveEffects`
@@ -293,7 +311,7 @@ reject (verb=pbot\.\S+ .*error=|No player was found|Unknown item)
 @commands Fluid tank of Builder's Tea feeding an open-ended pipe, bot standing under it 2 s; `/data get entity <bot> ActiveEffects`
 @pass Haste with `ShowIcon:1b`; boot log has no `CreateTeaPipeIconMixin` warning
 @fails `require = 0` let it miss: constructor descriptor `(MobEffect;IIZZZ)V` in `TeaEffectHandler#applyEffects`
-@draft needs a powered Create fluid line (creative motor, mechanical pump, pipe, open-ended pipe, a tank of Builder's Tea) never scripted here: block states and tank NBT unverified; the first runner builds it once by hand and records the setblock lines (bot qe under the open end, then data get ActiveEffects)
+@superseded covered by CQ-CPP-01: the same tea pipe rig with a real player, Haste icon in the HUD
 
 @@section 2
 @@title SQ-EFX level caps, 2026-11-19 ([effects.md](../effects.md) 2.1 Max lv, 3 Level caps)
@@ -312,14 +330,14 @@ reject (verb=pbot\.\S+ .*error=|No player was found|Unknown item)
 @commands Boot; grep latest.log for `MobEffectInstanceLevelCapMixin` and `Mixin apply`
 @pass `Done (`; no apply error
 @fails SRG names (`m_19564_` getAmplifier, `m_19558_` update, `f_19504_` amplifier)
-@reviewed 2026-11-24
+@reviewed 2026-12-04
 bootreject (Mixin apply failed|InvalidInjectionException).*MobEffectInstanceLevelCapMixin
 ## SQ-EFX-16 | capped effect stored at level I; uncapped one keeps its level
 @group A
 @commands `/effect give <bot> minecraft:fire_resistance 30 2`; `/effect give <bot> minecraft:speed 30 2`; `/data get entity <bot> ActiveEffects`
 @pass Fire Resistance (Id 12) at Amplifier 0b; Speed (Id 1) at Amplifier 2b
 @fails `LivingEntityEffectRemapMixin` cap line, or `levelCaps` not read (config not loaded)
-@reviewed 2026-11-24
+@reviewed 2026-12-04
 > execute unless entity qe run pbot spawn qe -50 -60 -50 minecraft:overworld survival
 sleep 3
 > effect clear qe
@@ -334,7 +352,7 @@ expect Id: 1, Amplifier: 2b
 @commands `/effect give <bot> minecraft:fire_resistance 60 0`, then `/effect give <bot> minecraft:fire_resistance 5 2`; `/data get entity <bot> ActiveEffects`
 @pass Fire Resistance Amplifier 0b with Duration above 1000 (the 60 s one kept)
 @fails `update()` cap missing: Duration near 100 means the level III replaced the longer level I
-@reviewed 2026-11-24
+@reviewed 2026-12-04
 > execute unless entity qe run pbot spawn qe -50 -60 -50 minecraft:overworld survival
 sleep 3
 > effect clear qe

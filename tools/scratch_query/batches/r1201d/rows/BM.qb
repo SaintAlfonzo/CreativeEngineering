@@ -103,7 +103,8 @@ look the two entities reads at x 145 z 505 (by_type): the cat (minecraft:cat) ri
 @commands BM-10 (farm babies)
 @pass baby cow, mooshroom (red, brown), pig, sheep (dyed, sheared, jeb_, grazing), chicken: 26.1 shape and texture, legs walk, sheep head drops grazing; Quark variant adults unchanged
 @fails `FarmBabies`; the kit texture choice
-@draft no batch holds this row yet
+@superseded hand check in feature_writeup/testing/user_checks.md
+
 ## CQ-BM-02
 @group client
 @commands BM-11 (pet babies)
@@ -115,7 +116,8 @@ look the two entities reads at x 145 z 505 (by_type): the cat (minecraft:cat) ri
 @commands BM-12 (horse babies)
 @pass horse in 7 coats with markings (not 1.1x, legs visible, rearing, grazing, tail), skeleton / zombie horse, donkey, mule, llama (4 colors), trader llama; summoned with armour: none drawn
 @fails `EquineBabies`, `EquineHorseMarkingMixin`
-@draft no batch holds this row yet
+@superseded hand check in feature_writeup/testing/user_checks.md
+
 ## CQ-BM-04
 @group client
 @commands BM-13 (other babies)
@@ -127,19 +129,21 @@ look the two entities reads at x 145 z 505 (by_type): the cat (minecraft:cat) ri
 @commands BM-14 (humanoid babies; villagers via `/summon minecraft:villager ~ ~ ~ {Age:-24000}` since MCA replaces most)
 @pass zombie, husk, drowned (outer layer), zombie villager, villager (7 biomes), piglin (admire, dance), zombified piglin: shape, walk, arms; vanilla armor on each slot, dyed leather, glint, turtle helmet fit; sword / gold / trident / pumpkin / skull sit right; modded armor falls back to half-size; chicken jockey
 @fails `UndeadBabies`, `UndeadArmorLayerMixin`, `UndeadItemInHandMixin`, `UndeadCustomHeadMixin`
-@draft no batch holds this row yet
+@superseded hand check in feature_writeup/testing/user_checks.md
+
 ## CQ-BM-06
 @group client
 @commands Tame a Cozy's Improved Cat (cat bed home), make it a baby (`/data merge entity @e[type=cozys-improved-cats:cat,limit=1] {Age:-24000}`), give it the yarn ball (Cozy's Training String / yarn per cozy_cats.md)
 @pass the yarn ball sits in the baby cat's mouth at the 26.1 baby head position, not floating or buried; an adult cat's ball is unchanged; Cozy cats keep the 1.19.2 baby model (own entity type)
 @fails `PetCozyYarnMixin` (`CatYarnLayer.render` baby branch and `ModelPart.m_104299_` target)
-@draft no batch holds this row yet
+@superseded hand check in feature_writeup/testing/user_checks.md
+
 ## CQ-BM-07
 @group client
 @commands BM-15 (adults and log); then `babyModels = false` in `config/babymobs-common.toml` (restart)
 @pass adults of every mob above unchanged, inventory and spawn egg previews fine; `latest.log` has no `Baby Mobs:` error and no `piglin default poses not reachable`; with the switch off all babies are 1.19.2 half-size adults
 @fails `BMConfig`; `LivingEntityRendererBabyMixin` restore at RETURN
-@draft no batch holds this row yet
+@superseded hand check in feature_writeup/testing/user_checks.md
 
 @@section 2
 @@title SQ-BM Baby Mobs mod id `babymobs` (was `baby_mobs`), old-id save, 2026-11-17 ([baby_mobs.md](../baby_mobs.md) 8, [plan_rules_fixes.md](../plan_rules_fixes.md) 14; TODO `conventions #30`)

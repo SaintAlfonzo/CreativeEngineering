@@ -144,7 +144,7 @@ reject verb=\S+ .*done=0
 @commands copy a pre-change world holding copper and soup cups (in a chest, in a copper pot container slot), boot, open the chest and pot
 @pass world loads; the cups are gone (missing-item drop), the pot keeps its meal and serves it in its bowl; no crash
 @fails Forge missing mappings for items; pot `Container` NBT reading an unknown item
-@reviewed 2026-11-20
-@draft needs a world copy saved before the cup removal with cups in a chest and in a copper pot; no such save is kept (no run doc names one): the runner makes or finds it, then reads the chest and pot with /cdevtest inv
+@superseded one-off migration of a save from before the cup removal; no jar set can build one any more
+
 @@text
 @@text Client: CQ-CUP-01 JEI search "cup" shows no Miner's or Delightful cup; R on Beef Stew shows the Copper Pot category with a bowl container; Supplementaries jar JEI tab has no cup rows; the Copper Pot recipe in JEI shows only the Water Bucket.

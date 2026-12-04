@@ -95,13 +95,39 @@ waitlog \[cbetest\] done dragon 300
 expect \[cbetest\] PASS dragon dragon bare: 5-7 meat, 2 legs, 1-2 teeth per kill
 count \[cbetest\] PASS dragon dragon (knife|machete): \+2 meat, \+1 tooth per kill == 2
 
-## SQ-EDL-05
+## SQ-EDL-05 | End dishes, Dragon Tooth Knife, crushed Void Pepper and crate recipes
 @group A
-@commands JEI and tooltips: the 10 drop items; Dragon Tooth Knife; the 5 dishes; Crushed Void Pepper; crate unpack; End's grid meals (EDL-08, EDL-09, EDL-11 to EDL-14)
-@pass As ends_delight.md 5.6
+@commands `/cdevtest rdetail`, `makes` and `recipes` on the knife, the 6 pot dishes, the crate and crushed Void Pepper
+@pass the knife has 1 recipe (smithing); 6 pot dishes; 5 heatless grid meals; the crate gives 9 chorus fruit; crushed Void Pepper by knife, millstone and mortar
 @fails Depends on: SQ-EDL-01
-@reviewed 2026-11-20
-@draft no batch holds this row yet
+@reviewed 2026-12-04
+> cdevtest rdetail creativedelight:smithing/dragon_tooth_knife
+> cdevtest makes ends_delight:dragon_tooth_knife
+> cdevtest rdetail endersdelight:cooking/
+> cdevtest rdetail creativedelight:farmersdelightcooking/steak_fries
+> cdevtest recipes _cooked_manual_only
+> cdevtest rdetail creativedelight:shapeless/chorus_fruit_from_crate
+> cdevtest recipes crushed_voidpepper
+waitlog verb=recipes text=crushed_voidpepper 60
+expect verb=rdetail id=creativedelight:smithing/dragon_tooth_knife .*result=ends_delight:dragon_tooth_knife
+expect verb=makes item=ends_delight:dragon_tooth_knife n=1\b
+expect verb=rdetail id=endersdelight:cooking/chorus_stew serializer=farmersdelight:cooking\b
+expect verb=rdetail id=endersdelight:cooking/ender_paella serializer=farmersdelight:cooking\b
+expect verb=rdetail id=endersdelight:cooking/endermite_stew serializer=farmersdelight:cooking\b
+expect verb=rdetail id=endersdelight:cooking/pearl_pasta serializer=farmersdelight:cooking\b
+expect verb=rdetail id=endersdelight:cooking/stuffed_shulker serializer=farmersdelight:cooking\b
+expect verb=rdetail id=creativedelight:farmersdelightcooking/steak_fries serializer=farmersdelight:cooking\b
+expect verb=recipes id=\S*/chorus_stew_cooked_manual_only\b
+expect verb=recipes id=\S*/ender_paella_cooked_manual_only\b
+expect verb=recipes id=\S*/endermite_stew_cooked_manual_only\b
+expect verb=recipes id=\S*/stuffed_shulker_cooked_manual_only\b
+expect verb=recipes id=\S*/steak_fries_cooked_manual_only\b
+expect verb=rdetail id=creativedelight:shapeless/chorus_fruit_from_crate .*result=minecraft:chorus_fruit\*9
+expect verb=recipes id=creativedelight:farmersdelightcutting/crushed_voidpepper\b
+expect verb=recipes id=creativedelight:createmilling/voidpepper_crushed_voidpepper\b
+expect verb=recipes id=creativedelight:mortar/voidpepper_crushed_voidpepper\b
+reject \[cdevtest\] .*(done=0|error=)
+
 ## SQ-EDL-06 | Dragon Tooth Knife repairs with a Dragon Tooth
 @group A
 @commands Anvil: damaged Dragon Tooth Knife + Dragon Tooth (EDL-09)
@@ -113,27 +139,36 @@ count \[cbetest\] PASS dragon dragon (knife|machete): \+2 meat, \+1 tooth per ki
 waitlog \[cbetest\] done anvil 60
 expect \[cbetest\] PASS anvil dragon tooth knife repairs with a dragon tooth
 
-## SQ-EDL-07
+## SQ-EDL-07 | the 4 wild End plants and the Chorus Succulent generate in End Highlands
 @group A
-@commands New End world: `/locate structure endersdelight:end_house`, fly the highlands; earth fill log ALL (EDL-06, EDL-02, EDL-10)
-@pass Houses only in highlands / midlands, on ground, no chests; plants and succulent wild on end stone
+@commands Locate End Highlands, generate 16 x 16 chunks, count the 5 plants in the region files (the End House is SQ-DNR-E-02)
+@pass each of the 5 plants is found
 @fails Depends on: SQ-EDL-01
-@reviewed 2026-11-20
-@draft no batch holds this row yet
+@reviewed 2026-12-04
+> execute in minecraft:the_end positioned 1600 64 0 run locate biome minecraft:end_highlands
+waitlog end_highlands is at 300
+capture H end_highlands is at \[(-?\d+), (~|-?\d+), (-?\d+)\]
+> execute in minecraft:the_end run forceload add {H1-120} {H3-120} {H1+119} {H3+119}
+sleep 120
+> save-all flush
+waitlog Saved the game 120
+shell python3 -I $INST/tools/scratch_query/region_blocks.py blocks "$(sed -n 's/^level-name=//p' server.properties)/DIM1" '^(endersdelight:(amberveil_mushroom|ethereal_saffron_bush|chorus_flame_block|voidpepper_block)|ends_delight:chorus_succulent)$' --near '^minecraft:end_stone$' --box $(( {H1} - 120 )) $(( {H3} - 120 )) $(( {H1} + 119 )) $(( {H3} + 119 )) --json edl07.json
+shell python3 -I -c "import json,sys; d=json.load(open('edl07.json'))['by_id']; w=['endersdelight:amberveil_mushroom','endersdelight:ethereal_saffron_bush','endersdelight:chorus_flame_block','endersdelight:voidpepper_block','ends_delight:chorus_succulent']; print(d); m=[b for b in w if not d.get(b)]; print('missing',m); sys.exit(1 if m else 0)"
+> execute in minecraft:the_end run forceload remove {H1-120} {H3-120} {H1+119} {H3+119}
+
 ## SQ-EDL-08
 @group A
 @commands Look at the 25 retextured items; eat Stuffed Shulker with an empty hand (EDL-15)
 @pass New art; message names the Shulker Bowl
 @fails
-@reviewed 2026-11-20
-@draft no batch holds this row yet
+@superseded hand check in feature_writeup/testing/user_checks.md
+
 ## SQ-LR-01
 @group A
 @commands Set `debug.level_random.probe = true`, play a session with Distant Horizons generating and mobs near (Regrowth); `grep LevelRandomProbe logs/latest.log`
 @pass No crash; each `[LevelRandomProbe]` entry names the off-thread caller (or none appears, then DH FEATURES mode was not the cause). Reset to false after
 @fails
-@reviewed 2026-11-20
-@draft no batch holds this row yet
+@superseded diagnostic hunt in a play session (fixes_compat.md F4); the probe itself is tested by SQ-CDV-04
 
 @@section 2
 @@title SQ-EN Sawmill recipes written at load through NCH sawmillRaw, 2026-11-21 ([engineering.md](../engineering.md) EN-25, F1; [plan_wood_bucket_batch_1121.md](../plan_wood_bucket_batch_1121.md) P2 item 4; TODO `engineering/sawmill-and-components #2`)
@@ -205,6 +240,5 @@ look the five results and inputs above are hard-checked (oak log -> 6 oak planks
 @commands JEI: U (or the info tab) on `immersiveengineering:sawblade`, then on `creativeengineering:precision_sawblade` (any Profile); `grep jei_info logs/kubejs/client.log`
 @pass an Information page on each: the sawblade page (logs and wood -> 6 planks with bark and sawdust, planks -> 2 slabs, other shapes need a precision sawblade); the precision page lists the 12 shapes and the Engineer's Workbench recipe; no script error for `engineering/jei_info.js`
 @fails the Engineering jar lacks `assets/creativeengineering/kubejs/` (`build.gradle` scriptTrees), or a `requires` header names an absent mod; TODO `engineering/sawmill-and-components #3`
-@draft JEI screen by hand
-@reviewed 2026-11-22
-look both pages present and worded as the pass says
+@superseded hand check in feature_writeup/testing/user_checks.md
+

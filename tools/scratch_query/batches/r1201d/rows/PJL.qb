@@ -172,4 +172,5 @@ reject \[cdevtest\] verb=\S+ done=0
 @commands 2026-11-04 approved art (`textureswapper/mason_jar/approved_2026-11-03/`, needs the CD jar built 2026-11-04 00:13 or later). Hold and place (4 each) the ten jam jars, `honey_jar`, `apple_sauce_jar`, `nut_mash_jar`, `nut_milk_jar`, `relish_jar`, `vinegar_jar`; place a few `fd_*_jam_jar` (apple, glowberry, sweetberry, orange); place pepper jam block, jello block, hold a bowl of pepper jello
 @pass Items and placed interiors match the approved PNGs; pepper interior, jello block and bowl are the new even-gradient art, not the old hand-edited ones; Fruits Delight placed jars show their jam color inside, no purple-black
 @fails `gen_pack_jams.py` (RETEXTURE, FD_JAMS), art in `kubejs/assets/mason_jar_new/`
-@draft no batch holds this row yet
+@superseded hand check in feature_writeup/testing/user_checks.md
+

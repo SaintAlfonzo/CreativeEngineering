@@ -16,13 +16,15 @@
 @commands set `enforce-secure-profile=true` in server.properties, boot; check `[privacy] acceptUnsignedChat = true` in config/creativecommon-common.toml; join with the pack client (PRV-01)
 @pass the client joins and can chat; no "Missing profile public key" kick; latest.log has no mixin apply error for DedicatedServerUnsignedChatMixin
 @fails the mixin not applied (server mixin list), or the common config not loaded when the first login arrives
-@draft server side of the chat key block; needs one client join
+@superseded hand check in feature_writeup/testing/user_checks.md
+
 ## CQ-PRV-02 | the client starts with the user API offline and no key
 @group client
 @commands start the client (real account); `grep -E "Mojang user API (offline|online)|profile key pair" logs/latest.log` (PRV-02)
 @pass one line "Mojang user API offline ([privacy] blockMojangReporting = true)"; no "Failed to retrieve profile key pair" error; login, skins and the multiplayer list work
 @fails the mixin not applied: no state line, or a key fetch error from the offline service
-@draft startup log check
+@superseded hand check in feature_writeup/testing/user_checks.md
+
 ## CQ-PRV-03 | chat on the pack's server shows no unsigned markers
 @group client
 @commands join the pack's server (SQ-PRV-01 setup), send a chat line from two players; watch for toasts on join (PRV-03)
@@ -40,4 +42,5 @@
 @commands set `[privacy] blockMojangReporting = false` in config/creativecommon-client.toml, restart the client, join a server with `enforce-secure-profile=true` and `[privacy] acceptUnsignedChat = false` (PRV-05)
 @pass state line says "online"; the client gets a key and joins the enforcing server; chat is signed (no Not Secure bar); set back to true afterwards
 @fails a cached decision: the switch is read once per start, so a restart is needed
-@draft opt-out path
+@superseded hand check in feature_writeup/testing/user_checks.md
+

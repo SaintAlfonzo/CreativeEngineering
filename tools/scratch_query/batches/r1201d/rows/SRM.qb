@@ -123,14 +123,14 @@ look the two "Successfully filled N block(s)" replies (grass counted as it is sw
 @commands Calendar season set to mid spring; open ice in a temperate biome and a snowy poppy; randomTickSpeed 3, 10 minutes with a bot near; probe
 @pass the snowy poppy turns into the poppy (Serene Seasons' melt, SereneSeasonsSrmMeltMixin), the ice turns to water by Serene Seasons' rule; a snowy poppy beside a sea lantern does not melt in winter
 @fails nothing melts: the Calendar postApply did not drop Snow! Real Magic's cancel (no boot line, SQ-SRM-01)
-@draft needs the Calendar season command and a temperate seasonal biome; the next runner writes the steps (writeup test SRM-12)
+@superseded runnable row SQ-SRM-06 in batches/r1203/w1_gameplay.qb (2026-12-03)
 
 ## SQ-SRM-07 | Magma stops Snow! Real Magic's snowfall within fireRange
 @group B
 @commands Snowy plains clearing, magma block at the surface; `/weather thunder` 10 minutes; count snow within 3 of the magma and 5 to 8 out
 @pass no snow layer within 3 of the magma; snow beyond
 @fails snow beside the magma: SrmWorldTickMixin not applied (the convert redirect), or `[melting] magmaStopsFreezing` off
-@draft needs a snowy biome (normal world, group B) and a long thunderstorm; steps to be written by the next runner (writeup test SRM-04)
+@superseded runnable row SQ-SRM-07 in batches/r1203/w1_world.qb (2026-12-03)
 
 ## CQ-SRM-01 | Wading a snowy plant and a snowy berry bush; a snow-topped oak stair walks like wood
 @group client
@@ -328,14 +328,14 @@ look "Successfully filled N block(s)": N between 3 and 20
 @commands Snowy plains, randomTickSpeed 100: `/weather rain` 10 minutes, count `snowrealmagic:snow` entities seen; `/weather thunder` 10 minutes, count again
 @pass rain: no falling snow from the sky, snow layers still form (Snow! Real Magic's plain snowfall); thunder: falling snow of 1 to 2 layers lands; a column already at 8 layers gets none
 @fails falling snow in rain: SrmWorldTickMixin's gamerule read not redirected; no snowfall at all in rain: the redirect returns 0 for the plain-snowfall branch too (read the tick)
-@draft needs a snowy biome (normal world, group B) and entity counting; steps by the next runner (writeup test SRM-26)
+@superseded runnable row SQ-SRM-13 in batches/r1203/w1_world.qb (2026-12-03)
 
 ## SQ-SRM-14 | A salt block melts 1, 2 or 3 snow layers per melt (55/35/10); Salt Melt takes 4
 @group A
 @commands 40 piles of 8 snow layers, each beside a salt block; one melt tick each (meltTickInterval); count layers left per pile; Salt Melt on a fresh 8-layer pile
 @pass about 22 piles at 7, 14 at 6, 4 at 5; the Salt Melt pile at 4
 @fails all at 7: the odds key not read (Melting.Values.saltSourceSnowLayerOdds); Salt Melt pile at 5: saltMeltSnowLayers still 3 (the live toml carried the old value)
-@draft needs one controlled melt per pile (the scheduled tick fires repeatedly); steps by the next runner (writeup test SRM-29)
+@superseded runnable row SQ-SRM-14 in batches/r1203/w1_gameplay.qb (2026-12-03)
 
 ## CQ-SRM-02 | Drip sides under every snow layer, snowy look off, WTHIT "Snowy" names (client)
 @group client

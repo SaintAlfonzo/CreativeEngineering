@@ -383,19 +383,18 @@ reject \[cdevtest\] verb=\S+ .*error=
 
 ## SQ-MDP-14 rerun (I4)
 @group A
-@reviewed 2026-11-28
 @commands as SQ-MDP-14, plus: fill slot 7 (leftover) with 16 glass bottles (or a bucket: max stack 1), empty meal slot, slots 0-3 a recipe with a bottle or bucket ingredient, lit campfire below; wait twice the cook time; `/data get block`
 @pass with `stallWhenFull` true (default) the pot does not cook: ingredients and the milk bucket stay, meal slot empty, progress 0; free slot 7 and it cooks once
 @fails `CopperPotBlockEntity.canCook` (empty meal slot path must return `leftoversFit()`)
-@jars creativedelight creativeworldgen
-@draft no batch holds this row yet
+@superseded duplicate of SQ-MDP-14 (RD.qb), which has the stall and leftover steps
+
 ## SQ-MDP-16 / SQ-MDP-09 rerun (I5)
 @group A
 @commands as SQ-MDP-16 and SQ-MDP-09; also `grep -n "cave_carrot" logs/kubejs/server.log` for the pack line
 @pass the pack list names `miners_delight:cave_carrot_crate` from `miners_delight:cave_carrot` in `miners_delight:chests/md_abandoned_mineshaft`; in 300 rolls some give the crate (about 10 % of the cave carrot rolls); SQ-MDP-09 unchanged
 @fails `loot_index.json` has no `miners_delight:chests/md_abandoned_mineshaft`: rerun `python3 tools/gen_loot_config.py` (reads `miners_upstream/` since 2026-11-02)
-@jars creativedelight creativeworldgen
-@draft no batch holds this row yet
+@superseded duplicate of SQ-MDP-16 (RD.qb)
+
 ## SQ-LOOT-FD1 (I5 side effect)
 @group A
 @commands 300 x `/loot spawn ~ ~ ~ loot farmersdelight:chests/fd_village_plains_house` and the same for `fd_shipwreck_supply`; count crates and bags
@@ -554,4 +553,5 @@ reject \[cdevtest\] verb=\S+ .*error=
 @commands as SQ-FGD-14, plus a birch forest square (radius 300 each: dark forest, taiga, birch forest, and a conifer biome that is none of these)
 @pass rooted dirt and `fungidelight:truffle_dirt` in dark forest, taiga and birch forest, truffle dirt only inside rooted dirt; neither in the other conifer biome
 @fails still 0 truffle dirt: the two features run in one modifier now (`wild_crops.json` key `rooted_dirt`); next step is the truffle ore's placement (count or a y offset into the blob)
-@draft no batch holds this row yet
+@superseded duplicate of SQ-FGD-14 (RD.qb), birch forest square included
+

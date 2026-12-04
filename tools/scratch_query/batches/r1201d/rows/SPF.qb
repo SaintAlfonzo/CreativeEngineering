@@ -317,7 +317,8 @@ look the two `[time]` lines of `ccaltime date`: the world day moved by 2 days af
 @commands Devtools: RERUN SQ-CDV-01 to -04 on the 2026-11-05 jar against Common 1.1.0; `/cdevgen list`, `/cdevplace status`, `/cdevperf status`
 @pass as SQ-CDV; commands present and run
 @fails Devtools built against the old Common API (rebuild needed: report, do not rebuild in the run)
-@draft no batch holds this row yet
+@superseded rerun list; SQ-CDV-01 to -04 stand alone
+
 ## SQ-SPF-31 | Devtools absent
 @group A
 @modset nodevtools
@@ -735,7 +736,8 @@ reject \[cdevtest\] verb=\S+ .*error=
 @commands Delight, stations and campfire: RERUN SQ-STN-01 onwards (one leftover rule) and SQ-CFR-01 to -08 (campfire in Delight); the fixture campfire after `/weather thunder` 400 ticks
 @pass as those rows; campfire out
 @fails `campfire/` subscriber bus; `CampfireRainMixin` gate
-@draft no batch holds this row yet
+@superseded rerun list; the SQ-STN and SQ-CFR rows stand alone, rain on a campfire is SQ-DEP-05
+
 ## SQ-SPF-82 | Delight moved in: torch and seeds recipes, millable seeds tag
 @group A
 @commands Delight, moved in 2026-11-06: `/zq recipes creativedelight:torch_crafting_animal_fat`, `creativedelight:seeds_bone_meal`; `/zq itemtag creativedelight:millable_seeds`; `/zq recipes` a seasoned item
@@ -809,7 +811,8 @@ reject \[cdevtest\] verb=\S+ .*error=
 @commands Brewing, potion machines and area: RERUN SQ-CBP-01 to -10 rows that passed on r1106cbp; dragon's breath fluid brewing (SQ-DEP-06); splash a potion with `potion_area.js` radius on 3 bots or mobs
 @pass as those rows; area hits every mob in the configured radius
 @fails `potion_area.js` folder rename (`kubejs_startup/creativebrewing/`)
-@draft no batch holds this row yet
+@superseded rerun list; the SQ-CBP rows, SQ-DEP-06 and the potion bucket rows of CBA.qb stand alone
+
 ## SQ-SPF-100 | Labels: fixture note and label kept, new note places
 @superseded labels are neither block entities nor entities, so no server command reads them: CQ-SPF-02 judges
 @group A
@@ -849,7 +852,8 @@ look one file per jar with config (Common, Compat, Calendar, Devtools, Magic, Eq
 @commands Cross-jar, one jar removed at a time (Compat, Magic, Equipment, Worldgen, Calendar): five short restarts of boot 1 with that jar moved out (`tools/scratch_query/batches/r1106spf/jx_run.sh`). Every Creative jar requires Common AND Compat (creative_split.md 7.6), Delight and Brewing (and Vinery) require Calendar: Compat out and Calendar out are expected FML refusals naming exactly those jars
 @pass each boots to `Done (`; the only errors are missing-content warnings the writeups expect; Forge lists no missing mandatory dependency other than for the jars that declare it (Delight and Brewing need Calendar)
 @fails an undeclared dependency (a class or `global.` from the removed jar); SQ-MIN for the minimal-instance version of this
-@draft no batch holds this row yet
+@superseded covered by SQ-SPFX-05
+
 ## CQ-SPF-01
 @group client
 @commands Client on boot 1's save: Mods screen lists every Creative jar with its display name and description; JEI: open one recipe of each jar (sawmill, dragon breathing, felsic assembly, cooking pot meal, keg, fermentation barrel, Dark Fire portal info); WTHIT on a crop (season line), asphalt (Run Speed), a beehive, a framed block; tooltip of a shield, stepstool, Trinket Case, wine bottle (age), a CD meal; What's New screen; toasts; Legendary Tooltips frame

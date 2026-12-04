@@ -89,5 +89,5 @@ shell grep -n -A3 "^\[paintings\]" config/creativecompat-common.toml | head -4
 @commands With SQ-PA-03's zip set in the client's own config (single player), open the Datapacks page, search `afternoon`
 @pass LOOK: Afternoon is solid magenta
 @fails Immersive keys client images by painting id, so an older copy may be cached on the client: new world or relaunch, then retry; else the server log of SQ-PA-03
-@draft Datapacks page colour check by eye, with the SQ-PA-03 zip in the client config
-@owner true
+@superseded hand check in feature_writeup/testing/user_checks.md
+

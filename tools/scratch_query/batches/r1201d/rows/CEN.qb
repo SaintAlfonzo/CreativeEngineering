@@ -108,15 +108,15 @@ reject \[cdevtest\] .*(done=0|error=)
 @commands Same save: an item on the belt under the dragon-head fan (dragon breathing recipe); the sawmill cutting a log; `grep -iE "FluidBridge\|liquid xp\|dragon_breathing" logs/latest.log`
 @pass Fan output as before; sawmill gives the routed sawdust with the precision blade; the XP bridge startup line names the CEI fluid; dragon breathing type registered once
 @fails fan type not registered (`DragonBreathingFanProcessingType::register` in Engineering setup); sawmill classes not pre-loaded (crash on first sawmill tick)
-@reviewed 2026-11-20
-@draft needs the carried save's machines (sawmill with a precision blade, dragon-head fan over a belt) at positions only the save prep knows; the grep half (`FluidBridge|liquid xp|dragon_breathing`) can go in once the save is built
+@superseded covered by SQ-SPF-60 (dragon breathing fan), SQ-EN-25 (sawmill recipes) and SQ-SPF-41 (experience bridge line)
+
 ## SQ-CEN-07
 @group A
 @commands Bot vein mines a small ore vein (Ore Excavation), `/undo_excavation`; then vein mine dirt, undo twice quickly
 @pass Ore undo refused (`vein_undo_denied`); dirt undo works, the second inside the 5 s cooldown refused
 @fails Ore Excavation mixins gated off (`oreexcavation` id)
-@reviewed 2026-11-20
-@draft Ore Excavation vein mining needs its keybind held by a real client (a bot break is a single block); run as a client row on the capture driver (key hold + click)
+@superseded hand check in feature_writeup/testing/user_checks.md
+
 ## SQ-CEN-08 | Creative Brewing armor effects read Common's config; mount effects tick
 @group A
 @commands Same boot: Creative Brewing armor effects and CD JEI flags read Common's config: `grep -E "ArmorFx\|mountEffectInterval\|CommonConfig" logs/kubejs/server.log`; a horse with a mount-effect armor

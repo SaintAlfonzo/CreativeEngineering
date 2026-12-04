@@ -72,7 +72,7 @@ look after the run: RES/verdicts/SQ-PROC-12.json has stamps equal to OUT/pinned.
 @commands From the instance root: `setsid nohup python3 tools/scratch_query/qrun.py drive start rproc13 --plan-json FILE &` (FILE: `qrun.py plan --json` output cut to two sections of 3 server rows each); after the first row of step 1 ends, `kill -9` the driver; wait 20 s; `bash tools/scratch_query/game_jvms.sh`; then `qrun.py drive resume rproc13`; `qrun.py drive status rproc13`
 @pass within 20 s of the kill no scratch JVM is left (watchdog stopped it); RUNNER.md still shows `State: running` with the run's state path until resume; after resume step 1 runs from its second row (its qrun log has no line for the first row again), both steps end `done`, RUNNER.md back to `State: idle` with a `Run: rproc13 finished` line
 @fails a JVM left after the kill: the watchdog process (`qdrive.py watchdog PID OUT`) was not started or died with the driver's session (start the driver with setsid); a row rerun: `first_unrun` read the wrong RES
-@draft run-level check: the orchestrating agent runs it from the instance root, not inside a batch
+@superseded run driver check, not a pack check: qtests.py PROC-28 covers the resume
 
 @@section 3
 @@title SQ-PROC Release gate (T3), 2026-11-16 ([plan_process_overhaul.md](../plan_process_overhaul.md) P2.2; [deploy.md](../deploy.md))
@@ -111,7 +111,8 @@ shell ! python3 "$INST/tools/jarstamp.py" diff mods "$INST/deploy/latest/mods" |
 @commands For each optional mod named in the release plan (SQ-DEP section 2 pattern: Creative Delight without Brewing, Common + Compat alone, and so on): `DROP="<jars>"` prep, boot, the same boot checks as SQ-PROC-14
 @pass every boot reaches `Done (`; no error naming the dropped mod's ids or classes; `[absent mods]` lists the dropped mods
 @fails an unguarded optional id: `guard_check` (check_all) missed it; add the guard and a row to SQ-DEP
-@draft one boot per drop: the driver has no per-row mod set yet; the runner preps each boot by hand from the release plan's list
+@superseded SQ-SPFX-05 (own jars out one at a time) and SQ-DEP-02, SQ-DEP-09b (optional mods out)
+
 ## CQ-PROC-01 | a client with the payload's client set joins the staged server
 @group client
 @commands Throwaway client with the payload's `mods/` + `client_mods/`, join the SQ-PROC-14 server, open JEI, place a block of each own jar's main item

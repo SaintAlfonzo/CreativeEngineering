@@ -129,8 +129,8 @@ look the "cans by serializer" line; any create:mixing / mechanical_crafting / IE
 @commands survival: eat one serving of a Canned Apple Pie Filling, put it with a Pie Crust in the grid, then a full one
 @pass opened can: no result; full can: Apple Pie
 @fails NCH `cans { whole }` / `CanServings.isPartial`
-@jars creativedelight
-@draft client row, low priority: driver steps (give, use, screen, tooltip_text, shot) not written in the 2026-11-16 pass
+@superseded hand check in feature_writeup/testing/user_checks.md
+
 @@text
 @@text ### SQ-VNG vinegar can additive after the bottle-to-jar merge, 2026-11-02 ([can_parity.md](../can_parity.md) CP-30, TODO `dishes/ingredients #6`)
 @@text
@@ -847,9 +847,8 @@ look the held line after 30 ticks of use shows one toast gone (fast food: about 
 @commands group B world: `/place structure farmers_structures:` cacaos, fishs_stew, ratatouilles, squids, shepherd_farms, aquacultures_cod; `/locate` two cook houses; open chests, look at item frames and cooking pots
 @pass LOOK: chests, frames and pots hold items (not empty); cook houses differ in their expansions; pike / perch in some ponds; no air holes or purple where a swapped block belongs
 @fails `FarmersTranslator` component conversion (count -> Count) or the 2.4 block table
-@jars creativecommon
-@draft group B structure looks (chests, frames, ponds, holes) judged by eye in a fresh world
-@owner true
+@superseded hand check in feature_writeup/testing/user_checks.md
+
 ## CQ-ABD-01
 @group client
 @commands JEI: R on Perch Slice and Pike Slice (furnace), U on a driftwood door, R on Adzuki Curry, Pickerelweed Juice, Pike with Beetroot, Milk Bottle
@@ -872,8 +871,7 @@ look furnace XP 0.35 on the perch and pike slices; Adzuki Curry grid recipe; mil
 @commands by daylight, spectator, fly to the r1101 sky village positions (-1568 688, 2768 2672, -2496 2752, 1696 -3665, -3728 -3376); `/place template` the 17 addon pieces on a flat area facing south and look at them; open the chests in farm_0 and brewery_1
 @pass LOOK: at least one addon house over 5 villages, bridges and villagers attached; furniture faces right, lattices and grapes stand, hanging herbs at the old barley / corn spots; chests roll the sky village tables (SVA-03 to SVA-08)
 @fails pool weights; swap table `tools/skyvillage_addon_remap.json`; loot table names in the templates
-@draft fly to live sky villages and judge the addon houses by eye
-@owner true
+@superseded hand check in feature_writeup/testing/user_checks.md
 
 @@section 2
 @@title SQ-FO eggs without a furnace, 2026-11-16 ([plan_small_fixes_1116.md](../plan_small_fixes_1116.md) P2 R13; [food.md](../food.md) 3.7, FO-62; TODO `dishes/meals #23`)
@@ -1235,20 +1233,51 @@ reject verb=\S+ .*done=0
 @commands creative world at night; place the lamp on the ground and under a block (hanging); F3 light level next to it; use flint and steel on one, a fire charge on the other; pour water into a lit one; break one with a pickaxe
 @pass both look like a vanilla lantern (texture copied as-is, the recolor waits for an owner palette); placed: light 0 from the lamp; after lighting: block light 15 at the lamp like a lantern, flint and steel loses 1 durability, the fire charge is used (kept in creative); waterlogging a lit lamp turns its light off and it cannot be lit while waterlogged; the pickaxe drops the lamp
 @fails `WhaleOilLampBlock` (LIT state, `use`, `updateShape`), `WhaleOilLamp` light level, models `creativedelight:block/whale_oil_lamp(_hanging)` (`render_type` cutout)
-@draft client look; the first client runner writes the steps
+@superseded hand check in feature_writeup/testing/user_checks.md
 
-## SQ-FO-18 | Whale Oil Lamp oil tank: block entity, loot keeps the oil, config section
+## SQ-FO-18 | Whale Oil Lamp: lit by flint, filled by a bottle, burns out, put out by water, keeps its oil when broken
 @group A
-@commands reg probe of the block entity type `creativedelight:whale_oil_lamp`; loot table probe of `creativedelight:blocks/whale_oil_lamp`; grep the config file for `[whale_oil_lamp]`
-@pass the block entity type exists; the loot entry has a `copy_nbt` from the block entity `Oil` to `BlockEntityTag.Oil`; `config/creativedelight-common.toml` has `[whale_oil_lamp]` with tankMb 1000, burnTicks 24, burnMb 1, bottleMb 250, bucketMb 1000
+@commands Place a lamp with 500 mB, light it with flint and steel, add a Whale Oil bottle, spawn its drop, set the oil to 1 mB, waterlog a second lamp
+@pass placed unlit; flint lights it (1 durability); the bottle adds 250 mB; the dropped lamp holds its oil; it goes out at 0 mB and in water
 @fails CD `fats/WhaleOilLamp` (BLOCK_ENTITY), `fats/WhaleOilLampBlockEntity`, loot table `data/creativedelight/loot_tables/blocks/whale_oil_lamp.json`, `CDConfig.Lamp`
 @jars creativecommon creativedelight
 @from plan_unblocked_batch_1121.md R15 (dairy-fats-and-batter #3)
-@draft the block entity registry probe verb and the loot JSON probe are fixed at the first run
-@reviewed 2026-11-22
-shell grep -A6 "^\[whale_oil_lamp\]" config/creativedelight-common.toml
-shell unzip -p mods/creativedelight-*.jar data/creativedelight/loot_tables/blocks/whale_oil_lamp.json
-look the config block lists the five values; the loot JSON has the copy_nbt Oil -> BlockEntityTag.Oil
+@reviewed 2026-12-04
+> forceload add 1232 1200 1247 1215
+> pbot spawn fo18 1236.5 -60 1206.5 minecraft:overworld survival
+sleep 2
+> setblock 1236 -60 1204 creativedelight:whale_oil_lamp
+> data merge block 1236 -60 1204 {Oil:500}
+> pbot hold fo18 minecraft:flint_and_steel
+> execute if block 1236 -60 1204 creativedelight:whale_oil_lamp[lit=false] run say fo18 placed unlit
+> pbot use fo18 1236 -60 1204 up
+sleep 1
+> execute if block 1236 -60 1204 creativedelight:whale_oil_lamp[lit=true] run say fo18 lit
+> data get entity fo18 SelectedItem
+> pbot hold fo18 creativedelight:whale_oil
+> pbot use fo18 1236 -60 1204 up
+sleep 1
+> data get block 1236 -60 1204 Oil
+> loot spawn 1236.5 -60 1209.5 mine 1236 -60 1204
+sleep 1
+> execute positioned 1236.5 -60 1209.5 run data get entity @e[type=item,limit=1,sort=nearest] Item.tag
+> data merge block 1236 -60 1204 {Oil:1}
+sleep 4
+> execute if block 1236 -60 1204 creativedelight:whale_oil_lamp[lit=false] run say fo18 burned out
+> setblock 1238 -60 1204 creativedelight:whale_oil_lamp[lit=true,waterlogged=true]
+> setblock 1239 -60 1204 minecraft:stone
+> execute if block 1238 -60 1204 creativedelight:whale_oil_lamp[lit=false] run say fo18 water put it out
+expect fo18 placed unlit
+expect fo18 lit
+expect fo18 has the following entity data: .*Damage: 1\b
+expect 1236, -60, 1204 has the following block data: 7[45]\d\b
+expect has the following entity data: \{BlockEntityTag: \{.*Oil: 7[45]\d\b
+expect fo18 burned out
+expect fo18 water put it out
+> kill @e[type=item,x=1236,y=-60,z=1206,distance=..8]
+> fill 1236 -60 1204 1239 -60 1204 minecraft:air
+> pbot remove fo18
+> forceload remove 1232 1200 1247 1215
 
 ## CQ-FO-64 | Whale Oil Lamp burns its oil, goes out, refills, keeps its oil when broken
 @group client

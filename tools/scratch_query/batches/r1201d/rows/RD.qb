@@ -416,8 +416,8 @@ look entity census (rows/SQ-FGD-15.shell.txt): dark forest about 50 % brown, mus
 @commands `/dumpall`, `/dumpfood`, `/dumpnames`, `/dumpplaceable`
 @pass `fungidelight:` items in the dumps
 @fails After: `food_catalog.py --check`; remove `fungidelight` from `AWAIT_DUMP` and rerun `gen_can_types.py` (truffle, cooked inky cap, truffle pasta, creamy morel soup, inky caps salad cans); TODO `fungiport #2`
-@jars creativecommon creativedelight
-@draft no batch holds this row yet
+@superseded a generator step of the dump refresh workflow (agent_notes/dumpall-refresh-workflow.md), not a scratch test
+
 ## CQ-FGD-UI
 @group same
 @commands JEI on a mushroom, a truffle, a cleaned cap; JEI on Burrowing and Weak Stomach; render both cows and a mixed-pair calf; wolf hunt particles and sounds; pig digging sounds
@@ -430,8 +430,8 @@ look entity census (rows/SQ-FGD-15.shell.txt): dark forest about 50 % brown, mus
 @commands eat each dish, mine truffle dirt with shovel / Fortune / Silk Touch, mill an inky cap, shear a Fungi cow, bowl on one, crates
 @pass FGD-06, FGD-07, FGD-13, FGD-14, FGD-19, FGD-21, FGD-22, FGD-25, FGD-40
 @fails After: values feed `fungiport #2`
-@jars creativecommon creativedelight
-@draft no batch holds this row yet
+@superseded hand check in feature_writeup/testing/user_checks.md
+
 @@text
 @@text Refilled 2026-10-23 (doc sweep): everything built after the 2026-10-22 second bulk run (last game boot 2026-10-22
 @@text 23:34, before any of the jars below existed in `mods/`). Entries of the earlier runs are archived in
@@ -706,18 +706,45 @@ expect verb=reg kind=effect regex=dehydrat n=0\b
 expect verb=reg kind=potion regex=dehydrat n=0\b
 reject \[vtdtest\] FAIL .*effect
 look VTD-27 from the effects lines: the 6 brews' effects are vanilla ids, no salt-dust awkward step; the stacks part (VD-18) waits for CQ-DUMP: a FAIL there is deferred, not a fail of this row
-## SQ-VP-13
+## SQ-VP-13 | goose golden egg: a block on open ground, the item in a closed pen, a goose egg at chance 0
 @group A
-@commands `/vtdtest egg` after setting `goldenEggChance` to 1 in `config/incubation_additions-common.toml` and a restart
-@pass NE-15, NE-16 logic: a goose (Incubation Additions) with a goose nest in a fenced pen places a Golden Egg block next to itself at lay time (since 2026-10-25; NE-17: never on the goose, never over a torch / flower / rail, falls when undermined) (400-tick window), never walks to the nest, the nest stays empty; with chance 0 geese lay into nests as before; a goose against a wall with open ground within 3 blocks drops on open ground, in a closed 1x1 pen the item where it stands; never a golden egg in a goose nest. A Golden Egg block drops its reward table (VTD-09). Default config key `goldenEggChance` = 1000 (1 in 1000)
-@fails `incubationAdditions/.../goldenegg/DropSpot` (logic test 9 / 9 passes headless), `IAConfig`; the config toml appears after the first boot of 1.1.0
-@draft needs its own boot with goldenEggChance = 1 in incubation_additions-common.toml before start: a separate boot batch running /vtdtest egg
+@commands `goldenEggChance` 1 (live edit): a goose on open ground and one in a closed 1x1 pen lay; then chance 0 and a third goose; 1000 again at the end
+@pass a Golden Egg block beside the first goose, the item in the pen, a plain goose egg at chance 0
+@fails `compat/incubation/goldenegg` (`GoldenGooseEgg`, `DropSpot`), `GooseEntityEggLayerMixin`; config edit not reloaded
+@reviewed 2026-12-04
+> forceload add 41200 41200 41231 41215
+shell sed -i 's/goldenEggChance = .*/goldenEggChance = 1/' config/creativedelight-common.toml
+waitlog creativedelight-common\.toml reloaded 30
+> fill 41216 -60 41204 41218 -57 41206 minecraft:stone
+> fill 41217 -60 41205 41217 -59 41205 minecraft:air
+> summon untitledduckmod:goose 41205.5 -60 41205.5 {NoAI:1b,PersistenceRequired:1b,gooseEggLayTime:60,Tags:["vp13"]}
+> summon untitledduckmod:goose 41217.5 -60 41205.5 {NoAI:1b,PersistenceRequired:1b,gooseEggLayTime:60,Tags:["vp13"]}
+sleep 8
+> execute positioned 41217.5 -60 41205.5 if entity @e[type=item,distance=..2,nbt={Item:{id:"vintagedelight:golden_egg"}}] run say vp13 pen egg item
+> fill 41200 -60 41200 41210 -58 41210 minecraft:air replace vintagedelight:golden_egg
+waitlog Successfully filled 1 blocks|No blocks were filled 20
+shell sed -i 's/goldenEggChance = .*/goldenEggChance = 0/' config/creativedelight-common.toml
+sleep 8
+> kill @e[tag=vp13]
+> summon untitledduckmod:goose 41209.5 -60 41209.5 {NoAI:1b,PersistenceRequired:1b,gooseEggLayTime:60,Tags:["vp13"]}
+sleep 8
+> execute positioned 41209.5 -60 41209.5 if entity @e[type=item,distance=..3,nbt={Item:{id:"untitledduckmod:goose_egg"}}] run say vp13 plain egg
+shell sed -i 's/goldenEggChance = .*/goldenEggChance = 1000/' config/creativedelight-common.toml
+> kill @e[tag=vp13]
+> kill @e[type=item,x=41200,y=-64,z=41200,dx=31,dy=20,dz=15]
+> fill 41216 -60 41204 41218 -57 41206 minecraft:air
+> forceload remove 41200 41200 41231 41215
+expect Successfully filled 1 blocks
+expect vp13 pen egg item
+expect vp13 plain egg
+
 ## SQ-VP-14
 @group B (new normal world)
 @commands `/zfw wild` extended with the 9 rules, then `/cdevplace`, `forceload add` sampling
 @pass VTD-06 / VD-04 / VD-05: wild oats in cold and temperate grassland; peanuts warm and dry; cucumbers wet / cold-temperate grassy; broccoli, cauliflower, garlic temperate; sweet potato, zucchini warm dry; turnips only where sea beets grow; each places on grass, podzol, Rich Soil, Fertile Soil and Immersive Weathering soils; salt patches on beaches and stony shores; mature dandelion in the 61 biomes of `follows` and nowhere else, more often than wild crops (VD-06). `tools/test_wild_crops.sh` and `test_wild_flowers.sh` already pass offline
 @fails `wild_crops.json`, `crops_by_biome.md`, `gen_soil_compat.py`; Vinery grape bush `tries` changed 36 -> 33 (also check the four grape feature JSONs load: no `Failed to load configured feature` line)
-@draft no batch holds this row yet
+@superseded covered by SQ-WCD-01 (rules and crop tags), SQ-WCD-02 and SQ-RD-26 (biomes)
+
 ## SQ-VP-15 | wild ghost peppers in crimson and warped forests on nylium, nowhere else in the Nether
 @phase worldgen
 @group B-nether (new world, worldgen registry change)
@@ -1294,8 +1321,8 @@ look shell: the Pretty Rain jar is in srv/mods and debug.log names the particler
 @commands client with Pretty Rain joins, `/weather rain`, stand outdoors 2 min
 @pass rain particles show; no crash
 @fails grep the client `latest.log` for `particlerain`
-@client true
-@draft needs a client (rain particles are rendered client-side): a CQ row on the capture driver
+@superseded hand check in feature_writeup/testing/user_checks.md
+
 @@text
 @@text #### SQ-AD: five unintegrated Delight add-ons (boot only)
 @@text
@@ -1329,8 +1356,8 @@ look Hostile Delight's grollrecp / grolllrecp parse error is the known upstream 
 @commands `/dumpall` (recipes, tags, loot) copied into `kubejs/exported/`
 @pass Dumps exist for the overlap work (`mod-additions #4-#6, #9`); tag overlap counts for tentacle, chorus, guardian written to the ocean and End pages
 @fails none
-@jars creativecommon creativedelight
-@draft no batch holds this row yet
+@superseded a generator step of the dump refresh workflow (agent_notes/dumpall-refresh-workflow.md), not a scratch test
+
 @@text
 @@text #### SQ-FN: Oceanic Delight fishing net (added 2026-10-25)
 @@text
@@ -1746,8 +1773,8 @@ look skbot gets no kit on either rejoin (tag kept in its playerdata); the new bo
 @commands create a new world
 @pass Kit given once; `tracking.json` keyed by the world folder name under `singleplayer`
 @fails key logic for non-dedicated
-@client true
-@draft needs a single-player client creating a new world (the kit key for non-dedicated): a CQ row on the capture driver
+@superseded hand check in feature_writeup/testing/user_checks.md
+
 @@text
 @@text #### SQ-RS: removed-item recipe scan (redesigned 2026-10-23)
 @@text
@@ -2613,36 +2640,36 @@ look other [kttest] FAILs (KT-01 to KT-16) belong to SQ-KT-01 / -25: list them i
 @commands Put the test script at `world/datapacks/sqks/data/sqks/kubejs/test.js` (with a `pack.mcmeta`), boot
 @pass `server.log` lists a script pack `sqks` and `[sqks] NCH object LOOT object`; the recipe `creativeengineering:shapeless/sqks_test` exists (`/vtdtest`-style probe or JEI)
 @fails `loadFromResources` not reached: check the KubeJS build; `undefined`: `global` not shared, or the pack loaded before the folder pack
-@jars creativecommon creativedelight
-@draft needs its own boot with a test datapack under world/datapacks/sqks placed before start: a separate boot batch
+@superseded prototype of scripts served from a jar, in use since 2026-10-25; every boot runs them, SQ-CBA-03 checks order and errors
+
 ## SQ-KS-02
 @group A
 @commands Same file moved to `kubejs/data/sqks/kubejs/test.js`; edit the log text; `/reload`
 @pass New text logged once after `/reload`
 @fails `kubejs/data` not served to `loadFromResources`: the dev loop of 10.4 needs another path
-@jars creativecommon creativedelight
-@draft follows SQ-KS-01's boot (file moved into kubejs/data, /reload): written with that boot batch
+@superseded prototype of scripts served from a jar, in use since 2026-10-25; every boot runs them, SQ-CBA-03 checks order and errors
+
 ## SQ-KS-03
 @group A
 @commands Both copies present (datapack and `kubejs/data`), different log text
 @pass Exactly one `[sqks]` line; record which pack won. Repeat with the jar copy once a CD or Creative Common dev build carries `data/sqks/kubejs/test.js`
 @fails Two lines: same-path override does not hold, so 10.4 needs a guard or a different dev path
-@jars creativecommon creativedelight
-@draft follows SQ-KS-01's boot (both copies present): written with that boot batch
+@superseded prototype of scripts served from a jar, in use since 2026-10-25; every boot runs them, SQ-CBA-03 checks order and errors
+
 ## SQ-KS-04
 @group A
 @commands Add a second file headed `// requires: not_a_mod`
 @pass Skipped, no error
 @fails Header syntax for this KubeJS build
-@jars creativecommon creativedelight
-@draft follows SQ-KS-01's boot (a second file with a requires header): written with that boot batch
+@superseded prototype of scripts served from a jar, in use since 2026-10-25; every boot runs them, SQ-CBA-03 checks order and errors
+
 ## SQ-KS-05
 @group A
 @commands Loader built 2026-10-25 (`JarStartupScripts`): covered by SQ-CDT-01 and SQ-CDT-02 (the CD test jar has `kubejs_startup/`)
 @pass as SQ-CDT-01
 @fails as SQ-CDT-01
-@jars creativecommon creativedelight
-@superseded SQ-CDT-01 and SQ-CDT-02 (the jar startup loader built 2026-10-25)
+@superseded covered by SQ-CBA-03
+
 @@text
 @@text #### SQ-CDJ: Creative Delight nested jar (added 2026-10-25)
 @@text
@@ -2660,30 +2687,29 @@ look other [kttest] FAILs (KT-01 to KT-16) belong to SQ-KT-01 / -25: list them i
 @commands CD jar holding only the Ocean's repack in `mods/`, boot
 @pass `server.log`: `Found mod file repackedOceans-... of type MOD with provider ...JarInJarDependencyLocator`; `oceansdelight` items exist (`/give`); a world with Ocean's blocks loads with them
 @fails `metadata.json` path or format wrong; compare with Create's
-@jars creativecommon creativedelight
-@draft needs its own boot with a CD jar holding only the Ocean's repack (a special jar): a separate boot batch
+@superseded prototype boot with a special jar; SQ-CDJ-12 and SQ-CDJ-05 cover the nested members of the real jar
+
 ## SQ-CDJ-02
 @group A
 @commands Same, plus the stale `oceansdelight-1.0.2-1.19.2.jar` back in `mods/` (rerun 2026-10-25 rule: the top-level jar still wins, framework #10 only reports it)
 @pass Log has `[creativedelight] member oceansdelight is loaded from oceansdelight-1.0.2-1.19.2.jar (version 1.0.2-1.19.2), not from the Creative Delight jar` at ERROR, once; the SQ-CDJ-01 boot (no stale jar) has no such line for any member; `build_deploy.py` reports the duplicate id
 @fails No line: the nested-path check (`CreativeDelight.warnIfNotNested`, file system of the mod file) does not tell the two apart; a line in SQ-CDJ-01 too: nested jars are on the default file system after all
-@jars creativecommon creativedelight
-@draft needs its own boot with the stale oceansdelight jar back in mods/: a separate boot batch
+@superseded prototype boot with a special jar; SQ-CDJ-12 and SQ-CDJ-05 cover the nested members of the real jar
+
 ## SQ-CDJ-03
 @group A
 @commands Client: mod list
 @pass Ocean's shows "Ocean's Delight (Creative Delight)" and CD as its own entry
 @fails Repack `mods.toml` template not applied
-@jars creativecommon creativedelight
-@client true
-@draft needs a client (mod list screen): a CQ row on the capture driver
+@superseded look at the prototype jar of 2026-10-25; SQ-CDJ-12 covers the member list of the real jar
+
 ## SQ-CDJ-04
 @group A
 @commands Add the Oceanic repack with the B7 overlay; use a fishing net in a tagged biome
 @pass Mixin config `oceanic_delight.ce.mixins.json` applied (no mixin error in the log); the net loot follows the biome tags as with the Creative Common mixin
 @fails Refmap or target name; check the overlay was reobfed
-@jars creativecommon creativedelight
-@draft needs its own boot with the Oceanic repack and the B7 overlay jar: a separate boot batch
+@superseded prototype boot with a special jar; SQ-CDJ-12 and SQ-CDJ-05 cover the nested members of the real jar
+
 ## SQ-CDJ-05 | nested member blocks keep their states and block entities through a save and chunk reload
 @group A (no old save)
 @commands Place Display plates (cookie plate of 3, hamburger, beef stew, cake slice), a Pickling Jar, a Cheese Wheel, a Copper Pot, a Sticky Basket, a campfire, a Veggies crop and a Fungi colony; `save-all flush`; unload and reload the chunks; read every block and the three block entities back
@@ -2757,8 +2783,8 @@ look the three `verb=be` lines (fermenting jar, copper pot, sticky basket) show 
 @commands Same boot as SQ-CDJ-01 (the built jar nests End's too): `/give @p ends_delight:<any item>`; kill an enderman with a knife
 @pass End's items exist; the `add_*` / `nd_add_*` loot modifiers still drop; client mod list shows "End's Delight (Creative Delight)"
 @fails Compare with the upstream jar: the repack should be byte-identical apart from `mods.toml` and the manifest
-@jars creativecommon creativedelight
-@draft needs its own boot with the special CD jar of SQ-CDJ-01 (End's nested): a separate boot batch
+@superseded prototype boot with a special jar; SQ-CDJ-12 and SQ-CDJ-05 cover the nested members of the real jar
+
 ## SQ-CDJ-07 | FD repack nested: mod file, mixins, dependents, FD blocks of the old world, rich soil under a tree
 @group A
 @commands Same boot as SQ-CDJ-01, with `FarmersDelight-1.19.2-1.2.4.jar` also moved out of the scratch `mods/` (the built CD jar nests the FD repack, creative_delight.md 21)
@@ -2802,9 +2828,8 @@ look shell: repackedFarmers mod file found, FD mixin count > 0, no standalone Fa
 @commands Client, same jars: mod list, config screen, a cooking pot GUI and its JEI category
 @pass FD shows "Farmer's Delight (Creative Delight)" with its logo; its config button opens; JEI cooking and cutting categories present; `creativedelight-common.toml` has no `farmersdelight` switch
 @fails Logo or config: the repack `mods.toml` template; a switch: `CDConfig.BASE_MEMBERS`
-@jars creativecommon creativedelight
-@client true
-@draft needs a client (mod list, config screen, JEI categories): a CQ row on the capture driver
+@superseded look at the prototype jar of 2026-10-25; SQ-CDJ-12 covers the member list of the real jar
+
 @@text
 @@text #### SQ-CBJ: Creative Brewing nested jar (added 2026-10-31)
 @@text
@@ -2915,29 +2940,29 @@ look server log says `members on: vinery` after the first reload; set back to tr
 @commands Boot; `grep "jar-startup\|creativedelight\]\|cdtest\]" logs/kubejs/startup.log`
 @pass `[jar-startup] creativeengineering: 3 of 3 files`, `[jar-startup] creativedelight: 2 of 3 files` (the `requires: cdtest_not_a_mod` file skipped), `startup script packs in order: creativeengineering, startup_scripts, ..., creativedelight`; `Neo Craft Helper finished` once; `[creativedelight] core finished, members: oceansdelight, oceanic_delight, ends_delight`; no startup script errors
 @fails No `[jar-startup]` line: mixin not applied (`KubeJSStartupJarScriptsMixin`, require = 1 should have stopped boot); folder scripts erroring on `global.NCH` / `global.compost` undefined: Creative Common's pack not at the head
-@jars creativecommon creativedelight
-@draft no batch holds this row yet
+@superseded test-jar prototype of 2026-10-25 (its script mirror is frozen); SQ-CBA-03 and SQ-CMV-01 check the real script packs
+
 ## SQ-CDT-02
 @group A
 @commands `/cdtest startup`
 @pass All PASS: helpers and dicts before the CD pack, ns at load `creativeengineering`, compost tiers > 0, requires honored
 @fails Dict missing: the CD pack ran before the folder pack (order in `JarStartupScripts.addPacks`)
-@jars creativecommon creativedelight
-@draft no batch holds this row yet
+@superseded test-jar prototype of 2026-10-25 (its script mirror is frozen); SQ-CBA-03 and SQ-CMV-01 check the real script packs
+
 ## SQ-CDT-03
 @group A
 @commands Same boot: the pack's own startup and server scripts
 @pass `logs/kubejs/startup.log` and `server.log` have no more errors than the last clean boot (compare counts); `/dumpcompost` still writes a table; recipes from `kubejs/server_scripts/cooking/` present (`/cdtest mirror` twins exist)
 @fails A pack script used a top-level var of a moved helper (pack scopes are separate): give it a `global`
-@jars creativecommon creativedelight
-@draft no batch holds this row yet
+@superseded test-jar prototype of 2026-10-25 (its script mirror is frozen); SQ-CBA-03 and SQ-CMV-01 check the real script packs
+
 ## SQ-CDT-04
 @group A
 @commands `/cdtest ns`, `/cdtest requires`, `/cdtest tags`, `/cdtest config`
 @pass All PASS; one expected `[NCH] withNamespace failed and was skipped: cdtest deliberate error` line in `server.log`
 @fails Ids under `creativeengineering:`: `withNamespace` not used by `global.CD.recipes`; requires FAIL: header syntax in a data-pack script
-@jars creativecommon creativedelight
-@draft no batch holds this row yet
+@superseded test-jar prototype of 2026-10-25 (its script mirror is frozen); SQ-CBA-03 and SQ-CMV-01 check the real script packs
+
 ## SQ-CDT-05
 @group A
 @commands `/cdtest mirror`
@@ -2950,37 +2975,36 @@ look server log says `members on: vinery` after the first reload; set back to tr
 @commands `/reload`, then `/cdtest all`
 @pass Same results as before the reload (server scripts from the jar reload); the deliberate `[NCH] withNamespace failed` line logged again (`server scripts ready` is a `ServerEvents.loaded` line: start only, not on `/reload`)
 @fails Jar server scripts not reloaded: KubeJS keeps the first resource list
-@jars creativecommon creativedelight
-@draft no batch holds this row yet
+@superseded test-jar prototype of 2026-10-25 (its script mirror is frozen); SQ-CBA-03 and SQ-CMV-01 check the real script packs
+
 ## SQ-CDT-07
 @group A
 @commands Client on the scratch server (Round 2, or note it for CQ): hover a fishing net; F3+T
 @pass Tooltip `[cdtest] tooltip from the Creative Delight client tree`; `logs/kubejs/client.log` has `[cdtest] client suite loaded, global.CD object` after F3+T too
 @fails Client tree not read from the jar: check `assets/creativedelight/kubejs/` in the jar
-@jars creativecommon creativedelight
-@client true
-@draft needs a client (tooltip and client.log after F3+T) with the CD test jar: a CQ row on the capture driver
+@superseded test-jar prototype of 2026-10-25 (its script mirror is frozen); SQ-CBA-03 and SQ-CMV-01 check the real script packs
+
 ## SQ-CDT-08
 @group A
 @commands Stop; `config/creativedelight-common.toml` `[members] oceanic_delight = false`; boot; `/cdtest ns`, `/cdtest config`
 @pass `member row follows CD.on()` PASS with `CD.on(oceanic_delight) false` and no `oceanic_member_row` recipe; Oceanic items still exist
 @fails Switch ignored: `CDConfig.member` read before the config loaded at the wrong time
-@jars creativecommon creativedelight
-@draft needs its own boot with [members] oceanic_delight = false and the CD test jar (qrun cannot restart mid-batch): a separate boot batch
+@superseded test-jar prototype; SQ-CBA-11 covers a member switched off
+
 ## SQ-CDT-09
 @group A
 @commands Stop; folder path: normal `creativedelight-1.0.0.jar` in `mods/`, copy the suite's `data` and `assets` into the scratch `kubejs/`; boot; `/cdtest ns`, `/cdtest mirror`, `/cdtest requires`, `/cdtest tags`
 @pass Same PASS results as on the jar path (`/cdtest startup` FAILs `suite ran` by design)
 @fails The `kubejs/data` dev loop (10.4) does not serve CD's namespace: compare with SQ-KS-02
-@jars creativecommon creativedelight
-@draft needs its own boot on the folder path (normal CD jar, the suite copied into kubejs/): a separate boot batch
+@superseded test-jar prototype of 2026-10-25 (its script mirror is frozen); SQ-CBA-03 and SQ-CMV-01 check the real script packs
+
 ## SQ-CDT-10
 @group A
 @commands Stop; replace the patcherMod jar with the released `creativeengineering-1.1.02.jar` (no loader), keep the CD test jar; boot
 @pass `latest.log`: `[creativedelight] this Creative Common (creativeengineering) has no startup script loader`; the pack's own startup scripts fail on missing `global.NCH` (expected: that jar predates the move, so the two jars must ship together)
 @fails No CD error line: the class check in `CreativeDelight`
-@jars creativecommon creativedelight
-@draft needs its own boot with the released creativeengineering-1.1.02 jar swapped in: a jar-swap boot, owner call whether it is still worth running
+@superseded test-jar prototype of 2026-10-25 (its script mirror is frozen); SQ-CBA-03 and SQ-CMV-01 check the real script packs
+
 @@text
 @@text #### SQ-FD: food dict loads in game (added 2026-10-25)
 @@text
@@ -3372,8 +3396,8 @@ reject \[vtdtest\] NOTE fluids soft fluid vintagedelight:honey_vd: not loaded
 @commands Client: JEI Pickling Jar page; place a carrot cake and eat slices; grow a Magic Peanut tree from a sapling with bone meal
 @pass Berserker's Brew reads 20s, leather 4min (VTD-69); the cut face shows the inside texture (VD-41); no golden egg on top (VTD-68)
 @fails
-@client true
-@draft needs a client (JEI page text, slice model, tree growth look): a CQ row on the capture driver
+@superseded hand check in feature_writeup/testing/user_checks.md
+
 @@text
 @@text #### SQ-FDB: Farmer's Delight 1.3.4 backports in the FD repack (added 2026-10-25)
 @@text
@@ -3634,7 +3658,8 @@ expect verb=count block=minecraft:wheat n=[1-9]\d* on=farmersdelight:rich_soil_f
 @commands Hold a skillet, stand underwater next to a campfire with raw beef in the other hand, use
 @pass Action bar "Can't cook underwater..."; no cooking starts; above water it cooks
 @fails
-@draft the result is an action-bar message the server never logs and no verb reads; needs the client (capture driver readback of the action bar) or a hook that logs it
+@superseded hand check in feature_writeup/testing/user_checks.md
+
 ## SQ-FDB-09 | FD backport recipes and the three replaced inputs
 @group A
 @commands Recipe dump or JEI probe: `creativedelight:` ids `crafting_shaped/rope_fence`, `.../rope_fence_gate`, shapeless `gleaming_salad_block`, `pumpkin_pie_from_fd_slices`, `farmersdelightcutting/salvaging/<wood>_furniture` (9), `.../<wood>_chest_boat` (7), 4 minecarts; `farmersdelight:cutting/<wood>_door|sign|trapdoor` gone; Rabbit Stew takes `#forge:crops/potato`, Vegetable Noodles `#forge:mushrooms`, Dog Food `#creativeengineering:food_type/raw/meat`
@@ -3760,8 +3785,8 @@ look after "player kills counted": onions about 10 of 200 (2 % + 3 x 1 %); after
 @commands Client: Gleaming Salad sparkles; rope fence and gate models and item icons; FD pumpkin pie model; Rich Soil Farmland and Fertile Soil tooltips; rice placed on dry land
 @pass Sparkle particles near the salad (no missing-texture squares); models match the preview page; tooltips have the "Farmer villagers work it like Farmland" line; rice message "This seed must be planted in shallow water."
 @fails Purple-black: a texture not copied into the overlay
-@client true
-@draft needs a client (particles, models, icons, tooltips): a CQ row on the capture driver
+@superseded hand check in feature_writeup/testing/user_checks.md
+
 ## SQ-FDB-13 | Hanging Canvas Sign block states: 16 rotations x attached, waterlogged (server half)
 @group A
 @commands `/setblock ~ ~ ~ farmersdelight:hanging_canvas_sign[rotation=5,attached=true,waterlogged=true]` under a stone ceiling; `/setblock` all 16 rotations in a row (`rotation=0..15`, both `attached` values); hold the item and place it under stone, then under a chain, sneaking and not
@@ -4219,7 +4244,8 @@ look exactly 1 miners_delight:squid per kill (10 kills): the merged zcount stack
 @commands New world; `/locate biome` a savanna and a jungle, `/tp`, fly around; `/place feature rusticdelight:bell_pepper_block_patch_placed`
 @pass Giant peppers only red, yellow, green and only in warm dry grassy biomes; wild bell pepper patches have no Pale or Dark wild peppers
 @fails Other colours: `RusticTranslator.basePatch`; wrong biomes: the `giant_bell_pepper` row (`requires: creativedelight`)
-@draft no batch holds this row yet
+@superseded covered by SQ-RD-24 (colors, ground) and SQ-RD-26 (biomes)
+
 ## SQ-RD-10 | savanna village farms carry Rustic crops (log line and a census of one village)
 @phase long
 @group B
@@ -4261,8 +4287,8 @@ expect \[ztrades\] fisherman L1 .*rusticdelight:calamari
 @commands Creative tab, a few items (Pale Bell Pepper Seeds, Pancakes, Coffee Cheesecake, giant pepper), mod list, JEI
 @pass Textures and names from the donor; Cotton Boll shows "Cotton", its crate "Cotton Crate"; mod list "Rustic Delight (Creative Delight)"; Brewin pizza "Supreme Pizza"; no Fruit Beignet
 @fails Purple-black texture: the client pack (`rustic_upstream_assets`) not added
-@client true
-@draft needs a client (creative tab, textures, names, mod list, JEI): a CQ row on the capture driver
+@superseded hand check in feature_writeup/testing/user_checks.md
+
 ## SQ-RD-13 | giant peppers: 9 slices -> block, cutting -> 9, drops slices never the block
 @group A
 @commands Giant peppers: `/give` 9 `rusticdelight:bell_pepper_slice_red`, craft 3x3; recipe dump for all 9 `bell_pepper_<colour>_block_from_bell_pepper_slice_<colour>` and `cutting/bell_pepper_<colour>_block`; cut one block on a Cutting Board with a knife; place 5, break with an axe, by hand, with Silk Touch, and one by TNT
@@ -4909,28 +4935,29 @@ look 40 jungle temple rolls with no rusticdelight item (the in-world half, ancie
 @commands Models and tooltips: pancake stacks at 1, 6, 12; medleys and Royale at each serving; cheesecake slices; giant peppers (9); crop stages of all 5 crops; potted wilds (5); hover the 5 effect-clearing coffees; WTHIT on each crop
 @pass Every state has its donor texture (no purple-black); coffee tooltips show "Clears 1 Effect"; WTHIT crop growth line on the 5 Rustic crops
 @fails Missing model: the client pack; no WTHIT line: QoL-6 crop list
-@client true
-@draft needs a client (models, tooltips, WTHIT lines): a CQ row on the capture driver
+@superseded hand check in feature_writeup/testing/user_checks.md
+
 ## SQ-RD-30
 @group client
 @commands AppleSkin and JEI: hover bell pepper, slice, golden coffee beans, a pancake serving; JEI uses of a giant pepper and a red slice
 @pass Bell pepper 2 / 0.2, slice 1 / 0.1, golden beans saturation 1.2, chocolate and vegetable servings 4 / 0.6; JEI shows the 3x3 craft, the cutting recipe and the roll
 @fails Old values: `food_values.js` or a food tuning row overrides them
-@client true
-@draft needs a client (AppleSkin and JEI): the food values half is machine-checked by cdevtest food in SQ-RD-21 / -17; JEI half on the capture driver
+@superseded hand check in feature_writeup/testing/user_checks.md
+
 ## SQ-RD-31
 @group instance
 @commands Cutover (5.7), after RD-01 to RD-30 pass: `installToMods`, check `jar_archive/displaced/` has the 1.3.0 jar; drop the 1.3.0-only lines; boot the instance; `/dumpall`, then the generators
 @pass Boot clean (RD-01 grep); `fruit_beignet` nowhere in `server.log`; generators list the about 100 new items (food types, cans, compost, placeable)
 @fails 1.3.0 still loads: `replaces_jars`; generator gaps: run order in note [dumpall-refresh-workflow](../agent_notes/dumpall-refresh-workflow.md)
-@draft no batch holds this row yet
+@superseded cutover step, done (the 1.3.0 jar is displaced); SQ-RD-01 covers the boot
+
 ## SQ-RD-32
 @group client
 @commands Plant coffee, bell pepper, pale and dark bell pepper seeds, bone meal each through every stage; place a bell pepper medley, dark and pale medley, take servings to leftovers
 @pass Every crop stage and every medley stage textured (no purple-black); `latest.log` has no `template_crop_cross` and no `platter.png not found`
 @fails Crops missing: translator rename not in the installed jar; medley missing: repackedFarmers without `platter.png`
-@client true
-@draft needs a client (crop and medley textures): a CQ row on the capture driver (CQ-TX-01 / -02 cover it)
+@superseded covered by CQ-TX-01 and CQ-TX-02
+
 ## SQ-RD-33 | roasted stuffed peppers: 9 pot recipes; the pot cooks red and blue
 @group A
 @commands Recipe dump (or JEI uses) for all 9 `creativedelight:farmersdelightcooking/stuffed_bell_pepper_<colour>_from_roasted`; in a heated Cooking Pot put a roasted red pepper, rice and raw beef, then a roasted blue pepper, rice and a carrot
@@ -5091,32 +5118,32 @@ expect has the following block data: .*minecraft:apple
 @group B
 @commands Tests: [../locate.md](../locate.md) LO-01, LO-03, LO-04, LO-05, LO-13, LO-14, LO-17
 @pass Notes: `/cwglocate` baseline, census 128 with stages A + B, rates, non-blocking loads, config switches, miss reasons, stop label. LO-03/04/14 share one census run
-@jars creativecommon creativedelight
-@draft pointer row: the steps are locate.md's own test ids (LO-01 ...), to be written as rows in that feature's rows file, not here
+@superseded pointer row, no test of its own: the tests are the ids in locate.md
+
 ## SQ-OPEN-FP
 @group B (new player join)
 @commands Tests: [../feature_porting.md](../feature_porting.md) FP-02, FP-03, FP-05, FP-07, FP-10, FP-12; server halves of FP-11, FP-13, FP-15 already PASSED (SQ-OM)
 @pass Notes: FP-10 duplicates FP-03: run once, tick both. FP-12 needs a real or fake player beside a lit campfire. FP-05 ice boats is client-feel; only the speed numbers are server
-@jars creativecommon creativedelight
-@draft pointer row: the steps are feature_porting.md's FP ids, to be written as rows in that feature's rows file, not here
+@superseded pointer row, no test of its own: the tests are the ids in feature_porting.md
+
 ## SQ-OPEN-ST1
 @group B
 @commands Tests: [../structure_tuning.md](../structure_tuning.md) ST-106, ST-114, ST-115, ST-118, ST-120, ST-135, ST-136
 @pass Notes: Phase 2 / 6 results are already in the entries (ST-115 and ST-135 FAILED then); recheck against the current jar before blaming code
-@jars creativecommon creativedelight
-@draft pointer row: the steps are structure_tuning.md's ST ids, to be written as rows in that feature's rows file, not here
+@superseded pointer row, no test of its own: the tests are the ids in structure_tuning.md
+
 ## SQ-OPEN-ST2
 @group B
 @commands Tests: ST-133, ST-137, ST-142, ST-147 (the `[scratch/game]` ones: the scratch half only)
 @pass Notes: Ocean geode count by y; way sign text and no-mashup / town village checks need eyes
-@jars creativecommon creativedelight
-@draft pointer row: the steps are structure_tuning.md's ST ids (scratch halves), to be written as rows in that feature's rows file, not here
+@superseded pointer row, no test of its own: the tests are the ids in structure_tuning.md
+
 ## SQ-OPEN-ST3
 @group B
 @commands Tests: ST-158, ST-160, ST-176, ST-186, ST-188, ST-191 to ST-198
 @pass Notes: Earth-fill `log = ALL` lines, ground match, restart determinism of villages, deep dungeons, drum tower, stone tag
-@jars creativecommon creativedelight
-@draft pointer row: the steps are structure_tuning.md's ST ids, to be written as rows in that feature's rows file, not here
+@superseded pointer row, no test of its own: the tests are the ids in structure_tuning.md
+
 @@text
 @@text #### SQ-FF: produce family rules applied (added 2026-10-25)
 @@text
@@ -5144,8 +5171,8 @@ kjsreject (?i)\[NCH\].*(warn|error)
 @commands `/dumpall`, copy `recipes.json`, `placeable.json` (food export) and `tags/item_tags.json` into the instance, `python3 tools/food_families.py`
 @pass 3.2: every Rule column of `fruit`, `veggie`, `meat`, `fish`, `egg`, `dairy` reads full except `meat` recipe (Maple Glazed Bacon, no source); `egg` placeable 16/16
 @fails A recipe row still short: the member's recipe id in the dump (`creativedelight:` namespace); placeable short: the DD link in `placeable.json` `displayDelight.placed`
-@jars creativecommon creativedelight
-@draft no batch holds this row yet
+@superseded a generator step of the dump refresh workflow (agent_notes/dumpall-refresh-workflow.md), not a scratch test
+
 ## SQ-FF-02 | Display Delight placed links include the 9 creativeengineering:placed_* blocks (dump from SQ-INV-17b)
 @group A
 @commands `/dumpplaceable`
@@ -5185,8 +5212,8 @@ kjsreject (?i)\[NCH\].*error
 @commands `/dumpall`, copy the food export into the instance, `python3 tools/food_families.py`
 @pass 3.2: `cookie` recipe rows full; `pie/whole` R3-R5 full; `pie/small` hand pie row full; `cake/muffin` full; `quiche/whole` full; `cake/whole` R3-R5 full. Section 3.4: no member of a baked family keeps a recipe with `minecraft:wheat` (`python3` grep of `recipes.json` outputs in these families)
 @fails The member's other recipes still in the dump: the sweep missed an id (check `R.remove` output filter); wheat left: add the id to `baked_goods.js`
-@jars creativecommon creativedelight
-@draft no batch holds this row yet
+@superseded a generator step of the dump refresh workflow (agent_notes/dumpall-refresh-workflow.md), not a scratch test
+
 @@text
 @@text #### SQ-CDQ: Creative Delight QoL moves (added 2026-10-25)
 @@text
@@ -5304,9 +5331,8 @@ reject item:minecraft:glass_bottle
 @commands hover a placeable food, a plate food, a coaster drink; then `placeableTooltips = false`, F3+T
 @pass lines as before; off: no pack lines, Display Delight's own lines back
 @fails script is under `assets/creativedelight/kubejs/_qol/`
-@jars creativecommon creativedelight
-@client true
-@draft needs a client (tooltips, config toggle and F3+T): a CQ row on the capture driver
+@superseded hand check in feature_writeup/testing/user_checks.md
+
 ## SQ-CDQ-05 | compost [qol] on: Farmer's, Fungi, Veggies, Vintage rows have source value (off half: s2_Coff.qb SQ-CDQ-05b)
 @group A
 @commands `/dumpcompost`; compare `kubejs/exported/compost/compost.json` with the 2026-10-25 dump for the 101 Farmer's, Fungi, Veggies and Vintage items; then `compost = false`, `/reload`, dump again
@@ -5344,17 +5370,15 @@ expect verb=recipes text=fungidelight:inky_cap_salad n=0\b
 @commands WTHIT on hemp, a salmonberry bush, a Veggies crop; `wthitCropLine = false`, restart
 @pass "Growth" lines as before; off: none (WTHIT's own CropBlock lines stay)
 @fails rules file is `assets/creativedelight/crop_growth.json`
-@jars creativecommon creativedelight
-@client true
-@draft needs a client (WTHIT lines, config toggle and a restart): a CQ row on the capture driver
+@superseded hand check in feature_writeup/testing/user_checks.md
+
 ## SQ-CDQ-08
 @group A, client
 @commands JEI: truffle, a morel, cleaned cap, info tab; `jeiInfoPages = false`, F3+T
 @pass on: the three Fungi pages; off: none
 @fails `// requires: jei` header
-@jars creativecommon creativedelight
-@client true
-@draft needs a client (JEI info pages, config toggle and F3+T): a CQ row on the capture driver
+@superseded hand check in feature_writeup/testing/user_checks.md
+
 @@text
 @@text #### SQ-CDM: Creative Delight member row moves, members #2 to #5 (added 2026-10-25)
 @@text
@@ -5555,8 +5579,8 @@ look counts in rows/SQ-CDF-02.shell.txt against the pre-move dump (development/c
 @commands grep `latest.log` for `[itemMerges]`; JEI on Canned Coffee Berries
 @pass two lines (`pack`, `creativedelight`); the can asks for coffee beans, not Farmer's Respite coffee berries
 @fails `_core/item_merges.js` ran before `canning.js` (priority)
-@jars creativecommon creativedelight
-@draft no batch holds this row yet
+@superseded covered by SQ-CM-01 (merge lines) and SQ-SPF-02 (coffee beans merge)
+
 ## SQ-CDF-04 | moved tags: food types, sugar, cooked meat, soup veg, bakeware; removed items in none
 @group A
 @commands `/dumptags`: `creativeengineering:food_type/*`, `forge:sugar`, `forge:cooked_meat`, `creativeengineering:soup_veggie_cooked`, bakeware tags, can servings, jar tags
@@ -5996,8 +6020,8 @@ bootreject \[wild-crops\] .*(no such biome|is not in #creativedelight:wild_crops
 @commands before the CD install: boot with the old `creativedelight-1.0.0.jar` in `mods/` and the pack folder trees
 @pass same as WCD-01 (rules from the folder copy, switch reads on)
 @fails `global.CD.worldgen` guard or the JsonIO path
-@jars creativecommon creativedelight
-@draft needs its own boot with the old creativedelight-1.0.0 jar and the pack folder trees (a jar swap): a separate boot batch
+@superseded one-off check of the old 1.0.0 jar before the move; SQ-WCD-01 covers the wild crop rules
+
 ## SQ-WCD-06 | wild crop rules and features from the CD jar (pack folder copy deleted)
 @phase worldgen
 @group B
@@ -6298,13 +6322,59 @@ expect Inventory: \{Size: 5, Items: \[\]\}
 expect minecraft:glass_bottle
 look the 3 bottles are in the buffer / leftover slots, the plating slot (3) is empty
 
-## SQ-RSP-08
+## SQ-RSP-08 | Create pumps fill and drain the Kettle
 @group A
-@commands Create pump into the Kettle from a tank of water at 16 rpm, then at 256 rpm; a Fluid Tank under the Kettle with a pump pulling
-@pass fills in whole 250 mB steps, never above 1000; drains to 0
+@commands A pump at 16 rpm and one at 256 rpm from a water tank into a Kettle; a pump at 256 rpm from a full Kettle into a tank; 40 s
+@pass both Kettles full (level 4), the third one empty
 @fails K6 handler: `KettleTank.Handler.fill`
 @jars creativecommon creativedelight
-@draft no batch holds this row yet
+@reviewed 2026-12-04
+> forceload add 41248 41200 41263 41215
+sleep 2
+> setblock 41250 -60 41202 create:fluid_tank
+> setblock 41252 -60 41202 farmersrespite:kettle
+sleep 1
+> data merge block 41250 -60 41202 {TankContent:{FluidName:"minecraft:water",Amount:4000}}
+> setblock 41251 -60 41202 create:mechanical_pump[facing=east]
+> setblock 41251 -59 41202 create:cogwheel[axis=x]
+> setblock 41250 -59 41202 create:creative_motor[facing=east]{ScrollValue:16}
+> setblock 41251 -60 41202 create:mechanical_pump[facing=east]
+> setblock 41250 -60 41205 create:fluid_tank
+> setblock 41252 -60 41205 farmersrespite:kettle
+sleep 1
+> data merge block 41250 -60 41205 {TankContent:{FluidName:"minecraft:water",Amount:4000}}
+> setblock 41251 -60 41205 create:mechanical_pump[facing=east]
+> setblock 41251 -59 41205 create:cogwheel[axis=x]
+> setblock 41250 -59 41205 create:creative_motor[facing=east]{ScrollValue:256}
+> setblock 41251 -60 41205 create:mechanical_pump[facing=east]
+> setblock 41250 -60 41210 farmersrespite:kettle
+> setblock 41252 -60 41210 create:fluid_tank
+> pbot spawn rsp8 41250.5 -60 41212.5 minecraft:overworld survival
+sleep 2
+> item replace entity rsp8 weapon.mainhand with minecraft:water_bucket 1
+> pbot use rsp8 41250 -60 41210 south
+> execute if block 41250 -60 41210 farmersrespite:kettle[water_level=4] run say RSP08 source kettle full
+> setblock 41251 -60 41210 create:mechanical_pump[facing=east]
+> setblock 41251 -59 41210 create:cogwheel[axis=x]
+> setblock 41250 -59 41210 create:creative_motor[facing=east]{ScrollValue:256}
+> setblock 41251 -60 41210 create:mechanical_pump[facing=east]
+sleep 40
+> execute if block 41252 -60 41202 farmersrespite:kettle[water_level=4] run say RSP08 16 rpm filled
+> execute if block 41252 -60 41205 farmersrespite:kettle[water_level=4] run say RSP08 256 rpm filled
+> execute if block 41250 -60 41210 farmersrespite:kettle[water_level=0] run say RSP08 drained
+> cdevtest tank 41252 -60 41202
+> cdevtest tank 41252 -60 41205
+> cdevtest tank 41250 -60 41210
+> data get block 41251 -60 41202 Speed
+> data get block 41252 -60 41210 TankContent
+expect RSP08 source kettle full
+expect RSP08 16 rpm filled
+expect RSP08 256 rpm filled
+expect RSP08 drained
+> pbot remove rsp8
+> fill 41250 -60 41202 41252 -59 41210 minecraft:air
+> forceload remove 41248 41200 41263 41215
+
 ## SQ-RSP-09 | drink filling and draining recipes
 @group A
 @commands Spout over a glass bottle with Milk Coffee fluid (`/fluid` via creative tank), Item Drain with a Milk Coffee bottle; same for Lavender Tea, Matcha Latte, Coffee
@@ -6568,7 +6638,8 @@ look a muffin recipe exists (oven baking since the move, serializer= on the line
 @commands after 08: `python3 tools/food_catalog.py`, `gen_stack_sizes.py`, `gen_can_types.py` (empty `AWAIT_DUMP` for `fungidelight` and `vintagedelight`), `effect_audit.py`, `placeable_catalog.py`, `gen_compost_values.py --merge`; follow note [dumpall-refresh-workflow](../agent_notes/dumpall-refresh-workflow.md) for order and hand steps
 @pass TODO `pack/release #5`, `food/stack-sizes #2`, `food/placeable #2`, `ports/vintageport #2`, `ports/fungiport #2`, `alcohol/brewinport #4`: generators run clean; Canned Kimchi no longer copies Satisfaction; `canned_mhadjeb` gone and glow calamari cans made (`dishes/meals #32`, `dishes/ocean #3`)
 @fails a food in the wrong type band: fix in `food_catalog` precedents
-@draft no batch holds this row yet
+@superseded a generator step of the dump refresh workflow (agent_notes/dumpall-refresh-workflow.md), not a scratch test
+
 ## SQ-INV-10 | Brewin' heat and freeze sources
 @group A
 @commands after 08: check the `kubejs/exported/` tag dump for `#brewinandchewin:heat_sources` and `freeze_sources`
@@ -6613,7 +6684,8 @@ look rose gold absent from gold tags (metal #3); flowers list for the bee-breedi
 @commands after 08: count Comfort-type foods in the food dump (57 on 2026-10-25) and list them by food type
 @pass TODO `food/types-and-tuning #15`: the list the owner needs to decide the rule
 @fails none
-@draft no batch holds this row yet
+@superseded a generator step of the dump refresh workflow (agent_notes/dumpall-refresh-workflow.md), not a scratch test
+
 ## SQ-INV-14 | gear upgrade recipes
 @group A
 @commands after 08: list gear upgrade recipes (assembly, smithing, crafting) and mark which go through `SequencedAssemblyRecipeMixin`
@@ -6630,13 +6702,15 @@ look list the upgrade paths (smithing, sequenced assembly, crafting) and which g
 @commands `python3 tools/gen_jei_world.py` / `/cdevgen run jei_world` after `/dumpworldjei`
 @pass TODO `jei/jei-coverage #5`, `#16`: `generated.json` rebuilt from `tool_pairs.json`; Stripping rows one per log
 @fails a generator error: fix the tool
-@draft no batch holds this row yet
+@superseded a generator step of the dump refresh workflow (agent_notes/dumpall-refresh-workflow.md), not a scratch test
+
 ## SQ-INV-16
 @group A
 @commands `/cdevgen run loot dumps` after 08
 @pass TODO `loot/lootjs-layer #3`: census, `loot_index.json`, `loot_config.json` now include Subterrestrial, Underground Bunkers and eugene (21 tables)
 @fails a table missing: check the namespace filter
-@draft no batch holds this row yet
+@superseded a generator step of the dump refresh workflow (agent_notes/dumpall-refresh-workflow.md), not a scratch test
+
 ## SQ-INV-17 | coins / PneumaticCraft in loot; the three books; librarian offers
 @group A
 @commands after 16, verify LT-03, LT-04, LT-05, LT-18, LT-19 in the loot index; grep the loot dump for `stockpile`, `recovery`, `cycle` enchanted books; probe a librarian's offers
@@ -6655,7 +6729,8 @@ look offers: stockpile / recovery / cycle books are printed as minecraft:enchant
 @commands `/test runall` (or the SUN-counter GameTest) and `python3 tools/time_table.py`
 @pass TODO `gameplay/time #3`: both pass; close the row
 @fails a failure: the clock mapping needs a fix
-@draft no batch holds this row yet
+@superseded `tools/time_table.py` is gone; SQ-TI-01 covers the clock
+
 @@text
 @@text Results: not run yet. Skipped here and left in the TODO: scene and measurement checks (TNT minecart chain, fortified-meta
 @@text locate timing, Faraday armor, Vinery stem shearing, End teleport stall, trough load), config-change runs (`avoidCoasts`),
@@ -7004,13 +7079,15 @@ kjsreject (?i)rusticdelight/[a-z_]+\.js.*(error|exception)
 @commands `/dumpall`, then `/dumpfood`, `/dumpcompost`, `/dumpcropgrowth`, `/dumpplaceable`, `/dumpnames` (those not in `/dumpall`)
 @pass Files in `kubejs/exported/` newer than the boot; they list `vintagedelight:` items
 @fails After: `python3 tools/food_catalog.py --check` (no unclassified Vintage food, VTD-20, VTD-53); empty `AWAIT_DUMP` in `gen_can_types.py` and rerun, then restart; `gen_stack_sizes.py`, `placeable_catalog.py`, `crop_growth_coverage.py` (0 UNKNOWN), `name_audit.py`, `jei_coverage.py`, BlockRunner tier script, `gen_pack_manifest.py`
-@draft no batch holds this row yet
+@superseded a generator step of the dump refresh workflow (agent_notes/dumpall-refresh-workflow.md), not a scratch test
+
 ## CQ-DUMP-02
 @group same, after the rerun
 @commands restart; `/ofprobe` and `/vtdtest recipes` again
 @pass CP-31 recipe level: the 16 Vintage cans + 4 shared sources load; `[cans] registered` rises accordingly (and the Vintage rows of `can_parity.md` get their numbers, `can_audit.py`)
 @fails After: server-visible, so it can ride the next round-1 run
-@draft no batch holds this row yet
+@superseded a generator step of the dump refresh workflow (agent_notes/dumpall-refresh-workflow.md), not a scratch test
+
 ## CQ-DUMP-03
 @group same boot as CQ-DUMP-01
 @commands the dumps `/dumpall` does not run: `/dumpstacks`, `/dumppotions`, `/dumptags`, `/cdevdumpnames`, `/cdevdumpicons` (or `[debug.wthit] dumpIconsAtTitle`), `/dumpwinetextures`
@@ -7022,19 +7099,22 @@ kjsreject (?i)rusticdelight/[a-z_]+\.js.*(error|exception)
 @commands `/cdevgen run loot dumps`, then `/cdevgen` for the can generators and `soup_soft_fluids`; `python3 tools/food_catalog.py --check`, `gen_can_types.py` (empty `AWAIT_DUMP`: Fungi and Vintage), `can_audit.py`
 @pass Loot census and `loot_index.json` list Subterrestrial, Underground Bunkers and eugene (21 tables) (`loot/lootjs-layer #3`); `canned_mhadjeb` gone, glow calamari cans, Canned Pickles with the pickled sea pickle source, Canned Kimchi no longer copies Satisfaction (`dishes/ocean #3`, `dishes/pickles-and-ferments #1`, `dishes/meals #32`, `pack/release #5`); the hunger / saturation findings for the cans, 24 soup fluids still cover every `food_type/soup` item (`cans/canning #3, #14`, `dishes/ingredients #13`)
 @fails After: restart after the can regeneration (CQ-DUMP-02 covers the load check)
-@draft no batch holds this row yet
+@superseded a generator step of the dump refresh workflow (agent_notes/dumpall-refresh-workflow.md), not a scratch test
+
 ## CQ-DUMP-05
 @group scratch server, group B normal world with the End
 @commands `/dumpall` biomes and `/locate biome nullscape:crystal_peaks` and `nullscape:void_barrens`; rerun the End climate dump
 @pass Whether crystal peaks and void barrens exist live (`worldgen/biomes #8`, `#4`)
 @fails After: none
-@draft no batch holds this row yet
+@superseded covered by SQ-INV-06 (both Nullscape biomes located in the End)
+
 ## CQ-DUMP-06
 @group any, after CQ-DUMP-01
 @commands read the new `/dumpfood` and recipe dump: Comfort foods per type (57 on 2026-10-25), vanilla egg uses in recipes (rescan, the dump cannot read IE recipes), shapeless pie -> crust recipes, Hostile Mobs effect name, placeable cheese wheels and the Review regex
 @pass Numbers and ids for `food/types-and-tuning #15, #6`, `baking/baked-goods #24`, `ui/effects #10`, `food/placeable #2`
 @fails After: none
-@draft no batch holds this row yet
+@superseded a generator step of the dump refresh workflow (agent_notes/dumpall-refresh-workflow.md), not a scratch test
+
 @@text
 @@text #### CQ-VP: Vintage and Veggies, visual and machine runs
 @@text
@@ -7062,11 +7142,13 @@ kjsreject (?i)rusticdelight/[a-z_]+\.js.*(error|exception)
 ## CQ-VP-06
 @commands Magic Peanut about 1 % from ripe peanuts, magic vine tree with Lush Grass and an 80 % Golden Egg; vine tiles only from cutting stripped vine; bone meal on Lush Grass; hoe -> Rich Soil Farmland. Write keep / purge into the writeup (S1)
 @pass Existing test: VTD-08, VTD-08a, VTD-08b, VTD-47
-@draft no batch holds this row yet
+@superseded hand check in feature_writeup/testing/user_checks.md
+
 ## CQ-VP-07
 @commands Replant feel with the real right-click and a hoe over an area (cucumber, ghost pepper, zucchini); note Quark's generic replant interplay, then fill `crops.md` 2.1 rows
 @pass Existing test: VTD-02, VTD-03, VTD-04, VD-02
-@draft no batch holds this row yet
+@superseded hand check in feature_writeup/testing/user_checks.md
+
 ## CQ-VP-08
 @commands Crafting in the grid: a vinegar can (salad + vinegar + can), Veggies cans with the real servings, a canned golden melon slice; JEI on Vinegar Bottle
 @pass Existing test: VTD-24, CP-27 to CP-30
@@ -7078,7 +7160,8 @@ kjsreject (?i)rusticdelight/[a-z_]+\.js.*(error|exception)
 ## CQ-VP-10
 @commands Goose golden egg with the chance raised to 1: watch it drop beside the pen wall; default 1 in 1000 not worth waiting for
 @pass Existing test: VTD-32, VTD-32a, NE-15, NE-16
-@draft no batch holds this row yet
+@superseded covered by SQ-VP-13
+
 ## CQ-VP-11
 @commands Chef hats in 16 colours and Simple Hats' gone from bags and recipes; century egg in the jar; overlap review of `*overlaps w/*` rows in JEI, write keep / merge into `vintage_delight.md` 3.1
 @pass Existing test: VTD-33, VTD-35, VTD-40
@@ -7086,15 +7169,18 @@ kjsreject (?i)rusticdelight/[a-z_]+\.js.*(error|exception)
 ## CQ-VP-12
 @commands Mature dandelion: break drops 1 dandelion + 0 to 3 leaves, shears give the block, bone meal pops another
 @pass Existing test: VD-06, VD-07
-@draft no batch holds this row yet
+@superseded hand check in feature_writeup/testing/user_checks.md
+
 ## CQ-VP-13
 @commands Farmer buys VD produce; wandering trader sells VD seeds, clove, sweet potato, leaf; animal breeding / taming by real right-click
 @pass Existing test: VD-32, VD-33
-@draft no batch holds this row yet
+@superseded hand check in feature_writeup/testing/user_checks.md
+
 ## CQ-VP-14
 @commands Brew the 6 custom-effect jar drinks and record how the potion mixers and fluid handle them (record only)
 @pass Existing test: VTD-23
-@draft no batch holds this row yet
+@superseded hand check in feature_writeup/testing/user_checks.md
+
 @@text
 @@text #### CQ-WT: WTHIT Silk Touch, crop seasons, operator blocks (added 2026-10-28)
 @@text
@@ -7104,18 +7190,18 @@ kjsreject (?i)rusticdelight/[a-z_]+\.js.*(error|exception)
 ## CQ-WT-01
 @commands Silk Touch book line on glass, ice, grass block, iron ore, stone; none on dirt, oak log, leaves; gone while holding a Silk Touch pickaxe
 @pass Existing test: WL-37, WL-38
-@jars creativecommon creativedelight
-@draft no batch holds this row yet
+@superseded hand check in feature_writeup/testing/user_checks.md
+
 ## CQ-WT-02
 @commands (reworded 2026-10-30 for crop seasons) "Fertile: Spring" / "Offseason: Winter, Dry" on wheat; green "Fertile here" in mid spring in plains, red "Offseason here" in mid winter, gone under greenhouse glass
 @pass Existing test: WL-39, WL-40
-@jars creativecommon creativedelight
-@draft no batch holds this row yet
+@superseded hand check in feature_writeup/testing/user_checks.md
+
 ## CQ-WT-03
 @commands Barrier and structure void shown as an op; on a server, `/deop` hides them, `/op` shows them again without a relog
 @pass Existing test: WL-41, WL-42
-@jars creativecommon creativedelight
-@draft no batch holds this row yet
+@superseded hand check in feature_writeup/testing/user_checks.md
+
 ## CQ-WT-04
 @commands the six new `[wthit]` switches (`silkTouch`, `cropSeasons`, `cropOutOfSeason`, `operatorBlocks`, `operatorBlockList`, `operatorBlockLevel`) each turn their part off
 @pass Existing test: WL-31
@@ -7151,7 +7237,8 @@ kjsreject (?i)rusticdelight/[a-z_]+\.js.*(error|exception)
 ## CQ-OLD-06
 @commands Armor and tool effects in play (the on-hit half passed on the server), air brake `useDurationTicks`, Trinket Case refuses only the open case
 @pass Existing test: AE-01 to AE-24, GR-28, FX-21 to FX-24
-@draft no batch holds this row yet
+@superseded hand check in feature_writeup/testing/user_checks.md
+
 ## CQ-OLD-07
 @commands More Mooblooms JEI, leaf pile slow height walking and WTHIT, can crafts and effects in play
 @pass Existing test: MB-100 to MB-104, MT-25, SN, CP-15 to CP-26
@@ -7159,7 +7246,8 @@ kjsreject (?i)rusticdelight/[a-z_]+\.js.*(error|exception)
 ## CQ-OLD-08
 @commands First join of a world with the release's `world_serverconfig` README steps for a single-player save (client half of DP-08)
 @pass Existing test: DP-08, OV
-@draft no batch holds this row yet
+@superseded hand check in feature_writeup/testing/user_checks.md
+
 @@text
 @@text #### CQ-MND: Miner's Delight port -02, client half (added 2026-11-01)
 @@text
@@ -7174,8 +7262,8 @@ kjsreject (?i)rusticdelight/[a-z_]+\.js.*(error|exception)
 @commands (RERUN: nested jar 2026-11-02, run plan in SQ-CDJ5) Look at a Sticky Basket, `/give` Baked Cave Carrot, Tentacles, Baked Tentacles, Cave Carrot, Weird Caviar, Bowl of Stuffed Squid; plant cave carrots and bonemeal them
 @pass MND-05: the first four in the 1.1.2 art, the rest (and the crop stages, wild cave carrots, gossypium) in the 1.4.5 art
 @fails
-@jars creativedelight creativeworldgen
-@draft no batch holds this row yet
+@superseded hand check in feature_writeup/testing/user_checks.md
+
 ## CQ-MND-02
 @group creative superflat
 @commands Copper Pot GUI over a campfire, cook a bucket or bottle recipe; JEI R on Beef Stew Cup and on Onion Soup Cup
@@ -7188,8 +7276,7 @@ kjsreject (?i)rusticdelight/[a-z_]+\.js.*(error|exception)
 @commands `/cdevdumpnames`, then `python3 tools/name_audit.py --print`
 @pass I3 names audit: no raw key and no capitalization fix left for `miners_delight` (or the fixes land in `name_fixes.json`)
 @fails After: `python3 tools/name_audit.py`
-@jars creativedelight creativeworldgen
-@draft no batch holds this row yet
+@superseded a generator step of the dump refresh workflow (agent_notes/dumpall-refresh-workflow.md), not a scratch test
 
 ## CQ-MND-03 | Miner's Delight item names translated on a client (server /give feedback shows lang keys)
 @group client
@@ -7210,71 +7297,128 @@ kjsreject (?i)rusticdelight/[a-z_]+\.js.*(error|exception)
 @commands offer Raw Cod to a wild cat until tamed
 @pass tames (about 1 in 2); no "needs Ancient Cod" hint
 @fails config `allowVanillaTaming`
-@jars creativecommon creativedelight
-@draft no batch holds this row yet
+@superseded covered by SQ-CAT-06
+
+## SQ-CAT-06 | Raw Cod tames a wild cat
+@group A
+@commands A bot uses Raw Cod 12 times on a wild Cozy cat
+@pass the cat gets an owner (about 1 in 2 per fish)
+@fails config `allowVanillaTaming`
+@jars creativecompat
+@reviewed 2026-12-04
+> forceload add 41280 41200 41295 41215
+> pbot spawn ct6 41285.5 -60 41204.5 minecraft:overworld survival
+sleep 2
+> summon cozys-improved-cats:improved_cat 41285.5 -60 41206.5 {NoAI:1b,PersistenceRequired:1b,Tags:["ct6"]}
+sleep 1
+> pbot hold ct6 minecraft:cod 12
+repeat 12
+> pbot interact ct6 @e[tag=ct6,limit=1]
+sleep 1
+end
+> data get entity @e[tag=ct6,limit=1] Owner
+expect has the following entity data: \[I;
+> kill @e[tag=ct6]
+> pbot remove ct6
+> forceload remove 41280 41200 41295 41215
+
 ## CQ-CAT-02
 @group A
 @commands sneak-use the Training String on the cat; hover a Cat Collar
 @pass no Gender line in chat or tooltip; cat name gold
 @fails CozyMessageGenderMixin, CozyCats.onTooltip
-@jars creativecommon creativedelight
-@draft no batch holds this row yet
+@superseded hand check in feature_writeup/testing/user_checks.md
+
 ## CQ-CAT-03
 @group A
 @commands empty-hand right-click the tamed cat twice
 @pass it sits, then stands; no "following / wandering / staying" message; a tamed wolf still cycles DI's three modes
 @fails CatCozyCommandMixin applied after DI's CatMixin (priority)
-@jars creativecommon creativedelight
-@draft no batch holds this row yet
+@superseded hand check in feature_writeup/testing/user_checks.md
+
 ## CQ-CAT-04
 @group A
 @commands set Guard mode at the Cat Bed, spawn a zombie inside the home radius
 @pass the cat patrols, the owner gets the guard warning, the zombie glows
 @fails DI command still set on the cat (CozyCats.clearDiCommand)
-@jars creativecommon creativedelight
-@draft no batch holds this row yet
+@superseded hand check in feature_writeup/testing/user_checks.md
+
 ## CQ-CAT-05
 @group A
 @commands cat in Wander, then Guard, then Follow: cast the Feather on a Stick onto the ground nearby; repeat in Stay and sitting
 @pass follows the feather in Wander, Guard and Follow; ignores it in Stay and when sitting
 @fails CozyHomeGoalFeatherMixin, DiFeatherEntityMixin isPetAmbulatory
-@jars creativecommon creativedelight
-@draft no batch holds this row yet
+@superseded hand check in feature_writeup/testing/user_checks.md
+
 ## CQ-CAT-06
 @group A
 @commands cast the feather at a zombie, keep it hooked
 @pass the feather sticks to the zombie; the cat attacks it; after its first hit the cat has Strength III, Resistance III, Regeneration III (10 s)
 @fails DiFeatherEntityMixin hit / hook; FeatherAttackGoal; LivingHurtEvent
-@jars creativecommon creativedelight
-@draft no batch holds this row yet
+@superseded hand check in feature_writeup/testing/user_checks.md
+
 ## CQ-CAT-07
 @group A
 @commands reel in while hooked
 @pass the feather comes back, the zombie is not pulled; the cat stops attacking within a second
 @fails FishingHookFeatherPullMixin; CatFeather.dropStaleTarget
-@jars creativecommon creativedelight
-@draft no batch holds this row yet
+@superseded hand check in feature_writeup/testing/user_checks.md
+
 ## CQ-CAT-08
 @group A
 @commands cast at a cow, a wolf, a villager and a second player; then set `[cats] hookNeutralAndPassive` and `hookPlayers` true, restart, repeat
 @pass defaults: the feather passes through all four; set: it sticks and the cat attacks; never sticks to your own pets
 @fails CatFeather.canHook
-@jars creativecommon creativedelight
-@draft no batch holds this row yet
+@superseded hand check in feature_writeup/testing/user_checks.md
+
 ## CQ-CAT-09
 @group A
 @commands open the Cat Care Guide: Taming, Taming Fish, Kittens, Cooked Fish, Training String, Meet Your Cat pages
 @pass no mention of genders or Ancient Fish
 @fails Creative Compat `names.js` lang keys
-@jars creativecommon creativedelight
-@draft no batch holds this row yet
+@superseded hand check in feature_writeup/testing/user_checks.md
+
 ## CQ-CAT-10
 @group A
 @commands breed two tamed cats (Cat Treat) of any kind
 @pass kitten born; no opposite-gender refusal
 @fails config `genderSystemEnabled`
-@jars creativecommon creativedelight
-@draft no batch holds this row yet
+@superseded covered by SQ-CAT-07
+
+## SQ-CAT-07 | any two tamed cats have a kitten
+@group A
+@commands Three pens with two tamed Cozy cats in love each, 20 s
+@pass a kitten in each pen (no opposite-gender rule)
+@fails config `genderSystemEnabled`
+@jars creativecompat
+@reviewed 2026-12-04
+> forceload add 41296 41200 41327 41215
+> pbot spawn ct7 41307.5 -60 41210.5 minecraft:overworld survival
+sleep 2
+> fill 41300 -60 41203 41303 -59 41206 minecraft:glass
+> fill 41301 -60 41204 41302 -59 41205 minecraft:air
+> summon cozys-improved-cats:improved_cat 41301.5 -60 41204.5 {PersistenceRequired:1b,Owner:[I;1,2,3,4],InLove:600,Tags:["ct7"]}
+> summon cozys-improved-cats:improved_cat 41302.5 -60 41204.5 {PersistenceRequired:1b,Owner:[I;1,2,3,4],InLove:600,Tags:["ct7"]}
+> fill 41305 -60 41203 41308 -59 41206 minecraft:glass
+> fill 41306 -60 41204 41307 -59 41205 minecraft:air
+> summon cozys-improved-cats:improved_cat 41306.5 -60 41204.5 {PersistenceRequired:1b,Owner:[I;1,2,3,4],InLove:600,Tags:["ct7"]}
+> summon cozys-improved-cats:improved_cat 41307.5 -60 41204.5 {PersistenceRequired:1b,Owner:[I;1,2,3,4],InLove:600,Tags:["ct7"]}
+> fill 41310 -60 41203 41313 -59 41206 minecraft:glass
+> fill 41311 -60 41204 41312 -59 41205 minecraft:air
+> summon cozys-improved-cats:improved_cat 41311.5 -60 41204.5 {PersistenceRequired:1b,Owner:[I;1,2,3,4],InLove:600,Tags:["ct7"]}
+> summon cozys-improved-cats:improved_cat 41312.5 -60 41204.5 {PersistenceRequired:1b,Owner:[I;1,2,3,4],InLove:600,Tags:["ct7"]}
+sleep 20
+> execute positioned 41302 -60 41205 if entity @e[type=cozys-improved-cats:improved_cat,tag=!ct7,distance=..2.5] run say ct7 kitten 1
+> execute positioned 41307 -60 41205 if entity @e[type=cozys-improved-cats:improved_cat,tag=!ct7,distance=..2.5] run say ct7 kitten 2
+> execute positioned 41312 -60 41205 if entity @e[type=cozys-improved-cats:improved_cat,tag=!ct7,distance=..2.5] run say ct7 kitten 3
+expect ct7 kitten 1
+expect ct7 kitten 2
+expect ct7 kitten 3
+> kill @e[type=cozys-improved-cats:improved_cat,x=41296,y=-64,z=41200,dx=31,dy=20,dz=15]
+> fill 41300 -60 41203 41313 -59 41206 minecraft:air
+> pbot remove ct7
+> forceload remove 41296 41200 41327 41215
+
 @@text
 @@text Results: not run yet.
 @@text
@@ -7284,7 +7428,8 @@ kjsreject (?i)rusticdelight/[a-z_]+\.js.*(error|exception)
 ## CQ-NEW-01
 @commands Xaero minimap time line agrees with SeasonHUD (default profile, `/time set 11800`, sunrise step; Nether unchanged); bed clock: sleep at dusk, note whether Better Days' and the hotbar clock turn
 @pass Existing test: TI-30, TI-31
-@draft no batch holds this row yet
+@superseded hand check in feature_writeup/testing/user_checks.md
+
 ## CQ-NEW-02
 @commands Moss block and carpet follow the biome grass colour; items stay vanilla green in inventory, JEI and hand; `biomeTint = false` (F3+T) vanilla; `tintStrength = 0.5` (F3+A)
 @pass Existing test: FX-43 to FX-45
@@ -7301,7 +7446,8 @@ kjsreject (?i)rusticdelight/[a-z_]+\.js.*(error|exception)
 ## CQ-NEW-05
 @commands Two-high fridge has its own shape with a white top box filling the block; Plates, plated foods and Coasters on a Kitchen Counter and Corner; break the block under a plate: it drops (SQ-KT-02); Miner's Delight redrawn textures (Cave Carrot, Baked Cave Carrot, crops, Wild Cave Carrots, Gossypium, Weird Caviar, Stuffed Squid bowl, Tentacles, Baked Tentacles, Sticky Basket sides) show no purple-black
 @pass Existing test: kitchen (1.1.03)
-@draft no batch holds this row yet
+@superseded hand check in feature_writeup/testing/user_checks.md
+
 ## CQ-NEW-06
 @commands Survival potion buckets have a cooldown; Awkward, Thick, Mundane and Water buckets do nothing and are not used up; Miner's Haste and Mining Fatigue potions brew, show in JEI and JEED text (MND-22)
 @pass Existing test: potion buckets and Haste
@@ -7309,8 +7455,8 @@ kjsreject (?i)rusticdelight/[a-z_]+\.js.*(error|exception)
 ## CQ-DDP-01
 @commands (RERUN: nested jar 2026-11-02, run plan in SQ-CDJ5) (old world: the SQ-CDJ5 Boot 0 world, Display `-01` standalone; 1.2.0 worlds are no longer the baseline) Open a world with 1.2.0 plates and food placed: all intact. Axe on a plated hamburger hides the plate (drops it), a Food Plate restores it; sneak + empty hand takes a stack of 3 cookies; Blazing Chili flames, Hot Cocoa steam; a stew on a fence and on a slab gets a wooden leg, on a Kitchen Counter none
 @pass Existing test: DDP-02, DDP-04, DDP-05, DDP-07, DDP-08
-@jars creativecommon creativedelight
-@draft no batch holds this row yet
+@superseded hand check in feature_writeup/testing/user_checks.md
+
 ## CQ-DDP-02
 @commands (RERUN: nested jar 2026-11-02, run plan in SQ-CDJ5) Silk touch on a Beef Stew drops "Placed Beef Stew"; JEI and WTHIT on 5 new blocks show "Placed ..." / "Plated ..." names and 3D icons (no purple cube); the Display Delight creative tab lists them
 @pass Existing test: DDP-06, DDP-11

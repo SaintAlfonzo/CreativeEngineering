@@ -35,7 +35,24 @@ look counts near seed 49, crop 14, sapling 37, fungi_sapling 23, water 11, vine 
 
 ## CQ-PT-01
 @group client
-@commands PT-01 to PT-06 in plantable.md 4
-@pass one dark green line per item as listed; none on the PT-06 items
+@commands Tooltip text of 13 plants (PT-01 to PT-05 in plantable.md 4)
+@pass each shows its plant line; the items of PT-06 without one are checked by SQ-PT-01
 @fails `plantable_tooltip.js`; the tags (SQ-PT-01)
-@draft no batch holds this row yet
+@client true
+@reviewed 2026-12-04
+do {"macro": "clean_shot"}
+do {"tooltip_text": "minecraft:wheat_seeds", "expect": "Seed Item"}
+do {"tooltip_text": "farmersdelight:rice", "expect": "Seed Item"}
+do {"tooltip_text": "minecraft:carrot", "expect": "Plantable Crop"}
+do {"tooltip_text": "minecraft:sweet_berries", "expect": "Plantable Crop"}
+do {"tooltip_text": "minecraft:oak_sapling", "expect": "Sapling"}
+do {"tooltip_text": "minecraft:mangrove_propagule", "expect": "Sapling"}
+do {"tooltip_text": "minecraft:red_mushroom", "expect": "Fungi Sapling"}
+do {"tooltip_text": "minecraft:crimson_fungus", "expect": "Fungi Sapling"}
+do {"tooltip_text": "minecraft:kelp", "expect": "Water Plant"}
+do {"tooltip_text": "minecraft:lily_pad", "expect": "Water Plant"}
+do {"tooltip_text": "minecraft:vine", "expect": "Vine"}
+do {"tooltip_text": "minecraft:sugar_cane", "expect": "Vertical Crop"}
+do {"tooltip_text": "minecraft:bamboo", "expect": "Vertical Crop"}
+do {"macro": "clean_shot_end"}
+

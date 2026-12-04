@@ -532,10 +532,12 @@ look trader offers are vanilla (no pack trade ids, [wandering_trader] enabled = 
 @commands Armor Trims smithing table with a trim template and armor, creative inventory opens quickly; Immersive Portals: build a Nether portal and walk through; Heartstone render with a portal in view
 @pass no stall opening the trims list; portal and Heartstone render together without crash
 @fails `ArmorTrimsLargeItemListsMixin`, Heartstone priority
-@draft no batch holds this row yet
+@superseded hand check in feature_writeup/testing/user_checks.md
+
 ## CQ-CCO-03
 @group client, `full`
 @commands Nock Enough Arrows whistle arrow; Quark teleport; Create Gravity with a falling block in the overworld; WorldEdit `//wand` `//set`
 @pass all four behave as the server rows (SQ-CCO-03, -07 to -09)
 @fails the matching mixin
-@draft no batch holds this row yet
+@superseded covered by the server rows SQ-CCO-03, -07, -08 and -09
+

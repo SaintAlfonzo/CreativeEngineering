@@ -13,14 +13,21 @@
 @@table world
 ## CQ-JT-01
 @group creative superflat
-@commands latest.log: `[jei_world] N rows in 19 tabs`, no `[jei_world]` warnings, no mixin warning for `JeiFluidTankScaleMixin` or `IEConcreteSetTimeMixin`; world join time against the last run (Block Dyeing now 2177 rows)
-@pass Existing test: JW-02, JW-21
-@draft no batch holds this row yet
+@commands join a world, read the log since boot (JW-02)
+@pass `[jei_world] N rows in 19 tabs`; no `[jei_world]` warning, no failed `JeiFluidTankScaleMixin` or `IEConcreteSetTimeMixin`
+@reviewed 2026-12-04
+bootexpect \[jei_world\] \d+ rows in 19 tabs
+bootreject \[jei_world\] (can't|add:|.*(bad nbt|rest dropped))
+bootreject (JeiFluidTankScaleMixin|IEConcreteSetTimeMixin).*(fail|Invalid|Exception)
+bootreject (fail|Invalid|Exception).*(JeiFluidTankScaleMixin|IEConcreteSetTimeMixin)
+bootreject sample_syringe: JEI world rows not added
+
 ## CQ-JT-02
 @group same
 @commands Stripping, Soap Washing, Block Dyeing pages (Oak Log, Soap, Red Dye uses): one log per page, soap cycles, dyed sails drawn as sails
 @pass Existing test: JW-19, JW-20, JW-21
-@draft no batch holds this row yet
+@superseded hand check in feature_writeup/testing/user_checks.md
+
 ## CQ-JT-03
 @group same
 @commands Page every world tab: no Barrier icons, blocks drawn (frosted ice, candle cake, tall seagrass, crops), Budding "Nothing" slot; mobs drawn turning in Mob Transformations / Mob Bottling / Jar Storage, MCA egg fallback
@@ -30,12 +37,14 @@
 @group same
 @commands Uses of a Healing potion: Jar Storage and Jar Fluids rows per potion, red jar; Jar Storage icon is the jar with a faucet
 @pass Existing test: JW-24, JW-25, JW-10
-@draft no batch holds this row yet
+@superseded hand check in feature_writeup/testing/user_checks.md
+
 ## CQ-JT-05
 @group same
 @commands Notes and titles: "Cut with a knife / shears", Lava Interactions, Burning text fits; Tipped Arrows / Potion Buckets / Seasoning arrows
 @pass Existing test: JW-26, JC-30
-@draft no batch holds this row yet
+@superseded hand check in feature_writeup/testing/user_checks.md
+
 ## CQ-JT-06
 @group same
 @commands Fluid tanks: 250 mB clearly part-filled (LOG); switch `[jei] fluidAmountScale` to SQRT and LINEAR and back

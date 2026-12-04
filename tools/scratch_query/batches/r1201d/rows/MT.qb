@@ -57,16 +57,14 @@ look sheep: mutton, no wool; golems: iron ingots; stone count below 25
 @commands a bell (meeting point) at 820 -60 700 with villagers; summon 5 iron golems (`PlayerCreated:0b`) and kill them within 10 minutes; make the villagers want a golem (3 villagers panicking near a zombie, or gossip at the bell); repeat with `PlayerCreated:1b` golems by a second bell 200 blocks away
 @pass after the 5 deaths no iron golem appears near the first bell for 24000 ticks while the villagers panic; after the cooldown one does; the second bell's village summons normally; `data/creativecompat_golem_cooldown.dat` holds the first village after `/save-all`
 @fails `GolemCooldown` death listener (`isPlayerCreated`), meeting point POI lookup (64 blocks), `VillagerGolemCooldownMixin` not canceling
-@draft villager golem summoning needs panicking or sleeping villagers over game time; write the steps with /cdevtest tickwarp and a POI-ready bell when a runner picks it up
+@superseded runnable row SQ-MT-03 in batches/r1203/w1_gameplay.qb (2026-12-03)
 
 ## CQ-MT-01 | boats on ice: blue ice, packed ice, ice each slower than vanilla, in that order; walking unchanged
 @group client
 @commands a straight 200-block road of each of ice, packed ice, blue ice; row a boat along each and note top speed (F3 or timing 100 blocks); walk and sprint on each; then `[boat_friction] enabled = false` (restart) and repeat once on blue ice
 @pass with the config on: ice slowest, packed ice faster, blue ice fastest, blue ice clearly below its off-config speed; walking and sprinting feel the same with the config on and off; dropped items slide as before
 @fails `BoatIceFrictionMixin` (`Boat#getGroundFriction`) not applied on the client (the rider's client moves the boat; both sides need the config)
-@owner true
-@draft rowing a boat 200 blocks per ice kind and judging that walking and sprinting feel the same, plus a restart with the key off: owner playtest (the server half is SQ-MT-01)
-@reviewed 2026-11-16
+@superseded hand check in feature_writeup/testing/user_checks.md
 
 @@section 2
 @@title SQ-MT Squid and cachalot whales, 2026-11-24 ([mob_block_tweaks.md](../mob_block_tweaks.md) 2.10, MT-63 to MT-65; [plan_wave1_publish.md](../plan_wave1_publish.md) W17, TODO `creative-compat-publish #9`)

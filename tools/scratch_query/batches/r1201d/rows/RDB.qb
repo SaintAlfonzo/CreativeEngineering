@@ -42,7 +42,8 @@ look recipes, loot_tables and items SAME; the only tag differences are the allow
 @commands Rerun SQ-RD-08, -10, -11, -22 (open FAIL), -24, -26 and SQ-RDX-01 to -14
 @pass Same results as their last run (-22 may stay FAIL, not a regression)
 @fails Compare with the last run record
-@draft a rerun list, not a row: run `qrun.py run OUT feature_writeup/testing/rows/RD.qb RES --rows SQ-RD-08,SQ-RD-10,SQ-RD-11,SQ-RD-22,SQ-RD-24,SQ-RD-26` and the SQ-RDX rows; this row holds no steps of its own
+@superseded rerun list without steps; the SQ-RD and SQ-RDX rows stand alone
+
 ## SQ-RDB-04
 @phase worldgen
 @group B

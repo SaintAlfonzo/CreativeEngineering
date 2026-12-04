@@ -113,4 +113,5 @@ look reads 1-2 differ (qa near), reads 3-4 equal (qa 128 blocks above, same chun
 @commands Four bots as suite G04 (perf_suite.md), JFR, `perf_report.py` against `perf/suite/g1/reports/G04.summary.json`
 @pass No `TemptByWhistleGoal` above 0.1%; `Bee.m_8119_` share lower than 5.9%; MSPT mean below 50.1
 @fails Whistle samples remain: tracker set not empty (leak); bees unchanged: few bees below y 32 this run, record the bee heights
-@draft a perf-suite measurement (four bots, JFR, perf_report.py against G04.summary.json), run by tools/perf/session, not a qrun row; the bot and tick parts would come from the suite, not /cdevtest
+@superseded perf suite comparison (suite G04), not a row
+

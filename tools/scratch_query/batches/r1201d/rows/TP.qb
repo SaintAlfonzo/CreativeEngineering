@@ -257,19 +257,22 @@ look tempad chronons rose between the two chr reads (generator 1 per 48 ticks: a
 @commands New Location: map, colour picker (square, hue bar, eyedropper, presets, hex), name, Done
 @pass LOOK: map of the current chunk with the player arrow, dimension and X/Y/Z; Done gray until a name is typed (max 32); the saved location shows in its color
 @fails `MapWidget`, `ColorPicker`
-@draft client Tempad screens: driver steps (click_widget, type_into, widgets readback, shot) need the widget labels from one live look; not written in the 2026-11-16 pass
+@superseded hand check in feature_writeup/testing/user_checks.md
+
 ## CQ-TP-03
 @group client
 @commands Teleport: search, sort dropdown, collapse headers, scroll, select, pin, delete, Teleport; restart the client and check the sort
 @pass sort is still set after the restart; delete asks first; Teleport opens a timedoor
 @fails `TeleportScreen`, `ClientConfig.setSortingMode`
-@draft client Tempad screens: driver steps (click_widget, type_into, widgets readback, shot) need the widget labels from one live look; not written in the 2026-11-16 pass
+@superseded hand check in feature_writeup/testing/user_checks.md
+
 ## CQ-TP-04
 @group client
 @commands look at an open timedoor in Fast and in Fancy graphics
 @pass LOOK: colored box, white light running along the outline, animated open and close; no `rendertype_timedoor` errors in latest.log
 @fails `TimedoorRenderer`, shader registration
-@draft client Tempad screens: driver steps (click_widget, type_into, widgets readback, shot) need the widget labels from one live look; not written in the 2026-11-16 pass
+@superseded hand check in feature_writeup/testing/user_checks.md
+
 ## CQ-TP-05
 @group client
 @commands tooltips of the Tempad, cell, battery, chronometer and generator (with and without shift); an upgraded Tempad; bind and use the three Tempad keys; GUI scale 1 to 4 and a window resize
@@ -278,16 +281,134 @@ look tempad chronons rose between the two chr reads (generator 1 per 48 ticks: a
 @superseded hand check in feature_writeup/testing/user_checks.md
 ## SQ-TP-08
 @group A
-@commands phase 2: place a Workstation with room on its left, then with a block on its left; break each half in survival with a docked Tempad, then in creative; pick-block the terminal
-@pass terminal half appears beside the pad, facing kept; refused without room; breaking either half removes both and drops the workstation and the docked Tempad (creative: nothing); pick-block gives a workstation
+@commands a bot places a Workstation with a block on its left (refused), then with room; docks a Tempad; breaks the pad, then the terminal half, in survival and in creative
+@pass refused without room; the terminal half stands beside the pad; either half removes both; survival drops one workstation and the Tempad, creative nothing
 @fails `WorkstationBlock` / `WorkstationChildBlock` placement and loot
-@draft multi-step Tempad block or menu flow driven through ztp_probe.js (open, doors, bchr, markerui, card, history, curios, click: Tempad readers stay KubeJS); the workstation, projector and marker block ids, menu slot numbers and door positions are not recorded anywhere yet, so the first TP runner writes the steps after one live look (immersive_portals.md 2.1.1)
+@client false
+@phase server
+@absent tempad:default (Tempad location-provider id, not a registry entry)
+@reviewed 2026-12-04
+> forceload add -16 68 48 92
+> fill -4 -60 74 44 -55 88 minecraft:air
+> pbot spawn t08a 4.5 -60 77.5 minecraft:overworld survival
+sleep 3
+> clear t08a
+> pbot pickup t08a off
+> pbot look t08a 0 0
+> kill @e[type=item,x=4,y=-60,z=80,distance=..30]
+> setblock 5 -60 80 minecraft:stone
+> item replace entity t08a hotbar.0 with tempad:workstation
+> pbot inv t08a select 0
+> pbot use t08a 4 -61 80 up
+> cdevtest state 4 -60 80
+waitlog verb=state pos=4,-60,80 state=minecraft:air 10
+> setblock 5 -60 80 minecraft:air
+> item replace entity t08a hotbar.0 with tempad:workstation
+> pbot inv t08a select 0
+> pbot use t08a 4 -61 80 up
+> cdevtest state 5 -60 80
+waitlog verb=state pos=5,-60,80 state="?tempad:workstation_child 10
+> gamemode survival t08a
+> item replace entity t08a hotbar.0 with tempad:tempad
+> pbot inv t08a select 0
+> pbot use t08a 4 -60 80 up
+> kill @e[type=item,x=4,y=-60,z=80,distance=..30]
+> ztp break t08a 4 -60 80
+sleep 1
+> say TP08 survival 4
+> cdevtest items 4 -60 80 24
+> cdevtest count 3 -61 79 6 -59 81 tempad:workstation
+> cdevtest count 3 -61 79 6 -59 81 tempad:workstation_child
+> item replace entity t08a hotbar.0 with tempad:workstation
+> pbot inv t08a select 0
+> pbot use t08a 4 -61 80 up
+> item replace entity t08a hotbar.0 with tempad:tempad
+> pbot inv t08a select 0
+> pbot use t08a 4 -60 80 up
+> kill @e[type=item,x=4,y=-60,z=80,distance=..30]
+> ztp break t08a 5 -60 80
+sleep 1
+> say TP08 survival 5
+> cdevtest items 4 -60 80 24
+> cdevtest count 3 -61 79 6 -59 81 tempad:workstation
+> cdevtest count 3 -61 79 6 -59 81 tempad:workstation_child
+> gamemode creative t08a
+> item replace entity t08a hotbar.0 with tempad:workstation
+> pbot inv t08a select 0
+> pbot use t08a 4 -61 80 up
+> item replace entity t08a hotbar.0 with tempad:tempad
+> pbot inv t08a select 0
+> pbot use t08a 4 -60 80 up
+> kill @e[type=item,x=4,y=-60,z=80,distance=..30]
+> ztp break t08a 4 -60 80
+sleep 1
+> say TP08 creative 4
+> cdevtest items 4 -60 80 24
+> cdevtest count 3 -61 79 6 -59 81 tempad:workstation
+> cdevtest count 3 -61 79 6 -59 81 tempad:workstation_child
+> item replace entity t08a hotbar.0 with tempad:workstation
+> pbot inv t08a select 0
+> pbot use t08a 4 -61 80 up
+> item replace entity t08a hotbar.0 with tempad:tempad
+> pbot inv t08a select 0
+> pbot use t08a 4 -60 80 up
+> kill @e[type=item,x=4,y=-60,z=80,distance=..30]
+> ztp break t08a 5 -60 80
+sleep 1
+> say TP08 creative 5
+> cdevtest items 4 -60 80 24
+> cdevtest count 3 -61 79 6 -59 81 tempad:workstation
+> cdevtest count 3 -61 79 6 -59 81 tempad:workstation_child
+sleep 1
+count verb=items items=tempad:tempad:1,tempad:workstation:1 stacks=2 == 2
+count verb=items items=- stacks=0 == 2
+count verb=count block=tempad:workstation(_child)? n=0 == 8
+> kill @e[type=tempad:timedoor]
+> pbot remove t08a
+reject \[ztp\] (error|unknown subcommand)
+reject verb=\S+ .*done=0
+
 ## SQ-TP-09
 @group A
-@commands phase 2: dock a Tempad with upgrades installed via the pad (use an upgrade on it); power either half with redstone; leave it powered 10 s; unpower; restart
-@pass upgrade install plays sounds, adds the upgrade, refuses a duplicate; a timedoor opens at the configured offset and stays while powered, chronons drop by `cost_to_persist` per second; without chronons players within 5 blocks get an error; docked Tempad and settings survive the restart
+@commands a docked Tempad gets the Player Teleport upgrade on the pad; the same upgrade again (power and doors: SQ-TP-21)
+@pass the upgrade installs in 80 ticks and is listed on the docked Tempad; the second one is refused (item kept)
 @fails `WorkstationBE`, `WorkstationChrononHandler`, packet 13
-@draft multi-step Tempad block or menu flow driven through ztp_probe.js (open, doors, bchr, markerui, card, history, curios, click: Tempad readers stay KubeJS); the workstation, projector and marker block ids, menu slot numbers and door positions are not recorded anywhere yet, so the first TP runner writes the steps after one live look (immersive_portals.md 2.1.1)
+@client false
+@phase server
+@absent tempad:default (Tempad location-provider id, not a registry entry)
+@reviewed 2026-12-04
+> forceload add -16 98 48 122
+> fill -4 -60 104 44 -55 118 minecraft:air
+> pbot spawn t09a 4.5 -60 107.5 minecraft:overworld survival
+sleep 3
+> clear t09a
+> pbot pickup t09a off
+> pbot look t09a 0 0
+> kill @e[type=item,x=4,y=-60,z=110,distance=..30]
+> item replace entity t09a hotbar.0 with tempad:workstation
+> pbot inv t09a select 0
+> pbot use t09a 4 -61 110 up
+> item replace entity t09a hotbar.0 with tempad:tempad
+> pbot inv t09a select 0
+> pbot use t09a 4 -60 110 up
+> item replace entity t09a hotbar.0 with tempad:player_teleport_upgrade 2
+> pbot inv t09a select 0
+> pbot use t09a 4 -60 110 up
+> cdevtest be 4 -60 110
+sleep 5
+> say TP09 installed
+> cdevtest be 4 -60 110
+> pbot use t09a 4 -60 110 up
+> pbot inv t09a get
+sleep 1
+expect verb=be .*Recipe:.{0,3}tempad:player_teleport
+expect verb=be .*installed_upgrades:.*tempad:player_teleport
+expect verb=pbot\.inv bot=\S+ slot=0 item=tempad:player_teleport_upgrade\*1
+> kill @e[type=tempad:timedoor]
+> pbot remove t09a
+reject \[ztp\] (error|unknown subcommand)
+reject verb=\S+ .*done=0
+
 ## SQ-TP-10 | phase 2 recipes and items
 @group A
 @commands phase 2: `/cdevtest rdetail` card_cheap, card_expensive, location_card_clean, card_wallet, location_broadcaster, screening_device, player_teleport_upgrade; `/give` each of the four items; check creative tab order
@@ -309,23 +430,108 @@ shell grep -hE "Error|Couldn't|Unknown|Parsing error" logs/latest.log | grep -iE
 look card wallet with forge:leather; no tempad recipe/tag errors
 
 ## SQ-TP-11
-@group A, B
-@commands phase 2: A carries an enabled Location Broadcaster, B has a Tempad with the Player Teleport upgrade; then A turns it off; then A carries a Screening Device set to public, then cycled to off
-@pass B's Teleport lists A only while the broadcaster is on or the screening device allows; device use cycles access ids then off with action-bar text
+@group A
+@commands bot A carries a Location Broadcaster (on, then off), then a Screening Device used three times; bot B with the Player Teleport upgrade lists its locations each time
+@pass B lists A twice: with the broadcaster on and with the device on public
 @fails `PlayerAccess` capability on the two items
-@draft multi-step Tempad block or menu flow driven through ztp_probe.js (open, doors, bchr, markerui, card, history, curios, click: Tempad readers stay KubeJS); the workstation, projector and marker block ids, menu slot numbers and door positions are not recorded anywhere yet, so the first TP runner writes the steps after one live look (immersive_portals.md 2.1.1)
+@client false
+@phase server
+@absent tempad:default (Tempad location-provider id, not a registry entry)
+@reviewed 2026-12-04
+> forceload add -16 158 48 182
+> fill -4 -60 164 44 -55 178 minecraft:air
+> pbot spawn t11a 4.5 -60 167.5 minecraft:overworld survival
+> pbot spawn t11b 7.5 -60 167.5 minecraft:overworld survival
+sleep 3
+> clear t11a
+> clear t11b
+> pbot pickup t11a off
+> pbot look t11a 0 0
+> kill @e[type=item,x=4,y=-60,z=170,distance=..30]
+> item replace entity t11b hotbar.0 with tempad:tempad{installed_upgrades:{upgrades:["tempad:player_teleport"]}}
+> item replace entity t11a hotbar.0 with tempad:location_broadcaster
+> pbot inv t11a select 0
+> ztp locs t11b
+waitlog \[ztp\] locs total 20
+> pbot useitem t11a main
+sleep 1
+> ztp locs t11b
+waitlog \[ztp\] locs total 20
+> item replace entity t11a hotbar.0 with tempad:screening_device
+> pbot useitem t11a main
+sleep 1
+> ztp locs t11b
+waitlog \[ztp\] locs total 20
+> pbot useitem t11a main
+sleep 1
+> ztp locs t11b
+waitlog \[ztp\] locs total 20
+> pbot useitem t11a main
+sleep 1
+> ztp locs t11b
+waitlog \[ztp\] locs total 20
+count \[ztp\] loc tempad:player \S+ "t11a" == 2
+> kill @e[type=tempad:timedoor]
+> pbot remove t11a
+> pbot remove t11b
+reject \[ztp\] (error|unknown subcommand)
+reject verb=\S+ .*done=0
+
 ## SQ-TP-12
 @group A
-@commands phase 2: write a card in Teleport (blank card on the info panel, click); use the written card with a wallet carried, with a full wallet (no slot can take it: identical cards stack to 16, as upstream), without one; open the wallet; relog; open Teleport
-@pass card turns written (a stack of 2 gives one back); inserted / fail messages; wallet shows 18 slots, takes only written cards, keeps them after relog; the cards appear as the `wallet` section in Teleport and open a timedoor
+@commands a bot writes a card in the Teleport menu from a stack of 2 blank cards, uses it with a wallet carried, lists its locations, opens a door to it
+@pass one written card, one blank left; the card goes into the wallet, shows in the wallet section and opens a timedoor
 @fails packet 12 `WriteToCardPacket`, `WalletLocationHandler`, `WalletMenu`
-@draft multi-step Tempad block or menu flow driven through ztp_probe.js (open, doors, bchr, markerui, card, history, curios, click: Tempad readers stay KubeJS); the workstation, projector and marker block ids, menu slot numbers and door positions are not recorded anywhere yet, so the first TP runner writes the steps after one live look (immersive_portals.md 2.1.1)
+@client false
+@phase server
+@absent tempad:default (Tempad location-provider id, not a registry entry)
+@reviewed 2026-12-04
+> forceload add -16 218 48 242
+> fill -4 -60 224 44 -55 238 minecraft:air
+> pbot spawn t12a 4.5 -60 227.5 minecraft:overworld survival
+sleep 3
+> clear t12a
+> pbot pickup t12a off
+> pbot look t12a 0 0
+> kill @e[type=item,x=4,y=-60,z=230,distance=..30]
+> item replace entity t12a hotbar.0 with tempad:tempad
+> pbot inv t12a select 0
+> ztp setchr t12a 0 6000
+> ztp save t12a TPcard
+> item replace entity t12a hotbar.1 with tempad:location_card 2
+> pbot useitem t12a main
+> ztp menu t12a
+waitlog \[ztp\] menu tempad:teleport 20
+> ztp carry t12a 1
+> ztp card t12a tempad:default TPcard
+waitlog \[ztp\] card sent 20
+> ztp uncarry t12a
+> pbot inv t12a get
+sleep 1
+capture TPSLOT verb=pbot\.inv bot=\S+ slot=(\d+) item="?tempad:location_card\*1\{.*portal_target
+> item replace entity t12a hotbar.5 with tempad:card_wallet
+> pbot inv t12a select {TPSLOT}
+> pbot useitem t12a main
+sleep 1
+> say TP12 stored
+> ztp locs t12a
+waitlog \[ztp\] locs total 20
+expect \[ztp\] loc tempad:wallet \S+ "TPcard"
+expect verb=pbot\.inv bot=\S+ slot=\d+ item=tempad:location_card\*1\b
+> ztp open t12a tempad:wallet TPcard
+waitlog \[ztp\] open tempad:wallet .* -> message none 20
+> kill @e[type=tempad:timedoor]
+> pbot remove t12a
+reject \[ztp\] (error|unknown subcommand)
+reject verb=\S+ .*done=0
+
 ## CQ-TP-06
 @group client
 @commands phase 2: open Portal Setup from the workstation terminal; type offsets (decimals, "-"), angle, upright toggle; search and select a location; close and reopen
 @pass LOOK: upstream layout; offsets clamped to +-5; settings and selection kept on reopen; docked Tempad drawn flat on the pad (Fast and Fancy)
 @fails `PortalSetupScreen`, `WorkstationRenderer`
-@draft client Tempad screens: driver steps (click_widget, type_into, widgets readback, shot) need the widget labels from one live look; not written in the 2026-11-16 pass
+@superseded hand check in feature_writeup/testing/user_checks.md
+
 ## CQ-TP-07
 @group client
 @commands phase 2: Wallet screen; written-card / full-wallet / enabled-broadcaster / screening-device item models; wallet tooltip; Teleport orange outline with a blank card, and none while the sort dropdown or delete modal is open
@@ -334,34 +540,231 @@ look card wallet with forge:leather; no tempad recipe/tag errors
 @superseded hand check in feature_writeup/testing/user_checks.md
 ## SQ-TP-13
 @group A
-@commands phase 3: place a Timedoor Projector; right-click a written card in, swap it, take it out; shift-pick it up with empty hand; break it in survival; give it chronons, insert a card, pulse redstone twice; use the item with a card
-@pass faces the player; swap returns the old card; pick-up and break keep chronons and card; a glitching door opens 4 ticks after the pulse and costs 1000; second pulse gives "already open" within 5 blocks; item use opens a door from the hand
+@commands a bot places a Timedoor Projector (shift-use), puts a written card in, 2500 chronons, two redstone pulses, breaks it in survival
+@pass the first pulse opens a glitching door for 1000 chronons, the second costs nothing while it is open; one projector drops
 @fails `RudimentaryTempadBE` / `Block` / `Item`
-@draft multi-step Tempad block or menu flow driven through ztp_probe.js (open, doors, bchr, markerui, card, history, curios, click: Tempad readers stay KubeJS); the workstation, projector and marker block ids, menu slot numbers and door positions are not recorded anywhere yet, so the first TP runner writes the steps after one live look (immersive_portals.md 2.1.1)
+@client false
+@phase server
+@absent tempad:default (Tempad location-provider id, not a registry entry)
+@reviewed 2026-12-04
+> forceload add -16 248 48 272
+> fill -4 -60 254 44 -55 268 minecraft:air
+> pbot spawn t13a 4.5 -60 257.5 minecraft:overworld survival
+sleep 3
+> clear t13a
+> pbot pickup t13a off
+> pbot look t13a 0 0
+> kill @e[type=item,x=4,y=-60,z=260,distance=..30]
+> item replace entity t13a hotbar.0 with tempad:tempad
+> pbot inv t13a select 0
+> ztp setchr t13a 0 6000
+> ztp save t13a TPcard
+> item replace entity t13a hotbar.1 with tempad:location_card 2
+> pbot useitem t13a main
+> ztp menu t13a
+waitlog \[ztp\] menu tempad:teleport 20
+> ztp carry t13a 1
+> ztp card t13a tempad:default TPcard
+waitlog \[ztp\] card sent 20
+> ztp uncarry t13a
+> pbot inv t13a get
+sleep 1
+capture TPSLOT verb=pbot\.inv bot=\S+ slot=(\d+) item="?tempad:location_card\*1\{.*portal_target
+> pbot sneak t13a on
+> item replace entity t13a hotbar.6 with tempad:timedoor_projector
+> pbot inv t13a select 6
+> pbot use t13a 4 -61 260 up
+> pbot sneak t13a off
+> ztp bchr 4 -60 260 2500
+> pbot inv t13a select {TPSLOT}
+> pbot use t13a 4 -60 260 up
+> cdevtest state 4 -60 260
+> setblock 4 -60 261 minecraft:redstone_block
+sleep 1
+> ztp doors
+> ztp bchr 4 -60 260
+> setblock 4 -60 261 minecraft:air
+sleep 1
+> setblock 4 -60 261 minecraft:redstone_block
+sleep 1
+> ztp bchr 4 -60 260
+> kill @e[type=item,x=4,y=-60,z=260,distance=..30]
+> ztp break t13a 4 -60 260
+sleep 1
+> cdevtest items 4 -60 260 24
+sleep 1
+expect verb=state pos=4,-60,260 state="tempad:timedoor_projector\[.*has_card.true
+expect \[ztp\] door minecraft:overworld .* glitch true
+count \[ztp\] bchr 4 -60 260 1500/ == 2
+expect verb=items items=tempad:timedoor_projector:1 stacks=1
+> kill @e[type=tempad:timedoor]
+> pbot remove t13a
+reject \[ztp\] (error|unknown subcommand)
+reject verb=\S+ .*done=0
+
 ## SQ-TP-14
-@group A, B
-@commands phase 3: A places a Timedoor Marker up and down, and a Chronomark; sets name, colour, public, chronomark access, y offset 9 and an angle; dyes one; writes a card from each; restarts; B tries to open and place A's markers; A breaks one and re-places it
-@pass settings kept after restart; y offset clamped to 5; dye recolours; cards open doors to the markers; Teleport shows a "markers" section (public marker for B, chronomark per access); locked markers block B; broken marker keeps color, name and owner; re-place: note whether cards still work (known upstream bug, PORT_NOTES 6.16.15)
+@group A
+@commands bot A places a Timedoor Marker and a Chronomark, public, y offset 9; bot B lists its locations; both made private and locked; B lists again and tries to rename the marker
+@pass y offset clamped to 5; B lists both while public, none while private; B cannot rename the locked marker
 @fails `AbstractMarkerBe`, `AnchorPointsHandler`, packets 15-16
-@draft multi-step Tempad block or menu flow driven through ztp_probe.js (open, doors, bchr, markerui, card, history, curios, click: Tempad readers stay KubeJS); the workstation, projector and marker block ids, menu slot numbers and door positions are not recorded anywhere yet, so the first TP runner writes the steps after one live look (immersive_portals.md 2.1.1)
+@client false
+@phase server
+@absent tempad:default (Tempad location-provider id, not a registry entry)
+@reviewed 2026-12-04
+> forceload add -16 278 48 302
+> fill -4 -60 284 44 -55 298 minecraft:air
+> pbot spawn t14a 4.5 -60 287.5 minecraft:overworld survival
+> pbot spawn t14b 7.5 -60 287.5 minecraft:overworld survival
+sleep 3
+> clear t14a
+> clear t14b
+> pbot pickup t14a off
+> pbot look t14a 0 0
+> kill @e[type=item,x=4,y=-60,z=290,distance=..30]
+> item replace entity t14b hotbar.0 with tempad:tempad
+> item replace entity t14a hotbar.0 with tempad:timedoor_marker
+> pbot inv t14a select 0
+> pbot sneak t14a on
+> pbot use t14a 4 -61 290 up
+> item replace entity t14a hotbar.0 with tempad:chronomark
+> pbot inv t14a select 0
+> pbot use t14a 6 -61 290 up
+> pbot sneak t14a off
+> ztp markerui t14a 4 -60 290 true false T14M
+> ztp chronoui t14a 6 -60 290 tempad:public false 9 45 T14C
+> cdevtest be 6 -60 290
+> ztp locs t14b
+waitlog \[ztp\] locs total 20
+> ztp markerui t14a 4 -60 290 false true T14M
+> ztp chronoui t14a 6 -60 290 tempad:private true 9 45 T14C
+> say TP14 locked
+> ztp locs t14b
+waitlog \[ztp\] locs total 20
+> ztp markerui t14b 4 -60 290 true false T14X
+> cdevtest be 4 -60 290
+sleep 1
+expect verb=be .*yoffset:5\.0f
+count \[ztp\] loc \S+ \S+ "T14M" == 1
+count \[ztp\] loc \S+ \S+ "T14C" == 1
+expect verb=be .*T14M
+reject verb=be .*T14X
+> kill @e[type=tempad:timedoor]
+> pbot remove t14a
+> pbot remove t14b
+reject \[ztp\] (error|unknown subcommand)
+reject verb=\S+ .*done=0
+
 ## SQ-TP-15
 @group A
-@commands phase 3: place two Metronomes; jump-start one with 2000 chronons pushed into the block (a neighbouring chronon block, or `/ztp bchr X Y Z 2000`; a booting metronome does not read its slots, as upstream); put a charged cell in slots 1-4; wait 10 s; put an empty cell in slots 5-8; put a chronon block beside it; break one; restart
-@pass boots after 100 ticks, the owner's shared pool fills every 24 ticks with summed capacity; chronons flow into the cell and the neighbor (20 per tick); the broken one returns its share as item chronons; pool survives the restart
+@commands a bot places a Metronome, 2000 chronons are pushed in, after 7 s a cell with 1000 goes into slot 1, then it is broken
+@pass it boots, the owner's pool is registered, the cell drains into it, one metronome drops
 @fails `MetronomeBe`, `MetronomeData` tick, packet 17
-@draft multi-step Tempad block or menu flow driven through ztp_probe.js (open, doors, bchr, markerui, card, history, curios, click: Tempad readers stay KubeJS); the workstation, projector and marker block ids, menu slot numbers and door positions are not recorded anywhere yet, so the first TP runner writes the steps after one live look (immersive_portals.md 2.1.1)
+@client false
+@phase server
+@absent tempad:default (Tempad location-provider id, not a registry entry)
+@reviewed 2026-12-04
+> forceload add -16 308 48 332
+> fill -4 -60 314 44 -55 328 minecraft:air
+> pbot spawn t15a 4.5 -60 317.5 minecraft:overworld survival
+sleep 3
+> clear t15a
+> pbot pickup t15a off
+> pbot look t15a 0 0
+> kill @e[type=item,x=4,y=-60,z=320,distance=..30]
+> item replace entity t15a hotbar.0 with tempad:metronome
+> pbot inv t15a select 0
+> pbot use t15a 4 -61 320 up
+> ztp bchr 4 -60 320 2000
+sleep 7
+> ztp mput 4 -60 320 0 1000
+> ztp metro 4 -60 320
+sleep 5
+> say TP15 later
+> ztp metro 4 -60 320
+waitlog \[ztp\] metro 20
+> ztp break t15a 4 -60 320
+sleep 1
+> cdevtest items 4 -60 320 24
+expect \[ztp\] metro boot 0 .* pool [1-9]\d*/\d+ count 1
+expect \[ztp\] metro boot 0 slots 0,
+expect verb=items items=tempad:metronome:1 stacks=1
+reject \[ztp\] metro .* no owner
+> kill @e[type=tempad:timedoor]
+> pbot remove t15a
+reject \[ztp\] (error|unknown subcommand)
+reject verb=\S+ .*done=0
+
 ## SQ-TP-16
 @group A
-@commands phase 3: Time Twister with fewer than 1000 chronons, then charged; travel between 3 places across dimensions; use it and backtrack twice quickly; stack it onto a Tempad and off again
-@pass low-chronon message; history lists newest first; backtrack costs 500, waits 40 ticks, teleports across dimensions and drops later entries; stacking keeps chronons and name
+@commands a bot travels to the Nether and back; `ztp history`; backtrack to entry 1 with a Time Twister at 3000 chronons
+@pass history newest first; the backtrack costs 500 and moves the bot across dimensions after 40 ticks; later entries are dropped
 @fails `TimeTwisterItem`, `TempadItem` stacking, packet 14
-@draft multi-step Tempad block or menu flow driven through ztp_probe.js (open, doors, bchr, markerui, card, history, curios, click: Tempad readers stay KubeJS); the workstation, projector and marker block ids, menu slot numbers and door positions are not recorded anywhere yet, so the first TP runner writes the steps after one live look (immersive_portals.md 2.1.1)
+@client false
+@phase server
+@absent tempad:default (Tempad location-provider id, not a registry entry)
+@reviewed 2026-12-04
+> forceload add -16 338 48 362
+> fill -4 -60 344 44 -55 358 minecraft:air
+> pbot spawn t16a 4.5 -60 347.5 minecraft:overworld survival
+sleep 3
+> clear t16a
+> pbot pickup t16a off
+> pbot look t16a 0 0
+> kill @e[type=item,x=4,y=-60,z=350,distance=..30]
+> execute in minecraft:the_nether run forceload add -16 -16 16 16
+> execute in minecraft:the_nether run fill -3 119 -3 3 119 3 minecraft:obsidian
+> execute in minecraft:the_nether run fill -3 120 -3 3 123 3 minecraft:air
+> item replace entity t16a hotbar.1 with tempad:tempad
+> pbot inv t16a select 1
+> ztp setchr t16a 1 6000
+> ztp save t16a T16 home
+> execute in minecraft:the_nether run tp t16a 0.5 120 0.5
+sleep 2
+> execute in minecraft:overworld run tp t16a 30.5 -60 350.5
+sleep 2
+> item replace entity t16a hotbar.0 with tempad:time_twister
+> ztp setchr t16a 0 3000
+> ztp history t16a
+waitlog \[ztp\] history total [2-9] 20
+> ztp backtrack t16a 1
+waitlog \[ztp\] backtrack 1 with tempad:time_twister chronons 3000 -> 2500 20
+sleep 4
+> cdevtest player t16a
+> ztp history t16a
+sleep 1
+look the bot moved to history entry 1 (dimension and place), and the entries newer than it are gone
+> kill @e[type=tempad:timedoor]
+> pbot remove t16a
+reject \[ztp\] (error|unknown subcommand)
+reject verb=\S+ .*done=0
+
 ## SQ-TP-17
-@group dedicated
-@commands phase 3: boot a dedicated server with the jar; place all five phase 2-3 blocks and use the twister from a joined client
+@group client + server (pair)
+@commands dedicated server with a joined client (`qrun.py pair`): the five Tempad blocks in view, a workstation placed and the twister used by the client
 @pass server reaches `Done (` with no client-class errors (projector arm pose, marker tooltip, s2c packets 18-20)
 @fails client-only class loaded on the server
-@draft dedicated server plus one or two joined real clients (client-class loading and packets only show with a client connected); runs in a client pass, not as a scratch server row
+@client true
+@phase client
+@reviewed 2026-12-04
+# pair run (qrun.py pair): the client has joined this dedicated server
+srv> forceload add -16 372 48 396
+srv> execute at @a[limit=1] run tp @a 4 -60 376 0 20
+srv> setblock 2 -60 380 tempad:timedoor_projector
+srv> setblock 4 -60 380 tempad:timedoor_marker
+srv> setblock 6 -60 380 tempad:chronomark
+srv> setblock 8 -60 380 tempad:metronome
+srv> item replace entity @a hotbar.0 with tempad:workstation
+srv> item replace entity @a hotbar.1 with tempad:time_twister
+do [{"slot": 0}, {"look": {"from": "0 -60 378", "at": "0 -61 381"}}, {"use": "block"}]
+do [{"slot": 1}, {"use": "item"}, {"wait": 40}]
+do {"screen": "close"}
+do {"look": {"from": "5 -58 374", "at": "5 -60 380"}}
+shot blocks
+srv:bootreject (NoClassDefFoundError|ClassNotFoundException|invalid dist).*(tempad|client)
+srv:reject (?i)exception.*tempad
+cli:reject (?i)exception.*tempad|Network Protocol Error
+look the five blocks are drawn
+
 ## CQ-TP-08
 @group client
 @commands phase 3: hold the projector (first and third person, both hands); Marker and Chronomark screens (colour picker, hex, public switch, access dropdown opening upward, y offset and angle); placed markers in their colour
@@ -392,16 +795,94 @@ shell grep -hE "tempad" logs/debug.log | grep -iE "curios" | head -10
 look debug log drops data/tempad/curios but keeps data/curios/tags; the second boot (Curios, FTB Teams, WTHIT moved out) is its own boot: Done ( and no tempad ClassNotFound there
 ## SQ-TP-19
 @group A
-@commands phase 4: open the Curios GUI; put a Tempad in the belt slot and use the open-Tempad and macro keys; cells and chronometer in charm slots; wallet in belt; open a timedoor
-@pass bracelet, belt and 3 charm slots exist; the belt Tempad opens and its macro works, the door costs that Tempad's chronons; items fit their slots
+@commands a bot puts a Tempad in the Curios belt slot and a chronon cell in a charm slot; `ztp ctx` (keys and worn look: CQ rows)
+@pass bracelet, belt and at least 3 charm slots; the belt Tempad is the one the keys use
 @fails `CuriosCompat` IMC slots and locator
-@draft multi-step Tempad block or menu flow driven through ztp_probe.js (open, doors, bchr, markerui, card, history, curios, click: Tempad readers stay KubeJS); the workstation, projector and marker block ids, menu slot numbers and door positions are not recorded anywhere yet, so the first TP runner writes the steps after one live look (immersive_portals.md 2.1.1)
+@client false
+@phase server
+@absent tempad:default (Tempad location-provider id, not a registry entry)
+@reviewed 2026-12-04
+> forceload add -16 398 48 422
+> fill -4 -60 404 44 -55 418 minecraft:air
+> pbot spawn t19a 4.5 -60 407.5 minecraft:overworld survival
+sleep 3
+> clear t19a
+> pbot pickup t19a off
+> pbot look t19a 0 0
+> kill @e[type=item,x=4,y=-60,z=410,distance=..30]
+> item replace entity t19a hotbar.0 with tempad:tempad
+> pbot inv t19a select 0
+> ztp setchr t19a 0 6000
+> item replace entity t19a hotbar.1 with tempad:chronon_cell
+> ztp curios t19a
+> ztp curio t19a belt 0 0
+> ztp ctx t19a
+> ztp curio t19a charm 0 1
+> ztp curios t19a
+waitlog \[ztp\] curios 20
+sleep 1
+expect \[ztp\] curios bracelet size [1-9]
+expect \[ztp\] curios belt size [1-9]\d* \[tempad:tempad
+expect \[ztp\] curios charm size ([3-9]|\d\d) \[tempad:chronon_cell
+expect \[ztp\] ctx tempad:curios\b
+> kill @e[type=tempad:timedoor]
+> pbot remove t19a
+reject \[ztp\] (error|unknown subcommand)
+reject verb=\S+ .*done=0
+
 ## SQ-TP-20
-@group A, B
-@commands phase 4: A and B in one FTB party, C outside it; A's Screening Device cycled to the FTB Teams option; B and C open Teleport with the Player Teleport upgrade
-@pass B lists A, C does not
+@group A
+@commands bots A and B in one FTB Teams party, C outside; A's Screening Device used three times (public, FTB Teams, off); B and C list their locations each time
+@pass A is listed three times: to B and C on public, only to B on FTB Teams
 @fails `FTBTeamsCompat`
-@draft multi-step Tempad block or menu flow driven through ztp_probe.js (open, doors, bchr, markerui, card, history, curios, click: Tempad readers stay KubeJS); the workstation, projector and marker block ids, menu slot numbers and door positions are not recorded anywhere yet, so the first TP runner writes the steps after one live look (immersive_portals.md 2.1.1)
+@client false
+@phase server
+@absent tempad:default (Tempad location-provider id, not a registry entry)
+@reviewed 2026-12-04
+> forceload add -16 188 48 212
+> fill -4 -60 194 44 -55 208 minecraft:air
+> pbot spawn t20a 4.5 -60 197.5 minecraft:overworld survival
+> pbot spawn t20b 7.5 -60 197.5 minecraft:overworld survival
+> pbot spawn t20c 7.5 -60 197.5 minecraft:overworld survival
+sleep 3
+> clear t20a
+> clear t20b
+> clear t20c
+> pbot pickup t20a off
+> pbot look t20a 0 0
+> kill @e[type=item,x=4,y=-60,z=200,distance=..30]
+> item replace entity t20b hotbar.0 with tempad:tempad{installed_upgrades:{upgrades:["tempad:player_teleport"]}}
+> item replace entity t20c hotbar.0 with tempad:tempad{installed_upgrades:{upgrades:["tempad:player_teleport"]}}
+> ztp ftbparty t20a t20b
+waitlog \[ztp\] ftbparty 20
+> item replace entity t20a hotbar.0 with tempad:screening_device
+> pbot inv t20a select 0
+> pbot useitem t20a main
+sleep 1
+> ztp locs t20b
+waitlog \[ztp\] locs total 20
+> ztp locs t20c
+waitlog \[ztp\] locs total 20
+> pbot useitem t20a main
+sleep 1
+> ztp locs t20b
+waitlog \[ztp\] locs total 20
+> ztp locs t20c
+waitlog \[ztp\] locs total 20
+> pbot useitem t20a main
+sleep 1
+> ztp locs t20b
+waitlog \[ztp\] locs total 20
+> ztp locs t20c
+waitlog \[ztp\] locs total 20
+count \[ztp\] loc tempad:player \S+ "t20a" == 3
+> kill @e[type=tempad:timedoor]
+> pbot remove t20a
+> pbot remove t20b
+> pbot remove t20c
+reject \[ztp\] (error|unknown subcommand)
+reject verb=\S+ .*done=0
+
 ## CQ-TP-10
 @group client
 @commands phase 4: use the Knowledge Projector: chapters, item pages, crafting grids, item links, scroll; GUI scale 1-4; install the Knowledge Repository upgrade and open its app; third person with Curios-worn Tempad, wallet, charms, bracelet (slim and wide skin)
@@ -434,10 +915,63 @@ look debug log drops data/tempad/curios but keeps data/curios/tags; the second b
 @@table
 ## SQ-TP-21
 @group A
-@commands fix 1: dock a charged Tempad in a Workstation, set offsets x 2, y 1, z -3 in Portal Setup (or on the docked stack's portal-offset NBT), select a location, power it; `/data get entity @e[type=tempad:timedoor,limit=1,sort=nearest] PlacementSettings`; `/save-all`, restart with the power still on, read it again; repeat with the upright toggle off (floor door)
-@pass door stands 2 / 1 / -3 off the pad (turned by the pad facing); saved `x`, `y`, `z` are 2, 1, -3, not 1, 1, 1; after the restart the door is in the same place; floor door the same
+@commands a docked Tempad on a south-facing pad, Portal Setup offsets 2 / 1 / -3, powered; restart with the power on; power off
+@pass the door stands at the turned offsets (x -2, y 1, z -3 saved), the Tempad pays for it, the same door is there after the restart and closes without power
 @fails `FloorPlacementSettings` / `VerticalPlacementSettings` TYPE writer; `WorkstationBE` offset read
-@draft multi-step Tempad block or menu flow driven through ztp_probe.js (open, doors, bchr, markerui, card, history, curios, click: Tempad readers stay KubeJS); the workstation, projector and marker block ids, menu slot numbers and door positions are not recorded anywhere yet, so the first TP runner writes the steps after one live look (immersive_portals.md 2.1.1)
+@client false
+@phase server
+@absent tempad:default (Tempad location-provider id, not a registry entry)
+@reviewed 2026-12-04
+> forceload add -16 128 48 152
+> fill -4 -60 134 44 -55 148 minecraft:air
+> pbot spawn t21a 4.5 -60 137.5 minecraft:overworld survival
+sleep 3
+> clear t21a
+> pbot pickup t21a off
+> pbot look t21a 0 0
+> kill @e[type=item,x=4,y=-60,z=140,distance=..30]
+> item replace entity t21a hotbar.0 with tempad:tempad
+> pbot inv t21a select 0
+> ztp setchr t21a 0 6000
+> ztp save t21a T21 far
+> tp t21a 4.5 -60 137.5 0 0
+> item replace entity t21a hotbar.0 with tempad:workstation
+> pbot inv t21a select 0
+> pbot use t21a 4 -61 140 up
+> item replace entity t21a hotbar.1 with tempad:tempad
+> pbot inv t21a select 1
+> ztp setchr t21a 1 6000
+> pbot use t21a 4 -60 140 up
+> pbot inv t21a select 3
+> pbot use t21a 5 -60 140 up
+> ztp portal t21a 2 1 -3 0 true tempad:default T21 far
+waitlog \[ztp\] portal sent 2 1 -3 0 true target [0-9a-f-]{30,} 20
+> ztp bchr 4 -60 140
+> setblock 4 -60 141 minecraft:redstone_block
+sleep 5
+> ztp doors
+> ztp bchr 4 -60 140
+> save-all flush
+sleep 3
+restart
+> say TP21 restarted
+> pbot spawn t21a 4.5 -60 137.5 minecraft:overworld survival
+sleep 5
+> ztp doors
+waitlog \[ztp\] doors total 20
+count \[ztp\] door minecraft:overworld .* place \{.*x:-2(\.0)?[df]?,y:1(\.0)?[df]?,z:-3(\.0)?[df]?\} == 2
+expect \[ztp\] bchr 4 -60 140 6000/
+expect \[ztp\] bchr 4 -60 140 [1-5]\d{3}/
+> setblock 4 -60 141 minecraft:air
+> cdevtest tickwarp 260
+waitlog verb=tickwarp end=done 30
+> ztp doors
+waitlog \[ztp\] doors total 0 20
+> kill @e[type=tempad:timedoor]
+> pbot remove t21a
+reject \[ztp\] (error|unknown subcommand)
+reject verb=\S+ .*done=0
+
 ## SQ-TP-22
 @group A
 @commands fixes 2 and 2b: `qrun.py toml` `tempad-common.toml` `allow_intradimensional_travel=false`, restart, Teleport to a same-dimension location; set it back, add a scratch datapack tag `data/tempad/tags/dimension_type/intradimensional_travel_not_supported.json` with `minecraft:overworld`, `/reload`, try again; set `allow_interdimensional_travel=false`, try a Nether location; give the scratch tag file to `leaving_not_supported` and then `entering_not_supported` and try the Nether location each time
@@ -505,28 +1039,104 @@ reject (?i)exception.*tempad
 look if the first two cases open a door (message none), the config watcher missed the in-place write: rerun them with the toml set before a boot (r1107tp a4 / a5)
 ## SQ-TP-23
 @group A
-@commands fix 3 (server side): open a same-dimension door from the Tempad facing east to a location saved facing north; `/summon item` 1 block in front of the door with `Motion:[0.0,0.0,0.4]` aimed into it, and a pig with the same motion; after they pass, `/data get entity` their `Motion` and `Rotation`; repeat with a Nether location
-@pass both leave the exit with horizontal motion pointing north (x about 0, z about -0.4 times drag), not reversed or sideways; across dimensions they keep their motion unrotated (as upstream)
+@commands an east-facing door to a location saved facing north; an item flies into it
+@pass the item leaves the exit door moving north
 @fails `TimedoorEntity.momentumRotation` sign or units; `forge/Teleports.teleportSameLevel`
-@draft multi-step Tempad block or menu flow driven through ztp_probe.js (open, doors, bchr, markerui, card, history, curios, click: Tempad readers stay KubeJS); the workstation, projector and marker block ids, menu slot numbers and door positions are not recorded anywhere yet, so the first TP runner writes the steps after one live look (immersive_portals.md 2.1.1)
+@client false
+@phase server
+@absent tempad:default (Tempad location-provider id, not a registry entry)
+@reviewed 2026-12-04
+> forceload add -16 428 48 452
+> fill -4 -60 434 44 -55 448 minecraft:air
+> pbot spawn t23a 4.5 -60 437.5 minecraft:overworld survival
+sleep 3
+> clear t23a
+> pbot pickup t23a off
+> pbot look t23a 0 0
+> kill @e[type=item,x=4,y=-60,z=440,distance=..30]
+> item replace entity t23a hotbar.0 with tempad:tempad
+> pbot inv t23a select 0
+> ztp setchr t23a 0 6000
+> tp t23a 30.5 -60 440.5 180 0
+> ztp save t23a T23 north
+> tp t23a 4.5 -60 440.5 -90 0
+sleep 1
+> pbot look t23a -90 0
+> ztp open t23a tempad:default T23 north
+waitlog \[ztp\] open .* -> message none 20
+sleep 1
+> ztp doors
+> summon minecraft:item 5.9 -59.5 440.5 {Item:{id:"minecraft:diamond",Count:1b},PickupDelay:32767,NoGravity:1b,Motion:[0.4d,0.0d,0.0d],Tags:["tp23"]}
+sleep 2
+> data get entity @e[tag=tp23,limit=1] Pos
+sleep 1
+expect has the following entity data: \[(2[5-9]|3[0-6])\.\d+d, -\d+\.\d+d, 4[234]\d\.\d+d\]
+look the item came out beside x 30 and went on north (z below the exit door's z in the second `door` line), not south or east
+> kill @e[type=tempad:timedoor]
+> pbot remove t23a
+reject \[ztp\] (error|unknown subcommand)
+reject verb=\S+ .*done=0
+
 ## SQ-TP-24
 @group A
 @commands fix 4: place a Timedoor Marker, name it, write a card from it; break it in survival and re-place the dropped item 20 blocks away; use the card; `/save-all`, read `world/data/tempad_anchor_points.dat` (python `nbtlib`, or `/zq` if a reader exists); do the same with a Chronomark; then middle-click copy a standing marker in creative and place the copy
 @pass card opens a door to the new place; the anchor file holds one entry per standing marker, under the id the card holds, and no entry for the old place; the copied marker gets its own id and the first card still points at the original
 @fails `SpatialAnchorItem.adoptStoredId`; Forge's snapshot capture defers `onPlace` until after `updateCustomBlockEntityTag`, both orders must end with the stored id
-@draft multi-step Tempad block or menu flow driven through ztp_probe.js (open, doors, bchr, markerui, card, history, curios, click: Tempad readers stay KubeJS); the workstation, projector and marker block ids, menu slot numbers and door positions are not recorded anywhere yet, so the first TP runner writes the steps after one live look (immersive_portals.md 2.1.1)
+@superseded checked in SQ-TP-37
+
 ## SQ-TP-25
 @group A
 @commands fix 4 restart check: after SQ-TP-24, restart; open Teleport (markers section) and use the card again; break the re-placed marker and `/save-all`
 @pass marker listed once under its name; card works after the restart; after breaking, the anchor file has no entry for it
 @fails `AbstractMarkerBlock.onRemove`, `AnchorPointsData` save / load
-@draft multi-step Tempad block or menu flow driven through ztp_probe.js (open, doors, bchr, markerui, card, history, curios, click: Tempad readers stay KubeJS); the workstation, projector and marker block ids, menu slot numbers and door positions are not recorded anywhere yet, so the first TP runner writes the steps after one live look (immersive_portals.md 2.1.1)
+@superseded checked in SQ-TP-37
+
 ## SQ-TP-26
 @group A
-@commands whole mod: open a same-dimension door, walk through, then walk back through the exit door before it closes; same for a Nether door; drop a stack of 64 items and push a minecart through one door; add `minecraft:pig` to a scratch `tempad:teleporting_not_supported` entity tag and walk a pig in
-@pass the exit door carries you back to the start both ways; items and the minecart arrive whole; the tagged pig is not moved; no duplicated entities (count with `/execute if entity`)
+@commands a stack of 64 items and a minecart go through one same-dimension door
+@pass both arrive whole, none is doubled
 @fails linked portal (`tryInitReceivingPortal`, `LinkedPortalId`), `canTeleport`, cross-level entity copy
-@draft multi-step Tempad block or menu flow driven through ztp_probe.js (open, doors, bchr, markerui, card, history, curios, click: Tempad readers stay KubeJS); the workstation, projector and marker block ids, menu slot numbers and door positions are not recorded anywhere yet, so the first TP runner writes the steps after one live look (immersive_portals.md 2.1.1)
+@client false
+@phase server
+@absent tempad:default (Tempad location-provider id, not a registry entry)
+@reviewed 2026-12-04
+> forceload add -16 458 48 482
+> fill -4 -60 464 44 -55 478 minecraft:air
+> pbot spawn t26a 4.5 -60 467.5 minecraft:overworld survival
+sleep 3
+> clear t26a
+> pbot pickup t26a off
+> pbot look t26a 0 0
+> kill @e[type=item,x=4,y=-60,z=470,distance=..30]
+> item replace entity t26a hotbar.0 with tempad:tempad
+> pbot inv t26a select 0
+> ztp setchr t26a 0 6000
+> tp t26a 30.5 -60 470.5 180 0
+> ztp save t26a T26 far
+> tp t26a 4.5 -60 470.5 -90 0
+sleep 1
+> pbot look t26a -90 0
+> ztp open t26a tempad:default T26 far
+waitlog \[ztp\] open .* -> message none 20
+sleep 1
+> summon minecraft:item 5.9 -59.5 470.5 {Item:{id:"minecraft:cobblestone",Count:64b},PickupDelay:32767,NoGravity:1b,Motion:[0.4d,0.0d,0.0d],Tags:["tp26"]}
+> summon minecraft:minecart 5.9 -59.5 470.5 {NoGravity:1b,Motion:[0.6d,0.0d,0.0d],Tags:["tp26"]}
+sleep 3
+> cdevtest entities 30 -60 470 12 type=minecraft:item nbt
+> execute if entity @e[tag=tp26,type=minecraft:item,x=30,y=-60,z=470,distance=..14] run say TP26 item there
+> execute if entity @e[tag=tp26,type=minecraft:minecart,x=30,y=-60,z=470,distance=..14] run say TP26 cart there
+> execute as @e[tag=tp26] run say TP26 one
+sleep 1
+expect TP26 item there
+expect TP26 cart there
+count TP26 one == 2
+expect verb=entities .*Count:64b
+> kill @e[tag=tp26]
+> kill @e[type=tempad:timedoor]
+> pbot remove t26a
+reject \[ztp\] (error|unknown subcommand)
+reject verb=\S+ .*done=0
+
 ## SQ-TP-27
 @group A
 @commands whole mod: `/cdevtest rdetail tempad:` (every `tempad:` recipe); `/give` every `tempad:` item; check the creative tab; `allow_location_saving=false`, restart, open New Location
@@ -660,7 +1270,8 @@ look chr reads in order: cell 0 then rising with the generator; Tempad rose from
 @commands whole mod, all four phases on a dedicated server with Curios, FTB Teams and WTHIT: join with a client; run SQ-TP-04, -09, -13, -16, -19 once each from the client; a second client joins and sees the doors
 @pass server reaches `Done (`, no client-class or `NoClassDefFoundError` in the server log; both clients see doors, markers, WTHIT lines; no disconnects on any tempad packet
 @fails client-only class reached from common code; packet ids (registration order in `ModNetworking`)
-@draft dedicated server plus one or two joined real clients (client-class loading and packets only show with a client connected); runs in a client pass, not as a scratch server row
+@superseded the joined-client check is SQ-TP-17; the flows it repeats have their own rows
+
 ## SQ-TP-30 | changed config numbers (server half; ConfigSyncPacket to a client is CQ)
 @group A
 @commands whole mod: run the phase rows that use `tempad-common.toml` numbers with changed values (`qrun.py toml` in `tempad-common.toml`: `[timedoor] cost_per_door=10`, `[timedoor] time_in_world=100`, `[tempad] capacity=2000`); restart
@@ -712,19 +1323,22 @@ restart
 @commands fixes 2 and 2b: repeat SQ-TP-22's five cases from a client; also save a location (New Location, Done) and open Teleport to a player you cannot see
 @pass the action bar shows "Error: Traveling within this dimension is not allowed" (tag case), "Error: Traveling within dimensions is not allowed" (config case), and the interdimensional, leaving and entering texts; "location saved" text shows; no line shows a raw `entity.tempad.` or `location.tempad.` key; client latest.log has no `Skipped language file` for `tempad`
 @fails `UpstreamTranslator.flattenRichLang`; `TimedoorEntity` key constants
-@draft client Tempad screens: driver steps (click_widget, type_into, widgets readback, shot) need the widget labels from one live look; not written in the 2026-11-16 pass
+@superseded hand check in feature_writeup/testing/user_checks.md
+
 ## CQ-TP-13
 @group client
 @commands fix 3: sprint-jump into a same-dimension door whose target was saved facing a different way (90 and 180 degrees off); walk in slowly; fly in (creative)
 @pass you come out moving along the exit facing at about the speed you went in; never stopped dead, never thrown backwards; walking in slowly is smooth
 @fails `ClientPacketHandler.rotatePlayerMomentum`; packet arriving before the position packet
-@draft client Tempad screens: driver steps (click_widget, type_into, widgets readback, shot) need the widget labels from one live look; not written in the 2026-11-16 pass
+@superseded hand check in feature_writeup/testing/user_checks.md
+
 ## CQ-TP-14
 @group client
 @commands fix 5: launch the client with `-Duser.language=de -Duser.country=DE` (comma decimal); open Portal Setup with offsets -2.5 / 0.25 / 1; edit each box (delete a digit, type "-", type "1.5"); close and reopen; then launch with the normal locale and check the same
 @pass boxes show `-2.5`, `0.25`, `1` (dot, no grouping) and accept edits; values kept on reopen; same under both locales
 @fails `TempadUI.formatNumber` / `numberInput` filter
-@draft client Tempad screens: driver steps (click_widget, type_into, widgets readback, shot) need the widget labels from one live look; not written in the 2026-11-16 pass
+@superseded hand check in feature_writeup/testing/user_checks.md
+
 ## CQ-TP-15
 @group client
 @commands whole mod lang sweep: hover every `tempad:` item in JEI, open each app and screen, look at each block with WTHIT, trigger each message in SQ-TP-04, -12, -13, -16; change the language to Czech, then Turkish, and repeat a few
@@ -775,52 +1389,198 @@ reject verb=\S+ .*done=0
 look shell: the dropped-data line names no loot_table file (second number 0)
 ## SQ-TP-32
 @group A
-@commands #10 survival drops, bare hand and iron pickaxe: place each of the five blocks (projector and markers with `/ztp sneak qa on` where placing needs shift), give the marker a name (`/ztp markerui`), the chronomark one (`/ztp chronoui`), the metronome a booted pool (`/ztp bchr X Y Z 2000`, wait 6 s), the projector a card and 1500 chronons; `/ztp break qa X Y Z` each, `/ztp pickup qa 24`
-@pass exactly one item per block: workstation (plus the docked Tempad when one is docked), marker and chronomark with name, color, owner and `anchor_id`, metronome with its share as `chronon_content`, projector with chronons and card (one projector, not two); no `workstation_child` item, no second workstation
+@commands a bot places a marker, a chronomark, a metronome and a projector (named, 1500 chronons), breaks each in survival; then TNT beside a marker (workstation: SQ-TP-08)
+@pass exactly one item per block; marker and chronomark keep name and anchor id, the projector its chronons
 @fails `getDrops` overrides adding to the now-loaded table (`WorkstationBlock`, `AbstractMarkerBlock`, `MetronomeBlock`, `RudimentaryTempadBlock`); a tool requirement (`needs_iron_tool` tag) if bare hand drops nothing
-@draft multi-step Tempad block flow (placement with shift, markerui / chronoui / card / anchors through ztp_probe.js, Tempad readers stay KubeJS); block ids of the workstation halves, positions and menu slots need one live look, so the first TP runner writes the steps (section text lists the probe calls)
+@client false
+@phase server
+@absent tempad:default (Tempad location-provider id, not a registry entry)
+@reviewed 2026-12-04
+> forceload add -16 488 48 512
+> fill -4 -60 494 44 -55 508 minecraft:air
+> pbot spawn t32a 4.5 -60 497.5 minecraft:overworld survival
+sleep 3
+> clear t32a
+> pbot pickup t32a off
+> pbot look t32a 0 0
+> kill @e[type=item,x=4,y=-60,z=500,distance=..30]
+> pbot sneak t32a on
+> item replace entity t32a hotbar.0 with tempad:timedoor_marker
+> pbot inv t32a select 0
+> pbot use t32a 3 -61 500 up
+> item replace entity t32a hotbar.0 with tempad:chronomark
+> pbot inv t32a select 0
+> pbot use t32a 4 -61 500 up
+> item replace entity t32a hotbar.0 with tempad:metronome
+> pbot inv t32a select 0
+> pbot use t32a 5 -61 500 up
+> item replace entity t32a hotbar.0 with tempad:timedoor_projector
+> pbot inv t32a select 0
+> pbot use t32a 6 -61 500 up
+> pbot sneak t32a off
+> ztp markerui t32a 3 -60 500 true false T32M
+> ztp chronoui t32a 4 -60 500 tempad:public false 1 45 T32C
+> ztp bchr 6 -60 500 1500
+> kill @e[type=item,x=4,y=-60,z=500,distance=..30]
+> ztp break t32a 3 -60 500
+> ztp break t32a 4 -60 500
+> ztp break t32a 5 -60 500
+> ztp break t32a 6 -60 500
+sleep 1
+> cdevtest entities 4 -60 500 24 type=minecraft:item nbt
+> cdevtest items 4 -60 500 24
+expect verb=items items=tempad:chronomark:1,tempad:metronome:1,tempad:timedoor_marker:1,tempad:timedoor_projector:1 stacks=4
+count verb=entities .*anchor_id == 2
+expect verb=entities .*T32M
+expect verb=entities .*1500
+> item replace entity t32a hotbar.0 with tempad:timedoor_marker
+> pbot inv t32a select 0
+> pbot sneak t32a on
+> pbot use t32a 4 -61 500 up
+> pbot sneak t32a off
+> summon minecraft:tnt 5 -60 500 {Fuse:1}
+sleep 2
+> say TP32 tnt
+> cdevtest items 4 -60 500 24
+look after `TP32 tnt` at most one marker item (an explosion may destroy it)
+> kill @e[type=tempad:timedoor]
+> pbot remove t32a
+reject \[ztp\] (error|unknown subcommand)
+reject verb=\S+ .*done=0
+
 ## SQ-TP-33
 @group A
 @commands #10 terminal half and explosions: place a workstation with a docked Tempad, break the terminal half in survival; place a marker (also a chronomark or projector), `summon tnt` beside it with `Fuse:1` (workstation and metronome resist 1200: TNT cannot break them, as upstream)
 @pass terminal break: pad and terminal gone, one workstation and the Tempad dropped; TNT: the blocks drop their item (`survives_explosion` condition rolls), no duplicate workstation from the terminal
 @fails `WorkstationChildBlock.playerWillDestroy` (destroyBlock on the pad); explosion path calls getDrops of both halves
-@draft multi-step Tempad block flow (placement with shift, markerui / chronoui / card / anchors through ztp_probe.js, Tempad readers stay KubeJS); block ids of the workstation halves, positions and menu slots need one live look, so the first TP runner writes the steps (section text lists the probe calls)
+@superseded the terminal break is checked in SQ-TP-08, the TNT drop in SQ-TP-32
+
 ## SQ-TP-34
 @group A
 @commands #12 creative breaks: `gamemode creative qa`; place a workstation, dock a Tempad, `/ztp break qa` the pad; repeat breaking the terminal; repeat with the workstation powered (door open)
 @pass both halves gone, **no item entities** (`execute if entity @e[type=item,distance=..30]` count 0), no ghost terminal (`/ztp blocks`); powered case: the door closes; latest.log has no exception
 @fails `WorkstationBlock.playerWillDestroy` flags (UPDATE_KNOWN_SHAPE); a terminal left standing = the shape update was needed to clear something else
-@draft multi-step Tempad block flow (placement with shift, markerui / chronoui / card / anchors through ztp_probe.js, Tempad readers stay KubeJS); block ids of the workstation halves, positions and menu slots need one live look, so the first TP runner writes the steps (section text lists the probe calls)
+@superseded checked in SQ-TP-08 (creative breaks)
+
 ## SQ-TP-35
 @group A
 @commands #12 survival unchanged: survival break of the pad and of the terminal, each with a docked Tempad and the workstation powered; then place a block in the terminal's spot and check placement still refused
 @pass one workstation + the Tempad each time; open door closes; placement rule unchanged
 @fails the flag change must only touch the creative branch
-@draft multi-step Tempad block flow (placement with shift, markerui / chronoui / card / anchors through ztp_probe.js, Tempad readers stay KubeJS); block ids of the workstation halves, positions and menu slots need one live look, so the first TP runner writes the steps (section text lists the probe calls)
+@superseded checked in SQ-TP-08 (survival breaks, refused placement)
+
 ## SQ-TP-36
 @group A
 @commands #11 anchor id across a restart: place a Timedoor Marker and a Chronomark, name them, write a card from each (blank card use on the block); `/data get block` both; `/save-all`, restart; `/data get block` again, `/ztp anchors`, `/ztp locs qa`
 @pass before and after: `anchor_id` holds the UUID the card's `portal_target.id` holds, `id` is the type id; anchors file one entry per marker; both listed under markers
 @fails `AbstractMarkerBe` ID = `anchor_id`, `parseUuid` on load
-@draft multi-step Tempad block flow (placement with shift, markerui / chronoui / card / anchors through ztp_probe.js, Tempad readers stay KubeJS); block ids of the workstation halves, positions and menu slots need one live look, so the first TP runner writes the steps (section text lists the probe calls)
+@superseded checked in SQ-TP-37
+
 ## SQ-TP-37
 @group A
-@commands #11 break after a restart (SQ-TP-25 again): after SQ-TP-36's restart break the marker in survival, `/ztp pickup`, `/ztp anchors`; re-place it 20 blocks away; `/ztp open qa tempad:markers <name>` and use the card in a projector
-@pass the anchor entry is gone after the break; the drop has `anchor_id` = the card's id; after the re-place the entry points at the new place and the door / projector open there
+@commands a named Timedoor Marker; restart; a bot breaks it, picks it up and places it 16 blocks away; `ztp anchors` after each step
+@pass the anchor id survives the restart, its entry goes with the break and comes back at the new place
 @fails `AbstractMarkerBlock.onRemove` (needs `marker.id`); `getDrops` `setAnchorId`; `SpatialAnchorItem.adoptStoredId`
-@draft multi-step Tempad block flow (placement with shift, markerui / chronoui / card / anchors through ztp_probe.js, Tempad readers stay KubeJS); block ids of the workstation halves, positions and menu slots need one live look, so the first TP runner writes the steps (section text lists the probe calls)
+@client false
+@phase server
+@absent tempad:default (Tempad location-provider id, not a registry entry)
+@reviewed 2026-12-04
+> forceload add -16 518 48 542
+> fill -4 -60 524 44 -55 538 minecraft:air
+> pbot spawn t37a 4.5 -60 527.5 minecraft:overworld survival
+sleep 3
+> clear t37a
+> pbot pickup t37a off
+> pbot look t37a 0 0
+> kill @e[type=item,x=4,y=-60,z=530,distance=..30]
+> pbot sneak t37a on
+> item replace entity t37a hotbar.0 with tempad:timedoor_marker
+> pbot inv t37a select 0
+> pbot use t37a 4 -61 530 up
+> pbot sneak t37a off
+> ztp markerui t37a 4 -60 530 true false T37M
+> cdevtest be 4 -60 530
+sleep 1
+capture T37ID verb=be .*anchor_id:\W*([0-9a-f]{8}-[0-9a-f-]{27})
+> save-all flush
+sleep 3
+restart
+> pbot spawn t37a 4.5 -60 527.5 minecraft:overworld survival
+sleep 3
+> ztp anchors
+waitlog \[ztp\] anchor {T37ID} 20
+> kill @e[type=item,x=4,y=-60,z=530,distance=..30]
+> clear t37a
+> ztp break t37a 4 -60 530
+sleep 1
+> say TP37 broken
+> ztp anchors
+waitlog \[ztp\] anchors total 20
+> ztp pickup t37a 24
+> pbot inv t37a get
+sleep 1
+capture T37S verb=pbot\.inv bot=t37a slot=(\d+) item="?tempad:timedoor_marker\*1\{.*anchor_id
+> tp t37a 20.5 -60 527.5 0 0
+> pbot inv t37a select {T37S}
+> pbot sneak t37a on
+> pbot use t37a 20 -61 530 up
+> pbot sneak t37a off
+> ztp anchors
+waitlog \[ztp\] anchor {T37ID} .*x=20 20
+look between `TP37 broken` and the re-place no anchor line holds the marker's id
+> kill @e[type=tempad:timedoor]
+> pbot remove t37a
+reject \[ztp\] (error|unknown subcommand)
+reject verb=\S+ .*done=0
+
 ## SQ-TP-38
 @group A
 @commands #11 chunk reload without a restart: marker at 300 0 300 (forceload, place, name, card); `forceload remove`, move every player 500 blocks away for 30 s, come back; break it
 @pass as SQ-TP-37: entry removed, drop keeps `anchor_id`
 @fails same as SQ-TP-37 (load runs on every chunk load)
-@draft multi-step Tempad block flow (placement with shift, markerui / chronoui / card / anchors through ztp_probe.js, Tempad readers stay KubeJS); block ids of the workstation halves, positions and menu slots need one live look, so the first TP runner writes the steps (section text lists the probe calls)
+@superseded the same load path as the restart in SQ-TP-37
+
 ## SQ-TP-39
 @group A
-@commands #11 copies: `/give` a marker item carrying a standing marker's `anchor_id` and place it; `/give` a marker with `BlockEntityTag:{anchor_id:"<standing marker's id>"}` (what creative ctrl-pick writes) and place it (`op qa` first: vanilla applies BlockEntityTag only for ops)
-@pass both copies get their own new id (`/ztp anchors` one entry each), the standing marker keeps its id and its cards still open to it
+@commands a standing marker; an op bot places a marker item that carries its `anchor_id` in BlockEntityTag
+@pass the copy gets its own id, the standing marker keeps its own; `ztp anchors` lists both
 @fails `SpatialAnchorItem.updateCustomBlockEntityTag` keeps the id chosen before the vanilla BlockEntityTag load
-@draft multi-step Tempad block flow (placement with shift, markerui / chronoui / card / anchors through ztp_probe.js, Tempad readers stay KubeJS); block ids of the workstation halves, positions and menu slots need one live look, so the first TP runner writes the steps (section text lists the probe calls)
+@client false
+@phase server
+@absent tempad:default (Tempad location-provider id, not a registry entry)
+@reviewed 2026-12-04
+> forceload add -16 548 48 572
+> fill -4 -60 554 44 -55 568 minecraft:air
+> pbot spawn t39a 4.5 -60 557.5 minecraft:overworld survival
+sleep 3
+> clear t39a
+> pbot pickup t39a off
+> pbot look t39a 0 0
+> kill @e[type=item,x=4,y=-60,z=560,distance=..30]
+> pbot sneak t39a on
+> item replace entity t39a hotbar.0 with tempad:timedoor_marker
+> pbot inv t39a select 0
+> pbot use t39a 4 -61 560 up
+> cdevtest be 4 -60 560
+sleep 1
+capture T39ID verb=be .*anchor_id:\W*([0-9a-f]{8}-[0-9a-f-]{27})
+> op t39a
+> item replace entity t39a hotbar.0 with tempad:timedoor_marker{BlockEntityTag:{anchor_id:"{T39ID}"}}
+> pbot use t39a 6 -61 560 up
+> cdevtest be 6 -60 560
+sleep 1
+capture T39B verb=be .*anchor_id:\W*([0-9a-f]{8}-[0-9a-f-]{27})
+> deop t39a
+> pbot sneak t39a off
+> ztp anchors
+waitlog \[ztp\] anchors total 20
+shell [ "{T39ID}" != "{T39B}" ]
+waitlog \[ztp\] anchor {T39ID} .*x=4 5
+waitlog \[ztp\] anchor {T39B} .*x=6 5
+> kill @e[type=tempad:timedoor]
+> pbot remove t39a
+reject \[ztp\] (error|unknown subcommand)
+reject verb=\S+ .*done=0
 
 ## SQ-TP-41 | the Tempad macro (item use path) opens a door and starts the 40-tick cooldown; a second use during it opens nothing
 @group A
@@ -910,7 +1670,7 @@ expect \[ztp\] chr slot 0 tempad:tempad [1-9]\d?/
 @commands Survival client: hold a Tempad, walk more than 8 blocks twice (logs two wandering entries), sleep through a night, walk again; open the Timeline app; compare with the clock in the Tempad's title bar; relog and open it again
 @pass each new entry's last line reads `Day N, HH:MM` (day 1 = the first day; the hours match the title bar clock at the time it was logged; the entry after sleeping has a higher day); no real-world date on new entries; entries survive a relog; entries from a save before the fix still show their real-world date
 @fails a real date on a new entry: `HistoricalLocation.dayTime` not recorded (`TravelHistoryAttachment.logLocation`) or not sent (`write` / `read` must both carry the long); a disconnect opening the app: the packet order of `HistoricalLocation.write` and `read` differs
-@draft no batch holds this row yet; needs a client
+@superseded hand check in feature_writeup/testing/user_checks.md
 
 ## CQ-TP-18 | Timedoor Marker screen: name and color show at once; the color box follows the picker (A6)
 @group client

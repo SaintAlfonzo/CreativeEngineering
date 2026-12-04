@@ -26,7 +26,7 @@ The owner asked for the boots on 2026-12-04 (chat). One game JVM at a time, clai
 | 3 Boots that collect data | `#35` (census), `#34` and `#47` (fresh baselines) | agent | yes | done 2026-12-04: baseline `pack-2026-12-04`, targets for seed 8675309 | none |
 | 4 Villager rows | `#53`, list below | agent | yes | r1204va stopped (ST-3): 10 PASS, 2 FAIL (`mod-integration #103`, `hearth-and-harvest #9`), SQ-MT-03 and SQ-SVA-03 not finished | none |
 | 5 Lower priority | `#26`, `#30`, `#43`, `#44`, `#46` | agent | `#43`, `#44`: shot spec written | no client launched | `#46`: CR-D2 |
-| 6 Rewrite every row with a known issue | `#40`, list below | agent | issue list done; old test queue not started | not rerun (ST-3) | none |
+| 6 Rewrite every row with a known issue | `#40`, list below | agent | yes: issue list and old test queue | not rerun (ST-3) | none |
 
 `#41` asks for a reminder on every TODO request; step 1 does it.
 
@@ -83,3 +83,7 @@ Also SQ-DM-01, SQ-WG30-C02b (bot never spawned) and SQ-CS-09 (box too large). Ev
 - 2026-12-04: step 6: every row of the issue list read, and rewritten where its text was at fault. SQ-RFX-02 and -04 now
   cover the old dump comparisons. Left as they are: product crashes (SQ-EFB-10, SQ-WGE-05b), SQ-EFB-21 (open ruling on the
   over-air limit) and SQ-UPG-10 (CR-D2). The issue list keeps naming a rewritten row until its next run.
+- 2026-12-04: old test queue done, nothing run. 880 drafts: about 100 got steps, about 450 are hand checks in
+  [user_checks.md](testing/user_checks.md), the rest are closed with a reason in the row. Still drafts: CQ-TPF-60 and -61
+  (need a special jar), SQ-WG30-C02 and -D03 (owner), SQ-W3G-06M, SQ-W3G-08U and SQ-W2E-06F (wait on fixes).
+  New steps are untested: expect text fixes on their first run.

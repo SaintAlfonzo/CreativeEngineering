@@ -138,7 +138,7 @@ look the filling-direction jar shows ForgeCaps creativecompat:jar_fluid_pipes Pe
 @pass Jar fluid `minecraft:potion` (soft fluid), tank NBT Potion swiftness
 @fails Wrong NBT keys: `preserved()`
 @from batches/r1102b/s5_A.qb
-@reviewed 2026-11-29
+@reviewed 2026-12-04
 # own home (r1120fix, 2026-11-20): {S5H} came from the retired r1102b slice-5 home batch
 > execute unless entity @e[type=minecraft:marker,tag=s5home] run summon minecraft:marker ~ ~ ~ {Tags:["s5home"]}
 sleep 2
@@ -172,10 +172,10 @@ look in the filling phase the jar FluidHolder is minecraft:potion (soft fluid) w
 ## SQ-JFP-05 | jar holding cookies is not filled by a pump
 @group same
 @commands Jar with 3 cookies (one in each of slots 0 to 2), pump water at it
-@pass Jar unchanged: 3 cookies in every reading and no water; vacuous while the pump moves nothing anywhere (TODO `jars #15`): the tank must also still read 4000 after the pump half of SQ-JFP-01, recheck this row after that fix
+@pass Jar unchanged: 3 cookies in every reading and no water; the tank still reads 4000
 @fails `canInteractWithSoftFluidTank` guard
 @from batches/r1102b/s5_A.qb
-@reviewed 2026-11-28
+@reviewed 2026-12-04
 # own home (r1120fix, 2026-11-20): {S5H} came from the retired r1102b slice-5 home batch
 > execute unless entity @e[type=minecraft:marker,tag=s5home] run summon minecraft:marker ~ ~ ~ {Tags:["s5home"]}
 sleep 2

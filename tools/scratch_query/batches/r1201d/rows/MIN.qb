@@ -85,13 +85,20 @@ shell test "$(grep -c '\[wild-crops\] mod not loaded, skipped .*: needs fruitsde
 shell grep -h "\[wild-crops\] mod not loaded, skipped" logs/kubejs/server.log | grep -i apple | head -3; true
 look 17 "<rule>: needs fruitsdelight" lines, none naming a fruitsdelight: feature; no apple skip line
 
-## SQ-CDW-04
-@group B
-@commands dedicated server boot with myrtrees removed, then a client joins (world-creation screen path: single-player new world, Create World)
-@pass server: as CDW-01; client: no "Failed to validate datapack" screen, world opens
+## SQ-CDW-04 | client without myrtrees: a new world opens, no datapack error
+@group client
+@commands Client started with `run_captures.py serve --drop "myrtrees-*.jar"`: it creates and opens a new single-player world
+@pass no "Failed to validate datapack"; the world opens; the packs line lists myrtrees under off
 @fails pack only reached one side: `AddPackFindersEvent` for `SERVER_DATA` on the integrated server (BuiltInPacks.addFolder)
 @jars creativedelight powergrid
-@draft needs a client joining the dedicated server (the datapack-validation screen is client side); no server readback replaces it
+@client true
+@reviewed 2026-12-04
+# started with: run_captures.py serve --drop "myrtrees-*.jar" (single player, fresh world)
+bootreject Failed to validate datapack|Errors in currently selected datapacks
+bootexpect \[creativedelight\] wild crop worldgen packs on: \[.*\]; off \(mod not loaded\): \[[^]]*myrtrees[^]]*\]
+do {"assert_screen": "none"}
+do {"player_pos": true, "expect": "dim minecraft:overworld"}
+
 @@text
 @@text #### SQ-MIN: Creative jars in a minimal instance (added 2026-11-06)
 @@text
@@ -121,7 +128,8 @@ look tag id is creativecalendar:seasons/arid (row: creativeengineering:seasons/a
 @commands desert and jungle: `/weather rain`, watch; WTHIT on a wheat crop in a desert
 @pass desert never rains; WTHIT shows the crop-season line ("Season: ...", fertile/offseason here)
 @fails SQ-MIN-01 first; then `[wthit] cropSeasons` in `creativecalendar-common.toml`
-@draft needs a client: the WTHIT crop-season line, and rain seen at a desert (no /cdevtest verb reads isRainingAt at a position)
+@superseded hand check in feature_writeup/testing/user_checks.md
+
 ## SQ-MIN-03 | reduced set: no Constructor for / errored recipe / incomplete failed / ReferenceError / Couldn't parse loot table; no ERR hit
 @group B
 @commands grep `latest.log` for `Constructor for`, `errored recipe`, `incomplete failed`, `ReferenceError`, `Couldn't parse loot table`
@@ -151,12 +159,16 @@ shell ls mods | grep -qi "central_kitchen"
 bootexpect \[CE\] registered [1-9]\d* dragon-breath fluid-brewing recipes
 bootreject \[CE\] create_central_kitchen:dragon_breath not found
 look the boot line names the count (138 in r1126q); without the Create Central Kitchen jar the warning "dragon's breath fluid brewing disabled" shows instead and the recipes do not exist
-## SQ-MIN-05
-@group B
-@commands grep `latest.log` for `Using missing texture` with `creativeengineering:` / `creativedelight:`; look at a beef culture block, cookie dough block, sample syringe, corn popsicle
-@pass none; the blocks and items have their textures
+## SQ-MIN-05 | no missing texture or model of an own jar in the client log
+@group client
+@commands Full pack client in a world; read `latest.log` from launch
+@pass no `Using missing texture` and no model error naming one of our namespaces (the looks are CQ-CDTX-01 in user_checks.md)
 @fails file not in the CD jar (`unzip -l`), or a model still only under `kubejs/assets`
-@draft textures and models load on a client only (a dedicated server never logs `Using missing texture`); needs a client run
+@client true
+@reviewed 2026-12-04
+bootreject Using missing texture, unable to load (creativeengineering|creativedelight|creativecommon|creativecompat|creativeequipment|creativemagic):
+bootreject (Unable to load model|Exception loading blockstate definition).*(creativeengineering|creativedelight|creativecommon|creativecompat|creativeequipment|creativemagic):
+
 ## SQ-MIN-06 | absent mods skip quietly: no DetailArmorBarCompat, Display Delight dish, chopstick lines
 @group B
 @commands grep `latest.log` for `DetailArmorBarCompat`, `Display Delight dish`, `chopstick foods not registered`

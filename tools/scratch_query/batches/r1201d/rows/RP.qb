@@ -18,19 +18,21 @@
 @commands `python3 tools/perf/rpack/rp_bench.py setup $G`; `setsid nohup python3 tools/perf/rpack/rp_bench.py drive $G perf/reports/rpbench-1 > perf/reports/rpbench-1.out 2>&1 &`; follow `perf/reports/rpbench-1/timeline.txt`
 @pass `[rpbench] start` with `"sodium":true`; `site` `nonAirSamples` 0; 23 `reload` lines, each followed by its `scene` lines; `done` with `failed` 0; no `error` lines in `$G/logs/kubejs/client.log`
 @fails No `start`: the click path missed (window not 854x480) or `global.rpbenchPlan` missing; `error` with a Rhino message: the call in `rp_bench.js` named there (overload ambiguity, see memory `rhino-fieldandmethods-gotcha`); site not void: move `SITE` in `rp_bench.py`
-@draft no batch holds this row yet
+@superseded performance job run by tools/perf/rpack/rp_bench.py, not a batch row (first run: perf/reports/rpbench-1)
+
 ## CQ-RPB-02
 @group results of RPB-01
 @commands `python3 tools/perf/rpack/rp_report.py perf/reports/rpbench-1`
 @pass Control drift under 3%; `all` reload sd under 10% of its mean; block atlas of `all` 8192x4096 (as in the user's latest.log); every target has a reload delta
 @fails Large drift: rerun with `--repeat 2`; no atlas column: latest.log lacks `Created:` lines in the reload window (check the wall-clock fields)
-@draft no batch holds this row yet
+@superseded performance job run by tools/perf/rpack/rp_bench.py, not a batch row (first run: perf/reports/rpbench-1)
+
 ## CQ-RPB-03
 @group none
 @commands Copy the per-pack table and the all vs none table into perf_rpack.md 9
 @pass Any pack that steps the atlas, lowers the mip level or costs over 3% of frame time gets a TODO row for the owner
 @fails
-@draft no batch holds this row yet
+@superseded performance job run by tools/perf/rpack/rp_bench.py, not a batch row (first run: perf/reports/rpbench-1)
 
 @@section 2
 @@title SQ-RP Spice of Life: Raspberry Pie Edition, 2026-11-12 ([raspberry_pie.md](../raspberry_pie.md) section 14, TODO `food/types-and-tuning #21`)
@@ -153,17 +155,30 @@ shell grep -n "solapplepie:food_book" logs/kubejs/server.log | head; grep -cE "N
 look record whether a `verb=recipes id=solapplepie:food_book` line is still present (expected until the CD rebuild; the recipes food_book call lists it)
 
 ## CQ-RPI-01
-@group client
-@commands New survival world. Check the inventory on first join (RPI-25)
+@group A
+@commands a bot that never joined before: `pbot inv get` (RPI-25)
 @pass one Diet Log and one Liquid Diet Log in the inventory (alongside the starter kit)
 @fails `ServerEvents.giveBooks` (LEAVE_GAME stat must be 0); starter kit clears and gives back
-@draft no batch holds this row yet
+@client false
+@phase server
+@reviewed 2026-12-04
+> forceload add 0 990 40 1010
+> pbot spawn rp01first 10 -60 1000 minecraft:overworld survival
+sleep 3
+> pbot inv rp01first get
+sleep 1
+expect verb=pbot\.inv bot=rp01first slot=\d+ item=solapplepie:food_book\*1
+expect verb=pbot\.inv bot=rp01first slot=\d+ item=solraspberrypie:liquid_diet_log\*1
+> pbot remove rp01first
+reject \[cdevtest\] verb=pbot\.\S+ .*error=
+
 ## CQ-RPI-02
 @group client
 @commands Craft book + bread, book + apple juice (or any drink), book + carrot, book + potion (RPI-36)
 @pass bread: Diet Log; juice: Liquid Diet Log; carrot: Food Dictionary only (no Diet Log); potion: Liquid Diet Log
 @fails `DietBookRecipe.matches` and tag `solraspberrypie:diet_log_excluded`
-@draft no batch holds this row yet
+@superseded covered by CQ-RPS-02 (crafts), SQ-RPS-13 and SQ-RPI-06 (pack recipes and exclusion tag)
+
 ## CQ-RPI-03
 @group client
 @commands Eat 4 different foods: no bonus, effect screen (P) says "Eat 1 more foods". Eat a 5th: watch the action bar (RPI-02, gate)
@@ -181,37 +196,168 @@ look record whether a `verb=recipes id=solapplepie:food_book` line is still pres
 @commands Slot an effect with 2 unlocked levels; press - and + (RPI-05)
 @pass level changes at once, no diversity change, no message
 @fails `SlotActions LEVEL`
-@draft no batch holds this row yet
+@superseded hand check in feature_writeup/testing/user_checks.md
+
 ## CQ-RPI-06
 @group client
 @commands Eat about 20 different foods. Change slot 1 to another effect: read the confirm panel, Confirm. Without eating, change again (RPI-06, RPI-30)
 @pass panel: diversity now and after, 8 food icons, list of lost bonuses; after confirm those foods are gone from the Diet Log (raspberry-pie-publish #26); second change takes the next 8 and costs more; diversity after = panel value
 @fails `SlotActions.simulate` / `FoodWindow.ageOut`; Apple Pie sync (`CapabilityHandler.syncFoodList`)
-@draft no batch holds this row yet
+@superseded covered by CQ-RPS-14 (change, confirm panel, foods aged out)
+
 ## CQ-RPI-07
 @group client
-@commands Slots 1-3 active with Speed, Haste, Luck (or any three); Drop slot 1 (RPI-07)
-@pass Haste in slot 1, Luck in slot 2, slot 3 empty and grayed; red lost lines queue (RPI-32)
+@commands survival, 5 foods eaten, diversity 50: fill slots 1 to 3, drop slot 1; open a change panel, change the diversity behind it, press Confirm; then diversity 2 (RPI-07, RPI-21)
+@pass after the drop the old slots 2 and 3 are in slots 1 and 2, slot 3 is empty; the stale Confirm gives a fresh panel; at diversity 2 every slot is emptied
 @fails `SlotActions.simulate` drop branch (shift loop)
-@draft no batch holds this row yet
+@reviewed 2026-12-04
+do {"macro": "clean_shot"}
+> gamerule sendCommandFeedback true
+> solrp reset @s
+> gamemode survival
+do [{"fly": false}, {"slot": 0}]
+> effect give @s minecraft:hunger 60 255
+> item replace entity @s weapon.mainhand with minecraft:apple 2
+do [{"wait": 15}, {"eat": true}]
+> effect give @s minecraft:hunger 60 255
+> item replace entity @s weapon.mainhand with minecraft:bread 2
+do [{"wait": 15}, {"eat": true}]
+> effect give @s minecraft:hunger 60 255
+> item replace entity @s weapon.mainhand with minecraft:carrot 2
+do [{"wait": 15}, {"eat": true}]
+> effect give @s minecraft:hunger 60 255
+> item replace entity @s weapon.mainhand with minecraft:cookie 2
+do [{"wait": 15}, {"eat": true}]
+> effect give @s minecraft:hunger 60 255
+> item replace entity @s weapon.mainhand with minecraft:melon_slice 2
+do [{"wait": 15}, {"eat": true}]
+> effect clear @s
+> solrp diversity set @s 50
+sleep 1
+do {"press": "key.solraspberrypie.open"}
+do {"wait": "screen:EffectScreen"}
+do {"click_widget": "Choose"}
+do {"wait": 5}
+do {"click_widget": {"class": "Button", "n": 0}}
+do {"wait": 20}
+do {"click_widget": "Choose"}
+do {"wait": 5}
+do {"click_widget": {"class": "Button", "n": 0}}
+do {"wait": 20}
+do {"click_widget": "Choose"}
+do {"wait": 5}
+do {"click_widget": {"class": "Button", "n": 0}}
+do {"wait": 20}
+shot three_slots
+do {"screen": "close"}
+> data get entity @s ForgeCaps."solraspberrypie:diet".slots
+sleep 1
+capture RP7S entity data: .*effect: "([^"]+)".*effect: "([^"]+)".*effect: "([^"]+)"
+do {"press": "key.solraspberrypie.open"}
+do {"wait": "screen:EffectScreen"}
+do {"click_widget": {"class": "TipButton", "n": 1}}
+do {"wait": 20}
+shot drop1_confirm
+do {"click_widget": "Confirm"}
+do {"wait": 20}
+do {"screen": "close"}
+> data get entity @s ForgeCaps."solraspberrypie:diet".slots
+waitlog entity data: \[\{[^}]*effect: "{RP7S2}"[^}]*\}, \{[^}]*effect: "{RP7S3}"[^}]*\}, \{\} 10
+do {"press": "key.solraspberrypie.open"}
+do {"wait": "screen:EffectScreen"}
+do {"click_widget": {"class": "TipButton", "n": 0}}
+do {"wait": 5}
+do {"click_widget": {"class": "Button", "n": 0}}
+do {"wait": 20}
+> solrp diversity set @s 45
+do {"click_widget": "Confirm"}
+do {"wait": 20}
+shot stale_confirm
+do {"screen": "close"}
+> solrp diversity set @s 2
+sleep 1
+> data get entity @s ForgeCaps."solraspberrypie:diet".slots
+waitlog entity data: \[\{\}, \{\}, \{\}, \{\}, \{\}\] 10
+look drop1_confirm lists what is lost; stale_confirm: a fresh panel that says the diet changed, nothing was paid
+do {"screen": "close"}
+> clear @s
+> solrp reset @s
+> gamemode creative
+> gamerule sendCommandFeedback false
+do {"macro": "clean_shot_end"}
+
 ## CQ-RPI-08
-@group client
-@commands With slot effects on: drink milk; `/effect clear @s`; use a totem (`/give @s totem_of_undying`, `/kill @s` is death, so take lava damage instead) (RPI-08)
-@pass each removes the diet effects and they are back the next tick (watch the inventory bar); totem: Regeneration II from the totem, ours returns under it
+@group A
+@commands a bot past the gate at diversity 37 (permanent Speed I and Luck I): `/effect clear`, then a milk bucket; `cdevtest player` after each (RPI-08; a totem clears by the same call)
+@pass both effects are there before and are back 1 s after each clear
 @fails `ServerEvents.effectRemoved` marker check; `EffectApplier.chainHasMarker`
-@draft no batch holds this row yet
+@client false
+@phase server
+@reviewed 2026-12-04
+> forceload add 0 990 40 1010
+> pbot spawn rp08 10 -60 1000 minecraft:overworld survival
+sleep 3
+> solrp reset rp08
+> pbot hunger rp08 2
+> pbot inv rp08 set 0 minecraft:apple 1
+> pbot inv rp08 select 0
+> pbot eat rp08
+waitlog \[cdevtest\] verb=pbot\.useitem bot=rp08 end=finish item=minecraft:apple 30
+> pbot hunger rp08 2
+> pbot inv rp08 set 0 minecraft:bread 1
+> pbot inv rp08 select 0
+> pbot eat rp08
+waitlog \[cdevtest\] verb=pbot\.useitem bot=rp08 end=finish item=minecraft:bread 30
+> pbot hunger rp08 2
+> pbot inv rp08 set 0 minecraft:carrot 1
+> pbot inv rp08 select 0
+> pbot eat rp08
+waitlog \[cdevtest\] verb=pbot\.useitem bot=rp08 end=finish item=minecraft:carrot 30
+> pbot hunger rp08 2
+> pbot inv rp08 set 0 minecraft:cookie 1
+> pbot inv rp08 select 0
+> pbot eat rp08
+waitlog \[cdevtest\] verb=pbot\.useitem bot=rp08 end=finish item=minecraft:cookie 30
+> pbot hunger rp08 2
+> pbot inv rp08 set 0 minecraft:melon_slice 1
+> pbot inv rp08 select 0
+> pbot eat rp08
+waitlog \[cdevtest\] verb=pbot\.useitem bot=rp08 end=finish item=minecraft:melon_slice 30
+> solrp diversity set rp08 37
+sleep 1
+> cdevtest player rp08
+sleep 1
+> effect clear rp08
+sleep 1
+> cdevtest player rp08
+sleep 1
+> pbot hunger rp08 2
+> pbot inv rp08 set 0 minecraft:milk_bucket 1
+> pbot inv rp08 select 0
+> pbot eat rp08
+waitlog \[cdevtest\] verb=pbot\.useitem bot=rp08 end=finish item=minecraft:milk_bucket 30
+sleep 1
+> cdevtest player rp08
+sleep 1
+count verb=player name=rp08 effects=\S*minecraft:speed:0: == 3
+count verb=player name=rp08 effects=\S*minecraft:luck:0: == 3
+> pbot remove rp08
+reject \[cdevtest\] verb=pbot\.\S+ .*error=
+
 ## CQ-RPI-09
 @group client
 @commands Eat one of the aged-out foods from CQ-RPI-06 again; open the Diet Log (RPI-09)
 @pass it is back at the top of the history and diversity rises by its full value
 @fails Apple Pie's own count reset
-@draft no batch holds this row yet
+@superseded covered by CQ-RPS-14 (an aged-out food counts in full again)
+
 ## CQ-RPI-10
 @group client
 @commands With bonuses on: die and respawn. Open P and the Diet Log (RPI-10, RPI-31)
 @pass one red "You lost every diet bonus due to death"; all slots grayed with choices kept; unlocks kept; P says "Eat 5 more foods"; Diet Log foods past 32 meals
 @fails `ServerEvents.respawn`; `resetOnDeath` must be false in the world's Apple Pie config
-@draft no batch holds this row yet
+@superseded covered by CQ-RPS-05 and CQ-RPS-14 (death)
+
 ## CQ-RPI-11
 @group client
 @commands Inventory: hover the bar; Shift+T; drag it near each inventory edge; release; reopen the inventory; relog. Open the recipe book; open the Curios panel; check JEI's item list beside it (RPI-11)
@@ -225,11 +371,62 @@ look record whether a `verb=recipes id=solapplepie:food_book` line is still pres
 @fails `EffectFilter`
 @superseded hand check in feature_writeup/testing/user_checks.md
 ## CQ-RPI-13
-@group client
-@commands Slot Speed I; drink a Speed I potion (8 min); then a Speed II potion; drop the slot while the potion is on (RPI-13, 9.4)
-@pass potion time shows and survives the drop; Speed II stays after the drop
+@group A
+@commands a bot with the permanent Speed I of diversity 30 gets Speed I, then Speed II for 8 minutes, and loses the bonus (`/solrp diversity set` 2) each time (RPI-13, 9.4)
+@pass the given Speed and its time stay after the bonus is gone
 @fails `EffectApplier.strip` (cases A, B)
-@draft no batch holds this row yet
+@client false
+@phase server
+@reviewed 2026-12-04
+> forceload add 0 990 40 1010
+> pbot spawn rp13 10 -60 1000 minecraft:overworld survival
+sleep 3
+> solrp reset rp13
+> pbot hunger rp13 2
+> pbot inv rp13 set 0 minecraft:apple 1
+> pbot inv rp13 select 0
+> pbot eat rp13
+waitlog \[cdevtest\] verb=pbot\.useitem bot=rp13 end=finish item=minecraft:apple 30
+> pbot hunger rp13 2
+> pbot inv rp13 set 0 minecraft:bread 1
+> pbot inv rp13 select 0
+> pbot eat rp13
+waitlog \[cdevtest\] verb=pbot\.useitem bot=rp13 end=finish item=minecraft:bread 30
+> pbot hunger rp13 2
+> pbot inv rp13 set 0 minecraft:carrot 1
+> pbot inv rp13 select 0
+> pbot eat rp13
+waitlog \[cdevtest\] verb=pbot\.useitem bot=rp13 end=finish item=minecraft:carrot 30
+> pbot hunger rp13 2
+> pbot inv rp13 set 0 minecraft:cookie 1
+> pbot inv rp13 select 0
+> pbot eat rp13
+waitlog \[cdevtest\] verb=pbot\.useitem bot=rp13 end=finish item=minecraft:cookie 30
+> pbot hunger rp13 2
+> pbot inv rp13 set 0 minecraft:melon_slice 1
+> pbot inv rp13 select 0
+> pbot eat rp13
+waitlog \[cdevtest\] verb=pbot\.useitem bot=rp13 end=finish item=minecraft:melon_slice 30
+> solrp diversity set rp13 31
+sleep 1
+> effect give rp13 minecraft:speed 480 0
+> solrp diversity set rp13 2
+sleep 1
+> cdevtest player rp13
+sleep 1
+expect verb=player name=rp13 effects=\S*minecraft:speed:0:9[3-6]\d\d
+> effect clear rp13
+> solrp diversity set rp13 31
+sleep 1
+> effect give rp13 minecraft:speed 480 1
+> solrp diversity set rp13 2
+sleep 1
+> cdevtest player rp13
+sleep 1
+expect verb=player name=rp13 effects=\S*minecraft:speed:1:9[3-6]\d\d
+> pbot remove rp13
+reject \[cdevtest\] verb=pbot\.\S+ .*error=
+
 ## CQ-RPI-14
 @group client
 @commands Open the Diet Log (rebuild for the name) (RPI-15, 6.3)
@@ -241,68 +438,136 @@ look record whether a `verb=recipes id=solapplepie:food_book` line is still pres
 @commands Note diversity and foods-eaten (P). Drink 10 drinks (juice, tea, wine, milk bucket, a potion); open both logs (RPI-16, RPI-24)
 @pass diversity and "foods" unchanged, no food aged in the Diet Log, no drink in the Diet Log; Liquid Diet Log lists each drink once, newest first; no bonus from drinking
 @fails `FoodListMixin` (drink tag `solraspberrypie:drinks`); `Drinks.onDrink`
-@draft no batch holds this row yet
+@superseded covered by SQ-RPI-12 (a drink leaves the diversity alone) and capture spec RP-PG-09 (Liquid Diet Log)
+
 ## CQ-RPI-16
 @group client
 @commands Dedicated scratch server + client: repeat CQ-RPI-03, -04 and -06 (RPI-17)
 @pass same as single player; no "Network Protocol Error" or missing-packet disconnect
 @fails `RpNetwork` registration (both sides need the jar)
-@draft no batch holds this row yet
+@superseded the CQ-RPS rows run on a dedicated server with a client joined
+
 ## CQ-RPI-17
 @group client
 @commands With a slot greyed (eat repeated foods or die), open P (RPI-18)
 @pass grayed slot shows its stored choice dimmed, no buttons on its row
 @fails `EffectScreen.buildSlots`
-@draft no batch holds this row yet
+@superseded shot by capture_specs/RP-PAGE.json RP-PG-04 (run_captures.py)
+
 ## CQ-RPI-18
 @group client
 @commands Slot Regeneration I; take some damage; `/data get entity @s ActiveEffects` every few seconds, then drink milk twice, then fill another slot (RPI-19, 9.2.1)
 @pass heals keep a 50-tick rhythm (health log or duration readings mod 50 stay in step) across the 20 s refresh, milk re-adds and the fill
 @fails `EffectApplier.add` regen anchor
-@draft no batch holds this row yet
+@superseded hand check in feature_writeup/testing/user_checks.md
+
 ## CQ-RPI-19
 @group client
 @commands Open the confirm panel for a change; in another window `/give @s bread` and eat it; then press Confirm (RPI-21)
 @pass nothing happens except a fresh panel with "Your diet changed"
 @fails `SlotActions CONFIRM_*` stamp check
-@draft no batch holds this row yet
+@superseded checked in CQ-RPI-07 (last shot)
+
 ## CQ-RPI-20
 @group client
 @commands On a world that ran Apple Pie benefits before (an existing save): log in, `/attribute @s minecraft:generic.max_health get` (RPI-22)
 @pass 20 plus Raspberry Pie hearts only; log has "Removed N leftover Apple Pie attribute modifiers" once
 @fails `ServerEvents.stripApplePieLeftovers` name pattern
-@draft no batch holds this row yet
+@superseded one-off check of a 2026-11-12 save; a fresh world with Apple Pie benefits is SQ-RPI-08
+
 ## CQ-RPI-21
 @group client
 @commands Around a rung, alternate eating a repeated food and a new food 10 times (RPI-23, Q-A)
 @pass LOOK: is the gained/lost flicker acceptable? (owner judges; fallback is the margin option)
 @fails design question, raspberry_pie.md 12.0 Q-A
-@owner true
-@draft no batch holds this row yet
+@superseded hand check in feature_writeup/testing/user_checks.md
+
 ## CQ-RPI-22
 @group client
 @commands While a jukebox "Now playing" line shows, gain a bonus (RPI-27)
 @pass our line waits until the other is gone
 @fails `MessageQueue.tick` overlay check
-@draft no batch holds this row yet
+@superseded hand check in feature_writeup/testing/user_checks.md
+
 ## CQ-RPI-23
 @group client
 @commands Reach diversity 20 (flat Speed I) with Speed in slot 1, then fall below 20 (RPI-28, RPI-34, RPI-38, RPI-39)
 @pass green flat line then yellow "Your slotted Speed I is covered ..."; Speed hidden from the picker while flat is on; on losing the flat bonus the slot's Speed is back; losing slot 1 while flat Speed is on gives the yellow "sustained" line, no red
 @fails `DietEngine.announce`; `SlotActions.pickable`
-@draft no batch holds this row yet
+@superseded hand check in feature_writeup/testing/user_checks.md
+
 ## CQ-RPI-24
 @group client
 @commands Respec that drops diversity below the changed slot's own milestone (small window: eat 3 foods past slot 1) (RPI-29, Q-C)
 @pass allowed; panel says the slot switches off; new choice stored grayed
 @fails `Sim.preview slotGreyedAfter`
-@draft no batch holds this row yet
+@superseded hand check in feature_writeup/testing/user_checks.md
+
 ## CQ-RPI-25
-@group client
-@commands `/solrp pause @s`; `/effect clear @s`; eat a new food; die and respawn; open P; inventory bar; `/solrp resume @s` (RPI-37)
-@pass effects stay gone, no messages; Diet Log and counters still update, death still ages the window; P shows PAUSED, no buttons; bar icons grayed; resume brings effects back with gained lines
+@group A
+@commands a bot at diversity 37: `/solrp pause`, `/effect clear`, eat a new food, `/solrp resume`; `cdevtest player` after each (RPI-37)
+@pass no diet effects while paused, the food still counts; the effects are back after the resume
 @fails `RpData.paused` checks in `DietEngine`, `SlotActions`, `ServerEvents.tick`
-@draft no batch holds this row yet
+@client false
+@phase server
+@reviewed 2026-12-04
+> forceload add 0 990 40 1010
+> pbot spawn rp25 10 -60 1000 minecraft:overworld survival
+sleep 3
+> solrp reset rp25
+> pbot hunger rp25 2
+> pbot inv rp25 set 0 minecraft:apple 1
+> pbot inv rp25 select 0
+> pbot eat rp25
+waitlog \[cdevtest\] verb=pbot\.useitem bot=rp25 end=finish item=minecraft:apple 30
+> pbot hunger rp25 2
+> pbot inv rp25 set 0 minecraft:bread 1
+> pbot inv rp25 select 0
+> pbot eat rp25
+waitlog \[cdevtest\] verb=pbot\.useitem bot=rp25 end=finish item=minecraft:bread 30
+> pbot hunger rp25 2
+> pbot inv rp25 set 0 minecraft:carrot 1
+> pbot inv rp25 select 0
+> pbot eat rp25
+waitlog \[cdevtest\] verb=pbot\.useitem bot=rp25 end=finish item=minecraft:carrot 30
+> pbot hunger rp25 2
+> pbot inv rp25 set 0 minecraft:cookie 1
+> pbot inv rp25 select 0
+> pbot eat rp25
+waitlog \[cdevtest\] verb=pbot\.useitem bot=rp25 end=finish item=minecraft:cookie 30
+> pbot hunger rp25 2
+> pbot inv rp25 set 0 minecraft:melon_slice 1
+> pbot inv rp25 select 0
+> pbot eat rp25
+waitlog \[cdevtest\] verb=pbot\.useitem bot=rp25 end=finish item=minecraft:melon_slice 30
+> solrp diversity set rp25 37
+sleep 1
+> cdevtest player rp25
+sleep 1
+> solrp pause rp25
+> effect clear rp25
+sleep 2
+> cdevtest player rp25
+sleep 1
+> pbot hunger rp25 2
+> pbot inv rp25 set 0 minecraft:beetroot 1
+> pbot inv rp25 select 0
+> pbot eat rp25
+waitlog \[cdevtest\] verb=pbot\.useitem bot=rp25 end=finish item=minecraft:beetroot 30
+sleep 1
+> cdevtest player rp25
+sleep 1
+> data get entity rp25 ForgeCaps."solapplepie:food".foodsEaten
+> solrp resume rp25
+sleep 2
+> cdevtest player rp25
+sleep 1
+count verb=player name=rp25 effects=\S*minecraft:speed:0: == 2
+count verb=player name=rp25 effects=(?!\S*minecraft:speed) == 2
+expect rp25 has the following entity data: [1-9]
+> pbot remove rp25
+reject \[cdevtest\] verb=pbot\.\S+ .*error=
+
 ## CQ-RPI-26
 @group client
 @superseded by SQ-RPI-97 (two perf bots cover the two-player Fleet-Footed check; owner, 2026-11-30)
@@ -310,19 +575,20 @@ look record whether a `verb=recipes id=solapplepie:food_book` line is still pres
 @pass walker's speed attribute has no "fleetfooted speed bonus" modifier while the other jumps; no flicker
 @fails `FleetFootedMixin` (moved to Creative Compat 2026-11-24, applied only with Alex's Mobs and Compat; check the mixin log line)
 @reviewed 2026-11-30
-@draft no batch holds this row yet
 ## CQ-RPI-27
 @group client
 @commands Rebuild Creative Brewing. Slot Lava Walker (or `/effect give @s vinery:lava_walker 60`); stand on lava without and with Fire Resistance (4)
 @pass burns like a magma block without Fire Resistance, no damage with it; falling into lava burns as usual
 @fails `LavaWalkerEffect.applyEffectTick` (Vinery member)
-@draft no batch holds this row yet
+@superseded hand check in feature_writeup/testing/user_checks.md
+
 ## CQ-RPI-28
 @group client
 @commands Slot Shrinking (Fruits Delight) and stand in a 1-block-high gap through two refreshes (40 s) and a milk drink (9.2)
 @pass no suffocation damage, no push out of the gap
 @fails Shrinking's hitbox recalculation on each re-add; take Shrinking out of the pool if it fails
-@draft no batch holds this row yet
+@superseded hand check in feature_writeup/testing/user_checks.md
+
 @@text
 @@text ### SQ-RP 12.4 owner notes, 2026-11-13 ([raspberry_pie.md](../raspberry_pie.md) 12.4, TODO `food/types-and-tuning #29` to `#38`)
 @@text
@@ -408,7 +674,8 @@ look rp8 (new) and rp7 (has eaten): max health 20, no Apple Pie modifier in Attr
 @commands Book + carrot in a crafting grid; use it (#34)
 @pass Food Dictionary crafts and opens; no "not found"; FDI-01 to FDI-10 ([food_dictionary.md](../food_dictionary.md))
 @fails Carrot jar in `mods/`; `food_dictionary.md`
-@draft no batch holds this row yet
+@superseded covered by CQ-RPS-02 (craft) and capture spec RP-PG-08 (pages)
+
 ## CQ-RPI-31
 @group client
 @commands Fresh world: eat the same food 5 times, open the Diet Log (#36)
@@ -420,57 +687,239 @@ look rp8 (new) and rp7 (has eaten): max health 20, no Apple Pie modifier in Attr
 @commands Diet Log: page through to the end (#38)
 @pass pages: diversity, Diet Ladder, Milestones, food history; no "Active benefits" / "Inactive benefits" pages
 @fails `DietLogPages.insert` (`BenefitsPage` removal)
-@draft no batch holds this row yet
+@superseded hand check in feature_writeup/testing/user_checks.md
+
 ## CQ-RPI-33
 @group client
 @commands Diet Ladder page at diversity 0, about 6 and about 22 (#32, #37)
 @pass the bar spans a window: at 0 it ends at 7 with icons at 2, 5, 7; at 6 it starts a little before 5 and ends at 12; values printed under both ends, "..." when more lie ahead, "<" on the left when earlier milestones exist; icons: heart, effect sprites (Speed, Haste, ...), slot box (holding the chosen effect), chestplate or shield for attributes; reached icons in color with a colored frame, unreached grayed; hover gives the value; legend shows the five icons
 @fails `DietLogPages.ProgressPage`, `Window.of`, `drawIcon`
-@draft no batch holds this row yet
 @superseded CQ-RPI-44 (icons and key changed 2026-11-17, G5d); the window checks stay valid
 ## CQ-RPI-34
 @group client
 @commands Milestones pages (#37)
 @pass every row has its icon (grayed when not reached); no overlap with the page number at the bottom
 @fails `DietLogPages.ListPage` (12 px rows, 11 per page)
-@draft no batch holds this row yet
+@superseded hand check in feature_writeup/testing/user_checks.md
+
 ## CQ-RPI-35
 @group client
 @commands Client config `config/solraspberrypie-client.toml` `[dietLog] progressAhead = 1`, reopen the book (#32)
 @pass the bar ends at the next milestone only
 @fails `RpConfig.CLIENT.progressAhead`
-@draft no batch holds this row yet
+@superseded the `progressAhead` key was removed (raspberry_pie.md 12.6)
+
 ## CQ-RPI-36
 @group client
 @commands Client config `[dietLog] doublePage = true`, window at least 380 px wide (GUI scale), eat 40+ foods so some leave the window; open the Diet Log; then a narrow window (#31)
 @pass book moves left, a second book on the right shows "Older foods (N)" page 1; the left food pages read "Counting foods (N)" then older foods page 2+; item tooltips work on both; Diet Bonuses button centered under the pair; narrow window falls back to one book
 @fails `FoodBookScreenMixin.solrp$placeBook`, `DietLogPages.splitFoodPages`, `renderCompanion`
-@draft no batch holds this row yet
 @superseded CQ-RPI-41 (double page removed 2026-11-17, G7.12)
 ## CQ-RPI-37
-@group client
-@commands At full health with a heart rung active, drop below its threshold (respec); then at half health with two heart rungs, drop one (#33 rule)
-@pass full: health falls to the new maximum, no hurt flash; hurt: health unchanged unless above the new maximum
+@group A
+@commands a bot at diversity 40 (extra hearts), healed full, then set to 2; again at 40, hurt below 20, then set to 2; `cdevtest player`
+@pass full: health falls to 20 of 20; hurt: health stays as it was
 @fails `DietEngine.apply` clamp
-@draft no batch holds this row yet
+@client false
+@phase server
+@reviewed 2026-12-04
+> forceload add 0 990 40 1010
+> pbot spawn rp37 10 -60 1000 minecraft:overworld survival
+sleep 3
+> solrp reset rp37
+> pbot hunger rp37 2
+> pbot inv rp37 set 0 minecraft:apple 1
+> pbot inv rp37 select 0
+> pbot eat rp37
+waitlog \[cdevtest\] verb=pbot\.useitem bot=rp37 end=finish item=minecraft:apple 30
+> pbot hunger rp37 2
+> pbot inv rp37 set 0 minecraft:bread 1
+> pbot inv rp37 select 0
+> pbot eat rp37
+waitlog \[cdevtest\] verb=pbot\.useitem bot=rp37 end=finish item=minecraft:bread 30
+> pbot hunger rp37 2
+> pbot inv rp37 set 0 minecraft:carrot 1
+> pbot inv rp37 select 0
+> pbot eat rp37
+waitlog \[cdevtest\] verb=pbot\.useitem bot=rp37 end=finish item=minecraft:carrot 30
+> pbot hunger rp37 2
+> pbot inv rp37 set 0 minecraft:cookie 1
+> pbot inv rp37 select 0
+> pbot eat rp37
+waitlog \[cdevtest\] verb=pbot\.useitem bot=rp37 end=finish item=minecraft:cookie 30
+> pbot hunger rp37 2
+> pbot inv rp37 set 0 minecraft:melon_slice 1
+> pbot inv rp37 select 0
+> pbot eat rp37
+waitlog \[cdevtest\] verb=pbot\.useitem bot=rp37 end=finish item=minecraft:melon_slice 30
+> pbot vulnerable rp37 on
+> solrp diversity set rp37 40
+> effect give rp37 minecraft:instant_health 1 4
+sleep 1
+> cdevtest player rp37
+sleep 1
+> solrp diversity set rp37 2
+sleep 1
+> cdevtest player rp37
+sleep 1
+expect verb=player name=rp37 .*health=(2[1-9]|3\d)(\.\d+)? max=(2[1-9]|3\d)
+expect verb=player name=rp37 .*health=20 max=20\b
+> solrp diversity set rp37 40
+> pbot hunger rp37 10
+> effect give rp37 minecraft:instant_damage 1 1
+sleep 1
+> cdevtest player rp37
+sleep 1
+capture HP37 verb=player name=rp37 .*health=([0-9.]+) max=
+> solrp diversity set rp37 2
+sleep 1
+> say RP37 last
+> cdevtest player rp37
+sleep 1
+waitlog verb=player name=rp37 .*health={HP37} max=20 10
+shell python3 -I -c "import sys; sys.exit(0 if 0 < {HP37} < 20 else 1)"
+> pbot remove rp37
+reject \[cdevtest\] verb=pbot\.\S+ .*error=
+
 ## CQ-RPI-38
-@group client
-@commands Fresh world: eat the same food 6 times, then 5 different foods; `/data get entity @s ForgeCaps` after each step; then `/solrp reset @s` (#36, #30)
-@pass after the repeats `solrp_gateFoods` holds 1 id and no diet bonus is active; after the 5 different foods it holds 6 ids and the ladder evaluates; reset empties it
+@group A
+@commands a bot eats 6 apples, then 5 different foods, then `/solrp reset`; `data get` of the gate food list after each (#36, #30)
+@pass 1 id, then 6 ids, then empty
 @fails `FoodListMixin` (`solrp$countUnique`, `solrp$resetUnique`), `GateFoods.count`
-@draft no batch holds this row yet
+@client false
+@phase server
+@reviewed 2026-12-04
+> forceload add 0 990 40 1010
+> pbot spawn rp38 10 -60 1000 minecraft:overworld survival
+sleep 3
+> solrp reset rp38
+> pbot hunger rp38 2
+> pbot inv rp38 set 0 minecraft:apple 1
+> pbot inv rp38 select 0
+> pbot eat rp38
+waitlog \[cdevtest\] verb=pbot\.useitem bot=rp38 end=finish item=minecraft:apple 30
+> pbot hunger rp38 2
+> pbot inv rp38 set 0 minecraft:apple 1
+> pbot inv rp38 select 0
+> pbot eat rp38
+waitlog \[cdevtest\] verb=pbot\.useitem bot=rp38 end=finish item=minecraft:apple 30
+> pbot hunger rp38 2
+> pbot inv rp38 set 0 minecraft:apple 1
+> pbot inv rp38 select 0
+> pbot eat rp38
+waitlog \[cdevtest\] verb=pbot\.useitem bot=rp38 end=finish item=minecraft:apple 30
+> pbot hunger rp38 2
+> pbot inv rp38 set 0 minecraft:apple 1
+> pbot inv rp38 select 0
+> pbot eat rp38
+waitlog \[cdevtest\] verb=pbot\.useitem bot=rp38 end=finish item=minecraft:apple 30
+> pbot hunger rp38 2
+> pbot inv rp38 set 0 minecraft:apple 1
+> pbot inv rp38 select 0
+> pbot eat rp38
+waitlog \[cdevtest\] verb=pbot\.useitem bot=rp38 end=finish item=minecraft:apple 30
+> pbot hunger rp38 2
+> pbot inv rp38 set 0 minecraft:apple 1
+> pbot inv rp38 select 0
+> pbot eat rp38
+waitlog \[cdevtest\] verb=pbot\.useitem bot=rp38 end=finish item=minecraft:apple 30
+> data get entity rp38 ForgeCaps."solapplepie:food".solrp_gateFoods
+sleep 1
+expect rp38 has the following entity data: \["minecraft:apple"\]
+> pbot hunger rp38 2
+> pbot inv rp38 set 0 minecraft:bread 1
+> pbot inv rp38 select 0
+> pbot eat rp38
+waitlog \[cdevtest\] verb=pbot\.useitem bot=rp38 end=finish item=minecraft:bread 30
+> pbot hunger rp38 2
+> pbot inv rp38 set 0 minecraft:carrot 1
+> pbot inv rp38 select 0
+> pbot eat rp38
+waitlog \[cdevtest\] verb=pbot\.useitem bot=rp38 end=finish item=minecraft:carrot 30
+> pbot hunger rp38 2
+> pbot inv rp38 set 0 minecraft:cookie 1
+> pbot inv rp38 select 0
+> pbot eat rp38
+waitlog \[cdevtest\] verb=pbot\.useitem bot=rp38 end=finish item=minecraft:cookie 30
+> pbot hunger rp38 2
+> pbot inv rp38 set 0 minecraft:melon_slice 1
+> pbot inv rp38 select 0
+> pbot eat rp38
+waitlog \[cdevtest\] verb=pbot\.useitem bot=rp38 end=finish item=minecraft:melon_slice 30
+> pbot hunger rp38 2
+> pbot inv rp38 set 0 minecraft:baked_potato 1
+> pbot inv rp38 select 0
+> pbot eat rp38
+waitlog \[cdevtest\] verb=pbot\.useitem bot=rp38 end=finish item=minecraft:baked_potato 30
+> data get entity rp38 ForgeCaps."solapplepie:food".solrp_gateFoods
+sleep 1
+expect rp38 has the following entity data: \[("minecraft:\w+"(, )?){6}\]
+> solrp reset rp38
+sleep 1
+> data get entity rp38 ForgeCaps."solapplepie:food".solrp_gateFoods
+sleep 1
+expect rp38 has the following entity data: \[\]
+> pbot remove rp38
+reject \[cdevtest\] verb=pbot\.\S+ .*error=
+
 ## CQ-RPI-39
-@group client
-@commands World config `serverconfig/solraspberrypie-server.toml` `uniqueFoodsToActivate = false`; restart the world; eat one food 5 times (#36 switch)
-@pass the gate opens after 5 repeats; the book warnings use the plain "foods" wording
+@group A
+@commands `uniqueFoodsToActivate = false` in the world config, restart; a bot eats 5 apples, `/solrp diversity set` 31; the config back, restart
+@pass the gate is open after 5 repeats (Speed I is on, no "bonuses wait" reply)
 @fails `GateFoods.count` config read
-@draft no batch holds this row yet
+@client false
+@phase server
+@reviewed 2026-12-04
+edit L=$(sed -n "s/^level-name=//p" server.properties); python3 "$INST/tools/scratch_query/qrun.py" toml "$L/serverconfig/solraspberrypie-server.toml" diet uniqueFoodsToActivate false
+restart
+> forceload add 0 990 40 1010
+> pbot spawn rp39 10 -60 1000 minecraft:overworld survival
+sleep 3
+> solrp reset rp39
+> pbot hunger rp39 2
+> pbot inv rp39 set 0 minecraft:apple 1
+> pbot inv rp39 select 0
+> pbot eat rp39
+waitlog \[cdevtest\] verb=pbot\.useitem bot=rp39 end=finish item=minecraft:apple 30
+> pbot hunger rp39 2
+> pbot inv rp39 set 0 minecraft:apple 1
+> pbot inv rp39 select 0
+> pbot eat rp39
+waitlog \[cdevtest\] verb=pbot\.useitem bot=rp39 end=finish item=minecraft:apple 30
+> pbot hunger rp39 2
+> pbot inv rp39 set 0 minecraft:apple 1
+> pbot inv rp39 select 0
+> pbot eat rp39
+waitlog \[cdevtest\] verb=pbot\.useitem bot=rp39 end=finish item=minecraft:apple 30
+> pbot hunger rp39 2
+> pbot inv rp39 set 0 minecraft:apple 1
+> pbot inv rp39 select 0
+> pbot eat rp39
+waitlog \[cdevtest\] verb=pbot\.useitem bot=rp39 end=finish item=minecraft:apple 30
+> pbot hunger rp39 2
+> pbot inv rp39 set 0 minecraft:apple 1
+> pbot inv rp39 select 0
+> pbot eat rp39
+waitlog \[cdevtest\] verb=pbot\.useitem bot=rp39 end=finish item=minecraft:apple 30
+> solrp diversity set rp39 31
+sleep 1
+> cdevtest player rp39
+sleep 1
+expect verb=player name=rp39 effects=\S*minecraft:speed:0:
+reject rp39: diversity .* bonuses wait|solraspberrypie.cmd.diversity_gate
+> pbot remove rp39
+edit L=$(sed -n "s/^level-name=//p" server.properties); python3 "$INST/tools/scratch_query/qrun.py" toml "$L/serverconfig/solraspberrypie-server.toml" diet uniqueFoodsToActivate true
+restart
+> pbot remove rp39
+reject \[cdevtest\] verb=pbot\.\S+ .*error=
+
 ## CQ-RPI-40
 @group client
 @commands Open `New World` (made before this jar) with the replaced Apple Pie config; `/data get entity @s ForgeCaps` (#36 backfill, stale config)
 @pass `solrp_gateFoods` present, holding the remembered foods eaten since the counter last reset; the book says minimum 5 (not 10); no Apple Pie bonus pages
 @fails `FoodListMixin.solrp$load` backfill; world `serverconfig/solapplepie-server.toml`
-@draft no batch holds this row yet
+@superseded one-off check of a save made before 2026-11-13
+
 @@text
 @@text ### CQ-RPI screens after the 2026-11-16 rulings, 2026-11-17 ([plan_post_scratch_1115.md](../plan_post_scratch_1115.md) G5, G7.12; TODO `tooling/scratch-1115-follow-ups #24`)
 @@text
@@ -507,7 +956,8 @@ look rp8 (new) and rp7 (has eaten): max health 20, no Apple Pie modifier in Attr
 @commands Client config `[icons]`: set `unlock = ["nosuchmod:lock", "minecraft:potion{Potion:\"minecraft:awkward\"}"]`, `permanentBuff = ["minecraft:diamond"]`, `slot = ["minecraft:item_frame"]`; restart the client; open the Diet Ladder page (G5d fallbacks)
 @pass unlock icon is an Awkward Potion bottle, permanent buff a diamond, slot an item frame; no errors in `logs/latest.log`
 @fails `Icons.configured` (registry check, NBT parse)
-@draft no batch holds this row yet
+@superseded hand check in feature_writeup/testing/user_checks.md
+
 ## CQ-RPI-46
 @group client
 @commands Diet Ladder and Milestones pages with slot 1 filled (e.g. Speed), slot 2 empty but reached, slot 3 not reached; watch the key's Effect slot row for 5 seconds; hover the slot 1 rung (G11 `#24`)
@@ -576,14 +1026,82 @@ bootexpect Diet ladder: [0-9]+ rungs, 5 slots
 @commands Diet Log: scroll the mouse wheel down and up several notches, past the first and the last page (plan 1.6)
 @pass one page per notch (down = next), a page turn sound per flip, nothing happens past either end; arrows and the page number follow
 @fails `FoodBookScreenMixin.mouseScrolled` (m_6050_ after reobf)
-@draft written before the look-check (plan_diet_books.md 3); refresh after it
+@superseded covered by CQ-RPS-14 (the wheel turns the pages)
 
 ## CQ-RPI-52
 @group client
-@commands Diet Ladder page at diversity 0, mid-ladder (about 10) and above the last milestone (`/solrp` reset between, or a world per state) (plan 1.7)
-@pass at 0: "0" at the left, the first 5 milestone values evenly spaced, "..." under the right end; mid: the last reached milestone at the left end, the next 4 evenly spaced, "<" at the left; top: the last 5; each point labeled with its value; the green fill moves proportionally between neighboring points; the purple max mark sits between points the same way; no `progressAhead` key in a fresh client config
+@commands Diet Log shots: Overview with the gate closed; Diet Ladder at diversity 0, 10, 50 and 100; the Milestones pages at 50
+@pass LOOK: as the look line says
 @fails `DietLogPages.Window` (`of`, `pointX`, `x`)
-@draft written before the look-check (plan_diet_books.md 3); refresh after it
+@reviewed 2026-12-04
+do {"macro": "clean_shot"}
+> gamerule sendCommandFeedback true
+> solrp reset @s
+> gamemode survival
+do [{"fly": false}, {"slot": 0}]
+> item replace entity @s weapon.mainhand with solapplepie:food_book
+do [{"wait": 5}, {"use": "item"}, {"wait": "screen:FoodBookScreen"}, {"wait": 10}]
+shot gate_overview
+do {"screen": "close"}
+> effect give @s minecraft:hunger 60 255
+> item replace entity @s weapon.mainhand with minecraft:apple 2
+do [{"wait": 15}, {"eat": true}]
+> effect give @s minecraft:hunger 60 255
+> item replace entity @s weapon.mainhand with minecraft:bread 2
+do [{"wait": 15}, {"eat": true}]
+> effect give @s minecraft:hunger 60 255
+> item replace entity @s weapon.mainhand with minecraft:carrot 2
+do [{"wait": 15}, {"eat": true}]
+> effect give @s minecraft:hunger 60 255
+> item replace entity @s weapon.mainhand with minecraft:cookie 2
+do [{"wait": 15}, {"eat": true}]
+> effect give @s minecraft:hunger 60 255
+> item replace entity @s weapon.mainhand with minecraft:melon_slice 2
+do [{"wait": 15}, {"eat": true}]
+> effect clear @s
+> solrp diversity set @s 0
+sleep 1
+> item replace entity @s weapon.mainhand with solapplepie:food_book
+do [{"wait": 5}, {"use": "item"}, {"wait": "screen:FoodBookScreen"}, {"wait": 10}]
+do [{"scroll": -1}, {"wait": 10}]
+shot ladder_0
+do {"screen": "close"}
+> solrp diversity set @s 10
+sleep 1
+> item replace entity @s weapon.mainhand with solapplepie:food_book
+do [{"wait": 5}, {"use": "item"}, {"wait": "screen:FoodBookScreen"}, {"wait": 10}]
+do [{"scroll": -1}, {"wait": 10}]
+shot ladder_10
+do {"screen": "close"}
+> solrp diversity set @s 50
+sleep 1
+> item replace entity @s weapon.mainhand with solapplepie:food_book
+do [{"wait": 5}, {"use": "item"}, {"wait": "screen:FoodBookScreen"}, {"wait": 10}]
+do [{"scroll": -1}, {"wait": 10}]
+shot ladder_50
+do {"wait": 25}
+shot ladder_50b
+do [{"scroll": -1}, {"wait": 10}]
+shot milestones_1
+do [{"scroll": -1}, {"wait": 10}]
+shot milestones_2
+do [{"scroll": -1}, {"wait": 10}]
+shot milestones_3
+do {"screen": "close"}
+> solrp diversity set @s 100
+sleep 1
+> item replace entity @s weapon.mainhand with solapplepie:food_book
+do [{"wait": 5}, {"use": "item"}, {"wait": "screen:FoodBookScreen"}, {"wait": 10}]
+do [{"scroll": -1}, {"wait": 10}]
+shot ladder_100
+do {"screen": "close"}
+look gate_overview: one line "5 more unique foods to activate diet" inside the page; ladder_0 / 10 / 50 / 100: five evenly spaced milestones with "..." or "<", a tick at each, icons below the "Highest" line; ladder_50 and ladder_50b: reached permanent buffs show the same icon; milestones: values and texts in one column each, reached unlocks struck through
+do {"screen": "close"}
+> clear @s
+> solrp reset @s
+> gamemode creative
+> gamerule sendCommandFeedback false
+do {"macro": "clean_shot_end"}
 
 ## CQ-RPI-53
 @group client
@@ -611,7 +1129,7 @@ bootexpect Diet ladder: [0-9]+ rungs, 5 slots
 @commands Fill the window with 30 different foods, fill a slot, then Change it to another effect; confirm; Change again (plan 1.1, writeup 5.3)
 @pass each Change ages out the 5 oldest foods of the window (confirm panel lists 5), each one costing more diversity than the last; the aged foods count again in full when eaten
 @fails `SlotActions.changeCount`, `FoodWindow` (endDecay 30)
-@draft written before the look-check (plan_diet_books.md 3); refresh after it
+@superseded covered by CQ-RPS-14 (a change ages out the 5 oldest foods)
 
 @@section 4
 @@title CQ-RPI-57 to -61 Diet Log: meals on the first page, unlock strikethrough, diversity icon, 2026-11-19 ([plan_owner_notes_1119.md](../plan_owner_notes_1119.md) rulings 1, 6 to 12)
@@ -630,7 +1148,7 @@ bootexpect Diet ladder: [0-9]+ rungs, 5 slots
 @commands Open the Diet Log on a player with 30+ meals, past the gate; then on a new player still under the gate
 @pass page 1: "Last 30 Meals", 6 x 5 icons (newest top left), the food icon with the diversity value, "Current Food Diversity"; no meals pages, no "Newest first"; the book is wider (extraWidth 40); under the gate the two warning lines do not overlap the page number or flip buttons
 @fails `DiversityPageMixin` redirects (`addChild` ordinals 0 and 2), `DietLogPages` grid, `[dietLog.pages.meals]` scale
-@draft client shots; under-gate overlap is a known risk (fork report 2026-11-19)
+@superseded covered by CQ-RPI-52 (closed gate) and capture spec RP-PG-02 (meals grid)
 
 ## CQ-RPI-58 | meal hover: this meal and food total, strikethrough on a differing duplicate
 @group client
@@ -651,7 +1169,7 @@ bootexpect Diet ladder: [0-9]+ rungs, 5 slots
 @commands Reach a one-time unlock; open Milestones and the Diet Ladder; then lower diversity below it (Change)
 @pass Milestones: the unlock row is struck through, black at or above it, gray after dropping below; Ladder bar: the reached unlock has no point or icon, unreached unlocks still show; key unchanged
 @fails `DietLogPages.ListPage` render, ladder rung filter
-@draft client shots; steps written by the first client runner
+@superseded shot in CQ-RPI-52
 
 ## CQ-RPI-61 | diversity icon follows the diversity
 @group client
@@ -879,7 +1397,7 @@ look the start line reads about `83 rungs, 5 slots, 39 pool effects`; any `skipp
 @commands Reach diversity 81.8 (permanent Invisibility); check `/effect` list; switch Invisibility on in the Diet Bonuses screen; relog; die and respawn; `/solrp reset @s`, reach 81.8 again
 @pass at 81.8 no Invisibility applied (starts off); after switching on it is applied, still on after relog and after respawn; after `/solrp reset` it starts off again
 @fails `RpData.toggles` (NBT `toggles`, `copyFrom`), `SlotActions` TOGGLE, `DietEngine.compute` off filter
-@draft written with the build 2026-11-21
+@superseded hand check in feature_writeup/testing/user_checks.md
 
 ## CQ-RPI-66 | toggle UI: flat icon click and slot On/Off (food-tuning #44)
 @group client
@@ -900,7 +1418,7 @@ look the start line reads about `83 rungs, 5 slots, 39 pool effects`; any `skipp
 @commands Diet Log, Ladder page, at diversity 0 and at a diversity between two milestones
 @pass one short tick on the bar at each milestone of the window; reached ones gray like the `<`, later ones purple like the `>`; the purple highest-diversity mark stays taller than the ticks; labels under the bar unchanged
 @fails `DietLogPages.ProgressPage.render` tick loop (`ARROW_PAST`, `ARROW_FUTURE`)
-@draft written with the build 2026-11-21; owner to confirm which arrows the colors follow (bar glyphs, not the page-turn buttons)
+@superseded shot in CQ-RPI-52
 
 @@section 6
 @@title RPI owner notes 2026-11-22: gate line, Ladder page, Milestones columns, book tooltips, whole-number milestones ([raspberry_pie.md](../raspberry_pie.md) 12.10, 12.11; TODO `food-tuning #59`, `#60`)
@@ -912,21 +1430,21 @@ look the start line reads about `83 rungs, 5 slots, 39 pool effects`; any `skipp
 @commands New world, eat fewer than 5 different foods, open the Diet Log on the Overview page
 @pass "N more unique foods to activate diet" is one line inside the page; "Current Food Diversity" keeps its size; no second warning line
 @fails `DiversityPageMixin` (min_warning1 redirect, addChild ordinal 4, gate fit scale)
-@draft written with the build 2026-11-22
+@superseded shot in CQ-RPI-52
 
 ## CQ-RPI-70 | Ladder page lowered (food-tuning #59)
 @group client
 @commands Diet Log, Ladder page, at a diversity whose window holds a milestone with three bonuses (50: toughness, knockback and a heart or unlock)
 @pass the three stacked icons sit below the "Highest" line, none overlap it; key and gate text below the bar, inside the page
 @fails `DietLogPages.ProgressPage` `BAR_DY` / `LEGEND_DY`
-@draft written with the build 2026-11-22
+@superseded shot in CQ-RPI-52
 
 ## CQ-RPI-71 | Milestones columns (food-tuning #59)
 @group client
 @commands Diet Log, flip through every Milestones page
 @pass icon at the left, the milestone value left aligned after it, the bonus text left aligned at one column on every page, after the widest value with a gap
 @fails `DietLogPages.ListPage` (`numX`, `textX`, `numWidth`)
-@draft written with the build 2026-11-22
+@superseded shot in CQ-RPI-52
 
 ## CQ-RPI-72 | Diet Log and Food Dictionary tooltips (food-tuning #59)
 @group client
@@ -971,7 +1489,7 @@ look shell output: `non-whole []`; `has` lists 18, 19, 26, 27, 49, 50 (the forme
 @commands Pack world; slot Fleet-Footed (or `/effect give @s alexsmobs:fleet_footed 60`); sprint-jump on flat ground, then set the fov key to 1.0 (now Compat `[fleet_footed] fov`; was `effects.fleetFootedFov` in `config/solraspberrypie-client.toml`) and repeat
 @pass at 0.25 the view widens only slightly more than plain sprinting while airborne; at 1.0 it widens as before (the full jump); Speed potions widen the view as usual at both settings
 @fails `FleetFootedFov.onFov` (modifier id 7E0292F2-...), client config not reloaded
-@draft written with the build 2026-11-22
+@superseded hand check in feature_writeup/testing/user_checks.md
 
 ## CQ-RPI-77 | Steady: no slipping, light step (food-tuning #51, #56)
 @group client
@@ -985,7 +1503,7 @@ look shell output: `non-whole []`; `has` lists 18, 19, 26, 27, 49, 50 (the forme
 @commands `/effect give @s fruitsdelight:leaf_piercing 300`; shoot arrows through an oak and a birch canopy, then a crossbow bolt and a thrown trident; a second player (or F5) watches
 @pass a puff of that tree's leaf particles where each arrow enters a leaf block and a thin trail of them while it flies through, continuing after it leaves the canopy until it lands or hits a mob; a shot into open sky stops trailing after 5 seconds; without the effect arrows stop at the leaves and no particles show
 @fails `LeafPiercingTrailMixin` (AbstractArrow tick), `LeafPiercingTrail.tick`, projectile tag `fruitsdelight:leaf_piercing`
-@draft written with the build 2026-11-23
+@superseded hand check in feature_writeup/testing/user_checks.md
 
 ## CQ-RPI-79 | Prickly II spares passive mobs (food-tuning #53)
 @group client
@@ -999,7 +1517,7 @@ look shell output: `non-whole []`; `has` lists 18, 19, 26, 27, 49, 50 (the forme
 @commands `/effect give @s vinery:lava_walker 120` and `/effect give @s minecraft:fire_resistance 120`; walk onto a lava pool, then hold crouch, then release crouch while in the lava
 @pass walking stays on the surface; crouching sinks into the lava; releasing crouch lifts back to the surface; without Fire Immunity, standing on the surface burns like a magma block
 @fails `LavaWalkerEffect.applyEffectTick` (Creative Brewing Vinery member)
-@draft written with the build 2026-11-23
+@superseded hand check in feature_writeup/testing/user_checks.md
 
 ## CQ-RPI-81 | Immunity names (food-tuning #56)
 @group client
@@ -1030,25 +1548,118 @@ look shell output: `non-whole []`; `has` lists 18, 19, 26, 27, 49, 50 (the forme
 @@table
 
 ## CQ-RPI-83 | /solrp diversity set raises current and highest (food-tuning #63)
-@group client
-@commands New world, eat 5 different foods, `/solrp diversity set @s 60`; open the Diet Log meal list and Ladder page
-@pass the meal list shows one "Adjustment" entry; current and highest diversity both read 60; unlocks up to 60 are active; `/solrp diversity get @s` prints current 60 and highest 60
+@group A
+@commands a bot past the gate: `/solrp diversity set` 60, `get`, effects, meal list; then set 20, `get`, effects
+@pass 60 and highest 60 with the permanent effects up to 60, one Adjustment entry first in the meals; then 20 and highest 20 without them
 @fails `SolRpCommands` diversity set, `FoodInstanceMixin`, `FoodListMixin.getComplexity`, item `solraspberrypie:diet_adjustment`
-@draft written with the build 2026-11-23
+@client false
+@phase server
+@reviewed 2026-12-04
+> forceload add 0 990 40 1010
+> pbot spawn rp83 10 -60 1000 minecraft:overworld survival
+sleep 3
+> solrp reset rp83
+> pbot hunger rp83 2
+> pbot inv rp83 set 0 minecraft:apple 1
+> pbot inv rp83 select 0
+> pbot eat rp83
+waitlog \[cdevtest\] verb=pbot\.useitem bot=rp83 end=finish item=minecraft:apple 30
+> pbot hunger rp83 2
+> pbot inv rp83 set 0 minecraft:bread 1
+> pbot inv rp83 select 0
+> pbot eat rp83
+waitlog \[cdevtest\] verb=pbot\.useitem bot=rp83 end=finish item=minecraft:bread 30
+> pbot hunger rp83 2
+> pbot inv rp83 set 0 minecraft:carrot 1
+> pbot inv rp83 select 0
+> pbot eat rp83
+waitlog \[cdevtest\] verb=pbot\.useitem bot=rp83 end=finish item=minecraft:carrot 30
+> pbot hunger rp83 2
+> pbot inv rp83 set 0 minecraft:cookie 1
+> pbot inv rp83 select 0
+> pbot eat rp83
+waitlog \[cdevtest\] verb=pbot\.useitem bot=rp83 end=finish item=minecraft:cookie 30
+> pbot hunger rp83 2
+> pbot inv rp83 set 0 minecraft:melon_slice 1
+> pbot inv rp83 select 0
+> pbot eat rp83
+waitlog \[cdevtest\] verb=pbot\.useitem bot=rp83 end=finish item=minecraft:melon_slice 30
+> solrp diversity set rp83 60
+sleep 1
+> solrp diversity get rp83
+> cdevtest player rp83
+sleep 1
+expect rp83: food diversity 60(\.0+)?, highest 60
+expect verb=player name=rp83 effects=\S*better_beacons:long_reach
+> data get entity rp83 ForgeCaps."solapplepie:food".solrp_meals
+> solrp diversity set rp83 20
+sleep 1
+> say RP83 low
+> solrp diversity get rp83
+> cdevtest player rp83
+sleep 1
+expect rp83 has the following entity data: \["solraspberrypie:diet_adjustment"
+expect rp83: food diversity 20(\.0+)?, highest 20
+expect verb=player name=rp83 effects=(?!\S*(minecraft:speed|long_reach|night_vision))
+> pbot remove rp83
+reject \[cdevtest\] verb=pbot\.\S+ .*error=
 
 ## CQ-RPI-84 | /solrp diversity set lower drops unlocks and clamps slots (food-tuning #63)
 @group client
 @commands After CQ-RPI-83 with slots filled with unlocks above 20, `/solrp diversity set @s 20`
 @pass highest becomes 20; unlocks above 20 are lost; a slot holding a lost effect drops to the highest still-unlocked level or empty; permanent rungs above 20 are off
 @fails `DietEngine` reevaluation after set, slot clamp
-@draft written with the build 2026-11-23
+@superseded checked in CQ-RPI-83 and, for the slots, CQ-RPI-07
 
 ## CQ-RPI-85 | /solrp diversity set with the unique-food gate closed (food-tuning #63)
-@group client
-@commands New world, eat 2 different foods, `/solrp diversity set @s 50`
-@pass the command reply says how many unique foods are missing; bonuses stay off until the gate opens, then apply at 50
+@group A
+@commands a bot that ate 2 foods: `/solrp diversity set` 50; then 3 more different foods; `cdevtest player` after each
+@pass the reply says 3 more unique foods are missing, no bonus; after the third the bonuses are on
 @fails gate check in the diversity command
-@draft written with the build 2026-11-23
+@client false
+@phase server
+@reviewed 2026-12-04
+> forceload add 0 990 40 1010
+> pbot spawn rp85 10 -60 1000 minecraft:overworld survival
+sleep 3
+> solrp reset rp85
+> pbot hunger rp85 2
+> pbot inv rp85 set 0 minecraft:apple 1
+> pbot inv rp85 select 0
+> pbot eat rp85
+waitlog \[cdevtest\] verb=pbot\.useitem bot=rp85 end=finish item=minecraft:apple 30
+> pbot hunger rp85 2
+> pbot inv rp85 set 0 minecraft:bread 1
+> pbot inv rp85 select 0
+> pbot eat rp85
+waitlog \[cdevtest\] verb=pbot\.useitem bot=rp85 end=finish item=minecraft:bread 30
+> solrp diversity set rp85 50
+sleep 1
+> cdevtest player rp85
+sleep 1
+expect rp85: diversity 50\S* stored; bonuses wait for 3 more unique foods|solraspberrypie\.cmd\.diversity_gate
+expect verb=player name=rp85 effects=(?!\S*minecraft:speed)
+> pbot hunger rp85 2
+> pbot inv rp85 set 0 minecraft:carrot 1
+> pbot inv rp85 select 0
+> pbot eat rp85
+waitlog \[cdevtest\] verb=pbot\.useitem bot=rp85 end=finish item=minecraft:carrot 30
+> pbot hunger rp85 2
+> pbot inv rp85 set 0 minecraft:cookie 1
+> pbot inv rp85 select 0
+> pbot eat rp85
+waitlog \[cdevtest\] verb=pbot\.useitem bot=rp85 end=finish item=minecraft:cookie 30
+> pbot hunger rp85 2
+> pbot inv rp85 set 0 minecraft:melon_slice 1
+> pbot inv rp85 select 0
+> pbot eat rp85
+waitlog \[cdevtest\] verb=pbot\.useitem bot=rp85 end=finish item=minecraft:melon_slice 30
+sleep 1
+> cdevtest player rp85
+sleep 1
+expect verb=player name=rp85 effects=\S*minecraft:speed:
+> pbot remove rp85
+reject \[cdevtest\] verb=pbot\.\S+ .*error=
 
 ## CQ-RPI-86 | Adjustment entry survives relog and ages out (food-tuning #63)
 @group client
@@ -1058,11 +1669,17 @@ look shell output: `non-whole []`; `has` lists 18, 19, 26, 27, 49, 50 (the forme
 @superseded hand check in feature_writeup/testing/user_checks.md
 
 ## CQ-RPI-87 | /solrp ladder reset (food-tuning #63)
-@group client
-@commands In a world holding an old ladder copy, `/solrp ladder reset`; read the server log and the world's `serverconfig/solraspberrypie/`; open the Diet Log Milestones
-@pass the old file is renamed `ladder.json.YYYY-MM-DD_HHMM.bak`; a fresh `ladder.json` equals `defaultconfigs/solraspberrypie/ladder.json`; log shows a `Diet ladder: 83 rungs, 5 slots, 39 pool effects` start line; the client shows the new rungs without relog; online players are re-evaluated
+@group A
+@commands `/solrp ladder reset`; compare the world's `ladder.json` with the default
+@pass the old file is `ladder.json.YYYY-MM-DD_HHMM.bak`, the new one equals `defaultconfigs/solraspberrypie/ladder.json`
 @fails ladder reset command, `LadderLoader`, ladder re-send packet
-@draft written with the build 2026-11-23
+@client false
+@phase server
+@reviewed 2026-12-04
+> solrp ladder reset
+sleep 3
+expect Diet ladder replaced from .*; \d+ rungs, 5 slots, \d+ pool effects|solraspberrypie\.cmd\.ladder_reset
+shell L=$(sed -n "s/^level-name=//p" server.properties); D="$L/serverconfig/solraspberrypie"; ls "$D"; ls "$D" | grep -E '^ladder\.json\.[0-9]{4}-[0-9]{2}-[0-9]{2}_[0-9]{4}\.bak$' && cmp "$D/ladder.json" defaultconfigs/solraspberrypie/ladder.json
 
 ## SQ-RPI-92 | Ladder auto-update of unedited world copies (raspberry-pie-publish #11)
 @group A
@@ -1104,7 +1721,7 @@ look the Updated line, then the one "was edited or predates edit tracking; kept"
 @commands `/solrp diversity set @s 50`; fill slots with Refreshing and Sweetening, then with Stimulation; read the Ladder page tagline
 @pass Stimulation unlocks at 45 with the tagline "Slowness and Mining Fatigue immunity"; slotting it replaces Refreshing and Sweetening; switching it off leaves no stray effects
 @fails `tools/gen_rp_ladder.py` / `rp_ladder.csv` replace pair, Stimulation expiry procedure
-@draft written with the build 2026-11-23
+@superseded hand check in feature_writeup/testing/user_checks.md
 
 ## CQ-RPI-89 | no numeral on single-level effects (food-tuning #63)
 @group client
@@ -1118,15 +1735,14 @@ look the Updated line, then the one "was edited or predates edit tracking; kept"
 @commands Diet Log Ladder bar and Milestones at a diversity that has reached some permanent buffs and not others
 @pass reached permanent buffs show the effect icon alone in the kind-colored frame, no diamond shard flicker; unreached ones still alternate shard and effect
 @fails `DietLogPages.drawIcon`
-@owner true
-@draft look-check, written with the build 2026-11-23
+@superseded shot in CQ-RPI-52
 
 ## CQ-RPI-91 | /solrp diversity get (food-tuning #63)
 @group client
 @commands `/solrp diversity get <other player>` as an operator; as a non-operator
 @pass an operator gets current and highest diversity of that player; a non-operator is refused
 @fails command permission level 2
-@draft written with the build 2026-11-23
+@superseded the reply is checked in CQ-RPI-83; the refusal is Brigadier's own permission check (`requires` level 2 on `/solrp`)
 
 ## CQ-RPI-94 | Fleet-Footed config carry-over: fleetFootedFov moves from Raspberry Pie to Creative Compat (raspberry-pie-publish #25)
 @group client

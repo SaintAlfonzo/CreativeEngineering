@@ -38,7 +38,8 @@ shell grep -niE "vinery.*creativecalendar|creativecalendar.*vinery" logs/latest.
 @commands Brewin' coaster with two drinks on a Cooking for Blockheads counter
 @pass LOOK: coaster sits on the counter top (offset as before)
 @fails gate skipped the mixin with Brewin' present
-@draft no batch holds this row yet
+@superseded hand check in feature_writeup/testing/user_checks.md
+
 ## SQ-DEP-04 | no missing dependency or class error naming one of our jars or packages
 @group A
 @commands Part 2 (7.16), same full boot with all ten Creative jars: `grep -nE "Missing or unsupported mandatory\|NoClassDefFoundError\|ClassNotFoundException\|was not found .*(creative\|babymobs\|moremooblooms\|exposure)" logs/latest.log \| head`
@@ -172,12 +173,77 @@ shell grep -nE "Failed to load datapacks|Couldn't parse loot table|Unknown regis
 shell test "$(grep -E "Failed to load datapacks|Couldn't parse loot table|Unknown registry key|Parsing error loading recipe|Couldn't load tag|Can't find block|Unknown item" logs/latest.log | grep -ciE "creativedelight|hearthandharvest|vintagedelight|rusticdelight|storagedelight|creativeengineering:sawmill|lingerification")" = 0
 look the 20 corn maze rolls hold Corn Delight items, cider or caramel apples; the destroy line (cdevtest items) also shows the bowl beside 4 pancake (servings=2 = two eaten in Rustic's numbering), 3 lemon_jelly, 1 four_leaf_clover
 
-## SQ-DEP-09b
+## SQ-DEP-09b | six optional mods removed one at a time: boots, no error naming the mod, its pack off
 @group A
-@commands One throwaway boot per mod, each with only that jar removed from `srv/mods/`: buzzier_bees, corn_delight, create_factory, fruitsdelight, hostiledelight, moredelight, supplementaries, upgrade_aquatic, quark, immersiveengineering. If Forge refuses ("Missing or unsupported mandatory dependencies") because another jar requires it, record SKIP (cascade) with the requiring jars and move on. Known cascades (r1115): supplementaries <- suppsquared; upgrade_aquatic <- alexsabnormalities; quark <- quarkengineering (and with it removed too, Botania still needs Quark's API); immersiveengineering <- quarkengineering, more_immersive_wires, compressedengineering, controlengineering, immersiveposts, immersivepetroleum, kubejs_immersive_engineering, tmted. Per boot: `grep -nE "$ERR" logs/latest.log \| grep -i <mod>`; `/datapack list enabled \| grep creativedelight:mods/`; for corn_delight, create_factory, upgrade_aquatic also `/loot spawn ~ ~ ~ loot hearthandharvest:chests/corn_maze` (or `creativedelight:gameplay/fishing_net/junk`) x5
-@pass `Done (`; no ERR line naming the removed mod; its `creativedelight:mods/<mod>` pack is not listed; the loot spawns still give items (at most a `Found validation problem ... Unknown loot table called <ns>:mod_items/<mod>/...` WARN); for moredelight / hostiledelight no `placed_omelette` / `placed_suspicious_bacon_and_eggs` block (`/setblock` fails)
+@commands One restart per jar, only that jar moved out: buzzier_bees, corn_delight, create_factory, fruitsdelight, hostiledelight, moredelight; `/datapack list enabled`; for corn_delight and create_factory 5 rolls of `hearthandharvest:chests/corn_maze`. The jars other mods require (Supplementaries, Upgrade Aquatic, Quark, Immersive Engineering) are left out
+@pass `Done (` on every boot; no datapack, loot, recipe or tag error line naming the removed mod; its `creativedelight:mods/<mod>` pack is not listed; the corn maze rolls still give items
 @fails the ERR file is the next one to guard: run `python3 tools/optional_ref_audit.py --all` and check why it was not flagged (namespace map, closure); recipe errors: missing `forge:mod_loaded` on that recipe
-@draft one throwaway boot per removed jar (10 boots, cascades recorded as SKIP by hand): a runner loop outside one batch; per boot the checks are those of SQ-DEP-02 (rerun 5.2) with the removed mod in the greps
+@phase long
+@reviewed 2026-12-04
+edit mkdir -p parked && mv mods/buzzier_bees-*.jar parked/
+restart 900
+bootreject Missing or unsupported mandatory|Failed to load datapacks
+shell ls mods | grep -ci "^buzzier_bees" | grep -qx 0 && echo "buzzier_bees jar gone"
+shell test "$(grep -E "Failed to load datapacks|Couldn't parse loot table|Unknown registry key|Parsing error loading recipe|Couldn't load tag|Can't find block|Unknown item" logs/latest.log | grep -ci buzzier)" = 0
+> datapack list enabled
+sleep 2
+shell grep -aE "data packs? enabled" logs/latest.log | tail -1 | grep -q "creativedelight:mods/vinery" && ! grep -aE "data packs? enabled" logs/latest.log | grep -q "creativedelight:mods/buzzier_bees"
+edit mv parked/buzzier_bees-*.jar mods/
+edit mkdir -p parked && mv mods/corn_delight-*.jar parked/
+restart 900
+bootreject Missing or unsupported mandatory|Failed to load datapacks
+shell ls mods | grep -ci "^corn_delight" | grep -qx 0 && echo "corn_delight jar gone"
+shell test "$(grep -E "Failed to load datapacks|Couldn't parse loot table|Unknown registry key|Parsing error loading recipe|Couldn't load tag|Can't find block|Unknown item" logs/latest.log | grep -ci corn_delight)" = 0
+> datapack list enabled
+sleep 2
+shell grep -aE "data packs? enabled" logs/latest.log | tail -1 | grep -q "creativedelight:mods/vinery" && ! grep -aE "data packs? enabled" logs/latest.log | grep -q "creativedelight:mods/corn_delight"
+> cdevtest lootroll hearthandharvest:chests/corn_maze 5
+sleep 2
+shell grep -a "verb=lootroll" logs/latest.log | grep -qE "items=[a-z_]+:"
+edit mv parked/corn_delight-*.jar mods/
+edit mkdir -p parked && mv mods/create_factory-*.jar parked/
+restart 900
+bootreject Missing or unsupported mandatory|Failed to load datapacks
+shell ls mods | grep -ci "^create_factory" | grep -qx 0 && echo "create_factory jar gone"
+shell test "$(grep -E "Failed to load datapacks|Couldn't parse loot table|Unknown registry key|Parsing error loading recipe|Couldn't load tag|Can't find block|Unknown item" logs/latest.log | grep -ci create_factory)" = 0
+> datapack list enabled
+sleep 2
+shell grep -aE "data packs? enabled" logs/latest.log | tail -1 | grep -q "creativedelight:mods/vinery" && ! grep -aE "data packs? enabled" logs/latest.log | grep -q "creativedelight:mods/create_factory"
+> cdevtest lootroll hearthandharvest:chests/corn_maze 5
+sleep 2
+shell grep -a "verb=lootroll" logs/latest.log | grep -qE "items=[a-z_]+:"
+edit mv parked/create_factory-*.jar mods/
+edit mkdir -p parked && mv mods/fruitsdelight-*.jar parked/
+restart 900
+bootreject Missing or unsupported mandatory|Failed to load datapacks
+shell ls mods | grep -ci "^fruitsdelight" | grep -qx 0 && echo "fruitsdelight jar gone"
+shell test "$(grep -E "Failed to load datapacks|Couldn't parse loot table|Unknown registry key|Parsing error loading recipe|Couldn't load tag|Can't find block|Unknown item" logs/latest.log | grep -ci fruitsdelight)" = 0
+> datapack list enabled
+sleep 2
+shell grep -aE "data packs? enabled" logs/latest.log | tail -1 | grep -q "creativedelight:mods/vinery" && ! grep -aE "data packs? enabled" logs/latest.log | grep -q "creativedelight:mods/fruitsdelight"
+edit mv parked/fruitsdelight-*.jar mods/
+edit mkdir -p parked && mv mods/Hostile_Delight_*.jar parked/
+restart 900
+bootreject Missing or unsupported mandatory|Failed to load datapacks
+shell ls mods | grep -ci "^Hostile_Delight" | grep -qx 0 && echo "hostiledelight jar gone"
+shell test "$(grep -E "Failed to load datapacks|Couldn't parse loot table|Unknown registry key|Parsing error loading recipe|Couldn't load tag|Can't find block|Unknown item" logs/latest.log | grep -ci hostiledelight)" = 0
+> datapack list enabled
+sleep 2
+shell grep -aE "data packs? enabled" logs/latest.log | tail -1 | grep -q "creativedelight:mods/vinery" && ! grep -aE "data packs? enabled" logs/latest.log | grep -q "creativedelight:mods/hostiledelight"
+> cdevtest reg block placed_(omelette|suspicious_bacon_and_eggs)$
+edit mv parked/Hostile_Delight_*.jar mods/
+edit mkdir -p parked && mv mods/moredelight-*.jar parked/
+restart 900
+bootreject Missing or unsupported mandatory|Failed to load datapacks
+shell ls mods | grep -ci "^moredelight" | grep -qx 0 && echo "moredelight jar gone"
+shell test "$(grep -E "Failed to load datapacks|Couldn't parse loot table|Unknown registry key|Parsing error loading recipe|Couldn't load tag|Can't find block|Unknown item" logs/latest.log | grep -ci moredelight)" = 0
+> datapack list enabled
+sleep 2
+shell grep -aE "data packs? enabled" logs/latest.log | tail -1 | grep -q "creativedelight:mods/vinery" && ! grep -aE "data packs? enabled" logs/latest.log | grep -q "creativedelight:mods/moredelight"
+edit mv parked/moredelight-*.jar mods/
+restart 900
+reject \[cdevtest\] .*(done=0|error=)
+
 ## SQ-DEP-02 (rerun 5.2)
 @group A
 @commands As SQ-DEP-02 (boot without `creativebrewing-*.jar`), plus `grep -nE "$ERR" logs/latest.log \| grep -iE "brewinandchewin\|vinery"`; `/setblock ~ ~ ~ creativedelight:placed_vegetable_omelet`; `/loot spawn ~ ~ ~ loot hearthandharvest:chests/corn_maze` x5; `grep -nE "vinery:[a-z_]*grape_bush" logs/latest.log`
@@ -218,8 +284,8 @@ reject \[cdevtest\] .*done=0
 @commands As SQ-CDW-01 above, adding fruitsdelight and corn_delight to the one-mod-removed boots; grep ERR as well as its own lines
 @pass its pass text; no ERR line naming the removed mod (no `vintagedelight:blocks/fd_*_jam_jar` loot error without fruitsdelight)
 @fails the jam jar loot in CD `packs/mods/fruitsdelight/`; `gen_pack_jams.py` `write_fd_pack`
-@jars creativedelight powergrid
-@draft one boot per removed optional mod (fruitsdelight and corn_delight added to the SQ-CDW-01 set in MIN.qb): a runner loop over boots; per boot SQ-CDW-01's steps plus the ERR grep naming the removed mod
+@superseded covered by SQ-DEP-09b (fruitsdelight and corn_delight boots) and SQ-CDW-01 (MIN.qb)
+
 ## SQ-CDW-03b (rerun 5.2)
 @group B (new world)
 @commands As SQ-CDW-03b above, on the SQ-CDW-01 boot without fruitsdelight

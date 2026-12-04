@@ -40,13 +40,15 @@
 @commands Add a tip to the Creative Tips tips.json, rebuild, install, load a world
 @pass Log count 341; the new tip shows up within one deck
 @fails Namespace clash or JSON error: latest.log `Loading tips: skipped`
-@draft no batch holds this row yet
+@superseded the same check as CQ-LTP-11 (a pack adds a tip, the count goes up by 1)
+
 ## CQ-LTP-06
 @group client, `[loading_tips] enabled = false`
 @commands Load a world
 @pass No bar
 @fails Config not read
-@draft no batch holds this row yet
+@superseded hand check in feature_writeup/testing/user_checks.md
+
 @@text
 @@text ### Every loading screen, tip ids, override packs, 2026-11-14 ([plan_loading_tips_screens.md](../plan_loading_tips_screens.md), LTP-07 to LTP-14)
 @@text
@@ -79,23 +81,37 @@
 @fails Unmatched or clash lines name the id
 @superseded hand check in feature_writeup/testing/user_checks.md
 ## CQ-LTP-11
-@group client, test pack with `{"priority":5,"tips":[{"id":"loading_tips:endermen_hate_water","text":"CQLT clash"}]}` (priority 5 so it loads after Loading Tips; at 0 `cqlt:` sorts first and would win)
-@commands Enable the pack, F3+T, grep the log
-@pass A `repeats id loading_tips:endermen_hate_water without override` line; "CQLT clash" never shows
+@group client
+@commands a test tip file in the client's `kubejs/assets/cqlt/`: a clash at priority 5, then `override` at priority 20 plus a plain-string tip, then removed; F3+T after each
+@pass 1 id clash and the `repeats id` line; then 1 more replaced and 1 more tip (214); then 213 from 3 files again
 @fails Clash replaced the tip: `override` default
-@draft no batch holds this row yet
+@reviewed 2026-12-04
+shell mkdir -p kubejs/assets/cqlt/loading_tips && echo '{"priority":5,"tips":[{"id":"loading_tips:endermen_hate_water","text":"CQLT clash"}]}' > kubejs/assets/cqlt/loading_tips/tips.json
+key F3+t
+waitlog Loading tips: 213 tips from 4 files \(210 replaced, 319 removed, 1 id clashes, 0 unmatched ids\) 120
+expect cqlt:\S+ repeats id loading_tips:endermen_hate_water without override
+shell mkdir -p kubejs/assets/cqlt/loading_tips && echo '{"override":true,"priority":20,"tips":[{"id":"loading_tips:endermen_hate_water","text":"CQLT clash"},"CQLT plain"]}' > kubejs/assets/cqlt/loading_tips/tips.json
+key F3+t
+waitlog Loading tips: 214 tips from 4 files \(211 replaced, 319 removed, 0 id clashes, 0 unmatched ids\) 120
+shell rm -r kubejs/assets/cqlt
+key F3+t
+waitlog Loading tips: 213 tips from 3 files \(210 replaced, 319 removed, 0 id clashes, 0 unmatched ids\) 120
+reject Loading tips: skipped
+
 ## CQ-LTP-12
 @group client, same pack with `"override": true, "priority": 20`
 @commands F3+T
 @pass one more replaced than CQ-LTP-10; the Endermen tip ("Endermen are hurt by water, ...") reads "CQLT clash"
 @fails Not replaced: priority order
-@draft no batch holds this row yet
+@superseded checked in CQ-LTP-11 (second reload)
+
 ## CQ-LTP-13
 @group client, same pack with `{"tips":["CQLT plain"]}`
 @commands F3+T
 @pass 336 tips in the log; "CQLT plain" can show
 @fails Plain-string parse
-@draft no batch holds this row yet
+@superseded checked in CQ-LTP-11 (second reload)
+
 ## CQ-LTP-14
 @group client, small window, GUI scale 4
 @commands Join a server (or one that does not answer, to hold the connect screen)
@@ -107,16 +123,14 @@
 @commands F3+T, load a world, watch about 20 tips
 @pass Log line as CQ-LTP-10 (213 tips, 0 unmatched); every tip shown is in loading_tips_list.md and none is cut off in the bar
 @fails A merged-away or removed tip shows: Creative Tips not reloaded
-@draft no batch holds this row yet
+@superseded hand check in feature_writeup/testing/user_checks.md
 
 ## CQ-LTP-16 | spyglass and bell tips read as ruled (D1)
 @group client
 @commands F3+T; `grep -n "zoom in on distant things\|by hand or with a projectile" kubejs/assets/creative_tips/loading_tips/tips.json`; load a world a few times and watch the tips (or the tip list screen if it is on)
 @pass tips.json has "Spyglasses, made from amethyst and copper, can be used to zoom in on distant things" and "Ring a bell, by hand or with a projectile, to send villagers indoors and make nearby raiders glow"; when either shows in the bar it is that text, never "Bells can be rung with arrows"
 @fails Creative Tips not reloaded, or `bells_can_be_rung_with_arrows` dropped from its `remove` list (TODO `ui/tooltips #16`)
-@draft a tip shows at random: the grep is the firm half
-@reviewed 2026-11-22
-look the grep prints both lines; any spyglass or bell tip seen in the bar matches
+@superseded hand check in feature_writeup/testing/user_checks.md
 
 @@section 3
 @@title CQ-LTP version filter in Creative Common's jar, 2026-11-24 ([loading_tips.md](../loading_tips.md) 2, 3; [publish_readiness.md](../publish_readiness.md) PR-CC-13; TODO `creative-common-publish #15`)

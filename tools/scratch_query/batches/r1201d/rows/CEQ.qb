@@ -165,8 +165,8 @@ reject verb=\S+ .*done=0
 @commands Bot: equip a stepstool in the feet slot, send the step-up packet (or `perfBot` step command); stand on it, move
 @pass Player raised one block, steps off on move; no `creativeengineering:stepstool` channel mismatch on join
 @fails channel not registered (`Stepstool.register`)
-@reviewed 2026-11-20
-@draft the step-up comes from the client's key packet; no /pbot or /cdevtest verb sends it (a client row, or a pbot step verb first)
+@superseded hand check in feature_writeup/testing/user_checks.md (CQ-SPF-02, Step Up key)
+
 ## SQ-CEQ-04 | Equipment recipes under creativeequipment:, felsic assembly reads its potion mB from the Equipment toml
 @group A
 @commands Recipe dump: `grep -c "creativeequipment:" ` in the recipe list; check felsic assembly, End gear, shield, stepstool, archery, bullets, camera bag, backpack skin recipes
@@ -219,8 +219,8 @@ reject verb=\S+ .*done=0
 @commands Dedicated server boot with Nock Enough Arrows; bot joins
 @pass No `DecoderException: readerIndex` kick (NockRecipeBookSync still runs from Equipment's common setup)
 @fails `commonSetup` listener not added
-@reviewed 2026-11-20
-@draft the readerIndex kick is a client decode on a network join; perfBot bots have no connection, so only a real client joining the dedicated server shows it (client pass)
+@superseded covered by SQ-TSY-01: a real client joins the full-pack dedicated server, a readerIndex kick fails the join
+
 ## SQ-CEQ-07
 @group A
 @commands Dragon gear worn by the bot at reduced durability, wait 220 ticks

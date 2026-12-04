@@ -31,10 +31,12 @@
 @commands launch
 @pass dies in window creation (`stack smashing detected` or SIGSEGV in libglfw.so): proves the fix is what keeps it alive
 @fails reaches the title screen: the jar count fell below the limit, add jars until it dies
-@draft no batch holds this row yet
+@superseded one-off proof that the crash exists without `FdReleaseMixin`; every client launch on the full pack tests the fix
+
 ## CQ-FDR-04
 @group dedicated scratch server, instance mods
 @commands boot to "Done", join with a client
 @pass no `[jar handles]` line on the server (client-only mixin); join works
 @fails n/a
-@draft no batch holds this row yet
+@superseded the mixin is client-only (GLFW start); SQ-TSY-01 covers the server boot and a client join
+

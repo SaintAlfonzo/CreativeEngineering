@@ -133,21 +133,32 @@ bootreject (?i)mixin.*(CfbFridgePlaceMixin|CfbFridgeRendererMixin)|(CfbFridgePla
 
 ## CQ-KT-29 | double fridges drawn joined
 @group client
-@commands setblock pairs facing south: a joined 1-tall pair, a joined 2-tall pair, an unjoined pair (same door side); KT-29 by hand
+@commands setblock pairs facing south on a stone floor: a joined 1-tall pair, a joined 2-tall pair, an unjoined pair (same door side); shot
 @pass joined pairs: no gap or gray seal between them, handles meet in the middle, hinges on the outer edges, the 2-tall top boxes meet; the unjoined pair keeps its gap; no checker texture
 @fails nothing joined: `double fridges are drawn apart` in latest.log (fridge_join_* models missing) or the wrapper not on (FridgeTopFill.wrap); door strip missing only: `CfbFridgeRendererMixin`
 @jars creativedelight
-@draft no batch holds this row yet
-> tp @s 273 -59 6 180 20
-sleep 3
-> setblock 270 -60 0 cookingforblockheads:fridge[facing=south,flipped=false]
-> setblock 271 -60 0 cookingforblockheads:fridge[facing=south,flipped=true]
-> setblock 273 -60 0 cookingforblockheads:fridge[facing=south,flipped=false]
-> setblock 273 -59 0 cookingforblockheads:fridge[facing=south,flipped=false]
-> setblock 274 -60 0 cookingforblockheads:fridge[facing=south,flipped=true]
-> setblock 274 -59 0 cookingforblockheads:fridge[facing=south,flipped=true]
-> setblock 276 -60 0 cookingforblockheads:fridge[facing=south,flipped=false]
-> setblock 277 -60 0 cookingforblockheads:fridge[facing=south,flipped=false]
+@reviewed 2026-12-04
+do {"macro": "clean_shot"}
+> forceload add 264 -8 288 16
 sleep 2
+> fill 268 100 -2 282 100 10 minecraft:stone
+> fill 268 101 -2 282 105 10 minecraft:air
+> setblock 270 101 0 cookingforblockheads:fridge[facing=south,flipped=false]
+> setblock 271 101 0 cookingforblockheads:fridge[facing=south,flipped=true]
+> setblock 273 101 0 cookingforblockheads:fridge[facing=south,flipped=false]
+> setblock 273 102 0 cookingforblockheads:fridge[facing=south,flipped=false]
+> setblock 274 101 0 cookingforblockheads:fridge[facing=south,flipped=true]
+> setblock 274 102 0 cookingforblockheads:fridge[facing=south,flipped=true]
+> setblock 276 101 0 cookingforblockheads:fridge[facing=south,flipped=false]
+> setblock 277 101 0 cookingforblockheads:fridge[facing=south,flipped=false]
+bootreject double fridges are drawn apart
+do {"look": {"from": "273 103 6", "at": "273 101 0"}}
+do {"wait": "chunks"}
+do {"wait": 20}
+do {"target": true, "expect": "cookingforblockheads:fridge"}
 shot double_fridges
-look 270/271 and 273/274 joined (no gap, handles in the middle), 276/277 apart. hand: KT-29 (placing mirrors, doors open apart, other facings, dyed)
+look 270/271 and 273/274 joined (no gap, handles in the middle, hinges outside), 276/277 apart; no checker texture
+> fill 268 100 -2 282 105 10 minecraft:air
+> forceload remove 264 -8 288 16
+do {"macro": "clean_shot_end"}
+

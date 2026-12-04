@@ -110,7 +110,8 @@ reject \[c3\] error
 @commands #15 nether frame: build a Nether portal frame, light it, go through and back; the exit frames are vertical (wall facing)
 @pass no `Adjusting Client Player Position` line for either pass; the player arrives standing in the frame, not lifted onto the obsidian
 @fails the mixin applies to every IP portal: if nether portals still lift, check `IMM_PTL` gate (`imm_ptl_core`) and the client mixin list
-@draft no batch holds this row yet
+@superseded hand check in feature_writeup/testing/user_checks.md
+
 ## SQ-PG-02 | Portal Gun dye recipe: columns, mixing, kept NBT, no output for the bad grids
 @group A
 @commands #16 recipe: give `qa` a gun and dyes; craft in a crafting table (or `/ztp`-style grid fill) with: blue dye left of the gun; red dye right; lime dye under it; red and yellow both left; on a gun with a custom blue colour, white dye left; a gun renamed and damaged by `/data`; two guns + a dye; gun + dye + stick; gun alone
@@ -157,7 +158,8 @@ look red+yellow left: blue = an orange-ish average, not either dye; white on a g
 @commands #15 feel (owner): walk (not jump) through wall-to-wall, wall-to-floor and floor-to-wall gun portal pairs and a nether frame, both directions
 @pass LOOK: no lift on wall or ceiling exits; on a floor exit the player ends up on the floor, not inside it
 @fails run SQ-PG-01b first; `IPExitLiftMixin` (rewritten 2026-11-14)
-@draft no batch holds this row yet
+@superseded hand check in feature_writeup/testing/user_checks.md
+
 ## CQ-PG-04
 @group client
 @commands #16 in game: dye a gun both sides, shoot both portals; hover it; `/customportalcolors` set and clear; JEI uses of the Portal Gun
@@ -169,4 +171,5 @@ look red+yellow left: blue = an orange-ish average, not either dye; white on a g
 @commands mirror creation (flint and steel on glass in a frame) beside Creative Magic's flint-and-steel portal rule
 @pass the mirror still forms; Nether portal ignition unchanged
 @fails not from this change; report to `gameplay/tnt-and-portal #4`
-@draft no batch holds this row yet
+@superseded hand check in feature_writeup/testing/user_checks.md
+

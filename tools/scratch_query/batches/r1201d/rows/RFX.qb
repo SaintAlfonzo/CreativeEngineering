@@ -357,7 +357,7 @@ shell grep -hE '\[loot-drops\]|\[alcohol\] food values' logs/kubejs/server.log l
 @commands Fake player `glm` with the tool each case needs; one probe per fragment and one third-party list: (hearth) `hearthandharvest:pitchfork_straw`, (veggies) `veggiesdelight:slicing_carrot_cake`, (rustic) `rusticdelight:calamari_from_squid` is overridden by the squid chain (SQ-RFX-22), so use `calamari_from_glow_squid` only if the chain is off, else skip, (ends) `ends_delight:add_dragon_meat` on an Ender Dragon kill, (vintage) `vintagedelight:straw_from_mature_oat`, (vinery pack) `hearthandharvest:cherries_from_cherry_leaves` on cherry leaves, (brewin) `brewinandchewin:slicing_pizza`, (exposure) `exposure:simple_dungeon` and `exposure_expanded:simple_dungeon` (`/loot spawn ... loot minecraft:chests/simple_dungeon` x200), (Farmer's Delight, third-party list) a straw from grass with a knife
 @pass every probe gives the modifier's item at its rate; the GlmMerge line of SQ-RFX-16 lists none of these as skipped
 @fails a member's item never drops: its fragment entry is missing or gated (SQ-RFX-16 numbers)
-@draft each probe needs its own setup (feast blocks placed and cut, a dragon kill, a mature oat crop); one loot spawn line per chest probe can be written once the item ids per modifier are read from the definitions
+@superseded runnable row SQ-RFX-17 in batches/r1203/w1_gameplay.qb (2026-12-03)
 ## SQ-RFX-18 | member switch off: that member's fragment is skipped
 @group A
 @commands Separate boot with `config/creativedelight-common.toml` `[members] veggiesdelight = false`; read latest.log; then set it back
@@ -385,7 +385,7 @@ bootexpect \[GlmMerge\] \d+ entries \(lists: \d+ files, \d+ entries; fragments: 
 @commands Place a Keg; place a lit campfire beside it, then replace it with packed ice; read the Keg's temperature each time (WTHIT keg line or `/data get block <keg>`); place 50 blocks near the Keg as a fake player with a JFR or `/forge tps` before and after
 @pass warm next to the campfire, cold next to ice, neutral with neither (as before); no tick cost from block placement (Brewin's `BnCCommonEvents` has no place or right-click listener any more)
 @fails temperature stuck: the keg temperature logic lost a helper (`BnCHeatSources`); a `place_temperature_block_near_keg` line: Brewing older than 2026-11-17
-@draft no verb reads a Keg's temperature yet; owner LOOK through WTHIT
+@superseded runnable row SQ-RFX-20 in batches/r1203/w1_gameplay.qb (2026-12-03)
 ## SQ-RFX-21 | Delight loot rules from Creative Loot: knife swaps, corn cob, onions, mixed seeds
 @group A
 @commands On a stone pad place pumpkin, `delightful:cantaloupe`, `delightful:mini_melon`, age 7 `corn_delight:corn_crop`; `/loot spawn` each with `mine` and a tool: `farmersdelight:iron_knife`, the same knife with Silk Touch, an empty hand; `/loot spawn ... kill` 200 zombies' worth (`/summon zombie` then `loot ... kill`) with a player killer is not possible from a command, so onions only through `/loot ... loot minecraft:entities/zombie`: no onion (killed_by_player fails without a player)
@@ -446,7 +446,7 @@ reject \[cdevtest\] .*done=0
 @commands After SQ-RFX-19's `/dumpall`: diff `kubejs/exported/loot_tables/` against `$INST/kubejs/exported/baseline_loot_split_2026-11-17/`
 @pass changed tables are exactly: `minecraft:blocks/pumpkin`, `delightful:blocks/cantaloupe`, `delightful:blocks/mini_melon` (guarded entry and a slice pool), `corn_delight:blocks/corn_crop`, the six zombie and illager entity tables, `minecraft:blocks/grass` and `tall_grass` (one `ce_drop_` pool each), `rusticdelight:blocks/bell_peppers` and the soil yield crop tables (same pools as before, now written by the engine); nothing else
 @fails other tables changed: a rule matched more than its table; a soil yield or bell pepper pool missing: `L.rewrite` skipped the table (warning in the server log)
-@draft the loot dump diff has no dump_diff.py mode yet; diff by hand or add a `loot` mode
+@superseded one-off comparison with the dump from before the loot split (2026-11-17)
 ## SQ-RFX-24 | /ccaltime date backward moves the vintage clock (Vinery registers with Calendar)
 @group A
 @commands `[time.wine] clock = SUN`; `/wine time`; `/ccaltime date add 10 days`; `/ccaltime date set 1 early_spring 1 6:00 am`; `/wine time`
@@ -475,7 +475,7 @@ reject (Unknown (item|block|block type|entity)|does not (have|accept)|Incorrect 
 @commands Place a Cooking for Blockheads counter; put a Brewin' coaster on it with two drinks; place a second coaster on stone; look at both
 @pass the coaster on the counter sits on the worktop (no gap, not sunk), the drinks with it; the one on stone as before; no `CoasterRendererOffsetMixin` in the log
 @fails floating 1 px: the renderer did not shift (Delight's Cooking for Blockheads compartment off, or Brewing older than 2026-11-17); a crash naming `CounterToppers`: Delight older than the Brewing jar
-@draft placing a coaster with drinks needs a driver step for block-entity contents; owner LOOK
+@superseded hand check in feature_writeup/testing/user_checks.md
 
 @@section 6
 @@title SQ-RFX Rules fixes P4 on an old-id save: More Mooblooms, Baby Mobs and Exposure Extras ids, 2026-11-17 ([plan_rules_fixes.md](../plan_rules_fixes.md) 14 and 12 V-06; TODO `conventions #30`, `conventions #23`)
@@ -680,7 +680,7 @@ look the recipe and tag diffs: RECIPES_SAME and TAGS_SAME, or every line explain
 @commands Boot 1 on the release jars (`deploy/latest/mods/`, mod id `enders_additions`): fresh superflat; set `growth.chorusflameGrowthSlow = 0.05` in `config/enders_additions-common.toml` and `members.enders_additions = false` in `config/creativedelight-common.toml` (stop, edit, start); `> setblock 0 -61 0 minecraft:end_stone`, `> setblock 0 -60 0 endersdelight:chorus_flame_block`, `> setblock 2 -61 0 minecraft:end_stone`, `> setblock 2 -60 0 endersdelight:amberveil_mushroom`; `> setblock 0 -61 4 chest{Items:[{Slot:0b,id:"endersdelight:voidpepper",Count:3b},{Slot:1b,id:"endersdelight:chicken_curry",Count:1b}]}`; `> save-all`; stop. Boot 2 on the current Common and Delight jars, SAME world; grep latest.log, read both tomls
 @pass boot 2 log: `[swaps] config enders_additions-common.toml carried over to endersadditions-common.toml` and `[creativedelight] [members] enders_additions carried to endersadditions (false)`; `endersadditions` in the mod list, no `enders_additions`; no missing-id line naming `endersdelight:`; both blocks still in place and the chest holds 3 Void Pepper and 1 Chicken Curry; `config/endersadditions-common.toml` has `chorusflameGrowthSlow = 0.05` and `config/enders_additions-common.toml` is gone; `creativedelight-common.toml` has `endersadditions = false` and no `enders_additions` key
 @fails config at defaults: Creative Delight's constructor did not carry the file before Forge read the COMMON configs; `endersadditions = true`: the switch carry ran after Forge corrected the file; blocks or items gone: something registers under the mod id instead of `endersdelight` (check `EABlocks` / `EAItems`)
-@draft boot 1 needs the release jars and a stop, config edit and restart in the middle; build the fixture as in skill gotchas "Old-save fixtures". Boot 2 checks below are runnable once the world exists
+@superseded runnable row SQ-RFX-34 in batches/r1203/w1_upgrade.qb (2026-12-03)
 shell grep -hE "\[swaps\] config enders_additions|\[members\] enders_additions carried" logs/latest.log
 shell ! grep -hiE "(missing|remap).*endersdelight:" logs/latest.log
 shell grep -n "chorusflameGrowthSlow" config/endersadditions-common.toml; ls config | grep -c "^enders_additions-common.toml$" || true

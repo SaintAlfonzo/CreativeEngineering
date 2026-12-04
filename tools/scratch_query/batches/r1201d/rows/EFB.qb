@@ -1067,7 +1067,8 @@ bootreject (?i)creativeworldgen-common\.toml.*(error|invalid|incorrect)
 @commands the SQ-EFB-05 river / lake square and the SQ-EFB-06 coast square in both worlds, Chunky r 300 each; per world: `grep -cE 'CANCELLED' logs/latest.log` over-water lines, `grep -c 'pruned'`, census `/cwglocate census 96 <x> <z>` village and outpost counts; `/cdevtest under` tiles in the 2 world
 @pass world 2: every kept start `water-below max` 2 or less under its earth; more over-water cancels and prunes than world 6 (record both counts and the share of villages lost near water; flag to the owner if villages drop by more than a third in the river square); the kept villages near rivers stand on filled banks, no house on a 3+ deep fill (LOOK one from the water)
 @fails no difference between worlds: the value is not read per start (`EarthFill.reach()`); villages lost wholesale instead of pruned: `pruneMaxHanging` 8 now trips on water (pieces dropped) and the start still cancels, give the lines
-@draft compares two fresh worlds booted with different tomls (waterReach 2 and 6): two boots, which one row cannot hold; per world run the SQ-EFB-05 and -06 steps (/cdevtest under tiles, efb_judge.py under --fail deepwater, efb_judge.py log summary, /cwglocate census 96), then compare the two worlds' counts in the run doc
+@superseded one-off comparison with the old value 6 (2 was ruled 2026-11-02); kept starts over water are judged by SQ-EFB-05 and SQ-EFB-06
+
 ## SQ-EFB-20 (sand base, tags)
 @group B
 @commands `/cdevtest tag block creativeworldgen:earth_fill/sand_base`; `grep -i 'item_dict\|philips_sand' logs/latest.log` at startup; `/reload` then read `[earth-fill] blocks:` warnings
@@ -1263,4 +1264,5 @@ shell L=$(grep -m1 '^level-name=' server.properties | cut -d= -f2); for c in ove
 @commands in the desert and badlands squares compare the two worlds: census counts of `minecraft:village_desert`, `terralith:fortified_desert_village`, `towns_and_towers:village_badlands`, the desert and badlands outposts, `minecraft:desert_pyramid`, `betterdeserttemples:desert_temple`; `grep -c` CANCELLED per id
 @pass dry desert (no water near): the same count within 10 % in both worlds (sandstone counted makes the size larger, so the air and mound limits grow with it); losses only at water and cliffs, each with a line naming over water / air; desert pyramids judged by their footprint as before; Better Desert Temples and the desert mimic unchanged (not in the tag); LOOK at 2 kept desert villages by an oasis: houses on sand banks, no floor over water
 @fails dry-desert villages lost: the larger earth count pushed a mound or air limit (sandstone floors on dunes), give the size and mound numbers; consider `sizes` or an override for `village_desert`
-@draft compares the census and CANCELLED counts of the two SQ-EFB-19 worlds (two boots, one row cannot hold them); per world: the SQ-EFB-21 squares, /cwglocate census 96 at each, efb_judge.py log --id the desert and badlands ids; the comparison and the oasis LOOK go in the run doc
+@superseded one-off comparison with the old value 6; desert starts are judged by SQ-EFB-08 and SQ-EFB-21
+

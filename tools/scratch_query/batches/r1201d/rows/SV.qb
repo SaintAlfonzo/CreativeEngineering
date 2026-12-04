@@ -43,4 +43,5 @@ look the tp reply came at once (row log timestamps); the Myalite spire viaduct p
 @commands Blow up a spot with Quark / Every Compat blocks and vanilla blocks (FX-47, FX-13)
 @pass Every change shows; no "Error executing task on Client"; `[debug.block_state_sync]` on: no unresolved id
 @fails
-@draft no batch holds this row yet
+@superseded hand check in feature_writeup/testing/user_checks.md
+

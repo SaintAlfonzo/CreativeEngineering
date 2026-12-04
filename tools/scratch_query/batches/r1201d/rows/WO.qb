@@ -1114,40 +1114,47 @@ restart
 @commands Op in a world with Creative Worldgen 20:25. Punch an awake tree (WO-07)
 @pass LOOK: BLOWING (or THICC) face, push from 11 blocks in line of sight, Knockback Resistance reduces it, `hurt` line, ANGRY face holds about 30 s, then the sleeping face
 @fails Push is client side (`blowPlayer`); the server rows cannot see it
-@draft no batch holds this row yet
+@superseded hand check in feature_writeup/testing/user_checks.md
+
 ## CQ-WO-02
 @group client
 @commands Right-click a sleeper at night; right-click it while angry (WO-05, WO-06)
 @pass LOOK: angry particles, a `woken_up` line, angry face at once (no flicker to awake); the second click does nothing
 @fails `onInteract` inject sets ANGRY on both sides
-@draft no batch holds this row yet
+@superseded hand check in feature_writeup/testing/user_checks.md
+
 ## CQ-WO-03
 @group client
 @commands `/wiseoak trust <pos> <you> 0`, talk; set 100, talk 10 times (WO-12, WO-18)
 @pass LOOK: at 0 no turning; at 100 turns to face you and tracks you, the high-trust lines show without relogging
 @fails The command's block update must reach the client
-@draft no batch holds this row yet
+@superseded hand check in feature_writeup/testing/user_checks.md
+
 ## CQ-WO-04
 @group client
 @commands Talk 12 times 3 s apart by day; after it wakes, talk again (WO-03, WO-04)
 @pass LOOK: asleep by the 12th talk; after waking it does not nod off again straight away (talk counter reset)
 @fails `wakeUp` resets the counter
-@draft no batch holds this row yet
+@superseded covered by SQ-WO-14
+
 ## CQ-WO-05
 @group client
 @commands Set trust 100; talk until a gift drops at default config (WO-16)
 @pass LOOK: item pops out from the tree's face and is collectable; about 1 talk in 20
 @fails `popResourceFromFace`
-@draft no batch holds this row yet
+@superseded covered by SQ-WO-27 and SQ-WO-29
+
 ## CQ-WO-06
 @group client
 @commands Display Link or Easy Magic readout with a Wise Oak by a table; idle by a tree for 2 minutes (WO-12)
 @pass LOOK: enchant power 15; the tree blinks
 @fails Stock; not changed by this work
-@draft no batch holds this row yet
+@superseded hand check in feature_writeup/testing/user_checks.md
+
 ## CQ-WO-07
 @group client
 @commands Run the client under `strace -f -s 200 -e trace=connect,sendto,sendmmsg`, or with the network cut; talk at high trust (WO-15)
 @pass No connection to the web addresses in wise_oak.md 3; `$ip` lines read `***`; lines still show
 @fails `initIfNeeded` inject
-@draft no batch holds this row yet
+@superseded hand check in feature_writeup/testing/user_checks.md
+

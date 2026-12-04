@@ -16,8 +16,7 @@
 @commands Retired 2026-10-27: `global.foodFamily` is deleted (PASSED before, run log). Its dump diff is SQ-FFH-02 now
 @pass -
 @fails Depends on: -
-@draft retired 2026-10-27 (global.foodFamily deleted); nothing to run, the dump diff is SQ-FFH-02
-@reviewed 2026-11-16
+@superseded `global.foodFamily` is deleted; covered by SQ-FFH-02
 
 ## SQ-FFH-02 | CD.food recipe ids (the 2026-10-26 dump diff half is stale: s3_skip.md)
 @group B

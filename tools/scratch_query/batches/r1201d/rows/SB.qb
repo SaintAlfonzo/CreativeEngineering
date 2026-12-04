@@ -54,35 +54,7 @@ look no spawner block in any (cdevtest count around the logged placements for mi
 @commands `/locate structure mysticrift_pillagers_towers_aris:birch_pillager_tower` (a lone one, not in a meta); wait 3-5 min at night, then `/time set day` 3 min; `/kill @e[type=!player,distance=..64]` between
 @pass night: pillagers, vindicators, evokers, illusioners, witches, no ravager, no zombie or creeper inside; day: only pillagers (ST-322)
 @fails biome mobs inside: mixin not applied (boot log mixin error) or tag `meta/pillager_large_towers` empty
-@from batches/r1031/w2_metas_spawns.qb
-@reviewed 2026-11-16
-> locate structure mysticrift_pillagers_towers_aris:birch_pillager_tower
-waitlog nearest mysticrift_pillagers_towers_aris:birch_pillager_tower is at|type "?mysticrift_pillagers_towers_aris:birch_pillager_tower|mysticrift_pillagers_towers_aris:birch_pillager_tower.*timed out 330
-capture BT is at \[(-?\d+), (~|-?\d+), (-?\d+)\]
-> tp qa {BT1+30} 100 {BT3}
-> time set 18000
-sleep 20
-> cdevtest tickwarp 4400
-waitlog verb=tickwarp end=done ticks=4400 asked=4400 300
-> execute positioned {BT1} 80 {BT3} if entity @e[type=minecraft:pillager,distance=..48]
-> execute positioned {BT1} 80 {BT3} if entity @e[type=minecraft:vindicator,distance=..48]
-> execute positioned {BT1} 80 {BT3} if entity @e[type=minecraft:evoker,distance=..48]
-> execute positioned {BT1} 80 {BT3} if entity @e[type=minecraft:illusioner,distance=..48]
-> execute positioned {BT1} 80 {BT3} if entity @e[type=minecraft:witch,distance=..48]
-> execute positioned {BT1} 80 {BT3} if entity @e[type=minecraft:ravager,distance=..48]
-> execute positioned {BT1} 80 {BT3} if entity @e[type=minecraft:zombie,distance=..48]
-> execute positioned {BT1} 80 {BT3} if entity @e[type=minecraft:creeper,distance=..48]
-> execute positioned {BT1} 80 {BT3} run kill @e[type=!minecraft:player,distance=..64]
-> time set 6000
-sleep 20
-> cdevtest tickwarp 3601
-waitlog verb=tickwarp end=done ticks=3601 asked=3601 300
-> execute positioned {BT1} 80 {BT3} if entity @e[type=minecraft:pillager,distance=..48]
-> execute positioned {BT1} 80 {BT3} if entity @e[type=minecraft:vindicator,distance=..48]
-> execute positioned {BT1} 80 {BT3} if entity @e[type=minecraft:witch,distance=..48]
-look night: pillager, vindicator, evoker, illusioner, witch present (counts), ravager / zombie / creeper "Test failed"; day: only pillagers (ST-322). y 80 is a guess: if every check fails, read the tower's y from the locate line or a meta log line and rerun with that y
-> time set 18000
-reject \[cdevtest\] verb=\S+ .*error=
+@superseded covered by SQ-PSM-03 (same tower with the mob cap freed)
 
 ## SQ-SB-04 | tower siege meta: both spots spawn the large-tower mix; lone T&T tower its own mix
 @group B

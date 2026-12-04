@@ -148,74 +148,50 @@ look count lines alternate rich (z 30), fertile (z 32): fertile matures about tw
 # removed duplicate copy (dedupe 2026-11-17, SB.qb, SQ-DM-03): look counts: fertile row (z 32, second and fourth count) about twice the rich row (z 30); 4 random ticks per block per round (about 30 s at randomTickSpeed 30)
 
 ## CQ-WC-06 | bone-meal can on a sweet berry bush
-@group client
-@commands HNH-45: Bone Meal loaded, click a sweet berry bush on grass
-@pass it grows with splash particles (also seen by a second client if one is available)
+@group A
+@commands Bot clicks a young sweet berry bush three times with a watering can loaded with bone meal
+@pass the bush grows (HNH-45; the particles are not checked)
 @fails `WateringCanItem.applyBonemeal`
 @from batches/r1101/c0_priority.qb
-> forceload add 262 0 278 16
-sleep 2
-> item replace entity @s hotbar.0 with hearthandharvest:golden_watering_can{WaterLevel:16,BonemealLevel:8,FertilizerItem:"minecraft:bone_meal"}
-> tp @s 270 -55 8 180 20
+@client false
+@reviewed 2026-12-04
+> forceload add 320 -32 335 -17
+> execute unless entity wc6 run pbot spawn wc6 326.5 -60 -22.5 minecraft:overworld survival
 sleep 3
-> setblock 270 -61 0 minecraft:grass_block
-> setblock 270 -60 0 minecraft:sweet_berry_bush[age=0]
-> tp @s 270.5 -60 2.5 180 35
-key 1
-shot berry_before
-look hand: right-click the bush with the can: it grows with splash particles (HNH-45)
+> setblock 326 -61 -25 minecraft:grass_block
+> setblock 326 -60 -25 minecraft:sweet_berry_bush[age=0]
+> item replace entity wc6 weapon.mainhand with hearthandharvest:golden_watering_can{WaterLevel:16,BonemealLevel:8,FertilizerItem:"minecraft:bone_meal"}
+repeat 3
+> pbot use wc6 326 -60 -25 up
+sleep 1
+end
+> data get entity wc6 SelectedItem
+> execute if block 326 -60 -25 minecraft:sweet_berry_bush unless block 326 -60 -25 minecraft:sweet_berry_bush[age=0] run say WC6 grown
+expect \] WC6 grown\s*$
+> setblock 326 -60 -25 minecraft:air
+> pbot remove wc6
+reject (\[cdevtest\] .*(done=0|error=)|Unknown (item|block|block type|entity)|Incorrect argument for command|Unknown or incomplete command|That position is not loaded|No player was found)
 
 ## CQ-WC-07 | can does nothing on saplings and fungi
 @group client
 @commands HNH-46: click an oak sapling, a modded sapling, a mangrove propagule, a crimson fungus, an azalea, a red mushroom; then a Golden can on a crop with a sapling in its area
 @pass nothing happens, counts unchanged; the sapling in the area does not grow
 @fails `WateringCanItem.isTreeGrower`
-@from batches/r1101/c0_priority.qb
-> forceload add 266 0 282 16
-sleep 2
-> tp @s 274 -55 8 180 20
-sleep 3
-> setblock 274 -60 0 minecraft:oak_sapling
-> setblock 276 -60 0 minecraft:mangrove_propagule
-> setblock 278 -61 0 minecraft:crimson_nylium
-> setblock 278 -60 0 minecraft:crimson_fungus
-> setblock 280 -60 0 minecraft:azalea
-> setblock 282 -60 0 minecraft:red_mushroom
-> tp @s 278 -59 3 180 30
-shot saplings
-look hand: click each with the loaded can: nothing changes, can counts unchanged (HNH-46)
+@superseded covered by SQ-WCT-07
 
 ## CQ-SG-01 | spout gun wets farmland
 @group client
 @commands HNH-47: water Spout Gun at dry farmland and at a crop on dry farmland; lava/honey gun likewise
 @pass both become moist; the other guns do not wet
 @fails `SpoutGunFarmland` entity id match
-@from batches/r1101/c0_priority.qb
-> forceload add 282 0 298 16
-sleep 2
-> tp @s 290 -55 8 180 20
-sleep 3
-> setblock 290 -61 0 minecraft:farmland[moisture=0]
-> setblock 292 -61 0 minecraft:farmland[moisture=0]
-> setblock 292 -60 0 minecraft:wheat[age=0]
-> tp @s 291 -59 4 180 30
-shot farmland_dry
-look hand: water Spout Gun at both (HNH-47): both moist; lava / honey guns do not wet
+@superseded covered by SQ-SGF-01 and SQ-SGF-02
 
 ## CQ-NS-02 | nightstand menu and looks
 @group client
 @commands NS-01 to NS-05 (chest menu, sheet and lamp unchanged)
 @pass as written in furniture_storage.md
 @fails `HandcraftedNightstandUseMixin` PASS / top-face check
-@from batches/r1101/c0_priority.qb
-> forceload add 292 0 308 16
-sleep 2
-> tp @s 300 -55 8 180 20
-sleep 3
-> setblock 300 -60 0 handcrafted:oak_nightstand
-> tp @s 300.5 -60 2.5 180 30
-shot nightstand
-look hand: furniture_storage.md NS-01 to NS-05 (open the chest menu by right-click; sheet and lamp unchanged)
+@superseded hand check in feature_writeup/testing/user_checks.md
 
 ## CQ-OAT-01 | oats at every stage
 @group client
@@ -270,5 +246,5 @@ look client.log lists every creativedelight:kubejs/... client script once with n
 @commands JC-32
 @pass JEI shows Sweet Berries, Glow Berries and both pips separately; no doubled pips in the Food tab
 @fails `BlockItemOwnStackFillMixin`
-@from batches/r1101/c0_priority.qb
-look hand: JEI search "berries" and "pips": Sweet Berries, Glow Berries and both pips listed separately; no doubled pips in the Food tab (JC-32)
+@superseded hand check in feature_writeup/testing/user_checks.md (JC-32)
+

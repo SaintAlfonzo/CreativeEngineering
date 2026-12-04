@@ -317,11 +317,10 @@ look the absent list names only mods CEPortTesting lacks (no quark, fruitsdeligh
 
 ## CQ-CBA-01
 @group client
-@commands `port_chain.sh bare`; launch CEPortTesting (ATLauncher); new creative superflat world; Mods screen; `/give @s creativebrewing:potion_bucket{Potion:"minecraft:swiftness"}`, same for `splash_potion_bucket` and `lingering_potion_bucket`; `/effect give @s creativecommon:magic_resistance 60`; place a beef culture block and a cookie dough block; `grep -E "Using missing texture.*(creativebrewing\|vinery\|brewinandchewin\|foundation\|_culture_block\|dough_block)" logs/latest.log`
+@commands Capture client on the section's mod set; Mods screen; `/give @s creativebrewing:potion_bucket{Potion:"minecraft:swiftness"}`, same for `splash_potion_bucket` and `lingering_potion_bucket`; `/effect give @s creativecommon:magic_resistance 60`; place a beef culture block and a cookie dough block; `grep -E "Using missing texture.*(creativebrewing\|vinery\|brewinandchewin\|foundation\|_culture_block\|dough_block)" logs/latest.log`
 @pass "Creative Brewing", "Vinery (Creative Brewing)", "Brewin' & Chewin' (Creative Brewing)", "Foundation (Creative Brewing)" listed; the three buckets show the bucket with the potion's tint; Magic Resistance shows its own HUD and inventory icon; the culture and dough blocks show their own textures in hand and placed; the grep prints nothing (Vinery's 14 `#missing` wine-box warnings are also in the full pack, not counted)
 @fails M3 assets not in the CB jar (`unzip -l`), or KubeJS client textures `assets/creativebrewing/kubejs/creativebrewing/potion_buckets.js`
-@reviewed 2026-11-16
-# setup: port_chain.sh bare; launch CEPortTesting through run_captures.py serve (creative superflat)
+@reviewed 2026-12-04
 > give @s creativebrewing:potion_bucket{Potion:"minecraft:swiftness"}
 > give @s creativebrewing:splash_potion_bucket{Potion:"minecraft:swiftness"}
 > give @s creativebrewing:lingering_potion_bucket{Potion:"minecraft:swiftness"}
@@ -361,11 +360,11 @@ look buckets tinted (inventory shot), Magic Resistance has its own icon (HUD and
 @reviewed 2026-11-16
 ## CQ-CBA-04
 @group client
-@commands quit; `port_chain.sh restore`; launch CEPortTesting (instance set, with JEI); JEI: search `@creativebrewing`, open the brewing-stand page of Magic Resistance, Create's mixing and Automatic Brewing pages, the potion bucket page; `grep -n "Found a broken recipe" logs/latest.log`
+@commands Capture client on the full pack; JEI: search `@creativebrewing`, open the brewing-stand page of Magic Resistance, Create's mixing and Automatic Brewing pages, the potion bucket page; `grep -n "Found a broken recipe" logs/latest.log`
 @pass LOOK: the buckets, the CB potions and Magic Resistance listed under "Creative Brewing"; the brewing mixes show; Create's JEI pages open (no crash); the grep prints nothing naming `creativebrewing`
 @fails `PotionMachinesJEI` / `PotionPagesJEI`; a broken mixing recipe: `DragonBreathBrewing.build` guard (SQ-MIN-04)
-@reviewed 2026-11-16
-# setup: port_chain.sh restore; launch CEPortTesting (instance set, JEI) through run_captures.py serve
+@modset none
+@reviewed 2026-12-04
 do {"wait": "jei"}
 do {"screen": "jei_recipes:creativebrewing:potion_bucket"}
 shot potion_bucket_page

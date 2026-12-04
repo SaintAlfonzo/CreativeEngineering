@@ -87,10 +87,12 @@ look path_done in perf/bot/ticks-*.csv about 334 ticks after the path command (t
 @commands `kill -9` the scratch JVM (recorded pid only); `tail -2` of the tick file; `jfr assemble srv/perf/jfr-repo/<dir> x.jfr`
 @pass Complete lines to the last second; assemble works
 @fails
-@draft kills the scratch JVM with kill -9 on purpose: that ends any qrun batch (the crash watch reports CRASH); run it by hand after the last row of a run
+@superseded perf tool check (tick file and JFR repository after a kill -9): part of the perf suite (perf_suite.md)
+
 ## SQ-PFS-05
 @group suite S and N
 @commands `setsid nohup python3 tools/perf/suite/perf_suite.py run general g1 > /dev/null 2>&1 &` (about 2 h 15 min); then `perf_suite.py report g1`
 @pass Every G row `ok` or a triaged ending in `perf/suite/g1/*/endings/`; G02 about 5-6 ms (perf.md 12.1); record the summary in perf_suite.md
 @fails Read `runner.log`; `resume g1` after fixing
-@draft perf suite run (`perf_suite.py run general g1`, about 2 h 15 min, its own boots and bots), not a qrun batch; no /cdevtest readback replaces it
+@superseded perf suite run (perf_suite.py run general), not a row
+

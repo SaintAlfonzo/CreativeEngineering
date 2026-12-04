@@ -617,19 +617,22 @@ look portals: 2 at the start (qa's pair; each +2 when pg's pair from SQ-PG-01a i
 @commands #18, #19 look through a Nether portal both ways (a portal lit with Dark Fire, SQ-PRT-02); then a portal made before the update
 @pass the far side ends at about 32 blocks (2 chunks); clear for the first 8 blocks past the portal, full fog by 32; the portal surface tinted purple; edit `[immersive_portals.fog.nether]` start/end and see it follow (config reload), `enabled = false` removes the fog; the old portal may have no tint (note it: relight)
 @fails fog: `IPPortalFogMixin` not applied, or `PortalRendering.isRendering()` false during fog setup (IP renders through a separate path: report)
-@draft no batch holds this row yet
+@superseded hand check in feature_writeup/testing/user_checks.md
+
 ## CQ-PRT-02
 @group client
 @commands #20 opaque gun portals: default, look through a pair; set `[portalgun] opaquePortals = true`; look again, walk through, dye one side red
 @pass default: see-through; on: a solid disc in each portal's color, no view through, walking through still teleports, the red side shows red
 @fails the disc is the gun's own filled texture: a soft edge is expected
-@draft no batch holds this row yet
+@superseded hand check in feature_writeup/testing/user_checks.md
+
 ## CQ-PRT-03
 @group client
 @commands #22 two facing mirrors 6 blocks apart (glass walls), stand between; walk 20 blocks away and back; one mirror facing open land
 @pass at most 4 reflections deep; past 12 blocks both show plain glass, within 12 they reflect; the reflection of open land is clear for 16 blocks past the mirror, then fades to full fog by 32 and stops (2 chunks); `[immersive_portals.fog.mirror] enabled = false` shows the hard cut instead; a gun portal pair looking over open land: same 16 to 32 fog and cut (`portalGun`, `portalGunViewDistance`)
 @fails IP's `maxPortalLayer` (5) caps first if `mirrorMaxBounces` is higher
-@draft no batch holds this row yet
+@superseded hand check in feature_writeup/testing/user_checks.md
+
 ## CQ-PRT-04
 @group client
 @commands #21, #23 JEI and WTHIT on Design and Decor's three tinted framed glass and Create Framed's; frosty glass wall: flint and steel without sneaking, then sneaking on a fresh wall; a pane wall of each tagged pane type

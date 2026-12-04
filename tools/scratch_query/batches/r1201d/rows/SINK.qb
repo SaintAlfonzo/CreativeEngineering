@@ -18,8 +18,8 @@
 @commands BR-53 and BR-55: first person, walk slowly slime -> honey -> slime, wool -> mud -> wool, wool -> dirt path; walk to a wool edge over a 1-block drop
 @pass LOOK: no upward pop at any seam; at the edge the view stays sunk until you fall
 @fails `SinkingRender.depthAt` corner fallback; `support` top check
-@owner true
-@draft walking feel across seams and a ledge (BR-53, BR-55): a person judges the view in motion; a `walk` step plus shots could stage it, but the pass is a feel
+@superseded hand check in feature_writeup/testing/user_checks.md
+
 ## CQ-SINK-02
 @group client
 @commands BR-54: F5, a pig on wool beside a pig on a honey block
@@ -73,19 +73,125 @@ do {"macro": "clean_shot_end"}
 @@text
 @@table
 ## CQ-SINK-04
-@group client
-@commands BR-89: on stone, rows of 1, 2, 4 and 7 layers of IW sand, IW ash, Supplementaries ash, salt, IE sawdust and fodder; stand on each, `/data get entity @s Pos`; then 2 layers of IW ash on a full ash layer stack
+@group A
+@commands BR-89: on stone, 1, 2, 4 and 7 layers of Immersive Weathering sand, red sand and ash, Supplementaries ash, salt, fodder and sawdust, 2 layers of IW ash on 8; an armor stand dropped on each, `data get entity @s Pos[1]`
 @pass feet 2 px per layer above the stone for every block at the same count (sawdust 2n-1 px); IW ash over ash holds you
 @fails `IwLayerCollisionMixin`, `SuppAshCollisionMixin`, `IeSawdustCollisionMixin` not applied (CompatMixinPlugin gate, mod id); salt: Vintage Delight `SaltLayerBlock.getCollisionShape`
-@owner true
-@draft standing heights per block and count: a `tp` + `data get` loop could read them, the rows are hand-built
+@client false
+@phase server
+@reviewed 2026-12-04
+> forceload add 9000 9600 9040 9640
+sleep 2
+> setblock 9002 -61 9602 minecraft:stone
+> setblock 9002 -60 9602 immersive_weathering:sand_layer_block[layers=1]
+> summon minecraft:armor_stand 9002.5 -58.5 9602.5 {Tags:["sink04"]}
+> setblock 9005 -61 9602 minecraft:stone
+> setblock 9005 -60 9602 immersive_weathering:red_sand_layer_block[layers=1]
+> summon minecraft:armor_stand 9005.5 -58.5 9602.5 {Tags:["sink04"]}
+> setblock 9008 -61 9602 minecraft:stone
+> setblock 9008 -60 9602 immersive_weathering:ash_layer_block[layers=1]
+> summon minecraft:armor_stand 9008.5 -58.5 9602.5 {Tags:["sink04"]}
+> setblock 9011 -61 9602 minecraft:stone
+> setblock 9011 -60 9602 supplementaries:ash[layers=1]
+> summon minecraft:armor_stand 9011.5 -58.5 9602.5 {Tags:["sink04"]}
+> setblock 9014 -61 9602 minecraft:stone
+> setblock 9014 -60 9602 vintagedelight:salt[layers=1]
+> summon minecraft:armor_stand 9014.5 -58.5 9602.5 {Tags:["sink04"]}
+> setblock 9017 -61 9602 minecraft:stone
+> setblock 9017 -60 9602 supplementaries:fodder[layers=1]
+> summon minecraft:armor_stand 9017.5 -58.5 9602.5 {Tags:["sink04"]}
+> setblock 9020 -61 9602 minecraft:stone
+> setblock 9020 -60 9602 immersiveengineering:sawdust[layers=1]
+> summon minecraft:armor_stand 9020.5 -58.5 9602.5 {Tags:["sink04"]}
+> setblock 9002 -61 9605 minecraft:stone
+> setblock 9002 -60 9605 immersive_weathering:sand_layer_block[layers=2]
+> summon minecraft:armor_stand 9002.5 -58.5 9605.5 {Tags:["sink04"]}
+> setblock 9005 -61 9605 minecraft:stone
+> setblock 9005 -60 9605 immersive_weathering:red_sand_layer_block[layers=2]
+> summon minecraft:armor_stand 9005.5 -58.5 9605.5 {Tags:["sink04"]}
+> setblock 9008 -61 9605 minecraft:stone
+> setblock 9008 -60 9605 immersive_weathering:ash_layer_block[layers=2]
+> summon minecraft:armor_stand 9008.5 -58.5 9605.5 {Tags:["sink04"]}
+> setblock 9011 -61 9605 minecraft:stone
+> setblock 9011 -60 9605 supplementaries:ash[layers=2]
+> summon minecraft:armor_stand 9011.5 -58.5 9605.5 {Tags:["sink04"]}
+> setblock 9014 -61 9605 minecraft:stone
+> setblock 9014 -60 9605 vintagedelight:salt[layers=2]
+> summon minecraft:armor_stand 9014.5 -58.5 9605.5 {Tags:["sink04"]}
+> setblock 9017 -61 9605 minecraft:stone
+> setblock 9017 -60 9605 supplementaries:fodder[layers=2]
+> summon minecraft:armor_stand 9017.5 -58.5 9605.5 {Tags:["sink04"]}
+> setblock 9020 -61 9605 minecraft:stone
+> setblock 9020 -60 9605 immersiveengineering:sawdust[layers=2]
+> summon minecraft:armor_stand 9020.5 -58.5 9605.5 {Tags:["sink04"]}
+> setblock 9002 -61 9608 minecraft:stone
+> setblock 9002 -60 9608 immersive_weathering:sand_layer_block[layers=4]
+> summon minecraft:armor_stand 9002.5 -58.5 9608.5 {Tags:["sink04"]}
+> setblock 9005 -61 9608 minecraft:stone
+> setblock 9005 -60 9608 immersive_weathering:red_sand_layer_block[layers=4]
+> summon minecraft:armor_stand 9005.5 -58.5 9608.5 {Tags:["sink04"]}
+> setblock 9008 -61 9608 minecraft:stone
+> setblock 9008 -60 9608 immersive_weathering:ash_layer_block[layers=4]
+> summon minecraft:armor_stand 9008.5 -58.5 9608.5 {Tags:["sink04"]}
+> setblock 9011 -61 9608 minecraft:stone
+> setblock 9011 -60 9608 supplementaries:ash[layers=4]
+> summon minecraft:armor_stand 9011.5 -58.5 9608.5 {Tags:["sink04"]}
+> setblock 9014 -61 9608 minecraft:stone
+> setblock 9014 -60 9608 vintagedelight:salt[layers=4]
+> summon minecraft:armor_stand 9014.5 -58.5 9608.5 {Tags:["sink04"]}
+> setblock 9017 -61 9608 minecraft:stone
+> setblock 9017 -60 9608 supplementaries:fodder[layers=4]
+> summon minecraft:armor_stand 9017.5 -58.5 9608.5 {Tags:["sink04"]}
+> setblock 9020 -61 9608 minecraft:stone
+> setblock 9020 -60 9608 immersiveengineering:sawdust[layers=4]
+> summon minecraft:armor_stand 9020.5 -58.5 9608.5 {Tags:["sink04"]}
+> setblock 9002 -61 9611 minecraft:stone
+> setblock 9002 -60 9611 immersive_weathering:sand_layer_block[layers=7]
+> summon minecraft:armor_stand 9002.5 -58.5 9611.5 {Tags:["sink04"]}
+> setblock 9005 -61 9611 minecraft:stone
+> setblock 9005 -60 9611 immersive_weathering:red_sand_layer_block[layers=7]
+> summon minecraft:armor_stand 9005.5 -58.5 9611.5 {Tags:["sink04"]}
+> setblock 9008 -61 9611 minecraft:stone
+> setblock 9008 -60 9611 immersive_weathering:ash_layer_block[layers=7]
+> summon minecraft:armor_stand 9008.5 -58.5 9611.5 {Tags:["sink04"]}
+> setblock 9011 -61 9611 minecraft:stone
+> setblock 9011 -60 9611 supplementaries:ash[layers=7]
+> summon minecraft:armor_stand 9011.5 -58.5 9611.5 {Tags:["sink04"]}
+> setblock 9014 -61 9611 minecraft:stone
+> setblock 9014 -60 9611 vintagedelight:salt[layers=7]
+> summon minecraft:armor_stand 9014.5 -58.5 9611.5 {Tags:["sink04"]}
+> setblock 9017 -61 9611 minecraft:stone
+> setblock 9017 -60 9611 supplementaries:fodder[layers=7]
+> summon minecraft:armor_stand 9017.5 -58.5 9611.5 {Tags:["sink04"]}
+> setblock 9020 -61 9611 minecraft:stone
+> setblock 9020 -60 9611 immersiveengineering:sawdust[layers=7]
+> summon minecraft:armor_stand 9020.5 -58.5 9611.5 {Tags:["sink04"]}
+> setblock 9030 -61 9602 minecraft:stone
+> setblock 9030 -60 9602 immersive_weathering:ash_layer_block[layers=8]
+> setblock 9030 -59 9602 immersive_weathering:ash_layer_block[layers=2]
+> summon minecraft:armor_stand 9030.5 -57 9602.5 {Tags:["sink04"]}
+sleep 4
+> execute as @e[tag=sink04] run data get entity @s Pos[1]
+sleep 1
+> kill @e[tag=sink04]
+count has the following entity data: -59\.875d == 6
+count has the following entity data: -59\.9375d == 1
+count has the following entity data: -59\.75d == 6
+count has the following entity data: -59\.8125d == 1
+count has the following entity data: -59\.5d == 6
+count has the following entity data: -59\.5625d == 1
+count has the following entity data: -59\.125d == 6
+count has the following entity data: -59\.1875d == 1
+count has the following entity data: -58\.75d == 1
+count has the following entity data: == 29
+
 ## CQ-SINK-05
 @group client
 @commands BR-90: first person, walk slowly across the rows of CQ-SINK-04 and from a 7-layer sand onto a sand block; drop an item on each
 @pass LOOK: the same sink at every block and count, no pop at the seams; items lie on top
 @fails `SinkingRender.support` surface layer branch; `#creativecompat:surface_layers` or `#creativecompat:sinking` missing the block
-@owner true
-@draft view feel in motion; a person judges it
+@superseded hand check in feature_writeup/testing/user_checks.md
+
 ## CQ-SINK-06
 @group client
 @commands BR-91: WTHIT on 1 layer of salt, sand, ash, sawdust, fodder on stone; a 1-layer leaf pile and 1 snow layer; walk a 20-block strip of 1-layer sand and one of sand blocks
@@ -94,23 +200,247 @@ do {"macro": "clean_shot_end"}
 @owner true
 @superseded hand check in feature_writeup/testing/user_checks.md
 ## CQ-SINK-07
-@group client
-@commands BR-92: survival; fall 10 blocks onto 4 and 8 layers of sand, IW ash, Supplementaries ash, salt and onto stone (`/tp` above each, note health)
-@pass the same damage on every pile and on stone
+@group A
+@commands BR-92: cows fall 10.5 blocks onto 4 and 8 layers of Immersive Weathering sand, red sand and ash, Supplementaries ash and salt, and onto stone; `data get entity @s Health`
+@pass every cow has 2 of 10 health left (8 damage), on stone too
 @fails `IwLayerRulesMixin` / `IwSandLayerFallMixin` / `SuppAshRulesMixin` redirect not applied (`require = 0`: check the mixin log); `SurfaceLayers.fallDamage`
-@owner true
-@draft health deltas per pile; a bot fall plus `data get entity @s Health` could read them
+@client false
+@phase server
+@reviewed 2026-12-04
+> forceload add 9000 9650 9050 9670
+sleep 2
+> kill @e[type=minecraft:cow,x=9025,y=-60,z=9660,distance=..40]
+> setblock 9002 -61 9660 minecraft:stone
+> setblock 9002 -60 9660 immersive_weathering:sand_layer_block[layers=4]
+> summon minecraft:cow 9002.5 -49.0 9660.5 {Tags:["sink07"]}
+> setblock 9006 -61 9660 minecraft:stone
+> setblock 9006 -60 9660 immersive_weathering:sand_layer_block[layers=8]
+> summon minecraft:cow 9006.5 -48.5 9660.5 {Tags:["sink07"]}
+> setblock 9010 -61 9660 minecraft:stone
+> setblock 9010 -60 9660 immersive_weathering:red_sand_layer_block[layers=4]
+> summon minecraft:cow 9010.5 -49.0 9660.5 {Tags:["sink07"]}
+> setblock 9014 -61 9660 minecraft:stone
+> setblock 9014 -60 9660 immersive_weathering:red_sand_layer_block[layers=8]
+> summon minecraft:cow 9014.5 -48.5 9660.5 {Tags:["sink07"]}
+> setblock 9018 -61 9660 minecraft:stone
+> setblock 9018 -60 9660 immersive_weathering:ash_layer_block[layers=4]
+> summon minecraft:cow 9018.5 -49.0 9660.5 {Tags:["sink07"]}
+> setblock 9022 -61 9660 minecraft:stone
+> setblock 9022 -60 9660 immersive_weathering:ash_layer_block[layers=8]
+> summon minecraft:cow 9022.5 -48.5 9660.5 {Tags:["sink07"]}
+> setblock 9026 -61 9660 minecraft:stone
+> setblock 9026 -60 9660 supplementaries:ash[layers=4]
+> summon minecraft:cow 9026.5 -49.0 9660.5 {Tags:["sink07"]}
+> setblock 9030 -61 9660 minecraft:stone
+> setblock 9030 -60 9660 supplementaries:ash[layers=8]
+> summon minecraft:cow 9030.5 -48.5 9660.5 {Tags:["sink07"]}
+> setblock 9034 -61 9660 minecraft:stone
+> setblock 9034 -60 9660 vintagedelight:salt[layers=4]
+> summon minecraft:cow 9034.5 -49.0 9660.5 {Tags:["sink07"]}
+> setblock 9038 -61 9660 minecraft:stone
+> setblock 9038 -60 9660 vintagedelight:salt[layers=8]
+> summon minecraft:cow 9038.5 -48.5 9660.5 {Tags:["sink07"]}
+> setblock 9042 -61 9660 minecraft:stone
+> summon minecraft:cow 9042.5 -49.5 9660.5 {Tags:["sink07"]}
+sleep 5
+> execute as @e[tag=sink07] run data get entity @s Health
+sleep 1
+> tp @e[tag=sink07] 9025 -200 9660
+count Cow has the following entity data: 2\.0f == 11
+count Cow has the following entity data: == 11
+
 ## CQ-SINK-08
-@group client
-@commands BR-93: sand layer item on 8 sand layers; red sand the same; salt dust on 8 salt layers; dispenser with salt into 8 salt; break the support under 3 sand layers above 8 sand layers, and 3 salt over 8 salt; craft 1 sand and 9 sand layers
+@group A
+@commands BR-93: `cdevtest use` sand layer, red sand layer and salt dust on 8 layers of their own; a dispenser with salt into 8 salt; 3 layers of each falling onto 8 (glass under them removed); `cdevtest makes` for the two sand recipes
 @pass a full block each time, the rest (2 layers) on top for the falling cases; 1 sand -> 9 layers, 9 layers -> 1 sand
 @fails `SurfaceLayers.settle` (IW `onPlace` hook), Vintage Delight `SaltLayerBlock.settle` / `SaltDustItem`, Salt member `Melting.placeSaltLayer`; recipes: Creative Compat `misc_mods.js`
-@owner true
-@draft block results per case; `setblock` + `data get block`-style checks could automate most of it
+@client false
+@phase server
+@reviewed 2026-12-04
+> forceload add 9000 9680 9040 9700
+sleep 2
+> setblock 9002 -61 9682 minecraft:stone
+> setblock 9002 -60 9682 immersive_weathering:sand_layer_block[layers=8]
+> cdevtest use 9002 -60 9682 held=immersive_weathering:sand_layer_block*4 face=up
+> setblock 9002 -61 9686 minecraft:stone
+> setblock 9002 -60 9686 immersive_weathering:sand_layer_block[layers=8]
+> setblock 9002 -57 9686 minecraft:glass
+> setblock 9002 -56 9686 immersive_weathering:sand_layer_block[layers=3]
+> setblock 9005 -61 9682 minecraft:stone
+> setblock 9005 -60 9682 immersive_weathering:red_sand_layer_block[layers=8]
+> cdevtest use 9005 -60 9682 held=immersive_weathering:red_sand_layer_block*4 face=up
+> setblock 9005 -61 9686 minecraft:stone
+> setblock 9005 -60 9686 immersive_weathering:red_sand_layer_block[layers=8]
+> setblock 9005 -57 9686 minecraft:glass
+> setblock 9005 -56 9686 immersive_weathering:red_sand_layer_block[layers=3]
+> setblock 9008 -61 9682 minecraft:stone
+> setblock 9008 -60 9682 vintagedelight:salt[layers=8]
+> cdevtest use 9008 -60 9682 held=vintagedelight:salt_dust*4 face=up
+> setblock 9008 -61 9686 minecraft:stone
+> setblock 9008 -60 9686 vintagedelight:salt[layers=8]
+> setblock 9008 -57 9686 minecraft:glass
+> setblock 9008 -56 9686 vintagedelight:salt[layers=3]
+> setblock 9012 -60 9682 minecraft:dispenser[facing=east]
+> setblock 9013 -61 9682 minecraft:stone
+> setblock 9013 -60 9682 vintagedelight:salt[layers=8]
+> data merge block 9012 -60 9682 {Items:[{Slot:0b,id:"vintagedelight:salt_dust",Count:4b}]}
+sleep 1
+> setblock 9002 -57 9686 minecraft:air
+> setblock 9005 -57 9686 minecraft:air
+> setblock 9008 -57 9686 minecraft:air
+> setblock 9012 -59 9682 minecraft:redstone_block
+sleep 4
+> cdevtest state 9002 -60 9682
+> cdevtest state 9002 -59 9682
+> cdevtest state 9002 -60 9686
+> cdevtest state 9002 -59 9686
+> cdevtest state 9005 -60 9682
+> cdevtest state 9005 -59 9682
+> cdevtest state 9005 -60 9686
+> cdevtest state 9005 -59 9686
+> cdevtest state 9008 -60 9682
+> cdevtest state 9008 -59 9682
+> cdevtest state 9008 -60 9686
+> cdevtest state 9008 -59 9686
+> cdevtest state 9013 -60 9682
+> cdevtest makes immersive_weathering:sand_layer_block
+> cdevtest makes minecraft:sand
+sleep 1
+expect verb=state pos=9002,-60,9682 state="?minecraft:sand[ "\[]
+expect verb=state pos=9002,-59,9682 state=minecraft:air fluid
+expect verb=state pos=9002,-60,9686 state="?minecraft:sand[ "\[]
+expect verb=state pos=9002,-59,9686 state="?immersive_weathering:sand_layer_block\[.*layers=2
+expect verb=state pos=9005,-60,9682 state="?minecraft:red_sand[ "\[]
+expect verb=state pos=9005,-59,9682 state=minecraft:air fluid
+expect verb=state pos=9005,-60,9686 state="?minecraft:red_sand[ "\[]
+expect verb=state pos=9005,-59,9686 state="?immersive_weathering:red_sand_layer_block\[.*layers=2
+expect verb=state pos=9008,-60,9682 state="?salt:salt_block[ "\[]
+expect verb=state pos=9008,-59,9682 state=minecraft:air fluid
+expect verb=state pos=9008,-60,9686 state="?salt:salt_block[ "\[]
+expect verb=state pos=9008,-59,9686 state="?vintagedelight:salt\[.*layers=2
+expect verb=state pos=9013,-60,9682 state="?salt:salt_block[ "\[]
+expect verb=makes id=\S*sand_layers_from_sand result=immersive_weathering:sand_layer_block\*9
+expect verb=makes id=\S*sand_from_sand_layers result=minecraft:sand\*1
+
 ## CQ-SINK-09
-@group client
-@commands BR-94: place cobblestone against 1 layer of sand, IW ash, Supplementaries ash, salt, sawdust, fodder; against 1 and 3 layers of snow, a leaf pile, bamboo leaves; then 4 layers; break 5 layers of fodder and of sand
+@group A
+@commands BR-94: `cdevtest use` cobblestone on 1 layer of sand, both ashes, salt, fodder and sawdust; on 1, 3 and 4 layers of snow, oak leaf pile and bamboo leaves; on 4 of salt; break 5 layers of sand and of fodder
 @pass surface layers stay (block on top); walk-through layers of 1 and 3 replaced, 4 not; sand drops 5 layers; note what fodder drops
 @fails `SurfaceLayers.replaceable`, `#creativecompat:replaceable_layers`; salt `SaltLayerBlock.canBeReplaced`
-@owner true
-@draft placement outcomes; a person places blocks
+@client false
+@phase server
+@reviewed 2026-12-04
+> forceload add 9000 9710 9060 9740
+sleep 2
+> setblock 9002 -61 9712 minecraft:stone
+> setblock 9002 -60 9712 immersive_weathering:sand_layer_block[layers=1]
+> cdevtest use 9002 -60 9712 held=minecraft:cobblestone face=up
+> setblock 9005 -61 9712 minecraft:stone
+> setblock 9005 -60 9712 immersive_weathering:ash_layer_block[layers=1]
+> cdevtest use 9005 -60 9712 held=minecraft:cobblestone face=up
+> setblock 9008 -61 9712 minecraft:stone
+> setblock 9008 -60 9712 supplementaries:ash[layers=1]
+> cdevtest use 9008 -60 9712 held=minecraft:cobblestone face=up
+> setblock 9011 -61 9712 minecraft:stone
+> setblock 9011 -60 9712 vintagedelight:salt[layers=1]
+> cdevtest use 9011 -60 9712 held=minecraft:cobblestone face=up
+> setblock 9014 -61 9712 minecraft:stone
+> setblock 9014 -60 9712 supplementaries:fodder[layers=1]
+> cdevtest use 9014 -60 9712 held=minecraft:cobblestone face=up
+> setblock 9017 -61 9712 minecraft:stone
+> setblock 9017 -60 9712 immersiveengineering:sawdust[layers=1]
+> cdevtest use 9017 -60 9712 held=minecraft:cobblestone face=up
+> setblock 9020 -61 9712 minecraft:stone
+> setblock 9020 -60 9712 minecraft:snow[layers=1]
+> cdevtest use 9020 -60 9712 held=minecraft:cobblestone face=up
+> setblock 9023 -61 9712 minecraft:stone
+> setblock 9023 -60 9712 minecraft:snow[layers=3]
+> cdevtest use 9023 -60 9712 held=minecraft:cobblestone face=up
+> setblock 9026 -61 9712 minecraft:stone
+> setblock 9026 -60 9712 immersive_weathering:oak_leaf_pile[layers=1]
+> cdevtest use 9026 -60 9712 held=minecraft:cobblestone face=up
+> setblock 9029 -61 9712 minecraft:stone
+> setblock 9029 -60 9712 immersive_weathering:oak_leaf_pile[layers=3]
+> cdevtest use 9029 -60 9712 held=minecraft:cobblestone face=up
+> setblock 9032 -61 9712 minecraft:stone
+> setblock 9032 -60 9712 twigs:bamboo_leaves[layers=1]
+> cdevtest use 9032 -60 9712 held=minecraft:cobblestone face=up
+> setblock 9035 -61 9712 minecraft:stone
+> setblock 9035 -60 9712 twigs:bamboo_leaves[layers=3]
+> cdevtest use 9035 -60 9712 held=minecraft:cobblestone face=up
+> setblock 9038 -61 9712 minecraft:stone
+> setblock 9038 -60 9712 minecraft:snow[layers=4]
+> cdevtest use 9038 -60 9712 held=minecraft:cobblestone face=up
+> setblock 9041 -61 9712 minecraft:stone
+> setblock 9041 -60 9712 immersive_weathering:oak_leaf_pile[layers=4]
+> cdevtest use 9041 -60 9712 held=minecraft:cobblestone face=up
+> setblock 9044 -61 9712 minecraft:stone
+> setblock 9044 -60 9712 twigs:bamboo_leaves[layers=4]
+> cdevtest use 9044 -60 9712 held=minecraft:cobblestone face=up
+> setblock 9047 -61 9712 minecraft:stone
+> setblock 9047 -60 9712 vintagedelight:salt[layers=4]
+> cdevtest use 9047 -60 9712 held=minecraft:cobblestone face=up
+sleep 1
+> cdevtest state 9002 -59 9712
+> cdevtest state 9002 -60 9712
+> cdevtest state 9005 -59 9712
+> cdevtest state 9005 -60 9712
+> cdevtest state 9008 -59 9712
+> cdevtest state 9008 -60 9712
+> cdevtest state 9011 -59 9712
+> cdevtest state 9011 -60 9712
+> cdevtest state 9014 -59 9712
+> cdevtest state 9014 -60 9712
+> cdevtest state 9017 -59 9712
+> cdevtest state 9017 -60 9712
+> cdevtest state 9020 -60 9712
+> cdevtest state 9023 -60 9712
+> cdevtest state 9026 -60 9712
+> cdevtest state 9029 -60 9712
+> cdevtest state 9032 -60 9712
+> cdevtest state 9035 -60 9712
+> cdevtest state 9038 -59 9712
+> cdevtest state 9038 -60 9712
+> cdevtest state 9041 -59 9712
+> cdevtest state 9041 -60 9712
+> cdevtest state 9044 -59 9712
+> cdevtest state 9044 -60 9712
+> cdevtest state 9047 -59 9712
+> cdevtest state 9047 -60 9712
+> setblock 9002 -61 9730 minecraft:stone
+> setblock 9002 -60 9730 immersive_weathering:sand_layer_block[layers=5]
+> cdevtest break 9002 -60 9730 held=minecraft:iron_shovel
+> setblock 9006 -61 9730 minecraft:stone
+> setblock 9006 -60 9730 supplementaries:fodder[layers=5]
+> cdevtest break 9006 -60 9730 held=minecraft:iron_hoe
+sleep 1
+expect verb=state pos=9002,-59,9712 state="?minecraft:cobblestone[ "\[]
+expect verb=state pos=9002,-60,9712 state="?immersive_weathering:sand_layer_block\[
+expect verb=state pos=9005,-59,9712 state="?minecraft:cobblestone[ "\[]
+expect verb=state pos=9005,-60,9712 state="?immersive_weathering:ash_layer_block\[
+expect verb=state pos=9008,-59,9712 state="?minecraft:cobblestone[ "\[]
+expect verb=state pos=9008,-60,9712 state="?supplementaries:ash\[
+expect verb=state pos=9011,-59,9712 state="?minecraft:cobblestone[ "\[]
+expect verb=state pos=9011,-60,9712 state="?vintagedelight:salt\[
+expect verb=state pos=9014,-59,9712 state="?minecraft:cobblestone[ "\[]
+expect verb=state pos=9014,-60,9712 state="?supplementaries:fodder\[
+expect verb=state pos=9017,-59,9712 state="?minecraft:cobblestone[ "\[]
+expect verb=state pos=9017,-60,9712 state="?immersiveengineering:sawdust\[
+expect verb=state pos=9020,-60,9712 state="?minecraft:cobblestone[ "\[]
+expect verb=state pos=9023,-60,9712 state="?minecraft:cobblestone[ "\[]
+expect verb=state pos=9026,-60,9712 state="?minecraft:cobblestone[ "\[]
+expect verb=state pos=9029,-60,9712 state="?minecraft:cobblestone[ "\[]
+expect verb=state pos=9032,-60,9712 state="?minecraft:cobblestone[ "\[]
+expect verb=state pos=9035,-60,9712 state="?minecraft:cobblestone[ "\[]
+expect verb=state pos=9038,-59,9712 state="?minecraft:cobblestone[ "\[]
+expect verb=state pos=9038,-60,9712 state="?(minecraft|snowrealmagic):snow\[
+expect verb=state pos=9041,-59,9712 state="?minecraft:cobblestone[ "\[]
+expect verb=state pos=9041,-60,9712 state="?immersive_weathering:oak_leaf_pile\[
+expect verb=state pos=9044,-59,9712 state="?minecraft:cobblestone[ "\[]
+expect verb=state pos=9044,-60,9712 state="?twigs:bamboo_leaves\[
+expect verb=state pos=9047,-59,9712 state="?minecraft:cobblestone[ "\[]
+expect verb=state pos=9047,-60,9712 state="?vintagedelight:salt\[
+expect verb=break drops=immersive_weathering:sand_layer_block:5 stacks
+count verb=break .*broken=true == 2
+look what 5 layers of fodder drop (the second `verb=break drops=` line): the upstream loot table only matches layers=16
+

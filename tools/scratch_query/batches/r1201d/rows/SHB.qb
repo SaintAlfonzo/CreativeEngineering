@@ -70,11 +70,26 @@ expect has the following block data: .*Items: \[\{Slot: 1b, id: "minecraft:cobbl
 @pass First read: wheat gone, `Buffer` holds 1 emerald; a second load (another 32 wheat) does not sell while the buffer is full; after slot 6 is emptied the buffer moves in and the next sale runs
 @fails Emerald lost; sale while buffered
 @absent farmingforblockheads:shipping_bin farmingforblockheads:courier_spawn farmingforblockheads:shipping_balloon farmingforblockheads:shipping_crate farmingforblockheads:courier (registered 2026-11-25, after the last /dumpall)
-@draft needs a data modify on the output slot between reads and a second wheat insert; write the steps on the first run
+@client false
+@reviewed 2026-12-04
+> forceload add 600 592 616 608
+sleep 2
 > setblock 608 -60 600 farmingforblockheads:shipping_bin[facing=north]{Items:[{Slot:0b,id:"minecraft:wheat",Count:32b},{Slot:6b,id:"minecraft:emerald",Count:64b},{Slot:7b,id:"minecraft:emerald",Count:64b},{Slot:8b,id:"minecraft:emerald",Count:64b},{Slot:9b,id:"minecraft:emerald",Count:64b},{Slot:10b,id:"minecraft:emerald",Count:64b},{Slot:11b,id:"minecraft:emerald",Count:64b}]}
 sleep 3
 > data get block 608 -60 600
-expect has the following block data: .*Buffer: \[\{.*minecraft:emerald
+> execute if data block 608 -60 600 Buffer[{id:"minecraft:emerald",Count:1b}] unless data block 608 -60 600 Items[{Slot:0b}] run say SHB4 buffered
+> data modify block 608 -60 600 Items append value {Slot:0b,id:"minecraft:wheat",Count:32b}
+sleep 8
+> execute if data block 608 -60 600 Items[{Slot:0b,Count:32b}] run say SHB4 waits
+> data remove block 608 -60 600 Items[{Slot:6b}]
+sleep 10
+> data get block 608 -60 600
+> execute if data block 608 -60 600 Items[{Slot:6b,id:"minecraft:emerald",Count:2b}] unless data block 608 -60 600 Items[{Slot:0b}] run say SHB4 resumed
+expect \] SHB4 buffered\s*$
+expect \] SHB4 waits\s*$
+expect \] SHB4 resumed\s*$
+> setblock 608 -60 600 minecraft:air
+reject (\[cdevtest\] .*(done=0|error=)|Unknown (item|block|block type|entity)|Incorrect argument for command|Unknown or incomplete command|That position is not loaded|No player was found)
 
 ## SQ-SHB-05 | Balloon under open sky; courier under a roof (SHB-09, SHB-10)
 @group A
@@ -99,29 +114,98 @@ expect Test failed
 
 ## SQ-SHB-06 | Courier modes, walk distance, spawn point, no path, timeout (SHB-13 to SHB-18, SHB-27)
 @group A
-@commands `courierMode` walk_out and at_bin; `courierWalkDistance` 4 and 20; a Courier Spawn Point 10, 90 and 100 blocks off; a bin walled in; a maze with `courierWalkTimeoutTicks` 200
-@pass As SHB-13 to SHB-18 and SHB-27 in the writeup: the courier appears beside the bin and walks off / drinks there; its start moves with the distance; it starts on a spawn point in range (not at 100) and walks back to it; walled in: it appears beside the bin; maze: Enderman teleport to the bin after 10 s
-@fails Courier stuck; path to a spawn point out of range; the timer not applied on the way out
-@draft config edits between sales (qrun.py toml + /reload of the COMMON config is not live: courier values are read per sale, so a toml edit on disk needs a restart or the config watcher); positions for the maze and the walls
-> say draft
+@commands Five sales under a roof: spawn point 30 blocks off, no spawn point, walled-in bin, `courierMode` at_bin and walk_out (toml saved, Common reloads it)
+@pass the courier starts at the spawn point; 16 blocks off; beside the walled bin; stays at the bin; walks off from it
+@fails at_bin or walk_out alone: the config save was not reloaded. The walk timeout is not covered
+@client false
+@reviewed 2026-12-04
+> gamerule doMobSpawning false
+> forceload add 880 560 959 639
+sleep 5
+> kill @e[type=farmingforblockheads:courier]
+# a spawn point 30 blocks off
+> setblock 930 -61 600 farmingforblockheads:courier_spawn
+> fill 898 -58 598 902 -58 602 minecraft:stone
+> setblock 900 -60 600 farmingforblockheads:shipping_bin[facing=north]{Items:[{Slot:0b,id:"minecraft:wheat",Count:32b}]}
+sleep 2
+> execute as @e[type=farmingforblockheads:courier] run data get entity @s Pos
+> execute positioned 930 -60 600 if entity @e[type=farmingforblockheads:courier,distance=..6] run say SHB6 spawn_point
+> setblock 930 -61 600 minecraft:grass_block
+> kill @e[type=farmingforblockheads:courier]
+> kill @e[type=farmingforblockheads:shipping_crate]
+> setblock 900 -60 600 minecraft:air
+> fill 898 -58 598 902 -58 602 minecraft:air
+# no spawn point: 16 blocks off
+> fill 903 -58 598 907 -58 602 minecraft:stone
+> setblock 905 -60 600 farmingforblockheads:shipping_bin[facing=north]{Items:[{Slot:0b,id:"minecraft:wheat",Count:32b}]}
+sleep 2
+> execute as @e[type=farmingforblockheads:courier] run data get entity @s Pos
+> execute positioned 905 -60 600 if entity @e[type=farmingforblockheads:courier,distance=9..20] run say SHB6 walk_distance
+> kill @e[type=farmingforblockheads:courier]
+> kill @e[type=farmingforblockheads:shipping_crate]
+> setblock 905 -60 600 minecraft:air
+> fill 903 -58 598 907 -58 602 minecraft:air
+# walled in: beside the bin
+> fill 908 -60 598 912 -58 602 minecraft:glass
+> fill 909 -60 599 911 -59 601 minecraft:air
+> fill 908 -58 598 912 -58 602 minecraft:stone
+> setblock 910 -60 600 farmingforblockheads:shipping_bin[facing=north]{Items:[{Slot:0b,id:"minecraft:wheat",Count:32b}]}
+sleep 2
+> execute as @e[type=farmingforblockheads:courier] run data get entity @s Pos
+> execute positioned 910 -60 600 if entity @e[type=farmingforblockheads:courier,distance=..4] run say SHB6 walled
+> fill 908 -60 598 912 -58 602 minecraft:air
+> kill @e[type=farmingforblockheads:courier]
+> kill @e[type=farmingforblockheads:shipping_crate]
+> setblock 910 -60 600 minecraft:air
+> fill 908 -58 598 912 -58 602 minecraft:air
+shell python3 $INST/tools/scratch_query/qrun.py toml config/creativedelight-common.toml shipping_bin courierMode '"at_bin"'
+sleep 4
+> fill 913 -58 598 917 -58 602 minecraft:stone
+> setblock 915 -60 600 farmingforblockheads:shipping_bin[facing=north]{Items:[{Slot:0b,id:"minecraft:wheat",Count:32b}]}
+sleep 2
+> execute as @e[type=farmingforblockheads:courier] run data get entity @s Pos
+sleep 5
+> execute positioned 915 -60 600 if entity @e[type=farmingforblockheads:courier,distance=..4,nbt={AtBin:1b}] run say SHB6 at_bin
+> kill @e[type=farmingforblockheads:courier]
+> kill @e[type=farmingforblockheads:shipping_crate]
+> setblock 915 -60 600 minecraft:air
+> fill 913 -58 598 917 -58 602 minecraft:air
+shell python3 $INST/tools/scratch_query/qrun.py toml config/creativedelight-common.toml shipping_bin courierMode '"walk_out"'
+sleep 4
+> fill 918 -58 598 922 -58 602 minecraft:stone
+> setblock 920 -60 600 farmingforblockheads:shipping_bin[facing=north]{Items:[{Slot:0b,id:"minecraft:wheat",Count:32b}]}
+sleep 2
+> execute as @e[type=farmingforblockheads:courier] run data get entity @s Pos
+> execute positioned 920 -60 600 if entity @e[type=farmingforblockheads:courier,distance=..8,nbt={AtBin:0b}] run say SHB6 walk_out_start
+sleep 8
+> execute positioned 920 -60 600 if entity @e[type=farmingforblockheads:courier,distance=8..24] run say SHB6 walk_out_left
+> kill @e[type=farmingforblockheads:courier]
+> kill @e[type=farmingforblockheads:shipping_crate]
+> setblock 920 -60 600 minecraft:air
+> fill 918 -58 598 922 -58 602 minecraft:air
+shell python3 $INST/tools/scratch_query/qrun.py toml config/creativedelight-common.toml shipping_bin courierMode '"walk_in_out"'
+sleep 4
+expect \] SHB6 spawn_point\s*$
+expect \] SHB6 walk_distance\s*$
+expect \] SHB6 walled\s*$
+expect \] SHB6 at_bin\s*$
+expect \] SHB6 walk_out_start\s*$
+expect \] SHB6 walk_out_left\s*$
+reject (\[cdevtest\] .*(done=0|error=)|Unknown (item|block|block type|entity)|Incorrect argument for command|Unknown or incomplete command|That position is not loaded|No player was found)
 
 ## CQ-SHB-01 | Look: bin art, GUI, items in the crate, balloon, crate, courier (SHB-01, SHB-09, SHB-10, SHB-12)
 @group C
 @commands Client: place a bin (faces the player), open it, fill it with wheat in steps; sell under the sky and under a roof; hover the bin with WTHIT; JEI on the bin
 @pass Donor art on the block (crate, front, lid); the GUI with the fill bar and sale arrow; items lie in the crate and grow in number with the value; the balloon inflates and rises with ropes and crate; the courier (merchant skin) carries the crate on its head and drinks; WTHIT "Stored: N / 128 points"; JEI Shipping page with 12 rows and the crafting recipe
 @fails Missing textures (donor pack not added on the client); GUI misaligned; balloon upside down
-@client true
-@draft visual checks: shots of each step
-shot bin
+@superseded hand check in feature_writeup/testing/user_checks.md
 
 ## CQ-SHB-02 | Look: Courier Spawn Point and its recipe (SHB-19)
 @group C
 @commands Client: craft a chest in 8 trapdoors (oak, spruce and iron mixed); place it
 @pass 1 Courier Spawn Point with the cartography table look; tooltip names the search radius
 @fails Purple-black block (model path); recipe refuses iron trapdoors
-@client true
-@draft visual check
-shot courier_spawn
+@superseded hand check in feature_writeup/testing/user_checks.md
 
 @@section 2
 @@title SQ-SHB Rabbit trap (Farming for Blockheads), 2026-11-25 ([farming_for_blockheads.md](../farming_for_blockheads.md) 2.3, 4.2, 5.1 D7, D10 to D12, 8, TODO `mod-integration #10`)
@@ -130,6 +214,7 @@ shot courier_spawn
 @@sources feature_writeup/farming_for_blockheads.md development/creativeDelight/src/main/java/com/SaintAlfonzo/creativedelight/farm/rabbittrap kubejs/data/creativedelight/kubejs/creativedelight/rabbit_trap.js tools/rabbit_trap_catches.py
 @@code development/creativeDelight/src/main/java/com/SaintAlfonzo/creativedelight/farm/rabbittrap development/creativeDelight/src/main/java/com/SaintAlfonzo/creativedelight/CreativeDelight.java development/creativeDelight/src/main/java/com/SaintAlfonzo/creativedelight/CDConfig.java development/creativeDelight/src/main/resources/assets/creativedelight development/creativeDelight/src/main/resources/data/creativedelight/tags development/creativeDelight/src/main/resources/data/creativedelight/loot_tables tools/rabbit_trap_catches.py kubejs/data/creativedelight/kubejs/creativedelight/rabbit_trap.js development/creativeCommon/src/main/resources/kubejs_startup/creativecommon/func/neoCraftHelper.js development/creativeCommon/src/main/resources/kubejs_startup/creativecommon/func/tag_helper.js development/creativeCommon/src/main/resources/kubejs_startup/creativecommon/_lib
 @@prep A: spawn-animals=true
+@@prep B: toml creativedelight-common.toml rabbit_trap rabbitTrapFullChanceTicks 1200
 @@text
 @@text Not run. Built 2026-11-25. Same donor jar as section 1. Traps at x 700 to 760, z 610, y -60 on the flat world (plains);
 @@text a bot within 64 blocks makes a trap lure; with no player near, a trap only rolls unattended catches.
@@ -229,19 +314,57 @@ expect Test passed
 expect Test passed
 
 ## SQ-SHB-11 | Unattended catches: biome tables, no catch in an empty biome, passive spacing (SHB-24, SHB-25, SHB-28, D12)
-@group A
-@commands `rabbitTrapFullChanceTicks` 1200 in creativedelight-common.toml (restart); no player within 64; traps in a plains, a desert and a deep ocean (`fillbiome` 1.19.3+ is missing: use spots of a normal world or `/cdevplace`); a cluster of 5 traps 3 blocks from a center trap and one 12 blocks off; leave 3 minutes; read them
-@pass Plains traps hold chicken, raccoon or duck; desert jerboa, rain frog, roadrunner or rabbit; ocean empty; of the 5-trap cluster exactly one holds a catch, the far trap may hold its own; with `rabbitTrapPassiveSpacing` 2 every close trap can catch
+@group B
+@commands Full chance after 1200 ticks; rabbit traps on platforms in plains (a cluster of 5 and one 12 blocks off), desert and deep ocean; 5000 ticks with no player
+@pass exactly one of the 5 close traps holds a catch; the desert trap holds one of its animals; the ocean trap is empty
 @fails Catches with a player near counted as unattended; two traps of the cluster both catch; a reloaded cluster always picks the same trap
-@draft needs biome spots (the flat world is all plains) and the config edit plus restart; positions on the first run
 @absent farmingforblockheads:rabbit_trap (registered 2026-11-25, after the last /dumpall)
-> say draft
+@client false
+@reviewed 2026-12-04
+> gamerule doMobSpawning false
+> execute in minecraft:overworld run forceload add -432 400 -400 432
+> execute in minecraft:overworld run forceload add -872 -1384 -856 -1368
+> execute in minecraft:overworld run forceload add 56 -40 72 -24
+sleep 20
+> fill -428 200 404 -404 200 428 minecraft:stone
+> fill -866 200 -1378 -862 200 -1374 minecraft:stone
+> fill 62 200 -34 66 200 -30 minecraft:stone
+> setblock -416 201 416 farmingforblockheads:rabbit_trap[facing=north]
+> setblock -413 201 416 farmingforblockheads:rabbit_trap[facing=north]
+> setblock -419 201 416 farmingforblockheads:rabbit_trap[facing=north]
+> setblock -416 201 419 farmingforblockheads:rabbit_trap[facing=north]
+> setblock -416 201 413 farmingforblockheads:rabbit_trap[facing=north]
+> setblock -404 201 416 farmingforblockheads:rabbit_trap[facing=north]
+> setblock -864 201 -1376 farmingforblockheads:rabbit_trap[facing=north]
+> setblock 64 201 -32 farmingforblockheads:rabbit_trap[facing=north]
+> cdevtest tickwarp 5000
+waitlog verb=tickwarp end=done ticks=5000 300
+> data get block -864 201 -1376
+> data get block 64 201 -32
+> scoreboard objectives add shb11 dummy
+> scoreboard players set #n shb11 0
+> execute if data block -416 201 416 CaughtEntity run scoreboard players add #n shb11 1
+> execute if data block -413 201 416 CaughtEntity run scoreboard players add #n shb11 1
+> execute if data block -419 201 416 CaughtEntity run scoreboard players add #n shb11 1
+> execute if data block -416 201 419 CaughtEntity run scoreboard players add #n shb11 1
+> execute if data block -416 201 413 CaughtEntity run scoreboard players add #n shb11 1
+> execute if score #n shb11 matches 1 run say SHB11 one_of_five
+> execute if data block -864 201 -1376 CaughtEntity run say SHB11 desert_catch
+> execute unless data block 64 201 -32 CaughtEntity run say SHB11 ocean_empty
+> execute if data block -404 201 416 CaughtEntity run data get block -404 201 416 CaughtEntity.id
+expect \] SHB11 one_of_five\s*$
+expect \] SHB11 desert_catch\s*$
+expect \] SHB11 ocean_empty\s*$
+look the desert catch is a jerboa, rain frog, roadrunner or rabbit; a plains catch is a chicken, raccoon or duck
+> fill -428 200 404 -404 201 428 minecraft:air
+> fill -866 200 -1378 -862 201 -1374 minecraft:air
+> fill 62 200 -34 66 201 -30 minecraft:air
+reject (\[cdevtest\] .*(done=0|error=)|Unknown (item|block|block type|entity)|Incorrect argument for command|Unknown or incomplete command|That position is not loaded|No player was found)
 
 ## CQ-SHB-03 | Look: trap art, set-up and snap animations, wiggle, tooltip and JEI page (SHB-21, SHB-26)
 @group C
 @commands Client: craft planks, planks / stick, carrot, planks; place it; lure a chicken; hover the item with and without Shift; JEI on the trap
 @pass Donor art (front with the opening, sides, bottom); after placing the box tips up on a stick with a carrot under it; it falls flat when the chicken steps in and wiggles now and then; tooltip: three gray lines, Shift lists the 18 animals; a used trap shows a durability bar and `Uses left`; JEI shows the four-paragraph info page
 @fails Purple-black box (donor paths not exposed); box tips the wrong way or floats; stick or carrot inside the box
-@client true
-@draft visual checks: shots of each step
-shot rabbit_trap
+@superseded hand check in feature_writeup/testing/user_checks.md
+

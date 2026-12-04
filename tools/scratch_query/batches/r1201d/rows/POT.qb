@@ -67,7 +67,7 @@ reject (?i)\[pottest\] .*ClassCastException
 @pass `PASS PP-04` for every `pot` holder: an accepted plant comes back when the holder breaks; `beautify:hanging_pot` rows carry `toggle: true` (the second click takes the plant back, the probe replants once) and drop the pot plus the plant
 @fails `beautify:hanging_pot` drops only the pot without `toggle`: old probe copied (r1103 broke an empty pot after plant, take back, plant, take back); another holder eating the plant: new finding in flower_pots.md 3
 @from batches/r1102b/s3_A.qb
-@reviewed 2026-11-20
+@reviewed 2026-12-04
 # 2026-12-02 fix session: qrun releases SQ-POT-02's forceload before this row (briefs/plan131_scratch_rulings_diagnoses.md F3), so every drop read empty: own forceload
 > forceload add 290 290 350 310
 sleep 5
@@ -86,7 +86,7 @@ count \[pottest\] PASS PP-04: >= 1
 @pass Each break drops `minecraft:flower_pot` plus the plant (gossypium, or the IE hemp seed); the explosion drops what survives it, not air
 @fails Nothing drops: the pack tables `kubejs/data/miners_delight/loot_tables/blocks/potted_gossypium.json` / `kubejs/data/immersiveengineering/loot_tables/blocks/potted_hemp.json` not loaded (`/reload`, check for a datapack error)
 @from batches/r1102b/r_A.qb
-@reviewed 2026-11-20
+@reviewed 2026-12-04
 > forceload add 288 496 296 508
 sleep 3
 > setblock 290 -60 500 minecraft:flower_pot
@@ -103,7 +103,7 @@ sleep 2
 > cdevtest state 292 -60 500
 > cdevtest break 290 -60 500 held=none
 > cdevtest break 292 -60 500 held=none
-waitlog \[cdevtest\] verb=break done= 30
+sleep 5
 count \[cdevtest\] verb=break .*broken=true >= 2
 reject \[cdevtest\] .*(done=0|error=)
 look the two `verb=state` lines: does each pot hold the plant (a potted_* id) or stay minecraft:flower_pot (refused, then nothing to lose)? A held plant must come back in the `verb=break drops=` line (flower_pot:1 plus the plant); flower_pot:1 alone on a filled pot = item loss. The explosion half of the row text is not automated

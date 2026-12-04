@@ -121,13 +121,36 @@ reject (Unknown or incomplete command)
 @pass LOOK: mod list shows "Salt (Creative Delight)" and "Create: The Salt (Creative Delight)" under Creative Delight's nested mods; JEI mod line and WTHIT say "Salt (Creative Delight)" and, for the mixing recipe's source, "Create: The Salt (Creative Delight)"
 @fails Old "Create: The Salt" name: the live `config/creativeengineering-common.toml` `[mod_names] overrides` still has the old value (Creative Common default changed only)
 @superseded hand check in feature_writeup/testing/user_checks.md
-## CQ-SLT-02
-@group client
-@reviewed 2026-11-20
-@commands Creative player: campfire, water cauldron (level 3) on top, `gamerule randomTickSpeed 300`, wait 60 s next to it
-@pass Cauldron level drops and a salt cauldron fills (Salt's evaporation, which needs the access transformer's `CauldronBlock.shouldHandlePrecipitation` and cauldron random ticks); salt collected is salt dust (merge, SQ-SALT-03)
+## CQ-SLT-02 | a water cauldron on a lit campfire boils down to a salt cauldron
+@group A
+@reviewed 2026-12-04
+@commands Water cauldron (level 3) on a lit campfire, a second one with no heat; `/cdevtest randomtick` 400 rounds on each; empty-hand click on the first
+@pass The heated cauldron becomes `salt:salt_cauldron` (needs the access transformer's cauldron random ticks), the cold one keeps its water; the click drops `vintagedelight:salt_dust`
 @fails Same as SQ-SLT-02
-@draft no batch holds this row yet
+@client false
+# 400 random ticks replace the 60 s beside it; the sky is glass so Serene Seasons and rain stay out
+> forceload add 2032 2032 2047 2047
+sleep 3
+> fill 2036 -60 2036 2044 -56 2044 minecraft:air
+> setblock 2040 -57 2040 minecraft:glass
+> setblock 2040 -60 2040 minecraft:campfire[lit=true]
+> setblock 2040 -59 2040 minecraft:water_cauldron[level=3]
+> setblock 2042 -59 2042 minecraft:water_cauldron[level=3]
+> setblock 2042 -57 2042 minecraft:glass
+> cdevtest randomtick 2040 -59 2040 2040 -59 2040 400 nofluids
+> cdevtest randomtick 2042 -59 2042 2042 -59 2042 400 nofluids
+> execute if block 2040 -59 2040 salt:salt_cauldron run say SLT2 salt cauldron
+> execute if block 2042 -59 2042 minecraft:water_cauldron[level=3] run say SLT2 control kept
+> cdevtest use 2040 -59 2040 held=none
+sleep 1
+> cdevtest items 2040 -59 2040 4
+expect \] SLT2 salt cauldron$
+expect \] SLT2 control kept$
+expect verb=items items=\S*vintagedelight:salt_dust:\d+
+reject \[cdevtest\] .*done=0
+> fill 2036 -60 2036 2044 -56 2044 minecraft:air
+> forceload remove 2032 2032 2047 2047
+
 @@text
 @@text ### SQ-CNG Canned Goods repacked in Creative Delight, 2026-11-02 ([cans.md](../cans.md) 9, TODO `creativedelight/members #49`)
 @@text
@@ -227,11 +250,11 @@ reject (Unknown (item|block|block type|entity)|Incorrect argument for command|Un
 @@table
 ## CQ-CNG-01
 @group client
-@reviewed 2026-11-20
 @commands Survival, real player: summon a golem, right-click with blue dye, then `#forge:dyes/green` item (any modded green dye); creative: right-click with red dye
 @pass LOOK: blue texture, then green; survival dye count drops by one each; creative keeps the dye; red returns to the mod's own texture; dye sound plays
 @fails `CannedGolemDye.interact` (server) or `CannedGolemRenderer.getTextureLocation` (client); textures at `creativeengineering:textures/entity/canned_golem/`
-@draft no batch holds this row yet
+@superseded hand check in feature_writeup/testing/user_checks.md
+
 ## CQ-CNG-02
 @group client
 @reviewed 2026-11-20
@@ -247,8 +270,8 @@ reject (Unknown (item|block|block type|entity)|Incorrect argument for command|Un
 @@table
 ## SQ-ENM-01 | End's member: ends_delight and endersadditions once, from repackedEnds
 @group A
-@reviewed 2026-11-20
-@commands Boot with the new CD jar and Ender's 1.2.2; `grep -nE "endersadditions\|ends_delight\|Duplicate\|DuplicateModsFound\|endersAdditions" logs/latest.log`; `/forge mods` or the log's mod list
+@reviewed 2026-12-04
+@commands Boot; `grep -nE "endersadditions\|ends_delight\|Duplicate\|DuplicateModsFound\|endersAdditions" logs/latest.log`; `/forge mods` or the log's mod list
 @pass `ends_delight` and `endersadditions` each loaded once, both from the repackedEnds nested jar; no `endersAdditions-` jar in the jarjar list; no duplicate-mod error; `enders_upstream_data` pack listed (the assets pack is client-only, absent on a dedicated server)
 @fails Duplicate mod: the old member still in CD `bundle_members` or `mods/` holds an old CD jar; only one mod listed: `members/ends/src/main/resources/META-INF/mods.toml` second `[[mods]]` entry
 @from batches/r1103/sA_2.qb
@@ -258,8 +281,9 @@ shell unzip -l mods/creativedelight-*.jar | grep -oE "jarjar/[A-Za-z]+-[^ ]+\.ja
 shell ! unzip -l mods/creativedelight-*.jar | grep -q "jarjar/endersAdditions-"
 > datapack list enabled
 sleep 5
-shell grep -hoE "enders_upstream_(assets|data)" logs/latest.log logs/debug.log | sort -u
-look both mod ids from the one repackedEnds-... jar only; `enders_upstream_data` listed (the assets pack is client-only)
+expect enders_upstream_data
+bootexpect \[creativedelight\] members: \[.*ends_delight, endersadditions
+shell test "$(grep -hoE "Found valid mod file \S+ with \{[^}]*(ends_delight|endersadditions)[^}]*\}" logs/debug.log | sort -u | tee /dev/stderr | wc -l)" = 1
 
 ## SQ-ENM-02 | old world: End plants, dishes and the End House keep their ids
 @group old world
@@ -776,11 +800,11 @@ look the crash report or log blames only Golden Food (Creative Delight) (Suspect
 @superseded hand check in feature_writeup/testing/user_checks.md
 ## CQ-GLD-02
 @group client
-@reviewed 2026-11-20
 @commands Eat a golden and an enchanted chorus fruit in front of a fox and with a second player watching
 @pass LOOK: chorus teleport sound plays twice (vanilla and golden jump); no client desync (player not rubber-banding)
 @fails `GoldenChorusFruitItem` runs only on the server; client position: `randomTeleport`
-@draft no batch holds this row yet
+@superseded hand check in feature_writeup/testing/user_checks.md
+
 ## SQ-GLD-11 | enchanted golden bread, milk and carrot by sequenced assembly (recipe half; the physical Create line: sA_skip.md)
 @group A
 @commands Recipe probe `cdevtest rdetail` of the enchanted golden bread and carrot assemblies (the milk bucket form was removed 2026-11-22: its rdetail reads n=0; the physical Create line: sA_skip.md)
@@ -1511,12 +1535,36 @@ shell python3 "$INST/tools/scratch_query/qrun.py" toml config/creativecommon-swa
 waitlog \[creativecommon\] creativecommon-swaps\.toml reloaded 40
 
 ## SQ-GLD-17 | removed golden honey bottle and milk bucket sets: old stacks gone without warnings; /give fails; other golden foods intact
-@group A (no old save)
-@commands A chest written with `goldenfood:golden_honey_bottle`, `goldenfood:enchanted_golden_milk_bucket`, `creativedelight:canned_golden_honey_bottle` (removed ids in the NBT) next to `goldenfood:golden_bread`, `minecraft:honey_bottle` and `minecraft:milk_bucket`; `/give @p goldenfood:golden_milk_bucket`; JEI search `golden honey`, `golden milk`, `canned golden`
-@pass the removed stacks are gone from the chest with no missing-registry warning, the other three stay; `/give` fails (unknown item); JEI shows no golden or gilded honey bottle or milk bucket and no matching can; latest.log has no KubeJS error from `goldenfood` scripts; the other golden foods and cans still eat and can; plain honey and milk still work
+@group A
+@commands A chest written with `goldenfood:golden_honey_bottle`, `goldenfood:enchanted_golden_milk_bucket`, `creativedelight:canned_golden_honey_bottle` (removed ids in the NBT) next to `goldenfood:golden_bread`, `minecraft:honey_bottle` and `minecraft:milk_bucket`; `/give` both removed ids
+@pass the removed stacks are gone from the chest with no missing-registry warning, the other three stay; `/give` fails (unknown item); no KubeJS error from the golden food scripts; golden bread still has its food value and its can recipe
 @fails a stale `i.golden_honey_bottle` / `i.golden_milk_bucket` key in a script; a missing `removed.json` entry
-@draft no batch holds this row yet
-@absent goldenfood:golden_honey_bottle goldenfood:enchanted_golden_milk_bucket creativedelight:canned_golden_honey_bottle (removed; written into the chest and given on purpose)
+@absent goldenfood:golden_honey_bottle goldenfood:enchanted_golden_milk_bucket goldenfood:golden_milk_bucket creativedelight:canned_golden_honey_bottle (removed; written into the chest and given on purpose)
+@reviewed 2026-12-04
 bootexpect Done \(
 bootreject (?i)^(?!.*MinecraftServer/\]: unknown item).*(missing|unidentified|unknown).*goldenfood:(enchanted_)?golden_(honey_bottle|milk_bucket)
 bootreject (?i)^(?!.*MinecraftServer/\]: unknown item).*(missing|unidentified|unknown).*creativedelight:canned_(enchanted_)?golden_(honey_bottle|milk_bucket)
+> forceload add 2064 1984 2079 1999
+sleep 3
+> setblock 2070 -60 1990 chest{Items:[{Slot:0b,id:"goldenfood:golden_honey_bottle",Count:1b},{Slot:1b,id:"goldenfood:enchanted_golden_milk_bucket",Count:1b},{Slot:2b,id:"creativedelight:canned_golden_honey_bottle",Count:1b},{Slot:3b,id:"goldenfood:golden_bread",Count:2b},{Slot:4b,id:"minecraft:honey_bottle",Count:1b},{Slot:5b,id:"minecraft:milk_bucket",Count:1b}]}
+> data get block 2070 -60 1990 Items
+expect has the following block data: .*goldenfood:golden_bread
+expect has the following block data: .*minecraft:honey_bottle
+expect has the following block data: .*minecraft:milk_bucket
+reject has the following block data: .*golden_(honey_bottle|milk_bucket)
+> pbot spawn gld17 2072 -60 1990 minecraft:overworld survival
+sleep 3
+> give gld17 goldenfood:golden_milk_bucket
+> give gld17 goldenfood:golden_honey_bottle
+count MinecraftServer/\]: Unknown item == 2
+> cdevtest food goldenfood:golden_bread
+> cdevtest food minecraft:honey_bottle
+> cdevtest makes creativedelight:canned_golden_bread
+expect verb=food item=goldenfood:golden_bread\*1 food=true nutrition=[1-9]
+expect verb=food item=minecraft:honey_bottle\*1 food=true nutrition=[1-9]
+expect verb=makes item=creativedelight:canned_golden_bread n=[1-9]
+shell ! grep -hiE "error|exception" logs/kubejs/startup.log logs/kubejs/server.log | grep -iE "goldenfood|golden\.js" | grep -v "Error parsing recipe"
+> pbot remove gld17
+> setblock 2070 -60 1990 minecraft:air
+> forceload remove 2064 1984 2079 1999
+

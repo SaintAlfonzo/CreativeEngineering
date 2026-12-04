@@ -29,11 +29,21 @@ bootreject (?i)exception.*TradeSync|TradeSync.*exception
 shell n=$(grep -ac '\[trade sync\] built' logs/latest.log); echo "built lines $n"; grep -aE '\[trade sync\]' logs/latest.log | cut -c1-200 | head -6; [ "$n" = 1 ]
 look N in the built line = professions + 1; the `sent N trade list(s) to 1 player(s)` line and no login hang need the scratch client joined to this dedicated server (client half, run with the client session)
 ## SQ-TSY-02
-@group A
-@commands `/reload` with the client joined
+@group client + server (pair)
+@commands `/reload` on the server with the client joined (`qrun.py pair`)
 @pass the `sent` line again, no second `built` line; client log shows `applied` again before JEI's reload lines
 @fails `OnDatapackSyncEvent` player-list branch
-@draft needs the scratch client joined to the dedicated server during the /reload (the pass reads the client log `applied` line before JEI's reload); qrun.py client drives an integrated server, so this waits for a dedicated-server client session
+@client true
+@phase client
+@reviewed 2026-12-04
+# pair run (qrun.py pair): the client has joined this dedicated server
+srv:bootexpect \[trade sync\] sent \d+ trade list\(s\) to 1 player
+srv> reload
+srv:waitlog \[trade sync\] sent \d+ trade list\(s\) to 1 player 180
+cli:waitlog \[trade sync\] applied the server's villager and wandering trader trades 60
+srv:shell n=$(grep -ac '\[trade sync\] built' logs/latest.log); echo "built lines $n"; [ "$n" = 1 ]
+look in the client log the `applied` line stands before JEI's reload lines
+
 @@text
 @@text Client:
 @@text - CQ-TSY-01 (on the dedicated scratch server): client `latest.log` has `[trade sync] applied the server's villager and

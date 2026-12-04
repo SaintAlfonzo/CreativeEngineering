@@ -19,8 +19,8 @@
 @commands Scratch server and client with the new CD jar plus both donor folders; load a copy of a 1.1.03+ world that has a placed paella plate (part eaten), a stuffed pufferfish, a sponge cake with bites, a sea grape column with fruit, wild sea grape and both crates; `grep -iE "oceanic_upstream\|Missing\|remap\|oceanic_delight" logs/latest.log`
 @pass Boots; "Oceanic Delight upstream assets/data: N files" logged; no missing-id or remap lines; every block keeps its state and texture; creative tab "Oceanic Delight" lists the items
 @fails Missing art: check `/datapack list` and the resource pack list for `oceanic_upstream_*`; a reset state: compare the property names in `ServingPlateBlock` / `SeaGrapePlantBlock`
-@reviewed 2026-11-20
-@draft needs a copy of a 1.1.03+ world with the placed blocks of the Commands cell as the boot level (none in the scratch kit); the reads are cdevtest state / be at their positions and bootreject on Missing / remap lines
+@superseded one-off migration of a 1.1.03 world; no jar set can build one any more
+
 ## SQ-DNR-O-02
 @group A
 @commands Eat Shrimp Stew, Bowl of Paella, Sea Grape, Sea Grape Juice and Nautilus Juice; use the paella and pufferfish with and without a bowl; knife the sponge cake, then eat from it; bone meal a sea grape plant; brew Awkward + Elder Guardian Eye, then + redstone, + glowstone
@@ -96,8 +96,8 @@ look the five player lines: Comfort 4:00, Nourishment 4:00, Instant Breath (air=
 @commands Rerun DA-01, DA-02, DA-09, DA-10 and DA-11 (ocean_delight.md 6)
 @pass Same results as before; drops come from `creativedelight:gameplay/fishing_net/*`; Upgrade Aquatic kelps and pickerelweed work through the tags; no loot parse error
 @fails Nothing drops: the CD jar is missing `data/creativedelight/loot_tables`; a block ignored: the tag fill in `oceanic_delight/fishing_net_tags.js`
-@reviewed 2026-11-20
-@draft reruns DA-01, DA-02, DA-09 to -11 (ocean_delight.md 6): fishing-net catch rows whose steps live in the DA rows of the ocean rows file; run those rows on this boot instead of copying their steps here
+@superseded rerun list; the fishing net tables are judged by SQ-FN-02 and SQ-FN-03 (RD.qb)
+
 ## SQ-DNR-O-04
 @phase worldgen
 @group normal world
@@ -163,8 +163,8 @@ look the chest items line may hold salmon or ancient fish eggs over the 20 rolls
 @commands Same boot; load a 1.1.03+ world that has the four End plants, a Void Pepper vine (plain and fruiting), a Chorus Crate and an End House; `grep -i "enders_upstream\|endersadditions\|Missing" logs/latest.log`
 @pass No missing-id or remap lines; every 1.1.4 block and item keeps its texture and model; 1.2.2 items look as before
 @fails Missing textures: check that `enders_upstream_assets` is listed; 1.2.2 art changed: a translator path collides with 1.2.2
-@reviewed 2026-11-20
-@draft needs a copy of a 1.1.03+ world with the placed blocks of the Commands cell as the boot level (none in the scratch kit); the reads are cdevtest state / be at their positions and bootreject on Missing / remap lines
+@superseded one-off migration of a 1.1.03 world; no jar set can build one any more
+
 ## SQ-DNR-E-02
 @phase worldgen
 @group A

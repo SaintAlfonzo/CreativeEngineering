@@ -140,7 +140,8 @@ look rows/<ID>.shell.txt: undead_castle True for land/plains and land/taiga, Fal
 @commands SQ-EF-06 again, two r 400 squares (plains/taiga and highlands, `/locate biome terralith:alpine_highlands`); `/cwglocate census 96 <x> <z>` for `eugene:undead_castle` over 4 centres; `grep 'eugene:undead_castle'` earth-fill log lines (`log = ALL`)
 @pass no castle starts in a highlands biome (`getNoiseBiome` probe per start); every plains/taiga castle that the old limit canceled with 562 to 708 over air is now kept (log shows kept, air value, limit 800); castle count in the census about the same as before per area (fits no longer include highlands, so a drop in highland-adjacent area is expected, not a fail); `tp` to one kept castle on a slope: no earth over more than 6 blocks of air (ST-240)
 @fails cancels still logged with air over 800: the beard sees terrain far below, raise the limit and note the measured value; castles in highlands: groups not regenerated, `structure_group_estimates.md` castle row should read spacing 100
-@draft needs a judgement on generated castles (slope earth over air, ST-240) after two r 400 Chunky squares and four censuses: write the census and earth-fill grep steps when the row is run with `log = ALL`; the highlands start check needs a per-start biome readback no verb has (`cdevtest under` lists starts without biomes)
+@superseded covered by SQ-EFB-14 (castle biome, air gaps) and SQ-EF-06 (slopes)
+
 ## SQ-WGE-04a (A4)
 @group B
 @commands `python3 tools/gen_structure_groups.py --check`; in `structure_groups.json` the 8 weights are acacia 30, birch 24, cherry 51, desert 3, end 3, jungle 30, mangrove 15, oak 15 and `frequency` unchanged
@@ -350,12 +351,28 @@ waitlog \[cdevtest\] verb=count done= 120
 count \[cdevtest\] verb=count block=#waystones:waystones n=[1-9] >= 8
 reject (Unknown or incomplete command|Incorrect argument for command|That position is not loaded|\[cdevtest\] .*(done=0|error=))
 look the villages with n=0 (accepted 2026-11-03: 8 of 10); right-click one waystone in a client session for the name screen (registered)
-## SQ-WGE-05c (A5)
+## SQ-WGE-05c | Waystones generate in the Nether at the 60-chunk spacing
 @group B-nether
-@commands `tp` through 3 Nether and End chunks areas with `dimensionAllowList` unchanged
-@pass waystones generate in the Nether and End at the 60 chunk rate; none inside lava or void; nothing in latest.log from `waystones` worldgen
-@fails feature global: one rate for all dimensions, note if the Nether feels crowded
-@draft needs a judgement of three explored Nether and End areas (waystones inside lava or void, crowding feel); a `cdevtest count #waystones:waystones` over a forceloaded Nether and End square gives the rate when the row runs
+@commands 2000 x 2000 blocks of Nether generated, waystone blocks counted offline
+@pass 2 to 40 waystone blocks (about 4 waystones of 1 to 2 blocks), not in lava
+@fails none: `dimensionAllowList` or `frequency`. The End is not covered
+@client false
+@reviewed 2026-12-04
+> chunky cancel
+> chunky world minecraft:the_nether
+> chunky shape square
+> chunky center 0 0
+> chunky radius 1000
+> chunky start
+waitlog Task finished for minecraft:the_nether 3600
+> save-all flush
+waitlog Saved the game 300
+shell L="$(sed -n 's/^level-name=//p' server.properties)/DIM-1"; python3 -I $INST/tools/scratch_query/region_blocks.py blocks "$L" '^waystones:([a-z_]+_)?waystone$' --near '^minecraft:lava$' --json wge05c.json | head -20
+shell python3 -I -c "import json,sys; d=json.load(open('wge05c.json')); print('waystone blocks', d['total'], 'in', d['chunks_read'], 'chunks'); sys.exit(0 if 2 <= d['total'] <= 40 else 1)"
+look few or no waystone blocks have lava beside them
+reject waystones.*(Exception|error)
+reject (\[cdevtest\] .*(done=0|error=)|Unknown (item|block|block type|entity)|Incorrect argument for command|Unknown or incomplete command|That position is not loaded|No player was found)
+
 ## SQ-WGE-06a (B1)
 @group A
 @commands boot with the new `pool_config.json`; `grep -i 'piece order changed\|changed this edited piece\|PoolTuner' OUT/srv/logs/latest.log`; read `pool_tag_report.md` "Retuned pools"
@@ -374,7 +391,8 @@ shell f=kubejs/generation_scripts/worldgen/pool_tag_report.md; r() { awk '/^## /
 @commands compare effective weights in `pool_tag_report.md` / `pool_config.json` for `subterrestrial:cabin/deepslate/base`, `betterfortresses:bridge` (pillars 10 / 15 / 20 in that order), `nullscape:dragon_skeleton`, `unwrecked_ships:ship/sails`, `villagesandpillages:village_witch/road_and_house` against `original`
 @pass every `#2` / `#3` duplicate has `current == original` and plays that weight; sample 300 generations of the bridge pool with a probe: proportions match 10 : 15 : 20 within sampling error
 @fails pieces still permuted: pool_config.json not reset, or `canonicalOrder` reordered after the merge
-@draft the 300-generation bridge-pool sample needs a jigsaw sampler no verb or probe has; the weight compare half is offline (pool_tag_report.md against pool_config.json `original`), fold it into SQ-WGE-06a when it runs
+@superseded the stored weights are checked by SQ-WGE-06a and -06c; picking by weight is vanilla
+
 ## SQ-WGE-06c (B1)
 @group A
 @commands edit one duplicate by hand (`current` of a `#2` piece, say 7), reboot; then change nothing and reboot again
@@ -433,18 +451,25 @@ look the first five village layouts (piece lists) of a fresh area match across t
 @pass no rain splash sounds in the desert or in winter snow (snow is quiet), splash sounds in spring plains; the warm river in a desert is dry (arid rule); each result agrees with the Season HUD word
 @fails sounds in the desert: redirect did not apply (`require = 1` should have failed boot); sounds in snow: `precipitationAt` for that biome, check the seasonal rule
 @superseded hand check in feature_writeup/testing/user_checks.md
-## CQ-WGE-07c (B5)
+## CQ-WGE-07c | Client without Cool Rain: the game starts and a new world opens
 @group client
-@commands repeat 07b with Pretty Rain loaded (it was already patched) and with Cool Rain removed from `mods/` for one boot
-@pass Pretty Rain unchanged; without Cool Rain the game boots clean (the mixin is gated on `coolrain` in `CalendarMixinPlugin`)
-@fails boot crash with Cool Rain removed: gating entry missing
-@draft no batch holds this row yet
+@commands Client started with `run_captures.py serve --drop "coolrain-*.jar"`
+@pass the world opens, no mixin error
+@fails `CalendarMixinPlugin` does not gate the Cool Rain mixin
+@client true
+@reviewed 2026-12-04
+# started with: run_captures.py serve --drop "coolrain-*.jar" (single player, fresh world)
+bootreject Mixin apply failed|CoolRain.*(Error|Exception)
+do {"assert_screen": "none"}
+do {"player_pos": true, "expect": "dim minecraft:overworld"}
+
 ## SQ-WGE-08 (all)
 @group B
 @commands full-boot regression: `grep -c 'ERROR' latest.log`, `grep -i 'mixin\|Exception' latest.log | head`, tick time of the first 5 min with the perf session
 @pass no new ERROR lines against the last clean boot; boot time within 10 % of SQ-WG30; the changelog World Generation bullets (9) each match a row above
 @fails an unrelated error: check `git stash` against the last clean jars before blaming this plan
-@draft regression compare against the last clean boot (ERROR count, boot time, perf session) is a judgement across two run docs; run inside the run that boots group B, from qrun.py plan
+@superseded run-level comparison with the last clean boot, not a row
+
 ## SQ-WGE-00b (step 3 to 5, all)
 @group none, offline
 @commands `python3 tools/gen_nether_swaps.py`; `python3 tools/check_worldgen_json.py`; `python3 tools/gen_structure_groups.py --check`; `python3 tools/check_moobloom_data.py`; `node --check` on `end_divers.js`
@@ -491,11 +516,28 @@ expect The nearest creativeworldgen:meta/ruin_cluster is at
 reject (Unknown or incomplete command|Incorrect argument for command|That position is not loaded|\[cdevtest\] .*(done=0|error=))
 look the Overworld locates come first: their 4 lines must be the not-found ones (order in rows/<ID>.log); Nether biomes and y and the soul fire inside are SQ-PSW-02's checks (same steps there with biome readback)
 ## SQ-WGE-10 (C3)
-@group B
-@commands `/place structure` a fortified desert village, YUNG's desert temple, YUNG's stronghold, a T&T jungle outpost, the spire, the zombie dungeon, an ocean ruin; at each, `/zq` block probe (or F3) on the pieces listed in nether_swaps.md rules 26 to 32
-@pass no crimson or warped trapdoor, button, slab, pressure plate, stairs or stripped hyphae; mangrove trapdoors / buttons / slabs and dark oak pressure plates / trapdoors / stairs / stripped wood in their place, facing, half, open and axis as before (trapdoors still open where they were); the desert temple's 24-plate puzzle still triggers
-@fails old block still there: template id renamed (rerun the generator); state lost: KEEP table
-@draft per-piece block reads at /place structure sites need the piece positions from nether_swaps.md rules 26 to 32 per template; a person or agent picks them at the placed structure (cdevtest state per block) and judges facing, half and the temple puzzle
+@group A
+@commands The 7 templates of nether_swaps.md rules 26 to 32 placed in the air, their wood parts counted offline
+@pass no crimson or warped part; mangrove trapdoors, buttons and slabs and dark oak plates, trapdoors, stairs and stripped wood in their place
+@fails old block still there: template id renamed (rerun the generator). Block states and the temple puzzle are not covered
+@client false
+@reviewed 2026-12-04
+> forceload add 3000 3500 3447 3563
+sleep 5
+> place template terralith:village/desert/houses/cartographer2 3000 0 3500
+> place template betterstrongholds:starts/junction_lg 3064 0 3500
+> place template betterdeserttemples:main_entrance_doorway/main_entrance_doorway_0 3128 0 3500
+> place template betterdeserttemples:puzzle_big/puzzle_big_4_0 3192 0 3500
+> place template terralith:spire/base_l 3256 0 3500
+> place template betterdungeons:zombie_dungeon/zombie_start 3320 0 3500
+> place template philipsruins:ocean_ruin6 3384 0 3500
+sleep 2
+> save-all flush
+waitlog Saved the game 300
+shell python3 -I $INST/tools/scratch_query/region_blocks.py blocks @ '^minecraft:((crimson|warped)_(trapdoor|button|slab|pressure_plate|stairs)|stripped_warped_hyphae|mangrove_(trapdoor|button|slab)|dark_oak_(pressure_plate|trapdoor|stairs)|stripped_dark_oak_wood)$' --box 3000 3500 3447 3563 --json wge10.json | sed -n 1,12p
+shell python3 -I -c "import json,sys; c=json.load(open('wge10.json'))['by_id']; print('WGE-10', c); sys.exit(0 if not any('crimson' in k or 'warped' in k for k in c) and all(c.get('minecraft:'+k,0)>0 for k in 'mangrove_trapdoor mangrove_button mangrove_slab dark_oak_pressure_plate dark_oak_trapdoor dark_oak_stairs stripped_dark_oak_wood'.split()) else 1)"
+reject (\[cdevtest\] .*(done=0|error=)|Unknown (item|block|block type|entity)|Incorrect argument for command|Unknown or incomplete command|That position is not loaded|No player was found)
+
 ## SQ-WGE-11 (C4, C5)
 @phase long
 @group B, seed 8675309
@@ -518,17 +560,46 @@ shell L=$(grep -m1 '^level-name=' server.properties | cut -d= -f2); python3 -I $
 look the "decides" lines (row shell output): which of the three shares the sample proves; a share with no such line is proven by the table value and the 0 wrong starts only. Plain camp, great tower and meteorite counts within 15 % of the SQ-META31 census (needs a census from before the share change)
 ## SQ-WGE-12 (B2)
 @group B
-@commands Needs the Creative Worldgen jar of 2026-11-03 or later (`punch` accepted by `structure_overrides.js`; before, the definition was dropped). SQ-META31-04b: `/place structure creativeworldgen:meta/meteorite_desert_pyramid` 3 times on desert ground, and 2 found with `/locate`; grep `[meta-structures] ... meteorite_desert_pyramid` (log on); LOOK at each from the ground and from the side
-@pass log line has `punch r <n> column <c> y <from>-<top>`; the meteorite center within 4 blocks of the pyramid center; the pyramid above ground stands (walls, towers, roof) except a round shaft over the meteorite; sky stone sphere under or through the floor; no crater, no fallout, no cleared sand around the pyramid; no `could not rebuild an AE2 meteorite piece` error
+@commands Meta log on; a meteorite desert pyramid placed in the desert at -864 -1376
+@pass the log line has `punch r ... column ...`; no rebuild error. The look is in user_checks.md
 @fails crater still there: crater type not rewritten (AE2 tag keys changed: read `MeteoriteStructurePiece` save keys); no shaft: `topOver` found no box (meteorite missed the pyramid)
-@owner true
-@draft the pass is a look at three placed meteorite pyramids from the ground and the side (shaft, sphere, no crater): owner or agent judgement in a client; the log half (`punch r` line, no rebuild error) goes in when the row is run
-## SQ-WGE-13 (C6)
+@client false
+@reviewed 2026-12-04
+edit python3 "$INST/tools/scratch_query/qrun.py" toml config/creativeworldgen-common.toml worldgen.meta_structures log true
+restart 900
+> execute positioned -864 70 -1376 run forceload add ~-64 ~-64 ~64 ~64
+sleep 30
+> place structure creativeworldgen:meta/meteorite_desert_pyramid -864 70 -1376
+sleep 10
+expect \[meta-structures\] creativeworldgen:meta/meteorite_desert_pyramid .*punch r \d+ column
+reject could not rebuild an AE2 meteorite piece
+> forceload remove -928 -1440 -800 -1312
+edit python3 "$INST/tools/scratch_query/qrun.py" toml config/creativeworldgen-common.toml worldgen.meta_structures log false
+restart 900
+reject (\[cdevtest\] .*(done=0|error=)|Unknown (item|block|block type|entity)|Incorrect argument for command|Unknown or incomplete command|That position is not loaded|No player was found)
+
+## SQ-WGE-13 | Meteorites: some on the surface, some underground, some in the air
 @group B
-@commands `/cwglocate census 128 0 0` for `ae2:meteorite` and its start positions; for 20 free-standing ones `/zq` the sky stone height against the ground (`WORLD_SURFACE`); `/locate` 3 meteorite villages, 3 pillager camp meteorites, 1 underwater meteorite
-@pass about 40 % at the surface with a crater (AE2 as before), about 30 % underground (sky stone sphere in stone, no crater, no hole to the surface), about 30 % in the air 16 to 96 blocks over the ground (floating sphere, no crater, no earth fill under it); every meta meteorite on the surface as before; no `[meteorites] could not move` error
+@commands 2000 x 2000 blocks generated; every sky stone sphere measured against the ground offline
+@pass 8 or more meteorites, each of the three kinds present
 @fails all at the surface: mixin not applied (`AeMeteoriteHeightMixin` in the Creative Worldgen mixin config); metas moved: `MeteoriteHeights.enterMeta` not around `generate`
-@draft needs the sky stone height of 20 meteorite starts against WORLD_SURFACE: `cdevtest under` lists starts (deferred verb) but no verb reads a start box against the surface height; write when a heights reader exists (tools/scratch_query/meteor_heights.py may cover it)
+@client false
+@reviewed 2026-12-04
+> chunky cancel
+> chunky world minecraft:overworld
+> chunky shape square
+> chunky center 6000 6000
+> chunky radius 1000
+> chunky start
+waitlog Task finished for minecraft:overworld 5400
+> save-all flush
+waitlog Saved the game 300
+shell python3 -I $INST/tools/scratch_query/meteor_heights.py "$(sed -n 's/^level-name=//p' server.properties)" --box 5000 5000 7000 7000 | tee wge13.txt | tail -30; awk '/^meteorite /{n++; k[$(NF-2)]++} END{exit !(n>=8&&k["surface"]&&k["underground"]&&k["air"])}' wge13.txt
+expect Task finished for minecraft:overworld
+reject \[meteorites\] could not move
+look about 40 % surface, 30 % underground, 30 % in the air (16 to 96 blocks up); a few more on the surface are meta meteorites
+reject (\[cdevtest\] .*(done=0|error=)|Unknown (item|block|block type|entity)|Incorrect argument for command|Unknown or incomplete command|That position is not loaded|No player was found)
+
 ## SQ-WGE-14 (A6)
 @phase long
 @group B
@@ -589,7 +660,8 @@ look the `on` value of each count line (the waystone stands on ground blocks, no
 @commands run SQ-PSM-02 and SQ-PSM-03 as written; for the tower siege also `kill @e[type=!player,distance=..128]` at the anchor first (the T&T tower places about 11 grunt pillagers and vindicators when it generates)
 @pass as in those rows: the lone birch tower resolves to box `large_towers`; each siege part prints the meta's box; evokers, illusioners or witches only on floors with block light 0
 @fails as in those rows
-@draft runs SQ-PSM-02 and SQ-PSM-03 (they hold the steps); queue those two rows with the tower-siege kill first instead of copying them here
+@superseded runs SQ-PSM-02 and SQ-PSM-03, which stand alone
+
 ## SQ-MOB-N5 | lone villagers: plains creature list has minecraft:villager 1 (1-1); villagers in the plains square
 @group B
 @reviewed 2026-11-28
@@ -743,11 +815,12 @@ shell python3 -I "$INST/tools/scratch_query/skylands_spawns.py" kubejs/exported/
 @commands `structures/testing #1`: in the owner's client world, the structure_tuning.md 8.0.11 items ST-27, ST-29, ST-43, ST-45, ST-62, ST-63, ST-64, ST-66, ST-68, ST-68 b, ST-70, ST-71, ST-73, ST-88, ST-89, ST-90, ST-10, ST-110, ST-111, ST-116, ST-122, ST-123, ST-126, ST-137, ST-138, ST-139, ST-146, ST-147, ST-151, ST-152, ST-155, ST-156, LO-09, LO-11 (each item's steps are in that writeup); `structures/testing #3`: create a Superflat world in single player (cheats on), fly 2 min, then hold Serene Seasons' season clock and SeasonHUD in view: `/time add 6000` four times, then `/ccaltime date set 1 early_summer 1 6:00 pm` (a sub-season change) and wait 1 min
 @pass each listed ST / LO item passes as written there; the Superflat world loads, generates and plays without errors in latest.log; the clock and SeasonHUD day move once per step and never run ahead then snap back; at the sub-season change the world re-tints once; no `SereneSeasonsClientClockMixin` apply error in latest.log
 @fails Superflat crash: worldgen classes reading the overworld noise settings; clock wrong: mixin target moved
-@reviewed 2026-11-22
-@draft no batch holds this row yet
+@superseded rerun list; each ST and LO item keeps its own step in structure_tuning.md section 8 and locate.md
+
 ## CQ-WGE-18 (N7)
 @group client
 @commands `mobs/spawns #6`: swamp at night with Firefly Bush blocks nearby, F3 tick time and `/cdevperf` for 2 min; catch fireflies with a jar; leave a jar near a bush through a night
 @pass fireflies show around bushes at night; tick time not more than 1 ms above a swamp without bushes; a jar catches them; the jar near a bush fills at night
 @fails cost over 1 ms: the per-tick block reschedule, give the numbers
-@draft no batch holds this row yet
+@superseded hand check in feature_writeup/testing/user_checks.md
+

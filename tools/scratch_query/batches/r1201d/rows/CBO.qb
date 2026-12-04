@@ -1088,4 +1088,5 @@ reject leak .*immersiveengineering:flammable
 @commands survival, same world: wear a full copper armor set (Everything Copper) for 5 minutes (`/time add` does not speed it: `[copper_poisoning] intervalSeconds` in the client's `config/creativebrewing-common.toml` lowered first, restored after); quit; `port_chain.sh restore`
 @pass LOOK: Copper Poisoning applies; after restore `ls CEPortTesting/mods \| wc -l` equals the count before `bare optional` and `cba_parked/` is gone
 @fails `CopperPoisoningHandler`, `CopperPoisoningEffectMixin`; restore: `.added_from_pack` list
-@draft no batch holds this row yet
+@superseded covered by SQ-EFX-08 and SQ-EFX-09 (copper poisoning); the restore half was for the retired CEPortTesting instance
+

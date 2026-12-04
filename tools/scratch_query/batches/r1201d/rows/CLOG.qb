@@ -16,7 +16,8 @@
 @commands launch, load a world, quit; `grep -E "/(ERROR\|FATAL)\]" logs/latest.log \| cut -c1-120`; `grep "absent mods" logs/latest.log`; `grep -cE "mod names\]\|flower_box\|potted/cave_vines\|glow_lichen_pot" logs/latest.log`
 @pass 7 ERROR lines, all Immersive Portals (6) or KubeJS filter section (1); `[absent mods]` line names `kubejs_create`; last count 0
 @fails `global.has('kubejs_create')` false negative or a Create helper still unguarded; `onRegisterAdditional` conditions
-@draft no batch holds this row yet
+@superseded the CEPortTesting instance is retired; absent-mod log lines are judged by SQ-CBC-02 and SQ-CBA-18
+
 ## CQ-CLOG-02
 @group client, full pack, after installing both jars
 @commands launch, load a world; `grep -cE "Failed to create recipe\|was skipped" logs/latest.log`; JEI: a Create splashing recipe for exposed cut copper vertical slab, the soap heated mixing recipes

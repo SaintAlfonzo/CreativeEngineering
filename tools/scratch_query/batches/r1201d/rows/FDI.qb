@@ -219,7 +219,8 @@ look both files list solapplepie:lunchbox, lunchbag, golden_lunchbox and creativ
 @commands Open the Food Dictionary uneaten pages with client config `[foodDictionary] uneatenSort` = MOD_NAME (default), then NAME, EASIEST, HARDEST (save, reopen the book each time) (plan 2.2)
 @pass MOD_NAME: grouped by mod id, A-Z by name inside; NAME: A-Z by name; EASIEST: lowest Apple Pie complexity first (simple foods such as apples before meals), ties by lower nutrition; HARDEST: the reverse
 @fails `FoodDictionarySort.uneaten`, `CarrotFoodDataMixin`
-@draft written before the look-check (plan_diet_books.md 3); refresh after it
+@superseded hand check in feature_writeup/testing/user_checks.md
+
 ## CQ-FDI-02
 @group client
 @commands Food Dictionary: page through it; on an eaten-foods page click the sort button (top right) three times, hovering it each time (plan 2.3)

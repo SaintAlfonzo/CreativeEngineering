@@ -29,11 +29,14 @@ expect READ tooltip_text creativelabels:eraser \d+: .*Right-click a labeled item
 @fails creativedelight jar older than the lang edit (rebuild `:creativeDelight:`)
 @superseded hand check in feature_writeup/testing/user_checks.md
 ## CQ-TT-03 | MCA gray eyes option
-@group client
-@commands MCA villager editor (or the player editor) with Creative Compat's extra eye colors: the eye color list
+@group A
+@commands read the eye color names in the installed Creative Compat jar
 @pass the option reads "Gray Eyes", not `Grey Eyes` (LOOK)
 @fails creativecompat jar older than the lang edit (rebuild `:creativeCompat:`)
-@draft no driver step opens the MCA editor; owner LOOK
+@client false
+@phase server
+@reviewed 2026-12-04
+shell unzip -p mods/creativecompat-*.jar assets/creativecompat/lang/en_us.json | grep '"creativeengineering.mca_eyes.colour.grey": "Gray Eyes"' 
 
 @@section 2
 @@title CQ-TT Palette test item switch, 2026-11-17 ([tooltips.md](../tooltips.md) TT-45; [plan_rules_fixes.md](../plan_rules_fixes.md) section 9, V-45, TODO `conventions #20`)
@@ -69,9 +72,7 @@ kjsreject \[NCH\.cfg\] no creativecommon:TOOLTIPS
 @commands Resource pack `Copycat Framed Block` enabled (it is in the pack's default list); F3+T; hover a Framed Slab, a Framed Chest and the Framed Hammer in JEI; place a Framed Chest and open it
 @pass names read Framed Slab, Framed Chest, Framed Hammer (no "Copycat" in any framed name or the chest title); the framed blocks still wear the Copycat textures
 @fails `resourcepacks/Copycat Framed Block.zip` still holds `assets/framedblocks/lang/en_us.json` (TODO `blocks/framed-and-decor #2`, D4), or another pack in the list renames them
-@draft JEI hover and a GUI title by hand
-@reviewed 2026-11-22
-look the three names and the chest title as the pass says; textures unchanged
+@superseded hand check in feature_writeup/testing/user_checks.md
 
 @@section 3
 @@title CQ-TT One mod name line per item tooltip, 2026-11-29 ([tooltips.md](../tooltips.md) 3; TODO `tooltips #21`)

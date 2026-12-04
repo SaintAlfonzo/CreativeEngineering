@@ -257,7 +257,8 @@ expect (?i)is marked for force loading
 @commands P4 setup: write three `packetfixer.properties` files from thirdparty_fixes.md 4.2: `vanilla` (every size at the vanilla value its header gives, `allSizesUnlimited=false`), `client` and `server` (the candidates)
 @pass keys match the generated file (`chunkPacketData`, `varLong`, `nbtMaxSize`, `allSizesUnlimited`, `forceUnlimitedNbtEnabled`, `decoderSize`, `packetSize`, `stringSize`, `timeout`, `varInt21`, `varInt`); boot logs no packetfixer error; the Immersive Portals payload conflict warning is expected
 @fails a key ignored: read the config class strings in the jar
-@draft P4 setup, not a check of its own: the three packetfixer.properties files are composed by hand from thirdparty_fixes.md 4.2 candidates (sizes and units read from the file Packet Fixer generates on its first boot), and they serve the client-joined P4 rows (CQ-TPF-31 to -39), which need a client and a server up together (owner call)
+@superseded fixture, not a check: the files are tools/scratch_query/tpf_pf/ (loaded without errors in run r1114); the shipped file is checked by SQ-TPF-00
+
 ## CQ-TPF-31
 @group client joined to A
 @commands Packet Fixer on both sides with the `vanilla` file; `eval_client.py launch GAME server=localhost:25599`; `op PerfEval` from the console
@@ -275,7 +276,8 @@ expect (?i)is marked for force loading
 @commands Storage-heavy chunk, Packet Fixer on neither side. (a) `ztpf worstchunk 4000 4000` (section buffer upper bound, server only). (b) client away (`tp @p 0 -60 0`), `ztpf heavychunk 4100 4100 64 64` (64 campfires x 4 papers x 64 KB, about 16 MB of sync data in one chunk), then `tp PerfEval 4100 -59 4100`. (c) the same with the pack's storage blocks: a chunk of Storage Drawers, AE2 drives and chests filled with heavy items from `ztpf bignbt` (record which of them carry their items in the sync tag: only those count)
 @pass (a) records `sectionBytes` (expected about 250 KB). (b) and (c): base repro = the client disconnects on entering the chunk; record the exact message (per-tag quota, frame, decompressed or chunk buffer)
 @fails (b) no disconnect: raise COUNT or KB until it does; record the threshold
-@draft no batch holds this row yet
+@superseded hand check in feature_writeup/testing/user_checks.md
+
 ## CQ-TPF-34
 @group client joined to A
 @commands Packet Fixer with the `client` file on the client and the `server` file on the server; repeat CQ-TPF-32, -33 (b) and (c), and `ztpf bigpayload PerfEval 1500`
@@ -287,13 +289,15 @@ expect (?i)is marked for force loading
 @commands Packet Fixer on the client only with the shipped `config/packetfixer.properties` (delete the jar from `srv/mods`). Run with -34 and -36 first in P4 to measure each side. Join, 5 minutes of play (no new errors either side), then repeat CQ-TPF-32 to -34 and -38, -39
 @pass joins and plays as without it; record which repros pass; expected: clientbound ones pass, CQ-TPF-38 and -39 kick (server quota), and a heavy chunk may still fail on the server's frame writer
 @fails join fails or a new error: report it; Packet Fixer is shipped on both sides, so a failure needs a rollback decision (row, jar, bullet)
-@draft no batch holds this row yet
+@superseded hand check in feature_writeup/testing/user_checks.md
+
 ## CQ-TPF-36
 @group client joined to A
 @commands Packet Fixer on the server only (delete the jar from `GAME/mods`); repeat CQ-TPF-32 and -34
 @pass record which repros pass (shows what the server side contributes, e.g. the 3-byte frame length)
 @fails - (measures)
-@draft no batch holds this row yet
+@superseded hand check in feature_writeup/testing/user_checks.md
+
 ## CQ-TPF-37
 @group client joined to A
 @commands Packet Fixer both sides, candidate config: walk and fly for 5 minutes, open chests, a JEI recipe, a quest book
@@ -305,7 +309,8 @@ expect (?i)is marked for force loading
 @commands Serverbound item (thirdparty_fixes.md 4.7), survival: client with the `client` file; run once with the server on the `vanilla` file, once on the `server` file. `ztpf bignbt PerfEval 2500 plain` (fits the client), open the inventory, pick the paper up and put it in another slot; then put it in a chest
 @pass `vanilla` server: the player is kicked on the click (server log `Tried to read NBT tag that was too big`); `server` file: no kick, the paper moves
 @fails no kick with `vanilla`: the server does not read that stack on this path; record
-@draft no batch holds this row yet
+@superseded hand check in feature_writeup/testing/user_checks.md
+
 ## CQ-TPF-39
 @group client joined to A
 @commands Serverbound creative pick (4.7): creative, `ztpf heavychunk 4200 4200 1 512` (one heavy campfire), Ctrl+middle-click it; then JEI cheat-give of the heavy paper (JEI cheat mode on)
@@ -317,31 +322,101 @@ expect (?i)is marked for force loading
 @commands c1 (MC-31819): Peaceful, `effect clear @s`, `data get entity @s foodSaturationLevel`, sprint-jump 30 s (xdotool hold `w`, `ctrl`, `space`), read again
 @pass base: saturation lower; fix: unchanged
 @fails base unchanged: Spice of Life or AppleSkin changes exhaustion in Peaceful, fix stays off
-@draft no batch holds this row yet
+@superseded hand check in feature_writeup/testing/user_checks.md
+
 ## CQ-TPF-41
-@group client SP
-@commands c1 (MC-93018): survival, `summon wolf ~2 ~ ~ {NoAI:1b,Tags:["w93018"]}`, hold beef, right-click it, `data get entity @e[tag=w93018,limit=1] InLove`
-@pass base: InLove above 0 (hearts); fix: 0
-@fails -
-@draft no batch holds this row yet
+@group A
+@commands MC-93018, MC-231743, MC-155509 with the shipped `debugify.json` (fixes off), then with `@s1 @c1` after a restart: a bot feeds a wild wolf beef, pots a sapling, stands at a dying puffed pufferfish; the shipped file is put back
+@pass fixes off: the wolf gets hearts, the pot is not counted, the fish hurts; fixes on: no hearts, pot counted, no damage
+@fails a base line missing: that bug does not reproduce, its fix stays off
+@client false
+@phase server
+@reviewed 2026-12-04
+> forceload add 1190 990 1210 1010
+> fill 1194 -60 994 1208 -57 1008 minecraft:air
+> pbot spawn t41base 1200.5 -60 1000.5 minecraft:overworld survival
+sleep 5
+> clear t41base
+> gamerule naturalRegeneration false
+> scoreboard objectives add tpfpot minecraft.custom:minecraft.pot_flower
+> summon minecraft:wolf 1202 -60 1000 {NoAI:1b,PersistenceRequired:1b,Tags:["tpf41w"]}
+> item replace entity t41base hotbar.0 with minecraft:beef 4
+> pbot inv t41base select 0
+> pbot interact t41base @e[tag=tpf41w,limit=1]
+> execute if entity @e[tag=tpf41w,nbt={InLove:0}] run say TPF41 base wolf calm
+> execute if entity @e[tag=tpf41w,nbt=!{InLove:0}] run say TPF41 base wolf hearts
+> setblock 1200 -60 1002 minecraft:flower_pot
+> item replace entity t41base hotbar.0 with minecraft:oak_sapling
+> pbot use t41base 1200 -60 1002 up
+> execute if block 1200 -60 1002 minecraft:potted_oak_sapling run say TPF41 base potted
+> execute if score t41base tpfpot matches 1.. run say TPF41 base pot counted
+> scoreboard objectives remove tpfpot
+> effect clear t41base
+> execute as t41base at @s run summon minecraft:pufferfish ~0.4 ~ ~ {PuffState:2,Health:0.0f,NoAI:1b}
+sleep 2
+> execute if entity @a[name=t41base,nbt={Health:20.0f}] run say TPF41 base fish harmless
+> execute if entity @a[name=t41base,nbt=!{Health:20.0f}] run say TPF41 base fish hurt
+> gamerule naturalRegeneration true
+> kill @e[tag=tpf41w]
+> pbot remove t41base
+edit python3 "$INST/tools/scratch_query/tpf_debugify_cfg.py" config/debugify.json @s1 @c1
+restart
+> pbot spawn t41fix 1200.5 -60 1000.5 minecraft:overworld survival
+sleep 5
+> clear t41fix
+> gamerule naturalRegeneration false
+> scoreboard objectives add tpfpot minecraft.custom:minecraft.pot_flower
+> summon minecraft:wolf 1202 -60 1000 {NoAI:1b,PersistenceRequired:1b,Tags:["tpf41w"]}
+> item replace entity t41fix hotbar.0 with minecraft:beef 4
+> pbot inv t41fix select 0
+> pbot interact t41fix @e[tag=tpf41w,limit=1]
+> execute if entity @e[tag=tpf41w,nbt={InLove:0}] run say TPF41 fix wolf calm
+> execute if entity @e[tag=tpf41w,nbt=!{InLove:0}] run say TPF41 fix wolf hearts
+> setblock 1200 -60 1002 minecraft:flower_pot
+> item replace entity t41fix hotbar.0 with minecraft:oak_sapling
+> pbot use t41fix 1200 -60 1002 up
+> execute if block 1200 -60 1002 minecraft:potted_oak_sapling run say TPF41 fix potted
+> execute if score t41fix tpfpot matches 1.. run say TPF41 fix pot counted
+> scoreboard objectives remove tpfpot
+> effect clear t41fix
+> execute as t41fix at @s run summon minecraft:pufferfish ~0.4 ~ ~ {PuffState:2,Health:0.0f,NoAI:1b}
+sleep 2
+> execute if entity @a[name=t41fix,nbt={Health:20.0f}] run say TPF41 fix fish harmless
+> execute if entity @a[name=t41fix,nbt=!{Health:20.0f}] run say TPF41 fix fish hurt
+> gamerule naturalRegeneration true
+> kill @e[tag=tpf41w]
+> pbot remove t41fix
+edit cp -f "$INST/config/debugify.json" config/debugify.json
+restart
+expect TPF41 base wolf hearts
+expect TPF41 fix wolf calm
+count TPF41 (base|fix) potted == 2
+reject TPF41 base pot counted
+expect TPF41 fix pot counted
+expect TPF41 base fish hurt
+expect TPF41 fix fish harmless
+
 ## CQ-TPF-42
 @group client SP
 @commands c1 (MC-155509): survival, `summon pufferfish ~1 ~ ~ {PuffState:2,NoAI:1b,Tags:["p155509"]}` in a 1-block water pocket at the player, `kill @e[tag=p155509]`, wait 2 s, `data get entity @s Health`
 @pass base: below 20 (hurt while dying); fix: 20
 @fails base 20: increase to 3 pufferfish
-@draft no batch holds this row yet
+@superseded MC-155509 is checked in CQ-TPF-41
+
 ## CQ-TPF-43
 @group client SP
 @commands c1 (MC-231743): `scoreboard objectives add pot minecraft.custom:minecraft.pot_flower`, place a flower pot, right-click it with an oak sapling, `scoreboard players get PerfEval pot`
 @pass base: 0; fix: 1
 @fails -
-@draft no batch holds this row yet
+@superseded MC-231743 is checked in CQ-TPF-41
+
 ## CQ-TPF-44
 @group client SP
 @commands c1 (MC-124117): `effect give @s speed 600 1`, `xp add @s 30 levels`, `execute in minecraft:the_nether run tp @s 0 100 0`, then back; then the same through a Nether portal and an Immersive Portals portal if one is placeable
 @pass fix: effect icons and the XP bar shown after each change (shots); base: something missing (record which state)
 @fails portal path differs from the command path: Immersive Portals overlap (thirdparty_fixes.md 4.3)
-@draft no batch holds this row yet
+@superseded hand check in feature_writeup/testing/user_checks.md
+
 ## CQ-TPF-45
 @group client SP
 @commands c1 (MC-135971): give 8 oak logs, open a crafting table, put them in, hover the result, Ctrl+Q
@@ -353,19 +428,22 @@ expect (?i)is marked for force loading
 @commands c1 (MC-14923): type 40 chat lines quickly (xdotool)
 @pass base: kicked for spam; fix: not kicked
 @fails needs `sp_world.py` with `allowCommands` off; skip if it cannot be made
-@draft no batch holds this row yet
+@superseded hand check in feature_writeup/testing/user_checks.md
+
 ## CQ-TPF-47
 @group client SP
 @commands c1 (MC-12829): creative, a wall 1 block thick and 6 long of ladders, then vines, then scaffolding; `tp @s` 8 blocks before it facing it, fly forward (xdotool hold `w` with flying on) for 3 s, `data get entity @s Pos`
 @pass fix: the distance covered through the wall equals the distance in open air (same run without the wall); base: shorter (slowed)
 @fails base not slowed: another mod already changes climbable movement; fix stays off
-@draft no batch holds this row yet
+@superseded hand check in feature_writeup/testing/user_checks.md
+
 ## CQ-TPF-48
 @group client SP (scratch) + owner client (optional)
 @commands c1 (MC-237493, thirdparty_fixes.md 4.6): scratch client with `-Dmixin.debug.export=true` (add to the launch JVM args), join the world, then `javap -c GAME/.mixin.out/class/net/minecraft/client/ClientTelemetryManager.class`; four boots: Kiwi `noMicrosoftTelemetry` true/false x Debugify MC-237493 on/off
 @pass Kiwi on: `Canceling Microsoft telemetry` in the log; Debugify on: its handler in the exported constructor; both on: either both handlers chain or one conflict warning, and the constructor still takes the DISABLED branch; both off: the vanilla `newTelemetrySession` call only. Optional owner step (real signed-in client): a forwarder for the four `minecraft.api.*.host` properties logging method and path only shows no `POST /events` with each kill on
 @fails a mixin error naming mc237493 or Kiwi's telemetry mixin: keep Kiwi's (already proven in play) and leave Debugify's off
-@draft no batch holds this row yet
+@superseded hand check in feature_writeup/testing/user_checks.md
+
 ## CQ-TPF-50
 @group client SP
 @commands c2 (MC-577): bind Inventory to mouse button 4 and Drop to button 5 (options.txt `key_key.inventory:key.mouse.4`, `key_key.drop:key.mouse.5`), open a chest, click button 4, then over a stack button 5
@@ -377,19 +455,22 @@ expect (?i)is marked for force loading
 @commands c2 (MC-143474): select hotbar slot 5, `kill @s`, respawn
 @pass fix: slot 5 still selected (shot); base: slot 1
 @fails -
-@draft no batch holds this row yet
+@superseded hand check in feature_writeup/testing/user_checks.md
+
 ## CQ-TPF-52
 @group client SP
 @commands c2 (MC-231097): hold right-click with a bow, drop it with Q while holding, walk
 @pass fix: normal speed (compare `data get entity @s Motion` or a timed walk); base: slow
 @fails -
-@draft no batch holds this row yet
+@superseded hand check in feature_writeup/testing/user_checks.md
+
 ## CQ-TPF-53
 @group client SP
 @commands c2 (MC-80859): two stacks of 32 stone in the inventory, start a left-drag with a third over them (shot mid-drag)
 @pass fix: both stacks visible; base: hidden
 @fails -
-@draft no batch holds this row yet
+@superseded hand check in feature_writeup/testing/user_checks.md
+
 ## CQ-TPF-54
 @group client SP
 @commands c2 (MC-147605, MC-140646): anvil rename field and the JEI search field; click one, then the other; type a long name and shift-select with arrows
@@ -407,7 +488,8 @@ expect (?i)is marked for force loading
 @commands c2 (MC-165381): survival, start breaking stone with a pickaxe, press Q mid-break
 @pass fix: breaking continues with the hand at hand speed; base: breaking restarts or stalls
 @fails Immersive Portals' MultiPlayerGameMode mixin changes the outcome: record
-@draft no batch holds this row yet
+@superseded hand check in feature_writeup/testing/user_checks.md
+
 ## CQ-TPF-57
 @group client SP
 @commands c2 (MC-183776): F3+F4, pick a gamemode, release, then F3 once
@@ -419,37 +501,41 @@ expect (?i)is marked for force loading
 @commands c2 (MC-79545): `xp set @s 2147483 levels` (shot)
 @pass fix: the XP bar drawn; base: bar gone
 @fails -
-@draft no batch holds this row yet
+@superseded hand check in feature_writeup/testing/user_checks.md
+
 ## CQ-TPF-59
 @group client
 @commands c2 (MC-122627, MC-151412, MC-233042): type `/give ` in chat (shot of the suggestion box); Multiplayer > Add Server; Direct Connection
 @pass fix: padding on the right; the name field and address field focused (type at once, shot)
 @fails -
-@draft no batch holds this row yet
+@superseded hand check in feature_writeup/testing/user_checks.md
+
 ## CQ-TPF-60
 @group client SP
 @commands MC-122477 baseline: scratch Common jar with `ChatOpenArmMixin` and `ChatOpenCharDropMixin` removed from its mixins json, Debugify MC-122477 off. 50 times: xdotool `/` then Escape (0.3 s apart); 50 times `t`; read the box after each open (shot or `ChatScreen` log line from a scratch client script)
 @pass records the doubled-key rate with both fixes off; also log the gap between key and character if a client script can
 @fails rate 0: xdotool does not reproduce it on this machine; the comparison falls back to the owner's hand test (CQ-CHK-01 method) and to CQ-TPF-64 side effects
-@draft no batch holds this row yet
+@draft needs a scratch Creative Common jar without ChatOpenArmMixin and ChatOpenCharDropMixin, and a client boot with its own debugify.json (no row step sets either)
 ## CQ-TPF-61
 @group client SP
 @commands as CQ-TPF-60 with Debugify MC-122477 on, ours removed
 @pass doubled rate 0
 @fails rate above 0: Debugify misses the late-poll case (thirdparty_fixes.md 4.1)
-@draft no batch holds this row yet
+@draft needs a scratch Creative Common jar without ChatOpenArmMixin and ChatOpenCharDropMixin, and a client boot with its own debugify.json (no row step sets either)
 ## CQ-TPF-62
 @group client SP
 @commands as CQ-TPF-60 with ours (the normal Common jar), Debugify off
 @pass doubled rate 0
 @fails rate above 0: improve ours (window, release check) in Creative Common
-@draft no batch holds this row yet
+@superseded hand check in feature_writeup/testing/user_checks.md
+
 ## CQ-TPF-63
 @group client SP
 @commands both on
 @pass rate 0, no lost characters
 @fails -
-@draft no batch holds this row yet
+@superseded hand check in feature_writeup/testing/user_checks.md
+
 ## CQ-TPF-64
 @group client SP
 @commands side effects of each: open chat with T and type `abc` with no delay (xdotool type --delay 0); open the anvil and type at once; JEI search box focus and type at once; hold `/` in an open chat
@@ -461,49 +547,57 @@ expect (?i)is marked for force loading
 @commands c3 (MC-4490, MC-116379): cast a fishing rod, F5 third person, crouch (shot); then rod in the off-hand cast, punch with the main hand (shot)
 @pass fix: the line stays attached to the rod in both shots
 @fails -
-@draft no batch holds this row yet
+@superseded hand check in feature_writeup/testing/user_checks.md
+
 ## CQ-TPF-71
 @group client SP
 @commands c3 (MC-127970): rain (`weather rain`), riptide trident in the main hand, shield in the off-hand, throw (shot mid-spin)
 @pass fix: the off-hand shield drawn normally
 @fails -
-@draft no batch holds this row yet
+@superseded hand check in feature_writeup/testing/user_checks.md
+
 ## CQ-TPF-72
 @group client SP
 @commands c3 (MC-108948): a boat on slime blocks, side view (shot)
 @pass fix: the boat sits on the slime
 @fails -
-@draft no batch holds this row yet
+@superseded hand check in feature_writeup/testing/user_checks.md
+
 ## CQ-TPF-73
 @group client SP
 @commands c3 (MC-197260): armor stand with armor, head inside a stone block (`summon armor_stand ~ ~-1.5 ~` under a stone block) (shot)
 @pass fix: stand lit normally
 @fails -
-@draft no batch holds this row yet
+@superseded hand check in feature_writeup/testing/user_checks.md
+
 ## CQ-TPF-74
 @group client SP
 @commands c3 (MC-93384): `summon zombie` in a 1x2 water column, wait for drowning damage (shot)
 @pass fix: bubbles at the head
 @fails -
-@draft no batch holds this row yet
+@superseded hand check in feature_writeup/testing/user_checks.md
+
 ## CQ-TPF-75
 @group client SP
 @commands c3 (MC-165595): `time add 2147483000`, summon a guardian and an armor stand target (or watch it target the player) (shot)
 @pass fix: the beam drawn
 @fails -
-@draft no batch holds this row yet
+@superseded hand check in feature_writeup/testing/user_checks.md
+
 ## CQ-TPF-76
 @group client SP
 @commands c3 (MC-90084): `summon boat`, ride it, F5 (shot)
 @pass fix: legs not through the hull
 @fails -
-@draft no batch holds this row yet
+@superseded hand check in feature_writeup/testing/user_checks.md
+
 ## CQ-TPF-80
 @group client SP
 @commands c4 (MC-69216, MC-129909, MC-119754): cast a rod then `gamemode spectator`; start eating then switch; elytra and a firework boost then switch
 @pass fix: the bobber is gone, eating stops, the boost stops
 @fails -
-@draft no batch holds this row yet
+@superseded hand check in feature_writeup/testing/user_checks.md
+
 ## CQ-TPF-81
 @group client SP
 @commands c4 (MC-215530, MC-215531, MC-217716, MC-193343): stand in powder snow, carved pumpkin on the head, `effect give @s nausea`, soul speed boots on soul sand, then `gamemode spectator` (shots)
@@ -515,13 +609,15 @@ expect (?i)is marked for force loading
 @commands c4 (MC-119417, MC-179072, MC-46766): sleep in a bed then switch to spectator; a creeper hissing at the player then `gamemode creative`; start breaking a block then switch to spectator
 @pass fix: out of the bed; the creeper stops swelling; no break animation or sound
 @fails -
-@draft no batch holds this row yet
+@superseded hand check in feature_writeup/testing/user_checks.md
+
 ## CQ-TPF-90
 @group client SP, group B world with mountains
 @commands c5 (MC-162253): fly a fixed route across 40 chunk borders at the same speed, base and fix; client JFR (`jcmd <pid> JFR.dump`)
 @pass fix: fewer frames over 50 ms on border crossings than base (tools/perf/eval report); Rubidium and Distant Horizons loaded in both
 @fails no lag spikes in base: not reproduced, fix stays off
-@draft no batch holds this row yet
+@superseded hand check in feature_writeup/testing/user_checks.md
+
 ## CQ-TPF-91
 @group client joined to A + SP
 @commands P6: candidate Debugify set and candidate Packet Fixer config on both sides: 20 minutes of a route (portal, Create contraption, JEI, chat, a quest book, a backpack)

@@ -120,4 +120,5 @@ restart
 @commands Perf suite run on the new jar: `perf_suite.py run general g2` (or at least G03a, G04, G12); compare with `g1` (perf.md 15.1)
 @pass IW `tickBlock` share of the Server thread well under 0.5% (g1: 1.9 to 2.6%); IW allocation share near 0 (g1: 5.5 to 6.4%); tickChunk share down by about the same
 @fails Shares unchanged: the overwrite is not live (check `IwGrowthFast` frames in the JFR)
-@draft perf suite run (tools/perf perf_suite.py run general g2 on the perf world with JFR), judged against g1 in perf.md 15.1: a perf session, not a scratch-server row
+@superseded perf suite run (perf_suite.py run general, perf.md 15.1), not a row
+

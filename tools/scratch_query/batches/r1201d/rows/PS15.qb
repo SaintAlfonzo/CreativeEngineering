@@ -13,6 +13,7 @@
 @@prep toml hearthandharvest-common.toml salt saltAnimalStageChance 1.0
 @@prep toml hearthandharvest-common.toml salt saltPlayerLickChance 1.0
 @@prep toml loadingprotection-common.toml '"Loading Protection Configuration"' protectionDuration 1
+@@prep B: run mkdir -p kubejs/data/zztest/dimension && for b in forest jungle; do printf '{"type":"minecraft:overworld","generator":{"type":"minecraft:noise","settings":"minecraft:overworld","biome_source":{"type":"minecraft:fixed","biome":"minecraft:%s"}}}' "$b" > "kubejs/data/zztest/dimension/ps15_$b.json"; done
 @@text
 @@text Only CQ-PS15-01 to -03 have code or a question today (Compat built, not installed). The SQ rows are written ahead of the builds; each is run when its step ships. SQ-PS15-01 to -03, -05 to -07, -09 to -11b (salt, vine crops, wild hops) have code since 2026-11-15 (Common 1.2.0, Creative Delight 1.1.0 build/libs; -04 waits on the owner). SQ-PS15-13 to -16 (D1 lunchbox half, D3, D4, D5) have code since 2026-11-15: Creative Delight and Creative Worldgen build/libs, Power Grid `jar_archive/pwg_gate/` -19, acid script-only.
 @@text
@@ -22,22 +23,22 @@
 @commands Compat with the wall-exit lift installed. Portal Gun: floor portal, wall portal; fall through the floor portal 3 times; then walk out of a wall portal 3 times (no fall)
 @pass falling into the wall portal: player ends standing in front of the wall, can walk and jump, no `y` inside the floor; walking out: no one-block lift (as 2026-11-14)
 @fails read `Adjusting Client Player Position` lines; adjust the in-front test in `IPExitLiftMixin`
-@draft portal exit feel (falls and walk-outs judged by a person in the client)
-@owner true
+@superseded hand check in feature_writeup/testing/user_checks.md
+
 ## CQ-PS15-02
 @group client
 @commands Bisect SQ-PG-01c, one change per launch, same save: (1) `fast_buffer_upload: false` in `config/immediatelyfast.json`; (2) `hud_batching: false`; (3) Rubidium and Rubidium Extra out of `mods/`; (4) Distant Horizons out. Light a Flint and Terrasteel Nether portal each time
 @pass first change after which the portal renders and the client survives 30 s is the cause; record it
 @fails all four still crash: take a fresh hs_err and check `GL_ELEMENT_ARRAY_BUFFER_BINDING` with a GL debug launch
-@draft bisect across four launches, each with a config or mods/ change between launches: a person runs it
-@owner true
+@superseded bisect job, not a check: reopened only if the symptom is seen again (owner 2026-11-29, scratch-1115-follow-ups #2)
+
 ## CQ-PS15-03
 @group client
 @commands Fly to a Visceral Heap whose edge meets a warped forest (`/locate`); screenshots from 3 sides
 @pass spill into the forest reads as a natural border
 @fails owner decides: clamp the heap feature to its biome
-@draft whether the spill reads as a natural border is the owner's taste
-@owner true
+@superseded hand check in feature_writeup/testing/user_checks.md
+
 ## SQ-PS15-01 | salt dust click on ice, packed ice, snow layer (1 and 3): the click melts one stage, no salt layer
 @group A
 @reviewed 2026-11-26
@@ -404,7 +405,8 @@ look chance 1.0: per layout ice 0 / water 20; L1 salt layers left and item drops
 @commands **Waits on the owner (plan B4: salt layers have no gravity today).** Drop a salt layer onto a salt lick from 3 blocks
 @pass the layer lands in the lick and refills it; no layer block remains
 @fails gravity entity landing hook
-@draft not built: waits on the owner (plan B4, salt layers have no gravity yet); steps once the landing hook exists
+@superseded removed plan: falling salt layers do not refill a lick (salt.md section 8), the fall itself is SQ-PS15B-13
+
 ## SQ-PS15-05 | full lick with a 2-layer salt layer, cow licks 3 times (interval 200, chance 1.0); player licks a stack (8 + 1 layers) twice
 @group A
 @commands Full Salt Block lick with a salt layer of 2 on top; stage chance 1.0; a cow licks it 3 times; then a full lick under a stack of an 8-layer salt block and a 1-layer salt block, player licks at chance 1.0 twice
@@ -665,36 +667,55 @@ bootreject VineCropNoReplace.*(fail|error|Exception)
 reject ^(?!.*RuntimeDistCleaner).*(Exception|/ERROR\]).*(salt|hearth|creativedelight|creativecommon|vintagedelight)
 look each of the 12 clicks: the vine state unchanged (state= line names the vine); the item went beside it (z 381) or nowhere; hops: a new face (east=true) on the hops vine; record where stick/torch/dirt went
 
-## SQ-PS15-11
+## SQ-PS15-11 | Hops vines on forest trunks: about 1 chunk in 96
 @group B
-@commands After the hops fix (C3 built 2026-11-15, rarity 96): 240-block census over the 3 r1115 forest sites, seed 8675309
-@pass 4 or more hops trees over the three sites (about 1 per 100 forest chunks, plan C1 findings)
-@fails trunk search and rarity
-@draft fresh group B world (seed 8675309) census: the site boxes and the 25 placement points are not recorded in plan_post_scratch_1115.md C1/C4; the B-world runner pregenerates the sites, then writes /cdevtest count per box (and place feature + count per point)
+@commands An all-forest scratch dimension, 800 x 800 blocks generated with Chunky, hops vines counted offline per chunk
+@pass 9 to 60 of about 2500 chunks hold a hops vine (1 in 96 gives 26)
+@fails none: trunk search or a Vinery guard; far too many: the rarity
+@client false
+@jars creativedelight
+@reviewed 2026-12-04
+> chunky cancel
+> chunky world zztest:ps15_forest
+> chunky shape square
+> chunky center 1700 1500
+> chunky radius 400
+> chunky start
+waitlog Task finished for zztest:ps15_forest 1800
+> save-all flush
+waitlog Saved the game 300
+shell L="$(sed -n 's/^level-name=//p' server.properties)/dimensions/zztest/ps15_forest"; python3 -I $INST/tools/scratch_query/region_blocks.py blocks "$L" '^hearthandharvest:hops_vine$' --box 1300 1100 2100 1900 --json ps15_hops.json | sed -n 1,2p
+shell python3 -I -c "import json,sys; d=json.load(open('ps15_hops.json')); n=sum(int(str(v).split('/')[0]) for v in d['chunks_with_match_by_surface_biome'].values()); print('chunks with hops vines:', n, 'of', d['chunks_read']); sys.exit(0 if 9 <= n <= 60 else 1)"
+reject (\[cdevtest\] .*(done=0|error=)|Unknown (item|block|block type|entity)|Incorrect argument for command|Unknown or incomplete command|That position is not loaded|No player was found)
+
 ## SQ-PS15-11b
 @group B
 @commands After C3 (exhaustive trunk search, plan C1 findings): seed 8675309, forest site 2 (1472 -3264); `/place feature creativedelight:wild/wild_hops` at the 25 r1115 points (16 apart), then the SQ-PS15-11 census over sites 1b, 2 and 3
 @pass 22 or more of 25 placed (r1115: 1); census 4 or more hops trees (about 1 per 100 forest chunks)
 @fails trunk detection (NO_LEAVES top not a log under branches), face check, `canSurvive`
-@draft fresh group B world (seed 8675309) census: the site boxes and the 25 placement points are not recorded in plan_post_scratch_1115.md C1/C4; the B-world runner pregenerates the sites, then writes /cdevtest count per box (and place feature + count per point)
+@superseded covered by SQ-PS15-11
+
 ## SQ-PS15-12
 @group B
 @commands Wild crop census table (carrot, adzuki, bell pepper, all rules) in their biomes
 @pass every rule at its expected presence, or a named cause
 @fails per rule
-@draft fresh group B world (seed 8675309) census: the site boxes and the 25 placement points are not recorded in plan_post_scratch_1115.md C1/C4; the B-world runner pregenerates the sites, then writes /cdevtest count per box (and place feature + count per point)
+@superseded covered by SQ-W4W-01 to -07 (batches/r1204/w4_world.qb)
+
 ## SQ-PS15-12b
 @group B
 @commands Canopy A/B, before any heightmap fix (plan C4 findings). Seed 8675309, forest site 2 and jungle -1380 -2724: `/place feature farmersdelight:patch_wild_carrots` (forest) and `/place feature rusticdelight:wild_bell_peppers` (jungle) at 25 ground points under the canopy and 25 points one block above the leaves; count placed blocks per point
 @pass ground: most points place plants; canopy: none. Confirms the `MOTION_BLOCKING` canopy cause; the fix is a canopy-proof heightmap
 @fails ground also fails: the feature or its ground rule (air check against grass cover, `#minecraft:dirt`), not the heightmap
-@draft fresh group B world (seed 8675309) census: the site boxes and the 25 placement points are not recorded in plan_post_scratch_1115.md C1/C4; the B-world runner pregenerates the sites, then writes /cdevtest count per box (and place feature + count per point)
+@superseded comparison before the fix; the switch is SQ-PS15-29
+
 ## SQ-PS15-12c
 @group B
 @commands Biome-aware census (plan C4 table): per box, sample the surface biome at each chunk centre and count chunks in the crop's tag; boxes: 3 forest (carrot, onion, adzuki), 2 jungle (bell pepper, coffee, mini melon, rice, tea), 1 plains (carrot, onion control). Adzuki needs 700 or more tag chunks for a meaningful 0
 @pass plains carrots near 1 patch per 120 tag chunks; adzuki present (expected 1 per 128, canopy-proof); forest and jungle MOTION rules low or 0 before the fix, near their rarity after it
 @fails adzuki still 0 over 700 tag chunks: its patch (grass check, 256 tries within 3) or rule binding, not the canopy
-@draft fresh group B world (seed 8675309) census: the site boxes and the 25 placement points are not recorded in plan_post_scratch_1115.md C1/C4; the B-world runner pregenerates the sites, then writes /cdevtest count per box (and place feature + count per point)
+@superseded covered by SQ-W4W-01 to -07 (batches/r1204/w4_world.qb)
+
 ## SQ-PS15-13 | Copper Lunchbox item handler refuses pumpkin pie, apple pie, stick; takes cooked beef (server half; screen and tooltip are client)
 @group A
 @commands Lunchbox food only (D1, Creative Delight `LunchboxFoodOnlyMixin`, build 2026-11-15). Give a Copper Lunchbox; open it and try to put a vanilla pumpkin pie, a Farmer's Delight apple pie and a stick in a slot; then by script insert the pumpkin pie through the item handler (`ForgeCapabilities.ITEM_HANDLER` on the held box, `insertItem(0, pie, false)`, as SQ-FDI-04 did); then a cooked beef the same two ways; hover the box
@@ -870,10 +891,22 @@ reject \[cdevtest\] verb=count .*upgrade_aquatic:river_log
 look tree placed (place feature reply in the log); logs = oak only; leaves = mulberry (upgrade_aquatic:mulberry_leaves or the override id); the river walk (mulberry trees, driftwood) needs a group B world: not run here
 ## SQ-PS15-16c | IW coral growth guard: the 11 ua_*_coral growths load only with Upgrade Aquatic; no unknown coral id ERROR without it
 @group A
-@commands Guard for the Immersive Weathering coral growths of Upgrade Aquatic corals (TODO `tooling/scratch-1115-follow-ups-2 #15`): the 11 `ua_*_coral.json` moved from `kubejs/data/immersive_weathering/block_growths/` into Creative Worldgen `packs/immersive_weathering+upgrade_aquatic/` (build 2026-11-17; generator `ua_coral_growths` writes there). Boot 1, full pack: `grep -n "mod data packs on" logs/latest.log`; `grep -c "ua_.*_coral\|upgrade_aquatic:.*_coral" logs/latest.log`; SQ-UC-01 (growth files parse) as written. Boot 2 as SQ-PS15-16b (`upgrade_aquatic` and `alexsabnormalities` out of a scratch `mods/`, fresh world): the same two greps
-@pass boot 1: `immersive_weathering+upgrade_aquatic` in the `on` list, no ERROR line naming a `ua_*_coral` file, SQ-UC-01 PASS; boot 2: `Done (`, `immersive_weathering+upgrade_aquatic` in the `off` list, 0 ERROR lines naming `ua_*_coral` or `upgrade_aquatic:*_coral` (r1116: 11)
-@fails boot 2 still logs the 11 errors: the old files are still in `kubejs/data/immersive_weathering/block_growths/` (stale copy in the scratch instance) or the Worldgen jar is older than 2026-11-17; boot 1 growths missing: the pack folder name split (`+`) or the pack is off because Immersive Weathering's mod id differs; any other ERROR naming upgrade_aquatic: grep its path and guard that file the same way
-@draft no batch holds this row yet; pairs with SQ-PS15-16b (same boots)
+@commands Boot with the full pack, boot without Upgrade Aquatic and Alex's Abnormalities, then the jars go back
+@pass the pack `immersive_weathering+upgrade_aquatic` is on, then off; neither boot logs an error naming a `ua_*_coral` growth
+@fails errors without the mod: the growth files are outside the guarded pack
+@client false
+@jars creativeworldgen
+@reviewed 2026-12-04
+restart 900
+bootexpect mod data packs on: \[[^]]*immersive_weathering\+upgrade_aquatic
+bootreject ERROR.*(ua_[a-z_]+_coral|upgrade_aquatic:[a-z_]+_coral)
+edit mkdir -p held_ps15 && mv mods/upgrade_aquatic-*.jar mods/alexsabnormalities-*.jar held_ps15/
+restart 900
+bootexpect mod data packs off: \[[^]]*immersive_weathering\+upgrade_aquatic
+bootreject ERROR.*(ua_[a-z_]+_coral|upgrade_aquatic:[a-z_]+_coral)
+edit mv held_ps15/*.jar mods/
+restart 900
+reject (\[cdevtest\] .*(done=0|error=)|Unknown (item|block|block type|entity)|Incorrect argument for command|Unknown or incomplete command|That position is not loaded|No player was found)
 
 @@section 2
 @@title SQ-PS15 / CQ-PS15 Melting G7 and G8: melt ticks, snow by layer, magma, saltable, slow tier frozen, 2026-11-17 ([plan_post_scratch_1115.md](../plan_post_scratch_1115.md) G7, G8; [melting.md](../melting.md); TODO `tooling/scratch-1115-follow-ups #20`)
@@ -1019,10 +1052,40 @@ look the four distance-2 and above-the-magma snows are air straight after placem
 
 ## SQ-PS15-20 | magma: no snowfall and no freezing within 3; snow and ice form outside
 @group B
-@commands Snowy plains (or `/fillbiome` snowy_plains on a superflat area): a 16x16 stone floor with one magma block in the middle at floor level, a 5x5 water pool 1 block deep with magma under its center; `weather thunder 6000`; wait 10 minutes (snowfall is per chunk, not random tick speed)
-@pass no snow layer on any block within 3 of the magma (sphere), snow layers elsewhere on the floor; the pool's water within 3 of the magma never turns to ice, the rest freezes
+@commands Snowy plains platform at y 180 with a magma block in the floor and two water pools, one with magma under it; 7 minutes of thunder
+@pass no snow within 2 blocks of the magma and no ice in its pool; snow on the rest, ice in the other pool
 @fails snow near magma: `BiomeMeltMixin` not applied (`m_47519_`) or `magmaStopsFreezing` off; ice near magma: `m_47480_`
-@draft runnable steps not written yet; the next runner writes them from @commands
+@client false
+@reviewed 2026-12-04
+> gamerule doMobSpawning false
+> execute unless entity pmg run pbot spawn pmg 4640 150 3808 minecraft:overworld creative
+> execute in minecraft:overworld run forceload add 4624 3792 4656 3824
+sleep 20
+> fill 4628 180 3796 4652 180 3820 minecraft:grass_block
+> fill 4628 181 3796 4652 184 3820 minecraft:air
+> setblock 4634 180 3808 minecraft:magma_block
+# pool 5 x 5, 1 deep, magma under its middle; a second pool far from magma
+> fill 4643 179 3805 4649 179 3811 minecraft:stone
+> fill 4644 180 3806 4648 180 3810 minecraft:water
+> setblock 4646 179 3808 minecraft:magma_block
+> fill 4639 179 3815 4645 179 3819 minecraft:stone
+> fill 4640 180 3816 4644 180 3818 minecraft:water
+> weather thunder 100000
+sleep 420
+> cdevtest count 4632 181 3806 4636 181 3810 minecraft:snow
+> cdevtest count 4628 181 3796 4652 181 3820 minecraft:snow
+> cdevtest count 4644 180 3806 4648 180 3810 minecraft:ice
+> cdevtest count 4640 180 3816 4644 180 3818 minecraft:ice
+expect verb=count block=minecraft:snow n=0\b
+expect verb=count block=minecraft:snow n=[1-9]
+expect verb=count block=minecraft:ice n=0\b
+expect verb=count block=minecraft:ice n=[1-9]
+look the four counts in order: 0 snow within 2 of the magma, snow on the platform, 0 ice in the magma pool, ice in the other pool
+> weather clear
+> fill 4628 179 3796 4652 182 3820 minecraft:air
+> pbot remove pmg
+reject (\[cdevtest\] .*(done=0|error=)|Unknown (item|block|block type|entity)|Incorrect argument for command|Unknown or incomplete command|That position is not loaded|No player was found)
+
 ## SQ-PS15-21 | snow on blue ice or IW permafrost ignores fire, lava and magma; salt still melts it
 @group A
 @reviewed 2026-11-30
@@ -1140,6 +1203,7 @@ look the layer stack: 8 -> 4 after the first fire (saltMeltSnowLayers 4, melting
 @@title SQ-PS15 / CQ-PS15 Small fixes G3 and canopy-proof wild crops E2, 2026-11-17 ([plan_post_scratch_1115.md](../plan_post_scratch_1115.md) G3, G7.8, G7.13, G7.14, E2; TODO `tooling/scratch-1115-follow-ups #22`, `#14`)
 @@date 2026-11-17
 @@jars creativedelight
+@@prep B: run mkdir -p kubejs/data/zztest/dimension && for b in forest jungle; do printf '{"type":"minecraft:overworld","generator":{"type":"minecraft:noise","settings":"minecraft:overworld","biome_source":{"type":"minecraft:fixed","biome":"minecraft:%s"}}}' "$b" > "kubejs/data/zztest/dimension/ps15_$b.json"; done
 @@sources feature_writeup/old_plans_need_execute/plan_post_scratch_1115.md feature_writeup/creative_delight.md feature_writeup/crops.md
 @@code development/creativeDelight/src/main/java/com/SaintAlfonzo/creativedelight/campfire development/creativeDelight/src/main/java/com/SaintAlfonzo/creativedelight/crops/CanopyProofHeightmap.java development/creativeDelight/src/main/java/com/SaintAlfonzo/creativedelight/CreativeDelight.java development/creativeDelight/src/main/java/com/SaintAlfonzo/creativedelight/CDConfig.java kubejs/data/creativedelight/kubejs/_worldgen development/creativeCommon/src/main/java/com/SaintAlfonzo/creativecommon/campfire config/dragonloot-common.toml config/rare-ice.properties development/creativeEquipment/src/main/java/com/SaintAlfonzo/creativeequipment/mixin/ArmorCapMixin.java development/creativeCommon/src/main/resources/kubejs_startup/creativecommon/effects/armor_effects.js development/creativeDelight/src/main/java/com/SaintAlfonzo/creativedelight/mixin/minecraft development/creativeDelight/src/main/resources/creativedelight.mixins.json development/creativeDelight/src/main/java/com/SaintAlfonzo/creativedelight/compat/CDMixinPlugin.java development/creativeEquipment/src/main/resources/kubejs_startup/creativeequipment/func/tune_armor.js development/creativeEquipment/src/main/resources/kubejs_startup/creativeequipment/func/_tune_base.js development/creativeEquipment/src/main/resources/kubejs_startup/creativeequipment/ceq_core.js
 @@owns development/creativeDelight/src/main/java/com/SaintAlfonzo/creativedelight/CDConfig.java
@@ -1286,13 +1350,43 @@ look the five armor lines read 9, 21, 32, 40 (full set) and 40 with the upgraded
 @commands Seed 8675309, `[worldgen] wildCropCanopyProofHeightmap = false`; repeat SQ-PS15-12b's point placement under the canopy (forest site 2: `/place feature farmersdelight:patch_wild_carrots`; jungle -1380 -2724: `rusticdelight:wild_bell_peppers_placed`) at 10 points each, placing from one block above the leaves; latest.log: no mixin error for `HeightmapPlacementCanopyMixin`
 @pass the patches land on or in the canopy (as SQ-PS15-12b's canopy half: none on the ground)
 @fails mixin error: SRG target `m_213676_` / `m_191824_` wrong; ground placements with the switch off: swap ignores the switch
-@draft fresh group B world census, as SQ-PS15-12b
-## SQ-PS15-29 | canopy-proof switch on: the tagged features land under the canopy; untagged features unchanged
+@superseded covered by SQ-PS15-29 (off half)
+
+## SQ-PS15-29 | Canopy-proof wild crops: more bell peppers reach the jungle floor with the switch on
 @group B
-@commands As SQ-PS15-28 with `wildCropCanopyProofHeightmap = true` (rejoin); the same 10 points each; also `/place feature minecraft:patch_grass_forest` (untagged control) at 5 points. Then a census of fresh chunks (SQ-PS15-12c boxes, new area): carrot, bell pepper, coffee, mini melon
-@pass carrots and bell peppers place on the ground under the trees; the grass control as with the switch off; census near the rule rarities (carrot 1 in 120 tag chunks, bell pepper and coffee 1 in 15, mini melon 1 in 35)
-@fails canopy placements still: tag `creativedelight:canopy_proof` empty (check the placed feature ids) or the top feature is not the tagged one
-@draft fresh group B world census, as SQ-PS15-12b
+@commands An all-jungle scratch dimension: 400 x 400 blocks generated with `wildCropCanopyProofHeightmap` off, another 400 x 400 with it on, wild bell peppers counted offline
+@pass on: 8 or more wild bell peppers and over twice the count with it off
+@fails `HeightmapPlacementCanopyMixin`, tag `creativedelight:canopy_proof` without the placed feature. Untagged features are not covered
+@client false
+@jars creativedelight
+@reviewed 2026-12-04
+> chunky cancel
+> chunky world zztest:ps15_jungle
+> chunky shape square
+> chunky center 1700 1500
+> chunky radius 200
+> chunky start
+waitlog Task finished for zztest:ps15_jungle 1800
+> save-all flush
+waitlog Saved the game 300
+shell L="$(sed -n 's/^level-name=//p' server.properties)/dimensions/zztest/ps15_jungle"; python3 -I $INST/tools/scratch_query/region_blocks.py blocks "$L" '^rusticdelight:wild_bell_peppers$' --box 1500 1300 1900 1700 --json ps15_off.json | sed -n 1,2p
+edit python3 $INST/tools/scratch_query/qrun.py toml config/creativedelight-common.toml worldgen wildCropCanopyProofHeightmap true
+restart 900
+> chunky cancel
+> chunky world zztest:ps15_jungle
+> chunky shape square
+> chunky center 2700 1500
+> chunky radius 200
+> chunky start
+waitlog Task finished for zztest:ps15_jungle 1800
+> save-all flush
+waitlog Saved the game 300
+shell L="$(sed -n 's/^level-name=//p' server.properties)/dimensions/zztest/ps15_jungle"; python3 -I $INST/tools/scratch_query/region_blocks.py blocks "$L" '^rusticdelight:wild_bell_peppers$' --box 2500 1300 2900 1700 --json ps15_on.json | sed -n 1,2p
+shell python3 -I -c "import json,sys; a,b=(json.load(open('ps15_%s.json'%k))['total'] for k in ('off','on')); print('wild bell peppers off', a, 'on', b); sys.exit(0 if b >= 8 and b > 2*a else 1)"
+edit python3 $INST/tools/scratch_query/qrun.py toml config/creativedelight-common.toml worldgen wildCropCanopyProofHeightmap false
+restart 900
+reject (\[cdevtest\] .*(done=0|error=)|Unknown (item|block|block type|entity)|Incorrect argument for command|Unknown or incomplete command|That position is not loaded|No player was found)
+
 ## SQ-PS15-30 | the End: campfires cannot be lit by torch, flint and steel or fire charge; soul campfires can
 @group A
 @reviewed 2026-11-26

@@ -67,7 +67,8 @@ look each new command printed usage or a result (no "Unknown or incomplete comma
 @commands before the swap: kettle with water in its tank, nightstand with items, lunchbox with a skin, backpack with a skin, a half-done sequenced assembly item in a chest; swap to the new builds; reload the world; `/data get block` on kettle and nightstand, `/data get block` on the chest
 @pass kettle tank keeps fluid and level (`CETankFluid`, `CETankLevel`), nightstand keeps `CENightstandItems`, lunchbox and backpack keep `CELunchboxSkin` / `CESkin`, the assembly item keeps `CEStash`
 @fails a saved NBT key renamed with its Java constant
-@draft needs a fixture world saved on the 2026-11-06 builds (kettle with water, nightstand, skinned lunchbox and backpack, half-done assembly item) and no fixture builder exists; once built, the reads are `/cdevtest be` on kettle and nightstand and `/cdevtest inv` on the chest, expecting CETankFluid, CENightstandItems, CELunchboxSkin, CESkin, CEStash
+@superseded old save from the 2026-11-06 builds, migration shipped in 1.3.0
+
 ## CQ-IDS-01
 @group client (full pack)
 @commands WTHIT config screen, Plugins; look at a state-line block, hive, campfire, coaster, sheared grass, silk-touch block, flower pot with a plant, cooking pot with leftovers, a crop with Serene Seasons on, a Blockrunner road
@@ -138,9 +139,8 @@ look the overflow tint draws over the armor bar (more than 20 points with Detail
 @commands use the stepstool key on a stepstool; rotate a sack bundle's selection
 @pass the stool works; the sack rotates; no "unknown channel" or disconnect
 @fails client and server on different builds
-@owner true
-@draft needs a client joined to a dedicated server on the new builds and the stepstool key pressed in game (a key mapping and a scroll on the sack): the capture driver has no join-a-server plan in this row; owner playtest or a paired client + server batch (item 5)
-@reviewed 2026-11-16
+@superseded hand check in feature_writeup/testing/user_checks.md
+
 ## CQ-IDS-06
 @group throwaway client
 @commands `/cdevdumpicons`; a capture plan run with `-Dcdevcapture.plan=<plan>` (tools/client_capture)

@@ -1346,9 +1346,8 @@ look a 0 in one biome is not a fail by itself if the biome tag holds it (the row
 @commands LOOK (owner, 2026-11-02, `farming/crops #35`): `/fill` a 5x3 farmland bed, plant `vintagedelight:oat_seeds`, step each third with `/setblock ... vintagedelight:oat_crop[age=N]` for every age 0 to 7 (several ripe ones), screenshot side on and from above; compare with a wheat bed beside it
 @pass every stage reads as a recoloured, bushier wheat; ripe oats two blocks tall with visibly varied heights and shapes across the bed; no missing-texture cube; owner signs off on the look
 @fails `kubejs/assets/vintagedelight/blockstates/oat_crop.json` and the `oat_stage7` / `7a` / `7b` models (vintage_delight.md 4.0c)
-@jars creativecalendar creativedelight
-@draft no batch holds this row yet
-@reviewed 2026-11-20
+@superseded hand check in feature_writeup/testing/user_checks.md
+
 @@text
 @@text Results: not run yet.
 @@text
@@ -2511,9 +2510,8 @@ look the first data get shows the well's real tank keys; if they are not Tank/Fl
 @commands CR-103 by hand: a melon stem with 3 grown melons and 1 hand-placed
 @pass three bent stems, none toward the hand-placed melon; same look for pumpkin and cantaloupe stems; no missing-model cube
 @fails missing model: blockstate in `kubejs/assets` not loaded (F3+T) or property name mismatch
-@jars creativecalendar creativedelight
-@draft no batch holds this row yet
-@reviewed 2026-11-20
+@superseded hand check in feature_writeup/testing/user_checks.md
+
 @@text
 @@text Results: not run yet.
 @@text
@@ -2922,11 +2920,17 @@ reject (Unknown (item|block|block type|entity)|does not (have|accept)|Incorrect 
 @reviewed 2026-11-20
 ## CQ-PSU-02
 @group client
-@commands `/give` `the_dirty_stuff:tobacco_package`, `tobacco_leafs_package`, `dried_tobacco_leafs_package`
+@commands Tooltip of the three tobacco packages
 @pass "Tobacco Bundle", "Bundle of Tobacco Leaves", "Bundle of Dried Tobacco Leaves"
 @fails lang namespace order; a zip in options.txt
-@draft no batch holds this row yet
-@reviewed 2026-11-20
+@reviewed 2026-12-04
+@client true
+do {"macro": "clean_shot"}
+do {"tooltip_text": "the_dirty_stuff:tobacco_package", "expect": "Tobacco Bundle"}
+do {"tooltip_text": "the_dirty_stuff:tobacco_leafs_package", "expect": "Bundle of Tobacco Leaves"}
+do {"tooltip_text": "the_dirty_stuff:dried_tobacco_leafs_package", "expect": "Bundle of Dried Tobacco Leaves"}
+do {"macro": "clean_shot_end"}
+
 ## CQ-PSU-03
 @group client
 @commands hover asphalt and stone; look at placed asphalt with WTHIT
@@ -2939,15 +2943,40 @@ reject (Unknown (item|block|block type|entity)|does not (have|accept)|Incorrect 
 @commands trim one piece per kept set on an armor stand (GR-43); look at the prepared flesh item and block
 @pass trims draw on every kept set (note any that do not); prepared flesh has the pack sprite
 @fails Armor Trims custom model view; jrftl texture path
-@draft no batch holds this row yet
-@reviewed 2026-11-20
+@superseded hand check in feature_writeup/testing/user_checks.md
+
 ## CQ-PSU-05
-@group client
-@commands eat a Fruits Delight jam and the mulberry jam; honey 1:1 grid crafts (RC-176, RC-179)
-@pass empty mason jar back each time; honey crafts leave a glass bottle / mason jar
-@fails remainder not set; mixin not applied
-@draft no batch holds this row yet
-@reviewed 2026-11-20
+@group A
+@commands Bot eats a Fruits Delight jam and the mulberry jam; inventory read after each
+@pass an empty mason jar in the inventory each time
+@fails remainder not set. The honey crafts (RC-179) are SQ-PSU-07
+@reviewed 2026-12-04
+@client false
+> execute unless entity psu5 run pbot spawn psu5 30.5 -60 1000.5 minecraft:overworld survival
+sleep 3
+> pbot inv psu5 clear
+> pbot hunger psu5 2
+> pbot inv psu5 set 0 fruitsdelight:apple_jelly 1
+> pbot inv psu5 select 0
+> pbot eat psu5
+waitlog verb=pbot\.useitem bot=psu5 end=finish item=fruitsdelight:apple_jelly 30
+sleep 1
+> data get entity psu5 Inventory
+> execute if entity @a[name=psu5,nbt={Inventory:[{id:"vintagedelight:empty_mason_jar"}]}] run say PSU5 apple_jelly
+> pbot inv psu5 clear
+> pbot hunger psu5 2
+> pbot inv psu5 set 0 upgrade_aquatic:mulberry_jam_bottle 1
+> pbot inv psu5 select 0
+> pbot eat psu5
+waitlog verb=pbot\.useitem bot=psu5 end=finish item=upgrade_aquatic:mulberry_jam_bottle 30
+sleep 1
+> data get entity psu5 Inventory
+> execute if entity @a[name=psu5,nbt={Inventory:[{id:"vintagedelight:empty_mason_jar"}]}] run say PSU5 mulberry_jam_bottle
+expect \] PSU5 apple_jelly\s*$
+expect \] PSU5 mulberry_jam_bottle\s*$
+> pbot remove psu5
+reject (\[cdevtest\] .*(done=0|error=)|Unknown (item|block|block type|entity)|Incorrect argument for command|Unknown or incomplete command|That position is not loaded|No player was found)
+
 @@text
 @@text Results: not run yet.
 @@text

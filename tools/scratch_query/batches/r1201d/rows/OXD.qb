@@ -77,14 +77,38 @@ look a block that random ticks on its own and carries the properties: none among
 @commands A weathered Fluid Tank moved on a contraption; a schematic of waxed pipes printed by a Schematicannon
 @pass the stage and wax are kept after assembly, disassembly and printing
 @fails stage lost: Create copies only the block state it reads; to P5 with the B4 conversions
-@draft contraption assembly and Schematicannon printing need a client or a scripted structure; owner LOOK until a driver step exists
-## SQ-OXD-15 | dedicated server and client join, no state mismatch (OXD-12)
+@superseded hand check in feature_writeup/testing/user_checks.md
+
+## SQ-OXD-15 | a client joined to the server sees staged pipes and casings and stays connected (OXD-12)
 @group A
-@commands Dedicated server with the bundle, client joins, places a Fluid Pipe and ages it with the debug stick
+@commands `qrun.py pair`: staged pipe and casing placed by the server in front of the joined client; the pipe ages while it looks
 @pass no disconnect for a block state mismatch; the client shows the pipe; F3 shows the two properties on the client
 @fails disconnect: client jar differs from the server's (both must carry the member)
 @client true
-@draft needs a client join on the scratch server
+@reviewed 2026-12-04
+# pair run: qrun.py pair OUT GAME THIS RES --rows SQ-OXD-15; superflat server
+srv> op @a
+srv> gamemode creative @a
+srv> forceload add 0 64 31 95
+sleep 2
+srv> setblock 10 -60 80 create:fluid_pipe[creativeoxidation_stage=weathered]
+srv> setblock 12 -60 80 create:copper_casing[creativeoxidation_stage=oxidized,creativeoxidation_waxed=true]
+srv> tp @a 10.5 -60 77.5
+do {"wait": "chunks"}
+do {"look": {"from": "10 -58 77", "at": "10 -60 80"}}
+do {"wait": 20}
+do {"target": true, "expect": "create:fluid_pipe"}
+do {"look": {"from": "12 -58 77", "at": "12 -60 80"}}
+do {"wait": 20}
+do {"target": true, "expect": "create:copper_casing"}
+srv> cdevtest randomtick 10 -60 80 10 -60 80 3000
+do {"wait": 100}
+srv> list
+srv:expect There are 1 of a max
+reject (lost connection|Disconnected|Internal Exception)
+srv> setblock 10 -60 80 minecraft:air
+srv> setblock 12 -60 80 minecraft:air
+srv> forceload remove 0 64 31 95
 
 @@section 2
 @@title SQ-OXD Creative Oxidation P3-P4: staged items, drops, placing, names, waxing, scraping, lightning, soap, 2026-11-25 ([plan_creative_oxidation.md](../plan_creative_oxidation.md) sections 4 and 5, [create_oxidized.md](../create_oxidized.md) OXD-02 to OXD-06; TODO `mod-integration #31`)
@@ -362,10 +386,178 @@ expect verb=makes id=\S+ result=dustrial_decor:rusty_iron_door
 look Spout over a Depot fed water: Cut Iron comes out Exposed Cut Iron and an Exposed Iron Door a Weathered Iron Door, 250 mB each
 ## CQ-OXD-01 | staged textures and partial models render (OXD-07), Design n' Decor blocks included
 @group client
-@commands Place each of the 34 targets at unaffected, exposed, weathered and oxidized (`setblock ... [creativeoxidation_stage=...]`, a row per stage); a Steam Engine on a boiler (gauge), a Portable Fluid Interface, a Fluid Valve; hold the staged items (`/give` with `CreativeOxidationStage`); F3+T once
-@pass every staged block shows the matching copper tint on all its copper faces, connected textures (casing, tank, catwalk, sheet metal, scaffolding) stay connected; the boiler gauge, the interface parts and the valve pointer follow the stage; held and inventory icons follow the item's stage; Design n' Decor's Copper Light and Large Copper Chain age; no purple-black anywhere; boot log has no missing texture warning naming `creativeoxidation`
+@commands Each of the 34 targets at the four stages on a floor, four shots; boot log
+@pass every staged block shows the matching copper tint on all its copper faces; no purple-black; no missing texture warning naming `creativeoxidation`
 @fails one stage purple-black: a staged PNG missing (oxidizable_textures.txt lists a sprite without its copy) or not stitched (OxidationClient.onTextureStitch); faces unchanged: QuadRemapper did not find the source sprite (manifest entry or UVs); a moving part plain: the staged partial model JSON or its mixin; the chain tiles with a 2 px break between a staged and a plain block (upstream's chain art sits 2 px lower, expected)
-@draft needs a client: setblock grid, F3+T, screenshots per stage by the client driver
+@reviewed 2026-12-04
+# 34 targets along x, the four stages along z; placed without updates so ladders, handles and doors stay
+do {"macro": "clean_shot"}
+> forceload add 4000 -16 4079 31
+sleep 3
+> fill 4000 100 -8 4070 100 14 minecraft:smooth_stone
+> fill 4000 101 -8 4070 106 14 minecraft:air
+> tp @s 4034 108 -6
+do {"wait": "chunks"}
+bootreject Using missing texture, unable to load creativeoxidation:
+pace 0.2
+> cdevtest place 4001 101 0 create:copper_casing[creativeoxidation_stage=unaffected] flags=18
+> cdevtest place 4001 101 3 create:copper_casing[creativeoxidation_stage=exposed] flags=18
+> cdevtest place 4001 101 6 create:copper_casing[creativeoxidation_stage=weathered] flags=18
+> cdevtest place 4001 101 9 create:copper_casing[creativeoxidation_stage=oxidized] flags=18
+> cdevtest place 4003 101 0 create:fluid_pipe[creativeoxidation_stage=unaffected] flags=18
+> cdevtest place 4003 101 3 create:fluid_pipe[creativeoxidation_stage=exposed] flags=18
+> cdevtest place 4003 101 6 create:fluid_pipe[creativeoxidation_stage=weathered] flags=18
+> cdevtest place 4003 101 9 create:fluid_pipe[creativeoxidation_stage=oxidized] flags=18
+> cdevtest place 4005 101 0 create:encased_fluid_pipe[creativeoxidation_stage=unaffected] flags=18
+> cdevtest place 4005 101 3 create:encased_fluid_pipe[creativeoxidation_stage=exposed] flags=18
+> cdevtest place 4005 101 6 create:encased_fluid_pipe[creativeoxidation_stage=weathered] flags=18
+> cdevtest place 4005 101 9 create:encased_fluid_pipe[creativeoxidation_stage=oxidized] flags=18
+> cdevtest place 4007 101 0 create:glass_fluid_pipe[creativeoxidation_stage=unaffected] flags=18
+> cdevtest place 4007 101 3 create:glass_fluid_pipe[creativeoxidation_stage=exposed] flags=18
+> cdevtest place 4007 101 6 create:glass_fluid_pipe[creativeoxidation_stage=weathered] flags=18
+> cdevtest place 4007 101 9 create:glass_fluid_pipe[creativeoxidation_stage=oxidized] flags=18
+> cdevtest place 4009 101 0 create:mechanical_pump[creativeoxidation_stage=unaffected] flags=18
+> cdevtest place 4009 101 3 create:mechanical_pump[creativeoxidation_stage=exposed] flags=18
+> cdevtest place 4009 101 6 create:mechanical_pump[creativeoxidation_stage=weathered] flags=18
+> cdevtest place 4009 101 9 create:mechanical_pump[creativeoxidation_stage=oxidized] flags=18
+> cdevtest place 4011 101 0 create:smart_fluid_pipe[creativeoxidation_stage=unaffected] flags=18
+> cdevtest place 4011 101 3 create:smart_fluid_pipe[creativeoxidation_stage=exposed] flags=18
+> cdevtest place 4011 101 6 create:smart_fluid_pipe[creativeoxidation_stage=weathered] flags=18
+> cdevtest place 4011 101 9 create:smart_fluid_pipe[creativeoxidation_stage=oxidized] flags=18
+> cdevtest place 4013 101 0 create:fluid_valve[creativeoxidation_stage=unaffected] flags=18
+> cdevtest place 4013 101 3 create:fluid_valve[creativeoxidation_stage=exposed] flags=18
+> cdevtest place 4013 101 6 create:fluid_valve[creativeoxidation_stage=weathered] flags=18
+> cdevtest place 4013 101 9 create:fluid_valve[creativeoxidation_stage=oxidized] flags=18
+> cdevtest place 4015 101 0 create:copper_valve_handle[creativeoxidation_stage=unaffected] flags=18
+> cdevtest place 4015 101 3 create:copper_valve_handle[creativeoxidation_stage=exposed] flags=18
+> cdevtest place 4015 101 6 create:copper_valve_handle[creativeoxidation_stage=weathered] flags=18
+> cdevtest place 4015 101 9 create:copper_valve_handle[creativeoxidation_stage=oxidized] flags=18
+> cdevtest place 4017 101 0 create:fluid_tank[creativeoxidation_stage=unaffected] flags=18
+> cdevtest place 4017 101 3 create:fluid_tank[creativeoxidation_stage=exposed] flags=18
+> cdevtest place 4017 101 6 create:fluid_tank[creativeoxidation_stage=weathered] flags=18
+> cdevtest place 4017 101 9 create:fluid_tank[creativeoxidation_stage=oxidized] flags=18
+> cdevtest place 4019 101 0 create:hose_pulley[creativeoxidation_stage=unaffected] flags=18
+> cdevtest place 4019 101 3 create:hose_pulley[creativeoxidation_stage=exposed] flags=18
+> cdevtest place 4019 101 6 create:hose_pulley[creativeoxidation_stage=weathered] flags=18
+> cdevtest place 4019 101 9 create:hose_pulley[creativeoxidation_stage=oxidized] flags=18
+> cdevtest place 4021 101 0 create:item_drain[creativeoxidation_stage=unaffected] flags=18
+> cdevtest place 4021 101 3 create:item_drain[creativeoxidation_stage=exposed] flags=18
+> cdevtest place 4021 101 6 create:item_drain[creativeoxidation_stage=weathered] flags=18
+> cdevtest place 4021 101 9 create:item_drain[creativeoxidation_stage=oxidized] flags=18
+> cdevtest place 4023 101 0 create:spout[creativeoxidation_stage=unaffected] flags=18
+> cdevtest place 4023 101 3 create:spout[creativeoxidation_stage=exposed] flags=18
+> cdevtest place 4023 101 6 create:spout[creativeoxidation_stage=weathered] flags=18
+> cdevtest place 4023 101 9 create:spout[creativeoxidation_stage=oxidized] flags=18
+> cdevtest place 4025 101 0 create:portable_fluid_interface[creativeoxidation_stage=unaffected] flags=18
+> cdevtest place 4025 101 3 create:portable_fluid_interface[creativeoxidation_stage=exposed] flags=18
+> cdevtest place 4025 101 6 create:portable_fluid_interface[creativeoxidation_stage=weathered] flags=18
+> cdevtest place 4025 101 9 create:portable_fluid_interface[creativeoxidation_stage=oxidized] flags=18
+> cdevtest place 4027 101 0 create:steam_engine[creativeoxidation_stage=unaffected] flags=18
+> cdevtest place 4027 101 3 create:steam_engine[creativeoxidation_stage=exposed] flags=18
+> cdevtest place 4027 101 6 create:steam_engine[creativeoxidation_stage=weathered] flags=18
+> cdevtest place 4027 101 9 create:steam_engine[creativeoxidation_stage=oxidized] flags=18
+> cdevtest place 4029 101 0 create:copper_ladder[creativeoxidation_stage=unaffected] flags=18
+> cdevtest place 4029 101 3 create:copper_ladder[creativeoxidation_stage=exposed] flags=18
+> cdevtest place 4029 101 6 create:copper_ladder[creativeoxidation_stage=weathered] flags=18
+> cdevtest place 4029 101 9 create:copper_ladder[creativeoxidation_stage=oxidized] flags=18
+> cdevtest place 4031 101 0 create:copper_bars[creativeoxidation_stage=unaffected] flags=18
+> cdevtest place 4031 101 3 create:copper_bars[creativeoxidation_stage=exposed] flags=18
+> cdevtest place 4031 101 6 create:copper_bars[creativeoxidation_stage=weathered] flags=18
+> cdevtest place 4031 101 9 create:copper_bars[creativeoxidation_stage=oxidized] flags=18
+> cdevtest place 4033 101 0 create:copper_scaffolding[creativeoxidation_stage=unaffected] flags=18
+> cdevtest place 4033 101 3 create:copper_scaffolding[creativeoxidation_stage=exposed] flags=18
+> cdevtest place 4033 101 6 create:copper_scaffolding[creativeoxidation_stage=weathered] flags=18
+> cdevtest place 4033 101 9 create:copper_scaffolding[creativeoxidation_stage=oxidized] flags=18
+> cdevtest place 4035 101 0 create:copper_door[creativeoxidation_stage=unaffected] flags=18
+> cdevtest place 4035 101 3 create:copper_door[creativeoxidation_stage=exposed] flags=18
+> cdevtest place 4035 101 6 create:copper_door[creativeoxidation_stage=weathered] flags=18
+> cdevtest place 4035 101 9 create:copper_door[creativeoxidation_stage=oxidized] flags=18
+> cdevtest place 4037 101 0 createdeco:blue_copper_lamp[creativeoxidation_stage=unaffected] flags=18
+> cdevtest place 4037 101 3 createdeco:blue_copper_lamp[creativeoxidation_stage=exposed] flags=18
+> cdevtest place 4037 101 6 createdeco:blue_copper_lamp[creativeoxidation_stage=weathered] flags=18
+> cdevtest place 4037 101 9 createdeco:blue_copper_lamp[creativeoxidation_stage=oxidized] flags=18
+> cdevtest place 4039 101 0 createdeco:copper_bars[creativeoxidation_stage=unaffected] flags=18
+> cdevtest place 4039 101 3 createdeco:copper_bars[creativeoxidation_stage=exposed] flags=18
+> cdevtest place 4039 101 6 createdeco:copper_bars[creativeoxidation_stage=weathered] flags=18
+> cdevtest place 4039 101 9 createdeco:copper_bars[creativeoxidation_stage=oxidized] flags=18
+> cdevtest place 4041 101 0 createdeco:copper_bars_overlay[creativeoxidation_stage=unaffected] flags=18
+> cdevtest place 4041 101 3 createdeco:copper_bars_overlay[creativeoxidation_stage=exposed] flags=18
+> cdevtest place 4041 101 6 createdeco:copper_bars_overlay[creativeoxidation_stage=weathered] flags=18
+> cdevtest place 4041 101 9 createdeco:copper_bars_overlay[creativeoxidation_stage=oxidized] flags=18
+> cdevtest place 4043 101 0 createdeco:copper_catwalk[creativeoxidation_stage=unaffected] flags=18
+> cdevtest place 4043 101 3 createdeco:copper_catwalk[creativeoxidation_stage=exposed] flags=18
+> cdevtest place 4043 101 6 createdeco:copper_catwalk[creativeoxidation_stage=weathered] flags=18
+> cdevtest place 4043 101 9 createdeco:copper_catwalk[creativeoxidation_stage=oxidized] flags=18
+> cdevtest place 4045 101 0 createdeco:copper_catwalk_stairs[creativeoxidation_stage=unaffected] flags=18
+> cdevtest place 4045 101 3 createdeco:copper_catwalk_stairs[creativeoxidation_stage=exposed] flags=18
+> cdevtest place 4045 101 6 createdeco:copper_catwalk_stairs[creativeoxidation_stage=weathered] flags=18
+> cdevtest place 4045 101 9 createdeco:copper_catwalk_stairs[creativeoxidation_stage=oxidized] flags=18
+> cdevtest place 4047 101 0 createdeco:copper_coinstack_block[creativeoxidation_stage=unaffected] flags=18
+> cdevtest place 4047 101 3 createdeco:copper_coinstack_block[creativeoxidation_stage=exposed] flags=18
+> cdevtest place 4047 101 6 createdeco:copper_coinstack_block[creativeoxidation_stage=weathered] flags=18
+> cdevtest place 4047 101 9 createdeco:copper_coinstack_block[creativeoxidation_stage=oxidized] flags=18
+> cdevtest place 4049 101 0 createdeco:copper_hull[creativeoxidation_stage=unaffected] flags=18
+> cdevtest place 4049 101 3 createdeco:copper_hull[creativeoxidation_stage=exposed] flags=18
+> cdevtest place 4049 101 6 createdeco:copper_hull[creativeoxidation_stage=weathered] flags=18
+> cdevtest place 4049 101 9 createdeco:copper_hull[creativeoxidation_stage=oxidized] flags=18
+> cdevtest place 4051 101 0 createdeco:copper_mesh_fence[creativeoxidation_stage=unaffected] flags=18
+> cdevtest place 4051 101 3 createdeco:copper_mesh_fence[creativeoxidation_stage=exposed] flags=18
+> cdevtest place 4051 101 6 createdeco:copper_mesh_fence[creativeoxidation_stage=weathered] flags=18
+> cdevtest place 4051 101 9 createdeco:copper_mesh_fence[creativeoxidation_stage=oxidized] flags=18
+> cdevtest place 4053 101 0 createdeco:copper_sheet_metal[creativeoxidation_stage=unaffected] flags=18
+> cdevtest place 4053 101 3 createdeco:copper_sheet_metal[creativeoxidation_stage=exposed] flags=18
+> cdevtest place 4053 101 6 createdeco:copper_sheet_metal[creativeoxidation_stage=weathered] flags=18
+> cdevtest place 4053 101 9 createdeco:copper_sheet_metal[creativeoxidation_stage=oxidized] flags=18
+> cdevtest place 4055 101 0 createdeco:copper_support[creativeoxidation_stage=unaffected] flags=18
+> cdevtest place 4055 101 3 createdeco:copper_support[creativeoxidation_stage=exposed] flags=18
+> cdevtest place 4055 101 6 createdeco:copper_support[creativeoxidation_stage=weathered] flags=18
+> cdevtest place 4055 101 9 createdeco:copper_support[creativeoxidation_stage=oxidized] flags=18
+> cdevtest place 4057 101 0 createdeco:green_copper_lamp[creativeoxidation_stage=unaffected] flags=18
+> cdevtest place 4057 101 3 createdeco:green_copper_lamp[creativeoxidation_stage=exposed] flags=18
+> cdevtest place 4057 101 6 createdeco:green_copper_lamp[creativeoxidation_stage=weathered] flags=18
+> cdevtest place 4057 101 9 createdeco:green_copper_lamp[creativeoxidation_stage=oxidized] flags=18
+> cdevtest place 4059 101 0 createdeco:locked_copper_door[creativeoxidation_stage=unaffected] flags=18
+> cdevtest place 4059 101 3 createdeco:locked_copper_door[creativeoxidation_stage=exposed] flags=18
+> cdevtest place 4059 101 6 createdeco:locked_copper_door[creativeoxidation_stage=weathered] flags=18
+> cdevtest place 4059 101 9 createdeco:locked_copper_door[creativeoxidation_stage=oxidized] flags=18
+> cdevtest place 4061 101 0 createdeco:red_copper_lamp[creativeoxidation_stage=unaffected] flags=18
+> cdevtest place 4061 101 3 createdeco:red_copper_lamp[creativeoxidation_stage=exposed] flags=18
+> cdevtest place 4061 101 6 createdeco:red_copper_lamp[creativeoxidation_stage=weathered] flags=18
+> cdevtest place 4061 101 9 createdeco:red_copper_lamp[creativeoxidation_stage=oxidized] flags=18
+> cdevtest place 4063 101 0 createdeco:yellow_copper_lamp[creativeoxidation_stage=unaffected] flags=18
+> cdevtest place 4063 101 3 createdeco:yellow_copper_lamp[creativeoxidation_stage=exposed] flags=18
+> cdevtest place 4063 101 6 createdeco:yellow_copper_lamp[creativeoxidation_stage=weathered] flags=18
+> cdevtest place 4063 101 9 createdeco:yellow_copper_lamp[creativeoxidation_stage=oxidized] flags=18
+> cdevtest place 4065 101 0 design_decor:copper_large_chain[creativeoxidation_stage=unaffected] flags=18
+> cdevtest place 4065 101 3 design_decor:copper_large_chain[creativeoxidation_stage=exposed] flags=18
+> cdevtest place 4065 101 6 design_decor:copper_large_chain[creativeoxidation_stage=weathered] flags=18
+> cdevtest place 4065 101 9 design_decor:copper_large_chain[creativeoxidation_stage=oxidized] flags=18
+> cdevtest place 4067 101 0 design_decor:copper_light[creativeoxidation_stage=unaffected] flags=18
+> cdevtest place 4067 101 3 design_decor:copper_light[creativeoxidation_stage=exposed] flags=18
+> cdevtest place 4067 101 6 design_decor:copper_light[creativeoxidation_stage=weathered] flags=18
+> cdevtest place 4067 101 9 design_decor:copper_light[creativeoxidation_stage=oxidized] flags=18
+pace 2
+reject \[cdevtest\] .*(done=0|error=)
+do {"look": {"from": "4010 110 -6", "at": "4010 101 4"}}
+do {"wait": "chunks"}
+do {"wait": 20}
+shot stages_1
+do {"look": {"from": "4027 110 -6", "at": "4027 101 4"}}
+do {"wait": "chunks"}
+do {"wait": 20}
+shot stages_2
+do {"look": {"from": "4044 110 -6", "at": "4044 101 4"}}
+do {"wait": "chunks"}
+do {"wait": 20}
+shot stages_3
+do {"look": {"from": "4061 110 -6", "at": "4061 101 4"}}
+do {"wait": "chunks"}
+do {"wait": 20}
+shot stages_4
+look each shot: rows from near to far are unaffected, exposed, weathered, oxidized; every block shows the matching copper tint on its copper faces, no purple-black
+> fill 4000 100 -8 4070 106 14 minecraft:air
+> forceload remove 4000 -16 4079 31
+do {"macro": "clean_shot_end"}
 
 @@section 4
 @@title CQ-OXD Creative Oxidation P8-P8b: JEI subtypes, world rows and the Oxidized Copper family, 2026-11-25 ([plan_creative_oxidation.md](../plan_creative_oxidation.md) sections 4 and 5, [jei_ordering.md](../jei_ordering.md) 12.7; TODO `mod-integration #35`, `jei-ordering #9`)

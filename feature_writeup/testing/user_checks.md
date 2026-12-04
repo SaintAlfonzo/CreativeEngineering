@@ -198,6 +198,7 @@ writeup's test list and here, under its family. Ids: writeup tests `PREFIX-NN`, 
 - **RC-79** Orange and lemon jam from slices (reworked 2026-11-02): JEI orange jam -> R: the pot recipe cycles Orange / Orange Slice in both fruit slots (mason jar container), no separate 4-slice recipe; the heated mixing recipe the same. Lemon jam: both lemon slots cycle Lemon / Lemon Slice, the extra Lemon Slice slot stays; no 5-slice recipe. Cook 2 Orange Slices + Sugar + Lemon Slice in the pot: Orange Jam. | [recipes_cooking.md](../recipes_cooking.md)
 - **RC-80** FD ids and crab bars: JEI grilled salmon, bacon and eggs, salmon roll, cod roll -> one shapeless recipe each under `farmersdelight:` (F3 + advanced tooltips show the id), plus the sequenced assembly; crab bars: shapeless `creativeengineering:shapeless/crab_bars_manual_only` (2), not offered by a Create mixer. | [recipes_cooking.md](../recipes_cooking.md)
 - **RC-82** Culture in the cooking pot: JEI beef culture -> U: a cooking pot recipe beef culture + bone meal + cooking oil -> 3 beef cultures (`creativedelight:farmersdelightcooking/beef_culture_cooking`); same for the other 6 cultures. Cook one on a lit stove -> 3 cultures. | [recipes_cooking.md](../recipes_cooking.md)
+- **CQ-PJL-07** hold and place (4 each) the ten jam jars and the honey, apple sauce, nut mash, nut milk, relish and vinegar jars; place a few Fruits Delight jam jars, the pepper jam block and the jello block; hold a bowl of pepper jello -> items and placed insides match the approved art, pepper and jello blocks have the even gradient; Fruits Delight jars show their jam color, no purple-black | [placeable_food.md](../placeable_food.md)
 
 ## Creative Delight Members (creative_delight)
 
@@ -223,6 +224,9 @@ writeup's test list and here, under its family. Ids: writeup tests `PREFIX-NN`, 
 ## Rustic Delight Member (creative_delight)
 
 - **CQ-RDB-01** Creative tab and JEI for Rustic: peppers (nine colors), pancake plates, syrup, coffee, cotton; place each flavored pancake on a Brewin' coaster; hover items with FD tooltips (syrup, pumpkin, cherry blossom tea) -> LOOK: textures and names as before; the six pancake recolours (as in 1.2.02); coaster pancakes render (no magenta cube); `grep "coaster/pancake" logs/latest.log` empty | `creativedelight/members #55`
+- **SQ-RD-12** Creative tab: Pale Bell Pepper Seeds, Pancakes, Coffee Cheesecake, giant pepper; mod list -> textures fine; "Cotton", "Cotton Crate"; "Rustic Delight (Creative Delight)"; no Fruit Beignet. | [rustic_delight.md](../rustic_delight.md)
+- **SQ-RD-29** Look at pancake stacks (1, 6, 12), medleys per serving, cheesecake slices, the 9 giant peppers; hover the effect-clearing coffees -> every state textured; "Clears 1 Effect". | [rustic_delight.md](../rustic_delight.md)
+- **SQ-RD-30** JEI uses of a giant pepper and a red slice -> the 3x3 craft, the cutting recipe and the roll show (food values are scratch SQ-RD-21). | [rustic_delight.md](../rustic_delight.md)
 
 ## Creative Delight Swappers (creative_delight)
 
@@ -242,6 +246,7 @@ writeup's test list and here, under its family. Ids: writeup tests `PREFIX-NN`, 
 - **CQ-CMP-33** Client; look at an ancient corpse (`/locate` or SQ-LOOT-07's setup); put two cookie-family items in one Supplementaries jar; open the JEI world tab Sample Syringe -> the corpse reads "Ancient Corpse" (or "Ancient Remains") in the kill reply and in the WTHIT tooltip name (shots); the two cookies share the jar (Creative Delight's `jar_family/` tags still count); the Sample Syringe tab shows the syringe as icon and catalyst | `creative-compat-publish #22`
 - **CQ-CMP-36** Client, survival; place `trashcans:item_trash_can`; right-click it with an empty hand and again holding a stack; shift-click a stack and drag a second one in; close; reopen -> a three-row chest screen titled "Trash Can" opens both times (holding an item does not place it); shift-click moves the stack in; after closing and reopening the 27 slots are empty and the items are gone from the inventory and the ground; a held cursor stack at close goes back to the inventory, not deleted | `creative-compat-publish #23`
 - **CQ-CMP-37** Client; sneak right-click the Item Trash Can with an empty hand; right-click the Ultimate, Liquid and Energy Trash Cans -> sneak opens the mod's own filter screen (one item filter slot, whitelist button); the other three cans open their usual screens with and without sneak | `creative-compat-publish #16`
+- **CQ-PA-02** (owner) with the test zip of SQ-PA-03 in the client's own config (single player), open the painting screen's Datapacks page and search `afternoon` -> Afternoon is solid magenta | [immersive_paintings.md](../immersive_paintings.md)
 
 ## Creative Brewing (creative_mods)
 
@@ -317,10 +322,12 @@ writeup's test list and here, under its family. Ids: writeup tests `PREFIX-NN`, 
 - **CQ-LTP-17** full pack client: F3+T; grep latest.log for `Loading tips:`; then a client with Creative Common and no pack folder tips (no `kubejs/assets/creativetips`): F3+T, same grep -> full pack: `Loading tips: 213 tips from 3 files (210 replaced, 319 removed, 0 id clashes, 0 unmatched ids)`; Common alone: `396 tips from 2 files (0 replaced, 136 removed, 0 id clashes, 0 unmatched ids)`; no Mace, Trial Chamber or Breeze tip in either | `creative-common-publish #15`
 - **CQ-MELT-02** hover salt blocks and ice items with Compat installed -> the gray "Saltable" line shows on saltable items (text, not the raw key `creativecompat.tooltip.saltable`) | `creative-common-publish #17`
 - **CQ-SNP-01** survival in a client: fill a sack with 3 kinds, sneak right-click it empty-handed, hover the item; right-click a placed sack without sneaking; on a dedicated server with a second player's FTB Chunks claim, sneak right-click a sack inside it -> the tooltip lists the 3 kinds; the unsneaked click opens the sack's screen; in the foreign claim nothing happens and the sack stays | `creative-common-publish #17`
+- **CQ-CCO-02** Armor Trims smithing table with a template and armor; open the creative inventory; walk through a Nether portal with a Heartstone effect in view -> no stall on the trims list, portal and Heartstone draw together without a crash. | [creative_engineering.md](../creative_engineering.md)
 
 ## Dairy, Fats and Batter (dishes_and_ingredients)
 
 - **CQ-FO-64** creative and survival; craft a lamp and hover it; place and light it, set `burnTicks` to 1 and `tankMb` to 100 in the config to watch it run out; refill with a Whale Oil bottle; break it with oil left and hover the dropped item; try a second bottle on a full lamp -> a crafted lamp reads "Oil: 1000 / 1000 mB"; lit, it goes out (light 0) when the oil reaches 0 and flint and steel then does nothing; a bottle adds 250 mB (glass bottle back, not in creative) and is refused when it does not fit; the broken lamp's item shows the oil it had and places with it | `dairy-fats-and-batter #1`
+- **CQ-FO-63** At night, place a Whale Oil Lamp on the ground and one hanging, light them -> both look like a vanilla lantern and light up like one. | [food.md](../food.md)
 
 ## Dish Merges (dishes_and_ingredients)
 
@@ -365,6 +372,7 @@ writeup's test list and here, under its family. Ids: writeup tests `PREFIX-NN`, 
 ## Meal Rules and Feasts (dishes_and_ingredients)
 
 - **RC-49** Tame a mantis shrimp, give it rice, stand it by a furnace: the stack turns into shrimp fried rice; the tooltip line and the JEI page show. | [dishes_meals.md](../briefs/dishes_meals.md)
+- **CQ-FF-06** Place a Cheese Popcorn Box and take its four servings -> it looks like Corn Delight's popcorn box and shrinks per serving (the items are scratch SQ-FF-31). | [seasonings.md](../seasonings.md)
 
 ## Pizza, Pasta and Pancakes (dishes_and_ingredients)
 
@@ -414,6 +422,8 @@ writeup's test list and here, under its family. Ids: writeup tests `PREFIX-NN`, 
 - **CR-76** Seasons [game]: in winter (`/season set mid_winter`) in plains, a melon stem with one melon and `randomTickSpeed` 100: extra melons still grow, but slower than the same stem in mid summer (melon is warm wet: winter off, summer fertile; §2.12.1). WTHIT on the attached stem shows red "Offseason here: grows slower". | [crops.md](../crops.md)
 - **CR-88** White strawberries: plant a strawberry bush at Y 192 or higher (or find one on a highland peak) and let it ripen -> white strawberries; one at Y 150 -> red. The White Strawberries tooltip names Y 192. | [crops.md](../crops.md)
 - **CR-97** Reload [game]: move `minecraft:wheat` from temperate to cold in crop_seasons.json, `/reload`: wheat seeds tooltip and WTHIT change to the cold lines without a restart. Put it back, `/reload`. | [crops.md](../crops.md)
+- **CQ-PSD-09** Grow a bed of Vintage Delight oats beside a bed of wheat, look at every stage -> bushier, recolored wheat; ripe oats two blocks tall with varied heights and shapes | [vintage_delight.md](../vintage_delight.md)
+- **CQ-PSF-01** Melon, pumpkin and cantaloupe stem with 3 grown fruits and 1 placed by hand -> three bent stems, none toward the placed fruit | [crops.md](../crops.md)
 
 ## Composting (farming)
 
@@ -514,6 +524,22 @@ writeup's test list and here, under its family. Ids: writeup tests `PREFIX-NN`, 
 - **ROLL-23** JEI uses of Cooked Nether Wart; `/dumptags` item `creativedelight:food_type/cooked/veggie` -> Nether Roll only (and its can); not in the cooked-vegetable tag; the can still crafts | [roll_delight.md](../roll_delight.md)
 - **ROLL-26** JEI uses of the Golden Roll Slice -> cutting result only; no gilding recipe with the slice as base or result | [roll_delight.md](../roll_delight.md)
 - **ROLL-27** JEI search "canned" for any roll, slice or medley -> none | [roll_delight.md](../roll_delight.md)
+- **CQ-FDI-01** Food Dictionary uneaten pages with client config `uneatenSort` MOD_NAME, NAME, EASIEST, HARDEST (reopen the book each time) -> by mod then A-Z; A-Z; simple foods first; complex foods first. | [food_dictionary.md](../food_dictionary.md)
+- **CQ-RPI-05** Slot an effect with 2 unlocked levels (Haste at diversity 65); press - and + -> the level changes at once, no diversity change, no message | [raspberry_pie.md](../raspberry_pie.md)
+- **CQ-RPI-18** Slot Regeneration I, take damage, drink milk twice, fill another slot -> the hearts keep their steady 2.5 s heal rhythm all the while | [raspberry_pie.md](../raspberry_pie.md)
+- **CQ-RPI-21** (owner) Around a ladder step, alternate a repeated food and a new food 10 times -> is the gained / lost flicker acceptable? | [raspberry_pie.md](../raspberry_pie.md)
+- **CQ-RPI-22** While a jukebox "Now playing" line shows, gain a diet bonus -> its line waits until the other is gone | [raspberry_pie.md](../raspberry_pie.md)
+- **CQ-RPI-23** Speed in slot 1, then reach diversity 30 (permanent Speed I), then fall below it -> yellow "Your slotted Speed I is covered ..." line, Speed hidden from the picker; on losing the permanent one the slot is back; losing the slot while the permanent one is on gives the yellow "sustained" line | [raspberry_pie.md](../raspberry_pie.md)
+- **CQ-RPI-24** Change an effect when that drops diversity below the changed slot's own milestone -> allowed; the panel says the slot switches off; the new choice is stored grayed | [raspberry_pie.md](../raspberry_pie.md)
+- **CQ-RPI-27** Lava Walker: stand on lava without and with Fire Resistance -> burns like a magma block without it, no damage with it; falling into lava burns as usual | [raspberry_pie.md](../raspberry_pie.md)
+- **CQ-RPI-28** Slot Shrinking and stand in a 1-block-high gap for 40 s, drink milk -> no suffocation damage, no push out of the gap | [raspberry_pie.md](../raspberry_pie.md)
+- **CQ-RPI-45** Client config `[icons]` `permanentBuff = ["minecraft:diamond"]`, `slot = ["minecraft:item_frame"]`, `unlock` starting with a missing id and then an Awkward Potion; restart; Diet Ladder page -> diamond, item frame and Awkward Potion icons | [raspberry_pie.md](../raspberry_pie.md)
+- **CQ-RPI-76** Fleet-Footed, sprint-jump; then Creative Compat `[fleet_footed] fov = 1.0` -> at 0.25 the view widens only slightly more than sprinting; at 1.0 the full jump | [raspberry_pie.md](../raspberry_pie.md)
+- **CQ-RPI-78** Leaf Piercing: arrows, a bolt and a trident through an oak and a birch canopy -> that tree's leaf particles where each enters, a thin trail until it lands; without the effect they stop at the leaves | [raspberry_pie.md](../raspberry_pie.md)
+- **CQ-RPI-80** Lava Walker and Fire Resistance: walk onto lava, hold crouch, release -> stays on the surface, sinks, rises again | [raspberry_pie.md](../raspberry_pie.md)
+- **CQ-RPI-88** `/solrp diversity set @s 50`; slots with Refreshing and Sweetening, then Stimulation -> Stimulation (unlock 45, "Slowness and Mining Fatigue immunity") replaces both; switching it off leaves no effects | [raspberry_pie.md](../raspberry_pie.md)
+- **SQ-RPI-15** Diversity 81 (permanent Invisibility): off at first; switch it on in the Diet Bonuses screen; relog; die -> on after both; after `/solrp reset @s` and 81 again it starts off | [raspberry_pie.md](../raspberry_pie.md)
+- **CQ-GLD-02** eat a golden and an enchanted golden chorus fruit with a second player watching -> the teleport sound plays twice (normal and golden jump); neither player rubber-bands | [golden_food.md](../golden_food.md)
 
 ## Placeable Food (food_rules)
 
@@ -527,6 +553,7 @@ writeup's test list and here, under its family. Ids: writeup tests `PREFIX-NN`, 
 - **PL-08** Not tagged: hover a Handcrafted plate and the Food Plate item. -> No placeable line; the Food Plate still shows its name. Carrot and Sweet Berries show only "Placeable on a coaster" (2026-10-25). | [placeable_food.md](../placeable_food.md)
 - **PL-10** Tableware on a coaster (2026-11-22): put a Wood Cup, Milk Tankards, a Goblet and Venthyr Tea Cups on a coaster. -> Each shows as its own small 3D model, four to a coaster, and a right click takes them back. A Wood Cup's tooltip has "Placeable on a coaster"; a Handcrafted plate has no placeable line and the coaster refuses it. Queue SQ-PL-01 (tags), CQ-PL-02. | [placeable_food.md](../placeable_food.md)
 - **PL-11** Pies once (2026-11-30): hover Apple Pie, Chocolate Pie, Sweet Berry Pie and Pumpkin Pie. -> One "Placeable" line each, right under the name (Delightful's second line is gone). With `[qol] placeableTooltips` off, Delightful's own gray italic "Placeable" shows instead. Queue CQ-PL-03. | [placeable_food.md](../placeable_food.md)
+- **CQ-DDP-01** Use an axe on a plated hamburger, then a Food Plate; sneak and use an empty hand on 3 stacked cookies; place a stew on a fence, a slab and a Kitchen Counter -> plate drops, then returns; cookies come back; a wooden leg on fence and slab only (DDP-04 to DDP-08). | [display_delight.md](../display_delight.md)
 
 ## Seasoning (food_rules)
 
@@ -574,6 +601,8 @@ writeup's test list and here, under its family. Ids: writeup tests `PREFIX-NN`, 
 - **GR-42** JEI chain vanilla -> dragon rod, one recipe per step; an enchanted diamond rod keeps its enchantments through netherite and dragon; the dragon rod repairs itself (autorepair). | [gear_tuning.md](../briefs/gear_tuning.md)
 - **GR-43** Trims on standard armor only (2.10): smithing table with a trim template and a material: an iron chestplate takes the trim; an Immersive Armors chestplate, a Wardrobe hat and a Create backtank give no result. JEI trim pages list only the kept sets. One trimmed piece per kept set on an armor stand: the trim draws on the model (note any set where it does not). | [gear_tuning.md](../gear_tuning.md)
 - **GR-45** End gear config (`gear/tuning #12`): `/reload` with the shipped toml -> no `[NCH.cfg] no... ECHO_`, `DRAGON_`, `FELSIC_INGOT` or `AIR_BRAKE` warning and no `overridden` line for them. Set `[crafting.dragon_helmet] loops = 3` and `[crafting.echo_sword] lavaMb = 500`, `/reload` -> two `overridden` lines; JEI shows 3 loops and 500 mB lava. Put them back (SQ-GR-45). | `gear/tuning #12`
+- **CQ-OLD-06** Set `useDurationTicks = 40`, restart, hold the air brake while gliding -> note whether it keeps braking past 2 seconds (GR-28; armor effects are AE-01 and on, the Trinket Case FX-21). | [gear_tuning.md](../gear_tuning.md)
+- **CQ-PSU-04** Put one trimmed piece of each kept armor set on a stand; look at the prepared flesh item and block -> trims draw on every set (note any that do not); flesh has the pack texture | [gear_tuning.md](../gear_tuning.md)
 
 ## Camera Bags (gear_and_combat)
 
@@ -613,6 +642,7 @@ writeup's test list and here, under its family. Ids: writeup tests `PREFIX-NN`, 
 - **JC-32** berries listed (2026-10-31): restart with the new Creative Common jar. JEI search "sweet berries" shows Sweet Berries and Sweet Berry Pips as two entries; "glow berries" shows Glow Berries and Glow Berry Pips. The creative Food tab has Sweet Berries and Glow Berries once each (no doubled pips). Wheat Seeds, Carrot, Potato, Melon Seeds still show once. | [jei_coverage.md](../jei_coverage.md)
 - **JC-33** orphan items shown (2026-11-20, `jei/jei-coverage #29`): restart with the new Creative Common jar. JEI and the Farmer's Delight creative tab show Maple Glazed Bacon, Cherry Cookie, Duck Fillet, Cooked Duck Fillet and Duck Noodles; Escargot and Maple Cookie are in neither. Queue: CQ-JC-02. | `jei/jei-coverage #29`
 - **JC-34** `/dumpnotab` (2026-11-20): writes `kubejs/exported/items/no_tab.json`; the five above have `listed` true and a tab; `python3 tools/no_tab_report.py` rewrites section 5.4's table from it. Queue: SQ-JC-01. | [jei_coverage.md](../jei_coverage.md)
+- **SQ-CDQ-08** JEI info tab of truffle, morel and cleaned cap; set `jeiInfoPages = false`, F3+T -> the three pages first; none after. | [creative_delight.md](../creative_delight.md)
 
 ## Effect Text (interface_and_jei)
 
@@ -679,6 +709,7 @@ writeup's test list and here, under its family. Ids: writeup tests `PREFIX-NN`, 
 - **TO-03** Exposure hints: set `attachments_show_info_toast = true` in `exposure-client.toml`, open a camera's attachments screen -> no hint toast. Develop film in the lightroom -> no "develop film" toast. | [toasts.md](../toasts.md)
 - **TO-05** Switch back on: set `[toasts] tutorial = true`, repeat TO-02 -> the movement toast shows; set it back to `false`. | [toasts.md](../toasts.md)
 - **TO-06** Other toasts still show: press Ctrl+B twice (narrator toast), finish a long AE2 autocraft, complete an FTB quest task -> each toast shows. | [toasts.md](../toasts.md)
+- **CQ-CHK-01** (owner) Press `/` 30 times to open chat (Escape between), slowly and fast, then T 30 times; type and hold `/` in an open chat; rebind Command to `.` -> always a single `/` (T: an empty box); a typed `/` appears and repeats when held; `.` opens chat with `/` and no `.`. | [fixes_compat.md](../fixes_compat.md)
 
 ## JEI Tabs (interface_and_jei)
 
@@ -699,6 +730,9 @@ writeup's test list and here, under its family. Ids: writeup tests `PREFIX-NN`, 
 - **JW-25** Jar icon: Jar Storage shows the jar with a small faucet in the category list and tab header. | [jei_world_tabs.md](../jei_world_tabs.md)
 - **JW-25** (proposed) both jar tabs show the new icon in the category list and the tab header. | [jei_jei-coverage.md](../briefs/jei_jei-coverage.md)
 - **JW-26** Text: Knife and Machete Drops on a cheese wheel reads "Cut with a knife; drops itself otherwise."; Grass Drops "Cut with shears."; the lava tab is titled Lava Interactions; the Burning notes fit (no cut text); joined notes read as sentences (a full stop between notes). | [jei_world_tabs.md](../jei_world_tabs.md)
+- **JW-20** Uses of Soap -> a "washes the dye out" glass row cycling all 16 colors; an oxidized copper row ("takes off wax and all oxidation"). | [jei_world_tabs.md](../jei_world_tabs.md)
+- **JW-10** Uses of Honey Bottle -> Jar Storage "1 of 12" with honey 250 mB, Jar Fluids pouring a honey jar into a glass bottle; water blue, honey golden, lava orange. Uses of Cookie -> the cookie family row. Uses of Faucet -> beehive and water cauldron rows. | [jei_world_tabs.md](../jei_world_tabs.md)
+- **JC-30** Tipped Arrows, Potion Buckets and Seasoning pages -> the same arrow as Feast Plating; input, arrow and output slots line up, no overlap. | [jei_coverage.md](../jei_coverage.md)
 
 ## JEI Ordering (interface_and_jei)
 
@@ -749,6 +783,9 @@ writeup's test list and here, under its family. Ids: writeup tests `PREFIX-NN`, 
 - **TT-43** Botany Pots: hover a terracotta, a concrete and a hopper botany pot -> "Useful for flowers, not great for crops" on each ([botany_pots.md](../botany_pots.md)). | [tooltips.md](../tooltips.md)
 - **TT-44** Pot soil speed: hover Rich Soil and Rich Soil Farmland -> "Growth speed in Botany Pots +10%" and "Does not change yield"; Fertile Soil -> "+20%" and the same second line (CQ-SY-22, [botany_pots.md](../botany_pots.md) 3). | [tooltips.md](../tooltips.md)
 - **TT-45** Palette switch: with `[tooltips] paletteDemo = false` in `creativecommon-common.toml`, restart the client and hover White Wool and White Concrete -> no palette lines. Set it to `true`, restart -> White Wool shows Normal to Engineering, White Concrete Black to White, each in its color. (CQ-TT-04) | [tooltips.md](../tooltips.md)
+- **SQ-CDQ-04** Hover a placeable food, a plate food and a coaster drink; set `placeableTooltips = false`, F3+T -> pack lines first; gone after, Display Delight's own lines back. | [creative_delight.md](../creative_delight.md)
+- **CQ-LTP-06** `[loading_tips] enabled = false` in `config/creativecommon-client.toml`, load a world -> no tip bar; set it back | [loading_tips.md](../loading_tips.md)
+- **LTP-15** Load worlds and read about 20 tips in the bar -> each is in loading_tips_list.md, none is cut off | [loading_tips_audit.md](../loading_tips_audit.md)
 
 ## Names (interface_and_jei)
 
@@ -778,6 +815,10 @@ writeup's test list and here, under its family. Ids: writeup tests `PREFIX-NN`, 
 - **WL-23** Cauldrons: a dyed water cauldron two-thirds full -> "Level: 2 / 3"; a vanilla water cauldron -> only WTHIT's fluid bar, no Level line; a Fruits Delight juice cauldron and a powder snow cauldron -> Level lines. | [wthit_lines.md](../wthit_lines.md)
 - **WL-37** Silk Touch tag: after `/reload`, no `[wthit-silk-touch]` error in `logs/latest.log`. Look at glass, ice, a grass block, iron ore and stone -> a Silk Touch book and "Needs Silk Touch"; dirt, oak log, oak leaves and an iron block -> no line. | [wthit_lines.md](../wthit_lines.md)
 - **WL-41** Barriers, operator: as an op (or single player with cheats), `/setblock ~ ~ ~2 minecraft:barrier`, look at it -> WTHIT shows "Barrier". Same for `structure_void`. | [wthit_lines.md](../wthit_lines.md)
+- **SQ-CDQ-07** WTHIT on hemp, a salmonberry bush, a Veggies crop; set `wthitCropLine = false`, restart -> "Growth" line first; gone after. | [creative_delight.md](../creative_delight.md)
+- **CQ-WT-02** Look at wheat in mid spring and mid winter in plains, then under greenhouse glass -> "Fertile: Spring", "Offseason: Winter, Dry"; green "Fertile here" in spring, red "Offseason here" in winter, gone under glass (WL-39, WL-40). | [wthit_lines.md](../wthit_lines.md)
+- **CQ-WT-01** Look at glass holding a Silk Touch pickaxe, then a plain one -> the Silk Touch line goes, then is back (WL-38). | [wthit_lines.md](../wthit_lines.md)
+- **CQ-WT-03** On a server, look at a barrier and a structure void; `/deop` yourself, then `/op` -> hidden after deop, shown again without a relog (WL-42). | [wthit_lines.md](../wthit_lines.md)
 
 ## Jars (items_and_blocks)
 
@@ -790,6 +831,7 @@ writeup's test list and here, under its family. Ids: writeup tests `PREFIX-NN`, 
 
 - **CQ-NS-02** NS-01 to NS-05 (chest menu, sheet and lamp unchanged) -> as written in furniture_storage.md | `blocks/framed-and-decor #12`
 - **CQ-TT-06** Resource pack `Copycat Framed Block` enabled (it is in the pack's default list); F3+T; hover a Framed Slab, a Framed Chest and the Framed Hammer in JEI; place a Framed Chest and open it -> names read Framed Slab, Framed Chest, Framed Hammer (no "Copycat" in any framed name or the chest title); the framed blocks still wear the Copycat textures | `blocks/framed-and-decor #2`
+- **CQ-BPT-02** (owner) Loom a bed-sized banner with a Botania (Tiny Potato), Immersive Engineering (Hammer), Buzzier Bees (Honeycomb) and Neapolitan (Chimpanzee) pattern; apply each to a Bedspreads bed and to a Customizable Elytra (wear it, F5) -> each pattern shows on the quilt and on both wings, placed like the mods' own patterns. | [fixes_compat.md](../fixes_compat.md)
 
 ## New Blocks (items_and_blocks)
 
@@ -800,6 +842,7 @@ writeup's test list and here, under its family. Ids: writeup tests `PREFIX-NN`, 
 - **CQ-LB-01** (also LB-01, LB-02) run LB-01, LB-02, LB-07 to LB-11: JEI "lunchbox"; hover each tier; smith an empty Copper Lunchbox onto an Iron one; Lunchbag + a berry basket; Copper + red dye, then + blue; dye a skinned box; Soap twice -> LOOK: names and textures per LB-01; `Slots: 5 / 9 / 14 / 18`; skin, basket look, dye mixes on the base only, soap removes the dye first, then the skin | `items/storage-and-item-loss #9`
 - **LB-09** Dye: Copper Lunchbox + red dye -> red base, dark outline and gold latches unchanged; + blue dye again -> mixed color like leather armor; tooltip "Dyed". Basket-skinned box + dye -> no result. | [lunchboxes.md](../lunchboxes.md)
 - **LB-15** Food only: a pumpkin pie, an apple pie and a stick are refused by the screen and by a script insert through the item handler; cooked beef goes in both ways (SQ-PS15-13). | [lunchboxes.md](../lunchboxes.md)
+- **CQ-IDS-05** on the pack's server: use the stepstool key on a stepstool; scroll a sack bundle's selection -> the stool works, the sack selection moves, no disconnect | [creative_split.md](../creative_split.md)
 
 ## Block and Gear Art (items_and_blocks)
 
@@ -823,6 +866,11 @@ writeup's test list and here, under its family. Ids: writeup tests `PREFIX-NN`, 
 - **KT-22** Wood racks: JEI lists 20 spice racks and 20 tool racks in CfB's tab; 2 oak slabs in a row craft an Oak Spice Rack (not CfB's Spice Rack), 2 slabs of a wood with no rack (e.g. Quark's Blossom) still craft CfB's Spice Rack; 3 Crimson slabs over 2 iron nuggets -> Crimson Tool Rack; 2 rubberwood planks -> Rubberwood Spice Rack. Place one of each on a wall facing all four ways: drawn in its wood with no purple-black, an axe breaks it fast and it drops itself. | [kitchen.md](../kitchen.md)
 - **KT-25** Wood fruit baskets: JEI lists 20 fruit baskets; oak slab, any pressure plate, oak slab -> Oak Fruit Basket (not CfB's); a Quark Blossom slab version still crafts the plain one; rubberwood planks + plate -> Rubberwood Fruit Basket. Place one: drawn in its wood, axe breaks it and it drops itself; put fruit in, open, relog: contents kept, renderer shows them. | [kitchen.md](../kitchen.md)
 - **STL-04** slot: the Curios screen has a Feet slot (boots icon, "Feet"); a stepstool goes in, other items do not. | [stepstool.md](../stepstool.md)
+- **CQ-DEP-01** Put a Brewin' coaster with two drinks on a Cooking for Blockheads counter -> the coaster sits on the counter top, the drinks on it. | [kitchen.md](../kitchen.md)
+- **CQ-FCB-06** Hang a skillet on all four wall faces; hold raw food next to it -> handle up, flush on the wall, textures fine, the food does not cook. | [kitchen.md](../kitchen.md)
+- **CQ-FAU-01** Put a faucet on the side of a Supplementaries jar, a Kettle and a Cooking Pot -> the faucet touches each side, no gap. | [kitchen.md](../kitchen.md)
+- **CQ-FAU-02** Open a faucet over a carpet, a Cooking Pot, a Kettle, a full block and air -> the stream ends on top of each of them; full length over air. | [kitchen.md](../kitchen.md)
+- **CQ-NEW-05** Place a two-high fridge; plates, plated food and coasters on a Kitchen Counter and Corner -> the fridge fills its block with a white top; everything sits on the counter top. | [kitchen.md](../kitchen.md)
 
 ## Canning (kitchen_and_cooking)
 
@@ -838,6 +886,7 @@ writeup's test list and here, under its family. Ids: writeup tests `PREFIX-NN`, 
 - **CP-19** new cans: every can of the 2026-10-21 build shows its family sprite (no purple/black) and its JEI recipe; startup log `[cans] registered 228 generated cans`; server log has no `[canning]... skipped` line. | [can_parity.md](../can_parity.md)
 - **CP-22** removed: Canned Food and the Hot Hot Hotpot are hidden in JEI; a butcher (any level) never offers Canned Food; the butcher's other trades are still there. | [can_parity.md](../can_parity.md)
 - **CP-24** manual only: (server half: SQ-CNP-01) JEI's Create "Shapeless Mixing" / "Automated Crafting" categories list no `*_pie_manual_only` recipe; filling + crust in a basin under a mixer, in a mechanical crafter, or in an IE Assembler makes nothing. In a crafting terminal with the player's inventory (AE2) the recipe works. Canning recipes (empty can + food) still run in the mixer. | [can_parity.md](../can_parity.md)
+- **CQ-CNP-01** Survival: eat one serving of a Canned Apple Pie Filling and put the can with a Pie Crust in the grid, then a full can -> no result with the opened can; Apple Pie with the full one. | [cans.md](../cans.md)
 
 ## Oven (kitchen_and_cooking)
 
@@ -877,6 +926,7 @@ writeup's test list and here, under its family. Ids: writeup tests `PREFIX-NN`, 
 ## Corpses (loot_and_trade)
 
 - **CQ-LOOT-10** Creative client near the SQ-LOOT-07 corpse (or `locate`-free: summon one as there with leather and copper armor): look at it, hover with WTHIT, open it, take everything, wait 5 min. In the Nether summon the SQ-LOOT-09 remains and hit them -> LOOK: a skeleton wearing the boots; name "Ancient Corpse" on the nameplate and WTHIT; the first open shows torches (the placeholder cave table), a second open by another player shows the same items, not a new roll; emptied, it is gone 5 min later. The remains show "Ancient Remains", break on one hit with a bone sound and drop 1 to 3 bones, sometimes bone chunks, cracked bones and a skeleton skull | `corpses #2`
+- **CQ-LOOT-12** find ancient corpses holding a tool (deep caves in new chunks); open one, take the main hand tool, close; take the offhand item from another -> the skeleton shows the tool in its right hand and the offhand item in its left, copper tools with their oxidized or waxed texture; a taken item leaves the model within a second | [creative_loot.md](../creative_loot.md)
 
 ## BlockRunner (mechanics)
 
@@ -899,6 +949,14 @@ writeup's test list and here, under its family. Ids: writeup tests `PREFIX-NN`, 
 - **CQ-SINK-06** (owner) (also BR-91) BR-91: WTHIT on 1 layer of salt, sand, ash, sawdust, fodder on stone; a 1-layer leaf pile and 1 snow layer; walk a 20-block strip of 1-layer sand and one of sand blocks -> "0.85× (Dust)" on salt, sand, ash, sawdust; "0.88× (Soft)" on fodder; leaf pile and snow unchanged; both strips take the same time | `gameplay/blockrunner #13`
 - **CQ-VH-01** Launch to the main menu; same grep as SQ-VH-01 on the client log -> Main menu reached; grep prints nothing | `gameplay/blockrunner #8`
 - **TT-42** No Speed Multiplier line: hover asphalt, stone and a framed cube. -> No "Speed Multiplier" line; look at the placed blocks with WTHIT -> the walk speed line is still there (`gameplay/blockrunner #6`). | `gameplay/blockrunner #6`
+- **CQ-SINK-01** (owner) (also BR-53, BR-55) First person, walk slowly slime -> honey -> slime, wool -> mud -> wool, wool -> dirt path; walk to a wool edge over a 1-block drop -> no upward pop at any seam; at the edge the view stays sunk until you fall | [blockrunner.md](../blockrunner.md)
+- **CQ-SINK-05** (owner) (also BR-90) First person, walk slowly across rows of 1, 2, 4 and 7 layers of sand, ash, salt, sawdust and fodder, and from a 7-layer sand onto a sand block; drop an item on each -> the same sink at every block and count, no pop at the seams; items lie on top | [blockrunner.md](../blockrunner.md)
+- **CQ-PS15-03** Visceral Heap: look at a placed heap and its flesh spill -> the amount and look of the spill suit you | [blockrunner.md](../blockrunner.md)
+- **CQ-PS15B-06** Walk on sand, gravel and leaf piles -> dust in the color of the block under you, not too much | [blockrunner.md](../blockrunner.md)
+- **CQ-PTH-02** Dedicated server, stand in a wheat field; set `denseWalk` to 0.2 in the server's `creativecompat-common.toml` and save -> you walk slower at once, no rubber-banding | [blockrunner.md](../blockrunner.md)
+- **CQ-PTH-03** Walk through the bottom of a hanging Farmer's Delight or Quark rope, climb it, sneak on it, fall down a shaft holding on to it -> slow only when walking through; normal climbing; no fall damage after grabbing | [blockrunner.md](../blockrunner.md)
+- **CQ-PTH-03b** Sneak on a hanging rope and walk along a ladder column -> the speed feels right | [blockrunner.md](../blockrunner.md)
+- **CQ-VH-05** Press against a 10-high porous flesh pillar, a honey pillar and a banana slug slime pillar and jump off, you and a pig (BR-58) -> same slide speed with sound and particles, no fall damage; no slide on plain flesh | [blockrunner.md](../blockrunner.md)
 
 ## Misc Gameplay (mechanics)
 
@@ -925,6 +983,10 @@ writeup's test list and here, under its family. Ids: writeup tests `PREFIX-NN`, 
 - **FX-42** No regressions: (in game) plain crafting in both (no button with an unambiguous recipe), the vanilla crafting table's Polymorph button, JEI transfer into both grids, Crafting Terminal ghost items and Request button. | [fixes_compat.md](../fixes_compat.md)
 - **FX-44** Moss items and off switch: (in game, client) moss in the inventory, JEI and in hand is the vanilla green, not gray. Set `[moss] biomeTint = false`, F3+T: placed moss is vanilla everywhere. `tintStrength = 0.5`, F3+A: moss shifts half as far. | [fixes_compat.md](../fixes_compat.md)
 - **FX-48** Upgrade Aquatic coral grows: (scratch server, then in game) in a warm ocean, `/gamerule randomTickSpeed 1000`, place an acan coral block under water with open water around it: within a few minutes acan wall fans appear on its sides and acan fans or acan coral on top, rarely a wet sponge; growth stops once 6 or more surround it. A prismarine coral block in a cold or plain ocean grows prismarine fans the same way; an acan block there does not. A dead acan coral block and an elder prismarine coral block grow nothing. After `/cdevgen run jei_world`, the Weathering and Growth tab has a row per UA kind. | [fixes_compat.md](../fixes_compat.md)
+- **SQ-CEN-07** Ore Excavation: vein mine ore, `/undo_excavation`; vein mine dirt, undo twice quickly -> the ore undo is refused, the dirt undo works, the second undo inside 5 s is refused. | [creative_engineering.md](../creative_engineering.md)
+- **CQ-CGE-03** On a dedicated server, End: drop items, sand and lit TNT from a height; ride a boat off a platform edge -> everything sinks slowly and smoothly, no snapping back about once a second. | [creative_engineering.md](../creative_engineering.md)
+- **SQ-SK-03** Create a new single-player world -> the starter kit is given once, not again after a relog. | [creative_compat.md](../creative_compat.md)
+- **SQ-SV-02** Blow up a spot built of Quark, Every Compat and vanilla blocks (FX-13, FX-47) -> every block change shows at once, no "Error executing task on Client" in the log | [fixes_compat.md](../fixes_compat.md)
 
 ## TNT and Portal (mechanics)
 
@@ -943,15 +1005,33 @@ writeup's test list and here, under its family. Ids: writeup tests `PREFIX-NN`, 
 - **CQ-TP-15** whole mod lang sweep: hover every `tempad:` item in JEI, open each app and screen, look at each block with WTHIT, trigger each message in SQ-TP-04, -12, -13, -16; change the language to Czech, then Turkish, and repeat a few -> no raw `tempad.` / `tempad_static.` keys anywhere in English; Czech and Turkish lines show where upstream has them | `gameplay/tnt-and-portal #9`
 - **CQ-TP-16** #11 / #12 from a client: creative ctrl + middle-click a named marker and place the copy; break a docked workstation pad in creative; WTHIT on a marker after a relog (shift for id) -> copy gets its own id (WTHIT shift line differs from the original's); no drops from the creative break; WTHIT shows the id, not blank, after the relog | `gameplay/tnt-and-portal #11`
 - **CQ-TP-18** Place a Timedoor Marker, name it `Home` and pick a color, close; reopen the screen and look before clicking anything; click the color square, pick another color, close the picker -> on reopen the name box shows `Home` and the color box the saved `#RRGGBB` without a click; after the picker closes the color box shows the new color's hex, and closing the screen saves that color (reopen to check) | `gameplay/tnt-and-portal #31`
+- **CQ-TP-02** Tempad, New Location: map, color picker (square, hue bar, eyedropper, presets, hex), name, Done -> map of the chunk with the player arrow and coordinates; Done gray until a name is typed; the location shows in its color | [immersive_portals.md](../immersive_portals.md)
+- **CQ-TP-03** Tempad, Teleport: search, sort, collapse headers, scroll, select, pin, delete, Teleport; restart the client -> delete asks first; Teleport opens a timedoor; the sort is kept after the restart | [immersive_portals.md](../immersive_portals.md)
+- **CQ-TP-04** Look at an open timedoor in Fast and in Fancy graphics -> colored box, white light along the outline, animated open and close | [immersive_portals.md](../immersive_portals.md)
+- **CQ-TP-06** Workstation terminal, Portal Setup: offsets (decimals, "-"), angle, upright toggle, select a location, reopen -> offsets clamped to +-5, settings and selection kept; the docked Tempad lies flat on the pad | [immersive_portals.md](../immersive_portals.md)
+- **CQ-TP-12** The travel refusals of SQ-TP-22 on a client; save a location -> readable texts ("Error: Traveling within this dimension is not allowed", "location saved"), no raw `entity.tempad.` or `location.tempad.` key | [immersive_portals.md](../immersive_portals.md)
+- **CQ-TP-13** Sprint-jump, walk and fly into a same-dimension timedoor whose target faces another way -> you come out along the exit facing at about the same speed, never stopped or thrown back | [immersive_portals.md](../immersive_portals.md)
+- **CQ-TP-14** Client started with `-Duser.language=de -Duser.country=DE`: Portal Setup offsets -2.5 / 0.25 / 1, edit, reopen -> dots, not commas; edits and values kept | [immersive_portals.md](../immersive_portals.md)
+- **CQ-TP-17** Tempad Timeline app after two walks, a night slept and another walk; relog -> entries read `Day N, HH:MM` as the title bar clock, a higher day after sleeping, kept after a relog | [immersive_portals.md](../immersive_portals.md)
+- **CQ-PRT-01** look through a lit Nether portal both ways; then change `[immersive_portals.fog.nether]` start / end, then `enabled = false` -> the far side is clear for 8 blocks past the portal and fully fogged by 32, the surface is tinted purple; the fog follows the config and is gone when off | [immersive_portals.md](../immersive_portals.md)
+- **CQ-PRT-02** look through a gun portal pair; set `[portalgun] opaquePortals = true`; look again, walk through, dye one side red -> see-through by default; on: a solid disc in each portal's color, no view through, walking through still works, the dyed side is red | [immersive_portals.md](../immersive_portals.md)
+- **CQ-PRT-03** stand between two facing mirrors 6 blocks apart; walk 20 blocks away and back; look at a mirror facing open land -> at most 4 reflections deep; plain glass past 12 blocks; the reflected land fades to full fog by 32 blocks | [immersive_portals.md](../immersive_portals.md)
+- **SQ-PG-01c** build a Nether portal frame, light it with Flint and Terrasteel, go through and back -> you arrive standing in the frame, not lifted onto the obsidian | [immersive_portals.md](../immersive_portals.md)
+- **CQ-PG-03** (owner) walk (not jump) through wall-to-wall, wall-to-floor and floor-to-wall gun portal pairs, both directions -> no lift on wall or ceiling exits; on a floor exit you end up on the floor, not inside it | [immersive_portals.md](../immersive_portals.md)
+- **CQ-PG-05** flint and steel on glass in a frame -> the mirror still forms | [immersive_portals.md](../immersive_portals.md)
+- **CQ-PS15-01** Gun portal: walk out of a floor portal and a wall portal at a run -> no hitch or camera jump at the exit | [immersive_portals.md](../immersive_portals.md)
 
 ## Mob and Block Tweaks (mobs)
 
 - **MT-30** One monkey: after the change, `/dumpspawns` + `python3 tools/gen_spawn_table.py` -> the loser has no biome spawn. Fly through a fresh jungle -> only the survivor appears. The hidden items are gone from JEI. | [mobs_tweaks.md](../briefs/mobs_tweaks.md)
+- **CQ-CNG-01** summon a canned golem; right-click it in survival with blue dye, then a modded green dye; in creative with red dye -> blue texture, then green, with the dye sound; survival uses one dye each, creative keeps it; red returns to the mod's own texture | [cans.md](../cans.md)
+- **CQ-MT-01** (owner) row a boat along 200 blocks of ice, packed ice and blue ice; walk and sprint on each; repeat on blue ice with `[boat_friction] enabled = false` (restart) -> ice slowest, then packed ice, then blue ice, and blue ice clearly slower than with the config off; walking and sprinting feel the same either way | [mob_block_tweaks.md](../mob_block_tweaks.md)
 
 ## Mob Spawns (mobs)
 
 - **MS-22** no shiba: meadow / peaks -> no shibas spawn; JEI shows the Shiba module's items hidden or absent (Quark module off) | [mob_spawns.md](../mob_spawns.md)
 - **MS-28** lone villager in play: explore new plains / meadow chunks in daylight -> occasionally one MCA villager alone, never in a cave; it is an MCA villager (name tag, MCA interaction screen), not a vanilla one. | [mobs_spawns.md](../briefs/mobs_spawns.md)
+- **CQ-WGE-18** Swamp at night near Firefly Bushes, a jar left beside one overnight -> fireflies around the bushes, a jar catches them and fills by morning; F3 tick time under 1 ms higher than without bushes | [mob_spawns.md](../mob_spawns.md)
 
 ## Mooblooms (mobs)
 
@@ -988,6 +1068,21 @@ writeup's test list and here, under its family. Ids: writeup tests `PREFIX-NN`, 
 - **CQ-PWG-28** P10 client boot with the `-17` jar (client mods plus the jar; never `mods/` of the instance) joining SQ-PWG-90's server (op; creative for building, survival for the wrench and crafting checks). Build: a 3 x 3 wall of `powergrid:copper_plating` with a row of its slabs (bottom, top, double) and stairs (straight, inner, outer corners) against it; a 4 x 4 ceiling of `powergrid:ceiling_tile` two blocks up (place one, then right-click it with more tiles: the placement helper), then right-click tiles with a factory light, a wire connector, a cord junction and four solar panels side by side; put a light bulb in the lamp; power it (120 V creative source, wires to the lamp's terminals); merge the four ceiling solars with the wrench on their top face; string light cord: crafting grid cord + red, green, blue dye; place the patterned cord from a cord junction on a pillar to the ceiling tile junction (right-click each end, as the copper cord), power the far end through a socket (120 V) or with a 120 V creative source as one end, then 0 V; hover the cord items (plain and patterned); pick-block (middle click) each attachment; wrench each attachment (side face); break the lit lamp with a pickaxe in survival. JEI: `powergrid:copper_plating` (R: deploying; U: stonecutting and crafting of slab and stairs, the design table, the solar panel bearing), `powergrid:string_light_cord` (R: deploying cord + light bulb), `powergrid:ceiling_tile` (R: deploying with an empty cardboard slot, D13). Creative tab: list the P10 entries. Screenshots `RES/shots/CQ-PWG-28_<what>.png` (plating wall, ceiling with attachments lit, lit string lights, tooltips, JEI) -> copper plating renders with connected textures across the wall and onto the slabs / stairs on their full faces (`EncasedCTBehaviour`, the `copper_plating_connected` sheet), no purple-black; ceiling tiles are thin plates on the ceiling, the attachments show their models (lamp glow `ceiling_tile_light_light` additive when lit, connector post, junction, solar panel top with connected texture after the merge); the string light cord hangs like a copper cord with small bulbs along it in the dye order (red, green, blue repeating; plain cord: warm white), dim when off, glowing with a soft halo when powered, and the air along it gives light (block light about 5; F3 on a light block's position); tooltips: "Pattern:" with three colored O, the rated 120 V / 3 W lines on both cords; pick-block gives the attachment (factory light, wire connector, cord junction, solar panel); wrench gives it back and leaves a ceiling tile; the broken lamp drops tile, factory light and bulb (B32); JEI pages as listed (the special dye recipe is not in JEI: record); creative tab gains copper plating, slab, stairs, ceiling tile and the string light cord after the copper cord, no attachments or light block; no exception with `org.patryk3211.powergrid` in the client log | `hearth-and-harvest #6`
 - **CQ-PWG-67** Scratch client with the current `backportedPowerGrid-0.6.2-ce-19.2-20.jar`; scratch server with the pack minus `backportedPowerGrid-*` (and its dependents if any refuse to load). Join, wait 30 s in game holding any item, switch hotbar slots -> the client either joins and plays or is refused by the handshake with a disconnect screen; `logs/latest.log` on the client has no `Registry entry not present: powergrid:electrozapper` and no crash report naming `ElectroZapperRenderHandler.appliesTo` | `largecontent/mod-additions #90`
 - **PWG-30** JEI shows magnetization; unported items hidden -> as listed | [power_grid.md](../power_grid.md)
+- **CQ-PWG-01** to **-04** (owner) Client mirror on vs off (D14), item 1 of the hand list: FPS next to the ladder grid and 100 blocks away; step the source of a small loop -> FPS noted for both settings; judge whether the gauges still read well with the mirror off | [power_grid.md](../power_grid.md) 8.1
+- **CQ-PWG-06** Watch the current and voltage gauges while `zpwgg set 1000 -60 1000 24`, then 6 -> needles move smoothly and settle on the server values; no disconnect | [power_grid.md](../power_grid.md) 8.1
+- **CQ-PWG-09** Single player: wire a creative voltage source and a resistor by hand, save and quit, reopen -> wires and values come back | [power_grid.md](../power_grid.md) 8.1
+- **CQ-PWG-11** Two transformer cores against a lit nether portal, wrench them; source on one end, resistor and current gauge on the far side -> a linked pair on both sides, the gauge reads V / R within 10%; breaking one side removes the other | [power_grid.md](../power_grid.md) 8.1
+- **CQ-PWG-16** Light fixture with a bulb (and a dyed one) at 120 V, then 0 V; repeat with `clientMirror = false` -> mirror on: the glow fades over 1 to 3 s, the dyed bulb has its color; mirror off: light and model switch at once | [power_grid.md](../power_grid.md) 8.1
+- **CQ-PWG-18** Survival with a charged portable battery: held Forge Energy item, drill a 5x5 wall, saw a tree, baton and zapper on zombies, run the battery empty -> item charges; the drill speeds up and resets after 5 s; baton stops the zombie for 3 s; zapper arcs; low (10%) and empty messages | [power_grid.md](../power_grid.md) 8.1
+- **CQ-PWG-21** Advanced computer on a voltage gauge and a redstone converter; punch card edited, dropped, read; modular display dyed and wrenched; burn a slot at 40 V; alarm bell -> as item 12 of the hand list | [power_grid.md](../power_grid.md) 8.1
+- **CQ-PWG-66** Creative voltage source (24 V) on an Electric Motor, two shafts, a 2x2 display board, a display link on a source -> the board turns and shows the text; stops without power | [power_grid.md](../power_grid.md) 8.1
+- **PWG-32** Ponder index, the Power Grid tag pages (Electric Devices, Ceiling Tile Attachments) and Create's Kinetic Appliances -> icons and members as CQ-PWG-14, -15, -20 and -29 list them | [power_grid.md](../power_grid.md) 8.1
+- **CQ-HCS-01** watch a Hearth and Harvest crow walk, idle, take off, fly, glide, sit (tame, right-click) and ride a shoulder; give it an item -> each pose animates, flight banks and tilts; the item shows in the beak; the shoulder crow shows on both player skins; squawk and hurt sounds have subtitles | [hearth_and_harvest.md](../hearth_and_harvest.md)
+- **CQ-HH-207** (owner) stomp a basin; form a 2x2 group holding fluid; break one corner -> slime squish on a stomp; one big model and fluid surface over all four while formed, single basins after the break | [hearth_and_harvest.md](../hearth_and_harvest.md)
+- **CQ-HH-403** (owner) survival, 4 iron nuggets in the hotbar, near a wild crow at a nest; wait -> action bar "A crow stole your Iron Nugget" | [hearth_and_harvest.md](../hearth_and_harvest.md)
+- **CQ-HH-404** (owner) hand-feed a wild crow until it tames; let one eat thrown corn; hit one -> hearts on a tame, smoke on a failed try, crumbs while eating, a squawk on alarm | [hearth_and_harvest.md](../hearth_and_harvest.md)
+- **CQ-HH-501** (owner) charge and throw a horseshoe, pick it up; throw one in creative and try it in survival; shoe a horse and ride over soul sand -> the shoe spins and sticks with an anvil sound; only a survival throw can be picked up; the horse keeps its speed | [hearth_and_harvest.md](../hearth_and_harvest.md)
+- **CQ-HH-505** (owner) hold a cooked marshmallow near a campfire 10 s, in the main hand, then the off hand; then while on fire -> it chars after about 10 s each way | [hearth_and_harvest.md](../hearth_and_harvest.md)
 
 ## Mod Integration (mods_and_ports)
 
@@ -1051,6 +1146,42 @@ writeup's test list and here, under its family. Ids: writeup tests `PREFIX-NN`, 
 - **YMB-07** Item model cache (B2): a hotbar of 9 configured Entity and Item Block items, open and close the inventory and JEI for 5 minutes -> client heap after GC does not keep growing (JFR or F3 memory). | [yuushya_modelling.md](../yuushya_modelling.md)
 - **YMB-09** Primitives: stonecutter on `cube_0` -> 31 options; primitives place into an Item Block and render; JEI lists the 32 items and the Modeling Primitive tab. | [yuushya_modelling.md](../yuushya_modelling.md)
 - **YMB-10** Recipes and loot (B1): JEI shows all 52 Yuushya recipes; mining an Entity Block and an Item Block by hand drops the block. | [yuushya_modelling.md](../yuushya_modelling.md)
+- **CQ-MND-01** Look at Baked Cave Carrot, Tentacles, Baked Tentacles, Cave Carrot and a Sticky Basket; plant and bone meal cave carrots -> the first three and the basket in the 1.1.2 art, the rest in the 1.4.5 art (MND-05). | [miners_delight.md](../miners_delight.md)
+- **CQ-CAT-03** Empty-hand click a tamed Cozy cat twice, then a tamed wolf -> the cat sits, then stands, no message; the wolf cycles its three modes (CIC-30). | [cozy_cats.md](../cozy_cats.md)
+- **CQ-CAT-04** Set Guard mode at the Cat Bed, spawn a zombie in the home radius -> the cat patrols, you get the warning, the zombie glows (CIC-31). | [cozy_cats.md](../cozy_cats.md)
+- **CQ-CAT-05** Cast the Feather on a Stick near a cat in Follow, Wander, Guard, Stay and sitting -> it follows in the first three only (CIC-32). | [cozy_cats.md](../cozy_cats.md)
+- **CQ-CAT-06** Cast the feather at a zombie -> it sticks, the cat attacks, and has Strength, Resistance and Regeneration III after its first hit (CIC-33). | [cozy_cats.md](../cozy_cats.md)
+- **CQ-CAT-07** Reel in while hooked -> the zombie is not pulled; the cat stops within a second (CIC-34). | [cozy_cats.md](../cozy_cats.md)
+- **CQ-CAT-08** Cast at a cow, a wolf, a villager and a player; then with `hookNeutralAndPassive` and `hookPlayers` true -> passes through; then sticks; never to your own pets (CIC-35). | [cozy_cats.md](../cozy_cats.md)
+- **CQ-CAT-09** Read the Cat Care Guide -> no genders, no Ancient Fish (CIC-36). | [cozy_cats.md](../cozy_cats.md)
+- **CQ-TPF-33** Storage-heavy chunk, Packet Fixer on neither side. (a) `ztpf worstchunk 4000 4000` (section buffer upper bound, server only). (b) client away (`tp @p 0 -60 0`), `ztpf heavychunk 4100 4100 64 64` (64 campfires x 4 papers x 64 KB, about 16 MB of sync data in one chunk), then `tp PerfEval 4100 -59 4100`. (c) the same with the pack's storage blocks: a chunk of Storage Drawers, AE2 drives and chests filled with heavy items from `ztpf bignbt` (record which of them carry their items in the sync tag: only those count) -> (a) records `sectionBytes` (expected about 250 KB). (b) and (c): base repro = the client disconnects on entering the chunk; record the exact message (per-tag quota, frame, decompressed or chunk buffer) | [thirdparty_fixes.md](../thirdparty_fixes.md)
+- **CQ-TPF-35** Packet Fixer on the client only with the shipped `config/packetfixer.properties` (delete the jar from `srv/mods`). Run with -34 and -36 first in P4 to measure each side. Join, 5 minutes of play (no new errors either side), then repeat CQ-TPF-32 to -34 and -38, -39 -> joins and plays as without it; record which repros pass; expected: clientbound ones pass, CQ-TPF-38 and -39 kick (server quota), and a heavy chunk may still fail on the server's frame writer | [thirdparty_fixes.md](../thirdparty_fixes.md)
+- **CQ-TPF-36** Packet Fixer on the server only (delete the jar from `GAME/mods`); repeat CQ-TPF-32 and -34 -> record which repros pass (shows what the server side contributes, e.g. the 3-byte frame length) | [thirdparty_fixes.md](../thirdparty_fixes.md)
+- **CQ-TPF-38** Serverbound item (thirdparty_fixes.md 4.7), survival: client with the `client` file; run once with the server on the `vanilla` file, once on the `server` file. `ztpf bignbt PerfEval 2500 plain` (fits the client), open the inventory, pick the paper up and put it in another slot; then put it in a chest -> `vanilla` server: the player is kicked on the click (server log `Tried to read NBT tag that was too big`); `server` file: no kick, the paper moves | [thirdparty_fixes.md](../thirdparty_fixes.md)
+- **CQ-TPF-40** c1 (MC-31819): Peaceful, `effect clear @s`, `data get entity @s foodSaturationLevel`, sprint-jump 30 s (xdotool hold `w`, `ctrl`, `space`), read again -> base: saturation lower; fix: unchanged | [thirdparty_fixes.md](../thirdparty_fixes.md)
+- **CQ-TPF-44** c1 (MC-124117): `effect give @s speed 600 1`, `xp add @s 30 levels`, `execute in minecraft:the_nether run tp @s 0 100 0`, then back; then the same through a Nether portal and an Immersive Portals portal if one is placeable -> fix: effect icons and the XP bar shown after each change (shots); base: something missing (record which state) | [thirdparty_fixes.md](../thirdparty_fixes.md)
+- **CQ-TPF-46** c1 (MC-14923): type 40 chat lines quickly (xdotool) -> base: kicked for spam; fix: not kicked | [thirdparty_fixes.md](../thirdparty_fixes.md)
+- **CQ-TPF-47** c1 (MC-12829): creative, a wall 1 block thick and 6 long of ladders, then vines, then scaffolding; `tp @s` 8 blocks before it facing it, fly forward (xdotool hold `w` with flying on) for 3 s, `data get entity @s Pos` -> fix: the distance covered through the wall equals the distance in open air (same run without the wall); base: shorter (slowed) | [thirdparty_fixes.md](../thirdparty_fixes.md)
+- **CQ-TPF-48** c1 (MC-237493, thirdparty_fixes.md 4.6): scratch client with `-Dmixin.debug.export=true` (add to the launch JVM args), join the world, then `javap -c GAME/.mixin.out/class/net/minecraft/client/ClientTelemetryManager.class`; four boots: Kiwi `noMicrosoftTelemetry` true/false x Debugify MC-237493 on/off -> Kiwi on: `Canceling Microsoft telemetry` in the log; Debugify on: its handler in the exported constructor; both on: either both handlers chain or one conflict warning, and the constructor still takes the DISABLED branch; both off: the vanilla `newTelemetrySession` call only. Optional owner step (real signed-in client): a forwarder for the four `minecraft.api.*.host` properties logging method and path only shows no `POST /events` with each kill on | [thirdparty_fixes.md](../thirdparty_fixes.md)
+- **CQ-TPF-51** c2 (MC-143474): select hotbar slot 5, `kill @s`, respawn -> fix: slot 5 still selected (shot); base: slot 1 | [thirdparty_fixes.md](../thirdparty_fixes.md)
+- **CQ-TPF-52** c2 (MC-231097): hold right-click with a bow, drop it with Q while holding, walk -> fix: normal speed (compare `data get entity @s Motion` or a timed walk); base: slow | [thirdparty_fixes.md](../thirdparty_fixes.md)
+- **CQ-TPF-53** c2 (MC-80859): two stacks of 32 stone in the inventory, start a left-drag with a third over them (shot mid-drag) -> fix: both stacks visible; base: hidden | [thirdparty_fixes.md](../thirdparty_fixes.md)
+- **CQ-TPF-56** c2 (MC-165381): survival, start breaking stone with a pickaxe, press Q mid-break -> fix: breaking continues with the hand at hand speed; base: breaking restarts or stalls | [thirdparty_fixes.md](../thirdparty_fixes.md)
+- **CQ-TPF-58** c2 (MC-79545): `xp set @s 2147483 levels` (shot) -> fix: the XP bar drawn; base: bar gone | [thirdparty_fixes.md](../thirdparty_fixes.md)
+- **CQ-TPF-59** c2 (MC-122627, MC-151412, MC-233042): type `/give ` in chat (shot of the suggestion box); Multiplayer > Add Server; Direct Connection -> fix: padding on the right; the name field and address field focused (type at once, shot) | [thirdparty_fixes.md](../thirdparty_fixes.md)
+- **CQ-TPF-62** as CQ-TPF-60 with ours (the normal Common jar), Debugify off -> doubled rate 0 | [thirdparty_fixes.md](../thirdparty_fixes.md)
+- **CQ-TPF-63** both on -> rate 0, no lost characters | [thirdparty_fixes.md](../thirdparty_fixes.md)
+- **CQ-TPF-70** c3 (MC-4490, MC-116379): cast a fishing rod, F5 third person, crouch (shot); then rod in the off-hand cast, punch with the main hand (shot) -> fix: the line stays attached to the rod in both shots | [thirdparty_fixes.md](../thirdparty_fixes.md)
+- **CQ-TPF-71** c3 (MC-127970): rain (`weather rain`), riptide trident in the main hand, shield in the off-hand, throw (shot mid-spin) -> fix: the off-hand shield drawn normally | [thirdparty_fixes.md](../thirdparty_fixes.md)
+- **CQ-TPF-72** c3 (MC-108948): a boat on slime blocks, side view (shot) -> fix: the boat sits on the slime | [thirdparty_fixes.md](../thirdparty_fixes.md)
+- **CQ-TPF-73** c3 (MC-197260): armor stand with armor, head inside a stone block (`summon armor_stand ~ ~-1.5 ~` under a stone block) (shot) -> fix: stand lit normally | [thirdparty_fixes.md](../thirdparty_fixes.md)
+- **CQ-TPF-74** c3 (MC-93384): `summon zombie` in a 1x2 water column, wait for drowning damage (shot) -> fix: bubbles at the head | [thirdparty_fixes.md](../thirdparty_fixes.md)
+- **CQ-TPF-75** c3 (MC-165595): `time add 2147483000`, summon a guardian and an armor stand target (or watch it target the player) (shot) -> fix: the beam drawn | [thirdparty_fixes.md](../thirdparty_fixes.md)
+- **CQ-TPF-76** c3 (MC-90084): `summon boat`, ride it, F5 (shot) -> fix: legs not through the hull | [thirdparty_fixes.md](../thirdparty_fixes.md)
+- **CQ-TPF-80** c4 (MC-69216, MC-129909, MC-119754): cast a rod then `gamemode spectator`; start eating then switch; elytra and a firework boost then switch -> fix: the bobber is gone, eating stops, the boost stops | [thirdparty_fixes.md](../thirdparty_fixes.md)
+- **CQ-TPF-82** c4 (MC-119417, MC-179072, MC-46766): sleep in a bed then switch to spectator; a creeper hissing at the player then `gamemode creative`; start breaking a block then switch to spectator -> fix: out of the bed; the creeper stops swelling; no break animation or sound | [thirdparty_fixes.md](../thirdparty_fixes.md)
+- **CQ-TPF-90** c5 (MC-162253): fly a fixed route across 40 chunk borders at the same speed, base and fix; client JFR (`jcmd <pid> JFR.dump`) -> fix: fewer frames over 50 ms on border crossings than base (tools/perf/eval report); Rubidium and Distant Horizons loaded in both | [thirdparty_fixes.md](../thirdparty_fixes.md)
+- **SQ-OXD-11** move a weathered Fluid Tank on a contraption and put it down; print a schematic with waxed pipes -> stage and wax are kept after moving and printing | [creative_oxidation.md](../creative_oxidation.md)
 
 ## Hostile Delight (mods_and_ports)
 
@@ -1072,6 +1203,7 @@ writeup's test list and here, under its family. Ids: writeup tests `PREFIX-NN`, 
 - **SN-35** creative tab: SN-30 and SN-34 in the creative inventory tab. | [sticky_notes.md](../sticky_notes.md)
 - **SN-47** WTHIT: a note -> "Sticky Note", color, text; a label -> the chest's name and icon plus "Label: Diamond". | [sticky_notes.md](../sticky_notes.md)
 - **SN-49** donors off: no `sticky_it:` or `labels:` recipe or item in JEI. Scratch server 2026-10-21: JEI needs a client). | [sticky_notes.md](../sticky_notes.md)
+- **CQ-LBS-01** put a label on a jar, sack, trash can, Pickling Jar, botany pot, cauldron and chest, and a sticky note on their sides; show an item on the botany pot label (sneak + right-click), name it with a feather -> labels lie flat on each surface with no gap; the botany pot label is smaller with icon and name scaled; notes sit in the middle of each side, not floating | [creative_compat.md](../creative_compat.md)
 
 ## Mod Updates (mods_and_ports)
 
@@ -1089,15 +1221,24 @@ writeup's test list and here, under its family. Ids: writeup tests `PREFIX-NN`, 
 - **LGM-02** JEI search "@largemeals" -> 18 items, each with a recipe or a loot / info source | [large_meals.md](../large_meals.md)
 - **LGM-13** Heatless crafts in JEI -> one `_manual_only` per pot meal, absent from the mechanical crafter | [large_meals.md](../large_meals.md)
 - **LGM-24** JEI uses of the raw and cooked mutton rack -> no can recipe | [large_meals.md](../large_meals.md)
+- **SQ-PR-01** Join a server in the rain with Pretty Rain, stand outdoors 2 minutes -> rain particles show, no crash. | [deploy.md](../deploy.md)
+- **SQ-FDB-08** Under water next to a campfire, hold a skillet and raw beef, use it -> "Can't cook underwater..."; above water it cooks. | [farmers_delight.md](../farmers_delight.md)
+- **SQ-FDB-12** Look at a Gleaming Salad, rope fence and gate, pumpkin pie; hover Rich Soil Farmland and Fertile Soil; use rice on dry land -> sparkles, models and icons fine; farmland line in the tooltips; "must be planted in shallow water". | [farmers_delight.md](../farmers_delight.md)
 
 ## Baby Mobs Port (mods_and_ports)
 
 - **CQ-BM-02** (also BM-11) BM-11 (pet babies) -> cat (variants, collar, sit, lie down, sprint), ocelot, wolf (wild, angry, tame, collar, sitting, shaking, wet), fox (red, snow, sleeping, item in mouth), rabbit (types, Toast, killer, hop, head tilt) | `ports/babymobport #1`
 - **CQ-BM-04** (also BM-13) BM-13 (other babies) -> bee (hover height, angry, nectar), axolotl (5 colors, land / water / play dead), goat, panda (7 genes, sit, sneeze, eat), polar bear (not 1.2x), turtle, strider (full size, cold texture), hoglin, zoglin | `ports/babymobport #1`
+- **CQ-BM-01** (also BM-10) BM-10 (farm babies) -> cow, mooshroom (red, brown), pig, sheep (dyed, sheared, jeb_, grazing), chicken: 26.1 shape and texture, legs walk, the sheep head drops when grazing; Quark variant adults unchanged | `ports/babymobport #1`
+- **CQ-BM-03** (also BM-12) BM-12 (horse babies) -> horse in 7 coats with markings (legs visible, rearing, grazing, tail), skeleton and zombie horse, donkey, mule, llama (4 colors), trader llama; summoned with armor: none drawn | `ports/babymobport #1`
+- **CQ-BM-05** (also BM-14) BM-14 (humanoid babies; villagers with `/summon minecraft:villager ~ ~ ~ {Age:-24000}`) -> zombie, husk, drowned, zombie villager, villager (7 biomes), piglin, zombified piglin: shape, walk, arms; vanilla armor fits (dyed leather, glint, turtle helmet), held and head items sit right; modded armor is half-size; chicken jockey | `ports/babymobport #1`
+- **CQ-BM-06** Tame a Cozy cat with a cat bed home, make it a baby (`/data merge entity @e[type=cozys-improved-cats:cat,limit=1] {Age:-24000}`), give it the yarn ball -> the ball sits in the baby's mouth, not floating or buried; an adult cat's ball is unchanged | `ports/babymobport #1`
+- **CQ-BM-07** (also BM-15) Adults of every mob above, inventory and spawn egg previews; then `babyModels = false` in `config/babymobs-common.toml`, restart -> adults unchanged, no `Baby Mobs:` error in `latest.log`; switched off, all babies are half-size adults | `ports/babymobport #1`
 
 ## Feature Porting (mods_and_ports)
 
 - **FP-15** Generators folded back [scratch]: boot log `[feature-ports] tier 1: 371 recipes (1 name tag, 33 splashing, 26 recycle smelting, 311 AE2 cable)`, no `[NCH]` error; `/kubejs export` has no `creativeengineering:createmixing/generator_*` and no `create_generators:*`, and has `creativeengineering:obsidian_generation_heated`; JEI obsidian -> mixing water + lava 250 mB each, heated; JEI cobblestone mixing shows only the 3 heat tiers (1 / 5 / 10) | [feature_porting.md](../feature_porting.md)
+- **SQ-EDL-08** (EDL-08, EDL-15) Look at the 25 retextured End's and Ender's Delight items; hover the 10 knife and dragon drops; eat Stuffed Shulker with an empty hand -> new art everywhere, tooltips and JEI pages on the drops, the message names the Shulker Bowl. | [ends_delight.md](../ends_delight.md)
 
 ## Vintage Delight Port (mods_and_ports)
 
@@ -1114,6 +1255,10 @@ writeup's test list and here, under its family. Ids: writeup tests `PREFIX-NN`, 
 - **VTD-71** No slime from the jar: Slime Block has no Pickling Jar recipe in JEI. | [vintage_delight.md](../vintage_delight.md)
 - **VTD-71** JEI: Slime Block has no Pickling Jar recipe. | [ports_vintageport.md](../briefs/ports_vintageport.md)
 - **VTD-77** Salt layer icon: (port `-07`) the Salt layer item in JEI, the inventory and the hand is a thin pink-white slab like the snow layer's item, not the salt dust pile. Placing it still places one layer. | [vintage_delight.md](../vintage_delight.md)
+- **SQ-VTD4-09** Place a carrot cake and eat slices; grow a Magic Peanut tree with bone meal -> the cut face shows the inside texture; no golden egg on top of the tree. | [vintage_delight.md](../vintage_delight.md)
+- **CQ-VP-06** Harvest ripe peanuts until a Magic Peanut drops, grow it; cut stripped magic vine; hoe and bone meal Lush Grass -> tree with Lush Grass; vine tiles only from stripped vine; Rich Soil Farmland (VTD-08). | [vintage_delight.md](../vintage_delight.md)
+- **CQ-VP-07** Right-click and hoe over ripe cucumber, ghost pepper and zucchini -> each harvests and replants once (VTD-02 to VTD-04). | [vintage_delight.md](../vintage_delight.md)
+- **CQ-VP-14** Brew the 6 jar drinks with their own effects, put them through a potion mixer -> note what happens (record only, VTD-23). | [vintage_delight.md](../vintage_delight.md)
 
 ## Veggies Delight Port (mods_and_ports)
 
@@ -1122,6 +1267,8 @@ writeup's test list and here, under its family. Ids: writeup tests `PREFIX-NN`, 
 - **VD-45** Sliced Sweet Potato: shows the potato slices sprite and its name, eats for 1 hunger, composts (50%); JEI lists it in fries, fish and chips, Mashed Sweet Potatoes, potato salad and diced potato dishes, and the Canned Sweet Potato; not in More Delight's Mashed Potatoes (VD-48). | [veggies_delight.md](../veggies_delight.md)
 - **VD-47** Fish and Chips (5.1 M1, item_merges.md 2.13, MG-48): JEI shows one, Veggies Delight's, with the pot frying route (cooking oil, any raw fish, 2 sliced potatoes, bowl) and Fries + cooked fish + bowl; VD's egg pot recipes gone. | [veggies_delight.md](../veggies_delight.md)
 - **VD-49** Stuffed Bell Peppers (5.1 M3): the VD feast and serving are hidden in JEI and have no recipe; Rustic's stuffed bell peppers are unchanged. | [veggies_delight.md](../veggies_delight.md)
+- **CQ-VP-12** Break a mature dandelion, shear one, bone meal one -> 1 dandelion and 0 to 3 leaves; the block; another one pops (VD-06, VD-07). | [veggies_delight.md](../veggies_delight.md)
+- **CQ-VP-13** Open a Farmer's and a Wandering Trader's trades; breed and tame animals with Veggies produce -> the farmer buys it, the trader sells its seeds, breeding works (VD-32, VD-33). | [veggies_delight.md](../veggies_delight.md)
 
 ## Fungi Delight Port (mods_and_ports)
 
@@ -1150,6 +1297,7 @@ writeup's test list and here, under its family. Ids: writeup tests `PREFIX-NN`, 
 - **FGD-20** Each pot meal cooks; JEI shows every recipe -> 7 pot meals, 3 grid meals | [fungi_delight.md](../fungi_delight.md)
 - **FGD-31** Mushroom on rich soil; JEI info page -> becomes the colony; page lists the four mushrooms | [fungi_delight.md](../fungi_delight.md)
 - **FGD-38** Bake a truffle pie -> recipe in JEI, pie obtainable | [fungi_delight.md](../fungi_delight.md)
+- **CQ-FGD-PLAY** Eat each Fungi dish; dig truffle dirt by shovel, Fortune and Silk Touch; mill an inky cap; shear a Fungi cow, use a bowl on one; unpack the crates -> each works and gives what its JEI page says (FGD-06 to FGD-40). | [fungi_delight.md](../fungi_delight.md)
 
 ## Effects (potions_and_effects)
 
@@ -1241,6 +1389,13 @@ writeup's test list and here, under its family. Ids: writeup tests `PREFIX-NN`, 
 ## Structure Contents (structures)
 
 - **ST-293** Woods out of play: JEI shows no river or driftwood planks / slabs / boats; a driftwood log crafts into 4 oak planks; breaking an old river log drops an oak log; the log has no `[jeiRemove]` line for these after `/reload`. | [structures_contents.md](../briefs/structures_contents.md)
+- **CQ-FSD-01** (owner) `/place structure farmers_structures:` cacaos, fishs_stew, ratatouilles, squids, shepherd_farms, aquacultures_cod; visit two cook houses -> chests, item frames and pots hold items; the cook houses differ; no holes or purple blocks. | [farmers_structures.md](../farmers_structures.md)
+- **CQ-SVA-01** (owner) Fly to 5 sky villages by day; `/place template` the 17 addon pieces on flat ground -> addon houses in at least one village, bridges and villagers attached, furniture faces right, lattices and grapes stand. | [sky_village_addons.md](../sky_village_addons.md)
+- **CQ-SCAT-09** Structure Catalog world: walk +X along z = -9 -> columns in the order of the rule file, gaps 20, 12, 6 and 3, a sign per level and per item | [creative_devtools.md](../creative_devtools.md)
+- **CQ-SCAT-14** Structure Catalog world: Village > Villager Houses > Weaponsmith, then Ruins -> one Savanna column with all three smiths, no Pueblo columns; Village ruins under Ruins with 3 columns of Forest Ruins pieces | [creative_devtools.md](../creative_devtools.md)
+- **CQ-SCAT-10** Structure Catalog world: walk -X from spawn -> one column per mod, every sign reads "(needs type tag)" | [creative_devtools.md](../creative_devtools.md)
+- **CQ-SCAT-11** Structure Catalog world: ocean monument, shipwreck and ocean ruin in the Underwater columns, 5 minutes each; then a village well -> the three stay dry, the well holds water | [creative_devtools.md](../creative_devtools.md)
+- **SQ-WGE-12** `/place structure creativeworldgen:meta/meteorite_desert_pyramid` on desert ground, look from the ground and the side -> the pyramid stands except a round shaft over the meteorite; no crater around it | [structure_tuning.md](../structure_tuning.md)
 
 ## Earth Fill (structures)
 
@@ -1264,6 +1419,7 @@ writeup's test list and here, under its family. Ids: writeup tests `PREFIX-NN`, 
 - **RE-28** Plate bucket: JEI `minecraft:bucket` -> only the plate recipe (and any mod recipe noted); craft one. | [recipes_engineering.md](../briefs/recipes_engineering.md)
 - **RE-30** Add-on machines: JEI each machine in the table -> the new recipe only (two for the RSC); craft one of each. | [recipes_engineering.md](../briefs/recipes_engineering.md)
 - **RE-31** Coal blocks (F4 fixed, brief RE-24) [scratch]: 9 coal blocks in a pressure chamber at 8 bar -> a diamond (1 block left) or 2 shards (1 left); either is one diamond's worth. JEI shows 8 blocks for the diamond. Queue SQ-RE-31. | [recipes_engineering.md](../recipes_engineering.md)
+- **CQ-AR-01** (AR-19) Engineer's Workbench with the archery blueprint: 2 glowstone dust + arrow, then 4 arrows + electrum wire; with the redstone components blueprint: 4 stone + quartz + redstone, then 3 oak planks + amethyst shard + redstone -> 2 spectral arrows, 2 split arrows, an observer, a note block; the output slot shows each before taking. | [archery.md](../archery.md)
 
 ## Dreams and Desires (tech)
 
@@ -1282,6 +1438,7 @@ writeup's test list and here, under its family. Ids: writeup tests `PREFIX-NN`, 
 - **EN-21** JEI and log: JEI on rose quartz (U) -> the D&D sanding page shows only the pack recipe (80 % / 20 %), not D&D's 100 % one; `latest.log` has no `[exclusive-results]` warning. | [engineering.md](../engineering.md)
 - **EN-23** Pools JEI: JEI on flesh (R) -> crushing page with 4 output slots (meat, bone, eye, misc) cycling their items, the shown item's tooltip has its chance and the pool line ("1 pick from this group", "75% chance of 1 pick from this group"); the millstone page shows the same 4 slots in a 2x2 grid; JEI on hoglin ear (R) finds both pages; other crushing and milling pages (e.g. any ore) are unchanged. Run as VH-18. | [engineering.md](../engineering.md)
 - **EN-25** Raw sawmill recipes survive kubejs-immersive-engineering: `latest.log` has `[wood] 211 IE sawmill recipes written` and no NCH error from `sawmillRaw`; `/kubejs reload server_scripts` or `/reload` keeps them. IE Sawmill with a plain sawblade: oak log -> 6 oak planks, oak bark and sawdust, stripped oak log as the stripped stage; crimson stem -> crimson scales and crimson roots; ancient planks -> 2 ancient planks slabs. A `button` precision sawblade on twisted planks -> twisted button, a `vertical_slab` blade on oak planks -> 2 oak vertical slabs. JEI on oak planks (U) lists the `creativeengineering:sawmill/` recipes with their sawdust secondary. Queue SQ-EN-25 (Create saw rows included), CQ-EN-25. | [engineering.md](../engineering.md)
+- **CQ-EN-26** JEI info pages of the sawblade and the precision sawblade -> the sawblade page lists 6 planks with bark and sawdust per log and 2 slabs per plank; the precision page lists the 12 shapes and the Engineer's Workbench recipe. | `engineering/sawmill-and-components #3`
 
 ## Performance and Server (tooling)
 
@@ -1289,6 +1446,17 @@ writeup's test list and here, under its family. Ids: writeup tests `PREFIX-NN`, 
 - **CQ-PF-04** (also PF-25) Same single-player world twice (release jars, then the perf hold jars): F3+H off and on, hover an oak sapling, wheat seeds, a crimson fungus, a lily pad, a placeable food (Farmer's Delight apple pie) and a Display Delight Food Plate item, shot each tooltip; in JEI type `#sapling`, `#placeable`, `^red`, note the result count and the first page; open the creative search for "sticky" and "label"; hover a cooked food for the Spice of Life lines (PF-25) -> Every tooltip has the same lines in the same order and colors ("Sapling" etc. dark green, "Placeable" lines gray, Display Delight's own placement lines absent); the three JEI searches give the same counts and first pages; Sticky It's note and eraser and Labels' label are absent from the creative tabs and search; the food lines match; `Building ingredient filter took` and `Starting JEI took` in `latest.log` noted for both passes; no client log error naming AllItemTooltips or PatternMemo | `performance-and-server #12`
 - **CQ-PF-05** (also PF-30, PF-32) `tools/perf/sp.sh launch-args`, add the printed argument to the instance's Java arguments in the launcher, start the game, open a single-player world, wait 60 s after the join, quit; `tools/perf/sp.sh report`; then `tools/perf/sp.sh launch-args off`, take the argument out and check `launch-args check` says "no" (PF-30, PF-32) -> `perf/recordings/sp-<time>-launch-exit.jfr` exists after the report (renamed from `sp-launch-exit.jfr`); the `.md` Loading section's measured stage table runs from "JVM start" through mods constructing, common setup, client setup, mods loaded, title screen, world open, server started, join and ready; Reload listeners has a "resource packs" reload with the model and texture listeners and a "data packs" reload for the world; JEI steps name Starting JEI and Building ingredient filter with seconds close to the log's "took" lines; JEI plugins lists plugin uids; JEI ingredient filter parts has tooltip and color rows with a share of the filter step; Top causes: loading lists measured rows; no line of the `.md` holds the login token or the player name | `performance-and-server #18`
 - **CQ-PF-06** In the instance folder `tools/perf/sp.sh wait 30m pf06`, launch the client, open a single-player world at a base with Create machines, animals and chests; stand 30 s, turn on the spot for 30 s, open the inventory for 10 s, F3 on for 10 s; quit the game (PF-34) -> The `.md` (report path printed after the exit) has "## Top causes: client frame" and a Client frames section with: the client line (render distance, frame rate limit, vsync, window, integrated server); a Frames line with fps and interval percentiles; a frame split whose rows include chunk layers, entities, block entities, GUI and buffer swap; a Long frames table or "None of the N frames"; Render stages with `level render / layer solid`, `entities`, `blockentities`, `terrain_setup` and `client tick / level`; Renderers with entity and block entity types and their mods; Client ticks near 20 per second; Event listeners on the render thread naming `flywheel` listeners; a Chunk builds line; "Hooks that never ran" with at most the frame limiter, the loading overlay and the chunk builds; "Other mods' mixins" naming `sodium...` (overwrite) on `LevelRenderer.renderChunkLayer` and `imm_ptl...` on `LevelRenderer.renderLevel`; no line of the `.md` holds the login token or the player name | `performance-and-server #17`
+- **CQ-PNE-02** Enter the Nether, fly 300+ blocks into unexplored terrain for 3 minutes; `grep -c "broken basalt columns" logs/latest.log` -> no Distant Horizons terrain beyond the chunks really loaded; at most 2 basalt lines plus a "repeats hidden" note | [perf.md](../perf.md)
+- **CQ-PNE-03** In the Nether, look over a large explored area from high up -> distant terrain ends at 32 chunks, fog fully thick at that edge (no hard cut) | [perf.md](../perf.md)
+- **CQ-PNE-04** Back to the overworld, then log out and in -> distant terrain to 64 chunks with the configured fog; `config/DistantHorizons.toml` unchanged | [perf.md](../perf.md)
+- **CQ-PNE-05** World map over plains, forest, swamp, jungle and an arid biome; `/season set` to another sub-season and look again -> map and block grass and leaf tints follow the season | [perf.md](../perf.md)
+- **CQ-PNE-06** Add minecraft:plains to the blacklist in `serverconfig/sereneseasons-server.toml`, save in game, F3+A -> plains grass loses its seasonal tint; undo it | [perf.md](../perf.md)
+- **CQ-PNE-08** Stand by a wall of signs (plain, glowing, dyed), back away past 24 blocks, come back; spyglass from 40 blocks -> text gone past 24 blocks and back closer, the signs always drawn, full text in the spyglass, nothing else out of place | [perf.md](../perf.md)
+- **CQ-PNE-09** Nether: walk all five biomes; step into lava, drink a Blindness potion; look in through an Immersive Portals portal -> the same deep red fog and sky everywhere, distant terrain fog the same red; lava and Blindness keep their own fog; the portal view is red | [perf.md](../perf.md)
+- **PF-19** Single player without a recording: play a minute, `/cdevperf status` -> no errors, "no JFR recording is running" | [perf.md](../perf.md)
+- **PF-20** Join an old world with a Rails smokestack and bogey placed before 2026-11-29 -> both look as before (load times: tools/scratch_query/batches/r1129pf/joins.sh) | [perf.md](../perf.md)
+- **PF-22** Night, a villager in a bed; `/time set day`; then Room For Two's share-a-bed with a villager -> it lies in the bed, stands up at dawn, sharing the bed works | [perf.md](../perf.md)
+- **CQ-WG30-A04** Delete the Distant Horizons data of the Nether and the End, fly there and over a new Overworld area (LO-22) -> no stone floor at y 47, the lava sea is drawn, Overworld LODs still clipped | [locate.md](../locate.md)
 
 ## Generators and Tests (tooling)
 
@@ -1307,11 +1475,16 @@ writeup's test list and here, under its family. Ids: writeup tests `PREFIX-NN`, 
 - **TL-05** CEConfig live edit: change `[dragon_gear.autorepair] intervalTicks` in Create's config screen -> the toml changes on disk without restart. Put it back. | [pack_tooling.md](../pack_tooling.md)
 - **TL-06** String field: in Create's config screen, `[crafting.felsic_sword] potion` is an editable text field, not "Impl missing". | [pack_tooling.md](../pack_tooling.md)
 - **TL-16** `_manual_only`: JEI on cooking oil -> the cooking-pot recipe (2 oil from 6 ingredients) and a separate heated mixing recipe (1 oil from 3 + a bottle); no mixer copy of the pot recipe. | [pack_tooling.md](../pack_tooling.md)
+- **CQ-SCAT-05** Create World, More World Options, cycle World Type -> "Structure Catalog" is listed with Creative Devtools and absent without it | [creative_devtools.md](../creative_devtools.md)
 
 ## Privacy (tooling)
 
 - **CQ-PRV-03** (also PRV-03) join the pack's server (SQ-PRV-01 setup), send a chat line from two players; watch for toasts on join (PRV-03) -> no "Chat messages can't be verified" toast; chat lines have no gray "Not Secure" bar; server-modified lines still show their tag | `privacy #2`
 - **CQ-PRV-04** on the pack's server, open Social Interactions (P), pick another player (PRV-04) -> the Report button is grayed out (reporting unavailable); no network error toast | `privacy #2`
+- **SQ-PRV-01** join a server that has `enforce-secure-profile=true` and `[privacy] acceptUnsignedChat = true` with the pack client (real account), send a chat line -> the client joins and can chat, no "Missing profile public key" kick | [privacy.md](../privacy.md)
+- **CQ-PRV-02** start the client with a real account; `grep -E "Mojang user API|profile key pair" logs/latest.log` -> one line "Mojang user API offline", no key pair error; login, skins and the multiplayer list work | [privacy.md](../privacy.md)
+- **CQ-PRV-05** set `[privacy] blockMojangReporting = false` in `creativecommon-client.toml`, restart, join a server with `enforce-secure-profile=true` and `acceptUnsignedChat = false` -> the log line says "online", the client joins, chat has no Not Secure bar; set it back to true | [privacy.md](../privacy.md)
+- **CQ-WO-07** Talk to a Wise Oak at high trust with the network cut (WO-15) -> its lines still show and any address in them reads `***` | [wise_oak.md](../wise_oak.md)
 
 ## Conventions (tooling)
 
@@ -1321,10 +1494,13 @@ writeup's test list and here, under its family. Ids: writeup tests `PREFIX-NN`, 
 - **CQ-TT-02** Place an Oven on a stone block (no heat), open it: the status line; JEI on any baking recipe: the heat line -> Oven screen: "Not heated: needs fire, a lit campfire, lava, magma or a fueled blaze burner below (not a stove)"; JEI baking page: "... or a fueled blaze burner (not a stove)"; no "fuelled" | `conventions #32`
 - **RP-04** Dead removal: JEI vanadium and shadow steel coiling -> no recipes. | [recipe_progression.md](../recipe_progression.md)
 - **RP-05** Missing recipes (F1): JEI blast furnace, dispenser, smoker, Explorer's Compass, cake -> note which have a recipe (same checks as RE-03, RE-08, RC-01, RC-02, RA-07). | [recipe_progression.md](../recipe_progression.md)
+- **CQ-AV-03** Bake one recipe in an Oven and cook one meal in a Copper Pot; take each result from its slot by hand -> XP drops each time, no "New Recipes Unlocked" toast. | [advancements.md](../advancements.md)
+- **CQ-RFX-04** Put a Brewin' coaster with two drinks on a Cooking for Blockheads counter -> coaster and drinks sit on the worktop, no gap and not sunk; a coaster on stone looks as before.
 
 ## Process (tooling)
 
 - **CQ-PROC-01** Throwaway client with the payload's `mods/` + `client_mods/`, join the SQ-PROC-14 server, open JEI, place a block of each own jar's main item -> joined without a mismatch screen; JEI opens; no client error naming an own mod in the client latest.log | `tooling/process #5`
+- **CQ-OLD-08** Follow the release README's `world_serverconfig` steps on a single-player save and join it -> the world uses the pack's server configs (DP-08). | [deploy.md](../deploy.md)
 
 ## Time (worldgen)
 
@@ -1342,6 +1518,7 @@ writeup's test list and here, under its family. Ids: writeup tests `PREFIX-NN`, 
 - **TI-22** Calendar (3.7): no Vinery calendar in JEI or `/give`; hover and hold the Serene Seasons calendar -> season, day x of 8, year and time of day, matching SeasonHUD and `/ccaltime`; next sub-season line counts down | [time.md](../time.md)
 - **TI-28** Presets (3.9): fresh config -> `preset = "SINGLEPLAYER"`, `monthsPerLevel = 1`; pick SERVER in Create's Configs screen -> `monthsPerLevel` becomes 3 and `/wine time` shows 3 months per level (`vinery-common.toml` is not written since 2026-10-27); set `daysPerSubSeason` to 10 -> the preset reads CUSTOM; set it back to 8 -> SERVER again | [time.md](../time.md)
 - **TI-32** Date reset (3.11): *r1031: `add` refuses plural units ("Unknown unit days"); use `40 day` or change the command.* `/ccaltime date add 40 days`, then `/ccaltime date reset` -> `/ccaltime date` reads "Year 1, Early Spring, day 1 of 8, 7:42 am (world day 1)"; `/time query daytime` 0; SeasonHUD and the calendar tooltip agree | [time.md](../time.md)
+- **CQ-NEW-01** Compare the Xaero minimap time with SeasonHUD at `/time set 11800`, at sunrise and in the Nether; sleep at dusk -> they agree; the bed clock turns (TI-30, TI-31). | [time.md](../time.md)
 
 ## Biomes (worldgen)
 
@@ -1350,6 +1527,13 @@ writeup's test list and here, under its family. Ids: writeup tests `PREFIX-NN`, 
 - **CQ-WGE-07b (B5)** `/weather rain`; stand in a desert for 60 s, in a plains biome in winter (`/time` forward to Winter Day 1 with the Calendar commands), in a plains biome in spring, and in a warm river in a desert -> no rain splash sounds in the desert or in winter snow (snow is quiet), splash sounds in spring plains; the warm river in a desert is dry (arid rule); each result agrees with the Season HUD word | `worldgen/biomes #9`
 - **PF-03** Names: JEI shows "Froststone" and its 10 variants (name as built; the plan said "Frost Stone"). | [worldgen_biomes.md](../briefs/worldgen_biomes.md)
 - **SQ-PSW-05** End spiral spires (the row's output lists their chunks), seen from below -> every base sits on end stone all round, none hangs over the void (ST-335).
+- **CQ-FLR-01** Climb a flesh tendon column and a strand, up and down; stand on a strand -> ladder speed both ways, standing works. | [visceral_heap.md](../visceral_heap.md)
+- **CQ-FLR-03** Place an eyebulb on flesh and on stone -> it places only where Biomes O' Plenty allows it; note where. | [visceral_heap.md](../visceral_heap.md)
+- **CQ-VH-03** Fly over a generated Visceral Heap, at chunk borders and biome edges -> flesh tendons run unbroken floor to ceiling, flesh balls whole, none in another biome | [creative_flesh.md](../creative_flesh.md)
+- **CQ-WO-01** Punch an awake Wise Oak (WO-07) -> blowing face, pushed back from 11 blocks, less with Knockback Resistance, then an angry face for about 30 s, then asleep | [wise_oak.md](../wise_oak.md)
+- **CQ-WO-02** Right-click a sleeping Wise Oak at night, then again while angry (WO-05, WO-06) -> angry face at once with a line, the second click does nothing | [wise_oak.md](../wise_oak.md)
+- **CQ-WO-03** Wise Oak trust 0, then 100 (`/wiseoak trust`), talk each time (WO-12, WO-18) -> at 0 it does not turn; at 100 it faces you and says high-trust lines without a relog | [wise_oak.md](../wise_oak.md)
+- **CQ-WO-06** Enchanting table with a Wise Oak beside it, then idle by the tree for 2 minutes (WO-12) -> enchanting power 15, the tree blinks | [wise_oak.md](../wise_oak.md)
 
 ## Seasons (worldgen)
 
@@ -1364,6 +1548,7 @@ writeup's test list and here, under its family. Ids: writeup tests `PREFIX-NN`, 
 - **WE-33** skylands winter: `terralith:skylands_winter`, rain, `MID_SUMMER` -> snow; HUD shows "Winter" (not "Frozen") with day N of the year; grass keeps its color across `/season set`; wheat does not grow, a winter crop does | [weather.md](../weather.md)
 - **WE-34** skylands spring: HUD with sub-seasons on: `/season set EARLY_WINTER` -> "Early Spring", day 1 of 30 (24 in single-player), rain -> snow; `/season set EARLY_SPRING` -> "Mid Spring", day 1 of 60 (48), rain -> rain; `/season set EARLY_AUTUMN` -> "Late Spring", day 1 of 30 (24). Grass tint follows (Early Spring tint in world winter). Spring crops grow in world summer | [weather.md](../weather.md)
 - **WE-35** skylands autumn: `/season set EARLY_SPRING` -> "Early Autumn" day 1 of 30 (24 in single-player), rain; `EARLY_SUMMER` -> "Mid Autumn" day 1 of 60 (48); `EARLY_WINTER` -> "Late Autumn" day 1 of 30 (24), snow. HUD with sub-seasons off: "Autumn", day N of 120 (96) | [weather.md](../weather.md)
+- **SQ-MIN-02** stand in a desert and run `/weather rain`; look at a wheat crop there with WTHIT -> no rain in the desert; WTHIT shows the crop's "Season: ..." line | [creative_calendar.md](../creative_calendar.md)
 
 ## Unsorted (no TODO row or family found)
 

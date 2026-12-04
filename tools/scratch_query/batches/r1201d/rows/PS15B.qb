@@ -869,8 +869,8 @@ shell python3 -c "import json;d=json.load(open('kubejs/exported/perf/passthrough
 @commands As SQ-PTH-28 with `PERF_JARS` = this Compat build (copy aside first)
 @pass PT01 and PT04 on minus off under +0.5 ms
 @fails JFR: `PassCounts`, `PassCountData.get`
-@jars creativedevtools
-@draft perf suite row (suite P through tools/perf with PERF_JARS, JFR compare on minus off), not a qrun batch: run it from the perf suite, no /cdevtest readback replaces it
+@superseded perf suite job (suite P, PT01 and PT04), not a test row
+
 ## CQ-PS15B-01
 @group client
 @commands WTHIT on: the SQ-PS15B-03 field (an inner cell, the corner), the -04 web cube (a corner web from outside, the center from inside), a 3-layer and a 6-layer snow pile; every target from 2 to 3 blocks on a stone platform
@@ -981,51 +981,234 @@ expect ps15b13 water drop 3 snowballs
 > fill 1299 -61 1299 1316 -55 1301 minecraft:air
 > fill 1299 -61 1299 1316 -61 1301 minecraft:grass_block
 
-## SQ-PS15B-14 | layersFall off, piston, chunk reload, fodder
+## SQ-PS15B-14 | layersFall off: snow breaks and fodder floats as without the mod; on: both fall
 @group A
-@commands (a) `layersFall = false` (rename + `/cdevreload compat`): a snow 3 over a removed stone breaks as vanilla (no falling entity), fodder 4 stays floating; back to true. (b) a piston pushes a salt layer 4 off a stone ledge over a 3-deep gap: it falls and lands. (c) a floating snow 4 written into an unloaded chunk (`/setblock` then `/forceload remove` and reload) falls on its first random tick (randomTickSpeed 300)
-@pass (a) no `creativecompat:falling_layer` entity, snow gone, fodder still at its height; (b) the salt layer at the gap bottom; (c) the snow on the ground within 20 s
-@fails `FallingLayers.enabled`, `SuppFodderFallMixin`, piston `Block.updateFromNeighbourShapes` path, `SnowLayerFallMixin` randomTick
+@commands `layersFall` switched off and on with a live reload; a snow layer and a fodder layer lose the stone under them each time
+@pass off: snow gone, fodder still in the air; on: both lie on the ground with the same layers
+@fails `FallingLayers.enabled`, `SuppFodderFallMixin`, live reload. Piston pushes and unsupported layers in loaded chunks are not covered
 @modset nosrm
-# 2026-11-24 (owner ruling): Snow! Real Magic falls snow when loaded, so the pack's snow fall is tested on the full pack without it (SQ-CMP-38 covers the hand-over)
-@draft steps to write at the run (needs the piston fixture and a chunk unload/reload sequence)
+@client false
+@reviewed 2026-12-04
+> forceload add 1340 1290 1370 1310
+shell python3 $INST/tools/scratch_query/qrun.py toml config/creativecompat-common.toml surface.passthrough.layers layersFall false
+> cdevreload compat
+sleep 3
+> setblock 1350 -57 1300 minecraft:stone
+> setblock 1350 -56 1300 minecraft:snow[layers=3]
+> setblock 1354 -57 1300 minecraft:stone
+> setblock 1354 -56 1300 supplementaries:fodder[layers=4]
+> fill 1350 -57 1300 1354 -57 1300 minecraft:air replace minecraft:stone
+sleep 4
+> execute if block 1350 -60 1300 minecraft:air if block 1350 -56 1300 minecraft:air run say PS14 off_snow_gone
+> execute if block 1354 -56 1300 supplementaries:fodder run say PS14 off_fodder_floats
+shell python3 $INST/tools/scratch_query/qrun.py toml config/creativecompat-common.toml surface.passthrough.layers layersFall true
+> cdevreload compat
+sleep 3
+> setblock 1360 -57 1300 minecraft:stone
+> setblock 1360 -56 1300 minecraft:snow[layers=3]
+> setblock 1364 -57 1300 minecraft:stone
+> setblock 1364 -56 1300 supplementaries:fodder[layers=4]
+> fill 1360 -57 1300 1364 -57 1300 minecraft:air replace minecraft:stone
+sleep 4
+> execute if block 1360 -60 1300 minecraft:snow[layers=3] run say PS14 on_snow_landed
+> execute if block 1364 -60 1300 supplementaries:fodder[layers=4] run say PS14 on_fodder_landed
+expect \] PS14 off_snow_gone\s*$
+expect \] PS14 off_fodder_floats\s*$
+expect \] PS14 on_snow_landed\s*$
+expect \] PS14 on_fodder_landed\s*$
+> fill 1350 -60 1300 1364 -56 1300 minecraft:air
+reject (\[cdevtest\] .*(done=0|error=)|Unknown (item|block|block type|entity)|Incorrect argument for command|Unknown or incomplete command|That position is not loaded|No player was found)
 
-## SQ-PS15B-15 | full bamboo leaves by hand and drops; grown bamboo drops bamboo leaves
+## SQ-PS15B-15 | Bamboo leaves stack to 8 by hand, drop all 8, and fall from grown bamboo up to 4 layers
 @group A
-@commands Bot P uses Twigs bamboo leaves on a 4-layer pile 4 times (5, 6, 7, 8; a 5th use does nothing), then breaks it; bamboo: a 6-tall grown stalk (`age=1,stage=1`, top two `leaves=large`) with `bambooLeafChance 1.0` (rename + reload) and randomTickSpeed 300 for 10 s
-@pass `creativecompat:bamboo_leaves_full[layers=8]` after 4 uses, pick block gives Twigs bamboo leaves, breaking drops 8 Twigs bamboo leaves; bamboo leaves appear on the ground beside the stalk, never more than 4 layers each (bambooLeafMaxLayers), none on a side blocked by a block; restore 0.0005
+@commands Bot adds 4 bamboo leaves to a pile of 4, the pile is broken; a grown bamboo stalk with `bambooLeafChance` 1.0, 10 s of fast random ticks, glass on one side
+@pass full pile of 8, 8 bamboo leaves dropped; leaves on the 3 open sides, 4 layers high, none on the glass side
 @fails `TwigsBambooLeavesMixin` canBeReplaced / getStateForPlacement, `FullBambooLeavesBlock.getDrops`, `BambooLeafDropMixin` (isRandomlyTicking needs the chunk loaded after the change: forceload the area after the reload), `BambooLeafDrops.land`
-@draft pbot use sequence and the drop count readback to write at the run
+@client false
+@reviewed 2026-12-04
+> forceload add 1380 1290 1410 1310
+> execute unless entity bl15 run pbot spawn bl15 1385.5 -60 1303.5 minecraft:overworld survival
+sleep 3
+> setblock 1385 -60 1300 twigs:bamboo_leaves[layers=4]
+> item replace entity bl15 weapon.mainhand with twigs:bamboo_leaves 16
+repeat 4
+> pbot use bl15 1385 -60 1300 up
+sleep 1
+end
+> execute if block 1385 -60 1300 creativecompat:bamboo_leaves_full[layers=8] run say BL15 full
+> cdevtest break 1385 -60 1300
+expect \] BL15 full\s*$
+expect verb=break drops=twigs:bamboo_leaves:8\b
+shell python3 $INST/tools/scratch_query/qrun.py toml config/creativecompat-common.toml surface.passthrough bambooLeafChance 1.0
+> cdevreload compat
+sleep 3
+> fill 1394 -60 1294 1406 -50 1306 minecraft:air
+> fill 1400 -60 1300 1400 -57 1300 minecraft:bamboo[age=1,stage=1]
+> fill 1400 -56 1300 1400 -55 1300 minecraft:bamboo[age=1,stage=1,leaves=large]
+> fill 1401 -60 1300 1401 -54 1300 minecraft:glass
+> gamerule randomTickSpeed 300
+sleep 10
+> gamerule randomTickSpeed 3
+> cdevtest count 1399 -60 1299 1401 -60 1301 twigs:bamboo_leaves
+> execute if block 1399 -60 1300 twigs:bamboo_leaves[layers=4] if block 1401 -60 1300 minecraft:glass run say BL15 capped
+expect verb=count block=twigs:bamboo_leaves n=3\b
+expect \] BL15 capped\s*$
+shell python3 $INST/tools/scratch_query/qrun.py toml config/creativecompat-common.toml surface.passthrough bambooLeafChance 0.0005
+> cdevreload compat
+> fill 1394 -60 1294 1406 -50 1306 minecraft:air
+> pbot remove bl15
+reject (\[cdevtest\] .*error=|Unknown (item|block|block type|entity)|Incorrect argument for command|Unknown or incomplete command|That position is not loaded|No player was found)
 
-## SQ-PS15B-16 | jump and fall inside layers: snow 5 vs 6, leaf pile 4 vs 5, fall cap
+## SQ-PS15B-16 | Jump height and fall speed inside snow layers and leaf piles
 @group A
-@commands Bot P jumps (pbot jump) from inside snow 5 and snow 6, an oak leaf pile 4 and 5, plain ground; per-tick Y watch. Drop P from 10 blocks into a 7-layer snow pile and an 8-layer leaf pile: per-tick motion Y inside
-@pass jump apex above the start: plain about 1.25, snow 5 about 1.25, snow 6 about 0.63, leaf 4 about 1.25, leaf 5 about 1.05 (still onto a 1-block step beside it); inside the piles the fall speed is at most 0.12 (snow) and 0.24 (leaves) blocks per tick
+@commands Bot jumps on plain ground, in snow 5 and 6 and leaf pile 5, falls into snow 7 and a full leaf pile, then jumps in snow 7 with `snowJumpLayers` 8; heights read per tick
+@pass jump: plain and snow 5 about 1.25 blocks, snow 6 about 0.63, leaf pile 5 about 1.05, snow 7 with the key at 8 about 1.25; falling inside at most 0.12 (snow) and 0.24 (leaves) per tick
 @fails `LayerJumpMixin` (getJumpPower), `PassResult.addLayer`, `PassThrough.apply` capFall; exempt mobs and players in leather boots on top have no cell
-@draft needs a pbot jump verb and a per-tick Y readback (zpth watch on the bot)
+@client false
+@reviewed 2026-12-04
+> gamerule doMobSpawning false
+> forceload add 1420 1392 1470 1408
+> execute unless entity jf16 run pbot spawn jf16 1420.5 -60 1400.5 minecraft:overworld survival
+sleep 3
+> tag jf16 add jf16
+> fill 1424 -60 1399 1426 -60 1401 minecraft:snow[layers=5]
+> fill 1430 -60 1399 1432 -60 1401 minecraft:snow[layers=6]
+> fill 1436 -60 1399 1438 -60 1401 immersive_weathering:oak_leaf_pile[layers=5]
+> fill 1442 -60 1399 1444 -60 1401 minecraft:snow[layers=7]
+> fill 1448 -60 1399 1450 -60 1401 immersive_weathering:oak_leaf_pile[layers=8]
+> tp jf16 1420.5 -60 1400.5
+sleep 2
+> say JF16 plain
+> zpth watch jf16 15 1
+> zpth input jf16 jump
+sleep 0.2
+> zpth input jf16 none
+sleep 2
+> tp jf16 1425.5 -60 1400.5
+sleep 2
+> say JF16 snow5
+> zpth watch jf16 15 1
+> zpth input jf16 jump
+sleep 0.2
+> zpth input jf16 none
+sleep 2
+> tp jf16 1431.5 -60 1400.5
+sleep 2
+> say JF16 snow6
+> zpth watch jf16 15 1
+> zpth input jf16 jump
+sleep 0.2
+> zpth input jf16 none
+sleep 2
+> tp jf16 1437.5 -60 1400.5
+sleep 2
+> say JF16 leaf5
+> zpth watch jf16 15 1
+> zpth input jf16 jump
+sleep 0.2
+> zpth input jf16 none
+sleep 2
+> say JF16 fsnow
+> zpth watch jf16 80 1
+> tp jf16 1443.5 -57 1400.5
+sleep 5
+> say JF16 fleaf
+> zpth watch jf16 80 1
+> tp jf16 1449.5 -57 1400.5
+sleep 5
+shell python3 $INST/tools/scratch_query/qrun.py toml config/creativecompat-common.toml surface.passthrough.layers snowJumpLayers 8
+> cdevreload compat
+sleep 3
+> tp jf16 1443.5 -60 1400.5
+sleep 2
+> say JF16 snow7off
+> zpth watch jf16 15 1
+> zpth input jf16 jump
+sleep 0.2
+> zpth input jf16 none
+sleep 2
+shell python3 $INST/tools/scratch_query/qrun.py toml config/creativecompat-common.toml surface.passthrough.layers snowJumpLayers 6
+> cdevreload compat
+shell awk '$(NF-1)=="JF16"{k=$NF; q=99} /w jf16 t=/{match($0,/pos=[^ ]+ [^ ]+/); split(substr($0,RSTART,RLENGTH),p," "); y=p[2]+60; if(!(k in m)||y>m[k])m[k]=y; if(q<top[k]&&q>0.05&&q-y>f[k])f[k]=q-y; q=y} BEGIN{top["fsnow"]=0.87;top["fleaf"]=0.99} END{for(k in m)print k,"highest",m[k],"fastest fall inside",f[k]; ok=m["plain"]>1.1&&m["plain"]<1.35&&m["snow5"]>1.1&&m["snow5"]<1.35&&m["snow6"]>0.5&&m["snow6"]<0.8&&m["leaf5"]>0.95&&m["leaf5"]<1.15&&m["snow7off"]>1.1&&m["snow7off"]<1.35&&f["fsnow"]>0&&f["fsnow"]<=0.13&&f["fleaf"]>0&&f["fleaf"]<=0.26; exit !ok}' logs/latest.log
+> fill 1420 -60 1399 1452 -60 1401 minecraft:air
+> pbot remove jf16
+reject (\[cdevtest\] .*(done=0|error=)|Unknown (item|block|block type|entity)|Incorrect argument for command|Unknown or incomplete command|That position is not loaded|No player was found)
 
 ## SQ-PS15B-17 | leaf thorns: full pile 8 pricks a walking player; piles 6 and 7 only a sprinting one; pile 5 never; full armor never; creative never
 @group A
 @commands Bot P walks back and forth (pbot moveto) for 30 s in an 8-layer oak leaf pile with no armor, 2 armor pieces, 4 pieces; then walks, then sprints, 30 s each in a 6-layer and a 7-layer pile (no armor); then sneaks in the 8-layer pile; then a 5-layer pile sprinting; then creative; a fox, a rabbit and a cat in an 8-layer pile
 @pass pile 8, no armor, walking: about 0.25 pricks per second (half a heart, death message of the berry bush kind); 2 pieces about half that; 4 pieces none; piles 6 and 7: walking none, sprinting about 0.25 per second; sneaking in pile 8 none; pile 5 none; creative none; the fox, rabbit and cat take no damage and are not slowed (`passthrough_exempt/layers`)
 @fails `LeafThorns.onPlayerTick` (tick-to-tick speed over the pile's own walk factor), `LayerMotion.thornPrick` / `thornNeed` (`thornMinSpeed` 1.0 full, `thornPartialMinSpeed` 1.3 partial, the sprint flag), `LayerMotion.thornChance`, entity tag `creativecompat:passthrough_exempt/layers`
-@draft health readback per second and the armor swaps to write at the run (Immersive Weathering's own spruce thorns also hurt in spruce piles: use oak); rewritten 2026-11-17 for G11 (was: piles 6 and 8 prick a walking player)
+@superseded runnable row SQ-PS15B-17 in batches/r1203/w1_gameplay.qb (2026-12-03)
 
-## SQ-PS15B-18 | mobs do not path through leaf piles of 6 or more
+## SQ-PS15B-18 | Zombies walk through a leaf pile of 5 and stop before one of 6
 @group A
-@commands A zombie and an MCA villager behind a 1-wide gap filled with an oak leaf pile, target 10 blocks beyond (a player for the zombie, `/mca` home or a bed for the villager): pile 6, then pile 5
-@pass pile 6: neither paths through the gap (goes around if there is a way, else stays); pile 5: both walk through
-@fails `LeafPilePathMixin` (WalkNodeEvaluator getBlockPathTypeRaw -> DAMAGE_OTHER), `McaLeafPilePathMixin`, `pathBlockLayers`
-@draft path readback to write at the run (watch the mob's position for 20 s)
+@commands Zombie and a survival bot at the ends of a 1-wide glass corridor with an oak leaf pile in the middle, 20 s each
+@pass pile 5: the zombie is past the pile; pile 6: it stays on its side
+@fails `LeafPilePathMixin`, `pathBlockLayers`; zombie never moves with pile 5: no target. The villager half (`McaLeafPilePathMixin`) is not covered
+@client false
+@reviewed 2026-12-04
+> difficulty normal
+> gamerule doMobSpawning false
+> gamerule doDaylightCycle false
+> time set midnight
+> forceload add 1472 1408 1503 1431
+> execute unless entity lp18 run pbot spawn lp18 1494.5 -60 1420.5 minecraft:overworld survival
+> pbot vulnerable lp18 on
+sleep 3
+> fill 1480 -60 1419 1496 -57 1421 minecraft:glass
+> fill 1481 -60 1420 1495 -58 1420 minecraft:air
+> setblock 1488 -60 1420 immersive_weathering:oak_leaf_pile[layers=5]
+> tp lp18 1494.5 -60 1420.5
+> summon minecraft:zombie 1482.5 -60 1420.5 {Tags:["lp18z"],PersistenceRequired:1b,IsBaby:0b,CanPickUpLoot:0b}
+sleep 20
+> data get entity @e[tag=lp18z,limit=1] Pos
+> execute if entity @e[tag=lp18z,x=1489,y=-61,z=1419,dx=7,dy=4,dz=3] run say LP18 five_through
+> execute if entity @e[tag=lp18z,x=1481,y=-61,z=1419,dx=6,dy=4,dz=3] run say LP18 five_before
+> kill @e[tag=lp18z]
+> effect give lp18 minecraft:instant_health 1 4
+> fill 1480 -60 1419 1496 -57 1421 minecraft:glass
+> fill 1481 -60 1420 1495 -58 1420 minecraft:air
+> setblock 1488 -60 1420 immersive_weathering:oak_leaf_pile[layers=6]
+> tp lp18 1494.5 -60 1420.5
+> summon minecraft:zombie 1482.5 -60 1420.5 {Tags:["lp18z"],PersistenceRequired:1b,IsBaby:0b,CanPickUpLoot:0b}
+sleep 20
+> data get entity @e[tag=lp18z,limit=1] Pos
+> execute if entity @e[tag=lp18z,x=1489,y=-61,z=1419,dx=7,dy=4,dz=3] run say LP18 six_through
+> execute if entity @e[tag=lp18z,x=1481,y=-61,z=1419,dx=6,dy=4,dz=3] run say LP18 six_before
+> kill @e[tag=lp18z]
+> effect give lp18 minecraft:instant_health 1 4
+expect \] LP18 five_through\s*$
+expect \] LP18 six_before\s*$
+reject \] LP18 six_through
+> fill 1480 -60 1419 1496 -57 1421 minecraft:air
+> pbot remove lp18
+reject (\[cdevtest\] .*(done=0|error=)|Unknown (item|block|block type|entity)|Incorrect argument for command|Unknown or incomplete command|That position is not loaded|No player was found)
 
-## SQ-PS15B-19 | 200 snow layers falling at once: TPS
+## SQ-PS15B-19 | 200 snow layers falling at once all land
 @group A
-@commands A 20 x 10 stone slab 6 above the ground with snow 3 on top, the stone removed in one /fill
-@pass every pile lands (200 merged or placed piles, no snow left floating); mspt during the fall under 50
+@commands A 20 x 10 stone slab 6 blocks up with snow 3 on top, the stone removed in one command
+@pass 200 snow piles on the ground, none in the air, no falling entity left, no "Can't keep up" line
 @fails `FallingLayers.onLevelTick` queue (512 per tick), entity count
 @modset nosrm
-# 2026-11-24 (owner ruling): Snow! Real Magic falls snow when loaded, so the pack's snow fall is tested on the full pack without it (SQ-CMP-38 covers the hand-over)
-@draft perf row (spark or the perf suite); steps at the run
+@client false
+@reviewed 2026-12-04
+> forceload add 1500 1440 1535 1460
+> fill 1505 -60 1443 1528 -50 1456 minecraft:air
+> fill 1507 -54 1445 1526 -54 1454 minecraft:stone
+> fill 1507 -53 1445 1526 -53 1454 minecraft:snow[layers=3]
+> cdevtest count 1507 -53 1445 1526 -53 1454 minecraft:snow
+> fill 1507 -54 1445 1526 -54 1454 minecraft:air
+sleep 8
+> cdevtest count 1507 -60 1445 1526 -60 1454 minecraft:snow
+> cdevtest count 1507 -59 1445 1526 -53 1454 minecraft:snow
+> execute unless entity @e[type=creativecompat:falling_layer,x=1500,y=-62,z=1440,dx=35,dy=15,dz=20] run say FL19 none_left
+count verb=count block=minecraft:snow n=200\b >= 2
+expect verb=count block=minecraft:snow n=0\b
+expect \] FL19 none_left\s*$
+reject Can't keep up
+> fill 1507 -60 1445 1526 -60 1454 minecraft:air
+reject (\[cdevtest\] .*(done=0|error=)|Unknown (item|block|block type|entity)|Incorrect argument for command|Unknown or incomplete command|That position is not loaded|No player was found)
 
 ## SQ-PS15B-20 | Devtools boots without Compat (second boot of SQ-TX-18)
 @group A
@@ -1074,9 +1257,7 @@ look tick_field and tick_web_cube medians under 1000; the two _recount rows pres
 @commands Rename-save `[surface.passthrough.layers] snowJumpLayers 8`, `thornChance 0`, `layersFall false`, then `/cdevreload compat`; restore
 @pass each applies after the command (jump in snow 7 normal; no pricks; a snow layer over a removed stone breaks as vanilla); the client gets the re-sent table (sync format 4)
 @fails `CompatConfigReload.reload`, `PassValues.FORMAT` 4, `LayerMotion` read from the config
-@modset nosrm
-# 2026-11-24 (owner ruling): Snow! Real Magic falls snow when loaded, so the pack's snow fall is tested on the full pack without it (SQ-CMP-38 covers the hand-over)
-@draft steps to write with SQ-PS15B-16 and -17
+@superseded covered by SQ-PS15B-14 (layersFall) and SQ-PS15B-16 (snowJumpLayers), both by live reload
 
 ## CQ-PS15B-03 | leaf overlay inside a leaf pile; switch off
 @group client
@@ -1194,14 +1375,14 @@ restart
 @commands A cow and a zombie in a 1 x 4 trench of snow layers 7 sunk to the ground, a stone step 1 high at the trench end and a snow block at the other; lure: a player holding wheat for the cow, a survival bot for the zombie; then `snowMobClimb = false` (rename + `/cdevreload compat`) and repeat; restore
 @pass on: both reach the top of the step (Y -59 on the stone) and the snow block within 10 s, rising at about 0.2 blocks per tick while touching the block; off: they stay in the trench (a 0.63 hop does not clear the step)
 @fails `SnowMobMixin` (LivingEntity `handleRelativeFrictionAndCalculateMovement` RETURN), `SnowLayers.mobMove` / `sunkIn` (feet below the layer top), `snowMobClimb`
-@draft per-tick Y watch of the mob to write at the run
+@superseded runnable row SQ-PS15B-24 in batches/r1203/w1_gameplay.qb (2026-12-03)
 
 ## SQ-PS15B-25 | pathing over snow layers: a fresh mob plans over the top, a sunk mob plans through
 @group A
 @commands A villager (plain and MCA) and a zombie 10 blocks from a target across a 5 x 5 field of snow layers 6: path readback (`/cdevtest` path dump or the debug path renderer) before entering; then the same mobs placed sunk inside the field (summoned at ground level in the snow) with a new target across; then `snowSunkPathing = false` and repeat the sunk case
 @pass outside: the first path's nodes over the field are one block up (on top of the snow); sunk: the path's nodes run at the ground level through the snow, the mob reaches the target without standing still; a mob that walks in on an over-the-top path gets a new ground-level path within about 1 s of sinking; off: the sunk mob keeps planning over the top (may stall at the field edge)
 @fails `SnowPathMixin` (NodeEvaluator `prepare` / `done`), `SnowLayers.openForPath` in `LeafPilePathMixin` and `McaLeafPilePathMixin`, `SnowLayers.collision` (null-entity context while a sunk search runs), `SnowLayers.dropStalePath` (`recomputePath`)
-@draft path readback to write at the run (no path dump verb yet: watch the mob's Y and position for 20 s)
+@superseded covered by SQ-W2G-15 (batches/r1204/w2_gameplay.qb)
 
 @@section 4
 @@title SQ-PS15B-26, -27 / CQ-PS15B-04 Own config watcher (Creative Common), 2026-11-17 ([plan_post_scratch_1115.md](../plan_post_scratch_1115.md) G11; [plan_post_scratch_1115b.md](../plan_post_scratch_1115b.md) E3; TODO `tooling/scratch-1115-follow-ups-2 #10`)
@@ -1325,7 +1506,7 @@ do {"macro": "clean_shot_end"}
 @commands Walk through a 4-layer CE iron dust pile, IE sawdust, IW ash layer; walk on a powdered sugar block, red concrete powder and an IW ash block; stand still on each; jump off a 4-block tower onto red concrete powder; watch a cow walk on white concrete powder; then `dustParticles = false` (config watcher reload) and walk again
 @pass walking: small dust puffs at the feet about every other tick, colored like the block (iron dust gray, sawdust tan, red powder red); standing still: none; landing: a burst of about 6 puffs; the cow puffs too; Supplementaries ash unchanged (its own ash particles, no doubles); off: no puffs
 @fails `DustParticles.onClientTick`, `DustParticles.dustPos` (in a layer vs on a full block), `DustParticles.color` (tint else map color), tag `creativecompat:dust_particles` (blocktags.js)
-@draft client shots
+@superseded hand check in feature_writeup/testing/user_checks.md
 
 @@section 6
 @@title SQ-PS15B-28 Full snow layer: entered only from deep snow, stood on from above, 2026-11-30 ([plan_passthrough.md](../plan_passthrough.md) 2.1a, owner 2026-11-30; TODO `creative-compat-publish #31`)

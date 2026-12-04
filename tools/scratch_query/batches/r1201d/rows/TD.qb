@@ -95,9 +95,10 @@ shell test "$(grep -c "\[time\] /ccaltime date" logs/latest.log)" -ge 8
 @commands after SQ-TD-03 on a client: SeasonHUD line, calendar tooltip, Xaero time line
 @pass "Autumn, Day 13/24 7:30 pm" (the pack HUD has `enable_show_sub_season = false`; corrected 2026-11-02), calendar Year 3, Xaero "Day 253, 19:30"; the world re-tints once
 @fails client counter ran ahead (packet order)
+@reviewed 2026-12-04
 @from batches/r1101/c1_client.qb
 > ccaltime date set 3 mid_autumn 5 7:30 pm
-sleep 5
+sleep 25
 shot hud
-look SeasonHUD "Mid Autumn (Day 13/24) 7:30 pm", Xaero time line "Day 253, 19:30", the world re-tints once. hand: calendar item tooltip Year 3
+look SeasonHUD "Autumn, Day 13/24 7:30 pm", Xaero time line "Day 253, 19:30", the world re-tints once. hand: calendar item tooltip Year 3
 > ccaltime date reset

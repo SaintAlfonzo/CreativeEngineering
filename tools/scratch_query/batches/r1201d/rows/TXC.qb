@@ -19,64 +19,75 @@
 @commands With a game JVM up (the owner's client or any scratch server): `python3 tools/client_capture/run_captures.py CC`
 @pass exits "refusing to start" with `pid cwd` lines only; no command line, no run folder written past `run.json` (CC-01)
 @fails `preflight` in run_captures.py; `game_jvms.sh`
-@draft no batch holds this row yet
+@superseded self-test of run_captures.py started from the instance, not a batch row: CC-01 in feature_writeup/client_capture.md 7
+
 ## CQ-TXC-02
 @group client
 @commands No JVM up: `run_captures.py CQ-NEW`
 @pass client reaches the swamp world, `client_1.log` has BEGIN / END for FX-43, N-02, CQ-NEW-04a, `[cdevcapture] DONE`, the client exits by itself; `manifest.json`: N-02 and CQ-NEW-04a `judge text` PASS (or FAIL with the READ lines that disagree); LOOK (owner): `FX-43.png` moss and carpet match the grass tint, no chat / hand / toast; `FX-43_hotbar.png` is the hotbar only (CC-02, CC-03)
 @fails world creation: `TestWorld.createFlat`; reads: `Reads.java`; crop: `crop_regions.json` hotbar; a text FAIL may be the feature (CQ-NEW-04), check the READ line first
-@draft no batch holds this row yet
+@superseded run_captures.py runs this spec itself: feature_writeup/testing/capture_specs/CQ-NEW.json
+
 ## CQ-TXC-03
 @group client
 @commands `run_captures.py CC`
 @pass CC-13 and CC-15 `judge text` PASS; CC-05 crop holds the whole tooltip frame (LOOK, owner: shift lines shown, "Tastes sweet!" once) (CC-04, CC-05, CC-13, CC-15)
 @fails CC-15: anvil slot numbers (`READ widgets`, `slot_item`) or the rename packet needing more than 5 ticks; CC-05: `VirtualInput.shift` not seen by the glycerol tooltip code
-@draft no batch holds this row yet
+@superseded run_captures.py runs this spec itself: feature_writeup/testing/capture_specs/CC.json
+
 ## CQ-TXC-04
 @group client
 @commands `run_captures.py CQ-PTH`
 @pass `READ walk` lines: open-ground run about 0.2 b/t; ladder-column run matches `bpt 0.14x / 0.15x` (CQ-PTH-03b text PASS); 41 `READ move` lines per walk (CC-14)
 @fails movement keys not taking (`Moves.Hold`, toggle sprint / sneak in the copied `options.txt`); player still flying (look turns flight on; macro `survival_ground`)
-@draft no batch holds this row yet
+@superseded run_captures.py runs this spec itself: feature_writeup/testing/capture_specs/CQ-PTH.json
+
 ## CQ-TXC-05
 @group client
 @commands During CQ-TXC-02, `kill -9` the client pid printed by the runner while a test runs
 @pass runner prints `crashed`, relaunches, finishes the rest; `runner.json` has the crash with evidence; `manifest.json` lists every test once (CC-09)
 @fails `run_launches` in run_captures.py
-@draft no batch holds this row yet
+@superseded self-test of run_captures.py started from the instance, not a batch row: CC-09 in feature_writeup/client_capture.md 7
+
 ## CQ-TXC-06
 @group client
 @commands Edit FX-43's crop to `center:120x80` in `capture_specs/CQ-NEW.json`; `run_captures.py --recrop test_captures/judgement/latest` (no game)
 @pass `FX-43.png` rewritten at 240 x 160 px; spec edit then reverted (CC-10)
 @fails `--recrop` path, `crop.py`
-@draft no batch holds this row yet
+@superseded self-test of run_captures.py started from the instance, not a batch row: CC-10 in feature_writeup/client_capture.md 7
+
 ## CQ-TXC-07
 @group client
 @commands After CQ-TXC-02: `ls -l mods/ logs/ saves/` in the instance, `git status config/`
 @pass nothing new or changed from the run (CC-12)
 @fails `swap_jar` must unlink before copying
-@draft no batch holds this row yet
+@superseded self-test of run_captures.py started from the instance, not a batch row: CC-12 in feature_writeup/client_capture.md 7
+
 ## CQ-TXC-08
 @group client
 @commands `run_captures.py serve`; then a batch for `qrun.py client ~/.cache/ce_capture/game BATCH RES` with `> give @s minecraft:paper`, `do {"held": true, "expect": "paper"}`, `do {"walk": 20, "keys": "forward"}`, `key e`, `do {"assert_screen": "CreativeModeInventoryScreen"}`, `key Escape`, `shot view`; then `run_captures.py stop`
 @pass rows PASS except the shot row LOOK; no xdotool window activation; shot in `test_captures/judgement/qrun_<RES>/`; client quits on stop (CC-16)
 @fails `DriverClient` in qrun.py, `Channel.java`, `CaptureDriver.serveNext`
-@draft no batch holds this row yet
+@superseded every client drive does this (served client, do / key / shot steps): CQ-CC13-02
+
 ## CQ-TXC-09
 @group client
 @commands As CQ-TXC-08 with a `sleep 30` row, `kill -9` the client during it
 @pass qrun ends the batch within about 60 s of the last heartbeat (ABORT or CRASH from the crash watch); no row hangs (CC-17)
 @fails `chan.STALE_S`, qrun crash watch
-@draft no batch holds this row yet
+@superseded self-test of run_captures.py started from the instance, not a batch row: CC-17 in feature_writeup/client_capture.md 7
+
 ## CQ-TXC-10
 @group client
 @commands Served client: `do` rows with `{"screen": "inventory"}`, `{"widgets": true}`, `{"click_widget": 0}`, `{"scroll": -1}`, `{"screen": "close"}`, `{"press": "e"}` then `{"assert_screen": "CreativeModeInventoryScreen"}`; pause menu: `{"press": "escape"}`, `{"click_widget": "Options"}`, `{"assert_screen": "OptionsScreen"}`
 @pass every row PASS; `READ widgets` lists labeled buttons with bounds (CC-18)
 @fails `Widgets.list` misses nested children; `press` with no screen (`KeyMapping.click`)
-@draft no batch holds this row yet
+@superseded the same widget steps run in other client rows: CQ-RPS-02, CQ-RPS-03
+
 ## CQ-TXC-11
 @group client
 @commands EXPERIMENTAL, low priority (TX-07, owner D3): `run_captures.py CC --only CC-02` with the real window, then `run_captures.py CC --only CC-02 --display xvfb`; while the xvfb client runs, `bash tools/scratch_query/game_jvms.sh` and `cat ~/.cache/ce_capture/game/xvfb.pid`
 @pass both runs reach the same progress and READ lines; the xvfb run prints "display :N (xvfb, experimental)", `run.json` has `"display": "xvfb"`, no window appears on the desktop; after the client exits the Xvfb pid is gone (reaper); the owner compares the two CC-02 images in the judgement folder (colors may differ on llvmpipe)
 @fails llvmpipe GL too old or too slow for Immersive Portals, Distant Horizons or shaders (record which, then xvfb stays limited to the tests that pass); `eval_client.start_xvfb`, reaper shell
-@draft no batch holds this row yet
+@superseded self-test of run_captures.py started from the instance, not a batch row: TODO generators-and-tests #18
+

@@ -10,39 +10,21 @@
 @@table
 ## CQ-UI-01 | renamed items (hotbar name popup)
 @group client
-@commands JEI search each rename: Cheesy Fish Pasta (and canned, plated), Loaded Burger, Stackable Pancake, Bread with Jam, Coffee Pie and its slice, the three tobacco bundles
-@pass new names show; no old name left
+@commands Tooltip names of nine renamed items
+@pass each shows its new name
 @fails a resource-pack zip beats the lang override
 @from batches/r1101/c1_client.qb
-> item replace entity @s hotbar.0 with brewinandchewin:cheesy_pasta
-> item replace entity @s hotbar.1 with vintagedelight:deluxe_burger
-> item replace entity @s hotbar.2 with supplementaries:pancake
-> item replace entity @s hotbar.3 with fruitsdelight:jelly_bread
-> item replace entity @s hotbar.4 with rusticdelight:coffee_cheesecake
-> item replace entity @s hotbar.5 with the_dirty_stuff:tobacco_package
-> item replace entity @s hotbar.6 with vintagedelight:cucumber_noodles
-> item replace entity @s hotbar.7 with veggiesdelight:sweet_potato_cupcake
-> item replace entity @s hotbar.8 with oceansdelight:elder_guardian_roll
-key 9
-key 1
-shot cheesy_fish_pasta
-key 2
-shot loaded_burger
-key 3
-shot stackable_pancake
-key 4
-shot bread_with_jam
-key 5
-shot coffee_pie
-key 6
-shot tobacco_bundle
-key 7
-shot veggie_noodles
-key 8
-shot sweet_potato_muffin
-key 9
-shot elder_guardian_roll
-look each shot shows the new name above the hotbar: Cheesy Fish Pasta, Loaded Burger, Stackable Pancake, Bread with Jam, Coffee Pie, a tobacco bundle, Veggie Noodles (green zucchini texture), Sweet Potato Muffin, Elder Guardian Roll. hand: JEI search for the canned and plated pasta, the Coffee Pie slice and the other two tobacco bundles
+@client true
+@reviewed 2026-12-04
+do {"tooltip_text": "brewinandchewin:cheesy_pasta", "expect": "Cheesy Fish Pasta"}
+do {"tooltip_text": "vintagedelight:deluxe_burger", "expect": "Loaded Burger"}
+do {"tooltip_text": "supplementaries:pancake", "expect": "Stackable Pancake"}
+do {"tooltip_text": "fruitsdelight:jelly_bread", "expect": "Bread with Jam"}
+do {"tooltip_text": "rusticdelight:coffee_cheesecake", "expect": "Coffee Pie"}
+do {"tooltip_text": "the_dirty_stuff:tobacco_package", "expect": "Tobacco Bundle"}
+do {"tooltip_text": "vintagedelight:cucumber_noodles", "expect": "Veggie Noodles"}
+do {"tooltip_text": "veggiesdelight:sweet_potato_cupcake", "expect": "Sweet Potato Muffin"}
+do {"tooltip_text": "oceansdelight:elder_guardian_roll", "expect": "Elder Guardian Roll"}
 
 ## CQ-UI-02 | Ender's Delight and Veggies Delight crop blocks show names in WTHIT
 @group client

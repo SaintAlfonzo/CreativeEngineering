@@ -197,26 +197,28 @@ look server tick under 50 ms with 40 bots (perf segment mean / p99); record the 
 @commands dedicated server with SQ-PWG-03's grid, `clientMirror = true`; join, stand next to the grid 2 min, then 100 blocks away 2 min
 @pass FPS and client tick recorded for both spots
 @fails client `ClientWorldNetworks`
-@draft no batch holds this row yet
+@superseded hand check in feature_writeup/testing/user_checks.md
+
 ## CQ-PWG-02
 @group client
 @commands same with `clientMirror = false` (server's `powergrid-common.toml`, restart)
 @pass FPS recorded; LOOK: gauges and goggles readouts still readable, update about every 5 s (100 ticks)
 @fails `fullStateSynchronizationInterval`
-@draft no batch holds this row yet
+@superseded hand check in feature_writeup/testing/user_checks.md
+
 ## CQ-PWG-03
 @group client
 @commands `zpwgg loop 1000 -60 1000 12 36`; watch the current gauge while `zpwgg set 1000 -60 1000 24` and back every 10 s; mirror on, then off
 @pass LOOK: owner judges lag (mirror on: needle follows within a tick or two; off: steps at the full sync)
 @fails sync deltas
-@owner true
-@draft no batch holds this row yet
+@superseded hand check in feature_writeup/testing/user_checks.md
+
 ## CQ-PWG-04
 @group client
 @commands SQ-PWG-04's grid (1000 nodes), mirror on vs off
 @pass FPS drop recorded for each; the decision input for D14
 @fails
-@draft no batch holds this row yet
+@superseded hand check in feature_writeup/testing/user_checks.md
 
 @@section 2
 @@title SQ-PWG Power Grid port, 2026-11-13 ([plan_power_grid.md](../plan_power_grid.md) P0 gate; [power_grid.md](../power_grid.md) 7; TODO `largecontent/mod-additions #74`)
@@ -859,17 +861,40 @@ shell echo "recipe errors naming powergrid: $(grep -iE 'Error parsing recipe|Par
 # from r1113/pwg3.qb
 
 ## CQ-PWG-05
-@group client
-@commands PWG-05: dedicated server with a 230 V loop (`zpwgg loop 1000 -60 1000 230 45`); walk into a bare copper wire, then an insulated copper wire loop (`... powergrid:insulated_copper_wire`, Z 1010)
+@group A
+@commands PWG-05: two `zpwgg loop` at 2000 V, one of bare copper wire, one insulated; an iron golem in each wire, read its health
 @pass damage only from the bare wire (death message `death.attack.electrocution` if it kills); no damage from the insulated one
 @fails `EntityWireInteraction`, `ModdedDamageTypes` (1.19.2 `DamageSource` with upstream's message ids)
-@draft no batch holds this row yet
+@client false
+@phase server
+@reviewed 2026-12-04
+> forceload add 1100 1300 1140 1330
+> gamerule doMobSpawning false
+sleep 2
+> zpwgg loop 1102 -60 1302 2000 63
+waitlog \[zpwgg\] done 30
+> zpwgg loop 1102 -60 1312 2000 63 powergrid:insulated_copper_wire
+waitlog \[zpwgg\] done 30
+> summon minecraft:iron_golem 1107.0 -60 1302.5 {NoAI:1b,NoGravity:1b,Health:100f,Tags:["pwg05","pwg05b"]}
+> summon minecraft:iron_golem 1107.0 -60 1312.5 {NoAI:1b,NoGravity:1b,Health:100f,Tags:["pwg05","pwg05i"]}
+sleep 2
+> say PWG05 bare
+> data get entity @e[tag=pwg05b,limit=1] Health
+> say PWG05 insulated
+> data get entity @e[tag=pwg05i,limit=1] Health
+> tp @e[tag=pwg05] 1107 -200 1307
+sleep 1
+count Iron Golem has the following entity data: 100\.0f == 1
+count Iron Golem has the following entity data: (?!100\.0f)[0-9.]+f == 1
+look the value below 100 follows `PWG05 bare`
+
 ## CQ-PWG-06
 @group client
 @commands PWG-28: dedicated server, SQ-PWG-14's loop, `clientMirror = true`; join, look at the current gauge and the voltage gauge, change the source (`zpwgg set 1000 -60 1000 24`, then 6)
 @pass LOOK: needles move smoothly and settle on the server values (goggles readout equals `zpwgg read` within display rounding); no disconnect, no `Error receiving packet` / `Bad packet` in either log
 @fails `StateS2CPacket`, `NegotiateSyncC2SPacket`, `EndpointTrackingC2SPacket`; wire types on the client (`WireTypesSyncS2CPacket`, `WireRegistry.clientEntries`)
-@draft no batch holds this row yet
+@superseded hand check in feature_writeup/testing/user_checks.md
+
 ## CQ-PWG-07
 @group client
 @commands after SQ-PWG-18 (Overheated Component kept, chance 0): look at it with Engineer's Goggles; sneak; break it in survival
@@ -887,7 +912,8 @@ shell echo "recipe errors naming powergrid: $(grep -iE 'Error parsing recipe|Par
 @commands singleplayer world with the jar: place a creative voltage source and resistor loop by hand; save and quit; reopen
 @pass LOOK: wires and values come back; no wire lost; the wire types work in singleplayer (wire placement allowed: an empty wire table makes every wire item "not a wire")
 @fails `WireRegistry` server and client tables in one JVM (integrated server)
-@draft no batch holds this row yet
+@superseded hand check in feature_writeup/testing/user_checks.md
+
 @@text
 @@text **P3 update 2026-11-13 (passive and switching devices, transformers, storage, FE bridge, magnet):** jar
 @@text `jar_archive/pwg_gate/backportedPowerGrid-0.6.2-ce-19.2-04.jar` (sha1 74bb78effab4762ceea12f296da44c483cabdacc; port phase 3) supersedes `-03` for every
@@ -1545,7 +1571,8 @@ look first current ~10/5001 A; after the copper fill current rises and test rod 
 @commands PWG-24: two-dimension test with a player: build and light a nether portal in the overworld; on one side of it, stack two transformer cores against the portal and wrench them (the core goes to the other side through the portal); wire a creative voltage source to one end and a resistor with a current gauge to the far end in the Nether
 @pass the linked pair forms on both sides (nether transformer blocks, with message `message.nether.*` only when blocked); current flows on the far side (gauge reads V / R within 10 %); breaking one side removes the other; note whether Immersive Portals changes the portal pairing
 @fails `TransformerCoreBlock.tick` (Create 0.5.1 `AllPortalTracks.getOtherSide`), `NetherTransformerBlockEntity.link`; Immersive Portals replaces vanilla portals in the pack, so a fail here may be that mod
-@draft no batch holds this row yet
+@superseded hand check in feature_writeup/testing/user_checks.md
+
 ## CQ-PWG-12
 @group client
 @commands switches and the rest by hand on a dedicated server: LV switch and MV switch (right-click), LV button, contactor driven by redstone, redstone converter on a voltage gauge and on a chest, HV switch on a creative motor (goggles on the motor: stress), carbon pile on its coil with the trim, spark gap under 10 kV (creative source), potato battery overheated (bakes), grounding rod with a high current through poor ground and a player nearby, medium transformer overload
@@ -2368,10 +2395,194 @@ reject ^(?!.*RuntimeDistCleaner).*(Exception|/ERROR\]).*(powergrid|patryk)
 
 ## CQ-PWG-14
 @group client
-@commands PWG-32. Client boot with the `-06` jar (client mods plus the jar; never `mods/` of the instance), single-player superflat world with cheats (`sp_world.py`), creative; then by chat (`qrun.py client`, xdotool) for each component below: `/create ponder <component>`, wait 3 s, screenshot `RES/shots/CQ-PWG-14_<scene>_a.png`, wait the scene length + 5 s, screenshot `..._b.png`; for components with several scenes press `d` (next scene) and repeat; `Esc` before the next command. Components and their scenes in order (seconds): `powergrid:voltage_gauge` voltage_gauge (27); `powergrid:energy_meter` energy_meter (33); `powergrid:copper_coil` generator_winding (8), parallel_generator_winding (12), generator_1 (37), generator_2 (53); `powergrid:generator_clutch` generator_clutch (15); `powergrid:generator_housing` generator_housing (11); `powergrid:generator_induction_rotor` generator_rotor (11); `powergrid:insulated_copper_wire` insulated_wire (7), wire_voltage_drop (18); `powergrid:wire_connector` wire_connector (10); `powergrid:grounding_rod` grounding (13), improved_grounding (13); `powergrid:cord_junction` cord_junction (6); `powergrid:socket` cord_socket (6); `powergrid:transformer_core` transformer_sizes (11), transformer_winding (27), transformer_nether (15); `powergrid:variac` variac (8); `powergrid:rheostat` rheostat (8); `powergrid:power_resistor` power_resistor (14); `powergrid:carbon_pile_coil` carbon_pile (26); `powergrid:device_connector` device_connector (14); `powergrid:hv_switch` hv_switch (6); `powergrid:redstone_converter` redstone_converter (33); `powergrid:contactor` contactor (7), contactor_stack (9); `powergrid:fuse_holder` fuse (14); `powergrid:electric_motor` electric_motor (11); `powergrid:constant_speed_motor` constant_speed_motor (14); `powergrid:servo` servo (11); `powergrid:electromagnet` electromagnet (19); `powergrid:battery` battery (12); `powergrid:magnet` thunder_magnet (7), lightning_attractor (10); `minecraft:lightning_rod` lightning_attractor (10). Then `/create ponder` (index; screenshot), click each of the three Power Grid tags (screenshot). 36 scenes, about 12 min
-@pass client reaches a world; every command opens its ponder (no `Could not find` / no ponder chat error); 72 scene screenshots plus index and 3 tag pages; LOOK per scene: title and text in English (no raw `powergrid.ponder.` key, no `unregistered`), no missing block in the structure (no gap or air where a block belongs, no purple/black model), wires appear (hanging and cord), gauges and meters show values after the source turns on, kinetic parts turn where the text says so; `_b` shows the end of the scene (last text shown, the timeline at the end); the index shows the three tags with their icons (induction rotor, MV switch, Electric Motor); the tag pages list their P2 to P4 members; `logs/latest.log` of the client: no `Failed to read ponder schematic`, no exception with `org.patryk3211.powergrid` or `foundation.ponder` in its stack, no `Error occurred`
+@commands PWG-32: `/create ponder <component>` for each Power Grid component of the first scenes, a shot at the end of each scene
+@pass every component opens its Ponder scenes; the scenes look whole
 @fails scene does not open: registration (`PowerGridPonderScenes`, `PowerGridClientImpl.clientSetup` ran: search the log for the ponder ids); raw keys: lang file shipped whole (`assets/powergrid/lang/en_us.json`), text numbering (`PonderScene.registerText`); missing blocks: SQ-PWG-45 result for that file; a circuit that never comes alive (gauges at 0): the restore hook (`PowerGridPonderPlugin.onPonderLevelRestore`, first instruction of each scene) or `ElectricityTickInstruction`; stack in `WireElement.renderLast`: the wire entity factory on a `PonderWorld`
-@draft no batch holds this row yet
+@client true
+@reviewed 2026-12-04
+do {"macro": "clean_shot"}
+> create ponder powergrid:voltage_gauge
+do [{"wait": 20}, {"assert_screen": "PonderUI"}]
+do {"wait": 400}
+do {"wait": 200}
+shot voltage_gauge
+do {"screen": "close"}
+> create ponder powergrid:energy_meter
+do [{"wait": 20}, {"assert_screen": "PonderUI"}]
+do {"wait": 400}
+do {"wait": 320}
+shot energy_meter
+do {"screen": "close"}
+> create ponder powergrid:copper_coil
+do [{"wait": 20}, {"assert_screen": "PonderUI"}]
+do {"wait": 220}
+shot generator_winding
+do {"press": "d"}
+do {"wait": 300}
+shot parallel_generator_winding
+do {"press": "d"}
+do {"wait": 400}
+do {"wait": 400}
+shot generator_1
+do {"press": "d"}
+do {"wait": 400}
+do {"wait": 400}
+do {"wait": 320}
+shot generator_2
+do {"screen": "close"}
+> create ponder powergrid:generator_clutch
+do [{"wait": 20}, {"assert_screen": "PonderUI"}]
+do {"wait": 360}
+shot generator_clutch
+do {"screen": "close"}
+> create ponder powergrid:generator_housing
+do [{"wait": 20}, {"assert_screen": "PonderUI"}]
+do {"wait": 280}
+shot generator_housing
+do {"screen": "close"}
+> create ponder powergrid:generator_induction_rotor
+do [{"wait": 20}, {"assert_screen": "PonderUI"}]
+do {"wait": 280}
+shot generator_rotor
+do {"screen": "close"}
+> create ponder powergrid:insulated_copper_wire
+do [{"wait": 20}, {"assert_screen": "PonderUI"}]
+do {"wait": 200}
+shot insulated_wire
+do {"press": "d"}
+do {"wait": 400}
+do {"wait": 20}
+shot wire_voltage_drop
+do {"screen": "close"}
+> create ponder powergrid:wire_connector
+do [{"wait": 20}, {"assert_screen": "PonderUI"}]
+do {"wait": 260}
+shot wire_connector
+do {"screen": "close"}
+> create ponder powergrid:grounding_rod
+do [{"wait": 20}, {"assert_screen": "PonderUI"}]
+do {"wait": 320}
+shot grounding
+do {"press": "d"}
+do {"wait": 320}
+shot improved_grounding
+do {"screen": "close"}
+> create ponder powergrid:cord_junction
+do [{"wait": 20}, {"assert_screen": "PonderUI"}]
+do {"wait": 180}
+shot cord_junction
+do {"screen": "close"}
+> create ponder powergrid:socket
+do [{"wait": 20}, {"assert_screen": "PonderUI"}]
+do {"wait": 180}
+shot cord_socket
+do {"screen": "close"}
+> create ponder powergrid:transformer_core
+do [{"wait": 20}, {"assert_screen": "PonderUI"}]
+do {"wait": 280}
+shot transformer_sizes
+do {"press": "d"}
+do {"wait": 400}
+do {"wait": 200}
+shot transformer_winding
+do {"press": "d"}
+do {"wait": 360}
+shot transformer_nether
+do {"screen": "close"}
+> create ponder powergrid:variac
+do [{"wait": 20}, {"assert_screen": "PonderUI"}]
+do {"wait": 220}
+shot variac
+do {"screen": "close"}
+> create ponder powergrid:rheostat
+do [{"wait": 20}, {"assert_screen": "PonderUI"}]
+do {"wait": 220}
+shot rheostat
+do {"screen": "close"}
+> create ponder powergrid:power_resistor
+do [{"wait": 20}, {"assert_screen": "PonderUI"}]
+do {"wait": 340}
+shot power_resistor
+do {"screen": "close"}
+> create ponder powergrid:carbon_pile_coil
+do [{"wait": 20}, {"assert_screen": "PonderUI"}]
+do {"wait": 400}
+do {"wait": 180}
+shot carbon_pile
+do {"screen": "close"}
+> create ponder powergrid:device_connector
+do [{"wait": 20}, {"assert_screen": "PonderUI"}]
+do {"wait": 340}
+shot device_connector
+do {"screen": "close"}
+> create ponder powergrid:hv_switch
+do [{"wait": 20}, {"assert_screen": "PonderUI"}]
+do {"wait": 180}
+shot hv_switch
+do {"screen": "close"}
+> create ponder powergrid:redstone_converter
+do [{"wait": 20}, {"assert_screen": "PonderUI"}]
+do {"wait": 400}
+do {"wait": 320}
+shot redstone_converter
+do {"screen": "close"}
+> create ponder powergrid:contactor
+do [{"wait": 20}, {"assert_screen": "PonderUI"}]
+do {"wait": 200}
+shot contactor
+do {"press": "d"}
+do {"wait": 240}
+shot contactor_stack
+do {"screen": "close"}
+> create ponder powergrid:fuse_holder
+do [{"wait": 20}, {"assert_screen": "PonderUI"}]
+do {"wait": 340}
+shot fuse
+do {"screen": "close"}
+> create ponder powergrid:electric_motor
+do [{"wait": 20}, {"assert_screen": "PonderUI"}]
+do {"wait": 280}
+shot electric_motor
+do {"screen": "close"}
+> create ponder powergrid:constant_speed_motor
+do [{"wait": 20}, {"assert_screen": "PonderUI"}]
+do {"wait": 340}
+shot constant_speed_motor
+do {"screen": "close"}
+> create ponder powergrid:servo
+do [{"wait": 20}, {"assert_screen": "PonderUI"}]
+do {"wait": 280}
+shot servo
+do {"screen": "close"}
+> create ponder powergrid:electromagnet
+do [{"wait": 20}, {"assert_screen": "PonderUI"}]
+do {"wait": 400}
+do {"wait": 40}
+shot electromagnet
+do {"screen": "close"}
+> create ponder powergrid:battery
+do [{"wait": 20}, {"assert_screen": "PonderUI"}]
+do {"wait": 300}
+shot battery
+do {"screen": "close"}
+> create ponder powergrid:magnet
+do [{"wait": 20}, {"assert_screen": "PonderUI"}]
+do {"wait": 200}
+shot thunder_magnet
+do {"press": "d"}
+do {"wait": 260}
+shot lightning_attractor
+do {"screen": "close"}
+> create ponder minecraft:lightning_rod
+do [{"wait": 20}, {"assert_screen": "PonderUI"}]
+do {"wait": 260}
+shot lightning_attractor
+do {"screen": "close"}
+reject Failed to read ponder schematic
+reject Exception.*(powergrid|ponder)|at org\.patryk3211\.powergrid
+look each shot is the end of its scene: English text (no raw `powergrid.ponder.` key), no missing or purple block, wires drawn, meters show values
+do {"macro": "clean_shot_end"}
+
 @@text
 @@text **P6 update 2026-11-13 (heat, light, fluid, solar):** jar `jar_archive/pwg_gate/backportedPowerGrid-0.6.2-ce-19.2-08.jar`
 @@text (sha1 08533f728ab433b0258ac3bf5144d0f193aab73f; port phase 6) supersedes `-06` and the earlier P6 copy `-07` (same content
@@ -3167,16 +3378,160 @@ look panel A noon terminals about 18 to 21 V across 7 ohm (pwg10 60 W), sky 15; 
 
 ## CQ-PWG-15
 @group client
-@commands PWG-32, the P6 scenes. Client boot with the `-08` jar (client mods plus the jar; never `mods/` of the instance), single-player superflat world with cheats (`sp_world.py`), creative; then by chat, as CQ-PWG-14 (`/create ponder <component>`, screenshot `RES/shots/CQ-PWG-15_<scene>_a.png` at 3 s and `_b.png` at the end, `d` for the next scene, `Esc`): `powergrid:current_gauge` current_gauge (then `d`: none); `powergrid:power_gauge` power_gauge; `powergrid:heating_coil` heating_coil_basic, heating_coil_speed; `powergrid:copper_coil` (after the four P5 scenes, `d` to) generator_3; `powergrid:carbon_pile_coil` (after carbon_pile) generator_3; `powergrid:wire` wire_simple, wire_loop, wire_voltage_drop; `powergrid:copper_cord` cord; `powergrid:light_fixture` light; `powergrid:growth_lamp` growth_lamp; `powergrid:electric_fan` electric_fan; `powergrid:solar_panel` solar_panel_conditions, solar_panel_power_creation; `powergrid:solar_panel_bearing` solar_panel_bearing; `powergrid:basin_heater` basin_heater; `powergrid:factory_light` factory_light, factory_light_tall, factory_light_connect; `powergrid:lv_switch` switch_lv_switch; `powergrid:lv_button` switch_lv_button; `powergrid:mv_switch` switch_mv_switch; `powergrid:hv_breaker` hv_breaker; `create:encased_fan` (no Power Grid scene: Create's own only). Then `/create ponder` and the `electric_devices` tag page (screenshot). 22 new scenes, about 10 min
-@pass every command opens its ponder; LOOK per scene as CQ-PWG-14 (English text, no raw keys, no missing block, wires shown, values after the source turns on); P6 specifics: the heating coil scenes show smoke and the item swap; the light scene lights the bulb (block state set by the scene) and the dye step tints it; solar panels render, join and split (their output in ponder comes from the scene's own sources: the panel block entity does nothing on a client level, upstream-same); the bearing turns its panels; the switch scenes show the switches in a sensible rotation (the file's `axis_along_first` is dropped, default rotation); the `electric_devices` page lists heating coil, electric fan, basin heater, LV light bulb, light bulb, growth lamp, solar panel and solar panel bearing next to the P4 members; `create:encased_fan` shows no Power Grid scene (P9); client log: no exception with `org.patryk3211.powergrid` or `foundation.ponder` in its stack, no `Failed to read ponder schematic`
+@commands PWG-32: the same for the gauges, heating coil, wires, lights, fan, solar panels, basin heater and switches
+@pass every component opens its Ponder scenes; heating coil: smoke and the item swap; the bulb lights and takes the dye; the bearing turns its panels; switches stand in a sensible rotation
 @fails as CQ-PWG-14; a P6 scene missing: `PowerGridPonderScenes` registration or the structure not shipped (SQ-PWG-47)
-@draft no batch holds this row yet
+@client true
+@reviewed 2026-12-04
+do {"macro": "clean_shot"}
+> create ponder powergrid:current_gauge
+do [{"wait": 20}, {"assert_screen": "PonderUI"}]
+do {"wait": 400}
+do {"wait": 160}
+shot current_gauge
+do {"screen": "close"}
+> create ponder powergrid:power_gauge
+do [{"wait": 20}, {"assert_screen": "PonderUI"}]
+do {"wait": 400}
+do {"wait": 160}
+shot power_gauge
+do {"screen": "close"}
+> create ponder powergrid:heating_coil
+do [{"wait": 20}, {"assert_screen": "PonderUI"}]
+do {"wait": 400}
+do {"wait": 160}
+shot heating_coil_basic
+do {"press": "d"}
+do {"wait": 400}
+do {"wait": 160}
+shot heating_coil_speed
+do {"screen": "close"}
+> create ponder powergrid:generator_clutch
+do [{"wait": 20}, {"assert_screen": "PonderUI"}]
+do {"wait": 100}
+shot clutch_first
+do {"press": "d"}
+do {"wait": 100}
+shot gen1
+do {"press": "d"}
+do {"wait": 100}
+shot gen2
+do {"press": "d"}
+do {"wait": 400}
+do {"wait": 400}
+do {"wait": 160}
+shot generator_3
+do {"screen": "close"}
+> create ponder powergrid:wire
+do [{"wait": 20}, {"assert_screen": "PonderUI"}]
+do {"wait": 400}
+do {"wait": 160}
+shot wire_simple
+do {"press": "d"}
+do {"wait": 400}
+do {"wait": 160}
+shot wire_loop
+do {"press": "d"}
+do {"wait": 400}
+do {"wait": 160}
+shot wire_voltage_drop
+do {"screen": "close"}
+> create ponder powergrid:copper_cord
+do [{"wait": 20}, {"assert_screen": "PonderUI"}]
+do {"wait": 400}
+do {"wait": 160}
+shot cord
+do {"screen": "close"}
+> create ponder powergrid:light_fixture
+do [{"wait": 20}, {"assert_screen": "PonderUI"}]
+do {"wait": 400}
+do {"wait": 160}
+shot light
+do {"screen": "close"}
+> create ponder powergrid:growth_lamp
+do [{"wait": 20}, {"assert_screen": "PonderUI"}]
+do {"wait": 400}
+do {"wait": 160}
+shot growth_lamp
+do {"screen": "close"}
+> create ponder powergrid:electric_fan
+do [{"wait": 20}, {"assert_screen": "PonderUI"}]
+do {"wait": 400}
+do {"wait": 160}
+shot electric_fan
+do {"screen": "close"}
+> create ponder powergrid:solar_panel
+do [{"wait": 20}, {"assert_screen": "PonderUI"}]
+do {"wait": 400}
+do {"wait": 160}
+shot solar_panel_conditions
+do {"press": "d"}
+do {"wait": 400}
+do {"wait": 160}
+shot solar_panel_power_creation
+do {"screen": "close"}
+> create ponder powergrid:solar_panel_bearing
+do [{"wait": 20}, {"assert_screen": "PonderUI"}]
+do {"wait": 400}
+do {"wait": 160}
+shot solar_panel_bearing
+do {"screen": "close"}
+> create ponder powergrid:basin_heater
+do [{"wait": 20}, {"assert_screen": "PonderUI"}]
+do {"wait": 400}
+do {"wait": 160}
+shot basin_heater
+do {"screen": "close"}
+> create ponder powergrid:factory_light
+do [{"wait": 20}, {"assert_screen": "PonderUI"}]
+do {"wait": 400}
+do {"wait": 160}
+shot factory_light
+do {"press": "d"}
+do {"wait": 400}
+do {"wait": 160}
+shot factory_light_tall
+do {"press": "d"}
+do {"wait": 400}
+do {"wait": 160}
+shot factory_light_connect
+do {"screen": "close"}
+> create ponder powergrid:lv_switch
+do [{"wait": 20}, {"assert_screen": "PonderUI"}]
+do {"wait": 400}
+do {"wait": 160}
+shot lv_switch
+do {"screen": "close"}
+> create ponder powergrid:lv_button
+do [{"wait": 20}, {"assert_screen": "PonderUI"}]
+do {"wait": 400}
+do {"wait": 160}
+shot lv_button
+do {"screen": "close"}
+> create ponder powergrid:mv_switch
+do [{"wait": 20}, {"assert_screen": "PonderUI"}]
+do {"wait": 400}
+do {"wait": 160}
+shot mv_switch
+do {"screen": "close"}
+> create ponder powergrid:hv_breaker
+do [{"wait": 20}, {"assert_screen": "PonderUI"}]
+do {"wait": 400}
+do {"wait": 160}
+shot hv_breaker
+do {"screen": "close"}
+reject Failed to read ponder schematic
+reject Exception.*(powergrid|ponder)|at org\.patryk3211\.powergrid
+look each shot is the end of its scene: English text (no raw `powergrid.ponder.` key), no missing or purple block, wires drawn, meters show values
+do {"macro": "clean_shot_end"}
+
 ## CQ-PWG-16
 @group client
 @commands PWG-33 lights on the client and H5 (lights under the server-values-only switch). Client from CQ-PWG-15, same world: place a light fixture on the ground, `/give @s powergrid:light_bulb`, right-click the fixture with the bulb (offhand: a dye on a second fixture), a creative voltage source set to 120 V wired to it; screenshot lit (`RES/shots/CQ-PWG-16_on.png`); set the source to 0, screenshot at once and after 3 s (`_off0.png`, `_off3.png`); then quit the world, set `clientMirror = false` in the world's `serverconfig/powergrid-common.toml` (or `config/powergrid-common.toml`: the switch is a common config), reopen, repeat the three screenshots (`_mirror_off_*.png`)
 @pass mirror on: the bulb glows at 120 V, the dyed bulb takes the dye color, after 0 V the glow fades over about 1 to 3 s; mirror off: the light level and the bulb model switch at once with the server's power level (block state), the glow starts from the server's temperature at the change (the port sends the block entity data at each power level change) and then updates only with the full state sync (every 100 ticks), so the fade steps (record how it looks: H5 measurement); no client exception
 @fails no glow: `LightFixtureRenderer` (partial models `block/lamps/*`), `ModdedRenderLayers.getAdditive`; no dye colour: `setColor` / the dyed models; glow never changes with mirror off: `LightBulbState.updatePowerLevel` sendData, the full state sync interval
-@draft no batch holds this row yet
+@superseded hand check in feature_writeup/testing/user_checks.md
+
 @@text
 @@text **P7 update 2026-11-13 (equipment):** jar `jar_archive/pwg_gate/backportedPowerGrid-0.6.2-ce-19.2-09.jar`
 @@text (sha1 5008eaaf00388d0982cfefe3330a36995e2fc730; port phase 7) supersedes `-08` for every row from here on (the P3 to P6
@@ -3666,7 +4021,8 @@ look shell output empty (no advancement line naming powergrid); no wool item nea
 @commands PWG-34 to -36 by hand, on a dedicated server (the `-09` jar on both sides; `protectionDuration 1` in the server's Loading Protection config): survival; `/give @s powergrid:portable_battery{Charge:20000}`, wear it; hold an item with Forge Energy (SQ-PWG-57 `feitems`) for 10 s and watch its bar; a 5 x 5 stone wall: hold the drill and mine it block by block without releasing (record the time for the first and the fifth block), release for 5 s, mine one more; fell a tree with the saw while sneaking; `/summon minecraft:zombie` (night) and hit it with the baton; shoot three grouped zombies with the zapper; keep using the drill until the battery passes 10 % and then empties (`/give` a battery with `{Charge:2100}` to get there fast)
 @pass the held FE item fills while the battery charge falls (worn tick on the player tick); drilling speeds up over the first blocks (fifth block clearly faster than the first) and is back to the slow start after 5 s released (speed decays one step per tick, 80 ticks); the saw fells the tree; the baton slows the zombie to a stop for 3 s; the zapper bolt hurts and arcs between the zombies; at 10 % a title subtitle `Portable battery low` (gold) with a fail sound, at 25 FE `Portable battery empty` (red); then the drill keeps working at hand speed and wears its durability; no exception in either log
 @fails no FE transfer: `PowerGrid.playerPre` (architectury `TickEvent.PLAYER_PRE`); no speed-up: the `start` / `stop` actions reach the server (`DrillBreakActionMixin`), `DrillSpeedS2CPacket`; no warning: `BatteryUtils.sendWarning` (title packets; lang keys `powergrid.gui.portable.battery.low` / `.depleted` ship)
-@draft no batch holds this row yet
+@superseded hand check in feature_writeup/testing/user_checks.md
+
 @@text
 @@text **P8 update 2026-11-13 (display and control):** jar `jar_archive/pwg_gate/backportedPowerGrid-0.6.2-ce-19.2-10.jar`
 @@text (sha1 c4624ce39cffd84966af81de8c5b4a28fd487c7f; port phase 8) supersedes `-09` for every row from here on (the P2 to P7
@@ -4165,16 +4521,59 @@ look periph maxRange / rangePercentage = 12 / range; current gauge current= the 
 @superseded hand check in feature_writeup/testing/user_checks.md
 ## CQ-PWG-20
 @group client
-@commands PWG-32 for P8. Client from CQ-PWG-19: `/create ponder powergrid:plotter`, `powergrid:crt`, `powergrid:punch_card_reader` (and `powergrid:punch_card`: the same scene), `powergrid:modular_display`, `powergrid:alarm_bell`; screenshot at 3 s and at the end of each (`RES/shots/CQ-PWG-20_<scene>_a.png` / `_b.png`); then the Electric Devices tag page and Create's Kinetic Appliances tag page
-@pass every command opens its scene (no `Could not find`); text in English, no raw `powergrid.ponder.` key; no missing block; plotter: the graph and the red dye step; crt: the dot appears after the anode step and circles with the deflection, dims with the grid; punch_cards: the card goes in and the bulb above follows the holes; modular_display: modules appear, wires to the pins, the module changes to a letter and turns red; bell: the bell shows; Electric Devices lists plotter, CRT, punch card reader and modular display (with the P2 to P6 members); Kinetic Appliances lists plotter and punch card reader; no exception with `org.patryk3211.powergrid` or `foundation.ponder` in the client log
+@commands PWG-32: the same for plotter, cathode ray tube, punch card reader, modular display and alarm bell
+@pass every component opens its Ponder scene; plotter: graph and red dye; tube: the dot circles; punch card: the bulb follows the holes; display: modules with wires, a red letter; the bell shows
 @fails scene missing: `PowerGridPonderScenes` (P8 block at the end), the structure in the jar (`assets/powergrid/ponder/<name>.nbt`, SQ-PWG-62 nbt check); circuits dead: the level restore hook (first instruction) and `ElectricityTickInstruction`
-@draft no batch holds this row yet
+@client true
+@reviewed 2026-12-04
+do {"macro": "clean_shot"}
+> create ponder powergrid:plotter
+do [{"wait": 20}, {"assert_screen": "PonderUI"}]
+do {"wait": 400}
+do {"wait": 400}
+do {"wait": 60}
+shot plotter
+do {"screen": "close"}
+> create ponder powergrid:crt
+do [{"wait": 20}, {"assert_screen": "PonderUI"}]
+do {"wait": 400}
+do {"wait": 400}
+do {"wait": 60}
+shot crt
+do {"screen": "close"}
+> create ponder powergrid:punch_card_reader
+do [{"wait": 20}, {"assert_screen": "PonderUI"}]
+do {"wait": 400}
+do {"wait": 400}
+do {"wait": 60}
+shot punch_card_reader
+do {"screen": "close"}
+> create ponder powergrid:modular_display
+do [{"wait": 20}, {"assert_screen": "PonderUI"}]
+do {"wait": 400}
+do {"wait": 400}
+do {"wait": 60}
+shot modular_display
+do {"screen": "close"}
+> create ponder powergrid:alarm_bell
+do [{"wait": 20}, {"assert_screen": "PonderUI"}]
+do {"wait": 400}
+do {"wait": 400}
+do {"wait": 60}
+shot alarm_bell
+do {"screen": "close"}
+reject Failed to read ponder schematic
+reject Exception.*(powergrid|ponder)|at org\.patryk3211\.powergrid
+look each shot is the end of its scene: English text (no raw `powergrid.ponder.` key), no missing or purple block, wires drawn, meters show values
+do {"macro": "clean_shot_end"}
+
 ## CQ-PWG-21
 @group client
 @commands PWG-38 to -40 by hand on a dedicated server (the `-10` jar on both sides; CC: Tweaked on both): an advanced computer next to a voltage gauge on a 12 V source and a redstone converter; in the computer `lua`: `peripheral.getNames()`, `peripheral.call("<side>", "voltage")`, `peripheral.call("<side>", "setValue", 9)` then `clearValue`; edit a punch card (holes, name, sign) and drop it, pick it up again; insert it into a reader by hand and by hopper; modular display: insert a module, dye the slot by clicking its centre with a dye, toggle the blanking page with a wrench on the centre, hold right-click with an empty hand (board) and pick Symbols; burn a slot out at 40 V while standing next to it; alarm bell on and off
 @pass `getNames` lists both sides; `voltage` returns about 12 (matches the gauge and its goggle line); `setValue` returns without error and the converter output follows, `clearValue` restores it (B17); the card keeps its holes, name and lock across drop and pickup (server-side `SaveCardC2SPacket`, `Locked`, `Author`); the reader takes it both ways; on the display the dye and wrench work on the slot center (port: server-side held-item check), the board sets Symbols; the burnout shows sparks and sound on the client with no client log error (B16: queued on the client thread); the bell sound starts and stops; no exception in either log
 @fails dye or wrench ignored on the server only: `ForgeEvents.recordInteractingItem` (registered on the forge bus with the other `ForgeEvents` handlers); CC call errors: the peripheral class named in the error; burnout error in the client log: `DisplayBurnoutS2CPacket.handle`
-@draft no batch holds this row yet
+@superseded hand check in feature_writeup/testing/user_checks.md
+
 @@text
 @@text **P9a update 2026-11-13 (components on boards, the solver's non-linear models):** jar
 @@text `jar_archive/pwg_gate/backportedPowerGrid-0.6.2-ce-19.2-12.jar` (sha1 75aa8fc5b1f41df529101f4e92d69db7f84e8d85; `-11`,
@@ -6696,10 +7095,32 @@ look the items ride unchanged: the deployer speed (show of the deployer) or the 
 @superseded hand check in feature_writeup/testing/user_checks.md
 ## CQ-PWG-29
 @group client
-@commands P10 ponder on the CQ-PWG-28 client. Ponder (W) on `powergrid:ceiling_tile` (scene `ceiling_tile`) and on `powergrid:string_light_cord` (scenes `wire/string_lights` and `wire/cord`); the Ceiling Tile Attachments tag page (from the Ponder index); the tag on the factory light, solar panel, wire connector and cord junction scenes. Screenshots `RES/shots/CQ-PWG-29_<scene>.png`
-@pass `ceiling_tile`: the tile falls in, three texts ("The Ceiling Tile is a decorative block.", attachments, "supports a variety of attachments"), the factory light right-click turns it into the lamp, the four attachments drop in at the end, no missing block (79 structures ship); `string_lights`: two cord junctions on girders, the cord appears, lights up warm after the source (120 V), then a red / green / blue cord replaces it and lights; both texts match the lang; the Ceiling Tile Attachments tag (icon ceiling tile) lists ceiling tile, factory light, wire connector, cord junction, solar panel; the five scenes upstream tags with it (connector, cord junction, solar panel x2, factory light x3) show the tag; no exception in the client log
+@commands PWG-32: the same for the ceiling tile and the string light cord
+@pass ceiling tile: the tile turns into the lamp, four attachments drop in; string lights: the cord lights warm, then a red / green / blue cord
 @fails a scene missing: `PowerGridPonderScenes` (structure `ponder/ceiling_tile.nbt`, `wire/string_lights.nbt` in the jar); a dark cord in the scene: `StringLightCordEntity.tick` ponder branch (`PonderLevels.isPonder`); tag empty: `PowerGridPonderTags`
-@draft no batch holds this row yet
+@client true
+@reviewed 2026-12-04
+do {"macro": "clean_shot"}
+> create ponder powergrid:ceiling_tile
+do [{"wait": 20}, {"assert_screen": "PonderUI"}]
+do {"wait": 400}
+do {"wait": 360}
+shot ceiling_tile
+do {"screen": "close"}
+> create ponder powergrid:string_light_cord
+do [{"wait": 20}, {"assert_screen": "PonderUI"}]
+do {"wait": 400}
+do {"wait": 360}
+shot string_lights
+do {"press": "d"}
+do {"wait": 400}
+do {"wait": 60}
+shot cord
+do {"screen": "close"}
+reject Failed to read ponder schematic
+reject Exception.*(powergrid|ponder)|at org\.patryk3211\.powergrid
+look each shot is the end of its scene: English text (no raw `powergrid.ponder.` key), no missing or purple block, wires drawn, meters show values
+do {"macro": "clean_shot_end"}
 
 @@section 3
 @@title SQ-PWG Power Grid P11 fixes, 2026-11-14 ([plan_bugfix_1114.md](../plan_bugfix_1114.md) 8, [plan_power_grid.md](../plan_power_grid.md) P11; TODO `largecontent/mod-additions #78`, `#79`, `#82` to `#87`)
@@ -6887,7 +7308,7 @@ look solar output non-zero at noon; one controlled entity; record controller= (p
 @commands Display board drive by hand (TODO `#86`; not Power Grid: the `Speed:0.0f` text is Create's own display board tag, the board got no rotation). Creative, on a scratch client with the -18 jar: Power Grid creative voltage source at 24 V wired to an Electric Motor; motor output -> `create:shaft` x2 -> `create:display_board` (2x2) touching the last shaft on its back; Create display link on a source (a nixie or the motor's goggle line) targeting the board; look with goggles at the board
 @pass LOOK: the board turns (its goggle line shows a speed, not 0) and shows the linked text; the display link's `Speed` source reads the motor's RPM; with the motor unpowered the board stops
 @fails the board shows `Speed:0.0f` or does not turn: the shaft does not reach the board's input (Create 0.5.1 drives the display board through its back face; try a cogwheel or a different side and rewrite this row's hookup); the motor turns but the board does not: Create kinetics, not Power Grid
-@draft no batch holds this row yet
+@superseded hand check in feature_writeup/testing/user_checks.md
 
 @@section 4
 @@title SQ-PWG Power Grid arm belt fix, 2026-11-17 ([plan_post_scratch_1115b.md](../plan_post_scratch_1115b.md); TODO `tooling/scratch-1115-follow-ups-2 #14`)

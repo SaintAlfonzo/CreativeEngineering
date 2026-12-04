@@ -22,13 +22,14 @@
 @commands After CQ-SWL-01, save and quit, open `Workspace` again. Check `level.dat` with an NBT dump of `fml.Registries` `minecraft:potion`
 @pass No `dropped stale alias` and no `minecraft:potion: .* remapped` on the second open. Registry holds ids `creativebrewing:<potion>`, aliases `creativecommon:<potion> -> creativebrewing:<potion>`, and no alias starting at `creativebrewing:<potion>`
 @fails World did not save under the survivor: Forge's `processMissingEvent` path, the swap list `better_beacons_potions.json`
-@draft no batch holds this row yet
+@superseded old-save check; the migration shipped in 1.3.0
+
 ## SQ-SWL-01
 @group A (old save, full pack jars)
 @commands Rerun SQ-CDFL-03 with this Common as the new jar (previous Common: newest in `jar_archive/displaced/`)
 @pass SQ-CDFL-03's pass line holds: an old id with no cycle still remaps to its survivor and the fluid is kept. No `dropped stale alias` line for it
 @fails A survivor's outgoing alias was needed after all: `SwapRemapper.dropAliasFromSurvivor`, `ForgeRegistry.sync`
-@draft no batch holds this row yet
+@superseded old-save check; the migration shipped in 1.3.0
 
 @@section 2
 @@title SQ-SWL old_id_check swap entries: strong Phantom Bane and four removed ids, 2026-11-18 ([plan_rowfix_r1118.md](../plan_rowfix_r1118.md) section 7 ruling 8; [creative_split.md](../creative_split.md) 7.7)

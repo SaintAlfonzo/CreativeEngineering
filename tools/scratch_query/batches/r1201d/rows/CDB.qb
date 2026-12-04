@@ -219,7 +219,8 @@ reject \[cdevtest\] .*done=0
 @commands JEI uses of the empty Sample Syringe (fixed 2026-10-26 run, `sample_syringe.js` `const` -> `let`)
 @pass The world page lists each mob and its filled syringe; no `redeclaration of var $WorldRows` in `logs/latest.log`
 @fails
-@draft no batch holds this row yet
+@superseded covered by CQ-JT-01 (log check JW-02 names the sample syringe rows) and CQ-CMP-33 (its page)
+
 ## SQ-CDB-15 | Cake Base, Pie Crust, Cacciatore inputs (Item.of(tag, n) fix; server half of a client row)
 @group client
 @commands Craft Cake Base (flour, dough or manual recipe: 3 flour or cornmeal slots, an egg tag slot, a sweetener tag slot); Pie Crust from cornmeal; Cacciatore with raw chicken cuts
@@ -245,11 +246,41 @@ look the oceanic_delight:fish_egg_roll recipe's egg slot lists salmon eggs and a
 
 ## SQ-CDB-17 | cat food: item, pot and grid recipes, tamed cat feeding
 @group A
-@commands `/cdevtest rdetail cat_food`; give cat_food; tame a cat, use cat food on it at half health
-@pass item `creativedelight:cat_food` exists; pot recipe (raw fish, cooked fish, raw meat, rice, bowl) and the grid meal; the cat goes to full health with Speed, Strength, Resistance 6000 ticks, the stack shrinks by 1 and a bowl comes back; an untamed cat is unaffected (dishes/meals #56, RC-190)
+@commands `/cdevtest rdetail cat_food`; a tamed cat at 3 health and a wild one; bot cf17 uses Cat Food on each
+@pass pot recipe and grid meal exist; the tamed cat heals and gets Speed, Strength and Resistance, the stack shrinks by 1 and a bowl comes back; the wild cat gets no effect
 @fails `farmersdelight/cat_food.js` (CD startup) feeding handler; `farmersdelight/recipes.js`
-@draft feeding steps not written yet; the next runner writes them from @commands (recipe half below is runnable)
-@reviewed 2026-11-17
+@reviewed 2026-12-04
 > cdevtest rdetail cat_food
-expect id=creativedelight:farmersdelightcooking/cat_food
-reject \[cdevtest\] .*done=0
+expect verb=rdetail id=creativedelight:farmersdelightcooking/cat_food serializer=farmersdelight:cooking result=creativedelight:cat_food
+expect verb=rdetail id=creativedelight:shapeless/cat_food_cooked_manual_only
+# the scratch default spawn-animals=false discards a cat on its next tick
+edit sed -i 's/^spawn-animals=.*/spawn-animals=true/' server.properties
+restart
+> forceload add 3200 3200 3215 3215
+> pbot spawn cf17 3206.5 -60 3204.5 minecraft:overworld survival
+sleep 2
+> summon cozys-improved-cats:improved_cat 3206.5 -60 3206.5 {NoAI:1b,PersistenceRequired:1b,Owner:[I;1,2,3,4],Health:3.0f,Tags:["cf17c"]}
+> summon cozys-improved-cats:improved_cat 3209.5 -60 3204.5 {NoAI:1b,PersistenceRequired:1b,Tags:["cf17w"]}
+sleep 2
+> pbot hold cf17 creativedelight:cat_food 2
+> pbot interact cf17 @e[tag=cf17c,limit=1]
+waitlog verb=pbot.interact bot=cf17 .*held_before=creativedelight:cat_food\*2 .*held_after=creativedelight:cat_food\*1 20
+> clear cf17 minecraft:bowl 0
+waitlog Found 1 matching item 20
+> data get entity @e[tag=cf17c,limit=1] Health
+expect following entity data: ([1-9]\d|[4-9])(\.\d+)?f
+> data get entity @e[tag=cf17c,limit=1] ActiveEffects
+expect following entity data: \[(?=.*minecraft:speed)(?=.*minecraft:strength)(?=.*minecraft:resistance)
+> data get entity @e[tag=cf17w,limit=1] ActiveEffects
+> pbot interact cf17 @e[tag=cf17w,limit=1]
+sleep 1
+> data get entity @e[tag=cf17w,limit=1] ActiveEffects
+count Found no elements matching ActiveEffects == 2
+> kill @e[tag=cf17c]
+> kill @e[tag=cf17w]
+> pbot remove cf17
+> forceload remove 3200 3200 3215 3215
+reject \[cdevtest\] .*(done=0|error=)
+edit sed -i 's/^spawn-animals=.*/spawn-animals=false/' server.properties
+restart
+

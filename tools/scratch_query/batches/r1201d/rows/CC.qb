@@ -229,7 +229,8 @@ reject (Unknown or incomplete command|Incorrect argument for command|No player w
 @commands join the scratch server from the owner client; open JEI villager trade category and the wandering trader's offers; `grep -i "TradeSync" logs/latest.log`
 @pass the client lists the server's trades (not vanilla's); no sync error (old trade sync rows)
 @fails `TradeSync` packet, `fml:netversion` mismatch
-@draft needs the owner client joined to a dedicated scratch server (a client and a server up together: owner call); JEI and the trader screen are judged in the client
+@superseded covered by SQ-TSY-01 (trade sync to a joined client)
+
 ## SQ-CC-13
 @group A (full pack)
 @commands `/jfr`-less: start a JFR recording with `jcmd <pid> JFR.start settings=profile`, play 60 s, `JFR.dump`; `jfr summary <file> \| grep -E "creativecommon\|Ce[A-Z]"`

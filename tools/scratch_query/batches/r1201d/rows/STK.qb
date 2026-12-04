@@ -81,8 +81,8 @@ look brew_flask and potion against the instance's kubejs/exported/stacks/stack_s
 @commands After the restart: `/dumpstacks`, then `python3 tools/stack_sizes.py` (`food/stack-sizes #2`)
 @pass stack_sizes.md dated today, the items above at their new sizes
 @fails none
-@reviewed 2026-11-20
-@draft not a scratch check: tools/stack_sizes.py reads only the instance's kubejs/exported/stacks (no input option) and writes feature_writeup/stack_sizes.md; run /dumpstacks in the owner's game, then the tool (the sizes themselves are read live by SQ-STK-02 to -04 and -06)
+@superseded tool run on the instance, not a check; the sizes are read by SQ-STK-02 to -04 and -06
+
 ## SQ-STK-06 | Syrup stacks to 64; 3 cucumbers + 2 zucchini + salt pickle; cabbage cutting gives 4 leaves
 @group A
 @commands `/kubejs hand` on Rustic Delight Syrup; in the Pickling Jar put 3 cucumbers + 2 zucchini + salt

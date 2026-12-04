@@ -469,7 +469,8 @@ look golden beef nutrition 16 (at the input modifier: modifier as cooked beef), 
 @commands After `/dumpfood`, run `gen_can_types.py`
 @pass Gilded can values follow the new values
 @fails `tools/gen_can_types.py` reads the `/dumpfood` output; TODO `#3`
-@draft not automatable on a scratch server: tools/gen_can_types.py reads only the instance's kubejs/exported/food (no --dump option), so it needs /dumpfood in the owner's game, then `python3 tools/gen_can_types.py --check`
+@superseded a generator step of the dump refresh workflow (agent_notes/dumpall-refresh-workflow.md), not a scratch test
+
 ## SQ-SALT2-01 | #salt:can_be_salted accepts the three, refuses the three
 @group A
 @commands Salting recipe check

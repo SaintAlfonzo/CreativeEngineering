@@ -5,6 +5,7 @@
 @@section 1
 @@title SQ-OB Owner batch of easy rows, 2026-11-09 (TODO `food/seasoning #24`, `largecontent/mod-additions #54`, `#56`, `#62`, `gameplay/tnt-and-portal #26`, `ui/tooltips #15`, `farming/crops #47`, `#48`, `baking/baked-goods #41`, `dishes/ingredients #43`, `dishes/meals #63`, `#64`, `mobs/tweaks #24`)
 @@date 2026-11-09
+@@prep A: spawn-animals=true
 @@code config/breedablekillerrabbit.json5 development/creativeDelight/src/main/resources/kubejs_startup kubejs/data/creativedelight/kubejs development/creativeDelight/src/main/resources/data development/creativeDelight/src/main/java/com/SaintAlfonzo/creativedelight/farm/bucket development/creativeDelight/members/hearth/src development/creativeCommon/src/main/java/com/SaintAlfonzo/creativecommon/swap development/creativeCommon/src/main/resources/kubejs_startup/creativecommon/_lib kubejs/data/creativecompat/kubejs/tags kubejs/server_scripts/tags kubejs/startup_scripts/removed kubejs/generation_scripts/names kubejs/client_scripts kubejs/generation_scripts/food kubejs/assets/creativedelight/kubejs kubejs/startup_scripts/jei
 @@text
 @@text Targets the rebuilt Creative Common, Creative Delight and Creative Compat jars (built 2026-11-09, not installed because the game was running) and the edited `breedablekillerrabbit.json5`.
@@ -323,9 +324,47 @@ waitlog \[cdevtest\] verb=rdetail text=cutting/corn n= 20
 look part=results value= of the corn cutting recipe: 6 kernels, cob @0.75, husk @0.33
 reject \[cdevtest\] verb=\S+ done=0
 
-## CQ-OB-04
-@group client
-@commands Tree tapper on a log, wait for sap, right-click with a wooden bucket; pour into a Create tank and back. Right-click a cow and a goat with a wooden bucket; drink the milk with an effect active. Fill a wooden bucket from a Create honey tank
-@pass LOOK: Wooden Sap Bucket fills and drains back to empty; milking gives a Wooden Milk Bucket, drinking clears effects and returns the empty bucket; honey fills; filled buckets use the water texture
+## CQ-OB-04 | wooden bucket: milks a cow and a goat, the milk clears an effect, a full tapper fills it with sap
+@group A
+@commands Bot with a wooden bucket: right-click a cow, drink with Luck active, right-click a goat, right-click a tree tapper holding 1000 mB of sap
+@pass Wooden Milk Bucket from both animals; drinking removes Luck and leaves the empty wooden bucket; the tapper gives a Wooden Sap Bucket
 @fails `WoodenBucketItem` wrapper or `WoodenBucketMilking`
-@draft no batch holds this row yet
+@client false
+@jars creativedelight
+@reviewed 2026-12-04
+> forceload add 1200 992 1215 1007
+> time set noon
+> pbot spawn ob4 1204.5 -60 1000.5 minecraft:overworld survival
+sleep 5
+> clear ob4
+> effect clear ob4
+> summon minecraft:cow 1207.5 -60 1000.5 {NoAI:1b,PersistenceRequired:1b,Tags:["ob4c"]}
+> summon minecraft:goat 1204.5 -60 1003.5 {NoAI:1b,PersistenceRequired:1b,Tags:["ob4g"]}
+sleep 1
+> pbot hold ob4 creativedelight:wooden_bucket 1
+> pbot interact ob4 @e[tag=ob4c,limit=1]
+expect verb=pbot.interact bot=ob4 target=minecraft:cow .*held_after=creativedelight:wooden_milk_bucket
+> effect give ob4 minecraft:luck 600
+> pbot useitem ob4 main 40
+waitlog verb=pbot.useitem bot=ob4 end=finish 20
+> cdevtest player ob4
+expect verb=player name=ob4 .*main=creativedelight:wooden_bucket
+> data get entity ob4 ActiveEffects
+reject ob4 has the following entity data: .*Id: 26\b
+> pbot hold ob4 creativedelight:wooden_bucket 1
+> pbot interact ob4 @e[tag=ob4g,limit=1]
+expect verb=pbot.interact bot=ob4 target=minecraft:goat .*held_after=creativedelight:wooden_(goat_)?milk_bucket
+# tapper: filled tank into the wooden bucket (the dripping itself is the SQ-HH tapper rows)
+> setblock 1210 -60 1000 minecraft:spruce_log
+> setblock 1210 -60 1001 hearthandharvest:tree_tapper[facing=north]
+> data merge block 1210 -60 1001 {Tank:{FluidName:"hearthandharvest:sap",Amount:1000}}
+> pbot hold ob4 creativedelight:wooden_bucket 1
+> cdevtest use 1210 -60 1001 as=ob4 hand=main
+expect verb=use .*creativedelight:wooden_sap_bucket
+reject (\[cdevtest\] .*(done=0|error=)|Unknown item)
+> kill @e[tag=ob4c]
+> kill @e[tag=ob4g]
+> fill 1210 -60 1000 1210 -60 1001 minecraft:air
+> pbot remove ob4
+> forceload remove 1200 992 1215 1007
+

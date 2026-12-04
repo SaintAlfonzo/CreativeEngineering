@@ -1661,10 +1661,38 @@ do {"macro": "clean_shot_end"}
 
 ## CQ-CMP-42 | Corpse Additional Items opens without IllegalClassLoadError
 @group client
-@commands Survival client with Corpse and Curios; carry more items than the corpse sections hold plus a modded drop that goes to Additional Items; die; open the corpse and go to the Additional Items page; take one item; close
-@pass the page opens and shows only the items the sections do not show; no `IllegalClassLoadError` or `LooseAdditionalItems` error in `logs/latest.log` (client and the integrated server)
+@commands Capture client: summon a corpse with 3 diamonds (loose) and a curio ring in its additional items, open it, open Additional Items, take the diamonds, close
+@pass the page opens and shows only the diamonds; they reach the inventory; no `IllegalClassLoadError` or `LooseAdditionalItems` error in `logs/latest.log`
 @fails `IllegalClassLoadError ... CorpseAdditionalContainerMixin$Loose`: an old jar in mods/; the page shows section items: the filtered view was not swapped in
-@draft no batch holds this row yet; needs a client
+@absent creativecompat:curio (an NBT key on stacks, not a registry id)
+@reviewed 2026-12-04
+bootreject IllegalClassLoadError
+> fill -4 100 -4 6 100 8 minecraft:stone
+> fill -4 101 -4 6 104 8 minecraft:air
+> kill @e[type=corpse:corpse]
+sleep 1
+> clear PerfEval
+> gamemode survival PerfEval
+> summon corpse:corpse 0.5 101 2.5 {Tags:["c42"],Death:{PlayerName:"Test",MainInventory:[{Slot:0b,id:"minecraft:stone",Count:1b}],Items:[{id:"minecraft:diamond",Count:3b},{id:"botania:dodge_ring",Count:1b,tag:{"creativecompat:curio":{Slot:"ring",Index:0,Cosmetic:0b}}}]}}
+> tp PerfEval 0.5 101 0.5 0 35
+sleep 2
+do {"target": true, "expect": "entity corpse:corpse"}
+do [{"walk": 3, "keys": "use"}, {"wait": "screen:CorpseInventoryScreen"}]
+do {"wait": 20}
+do [{"click_widget": "Additional Items"}, {"wait": "screen:CorpseAdditionalScreen"}]
+do {"wait": 20}
+do {"slot_item": 0, "expect": "minecraft:diamond x3"}
+do {"slot_item": 1, "expect": "empty"}
+do {"click_slot": 0, "shift": true}
+do {"wait": 10}
+do {"slot_item": 0, "expect": "empty"}
+do {"screen": "close"}
+> execute if entity PerfEval[nbt={Inventory:[{id:"minecraft:diamond"}]}] run say diamonds taken
+expect \[PerfEval\] diamonds taken
+reject IllegalClassLoadError|LooseAdditionalItems.*(Error|Exception)
+> kill @e[type=corpse:corpse]
+> clear PerfEval
+> gamemode creative PerfEval
 
 @@section 10
 @@title SQ-CMP Compat fills its tags itself; Cozy changes only with Creative Delight, 2026-11-28 ([creative_compat.md](../creative_compat.md), TODO `creative-compat-publish #27`, owner ruling N3)

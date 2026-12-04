@@ -34,28 +34,75 @@ bootreject NoRecipeUnlockMixin.*(InvalidInjectionException|could not find|failed
 > pbot remove rbk1
 reject (Unknown (item|block|block type|entity)|does not (have|accept)|Incorrect argument for command|Unknown or incomplete command|That position is not loaded|No player was found|no such bot|no such item|Invalid (block state|tag)|\[(zq|s5)\] (error|no player)|\[cdevtest\] .*(done=0|error=))
 
-## SQ-AV-02 | Oven: taking a bake pops XP, unlocks nothing
+## SQ-AV-02 | Oven: breaking it pops the XP of its bakes, unlocks nothing
 @group A
-@commands Fake player rbk2 with an empty recipe book; a Creative Delight Oven on a heat source bakes one recipe; take the result by hand (or break the Oven with the result inside)
-@pass XP orbs spawn at the player (or at the Oven when broken) as before; `/recipe take rbk2 *` answers "No recipes could be forgotten"; no `awardRecipes` in a stack trace
-@fails no XP: `OvenBlockEntity.popExperience` not called from `OvenResultSlot`; recipes learned: the Common mixin missing and the Oven still awarding (Delight older than 2026-11-17)
-@reviewed 2026-11-20
-@draft no driver step takes an Oven result slot by hand; owner LOOK, or break the Oven with a finished bake inside and count XP orbs
-## SQ-AV-03 | Copper Pot: taking a meal pops XP, unlocks nothing
+@commands An Oven with 100 bakes of `creativedelight:baking/adzuki_cake` (0.1 XP each) in `RecipesUsed`; bot rbk2 breaks it; `/recipe take rbk2 *`. Taking a result by hand: user check CQ-AV-03
+@pass about 10 XP at the broken Oven; the take answers "No recipes could be forgotten"
+@fails no XP: the block's `onRemove` does not call `popUsedExperience`, or the named recipe is gone or lost its experience (`/cdevtest rdetail`); recipes learned: the Common mixin missing
+@reviewed 2026-12-04
+> forceload add 600 600 615 615
+> pbot spawn rbk2 606.5 -60 600.5 minecraft:overworld survival
+sleep 2
+> setblock 604 -60 604 creativedelight:oven{RecipesUsed:{"creativedelight:baking/adzuki_cake":100}}
+> cdevtest be 604 -60 604
+waitlog verb=be .*creativedelight:baking/adzuki_cake 30
+> cdevtest break 604 -60 604 as=rbk2 held=minecraft:netherite_pickaxe
+waitlog verb=break drops=\S* stacks=\d+ xp=(9|1[01])\b 30
+> recipe take rbk2 *
+waitlog No recipes could be forgotten 20
+> pbot remove rbk2
+> forceload remove 600 600 615 615
+reject \[cdevtest\] .*(done=0|error=)
+
+## SQ-AV-03 | Copper Pot: breaking it pops the XP of its meals, unlocks nothing
 @group A
-@commands As SQ-AV-02 with Miner's Delight's Copper Pot cooking one Farmer's Delight pot recipe
-@pass XP as before; no recipe learned; Create Central Kitchen's blaze stove still drives the pot (its mixin targets `setRecipeUsed`, kept)
-@fails as SQ-AV-02 (`CopperPotBlockEntity.popExperience`, `CopperPotResultSlot`); a mixin error naming `CopperPotBlockEntityMixin` (Central Kitchen): the method shape changed
-@reviewed 2026-11-20
-@draft no driver step takes a pot result slot by hand; owner LOOK
-## SQ-AV-04 | Keg: taking a drink pops XP, unlocks nothing
+@commands A Copper Pot with 10 meals of `farmersdelight:cooking/beef_stew` (1 XP each) in `RecipesUsed`; bot rbk3 breaks it; `/recipe take rbk3 *`. Taking a meal by hand: user check CQ-AV-03
+@pass about 10 XP at the broken pot; the take answers "No recipes could be forgotten"; no mixin error naming `CopperPotBlockEntityMixin` (Central Kitchen)
+@fails no XP: the block's `onRemove` does not call `popUsedExperience`, or the named recipe is gone or lost its experience (`/cdevtest rdetail`); recipes learned: the Common mixin missing; a `CopperPotBlockEntityMixin` error: the method shape Central Kitchen targets (`setRecipeUsed`) changed
+@reviewed 2026-12-04
+> forceload add 620 600 635 615
+> pbot spawn rbk3 626.5 -60 600.5 minecraft:overworld survival
+sleep 2
+> setblock 624 -60 604 miners_delight:copper_pot{RecipesUsed:{"farmersdelight:cooking/beef_stew":10}}
+> cdevtest be 624 -60 604
+waitlog verb=be .*farmersdelight:cooking/beef_stew 30
+> cdevtest break 624 -60 604 as=rbk3 held=minecraft:netherite_pickaxe
+waitlog verb=break drops=\S* stacks=\d+ xp=(9|1[01])\b 30
+> recipe take rbk3 *
+waitlog No recipes could be forgotten 20
+bootreject CopperPotBlockEntityMixin.*(InvalidInjectionException|could not find|failed)
+> pbot remove rbk3
+> forceload remove 620 600 635 615
+reject \[cdevtest\] .*(done=0|error=)
+
+## SQ-AV-04 | Keg: taking a drink or breaking it pops XP, unlocks nothing
 @group A
-@commands As SQ-AV-02 with Brewin' and Chewin's Keg fermenting one recipe (beer: wheat and water); take the finished drink by right-clicking the Keg with an empty tankard, then ferment again and break the Keg with a finished drink inside
-@pass XP orbs at the player (and at the Keg when it breaks) as before; `/recipe take rbk2 *` answers "No recipes could be forgotten"; no "new recipe" toast
-@fails no XP: `KegBlock` does not call `KegBlockEntity.popExperience` (Creative Brewing older than 2026-11-17); recipes learned: the Common mixin missing and the Keg still awarding
+@commands A Keg with 10 ferments of `brewinandchewin:fermenting/vodka_from_water` (1 XP each) in `RecipesUsed`; bot rbk4 breaks it; a second one with vodka in the tank: rbk4 takes a drink with an empty tankard; `/recipe take rbk4 *`
+@pass about 10 XP at the broken Keg, about 10 XP at the player with the drink; the take answers "No recipes could be forgotten"
+@fails no XP: `KegBlock` does not call `popUsedExperience` / `popExperience`; recipes learned: the Common mixin missing
 @jars creativecommon creativebrewing
-@reviewed 2026-11-20
-@draft no driver step fills a tankard from a Keg; owner LOOK, or break the Keg with a finished drink inside and count XP orbs
+@reviewed 2026-12-04
+> forceload add 640 600 655 615
+> pbot spawn rbk4 646.5 -60 600.5 minecraft:overworld survival
+sleep 2
+> setblock 644 -60 604 brewinandchewin:keg{RecipesUsed:{"brewinandchewin:fermenting/vodka_from_water":10}}
+> cdevtest be 644 -60 604
+waitlog verb=be .*brewinandchewin:fermenting/vodka_from_water 30
+> cdevtest break 644 -60 604 as=rbk4 held=minecraft:netherite_pickaxe
+waitlog verb=break drops=\S* stacks=\d+ xp=(9|1[01])\b 30
+> setblock 648 -60 604 brewinandchewin:keg{FluidTank:{FluidName:"brewinandchewin:vodka",Amount:1000},RecipesUsed:{"brewinandchewin:fermenting/vodka_from_water":10}}
+> pbot pickup rbk4 off
+> cdevtest use 648 -60 604 as=rbk4 held=brewinandchewin:tankard
+sleep 1
+> clear rbk4 brewinandchewin:vodka 0
+waitlog Found 1 matching item 20
+> cdevtest items 646 -60 600 3
+waitlog verb=items items=\S* stacks=\d+ xp=(9|1[01])\b 30
+> recipe take rbk4 *
+waitlog No recipes could be forgotten 20
+> pbot remove rbk4
+> forceload remove 640 600 655 615
+reject \[cdevtest\] .*(done=0|error=)
 
 @@section 2
 @@title CQ-AV No recipe unlocks, client half, 2026-11-17 ([advancements.md](../advancements.md) AV-06, AV-07; same section)

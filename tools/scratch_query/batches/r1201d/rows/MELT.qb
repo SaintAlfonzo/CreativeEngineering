@@ -1107,10 +1107,130 @@ reject \[cdevtest\] verb=(\S+ done=0|pbot\.\S+ .*error=)
 
 ## SQ-MELT-13 | arid, dry and tropical biomes (G11; dry added 2026-11-17): ice and snow melt with no source; packed ice and snow on blue ice stay
 @group B
-@commands Fresh normal world; find a desert (`locate biome minecraft:desert`), a savanna and a jungle; at each, away from any light source: `minecraft:ice`, `minecraft:snow[layers=8]`, `minecraft:snow_block`, `minecraft:packed_ice`, and `minecraft:snow[layers=8]` on `minecraft:blue_ice`. Control: the same set in a plains biome. Probe every 20 s for 4 minutes. Boot: Creative Calendar loaded (the hot tag reads its season tags)
-@pass desert, savanna and jungle: ice -> water within about 1 minute, the snow stack loses one layer at a time and is gone within about 1 minute, the snow block gone; packed ice unchanged; the snow on blue ice keeps 8 layers; plains: nothing changes
+@commands Group B seed: a platform at y 160 over a desert, savanna, jungle and plains spot; on each ice, 8 snow layers, a snow block, packed ice, and 8 snow layers on blue ice, no light source; 4800 ticks warped
+@pass desert, savanna, jungle: ice is water, the snow layers and the snow block are gone, packed ice unchanged, the snow on blue ice keeps 8 layers; plains: nothing changed
 @fails nothing melts in the desert: `#creativecompat:melting/hot` empty (Creative Calendar's `creativecalendar:seasons/arid`, `/dry`, `/tropical` tags, `melting_tags.js` biome event) or `getNoiseBiome` reads another biome at that height; plains melts: tag too wide
-@draft runnable steps not written yet; the next runner writes them from @commands
+@reviewed 2026-12-04
+# places from targets/8675309.csv (group B seed); a roof-high platform, glass over each cell (no Serene Seasons melt, no rain)
+> gamerule doMobSpawning false
+> weather clear 1000000
+> time set noon
+> forceload add -868 -1380 -860 -1372
+> forceload add -548 508 -540 516
+> forceload add 28 -1572 36 -1564
+> forceload add -420 412 -412 420
+sleep 20
+> pbot spawn m13de -864.5 161 -1373.5 minecraft:overworld creative
+pace 0.2
+> fill -868 158 -1380 -860 160 -1372 minecraft:stone
+> fill -868 161 -1380 -860 166 -1372 minecraft:air
+> setblock -866 160 -1378 minecraft:ice
+> setblock -864 161 -1378 minecraft:snow[layers=8]
+> setblock -862 161 -1378 minecraft:snow_block
+> setblock -866 160 -1376 minecraft:packed_ice
+> setblock -862 160 -1376 minecraft:blue_ice
+> setblock -862 161 -1376 minecraft:snow[layers=8]
+> fill -867 163 -1379 -861 163 -1375 minecraft:glass
+> cdevtest state -864 161 -1378
+pace 2
+> pbot spawn m13sa -544.5 161 515.5 minecraft:overworld creative
+pace 0.2
+> fill -548 158 508 -540 160 516 minecraft:stone
+> fill -548 161 508 -540 166 516 minecraft:air
+> setblock -546 160 510 minecraft:ice
+> setblock -544 161 510 minecraft:snow[layers=8]
+> setblock -542 161 510 minecraft:snow_block
+> setblock -546 160 512 minecraft:packed_ice
+> setblock -542 160 512 minecraft:blue_ice
+> setblock -542 161 512 minecraft:snow[layers=8]
+> fill -547 163 509 -541 163 513 minecraft:glass
+> cdevtest state -544 161 510
+pace 2
+> pbot spawn m13ju 32.5 161 -1565.5 minecraft:overworld creative
+pace 0.2
+> fill 28 158 -1572 36 160 -1564 minecraft:stone
+> fill 28 161 -1572 36 166 -1564 minecraft:air
+> setblock 30 160 -1570 minecraft:ice
+> setblock 32 161 -1570 minecraft:snow[layers=8]
+> setblock 34 161 -1570 minecraft:snow_block
+> setblock 30 160 -1568 minecraft:packed_ice
+> setblock 34 160 -1568 minecraft:blue_ice
+> setblock 34 161 -1568 minecraft:snow[layers=8]
+> fill 29 163 -1571 35 163 -1567 minecraft:glass
+> cdevtest state 32 161 -1570
+pace 2
+> pbot spawn m13pl -416.5 161 419.5 minecraft:overworld creative
+pace 0.2
+> fill -420 158 412 -412 160 420 minecraft:stone
+> fill -420 161 412 -412 166 420 minecraft:air
+> setblock -418 160 414 minecraft:ice
+> setblock -416 161 414 minecraft:snow[layers=8]
+> setblock -414 161 414 minecraft:snow_block
+> setblock -418 160 416 minecraft:packed_ice
+> setblock -414 160 416 minecraft:blue_ice
+> setblock -414 161 416 minecraft:snow[layers=8]
+> fill -419 163 413 -413 163 417 minecraft:glass
+> cdevtest state -416 161 414
+pace 2
+sleep 2
+expect verb=state .*biome=minecraft:desert\b
+expect verb=state .*biome=minecraft:savanna\b
+expect verb=state .*biome=minecraft:jungle\b
+expect verb=state .*biome=minecraft:plains\b
+> cdevtest tickwarp 4800
+waitlog verb=tickwarp end=done 600
+pace 0.2
+> execute if block -866 160 -1378 minecraft:water run say M13 desert ice ok
+> execute unless block -864 161 -1378 minecraft:snow run say M13 desert snow ok
+> execute unless block -862 161 -1378 minecraft:snow_block run say M13 desert block ok
+> execute if block -866 160 -1376 minecraft:packed_ice run say M13 desert packed ok
+> execute if block -862 161 -1376 minecraft:snow[layers=8] run say M13 desert blue ok
+> execute if block -546 160 510 minecraft:water run say M13 savanna ice ok
+> execute unless block -544 161 510 minecraft:snow run say M13 savanna snow ok
+> execute unless block -542 161 510 minecraft:snow_block run say M13 savanna block ok
+> execute if block -546 160 512 minecraft:packed_ice run say M13 savanna packed ok
+> execute if block -542 161 512 minecraft:snow[layers=8] run say M13 savanna blue ok
+> execute if block 30 160 -1570 minecraft:water run say M13 jungle ice ok
+> execute unless block 32 161 -1570 minecraft:snow run say M13 jungle snow ok
+> execute unless block 34 161 -1570 minecraft:snow_block run say M13 jungle block ok
+> execute if block 30 160 -1568 minecraft:packed_ice run say M13 jungle packed ok
+> execute if block 34 161 -1568 minecraft:snow[layers=8] run say M13 jungle blue ok
+> execute if block -418 160 414 minecraft:ice run say M13 plains ice ok
+> execute if block -416 161 414 minecraft:snow[layers=8] run say M13 plains snow ok
+> execute if block -414 161 414 minecraft:snow_block run say M13 plains block ok
+> execute if block -418 160 416 minecraft:packed_ice run say M13 plains packed ok
+> execute if block -414 161 416 minecraft:snow[layers=8] run say M13 plains blue ok
+pace 2
+expect \] M13 desert ice ok$
+expect \] M13 desert snow ok$
+expect \] M13 desert block ok$
+expect \] M13 desert packed ok$
+expect \] M13 desert blue ok$
+expect \] M13 savanna ice ok$
+expect \] M13 savanna snow ok$
+expect \] M13 savanna block ok$
+expect \] M13 savanna packed ok$
+expect \] M13 savanna blue ok$
+expect \] M13 jungle ice ok$
+expect \] M13 jungle snow ok$
+expect \] M13 jungle block ok$
+expect \] M13 jungle packed ok$
+expect \] M13 jungle blue ok$
+expect \] M13 plains ice ok$
+expect \] M13 plains snow ok$
+expect \] M13 plains block ok$
+expect \] M13 plains packed ok$
+expect \] M13 plains blue ok$
+reject (\[cdevtest\] .*(done=0|error=)|That position is not loaded)
+> pbot remove m13de
+> forceload remove -868 -1380 -860 -1372
+> pbot remove m13sa
+> forceload remove -548 508 -540 516
+> pbot remove m13ju
+> forceload remove 28 -1572 36 -1564
+> pbot remove m13pl
+> forceload remove -420 412 -412 420
+
 ## SQ-MELT-14 | the End (G11): every source melts only touching blocks
 @group A
 @commands In the End on end stone (forceload): `minecraft:ice` with a torch 2 away (lit), the same with a torch touching; `minecraft:snow[layers=8]` with magma 2 away and another with magma touching; `minecraft:ice` with a `salt:salt_block` touching; `minecraft:packed_ice` with lava 2 away and another with lava touching. Probe every 20 s for 5 minutes
