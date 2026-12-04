@@ -122,6 +122,31 @@ final class Widgets {
 		return new double[]{e.rect()[0] + e.rect()[2] / 2.0, e.rect()[1] + e.rect()[3] / 2.0};
 	}
 
+	/**
+	 * Where a widget is drawn on a screen that scales its own content (Raspberry Pie's food book): such a screen maps the
+	 * mouse back with a {@code ...unscale(double, int)} method, and a click has to land on the drawn place. Other screens:
+	 * the widget's own center.
+	 */
+	static double[] onScreen(Screen s, double[] c) {
+		for (Class<?> k = s.getClass(); k != null && k != Screen.class; k = k.getSuperclass()) {
+			for (java.lang.reflect.Method m : k.getDeclaredMethods()) {
+				if (!m.getName().endsWith("unscale") || m.getParameterCount() != 2 || m.getParameterTypes()[0] != double.class) continue;
+				try {
+					m.setAccessible(true);
+					return new double[]{scaled(m, s, c[0], s.width), scaled(m, s, c[1], s.height)};
+				} catch (ReflectiveOperationException | RuntimeException e) {
+					return c;
+				}
+			}
+		}
+		return c;
+	}
+
+	private static double scaled(java.lang.reflect.Method m, Screen s, double v, int size) throws ReflectiveOperationException {
+		double at0 = (double) m.invoke(s, 0.0, size), at1 = (double) m.invoke(s, 1.0, size);
+		return at1 == at0 ? v : (v - at0) / (at1 - at0);   // the method is linear: solve it for the screen position
+	}
+
 	static void parkMouse(Minecraft mc, double gx, double gy) {
 		Window w = mc.getWindow();
 		VirtualInput.mouseX = gx * w.getScreenWidth() / w.getGuiScaledWidth();
@@ -172,7 +197,7 @@ final class Widgets {
 						JsonElement ref = o.get("type_into");
 						if (ref != null && !ref.isJsonNull()) {
 							Entry e = resolve(s, ref);
-							double[] c = centre(e);
+							double[] c = onScreen(s, centre(e));
 							s.mouseClicked(c[0], c[1], 0);
 							s.mouseReleased(c[0], c[1], 0);
 							if (e.l() instanceof EditBox eb) {
@@ -242,7 +267,7 @@ final class Widgets {
 					y = acs.getGuiTop() + slots.get(n).y + 8;
 				}
 				case "click_widget" -> {
-					double[] c = centre(resolve(s, o.get("click_widget")));
+					double[] c = onScreen(s, centre(resolve(s, o.get("click_widget"))));
 					x = c[0];
 					y = c[1];
 				}

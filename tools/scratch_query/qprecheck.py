@@ -82,6 +82,8 @@ def verbs():
 			continue
 		b = closure(c2, meth, set())
 		known = re.findall(r"checkOpts\(([^)]*)\)", b)
+		# a verb that waits prints its end line from the class's tick method, which the verb never calls
+		b += "".join(v for (c, m), v in body.items() if c == c2 and m.startswith("tick"))
 		out[verb] = {"opts": set(re.findall(r'"(\w+)"', " ".join(known))) if known else None, "flags": flags,
 					 "box": "MAX_BOX" in b, "keys": set(re.findall(r'kv\("(\w+)"', b))}
 	return out, cap

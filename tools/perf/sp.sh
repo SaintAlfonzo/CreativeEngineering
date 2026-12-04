@@ -2,6 +2,7 @@
 # Records the running singleplayer client (its integrated server runs on "Server thread", so the same
 # per-mod report works). No file names to type: dump picks one, report defaults to the newest.
 #   tools/perf/sp.sh wait [30m] [tag]    wait for the game to start here, record from then on, save on exit, report
+#   tools/perf/sp.sh wait --pid PID [30m] [tag]   the same for a JVM with another game folder (a throwaway client)
 #   tools/perf/sp.sh start               start recording the running game (once per launch)
 #   tools/perf/sp.sh dump [10m] [tag]    save the recording (optionally only the last 10m) and build the report
 #   tools/perf/sp.sh report [file.jfr]   rebuild a report (default: newest perf/recordings/sp-*.jfr)
@@ -78,10 +79,19 @@ if [ "$CMD" = launch-args ]; then
     exit
 fi
 
+WANT_PID=
+if [ "$1" = --pid ]; then
+    WANT_PID=$2
+    shift 2
+    case "$WANT_PID" in ''|*[!0-9]*) echo "--pid needs a process number"; exit 1 ;; esac
+    [ "$(cat "/proc/$WANT_PID/comm" 2>/dev/null)" = java ] || { echo "No java process $WANT_PID"; exit 1; }
+fi
+
 # The client JVM: a java process whose working folder is this instance.
 # Only PIDs are printed - the client's full java command line contains its login token.
 find_pid() {
-    PID=
+    PID=$WANT_PID
+    [ -n "$PID" ] && return
     for p in $(ps -eo pid=,comm= | awk '$2=="java" {print $1}'); do
         if [ "$(readlink -f /proc/$p/cwd 2>/dev/null)" = "$DIR" ]; then
             PID=$p

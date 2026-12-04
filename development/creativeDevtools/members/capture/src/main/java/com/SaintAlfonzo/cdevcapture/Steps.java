@@ -83,6 +83,7 @@ final class Steps {
 		if (o.has("slot")) return new Instant("slot", mc -> mc.player.getInventory().selected =
 				Math.floorMod(o.get("slot").getAsInt(), Inventory.getSelectionSize()));
 		if (o.has("use")) return new Use(o.get("use").getAsString());
+		if (o.has("eat")) return new Eat();
 		if (o.has("attack")) return new Attack();
 		if (o.has("screen")) return new OpenScreen(o.get("screen").getAsString());
 		if (o.has("tooltip")) return new Tooltip(o);
@@ -355,6 +356,32 @@ final class Steps {
 				mc.player.swing(InteractionHand.MAIN_HAND);
 			}
 			return ticks >= 3;
+		}
+	}
+
+	/** {@code {"eat": true}}: holds the use key until the held stack is one smaller (food eaten, drink drunk). */
+	static class Eat extends Step {
+		int had;
+
+		Eat() {
+			super("eat");
+		}
+
+		@Override
+		boolean tick(CaptureDriver d) {
+			Minecraft mc = d.mc;
+			ItemStack held = mc.player.getMainHandItem();
+			if (ticks == 0) {
+				if (held.isEmpty()) throw new StepFailed("eat: empty hand");
+				had = held.getCount();
+				mc.options.keyUse.setDown(true);
+				return false;
+			}
+			if (held.getCount() >= had && ticks < 200) return false;
+			mc.options.keyUse.setDown(false);
+			if (held.getCount() >= had) throw new StepFailed("eat: nothing eaten in 200 ticks (full hunger, creative?)");
+			note = "ate one, " + held.getCount() + " left";
+			return true;
 		}
 	}
 

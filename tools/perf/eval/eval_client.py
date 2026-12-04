@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """Throwaway client for the pack performance evaluation (feature_writeup/perf.md section 10).
 
-    python3 eval_client.py setup GAME_DIR [WORLD_DIR]   mods hard-linked, kubejs/config/resourcepacks copied, the user's
+    python3 eval_client.py setup GAME_DIR [WORLD_DIR]   mods hard-linked (own jars copied), kubejs/config/resourcepacks copied, the user's
                                                          options.txt windowed / uncapped / no pause on lost focus,
                                                          the two scratch scripts, WORLD_DIR copied to saves/PerfEval
     python3 eval_client.py launch GAME_DIR [nodebuglog] [server=HOST:PORT] [ownsrv=PID]
@@ -21,7 +21,9 @@ import sys
 
 INST = os.path.abspath(os.path.join(os.path.dirname(__file__), "../../.."))
 sys.path.insert(0, os.path.join(INST, "tools/item_repro"))
+sys.path.insert(0, os.path.join(INST, "tools/scratch_query"))
 import launch_client  # noqa: E402
+import qpin  # noqa: E402
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 
@@ -33,7 +35,9 @@ def setup(game, world=None):
 	os.makedirs(mods)
 	for j in os.listdir(os.path.join(INST, "mods")):
 		if j.endswith(".jar"):
-			os.link(os.path.join(INST, "mods", j), os.path.join(mods, j))
+			src = os.path.join(INST, "mods", j)
+			# own jars are real copies: a build installed meanwhile must not change the jars under a running client
+			(shutil.copy2 if qpin.own_info(src) else os.link)(src, os.path.join(mods, j))
 	for d in ("kubejs", "config", "defaultconfigs", "resourcepacks"):
 		shutil.rmtree(os.path.join(game, d), ignore_errors=True)
 		shutil.copytree(os.path.join(INST, d), os.path.join(game, d), symlinks=True)

@@ -20,8 +20,8 @@ The owner asked for the boots on 2026-12-04 (chat). One game JVM at a time, clai
 
 | Step | Rows | Who | Built | Run state | Blocker |
 |---|---|---|---|---|---|
-| 1 Driver and row text, no jar | `#32`, `#37` (log across midnight), `#34` (tool), `#41`, `#45`, `#52`, `#53` (lint) | agent | yes, except the `#41` code lists | offline tests pass | none |
-| 2 One Creative Devtools and perfBot build | `#33`, `#37` (wait verb), `#38`, `#39`, `#51` | agent (impl) | no | not run | none |
+| 1 Driver and row text, no jar | `#32`, `#37` (log across midnight), `#34` (tool), `#41`, `#45`, `#52`, `#53` (lint) | agent | yes | offline tests pass | none |
+| 2 One Creative Devtools and perfBot build | `#33`, `#37` (wait verb), `#38`, `#39`, `#51` | agent (impl) | yes, installed 2026-12-04 | not run | none |
 | 3 Boots that collect data | `#35` (census), `#34` and `#47` (fresh baselines) | agent | no | not run | owner starts the run; steps 1 and 2 |
 | 4 Villager rows | `#53`, list below | agent | no | not run | step 2 (`#38`) |
 | 5 Lower priority | `#26`, `#30`, `#43`, `#44`, `#46` | agent | no | not run | `#43`, `#44`: `#39` and `#45`; `#46`: CR-D2 |
@@ -77,3 +77,5 @@ Also SQ-DM-01, SQ-WG30-C02b (bot never spawned) and SQ-CS-09 (box too large). Ev
 - 2026-12-04: step 1 built. The owner asked to run the boots (steps 3, 4 and the rehearsals). `#46`: the owner asked which
   tests need the old jars: SQ-UPG-01 to -16 only, and both machines run 1.3.0 since 2026-12-04, so retiring them is
   proposed; not decided.
+- 2026-12-04: step 2 built and installed (the install used `-PskipChecks`: three checks fail on docs of other plans); the
+  `#41` code lists are in, 125 sections.

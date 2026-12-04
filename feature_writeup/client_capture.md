@@ -158,6 +158,7 @@ lines to the test's `reads`. Optional `"expect"` / `"reject"` (Java regex, `find
 | `{"effects": true}` | `effects <id> amp a dur d` per effect, or `none` |
 | `{"target": true}` | `target block <id> at x y z`, `target entity <type>`, `target miss` |
 | `{"widgets": true}` | `widgets <i> <class> "<message>" x y w h [value "<text>"] [inactive]` (the index TX-05 uses) |
+| `{"jei_search": "<text>"}` | `jei_search "<text>" n <count> first <id>,...` (the text stays in JEI's search box) |
 
 **Movement (TX-04, `Moves.java`).** Keys are held through the game's key mappings (normal input path), counted in
 client ticks. Pressed at the end of the tick the step starts in, so logged tick 1 is the first tick of input. Every
@@ -181,6 +182,7 @@ containers flattened), never from window pixels; clicks go through the screen's 
 |---|---|
 | `{"click_slot": N, "button": 0, "shift": false}` | clicks slot N of the open container (shift-click through the virtual Shift) |
 | `{"click_widget": REF, "button": 0}` | REF: `"label"` (message, exact then substring, case-insensitive), `N` (index in `READ widgets`), `{"class": "EditBox", "n": 0}` |
+| `{"eat": true}` | holds the use key until the held stack is one smaller; fails after 200 ticks |
 | `{"type_into": REF \| null, "text": "...", "clear": true, "enter": false}` | clicks REF (null: keep the focused widget), clears an EditBox, types each character through the screen's `charTyped`; the note has the EditBox value |
 | `{"scroll": d, "at": REF}` or `{"scroll": d, "x": gx, "y": gy}` | `mouseScrolled` there (default screen center) |
 | `{"click": {"x": gx, "y": gy} \| {"px": wx, "py": wy}, "button": 0}` | raw click in GUI coordinates or window pixels |

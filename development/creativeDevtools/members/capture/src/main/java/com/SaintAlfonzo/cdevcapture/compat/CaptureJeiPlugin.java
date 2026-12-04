@@ -60,6 +60,13 @@ public class CaptureJeiPlugin implements IModPlugin {
 		r.getRecipesGui().showTypes(List.of(type.get()));
 	}
 
+	/** Sets JEI's search text and returns the items it now lists. */
+	public static List<ItemStack> search(String text) {
+		IJeiRuntime r = require();
+		r.getIngredientFilter().setFilterText(text);
+		return r.getIngredientFilter().getFilteredItemStacks();
+	}
+
 	private static IJeiRuntime require() {
 		IJeiRuntime r = runtime;
 		if (r == null) throw new IllegalStateException("JEI runtime not available");

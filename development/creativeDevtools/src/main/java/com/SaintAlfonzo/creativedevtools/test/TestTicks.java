@@ -109,6 +109,7 @@ public final class TestTicks {
 		MinecraftServer server = net.minecraftforge.server.ServerLifecycleHooks.getCurrentServer();
 		if (server == null) return;
 		if (!WATCHES.isEmpty()) tickWatches(server);
+		TestMobs.tick(server);
 		if (warpLeft <= 0) return;
 		// the tick the command ran in is not one of the n warped ticks (it ran at normal speed): count from the next
 		if (server.getTickCount() > warpStartTick && --warpLeft <= 0) {

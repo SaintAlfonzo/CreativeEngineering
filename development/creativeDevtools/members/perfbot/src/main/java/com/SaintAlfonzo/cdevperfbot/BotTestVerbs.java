@@ -228,6 +228,13 @@ final class BotTestVerbs {
 					out.emit(out.line().kv("bot", bot.getGameProfile().getName()).kv("invulnerable", bot.isInvulnerable()));
 				})))));
 
+		root.then(Commands.literal("ack").then(name().then(Commands.argument("state", StringArgumentType.word())
+				.executes(exec.apply("ack").apply((c, bot, out) -> {
+					boolean on = onOff(StringArgumentType.getString(c, "state"));
+					bots.setAck(bot, on);
+					out.emit(out.line().kv("bot", bot.getGameProfile().getName()).kv("ack", on));
+				})))));
+
 		root.then(Commands.literal("pickup").then(name().then(Commands.argument("state", StringArgumentType.word())
 				.executes(exec.apply("pickup").apply((c, bot, out) -> {
 					bots.setPickup(bot, onOff(StringArgumentType.getString(c, "state")));

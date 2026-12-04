@@ -38,6 +38,7 @@ import java.util.regex.Pattern;
  * {"held": true}                                       READ held main &lt;id&gt; x&lt;n&gt; off &lt;id&gt; x&lt;n&gt;
  * {"effects": true}                                    READ effects &lt;id&gt; amp a dur d | none
  * {"target": true}                                     READ target block &lt;id&gt; at x y z | entity &lt;type&gt; | miss
+ * {"jei_search": "&lt;text&gt;"}                           READ jei_search "&lt;text&gt;" n &lt;count&gt; first &lt;id&gt;,... (text stays set)
  * {"widgets": true}                                    READ widgets &lt;i&gt; &lt;class&gt; "&lt;message&gt;" x y w h [value "..."]
  * </pre>
  */
@@ -47,7 +48,7 @@ final class Reads {
 
 	static Steps.Step parse(JsonObject o) {
 		for (String k : new String[]{"assert_screen", "screen_info", "slot_item", "tooltip_text", "player_pos",
-				"player_motion", "held", "effects", "target", "widgets"}) {
+				"player_motion", "held", "effects", "target", "widgets", "jei_search"}) {
 			if (o.has(k)) return new Read(k, o);
 		}
 		return null;
@@ -144,6 +145,14 @@ final class Reads {
 					} else {
 						lines.add("miss");
 					}
+				}
+				case "jei_search" -> {
+					if (!net.minecraftforge.fml.ModList.get().isLoaded("jei")) throw new Steps.StepFailed("JEI not loaded");
+					String text = o.get("jei_search").getAsString();
+					List<ItemStack> found = com.SaintAlfonzo.cdevcapture.compat.CaptureJeiPlugin.search(text);
+					List<String> ids = new ArrayList<>();
+					for (ItemStack st : found.subList(0, Math.min(10, found.size()))) ids.add(id(st));
+					lines.add(quote(text) + " n " + found.size() + " first " + String.join(",", ids));
 				}
 				case "widgets" -> {
 					List<Widgets.Entry> ws = Widgets.list(mc.screen);

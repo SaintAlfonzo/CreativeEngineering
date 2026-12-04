@@ -43,6 +43,7 @@ final class Bots {
 	private final Map<String, Integer> releaseAt = new HashMap<>();
 	private final Set<String> vulnerable = new HashSet<>();
 	private final Set<String> noPickup = new HashSet<>();
+	private final Set<String> noAck = new HashSet<>();
 	/** Where the bot being logged in will be teleported (read by {@link #onLogin}). */
 	private Vec3 pendingSpawn;
 	private TickLog log;
@@ -143,6 +144,13 @@ final class Bots {
 		String name = bot.getGameProfile().getName();
 		if (on) noPickup.remove(name);
 		else noPickup.add(name);
+	}
+
+	/** Off: teleports stay unanswered, as from a client that hangs (rows that test the wait). */
+	void setAck(BotPlayer bot, boolean on) {
+		String name = bot.getGameProfile().getName();
+		if (on) noAck.remove(name);
+		else noAck.add(name);
 	}
 
 	boolean pickup(String name) {
@@ -302,7 +310,10 @@ final class Bots {
 		stepPaths();
 		// the chunk tracker a client's movement packets would drive (BotPlayer explains why not from its tick)
 		for (BotPlayer bot : bots.values()) {
-			if (!bot.isRemoved()) bot.getLevel().getChunkSource().move(bot);
+			if (bot.isRemoved()) continue;
+			bot.getLevel().getChunkSource().move(bot);
+			if (bot.connection != null && bot.connection.connection instanceof BotConnection bc
+					&& !noAck.contains(bot.getGameProfile().getName())) bc.ackTeleport(bot.connection);
 		}
 	}
 

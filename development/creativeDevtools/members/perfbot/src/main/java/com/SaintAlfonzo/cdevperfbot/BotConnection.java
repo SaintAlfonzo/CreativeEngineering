@@ -7,6 +7,9 @@ import net.minecraft.network.Connection;
 import net.minecraft.network.PacketSendListener;
 import net.minecraft.network.protocol.Packet;
 import net.minecraft.network.protocol.PacketFlow;
+import net.minecraft.network.protocol.game.ClientboundPlayerPositionPacket;
+import net.minecraft.network.protocol.game.ServerboundAcceptTeleportationPacket;
+import net.minecraft.server.network.ServerGamePacketListenerImpl;
 import net.minecraftforge.network.NetworkConstants;
 
 import javax.annotation.Nullable;
@@ -48,12 +51,24 @@ final class BotConnection extends Connection {
 		throw new IllegalStateException("cdevperfbot: Connection has no " + type.getSimpleName() + " field");
 	}
 
+	/** Id of the last server teleport the bot has not answered, or -1 (a client answers each one). */
+	private int teleport = -1;
+
+	/** Answers the last teleport as a client does, so the server stops waiting for the bot's position. */
+	void ackTeleport(ServerGamePacketListenerImpl listener) {
+		int id = teleport;
+		teleport = -1;
+		if (id >= 0) listener.handleAcceptTeleportPacket(new ServerboundAcceptTeleportationPacket(id));
+	}
+
 	@Override
 	public void send(Packet<?> packet) {
+		send(packet, null);
 	}
 
 	@Override
 	public void send(Packet<?> packet, @Nullable PacketSendListener listener) {
+		if (packet instanceof ClientboundPlayerPositionPacket p) teleport = p.getId();
 		if (listener != null) listener.onSuccess();
 	}
 }

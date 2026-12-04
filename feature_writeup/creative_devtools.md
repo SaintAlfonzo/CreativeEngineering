@@ -141,7 +141,15 @@ strings (the splitter strips double quotes), `none`. Unknown options and extra w
 | under | `under X Z RCHUNKS [IDTEXT\|-] [DIM] [earth=TAG]` (RCHUNKS up to 32) | per structure start in the loaded chunks (first 30, sorted by id in each chunk; the SQ-EFB judge, `efb_judge.py under` reads it): `id chunk box pieces cols unloaded_cols air_below air_max over6 water_below water_max base_water base_earth ring foreign`; then `starts`, `skipped_chunks`. Earth tag default `creativeworldgen:earth_fill/earth` |
 | nbt | `nbt ITEM` | `item has_tag tag share_tag potion`; a bare id gets `/zq nbt`'s fixed tag `{Potion:"minecraft:water",CustomPotionColor:1}`, `id{snbt}` its own |
 | natspawn | `natspawn X Z CATEGORY [calls=1000] [keep]` (calls up to 50000) | vanilla `NaturalSpawner.spawnCategoryForChunk` run CALLS times on the loaded chunk at X Z without the mob cap (spawn lists, spawn rules, Forge spawn events, player distance 24 to 128 and the pack's shared group data are the real path; a player or bot must stand in range); mobs discarded after each call unless `keep`. One line per type `type n baby pct first first_baby` (first = the first mob of a call, the first of its pack), then `calls mobs chunk category biome nearest_player spawn_dist ms` (vanilla spawns nothing within 24 blocks of the world spawn point, so a chunk there gives almost no mobs). Added 2026-11-30 for SQ-PSM-09 |
+| sleep / wake | `sleep SEL X Y Z`, `wake SEL` | the selected mob or player really sleeps in the bed there (`sleeping`, `pose`; a player's `refused` reason), or gets up |
+| trades | `trades SEL` | one line per trade offer (`a b result uses max xp out`), then `offers` |
+| chore | `chore SEL harvest\|chop\|hunt\|fish\|prospect\|none [as=PLAYER]` | a Minecraft Comes Alive villager starts that chore as if PLAYER (a bot will do) had asked; `none` drops it |
+| lootroll | `lootroll TABLE N [origin=x,y,z] [dim=]` | N rolls of a loot table, `items` summed by id, `empty` rolls; nothing is dropped |
+| waituntil | `waituntil X Y Z STATE TIMEOUT` | `end=ok\|timeout t= seen=` once the block is STATE (`id` or `id[prop=value]`, unnamed properties free); TIMEOUT in ticks, runs with `tickwarp` |
+| waitcount | `waitcount SEL MIN MAX TIMEOUT` | the same once the number of selected entities is in MIN..MAX |
 | layerdump | `layerdump` | plan_post_scratch_1115b.md D0: every block with an integer `layers` / `layer` / `height` / `snow_layers` / `thickness` property, min, max, collision and outline height per value (pixels), class `in_tag` (`creativecompat:passthrough_layers`), `d1_out` (D1's out rows) or `new` (owner question); `tag_without_property` lines; file `kubejs/exported/passthrough_layers_dump.json` |
+
+SEL is a target selector without spaces (`@e[type=#zq:villagers,limit=1]`).
 
 Acting player: `as=NAME` is an online player or perfBot bot; without it a Forge fake player of that dimension (profile
 `[cdevtest:<dim>]`, one per dimension: a cached fake player keeps its first level) stands above the target, inventory
@@ -157,7 +165,9 @@ ticked use: the bot's own tick counts the use down; end lines `end=finish` with 
 [walk|sprint] [TIMEOUT]` (forward input and yaw each tick, the server's physics, a jump when blocked; end line
 `end=reached|stuck|timeout|stopped` with ticks, distance and speed; `moveto-stop NAME`), `inv NAME get | set SLOT ITEM
 [COUNT] | clear | select SLOT` (0-8 hotbar, 9-35 main, 36-39 armour feet to head, 40 off hand), `vulnerable NAME on|off`
-(default off), `pickup NAME on|off` (items and XP orbs; default on). Both flags survive a respawn. **Loading Protection:**
+(default off), `pickup NAME on|off` (items and XP orbs; default on), `ack NAME on|off` (the bot answers server teleports as a client
+does; default on). These flags survive a respawn. `use NAME POS` goes on to the held item's own use, aimed at the block,
+when the block takes no action (reply `use <result> item`). **Loading Protection:**
 every bot is exempt one tick after it spawns: a HIGHEST-priority login listener puts the bot one block above its target
 before that mod records the login spot, so the spawn teleport counts as a move (the mod is not read or patched).
 
@@ -241,6 +251,8 @@ loses the tools, Devtools without the new Creative Common fails on the missing h
   Protection exemption (scratch testing expansion item 3). Built, harness PASS, not installed or booted; SQ-TX queued.
   Same day 15:50: `/cdevtest layerdump` (pass-through D0), `/cdevreload compat` and `/cdevreloadclient compat` (E2),
   `/cdevbench` on `Neighbours.SIDES` / `FACES`.
+- 2026-12-04: `sleep`, `wake`, `trades`, `chore`, `lootroll`, `waituntil`, `waitcount`; bots answer teleports (`pbot ack`)
+  and use the held item when a block passes (generators-and-tests #33, #37, #38, #51).
 
 Lines moved out of code comments (2026-11-17, plan_rules_fixes.md section 17):
 
