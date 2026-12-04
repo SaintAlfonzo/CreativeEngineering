@@ -34,6 +34,9 @@ Lint codes (E = the row will fail or mislead, W = risk; exit 1 when any E):
                client, draft and superseded rows are skipped)
   E modset     @modset names no manifest, variant or group (tools/scratch_query/modsets/, qmodset.py); the section's
                @@modset and `@@prep boot=N: modset` lines are checked when the rows file loads (qrows.py)
+  E dead-id    an id the dumps do not have, in a block, item, entity, effect or tag position (W elsewhere); W stale: a
+               source of the row changed after @reviewed (qrowlint.py, any file with an @@section)
+  more codes   verb, box, reply, bot, self, odds, toml ... : qprecheck.py (`qrun.py lint` and qprescreen.py only)
   E restart    restart with an argument that is not seconds, restart in a client batch, or an edit line with no
                restart after it in the same row (qrun runs edit lines only at a restart)
 """
@@ -395,9 +398,6 @@ def lint_rows(rows, all_rows, client=False, vars0=None, logs=None, perrors=()):
 	return F
 
 
-INST_ROWS = os.path.abspath(os.path.join(os.path.dirname(__file__), "../../feature_writeup/testing/rows"))
-
-
 def load(batch, opts):
 	q = _qrun()
 	perr = []
@@ -420,14 +420,25 @@ def load(batch, opts):
 def lint(batch, opts):
 	rows, sel, vars0, logs, perr = load(batch, opts)
 	out = lint_rows(sel, rows, opts.get("client"), vars0, logs, perr)
-	if os.path.abspath(batch).startswith(os.path.join(INST_ROWS, "")):
-		# queue row file: stale rows and dead ids (qrowlint.py); baseline dead ids stay warnings
+	import qprecheck
+	out += qprecheck.lint(sel, rows, batch, opts.get("client"), out)
+	with open(batch, errors="replace") as fh:
+		sections = any(l.startswith("@@section") for l in fh)
+	if sections:
+		# rows file, wherever it lives: stale rows and dead ids (qrowlint.py); baseline dead ids stay warnings
 		import qrowlint
 		base = qrowlint.baseline()
 		ids = {r["id"] for r in sel}
-		for sev, ln, rid, msg in qrowlint.lint_file(batch):
-			if rid not in ids:
+		stale = set()
+		try:
+			found = qrowlint.lint_file(batch)
+		except SystemExit as e:     # a format error qrows refuses
+			return out + [("E", "parse", "", 0, str(e))]
+		for sev, ln, rid, msg in found:
+			if rid not in ids or (msg.startswith("stale") and rid in stale):
 				continue
+			if msg.startswith("stale"):
+				stale.add(rid)      # one line per row, not one per changed source
 			if sev == "E" and qrowlint._key(batch, rid, msg) in base:
 				sev, msg = "W", msg + " (baseline)"
 			code = "stale" if msg.startswith("stale") else "trail-space" if "ends in a space" in msg else "dead-id"

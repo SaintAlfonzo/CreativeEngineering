@@ -147,7 +147,13 @@ Batch rows are written only for a run the owner asks for (part B), into
      qmodset.py docstring); a new set is a new manifest, not a new shell script. A jar that must report another
      version (a gate test) is rewritten by `@@prep run python3 "$INST/tools/scratch_query/jar_modver.py" "mods/X-*.jar" V`
      (a copy renamed over the hard link; SQ-CMV-03).
-2. **Lint**: `qrun.py lint BATCH` (batch lint plus stale rows and dead ids, `qrowlint.py`); fix every E. Results stay
+2. **Each row stands alone**: it spawns its own bots (again after a `restart`), forceloads its own chunks, takes its own
+   captures and sets its own config. Shared setup too costly to repeat goes in `@boot 1` rows with the readers at
+   `@boot 2`: the drive always brings those along. A row that needs a random hit carries `@odds P N`. Lint code `self`,
+   an error in sections dated 2026-12-05 or later.
+3. **Lint**: `qrun.py lint BATCH` (batch lint; verb options, reply fields and bots, `qprecheck.py`; stale rows and dead
+   ids, `qrowlint.py`); fix every E. Write a check from a real reply (grep `perf/runs/*/*_res/rows/*.log` for
+   `verb=X`), never from memory. Results stay
    in the run doc and verdict files, never in the rows.
 
 ## Part B: run
@@ -231,6 +237,10 @@ everything below is the default unless the prompt says otherwise.
   prep, or lack a mod_sides.md row. `--no-pin` only when the owner's prompt allows it (never ask mid-run); it is
   recorded in every verdict file.
 - Read the latest run doc's notes, and the world groups and setup notes of the latest bulk run doc.
+- **Rehearse new and repaired rows first**: `qrehearse.py PLAN.json` picks the plan's short rows that never passed or
+  last faulted; run them as their own drive (`qrun.py drive start RUNreh --plan-json PLAN.rehearse.json`), judge, fix
+  the faults (default 11), then `qrehearse.py PLAN.json --rest RUNreh` writes the plan of the long drive without the
+  settled rows. Skip it for a run of under about 10 rows.
 - **Pre-screen the plan before the first boot**: `qprescreen.py --plan-json PLAN` (or `qprescreen.py RUN` for a
   drive already planned) lints every step with its own row selection and sorts findings into likely (unset
   captures, unloaded coordinates, dead ids, retired `/zq` output, any E), risk and stale. Fix the likely rows first

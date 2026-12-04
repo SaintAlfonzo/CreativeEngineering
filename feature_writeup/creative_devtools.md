@@ -108,7 +108,7 @@ with a space, `"` or `=` is double-quoted (a block state prints `state="minecraf
 `verb=<verb> done=1`, or `error=... done=0` (bad argument, unloaded position, exception: every Throwable is caught, so
 a verb cannot crash the server). Positions are integers; `dim=<id>` picks the level (default: the caller's, the
 console's is the overworld). Nothing loads a chunk: an unloaded position is an error (`forceload add` first), box scans
-skip unloaded columns and report `skipped_columns`. Item arguments: `id`, `id*N`, `id{snbt}` with single-quoted SNBT
+skip unloaded columns and report `skipped_columns`, and refuse a box over 262,144 blocks (64 x 64 x 64). Item arguments: `id`, `id*N`, `id{snbt}` with single-quoted SNBT
 strings (the splitter strips double quotes), `none`. Unknown options and extra words are errors, not ignored.
 
 | Verb | Syntax | Prints |
@@ -121,7 +121,7 @@ strings (the splitter strips double quotes), `none`. Unknown options and extra w
 | place | `place X Y Z STATE [flags=3]` | setBlock with those flags (18 = no updates) |
 | items | `items X Y Z R [keep]` | item entities summed by id, XP orb value; discarded unless keep |
 | entities | `entities X Y Z R [type=ID\|#TAG] [nbt]` | one line per entity (type, uuid, pos, health, name, NBT), then `n`, `by_type` |
-| use | `use X Y Z [as=NAME] [held=ITEM] [face=up] [hit=dx,dy,dz] [hand=main\|off\|both\|client] [sneak] [stand=x,y,z]` | block right click per hand, then both hands and the block state; the fake player stands on the clicked block unless `stand=` names the block its feet are in |
+| use | `use X Y Z [as=NAME] [held=ITEM] [face=up] [hit=dx,dy,dz] [hand=main\|off\|both\|client] [sneak] [stand=x,y,z]` | block right click per hand, then both hands and the block state; the fake player stands on the clicked block unless `stand=` names the block its feet are in. With `as=`, `stand=` is refused (tp the bot first) and `sneak` is ignored (`pbot sneak NAME on`) |
 | useair | `useair [as=NAME] [held=ITEM] [hand=both]` | the item's air use (`zq useitem`) |
 | break | `break X Y Z [as=NAME] [held=ITEM] [keep]` | survival break (BreakEvent, harvest check, tool damage), drops within 3 |
 | kill | `kill X Y Z TYPE [n=1] [held=ITEM] [as=NAME] [fire] [clearfx] [keep]` | N mobs summoned as /summon and killed by a player hit of 1000; drops within 4 (XP orbs come 20 ticks later) |
@@ -132,7 +132,7 @@ strings (the splitter strips double quotes), `none`. Unknown options and extra w
 | blocktick | `blocktick X Y Z [fluid]` | the scheduled tick run now; state before and after |
 | tickwarp | `tickwarp N` / `stop` / `status` | the next N server ticks back to back (full ticks: only the wait goes); end line `end=done ticks= ms= tps=` |
 | watch | `watch X Y Z TICKS EVERY [what=state\|inv\|tank\|be] [face=]` | a `t=` line every EVERY ticks, then `end=done` |
-| recipes, rdetail, bytype, uses, makes | as `/zq` (`TEXT`, `SERIALIZER`, `ITEM`; `max=`) | recipe lines (`part=fluids\|numbers\|results\|start\|fields\|stepN` extras in rdetail; a `stepN` line carries `fluids=in:<id>@<n>mB` or `-`) |
+| recipes, rdetail, bytype, uses, makes | as `/zq` (`TEXT`, `SERIALIZER`, `ITEM`); `max=` on the first three only | recipe lines (`part=fluids\|numbers\|results\|start\|fields\|stepN` extras in rdetail; a `stepN` line carries `fluids=in:<id>@<n>mB` or `-`) |
 | food, item, attrs | `food ITEM` etc. | food values read stack-sensitive; item class, stack size, use ticks; attribute modifiers per slot |
 | reg, tag, tagsof | `reg KIND REGEX`, `tag KIND TAG`, `tagsof ID` | KIND item, block, fluid, entity, block_entity_type, effect, potion, enchantment, recipe_serializer, menu, sound, attribute, biome |
 | potion, states | `potion ID [ING,ING]`, `states` | registered and brewing outputs; block-state count against 2^20 |

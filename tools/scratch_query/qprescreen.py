@@ -6,9 +6,9 @@ Runs the batch lint (qlint, which also runs qrowlint's stale and dead-id checks 
 with that step's own row selection, as the runner would run it, adds a retired-output check, and sorts every finding
 into three classes:
 
-  likely   the row will probably BATCH-FAULT: any E, W var (capture never set), W unloaded, W marker, a dead id
-           outside structure positions, retired /zq output in a regex ("block tags of", "[zq]", "> zq ")
-  risk     W waitlog, W cfgedit, W kjs, W boot, a dead structure id (the dumps often lack structures: check by hand)
+  likely   the row will probably BATCH-FAULT: any E, W var (capture never set), W unloaded, W marker, W reply, W look,
+           W noise, retired /zq output in a regex ("block tags of", "[zq]", "> zq ")
+  risk     W waitlog, W cfgedit, W kjs, W boot, W self, W dead-id (the dumps often lack structures: check by hand)
   stale    W stale (the row's sources changed after @reviewed: read the diff, rewrite or set @reviewed)
 
     qprescreen.py RUN                     pending and failed steps of drive RUN (perf/runs/RUN/drive/state.json)
@@ -32,8 +32,7 @@ sys.path.insert(0, str(HERE))
 import qlint  # noqa: E402
 
 RETIRED = re.compile(r"block tags of|item tags of|\[zq\]|^> zq ")
-STRUCT = re.compile(r"structure|village|outpost|ruins|castle|_house\b|#minecraft:village|towns_and_towers:|farmers_structures:")
-LIKELY_W = {"var", "unloaded", "marker"}
+LIKELY_W = {"var", "unloaded", "marker", "reply", "look", "noise"}
 
 
 def steps_from(argv):
@@ -57,8 +56,6 @@ def classify(sev, code, msg):
 		return "likely"
 	if code in LIKELY_W:
 		return "likely"
-	if code == "dead-id":
-		return "risk" if STRUCT.search(msg) else "likely"
 	if code == "stale":
 		return "stale"
 	return "risk"
