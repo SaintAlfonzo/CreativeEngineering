@@ -461,7 +461,7 @@ Still waiting for the first boot: `config/snowrealmagic-common.toml` and `-clien
 ## 8. In-game test suite (drafted)
 
 - [ ] **SRM-01 Boot:** (queue SQ-SRM-01)**:** start the client and a dedicated server with SRM and the fixed Compat -> no crash; `latest.log` has `SereneSeasons detected. Overriding melting behavior.` and no injection failure.
-- [ ] **SRM-02 Light melt off:** 3 snow layers beside a sea lantern and a redstone lamp, wait 5 minutes (`randomTickSpeed` 100) -> they stay; beside a torch -> they lose layers (fire rule).
+- [x] **SRM-02 Light melt off:** 3 snow layers beside a sea lantern and a redstone lamp, wait 5 minutes (`randomTickSpeed` 100) -> they stay; beside a torch -> they lose layers (fire rule). *2026-12-04 scratch server PASSED (r1204, SQ-W4G-12).*
 - [ ] **SRM-03 Snowy plant melts:** (queue SQ-SRM-02)**:** place snow on a poppy (one `snowrealmagic:snow`), put a torch beside it -> the snow melts layer by layer and the poppy is left standing.
 - [ ] **SRM-04 Magma vs SRM snowfall:** (queue SQ-SRM-07)**:** a magma block in a snowy plains clearing, `/weather thunder` for 10 minutes at `randomTickSpeed` 100 -> no snow within 3 of it; snow beyond.
 - [ ] **SRM-05 Wading:** walk and sprint through 2, 5 and 7 layers of snow barefoot -> the same speeds as before SRM (BR walk-through values); WTHIT shows "N of 8 layers".
@@ -469,7 +469,7 @@ Still waiting for the first boot: `config/snowrealmagic-common.toml` and `-clien
 - [ ] **SRM-07 Wading a snowy plant:** (queue CQ-SRM-01, with SRM-17, SRM-24)**:** walk through snow on tall grass and on a sweet berry bush -> walk-through like snow, the bush's 0.36 where it is lower; no SRM 0.8 stuck.
 - [ ] **SRM-08 Fall into snow:** drop 10 blocks into 7 layers barefoot and in leather boots, and onto bare grass -> the same damage all three times (D2 = full).
 - [ ] **SRM-09 Falling snow (R3):** break the block under 5 layers on a pillar -> one fall as SRM's falling snow, the layers land and merge; no FallingLayers entity for snow; a salt layer on a pillar falls as salt (FallingLayers), never as snow. Queued as SQ-CMP-38 (2026-11-24).
-- [ ] **SRM-10 Replace:** place cobblestone into 3 and 4 layers of snow and into a snowy poppy -> 3 replaced, 4 on top (`replaceMaxLayers` 3).
+- [ ] **SRM-10 Replace:** place cobblestone into 3 and 4 layers of snow and into a snowy poppy -> 3 replaced, 4 on top (`replaceMaxLayers` 3). *2026-12-04 scratch server (r1204, SQ-W4G-12): the recipe, tag, data or server half only passed; the rest needs the game.*
 - [ ] **SRM-11 Storm cap (R5):** snowy plains, `/weather thunder` 30 minutes at `randomTickSpeed` 100 -> snow piles to 8 layers and stays a layer (no snow block, nothing stacks above it); 8 layers are stood on, 1 to 7 waded.
 - [ ] **SRM-12 Season melt (R6):** (queue SQ-SRM-06)**:** Calendar spring in a temperate biome, 3 layers and ice outdoors -> Serene Seasons melts them as before SRM (its handler runs, throttled); snow beside a sea lantern does not melt; in a frozen-type biome -> they stay.
 - [ ] **SRM-13 IW rain melt on a snowy plant:** (queue SQ-SRM-04)**:** rain on a snowy dandelion in a warm biome -> the snow goes, the dandelion stays.

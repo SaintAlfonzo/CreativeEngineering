@@ -456,9 +456,9 @@ Farms (iron golems would drop no iron; 2.11 limits farms instead), Disable Ice R
   again. Remove the override.
 - [ ] **MT-06 No bush from bone meal:** bone meal on a poppy -> vanilla behavior (or Flower Patch's), no grown poppy.
 - [ ] **MT-07 Grown bush, bone meal:** bone meal on an existing grown poppy -> no loose poppy popped off.
-- [ ] **MT-08 Dispenser:** dispenser with bone meal facing a dandelion -> no grown dandelion.
+- [x] **MT-08 Dispenser:** dispenser with bone meal facing a dandelion -> no grown dandelion. *2026-12-04 scratch server PASSED (r1204, SQ-W3G-09).*
 - [ ] **MT-09 No worldgen:** new chunks in plains, meadow, flower forest and swamp -> no Bushier Flowers bushes.
-- [ ] **MT-10 Craft a bush:** 4 cornflowers in the grid -> 1 grown cornflower.
+- [x] **MT-10 Craft a bush:** 4 cornflowers in the grid -> 1 grown cornflower. *2026-12-04 scratch server PASSED (r1204, SQ-W3D-12).*
 - [ ] **MT-11 Trough still works:** two adult cows, a Quark feeding trough with wheat within 10 blocks, no player
   nearby -> they eat from it and breed.
 - [ ] **MT-12 Trough off switch:** `[perf] troughMissCooldownTicks = 0` -> same as MT-11 (and vanilla-Quark cost). Put
@@ -531,8 +531,8 @@ Farms (iron golems would drop no iron; 2.11 limits farms instead), Disable Ice R
   world, also after a relog. Change the eyes, press Escape -> nothing saved, no use lost. Pick a hairstyle after
   changing the eyes -> both saved, 2 uses lost. A heterochromia villager shows its fixed two-color art.
 
-- [ ] **MT-34 Box stays:** find or `/setblock` a `quark:monster_box`, walk up -> it growls, mobs spawn, the box stays
-  and its flames stop.
+- [x] **MT-34 Box stays:** find or `/setblock` a `quark:monster_box`, walk up -> it growls, mobs spawn, the box stays
+  and its flames stop. *2026-12-04 scratch server PASSED (r1204, SQ-W2G-11).*
 - [ ] **MT-35 Reward:** kill the wave -> one stack pops out of the box top once (ender chest sound); walking up again
   within the cooldown does nothing.
 - [ ] **MT-36 Re-arm:** `[monster_box] cooldownTicks = 200` (game stopped), repeat -> 10 s after the reward the

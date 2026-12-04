@@ -66,6 +66,9 @@ restart
 @reviewed 2026-11-16
 # same horses and bot as SQ-HT-02; the horse's chunk stays forceloaded
 # self-contained since r1118 (judge-8, 2026-11-18): the driver can run HT-03 in a step without HT-02; build only what is absent
+# 2026-12-04 r1204g1 bf: spawn-animals=false (scratch default) discards the summoned horse (summon ok, then "No entity was found" for every later selector); boot with true as HT-02 does, back to false at the end
+edit sed -i 's/^spawn-animals=.*/spawn-animals=true/' server.properties
+restart
 > forceload add 320 400 336 416
 > execute unless entity ht run pbot spawn ht 328.5 -60 412.5 minecraft:overworld survival
 sleep 2
@@ -90,3 +93,5 @@ expect Found no elements matching ActiveEffects
 expect has the following entity data: .*Id: 10b?\b
 reject verb=\S+ .*done=0
 look first read (no player in the overworld for 30 s): no Regeneration; second read (10 s after the return): Regeneration back
+edit sed -i 's/^spawn-animals=.*/spawn-animals=false/' server.properties
+restart

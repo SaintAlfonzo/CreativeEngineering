@@ -79,7 +79,8 @@ row ends LOOK). --xdotool forces the old window transport.
     restart [SECS]                server: a deliberate stop (not a crash), wait for the JVM to exit, the queued edit
                                   lines, boot, wait up to SECS (default 600) for "Done (", then the row and the batch go
                                   on on the new boot. The row's log segment keeps its lines from before the restart;
-                                  waitlog / capture after it read the new boot's log; bootexpect reads the new boot.
+                                  waitlog / capture after it read the new boot's log; bootexpect / bootreject read the
+                                  boot they stand in (before the restart line: the old boot's log).
                                   The old log is kept as srv/logs/qrun_bootN.log. Probes copied in stay (they load at
                                   boot). No restart within SECS: the row FAILs and the batch ends (ABORT)
 
@@ -89,6 +90,7 @@ client) can be cut to a row later. Results: RES/results.json (merged across runs
 (the row's log segment), RES/rows/ID.shell.txt (shell step output), RES/verdicts/ID.json (every check with its
 outcome, the LOOKs to judge, shots, crash; see qverdict.py). Regexes are Python, matched per line.
 """
+import hashlib
 import json
 import os
 import re
@@ -105,7 +107,10 @@ def picked(rid, only):
 
 def fsid(rid):
 	"""A row id as a file name (qverdict.fsid): '/' in an id becomes '_' (r1120nv step 23)."""
-	return rid.replace("/", "_")
+	name = rid.replace("/", "_")
+	if len(name.encode()) > 230:  # over the 255 byte limit with a suffix (r1203d step 18): keep the start, add a hash
+		name = name.encode()[:200].decode(errors="ignore") + "~" + hashlib.sha1(rid.encode()).hexdigest()[:8]
+	return name
 
 INST = os.path.abspath(os.path.join(os.path.dirname(__file__), "../.."))
 SCRATCH = os.environ.get("QRUN_SCRATCH", os.path.join(INST, "tools/creative_labels_test/scratch_server.sh"))
@@ -499,6 +504,7 @@ def watch_check(t):
 def run_row(t, row, res, checks=None):
 	"""Runs one row. checks: a list that gets one {step, arg, ok, detail} per check (the verdict file, TX-45); on a
     crash (qwatch.Crashed) the caller still has the checks made so far."""
+	boot0 = getattr(t, "boots", 1)
 	off = t.log.size()
 	fails, looks, shots = [], [], []
 	checks = [] if checks is None else checks
@@ -655,8 +661,11 @@ def run_row(t, row, res, checks=None):
 	time.sleep(float(os.environ.get("QRUN_SETTLE", "2")))   # log flush before the checks; the offline tests use less
 	watch_check(t)
 	segs, wholes = {"": pre + t.log.since(off)}, {}
+	boot, last_boot = boot0, getattr(t, "boots", 1)
 	for word, arg, _ in row["steps"]:
 		side, _, word = word.rpartition(":")
+		if word == "restart":
+			boot += 1
 		if side not in segs:
 			segs[side] = since(off, side)
 		seg = segs[side]
@@ -684,9 +693,11 @@ def run_row(t, row, res, checks=None):
 			if kjs:
 				src = t.kjs.since(0, side) if side else t.kjs.since(0)
 			else:
-				if side not in wholes:
-					wholes[side] = since(0, side)
-				src = wholes[side]
+				key = (side, min(boot, last_boot))
+				if key not in wholes:   # a check written before a restart reads the boot it was written for
+					old = os.path.join(t.dir, "logs", f"qrun_boot{boot}.log") if boot < last_boot else ""
+					wholes[key] = Log(old).since(0) if old else since(0, side)
+				src = wholes[key]
 			name = "KubeJS log" if kjs else "boot log"
 			hit = [l for l in src if re.search(arg, l) and (word.endswith("expect") or not benign(l))]
 			if word.endswith("expect"):

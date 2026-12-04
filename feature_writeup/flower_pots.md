@@ -281,7 +281,7 @@ Scratch server entries: SQ-POT-01 to SQ-POT-05 in `scratch_queue.md` (removed 20
   back on an empty-hand click.
 - [ ] **POT-13 Rich Hanging Pot:** named Rich Hanging Pot; recipe rope, flower pot, rich soil in a column (the old
   rope-over-pot recipe is gone); soil is dark rich soil in every flower variant; hanging under a block WTHIT says
-  Rich Hanging Pot, standing on the ground it says Rich Pot.
+  Rich Hanging Pot, standing on the ground it says Rich Pot. *2026-12-04 scratch server (r1204, SQ-W3D-12): the recipe, tag, data or server half only passed; the rest needs the game.*
 - [ ] **POT-14 tooltips and WTHIT:** "Can be placed on walls" on the Large Flower Box, the Vinery flower box (Vinery's
   own "Can be placed" gone) and an oak planter box; WTHIT shows "Contains: Poppy" on a vanilla pot with a poppy, a
   framed pot, a Supplementaries hanging pot, the Large Flower Box ("Poppy, Dandelion"), a planter box, a Rich Hanging

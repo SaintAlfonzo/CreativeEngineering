@@ -188,8 +188,8 @@ Brief: [briefs/mobs_bees.md](briefs/mobs_bees.md). Built so far: honeycomb shear
 
 Install the jar first (section 0). Use a new world or unexplored terrain.
 
-- [ ] **BN-01 load:** rejoin -> log has `[bee-nests] N chance/scale rules ..., M bee-tree features` and, at world
-  load, `[bee-nests] P rule/biome pairs checked; R rules, B biomes tuned` with no `problems`.
+- [x] **BN-01 load:** rejoin -> log has `[bee-nests] N chance/scale rules ..., M bee-tree features` and, at world
+  load, `[bee-nests] P rule/biome pairs checked; R rules, B biomes tuned` with no `problems`. *2026-12-04 scratch server PASSED (r1204, SQ-W3D-13).*
 - [ ] **BN-02 counters:** `/dumpbeenests reset`, fly through new terrain for a minute, `/dumpbeenests` -> chat line
   with non-zero chunks/trees; `kubejs/exported/bee_nests.json` lists the biomes you flew over.
 - [ ] **BN-03 missing biome gets nests:** in a tuned biome that had none (Birch Forest, Dark Forest, Taiga) ->

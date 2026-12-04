@@ -103,6 +103,10 @@ expect Successfully filled 9 block
 # state readout (judge-13, 2026-11-18): r1118 replaced 0 mulch at moisture=1 and recorded no state
 > cdevtest state -31 -61 -20
 > cdevtest state -30 -61 -19
-> fill -32 -61 -21 -30 -61 -19 minecraft:stone replace immersive_weathering:mulch_block[moisture=1]
+# 2026-12-04 r1204g1 bf: the state lines of r1204g1 read mulch_block[moisture=7] (soaked, like farmland), so the old replace at moisture=1 filled 0; replace and expect moisture=7
+> fill -32 -61 -21 -30 -61 -19 minecraft:stone replace immersive_weathering:mulch_block[moisture=7]
 > gamerule randomTickSpeed 3
-look second "filled 9" = mulch soaked (moisture=1); if 0, the mulch property value differs: record the mulch state
+expect verb=state pos=-31,-61,-20 state="?immersive_weathering:mulch_block\[moisture=7\]
+expect verb=state pos=-30,-61,-19 state="?immersive_weathering:mulch_block\[moisture=7\]
+count Successfully filled 9 block >= 6
+look second "filled 9" = mulch soaked (moisture=7, like the farmland); if 0, the mulch state differs: record it

@@ -330,12 +330,12 @@ any more (TODO `alcohol/vineryport #8`).
 - [ ] ~~**VN-08 Barrel hopper:**~~ retired 2026-10-20: 1.3.10 behavior; the port refuses junk, see VB-94.
 
 **Growing**
-- [ ] **VN-09 Stem pair:** place a stem with 2+ in hand on grass -> 2-high stem, 2 used. Red seeds on the lower stem are refused; on the upper stem they plant.
+- [x] **VN-09 Stem pair:** place a stem with 2+ in hand on grass -> 2-high stem, 2 used. Red seeds on the lower stem are refused; on the upper stem they plant. *2026-12-04 scratch server PASSED (r1204, SQ-W2G-13).*
 - [ ] **VN-10 Stem harvest:** grow to stage 4 -> right-click drops 3-4 grapes and the stem shows the stage-2 model. Shears on a planted stem drop the seed back and keep full durability.
 - [ ] **VN-11 Stem seed loss:** break a planted stem by hand -> no seed drops.
 - [ ] **VN-12 Taiga seed on stem:** taiga seeds on an upper stem with no podzol, coarse dirt or grass nearby -> plants and grows.
-- [ ] **VN-13 Lattice bone meal:** (rewritten 2026-11-16) jungle seeds on a single lattice -> bone meal grows it (stage 1 -> 2 -> 3); a stacked lattice the same; an empty lattice takes none. Bone meal on an upper stem with no stem below still does nothing.
-- [ ] **VN-14 Taiga bush grass:** taiga seeds on dirt with only grass blocks nearby (no podzol or coarse dirt) -> it can be planted.
+- [x] **VN-13 Lattice bone meal:** (rewritten 2026-11-16) jungle seeds on a single lattice -> bone meal grows it (stage 1 -> 2 -> 3); a stacked lattice the same; an empty lattice takes none. Bone meal on an upper stem with no stem below still does nothing. *2026-12-04 scratch server PASSED (r1204, SQ-W2G-13).*
+- [x] **VN-14 Taiga bush grass:** taiga seeds on dirt with only grass blocks nearby (no podzol or coarse dirt) -> it can be planted. *2026-12-04 scratch server PASSED (r1204, SQ-W2G-13).*
 - [ ] **VN-15 Savanna light:** savanna seeds under a 1-block roof at night with no torches -> can't be planted.
 - [ ] **VN-16 Bush seed drop:** break a stage-1 bush -> nothing. Break a stage-3 bush -> 1 seed.
 - [ ] **VN-17 Sterilized vine:** shear a jungle grape vine -> it stops ripening and spreading (watch several minutes). Shear again -> it resumes.

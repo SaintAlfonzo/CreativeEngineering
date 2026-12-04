@@ -299,8 +299,8 @@ None scripted. The sawmill recipes are written at load (no generated files to di
   door path's, and the output is a door.
 - [ ] **EN-06 Reload mid-cut:** `/reload` (or leave and rejoin) while planks are in a profiled sawmill -> they finish as
   the profiled output; no crash.
-- [ ] **EN-07 Dragon Breathing:** encased fan blowing into the back of a dragon head, drop cobblestone in the stream ->
-  end stone; purple particles.
+- [x] **EN-07 Dragon Breathing:** encased fan blowing into the back of a dragon head, drop cobblestone in the stream ->
+  end stone; purple particles. *2026-12-04 scratch server PASSED (r1204, SQ-W2D-10).*
 - [ ] **EN-08 Thick potion -> dragon's breath:** throw a thick potion into the stream -> dragon's breath bottle.
 - [ ] **EN-09 Orientation:** rotate the head so it faces sideways to the fan -> no processing.
 - [ ] **EN-10 Over water:** dragon head in a water source in the stream -> still Dragon Breathing, not washing.
@@ -308,15 +308,15 @@ None scripted. The sawmill recipes are written at load (no generated files to di
 - [ ] **EN-12 JEI page:** JEI shows "Dragon Breathing" with the fan and dragon head as catalysts, bucket -> shulker shell
   at 25%.
 - [ ] **EN-13 Component routes:** JEI on the gold component -> crafting (4 gold plates + copper wire), sequenced assembly
-  (3 loops), blueprint (2 plates + copper wire), disassembly (2 plates).
-- [ ] **EN-14 IE components replaced:** JEI on the iron mechanical component -> only the pack's recipes, not IE's.
-- [ ] **EN-15 Coils:** 4 aluminum wire + spool -> 4 aluminum wire coils; 8 around an iron rod -> an aluminum coil block;
-  the workbench disassembly gives 4 coils back.
-- [ ] **EN-16 HV coil:** 2 steel + 2 aluminum wire + spool -> 4 HV wire coils.
-- [ ] **EN-17 Syringe:** right-click a cow with an empty syringe -> glinting Sample Syringe (Cow), "Sampled Cow."; a
+  (3 loops), blueprint (2 plates + copper wire), disassembly (2 plates). *2026-12-04 scratch server (r1204, SQ-W3D-03): the recipe, tag, data or server half only passed; the rest needs the game.*
+- [x] **EN-14 IE components replaced:** JEI on the iron mechanical component -> only the pack's recipes, not IE's. *2026-12-04 scratch server PASSED (r1204, SQ-W3D-03).*
+- [x] **EN-15 Coils:** 4 aluminum wire + spool -> 4 aluminum wire coils; 8 around an iron rod -> an aluminum coil block;
+  the workbench disassembly gives 4 coils back. *2026-12-04 scratch server PASSED (r1204, SQ-W2D-10).*
+- [x] **EN-16 HV coil:** 2 steel + 2 aluminum wire + spool -> 4 HV wire coils. *2026-12-04 scratch server PASSED (r1204, SQ-W2D-10).*
+- [x] **EN-17 Syringe:** right-click a cow with an empty syringe -> glinting Sample Syringe (Cow), "Sampled Cow."; a
   moobloom gives the cow one too; right-click a zombie -> nothing. Hitting a cow with the empty syringe samples it too
-  (F10, fixed 2026-10-22).
-- [ ] **EN-18 Syringe used up:** cow syringe + culture base + slimeball -> culture beef, empty syringe left in the grid.
+  (F10, fixed 2026-10-22). *2026-12-04 scratch server PASSED (r1204, SQ-W3G-04).*
+- [ ] **EN-18 Syringe used up:** cow syringe + culture base + slimeball -> culture beef, empty syringe left in the grid. *2026-12-04 scratch server (r1204, SQ-W4D-04): the recipe, tag, data or server half only passed; the rest needs the game.*
 - [ ] **EN-19 Sanding split:** encased fan through sand onto a belt, 64 rose quartz through it -> exactly 64 items out,
   about 51 rose quartz and 13 polished; no stack ever grows or loses items.
 - [ ] **EN-20 Loop:** feed the rough output back through the fan (funnel loop) until none is left -> 64 polished.

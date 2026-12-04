@@ -324,8 +324,8 @@ Copper pot and cups
   the slot full of another item the pot does not start the meal; breaking the pot drops it. A pot placed with `-01` and
   holding items keeps them after the swap. With `remainderBuffer = false` leftovers fly out as before. Single player:
   R on a soup cup in JEI opens the Copper Pot recipe that serves it.
-- [ ] **MND-19:** (I7) The Copper Pot cooks on the pack's heat sources the FD pot uses (campfire, lit oven below), and not
-  on an unlit oven.
+- [x] **MND-19:** (I7) The Copper Pot cooks on the pack's heat sources the FD pot uses (campfire, lit oven below), and not
+  on an unlit oven. *2026-12-04 scratch server PASSED (r1204, SQ-W2FP-08).*
 - [ ] **MND-17:** Cups stack to 64 (empty, water, milk, powder snow; soup cups 32 by the pack's stack policy [upstream 16]). With a stack of 5 powder snow cups: place one, the other 4 stay and an empty cup lands in the inventory. A stack of water cups emptied on the ground and filled at a cauldron keeps the rest of the stack. A stack of milk cups drinks one at a time and returns empty cups. The craft: 3 copper ingots (`X X` over ` X `) makes a Copper Cup.
 
 Food and feasts
@@ -353,7 +353,7 @@ Drops and worldgen
 - [ ] **MND-42:** (members #51) `latest.log` / `logs/kubejs/server.log` after a `/reload`: `[loot-drops] 27 drop pools and 2
   shared entries in N tables` (17 Miner's pools, 9 Creative Delight pools moved into the engine, the cachalot blubber rule), no `[loot-drops]` warning, no `miners_delight` loot modifier error; `/loot spawn ~ ~ ~
   loot minecraft:entities/bat` and `.../entities/spider` give nothing Miner's (no killer, no knife), and
-  `/loot spawn ~ ~ ~ kill @e[type=spider,limit=1]` while holding a knife gives arthropods.
+  `/loot spawn ~ ~ ~ kill @e[type=spider,limit=1]` while holding a knife gives arthropods. *2026-12-04 scratch server (r1204, SQ-W3D-13): the recipe, tag, data or server half only passed; the rest needs the game.*
 - [ ] **MND-34:** (I5) `/loottuning` (or the log) lists the cave carrot crate pack; `/loot spawn` on a table with cave carrots (Miner's `chests/md_abandoned_mineshaft`) sometimes gives Cave Carrot Crates instead.
 
 Review (decides the drops)

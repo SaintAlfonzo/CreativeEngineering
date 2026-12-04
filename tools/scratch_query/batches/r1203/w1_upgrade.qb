@@ -11,7 +11,9 @@
 @@prep toml hearthandharvest-common.toml crow spawnRadius 0
 @@prep toml creativedelight-common.toml members enders_additions false
 @@prep toml enders_additions-common.toml growth chorusflameGrowthSlow 0.05
+@@prep boot=2: run rm -rf "$OUT/config_b1" && cp -r config "$OUT/config_b1"
 @@prep boot=2: modset pack
+@@prep boot=2: run cp "$OUT/config_b1/creativedelight-common.toml" "$OUT/config_b1/enders_additions-common.toml" config/ && rm -f config/endersadditions-common.toml; ls config | grep -E "creativedelight|enders"
 
 ## SQ-RFX-34a | boot 1 (1.2.02): Ender's plants and items placed, member switch off in the config
 @group A

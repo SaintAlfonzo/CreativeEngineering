@@ -1834,14 +1834,14 @@ at Canned Goods' beetroot can any more (it was the fallback until 2026-10-21).
   3 hunger with no Resistance. Pumpkin: 3 slices + sugar -> Canned Pumpkin (3 servings).
 - [ ] **CP-10 hazard cans:** craft Canned Pufferfishs (8 pufferfish) and eat a serving -> hunger, poison and nausea from
   Canned Goods; one Canned Tough Jerky serving -> hunger. Effects apply once per serving, not twice.
-- [ ] **CP-11 pie filling:** 4 Apple Pie Slices -> Canned Apple Pie Filling; filling + Pie Crust -> Apple Pie. 4 Durian
-  Pies -> Canned Durian Pie Filling (no pie recipe).
-- [ ] **CP-12 feast:** a placed-feast item (Roast Chicken block item) + can -> Canned Roast Chicken (6 servings);
-  Stuffed Hoglin -> Canned Hoglin Feast.
-- [ ] **CP-13 drinks:** 4 Honey Bottles -> Canned Honey Bottles, 4 glass bottles back; 4 Milk Buckets -> Canned Powdered
-  Milk, 4 buckets back; eating a serving with any effect active clears it.
-- [ ] **CP-14 chorus:** Canned Chorus Fruit (3 chorus fruit) teleports on each serving; Canned Ancient Fruit uses the
-  apple sprite.
+- [x] **CP-11 pie filling:** 4 Apple Pie Slices -> Canned Apple Pie Filling; filling + Pie Crust -> Apple Pie. 4 Durian
+  Pies -> Canned Durian Pie Filling (no pie recipe). *2026-12-04 scratch server PASSED (r1204, SQ-W2D-11).*
+- [x] **CP-12 feast:** a placed-feast item (Roast Chicken block item) + can -> Canned Roast Chicken (6 servings);
+  Stuffed Hoglin -> Canned Hoglin Feast. *2026-12-04 scratch server PASSED (r1204, SQ-W2D-11).*
+- [x] **CP-13 drinks:** 4 Honey Bottles -> Canned Honey Bottles, 4 glass bottles back; 4 Milk Buckets -> Canned Powdered
+  Milk, 4 buckets back; eating a serving with any effect active clears it. *2026-12-04 scratch server PASSED (r1204, SQ-W2D-11).*
+- [x] **CP-14 chorus:** Canned Chorus Fruit (3 chorus fruit) teleports on each serving; Canned Ancient Fruit uses the
+  apple sprite. *2026-12-04 scratch server PASSED (r1204, SQ-W2D-11).*
 - [ ] **CP-15 corn:** (values and recipes: scratch server PASSED 2026-10-22, SQ-OF-02, SQ-OF-04; crafting: in game) 6 maize, or 4 + salt -> Canned Corn (2 servings); corn kernels make no can. A knife cuts 1 maize
   into 4 kernels.
 - [ ] **CP-16 cheese:** (values and recipes: scratch server PASSED 2026-10-22, SQ-OF-01; the pot run: in game) 4 Flaxen Cheese Wedges in a heated Cooking Pot with an empty can in the container slot -> Canned
@@ -1866,18 +1866,18 @@ at Canned Goods' beetroot can any more (it was the fallback until 2026-10-21).
   recipe; filling + crust in a basin under a mixer, in a mechanical crafter, or in an IE Assembler makes nothing. In a
   crafting terminal with the player's inventory (AE2) the recipe works. Canning recipes (empty can + food) still run in
   the mixer.
-- [ ] **CP-25 dough:** 8 Create dough + can -> Canned Dough (8 servings, not edible, servings bar after a craft uses one).
+- [x] **CP-25 dough:** 8 Create dough + can -> Canned Dough (8 servings, not edible, servings bar after a craft uses one). *2026-12-04 scratch server PASSED (r1204, SQ-W2D-11).*
 - [ ] **CP-26 sweet berry pie:** (recipes and can values: scratch server PASSED 2026-10-22; names: in game) 4 Slice of Sweet Berry Pie + can -> Canned Sweet Berry Pie Filling (4 servings, 3 hunger,
   Speed 30 s); full can + pie crust -> Sweet Berry Pie by hand and in the oven (OV-32).
 - [ ] **CP-27 Veggies raw cans:** 5 Broccoli + can -> Canned Broccoli; 2 Cauliflower or 2 Cauliflower Florets + can ->
   Canned Cauliflower; 3 Zucchini or Zucchini Slices -> Canned Zucchini; Sweet Potato and Turnip as broccoli. Each also
   has a `_salt` and a `_vinegar` recipe: 3 + additive (cauliflower 1 + additive, zucchini 2 + additive).
-- [ ] **CP-28 Veggies cooked, bread, salads, soups, pastas:** 6 Baked Sweet Potato / Roasted Zucchini / Roasted
+- [x] **CP-28 Veggies cooked, bread, salads, soups, pastas:** 6 Baked Sweet Potato / Roasted Zucchini / Roasted
   Cauliflower Florets + can; Cauliflower Bread, Garlic Bread, Mhadjeb (6); the 4 salads (6, or 5 + vinegar); the 5 soups
-  (6, or 3 + broth); Pasta with Broccoli and Potato Noodles (2). Values as can_parity 4.3.
-- [ ] **CP-29 sweet potato pie filling:** 4 Sweet Potato Pie Slices + can -> Canned Sweet Potato Pie Filling; 2 Baked
+  (6, or 3 + broth); Pasta with Broccoli and Potato Noodles (2). Values as can_parity 4.3. *2026-12-04 scratch server PASSED (r1204, SQ-W2D-11).*
+- [x] **CP-29 sweet potato pie filling:** 4 Sweet Potato Pie Slices + can -> Canned Sweet Potato Pie Filling; 2 Baked
   Sweet Potato + 2 sugar + can in the Cooking Pot -> the filling; full filling + Pie Crust -> Sweet Potato Pie by hand
-  and in the oven.
+  and in the oven. *2026-12-04 scratch server PASSED (r1204, SQ-W2D-11).*
 - [ ] **CP-30 vinegar additive:** JEI on Vinegar Bottle shows a `_vinegar` can recipe for Canned Carrot, Canned Apple,
   Canned Raw Beef, Canned Raw Cod and Canned Mixed Salad. Since 2026-11-02 the Vinegar Bottle is merged into the Vinegar Jar: the recipes take the jar (scratch SQ-VNG-01, -02, deep scan 2026-11-02).
 - [ ] **CP-31 Vintage cans (after `/dumpfood` with Vintage loaded, `gen_can_types.py`, restart):** the 16 Vintage cans

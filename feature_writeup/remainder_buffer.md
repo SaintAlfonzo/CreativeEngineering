@@ -377,20 +377,20 @@ SRG-named jar in game, Create Central Kitchen alongside.
 In Creative Common 1.0.7 and later (pack 1.0.7, DEPLOYED 2026-10-18).
 
 - [ ] **RB-01 Pot recycle:** hot cocoa with a milk bottle. Nothing on the ground; the cocoa comes out plated.
-- [ ] **RB-02 Pot bucket:** a milk-bucket recipe. The bucket is in a leftover slot (right of the output).
+- [x] **RB-02 Pot bucket:** a milk-bucket recipe. The bucket is in a leftover slot (right of the output). *2026-12-04 scratch server PASSED (r1204, SQ-W2FP-12).*
 - [ ] **RB-03 Kettle:** strong green tea, then strong melon juice. One bottle plates the drink, one is in a leftover
   slot. Also: with `remainderBuffer = false`, count what stock throws for melon juice + honey (code says 2,
   cooking.md says 1).
-- [ ] **RB-04 Stall:** fill both slots with different items, then cook something with a third kind of leftover:
-  the station waits; take one out and it resumes.
+- [x] **RB-04 Stall:** fill both slots with different items, then cook something with a third kind of leftover:
+  the station waits; take one out and it resumes. *2026-12-04 scratch server PASSED (r1204, SQ-W2FP-12).*
 - [ ] **RB-05 Automation:** a hopper under the pot pulls meals, then leftovers; a hopper into the side still feeds
   bowls to the container slot.
 - [ ] **RB-06 Break:** a player breaking the pot or kettle keeps the leftovers in the dropped item (`[qol] cookwareKeepContents`, on, QoL-8, kitchen.md 2.12; SQ-FCB-09); the oven is not under QoL-8 and drops its leftovers.
 - [ ] **RB-07 GUI:** the two slot frames show right of the output on pot, kettle and oven; nothing can be placed in
   them; shift-click moves to the inventory. The pot and kettle recipe books still open and shift the GUI correctly.
-- [ ] **RB-08 Save:** save, quit, reload: leftovers kept.
+- [x] **RB-08 Save:** save, quit, reload: leftovers kept. *2026-12-04 scratch server PASSED (r1204, SQ-W2FP-12).*
 - [ ] **RB-09 CCK:** Create Central Kitchen's blaze stove under the pot and kettle still signals.
-- [ ] **RB-10 Oven:** a baking recipe with a milk bottle (muffin): bottle in a leftover slot.
+- [x] **RB-10 Oven:** a baking recipe with a milk bottle (muffin): bottle in a leftover slot. *2026-12-04 scratch server PASSED (r1204, SQ-W2FP-08).*
 - [ ] **RB-11 Server:** the same on a dedicated server with a client (slots sync, shift-click works).
 - [ ] **RB-12 Oven leftovers stay visible:** (Creative Common 1.1.01) bake blueberry muffins (milk bottle) with the GUI
   open, take the muffins out: the bottle stays in the leftover slot. Close and reopen: still there. Take it with a

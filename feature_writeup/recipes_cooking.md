@@ -422,32 +422,32 @@ None.
   logs) and Nether's Delight's nether brick smoker; no vanilla cobblestone recipe.
 - [ ] **RC-02 Cake (F2):** (recipe level: SQ-RCO-02) JEI `minecraft:cake` -> oven (cake base + 3 frosting, or + 2 frosting + red berry), the same
   two by hand from a baked cake base, and 7 cake slices -> cake; no vanilla, FD milk-bottle, Neapolitan or Create grid cake.
-- [ ] **RC-03 One flour:** JEI wheat flour -> only Create's; tmted's flour absent from recipes.
-- [ ] **RC-04 Flour machines:** IE crusher on a hay bale -> 18 flour; crushing wheels -> 13-15.
-- [ ] **RC-05 Dough:** 3 flour + an egg -> 6 dough; Bottler with water on a flour pile -> dough block.
-- [ ] **RC-06 Bread block:** smoke a dough block -> bread block; saw -> 16 bread.
-- [ ] **RC-07 Sourdough:** heated mixer, 8 dough + 500 mB yeast culture -> 8 sourdough.
-- [ ] **RC-08 Tomato sauce:** squeezer on a tomato -> 250 mB; Bottler into a bowl -> tomato sauce.
-- [ ] **RC-09 Sugar tag:** a recipe asking for sugar accepts another `#forge:sugar` item.
-- [ ] **RC-10 Assembly meal:** bacon and eggs by sequenced assembly on a bowl -> 1 after 2 loops.
-- [ ] **RC-11 Golden carrot:** arc furnace, carrot + 3 gold nuggets -> golden carrot.
-- [ ] **RC-12 Enchanted golden apple:** assembly on a golden apple, 4 loops -> enchanted golden apple.
-- [ ] **RC-13 Ruby chocolate:** heated mixer with milk, dragon's breath, cocoa beans, sugar -> 250 mB ruby chocolate.
+- [x] **RC-03 One flour:** JEI wheat flour -> only Create's; tmted's flour absent from recipes. *2026-12-04 scratch server PASSED (r1204, SQ-W4D-03).*
+- [x] **RC-04 Flour machines:** IE crusher on a hay bale -> 18 flour; crushing wheels -> 13-15. *2026-12-04 scratch server PASSED (r1204, SQ-W2FR-01).*
+- [x] **RC-05 Dough:** 3 flour + an egg -> 6 dough; Bottler with water on a flour pile -> dough block. *2026-12-04 scratch server PASSED (r1204, SQ-W2FR-01).*
+- [x] **RC-06 Bread block:** smoke a dough block -> bread block; saw -> 16 bread. *2026-12-04 scratch server PASSED (r1204, SQ-W2FR-01).*
+- [x] **RC-07 Sourdough:** heated mixer, 8 dough + 500 mB yeast culture -> 8 sourdough. *2026-12-04 scratch server PASSED (r1204, SQ-W2FR-01).*
+- [x] **RC-08 Tomato sauce:** squeezer on a tomato -> 250 mB; Bottler into a bowl -> tomato sauce. *2026-12-04 scratch server PASSED (r1204, SQ-W2FR-01).*
+- [x] **RC-09 Sugar tag:** a recipe asking for sugar accepts another `#forge:sugar` item. *2026-12-04 scratch server PASSED (r1204, SQ-W2FR-01).*
+- [x] **RC-10 Assembly meal:** bacon and eggs by sequenced assembly on a bowl -> 1 after 2 loops. *2026-12-04 scratch server PASSED (r1204, SQ-W2FR-01).*
+- [x] **RC-11 Golden carrot:** arc furnace, carrot + 3 gold nuggets -> golden carrot. *2026-12-04 scratch server PASSED (r1204, SQ-W2FR-01).*
+- [x] **RC-12 Enchanted golden apple:** assembly on a golden apple, 4 loops -> enchanted golden apple. *2026-12-04 scratch server PASSED (r1204, SQ-W2FR-01).*
+- [x] **RC-13 Ruby chocolate:** heated mixer with milk, dragon's breath, cocoa beans, sugar -> 250 mB ruby chocolate. *2026-12-04 scratch server PASSED (r1204, SQ-W2FR-01).*
 - [ ] **RC-15 Cornmeal item:** (tag: scratch server PASSED 2026-10-22, SQ-OF-04; name and texture: in game) shows as "Cornmeal" with the yellow flour texture; in `#forge:flour/corn`.
 - [ ] **RC-16 Cornmeal machines:** (knife, IE crusher, PNC recipes, Corn Delight ids gone: scratch server PASSED 2026-10-22, SQ-OF-04; crushing wheels, millstone, JEI: in game) crushing wheels on corn give 1-2 cornmeal and sometimes a kernel; the millstone
   gives the same (from the 2026-10-20 change; on 1.0.9 it may take no corn); a knife on corn gives 2 kernels and no straw; IE crusher on corn -> 2 cornmeal (+ kernel half the time), on a crate
   -> 18; PNC pressure chamber 4 kernels -> 3. JEI shows no Corn Delight corn -> kernels IE crusher recipe.
 - [ ] **RC-17 Corn recipes:** (recipe level: scratch server PASSED 2026-10-22, SQ-OF-04, no raw tortilla or batter recipe takes corn; crafting and washing: in game) raw tortilla and cornbread batter need cornmeal (corn no longer works); splashing corn
   gives nothing, washing cornmeal gives a raw tortilla; pancakes accept cornmeal.
-- [ ] **RC-18 Pie crust:** milk bucket (and a milk bottle) in a bowl of 3 flour -> 2 crusts, bucket returned; works with
-  cornmeal; compacting 3 flour + 250 mB milk -> 2; 3 flour + egg still makes 6 dough.
-- [ ] **RC-19 Grinding mirrors:** JEI cornmeal: crushing wheels, Millstone and a mortar and pestle craft for corn,
-  crate, kernels (3 -> 1) and kernel bag; JEI wheat flour: the hay bale on the Millstone and on the mortar (-> 13).
-- [ ] **RC-53 Tortilla water:** 3 cornmeal over a water bottle -> 3 raw tortillas and a glass bottle back; over a
-  water bucket -> 3 and the bucket back. Bottler: cornmeal + 250 mB water -> 1 raw tortilla.
-- [ ] **RC-54 Cornmeal mortar and washing:** 2 corn or 2 wild corn + mortar -> 3 cornmeal (1 corn: no recipe), mortar
+- [x] **RC-18 Pie crust:** milk bucket (and a milk bottle) in a bowl of 3 flour -> 2 crusts, bucket returned; works with
+  cornmeal; compacting 3 flour + 250 mB milk -> 2; 3 flour + egg still makes 6 dough. *2026-12-04 scratch server PASSED (r1204, SQ-W2FR-02).*
+- [x] **RC-19 Grinding mirrors:** JEI cornmeal: crushing wheels, Millstone and a mortar and pestle craft for corn,
+  crate, kernels (3 -> 1) and kernel bag; JEI wheat flour: the hay bale on the Millstone and on the mortar (-> 13). *2026-12-04 scratch server PASSED (r1204, SQ-W3D-04).*
+- [x] **RC-53 Tortilla water:** 3 cornmeal over a water bottle -> 3 raw tortillas and a glass bottle back; over a
+  water bucket -> 3 and the bucket back. Bottler: cornmeal + 250 mB water -> 1 raw tortilla. *2026-12-04 scratch server PASSED (r1204, SQ-W2FR-02).*
+- [x] **RC-54 Cornmeal mortar and washing:** 2 corn or 2 wild corn + mortar -> 3 cornmeal (1 corn: no recipe), mortar
   back with 1 damage; a corn crate or kernel bag + mortar: no recipe; cornmeal through a fan in water -> raw tortillas
-  1:1; wild corn on crushing wheels and the Millstone -> 1-2 cornmeal, sometimes a kernel.
+  1:1; wild corn on crushing wheels and the Millstone -> 1-2 cornmeal, sometimes a kernel. *2026-12-04 scratch server PASSED (r1204, SQ-W2FR-02).*
 - [ ] **RC-55 Heatless meals:** (recipe level: scratch server PASSED 2026-10-22, SQ-OF-07; crafting and JEI: in game) JEI shows the shapeless routes for vegetable soup, vegetable noodles, ratatouille and
   corn soup; each crafts by hand; the same items in a basin under an unheated mixer do nothing.
 - [ ] **RC-56 Cooked inputs:** (recipe level: scratch server PASSED 2026-10-22, SQ-OF-07; crafting and JEI: in game) fried rice, baked cod stew, chicken soup and mushroom rice need the cooked ingredients
@@ -515,11 +515,11 @@ None.
   solution spout step; run it on a pie crust -> quiche. No KubeJS errors for cooking.js in `logs/kubejs/server.log`.
 - [ ] **RC-78 Frosting fluid:** (fluid, tag and ids: scratch server PASSED 2026-10-22, SQ-FL-02; client: the machine runs, JEI) heated basin sugar + 250 mB milk -> 500 mB frosting; compactor over a basin with
   250 mB -> 1 Frosting item; spout 750 mB on a Baked Cake Base -> Cake. JEI lists the Frosting fluid next to the item.
-- [ ] **RC-14 Cultivated beef:** cow sample syringe + culture base + slime ball -> beef culture; heated mixer with diluted
-  bone meal and plant oil -> 3; knife -> 4 raw beef.
+- [x] **RC-14 Cultivated beef:** cow sample syringe + culture base + slime ball -> beef culture; heated mixer with diluted
+  bone meal and plant oil -> 3; knife -> 4 raw beef. *2026-12-04 scratch server PASSED (r1204, SQ-W2FR-01).*
 - [ ] **RC-82 Culture in the cooking pot:** JEI beef culture -> U: a cooking pot recipe beef culture + bone meal +
   cooking oil -> 3 beef cultures (`creativedelight:farmersdelightcooking/beef_culture_cooking`); same for the other 6
-  cultures. Cook one on a lit stove -> 3 cultures.
+  cultures. Cook one on a lit stove -> 3 cultures. *2026-12-04 scratch server (r1204, SQ-W3D-04): the recipe, tag, data or server half only passed; the rest needs the game.*
 - [ ] **RC-79 Orange and lemon jam from slices (reworked 2026-11-02):** JEI orange jam -> R: the pot recipe cycles
   Orange / Orange Slice in both fruit slots (mason jar container), no separate 4-slice recipe; the heated mixing recipe
   the same. Lemon jam: both lemon slots cycle Lemon / Lemon Slice, the extra Lemon Slice slot stays; no 5-slice recipe.
@@ -547,8 +547,8 @@ None.
   A Supplementaries jar fills from it.
 - [ ] **RC-174 Relish is an ingredient:** (tags: scratch server PASSED r1031, SQ-BJ-03) `/kubejs hand` on a Relish Jar: in `#creativedelight:food_type/ingredient`,
   not in `#forge:jam_jars` or `#vintagedelight:savory_jam`; the Pickling Jar's jam -> vinegar recipe does not accept it.
-- [ ] **RC-175 PB and J takes any jam:** grid bread + nut mash bottle + a Fruits Delight jam, or a grape / cherry jam
-  jar -> PB and J; the jar comes back as an empty mason jar.
+- [x] **RC-175 PB and J takes any jam:** grid bread + nut mash bottle + a Fruits Delight jam, or a grape / cherry jam
+  jar -> PB and J; the jar comes back as an empty mason jar. *2026-12-04 scratch server PASSED (r1204, SQ-W2FR-02).*
 - [ ] **RC-176 Bottle jams in mason jars:** (recipe level: scratch FAILED r1102b, SQ-PSU-06: the lemon and orange jam-from-slices pot recipes still took a glass bottle; FIXED 2026-11-02 by removing them, slices now go in Fruits Delight's own recipes, RC-79; rerun SQ-PSU-06) eat a Fruits Delight jam and Upgrade Aquatic's mulberry jam: an empty mason
   jar comes back. JEI: the jam's pot recipe shows the mason jar as container; Spout filling takes a mason jar; Item Drain
   gives one back. A jam block crafted back to jams takes mason jars.
@@ -572,9 +572,9 @@ None.
 - [ ] **RC-183 Create jams:** (SQ-PJL-04) Spout an Empty Mason Jar with 125 mB cherry jam -> Cherry Jam Jar, drain it back;
   compact 1000 mB -> jam block; heated Mixer: 4 cherries, sugar, Lemon Slice, 100 mB water -> 125 mB jam; slime ball + 125 mB
   jam -> 125 mB melted jello; bowl + 125 mB melted jello -> Cherry Jello. Mulberry uses Create Central Kitchen's jam fluid.
-- [ ] **RC-184 Placed jams are mason jars:** (in game) sneak-place a Fruits Delight Apple Jam: a Vintage mason jar with the
+- [x] **RC-184 Placed jams are mason jars:** (in game) sneak-place a Fruits Delight Apple Jam: a Vintage mason jar with the
   apple interior; use more Apple Jam on it up to 4; break it: the Apple Jams drop; a plain click still eats the jam.
-  The new jars, apple sauce, nut mash, relish, vinegar and pepper jam jars show the new art in hand and placed.
+  The new jars, apple sauce, nut mash, relish, vinegar and pepper jam jars show the new art in hand and placed. *2026-12-04 scratch server PASSED (r1204, SQ-W2FP-05).*
 - [ ] **RC-185 Nut milk jar and one-bottle jars:** (SQ-PJL-05) pot 2 peanuts + sugar in an Empty Mason Jar -> Nut Milk Jar;
   bottle + empty jar <-> jar + glass bottle 1 to 1; drinking it removes one curable effect and leaves the jar.
   Supplementaries jar: one Cherry Jam Jar fills one unit of the jar's contents [3].

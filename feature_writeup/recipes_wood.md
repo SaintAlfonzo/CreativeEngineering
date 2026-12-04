@@ -226,19 +226,19 @@ None.
 
 ## 7. In-game test suite
 
-- [ ] **RW-01 Saw bark:** an oak log on the Create saw -> stripped oak log, about half the time oak bark.
-- [ ] **RW-02 Cutting board:** a spruce wood on the cutting board with an axe -> stripped spruce wood + spruce bark 3 times
-  in 4.
+- [x] **RW-01 Saw bark:** an oak log on the Create saw -> stripped oak log, about half the time oak bark. *2026-12-04 scratch server PASSED (r1204, SQ-W2D-09).*
+- [x] **RW-02 Cutting board:** a spruce wood on the cutting board with an axe -> stripped spruce wood + spruce bark 3 times
+  in 4. *2026-12-04 scratch server PASSED (r1204, SQ-W2D-09).*
 - [ ] **RW-03 IE crusher (F1):** an oak log -> note 2 or 3 sawdust; oak planks -> note whether accepted.
-- [ ] **RW-04 Crushing wheels:** 10 planks -> about 15 sawdust; a millstone takes them too.
-- [ ] **RW-05 Reattach:** mangrove bark + stripped mangrove log -> mangrove log; oak bark + stripped oak log -> nothing.
-- [ ] **RW-06 Creosote sawdust:** spout 250 mB creosote on sawdust -> creosote sawdust; mix 4 + 4 -> 6 wood pellets.
-- [ ] **RW-07 Soils:** mixer recipe for compost and fertile soil ×6 -> as 2.3.
+- [x] **RW-04 Crushing wheels:** 10 planks -> about 15 sawdust; a millstone takes them too. *2026-12-04 scratch server PASSED (r1204, SQ-W4D-03).*
+- [x] **RW-05 Reattach:** mangrove bark + stripped mangrove log -> mangrove log; oak bark + stripped oak log -> nothing. *2026-12-04 scratch server PASSED (r1204, SQ-W2D-09).*
+- [x] **RW-06 Creosote sawdust:** spout 250 mB creosote on sawdust -> creosote sawdust; mix 4 + 4 -> 6 wood pellets. *2026-12-04 scratch server PASSED (r1204, SQ-W2D-09).*
+- [x] **RW-07 Soils:** mixer recipe for compost and fertile soil ×6 -> as 2.3. *2026-12-04 scratch server PASSED (r1204, SQ-W2D-09).*
 - [ ] **RW-32 One stripped-log sawmill recipe (F4):** JEI on a stripped oak or mangrove log in the IE sawmill -> one recipe (6 planks + wood dust), not two (SQ-RW-32).
 - [ ] **RW-31 Rich soil to fertile soil:** 3 Rich Soil anywhere in the crafting grid -> 1 Fertile Soil; JEI shows it beside the mulch recipes.
-- [ ] **RW-08 Saw shapes:** blossom planks on the saw with a filter -> each shape in JEI, slabs ×2.
-- [ ] **RW-09 Soot:** scrape a dirty brick chimney with an axe 20 times -> about 15 soot.
-- [ ] **RW-10 Torch:** animal fat over a stick -> 12 torches.
+- [x] **RW-08 Saw shapes:** blossom planks on the saw with a filter -> each shape in JEI, slabs ×2. *2026-12-04 scratch server PASSED (r1204, SQ-W3D-03).*
+- [x] **RW-09 Soot:** scrape a dirty brick chimney with an axe 20 times -> about 15 soot. *2026-12-04 scratch server PASSED (r1204, SQ-W2D-09).*
+- [x] **RW-10 Torch:** animal fat over a stick -> 12 torches. *2026-12-04 scratch server PASSED (r1204, SQ-W2D-09).*
 - [ ] **RW-15 River set gone [game: JEI and names; the startup log lines: scratch server PASSED 2026-10-22, SQ-RW-00, 92 purged, no recipe makes one]:** JEI search `river` -> only Mulberry Leaves, Mulberry Sapling, Pile of Mulberry Leaves,
   Mulberry Leaf Carpet, Mulberry Hedge, Mulberry Leaf Pile (IW); the hedge recipe takes river leaves over an oak log (x2).
   The startup log shows `[removedWoods] 1 woods merged into oak` and no `[item_dict] Missing` line for river or oak ids.

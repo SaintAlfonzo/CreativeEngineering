@@ -192,32 +192,32 @@ recipes)` with N > 0.
   untinted; a blank bucket's liquid is white.
 - [ ] **PB-02 Tooltip:** hover a strong regeneration lingering bucket -> "Regeneration II (0:22)" in blue (vanilla
   bottle wording); a blank bucket -> gray "No Effects".
-- [ ] **PB-03 Burst, regular:** right-click the ground with a Swiftness potion bucket -> one small cloud grows for under
-  2 s; standing in it gives Swiftness. The bucket becomes an empty bucket.
+- [x] **PB-03 Burst, regular:** right-click the ground with a Swiftness potion bucket -> one small cloud grows for under
+  2 s; standing in it gives Swiftness. The bucket becomes an empty bucket. *2026-12-04 scratch server PASSED (r1204, SQ-W4G-05).*
 - [ ] **PB-04 Dome:** lingering bucket on flat ground -> four stacked rings, widest at the bottom, the top ring about 1.5
   blocks up, fading after 5 s. Record how it looks (F7).
-- [ ] **PB-05 Full-length effects:** stand in a Swiftness (3:00) lingering bucket's cloud -> about 3:36 of Swiftness
-  (3:00 × 1.2), not 0:45.
-- [ ] **PB-06 Air click does nothing:** right-click the sky -> nothing, bucket kept.
-- [ ] **PB-07 Off hand:** bucket in the off hand, right-click a block -> nothing.
-- [ ] **PB-08 Creative keeps it:** in creative the bucket isn't used up.
-- [ ] **PB-09 Cooldown:** two clicks within a second -> the second does nothing.
-- [ ] **PB-10 Dispenser:** dispenser with a poison bucket, powered -> cloud in front of it; the dispenser now holds an
-  empty bucket.
-- [ ] **PB-11 Fill by hand:** crafting grid, empty bucket + 4 Potions of Swiftness -> Swiftness Potion Bucket, 4 glass
-  bottles left in the grid. 3 Swiftness + 1 Healing -> no result.
-- [ ] **PB-12 Tier must match:** empty bucket + 4 splash Swiftness -> splash bucket, not a regular one.
-- [ ] **PB-13 Drain by hand:** Swiftness bucket + 4 glass bottles -> 4 Potions of Swiftness, empty bucket left in the
-  grid.
-- [ ] **PB-14 Spout:** 1000 mB lingering Swiftness `create:potion`, Spout over an empty bucket on a depot -> lingering
-  Swiftness bucket.
-- [ ] **PB-15 Item Drain:** that bucket into an Item Drain -> 1000 mB lingering Swiftness + empty bucket.
-- [ ] **PB-16 IE Bottling:** Bottling Machine with 1000 mB `create:potion` and an empty bucket -> potion bucket.
+- [x] **PB-05 Full-length effects:** stand in a Swiftness (3:00) lingering bucket's cloud -> about 3:36 of Swiftness
+  (3:00 × 1.2), not 0:45. *2026-12-04 scratch server PASSED (r1204, SQ-W2E-11).*
+- [x] **PB-06 Air click does nothing:** right-click the sky -> nothing, bucket kept. *2026-12-04 scratch server PASSED (r1204, SQ-W4G-05).*
+- [x] **PB-07 Off hand:** bucket in the off hand, right-click a block -> nothing. *2026-12-04 scratch server PASSED (r1204, SQ-W4G-05).*
+- [x] **PB-08 Creative keeps it:** in creative the bucket isn't used up. *2026-12-04 scratch server PASSED (r1204, SQ-W4G-05).*
+- [x] **PB-09 Cooldown:** two clicks within a second -> the second does nothing. *2026-12-04 scratch server PASSED (r1204, SQ-W4G-05).*
+- [x] **PB-10 Dispenser:** dispenser with a poison bucket, powered -> cloud in front of it; the dispenser now holds an
+  empty bucket. *2026-12-04 scratch server PASSED (r1204, SQ-W2E-11).*
+- [x] **PB-11 Fill by hand:** crafting grid, empty bucket + 4 Potions of Swiftness -> Swiftness Potion Bucket, 4 glass
+  bottles left in the grid. 3 Swiftness + 1 Healing -> no result. *2026-12-04 scratch server PASSED (r1204, SQ-W2D-05).*
+- [x] **PB-12 Tier must match:** empty bucket + 4 splash Swiftness -> splash bucket, not a regular one. *2026-12-04 scratch server PASSED (r1204, SQ-W2D-05).*
+- [x] **PB-13 Drain by hand:** Swiftness bucket + 4 glass bottles -> 4 Potions of Swiftness, empty bucket left in the
+  grid. *2026-12-04 scratch server PASSED (r1204, SQ-W2D-05).*
+- [x] **PB-14 Spout:** 1000 mB lingering Swiftness `create:potion`, Spout over an empty bucket on a depot -> lingering
+  Swiftness bucket. *2026-12-04 scratch server PASSED (r1204, SQ-W2D-05).*
+- [x] **PB-15 Item Drain:** that bucket into an Item Drain -> 1000 mB lingering Swiftness + empty bucket. *2026-12-04 scratch server PASSED (r1204, SQ-W2D-05).*
+- [x] **PB-16 IE Bottling:** Bottling Machine with 1000 mB `create:potion` and an empty bucket -> potion bucket. *2026-12-04 scratch server PASSED (r1204, SQ-W2D-05).*
 - [ ] **PB-17 Bottle remainder:** vanilla tipped arrow craft (8 arrows + lingering potion) -> 8 tipped arrows and a glass
   bottle stays in the grid.
-- [ ] **PB-18 Bottler tipping:** Bottling Machine with lingering Poison `create:potion` and arrows -> Arrows of Poison, 20
-  mB each.
-- [ ] **PB-19 Spout tipping:** Spout with lingering Poison over arrows -> one tipped arrow per 25 mB.
+- [x] **PB-18 Bottler tipping:** Bottling Machine with lingering Poison `create:potion` and arrows -> Arrows of Poison, 20
+  mB each. *2026-12-04 scratch server PASSED (r1204, SQ-W2D-05).*
+- [x] **PB-19 Spout tipping:** Spout with lingering Poison over arrows -> one tipped arrow per 25 mB. *2026-12-04 scratch server PASSED (r1204, SQ-W2D-05).*
 - [ ] **PB-20 JEI:** look up Arrow of Poison -> crafting, Bottling Machine and Spout recipes; look up the potion bucket ->
   crafting, Spout, Bottling Machine; U on it -> drain and Item Drain.
 - [ ] **PB-21 No noise:** JEI: Arrow of Awkward and Water Potion Bucket have no recipe; Swiftness bucket recipes are
@@ -226,9 +226,9 @@ recipes)` with N > 0.
   a block: nothing happens, bucket kept. A bucket with no NBT still bursts Night Vision.
 - [ ] **PB-23 Survival cooldown:** survival, two Swiftness buckets in the hotbar, burst one and switch to the other
   within a second: the second is on cooldown (white sweep on the slot).
-- [ ] **PB-24 Dispenser owner:** place a new dispenser, load a Harming potion bucket (II), power it with a pig in front
+- [x] **PB-24 Dispenser owner:** place a new dispenser, load a Harming potion bucket (II), power it with a pig in front
   (not undead: Harming heals them): the pig dies and drops XP, and `/scoreboard objectives add k minecraft.killed:minecraft.pig`
-  then a second kill shows 1 for you. An old dispenser, or the placer logged out: no XP, no credit.
+  then a second kill shows 1 for you. An old dispenser, or the placer logged out: no XP, no credit. *2026-12-04 scratch server PASSED (r1204, SQ-W4G-05).*
 
 ## 8. History
 

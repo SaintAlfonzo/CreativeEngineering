@@ -1,0 +1,739 @@
+# Scratch run r1204, third never-run tranche: recipe, potion, stat and boot-line reads of writeup tests (row writer, 2026-12-04).
+# One group A boot, no world, no bots. The comment above each check names its writeup test id; perf/runs/r1204/h_map.csv maps ids to rows.
+
+@@section 1
+@@title W3 recipes, potions, stats and boot lines (r1204)
+@@date 2026-12-04
+@@jars creativecommon creativeengineering creativeequipment creativebrewing creativedelight creativemagic creativecompat creativedevtools
+@@prep difficulty=peaceful spawn-monsters=false spawn-animals=false spawn-npcs=false
+
+## SQ-W3D-01 | Magic: disenchanter, printer, rotor, sculk, ender chest, pouch, cloud chest, compass
+@group A
+@commands `/cdevtest rdetail`, `makes` and `uses` of the recipes the writeups name
+@pass every check matches the value of the writeup
+@fails the recipes of Creative Magic
+@jars creativemagic creativecommon
+@reviewed 2026-12-04
+@from RA-01 RA-02 RA-03 RA-04 RA-05 RA-06 RA-08 RA-07
+pace 0.5
+# RA-01
+> cdevtest rdetail creativemagic:shaped/create_sandpaper_to_1_disenchanter_by_shaped
+expect verb=rdetail id=creativemagic:shaped/create_sandpaper_to_1_disenchanter_by_shaped serializer=\S+ result="?create_enchantment_industry:disenchanter\*
+> cdevtest uses create:experience_block
+expect verb=uses id=creativemagic:shaped/create_sandpaper_to_1_disenchanter_by_shaped .*
+> cdevtest uses create:item_drain
+expect verb=uses id=creativemagic:shaped/create_sandpaper_to_1_disenchanter_by_shaped .*
+# RA-02
+> cdevtest rdetail creativemagic:shaped/fluid_tank_to_1_printer_by_shaped
+expect verb=rdetail id=creativemagic:shaped/fluid_tank_to_1_printer_by_shaped serializer=\S+ result="?create_enchantment_industry:printer\*
+> cdevtest uses minecraft:dried_kelp
+expect verb=uses id=creativemagic:shaped/fluid_tank_to_1_printer_by_shaped .*
+> cdevtest rdetail creativemagic:shaped/propeller_to_1_experience_rotor_by_shaped
+expect verb=rdetail id=creativemagic:shaped/propeller_to_1_experience_rotor_by_shaped serializer=\S+ result="?create_enchantment_industry:experience_rotor\*
+> cdevtest uses create:propeller
+expect verb=uses id=creativemagic:shaped/propeller_to_1_experience_rotor_by_shaped .*
+# RA-03
+> cdevtest rdetail creativemagic:createmixing/experience_50_to_4_sculk_by_mixing
+expect verb=rdetail id=creativemagic:createmixing/experience_50_to_4_sculk_by_mixing serializer=\S+ result="?minecraft:sculk\*4\b
+expect verb=rdetail id=creativemagic:createmixing/experience_50_to_4_sculk_by_mixing part=fluids .*in:\S*experience\S*@50mB
+# RA-04
+> cdevtest uses botania:third_eye
+expect verb=uses id=minecraft:ender_chest .*
+> cdevtest uses minecraft:ender_pearl
+expect verb=uses id=botania:third_eye .*
+# RA-05 (the recipe; the pouch in use needs a client)
+> cdevtest rdetail creativemagic:enderstorage/ender_pouch
+expect verb=rdetail id=creativemagic:enderstorage/ender_pouch serializer=\S+ result="?enderstorage:ender_pouch\*
+> cdevtest uses immersiveengineering:hemp_fabric
+expect verb=uses id=creativemagic:enderstorage/ender_pouch .*
+# RA-06
+> cdevtest uses minecraft:ender_chest
+expect verb=uses id=cloudstorage:cloud_chest .*
+# RA-08
+> cdevtest uses botania:terrasteel_ingot
+expect verb=uses id=naturescompass:natures_compass .*
+# RA-07 note test: whether any recipe exists
+> cdevtest recipes explorerscompass
+expect verb=recipes text=explorerscompass n=\d+
+reject (\[cdevtest\] .*(done=0|error=)|Unknown (item|block|block type|entity)|Incorrect argument for command|Unknown or incomplete command|That position is not loaded|No player was found)
+
+## SQ-W3D-02 | Engineering: blast furnace, press, saw, drill, nether lock, workbench, TNT, obsidian
+@group A
+@commands `/cdevtest rdetail`, `makes` and `uses` of the recipes the writeups name
+@pass every check matches the value of the writeup
+@fails the recipes of Creative Engineering
+@jars creativeengineering creativecommon
+@reviewed 2026-12-04
+@from RE-03 RE-04 RE-05 RE-06 RE-17 RE-21 RE-08
+pace 0.5
+# RE-03 the plain blast furnace has no crafting recipe, the Quark ones do
+> cdevtest makes minecraft:blast_furnace
+reject verb=makes id=minecraft:blast_furnace\s
+# RE-04
+> cdevtest rdetail creativeengineering:shaped/shaft_to_1_mechanical_press_by_shaped
+expect verb=rdetail id=creativeengineering:shaped/shaft_to_1_mechanical_press_by_shaped serializer=\S+ result="?create:mechanical_press\*1\b
+> cdevtest rdetail creativeengineering:shaped/sawblade_to_1_mechanical_saw_by_shaped
+expect verb=rdetail id=creativeengineering:shaped/sawblade_to_1_mechanical_saw_by_shaped serializer=\S+ result="?create:mechanical_saw\*1\b
+> cdevtest rdetail creativeengineering:shaped/drillhead_iron_to_1_mechanical_drill_by_shaped
+expect verb=rdetail id=creativeengineering:shaped/drillhead_iron_to_1_mechanical_drill_by_shaped serializer=\S+ result="?create:mechanical_drill\*1\b
+> cdevtest uses immersiveengineering:sawblade
+expect verb=uses id=creativeengineering:shaped/sawblade_to_1_mechanical_saw_by_shaped .*
+expect verb=uses id=creativeengineering:createdeploying/andesite_casing_to_1_mechanical_saw_by_deploying .*
+> cdevtest uses immersiveengineering:drillhead_iron
+expect verb=uses id=creativeengineering:shaped/drillhead_iron_to_1_mechanical_drill_by_shaped .*
+expect verb=uses id=creativeengineering:createdeploying/andesite_casing_to_1_mechanical_drill_by_deploying .*
+# RE-05 IE's own clay and sandstone recipes are gone
+> cdevtest makes immersiveengineering:alloybrick
+expect verb=makes id=creativeengineering:shaped/polished_blackstone_bricks_to_2_alloybrick_by_shaped .*
+expect verb=makes id=creativeengineering:createitemapplication/polished_blackstone_bricks_to_alloybrick_by_itemapplication .*
+reject verb=makes id=immersiveengineering:crafting/alloybrick result="?immersiveengineering:alloybrick\*
+> cdevtest makes immersiveengineering:blastbrick
+expect verb=makes id=creativeengineering:shaped/nether_bricks_to_3_blastbrick_by_shaped .*
+reject verb=makes id=immersiveengineering:crafting/blastbrick result="?immersiveengineering:blastbrick\*
+> cdevtest uses architects_palette:molten_nether_bricks
+expect verb=uses id=creativeengineering:shaped/nether_bricks_to_3_blastbrick_by_shaped .*
+> cdevtest uses createdeco:cast_iron_ingot
+expect verb=uses id=creativeengineering:shaped/nether_bricks_to_3_blastbrick_by_shaped .*
+# RE-06
+> cdevtest uses immersiveengineering:ingot_steel
+expect verb=uses id=immersiveengineering:crafting/workbench .*
+# RE-17
+> cdevtest rdetail creativeengineering:shaped/gunpowder_to_4_tnt_by_shaped
+expect verb=rdetail id=creativeengineering:shaped/gunpowder_to_4_tnt_by_shaped serializer=\S+ result="?minecraft:tnt\*4\b
+reject verb=rdetail id=creativeengineering:shaped/gunpowder_to_4_tnt_by_shaped .*ingredients=.*minecraft:(red_)?sand\b
+> cdevtest uses immersiveengineering:dust_sulfur
+expect verb=uses id=creativeengineering:shaped/gunpowder_to_4_tnt_by_shaped .*
+> cdevtest makes minecraft:tnt
+expect verb=makes id=creativeengineering:shaped/gunpowder_to_4_tnt_by_shaped .*
+reject verb=makes id=minecraft:tnt result="?minecraft:tnt\*
+# RE-21 the recipe data (the basin itself is not run)
+> cdevtest rdetail creativeengineering:createmixing/obsidian_generation_heated
+expect verb=rdetail id=creativeengineering:createmixing/obsidian_generation_heated serializer=\S+ result="?minecraft:obsidian\*1\b
+expect verb=rdetail id=creativeengineering:createmixing/obsidian_generation_heated part=fluids .*in:minecraft:(water|lava)@250mB,in:minecraft:(water|lava)@250mB
+# RE-08 note test: any dispenser recipe
+> cdevtest makes minecraft:dispenser
+expect verb=makes item=minecraft:dispenser n=\d+
+reject (\[cdevtest\] .*(done=0|error=)|Unknown (item|block|block type|entity)|Incorrect argument for command|Unknown or incomplete command|That position is not loaded|No player was found)
+
+## SQ-W3D-03 | Metal and wood: plates, rose gold rail, saw shapes, components, bark, stairs
+@group A
+@commands `/cdevtest rdetail`, `makes` and `uses` of the recipes the writeups name
+@pass every check matches the value of the writeup
+@fails the metal, wood and component recipes
+@jars creativeengineering creativecommon
+@reviewed 2026-12-04
+@from RM-07 RM-11 RW-08 EN-13 EN-14 N-07 N-08
+pace 0.5
+# RM-07 expected: IE press and hammer, no Create press
+> cdevtest makes immersiveengineering:plate_aluminum
+expect verb=makes id=immersiveengineering:metalpress/plate_aluminum .*
+expect verb=makes id=immersiveengineering:crafting/plate_aluminum_hammering .*
+reject verb=makes id=create:pressing/\S* result="?immersiveengineering:plate_aluminum\*
+reject verb=makes id=\S*createpressing/\S* result="?immersiveengineering:plate_aluminum\*
+# RM-11
+> cdevtest uses creativeengineering:rose_gold_rod
+expect verb=uses id=creativeengineering:shaped/rail_to_6_powered_rail_by_shaped .*
+# RW-08
+> cdevtest rdetail creativeengineering:createsaw/blossom_planks_to_2_blossom_planks_slab_by_createsawing
+expect verb=rdetail id=creativeengineering:createsaw/blossom_planks_to_2_blossom_planks_slab_by_createsawing serializer=\S+ result="?quark:blossom_planks_slab\*2\b
+> cdevtest uses quark:blossom_planks
+expect verb=uses id=creativeengineering:createsaw/blossom_planks_to_blossom_planks_stairs_by_createsawing .*
+expect verb=uses id=creativeengineering:createsaw/blossom_planks_to_blossom_door_by_createsawing .*
+expect verb=uses id=creativeengineering:createsaw/blossom_planks_to_blossom_fence_by_createsawing .*
+expect verb=uses id=creativeengineering:createsaw/blossom_planks_to_blossom_fence_gate_by_createsawing .*
+expect verb=uses id=creativeengineering:createsaw/blossom_planks_to_blossom_trapdoor_by_createsawing .*
+expect verb=uses id=creativeengineering:createsaw/blossom_planks_to_blossom_button_by_createsawing .*
+expect verb=uses id=creativeengineering:createsaw/blossom_planks_to_blossom_pressure_plate_by_createsawing .*
+# EN-13
+> cdevtest makes creativeengineering:component_gold
+expect verb=makes id=creativeengineering:shaped/component_gold .*
+expect verb=makes id=creativeengineering:createsequencedassembly/component_gold_sequenced_assembly .*
+expect verb=makes id=creativeengineering:blueprint/components/component_gold .*
+> cdevtest uses immersiveengineering:plate_gold
+expect verb=uses id=creativeengineering:shaped/component_gold .*
+> cdevtest rdetail creativeengineering:blueprint/components/component_gold
+expect verb=rdetail id=creativeengineering:blueprint/components/component_gold serializer=\S+ result="?creativeengineering:component_gold\*.* ingredients=.*2x
+# EN-14
+> cdevtest makes immersiveengineering:component_iron
+expect verb=makes id=creativeengineering:shaped/component_iron .*
+reject verb=makes id=immersiveengineering:\S* result="?immersiveengineering:component_iron\*
+# N-07
+> cdevtest rdetail creativeengineering:farmersdelightcutting/driftwood_log_to_stripped_driftwood_log_by_fdcutting
+expect part=results value=\S*immersive_weathering:\S*driftwood_bark
+reject part=results value=\S*abnormals_delight:
+> cdevtest uses upgrade_aquatic:driftwood_log
+expect verb=uses id=creativeengineering:createsaw/driftwood_log_to_stripped_driftwood_log_by_createsawing .*
+expect verb=uses id=creativeengineering:farmersdelightcutting/driftwood_log_to_stripped_driftwood_log_by_fdcutting .*
+# N-08 one sawmill recipe per stair, the pack's
+> cdevtest makes quark:blossom_planks_stairs
+expect verb=makes id=creativeengineering:sawmill/blossom_planks-blossom_planks_stairs .*
+reject verb=makes id=(?!creativeengineering:)\S*sawmill\S* result="?quark:blossom_planks_stairs\*
+> cdevtest makes quark:ancient_planks_stairs
+expect verb=makes id=creativeengineering:sawmill/ancient_planks-ancient_planks_stairs .*
+reject verb=makes id=(?!creativeengineering:)\S*sawmill\S* result="?quark:ancient_planks_stairs\*
+> cdevtest makes quark:azalea_planks_stairs
+expect verb=makes id=creativeengineering:sawmill/azalea_planks-azalea_planks_stairs .*
+reject verb=makes id=(?!creativeengineering:)\S*sawmill\S* result="?quark:azalea_planks_stairs\*
+reject (\[cdevtest\] .*(done=0|error=)|Unknown (item|block|block type|entity)|Incorrect argument for command|Unknown or incomplete command|That position is not loaded|No player was found)
+
+## SQ-W3D-04 | Cooking: cultures, cornmeal grinding, batter grains, sliced sweet potato, cooking oil
+@group A
+@commands `/cdevtest rdetail`, `makes` and `uses` of the recipes the writeups name
+@pass every check matches the value of the writeup
+@fails the cooking recipes of Creative Delight
+@jars creativedelight
+@reviewed 2026-12-04
+@from RC-82 RC-19 FO-58 VD-44 VD-45 TL-16
+pace 0.5
+# RC-82 (cooking one is not run)
+> cdevtest rdetail creativedelight:farmersdelightcooking/beef_culture_cooking
+expect verb=rdetail id=creativedelight:farmersdelightcooking/beef_culture_cooking serializer=\S+
+expect verb=rdetail id=creativedelight:farmersdelightcooking/beef_culture_cooking serializer=\S+ result=\S+\*3\b
+> cdevtest rdetail creativedelight:farmersdelightcooking/cod_culture_cooking
+expect verb=rdetail id=creativedelight:farmersdelightcooking/cod_culture_cooking serializer=\S+
+expect verb=rdetail id=creativedelight:farmersdelightcooking/cod_culture_cooking serializer=\S+ result=\S+\*3\b
+> cdevtest rdetail creativedelight:farmersdelightcooking/mutton_culture_cooking
+expect verb=rdetail id=creativedelight:farmersdelightcooking/mutton_culture_cooking serializer=\S+
+expect verb=rdetail id=creativedelight:farmersdelightcooking/mutton_culture_cooking serializer=\S+ result=\S+\*3\b
+> cdevtest rdetail creativedelight:farmersdelightcooking/pork_culture_cooking
+expect verb=rdetail id=creativedelight:farmersdelightcooking/pork_culture_cooking serializer=\S+
+expect verb=rdetail id=creativedelight:farmersdelightcooking/pork_culture_cooking serializer=\S+ result=\S+\*3\b
+> cdevtest rdetail creativedelight:farmersdelightcooking/poultry_culture_cooking
+expect verb=rdetail id=creativedelight:farmersdelightcooking/poultry_culture_cooking serializer=\S+
+expect verb=rdetail id=creativedelight:farmersdelightcooking/poultry_culture_cooking serializer=\S+ result=\S+\*3\b
+> cdevtest rdetail creativedelight:farmersdelightcooking/rabbit_culture_cooking
+expect verb=rdetail id=creativedelight:farmersdelightcooking/rabbit_culture_cooking serializer=\S+
+expect verb=rdetail id=creativedelight:farmersdelightcooking/rabbit_culture_cooking serializer=\S+ result=\S+\*3\b
+> cdevtest rdetail creativedelight:farmersdelightcooking/salmon_culture_cooking
+expect verb=rdetail id=creativedelight:farmersdelightcooking/salmon_culture_cooking serializer=\S+
+expect verb=rdetail id=creativedelight:farmersdelightcooking/salmon_culture_cooking serializer=\S+ result=\S+\*3\b
+> cdevtest uses rusticdelight:cooking_oil
+expect verb=uses id=creativedelight:farmersdelightcooking/beef_culture_cooking .*
+> cdevtest uses minecraft:bone_meal
+expect verb=uses id=creativedelight:farmersdelightcooking/beef_culture_cooking .*
+# RC-19 3 kernels, the cob, the crate and the bag; the hay bale to 13 flour by mortar
+> cdevtest makes creativedelight:cornmeal
+expect verb=makes id=creativedelight:createcrushing/corn_cornmeal .*
+expect verb=makes id=creativedelight:createcrushing/corn_crate_cornmeal .*
+expect verb=makes id=creativedelight:createcrushing/corn_kernels_cornmeal .*
+expect verb=makes id=creativedelight:createcrushing/corn_kernel_bag_cornmeal .*
+expect verb=makes id=creativedelight:createmilling/corn_cornmeal .*
+expect verb=makes id=creativedelight:createmilling/corn_crate_cornmeal .*
+expect verb=makes id=creativedelight:createmilling/corn_kernels_cornmeal .*
+expect verb=makes id=creativedelight:createmilling/corn_kernel_bag_cornmeal .*
+expect verb=makes id=creativedelight:mortar/corn_kernels_cornmeal .*
+> cdevtest rdetail creativedelight:mortar/corn_kernels_cornmeal
+expect verb=rdetail id=creativedelight:mortar/corn_kernels_cornmeal serializer=\S+ result="?creativedelight:cornmeal\*1\b.* ingredients=.*corn_delight:corn_seeds,corn_delight:corn_seeds,corn_delight:corn_seeds,creativedelight:mortar_and_pestle
+> cdevtest uses minecraft:hay_block
+expect verb=uses id=\S*milling/\S* 
+expect verb=uses id=creativedelight:mortar/\S* 
+# FO-58 (cooking one is not run)
+> cdevtest rdetail rusticdelight:cooking/batter
+expect verb=rdetail id=rusticdelight:cooking/batter serializer=\S+ result="?rusticdelight:batter\*2\b
+expect verb=rdetail id=rusticdelight:cooking/batter .*ingredients=\S*,create:wheat_flour/creativedelight:cornmeal/farmersdelight:rice,create:wheat_flour/creativedelight:cornmeal/farmersdelight:rice$
+reject verb=rdetail id=rusticdelight:cooking/batter .*ingredients=(\S*[,/])?minecraft:wheat([,/]|\s|$)
+> cdevtest rdetail creativedelight:createmixing/batter_egg_solution
+reject verb=rdetail id=creativedelight:createmixing/batter_egg_solution .*ingredients=(\S*[,/])?minecraft:wheat([,/]|\s|$)
+> cdevtest uses create:wheat_flour
+expect verb=uses id=rusticdelight:cooking/batter .*
+expect verb=uses id=sliceanddice:cooking/rusticdelight/cooking/batter .*
+expect verb=uses id=creativedelight:createmixing/batter_egg_solution .*
+> cdevtest uses creativedelight:cornmeal
+expect verb=uses id=rusticdelight:cooking/batter .*
+expect verb=uses id=sliceanddice:cooking/rusticdelight/cooking/batter .*
+expect verb=uses id=creativedelight:createmixing/batter_egg_solution .*
+> cdevtest uses farmersdelight:rice
+expect verb=uses id=rusticdelight:cooking/batter .*
+expect verb=uses id=sliceanddice:cooking/rusticdelight/cooking/batter .*
+expect verb=uses id=creativedelight:createmixing/batter_egg_solution .*
+# VD-44
+> cdevtest rdetail creativedelight:farmersdelightcutting/sliced_sweet_potato
+expect verb=rdetail id=creativedelight:farmersdelightcutting/sliced_sweet_potato serializer=\S+ result="?creativedelight:sliced_sweet_potato\*3\b
+> cdevtest rdetail creativedelight:farmersdelightcutting/potato_slices
+expect verb=rdetail id=creativedelight:farmersdelightcutting/potato_slices serializer=\S+ result="?rusticdelight:potato_slices\*3\b
+> cdevtest rdetail sliced_sweet_potato
+expect verb=rdetail id=sliceanddice:\S*sliced_sweet_potato serializer=\S+ result="?creativedelight:sliced_sweet_potato\*3\b
+# VD-45 food value and uses (sprite and composter not run)
+> cdevtest food creativedelight:sliced_sweet_potato
+expect verb=food .*nutrition=1\b
+> cdevtest uses creativedelight:sliced_sweet_potato
+expect verb=uses id=moredelight:cooking/diced_potatoes_with_beef .*
+# TL-16 no mixer copy of the pot recipe
+> cdevtest rdetail creativedelight:farmersdelightcooking/cooking_oil_manual_only
+expect verb=rdetail id=creativedelight:farmersdelightcooking/cooking_oil_manual_only serializer=\S+ result="?rusticdelight:cooking_oil\*2\b
+> cdevtest rdetail creativedelight:createmixing/cooking_oil_heated_mixing
+expect verb=rdetail id=creativedelight:createmixing/cooking_oil_heated_mixing serializer=\S+ result="?rusticdelight:cooking_oil\*1\b
+> cdevtest makes rusticdelight:cooking_oil
+reject verb=makes id=sliceanddice:\S*cooking_oil_manual_only result="?rusticdelight:cooking_oil\*
+reject (\[cdevtest\] .*(done=0|error=)|Unknown (item|block|block type|entity)|Incorrect argument for command|Unknown or incomplete command|That position is not loaded|No player was found)
+
+## SQ-W3D-05 | Vintage, mutton rack, skewers, cookies: which recipes exist
+@group A
+@commands `/cdevtest rdetail`, `makes` and `uses` of the recipes the writeups name
+@pass every check matches the value of the writeup
+@fails the food recipes of Creative Delight
+@jars creativedelight
+@reviewed 2026-12-04
+@from LGM-24 VTD-20a VTD-15 VTD-71 BBQ-41 HTD-22
+pace 0.5
+# LGM-24
+> cdevtest uses largemeals:raw_mutton_rack
+expect verb=uses id=creativedelight:farmersdelightcutting/raw_mutton_rack .*
+reject verb=uses id=\S*can(ned|ning)\S*\s
+> cdevtest uses largemeals:cooked_mutton_rack
+expect verb=uses id=creativedelight:farmersdelightcutting/cooked_mutton_rack .*
+reject verb=uses id=\S*can(ned|ning)\S*\s
+# VTD-20a
+> cdevtest uses vintagedelight:oat_dough
+expect verb=uses id=creativedelight:shapeless/cake_base_dough_manual_only .*
+expect verb=uses id=creativedelight:shapeless/pie_crust_dough_manual_only .*
+> cdevtest tag item forge:dough
+expect verb=tag .*vintagedelight:oat_dough
+reject verb=tag .*cucumber
+# VTD-15
+> cdevtest makes veggiesdelight:fermented_garlic_honey
+expect verb=makes id=\S+ result="?veggiesdelight:fermented_garlic_honey\*.*serializer=vintagedelight:fermenting
+# VTD-71
+> cdevtest makes minecraft:slime_block
+reject verb=makes id=\S*(pickling|vintagedelight)\S* result="?minecraft:slime_block\*
+reject verb=makes id=\S+ result="?minecraft:slime_block\*.*serializer=vintagedelight:fermenting
+# BBQ-41 beef steps beef, cabbage, beef, cabbage
+> cdevtest recipes createsequencedassembly/raw_ max=60
+count verb=recipes id=creativedelight:createsequencedassembly/raw_\S*(skewer|stick)_sequenced_assembly\s == 18
+> cdevtest rdetail creativedelight:createsequencedassembly/raw_beef_skewer_sequenced_assembly
+expect part=step0 .*value=\S*beef
+expect part=step1 .*value=\S*cabbage
+expect part=step2 .*value=\S*beef
+expect part=step3 .*value=\S*cabbage
+# HTD-22 oven only, on cookie dough
+> cdevtest rdetail creativedelight:baking/bat_cookie
+expect verb=rdetail id=creativedelight:baking/bat_cookie serializer=\S+.* ingredients=.*cookie_dough
+> cdevtest rdetail creativedelight:baking/blazecookie
+expect verb=rdetail id=creativedelight:baking/blazecookie serializer=\S+.* ingredients=.*cookie_dough
+> cdevtest rdetail creativedelight:baking/ghastcookie
+expect verb=rdetail id=creativedelight:baking/ghastcookie serializer=\S+.* ingredients=.*cookie_dough
+> cdevtest rdetail creativedelight:baking/guardiancookie
+expect verb=rdetail id=creativedelight:baking/guardiancookie serializer=\S+.* ingredients=.*cookie_dough
+> cdevtest recipes hostiledelight: max=400
+reject id=hostiledelight:\S*cookie
+reject (\[cdevtest\] .*(done=0|error=)|Unknown (item|block|block type|entity)|Incorrect argument for command|Unknown or incomplete command|That position is not loaded|No player was found)
+
+## SQ-W3D-06 | Item merges: purged duplicates, matcha latte, chocolate cake, potato slices, coffee fluids
+@group A
+@commands `/cdevtest rdetail`, `makes` and `uses` of the recipes the writeups name
+@pass every check matches the value of the writeup
+@fails the item merges of the pack and Creative Delight
+@jars creativedelight creativecommon
+@reviewed 2026-12-04
+@from MG-01 MG-08 MG-09 MG-12 MG-27
+pace 0.5
+# MG-01 no recipe makes a purged item (the list search needs a client)
+> cdevtest makes alexsmobs:banana
+reject verb=makes id=\S+ result="?alexsmobs:banana\*
+> cdevtest makes neapolitan:milk_bottle
+reject verb=makes id=\S+ result="?neapolitan:milk_bottle\*
+> cdevtest makes neapolitan:chocolate_cake
+reject verb=makes id=\S+ result="?neapolitan:chocolate_cake\*
+> cdevtest makes moredelight:diced_potatoes
+reject verb=makes id=\S+ result="?moredelight:diced_potatoes\*
+> cdevtest makes decorative_blocks:rocky_dirt
+reject verb=makes id=\S+ result="?decorative_blocks:rocky_dirt\*
+# MG-08 one pot and one kettle recipe per milk
+> cdevtest rdetail creativedelight:farmersrespitebrewing/matcha_latte
+expect verb=rdetail id=creativedelight:farmersrespitebrewing/matcha_latte serializer=\S+ result="?delightful:matcha_latte\*1\b
+# MG-09
+> cdevtest rdetail creativedelight:shapeless/chocolate_cake_manual_only
+expect verb=rdetail id=creativedelight:shapeless/chocolate_cake_manual_only serializer=\S+ result="?createaddition:chocolate_cake\*1\b.* ingredients=.*createaddition:cake_base_baked,creativedelight:frosting,
+> cdevtest rdetail creativedelight:baking/chocolate_cake
+expect verb=rdetail id=creativedelight:baking/chocolate_cake serializer=\S+ result="?createaddition:chocolate_cake\*1\b
+> cdevtest rdetail creativedelight:createfilling/chocolate_cake_spout
+expect verb=rdetail id=creativedelight:createfilling/chocolate_cake_spout serializer=\S+ result="?createaddition:chocolate_cake\*1\b
+expect verb=rdetail id=creativedelight:createfilling/chocolate_cake_spout part=fluids .*chocolate\S*@500mB
+> cdevtest rdetail create_central_kitchen:cutting/chocolate_cake_slice
+expect verb=rdetail id=create_central_kitchen:cutting/chocolate_cake_slice serializer=\S+ result="?create_central_kitchen:chocolate_cake_slice\*7\b
+# MG-12
+> cdevtest uses rusticdelight:potato_slices
+expect verb=uses id=moredelight:cooking/diced_potatoes_with_beef .*
+# MG-27
+> cdevtest recipes create_central_kitchen max=400
+expect verb=recipes 
+reject id=create_central_kitchen:(filling|emptying)/\S*coffee
+> cdevtest uses rusticdelight:coffee
+reject verb=uses id=create_central_kitchen:\S*(filling|emptying)\S*
+reject (\[cdevtest\] .*(done=0|error=)|Unknown (item|block|block type|entity)|Incorrect argument for command|Unknown or incomplete command|That position is not loaded|No player was found)
+
+## SQ-W3D-07 | Rolls and oven: golden, nether and ancient roll; bases, crust, frosting
+@group A
+@commands `/cdevtest rdetail`, `makes` and `uses` of the recipes the writeups name
+@pass every check matches the value of the writeup
+@fails the roll and oven recipes
+@jars creativedelight
+@reviewed 2026-12-04
+@from ROLL-13 ROLL-15 ROLL-20 OV-15 OV-16 OV-25 OV-26
+pace 0.5
+# ROLL-13 no iron in it
+> cdevtest makes roll_delight:golden_roll
+expect verb=makes id=creativedelight:shaped/golden_roll .*
+expect verb=makes id=creativedelight:createmixing/golden_roll_gilding .*
+expect verb=makes id=creativedelight:iearcfurnace/golden_roll_arc_gilding .*
+> cdevtest rdetail golden_roll
+expect verb=rdetail id=creativedelight:shaped/golden_roll serializer=\S+ result="?roll_delight:golden_roll\*1\b
+reject verb=rdetail id=creativedelight:\S*golden_roll\S* .*ingredients=\S*iron
+> cdevtest uses minecraft:gold_nugget
+expect verb=uses id=creativedelight:shaped/golden_roll .*
+# ROLL-15
+> cdevtest uses minecraft:porkchop
+expect verb=uses id=creativedelight:shapeless/nether_roll .*
+> cdevtest uses farmersdelight:bacon
+expect verb=uses id=creativedelight:shapeless/nether_roll .*
+> cdevtest uses jrftl:prepared_flesh
+expect verb=uses id=creativedelight:shapeless/nether_roll .*
+> cdevtest rdetail creativedelight:shapeless/nether_roll
+expect verb=rdetail id=creativedelight:shapeless/nether_roll serializer=\S+ result="?roll_delight:nether_roll\*2\b
+# ROLL-20
+> cdevtest rdetail creativedelight:shaped/ancient_roll
+expect verb=rdetail id=creativedelight:shaped/ancient_roll serializer=\S+ result="?roll_delight:ancient_roll\*
+> cdevtest uses minecraft:chorus_flower
+expect verb=uses id=creativedelight:shaped/ancient_roll .*
+> cdevtest rdetail creativedelight:shapeless/canned_cooked_nether_wart
+expect verb=rdetail id=creativedelight:shapeless/canned_cooked_nether_wart serializer=\S+ result="?creativedelight:canned_cooked_nether_wart\*1\b.* ingredients=.*roll_delight:cooked_nether_wart,roll_delight:cooked_nether_wart,roll_delight:cooked_
+# OV-15 no dummy recipe (the baking itself is not run)
+> cdevtest recipes dummy_ max=40
+reject id=\S*baking\S*dummy_
+reject id=creativedelight:\S*dummy_
+# OV-16 the log line only
+kjsreject over 6 slots, dropped
+# OV-25 frosting and cookie dough exist, no script error
+> cdevtest item creativedelight:frosting
+expect verb=item item=creativedelight:frosting
+> cdevtest item creativedelight:cookie_dough
+expect verb=item item=creativedelight:cookie_dough
+kjsreject baking\.js.*(Error|error)
+# OV-26 base recipes; none on a Create line
+> cdevtest rdetail creativedelight:shapeless/cake_base_flour_manual_only
+expect verb=rdetail id=creativedelight:shapeless/cake_base_flour_manual_only serializer=\S+ result="?createaddition:cake_base\*1\b
+> cdevtest rdetail creativedelight:shapeless/cake_base_dough_manual_only
+expect verb=rdetail id=creativedelight:shapeless/cake_base_dough_manual_only serializer=\S+ result="?createaddition:cake_base\*1\b
+> cdevtest rdetail creativedelight:shapeless/pie_crust_flour_manual_only
+expect verb=rdetail id=creativedelight:shapeless/pie_crust_flour_manual_only serializer=\S+ result="?farmersdelight:pie_crust\*3\b
+> cdevtest rdetail creativedelight:shapeless/pie_crust_dough_manual_only
+expect verb=rdetail id=creativedelight:shapeless/pie_crust_dough_manual_only serializer=\S+ result="?farmersdelight:pie_crust\*3\b
+> cdevtest rdetail creativedelight:baking/cake_base_baked
+expect verb=rdetail id=creativedelight:baking/cake_base_baked serializer=\S+ result="?createaddition:cake_base_baked\*1\b
+> cdevtest rdetail creativedelight:baking/cake_base_baked_dough
+expect verb=rdetail id=creativedelight:baking/cake_base_baked_dough serializer=\S+ result="?createaddition:cake_base_baked\*1\b
+> cdevtest rdetail creativedelight:baking/cake_base_baked_flour
+expect verb=rdetail id=creativedelight:baking/cake_base_baked_flour serializer=\S+ result="?createaddition:cake_base_baked\*1\b
+reject (\[cdevtest\] .*(done=0|error=)|Unknown (item|block|block type|entity)|Incorrect argument for command|Unknown or incomplete command|That position is not loaded|No player was found)
+
+## SQ-W3D-08 | Potions: dragon breath, bottling, luck, speed III, magic resistance, dioxiding
+@group A
+@commands `/cdevtest potion` and recipe reads
+@pass every check matches the value of the writeup
+@fails the potion recipes of Creative Brewing and Creative Common
+@jars creativebrewing creativecommon
+@reviewed 2026-12-04
+@from PO-10 PO-18 PO-24 PO-25 PO-26 N-05 N-06 HTD-09 HTD-10
+pace 0.5
+# PO-10
+> cdevtest uses minecraft:dragon_breath
+reject verb=uses id=\S*(createmixing|automatic_brewing)\S*(potion|lingering)\S*\s
+# PO-18
+> cdevtest rdetail creativebrewing:iebottling/create_potion/minecraft_strong_swiftness_regular
+expect verb=rdetail id=creativebrewing:iebottling/create_potion/minecraft_strong_swiftness_regular serializer=\S+
+> cdevtest recipes creativebrewing:iebottling/create_potion/creativecommon_resistance max=20
+expect verb=recipes .*id=creativebrewing:iebottling/create_potion/creativecommon_resistance_regular
+expect id=creativebrewing:iebottling/create_potion/creativecommon_resistance_splash
+expect id=creativebrewing:iebottling/create_potion/creativecommon_resistance_lingering
+> cdevtest recipes immersiveengineering:potion max=20
+reject id=immersiveengineering:potion(?!_bullet_fill)
+# PO-24
+> cdevtest potion minecraft:thick minecraft:amethyst_shard
+expect potion=minecraft:thick ingredient=minecraft:amethyst_shard .*output="?minecraft:potion creativecommon:magic_resistance"?( |$)
+> cdevtest potion creativecommon:magic_resistance minecraft:glowstone_dust
+expect potion=creativecommon:magic_resistance ingredient=minecraft:glowstone_dust .*output="?minecraft:potion creativecommon:strong_magic_resistance"?( |$)
+# PO-25
+> cdevtest potion minecraft:awkward buzzier_bees:four_leaf_clover
+expect potion=minecraft:awkward ingredient=buzzier_bees:four_leaf_clover .*output="?minecraft:potion minecraft:luck"?( |$)
+> cdevtest potion minecraft:luck minecraft:redstone
+expect potion=minecraft:luck ingredient=minecraft:redstone .*output="?minecraft:potion buzzier_bees:long_luck"?( |$)
+# PO-26 the stand half
+> cdevtest potion minecraft:strong_swiftness alexsmobs:gazelle_horn
+expect potion=minecraft:strong_swiftness ingredient=alexsmobs:gazelle_horn .*output="?minecraft:potion alexsmobs:speed_iii"?( |$)
+# N-05 no strong route and no corruption route
+> cdevtest potion minecraft:luck minecraft:glowstone_dust
+reject output="?minecraft:potion \S*strong_luck
+> cdevtest potion minecraft:luck minecraft:fermented_spider_eye
+reject output="?minecraft:potion \S*unluck
+# N-06 recipe half
+> cdevtest recipes potion_bucket/minecraft_awkward max=5
+reject id=\S*potion_bucket/minecraft_awkward
+> cdevtest recipes tipped_arrow/minecraft_awkward max=5
+reject id=\S*tipped_arrow/minecraft_awkward
+> cdevtest recipes potion_bucket/minecraft_water max=5
+reject id=\S*potion_bucket/minecraft_water_(regular|splash|lingering)
+> cdevtest recipes create_potion/minecraft_awkward max=5
+expect id=\S*create_potion/minecraft_awkward
+# HTD-09 the fluid exists in the bottling recipe
+> cdevtest rdetail creativebrewing:iebottling/create_potion/hostiledelight_dioxiding_regular
+expect verb=rdetail id=creativebrewing:iebottling/create_potion/hostiledelight_dioxiding_regular serializer=\S+
+# HTD-10 recipe half
+> cdevtest rdetail creativebrewing:createfilling/tipped_arrow/hostiledelight_dioxiding
+expect verb=rdetail id=creativebrewing:createfilling/tipped_arrow/hostiledelight_dioxiding serializer=\S+ result="?minecraft:tipped_arrow\*1\b
+reject (\[cdevtest\] .*(done=0|error=)|Unknown (item|block|block type|entity)|Incorrect argument for command|Unknown or incomplete command|That position is not loaded|No player was found)
+
+## SQ-W3D-09 | Alcohol: fermenting inputs, pierogi, ham and cheese, spout and drain, jams
+@group A
+@commands `/cdevtest rdetail`, `makes` and `uses` of the recipes the writeups name
+@pass every check matches the value of the writeup
+@fails the Brewin' recipes of Creative Brewing and Creative Delight
+@jars creativebrewing creativedelight
+@reviewed 2026-12-04
+@from AL-57 AL-59 AL-61 AL-63 AL-56
+pace 0.5
+# AL-57 (fermenting a batch is not run)
+> cdevtest uses immersive_weathering:oak_bark
+expect verb=uses id=creativebrewing:fermenting/pale_jane_from_rice_wine .*
+> cdevtest uses minecraft:dandelion
+expect verb=uses id=creativebrewing:fermenting/beer_from_water .*
+> cdevtest uses minecraft:red_mushroom
+expect verb=uses id=creativebrewing:fermenting/mead_from_honey .*
+> cdevtest uses vintagedelight:salt_dust
+expect verb=uses id=creativebrewing:fermenting/bloody_mary_from_vodka .*
+> cdevtest uses farmersdelight:rice
+expect verb=uses id=creativebrewing:fermenting/rice_wine_from_water .*
+> cdevtest uses minecraft:blaze_powder
+expect verb=uses id=creativebrewing:fermenting/steel_toe_stout_from_strongroot_ale .*
+> cdevtest uses immersiveengineering:dust_iron
+expect verb=uses id=creativebrewing:fermenting/steel_toe_stout_from_strongroot_ale .*
+> cdevtest rdetail creativebrewing:fermenting/flaxen_cheese_from_milk
+expect verb=rdetail id=creativebrewing:fermenting/flaxen_cheese_from_milk serializer=\S+ result="?brewinandchewin:unripe_flaxen_cheese_wheel\*1\b.* ingredients=.*minecraft:brown_mushroom,minecraft:brown_mushroom,
+# AL-59
+> cdevtest makes brewinandchewin:scarlet_pierogi
+expect verb=makes id=brewinandchewin:cooking/scarlet_pierogi .*
+reject verb=makes id=creativeengineering:\S* result="?brewinandchewin:scarlet_pierogi\*
+> cdevtest uses minecraft:beetroot
+expect verb=uses id=brewinandchewin:cooking/scarlet_pierogi .*
+# AL-61
+> cdevtest rdetail creativedelight:shapeless/ham_and_cheese_sandwich
+expect verb=rdetail id=creativedelight:shapeless/ham_and_cheese_sandwich serializer=\S+ result="?brewinandchewin:ham_and_cheese_sandwich\*1\b
+> cdevtest rdetail creativedelight:shapeless/ham_and_cheese_sandwich_smoked_ham
+expect verb=rdetail id=creativedelight:shapeless/ham_and_cheese_sandwich_smoked_ham serializer=\S+ result="?brewinandchewin:ham_and_cheese_sandwich\*2\b
+> cdevtest rdetail creativedelight:createsequencedassembly/ham_and_cheese_sandwich_sequenced_assembly
+expect verb=rdetail id=creativedelight:createsequencedassembly/ham_and_cheese_sandwich_sequenced_assembly serializer=\S+ result="?brewinandchewin:ham_and_cheese_sandwich\*2\b
+> cdevtest rdetail creativedelight:createsequencedassembly/ham_and_cheese_sandwich_smoked_ham_sequenced_assembly
+expect verb=rdetail id=creativedelight:createsequencedassembly/ham_and_cheese_sandwich_smoked_ham_sequenced_assembly serializer=\S+ result="?brewinandchewin:ham_and_cheese_sandwich\*4\b
+# AL-63 recipe data
+> cdevtest rdetail creativebrewing:createfilling/beer
+expect verb=rdetail id=creativebrewing:createfilling/beer serializer=\S+ result="?brewinandchewin:beer\*1\b
+expect verb=rdetail id=creativebrewing:createfilling/beer part=fluids .*in:\S*beer\S*@250mB
+> cdevtest rdetail creativebrewing:createemptying/beer
+expect verb=rdetail id=creativebrewing:createemptying/beer serializer=\S+ result="?brewinandchewin:tankard\*1\b
+expect verb=rdetail id=creativebrewing:createemptying/beer part=fluids .*out:\S*beer\S*@250mB
+> cdevtest recipes _cheese max=200
+reject id=creativebrewing:create(filling|emptying)/\S*cheese
+# AL-56 no Brewin' jam item makes or is made
+> cdevtest recipes brewinandchewin max=400
+reject id=\S*brewinandchewin\S*(jam|marmalade|jelly)
+reject (\[cdevtest\] .*(done=0|error=)|Unknown (item|block|block type|entity)|Incorrect argument for command|Unknown or incomplete command|That position is not loaded|No player was found)
+
+## SQ-W3D-10 | Gear: tool stats, echo and felsic assemblies, removed smithing recipes
+@group A
+@commands `/cdevtest attrs`, `item` and recipe reads
+@pass every check matches the value of the writeup
+@fails the gear tuning and gear recipes of Creative Equipment
+@jars creativeequipment
+@reviewed 2026-12-04
+@from GR-01 GR-06 GR-12 GR-31
+pace 0.5
+# GR-01 shown damage = 1 + amount, shown speed = 4 + amount
+> cdevtest attrs creativeequipment:echo_pickaxe
+expect attribute=minecraft:generic\.attack_damage op=ADDITION amount=5$
+expect attribute=minecraft:generic\.attack_speed op=ADDITION amount=-2\.(8|79)
+> cdevtest attrs felsic_gear:felsic_pickaxe
+expect attribute=minecraft:generic\.attack_damage op=ADDITION amount=6$
+expect attribute=minecraft:generic\.attack_speed op=ADDITION amount=-2\.(8|79)
+> cdevtest attrs dragonloot:dragon_pickaxe
+expect attribute=minecraft:generic\.attack_damage op=ADDITION amount=7$
+expect attribute=minecraft:generic\.attack_speed op=ADDITION amount=-2\.(8|79)
+> cdevtest attrs create_deep_dark:echo_sword
+expect attribute=minecraft:generic\.attack_damage op=ADDITION amount=8$
+expect attribute=minecraft:generic\.attack_speed op=ADDITION amount=-2\.3[45]
+> cdevtest attrs felsic_gear:felsic_sword
+expect attribute=minecraft:generic\.attack_damage op=ADDITION amount=9$
+expect attribute=minecraft:generic\.attack_speed op=ADDITION amount=-2\.(3|29)
+> cdevtest attrs dragonloot:dragon_sword
+expect attribute=minecraft:generic\.attack_damage op=ADDITION amount=10$
+expect attribute=minecraft:generic\.attack_speed op=ADDITION amount=-2\.2[45]
+count attribute=minecraft:generic\.attack_speed op=ADDITION amount=-2\.(8|79) == 3
+> cdevtest item create_deep_dark:echo_sword
+expect verb=item .*max_damage=2124\b.*rarity=(?i:epic)
+> cdevtest item felsic_gear:felsic_sword
+expect verb=item .*max_damage=2501\b.*rarity=(?i:epic)
+> cdevtest item dragonloot:dragon_sword
+expect verb=item .*max_damage=3350\b.*rarity=(?i:epic)
+# GR-06
+> cdevtest rdetail creativeequipment:createsequencedassembly/echo_pickaxe_sequenced_assembly
+expect part=start value=minecraft:netherite_pickaxe
+expect part=step0 serializer=create:filling .*fluids=in:minecraft:lava@250mB
+expect part=step1 .*create_deep_dark:echo_ingot
+expect part=step2 .*creativeengineering:amethyst_dust
+expect part=step3 serializer=vintageimprovements:vibrating
+expect part=step4 serializer=create:filling
+expect part=step5 serializer=create:filling
+> cdevtest makes creativeequipment:echo_pickaxe
+reject verb=makes id=create_deep_dark:\S* result="?creativeequipment:echo_pickaxe\*
+# GR-12
+> cdevtest makes dragonloot:dragon_sword
+expect verb=makes id=creativeequipment:createsequencedassembly/dragon_sword_sequenced_assembly .*
+reject verb=makes id=dragonloot:\S* result="?dragonloot:dragon_sword\*
+reject verb=makes id=\S+ result="?dragonloot:dragon_sword\*.*serializer=minecraft:smithing
+> cdevtest makes felsic_gear:felsic_sword
+expect verb=makes id=creativeequipment:createsequencedassembly/felsic_sword_sequenced_assembly .*
+reject verb=makes id=felsic_gear:\S* result="?felsic_gear:felsic_sword\*
+reject verb=makes id=\S+ result="?felsic_gear:felsic_sword\*.*serializer=minecraft:smithing
+> cdevtest makes dragonloot:upgraded_dragon_chestplate
+expect verb=makes id=dragonloot:upgraded_dragon_chestplate .*
+# GR-31 the default amounts (the override half needs a config edit)
+> cdevtest rdetail creativeequipment:createsequencedassembly/felsic_helmet_sequenced_assembly
+count id=creativeequipment:createsequencedassembly/felsic_helmet_sequenced_assembly part=step\d serializer=create:filling .*fluids=in:create:potion@500mB == 2
+reject (\[cdevtest\] .*(done=0|error=)|Unknown (item|block|block type|entity)|Incorrect argument for command|Unknown or incomplete command|That position is not loaded|No player was found)
+
+## SQ-W3D-11 | Shields, quiver, slime arrow, camera bags
+@group A
+@commands `/cdevtest rdetail`, `makes` and `uses` of the recipes the writeups name
+@pass every check matches the value of the writeup
+@fails the shield, archery and bag recipes of Creative Equipment
+@jars creativeequipment
+@reviewed 2026-12-04
+@from SH-21 SH-25 AR-05 AR-15 CB-01 CB-03
+pace 0.5
+# SH-21 durability (the anvil needs a client)
+> cdevtest item minecraft:shield
+expect verb=item .*max_damage=336\b
+# SH-25
+> cdevtest makes minecraft:shield
+expect verb=makes id=creativeequipment:shaped/minecraft_planks_to_1_shield_by_shaped .*
+reject verb=makes id=minecraft:shield result="?minecraft:shield\*
+> cdevtest makes creativeequipment:copper_shield
+expect verb=makes id=creativeequipment:shaped/minecraft_planks_to_1_copper_shield_by_shaped .*
+> cdevtest makes creativeequipment:gold_shield
+expect verb=makes id=creativeequipment:shaped/minecraft_planks_to_1_gold_shield_by_shaped .*
+> cdevtest makes creativeequipment:diamond_shield
+expect verb=makes id=creativeequipment:smithing/shield_to_1_diamond_shield_by_smithing .*
+> cdevtest makes creativeequipment:netherite_shield
+expect verb=makes id=creativeequipment:smithing/diamond_shield_to_1_netherite_shield_by_smithing .*
+> cdevtest makes creativeequipment:echo_shield
+expect verb=makes id=creativeequipment:createsequencedassembly/echo_shield_sequenced_assembly .*
+> cdevtest makes creativeequipment:felsic_shield
+expect verb=makes id=creativeequipment:createsequencedassembly/felsic_shield_sequenced_assembly .*
+> cdevtest makes creativeequipment:dragon_shield
+expect verb=makes id=creativeequipment:createsequencedassembly/dragon_shield_sequenced_assembly .*
+# AR-05
+> cdevtest makes nock_enough_arrows:slime_arrow
+expect verb=makes id=creativeequipment:blueprint/archery/slime_arrow .*
+expect verb=makes id=creativeequipment:fletching/slime_ball_to_slime_arrow_by_fletching .*
+reject verb=makes id=nock_enough_arrows:\S* result="?nock_enough_arrows:slime_arrow\*
+# AR-15 pack recipe; whether Supplementaries' own is also listed is a note
+> cdevtest makes supplementaries:quiver
+expect verb=makes id=creativeequipment:shaped/leather_to_1_quiver_by_shaped .*
+# CB-01 the recipe (the tooltip needs a client)
+> cdevtest rdetail creativeequipment:shaped/string_to_leather_camera_bag_by_shaped
+expect verb=rdetail id=creativeequipment:shaped/string_to_leather_camera_bag_by_shaped serializer=\S+ result="?exposureextras:leather_camera_bag\*1\b
+> cdevtest uses minecraft:string
+expect verb=uses id=creativeequipment:shaped/string_to_leather_camera_bag_by_shaped .*
+# CB-03 recipe half (kept contents need a smithing table)
+> cdevtest rdetail creativeequipment:smithing/leather_camera_bag_to_iron_camera_bag_by_smithing
+expect verb=rdetail id=creativeequipment:smithing/leather_camera_bag_to_iron_camera_bag_by_smithing serializer=\S+ result="?exposureextras:iron_camera_bag\*1\b.* ingredients=.*base:exposureextras:leather_camera_bag,addition:minecraft:iron_block
+reject (\[cdevtest\] .*(done=0|error=)|Unknown (item|block|block type|entity)|Incorrect argument for command|Unknown or incomplete command|That position is not loaded|No player was found)
+
+## SQ-W3D-12 | Nests, egg crates, grown cornflower, hanging pot, guardian soup, frozen flesh
+@group A
+@commands `/cdevtest rdetail`, `makes` and `uses` of the recipes the writeups name
+@pass every check matches the value of the writeup
+@fails the nest, flower and hostile food recipes
+@jars creativedelight creativecompat
+@reviewed 2026-12-04
+@from NE-01 NE-02 NE-14 MT-10 POT-13 HTD-30 HTD-32 MB-54 MB-53 EX-06
+pace 0.5
+# NE-01
+> cdevtest rdetail creativedelight:emu_nest
+expect verb=rdetail id=creativedelight:emu_nest serializer=\S+ result="?creativedelight:emu_nest\*1\b
+> cdevtest uses immersive_weathering:oak_bark
+expect verb=uses id=creativedelight:emu_nest .*
+# NE-02
+> cdevtest rdetail creativedelight:duck_nest
+expect verb=rdetail id=creativedelight:duck_nest serializer=\S+.* ingredients=.*(grass|minecraft:tall_grass)
+> cdevtest rdetail creativedelight:goose_nest
+expect verb=rdetail id=creativedelight:goose_nest serializer=\S+.* ingredients=.*(grass|minecraft:tall_grass)
+# NE-14 recipes (textures and mining speed not run)
+> cdevtest rdetail creativedelight:duck_egg_crate
+expect verb=rdetail id=creativedelight:duck_egg_crate serializer=\S+
+> cdevtest rdetail creativedelight:duck_egg_from_crate
+expect verb=rdetail id=creativedelight:duck_egg_from_crate serializer=\S+ result="?untitledduckmod:duck_egg\*9\b
+> cdevtest rdetail creativedelight:goose_egg_crate
+expect verb=rdetail id=creativedelight:goose_egg_crate serializer=\S+
+> cdevtest rdetail creativedelight:goose_egg_from_crate
+expect verb=rdetail id=creativedelight:goose_egg_from_crate serializer=\S+ result="?untitledduckmod:goose_egg\*9\b
+# MT-10
+> cdevtest rdetail creativecompat:shapeless/grown_cornflower
+expect verb=rdetail id=creativecompat:shapeless/grown_cornflower serializer=\S+ result="?bushierflowers:grown_cornflower\*1\b.* ingredients=.*minecraft:cornflower,minecraft:cornflower,minecraft:cornflower,minecraft:cornflower
+# POT-13 recipe half
+> cdevtest rdetail creativecompat:shaped/rope_to_hanging_pot_by_shaped
+expect verb=rdetail .*ingredients=\S*rope\S*,\S*flower_pot\S*,\S*rich_soil
+# HTD-30
+> cdevtest makes oceansdelight:guardian_soup
+expect verb=makes id=creativedelight:farmersdelightcooking/guardian_soup .*
+> cdevtest recipes guardian_soup max=20
+reject id=hostiledelight:\S*guardian_soup
+# HTD-32
+> cdevtest recipes frozen_flesh max=10
+reject id=\S*frozen_?flesh
+# MB-54 no yellow dye, milling or cutting recipe left
+> cdevtest recipes buttercup max=10
+reject id=\S*buttercup
+# MB-53 server half: Sunny is not unregistered; disableSunny denies it and JEED hides it by client config
+# (mooblooms.md 4.11, hidden_effects in jeed-client.toml), so the registry keeps exactly the one effect. The JEI
+# and JEED search stays the client half.
+> cdevtest reg effect .*sunny.* max=10
+expect verb=reg kind=effect id=buzzier_bees:sunny
+expect verb=reg .*n=1\b
+# EX-06
+> cdevtest bytype exposure:film_developing max=40
+expect id=exposure:color_film_developing
+expect id=exposure:black_and_white_film_developing
+reject (\[cdevtest\] .*(done=0|error=)|Unknown (item|block|block type|entity)|Incorrect argument for command|Unknown or incomplete command|That position is not loaded|No player was found)
+
+## SQ-W3D-13 | Boot log: corn, loot drops, bee nests, wild crops, keg mixins, recipe book
+@group A
+@commands boot log lines
+@pass every check matches the value of the writeup
+@fails a data script or mixin that did not apply
+@jars creativecommon creativedelight creativebrewing creativeequipment
+@reviewed 2026-12-04
+@from CORN-10 MND-42 BN-01 CR-47 AL-37 AL-42 AR-17
+pace 0.5
+# CORN-10
+bootexpect \[corn-delight\] corn is villager food
+kjsreject corn_delight/.*(Error|error)
+# MND-42 boot half
+bootexpect \[loot-drops\] 27 drop pools and 2 shared entries in \d+ tables
+bootreject \[loot-drops\] .*(WARN|warning|problem)
+bootreject miners_delight.*loot modifier
+# BN-01
+bootexpect \[bee-nests\] \d+ chance/scale rules
+bootexpect \[bee-nests\] \d+ rule/biome pairs checked; \d+ rules, \d+ biomes tuned(?!.*problem)
+# CR-47 counts moved since the writeup, so any non-zero count passes
+bootexpect \[wild-crops\] [1-9]\d* crop modifiers added, [1-9]\d* mod modifiers off, [1-9]\d* biome-file patches removed
+bootexpect \[leaf-apples\] apples removed from (\d+) of \1 leaf tables
+bootreject \[wild-crops\].*(problems|not in)
+# AL-37
+bootreject (Mixin apply|mixin apply).*(failed|FAILED).*(create_central_kitchen|brewinandchewin)
+# AL-42 server half
+bootreject Parsing error loading recipe brewinandchewin:
+bootreject Mixin apply for mod \S+ failed.*(keg|Keg)
+# AR-17 boot line half (a client join is not run)
+bootexpect \[nock-recipe-book\] added server-side RecipeBookType
+> cdevtest tag item forge:fletching
+expect verb=tag .*n=
+reject (\[cdevtest\] .*(done=0|error=)|Unknown (item|block|block type|entity)|Incorrect argument for command|Unknown or incomplete command|That position is not loaded|No player was found)

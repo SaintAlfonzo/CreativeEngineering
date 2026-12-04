@@ -338,8 +338,8 @@ Since M8 (2026-11-04, plan_cb_publish.md 3b) the code is Creative Delight's Incu
 
 - **r1103 2026-11-03** (scratch server; verdicts in `perf/runs/r1103/` FINAL.md and the slice judged.md): PASS SQ-NEST-01; SQ-NEST-02 OPEN: 0 nests in swamp and savanna, but no loaded-ground check; hand-check.
 
-- [ ] **NE-01 emu nest recipe:** 5 bark in a U in a crafting table -> 1 Emu Nest, twig-nest sprite.
-- [ ] **NE-02 duck/goose recipes:** `T T`/`GGG` -> Duck Nest; `G G`/`TTT` -> Goose Nest (G grass, T tall grass).
+- [x] **NE-01 emu nest recipe:** 5 bark in a U in a crafting table -> 1 Emu Nest, twig-nest sprite. *2026-12-04 scratch server PASSED (r1204, SQ-W3D-12).*
+- [x] **NE-02 duck/goose recipes:** `T T`/`GGG` -> Duck Nest; `G G`/`TTT` -> Goose Nest (G grass, T tall grass). *2026-12-04 scratch server PASSED (r1204, SQ-W3D-12).*
 - [ ] **NE-03 emu lays in nest:** fence an adult emu with an emu nest, wait up to 10 min -> nest shows 1 emu egg (our recoloured texture), no egg on the ground.
 - [ ] **NE-04 duck lays in nest:** same with a duck and a duck nest -> Duck Egg Nest with 1 egg.
 - [ ] **NE-05 goose lays in nest:** same with a goose and a goose nest.
@@ -353,7 +353,7 @@ Since M8 (2026-11-04, plan_cb_publish.md 3b) the code is Creative Delight's Incu
   1.0.5 test) after installing Incubation Additions -> the nests are still there, no "missing registry
   entries" screen.
 - [ ] **NE-13 duck mod egg sprites:** hold a duck egg and a goose egg -> the new teal duck egg and pale pink goose egg sprites, not the duck mod's originals; also when thrown (thrown eggs use the item model).
-- [ ] **NE-14 egg crates:** 9 duck eggs -> Duck Egg Crate, crate -> 9 duck eggs; same for goose; crates show the new top/side textures with the chicken crate's bottom, mine fastest with an axe, drop themselves.
+- [ ] **NE-14 egg crates:** 9 duck eggs -> Duck Egg Crate, crate -> 9 duck eggs; same for goose; crates show the new top/side textures with the chicken crate's bottom, mine fastest with an axe, drop themselves. *2026-12-04 scratch server (r1204, SQ-W3D-12): the recipe, tag, data or server half only passed; the rest needs the game.*
 
 - [ ] **NE-15 goose golden egg:** (VTD-32) set `goldenEggChance` to 1, pen a goose with a goose nest -> it places a Golden Egg block beside itself at lay time, never walks to the nest, the nest stays empty. Set it to 0 -> geese lay into nests as before. Without Vintage Delight nothing changes.
 - [ ] **NE-16 golden egg away from walls:** (VTD-32a) chance 1; a goose against a wall or in a corner with open ground within 3 blocks places the egg block on the open ground; in a closed 1x1 pen it drops the item where it stands; never on the far side of a fence.

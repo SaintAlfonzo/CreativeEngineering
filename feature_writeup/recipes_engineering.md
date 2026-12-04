@@ -274,26 +274,26 @@ None. KubeJS logs a validation error for any helper call naming an item that doe
 
 Use JEI (recipe and usage views) and a creative test world with Create, IE and PNC machines.
 
-- [ ] **RE-01 Log:** `/reload` -> no `_validateAny` errors from engineering scripts in `server.log`.
-- [ ] **RE-02 Deployer early:** JEI brass hand -> gold plates; no brass needed.
-- [ ] **RE-03 Blast furnace (F1):** JEI `minecraft:blast_furnace` -> note whether any recipe exists; JEI locomotive -> needs
-  one.
-- [ ] **RE-04 Press, saw, drill:** JEI each -> the recipes in 2.1, including deploying the sawblade and drillhead.
-- [ ] **RE-05 Nether lock:** JEI alloy brick -> only blackstone + nether brick routes; blast brick -> cast iron + molten
-  nether bricks.
-- [ ] **RE-06 Workbench:** JEI Engineer's Workbench -> steel.
-- [ ] **RE-07 Steel:** pressure chamber at 6 bar with an iron ingot -> IE steel; 9 steel -> the steel block; a PNC recipe
-  that asks for compressed iron accepts steel.
+- [x] **RE-01 Log:** `/reload` -> no `_validateAny` errors from engineering scripts in `server.log`. *2026-12-04 scratch server PASSED (r1204, SQ-W2D-01).*
+- [x] **RE-02 Deployer early:** JEI brass hand -> gold plates; no brass needed. *2026-12-04 scratch server PASSED (r1204, SQ-W4D-03).*
+- [x] **RE-03 Blast furnace (F1):** JEI `minecraft:blast_furnace` -> note whether any recipe exists; JEI locomotive -> needs
+  one. *2026-12-04 scratch server PASSED (r1204, SQ-W3D-02).*
+- [x] **RE-04 Press, saw, drill:** JEI each -> the recipes in 2.1, including deploying the sawblade and drillhead. *2026-12-04 scratch server PASSED (r1204, SQ-W3D-02).*
+- [x] **RE-05 Nether lock:** JEI alloy brick -> only blackstone + nether brick routes; blast brick -> cast iron + molten
+  nether bricks. *2026-12-04 scratch server PASSED (r1204, SQ-W3D-02).*
+- [x] **RE-06 Workbench:** JEI Engineer's Workbench -> steel. *2026-12-04 scratch server PASSED (r1204, SQ-W3D-02).*
+- [x] **RE-07 Steel:** pressure chamber at 6 bar with an iron ingot -> IE steel; 9 steel -> the steel block; a PNC recipe
+  that asks for compressed iron accepts steel. *2026-12-04 scratch server PASSED (r1204, SQ-W2D-06).*
 - [ ] **RE-08 Dispenser (F2):** JEI dispenser -> note any recipe.
-- [ ] **RE-09 Mechanisms:** sequenced assembly of a vibration mechanism from an echo shard runs 3 loops; redstone
-  mechanism with a vibrating step completes on a vibrating table.
-- [ ] **RE-10 Transmitter and links:** craft a transmitter, then 2 redstone links; Etched radio and display link use it.
-- [ ] **RE-11 Rails:** 6 iron rods + stick -> 12 rails; workbench `railtransport` blueprint -> 12.
+- [x] **RE-09 Mechanisms:** sequenced assembly of a vibration mechanism from an echo shard runs 3 loops; redstone
+  mechanism with a vibrating step completes on a vibrating table. *2026-12-04 scratch server PASSED (r1204, SQ-W2D-06).*
+- [x] **RE-10 Transmitter and links:** craft a transmitter, then 2 redstone links; Etched radio and display link use it. *2026-12-04 scratch server PASSED (r1204, SQ-W2D-06).*
+- [x] **RE-11 Rails:** 6 iron rods + stick -> 12 rails; workbench `railtransport` blueprint -> 12. *2026-12-04 scratch server PASSED (r1204, SQ-W2D-06).*
 - [ ] **RE-12 Coal (F4):** 9 coal blocks in a pressure chamber at 8 bar -> note diamond or shard. Since 2026-11-16 see RE-31.
-- [ ] **RE-13 Stone generator:** mixer with water + lava, unheated / heated / superheated -> 1 / 5 / 10 cobblestone per
-  batch.
+- [x] **RE-13 Stone generator:** mixer with water + lava, unheated / heated / superheated -> 1 / 5 / 10 cobblestone per
+  batch. *2026-12-04 scratch server PASSED (r1204, SQ-W2D-06).*
 - [ ] **RE-21 Obsidian generator:** heated mixer with 250 mB water + 250 mB lava -> 1 obsidian, both fluids used up;
-  unheated -> nothing.
+  unheated -> nothing. *2026-12-04 scratch server (r1204, SQ-W3D-02): the recipe, tag, data or server half only passed; the rest needs the game.*
 - [ ] **RE-28 Iron bucket [scratch]:** *PASS r1031 (2026-10-31, SQ-RE-28; JEI look in game).* JEI `minecraft:bucket` -> only `shaped/bucket_from_plates` (3 iron plates, V shape).
 - [ ] **RE-29 Wooden bucket [scratch]:** craft from 3 planks; scoops and places water only (lava does nothing); on an adult
   cow or mooshroom it fills with milk (wooden milk bucket, since 2026-11-09; goats in RE-44); placing returns the wooden
@@ -322,16 +322,16 @@ Use JEI (recipe and usage views) and a creative test world with Create, IE and P
 - [ ] **RE-44 Goat and nut milk buckets [scratch]:** empty wooden bucket on an adult goat -> wooden goat milk bucket;
   drinking a wooden goat milk or nut milk bucket clears effects and returns the empty wooden bucket; their textures
   show (not the water bucket). Queue SQ-RE-44, look CQ-RE-01.
-- [ ] **RE-14 Ore stone:** compact 6 iron nuggets + 2 gravel + 250 mB lava -> crimsite; IE crush -> 5 iron nuggets.
-- [ ] **RE-15 Cinder flour:** 8 cinder flour + a strength potion -> 8 redstone and a glass bottle; a pile in the Bottler
-  with 180 mB strength -> 9 redstone.
+- [x] **RE-14 Ore stone:** compact 6 iron nuggets + 2 gravel + 250 mB lava -> crimsite; IE crush -> 5 iron nuggets. *2026-12-04 scratch server PASSED (r1204, SQ-W2D-07).*
+- [x] **RE-15 Cinder flour:** 8 cinder flour + a strength potion -> 8 redstone and a glass bottle; a pile in the Bottler
+  with 180 mB strength -> 9 redstone. *2026-12-04 scratch server PASSED (r1204, SQ-W2D-07).*
 - [ ] **RE-16 Amethyst crushing (F3):** JEI uses of an amethyst shard: millstone and crushing wheels each show one
   recipe (75 % amethyst dust), IE crusher one (amethyst dust + 25 % amethyst dust); no glowstone recipe from shards.
-- [ ] **RE-17 TNT:** JEI TNT -> only gunpowder + sulfur, ×4.
-- [ ] **RE-18 Layered obsidian:** superheated mixer, powdered obsidian block + 2000 mB lava -> layered obsidian; saw -> 12
-  sturdy plates.
-- [ ] **RE-19 Leather from flesh:** spout 250 mB creosote on rotten flesh -> prepared flesh; smoker -> leather.
-- [ ] **RE-20 Seashells:** sand on a vibrating table -> seashells, sometimes a nautilus shell.
+- [x] **RE-17 TNT:** JEI TNT -> only gunpowder + sulfur, ×4. *2026-12-04 scratch server PASSED (r1204, SQ-W3D-02).*
+- [x] **RE-18 Layered obsidian:** superheated mixer, powdered obsidian block + 2000 mB lava -> layered obsidian; saw -> 12
+  sturdy plates. *2026-12-04 scratch server PASSED (r1204, SQ-W2D-07).*
+- [x] **RE-19 Leather from flesh:** spout 250 mB creosote on rotten flesh -> prepared flesh; smoker -> leather. *2026-12-04 scratch server PASSED (r1204, SQ-W2D-07).*
+- [x] **RE-20 Seashells:** sand on a vibrating table -> seashells, sometimes a nautilus shell. *2026-12-04 scratch server PASSED (r1204, SQ-W2D-07).*
 
 ## 8. History
 

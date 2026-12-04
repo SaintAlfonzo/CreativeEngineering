@@ -7850,7 +7850,7 @@ sleep 90
 > forceload remove 14207 -13 14233 13
 expect \[zhh3\] tally crows=40 tamed=(?:[1-9]|1[0-4])\b
 
-## SQ-HH-439 | `expect \[zhh3\] tally crows=(?:2[5-9]|30) tamed=(?:[3-9]|1\d|20)\b`; `waitlog \[
+## SQ-HH-439 | thrown diamonds: 1 in 3 tames the crow and comes back, the rest are carried
 @group A
 @commands Boot D. HNH-62, J68: thrown diamond, 1 in 3 tames and returns the item, else the crow carries it as loot; N = 30 crows, 30 diamonds, one each; creative thrower is no threat. Statistical.; `forceload add 14267 -13 14293 13`; `sleep 3`; `fill 14267 -61 -13 14293 -47 13 minecraft:glass hollow`; `pbot spawn b439 14280 -60 12 minecraft:overworld creative`; `sleep 2`; `clear b439`; `zhh3 spawn crow 30 14280 -59 0 9`; `sleep 2`; `zhh3 throw b439 14280 -60 0 minecraft:diamond 30 9`; `sleep 60`; `zhh3 tally 14280 -55 0 14`; `capture T \[zhh3\] tally crows=\d+ tamed=(\d+)`; `/pbot inv b439 get`; `pbot remove b439`; `kill @e[type=hearthandharvest:crow,x=14267,y=-61,z=-13,dx=26,dy=14,dz=26]`; `forceload remove 14267 -13 14293 13`
 @pass `expect \[zhh3\] tally crows=30 tamed=(?:[3-9]\|1\d\|20)\b`; `waitlog \[zhh3\] invcount b439 minecraft:diamond {T} 10` (qrun only substitutes captures into commands and waitlog patterns, not expect); `expect \[zhh3\] tally crows=(?:2[5-9]|30) .*carrying=[1-9]`
@@ -7868,16 +7868,21 @@ sleep 2
 > zhh3 spawn crow 30 14280 -59 0 9
 sleep 2
 > zhh3 throw b439 14280 -60 0 minecraft:diamond 30 9
-> cdevtest tickwarp 1200
+# r1203c batch fault (2026-12-03): carried loot drops after crow.carryTicks = 1200 (hearth_and_harvest.md 5.8), so a tally after 1200 ticks read carrying=0; 600 ticks, and the three reads go out together so no diamond moves between them
+> cdevtest tickwarp 600
 waitlog verb=tickwarp end=done 120
+pace 0
 > zhh3 tally 14280 -55 0 14
+> pbot inv b439 get
+> cdevtest items 14280 -61 0 14 keep
+pace 2
+sleep 4
 capture T \[zhh3\] tally crows=\d+ tamed=(\d+)
 capture CR \[zhh3\] tally crows=\d+ .*carrying=(\d+)
-> pbot inv b439 get
 capture D verb=pbot\.inv bot=b439 slot=\d+ item=minecraft:diamond\*(\d+)
-> cdevtest items 14280 -61 0 14 keep
 # BF-FIX judge r1128q s27: cdevtest items prints `items=minecraft:diamond:15` (id:count), not id*count; r1128q read FL 15 (inventory 15 + floor 15 + carried 0 = 30)
-capture FL verb=items items=\S*minecraft:diamond:(\d+)
+# no diamond on the floor prints stacks=0
+capture FL verb=items items=.*?(?:minecraft:diamond:|stacks=)(\d+)
 > pbot remove b439
 > kill @e[type=hearthandharvest:crow,x=14267,y=-61,z=-13,dx=26,dy=14,dz=26]
 > forceload remove 14267 -13 14293 13
@@ -10840,6 +10845,9 @@ reject \[cdevtest\] verb=(\S+ done=0|pbot\.\S+ .*error=)
 @fails `SunflowerStemBlock.grow`; `placeAt`
 @from batches/r1111/hh_gear_b.qb
 @reviewed 2026-11-26
+# r1203d batch fault: 504 530 was not loaded ('That position is not loaded'); the row loads its own chunk
+> forceload add 500 526 508 534
+sleep 3
 > time set noon
 > season set MID_SUMMER
 > setblock 504 -61 530 minecraft:farmland

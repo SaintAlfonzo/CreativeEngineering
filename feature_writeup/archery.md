@@ -208,46 +208,46 @@ replacement or a hidden item.
 
 ## 7. In-game test suite
 
-- [ ] **AR-01 Fletching:** cutting board, feather + knife -> 2 arrow fletchings; emu feather -> 2 feathers.
+- [x] **AR-01 Fletching:** cutting board, feather + knife -> 2 arrow fletchings; emu feather -> 2 feathers. *2026-12-04 scratch server PASSED (r1204, SQ-W4D-01).*
 - [ ] **AR-02 Plain arrows:** fletching table, flint + stick + fletching -> 6 arrows; flint + iron rod + feather -> 6.
 - [ ] **AR-03 Shaft gates:** echoing arrow needs an aluminum rod (a stick or iron rod is refused); teleportation needs a
   silver / electrum / gold / rose gold rod; drill arrow a lead or uranium rod; dousing a metal rod.
-- [ ] **AR-04 Torch arrows:** smelt an arrow -> Quark torch arrow; campfire -> same; arrow + flint and steel in the grid ->
+- [x] **AR-04 Torch arrows:** smelt an arrow -> Quark torch arrow; campfire -> same; arrow + flint and steel in the grid ->
   torch arrow, flint and steel stays with 1 durability less; Deployer with flint and steel on an arrow -> same; 3 arrows +
-  torch -> 3.
-- [ ] **AR-05 NEA recipes gone:** JEI on a slime arrow -> only the pack's fletching and blueprint recipes; the NEA quiver
-  and NEA torch arrow don't show in JEI.
+  torch -> 3. *2026-12-04 scratch server PASSED (r1204, SQ-W2D-03).*
+- [x] **AR-05 NEA recipes gone:** JEI on a slime arrow -> only the pack's fletching and blueprint recipes; the NEA quiver
+  and NEA torch arrow don't show in JEI. *2026-12-04 scratch server PASSED (r1204, SQ-W3D-11).*
 - [ ] **AR-06 Big yields:** reinforced arrow from a dragon scale + steel rod + fletching -> 32; drill arrow from a steel
   drill head -> 64.
 - [ ] **AR-07 Explosive arrow (F5):** TNT + blaze rod (any `#forge:arrow_shaft/blazing`, only the blaze rod today) +
   fletching -> 4, at the fletching table and the archery blueprint; JEI shows the shaft slot as the tag. Recipes:
   scratch server PASSED 2026-10-22 (SQ-GM-04, blueprint and fletching take a blaze rod); the JEI view: client.
-- [ ] **AR-08 Split arrow:** grid, 6 arrows around electrum wire -> 2; brass wire works too. Workbench with the archery
-  blueprint: 4 arrows + wire -> 2 (F2).
-- [ ] **AR-09 Balloon arrow:** grid, balloon + arrow -> balloon arrow.
-- [ ] **AR-10 Archery blueprint:** echoing + ethereal + reinforced arrow over an empty schematic -> archery blueprint;
-  blueprint + empty schematic -> 2 blueprints.
-- [ ] **AR-11 Workbench arrows:** Engineer's Workbench with the archery blueprint lists every arrow in 2.1; flint +
-  stick + feather -> 6 arrows.
-- [ ] **AR-12 Bullet blueprint:** gunpowder + empty casing + gunpowder over an empty schematic -> bullet blueprint; the
-  workbench shows IE's cartridges.
+- [x] **AR-08 Split arrow:** grid, 6 arrows around electrum wire -> 2; brass wire works too. Workbench with the archery
+  blueprint: 4 arrows + wire -> 2 (F2). *2026-12-04 scratch server PASSED (r1204, SQ-W2D-03).*
+- [x] **AR-09 Balloon arrow:** grid, balloon + arrow -> balloon arrow. *2026-12-04 scratch server PASSED (r1204, SQ-W2D-03).*
+- [x] **AR-10 Archery blueprint:** echoing + ethereal + reinforced arrow over an empty schematic -> archery blueprint;
+  blueprint + empty schematic -> 2 blueprints. *2026-12-04 scratch server PASSED (r1204, SQ-W2D-03).*
+- [x] **AR-11 Workbench arrows:** Engineer's Workbench with the archery blueprint lists every arrow in 2.1; flint +
+  stick + feather -> 6 arrows. *2026-12-04 scratch server PASSED (r1204, SQ-W2D-03).*
+- [x] **AR-12 Bullet blueprint:** gunpowder + empty casing + gunpowder over an empty schematic -> bullet blueprint; the
+  workbench shows IE's cartridges. *2026-12-04 scratch server PASSED (r1204, SQ-W2D-03).*
 - [ ] **AR-13 Dragon scale bullets (F1)** (recipe category and input match: scratch server PASSED 2026-10-22, SQ-GM-04, `bullet` only, 64 out; the workbench
   screen: in game): Engineer's Workbench with the bullet blueprint -> the dragon scale recipe is
   listed; 64 casings + 32 gunpowder + a dragon scale -> 64 armor-piercing cartridges.
 - [ ] **AR-14 Enchantments gone:** enchanting table with a book at level 30, many rolls -> never Stockpile, Recovery or
   Cycle; new librarians and cashiers still sell enchanted books, never one of these three (F9); an anvil refuses a book of one. `/give` an enchanted book with Cycle -> red "REMOVED
   ITEM: DO NOT USE".
-- [ ] **AR-15 Quiver:** JEI on the Supplementaries quiver -> the pack's copper recipe; note whether Supplementaries' own
-  recipe is also listed (F8).
+- [x] **AR-15 Quiver:** JEI on the Supplementaries quiver -> the pack's copper recipe; note whether Supplementaries' own
+  recipe is also listed (F8). *2026-12-04 scratch server PASSED (r1204, SQ-W3D-11).*
 - [ ] **AR-16 Slingshot:** the Supplementaries slingshot recipe accepts leather, hemp fabric or canvas where it had
   rabbit hide.
 - [ ] **AR-17 Dedicated server join:** join the dedicated server with NEA installed -> no
-  `DecoderException ... readerIndex` kick; the log has `[nock-recipe-book] added server-side RecipeBookType`.
+  `DecoderException ... readerIndex` kick; the log has `[nock-recipe-book] added server-side RecipeBookType`. *2026-12-04 scratch server (r1204, SQ-W3D-13): the recipe, tag, data or server half only passed; the rest needs the game.*
 - [ ] **AR-18 Arrow tooltips:** hover a seeker, split and drill arrow -> one line each ("Homes in on entities", ...).
-- [ ] **AR-19 Repeated blueprint inputs (`tooling/conventions #7`):** Engineer's Workbench with the archery blueprint:
+- [x] **AR-19 Repeated blueprint inputs (`tooling/conventions #7`):** Engineer's Workbench with the archery blueprint:
   2 glowstone dust + 1 arrow -> 2 spectral arrows; 4 arrows + electrum wire -> 2 split arrows (both uncraftable before
   2026-11-16). Redstone components blueprint: 4 of one stone kind + quartz + redstone -> observer; 3 oak planks +
-  amethyst shard + redstone -> note block. Queue: SQ-AR-01 (recipe JSON), CQ-AR-01 (workbench).
+  amethyst shard + redstone -> note block. Queue: SQ-AR-01 (recipe JSON), CQ-AR-01 (workbench). *2026-12-04 scratch server PASSED (r1204, SQ-RFX-17).*
 
 ## 8. History
 

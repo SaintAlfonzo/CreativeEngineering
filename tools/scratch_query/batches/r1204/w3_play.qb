@@ -1,0 +1,874 @@
+# Scratch run r1204, third never-run tranche: crops, mooblooms, kegs, effects, shields, dyeing (row writer, 2026-12-04).
+# One group A boot; each row has its own 32 x 32 block area and its own bots. perf/runs/r1204/h_map.csv maps test ids to rows.
+
+@@section 1
+@@title W3 gameplay (r1204)
+@@date 2026-12-04
+@@jars creativecommon creativeequipment creativecompat creativebrewing creativedelight moremooblooms
+@@prep difficulty=normal spawn-monsters=true spawn-animals=true spawn-npcs=true
+@@prep toml loadingprotection-common.toml '"Loading Protection Configuration"' protectionDuration 1
+@@prep toml moremooblooms-common.toml moobloom feedChance 1.0
+
+## SQ-W3G-01 | Crops: right-click harvest replants tobacco, wheat, rice and a blueberry bush
+@group A
+@commands the fake player right-clicks ripe and unripe crops
+@pass ripe plants go back to their first stage, the unripe one stays
+@fails the replant rules of Creative Delight
+@jars creativedelight
+@reviewed 2026-12-04
+@from CR-02 CR-03 CR-04 CR-11 CR-35
+pace 0.3
+> gamerule naturalRegeneration false
+> gamerule doMobSpawning false
+> gamerule doDaylightCycle false
+> time set noon
+> weather clear 1000000
+> forceload add 7000 7000 7031 7031
+sleep 1
+> setblock 7003 -61 7008 minecraft:farmland[moisture=7]
+> setblock 7007 -61 7008 minecraft:farmland[moisture=7]
+> setblock 7011 -61 7008 minecraft:farmland[moisture=7]
+> setblock 7015 -61 7008 minecraft:farmland[moisture=7]
+# CR-02
+> setblock 7003 -60 7008 the_dirty_stuff:tobacco_seeds[blockstate=7]
+> cdevtest use 7003 -60 7008 face=up stand=7003,-60,7010
+> execute if block 7003 -60 7008 the_dirty_stuff:tobacco_seeds[blockstate=0] run say W3C CR02RIPE
+expect \] W3C CR02RIPE\s*$
+> cdevtest items 7003 -60 7008 3
+expect verb=items .*the_dirty_stuff:tobacco_leafs
+> setblock 7007 -60 7008 the_dirty_stuff:tobacco_seeds[blockstate=3]
+> cdevtest use 7007 -60 7008 face=up stand=7007,-60,7010
+> execute if block 7007 -60 7008 the_dirty_stuff:tobacco_seeds[blockstate=3] run say W3C CR02UNRIPE
+expect \] W3C CR02UNRIPE\s*$
+# CR-03
+> setblock 7011 -60 7008 minecraft:wheat[age=7]
+> cdevtest use 7011 -60 7008 face=up stand=7011,-60,7010
+> execute if block 7011 -60 7008 minecraft:wheat[age=0] run say W3C CR03
+expect \] W3C CR03\s*$
+# CR-04 any held item
+> setblock 7015 -60 7008 minecraft:wheat[age=7]
+> cdevtest use 7015 -60 7008 held=minecraft:flint face=up stand=7015,-60,7010
+> execute if block 7015 -60 7008 minecraft:wheat[age=0] run say W3C CR04A
+expect \] W3C CR04A\s*$
+> setblock 7015 -60 7008 minecraft:wheat[age=7]
+> cdevtest use 7015 -60 7008 held=minecraft:stone face=up stand=7015,-60,7010
+> execute if block 7015 -60 7008 minecraft:wheat[age=0] run say W3C CR04B
+expect \] W3C CR04B\s*$
+> execute if block 7015 -59 7008 minecraft:stone run say W3C CR04PLACED
+reject \] W3C CR04PLACED\s*$
+# CR-11 panicles on a rice plant standing in water
+> setblock 7019 -62 7008 minecraft:dirt
+> setblock 7019 -61 7008 minecraft:water
+> setblock 7019 -61 7008 farmersdelight:rice[age=3,supporting=true]
+> setblock 7019 -60 7008 farmersdelight:rice_panicles[age=3]
+> cdevtest use 7019 -60 7008 face=up stand=7019,-60,7010
+> execute if block 7019 -60 7008 farmersdelight:rice_panicles[age=0] run say W3C CR11
+expect \] W3C CR11\s*$
+# CR-35 the blueberry half
+> setblock 7023 -61 7008 minecraft:grass_block
+> setblock 7023 -60 7008 fruitsdelight:blueberry_bush[age=4]
+> cdevtest use 7023 -60 7008 face=up stand=7023,-60,7010
+> execute if block 7023 -60 7008 fruitsdelight:blueberry_bush[age=2] run say W3C CR35
+expect \] W3C CR35\s*$
+reject (\[cdevtest\] .*(done=0|error=)|Unknown (item|block|block type|entity)|Incorrect argument for command|Unknown or incomplete command|That position is not loaded|No player was found)
+
+## SQ-W3G-02 | Crops: hoe right-click replants 1, 4, 9, 16 and 25 plants and tills grass; tobacco follows
+@group A
+@commands a bot right-clicks the middle of ripe fields, `fill` replaces the replanted plants and reports their count
+@pass 1 wheat by wooden, 4 by golden, 9 by iron, 16 by diamond, 25 by echo hoe
+@fails `HoeHarvestArea` and the replant rules
+@jars creativedelight creativeequipment
+@reviewed 2026-12-04
+@from CR-05 CR-06 CR-21 CR-22 CR-27 CR-28 CR-30
+pace 0.3
+> gamerule naturalRegeneration false
+> gamerule doMobSpawning false
+> gamerule doDaylightCycle false
+> time set noon
+> weather clear 1000000
+> forceload add 7000 7064 7031 7095
+sleep 1
+> pbot spawn hrc 7003.5 -60 7092.5 minecraft:overworld survival
+sleep 5
+> clear hrc
+> effect clear hrc
+> pbot vulnerable hrc on
+> pbot pickup hrc off
+> fill 7000 -61 7064 7031 -61 7090 minecraft:farmland[moisture=7]
+> scoreboard objectives add w3h dummy
+# CR30
+> fill 7001 -60 7065 7007 -60 7071 minecraft:wheat[age=7]
+> tp hrc 7004.5 -60 7069.9 -135 40
+> cdevtest use 7004 -60 7068 as=hrc held=minecraft:wooden_hoe face=up
+> execute store result score CR30 w3h run fill 7001 -60 7065 7007 -60 7071 minecraft:air replace minecraft:wheat[age=0]
+> execute if score CR30 w3h matches 1 run say W3C CR30_1
+expect \] W3C CR30_1\s*$
+# CR27
+> fill 7010 -60 7065 7016 -60 7071 minecraft:wheat[age=7]
+> tp hrc 7013.5 -60 7069.9 -135 40
+> cdevtest use 7013 -60 7068 as=hrc held=minecraft:golden_hoe face=up
+> execute store result score CR27 w3h run fill 7010 -60 7065 7016 -60 7071 minecraft:air replace minecraft:wheat[age=0]
+> execute if score CR27 w3h matches 4 run say W3C CR27_4
+expect \] W3C CR27_4\s*$
+# CR05I
+> fill 7019 -60 7065 7025 -60 7071 minecraft:wheat[age=7]
+> tp hrc 7022.5 -60 7069.9 -135 40
+> cdevtest use 7022 -60 7068 as=hrc held=minecraft:iron_hoe face=up
+> execute store result score CR05I w3h run fill 7019 -60 7065 7025 -60 7071 minecraft:air replace minecraft:wheat[age=0]
+> execute if score CR05I w3h matches 9 run say W3C CR05I_9
+expect \] W3C CR05I_9\s*$
+# CR28
+> fill 7001 -60 7074 7007 -60 7080 minecraft:wheat[age=7]
+> tp hrc 7004.5 -60 7078.9 -135 40
+> cdevtest use 7004 -60 7077 as=hrc held=minecraft:diamond_hoe face=up
+> execute store result score CR28 w3h run fill 7001 -60 7074 7007 -60 7080 minecraft:air replace minecraft:wheat[age=0]
+> execute if score CR28 w3h matches 16 run say W3C CR28_16
+expect \] W3C CR28_16\s*$
+# CR05E
+> fill 7010 -60 7074 7016 -60 7080 minecraft:wheat[age=7]
+> tp hrc 7013.5 -60 7078.9 -135 40
+> cdevtest use 7013 -60 7077 as=hrc held=creativeequipment:echo_hoe face=up
+> execute store result score CR05E w3h run fill 7010 -60 7074 7016 -60 7080 minecraft:air replace minecraft:wheat[age=0]
+> execute if score CR05E w3h matches 25 run say W3C CR05E_25
+expect \] W3C CR05E_25\s*$
+# CR21
+> fill 7019 -60 7074 7025 -60 7080 the_dirty_stuff:tobacco_seeds[blockstate=7]
+> tp hrc 7022.5 -60 7078.9 -135 40
+> cdevtest use 7022 -60 7077 as=hrc held=minecraft:iron_hoe face=up
+> execute store result score CR21 w3h run fill 7019 -60 7074 7025 -60 7080 minecraft:air replace the_dirty_stuff:tobacco_seeds[blockstate=0]
+> execute if score CR21 w3h matches 9 run say W3C CR21_9
+expect \] W3C CR21_9\s*$
+# CR-22 a broken tobacco plant takes the 3 x 3 with it
+> fill 7003 -60 7085 7005 -60 7087 the_dirty_stuff:tobacco_seeds[blockstate=7]
+> setblock 7005 -60 7086 the_dirty_stuff:tobacco_seeds[blockstate=2]
+> tp hrc 7004.5 -60 7089.5 -135 40
+> cdevtest break 7004 -60 7086 as=hrc held=minecraft:iron_hoe
+> cdevtest count 7003 -60 7085 7005 -60 7087 minecraft:air
+expect verb=count block=minecraft:air n=9\b
+# CR-06 grass beside ripe wheat
+> setblock 7013 -61 7086 minecraft:grass_block
+> setblock 7014 -60 7086 minecraft:wheat[age=7]
+> cdevtest use 7013 -61 7086 as=hrc held=minecraft:iron_hoe face=up
+> execute if block 7013 -61 7086 minecraft:farmland if block 7014 -60 7086 minecraft:wheat[age=7] run say W3C CR06
+expect \] W3C CR06\s*$
+> fill 7000 -60 7064 7031 -60 7090 minecraft:air
+> fill 7000 -61 7064 7031 -61 7090 minecraft:grass_block
+> pbot remove hrc
+reject (\[cdevtest\] .*(done=0|error=)|Unknown (item|block|block type|entity)|Incorrect argument for command|Unknown or incomplete command|That position is not loaded|No player was found)
+
+## SQ-W3G-03 | Crops: berry pips soils, ender seeds light, stems, hemp tops, tobacco soil
+@group A
+@commands seeds used on soils, hoe breaks, random ticks
+@pass planted, broken or kept as documented
+@fails the soil and hoe rules of Creative Delight
+@jars creativedelight
+@reviewed 2026-12-04
+@from CR-10 CR-12 CR-15 CR-18 CR-23 CR-25
+pace 0.3
+> gamerule naturalRegeneration false
+> gamerule doMobSpawning false
+> gamerule doDaylightCycle false
+> time set noon
+> weather clear 1000000
+> forceload add 7000 7128 7031 7159
+sleep 1
+# CR-12 the soil half
+> setblock 7003 -61 7132 farmersdelight:rich_soil
+> cdevtest use 7003 -61 7132 held=berry_good:sweet_berry_pips face=up stand=7003,-60,7134
+> execute unless block 7003 -60 7132 minecraft:air run say W3C CR12_0
+expect \] W3C CR12_0\s*$
+> setblock 7006 -61 7132 farmersdelight:rich_soil_farmland[moisture=7]
+> cdevtest use 7006 -61 7132 held=berry_good:sweet_berry_pips face=up stand=7006,-60,7134
+> execute unless block 7006 -60 7132 minecraft:air run say W3C CR12_1
+expect \] W3C CR12_1\s*$
+> setblock 7009 -61 7132 immersive_weathering:mulch_block
+> cdevtest use 7009 -61 7132 held=berry_good:sweet_berry_pips face=up stand=7009,-60,7134
+> execute unless block 7009 -60 7132 minecraft:air run say W3C CR12_2
+expect \] W3C CR12_2\s*$
+# CR-15 daylight, then a closed dark box
+> setblock 7014 -61 7132 farmersdelight:rich_soil_farmland[moisture=7]
+> cdevtest use 7014 -61 7132 held=endercrop:ender_seeds face=up stand=7014,-60,7134
+> execute if block 7014 -60 7132 endercrop:ender_crop run say W3C CR15DAY
+reject \] W3C CR15DAY\s*$
+> fill 7018 -61 7130 7022 -57 7134 minecraft:stone
+> fill 7019 -60 7131 7021 -58 7133 minecraft:air
+> setblock 7020 -61 7132 farmersdelight:rich_soil_farmland[moisture=7]
+sleep 2
+> cdevtest use 7020 -61 7132 held=endercrop:ender_seeds face=up stand=7020,-60,7133
+> execute if block 7020 -60 7132 endercrop:ender_crop run say W3C CR15DARK
+expect \] W3C CR15DARK\s*$
+# CR-18 the stem beside the broken wheat
+> setblock 7004 -61 7140 minecraft:farmland[moisture=7]
+> setblock 7005 -61 7140 minecraft:farmland[moisture=7]
+> setblock 7004 -60 7140 minecraft:wheat[age=7]
+> setblock 7005 -60 7140 minecraft:pumpkin_stem[age=7]
+> cdevtest break 7004 -60 7140 held=minecraft:iron_hoe
+> execute if block 7005 -60 7140 minecraft:pumpkin_stem run say W3C CR18
+reject \] W3C CR18\s*$
+> execute if block 7005 -60 7140 minecraft:air run say W3C CR18GONE
+expect \] W3C CR18GONE\s*$
+# CR-10 three grown hemp plants
+> setblock 7012 -61 7140 minecraft:farmland[moisture=7]
+> setblock 7012 -60 7140 immersiveengineering:hemp[growth=bottom4]
+> setblock 7012 -59 7140 immersiveengineering:hemp[growth=top0]
+> setblock 7013 -61 7140 minecraft:farmland[moisture=7]
+> setblock 7013 -60 7140 immersiveengineering:hemp[growth=bottom4]
+> setblock 7013 -59 7140 immersiveengineering:hemp[growth=top0]
+> setblock 7014 -61 7140 minecraft:farmland[moisture=7]
+> setblock 7014 -60 7140 immersiveengineering:hemp[growth=bottom4]
+> setblock 7014 -59 7140 immersiveengineering:hemp[growth=top0]
+> cdevtest break 7013 -59 7140 held=minecraft:iron_hoe
+> execute if block 7012 -59 7140 minecraft:air if block 7014 -59 7140 minecraft:air if block 7012 -60 7140 immersiveengineering:hemp if block 7013 -60 7140 immersiveengineering:hemp if block 7014 -60 7140 immersiveengineering:hemp run say W3C CR10
+expect \] W3C CR10\s*$
+# CR-25 the soil under tobacco
+> setblock 7020 -61 7140 farmersdelight:rich_soil_farmland[moisture=7]
+> setblock 7020 -60 7140 the_dirty_stuff:tobacco_seeds[blockstate=4]
+> cdevtest break 7020 -61 7140 held=minecraft:iron_shovel
+sleep 1
+> execute if block 7020 -60 7140 the_dirty_stuff:tobacco_seeds run say W3C CR25
+reject \] W3C CR25\s*$
+# CR-23 farmland without water, random ticks
+# stone around both soils: with grass next to it the new dirt turned to grass within the same 40 rounds (r1204l)
+> fill 7000 -61 7146 7012 -61 7154 minecraft:stone
+> setblock 7004 -61 7150 minecraft:farmland[moisture=0]
+> setblock 7004 -60 7150 the_dirty_stuff:tobacco_seeds[blockstate=2]
+> setblock 7008 -61 7150 minecraft:farmland[moisture=0]
+# evidence for the bare-farmland check: water within 4 blocks keeps farmland, so count it and read both soils
+> cdevtest count 7000 -62 7146 7012 -59 7154 minecraft:water
+> cdevtest state 7008 -61 7150
+> cdevtest randomtick 7004 -61 7150 7008 -61 7150 40
+> cdevtest state 7004 -61 7150
+> cdevtest state 7008 -61 7150
+sleep 1
+> execute if block 7004 -61 7150 minecraft:farmland run say W3C CR23KEPT
+expect \] W3C CR23KEPT\s*$
+> execute if block 7008 -61 7150 minecraft:dirt run say W3C CR23BARE
+expect \] W3C CR23BARE\s*$
+reject (\[cdevtest\] .*(done=0|error=)|Unknown (item|block|block type|entity)|Incorrect argument for command|Unknown or incomplete command|That position is not loaded|No player was found)
+
+## SQ-W3G-04 | Mooblooms: name and age kept, flower food, cross-breeding, regrowing on grass, wild onions, syringe
+@group A
+@commands a bot feeds and samples cows and mooblooms
+@pass calf keeps its name; only its own flower feeds a lilybloom; two fed variants have a calf; a sheared one regrows only on grass
+@fails the moobloom entity or its food pools
+@jars moremooblooms creativedelight
+@reviewed 2026-12-04
+@from MB-30 MB-47 MB-48 MB-68 MB-76 MB-88 MB-35 EN-17
+pace 0.3
+> gamerule naturalRegeneration false
+> gamerule doMobSpawning false
+> gamerule doDaylightCycle false
+> time set noon
+> weather clear 1000000
+> forceload add 7000 7192 7031 7223
+sleep 1
+> pbot spawn mob 7003.5 -60 7220.5 minecraft:overworld survival
+sleep 5
+> clear mob
+> effect clear mob
+> pbot vulnerable mob on
+> pbot pickup mob off
+> summon minecraft:cow 7003.5 -60 7196.5 {NoAI:1b,PersistenceRequired:1b,Age:-24000,CustomName:'"Bess"'}
+> summon minecraft:cow 7007.5 -60 7196.5 {NoAI:1b,PersistenceRequired:1b}
+> summon moremooblooms:moobloom 7011.5 -60 7196.5 {NoAI:1b,PersistenceRequired:1b,Variant:"moremooblooms:lilybloom"}
+> summon minecraft:cow 7015.5 -60 7196.5 {NoAI:1b,PersistenceRequired:1b}
+> summon moremooblooms:moobloom 7019.5 -60 7196.5 {NoAI:1b,PersistenceRequired:1b,Variant:"moremooblooms:rosebloom"}
+> summon minecraft:husk 7023.5 -60 7196.5 {NoAI:1b,PersistenceRequired:1b}
+sleep 1
+# MB-30
+> pbot inv mob clear
+> pbot inv mob set 0 minecraft:lily_of_the_valley 2
+> pbot inv mob select 0
+> tp mob 7003.5 -60 7198.5
+> pbot interact mob @e[type=minecraft:cow,x=7003.5,y=-60,z=7196.5,distance=..1,limit=1]
+> execute as @e[type=moremooblooms:moobloom,x=7003.5,y=-60,z=7196.5,distance=..1,name=Bess] if entity @s run say W3C MB30NAME
+expect \] W3C MB30NAME\s*$
+> data get entity @e[type=moremooblooms:moobloom,x=7003.5,y=-60,z=7196.5,distance=..1,limit=1] Age
+expect has the following entity data: -\d{3,}
+# MB-88 the cow half
+> pbot inv mob clear
+> pbot inv mob set 0 farmersdelight:wild_onions 2
+> pbot inv mob select 0
+> tp mob 7007.5 -60 7198.5
+> pbot interact mob @e[type=minecraft:cow,x=7007.5,y=-60,z=7196.5,distance=..1,limit=1]
+> execute if entity @e[type=moremooblooms:moobloom,x=7007.5,y=-60,z=7196.5,distance=..1,nbt={Variant:"moremooblooms:onionbloom"}] run say W3C MB88
+expect \] W3C MB88\s*$
+# MB-68 wheat does nothing, its flower puts it in love
+> pbot inv mob clear
+> pbot inv mob set 0 minecraft:wheat 2
+> pbot inv mob select 0
+> tp mob 7011.5 -60 7198.5
+> pbot interact mob @e[type=moremooblooms:moobloom,x=7011.5,y=-60,z=7196.5,distance=..1,limit=1]
+> execute if entity @e[type=moremooblooms:moobloom,x=7011.5,y=-60,z=7196.5,distance=..1,nbt={InLove:0}] run say W3C MB68WHEAT
+expect \] W3C MB68WHEAT\s*$
+> pbot inv mob clear
+> pbot inv mob set 0 minecraft:lily_of_the_valley 2
+> pbot inv mob select 0
+> tp mob 7011.5 -60 7198.5
+> pbot interact mob @e[type=moremooblooms:moobloom,x=7011.5,y=-60,z=7196.5,distance=..1,limit=1]
+> execute unless entity @e[type=moremooblooms:moobloom,x=7011.5,y=-60,z=7196.5,distance=..1,nbt={InLove:0}] run say W3C MB68LILY
+expect \] W3C MB68LILY\s*$
+# EN-17 and MB-35: cow, moobloom, zombie
+> pbot inv mob clear
+> pbot inv mob set 0 creativedelight:sample_syringe 2
+> pbot inv mob select 0
+> tp mob 7015.5 -60 7198.5
+> pbot interact mob @e[type=minecraft:cow,x=7015.5,y=-60,z=7196.5,distance=..1,limit=1]
+> execute if entity @a[name=mob,nbt={Inventory:[{id:"creativedelight:cow_sample_syringe"}]}] run say W3C EN17COW
+expect \] W3C EN17COW\s*$
+> pbot inv mob clear
+> pbot inv mob set 0 creativedelight:sample_syringe 2
+> pbot inv mob select 0
+> tp mob 7019.5 -60 7198.5
+> pbot interact mob @e[type=moremooblooms:moobloom,x=7019.5,y=-60,z=7196.5,distance=..1,limit=1]
+> execute if entity @a[name=mob,nbt={Inventory:[{id:"creativedelight:cow_sample_syringe"}]}] run say W3C MB35
+expect \] W3C MB35\s*$
+> pbot inv mob clear
+> pbot inv mob set 0 creativedelight:sample_syringe 2
+> pbot inv mob select 0
+> tp mob 7023.5 -60 7198.5
+> pbot interact mob @e[type=minecraft:husk,x=7023.5,y=-60,z=7196.5,distance=..1,limit=1]
+> execute if entity @a[name=mob,nbt={Inventory:[{id:"creativedelight:cow_sample_syringe"}]}] run say W3C EN17ZOMBIE
+reject \] W3C EN17ZOMBIE\s*$
+# MB-76 a rosebloom and a bluebloom in a pen
+> fill 7003 -60 7206 7007 -59 7210 minecraft:glass
+> fill 7004 -60 7207 7006 -59 7209 minecraft:air
+> summon moremooblooms:moobloom 7004.5 -60 7208.5 {PersistenceRequired:1b,Variant:"moremooblooms:rosebloom",InLove:600}
+> summon moremooblooms:moobloom 7006.5 -60 7208.5 {PersistenceRequired:1b,Variant:"moremooblooms:bluebloom",InLove:600}
+# MB-47 and MB-48: sheared, on grass and on stone
+> fill 7013 -61 7207 7015 -61 7209 minecraft:grass_block
+> fill 7012 -60 7206 7016 -59 7210 minecraft:glass
+> fill 7013 -60 7207 7015 -59 7209 minecraft:air
+> summon moremooblooms:moobloom 7014.5 -60 7208.5 {PersistenceRequired:1b,Variant:"moremooblooms:rosebloom",Sheared:1b}
+> fill 7021 -61 7207 7023 -61 7209 minecraft:stone
+> fill 7020 -60 7206 7024 -59 7210 minecraft:glass
+> fill 7021 -60 7207 7023 -59 7209 minecraft:air
+> summon moremooblooms:moobloom 7022.5 -60 7208.5 {PersistenceRequired:1b,Variant:"moremooblooms:rosebloom",Sheared:1b}
+sleep 20
+> execute if entity @e[type=moremooblooms:moobloom,x=7005.5,y=-60,z=7208.5,distance=..3,nbt=!{Age:0},nbt={InLove:0}] run say W3C MB76
+expect \] W3C MB76\s*$
+> cdevtest tickwarp 10000
+waitlog verb=tickwarp .*end=done 300
+> execute if entity @e[type=moremooblooms:moobloom,x=7014.5,y=-60,z=7208.5,distance=..3,nbt={Sheared:0b}] run say W3C MB47
+expect \] W3C MB47\s*$
+> execute if entity @e[type=moremooblooms:moobloom,x=7022.5,y=-60,z=7208.5,distance=..3,nbt={Sheared:1b}] run say W3C MB48
+expect \] W3C MB48\s*$
+> kill @e[type=!minecraft:player,x=7000,y=-64,z=7192,dx=31,dy=20,dz=31]
+> pbot remove mob
+reject (\[cdevtest\] .*(done=0|error=)|Unknown (item|block|block type|entity)|Incorrect argument for command|Unknown or incomplete command|That position is not loaded|No player was found)
+
+## SQ-W3G-05 | Keg: beer ferments to the tank, pouring both ways, milk, exact multiples, temperature ranges, decay, kombucha
+@group A
+@commands kegs placed with inputs and fluids
+@pass each keg ferments or stays as its test says
+@fails the fermenting recipes or the Keg of Creative Brewing
+@jars creativebrewing
+@reviewed 2026-12-04
+@from AL-01 AL-03 AL-04 AL-07 AL-08 AL-09 AL-10 AL-14 AL-17
+pace 0.3
+> gamerule naturalRegeneration false
+> gamerule doMobSpawning false
+> gamerule doDaylightCycle false
+> time set noon
+> weather clear 1000000
+> forceload add 7000 7256 7031 7287
+sleep 1
+> setblock 7003 -60 7260 brewinandchewin:keg{FluidTank:{FluidName:"minecraft:water",Amount:1000},Inventory:{Size:9,Items:[{Slot:0,id:"minecraft:wheat",Count:3b},{Slot:1,id:"minecraft:dandelion",Count:3b},{Slot:2,id:"minecraft:brown_mushroom",Count:3b}]},FermentTime:9560}
+> setblock 7011 -60 7260 brewinandchewin:keg{FluidTank:{FluidName:"brewinandchewin:beer",Amount:1000}}
+> setblock 7019 -60 7260 brewinandchewin:keg{FluidTank:{FluidName:"brewinandchewin:beer",Amount:500}}
+> setblock 7027 -60 7260 brewinandchewin:keg{}
+> setblock 7002 -60 7269 minecraft:ice
+> setblock 7010 -60 7269 minecraft:ice
+> setblock 7018 -60 7269 minecraft:ice
+> setblock 7026 -60 7269 minecraft:ice
+> setblock 7003 -60 7269 brewinandchewin:keg{FluidTank:{FluidName:"minecraft:milk",Amount:750},Inventory:{Size:9,Items:[{Slot:0,id:"minecraft:sugar",Count:3b},{Slot:1,id:"minecraft:cocoa_beans",Count:3b},{Slot:2,id:"minecraft:cocoa_beans",Count:3b}]}}
+> setblock 7011 -60 7269 brewinandchewin:keg{FluidTank:{FluidName:"minecraft:milk",Amount:1000},Inventory:{Size:9,Items:[{Slot:0,id:"minecraft:sugar",Count:3b},{Slot:1,id:"minecraft:cocoa_beans",Count:3b},{Slot:2,id:"minecraft:cocoa_beans",Count:3b}]}}
+> setblock 7019 -60 7269 brewinandchewin:keg{FluidTank:{FluidName:"minecraft:water",Amount:1000},Inventory:{Size:9,Items:[{Slot:0,id:"minecraft:glow_berries",Count:3b},{Slot:1,id:"minecraft:glowstone_dust",Count:3b},{Slot:2,id:"minecraft:glow_ink_sac",Count:3b}]}}
+> setblock 7027 -60 7269 brewinandchewin:keg{FluidTank:{FluidName:"minecraft:water",Amount:1000},Inventory:{Size:9,Items:[{Slot:0,id:"minecraft:wheat",Count:3b},{Slot:1,id:"minecraft:dandelion",Count:3b},{Slot:2,id:"minecraft:brown_mushroom",Count:3b}]}}
+> setblock 7002 -60 7278 minecraft:campfire[lit=true]
+> setblock 7004 -60 7278 minecraft:campfire[lit=true]
+> setblock 7010 -60 7278 minecraft:campfire[lit=true]
+> setblock 7012 -60 7278 minecraft:campfire[lit=true]
+> setblock 7003 -60 7278 brewinandchewin:keg{FluidTank:{FluidName:"brewinandchewin:bloody_mary",Amount:1000},Inventory:{Size:9,Items:[{Slot:0,id:"minecraft:crimson_fungus",Count:3b},{Slot:1,id:"minecraft:nether_wart",Count:3b},{Slot:2,id:"minecraft:fermented_spider_eye",Count:3b},{Slot:3,id:"minecraft:shroomlight",Count:3b}]}}
+> setblock 7011 -60 7278 brewinandchewin:keg{FluidTank:{FluidName:"minecraft:water",Amount:1000},Inventory:{Size:9,Items:[{Slot:0,id:"minecraft:wheat",Count:3b},{Slot:1,id:"minecraft:dandelion",Count:3b},{Slot:2,id:"minecraft:brown_mushroom",Count:3b}]}}
+> setblock 7019 -60 7278 brewinandchewin:keg{FluidTank:{FluidName:"create_central_kitchen:green_tea",Amount:1000},Inventory:{Size:9,Items:[{Slot:0,id:"minecraft:carrot",Count:3b},{Slot:1,id:"minecraft:sweet_berries",Count:3b},{Slot:2,id:"farmersrespite:black_tea_leaves",Count:3b}]}}
+> setblock 7027 -60 7278 brewinandchewin:keg{FluidTank:{FluidName:"minecraft:water",Amount:1000},Inventory:{Size:9,Items:[{Slot:0,id:"minecraft:wheat",Count:3b}]},FermentTime:2000}
+# AL-03
+> cdevtest use 7011 -60 7260 held=brewinandchewin:tankard face=north stand=7011,-60,7262
+expect main=\S*brewinandchewin:beer
+> data get block 7011 -60 7260 FluidTank.Amount
+expect 7011, -60, 7260 has the following block data: 750$
+# AL-04
+> cdevtest use 7019 -60 7260 held=brewinandchewin:beer face=north stand=7019,-60,7262
+expect main=\S*brewinandchewin:tankard
+> data get block 7019 -60 7260 FluidTank.Amount
+expect 7019, -60, 7260 has the following block data: 750$
+# AL-07 the bucket half
+> cdevtest use 7027 -60 7260 held=minecraft:milk_bucket face=north stand=7027,-60,7262
+> data get block 7027 -60 7260 FluidTank.Amount
+expect 7027, -60, 7260 has the following block data: 1000$
+sleep 12
+# AL-01 the last ticks of a batch; wheat, dandelion, brown mushroom since alcohol.md 8.6
+> data get block 7003 -60 7260 FluidTank.FluidName
+expect 7003, -60, 7260 has the following block data: "brewinandchewin:beer"
+> data get block 7003 -60 7260 Inventory.Items[0].Count
+expect 7003, -60, 7260 has the following block data: 2b
+# AL-08
+> data get block 7003 -60 7269 FermentTime
+expect 7003, -60, 7269 has the following block data: 0$
+> data get block 7011 -60 7269 FermentTime
+expect 7011, -60, 7269 has the following block data: [1-9]
+# AL-09
+> data get block 7019 -60 7269 FermentTime
+expect 7019, -60, 7269 has the following block data: [1-9]
+> data get block 7027 -60 7269 FermentTime
+expect 7027, -60, 7269 has the following block data: [1-9]
+# AL-10
+> data get block 7003 -60 7278 FermentTime
+expect 7003, -60, 7278 has the following block data: [1-9]
+> data get block 7011 -60 7278 FermentTime
+expect 7011, -60, 7278 has the following block data: 0$
+# AL-17
+> data get block 7019 -60 7278 FermentTime
+expect 7019, -60, 7278 has the following block data: [1-9]
+# AL-14 an unfinished batch without its ingredients
+> data get block 7027 -60 7278 FermentTime
+expect 7027, -60, 7278 has the following block data: 0$
+> fill 7000 -60 7256 7031 -60 7287 minecraft:air
+reject (\[cdevtest\] .*(done=0|error=)|Unknown (item|block|block type|entity)|Incorrect argument for command|Unknown or incomplete command|That position is not loaded|No player was found)
+
+## SQ-W3G-06 | Drinks and effects: Intoxication, Sweet Heart, Ghast Brew, Heal Aura, Collapsing, helmet repair
+@group A
+@commands bots eat, drink or get an effect
+@pass health, food and effects as documented
+@fails the effects of Creative Brewing or the food of Hostile Delight
+@jars creativebrewing creativedelight creativeequipment
+@reviewed 2026-12-04
+@from AL-28 AL-31 HTD-31 HTD-12 EF-14 GR-18
+pace 0.3
+> gamerule naturalRegeneration false
+> gamerule doMobSpawning false
+> gamerule doDaylightCycle false
+> time set noon
+> weather clear 1000000
+> forceload add 7000 7320 7031 7351
+sleep 1
+> pbot spawn efa 7003.5 -60 7348.5 minecraft:overworld survival
+> pbot spawn efb 7007.5 -60 7348.5 minecraft:overworld survival
+> pbot spawn efc 7011.5 -60 7348.5 minecraft:overworld survival
+> pbot spawn efd 7015.5 -60 7348.5 minecraft:overworld survival
+> pbot spawn efe 7019.5 -60 7348.5 minecraft:overworld survival
+> pbot spawn eff 7023.5 -60 7348.5 minecraft:overworld survival
+sleep 5
+> clear efa
+> effect clear efa
+> pbot vulnerable efa on
+> pbot pickup efa off
+> clear efb
+> effect clear efb
+> pbot vulnerable efb on
+> pbot pickup efb off
+> clear efc
+> effect clear efc
+> pbot vulnerable efc on
+> pbot pickup efc off
+> clear efd
+> effect clear efd
+> pbot vulnerable efd on
+> pbot pickup efd off
+> clear efe
+> effect clear efe
+> pbot vulnerable efe on
+> pbot pickup efe off
+> clear eff
+> effect clear eff
+> pbot vulnerable eff on
+> pbot pickup eff off
+# AL-28
+> pbot hunger efb 10
+> effect give efb brewinandchewin:intoxication 300 0
+> pbot inv efb set 0 minecraft:bread 1
+> pbot inv efb select 0
+> cdevtest player efb
+> pbot eat efb main
+sleep 3
+> cdevtest player efb
+expect name=efb .*food=1[1-9] sat=0 
+# AL-31
+> effect give efc minecraft:instant_damage 1 0
+> effect give efc brewinandchewin:sweet_heart 60 0
+sleep 4
+> cdevtest player efc
+expect name=efc .*health=(1[5-9]|20)
+# HTD-31 4 health, heals 8 once
+> attribute efd minecraft:generic.max_health base set 40
+> effect give efd minecraft:instant_damage 1 1
+sleep 1
+> cdevtest player efd
+> pbot inv efd set 0 hostiledelight:ghastbrew 1
+> pbot inv efd select 0
+> pbot eat efd main
+sleep 3
+> cdevtest player efd
+expect name=efd .*health=16 
+# HTD-12 the hit takes its own 6, no extra 3
+> effect give efe hostiledelight:collapsing 60 0
+> effect give efe minecraft:instant_damage 1 0
+sleep 2
+> cdevtest player efe
+expect name=efe .*health=14 
+# EF-14 through the effect of the jam
+> tp eff 7023.5 -60 7340.5
+> summon minecraft:husk 7025.5 -60 7340.5 {NoAI:1b,PersistenceRequired:1b,Tags:["w3ef"]}
+> effect give eff fruitsdelight:heal_aura 30 0
+sleep 8
+> data get entity @e[tag=w3ef,limit=1] Health
+expect has the following entity data: (1?\d(\.\d+)?)f
+> kill @e[tag=w3ef]
+# GR-18 +50 durability per 10 s, worn
+> item replace entity eff armor.head with dragonloot:dragon_helmet{Damage:300}
+sleep 12
+> execute if entity @a[name=eff,nbt={Inventory:[{Slot:103b,tag:{Damage:300}}]}] run say W3C GR18SAME
+reject \] W3C GR18SAME\s*$
+> execute if entity @a[name=eff,nbt={Inventory:[{Slot:103b,tag:{Damage:200}}]}] run say W3C GR18REPAIRED
+> execute if entity @a[name=eff,nbt={Inventory:[{Slot:103b,tag:{Damage:250}}]}] run say W3C GR18REPAIRED
+expect \] W3C GR18REPAIRED\s*$
+> pbot remove efa
+> pbot remove efb
+> pbot remove efc
+> pbot remove efd
+> pbot remove efe
+> pbot remove eff
+reject (\[cdevtest\] .*(done=0|error=)|Unknown (item|block|block type|entity)|Incorrect argument for command|Unknown or incomplete command|That position is not loaded|No player was found)
+
+## SQ-W3G-06M | Milk bottle with Tipsy and another curable effect (crashes the server until the pack fixes it)
+@group A
+@commands a bot with Tipsy and Speed drinks a milk bottle
+@pass Speed is gone, Tipsy stays (it goes last)
+@fails a crash is `PreventTaggedEffectRemovalMixin`: its helper sits in a class of the mixin package
+@jars creativebrewing
+@reviewed 2026-12-04
+@from AL-27
+@draft drinking a milk bottle with a curable effect crashes the server (r1204h, IllegalClassLoadError); bot with `effect give tipsy` and `speed`, `pbot eat`, then Speed gone and Tipsy kept; run it once the pack fixes that
+## SQ-W3G-07 | Shields: copper lets 80 % of a hit through from the front, all of it from behind; knockback; an axe lowers it
+@group A
+@commands one bot hits another with the bare hand and an axe
+@pass health left 16.8 from the front (80 % of a 4 damage hit), 16 from behind
+@fails the physical block rules of `[shields]`
+@jars creativeequipment
+@reviewed 2026-12-04
+@from SH-05 SH-07 SH-16 SH-18
+pace 0.3
+> gamerule naturalRegeneration false
+> gamerule doMobSpawning false
+> gamerule doDaylightCycle false
+> time set noon
+> weather clear 1000000
+> forceload add 7000 7384 7031 7415
+sleep 1
+> pbot spawn sva 7003.5 -60 7412.5 minecraft:overworld survival
+> pbot spawn svb 7007.5 -60 7412.5 minecraft:overworld survival
+> pbot spawn svc 7011.5 -60 7412.5 minecraft:overworld survival
+> pbot spawn svd 7015.5 -60 7412.5 minecraft:overworld survival
+sleep 5
+> clear sva
+> effect clear sva
+> pbot vulnerable sva on
+> pbot pickup sva off
+> clear svb
+> effect clear svb
+> pbot vulnerable svb on
+> pbot pickup svb off
+> clear svc
+> effect clear svc
+> pbot vulnerable svc on
+> pbot pickup svc off
+> clear svd
+> effect clear svd
+> pbot vulnerable svd on
+> pbot pickup svd off
+# SH-05, then SH-07 from behind
+> pbot inv sva set 40 creativeequipment:copper_shield 1
+> pbot inv svb set 40 creativeequipment:copper_shield 1
+> tp sva 7006.5 -60 7394.5 0 0
+> tp svc 7006.5 -60 7396.5 180 0
+> tp svb 7014.5 -60 7394.5 180 0
+> tp svd 7014.5 -60 7396.5 180 0
+# a bare hand does 1 damage and 0.8 left is under 1, so the round-down rule blocks it; a wooden sword (4) shows 80 %
+> pbot inv svc set 0 minecraft:wooden_sword 1
+> pbot inv svc select 0
+> pbot inv svd set 0 minecraft:wooden_sword 1
+> pbot inv svd select 0
+> pbot useitem sva off 400
+> pbot useitem svb off 400
+sleep 1
+> pbot attack svc sva
+> pbot attack svd svb
+sleep 1
+> cdevtest player sva
+> cdevtest player svb
+expect name=sva .*health=16\.8\d* 
+expect name=svb .*health=16 
+# SH-16 netherite raised holds its place
+> pbot inv sva set 40 creativeequipment:netherite_shield 1
+> tp sva 7006.5 -60 7394.5 0 0
+> tp svc 7006.5 -60 7396.5 180 0
+> pbot useitem sva off 400
+sleep 1
+> pbot attack svc sva
+sleep 1
+> cdevtest player sva
+> execute if entity @a[name=sva,x=7006.5,y=-60,z=7394.5,distance=..0.3] run say W3C SH16
+expect \] W3C SH16\s*$
+# SH-18 an axe lowers it for about 1 s
+> pbot inv svc set 0 minecraft:iron_axe 1
+> pbot inv svc select 0
+> pbot useitem sva off 400
+sleep 1
+> pbot attack svc sva
+> cdevtest player sva
+expect name=sva .*using=no 
+> pbot remove sva
+> pbot remove svb
+> pbot remove svc
+> pbot remove svd
+reject (\[cdevtest\] .*(done=0|error=)|Unknown (item|block|block type|entity)|Incorrect argument for command|Unknown or incomplete command|That position is not loaded|No player was found)
+
+## SQ-W3G-08 | A shovel takes the sand off a sandy stone brick, one step per click
+@group A
+@commands a bot uses an iron shovel on a placed sandy stone brick
+@pass sandiness 1 steps down to 0 (DY-09 shovel half; the soap half is in SQ-W3G-08U)
+@fails Immersive Weathering's sandy block interaction
+@jars creativecompat creativecommon
+@reviewed 2026-12-04
+@from DY-09
+pace 0.3
+> gamerule naturalRegeneration false
+> gamerule doMobSpawning false
+> gamerule doDaylightCycle false
+> time set noon
+> weather clear 1000000
+> forceload add 7000 7448 7031 7479
+sleep 1
+> pbot spawn dyb 7002.5 -60 7450.5 minecraft:overworld survival
+sleep 5
+> clear dyb
+> effect clear dyb
+> pbot vulnerable dyb on
+# DY-09 the shovel half
+> setblock 7015 -60 7452 immersive_weathering:sandy_stone_bricks[sandiness=1]
+> tp dyb 7015.5 -60 7454.5
+> cdevtest use 7015 -60 7452 as=dyb held=minecraft:iron_shovel face=up
+> execute if block 7015 -60 7452 immersive_weathering:sandy_stone_bricks[sandiness=0] run say W3C DY09SHOVEL
+expect \] W3C DY09SHOVEL\s*$
+> pbot remove dyb
+reject (\[cdevtest\] .*(done=0|error=)|Unknown (item|block|block type|entity)|Incorrect argument for command|Unknown or incomplete command|That position is not loaded|No player was found)
+
+## SQ-W3G-08U | Soap, glow ink, shears, hoe and banner dye on placed blocks (not built yet)
+@group A
+@commands the fake player uses soap, glow ink, shears and a hoe on blocks
+@pass each block becomes its documented twin
+@fails the in-world dyeing and cleaning rules
+@jars creativecompat creativecommon
+@reviewed 2026-12-04
+@from DY-08 DY-09 DY-11 DY-13
+@draft not built: dyeing.md 3.2 and 3.5 to 3.7 (TODO blocks/dyeing #1, "Build not started"); every use returns PASS, no block reacts (r1204i, r1204l). The steps are written below as comments: uncomment them and drop this line once it is built
+#~ pace 0.3
+#~ > gamerule naturalRegeneration false
+#~ > gamerule doMobSpawning false
+#~ > gamerule doDaylightCycle false
+#~ > time set noon
+#~ > weather clear 1000000
+#~ > forceload add 7000 7448 7031 7479
+#~ sleep 1
+#~ > pbot spawn dyb 7002.5 -60 7450.5 minecraft:overworld survival
+#~ sleep 5
+#~ > clear dyb
+#~ > effect clear dyb
+#~ > pbot vulnerable dyb on
+#~ # DY-11
+#~ > setblock 7003 -60 7452 glow_ink_plus:glow_red_wool
+#~ > tp dyb 7003.5 -60 7454.5
+#~ > cdevtest use 7003 -60 7452 as=dyb held=supplementaries:soap face=up
+#~ > execute if block 7003 -60 7452 glow_ink_plus:glow_white_wool run say W3C DY11A
+#~ expect \] W3C DY11A\s*$
+#~ > setblock 7007 -60 7452 glow_ink_plus:glow_white_wool
+#~ > tp dyb 7007.5 -60 7454.5
+#~ > cdevtest use 7007 -60 7452 as=dyb held=supplementaries:soap face=up
+#~ > execute if block 7007 -60 7452 minecraft:white_wool run say W3C DY11B
+#~ expect \] W3C DY11B\s*$
+#~ > setblock 7011 -60 7452 minecraft:red_wool
+#~ > tp dyb 7011.5 -60 7454.5
+#~ > cdevtest use 7011 -60 7452 as=dyb held=minecraft:glow_ink_sac face=up
+#~ > execute if block 7011 -60 7452 glow_ink_plus:glow_red_wool run say W3C DY11C
+#~ expect \] W3C DY11C\s*$
+#~ # DY-09
+#~ > setblock 7015 -60 7452 immersive_weathering:sandy_stone_bricks
+#~ > tp dyb 7015.5 -60 7454.5
+#~ > cdevtest use 7015 -60 7452 as=dyb held=supplementaries:soap face=up
+#~ > execute if block 7015 -60 7452 minecraft:stone_bricks run say W3C DY09
+#~ expect \] W3C DY09\s*$
+#~ # DY-13
+#~ > setblock 7019 -60 7452 architects_palette:overgrown_algal_bricks
+#~ > tp dyb 7019.5 -60 7454.5
+#~ > cdevtest use 7019 -60 7452 as=dyb held=minecraft:shears face=up
+#~ > execute if block 7019 -60 7452 architects_palette:algal_bricks run say W3C DY13SHEARS
+#~ expect \] W3C DY13SHEARS\s*$
+#~ > setblock 7023 -60 7452 minecraft:muddy_mangrove_roots
+#~ > tp dyb 7023.5 -60 7454.5
+#~ > cdevtest use 7023 -60 7452 as=dyb held=minecraft:iron_hoe face=up
+#~ > execute if block 7023 -60 7452 minecraft:mangrove_roots run say W3C DY13HOE
+#~ expect \] W3C DY13HOE\s*$
+#~ > setblock 7027 -60 7452 minecraft:mossy_cobblestone
+#~ > tp dyb 7027.5 -60 7454.5
+#~ > cdevtest use 7027 -60 7452 as=dyb held=supplementaries:soap face=up
+#~ > execute if block 7027 -60 7452 minecraft:cobblestone run say W3C DY13MOSSY
+#~ expect \] W3C DY13MOSSY\s*$
+#~ > setblock 7003 -60 7458 quark:dirty_glass
+#~ > tp dyb 7003.5 -60 7460.5
+#~ > cdevtest use 7003 -60 7458 as=dyb held=supplementaries:soap face=up
+#~ > execute if block 7003 -60 7458 minecraft:glass run say W3C DY13DIRTY
+#~ expect \] W3C DY13DIRTY\s*$
+#~ > setblock 7007 -60 7458 minecraft:muddy_mangrove_roots
+#~ > tp dyb 7007.5 -60 7460.5
+#~ > cdevtest use 7007 -60 7458 as=dyb held=supplementaries:soap face=up
+#~ > execute if block 7007 -60 7458 minecraft:mangrove_roots run say W3C DY13MUDDY
+#~ expect \] W3C DY13MUDDY\s*$
+#~ # DY-08 a plain banner takes dye, a patterned one does not
+#~ > setblock 7011 -60 7458 minecraft:white_banner
+#~ > tp dyb 7011.5 -60 7460.5
+#~ > cdevtest use 7011 -60 7458 as=dyb held=minecraft:red_dye face=up
+#~ > execute if block 7011 -60 7458 minecraft:red_banner run say W3C DY08PLAIN
+#~ expect \] W3C DY08PLAIN\s*$
+#~ > setblock 7015 -60 7458 minecraft:white_banner{Patterns:[{Pattern:"cr",Color:15}]}
+#~ > tp dyb 7015.5 -60 7460.5
+#~ > cdevtest use 7015 -60 7458 as=dyb held=minecraft:red_dye face=up
+#~ > execute if block 7015 -60 7458 minecraft:white_banner run say W3C DY08PATTERN
+#~ expect \] W3C DY08PATTERN\s*$
+#~ > pbot remove dyb
+#~ reject (\[cdevtest\] .*(done=0|error=)|Unknown (item|block|block type|entity)|Incorrect argument for command|Unknown or incomplete command|That position is not loaded|No player was found)
+
+## SQ-W3G-09 | Dispenser and bone meal, mixed cookie jar by hopper, TNT item in fire
+@group A
+@commands a powered dispenser, a hopper over a jar, items in fire
+@pass no Bushier Flowers grown dandelion (the dispenser fired, Flower Patch's patch is the expected result); 12 cookies in the jar and 8 left, comparator 15; the TNT explodes and breaks nothing
+@fails the bushy flower tweak, the mixed jar or the fire reactions
+@jars creativecompat creativecommon
+@reviewed 2026-12-04
+@from MT-08 MJ-09 IP-09
+pace 0.3
+> gamerule naturalRegeneration false
+> gamerule doMobSpawning false
+> gamerule doDaylightCycle false
+> time set noon
+> weather clear 1000000
+> forceload add 7000 7512 7031 7543
+sleep 1
+# MT-08
+> setblock 7005 -61 7518 minecraft:grass_block
+> setblock 7005 -60 7518 minecraft:dandelion
+> setblock 7004 -60 7518 minecraft:dispenser[facing=east]{Items:[{Slot:0b,id:"minecraft:bone_meal",Count:8b}]}
+> setblock 7004 -60 7517 minecraft:redstone_block
+sleep 3
+# evidence for a failing check: what stands at the flower and what the dispenser still holds
+> cdevtest state 7005 -60 7518
+> data get block 7004 -60 7518 Items
+# the doc (mob_block_tweaks 2.2): a dispensed bone meal is vanilla plus Flower Patch (dandelion -> flowerpatch:dandelion_patch, r1204i log);
+# the Bushier Flowers bush is what must not appear. The dispenser must have fired (one bone meal used).
+> execute if block 7005 -60 7518 bushierflowers:grown_dandelion run say W3C MT08GROWN
+reject \] W3C MT08GROWN\s*$
+expect verb=state pos=7005,-60,7518 state="?(minecraft:dandelion|flowerpatch:dandelion_patch)
+expect 7004, -60, 7518 has the following block data: .*Count: 7b
+# MJ-09
+> setblock 7012 -60 7518 supplementaries:jar
+> setblock 7013 -60 7518 minecraft:comparator[facing=west]
+> setblock 7012 -59 7518 minecraft:hopper[facing=down]{Items:[{Slot:0b,id:"minecraft:cookie",Count:10b},{Slot:1b,id:"farmersdelight:honey_cookie",Count:10b},{Slot:2b,id:"minecraft:apple",Count:1b}]}
+sleep 14
+> data get block 7012 -59 7518 Items
+expect 7012, -59, 7518 has the following block data: .*Count: 8b.*minecraft:apple
+> data get block 7013 -60 7518 OutputSignal
+expect 7013, -60, 7518 has the following block data: 15$
+# IP-09
+> setblock 7020 -61 7532 minecraft:netherrack
+> setblock 7020 -60 7532 minecraft:fire
+> setblock 7022 -60 7532 minecraft:glass
+> summon minecraft:cow 7024.5 -60 7532.5 {NoAI:1b,Health:10f,Tags:["w3tnt"]}
+> summon minecraft:item 7020.5 -60 7532.5 {Item:{id:"minecraft:tnt",Count:1b}}
+sleep 8
+> execute if block 7022 -60 7532 minecraft:glass run say W3C IP09KEPT
+expect \] W3C IP09KEPT\s*$
+> execute if entity @e[type=minecraft:item,x=7020.5,y=-60,z=7532.5,distance=..2] run say W3C IP09LEFT
+reject \] W3C IP09LEFT\s*$
+> kill @e[tag=w3tnt]
+> fill 7000 -60 7512 7031 -59 7543 minecraft:air
+reject (\[cdevtest\] .*(done=0|error=)|Unknown (item|block|block type|entity)|Incorrect argument for command|Unknown or incomplete command|That position is not loaded|No player was found)
+
+## SQ-W3G-10 | Loot tables filled through aliases, no Golden Food book, chalk tag; the clock of /ccaltime; apple sapling merge
+@group A
+@commands loot spawned from tables, `/ccaltime` at set times, a given sapling
+@pass fisher and hive loot drops, no Golden Food book in 20 dungeon chests, clock texts as in time.md 3.7
+@fails the loot aliases, the clock format or the merge list
+@jars creativeloot creativecalendar creativedelight
+@reviewed 2026-12-04
+@from LT-15 LT-23 LT-25 TI-23 MG-47
+pace 0.3
+> gamerule naturalRegeneration false
+> gamerule doMobSpawning false
+> gamerule doDaylightCycle false
+> time set noon
+> weather clear 1000000
+> forceload add 7000 7576 7031 7607
+sleep 1
+> pbot spawn lta 7003.5 -60 7604.5 minecraft:overworld survival
+sleep 5
+> clear lta
+> effect clear lta
+> pbot vulnerable lta on
+> pbot pickup lta off
+# LT-25
+> loot spawn 7004 -60 7580 loot terralith:village/desert/fisherman
+> loot spawn 7004 -60 7580 loot terralith:village/desert/fisherman
+> loot spawn 7004 -60 7580 loot terralith:village/desert/fisherman
+sleep 1
+> cdevtest items 7004 -60 7580 4
+expect verb=items items=\S+ stacks=[1-9]
+repeat 3
+> loot spawn 7014 -60 7580 loot terralith:underground/giant_bee_hive
+end
+sleep 1
+> cdevtest items 7014 -60 7580 4
+expect verb=items items=\S*honey
+# LT-23 the loot half
+repeat 20
+> loot spawn 7024 -60 7590 loot minecraft:chests/simple_dungeon
+end
+sleep 1
+> execute if entity @e[type=minecraft:item,x=7024.5,y=-60,z=7590.5,distance=..8,nbt={Item:{tag:{StoredEnchantments:[{id:"goldenfood:gf_enchantment"}]}}}] run say W3C LT23
+reject \] W3C LT23\s*$
+> execute if entity @e[type=minecraft:item,x=7024.5,y=-60,z=7590.5,distance=..8,nbt={Item:{tag:{Enchantments:[{id:"goldenfood:gf_enchantment"}]}}}] run say W3C LT23
+reject \] W3C LT23\s*$
+> kill @e[type=minecraft:item,x=7024.5,y=-60,z=7590.5,distance=..8]
+# LT-15 the tag half
+> cdevtest tagsof chalk:chalk_box
+expect id=chalk:chalk_box item_tags=\S*creativeloot:loot/chalk
+> cdevtest tagsof chalk:red_chalk
+expect id=chalk:red_chalk item_tags=\S*creativeloot:loot/chalk
+# TI-23 the /ccaltime half
+> time set 22300
+> ccaltime
+expect Now 6:00 am \(dayTime \d+\)
+> time set 13000
+> ccaltime
+expect Now 8:42 pm \(dayTime \d+\)
+> time set 11800
+> ccaltime
+expect Now 7:30 pm \(dayTime \d+\)
+> time set noon
+# MG-47 the given sapling
+> give lta fruitsdelight:apple_sapling 2
+sleep 3
+> pbot inv lta get
+expect vinery:\S*apple\S*\*2
+reject fruitsdelight:apple_sapling\*
+> pbot remove lta
+reject (\[cdevtest\] .*(done=0|error=)|Unknown (item|block|block type|entity)|Incorrect argument for command|Unknown or incomplete command|That position is not loaded|No player was found)

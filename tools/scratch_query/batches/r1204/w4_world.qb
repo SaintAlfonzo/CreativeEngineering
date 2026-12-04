@@ -1,0 +1,722 @@
+# Scratch run r1204, fourth never-run tranche: wild crops, flowers, bee nests and natural animals per biome (row writer, 2026-12-04).
+# One group B boot. The prep adds one scratch dimension zztest:BIOME per biome (overworld terrain with that biome everywhere); 1700 1500 is land
+# on seed 8675309. Each row generates its own dimensions, 400 x 400 blocks each, and reads the region files offline.
+# perf/runs/r1204/k_map.csv maps test ids to rows.
+
+@@section 1
+@@title W4 worldgen per biome (r1204)
+@@phase worldgen
+@@date 2026-12-04
+@@jars creativecommon creativedelight creativeworldgen moremooblooms
+@@prep B: spawn-animals=true
+@@prep B: run mkdir -p kubejs/data/zztest/dimension && for b in minecraft:plains minecraft:forest minecraft:birch_forest minecraft:old_growth_birch_forest minecraft:taiga minecraft:snowy_taiga minecraft:snowy_plains minecraft:jungle minecraft:swamp minecraft:savanna minecraft:desert minecraft:badlands minecraft:dark_forest minecraft:mushroom_fields minecraft:beach minecraft:meadow minecraft:flower_forest minecraft:sunflower_plains terralith:ice_marsh terralith:highlands terralith:lavender_valley terralith:sakura_grove; do printf '{"type":"minecraft:overworld","generator":{"type":"minecraft:noise","settings":"minecraft:overworld","biome_source":{"type":"minecraft:fixed","biome":"%s"}}}' "$b" > "kubejs/data/zztest/dimension/${b#*:}.json"; done
+
+## SQ-W4W-01 | Temperate woods and plains: carrots, onions, trees, clover, flower patches, bee nests, moobloom shares
+@group B
+@commands Chunky radius 200 in the scratch dimensions, offline block counts, `/cdevtest natspawn`
+@pass the crops and flowers of the writeup are there, the excluded ones are not; moobloom shares in the stated bands
+@fails wild_crops.json, wild_flowers.json, bee_nests.json or moobloom_rules.json
+@jars creativedelight creativeworldgen moremooblooms
+@reviewed 2026-12-04
+@from CR-49 FL-09 BN-03 MB-94 MB-95 MB-96
+pace 0.5
+> chunky cancel
+> gamerule maxEntityCramming 0
+> gamerule doDaylightCycle false
+> time set noon
+> weather clear 1000000
+> scoreboard objectives add w4 dummy
+> forceload add 1700 1500
+> chunky world zztest:plains
+> chunky shape square
+> chunky center 1700 1500
+> chunky radius 200
+> chunky start
+waitlog Task finished for zztest:plains 1800
+> chunky world zztest:forest
+> chunky shape square
+> chunky center 1700 1500
+> chunky radius 200
+> chunky start
+waitlog Task finished for zztest:forest 1800
+> chunky world zztest:birch_forest
+> chunky shape square
+> chunky center 1700 1500
+> chunky radius 200
+> chunky start
+waitlog Task finished for zztest:birch_forest 1800
+> chunky world zztest:old_growth_birch_forest
+> chunky shape square
+> chunky center 1700 1500
+> chunky radius 200
+> chunky start
+waitlog Task finished for zztest:old_growth_birch_forest 1800
+> save-all flush
+waitlog Saved the game 300
+shell L="$(sed -n 's/^level-name=//p' server.properties)/dimensions/zztest/plains"; python3 -I $INST/tools/scratch_query/region_blocks.py blocks "$L" '^(farmersdelight:wild_(carrots|onions)|corn_delight:wild_corn|buzzier_bees:white_clover|flowerpatch:[a-z_]+_patch|bushierflowers:grown_[a-z_]+)$' --box 1500 1300 1900 1700 --json w4_plains.json | sed -n 1,2p
+shell python3 -I -c "import json,re,sys; c=json.load(open('w4_plains.json'))['by_id']; n=lambda r: sum(v for k,v in c.items() if re.fullmatch(r,k)); r=(n('farmersdelight:wild_(carrots|onions)')>0 and n('corn_delight:wild_corn')==0); print('CR-49 plains: wild carrots or onions, no wild corn:', r); sys.exit(0 if r else 1)"
+shell python3 -I -c "import json,re,sys; c=json.load(open('w4_plains.json'))['by_id']; n=lambda r: sum(v for k,v in c.items() if re.fullmatch(r,k)); r=(n('flowerpatch:[a-z_]+_patch')>0); print('FL-09 plains: flower patches:', r); sys.exit(0 if r else 1)"
+shell python3 -I -c "import json,re,sys; c=json.load(open('w4_plains.json'))['by_id']; n=lambda r: sum(v for k,v in c.items() if re.fullmatch(r,k)); r=(n('buzzier_bees:white_clover')>0); print('FL-10 plains: white clover:', r); sys.exit(0 if r else 1)"
+shell python3 -I -c "import json,re,sys; c=json.load(open('w4_plains.json'))['by_id']; n=lambda r: sum(v for k,v in c.items() if re.fullmatch(r,k)); r=(n('bushierflowers:grown_[a-z_]+')==0); print('MT-09 plains: no Bushier Flowers bush:', r); sys.exit(0 if r else 1)"
+shell L="$(sed -n 's/^level-name=//p' server.properties)/dimensions/zztest/forest"; python3 -I $INST/tools/scratch_query/region_blocks.py blocks "$L" '^(farmersdelight:wild_(carrots|onions)|neapolitan:adzuki_sprouts|(fruitsdelight|vinery):apple_leaves|corn_delight:wild_corn|buzzier_bees:white_clover|flowerpatch:[a-z_]+_patch)$' --box 1500 1300 1900 1700 --json w4_forest.json | sed -n 1,2p
+shell python3 -I -c "import json,re,sys; c=json.load(open('w4_forest.json'))['by_id']; n=lambda r: sum(v for k,v in c.items() if re.fullmatch(r,k)); r=(n('farmersdelight:wild_(carrots|onions)')>0 and n('corn_delight:wild_corn')==0); print('CR-49 forest: wild carrots or onions, no wild corn:', r); sys.exit(0 if r else 1)"
+shell python3 -I -c "import json,re,sys; c=json.load(open('w4_forest.json'))['by_id']; n=lambda r: sum(v for k,v in c.items() if re.fullmatch(r,k)); r=(n('neapolitan:adzuki_sprouts')+n('[a-z]+:apple_leaves')>0); print('CR-49 forest: adzuki sprouts (1 in 64 chunks) or apple trees:', r); sys.exit(0 if r else 1)"
+shell python3 -I -c "import json,re,sys; c=json.load(open('w4_forest.json'))['by_id']; n=lambda r: sum(v for k,v in c.items() if re.fullmatch(r,k)); r=(n('flowerpatch:[a-z_]+_patch')>0); print('FL-09 forest: flower patches:', r); sys.exit(0 if r else 1)"
+shell L="$(sed -n 's/^level-name=//p' server.properties)/dimensions/zztest/birch_forest"; python3 -I $INST/tools/scratch_query/region_blocks.py blocks "$L" '^(fruitsdelight:pear_leaves|minecraft:bee_nest|buzzier_bees:pink_clover)$' --box 1500 1300 1900 1700 --json w4_birch_forest.json | sed -n 1,2p
+shell python3 -I -c "import json,re,sys; c=json.load(open('w4_birch_forest.json'))['by_id']; n=lambda r: sum(v for k,v in c.items() if re.fullmatch(r,k)); r=(n('fruitsdelight:pear_leaves')>0); print('CR-49 birch_forest: pear trees:', r); sys.exit(0 if r else 1)"
+shell python3 -I -c "import json,re,sys; c=json.load(open('w4_birch_forest.json'))['by_id']; n=lambda r: sum(v for k,v in c.items() if re.fullmatch(r,k)); r=(n('minecraft:bee_nest')>0); print('BN-03 birch_forest: bee nests:', r); sys.exit(0 if r else 1)"
+shell python3 -I -c "import json,re,sys; c=json.load(open('w4_birch_forest.json'))['by_id']; n=lambda r: sum(v for k,v in c.items() if re.fullmatch(r,k)); r=(n('buzzier_bees:pink_clover')>0); print('FL-10 birch_forest: pink clover:', r); sys.exit(0 if r else 1)"
+# BN-03 bees inside, and facing south
+shell L="$(sed -n 's/^level-name=//p' server.properties)/dimensions/zztest/birch_forest"; python3 -I $INST/tools/scratch_query/region_blocks.py blocks "$L" 'minecraft:bee_nest$' --near 'minecraft:[a-z_]+_(leaves|log)$' --box 1500 1300 1900 1700
+# MB-94 about one in four
+> execute in zztest:birch_forest run forceload add 1632 1432 1767 1567
+> pbot spawn w4a 1700 130 1500 zztest:birch_forest creative
+sleep 20
+> cdevtest natspawn 1656 1500 creature calls=8000 keep dim=zztest:birch_forest
+waitlog verb=natspawn calls=.*chunk=103,93 .*biome=\S*birch_forest 300
+> execute in zztest:birch_forest positioned 1700 80 1500 run kill @e[type=!minecraft:player,type=!minecraft:cow,type=!moremooblooms:moobloom,distance=..220]
+> cdevtest natspawn 1744 1500 creature calls=8000 keep dim=zztest:birch_forest
+waitlog verb=natspawn calls=.*chunk=109,93 .*biome=\S*birch_forest 300
+> execute in zztest:birch_forest positioned 1700 80 1500 run kill @e[type=!minecraft:player,type=!minecraft:cow,type=!moremooblooms:moobloom,distance=..220]
+> cdevtest natspawn 1700 1456 creature calls=8000 keep dim=zztest:birch_forest
+waitlog verb=natspawn calls=.*chunk=106,91 .*biome=\S*birch_forest 300
+> execute in zztest:birch_forest positioned 1700 80 1500 run kill @e[type=!minecraft:player,type=!minecraft:cow,type=!moremooblooms:moobloom,distance=..220]
+> cdevtest natspawn 1700 1544 creature calls=8000 keep dim=zztest:birch_forest
+waitlog verb=natspawn calls=.*chunk=106,96 .*biome=\S*birch_forest 300
+> execute in zztest:birch_forest positioned 1700 80 1500 run kill @e[type=!minecraft:player,type=!minecraft:cow,type=!moremooblooms:moobloom,distance=..220]
+> execute in zztest:birch_forest positioned 1700 80 1500 store result score #cow w4 if entity @e[distance=..220,type=minecraft:cow]
+> execute in zztest:birch_forest positioned 1700 80 1500 store result score #moo w4 if entity @e[distance=..220,type=moremooblooms:moobloom]
+> scoreboard players operation #all w4 = #cow w4
+> scoreboard players operation #all w4 += #moo w4
+> scoreboard players operation #pct w4 = #moo w4
+> scoreboard players set #hundred w4 100
+> scoreboard players operation #pct w4 *= #hundred w4
+> scoreboard players operation #pct w4 /= #all w4
+> scoreboard players get #all w4
+> scoreboard players get #pct w4
+> execute if score #all w4 matches 20.. if score #pct w4 matches 12..40 run say W4W MB94birchforest
+expect \] W4W MB94birchforest\s*$
+> pbot remove w4a
+> execute in zztest:birch_forest run kill @e[type=!minecraft:player]
+> execute in zztest:birch_forest run forceload remove all
+# MB-96 about a third
+> execute in zztest:old_growth_birch_forest run forceload add 1632 1432 1767 1567
+> pbot spawn w4b 1700 130 1500 zztest:old_growth_birch_forest creative
+sleep 20
+> cdevtest natspawn 1656 1500 creature calls=8000 keep dim=zztest:old_growth_birch_forest
+waitlog verb=natspawn calls=.*chunk=103,93 .*biome=\S*old_growth_birch_forest 300
+> execute in zztest:old_growth_birch_forest positioned 1700 80 1500 run kill @e[type=!minecraft:player,type=!minecraft:cow,type=!moremooblooms:moobloom,distance=..220]
+> cdevtest natspawn 1744 1500 creature calls=8000 keep dim=zztest:old_growth_birch_forest
+waitlog verb=natspawn calls=.*chunk=109,93 .*biome=\S*old_growth_birch_forest 300
+> execute in zztest:old_growth_birch_forest positioned 1700 80 1500 run kill @e[type=!minecraft:player,type=!minecraft:cow,type=!moremooblooms:moobloom,distance=..220]
+> cdevtest natspawn 1700 1456 creature calls=8000 keep dim=zztest:old_growth_birch_forest
+waitlog verb=natspawn calls=.*chunk=106,91 .*biome=\S*old_growth_birch_forest 300
+> execute in zztest:old_growth_birch_forest positioned 1700 80 1500 run kill @e[type=!minecraft:player,type=!minecraft:cow,type=!moremooblooms:moobloom,distance=..220]
+> cdevtest natspawn 1700 1544 creature calls=8000 keep dim=zztest:old_growth_birch_forest
+waitlog verb=natspawn calls=.*chunk=106,96 .*biome=\S*old_growth_birch_forest 300
+> execute in zztest:old_growth_birch_forest positioned 1700 80 1500 run kill @e[type=!minecraft:player,type=!minecraft:cow,type=!moremooblooms:moobloom,distance=..220]
+> execute in zztest:old_growth_birch_forest positioned 1700 80 1500 store result score #cow w4 if entity @e[distance=..220,type=minecraft:cow]
+> execute in zztest:old_growth_birch_forest positioned 1700 80 1500 store result score #moo w4 if entity @e[distance=..220,type=moremooblooms:moobloom]
+> scoreboard players operation #all w4 = #cow w4
+> scoreboard players operation #all w4 += #moo w4
+> scoreboard players operation #pct w4 = #moo w4
+> scoreboard players set #hundred w4 100
+> scoreboard players operation #pct w4 *= #hundred w4
+> scoreboard players operation #pct w4 /= #all w4
+> scoreboard players get #all w4
+> scoreboard players get #pct w4
+> execute if score #all w4 matches 20.. if score #pct w4 matches 20..50 run say W4W MB96oldgrowthbirchforest
+expect \] W4W MB96oldgrowthbirchforest\s*$
+> pbot remove w4b
+> execute in zztest:old_growth_birch_forest run kill @e[type=!minecraft:player]
+> execute in zztest:old_growth_birch_forest run forceload remove all
+# MB-95 the plains half: a few in 100
+> execute in zztest:plains run forceload add 1632 1432 1767 1567
+> pbot spawn w4c 1700 130 1500 zztest:plains creative
+sleep 20
+> cdevtest natspawn 1656 1500 creature calls=8000 keep dim=zztest:plains
+waitlog verb=natspawn calls=.*chunk=103,93 .*biome=\S*plains 300
+> execute in zztest:plains positioned 1700 80 1500 run kill @e[type=!minecraft:player,type=!minecraft:cow,type=!moremooblooms:moobloom,distance=..220]
+> cdevtest natspawn 1744 1500 creature calls=8000 keep dim=zztest:plains
+waitlog verb=natspawn calls=.*chunk=109,93 .*biome=\S*plains 300
+> execute in zztest:plains positioned 1700 80 1500 run kill @e[type=!minecraft:player,type=!minecraft:cow,type=!moremooblooms:moobloom,distance=..220]
+> cdevtest natspawn 1700 1456 creature calls=8000 keep dim=zztest:plains
+waitlog verb=natspawn calls=.*chunk=106,91 .*biome=\S*plains 300
+> execute in zztest:plains positioned 1700 80 1500 run kill @e[type=!minecraft:player,type=!minecraft:cow,type=!moremooblooms:moobloom,distance=..220]
+> cdevtest natspawn 1700 1544 creature calls=8000 keep dim=zztest:plains
+waitlog verb=natspawn calls=.*chunk=106,96 .*biome=\S*plains 300
+> execute in zztest:plains positioned 1700 80 1500 run kill @e[type=!minecraft:player,type=!minecraft:cow,type=!moremooblooms:moobloom,distance=..220]
+> execute in zztest:plains positioned 1700 80 1500 store result score #cow w4 if entity @e[distance=..220,type=minecraft:cow]
+> execute in zztest:plains positioned 1700 80 1500 store result score #moo w4 if entity @e[distance=..220,type=moremooblooms:moobloom]
+> scoreboard players operation #all w4 = #cow w4
+> scoreboard players operation #all w4 += #moo w4
+> scoreboard players operation #pct w4 = #moo w4
+> scoreboard players set #hundred w4 100
+> scoreboard players operation #pct w4 *= #hundred w4
+> scoreboard players operation #pct w4 /= #all w4
+> scoreboard players get #all w4
+> scoreboard players get #pct w4
+> execute if score #all w4 matches 20.. if score #pct w4 matches 0..12 run say W4W MB95plains
+expect \] W4W MB95plains\s*$
+> pbot remove w4c
+> execute in zztest:plains run kill @e[type=!minecraft:player]
+> execute in zztest:plains run forceload remove all
+reject (\[cdevtest\] .*(done=0|error=)|Unknown (item|block|block type|entity)|Incorrect argument for command|Unknown or incomplete command|That position is not loaded|No player was found)
+
+## SQ-W4W-02 | Cold biomes: sweet berries, potatoes, salmonberries, blueberries, cranberries, taiga and snow flowers, snowed plants
+@group B
+@commands Chunky radius 200 in the scratch dimensions, offline block counts, `/cdevtest natspawn`
+@pass the crops and flowers of the writeup are there, the excluded ones are not; snowy plains cows stay cows
+@fails wild_crops.json, wild_flowers.json, Snow! Real Magic config or moobloom_rules.json
+@jars creativedelight creativeworldgen moremooblooms
+@reviewed 2026-12-04
+@from CR-50 CR-51 FL-04 FL-05 MB-40 SRM-20
+pace 0.5
+> chunky cancel
+> gamerule maxEntityCramming 0
+> gamerule doDaylightCycle false
+> time set noon
+> weather clear 1000000
+> scoreboard objectives add w4 dummy
+> forceload add 1700 1500
+> chunky world zztest:taiga
+> chunky shape square
+> chunky center 1700 1500
+> chunky radius 200
+> chunky start
+waitlog Task finished for zztest:taiga 1800
+> chunky world zztest:snowy_taiga
+> chunky shape square
+> chunky center 1700 1500
+> chunky radius 200
+> chunky start
+waitlog Task finished for zztest:snowy_taiga 1800
+> chunky world zztest:snowy_plains
+> chunky shape square
+> chunky center 1700 1500
+> chunky radius 200
+> chunky start
+waitlog Task finished for zztest:snowy_plains 1800
+> chunky world zztest:ice_marsh
+> chunky shape square
+> chunky center 1700 1500
+> chunky radius 200
+> chunky start
+waitlog Task finished for zztest:ice_marsh 1800
+> save-all flush
+waitlog Saved the game 300
+shell L="$(sed -n 's/^level-name=//p' server.properties)/dimensions/zztest/taiga"; python3 -I $INST/tools/scratch_query/region_blocks.py blocks "$L" '^(minecraft:(sweet_berry_bush|pumpkin|cornflower|lily_of_the_valley)|farmersdelight:wild_potatoes|delightful:(wild_salmonberries|salmonberry_bush)|fruitsdelight:(blueberry_bush|fig_leaves|hawberry_leaves)|neapolitan:strawberry_bush|botania:[a-z_]+_mystical_flower)$' --box 1500 1300 1900 1700 --json w4_taiga.json | sed -n 1,2p
+shell python3 -I -c "import json,re,sys; c=json.load(open('w4_taiga.json'))['by_id']; n=lambda r: sum(v for k,v in c.items() if re.fullmatch(r,k)); r=(n('minecraft:sweet_berry_bush')>0); print('CR-50 taiga: sweet berries:', r); sys.exit(0 if r else 1)"
+shell python3 -I -c "import json,re,sys; c=json.load(open('w4_taiga.json'))['by_id']; n=lambda r: sum(v for k,v in c.items() if re.fullmatch(r,k)); r=(n('farmersdelight:wild_potatoes')+n('delightful:.*')+n('minecraft:pumpkin')>0); print('CR-50 taiga: potatoes, salmonberries or pumpkins:', r); sys.exit(0 if r else 1)"
+shell python3 -I -c "import json,re,sys; c=json.load(open('w4_taiga.json'))['by_id']; n=lambda r: sum(v for k,v in c.items() if re.fullmatch(r,k)); r=(n('fruitsdelight:(fig|hawberry)_leaves')>0); print('CR-50 taiga: fig or hawberry trees:', r); sys.exit(0 if r else 1)"
+shell python3 -I -c "import json,re,sys; c=json.load(open('w4_taiga.json'))['by_id']; n=lambda r: sum(v for k,v in c.items() if re.fullmatch(r,k)); r=(n('fruitsdelight:blueberry_bush')+n('neapolitan:strawberry_bush')==0); print('CR-50 taiga: no blueberries or strawberries:', r); sys.exit(0 if r else 1)"
+shell python3 -I -c "import json,re,sys; c=json.load(open('w4_taiga.json'))['by_id']; n=lambda r: sum(v for k,v in c.items() if re.fullmatch(r,k)); r=(n('minecraft:cornflower')>0 and n('minecraft:lily_of_the_valley')>0); print('FL-04 taiga: cornflowers and lily of the valley:', r); sys.exit(0 if r else 1)"
+shell python3 -I -c "import json,re,sys; c=json.load(open('w4_taiga.json'))['by_id']; n=lambda r: sum(v for k,v in c.items() if re.fullmatch(r,k)); r=(n('botania:[a-z_]+_mystical_flower')>0 and n('botania:[a-z_]+_mystical_flower')==n('botania:(green|blue|brown|orange)_mystical_flower')); print('FL-04 taiga: Botania colors:', r); sys.exit(0 if r else 1)"
+shell L="$(sed -n 's/^level-name=//p' server.properties)/dimensions/zztest/snowy_taiga"; python3 -I $INST/tools/scratch_query/region_blocks.py blocks "$L" '^(minecraft:(sweet_berry_bush|poppy|dandelion)|fruitsdelight:(blueberry_bush|persimmon_leaves))$' --box 1500 1300 1900 1700 --json w4_snowy_taiga.json | sed -n 1,2p
+shell python3 -I -c "import json,re,sys; c=json.load(open('w4_snowy_taiga.json'))['by_id']; n=lambda r: sum(v for k,v in c.items() if re.fullmatch(r,k)); r=(n('minecraft:sweet_berry_bush')>0 and n('fruitsdelight:blueberry_bush')>0); print('CR-50 snowy_taiga: sweet berries and blueberries:', r); sys.exit(0 if r else 1)"
+shell python3 -I -c "import json,re,sys; c=json.load(open('w4_snowy_taiga.json'))['by_id']; n=lambda r: sum(v for k,v in c.items() if re.fullmatch(r,k)); r=(n('fruitsdelight:persimmon_leaves')>0); print('CR-50 snowy_taiga: persimmon trees:', r); sys.exit(0 if r else 1)"
+shell python3 -I -c "import json,re,sys; c=json.load(open('w4_snowy_taiga.json'))['by_id']; n=lambda r: sum(v for k,v in c.items() if re.fullmatch(r,k)); r=(n('minecraft:(poppy|dandelion)')==0); print('FL-05 snowy_taiga: no poppies or dandelions:', r); sys.exit(0 if r else 1)"
+shell L="$(sed -n 's/^level-name=//p' server.properties)/dimensions/zztest/snowy_plains"; python3 -I $INST/tools/scratch_query/region_blocks.py blocks "$L" '^(minecraft:(azure_bluet|white_tulip|lily_of_the_valley|oxeye_daisy|poppy|dandelion)|snowrealmagic:snow[a-z_]*|botania:[a-z_]+_mystical_flower)$' --box 1500 1300 1900 1700 --json w4_snowy_plains.json | sed -n 1,2p
+shell python3 -I -c "import json,re,sys; c=json.load(open('w4_snowy_plains.json'))['by_id']; n=lambda r: sum(v for k,v in c.items() if re.fullmatch(r,k)); r=(n('minecraft:(poppy|dandelion)')==0); print('FL-05 snowy_plains: no poppies or dandelions:', r); sys.exit(0 if r else 1)"
+shell python3 -I -c "import json,re,sys; c=json.load(open('w4_snowy_plains.json'))['by_id']; n=lambda r: sum(v for k,v in c.items() if re.fullmatch(r,k)); r=(n('minecraft:(azure_bluet|white_tulip|lily_of_the_valley|oxeye_daisy)')+n('snowrealmagic:snow.*')>0); print('FL-05 snowy_plains: white flowers, bare or snowed:', r); sys.exit(0 if r else 1)"
+shell python3 -I -c "import json,re,sys; c=json.load(open('w4_snowy_plains.json'))['by_id']; n=lambda r: sum(v for k,v in c.items() if re.fullmatch(r,k)); r=(n('snowrealmagic:snow')>0); print('SRM-20 snowy_plains: plants under snow:', r); sys.exit(0 if r else 1)"
+# SRM-20
+bootreject (?i)(error|exception).*snowrealmagic
+shell L="$(sed -n 's/^level-name=//p' server.properties)/dimensions/zztest/ice_marsh"; python3 -I $INST/tools/scratch_query/region_blocks.py blocks "$L" '^(fruitsdelight:cranberry_bush)$' --box 1500 1300 1900 1700 --json w4_ice_marsh.json | sed -n 1,2p
+shell python3 -I -c "import json,re,sys; c=json.load(open('w4_ice_marsh.json'))['by_id']; n=lambda r: sum(v for k,v in c.items() if re.fullmatch(r,k)); r=(n('fruitsdelight:cranberry_bush')>0); print('CR-51 ice_marsh: cranberries:', r); sys.exit(0 if r else 1)"
+# MB-40 cows, with only the rare roll
+> execute in zztest:snowy_plains run forceload add 1632 1432 1767 1567
+> pbot spawn w4d 1700 130 1500 zztest:snowy_plains creative
+sleep 20
+> cdevtest natspawn 1656 1500 creature calls=8000 keep dim=zztest:snowy_plains
+waitlog verb=natspawn calls=.*chunk=103,93 .*biome=\S*snowy_plains 300
+> execute in zztest:snowy_plains positioned 1700 80 1500 run kill @e[type=!minecraft:player,type=!minecraft:cow,type=!moremooblooms:moobloom,distance=..220]
+> cdevtest natspawn 1744 1500 creature calls=8000 keep dim=zztest:snowy_plains
+waitlog verb=natspawn calls=.*chunk=109,93 .*biome=\S*snowy_plains 300
+> execute in zztest:snowy_plains positioned 1700 80 1500 run kill @e[type=!minecraft:player,type=!minecraft:cow,type=!moremooblooms:moobloom,distance=..220]
+> cdevtest natspawn 1700 1456 creature calls=8000 keep dim=zztest:snowy_plains
+waitlog verb=natspawn calls=.*chunk=106,91 .*biome=\S*snowy_plains 300
+> execute in zztest:snowy_plains positioned 1700 80 1500 run kill @e[type=!minecraft:player,type=!minecraft:cow,type=!moremooblooms:moobloom,distance=..220]
+> cdevtest natspawn 1700 1544 creature calls=8000 keep dim=zztest:snowy_plains
+waitlog verb=natspawn calls=.*chunk=106,96 .*biome=\S*snowy_plains 300
+> execute in zztest:snowy_plains positioned 1700 80 1500 run kill @e[type=!minecraft:player,type=!minecraft:cow,type=!moremooblooms:moobloom,distance=..220]
+> execute in zztest:snowy_plains positioned 1700 80 1500 store result score #cow w4 if entity @e[distance=..220,type=minecraft:cow]
+> execute in zztest:snowy_plains positioned 1700 80 1500 store result score #moo w4 if entity @e[distance=..220,type=moremooblooms:moobloom]
+> scoreboard players operation #all w4 = #cow w4
+> scoreboard players operation #all w4 += #moo w4
+> scoreboard players operation #pct w4 = #moo w4
+> scoreboard players set #hundred w4 100
+> scoreboard players operation #pct w4 *= #hundred w4
+> scoreboard players operation #pct w4 /= #all w4
+> scoreboard players get #all w4
+> scoreboard players get #pct w4
+> execute if score #all w4 matches 5.. if score #pct w4 matches 0..8 run say W4W MB40snowyplains
+expect \] W4W MB40snowyplains\s*$
+> pbot remove w4d
+> execute in zztest:snowy_plains run kill @e[type=!minecraft:player]
+> execute in zztest:snowy_plains run forceload remove all
+reject (\[cdevtest\] .*(done=0|error=)|Unknown (item|block|block type|entity)|Incorrect argument for command|Unknown or incomplete command|That position is not loaded|No player was found)
+
+## SQ-W4W-03 | Jungle, swamp, highlands: melons, vanilla, rice, bananas, tea, mint, orchids, no sugar cane, swamp ducks
+@group B
+@commands Chunky radius 200 in the scratch dimensions, offline block counts, `/cdevtest natspawn`
+@pass the crops and flowers of the writeup are there, the excluded ones are not; ducks or geese spawn in the swamp
+@fails wild_crops.json, wild_flowers.json or mob_spawns.json
+@jars creativedelight creativeworldgen
+@reviewed 2026-12-04
+@from CR-52 CR-55 FL-07 MS-21
+pace 0.5
+> chunky cancel
+> gamerule maxEntityCramming 0
+> gamerule doDaylightCycle false
+> time set noon
+> weather clear 1000000
+> scoreboard objectives add w4 dummy
+> forceload add 1700 1500
+> chunky world zztest:jungle
+> chunky shape square
+> chunky center 1700 1500
+> chunky radius 200
+> chunky start
+waitlog Task finished for zztest:jungle 1800
+> chunky world zztest:swamp
+> chunky shape square
+> chunky center 1700 1500
+> chunky radius 200
+> chunky start
+waitlog Task finished for zztest:swamp 1800
+> chunky world zztest:highlands
+> chunky shape square
+> chunky center 1700 1500
+> chunky radius 200
+> chunky start
+waitlog Task finished for zztest:highlands 1800
+> save-all flush
+waitlog Saved the game 300
+shell L="$(sed -n 's/^level-name=//p' server.properties)/dimensions/zztest/jungle"; python3 -I $INST/tools/scratch_query/region_blocks.py blocks "$L" '^(minecraft:(melon|blue_orchid)|delightful:mini_melon|neapolitan:(vanilla_vine[a-z_]*|banana_stalk)|farmersdelight:wild_rice|fruitsdelight:(lemon|lychee|mango|peach|orange|kiwi)[a-z_]*|farmersrespite:wild_tea_bush|fruitsdelight:cranberry_bush)$' --box 1500 1300 1900 1700 --json w4_jungle.json | sed -n 1,2p
+shell python3 -I -c "import json,re,sys; c=json.load(open('w4_jungle.json'))['by_id']; n=lambda r: sum(v for k,v in c.items() if re.fullmatch(r,k)); r=(n('minecraft:melon')+n('delightful:mini_melon')>0); print('CR-52 jungle: melons or mini melons:', r); sys.exit(0 if r else 1)"
+shell python3 -I -c "import json,re,sys; c=json.load(open('w4_jungle.json'))['by_id']; n=lambda r: sum(v for k,v in c.items() if re.fullmatch(r,k)); r=(n('neapolitan:vanilla_vine.*')>0); print('CR-52 jungle: vanilla vines:', r); sys.exit(0 if r else 1)"
+shell python3 -I -c "import json,re,sys; c=json.load(open('w4_jungle.json'))['by_id']; n=lambda r: sum(v for k,v in c.items() if re.fullmatch(r,k)); r=(n('farmersdelight:wild_rice')>0); print('CR-52 jungle: wild rice:', r); sys.exit(0 if r else 1)"
+shell python3 -I -c "import json,re,sys; c=json.load(open('w4_jungle.json'))['by_id']; n=lambda r: sum(v for k,v in c.items() if re.fullmatch(r,k)); r=(n('neapolitan:banana_stalk')>0); print('CR-52 jungle: bananas:', r); sys.exit(0 if r else 1)"
+shell python3 -I -c "import json,re,sys; c=json.load(open('w4_jungle.json'))['by_id']; n=lambda r: sum(v for k,v in c.items() if re.fullmatch(r,k)); r=(n('fruitsdelight:(lychee|mango|peach|orange|kiwi).*')>0); print('CR-52 jungle: fruit trees:', r); sys.exit(0 if r else 1)"
+shell python3 -I -c "import json,re,sys; c=json.load(open('w4_jungle.json'))['by_id']; n=lambda r: sum(v for k,v in c.items() if re.fullmatch(r,k)); r=(n('farmersrespite:wild_tea_bush')>0); print('CR-55 jungle: tea:', r); sys.exit(0 if r else 1)"
+shell python3 -I -c "import json,re,sys; c=json.load(open('w4_jungle.json'))['by_id']; n=lambda r: sum(v for k,v in c.items() if re.fullmatch(r,k)); r=(n('fruitsdelight:cranberry_bush')==0); print('CR-51 jungle: no cranberries:', r); sys.exit(0 if r else 1)"
+shell python3 -I -c "import json,re,sys; c=json.load(open('w4_jungle.json'))['by_id']; n=lambda r: sum(v for k,v in c.items() if re.fullmatch(r,k)); r=(n('minecraft:blue_orchid')>0); print('FL-07 jungle: blue orchids:', r); sys.exit(0 if r else 1)"
+shell L="$(sed -n 's/^level-name=//p' server.properties)/dimensions/zztest/swamp"; python3 -I $INST/tools/scratch_query/region_blocks.py blocks "$L" '^(minecraft:(blue_orchid|sugar_cane)|farmersrespite:wild_tea_bush|fruitsdelight:cranberry_bush|bushierflowers:grown_[a-z_]+)$' --box 1500 1300 1900 1700 --json w4_swamp.json | sed -n 1,2p
+shell python3 -I -c "import json,re,sys; c=json.load(open('w4_swamp.json'))['by_id']; n=lambda r: sum(v for k,v in c.items() if re.fullmatch(r,k)); r=(n('farmersrespite:wild_tea_bush')>0); print('CR-55 swamp: tea:', r); sys.exit(0 if r else 1)"
+shell python3 -I -c "import json,re,sys; c=json.load(open('w4_swamp.json'))['by_id']; n=lambda r: sum(v for k,v in c.items() if re.fullmatch(r,k)); r=(n('minecraft:sugar_cane')==0); print('CR-56 swamp: no sugar cane:', r); sys.exit(0 if r else 1)"
+shell python3 -I -c "import json,re,sys; c=json.load(open('w4_swamp.json'))['by_id']; n=lambda r: sum(v for k,v in c.items() if re.fullmatch(r,k)); r=(n('fruitsdelight:cranberry_bush')==0); print('CR-51 swamp: no cranberries:', r); sys.exit(0 if r else 1)"
+shell python3 -I -c "import json,re,sys; c=json.load(open('w4_swamp.json'))['by_id']; n=lambda r: sum(v for k,v in c.items() if re.fullmatch(r,k)); r=(n('minecraft:blue_orchid')>0); print('FL-07 swamp: blue orchids:', r); sys.exit(0 if r else 1)"
+shell python3 -I -c "import json,re,sys; c=json.load(open('w4_swamp.json'))['by_id']; n=lambda r: sum(v for k,v in c.items() if re.fullmatch(r,k)); r=(n('bushierflowers:grown_[a-z_]+')==0); print('MT-09 swamp: no Bushier Flowers bush:', r); sys.exit(0 if r else 1)"
+shell L="$(sed -n 's/^level-name=//p' server.properties)/dimensions/zztest/highlands"; python3 -I $INST/tools/scratch_query/region_blocks.py blocks "$L" '^(neapolitan:mint)$' --box 1500 1300 1900 1700 --json w4_highlands.json | sed -n 1,2p
+shell python3 -I -c "import json,re,sys; c=json.load(open('w4_highlands.json'))['by_id']; n=lambda r: sum(v for k,v in c.items() if re.fullmatch(r,k)); r=(n('neapolitan:mint')>0); print('CR-55 highlands: mint:', r); sys.exit(0 if r else 1)"
+# MS-21
+> execute in zztest:swamp run forceload add 1632 1432 1767 1567
+> pbot spawn w4e 1700 130 1500 zztest:swamp creative
+sleep 20
+> cdevtest natspawn 1656 1500 creature calls=8000 keep dim=zztest:swamp
+waitlog verb=natspawn calls=.*chunk=103,93 .*biome=\S*swamp 300
+> execute in zztest:swamp positioned 1700 80 1500 run kill @e[type=!minecraft:player,type=!minecraft:cow,type=!moremooblooms:moobloom,distance=..220]
+> cdevtest natspawn 1744 1500 creature calls=8000 keep dim=zztest:swamp
+waitlog verb=natspawn calls=.*chunk=109,93 .*biome=\S*swamp 300
+> execute in zztest:swamp positioned 1700 80 1500 run kill @e[type=!minecraft:player,type=!minecraft:cow,type=!moremooblooms:moobloom,distance=..220]
+> cdevtest natspawn 1700 1456 creature calls=8000 keep dim=zztest:swamp
+waitlog verb=natspawn calls=.*chunk=106,91 .*biome=\S*swamp 300
+> execute in zztest:swamp positioned 1700 80 1500 run kill @e[type=!minecraft:player,type=!minecraft:cow,type=!moremooblooms:moobloom,distance=..220]
+> cdevtest natspawn 1700 1544 creature calls=8000 keep dim=zztest:swamp
+waitlog verb=natspawn calls=.*chunk=106,96 .*biome=\S*swamp 300
+> execute in zztest:swamp positioned 1700 80 1500 run kill @e[type=!minecraft:player,type=!minecraft:cow,type=!moremooblooms:moobloom,distance=..220]
+expect verb=natspawn type=untitledduckmod:(duck|goose) n=\d+
+> pbot remove w4e
+> execute in zztest:swamp run kill @e[type=!minecraft:player]
+> execute in zztest:swamp run forceload remove all
+reject (\[cdevtest\] .*(done=0|error=)|Unknown (item|block|block type|entity)|Incorrect argument for command|Unknown or incomplete command|That position is not loaded|No player was found)
+
+## SQ-W4W-04 | Savanna, desert, badlands: tomatoes, cotton, corn, hamimelons, warm flowers, no sugar cane or bee nests in the desert
+@group B
+@commands Chunky radius 200 in the scratch dimensions, offline block counts, `/cdevtest natspawn`
+@pass the crops and flowers of the writeup are there, the excluded ones are not
+@fails wild_crops.json, wild_flowers.json or bee_nests.json
+@jars creativedelight creativeworldgen
+@reviewed 2026-12-04
+@from CR-53 CR-56 FL-06 BN-07
+pace 0.5
+> chunky cancel
+> gamerule maxEntityCramming 0
+> gamerule doDaylightCycle false
+> time set noon
+> weather clear 1000000
+> scoreboard objectives add w4 dummy
+> forceload add 1700 1500
+> chunky world zztest:savanna
+> chunky shape square
+> chunky center 1700 1500
+> chunky radius 200
+> chunky start
+waitlog Task finished for zztest:savanna 1800
+> chunky world zztest:desert
+> chunky shape square
+> chunky center 1700 1500
+> chunky radius 200
+> chunky start
+waitlog Task finished for zztest:desert 1800
+> chunky world zztest:badlands
+> chunky shape square
+> chunky center 1700 1500
+> chunky radius 200
+> chunky start
+waitlog Task finished for zztest:badlands 1800
+> save-all flush
+waitlog Saved the game 300
+shell L="$(sed -n 's/^level-name=//p' server.properties)/dimensions/zztest/savanna"; python3 -I $INST/tools/scratch_query/region_blocks.py blocks "$L" '^(farmersdelight:wild_tomatoes|rusticdelight:wild_cotton|corn_delight:wild_corn|minecraft:(orange_tulip|red_tulip|dandelion|sunflower)|botania:[a-z_]+_mystical_flower)$' --box 1500 1300 1900 1700 --json w4_savanna.json | sed -n 1,2p
+shell python3 -I -c "import json,re,sys; c=json.load(open('w4_savanna.json'))['by_id']; n=lambda r: sum(v for k,v in c.items() if re.fullmatch(r,k)); r=(n('farmersdelight:wild_tomatoes')>0); print('CR-53 savanna: tomatoes:', r); sys.exit(0 if r else 1)"
+shell python3 -I -c "import json,re,sys; c=json.load(open('w4_savanna.json'))['by_id']; n=lambda r: sum(v for k,v in c.items() if re.fullmatch(r,k)); r=(n('rusticdelight:wild_cotton')>0); print('CR-53 savanna: cotton:', r); sys.exit(0 if r else 1)"
+shell python3 -I -c "import json,re,sys; c=json.load(open('w4_savanna.json'))['by_id']; n=lambda r: sum(v for k,v in c.items() if re.fullmatch(r,k)); r=(n('corn_delight:wild_corn')>0); print('CR-53 savanna: corn:', r); sys.exit(0 if r else 1)"
+shell python3 -I -c "import json,re,sys; c=json.load(open('w4_savanna.json'))['by_id']; n=lambda r: sum(v for k,v in c.items() if re.fullmatch(r,k)); r=(n('minecraft:(orange|red)_tulip')>0 and n('minecraft:dandelion')>0); print('FL-06 savanna: tulips and dandelions:', r); sys.exit(0 if r else 1)"
+shell python3 -I -c "import json,re,sys; c=json.load(open('w4_savanna.json'))['by_id']; n=lambda r: sum(v for k,v in c.items() if re.fullmatch(r,k)); r=(n('botania:[a-z_]+_mystical_flower')>0 and n('botania:[a-z_]+_mystical_flower')==n('botania:(orange|red|brown|yellow)_mystical_flower')); print('FL-06 savanna: Botania colors:', r); sys.exit(0 if r else 1)"
+shell L="$(sed -n 's/^level-name=//p' server.properties)/dimensions/zztest/desert"; python3 -I $INST/tools/scratch_query/region_blocks.py blocks "$L" '^(farmersdelight:wild_tomatoes|rusticdelight:wild_cotton|corn_delight:wild_corn|fruitsdelight:hamimelon|minecraft:(sugar_cane|bee_nest))$' --box 1500 1300 1900 1700 --json w4_desert.json | sed -n 1,2p
+shell python3 -I -c "import json,re,sys; c=json.load(open('w4_desert.json'))['by_id']; n=lambda r: sum(v for k,v in c.items() if re.fullmatch(r,k)); r=(n('fruitsdelight:hamimelon')>0 and n('farmersdelight:wild_tomatoes')+n('rusticdelight:wild_cotton')+n('corn_delight:wild_corn')==0); print('CR-53 desert: hamimelons, no savanna crops:', r); sys.exit(0 if r else 1)"
+shell python3 -I -c "import json,re,sys; c=json.load(open('w4_desert.json'))['by_id']; n=lambda r: sum(v for k,v in c.items() if re.fullmatch(r,k)); r=(n('minecraft:sugar_cane')==0); print('CR-56 desert: no sugar cane:', r); sys.exit(0 if r else 1)"
+shell python3 -I -c "import json,re,sys; c=json.load(open('w4_desert.json'))['by_id']; n=lambda r: sum(v for k,v in c.items() if re.fullmatch(r,k)); r=(n('minecraft:bee_nest')==0); print('BN-07 desert: no bee nests:', r); sys.exit(0 if r else 1)"
+shell L="$(sed -n 's/^level-name=//p' server.properties)/dimensions/zztest/badlands"; python3 -I $INST/tools/scratch_query/region_blocks.py blocks "$L" '^(fruitsdelight:hamimelon)$' --box 1500 1300 1900 1700 --json w4_badlands.json | sed -n 1,2p
+shell python3 -I -c "import json,re,sys; c=json.load(open('w4_badlands.json'))['by_id']; n=lambda r: sum(v for k,v in c.items() if re.fullmatch(r,k)); r=(n('fruitsdelight:hamimelon')>0); print('CR-53 badlands: hamimelons:', r); sys.exit(0 if r else 1)"
+reject (\[cdevtest\] .*(done=0|error=)|Unknown (item|block|block type|entity)|Incorrect argument for command|Unknown or incomplete command|That position is not loaded|No player was found)
+
+## SQ-W4W-05 | Dark forest and mushroom fields: colonies, plants on humus, black flowers, mooshrooms
+@group B
+@commands Chunky radius 200 in the scratch dimensions, offline block counts, `/cdevtest natspawn`
+@pass colonies in both biomes; plants next to humus; black is the most common Botania color; mooshrooms spawn
+@fails mushroom_spawns.json, the humus swap, wild_flowers.json or mob_spawns.json
+@jars creativedelight creativeworldgen
+@reviewed 2026-12-04
+@from CR-54 CR-67 FL-03 MS-17
+pace 0.5
+> chunky cancel
+> gamerule maxEntityCramming 0
+> gamerule doDaylightCycle false
+> time set noon
+> weather clear 1000000
+> scoreboard objectives add w4 dummy
+> forceload add 1700 1500
+> chunky world zztest:dark_forest
+> chunky shape square
+> chunky center 1700 1500
+> chunky radius 200
+> chunky start
+waitlog Task finished for zztest:dark_forest 1800
+> chunky world zztest:mushroom_fields
+> chunky shape square
+> chunky center 1700 1500
+> chunky radius 200
+> chunky start
+waitlog Task finished for zztest:mushroom_fields 1800
+> save-all flush
+waitlog Saved the game 300
+shell L="$(sed -n 's/^level-name=//p' server.properties)/dimensions/zztest/dark_forest"; python3 -I $INST/tools/scratch_query/region_blocks.py blocks "$L" '^(farmersdelight:(brown|red)_mushroom_colony|minecraft:(lily_of_the_valley|allium)|immersive_weathering:humus|botania:[a-z_]+_mystical_flower)$' --box 1500 1300 1900 1700 --json w4_dark_forest.json | sed -n 1,2p
+shell python3 -I -c "import json,re,sys; c=json.load(open('w4_dark_forest.json'))['by_id']; n=lambda r: sum(v for k,v in c.items() if re.fullmatch(r,k)); r=(n('farmersdelight:brown_mushroom_colony')>0 and n('farmersdelight:red_mushroom_colony')>0); print('CR-54 dark_forest: brown and red colonies:', r); sys.exit(0 if r else 1)"
+shell python3 -I -c "import json,re,sys; c=json.load(open('w4_dark_forest.json'))['by_id']; n=lambda r: sum(v for k,v in c.items() if re.fullmatch(r,k)); r=(n('minecraft:lily_of_the_valley')>0 and n('minecraft:allium')>0); print('FL-03 dark_forest: lily of the valley and alliums:', r); sys.exit(0 if r else 1)"
+shell python3 -I -c "import json,re,sys; c=json.load(open('w4_dark_forest.json'))['by_id']; n=lambda r: sum(v for k,v in c.items() if re.fullmatch(r,k)); r=(n('botania:black_mystical_flower')==max([v for k,v in c.items() if k.startswith('botania:')]+[1])); print('FL-03 dark_forest: black most common:', r); sys.exit(0 if r else 1)"
+shell python3 -I -c "import json,re,sys; c=json.load(open('w4_dark_forest.json'))['by_id']; n=lambda r: sum(v for k,v in c.items() if re.fullmatch(r,k)); r=(n('immersive_weathering:humus')>0); print('CR-67 dark_forest: humus:', r); sys.exit(0 if r else 1)"
+# CR-67 plants standing on humus
+shell L="$(sed -n 's/^level-name=//p' server.properties)/dimensions/zztest/dark_forest"; python3 -I $INST/tools/scratch_query/region_blocks.py blocks "$L" '(minecraft:(grass|tall_grass|fern|lily_of_the_valley|allium)|farmersdelight:(brown|red)_mushroom_colony)$' --near 'immersive_weathering:humus$' --box 1500 1300 1900 1700 | grep -E "neighbour: [1-9]"
+shell L="$(sed -n 's/^level-name=//p' server.properties)/dimensions/zztest/mushroom_fields"; python3 -I $INST/tools/scratch_query/region_blocks.py blocks "$L" '^(farmersdelight:(brown|red)_mushroom_colony|minecraft:mycelium)$' --box 1500 1300 1900 1700 --json w4_mushroom_fields.json | sed -n 1,2p
+shell python3 -I -c "import json,re,sys; c=json.load(open('w4_mushroom_fields.json'))['by_id']; n=lambda r: sum(v for k,v in c.items() if re.fullmatch(r,k)); r=(n('farmersdelight:.*')>0); print('CR-54 mushroom_fields: colonies:', r); sys.exit(0 if r else 1)"
+# MS-17
+> execute in zztest:dark_forest run forceload add 1632 1432 1767 1567
+> pbot spawn w4f 1700 130 1500 zztest:dark_forest creative
+sleep 20
+> cdevtest natspawn 1656 1500 creature calls=20000 keep dim=zztest:dark_forest
+waitlog verb=natspawn calls=.*chunk=103,93 .*biome=\S*dark_forest 300
+> execute in zztest:dark_forest positioned 1700 80 1500 run kill @e[type=!minecraft:player,type=!minecraft:cow,type=!moremooblooms:moobloom,distance=..220]
+> cdevtest natspawn 1744 1500 creature calls=20000 keep dim=zztest:dark_forest
+waitlog verb=natspawn calls=.*chunk=109,93 .*biome=\S*dark_forest 300
+> execute in zztest:dark_forest positioned 1700 80 1500 run kill @e[type=!minecraft:player,type=!minecraft:cow,type=!moremooblooms:moobloom,distance=..220]
+> cdevtest natspawn 1700 1456 creature calls=20000 keep dim=zztest:dark_forest
+waitlog verb=natspawn calls=.*chunk=106,91 .*biome=\S*dark_forest 300
+> execute in zztest:dark_forest positioned 1700 80 1500 run kill @e[type=!minecraft:player,type=!minecraft:cow,type=!moremooblooms:moobloom,distance=..220]
+> cdevtest natspawn 1700 1544 creature calls=20000 keep dim=zztest:dark_forest
+waitlog verb=natspawn calls=.*chunk=106,96 .*biome=\S*dark_forest 300
+> execute in zztest:dark_forest positioned 1700 80 1500 run kill @e[type=!minecraft:player,type=!minecraft:cow,type=!moremooblooms:moobloom,distance=..220]
+expect verb=natspawn type=minecraft:mooshroom n=\d+
+> pbot remove w4f
+> execute in zztest:dark_forest run kill @e[type=!minecraft:player]
+> execute in zztest:dark_forest run forceload remove all
+reject (\[cdevtest\] .*(done=0|error=)|Unknown (item|block|block type|entity)|Incorrect argument for command|Unknown or incomplete command|That position is not loaded|No player was found)
+
+## SQ-W4W-06 | Beach: cabbages, sea beets, pineapples, sugar cane; chickens and seagulls on sand
+@group B
+@commands Chunky radius 200 in the scratch dimensions, offline block counts, `/cdevtest natspawn`
+@pass the four crops are there, no cantaloupe; chickens and seagulls spawn naturally
+@fails wild_crops.json or the conditions of mob_spawns.json
+@jars creativedelight creativeworldgen
+@reviewed 2026-12-04
+@from CR-48 MS-18 MS-19
+pace 0.5
+> chunky cancel
+> gamerule maxEntityCramming 0
+> gamerule doDaylightCycle false
+> time set noon
+> weather clear 1000000
+> scoreboard objectives add w4 dummy
+> forceload add 1700 1500
+> chunky world zztest:beach
+> chunky shape square
+> chunky center 1700 1500
+> chunky radius 200
+> chunky start
+waitlog Task finished for zztest:beach 1800
+> save-all flush
+waitlog Saved the game 300
+shell L="$(sed -n 's/^level-name=//p' server.properties)/dimensions/zztest/beach"; python3 -I $INST/tools/scratch_query/region_blocks.py blocks "$L" '^(farmersdelight:wild_(cabbages|beetroots)|fruitsdelight:(wild_)?pineapple|minecraft:sugar_cane|delightful:cantaloupe|fruitsdelight:hamimelon)$' --box 1500 1300 1900 1700 --json w4_beach.json | sed -n 1,2p
+shell python3 -I -c "import json,re,sys; c=json.load(open('w4_beach.json'))['by_id']; n=lambda r: sum(v for k,v in c.items() if re.fullmatch(r,k)); r=(n('farmersdelight:wild_cabbages')>0); print('CR-48 beach: cabbages:', r); sys.exit(0 if r else 1)"
+shell python3 -I -c "import json,re,sys; c=json.load(open('w4_beach.json'))['by_id']; n=lambda r: sum(v for k,v in c.items() if re.fullmatch(r,k)); r=(n('farmersdelight:wild_beetroots')>0); print('CR-48 beach: sea beets:', r); sys.exit(0 if r else 1)"
+shell python3 -I -c "import json,re,sys; c=json.load(open('w4_beach.json'))['by_id']; n=lambda r: sum(v for k,v in c.items() if re.fullmatch(r,k)); r=(n('fruitsdelight:.*pineapple')>0); print('CR-48 beach: pineapples:', r); sys.exit(0 if r else 1)"
+shell python3 -I -c "import json,re,sys; c=json.load(open('w4_beach.json'))['by_id']; n=lambda r: sum(v for k,v in c.items() if re.fullmatch(r,k)); r=(n('minecraft:sugar_cane')>0); print('CR-48 beach: sugar cane:', r); sys.exit(0 if r else 1)"
+shell python3 -I -c "import json,re,sys; c=json.load(open('w4_beach.json'))['by_id']; n=lambda r: sum(v for k,v in c.items() if re.fullmatch(r,k)); r=(n('delightful:cantaloupe')+n('fruitsdelight:hamimelon')==0); print('CR-48 beach: no cantaloupes:', r); sys.exit(0 if r else 1)"
+# MS-18 and MS-19
+> execute in zztest:beach run forceload add 1632 1432 1767 1567
+> pbot spawn w4g 1700 130 1500 zztest:beach creative
+sleep 20
+> cdevtest natspawn 1656 1500 creature calls=20000 keep dim=zztest:beach
+waitlog verb=natspawn calls=.*chunk=103,93 .*biome=\S*beach 300
+> execute in zztest:beach positioned 1700 80 1500 run kill @e[type=!minecraft:player,type=!minecraft:cow,type=!moremooblooms:moobloom,distance=..220]
+> cdevtest natspawn 1744 1500 creature calls=20000 keep dim=zztest:beach
+waitlog verb=natspawn calls=.*chunk=109,93 .*biome=\S*beach 300
+> execute in zztest:beach positioned 1700 80 1500 run kill @e[type=!minecraft:player,type=!minecraft:cow,type=!moremooblooms:moobloom,distance=..220]
+> cdevtest natspawn 1700 1456 creature calls=20000 keep dim=zztest:beach
+waitlog verb=natspawn calls=.*chunk=106,91 .*biome=\S*beach 300
+> execute in zztest:beach positioned 1700 80 1500 run kill @e[type=!minecraft:player,type=!minecraft:cow,type=!moremooblooms:moobloom,distance=..220]
+> cdevtest natspawn 1700 1544 creature calls=20000 keep dim=zztest:beach
+waitlog verb=natspawn calls=.*chunk=106,96 .*biome=\S*beach 300
+> execute in zztest:beach positioned 1700 80 1500 run kill @e[type=!minecraft:player,type=!minecraft:cow,type=!moremooblooms:moobloom,distance=..220]
+expect verb=natspawn type=minecraft:chicken n=\d+
+expect verb=natspawn type=alexsmobs:seagull n=\d+
+> pbot remove w4g
+> execute in zztest:beach run kill @e[type=!minecraft:player]
+> execute in zztest:beach run forceload remove all
+reject (\[cdevtest\] .*(done=0|error=)|Unknown (item|block|block type|entity)|Incorrect argument for command|Unknown or incomplete command|That position is not loaded|No player was found)
+
+## SQ-W4W-07 | Flower biomes: lavender, sakura, clover, bee trees, no buttercups or bushes, moobloom shares and variants
+@group B
+@commands Chunky radius 200 in the scratch dimensions, offline block counts, `/cdevtest natspawn`
+@pass the flowers of the writeup are there; moobloom shares in the stated bands
+@fails wild_flowers.json, bee_nests.json, moobloom_rules.json or the buttercup removal
+@jars creativeworldgen moremooblooms
+@reviewed 2026-12-04
+@from FL-02 FL-08 FL-10 MT-09 BN-05 MB-36 MB-38 MB-42 MB-55
+pace 0.5
+> chunky cancel
+> gamerule maxEntityCramming 0
+> gamerule doDaylightCycle false
+> time set noon
+> weather clear 1000000
+> scoreboard objectives add w4 dummy
+> forceload add 1700 1500
+> chunky world zztest:meadow
+> chunky shape square
+> chunky center 1700 1500
+> chunky radius 200
+> chunky start
+waitlog Task finished for zztest:meadow 1800
+> chunky world zztest:flower_forest
+> chunky shape square
+> chunky center 1700 1500
+> chunky radius 200
+> chunky start
+waitlog Task finished for zztest:flower_forest 1800
+> chunky world zztest:sunflower_plains
+> chunky shape square
+> chunky center 1700 1500
+> chunky radius 200
+> chunky start
+waitlog Task finished for zztest:sunflower_plains 1800
+> chunky world zztest:lavender_valley
+> chunky shape square
+> chunky center 1700 1500
+> chunky radius 200
+> chunky start
+waitlog Task finished for zztest:lavender_valley 1800
+> chunky world zztest:sakura_grove
+> chunky shape square
+> chunky center 1700 1500
+> chunky radius 200
+> chunky start
+waitlog Task finished for zztest:sakura_grove 1800
+> save-all flush
+waitlog Saved the game 300
+shell L="$(sed -n 's/^level-name=//p' server.properties)/dimensions/zztest/meadow"; python3 -I $INST/tools/scratch_query/region_blocks.py blocks "$L" '^(minecraft:bee_nest|buzzier_bees:pink_clover|bushierflowers:grown_[a-z_]+)$' --box 1500 1300 1900 1700 --json w4_meadow.json | sed -n 1,2p
+shell python3 -I -c "import json,re,sys; c=json.load(open('w4_meadow.json'))['by_id']; n=lambda r: sum(v for k,v in c.items() if re.fullmatch(r,k)); r=(n('minecraft:bee_nest')>0); print('BN-05 meadow: bee trees:', r); sys.exit(0 if r else 1)"
+shell python3 -I -c "import json,re,sys; c=json.load(open('w4_meadow.json'))['by_id']; n=lambda r: sum(v for k,v in c.items() if re.fullmatch(r,k)); r=(n('buzzier_bees:pink_clover')>0); print('FL-10 meadow: pink clover:', r); sys.exit(0 if r else 1)"
+shell python3 -I -c "import json,re,sys; c=json.load(open('w4_meadow.json'))['by_id']; n=lambda r: sum(v for k,v in c.items() if re.fullmatch(r,k)); r=(n('bushierflowers:grown_[a-z_]+')==0); print('MT-09 meadow: no Bushier Flowers bush:', r); sys.exit(0 if r else 1)"
+shell L="$(sed -n 's/^level-name=//p' server.properties)/dimensions/zztest/flower_forest"; python3 -I $INST/tools/scratch_query/region_blocks.py blocks "$L" '^(buzzier_bees:pink_clover|bushierflowers:grown_[a-z_]+)$' --box 1500 1300 1900 1700 --json w4_flower_forest.json | sed -n 1,2p
+shell python3 -I -c "import json,re,sys; c=json.load(open('w4_flower_forest.json'))['by_id']; n=lambda r: sum(v for k,v in c.items() if re.fullmatch(r,k)); r=(n('buzzier_bees:pink_clover')>0); print('FL-10 flower_forest: pink clover:', r); sys.exit(0 if r else 1)"
+shell python3 -I -c "import json,re,sys; c=json.load(open('w4_flower_forest.json'))['by_id']; n=lambda r: sum(v for k,v in c.items() if re.fullmatch(r,k)); r=(n('bushierflowers:grown_[a-z_]+')==0); print('MT-09 flower_forest: no Bushier Flowers bush:', r); sys.exit(0 if r else 1)"
+shell L="$(sed -n 's/^level-name=//p' server.properties)/dimensions/zztest/sunflower_plains"; python3 -I $INST/tools/scratch_query/region_blocks.py blocks "$L" '^(buzzier_bees:buttercup|minecraft:sunflower)$' --box 1500 1300 1900 1700 --json w4_sunflower_plains.json | sed -n 1,2p
+shell python3 -I -c "import json,re,sys; c=json.load(open('w4_sunflower_plains.json'))['by_id']; n=lambda r: sum(v for k,v in c.items() if re.fullmatch(r,k)); r=(n('buzzier_bees:buttercup')==0 and n('minecraft:sunflower')>0); print('MB-55 sunflower_plains: no buttercups:', r); sys.exit(0 if r else 1)"
+shell L="$(sed -n 's/^level-name=//p' server.properties)/dimensions/zztest/lavender_valley"; python3 -I $INST/tools/scratch_query/region_blocks.py blocks "$L" '^(minecraft:(lilac|allium|peony|pink_tulip)|flowerpatch:[a-z_]+_patch|botania:[a-z_]+_mystical_flower)$' --box 1500 1300 1900 1700 --json w4_lavender_valley.json | sed -n 1,2p
+shell python3 -I -c "import json,re,sys; c=json.load(open('w4_lavender_valley.json'))['by_id']; n=lambda r: sum(v for k,v in c.items() if re.fullmatch(r,k)); r=(n('minecraft:allium')>50 and n('flowerpatch:allium_patch')>0 and n('minecraft:lilac')>0); print('FL-02 lavender_valley: alliums, allium patches and lilacs:', r); sys.exit(0 if r else 1)"
+shell python3 -I -c "import json,re,sys; c=json.load(open('w4_lavender_valley.json'))['by_id']; n=lambda r: sum(v for k,v in c.items() if re.fullmatch(r,k)); r=(n('botania:[a-z_]+_mystical_flower')>0 and n('botania:[a-z_]+_mystical_flower')==n('botania:(purple|magenta|light_blue|pink)_mystical_flower')); print('FL-02 lavender_valley: Botania colors:', r); sys.exit(0 if r else 1)"
+shell L="$(sed -n 's/^level-name=//p' server.properties)/dimensions/zztest/sakura_grove"; python3 -I $INST/tools/scratch_query/region_blocks.py blocks "$L" '^(minecraft:(lilac|allium|peony|pink_tulip)|buzzier_bees:pink_clover|botania:[a-z_]+_mystical_flower)$' --box 1500 1300 1900 1700 --json w4_sakura_grove.json | sed -n 1,2p
+shell python3 -I -c "import json,re,sys; c=json.load(open('w4_sakura_grove.json'))['by_id']; n=lambda r: sum(v for k,v in c.items() if re.fullmatch(r,k)); r=(n('minecraft:pink_tulip')>0 and n('minecraft:peony')>0 and n('buzzier_bees:pink_clover')>0); print('FL-08 sakura_grove: pink tulips, peonies, pink clover:', r); sys.exit(0 if r else 1)"
+shell python3 -I -c "import json,re,sys; c=json.load(open('w4_sakura_grove.json'))['by_id']; n=lambda r: sum(v for k,v in c.items() if re.fullmatch(r,k)); r=(n('botania:[a-z_]+_mystical_flower')>0 and n('botania:(pink|magenta)_mystical_flower')>n('botania:white_mystical_flower') and n('botania:[a-z_]+_mystical_flower')==n('botania:(pink|magenta|white)_mystical_flower')); print('FL-08 sakura_grove: Botania colors:', r); sys.exit(0 if r else 1)"
+# MB-42 the chunk generation half
+shell L="$(sed -n 's/^level-name=//p' server.properties)/dimensions/zztest/flower_forest"; python3 -I $INST/tools/scratch_query/region_blocks.py entities "$L" '(minecraft:cow|moremooblooms:moobloom)$' --box 1500 1300 1900 1700 | tee w4_ff.txt; grep -q moobloom= w4_ff.txt && ! grep -q minecraft:cow= w4_ff.txt
+# MB-36 and the natural half of MB-42
+> execute in zztest:sunflower_plains run forceload add 1632 1432 1767 1567
+> pbot spawn w4h 1700 130 1500 zztest:sunflower_plains creative
+sleep 20
+> cdevtest natspawn 1656 1500 creature calls=8000 keep dim=zztest:sunflower_plains
+waitlog verb=natspawn calls=.*chunk=103,93 .*biome=\S*sunflower_plains 300
+> execute in zztest:sunflower_plains positioned 1700 80 1500 run kill @e[type=!minecraft:player,type=!minecraft:cow,type=!moremooblooms:moobloom,distance=..220]
+> cdevtest natspawn 1744 1500 creature calls=8000 keep dim=zztest:sunflower_plains
+waitlog verb=natspawn calls=.*chunk=109,93 .*biome=\S*sunflower_plains 300
+> execute in zztest:sunflower_plains positioned 1700 80 1500 run kill @e[type=!minecraft:player,type=!minecraft:cow,type=!moremooblooms:moobloom,distance=..220]
+> cdevtest natspawn 1700 1456 creature calls=8000 keep dim=zztest:sunflower_plains
+waitlog verb=natspawn calls=.*chunk=106,91 .*biome=\S*sunflower_plains 300
+> execute in zztest:sunflower_plains positioned 1700 80 1500 run kill @e[type=!minecraft:player,type=!minecraft:cow,type=!moremooblooms:moobloom,distance=..220]
+> cdevtest natspawn 1700 1544 creature calls=8000 keep dim=zztest:sunflower_plains
+waitlog verb=natspawn calls=.*chunk=106,96 .*biome=\S*sunflower_plains 300
+> execute in zztest:sunflower_plains positioned 1700 80 1500 run kill @e[type=!minecraft:player,type=!minecraft:cow,type=!moremooblooms:moobloom,distance=..220]
+> execute in zztest:sunflower_plains positioned 1700 80 1500 store result score #cow w4 if entity @e[distance=..220,type=minecraft:cow]
+> execute in zztest:sunflower_plains positioned 1700 80 1500 store result score #moo w4 if entity @e[distance=..220,type=moremooblooms:moobloom]
+> scoreboard players operation #all w4 = #cow w4
+> scoreboard players operation #all w4 += #moo w4
+> scoreboard players operation #pct w4 = #moo w4
+> scoreboard players set #hundred w4 100
+> scoreboard players operation #pct w4 *= #hundred w4
+> scoreboard players operation #pct w4 /= #all w4
+> scoreboard players get #all w4
+> scoreboard players get #pct w4
+> execute if score #all w4 matches 20.. if score #pct w4 matches 100..100 run say W4W MB36sunflowerplains
+expect \] W4W MB36sunflowerplains\s*$
+> execute in zztest:sunflower_plains positioned 1700 80 1500 store result score #sun w4 if entity @e[distance=..220,type=moremooblooms:moobloom,nbt={Variant:"moremooblooms:sunbloom"}]
+> scoreboard players operation #sun w4 *= #hundred w4
+> scoreboard players operation #sun w4 /= #moo w4
+> scoreboard players get #sun w4
+> execute if score #sun w4 matches 60..90 run say W4W MB36SUN
+expect \] W4W MB36SUN\s*$
+> pbot remove w4h
+> execute in zztest:sunflower_plains run kill @e[type=!minecraft:player]
+> execute in zztest:sunflower_plains run forceload remove all
+# MB-38
+> execute in zztest:flower_forest run forceload add 1632 1432 1767 1567
+> pbot spawn w4i 1700 130 1500 zztest:flower_forest creative
+sleep 20
+> cdevtest natspawn 1656 1500 creature calls=8000 keep dim=zztest:flower_forest
+waitlog verb=natspawn calls=.*chunk=103,93 .*biome=\S*flower_forest 300
+> execute in zztest:flower_forest positioned 1700 80 1500 run kill @e[type=!minecraft:player,type=!minecraft:cow,type=!moremooblooms:moobloom,distance=..220]
+> cdevtest natspawn 1744 1500 creature calls=8000 keep dim=zztest:flower_forest
+waitlog verb=natspawn calls=.*chunk=109,93 .*biome=\S*flower_forest 300
+> execute in zztest:flower_forest positioned 1700 80 1500 run kill @e[type=!minecraft:player,type=!minecraft:cow,type=!moremooblooms:moobloom,distance=..220]
+> cdevtest natspawn 1700 1456 creature calls=8000 keep dim=zztest:flower_forest
+waitlog verb=natspawn calls=.*chunk=106,91 .*biome=\S*flower_forest 300
+> execute in zztest:flower_forest positioned 1700 80 1500 run kill @e[type=!minecraft:player,type=!minecraft:cow,type=!moremooblooms:moobloom,distance=..220]
+> cdevtest natspawn 1700 1544 creature calls=8000 keep dim=zztest:flower_forest
+waitlog verb=natspawn calls=.*chunk=106,96 .*biome=\S*flower_forest 300
+> execute in zztest:flower_forest positioned 1700 80 1500 run kill @e[type=!minecraft:player,type=!minecraft:cow,type=!moremooblooms:moobloom,distance=..220]
+> execute in zztest:flower_forest positioned 1700 80 1500 store result score #cow w4 if entity @e[distance=..220,type=minecraft:cow]
+> execute in zztest:flower_forest positioned 1700 80 1500 store result score #moo w4 if entity @e[distance=..220,type=moremooblooms:moobloom]
+> scoreboard players operation #all w4 = #cow w4
+> scoreboard players operation #all w4 += #moo w4
+> scoreboard players operation #pct w4 = #moo w4
+> scoreboard players set #hundred w4 100
+> scoreboard players operation #pct w4 *= #hundred w4
+> scoreboard players operation #pct w4 /= #all w4
+> scoreboard players get #all w4
+> scoreboard players get #pct w4
+> execute if score #all w4 matches 20.. if score #pct w4 matches 100..100 run say W4W MB38flowerforest
+expect \] W4W MB38flowerforest\s*$
+> pbot remove w4i
+> execute in zztest:flower_forest run kill @e[type=!minecraft:player]
+> execute in zztest:flower_forest run forceload remove all
+> execute in zztest:meadow run forceload add 1632 1432 1767 1567
+> pbot spawn w4j 1700 130 1500 zztest:meadow creative
+sleep 20
+> cdevtest natspawn 1656 1500 creature calls=8000 keep dim=zztest:meadow
+waitlog verb=natspawn calls=.*chunk=103,93 .*biome=\S*meadow 300
+> execute in zztest:meadow positioned 1700 80 1500 run kill @e[type=!minecraft:player,type=!minecraft:cow,type=!moremooblooms:moobloom,distance=..220]
+> cdevtest natspawn 1744 1500 creature calls=8000 keep dim=zztest:meadow
+waitlog verb=natspawn calls=.*chunk=109,93 .*biome=\S*meadow 300
+> execute in zztest:meadow positioned 1700 80 1500 run kill @e[type=!minecraft:player,type=!minecraft:cow,type=!moremooblooms:moobloom,distance=..220]
+> cdevtest natspawn 1700 1456 creature calls=8000 keep dim=zztest:meadow
+waitlog verb=natspawn calls=.*chunk=106,91 .*biome=\S*meadow 300
+> execute in zztest:meadow positioned 1700 80 1500 run kill @e[type=!minecraft:player,type=!minecraft:cow,type=!moremooblooms:moobloom,distance=..220]
+> cdevtest natspawn 1700 1544 creature calls=8000 keep dim=zztest:meadow
+waitlog verb=natspawn calls=.*chunk=106,96 .*biome=\S*meadow 300
+> execute in zztest:meadow positioned 1700 80 1500 run kill @e[type=!minecraft:player,type=!minecraft:cow,type=!moremooblooms:moobloom,distance=..220]
+> execute in zztest:meadow positioned 1700 80 1500 store result score #cow w4 if entity @e[distance=..220,type=minecraft:cow]
+> execute in zztest:meadow positioned 1700 80 1500 store result score #moo w4 if entity @e[distance=..220,type=moremooblooms:moobloom]
+> scoreboard players operation #all w4 = #cow w4
+> scoreboard players operation #all w4 += #moo w4
+> scoreboard players operation #pct w4 = #moo w4
+> scoreboard players set #hundred w4 100
+> scoreboard players operation #pct w4 *= #hundred w4
+> scoreboard players operation #pct w4 /= #all w4
+> scoreboard players get #all w4
+> scoreboard players get #pct w4
+> execute if score #all w4 matches 20.. if score #pct w4 matches 60..88 run say W4W MB38meadow
+expect \] W4W MB38meadow\s*$
+> pbot remove w4j
+> execute in zztest:meadow run kill @e[type=!minecraft:player]
+> execute in zztest:meadow run forceload remove all
+> execute in zztest:lavender_valley run forceload add 1632 1432 1767 1567
+> pbot spawn w4k 1700 130 1500 zztest:lavender_valley creative
+sleep 20
+> cdevtest natspawn 1656 1500 creature calls=8000 keep dim=zztest:lavender_valley
+waitlog verb=natspawn calls=.*chunk=103,93 .*biome=\S*lavender_valley 300
+> execute in zztest:lavender_valley positioned 1700 80 1500 run kill @e[type=!minecraft:player,type=!minecraft:cow,type=!moremooblooms:moobloom,distance=..220]
+> cdevtest natspawn 1744 1500 creature calls=8000 keep dim=zztest:lavender_valley
+waitlog verb=natspawn calls=.*chunk=109,93 .*biome=\S*lavender_valley 300
+> execute in zztest:lavender_valley positioned 1700 80 1500 run kill @e[type=!minecraft:player,type=!minecraft:cow,type=!moremooblooms:moobloom,distance=..220]
+> cdevtest natspawn 1700 1456 creature calls=8000 keep dim=zztest:lavender_valley
+waitlog verb=natspawn calls=.*chunk=106,91 .*biome=\S*lavender_valley 300
+> execute in zztest:lavender_valley positioned 1700 80 1500 run kill @e[type=!minecraft:player,type=!minecraft:cow,type=!moremooblooms:moobloom,distance=..220]
+> cdevtest natspawn 1700 1544 creature calls=8000 keep dim=zztest:lavender_valley
+waitlog verb=natspawn calls=.*chunk=106,96 .*biome=\S*lavender_valley 300
+> execute in zztest:lavender_valley positioned 1700 80 1500 run kill @e[type=!minecraft:player,type=!minecraft:cow,type=!moremooblooms:moobloom,distance=..220]
+> execute in zztest:lavender_valley positioned 1700 80 1500 store result score #cow w4 if entity @e[distance=..220,type=minecraft:cow]
+> execute in zztest:lavender_valley positioned 1700 80 1500 store result score #moo w4 if entity @e[distance=..220,type=moremooblooms:moobloom]
+> scoreboard players operation #all w4 = #cow w4
+> scoreboard players operation #all w4 += #moo w4
+> scoreboard players operation #pct w4 = #moo w4
+> scoreboard players set #hundred w4 100
+> scoreboard players operation #pct w4 *= #hundred w4
+> scoreboard players operation #pct w4 /= #all w4
+> scoreboard players get #all w4
+> scoreboard players get #pct w4
+> execute if score #all w4 matches 20.. if score #pct w4 matches 60..88 run say W4W MB38lavendervalley
+expect \] W4W MB38lavendervalley\s*$
+> pbot remove w4k
+> execute in zztest:lavender_valley run kill @e[type=!minecraft:player]
+> execute in zztest:lavender_valley run forceload remove all
+> execute in zztest:sakura_grove run forceload add 1632 1432 1767 1567
+> pbot spawn w4l 1700 130 1500 zztest:sakura_grove creative
+sleep 20
+> cdevtest natspawn 1656 1500 creature calls=8000 keep dim=zztest:sakura_grove
+waitlog verb=natspawn calls=.*chunk=103,93 .*biome=\S*sakura_grove 300
+> execute in zztest:sakura_grove positioned 1700 80 1500 run kill @e[type=!minecraft:player,type=!minecraft:cow,type=!moremooblooms:moobloom,distance=..220]
+> cdevtest natspawn 1744 1500 creature calls=8000 keep dim=zztest:sakura_grove
+waitlog verb=natspawn calls=.*chunk=109,93 .*biome=\S*sakura_grove 300
+> execute in zztest:sakura_grove positioned 1700 80 1500 run kill @e[type=!minecraft:player,type=!minecraft:cow,type=!moremooblooms:moobloom,distance=..220]
+> cdevtest natspawn 1700 1456 creature calls=8000 keep dim=zztest:sakura_grove
+waitlog verb=natspawn calls=.*chunk=106,91 .*biome=\S*sakura_grove 300
+> execute in zztest:sakura_grove positioned 1700 80 1500 run kill @e[type=!minecraft:player,type=!minecraft:cow,type=!moremooblooms:moobloom,distance=..220]
+> cdevtest natspawn 1700 1544 creature calls=8000 keep dim=zztest:sakura_grove
+waitlog verb=natspawn calls=.*chunk=106,96 .*biome=\S*sakura_grove 300
+> execute in zztest:sakura_grove positioned 1700 80 1500 run kill @e[type=!minecraft:player,type=!minecraft:cow,type=!moremooblooms:moobloom,distance=..220]
+> execute in zztest:sakura_grove positioned 1700 80 1500 store result score #cow w4 if entity @e[distance=..220,type=minecraft:cow]
+> execute in zztest:sakura_grove positioned 1700 80 1500 store result score #moo w4 if entity @e[distance=..220,type=moremooblooms:moobloom]
+> scoreboard players operation #all w4 = #cow w4
+> scoreboard players operation #all w4 += #moo w4
+> scoreboard players operation #pct w4 = #moo w4
+> scoreboard players set #hundred w4 100
+> scoreboard players operation #pct w4 *= #hundred w4
+> scoreboard players operation #pct w4 /= #all w4
+> scoreboard players get #all w4
+> scoreboard players get #pct w4
+> execute if score #all w4 matches 20.. if score #pct w4 matches 50..80 run say W4W MB38sakuragrove
+expect \] W4W MB38sakuragrove\s*$
+> pbot remove w4l
+> execute in zztest:sakura_grove run kill @e[type=!minecraft:player]
+> execute in zztest:sakura_grove run forceload remove all
+reject (\[cdevtest\] .*(done=0|error=)|Unknown (item|block|block type|entity)|Incorrect argument for command|Unknown or incomplete command|That position is not loaded|No player was found)

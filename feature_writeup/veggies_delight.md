@@ -565,18 +565,18 @@ Rows added to [TODO](todo/todo.csv) on 2026-10-24; nothing is built. Plans: [dis
 
 Crops and worldgen
 
-- [ ] **VD-01:** Each of the 6 kept crops plants on farmland, Rich Farmland and Fertile Soil, grows to max age, and drops
-  produce (and seeds where it has them).
+- [x] **VD-01:** Each of the 6 kept crops plants on farmland, Rich Farmland and Fertile Soil, grows to max age, and drops
+  produce (and seeds where it has them). *2026-12-04 scratch server PASSED (r1204, SQ-W2FP-01, SQ-W2FP-02).*
 - [ ] **VD-02:** Right-click on a ripe VD crop harvests and replants; a hoe does the same over its area.
 - [ ] **VD-03:** WTHIT shows a growth percentage on every VD crop.
 - [ ] **VD-04:** Wild broccoli, cauliflower and garlic appear (rarely) only in temperate grassy biomes; wild sweet potato and
   zucchini only in warm dry grassy biomes; wild turnips only where sea beets grow (`/cdevplace` or locate).
 - [ ] **VD-05:** Wild VD crops also generate on Immersive Weathering soils.
 - [ ] **VD-06:** Mature dandelions generate in every biome with dandelions and nowhere else, more often than the wild crops.
-- [ ] **VD-07:** Breaking a mature dandelion drops 1 dandelion and 0 to 3 leaves (any tool but shears); shears give the
-  block; bone meal pops another.
-- [ ] **VD-08:** No VD bell pepper, seeds, crate or wild patch exists; Rustic peppers work in every VD recipe.
-- [ ] **VD-09:** VD crops follow the copied seasons.
+- [x] **VD-07:** Breaking a mature dandelion drops 1 dandelion and 0 to 3 leaves (any tool but shears); shears give the
+  block; bone meal pops another. *2026-12-04 scratch server PASSED (r1204, SQ-W2FP-02).*
+- [x] **VD-08:** No VD bell pepper, seeds, crate or wild patch exists; Rustic peppers work in every VD recipe. *2026-12-04 scratch server PASSED (r1204, SQ-W2FR-05).*
+- [x] **VD-09:** VD crops follow the copied seasons. *2026-12-04 scratch server PASSED (r1204, SQ-W2FR-05).*
 - [ ] **VD-42:** *Scratch server PASSED r1031 (2026-10-31, SQ-DM-01, -02).* Plant a vanilla Dandelion on Rich Soil and one on Fertile Soil; `/tick` or wait: each turns into a Mature
   Dandelion (about 10 and 5 minutes since 2026-11-07); `[dandelion_maturing] richSoilTicks = 0` stops it (TODO `ports/veggiesport #4`).
 - [ ] **VD-43:** *Scratch server PASSED r1031 (2026-10-31, SQ-DM-03, -03b drop rate).* Right-click a Mature Dandelion with shears, then another with a knife: each becomes a plain Dandelion, drops
@@ -585,30 +585,30 @@ Crops and worldgen
 Food and recipes
 
 - [ ] **VD-10:** Every VD food has a food type tag and the type's values.
-- [ ] **VD-11:** No smoked bell pepper exists; VD recipes that used it take any Rustic roasted bell pepper.
-- [ ] **VD-12:** Carrot cake and sweet potato pie use the baking families (base / crust, oven); VD's own recipes are gone.
-- [ ] **VD-13:** Each VD pot meal has a heatless grid route and no Slice and Dice mixer copy where the rule says so.
+- [x] **VD-11:** No smoked bell pepper exists; VD recipes that used it take any Rustic roasted bell pepper. *2026-12-04 scratch server PASSED (r1204, SQ-W2FR-05).*
+- [x] **VD-12:** Carrot cake and sweet potato pie use the baking families (base / crust, oven); VD's own recipes are gone. *2026-12-04 scratch server PASSED (r1204, SQ-W2FR-03).*
+- [x] **VD-13:** Each VD pot meal has a heatless grid route and no Slice and Dice mixer copy where the rule says so. *2026-12-04 scratch server PASSED (r1204, SQ-W2FR-05).*
 - [ ] **VD-14:** Carrot juice, dandelion juice and turnip water come from the heated mixer, spout, drain and bottler as fluids.
 - [ ] **VD-15:** Fish and Chips is Veggies Delight's only (PneumaticCraft's merged in, VD-47); Mashed Potatoes (More Delight)
   and Mashed Sweet Potatoes (Veggies) both exist (VD-48); only Rustic's stuffed bell peppers exist, no VD feast or
   serving in JEI (VD-49).
-- [ ] **VD-16:** Fermented garlic honey is made in the Pickling Jar (VTD-15); not in the cooking pot; no hand recipe.
+- [x] **VD-16:** Fermented garlic honey is made in the Pickling Jar (VTD-15); not in the cooking pot; no hand recipe. *2026-12-04 scratch server PASSED (r1204, SQ-W2FR-05).*
 - [ ] **VD-17:** Placed VD pies, cake, tray, lasagna and stuffed peppers show the placeable tooltip and serve correctly.
-- [ ] **VD-18:** Stack sizes follow the policy (bowl meals 32, drinks 32, placed cakes and feasts 8).
+- [x] **VD-18:** Stack sizes follow the policy (bowl meals 32, drinks 32, placed cakes and feasts 8). *2026-12-04 scratch server PASSED (r1204, SQ-W2FR-05).*
 - [ ] **VD-19:** New raw and cooked veggies have cans.
-- [ ] **VD-20:** Both wraps need a tortilla; no dough route.
+- [x] **VD-20:** Both wraps need a tortilla; no dough route. *2026-12-04 scratch server PASSED (r1204, SQ-W2FR-05).*
 - [ ] **VD-21:** Every VD soup and stew goes into a Supplementaries jar with its own colour.
-- [ ] **VD-22:** Sweet potato dough crafts as in VD (the mhadjeb is removed, 5.5).
-- [ ] **VD-23:** Cauliflower Bread bakes in the Oven from dough and 2 cauliflowers; no grid recipe.
-- [ ] **VD-24:** VD grid meals and the heatless pot-meal routes are not offered by the Create mixer or mechanical crafter.
+- [x] **VD-22:** Sweet potato dough crafts as in VD (the mhadjeb is removed, 5.5). *2026-12-04 scratch server PASSED (r1204, SQ-W2FR-05).*
+- [x] **VD-23:** Cauliflower Bread bakes in the Oven from dough and 2 cauliflowers; no grid recipe. *2026-12-04 scratch server PASSED (r1204, SQ-W2FR-03).*
+- [x] **VD-24:** VD grid meals and the heatless pot-meal routes are not offered by the Create mixer or mechanical crafter. *2026-12-04 scratch server PASSED (r1204, SQ-W2FR-05).*
 - [ ] **VD-25:** A ripe zucchini plant gives 1 or 2 zucchinis on right-click and drops back 3 ages.
-- [ ] **VD-44:** Knife on a sweet potato on a cutting board gives 3 Sliced Sweet Potatoes, a potato 3 Potato Slices; a Slice &
-  Dice slicer with a knife does the same; JEI shows both at 3 (5.6, RD-34).
+- [x] **VD-44:** Knife on a sweet potato on a cutting board gives 3 Sliced Sweet Potatoes, a potato 3 Potato Slices; a Slice &
+  Dice slicer with a knife does the same; JEI shows both at 3 (5.6, RD-34). *2026-12-04 scratch server PASSED (r1204, SQ-W3D-04).*
 - [ ] **VD-45 Sliced Sweet Potato:** shows the potato slices sprite and its name, eats for 1 hunger, composts (50%); JEI lists it
   in fries, fish and chips, Mashed Sweet Potatoes, potato salad and diced potato dishes, and the Canned Sweet Potato; not in
-  More Delight's Mashed Potatoes (VD-48).
-- [ ] **VD-46:** `/dumptags`: the Sliced Sweet Potato is in `forge:sliced_potato`, `forge:sliced_potatoes`,
-  `forge:vegetables/sweet_potato`, `forge:vegetables/potato` and `creativedelight:food_type/raw/veggie/sliced`.
+  More Delight's Mashed Potatoes (VD-48). *2026-12-04 scratch server (r1204, SQ-W3D-04): the recipe, tag, data or server half only passed; the rest needs the game.*
+- [x] **VD-46:** `/dumptags`: the Sliced Sweet Potato is in `forge:sliced_potato`, `forge:sliced_potatoes`,
+  `forge:vegetables/sweet_potato`, `forge:vegetables/potato` and `creativedelight:food_type/raw/veggie/sliced`. *2026-12-04 scratch server PASSED (r1204, SQ-W2FR-05).*
 - [ ] **VD-47:** Fish and Chips (5.1 M1, item_merges.md 2.13, MG-48): JEI shows one, Veggies Delight's, with the pot frying
   route (cooking oil, any raw fish, 2 sliced potatoes, bowl) and Fries + cooked fish + bowl; VD's egg pot recipes gone.
 - [ ] **VD-48:** Mashed family (5.1 M2): Mashed Potatoes from the pot with 2 potatoes or potato slices + milk (bowl) and by

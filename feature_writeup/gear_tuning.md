@@ -376,31 +376,31 @@ over the one below it (the F9 kind of slip), and cross-checks `R.cfg` paths agai
 
 Survival unless noted. `/dumpgear` after a restart gives every stat for GR-01 to GR-03.
 
-- [ ] **GR-01 Tool stats:** hover the echo, felsic and dragon pickaxe and sword -> damage and speed as in 2.2; all epic
-  (purple name). `/dumpgear tools` matches the table.
+- [x] **GR-01 Tool stats:** hover the echo, felsic and dragon pickaxe and sword -> damage and speed as in 2.2; all epic
+  (purple name). `/dumpgear tools` matches the table. *2026-12-04 scratch server PASSED (r1204, SQ-W3D-10).*
 - [ ] **GR-02 Armor stats:** wear a full felsic set -> 24 armor on the HUD; each piece's tooltip shows +4 Armor
   Toughness. Full dragon set -> 36 armor (F13, cap 50); `/attribute @s minecraft:generic.armor get` gives 36.
   The bar draws extra rows past 20 (armor bar fix, backlog row 10). `/attribute @s minecraft:generic.armor_toughness get`
   gives 18 (4 x 4.5; dragonloot-common.toml, F13).
-- [ ] **GR-03 Fireproof:** throw a felsic sword and an echo helmet into lava -> both survive.
+- [x] **GR-03 Fireproof:** throw a felsic sword and an echo helmet into lava -> both survive. *2026-12-04 scratch server PASSED (r1204, SQ-W2E-10).*
 - [ ] **GR-04 Echo tools exist:** JEI shows Echo Pickaxe, Axe, Shovel, Hoe with animated textures; the echo pickaxe
   mines obsidian and ancient debris.
 - [ ] **GR-05 Mining level (F4):** with an echo pickaxe, mine a block from `#forge:needs_netherite_tool` (check
   `/dumpall` tag export for one) -> note whether it drops.
-- [ ] **GR-06 Echo assembly:** Create assembly line: netherite pickaxe through lava, echo ingot, amethyst dust,
-  vibrating, Darkness, Weakness -> echo pickaxe. JEI shows the same, and no CDD echo recipe remains.
-- [ ] **GR-07 Felsic assembly:** echo helmet through 500 mB Long Reach, felsic ingot, 5 hammer blows, 500 mB Magic
-  Resistance -> felsic helmet.
+- [x] **GR-06 Echo assembly:** Create assembly line: netherite pickaxe through lava, echo ingot, amethyst dust,
+  vibrating, Darkness, Weakness -> echo pickaxe. JEI shows the same, and no CDD echo recipe remains. *2026-12-04 scratch server PASSED (r1204, SQ-W3D-10).*
+- [x] **GR-07 Felsic assembly:** echo helmet through 500 mB Long Reach, felsic ingot, 5 hammer blows, 500 mB Magic
+  Resistance -> felsic helmet. *2026-12-04 scratch server PASSED (r1204, SQ-W2D-10).*
 - [ ] **GR-08 Felsic config:** `[crafting.felsic_sword] hammerBlows = 6`, `/reload` -> log line
   `[NCH.cfg] CRAFTING.FELSIC_SWORD.blows overridden: default 3 -> 6`, JEI shows 6 blows. Put it back.
 - [ ] **GR-09 Felsic shield config (F1):** `/reload` -> log has `[NCH.cfg] no CEConfig.CRAFTING.FELSIC_SHIELD section`.
   (After the fix: no such line.)
-- [ ] **GR-10 Dragon assembly:** felsic chestplate through dragon's breath, dragon scale, laser cutting, lingering Long
-  Resistance, 4 loops -> dragon chestplate; 4 scales used.
-- [ ] **GR-11 Felsic ingot:** netherite sheet, 4 loops of felsic scrap, brass ingot, 250 mB dragon's breath, press ->
-  felsic ingot. Felsic Gear's own ingot recipe is gone.
-- [ ] **GR-12 Removed recipes:** JEI on a dragon sword -> only the assembly, no smithing table recipe; same for a felsic
-  sword. The upgraded dragon chestplate keeps its recipe.
+- [x] **GR-10 Dragon assembly:** felsic chestplate through dragon's breath, dragon scale, laser cutting, lingering Long
+  Resistance, 4 loops -> dragon chestplate; 4 scales used. *2026-12-04 scratch server PASSED (r1204, SQ-W2D-10).*
+- [x] **GR-11 Felsic ingot:** netherite sheet, 4 loops of felsic scrap, brass ingot, 250 mB dragon's breath, press ->
+  felsic ingot. Felsic Gear's own ingot recipe is gone. *2026-12-04 scratch server PASSED (r1204, SQ-W2D-10).*
+- [x] **GR-12 Removed recipes:** JEI on a dragon sword -> only the assembly, no smithing table recipe; same for a felsic
+  sword. The upgraded dragon chestplate keeps its recipe. *2026-12-04 scratch server PASSED (r1204, SQ-W3D-10).*
 - [ ] **GR-13 NBT carried:** enchant (Sharpness V) and rename a netherite sword, run it through echo assembly -> the echo
   sword has the name and Sharpness V. Carry it on to felsic and dragon -> still there.
 - [ ] **GR-14 Damage not carried (F5):** a half-broken netherite sword through echo assembly -> the echo sword is at full
@@ -411,10 +411,10 @@ Survival unless noted. `/dumpgear` after a restart gives every stat for GR-01 to
   -> echo rolls are on average better (18 vs 15). Felsic (21) better still.
 - [ ] **GR-17 Enchantability live:** `[armor_enchantability] overrides` -> `"echo_armor:40"` -> echo boots roll
   noticeably higher enchantments. Put it back.
-- [ ] **GR-18 Autorepair worn:** damage a dragon helmet (`/item modify` or fight), wear it -> +50 durability every 10 s
-  (F3+H).
-- [ ] **GR-19 Autorepair held, not carried:** damaged dragon sword in the main hand -> repairs; the same sword in a hotbar
-  slot not selected -> doesn't.
+- [x] **GR-18 Autorepair worn:** damage a dragon helmet (`/item modify` or fight), wear it -> +50 durability every 10 s
+  (F3+H). *2026-12-04 scratch server PASSED (r1204, SQ-W3G-06).*
+- [x] **GR-19 Autorepair held, not carried:** damaged dragon sword in the main hand -> repairs; the same sword in a hotbar
+  slot not selected -> doesn't. *2026-12-04 scratch server PASSED (r1204, SQ-W2E-09).*
 - [ ] **GR-20 Autorepair config:** `[dragon_gear.autorepair] enabled = false` -> no repair. `intervalTicks = 20` -> once a
   second. Put both back.
 - [x] **GR-21 Horse armor repair:** dropped 2026-10-28; horse armor has no durability.
@@ -438,7 +438,7 @@ Survival unless noted. `/dumpgear` after a restart gives every stat for GR-01 to
   dragon anvil show their lines.
 - [ ] **GR-31 Felsic Long Reach fill (F2):** JEI on the felsic helmet assembly: 500 mB Long Reach, then 500 mB Magic
   Resistance. Set `[crafting.felsic_helmet] reachPotionMb = 100`, `/reload` -> log `CRAFTING.FELSIC_HELMET.reachMb
-  overridden: default 500 -> 100`; JEI shows 100 mB Long Reach, 500 mB Magic Resistance. Put it back.
+  overridden: default 500 -> 100`; JEI shows 100 mB Long Reach, 500 mB Magic Resistance. Put it back. *2026-12-04 scratch server (r1204, SQ-W3D-10): the recipe, tag, data or server half only passed; the rest needs the game.*
 - [ ] **GR-43 Trims on standard armor only (2.10):** smithing table with a trim template and a material: an iron
   chestplate takes the trim; an Immersive Armors chestplate, a Wardrobe hat and a Create backtank give no result. JEI
   trim pages list only the kept sets. One trimmed piece per kept set on an armor stand: the trim draws on the model

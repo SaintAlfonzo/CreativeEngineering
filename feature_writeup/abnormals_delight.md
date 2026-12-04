@@ -176,8 +176,8 @@ Prefix `ABD-`. SQ-ABD-01 to 05 PASSED by `/zq` in the 2026-10-26 scratch run (`s
   craft it in the grid; the Cooking Pot still takes them.
 - [ ] **ABD-04 Pickerelweed (3.3):** Cooking Pot with two blue, two purple and one of each -> juice; same for Pike
   with Beetroot.
-- [ ] **ABD-05 Milk (3.4):** bucket + 4 bottles -> 4 FD bottles; 4 bottles + bucket -> milk bucket; JEI shows no
-  3-bottle recipe.
+- [x] **ABD-05 Milk (3.4):** bucket + 4 bottles -> 4 FD bottles; 4 bottles + bucket -> milk bucket; JEI shows no
+  3-bottle recipe. *2026-12-04 scratch server PASSED (r1204, SQ-W4D-01).*
 
 ## Owner ideas (scratchpad 2026-10-26)
 

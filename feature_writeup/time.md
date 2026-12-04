@@ -626,8 +626,8 @@ TI-27 cover what the build added (3.8).
 - [ ] **TI-01 Push on start:** set `[time]` to the pack values, start a world -> the log lists the pushed values;
   `serverconfig/sereneseasons-server.toml` shows `day_duration = 24000`, `sub_season_duration = 8`;
   `seasonhud-server.toml` matches; `/wine time` shows 60 min per day
-- [ ] **TI-02 Day length:** `/time set 22300`, time real minutes until `/time query daytime` reads 13000 -> 45 min (±1);
-  then to 22300 again -> 15 min
+- [x] **TI-02 Day length:** `/time set 22300`, time real minutes until `/time query daytime` reads 13000 -> 45 min (±1);
+  then to 22300 again -> 15 min *2026-12-04 scratch server PASSED (r1204, SQ-W4G-06).*
 - [ ] **TI-03 Speed change:** set `dayMinutes = 22.5` in Create's Configs screen -> the sun moves twice as fast by day at once;
   `/ccaltime` shows `daySpeed` 0.544
 - [ ] **TI-04 Seasons follow the sun:** `/season set early_spring`, sleep through a night -> SeasonHUD day goes up by
@@ -640,7 +640,7 @@ TI-27 cover what the build added (3.8).
 - [ ] **TI-08 HUD totals:** `enable_show_day = SHOW_WITH_TOTAL_DAYS` -> "Day x/24" in temperate biomes; arid / frozen
   biomes count through the 96-day year, 12 x 8 (SeasonHudHelperMixin)
 - [ ] **TI-09 Pause when empty:** dedicated server, note `/time query daytime`, `/season`, `/wine time`, everyone leaves
-  for 5 min -> all three unchanged on rejoin
+  for 5 min -> all three unchanged on rejoin *2026-12-04 scratch server (r1204, SQ-W4G-06): the recipe, tag, data or server half only passed; the rest needs the game.*
 - [ ] ~~**TI-10 Wine lengths unchanged:**~~ retired 2026-10-18: lengths change on purpose (3.7), no conversions
 - [ ] **TI-11 Wine in world days:** `/wine clock add 1 days` -> the tooltip age goes up by one day; the JEI Wine Aging
   page shows 8 h per month
@@ -658,10 +658,10 @@ TI-27 cover what the build added (3.8).
 - [ ] **TI-20 Dark x2.0 (3.7, x2.5 until 2026-10-19):** two fresh wines, one in a rack with no sky light, one under sky; after the same time the dark one is 2.0 times older; WTHIT shows x2.0
 - [ ] ~~**TI-21 Switch keeps ages:**~~ retired 2026-10-18: no conversions
 - [ ] **TI-22 Calendar (3.7):** no Vinery calendar in JEI or `/give`; hover and hold the Serene Seasons calendar -> season, day x of 8, year and time of day, matching SeasonHUD and `/ccaltime`; next sub-season line counts down
-- [ ] **TI-23 Clock format (3.7):** `/time set 22300` -> 6:00 am; `/time set 13000` -> 8:42 pm; `/time set 11800` -> 7:30 pm; the same on SeasonHUD, the calendar and `/ccaltime`
-- [ ] **TI-24 Day split (3.7):** time one sunrise to sunset and sunset to sunrise -> about 45 and 15 real minutes
+- [ ] **TI-23 Clock format (3.7):** `/time set 22300` -> 6:00 am; `/time set 13000` -> 8:42 pm; `/time set 11800` -> 7:30 pm; the same on SeasonHUD, the calendar and `/ccaltime` *2026-12-04 scratch server (r1204, SQ-W3G-10): the recipe, tag, data or server half only passed; the rest needs the game.*
+- [x] **TI-24 Day split (3.7):** time one sunrise to sunset and sunset to sunrise -> about 45 and 15 real minutes *2026-12-04 scratch server PASSED (r1204, SQ-W4G-06).*
 - [ ] **TI-25 Client day doesn't run ahead (3.8):** SUN seasons, watch SeasonHUD across a sub-season change by day -> the day number steps once at sunrise, and the world re-tints once (no repeated chunk reload)
-- [ ] **TI-26 Game time keeps running when paused (3.8):** dedicated server, nobody online for a minute -> `/time query gametime` moved on, `/time query daytime` didn't; a hopper clock left loaded still ran
+- [x] **TI-26 Game time keeps running when paused (3.8):** dedicated server, nobody online for a minute -> `/time query gametime` moved on, `/time query daytime` didn't; a hopper clock left loaded still ran *2026-12-04 scratch server PASSED (r1204, SQ-W4G-06).*
 - [ ] **TI-28 Presets (3.9):** fresh config -> `preset = "SINGLEPLAYER"`, `monthsPerLevel = 1`; pick SERVER in Create's Configs screen -> `monthsPerLevel` becomes 3 and `/wine time` shows 3 months per level (`vinery-common.toml` is not written since 2026-10-27); set `daysPerSubSeason` to 10 -> the preset reads CUSTOM; set it back to 8 -> SERVER again
 - [ ] **TI-29 Preset picked offline (3.9):** game closed, change only `preset` to SERVER in the file, start -> the log writes `monthsPerLevel 1 -> 3`, no CUSTOM
 - [ ] **TI-27 Push log (3.8):** first start of `Workspace` -> latest.log lists `[time] sereneseasons day_duration 192000 -> 24000` and `sub_season_duration 10 -> 8`, then `[time] minecraft:overworld: seasons now follow the sun; sub-season N day M kept`; the second start lists no changes

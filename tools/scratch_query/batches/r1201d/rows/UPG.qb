@@ -20,7 +20,9 @@
 @@prep toml exposure_extras-common.toml camera_bag leatherSlots 6
 @@prep toml baby_mobs-common.toml spawns squidBabyChance 0.75
 @@prep toml more_mooblooms-common.toml moobloom regrowChance 0.6
+@@prep boot=2: run rm -rf "$OUT/config_b1" && cp -r config "$OUT/config_b1"
 @@prep boot=2: modset pack
+@@prep boot=2: run for p in creative_labels-common:creativelabels-common creative_labels-client:creativelabels-client exposure_extras-common:exposureextras-common baby_mobs-common:babymobs-common more_mooblooms-common:moremooblooms-common; do cp "$OUT/config_b1/${p%%:*}.toml" config/ && rm -f "config/${p##*:}.toml" || exit 1; done; ls config | grep -E "labels|exposure_?extras|baby_?mobs|mooblooms"
 @@prep boot=2: copy tools/scratch_query/nsm_probe.js kubejs/server_scripts/zz_nsm_probe.js
 @@text
 @@text r1201d fixer (2026-12-02, generators-and-tests #46, briefs/plan131_crashes_upgrade.md): deploy/latest is the 1.3.0 update
@@ -133,7 +135,8 @@ expect verb=inv slot=\d+ item="?creativeequipment:diamond_shield\*1\{.*Patterns
 # dropped, solapplepie:netherite_lunchbox is not in the 1.2.02 set (nsmfix MISSING, CMDFAIL in r1130w2)
 expect verb=state pos=0,-60,4 state="?\S+:dark_fire
 expect verb=player name=nsmA .*off="?creativeequipment:\S*shield
-reject item="?creativeengineering:|id:\\"creativeengineering:|id:\\"solapplepie:netherite_lunchbox|state="?creativeengineering:
+# r1203c batch fault (2026-12-03): the weathered cardboard box is Engineering's again since 2026-11-24 (compat_return.json; SQ-UPG-03 expects it there)
+reject item="?creativeengineering:(?!weathered_cardboard_box)|id:\\"creativeengineering:(?!weathered_cardboard_box)|id:\\"solapplepie:netherite_lunchbox|state="?creativeengineering:
 reject \[cdevtest\] verb=\S+ done=0
 look swaps lines: every creativeengineering Equipment and Magic id remapped, 0 unresolved; Curios feet slot in the ForgeCaps line holds a creativeequipment stepstool (a crow may carry the red one, scratch_run_2026-11-11); Dark Fire and stepstool behaviour unchanged
 
@@ -299,7 +302,8 @@ look each moobloom's Variant reads the moremooblooms: id it was summoned with; t
 @fails Age 0: `MobBabyMixin` did not run (the mixin config name in the member manifest); the chance back at 0.05: `ConfigRename.carryOver` in `CreativeWorldgen`
 @from rows/BM.qb SQ-BM-03 (r1118 R3: was its fixture copy)
 > data get entity @e[type=minecraft:squid,limit=1,sort=nearest,x=40,y=-61,z=12] Age
-expect Age: -
+# r1203c batch fault (2026-12-03): `data get ... Age` answers "Squid has the following entity data: -20565"
+expect has the following entity data: -\d+
 shell grep -n squidBabyChance config/babymobs-common.toml; ls config | grep -c "^baby_mobs-common.toml$" || true
 shell ! grep -E "babymobs\S*mixins.*(error|Error|failed)" logs/latest.log
 
@@ -408,7 +412,7 @@ look the [cdnsfix] MISSING lines (ids the 1.2.02 jars do not have) and the scan 
 @group A
 @boot 2
 @commands boot on the current jars; bot `cdnsOn` logs in again; hold 60 s; `save-all flush`; scan; `cdns_probe.py compare` boot 1 against boot 2
-@pass Log: `[swaps]` remap lines for the moved ids, `[swaps] N permanent alias(es)` with N > 0, `[swaps] load report: every listed id resolved`, no `[swaps] unresolved`; compare exits 0 (holders and the block census equal); no `creativeengineering:corner_storage` / `remainder_buffer` capability key in the boot 2 scan
+@pass Log: `[swaps]` remap lines for the moved ids, `[swaps] N permanent alias(es)` with N > 0, `[swaps] load report: every listed id resolved`, no `[swaps] unresolved`; compare finds no difference in holders and blocks but the listed item merge (canned hamimelon -> canned cantaloupe); no `creativeengineering:corner_storage` / `remainder_buffer` capability key in the boot 2 scan
 @fails `swap/SwapRemapper.java`, `swap/SwapReport.java`, `SwapCapabilityKeysMixin`, `SwapLists.renameCapabilityKeys`; compare names the holder and id
 @from rows/CDNS.qb SQ-CDNS-01, -03, -09 (r1118 R3: were step2 / full jar fixture runs)
 bootexpect \[swaps\] .*remapped
@@ -421,9 +425,10 @@ sleep 60
 > save-all flush
 waitlog Saved the game 120
 shell grep -hE "\[swaps\]" logs/latest.log | cut -c1-240 | head -12
-shell L=$(sed -n "s/^level-name=//p" server.properties); python3 -I "$INST/tools/scratch_query/cdns_probe.py" scan "$L" ../upg_cdns_b2.json | tail -2; python3 -I "$INST/tools/scratch_query/cdns_probe.py" compare ../upg_cdns_b1.json ../upg_cdns_b2.json | tail -20
+shell L=$(sed -n "s/^level-name=//p" server.properties); python3 -I "$INST/tools/scratch_query/cdns_probe.py" scan "$L" ../upg_cdns_b2.json | tail -2; python3 -I "$INST/tools/scratch_query/cdns_probe.py" compare ../upg_cdns_b1.json ../upg_cdns_b2.json > ../upg_cmp12.txt; tail -20 ../upg_cmp12.txt; grep -q "^namespaces now" ../upg_cmp12.txt && ! grep -vqE "^(EQUAL|namespaces now.*|be:minecraft:chest canned_hamimelon: 1 -> 0|be:minecraft:chest canned_cantaloupe: 1 -> 2)$" ../upg_cmp12.txt
+# r1203c batch fault (2026-12-03): the only difference allowed is the listed item merge canned_hamimelon -> canned_cantaloupe (merges_fruitsdelight.json, item_merges.md 2.10)
 shell ! grep -qE '"creativeengineering:(corner_storage|remainder_buffer)"' ../upg_cdns_b2.json
-look compare lines (exit 0 = EQUAL); ids still under creativeengineering in the scan only for stacks nothing decoded this boot (nested NBT, drive cells, data/*.dat)
+look compare lines (EQUAL but for the cantaloupe merge); ids still under creativeengineering in the scan only for stacks nothing decoded this boot (nested NBT, drive cells, data/*.dat)
 ## SQ-UPG-16 | boot 3 (current jars again): no second remap, the save stays equal (SQ-CDNS-04)
 @group A
 @boot 3

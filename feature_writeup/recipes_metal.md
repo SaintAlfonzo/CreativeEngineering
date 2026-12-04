@@ -177,24 +177,24 @@ None.
 
 ## 7. In-game test suite
 
-- [ ] **RM-01 Log:** `/reload` -> no validation errors from the metal scripts.
-- [ ] **RM-02 Copper unified:** JEI copper nugget -> one item (IE's); a Create recipe that used Create's copper sheet shows
-  the IE copper plate.
-- [ ] **RM-03 Crushing wheels:** 10 iron ore -> about 15 crushed iron, about 7 XP nuggets; 10 deepslate iron ore -> about
-  22.
+- [x] **RM-01 Log:** `/reload` -> no validation errors from the metal scripts. *2026-12-04 scratch server PASSED (r1204, SQ-W4D-06).*
+- [x] **RM-02 Copper unified:** JEI copper nugget -> one item (IE's); a Create recipe that used Create's copper sheet shows
+  the IE copper plate. *2026-12-04 scratch server PASSED (r1204, SQ-W4D-03).*
+- [x] **RM-03 Crushing wheels:** 10 iron ore -> about 15 crushed iron, about 7 XP nuggets; 10 deepslate iron ore -> about
+  22. *2026-12-04 scratch server PASSED (r1204, SQ-W4D-03).*
 - [ ] **RM-04 IE ore chain:** IE crusher on raw iron -> about 1.33 crushed; on crushed iron -> about 1.33 dust; arc
-  furnace on crushed iron -> about 1.5 ingots.
-- [ ] **RM-05 Crushed block:** crushed iron block in the arc furnace -> 13 ingots (+50 % one more).
-- [ ] **RM-06 Dust blocks:** 9 copper dust ↔ dust block; smelt the dust block -> copper block.
-- [ ] **RM-07 Plates (F1):** JEI aluminium plate -> note which machines make it (expect IE press and hammer, no Create
-  press).
-- [ ] **RM-08 Copper plate block (F2):** 9 copper plates in the grid -> note result.
-- [ ] **RM-09 Rods:** rolling mill with a lead ingot -> 4 lead rods; IE press with the rod mold -> 4.
-- [ ] **RM-10 Wires:** wire cutter + copper plate -> 2 copper wire, cutter damaged not used up.
-- [ ] **RM-11 Rose gold (F5):** powered rail with rose gold rods -> note whether it crafts.
-- [ ] **RM-12 Bars:** laser cut an iron block -> 64 iron bars; 6 iron rods -> 9.
-- [ ] **RM-13 Rust:** wash an iron block with a fan through water -> rusty iron block.
-- [ ] **RM-14 Red electrum:** heated mixer, electrum + 4 redstone -> red electrum ingot.
+  furnace on crushed iron -> about 1.5 ingots. *2026-12-04 scratch server (r1204, SQ-W4D-03): the recipe, tag, data or server half only passed; the rest needs the game.*
+- [x] **RM-05 Crushed block:** crushed iron block in the arc furnace -> 13 ingots (+50 % one more). *2026-12-04 scratch server PASSED (r1204, SQ-W2D-08).*
+- [x] **RM-06 Dust blocks:** 9 copper dust ↔ dust block; smelt the dust block -> copper block. *2026-12-04 scratch server PASSED (r1204, SQ-W2D-08).*
+- [x] **RM-07 Plates (F1):** JEI aluminium plate -> note which machines make it (expect IE press and hammer, no Create
+  press). *2026-12-04 scratch server PASSED (r1204, SQ-W3D-03).*
+- [x] **RM-08 Copper plate block (F2):** 9 copper plates in the grid -> note result. *2026-12-04 scratch server PASSED (r1204, SQ-W2D-08).*
+- [x] **RM-09 Rods:** rolling mill with a lead ingot -> 4 lead rods; IE press with the rod mold -> 4. *2026-12-04 scratch server PASSED (r1204, SQ-W2D-08).*
+- [x] **RM-10 Wires:** wire cutter + copper plate -> 2 copper wire, cutter damaged not used up. *2026-12-04 scratch server PASSED (r1204, SQ-W2D-08).*
+- [x] **RM-11 Rose gold (F5):** powered rail with rose gold rods -> note whether it crafts. *2026-12-04 scratch server PASSED (r1204, SQ-W3D-03).*
+- [x] **RM-12 Bars:** laser cut an iron block -> 64 iron bars; 6 iron rods -> 9. *2026-12-04 scratch server PASSED (r1204, SQ-W2D-08).*
+- [x] **RM-13 Rust:** wash an iron block with a fan through water -> rusty iron block. *2026-12-04 scratch server PASSED (r1204, SQ-W2D-08).*
+- [x] **RM-14 Red electrum:** heated mixer, electrum + 4 redstone -> red electrum ingot. *2026-12-04 scratch server PASSED (r1204, SQ-W2D-08).*
 - [ ] **RM-15 Polished iron bars:** sandpaper polishing iron bars (held sandpaper or a deployer) -> polished iron bars; no stonecutter recipe for them; an iron catwalk crafts (SQ-RM-15).
 
 ## 8. History

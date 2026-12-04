@@ -799,8 +799,8 @@ grill). SQ-BBQ-08 not run (bots cannot craft).
 - [ ] **BBQ-05:** Sneak-flip, wait -> cooked skewer at full time
 - [ ] **BBQ-06:** Leave a skewer to 2x time -> Burnt Skewer; no further block updates (B1, F3 debug / network)
 - [ ] **BBQ-07:** Place grill on a campfire, light it, break it -> unlit when placed; lit gives light 15 and heat; drops grill + campfire
-- [ ] **BBQ-18:** Lit grill-campfire: water, splash water potion, shovel, rain (on stone, then on a coal block) -> extinguished by the first three; out in rain on stone, stays lit on a coal block; relit by flint and steel
-- [ ] **BBQ-19:** Tray: place, fill 3 slots, stack trays, break the support -> storage works, unsupported tray breaks (for the evaluation row)
+- [x] **BBQ-18:** Lit grill-campfire: water, splash water potion, shovel, rain (on stone, then on a coal block) -> extinguished by the first three; out in rain on stone, stays lit on a coal block; relit by flint and steel *2026-12-04 scratch server PASSED (r1204, SQ-W2FP-09).*
+- [x] **BBQ-19:** Tray: place, fill 3 slots, stack trays, break the support -> storage works, unsupported tray breaks (for the evaluation row) *2026-12-04 scratch server PASSED (r1204, SQ-W2FP-09).*
 - [ ] **BBQ-08:** Grill with no heat after half cooking -> progress falls back
 - [ ] **BBQ-09:** (retired 2026-11-03 by the fold, see BBQ-22, BBQ-28) -> -
 - [ ] **BBQ-10:** Eat chili, buffalo, cumin, pepper seasoned skewers -> 2 fire damage; 2 fire damage + amplifier +1; heal 2; fast eat
@@ -820,8 +820,8 @@ grill). SQ-BBQ-08 not run (bots cannot craft).
 - [ ] **BBQ-26:** Kebab wrap from a grilled skewer -> wrap's stored skewer has no Grilled line; a crafted (not grilled) skewer is accepted too
 - [ ] **BBQ-27:** Butcher level 1 offers -> BBQ seasonings at 12 emeralds, 64 powders or 16 sauces, 4 uses
 - [ ] **BBQ-28:** Right-click a skewer on the grill or a cutting board with a seasoning -> nothing happens (use retired); seasonings stack to 64
-- [ ] **BBQ-29:** Eat pepper, buffalo, barbeque sauce beef skewers -> eaten fast; Strength II 0:45 and 1 heart burn; Strength 3:00
-- [ ] **BBQ-30:** Basin: 2 sweet potatoes, stick in main hand, 2 bacon in off hand; then 2 FD minced beef + 2 cabbage leaves -> Raw Potato Skewer; Raw Beef Skewer
+- [x] **BBQ-29:** Eat pepper, buffalo, barbeque sauce beef skewers -> eaten fast; Strength II 0:45 and 1 heart burn; Strength 3:00 *2026-12-04 scratch server PASSED (r1204, SQ-W2FP-10).*
+- [x] **BBQ-30:** Basin: 2 sweet potatoes, stick in main hand, 2 bacon in off hand; then 2 FD minced beef + 2 cabbage leaves -> Raw Potato Skewer; Raw Beef Skewer *2026-12-04 scratch server PASSED (r1204, SQ-W2FP-09).*
 - [ ] **BBQ-31:** Sneak + right click a filled basin well holding a stick (and an off-hand item); then with empty hands -> one item into the inventory, hands unchanged; empty-handed: one item into the hand
 - [ ] **BBQ-32:** JEI Skewering page -> off-hand shield icon left of the lower input slot; slots line up with their frames
 - [ ] **BBQ-33:** JEI Grilling page result; Kebab Sandwich with two different cooked skewers -> result tooltip has the Grilled line; sandwich crafts
@@ -832,7 +832,7 @@ grill). SQ-BBQ-08 not run (bots cannot craft).
 - [ ] **BBQ-38:** Craft Kebab Wrap, Kebab Sandwich, Bibimbap from seasoned skewers; eat each (AppleSkin) -> normal JEI pages; no skewer names or effects on the result; 10 / 0.6, 16 / 0.6, 16 / 0.8
 - [ ] **BBQ-39:** Recipe dump before and after: the ten BBQ lines -> same ids (`creativedelight:` skewering, grilling, smelting, smoking, campfire, `_from_cooked_manual_only`)
 - [ ] **BBQ-40:** Kill a shulker with a knife; cut a Shulker Mollusk; JEI uses of the mollusk -> mollusk drops (and End's meat); 2 filets; End Skewer and its heatless craft, stuffed shulker on End's meat
-- [ ] **BBQ-41:** JEI uses of a stick and a blaze rod, Create sequenced assembly tab -> one assembly per raw skewer (18), each ending in the raw skewer; beef shows beef, cabbage, beef, cabbage; the incomplete item shows the raw skewer sprite
+- [x] **BBQ-41:** JEI uses of a stick and a blaze rod, Create sequenced assembly tab -> one assembly per raw skewer (18), each ending in the raw skewer; beef shows beef, cabbage, beef, cabbage; the incomplete item shows the raw skewer sprite *2026-12-04 scratch server PASSED (r1204, SQ-W3D-05).*
 
 ## 9. History
 

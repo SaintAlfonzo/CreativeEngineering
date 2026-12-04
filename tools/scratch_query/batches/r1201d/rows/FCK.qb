@@ -577,6 +577,15 @@ shell test "$(grep -c "idleRandomTickRules: skipped" logs/latest.log)" = 0
 sleep 3
 # r1203b batch fault (judge 2026-12-03): the crops stood on the flat world's grass (no farmland), so a crop may have popped off before the growing row's tick (block_ticks=2 of 7, which ones unread); farmland under both rows, and every growing block's state read before the tick
 > fill 1200 -61 1200 1236 -61 1203 minecraft:farmland[moisture=7]
+# r1203c batch fault (2026-12-03): rice is waterlogged and its water washed the neighboring crops away (state lines read minecraft:water): glass around both rice cells, placed before any crop
+> setblock 1207 -60 1200 minecraft:glass
+> setblock 1209 -60 1200 minecraft:glass
+> setblock 1208 -60 1199 minecraft:glass
+> setblock 1208 -60 1201 minecraft:glass
+> setblock 1201 -60 1203 minecraft:glass
+> setblock 1203 -60 1203 minecraft:glass
+> setblock 1202 -60 1202 minecraft:glass
+> setblock 1202 -60 1204 minecraft:glass
 > setblock 1200 -60 1200 farmersdelight:tomatoes[age=3]
 > setblock 1202 -60 1200 supplementaries:rope_tomatoes[age=3]
 > setblock 1204 -60 1200 supplementaries:stick_tomatoes[age=3]
@@ -612,7 +621,8 @@ sleep 3
 > cdevtest state 1212 -60 1203
 > cdevtest state 1208 -60 1200
 > cdevtest randomtick 1200 -60 1200 1236 -59 1200 1 nofluids
-> cdevtest randomtick 1200 -60 1203 1236 -59 1203 1 nofluids
+# r1204b batch fault (judge 2026-12-03): block_ticks=8 of 7: the growing rice tick grew panicles at y -59 and the same scan ticked them (changed=2); the growing row's box is y -60 only
+> cdevtest randomtick 1200 -60 1203 1236 -60 1203 1 nofluids
 expect verb=state pos=1208,-60,1200 state="?farmersdelight:rice\[.*supporting=true
 expect verb=state pos=1200,-60,1203 .*random_ticking=true
 expect verb=state pos=1202,-60,1203 .*random_ticking=true

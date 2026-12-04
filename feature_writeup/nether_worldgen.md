@@ -419,7 +419,7 @@ All in a world created after these changes (new chunks only).
   server, `python3 tools/block_census.py <save> minecraft:glowstone minecraft:soul_fire minecraft:soul_lantern` ->
   0 glowstone in the Overworld (any hit: read its chunk and y, then find the source; player-placed blocks excluded);
   a gothic church found in that area (NW-11) shows yellow corundum.
-- Scratch 2026-10-30 (SQ-WG30-B01, B02 PASSED): load line `1412 block swap(s) in 105 template(s)`; `/place template`
+- Scratch 2026-10-30 (SQ-WG30-B01, B02 PASSED): load line `1412 block swap(s) in 105 template(s)` (outdated: SQ-WG30-B01 passed again 2026-12-04, r1204, with `1521 block swap(s) in 123 template(s)`, the count since r1202); `/place template`
   of the spire layer1 / base_l, the water parkour room and the snowy depot house gave 0 soul blocks, lantern `hanging`
   and wall torch `facing` counts equal to the template's soul ones (4 standing spire lanterns on the template's bottom
   layer dropped only because it was placed in mid-air). NW-13, NW-14, NW-17 still want an in-game look at real starts.

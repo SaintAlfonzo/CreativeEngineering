@@ -734,7 +734,7 @@ Revert every temporary edit and `/reload` afterwards.
   restored, 16 reverted to vanilla, 11 aliases)` (2026-10-03 sim: 128 tables, 94 entries into 137 crate entries; what `node tools/loot_tuning_sim.js` prints), no `!!!` banner, no
   "tag rules resolved from the registry" warning, and `kubejs/exported/loot_runtime_additions.json` is fresh.
 - [ ] **LT-15 Chalk tag:** `/kubejs hand` on a chalk box and on red chalk -> both list `creativeloot:loot/chalk`.
-  `/dumploot`, then `chalk.json` -> `village_chalk_loot` etc. show the halved chalk weights, same as LT-06.
+  `/dumploot`, then `chalk.json` -> `village_chalk_loot` etc. show the halved chalk weights, same as LT-06. *2026-12-04 scratch server (r1204, SQ-W3G-10): the recipe, tag, data or server half only passed; the rest needs the game.*
 - [ ] **LT-16 Packed food split, in the export:** `/dumploot`, then in `minecraft.json` ->
   `chests/village/village_plains_house` has potato 353, potato crate 101, potato crate x2 51, apple 353, apple crate
   152 (crates are 30% of each loose item's old share; bread, emerald and the rest keep their odds);
@@ -763,10 +763,10 @@ Revert every temporary edit and `/reload` afterwards.
   The igloo still gives exactly one golden apple.
 - [ ] **LT-23 Golden Food book gone:** `/dumploot` -> `grep gf_enchantment kubejs/exported/loot_tables/*.json` finds
   nothing; 20 rolls of `minecraft:chests/simple_dungeon` and a few village tables never give the book.
-  `node tools/loot_tuning_sim.js` prints "the Golden Food book is in 0 tables".
+  `node tools/loot_tuning_sim.js` prints "the Golden Food book is in 0 tables". *2026-12-04 scratch server (r1204, SQ-W3G-10): the recipe, tag, data or server half only passed; the rest needs the game.*
 - [ ] **LT-25 Aliases fill empty containers:** `/loot give @s loot terralith:village/desert/fisherman` -> fisher loot;
   `/loot give @s loot terralith:underground/giant_bee_hive` -> honeycomb / honey. In a fresh Terralith desert village,
-  the fisherman house chest isn't empty.
+  the fisherman house chest isn't empty. *2026-12-04 scratch server (r1204, SQ-W3G-10): the recipe, tag, data or server half only passed; the rest needs the game.*
 - [ ] **LT-26 Table-scoped boost:** in `07_rules.js` add `L.frequency(i.emerald, 3, { tables: /village/ })`,
   `/reload`, `/dumploot` -> emerald's share triples in village tables and is unchanged in non-village tables that
   have it (e.g. `chests/jungle_temple`). Revert.

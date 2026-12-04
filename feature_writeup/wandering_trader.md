@@ -239,15 +239,15 @@ weight, then the per-category gap check. Regenerate after any stock change: `/du
   across them Fruits Delight saplings and white jungle grape seeds turn up.
 - [ ] **WT-10 Winemaker wait saved:** play 2 minutes, `/save-all` -> `<world>/data/vinery_winemaker_spawner.dat` (before 2026-10-27: `creativeengineering_winemaker_spawner.dat`)
   exists with `SpawnDelay` below 96000.
-- [ ] **WT-11 no Vinery swap:** `latest.log` has no `[trades] ... wine_trader_chance` warning at server start.
-- [ ] **WT-12 removed stock:** across several summoned traders -> no CC: Tweaked, Advanced Peripherals or Lightman's
-  Currency item, no glowstone, sunstone or moonstone.
-- [ ] **WT-13 delivery agreements:** across several traders -> usually 3 to 7 Sealed Delivery Agreements each, some at
-  6 emeralds and some at 12.
-- [ ] **WT-14 golden listings:** across several traders -> rare offers include a golden food (6 emeralds) and a
-  canned golden food (12), with different golden foods on different traders.
-- [ ] **WT-15 reload:** `/reload`, then check `logs/kubejs/server.log` -> the `[wandering trades]` line shows the
-  same counts as at startup.
+- [x] **WT-11 no Vinery swap:** `latest.log` has no `[trades] ... wine_trader_chance` warning at server start. *2026-12-04 scratch server PASSED (r1204, SQ-W4D-06).*
+- [x] **WT-12 removed stock:** across several summoned traders -> no CC: Tweaked, Advanced Peripherals or Lightman's
+  Currency item, no glowstone, sunstone or moonstone. *2026-12-04 scratch server PASSED (r1204, SQ-W2G-08).*
+- [x] **WT-13 delivery agreements:** across several traders -> usually 3 to 7 Sealed Delivery Agreements each, some at
+  6 emeralds and some at 12. *2026-12-04 scratch server PASSED (r1204, SQ-W2G-08).*
+- [x] **WT-14 golden listings:** across several traders -> rare offers include a golden food (6 emeralds) and a
+  canned golden food (12), with different golden foods on different traders. *2026-12-04 scratch server PASSED (r1204, SQ-W2G-08).*
+- [x] **WT-15 reload:** `/reload`, then check `logs/kubejs/server.log` -> the `[wandering trades]` line shows the
+  same counts as at startup. *2026-12-04 scratch server PASSED (r1204, SQ-W4D-06).*
 - [ ] **WT-16 natural spawns:** in a test world set both intervals to 1200, stand near a village with
   `doMobSpawning` on and wait 20 to 30 minutes -> both a Wandering Trader (with llamas) and a Winemaker (with two
   mules) arrive on their own, separately. Set the intervals back to 96000.

@@ -267,42 +267,42 @@ Survival, Normal difficulty. Check hidden effects with `/data get entity @s Acti
   Knockback Resistance, each "(infinite)". Same block on all four pieces.
 - [ ] **AE-02 Set needs all four:** wear three netherite pieces -> none of the three effects. Add the fourth -> all three
   present, no HUD icon, no particles.
-- [ ] **AE-03 Set ends:** take one piece off -> the effects run out within 2 s.
+- [x] **AE-03 Set ends:** take one piece off -> the effects run out within 2 s. *2026-12-04 scratch server PASSED (r1204, SQ-W2E-06).*
 - [ ] **AE-04 Drawback sets:** full iron set -> `immersiveengineering:conductive`; full wooden Immersive Armors set ->
   `flammable`. Iron tooltip shows the block once (F1).
-- [ ] **AE-05 Gold and diamond:** full gold -> Luck + Conductive; full diamond -> Speed (walk speed visibly up).
+- [x] **AE-05 Gold and diamond:** full gold -> Luck + Conductive; full diamond -> Speed (walk speed visibly up). *2026-12-04 scratch server PASSED (r1204, SQ-W2E-06).*
 - [ ] **AE-06 Felsic:** full felsic -> Long Reach (blocks and mobs reachable from further than usual), Jump Boost, Magic Resistance.
 - [ ] **AE-07 Dragon, both chestplates:** full dragon set with `dragon_chestplate` -> all 7 effects. Swap in
   `upgraded_dragon_chestplate` -> still all 7. Its tooltip shows the block once.
-- [ ] **AE-08 Echo bonus:** full echo set -> Night Vision (no flicker) and Phantom Bane; no Resistance, no Strength.
+- [x] **AE-08 Echo bonus:** full echo set -> Night Vision (no flicker) and Phantom Bane; no Resistance, no Strength. *2026-12-04 scratch server PASSED (r1204, SQ-W2E-06).*
 - [ ] **AE-09 Echo tooltip:** hover an echo piece -> "Night Vision (infinite)" and "Phantom Bane (infinite)", nothing
   about Resistance or Strength, and no second "With full set on" block.
-- [ ] **AE-10 Phantom Bane level (F7):** with the echo set, `/data get entity @s ActiveEffects` -> note Phantom Bane's
-  Amplifier (expected 0 since 2026-10-28, F7).
-- [ ] **AE-11 Horse armor:** put dragon horse armor on a tamed horse, wait 5 s; its
-  ActiveEffects shows Regeneration, Health Boost and Resistance (Amplifier 1 each); its health does not drop every 5 s. (No repair half: the armor has no durability, 2026-10-28.) Take the armor off -> gone within 7 s.
+- [x] **AE-10 Phantom Bane level (F7):** with the echo set, `/data get entity @s ActiveEffects` -> note Phantom Bane's
+  Amplifier (expected 0 since 2026-10-28, F7). *2026-12-04 scratch server PASSED (r1204, SQ-W2E-06).*
+- [x] **AE-11 Horse armor:** put dragon horse armor on a tamed horse, wait 5 s; its
+  ActiveEffects shows Regeneration, Health Boost and Resistance (Amplifier 1 each); its health does not drop every 5 s. (No repair half: the armor has no durability, 2026-10-28.) Take the armor off -> gone within 7 s. *2026-12-04 scratch server PASSED (r1204, SQ-W2E-07).*
 - [ ] **AE-12 Horse interval:** set `[perf] mountEffectIntervalTicks = 20` -> newly equipped armor works within 1 s.
   Put it back to 100.
 - [ ] **AE-13 Echo tool on hit:** hit a zombie with the echo pickaxe -> it gets Weakness II and Darkness II (5 s).
   Tooltip: "On hit, inflicts to target:", both lines with "(5 sec.)". Same for axe, shovel, hoe.
-- [ ] **AE-14 Off hand doesn't hit:** echo axe in the off hand, punch a zombie -> no effects.
+- [x] **AE-14 Off hand doesn't hit:** echo axe in the off hand, punch a zombie -> no effects. *2026-12-04 scratch server PASSED (r1204, SQ-W2E-08).*
 - [ ] **AE-15 Dragon sword:** hit a mob -> Weakness III 10 s, Exsanguination II 7.5 s. While held: Soul Cross; killing a
-  mob heals you.
-- [ ] **AE-16 Dragon axe:** hit -> target levitates 3 s and bleeds; while held, Jump Boost III (jumps visibly
-  higher).
-- [ ] **AE-17 Dragon shovel:** hit a player or mob -> all six discombobulate effects; while held, Knockback Resistance.
-- [ ] **AE-18 Dragon trident:** melee hit -> Mining Fatigue II 3 s; thrown hit -> nothing (F5). While held: Slow Falling.
+  mob heals you. *2026-12-04 scratch server FAILED (r1204, SQ-W2E-08): an effect of this test came at amplifier 0 (level I), the text says II (held Soul Cross and Slow Falling, shovel Nausea, Trippy and Earthquake); `gear_effects.js` agrees with the run, `armor_effects.md` says II.*
+- [x] **AE-16 Dragon axe:** hit -> target levitates 3 s and bleeds; while held, Jump Boost III (jumps visibly
+  higher). *2026-12-04 scratch server PASSED (r1204, SQ-W2E-08).*
+- [ ] **AE-17 Dragon shovel:** hit a player or mob -> all six discombobulate effects; while held, Knockback Resistance. *2026-12-04 scratch server FAILED (r1204, SQ-W2E-08): same as AE-15: amplifier 0 where the text says II.*
+- [ ] **AE-18 Dragon trident:** melee hit -> Mining Fatigue II 3 s; thrown hit -> nothing (F5). While held: Slow Falling. *2026-12-04 scratch server FAILED (r1204, SQ-W2E-08): same as AE-15: amplifier 0 where the text says II.*
 - [ ] **AE-19 Dragon bow (F4)** (on-hit tables and a main-hand hit: scratch server PASSED 2026-10-22, SQ-GM-02, slowness 3 + glowing 0, no Invisibility
   on the target; held effects need a real ticking player: in game): holding it -> Invisibility, no Slowness or Glowing on you. Shoot a zombie with the bow
   in the main hand -> it gets Slowness IV 2.5 s and Glowing 25 s; tooltip lists Invisibility under held.
 - [ ] **AE-20 Dragon crossbow (F4):** (same split as AE-19; on-hit: scratch server PASSED 2026-10-22, SQ-GM-02, exsanguination 1 + weakness 2) holding it -> Resistance II, no bleeding or Weakness on you. Shoot a zombie -> it
   gets Exsanguination II 7.5 s and Weakness III 12.5 s.
-- [ ] **AE-21 Held in either hand:** dragon axe in the off hand -> Jump Boost III still applies.
-- [ ] **AE-22 Magic Resistance cut:** `/effect give @s creativeengineering:magic_resistance 60 0`, then
-  `/effect give @s minecraft:instant_damage 1 0` -> 4.8 damage instead of 6 (20%). Amplifier 1 -> 3.6.
-- [ ] **AE-23 Only magic:** with Magic Resistance, let a zombie hit you -> full damage; stand in fire -> full damage.
-- [ ] **AE-29 Poison and Wither cover:** with Magic Resistance I, `/effect give @s minecraft:poison 10 0` and
-  `minecraft:wither 10 0` -> no damage, no hurt flash; Poison II -> damage at 80%. A raised shield still never blocks them.
+- [x] **AE-21 Held in either hand:** dragon axe in the off hand -> Jump Boost III still applies. *2026-12-04 scratch server PASSED (r1204, SQ-W2E-08).*
+- [x] **AE-22 Magic Resistance cut:** `/effect give @s creativecommon:magic_resistance 60 0`, then
+  `/effect give @s minecraft:instant_damage 1 0` -> 4.8 damage instead of 6 (20%). Amplifier 1 -> 3.6. *2026-12-04 scratch server PASSED (r1204, SQ-W2E-05).*
+- [x] **AE-23 Only magic:** with Magic Resistance, let a zombie hit you -> full damage; stand in fire -> full damage. *2026-12-04 scratch server PASSED (r1204, SQ-W2E-05).*
+- [x] **AE-29 Poison and Wither cover:** with Magic Resistance I, `/effect give @s minecraft:poison 10 0` and
+  `minecraft:wither 10 0` -> no damage, no hurt flash; Poison II -> damage at 80%. A raised shield still never blocks them. *2026-12-04 scratch server PASSED (r1204, SQ-W2E-05).*
 - [ ] **AE-30 Tag-driven cut:** with Magic Resistance I, another player's Botania relic damage (2) -> 1.6.
 - [ ] **AE-24 Live knob:** `[magic_resistance] reductionPerLevel = 0.5` in the config screen -> Instant Damage I now
   does 3. Put it back to 0.2.

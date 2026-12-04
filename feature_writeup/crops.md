@@ -1477,14 +1477,14 @@ Everything in §2 was read from decompiled classes (2026-10-02). To re-check aft
 - **r1102b 2026-11-02** (scratch server; verdicts in `perf/runs/r1102b/` HANDOVER.md and the slice judged.md): PASS SQ-PSF-01, -03, -05, -06, -07b, -08a; OPEN (no verdict, rerun row written) SQ-PSF-07, -08b; rerun pending (batch fault) SQ-PSF-02, -04, -08, -09.
 - **r1103 2026-11-03** (scratch server; verdicts in `perf/runs/r1103/` FINAL.md and the slice judged.md): PASS SQ-PSF-08a, -08, -08b, SQ-PSD-01, SQ-PSF-02, -04, -07.
 
-- [ ] **CR-01 Tobacco soils:** tobacco seeds plant on Farmland, Rich Farmland and Fertile Soil. On Rich Soil and dirt they're refused.
-- [ ] **CR-02 Tobacco replant:** right-click a stage-7 tobacco with an empty hand -> 4+ leaves and 0-1 seeds drop, and the plant is back at stage 0. Right-click an unripe one -> nothing.
-- [ ] **CR-03 Wheat replant:** right-click ripe wheat with an empty hand -> wheat and seeds drop (one seed fewer than breaking), and the wheat is back at stage 0.
-- [ ] **CR-04 Any item harvests:** right-click ripe wheat while holding a stick or a block -> it's harvested, and the block isn't placed.
-- [ ] **CR-05 Hoe area size:** iron hoe right-click on a ripe field -> 3x3 replanted, no durability lost. Diamond hoe -> 4x4. Echo hoe -> 5x5.
-- [ ] **CR-06 Hoe on grass:** iron hoe right-click on grass next to ripe wheat -> the grass is tilled, no harvest.
-- [ ] **CR-07 Hoe break:** break one ripe wheat with an iron hoe in a half-ripe field -> the 3x3 around it breaks, unripe ones included, and nothing replants.
-- [ ] **CR-08 Rich Soil vs crops:** cabbage seeds on Rich Soil are refused. On Rich Farmland and Fertile Soil they plant.
+- [x] **CR-01 Tobacco soils:** tobacco seeds plant on Farmland, Rich Farmland and Fertile Soil. On Rich Soil and dirt they're refused. *2026-12-04 scratch server PASSED (r1204, SQ-W2G-03).*
+- [x] **CR-02 Tobacco replant:** right-click a stage-7 tobacco with an empty hand -> 4+ leaves and 0-1 seeds drop, and the plant is back at stage 0. Right-click an unripe one -> nothing. *2026-12-04 scratch server PASSED (r1204, SQ-W3G-01).*
+- [x] **CR-03 Wheat replant:** right-click ripe wheat with an empty hand -> wheat and seeds drop (one seed fewer than breaking), and the wheat is back at stage 0. *2026-12-04 scratch server PASSED (r1204, SQ-W3G-01).*
+- [x] **CR-04 Any item harvests:** right-click ripe wheat while holding a stick or a block -> it's harvested, and the block isn't placed. *2026-12-04 scratch server PASSED (r1204, SQ-W3G-01).*
+- [x] **CR-05 Hoe area size:** iron hoe right-click on a ripe field -> 3x3 replanted, no durability lost. Diamond hoe -> 4x4. Echo hoe -> 5x5. *2026-12-04 scratch server PASSED (r1204, SQ-W3G-02).*
+- [x] **CR-06 Hoe on grass:** iron hoe right-click on grass next to ripe wheat -> the grass is tilled, no harvest. *2026-12-04 scratch server PASSED (r1204, SQ-W3G-02).*
+- [x] **CR-07 Hoe break:** break one ripe wheat with an iron hoe in a half-ripe field -> the 3x3 around it breaks, unripe ones included, and nothing replants. *2026-12-04 scratch server PASSED (r1204, SQ-W2G-04).*
+- [x] **CR-08 Rich Soil vs crops:** cabbage seeds on Rich Soil are refused. On Rich Farmland and Fertile Soil they plant. *2026-12-04 scratch server PASSED (r1204, SQ-W2G-03).*
 - [ ] **CR-09 Flax halves:** right-click a ripe flax's top half -> nothing. Its lower half -> harvested, replanted, and the top half gone.
 - [ ] **CR-10 Hemp hoe break:** with a row of grown hemp, break one top with a hoe -> the neighboring tops break and the bottoms stay and regrow.
 - [ ] **CR-100 Hemp right-click [hoe area: scratch PASSED r1102b, SQ-PSD-02; empty-hand bottom click OPEN, SQ-PSD-01 / game]:** right-click a ripe hemp top (or its full-grown bottom) with an empty hand -> the top breaks and drops Hemp Fiber, the bottom stays at full growth and grows a new top. An unripe plant: nothing. An iron hoe on a ripe row: every ripe top in the hoe's area harvested, the hoe loses 1 durability. A stick in hand: nothing.
@@ -1502,33 +1502,33 @@ Everything in §2 was read from decompiled classes (2026-10-02). To re-check aft
 - [ ] **CR-104 Stems on Fertile Soil (`farming/crops #21`) [scratch SQ-PSF-08 batch fault, -08b OPEN in r1102b / game]:** a melon stem on soaked Fertile Soil and one on hydrated
   Farmland, light 15, `randomTickSpeed 3`: they grow at about the same pace (the Fertile Soil one no longer races
   ahead). `fertileSoilBoost = true`: the Fertile Soil stem grows far faster again.
-- [ ] **CR-11 Rice:** right-click ripe panicles -> rice drops and the panicles go back to stage 0.
+- [x] **CR-11 Rice:** right-click ripe panicles -> rice drops and the panicles go back to stage 0. *2026-12-04 scratch server PASSED (r1204, SQ-W3G-01).*
 - [ ] **CR-12 Berry pips on soils:** Sweet Berry Pips plant on Rich Soil, Rich Farmland and Fertile Soil. Iron hoe right-click on a ripe bush patch picks 3x3 bushes.
 - [ ] **CR-13 Grape bush on Fertile Soil:** red grape seeds on Fertile Soil in full light -> record whether they plant (unknown, see §2.1). On Farmland -> refused.
-- [ ] **CR-14 Nether Wart soils:** plants on Fertile Soul Soil (Nulch). Refused on Fertile Soil.
+- [x] **CR-14 Nether Wart soils:** plants on Fertile Soul Soil (Nulch). Refused on Fertile Soil. *2026-12-04 scratch server PASSED (r1204, SQ-W2G-03).*
 - [ ] **CR-14a Grape bushes on IW soils:** stand on a humus or fluvisol patch and run `/place feature vinery:red_grape_bush`, then `/place feature vinery:taiga_white_grape_bush` -> bushes land on the soil blocks as well as on grass (before the fix they skipped them).
 - [ ] **CR-15 Ender Crop light:** ender seeds on Rich Farmland in daylight -> refused. Under a roof with no light -> plant.
 - [ ] **CR-16 Weeds:** right-click ripe weeds -> they come back at stage 0 (G8).
 - [ ] **CR-17 Tomatoes:** right-click a ripe bottom vine -> replanted at stage 0. Right-click a ripe vine on a rope -> tomatoes picked, back to stage 0.
 - [ ] **CR-18 Stems and hoe break:** break a crop with a hoe next to a pumpkin stem -> the stem breaks too.
-- [ ] **CR-19 Sugar cane without water:** sugar cane on Rich Soil and on Fertile Soil with no water nearby -> it plants.
+- [x] **CR-19 Sugar cane without water:** sugar cane on Rich Soil and on Fertile Soil with no water nearby -> it plants. *2026-12-04 scratch server PASSED (r1204, SQ-W2G-03).*
 - [ ] **CR-20 Glow berries hoe click:** iron hoe right-click under a ripe glow berry vine -> only the bottom (tip) block in range is picked.
-- [ ] **CR-21 Tobacco hoe replant:** a 3x3 of ripe tobacco, iron hoe right-click on the middle -> all 9 replanted at stage 0, no durability lost.
-- [ ] **CR-22 Tobacco hoe break:** break one tobacco with an iron hoe in a 3x3 patch (ripe and unripe) -> the whole 3x3 breaks, nothing replants.
+- [x] **CR-21 Tobacco hoe replant:** a 3x3 of ripe tobacco, iron hoe right-click on the middle -> all 9 replanted at stage 0, no durability lost. *2026-12-04 scratch server PASSED (r1204, SQ-W3G-02).*
+- [x] **CR-22 Tobacco hoe break:** break one tobacco with an iron hoe in a 3x3 patch (ripe and unripe) -> the whole 3x3 breaks, nothing replants. *2026-12-04 scratch server PASSED (r1204, SQ-W3G-02).*
 - [ ] **CR-23 Dry farmland keeps tobacco:** tobacco on farmland with no water in range -> after a few minutes the farmland is dry but stays farmland and the tobacco stays. Bare dry farmland next to it turns to dirt.
 - [ ] **CR-24 Tobacco on soaked Fertile Soil:** soak Fertile Soil (water bucket), plant tobacco in daylight -> it ripens visibly faster than tobacco on dry Fertile Soil next to it.
 - [ ] **CR-25 Tobacco soil swap:** tobacco on Rich Farmland; break the soil -> the tobacco pops (drops a seed) as with wheat.
 - [ ] **CR-26 Tooltips:** hover each hoe. Wooden/stone -> no harvest lines. Copper/golden -> "Harvest area: 2x2, toward where you look". Iron/steel/manasteel -> "3x3". Diamond/netherite/elementium -> "4x4, toward where you look". Echo/felsic/dragon -> "5x5". Every one with an area also shows the right-click/break line.
-- [ ] **CR-27 2x2 direction:** in a ripe 5x5 wheat field, stand south of the middle facing north-east, golden hoe right-click the middle -> it plus the block north, the block east and the block north-east replant (4 total). Face north-west -> the west side instead.
-- [ ] **CR-28 4x4 right-click:** diamond hoe right-click the middle of a ripe 7x7 field facing north-east -> 16 replanted: 1 block west/south of the middle and 2 blocks north/east.
-- [ ] **CR-29 Area break:** break one wheat in a full field with a copper hoe -> 4 gone (2x2). Netherite -> 16. Dragon -> 25. Wooden hoe -> only the one broken.
-- [ ] **CR-30 Wooden hoe right-click:** wooden hoe right-click a ripe wheat in a field -> only that one replants. On a ripe sweet berry bush -> it's picked by vanilla's own click, the neighbors aren't.
+- [x] **CR-27 2x2 direction:** in a ripe 5x5 wheat field, stand south of the middle facing north-east, golden hoe right-click the middle -> it plus the block north, the block east and the block north-east replant (4 total). Face north-west -> the west side instead. *2026-12-04 scratch server PASSED (r1204, SQ-W3G-02).*
+- [x] **CR-28 4x4 right-click:** diamond hoe right-click the middle of a ripe 7x7 field facing north-east -> 16 replanted: 1 block west/south of the middle and 2 blocks north/east. *2026-12-04 scratch server PASSED (r1204, SQ-W3G-02).*
+- [x] **CR-29 Area break:** break one wheat in a full field with a copper hoe -> 4 gone (2x2). Netherite -> 16. Dragon -> 25. Wooden hoe -> only the one broken. *2026-12-04 scratch server PASSED (r1204, SQ-W2G-04).*
+- [x] **CR-30 Wooden hoe right-click:** wooden hoe right-click a ripe wheat in a field -> only that one replants. On a ripe sweet berry bush -> it's picked by vanilla's own click, the neighbors aren't. *2026-12-04 scratch server PASSED (r1204, SQ-W3G-02).*
 
 - [ ] **CR-31 Corn replant:** right-click the lower half of ripe corn -> corn drops, the lower half is back at stage 0 and the top half breaks and drops its corn. Right-click the top half (empty hand, then an iron hoe) -> the same harvest of the lower half (G13 fixed 2026-11-07).
-- [ ] **CR-32 Corn soils:** corn seeds plant on Farmland, Rich Farmland and Fertile Soil; refused on dirt and Rich Soil.
+- [x] **CR-32 Corn soils:** corn seeds plant on Farmland, Rich Farmland and Fertile Soil; refused on dirt and Rich Soil. *2026-12-04 scratch server PASSED (r1204, SQ-W2G-03).*
 - [ ] **CR-33 Tea:** tea seeds plant on grass, Rich Soil, Farmland, Rich Farmland and Fertile Soil (G12 fixed 2026-11-07); a grown two-high bush on Farmland survives a neighbor update (place and break a block beside it). Shears on a grown bush -> leaves + sticks, back to a small bush; empty hand and iron hoe right-click -> nothing.
 - [ ] **CR-34 Coffee drain:** coffee beans on basalt next to a wheat patch in the Overworld -> as the coffee grows, wheat within 2 blocks turns into Wither Roots / Wild Coffee Bush. A stem at stage 2 gives 1 berry on an empty-hand click.
-- [ ] **CR-35 Fruit bushes:** blueberry bush at stage 4 -> right-click gives 1-2 berries and it drops to stage 2; iron hoe right-click on a ripe patch picks 3x3. Lemon: right-click the top half of a ripe lemon tree -> lemons drop.
+- [ ] **CR-35 Fruit bushes:** blueberry bush at stage 4 -> right-click gives 1-2 berries and it drops to stage 2; iron hoe right-click on a ripe patch picks 3x3. Lemon: right-click the top half of a ripe lemon tree -> lemons drop. *2026-12-04 scratch server (r1204, SQ-W3G-01): the recipe, tag, data or server half only passed; the rest needs the game.*
 - [ ] **CR-36 Pineapple:** pineapple sapling plants on sand and coarse dirt, refused on grass and farmland.
 - [ ] **CR-37 Fruit tree:** grow an orange tree from a sapling, wait for fruit -> right-click a fruiting leaf drops an orange and the leaf turns plain. Leaves placed by hand never flower.
 
@@ -1551,7 +1551,7 @@ without it). New world, or unexplored chunks; `/locate biome <id>`.
 
 - [ ] **CR-47 Loads:** create a world -> it loads. `logs/latest.log` has `[wild-crops] 46 crop modifiers added, 44 mod modifiers
   off, 11 biome-file patches removed` and, after the world loads, `[wild-crops] <n> crop/biome pairs in 46 crop tags` with no
-  `problems` and no "not in" warnings. `[leaf-apples] apples removed from 2 of 2 leaf tables`.
+  `problems` and no "not in" warnings. `[leaf-apples] apples removed from 2 of 2 leaf tables`. *2026-12-04 scratch server FAILED (r1204, SQ-W3D-13): 5 overworld biomes match no rule (terralith cave/crystal_caves, cave/desert_caves, cave/ice_caves, mountain_steppe, skylands).*
 - [ ] **CR-48 Coast:** `beach` -> wild cabbages, sea beets, pineapples, sugar cane. `terralith:white_cliffs` or `granite_cliffs`
   -> cabbages and sea beets on grassy cliff tops (no Sandy Shrub off sand). No cantaloupes on beaches any more.
 - [ ] **CR-49 Temperate:** `plains` and `forest` -> wild carrots and onions; no wild corn, no strawberries in plains.

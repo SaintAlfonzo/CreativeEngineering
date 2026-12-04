@@ -420,6 +420,8 @@ def ra2():
 	p = write_rows('ZR.qb', SECTION % ('zjar', 'T2')
 				   + row('SQ-ZR-01', '> say before\nedit echo "$OUT" > edited.txt\nrestart 20\n> say after\n'
 							'expect say before\nexpect say after\nbootreject say before\nwaitlog say after 5')
+				   + row('SQ-ZR-03', '> say third\nbootexpect say third\nbootreject say fourth\nrestart 20\n> say fourth\n'
+							'bootexpect say fourth\nbootreject say third')
 				   + row('SQ-ZR-02', '> say next\nexpect say next\nreject say before'))
 	out = fake_out('or2')
 	res = TMP / 'rr2'
@@ -427,9 +429,10 @@ def ra2():
 	d = json.loads((res / 'results.json').read_text())
 	assert d.get('SQ-ZR-01', {}).get('result') == 'PASS', (d, r.stdout[-600:])
 	assert d.get('SQ-ZR-02', {}).get('result') == 'PASS', (d, r.stdout[-600:])
+	assert d.get('SQ-ZR-03', {}).get('result') == 'PASS', ('boot checks before a restart read the old boot', d)
 	assert (out / 'srv/edited.txt').read_text().strip() == str(out), 'edit ran with OUT set, cwd srv'
 	assert 'say before' in (out / 'srv/logs/qrun_boot1.log').read_text()
-	assert (out / 'boots.txt').read_text().count('boot') == 1, 'fake boots: one restart'
+	assert (out / 'boots.txt').read_text().count('boot') == 2, 'fake boots: two restarts'
 	v = json.loads((res / 'verdicts/SQ-ZR-01.json').read_text())
 	assert [c['step'] for c in v['checks']][:2] == ['edit', 'restart'], v['checks']
 	# no Done after the restart: the row FAILs, the batch ends before the next row

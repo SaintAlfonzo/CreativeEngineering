@@ -166,7 +166,7 @@ Not soap cases: Botania mossy apothecary (its own block), sandy waystone (a styl
   bucket stays full.
 - [ ] **DY-04:** write on a dyed canvas sign, use soap. Record whether the text is wiped, the sign turns plain, or both.
 - [ ] **DY-05:** soap a brown Create toolbox holding items, and a red valve handle. Expected: white toolbox, contents kept;
-  white valve handle.
+  white valve handle. *2026-12-04 scratch server (r1204, SQ-W2G-09): the result matches this text (white toolbox and valve handle), but `dyeing.md` section 3 says brown toolbox and copper valve handle (owner question 16).*
 - [ ] **DY-06:** shear a Create Deco mossy brick, a Quark mossy cobblestone brick and a SecurityCraft reinforced mossy
   cobblestone. Record which lose their moss (IW shears coverage, 2.7).
 
@@ -321,10 +321,10 @@ glow chalk marks wash off with soap like plain marks (assumed yes, to nothing).
 - [ ] **DY-08:** dye and soap a plain banner in world (works), then a banner with a pattern (nothing happens); both still work in the
   crafting table.
 - [ ] **DY-09:** right-click an IW sandy stone brick with a shovel (steps down), and with soap (clean stone).
-- [ ] **DY-10:** soap a dyed Create Framed glass, a stained glass and a Quark framed glass: each becomes clear glass, not white.
+- [ ] **DY-10:** soap a dyed Create Framed glass, a stained glass and a Quark framed glass: each becomes clear glass, not white. *2026-12-04 scratch server FAILED (r1204, SQ-W2G-09): soap on a red `createframed` stained framed glass gives `createframed:white_stained_framed_glass`, not `create:framed_glass` (vanilla and Quark glass give clear glass).*
 - [ ] **DY-11:** soap a colored glow wool: white glow wool; soap again: plain wool; glow ink on wool: glow wool.
 - [ ] **DY-12:** dye a Botania flower with dye and soap: nothing. Colored water: dye interaction off. Turtle with a water bucket:
-  dye stays.
+  dye stays. *2026-12-04 scratch server FAILED (r1204, SQ-W2G-09): blue dye turns `botania:red_mystical_flower` into `botania:blue_mystical_flower` in the world.*
 - [ ] **DY-14:** crushed glow ink dye on white wool and carpet: glow version in the dye colour. Chalk on wool and carpet dyes it; glow chalk gives the glow version; glow ink costs 1 per block.
 - [ ] **DY-13:** shears on overgrown algal bricks and floral mossy cobblestone; hoe on muddy mangrove roots; soap on one of each of
   the 3.6 states.

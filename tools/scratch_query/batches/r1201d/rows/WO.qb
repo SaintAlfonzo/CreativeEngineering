@@ -299,16 +299,25 @@ sleep 3
 sleep 3
 > cdevtest state 30060 -60 30020
 > data get block 30060 -60 30020 creativeworldgen_sleep_until
+capture WO9T has the following block data: (-?\d+)L?
 > time add 12000
 > data get block 30060 -60 30020 creativeworldgen_sleep_until
 > time set noon
 > zwo skip 12000
 sleep 3
+# r1204 fix (2026-12-04): a woken tree can roll a new tired sleep (6000 ticks, new timer) before the read (r1204e2: woke, slept again 15 ticks
+# before it); only wakeUp clears the timer, so a timer other than the angry sleep's proves the wake
 > cdevtest state 30060 -60 30020
+> execute if block 30060 -60 30020 mysticaloaktree:wise_oak[state=none] run say WO09 awake after the skip
+> execute if block 30060 -60 30020 mysticaloaktree:wise_oak[state=blinking] run say WO09 awake after the skip
+> execute if block 30060 -60 30020 mysticaloaktree:wise_oak[state=none] run say WO09 awake after the skip
+> execute if block 30060 -60 30020 mysticaloaktree:wise_oak[state=sleeping] if data block 30060 -60 30020 creativeworldgen_sleep_until unless data block 30060 -60 30020 {creativeworldgen_sleep_until:{WO9T}L} run say WO09 woke, then a new tired sleep
+> execute if data block 30060 -60 30020 {creativeworldgen_sleep_until:{WO9T}L} run say WO09 still in the angry sleep
 sleep 1
 expect verb=state pos=30060,-60,30020 .*state=sleeping
-expect verb=state pos=30060,-60,30020 .*state=(none|blinking)
-look sleep_until = game + 12000 within 25 ticks, same value after time add; final state awake
+expect WO09 (awake after the skip|woke, then a new tired sleep)
+reject WO09 still in the angry sleep
+look sleep_until = game + 12000 within 25 ticks, same value after time add
 reject \[cdevtest\] .*done=0
 
 ## SQ-WO-10 | angry with no timer sleeps at once; save before the restart
@@ -404,17 +413,20 @@ repeat 12
 > pbot use G 440 -60 300 up
 > zwo skip 60
 end
-> gamerule randomTickSpeed 4096
-> gamerule randomTickSpeed 0
+# r1204: the tired roll runs in the tile's own tick, every 23 ticks at 1 in 21 (wise_oak.md 2.2), about every 24 s;
+# randomTickSpeed has no effect on it. The tree sleeps 5 s, so it is read every 1.6 s for over 5 minutes
+> time set noon
+pace 0.3
+repeat 200
 > cdevtest state 440 -60 300
 > data get block 440 -60 300 creativeworldgen_sleep_until
-sleep 8
-> cdevtest state 440 -60 300
 sleep 1
+end
+pace 2
 expect verb=state pos=440,-60,300 .*state=sleeping
 expect verb=state pos=440,-60,300 .*state=(none|blinking)
 expect has the following block data
-look sleep_until at most game + 100
+look the first state=sleeping line: sleep_until at most its game time + 100, and none or blinking again within 8 s
 reject \[cdevtest\] .*done=0
 
 ## SQ-WO-15 | timer ends at night: stays asleep, wakes right after dawn
@@ -496,6 +508,13 @@ expect Trust of G at .*: 0
 @reviewed 2026-11-16
 @from batches/r1115/p9_wo_a2.qb passed
 @boot 2
+# r1203d: the 5 s anger timer was over at the second click (3 commands at 2 s each = 120 ticks, trust read 55): pace 0.2 as SQ-WO-16, -19 to -21
+pace 0.2
+> forceload add 270 290 900 320
+sleep 3
+> execute unless entity G run pbot spawn G 280 -60 292 minecraft:overworld survival
+sleep 1
+> time set noon
 > setblock 480 -60 300 mysticaloaktree:wise_oak[state=sleeping]
 > pbot use G 480 -60 300 up
 > wiseoak trust 480 -60 300 G 50
@@ -507,6 +526,7 @@ expect use PASS
 expect Trust of G at .*: 50
 expect verb=items items=- stacks=0
 reject \[cdevtest\] .*done=0
+pace 2
 
 ## SQ-WO-19 | a hit blows, then anger with a timer, sleep, awake
 @group A2
@@ -949,7 +969,7 @@ reject \[cdevtest\] .*done=0
 ## SQ-WO-34 | a gift list edit applies without a restart (needs a free inotify instance; see the shell line)
 @group A5, right after
 @commands `python3 tools/scratch_query/qrun.py toml OUT/srv/config/creativeworldgen-common.toml wise_oak.gifts saplings '["minecraft:oak_sapling"]'`; sleep 15; grep `latest.log` for a config reload; `wiseoak trust 640 -60 300 G 100`; `pbot use G 640 -60 300 up`; `cdevtest items 640 -60 300 3` (WO-17)
-@pass `minecraft:oak_sapling x1` without a restart
+@pass `minecraft:oak_sapling x3` (the prep's saplingCount) without a restart
 @fails Forge config watcher; if the file edit is not picked up the row is a BATCH-FAULT, not a gift bug
 @reviewed 2026-11-16
 @from batches/r1113/rerun_a.qb
@@ -970,7 +990,8 @@ sleep 3
 > pbot use G 30080 -60 30020 up
 > cdevtest items 30080 -60 30020 3
 sleep 1
-expect verb=items items=minecraft:oak_sapling:1 stacks=
+# r1203d: the section prep (boot 4) sets saplingCount 3, which boot 5 keeps
+expect verb=items items=minecraft:oak_sapling:3 stacks=
 look r1110 and r1111: no config-change line for any file. On 2026-11-13 the owner's session showed 128 inotify instances in use of max_user_instances 128: Forge's watcher cannot start. If the shell line still reads 128 of 128, record BLOCKED (environment), not a gift bug
 reject \[cdevtest\] .*done=0
 

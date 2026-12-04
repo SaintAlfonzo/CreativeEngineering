@@ -219,8 +219,8 @@ Drafted for the build; queue rows (`SQ-YMB-`, `CQ-YMB-`) are written when it is 
   suffocate on a dedicated server the same as in single player (B3).
 - [ ] **YMB-09 Primitives:** stonecutter on `cube_0` -> 31 options; primitives place into an Item Block and render;
   JEI lists the 32 items and the Modeling Primitive tab.
-- [ ] **YMB-10 Recipes and loot (B1):** JEI shows all 52 Yuushya recipes; mining an Entity Block and an Item Block by
-  hand drops the block.
+- [x] **YMB-10 Recipes and loot (B1):** JEI shows all 52 Yuushya recipes; mining an Entity Block and an Item Block by
+  hand drops the block. *2026-12-04 scratch server PASSED (r1204, SQ-RFX-17).*
 - [ ] **YMB-11 Color Picker and History List:** right click a block with the Color Picker, left click -> clipboard
   gets the color; break 2 Entity Blocks, open the History List -> both listed and restorable.
 - [ ] **YMB-12 Reload command:** `/yuushya_reload_model reload all` -> success message, blocks still render.

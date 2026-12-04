@@ -1069,28 +1069,28 @@ MB-50, MB-57 and MB-75. Tick a test once it has passed in a client; `[x]` with "
 - [ ] **MB-73 Egg on a moobloom:** right-click a lilybloom with a rosebloom egg -> a rosebloom calf; a plain egg -> a lilybloom calf
 
 **Feeding and food**
-- [ ] **MB-29 Feeding:** feed a cow poppies -> one used per try; at about `feedChance` it becomes a rosebloom
-- [ ] **MB-30 Feeding keeps state:** a named calf cow converts -> same name, still a calf, no flowers
-- [ ] **MB-31 Feeding misses:** wheat on a cow (normal cow use), a poppy on a mooshroom, a poppy on a lilybloom -> no conversion, poppy kept
-- [ ] **MB-80 One flower, its variants:** feed cows each of the 17 vanilla flowers -> each converts to the variant whose pool holds it (orange tulip -> sunbloom, azure bluet -> oxeyebloom ...)
+- [x] **MB-29 Feeding:** feed a cow poppies -> one used per try; at about `feedChance` it becomes a rosebloom *2026-12-04 scratch server PASSED (r1204, SQ-W2G-05).*
+- [x] **MB-30 Feeding keeps state:** a named calf cow converts -> same name, still a calf, no flowers *2026-12-04 scratch server PASSED (r1204, SQ-W3G-04).*
+- [x] **MB-31 Feeding misses:** wheat on a cow (normal cow use), a poppy on a mooshroom, a poppy on a lilybloom -> no conversion, poppy kept *2026-12-04 scratch server PASSED (r1204, SQ-W2G-05).*
+- [x] **MB-80 One flower, its variants:** feed cows each of the 17 vanilla flowers -> each converts to the variant whose pool holds it (orange tulip -> sunbloom, azure bluet -> oxeyebloom ...) *2026-12-04 scratch server PASSED (r1204, SQ-W2G-05).*
 - [ ] **MB-90 Shared flowers:** convert about 20 cows with dandelions -> about 90% moobloom, 10% sunbloom; with pink tulips -> about half onionbloom, half peonybloom
-- [ ] **MB-68 Flower food:** a lilybloom ignores wheat, follows and breeds on lily of the valley or white tulips; a calf fed one grows faster
-- [ ] **MB-88 Wild onions:** with Farmer's Delight: onionblooms sometimes grow wild onions; shearing one drops them; wild onions convert a cow to onionbloom, breed two onionblooms and grow an onionbloom calf. Scratch server without Farmer's Delight (MB-59) -> onionbloom loads with allium and pink tulips only, no errors
+- [x] **MB-68 Flower food:** a lilybloom ignores wheat, follows and breeds on lily of the valley or white tulips; a calf fed one grows faster *2026-12-04 scratch server PASSED (r1204, SQ-W3G-04).*
+- [ ] **MB-88 Wild onions:** with Farmer's Delight: onionblooms sometimes grow wild onions; shearing one drops them; wild onions convert a cow to onionbloom, breed two onionblooms and grow an onionbloom calf. Scratch server without Farmer's Delight (MB-59) -> onionbloom loads with allium and pink tulips only, no errors *2026-12-04 scratch server (r1204, SQ-W3G-04): the recipe, tag, data or server half only passed; the rest needs the game.*
 
 **Shearing and regrowth**
 - [x] **MB-85 First shear = carried flowers:** dispenser shears on a grown moobloom -> exactly the flowers in its `Flowers`, it stays a bare moobloom (scratch: 2 poppies + 1 red tulip)
 - [ ] **MB-22 Player shears:** shear each grown variant by hand -> its carried flowers; it stays a moobloom with a bare back
 - [x] **MB-46 Bare state:** shearing a bare moobloom -> explosion puff, it becomes a cow (same name, health, age, leash) and three pool flowers drop (scratch, by dispenser)
 - [ ] **MB-87 Bare shear by weight:** shear 10 bare roseblooms back to cows -> 3 drops each, the totals near the pool weights; witherbloom -> about 0.3 wither roses per shear
-- [ ] **MB-47 Regrow:** pen a sheared moobloom on grass -> within a few minutes it eats (grass turns to dirt) and grows a fresh set of flowers
-- [ ] **MB-48 No grass:** pen a sheared moobloom on dirt or stone -> stays bare
+- [x] **MB-47 Regrow:** pen a sheared moobloom on grass -> within a few minutes it eats (grass turns to dirt) and grows a fresh set of flowers *2026-12-04 scratch server PASSED (r1204, SQ-W3G-04).*
+- [x] **MB-48 No grass:** pen a sheared moobloom on dirt or stone -> stays bare *2026-12-04 scratch server PASSED (r1204, SQ-W3G-04).*
 - [ ] **MB-49 Save bare:** relog with a bare moobloom -> still bare
 - [ ] **MB-51 Dispenser and deployer:** a Create deployer with shears -> the same drops as a player; it stays and goes bare
 - [ ] **MB-52 New mooblooms grown:** a freshly converted cow, a natural spawn and a bred calf once grown -> all show flowers
 - [ ] **MB-69 Grazing animation:** watch a moobloom on grass -> it lowers its head and chews like a sheep
 
 **Breeding**
-- [ ] **MB-76 Cross-breed:** a rosebloom and a bluebloom, each fed its own flower -> they mate
+- [ ] **MB-76 Cross-breed:** a rosebloom and a bluebloom, each fed its own flower -> they mate *2026-12-04 scratch server (r1204, SQ-W3G-04): the recipe, tag, data or server half only passed; the rest needs the game.*
 - [ ] **MB-77 Combination:** breed rosebloom x lilybloom 20 times -> about a third peonybloom, the rest random
 - [x] **MB-78 Breeds true:** two roseblooms -> a rosebloom calf (scratch, once); repeat a few times
 - [ ] **MB-79 Random pool:** breed sunbloom x rosebloom (no combination) 20 times -> mixed variants, never witherbloom
@@ -1109,24 +1109,24 @@ MB-50, MB-57 and MB-75. Tick a test once it has passed in a client; `[x]` with "
 - [ ] **MB-39 Partial rule (format check):** a temporary `kubejs/data` rule of lilybloom 50% somewhere, then count over a large area (`/execute if entity @e[type=...]`) -> about half lilyblooms; remove the rule afterwards
 - [ ] **MB-42 Both spawn paths:** new chunks (chunk generation) and spawns in loaded chunks (natural) both swap
 - [ ] **MB-43 /reload:** edit a `moobloom_spawns` file, `/reload` -> the new rule applies to new spawns
-- [ ] **MB-41 Untouched sources:** cow spawn egg, cow breeding, `/summon minecraft:cow` -> always cows
+- [x] **MB-41 Untouched sources:** cow spawn egg, cow breeding, `/summon minecraft:cow` -> always cows *2026-12-04 scratch server PASSED (r1204, SQ-W2G-05).*
 - [ ] **MB-92 Witherblooms in soul sand valleys:** spend time in a soul sand valley (or `/forceload` an area there and wait) -> now and then a witherbloom on soul sand or soul soil, never another variant; `witherbloomSpawns = false` and a new world -> none
 - [x] **MB-93 Dark placement:** a witherbloom can spawn on soul sand / soul soil without light; another variant can't (needs grass and light); nothing on stone (scratch, by script)
 - [ ] **MB-98 Azaleablooms in lush caves:** 2026-10-11 jar on both sides; explore a lush cave (or `/forceload` one and wait) -> azaleablooms appear on moss blocks, in the dark too, never another variant and never on stone or clay; with an older build none on dark moss
 - [ ] **MB-67 Standalone spawning:** MB-59 server (no pack data, default config) -> cows never become mooblooms on their own; witherblooms still appear in soul sand valleys
 
 **Buzzier Bees set and standalone**
-- [ ] **MB-21 BB mooblooms removed:** load a world with an existing BB moobloom -> it is gone; `/summon buzzier_bees:moobloom` and BB's egg add nothing (latest.log: `removed a Buzzier Bees moobloom`) (scratch: `/summon` removed)
-- [ ] **MB-26 No aura:** stand next to a moobloom 10 s, `/data get entity @s ActiveEffects` -> no `buzzier_bees:sunny`
+- [x] **MB-21 BB mooblooms removed:** load a world with an existing BB moobloom -> it is gone; `/summon buzzier_bees:moobloom` and BB's egg add nothing (latest.log: `removed a Buzzier Bees moobloom`) (scratch: `/summon` removed) *2026-12-04 scratch server PASSED (r1204, SQ-W2G-05).*
+- [x] **MB-26 No aura:** stand next to a moobloom 10 s, `/data get entity @s ActiveEffects` -> no `buzzier_bees:sunny` *2026-12-04 scratch server PASSED (r1204, SQ-W2G-05).*
 - [ ] **MB-27 No bait:** a zombie at night next to a moobloom -> ignores it and doesn't burn
-- [ ] **MB-53 Sunny gone:** JEI and JEED search "Sunny" -> nothing
+- [ ] **MB-53 Sunny gone:** JEI and JEED search "Sunny" -> nothing *2026-12-04 scratch server half (r1204, SQ-W3D-12): `buzzier_bees:sunny` is still registered (denied by `disableSunny`, hidden by the JEED config); the JEI and JEED search is a client check.*
 - [x] **MB-82 Sunny denied:** `/effect give` a mob Sunny -> "Unable to apply this effect" (scratch). With `disableSunny = false` and a restart, a zombie given Sunny at night burns
 - [ ] **MB-83 Old Sunny stripped:** a player saved with Sunny (switch off), then switch on and relog -> the effect is gone
 - [x] **MB-84 Mixin order:** exported `Mob.isSunBurnTick` -> our handler before BB's (scratch, 4.14)
-- [ ] **MB-54 Buttercup gone:** JEI and creative search "buttercup" -> nothing; no yellow dye / milling / cutting recipe
+- [x] **MB-54 Buttercup gone:** JEI and creative search "buttercup" -> nothing; no yellow dye / milling / cutting recipe *2026-12-04 scratch server PASSED (r1204, SQ-W3D-12).*
 - [ ] **MB-55 No buttercup worldgen:** new chunks in sunflower plains -> no buttercup patches
 - [ ] **MB-56 Trader:** reroll several Wandering Traders -> never sells buttercups
-- [ ] **MB-58 Composter:** a buttercup (from an old chunk) in a composter -> not accepted
+- [x] **MB-58 Composter:** a buttercup (from an old chunk) in a composter -> not accepted *2026-12-04 scratch server PASSED (r1204, SQ-W4G-01).*
 - [ ] **MB-62 Hidden items:** creative tab and JEI -> no buttercup, no BB moobloom spawn egg; our egg shows one stack per variant
 - [ ] **MB-60 With BB:** + Buzzier Bees + Blueprint -> the `buzzier_bees/*` sub-packs are active; `/summon buzzier_bees:moobloom` and BB's egg (via `/give`) -> nothing appears
 - [ ] **MB-61 BB spawns off:** new sunflower plains chunks -> no BB mooblooms, cows there again (subject to our rules)
@@ -1139,7 +1139,7 @@ MB-50, MB-57 and MB-75. Tick a test once it has passed in a client; `[x]` with "
 - [ ] **MB-32 Fodder and cage:** Supplementaries fodder feeds a moobloom; a calf fits in a cage
 - [ ] **MB-33 Predators:** an Alex's Mobs tiger near a moobloom -> it hunts it
 - [ ] **MB-34 Milk tag:** a tag-based milker (if one is in the pack) milks a moobloom; the bucket still works
-- [ ] **MB-35 Beef sample:** syringe on a moobloom -> "Sampled Moobloom.", the cow syringe -> crafts culture beef
+- [ ] **MB-35 Beef sample:** syringe on a moobloom -> "Sampled Moobloom.", the cow syringe -> crafts culture beef *2026-12-04 scratch server (r1204, SQ-W3G-04): the recipe, tag, data or server half only passed; the rest needs the game.*
 
 ## 9. History - DO NOT REMOVE
 

@@ -317,11 +317,11 @@ crafts; Large Meals Chicken Curry has no recipe at all: `creativedelight:farmers
 - [ ] **LGM-03:** Cook Potato Soup in the pot with a bowl -> soup out; without a bowl the pot holds the meal
 - [ ] **LGM-04:** Cook Sweet Berry Custard -> needs a glass bottle; stacks to the D-rule size
 - [ ] **LGM-05:** Kill 20 sheep with a knife -> about half drop a raw rack; with a non-knife none
-- [ ] **LGM-06:** Kill a burning sheep with a knife -> cooked rack
+- [x] **LGM-06:** Kill a burning sheep with a knife -> cooked rack *2026-12-04 scratch server PASSED (r1204, SQ-W4G-10).*
 - [ ] **LGM-07:** Cut raw and cooked rack -> 4 mutton chops / 4 cooked mutton chops
 - [ ] **LGM-08:** Cook raw rack in furnace and on campfire -> cooked rack (B2)
 - [ ] **LGM-09:** Place Omurice, serve 4 with bowls -> 4 Bowl of Omurice, then leftovers bowl
-- [ ] **LGM-10:** Break a full and a part-eaten feast -> full: the feast item; part-eaten: a bowl
+- [x] **LGM-10:** Break a full and a part-eaten feast -> full: the feast item; part-eaten: a bowl *2026-12-04 scratch server PASSED (r1204, SQ-W4G-10).*
 - [ ] **LGM-11:** Feast Plating JEI tab -> three Large Meals pages
 - [ ] **LGM-12:** Hover both curries -> "Chicken Curry" (Large Meals) and "End Chicken Curry" (Ender's); Ender's recipes and old saves unaffected
 - [ ] **LGM-13:** Heatless crafts in JEI -> one `_manual_only` per pot meal, absent from the mechanical crafter
@@ -335,7 +335,7 @@ crafts; Large Meals Chicken Curry has no recipe at all: `creativedelight:farmers
 - [ ] **LGM-21:** Hover all 13 Large Meals foods that have an `lm_` block -> each shows the placeable tooltip line
 - [ ] **LGM-22:** Eat Pufferfish Broth -> Comfort 1 min and Nausea about 5 s; no poison
 - [ ] **LGM-23:** Can Omurice, Mushroom Pot Pie and Roasted Rack of Mutton (placed block + cans), then open each can -> can crafts; uncanning gives servings
-- [ ] **LGM-24:** JEI uses of the raw and cooked mutton rack -> no can recipe
+- [x] **LGM-24:** JEI uses of the raw and cooked mutton rack -> no can recipe *2026-12-04 scratch server PASSED (r1204, SQ-W3D-05).*
 
 ## 9. History
 

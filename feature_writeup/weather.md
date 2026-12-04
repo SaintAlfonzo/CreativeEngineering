@@ -542,7 +542,7 @@ Set the season with `/season set <SUB_SEASON>` (Serene Seasons takes the sub-sea
 `LATE_WINTER`; it jumps to the start of that sub-season) and force rain with `/weather rain`. The deployed pack
 (Creative Common 1.0.6 or later, live since pack 1.0.6) has everything below; no jar to install.
 
-- [ ] **WE-01 boot:** start the game and join a world -> no mixin errors in `logs/latest.log` mentioning `Season` (grep `InvalidInjection\|Season.*Mixin`)
+- [ ] **WE-01 boot:** start the game and join a world -> no mixin errors in `logs/latest.log` mentioning `Season` (grep `InvalidInjection\|Season.*Mixin`) *2026-12-04 scratch server (r1204, SQ-W4D-06): the recipe, tag, data or server half only passed; the rest needs the game.*
 - [ ] **WE-02 desert dry:** desert, rain, any season -> no rain drawn, no rain sound, a fire on sand keeps burning
 - [ ] **WE-03 badlands dry:** eroded badlands, rain, `/season set spring` (Mid Wet early on) -> no rain
 - [ ] **WE-04 savanna Mid Wet only (changed 2026-10-09):** savanna, rain: `LATE_WINTER` and `EARLY_SPRING` -> rain; `EARLY_WINTER`, `MID_SPRING`, `MID_SUMMER` -> no rain

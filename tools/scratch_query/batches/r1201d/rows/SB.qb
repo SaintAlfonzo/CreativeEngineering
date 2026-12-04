@@ -119,10 +119,11 @@ sleep 3
 > cdevtest natspawn {TS1+0} {TS3+0} monster calls=20000
 waitlog \[cdevtest\] verb=natspawn done= 600
 > forceload remove {TS1-32} {TS3-32} {TS1+40} {TS3+40}
+# r1204a judge (2026-12-03): the locate positioned 2500 east still returned the forest tower [-375, 44] (2491 blocks away, the siege meta anchor again; box line "meta_tower_siege (part box towers)", 164 lines): no other forest tower within reach, so the lone tower is the vanilla pillager outpost (in the same pool, tag meta/pillager_towers, 65 % of anchors are not in a meta; spawn_boxes.json id towers)
 # 2026-12-03 r1203b: the nearest T&T forest tower from spawn was the siege meta's own anchor (295 blocks from it): its box is the meta's; locate from 2500 blocks east for a lone one
-> execute positioned {TS1+2500} 70 {TS3} run locate structure towns_and_towers:pillager_outpost_forest
-waitlog nearest towns_and_towers:pillager_outpost_forest is at|type "?towns_and_towers:pillager_outpost_forest|towns_and_towers:pillager_outpost_forest.*timed out 330
-capture TT nearest towns_and_towers:pillager_outpost_forest is at \[(-?\d+), (~|-?\d+), (-?\d+)\]
+> execute positioned {TS1+2500} 70 {TS3} run locate structure minecraft:pillager_outpost
+waitlog nearest minecraft:pillager_outpost is at|type "?minecraft:pillager_outpost|minecraft:pillager_outpost.*timed out 330
+capture TT nearest minecraft:pillager_outpost is at \[(-?\d+), (~|-?\d+), (-?\d+)\]
 > forceload add {TT1-32} {TT3-32} {TT1+40} {TT3+40}
 > tp qa {TT1+50} 110 {TT3}
 sleep 40
@@ -146,7 +147,7 @@ waitlog \[cdevtest\] verb=natspawn done= 600
 > forceload remove {TT1-32} {TT3-32} {TT1+40} {TT3+40}
 expect box meta_tower_siege .*-> \[(?=.*minecraft:pillager )(?=.*minecraft:vindicator )(?=.*minecraft:evoker )(?=.*minecraft:illusioner )(?=.*minecraft:witch )
 reject box meta_tower_siege .*minecraft:ravager
-expect box towers of towns_and_towers:pillager_outpost_forest -> \[(?=.*minecraft:pillager )(?=.*minecraft:vindicator )(?=.*minecraft:witch )
+expect box towers of (towns_and_towers:pillager_outpost_forest|minecraft:pillager_outpost) -> \[(?=.*minecraft:pillager )(?=.*minecraft:vindicator )(?=.*minecraft:witch )
 reject box towers of .*minecraft:(evoker|illusioner|ravager)
 look the meta's parts in the box lines (anchor tower and siege spot) both name meta_tower_siege; natspawn tallies recorded
 > kill @e[type=minecraft:marker,tag=bx]
@@ -500,6 +501,127 @@ sleep 30
 > execute at @e[type=minecraft:marker,tag=bx] run cwgspawnbox ~ ~ ~
 sleep 3
 > forceload remove {UL1-32} {UL3-32} {UL1+40} {UL3+40}
+# r1204a judge (2026-12-03): twelve located ships (nine distinct), all `no box` in the grid (a ship is referenced at 832+384+256 positions, none boxed): 1 in 4 layouts is the pillager pirate ship, nine without it is a 7.5 % draw (jar pool 2/1/1; requires_piece ids match the jar); six more origins
+> execute positioned 9000 63 0 run locate structure unwrecked_ships:ship
+waitlog nearest unwrecked_ships:ship is at|type "?unwrecked_ships:ship|unwrecked_ships:ship.*timed out 330
+capture UM nearest unwrecked_ships:ship is at \[(-?\d+), (~|-?\d+), (-?\d+)\]
+> forceload add {UM1-32} {UM3-32} {UM1+40} {UM3+40}
+> tp qa {UM1+50} 110 {UM3}
+sleep 30
+> kill @e[type=minecraft:marker,tag=bx]
+> summon minecraft:marker {UM1-28} 56 {UM3-28} {Tags:["bx"]}
+> execute at @e[type=minecraft:marker,tag=bx] run summon minecraft:marker ~ ~4 ~ {Tags:["bx"]}
+> execute at @e[type=minecraft:marker,tag=bx] run summon minecraft:marker ~ ~8 ~ {Tags:["bx"]}
+> execute at @e[type=minecraft:marker,tag=bx] run summon minecraft:marker ~ ~16 ~ {Tags:["bx"]}
+> execute at @e[type=minecraft:marker,tag=bx] run summon minecraft:marker ~8 ~ ~ {Tags:["bx"]}
+> execute at @e[type=minecraft:marker,tag=bx] run summon minecraft:marker ~16 ~ ~ {Tags:["bx"]}
+> execute at @e[type=minecraft:marker,tag=bx] run summon minecraft:marker ~32 ~ ~ {Tags:["bx"]}
+> execute at @e[type=minecraft:marker,tag=bx] run summon minecraft:marker ~ ~ ~8 {Tags:["bx"]}
+> execute at @e[type=minecraft:marker,tag=bx] run summon minecraft:marker ~ ~ ~16 {Tags:["bx"]}
+> execute at @e[type=minecraft:marker,tag=bx] run summon minecraft:marker ~ ~ ~32 {Tags:["bx"]}
+> execute at @e[type=minecraft:marker,tag=bx] run cwgspawnbox ~ ~ ~
+sleep 3
+> forceload remove {UM1-32} {UM3-32} {UM1+40} {UM3+40}
+> execute positioned -9000 63 0 run locate structure unwrecked_ships:ship
+waitlog nearest unwrecked_ships:ship is at|type "?unwrecked_ships:ship|unwrecked_ships:ship.*timed out 330
+capture UN nearest unwrecked_ships:ship is at \[(-?\d+), (~|-?\d+), (-?\d+)\]
+> forceload add {UN1-32} {UN3-32} {UN1+40} {UN3+40}
+> tp qa {UN1+50} 110 {UN3}
+sleep 30
+> kill @e[type=minecraft:marker,tag=bx]
+> summon minecraft:marker {UN1-28} 56 {UN3-28} {Tags:["bx"]}
+> execute at @e[type=minecraft:marker,tag=bx] run summon minecraft:marker ~ ~4 ~ {Tags:["bx"]}
+> execute at @e[type=minecraft:marker,tag=bx] run summon minecraft:marker ~ ~8 ~ {Tags:["bx"]}
+> execute at @e[type=minecraft:marker,tag=bx] run summon minecraft:marker ~ ~16 ~ {Tags:["bx"]}
+> execute at @e[type=minecraft:marker,tag=bx] run summon minecraft:marker ~8 ~ ~ {Tags:["bx"]}
+> execute at @e[type=minecraft:marker,tag=bx] run summon minecraft:marker ~16 ~ ~ {Tags:["bx"]}
+> execute at @e[type=minecraft:marker,tag=bx] run summon minecraft:marker ~32 ~ ~ {Tags:["bx"]}
+> execute at @e[type=minecraft:marker,tag=bx] run summon minecraft:marker ~ ~ ~8 {Tags:["bx"]}
+> execute at @e[type=minecraft:marker,tag=bx] run summon minecraft:marker ~ ~ ~16 {Tags:["bx"]}
+> execute at @e[type=minecraft:marker,tag=bx] run summon minecraft:marker ~ ~ ~32 {Tags:["bx"]}
+> execute at @e[type=minecraft:marker,tag=bx] run cwgspawnbox ~ ~ ~
+sleep 3
+> forceload remove {UN1-32} {UN3-32} {UN1+40} {UN3+40}
+> execute positioned 0 63 9000 run locate structure unwrecked_ships:ship
+waitlog nearest unwrecked_ships:ship is at|type "?unwrecked_ships:ship|unwrecked_ships:ship.*timed out 330
+capture UO nearest unwrecked_ships:ship is at \[(-?\d+), (~|-?\d+), (-?\d+)\]
+> forceload add {UO1-32} {UO3-32} {UO1+40} {UO3+40}
+> tp qa {UO1+50} 110 {UO3}
+sleep 30
+> kill @e[type=minecraft:marker,tag=bx]
+> summon minecraft:marker {UO1-28} 56 {UO3-28} {Tags:["bx"]}
+> execute at @e[type=minecraft:marker,tag=bx] run summon minecraft:marker ~ ~4 ~ {Tags:["bx"]}
+> execute at @e[type=minecraft:marker,tag=bx] run summon minecraft:marker ~ ~8 ~ {Tags:["bx"]}
+> execute at @e[type=minecraft:marker,tag=bx] run summon minecraft:marker ~ ~16 ~ {Tags:["bx"]}
+> execute at @e[type=minecraft:marker,tag=bx] run summon minecraft:marker ~8 ~ ~ {Tags:["bx"]}
+> execute at @e[type=minecraft:marker,tag=bx] run summon minecraft:marker ~16 ~ ~ {Tags:["bx"]}
+> execute at @e[type=minecraft:marker,tag=bx] run summon minecraft:marker ~32 ~ ~ {Tags:["bx"]}
+> execute at @e[type=minecraft:marker,tag=bx] run summon minecraft:marker ~ ~ ~8 {Tags:["bx"]}
+> execute at @e[type=minecraft:marker,tag=bx] run summon minecraft:marker ~ ~ ~16 {Tags:["bx"]}
+> execute at @e[type=minecraft:marker,tag=bx] run summon minecraft:marker ~ ~ ~32 {Tags:["bx"]}
+> execute at @e[type=minecraft:marker,tag=bx] run cwgspawnbox ~ ~ ~
+sleep 3
+> forceload remove {UO1-32} {UO3-32} {UO1+40} {UO3+40}
+> execute positioned 0 63 -9000 run locate structure unwrecked_ships:ship
+waitlog nearest unwrecked_ships:ship is at|type "?unwrecked_ships:ship|unwrecked_ships:ship.*timed out 330
+capture UP nearest unwrecked_ships:ship is at \[(-?\d+), (~|-?\d+), (-?\d+)\]
+> forceload add {UP1-32} {UP3-32} {UP1+40} {UP3+40}
+> tp qa {UP1+50} 110 {UP3}
+sleep 30
+> kill @e[type=minecraft:marker,tag=bx]
+> summon minecraft:marker {UP1-28} 56 {UP3-28} {Tags:["bx"]}
+> execute at @e[type=minecraft:marker,tag=bx] run summon minecraft:marker ~ ~4 ~ {Tags:["bx"]}
+> execute at @e[type=minecraft:marker,tag=bx] run summon minecraft:marker ~ ~8 ~ {Tags:["bx"]}
+> execute at @e[type=minecraft:marker,tag=bx] run summon minecraft:marker ~ ~16 ~ {Tags:["bx"]}
+> execute at @e[type=minecraft:marker,tag=bx] run summon minecraft:marker ~8 ~ ~ {Tags:["bx"]}
+> execute at @e[type=minecraft:marker,tag=bx] run summon minecraft:marker ~16 ~ ~ {Tags:["bx"]}
+> execute at @e[type=minecraft:marker,tag=bx] run summon minecraft:marker ~32 ~ ~ {Tags:["bx"]}
+> execute at @e[type=minecraft:marker,tag=bx] run summon minecraft:marker ~ ~ ~8 {Tags:["bx"]}
+> execute at @e[type=minecraft:marker,tag=bx] run summon minecraft:marker ~ ~ ~16 {Tags:["bx"]}
+> execute at @e[type=minecraft:marker,tag=bx] run summon minecraft:marker ~ ~ ~32 {Tags:["bx"]}
+> execute at @e[type=minecraft:marker,tag=bx] run cwgspawnbox ~ ~ ~
+sleep 3
+> forceload remove {UP1-32} {UP3-32} {UP1+40} {UP3+40}
+> execute positioned 9000 63 9000 run locate structure unwrecked_ships:ship
+waitlog nearest unwrecked_ships:ship is at|type "?unwrecked_ships:ship|unwrecked_ships:ship.*timed out 330
+capture UQ nearest unwrecked_ships:ship is at \[(-?\d+), (~|-?\d+), (-?\d+)\]
+> forceload add {UQ1-32} {UQ3-32} {UQ1+40} {UQ3+40}
+> tp qa {UQ1+50} 110 {UQ3}
+sleep 30
+> kill @e[type=minecraft:marker,tag=bx]
+> summon minecraft:marker {UQ1-28} 56 {UQ3-28} {Tags:["bx"]}
+> execute at @e[type=minecraft:marker,tag=bx] run summon minecraft:marker ~ ~4 ~ {Tags:["bx"]}
+> execute at @e[type=minecraft:marker,tag=bx] run summon minecraft:marker ~ ~8 ~ {Tags:["bx"]}
+> execute at @e[type=minecraft:marker,tag=bx] run summon minecraft:marker ~ ~16 ~ {Tags:["bx"]}
+> execute at @e[type=minecraft:marker,tag=bx] run summon minecraft:marker ~8 ~ ~ {Tags:["bx"]}
+> execute at @e[type=minecraft:marker,tag=bx] run summon minecraft:marker ~16 ~ ~ {Tags:["bx"]}
+> execute at @e[type=minecraft:marker,tag=bx] run summon minecraft:marker ~32 ~ ~ {Tags:["bx"]}
+> execute at @e[type=minecraft:marker,tag=bx] run summon minecraft:marker ~ ~ ~8 {Tags:["bx"]}
+> execute at @e[type=minecraft:marker,tag=bx] run summon minecraft:marker ~ ~ ~16 {Tags:["bx"]}
+> execute at @e[type=minecraft:marker,tag=bx] run summon minecraft:marker ~ ~ ~32 {Tags:["bx"]}
+> execute at @e[type=minecraft:marker,tag=bx] run cwgspawnbox ~ ~ ~
+sleep 3
+> forceload remove {UQ1-32} {UQ3-32} {UQ1+40} {UQ3+40}
+> execute positioned -9000 63 -9000 run locate structure unwrecked_ships:ship
+waitlog nearest unwrecked_ships:ship is at|type "?unwrecked_ships:ship|unwrecked_ships:ship.*timed out 330
+capture UR nearest unwrecked_ships:ship is at \[(-?\d+), (~|-?\d+), (-?\d+)\]
+> forceload add {UR1-32} {UR3-32} {UR1+40} {UR3+40}
+> tp qa {UR1+50} 110 {UR3}
+sleep 30
+> kill @e[type=minecraft:marker,tag=bx]
+> summon minecraft:marker {UR1-28} 56 {UR3-28} {Tags:["bx"]}
+> execute at @e[type=minecraft:marker,tag=bx] run summon minecraft:marker ~ ~4 ~ {Tags:["bx"]}
+> execute at @e[type=minecraft:marker,tag=bx] run summon minecraft:marker ~ ~8 ~ {Tags:["bx"]}
+> execute at @e[type=minecraft:marker,tag=bx] run summon minecraft:marker ~ ~16 ~ {Tags:["bx"]}
+> execute at @e[type=minecraft:marker,tag=bx] run summon minecraft:marker ~8 ~ ~ {Tags:["bx"]}
+> execute at @e[type=minecraft:marker,tag=bx] run summon minecraft:marker ~16 ~ ~ {Tags:["bx"]}
+> execute at @e[type=minecraft:marker,tag=bx] run summon minecraft:marker ~32 ~ ~ {Tags:["bx"]}
+> execute at @e[type=minecraft:marker,tag=bx] run summon minecraft:marker ~ ~ ~8 {Tags:["bx"]}
+> execute at @e[type=minecraft:marker,tag=bx] run summon minecraft:marker ~ ~ ~16 {Tags:["bx"]}
+> execute at @e[type=minecraft:marker,tag=bx] run summon minecraft:marker ~ ~ ~32 {Tags:["bx"]}
+> execute at @e[type=minecraft:marker,tag=bx] run cwgspawnbox ~ ~ ~
+sleep 3
+> forceload remove {UR1-32} {UR3-32} {UR1+40} {UR3+40}
 expect box unwrecked_pillager_ships of unwrecked_ships:ship -> \[(?=.*minecraft:pillager )(?=.*minecraft:vindicator )(?=.*minecraft:evoker )(?=.*minecraft:witch )
 expect no box \(structures referenced here: [^)]*unwrecked_ships:ship
 reject no box \(structures referenced here: [^)]*unwrecked_ships:ship[^)]*\) -> vanilla .*minecraft:(pillager|vindicator|evoker)
@@ -608,7 +730,8 @@ sleep 2
 > execute at @e[type=minecraft:marker,tag=bx] run cwgspawnbox ~ ~ ~
 sleep 3
 > forceload remove {UH1-32} {UH3-32} {UH1+40} {UH3+40}
-expect box witch_huts_full of (eugene:witch_wagon|creativeworldgen:meta/witch_coven, part eugene:witch_wagon) -> \[minecraft:witch \d+ \(\d+-\d+\)\]$
+# r1204a judge (2026-12-03): the located wagon is a part of creativeworldgen:meta/witch_cart_caravan (log: "box witch_huts_full of creativeworldgen:meta/witch_cart_caravan, part eugene:witch_wagon -> [minecraft:witch 1 (1-1)]", 36 lines), the swamp hut one of the coven (18 lines): the wagon expect names both metas
+expect box witch_huts_full of (eugene:witch_wagon|creativeworldgen:meta/witch_(coven|cart_caravan), part eugene:witch_wagon) -> \[minecraft:witch \d+ \(\d+-\d+\)\]$
 expect box witch_huts_full of (minecraft:swamp_hut|creativeworldgen:meta/witch_coven, part minecraft:swamp_hut) -> \[minecraft:witch \d+ \(\d+-\d+\)\]$
 expect box witch_huts of terralith:underground/witch_hut -> \[minecraft:witch \d+ \(\d+-\d+\)\]$
 reject box witch_huts\S* of .*minecraft:(?!witch |swamp_hut)\w+ \d

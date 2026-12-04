@@ -580,38 +580,38 @@ All three raw items are cabbage roll ingredients. The pack's End barbecue stick 
 
 ## 8. In-game test suite (drafted)
 
-- [ ] **HTD-01:** Boot -> No `Failed to parse` naming `hostiledelight`; no unknown item or tag
+- [ ] **HTD-01:** Boot -> No `Failed to parse` naming `hostiledelight`; no unknown item or tag *2026-12-04 scratch server FAILED (r1204, SQ-W4D-08): boot log `Failed to parse recipe hostiledelight:grollrecp[minecraft:crafting_shapeless]`, `ingredients` component missing; grollrecp and grolllrecp both.*
 - [ ] **HTD-02:** JEI: Ghast Roll, Guardian Roll -> roll recipes x2 and assembly x3 shown
 - [ ] **HTD-03:** JEI: Prepared Sea Pickle -> cutting board recipe gives it
 - [ ] **HTD-04:** Kill 10 ghasts (no looting) -> tears 0-1, gunpowder 0-2, tentacles 0-2 each
-- [ ] **HTD-05:** Kill 10 guardians -> vanilla drops (shards, cod / crystals) + Ocean's guardian + Upgrade Aquatic spine; no Hostile fillet
-- [ ] **HTD-06:** Cut Ocean's Guardian Shell (the guardian item, renamed; ocean_delight.md `dishes/ocean #11`) on a cutting board -> 1 to 3 raw Guardian Fillets (Hostile's `guardianfillet`) and a 30 % Prismarine Shard
+- [x] **HTD-05:** Kill 10 guardians -> vanilla drops (shards, cod / crystals) + Ocean's guardian + Upgrade Aquatic spine; no Hostile fillet *2026-12-04 scratch server PASSED (r1204, SQ-W2FP-10).*
+- [x] **HTD-06:** Cut Ocean's Guardian Shell (the guardian item, renamed; ocean_delight.md `dishes/ocean #11`) on a cutting board -> 1 to 3 raw Guardian Fillets (Hostile's `guardianfillet`) and a 30 % Prismarine Shard *2026-12-04 scratch server PASSED (r1204, SQ-W2FR-06).*
 - [ ] **HTD-07:** Kill endermites with and without a knife -> per D2: survivor meat only with a knife; mite crust with a knife
-- [ ] **HTD-08:** Brew awkward + fillet in a stand -> Potion of Dioxiding; splash and lingering by gunpowder / dragon's breath
-- [ ] **HTD-09:** Dioxiding in Create mixer and IE mixer -> potion fluid of Dioxiding
-- [ ] **HTD-10:** Arrow of Dioxiding -> craftable with lingering Dioxiding, applies Dioxide
-- [ ] **HTD-11:** Drink Dioxiding, stand on land, then swim -> land: no damage; water: drowning; with Water Breathing: no damage
-- [ ] **HTD-12:** `/effect give @s hostiledelight:collapsing`, take a hit -> per D9 (no extra 3 health lost)
+- [x] **HTD-08:** Brew awkward + fillet in a stand -> Potion of Dioxiding; splash and lingering by gunpowder / dragon's breath *2026-12-04 scratch server PASSED (r1204, SQ-W2FR-06).*
+- [ ] **HTD-09:** Dioxiding in Create mixer and IE mixer -> potion fluid of Dioxiding *2026-12-04 scratch server (r1204, SQ-W3D-08): the recipe, tag, data or server half only passed; the rest needs the game.*
+- [ ] **HTD-10:** Arrow of Dioxiding -> craftable with lingering Dioxiding, applies Dioxide *2026-12-04 scratch server (r1204, SQ-W3D-08): the recipe, tag, data or server half only passed; the rest needs the game.*
+- [ ] **HTD-11:** Drink Dioxiding, stand on land, then swim -> land: no damage; water: drowning; with Water Breathing: no damage *2026-12-04 scratch server FAILED (r1204, SQ-W2FP-06): Dioxide sets air to 2 every tick, so a player under water never drowns; the doc promises drowning damage within a second.*
+- [ ] **HTD-12:** `/effect give @s hostiledelight:collapsing`, take a hit -> per D9 (no extra 3 health lost) *2026-12-04 scratch server FAILED (r1204, SQ-W3G-06): Instant Damage 6 plus Collapsing takes 20 to 11, expected 14 (the extra 3 of the B4 handler is still there).*
 - [ ] **HTD-13:** Eat Gazing cookie under water with low air -> air bar full
-- [ ] **HTD-14:** Craft Silme Syrup -> glass bottle count unchanged overall
-- [ ] **HTD-15:** Use Glowing Sauce in Glowing Apple -> bowl returned
+- [ ] **HTD-14:** Craft Silme Syrup -> glass bottle count unchanged overall *2026-12-04 scratch server (r1204, SQ-W4D-04): the recipe, tag, data or server half only passed; the rest needs the game.*
+- [ ] **HTD-15:** Use Glowing Sauce in Glowing Apple -> bowl returned *2026-12-04 scratch server (r1204, SQ-W4D-04): the recipe, tag, data or server half only passed; the rest needs the game.*
 - [ ] **HTD-16:** Eat Magical Butter -> per D6
 - [ ] **HTD-17:** Eat Trembling cookie -> an endermite appears
-- [ ] **HTD-18:** Eat Ender Substance at 20 health -> 8 damage, Resistance IV 30 s
+- [x] **HTD-18:** Eat Ender Substance at 20 health -> 8 damage, Resistance IV 30 s *2026-12-04 scratch server PASSED (r1204, SQ-W2FP-06).*
 - [ ] **HTD-19:** AppleSkin / JEED on Blazing Apple, Glow Wax Shuffle -> the effects show (D10)
-- [ ] **HTD-20:** Eat Blazing Apple -> Fire Resistance and Absorption apply once each (no double from procedure and properties)
+- [ ] **HTD-20:** Eat Blazing Apple -> Fire Resistance and Absorption apply once each (no double from procedure and properties) *2026-12-04 scratch server FAILED (r1204, SQ-W2FP-06): Blazing Apple gives Fire Resistance I (amplifier 0) for 30 s, this text says II; Absorption III ok (owner question 12).*
 - [ ] **HTD-21:** Tooltips on 5 Hostile items -> no flavor line (D11); effect lines present
-- [ ] **HTD-22:** Cookies in JEI -> oven only, on cookie dough; no grid recipe
-- [ ] **HTD-23:** Rotten / Green Pie -> oven on pie crust
-- [ ] **HTD-24:** Pearlsicle, Popsiclime -> accept ice cubes and ice
+- [x] **HTD-22:** Cookies in JEI -> oven only, on cookie dough; no grid recipe *2026-12-04 scratch server PASSED (r1204, SQ-W3D-05).*
+- [x] **HTD-23:** Rotten / Green Pie -> oven on pie crust *2026-12-04 scratch server PASSED (r1204, SQ-W2FR-03).*
+- [ ] **HTD-24:** Pearlsicle, Popsiclime -> accept ice cubes and ice *2026-12-04 scratch server FAILED (r1204, SQ-W2FR-07): `enderpoprecp` and `slimepoprecp` still list `minecraft:ice`, no ice cubes.*
 - [ ] **HTD-25:** Guardian Burger -> shaped on cooked fillet + assembly
 - [ ] **HTD-26:** Mitey Meal, Glowing Ink Pasta -> pot + `_manual_only` grid; unheated basin does not make the grid version
-- [ ] **HTD-27:** Stack sizes of Carrotmite, Sunset Ade, Dragon Tonic -> 32 / 32 / 16
-- [ ] **HTD-28:** Candied Slime Block -> hoe fastest, drops itself, 9 <-> 1
+- [ ] **HTD-27:** Stack sizes of Carrotmite, Sunset Ade, Dragon Tonic -> 32 / 32 / 16 *2026-12-04 scratch server FAILED (r1204, SQ-W2FR-08): dragontonic max_stack is 32; this text says 16, `stack_sizes.md` says 32 (owner question 11).*
+- [x] **HTD-28:** Candied Slime Block -> hoe fastest, drops itself, 9 <-> 1 *2026-12-04 scratch server PASSED (r1204, SQ-W2FP-02, SQ-W2FR-06).*
 - [ ] **HTD-29:** Names: Silme Syrup, Guardian Ratty, Marine Cocktale, Soda -> fixed names
-- [ ] **HTD-30:** Guardian Soup -> Ocean's item only; Hostile's merged (held copies converted)
-- [ ] **HTD-31:** Drink Ghast Brew at 4 health -> heals 8 once, not to full (B12)
-- [ ] **HTD-32:** JEI search "Frozen Flesh", recipes of a snowball and rotten flesh -> hidden, no recipe, in no item tag
+- [x] **HTD-30:** Guardian Soup -> Ocean's item only; Hostile's merged (held copies converted) *2026-12-04 scratch server PASSED (r1204, SQ-W3D-12).*
+- [ ] **HTD-31:** Drink Ghast Brew at 4 health -> heals 8 once, not to full (B12) *2026-12-04 scratch server FAILED (r1204, SQ-W3G-06): Ghast Brew at 8 of 40 health heals to 40 (effects line `instant_health:1:26`, B12: the duration effect applies every tick), expected 16.*
+- [x] **HTD-32:** JEI search "Frozen Flesh", recipes of a snowball and rotten flesh -> hidden, no recipe, in no item tag *2026-12-04 scratch server PASSED (r1204, SQ-W3D-12).*
 
 ## 9. History
 

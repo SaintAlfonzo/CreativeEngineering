@@ -308,21 +308,21 @@ has cow (More Mooblooms' set switches Buzzier Bees' removal off).
 
 ## 7. In-game test suite
 
-- [ ] **MS-01 dump runs:** `/dumpspawns` -> green chat line "Dumped spawns: N biomes, M mobs", `kubejs/exported/spawns.json` written, no errors in latest.log
+- [x] **MS-01 dump runs:** `/dumpspawns` -> green chat line "Dumped spawns: N biomes, M mobs", `kubejs/exported/spawns.json` written, no errors in latest.log *2026-12-04 scratch server PASSED (r1204, SQ-W4D-07).*
 - [ ] **MS-02 dumpall:** `/dumpall` -> includes `/dumpspawns`, reports ok
-- [ ] **MS-03 vanilla spot check:** plains entry in spawns.json matches section 2.3
-- [ ] **MS-04 modifiers applied:** sunflower plains lists `minecraft:cow` (Buzzier Bees' removal switched off by More Mooblooms); meadow lists cow 8 (`moobloom_cows.json`)
+- [x] **MS-03 vanilla spot check:** plains entry in spawns.json matches section 2.3 *2026-12-04 scratch server PASSED (r1204, SQ-W4D-07).*
+- [x] **MS-04 modifiers applied:** sunflower plains lists `minecraft:cow` (Buzzier Bees' removal switched off by More Mooblooms); meadow lists cow 8 (`moobloom_cows.json`) *2026-12-04 scratch server PASSED (r1204, SQ-W4D-07).*
 - [ ] **MS-05 generator:** `python3 tools/gen_spawn_table.py` writes spawns_by_biome.md without errors or WARNING lines
 - [ ] **MS-06 cow table:** `--mob minecraft:cow` output pasted into mooblooms.md; its biome list covers every biome with a rule in mooblooms.md 4.9 except those the rule file adds cows to
 - [ ] **MS-07 load log, no rules:** rejoin -> latest.log has `[mob-spawns] 0 of 0 rules` and, after load, `no tune_spawns modifier ran`
 - [ ] **MS-08 a test rule applies:** add `{ "id": "test_cow_plains", "mob": "minecraft:cow", "action": "scale", "factor": 2, "add": ["minecraft:plains"] }`, rejoin -> log `1 rules, 1 biomes changed, 1 changes`; `/dumpspawns` -> plains cow 16; generator shows "(was 8)" and no WARNING. Remove the rule afterwards
 - [ ] **MS-09 change record:** with the MS-08 rule, spawns.json `tuning.biomes["minecraft:plains"].changes` = `test_cow_plains: scaled x2.0: 8 -> 16` and `before` lists cow 8
 - [ ] **MS-10 switch off:** CEConfig `[worldgen.systems] mobSpawns = false` with the MS-08 rule, rejoin -> log says off, plains cow 8
-- [ ] **MS-11 conditions:** spawns_by_biome.md section 6 names `Animal.checkAnimalSpawnRules` for cow and a registering class for an Alex's Mobs animal
+- [ ] **MS-11 conditions:** spawns_by_biome.md section 6 names `Animal.checkAnimalSpawnRules` for cow and a registering class for an Alex's Mobs animal *2026-12-04 scratch server (r1204, SQ-W4D-07): the recipe, tag, data or server half only passed; the rest needs the game.*
 - [ ] **MS-12 /cdevgen:** `/cdevgen run spawns_by_biome dumps` runs `/dumpspawns` then the generator, chat lists spawns_by_biome.md as changed
-- [ ] **MS-13 plan rules load:** install the jar, rejoin -> latest.log `[mob-spawns] 12 of 12 rules and 3 of 3 conditions`, and after load `12 rules, N biomes changed ...; conditions: flying_birds, chicken_shores, waterfowl_ponds`; no `[mob-spawns]` errors
-- [ ] **MS-14 dump shows them:** `/dumpspawns`, then `python3 tools/gen_spawn_table.py` -> no WARNING lines; spawns.json `tuning.conditions` lists the 3 ids; dark forest lists mooshroom 8; plains cow 16
-- [ ] **MS-15 dirt ground:** creative, a fresh world or new chunks in a podzol-heavy biome (old growth taiga) -> cows/pigs/sheep spawn on podzol and coarse dirt; `/execute if block ~ ~-1 ~ #minecraft:animals_spawnable_on` on podzol succeeds
+- [x] **MS-13 plan rules load:** install the jar, rejoin -> latest.log `[mob-spawns] 12 of 12 rules and 3 of 3 conditions`, and after load `12 rules, N biomes changed ...; conditions: flying_birds, chicken_shores, waterfowl_ponds`; no `[mob-spawns]` errors *2026-12-04 scratch server PASSED (r1204, SQ-W4D-07).*
+- [x] **MS-14 dump shows them:** `/dumpspawns`, then `python3 tools/gen_spawn_table.py` -> no WARNING lines; spawns.json `tuning.conditions` lists the 3 ids; dark forest lists mooshroom 8; plains cow 16 *2026-12-04 scratch server PASSED (r1204, SQ-W4D-07).*
+- [ ] **MS-15 dirt ground:** creative, a fresh world or new chunks in a podzol-heavy biome (old growth taiga) -> cows/pigs/sheep spawn on podzol and coarse dirt; `/execute if block ~ ~-1 ~ #minecraft:animals_spawnable_on` on podzol succeeds *2026-12-04 scratch server (r1204, SQ-W4D-05): the recipe, tag, data or server half only passed; the rest needs the game.*
 - [ ] **MS-16 night on dirt:** at night, new chunks of a dirt/podzol biome (natural spawns; `/summon` skips the checks) -> animals appear on dirt, not only on grass
 - [ ] **MS-17 mooshroom dark forest:** `/locate biome minecraft:dark_forest`, explore new chunks -> mooshroom herds of 2-4 on grass/podzol
 - [ ] **MS-18 flying birds on stone/sand:** windswept or beach biome where seagulls / eagles are listed -> they appear on stone and sand in daylight, none in caves or dark spots

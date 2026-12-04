@@ -834,7 +834,7 @@ ingredient type.
 - [ ] **EF-20 Slow Falling sources:** JEI -> Slow Falling effect page -> Red Wine and the potions, no Cherry Cream Soda.
 - [ ] **EF-13 Pack effect potions as fluid:** JEI fluid list -> "Potion of Long Reach", "Potion of Magic Resistance" and
   "Potion of Intimidation" `create:potion` stacks exist.
-- [ ] **EF-14 Heal Aura hits undead:** eat Peach Jam near a zombie -> the zombie takes damage every 3 s.
+- [ ] **EF-14 Heal Aura hits undead:** eat Peach Jam near a zombie -> the zombie takes damage every 3 s. *2026-12-04 scratch server (r1204, SQ-W3G-06): the recipe, tag, data or server half only passed; the rest needs the game.*
 - [ ] **EF-15 JEI item lists:** *Server half: scratch server PASSED 2026-10-22 (SQ-OM-00 the 83 line, no warning after the Xaero skip; SQ-OM-16 no empty ingredient, Health Boost lists the Vinery standard, Solaris and Stal Wine, Sunny none; Cherry Cream Soda still has no recipe, its bug stays open).* check `logs/latest.log` for `jeed_providers.js: 83 effect provider recipes` and no
   `jeedProvider` warnings. Then open these pages in JEI:
   - Rest: four Create Confectionery chocolates.

@@ -372,6 +372,8 @@ the removed `feature_writeup/testing/scratch_queue.md` under "World groups" (git
   a melt listener that removes the source layer never sees it. Put the source beside the target (r1116 phase 3).
 - Melt targets in 1-deep holes (y -61 on the flat world) keep the melt water from flowing; `randomtick` only the target
   cell (`nofluids`) so neighboring salt does not get its own dissolving tick (r1116 phase 3).
+- Grass spreads onto fresh dirt or farmland-turned-dirt during `randomtick`: a row that wants bare dirt or farmland to stay as it
+  is puts the soil in stone or away from grass (SQ-W3G-03, r1204).
 - A row that builds at y -60 assumes the superflat (group A); in a group B normal world it builds underground and finds nothing (SQ-BREED-03, r1118). Keep such rows in group A or build relative to the surface.
 - With no player online and no forced chunk, entities stop ticking: spawn a bot (or forceload) before entity rows (SQ-EFX-02, -04, r1118). Console command pacing is too slow to catch short-lived entities such as TNT shrapnel: slow them with a `@@prep` config value.
 - A big `forceload add` box in a fresh normal world generates every chunk synchronously on the server thread, inside the console command; all later console lines, `stop` included, wait behind it (and SIGTERM's shutdown waits too). Six 169-chunk boxes held a group B server for over 10 minutes after its rows ended (SQ-HCS, r1118). Keep forceload boxes small in group B, or `/cdevtest tickwarp` after each one.
@@ -422,6 +424,10 @@ the removed `feature_writeup/testing/scratch_queue.md` under "World groups" (git
 - A bot within about 2 blocks picks up item entities and XP orbs, creative mode included: stand it 6+ blocks off when a
   row counts items on the ground or orbs, and read the bot's `Inventory` as well as `drops` (r1108hh, r1112, SQ-HH-461,
   -1529). Bots also get the starter kit a few seconds after spawn, off-hand item included: `clear` after a wait (r1108hh).
+- `cdevtest uses` and `makes` take no options (`max=3000` is refused as an unknown option). `use ... as=BOT` ignores `stand=`
+  (it moves only the fake player: `tp` the bot) and `sneak` (use `pbot sneak NAME on`). `result=PASS` of a use means that nothing
+  handled the click: an item's right-click event needs `hand=client`, and the starter kit's off-hand shield catches bot uses
+  until `clear` and `effect clear` run (then `result=CONSUME` and `off=empty`) (r1204f, r1204i).
 - Slowness given in summon NBT (`ActiveEffects`) never adds its movement modifier in 1.19.2: the mob still walks
   (r1130pub SQ-PS15B-23: a cow and a wolf walked into the pen walls and climbed). To pin a mob that must still fall,
   set `Attributes:[{Name:"minecraft:generic.movement_speed",Base:0d}]` in the summon NBT (NoAI mobs do not fall).
@@ -557,6 +563,12 @@ the removed `feature_writeup/testing/scratch_queue.md` under "World groups" (git
 
 ## Mod-specific behavior
 
+- Immersive Portals builds its own nether portal block, the Nether side first, seconds after the portal attempt line: sleep
+  before counting portal blocks, and expect `Broke NetherPortalEntity` lines at cleanup (SQ-W2G-01, r1204).
+- Alex's Mobs trader deadlock: a structure piece adds a wandering trader while its chunk generates, Alex's Mobs may add a trader
+  elephant, and `EntityElephant.canSpawnWithTraderHere` reads the live level, so the chunk waits for itself (server hangs).
+  `tools/scratch_query/srv_scripts/zz_am_trader_deadlock.js` (copied by `prep_srv.sh`) sets the elephant chance to 0 on scratch
+  servers; remove it when the pack fixes the bug (r1204).
 - Create: machines placed before their creative motor often stay at speed 0: place the motor (and shaft or gearbox)
   first, then the machine, and read `speed` before relying on it; creative motor default is 16 RPM (r1113). A mixer or
   arm turns only from a meshing cogwheel, not a gearbox under it; an undrained millstone deletes outputs once its slots
@@ -614,6 +626,10 @@ the removed `feature_writeup/testing/scratch_queue.md` under "World groups" (git
 
 ## Worldgen and structures
 
+- `/place feature` of a feature with a rarity filter (1 in 10) prints "Failed to place feature" most tries: repeat it 40 times, not 10
+  (SQ-SALT-04, r1204c).
+- A boot that reads the shipped biome solver cache logs only `inputs unchanged, reusing the last solve (disk)`: no `override` or note
+  lines. Delete the cache in the scratch copy before the boot a row reads them from (SQ-WG30-E03, r1204).
 - New level-name per run = fresh world; any worldgen-registry or biome-layout change needs one. Repeat searches in the
   same world reuse checked chunks: use `execute positioned X 70 Z run locate ...` from a fresh far origin.
 - Rare structures: pregen + offline beats `/locate`: `structureDensity` x4 in the srv toml, Chunky square, then read

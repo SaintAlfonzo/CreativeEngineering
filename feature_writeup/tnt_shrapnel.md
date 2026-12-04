@@ -106,16 +106,16 @@ Use a flat test area, armor off, a few zombies or armor stands around.
 
 - [ ] **TN-01 Burst:** light TNT with flint and steel -> a ring of iron-nugget fragments flies out roughly level and
   stops at about 12 blocks.
-- [ ] **TN-02 Damage:** zombies 6-10 blocks away (outside the blast) take about 3 damage per hit.
+- [x] **TN-02 Damage:** zombies 6-10 blocks away (outside the blast) take about 3 damage per hit. *2026-12-04 scratch server PASSED (r1204, SQ-W2G-10).*
 - [ ] **TN-03 Owner immune (F1):** stand 8 blocks away from TNT you lit -> no shrapnel damage; stand at the same spot when
   a redstone-lit TNT goes off -> you're hit.
 - [ ] **TN-04 Shield:** raise an iron shield facing the TNT -> shrapnel blocked (shield sound), 60 % of each hit gets through (iron: physical 40 %).
-- [ ] **TN-05 Minecart:** a TNT minecart over an activator rail -> burst.
+- [x] **TN-05 Minecart:** a TNT minecart over an activator rail -> burst. *2026-12-04 scratch server PASSED (r1204, SQ-W4G-09).*
 - [ ] **TN-06 Burning TNT item:** throw a TNT item into fire -> a small explosion, no block damage, and a burst.
-- [ ] **TN-07 Not creepers:** a creeper explodes -> no shrapnel.
+- [x] **TN-07 Not creepers:** a creeper explodes -> no shrapnel. *2026-12-04 scratch server PASSED (r1204, SQ-W2G-10).*
 - [ ] **TN-08 Config:** `count = 64`, `maxDistance = 30`, `item = "minecraft:flint"` -> a denser, longer burst of flint;
   `enabled = false` -> none. Put them back.
-- [ ] **TN-09 Blocks:** shrapnel hitting glass and leaves -> nothing broken.
+- [x] **TN-09 Blocks:** shrapnel hitting glass and leaves -> nothing broken. *2026-12-04 scratch server PASSED (r1204, SQ-W2G-10).*
 - [ ] **TN-10 Chain (F2):** a 5 × 5 × 2 block of TNT -> note any lag spike.
 - [ ] **TN-11 Carts and stands (queue SQ-TN-11):** a TNT minecart burst leaves nearby minecarts and armor stands whole;
   zombies are hit.

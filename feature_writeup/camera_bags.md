@@ -118,10 +118,10 @@ None. The exposureBackport build (`./gradlew :exposureBackport:build`) compiles 
 
 Also R4-04 (remap), R4-05 (basics), R4-06 (slot count), R4-11 (dye) in [plan_1.0.4.md](plans_archive/plan_1.0.4.md).
 
-- [ ] **CB-01 Craft:** string + 5 leather in the shape -> leather camera bag; tooltip `0 / 5`.
+- [ ] **CB-01 Craft:** string + 5 leather in the shape -> leather camera bag; tooltip `0 / 5`. *2026-12-04 scratch server (r1204, SQ-W3D-11): the recipe, tag, data or server half only passed; the rest needs the game.*
 - [ ] **CB-02 Filter:** open it; a camera, a film roll and a lens go in; a photograph, a stick and another bag don't.
 - [ ] **CB-03 Iron upgrade:** smithing table, leather bag with 3 items + iron block -> iron bag, same items, tooltip
-  `3 / 9`.
+  `3 / 9`. *2026-12-04 scratch server (r1204, SQ-W3D-11): the recipe, tag, data or server half only passed; the rest needs the game.*
 - [ ] **CB-04 Netherite upgrade (F1):** iron bag + netherite ingot, without and with a Netherite Upgrade Smithing
   Template -> note which works; contents kept; the netherite bag survives lava.
 - [ ] **CB-05 Slot lock:** open the bag from the hotbar, try to click its slot, press its number key on a slot, press

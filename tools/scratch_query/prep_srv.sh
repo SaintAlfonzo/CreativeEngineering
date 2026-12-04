@@ -107,6 +107,9 @@ rm -rf kubejs/data/creativedelight/worldgen
 # Scratch-only data (zq namespace): entity tag #zq:villagers (vanilla + MCA) for
 # selectors
 mkdir -p kubejs/data && cp -r "$INST/tools/scratch_query/datapack/zq" kubejs/data/
+# Scratch-only server scripts (workarounds for pack bugs that hang a run; each names its finding). Without Alex's Mobs the
+# trader script would throw, so it is only copied when the jar is there
+if ls mods/ 2>/dev/null | grep -qi '^alexsmobs'; then cp "$INST"/tools/scratch_query/srv_scripts/zz_am_trader_deadlock.js kubejs/server_scripts/; fi
 setprop() { local k=$1 v=$2; if grep -q "^$k=" server.properties; then sed -i "s|^$k=.*|$k=$v|" server.properties; else echo "$k=$v" >> server.properties; fi; }
 if [ "$GROUP" = B ]; then
   setprop level-type 'minecraft\:normal'; setprop generate-structures true; setprop level-seed 8675309

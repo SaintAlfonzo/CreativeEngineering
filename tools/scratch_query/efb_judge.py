@@ -2,11 +2,13 @@
 """Judges earth fill on the placed blocks (scratch queue SQ-EFB, SQ-WGE-03b; run r1102b). Pure reader.
 
     efb_judge.py under LOG [--box X0 Z0 X1 Z1] [--id REGEX] [--except REGEX] [--fail CHECK]... [--need CHECK] [--level LEVEL]
+                       [--biome REGEX]
     efb_judge.py log LOG [--box X0 Z0 X1 Z1] [--id REGEX]
     efb_judge.py vslog LOG [--box X0 Z0 X1 Z1] [--id REGEX] [--except REGEX] [--level LEVEL]
     efb_judge.py gone LEVEL LOG [--box X0 Z0 X1 Z1] [--id REGEX]
     efb_judge.py starts LEVEL [--box X0 Z0 X1 Z1] [--id REGEX]
     efb_judge.py layouts LEVEL_A LEVEL_B [--box X0 Z0 X1 Z1] [--id REGEX]
+    efb_judge.py stilts LEVEL --id REGEX [--except REGEX] [--box X0 Z0 X1 Z1]
 
 LOG is a server log (logs/latest.log); LEVEL the world folder. --box is in block coordinates and filters on the start
 chunk. --id filters structure ids (Python regex, searched).
@@ -28,6 +30,9 @@ under:  every "[cdevtest] verb=under id=..." line of /cdevtest under (Creative D
         3.13), so a column counts only when its lowest solid block is in the bottom 3 layers of the lowest piece there.
         Base water counts at sea level and below only (a farm's or a well's own water inland is the template's).
         Terrain-matching pieces (village streets, field_stone_ruins_rocks) are left out, as earth fill skips them.
+        --biome REGEX (under, needs --level): only starts in a matching surface biome, by the saved world: the start chunk
+        or the middle of any piece (a village reaching into the biome counts). A start the world does not hold stays in.
+        Exit 1 when no start is left: a square without a sample proves nothing (SQ-EFB-09).
 log:    the [earth-fill] lines (generation only: "(predicted)" lines skipped), deduplicated: kept / CANCELLED by the
         first limit crossed (water, air, mound, too wet) / pruned, per structure id and in total.
 vslog:  each probed start paired with its [earth-fill] line (SQ-EFB-11); flags a start the probe finds worse than its
@@ -35,11 +40,18 @@ vslog:  each probed start paired with its [earth-fill] line (SQ-EFB-11); flags a
         over water but water-below max > 2). Fewer over6 columns than the limit are a note. --except leaves out ids
         earth fill never judges. Exit 1 on a flag.
 gone:   CANCELLED starts must be absent from the region files and pruned starts must hold N - K pieces (SQ-EFB-12,
-        -13). Only chunks the region files hold count; exit 1 on a contradiction.
+        -13). A pruned start that became the anchor or a part of a meta structure is saved under the meta's id: its piece
+        count then comes from the meta's index piece, whatever --id says. Only chunks the region files hold count; exit 1 on a contradiction.
 starts: the structure starts saved in the region files: id, start chunk, piece count, surface biome of the start chunk.
 layouts: starts saved in both worlds (same seed) compared piece by piece (template, x, z, rotation): identical, a subset
         (earth fill pruned pieces in one world) or different (SQ-WGE-06d, canonical pool order). Exit 1 on a difference
         or when no start is in both.
+stilts: pieces that stand in water on purpose (earth_fill/wet_ok), on the saved blocks (`save-all flush` first). --id and
+        --except match the piece's template, else the structure id, so a witch hut inside a meta coven counts. Per piece:
+        the floor columns (lowest solid block in the bottom 3 layers) with water anywhere under them (`under` counts only
+        water touching the floor; a swamp hut's floor hangs one block above it), and how much of the ring 3 out stands in
+        water. FILLED = ring at least half water, under half of the floor columns over water. Exit 1 on FILLED or when no
+        piece stands over water.
 """
 import collections
 import glob
@@ -62,13 +74,13 @@ EF_PRUNE = re.compile(r': pruned (\d+) of (\d+) pieces')
 
 
 def opts(a):
-	o = {'box': None, 'id': None, 'except': None, 'fail': [], 'need': None, 'level': None}
+	o = {'box': None, 'id': None, 'except': None, 'fail': [], 'need': None, 'level': None, 'biome': None}
 	pos, i = [], 0
 	while i < len(a):
 		k = a[i]
 		if k == '--box':
 			o['box'] = [int(v) for v in a[i + 1:i + 5]]; i += 5
-		elif k in ('--id', '--except', '--need', '--level'):
+		elif k in ('--id', '--except', '--need', '--level', '--biome'):
 			o[k[2:]] = a[i + 1]; i += 2
 		elif k == '--fail':
 			o['fail'].append(a[i + 1]); i += 2
@@ -164,7 +176,7 @@ SEA = 62  # highest water layer at sea level 63
 WATERY = re.compile(r'^(water|kelp|kelp_plant|seagrass|tall_seagrass|bubble_column)$')
 # not solid for TestJudges.kind (no collision material); a plant missing here only adds a column, never hides one
 SOFT = re.compile(r'(^|_)(air|grass|fern|vines?|lichen|torch|carpet|tulip|orchid|daisy|sapling|bush|poppy|dandelion|rail|button|'
-				  r'lever|ladder|cobweb|sprouts?|wheat|petals|lavender|lilac|peony|roots|reeds|sugar_cane|fire|snow|flower|redstone_wire)$')
+				  r'lever|ladder|cobweb|sprouts?|wheat|petals|lavender|lilac|peony|roots|reeds|sugar_cane|lily_pad|fire|snow|flower|redstone_wire)$')
 
 
 class World:
@@ -241,8 +253,42 @@ def recount(starts, level):
 		st.update(over6=over, gap=gap, wat=wat, watmax=watmax, basewater=flood)
 
 
+def biome_column(w, x, z):
+	"""Surface biome at a block column of the saved world; None when its chunk is not saved in full."""
+	w.load(x, z, x, z)
+	d = w.chunks.get((x >> 4, z >> 4))
+	hm = rb.surface(d) if d and rb.full(d) else None
+	if not hm: return None
+	return rb.biome_at({q.get('Y'): q for q in d.get('sections') or []}, x & 15, hm[(z & 15) * 16 + (x & 15)] + rb.MIN_Y - 1, z & 15)
+
+
+def in_biome(starts, level, rx):
+	"""--biome: the starts with the start chunk or a piece in a matching surface biome (docstring)."""
+	if not glob.glob(os.path.join(level, 'region', '*.mca')):
+		sys.exit('--level %s: no region files' % level)
+	w, out, left = World(level), {}, collections.Counter()
+	for k, st in starts.items():
+		mid = (st['cx'] * 16 + 8, st['cz'] * 16 + 8)
+		home = biome_column(w, *mid)
+		saved = (((w.chunks.get((st['cx'], st['cz'])) or {}).get('structures') or {}).get('starts') or {}).get(st['id']) or {}
+		boxes = [c['BB'] for c in saved.get('Children') or [] if c.get('BB')]
+		seen = {home} | {biome_column(w, (b[0] + b[3]) // 2, (b[2] + b[5]) // 2) for b in boxes}
+		if home is None or not boxes:
+			print('biome: %s chunk %d %d not in the saved world, kept' % (st['id'], st['cx'], st['cz']))
+			out[k] = st
+		elif any(b and re.search(rx, b) for b in seen):
+			out[k] = st
+		else:
+			left[home] += 1
+	print('biome %s: %d of %d starts; left out: %s' % (rx, len(out), len(starts), ', '.join('%s %d' % kv for kv in left.most_common()) or 'none'))
+	return out
+
+
 def cmd_under(log, o):
 	s = read_under(log, o)
+	if o['biome']:
+		if not o['level']: sys.exit('--biome needs --level')
+		s = in_biome(s, o['level'], o['biome'])
 	if o['level']: recount(s, o['level'])
 	by = collections.defaultdict(lambda: collections.Counter())
 	bad = collections.defaultdict(list)
@@ -272,6 +318,9 @@ def cmd_under(log, o):
 		n = sum(1 for b in bad.get(o['need'], []) if not (o['except'] and re.search(o['except'], b['id'])))
 		print('need %s: %s' % (o['need'], '%d start(s) show it' % n if n else 'no start shows it'))
 		if not n: rc = 1
+	if o['biome'] and not any(not (o['except'] and re.search(o['except'], st['id'])) for st in s.values()):
+		print('biome %s: no start to judge' % o['biome'])
+		rc = 1
 	return rc
 
 
@@ -325,18 +374,21 @@ def region_starts(level, o):
 			if not in_box(cx, cz, o['box']): continue
 			st = ((d.get('structures') or {}).get('starts')) or {}
 			secs = {s.get('Y'): s for s in d.get('sections') or []}
+			parts = []  # (structure, meta id, pieces) of every meta structure's index piece; --id does not filter them
 			hm = rb.surface(d) if rb.full(d) else None
 			top = (hm[8 * 16 + 8] + rb.MIN_Y - 1) if hm else None
 			for sid, v in st.items():
 				if not isinstance(v, dict) or v.get('id') == 'INVALID': continue
-				if not keep_id(sid, o): continue
 				kids = v.get('Children') or []
+				parts += [(p.get('structure'), sid, p.get('to', 0) - p.get('from', 0))
+						  for c in kids if c.get('id') == 'creativeworldgen:meta_index' for p in c.get('parts') or []]
+				if not keep_id(sid, o): continue
 				sig = [((c.get('pool_element') or {}).get('location') if isinstance(c.get('pool_element'), dict) else c.get('id'),
 						c.get('PosX'), c.get('PosZ'), c.get('rotation')) for c in kids]
 				out[(sid, cx, cz)] = {'pieces': len(kids), 'sig': sig,
 									  'biome': rb.biome_at(secs, 8, top, 8) if top is not None else '(not full)',
 									  'status': str(d.get('Status', '')).replace('minecraft:', '')}
-			out[('__chunk__', cx, cz)] = {'status': str(d.get('Status', '')).replace('minecraft:', '')}
+			out[('__chunk__', cx, cz)] = {'status': str(d.get('Status', '')).replace('minecraft:', ''), 'parts': parts}
 	return out
 
 
@@ -353,7 +405,14 @@ def cmd_gone(level, log, o):
 		if 'pruned' in v and v.get('outcome') != 'CANCELLED':
 			checked_p += 1
 			kk, n = v['pruned']
-			if k not in rs:
+			inmeta = [(m, c) for p, m, c in ch['parts'] if p == k[0]]
+			if k not in rs and inmeta:
+				if any(c == n - kk for m, c in inmeta):
+					notes.append('pruned %d of %d, saved as a part of %s with %d pieces: %s chunk %d %d' % ((kk, n, inmeta[0][0], n - kk) + k))
+				else:
+					bad.append('pruned %d of %d but %s saved it with %s pieces: %s chunk %d %d' % (
+						(kk, n, inmeta[0][0], ', '.join(str(c) for m, c in inmeta)) + k))
+			elif k not in rs:
 				others = [o2[0] for o2 in rs if o2[0] != '__chunk__' and o2[1:] == k[1:]]
 				if others:
 					notes.append('pruned start %s chunk %d %d not saved under its id; the chunk holds %s' % (k + (', '.join(others),)))
@@ -401,6 +460,49 @@ def cmd_layouts(la, lb, o):
 	return 1 if diff or same == 0 else 0
 
 
+def cmd_stilts(level, o):
+	if not glob.glob(os.path.join(level, 'region', '*.mca')):
+		sys.exit('%s: no region files' % level)
+	w, pieces = World(level), []
+	for f in sorted(glob.glob(os.path.join(level, 'region', '*.mca'))):
+		for d in rb.chunks(f, o['box']):
+			for sid, v in (((d.get('structures') or {}).get('starts')) or {}).items():
+				if not isinstance(v, dict) or not rb.full(d): continue
+				for c in v.get('Children') or []:
+					pe = c.get('pool_element')
+					name = (pe.get('location') if isinstance(pe, dict) else None) or sid
+					if c.get('BB') and keep_id(name, o) and not (o['except'] and re.search(o['except'], name)):
+						pieces.append((name, sid, c['BB']))
+	wet = filled = 0
+	for name, sid, b in pieces:
+		w.load(b[0] - 3, b[2] - 3, b[3] + 3, b[5] + 3)
+		floor = over = depth = ring = ringwet = 0
+		for x in range(b[0] - 3, b[3] + 4):
+			for z in range(b[2] - 3, b[5] + 4):
+				if x < b[0] or x > b[3] or z < b[2] or z > b[5]:
+					if x in (b[0] - 3, b[3] + 3) or z in (b[2] - 3, b[5] + 3):
+						ring += 1
+						ringwet += w.kind(x, SEA, z) == 'W' and w.kind(x, SEA + 1, z) != 'S'
+					continue
+				y = next((y for y in range(b[1], b[1] + BASE_LAYERS) if w.kind(x, y, z) == 'S'), None)
+				if y is None: continue
+				floor += 1
+				run = 0
+				for yy in range(y - 1, y - 65, -1):
+					k = w.kind(x, yy, z)
+					if k not in ('A', 'W'): break
+					run += k == 'W'
+				over += run > 0
+				depth = max(depth, run)
+		bad = floor > 0 and ringwet * 2 >= ring and over * 2 < floor
+		wet += over > 0 and not bad
+		filled += bad
+		print('stilts %s (%s) box %s: floor %d, over water %d (max %d deep), ring in water %d of %d%s' % (
+			name, sid, ' '.join(map(str, b)), floor, over, depth, ringwet, ring, ' FILLED' if bad else ''))
+	print('stilts: %d pieces, %d over water, %d filled' % (len(pieces), wet, filled))
+	return 1 if filled or not wet else 0
+
+
 def main():
 	a = sys.argv[1:]
 	if len(a) < 2:
@@ -413,6 +515,7 @@ def main():
 	elif cmd == 'gone': rc = cmd_gone(pos[0], pos[1], o)
 	elif cmd == 'starts': rc = cmd_starts(pos[0], o)
 	elif cmd == 'layouts': rc = cmd_layouts(pos[0], pos[1], o)
+	elif cmd == 'stilts': rc = cmd_stilts(pos[0], o)
 	else: sys.exit(__doc__)
 	sys.exit(rc)
 

@@ -153,8 +153,8 @@ item keeps layers). Rendering, tooltip and WTHIT need a client (section 7).
   tooltip reads "Cookie x1 / Lemon Cookie x1 / Golden Cookie x1"; place it again -> same layers.
 - [ ] **MJ-08 WTHIT:** look at a mixed jar -> "Contents: 1 Cookie, 1 Lemon Cookie, 1 Golden Cookie (3 / 12)"; a one-kind
   jar -> "Contents: Cookie (5 / 12)".
-- [ ] **MJ-09 Hopper:** a hopper with 20 mixed cookies above an empty jar -> the jar fills to 12 in order; a
-  comparator next to it reads 15. An apple in the hopper stays there.
+- [x] **MJ-09 Hopper:** a hopper with 20 mixed cookies above an empty jar -> the jar fills to 12 in order; a
+  comparator next to it reads 15. An apple in the hopper stays there. *2026-12-04 scratch server PASSED (r1204, SQ-W3G-09).*
 - [ ] **MJ-10 Old jar:** a cookie jar filled before this update (one kind, 5 cookies) still shows 5 and gives 5 back.
 - [ ] **MJ-11 Soup in, soup out:** (counts: scratch server PASSED 2026-10-22, SQ-MJ-02; client: the color and the WTHIT line) right-click an empty jar with a bowl of Corn Soup -> soup-colored liquid, one bowl
   back in hand; right-click with an empty bowl -> Corn Soup. Six bowls fill it; a seventh stays in hand. WTHIT reads

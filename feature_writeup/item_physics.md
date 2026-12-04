@@ -240,21 +240,21 @@ Drop items with Q into the hazard.
 - [ ] **IP-15:** drop an item with Curse of Ascension (anvil or `/give` with the enchantment) and one with Curse of Fleeting. Ascension rises; Fleeting pushes nearby mobs and players away. Queued as SQ-IP-15.
 
 - [ ] **IP-01 Default:** drop a Create cogwheel in water -> sinks; in fire -> burns; in lava -> burns.
-- [ ] **IP-02 Floats:** oak planks, a boat and bone meal in water -> float. Gunpowder -> sinks.
+- [x] **IP-02 Floats:** oak planks, a boat and bone meal in water -> float. Gunpowder -> sinks. *2026-12-04 scratch server PASSED (r1204, SQ-W4G-09).*
 - [ ] **IP-03 Sinks wins:** an item in both floats and sinks (add one via a datapack tag) -> sinks.
 - [ ] **IP-04 Fireproof:** an iron block into a campfire -> survives; into lava -> destroyed.
 - [ ] **IP-05 Lavaproof:** cobblestone, a diamond and a netherite ingot into lava -> all survive.
-- [ ] **IP-06 Shallow lava:** a gold block resting in a 1-deep lava pool -> destroyed (counts as lava).
-- [ ] **IP-07 Dirty glass:** 8 glass into fire -> 8 Quark dirty glass; those 8 back into fire -> just burn.
-- [ ] **IP-08 Ash:** 16 oak planks into lava -> about 4 Supplementaries ash.
-- [ ] **IP-09 TNT:** a TNT item into fire -> explosion (no block damage) with shrapnel; gunpowder -> a small pop.
-- [ ] **IP-10 Fire-resistant gear (F5):** a felsic sword into lava -> survives (lavaproof tag); a netherite sword -> survives.
+- [x] **IP-06 Shallow lava:** a gold block resting in a 1-deep lava pool -> destroyed (counts as lava). *2026-12-04 scratch server PASSED (r1204, SQ-W2E-10).*
+- [ ] **IP-07 Dirty glass:** 8 glass into fire -> 8 Quark dirty glass; those 8 back into fire -> just burn. *2026-12-04 scratch server FAILED (r1204, SQ-W2E-10): 64 planks in lava left no ash and 8 glass in fire left no dirty glass (rules loaded: 3 id, 5 tag); both stacks were simply gone.*
+- [ ] **IP-08 Ash:** 16 oak planks into lava -> about 4 Supplementaries ash. *2026-12-04 scratch server FAILED (r1204, SQ-W2E-10): same run as IP-07: no ash, no dirty glass, stacks gone.*
+- [x] **IP-09 TNT:** a TNT item into fire -> explosion (no block damage) with shrapnel; gunpowder -> a small pop. *2026-12-04 scratch server PASSED (r1204, SQ-W3G-09).*
+- [x] **IP-10 Fire-resistant gear (F5):** a felsic sword into lava -> survives (lavaproof tag); a netherite sword -> survives. *2026-12-04 scratch server PASSED (r1204, SQ-W2E-10).*
 - [ ] **IP-11 Peaceful blast:** on Peaceful, stand next to burning TNT items -> you take damage.
 - [ ] **IP-12 Tag reload:** remove `minecraft:oak_planks` from floats in a datapack override, `/reload`, drop planks in
   water -> sink. Remove the override.
-- [ ] **IP-13 No crash (F1):** throw a stack of mixed items into lava and fire repeatedly over a few minutes on the
-  dedicated server -> no `NoClassDefFoundError ... ItemPhysicSplit$1`.
-- [ ] **IP-14 Echo gear:** an echo helmet into lava -> survives.
+- [x] **IP-13 No crash (F1):** throw a stack of mixed items into lava and fire repeatedly over a few minutes on the
+  dedicated server -> no `NoClassDefFoundError ... ItemPhysicSplit$1`. *2026-12-04 scratch server PASSED (r1204, SQ-W4G-09).*
+- [x] **IP-14 Echo gear:** an echo helmet into lava -> survives. *2026-12-04 scratch server PASSED (r1204, SQ-W2E-10).*
 - [ ] **IP-21 Physics dump (SQ-IP-16):** `/dumpphysics` -> chat "Dumped N items (M survive lava)", no `[dumpphysics]
   skipped` flood in latest.log; `kubejs/exported/physics/item_physics.json` rows carry `material` and `sound` for
   block items. Then `python3 tools/item_physics_audit.py`: the header line says "dump yes", unclassified drops below

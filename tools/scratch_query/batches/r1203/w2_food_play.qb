@@ -116,8 +116,8 @@ expect verb=loot state="?vintagedelight:oat_crop\S* tool=empty .*drops=(\S*,)?vi
 expect verb=loot state="?vintagedelight:oat_crop\S* tool=empty .*drops=(\S*,)?vintagedelight:oat_seeds:\d+
 > setblock 817 -60 802 vintagedelight:oat_crop[age=7]
 > cdevtest loot 817 -60 802 tool=farmersdelight:iron_knife rolls=300
-expect verb=loot state="?vintagedelight:oat_crop\S* tool=farmersdelight:iron_knife .*drops=(\S*,)?farmersdelight:straw:\d+
-expect verb=loot state="?vintagedelight:oat_crop\S* tool=farmersdelight:iron_knife .*drops=(\S*,)?vintagedelight:raw_oats:\d+
+expect verb=loot state="?vintagedelight:oat_crop\S* tool=farmersdelight:iron_knife\S* .*drops=(\S*,)?farmersdelight:straw:\d+
+expect verb=loot state="?vintagedelight:oat_crop\S* tool=farmersdelight:iron_knife\S* .*drops=(\S*,)?vintagedelight:raw_oats:\d+
 > setblock 818 -60 802 vintagedelight:peanut_crop[age=7]
 > cdevtest loot 818 -60 802 rolls=40000
 expect verb=loot state="?vintagedelight:peanut_crop\S* tool=empty .*drops=(\S*,)?vintagedelight:peanut:\d+
@@ -153,7 +153,7 @@ expect verb=loot state="?veggiesdelight:mature_dandelion\b\S* tool=empty .*drops
 # VD-07
 > setblock 817 -60 806 veggiesdelight:mature_dandelion
 > cdevtest loot 817 -60 806 tool=minecraft:shears rolls=100
-expect verb=loot state="?veggiesdelight:mature_dandelion\b\S* tool=minecraft:shears .*drops=(\S*,)?veggiesdelight:mature_dandelion:100\b
+expect verb=loot state="?veggiesdelight:mature_dandelion\b\S* tool=minecraft:shears\S* .*drops=(\S*,)?veggiesdelight:mature_dandelion:100\b
 # VTD-09
 > setblock 818 -60 806 vintagedelight:golden_egg
 > cdevtest loot 818 -60 806 rolls=50
@@ -165,7 +165,7 @@ expect verb=loot state="?vintagedelight:magic_peanut\b\S* tool=empty .*drops=(\S
 # VTD-54
 > setblock 820 -60 806 vintagedelight:smooth_salt_block
 > cdevtest loot 820 -60 806 tool=minecraft:iron_pickaxe rolls=10
-expect verb=loot state="?vintagedelight:smooth_salt_block\b\S* tool=minecraft:iron_pickaxe .*drops=(\S*,)?vintagedelight:smooth_salt_block:10\b
+expect verb=loot state="?vintagedelight:smooth_salt_block\b\S* tool=minecraft:iron_pickaxe\S* .*drops=(\S*,)?vintagedelight:smooth_salt_block:10\b
 # VTD-54
 > setblock 821 -60 806 vintagedelight:vine_tile
 > cdevtest loot 821 -60 806 rolls=10
@@ -357,11 +357,13 @@ sleep 2
 > cdevtest use 868 -60 804 as=w2jar held=vintagedelight:empty_mason_jar face=up
 > execute if block 868 -60 804 vintagedelight:empty_mason_jar[jars=4] run say W2P05 four empty jars
 # RC-184 sneak-placed Apple Jam is a Vintage mason jar, stacks to 4, drops its jams
+> pbot sneak w2jar on
 > cdevtest use 872 -61 804 as=w2jar held=fruitsdelight:apple_jelly face=up sneak
 > cdevtest use 872 -60 804 as=w2jar held=fruitsdelight:apple_jelly face=up sneak
 > cdevtest use 872 -60 804 as=w2jar held=fruitsdelight:apple_jelly face=up sneak
 > cdevtest use 872 -60 804 as=w2jar held=fruitsdelight:apple_jelly face=up sneak
 > execute if block 872 -60 804 vintagedelight:fd_apple_jam_jar[jars=4] run say W2P05 four apple jams
+> pbot sneak w2jar off
 > cdevtest break 872 -60 804 as=w2jar
 > pbot remove w2jar
 expect \] W2P05 four empty jars$
@@ -434,7 +436,7 @@ sleep 3
 > effect give w2di hostiledelight:dioxide 60 0
 > effect give w2wa hostiledelight:dioxide 60 0
 > effect give w2wb hostiledelight:dioxide 60 0
-sleep 8
+sleep 14
 > cdevtest player w2di
 > cdevtest player w2wa
 > cdevtest player w2wb
@@ -466,6 +468,7 @@ reject (\[cdevtest\] .*(done=0|error=)|Unknown (item|block|block type|entity)|In
 @reviewed 2026-12-03
 @from OV-04 OV-06
 > forceload add 896 800 927 831
+> weather clear 100000
 sleep 2
 > fill 896 -60 800 927 -55 831 minecraft:air
 > gamerule doFireTick false
@@ -531,6 +534,7 @@ reject (\[cdevtest\] .*(done=0|error=)|Unknown (item|block|block type|entity)|In
 @reviewed 2026-12-03
 @from RB-10 OV-08 OV-10 OV-12 OV-29 MND-19
 > forceload add 928 800 959 831
+> weather clear 100000
 sleep 2
 > fill 928 -60 800 959 -55 831 minecraft:air
 > setblock 930 -60 804 minecraft:campfire[lit=true]
@@ -763,6 +767,7 @@ reject (\[cdevtest\] .*(done=0|error=)|Unknown (item|block|block type|entity)|In
 @from RB-02 RB-04 RB-08
 @absent creativedelight:remainder_buffer
 > forceload add 800 832 831 847
+> weather clear 100000
 sleep 2
 > fill 800 -60 832 831 -55 847 minecraft:air
 > setblock 802 -60 836 minecraft:campfire[lit=true]

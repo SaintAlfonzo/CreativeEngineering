@@ -406,8 +406,8 @@ Everything here is the pack's own; nothing replaces a mod. The conventions and t
   longer copies jars.)
 - [ ] **TL-15 Gradle:** `./gradlew :creativeCommon:build` succeeds (libs populated); `./gradlew :creativeCommon:installToMods`
   moves the old jar to `jar_archive/displaced/`.
-- [ ] **TL-16 `_manual_only`:** JEI on cooking oil -> the cooking-pot recipe (2 oil from 6 ingredients) and a separate
-  heated mixing recipe (1 oil from 3 + a bottle); no mixer copy of the pot recipe.
+- [x] **TL-16 `_manual_only`:** JEI on cooking oil -> the cooking-pot recipe (2 oil from 6 ingredients) and a separate
+  heated mixing recipe (1 oil from 3 + a bottle); no mixer copy of the pot recipe. *2026-12-04 scratch server PASSED (r1204, SQ-W3D-04).*
 - [ ] **TL-17 Dict tag check:** boot -> one `[dict_tag_check] N dict and NCH tags checked` line, problem lines only for
   tags that are really empty or unknown; no "fluid tag ... is not validated" lines. Queue: SQ-TL-10.
 - [ ] **TL-18 Tag result refused:** boot -> a bare tag in a result slot logs `in a result slot` and the recipe is skipped;

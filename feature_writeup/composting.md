@@ -174,15 +174,15 @@ have no row yet.
 
 Use a composter and watch its level; or read `/dumpcompost`.
 
-- [ ] **CM-01 Rebuild log:** `/reload` -> `[compost] ...: N compostable` in the log; no "do not exist" warnings.
-- [ ] **CM-02 Seeds and flowers:** wheat seeds raise the level about 3 times in 10; any flower (vanilla or Botania) every
-  time.
-- [ ] **CM-03 Modded crop:** a Farmer's Delight tomato -> about 65 %.
-- [ ] **CM-04 Baked:** bread -> about 85 %; a pie -> always.
-- [ ] **CM-05 Excluded:** a Canned Goods can, a golden carrot and a Botania world seed -> refused.
+- [x] **CM-01 Rebuild log:** `/reload` -> `[compost] ...: N compostable` in the log; no "do not exist" warnings. *2026-12-04 scratch server PASSED (r1204, SQ-W4D-06).*
+- [x] **CM-02 Seeds and flowers:** wheat seeds raise the level about 3 times in 10; any flower (vanilla or Botania) every
+  time. *2026-12-04 scratch server PASSED (r1204, SQ-W4G-01).*
+- [x] **CM-03 Modded crop:** a Farmer's Delight tomato -> about 65 %. *2026-12-04 scratch server PASSED (r1204, SQ-W4G-01).*
+- [x] **CM-04 Baked:** bread -> about 85 %; a pie -> always. *2026-12-04 scratch server PASSED (r1204, SQ-W4G-01).*
+- [x] **CM-05 Excluded:** a Canned Goods can, a golden carrot and a Botania world seed -> refused. *2026-12-04 scratch server PASSED (r1204, SQ-W4G-01).*
 - [ ] **CM-06 Dump:** `/dumpcompost` -> `kubejs/exported/compost/compost.json` with `original`, `now`, `excluded`; skim
   `now` for odd items (F1).
-- [ ] **CM-07 Hopper:** a hopper feeding seeds into a composter -> accepted at the same chance.
+- [x] **CM-07 Hopper:** a hopper feeding seeds into a composter -> accepted at the same chance. *2026-12-04 scratch server PASSED (r1204, SQ-W4G-01).*
 - [ ] **CM-08 Client agrees:** on the dedicated server, right-click a composter with a modded crop -> the client shows
   the fill (no desync), same as the server.
 - [ ] **CM-09 Compost dirt slot:** JEI on Organic Compost -> the dirt slot of the two crafting and two mixing recipes

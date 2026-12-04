@@ -39,8 +39,9 @@ shell grep -nE '^\s*(overrides|log|structureDensity) = ' config/creativeworldgen
 > chunky start
 waitlog Task finished 3600
 shell grep -aE '\[earth-fill\]' logs/latest.log | grep -iE 'village' | cut -c1-260 | head -40
-expect \[earth-fill\].*village.*-> kept
-reject \[earth-fill\].*village.*(CANCELLED|too wet)
+# r1203d: `village` also matched the mod houses villager_fish_shop and oldvillagerstatue, which are not in #creativeworldgen:type/village (limit 24, cancelled by the water limit): only the village-type ids are read
+expect \[earth-fill\] (minecraft:village_|towns_and_towers:(exclusives/)?village_|terralith:fortified_village)\S* .*-> kept
+reject \[earth-fill\] (minecraft:village_|towns_and_towers:(exclusives/)?village_|terralith:fortified_village)\S* .*(CANCELLED|too wet)
 look village lines whose footprint has water more than 1.5x ground are kept too (#9). Preset before the boot: scratch toml `overrides = ["#creativeworldgen:type/village=-1,-1,-1"]`, `log = "ALL"`, density 4, seed 8675309
 ## SQ-WG30-A02 **PARTIAL 2026-10-30**: 27 Campsite starts, 1 cancel (fisher at [124, -115], 208 over water, too wet), none for air; ST-199 not checkable: the weight strip changed the pick at [-7, -9] (now a circus tent, canceled by mounds); a sampled sunk camp (butcher, 2138 102 -2426) sits flush; no 1.1.04-jar run to compare air counts
 @group B
@@ -67,7 +68,8 @@ shell grep -nE '^\s*(overrides|log|structureDensity) = ' config/creativeworldgen
 waitlog Task finished 3600
 shell grep -aE '\[earth-fill\].*(minecraft:village_(plains|savanna)|philipsruins:ancient_ruins)' logs/latest.log | cut -c1-260 | head -40
 expect \[earth-fill\].*minecraft:village_(plains|savanna).*limit -1
-reject \[earth-fill\].*minecraft:village_(plains|savanna).*CANCELLED
+# r1204d judge (2026-12-04): only village_plains is set to -1,-1,-1; village_savanna keeps its limits (24) and is cancelled when wet ([184, -128]: 84 over water), so the reject names plains only
+reject \[earth-fill\].*minecraft:village_plains.*CANCELLED
 look ruins cancel at any earth over water or air past the beard (r1030: none of the 31 ruins had any, so the cancel path stays unexercised unless one does); exempt ids log nothing. Preset: `overrides = ["minecraft:village_plains=-1,-1,-1", "philipsruins:ancient_ruins=0,0,0"]`, `log = "ALL"`
 ## SQ-WG30-A04 **PASS 2026-10-30**: no mixin or `DistantClip` error; Nether chunk at 24 24 and 8 24: lava 31..24; End chunks at 1208 8 / 1224 24 have no floor at y 47
 @group B-nether
@@ -151,8 +153,9 @@ look the swap count line: 1412 in 105 on 2026-10-30; later swap rules raised it 
 bootexpect \[structure-tuning\]
 bootreject \[structure-tuning\].*TEST OVERRIDES
 bootreject (?i)\[structure-tuning\].*ERROR
-shell grep -aE '\[structure-tuning\]' logs/latest.log | cut -c1-260 | head -10; grep -nE 'pillager_outpost_swamp|flower_house|witch_wagon|takesapillage:pillager_camp|## Test overrides' kubejs/generation_scripts/worldgen/structure_tag_report.md | head -12; true
-look structure_tag_report.md: stripped members at weight 100 (swamp outpost, flower house), Campsite camps 60 (fisher 15), witch wagon 200, cats 19, statues 26, bastille 34, camp 87; no `## Test overrides` section (ST-217)
+# 2026-12-04 r1204g1 bf: the old pattern also matched the long group rows (land/plains ... lists members) and head -12 cut the output before flower house, witch wagon, cats, statues and bastille: anchor on the member's own table row (`| `id` | weight |`) and drop the head
+shell grep -aE '\[structure-tuning\]' logs/latest.log | cut -c1-260 | head -10; grep -nE '^\| `(towns_and_towers:pillager_outpost_swamp|villager_flower_house:flower_house|eugene:witch_wagon|takesapillage:pillager_camp|takesapillage:bastille|campsite_structures:(armorer|fisher)_campsite|small_cat_statues:cat_1|old_illager_statue:old_illager_statue)` \|' kubejs/generation_scripts/worldgen/structure_tag_report.md | cut -c1-120; echo "test-overrides sections: $(grep -c '^## Test overrides' kubejs/generation_scripts/worldgen/structure_tag_report.md)"; true
+look structure_tag_report.md: stripped members at weight 100 (swamp outpost, flower house), Campsite camps 60 (fisher 15), witch wagon 200, cats 19, statues 26, bastille 34, camp 87; no `## Test overrides` section (ST-217); the shell prints one row per id and `test-overrides sections: 0`
 ## SQ-WG30-C02 **PARTIAL 2026-10-30**: census done (100,616 slot chunks, 2,749 starts, 316 s, 5 false negatives: old refinery x4 and a mineshaft, reason biome); at density 1 the counts are too small to judge evenness (settlements 6 starts in 17 slots); counts in structure_tuning.md 3.27
 @group B
 @commands same world: Chunky square r 400 at 2144 -2592, then `/cwglocate census 96 2144 -2592`
@@ -215,6 +218,9 @@ look preset `[worldgen.debug] testOverrides = true` and a new world; the ACTIVE 
 @pass the End line says `override minecraft:the_end`, no `note` for crystal peaks or void barrens; both biomes found from both points, each nearer than the 1,064 / 1,086 blocks seen on seed -8188900049893920259 at the old multipliers; a dump (if taken) holds both biomes
 @fails not found: the model and the live End disagree (biome_tuning.md F4); raise the multiplier or set `target_pct`, or check whether `ModdedBiomeSource` replaces the layout
 @reviewed 2026-11-16
+# 2026-12-04 r1204g1 bf: the shipped solver cache (biome_tuning.md) is a hit on every boot, and a hit logs only `inputs unchanged, reusing the last solve (disk)`, never the `override`/`note` lines this row reads; delete the cache in the scratch copy (the doc's way to force a solve) and boot again
+edit rm -f kubejs/generation_scripts/worldgen/biome_layout_cache.json.gz
+restart
 > execute in minecraft:the_end positioned 0 70 0 run locate biome nullscape:crystal_peaks
 waitlog (The nearest nullscape:crystal_peaks is at|Could not find) 600
 > execute in minecraft:the_end positioned 0 70 0 run locate biome nullscape:void_barrens

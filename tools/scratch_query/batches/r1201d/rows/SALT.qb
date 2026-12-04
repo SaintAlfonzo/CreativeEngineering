@@ -428,14 +428,14 @@ look at least half the eugene:undead_castle lines end "-> kept" across both squa
 ## SQ-CM-01 to -09
 @group PASS (CM-06 note: sourdough bread cuts into plain bread)
 @draft run-log entry (a past run's verdict for these ids, section "Run log"), not a test row: the ids' own rows hold the steps
-## SQ-SALT-01
+## SQ-SALT-01 (run log)
 @group FAIL: Vintage fermenting froglight recipes still take `vintagedelight:salt_block`; `tactical_fishing:fishing_vintagedelight_salt_bucket` catches `vintagedelight:salt_bucket`
 @commands . Fixed 2026-10-28 (CD recipes.js: froglights on The Salt's block, both fishing recipes removed); retest: `cdevtest uses salt:salt_block` lists the 3 froglight recipes, `cdevtest makes vintagedelight:salt_bucket` and `makes creativeengineering:powdered_sugar_bucket` give 0 fishing recipes
 @draft run-log entry (a past run's verdict for these ids, section "Run log"), not a test row: the ids' own rows hold the steps
 ## SQ-SALT-02, -03
 @group PASS for tags and the give swap; Salting craft and cauldron evaporation not run
 @draft run-log entry (a past run's verdict for these ids, section "Run log"), not a test row: the ids' own rows hold the steps
-## SQ-SALT-04
+## SQ-SALT-04 (run log)
 @group PASS
 @draft run-log entry (a past run's verdict for these ids, section "Run log"), not a test row: the ids' own rows hold the steps
 ## SQ-SY-01 to -07
@@ -625,16 +625,16 @@ bootreject (?i)Mixin.*(error|fail).*(FallingBlock|ProtoChunk)
 ## SQ-INV-01 to -05 (re-check on a new world)
 @group Same as 2026-10-26: `[time]` 16 lines, 14,913 advancements left out, no missing-registry line; `item_dict` lists 26 real missing ids (client-only and removed mods), no tag keys; `[CE potions] added 58`; "metal base event" lines are debug prints (noise); 770,959 block states
 @draft run-log entry (a past run's verdict for these ids, section "Run log"), not a test row: the ids' own rows hold the steps
-## SQ-SALT-01
+## SQ-SALT-01 (run log)
 @group FAIL (one id): `vintagedelight:salt_block` still loads (9 salt dust -> salt block); `salt:salt` only in `salt:salting` and `salt:salt_unpacking` (-> 9 salt dust); `creativedelight:shaped/large_salt_lamp` present; the other removed ids absent. Check whether the merge meant to keep this recipe with a new output
 @draft run-log entry (a past run's verdict for these ids, section "Run log"), not a test row: the ids' own rows hold the steps
-## SQ-SALT-02
+## SQ-SALT-02 (run log)
 @group PASS (tags): `#forge:salts`, `#forge:salt`, `#forge:dusts/salt` = salt dust only
 @draft run-log entry (a past run's verdict for these ids, section "Run log"), not a test row: the ids' own rows hold the steps
-## SQ-SALT-05
+## SQ-SALT-05 (run log)
 @group Log half PASS: `[salt] 30 Vintage salt blocks random tick like The Salt's`, no mixin error; block checks not run
 @draft run-log entry (a past run's verdict for these ids, section "Run log"), not a test row: the ids' own rows hold the steps
-## SQ-SALT-07
+## SQ-SALT-07 (run log)
 @group Not run: forceloaded chunks get no random ticks without a player
 @draft run-log entry (a past run's verdict for these ids, section "Run log"), not a test row: the ids' own rows hold the steps
 ## SQ-POT-01 to -05
@@ -1172,8 +1172,9 @@ look after the first spawns the log has "N structure(s) boxed" (about 75); re-ch
 @pass Existing test: MG-30, MG-31
 @reviewed 2026-11-16
 @absent salt:salt_packing vintagedelight:salt_block_deconstruct vintagedelight:salt_from_smelting vintagedelight:salt_bucket_to_salt salt:salt_lamp (removed recipe ids the row checks are gone)
-kjsexpect \[itemMerges\] \S+: \d+ merges, \d+ recipes swapped
-kjsreject \[itemMerges\] .*(already merged|already ran|unknown group)
+# r1204c judge (2026-12-04): the [itemMerges] lines are KubeJS Startup lines (logs/kubejs/startup.log and latest.log), never in server.log: kjsexpect read server.log and found none; read the whole latest.log instead
+bootexpect \[itemMerges\] \S+: \d+ merges, \d+ recipes swapped
+bootreject \[itemMerges\] .*(already merged|already ran|unknown group)
 > cdevtest makes salt:salt
 > cdevtest uses salt:salt
 > cdevtest makes vintagedelight:salt_block
@@ -1253,7 +1254,8 @@ reject \[cdevtest\] .*done=0
 waitlog The nearest minecraft:beach 600
 capture SB The nearest minecraft:beach is at \[(-?\d+), (~|-?\d+), (-?\d+)\]
 > forceload add {SB1-24} {SB3-24} {SB1+24} {SB3+24}
-repeat 10
+# r1204c judge (2026-12-04): 10 of 10 places failed ("Failed to place feature"); the placed feature has rarity_filter chance 10 (placed_feature/patch_salt.json), so about 10 tries per placement and 10 tries gives none 35 % of the time: 40 tries
+repeat 40
 > place feature vintagedelight:patch_salt {SB1} 63 {SB3}
 end
 > cdevtest count {SB1-24} 50 {SB3-24} {SB1+24} 75 {SB3+24} vintagedelight:salt

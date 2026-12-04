@@ -639,37 +639,37 @@ temperature 3, 9600 ticks. The recipe is only active when Farmer's Respite is lo
 
 ## 7. In-game test suite (drafted, run once built)
 
-- [ ] **AL-01 Keg ferment to tank:** 3 wheat, wheat seeds, brown mushroom + 1000 mB water at Normal -> after 9600 ticks the gauge shows 1000 mB beer, ingredients down by 1 each
+- [ ] **AL-01 Keg ferment to tank:** 3 wheat, wheat seeds, brown mushroom + 1000 mB water at Normal -> after 9600 ticks the gauge shows 1000 mB beer, ingredients down by 1 each *2026-12-04 scratch server (r1204, SQ-W3G-05): the recipe, tag, data or server half only passed; the rest needs the game.*
 - [ ] **AL-02 Pour in GUI:** tankards in the container slot -> 4 beers in the output, tank empty
-- [ ] **AL-03 Pour in world:** right-click the keg with a tankard -> 1 beer, 250 mB less in the tank
-- [ ] **AL-04 Pour back:** right-click with a beer -> tankard back, +250 mB
+- [x] **AL-03 Pour in world:** right-click the keg with a tankard -> 1 beer, 250 mB less in the tank *2026-12-04 scratch server PASSED (r1204, SQ-W3G-05).*
+- [x] **AL-04 Pour back:** right-click with a beer -> tankard back, +250 mB *2026-12-04 scratch server PASSED (r1204, SQ-W3G-05).*
 - [ ] **AL-05 Create pipe in/out:** pipe water from a Create tank into the keg, drain beer into a Create tank
 - [ ] **AL-06 Honey from Create:** pipe `create:honey` into the keg -> mead ferments; pour a honey bottle out (option A)
-- [ ] **AL-07 Milk:** milk bucket into the keg, egg grog ferments; milk bottle pours out
-- [ ] **AL-08 Exact multiple rule:** 750 mB milk + cocoa fudge inputs (500 mB) -> doesn't run; 1000 mB -> runs twice
-- [ ] **AL-09 Temperature: ice block:** one ice block within 2 blocks -> Chilly; glittering grenadine runs, beer still runs (3 covers Chilly)
-- [ ] **AL-10 Temperature: Hot:** two lit campfires -> Hot; red rum runs, beer doesn't
+- [ ] **AL-07 Milk:** milk bucket into the keg, egg grog ferments; milk bottle pours out *2026-12-04 scratch server (r1204, SQ-W3G-05): the recipe, tag, data or server half only passed; the rest needs the game.*
+- [x] **AL-08 Exact multiple rule:** 750 mB milk + cocoa fudge inputs (500 mB) -> doesn't run; 1000 mB -> runs twice *2026-12-04 scratch server PASSED (r1204, SQ-W3G-05).*
+- [x] **AL-09 Temperature: ice block:** one ice block within 2 blocks -> Chilly; glittering grenadine runs, beer still runs (3 covers Chilly) *2026-12-04 scratch server PASSED (r1204, SQ-W3G-05).*
+- [x] **AL-10 Temperature: Hot:** two lit campfires -> Hot; red rum runs, beer doesn't *2026-12-04 scratch server PASSED (r1204, SQ-W3G-05).*
 - [ ] **AL-11 Heating Cask / Ice Crate:** each counts as a source; water bucket on the cask vents steam and empties the bucket
-- [ ] **AL-12 Blaze Burner rule:** an empty Blaze Burner next to the keg adds no heat; a fed one does
+- [x] **AL-12 Blaze Burner rule:** an empty Blaze Burner next to the keg adds no heat; a fed one does *2026-12-04 scratch server PASSED (r1204, SQ-W2G-06).*
 - [ ] **AL-13 Keg item keeps tank:** break a keg with 500 mB beer -> item tooltip shows it; place -> still there
-- [ ] **AL-14 Progress decay:** remove an ingredient mid-ferment -> progress falls 20 per tick
+- [x] **AL-14 Progress decay:** remove an ingredient mid-ferment -> progress falls 20 per tick *2026-12-04 scratch server PASSED (r1204, SQ-W3G-05).*
 - [ ] **AL-15 Cheese pour:** 1000 mB flaxen cheese + honeycomb -> unripe wheel; can't pour it back; ripens over time
 - [ ] **AL-16 Dread Nog:** poison potion (any of 3) + spider eye + turtle egg + egg grog at Cold -> dread nog; glass bottle comes back
-- [ ] **AL-17 Kombucha:** green tea fluid via Create emptying -> kombucha ferments
-- [ ] **AL-18 Tipsy stacking:** beer twice -> Tipsy II, durations added
+- [x] **AL-17 Kombucha:** green tea fluid via Create emptying -> kombucha ferments *2026-12-04 scratch server PASSED (r1204, SQ-W3G-05).*
+- [x] **AL-18 Tipsy stacking:** beer twice -> Tipsy II, durations added *2026-12-04 scratch server PASSED (r1204, SQ-W2G-07).*
 - [ ] **AL-67 JEI fill (10.3):** empty keg at the right temperature, the ingredients and enough filled containers (e.g. water bottles or a water bucket) in the inventory, click [+] -> ingredients in the grid, the tank holds exactly one set, the empty containers are back in the inventory
 - [ ] **AL-68 JEI shift (10.3):** shift-click [+] -> as many sets as the items and fluid allow, the tank a whole multiple of the recipe's amount
 - [ ] **AL-69 JEI empty (10.3):** keg holding beer, a recipe on milk, empty tankards in the inventory -> the beer goes into tankards, then the milk goes in; without enough tankards the button says "Can't Empty Keg" and nothing moves
 - [ ] **AL-70 JEI errors (10.3):** wrong temperature -> "Incorrect Temperature"; no fluid containers -> the fluid slot shows red; a full inventory -> "inventory full"
 - [ ] **AL-71 Intoxicated wobble (10.4):** with AppleSkin, Intoxicated and holding food -> the saturation / food preview icons wobble; `intoxicationFoodOverlay = false` -> they don't
 - [ ] **AL-72 Tipsy drift (10.4):** Tipsy V or higher, stand still -> the view slides slightly as it spins; Distortion Effects 0 -> no spin and no drift
-- [ ] **AL-73 Lit only (10.13):** keg next to an unlit furnace -> normal; light it -> warm; same with a Decorative Blocks brazier and a bonfire on firewood
+- [x] **AL-73 Lit only (10.13):** keg next to an unlit furnace -> normal; light it -> warm; same with a Decorative Blocks brazier and a bonfire on firewood *2026-12-04 scratch server PASSED (r1204, SQ-W2G-06).*
 - [ ] **AL-74 Machines running (10.13):** keg within 2 blocks of an IE coke oven's center block -> normal while idle, warm while it cooks; IE furnace heater only while powered and heating; PneumaticCraft air compressor only while burning fuel
 - [ ] **AL-75 Fueled blaze (10.13):** keg beside a blaze burner with no fuel -> normal; feed it -> warm; liquid blaze burner the same; blaze enchanter warm only with experience in its tank
 - [ ] **AL-76 Cold blocks (10.13):** a temperate-biome keg ringed by snow blocks, thin ice, powder snow, permafrost or cryosol -> chilly/cold; a lit furnace beside them cancels one
 - [ ] **AL-77 Tooltips (10.13, split 10.18):** furnace, brazier, blaze burner, campfire -> "Heats the surrounding environment" with "Useful for keg brewing and wine casking" on the next line; snow block, ice, permafrost -> "Cools the surrounding environment" and the same second line; keg -> "Sensitive to hot and cold blocks in the environment"; an FD cooking pot on a lit furnace still doesn't cook
 - [ ] **AL-78 Tankard slot icon (10.16):** open an empty keg -> the container slot shows the gray tankard outline, not black and purple
-- [ ] **AL-79 Leftover slot (10.16):** ferment a recipe with a honey bottle ingredient -> the glass bottle lands in the new slot right of the output, nothing pops out; it can't be placed into; shift-click moves it to the inventory
+- [x] **AL-79 Leftover slot (10.16):** ferment a recipe with a honey bottle ingredient -> the glass bottle lands in the new slot right of the output, nothing pops out; it can't be placed into; shift-click moves it to the inventory *2026-12-04 scratch server PASSED (r1204, SQ-OM-01).*
 - [ ] **AL-80 Leftovers overflow and stall (10.16):** with the leftover slot full of glass bottles (64) -> the next bottle goes to the empty-container slot under the fluid slot; with that slot holding buckets instead (empty milk buckets through the fluid slot first) the next honey-bottle batch waits at 0 progress and resumes once the bottles are taken out; `stallWhenFull = false` -> it ferments and throws the bottle
 - [ ] **AL-81 Old keg loads (10.16):** *Logic: scratch server PASSED 2026-10-22 (SQ-OM-01).* a keg placed with `-02` holding ingredients, a tankard and a drink keeps all of them after the `-03` install
 - [ ] **AL-82 Slot rules (10.16):** *Logic: scratch server PASSED 2026-10-22 (SQ-OM-01).* dirt won't go in the ingredient grid or the container slot by hand or shift-click; a tankard goes in the container slot; a honey bottle goes in the fluid slot by shift-click
@@ -686,10 +686,10 @@ temperature 3, 9600 ticks. The recipe is only active when Farmer's Respite is lo
 - [ ] **AL-93 Tooltip follows the tag (12):** "Placeable on a coaster" on the Hamburger and on a beer, not on a Vinery wine or a Farmer's Respite tea
 - [ ] **AL-94 WTHIT on a coaster (12):** look at a coaster with beer, beer, apple -> body "Coaster: 3 / 4", "2x Beer", "Apple"; sneak-right-click with an empty hand (coaster put away) -> "Coaster: 3 / 4 (put away)"; an empty coaster -> "Coaster: 0 / 4"; `[coaster] wthit = false` in `creativeengineering-common.toml` -> no lines
 - [ ] **AL-95 Old coaster contents (12):** a coaster that already held a Vinery wine before the change keeps it, draws it flat, and gives it back on a right-click
-- [ ] **AL-96 Coaster log (12):** after the restart no "Failed to get model" or "coaster model JSON" errors from Brewin' in `logs/latest.log`
+- [ ] **AL-96 Coaster log (12):** after the restart no "Failed to get model" or "coaster model JSON" errors from Brewin' in `logs/latest.log` *2026-12-04 scratch server (r1204, SQ-W4D-06): the recipe, tag, data or server half only passed; the rest needs the game.*
 - [ ] **VB-64 Banner recipe (10.5):** any banner over a nether star, ringed by Jellie, Mojang Noir, Aegis, Apple, Cristel, Lilitu and Chenet wine (any age) -> one Vinery banner; JEI shows the recipe
 - [ ] **VB-65 Stem WTHIT (10.6):** look at a planted grapevine stem -> "Growing: <grape>" plus the growth line; when ripe "Ripe: ready to pick"; a fresh red/white stem shows "Grapevine leaves still to grow" until its leaves appear; an empty lattice -> "Nothing planted"
-- [ ] **AL-19 No nausea / poison:** Tipsy X -> no nausea, no poison, no drift, natural regen works
+- [x] **AL-19 No nausea / poison:** Tipsy X -> no nausea, no poison, no drift, natural regen works *2026-12-04 scratch server PASSED (r1204, SQ-W2G-07).*
 - [ ] **AL-20 Numbed hearts:** take damage while Tipsy -> hearts shown numbed, damage lands later as cardiac arrest (ignores armor)
 - [ ] **AL-21 Camera spin and mouse sway:** visible from Tipsy I, stronger at higher levels
 - [ ] **AL-22 Chat scramble, on:** player A Tipsy IV chats -> player B (scrambleChat on) sees scrambled text; server log shows the original
@@ -698,21 +698,21 @@ temperature 3, 9600 ticks. The recipe is only active when Farmer's Respite is lo
 - [ ] **AL-25 /msg scramble:** same as AL-22 through `/msg`
 - [ ] **AL-26 Sign and name-tag scramble:** at Tipsy IV, nearby signs and name tags scramble for the tipsy player only
 - [ ] **AL-27 Milk bottle priority:** Tipsy + Speed, drink an FD milk bottle -> Speed goes first
-- [ ] **AL-28 Intoxication:** drink, then eat bread -> hunger fills, saturation doesn't; AppleSkin overlay shows it
-- [ ] **AL-29 Undead immune:** splash or give a zombie Intoxication -> doesn't apply
+- [x] **AL-28 Intoxication:** drink, then eat bread -> hunger fills, saturation doesn't; AppleSkin overlay shows it *2026-12-04 scratch server PASSED (r1204, SQ-W3G-06).*
+- [x] **AL-29 Undead immune:** splash or give a zombie Intoxication -> doesn't apply *2026-12-04 scratch server PASSED (r1204, SQ-W2G-07).*
 - [ ] **AL-30 Raging stacks:** Bloody Mary, hit a mob at full charge 4 times -> attack speed up, stage particles change, stacks fall off over time
-- [ ] **AL-31 Sweet Heart:** with saturation and missing health -> heals 1 HP per second, saturation goes down
+- [x] **AL-31 Sweet Heart:** with saturation and missing health -> heals 1 HP per second, saturation goes down *2026-12-04 scratch server PASSED (r1204, SQ-W3G-06).*
 - [ ] **AL-32 Jams:** craft each in the cooking pot, eat -> bottle back, honey sound
 - [ ] **AL-33 Coaster:** place up to 4 tankards on one coaster, rotate, take back
 - [ ] **AL-34 Knife slicing:** break a pizza with a knife -> slices
 - [ ] ~~**AL-35 Old world: coaster and pierogi:**~~ retired 2026-10-27 (old-world conversion removed, pack_hygiene.md finding 9). a 2.0 world with an item coaster and scarlet pierogies -> coaster block holds its item, pierogi item present
 - [ ] ~~**AL-36 Old world: keg:**~~ retired 2026-10-27 (old-world conversion removed, pack_hygiene.md finding 9). a 2.0 keg holding 3 beers -> 750 mB beer in the tank
-- [ ] **AL-37 CCK mixin:** boot log shows only the CCK warning, no crash
+- [ ] **AL-37 CCK mixin:** boot log shows only the CCK warning, no crash *2026-12-04 scratch server (r1204, SQ-W3D-13): the recipe, tag, data or server half only passed; the rest needs the game.*
 - [ ] **AL-38 JEI:** Fermenting page shows ferment + pour; Cheese aging page; transfer button fills the keg
 - [ ] ~~**AL-39 Satisfaction remap:**~~ retired 2026-10-27 (old-world conversion removed, pack_hygiene.md finding 9). a 2.0 save with Satisfaction running -> loads with Nourishment, no error
 - [ ] **AL-40 Dedicated server:** boots with the port, client joins, no RecipeBookType or registry desync kick
 - [ ] **AL-41 Heat / cold tags:** after the 2.7 additions, `/dumptags` lists them; a lit furnace or bonfire next to a keg reads Warm, an unlit furnace doesn't count, a polished packed ice block reads Chilly, a snow layer doesn't count
-- [ ] **AL-42 Boot log:** client and server boot with the port; no mixin apply errors (including CCK's keg mixin), no recipe parse errors for `brewinandchewin:`
+- [ ] **AL-42 Boot log:** client and server boot with the port; no mixin apply errors (including CCK's keg mixin), no recipe parse errors for `brewinandchewin:` *2026-12-04 scratch server (r1204, SQ-W3D-13): the recipe, tag, data or server half only passed; the rest needs the game.*
 - [ ] **AL-43 Recipe book:** in the keg, clicking a beer recipe places wheat, seeds and mushroom; the ghost shows the water gauge and the Normal bar
 - [ ] **AL-44 JEI transfer:** the `+` button on a Fermenting page moves the items into the keg's four slots; the fluid slot doesn't block it
 - [ ] **AL-45 Numbed hearts HUD:** at Tipsy III, take 6 damage -> 3 hearts show the numbed sprite, flicker in the last 4 s, then cardiac arrest lands; same with absorption hearts
@@ -726,14 +726,14 @@ temperature 3, 9600 ticks. The recipe is only active when Farmer's Respite is lo
 - [ ] **AL-53 Keg fluid slot (8.4):** water bucket in the fluid slot -> tank +1000 mB, empty bucket in the slot below, output slot untouched; 4 milk bottles -> 1000 mB and 4 bottles below
 - [ ] **AL-54 Keg hoppers (8.4):** side hopper with water buckets and tankards -> buckets to the fluid slot, tankards to the container slot; a hopper below takes the drinks and the empty buckets
 - [ ] **AL-55 No missing texture (8.4):** with only the port in `mods/`, open the keg GUI, its recipe book and the JEI Fermenting page -> no black and purple anywhere
-- [ ] **AL-56 Jams gone (8.5):** JEI search "jam", "marmalade", "jelly" -> only Fruits Delight's; `chef_of_the_ages` can still be earned
-- [ ] **AL-57 Fermenting changes (8.6):** JEI shows the new inputs for flaxen cheese, pale jane (any bark), beer, mead, bloody mary, rice wine and steel toe stout (any metal dust), and not the 4.5.0 ones; one batch of each ferments
-- [ ] **AL-58 Steel Toe Stout (8.6):** drink one -> Resistance II for 90 s
-- [ ] **AL-59 Pierogi (8.6):** JEI lists one scarlet pierogi recipe (cooking pot, beetroot) and no `creativeengineering:` pierogi recipes
+- [ ] **AL-56 Jams gone (8.5):** JEI search "jam", "marmalade", "jelly" -> only Fruits Delight's; `chef_of_the_ages` can still be earned *2026-12-04 scratch server (r1204, SQ-W3D-09): the recipe, tag, data or server half only passed; the rest needs the game.*
+- [ ] **AL-57 Fermenting changes (8.6):** JEI shows the new inputs for flaxen cheese, pale jane (any bark), beer, mead, bloody mary, rice wine and steel toe stout (any metal dust), and not the 4.5.0 ones; one batch of each ferments *2026-12-04 scratch server (r1204, SQ-W3D-09): the recipe, tag, data or server half only passed; the rest needs the game.*
+- [x] **AL-58 Steel Toe Stout (8.6):** drink one -> Resistance II for 90 s *2026-12-04 scratch server PASSED (r1204, SQ-W2G-07).*
+- [x] **AL-59 Pierogi (8.6):** JEI lists one scarlet pierogi recipe (cooking pot, beetroot) and no `creativeengineering:` pierogi recipes *2026-12-04 scratch server PASSED (r1204, SQ-W3D-09).*
 - [ ] **AL-60 Pizza (8.6):** crafts with 1 dough on the bottom row; the 3-wheat shape is gone
-- [ ] **AL-61 Ham and cheese (8.6):** each of the four variants in the 8.6 table crafts with the listed count; bread slices work where listed
+- [x] **AL-61 Ham and cheese (8.6):** each of the four variants in the 8.6 table crafts with the listed count; bread slices work where listed *2026-12-04 scratch server PASSED (r1204, SQ-W3D-09).*
 - [ ] **AL-62 Quiche (8.6):** mushroom quiche crafts with a whole cabbage; both sequenced assemblies run on a Create line
-- [ ] **AL-63 Spout and drain (8.7):** spout 250 mB of beer into a tankard -> beer; drain a beer -> tankard + 250 mB; no spout or drain recipe for the cheese fluids
+- [ ] **AL-63 Spout and drain (8.7):** spout 250 mB of beer into a tankard -> beer; drain a beer -> tankard + 250 mB; no spout or drain recipe for the cheese fluids *2026-12-04 scratch server (r1204, SQ-W3D-09): the recipe, tag, data or server half only passed; the rest needs the game.*
 - [ ] **AL-64 Keg pipe rule (8.7):** a pump on a fermenting keg takes nothing; after the drink is done it pumps the drink out; piping lava in is refused; the keg tooltip shows the idle-only line; with `pipeDrainOnlyWhenIdle = false` the pump drains mid-ferment and the line is gone
 - [ ] ~~**AL-65 Mead merge:**~~ retired 2026-10-18 (no conversions); Vinery mead removal is VB-54
 

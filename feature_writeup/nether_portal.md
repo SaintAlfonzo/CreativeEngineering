@@ -146,8 +146,8 @@ None. The flood fill could be unit-tested headlessly like the worldgen tools (`t
 
 Survival, Overworld, a fresh obsidian frame (4 × 5, corners optional) each time.
 
-- [ ] **NP-01 Flint and steel fails:** light the frame -> no portal, fire-extinguish sound, a soul-fire puff, every
-  frame block except corners is now crying obsidian. `latest.log` has the `PortalSpawnEvent fired` line.
+- [x] **NP-01 Flint and steel fails:** light the frame -> no portal, fire-extinguish sound, a soul-fire puff, every
+  frame block except corners is now crying obsidian. `latest.log` has the `PortalSpawnEvent fired` line. *2026-12-04 scratch server PASSED (r1204, SQ-W2G-01).*
 - [ ] **NP-02 Fire charge and dispenser fail:** same result with a fire charge and with a dispenser firing one.
 - [ ] **NP-03 Dark Fire works:** craft Flint and Terrasteel (flint + terrasteel ingot), use it on the inside bottom of
   the frame -> portal forms; the item loses 1 durability.
@@ -156,14 +156,14 @@ Survival, Overworld, a fresh obsidian frame (4 × 5, corners optional) each time
   back in the Overworld.
 - [ ] **NP-06 Smaller frame:** the smallest frame Smaller Nether Portals allows -> Dark Fire lights it; flint and steel
   ruins it.
-- [ ] **NP-07 Big frame:** a 23 × 23 frame (vanilla's largest) -> Dark Fire lights it; flint and steel turns it all to
-  crying obsidian.
-- [ ] **NP-08 Open frame:** a frame with one block missing -> flint and steel just lights fire (no portal shape, so
-  nothing happens to the obsidian).
-- [ ] **NP-09 Dark Fire anywhere (F1):** use Flint and Terrasteel on a dirt floor -> Dark Fire stays there, lights the
-  area slightly, sets a zombie walking into it on fire, doesn't spread to nearby wood.
-- [ ] **NP-10 Dark Fire on a wall:** use it on the side of a stone wall -> Dark Fire placed beside the wall stays.
-  Break the wall -> it disappears.
+- [x] **NP-07 Big frame:** a 23 × 23 frame (vanilla's largest) -> Dark Fire lights it; flint and steel turns it all to
+  crying obsidian. *2026-12-04 scratch server PASSED (r1204, SQ-W2G-02).*
+- [x] **NP-08 Open frame:** a frame with one block missing -> flint and steel just lights fire (no portal shape, so
+  nothing happens to the obsidian). *2026-12-04 scratch server PASSED (r1204, SQ-W2G-02).*
+- [x] **NP-09 Dark Fire anywhere (F1):** use Flint and Terrasteel on a dirt floor -> Dark Fire stays there, lights the
+  area slightly, sets a zombie walking into it on fire, doesn't spread to nearby wood. *2026-12-04 scratch server PASSED (r1204, SQ-W2G-02).*
+- [x] **NP-10 Dark Fire on a wall:** use it on the side of a stone wall -> Dark Fire placed beside the wall stays.
+  Break the wall -> it disappears. *2026-12-04 scratch server PASSED (r1204, SQ-W2G-02).*
 - [ ] **NP-11 Other dimension (F2):** in the End, build a frame and use Flint and Terrasteel -> note whether a portal
   forms and where it leads.
 - [ ] **NP-12 Old portal:** a portal lit before the feature (or one in an old world) still works.

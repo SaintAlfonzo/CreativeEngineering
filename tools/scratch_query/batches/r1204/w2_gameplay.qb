@@ -1,0 +1,1490 @@
+# Scratch run r1204, second never-run tranche: gear, effects, portals, crops, mooblooms, traders (row writer, 2026-12-03).
+# One group A boot; each row has its own 32 x 32 block area and its own bots. perf/runs/r1204/f_map.csv maps test ids to rows.
+
+@@section 1
+@@title W2 gear and gameplay (r1204)
+@@date 2026-12-03
+@@jars creativecommon creativeequipment creativecompat creativebrewing creativedelight creativemagic
+@@prep difficulty=normal spawn-monsters=true spawn-animals=true spawn-npcs=true
+@@prep toml loadingprotection-common.toml '"Loading Protection Configuration"' protectionDuration 1
+@@prep toml moremooblooms-common.toml moobloom feedChance 1.0
+
+## SQ-W2E-01 | Shields: magic damage blocked per tier (gold 30 %, diamond 25 %, up to dragon 100 %)
+@group A
+@commands seven bots raise one tier each and take Instant Damage I (6)
+@pass health left is 14 / 15.8 / 15.5 / 17 / 18.08 / 19.1 / 20 (echo and felsic: block plus the Resistance they grant on block, 6 x 0.4 x 0.8 and 6 x 0.25 x 0.6)
+@fails the shield damage rules or `[shields]` values
+@jars creativeequipment
+@reviewed 2026-12-03
+@from SH-38
+pace 0.3
+> gamerule naturalRegeneration false
+> gamerule doMobSpawning false
+> gamerule doDaylightCycle false
+> weather clear 1000000
+> forceload add 5000 5000 5031 5031
+sleep 1
+> pbot spawn shc 5002.5 -60 5008.5 minecraft:overworld survival
+> pbot spawn shg 5006.5 -60 5008.5 minecraft:overworld survival
+> pbot spawn shd 5010.5 -60 5008.5 minecraft:overworld survival
+> pbot spawn shn 5014.5 -60 5008.5 minecraft:overworld survival
+> pbot spawn she 5018.5 -60 5008.5 minecraft:overworld survival
+> pbot spawn shf 5022.5 -60 5008.5 minecraft:overworld survival
+> pbot spawn shx 5026.5 -60 5008.5 minecraft:overworld survival
+sleep 5
+> clear shc
+> effect clear shc
+> pbot vulnerable shc on
+> clear shg
+> effect clear shg
+> pbot vulnerable shg on
+> clear shd
+> effect clear shd
+> pbot vulnerable shd on
+> clear shn
+> effect clear shn
+> pbot vulnerable shn on
+> clear she
+> effect clear she
+> pbot vulnerable she on
+> clear shf
+> effect clear shf
+> pbot vulnerable shf on
+> clear shx
+> effect clear shx
+> pbot vulnerable shx on
+> pbot inv shc set 40 creativeequipment:copper_shield 1
+> pbot inv shg set 40 creativeequipment:gold_shield 1
+> pbot inv shd set 40 creativeequipment:diamond_shield 1
+> pbot inv shn set 40 creativeequipment:netherite_shield 1
+> pbot inv she set 40 creativeequipment:echo_shield 1
+> pbot inv shf set 40 creativeequipment:felsic_shield 1
+> pbot inv shx set 40 creativeequipment:dragon_shield 1
+> pbot useitem shc off 400
+> pbot useitem shg off 400
+> pbot useitem shd off 400
+> pbot useitem shn off 400
+> pbot useitem she off 400
+> pbot useitem shf off 400
+> pbot useitem shx off 400
+sleep 1
+> effect give shc minecraft:instant_damage 1 0
+> effect give shg minecraft:instant_damage 1 0
+> effect give shd minecraft:instant_damage 1 0
+> effect give shn minecraft:instant_damage 1 0
+> effect give she minecraft:instant_damage 1 0
+> effect give shf minecraft:instant_damage 1 0
+> effect give shx minecraft:instant_damage 1 0
+sleep 1
+> cdevtest player shc
+> cdevtest player shg
+> cdevtest player shd
+> cdevtest player shn
+> cdevtest player she
+> cdevtest player shf
+> cdevtest player shx
+expect name=shc .*health=14 
+expect name=shg .*health=15\.(8|79)\d* 
+expect name=shd .*health=15\.5 
+expect name=shn .*health=17 
+expect name=she .*health=18\.0[78]\d* 
+expect name=shf .*health=19\.(09|1)\d* 
+expect name=shx .*health=20 
+> pbot remove shc
+> pbot remove shg
+> pbot remove shd
+> pbot remove shn
+> pbot remove she
+> pbot remove shf
+> pbot remove shx
+reject (\[cdevtest\] .*(done=0|error=)|Unknown (item|block|block type|entity)|Incorrect argument for command|Unknown or incomplete command|That position is not loaded|No player was found)
+
+## SQ-W2E-02 | Shields: poison, wither, copper poisoning and exsanguination hurt through a raised dragon shield
+@group A
+@commands four bots with a raised dragon shield get one effect each for 10 s
+@pass all four lose health
+@fails the unblockable damage list of the shields
+@jars creativeequipment
+@reviewed 2026-12-03
+@from SH-14 SH-15 SH-37 SH-41
+pace 0.3
+> gamerule naturalRegeneration false
+> gamerule doMobSpawning false
+> gamerule doDaylightCycle false
+> weather clear 1000000
+> forceload add 5000 5064 5031 5095
+sleep 1
+> pbot spawn sp1 5002.5 -60 5072.5 minecraft:overworld survival
+> pbot spawn sp2 5006.5 -60 5072.5 minecraft:overworld survival
+> pbot spawn sp3 5010.5 -60 5072.5 minecraft:overworld survival
+> pbot spawn sp4 5014.5 -60 5072.5 minecraft:overworld survival
+sleep 5
+> clear sp1
+> effect clear sp1
+> pbot vulnerable sp1 on
+> clear sp2
+> effect clear sp2
+> pbot vulnerable sp2 on
+> clear sp3
+> effect clear sp3
+> pbot vulnerable sp3 on
+> clear sp4
+> effect clear sp4
+> pbot vulnerable sp4 on
+> pbot inv sp1 set 40 creativeequipment:dragon_shield 1
+> pbot inv sp2 set 40 creativeequipment:dragon_shield 1
+> pbot inv sp3 set 40 creativeequipment:dragon_shield 1
+> pbot inv sp4 set 40 creativeequipment:dragon_shield 1
+> pbot useitem sp1 off 600
+> pbot useitem sp2 off 600
+> pbot useitem sp3 off 600
+> pbot useitem sp4 off 600
+sleep 1
+> effect give sp1 minecraft:poison 10 0
+> effect give sp2 minecraft:wither 10 0
+> effect give sp3 everythingcopper:copper_poisoning 10 0
+> effect give sp4 alexsmobs:exsanguination 10 0
+sleep 8
+> cdevtest player sp1
+> cdevtest player sp2
+> cdevtest player sp3
+> cdevtest player sp4
+expect name=sp1 .*health=(1\d|[3-9])(\.\d+)? 
+expect name=sp2 .*health=(1\d|[3-9])(\.\d+)? 
+expect name=sp3 .*health=(1\d|[3-9])(\.\d+)? 
+expect name=sp4 .*health=(1\d|[3-9])(\.\d+)? 
+> pbot remove sp1
+> pbot remove sp2
+> pbot remove sp3
+> pbot remove sp4
+reject (\[cdevtest\] .*(done=0|error=)|Unknown (item|block|block type|entity)|Incorrect argument for command|Unknown or incomplete command|That position is not loaded|No player was found)
+
+## SQ-W2E-03 | Shields: diamond stops a cactus, iron does not; netherite stops fire, diamond does not
+@group A
+@commands bots with a raised shield walk into a cactus and into fire
+@pass iron cactus and diamond fire hurt; diamond cactus and netherite fire leave 20 health
+@fails the round-down rule or the fire rule of the shields
+@jars creativeequipment
+@reviewed 2026-12-03
+@from SH-10 SH-12 SH-34 SH-39
+pace 0.3
+> gamerule naturalRegeneration false
+> gamerule doMobSpawning false
+> gamerule doDaylightCycle false
+> weather clear 1000000
+> forceload add 5000 5128 5031 5159
+sleep 1
+> fill 5006 -61 5142 5006 -61 5142 minecraft:sand
+> fill 5010 -61 5142 5010 -61 5142 minecraft:sand
+> setblock 5006 -60 5142 minecraft:cactus
+> setblock 5010 -60 5142 minecraft:cactus
+> fill 5014 -61 5142 5018 -61 5142 minecraft:netherrack
+> pbot spawn sca 5006.5 -60 5138.5 minecraft:overworld survival
+> pbot spawn scb 5010.5 -60 5138.5 minecraft:overworld survival
+> pbot spawn sfa 5014.5 -60 5138.5 minecraft:overworld survival
+> pbot spawn sfb 5018.5 -60 5138.5 minecraft:overworld survival
+sleep 5
+> clear sca
+> effect clear sca
+> pbot vulnerable sca on
+> clear scb
+> effect clear scb
+> pbot vulnerable scb on
+> clear sfa
+> effect clear sfa
+> pbot vulnerable sfa on
+> clear sfb
+> effect clear sfb
+> pbot vulnerable sfb on
+> pbot inv sca set 40 minecraft:shield 1
+> pbot inv scb set 40 creativeequipment:diamond_shield 1
+> pbot inv sfa set 40 creativeequipment:netherite_shield 1
+> pbot inv sfb set 40 creativeequipment:diamond_shield 1
+> setblock 5014 -60 5142 minecraft:fire
+> setblock 5018 -60 5142 minecraft:fire
+> pbot useitem sca off 900
+> pbot useitem scb off 900
+> pbot useitem sfa off 900
+> pbot useitem sfb off 900
+sleep 1
+> pbot moveto sca 5006.5 5142.5 walk 100
+> pbot moveto scb 5010.5 5142.5 walk 100
+> pbot moveto sfa 5014.5 5142.5 walk 100
+> pbot moveto sfb 5018.5 5142.5 walk 100
+sleep 5
+> cdevtest player sca
+> cdevtest player scb
+> cdevtest player sfa
+> cdevtest player sfb
+expect name=sca .*health=(1\d|\d)(\.\d+)? max
+expect name=scb .*health=20 max
+expect name=sfa .*health=20 max
+expect name=sfb .*health=(1\d|\d)(\.\d+)? max
+> pbot remove sca
+> pbot remove scb
+> pbot remove sfa
+> pbot remove sfb
+reject (\[cdevtest\] .*(done=0|error=)|Unknown (item|block|block type|entity)|Incorrect argument for command|Unknown or incomplete command|That position is not loaded|No player was found)
+
+## SQ-W2E-04 | Dragon shield: the blocker gets Regeneration, the attacker Poison
+@group A
+@commands a bot hits a bot that blocks with a dragon shield (a zombie is undead and cannot be poisoned)
+@pass Regeneration on the blocker, Poison on the attacker
+@fails the dragon shield effects
+@jars creativeequipment
+@reviewed 2026-12-03
+@from SH-17
+pace 0.3
+> gamerule naturalRegeneration false
+> gamerule doMobSpawning false
+> gamerule doDaylightCycle false
+> weather clear 1000000
+> forceload add 5000 5192 5031 5223
+sleep 1
+> pbot spawn sda 5002.5 -60 5200.5 minecraft:overworld survival
+> pbot spawn sdb 5006.5 -60 5200.5 minecraft:overworld survival
+sleep 5
+> clear sda
+> effect clear sda
+> pbot vulnerable sda on
+> clear sdb
+> effect clear sdb
+> pbot vulnerable sdb on
+> pbot inv sda set 40 creativeequipment:dragon_shield 1
+> pbot lookat sda 5006.5 -59 5200.5
+> pbot useitem sda off 600
+sleep 1
+> pbot attack sdb sda
+sleep 1
+> cdevtest player sda
+> cdevtest player sdb
+expect name=sda effects=\S*minecraft:regeneration
+expect name=sdb effects=\S*minecraft:poison
+> pbot remove sda
+> pbot remove sdb
+reject (\[cdevtest\] .*(done=0|error=)|Unknown (item|block|block type|entity)|Incorrect argument for command|Unknown or incomplete command|That position is not loaded|No player was found)
+
+## SQ-W2E-05 | Magic Resistance: 20 % per level off magic damage, stops Poison I and Wither I, not Poison II or melee
+@group A
+@commands bots with Magic Resistance I or II take Instant Damage, Poison, Wither and a punch
+@pass 15.2 and 16.4 health after Instant Damage; Poison I and Wither I do nothing; Poison II hurts; the punch takes 1
+@fails the Magic Resistance effect
+@jars creativecommon
+@reviewed 2026-12-03
+@from AE-22 AE-23 AE-29
+pace 0.3
+> gamerule naturalRegeneration false
+> gamerule doMobSpawning false
+> gamerule doDaylightCycle false
+> weather clear 1000000
+> forceload add 5000 5256 5031 5287
+sleep 1
+> pbot spawn mr0 5002.5 -60 5264.5 minecraft:overworld survival
+> pbot spawn mr1 5006.5 -60 5264.5 minecraft:overworld survival
+> pbot spawn mr2 5010.5 -60 5264.5 minecraft:overworld survival
+> pbot spawn mr3 5014.5 -60 5264.5 minecraft:overworld survival
+> pbot spawn mr4 5018.5 -60 5264.5 minecraft:overworld survival
+sleep 5
+> clear mr0
+> effect clear mr0
+> pbot vulnerable mr0 on
+> clear mr1
+> effect clear mr1
+> pbot vulnerable mr1 on
+> clear mr2
+> effect clear mr2
+> pbot vulnerable mr2 on
+> clear mr3
+> effect clear mr3
+> pbot vulnerable mr3 on
+> clear mr4
+> effect clear mr4
+> pbot vulnerable mr4 on
+> effect give mr0 creativecommon:magic_resistance 120 0
+> effect give mr1 creativecommon:magic_resistance 120 1
+> effect give mr2 creativecommon:magic_resistance 120 0
+> effect give mr3 creativecommon:magic_resistance 120 0
+> effect give mr4 creativecommon:magic_resistance 120 0
+> effect give mr0 minecraft:instant_damage 1 0
+> effect give mr1 minecraft:instant_damage 1 0
+> effect give mr2 minecraft:poison 8 0
+> effect give mr3 minecraft:wither 8 0
+> effect give mr4 minecraft:poison 8 1
+sleep 9
+> cdevtest player mr0
+> cdevtest player mr1
+> cdevtest player mr2
+> cdevtest player mr3
+> cdevtest player mr4
+expect name=mr0 .*health=15\.(2|19)\d* 
+expect name=mr1 .*health=16\.(4|39)\d* 
+expect name=mr2 .*health=20 
+expect name=mr3 .*health=20 
+reject name=mr4 .*health=20 
+# AE-23 a melee hit is not reduced: a bare hand takes exactly 1
+> pbot attack mr3 mr2
+> cdevtest player mr2
+expect name=mr2 .*health=19 
+> pbot remove mr0
+> pbot remove mr1
+> pbot remove mr2
+> pbot remove mr3
+> pbot remove mr4
+reject (\[cdevtest\] .*(done=0|error=)|Unknown (item|block|block type|entity)|Incorrect argument for command|Unknown or incomplete command|That position is not loaded|No player was found)
+
+## SQ-W2E-06 | Armor sets: gold, diamond and echo effects, gone when a piece comes off
+@group A
+@commands bots wear one full set each, then one takes a helmet off
+@pass the effects of armor_effects.md for each set
+@fails `gear_effects.js`
+@jars creativeequipment
+@reviewed 2026-12-03
+@from AE-03 AE-05 AE-08 AE-10
+pace 0.3
+> gamerule naturalRegeneration false
+> gamerule doMobSpawning false
+> gamerule doDaylightCycle false
+> weather clear 1000000
+> forceload add 5000 5320 5031 5351
+sleep 1
+> pbot spawn arg 5002.5 -60 5328.5 minecraft:overworld survival
+> pbot spawn ard 5006.5 -60 5328.5 minecraft:overworld survival
+> pbot spawn are 5014.5 -60 5328.5 minecraft:overworld survival
+sleep 5
+> clear arg
+> effect clear arg
+> pbot vulnerable arg on
+> clear ard
+> effect clear ard
+> pbot vulnerable ard on
+> clear are
+> effect clear are
+> pbot vulnerable are on
+> pbot inv arg set 36 minecraft:golden_boots 1
+> pbot inv arg set 37 minecraft:golden_leggings 1
+> pbot inv arg set 38 minecraft:golden_chestplate 1
+> pbot inv arg set 39 minecraft:golden_helmet 1
+> pbot inv ard set 36 minecraft:diamond_boots 1
+> pbot inv ard set 37 minecraft:diamond_leggings 1
+> pbot inv ard set 38 minecraft:diamond_chestplate 1
+> pbot inv ard set 39 minecraft:diamond_helmet 1
+> pbot inv are set 36 create_deep_dark:echo_armor_boots 1
+> pbot inv are set 37 create_deep_dark:echo_armor_leggings 1
+> pbot inv are set 38 create_deep_dark:echo_armor_chestplate 1
+> pbot inv are set 39 create_deep_dark:echo_armor_helmet 1
+sleep 4
+> cdevtest player arg
+> cdevtest player ard
+> cdevtest player are
+expect name=arg effects=\S*minecraft:luck
+expect name=arg effects=\S*immersiveengineering:conductive
+expect name=ard effects=\S*minecraft:speed
+expect name=are effects=\S*minecraft:night_vision
+expect name=are effects=\S*better_beacons:phantom_bane:0\b
+reject name=are effects=\S*minecraft:(resistance|strength)
+# AE-03 one piece off: the effect is gone after 2 s
+> item replace entity ard armor.head with minecraft:air
+sleep 4
+> cdevtest player ard
+expect name=ard effects=(?!\S*minecraft:speed)
+> pbot remove arg
+> pbot remove ard
+> pbot remove are
+reject (\[cdevtest\] .*(done=0|error=)|Unknown (item|block|block type|entity)|Incorrect argument for command|Unknown or incomplete command|That position is not loaded|No player was found)
+
+## SQ-W2E-06F | Felsic armor set effects (a full set crashes the server until the pack fixes Felsic Gear's advancement)
+@group A
+@commands a bot carries a full felsic set
+@pass the felsic effects of armor_effects.md: long reach, jump boost, magic resistance
+@fails `gear_effects.js`; a crash is Felsic Gear's BowDownToTheRulerAdvancemntProcedure, the advancement is missing
+@jars creativeequipment
+@reviewed 2026-12-04
+@from AE-06
+@draft a full felsic set crashes the server (r1204f, NullPointerException in PlayerAdvancements); run it once the pack fixes that
+## SQ-W2E-07 | Dragon horse armor: Regeneration, Health Boost and Resistance II on the horse, gone after 7 s
+@group A
+@commands a tamed horse with the armor, then without it
+@pass three effects with amplifier 1; none 9 s after the armor is removed
+@fails `gear_effects.js` mount effects
+@jars creativeequipment
+@reviewed 2026-12-03
+@from AE-11
+pace 0.3
+> gamerule naturalRegeneration false
+> gamerule doMobSpawning false
+> gamerule doDaylightCycle false
+> weather clear 1000000
+> forceload add 5000 5384 5031 5415
+sleep 1
+# the horse pass skips a dimension with no player (armor_effects.js): a bot stands by
+> pbot spawn w2hb 5012.5 -60 5392.5 minecraft:overworld survival
+sleep 3
+> summon minecraft:horse 5008 -60 5392 {Tame:1b,NoAI:1b,PersistenceRequired:1b,Tags:["w2hA"],ArmorItem:{id:"dragonloot:dragon_horse_armor",Count:1b}}
+sleep 8
+> data get entity @e[tag=w2hA,limit=1] ActiveEffects
+> data get entity @e[tag=w2hA,limit=1] Health
+expect "minecraft:regeneration", (?:(?!forge:id).)*Amplifier: 1b
+expect "minecraft:health_boost", (?:(?!forge:id).)*Amplifier: 1b
+expect "minecraft:resistance", (?:(?!forge:id).)*Amplifier: 1b
+> item replace entity @e[tag=w2hA,limit=1] horse.armor with minecraft:air
+sleep 9
+> execute if entity @e[tag=w2hA,nbt={ActiveEffects:[{"forge:id":"minecraft:regeneration"}]}] run say W2H still_on
+reject W2H still_on\s*$
+> kill @e[tag=w2hA]
+> pbot remove w2hb
+reject (\[cdevtest\] .*(done=0|error=)|Unknown (item|block|block type|entity)|Incorrect argument for command|Unknown or incomplete command|That position is not loaded|No player was found)
+
+## SQ-W2E-08 | Dragon tools: hit effects and held effects of sword, axe, shovel and trident
+@group A
+@commands four bots hold one tool each and hit a ravager
+@pass the effects and levels of armor_effects.md
+@fails `gear_effects.js` onHit / held
+@jars creativeequipment
+@reviewed 2026-12-03
+@from AE-14 AE-15 AE-16 AE-17 AE-18 AE-21
+pace 0.3
+> gamerule naturalRegeneration false
+> gamerule doMobSpawning false
+> gamerule doDaylightCycle false
+> weather clear 1000000
+> forceload add 5000 5448 5031 5479
+sleep 1
+> pbot spawn dts 5002.5 -60 5456.5 minecraft:overworld survival
+> pbot spawn dta 5006.5 -60 5456.5 minecraft:overworld survival
+> pbot spawn dto 5010.5 -60 5456.5 minecraft:overworld survival
+> pbot spawn dtt 5014.5 -60 5456.5 minecraft:overworld survival
+sleep 5
+> clear dts
+> effect clear dts
+> pbot vulnerable dts on
+> clear dta
+> effect clear dta
+> pbot vulnerable dta on
+> clear dto
+> effect clear dto
+> pbot vulnerable dto on
+> clear dtt
+> effect clear dtt
+> pbot vulnerable dtt on
+> summon minecraft:ravager 5002.5 -60 5459.5 {NoAI:1b,PersistenceRequired:1b,Tags:["w2dts"]}
+> pbot inv dts set 0 dragonloot:dragon_sword 1
+> pbot inv dts select 0
+> summon minecraft:ravager 5006.5 -60 5459.5 {NoAI:1b,PersistenceRequired:1b,Tags:["w2dta"]}
+> pbot inv dta set 0 dragonloot:dragon_axe 1
+> pbot inv dta select 0
+> summon minecraft:ravager 5010.5 -60 5459.5 {NoAI:1b,PersistenceRequired:1b,Tags:["w2dto"]}
+> pbot inv dto set 0 dragonloot:dragon_shovel 1
+> pbot inv dto select 0
+> summon minecraft:ravager 5014.5 -60 5459.5 {NoAI:1b,PersistenceRequired:1b,Tags:["w2dtt"]}
+> pbot inv dtt set 0 dragonloot:dragon_trident 1
+> pbot inv dtt select 0
+sleep 4
+> cdevtest player dts
+> cdevtest player dta
+> cdevtest player dto
+> cdevtest player dtt
+expect name=dts effects=\S*botania:soul_cross:1\b
+expect name=dta effects=\S*minecraft:jump_boost:2\b
+expect name=dto effects=\S*alexsmobs:knockback_resistance:1\b
+expect name=dtt effects=\S*minecraft:slow_falling:1\b
+> pbot attack dts @e[tag=w2dts,limit=1]
+> data get entity @e[tag=w2dts,limit=1] ActiveEffects
+expect "minecraft:weakness", (?:(?!forge:id).)*Amplifier: 2b
+expect "alexsmobs:exsanguination", (?:(?!forge:id).)*Amplifier: 1b
+> pbot attack dta @e[tag=w2dta,limit=1]
+> data get entity @e[tag=w2dta,limit=1] ActiveEffects
+expect "minecraft:levitation", (?:(?!forge:id).)*Amplifier: 1b
+expect "alexsmobs:exsanguination", (?:(?!forge:id).)*Amplifier: 1b
+> pbot attack dto @e[tag=w2dto,limit=1]
+> data get entity @e[tag=w2dto,limit=1] ActiveEffects
+expect "minecraft:nausea", (?:(?!forge:id).)*Amplifier: 1b
+expect "supplementaries:overencumbered", (?:(?!forge:id).)*Amplifier: 1b
+expect "vinery:trippy", (?:(?!forge:id).)*Amplifier: 1b
+> pbot attack dtt @e[tag=w2dtt,limit=1]
+> data get entity @e[tag=w2dtt,limit=1] ActiveEffects
+expect "minecraft:mining_fatigue", (?:(?!forge:id).)*Amplifier: 1b
+# AE-21 the axe works from the off hand; AE-14 an off-hand echo axe adds nothing to a punch
+> pbot inv dts clear
+> pbot inv dts set 40 dragonloot:dragon_axe 1
+> pbot inv dta clear
+> effect clear dta
+> pbot inv dta set 40 creativeequipment:echo_axe 1
+> summon minecraft:cow 5020.5 -60 5459.5 {NoAI:1b,PersistenceRequired:1b,Tags:["w2dtc"]}
+sleep 4
+> cdevtest player dts
+expect name=dts effects=\S*minecraft:jump_boost:2\b
+> pbot attack dta @e[tag=w2dtc,limit=1]
+> execute if entity @e[tag=w2dtc,nbt={ActiveEffects:[{}]}] run say W2DT cow_has_effect
+reject W2DT cow_has_effect\s*$
+> kill @e[type=minecraft:ravager]
+> kill @e[tag=w2dtc]
+> pbot remove dts
+> pbot remove dta
+> pbot remove dto
+> pbot remove dtt
+reject (\[cdevtest\] .*(done=0|error=)|Unknown (item|block|block type|entity)|Incorrect argument for command|Unknown or incomplete command|That position is not loaded|No player was found)
+
+## SQ-W2E-09 | Dragon autorepair: held sword and shield repair, a carried sword does not
+@group A
+@commands two damaged swords and a damaged shield for 25 s
+@pass the held sword and the shield gain durability, the sword in slot 1 stays at 501
+@fails `[dragon_gear.autorepair]`
+@jars creativeequipment
+@reviewed 2026-12-03
+@from GR-19 SH-28
+pace 0.3
+> gamerule naturalRegeneration false
+> gamerule doMobSpawning false
+> gamerule doDaylightCycle false
+> weather clear 1000000
+> forceload add 5000 5512 5031 5543
+sleep 1
+> pbot spawn gra 5002.5 -60 5520.5 minecraft:overworld survival
+sleep 5
+> clear gra
+> effect clear gra
+> pbot vulnerable gra on
+> item replace entity gra hotbar.0 with dragonloot:dragon_sword{Damage:500}
+> item replace entity gra hotbar.1 with dragonloot:dragon_sword{Damage:501}
+> item replace entity gra weapon.offhand with creativeequipment:dragon_shield{Damage:300}
+> pbot inv gra select 0
+sleep 25
+> data get entity gra Inventory
+> execute if entity @a[name=gra,nbt={Inventory:[{Slot:0b,tag:{Damage:500}}]}] run say W2GR held_not_repaired
+> execute if entity @a[name=gra,nbt={Inventory:[{Slot:1b,tag:{Damage:501}}]}] run say W2GR carried_unchanged
+> execute if entity @a[name=gra,nbt={Inventory:[{Slot:-106b,tag:{Damage:300}}]}] run say W2GR shield_not_repaired
+reject W2GR (held|shield)_not_repaired\s*$
+expect \] W2GR carried_unchanged
+> pbot remove gra
+reject (\[cdevtest\] .*(done=0|error=)|Unknown (item|block|block type|entity)|Incorrect argument for command|Unknown or incomplete command|That position is not loaded|No player was found)
+
+## SQ-W2E-10 | Items in lava and fire: fireproof gear survives, a gold block burns, planks turn to ash
+@group A
+@commands item entities dropped into one-deep lava and into fire
+@pass the survivors and products of the writeups
+@fails the lavaproof tag or the item fire rules
+@jars creativecompat creativeequipment
+@reviewed 2026-12-03
+@from GR-03 SH-31 IP-06 IP-07 IP-08 IP-10 IP-14
+pace 0.3
+> gamerule naturalRegeneration false
+> gamerule doMobSpawning false
+> gamerule doDaylightCycle false
+> weather clear 1000000
+> forceload add 5000 5576 5031 5607
+sleep 1
+> fill 5004 -62 5580 5026 -61 5584 minecraft:stone
+> fill 5005 -61 5581 5007 -61 5583 minecraft:lava
+> fill 5013 -61 5581 5015 -61 5583 minecraft:lava
+> fill 5021 -61 5581 5023 -61 5583 minecraft:lava
+> summon minecraft:item 5006.5 -59 5582.5 {Item:{id:"felsic_gear:felsic_sword",Count:1b}}
+> summon minecraft:item 5006.5 -59 5582.5 {Item:{id:"create_deep_dark:echo_armor_helmet",Count:1b}}
+> summon minecraft:item 5006.5 -59 5582.5 {Item:{id:"creativeequipment:netherite_shield",Count:1b}}
+> summon minecraft:item 5006.5 -59 5582.5 {Item:{id:"minecraft:netherite_sword",Count:1b}}
+> summon minecraft:item 5006.5 -59 5582.5 {Item:{id:"creativeequipment:diamond_shield",Count:1b}}
+> summon minecraft:item 5014.5 -59 5582.5 {Item:{id:"minecraft:gold_block",Count:1b}}
+> summon minecraft:item 5022.5 -59 5582.5 {Item:{id:"minecraft:oak_planks",Count:64b}}
+sleep 12
+> cdevtest items 5006 -60 5582 3
+expect verb=items items=\S*felsic_gear:felsic_sword
+expect verb=items items=\S*create_deep_dark:echo_armor_helmet
+expect verb=items items=\S*creativeequipment:netherite_shield
+expect verb=items items=\S*minecraft:netherite_sword
+# SH-31 says a diamond shield burns; the newer item physics rulings R7 and R14 (2026-11-24) make diamond gear lavaproof
+expect verb=items items=\S*creativeequipment:diamond_shield
+# IP-06
+> cdevtest items 5014 -60 5582 3
+reject verb=items items=\S*minecraft:gold_block
+# IP-08: 64 planks give about 16 ash
+> cdevtest items 5022 -60 5582 5
+expect verb=items items=\S*supplementaries:ash:([6-9]|1\d|2[0-8])\b
+# IP-07
+> setblock 5014 -61 5596 minecraft:netherrack
+> setblock 5014 -60 5596 minecraft:fire
+> summon minecraft:item 5014.5 -60 5596.5 {Item:{id:"minecraft:glass",Count:8b}}
+sleep 8
+> cdevtest items 5014 -60 5596 3
+expect verb=items items=\S*quark:dirty_glass:8\b
+> setblock 5014 -60 5596 minecraft:air
+> fill 5004 -61 5580 5026 -61 5584 minecraft:stone
+reject (\[cdevtest\] .*(done=0|error=)|Unknown (item|block|block type|entity)|Incorrect argument for command|Unknown or incomplete command|That position is not loaded|No player was found)
+
+## SQ-W2E-11 | Potion buckets: a lingering cloud gives the full duration; a dispenser pours one and keeps the bucket
+@group A
+@commands a bot pours a Swiftness bucket and stands in the cloud; a powered dispenser pours Poison
+@pass Speed I for about 3:36 (4320 ticks); a cloud and an empty bucket
+@fails the potion bucket dome or `PotionBucketDispenser`
+@jars creativebrewing
+@reviewed 2026-12-03
+@from PB-05 PB-10
+pace 0.3
+> gamerule naturalRegeneration false
+> gamerule doMobSpawning false
+> gamerule doDaylightCycle false
+> weather clear 1000000
+> forceload add 5000 5640 5031 5671
+sleep 1
+> pbot spawn pba 5002.5 -60 5648.5 minecraft:overworld survival
+sleep 5
+> clear pba
+> effect clear pba
+> pbot vulnerable pba on
+# the bucket bursts from the item's right-click event (ItemEvents.rightClicked), which only hand=client sends; the bot looks down at the floor
+> tp pba 5010.5 -60 5650.5 0 90
+> cdevtest use 5010 -61 5650 as=pba held=creativebrewing:lingering_potion_bucket{Potion:'minecraft:swiftness'} face=up hand=client
+> tp pba 5010.5 -60 5650.5
+sleep 4
+> cdevtest player pba
+expect name=pba effects=\S*minecraft:speed:0:4[0-3]\d\d\b
+# PB-10 dispenser
+> setblock 5020 -60 5650 minecraft:dispenser[facing=south]{Items:[{Slot:0b,id:"creativebrewing:lingering_potion_bucket",Count:1b,tag:{Potion:"minecraft:poison"}}]}
+> setblock 5020 -60 5649 minecraft:redstone_block
+sleep 1
+> cdevtest entities 5020 -60 5652 4
+> cdevtest inv 5020 -60 5650
+expect by_type=\S*area_effect_cloud
+expect verb=inv slot=0 item="?minecraft:bucket\*1
+> setblock 5020 -60 5649 minecraft:air
+> pbot remove pba
+reject (\[cdevtest\] .*(done=0|error=)|Unknown (item|block|block type|entity)|Incorrect argument for command|Unknown or incomplete command|That position is not loaded|No player was found)
+
+## SQ-W2G-01 | Nether portal: only Flint and Terrasteel lights it; flint and steel and fire charges turn the frame to crying obsidian
+@group A
+@commands six frames: Flint and Terrasteel and flint and steel (both axes each), a fire charge by hand and from a dispenser
+@pass 6 Immersive Portals blocks and a portal entity for 1 durability; 10 crying obsidian for every ordinary fire
+@fails `PortalFailureHandler`, `IPNetherPortalBridge` or the Dark Fire block
+@jars creativemagic
+@reviewed 2026-12-04
+@from NP-01 NP-02 NP-03 NP-04
+pace 0.3
+> gamerule naturalRegeneration false
+> gamerule doMobSpawning false
+> gamerule doDaylightCycle false
+> weather clear 1000000
+> forceload add 5000 5704 5031 5735
+> forceload add 9016 5704 9031 5735
+sleep 3
+> pbot spawn npa 5002.5 -60 5712.5 minecraft:overworld survival
+sleep 5
+> clear npa
+> effect clear npa
+> pbot vulnerable npa on
+> fill 5002 -60 5718 5005 -56 5718 minecraft:obsidian
+> fill 5003 -59 5718 5004 -57 5718 minecraft:air
+> fill 5010 -60 5718 5013 -56 5718 minecraft:obsidian
+> fill 5011 -59 5718 5012 -57 5718 minecraft:air
+> fill 5018 -60 5718 5021 -56 5718 minecraft:obsidian
+> fill 5019 -59 5718 5020 -57 5718 minecraft:air
+> fill 5026 -60 5716 5026 -56 5719 minecraft:obsidian
+> fill 5026 -59 5717 5026 -57 5718 minecraft:air
+> fill 5010 -60 5728 5013 -56 5728 minecraft:obsidian
+> fill 5011 -59 5728 5012 -57 5728 minecraft:air
+> fill 9026 -60 5716 9026 -56 5719 minecraft:obsidian
+> fill 9026 -59 5717 9026 -57 5718 minecraft:air
+# NP-03. With Immersive Portals the portal is its own block and entity, not minecraft:nether_portal (nether_portal.md 3).
+# It stands only once the Nether side is generated: lit first, checked at the end
+> tp npa 5003.5 -60 5720.5
+> cdevtest use 5003 -60 5718 as=npa held=creativemagic:flint_and_terrasteel face=up
+expect creativemagic:flint_and_terrasteel\S*Damage:1
+# NP-01 flint and steel
+> tp npa 5011.5 -60 5720.5
+> cdevtest use 5011 -60 5718 as=npa held=minecraft:flint_and_steel face=up
+sleep 1
+> cdevtest count 5010 -60 5718 5013 -56 5718 minecraft:crying_obsidian
+> execute if block 5010 -58 5718 minecraft:crying_obsidian run say W2NP flint_ruins
+expect \] W2NP flint_ruins\s*$
+# NP-04 the other axis, flint and steel
+> tp npa 5028.5 -60 5717.5
+> cdevtest use 5026 -60 5717 as=npa held=minecraft:flint_and_steel face=up
+sleep 1
+> cdevtest count 5026 -60 5716 5026 -56 5719 minecraft:crying_obsidian
+> execute if block 5026 -58 5716 minecraft:crying_obsidian run say W2NP flint_z_ruins
+expect \] W2NP flint_z_ruins\s*$
+# NP-02 a fire charge by hand
+> tp npa 5011.5 -60 5730.5
+> cdevtest use 5011 -60 5728 as=npa held=minecraft:fire_charge face=up
+sleep 1
+> cdevtest count 5010 -60 5728 5013 -56 5728 minecraft:crying_obsidian
+> execute if block 5010 -58 5728 minecraft:crying_obsidian run say W2NP charge_ruins
+expect \] W2NP charge_ruins\s*$
+# NP-02 a dispenser firing a fire charge through the frame at a stone behind it (layout of r1113 SQ-IP-01). Not flint and
+# steel: Tinted Campfires replaces that dispenser behavior and throws the item out
+> setblock 5019 -59 5717 minecraft:stone
+> setblock 5019 -59 5719 minecraft:dispenser[facing=north]{Items:[{Slot:0b,id:"minecraft:fire_charge",Count:1b}]}
+> setblock 5019 -59 5720 minecraft:redstone_block
+sleep 3
+> cdevtest inv 5019 -59 5719
+> cdevtest count 5018 -60 5718 5021 -56 5718 minecraft:crying_obsidian
+> execute if block 5018 -58 5718 minecraft:crying_obsidian run say W2NP dispenser_ruins
+expect \] W2NP dispenser_ruins\s*$
+# the four ruined frames: every frame block except the corners
+count verb=count block=minecraft:crying_obsidian n=10\b == 4
+# NP-04 the other axis, Flint and Terrasteel. This frame stands far off: next to NP-03 the Nether region file exists by now
+# and Immersive Portals first generates every chunk within its 128 block frame search
+> tp npa 9028.5 -60 5717.5
+sleep 2
+> cdevtest use 9026 -60 5717 as=npa held=creativemagic:flint_and_terrasteel face=up
+sleep 25
+> cdevtest count 5002 -60 5718 5005 -56 5718 imm_ptl_core:nether_portal_block
+> cdevtest count 9026 -60 5716 9026 -56 5719 imm_ptl_core:nether_portal_block
+count verb=count block=imm_ptl_core:nether_portal_block n=6\b == 2
+> execute if entity @e[type=imm_ptl_core:nether_portal_new,x=5004,y=-58,z=5718,distance=..4] run say W2NP portal_x
+> execute if entity @e[type=imm_ptl_core:nether_portal_new,x=9026,y=-58,z=5718,distance=..4] run say W2NP portal_z
+expect \] W2NP portal_x\s*$
+expect \] W2NP portal_z\s*$
+> fill 5002 -60 5716 5028 -55 5720 minecraft:air
+> fill 5010 -60 5728 5013 -56 5728 minecraft:air
+> fill 9026 -60 5716 9026 -56 5719 minecraft:air
+> pbot remove npa
+reject (\[cdevtest\] .*(done=0|error=)|Unknown (item|block|block type|entity)|Incorrect argument for command|Unknown or incomplete command|That position is not loaded|No player was found)
+
+## SQ-W2G-02 | Nether portal: open frame, 23 x 23 frame, Dark Fire on the floor and on a wall
+@group A
+@commands an open frame with flint and steel, a big frame and loose Dark Fire
+@pass the open frame keeps its obsidian; 441 portal blocks; Dark Fire stays until its wall is broken
+@fails the Dark Fire block
+@jars creativemagic
+@reviewed 2026-12-03
+@from NP-07 NP-08 NP-09 NP-10
+pace 0.3
+> gamerule naturalRegeneration false
+> gamerule doMobSpawning false
+> gamerule doDaylightCycle false
+> weather clear 1000000
+> forceload add 5000 5768 5031 5799
+sleep 1
+> pbot spawn npb 5002.5 -60 5776.5 minecraft:overworld survival
+sleep 5
+> clear npb
+> effect clear npb
+> pbot vulnerable npb on
+# NP-08 a frame with one block missing
+> fill 5002 -60 5782 5005 -56 5782 minecraft:obsidian
+> fill 5003 -59 5782 5004 -57 5782 minecraft:air
+> setblock 5002 -58 5782 minecraft:air
+> tp npb 5003.5 -60 5784.5
+> cdevtest use 5003 -60 5782 as=npb held=minecraft:flint_and_steel face=up
+sleep 1
+> cdevtest count 5002 -60 5782 5005 -56 5782 minecraft:crying_obsidian
+expect verb=count block=minecraft:crying_obsidian n=0\b
+# NP-07 a 23 x 23 frame
+> fill 5008 -60 5788 5030 -38 5788 minecraft:obsidian
+> fill 5009 -59 5788 5029 -39 5788 minecraft:air
+> tp npb 5010.5 -60 5790.5
+> cdevtest use 5010 -60 5788 as=npb held=creativemagic:flint_and_terrasteel face=up
+> cdevtest count 5008 -60 5788 5030 -38 5788 minecraft:nether_portal
+expect verb=count block=minecraft:nether_portal n=441\b
+# NP-09, NP-10 Dark Fire on dirt stays, on a wall it goes with the wall
+> tp npb 5020.5 -60 5774.5
+> cdevtest use 5020 -61 5772 as=npb held=creativemagic:flint_and_terrasteel face=up
+> setblock 5024 -59 5772 minecraft:stone
+> tp npb 5024.5 -60 5775.5
+> cdevtest use 5024 -59 5772 as=npb held=creativemagic:flint_and_terrasteel face=south
+sleep 4
+> execute if block 5020 -60 5772 creativemagic:dark_fire run say W2NPB floor_fire
+> execute if block 5024 -59 5773 creativemagic:dark_fire run say W2NPB wall_fire
+> setblock 5024 -59 5772 minecraft:air
+sleep 1
+> execute if block 5024 -59 5773 creativemagic:dark_fire run say W2NPB wall_fire_left
+expect \] W2NPB floor_fire
+expect \] W2NPB wall_fire\s*$
+reject \] W2NPB wall_fire_left
+> fill 5008 -60 5788 5030 -38 5788 minecraft:air
+> fill 5002 -60 5772 5024 -56 5782 minecraft:air
+> pbot remove npb
+reject (\[cdevtest\] .*(done=0|error=)|Unknown (item|block|block type|entity)|Incorrect argument for command|Unknown or incomplete command|That position is not loaded|No player was found)
+
+## SQ-W2G-03 | Crop soils: tobacco, cabbage, nether wart, sugar cane and corn plant and are refused as documented
+@group A
+@commands each seed used on each soil
+@pass planted on the listed soils only
+@fails the crop soil tags or the soil mixins
+@jars creativedelight
+@reviewed 2026-12-03
+@from CR-01 CR-08 CR-14 CR-19 CR-32
+pace 0.3
+> gamerule naturalRegeneration false
+> gamerule doMobSpawning false
+> gamerule doDaylightCycle false
+> weather clear 1000000
+> forceload add 5000 5832 5031 5863
+sleep 1
+# CR-01 the_dirty_stuff:tobacco_seeds
+> setblock 5003 -61 5835 minecraft:farmland[moisture=7]
+> setblock 5003 -60 5835 minecraft:air
+> cdevtest use 5003 -61 5835 held=the_dirty_stuff:tobacco_seeds face=up stand=5003,-60,5837
+> execute unless block 5003 -60 5835 minecraft:air run say W2C CR-01_F
+> setblock 5006 -61 5835 farmersdelight:rich_soil_farmland[moisture=7]
+> setblock 5006 -60 5835 minecraft:air
+> cdevtest use 5006 -61 5835 held=the_dirty_stuff:tobacco_seeds face=up stand=5006,-60,5837
+> execute unless block 5006 -60 5835 minecraft:air run say W2C CR-01_RF
+> setblock 5009 -61 5835 immersive_weathering:mulch_block
+> setblock 5009 -60 5835 minecraft:air
+> cdevtest use 5009 -61 5835 held=the_dirty_stuff:tobacco_seeds face=up stand=5009,-60,5837
+> execute unless block 5009 -60 5835 minecraft:air run say W2C CR-01_M
+> setblock 5012 -61 5835 farmersdelight:rich_soil
+> setblock 5012 -60 5835 minecraft:air
+> cdevtest use 5012 -61 5835 held=the_dirty_stuff:tobacco_seeds face=up stand=5012,-60,5837
+> execute unless block 5012 -60 5835 minecraft:air run say W2C CR-01_R
+> setblock 5015 -61 5835 minecraft:dirt
+> setblock 5015 -60 5835 minecraft:air
+> cdevtest use 5015 -61 5835 held=the_dirty_stuff:tobacco_seeds face=up stand=5015,-60,5837
+> execute unless block 5015 -60 5835 minecraft:air run say W2C CR-01_D
+# CR-08 farmersdelight:cabbage_seeds
+> setblock 5003 -61 5840 farmersdelight:rich_soil_farmland[moisture=7]
+> setblock 5003 -60 5840 minecraft:air
+> cdevtest use 5003 -61 5840 held=farmersdelight:cabbage_seeds face=up stand=5003,-60,5842
+> execute unless block 5003 -60 5840 minecraft:air run say W2C CR-08_RF
+> setblock 5006 -61 5840 immersive_weathering:mulch_block
+> setblock 5006 -60 5840 minecraft:air
+> cdevtest use 5006 -61 5840 held=farmersdelight:cabbage_seeds face=up stand=5006,-60,5842
+> execute unless block 5006 -60 5840 minecraft:air run say W2C CR-08_M
+> setblock 5009 -61 5840 farmersdelight:rich_soil
+> setblock 5009 -60 5840 minecraft:air
+> cdevtest use 5009 -61 5840 held=farmersdelight:cabbage_seeds face=up stand=5009,-60,5842
+> execute unless block 5009 -60 5840 minecraft:air run say W2C CR-08_R
+# CR-14 minecraft:nether_wart
+> setblock 5003 -61 5845 immersive_weathering:nulch_block
+> setblock 5003 -60 5845 minecraft:air
+> cdevtest use 5003 -61 5845 held=minecraft:nether_wart face=up stand=5003,-60,5847
+> execute unless block 5003 -60 5845 minecraft:air run say W2C CR-14_N
+> setblock 5006 -61 5845 immersive_weathering:mulch_block
+> setblock 5006 -60 5845 minecraft:air
+> cdevtest use 5006 -61 5845 held=minecraft:nether_wart face=up stand=5006,-60,5847
+> execute unless block 5006 -60 5845 minecraft:air run say W2C CR-14_M
+# CR-19 minecraft:sugar_cane
+> setblock 5003 -61 5850 farmersdelight:rich_soil
+> setblock 5003 -60 5850 minecraft:air
+> cdevtest use 5003 -61 5850 held=minecraft:sugar_cane face=up stand=5003,-60,5852
+> execute unless block 5003 -60 5850 minecraft:air run say W2C CR-19_R
+> setblock 5006 -61 5850 immersive_weathering:mulch_block
+> setblock 5006 -60 5850 minecraft:air
+> cdevtest use 5006 -61 5850 held=minecraft:sugar_cane face=up stand=5006,-60,5852
+> execute unless block 5006 -60 5850 minecraft:air run say W2C CR-19_M
+> setblock 5009 -61 5850 minecraft:dirt
+> setblock 5009 -60 5850 minecraft:air
+> cdevtest use 5009 -61 5850 held=minecraft:sugar_cane face=up stand=5009,-60,5852
+> execute unless block 5009 -60 5850 minecraft:air run say W2C CR-19_D
+# CR-32 corn_delight:corn_seeds
+> setblock 5003 -61 5855 minecraft:farmland[moisture=7]
+> setblock 5003 -60 5855 minecraft:air
+> cdevtest use 5003 -61 5855 held=corn_delight:corn_seeds face=up stand=5003,-60,5857
+> execute unless block 5003 -60 5855 minecraft:air run say W2C CR-32_F
+> setblock 5006 -61 5855 farmersdelight:rich_soil_farmland[moisture=7]
+> setblock 5006 -60 5855 minecraft:air
+> cdevtest use 5006 -61 5855 held=corn_delight:corn_seeds face=up stand=5006,-60,5857
+> execute unless block 5006 -60 5855 minecraft:air run say W2C CR-32_RF
+> setblock 5009 -61 5855 immersive_weathering:mulch_block
+> setblock 5009 -60 5855 minecraft:air
+> cdevtest use 5009 -61 5855 held=corn_delight:corn_seeds face=up stand=5009,-60,5857
+> execute unless block 5009 -60 5855 minecraft:air run say W2C CR-32_M
+> setblock 5012 -61 5855 minecraft:dirt
+> setblock 5012 -60 5855 minecraft:air
+> cdevtest use 5012 -61 5855 held=corn_delight:corn_seeds face=up stand=5012,-60,5857
+> execute unless block 5012 -60 5855 minecraft:air run say W2C CR-32_D
+> setblock 5015 -61 5855 farmersdelight:rich_soil
+> setblock 5015 -60 5855 minecraft:air
+> cdevtest use 5015 -61 5855 held=corn_delight:corn_seeds face=up stand=5015,-60,5857
+> execute unless block 5015 -60 5855 minecraft:air run say W2C CR-32_R
+expect \] W2C CR-01_F\s*$
+expect \] W2C CR-01_RF\s*$
+expect \] W2C CR-01_M\s*$
+reject \] W2C CR-01_R\s*$
+reject \] W2C CR-01_D\s*$
+expect \] W2C CR-08_RF\s*$
+expect \] W2C CR-08_M\s*$
+reject \] W2C CR-08_R\s*$
+expect \] W2C CR-14_N\s*$
+reject \] W2C CR-14_M\s*$
+expect \] W2C CR-19_R\s*$
+expect \] W2C CR-19_M\s*$
+reject \] W2C CR-19_D\s*$
+expect \] W2C CR-32_F\s*$
+expect \] W2C CR-32_RF\s*$
+expect \] W2C CR-32_M\s*$
+reject \] W2C CR-32_D\s*$
+reject \] W2C CR-32_R\s*$
+reject (\[cdevtest\] .*(done=0|error=)|Unknown (item|block|block type|entity)|Incorrect argument for command|Unknown or incomplete command|That position is not loaded|No player was found)
+
+## SQ-W2G-04 | Hoe area break: 1, 4, 9, 16 and 25 wheat for wooden, copper, iron, netherite and dragon hoes
+@group A
+@commands a bot breaks the middle plant of five 9 x 9 wheat fields
+@pass the plants gone match the size of each hoe
+@fails `HoeHarvestArea` or the `hoe_harvest` item tags
+@jars creativedelight
+@reviewed 2026-12-03
+@from CR-07 CR-29
+pace 0.3
+> gamerule naturalRegeneration false
+> gamerule doMobSpawning false
+> gamerule doDaylightCycle false
+> weather clear 1000000
+> forceload add 5000 5896 5031 5927
+sleep 1
+> fill 5000 -61 5896 5031 -61 5927 minecraft:farmland[moisture=7]
+> pbot spawn hoe 5002.5 -60 5925.5 minecraft:overworld survival
+sleep 5
+> clear hoe
+> effect clear hoe
+> pbot vulnerable hoe on
+> fill 5001 -60 5897 5009 -60 5905 minecraft:wheat[age=7]
+> cdevtest break 5005 -60 5901 as=hoe held=minecraft:wooden_hoe
+> cdevtest count 5001 -60 5897 5009 -60 5905 minecraft:wheat
+expect verb=count block=minecraft:wheat n=80\b
+> fill 5011 -60 5897 5019 -60 5905 minecraft:wheat[age=7]
+> cdevtest break 5015 -60 5901 as=hoe held=everythingcopper:copper_hoe
+> cdevtest count 5011 -60 5897 5019 -60 5905 minecraft:wheat
+expect verb=count block=minecraft:wheat n=77\b
+> fill 5021 -60 5897 5029 -60 5905 minecraft:wheat[age=7]
+> setblock 5025 -60 5902 minecraft:wheat[age=3]
+> cdevtest break 5025 -60 5901 as=hoe held=minecraft:iron_hoe
+> cdevtest count 5021 -60 5897 5029 -60 5905 minecraft:wheat
+expect verb=count block=minecraft:wheat n=72\b
+> fill 5001 -60 5908 5009 -60 5916 minecraft:wheat[age=7]
+> cdevtest break 5005 -60 5912 as=hoe held=minecraft:netherite_hoe
+> cdevtest count 5001 -60 5908 5009 -60 5916 minecraft:wheat
+expect verb=count block=minecraft:wheat n=65\b
+> fill 5011 -60 5908 5019 -60 5916 minecraft:wheat[age=7]
+> cdevtest break 5015 -60 5912 as=hoe held=dragonloot:dragon_hoe
+> cdevtest count 5011 -60 5908 5019 -60 5916 minecraft:wheat
+expect verb=count block=minecraft:wheat n=56\b
+> fill 5000 -60 5896 5031 -60 5924 minecraft:air
+> fill 5000 -61 5896 5031 -61 5927 minecraft:grass_block
+> pbot remove hoe
+reject (\[cdevtest\] .*(done=0|error=)|Unknown (item|block|block type|entity)|Incorrect argument for command|Unknown or incomplete command|That position is not loaded|No player was found)
+
+## SQ-W2G-05 | Mooblooms: a fed flower picks its variant; wheat, mooshrooms and Buzzier Bees mooblooms convert nothing
+@group A
+@commands nine cows fed one flower each with `feedChance` 1, then wheat and a mooshroom
+@pass each cow becomes the variant that holds the flower, one flower used
+@fails `CowFeeding` or the variant files
+@jars moremooblooms
+@reviewed 2026-12-03
+@from MB-21 MB-26 MB-29 MB-31 MB-41 MB-80
+pace 0.3
+> gamerule naturalRegeneration false
+> gamerule doMobSpawning false
+> gamerule doDaylightCycle false
+> weather clear 1000000
+> forceload add 5000 5960 5031 5991
+sleep 1
+> pbot spawn mfb 5002.5 -60 5972.5 minecraft:overworld survival
+sleep 5
+> clear mfb
+> effect clear mfb
+> pbot vulnerable mfb on
+> pbot pickup mfb off
+> summon minecraft:cow 5002.5 -60 5968.5 {NoAI:1b,PersistenceRequired:1b}
+> summon minecraft:cow 5005.5 -60 5968.5 {NoAI:1b,PersistenceRequired:1b}
+> summon minecraft:cow 5008.5 -60 5968.5 {NoAI:1b,PersistenceRequired:1b}
+> summon minecraft:cow 5011.5 -60 5968.5 {NoAI:1b,PersistenceRequired:1b}
+> summon minecraft:cow 5014.5 -60 5968.5 {NoAI:1b,PersistenceRequired:1b}
+> summon minecraft:cow 5017.5 -60 5968.5 {NoAI:1b,PersistenceRequired:1b}
+> summon minecraft:cow 5020.5 -60 5968.5 {NoAI:1b,PersistenceRequired:1b}
+> summon minecraft:cow 5023.5 -60 5968.5 {NoAI:1b,PersistenceRequired:1b}
+> summon minecraft:cow 5026.5 -60 5968.5 {NoAI:1b,PersistenceRequired:1b}
+sleep 1
+> pbot inv mfb clear
+> pbot inv mfb set 0 minecraft:lily_of_the_valley 2
+> pbot inv mfb select 0
+> tp mfb 5002.5 -60 5970.5
+> pbot interact mfb @e[type=minecraft:cow,x=5002.5,y=-60,z=5968.5,distance=..1,limit=1]
+> execute if entity @e[type=moremooblooms:moobloom,x=5002.5,y=-60,z=5968.5,distance=..1,nbt={Variant:"moremooblooms:lilybloom"}] run say W2M lily_of_the_valley
+> pbot inv mfb clear
+> pbot inv mfb set 0 minecraft:white_tulip 2
+> pbot inv mfb select 0
+> tp mfb 5005.5 -60 5970.5
+> pbot interact mfb @e[type=minecraft:cow,x=5005.5,y=-60,z=5968.5,distance=..1,limit=1]
+> execute if entity @e[type=moremooblooms:moobloom,x=5005.5,y=-60,z=5968.5,distance=..1,nbt={Variant:"moremooblooms:lilybloom"}] run say W2M white_tulip
+> pbot inv mfb clear
+> pbot inv mfb set 0 minecraft:allium 2
+> pbot inv mfb select 0
+> tp mfb 5008.5 -60 5970.5
+> pbot interact mfb @e[type=minecraft:cow,x=5008.5,y=-60,z=5968.5,distance=..1,limit=1]
+> execute if entity @e[type=moremooblooms:moobloom,x=5008.5,y=-60,z=5968.5,distance=..1,nbt={Variant:"moremooblooms:onionbloom"}] run say W2M allium
+> pbot inv mfb clear
+> pbot inv mfb set 0 minecraft:azure_bluet 2
+> pbot inv mfb select 0
+> tp mfb 5011.5 -60 5970.5
+> pbot interact mfb @e[type=minecraft:cow,x=5011.5,y=-60,z=5968.5,distance=..1,limit=1]
+> execute if entity @e[type=moremooblooms:moobloom,x=5011.5,y=-60,z=5968.5,distance=..1,nbt={Variant:"moremooblooms:oxeyebloom"}] run say W2M azure_bluet
+> pbot inv mfb clear
+> pbot inv mfb set 0 minecraft:oxeye_daisy 2
+> pbot inv mfb select 0
+> tp mfb 5014.5 -60 5970.5
+> pbot interact mfb @e[type=minecraft:cow,x=5014.5,y=-60,z=5968.5,distance=..1,limit=1]
+> execute if entity @e[type=moremooblooms:moobloom,x=5014.5,y=-60,z=5968.5,distance=..1,nbt={Variant:"moremooblooms:oxeyebloom"}] run say W2M oxeye_daisy
+> pbot inv mfb clear
+> pbot inv mfb set 0 minecraft:poppy 2
+> pbot inv mfb select 0
+> tp mfb 5017.5 -60 5970.5
+> pbot interact mfb @e[type=minecraft:cow,x=5017.5,y=-60,z=5968.5,distance=..1,limit=1]
+> execute if entity @e[type=moremooblooms:moobloom,x=5017.5,y=-60,z=5968.5,distance=..1,nbt={Variant:"moremooblooms:rosebloom"}] run say W2M poppy
+> pbot inv mfb clear
+> pbot inv mfb set 0 minecraft:red_tulip 2
+> pbot inv mfb select 0
+> tp mfb 5020.5 -60 5970.5
+> pbot interact mfb @e[type=minecraft:cow,x=5020.5,y=-60,z=5968.5,distance=..1,limit=1]
+> execute if entity @e[type=moremooblooms:moobloom,x=5020.5,y=-60,z=5968.5,distance=..1,nbt={Variant:"moremooblooms:rosebloom"}] run say W2M red_tulip
+> pbot inv mfb clear
+> pbot inv mfb set 0 minecraft:orange_tulip 2
+> pbot inv mfb select 0
+> tp mfb 5023.5 -60 5970.5
+> pbot interact mfb @e[type=minecraft:cow,x=5023.5,y=-60,z=5968.5,distance=..1,limit=1]
+> execute if entity @e[type=moremooblooms:moobloom,x=5023.5,y=-60,z=5968.5,distance=..1,nbt={Variant:"moremooblooms:sunbloom"}] run say W2M orange_tulip
+> pbot inv mfb clear
+> pbot inv mfb set 0 minecraft:wither_rose 2
+> pbot inv mfb select 0
+> tp mfb 5026.5 -60 5970.5
+> pbot interact mfb @e[type=minecraft:cow,x=5026.5,y=-60,z=5968.5,distance=..1,limit=1]
+> execute if entity @e[type=moremooblooms:moobloom,x=5026.5,y=-60,z=5968.5,distance=..1,nbt={Variant:"moremooblooms:witherbloom"}] run say W2M wither_rose
+expect \] W2M lily_of_the_valley\s*$
+expect \] W2M white_tulip\s*$
+expect \] W2M allium\s*$
+expect \] W2M azure_bluet\s*$
+expect \] W2M oxeye_daisy\s*$
+expect \] W2M poppy\s*$
+expect \] W2M red_tulip\s*$
+expect \] W2M orange_tulip\s*$
+expect \] W2M wither_rose\s*$
+# MB-29 one flower used per try
+> pbot inv mfb get
+expect minecraft:wither_rose\*1\b
+# MB-31 wheat converts nothing; a poppy on a mooshroom neither
+> summon minecraft:cow 5008.5 -60 5980.5 {NoAI:1b,PersistenceRequired:1b,Tags:["w2mw"]}
+> summon minecraft:mooshroom 5014.5 -60 5980.5 {NoAI:1b,PersistenceRequired:1b,Tags:["w2mm"]}
+> pbot inv mfb clear
+> pbot inv mfb set 0 minecraft:wheat 2
+> pbot interact mfb @e[tag=w2mw,limit=1]
+> pbot inv mfb set 0 minecraft:poppy 2
+> pbot interact mfb @e[tag=w2mm,limit=1]
+> execute if entity @e[type=minecraft:cow,tag=w2mw] if entity @e[type=minecraft:mooshroom,tag=w2mm] run say W2M no_conversion
+expect \] W2M no_conversion
+# MB-41 a summoned cow stays a cow (the cows above); MB-26 no sunny aura
+sleep 3
+> cdevtest player mfb
+reject name=mfb effects=\S*buzzier_bees:sunny
+# MB-21 the Buzzier Bees moobloom is removed
+> summon buzzier_bees:moobloom 5020.5 -60 5980.5
+sleep 2
+> execute if entity @e[type=buzzier_bees:moobloom] run say W2M bb_left
+reject \] W2M bb_left
+> kill @e[type=moremooblooms:moobloom]
+> kill @e[type=minecraft:cow,x=5014,y=-60,z=5974,distance=..24]
+> kill @e[type=minecraft:mooshroom]
+> pbot remove mfb
+reject (\[cdevtest\] .*(done=0|error=)|Unknown (item|block|block type|entity)|Incorrect argument for command|Unknown or incomplete command|That position is not loaded|No player was found)
+
+## SQ-W2G-06 | Keg heat: lit campfires and a lit furnace warm it, an unlit furnace and an empty Blaze Burner do not
+@group A
+@commands Jerky (needs a warm Keg) in four Kegs
+@pass FermentTime above 0 only beside the lit blocks
+@fails `BnCHeatSources`; the fed Blaze Burner half is not covered
+@jars creativebrewing
+@reviewed 2026-12-03
+@from AL-12 AL-73
+pace 0.3
+> gamerule naturalRegeneration false
+> gamerule doMobSpawning false
+> gamerule doDaylightCycle false
+> weather clear 1000000
+> forceload add 5000 6024 5031 6055
+sleep 1
+> setblock 5005 -60 6032 minecraft:campfire[lit=true]
+> setblock 5012 -60 6032 minecraft:furnace[lit=false]
+> setblock 5021 -60 6032 minecraft:furnace[lit=true]
+> setblock 5028 -60 6032 create:blaze_burner[blaze=none]
+> setblock 5004 -60 6032 brewinandchewin:keg{Inventory:{Size:9,Items:[{Slot:0,id:"minecraft:beef",Count:4b},{Slot:1,id:"minecraft:beef",Count:4b},{Slot:2,id:"minecraft:beef",Count:4b}]}}
+> setblock 5011 -60 6032 brewinandchewin:keg{Inventory:{Size:9,Items:[{Slot:0,id:"minecraft:beef",Count:4b},{Slot:1,id:"minecraft:beef",Count:4b},{Slot:2,id:"minecraft:beef",Count:4b}]}}
+> setblock 5020 -60 6032 brewinandchewin:keg{Inventory:{Size:9,Items:[{Slot:0,id:"minecraft:beef",Count:4b},{Slot:1,id:"minecraft:beef",Count:4b},{Slot:2,id:"minecraft:beef",Count:4b}]}}
+> setblock 5027 -60 6032 brewinandchewin:keg{Inventory:{Size:9,Items:[{Slot:0,id:"minecraft:beef",Count:4b},{Slot:1,id:"minecraft:beef",Count:4b},{Slot:2,id:"minecraft:beef",Count:4b}]}}
+sleep 12
+> data get block 5004 -60 6032 FermentTime
+> data get block 5011 -60 6032 FermentTime
+> data get block 5020 -60 6032 FermentTime
+> data get block 5027 -60 6032 FermentTime
+expect 5004, -60, 6032 has the following block data: [1-9]
+expect 5011, -60, 6032 has the following block data: 0$
+expect 5020, -60, 6032 has the following block data: [1-9]
+expect 5027, -60, 6032 has the following block data: 0$
+> fill 5003 -60 6030 5029 -60 6033 minecraft:air
+reject (\[cdevtest\] .*(done=0|error=)|Unknown (item|block|block type|entity)|Incorrect argument for command|Unknown or incomplete command|That position is not loaded|No player was found)
+
+## SQ-W2G-07 | Alcohol: beer stacks Tipsy, Tipsy X brings no nausea or poison, stout gives Resistance II, zombies stay sober
+@group A
+@commands bots drink two beers and one Steel Toe Stout; Tipsy X and Intoxication by command
+@pass Tipsy II; Resistance II for 90 s; no nausea; no Intoxication on the zombie
+@fails the drink effects of Creative Brewing
+@jars creativebrewing
+@reviewed 2026-12-03
+@from AL-18 AL-19 AL-29 AL-58
+pace 0.3
+> gamerule naturalRegeneration false
+> gamerule doMobSpawning false
+> gamerule doDaylightCycle false
+> weather clear 1000000
+> forceload add 5000 6088 5031 6119
+sleep 1
+> pbot spawn tip 5002.5 -60 6096.5 minecraft:overworld survival
+> pbot spawn tiq 5006.5 -60 6096.5 minecraft:overworld survival
+> pbot spawn sts 5010.5 -60 6096.5 minecraft:overworld survival
+sleep 5
+> clear tip
+> effect clear tip
+> pbot vulnerable tip on
+> clear tiq
+> effect clear tiq
+> pbot vulnerable tiq on
+> clear sts
+> effect clear sts
+> pbot vulnerable sts on
+> pbot inv tip set 0 brewinandchewin:beer 2
+> pbot inv tip select 0
+> pbot eat tip main
+sleep 3
+> cdevtest player tip
+> pbot eat tip main
+sleep 3
+> cdevtest player tip
+expect name=tip effects=\S*brewinandchewin:tipsy:1\b
+# AL-58
+> pbot inv sts set 0 brewinandchewin:steel_toe_stout 1
+> pbot inv sts select 0
+> pbot eat sts main
+sleep 3
+> cdevtest player sts
+expect name=sts effects=\S*minecraft:resistance:1:1[67]\d\d\b
+# AL-19 Tipsy X
+> effect give tiq brewinandchewin:tipsy 60 9
+sleep 5
+> cdevtest player tiq
+expect name=tiq effects=\S*brewinandchewin:tipsy:9
+reject name=tiq effects=\S*minecraft:(nausea|poison)
+# AL-29 undead immune
+> summon minecraft:zombie 5020.5 -60 6108.5 {NoAI:1b,PersistenceRequired:1b,Tags:["w2zi"]}
+> effect give @e[tag=w2zi,limit=1] brewinandchewin:intoxication 60 0
+> execute if entity @e[tag=w2zi,nbt={ActiveEffects:[{"forge:id":"brewinandchewin:intoxication"}]}] run say W2A zombie_drunk
+reject \] W2A zombie_drunk
+> kill @e[tag=w2zi]
+> pbot remove tip
+> pbot remove tiq
+> pbot remove sts
+reject (\[cdevtest\] .*(done=0|error=)|Unknown (item|block|block type|entity)|Incorrect argument for command|Unknown or incomplete command|That position is not loaded|No player was found)
+
+## SQ-W2G-08 | Wandering Trader: removed stock never shows, delivery agreements and golden foods do
+@group A
+@commands `/ztrades wandering 0 80` (80 fresh traders)
+@pass no removed mod items; agreements at 6 and 12 emeralds; golden food at 6, its can at 12
+@fails the wandering trader pools
+@jars creativecommon
+@reviewed 2026-12-03
+@from WT-12 WT-13 WT-14
+pace 0.3
+> gamerule naturalRegeneration false
+> gamerule doMobSpawning false
+> gamerule doDaylightCycle false
+> weather clear 1000000
+> forceload add 5000 6152 5031 6183
+sleep 1
+> ztrades wandering 0 80
+sleep 3
+# WT-12
+reject \[ztrades\] wandering.*(computercraft:|advancedperipherals:|lightmanscurrency:|-> \d+ (minecraft:glowstone|\S*:(sunstone|moonstone)\b))
+# WT-13
+expect \[ztrades\] wandering.* 6 minecraft:emerald -> 1 wares:sealed_delivery_agreement
+expect \[ztrades\] wandering.*12 minecraft:emerald -> 1 wares:sealed_delivery_agreement
+# WT-14
+expect \[ztrades\] wandering.* 6 minecraft:emerald -> 1 \S*(golden|gilded)\S*
+expect \[ztrades\] wandering.*12 minecraft:emerald -> 1 \S*canned_\S*gold\S*
+reject (\[cdevtest\] .*(done=0|error=)|Unknown (item|block|block type|entity)|Incorrect argument for command|Unknown or incomplete command|That position is not loaded|No player was found)
+
+## SQ-W2G-09 | Soap: stained glass turns clear, a toolbox and a valve handle white, Botania flowers stay
+@group A
+@commands a bot uses soap on placed blocks
+@pass the uncolored block of each family; the flower is unchanged
+@fails the in-world dyeing rules
+@jars creativecompat
+@reviewed 2026-12-03
+@from DY-05 DY-10 DY-12
+pace 0.3
+> gamerule naturalRegeneration false
+> gamerule doMobSpawning false
+> gamerule doDaylightCycle false
+> weather clear 1000000
+> forceload add 5000 6216 5031 6247
+sleep 1
+> pbot spawn dya 5002.5 -60 6224.5 minecraft:overworld survival
+sleep 5
+> clear dya
+> effect clear dya
+> pbot vulnerable dya on
+# DY-10
+> setblock 5003 -60 6230 createframed:red_stained_framed_glass
+> tp dya 5003.5 -60 6232.5
+> cdevtest use 5003 -60 6230 as=dya held=supplementaries:soap face=up
+> execute if block 5003 -60 6230 create:framed_glass run say W2D red_stained_framed_glass
+# DY-10
+> setblock 5007 -60 6230 minecraft:red_stained_glass
+> tp dya 5007.5 -60 6232.5
+> cdevtest use 5007 -60 6230 as=dya held=supplementaries:soap face=up
+> execute if block 5007 -60 6230 minecraft:glass run say W2D red_stained_glass
+# DY-10
+> setblock 5011 -60 6230 quark:red_framed_glass
+> tp dya 5011.5 -60 6232.5
+> cdevtest use 5011 -60 6230 as=dya held=supplementaries:soap face=up
+> execute if block 5011 -60 6230 quark:framed_glass run say W2D red_framed_glass
+# DY-05
+> setblock 5015 -60 6230 create:brown_toolbox
+> tp dya 5015.5 -60 6232.5
+> cdevtest use 5015 -60 6230 as=dya held=supplementaries:soap face=up
+> execute if block 5015 -60 6230 create:white_toolbox run say W2D brown_toolbox
+# DY-05
+> setblock 5019 -60 6230 create:red_valve_handle
+> tp dya 5019.5 -60 6232.5
+> cdevtest use 5019 -60 6230 as=dya held=supplementaries:soap face=up
+> execute if block 5019 -60 6230 create:white_valve_handle run say W2D red_valve_handle
+expect \] W2D red_stained_framed_glass\s*$
+expect \] W2D red_stained_glass\s*$
+expect \] W2D red_framed_glass\s*$
+expect \] W2D brown_toolbox\s*$
+expect \] W2D red_valve_handle\s*$
+# DY-12 a Botania flower takes neither
+> setblock 5025 -60 6230 botania:red_mystical_flower
+> tp dya 5025.5 -60 6232.5
+> cdevtest use 5025 -60 6230 as=dya held=minecraft:blue_dye face=up
+> tp dya 5025.5 -60 6232.5
+> cdevtest use 5025 -60 6230 as=dya held=supplementaries:soap face=up
+> execute if block 5025 -60 6230 botania:red_mystical_flower run say W2D flower_kept
+expect \] W2D flower_kept
+> fill 5003 -60 6230 5025 -60 6230 minecraft:air
+> pbot remove dya
+reject (\[cdevtest\] .*(done=0|error=)|Unknown (item|block|block type|entity)|Incorrect argument for command|Unknown or incomplete command|That position is not loaded|No player was found)
+
+## SQ-W2G-10 | TNT shrapnel hits mobs 8 blocks out and breaks no blocks; a creeper throws none
+@group A
+@commands one TNT and one creeper among NoAI cows, glass and leaves 10 blocks out
+@pass at least one cow hurt by the TNT, glass and leaves whole, no cow hurt by the creeper
+@fails the TNT shrapnel handler
+@jars creativecompat
+@reviewed 2026-12-03
+@from TN-02 TN-07 TN-09
+pace 0.3
+> gamerule naturalRegeneration false
+> gamerule doMobSpawning false
+> gamerule doDaylightCycle false
+> weather clear 1000000
+> forceload add 5000 6280 5031 6311
+sleep 1
+> fill 5000 -61 6280 5031 -61 6311 minecraft:bedrock
+> setblock 5016 -60 6286 minecraft:glass
+> setblock 5006 -60 6296 minecraft:oak_leaves[persistent=true]
+> summon minecraft:cow 5007.5 -60 6294.5 {NoAI:1b,PersistenceRequired:1b,Health:100f,Attributes:[{Name:"generic.max_health",Base:100}],Tags:["w2tn"]}
+> summon minecraft:cow 5025.5 -60 6296.5 {NoAI:1b,PersistenceRequired:1b,Health:100f,Attributes:[{Name:"generic.max_health",Base:100}],Tags:["w2tn"]}
+> summon minecraft:cow 5014.5 -60 6287.5 {NoAI:1b,PersistenceRequired:1b,Health:100f,Attributes:[{Name:"generic.max_health",Base:100}],Tags:["w2tn"]}
+> summon minecraft:cow 5016.5 -60 6305.5 {NoAI:1b,PersistenceRequired:1b,Health:100f,Attributes:[{Name:"generic.max_health",Base:100}],Tags:["w2tn"]}
+> summon minecraft:cow 5009.5 -60 6289.5 {NoAI:1b,PersistenceRequired:1b,Health:100f,Attributes:[{Name:"generic.max_health",Base:100}],Tags:["w2tn"]}
+> summon minecraft:cow 5023.5 -60 6303.5 {NoAI:1b,PersistenceRequired:1b,Health:100f,Attributes:[{Name:"generic.max_health",Base:100}],Tags:["w2tn"]}
+> summon minecraft:tnt 5016.5 -60 6296.5 {Fuse:20s}
+sleep 5
+> cdevtest entities 5016 -60 6296 12 type=minecraft:cow
+count verb=entities type=minecraft:cow .*health=(?!100 )\S+ >= 1
+> execute if block 5016 -60 6286 minecraft:glass if block 5006 -60 6296 minecraft:oak_leaves run say W2T blocks_whole
+expect \] W2T blocks_whole
+> kill @e[tag=w2tn]
+# TN-07 a creeper throws none: cows at 10 blocks, outside its blast
+> summon minecraft:cow 5006.5 -60 6296.5 {NoAI:1b,PersistenceRequired:1b,Tags:["w2tc"]}
+> summon minecraft:cow 5026.5 -60 6296.5 {NoAI:1b,PersistenceRequired:1b,Tags:["w2tc"]}
+> summon minecraft:cow 5016.5 -60 6286.5 {NoAI:1b,PersistenceRequired:1b,Tags:["w2tc"]}
+> summon minecraft:creeper 5016.5 -60 6296.5 {Fuse:10s,ignited:1b}
+sleep 4
+> execute if entity @e[type=minecraft:creeper,x=5016,y=-60,z=6296,distance=..8] run say W2T creeper_left
+reject \] W2T creeper_left
+> execute if entity @e[tag=w2tc,nbt=!{Health:10.0f}] run say W2T creeper_hit
+reject \] W2T creeper_hit
+> kill @e[tag=w2tc]
+> fill 5000 -61 6280 5031 -61 6311 minecraft:grass_block
+reject (\[cdevtest\] .*(done=0|error=)|Unknown (item|block|block type|entity)|Incorrect argument for command|Unknown or incomplete command|That position is not loaded|No player was found)
+
+## SQ-W2G-11 | Monster box: it spawns its wave and stays
+@group A
+@commands a survival bot walks up to a monster box
+@pass mobs around it, the box block still there 15 s later
+@fails the monster box vault mode of Creative Compat
+@jars creativecompat
+@reviewed 2026-12-03
+@from MT-34
+pace 0.3
+> gamerule naturalRegeneration false
+> gamerule doMobSpawning false
+> gamerule doDaylightCycle false
+> weather clear 1000000
+> time set 18000
+> forceload add 5000 6344 5031 6375
+sleep 1
+> pbot spawn mxa 5016.5 -60 6364.5 minecraft:overworld survival
+sleep 5
+> clear mxa
+> effect clear mxa
+> pbot vulnerable mxa on
+> setblock 5016 -60 6360 quark:monster_box
+> tp mxa 5016.5 -60 6362.5
+sleep 5
+> cdevtest entities 5016 -60 6360 12
+count verb=entities type=minecraft:(?!item|player|pig|experience)\S+ >= 1
+sleep 10
+> cdevtest state 5016 -60 6360
+expect verb=state .*state="?quark:monster_box
+> kill @e[type=!minecraft:player,x=5016,y=-60,z=6360,distance=..20]
+> setblock 5016 -60 6360 minecraft:air
+> pbot remove mxa
+reject (\[cdevtest\] .*(done=0|error=)|Unknown (item|block|block type|entity)|Incorrect argument for command|Unknown or incomplete command|That position is not loaded|No player was found)
+
+## SQ-W2G-12 | Item merges: given duplicates turn into the kept item
+@group A
+@commands `/give` of the merged ids to a bot, then its inventory
+@pass the kept item of each merge with the same count
+@fails the swap list of the merges
+@jars creativecommon creativedelight
+@reviewed 2026-12-03
+@from MG-02 MG-25 MG-32 MG-40
+pace 0.3
+> gamerule naturalRegeneration false
+> gamerule doMobSpawning false
+> gamerule doDaylightCycle false
+> weather clear 1000000
+> forceload add 5000 6408 5031 6439
+sleep 1
+> pbot spawn mga 5002.5 -60 6416.5 minecraft:overworld survival
+sleep 5
+> clear mga
+> effect clear mga
+> pbot vulnerable mga on
+> give mga alexsmobs:banana 5
+> give mga farmersrespite:coffee_berries 3
+> give mga farmersrespite:coffee_beans 3
+> give mga farmersrespite:strong_coffee 1
+> give mga farmersrespite:long_coffee 1
+> give mga fruitsdelight:hamimelon_slice 3
+> give mga fruitsdelight:hamimelon_popsicle 1
+> give mga salt:salt 3
+> give mga vintagedelight:salt_block 1
+sleep 3
+> pbot inv mga get
+expect neapolitan:banana\*5
+expect rusticdelight:coffee_beans\*3
+expect rusticdelight:roasted_coffee_beans\*3
+expect rusticdelight:dark_coffee\*1
+expect rusticdelight:coffee\*1
+expect delightful:cantaloupe_slice\*3
+expect delightful:cantaloupe_popsicle\*1
+expect vintagedelight:salt_dust\*3
+expect salt:salt_block\*1
+> pbot remove mga
+reject (\[cdevtest\] .*(done=0|error=)|Unknown (item|block|block type|entity)|Incorrect argument for command|Unknown or incomplete command|That position is not loaded|No player was found)
+
+## SQ-W2G-13 | Grapevines: two-high stem, lattice bone meal, taiga bush on dirt beside grass
+@group A
+@commands a bot places a stem, plants and bone-meals a lattice, plants taiga seeds
+@pass 2 stem blocks; the lattice grows a stage; the taiga bush plants
+@fails the Vinery port in Creative Brewing
+@jars creativebrewing
+@reviewed 2026-12-03
+@from VN-09 VN-13 VN-14
+pace 0.3
+> gamerule naturalRegeneration false
+> gamerule doMobSpawning false
+> gamerule doDaylightCycle false
+> weather clear 1000000
+> forceload add 5000 6472 5031 6503
+sleep 1
+> pbot spawn vga 5002.5 -60 6480.5 minecraft:overworld survival
+sleep 5
+> clear vga
+> effect clear vga
+> pbot vulnerable vga on
+> tp vga 5004.5 -60 6488.5
+> cdevtest use 5004 -61 6486 as=vga held=vinery:grapevine_stem*4 face=up
+> cdevtest count 5004 -60 6486 5004 -58 6486 vinery:grapevine_stem
+expect verb=count block=vinery:grapevine_stem n=2\b
+# VN-13 bone meal on an empty lattice does nothing, on a planted one it grows
+# a lattice needs a full face behind it (vinery.md 2.5), else it drops at once: stone on the north side
+> setblock 5010 -60 6485 minecraft:stone
+> setblock 5010 -60 6486 vinery:grapevine_lattice[facing=south]
+> tp vga 5010.5 -60 6488.5
+> cdevtest use 5010 -60 6486 as=vga held=vinery:jungle_grape_seeds_red face=up
+> cdevtest state 5010 -60 6486
+> tp vga 5010.5 -60 6488.5
+> cdevtest use 5010 -60 6486 as=vga held=minecraft:bone_meal face=up
+> cdevtest state 5010 -60 6486
+look the lattice state goes from stage 1 to stage 2 between the two state lines
+# VN-14 taiga seeds with only grass blocks near
+> setblock 5016 -61 6486 minecraft:dirt
+> tp vga 5016.5 -60 6488.5
+> cdevtest use 5016 -61 6486 as=vga held=vinery:taiga_grape_seeds_red face=up
+> execute unless block 5016 -60 6486 minecraft:air run say W2V taiga_planted
+expect \] W2V taiga_planted
+> fill 5004 -60 6485 5016 -57 6486 minecraft:air
+> pbot remove vga
+reject (\[cdevtest\] .*(done=0|error=)|Unknown (item|block|block type|entity)|Incorrect argument for command|Unknown or incomplete command|That position is not loaded|No player was found)
+
+## SQ-W2G-14 | Forgiving void: a fall at 1000, 1000 lands 20 to 25 blocks nearer to the origin
+@group A
+@commands a bot teleported below the Overworld
+@pass landed on the surface, 20 to 25 blocks nearer to 0, 0
+@fails `[forgiving_void]`
+@jars creativecompat
+@reviewed 2026-12-03
+@from FX-01
+pace 0.3
+> gamerule naturalRegeneration false
+> gamerule doMobSpawning false
+> gamerule doDaylightCycle false
+> weather clear 1000000
+> forceload add 5000 6536 5031 6567
+sleep 1
+> pbot spawn fvo 5002.5 -60 6546.5 minecraft:overworld survival
+sleep 5
+> clear fvo
+> effect clear fvo
+> pbot vulnerable fvo on
+> pbot vulnerable fvo off
+> tp fvo 1000.5 -100 1000.5
+sleep 20
+> cdevtest player fvo
+look the bot's x and z are 20 to 25 blocks nearer to 0, 0 than 1000, 1000 and it stands on the surface
+> pbot remove fvo
+reject (\[cdevtest\] .*(done=0|error=)|Unknown (item|block|block type|entity)|Incorrect argument for command|Unknown or incomplete command|That position is not loaded|No player was found)
+
+## SQ-W2G-15 | Snow pathing: a cow sunk in 6 snow layers walks out through the snow to its target
+@group A
+@commands a cow in a 5 x 5 field of 6 layers, lured by a bot with wheat 6 blocks away
+@pass the cow leaves the field within 20 s; the over-the-top path outside and the off switch are not checked
+@fails `SnowPathMixin`, `SnowLayers.openForPath`
+@jars creativecompat
+@reviewed 2026-12-03
+@from SQ-PS15B-25
+pace 0.3
+> gamerule naturalRegeneration false
+> gamerule doMobSpawning false
+> gamerule doDaylightCycle false
+> weather clear 1000000
+> forceload add 5000 6600 5031 6631
+sleep 1
+> pbot spawn snc 5020.5 -60 6608.5 minecraft:overworld survival
+sleep 5
+> clear snc
+> effect clear snc
+> pbot vulnerable snc on
+> pbot inv snc set 0 minecraft:wheat 1
+> pbot inv snc select 0
+> fill 5008 -60 6606 5012 -60 6610 minecraft:snow[layers=6]
+> summon minecraft:cow 5010.5 -60 6608.5 {PersistenceRequired:1b,Tags:["w2sn"]}
+> tp snc 5016.5 -60 6608.5
+sleep 20
+> data get entity @e[tag=w2sn,limit=1] Pos
+> execute if entity @e[tag=w2sn,x=5013,y=-61,z=6600,dx=10,dy=4,dz=16] run say W2S crossed
+expect \] W2S crossed
+> kill @e[tag=w2sn]
+> fill 5008 -60 6606 5012 -60 6610 minecraft:air
+> pbot remove snc
+reject (\[cdevtest\] .*(done=0|error=)|Unknown (item|block|block type|entity)|Incorrect argument for command|Unknown or incomplete command|That position is not loaded|No player was found)

@@ -514,7 +514,7 @@ The rabbit trap (TODO `mod-integration #10`, ruling D7) in Creative Delight's ma
 - [ ] **SHB-08 Hopper:** hopper above feeds inputs; hopper below pulls emeralds -> automated selling works.
 - [ ] **SHB-09 Balloon:** sell under open sky -> balloon inflates, rises out of sight, smoke at the top; hit it -> it pops and a crate falls, no item drops.
 - [ ] **SHB-10 Courier (default walk_in_out):** sell under a roof, no spawn point nearby -> crate on the bin, a named courier walks in from about the configured distance, takes the crate, walks back out, stops, drinks invisibility and vanishes with the crate; it takes no damage.
-- [ ] **SHB-11 Break with contents:** break a bin with inputs, outputs and a buffered overflow -> every item drops.
+- [ ] **SHB-11 Break with contents:** break a bin with inputs, outputs and a buffered overflow -> every item drops. *2026-12-04 scratch server (r1204, SQ-W4G-10): the recipe, tag, data or server half only passed; the rest needs the game.*
 - [ ] **SHB-12 JEI and WTHIT:** JEI shows the bin recipe and the 12 value rows; WTHIT shows the stored value.
 - [ ] **SHB-13 Courier modes:** set `courierMode` to `walk_out`, then `at_bin` -> courier appears beside the bin and walks away / drinks on the spot.
 - [ ] **SHB-14 Walk distance:** set `courierWalkDistance` to 4 and to 20 -> the courier's spawn and despawn points move to match.

@@ -306,8 +306,8 @@ Base (camera, film, printing):
 - [ ] **EX-03 controls:** Sneak in the viewfinder -> controls; change shutter speed, zoom with scroll, set the self-timer -> the shot fires after the timer.
 - [x] **EX-04 lens range:** without a lens the zoom stops at 18-55mm; with a spyglass 55-200mm.
 - [ ] **EX-05 flash:** shoot in a dark room with the flash on -> the photo is lit.
-- [ ] **EX-06 develop by crafting:** color film + awkward, thick, mundane potions -> developed color film; B&W film + water bottle -> developed B&W film.
-- [ ] **EX-07 develop with Create:** run exposed color film through spouts (awkward, thick, mundane, 250 mB each) -> developed film that still has its frames in the Lightroom.
+- [ ] **EX-06 develop by crafting:** color film + awkward, thick, mundane potions -> developed color film; B&W film + water bottle -> developed B&W film. *2026-12-04 scratch server (r1204, SQ-W3D-12): the recipe, tag, data or server half only passed; the rest needs the game.*
+- [x] **EX-07 develop with Create:** run exposed color film through spouts (awkward, thick, mundane, 250 mB each) -> developed film that still has its frames in the Lightroom. *2026-12-04 scratch server PASSED (r1204, SQ-W2D-12).*
 - [ ] **EX-08 print B&W:** Lightroom in light 13+, developed B&W film + paper + black dye -> photograph, XP; in the dark -> "Not enough light".
 - [ ] **EX-09 print color:** developed color film + paper + cyan, magenta, yellow, black dyes -> color photograph.
 - [ ] **EX-10 chromatic:** shoot three B&W frames through red, green, blue panes; Tinted Glass on top of the Lightroom -> chromatic mode prints a color photograph.
@@ -349,7 +349,7 @@ Expanded:
 - [ ] **EX-43 hicap:** hicap film shows 32 frames on the counter.
 - [ ] **EX-44 hires:** a hires photo in a 3x3 frame is visibly sharper than a normal one.
 - [ ] **EX-45 instant slides:** palette and hires instant slides load into the Instant Camera and print in their palette / at higher resolution.
-- [ ] **EX-46 Create developing:** an exposed Expanded film through spouts -> developed film with its frames.
+- [x] **EX-46 Create developing:** an exposed Expanded film through spouts -> developed film with its frames. *2026-12-04 scratch server PASSED (r1204, SQ-W2D-12).*
 - [ ] **EX-47 Expanded loot:** fresh village houses (plains, desert, savanna, snowy) sometimes hold palette films, some pre-exposed with pictures; a fresh dungeon sometimes has the antialias filter.
 - [ ] **EX-48 JEI:** JEI shows the Expanded recipes and the 8 Create developing recipes.
 

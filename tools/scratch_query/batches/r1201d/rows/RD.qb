@@ -3563,7 +3563,7 @@ look golem Pos lines: one golem over each soil (x .5, y = H2); if the control is
 ## SQ-FDB-07 | farmer villager works Rich Soil Farmland and Fertile Soil (secondary job site); empty list clears it (edits the toml)
 @group A
 @commands MCA villagers kept (`overwriteOriginalVillagers` true, the pack default): superflat Overworld, an MCA farmer (harvesting chore) beside a 5x5 patch of Rich Soil Farmland and one of Fertile farmland 4 blocks away, wheat seeds in its inventory, 3 min; then the same in the Nether; then a vanilla villager (MCA off or a `minecraft:villager` summoned with overwrite off) with `farmlandBlocks = [...]` and `[]` after a restart
-@pass The MCA farmer plants and harvests on both modded farmlands in the Overworld, not in the Nether (plain farmland only there); the vanilla farmer plants wheat on the far mulch patch (reached only as a `secondary_job_site`; the memory has no codec, so it is judged by the wheat) and none there with `[]`
+@pass The MCA farmer plants and harvests on both modded farmlands in the Overworld, not in the Nether (plain farmland only there); the vanilla farmer plants wheat on a mulch patch and on a Rich Soil Farmland patch, each the only farmland in its reach (`HarvestFarmland` starts only with a `secondary_job_site` memory, which has no codec, so it is judged by the wheat), and none on the mulch with `[]`
 @fails MCA farmer ignores them: `McaHarvestAnyFarmlandMixin` (CD `mixin/mca`) not applied, check the boot log; vanilla half empty: `VillagersTargetFarmlandMixin`
 @from batches/r1103/p2_R.qb
 @reviewed 2026-11-28
@@ -3586,38 +3586,38 @@ sleep 3
 > execute positioned {H1+76} {H2} {H3-18} run kill @e[type=mca:male_villager,distance=..30]
 > fill {H1+68} {H2-1} {H3-28} {H1+84} {H2+3} {H3-8} minecraft:air
 > fill {H1+68} {H2-1} {H3-28} {H1+84} {H2-1} {H3-8} minecraft:grass_block
-> fill {H1+76} {H2-1} {H3-16} {H1+80} {H2-1} {H3-12} farmersdelight:rich_soil_farmland
-> fill {H1+76} {H2-1} {H3-26} {H1+80} {H2-1} {H3-22} immersive_weathering:mulch_block
+> fill {H1+74} {H2-1} {H3-16} {H1+78} {H2-1} {H3-12} immersive_weathering:mulch_block
 > setblock {H1+72} {H2} {H3-14} minecraft:composter
 > kill @e[type=minecraft:item]
 shell grep -n "farmlandBlocks" config/farmersdelight-ce-common.toml
 > summon minecraft:villager {H1+73}.5 {H2} {H3-14}.5 {PersistenceRequired:1b,Tags:["fdb7"],VillagerData:{profession:"minecraft:farmer",level:1,type:"minecraft:plains"},Inventory:[{id:"minecraft:wheat_seeds",Count:64b}]}
 > time set 2000
 sleep 2
-> zcount {H1+68} {H2} {H3-28} {H1+84} {H2+2} {H3-8}
 sleep 118
-# r1203c judge (2026-12-03): the farmer had 16 seeds and the near Rich Soil patch (25 spots) took all 16 (FDB07-rich-on wheat 16), none left for the far mulch patch: 64 seeds, both patches fit (25 + 25)
-# r1126q I26 (plan_scratch_fixes_r1126q.md, batch fault): the 2026-11-26 snapshot came before the farmer had searched for work sites (the wheat was planted later, memories held job_site and last_worked_at_poi only); the server is warped 600 ticks first so the secondary_job_site memory is set when it is read
+# r1204 row repair (2026-12-04): the mulch had lain 5 to 9 blocks from the composter behind the Rich Soil patch. 1.19.2
+# StrollToPoiList starts a walk to a secondary job site only within 6 blocks of the composter and picks one at random
+# from a 4-block scan, so most picks were Rich Soil (wheat 14 and 18, mulch 0; likely cause, the rerun decides). MulchBlock extends FarmBlock, so
+# HarvestFarmland takes it. Each soil is now the only farmland, beside the composter, one after the other; the wheat
+# counts are log checks (a failed shell check hid a product failure as HARNESS)
 > cdevtest tickwarp 600
 waitlog verb=tickwarp end=done 120
-# r1201d fixer (2026-12-02, briefs/plan131_scratch_product_fails.md, largecontent/mod-additions #18, decision F2-D3
-# default (a)): minecraft:secondary_job_site has no codec in 1.19.2, so Brain.memories never shows it. The row judges by
-# wheat on the far mulch patch (x 76..80, z -26..-22: 8+ blocks from the composter, reached only through the secondary
-# job site) with the list on; then a restart with farmlandBlocks = [] (a live toml edit is not proven to reload), the
-# patches cleared and a fresh farmer, and the mulch wheat is read again (a look: a random stroll can still plant).
 > say FDB07 memories, list on
 > data get entity @e[tag=fdb7,limit=1] Brain.memories
-> zcount {H1+76} {H2} {H3-26} {H1+80} {H2} {H3-12}
 > say FDB07-mulch-on
-> cdevtest count {H1+76} {H2} {H3-26} {H1+80} {H2} {H3-22} minecraft:wheat
+> cdevtest count {H1+74} {H2} {H3-16} {H1+78} {H2} {H3-12} minecraft:wheat
 waitlog verb=count done= 20
-shell python3 -I -c "import re,sys;L=open('logs/latest.log',errors='replace').read().splitlines();a=sys.argv[1];i=max([k for k,l in enumerate(L) if a in l]+[0]);n=[int(m[1]) for l in L[i:] for m in [re.search(r'verb=count block=minecraft:wheat n=(\d+)',l)] if m];n=n[0] if n else -1;print(a,'wheat',n);sys.exit(0 if sys.argv[2]=='print' or n>0 else 1)" FDB07-mulch-on some
+> fill {H1+74} {H2} {H3-16} {H1+78} {H2} {H3-12} minecraft:air
+> fill {H1+74} {H2-1} {H3-16} {H1+78} {H2-1} {H3-12} farmersdelight:rich_soil_farmland
+> time set 2000
+sleep 120
+> cdevtest tickwarp 600
+waitlog verb=tickwarp end=done 120
 > say FDB07-rich-on
-> cdevtest count {H1+76} {H2} {H3-16} {H1+80} {H2} {H3-12} minecraft:wheat
+> cdevtest count {H1+74} {H2} {H3-16} {H1+78} {H2} {H3-12} minecraft:wheat
 waitlog verb=count done= 20
-shell python3 -I -c "import re,sys;L=open('logs/latest.log',errors='replace').read().splitlines();a=sys.argv[1];i=max([k for k,l in enumerate(L) if a in l]+[0]);n=[int(m[1]) for l in L[i:] for m in [re.search(r'verb=count block=minecraft:wheat n=(\d+)',l)] if m];n=n[0] if n else -1;print(a,'wheat',n);sys.exit(0 if sys.argv[2]=='print' or n>0 else 1)" FDB07-rich-on print
 > kill @e[tag=fdb7]
-> fill {H1+76} {H2} {H3-26} {H1+80} {H2} {H3-12} minecraft:air
+> fill {H1+74} {H2} {H3-16} {H1+78} {H2} {H3-12} minecraft:air
+> fill {H1+74} {H2-1} {H3-16} {H1+78} {H2-1} {H3-12} immersive_weathering:mulch_block
 > kill @e[type=minecraft:item]
 > save-all flush
 sleep 3
@@ -3634,14 +3634,17 @@ waitlog verb=tickwarp end=done 120
 > say FDB07 memories, list empty
 > data get entity @e[tag=fdb7,limit=1] Brain.memories
 > say FDB07-mulch-empty
-> cdevtest count {H1+76} {H2} {H3-26} {H1+80} {H2} {H3-22} minecraft:wheat
+> cdevtest count {H1+74} {H2} {H3-16} {H1+78} {H2} {H3-12} minecraft:wheat
 waitlog verb=count done= 20
-shell python3 -I -c "import re,sys;L=open('logs/latest.log',errors='replace').read().splitlines();a=sys.argv[1];i=max([k for k,l in enumerate(L) if a in l]+[0]);n=[int(m[1]) for l in L[i:] for m in [re.search(r'verb=count block=minecraft:wheat n=(\d+)',l)] if m];n=n[0] if n else -1;print(a,'wheat',n);sys.exit(0 if sys.argv[2]=='print' or n>0 else 1)" FDB07-mulch-empty print
 > kill @e[tag=fdb7]
 edit python3 "$INST/tools/scratch_query/qrun.py" toml config/farmersdelight-ce-common.toml villagers farmlandBlocks '["farmersdelight:rich_soil_farmland", "immersive_weathering:mulch_block"]' && sed -i 's/"overwriteOriginalVillagers": false/"overwriteOriginalVillagers": true/' config/mca.json
 restart
 bootexpect Done \(
-look list on: wheat on the far mulch patch (checked, > 0); rich-soil wheat printed; list empty (after the restart, fresh farmer, cleared patches): FDB07-mulch-empty wheat 0 expected (a few from a random stroll: judge against the list-on count). Mulch wheat 0 with the list on: VillagersTargetFarmlandMixin (Farmer's member) or mulch not a FarmBlock for HarvestFarmland
+expect verb=count block=minecraft:wheat n=[1-9]\d* on=immersive_weathering:mulch_block:
+expect verb=count block=minecraft:wheat n=[1-9]\d* on=farmersdelight:rich_soil_farmland:
+count verb=count block=minecraft:wheat n=0 on=- == 1
+count following entity data: .*minecraft:job_site == 2
+look the one n=0 count is FDB07-mulch-empty (list empty), and both farmers had a job site (control). Mulch-on 0: VillagersTargetFarmlandMixin (Farmer's member)
 
 ## SQ-FDB-08
 @group A
@@ -4852,7 +4855,9 @@ waitlog Task finished for minecraft:overworld 3600
 > save-all flush
 waitlog Saved the game 120
 shell python3 $INST/tools/block_census.py "$(grep -m1 '^level-name=' server.properties | cut -d= -f2)" rusticdelight:wild_cotton rusticdelight:wild_coffee rusticdelight:wild_bell_peppers --dim overworld > ../rd26.txt 2>&1; head -40 ../rd26.txt; for b in wild_cotton wild_coffee wild_bell_peppers; do grep -qE "^  rusticdelight:$b: [1-9]" ../rd26.txt || exit 1; done
-shell python3 -I $INST/tools/scratch_query/region_blocks.py blocks "$(grep -m1 '^level-name=' server.properties | cut -d= -f2)" 'rusticdelight:(wild_bell_peppers|wild_coffee|bell_pepper_red_block)$' --box $(({JG1}-48)) $(({JG3}-48)) $(({JG1}+48)) $(({JG3}+48)) > ../rd26j.txt 2>&1; head -8 ../rd26j.txt; ! grep -qE 'by_biome:.*jungle' ../rd26j.txt
+shell python3 -I $INST/tools/scratch_query/region_blocks.py blocks "$(grep -m1 '^level-name=' server.properties | cut -d= -f2)" 'rusticdelight:(wild_bell_peppers|wild_coffee|bell_pepper_red_block)$' --box $(({JG1}-48)) $(({JG3}-48)) $(({JG1}+48)) $(({JG3}+48)) > ../rd26j.txt 2>&1; head -8 ../rd26j.txt; grep -q 'by_biome:' ../rd26j.txt && ! grep -qE 'by_biome:.*jungle' ../rd26j.txt
+# r1203c batch fault (2026-12-03): 1 coffee of a savanna chunk's patch stood in a jungle cell at the border; features run per chunk, so the pass is no jungle-surface chunk with a match
+# r1204b batch fault (judge 2026-12-03): the chunk-surface line counts a chunk whose center column is jungle even when every plant stands in a savanna cell (rd26j.txt: by_biome terralith:savanna_badlands=19, no jungle; surface line minecraft:jungle=1/21); the rule is placement in warm dry grassy biomes, so the pass is the per-block by_biome line (the surface line stays in the log)
 reject verb=(count|tag) done=0
 
 ## SQ-RD-27 | crops in desert, snowy and taiga village farms (savanna and plains: SQ-RD-10)

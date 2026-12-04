@@ -238,22 +238,22 @@ there should be no `[CE potions] mix skipped` or `Automatic Brewing rebuild FAIL
 
 Creative for setup, survival-like for the machines. Use JEI (R / U) and F3+H.
 
-- [ ] **PO-01 Load log:** after a boot, `logs/latest.log` has non-zero counts for all five lines in section 0 and no
-  `mix skipped` or `FAILED` line.
-- [ ] **PO-02 Pack potion, stand:** brewing stand, awkward potion + iron block -> Potion of Resistance; + redstone ->
-  8:00; + glowstone -> Resistance II 1:30.
-- [ ] **PO-03 Thick and mundane bases:** thick + golden apple -> Health Boost; mundane + echo shard -> Darkness.
-- [ ] **PO-04 Modded effect potions:** thick + wrappist shard -> Long Reach; thick + celestite shard -> Phantom Bane;
-  drink Phantom Bane and skip three nights -> no phantoms.
-- [ ] **PO-05 Splash modifiers (AM):** splash Potion of Knockback Resistance + redstone in a brewing stand -> long
-  splash version (failed before the fix).
-- [ ] **PO-06 Poison resistance re-base:** Potion of Poison II + centipede leg -> Poison Resistance; AM's poison bottle
-  route still works.
-- [ ] **PO-07 Haste:** awkward + golden coffee beans -> Haste, in the brewing stand and in the Create mixer.
+- [x] **PO-01 Load log:** after a boot, `logs/latest.log` has non-zero counts for all five lines in section 0 and no
+  `mix skipped` or `FAILED` line. *2026-12-04 scratch server PASSED (r1204, SQ-W2D-01).*
+- [x] **PO-02 Pack potion, stand:** brewing stand, awkward potion + iron block -> Potion of Resistance; + redstone ->
+  8:00; + glowstone -> Resistance II 1:30. *2026-12-04 scratch server PASSED (r1204, SQ-W2D-04).*
+- [x] **PO-03 Thick and mundane bases:** thick + golden apple -> Health Boost; mundane + echo shard -> Darkness. *2026-12-04 scratch server PASSED (r1204, SQ-W2D-04).*
+- [x] **PO-04 Modded effect potions:** thick + wrappist shard -> Long Reach; thick + celestite shard -> Phantom Bane;
+  drink Phantom Bane and skip three nights -> no phantoms. *2026-12-04 scratch server PASSED (r1204, SQ-W2D-04).*
+- [x] **PO-05 Splash modifiers (AM):** splash Potion of Knockback Resistance + redstone in a brewing stand -> long
+  splash version (failed before the fix). *2026-12-04 scratch server PASSED (r1204, SQ-W2D-04).*
+- [x] **PO-06 Poison resistance re-base:** Potion of Poison II + centipede leg -> Poison Resistance; AM's poison bottle
+  route still works. *2026-12-04 scratch server PASSED (r1204, SQ-W2D-04).*
+- [x] **PO-07 Haste:** awkward + golden coffee beans -> Haste, in the brewing stand and in the Create mixer. *2026-12-04 scratch server PASSED (r1204, SQ-W2D-04).*
 - [ ] **PO-08 Automatic Brewing has pack potions:** JEI Automatic Brewing page shows awkward + iron block ->
   Resistance. A heated basin with 1000 mB awkward potion + an iron block under a Mechanical Mixer brews it.
 - [ ] **PO-09 No duplicate AM recipes:** JEI Automatic Brewing for long lava vision -> exactly one recipe per bottle type.
-- [ ] **PO-10 Dragon's breath item gone from Create:** JEI shows no Automatic Brewing recipe with a dragon's breath item.
+- [x] **PO-10 Dragon's breath item gone from Create:** JEI shows no Automatic Brewing recipe with a dragon's breath item. *2026-12-04 scratch server PASSED (r1204, SQ-W3D-08).*
 - [ ] **PO-11 Dragon's breath fluid, Create:** heated basin, 1000 mB splash Swiftness + 250 mB dragon's breath fluid,
   mixer -> 1000 mB lingering Swiftness. Unheated -> nothing. JEI Automatic Brewing lists the recipe.
 - [ ] **PO-12 IE Mixer regular:** IE Mixer with 1500 mB awkward `create:potion` + iron block -> 1500 mB Resistance
@@ -266,9 +266,9 @@ Creative for setup, survival-like for the machines. Use JEI (R / U) and F3+H.
   tooth, heated -> Lava Vision.
 - [ ] **PO-17 Lingerification:** IE Refinery, 1500 mB regular Resistance + 250 mB dragon's breath fluid -> 1500 mB
   lingering Resistance; same from splash.
-- [ ] **PO-18 IE Bottling:** Bottling Machine, `create:potion` Resistance + glass bottles -> Potions of Resistance
+- [x] **PO-18 IE Bottling:** Bottling Machine, `create:potion` Resistance + glass bottles -> Potions of Resistance
   (250 mB each). Splash and lingering fluids give splash and lingering bottles. IE's own `immersiveengineering:potion`
-  bottling recipes are gone from JEI.
+  bottling recipes are gone from JEI. *2026-12-04 scratch server PASSED (r1204, SQ-W3D-08).*
 - [ ] **PO-19 JEI pages:** JEI shows "Automated Potion Mixing" with the IE Mixer as catalyst and "Lingerification" with
   the Refinery; IE's own Mixer and Refinery pages have no potion recipes.
 - [ ] **PO-20 JEI fluid tooltips:** hover the fluid slots on Automated Potion Mixing, Lingerification and the Bottling
@@ -279,9 +279,9 @@ Creative for setup, survival-like for the machines. Use JEI (R / U) and F3+H.
   bottles; the bundle is used up.
 - [ ] **PO-23 Bundle JEI:** the Spout page has no recipe that fills a potion bundle; the Item Drain page shows 750 mB
   for a full bundle.
-- [ ] **PO-24 Strong Magic Resistance:** thick + amethyst shard -> Magic Resistance; + glowstone -> Magic Resistance II.
-- [ ] **PO-25 Luck:** awkward + four-leaf clover -> Potion of Luck; + redstone -> long Luck.
-- [ ] **PO-26 Speed III:** Swiftness II + gazelle horn -> Speed III (AM), on the brewing stand and in the Create mixer.
+- [x] **PO-24 Strong Magic Resistance:** thick + amethyst shard -> Magic Resistance; + glowstone -> Magic Resistance II. *2026-12-04 scratch server PASSED (r1204, SQ-W3D-08).*
+- [x] **PO-25 Luck:** awkward + four-leaf clover -> Potion of Luck; + redstone -> long Luck. *2026-12-04 scratch server PASSED (r1204, SQ-W3D-08).*
+- [x] **PO-26 Speed III:** Swiftness II + gazelle horn -> Speed III (AM), on the brewing stand and in the Create mixer. *2026-12-04 scratch server PASSED (r1204, SQ-W3D-08).*
 - [ ] **PO-27 Burrowing:** awkward + truffle -> Burrowing, + redstone -> long, + glowstone -> Burrowing II, on the brewing stand, in the Create mixer and the IE Mixer; JEED shows the Burrowing and Weak Stomach descriptions (= FGD-18, FGD-37).
 
 ## 8. History

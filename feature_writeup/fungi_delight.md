@@ -551,10 +551,10 @@ filter value against the live cave biomes, and the starting rates above (FGD-28)
 - [ ] **FGD-19:** Burrowing I and II on dirt, gravel, sand vs stone -> 1.5x and 2x on shovel blocks only
 - [ ] **FGD-20:** Each pot meal cooks; JEI shows every recipe -> 7 pot meals, 3 grid meals
 - [ ] **FGD-21:** Eat each dish -> values and effects as tuned (step 7)
-- [ ] **FGD-22:** Crates craft and uncraft; crate breaks drop the crate -> 9 each way
+- [x] **FGD-22:** Crates craft and uncraft; crate breaks drop the crate -> 9 each way *2026-12-04 scratch server PASSED (r1204, SQ-W2FP-02, SQ-W2FR-06).*
 - [ ] ~~**FGD-23:**~~ moved to FGD-35 (cap 16)
 - [ ] **FGD-24:** Compost each item -> chances as in `compost_values.js`
-- [ ] **FGD-25:** Mill an inky cap and a colony in Create -> black dye as §2.6
+- [x] **FGD-25:** Mill an inky cap and a colony in Create -> black dye as §2.6 *2026-12-04 scratch server PASSED (r1204, SQ-W2FR-06).*
 - [ ] **FGD-26:** Dedicated server with the port, client joins -> no missing-class or registry mismatch
 - [ ] **FGD-27:** Lightning on a red mooshroom; on an Inky Cap Cow; `javap` for BROWN -> red becomes brown; Fungi cow unchanged
 - [ ] **FGD-28:** Explore dark forest, swamp, mushroom fields, caves (`/cdevplace`) -> inky only in dark forest, mushroom fields, caves; morel also in swamps; Fungi forms rarer than brown/red; rare colonies of all four in caves

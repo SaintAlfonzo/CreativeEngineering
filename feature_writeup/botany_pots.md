@@ -112,8 +112,8 @@ jars are covered and JEI shows the new times.
 
 ## 7. In-game test suite
 
-- [ ] **BOT-01 Log:** start the game -> `logs/latest.log` has `[botany_pots] growthTicks scaled on` with about 173 crops and
-  about 49 flowers; no `scaleRecipeInt missing` error.
+- [x] **BOT-01 Log:** start the game -> `logs/latest.log` has `[botany_pots] growthTicks scaled on` with about 173 crops and
+  about 49 flowers; no `scaleRecipeInt missing` error. *2026-12-04 scratch server PASSED (r1204, SQ-W4D-06).*
 - [ ] **BOT-08 Wild crop:** JEI on wild tomatoes in a pot -> 9600 ticks (crop speed, not flower speed).
 - [ ] **BOT-02 Crop time:** JEI on wheat seeds in a pot -> 9600 ticks (8:00) [1200]; a pot of wheat on dirt grows in about 8 minutes.
 - [ ] **BOT-03 Flower time:** JEI on a poppy in a pot -> 2400 ticks [1200].

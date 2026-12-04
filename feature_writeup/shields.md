@@ -427,74 +427,74 @@ on F3+H. "Raise" means hold right click.
   Fireproof No, Blocks burning No, Blocks thorns No, Knockback threshold 2. Iron gets the same style of lines;
   diamond shows Blocks thorns Yes; netherite shows both Yes.
 - [ ] **SH-05 Partial physical block:** copper raised, let a zombie hit you from the front -> shield sound,
-  about 2.4 damage taken (vanilla shield used to take 0).
+  about 2.4 damage taken (vanilla shield used to take 0). *2026-12-04 scratch server (r1204, SQ-W3G-07): passed with a bare-handed bot instead of a zombie; the rest needs the game.*
 - [x] **SH-06 Percentage reduction:** PASSED 2026-09-24 (reduction confirmed working in game).
-- [ ] **SH-07 Facing, physical:** copper raised, zombie behind you -> full damage, no shield sound.
+- [ ] **SH-07 Facing, physical:** copper raised, zombie behind you -> full damage, no shield sound. *2026-12-04 scratch server (r1204, SQ-W3G-07): passed with a bare-handed bot instead of a zombie; the rest needs the game.*
 - [ ] **SH-08 Arrow:** iron raised, skeleton in front -> 40% blocked, no crash (the 2026-09-24 copper-arrow crash
   was a stale jar).
 - [ ] **SH-09 Piercing arrow:** shoot yourself with a Piercing crossbow bolt via a second player or a pillager
   holding one -> never blocked.
-- [ ] **SH-10 Fire from any side:** stand in fire with netherite raised, facing any way -> no burning damage,
-  shield sound on each tick.
+- [x] **SH-10 Fire from any side:** stand in fire with netherite raised, facing any way -> no burning damage,
+  shield sound on each tick. *2026-12-04 scratch server PASSED (r1204, SQ-W2E-03).*
 - [ ] **SH-11 Lava wear:** netherite raised in lava -> no damage; durability drops by about 5 per lava tick
-  (4 damage -> 1+4).
-- [ ] **SH-12 Round-down:** walk into a cactus with diamond raised (physical 50%) -> no damage while raised,
-  shield sound per tick; lower it -> you take damage.
+  (4 damage -> 1+4). *2026-12-04 scratch server (r1204, SQ-W4G-08): the recipe, tag, data or server half only passed; the rest needs the game.*
+- [x] **SH-12 Round-down:** walk into a cactus with diamond raised (physical 50%) -> no damage while raised,
+  shield sound per tick; lower it -> you take damage. *2026-12-04 scratch server PASSED (r1204, SQ-W2E-03).*
 - [ ] **SH-13 Breakdown mode:** copper, `/summon lightning_bolt` next to you -> half the damage. Iron, same ->
   full damage (electric 0 in breakdown mode).
-- [ ] **SH-14 Poison never blocked:** `/effect give @s minecraft:poison 10`, dragon raised -> poison hurts,
-  no shield sound. (Changed 2026-10-05: gold used to block it.)
-- [ ] **SH-15 Unblockable:** dragon raised, `/effect give @s minecraft:wither 5` -> wither still hurts
-  (armor-piercing physical/other).
-- [ ] **SH-16 Knockback suppressed:** netherite raised, zombie hits -> no push. Copper raised -> pushed.
-- [ ] **SH-17 Dragon effects:** dragon raised, let a zombie hit you -> you get Regeneration, the zombie gets
-  Poison (5 s each).
-- [ ] **SH-18 Disable cooldown (player axe):** second player hits your raised shield with an axe -> shield
-  lowered for about 1 s (`disableCooldownTicks = 20`).
+- [x] **SH-14 Poison never blocked:** `/effect give @s minecraft:poison 10`, dragon raised -> poison hurts,
+  no shield sound. (Changed 2026-10-05: gold used to block it.) *2026-12-04 scratch server PASSED (r1204, SQ-W2E-02).*
+- [x] **SH-15 Unblockable:** dragon raised, `/effect give @s minecraft:wither 5` -> wither still hurts
+  (armor-piercing physical/other). *2026-12-04 scratch server PASSED (r1204, SQ-W2E-02).*
+- [x] **SH-16 Knockback suppressed:** netherite raised, zombie hits -> no push. Copper raised -> pushed. *2026-12-04 scratch server PASSED (r1204, SQ-W3G-07).*
+- [x] **SH-17 Dragon effects:** dragon raised, let another player hit you -> you get Regeneration, the attacker gets
+  Poison (5 s each); the attacker must be a player (a zombie is undead and cannot be poisoned; SQ-W2E-04 2026-12-04). *2026-12-04 scratch server PASSED (r1204, SQ-W2E-04).*
+- [x] **SH-18 Disable cooldown (player axe):** second player hits your raised shield with an axe -> shield
+  lowered for about 1 s (`disableCooldownTicks = 20`). *2026-12-04 scratch server PASSED (r1204, SQ-W3G-07).*
 - [ ] **SH-19 Disable cooldown (mob axe):** a vindicator hits your raised diamond shield until it disables it
   (about 1 in 4 hits) -> shield drops, about 1 s cooldown, shield-break sound. Repeat with the iron shield.
 - [ ] **SH-20 Live durability:** change `[shields.copper].durability` to 50 in the config screen -> the copper
   shield's max durability shows 50 without restart. Put it back.
 - [ ] **SH-21 Iron durability and repair:** `minecraft:shield` shows max 336; anvil: iron ingot repairs it,
-  planks don't.
+  planks don't. *2026-12-04 scratch server (r1204, SQ-W3D-11): the recipe, tag, data or server half only passed; the rest needs the game.*
 - [ ] **SH-22 Tier repair:** anvil repairs diamond with a diamond, dragon with a dragon scale; wrong material
   is refused.
 - [ ] **SH-23 Breaking:** worn shield breaks on a block -> break sound, slot emptied, shield lowered.
 - [ ] **SH-24 Master switch:** `[shields] enabled = false` -> copper blocks 100% of a zombie hit and none of
   fire (vanilla rules). Set back to true.
-- [ ] **SH-25 Recipes:** JEI shows the copper/iron/gold shaped recipes, the smithing chain to netherite, and the
-  echo/felsic/dragon assemblies; vanilla's plank shield recipe is gone.
+- [x] **SH-25 Recipes:** JEI shows the copper/iron/gold shaped recipes, the smithing chain to netherite, and the
+  echo/felsic/dragon assemblies; vanilla's plank shield recipe is gone. *2026-12-04 scratch server PASSED (r1204, SQ-W3D-11).*
 - [ ] **SH-26 Smithing keeps NBT:** put a banner on an iron shield (crafting grid), enchant and name it, smith
   it to diamond -> name, enchantments and banner kept.
 - [ ] **SH-27 Assembly NBT, F5:** carry the SH-26 shield on to netherite, then run it through echo assembly ->
   name and enchantments kept; expected: banner lost.
-- [ ] **SH-28 Dragon autorepair:** damage a dragon shield and carry it -> durability recovers over time.
+- [x] **SH-28 Dragon autorepair:** damage a dragon shield and carry it -> durability recovers over time. *2026-12-04 scratch server PASSED (r1204, SQ-W2E-09).*
 - [ ] **SH-29 Damage tag reload:** remove `lightningBolt` from `electric.json` in a datapack override and
   `/reload` -> copper no longer blocks lightning. Remove the override.
 - [ ] **SH-30 Seen-sources log:** `[damage_tags] logSeenSources = true`, get hurt by fire and a zombie ->
   `logs/latest.log` has one `[damage-tags] seen msgId=...` line each with their tags. Turn it off.
-- [ ] **SH-31 Fireproof:** throw a netherite shield into lava -> it survives; a diamond shield burns.
+- [ ] **SH-31 Fireproof:** throw a netherite shield into lava -> it survives; a diamond shield burns. *2026-12-04 scratch server (r1204, SQ-W2E-10): both survive. The netherite half passes; the diamond half follows item physics R14 (diamond is lavaproof), so this text needs an update.*
 - [ ] **SH-32 MineColonies guard:** give a guard a diamond shield -> it equips and raises it.
 - [ ] **SH-33 Banner on every tier:** crafting grid, copper shield + any banner -> bannered copper shield; same
   for gold, diamond, netherite, echo, felsic, dragon. The banner shows on the tier texture, and an already
   bannered shield can't take a second banner.
-- [ ] **SH-34 Burn ticks below netherite:** walk through a fire block and step out still burning, diamond
-  raised -> you burn, no shield sound. Stand in a campfire with gold raised -> same.
+- [x] **SH-34 Burn ticks below netherite:** walk through a fire block and step out still burning, diamond
+  raised -> you burn, no shield sound. Stand in a campfire with gold raised -> same. *2026-12-04 scratch server PASSED (r1204, SQ-W2E-03).*
 - [ ] **SH-35 Burn ticks from netherite:** on fire with netherite raised -> no burning damage, shield sound per
   tick. Same in a campfire, on a magma block and on a lit Farmer's Delight stove. Diamond on magma or a stove
-  -> full damage, no shield sound.
+  -> full damage, no shield sound. *2026-12-04 scratch server (r1204, SQ-W4G-08): the recipe, tag, data or server half only passed; the rest needs the game.*
 - [ ] **SH-36 Fireball still blocks:** diamond raised, a dispenser shoots a fire charge at your front -> blocked
   as a projectile (physical 50%), shield sound.
-- [ ] **SH-37 Wither never blocked:** `/effect give @s minecraft:wither 5`, dragon raised -> wither hurts, no
-  shield sound.
-- [ ] **SH-38 Instant damage still blocks:** gold raised, `/effect give @s minecraft:instant_damage` -> 6 damage,
-  30% blocked (4.2 taken), shield sound. Only poison and wither ticks are excluded.
-- [ ] **SH-39 Thorns below diamond:** iron raised, walk into a cactus and through a sweet berry bush -> full
-  damage, no shield sound.
+- [x] **SH-37 Wither never blocked:** `/effect give @s minecraft:wither 5`, dragon raised -> wither hurts, no
+  shield sound. *2026-12-04 scratch server PASSED (r1204, SQ-W2E-02).*
+- [x] **SH-38 Instant damage still blocks:** gold raised, `/effect give @s minecraft:instant_damage` -> 6 damage,
+  30% blocked (4.2 taken), shield sound. Only poison and wither ticks are excluded. *2026-12-04 scratch server PASSED (r1204, SQ-W2E-01).*
+- [x] **SH-39 Thorns below diamond:** iron raised, walk into a cactus and through a sweet berry bush -> full
+  damage, no shield sound. *2026-12-04 scratch server PASSED (r1204, SQ-W2E-03).*
 - [ ] **SH-40 Barbed pane:** diamond raised, stand in a Dustrial Decor barbed pane -> no damage, shield sound per
   tick; gold -> damage.
-- [ ] **SH-41 Modded effect ticks:** `/effect give @s everythingcopper:copper_poisoning 10` and
-  `/effect give @s alexsmobs:exsanguination 10`, dragon raised -> both hurt, no shield sound.
+- [x] **SH-41 Modded effect ticks:** `/effect give @s everythingcopper:copper_poisoning 10` and
+  `/effect give @s alexsmobs:exsanguination 10`, dragon raised -> both hurt, no shield sound. *2026-12-04 scratch server PASSED (r1204, SQ-W2E-02).*
 - [ ] **SH-42 Netherite smithing (F8):** smithing table, diamond shield + Netherite Upgrade Smithing Template +
   netherite ingot -> netherite shield, template used up. Without the template -> no result (Armor Trims).
 - [ ] **SH-43 JEI shows the template (F8):** look up the netherite shield's recipes (R) -> an Item Upgrading

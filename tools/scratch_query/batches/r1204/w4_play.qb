@@ -1,0 +1,1132 @@
+# Scratch run r1204, fourth never-run tranche: composters, walking speeds, item merges, mooblooms, potion buckets, clock, bubble columns (row writer, 2026-12-04).
+# One group A boot; each row has its own block area (x 9000 to 9031) and its own bots. perf/runs/r1204/k_map.csv maps test ids to rows.
+
+@@section 1
+@@title W4 gameplay (r1204)
+@@date 2026-12-04
+@@jars creativecommon creativeequipment creativecompat creativebrewing creativedelight creativecalendar creativeloot moremooblooms
+@@prep difficulty=normal spawn-monsters=true spawn-animals=true spawn-npcs=true
+@@prep toml loadingprotection-common.toml '"Loading Protection Configuration"' protectionDuration 1
+@@prep toml moremooblooms-common.toml moobloom feedChance 1.0
+
+## SQ-W4G-01 | Composters: seeds, flowers, tomato, bread, pie, Corncob; refused items; a hopper
+@group A
+@commands 40 tries per item on a composter at level 1
+@pass raised levels inside the band of the stated chance; refused items raise none
+@fails the compost values or exclusions
+@jars creativecommon creativedelight
+@reviewed 2026-12-04
+@from CM-02 CM-03 CM-04 CM-05 CM-07 CORN-03 MB-58
+pace 0.3
+> gamerule naturalRegeneration false
+> gamerule doMobSpawning false
+> gamerule doDaylightCycle false
+> time set noon
+> weather clear 1000000
+> scoreboard objectives add w4p dummy
+> forceload add 9000 9000 9031 9031
+sleep 1
+# a composter at level 1 (level 0 takes everything): 40 tries per item, the count of raised levels
+pace 0.02
+> scoreboard players set #seeds w4p 0
+> scoreboard players set #poppy w4p 0
+> scoreboard players set #botania w4p 0
+> scoreboard players set #tomato w4p 0
+> scoreboard players set #bread w4p 0
+> scoreboard players set #pie w4p 0
+> scoreboard players set #corncob w4p 0
+> scoreboard players set #can w4p 0
+> scoreboard players set #carrot w4p 0
+> scoreboard players set #worldseed w4p 0
+> scoreboard players set #buttercup w4p 0
+repeat 40
+> setblock 9002 -60 9008 minecraft:composter[level=1]
+> cdevtest use 9002 -60 9008 held=minecraft:wheat_seeds face=up stand=9002,-60,9010
+> execute if block 9002 -60 9008 minecraft:composter[level=2] run scoreboard players add #seeds w4p 1
+> setblock 9002 -60 9008 minecraft:air
+> setblock 9004 -60 9008 minecraft:composter[level=1]
+> cdevtest use 9004 -60 9008 held=minecraft:poppy face=up stand=9004,-60,9010
+> execute if block 9004 -60 9008 minecraft:composter[level=2] run scoreboard players add #poppy w4p 1
+> setblock 9004 -60 9008 minecraft:air
+> setblock 9006 -60 9008 minecraft:composter[level=1]
+> cdevtest use 9006 -60 9008 held=botania:red_mystical_flower face=up stand=9006,-60,9010
+> execute if block 9006 -60 9008 minecraft:composter[level=2] run scoreboard players add #botania w4p 1
+> setblock 9006 -60 9008 minecraft:air
+> setblock 9008 -60 9008 minecraft:composter[level=1]
+> cdevtest use 9008 -60 9008 held=farmersdelight:tomato face=up stand=9008,-60,9010
+> execute if block 9008 -60 9008 minecraft:composter[level=2] run scoreboard players add #tomato w4p 1
+> setblock 9008 -60 9008 minecraft:air
+> setblock 9010 -60 9008 minecraft:composter[level=1]
+> cdevtest use 9010 -60 9008 held=minecraft:bread face=up stand=9010,-60,9010
+> execute if block 9010 -60 9008 minecraft:composter[level=2] run scoreboard players add #bread w4p 1
+> setblock 9010 -60 9008 minecraft:air
+> setblock 9012 -60 9008 minecraft:composter[level=1]
+> cdevtest use 9012 -60 9008 held=farmersdelight:apple_pie face=up stand=9012,-60,9010
+> execute if block 9012 -60 9008 minecraft:composter[level=2] run scoreboard players add #pie w4p 1
+> setblock 9012 -60 9008 minecraft:air
+> setblock 9014 -60 9008 minecraft:composter[level=1]
+> cdevtest use 9014 -60 9008 held=creativedelight:corncob face=up stand=9014,-60,9010
+> execute if block 9014 -60 9008 minecraft:composter[level=2] run scoreboard players add #corncob w4p 1
+> setblock 9014 -60 9008 minecraft:air
+> setblock 9016 -60 9008 minecraft:composter[level=1]
+> cdevtest use 9016 -60 9008 held=creativedelight:canned_corn face=up stand=9016,-60,9010
+> execute if block 9016 -60 9008 minecraft:composter[level=2] run scoreboard players add #can w4p 1
+> setblock 9016 -60 9008 minecraft:air
+> setblock 9018 -60 9008 minecraft:composter[level=1]
+> cdevtest use 9018 -60 9008 held=minecraft:golden_carrot face=up stand=9018,-60,9010
+> execute if block 9018 -60 9008 minecraft:composter[level=2] run scoreboard players add #carrot w4p 1
+> setblock 9018 -60 9008 minecraft:air
+> setblock 9020 -60 9008 minecraft:composter[level=1]
+> cdevtest use 9020 -60 9008 held=botania:world_seed face=up stand=9020,-60,9010
+> execute if block 9020 -60 9008 minecraft:composter[level=2] run scoreboard players add #worldseed w4p 1
+> setblock 9020 -60 9008 minecraft:air
+> setblock 9022 -60 9008 minecraft:composter[level=1]
+> cdevtest use 9022 -60 9008 held=buzzier_bees:buttercup face=up stand=9022,-60,9010
+> execute if block 9022 -60 9008 minecraft:composter[level=2] run scoreboard players add #buttercup w4p 1
+> setblock 9022 -60 9008 minecraft:air
+end
+pace 0.3
+# CM-02
+> scoreboard players get #seeds w4p
+> execute if score #seeds w4p matches 3..22 run say W4P CM02seeds
+expect \] W4P CM02seeds\s*$
+# CM-02
+> scoreboard players get #poppy w4p
+> execute if score #poppy w4p matches 40..40 run say W4P CM02poppy
+expect \] W4P CM02poppy\s*$
+# CM-02
+> scoreboard players get #botania w4p
+> execute if score #botania w4p matches 40..40 run say W4P CM02botania
+expect \] W4P CM02botania\s*$
+# CM-03
+> scoreboard players get #tomato w4p
+> execute if score #tomato w4p matches 16..36 run say W4P CM03tomato
+expect \] W4P CM03tomato\s*$
+# CM-04
+> scoreboard players get #bread w4p
+> execute if score #bread w4p matches 26..40 run say W4P CM04bread
+expect \] W4P CM04bread\s*$
+# CM-04
+> scoreboard players get #pie w4p
+> execute if score #pie w4p matches 40..40 run say W4P CM04pie
+expect \] W4P CM04pie\s*$
+# CORN-03
+> scoreboard players get #corncob w4p
+> execute if score #corncob w4p matches 3..22 run say W4P CORN03corncob
+expect \] W4P CORN03corncob\s*$
+# CM-05
+> scoreboard players get #can w4p
+> execute if score #can w4p matches 0..0 run say W4P CM05can
+expect \] W4P CM05can\s*$
+# CM-05
+> scoreboard players get #carrot w4p
+> execute if score #carrot w4p matches 0..0 run say W4P CM05carrot
+expect \] W4P CM05carrot\s*$
+# CM-05
+> scoreboard players get #worldseed w4p
+> execute if score #worldseed w4p matches 0..0 run say W4P CM05worldseed
+expect \] W4P CM05worldseed\s*$
+# MB-58
+> scoreboard players get #buttercup w4p
+> execute if score #buttercup w4p matches 0..0 run say W4P MB58buttercup
+expect \] W4P MB58buttercup\s*$
+# CM-07 a hopper fills a composter with about 23 seeds, never with 64
+> setblock 9004 -60 9020 minecraft:composter
+> setblock 9004 -59 9020 minecraft:hopper[facing=down]{Items:[{Slot:0b,id:"minecraft:wheat_seeds",Count:64b}]}
+sleep 45
+> cdevtest inv 9004 -59 9020
+expect verb=inv slot=0 item="?minecraft:wheat_seeds\*(2[0-9]|3[0-9]|4[0-9]|5[0-3])\b
+> execute if block 9004 -60 9020 minecraft:composter[level=8] run say W4P CM07
+expect \] W4P CM07\s*$
+> kill @e[type=!minecraft:player,x=9000,y=-64,z=9000,dx=31,dy=40,dz=31]
+reject (\[cdevtest\] .*(done=0|error=)|Unknown (item|block|block type|entity)|Incorrect argument for command|Unknown or incomplete command|That position is not loaded|No player was found)
+
+## SQ-W4G-02 | Walking speed on 19 blocks
+@group A
+@commands one bot per block, the BlockRunner modifier read with /attribute
+@pass the modifier of each block is the value in the writeup
+@fails the surface tags or `[surface.speed]`
+@jars creativecompat creativecommon
+@reviewed 2026-12-04
+@from BR-09 BR-10 BR-28 BR-34 BR-35 BR-36 BR-37 BR-38 BR-40
+pace 0.3
+> gamerule naturalRegeneration false
+> gamerule doMobSpawning false
+> gamerule doDaylightCycle false
+> time set noon
+> weather clear 1000000
+> scoreboard objectives add w4p dummy
+> forceload add 9000 9064 9031 9095
+sleep 1
+# a bot is read where it spawns, on top of the block (a landing bot is not read again)
+> setblock 9002 -61 9067 minecraft:soul_sand
+> setblock 9008 -61 9067 minecraft:white_concrete
+> setblock 9014 -61 9067 immersivepetroleum:asphalt
+> setblock 9020 -61 9067 create_dd:black_asphalt_block
+> setblock 9026 -61 9067 createdeco:blue_bricks
+> setblock 9002 -61 9074 dustrial_decor:cinder_block
+> setblock 9008 -61 9074 railways:black_flat_riveted_locometal
+> setblock 9014 -61 9074 architects_palette:oak_boards
+> setblock 9020 -61 9074 minecraft:oak_fence
+> setblock 9026 -61 9074 minecraft:red_bed[part=foot]
+> setblock 9002 -61 9081 minecraft:pumpkin
+> setblock 9008 -61 9081 minecraft:ochre_froglight
+> setblock 9014 -61 9081 create_dd:black_padded_rubber
+> setblock 9020 -61 9081 endercrop:tilled_end_stone
+> setblock 9026 -61 9081 securitycraft:reinforced_stone
+> setblock 9002 -61 9088 securitycraft:reinforced_white_concrete
+> setblock 9008 -61 9088 securitycraft:reinforced_sticky_piston[facing=up]
+> setblock 9014 -61 9088 securitycraft:reinforced_sticky_piston[facing=north]
+> setblock 9020 -61 9088 minecraft:sand
+> setblock 9008 -60 9067 minecraft:white_carpet
+> pbot spawn w4r0 9002.5 -60 9067.5
+> pbot spawn w4r1 9008.5 -60 9067.5
+> pbot spawn w4r2 9014.5 -60 9067.5
+> pbot spawn w4r3 9020.5 -60 9067.5
+> pbot spawn w4r4 9026.5 -60 9067.5
+> pbot spawn w4r5 9002.5 -60 9074.5
+> pbot spawn w4r6 9008.5 -60 9074.5
+sleep 4
+# BR-09 minecraft:soul_sand
+> attribute w4r0 minecraft:generic.movement_speed modifier value get 23237052-61ad-11eb-ae93-0242ac130002
+expect for entity w4r0 has no modifier
+# BR-10 minecraft:white_concrete
+> attribute w4r1 minecraft:generic.movement_speed modifier value get 23237052-61ad-11eb-ae93-0242ac130002
+expect for entity w4r1 is (0[.]04(0\d*)?|0[.]039\d*)(\s|$)
+# BR-28 immersivepetroleum:asphalt
+> attribute w4r2 minecraft:generic.movement_speed modifier value get 23237052-61ad-11eb-ae93-0242ac130002
+expect for entity w4r2 is (0[.]05(0\d*)?|0[.]049\d*)(\s|$)
+# BR-28 create_dd:black_asphalt_block
+> attribute w4r3 minecraft:generic.movement_speed modifier value get 23237052-61ad-11eb-ae93-0242ac130002
+expect for entity w4r3 is (0[.]05(0\d*)?|0[.]049\d*)(\s|$)
+# BR-34 createdeco:blue_bricks
+> attribute w4r4 minecraft:generic.movement_speed modifier value get 23237052-61ad-11eb-ae93-0242ac130002
+expect for entity w4r4 is (0[.]025(0\d*)?|0[.]0249\d*)(\s|$)
+# BR-34 dustrial_decor:cinder_block
+> attribute w4r5 minecraft:generic.movement_speed modifier value get 23237052-61ad-11eb-ae93-0242ac130002
+expect for entity w4r5 is (0[.]04(0\d*)?|0[.]039\d*)(\s|$)
+# BR-34 railways:black_flat_riveted_locometal
+> attribute w4r6 minecraft:generic.movement_speed modifier value get 23237052-61ad-11eb-ae93-0242ac130002
+expect for entity w4r6 is (0[.]025(0\d*)?|0[.]0249\d*)(\s|$)
+> pbot remove w4r0
+> pbot remove w4r1
+> pbot remove w4r2
+> pbot remove w4r3
+> pbot remove w4r4
+> pbot remove w4r5
+> pbot remove w4r6
+> pbot spawn w4r7 9014.5 -60 9074.5
+> pbot spawn w4r8 9020.5 -59.5 9074.5
+> pbot spawn w4r9 9026.5 -60.4375 9074.5
+> pbot spawn w4r10 9002.5 -60 9081.5
+> pbot spawn w4r11 9008.5 -60 9081.5
+> pbot spawn w4r12 9014.5 -60 9081.5
+> pbot spawn w4r13 9020.5 -60.0625 9081.5
+sleep 4
+# BR-34 architects_palette:oak_boards
+> attribute w4r7 minecraft:generic.movement_speed modifier value get 23237052-61ad-11eb-ae93-0242ac130002
+expect for entity w4r7 is (0[.]01(0\d*)?|0[.]009\d*)(\s|$)
+# BR-35 minecraft:oak_fence
+> attribute w4r8 minecraft:generic.movement_speed modifier value get 23237052-61ad-11eb-ae93-0242ac130002
+expect for entity w4r8 is (0[.]01(0\d*)?|0[.]009\d*)(\s|$)
+# BR-35 minecraft:red_bed[part=foot]
+> attribute w4r9 minecraft:generic.movement_speed modifier value get 23237052-61ad-11eb-ae93-0242ac130002
+expect for entity w4r9 is -(0[.]012(0\d*)?|0[.]0119\d*)(\s|$)
+# BR-36 minecraft:pumpkin
+> attribute w4r10 minecraft:generic.movement_speed modifier value get 23237052-61ad-11eb-ae93-0242ac130002
+expect for entity w4r10 is -(0[.]015(0\d*)?|0[.]0149\d*)(\s|$)
+# BR-37 minecraft:ochre_froglight
+> attribute w4r11 minecraft:generic.movement_speed modifier value get 23237052-61ad-11eb-ae93-0242ac130002
+expect for entity w4r11 is -(0[.]012(0\d*)?|0[.]0119\d*)(\s|$)
+# BR-37 create_dd:black_padded_rubber
+> attribute w4r12 minecraft:generic.movement_speed modifier value get 23237052-61ad-11eb-ae93-0242ac130002
+expect for entity w4r12 is -(0[.]012(0\d*)?|0[.]0119\d*)(\s|$)
+# BR-37 endercrop:tilled_end_stone
+> attribute w4r13 minecraft:generic.movement_speed modifier value get 23237052-61ad-11eb-ae93-0242ac130002
+expect for entity w4r13 is -(0[.]02(0\d*)?|0[.]019\d*)(\s|$)
+> pbot remove w4r7
+> pbot remove w4r8
+> pbot remove w4r9
+> pbot remove w4r10
+> pbot remove w4r11
+> pbot remove w4r12
+> pbot remove w4r13
+> pbot spawn w4r14 9026.5 -60 9081.5
+> pbot spawn w4r15 9002.5 -60 9088.5
+> pbot spawn w4r16 9008.5 -60 9088.5
+> pbot spawn w4r17 9014.5 -60 9088.5
+> pbot spawn w4r18 9020.5 -60 9088.5
+sleep 4
+# BR-38 securitycraft:reinforced_stone
+> attribute w4r14 minecraft:generic.movement_speed modifier value get 23237052-61ad-11eb-ae93-0242ac130002
+expect for entity w4r14 is (0[.]005(0\d*)?|0[.]0049\d*)(\s|$)
+# BR-38 securitycraft:reinforced_white_concrete
+> attribute w4r15 minecraft:generic.movement_speed modifier value get 23237052-61ad-11eb-ae93-0242ac130002
+expect for entity w4r15 is (0[.]04(0\d*)?|0[.]039\d*)(\s|$)
+# BR-38 securitycraft:reinforced_sticky_piston[facing=up]
+> attribute w4r16 minecraft:generic.movement_speed modifier value get 23237052-61ad-11eb-ae93-0242ac130002
+expect for entity w4r16 is -(0[.]035(0\d*)?|0[.]0349\d*)(\s|$)
+# BR-38 securitycraft:reinforced_sticky_piston[facing=north]
+> attribute w4r17 minecraft:generic.movement_speed modifier value get 23237052-61ad-11eb-ae93-0242ac130002
+expect for entity w4r17 has no modifier
+# BR-40 minecraft:sand
+> attribute w4r18 minecraft:generic.movement_speed modifier value get 23237052-61ad-11eb-ae93-0242ac130002
+expect for entity w4r18 is -(0[.]015(0\d*)?|0[.]0149\d*)(\s|$)
+> pbot remove w4r14
+> pbot remove w4r15
+> pbot remove w4r16
+> pbot remove w4r17
+> pbot remove w4r18
+# BR-40 the log half
+bootexpect \[surface\] \d+ tier speeds applied to BlockRunner
+bootreject without BlockRunnerSpeedConfigMixin
+> kill @e[type=!minecraft:player,x=9000,y=-64,z=9064,dx=31,dy=40,dz=31]
+reject (\[cdevtest\] .*(done=0|error=)|Unknown (item|block|block type|entity)|Incorrect argument for command|Unknown or incomplete command|That position is not loaded|No player was found)
+
+## SQ-W4G-03 | Merged items in chests, boxes and drops; milk cauldron into a bottle
+@group A
+@commands old items in containers, `/ccswap items`, a chest opened by a bot
+@pass the surviving item with the same total, name kept; no item lost
+@fails the swap lists or the item merge code
+@jars creativecommon creativedelight
+@reviewed 2026-12-04
+@from SWP-03 SWP-04 SWP-05 SWP-07 MG-07
+pace 0.3
+> gamerule naturalRegeneration false
+> gamerule doMobSpawning false
+> gamerule doDaylightCycle false
+> time set noon
+> weather clear 1000000
+> scoreboard objectives add w4p dummy
+> forceload add 9000 9128 9031 9159
+sleep 1
+> pbot spawn w4s 9003.5 -60 9148.5 minecraft:overworld survival
+sleep 5
+> clear w4s
+> effect clear w4s
+> pbot vulnerable w4s on
+> pbot pickup w4s off
+# SWP-03
+> setblock 9003 -60 9136 minecraft:chest{Items:[{Slot:0b,id:"alexsmobs:banana",Count:5b,tag:{display:{Name:'"Bob"'}}}]}
+> ccswap items
+sleep 4
+> cdevtest inv 9003 -60 9136
+> data get block 9003 -60 9136 Items
+expect verb=inv slot=0 item="?neapolitan:banana\*5
+expect following block data: .*neapolitan:banana.*Bob|following block data: .*Bob.*neapolitan:banana
+# SWP-04 open the chest
+> setblock 9008 -60 9136 minecraft:chest{Items:[{Slot:0b,id:"vintagedelight:vinegar_bottle",Count:64b}]}
+> tp w4s 9008.5 -60 9138.5
+> cdevtest use 9008 -60 9136 as=w4s held=none face=south
+sleep 3
+> data get block 9008 -60 9136 Items
+> cdevtest inv 9008 -60 9136
+# writeup SWP-04: 16-stacks or the survivor's stack size; the jar stacks to 64, so one slot of 64 (total 64)
+count verb=inv slot=\d+ item="?vintagedelight:vinegar_jar\*64\b == 1
+reject verb=inv slot=\d+ item="?vintagedelight:vinegar_bottle
+# SWP-05 a shulker box in a chest
+> setblock 9013 -60 9136 minecraft:chest{Items:[{Slot:0b,id:"minecraft:shulker_box",Count:1b,tag:{BlockEntityTag:{id:"minecraft:shulker_box",Items:[{Slot:0b,id:"farmersrespite:coffee",Count:2b}]}}}]}
+> tp w4s 9013.5 -60 9138.5
+> cdevtest use 9013 -60 9136 as=w4s held=none face=south
+sleep 3
+> data get block 9013 -60 9136 Items
+expect following block data: .*shulker_box.*rusticdelight:coffee|following block data: .*rusticdelight:coffee.*shulker_box
+# SWP-07 a dropped stack
+> summon minecraft:item 9020.5 -60 9136.5 {PickupDelay:32767s,Item:{id:"alexsmobs:banana",Count:3b}}
+sleep 2
+> execute if entity @e[type=minecraft:item,x=9020,y=-60,z=9136,distance=..4,nbt={Item:{id:"neapolitan:banana",Count:3b}}] run say W4P SWP07
+expect \] W4P SWP07\s*$
+# MG-07 a glass bottle on a milk cauldron
+> setblock 9025 -60 9136 neapolitan:milk_cauldron[level=3]
+> tp w4s 9025.5 -60 9138.5
+> pbot inv w4s clear
+> cdevtest use 9025 -60 9136 as=w4s held=minecraft:glass_bottle face=up
+sleep 2
+> execute if entity @a[name=w4s,nbt={Inventory:[{id:"farmersdelight:milk_bottle"}]}] run say W4P MG07
+expect \] W4P MG07\s*$
+> pbot remove w4s
+> kill @e[type=!minecraft:player,x=9000,y=-64,z=9128,dx=31,dy=40,dz=31]
+reject (\[cdevtest\] .*(done=0|error=)|Unknown (item|block|block type|entity)|Incorrect argument for command|Unknown or incomplete command|That position is not loaded|No player was found)
+
+## SQ-W4G-04 | Mooblooms: shears on every variant, bare shears, spawn eggs on a moobloom, flower pools, tags, shared flowers
+@group A
+@commands a bot shears, feeds and uses eggs on cows and mooblooms
+@pass flowers and calves as in the writeup
+@fails the moobloom entity, its pools or the compat tags
+@jars moremooblooms
+@reviewed 2026-12-04
+@from MB-22 MB-65 MB-73 MB-86 MB-87 MB-90
+pace 0.3
+> gamerule naturalRegeneration false
+> gamerule doMobSpawning false
+> gamerule doDaylightCycle false
+> time set noon
+> weather clear 1000000
+> scoreboard objectives add w4p dummy
+> forceload add 9000 9192 9031 9223
+sleep 1
+> pbot spawn w4m 9003.5 -60 9220.5 minecraft:overworld survival
+sleep 5
+> clear w4m
+> effect clear w4m
+> pbot vulnerable w4m on
+> pbot pickup w4m off
+# MB-22 shear each variant
+> pbot inv w4m clear
+> pbot inv w4m set 0 minecraft:shears 1
+> pbot inv w4m select 0
+> summon moremooblooms:moobloom 9002.5 -60 9196.5 {NoAI:1b,PersistenceRequired:1b,Variant:"moremooblooms:moobloom"}
+> summon moremooblooms:moobloom 9005.5 -60 9196.5 {NoAI:1b,PersistenceRequired:1b,Variant:"moremooblooms:sunbloom"}
+> summon moremooblooms:moobloom 9008.5 -60 9196.5 {NoAI:1b,PersistenceRequired:1b,Variant:"moremooblooms:rosebloom"}
+> summon moremooblooms:moobloom 9011.5 -60 9196.5 {NoAI:1b,PersistenceRequired:1b,Variant:"moremooblooms:peonybloom"}
+> summon moremooblooms:moobloom 9014.5 -60 9196.5 {NoAI:1b,PersistenceRequired:1b,Variant:"moremooblooms:onionbloom"}
+> summon moremooblooms:moobloom 9017.5 -60 9196.5 {NoAI:1b,PersistenceRequired:1b,Variant:"moremooblooms:bluebloom"}
+> summon moremooblooms:moobloom 9020.5 -60 9196.5 {NoAI:1b,PersistenceRequired:1b,Variant:"moremooblooms:orchidbloom"}
+> summon moremooblooms:moobloom 9023.5 -60 9196.5 {NoAI:1b,PersistenceRequired:1b,Variant:"moremooblooms:lilybloom"}
+> summon moremooblooms:moobloom 9026.5 -60 9196.5 {NoAI:1b,PersistenceRequired:1b,Variant:"moremooblooms:oxeyebloom"}
+> tp w4m 9002.5 -60 9198.5
+> pbot interact w4m @e[type=moremooblooms:moobloom,x=9002.5,y=-60,z=9196.5,distance=..1.5,limit=1]
+> cdevtest items 9002 -60 9196 2
+> execute if entity @e[type=moremooblooms:moobloom,x=9002.5,y=-60,z=9196.5,distance=..1.5,nbt={Sheared:1b},limit=1] run say W4P MB22moobloom
+expect \] W4P MB22moobloom\s*$
+> tp w4m 9005.5 -60 9198.5
+> pbot interact w4m @e[type=moremooblooms:moobloom,x=9005.5,y=-60,z=9196.5,distance=..1.5,limit=1]
+> cdevtest items 9005 -60 9196 2
+> execute if entity @e[type=moremooblooms:moobloom,x=9005.5,y=-60,z=9196.5,distance=..1.5,nbt={Sheared:1b},limit=1] run say W4P MB22sunbloom
+expect \] W4P MB22sunbloom\s*$
+> tp w4m 9008.5 -60 9198.5
+> pbot interact w4m @e[type=moremooblooms:moobloom,x=9008.5,y=-60,z=9196.5,distance=..1.5,limit=1]
+> cdevtest items 9008 -60 9196 2
+> execute if entity @e[type=moremooblooms:moobloom,x=9008.5,y=-60,z=9196.5,distance=..1.5,nbt={Sheared:1b},limit=1] run say W4P MB22rosebloom
+expect \] W4P MB22rosebloom\s*$
+> tp w4m 9011.5 -60 9198.5
+> pbot interact w4m @e[type=moremooblooms:moobloom,x=9011.5,y=-60,z=9196.5,distance=..1.5,limit=1]
+> cdevtest items 9011 -60 9196 2
+> execute if entity @e[type=moremooblooms:moobloom,x=9011.5,y=-60,z=9196.5,distance=..1.5,nbt={Sheared:1b},limit=1] run say W4P MB22peonybloom
+expect \] W4P MB22peonybloom\s*$
+> tp w4m 9014.5 -60 9198.5
+> pbot interact w4m @e[type=moremooblooms:moobloom,x=9014.5,y=-60,z=9196.5,distance=..1.5,limit=1]
+> cdevtest items 9014 -60 9196 2
+> execute if entity @e[type=moremooblooms:moobloom,x=9014.5,y=-60,z=9196.5,distance=..1.5,nbt={Sheared:1b},limit=1] run say W4P MB22onionbloom
+expect \] W4P MB22onionbloom\s*$
+> tp w4m 9017.5 -60 9198.5
+> pbot interact w4m @e[type=moremooblooms:moobloom,x=9017.5,y=-60,z=9196.5,distance=..1.5,limit=1]
+> cdevtest items 9017 -60 9196 2
+> execute if entity @e[type=moremooblooms:moobloom,x=9017.5,y=-60,z=9196.5,distance=..1.5,nbt={Sheared:1b},limit=1] run say W4P MB22bluebloom
+expect \] W4P MB22bluebloom\s*$
+> tp w4m 9020.5 -60 9198.5
+> pbot interact w4m @e[type=moremooblooms:moobloom,x=9020.5,y=-60,z=9196.5,distance=..1.5,limit=1]
+> cdevtest items 9020 -60 9196 2
+> execute if entity @e[type=moremooblooms:moobloom,x=9020.5,y=-60,z=9196.5,distance=..1.5,nbt={Sheared:1b},limit=1] run say W4P MB22orchidbloom
+expect \] W4P MB22orchidbloom\s*$
+> tp w4m 9023.5 -60 9198.5
+> pbot interact w4m @e[type=moremooblooms:moobloom,x=9023.5,y=-60,z=9196.5,distance=..1.5,limit=1]
+> cdevtest items 9023 -60 9196 2
+> execute if entity @e[type=moremooblooms:moobloom,x=9023.5,y=-60,z=9196.5,distance=..1.5,nbt={Sheared:1b},limit=1] run say W4P MB22lilybloom
+expect \] W4P MB22lilybloom\s*$
+> tp w4m 9026.5 -60 9198.5
+> pbot interact w4m @e[type=moremooblooms:moobloom,x=9026.5,y=-60,z=9196.5,distance=..1.5,limit=1]
+> cdevtest items 9026 -60 9196 2
+> execute if entity @e[type=moremooblooms:moobloom,x=9026.5,y=-60,z=9196.5,distance=..1.5,nbt={Sheared:1b},limit=1] run say W4P MB22oxeyebloom
+expect \] W4P MB22oxeyebloom\s*$
+count verb=items items=\S*minecraft:\S+ stacks=[1-9] >= 9
+> kill @e[type=!minecraft:player,x=9000,y=-64,z=9192,dx=31,dy=20,dz=31]
+# MB-87 bare roseblooms back to cows, 3 drops each (the total is printed)
+> scoreboard players set #bare w4p 0
+> pbot inv w4m clear
+> pbot inv w4m set 0 minecraft:shears 1
+> pbot inv w4m select 0
+> tp w4m 9004.5 -60 9206.5
+repeat 10
+> summon moremooblooms:moobloom 9004.5 -60 9204.5 {NoAI:1b,PersistenceRequired:1b,Variant:"moremooblooms:rosebloom",Sheared:1b}
+> pbot interact w4m @e[type=moremooblooms:moobloom,x=9004.5,y=-60,z=9204.5,distance=..1.5,limit=1]
+> execute if entity @e[type=minecraft:cow,x=9004.5,y=-60,z=9204.5,distance=..1.5,limit=1] run scoreboard players add #bare w4p 1
+> kill @e[type=minecraft:cow,x=9004.5,y=-60,z=9204.5,distance=..3]
+end
+> scoreboard players get #bare w4p
+> kill @e[type=minecraft:item,x=9004.5,y=-60,z=9204.5,distance=..3,nbt={Item:{id:"minecraft:leather"}}]
+> cdevtest items 9004 -60 9204 3
+expect verb=items items=\S*minecraft:(rose_bush|poppy|red_tulip)
+> execute if score #bare w4p matches 10 run say W4P MB87
+expect \] W4P MB87\s*$
+# MB-73 spawn eggs on a lilybloom
+> summon moremooblooms:moobloom 9012.5 -60 9204.5 {NoAI:1b,PersistenceRequired:1b,Variant:"moremooblooms:lilybloom"}
+> pbot inv w4m clear
+> give w4m moremooblooms:moobloom_spawn_egg{EntityTag:{Variant:"moremooblooms:rosebloom"}}
+> pbot inv w4m select 0
+> tp w4m 9012.5 -60 9206.5
+> pbot interact w4m @e[type=moremooblooms:moobloom,x=9012.5,y=-60,z=9204.5,distance=..1.5,limit=1]
+> execute if entity @e[type=moremooblooms:moobloom,x=9012.5,y=-60,z=9204.5,distance=..3,nbt={Variant:"moremooblooms:rosebloom"},nbt=!{Age:0}] run say W4P MB73rosebloom
+expect \] W4P MB73rosebloom\s*$
+> summon moremooblooms:moobloom 9018.5 -60 9204.5 {NoAI:1b,PersistenceRequired:1b,Variant:"moremooblooms:lilybloom"}
+> pbot inv w4m clear
+> give w4m moremooblooms:moobloom_spawn_egg
+> pbot inv w4m select 0
+> tp w4m 9018.5 -60 9206.5
+> pbot interact w4m @e[type=moremooblooms:moobloom,x=9018.5,y=-60,z=9204.5,distance=..1.5,limit=1]
+> execute if entity @e[type=moremooblooms:moobloom,x=9018.5,y=-60,z=9204.5,distance=..3,nbt={Variant:"moremooblooms:lilybloom"},nbt=!{Age:0}] run say W4P MB73lilybloom
+expect \] W4P MB73lilybloom\s*$
+# MB-86 the flower pool of 20 roseblooms
+repeat 20
+> summon moremooblooms:moobloom 9026.5 -60 9204.5 {NoAI:1b,PersistenceRequired:1b,Variant:"moremooblooms:rosebloom"}
+end
+> execute store result score #rose w4p if entity @e[type=moremooblooms:moobloom,x=9026.5,y=-60,z=9204.5,distance=..1.5,nbt={Flowers:["minecraft:rose_bush"]}]
+> scoreboard players get #rose w4p
+> execute store result score #poppy w4p if entity @e[type=moremooblooms:moobloom,x=9026.5,y=-60,z=9204.5,distance=..1.5,nbt={Flowers:["minecraft:poppy"]}]
+> scoreboard players get #poppy w4p
+> execute store result score #tulip w4p if entity @e[type=moremooblooms:moobloom,x=9026.5,y=-60,z=9204.5,distance=..1.5,nbt={Flowers:["minecraft:red_tulip"]}]
+> scoreboard players get #tulip w4p
+> execute if score #rose w4p matches 4.. if score #poppy w4p matches 2.. if score #tulip w4p matches 0..8 run say W4P MB86
+expect \] W4P MB86\s*$
+# MB-65 the compat tags of section 4.10
+> execute if entity @e[type=#forge:milkable,type=moremooblooms:moobloom,x=9026.5,y=-60,z=9204.5,distance=..1.5] run say W4P MB65 forge:milkable
+expect \] W4P MB65 forge:milkable\s*$
+> execute if entity @e[type=#alexsmobs:passive_land_animals,type=moremooblooms:moobloom,x=9026.5,y=-60,z=9204.5,distance=..1.5] run say W4P MB65 alexsmobs:passive_land_animals
+expect \] W4P MB65 alexsmobs:passive_land_animals\s*$
+> execute if entity @e[type=#supplementaries:eats_fodder,type=moremooblooms:moobloom,x=9026.5,y=-60,z=9204.5,distance=..1.5] run say W4P MB65 supplementaries:eats_fodder
+expect \] W4P MB65 supplementaries:eats_fodder\s*$
+> execute if entity @e[type=#supplementaries:cage_baby_catchable,type=moremooblooms:moobloom,x=9026.5,y=-60,z=9204.5,distance=..1.5] run say W4P MB65 supplementaries:cage_baby_catchable
+expect \] W4P MB65 supplementaries:cage_baby_catchable\s*$
+> execute if entity @e[type=#abnormals_delight:scavenges_leather,type=moremooblooms:moobloom,x=9026.5,y=-60,z=9204.5,distance=..1.5] run say W4P MB65 abnormals_delight:scavenges_leather
+expect \] W4P MB65 abnormals_delight:scavenges_leather\s*$
+> execute if entity @e[type=#botania:cocoon/common,type=moremooblooms:moobloom,x=9026.5,y=-60,z=9204.5,distance=..1.5] run say W4P MB65 botania:cocoon/common
+expect \] W4P MB65 botania:cocoon/common\s*$
+> execute if entity @e[type=#delightful:fatty_animals,type=moremooblooms:moobloom,x=9026.5,y=-60,z=9204.5,distance=..1.5] run say W4P MB65 delightful:fatty_animals
+expect \] W4P MB65 delightful:fatty_animals\s*$
+> kill @e[type=moremooblooms:moobloom,x=9026.5,y=-60,z=9204.5,distance=..1.5]
+# MB-90 20 cows with dandelions, 20 with pink tulips
+> pbot inv w4m clear
+> pbot inv w4m set 0 minecraft:dandelion 64
+> pbot inv w4m select 0
+> tp w4m 9004.5 -60 9216.5
+> scoreboard players set #moobloom w4p 0
+> scoreboard players set #sunbloom w4p 0
+repeat 20
+> summon minecraft:cow 9004.5 -60 9214.5 {NoAI:1b,PersistenceRequired:1b}
+> pbot interact w4m @e[type=minecraft:cow,x=9004.5,y=-60,z=9214.5,distance=..1.5,limit=1]
+> execute if entity @e[type=moremooblooms:moobloom,x=9004.5,y=-60,z=9214.5,distance=..1.5,nbt={Variant:"moremooblooms:moobloom"},limit=1] run scoreboard players add #moobloom w4p 1
+> execute if entity @e[type=moremooblooms:moobloom,x=9004.5,y=-60,z=9214.5,distance=..1.5,nbt={Variant:"moremooblooms:sunbloom"},limit=1] run scoreboard players add #sunbloom w4p 1
+> kill @e[type=!minecraft:player,x=9004.5,y=-60,z=9214.5,distance=..1.5]
+end
+> scoreboard players get #moobloom w4p
+> scoreboard players get #sunbloom w4p
+> pbot inv w4m clear
+> pbot inv w4m set 0 minecraft:pink_tulip 64
+> pbot inv w4m select 0
+> tp w4m 9012.5 -60 9216.5
+> scoreboard players set #onionbloom w4p 0
+> scoreboard players set #peonybloom w4p 0
+repeat 20
+> summon minecraft:cow 9012.5 -60 9214.5 {NoAI:1b,PersistenceRequired:1b}
+> pbot interact w4m @e[type=minecraft:cow,x=9012.5,y=-60,z=9214.5,distance=..1.5,limit=1]
+> execute if entity @e[type=moremooblooms:moobloom,x=9012.5,y=-60,z=9214.5,distance=..1.5,nbt={Variant:"moremooblooms:onionbloom"},limit=1] run scoreboard players add #onionbloom w4p 1
+> execute if entity @e[type=moremooblooms:moobloom,x=9012.5,y=-60,z=9214.5,distance=..1.5,nbt={Variant:"moremooblooms:peonybloom"},limit=1] run scoreboard players add #peonybloom w4p 1
+> kill @e[type=!minecraft:player,x=9012.5,y=-60,z=9214.5,distance=..1.5]
+end
+> scoreboard players get #onionbloom w4p
+> scoreboard players get #peonybloom w4p
+> execute if score #moobloom w4p matches 13..20 if score #sunbloom w4p matches 0..7 run say W4P MB90A
+expect \] W4P MB90A\s*$
+> execute if score #onionbloom w4p matches 4..16 if score #peonybloom w4p matches 4..16 run say W4P MB90B
+expect \] W4P MB90B\s*$
+> pbot remove w4m
+> kill @e[type=!minecraft:player,x=9000,y=-64,z=9192,dx=31,dy=40,dz=31]
+reject (\[cdevtest\] .*(done=0|error=)|Unknown (item|block|block type|entity)|Incorrect argument for command|Unknown or incomplete command|That position is not loaded|No player was found)
+
+## SQ-W4G-05 | Potion buckets: clouds, air click, off hand, creative, cooldown, dispenser credit
+@group A
+@commands a bot uses potion buckets on the ground, in the air and from a dispenser
+@pass a cloud and Speed from a ground click only; creative keeps it; the bot is credited with the pig
+@fails the potion bucket script of Creative Brewing
+@jars creativebrewing
+@reviewed 2026-12-04
+@from PB-03 PB-06 PB-07 PB-08 PB-09 PB-24
+pace 0.3
+> gamerule naturalRegeneration false
+> gamerule doMobSpawning false
+> gamerule doDaylightCycle false
+> time set noon
+> weather clear 1000000
+> scoreboard objectives add w4p dummy
+> forceload add 9000 9256 9031 9287
+sleep 1
+> pbot spawn w4b 9003.5 -60 9284.5 minecraft:overworld survival
+sleep 5
+> clear w4b
+> effect clear w4b
+> pbot vulnerable w4b on
+> pbot pickup w4b off
+# PB-06 a click in the air
+> tp w4b 9003.5 -60 9264.5 0 -90
+> cdevtest useair as=w4b held=creativebrewing:potion_bucket{Potion:'minecraft:swiftness'}
+sleep 1
+> execute if entity @e[type=minecraft:area_effect_cloud,x=9003.5,y=-60,z=9264.5,distance=..6] run say W4P PB06
+reject \] W4P PB06\s*$
+expect verb=useair .*creativebrewing:potion_bucket
+# PB-07 the bucket in the off hand
+> pbot inv w4b clear
+> pbot inv w4b set 40 creativebrewing:potion_bucket{Potion:"minecraft:swiftness"} 1
+> tp w4b 9003.5 -60 9264.5 0 90
+> cdevtest use 9003 -61 9264 as=w4b face=up hand=client
+sleep 1
+> execute if entity @e[type=minecraft:area_effect_cloud,x=9003.5,y=-60,z=9264.5,distance=..6] run say W4P PB07
+reject \] W4P PB07\s*$
+# PB-03 the regular bucket
+> pbot inv w4b clear
+> effect clear w4b
+> cdevtest use 9003 -61 9264 as=w4b held=creativebrewing:potion_bucket{Potion:'minecraft:swiftness'} face=up hand=client
+> execute if entity @e[type=minecraft:area_effect_cloud,x=9003.5,y=-60,z=9264.5,distance=..6] run say W4P PB03
+expect \] W4P PB03\s*$
+sleep 3
+> cdevtest player w4b
+expect name=w4b .*effects=\S*minecraft:speed
+expect verb=use .*minecraft:bucket
+# PB-09 two clicks within a second: the second keeps its bucket
+sleep 2
+pace 0.05
+> pbot inv w4b clear
+> cdevtest use 9003 -61 9264 as=w4b held=creativebrewing:potion_bucket{Potion:'minecraft:swiftness'} face=up hand=client
+> cdevtest use 9003 -61 9264 as=w4b held=creativebrewing:potion_bucket{Potion:'minecraft:swiftness'} face=up hand=client
+pace 0.3
+> execute if entity @a[name=w4b,nbt={Inventory:[{id:"creativebrewing:potion_bucket"}]}] run say W4P PB09
+expect \] W4P PB09\s*$
+# PB-08 creative keeps the bucket
+sleep 3
+> pbot inv w4b clear
+> gamemode creative w4b
+> tp w4b 9020.5 -60 9264.5 0 90
+> cdevtest use 9020 -61 9264 as=w4b held=creativebrewing:potion_bucket{Potion:'minecraft:swiftness'} face=up hand=client
+> execute if entity @e[type=minecraft:area_effect_cloud,x=9020.5,y=-60,z=9264.5,distance=..6] run say W4P PB08CLOUD
+expect \] W4P PB08CLOUD\s*$
+> execute if entity @a[name=w4b,nbt={Inventory:[{id:"creativebrewing:potion_bucket"}]}] run say W4P PB08KEPT
+expect \] W4P PB08KEPT\s*$
+# PB-24 a dispenser placed by the bot credits its kill to the bot
+> scoreboard objectives add w4k minecraft.killed:minecraft.pig
+> scoreboard players set w4b w4k 0
+> gamemode survival w4b
+> pbot inv w4b clear
+> tp w4b 9010.5 -60 9276.5 0 90
+> cdevtest use 9010 -61 9278 as=w4b held=minecraft:dispenser face=up
+> data merge block 9010 -60 9278 {Items:[{Slot:0b,id:"creativebrewing:potion_bucket",Count:1b,tag:{Potion:"minecraft:strong_harming"}}]}
+> tp w4b 9028.5 -60 9276.5
+> summon minecraft:pig 9010.5 -59 9278.5 {NoAI:1b,NoGravity:1b,PersistenceRequired:1b,Health:2f}
+> setblock 9011 -60 9278 minecraft:redstone_block
+sleep 5
+> scoreboard players get w4b w4k
+> execute if entity @e[type=minecraft:pig,x=9010.5,y=-59,z=9278.5,distance=..3] run say W4P PB24ALIVE
+reject \] W4P PB24ALIVE\s*$
+> execute if score w4b w4k matches 1.. run say W4P PB24CREDIT
+expect \] W4P PB24CREDIT\s*$
+> scoreboard objectives remove w4k
+> pbot remove w4b
+> kill @e[type=!minecraft:player,x=9000,y=-64,z=9256,dx=31,dy=40,dz=31]
+reject (\[cdevtest\] .*(done=0|error=)|Unknown (item|block|block type|entity)|Incorrect argument for command|Unknown or incomplete command|That position is not loaded|No player was found)
+
+## SQ-W4G-06 | Clock: 45 minute days, 15 minute nights, sun stopped on an empty server
+@group A
+@commands `/cdevtest tickwarp` with a bot online, then 30 s with nobody online
+@pass the sun moves at the stated speeds; with nobody online it stands still while game time runs
+@fails `[time]` in creativecalendar-common.toml or the pause mixins
+@jars creativecalendar
+@reviewed 2026-12-04
+@from TI-02 TI-24 TI-09 TI-26
+pace 0.3
+> gamerule naturalRegeneration false
+> gamerule doMobSpawning false
+> gamerule doDaylightCycle false
+> time set noon
+> weather clear 1000000
+> scoreboard objectives add w4p dummy
+> forceload add 9000 9320 9031 9351
+sleep 1
+> pbot spawn w4t 9003.5 -60 9328.5 minecraft:overworld survival
+sleep 5
+> clear w4t
+> effect clear w4t
+> pbot vulnerable w4t on
+> pbot pickup w4t off
+# TI-02 and TI-24: 6000 game ticks move the sun 1633 by day (45 min for 14700) and 3102 by night (15 min for 9300)
+> gamerule doDaylightCycle true
+> time set 1000
+> execute store result score #a w4p run time query daytime
+> cdevtest tickwarp 6000
+waitlog verb=tickwarp .*end=done 300
+> execute store result score #b w4p run time query daytime
+> scoreboard players operation #b w4p -= #a w4p
+> scoreboard players get #b w4p
+> execute if score #b w4p matches 1580..1690 run say W4P TI02DAY
+expect \] W4P TI02DAY\s*$
+> time set 14000
+> execute store result score #a w4p run time query daytime
+> cdevtest tickwarp 6000
+waitlog verb=tickwarp .*end=done 300
+> execute store result score #b w4p run time query daytime
+> scoreboard players operation #b w4p -= #a w4p
+> scoreboard players get #b w4p
+> execute if score #b w4p matches 3000..3200 run say W4P TI02NIGHT
+expect \] W4P TI02NIGHT\s*$
+# TI-09 (the daytime part) and TI-26: nobody online
+> time set 1000
+> pbot remove w4t
+sleep 3
+> execute store result score #a w4p run time query daytime
+> execute store result score #c w4p run time query gametime
+sleep 30
+> execute store result score #b w4p run time query daytime
+> execute store result score #d w4p run time query gametime
+> scoreboard players operation #b w4p -= #a w4p
+> scoreboard players operation #d w4p -= #c w4p
+> scoreboard players get #b w4p
+> scoreboard players get #d w4p
+> execute if score #b w4p matches 0 run say W4P TI09
+expect \] W4P TI09\s*$
+> execute if score #d w4p matches 200.. run say W4P TI26
+expect \] W4P TI26\s*$
+> gamerule doDaylightCycle false
+> time set noon
+> kill @e[type=!minecraft:player,x=9000,y=-64,z=9320,dx=31,dy=40,dz=31]
+reject (\[cdevtest\] .*(done=0|error=)|Unknown (item|block|block type|entity)|Incorrect argument for command|Unknown or incomplete command|That position is not loaded|No player was found)
+
+## SQ-W4G-07 | Bubble columns move fish but not squid, dolphins, turtles, sharks or orcas; bone meal on poppies
+@group A
+@commands mobs summoned in soul sand and magma columns; bone meal on a poppy and a grown poppy
+@pass only the cod is at the top after 1.5 s; no grown bush and no loose poppy
+@fails the bubble column tag or the Bushier Flowers switch
+@jars creativecompat
+@reviewed 2026-12-04
+@from MT-01 MT-02 MT-03 MT-04 MT-06 MT-07
+pace 0.3
+> gamerule naturalRegeneration false
+> gamerule doMobSpawning false
+> gamerule doDaylightCycle false
+> time set noon
+> weather clear 1000000
+> scoreboard objectives add w4p dummy
+> forceload add 9000 9384 9031 9415
+sleep 1
+# columns of 5 x 5, 14 high: soul sand pushes up, magma pulls down; speed 0 keeps the mobs from swimming
+> fill 9001 -61 9385 9007 -46 9391 minecraft:glass
+> fill 9002 -61 9386 9006 -61 9390 minecraft:soul_sand
+> fill 9002 -60 9386 9006 -47 9390 minecraft:water
+> fill 9002 -60 9386 9006 -47 9390 minecraft:bubble_column[drag=false]
+> fill 9009 -61 9385 9015 -46 9391 minecraft:glass
+> fill 9010 -61 9386 9014 -61 9390 minecraft:magma_block
+> fill 9010 -60 9386 9014 -47 9390 minecraft:water
+> fill 9010 -60 9386 9014 -47 9390 minecraft:bubble_column[drag=true]
+sleep 3
+> summon minecraft:cod 9004.5 -59 9388.5 {PersistenceRequired:1b,Attributes:[{Name:"minecraft:generic.movement_speed",Base:0d}]}
+sleep 1.5
+> cdevtest entities 9004 -52 9388 12 type=minecraft:cod
+> execute if entity @e[type=minecraft:cod,x=9000,y=-53,z=9384,dx=8,dy=20,dz=8] run say W4P MT04
+expect \] W4P MT04\s*$
+> kill @e[type=minecraft:cod,x=9000,y=-64,z=9384,dx=8,dy=40,dz=8]
+> summon minecraft:squid 9004.5 -59 9388.5 {PersistenceRequired:1b,Attributes:[{Name:"minecraft:generic.movement_speed",Base:0d}]}
+sleep 1.5
+> cdevtest entities 9004 -52 9388 12 type=minecraft:squid
+> execute if entity @e[type=minecraft:squid,x=9000,y=-53,z=9384,dx=8,dy=20,dz=8] run say W4P MT01squid
+reject \] W4P MT01squid\s*$
+> kill @e[type=minecraft:squid,x=9000,y=-64,z=9384,dx=8,dy=40,dz=8]
+> summon minecraft:dolphin 9004.5 -59 9388.5 {PersistenceRequired:1b,Attributes:[{Name:"minecraft:generic.movement_speed",Base:0d}]}
+sleep 1.5
+> cdevtest entities 9004 -52 9388 12 type=minecraft:dolphin
+> execute if entity @e[type=minecraft:dolphin,x=9000,y=-53,z=9384,dx=8,dy=20,dz=8] run say W4P MT01dolphin
+reject \] W4P MT01dolphin\s*$
+> kill @e[type=minecraft:dolphin,x=9000,y=-64,z=9384,dx=8,dy=40,dz=8]
+> summon minecraft:turtle 9004.5 -59 9388.5 {PersistenceRequired:1b,Attributes:[{Name:"minecraft:generic.movement_speed",Base:0d}]}
+sleep 1.5
+> cdevtest entities 9004 -52 9388 12 type=minecraft:turtle
+> execute if entity @e[type=minecraft:turtle,x=9000,y=-53,z=9384,dx=8,dy=20,dz=8] run say W4P MT01turtle
+reject \] W4P MT01turtle\s*$
+> kill @e[type=minecraft:turtle,x=9000,y=-64,z=9384,dx=8,dy=40,dz=8]
+> summon alexsmobs:hammerhead_shark 9004.5 -59 9388.5 {PersistenceRequired:1b,Attributes:[{Name:"minecraft:generic.movement_speed",Base:0d}]}
+sleep 1.5
+> cdevtest entities 9004 -52 9388 12 type=alexsmobs:hammerhead_shark
+> execute if entity @e[type=alexsmobs:hammerhead_shark,x=9000,y=-53,z=9384,dx=8,dy=20,dz=8] run say W4P MT03shark
+reject \] W4P MT03shark\s*$
+> kill @e[type=alexsmobs:hammerhead_shark,x=9000,y=-64,z=9384,dx=8,dy=40,dz=8]
+> summon alexsmobs:orca 9004.5 -59 9388.5 {PersistenceRequired:1b,Attributes:[{Name:"minecraft:generic.movement_speed",Base:0d}]}
+sleep 1.5
+> cdevtest entities 9004 -52 9388 12 type=alexsmobs:orca
+> execute if entity @e[type=alexsmobs:orca,x=9000,y=-53,z=9384,dx=8,dy=20,dz=8] run say W4P MT03orca
+reject \] W4P MT03orca\s*$
+> kill @e[type=alexsmobs:orca,x=9000,y=-64,z=9384,dx=8,dy=40,dz=8]
+# MT-02 magma
+> summon minecraft:glow_squid 9012.5 -50 9388.5 {PersistenceRequired:1b,Attributes:[{Name:"minecraft:generic.movement_speed",Base:0d}]}
+sleep 1.5
+> execute if entity @e[type=minecraft:glow_squid,x=9009,y=-55,z=9384,dx=8,dy=10,dz=8] run say W4P MT02
+expect \] W4P MT02\s*$
+# MT-06 and MT-07
+> setblock 9020 -61 9404 minecraft:grass_block
+> setblock 9020 -60 9404 minecraft:poppy
+repeat 10
+> cdevtest use 9020 -60 9404 held=minecraft:bone_meal face=up stand=9020,-60,9406
+end
+> execute if block 9020 -60 9404 bushierflowers:grown_poppy run say W4P MT06
+reject \] W4P MT06\s*$
+> setblock 9026 -61 9404 minecraft:grass_block
+> setblock 9026 -60 9404 bushierflowers:grown_poppy
+repeat 5
+> cdevtest use 9026 -60 9404 held=minecraft:bone_meal face=up stand=9026,-60,9406
+end
+> cdevtest entities 9026 -60 9404 4 type=minecraft:item
+> execute if entity @e[type=minecraft:item,x=9026,y=-60,z=9404,distance=..3] run say W4P MT07
+reject \] W4P MT07\s*$
+> execute if block 9026 -60 9404 bushierflowers:grown_poppy run say W4P MT07STAYS
+expect \] W4P MT07STAYS\s*$
+> kill @e[type=!minecraft:player,x=9000,y=-64,z=9384,dx=31,dy=40,dz=31]
+reject (\[cdevtest\] .*(done=0|error=)|Unknown (item|block|block type|entity)|Incorrect argument for command|Unknown or incomplete command|That position is not loaded|No player was found)
+
+## SQ-W4G-08 | Shields: netherite raised blocks lava and magma, diamond does not block magma
+@group A
+@commands bots with a raised shield in lava and on magma blocks
+@pass no damage behind netherite, the shield wears; damage behind diamond
+@fails the shield tiers (`blocksBurnTicks`) of Creative Equipment
+@jars creativeequipment
+@reviewed 2026-12-04
+@from SH-11 SH-35
+pace 0.3
+> gamerule naturalRegeneration false
+> gamerule doMobSpawning false
+> gamerule doDaylightCycle false
+> time set noon
+> weather clear 1000000
+> scoreboard objectives add w4p dummy
+> forceload add 9000 9448 9031 9479
+sleep 1
+> pbot spawn w4x 9003.5 -60 9476.5 minecraft:overworld survival
+sleep 5
+> clear w4x
+> effect clear w4x
+> pbot vulnerable w4x on
+> pbot pickup w4x off
+> pbot spawn w4y 9007.5 -60 9476.5 minecraft:overworld survival
+sleep 5
+> clear w4y
+> effect clear w4y
+> pbot vulnerable w4y on
+> pbot pickup w4y off
+> pbot spawn w4z 9011.5 -60 9476.5 minecraft:overworld survival
+sleep 5
+> clear w4z
+> effect clear w4z
+> pbot vulnerable w4z on
+> pbot pickup w4z off
+# SH-11 netherite raised in lava
+> fill 9002 -61 9450 9006 -61 9454 minecraft:stone
+> fill 9002 -60 9450 9006 -58 9454 minecraft:stone
+> fill 9003 -60 9451 9005 -59 9453 minecraft:air
+> pbot inv w4x set 40 creativeequipment:netherite_shield 1
+> tp w4x 9004.5 -60 9452.5
+> pbot useitem w4x off 400
+sleep 1
+> setblock 9004 -60 9452 minecraft:lava
+sleep 3
+> cdevtest player w4x
+> data get entity w4x Inventory[{Slot:-106b}].tag.Damage
+> setblock 9004 -60 9452 minecraft:air
+expect name=w4x .*health=20 max=
+expect w4x has the following entity data: [1-9]\d*
+# SH-35 magma: netherite blocks, diamond does not
+> setblock 9014 -61 9452 minecraft:magma_block
+> setblock 9020 -61 9452 minecraft:magma_block
+> pbot inv w4y set 40 creativeequipment:netherite_shield 1
+> pbot inv w4z set 40 creativeequipment:diamond_shield 1
+> pbot useitem w4y off 400
+> pbot useitem w4z off 400
+sleep 1
+> tp w4y 9014.5 -60 9452.5
+> tp w4z 9020.5 -60 9452.5
+sleep 3
+> cdevtest player w4y
+> cdevtest player w4z
+expect name=w4y .*health=20 max=
+expect name=w4z .*health=1\d
+> pbot remove w4x
+> pbot remove w4y
+> pbot remove w4z
+> kill @e[type=!minecraft:player,x=9000,y=-64,z=9448,dx=31,dy=40,dz=31]
+reject (\[cdevtest\] .*(done=0|error=)|Unknown (item|block|block type|entity)|Incorrect argument for command|Unknown or incomplete command|That position is not loaded|No player was found)
+
+## SQ-W4G-09 | Dropped items float or sink, burn without a crash; a TNT minecart fires shrapnel
+@group A
+@commands items summoned in water, lava and fire; a TNT minecart on an activator rail
+@pass planks, boat and bone meal at the surface, gunpowder on the ground; shrapnel flies
+@fails the item physics tags or the TNT handler
+@jars creativecompat
+@reviewed 2026-12-04
+@from IP-02 IP-13 TN-05
+pace 0.3
+> gamerule naturalRegeneration false
+> gamerule doMobSpawning false
+> gamerule doDaylightCycle false
+> time set noon
+> weather clear 1000000
+> scoreboard objectives add w4p dummy
+> forceload add 9000 9512 9031 9543
+sleep 1
+# IP-02 in water 3 deep
+> fill 9001 -60 9513 9011 -57 9517 minecraft:glass
+> fill 9002 -60 9514 9010 -58 9516 minecraft:water
+sleep 1
+> summon minecraft:item 9003.5 -58.5 9515.5 {PickupDelay:32767s,Item:{id:"minecraft:oak_planks",Count:1b}}
+> summon minecraft:item 9005.5 -58.5 9515.5 {PickupDelay:32767s,Item:{id:"minecraft:oak_boat",Count:1b}}
+> summon minecraft:item 9007.5 -58.5 9515.5 {PickupDelay:32767s,Item:{id:"minecraft:bone_meal",Count:1b}}
+> summon minecraft:item 9009.5 -58.5 9515.5 {PickupDelay:32767s,Item:{id:"minecraft:gunpowder",Count:1b}}
+sleep 8
+> execute if entity @e[type=minecraft:item,x=9000,y=-58,z=9512,dx=13,dy=3,dz=7,nbt={Item:{id:"minecraft:oak_planks"}}] run say W4P IP02planks
+expect \] W4P IP02planks\s*$
+> execute if entity @e[type=minecraft:item,x=9000,y=-58,z=9512,dx=13,dy=3,dz=7,nbt={Item:{id:"minecraft:oak_boat"}}] run say W4P IP02boat
+expect \] W4P IP02boat\s*$
+> execute if entity @e[type=minecraft:item,x=9000,y=-58,z=9512,dx=13,dy=3,dz=7,nbt={Item:{id:"minecraft:bone_meal"}}] run say W4P IP02bonemeal
+expect \] W4P IP02bonemeal\s*$
+> execute if entity @e[type=minecraft:item,x=9000,y=-62,z=9512,dx=13,dy=2,dz=7,nbt={Item:{id:"minecraft:gunpowder"}}] run say W4P IP02gunpowder
+expect \] W4P IP02gunpowder\s*$
+# IP-13 mixed items in lava and fire
+> fill 9001 -60 9522 9007 -59 9528 minecraft:stone
+> fill 9002 -60 9523 9006 -60 9527 minecraft:lava
+> fill 9002 -59 9523 9006 -59 9527 minecraft:air
+> setblock 9014 -61 9524 minecraft:netherrack
+> setblock 9014 -60 9524 minecraft:fire
+pace 0.1
+repeat 8
+> summon minecraft:item 9004.5 -58 9525.5 {Item:{id:"minecraft:oak_planks",Count:9b}}
+> summon minecraft:item 9014.5 -58 9524.5 {Item:{id:"minecraft:oak_planks",Count:9b}}
+> summon minecraft:item 9004.5 -58 9525.5 {Item:{id:"minecraft:glass",Count:9b}}
+> summon minecraft:item 9014.5 -58 9524.5 {Item:{id:"minecraft:glass",Count:9b}}
+> summon minecraft:item 9004.5 -58 9525.5 {Item:{id:"minecraft:wheat",Count:9b}}
+> summon minecraft:item 9014.5 -58 9524.5 {Item:{id:"minecraft:wheat",Count:9b}}
+> summon minecraft:item 9004.5 -58 9525.5 {Item:{id:"minecraft:iron_ingot",Count:9b}}
+> summon minecraft:item 9014.5 -58 9524.5 {Item:{id:"minecraft:iron_ingot",Count:9b}}
+> summon minecraft:item 9004.5 -58 9525.5 {Item:{id:"minecraft:paper",Count:9b}}
+> summon minecraft:item 9014.5 -58 9524.5 {Item:{id:"minecraft:paper",Count:9b}}
+> summon minecraft:item 9004.5 -58 9525.5 {Item:{id:"minecraft:gunpowder",Count:9b}}
+> summon minecraft:item 9014.5 -58 9524.5 {Item:{id:"minecraft:gunpowder",Count:9b}}
+> summon minecraft:item 9004.5 -58 9525.5 {Item:{id:"minecraft:netherite_ingot",Count:9b}}
+> summon minecraft:item 9014.5 -58 9524.5 {Item:{id:"minecraft:netherite_ingot",Count:9b}}
+> summon minecraft:item 9004.5 -58 9525.5 {Item:{id:"minecraft:white_wool",Count:9b}}
+> summon minecraft:item 9014.5 -58 9524.5 {Item:{id:"minecraft:white_wool",Count:9b}}
+end
+pace 0.3
+sleep 20
+bootreject NoClassDefFoundError.*ItemPhysicSplit
+# TN-05 a TNT minecart on a powered activator rail
+> setblock 9024 -61 9536 minecraft:redstone_block
+> setblock 9024 -60 9536 minecraft:activator_rail[powered=true]
+> summon minecraft:tnt_minecart 9024.5 -60 9536.5
+pace 0.1
+repeat 70
+> execute if entity @e[type=creativecompat:shrapnel] run say W4P TN05
+end
+pace 0.3
+expect \] W4P TN05\s*$
+> kill @e[type=!minecraft:player,x=9000,y=-64,z=9512,dx=31,dy=40,dz=31]
+reject (\[cdevtest\] .*(done=0|error=)|Unknown (item|block|block type|entity)|Incorrect argument for command|Unknown or incomplete command|That position is not loaded|No player was found)
+
+## SQ-W4G-10 | Drops: corncobs, burning sheep, feasts, shipping bin, cake slices
+@group A
+@commands `/cdevtest loot`, `kill`, `break` and `use`
+@pass drops as in the writeup
+@fails a loot modifier of Creative Delight
+@jars creativedelight
+@reviewed 2026-12-04
+@from CORN-04 LGM-06 LGM-10 SHB-11 MG-10
+pace 0.3
+> gamerule naturalRegeneration false
+> gamerule doMobSpawning false
+> gamerule doDaylightCycle false
+> time set noon
+> weather clear 1000000
+> scoreboard objectives add w4p dummy
+> forceload add 9000 9576 9031 9607
+sleep 1
+# CORN-04
+> setblock 9003 -61 9580 minecraft:farmland[moisture=7]
+> cdevtest place 9003 -60 9580 corn_delight:corn_crop[age=7,upper=false] flags=18
+> setblock 9006 -61 9580 minecraft:farmland[moisture=7]
+> cdevtest place 9006 -60 9580 corn_delight:corn_crop[age=3,upper=false] flags=18
+> cdevtest loot 9003 -60 9580 tool=farmersdelight:iron_knife rolls=400
+expect verb=loot state="?corn_delight:corn_crop\[age=7\S* tool=farmersdelight:iron_knife\S* rolls=400 drops=\S*creativedelight:corncob:([7-9]\d|1[0-3]\d)\b
+> cdevtest loot 9003 -60 9580 rolls=400
+reject verb=loot state=\S* tool=empty .*creativedelight:corncob
+> cdevtest loot 9006 -60 9580 tool=farmersdelight:iron_knife rolls=400
+reject verb=loot state="?corn_delight:corn_crop\[age=3.*creativedelight:corncob
+> cdevtest loot 9003 -60 9580 tool=farmersdelight:iron_knife{Enchantments:[{id:'minecraft:silk_touch',lvl:1s}]} rolls=400
+reject verb=loot .*silk_touch.*creativedelight:corncob
+# LGM-06
+> cdevtest kill 9012 -60 9580 minecraft:sheep n=10 held=farmersdelight:iron_knife fire
+expect verb=kill .*largemeals:cooked_mutton_rack
+# LGM-10
+> setblock 9018 -60 9580 largemeals:omurice_block[servings=4]
+> cdevtest break 9018 -60 9580
+expect verb=break .*drops=\S*largemeals:omurice_block:1
+> setblock 9018 -60 9584 largemeals:omurice_block[servings=2]
+> cdevtest break 9018 -60 9584
+expect verb=break .*drops=minecraft:bowl:1
+# SHB-11 the stored items drop with the bin
+> setblock 9024 -60 9580 farmingforblockheads:shipping_bin[facing=north]{Items:[{Slot:0b,id:"minecraft:carrot",Count:31b},{Slot:1b,id:"minecraft:wheat",Count:7b}]}
+> cdevtest break 9024 -60 9580 held=minecraft:iron_axe
+expect verb=break .*drops=\S*minecraft:carrot:31
+expect verb=break .*drops=\S*minecraft:wheat:7
+# MG-10 a knife on a placed chocolate cake: 7 slices, one per use
+> setblock 9006 -60 9592 createaddition:chocolate_cake
+repeat 7
+> cdevtest use 9006 -60 9592 held=farmersdelight:iron_knife face=up stand=9006,-60,9594
+end
+> cdevtest items 9006 -60 9592 4
+expect verb=items items=\S*chocolate_cake_slice:7\b
+> execute if block 9006 -60 9592 minecraft:air run say W4P MG10
+expect \] W4P MG10\s*$
+> kill @e[type=!minecraft:player,x=9000,y=-64,z=9576,dx=31,dy=40,dz=31]
+reject (\[cdevtest\] .*(done=0|error=)|Unknown (item|block|block type|entity)|Incorrect argument for command|Unknown or incomplete command|That position is not loaded|No player was found)
+
+## SQ-W4G-11 | Wandering Trader and Wandering Winemaker: no repeats, nine offers, saved wait
+@group A
+@commands summoned traders, their offers read as data; the saved spawn file
+@pass no item offered twice; nine offers per Winemaker; a wait below 96000
+@fails the trade scripts or Creative Loot
+@jars creativeloot creativebrewing
+@reviewed 2026-12-04
+@from WT-03 WT-09 WT-10
+pace 0.3
+> gamerule naturalRegeneration false
+> gamerule doMobSpawning false
+> gamerule doDaylightCycle false
+> time set noon
+> weather clear 1000000
+> scoreboard objectives add w4p dummy
+> forceload add 9000 9640 9031 9671
+sleep 1
+> pbot spawn w4w 9003.5 -60 9660.5 minecraft:overworld survival
+sleep 5
+> clear w4w
+> effect clear w4w
+> pbot vulnerable w4w on
+> pbot pickup w4w off
+# WT-03 no rare item twice, common items repeat only for Wares
+> summon minecraft:wandering_trader 9003.5 -60 9644.5 {NoAI:1b,PersistenceRequired:1b,DespawnDelay:48000}
+> summon minecraft:wandering_trader 9009.5 -60 9644.5 {NoAI:1b,PersistenceRequired:1b,DespawnDelay:48000}
+> summon minecraft:wandering_trader 9015.5 -60 9644.5 {NoAI:1b,PersistenceRequired:1b,DespawnDelay:48000}
+sleep 1
+> data get entity @e[type=minecraft:wandering_trader,x=9003.5,y=-60,z=9644.5,distance=..2,limit=1] Offers.Recipes
+> data get entity @e[type=minecraft:wandering_trader,x=9009.5,y=-60,z=9644.5,distance=..2,limit=1] Offers.Recipes
+> data get entity @e[type=minecraft:wandering_trader,x=9015.5,y=-60,z=9644.5,distance=..2,limit=1] Offers.Recipes
+reject sell: \{(Count: \d+b, )?id: "(?!wares:|minecraft:(enchanted_book|potion|splash_potion|lingering_potion|tipped_arrow))([^"]+)".*sell: \{(Count: \d+b, )?id: "\3"
+expect has the following entity data: .*sell:
+# WT-09 nine offers each
+> summon vinery:wandering_winemaker 9003.5 -60 9652.5 {NoAI:1b,PersistenceRequired:1b,DespawnDelay:48000}
+> data get entity @e[type=vinery:wandering_winemaker,x=9003.5,y=-60,z=9652.5,distance=..2,limit=1] Offers.Recipes
+> execute if data entity @e[type=vinery:wandering_winemaker,x=9003.5,y=-60,z=9652.5,distance=..2,limit=1] Offers.Recipes[8] unless data entity @e[type=vinery:wandering_winemaker,x=9003.5,y=-60,z=9652.5,distance=..2,limit=1] Offers.Recipes[9] run say W4P WT09n0
+expect \] W4P WT09n0\s*$
+> summon vinery:wandering_winemaker 9009.5 -60 9652.5 {NoAI:1b,PersistenceRequired:1b,DespawnDelay:48000}
+> data get entity @e[type=vinery:wandering_winemaker,x=9009.5,y=-60,z=9652.5,distance=..2,limit=1] Offers.Recipes
+> execute if data entity @e[type=vinery:wandering_winemaker,x=9009.5,y=-60,z=9652.5,distance=..2,limit=1] Offers.Recipes[8] unless data entity @e[type=vinery:wandering_winemaker,x=9009.5,y=-60,z=9652.5,distance=..2,limit=1] Offers.Recipes[9] run say W4P WT09n1
+expect \] W4P WT09n1\s*$
+> summon vinery:wandering_winemaker 9015.5 -60 9652.5 {NoAI:1b,PersistenceRequired:1b,DespawnDelay:48000}
+> data get entity @e[type=vinery:wandering_winemaker,x=9015.5,y=-60,z=9652.5,distance=..2,limit=1] Offers.Recipes
+> execute if data entity @e[type=vinery:wandering_winemaker,x=9015.5,y=-60,z=9652.5,distance=..2,limit=1] Offers.Recipes[8] unless data entity @e[type=vinery:wandering_winemaker,x=9015.5,y=-60,z=9652.5,distance=..2,limit=1] Offers.Recipes[9] run say W4P WT09n2
+expect \] W4P WT09n2\s*$
+> summon vinery:wandering_winemaker 9021.5 -60 9652.5 {NoAI:1b,PersistenceRequired:1b,DespawnDelay:48000}
+> data get entity @e[type=vinery:wandering_winemaker,x=9021.5,y=-60,z=9652.5,distance=..2,limit=1] Offers.Recipes
+> execute if data entity @e[type=vinery:wandering_winemaker,x=9021.5,y=-60,z=9652.5,distance=..2,limit=1] Offers.Recipes[8] unless data entity @e[type=vinery:wandering_winemaker,x=9021.5,y=-60,z=9652.5,distance=..2,limit=1] Offers.Recipes[9] run say W4P WT09n3
+expect \] W4P WT09n3\s*$
+# WT-10 the saved wait is below 96000 after two minutes
+# the custom spawners tick only while doMobSpawning is on (wandering_trader.md 1), and the file is written by their tick
+> gamerule doMobSpawning true
+> cdevtest tickwarp 2600
+waitlog verb=tickwarp .*end=done 300
+> gamerule doMobSpawning false
+> save-all flush
+waitlog Saved the game 300
+shell python3 -I -c "import gzip,struct,sys,glob,re; w=re.search('level-name=(.*)',open('server.properties').read()).group(1); b=gzip.open(w+'/data/vinery_winemaker_spawner.dat').read(); i=b.index(b'SpawnDelay')+10; v=struct.unpack('>i',b[i:i+4])[0]; print('SpawnDelay',v); sys.exit(0 if 0<v<96000 else 1)"
+> pbot remove w4w
+> kill @e[type=!minecraft:player,x=9000,y=-64,z=9640,dx=31,dy=40,dz=31]
+reject (\[cdevtest\] .*(done=0|error=)|Unknown (item|block|block type|entity)|Incorrect argument for command|Unknown or incomplete command|That position is not loaded|No player was found)
+
+## SQ-W4G-12 | Dye and shears on modded blocks (recorded); snow: cobblestone into layers, lamps do not melt it, a torch does
+@group A
+@commands a bot uses dye, shears and cobblestone on placed blocks; random ticks on snow
+@pass 3 layers are replaced, 4 are not; snow stays beside lamps and melts beside a torch
+@fails the snow mixins or `replaceMaxLayers`
+@jars creativecompat
+@reviewed 2026-12-04
+@from DY-01 DY-02 DY-06 SRM-02 SRM-10
+pace 0.3
+> gamerule naturalRegeneration false
+> gamerule doMobSpawning false
+> gamerule doDaylightCycle false
+> time set noon
+> weather clear 1000000
+> scoreboard objectives add w4p dummy
+> forceload add 9000 9704 9031 9735
+sleep 1
+> pbot spawn w4d 9003.5 -60 9732.5 minecraft:overworld survival
+sleep 5
+> clear w4d
+> effect clear w4d
+> pbot vulnerable w4d on
+> pbot pickup w4d off
+# DY-01 DY-02 DY-06 are record tests: the state lines after each use are the result
+> setblock 9003 -60 9708 fantasyfurniture:nordic/bed_single
+> tp w4d 9003.5 -60 9710.5
+> cdevtest use 9003 -60 9708 as=w4d held=minecraft:red_dye face=up
+> cdevtest state 9003 -60 9708
+> setblock 9010 -60 9708 fantasyfurniture:nordic/bed_double
+> tp w4d 9010.5 -60 9710.5
+> cdevtest use 9010 -60 9708 as=w4d held=minecraft:red_dye face=up
+> cdevtest state 9010 -60 9708
+> setblock 9017 -60 9708 buzzier_bees:soul_candle
+> tp w4d 9017.5 -60 9710.5
+> cdevtest use 9017 -60 9708 as=w4d held=minecraft:red_dye face=up
+> cdevtest state 9017 -60 9708
+> setblock 9024 -60 9708 supplementaries:candle_holder_soul
+> tp w4d 9024.5 -60 9710.5
+> cdevtest use 9024 -60 9708 as=w4d held=minecraft:red_dye face=up
+> cdevtest state 9024 -60 9708
+> setblock 9003 -60 9716 farmersrespite:candle_coffee_cake
+> tp w4d 9003.5 -60 9718.5
+> cdevtest use 9003 -60 9716 as=w4d held=minecraft:red_dye face=up
+> cdevtest state 9003 -60 9716
+> setblock 9010 -60 9716 createdeco:mossy_blue_bricks
+> tp w4d 9010.5 -60 9718.5
+> cdevtest use 9010 -60 9716 as=w4d held=minecraft:shears face=up
+> cdevtest state 9010 -60 9716
+> setblock 9017 -60 9716 quark:mossy_cobblestone_bricks
+> tp w4d 9017.5 -60 9718.5
+> cdevtest use 9017 -60 9716 as=w4d held=minecraft:shears face=up
+> cdevtest state 9017 -60 9716
+> setblock 9024 -60 9716 securitycraft:reinforced_mossy_cobblestone
+> tp w4d 9024.5 -60 9718.5
+> cdevtest use 9024 -60 9716 as=w4d held=minecraft:shears face=up
+> cdevtest state 9024 -60 9716
+count verb=use main=.* state= >= 8
+# SRM-10 cobblestone into 3 and 4 layers
+> setblock 9004 -60 9726 minecraft:snow[layers=3]
+> setblock 9008 -60 9726 minecraft:snow[layers=4]
+> tp w4d 9004.5 -60 9728.5
+> cdevtest use 9004 -60 9726 as=w4d held=minecraft:cobblestone face=up
+> tp w4d 9008.5 -60 9728.5
+> cdevtest use 9008 -60 9726 as=w4d held=minecraft:cobblestone face=up
+> execute if block 9004 -60 9726 minecraft:cobblestone run say W4P SRM10THREE
+expect \] W4P SRM10THREE\s*$
+> execute if block 9008 -60 9726 minecraft:snow[layers=4] if block 9008 -59 9726 minecraft:cobblestone run say W4P SRM10FOUR
+expect \] W4P SRM10FOUR\s*$
+# SRM-02 light does not melt snow, a torch does; 150 random ticks = 5 minutes at randomTickSpeed 100, in winter
+> season set mid_winter
+> setblock 9014 -60 9726 minecraft:snow[layers=3]
+> setblock 9015 -60 9726 minecraft:sea_lantern
+> setblock 9020 -60 9726 minecraft:snow[layers=3]
+> setblock 9021 -61 9726 minecraft:redstone_block
+> setblock 9021 -60 9726 minecraft:redstone_lamp[lit=true]
+> setblock 9026 -60 9726 minecraft:snow[layers=3]
+> setblock 9027 -60 9726 minecraft:torch
+> cdevtest randomtick 9013 -60 9725 9027 -60 9727 150
+> execute if block 9014 -60 9726 minecraft:snow[layers=3] run say W4P SRM02LANTERN
+expect \] W4P SRM02LANTERN\s*$
+> execute if block 9020 -60 9726 minecraft:snow[layers=3] run say W4P SRM02LAMP
+expect \] W4P SRM02LAMP\s*$
+> execute unless block 9026 -60 9726 minecraft:snow[layers=3] run say W4P SRM02TORCH
+expect \] W4P SRM02TORCH\s*$
+> season set early_spring
+> pbot remove w4d
+> kill @e[type=!minecraft:player,x=9000,y=-64,z=9704,dx=31,dy=40,dz=31]
+reject (\[cdevtest\] .*(done=0|error=)|Unknown (item|block|block type|entity)|Incorrect argument for command|Unknown or incomplete command|That position is not loaded|No player was found)
