@@ -545,6 +545,10 @@ look `portals:` sequence 4, 2 (after logout), 4, 2 (after the Nether tp), 4 (pg'
 @from batches/r1113/fix_c3a1.qb
 @reviewed 2026-11-20
 # r1201d s05 judge (BF-FIX): the row gave qa no portal gun and placed no pair (it used SQ-PRT-04's leftovers; SQ-PRT-01 had put flint and steel in qa's hand, so every shoot threw "Cannot find function interact")
+> forceload add 1642 1022 1658 1038
+sleep 2
+> forceload add 1482 1022 1498 1038
+sleep 2
 > forceload add 1000 1000 1480 1080
 > execute unless entity qa run pbot spawn qa 1350 -60 1030 minecraft:overworld survival
 sleep 3

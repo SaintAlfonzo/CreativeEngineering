@@ -162,7 +162,7 @@ def lint_rows(rows, all_rows, client=False, vars0=None, logs=None, perrors=()):
 			if w == "capture":
 				cap_where.setdefault(a.partition(" ")[0], []).append((r["id"], ln))
 	captured = set()
-	tags = set()
+	tags, templated = set(), set()
 	boxes = {}  # dim -> [(cx1, cz1, cx2, cz2)] in chunks
 	reloaded = False
 	warned_vars = set()
@@ -347,9 +347,12 @@ def lint_rows(rows, all_rows, client=False, vars0=None, logs=None, perrors=()):
 			m = re.match(r"pbot\s+spawn\s+(\S+)", rc)
 			if m:
 				tags.add(m.group(1))
-			if not re.match(r"(kill|tag\s+\S+\s+remove)\b", rc) and not re.search(r"\b(if|unless) entity\b", c):
+			if re.search(r"\bplace template\b", c):
+				templated.add(rid)   # its mobs carry the template's own tags
+			if not re.match(r"(kill|tag\s+\S+\s+remove)\b", rc) and rid not in templated and not re.search(r"\b(if|unless) entity\b", c):
 				for m in re.finditer(r"tag=(?!!)([A-Za-z0-9_.+-]+)", c):
-					if m.group(1) not in tags and "{" not in m.group(1):
+					if m.group(1) not in tags and "{" not in m.group(1) and not any(
+							re.search(r"\b%s\b" % re.escape(m.group(1)), x) and "tag=" + m.group(1) not in x for w2, x, _ in r["steps"] if w2 == "cmd"):
 						f("W", "marker", f"tag={m.group(1)} selected, but no earlier selected row summons or tags it "
 										 f"(marker from another boot or a skipped row?)")
 						tags.add(m.group(1))

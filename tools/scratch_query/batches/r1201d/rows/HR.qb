@@ -139,6 +139,8 @@ reject \[cdevtest\] .*done=0
 @pass art matches upstream (cutout, no black faces); growth line, "Mature" at age 3; season line on the pips; slowed, no damage
 @fails render type; crop_growth.json rule
 @from batches/r1101/c0_priority.qb
+> forceload add 242 0 258 16
+sleep 2
 > tp @s 250 -55 8 180 20
 sleep 3
 > setblock 250 -61 0 minecraft:grass_block

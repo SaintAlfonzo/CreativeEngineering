@@ -111,14 +111,13 @@ sleep 3
 > zgv cfg the_end 0 70 0
 waitlog \[zgv\] cfg dim=minecraft:the_end 10
 > execute in minecraft:the_end run summon minecraft:zombie 0 75 0 {NoAI:1b,PersistenceRequired:1b,Tags:["cge06"]}
-> execute in minecraft:the_end run summon minecraft:villager 5 75 0 {NoAI:1b,PersistenceRequired:1b,Tags:["cge06"]}
+> execute in minecraft:the_end run summon mca:male_villager 5 75 0 {NoAI:1b,PersistenceRequired:1b,Tags:["cge06"]}
 sleep 6
 # 1.19.2 has no `execute if biome`: the probe's cfg line names the biome at the spot
 > execute in minecraft:the_end run attribute @e[type=zombie,tag=cge06,limit=1] forge:entity_gravity get
 # judge-5, 2026-11-18: MCA replaces the summoned villager (type mca:*), so select by tag, not type=villager
 > execute in minecraft:the_end run attribute @e[tag=cge06,type=!minecraft:zombie,type=!minecraft:player,limit=1] forge:entity_gravity get
 > execute in minecraft:the_end run attribute cge06 forge:entity_gravity get
-> execute in minecraft:the_end run data get entity @e[type=zombie,tag=cge06,limit=1] Attributes
 > zgv drop the_end 0 120 0
 waitlog \[zgv\] drop done dim=minecraft:the_end 20
 > zgv drop overworld 0 200 0
@@ -426,6 +425,10 @@ shot joined
 # datapack tools/scratch_query/datapack/cge2_drop in the world: one function summons everything in one tick (typed one
 # by one they spread over 35 s); the camera stands on glass (a creative player not flying falls to the ground).
 # No /reload in this row: the commands typed during its hitch were lost (cge2_run.sh installs the datapack before launch).
+> execute in minecraft:the_end run forceload add -10 -10 6 6
+sleep 2
+> execute in minecraft:the_end run forceload add 8 3 24 19
+sleep 2
 > gamemode creative
 > execute in minecraft:the_end run tp @s 14 125 9
 sleep 8
@@ -477,6 +480,8 @@ look shots: vanilla fall (most of the 30 blocks in under 2 s)
 @from batches/r1108cge2/c1_sp.qb
 # Create Gravity drains air slowly (about 1 a second measured), damage starts when it reaches -10. No dragon on the long wait.
 # Arrive in creative and let the End chunks load before the platform: the fill fails on unloaded chunks and survival then falls.
+> execute in minecraft:the_end run forceload add 22 -10 38 6
+sleep 2
 > gamemode creative
 > execute in minecraft:the_end run tp @s 32 90 0
 sleep 8
@@ -526,6 +531,8 @@ look with the backtank Health stays 20 past the 290 s no-tank run-out, and the b
 @pass LOOK: the boat sinks slowly, no snapping
 @fails `LowGravityBoatMixin` on the client (the client moves a steered boat)
 @from batches/r1108cge2/c2_join.qb
+> execute in minecraft:the_end run forceload add 32 -11 48 5
+sleep 2
 > execute in minecraft:the_end run fill 40 100 -3 46 100 3 minecraft:obsidian
 > execute in minecraft:the_end run summon minecraft:boat 43 101 0
 > execute in minecraft:the_end run tp @s 41 101 0 facing 43 101 0

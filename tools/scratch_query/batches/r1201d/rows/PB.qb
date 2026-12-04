@@ -21,6 +21,8 @@
 @pass `cdevperfbot ok`; a normal join line, no exception from Forge networking, FTB, KubeJS login handlers or Lightman's; bot listed
 @fails NPE in a mod's login handler: that mod reads something `BotConnection` lacks (remote address, channel attribute); stack names it
 @reviewed 2026-11-20
+> forceload add 2992 2992 3008 3008
+sleep 2
 > pbot status
 > pbot spawn bot1 3000 -60 3000 minecraft:overworld survival
 > pbot list
@@ -37,6 +39,8 @@ look the join line is a normal one; no stack from Forge networking, FTB, KubeJS 
 @fails No growth: `BotPlayer.tick` chunk move not running, or the bot is in spectator
 @reviewed 2026-11-20
 # tickwarp replaces the 5 min (6000 ticks); the second field is forceloaded without a player, so it gets no random ticks
+> forceload add 2987 2997 3003 3013
+sleep 2
 > gamerule randomTickSpeed 3
 > fill 2995 -61 3005 3003 -61 3013 minecraft:farmland[moisture=7]
 > fill 2995 -60 3005 3003 -60 3013 minecraft:wheat[age=0]
@@ -63,6 +67,8 @@ look first verb=ages line (bot beside the field) grew, second (no player) stayed
 @reviewed 2026-11-26
 # the path is 500 blocks at 1.5 b/t (about 334 ticks): a 400-tick warp replaces the 20 s
 # bot1 spawned here too so the row reruns alone (judge-7, r1120nv, 2026-11-21)
+> forceload add 3492 2992 3508 3008
+sleep 2
 > execute unless entity bot1 run pbot spawn bot1 3000 -60 3000 minecraft:overworld survival
 sleep 3
 > pbot path bot1 3500 200 3000 1.5

@@ -1405,10 +1405,12 @@ sleep 2
 > pbot inv ri27 clear
 > pbot inv ri27 set 0 minecraft:flint 1
 > pbot inv ri27 select 0
-> cdevtest use 402 -61 932 as=ri27 face=up sneak
+> pbot sneak ri27 on
+> cdevtest use 402 -61 932 as=ri27 face=up
 > pbot inv ri27 set 0 minecraft:emerald 1
-> cdevtest use 404 -61 932 as=ri27 face=up sneak
+> cdevtest use 404 -61 932 as=ri27 face=up
 > pbot inv ri27 set 0 minecraft:flint 1
+> pbot sneak ri27 off
 > cdevtest use 406 -61 932 as=ri27 face=up
 > pbot remove ri27
 > gamerule randomTickSpeed 3

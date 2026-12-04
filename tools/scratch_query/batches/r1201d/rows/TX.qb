@@ -94,6 +94,8 @@ look the white box on top has a texture and fills the block (CfB's own fridge_to
 @pass `verb=help verbs=` lists state ... tickwarp ... states; `verb=bogus error="unknown verb ...` `done=0`; `error="unloaded 0,-60,4000 ...` `done=0`; `error="missing to x"` `done=0`; no stack trace, server up
 @fails `TestCommand.run` (every Throwable is caught there); not registered: `CreativeDevtools` listener line, jar not swapped in (prep output "swap:")
 @from batches/r1116/tx.qb
+> forceload add -8 3992 8 4008
+sleep 2
 > cdevtest help
 > cdevtest bogus
 > cdevtest state 0 -60 4000

@@ -40,12 +40,25 @@ expect TEST OVERRIDES ACTIVE
 reject TEST OVERRIDES REFUSED
 > locate structure creativeworldgen:meta/cloud_cluster
 waitlog nearest creativeworldgen:meta/cloud_cluster is at|type "?creativeworldgen:meta/cloud_cluster|creativeworldgen:meta/cloud_cluster.*timed out 330
+capture MAA nearest creativeworldgen:meta/cloud_cluster is at \[(-?\d+), (~|-?\d+), (-?\d+)\]
+> forceload add {MAA1-80} {MAA3-80} {MAA1+80} {MAA3+80}
+sleep 90
 > locate structure creativeworldgen:meta/balloon_fleet
 waitlog nearest creativeworldgen:meta/balloon_fleet is at|type "?creativeworldgen:meta/balloon_fleet|creativeworldgen:meta/balloon_fleet.*timed out 330
+capture MAB nearest creativeworldgen:meta/balloon_fleet is at \[(-?\d+), (~|-?\d+), (-?\d+)\]
+> forceload add {MAB1-80} {MAB3-80} {MAB1+80} {MAB3+80}
+sleep 90
 > locate structure creativeworldgen:meta/cloud_balloons
 waitlog nearest creativeworldgen:meta/cloud_balloons is at|type "?creativeworldgen:meta/cloud_balloons|creativeworldgen:meta/cloud_balloons.*timed out 330
+capture MAC nearest creativeworldgen:meta/cloud_balloons is at \[(-?\d+), (~|-?\d+), (-?\d+)\]
+> forceload add {MAC1-80} {MAC3-80} {MAC1+80} {MAC3+80}
+sleep 90
 > locate structure creativeworldgen:meta/sky_village_islands
 waitlog nearest creativeworldgen:meta/sky_village_islands is at|type "?creativeworldgen:meta/sky_village_islands|creativeworldgen:meta/sky_village_islands.*timed out 330
+capture MAD nearest creativeworldgen:meta/sky_village_islands is at \[(-?\d+), (~|-?\d+), (-?\d+)\]
+> forceload add {MAD1-80} {MAD3-80} {MAD1+80} {MAD3+80}
+sleep 90
+expect \[meta-structures\] creativeworldgen:meta/
 count nearest creativeworldgen:meta/(cloud_cluster|balloon_fleet|cloud_balloons|sky_village_islands) is at == 4
 look meta log lines: 2-4 clouds, 2-6 balloons, 1-2 of each, 2-5 islands near the sky village height and none inside it (ST-307, ST-308); visual check in the client block at the logged positions
 edit mv -f bf2_ov.bak kubejs/generation_scripts/worldgen/structure_test_overrides.json && python3 "$INST/tools/scratch_query/qrun.py" toml config/creativeworldgen-common.toml worldgen.debug testOverrides false && mv -f bf2_sp.bak server.properties
@@ -64,10 +77,20 @@ expect TEST OVERRIDES ACTIVE
 reject TEST OVERRIDES REFUSED
 > locate structure creativeworldgen:meta/witch_cart_caravan
 waitlog nearest creativeworldgen:meta/witch_cart_caravan is at|type "?creativeworldgen:meta/witch_cart_caravan|creativeworldgen:meta/witch_cart_caravan.*timed out 330
+capture MBA nearest creativeworldgen:meta/witch_cart_caravan is at \[(-?\d+), (~|-?\d+), (-?\d+)\]
+> forceload add {MBA1-80} {MBA3-80} {MBA1+80} {MBA3+80}
+sleep 90
 > locate structure creativeworldgen:meta/pillager_caravan
 waitlog nearest creativeworldgen:meta/pillager_caravan is at|type "?creativeworldgen:meta/pillager_caravan|creativeworldgen:meta/pillager_caravan.*timed out 330
+capture MBB nearest creativeworldgen:meta/pillager_caravan is at \[(-?\d+), (~|-?\d+), (-?\d+)\]
+> forceload add {MBB1-80} {MBB3-80} {MBB1+80} {MBB3+80}
+sleep 90
 > locate structure creativeworldgen:meta/trader_caravan
 waitlog nearest creativeworldgen:meta/trader_caravan is at|type "?creativeworldgen:meta/trader_caravan|creativeworldgen:meta/trader_caravan.*timed out 330
+capture MBC nearest creativeworldgen:meta/trader_caravan is at \[(-?\d+), (~|-?\d+), (-?\d+)\]
+> forceload add {MBC1-80} {MBC3-80} {MBC1+80} {MBC3+80}
+sleep 90
+expect \[meta-structures\] creativeworldgen:meta/
 count nearest creativeworldgen:meta/(witch_cart_caravan|pillager_caravan|trader_caravan) is at == 3
 look meta lines: wagons / carriages / camps together; the swamp witch caravan has a hut; trader caravan has a way sign (ST-309). Not found in 300 s: rerun this row on a W2 boot with testOverrides (share 1)
 edit mv -f bf2_ov.bak kubejs/generation_scripts/worldgen/structure_test_overrides.json && python3 "$INST/tools/scratch_query/qrun.py" toml config/creativeworldgen-common.toml worldgen.debug testOverrides false && mv -f bf2_sp.bak server.properties
@@ -133,9 +156,16 @@ expect TEST OVERRIDES ACTIVE
 reject TEST OVERRIDES REFUSED
 > execute positioned -4496 70 -1424 run locate structure creativeworldgen:meta/meteor_shower
 waitlog nearest creativeworldgen:meta/meteor_shower is at|type "?creativeworldgen:meta/meteor_shower|creativeworldgen:meta/meteor_shower.*timed out 330
+capture MCA nearest creativeworldgen:meta/meteor_shower is at \[(-?\d+), (~|-?\d+), (-?\d+)\]
+> forceload add {MCA1-80} {MCA3-80} {MCA1+80} {MCA3+80}
+sleep 90
 > locate structure creativeworldgen:meta/struck_monument
 waitlog nearest creativeworldgen:meta/struck_monument is at|type "?creativeworldgen:meta/struck_monument|creativeworldgen:meta/struck_monument.*timed out 330
+capture MCB nearest creativeworldgen:meta/struck_monument is at \[(-?\d+), (~|-?\d+), (-?\d+)\]
+> forceload add {MCB1-80} {MCB3-80} {MCB1+80} {MCB3+80}
+sleep 90
 capture SM is at \[(-?\d+), (~|-?\d+), (-?\d+)\]
+expect \[meta-structures\] creativeworldgen:meta/
 count nearest .* is at == 2
 look 2-4 craters in a sand desert; a sky stone sphere in or by the monument (ST-316)
 edit mv -f bf2_ov.bak kubejs/generation_scripts/worldgen/structure_test_overrides.json && python3 "$INST/tools/scratch_query/qrun.py" toml config/creativeworldgen-common.toml worldgen.debug testOverrides false && mv -f bf2_sp.bak server.properties

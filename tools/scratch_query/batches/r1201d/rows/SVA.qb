@@ -72,6 +72,7 @@ look keg and wine press counts above 0; /data get block on one keg, press, shelf
 @from batches/r1031/w3_terrain.qb
 @reviewed 2026-11-16
 @absent skyvillages:skyvillage (structure id: listed in kubejs/exported/structures.json worldgen, not in the registry dump)
+# 2026-12-04 (generators-and-tests #53): tests Minecraft Comes Alive villagers (they stay on in every test, ruling ST-1)
 # 2026-12-02 r1203 bf2: only the first of the five villages was ever counted: each is located from its own origin, generated and counted from the region files
 # (markers: blocks of the addon templates in skyvillage_houses.json; the vanilla bell or bed as the control that the village is there)
 > locate structure skyvillages:skyvillage
@@ -83,7 +84,7 @@ sleep 200
 waitlog Saved the game 120
 shell python3 -I $INST/tools/scratch_query/region_blocks.py blocks @ '^(farmersdelight:(stove|rope|organic_compost|rich_soil|rich_soil_farmland|straw_bale|dark_oak_cabinet|canvas_rug)|vinery:(fermentation_barrel|apple_press|wine_press|grapevine_lattice|chair|table)|brewinandchewin:(keg|heating_cask|beer))$' --box $(( {SVA1} - 112 )) $(( {SVA3} - 112 )) $(( {SVA1} + 111 )) $(( {SVA3} + 111 )) --json bf2_svA.json
 shell python3 -I $INST/tools/scratch_query/region_blocks.py blocks @ 'minecraft:(white|red|yellow|blue|green|orange|cyan|light_blue|lime)_bed$|minecraft:bell$' --box $(( {SVA1} - 112 )) $(( {SVA3} - 112 )) $(( {SVA1} + 111 )) $(( {SVA3} + 111 ))
-> execute positioned {SVA1} 150 {SVA3} if entity @e[type=minecraft:villager,distance=..160]
+> execute positioned {SVA1} 150 {SVA3} if entity @e[type=#zq:villagers,distance=..160]
 > forceload remove {SVA1-112} {SVA3-112} {SVA1+111} {SVA3+111}
 > execute positioned 3000 100 3000 run locate structure skyvillages:skyvillage
 waitlog nearest skyvillages:skyvillage is at|type "?skyvillages:skyvillage 330
@@ -94,7 +95,7 @@ sleep 200
 waitlog Saved the game 120
 shell python3 -I $INST/tools/scratch_query/region_blocks.py blocks @ '^(farmersdelight:(stove|rope|organic_compost|rich_soil|rich_soil_farmland|straw_bale|dark_oak_cabinet|canvas_rug)|vinery:(fermentation_barrel|apple_press|wine_press|grapevine_lattice|chair|table)|brewinandchewin:(keg|heating_cask|beer))$' --box $(( {SVB1} - 112 )) $(( {SVB3} - 112 )) $(( {SVB1} + 111 )) $(( {SVB3} + 111 )) --json bf2_svB.json
 shell python3 -I $INST/tools/scratch_query/region_blocks.py blocks @ 'minecraft:(white|red|yellow|blue|green|orange|cyan|light_blue|lime)_bed$|minecraft:bell$' --box $(( {SVB1} - 112 )) $(( {SVB3} - 112 )) $(( {SVB1} + 111 )) $(( {SVB3} + 111 ))
-> execute positioned {SVB1} 150 {SVB3} if entity @e[type=minecraft:villager,distance=..160]
+> execute positioned {SVB1} 150 {SVB3} if entity @e[type=#zq:villagers,distance=..160]
 > forceload remove {SVB1-112} {SVB3-112} {SVB1+111} {SVB3+111}
 > execute positioned -3000 100 3000 run locate structure skyvillages:skyvillage
 waitlog nearest skyvillages:skyvillage is at|type "?skyvillages:skyvillage 330
@@ -105,7 +106,7 @@ sleep 200
 waitlog Saved the game 120
 shell python3 -I $INST/tools/scratch_query/region_blocks.py blocks @ '^(farmersdelight:(stove|rope|organic_compost|rich_soil|rich_soil_farmland|straw_bale|dark_oak_cabinet|canvas_rug)|vinery:(fermentation_barrel|apple_press|wine_press|grapevine_lattice|chair|table)|brewinandchewin:(keg|heating_cask|beer))$' --box $(( {SVC1} - 112 )) $(( {SVC3} - 112 )) $(( {SVC1} + 111 )) $(( {SVC3} + 111 )) --json bf2_svC.json
 shell python3 -I $INST/tools/scratch_query/region_blocks.py blocks @ 'minecraft:(white|red|yellow|blue|green|orange|cyan|light_blue|lime)_bed$|minecraft:bell$' --box $(( {SVC1} - 112 )) $(( {SVC3} - 112 )) $(( {SVC1} + 111 )) $(( {SVC3} + 111 ))
-> execute positioned {SVC1} 150 {SVC3} if entity @e[type=minecraft:villager,distance=..160]
+> execute positioned {SVC1} 150 {SVC3} if entity @e[type=#zq:villagers,distance=..160]
 > forceload remove {SVC1-112} {SVC3-112} {SVC1+111} {SVC3+111}
 > execute positioned 3000 100 -3000 run locate structure skyvillages:skyvillage
 waitlog nearest skyvillages:skyvillage is at|type "?skyvillages:skyvillage 330
@@ -116,7 +117,7 @@ sleep 200
 waitlog Saved the game 120
 shell python3 -I $INST/tools/scratch_query/region_blocks.py blocks @ '^(farmersdelight:(stove|rope|organic_compost|rich_soil|rich_soil_farmland|straw_bale|dark_oak_cabinet|canvas_rug)|vinery:(fermentation_barrel|apple_press|wine_press|grapevine_lattice|chair|table)|brewinandchewin:(keg|heating_cask|beer))$' --box $(( {SVD1} - 112 )) $(( {SVD3} - 112 )) $(( {SVD1} + 111 )) $(( {SVD3} + 111 )) --json bf2_svD.json
 shell python3 -I $INST/tools/scratch_query/region_blocks.py blocks @ 'minecraft:(white|red|yellow|blue|green|orange|cyan|light_blue|lime)_bed$|minecraft:bell$' --box $(( {SVD1} - 112 )) $(( {SVD3} - 112 )) $(( {SVD1} + 111 )) $(( {SVD3} + 111 ))
-> execute positioned {SVD1} 150 {SVD3} if entity @e[type=minecraft:villager,distance=..160]
+> execute positioned {SVD1} 150 {SVD3} if entity @e[type=#zq:villagers,distance=..160]
 > forceload remove {SVD1-112} {SVD3-112} {SVD1+111} {SVD3+111}
 > execute positioned -3000 100 -3000 run locate structure skyvillages:skyvillage
 waitlog nearest skyvillages:skyvillage is at|type "?skyvillages:skyvillage 330
@@ -127,7 +128,7 @@ sleep 200
 waitlog Saved the game 120
 shell python3 -I $INST/tools/scratch_query/region_blocks.py blocks @ '^(farmersdelight:(stove|rope|organic_compost|rich_soil|rich_soil_farmland|straw_bale|dark_oak_cabinet|canvas_rug)|vinery:(fermentation_barrel|apple_press|wine_press|grapevine_lattice|chair|table)|brewinandchewin:(keg|heating_cask|beer))$' --box $(( {SVE1} - 112 )) $(( {SVE3} - 112 )) $(( {SVE1} + 111 )) $(( {SVE3} + 111 )) --json bf2_svE.json
 shell python3 -I $INST/tools/scratch_query/region_blocks.py blocks @ 'minecraft:(white|red|yellow|blue|green|orange|cyan|light_blue|lime)_bed$|minecraft:bell$' --box $(( {SVE1} - 112 )) $(( {SVE3} - 112 )) $(( {SVE1} + 111 )) $(( {SVE3} + 111 ))
-> execute positioned {SVE1} 150 {SVE3} if entity @e[type=minecraft:villager,distance=..160]
+> execute positioned {SVE1} 150 {SVE3} if entity @e[type=#zq:villagers,distance=..160]
 > forceload remove {SVE1-112} {SVE3-112} {SVE1+111} {SVE3+111}
 shell python3 -I -c "import json; t=[json.load(open('bf2_sv%s.json'%v))['total'] for v in 'ABCDE']; print('addon house blocks per village',t); raise SystemExit(0 if sum(t) else 1)"
 look bed and bell lines above 0 at each village (the control); villager checks `Test passed`; bridges stay a client look (SVA-06)

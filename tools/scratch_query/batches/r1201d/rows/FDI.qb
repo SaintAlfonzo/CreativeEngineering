@@ -33,6 +33,8 @@ look item name "Food Dictionary" is a lang check (client); here: the item exists
 @pass 20.0 (no Carrot hearts)
 @fails `heartsPerMilestone` not read from the world's serverconfig copy: edit `saves/<world>/serverconfig/solcarrot-server.toml`
 @from batches/r1113/c4_ar2.qb
+> forceload add 40592 40002 40608 40018
+sleep 2
 > pbot spawn fdj 40600.5 -60 40010.5 minecraft:overworld survival
 sleep 3
 # self-contained since r1118 (judge-8, 2026-11-18): the 20 bites came from r1113 c4_ar SQ-FDI-02 (world data kept)
@@ -131,6 +133,8 @@ look before: carrotHas=false; after bite 1 carrotHas=true applepieHas=true; appl
 @fails add a lunchbox Finish handler calling the `PlacedFoodSol` bridges (food_dictionary.md P3 fallback)
 @reviewed 2026-11-16
 @from batches/r1115/p9_a1r.qb
+> forceload add 10 992 26 1008
+sleep 2
 > pbot spawn fd5 18 -60 1000 minecraft:overworld survival
 sleep 3
 > clear fd5

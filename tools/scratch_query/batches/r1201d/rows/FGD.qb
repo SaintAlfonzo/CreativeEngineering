@@ -55,6 +55,8 @@ look "chunks with a match by surface biome": mushroom_fields at least 300 chunks
 # deep ocean). The Chunky squares held 0 natural mooshrooms or Fungi cows in all three biomes (chunk generation spawns are sparse, gotchas.md), and no
 # [mob-spawns] line names brown_chance. Natural animals now come from live spawning round a bot (MooshroomFamily.onSpecialSpawn colors NATURAL and
 # CHUNK_GENERATION alike): per round 1200 ticks (3 creature cycles), count, kill. The `if entity` line prints every entity there, so a 0 is readable
+> forceload add 1692 1492 1708 1508
+sleep 2
 > gamerule maxEntityCramming 0
 > gamerule doMobSpawning true
 > gamerule doMobLoot false
@@ -68,6 +70,7 @@ capture DF nearest minecraft:dark_forest is at \[(-?\d+), (~|-?\d+), (-?\d+)\]
 waitlog (nearest minecraft:mangrove_swamp is at|Could not find) 600
 capture MG nearest minecraft:mangrove_swamp is at \[(-?\d+), (~|-?\d+), (-?\d+)\]
 pace 0.3
+> execute in zztest:mushroom run forceload add 1692 1492 1708 1508
 > pbot spawn natmf 1700 120 1500 zztest:mushroom creative
 sleep 60
 repeat 20

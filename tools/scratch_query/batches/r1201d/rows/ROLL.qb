@@ -54,6 +54,8 @@ reject \[cdevtest\] verb=\S+ done=0
 @reviewed 2026-11-21
 # r1103 p2: cooked rice has had no Comfort since the 2026-11-02 Comfort / Nourishment rules (comfort_nourishment.json
 # "none"), so its read could not show the lengthening; hunger 19 -> 20 and chopsticks Damage 1 passed there
+> forceload add 142 495 158 511
+sleep 2
 > cdevtest food creativedelight:glowing_calamari_roll
 > pbot spawn rl3 150 -60 503 minecraft:overworld survival
 sleep 2
@@ -89,6 +91,8 @@ reject \[cdevtest\] verb=\S+ done=0
 @fails B5 regression
 @from batches/r1102b/s3_A.qb
 @reviewed 2026-11-20
+> forceload add 142 498 158 514
+sleep 2
 > pbot spawn rl4 150 -60 506 minecraft:overworld survival
 > effect give rl4 minecraft:hunger 1 255
 sleep 3

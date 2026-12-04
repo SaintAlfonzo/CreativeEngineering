@@ -122,6 +122,8 @@ look the splash_milk line's fluid is milk ("the milk bottle shows milk" in the j
 @fails
 @reviewed 2026-11-16
 @from batches/r1102b/s3_A.qb
+> forceload add 102 504 118 520
+sleep 2
 > cdevtest makes creativedelight:pickled_sea_pickle
 > cdevtest rdetail pickled_sea_pickle
 > pbot spawn cdb8 110 -60 512 minecraft:overworld survival

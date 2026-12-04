@@ -29,7 +29,7 @@
 bootreject Mixin apply failed
 bootreject InvalidMixin
 bootreject (InsideBlocksMixin|MakeStuckInBlockMixin).*(rror|xception|fail)
-shell grep -cE '^\s*\[surface\.passthrough\.[a-z_]+\]' config/creativecompat-common.toml; grep -nE '^\s*(enabled|arrowLifeTicks|arrowLongLifeCap)\s*=' config/creativecompat-common.toml | sed -n '1,40p' | grep -A0 -E 'arrow|enabled'; awk '/^\s*\[surface\.passthrough\]/{f=1} f&&/^\s*\[surface\.passthrough\./{exit} f' config/creativecompat-common.toml | grep -E '='
+shell grep -cE '^\s*\[surface\.passthrough\.[a-z_]+\]' config/creativecompat-common.toml; grep -nE '^\s*(enabled|arrowLifeTicks|arrowLongLifeCap)\s*=' config/creativecompat-common.toml | sed -n '1,40p' | grep -A0 -E 'arrow|enabled'; awk '/^\s*\[surface\.passthrough\]/{f=1} f&&/^\s*\[surface\.passthrough\./{ exit } f' config/creativecompat-common.toml | grep -E '='
 look shell: 11 tier tables; enabled, arrowLifeTicks, arrowLongLifeCap under [surface.passthrough]
 
 ## SQ-PTH-02 | cobweb tier: lone web -0.5, cube center -0.65, keeps moving, barbed wire hurts (razor wire added)
@@ -411,6 +411,12 @@ reject \[cdevtest\] verb=pbot\.\S+ .*error=
 @reviewed 2026-11-26
 # r1126q (2026-11-26): r1125pub judged the old expectations stale (the pass said the middle, the stall rule breaks at the first stalled web z 1000.7), the potion watch ended at y -56.94 before it left the cube, and `watch fb11` ran before the fireball had its tag (n=0): watchnew
 # self-contained since r1118 (rowfix-1, 2026-11-18): bot spawn from r1115 pth_a0 P11-setup
+> forceload add 192 1083 208 1099
+sleep 2
+> forceload add 392 1083 408 1099
+sleep 2
+> forceload add 92 1083 108 1099
+sleep 2
 > forceload add 992 976 1231 1215
 > execute unless entity P run pbot spawn P 1000.5 -60 990.5 minecraft:overworld survival
 sleep 3
@@ -457,6 +463,12 @@ reject \[cdevtest\] verb=pbot\.\S+ .*error=
 @from batches/r1115/pth_a2.qb
 @reviewed 2026-11-16
 # self-contained since r1118 (rowfix-1, 2026-11-18): bot spawn from r1115 pth_a0 P11-setup
+> forceload add 292 1100 308 1116
+sleep 2
+> forceload add 392 1096 408 1112
+sleep 2
+> forceload add 192 1092 208 1108
+sleep 2
 > forceload add 992 976 1231 1215
 > execute unless entity P run pbot spawn P 1000.5 -60 990.5 minecraft:overworld survival
 sleep 3
@@ -561,6 +573,8 @@ reject \[cdevtest\] verb=pbot\.\S+ .*error=
 @code development/creativeCompat/src/main/java/com/SaintAlfonzo/creativecompat/surface/PassArrows.java development/creativeCompat/src/main/java/com/SaintAlfonzo/creativecompat/surface/PassArrow.java development/creativeCompat/src/main/java/com/SaintAlfonzo/creativecompat/surface/PassValues.java development/creativeCompat/src/main/java/com/SaintAlfonzo/creativecompat/surface/PassSave.java development/creativeCompat/src/main/java/com/SaintAlfonzo/creativecompat/mixin/ArrowPassMixin.java development/creativeCompat/src/main/java/com/SaintAlfonzo/creativecompat/mixin/EntityPassMixin.java development/creativeCompat/src/main/java/com/SaintAlfonzo/creativecompat/CompatConfig.java#arrowLongLifeCap
 @owns development/creativeCompat/src/main/java/com/SaintAlfonzo/creativecompat/CompatConfig.java
 # self-contained since r1118 (judge-10, 2026-11-18): forceload (rows here had no loaded chunks: "That position is not loaded")
+> forceload add 4992 1135 5008 1151
+sleep 2
 > forceload add 992 976 1231 1215
 sleep 3
 > zpth watchnew minecraft:arrow a14 5000 200 1143 -59 1000 6
@@ -1311,6 +1325,8 @@ look s23b hp drops (barbed wire still hurts a spider) and it stays near x 1004.5
 @from batches/r1115/pth_a1.qb
 @code development/creativeCompat/src/main/java/com/SaintAlfonzo/creativecompat/surface/PassThrough.java development/creativeCompat/src/main/java/com/SaintAlfonzo/creativecompat/surface/PassTier.java development/creativeCompat/src/main/java/com/SaintAlfonzo/creativecompat/surface/PassRule.java development/creativeCompat/src/main/java/com/SaintAlfonzo/creativecompat/surface/PassResult.java development/creativeCompat/src/main/java/com/SaintAlfonzo/creativecompat/surface/PassState.java development/creativeCompat/src/main/java/com/SaintAlfonzo/creativecompat/surface/PassHolder.java development/creativeCompat/src/main/java/com/SaintAlfonzo/creativecompat/surface/PassMath.java development/creativeCompat/src/main/java/com/SaintAlfonzo/creativecompat/surface/PassValues.java development/creativeCompat/src/main/java/com/SaintAlfonzo/creativecompat/surface/PassCounts.java development/creativeCompat/src/main/java/com/SaintAlfonzo/creativecompat/surface/PassCountData.java development/creativeCompat/src/main/java/com/SaintAlfonzo/creativecompat/surface/PassChunkHolder.java development/creativeCompat/src/main/java/com/SaintAlfonzo/creativecompat/surface/PassTierSlot.java development/creativeCompat/src/main/java/com/SaintAlfonzo/creativecompat/surface/PassGrowth.java development/creativeCompat/src/main/java/com/SaintAlfonzo/creativecompat/mixin/InsideBlocksMixin.java development/creativeCompat/src/main/java/com/SaintAlfonzo/creativecompat/mixin/BlockStatePassMixin.java development/creativeCompat/src/main/java/com/SaintAlfonzo/creativecompat/mixin/LevelChunkPassMixin.java development/creativeCompat/src/main/java/com/SaintAlfonzo/creativecompat/surface/PassProjectiles.java development/creativeCompat/src/main/java/com/SaintAlfonzo/creativecompat/surface/PassGroup.java development/creativeCompat/src/main/java/com/SaintAlfonzo/creativecompat/surface/PassImpact.java development/creativeCompat/src/main/java/com/SaintAlfonzo/creativecompat/mixin/ProjectilePassMixin.java development/creativeCompat/src/main/java/com/SaintAlfonzo/creativecompat/mixin/EntityPassMixin.java development/creativeCompat/src/main/java/com/SaintAlfonzo/creativecompat/mixin/ArrowPassMixin.java kubejs/data/creativecompat/kubejs/tags/passthrough_tags.js#exempt,revolver_shot,cannon_ball,blocky_siege,snowball,break,cobweb
 # self-contained since r1118 (judge-10, 2026-11-18): forceload (rows here had no loaded chunks: "That position is not loaded")
+> forceload add 82 1001 98 1017
+sleep 2
 > forceload add 992 976 1231 1215
 sleep 3
 > fill 1010 -60 1179 1012 -58 1181 minecraft:cobweb
@@ -1384,7 +1400,7 @@ look chat (console) 10 cases, tagged=true enabled=true; tick_field and tick_web_
 sleep 3
 > execute as P at P run cdevbench passthrough enabled false
 sleep 2
-shell grep -nE '^\s*enabled' config/creativecompat-common.toml | sed -n '1,12p'; awk '/^[ \t]*\[surface\.passthrough\]/{f=1;next} f&&/^[ \t]*\[/{exit} f&&/^[ \t]*enabled/{print; exit}' config/creativecompat-common.toml
+shell grep -nE '^\s*enabled' config/creativecompat-common.toml | sed -n '1,12p'; awk '/^[ \t]*\[surface\.passthrough\]/{f=1;next} f&&/^[ \t]*\[/{ exit } f&&/^[ \t]*enabled/{print; exit}' config/creativecompat-common.toml
 > setblock 1000 -60 1070 minecraft:cobweb
 > setblock 1010 -60 1078 minecraft:cobweb
 # BF-FIX r1129cmr 2026-11-29 (prescreen from SQ-PTH-02, -03): summoned zombies burned in daylight -> night first
@@ -1404,7 +1420,7 @@ waitlog \[cdevbench\] passthrough: .* calls per case 300
 shell python3 -c "import json;d=json.load(open('kubejs/exported/perf/passthrough_bench.json'));print('enabled',d.get('enabled'));print(d['cases'])" | cut -c1-2000
 > execute as P at P run cdevbench passthrough enabled true
 sleep 2
-shell awk '/^[ \t]*\[surface\.passthrough\]/{f=1;next} f&&/^[ \t]*\[/{exit} f&&/^[ \t]*enabled/{print; exit}' config/creativecompat-common.toml
+shell awk '/^[ \t]*\[surface\.passthrough\]/{f=1;next} f&&/^[ \t]*\[/{ exit } f&&/^[ \t]*enabled/{print; exit}' config/creativecompat-common.toml
 > zpth mod z26a
 > kill @e[tag=z26m]
 look file false then true; z26a mod=none while false, -0.500 after true; z26m pushed: stops in the web at x 1010 (vanilla stuck) unlike SQ-PTH-02r; bench json enabled false, tick cases near tick_air

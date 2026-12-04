@@ -38,6 +38,8 @@ look after the first spawns the log has "N structure(s) boxed" (about 75); re-ch
 @pass no spawner block in any; a `[spawner-filter] ... removed` line per template, the End tower's with `plus 2 with no mob` (ST-320)
 @fails spawner left: its NBT shape (not `SpawnData.entity.id`), `TemplateSpawnerFilter.entities`
 @from batches/r1031/w2_metas_spawns.qb
+> forceload add 2992 2992 3008 3008
+sleep 2
 > execute positioned 3000 100 3000 run cdevplace structures illager_siege_weapons:catapult mysticrift_pillagers_towers_aris:oak_wood_pillager_tower blocky_siege:pillager_ship
 waitlog \[cdevplace\] done: \d+ of \d+ placed 600
 > execute in minecraft:the_end run cdevplace structures mysticrift_pillagers_towers_aris:end_pillager_tower

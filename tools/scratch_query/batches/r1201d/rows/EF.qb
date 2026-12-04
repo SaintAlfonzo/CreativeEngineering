@@ -46,6 +46,8 @@ look tp a spectator (pbot spawn qa X 150 Z minecraft:overworld creative, or the 
 @pass every pyramid / temple line has a `footprint` part; no kept one with water > ground; tp to 3 kept pyramids: none in standing water; a line for a tent camp or ruin with `0 earth` and a footprint exists (#12) (ST-235, ST-237)
 @fails no footprint on pyramid lines: the structure's step is not `surface_structures` (check `/dumpstructuregen`) or `footprintAllPieces` false; kept in water: span top rule
 @from batches/r1031/w1_earthfill.qb
+> forceload add 2136 -2600 2152 -2584
+sleep 2
 > execute positioned 2144 70 -2592 run locate biome minecraft:desert
 waitlog nearest minecraft:desert is at 300
 capture DS is at \[(-?\d+), (~|-?\d+), (-?\d+)\]
@@ -64,6 +66,8 @@ look no kept pyramid with water > ground; tp to 3 kept pyramids (client block or
 @pass their lines (if any) show no footprint part; `/locate structure minecraft:swamp_hut` and `betterwitchhuts:witch_hut` still find huts standing in water (ST-236)
 @fails lines say `too wet`: the `earth_fill/wet_ok` tag did not load (KubeJS error)
 @from batches/r1031/w1_earthfill.qb
+> forceload add 2136 -2600 2152 -2584
+sleep 2
 > execute positioned 2144 70 -2592 run locate biome minecraft:mangrove_swamp
 waitlog nearest minecraft:mangrove_swamp is at 300
 capture MW is at \[(-?\d+), (~|-?\d+), (-?\d+)\]

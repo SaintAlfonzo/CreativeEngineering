@@ -5663,10 +5663,15 @@ look `insert minecraft:sweet_berries x100: remainder 36 minecraft:sweet_berries`
 @fails `StompingBasinBlock.entityInside`, `MIN_FALL`; a villager at 0.6 width fits the 0.75 inner width, a cow (0.9) lands on the rim and never stomps
 @from batches/r1111/hh_mach.qb
 @reviewed 2026-11-20
+# 2026-12-04 (generators-and-tests #53): tests Minecraft Comes Alive villagers (they stay on in every test, ruling ST-1)
+> forceload add 296 168 312 184
+sleep 3
+> execute unless entity hb1 run pbot spawn hb1 306 -60 178 minecraft:overworld creative
+sleep 2
 > setblock 304 -60 176 hearthandharvest:stomping_basin[facing=north]
 > pbot hold hb1 minecraft:sweet_berries 4
 > pbot use hb1 304 -60 176 up
-> summon minecraft:villager 304.5 -58.5 176.5
+> summon mca:male_villager 304.5 -58.5 176.5
 sleep 2
 > cdevtest tank 304 -60 176
 > zhh2 basin 304 -60 176
@@ -5681,9 +5686,12 @@ reject \[cdevtest\] verb=(\S+ done=0|pbot\.\S+ .*error=)
 @fails `entityInside`, `AIRBORNE` tracking
 @from batches/r1111/hh_mach.qb
 @reviewed 2026-11-20
+# 2026-12-04 (generators-and-tests #53): tests Minecraft Comes Alive villagers (they stay on in every test, ruling ST-1)
+> forceload add 8 200 24 216
+sleep 3
 > setblock 16 -60 208 hearthandharvest:stomping_basin[facing=north]
 > zhh2 insert 16 -60 208 minecraft:sweet_berries 4
-> summon minecraft:villager 16.5 -59.9 208.5
+> summon mca:male_villager 16.5 -59.9 208.5
 sleep 2
 > cdevtest tank 16 -60 208
 expect verb=tank tanks=1 fluids=0:empty/8000\b
@@ -5696,12 +5704,13 @@ reject \[cdevtest\] verb=(\S+ done=0|pbot\.\S+ .*error=)
 @fails **Known from code reading (report):** `entityInside` records PEAK only while `y < 0.75` inside the block, so a fast drop can skip the rim and sample close to the floor. Offline simulation of 0.08/0.98 gravity: drops of 2, 8 blocks stomp, 3, 3.5, 5, 6, 10, 16 blocks do not (measured fall 0.243 from 3). Expected to FAIL until `MIN_FALL` handling is fixed: track total fall distance, not the in-block peak
 @from batches/r1111/hh_mach.qb
 @reviewed 2026-11-20
+# 2026-12-04 (generators-and-tests #53): tests Minecraft Comes Alive villagers (they stay on in every test, ruling ST-1)
 # forceload added (r1124fx runner-1, 2026-11-24): SQ-HH-201 (forceload 0 0 319 255) is not in the selection
 > forceload add 40 200 56 216
 sleep 3
 > setblock 48 -60 208 hearthandharvest:stomping_basin[facing=north]
 > zhh2 insert 48 -60 208 minecraft:sweet_berries 4
-> summon minecraft:villager 48.5 -57 208.5
+> summon mca:male_villager 48.5 -57 208.5
 sleep 3
 > cdevtest tank 48 -60 208
 expect verb=tank tanks=1 fluids=0:hearthandharvest:sweet_berry_juice\*500/8000\b
@@ -5714,10 +5723,13 @@ reject \[cdevtest\] verb=(\S+ done=0|pbot\.\S+ .*error=)
 @fails `tryProcess` `tank.fill` simulate, recipe fluid vs tank fluid
 @from batches/r1111/hh_mach.qb
 @reviewed 2026-11-20
+# 2026-12-04 (generators-and-tests #53): tests Minecraft Comes Alive villagers (they stay on in every test, ruling ST-1)
+> forceload add 72 200 88 216
+sleep 3
 > setblock 80 -60 208 hearthandharvest:stomping_basin[facing=north]
 > zhh2 insert 80 -60 208 minecraft:sweet_berries 4
 > zhh2 fill 80 -60 208 minecraft:water 7800
-> summon minecraft:villager 80.5 -58.5 208.5
+> summon mca:male_villager 80.5 -58.5 208.5
 sleep 3
 > cdevtest tank 80 -60 208
 > zhh2 basin 80 -60 208
@@ -7357,13 +7369,14 @@ expect \[zhh3\] seen a CrowFleeGoal no
 @pass `expect \[zhh3\] seen a CrowFleeGoal yes`; `expect \[zhh3\] assert a maxD=.* >= 8\.?0* PASS`
 @fails `#creativedelight:scary_for_crow`, `CrowLogic.threatRadius`.
 @from batches/r1112/hh_crow.qb passed
+# 2026-12-04 (generators-and-tests #53): tests Minecraft Comes Alive villagers (they stay on in every test, ruling ST-1)
 > forceload add 20047 3987 20073 4013
 sleep 3
 > kill @e[type=!player,x=20047,y=-62,z=3987,dx=26,dy=17,dz=26]
 > fill 20047 -61 3987 20073 -47 4013 minecraft:glass hollow
 > pbot spawn c420 20060 -60 4012 minecraft:overworld creative
 sleep 2
-> summon minecraft:villager 20060 -60 4000 {NoAI:1b,PersistenceRequired:1b}
+> summon mca:male_villager 20060 -60 4000 {NoAI:1b,PersistenceRequired:1b}
 > summon hearthandharvest:crow 20063 -60 4000 {NoAI:1b,Tags:["r420"]}
 > zhh3 watch crow 20060 -55 4000 14 40 5 a 20060,-60,4000
 > data merge entity @e[tag=r420,limit=1] {NoAI:0b}
@@ -7371,7 +7384,7 @@ waitlog \[zhh3\] watch a done 25
 > zhh3 seen a CrowFleeGoal
 > zhh3 assert a maxD >= 8
 > pbot remove c420
-> kill @e[type=minecraft:villager,x=20047,y=-62,z=3987,dx=26,dy=18,dz=26]
+> kill @e[type=#zq:villagers,x=20047,y=-62,z=3987,dx=26,dy=18,dz=26]
 > kill @e[type=hearthandharvest:crow,x=20047,y=-62,z=3987,dx=26,dy=18,dz=26]
 > forceload remove 20047 3987 20073 4013
 expect \[zhh3\] seen a CrowFleeGoal yes

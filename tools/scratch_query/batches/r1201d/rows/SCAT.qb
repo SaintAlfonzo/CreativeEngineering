@@ -37,7 +37,6 @@ bootexpect \[catalogue\] plan:
 > gamerule doFireTick
 > gamerule doWeatherCycle
 shell grep -E "^(level-type|level-name)" server.properties
-> execute in minecraft:overworld run data get entity @r Pos
 look gamerules false; build started; spawn checked from level.dat after the stop (0 65 0)
 
 ## SQ-SCAT-08 | build finishes; record time, refusals, heap

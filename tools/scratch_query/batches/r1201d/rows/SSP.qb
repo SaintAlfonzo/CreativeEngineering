@@ -117,6 +117,10 @@ look the shell line: cashier in dump True, NEA hits 0; whether cashiers offer en
 @jars creativecommon
 @from batches/r1101/w2_worldgen.qb
 @code development/creativeWorldgen/src/main/java/com/SaintAlfonzo/creativeworldgen/worldgen/MetaStructure.java development/creativeWorldgen/src/main/java/com/SaintAlfonzo/creativeworldgen/worldgen/MetaSlots.java development/creativeWorldgen/src/main/java/com/SaintAlfonzo/creativeworldgen/worldgen/MeteoriteHeights.java kubejs/generation_scripts/worldgen/meta_structures.json#meteorite
+> forceload add -6008 5992 -5992 6008
+sleep 2
+> forceload add 5992 -6008 6008 -5992
+sleep 2
 edit python3 "$INST/tools/scratch_query/qrun.py" toml config/creativeworldgen-common.toml worldgen.meta_structures log true
 restart
 > locate structure creativeworldgen:meta/meteorite_desert_pyramid
@@ -138,6 +142,10 @@ look the meteorite_desert_pyramid lines: every placed line 1/1 [minecraft:desert
 @jars creativeworldgen
 @reviewed 2026-11-22
 @from batches/r1101/w2_worldgen.qb
+> forceload add 2136 -2600 2152 -2584
+sleep 2
+> execute unless entity qa run pbot spawn qa 2144 200 -2592 minecraft:overworld creative
+sleep 3
 > tp qa 2144 200 -2592
 > chunky center 2144 -2592
 > chunky radius 400

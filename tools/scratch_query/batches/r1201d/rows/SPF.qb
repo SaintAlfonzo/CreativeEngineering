@@ -159,7 +159,7 @@ look moss tint is client-only (CQ-SPF-01); vine and monster box: SQ-VS / SQ-MBX 
 > summon minecraft:item 61 -59 -19 {Item:{id:"minecraft:stick",Count:64b}}
 > summon minecraft:item 61 -59 -13 {Item:{id:"minecraft:oak_log",Count:64b}}
 sleep 15
-> execute positioned 61 -60 -19 run data get entity @e[type=minecraft:item,limit=1,sort=nearest,distance=..3] Item
+> execute positioned 61 -60 -19 as @e[type=minecraft:item,limit=1,sort=nearest,distance=..3] run data get entity @s Item
 > execute positioned 61 -60 -13 run data get entity @e[type=minecraft:item,limit=1,sort=nearest,distance=..3] Item
 > cdevtest tag item creativecompat:physics/fireproof
 shell grep -c "itemphysic\|ItemPhysic" logs/latest.log; true
@@ -213,7 +213,7 @@ pace 0.05
 pace 2
 > tp qa -20 -60 -24
 shell grep -A25 "^\[shrapnel\]" config/creativecompat-common.toml | grep -E "^\s*(count|enabled)"; true
-look Killed N entities with N = [shrapnel] count (24 default); vein undo (SQ-CEN-07) needs the client's vein mine key: CQ row
+look One kill prints Killed N entities with N = [shrapnel] count (24 default), the others No entity was found; vein undo (SQ-CEN-07) needs the client's vein mine key: CQ row
 
 ## SQ-SPF-14 | Compat cats and storage: feather on a stick
 @group A
@@ -559,6 +559,8 @@ look every creative pack listed and enabled; each locate finds a structure withi
 @from batches/r1106spf/b2.qb
 @reviewed 2026-11-26
 # rewritten 2026-11-26 (r1126q writer-5): r1124fxr printed nothing for the census and the Age reads: the bot was a creative flier 20 blocks above the ground (the mooshrooms fell out of the 5 block selectors) and the server prep had spawn-animals=false (every Animal discarded). The bot is now a survival bot that falls to the ground, section 1 carries `@@prep B: spawn-animals=true`, the census and the calf read use /cdevtest entities around the located plains, and 1200 ticks run with tickwarp
+> forceload add 2992 2992 3008 3008
+sleep 2
 > execute unless entity qa run pbot spawn qa 0 120 0 minecraft:overworld survival
 sleep 3
 > execute positioned 3000 70 3000 run locate biome minecraft:plains
@@ -799,6 +801,7 @@ reject \[cdevtest\] verb=\S+ .*error=
 @fails `potion_area.js` folder rename (`kubejs_startup/creativebrewing/`)
 @draft no batch holds this row yet
 ## SQ-SPF-100 | Labels: fixture note and label kept, new note places
+@superseded labels are neither block entities nor entities, so no server command reads them: CQ-SPF-02 judges
 @group A
 @commands Labels: fixture sticky note and label after boot 1 (labels are neither block entities nor `creative_labels:label` entities: `/data` cannot read them, judge in CQ-SPF-02); bot places a new note on a chest face and a floor (`/zq useitem bot`)
 @pass old note and label keep text and color; new ones place on the surface rules of SQ-LBS

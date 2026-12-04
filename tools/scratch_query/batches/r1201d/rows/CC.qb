@@ -131,6 +131,8 @@ reject \[cdevtest\] .*done=0
 @pass no crash; no `Mixin apply failed`; Serene Seasons and Immersive Portals coexist (old SQ-SPFX-01 on this build)
 @fails `mods.toml` ordering rows, `CommonMixinPlugin` Immersive Portals access transformer fix
 @reviewed 2026-11-16
+> execute in minecraft:the_nether run forceload add -8 -8 8 8
+sleep 2
 bootreject Mixin apply failed|InvalidMixinException
 shell grep -E "ChunkMapMixin|Heartstone|serene" logs/latest.log | head -6 | cut -c1-200; true
 > forceload add 2400 2400 2416 2416
@@ -168,35 +170,38 @@ reject (?i)exception.*potion
 > setblock 2400 -59 2412 minecraft:air
 ## SQ-CC-10
 @group A (full pack)
-@commands Magic Resistance (bots are invulnerable FakePlayers: use NoAI cows; MCA replaces summoned villagers): `/effect give <mob> creativeengineering:magic_resistance 60 0` then `minecraft:poison 10 1` and `minecraft:wither 10 1`; compare damage taken with and without (the Better Beacons phantom half is SQ-CCO-10)
+@commands Four MCA villagers (NoAI): `/effect give` Magic Resistance to two, Poison II to one pair and Wither II to the other; compare the health lost with and without after 160 ticks
 @pass poison and wither ticks shortened under Magic Resistance, damage reduced (old SQ-EFX-02/-03)
 @fails `effect/EffectRules`, `LivingEntityEffectRemapMixin`
 @reviewed 2026-11-22
+# 2026-12-04 (generators-and-tests #53): tests Minecraft Comes Alive villagers (they stay on in every test, ruling ST-1)
 # 2026-11-22: phantom half split out to SQ-CCO-10 (already a runnable row on the cc_only set); this row is the Magic Resistance half only
-# judge-4 r1118 (2026-11-18): villagers -> cows (MCA overwriteOriginalVillagers replaced them: No entity was found, entities n=0); cow 10 HP survives 160 ticks of Poison II / Wither II
-# judge-cc r1122cc (2026-11-22): cows -> iron golems: the prep_srv server has spawn-animals=false, so ServerLevel discards every Animal a tick after the summon (No entity was found, entities n=0; gotchas.md); golems survive, 100 HP, box ceiling raised for their height
 > forceload add 2384 2384 2416 2416
 > fill 2398 -60 2398 2416 -54 2402 minecraft:glass hollow
-> summon minecraft:iron_golem 2400 -59 2400 {NoAI:1b,PersistenceRequired:1b,CustomName:'"mrp"'}
-> summon minecraft:iron_golem 2404 -59 2400 {NoAI:1b,PersistenceRequired:1b,CustomName:'"plp"'}
-> summon minecraft:iron_golem 2408 -59 2400 {NoAI:1b,PersistenceRequired:1b,CustomName:'"mrw"'}
-> summon minecraft:iron_golem 2412 -59 2400 {NoAI:1b,PersistenceRequired:1b,CustomName:'"plw"'}
-> effect give @e[type=minecraft:iron_golem,name=mrp] creativecommon:magic_resistance 60 0
-> effect give @e[type=minecraft:iron_golem,name=mrw] creativecommon:magic_resistance 60 0
-> effect give @e[type=minecraft:iron_golem,name=mrp] minecraft:poison 10 1
-> effect give @e[type=minecraft:iron_golem,name=plp] minecraft:poison 10 1
-> effect give @e[type=minecraft:iron_golem,name=mrw] minecraft:wither 10 1
-> effect give @e[type=minecraft:iron_golem,name=plw] minecraft:wither 10 1
+> difficulty normal
+> summon mca:male_villager 2400 -59 2400 {NoAI:1b,PersistenceRequired:1b,Tags:["mrp","cc10"]}
+> summon mca:male_villager 2404 -59 2400 {NoAI:1b,PersistenceRequired:1b,Tags:["plp","cc10"]}
+> summon mca:male_villager 2408 -59 2400 {NoAI:1b,PersistenceRequired:1b,Tags:["mrw","cc10"]}
+> summon mca:male_villager 2412 -59 2400 {NoAI:1b,PersistenceRequired:1b,Tags:["plw","cc10"]}
+sleep 2
+> effect give @e[tag=mrp] creativecommon:magic_resistance 60 0
+> effect give @e[tag=mrw] creativecommon:magic_resistance 60 0
+> effect give @e[tag=mrp] minecraft:poison 10 1
+> effect give @e[tag=plp] minecraft:poison 10 1
+> effect give @e[tag=mrw] minecraft:wither 10 1
+> effect give @e[tag=plw] minecraft:wither 10 1
 > cdevtest tickwarp 160
 waitlog verb=tickwarp end= 60
-> cdevtest entities 2406 -59 2400 8 type=minecraft:iron_golem
-capture HMRP verb=entities type=minecraft:iron_golem .*health=([\d.]+) max=\S+ name=mrp
-capture HPLP verb=entities type=minecraft:iron_golem .*health=([\d.]+) max=\S+ name=plp
-capture HMRW verb=entities type=minecraft:iron_golem .*health=([\d.]+) max=\S+ name=mrw
-capture HPLW verb=entities type=minecraft:iron_golem .*health=([\d.]+) max=\S+ name=plw
+> data get entity @e[tag=mrp,limit=1] Health
+capture HMRP following entity data: ([\d.]+)f
+> data get entity @e[tag=plp,limit=1] Health
+capture HPLP following entity data: ([\d.]+)f
+> data get entity @e[tag=mrw,limit=1] Health
+capture HMRW following entity data: ([\d.]+)f
+> data get entity @e[tag=plw,limit=1] Health
+capture HPLW following entity data: ([\d.]+)f
 shell python3 -c "import sys; print('poison', {HMRP}, 'vs', {HPLP}, 'wither', {HMRW}, 'vs', {HPLW}); sys.exit(0 if {HMRP} > {HPLP} and {HMRW} > {HPLW} else 1)"
-> kill @e[type=minecraft:iron_golem,x=2406,y=-59,z=2400,distance=..10]
-# the Better Beacons phantom half (a second bot still gets phantoms beside a Phantom Bane holder) is SQ-CCO-10 (/zph, PASS 2026-11-22)
+> kill @e[tag=cc10]
 reject \[cdevtest\] .*done=0
 
 ## SQ-CC-11
@@ -277,6 +282,8 @@ look no mixin error naming gravity; the per-entity Create Gravity logic on overw
 @pass start time as the last run (no multi-second WorldEdit stall); no forced chunk generation from the Quark teleport; no lag from the whistle search
 @fails version gate off (look for the out-of-range WARN), SRG target moved
 @reviewed 2026-11-16
+> forceload add 49992 49992 50008 50008
+sleep 2
 bootexpect Done \(
 shell grep -E "Done \(" logs/latest.log | tail -1 | cut -c1-160
 > forceload add 2400 2400 2416 2416

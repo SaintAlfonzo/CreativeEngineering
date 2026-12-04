@@ -131,6 +131,8 @@ reject \[cdevtest\] verb=\S+ done=0
 @fails `effect_swaps.js` modification not applied
 @from batches/r1115/p9_a1.qb
 @reviewed 2026-11-16
+> forceload add 6 992 22 1008
+sleep 2
 > pbot spawn ob8 14 -60 1000 minecraft:overworld survival
 sleep 3
 > effect clear ob8

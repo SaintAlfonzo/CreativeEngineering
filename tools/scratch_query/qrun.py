@@ -127,7 +127,7 @@ def parse(path, errors=None):
 	"""Rows of the batch. Each row: id, title, line (of its ## header), steps [(word, arg, pace)] and lines (the
     batch line of each step, parallel to steps; repeat copies keep the line of their source). errors: a list to
     collect format errors into instead of exiting (lint and dry)."""
-	rows, pace, cur, rep, section, sec_modset = [], 2.0, None, None, None, ""
+	rows, pace, cur, rep, section, sec_modset, sec_prep = [], 2.0, None, None, None, "", False
 
 	def bad(n, msg):
 		if errors is None:
@@ -144,7 +144,9 @@ def parse(path, errors=None):
 				# queue row file (feature_writeup/testing/rows/*.qb, qrows.py): section start and section text
 				word, _, rest = s[2:].partition(" ")
 				if word == "section":
-					section, cur, sec_modset = rest.strip(), None, ""
+					section, cur, sec_modset, sec_prep = rest.strip(), None, "", False
+				elif word == "prep":
+					sec_prep = True
 				elif word == "modset":
 					sec_modset = rest.strip()   # the section's jar set (qlint W boot keys on the effective set)
 				continue
@@ -156,7 +158,7 @@ def parse(path, errors=None):
 			if s.startswith("## "):
 				rid, _, title = s[3:].partition("|")
 				cur = {"id": rid.strip(), "title": title.strip(), "line": n, "steps": [], "lines": [], "meta": {},
-					   "section": section, "section_modset": sec_modset}
+					   "section": section, "section_modset": sec_modset, "section_prep": sec_prep}
 				rows.append(cur)
 				continue
 			if s.startswith("pace "):

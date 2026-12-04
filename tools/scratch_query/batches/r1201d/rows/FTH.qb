@@ -740,6 +740,8 @@ look feel, sound, drip, map color, Smite text and the Heap veins and globs as in
 @pass After about 4 s the Flesh villager holds `creativeflesh.standConvert`, the netherrack one none; after the floor swap the step-off villager has none and is still a villager when the others convert; villager and witch become Flesh Humanoids, the pillager a Flesh Pillager (witch and pillager keep their custom names); the step-off villager converts after a new full 10 s; the netherrack villager never
 @fails `conversion/StandingConversion.java` (timer, R10 reset), `conversion/FleshConversions.java` (`onFleshInHeap`, `standingTargetOf`, `convert`), tags `flesh_converts/standing`, `flesh_converts/pillager`, `blocks/conversion_ground`; `[conversion]` in `config/creativeflesh-common.toml`
 @absent flesh_that_hates:scp_6101 flesh_that_hates:infected_pillager biomesoplenty:flesh (Flesh That Hates was added 2026-11-29, after the last /dumpall)
+> execute in minecraft:the_nether run forceload add -8 -8 8 8
+sleep 2
 bootreject Mixin apply.*failed|InvalidMixinException|creativeflesh.*(Exception|failed)
 > execute in minecraft:the_nether positioned 0 64 0 run locate biome biomesoplenty:visceral_heap
 waitlog (is at \[|Could not find) 120
@@ -809,6 +811,7 @@ look shake, cloud, chunks, sound and model as in Pass
 @pass In the Heap the villager, zombified piglin and husk come back as Flesh Humanoids, the cow as a Flesh Animal, the chicken as a Pincher, each with the victim's custom name (a Minecraft Comes Alive villager has none, so its Humanoid is judged by cell), the victim's body gone and its normal drops on the ground (the cow's leather or beef); the player-killed villager leaves no flesh mob; the Overworld villager dies without a conversion
 @fails "F36 cow placed" or "chicken placed" missing: the animal left the world before any Pincher came (r1201d: both gone, no death line); find what removes it first. `conversion/DeathConversion.java` (killer `FleshMobs.isFlesh(source.getEntity())`, Heap, not burning, the end-of-tick spawn); `FleshConversions.targetOf` (R9 tag `flesh_converts/humanoid`, R3 `largeAnimalWidth` 0.9, override tags `/large`, `/small`)
 @absent flesh_that_hates:scp_6101 flesh_that_hates:scp_6102 flesh_that_hates:scp_6103 (Flesh That Hates was added 2026-11-29, after the last /dumpall)
+# 2026-12-04 (generators-and-tests #53): tests Minecraft Comes Alive villagers (they stay on in every test, ruling ST-1)
 > execute in minecraft:the_nether positioned 0 64 0 run locate biome biomesoplenty:visceral_heap
 waitlog (is at \[|Could not find) 120
 capture H is at \[(-?\d+), (~|-?\d+), (-?\d+)\]
@@ -829,21 +832,21 @@ sleep 2
 > fill -2 199 -2 2 199 2 minecraft:glass
 > fill -2 200 -2 2 202 2 minecraft:barrier
 > fill 0 200 -1 0 201 1 minecraft:air
-> execute in minecraft:the_nether run summon minecraft:villager {H1-9} 64 {H3+1} {CustomName:'"f36v"',Health:1f,PersistenceRequired:1b}
+> execute in minecraft:the_nether run summon mca:male_villager {H1-9} 64 {H3+1} {CustomName:'"f36v"',Health:1f,PersistenceRequired:1b}
 > execute in minecraft:the_nether run summon minecraft:zombified_piglin {H1-6} 64 {H3+1} {CustomName:'"f36z"',Health:1f,PersistenceRequired:1b}
 > execute in minecraft:the_nether run summon minecraft:husk {H1-3} 64 {H3+1} {CustomName:'"f36h"',Health:1f,PersistenceRequired:1b}
 > execute in minecraft:the_nether run summon minecraft:cow {H1} 64 {H3+1} {CustomName:'"f36c"',Health:1f,PersistenceRequired:1b}
 > execute in minecraft:the_nether run summon minecraft:chicken {H1+3} 64 {H3+1} {CustomName:'"f36k"',Health:1f,PersistenceRequired:1b}
 > execute in minecraft:the_nether positioned {H1} 64 {H3} if entity @e[type=minecraft:cow,distance=..2] run say F36 cow placed
 > execute in minecraft:the_nether positioned {H1+3} 64 {H3} if entity @e[type=minecraft:chicken,distance=..2] run say F36 chicken placed
-> summon minecraft:villager 0 200 1 {CustomName:'"f36o"',Health:1f,PersistenceRequired:1b}
+> summon mca:male_villager 0 200 1 {CustomName:'"f36o"',Health:1f,PersistenceRequired:1b}
 > execute in minecraft:the_nether run summon flesh_that_hates:scp_6103 {H1-9} 64 {H3-1} {PersistenceRequired:1b}
 > execute in minecraft:the_nether run summon flesh_that_hates:scp_6103 {H1-6} 64 {H3-1} {PersistenceRequired:1b}
 > execute in minecraft:the_nether run summon flesh_that_hates:scp_6103 {H1-3} 64 {H3-1} {PersistenceRequired:1b}
 > execute in minecraft:the_nether run summon flesh_that_hates:scp_6103 {H1} 64 {H3-1} {PersistenceRequired:1b}
 > execute in minecraft:the_nether run summon flesh_that_hates:scp_6103 {H1+3} 64 {H3-1} {PersistenceRequired:1b}
 > summon flesh_that_hates:scp_6103 0 200 -1 {PersistenceRequired:1b}
-> cdevtest kill {H1+9} 64 {H3} minecraft:villager dim=minecraft:the_nether keep
+> cdevtest kill {H1+9} 64 {H3} mca:male_villager dim=minecraft:the_nether keep
 sleep 30
 > execute in minecraft:the_nether positioned {H1-9} 64 {H3} if entity @e[type=flesh_that_hates:scp_6101,distance=..2] run say F36 v humanoid
 > cdevtest entities {H1} 64 {H3} 14 dim=minecraft:the_nether
@@ -916,6 +919,8 @@ look the death message names the Pincher; the Flesh Humanoid and the corpse at t
 @pass 8 incubators; the first is `role=main` with `subs=6 counted=5 capacity=700 cap=14 claim=9` (R63); 6 lines `role=sub` naming it as main; the eastern one is `role=main` with `claim=6` (its square overlaps the first claim by 3 chunks); the main's `lf=123`
 @fails `incubator/IncubatorData.java` (`register`, `attach`, `claim`, `countedSubs`, `capacity`); `incubator/IncubatorEvents.java` (`onJoin`); `incubator/IncubatorCommand.java`; `[incubators]` claim radius and sub values
 @absent flesh_that_hates:small_scp_6106 biomesoplenty:flesh (Flesh That Hates was added 2026-11-29, after the last /dumpall)
+> execute in minecraft:the_nether run forceload add -8 -8 8 8
+sleep 2
 bootreject Mixin apply.*failed|InvalidMixinException|creativeflesh.*(Exception|failed)
 > execute in minecraft:the_nether positioned 0 64 0 run locate biome biomesoplenty:visceral_heap
 waitlog (is at \[|Could not find) 120
@@ -1005,6 +1010,8 @@ look three list reads in order: 20.x, 25.x, 25.x (the far piglin adds nothing)
 @pass After 90 s `spawned=` 1 to 4 (cap 4), `lf` below 200 by the summed costs, `spent` equal to that sum; flesh mobs stand inside the cell (none outside the claim); after the bot leaves `spawned=0` and `lf` back up by the despawned mobs' costs, `spent` unchanged
 @fails `incubator/IncubatorSummons.java` (`trySpawn`: player range, cap, pick, `spend`, `recordSpawn`); `incubator/IncubatorSpawning.java` (`findFace`, `findFallback`, `addAt`, emerging); `IncubatorEvents.onLeave` (DISCARDED refund); `[incubators]` `spawnInterval`, `pool`
 @absent flesh_that_hates:small_scp_6106 biomesoplenty:flesh (Flesh That Hates was added 2026-11-29, after the last /dumpall)
+> forceload add 1992 2292 2008 2308
+sleep 2
 > forceload add 1984 1984 2015 2015
 sleep 5
 > cdevtest state 2000 201 2000
@@ -1036,6 +1043,8 @@ look the second list's `lf` is the first's plus the costs of the mobs that despa
 @pass The near Scuttler has Strength (Id 5) amplifier 0 and Regeneration (Id 10) amplifier 0, ambient, no particles; the far one has no effects
 @fails `incubator/IncubatorEvents.java` (`buffs`: radius from the incubator, `FleshMobs.isFlesh`); `[incubators]` `smallBuffRadius`, `smallStrength`, `smallRegeneration`, `buffInterval`
 @absent flesh_that_hates:small_scp_6106 flesh_that_hates:scp_6109 (Flesh That Hates was added 2026-11-29, after the last /dumpall)
+> forceload add 3016 2998 3032 3014
+sleep 2
 > forceload add 2992 2992 3023 3007
 sleep 5
 > fill 2994 199 2994 3024 199 3006 minecraft:glass

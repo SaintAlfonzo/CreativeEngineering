@@ -10,32 +10,7 @@ SQ-SCAT-06,tools/scratch_query/batches/r1201d/rows/SCAT.qb,empty,1 command(s) fo
 SQ-SPF-11,tools/scratch_query/batches/r1201d/rows/SPF.qb,empty,1 command(s) found nothing
 SQ-SPF-13,tools/scratch_query/batches/r1201d/rows/SPF.qb,empty,4 command(s) found nothing
 CQ-CMP-41,tools/scratch_query/batches/r1201d/rows/CMP.qb,lint,"unloaded: 70 0 0 (the_nether) is outside every forceload of the selected rows so far (another batch's forceload, a bot nearby, or a stale coordinate)"
-SQ-BLC-02,tools/scratch_query/batches/r1201d/rows/BLC.qb,lint,"noise: matches a line every recent boot prints: worldgen:kubejs/worldgen/biome_overrides.js#33: [biome-tuning] inputs unchanged, reusing the last solve (disk)"
-SQ-CS-09,tools/scratch_query/batches/r1201d/rows/CS.qb,lint,box: box of 97x101x97 is over the 262144 block cap: split it
-SQ-DNR-E-03,tools/scratch_query/batches/r1201d/rows/DNR.qb,lint,"noise: matches a line every recent boot prints: ] [Server thread/INFO] [net.minecraft.server.dedicated.DedicatedServer/]: Done (5.419s)! For help, type ""help"""
-SQ-DNR-E-04,tools/scratch_query/batches/r1201d/rows/DNR.qb,lint,"noise: matches a line every recent boot prints: ] [Server thread/INFO] [net.minecraft.server.dedicated.DedicatedServer/]: Done (5.419s)! For help, type ""help"""
-SQ-DNR-O-05,tools/scratch_query/batches/r1201d/rows/DNR.qb,lint,"noise: matches a line every recent boot prints: ] [Server thread/INFO] [net.minecraft.server.dedicated.DedicatedServer/]: Done (5.419s)! For help, type ""help"""
-SQ-EFX-10,tools/scratch_query/batches/r1201d/rows/EFX.qb,lint,"command: /vinery: no such command in vanilla, our source, the probes or a recent passed row"
-SQ-FGD-15c,tools/scratch_query/batches/r1201d/rows/FGD.qb,lint,"unloaded: 1700 80 1500 (mushroom) is outside every forceload of the selected rows so far (another batch's forceload, a bot nearby, or a stale coordinate)"
-SQ-FSD-02,tools/scratch_query/batches/r1201d/rows/FSD.qb,lint,"noise: matches a line every recent boot prints: uaculture:tambaqui=2, items dropped aquaculture:turtle_soup=1, items dropped aquaculture:worm=1, templates=92}"
-SQ-FTH-55b,tools/scratch_query/batches/r1201d/rows/FTH.qb,lint,"noise: matches a line every recent boot prints: ] [Server thread/INFO] [net.minecraft.server.dedicated.DedicatedServer/]: Done (5.419s)! For help, type ""help"""
-SQ-MCL-03,tools/scratch_query/batches/r1201d/rows/MCL.qb,lint,look: nothing before this look prints what it judges
-SQ-PA-04,tools/scratch_query/batches/r1201d/rows/PA.qb,lint,"noise: matches a line every recent boot prints: litan=3, paintings_pack1=49, rebirth_paintings=250, supplementaries=1, toomanypaintings=65, upgrade_aquatic=1}"
-SQ-PF-11,tools/scratch_query/batches/r1201d/rows/PF.qb,lint,"marker: tag=fake selected, but no earlier selected row summons or tags it (marker from another boot or a skipped row?)"
-SQ-PF-12,tools/scratch_query/batches/r1201d/rows/PF.qb,lint,"marker: tag=lost_llama selected, but no earlier selected row summons or tags it (marker from another boot or a skipped row?)"
-SQ-PF-12,tools/scratch_query/batches/r1201d/rows/PF.qb,lint,"marker: tag=the_lost_llama selected, but no earlier selected row summons or tags it (marker from another boot or a skipped row?)"
-SQ-PF-12,tools/scratch_query/batches/r1201d/rows/PF.qb,lint,"marker: tag=llama_quest selected, but no earlier selected row summons or tags it (marker from another boot or a skipped row?)"
-SQ-PS15-27b,tools/scratch_query/batches/r1201d/rows/PS15.qb,lint,verb: sneak is ignored with as=: use `pbot sneak NAME on`
-SQ-PTH-01,tools/scratch_query/batches/r1201d/rows/PTH.qb,lint,var: {exit} never captured in this batch and not in --vars (an earlier batch's vars.json?)
-SQ-PTH-13,tools/scratch_query/batches/r1201d/rows/PTH.qb,lint,"marker: tag=t13 selected, but no earlier selected row summons or tags it (marker from another boot or a skipped row?)"
-SQ-PTH-13,tools/scratch_query/batches/r1201d/rows/PTH.qb,lint,"marker: tag=a13 selected, but no earlier selected row summons or tags it (marker from another boot or a skipped row?)"
-SQ-PWG-22,tools/scratch_query/batches/r1201d/rows/PWG.qb,lint,"noise: matches a line every recent boot prints: 6 14:07:02.992] [main/ERROR] [mixin/]: Mixin config imm_ptl.mixins.json does not specify ""minVersion"" property"
-SQ-SPFX-01b,tools/scratch_query/batches/r1201d/rows/SPFX.qb,lint,noise: matches a line every recent boot prints: nPlugin/]: [compat] Immersive Portals overwrites conform to target visibility (Serene Seasons widens ChunkMap)
-SQ-W2FP-05,tools/scratch_query/batches/r1203/w2_food_play.qb,lint,verb: sneak is ignored with as=: use `pbot sneak NAME on`
-SQ-W4D-08,tools/scratch_query/batches/r1204/w4_data.qb,lint,"noise: matches a line every recent boot prints: illa: Recipe component key 'ingredients' not found! Valid keys: [result:output_item, ingredients:input_item[]]"
-SQ-WCD-04,tools/scratch_query/batches/r1201d/rows/RD.qb,lint,"noise: matches a line every recent boot prints: _biome_rules.js#203: [wild-crops] 69 crop modifiers added, 51 mod modifiers off, 12 biome-file patches removed"
-SQ-WG30-C02b,tools/scratch_query/batches/r1201d/rows/SSP.qb,lint,"bot: qa is not spawned here (no spawn before this step, or a restart or remove since)"
-"SQ-WG30-E03 **PARTIAL 2026-10-30**: End line `override minecraft:the_end`, no note for either biome; crystal peaks 1361 (0 0) / 1647 (3000 0), void barrens 906 / 1345, so only one find is nearer than 1,064 / 1,086 (other seed); a 20,000-point `getNoiseBiome` sample of the End (r 20,000) gives crystal peaks 5.28 %, void barrens 7.11 % (model 3.95 / 5.41)",tools/scratch_query/batches/r1201d/rows/WG30.qb,lint,"noise: matches a line every recent boot prints: classloader cpw.mods.modlauncher.TransformingClassLoader@526893f on thread Thread[modloading-worker-0,5,main]"
+SQ-PTH-26,tools/scratch_query/batches/r1201d/rows/PTH.qb,lint,var: {exit} never captured in this batch and not in --vars (an earlier batch's vars.json?)
 CQ-CC13-03,tools/scratch_query/batches/r1201d/rows/CC13.qb,verdict,INCONCLUSIVE 2026-11-30: 
 CQ-CMP-33,tools/scratch_query/batches/r1201d/rows/CMP.qb,verdict,LOOK 2026-11-28: 
 CQ-CMP-41,tools/scratch_query/batches/r1201d/rows/CMP.qb,verdict,BATCH-FAULT 2026-11-30: owner 2026-11-30: shots were loading screens and a death screen; row must wait for the world and survive the portal trip
@@ -50,20 +25,17 @@ SQ-CS2-02,tools/scratch_query/batches/r1201d/rows/CS2.qb,verdict,"BATCH-FAULT 20
 SQ-CS2-03,tools/scratch_query/batches/r1201d/rows/CS2.qb,verdict,"BATCH-FAULT 2026-12-04: judge, 2026-12-04: stale 1.1.06 migration row; H1-H3 captures come from the superseded CS2-01 boot; needs a rewrite or @superseded, not simple"
 SQ-CWG-09,tools/scratch_query/batches/r1201d/rows/CWG.qb,verdict,"BATCH-FAULT 2026-12-04: judge, 2026-12-04: perf bot never acks teleports so Forgiving Void skips it (fell to y -522 at the End); known, TODO misc-gameplay #3; tool change, not simple; witch wears copper diving gear"
 SQ-EF-05,tools/scratch_query/batches/r1201d/rows/EF.qb,verdict,LOOK 2026-12-03: 
-SQ-EFB-01,tools/scratch_query/batches/r1201d/rows/EFB.qb,verdict,LOOK 2026-12-04: 
 "SQ-EFB-09 (earth, other grounds)",tools/scratch_query/batches/r1201d/rows/EFB.qb,verdict,"INCONCLUSIVE 2026-12-04: row repair, 2026-12-04: judged with the new --biome filter on the saved world. The volcanic check still exits 1 (foreign gravel, not in the ground_match/grass family), badlands has no start; needs a ruling on gravel and a badlands sample"
 "SQ-EFB-10 (earth, the beard band)",tools/scratch_query/batches/r1201d/rows/EFB.qb,verdict,"CRASH 2026-12-04: shell exit 1: no new line /nearest minecraft:plains is at|Could not find/ in 600 s; capture PL: no line matches /nearest minecraft:plains is at \[(-?\d+), (~|-?\d+), (-?\d+)\]/; shell exit -15: "
 SQ-EFB-13 (pruned pieces gone),tools/scratch_query/batches/r1201d/rows/EFB.qb,verdict,"BATCH-FAULT 2026-12-04: row repair, 2026-12-04: efb_judge.py gone did not know meta structures. Fixed and run again on the saved world: exit 0, 0 contradictions, the village is the 78-piece part (85 - 7) of meta/fortified_camps. Only the client look is left (OWNER"
 SQ-EFB-16 (switch off),tools/scratch_query/batches/r1201d/rows/EFB.qb,verdict,"BATCH-FAULT 2026-12-04: judge 2026-12-04: square 244 -60 has 1 start (village_siege_ring 245 -62), recount over6 0, base water 0, water-below max 2: no hard case under earthFill=false; second repair did not help"
 "SQ-EFB-21 (sand base, counted)",tools/scratch_query/batches/r1201d/rows/EFB.qb,verdict,"HARNESS 2026-12-04: shell exit 1: recount: desert_village_temple:village_temple chunk -67 -92: over6 0 -> 0, water-below max 1 -> 1, base water 4 -> 0 recount: towns_and_towers:village_badlands chunk -227 263: over6 65 -> 5, water-bel"
 SQ-FN-02,tools/scratch_query/batches/r1201d/rows/RD.qb,verdict,INCONCLUSIVE 2026-12-03: 
-SQ-FTW-03,tools/scratch_query/batches/r1201d/rows/FTW.qb,verdict,LOOK 2026-12-03: 
-SQ-HCS-03,tools/scratch_query/batches/r1201d/rows/HCS.qb,verdict,LOOK 2026-12-03: 
+SQ-FTW-03,tools/scratch_query/batches/r1201d/rows/FTW.qb,verdict,INCONCLUSIVE 2026-12-03: 
 SQ-HOP-06,tools/scratch_query/batches/r1201d/rows/HOP.qb,verdict,"INCONCLUSIVE 2026-12-03: judge r1204a 2026-12-03: hops 0 chunks, carrots 8 of 512 (r1203: 4 and 3); expected 5.3 hops chunks from crops_by_biome.md but trunk-search failures lower it; luck against a feature that is not placed is not provable from the log; not fixed"
-SQ-MELT-P1,tools/scratch_query/batches/r1201d/rows/MELT.qb,verdict,LOOK 2026-12-02: 
-SQ-META31-02,tools/scratch_query/batches/r1201d/rows/META31.qb,verdict,LOOK 2026-12-03: 
-SQ-META31-03,tools/scratch_query/batches/r1201d/rows/META31.qb,verdict,LOOK 2026-12-03: 
-SQ-META31-06,tools/scratch_query/batches/r1201d/rows/META31.qb,verdict,LOOK 2026-12-03: 
+SQ-META31-02,tools/scratch_query/batches/r1201d/rows/META31.qb,verdict,BATCH-FAULT 2026-12-03: 
+SQ-META31-03,tools/scratch_query/batches/r1201d/rows/META31.qb,verdict,BATCH-FAULT 2026-12-03: 
+SQ-META31-06,tools/scratch_query/batches/r1201d/rows/META31.qb,verdict,BATCH-FAULT 2026-12-03: 
 SQ-MG-16,tools/scratch_query/batches/r1201d/rows/CL.qb,verdict,LOOK 2026-12-02: 
 SQ-PSW-05 (ST-335),tools/scratch_query/batches/r1201d/rows/PSU.qb,verdict,LOOK 2026-12-03: 
 SQ-RDX-02,tools/scratch_query/batches/r1201d/rows/RDX.qb,verdict,LOOK 2026-12-02: 
@@ -72,15 +44,15 @@ SQ-RFX-03,tools/scratch_query/batches/r1201d/rows/RFX.qb,verdict,INCONCLUSIVE 20
 SQ-RFX-08,tools/scratch_query/batches/r1201d/rows/RFX.qb,verdict,INCONCLUSIVE 2026-12-02: 
 SQ-RFX-11,tools/scratch_query/batches/r1201d/rows/RFX.qb,verdict,INCONCLUSIVE 2026-12-02: 
 SQ-RFX-19,tools/scratch_query/batches/r1201d/rows/RFX.qb,verdict,INCONCLUSIVE 2026-12-02: 
-SQ-RFX-30,tools/scratch_query/batches/r1201d/rows/RFX.qb,verdict,LOOK 2026-12-02: 
+SQ-RFX-30,tools/scratch_query/batches/r1201d/rows/RFX.qb,verdict,INCONCLUSIVE 2026-12-02: 
 SQ-SALT-04,tools/scratch_query/batches/r1201d/rows/SALT.qb,verdict,"BATCH-FAULT 2026-12-04: scratch-judge 2026-12-04: 40 of 40 places failed at fixed y 63, nothing placed; product FAIL stands from r1204d (TODO seasoning #31), open"
 SQ-SB-06,tools/scratch_query/batches/r1201d/rows/SB.qb,verdict,LOOK 2026-12-03: 
-SQ-SPF-100,tools/scratch_query/batches/r1201d/rows/SPF.qb,verdict,LOOK 2026-12-03: 
+SQ-SPF-100,tools/scratch_query/batches/r1201d/rows/SPF.qb,verdict,BATCH-FAULT 2026-12-03: 
 SQ-SPF-72,tools/scratch_query/batches/r1201d/rows/SPF.qb,verdict,INCONCLUSIVE 2026-12-02: 
 SQ-TD-04,tools/scratch_query/batches/r1201d/rows/TD.qb,verdict,BATCH-FAULT 2026-12-04: 
 SQ-TER-02,tools/scratch_query/batches/r1201d/rows/TER.qb,verdict,LOOK 2026-12-02: 
 SQ-TER-03,tools/scratch_query/batches/r1201d/rows/TER.qb,verdict,LOOK 2026-12-02: 
-SQ-TER-06,tools/scratch_query/batches/r1201d/rows/TER.qb,verdict,LOOK 2026-12-02: 
+SQ-TER-06,tools/scratch_query/batches/r1201d/rows/TER.qb,verdict,BATCH-FAULT 2026-12-02: 
 SQ-TSY-01,tools/scratch_query/batches/r1201d/rows/TSY.qb,verdict,"BATCH-FAULT 2026-11-27: judge-2a6, 2026-11-28, built line is lazy (first remote player's datapack sync); needs the scratch client, bots have no remote channel; not simple"
 SQ-UPG-10,tools/scratch_query/batches/r1201d/rows/UPG.qb,verdict,INCONCLUSIVE 2026-12-03: 
 SQ-W2D-02,tools/scratch_query/batches/r1204/w2_recipes.qb,verdict,"BATCH-FAULT 2026-12-04: judge 2026-12-04: second fault; the reject on echoing/teleportation/drill/dousing recipes reads the whole log, so the aluminum rod's own uses list matches it (stick list itself is clean); needs a scoped check, left"

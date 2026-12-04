@@ -76,13 +76,17 @@ def census(out, ids, cap=200):
 	print(f"seed {seed}: {len(todo)} to find", flush=True)
 	for i, tid in enumerate(todo, 1):
 		kind, dim = want.get(tid, ("structure", "minecraft:overworld"))
-		off, t0, got, missed = srv.log.size(), time.time(), None, False
+		off, t0, got, missed, told = srv.log.size(), time.time(), None, False, False
 		srv.cmd(f"execute in {dim} positioned 0 80 0 run locate {kind} {tid}")
 		while time.time() - t0 < cap and not got and not missed:
 			time.sleep(0.5)
 			new = srv.log.since(off)
-			got = next((m for m in map(REPLY.search, new) if m), None)
+			got = next((m for m in map(REPLY.search, new) if m and (told or m.group(1) in (tid, tid.lstrip('#')) or tid[0] == '#')), None)
 			missed = any(MISS.search(l) for l in new)
+			to = next((m.group(1) for m in (re.search(r"Use /locate structure (\S+) instead", l) for l in new) if m), None)
+			if to and not told and to != tid:   # Better Fortresses and the like rename the vanilla structure
+				told = True
+				srv.cmd(f"execute in {dim} positioned 0 80 0 run locate {kind} {to}")
 		rows[tid] = {"id": tid, "kind": kind, "dim": dim, "x": got.group(2) if got else "", "z": got.group(3) if got else "",
 					 "found": "yes" if got else "no" if missed else "timeout"}
 		save(seed, rows)   # after each one: a stopped census keeps what it has

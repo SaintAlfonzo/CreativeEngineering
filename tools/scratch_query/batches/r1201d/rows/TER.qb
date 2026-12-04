@@ -35,6 +35,8 @@ look the world-load line: trimmed up by 4, "1 air-trimmed", sunk starts up by 1 
 @fails pond spills: water fill override `#water_fill/ponds`; plinth: `TerrainAdaptation#sink`
 @from batches/r1031/w3_terrain.qb
 @absent farmers_structures:aquacultures_common farmers_structures:aquacultures_carp (structure ids: listed in kubejs/exported/structures.json worldgen, not in the registry dump)
+> forceload add 2136 -2600 2152 -2584
+sleep 2
 > execute unless entity qa run pbot spawn qa 0 150 0 minecraft:overworld creative
 > execute positioned 2144 70 -2592 run locate biome minecraft:windswept_hills
 waitlog nearest minecraft:windswept_hills is at 300
@@ -55,6 +57,8 @@ look positions {HL1},{HL3} / +60 / -60: no square pad or air notch, water stays 
 @from batches/r1031/w3_terrain.qb
 @absent terralith:spire (structure ids: listed in kubejs/exported/structures.json worldgen, not in the registry dump)
 # r1120fix (2026-11-20): own bot, so the row runs alone
+> forceload add 2136 -2600 2152 -2584
+sleep 2
 > execute unless entity qa run pbot spawn qa 0 150 0 minecraft:overworld creative
 > execute positioned 2144 70 -2592 run locate biome minecraft:snowy_slopes
 waitlog nearest minecraft:snowy_slopes is at 300
@@ -74,6 +78,8 @@ look no 94x98 square cut into the hills round the base, snow on the upper ledges
 @from batches/r1031/w3_terrain.qb
 @absent philipsruins:level_three_ruins (structure ids: listed in kubejs/exported/structures.json worldgen, not in the registry dump)
 # r1120fix (2026-11-20): own bot and hillside capture (HL was SQ-TER-02's), so the row runs alone
+> forceload add 2136 -2600 2152 -2584
+sleep 2
 > execute unless entity qa run pbot spawn qa 0 150 0 minecraft:overworld creative
 > execute positioned 2144 70 -2592 run locate biome minecraft:windswept_hills
 waitlog nearest minecraft:windswept_hills is at 300
@@ -106,6 +112,14 @@ capture GO is at \[(-?\d+), (~|-?\d+), (-?\d+)\]
 waitlog Task finished 1800
 > forceload add {GO1-64} {GO3-64} {GO1+63} {GO3+63}
 sleep 20
+# 2026-12-04: the sample held no geode, so its zeros proved nothing: five are placed at the sea floor
+> place feature minecraft:amethyst_geode {GO1-40} 34 {GO3-40}
+> place feature minecraft:amethyst_geode {GO1+40} 34 {GO3-40}
+> place feature minecraft:amethyst_geode {GO1-40} 34 {GO3+40}
+> place feature minecraft:amethyst_geode {GO1+40} 34 {GO3+40}
+> place feature minecraft:amethyst_geode {GO1} 34 {GO3}
+expect Placed "?minecraft:amethyst_geode
+expect verb=count block=minecraft:amethyst_block n=[1-9]
 # 128 x 128 sample at the square centre in four 64 x 44 x 64 tiles (the box limit is 262144 blocks)
 > cdevtest count {GO1-64} 20 {GO3-64} {GO1-1} 63 {GO3-1} minecraft:calcite
 > cdevtest count {GO1} 20 {GO3-64} {GO1+63} 63 {GO3-1} minecraft:calcite
@@ -161,6 +175,8 @@ look both tags hold the ported structures; the absent-mods lines name only real 
 @pass lines show `(N under built floors)`; cancels rise for outposts on cliff edges; tabulate cancels per family against `tools/earth_fill_sim.sh 4242 60 footprint` (outposts 23%, villages 2 to 18% newly over) and look at 3 canceled and 3 kept starts (ST-304). Calibration only: turn the switch back off unless the user decides
 @fails no `under built floors` line at all: the switch did not load (check the toml); every outpost cancelled: limits too tight for footprint mounds, report numbers
 @from batches/r1031/w1_earthfill.qb
+> forceload add 2136 -2600 2152 -2584
+sleep 2
 > execute positioned 2144 70 -2592 run locate biome minecraft:windswept_hills
 waitlog nearest minecraft:windswept_hills is at 300
 capture WH is at \[(-?\d+), (~|-?\d+), (-?\d+)\]

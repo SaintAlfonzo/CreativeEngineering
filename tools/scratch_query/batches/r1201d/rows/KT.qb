@@ -98,6 +98,8 @@ look kt 34 of 34, kc 9 of 9; a KT-01 / KT-04 FAIL on this ticking area is a prod
 @pass as written in kitchen.md 7
 @fails fridge box missing: `[blockheads_additions] ... did not load` in latest.log, or the model map key (FridgeTopFill.wrap)
 @from batches/r1101/c0_priority.qb
+> forceload add 252 0 268 16
+sleep 2
 > tp @s 260 -55 8 180 20
 sleep 3
 > setblock 260 -60 0 cookingforblockheads:fridge[facing=south]

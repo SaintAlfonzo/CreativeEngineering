@@ -834,6 +834,7 @@ reject (Unknown (item|block|block type|entity)|Incorrect argument for command|Un
 @pass No Golden Food Enchantment anywhere
 @fails Offered: the enchantment is registered again (`check_donor.py` "enchantments registered")
 @from batches/r1103/sA_4.qb
+# 2026-12-04 (generators-and-tests #53): tests Minecraft Comes Alive villagers (they stay on in every test, ruling ST-1)
 > sa enchreg goldenfood:gf_enchantment
 > sa enchtable minecraft:diamond_sword 30 20
 > sa enchtable minecraft:book 30 20
@@ -849,13 +850,14 @@ capture SBH entity data: \[(-?\d+)\.\d+d, (-?\d+)\.\d+d, (-?\d+)\.\d+d\]
 sleep 3
 > fill {SBH1+28} 200 {SBH3+2} {SBH1+32} 200 {SBH3+6} minecraft:glass
 > setblock {SBH1+30} 201 {SBH3+4} minecraft:lectern
-> summon minecraft:villager {SBH1+30} 201 {SBH3+5} {NoAI:1b,PersistenceRequired:1b,Tags:["salib"],VillagerData:{profession:"minecraft:librarian",level:1,type:"minecraft:plains"}}
+> summon mca:male_villager {SBH1+30} 201 {SBH3+5} {NoAI:1b,PersistenceRequired:1b,Tags:["salib"],VillagerData:{profession:"minecraft:librarian",level:1,type:"minecraft:plains"}}
 sleep 3
-> execute as @e[type=minecraft:villager,tag=salib] run data get entity @s Offers
+> cdevtest trades @e[tag=salib]
+expect verb=trades .*offers=[1-9]
 sleep 2
 # librarians offer no books in the pack at all (SQ-ENC-04), so the offers must not name the removed enchantment either
-reject id: ?"goldenfood:gf_enchantment"
-> kill @e[type=minecraft:villager,tag=salib]
+reject verb=trades .*goldenfood:gf_enchantment
+> kill @e[tag=salib]
 look 20 table rolls on a sword and a book name no goldenfood enchantment (/enchant: SQ-GLD-06; librarian book offers: SQ-ENC-04, the pack's librarians sell no enchanted book)
 reject (Unknown (item|block|block type|entity)|Incorrect argument for command|Unknown or incomplete command|\[sa\] error)
 

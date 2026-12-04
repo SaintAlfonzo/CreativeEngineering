@@ -118,7 +118,7 @@ sleep 0.5
 sleep 4
 > data get entity @e[tag=gew,limit=1] Pos
 > data get entity @e[tag=cew,limit=1] Pos
-> data get entity @e[tag=gel,limit=1] Pos
+> execute as @e[tag=gel] run data get entity @s Pos
 > data get entity @e[tag=geg,limit=1] Pos
 look after 10 ticks both golden eggs are below y -55 (falling); after 4 s the water egg rests on the bottom (y -63; the plain egg floats at the surface, minecraft:egg is in the floats tag), the ground egg at -60.0, the lava egg burns or floats per the lava rule; it is in no floating tag
 reject \[cdevtest\] verb=\S+ done=0

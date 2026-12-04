@@ -54,6 +54,7 @@ waitlog Saved the game 120
 look save written; a village located
 
 ## SQ-CS2-02 | swap lists and registry remap
+@superseded 1.1.06 migration row; the swap lists changed since (owner superseded the migration 2026-11-18)
 @group A
 @commands Boot 2 (new jars): `grep -E "\[swaps\]" logs/latest.log`
 @pass `[swaps] 2 list file(s): 2 namespace move(s), 0 single id(s)`; `[swaps] minecraft:block: N id(s) remapped`, the same for `minecraft:item`; no `left missing` WARN; no `Missing Registry Entries` / "missing blocks" world-load screen or log block
@@ -66,6 +67,7 @@ bootreject Missing Registry Entries|missing blocks
 shell grep -E "\[swaps\]" logs/latest.log | cut -c1-220
 
 ## SQ-CS2-03 | remapped blocks keep their states; chest unchanged (the old CD had no items)
+@superseded reads the superseded CS2-01 boot (owner superseded the migration 2026-11-18)
 @group A
 @commands Same boot: `/data get block` on both placed sticks, `/data get block` on the chest, check the bot's inventory, and the dropped item entity (`/data get entity @e[type=item,limit=1,sort=nearest]`)
 @pass Every id reads `creativedelight:treated_stick*`, counts 3 / 2 / 1 unchanged, block states (stick shape, tomato age) kept

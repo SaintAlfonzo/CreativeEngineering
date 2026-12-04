@@ -135,6 +135,8 @@ shell grep -iE "armor_?trims|ArmorTrimsItemCache" logs/latest.log | grep -viE "l
 @pass arrives without the long forced generation stall; no `QuarkSpiralSpiresTeleportMixin` error (old SQ-CC-16 on this set)
 @fails `QuarkSpiralSpiresTeleportMixin`, Quark 3.4-418 target
 @from batches/r1107cco/b2_console.qb
+> forceload add 49992 49992 50008 50008
+sleep 2
 > say CCO07 start
 > tp s5pb1 50000 100 50000
 > say CCO07 arrived
@@ -190,11 +192,18 @@ look the End zombie's forge:entity_gravity reads about 0.016 (the low-gravity mo
 @from batches/r1107cco/b2_console.qb
 @code development/creativeCommon/src/main/java/com/SaintAlfonzo/creativecommon/mixin/NeaWhistleGoalSkipMixin.java development/creativeCommon/src/main/java/com/SaintAlfonzo/creativecommon/perf/WhistleArrowTracker.java development/creativeCommon/src/main/java/com/SaintAlfonzo/creativecommon/perf/CommonMixinPlugin.java#NeaWhistleGoalSkipMixin,nock_enough_arrows
 bootreject (?i)NeaWhistle.*(error|fail)
+# 2026-12-04: spawn-animals=false discarded both animals on their first tick, so the row passed on nothing
+edit sed -i 's/^spawn-animals=false/spawn-animals=true/' server.properties
+restart
+bootexpect Done \(
+> forceload add 0 0
+sleep 2
 > summon minecraft:pig 5 70 5 {NoAI:0b,PersistenceRequired:1b,Tags:["cco09"]}
 > summon minecraft:cow 6 70 5 {PersistenceRequired:1b,Tags:["cco09"]}
 > summon nock_enough_arrows:whistling_arrow 5 72 5
 sleep 5
 > kill @e[tag=cco09]
+expect Killed 2 entities
 reject (?i)/ERROR\].*(nock|whistl)
 look no NEA error with mobs ticking and a whistling arrow summoned (if the entity id is unknown the console says so: note it). Tick cost is a JFR / client check (CQ-CCO-03)
 
@@ -250,6 +259,8 @@ reject (No player was found|no such bot|Unknown or incomplete command)
 @pass the conform line and the Heartstone priority line each appear once; no `cannot reduce visibility`; the Nether trip and the return do not crash
 @fails `conformPortalsOverwrites`, `orderHeartstoneBeforePortals`, `imm_ptl.mixins.json` name
 @from batches/r1107cco/b2_console.qb
+> execute in minecraft:the_nether run forceload add -8 -8 8 8
+sleep 2
 shell grep -c "overwrites conform" logs/latest.log; grep -c "cannot reduce visibility\|Static binding violation" logs/latest.log; true
 > pbot spawn s5pb1 0 70 0 minecraft:overworld survival
 sleep 2

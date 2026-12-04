@@ -21,6 +21,8 @@
 @pass `inputs unchanged, reusing the last solve (disk)`, no `override minecraft:overworld` lines; under 2 s; the world's `level.dat` has the tuned layout (`/locate biome` a tuned rare biome, e.g. one lifted by the rarity floor, finds one as before)
 @fails `override ...` lines (a solve): the shipped file's key does not match the jar (seeded from `build/classes`, or jar rebuilt after seeding); re-seed with the jar's classes
 @reviewed 2026-11-16
+> forceload add -4280 -4438 -4264 -4422
+sleep 2
 bootexpect \[biome-tuning\] inputs unchanged, reusing the last solve \(disk\)
 bootreject \[biome-tuning\] override minecraft:overworld
 shell grep -n "biome_overrides\|\[biome-tuning\]" logs/kubejs/server.log logs/latest.log | head -6 | cut -c1-200

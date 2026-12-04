@@ -1625,6 +1625,8 @@ look the jar lines print 0, 1, 0; the config lines print 0, 1
 # screen: the capture world is a void world with platforms near y 100, so the portal built at y -60 left the player
 # falling into the void once back in creative. Now every shot waits for the world after a teleport, the Nether part is
 # spectator (no damage) and the portal stands on a stone platform at y 100 with the player creative on it
+> execute in minecraft:the_nether run forceload add -8 -8 8 8
+sleep 2
 do {"macro": "clean_shot"}
 > gamemode spectator PerfEval
 > execute in minecraft:the_nether run tp PerfEval 0 70 0 0 0

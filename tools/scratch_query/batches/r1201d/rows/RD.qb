@@ -1827,6 +1827,7 @@ bootreject (Mixin apply failed|InvalidInjectionException|Redirect).*(McaVillager
 @pass villager never leaves the ring either time
 @fails gate still WALKABLE_DOOR: redirect did not apply
 @from batches/r1031/a1_world.qb passed
+# 2026-12-04 (generators-and-tests #53): tests Minecraft Comes Alive villagers (they stay on in every test, ruling ST-1)
 # Peaceful (villager AI unchanged): the monster box waves of SQ-MBX left zombies that killed the villager
 # self-contained since r1118 (judge-3, 2026-11-18): bot spawn from r1101 p1_server / r1031 a1_world, a2_variants bot row
 > execute unless entity qa run pbot spawn qa 0 -60 0 minecraft:overworld survival
@@ -1839,7 +1840,7 @@ sleep 3
 > setblock 52 -60 -50 minecraft:oak_fence_gate[facing=north,open=false]
 > setblock 52 -60 -40 minecraft:red_bed[facing=south,part=foot]
 > setblock 52 -60 -39 minecraft:red_bed[facing=south,part=head]
-> summon minecraft:villager 52 -60 -48
+> summon mca:male_villager 52 -60 -48
 > tp qa 46 -60 -45
 > time set 13000
 sleep 60
@@ -1856,6 +1857,7 @@ count Test passed == 2
 @pass villager inside, door `open` went true then back to false
 @fails stays outside: DOOR_WOOD_CLOSED not reached (check door tags `dramaticdoors:tall_wooden_doors`); reaches the door but it stays shut: Dramatic Doors' `InteractWithDoor` mixin
 @from batches/r1031/a1_world.qb
+# 2026-12-04 (generators-and-tests #53): tests Minecraft Comes Alive villagers (they stay on in every test, ruling ST-1)
 > fill 60 -60 -52 64 -57 -48 minecraft:stone hollow
 > fill 61 -60 -51 63 -58 -49 minecraft:air
 > setblock 62 -60 -52 minecraft:air
@@ -1867,7 +1869,7 @@ count Test passed == 2
 > setblock 62 -58 -52 dramaticdoors:tall_oak_door[facing=south,third=upper,open=false]
 > setblock 61 -60 -50 minecraft:red_bed[facing=south,part=foot]
 > setblock 61 -60 -49 minecraft:red_bed[facing=south,part=head]
-> summon minecraft:villager 62 -60 -58
+> summon mca:male_villager 62 -60 -58
 > time set 13000
 repeat 60
 sleep 1
@@ -1887,11 +1889,12 @@ look the villager ends inside and the door state went open then closed; a tall d
 @pass villager stays outside, door shut
 @fails
 @from batches/r1031/a1_world.qb passed
+# 2026-12-04 (generators-and-tests #53): tests Minecraft Comes Alive villagers (they stay on in every test, ruling ST-1)
 > setblock 62 -60 -52 dramaticdoors:tall_iron_door[facing=south,third=lower,open=false]
 > setblock 62 -59 -52 dramaticdoors:tall_iron_door[facing=south,third=middle,open=false]
 > setblock 62 -58 -52 dramaticdoors:tall_iron_door[facing=south,third=upper,open=false]
 > kill @e[type=!minecraft:player,type=!minecraft:item,distance=..200]
-> summon minecraft:villager 62 -60 -58
+> summon mca:male_villager 62 -60 -58
 > time set 13000
 sleep 60
 > execute positioned 62 -60 -50 if entity @e[type=#zq:villagers,distance=..2]
@@ -3562,91 +3565,41 @@ expect FDB06 rich soil farmland kept
 expect FDB06 control farmland trampled
 look golem Pos lines: one golem over each soil (x .5, y = H2); if the control is not trampled, the pack stops all trampling and the row proves nothing
 
-## SQ-FDB-07 | farmer villager works Rich Soil Farmland and Fertile Soil (secondary job site); empty list clears it (edits the toml)
+## SQ-FDB-07 | farmer villager works Rich Soil Farmland and Fertile Soil (secondary job site)
 @group A
-@commands MCA villagers kept (`overwriteOriginalVillagers` true, the pack default): superflat Overworld, an MCA farmer (harvesting chore) beside a 5x5 patch of Rich Soil Farmland and one of Fertile farmland 4 blocks away, wheat seeds in its inventory, 3 min; then the same in the Nether; then a vanilla villager (MCA off or a `minecraft:villager` summoned with overwrite off) with `farmlandBlocks = [...]` and `[]` after a restart
-@pass The MCA farmer plants and harvests on both modded farmlands in the Overworld, not in the Nether (plain farmland only there); the vanilla farmer plants wheat on a mulch patch and on a Rich Soil Farmland patch, each the only farmland in its reach (`HarvestFarmland` starts only with a `secondary_job_site` memory, which has no codec, so it is judged by the wheat), and none on the mulch with `[]`
-@fails MCA farmer ignores them: `McaHarvestAnyFarmlandMixin` (CD `mixin/mca`) not applied, check the boot log; vanilla half empty: `VillagersTargetFarmlandMixin`
+@commands An MCA farmer with a hoe and seeds, on the harvesting chore (a bot asks), beside a 5x5 patch of mulch, then of Rich Soil Farmland, each the only farmland
+@pass Wheat grows on both modded farmlands (`McaHarvestAnyFarmlandMixin`)
+@fails Nothing planted: `McaHarvestAnyFarmlandMixin` (CD `mixin/mca`) not applied, check the boot log; or the villager dropped the chore (no hoe, no seeds: `chore` line)
 @from batches/r1103/p2_R.qb
 @reviewed 2026-11-28
-# MCA replaces the summoned villager (run 1: mca:female_villager, tag lost), so the villager is selected by tag or
-# else by MCA type near the lane; run 1's villager is killed first
-# r1126q (2026-11-26): the vanilla-villager half is what this row judges: MCA replaced the summoned villager in r1120nv (no vanilla secondary_job_site to read), so
-# the row restarts with MCA `overwriteOriginalVillagers` false and restores true at its end; the MCA half (harvesting chore) has no command to start it, so it stays a look
-edit sed -i 's/"overwriteOriginalVillagers": true/"overwriteOriginalVillagers": false/' config/mca.json
-restart
-bootexpect Done \(
-shell grep -q '"overwriteOriginalVillagers": false' config/mca.json
-> execute unless entity @e[type=minecraft:marker,tag=s1home] run summon minecraft:marker ~ ~ ~ {Tags:["s1home"]}
+# 2026-12-04 (generators-and-tests #53): tests Minecraft Comes Alive villagers (they stay on in every test, ruling ST-1)
+> forceload add 2000 2000 2031 2031
+sleep 3
+> kill @e[type=!minecraft:player,x=2016,y=-60,z=2016,distance=..40]
+> gamerule doMobSpawning false
+> fill 2008 -61 2008 2024 -61 2024 minecraft:grass_block
+> fill 2008 -60 2008 2024 -57 2024 minecraft:air
+> fill 2014 -61 2014 2018 -61 2018 immersive_weathering:mulch_block
+> pbot spawn fdb7b 2010 -60 2010 minecraft:overworld creative
+> time set 2000
+> gamerule doDaylightCycle false
+> summon mca:male_villager 2012.5 -60 2016.5 {PersistenceRequired:1b,Tags:["fdb7"],VillagerData:{profession:"minecraft:farmer",level:1,type:"minecraft:plains"},Inventory:[{id:"minecraft:iron_hoe",Count:1b},{id:"minecraft:wheat_seeds",Count:64b}]}
 sleep 2
-> data get entity @e[type=minecraft:marker,tag=s1home,limit=1] Pos
-capture H entity data: \[(-?\d+)\.\d+d, (-?\d+)\.\d+d, (-?\d+)\.\d+d\]
-> forceload add {H1+64} {H3-32} {H1+90} {H3-4}
-sleep 3
-> execute positioned {H1+76} {H2} {H3-18} run kill @e[type=minecraft:villager,distance=..30]
-> execute positioned {H1+76} {H2} {H3-18} run kill @e[type=mca:female_villager,distance=..30]
-> execute positioned {H1+76} {H2} {H3-18} run kill @e[type=mca:male_villager,distance=..30]
-> fill {H1+68} {H2-1} {H3-28} {H1+84} {H2+3} {H3-8} minecraft:air
-> fill {H1+68} {H2-1} {H3-28} {H1+84} {H2-1} {H3-8} minecraft:grass_block
-> fill {H1+74} {H2-1} {H3-16} {H1+78} {H2-1} {H3-12} immersive_weathering:mulch_block
-> setblock {H1+72} {H2} {H3-14} minecraft:composter
-> kill @e[type=minecraft:item]
-shell grep -n "farmlandBlocks" config/farmersdelight-ce-common.toml
-> summon minecraft:villager {H1+73}.5 {H2} {H3-14}.5 {PersistenceRequired:1b,Tags:["fdb7"],VillagerData:{profession:"minecraft:farmer",level:1,type:"minecraft:plains"},Inventory:[{id:"minecraft:wheat_seeds",Count:64b}]}
-> time set 2000
-sleep 2
-sleep 118
-# r1204 row repair (2026-12-04): the mulch had lain 5 to 9 blocks from the composter behind the Rich Soil patch. 1.19.2
-# StrollToPoiList starts a walk to a secondary job site only within 6 blocks of the composter and picks one at random
-# from a 4-block scan, so most picks were Rich Soil (wheat 14 and 18, mulch 0; likely cause, the rerun decides). MulchBlock extends FarmBlock, so
-# HarvestFarmland takes it. Each soil is now the only farmland, beside the composter, one after the other; the wheat
-# counts are log checks (a failed shell check hid a product failure as HARNESS)
-> cdevtest tickwarp 600
-waitlog verb=tickwarp end=done 120
-> say FDB07 memories, list on
-> data get entity @e[tag=fdb7,limit=1] Brain.memories
-> say FDB07-mulch-on
-> cdevtest count {H1+74} {H2} {H3-16} {H1+78} {H2} {H3-12} minecraft:wheat
-waitlog verb=count done= 20
-> fill {H1+74} {H2} {H3-16} {H1+78} {H2} {H3-12} minecraft:air
-> fill {H1+74} {H2-1} {H3-16} {H1+78} {H2-1} {H3-12} farmersdelight:rich_soil_farmland
-> time set 2000
-sleep 120
-> cdevtest tickwarp 600
-waitlog verb=tickwarp end=done 120
-> say FDB07-rich-on
-> cdevtest count {H1+74} {H2} {H3-16} {H1+78} {H2} {H3-12} minecraft:wheat
-waitlog verb=count done= 20
-> kill @e[tag=fdb7]
-> fill {H1+74} {H2} {H3-16} {H1+78} {H2} {H3-12} minecraft:air
-> fill {H1+74} {H2-1} {H3-16} {H1+78} {H2-1} {H3-12} immersive_weathering:mulch_block
-> kill @e[type=minecraft:item]
-> save-all flush
-sleep 3
-edit python3 "$INST/tools/scratch_query/qrun.py" toml config/farmersdelight-ce-common.toml villagers farmlandBlocks '[]' && grep -n "farmlandBlocks" config/farmersdelight-ce-common.toml
-restart
-bootexpect Done \(
-> forceload add {H1+64} {H3-32} {H1+90} {H3-4}
-sleep 3
-> summon minecraft:villager {H1+73}.5 {H2} {H3-14}.5 {PersistenceRequired:1b,Tags:["fdb7"],VillagerData:{profession:"minecraft:farmer",level:1,type:"minecraft:plains"},Inventory:[{id:"minecraft:wheat_seeds",Count:64b}]}
-> time set 2000
-sleep 120
-> cdevtest tickwarp 600
-waitlog verb=tickwarp end=done 120
-> say FDB07 memories, list empty
-> data get entity @e[tag=fdb7,limit=1] Brain.memories
-> say FDB07-mulch-empty
-> cdevtest count {H1+74} {H2} {H3-16} {H1+78} {H2} {H3-12} minecraft:wheat
-waitlog verb=count done= 20
-> kill @e[tag=fdb7]
-edit python3 "$INST/tools/scratch_query/qrun.py" toml config/farmersdelight-ce-common.toml villagers farmlandBlocks '["farmersdelight:rich_soil_farmland", "immersive_weathering:mulch_block"]' && sed -i 's/"overwriteOriginalVillagers": false/"overwriteOriginalVillagers": true/' config/mca.json
-restart
-bootexpect Done \(
+> cdevtest chore @e[tag=fdb7] harvest as=fdb7b
+expect verb=chore .*chore=HARVEST
+> cdevtest tickwarp 2400
+waitlog verb=tickwarp end=done 200
+> cdevtest count 2014 -60 2014 2018 -60 2018 minecraft:wheat
 expect verb=count block=minecraft:wheat n=[1-9]\d* on=immersive_weathering:mulch_block:
+> fill 2014 -60 2014 2018 -60 2018 minecraft:air
+> fill 2014 -61 2014 2018 -61 2018 farmersdelight:rich_soil_farmland
+> cdevtest tickwarp 2400
+waitlog verb=tickwarp end=done 200
+> cdevtest count 2014 -60 2014 2018 -60 2018 minecraft:wheat
 expect verb=count block=minecraft:wheat n=[1-9]\d* on=farmersdelight:rich_soil_farmland:
-count verb=count block=minecraft:wheat n=0 on=- == 1
-count following entity data: .*minecraft:job_site == 2
-look the one n=0 count is FDB07-mulch-empty (list empty), and both farmers had a job site (control). Mulch-on 0: VillagersTargetFarmlandMixin (Farmer's member)
+> data get entity @e[tag=fdb7,limit=1] Brain.memories
+> kill @e[tag=fdb7]
+> pbot remove fdb7b
 
 ## SQ-FDB-08
 @group A
@@ -7370,6 +7323,8 @@ kjsreject (?i)rusticdelight/[a-z_]+\.js.*(error|exception)
 @reviewed 2026-11-16
 # r1201d fixer (2026-12-02, briefs/plan131_scratch_rulings_diagnoses.md, generators-and-tests #40): section 1 boots
 # with the pack's wildCrops = true; the row moved to its own section 2, whose prep turns it off before boot 1 (a new world)
+> forceload add 1492 1492 1508 1508
+sleep 2
 bootexpect Done \(
 bootexpect \[wild-crops\] off in creativedelight-common.toml \[worldgen\] wildCrops
 bootreject \[wild-crops\] \d+ crop modifiers added

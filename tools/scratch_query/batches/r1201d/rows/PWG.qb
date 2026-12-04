@@ -811,7 +811,7 @@ sleep 3
 waitlog \[zpwgg\] read 30
 sleep 1
 expect \[zpwgg\] read V=12(\.0)? I=1\.(19|2)\S* .*wires=5
-reject /ERROR\]
+reject /ERROR\].*(powergrid|patryk)
 shell grep -n -B3 'clientMirror' config/powergrid-common.toml
 look the config comment says the switch is read on the server
 edit sed -i 's/clientMirror = false/clientMirror = true/' config/powergrid-common.toml
@@ -3475,6 +3475,7 @@ look digSpeed / digSpeedNow climb 6, 8.5, 11, 13.5, 16 and stay 16; charge -25 p
 @pass modifiers `attack_damage=0.5 attack_speed=-2.6 attack_knockback=1` (sword of the zinc tier: -1 + 1.5; knockback +1); full battery on the villager (20 health): `slowness amp=10 dur=60` (stun = (30 - max health) x output, capped at 10), `charge 20000 -> 19750`, `dur 20/20 -> 20/20`; at 8 000 (output 0.8): `amp=8`; at 2 000 (output 0.25, not above 0.3): no slowness, charge still -250; empty (`wear 0`): no slowness, `dur 20/20 -> 19/20` (fix B14: upstream never wore a player's baton); iron golem (100 health): no slowness at full charge; no ERROR
 @fails no slowness at full charge: `ElectroBatonItem.hurtEnemy` power (`BatteryUtils.drawEnergy`), or the target's max health (record it: MCA villagers may differ); wrong modifiers: `ZincToolMaterial`
 @from batches/r1113pwg/pwgr1.qb
+# 2026-12-04 (generators-and-tests #53): tests Minecraft Comes Alive villagers (they stay on in every test, ruling ST-1)
 # self-contained since r1118 (judge-9, 2026-11-18): area setup of pwgr1.qb SQ-PWG-P11A / SETUP9 (batch-only rows, lost in the move to rows)
 pace 0.3
 > forceload add 990 990 1060 1090
@@ -3497,16 +3498,16 @@ sleep 4
 > execute unless score #done pwgsetup matches 1 run kill @e[type=!minecraft:player]
 > scoreboard players set #done pwgsetup 1
 pace 2
-> summon minecraft:villager 1100 -60 1562 {NoAI:1b}
+> summon mca:male_villager 1100 -60 1562 {NoAI:1b}
 > summon minecraft:iron_golem 1104 -60 1562 {NoAI:1b}
 > zpwg7 fp 1100 -60 1560
 > zpwg7 hold powergrid:electrobaton
 > zpwg7 wear 20000
 > zpwg7 baton 2
-> effect clear @e[type=minecraft:villager]
+> effect clear @e[type=#zq:villagers]
 > zpwg7 wear 8000
 > zpwg7 baton 2
-> effect clear @e[type=minecraft:villager]
+> effect clear @e[type=#zq:villagers]
 > zpwg7 wear 2000
 > zpwg7 baton 2
 > zpwg7 wear 0

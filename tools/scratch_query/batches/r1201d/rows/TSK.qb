@@ -153,6 +153,8 @@ look count lines alternate rich (z 30), fertile (z 32): fertile matures about tw
 @pass it grows with splash particles (also seen by a second client if one is available)
 @fails `WateringCanItem.applyBonemeal`
 @from batches/r1101/c0_priority.qb
+> forceload add 262 0 278 16
+sleep 2
 > item replace entity @s hotbar.0 with hearthandharvest:golden_watering_can{WaterLevel:16,BonemealLevel:8,FertilizerItem:"minecraft:bone_meal"}
 > tp @s 270 -55 8 180 20
 sleep 3
@@ -169,6 +171,8 @@ look hand: right-click the bush with the can: it grows with splash particles (HN
 @pass nothing happens, counts unchanged; the sapling in the area does not grow
 @fails `WateringCanItem.isTreeGrower`
 @from batches/r1101/c0_priority.qb
+> forceload add 266 0 282 16
+sleep 2
 > tp @s 274 -55 8 180 20
 sleep 3
 > setblock 274 -60 0 minecraft:oak_sapling
@@ -187,6 +191,8 @@ look hand: click each with the loaded can: nothing changes, can counts unchanged
 @pass both become moist; the other guns do not wet
 @fails `SpoutGunFarmland` entity id match
 @from batches/r1101/c0_priority.qb
+> forceload add 282 0 298 16
+sleep 2
 > tp @s 290 -55 8 180 20
 sleep 3
 > setblock 290 -61 0 minecraft:farmland[moisture=0]
@@ -202,6 +208,8 @@ look hand: water Spout Gun at both (HNH-47): both moist; lava / honey guns do no
 @pass as written in furniture_storage.md
 @fails `HandcraftedNightstandUseMixin` PASS / top-face check
 @from batches/r1101/c0_priority.qb
+> forceload add 292 0 308 16
+sleep 2
 > tp @s 300 -55 8 180 20
 sleep 3
 > setblock 300 -60 0 handcrafted:oak_nightstand
@@ -215,6 +223,8 @@ look hand: furniture_storage.md NS-01 to NS-05 (open the chest menu by right-cli
 @pass oats bushy at every stage; ripe oats two tall in three shapes
 @fails `kubejs/assets/vintagedelight/blockstates/oat_crop.json`
 @from batches/r1101/c0_priority.qb
+> forceload add 302 0 318 16
+sleep 2
 > tp @s 310 -55 8 180 20
 sleep 3
 > fill 310 -61 0 318 -61 0 minecraft:farmland[moisture=7]
@@ -233,6 +243,8 @@ look bushy at every stage; ripe two tall (VTD-78); an "Unknown block" or bad pro
 @pass as written in treated_sticks.md
 @fails textures under `kubejs/assets/creativedelight/textures/block/`
 @from batches/r1101/c0_priority.qb
+> forceload add 312 0 328 16
+sleep 2
 > tp @s 320 -55 8 180 20
 sleep 3
 > setblock 320 -61 0 minecraft:farmland[moisture=7]

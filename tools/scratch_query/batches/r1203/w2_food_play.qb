@@ -358,10 +358,10 @@ sleep 2
 > execute if block 868 -60 804 vintagedelight:empty_mason_jar[jars=4] run say W2P05 four empty jars
 # RC-184 sneak-placed Apple Jam is a Vintage mason jar, stacks to 4, drops its jams
 > pbot sneak w2jar on
-> cdevtest use 872 -61 804 as=w2jar held=fruitsdelight:apple_jelly face=up sneak
-> cdevtest use 872 -60 804 as=w2jar held=fruitsdelight:apple_jelly face=up sneak
-> cdevtest use 872 -60 804 as=w2jar held=fruitsdelight:apple_jelly face=up sneak
-> cdevtest use 872 -60 804 as=w2jar held=fruitsdelight:apple_jelly face=up sneak
+> cdevtest use 872 -61 804 as=w2jar held=fruitsdelight:apple_jelly face=up
+> cdevtest use 872 -60 804 as=w2jar held=fruitsdelight:apple_jelly face=up
+> cdevtest use 872 -60 804 as=w2jar held=fruitsdelight:apple_jelly face=up
+> cdevtest use 872 -60 804 as=w2jar held=fruitsdelight:apple_jelly face=up
 > execute if block 872 -60 804 vintagedelight:fd_apple_jam_jar[jars=4] run say W2P05 four apple jams
 > pbot sneak w2jar off
 > cdevtest break 872 -60 804 as=w2jar

@@ -193,7 +193,7 @@ def known_roots():
 	rows that passed in the last 30 days without an "Unknown or incomplete command" in their log."""
 	import qrun
 	out = set(VANILLA) | set(qrun.probe_map())
-	for top in [*(ROOT / "development").glob("*/src"), ROOT / "kubejs"]:
+	for top in [*(ROOT / "development").glob("*/src"), *(ROOT / "development").glob("*/members/*/src"), ROOT / "kubejs"]:
 		for d, _, names in os.walk(top):
 			for n in names:
 				if n.endswith((".java", ".js")):
@@ -393,7 +393,7 @@ BOT_USE = re.compile(r"\bas=(\w+)|\bpbot (?!spawn\b|list\b|census\b|status\b|rem
 					 r"^(?:tp|teleport|give|clear|effect give|item replace entity) (\w+)\b|"
 					 r"\bexecute (?:.* )?(?:at|as) (\w+)\b")
 READS = re.compile(r"cdevtest|data get|locate|\bsay\b|\brun (say|data get)|pbot (inv|status|use|eat|interact|attack)|list|"
-				   r"dump|structure|time query|seed|place|forge tps|ccaltime|^(give|enchant|setblock) |\bz[a-z]+\d* |"
+				   r"dump|structure|time query|seed|place|forge tps|ccaltime|cdevperf|^(give|enchant|setblock) |\bz[a-z]+\d* |"
 				   r"^execute (?!.* run ).*\b(if|unless) ")
 
 
@@ -501,7 +501,10 @@ def lint(rows, all_rows, path, client=False, full=()):
 					continue
 				if w == "kjsexpect" and _in_all(rx, 1) and not any(rx.search(l) for b in boots() for l in b[2]):
 					f("E", "kjslog", "a startup-script line: it is in startup.log, use bootexpect")
-				if not spec and (w == "bootreject" or (restarted and w in ("reject", "waitlog"))) and _in_all(rx, 0) and not _benign(rx, w):
+				# a boot changed on purpose (@@prep, edit) may lack a line the normal boots print
+				changed = r.get("section_prep") or any(x[0] == "edit" for x in r["steps"])
+				if not spec and (w == "bootreject" and not changed or restarted and w in ("reject", "waitlog")
+								 and "nearest" not in p) and _in_all(rx, 0) and not _benign(rx, w):
 					if not (w == "waitlog" and "Done" in p):
 						f("W", "noise", "matches a line every recent boot prints: %s" % next(
 							l for l in boots()[0][0] if rx.search(l))[-110:])

@@ -317,36 +317,15 @@ expect #lost_llama has 0 \[eugene_flags\]
 edit sed -i 's/^spawn-animals=true/spawn-animals=false/' server.properties
 restart
 
-## SQ-PF-13 | Villager sleeping flag follows NBT load and waking (vanilla and MCA)
+## SQ-PF-13 | Villager sleeping flag follows NBT load and waking (MCA)
 @group A
-@commands At midnight, a bed and a villager loaded asleep in it (SleepingX/Y/Z), then the bed removed; the same for an MCA villager (PF-22)
-@pass Each starts with SleepingX present and has none 3 s after its bed is gone (it woke: isSleeping read true from the cached flag); no VillagerSleepCacheMixin error at boot
+@commands At midnight, a bed and an MCA villager loaded asleep in it (SleepingX/Y/Z), then the bed removed (PF-22)
+@pass It starts with SleepingX present and has none 3 s after its bed is gone (it woke: isSleeping read true from the cached flag); no VillagerSleepCacheMixin error at boot
 @fails SleepingX stays: the cache missed the NBT load (onSyncedDataUpdated hook)
+# 2026-12-04 (generators-and-tests #53): tests Minecraft Comes Alive villagers (they stay on in every test, ruling ST-1)
 bootreject (?i)VillagerSleepCache.*(error|fail|exception)
-# BF-FIX r1129pf 2026-11-29: the "vanilla" villager lost SleepingX within 2 s with the bed in place, also on the release Compat and with NoAI, and was gone by the end (kill pf13v: "No entity was found"; an awake MCA villager died at -1 26): MCA `overwriteOriginalVillagers` true (config/mca.json) replaces a summoned vanilla villager by an MCA one, which does not carry the sleeping position; the runner's reading "not vanilla behavior" was the replacement -> the vanilla half runs on a restart with overwriteOriginalVillagers false (the SQ-FGD / RD.qb pattern), the flag is restored true and the server restarted before the MCA half
-edit sed -i 's/"overwriteOriginalVillagers": true/"overwriteOriginalVillagers": false/' config/mca.json
-restart
-bootexpect Done \(
-shell grep -q '"overwriteOriginalVillagers": false' config/mca.json
 > forceload add 0 0
-> time set midnight
 > gamerule doDaylightCycle false
-> setblock 6 -60 6 minecraft:red_bed[facing=south,part=head]
-> setblock 6 -60 5 minecraft:red_bed[facing=south,part=foot]
-> summon minecraft:villager 6 -59.4 6 {Tags:["pf13v"],NoAI:0b,PersistenceRequired:1b,SleepingX:6,SleepingY:-60,SleepingZ:6}
-sleep 2
-> data get entity @e[tag=pf13v,limit=1] SleepingX
-expect has the following entity data: 6
-> setblock 6 -60 6 minecraft:air
-> setblock 6 -60 5 minecraft:air
-sleep 3
-> data get entity @e[tag=pf13v,limit=1] SleepingX
-expect Found no elements matching SleepingX
-> kill @e[tag=pf13v]
-edit sed -i 's/"overwriteOriginalVillagers": false/"overwriteOriginalVillagers": true/' config/mca.json
-restart
-bootexpect Done \(
-shell grep -q '"overwriteOriginalVillagers": true' config/mca.json
 > time set midnight
 > setblock 12 -60 6 minecraft:red_bed[facing=south,part=head]
 > setblock 12 -60 5 minecraft:red_bed[facing=south,part=foot]
@@ -358,8 +337,7 @@ expect has the following entity data: 12
 > setblock 12 -60 5 minecraft:air
 sleep 3
 > data get entity @e[tag=pf13m,limit=1] SleepingX
-count Found no elements matching SleepingX >= 2
-> kill @e[tag=pf13v]
+expect Found no elements matching SleepingX
 > kill @e[tag=pf13m]
 
 ## CQ-PF-01 | World load without the Rails data fixer

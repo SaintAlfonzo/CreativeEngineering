@@ -70,6 +70,10 @@ look hp (100 - hp = damage): plain about 16; lone web about x0.85; 3 stacked abo
 @owns development/creativeCompat/src/main/java/com/SaintAlfonzo/creativecompat/CompatConfig.java
 # forceload added (r1126q R2 prescreen, 2026-11-26): the batch boots without SQ-PS15B-01, whose forceload covered this
 # BF-FIX judge r1129cmr 2026-11-29: P did not exist (the batch boots without SQ-PS15B-01 and the row has no bot spawn: every zpth use failed with gameMode from null, count n=0 vacuous); spawn P at the first throw point
+> forceload add 92 1083 108 1099
+sleep 2
+> forceload add 112 1083 128 1099
+sleep 2
 > forceload add 1070 980 1110 1020
 > execute unless entity P run pbot spawn P 1091.5 -57 994.5 minecraft:overworld survival
 sleep 3

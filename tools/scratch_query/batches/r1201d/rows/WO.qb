@@ -54,6 +54,8 @@
 @fails A failed inject crashes boot or leaves stock behaviour: compare the `@At` targets in `WiseOakTileMixin` with the jar. Probe error: fix `wo_probe.js`, see its header
 @reviewed 2026-11-16
 @from batches/r1109wo/b1_defaults.qb passed
+> forceload add 272 272 288 288
+sleep 2
 bootexpect Done \(
 bootreject (?i)wiseoak.*(InjectionError|failed)
 bootreject (?i)InvalidInjectionException.*wiseoak
@@ -327,6 +329,8 @@ reject \[cdevtest\] .*done=0
 @fails NBT save and load injects; `saveAdditional` must run for the chunk
 @reviewed 2026-11-16
 @from batches/r1109wo/b1_defaults.qb passed
+> forceload add 272 272 288 288
+sleep 2
 > time set noon
 > setblock 400 -60 300 mysticaloaktree:wise_oak[state=angry]
 > wiseoak trust 400 -60 300 G 40
@@ -403,6 +407,8 @@ expect No blocks were filled
 @from batches/r1109wo/b2_short_timers.qb
 @boot 2
 # r1118 R4 A1 (2026-11-18): first row of boot 2: forceload and bots again (nothing carries over a boot)
+> forceload add 272 272 288 288
+sleep 2
 > forceload add 270 290 900 320
 sleep 8
 > pbot spawn G 280 -60 280 minecraft:overworld survival
@@ -738,6 +744,8 @@ reject \[cdevtest\] .*done=0
 # r1203 fix (2026-12-03): in r1203a one of 20 trees gave two `drops none` (clicks on a sleeper never gift, wise_oak.md 4.7). The row read no state, so
 # night or a tired sleep by day stayed unproven. Now: noon held, a fresh tree per roll, the state read before each click, and the click runs
 # only on an awake tree. wo_judge.py pairs each drops line with its click: no drop after a click on an awake tree is BAD, a skipped click is not a roll
+> forceload add 272 272 288 288
+sleep 2
 > forceload add 560 290 580 310
 sleep 3
 > execute unless entity G run pbot spawn G 280 -60 280 minecraft:overworld survival
@@ -860,6 +868,8 @@ reject \[cdevtest\] .*done=0
 @reviewed 2026-11-16
 @from batches/r1115/p9_wo_a3.qb passed
 @boot 3
+> forceload add 272 272 288 288
+sleep 2
 > forceload add 270 290 900 320
 sleep 8
 > pbot spawn G 280 -60 280 minecraft:overworld survival
@@ -885,6 +895,8 @@ reject \[cdevtest\] .*done=0
 @reviewed 2026-11-16
 @from batches/r1111wo/b4_lists.qb
 @boot 4
+> forceload add 272 272 288 288
+sleep 2
 > forceload add 270 290 900 320
 sleep 8
 > pbot spawn G 280 -60 280 minecraft:overworld survival
@@ -951,6 +963,8 @@ reject \[cdevtest\] .*done=0
 @reviewed 2026-11-16
 @from batches/r1115/p9_wo_a5.qb passed
 @boot 5
+> forceload add 272 272 288 288
+sleep 2
 > forceload add 270 290 900 320
 sleep 8
 > pbot spawn G 280 -60 280 minecraft:overworld survival

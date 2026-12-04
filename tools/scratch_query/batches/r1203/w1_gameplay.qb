@@ -431,13 +431,10 @@ reject (\[cdevtest\] .*(done=0|error=)|Unknown (item|block|block type|entity)|In
 @jars creativecompat
 @reviewed 2026-12-03
 @from SQ-MT-03 in r1201d/rows/MT.qb (draft)
-# r1204 fix (2026-12-04): MCA replaced the villagers -> its replacement is off for this row (restart, put back at the end). It Takes a Pillage turned
+# 2026-12-04 (generators-and-tests #53): tests Minecraft Comes Alive villagers (they stay on in every test, ruling ST-1)
+# r1204 fix (2026-12-04): It Takes a Pillage turned
 # the five golems summoned with NBT into clay golems, so they kept living and no death counted -> summoned without NBT; a village's golem may be either type.
 # Villagers and husk stand in a fence pen so the panic lasts.
-edit sed -i 's/"overwriteOriginalVillagers": true/"overwriteOriginalVillagers": false/' config/mca.json
-restart
-bootexpect Done \(
-shell grep -q '"overwriteOriginalVillagers": false' config/mca.json
 > gamerule doMobSpawning false
 > gamerule doDaylightCycle false
 > time set noon
@@ -448,8 +445,12 @@ sleep 4
 > setblock 1120 -60 700 minecraft:bell
 > fill 817 -60 704 823 -60 710 minecraft:oak_fence
 > fill 818 -60 705 822 -60 709 minecraft:air
+> setblock 819 -60 707 minecraft:red_bed[part=foot,facing=east]
+> setblock 820 -60 707 minecraft:red_bed[part=head,facing=east]
 > fill 1117 -60 704 1123 -60 710 minecraft:oak_fence
 > fill 1118 -60 705 1122 -60 709 minecraft:air
+> setblock 1119 -60 707 minecraft:red_bed[part=foot,facing=east]
+> setblock 1120 -60 707 minecraft:red_bed[part=head,facing=east]
 > kill @e[type=minecraft:iron_golem]
 repeat 5
 > summon minecraft:iron_golem 820.5 -60 714.5
@@ -458,19 +459,29 @@ end
 > kill @e[type=minecraft:iron_golem]
 expect Killed 10 entities
 sleep 2
-> cdevtest state 820 -60 702
-capture GT gametime=(\d+)
-> summon minecraft:villager 818.5 -60 706.5 {Tags:["gv1"],Brain:{memories:{"minecraft:last_slept":{value:{GT}L}}}}
-> summon minecraft:villager 820.5 -60 708.5 {Tags:["gv1"],Brain:{memories:{"minecraft:last_slept":{value:{GT}L}}}}
-> summon minecraft:villager 822.5 -60 706.5 {Tags:["gv1"],Brain:{memories:{"minecraft:last_slept":{value:{GT}L}}}}
+> summon mca:male_villager 818.5 -60 706.5 {Tags:["gv1","gv1s1"]}
+> cdevtest sleep @e[tag=gv1s1] 820 -60 707
+> cdevtest wake @e[tag=gv1s1]
+> summon mca:male_villager 820.5 -60 708.5 {Tags:["gv1","gv1s2"]}
+> cdevtest sleep @e[tag=gv1s2] 820 -60 707
+> cdevtest wake @e[tag=gv1s2]
+> summon mca:male_villager 822.5 -60 706.5 {Tags:["gv1","gv1s3"]}
+> cdevtest sleep @e[tag=gv1s3] 820 -60 707
+> cdevtest wake @e[tag=gv1s3]
 > summon minecraft:husk 820.5 -60 706.5 {NoAI:1b,PersistenceRequired:1b,Tags:["gv1"]}
-> summon minecraft:villager 1118.5 -60 706.5 {Tags:["gv2"],Brain:{memories:{"minecraft:last_slept":{value:{GT}L}}}}
-> summon minecraft:villager 1120.5 -60 708.5 {Tags:["gv2"],Brain:{memories:{"minecraft:last_slept":{value:{GT}L}}}}
-> summon minecraft:villager 1122.5 -60 706.5 {Tags:["gv2"],Brain:{memories:{"minecraft:last_slept":{value:{GT}L}}}}
+> summon mca:male_villager 1118.5 -60 706.5 {Tags:["gv2","gv2s1"]}
+> cdevtest sleep @e[tag=gv2s1] 1120 -60 707
+> cdevtest wake @e[tag=gv2s1]
+> summon mca:male_villager 1120.5 -60 708.5 {Tags:["gv2","gv2s2"]}
+> cdevtest sleep @e[tag=gv2s2] 1120 -60 707
+> cdevtest wake @e[tag=gv2s2]
+> summon mca:male_villager 1122.5 -60 706.5 {Tags:["gv2","gv2s3"]}
+> cdevtest sleep @e[tag=gv2s3] 1120 -60 707
+> cdevtest wake @e[tag=gv2s3]
 > summon minecraft:husk 1120.5 -60 706.5 {NoAI:1b,PersistenceRequired:1b,Tags:["gv2"]}
 > cdevtest tickwarp 1200
 waitlog verb=tickwarp end=done 300
-> execute if entity @e[type=minecraft:villager,tag=gv1]
+> execute if entity @e[type=#zq:villagers,tag=gv1]
 expect Test passed, count: 3$
 > execute if entity @e[type=minecraft:iron_golem,x=820,y=-60,z=700,distance=..40] run say GOLEM site1_early
 > execute if entity @e[type=takesapillage:clay_golem,x=820,y=-60,z=700,distance=..40] run say GOLEM site1_early
@@ -484,11 +495,15 @@ shell ls */data/creativecompat_golem_cooldown.dat
 > kill @e[type=takesapillage:clay_golem]
 > cdevtest tickwarp 1400
 waitlog verb=tickwarp end=done 300
-> cdevtest state 820 -60 702
-capture GT gametime=(\d+)
-> summon minecraft:villager 818.5 -60 706.5 {Tags:["gv3"],Brain:{memories:{"minecraft:last_slept":{value:{GT}L}}}}
-> summon minecraft:villager 820.5 -60 708.5 {Tags:["gv3"],Brain:{memories:{"minecraft:last_slept":{value:{GT}L}}}}
-> summon minecraft:villager 822.5 -60 706.5 {Tags:["gv3"],Brain:{memories:{"minecraft:last_slept":{value:{GT}L}}}}
+> summon mca:male_villager 818.5 -60 706.5 {Tags:["gv3","gv3s1"]}
+> cdevtest sleep @e[tag=gv3s1] 820 -60 707
+> cdevtest wake @e[tag=gv3s1]
+> summon mca:male_villager 820.5 -60 708.5 {Tags:["gv3","gv3s2"]}
+> cdevtest sleep @e[tag=gv3s2] 820 -60 707
+> cdevtest wake @e[tag=gv3s2]
+> summon mca:male_villager 822.5 -60 706.5 {Tags:["gv3","gv3s3"]}
+> cdevtest sleep @e[tag=gv3s3] 820 -60 707
+> cdevtest wake @e[tag=gv3s3]
 > summon minecraft:husk 820.5 -60 706.5 {NoAI:1b,PersistenceRequired:1b,Tags:["gv3"]}
 > cdevtest tickwarp 1200
 waitlog verb=tickwarp end=done 300
@@ -501,10 +516,6 @@ reject GOLEM site1_early
 > kill @e[type=!minecraft:player,x=1120,y=-60,z=700,distance=..60]
 # anchored to the command reply: after a restart the segment holds the whole boot log
 reject (\[cdevtest\] .*(done=0|error=)|MinecraftServer/\]: (Unknown (item|block|block type|entity)|Incorrect argument for command|Unknown or incomplete command|That position is not loaded))
-edit sed -i 's/"overwriteOriginalVillagers": false/"overwriteOriginalVillagers": true/' config/mca.json
-restart
-bootexpect Done \(
-shell grep -q '"overwriteOriginalVillagers": true' config/mca.json
 
 ## SQ-TN-11 | a TNT minecart burst no longer breaks nearby minecarts and armor stands; mobs still take hits
 @group A

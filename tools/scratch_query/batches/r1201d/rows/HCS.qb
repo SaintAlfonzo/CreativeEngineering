@@ -129,6 +129,8 @@ look nests on roofs (depth 0, above the ground band), never two per house, none 
 @fails No refill: `NestBlock.isRandomlyTicking` false for `generated=true`; too many: cap in `NestCrows.tick`
 @from batches/r1113/rerun_a.qb
 # forceload since r1118 (judge-8, 2026-11-18): the build ran before any player was near (That position is not loaded x4)
+> forceload add 30562 30002 30578 30018
+sleep 2
 > forceload add 30495 29995 30525 30025
 sleep 3
 > gamerule randomTickSpeed 3

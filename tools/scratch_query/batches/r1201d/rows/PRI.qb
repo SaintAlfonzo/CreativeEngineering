@@ -95,6 +95,8 @@ reject verb=\S+ .*done=0
 @pass (r1101: glass, ice, iron ore, stone are yellow 'Drops Differently' in this pack, since glass drops shards, ice cubes, raw iron; green 'True' needs a block with no drop at all) glass, ice, iron ore: green "Silk Touch Required: True"; grass block and other blocks that drop something else: yellow "Drops Differently"; dirt, oak log: no line; no book icon anywhere; with the Silk Touch pickaxe the line follows the wthit_lines.md WL-37 rule; the `[wthit]` option that shows "Silk Touch Required: False" (default off) turns red False lines on for dirt and oak log
 @fails `WthitSilkTouch.java`, `silk_touch_blocks.json` (run `tools/gen_silk_touch_blocks.py`)
 @from batches/r1101/c0_priority.qb
+> forceload add 192 0 208 16
+sleep 2
 > tp @s 200 -55 8 180 20
 sleep 3
 > fill 200 -60 0 216 -60 0 minecraft:air
@@ -136,6 +138,8 @@ look glass, ice, iron ore: green "Silk Touch Required: True"; grass: yellow "Dro
 @pass the new texture, no missing texture, edge tiling seamless
 @fails `powdered_sugar_block.png`
 @from batches/r1101/c0_priority.qb
+> forceload add 212 0 228 16
+sleep 2
 > tp @s 220 -55 8 180 20
 sleep 3
 > setblock 220 -60 0 creativedelight:powdered_sugar_block
@@ -153,6 +157,8 @@ look new texture, no magenta checker, edges tile seamlessly (an "Unknown block" 
 @fails `credit.txt`, `mods.toml` display names, `waila_plugins.json`
 @from batches/r1101/c0_priority.qb
 @reviewed 2026-11-17
+> forceload add 222 0 238 16
+sleep 2
 > tp @s 230 -55 8 180 20
 sleep 3
 > setblock 230 -60 0 vinery:wine_press
@@ -175,6 +181,8 @@ look WTHIT mod line: "Let's Do Vinery (Creative Brewing)", "Brewin' & Chewin' (C
 @pass WTHIT shows the contents; "Can be placed on walls" on the three boxes; the Silt Pot hint; names "Large Flower Box" and "Rich Hanging Pot" (a Rich Pot on the ground); Planter Box plants drawn as in the Large Flower Box
 @fails `tooltips.js` Flower Pots block, `namechanges.js`, `WthitPotContents`
 @from batches/r1101/c0_priority.qb
+> forceload add 232 0 248 16
+sleep 2
 > tp @s 240 -55 8 180 20
 sleep 3
 > setblock 240 -60 0 minecraft:potted_poppy

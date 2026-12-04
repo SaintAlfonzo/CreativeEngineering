@@ -169,7 +169,7 @@ look all five placed; summed over its four slices each structure has its templat
 # r1126q I25 (plan_scratch_fixes_r1126q.md): the 2026-11-26 run waited 90 s for a Generated line after each placement and counted == 10; four placements never log it (cook house pool gap, known), so the waits timed out; the row sleeps 8 s per placement and counts 6 to 10
 @absent farmers_structures:cooks (structures the Farmer's Structures donor pack adds at load, registered after the last /dumpall)
 > forceload add 2000 2385 2800 2445
-sleep 90
+sleep 150
 > place structure farmers_structures:cooks 2040 70 2415
 sleep 8
 > place structure farmers_structures:cooks 2120 70 2415
@@ -193,6 +193,7 @@ sleep 8
 count Generated structure "farmers_structures:cooks" >= 6
 count Generated structure "farmers_structures:cooks" <= 10
 reject Failed to place structure
+reject That position is not loaded
 # BF-FIX r1129cmr 2026-11-30: count boxes were over the 262144-block cap (error=box over 262144 blocks, done=0, 0 counts in FSD-04 and -05) -> per-spot boxes of at most 63x61x61 (FSD-04: 61x61x57)
 # BF-FIX r1128q 2026-11-29: the r1128q judge had only the Generated count (6 of 10, the known #30 gap); rope fences, azalea piles and cherry leaves were a visual look with no block read -> count the remapped blocks (FarmersTranslator: pink_petals -> immersive_weathering:azalea_flower_pile, minecraft:cherry_* -> vinery:cherry_*, FD rope fence kept as farmersdelight:rope_fence) over the ten spots; rope fences (158 in the templates) must be there, piles and cherry leaves are read (fewer templates hold them)
 > cdevtest count 2009 50 2385 2071 110 2445 farmersdelight:rope_fence
