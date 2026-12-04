@@ -203,6 +203,9 @@ look rows/SQ-SPF-12.shell.txt: asphalt / grass speed_bps ratio about the asphalt
 @pass shrapnel count = `[shrapnel] count`; ore undo refused, dirt undo works with the cooldown
 @fails shrapnel entity type now registered under Compat but the spawner still in Engineering (or the reverse)
 @from batches/r1106spf/b1.qb
+> forceload add 56 24 96 72
+> execute unless entity qa run pbot spawn qa 70 -60 40 minecraft:overworld creative
+sleep 3
 > tp qa 70 -60 40
 > fill 68 -61 38 92 -61 62 minecraft:obsidian
 pace 0.05

@@ -53,7 +53,7 @@ def find(seed, tid):
 def need(root=None):
 	"""{id: (kind, dim)}; the dimension is the one a row's own `execute in` names, else the overworld."""
 	out = {}
-	for p in sorted(Path(root or HERE / "batches").rglob("*.qb")):
+	for p in sorted(x for d in ([Path(root)] if root else (HERE / "batches").glob("r12*")) for x in d.rglob("*.qb")):   # r12*: the live rows
 		for line in p.read_text(errors="replace").splitlines():
 			if line.startswith("> "):
 				for dim, kind, tid in LOCATE.findall(line):
