@@ -6,7 +6,7 @@ and run. Several agents add to it; each adds a line to section 13.
 
 - **Status of a change:** only in its TODO row (`python3 tools/todo.py find --plan plan_1.3.1.md --open`).
 - **Open decisions:** only in [plan_1.3.1_decisions.md](plan_1.3.1_decisions.md). An answer becomes a ruling here and leaves that file.
-- **Separate:** [plan_combined_other_jars.md](old_plans_need_execute/plan_combined_other_jars.md) (Delight, Brewing, Engineering, Equipment, Worldgen, Oxidation, Flesh), [plan_flesh_2.md](plan_flesh_2.md), [plan_creative_worldgen_snow.md](plan_creative_worldgen_snow.md).
+- **Separate:** [plan_combined_other_jars.md](old_plans_need_execute/plan_combined_other_jars.md) (Delight, Brewing, Engineering, Equipment, Worldgen, Oxidation, Flesh), [plan_flesh_2.md](plan_flesh_2.md), [plan_creative_worldgen_snow.md](plan_creative_worldgen_snow.md), [plan_scratch_testing.md](plan_scratch_testing.md) (scratch test tool rows of Generators and Tests, moved there 2026-12-04).
 
 ## Contents
 
