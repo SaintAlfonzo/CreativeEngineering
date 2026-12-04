@@ -61,6 +61,7 @@ Questions from the old decision lists that no longer need an answer.
 | RP-4, RP-5 | Order notes only: the hand-made sort (`food-tuning #15`) waits for the JEI food order |
 | OJ9 | Ruled earlier (R28, R31), built later |
 | OJ10, OJ11 | Closed, nothing left |
+| FX-2 | 1.3.0 was copied out after the changelog reword (owner, 2026-12-04), so the record matches the machines; `--snapshot` repeated (`releases #3`) |
 
 Prompts P1 to P7 and P9 of the wave 1 update live on as RP-D1 to RP-D5, CMP-D1, CMP-D2 and CR-D4 in the decisions doc.
 
@@ -89,7 +90,6 @@ Supplementaries jar), `gear-tuning #1` (Equipment NCH errors off the full pack),
 
 | Item | Where |
 |---|---|
-| No update can be built from 1.3.0 | `releases #3`, decision FX-2 |
 | Cleanup warnings over their limit: 26 stalled In Progress rows, 1 Testing row with every tier passed, 125 rows with status words in `details`, 2 finished plans still open | [cleanup_2026-12-01.md](status/cleanup_2026-12-01.md) |
 
 ## 2. Publish errors intake (scratchpad 2026-12-01, PUBLISH ERRORS FOUND)

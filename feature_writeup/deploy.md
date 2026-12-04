@@ -392,6 +392,7 @@ from the DEPLOYED.json mark it writes; `--backfill-history VERSION...` adds miss
   entries byte-identical; backup in `configs_edited/resourcepacks/`), so framed blocks keep their Framed Blocks names
   (`blocks/framed-and-decor #2`, D4 in plan_easy_fixes_1122.md). The next client payload carries it as 1 resource pack file.
 - 2026-12-02 00:13: 1.3.0 recorded as deployed with `--snapshot` (server, client). Payload: update from 1.2.02, config functional: 402 files, 61.8 MB. Build stamps for 17 own jars.
+- 2026-12-04 12:53: 1.3.0 recorded as deployed with `--snapshot` (server, client). Payload: update from 1.2.02, config functional: 402 files, 61.8 MB. Build stamps for 17 own jars. Notes: Shipped to client and servers; replaces the 2026-12-02 mark, the payload holds the reworded changelog.
 
 ## Owner notes (scratchpad 2026-11-07)
 

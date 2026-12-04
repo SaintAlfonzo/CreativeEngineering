@@ -13,7 +13,6 @@ Steps are the plan's section 11.2.
   `more_mooblooms-common.toml` and ships renamed files with default values, so a player's or server's own values are
   lost. Rec: before applying 1.3.0 to a folder with edited values, copy them over by hand. Alt: the apply script carries
   them over; accept the loss. Answer:
-- **FX-2**: see "Scratch failure fixes"; no update from 1.3.0 can be built until it is answered.
 - **PL-1** (`food-tuning #70` to `#72`): does Raspberry Pie 2.0.0 (XP from new foods, plan section 8) ship in 1.3.1?
   Your current list of 1.3.1 plans leaves `plan_rp_2_0` out. Rec: its own update after 1.3.1. Alt: keep it in step 4.
   Answer:
@@ -115,10 +114,6 @@ Items, recipes and display:
 - **FX-1** (`structures/metas #10`): witches at the witch wagon. `spawn_boxes.json` gives `eugene:witch_wagon` the
   same witch spawns as the swamp hut, also inside a witch coven; test ST-317 expects none at the wagon. Rec: keep the
   spawns and fix the test. Alt: no witch spawns at any wagon; none only at wagons inside a coven. Answer:
-- **FX-2** (`releases #3`): `build_deploy.py` cannot build an update from 1.3.0. The 1.3.0 changelog was reworded after the
-  deployment, and its hash in `deploy/history/1.3.0.json` was changed to match, so the file no longer describes the
-  deployed machines. Rec: restore that json from commit `8d786f669` and list the reworded changelog as an approved
-  restyle. Alt: restore the old changelog text too; ship 1.3.1 as a full install. Answer:
 
 ## Step 0a (no-jar config, text and row fixes)
 
