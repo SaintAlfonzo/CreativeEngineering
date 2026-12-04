@@ -17,6 +17,7 @@ import qrehearse  # noqa: E402
 
 q.shapes = lambda: {"_nbt": {"minecraft:iron_pickaxe": 1},
 					"uses": {"n": 99, "keys": {k: [99, 0, 0] for k in ("id", "alone", "shared", "item")}, "last": {"shared": 9}}}
+q.known_roots = lambda: q.VANILLA | {"cdevtest", "pbot", "cwgspawnbox", "chunky"}
 q.boots = lambda: [(["mixin ERROR noise", "Done (1s)!"], ["[itemMerges] 3 merged"], ["server line"])] * 3
 HEAD = "@@section 1\n@@title t\n@@date %s\n@@jars creativecommon\n\n## SQ-ZZ-01 | a\n%s\n"
 
@@ -39,6 +40,10 @@ def clean(steps, code):
 
 SPAWN = "> pbot spawn qa 1 -60 1 minecraft:overworld survival\n"
 has("> setblock 0 -60 0 farmersdelight:does_not_exist", "E", "dead-id")
+has("> cespawnboxx 1 2 3", "W", "command")
+has("> execute positioned 0 0 0 run cespawnboxx", "W", "command")
+clean("> execute positioned 0 0 0 run cwgspawnbox", "command")
+clean("> chunky radius 400", "command")
 has("> cdevtest nosuch 1 2 3", "E", "verb")
 has("> cdevtest uses minecraft:stick max=3000", "E", "verb")
 clean("> cdevtest recipes stick max=3000", "verb")

@@ -9,6 +9,8 @@ never stops a running drive. Knowledge is read from the source and from saved ru
 
 Codes (E = the row will fault, W = probably):
   E verb       /cdevtest verb or option the source does not have, or stand= / sneak together with as=
+  W command    a command that vanilla, our source, the probes and the rows that passed in the last 30 days do not have
+               (renamed or removed)
   E box        /cdevtest box scan over the block cap
   E reply      a check on `verb=X` names a field that verb never prints
   W reply      a value followed by a space or $ where real replies go on (`*1{Damage:0}`), or $ after a field that is
@@ -162,6 +164,65 @@ def boots():
 def _in_all(rx, which):
 	bs = boots()
 	return len(bs) >= 2 and all(any(rx.search(l) for l in b[which]) for b in bs)
+
+
+VANILLA = set("""advancement attribute ban ban-ip banlist bossbar clear clone data datapack debug defaultgamemode deop
+difficulty effect enchant execute experience fill forceload function gamemode gamerule give help item jfr kick kill list
+locate loot me msg op pardon pardon-ip particle perf place playsound publish recipe reload save-all save-off save-on say
+schedule scoreboard seed setblock setidletimeout setworldspawn spawnpoint spectate spreadplayers stop stopsound summon tag
+team teammsg teleport tell tellraw time title tm tp trigger w warden_spawn_tracker weather whitelist worldborder xp
+forge""".split())
+ROOTS = ROOT / "jar_archive/command_roots.json"
+
+
+def roots_of(cmd):
+	"""Command names of one console line: its own and the one an execute chain runs."""
+	c = cmd.strip().lstrip("/")
+	m = re.match(r"execute\b.* run /?(\S+)", c)
+	return [x for x in (c.split(" ", 1)[0], m and m.group(1)) if x and re.fullmatch(r"[A-Za-z][\w:-]*", x)]
+
+
+@lru_cache(maxsize=1)
+def known_roots():
+	"""Command names that exist: vanilla, every literal in our Java and KubeJS source, the probes, and third-party ones learned from
+	rows that passed in the last 30 days without an "Unknown or incomplete command" in their log."""
+	import qrun
+	out = set(VANILLA) | set(qrun.probe_map())
+	for top in [*(ROOT / "development").glob("*/src"), ROOT / "kubejs"]:
+		for d, _, names in os.walk(top):
+			for n in names:
+				if n.endswith((".java", ".js")):
+					t = open(os.path.join(d, n), errors="replace").read()
+					if "literal(" in t:
+						out.update(re.findall(r"""literal\(['"]([\w-]+)['"]\)""", t))
+	try:
+		if time.time() - ROOTS.stat().st_mtime < 2 * 86400:
+			return out | set(json.loads(ROOTS.read_text()))
+	except (OSError, ValueError):
+		pass
+	steps, learned = {}, set()
+	for p in glob.glob(str(RUNS / "*/*_res/verdicts/*.json")):
+		if os.path.getmtime(p) < time.time() - 30 * 86400:
+			continue
+		try:
+			d = json.loads(Path(p).read_text())
+			if d.get("verdict") != "PASS" or not os.path.exists(d["batch"]):
+				continue
+			log = (Path(p).parents[1] / d["log"]).read_text(errors="replace")
+		except (OSError, ValueError, KeyError, TypeError):
+			continue
+		if "Unknown or incomplete command" in log:
+			continue
+		if d["batch"] not in steps:
+			steps[d["batch"]] = {r["id"]: r for r in qrun.parse(d["batch"], errors=[])}
+		for w, a, _ in steps[d["batch"]].get(d["id"], {"steps": ()})["steps"]:
+			if w.rpartition(":")[2] == "cmd":
+				learned.update(roots_of(a))
+	try:
+		ROOTS.write_text(json.dumps(sorted(learned)))
+	except OSError:
+		pass
+	return out | learned
 
 
 # ---------------------------------------------------------------- config files and mod sets
@@ -361,7 +422,7 @@ def lint(rows, all_rows, path, client=False, full=()):
 		spec = (meta.get("modset") or r.get("section_modset") or "").strip()
 		gone = left_out(spec)
 		restarted = printed = False
-		tests_errors = any(w in ("expect", "waitlog", "count") and re.search(r"error=|done=0", a) for w, a, _ in r["steps"])
+		tests_errors = any(w in ("expect", "waitlog", "count") and re.search(r"error=|done=0|Unknown", a) for w, a, _ in r["steps"])
 		cmds = [a for w, a, _ in r["steps"] if w == "cmd"]
 		m = re.match(r"(0?\.\d+) +(\d+)", meta.get("odds", ""))
 		if m and (1 - float(m.group(1))) ** int(m.group(2)) > 0.01:
@@ -386,6 +447,9 @@ def lint(rows, all_rows, path, client=False, full=()):
 				c = a.strip().lstrip("/")
 				rc = re.sub(r"^execute .* run (?=\w)", "", c)
 				printed = printed or bool(READS.search(c))
+				for x in () if is_client or tests_errors else roots_of(c):
+					if x not in known_roots():
+						f("W", "command", "/%s: no such command in vanilla, our source, the probes or a recent passed row" % x)
 				if rc.startswith("cdevtest "):
 					for x in check_verb(rc):
 						if not tests_errors:

@@ -7,7 +7,7 @@ with that step's own row selection, as the runner would run it, adds a retired-o
 into three classes:
 
   likely   the row will probably BATCH-FAULT: any E, W var (capture never set), W unloaded, W marker, W reply, W look,
-           W noise, retired /zq output in a regex ("block tags of", "[zq]", "> zq ")
+           W command, W noise, retired /zq output in a regex ("block tags of", "[zq]", "> zq ")
   risk     W waitlog, W cfgedit, W kjs, W boot, W self, W dead-id (the dumps often lack structures: check by hand)
   stale    W stale (the row's sources changed after @reviewed: read the diff, rewrite or set @reviewed)
 
@@ -32,7 +32,7 @@ sys.path.insert(0, str(HERE))
 import qlint  # noqa: E402
 
 RETIRED = re.compile(r"block tags of|item tags of|\[zq\]|^> zq ")
-LIKELY_W = {"var", "unloaded", "marker", "reply", "look", "noise"}
+LIKELY_W = {"command", "var", "unloaded", "marker", "reply", "look", "noise"}
 
 
 def steps_from(argv):
