@@ -1,0 +1,272 @@
+<!-- SPDX-License-Identifier: GPL-3.0-only -->
+# Serious fixes plan (2026-12-04)
+
+**Type:** plan ([layout.md](todo/layout.md) type b). The running record for the open findings of the scratch runs of
+2026-11-28 to 2026-12-04: crashes, possible data loss, worldgen that leaves broken structures, and gameplay bugs a
+player hits. Row status and row text stay in `todo.csv`: link row ids. Any agent working on it adds to it.
+
+Rows: `python3 tools/todo.py find --plan plan_serious_fixes.md --open`. Open decisions:
+[plan_serious_fixes_decisions.md](plan_serious_fixes_decisions.md); the older decision ids named below (DF, BUG-D,
+SR-D) stay in [plan_dated_fixes_decisions.md](plan_dated_fixes_decisions.md) and
+[plan_1.3.1_decisions.md](plan_1.3.1_decisions.md).
+
+Source of the findings: [scratch_run_2026-12-03b.md](testing/scratch_run_2026-12-03b.md) (r1204, r1204w),
+[scratch_run_2026-12-03.md](testing/scratch_run_2026-12-03.md) (r1203),
+[scratch_run_2026-12-02.md](testing/scratch_run_2026-12-02.md) (r1201d).
+
+**Not in this plan** (their subject plans own them): Flesh That Hates failures SQ-FTH-33, -37, -42, -64d, SQ-VH-06c
+([plan_flesh_2.md](plan_flesh_2.md)); Snow! Real Magic SQ-SRM-07, -13 ([plan_snow.md](plan_snow.md)); food rows
+`hostile-delight #4`, `#5`, `wild-crops #14`, `cooking/kitchen #35`, `hearth-and-harvest #8` (crow item duplication),
+`mod-updates #5` and SQ-HH-307, SQ-LGM-07, SQ-ROLL-11, SQ-VTD8-03, SQ-W3D-13, SQ-W3G-06, SQ-W4D-08
+([plan_food_farming.md](plan_food_farming.md)); client-only Bug rows `gameplay/time #4`, `farming/crops #42`,
+`mobs/tweaks #2` stay in [plan_1.3.1.md](plan_1.3.1.md).
+
+## 0. Owner rulings
+
+| # | Item (owner's words) | Ruling | Date | Source |
+|---|---|---|---|---|
+| SF-R1 | "dont spawn sky villages in mountain biomes" | Sky villages leave out every biome whose `biome_traits.json` shape is `mountain` or `peak`, and `terralith:mountain_steppe` (no traits). Coastal cliffs stay | 2026-12-04 | chat 2026-12-04 |
+| SF-R2 | "close any testing todo row that can truly be closed" | Strict: every test PASS on the jars and scripts in use, no other open row on the same files after it, client and playtest tiers checked off | 2026-12-04 | chat 2026-12-04 (option question) |
+| SF-R3 | "ensure all the latest jars are installed" / "install now" | Installed at once; checks that failed only on other sessions' docs and timing were overridden with `-PskipChecks` (logged) | 2026-12-04 | chat 2026-12-04 |
+
+## 1. Order
+
+Crashes and data loss first, then worldgen that breaks structures, then gameplay. Diagnosis steps (section 2) come
+before any fix whose cause is unproven; a fix waits for its diagnosis. One impl session at a time (CLAUDE.md); a
+diagnosis that needs a scratch boot runs only when the owner asks for a run (skill `scratch-test`).
+
+| Step | Rows | Kind | Needs | Waits on |
+|---|---|---|---|---|
+| 1 | `sky-villages #1` | built 2026-12-04 (data): 41 mountain biomes out of `land/sky` in `biome_fits.json`; test SVA-09, row SQ-SVA-06 | scratch run | nothing |
+| 2 | `server-stability #6` (milk bottle crash), `#1` (felsic armor crash) | fix, cause known (D2, D3) | `:creativeBrewing:`, `:creativeCommon:` | nothing |
+| 3 | `server-stability #3` (chunks fail to save) | diagnose (D1), then fix | Devtools guard build, scratch run | SF-D1 for the fix |
+| 4 | `server-stability #4` (entity section crash), `#2` (trader freeze) | diagnose (D4, D5), then fix | scratch run with reduced mod sets | nothing |
+| 5 | `server-stability #7` (POI mismatch), `#5` (dump commands block the tick) | diagnose (D6), fix (D7) | logs, `:creativeDevtools:` | nothing |
+| 6 | `performance-and-server #8` (Distant Horizons Nether crash), `jei/jei-coverage #8` (flower crown freeze) | diagnose on a client (D8, D9) | client, owner present | owner asks for a client run |
+| 7 | `earth-fill #1`, `earth-fill #2`, `seasoning #31`, `structures/terrain #1`, `structures/metas #12`, `worldgen/biomes #9`, `pack/server #25`, `pack/server #37`, `performance-and-server #19` | worldgen fixes (D10 to D16) | `:creativeWorldgen:`, `:creativeCommon:`, kubejs data | DF3, BUG-D1, BUG-D2 |
+| 8 | `drinks #20`, `items/jars #7`, `misc-gameplay #4`, `dyeing #7`, `#8`, `gear-tuning #1`, `#3`, `item-physics #18`, `potions/potions #5` | gameplay fixes, cause known (section 3) | by owning jar | DF1, DF2, DF4, DF7, BUG-D6 |
+| 9 | `hostile-delight #2`, `#3`, `mod-integration #100`, `mob-and-block-tweaks #5`, `#6`, `creative-calendar #2`, `hearth-and-harvest #2`, `#7`, `recipes/engineering #10`, `ports/vintageport #1`, `pack/server #19`, `dishes/ocean #1`, `tooling/scratch-1115-follow-ups-2 #14`, `tooling/scratch-1115-follow-ups #23` | gameplay, mixed (D17 to D21, section 3) | by owning jar | DF5, SR-D3 |
+| 10 | every row above | scratch run of the retests, then write-back | owner asks for the run | steps 1 to 9 |
+| 11 | doc pass | writeups, test lists, one changelog bullet per family (fixes in past tense) | doc-pass agent | step 10 |
+
+Build rule: after each jar, `installToMods`, then `python3 tools/jarstamp.py pending` lists nothing before the scratch
+run.
+
+## 2. Diagnoses needed
+
+Each entry: what is known, the hypothesis, how to confirm it, and what a fix would touch. Evidence paths are under
+`perf/runs/`.
+
+### D1. Chunks fail to save (`server-stability #3`), possible chunk loss
+
+- Known: `IOWorker` logs `Failed to store chunk` with a `ConcurrentModificationException` in `CompoundTag.write`
+  (HashMap key iterator), then `Failed to read chunk` (`EOFException`): the region file holds a truncated chunk, so
+  that chunk is regenerated or lost. 11 chunks in 10 server logs since 2026-11-21 (r1120nv s138, s146; r1130w2 s65;
+  r1201d s63, s89; r1203a s47, s50; r1203c s37; r1204b s07; r1204w1 s09). The last three were during a Chunky
+  pregen; the first seven are not read yet (item 0 below). Evidence: `r1204w1/s09_res/crash/SQ-W4W-03/` (log and thread dump), `r1203c/s37_res/crash/SQ-EFB-04/`
+  (log, thread dump, region file `r.-3.-3.mca`), `r1204b/s07_res/crash/SQ-EFB-07/`.
+- Read from the stack: the root chunk tag itself is changed. `CompoundTag.write` is called straight from `NbtIo`, so it
+  is the top-level compound, not a nested one. Something keeps a reference to the chunk tag after
+  `ChunkSerializer.write` and adds or removes a top-level key on another thread while the IO worker writes it.
+- Hypothesis: a `ChunkDataEvent.Save` listener or a `ChunkSerializer.write` mixin that writes to the tag later (from
+  the server thread, a worker or an async task), our own or a third-party one.
+- Confirm:
+  0. For each of the 10 logs: the row, the commands in the 30 s before the error, and the dimension (pregen, forceload,
+     teleport). A common action narrows the search.
+  1. List every `ChunkDataEvent.Save` subscriber and every mixin on `ChunkSerializer`, `ChunkMap.save` and `IOWorker`
+     in our sources (`grep -rn "ChunkDataEvent.Save\|ChunkSerializer" development/*/src`) and in the third-party jars
+     (`unzip -l` plus `javap` on the classes named in each mod's `*.mixins.json`).
+  2. Compare the key set of the broken chunk with a sound one: read `r.-3.-3.mca` with
+     `tools/scratch_query/region_ids.py` (or an NBT dump), and list its top-level keys. A key that a mod owns names it.
+  3. A Creative Devtools guard (dev only, off by default): a mixin on `IOWorker.store` that wraps the tag in a
+     copy-on-hand-off check and logs the stack of any `put` or `remove` on the stored root tag after the hand-off.
+     Run a Chunky pregen of 1,500 chunks on seed 8675309 (about one hit per 1,500 to 3,000 chunks so far).
+- Fix: in the guilty code, copy the tag before it leaves the thread or write it before the save. If it is a
+  third-party mod, see SF-D1.
+- Also: Chunky then waits on that chunk for good, which stalls scratch rows (four stalls so far). Rows that pregen
+  terrain keep their own wait cap until this is fixed.
+
+### D2. Milk bottle crash (`server-stability #6`), cause known
+
+- `PreventTaggedEffectRemovalMixin` (Creative Brewing) calls a helper in its own outer class inside the mixin
+  package, so the class loader refuses it (`IllegalClassLoadError`). Hot cocoa calls the same helper;
+  `TipsySignRendererMixin` has the same pattern on the client (code reading).
+- Fix: move the helpers out of the mixin package. Then grep every own `*.mixins.json` package for helper classes
+  that mixins call (`tools/` check: a mixin package may only hold mixin classes), so the pattern cannot come back.
+- Test: SQ-W3G-06 rerun (AL-28, AL-31, GR-18), retest row SQ-W3G-06M.
+
+### D3. Felsic armor crash (`server-stability #1`), cause known
+
+- Felsic Gear's `BowDownToTheRulerAdvancemntProcedure` awards an advancement in the player tick; the pack drops all
+  advancements at load, so `PlayerAdvancements.award` gets null and throws. It repeats at every login of that player.
+- Fix: one Creative Common guard on `PlayerAdvancements.award` for a null or unknown advancement (covers every mod
+  with the same pattern), plus a scan of the mod jars for other procedures that award advancements
+  (`grep -l "PlayerAdvancements\|getAdvancement" ` over the extracted classes).
+- Test: SQ-W2E-06 with felsic (AE-06), retest row SQ-W2E-06F.
+
+### D4. Entity section crash near a desert village (`server-stability #4`)
+
+- Known: `ConcurrentModificationException` in `PersistentEntitySectionManager.updateChunkStatus` (line 179, the
+  lambda that walks a section's entity list), 0.2 s after `forceload remove` near -704 2512 on seed 8675309. It is
+  reproducible (r1203d s19, r1204e s02, crash reports there). Immersive Portals mixes into the same class.
+- Read from the stack: when the chunk leaves ticking, an entity of that section adds or removes another entity in the
+  same section while vanilla walks the list. The village there is the likely source.
+- Hypotheses, in order: (a) Minecraft Comes Alive replaces a structure villager (`config/mca.json`, spawn reason
+  `structure`) on a status change; (b) the pack's lone-villager mixin (r1126q ruling R1); (c) a mount or passenger
+  (camel, llama) that drops its rider on unload; (d) Immersive Portals' entity sync.
+- Confirm: rerun SQ-WGE-05b's setup on reduced mod sets (`@@modset` without MCA, then without Immersive Portals) and
+  log the entities of the section before the `forceload remove` (`/cdevtest` entity read of the 16 x 16 x 16 box).
+  The set that stops the crash names the mod; the entity list names the entity.
+- Fix: defer the add or remove to the next tick in the guilty handler (or a Common mixin that queues it).
+
+### D5. Trader freeze (`server-stability #2`)
+
+- Known: a structure piece adds a wandering trader while its chunk generates; Alex's Mobs then reads a block of the
+  live level (elephant trader logic) and the chunk waits for itself. Two thread dumps agree. Scratch servers work around
+  it with `zz_am_trader_deadlock.js`.
+- Confirm: find the structure (the thread dumps name the piece or the template), and the Alex's Mobs hook (event on
+  entity join that calls `level.getBlockState`).
+- Fix options: the piece spawns the trader on a later tick (structure processor or a Common queue), or a Common
+  mixin makes Alex's Mobs skip its block read while the entity joins during generation. Remove the scratch
+  workaround after the fix.
+
+### D6. POI data mismatch (`server-stability #7`)
+
+- Known: about 303 `POI data mismatch: never registered at BlockPos{...}` ERROR lines in 16 r1204 server logs, the
+  first in `r1204a/s06/srv/logs/latest.log` (2026-12-03 20:21, around x -40, z 7, y 12; also near 3256 4162).
+- Meaning: a point-of-interest block (bed, workstation, bell) was removed or replaced in a way that skipped the POI
+  registration, then vanilla tried to remove its POI. Likely sources: our block swaps that replace blocks in proto
+  chunks (`misc_block_swaps.json`, `loot_container_swaps.json`, `meat_block_swaps.json`, earth fill), or `/setblock`
+  and `/fill` in test rows.
+- Confirm: collect the positions from all 16 logs; for each, read the block there and the structure that placed it
+  (`/cdevtest state`, structure scan); check whether the row itself used `setblock` there. If the positions sit in
+  structures, compare the template block with the placed block: a swap names itself.
+- Fix: the swap updates the POI manager (or swaps before POI registration); a test-only cause needs no fix.
+
+### D7. Dump commands block the server tick (`server-stability #5`)
+
+- Known: ModernFix watchdog, 326 s ticks inside `JsonIO.write` in a dump command (2026-12-01). Ruling BUG-N1: run
+  the dumps off the server tick.
+- No diagnosis needed: gather the data on the tick, write the files on a worker thread (Creative Devtools dump
+  commands), and print "dump written" when done so rows can wait for it.
+
+### D8. Distant Horizons Nether crash (`performance-and-server #8`), client
+
+- Known: native SIGSEGV under `nglDrawElements <- BufferUploader <- RenderTarget.blitToScreen` (radeonsi) right after
+  Distant Horizons builds Nether buffers; the same teleport works without Distant Horizons. Evidence
+  `r1126gp/crash_cmp41/`.
+- Confirm (client bisect, one change per launch): ImmediatelyFast `fast_buffer_upload` off; a newer Distant Horizons
+  build; Distant Horizons with its Nether rendering off. The first launch that survives the teleport names the cause.
+- Fix: the config switch that survives, shipped in `configs_edited/`; or a version change (add-mod skill).
+
+### D9. Flower crown JEI freeze (`jei/jei-coverage #8`), client
+
+- Known: about 20 s freeze opening the crown's uses. Suspect (2026-12-01): the Armor Trims JEI trim category built for
+  every armor item.
+- Confirm: a Spark profile of opening the crown's uses against a plain helmet (JC-35).
+- Fix: hide the trim category for hat items, or cache it.
+
+### D10. Grass and gravel left under structures (`earth-fill #1`)
+
+- Known: SQ-EFB-08 (r1203d, r1204e): 17 grass on sand, coarse dirt and moss, foreign gravel under
+  `towns_and_towers:pillager_outpost_oriental` [-56, -90]. SQ-EFB-09: a volcanic peaks ruin keeps 17 gravel of its
+  template. Suspect `GroundMatch`.
+- Confirm: offline on the region files kept by the rows (`region_blocks.py` around the two starts): is the grass in the
+  fill layer (ours) or in the template (not ours)? DF3 decides whether template gravel is matched too.
+- Fix: `GroundMatch` picks the biome's top block for every fill column, including the template's own ground blocks
+  when DF3 says so.
+
+### D11. Huge village over-air count (`earth-fill #2`)
+
+- Known: SQ-EFB-21: `village_badlands` [-227, 263] logged 212 over air under a limit of 320; the limit should be 240
+  (ruling of 2026-11-29, config and docs still 320). The recount differs from the log.
+- Fix: limit 240 in the config (with `configs_edited/`) and the docs; then compare the logged count with a recount
+  from the region file to see whether the count itself is wrong.
+
+### D12. Salt patches place the wrong block (`seasoning #31`), cause known
+
+- `kubejs/data/vintagedelight/worldgen/configured_feature/patch_salt.json` was deleted in commit f40aa3809
+  (2026-11-06, Creative split). Fix: restore it (raw rock salt), in the jar that owns it after the split. Test
+  SQ-SALT-04.
+
+### D13. Structure placement failures (`structures/terrain #1`, `structures/metas #12`)
+
+- SQ-TER-04: a `Failed to place structure` line. SQ-CWG-06: `/place` of `meta/meteorite_desert_pyramid` at a located
+  desert still fails after the F1-D11 fix.
+- Confirm: the full log line names the structure and position; run `/cdevplace` on it with the meta debug log on
+  (`worldgen.meta_structures log = true`) and read which part fails its check.
+
+### D14. End shadowlands clustering (`worldgen/biomes #9`)
+
+- SQ-WGE-01b and -04b: the share is on target but the biome clusters far from the center; the structure prediction
+  answers wrong. Decision DF6. Confirm from the climate dump of the r1204 world whether the prediction or the biome
+  layout is off.
+
+### D15. Generated falling blocks (`pack/server #25`) and boot errors (`pack/server #37`)
+
+- Falling blocks: SQ-GFB-02 FAIL; BUG-D1 recommends holding them in `FallingBlock.tick`. Boot errors: 356 ERROR lines
+  and 64 `RuntimeDistCleaner` client-class loads on a fresh world; find the jar from the class names in the boot log
+  (BUG-D2 for the baseline).
+
+### D16. Swap scan unpacks loot (`performance-and-server #19`)
+
+- `ItemMerges` reads every container slot of new chunks, which rolls the loot of unopened containers (and costs
+  6.7 s ticks). Fix: skip containers with a loot table (`RandomizableContainerBlockEntity.lootTable != null`).
+
+### D17. Grass does not spread on the full pack (`creative-calendar #2`)
+
+- SQ-SG-02, -03: the season hook is live, but even the control patches do not spread. Confirm with
+  `/cdevtest randomtick` on a grass and dirt pair with Creative Calendar's grass mixins off (config), then each of the
+  four mixins alone.
+
+### D18. Boats stop (`mod-integration #100`)
+
+- All three boats in SQ-MT-07 stop after 0.65 blocks. Test or product: rerun with plain ice under one boat as the
+  control; if the control also stops, it is the row.
+
+### D19. Hearth and Harvest repeats (`hearth-and-harvest #2`, `#7`)
+
+- SQ-HH-227, -262, -1273 (r1204) and SQ-HH-1563: causes per row on the TODO rows (HH-1273: `isMature`). SQ-HH-262
+  fails on a vanilla villager too, so Minecraft Comes Alive is not its cause. Read each row log before fixing.
+
+### D20. Wise Oak second hit and bone-mealed poppy (`mob-and-block-tweaks #5`, `#6`)
+
+- Wise Oak: docs or behavior (DF5). Poppy: rerun the repaired SQ-W4G-07, which now prints the item ids; only a popped
+  poppy is a bug.
+
+### D21. Older failures still open
+
+- SQ-SPF-51 (`recipes/engineering #10`), SQ-VTD8-02 (`ports/vintageport #1`, check the stack size first),
+  SQ-BLC-02 (`pack/server #19`, SR-D3: regenerate the biome layout cache or fix the row), SQ-FN-02 inconclusive
+  (`dishes/ocean #1`), SQ-PS15-14 (`tooling/scratch-1115-follow-ups-2 #14`: a loose part blocks the Power Grid arm's
+  belt), SQ-PS15B-24 (`tooling/scratch-1115-follow-ups #23`). Read the latest row log of each before a fix.
+
+## 3. Fixes with a known cause (no diagnosis)
+
+| Row | Fix | Decision |
+|---|---|---|
+| `drinks #20` | Kettle fluid handler accepts part fills and keeps a buffer, so a Create pump (128 mB a tick) fills it in 250 mB steps (ruling K6) | none |
+| `items/jars #7` | Compat `JarFluidPipes` is built; rerun SQ-JFP-01 to -05 on the installed jar | none |
+| `misc-gameplay #4` | Tinted Campfires' dispenser behavior falls back to vanilla flint and steel when the target is not a tinted campfire or a Supplementaries lightable | DF1 |
+| `dyeing #7`, `#8` | Soap on framed stained glass gives the clear framed glass; dye does not change a placed Botania flower | DF2 (toolbox part) |
+| `gear-tuning #1` | `global.has` guards on the Equipment rows that name optional items | BUG-D6 |
+| `gear-tuning #3` | Held gear effects at amplifier 1 as `gear_effects.js` and `armor_effects.md` say, or docs to level I | DF4 |
+| `item-physics #18` | Burn rules: planks in lava leave ash, glass in fire leaves dirty glass (rules load but both stacks are destroyed) | none |
+| `potions/potions #5` | SQ-W3D-08 | DF7 |
+| `hostile-delight #2` | Dioxide drowns: let air fall below 0 so drowning damage applies | none |
+| `hostile-delight #3` | Ice cube swap for the ender and slime popsicles in `hostiledelight/recipes.js` (through `global.NCH`) | none |
+
+## 4. Testing
+
+Every row above has its retest in its writeup's test list and its `tests` tier. The rows of the run that stopped
+(r1204w) and the repaired rows are in [scratch_run_2026-12-03b.md](testing/scratch_run_2026-12-03b.md) section 6
+"Resume". New scratch rows for every never-run test (owner, 2026-12-04) are in `tools/scratch_query/batches/r1205/`,
+mapped in `perf/runs/r1205w/*_map.csv`.
+
+## 5. Running changes
+
+- 2026-12-04: plan written. Rows moved here from [plan_1.3.1.md](plan_1.3.1.md) (step 0 crashes, worldgen and
+  gameplay Bug rows) and [plan_dated_fixes.md](plan_dated_fixes.md) (steps 1 to 9); their decisions stay in those
+  plans' decisions docs. `sky-villages #1` built (SF-R1). The 8 pending jars installed at 20:36
+  (Common, Compat, Engineering, Equipment, Calendar, Loot, Power Grid, Yuushya) with `-PskipChecks`: the checks failed
+  only on other sessions' docs (spelling, test lines, prefix index) and on two timing tests under load.

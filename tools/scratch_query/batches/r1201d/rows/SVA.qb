@@ -134,6 +134,69 @@ shell python3 -I -c "import json; t=[json.load(open('bf2_sv%s.json'%v))['total']
 look bed and bell lines above 0 at each village (the control); villager checks `Test passed`; bridges stay a client look (SVA-06)
 reject verb=\S+ .*done=0
 
+## SQ-SVA-06 | no sky villages in mountain biomes
+@group A
+@commands `/cdevtest tag biome creativeworldgen:land/sky`; `/locate structure skyvillages:skyvillage` from the old stony peaks village and four far points, `/cdevtest state` at each start
+@pass the fit lists no mountain or peak biome (biome_traits.json shapes, plus terralith:mountain_steppe); the village at -2496 2752 (stony peaks, seed 8675309) is gone; no located start stands in a mountain biome (SVA-09)
+@fails `land/sky` in kubejs/generation_scripts/worldgen/biome_fits.json; StructureBiomeFits.java (fits frozen at server start; structureBiomeFits off in CEConfig)
+@code kubejs/generation_scripts/worldgen/biome_fits.json development/creativeWorldgen/src/main/java/com/SaintAlfonzo/creativeworldgen/worldgen/StructureBiomeFits.java
+@sources feature_writeup/sky_village_addons.md feature_writeup/plan_serious_fixes.md
+@reviewed 2026-12-04
+@absent skyvillages:skyvillage (structure id: listed in kubejs/exported/structures.json worldgen, not in the registry dump)
+# 2026-12-04 (sky-villages #1): owner ruling SF-R1, no sky villages in mountain biomes. Biome checked at the start column, y 100
+> cdevtest tag biome creativeworldgen:land/sky
+waitlog verb=tag kind=biome tag=creativeworldgen:land/sky 60
+expect verb=tag kind=biome tag=creativeworldgen:land/sky n=\d+ ids=.*minecraft:plains
+reject verb=tag kind=biome tag=creativeworldgen:land/sky .*[:,](minecraft|terralith):(frozen_peaks|grove|jagged_peaks|meadow|savanna_plateau|snowy_slopes|stony_peaks|alpine_grove|alpine_highlands|amethyst_canyon|ashen_savanna|blooming_plateau|blooming_valley|caldera|cloud_forest|desert_canyon|desert_spires|emerald_peaks|forested_highlands|fractured_savanna|glacial_chasm|haze_mountain|highlands|jungle_mountains|lavender_valley|moonlight_valley|painted_mountains|rocky_jungle|rocky_mountains|sakura_valley|sandstone_valley|savanna_slopes|scarlet_mountains|siberian_grove|stony_spires|temperate_highlands|volcanic_peaks|warped_mesa|windswept_spires|yosemite_cliffs|mountain_steppe)(,|\s|$)
+> execute positioned -2496 100 2752 run locate structure skyvillages:skyvillage
+waitlog nearest skyvillages:skyvillage is at|type "?skyvillages:skyvillage 330
+reject nearest skyvillages:skyvillage is at \[-2496, (~|-?\d+), 2752\]
+capture SVA nearest skyvillages:skyvillage is at \[(-?\d+), (~|-?\d+), (-?\d+)\]
+> forceload add {SVA1} {SVA3}
+sleep 10
+> cdevtest state {SVA1} 100 {SVA3}
+> say SVA6 read SVA
+waitlog \] SVA6 read SVA\s*$ 60
+> forceload remove {SVA1} {SVA3}
+> execute positioned 3000 100 3000 run locate structure skyvillages:skyvillage
+waitlog nearest skyvillages:skyvillage is at|type "?skyvillages:skyvillage 330
+capture SVB nearest skyvillages:skyvillage is at \[(-?\d+), (~|-?\d+), (-?\d+)\]
+> forceload add {SVB1} {SVB3}
+sleep 10
+> cdevtest state {SVB1} 100 {SVB3}
+> say SVA6 read SVB
+waitlog \] SVA6 read SVB\s*$ 60
+> forceload remove {SVB1} {SVB3}
+> execute positioned -3000 100 3000 run locate structure skyvillages:skyvillage
+waitlog nearest skyvillages:skyvillage is at|type "?skyvillages:skyvillage 330
+capture SVC nearest skyvillages:skyvillage is at \[(-?\d+), (~|-?\d+), (-?\d+)\]
+> forceload add {SVC1} {SVC3}
+sleep 10
+> cdevtest state {SVC1} 100 {SVC3}
+> say SVA6 read SVC
+waitlog \] SVA6 read SVC\s*$ 60
+> forceload remove {SVC1} {SVC3}
+> execute positioned 3000 100 -3000 run locate structure skyvillages:skyvillage
+waitlog nearest skyvillages:skyvillage is at|type "?skyvillages:skyvillage 330
+capture SVD nearest skyvillages:skyvillage is at \[(-?\d+), (~|-?\d+), (-?\d+)\]
+> forceload add {SVD1} {SVD3}
+sleep 10
+> cdevtest state {SVD1} 100 {SVD3}
+> say SVA6 read SVD
+waitlog \] SVA6 read SVD\s*$ 60
+> forceload remove {SVD1} {SVD3}
+> execute positioned -3000 100 -3000 run locate structure skyvillages:skyvillage
+waitlog nearest skyvillages:skyvillage is at|type "?skyvillages:skyvillage 330
+capture SVE nearest skyvillages:skyvillage is at \[(-?\d+), (~|-?\d+), (-?\d+)\]
+> forceload add {SVE1} {SVE3}
+sleep 10
+> cdevtest state {SVE1} 100 {SVE3}
+> say SVA6 read SVE
+waitlog \] SVA6 read SVE\s*$ 60
+> forceload remove {SVE1} {SVE3}
+count verb=state pos=-?\d+,100,-?\d+ state= == 5
+reject verb=state pos=-?\d+,100,-?\d+ .*biome=(minecraft|terralith):(frozen_peaks|grove|jagged_peaks|meadow|savanna_plateau|snowy_slopes|stony_peaks|alpine_grove|alpine_highlands|amethyst_canyon|ashen_savanna|blooming_plateau|blooming_valley|caldera|cloud_forest|desert_canyon|desert_spires|emerald_peaks|forested_highlands|fractured_savanna|glacial_chasm|haze_mountain|highlands|jungle_mountains|lavender_valley|moonlight_valley|painted_mountains|rocky_jungle|rocky_mountains|sakura_valley|sandstone_valley|savanna_slopes|scarlet_mountains|siberian_grove|stony_spires|temperate_highlands|volcanic_peaks|warped_mesa|windswept_spires|yosemite_cliffs|mountain_steppe)\s
+
 ## SQ-SVA-04 | addon house chests roll Lootr loot tables
 @group A
 @commands open the chest in `sky_village_farmersdelight_farm_0` and the 3 chests in `sky_village_letsdo_brewery_1`

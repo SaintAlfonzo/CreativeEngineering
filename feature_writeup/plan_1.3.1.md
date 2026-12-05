@@ -510,6 +510,8 @@ Open decisions: [plan_1.3.1_decisions.md](plan_1.3.1_decisions.md). Settled ones
 
 ## 13. History
 
+- 2026-12-04: crash, worldgen and gameplay Bug rows of step 0, 1, 2, 5 and 7 (the `server-stability`, `earth-fill`, `seasoning #31`, `gear-tuning`, `hostile-delight #2`, `#3`, `pack/server #19`, `#25`, `#37` rows and others) moved to [plan_serious_fixes.md](plan_serious_fixes.md); `python3 tools/todo.py find --plan plan_serious_fixes.md` lists them. Their decisions stay here.
+
 - 2026-12-02: section 10 (snow rules, SN-1 to SN-15) added; later the same day SN-16 to SN-20 and the 3-block sink (SN-4 changed); SNOW-D0, D1 and D7 answered; rows `blockrunner #26` to `#31`, `mod-integration #63`, `#64` added, `#59` and `blockrunner #24` unpinned; snow flip removed from step 0a.
 
 - 2026-12-02: scratch run r1201d carry-over added (section 11.3: open batch faults, product FAILs; section 12.9: SR-D1 to SR-D7; F2-D3 and F2-D6 marked as already applied in row text).

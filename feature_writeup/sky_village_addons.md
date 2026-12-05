@@ -211,6 +211,7 @@ templates place, block entities present) PASSED; SQ-SVA-03 (SVA-06) and SQ-SVA-0
 | SVA-06 | `/locate structure skyvillages:skyvillage` over several villages: addon houses appear (about 1 in 5 houses), bridges and villagers attach |
 | SVA-07 | Chests in the new houses roll the existing sky village tables (Lootr where the pack uses it) |
 | SVA-08 | `/place template skyvillages:letsdo_brewery/sky_village_letsdo_brewery_0` and `_1`: Fantasy Furniture hanging herbs at the 6 old dried barley / corn spots (4 + 2), each rack against its wall where there is one (facing away from it), none missing |
+| SVA-09 | Sky villages never start in a mountain biome (owner, 2026-12-04): `creativeworldgen:land/sky` lists no biome whose `biome_traits.json` shape is mountain or peak, nor `terralith:mountain_steppe`; on seed 8675309 the stony peaks village at -2496 2752 is gone and five located villages stand outside those biomes |
 
 ## 5. Changelog
 

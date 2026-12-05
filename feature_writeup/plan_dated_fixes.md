@@ -542,3 +542,4 @@ questions, failures and looks moved here.
   still be too rare: SQ-HOP-06 and SQ-PS15-11 were rewritten to measure it (`largecontent/mod-additions #71`, food and
   farming plan). The SQ-SRM-07 failure may be a test fault: it counts a square whose corners lie outside the magma's
   3 block range (`mod-integration #15`, snow plan).
+- 2026-12-04: the rows of steps 1 to 9 and the failures of section 2.2 moved to [plan_serious_fixes.md](plan_serious_fixes.md), with their diagnoses; DF1 to DF7 stay in this plan's decisions doc.
