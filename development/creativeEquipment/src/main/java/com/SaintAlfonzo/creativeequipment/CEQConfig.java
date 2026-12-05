@@ -38,6 +38,7 @@ public final class CEQConfig {
 	public static final Tooltips TOOLTIPS;
 	public static final CopperPoisoning COPPER_POISONING;
 	public static final ArmorOverflow ARMOR_OVERFLOW;
+	public static final FaradayGlove FARADAY_GLOVE;
 
 	/** Sections carried over from Creative Common's creativecommon-common.toml. */
 	public static final List<String> COMMON_SECTIONS = List.of("armor_overflow");
@@ -65,6 +66,7 @@ public final class CEQConfig {
 		COPPER_POISONING = new CopperPoisoning(builder);
 		// from creativecommon-common.toml
 		ARMOR_OVERFLOW = new ArmorOverflow(builder);
+		FARADAY_GLOVE = new FaradayGlove(builder);
 		SPEC = builder.build();
 	}
 
@@ -78,6 +80,18 @@ public final class CEQConfig {
 					"Every item that fits a Curios slot shows Curios' \"Slot:\" line, also when the item's own mod",
 					"hides or replaces it. Off: only the lines Curios and the item's mod add."
 			).define("curiosSlotLine", true);
+			b.pop();
+		}
+	}
+
+	/** Faraday Gloves ({@code faraday.FaradayGlove}). */
+	public static final class FaradayGlove {
+		public final ForgeConfigSpec.ConfigValue<String> itemTexture;
+
+		private FaradayGlove(ForgeConfigSpec.Builder b) {
+			b.push("faraday_glove");
+			itemTexture = b.comment("Client: the Faraday Gloves item texture, \"original\" or \"feet\".")
+					.define("itemTexture", "original", o -> "original".equals(o) || "feet".equals(o));
 			b.pop();
 		}
 	}
@@ -458,7 +472,7 @@ public final class CEQConfig {
 
 			overrides = b.defineList(
 					"overrides",
-					List.of("echo_armor:18", "felsic:21"),
+					List.of("echo_armor:18", "felsic:21", "immersiveengineering:faraday:5"),
 					o -> o instanceof String s && s.indexOf(':') > 0
 			);
 

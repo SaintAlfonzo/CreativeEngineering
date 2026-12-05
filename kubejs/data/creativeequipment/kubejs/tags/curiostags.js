@@ -10,4 +10,7 @@ ServerEvents.tags('item', e => {
 		'light_gray', 'cyan', 'purple', 'blue', 'brown', 'green', 'red', 'black']
 	t.add(e, i.t_stepstools, colours.map(c => i[c + '_stepstool']))
 	t.add(e, i.t_curios_feet, i.t_stepstools)
+
+	// Hands: the Faraday Gloves (faraday/FaradayGlove).
+	if (i.faraday_glove && Item.exists(i.faraday_glove)) t.add(e, i.t_curios_hands, i.faraday_glove)
 })

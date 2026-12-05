@@ -110,6 +110,7 @@ same pass as the renames.
 | `DY-` | [dyeing.md](../dyeing.md) |  |  |  |
 | `EDL-` | [ends_delight.md](../ends_delight.md) | SQ-EDL (10) |  | new 2026-11-16, was EN- (collided with engineering.md) |
 | `EF-` | [effects.md](../effects.md) | SQ-EF (12) |  |  |
+| `ELB-` | [electrified_blocks.md](../electrified_blocks.md) |  |  |  |
 | `EN-` | [engineering.md](../engineering.md) |  |  | Ends Delight rows SQ-EN-01 to -08 (and the 2026-10-26 run results) become SQ-EDL |
 | `ENC-` | [briefs/potions_enchanting.md](../briefs/potions_enchanting.md) | SQ-ENC (2) |  | new 2026-11-16, was EN-; queue SQ-EN-01, -02 in the 2026-11-01 bug batch become SQ-ENC |
 | `ENM-` | [ends_delight.md](../ends_delight.md) | SQ-ENM (7) |  | not in the README index yet |

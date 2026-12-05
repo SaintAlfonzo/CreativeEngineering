@@ -1,0 +1,6 @@
+{
+  "parent": "minecraft:item/generated",
+  "textures": {
+    "layer0": "creativeequipment:item/faraday_glove_feet"
+  }
+}

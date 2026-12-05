@@ -19,7 +19,7 @@ import org.slf4j.Logger;
  * the engineering scripts (components, metals, wood, machines, the former Creative Computers rows). Requires Creative
  * Common (the shared helpers, the startup loader, the Common APIs) and Creative Compat.
  *
- * <p>This jar has no config file: TNT shrapnel, Ore Excavation's undo rules and BlockRunner surfaces are Creative
+ * <p>Its only config file is creativeengineering-electrified.toml: TNT shrapnel, Ore Excavation's undo rules and BlockRunner surfaces are Creative
  * Compat's (with [shrapnel], [surface] and [vein_undo]), the liquid XP bridge is Creative Magic's, the wooden bucket
  * Creative Delight's.
  *
@@ -38,6 +38,9 @@ public class CreativeEngineering {
 		// Precision sawblade and creosote-soaked sawdust (item/), the dragon breathing recipe type and serializer.
 		CreativeEngineeringItems.register(modEventBus);
 		DragonBreathingRecipeType.register(modEventBus);
+
+		// Electrified rows and pylons (electrified/, creativeengineering-electrified.toml)
+		if (ModList.get().isLoaded("immersiveengineering")) com.SaintAlfonzo.creativeengineering.electrified.Electrified.register(modEventBus);
 
 		// IE: arc recycling of springs, prefixToIngotMap override (onServerAboutToStart).
 		MinecraftForge.EVENT_BUS.register(IECompat.class);

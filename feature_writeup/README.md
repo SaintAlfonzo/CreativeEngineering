@@ -35,6 +35,7 @@ prefix, its owner doc and the renamed ones are in
 | Resource pack bench | [perf_rpack.md](perf_rpack.md) | `RPB-` |
 | Curios slots | [curios_slots.md](curios_slots.md) | `CS-` |
 | Stepstools | [stepstool.md](stepstool.md) | `STL-` |
+| Shocked, electrified blocks and Faraday gear | [electrified_blocks.md](electrified_blocks.md) | `ELB-` |
 | Feature porting | [feature_porting.md](feature_porting.md) | `FP-` |
 | Baby mobs | [baby_mobs.md](baby_mobs.md) | `BM-` |
 | Trash slot | [trashslot.md](trashslot.md) | `TS-` |

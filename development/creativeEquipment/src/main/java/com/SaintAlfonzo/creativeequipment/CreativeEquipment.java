@@ -4,6 +4,7 @@ import com.SaintAlfonzo.creativecommon.swap.ConfigRename;
 import com.SaintAlfonzo.creativeequipment.backpackskin.BackpackSkinCurios;
 import com.SaintAlfonzo.creativeequipment.backpackskin.BackpackSkinSerializers;
 import com.SaintAlfonzo.creativeequipment.compat.NockRecipeBookSync;
+import com.SaintAlfonzo.creativeequipment.faraday.client.FaradayGloveClient;
 import com.SaintAlfonzo.creativeequipment.gear.AirBrakeHandler;
 import com.SaintAlfonzo.creativeequipment.gear.ElytraDuplicationSerializers;
 import com.SaintAlfonzo.creativeequipment.item.BottledAir;
@@ -17,6 +18,7 @@ import com.mojang.logging.LogUtils;
 import net.minecraft.resources.ResourceLocation;
 import net.minecraft.world.item.Tiers;
 import net.minecraftforge.api.distmarker.Dist;
+import net.minecraftforge.client.event.EntityRenderersEvent;
 import net.minecraftforge.client.event.RegisterKeyMappingsEvent;
 import net.minecraftforge.common.MinecraftForge;
 import net.minecraftforge.common.TierSortingRegistry;
@@ -82,6 +84,7 @@ public class CreativeEquipment {
 		// Tier shields (copper..dragon, iron = the vanilla shield): the items here, the block-check widening in
 		// mixin/LivingEntityShieldMixin, everything tunable in CEQConfig.SHIELDS.
 		ShieldItems.register(modEventBus);
+		com.SaintAlfonzo.creativeequipment.faraday.FaradayGlove.register(modEventBus);
 		// Backpack skins: smithing + clearing recipes, Curios equip block (backpackskin/; the looks are
 		// mixin/BackpackSkin*).
 		BackpackSkinSerializers.register(modEventBus);
@@ -128,6 +131,7 @@ public class CreativeEquipment {
 		@SubscribeEvent
 		public static void onClientSetup(FMLClientSetupEvent event) {
 			TierShieldClient.setup(event);
+			event.enqueueWork(FaradayGloveClient::itemTexture);
 			// Gate here, not only inside register(): the class's static fields build detailab TextureOffsets, so
 			// merely loading it without Detail Armor Bar throws NoClassDefFoundError.
 			if (ModList.get().isLoaded("detailab")) {
@@ -135,9 +139,15 @@ public class CreativeEquipment {
 			}
 			if (ModList.get().isLoaded("curios")) {
 				MinecraftForge.EVENT_BUS.register(StepstoolClient.class);
+				MinecraftForge.EVENT_BUS.register(FaradayGloveClient.class);
 				// "Slot:" line on every Curios item, also where the item's mod hides it (ui/tooltips #8).
 				MinecraftForge.EVENT_BUS.register(com.SaintAlfonzo.creativeequipment.compat.CuriosSlotTooltip.class);
 			}
+		}
+
+		@SubscribeEvent
+		public static void onAddLayers(EntityRenderersEvent.AddLayers event) {
+			if (ModList.get().isLoaded("curios")) FaradayGloveClient.addLayers(event);
 		}
 
 		@SubscribeEvent

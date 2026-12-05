@@ -1,0 +1,176 @@
+{
+  "multipart": [
+    {
+      "when": {
+        "index": "1|2|3|4|5|6|7|8|9|10|11|12|13|14|15"
+      },
+      "apply": {
+        "model": "creativeengineering:block/pylon_lv_core"
+      }
+    },
+    {
+      "when": {
+        "index": "1|2|3|4|5|6|7|8|9|10|11|12|13|14|15",
+        "insulated_north": "false"
+      },
+      "apply": {
+        "model": "creativeengineering:block/pylon_lv_side"
+      }
+    },
+    {
+      "when": {
+        "index": "1|2|3|4|5|6|7|8|9|10|11|12|13|14|15",
+        "insulated_north": "true"
+      },
+      "apply": {
+        "model": "creativeengineering:block/pylon_insulated"
+      }
+    },
+    {
+      "when": {
+        "index": "1|2|3|4|5|6|7|8|9|10|11|12|13|14|15",
+        "insulated_east": "false"
+      },
+      "apply": {
+        "model": "creativeengineering:block/pylon_lv_side",
+        "y": 90
+      }
+    },
+    {
+      "when": {
+        "index": "1|2|3|4|5|6|7|8|9|10|11|12|13|14|15",
+        "insulated_east": "true"
+      },
+      "apply": {
+        "model": "creativeengineering:block/pylon_insulated",
+        "y": 90
+      }
+    },
+    {
+      "when": {
+        "index": "1|2|3|4|5|6|7|8|9|10|11|12|13|14|15",
+        "insulated_south": "false"
+      },
+      "apply": {
+        "model": "creativeengineering:block/pylon_lv_side",
+        "y": 180
+      }
+    },
+    {
+      "when": {
+        "index": "1|2|3|4|5|6|7|8|9|10|11|12|13|14|15",
+        "insulated_south": "true"
+      },
+      "apply": {
+        "model": "creativeengineering:block/pylon_insulated",
+        "y": 180
+      }
+    },
+    {
+      "when": {
+        "index": "1|2|3|4|5|6|7|8|9|10|11|12|13|14|15",
+        "insulated_west": "false"
+      },
+      "apply": {
+        "model": "creativeengineering:block/pylon_lv_side",
+        "y": 270
+      }
+    },
+    {
+      "when": {
+        "index": "1|2|3|4|5|6|7|8|9|10|11|12|13|14|15",
+        "insulated_west": "true"
+      },
+      "apply": {
+        "model": "creativeengineering:block/pylon_insulated",
+        "y": 270
+      }
+    },
+    {
+      "when": {
+        "index": "0"
+      },
+      "apply": {
+        "model": "creativeengineering:block/pylon_lv_core_gap"
+      }
+    },
+    {
+      "when": {
+        "index": "0",
+        "insulated_north": "false"
+      },
+      "apply": {
+        "model": "creativeengineering:block/pylon_lv_side_gap"
+      }
+    },
+    {
+      "when": {
+        "index": "0",
+        "insulated_north": "true"
+      },
+      "apply": {
+        "model": "creativeengineering:block/pylon_insulated_gap"
+      }
+    },
+    {
+      "when": {
+        "index": "0",
+        "insulated_east": "false"
+      },
+      "apply": {
+        "model": "creativeengineering:block/pylon_lv_side_gap",
+        "y": 90
+      }
+    },
+    {
+      "when": {
+        "index": "0",
+        "insulated_east": "true"
+      },
+      "apply": {
+        "model": "creativeengineering:block/pylon_insulated_gap",
+        "y": 90
+      }
+    },
+    {
+      "when": {
+        "index": "0",
+        "insulated_south": "false"
+      },
+      "apply": {
+        "model": "creativeengineering:block/pylon_lv_side_gap",
+        "y": 180
+      }
+    },
+    {
+      "when": {
+        "index": "0",
+        "insulated_south": "true"
+      },
+      "apply": {
+        "model": "creativeengineering:block/pylon_insulated_gap",
+        "y": 180
+      }
+    },
+    {
+      "when": {
+        "index": "0",
+        "insulated_west": "false"
+      },
+      "apply": {
+        "model": "creativeengineering:block/pylon_lv_side_gap",
+        "y": 270
+      }
+    },
+    {
+      "when": {
+        "index": "0",
+        "insulated_west": "true"
+      },
+      "apply": {
+        "model": "creativeengineering:block/pylon_insulated_gap",
+        "y": 270
+      }
+    }
+  ]
+}

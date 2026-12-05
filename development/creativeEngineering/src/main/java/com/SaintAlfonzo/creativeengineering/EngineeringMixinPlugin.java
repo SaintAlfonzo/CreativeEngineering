@@ -23,6 +23,8 @@ public class EngineeringMixinPlugin extends GatedMixinPlugin {
 	private static final Map<String, List<String>> NEEDS_MOD = Map.ofEntries(
 			// IE tag utils (arc recycling springs), concrete set time, the sawmill blade routing (sawmill/)
 			Map.entry("IETagUtilsMixin", IE),
+			// Electrified rows (electrified/)
+			Map.entry("ServerLevelBlockChangeMixin", IE),
 			Map.entry("IEConcreteSetTimeMixin", IE),
 			Map.entry("SawmillRecipeMixin", IE),
 			Map.entry("SawmillRecipeSerializerMixin", IE),

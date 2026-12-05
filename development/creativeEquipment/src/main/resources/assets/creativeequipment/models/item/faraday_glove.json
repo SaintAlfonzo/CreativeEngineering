@@ -1,0 +1,14 @@
+{
+  "parent": "minecraft:item/generated",
+  "textures": {
+    "layer0": "creativeequipment:item/faraday_glove_original"
+  },
+  "overrides": [
+    {
+      "predicate": {
+        "creativeequipment:feet": 1
+      },
+      "model": "creativeequipment:item/faraday_glove_feet"
+    }
+  ]
+}

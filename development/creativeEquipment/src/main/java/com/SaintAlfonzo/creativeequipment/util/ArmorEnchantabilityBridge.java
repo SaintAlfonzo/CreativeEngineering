@@ -17,7 +17,7 @@ public final class ArmorEnchantabilityBridge {
 		if (materialName == null) return null;
 		for (String entry : CEQConfig.ARMOR_ENCHANT.overrides.get()) {
 			if (entry == null) continue;
-			int sep = entry.indexOf(':');
+			int sep = entry.lastIndexOf(':');
 			if (sep <= 0) continue;
 			if (!entry.substring(0, sep).trim().equals(materialName)) continue;
 			try {

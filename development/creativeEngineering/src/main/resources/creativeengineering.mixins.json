@@ -6,6 +6,7 @@
   "plugin": "com.SaintAlfonzo.creativeengineering.EngineeringMixinPlugin",
   "mixins": [
     "IETagUtilsMixin",
+    "ServerLevelBlockChangeMixin",
     "IEConcreteSetTimeMixin",
     "ImmersivePostsRegistrationMixin",
     "ImmersivePostsValidItemMixin",

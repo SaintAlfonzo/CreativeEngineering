@@ -144,7 +144,7 @@ Mods are in alphabetical order after vanilla. Numbers are per level unless state
 | Sunny `buzzier_bees:sunny` | Buzzier Bees | N | - | N | Y (hidden in JEI) |  | N | I (capped) |  | N |  | Phantom Bane: slight | Acts as sunlight: undead burn, bees stay awake, phantoms leave you alone. Buttercup stew (12 s), mooblooms: both gone in this pack, and More Mooblooms denies the effect (F7). | Simulates sunlight. Phantoms won't attack mobs that have the effect, bees won't sleep if they have the effect, undead that have the effect will burn |
 | Rest `create_confectionery:rest` | Create Confectionery | N | - | N | Y |  | N | I (capped) |  | N |  | Phantom Bane: slight | Removes phantoms within 4 blocks every tick. Listed as harmful. | Makes phantoms disappear. |
 | Stimulation `create_confectionery:stimulation` | Create Confectionery | N | - | N | Y |  | N | I (capped) |  | Y | Refreshing, Sweetening (Fruits Delight) | Refreshing: total; Sweetening: total | Clears Slowness and Mining Fatigue every tick. | Removes mining fatigue and slowness |
-| Shocked `createaddition:shocking` | Create Crafts & Additions | N | - | N | Y (pack) |  | N | I (capped) |  (no walking at I; jumping still works) | N |  | Scared Still: total | No walking (jumping still works); from a Tesla coil. | Stops you walking while it lasts; you can still jump. Applied after taking electric damage from a Tesla coil. |
+| Shocked `creativecommon:shocked` | Creative Common | N | - | N | Y (pack) |  | N | III |  (I no walking, II no looking or item switching, III no item use) | N |  | Scared Still: total | Blocks more actions per level; [electrified_blocks.md](electrified_blocks.md). | The pack's text (Creative Common lang). |
 | Magic Resistance `creativecommon:magic_resistance` | Creative Common | Y (pack) | Y | Y | N |  | Y | II (potion) | -20% magic damage per level; immune at V; cancels Poison and Wither ticks at or below its own level | N |  | Resistance: slight | -20% magic damage, immune at level V. Also felsic and dragon armor. | PROPOSED: Cuts damage from magic (Poison, Harming, evoker fangs, guardian beams, dragon's breath) by 20% per level; level V and above blocks it. |
 | Wither Immunity `creativecommon:wither_immunity` | Creative Common | N | - | N | Y |  | N | I | Wither not applicable while active; an existing Wither deals no damage (2026-11-22, TODO `food-tuning #47`, ruling P7) | N |  | Magic Resistance (Wither ticks): partial | Wither cannot be applied, and a Wither already present deals no damage. | Wither cannot be applied, and a Wither already present deals no damage. |
 | Ender Phasing `endersdelight:phasing` | Ender's Delight | N | - | N | Y |  | N | I (capped) |  | N |  | Chorus, Teleport (Vinery): slight | Rain and water hurt you; you teleport away when hit. | Imitates Endermen. (Water deals damage and teleports the user to a nearby location after taking damage) |
@@ -372,7 +372,7 @@ it?
 | Sunny `buzzier_bees:sunny` | Buzzier Bees | BENEFICIAL | blue | | Hidden in JEI |
 | Rest `create_confectionery:rest` | Create Confectionery | HARMFUL | red | **BENEFICIAL** (blue) | Only clears phantoms near you; nothing bad about it |
 | Stimulation `create_confectionery:stimulation` | Create Confectionery | BENEFICIAL | blue | |  |
-| Shocked `createaddition:shocking` | Create Crafts & Additions | HARMFUL | red | |  |
+| Shocked `creativecommon:shocked` | Creative Common | HARMFUL | red | |  |
 | Magic Resistance `creativeengineering:magic_resistance` | Creative Engineering (pack) | BENEFICIAL | blue | |  |
 | Ender Phasing `endersdelight:phasing` | Ender's Delight | BENEFICIAL | blue | | Mixed: water hurts you, you dodge hits by teleporting. Kept blue |
 | Copper Poisoning `everythingcopper:copper_poisoning` (no name) | Everything Copper | HARMFUL | red | |  |
@@ -820,7 +820,7 @@ ingredient type.
 - [ ] **EF-06 Resilience = Knockback Resistance (F5):** drink Potion of Stability, get hit by a zombie -> half knockback;
   add Knockback Resistance (AM) -> none. Strong Stability alone -> none.
 - [ ] **EF-07 Caffeinated vs phantoms (F5):** stay awake 3+ nights drinking Black Tea before each night -> no phantoms.
-- [ ] **EF-08 Shocked:** stand next to an active Tesla coil -> you can't walk while Shocked.
+- [ ] **EF-08 Shocked:** stand next to an active Tesla coil -> you can't walk while Shocked. Levels and other sources: ELB-01 to ELB-06.
 - [ ] **EF-09 Teleport direction (F3):** drink Chorus Wine five times on a flat field -> you land in random directions,
   within 8 blocks.
 - [ ] **EF-10 Double Jump:** drink Clark Wine -> jump height as with Jump Boost I; press jump in mid-air -> second jump.
