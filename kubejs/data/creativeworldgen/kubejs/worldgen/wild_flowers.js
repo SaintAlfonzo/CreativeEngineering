@@ -10,11 +10,11 @@
 //
 // What it writes (ServerEvents.highPriorityData: KubeJS's top-priority virtual datapack, above the mod jars and
 // kubejs/data):
-//   - botania: forge:none over Botania's own modifier; biomes with the same palette and rate share one
+//   - botania: creativeworldgen:off over Botania's own modifier; biomes with the same palette and rate share one
 //     simple_random_selector over Botania's per-color patches, placed at that rate, added through the biome tag
 //     creativeworldgen:wild_flowers/botania/<n>.
 //   - flowers: per entry and rate tier, one flower patch feature (weighted blocks, Flower Patch blocks mixed in),
-//     added through the tag creativeworldgen:wild_flowers/<key>/<tier>. disable_modifiers -> forge:none.
+//     added through the tag creativeworldgen:wild_flowers/<key>/<tier>. disable_modifiers -> creativeworldgen:off.
 //   - existing: the flower features biome files list (snapshot in flower_features.json, made by the generator):
 //     placed features rewritten at their new rate, configured features rewritten with Flower Patch blocks, and
 //     a forge:remove_features per feature over the biomes in its "remove" list.
@@ -609,7 +609,7 @@
 		})
 
 		Object.keys(disabled).sort().forEach(function (id) {
-			put(id, 'forge/biome_modifier', { type: 'forge:none' })
+			put(id, 'forge/biome_modifier', { type: 'creativeworldgen:off' })
 			counts.off++
 		})
 		skipped.forEach(function (s) { console.warn(LOG + 'mod not loaded, skipped ' + s) })

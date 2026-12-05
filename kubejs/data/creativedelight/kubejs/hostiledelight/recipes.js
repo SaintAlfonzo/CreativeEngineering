@@ -16,6 +16,10 @@ ServerEvents.recipes(e => {
 		R.replaceInput([{ id: 'hostiledelight:gburgerrecp' }, { id: 'hostiledelight:gsandrecp' }, { id: 'hostiledelight:teggsandrecp' }],
 			i.minecraft_bread, i.t_bread, e)
 
+		//######################### Ice cubes ######################### (HTD-24) The ender and slime popsicles take ice
+		// or ice cubes, as every other ice food (neapolitan/recipes.js): #forge:ice_cubes holds both.
+		R.replaceInput([{ id: 'hostiledelight:enderpoprecp' }, { id: 'hostiledelight:slimepoprecp' }], i.ice, i.t_ice_cubes, e)
+
 		//######################### Upstream bugs ######################### B2: ppicklerecp outputs
 		// `preapredseapickle` (typo).
 		R.remove({ id: 'hostiledelight:ppicklerecp' }, e)

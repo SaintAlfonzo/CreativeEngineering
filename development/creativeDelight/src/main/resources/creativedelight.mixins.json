@@ -6,6 +6,7 @@
   "plugin": "com.SaintAlfonzo.creativedelight.compat.CDMixinPlugin",
   "mixins": [
     "fruitsdelight.FruitsDelightFoodDataAnchorMixin",
+    "hostiledelight.DioxideDrownMixin",
     "mysteriousmountainlib.MmlibFoodPropertiesMixin",
     "upgradeaquatic.MulberryJamMasonJarMixin",
     "fruitsdelight.FruitsDelightLeafCheckMixin",

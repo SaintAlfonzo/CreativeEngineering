@@ -628,8 +628,8 @@ client, `/reload` is not enough. `[-]` and `[/]` are the owner's partial marks, 
 - [-] **N-04 Abnormals Delight leftovers gone:** JEI and creative: no Passion Aloe Nectar, Cherry Cream Soda, Dune Platter,
   Yucca Gateau Slice, Fruit Beignet; no Fruit Beignet recipe page.
 - [ ] **N-05 Luck brewing in JEI:** Potion of Luck and Potion of Bad Luck (and their long forms) each list one pack route
-  (clover or silverfish bottle on awkward, redstone to lengthen); no Buzzier Bees duplicate, no strong or corruption route
-  (compare EF-05 in [effects.md](../effects.md)). *2026-12-04 scratch server FAILED (r1204, SQ-W3D-08): `potion minecraft:luck + glowstone_dust` gives `buzzier_bees:strong_luck`; `potions.js` does it on purpose and `effects.md` F6 says strong luck exists, this text and `effects.md` EF-05 say no; docs and code disagree (owner question 13).*
+  (clover or silverfish bottle on awkward, redstone to lengthen); no Buzzier Bees duplicate, no corruption route; strong
+  Luck only from Luck + a Fortune-enchanted horseshoe, not glowstone (DF7, 2026-12-05) (compare EF-05 in [effects.md](../effects.md)). *2026-12-04 scratch server FAILED (r1204, SQ-W3D-08): `potion minecraft:luck + glowstone_dust` gives `buzzier_bees:strong_luck`; `potions.js` does it on purpose and `effects.md` F6 says strong luck exists, this text and `effects.md` EF-05 say no; docs and code disagree (owner question 13).*
 - [ ] **N-06 No-effect potions:** JEI shows no bucket or tipped-arrow recipe for awkward, thick, mundane or water; bottling
   recipes for awkward, thick and mundane remain. Right-click an awkward potion bucket on the ground: nothing spawns and the bucket is kept.
   An effect bucket (e.g. Speed) still spawns rings, becomes an empty bucket and goes on a 1 second cooldown. *2026-12-04 scratch server (r1204, SQ-W3D-08): the recipe, tag, data or server half only passed; the rest needs the game.*

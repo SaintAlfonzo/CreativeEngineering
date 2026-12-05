@@ -30,8 +30,10 @@ ServerEvents.tags('block', e => {
 
 	// In-world dyeing (Supplementaries [tweaks.dye_blocks], SupplementariesDyeBlocksMixin). Blocks with a block entity
 	// never dye in world (sacks lost their contents, canvas signs their text); no_world_dye is for plain blocks the
-	// dyeing audit takes out too (TODO blocks/dyeing #1). Empty until then.
-	t.add(e, b.t_no_world_dye, [])
+	// dyeing audit takes out too (TODO blocks/dyeing #1). Botania's colored plants and petal blocks are Moonlight color
+	// sets, so dye turned one placed flower into another color (dyeing #8, DY-12); floating flowers have a block entity.
+	t.addMatching(e, b.t_no_world_dye, ['botania:*_mystical_flower', 'botania:*_double_flower', 'botania:*_shiny_flower',
+		'botania:*_mushroom', 'botania:*_buried_petals', 'botania:*_petal_block'])
 
 	// Immersive Portals mirrors (plan_portal_changes.md 4, IPMirrorGlassMixin): IP takes only GlassBlock, stained glass
 	// and IronBarsBlock panes, so these glass blocks and panes are added. Frosty glass: sneak + flint and steel (plain use

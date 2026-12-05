@@ -2,8 +2,6 @@ package com.SaintAlfonzo.creativedevtools.dump;
 
 import com.SaintAlfonzo.creativedevtools.CreativeDevtools;
 import java.io.IOException;
-import java.nio.charset.StandardCharsets;
-import java.nio.file.Files;
 import java.nio.file.Path;
 import java.util.List;
 import java.util.function.Function;
@@ -69,7 +67,6 @@ public final class WorldJeiDump {
 
 	private static void write(String name, JsonElement json) throws IOException {
 		Path dir = FMLPaths.GAMEDIR.get().resolve("kubejs/exported/world_jei");
-		Files.createDirectories(dir);
-		Files.writeString(dir.resolve(name + ".json"), GSON.toJson(json) + "\n", StandardCharsets.UTF_8);
+		DumpWriter.writeText(dir.resolve(name + ".json"), () -> GSON.toJson(json) + "\n");   // off the tick (D7)
 	}
 }

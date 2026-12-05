@@ -28,6 +28,19 @@ Source of the findings: [scratch_run_2026-12-03b.md](testing/scratch_run_2026-12
 | SF-R1 | "dont spawn sky villages in mountain biomes" | Sky villages leave out every biome whose `biome_traits.json` shape is `mountain` or `peak`, and `terralith:mountain_steppe` (no traits). Coastal cliffs stay | 2026-12-04 | chat 2026-12-04 |
 | SF-R2 | "close any testing todo row that can truly be closed" | Strict: every test PASS on the jars and scripts in use, no other open row on the same files after it, client and playtest tiers checked off | 2026-12-04 | chat 2026-12-04 (option question) |
 | SF-R3 | "ensure all the latest jars are installed" / "install now" | Installed at once; checks that failed only on other sessions' docs and timing were overridden with `-PskipChecks` (logged) | 2026-12-04 | chat 2026-12-04 |
+| SF-R4 | scratch runs this session | No runs: code only. Fixes with a known or offline-readable cause are built; diagnoses that need a boot (D1 step 3, D4, D5, D8, D9, D13, D17, D18) stay open for a run the owner asks for | 2026-12-05 | chat 2026-12-05 (option question) |
+| SF-R5 | SF-D1 | Safeguard + targeted: a Creative Common safeguard saves a copy of the chunk data, plus a targeted fix of the guilty mod | 2026-12-05 | chat 2026-12-05 |
+| DF1 | Tinted Campfires dispenser | Restore vanilla flint and steel dispensing when the target is not a tinted campfire or a Supplementaries lightable | 2026-12-05 | chat 2026-12-05 |
+| DF2 | "undyed look, audit others that have this issue" | Soap returns the undyed look (brown toolbox, copper valve handle); audit every soap and dye-strip recipe for the same white-instead-of-undyed result | 2026-12-05 | chat 2026-12-05 |
+| DF3 | earth fill gravel | Leave the template's gravel; fix only the grass left on sand | 2026-12-05 | chat 2026-12-05 |
+| DF4 | "some of those effects cant be lv2, check custom definitions" | Held gear effects go to level II only where the effect has a level II (custom effect definitions checked); single-level effects stay at I and the docs say so | 2026-12-05 | chat 2026-12-05 |
+| DF5 | "restart the blow, each blow adds 1.25x ... up to 2.5x (6 attacks), and a rest removes .25x" | A hit during a blow restarts it; each hit adds 0.25x blow distance (1.0x base, cap 2.5x after 6 hits); each time the tree sleeps the bonus drops 0.25x (floor 1.0x) | 2026-12-05 | chat 2026-12-05 |
+| DF6 | shadowlands spacing | Accept the layout; the test limit goes to 2,500 blocks | 2026-12-05 | chat 2026-12-05 |
+| DF7 | "remove recipe, add different ingredient for luck 2"; "horseshoe enchanted w/ fortune, add this as a loot item in creative loot" | Glowstone + Luck -> strong Luck is removed; a Hearth and Harvest horseshoe enchanted with Fortune brews Luck into strong Luck; the Fortune horseshoe is added as loot through Creative Loot | 2026-12-05 | chat 2026-12-05 |
+| BUG-D1 | generated falling blocks | Hold generated falling blocks in `FallingBlock.tick` | 2026-12-05 | chat 2026-12-05 |
+| BUG-D2 | boot ERROR baseline | Baseline CSV under `perf/` | 2026-12-05 | chat 2026-12-05 |
+| BUG-D6 | Equipment optional items | `global.has` guards | 2026-12-05 | chat 2026-12-05 |
+| SR-D3 | biome layout cache | Regenerate it with the current jar and ship it (needs a boot: waits for a run, SF-R4) | 2026-12-05 | chat 2026-12-05 |
 
 ## 1. Order
 
@@ -277,3 +290,15 @@ mapped in `perf/runs/r1205w/*_map.csv`.
   wrap-up (C3_skipped.csv, "not reached"). The 7 old drafts: 2 written, 5 still blocked (reasons in their rows). Code
   lists of `generators-and-tests #41` narrowed per row. Strict closure audit: 1 row closed
   (`tooling/scratch-1115-follow-ups-2 #13`), 4 near (`perf/runs/r1205w/close_near.csv`).
+- 2026-12-05: owner rulings SF-R4, SF-R5, DF1 to DF7, BUG-D1, BUG-D2, BUG-D6, SR-D3 (section 0). Code only (SF-R4), five
+  agents by jar. Built and installed (Brewing, Calendar, Common, Compat, Delight, Devtools, Equipment, Loot, Worldgen;
+  `-PskipChecks`: the checks failed only on other sessions' docs, one dated comment in another session's file and two
+  timing tests under load): `server-stability #1`, `#2`, `#3` (cause: vanilla IOWorker hands the queued tag to a
+  reload), `#5`, `#6`, `performance-and-server #19`, `pack/server #25`, `#37`, `drinks #20`, `hostile-delight #2`, `#3`,
+  `misc-gameplay #4`, `dyeing #7`, `#8`, `gear-tuning #1`, `#3`, `seasoning #31`, `earth-fill #2`,
+  `mob-and-block-tweaks #5`, `potions/potions #5`, `worldgen/biomes #9` (row text). New check `mixin_package`.
+  Diagnosed, not built: `server-stability #4` (Cozy's Improved Cats suspect), `#7` (Lootr barrels, no fix),
+  `earth-fill #1` (natural lush desert, row fix), `structures/metas #12` (AE2 coin flip, redirect proposed),
+  `mod-integration #100` (iceboatnerf jar; removal needs the owner), `hearth-and-harvest #2` (HH-262, HH-1273 product
+  fixes proposed), and the row faults of section 2 D13, D19, D21 (details in each row's log). Still open: SR-D3 cache
+  regeneration, the JEI soaping tab re-dump, row-file fixes, the doc pass (step 11) and the retest run (step 10).

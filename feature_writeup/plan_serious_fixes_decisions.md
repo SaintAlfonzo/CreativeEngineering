@@ -9,12 +9,6 @@ Answer by id in chat ("SF-D1 rec") or after `Answer:`; "rec" takes the recommend
 ruling in the plan and leaves this file. The file is deleted when it is empty. Every recommendation is an agent
 proposal.
 
-## Blocks a fix
-
-- **SF-D1** (`server-stability #3`, diagnosis D1): if the code that changes a chunk's data while it is saved turns out
-  to be another mod's, how to fix it. Rec: a Creative Common safeguard that saves a copy of the chunk data, so no mod
-  can break a save, plus a targeted fix of that mod's code. Alt: only the targeted fix of that mod. Answer:
-
 ## Only tests or docs (found by the row writers, 2026-12-04)
 
 Each row was written to the code's behavior unless noted; answer "docs" (fix the writeup) or "code" (fix the game).

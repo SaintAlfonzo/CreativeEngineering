@@ -9,7 +9,7 @@
 // Same machinery as Creative Delight's wild crops (_biome_rules.js, global.biomeRules) and the same biome words:
 // biome_traits.json. Per rule key: biome tag creativeworldgen:mushroom_spawns/<key>, one forge:add_features
 // modifier creativeworldgen:mushroom_spawns/<key>, the mods' own modifiers in disable_modifiers replaced by
-// forge:none. Each rule has a mode:
+// creativeworldgen:off. Each rule has a mode:
 //   - surface: vegetal_decoration; biomes marked ocean or cave never match (as in the wild crop rules);
 //   - cave: underground_decoration; every biome can match (the placed features search a cave floor below sea level,
 //     at least 13 blocks under the surface, so they stay out of the light).

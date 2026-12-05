@@ -63,6 +63,7 @@ public abstract class KettleTankMixin extends SyncedBlockEntity implements Kettl
 	@Unique private static final String CD_LEVEL = "CETankLevel";
 	@Unique private static final String CD_BOXES = "CETankBoxes";
 	@Unique private static final String CD_POURING = "CETankPouring";
+	@Unique private static final String CD_PARTIAL = "CETankPartial";
 
 	@Shadow @Final private ItemStackHandler inventory;
 	@Shadow private ResourceLocation lastRecipeID;
@@ -73,6 +74,7 @@ public abstract class KettleTankMixin extends SyncedBlockEntity implements Kettl
 
 	@Unique private FluidStack ce$type = FluidStack.EMPTY;
 	@Unique private boolean ce$pouring = true;
+	@Unique private FluidStack ce$partial = FluidStack.EMPTY;
 	@Unique private ItemStackHandler ce$boxes;
 	@Unique private LazyOptional<IFluidHandler> ce$fluidCap;
 
@@ -117,6 +119,17 @@ public abstract class KettleTankMixin extends SyncedBlockEntity implements Kettl
 	}
 
 	@Override
+	public FluidStack ce$partial() {
+		return ce$partial;
+	}
+
+	@Override
+	public void ce$setPartial(FluidStack partial) {
+		ce$partial = partial == null || partial.isEmpty() ? FluidStack.EMPTY : partial.copy();
+		ce$be().setChanged();
+	}
+
+	@Override
 	public ItemStackHandler ce$boxes() {
 		if (ce$boxes == null) {
 			ce$boxes = new KettleBoxes(() -> ce$be().setChanged());
@@ -143,6 +156,7 @@ public abstract class KettleTankMixin extends SyncedBlockEntity implements Kettl
 		ce$type = tag.contains(CD_FLUID) ? FluidStack.loadFluidStackFromNBT(tag.getCompound(CD_FLUID)) : FluidStack.EMPTY;
 		if (tag.contains(CD_BOXES)) ce$boxes().deserializeNBT(tag.getCompound(CD_BOXES));
 		if (tag.contains(CD_POURING)) ce$pouring = tag.getBoolean(CD_POURING);
+		ce$partial = tag.contains(CD_PARTIAL) ? FluidStack.loadFluidStackFromNBT(tag.getCompound(CD_PARTIAL)) : FluidStack.EMPTY;
 	}
 
 	@Inject(method = "m_183515_", at = @At("TAIL"))
@@ -150,6 +164,7 @@ public abstract class KettleTankMixin extends SyncedBlockEntity implements Kettl
 		ce$writeType(tag);
 		tag.put(CD_BOXES, ce$boxes().serializeNBT());
 		tag.putBoolean(CD_POURING, ce$pouring);
+		if (!ce$partial.isEmpty()) tag.put(CD_PARTIAL, ce$partial.writeToNBT(new CompoundTag()));
 	}
 
 	/** The client copy (update tag): the type, so the GUI, WTHIT and the bar show it. */

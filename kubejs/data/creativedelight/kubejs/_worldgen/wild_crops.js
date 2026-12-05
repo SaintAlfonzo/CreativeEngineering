@@ -8,7 +8,7 @@
 //
 // Per crop key in the config: biome tag creativedelight:wild_crops/<key>, one forge:add_features modifier
 // creativedelight:wild_crops/<key> at the crop's step ("step", default vegetal_decoration; the truffle ground
-// rules use underground_ores), the mods' own modifiers in disable_modifiers replaced by forge:none, and
+// rules use underground_ores), the mods' own modifiers in disable_modifiers replaced by creativeworldgen:off, and
 // remove_features in one forge:remove_features modifier. The CD features it adds (creativedelight:wild/*) are in
 // kubejs/data/creativedelight/worldgen/. The machinery is Creative Worldgen's _biome_rules.js (global.biomeRules, shared
 // with mushroom_spawns.js); the biome traits are the pack's biome_traits.json. Biomes marked ocean or cave never

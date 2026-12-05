@@ -4,7 +4,7 @@
 #      lists (Bootstrap) and through gen_spawn_table.apply_rule; spawners after and change lines must be identical
 #   2. Rhino: kubejs/data/creativeworldgen/kubejs/worldgen/mob_spawns.js in the pack's Rhino fork with tools/mob_spawns_test/
 #      rules_fixture.json; every tag must equal the generator's selection, and the one tune_spawns modifier + the
-#      forge:none files must be what the rules say
+#      creativeworldgen:off files must be what the rules say
 #   3. Rhino: bad rules are reported and left out; WorldgenConfig mobSpawns off and a missing mod write nothing for
 #      what they cover
 #   4. generator on a fixture dump: runs, warns that the dump predates the rules, and stops warning once the dump
@@ -75,7 +75,7 @@ for r in rules:
 files = {os.path.relpath(p, os.path.join(sys.argv[1], 'data')): json.load(open(p))
          for p in glob.glob(os.path.join(sys.argv[1], 'data/**/*.json'), recursive=True)}
 mod = files.get('creativeworldgen/forge/biome_modifier/mob_spawns.json')
-nones = sorted(p for p, d in files.items() if d['type'] == 'forge:none')
+nones = sorted(p for p, d in files.items() if d['type'] == 'creativeworldgen:off')
 ok = mod is not None and mod['type'] == 'creativeworldgen:tune_spawns' and [x['id'] for x in mod['rules']] == [r['id'] for r in rules]
 for x, r in zip(mod['rules'] if mod else [], rules):
     ok &= x['biomes'] == '#' + g.TAG_PREFIX + r['id'] and x['mob'] == r['mob'] and x['action'] == r['action']
@@ -110,7 +110,7 @@ print(f'{len(conds)} conditions: ' + ('tags and modifier entries as expected' if
 print('spawn_ground block tags: ' + ('as expected' if gok else 'UNEXPECTED ' + str({k: v for k, v in tags.items() if k.startswith('block:')})))
 bad += 0 if cok and gok else 1
 print(f'{len(rules)} rule tags match the generator' if not bad else f'{bad} tags differ')
-print(f"modifier with {len(mod['rules']) if mod else 0} rules, {len(nones)} forge:none: " + ('as expected' if ok else 'UNEXPECTED'))
+print(f"modifier with {len(mod['rules']) if mod else 0} rules, {len(nones)} creativeworldgen:off: " + ('as expected' if ok else 'UNEXPECTED'))
 sys.exit(1 if bad or not ok else 0)
 PY
 

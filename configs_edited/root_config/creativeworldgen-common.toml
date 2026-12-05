@@ -464,7 +464,7 @@
 			#[maxOverAir, maxMound] for large structures (a village, a fortified village, a mansion).
 			large = [160, 64]
 			#[maxOverAir, maxMound] for huge structures.
-			huge = [320, 128]
+			huge = [240, 128]
 
 	#Water structures that would flood the land. Just before a structure start in the structure tag
 	#creativeworldgen:water_fill/structures is stored, every water block of its template pieces (water,

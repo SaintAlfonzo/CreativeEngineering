@@ -21,6 +21,14 @@ public interface KettleTankHolder {
 	/** Sets type and level together; level 0 empties it. Syncs the block entity to clients. */
 	void ce$setTank(FluidStack type, int level);
 
+	/**
+	 * Pipe buffer (K6): mB below one unit that a pump put in or left behind, amount 0-249, EMPTY when none. Saved with
+	 * the block entity; not part of the level, the brew or the kettle item.
+	 */
+	FluidStack ce$partial();
+
+	void ce$setPartial(FluidStack partial);
+
 	ItemStackHandler ce$boxes();
 
 	/** Direction of the box transfer: true pours the fill box into the tank, false bottles into the empty box. */

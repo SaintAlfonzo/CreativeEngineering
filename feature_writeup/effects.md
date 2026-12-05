@@ -815,8 +815,9 @@ ingredient type.
   heart every 4 s; no Slowness/Hunger/Weakness removal (`/effect give @s slowness` first, it stays).
 - [ ] **EF-04 Soul Cross (F3):** with Soul Cross, kill a cow (10 HP) -> heal 0.5 HP; kill an iron golem (100 HP) -> heal 5.
 - [ ] **EF-05 Luck once (F6, after the 2026-10-23 fix):** JEI -> Potion of Luck -> R: one awkward + four-leaf clover
-  recipe on the brewing page and one per bottle type on Automatic Brewing; no strong luck recipe; Luck + fermented
-  spider eye gives nothing. Awkward + silverfish bottle -> Bad Luck, + redstone -> long Bad Luck.
+  recipe on the brewing page and one per bottle type on Automatic Brewing; strong Luck only from Luck + a Hearth and
+  Harvest horseshoe enchanted with Fortune (any level; DF7 in plan_serious_fixes.md), glowstone on Luck gives nothing;
+  Luck + fermented spider eye gives nothing. Awkward + silverfish bottle -> Bad Luck, + redstone -> long Bad Luck.
 - [ ] **EF-06 Resilience = Knockback Resistance (F5):** drink Potion of Stability, get hit by a zombie -> half knockback;
   add Knockback Resistance (AM) -> none. Strong Stability alone -> none.
 - [ ] **EF-07 Caffeinated vs phantoms (F5):** stay awake 3+ nights drinking Black Tea before each night -> no phantoms.

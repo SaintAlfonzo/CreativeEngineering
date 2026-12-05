@@ -113,6 +113,8 @@ LINTS = {
 	'privacy_lint': (['python3', 'tools/privacy_lint.py'], PRIVACY_INPUTS, 5, False),
 	'privacy_lint_jars': (['python3', 'tools/privacy_lint.py', '--jars'], PRIVACY_INPUTS + ['deploy/latest/'], 8, True),
 	'mixin_audit': (['python3', 'tools/mixin_audit.py', 'creativeFlesh', '-q'], ['development/creativeFlesh/src/main/java/', 'mods/'], 4, False),
+	# a *.mixins.json package holds only mixin classes; a helper there throws IllegalClassLoadError (plan_serious_fixes.md D2)
+	'mixin_package': (['python3', 'tools/mixin_package_check.py', '-q'], ['development/'], 4, False),
 	'todo_rows': (['python3', 'tools/todo.py', 'lint', '--changed'], ['feature_writeup/todo/todo.csv', 'feature_writeup/briefs/',
 																	 'tools/todo.py', 'tools/todo_rows.py'], 2, False),
 }

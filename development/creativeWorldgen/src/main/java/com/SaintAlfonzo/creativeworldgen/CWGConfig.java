@@ -789,7 +789,7 @@ public final class CWGConfig {
 			large = b.comment("[maxOverAir, maxMound] for large structures (a village, a fortified village, a mansion).")
 					.defineList("large", List.of(160, 64), o -> o instanceof Integer i && i >= -1);
 			huge = b.comment("[maxOverAir, maxMound] for huge structures.")
-					.defineList("huge", List.of(320, 128), o -> o instanceof Integer i && i >= -1);
+					.defineList("huge", List.of(240, 128), o -> o instanceof Integer i && i >= -1);
 			b.pop(); // sizes
 		}
 	}

@@ -37,6 +37,11 @@ public class CompatMixinPlugin extends GatedMixinPlugin {
 			// Create: Dreams & Desires jetpack tooltip null-level guard
 			Map.entry("JetpackItemTooltipMixin", List.of("create_dd")),
 			Map.entry("SupplementariesDyeBlocksMixin", SUPPLEMENTARIES),
+			// soap gives the undyed look for color sets with no base (DF2, compat/UndyedLook)
+			Map.entry("SupplementariesSoapUndyedMixin", SUPPLEMENTARIES),
+			Map.entry("SupplementariesSoapRecipeUndyedMixin", SUPPLEMENTARIES),
+			// flint and steel dispensing falls back to the earlier behavior, not a throw (DF1, misc-gameplay #4)
+			Map.entry("TintedCampfiresDispenseMixin", List.of("tintedcampfires")),
 			Map.entry("SupplementariesJarTileMixin", SUPPLEMENTARIES),
 			Map.entry("SupplementariesJarItemTooltipMixin", SUPPLEMENTARIES),
 			Map.entry("SupplementariesSackItemMixin", SUPPLEMENTARIES),

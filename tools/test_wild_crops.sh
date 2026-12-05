@@ -39,7 +39,7 @@ for key, crop in cfg['crops'].items():
         bad += 1; print('MISMATCH', key, sorted(set(want) ^ set(got)))
 files = {p: json.load(open(p)) for p in glob.glob(os.path.join(sys.argv[1], 'data/**/*.json'), recursive=True)}
 adds = [d for d in files.values() if d['type'] == 'forge:add_features']
-nones = [p for p, d in files.items() if d['type'] == 'forge:none']
+nones = [p for p, d in files.items() if d['type'] == 'creativeworldgen:off']
 rem = [d for d in files.values() if d['type'] == 'forge:remove_features']
 want_nones = {m for c in cfg['crops'].values() for m in c.get('disable_modifiers', [])}
 want_rem = sorted({f for c in cfg['crops'].values() for f in c.get('remove_features', [])})
@@ -48,7 +48,7 @@ for d in adds:
     crop = cfg['crops'][d['biomes'].split('/', 1)[1]]
     ok &= d['step'] == crop.get('step', 'vegetal_decoration') and d['biomes'].startswith('#creativedelight:wild_crops/') and bool(d['features'])
 print(f"{len(cfg['crops'])} crop tags match the generator" if not bad else f'{bad} tags differ')
-print(f'{len(adds)} add modifiers, {len(nones)} forge:none, {len(rem)} remove modifier: ' + ('as expected' if ok else 'UNEXPECTED'))
+print(f'{len(adds)} add modifiers, {len(nones)} creativeworldgen:off, {len(rem)} remove modifier: ' + ('as expected' if ok else 'UNEXPECTED'))
 sys.exit(1 if bad or not ok else 0)
 PY
 

@@ -23,8 +23,8 @@ import umpaz.farmersrespite.common.block.entity.KettleBlockEntity;
 
 /**
  * Rules of the patched Kettle tank (farmers_respite.md 2.1): four units of {@link #UNIT} mB, one fluid at a time,
- * only fluids the tank holds ({@link KettleDrinks#tankHolds}, K3). Whole units only, from pipes (K6), right-click (K7),
- * the dispenser and the GUI boxes (K4).
+ * only fluids the tank holds ({@link KettleDrinks#tankHolds}, K3). The level moves in whole units, from pipes (K6,
+ * part fills wait in a buffer), right-click (K7), the dispenser and the GUI boxes (K4).
  */
 public final class KettleTank {
 
@@ -198,13 +198,35 @@ public final class KettleTank {
 	// ---------------------------------------------------------------------------------------------------------
 	// Pipes and pumps (K6)
 
-	/** The tank on every side: valid fluids only, whole units in and out. */
+	/**
+	 * The tank on every side: valid fluids only. Takes and gives any amount (a Create pump offers 128 mB a tick); what
+	 * is below one unit waits in the pipe buffer ({@link KettleTankHolder#ce$partial}), so the level moves in whole
+	 * {@link #UNIT} mB steps.
+	 */
 	public static final class Handler implements IFluidHandler {
 
 		private final BlockEntity be;
 
 		public Handler(BlockEntity be) {
 			this.be = be;
+		}
+
+		/** The buffer, dropped when the level holds another fluid and trimmed to the room left. */
+		private FluidStack partial() {
+			KettleTankHolder tank = (KettleTankHolder) be;
+			FluidStack p = tank.ce$partial();
+			if (p.isEmpty()) return FluidStack.EMPTY;
+			FluidStack in = tank.ce$tankFluid();
+			int room = CAPACITY - tank.ce$tankLevel() * UNIT;
+			if ((!in.isEmpty() && !in.isFluidEqual(p)) || room <= 0) {
+				tank.ce$setPartial(FluidStack.EMPTY);
+				return FluidStack.EMPTY;
+			}
+			if (p.getAmount() > room) {
+				p = new FluidStack(p, room);
+				tank.ce$setPartial(p);
+			}
+			return p;
 		}
 
 		@Override
@@ -214,7 +236,10 @@ public final class KettleTank {
 
 		@Override
 		public FluidStack getFluidInTank(int tank) {
-			return ((KettleTankHolder) be).ce$tankFluid();
+			FluidStack in = ((KettleTankHolder) be).ce$tankFluid();
+			FluidStack p = partial();
+			if (in.isEmpty()) return p.copy();
+			return p.isEmpty() ? in : new FluidStack(in, in.getAmount() + p.getAmount());
 		}
 
 		@Override
@@ -229,27 +254,38 @@ public final class KettleTank {
 
 		@Override
 		public int fill(FluidStack resource, FluidAction action) {
-			int units = Math.min(resource.getAmount() / UNIT, roomFor(be, resource));
-			if (units < 1) return 0;
-			if (action.execute()) add(be, resource, units);
-			return units * UNIT;
+			if (resource.isEmpty() || !KettleDrinks.tankHolds(be.getLevel(), resource)) return 0;
+			FluidStack cur = getFluidInTank(0);
+			if (!cur.isEmpty() && !cur.isFluidEqual(resource)) return 0;
+			int take = Math.min(resource.getAmount(), CAPACITY - cur.getAmount());
+			if (take <= 0) return 0;
+			if (action.execute()) {
+				int total = partial().getAmount() + take;
+				if (total >= UNIT) add(be, resource, total / UNIT);
+				((KettleTankHolder) be).ce$setPartial(total % UNIT > 0 ? new FluidStack(resource, total % UNIT) : FluidStack.EMPTY);
+			}
+			return take;
 		}
 
 		@Override
 		public FluidStack drain(FluidStack resource, FluidAction action) {
-			FluidStack in = ((KettleTankHolder) be).ce$tankFluid();
-			if (in.isEmpty() || !in.isFluidEqual(resource)) return FluidStack.EMPTY;
+			FluidStack cur = getFluidInTank(0);
+			if (cur.isEmpty() || !cur.isFluidEqual(resource)) return FluidStack.EMPTY;
 			return drain(resource.getAmount(), action);
 		}
 
 		@Override
 		public FluidStack drain(int maxDrain, FluidAction action) {
 			KettleTankHolder tank = (KettleTankHolder) be;
-			FluidStack in = tank.ce$tankFluid();
-			int units = Math.min(maxDrain / UNIT, tank.ce$tankLevel());
-			if (in.isEmpty() || units < 1) return FluidStack.EMPTY;
-			if (action.execute()) remove(be, units);
-			return new FluidStack(in, units * UNIT);
+			FluidStack cur = getFluidInTank(0);
+			int give = Math.min(maxDrain, cur.getAmount());
+			if (cur.isEmpty() || give <= 0) return FluidStack.EMPTY;
+			if (action.execute()) {
+				int left = cur.getAmount() - give;
+				if (left / UNIT != tank.ce$tankLevel()) tank.ce$setTank(cur, left / UNIT);
+				tank.ce$setPartial(left % UNIT > 0 ? new FluidStack(cur, left % UNIT) : FluidStack.EMPTY);
+			}
+			return new FluidStack(cur, give);
 		}
 	}
 }

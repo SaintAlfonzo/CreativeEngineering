@@ -47,6 +47,7 @@ public final class CommonConfig {
 	public static final BrainFreezeConfig BRAIN_FREEZE;
 	public static final ShockedConfig SHOCKED;
 	public static final LavaConfig LAVA;
+	public static final ChunkSaveConfig CHUNK_SAVE;
 
 	static {
 		ForgeConfigSpec.Builder builder = new ForgeConfigSpec.Builder();
@@ -83,6 +84,9 @@ public final class CommonConfig {
 		SHOCKED = new ShockedConfig(builder);
 		// [lava]: movement in lava, Lava Swimmer (effect/LavaMovement, TODO items/item-physics #7)
 		LAVA = new LavaConfig(builder);
+		// [chunk_save]: chunk data handed to the save thread is a copy (mixin/ChunkStorageSaveCopyMixin,
+		// mixin/IOWorkerPendingCopyMixin, TODO server-stability #3)
+		CHUNK_SAVE = new ChunkSaveConfig(builder);
 		// [dragon_gear], [air_brake], [stepstool], [crafting], [armor_enchantability], [shields], [bonemeal_charm],
 		// [bottled_air], [backpackSkins]: creativeequipment-common.toml (Creative Equipment)
 		COMMON_SPEC = builder.build();
@@ -590,6 +594,31 @@ public final class CommonConfig {
 			).defineInRange("lavaWalkerMaxWidth", 0.6, 0.0, 8.0);
 
 			b.pop(); // lava
+		}
+	}
+
+	/**
+	 * Chunk saves that fail with a ConcurrentModificationException and leave a cut-off chunk in the region file
+	 * (server-stability #3). Vanilla 1.19.2 hands a chunk that is still waiting to be written back to a reload as the
+	 * same tag object ({@code IOWorker.loadAsync}); the reload's data fixing adds and removes {@code __context} on it
+	 * on a worker thread while the save thread writes it. Later versions copy it; these switches do the same.
+	 */
+	public static final class ChunkSaveConfig {
+		public final ForgeConfigSpec.BooleanValue copyPendingOnLoad;
+		public final ForgeConfigSpec.BooleanValue copyOnSave;
+
+		private ChunkSaveConfig(ForgeConfigSpec.Builder b) {
+			b.comment("Chunk saving: protects chunk data on its way to the region file.").push("chunk_save");
+			copyPendingOnLoad = b.comment(
+					"true: a chunk that is loaded again while its save is still queued gets a copy of the queued data,",
+					"so the load cannot change the data being written (the cause of \"Failed to store chunk\" with a",
+					"ConcurrentModificationException during pregeneration). Default true. Read live."
+			).define("copyPendingOnLoad", true);
+			copyOnSave = b.comment(
+					"true: the save thread gets its own copy of each chunk's data, so code that changes the data after the",
+					"save started cannot break the write. Costs one copy per chunk save. Default true. Read live."
+			).define("copyOnSave", true);
+			b.pop();
 		}
 	}
 }

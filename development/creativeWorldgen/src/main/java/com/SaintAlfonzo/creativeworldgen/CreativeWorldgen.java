@@ -8,6 +8,7 @@ import com.SaintAlfonzo.creativeworldgen.mooshroom.MooshroomFamily;
 import com.SaintAlfonzo.creativeworldgen.worldgen.BeeNests;
 import com.SaintAlfonzo.creativeworldgen.worldgen.DimensionFilter;
 import com.SaintAlfonzo.creativeworldgen.worldgen.EarthFill;
+import com.SaintAlfonzo.creativeworldgen.worldgen.OffModifier;
 import com.SaintAlfonzo.creativeworldgen.worldgen.GroundMatch;
 import com.SaintAlfonzo.creativeworldgen.worldgen.LocateCommand;
 import com.SaintAlfonzo.creativeworldgen.worldgen.MetaSlots;
@@ -113,6 +114,8 @@ public class CreativeWorldgen {
 		// Mob spawn tuning: biome modifier type creativeworldgen:tune_spawns (mob_spawns.json); its change record
 		// feeds /dumpspawns and is cleared on stop.
 		SpawnTuning.register(modEventBus);
+		// Biome modifier type creativeworldgen:off: switches a mod's own modifier off (forge:none logs a duplicate ERROR per file).
+		OffModifier.register(modEventBus);
 		MinecraftForge.EVENT_BUS.register(SpawnTuning.class);
 		// Brown mooshrooms on natural spawns (mob_spawns.json brown_chance); the family's breeding is in mixins.
 		MinecraftForge.EVENT_BUS.register(MooshroomFamily.class);

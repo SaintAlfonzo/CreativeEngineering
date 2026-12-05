@@ -2,7 +2,7 @@ package com.SaintAlfonzo.creativedevtools.dump;
 
 import com.SaintAlfonzo.creativeworldgen.worldgen.SpawnConditions;
 import com.SaintAlfonzo.creativeworldgen.worldgen.SpawnTuning;
-import com.SaintAlfonzo.creativecommon.util.WorldgenFiles;
+import net.minecraftforge.fml.loading.FMLPaths;
 import com.google.gson.GsonBuilder;
 import com.mojang.logging.LogUtils;
 import net.minecraft.core.Holder;
@@ -71,8 +71,9 @@ public final class SpawnDump {
 		root.put("entities", entities);
 		// The spawn tuning record is Creative Worldgen's (an optional dependency of Devtools).
 		if (net.minecraftforge.fml.ModList.get().isLoaded("creativeworldgen")) root.put("tuning", tuning());
-		String json = new GsonBuilder().setPrettyPrinting().disableHtmlEscaping().create().toJson(root) + "\n";
-		WorldgenFiles.writeText(OUT, json);
+		// serialized and written on DumpWriter's worker, off the tick (plan_serious_fixes.md D7)
+		DumpWriter.writeText(FMLPaths.GAMEDIR.get().resolve(OUT),
+			() -> new GsonBuilder().setPrettyPrinting().disableHtmlEscaping().create().toJson(root) + "\n");
 		String line = biomes.size() + " biomes, " + entities.size() + " mobs -> " + OUT;
 		LOGGER.info("[dumpspawns] {}", line);
 		return line;

@@ -70,8 +70,6 @@ all; name the ids you want changed.
 
 ## Step 0b (test-row and tooling fixes)
 
-- **BUG-D2** (`pack/server #37`): perf test baseline. Rec: a baseline CSV under `perf/`. Alt: an allowlist in the
-  runner. Answer:
 - **F1-D7** (`tooling/generators-and-tests #3`): the microblock recipe. Rec: remove. Alt: keep. Answer:
 - **F1-D8** (same row): the Create Additions electrum mixing recipe. Rec: re-point to the pack's electrum. Alt: remove.
   Answer:
@@ -83,8 +81,6 @@ all; name the ids you want changed.
   drawn and the slot names are raw. Alt: slot icons are missing; both. Answer:
 - **CMP-D6** (`creative-compat-publish #41`): which MCA rings fit the ring slot. Rec: all five. Alt: engagement and
   wedding rings only. Answer:
-- **BUG-D6** (`gear-tuning #1`): how to guard recipes against missing items. Rec: `global.has` guards. Alt: NCH skips
-  air outputs. Answer:
 
 ## Step 3 (Creative Compat)
 
@@ -130,10 +126,6 @@ all; name the ids you want changed.
 
 ## Step 7 (Worldgen)
 
-- **BUG-D1** (`pack/server #25`): falling blocks during pregen. Rec: hold them in FallingBlock.tick. Alt: restart the
-  window at the first block tick; census only. Answer:
-- **SR-D3** (`pack/server #19`): the shipped biome layout cache still carries the removed "updated stats" message.
-  Rec: regenerate it with the current jar and ship it in 1.3.1. Alt: change the row to accept the old message. Answer:
 
 ## Step 8 (Devtools and perfBot)
 
@@ -176,16 +168,7 @@ Other:
   Answer:
 - **T-OJ5** (`farming/crops #56`): adzuki replant. Rec: no mixin. Alt: a replant mixin. Answer:
 - **T-OJ6** (`blocks/flower-pots #10`): hanging pots as wall lanterns. Rec: you look, then remove. Alt: keep. Answer:
-- **T-OJ1** (food rows): blubber, pizza values, powder palette, Sweet Berry Pie. Rec: one question round when the
-  other_jars plan restarts. Answer:
-- **T-OJ7** (`creativebrewing/publish #3`): brewing publish sign-offs. Rec: the agent rechecks against later runs,
-  then asks. Answer:
+- **T-OJ1** (food rows): blubber, pizza values, powder palette, Sweet Berry Pie. Rec: one question round for the food and
+  farming plan. Answer:
 - **SR-D4** (`mod-integration #51`): `creative_flesh.md` contradicts itself on Harvesting rolls for flesh mobs; the
   code gives them a roll. Rec: keep the roll and fix the doc. Alt: no roll on flesh mobs (code change). Answer:
-
-## Parked: other jars
-
-These wait for [plan_combined_other_jars.md](old_plans_need_execute/plan_combined_other_jars.md); nothing to answer for
-1.3.1. Art or palettes from you: OJ3 pizza textures (`baking/baked-goods #20`), OJ4 dessert cookware, muffin textures,
-batter uses and non-food plates (`baking/baked-goods #36`, `#2`, `dishes/ingredients #7`, `placeable-food #1`), OJ8
-smoothie sprites (`sweets #10`).

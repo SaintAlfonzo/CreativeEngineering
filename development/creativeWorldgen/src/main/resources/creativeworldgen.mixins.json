@@ -29,6 +29,7 @@
     "FlowingFluidSettleMixin",
     "BlockPopResourceSettleMixin",
     "FallingBlockHoldMixin",
+    "FallingBlockTickHoldMixin",
     "ProtoChunkTicksFallingMixin",
     "ChunkGeneratorBeeNestsMixin",
     "TreeFeatureBeeNestsMixin",

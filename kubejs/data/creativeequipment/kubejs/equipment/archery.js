@@ -78,23 +78,26 @@ R.ieBlueprint({ item: i.shark_tooth_arrow, count: 10 }, [i.shark_tooth, i.arrow_
 // ============================================================
 // Torch Arrow
 // ============================================================
-//Smelt
-R.bulk('smelting', [
-	[i.torch_arrow, i.arrow, e],
-]);
-//Campfire cook
-R.campfireCooking(i.torch_arrow,i.arrow,e);
-//Crafting
-R.bulk('shapeless', [
-	[i.torch_arrow,[i.flint_and_steel, i.arrow],e,null,[i.flint_and_steel, 1]],
-	[Item.of(i.torch_arrow, 3),[Item.of(i.arrow, 3), i.torch],e],
-]);
-//Deploying
-R.createDeploying(i.torch_arrow, [i.arrow, i.flint_and_steel], e, null, i.flint_and_steel);
-//Fletching
-R.fletching(i.coal, i.wooden_arrow_shaft, i.any_fletching, { item: i.torch_arrow, count: 4 }, e);
-//IE Blueprint
-R.ieBlueprint({ item: i.torch_arrow, count: 4 }, [i.coal, i.wooden_arrow_shaft, i.any_fletching], 'archery', e, 'torch_arrow');
+// Quark's Torch Arrow (gear-tuning #1, BUG-D6): only with Quark loaded
+if (global.has(i.torch_arrow)) {
+	//Smelt
+	R.bulk('smelting', [
+		[i.torch_arrow, i.arrow, e],
+	]);
+	//Campfire cook
+	R.campfireCooking(i.torch_arrow,i.arrow,e);
+	//Crafting
+	R.bulk('shapeless', [
+		[i.torch_arrow,[i.flint_and_steel, i.arrow],e,null,[i.flint_and_steel, 1]],
+		[Item.of(i.torch_arrow, 3),[Item.of(i.arrow, 3), i.torch],e],
+	]);
+	//Deploying
+	R.createDeploying(i.torch_arrow, [i.arrow, i.flint_and_steel], e, null, i.flint_and_steel);
+	//Fletching
+	R.fletching(i.coal, i.wooden_arrow_shaft, i.any_fletching, { item: i.torch_arrow, count: 4 }, e);
+	//IE Blueprint
+	R.ieBlueprint({ item: i.torch_arrow, count: 4 }, [i.coal, i.wooden_arrow_shaft, i.any_fletching], 'archery', e, 'torch_arrow');
+}
 
 // ============================================================
 // Redstone Torch Arrow

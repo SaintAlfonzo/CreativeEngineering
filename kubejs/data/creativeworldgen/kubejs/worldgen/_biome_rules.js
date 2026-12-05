@@ -7,7 +7,7 @@
 //
 // Per rule key in the config:
 //   - biome tag <tagPrefix><key> = the biomes its rule matches (ServerEvents.tags);
-//   - each of the mods' own biome modifiers in disable_modifiers is replaced by forge:none, and one
+//   - each of the mods' own biome modifiers in disable_modifiers is replaced by creativeworldgen:off, and one
 //     <modifierPrefix><key> forge:add_features modifier adds the rule's features to the tag at the rule's step
 //     (ServerEvents.highPriorityData: KubeJS's top-priority virtual datapack, above the mod jars);
 //   - remove_features (vanilla patches that Terralith's biome files list) go into one forge:remove_features
@@ -188,7 +188,7 @@
 				added++
 			})
 			Object.keys(disabled).forEach(function (id) {
-				event.add(modifierPath(id), JSON.stringify({ type: 'forge:none' }))
+				event.add(modifierPath(id), JSON.stringify({ type: 'creativeworldgen:off' }))
 			})
 			var removeIds = Object.keys(removed).sort()
 			if (removeIds.length) {

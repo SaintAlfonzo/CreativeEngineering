@@ -9,7 +9,7 @@ ServerEvents.recipes(e => {
 	const i = global.item
 
 	// Bushier Flowers no longer grow from bone meal or generate (BushierFlowersDisableMixin, Creative Worldgen
-	// + forge:none biome modifiers in kubejs/data/bushierflowers); 4 loose flowers craft one bush instead.
+	// + creativeworldgen:off biome modifiers in kubejs/data/bushierflowers); 4 loose flowers craft one bush instead.
 	R.bulk('shapeless', [
 		[i.grown_allium,       i.allium],
 		[i.grown_azure_bluet,  i.azure_bluet],

@@ -78,6 +78,8 @@ public class CommonMixinPlugin extends GatedMixinPlugin {
 			// [perf] dimension limit (W2-4); low gravity and the server start fix are Creative Compat's
 			Map.entry("CreateGravityDimensionMixin", List.of("create_gravity")),
 			Map.entry("NeaWhistleGoalSkipMixin", List.of("nock_enough_arrows")),
+			// trader elephant check skipped during generation (server-stability #2)
+			Map.entry("AmElephantTraderGenMixin", List.of("alexsmobs")),
 			// effect mixin (plan_cb_polish.md 2); the Create tea pipe icon is Engineering's and the Fruits Delight
 			// remap is Delight's (creative_engineering.md 7.1)
 			Map.entry("PhantomSpawnerBaneSkipMixin", List.of("better_beacons")));
@@ -99,6 +101,7 @@ public class CommonMixinPlugin extends GatedMixinPlugin {
 			Map.entry("quark", "[3.4-418,3.5)"),
 			Map.entry("create_gravity", "[1.2.0,1.3)"),
 			Map.entry("nock_enough_arrows", "[1.2.0,1.3)"),
+			Map.entry("alexsmobs", "[1.21.1,1.22)"),
 			Map.entry("better_beacons", "[1.0.2,1.1)"),
 			Map.entry("immersive_portals", "[2.3.7,2.4)"),
 			Map.entry("blueprint", "[6.2.0,6.3)"),

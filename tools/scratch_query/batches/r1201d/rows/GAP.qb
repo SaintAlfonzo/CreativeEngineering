@@ -40,14 +40,14 @@ reject \[cdevtest\] verb=\S+ done=0
 shell cd $INST && python3 tools/gen_moobloom_rules.py --check; echo "gen exit=$?"; python3 tools/check_moobloom_data.py 2>&1 | tail -8; echo "check exit=$?"
 look gen --check prints no change and exit 0; checker prints no errors and counts 11 variants, 10 breeding rules, 38 spawn rules
 
-## SQ-GAP-03 | Bushier Flowers worldgen off: 5 forge:none modifiers, zero bushierflowers blocks after pregen
+## SQ-GAP-03 | Bushier Flowers worldgen off: 5 creativeworldgen:off modifiers, zero bushierflowers blocks after pregen
 @phase long
 @group B (fresh world)
-@commands Bushier Flowers off (TODO `flowers #3`): boot; `grep -c "forge:none" kubejs/data/bushierflowers/forge/biome_modifier/*.json`; `/forceload add -300 -300 300 300`, pregen, then `python3 tools/scratch_query/region_blocks.py` over the region for namespace `bushierflowers`
-@pass the 5 modifier files each hold `forge:none`; zero `bushierflowers:` blocks generated; no `bushierflowers` worldgen error in the log
+@commands Bushier Flowers off (TODO `flowers #3`): boot; `grep -c "creativeworldgen:off" kubejs/data/bushierflowers/forge/biome_modifier/*.json`; `/forceload add -300 -300 300 300`, pregen, then `python3 tools/scratch_query/region_blocks.py` over the region for namespace `bushierflowers`
+@pass the 5 modifier files each hold `creativeworldgen:off`; zero `bushierflowers:` blocks generated; no `bushierflowers` worldgen error in the log
 @fails a 6th modifier file added by a mod update (list `ls kubejs/data/bushierflowers/forge/biome_modifier`), datapack order
 @from batches/r1113/c4_b.qb
-shell cd $INST && for f in kubejs/data/bushierflowers/forge/biome_modifier/*.json; do printf "%s %s\n" "$(grep -c 'forge:none' "$f")" "$f"; done; ls kubejs/data/bushierflowers/forge/biome_modifier | wc -l
+shell cd $INST && for f in kubejs/data/bushierflowers/forge/biome_modifier/*.json; do printf "%s %s\n" "$(grep -c 'creativeworldgen:off' "$f")" "$f"; done; ls kubejs/data/bushierflowers/forge/biome_modifier | wc -l
 bootreject (?i)bushierflowers.*(error|exception)
 > chunky world minecraft:overworld
 > chunky shape square
@@ -58,7 +58,7 @@ waitlog Task finished 1800
 > save-all flush
 waitlog Saved the game 120
 shell python3 $INST/tools/scratch_query/region_blocks.py blocks @ 'bushierflowers:' --box -300 -300 300 300 2>&1 | tail -15
-look 5 files each with 1 forge:none; region census finds no bushierflowers: block
+look 5 files each with 1 creativeworldgen:off; region census finds no bushierflowers: block
 
 ## SQ-GAP-04 | rose gold in gold plate/wire/block tags; gold-input recipes and golden apple/pickaxe/chestplate/carrot take the tag; gold ingot and block literal
 @group A

@@ -3,7 +3,7 @@
 #   1. generator: tools/gen_crop_worldgen_table.py runs with no config problems (it evaluates mushroom_spawns.json too)
 #   2. Rhino: kubejs/data/creativeworldgen/kubejs/worldgen/mushroom_spawns.js (+ _biome_rules.js) in the pack's Rhino fork; every
 #      rule tag must equal the generator's resolved list (cave rules include ocean and cave biomes), one add modifier
-#      per rule at its mode's step, forge:none for every disable_modifiers id, no remove modifier; the brown/red
+#      per rule at its mode's step, creativeworldgen:off for every disable_modifiers id, no remove modifier; the brown/red
 #      colonies are not wild_crops.json rules
 #   3. placed features: every feature a rule names is a pack JSON with a rarity_filter; surface ones use a heightmap,
 #      cave ones search a floor below sea level, 13+ blocks under the surface, on air
@@ -44,7 +44,7 @@ for key, rule in rules.items():
         bad += 1; print('cave rule without ocean/cave biomes:', key)
 files = {p: json.load(open(p)) for p in glob.glob(os.path.join(sys.argv[1], 'data/**/*.json'), recursive=True)}
 adds = [d for d in files.values() if d['type'] == 'forge:add_features']
-nones = [p for p, d in files.items() if d['type'] == 'forge:none']
+nones = [p for p, d in files.items() if d['type'] == 'creativeworldgen:off']
 rem = [d for d in files.values() if d['type'] == 'forge:remove_features']
 want_nones = {m for c in rules.values() for m in c.get('disable_modifiers', [])}
 ok = len(adds) == sum(1 for c in rules.values() if c.get('features')) and len(nones) == len(want_nones) and not rem
@@ -54,7 +54,7 @@ for d in adds:
     ok &= d['step'] == step and d['biomes'].startswith('#creativeworldgen:mushroom_spawns/') and d['features'] == rule['features']
 moved = [k for k, c in cfg['crops'].items() if not c.get('_mushroom') and 'mushroom_colon' in json.dumps(c)]
 print(f'{len(rules)} rule tags match the generator' if not bad else f'{bad} tags differ')
-print(f'{len(adds)} add modifiers, {len(nones)} forge:none, {len(rem)} remove modifier: ' + ('as expected' if ok else 'UNEXPECTED'))
+print(f'{len(adds)} add modifiers, {len(nones)} creativeworldgen:off, {len(rem)} remove modifier: ' + ('as expected' if ok else 'UNEXPECTED'))
 print('brown/red colonies only in mushroom_spawns.json' if not moved else f'still in wild_crops.json: {moved}')
 sys.exit(1 if bad or not ok or moved else 0)
 PY

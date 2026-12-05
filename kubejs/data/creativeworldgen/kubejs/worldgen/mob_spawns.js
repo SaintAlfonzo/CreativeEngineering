@@ -11,7 +11,7 @@
 //   - every rule goes into ONE biome modifier, creativeworldgen:forge/biome_modifier/mob_spawns.json, of
 //     Creative Common's type creativeworldgen:tune_spawns (worldgen/SpawnTuning), which runs the rules in file order
 //     after every mod's modifiers (Forge phase AFTER_EVERYTHING). One modifier keeps the order deterministic;
-//   - disable_modifiers: the mods' own biome modifiers, each replaced by forge:none.
+//   - disable_modifiers: the mods' own biome modifiers, each replaced by creativeworldgen:off.
 // Per spawn condition (conditions list: light_only, water_only; Creative Worldgen worldgen/SpawnConditions):
 //   - biome tag creativeworldgen:spawn_conditions/<id> when it names biomes (where/add/except, or 'rules': the
 //     biomes those rules match); none = everywhere;
@@ -344,7 +344,7 @@
 			event.add(MODIFIER_PATH, toJson({ type: 'creativeworldgen:tune_spawns', rules: out, conditions: conds }))
 		}
 		Object.keys(disabled).forEach(function (id) {
-			event.add(modifierPath(id), toJson({ type: 'forge:none' }))
+			event.add(modifierPath(id), toJson({ type: 'creativeworldgen:off' }))
 		})
 		console.info(LOG + out.length + ' of ' + cfg.rules.length + ' rules and ' + conds.length + ' of '
 			+ cfg.conditions.length + ' conditions in ' + MODIFIER_PATH + ', ' + Object.keys(disabled).length + ' mod modifiers off')

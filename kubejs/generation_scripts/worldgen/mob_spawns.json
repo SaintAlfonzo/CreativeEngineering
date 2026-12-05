@@ -23,7 +23,7 @@
     "          biomes the clauses or ids matched, not members of an added '#tag'. Unlike crops, ocean and cave biomes match.",
     "  category        for 'set' when the mob is added: monster, creature, ambient, water_creature, water_ambient,",
     "                  underground_water_creature, axolotls, misc",
-    "  disable_modifiers  a mod's own biome modifiers this rule replaces (each becomes forge:none). Optional.",
+    "  disable_modifiers  a mod's own biome modifiers this rule replaces (each becomes creativeworldgen:off). Optional.",
     "  brown_chance    minecraft:mooshroom rules only: chance (0-1) that a mooshroom spawning naturally or with the chunk",
     "                  in the rule's biomes is brown (patcherMod mooshroom/MooshroomFamily). Not eggs, breeding or commands.",
     "                  Works on any action, so 'scale' with factor 1 sets it without touching the weights.",

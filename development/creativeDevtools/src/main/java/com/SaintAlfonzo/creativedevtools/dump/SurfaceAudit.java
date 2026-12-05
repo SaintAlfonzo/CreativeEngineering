@@ -29,8 +29,6 @@ import net.minecraftforge.registries.ForgeRegistries;
 import org.slf4j.Logger;
 
 import java.io.IOException;
-import java.nio.charset.StandardCharsets;
-import java.nio.file.Files;
 import java.nio.file.Path;
 import java.time.Instant;
 import java.util.ArrayList;
@@ -113,8 +111,7 @@ public final class SurfaceAudit {
 		root.addProperty("errors", errors);
 		root.add("blocks", blocks);
 		Path out = FMLPaths.GAMEDIR.get().resolve("kubejs/exported/surface_audit.json");
-		Files.createDirectories(out.getParent());
-		Files.writeString(out, GSON.toJson(root) + "\n", StandardCharsets.UTF_8);
+		DumpWriter.writeText(out, () -> GSON.toJson(root) + "\n");   // off the tick (plan_serious_fixes.md D7)
 		String summary = blocks.size() + " blocks, " + tiered + " tiered, " + errors + " errors";
 		LOGGER.info("[dumpsurface] {}", summary);
 		return summary;

@@ -131,6 +131,29 @@
 		}, { name: 'glass shards' })
 	}
 
+	// ── Fortune horseshoe: the reagent that brews Luck into strong Luck (plan_serious_fixes.md DF7) ──
+	// One extra pool per chest: a Hearth and Harvest horseshoe with Fortune I to III (enchant_randomly over a fixed list
+	// picks any level). Rare; stables and barns most, village smiths next, ruins least (agent pick).
+	if (Item.exists(i.horseshoe)) {
+		var fortuneHorseshoe = function (chance) {
+			return {
+				rolls: 1,
+				conditions: [{ condition: 'minecraft:random_chance', chance: chance }],
+				entries: [{ type: 'minecraft:item', name: i.horseshoe,
+					functions: [{ function: 'minecraft:enchant_randomly', enchantments: ['minecraft:fortune'] }] }],
+			}
+		}
+		L.addPool(/^(bighorsestable|smallhorsestable|llama_stable|animal_barn):chests\/fixed\//,
+			fortuneHorseshoe(0.10), { name: 'fortune horseshoe (stables)' })
+		L.addPool([
+			'minecraft:chests/village/village_weaponsmith', 'minecraft:chests/village/village_toolsmith',
+			/^terralith:village\/desert\/smith/,
+		], fortuneHorseshoe(0.04), { name: 'fortune horseshoe (smiths)' })
+		L.addPool([
+			'philipsruins:chest/ruin_loot', 'philipsruins:chest/level_one_ruins_loot', /^forest_ruins:chests\/fixed\//,
+		], fortuneHorseshoe(0.03), { name: 'fortune horseshoe (ruins)' })
+	}
+
 	// ── containers that name a table nobody ships (always empty): one roll of a sibling ───────
 	L.alias('kaisyn:village/village_birch_forest_house',                    'minecraft:chests/village/village_plains_house')
 	L.alias('kaisyn:village/village_forest_ruins/forest_ruins_butcher',     'minecraft:chests/village/village_butcher')

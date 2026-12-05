@@ -47,7 +47,7 @@ look rows/<ID>.shell.txt: the stats the tuner wrote back to biome_config.json: n
 @phase long
 @group B
 @commands `execute in minecraft:the_end run locate biome nullscape:shadowlands` from 0 0 and after `tp` to 3000 0, 0 3000 and -3000 -3000 (outer islands start near 1000); then the 20,000-point End sample used in SQ-WG30-E03 (`tools/scratch_query/zq_probe.js` End climate dump)
-@pass shadowlands found from all four spots, nearest find under 1500 blocks from each; sample share of shadowlands between 12 and 20 % (old 10.7 %); crystal peaks and void barrens still found (SQ-WG30-E03 numbers within a factor of 1.3)
+@pass shadowlands found from all four spots, nearest find under 2500 blocks from each (DF6, owner 2026-12-05; was 1500); sample share of shadowlands between 12 and 20 % (old 10.7 %); crystal peaks and void barrens still found (SQ-WG30-E03 numbers within a factor of 1.3)
 @fails share still near 10 %: the multiplier is applied before another donor re-solve, read the solver line; `end_highlands` taking its place: biome_tuning.md F4
 @reviewed 2026-11-16
 > execute in minecraft:the_end run forceload add -3008 -3008 -2992 -2992
@@ -74,7 +74,7 @@ capture SHD The nearest nullscape:shadowlands is at \[(-?\d+), (~|-?\d+), (-?\d+
 waitlog (The nearest nullscape:crystal_peaks is at|Could not find|timed out after) 600
 > execute in minecraft:the_end positioned 3000 70 0 run locate biome nullscape:void_barrens
 waitlog (The nearest nullscape:void_barrens is at|Could not find|timed out after) 600
-count The nearest nullscape:shadowlands is at .*\((\d{1,3}|1[0-4]\d\d) blocks away\) == 4
+count The nearest nullscape:shadowlands is at .*\((\d{1,3}|1\d\d\d|2[0-4]\d\d) blocks away\) == 4
 count The nearest nullscape:(crystal_peaks|void_barrens) is at == 2
 reject (Unknown or incomplete command|Incorrect argument for command|That position is not loaded|\[cdevtest\] .*(done=0|error=))
 look the 20,000-point End share sample (shadowlands 12 to 20 %, old 10.7 %) has no /cdevtest verb (zq_probe.js End climate dump retired): judge it from SQ-WG30-E03's sampler when that row runs, or leave it to the owner

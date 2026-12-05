@@ -97,7 +97,8 @@ if (global.has('buzzier_bees')) {
 	LUCK_POTION_MIXES.push(
 	[global.item.four_leaf_clover,  'minecraft:awkward',   'minecraft:luck'],
 	[global.item.redstone,          'minecraft:luck',      'buzzier_bees:long_luck'],
-	[global.item.glowstone,         'minecraft:luck',      'buzzier_bees:strong_luck'],
+	// Luck -> strong Luck: a Fortune-enchanted horseshoe, not glowstone (DF7, potions/potions #5); an enchantment test,
+	// so it is Java (Creative Brewing FortuneHorseshoeBrewing), registered with Hearth and Harvest loaded
 
 	[global.item.silverfish_bottle, 'minecraft:awkward',   'buzzier_bees:unluck'],
 	[global.item.redstone,          'buzzier_bees:unluck', 'buzzier_bees:long_unluck'],

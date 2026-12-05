@@ -13,7 +13,7 @@
 		"  where: clauses, OR'ed. A clause is traits that must all hold; '!trait' must not hold.",
 		"  add / except: biome ids added after / removed after the clauses.",
 		"  features: placed features added to those biomes (via the biome tag creativedelight:wild_crops/<key>).",
-		"  disable_modifiers: the mods' own biome modifiers for this crop, replaced by forge:none.",
+		"  disable_modifiers: the mods' own biome modifiers for this crop, replaced by creativeworldgen:off.",
 		"  remove_features: features that biome files list (vanilla patches via Terralith); removed from every overworld",
 		"  biome, so 'features' must hold Creative Delight's copy (creativedelight:wild/*) instead.",
 		"  step: the decoration step the features are added at (default vegetal_decoration; underground_ores for ore-like features).",
@@ -247,7 +247,7 @@
 			"label": "Flax (off)",
 			"where": [],
 			"disable_modifiers": ["supplementaries:wild_flax"],
-			"notes": "Wild flax is off: Supplementaries' config has it disabled and its modifier is forge:none here too, so flipping the config does not bring it back."
+			"notes": "Wild flax is off: Supplementaries' config has it disabled and its modifier is creativeworldgen:off here too, so flipping the config does not bring it back."
 		},
 		"strawberry": {
 			"label": "Strawberries",

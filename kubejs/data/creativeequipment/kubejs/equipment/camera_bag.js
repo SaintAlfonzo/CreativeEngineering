@@ -11,6 +11,9 @@ global.CEQ.recipes(() => {
 	const R = global.NCH.forPack('creativeequipment')
 	var i = global.item
 
+	// the bags are Exposure Extras' (gear-tuning #1, BUG-D6)
+	if (!global.has(i.leather_camera_bag, i.iron_camera_bag, i.netherite_camera_bag)) return
+
 	R.shaped(i.leather_camera_bag, [
 		' S ',
 		'L L',

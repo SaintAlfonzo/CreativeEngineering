@@ -99,22 +99,25 @@
 
 	// Echo tools (creativeequipment:echo_pickaxe/axe/shovel/hoe, see
 	// [[echo-tier-tools]]) mirror create_deep_dark:echo_sword's own on-hit Weakness II +
-	// Darkness II (5 sec.), registered through the generic framework (see [[echo-armor-set-bonus]] for why echo ARMOR's set
+	// Darkness (5 sec.), registered through the generic framework (see [[echo-armor-set-bonus]] for why echo ARMOR's set
 	// bonus, by contrast, stays a mixin - that constraint doesn't apply here since the
 	// on-hit tool effect was always our own KubeJS code, never CDD's).
+	// Single-level effects (CommonConfig [effects] levelCaps =1: Darkness, Nausea, Trippy, Earthquake, Fear, Soul Cross,
+	// Slow Falling) are given at amplifier 0: the cap shows and applies level I anyway, and a 1 here only made the
+	// tooltip say II (ruling DF4, gear-tuning #3).
 	var echoHit = [
 		{ effect: ef.weakness, amplifier: 1, duration: 100 },
-		{ effect: ef.darkness, amplifier: 1, duration: 100 },
+		{ effect: ef.darkness, amplifier: 0, duration: 100 },
 	]
 	var discombobulate = [
-		{ effect: ef.nausea, amplifier: 1, duration: 100 },
+		{ effect: ef.nausea, amplifier: 0, duration: 100 },
 		{ effect: ef.hunger, amplifier: 1, duration: 100 },
 	]
 	if (global.has('supplementaries')) discombobulate.push({ effect: 'supplementaries:overencumbered', amplifier: 1, duration: 100 })
-	if (global.has('vinery')) discombobulate.push({ effect: 'vinery:trippy', amplifier: 1, duration: 110 })
+	if (global.has('vinery')) discombobulate.push({ effect: 'vinery:trippy', amplifier: 0, duration: 110 })
 	if (global.has('alexsmobs')) {
-		discombobulate.push({ effect: ef.earthquake, amplifier: 1, duration: 10 },
-			{ effect: ef.fear, amplifier: 1, duration: 10 })
+		discombobulate.push({ effect: ef.earthquake, amplifier: 0, duration: 10 },
+			{ effect: ef.fear, amplifier: 0, duration: 10 })
 	}
 
 	global.toolEffects.onHit(i.echo_pickaxe, echoHit)
@@ -127,7 +130,7 @@
 	if (global.has('dragonloot')) {
 		global.toolEffects.onHit(i.dragon_sword, { effect: ef.weakness, amplifier: 2, duration: 200 })
 		if (global.has('alexsmobs')) global.toolEffects.onHit(i.dragon_sword, { effect: ef.exsanguination, amplifier: 1, duration: 150 })
-		if (global.has('botania')) global.toolEffects.held(i.dragon_sword, { effect: ef.soul_cross, amplifier: 1, duration: 50 })
+		if (global.has('botania')) global.toolEffects.held(i.dragon_sword, { effect: ef.soul_cross, amplifier: 0, duration: 50 })
 
 		global.toolEffects.onHit(i.dragon_axe, { effect: ef.levitation, amplifier: 1, duration: 60 })
 		if (global.has('alexsmobs')) global.toolEffects.onHit(i.dragon_axe, { effect: ef.exsanguination, amplifier: 1, duration: 150 })
@@ -137,7 +140,7 @@
 		if (global.has('alexsmobs')) global.toolEffects.held(i.dragon_shovel, { effect: ef.knockback_resistance, amplifier: 1, duration: 50 })
 
 		global.toolEffects.onHit(i.dragon_trident, { effect: ef.mining_fatigue, amplifier: 1, duration: 60 })
-		global.toolEffects.held(i.dragon_trident, { effect: ef.slow_falling, amplifier: 1, duration: 50 })
+		global.toolEffects.held(i.dragon_trident, { effect: ef.slow_falling, amplifier: 0, duration: 50 })
 
 		global.toolEffects.held(i.dragon_bow, { effect: ef.invisibility, amplifier: 0, duration: 60 })
 		global.toolEffects.onHit(i.dragon_bow, { effect: ef.slowness, amplifier: 3, duration: 50 })

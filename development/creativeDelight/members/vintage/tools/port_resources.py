@@ -201,6 +201,17 @@ def convert_configured_feature(name, d):
             d['config'][part]['placement'][0]['predicate']['predicates'] = [
                 {'type': 'minecraft:matching_block_tag', 'tag': 'minecraft:dirt', 'offset': [0, -1, 0]}
                 if p.get('offset') == [0, -1, 0] else p for p in preds]
+    if name == 'patch_salt':
+        # The beach salt patch lays The Salt's raw rock salt block under its layers (item_merges.md;
+        # seasoning #31, SQ-SALT-04), and its layers also stand on the pack's grass-like soils. Salt is a Creative
+        # Delight member too, so the block is registered whenever this one is.
+        d['config']['secondary_feature']['feature']['config']['to_place']['state']['Name'] = 'salt:raw_rock_salt_block'
+        preds = d['config']['primary_feature']['placement'][0]['predicate']['predicates']
+        d['config']['primary_feature']['placement'][0]['predicate']['predicates'] = [
+            {'type': 'minecraft:any_of', 'predicates': [
+                p, {'type': 'minecraft:matching_block_tag', 'offset': [0, -1, 0],
+                    'tag': 'creativeworldgen:worldgen/grass_like_soils'}]}
+            if p.get('offset') == [0, -1, 0] else p for p in preds]
     if name == 'magic_vine_tree':
         # 1.19.2 leaves have no waterlogged property
         d['config']['foliage_provider']['state'].get('Properties', {}).pop('waterlogged', None)
