@@ -56,6 +56,10 @@ public class CompatMixinPlugin extends GatedMixinPlugin {
 			Map.entry("TwigsBambooLeavesMixin", List.of("twigs")),
 			Map.entry("BambooLeafDropMixin", List.of("twigs")),
 			Map.entry("IeSawdustFallMixin", List.of("immersiveengineering")),
+			// Shocked: wire push, full Faraday set (Common effect/Shocked; plan_shocked_electrified.md)
+			Map.entry("IeWirePushMixin", List.of("immersiveengineering")),
+			Map.entry("IeFaradaySetMixin", List.of("immersiveengineering")),
+			Map.entry("PowerGridWirePushMixin", List.of("powergrid")),
 			Map.entry("SuppFodderFallMixin", SUPPLEMENTARIES),
 			// surface layers stand on their visible top (surface/SurfaceLayers)
 			Map.entry("IwLayerCollisionMixin", List.of("immersive_weathering")),

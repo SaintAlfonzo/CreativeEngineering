@@ -1,5 +1,5 @@
 {
-  "description": "Electricity: IE tesla, wire and razor shock, Create Additions tesla coil, SecurityCraft electricity and taser, lightning.",
+  "description": "Electricity: IE tesla, wire and razor shock, Create Additions tesla coil, SecurityCraft electricity and taser, lightning, Create: Power Grid wires and zapper.",
   "values": [
     "ieTesla",
     "ieTeslaPrimary",
@@ -8,6 +8,9 @@
     "tesla_coil",
     "securitycraft.electricity",
     "securitycraft.taser",
-    "lightningBolt"
+    "lightningBolt",
+    "electrocution",
+    "live_wire_cutting",
+    "zap"
   ]
 }

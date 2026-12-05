@@ -45,6 +45,7 @@ public final class CommonConfig {
 	public static final Tooltips TOOLTIPS;
 	public static final Privacy PRIVACY;
 	public static final BrainFreezeConfig BRAIN_FREEZE;
+	public static final ShockedConfig SHOCKED;
 
 	static {
 		ForgeConfigSpec.Builder builder = new ForgeConfigSpec.Builder();
@@ -77,6 +78,8 @@ public final class CommonConfig {
 		PRIVACY = new Privacy(builder);
 		// [brain_freeze]: cold foods eaten close together (effect/BrainFreeze, TODO sweets #9, feature_writeup/smoothies.md 3)
 		BRAIN_FREEZE = new BrainFreezeConfig(builder);
+		// [shocked]: the Shocked effect and its sources (effect/Shocked, TODO effects #29 to #31)
+		SHOCKED = new ShockedConfig(builder);
 		// [dragon_gear], [air_brake], [stepstool], [crafting], [armor_enchantability], [shields], [bonemeal_charm],
 		// [bottled_air], [backpackSkins]: creativeequipment-common.toml (Creative Equipment)
 		COMMON_SPEC = builder.build();
@@ -522,6 +525,35 @@ public final class CommonConfig {
 			).defineList("lengths", List.of(5, 8, 11, 14, 20), o -> o instanceof Integer n && n > 0 && n <= 3600);
 
 			b.pop(); // brain_freeze
+		}
+	}
+
+	/** The Shocked effect ({@code effect/Shocked}, TODO effects #29 to #31). Read live. */
+	public static final class ShockedConfig {
+		public final ForgeConfigSpec.IntValue lightningSeconds;
+		public final ForgeConfigSpec.IntValue revolverSeconds;
+		public final ForgeConfigSpec.IntValue wireSeconds;
+		public final ForgeConfigSpec.DoubleValue contactPush;
+		public final ForgeConfigSpec.DoubleValue wirePush;
+		public final ForgeConfigSpec.BooleanValue useItemsWhenShocked;
+		public final ForgeConfigSpec.ConfigValue<List<? extends Double>> usesPerSecond;
+
+		private ShockedConfig(ForgeConfigSpec.Builder b) {
+			b.comment("Shocked: how long each source lasts, the push of a shocked mob or player, random item use.").push("shocked");
+
+			lightningSeconds = b.comment("Seconds of Shocked III from a lightning strike.").defineInRange("lightningSeconds", 5, 0, 600);
+			revolverSeconds = b.comment("Seconds of Shocked II from a revolver with Amplifier Electron Tubes.").defineInRange("revolverSeconds", 3, 0, 600);
+			wireSeconds = b.comment("Seconds of Shocked from a live wire (the level follows the wire).").defineInRange("wireSeconds", 2, 0, 600);
+			contactPush = b.comment("Push when something touches a shocked mob or player.").defineInRange("contactPush", 0.2, 0.0, 4.0);
+			wirePush = b.comment("Push of a live wire.").defineInRange("wirePush", 0.4, 0.0, 4.0);
+			useItemsWhenShocked = b.comment(
+					"Shocked players use and attack at random with the items in both hands. Never breaks or places a",
+					"block; while a container or inventory is open it only closes it."
+			).define("useItemsWhenShocked", false);
+			usesPerSecond = b.comment("Average random uses per second at Shocked I, II and III.")
+					.defineList("usesPerSecond", List.of(0.5, 1.0, 2.0), o -> o instanceof Number n && n.doubleValue() >= 0 && n.doubleValue() <= 20);
+
+			b.pop(); // shocked
 		}
 	}
 }

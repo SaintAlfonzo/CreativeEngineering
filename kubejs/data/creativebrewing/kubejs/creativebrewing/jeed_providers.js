@@ -91,6 +91,7 @@ global.CB.recipes(() => {
 	add('immersiveengineering:slippery', [i.lubricant_bucket, i.chemthrower])
 	add('immersiveengineering:sticky', [i.phenolic_resin_bucket, i.chemthrower])
 	add('immersiveengineering:stunned', [i.railgun, i.tesla_coil])            // endermen
+	if (ef.shocked) add(ef.shocked, [i.createaddition_tesla_coil, i.toolupgrade_revolver_electro])
 	add('immersivepetroleum:anti_fire', [i.speedboat, i.upgrade_reinforced_hull])
 	add('monobank:thief', i.monobank)
 	add(ef.slipping, i.bananarrow)

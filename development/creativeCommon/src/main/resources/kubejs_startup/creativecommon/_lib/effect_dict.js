@@ -63,6 +63,8 @@ ef.brightening = 'fruitsdelight:brightening';
 ef.appetizing = 'fruitsdelight:appetizing';
 // Brain freeze (TODO sweets #9): Creative Common's own, registered in effects/brain_freeze.js
 ef.brain_freeze = 'creativecommon:brain_freeze';
+// Shocked (TODO effects #29): Creative Common's own, registered in Java (effect/Shocked)
+ef.shocked = 'creativecommon:shocked';
 
 // ############################## Keys added by tools/literal_id_swap.py ##############################
 // Ids used two or more times as literals in scripts (plan_rules_fixes.md section 7).

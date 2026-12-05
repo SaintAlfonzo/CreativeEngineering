@@ -16,6 +16,8 @@
   "effect.creativecommon.wither_immunity.description": "Wither cannot be applied, and a Wither already present deals no damage.",
   "effect.creativecommon.brain_freeze": "Brain Freeze",
   "effect.creativecommon.brain_freeze.description": "Frozen as if in powdered snow: the frost overlay, slower movement and freeze damage while it lasts. Cold foods eaten within a minute of each other can cause it; each one raises the chance, and a hit resets it.",
+  "effect.creativecommon.shocked": "Shocked",
+  "effect.creativecommon.shocked.description": "No walking or crouching at I, no looking around or switching items at II, no item use at III. Items in an open inventory cannot be moved. One level weaker in the air. Comes from lightning, live wires, Tesla coils, revolvers with Amplifier Electron Tubes and touching something shocked.",
   "message.creativecommon.brain_freeze": "Brain freeze!",
   "item.minecraft.lingering_potion.effect.magic_resistance": "Lingering Potion of Magic Resistance",
   "item.minecraft.lingering_potion.effect.long_magic_resistance": "Lingering Potion of Magic Resistance",

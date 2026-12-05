@@ -4580,6 +4580,7 @@ i.armor_faraday_chest = 'immersiveengineering:armor_faraday_chest';
 i.armor_faraday_feet = 'immersiveengineering:armor_faraday_feet';
 i.armor_faraday_head = 'immersiveengineering:armor_faraday_head';
 i.armor_faraday_legs = 'immersiveengineering:armor_faraday_legs';
+i.t_faraday_armor = '#creativecommon:faraday_armor';  // a full set blocks every electric source (Common effect/Shocked)
 i.armor_piercing = 'immersiveengineering:armor_piercing';
 i.armor_steel_chest = 'immersiveengineering:armor_steel_chest';
 i.armor_steel_feet = 'immersiveengineering:armor_steel_feet';

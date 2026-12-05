@@ -12,11 +12,13 @@ public final class CommonClientConfig {
 	public static final ForgeConfigSpec CLIENT_SPEC;
 	public static final LoadingTips LOADING_TIPS;
 	public static final Privacy PRIVACY;
+	public static final ShockedView SHOCKED;
 
 	static {
 		ForgeConfigSpec.Builder builder = new ForgeConfigSpec.Builder();
 		LOADING_TIPS = new LoadingTips(builder);
 		PRIVACY = new Privacy(builder);
+		SHOCKED = new ShockedView(builder);
 		CLIENT_SPEC = builder.build();
 	}
 
@@ -60,6 +62,18 @@ public final class CommonClientConfig {
 			).define("blockMojangReporting", true);
 
 			b.pop(); // privacy
+		}
+	}
+
+	/** Shocked's zoom ({@code client.ShockedClient}, TODO effects #29). */
+	public static final class ShockedView {
+		public final ForgeConfigSpec.ConfigValue<java.util.List<? extends Double>> zoom;
+
+		private ShockedView(ForgeConfigSpec.Builder b) {
+			b.comment("Shocked effect, visual only.").push("shocked");
+			zoom = b.comment("Field of view multiplier at Shocked I, II and III (1.0 = no zoom).")
+					.defineList("zoom", java.util.List.of(0.85, 0.7, 0.55), o -> o instanceof Number n && n.doubleValue() >= 0.1 && n.doubleValue() <= 1);
+			b.pop(); // shocked
 		}
 	}
 }

@@ -82,7 +82,9 @@
     "SteadyBlockTriggersMixin",
     "SteadyDripleafMixin",
     "SteadyWeightedPlateMixin",
-    "LeafPiercingTrailMixin"
+    "LeafPiercingTrailMixin",
+    "MobShockedMixin",
+    "ServerGamePacketListenerShockedMixin"
   ],
   "client": [
     "KubeJSClientResourceScriptsMixin",
@@ -99,6 +101,8 @@
     "ChatOpenArmMixin",
     "ChatOpenCharDropMixin",
     "EffectColumnsMixin",
+    "EntityTurnShockedMixin",
+    "MultiPlayerGameModeShockedMixin",
     "MojangUserApiOfflineMixin",
     "ProfileKeyNoSigningMixin",
     "ChatNotSecureTagMixin",

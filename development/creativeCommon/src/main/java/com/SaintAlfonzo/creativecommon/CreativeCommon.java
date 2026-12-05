@@ -90,6 +90,11 @@ public class CreativeCommon
 		MinecraftForge.EVENT_BUS.register(com.SaintAlfonzo.creativecommon.effect.WitherImmunityEffect.class);
 		// Brain freeze (the MobEffect is KubeJS, effects/brain_freeze.js; [brain_freeze]; TODO sweets #9)
 		MinecraftForge.EVENT_BUS.register(com.SaintAlfonzo.creativecommon.effect.BrainFreeze.class);
+		// Shocked (the MobEffect is Java, effect/Shocked; [shocked]; TODO effects #29 to #31)
+		com.SaintAlfonzo.creativecommon.effect.Shocked.register(modEventBus);
+		MinecraftForge.EVENT_BUS.register(com.SaintAlfonzo.creativecommon.effect.Shocked.class);
+		com.SaintAlfonzo.creativecommon.effect.ShockedUse.register();
+		MinecraftForge.EVENT_BUS.register(com.SaintAlfonzo.creativecommon.effect.ShockedUse.class);
 		MinecraftForge.EVENT_BUS.register(com.SaintAlfonzo.creativecommon.effect.PhantomBaneRules.class);
 		// Raspberry Pie ladder effects (food-tuning #51, #57): Steady's slip immunity, Emptiness's parts
 		MinecraftForge.EVENT_BUS.register(com.SaintAlfonzo.creativecommon.effect.SteadyRules.class);
@@ -217,6 +222,7 @@ public class CreativeCommon
 			// the oven screen: Creative Delight.
 			MinecraftForge.EVENT_BUS.register(com.SaintAlfonzo.creativecommon.trader.client.TradeSyncClient.class);
 			MinecraftForge.EVENT_BUS.register(com.SaintAlfonzo.creativecommon.client.PermanentEffectsEvents.class);
+			MinecraftForge.EVENT_BUS.register(com.SaintAlfonzo.creativecommon.client.ShockedClient.class);
 			com.SaintAlfonzo.creativecommon.client.PerfLoadClient.register();
 			com.SaintAlfonzo.creativecommon.client.PerfFramesClient.register();
 		}

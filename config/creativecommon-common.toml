@@ -112,7 +112,7 @@
 	#visibility. Covers foods, potions, blocks, commands and mob code (LivingEntity#addEffect), and
 	#Fruits Delight's jam / jelly effect lines. Food tooltips are swapped by KubeJS
 	#(global.foodEffectSwaps). Empty by default. Server side, read live.
-	remap = ["neapolitan:agility=vinery:climbing_effect", "fruitsdelight:chorus=vinery:teleport", "quark:resilience=alexsmobs:knockback_resistance"]
+	remap = ["neapolitan:agility=vinery:climbing_effect", "fruitsdelight:chorus=vinery:teleport", "quark:resilience=alexsmobs:knockback_resistance", "createaddition:shocking=creativecommon:shocked"]
 	#Effects that are never applied (LivingEntity#addEffect refuses them). Their brews are removed
 	#by KubeJS (the potion scripts). Server side, read live.
 	removed = ["upgrade_aquatic:restfulness", "upgrade_aquatic:insomnia", "alexsmobs:power_down", "alexsmobs:fear"]

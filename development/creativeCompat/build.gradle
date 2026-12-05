@@ -21,6 +21,8 @@ dependencies {
 	// Common APIs this jar calls (swap/ConfigRename, campfire/CampfireRainInfo, compat/JarContents, surface/LeafPileSlow,
 	// util/BurnBursts, compat/jei/world/WorldRows).
 	compileOnly project(':creativeCommon')
+	// Create: Power Grid's port: the target of PowerGridWirePushMixin
+	compileOnly project(':backportedPowerGrid')
 	// The mods the tweaks target: the pack's jars, shared with Creative Common (git-ignored libs/, SRG-named).
 	compileOnly fileTree(dir: rootProject.file('development/creativeCommon/libs'), include: '*.jar')
 }
