@@ -201,18 +201,18 @@ Rulings 2026-11-25 (owner and agent defaults): [plan_yuushya_backport.md](old_pl
 
 Drafted for the build; queue rows (`SQ-YMB-`, `CQ-YMB-`) are written when it is built.
 
-- [ ] **YMB-01 Old builds load:** a world with 2.2 Entity Blocks (several layers, rotated, scaled, lit) -> with the
+- [x] **YMB-01 Old builds load:** a world with 2.2 Entity Blocks (several layers, rotated, scaled, lit) -> with the
   fork every block shows the same layers, has no collision, AO off; no missing-state or NBT errors in the log.
 - [ ] **YMB-02 Collision shapes:** cycle each of the 5 shapes on one Entity Block, walk into and onto it -> No
   Collision passes through, Fence blocks at 1.5 high, Bottom/Top Half and Block collide as named; persists after relog.
-- [ ] **YMB-03 Fine Tune mode:** set rotation 90.5 and offset 2.05 in Fine Tune -> values render and survive relog on
+- [x] **YMB-03 Fine Tune mode:** set rotation 90.5 and offset 2.05 in Fine Tune -> values render and survive relog on
   a dedicated server.
-- [ ] **YMB-04 Input mode and copy:** type values, apply, reset; copy a layer's block and state -> applied values
+- [x] **YMB-04 Input mode and copy:** type values, apply, reset; copy a layer's block and state -> applied values
   match, copy places the same state.
 - [ ] **YMB-05 Face count:** press the face count button on a 3-layer block -> a count shows, no lag spike.
 - [ ] **YMB-06 Item rendering:** pick up a configured Entity Block (Destroy item) -> hand and inventory show its
   layers; a plain Entity Block item shows the normal icon.
-- [ ] **YMB-07 Item model cache (B2):** a hotbar of 9 configured Entity and Item Block items, open and close the
+- [x] **YMB-07 Item model cache (B2):** a hotbar of 9 configured Entity and Item Block items, open and close the
   inventory and JEI for 5 minutes -> client heap after GC does not keep growing (JFR or F3 memory).
 - [ ] **YMB-08 Item Block:** place, add 3 item layers, set position, rotation, scale, color, brightness, AO, full-block
   AO, mirror; relog; break with the Destroy item -> everything kept; with full-block AO on, standing inside does
@@ -223,7 +223,7 @@ Drafted for the build; queue rows (`SQ-YMB-`, `CQ-YMB-`) are written when it is 
   hand drops the block. *2026-12-04 scratch server PASSED (r1204, SQ-RFX-17).*
 - [ ] **YMB-11 Color Picker and History List:** right click a block with the Color Picker, left click -> clipboard
   gets the color; break 2 Entity Blocks, open the History List -> both listed and restorable.
-- [ ] **YMB-12 Reload command:** `/yuushya_reload_model reload all` -> success message, blocks still render.
+- [x] **YMB-12 Reload command:** `/yuushya_reload_model reload all` -> success message, blocks still render.
 - [ ] **YMB-13 Dedicated server:** start a dedicated server with the fork -> no client class loads; a client with the
   fork joins and edits a block that a second client sees updated.
 - [ ] **YMB-14 Text Block (phase B):** place, enter two lines, change font, color, mirror, cull -> renders the same

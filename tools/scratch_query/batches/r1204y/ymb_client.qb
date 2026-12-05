@@ -1,0 +1,217 @@
+# Run r1204y: Yuushya Modelling backport phase A, rows of a client joined to the run's own dedicated server
+# (feature_writeup/yuushya_modelling.md section 3). Widget index: six per slider (slider, -, +, box, cancel, apply), order
+# scale, pos x y z, rot x y z, brightness.
+@@section 1
+@@title Yuushya Modelling backport, client rows
+@@date 2026-12-04
+@@table
+
+## YMB-03 | Entity Block screen: Fine Tune steps and typed values reach the dedicated server
+@group client
+@commands Open the screen with the GUI Terminal; Fine Tune +; Input 90.5 rotation, 2.05 offset
+@pass Server block entity holds 90.5 and 2.05 (the screen sends its edits when it closes)
+@fails TransformComponent, TransformDataPacket
+> setblock 40 -60 40 yuushya:showblock{ControlSlot:0b,Blocks:[{Slot:0b,ShowPos:[0.0d,0.0d,0.0d],ShowRotation:[0.0f,0.0f,0.0f],ShowScales:[1.0f,1.0f,1.0f],BlockState:{Name:"minecraft:oak_log",Properties:{axis:"y"}},isShown:1b}]}
+> item replace entity @s weapon.mainhand with yuushya:gui_item
+do {"look": {"from": "40 -58 37", "at": "40 -60 40"}}
+do {"wait": 20}
+do {"use": "block"}
+do {"assert_screen": "ShowBlockScreen"}
+do {"click_widget": "Mode:Incremental"}
+do {"click_widget": 26}
+> data get block 40 -60 40 Blocks[0].ShowRotation
+do {"click_widget": "Mode:Fine Tune"}
+do {"type_into": {"class": "EditBox", "n": 4}, "text": "90.5", "clear": true}
+do {"click_widget": 29}
+do {"type_into": {"class": "EditBox", "n": 1}, "text": "2.05", "clear": true}
+do {"click_widget": 11}
+do {"screen": "close"}
+do {"wait": 20}
+> data get block 40 -60 40 Blocks[0]
+do {"wait": 10}
+expect ShowPos: \[2\.05
+expect ShowRotation: \[90\.5f
+
+## YMB-12 | Reload command answers and the client survives
+@group client
+@commands /yuushya_reload_model reload all
+@pass Success message
+@fails ReloadModelPacket
+> yuushya_reload_model reload all
+waitlog Modellings reloaded successfully 20
+do {"wait": 40}
+reject \[.*ERROR\].*yuushya
+
+## YMB-04 | Input mode: cancel restores the value; share code copies a build to another block
+@group client
+@commands Input mode, type a value, press cancel; copy the share code, apply it in a second Entity Block
+@pass Cancelled value not stored; the second block holds the first one's layer
+@fails TransformComponent, ShareUtils
+> setblock 50 -60 40 yuushya:showblock{ControlSlot:0b,Blocks:[{Slot:0b,ShowPos:[0.0d,0.0d,0.0d],ShowRotation:[0.0f,45.0f,0.0f],ShowScales:[1.0f,1.0f,1.0f],BlockState:{Name:"minecraft:oak_log",Properties:{axis:"y"}},isShown:1b}]}
+> setblock 54 -60 40 yuushya:showblock
+> item replace entity @s weapon.mainhand with yuushya:gui_item
+do {"look": {"from": "50 -58 37", "at": "50 -60 40"}}
+do {"wait": 20}
+do {"use": "block"}
+do {"click_widget": "Mode:Incremental"}
+do {"click_widget": "Mode:Fine Tune"}
+do {"type_into": {"class": "EditBox", "n": 1}, "text": "3.5", "clear": true}
+do {"click_widget": 10}
+do {"click_widget": "↑"}
+do {"screen": "close"}
+do {"look": {"from": "54 -58 37", "at": "54 -60 40"}}
+do {"wait": 20}
+do {"use": "block"}
+do {"click_widget": "↓"}
+do {"wait": 10}
+do {"screen": "close"}
+do {"wait": 20}
+> data get block 50 -60 40 Blocks[0].ShowPos
+> data get block 54 -60 40 Blocks[0]
+do {"wait": 10}
+expect 50, -60, 40 has the following block data: \[0\.0d, 0\.0d, 0\.0d\]
+expect 54, -60, 40 has .*ShowRotation: \[0\.0f, 45\.0f
+
+## YMB-06 | A configured Entity Block item keeps its layers; its icon in the hotbar
+@group client
+@commands Left-click with the Destroy item, read the dropped item, shot of the hotbar
+@pass The drop holds the layer; LOOK: the hotbar item shows an oak log, the second a plain Entity Block icon
+@fails DestroyItem, ShowBlock item model
+do {"macro": "clean_shot"}
+> setblock 58 -60 40 yuushya:showblock{ControlSlot:0b,Blocks:[{Slot:0b,ShowPos:[0.0d,0.0d,0.0d],ShowRotation:[0.0f,45.0f,0.0f],ShowScales:[1.0f,1.0f,1.0f],BlockState:{Name:"minecraft:oak_log",Properties:{axis:"y"}},isShown:1b}]}
+> item replace entity @s weapon.mainhand with yuushya:destroy_item
+do {"look": {"from": "58 -58 37", "at": "58 -60 40"}}
+do {"wait": 20}
+do {"attack": true}
+do {"wait": 10}
+> data get entity @e[type=item,sort=nearest,limit=1] Item
+do {"wait": 5}
+expect showblock.*oak_log|oak_log.*showblock
+> item replace entity @s hotbar.0 with yuushya:showblock{BlockEntityTag:{ControlSlot:0b,Blocks:[{Slot:0b,ShowPos:[0.0d,0.0d,0.0d],ShowRotation:[0.0f,45.0f,0.0f],ShowScales:[1.0f,1.0f,1.0f],BlockState:{Name:"minecraft:oak_log",Properties:{axis:"y"}},isShown:1b}]}}
+> item replace entity @s hotbar.1 with yuushya:showblock
+do {"slot": 0}
+do {"wait": 20}
+shot hotbar
+do {"macro": "clean_shot_end"}
+
+## YMB-08 | Item Block screen: layers, color, AO and full-block reach the server
+@group client
+@commands Add and copy a layer, color, AO, full block; read the server
+@pass Three layers, red color, enable_ao and full_block on
+@fails ItemBlockScreen, TransformDataOncePacket, UpdateAOPacket
+do {"macro": "clean_shot"}
+> setblock 62 -60 40 minecraft:air
+> setblock 62 -60 40 yuushya:itemblock{ControlSlot:0b,Blocks:[{Slot:0b,ShowPos:[0.0d,0.0d,0.0d],ShowRotation:[0.0d,0.0d,0.0d],ShowScales:[1.0d,1.0d,1.0d],ItemStack:{id:"minecraft:diamond",Count:1b},Color:-1,isShown:1b,enableBlock:0b}]}
+> item replace entity @s weapon.mainhand with yuushya:gui_item
+> item replace entity @s weapon.offhand with minecraft:emerald
+do {"look": {"from": "62 -58 37", "at": "62 -60 40"}}
+do {"wait": 20}
+do {"use": "block"}
+do {"assert_screen": "ItemBlockScreen"}
+do {"click_widget": 70}
+do {"wait": 10}
+do {"click_widget": "⧉"}
+do {"wait": 10}
+do {"click_widget": "☀"}
+do {"wait": 10}
+do {"click_widget": "□"}
+do {"wait": 10}
+do {"screen": "close"}
+do {"wait": 20}
+do {"use": "block"}
+do {"click_widget": "Mode:Incremental"}
+do {"click_widget": "Mode:Fine Tune"}
+do {"click_widget": "Mode:Input"}
+do {"type_into": {"class": "EditBox", "n": 11}, "text": "#FF0000", "clear": true}
+do {"click": {"x": 630, "y": 200}}
+do {"wait": 10}
+shot color_mode
+do {"screen": "close"}
+do {"wait": 20}
+> data get block 62 -60 40
+> execute if block 62 -60 40 yuushya:itemblock[enable_ao=true,full_block=true] run say ymb ao and full on
+do {"wait": 10}
+expect 62, -60, 40 has .*Slot: 2b
+expect ymb ao and full on
+expect 62, -60, 40 has .*Color: 16711680
+shot placed
+do {"macro": "clean_shot_end"}
+
+## YMB-11 | Color Picker stores a color; History List restores a removed Entity Block
+@group client
+@commands Right-click with the Color Picker; remove an Entity Block, open the History List, pick the first build
+@pass ColorData tooltip line; the result slot holds an Entity Block with the removed layer
+@fails ColorPickerClient, HistoryMenu, TransformDataListPacket
+> setblock 66 -60 40 yuushya:showblock{ControlSlot:0b,Blocks:[{Slot:0b,ShowPos:[0.0d,0.0d,0.0d],ShowRotation:[0.0f,45.0f,0.0f],ShowScales:[1.0f,1.0f,1.0f],BlockState:{Name:"minecraft:oak_log",Properties:{axis:"y"}},isShown:1b}]}
+> item replace entity @s weapon.mainhand with yuushya:color_picker_item
+do {"look": {"from": "66 -58 37", "at": "66 -60 40"}}
+do {"wait": 20}
+do {"use": "block"}
+do {"tooltip_text": "held"}
+expect tooltip_text .*#FF[0-9A-F]{6}
+> setblock 66 -60 40 minecraft:air
+> item replace entity @s weapon.mainhand with yuushya:history_item
+> item replace entity @s weapon.offhand with yuushya:showblock
+do {"wait": 20}
+do {"use": "item"}
+do {"wait": 20}
+do {"assert_screen": "HistoryScreen"}
+shot history
+do {"click": {"x": 292, "y": 120}}
+do {"wait": 20}
+do {"slot_item": 1}
+expect slot_item 1 yuushya:showblock .*oak_log
+do {"screen": "close"}
+
+## YMB-05 | Face count button
+@group client
+@commands Open the Entity Block screen, press the face count button
+@pass Count shown; LOOK: a number near the button
+@fails ShowBlockScreen.calculateFaces
+> setblock 70 -60 40 yuushya:showblock{ControlSlot:0b,Blocks:[{Slot:0b,ShowPos:[0.0d,0.0d,0.0d],ShowRotation:[0.0f,45.0f,0.0f],ShowScales:[1.0f,1.0f,1.0f],BlockState:{Name:"minecraft:oak_log",Properties:{axis:"y"}},isShown:1b}]}
+> item replace entity @s weapon.mainhand with yuushya:gui_item
+do {"look": {"from": "70 -58 37", "at": "70 -60 40"}}
+do {"wait": 20}
+do {"use": "block"}
+do {"click_widget": "Σ"}
+do {"wait": 10}
+shot facecount
+do {"screen": "close"}
+reject \[.*ERROR\].*yuushya
+
+## YMB-07 | Item model cache stays bounded (B2)
+@group client
+@commands Nine configured Entity Block items; inventory opened and closed 40 times; live count of the baked item wrappers before and after a GC
+@pass The live count after the reopenings is no higher than before plus 9
+@fails ItemModelCache
+> item replace entity @s hotbar.0 with yuushya:showblock{BlockEntityTag:{Blocks:[{Slot:0b,ShowPos:[0.0d,0.0d,0.0d],ShowRotation:[0.0f,0.0f,0.0f],ShowScales:[1.0f,1.0f,1.0f],BlockState:{Name:"minecraft:oak_log"},isShown:1b}]}}
+> item replace entity @s hotbar.1 with yuushya:showblock{BlockEntityTag:{Blocks:[{Slot:0b,ShowPos:[0.0d,0.0d,0.0d],ShowRotation:[0.0f,10.0f,0.0f],ShowScales:[1.0f,1.0f,1.0f],BlockState:{Name:"minecraft:oak_log"},isShown:1b}]}}
+> item replace entity @s hotbar.2 with yuushya:showblock{BlockEntityTag:{Blocks:[{Slot:0b,ShowPos:[0.0d,0.0d,0.0d],ShowRotation:[0.0f,20.0f,0.0f],ShowScales:[1.0f,1.0f,1.0f],BlockState:{Name:"minecraft:oak_log"},isShown:1b}]}}
+> item replace entity @s hotbar.3 with yuushya:showblock{BlockEntityTag:{Blocks:[{Slot:0b,ShowPos:[0.0d,0.0d,0.0d],ShowRotation:[0.0f,30.0f,0.0f],ShowScales:[1.0f,1.0f,1.0f],BlockState:{Name:"minecraft:oak_log"},isShown:1b}]}}
+> item replace entity @s hotbar.4 with yuushya:showblock{BlockEntityTag:{Blocks:[{Slot:0b,ShowPos:[0.0d,0.0d,0.0d],ShowRotation:[0.0f,40.0f,0.0f],ShowScales:[1.0f,1.0f,1.0f],BlockState:{Name:"minecraft:oak_log"},isShown:1b}]}}
+> item replace entity @s hotbar.5 with yuushya:showblock{BlockEntityTag:{Blocks:[{Slot:0b,ShowPos:[0.0d,0.0d,0.0d],ShowRotation:[0.0f,50.0f,0.0f],ShowScales:[1.0f,1.0f,1.0f],BlockState:{Name:"minecraft:oak_log"},isShown:1b}]}}
+> item replace entity @s hotbar.6 with yuushya:showblock{BlockEntityTag:{Blocks:[{Slot:0b,ShowPos:[0.0d,0.0d,0.0d],ShowRotation:[0.0f,60.0f,0.0f],ShowScales:[1.0f,1.0f,1.0f],BlockState:{Name:"minecraft:oak_log"},isShown:1b}]}}
+> item replace entity @s hotbar.7 with yuushya:showblock{BlockEntityTag:{Blocks:[{Slot:0b,ShowPos:[0.0d,0.0d,0.0d],ShowRotation:[0.0f,70.0f,0.0f],ShowScales:[1.0f,1.0f,1.0f],BlockState:{Name:"minecraft:oak_log"},isShown:1b}]}}
+> item replace entity @s hotbar.8 with yuushya:showblock{BlockEntityTag:{Blocks:[{Slot:0b,ShowPos:[0.0d,0.0d,0.0d],ShowRotation:[0.0f,80.0f,0.0f],ShowScales:[1.0f,1.0f,1.0f],BlockState:{Name:"minecraft:oak_log"},isShown:1b}]}}
+do {"wait": 20}
+do {"screen": "inventory"}
+do {"wait": 10}
+do {"screen": "close"}
+shell P=$(cat cdev_channel/pid); jcmd $P GC.run >/dev/null; jcmd $P GC.class_histogram | grep -E "yuushya" | head -12 > $INST/perf/runs/r1204y/hist1.txt; cat $INST/perf/runs/r1204y/hist1.txt
+repeat 40
+do {"screen": "inventory"}
+do {"wait": 5}
+do {"screen": "close"}
+end
+shell P=$(cat cdev_channel/pid); jcmd $P GC.run >/dev/null; jcmd $P GC.class_histogram | grep -E "yuushya" | head -12 > $INST/perf/runs/r1204y/hist2.txt; cat $INST/perf/runs/r1204y/hist2.txt
+look compare hist1.txt and hist2.txt
+
+## YMB-09 | Primitives: JEI lists them
+@group client
+@commands JEI search @yuushya primitive names
+@pass 32 primitive items listed
+@fails GroupRegistry, lang
+do {"screen": "inventory"}
+do {"jei_search": "@yuushya"}
+do {"screen": "close"}
+look item count of the search

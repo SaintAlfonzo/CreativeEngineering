@@ -1,0 +1,107 @@
+# Run r1204y: Yuushya Modelling backport phase A, dedicated server rows (feature_writeup/yuushya_modelling.md section 3).
+# Format: qrun.py and qrows.py docstrings.
+
+@@section 1
+@@title Yuushya Modelling backport, server rows
+@@date 2026-12-04
+@@jars backportedyuushyamodelling
+@@prep difficulty=normal spawn-monsters=false spawn-animals=false spawn-npcs=false
+
+## YMB-13 | Dedicated server boots with the fork, no client class loads
+@group A
+@commands Boot log of the dedicated server
+@pass Fork loaded; no class of the fork loads for the wrong side; no Yuushya error
+@fails A common class names a client class (YuushyaClientNeoForge, ClientMethod)
+> list
+waitlog players online 20
+bootreject (invalid dist DEDICATED_SERVER|NoClassDefFoundError).*yuushya
+bootreject \[.*(ERROR|FATAL)\].*yuushya
+
+## YMB-02 | Collision shapes: an armor stand rests on each shape as named, and the shape survives a restart
+@group A
+@commands Five Entity Blocks, one per shape, an armor stand dropped on each; restart; read the states
+@pass No Collision -60, Fence -58.5, Bottom Half -59.5, Top Half and Block -59; same states after the restart
+@fails BlockShape / AbstractTransformBlock.getCollisionShape
+> forceload add 3200 3200 3215 3215
+> setblock 3201 -60 3205 yuushya:showblock[shapes=none]
+> setblock 3204 -60 3205 yuushya:showblock[shapes=fence]
+> setblock 3207 -60 3205 yuushya:showblock[shapes=bottom_half]
+> setblock 3210 -60 3205 yuushya:showblock[shapes=top_half]
+> setblock 3213 -60 3205 yuushya:showblock[shapes=block]
+> summon minecraft:armor_stand 3201.5 -56 3205.5 {Tags:["ymbNone"]}
+> summon minecraft:armor_stand 3204.5 -56 3205.5 {Tags:["ymbFence"]}
+> summon minecraft:armor_stand 3207.5 -56 3205.5 {Tags:["ymbBottom"]}
+> summon minecraft:armor_stand 3210.5 -56 3205.5 {Tags:["ymbTop"]}
+> summon minecraft:armor_stand 3213.5 -56 3205.5 {Tags:["ymbBlock"]}
+sleep 4
+> data get entity @e[tag=ymbNone,limit=1] Pos[1]
+expect entity data: -60\.0d
+> data get entity @e[tag=ymbFence,limit=1] Pos[1]
+expect entity data: -58\.5d
+> data get entity @e[tag=ymbBottom,limit=1] Pos[1]
+expect entity data: -59\.5d
+> data get entity @e[tag=ymbTop,limit=1] Pos[1]
+> data get entity @e[tag=ymbBlock,limit=1] Pos[1]
+count entity data: -59\.0d == 2
+> save-all flush
+waitlog Saved the game 60
+restart
+> execute if block 3204 -60 3205 yuushya:showblock[shapes=fence] run say ymb fence kept
+> execute if block 3207 -60 3205 yuushya:showblock[shapes=bottom_half] run say ymb bottom kept
+> execute if block 3213 -60 3205 yuushya:showblock[shapes=block] run say ymb block kept
+expect ymb fence kept
+expect ymb bottom kept
+expect ymb block kept
+> kill @e[type=minecraft:armor_stand]
+
+## YMB-08 | Full-block flag on a dedicated server (B3): suffocation follows full_block
+@group A
+@commands Two Item Blocks with Block collision, full_block on and off, a spider inside each
+@pass The spider in the full_block one loses health; the other keeps 10
+@fails BlockBehaviourMixin not in the common mixin list
+> forceload add 3232 3232 3247 3247
+> setblock 3234 -60 3237 yuushya:itemblock[shapes=block,full_block=true]
+> setblock 3240 -60 3237 yuushya:itemblock[shapes=block,full_block=false]
+> summon minecraft:spider 3234.5 -60 3237.5 {NoAI:1b,NoGravity:1b,PersistenceRequired:1b,Health:10f,Tags:["ymbFull"]}
+> summon minecraft:spider 3240.5 -60 3237.5 {NoAI:1b,NoGravity:1b,PersistenceRequired:1b,Health:10f,Tags:["ymbOpen"]}
+sleep 3
+> execute if entity @e[tag=ymbOpen] run data get entity @e[tag=ymbOpen,limit=1] Health
+expect entity data: 10\.0f
+> execute unless entity @e[tag=ymbFull] run say ymb full died
+> execute if entity @e[tag=ymbFull] run data get entity @e[tag=ymbFull,limit=1] Health
+expect (ymb full died|entity data: [0-9]\.[0-9]+f)
+> kill @e[type=minecraft:spider]
+
+## YMB-01 | A build saved by 2.2.0 loads in the fork with its layers, no collision, AO off
+@group A
+@commands Restart on the 2.2.0 jar with a new world (ymbold), place a two-layer Entity Block, save; restart on the fork; read block entity and state
+@pass Same layers, positions, rotations; shapes none, enable_ao and full_block false; no Yuushya error
+@fails (2.2.0 throws on /setblock: its updateShape reads the block entity before it exists, so a fake player places it) TransformBlockData NBT keys, blockstate defaults
+> save-all flush
+waitlog Saved the game 60
+edit sed -i 's/^level-name=.*/level-name=ymbold/' server.properties
+edit mkdir -p "$OUT/ymb_jars" && mv mods/backportedYuushyaModelling-*.jar "$OUT/ymb_jars/" && cp "$INST/development/backportedYuushyaModelling/jar_archive/displaced/yuushya-modelling-1.19.2-forge-2.2.0.jar" mods/
+restart
+> forceload add 3264 3264 3279 3279
+sleep 5
+> cdevtest use 3266 -61 3269 held=yuushya:showblock face=up
+> execute if block 3266 -60 3269 yuushya:showblock run say ymb placed by hand
+expect ymb placed by hand
+> data get block 3266 -60 3269
+> data merge block 3266 -60 3269 {ControlSlot:1b,Blocks:[{Slot:0b,ShowPos:[1.0d,2.0d,3.0d],ShowRotation:[22.5f,45.0f,0.0f],ShowScales:[1.0f,1.0f,1.0f],BlockState:{Name:"minecraft:oak_log",Properties:{axis:"x"}},isShown:1b},{Slot:1b,ShowPos:[0.0d,8.0d,0.0d],ShowRotation:[0.0f,90.0f,0.0f],ShowScales:[0.5f,0.5f,0.5f],BlockState:{Name:"minecraft:glass"},isShown:1b}]}
+> data get block 3266 -60 3269 Blocks
+expect oak_log.*glass
+> save-all flush
+waitlog Saved the game 60
+edit rm -f mods/yuushya-modelling-*.jar && mv "$OUT"/ymb_jars/backportedYuushyaModelling-*.jar mods/
+restart
+> data get block 3266 -60 3269 Blocks[0]
+expect ShowPos: \[1\.0d, 2\.0d, 3\.0d\]
+expect ShowRotation: \[22\.5f, 45\.0f, 0\.0f\]
+expect axis: "x"
+> data get block 3266 -60 3269 Blocks[1]
+expect ShowScales: \[0\.5f, 0\.5f, 0\.5f\]
+expect Name: "minecraft:glass"
+> execute if block 3266 -60 3269 yuushya:showblock[lit=0,facing=south,shapes=none,enable_ao=false,full_block=false] run say ymb old state kept
+expect ymb old state kept
+bootreject \[.*(ERROR|FATAL)\].*yuushya

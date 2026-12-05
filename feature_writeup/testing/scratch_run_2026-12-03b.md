@@ -828,3 +828,28 @@ Perf summary: `perf/sessions/r1204w/summary.md`.
 1. Sky villages over high mountains are cut off at the build limit: cap their height, or keep them out of high mountain biomes?
 2. Should villages inside meta structures get crow nests on the roofs? `RoofNests.java` only accepts `#minecraft:village` (not proven).
 3. `crop_yields.md` says Fortune is stripped from 77 crop tables, the boot log says 71: which is right?
+
+## 7. Targeted run r1204y: Yuushya Modelling backport phase A (owner, 2026-12-04, chat)
+
+Owner request: run the phase A tests (YMB-01 to -13), fix what fails, then build phase B. Batches
+`tools/scratch_query/batches/r1204y/ymb_server.qb` and `ymb_client.qb`; results `perf/runs/r1204y/srv_res` and
+`cli_res`; jar `backportedYuushyaModelling-2.4.1-ce-19.2-02`, installed jars only (NOSWAP), superflat, no perf session.
+The client joined the run's own dedicated server (Power Grid dropped on both sides).
+
+| ID | Result | Evidence |
+|---|---|---|
+| YMB-01 | PASS | a world made and saved by 2.2.0 loads in the fork: two layers, positions, rotations, scales as saved; shapes none, AO and full block off |
+| YMB-02 | PARTIAL | shapes set by blockstate, not by the screen's button: an armor stand rests at the named height on all 5 shapes; three shapes read again after a restart |
+| YMB-03 | PASS | typed 90.5 rotation and 2.05 offset stored on the server (sent when the screen closes) |
+| YMB-04 | PASS | a cancelled value is not stored; the share code carries a layer to a second block |
+| YMB-05 | LOOK | button works; owner: shot YMB-05_facecount |
+| YMB-06 | LOOK | the drop keeps its layer; owner: shot YMB-06_hotbar |
+| YMB-07 | PASS | Entity Block items only: item wrapper count unchanged over 40 inventory reopenings |
+| YMB-08 | LOOK | added and copied layers, color, AO and full block reach the server; suffocation follows full_block on a dedicated server (B3); owner: shots YMB-08_color_mode, YMB-08_placed |
+| YMB-09 | PARTIAL | JEI lists all 55 items; placing a primitive into an Item Block was not run |
+| YMB-11 | LOOK | color stored; History List restores the layer; owner: shot YMB-11_history |
+| YMB-12 | PASS | success message, no client error |
+| YMB-13 | PARTIAL | the server boots without client classes, a client joins and edits; a second client was not run (one client JVM) |
+
+YMB-10 passed before (r1204). 2.2.0 throws on `/setblock` of its own block (its `updateShape` reads the block entity
+before it exists); the fork does not. Shots: `test_captures/judgement/qrun_cli_res/`.
