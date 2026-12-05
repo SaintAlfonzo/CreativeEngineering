@@ -130,10 +130,9 @@ Each phase gets its feature writeup, test list, queue rows and changelog bullets
 
 ## 4. Open items still waiting on the owner
 
-- S4: Faraday Gloves texture: pick from [glove_rubber_sheet.png](todo/glove_rubber_sheet.png) (Alex's Mobs falconry glove 7 is the only glove art in the pack; IE Faraday armor 9 to 12 as a palette base) and give the palette (untracked sheets, delete after the pick).
-- S5: insulated set source textures and rubber palette: sources on [metal_set_sheet.png](todo/metal_set_sheet.png) (Create Deco, Create, Dustrial Decor, IE sheetmetal) and rubber on glove_rubber_sheet.png (cells 1 to 6).
-- S6: pylon art pick from the preview sheet [todo/pylon_art_sheet.png](todo/pylon_art_sheet.png) (64 numbered candidates from IE, Create, Create Deco, Architect's Palette, Dustrial and Design Decor, Engineer's Decor, Twigs, Immersive Posts, Quark, AE2, others; untracked, delete after the pick).
-- S7: the audits of R58 (real-world LV, MV, HV) and R63 (block insulation and conduction by voltage).
+Art picks for S4 to S6 were made and built (section 6). Open: the questions in
+[plan_shocked_electrified_decisions.md](../plan_shocked_electrified_decisions.md) (SE-5, SE-13 to SE-23), from the S7
+audit in [energy_advanced.md](../energy_advanced.md) section 9.
 
 ## 5. TODO rows
 
@@ -161,3 +160,5 @@ S1 `effects #29`, S2 `effects #30`, S2b `effects #31`, S3 `electrified-blocks #1
 - 2026-12-04: S1 to S6 built (writeup [electrified_blocks.md](../electrified_blocks.md)); defaults the owner has not confirmed and the S7 physics review are in [plan_shocked_electrified_decisions.md](../plan_shocked_electrified_decisions.md). No test in game yet.
 - 2026-12-05: decisions prompts: R58 to R67 (SE-1 to SE-3, SE-6 to SE-12). SE-4 and SE-5 stay open.
 - 2026-12-05: SE-4 answered from the covering preview sheet (R68).
+- 2026-12-05: S7 audits done (R58 real voltage bands, R63 ground path by block) with a realism review of Power Grid and of
+  rulings R37, R38, R46, R48, R54, R64: energy_advanced.md section 9; questions SE-13 to SE-23. Section 4 refreshed.

@@ -168,8 +168,200 @@ Decision rule suggested for the owner: keep the mirror unless CQ-PWG-04 shows a 
 grid or SQ-PWG-08 shows server tick above 50 ms; otherwise the server-only setting (`clientMirror = false`, already in
 the port, H5) becomes the default.
 
-## 9. History
+## 9. Shock physics audit (S7, 2026-12-05)
 
+Research for TODO `electrified-blocks #5` ([plan_shocked_electrified.md](old_plans_need_execute/plan_shocked_electrified.md)
+S7): the audits asked by R58 (real-world LV, MV, HV) and R63 (which blocks insulate or conduct, by voltage), and a
+realism review of the rest of the shock and Power Grid physics. **Nothing here is ruled:** every proposal is a question in
+[plan_shocked_electrified_decisions.md](plan_shocked_electrified_decisions.md) (SE-5, SE-13 to SE-23).
+
+Sources: IEC 60479-1 (body impedance Table 1, current zones Figure 20), IEC 60038 and IEC 61140 (voltage bands), IEC
+60364-4-41 (insulating floors), IEEE 80 (foot resistance, touch and step), ASTM D120 / IEC 60903 (rubber glove classes);
+handbook resistivities (IACS). Values read from standard previews or secondary sources are marked "about"; the exact
+breakpoints of the IEC fibrillation curves at 1 s were not found in an open source.
+
+### 9.1 Real voltage bands (R58)
+
+| Band | AC | DC | Real use | Touch hazard |
+|---|---|---|---|---|
+| ELV | up to 50 V | up to 120 V | bells, LED strips, 12 to 48 V tools | treated as safe to touch (IEC 61140) |
+| LV | 50 V to 1 kV | 120 V to 1.5 kV | mains 120 / 230 / 400 V, motors | can kill; most electrocutions |
+| MV | 1 to 35 kV | | distribution 11, 13.8, 22, 33 kV | lethal; burns |
+| HV | above 35 kV | | transmission 66 to 765 kV | lethal; arcs across a gap without touching |
+
+(IEC itself calls everything above 1 kV "high voltage"; utilities use MV for 1 to 35 kV.)
+
+**Finding:** the pack's tier names sit one band below the real ones. Power Grid devices run at 12 to 260 V (real ELV and
+LV), and section 3's guess (LV 12 to 48 V, MV 120 to 260 V, HV above 500 V) names real ELV "LV" and real mains "MV".
+Immersive Engineering's own wires match the real names: copper household wire for LV, and aluminum plus steel (real
+ACSR overhead line) for HV. Power Grid's values are real volts, so its physics only works with the real names. Proposed:
+real IEC bands in advanced mode, and representative voltages for the IE tiers wherever a number is needed: LV 230 V, MV
+11 kV, HV 110 kV (SE-13). Gameplay result: as on a real grid, power is carried at MV or HV and stepped down to use.
+
+### 9.2 Current through the body -> Shocked and damage (R62, R65)
+
+Body impedance, hand to hand, dry, 50 % of people (IEC 60479-1 Table 1): 25 V 3250 ohm, 50 V about 2500, 100 V about
+1725, 225 to 230 V about 1225, about 1 kV and above about 1000 falling toward 750. IEEE 80 uses a flat 1000 ohm. Wet skin
+lowers the values at low voltage.
+
+Current zones (IEC 60479-1, AC 15 to 100 Hz, left hand to feet), and the proposed Shocked level (SE-13):
+
+| IEC zone | Current (long contact) | Effect | Proposed |
+|---|---|---|---|
+| 1 | under 0.5 mA | perception at most | nothing |
+| 2 | 0.5 mA to let-go (about 10 mA) | involuntary contraction, no harm | sparks only |
+| 3 | about 10 mA to curve c1 (about 40 to 60 mA at 1 s) | cannot let go, breathing hard | Shocked I |
+| 4 (c1 to c3) | about 50 mA to a few hundred mA | ventricular fibrillation 5 % to 50 % | Shocked II, damage |
+| 4 (above c3) | above about 200 mA | fibrillation likely; burns from about 1 A | Shocked III, damage |
+
+DC has no let-go clamping and higher thresholds (about 2 to 4 times); proposed: DC thresholds x2.4, the ratio of the ELV
+limits (120 V / 50 V).
+
+Proposed current path (advanced): `I = V / (Zbody(V) + Rfeet + Rshoes)`, with `Rfeet = 1.5 x rho` of the block underfoot
+(IEEE 80: one foot is a 0.08 m disc, `3 rho`; two feet in parallel). The source caps it: the shock cannot draw more power
+than the source has, `I <= sqrt(Pavailable / Z)`, which ties R55's energy per shock to the physics.
+
+Worked numbers, barefoot, dry skin:
+
+| Touch | On soil (rho 100) | On stone (rho 3000) | On dry planks |
+|---|---|---|---|
+| 50 V | 19 mA: I | 7 mA: none | none |
+| 120 V | 66 mA: II | 21 mA: I | none |
+| 230 V | 167 mA: II | 40 mA: I | none |
+| 400 V | about 350 mA: III | about 75 mA: II | none |
+| 11 kV (MV) | amps: III | about 2 A: III | none while dry |
+
+Damage (R62): Power Grid deals `I / 0.1 A` per hit above 0.1 A. Proposed: the same formula with the threshold at curve c1
+(0.05 A), so 230 V on soil deals about 3.3 per hit.
+
+### 9.3 Path to ground by block (R63)
+
+A side or bottom touch shocks only through a path to ground (R63). The block under the feet sets `Rfeet`. Classes
+(resistivity rho in ohm m; `Rfeet = 1.5 rho`):
+
+| Class | Blocks (proposed) | rho | Rfeet | LV 230 V | MV 11 kV | HV 110 kV |
+|---|---|---|---|---|---|---|
+| A wet ground | water, any waterlogged block, mud, clay, moist farmland, slime | 10 to 100 | 15 to 150 ohm | II | III | III |
+| B soil | dirt, grass, podzol, mycelium, rooted dirt, moss, soul soil, leaves and plants, magma (molten rock conducts) | 100 to 300 | 150 to 450 ohm | II | III | III |
+| C rock and masonry | stone family, cobblestone, deepslate, basalt, blackstone, netherrack, end stone, bedrock, bricks, concrete, terracotta, dry sand and gravel, coal block | 1000 to 10 000 (3000 as in IEEE 80's crushed rock) | about 4.5 kohm | I | III | III |
+| D poor conductors | ice, packed and blue ice, snow block, powder snow, snow layer | 1e5 to 1e7 | 150 kohm and up | none | II | III |
+| E insulators | wood (logs, planks, slabs, stairs, doors), wool, carpet, hay, glass, quartz, obsidian, amethyst, diamond and emerald blocks, the rubber insulated set | 1e9 and up dry | over 1 Gohm | none | none | none, unless wet |
+| M metal | metal blocks and shapes | about 0 | that of the block it rests on | passes through to the block below (bonded), as the grounding rod's scan |
+
+Voltage and weather rules (proposed):
+- **Wet:** rain on the entity, or a waterlogged block, turns E into C and halves `Zbody` below 100 V (IEC wet values).
+- **Thin layers** (carpet, snow layer, pressure plate) on top of another block: insulate at LV and MV, fail at HV.
+  Insulating floors are trusted in practice only up to 1 kV (IEC 60364-4-41: at least 50 kohm up to 500 V, 100 kohm above).
+- **Air gap:** dry air breaks down at about 3 kV per mm in a uniform field, but at a real electrode about 0.5 to 1 m per
+  100 kV. Proposed: at HV a live block shocks an entity within 1 block without touching it (a "flashover"); none at LV or MV.
+- **Footwear:** leather boots add about 100 kohm while dry (none when wet); metal boots add nothing; mobs are barefoot.
+- **Airborne:** no path to ground, so a one-point touch gives no current (advanced; R45's "one level lower" stays for basic).
+- **Redstone block:** not a real material; proposed as metal (the game's conductor), owner's call.
+
+### 9.4 Standing on top (R64 review)
+
+R64 keeps the basic rule because "the two feet see a potential difference". Numerically they do not: a copper row is a
+1 m2 conductor, so 0.3 m between the feet is about 5e-9 ohm, and even 1000 A gives about 5 microvolts. Thin iron bars (about
+4 cm2) give about 75 mV at 1000 A, still far under perception. Standing on a live row and touching nothing else is safe, as for a
+bird on a wire or a live-line worker bonded to the line. The real hazards are stepping on or off with one foot still on
+the ground (a step path, `Zbody + 6 rho`, IEEE 80), and touching anything at another potential. At MV and HV the body's
+own capacitance (about 100 to 200 pF) also gives a small zap when it first touches. Proposed rule: SE-14.
+
+### 9.5 Contact with a shocked entity (R54, R57 review)
+
+Touching a person who is still in contact with a live source puts you in the circuit, a real hazard. A person who is no
+longer touching the source carries no charge worth noting: their capacitance empties in microseconds. Passing Shocked on
+after the source is gone is therefore not physical. Proposed rule: SE-15.
+
+### 9.6 Push (R37, R54 review)
+
+An electric shock pushes nothing. A throw comes from the victim's own muscles jolting: at power-line frequency LV the
+muscles usually clamp (the "cannot let go" of zone 3), while DC make and break and MV and HV jolts throw. An arc blast at
+MV and HV does push. Proposed: SE-16.
+
+### 9.7 Faraday gear (R38, R39 review)
+
+- **Full set blocks everything: realistic.** Live-line workers in conductive Faraday suits are kept at the line's
+  potential, and a closed metal shell (a car, a cage) carries lightning around the person inside.
+- **Gloves:** real insulating gloves are rated by class (ASTM D120 / IEC 60903 maximum use voltage): 00 500 V, 0 1 kV, 1
+  7.5 kV, 2 17 kV, 3 26.5 kV, 4 36 kV. No glove covers HV; work there uses hot sticks or the bare-hand method in a
+  Faraday suit. The gloves' recipe (one rubber layer with leather) is a class 0 or 1 glove. Proposed: SE-17.
+
+### 9.8 Shock sources (R1, R32 review)
+
+| Source | Built | Real | Verdict |
+|---|---|---|---|
+| Lightning | Shocked III, 5 s | keraunoparalysis: limbs paralyzed for minutes to hours after a strike; about 90 % of people survive | realistic (shorter for play) |
+| Revolver with Amplifier Electron Tubes | II, 3 s | a taser's 5 s cycle locks the muscles (neuromuscular incapacitation) | realistic |
+| Tesla coil (Create Crafts & Additions) | Shocked | output above about 10 kHz barely triggers nerves, so no muscle lock; it burns instead | unrealistic: damage, no Shocked (SE-18, low priority) |
+| Wires | level by tier | current through the body (9.2) | advanced: from current (R65) |
+
+### 9.9 Electrified rows and pylons
+
+**The resistance of a block row is negligible.** A 32-block copper row of 1 m2 cross-section is about 0.5 microohm; an
+iron-bar row a few milliohm. A row is effectively one node at one voltage, so the row length limit (R46) and the
+conductivity factor (R48) are gameplay rules, not physics. The same holds for a pylon: R66's resistance from the
+connector to the pylon node is microohms for a solid metal pillar; the IE loss averaged over the pylon (R50) is gameplay.
+
+Conductivity table (`creativeengineering-electrified.toml`) against real values (% IACS, copper = 100):
+
+| Metal | Config | Real | Note |
+|---|---|---|---|
+| silver | 0.5 | 105 | best conductor of all; wrong direction |
+| copper | 1.0 | 100 | |
+| gold | 1.0 | 70 | |
+| aluminum | 1.0 | 61 | |
+| electrum (gold-silver alloy) | 1.0 | about 15 to 25 (estimate) | alloys conduct far worse than either metal |
+| rose gold (gold-copper alloy) | 0.5 | about 10 to 20 (estimate) | |
+| brass, zinc | 0.5 | 28 | |
+| nickel | 0.5 | 22 | |
+| iron | 0.5 | 17 | |
+| steel | 0.5 | 3 to 15 | |
+| lead | 0.5 | 8 | |
+| uranium | 0.5 | 6 | |
+| constantan | 0.5 | 3.5 | made as a resistance alloy |
+| cast iron | 0.5 | 2 to 3 | |
+| netherite, andesite alloy, industrial iron | 0.5 | not real | |
+
+Proposed: SE-19.
+
+**Energy per shock (R55):** a real shock takes little energy. 230 V through about 1.4 kohm for 1 s is about 38 J, which at
+0.1 FE per tick per W is about 4 FE per tick. The config's 256, 1024 and 4096 FE per shock are gameplay. Advanced: `I^2 Z`
+per tick from 9.2 (SE-13).
+
+### 9.10 Power Grid physics review
+
+| Part | Power Grid now | Real | Verdict |
+|---|---|---|---|
+| Body | 5000 ohm per wire contact plus 5000 ohm to ground (`entityResistance`): 10 kohm hand to feet | 1.2 to 3.3 kohm body plus `1.5 rho` feet | 4 to 8 times too high: 230 V gives 23 mA, under the damage threshold, and the first damage comes at about 1 kV. SE-20 |
+| Damage threshold | 0.1 A, damage `I / 0.1` per hit | harm from curve c1 (about 0.05 A) | SE-13 |
+| Body current | sum of the currents in both wire legs and the ground leg | the current through the body | **bug (upstream):** with both ends of a wire feeding the body, the ground current is counted again, doubling the damage. SE-21 |
+| Grounded | `isOnGround()`: any block | depends on the block | R63 table (9.3) |
+| Grounding rod | counts any redstone-conducting block (stone, wood planks, wool) as earth; 5000 ohm down to 1 ohm by conductive blocks | a single rod is about 25 to 100 ohm in soil (NEC target 25 ohm); 1 ohm needs a ground grid; wood and wool are not earth | resistance from the 9.3 classes, highest about 200 ohm. Its 48 V danger potential matches the 50 V touch limit, and its `1/r^2` falloff has the shape of real step voltage. The danger radius uses the rod resistance where soil resistivity belongs (minor). SE-22 |
+| Wire current limits | copper 80 A, insulated copper 70 A, iron 160 A, gold 160 A | from each wire's resistance per meter: copper about 22 mm2 (80 A realistic), iron about 39 mm2 (about 70 A), gold about 16 mm2 (about 90 A) | copper realistic; iron and gold about 2 times too high. SE-23 |
+| Wire spans | iron 64, copper 24, gold 12 blocks | span follows tensile strength | realistic |
+| Ambient temperature | `13.65 x biome temperature + 7.1`: plains 18 C, desert 34 C, snowy 0 C | | realistic |
+| Potato battery | 0.5 to 0.9 V, at least 430 ohm internal | 0.5 to 0.9 V, kohm | realistic |
+| Battery block | 12 V, 108 Wh, about 0.1 ohm | a 1 m3 lead-acid bank holds tens of kWh, milliohms | about 100 times low; gameplay, note only |
+| Solar panel | 60 W per block at noon | 150 to 220 W per m2 | about 3 times low; gameplay, note only |
+| Small transformer | 8.4 % drop under load | 5 to 10 % for small units | realistic |
+| Electric Motor | 2.6 kW at 256 RPM, 258 V, 10 A (about 97 N m) | | plausible |
+| Magnet from lightning | 5 % per strike | lodestones are thought to be magnetized by lightning | realistic |
+| FE scale (`forgeEnergyPerWatt` 0.1) | IE LV connector 256 FE/t = 2.6 kW; MV 10 kW; HV 41 kW | one 230 V 16 A circuit is 3.7 kW; MV and HV lines carry MW | LV realistic; MV and HV far below real but gameplay. A side effect: at HV the source's power cap (9.2), not the body, limits a shock |
+
+### 9.11 Proposed advanced rule set (after the rulings)
+
+1. Real IEC bands; tier from the actual voltage (Power Grid) or the representative voltage (IE): SE-13.
+2. Body current from `Zbody(V)`, the block underfoot, footwear, wetness and the source's power cap (9.2, 9.3).
+3. Shocked level and damage from that current, the same for every source (R65); DC thresholds x2.4.
+4. Touch shocks only through a path to ground or to another potential; airborne and on-top-only contact give none (SE-14).
+5. A row and a pylon are each one node (R66); length and conductivity limits stay as gameplay (SE-19).
+6. Power Grid body, double count, grounding rod and wire limits fixed in the port (SE-20 to SE-23).
+
+## 10. History
+
+- 2026-12-05: section 9, the S7 shock physics audit (R58, R63) and a realism review of Power Grid; questions SE-13 to
+  SE-23 in plan_shocked_electrified_decisions.md.
 - 2026-11-16: owner ruling: the mode is a world creation value, not changeable in play; admins can force a switch
   with the destructive clean-up (sections 0 intro and 5). Recorded from plan_process_overhaul.md Phase 3 (D15).
 - 2026-11-13: section 8 (P11 evaluation scaffolding): keep / drop / merge table with our facts, H7 method on the bare
