@@ -1441,6 +1441,12 @@ writeup's test list and here, under its family. Ids: writeup tests `PREFIX-NN`, 
 - **EN-25** Raw sawmill recipes survive kubejs-immersive-engineering: `latest.log` has `[wood] 211 IE sawmill recipes written` and no NCH error from `sawmillRaw`; `/kubejs reload server_scripts` or `/reload` keeps them. IE Sawmill with a plain sawblade: oak log -> 6 oak planks, oak bark and sawdust, stripped oak log as the stripped stage; crimson stem -> crimson scales and crimson roots; ancient planks -> 2 ancient planks slabs. A `button` precision sawblade on twisted planks -> twisted button, a `vertical_slab` blade on oak planks -> 2 oak vertical slabs. JEI on oak planks (U) lists the `creativeengineering:sawmill/` recipes with their sawdust secondary. Queue SQ-EN-25 (Create saw rows included), CQ-EN-25. | [engineering.md](../engineering.md)
 - **CQ-EN-26** JEI info pages of the sawblade and the precision sawblade -> the sawblade page lists 6 planks with bark and sawdust per log and 2 slabs per plank; the precision page lists the 12 shapes and the Engineer's Workbench recipe. | `engineering/sawmill-and-components #3`
 
+## Electrified Blocks (tech)
+
+- **ELB-07** Look at a live LV copper row -> WTHIT shows Electrified LV, Voltage Level 1, Circuit Live, Conductivity 1.0, Longest Row 32 blocks. | [electrified_blocks.md](../electrified_blocks.md)
+- **ELB-15** Place and look at all six insulated blocks, and their items -> no missing texture. (owner) | [electrified_blocks.md](../electrified_blocks.md)
+- **ELB-16** Wear Faraday Gloves -> they show on both arms in third and first person. (owner) | [electrified_blocks.md](../electrified_blocks.md)
+
 ## Performance and Server (tooling)
 
 - **CQ-PF-03** In the instance folder run `tools/perf/sp.sh wait 30m pf03`, then launch the client from the launcher, open any single-player world, wait 60 s after the join, quit the game (PF-24) -> The script prints the pid and "Recording", then after the exit "Saved... sp-<time>-pf03-exit.jfr" and the report paths; `perf/recordings/sp-<time>-pf03-exit.cond.json` has a `start` and an `end` snapshot; the `.md` Run conditions show render distance "(options.txt at recording start)" and a swap line; its Loading section lists the stages from resource reload to JEI done with sampled mods, and says how many seconds after JVM start the recording began; no line of the `.md` holds the login token or the player name | `performance-and-server #14`
