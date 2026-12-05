@@ -23,4 +23,4 @@ color from their effect icons, palette-swapped; marks scaled down to 8 px; globe
   Sweat Ice Resistance) behind the recolored icon; C the shield swapped with the level palette; D the vanilla round
   advancement frame swapped with the level palette (26 px, stands in for the round badge: no badge art exists and
   agents may not draw one); E the vanilla inventory effect box (32 px). Seen: on C and D the icon sinks into its own
-  palette. Rec: B (readable, all human art). Answer:
+  palette. Rec: B (readable, all human art). The base shape and palette source are being picked on [base_cold.png](cold_sweat/base_cold.png) and [base_hot.png](cold_sweat/base_hot.png) (shield and round frame, 40 blocks and items, with and without the default icon; the sun is Buzzier Bees' Sunny effect icon). Answer:
