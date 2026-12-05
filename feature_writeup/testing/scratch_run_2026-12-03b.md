@@ -842,12 +842,12 @@ The client joined the run's own dedicated server (Power Grid dropped on both sid
 | YMB-02 | PARTIAL | shapes set by blockstate, not by the screen's button: an armor stand rests at the named height on all 5 shapes; three shapes read again after a restart |
 | YMB-03 | PASS | typed 90.5 rotation and 2.05 offset stored on the server (sent when the screen closes) |
 | YMB-04 | PASS | a cancelled value is not stored; the share code carries a layer to a second block |
-| YMB-05 | LOOK | button works; owner: shot YMB-05_facecount |
-| YMB-06 | LOOK | the drop keeps its layer; owner: shot YMB-06_hotbar |
+| YMB-05 | PASS | owner (2026-12-04): shows 6 for one log (drawn beside the button, as upstream) |
+| YMB-06 | PASS | the drop keeps its layer; owner (2026-12-04): passes, the Entity Block is seen on the ground; the hotbar part of the shot is a batch fault |
 | YMB-07 | PASS | Entity Block items only: item wrapper count unchanged over 40 inventory reopenings |
-| YMB-08 | LOOK | added and copied layers, color, AO and full block reach the server; suffocation follows full_block on a dedicated server (B3); owner: shots YMB-08_color_mode, YMB-08_placed |
+| YMB-08 | PASS | added and copied layers, color, AO and full block reach the server; suffocation follows full_block on a dedicated server (B3); owner (2026-12-04): both shots look good |
 | YMB-09 | PARTIAL | JEI lists all 55 items; placing a primitive into an Item Block was not run |
-| YMB-11 | LOOK | color stored; History List restores the layer; owner: shot YMB-11_history |
+| YMB-11 | PASS | color stored; History List restores the layer; owner (2026-12-04): shot looks good |
 | YMB-12 | PASS | success message, no client error |
 | YMB-13 | PARTIAL | the server boots without client classes, a client joins and edits; a second client was not run (one client JVM) |
 

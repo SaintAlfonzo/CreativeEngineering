@@ -209,19 +209,19 @@ Drafted for the build; queue rows (`SQ-YMB-`, `CQ-YMB-`) are written when it is 
   a dedicated server.
 - [x] **YMB-04 Input mode and copy:** type values, apply, reset; copy a layer's block and state -> applied values
   match, copy places the same state.
-- [ ] **YMB-05 Face count:** press the face count button on a 3-layer block -> a count shows, no lag spike.
-- [ ] **YMB-06 Item rendering:** pick up a configured Entity Block (Destroy item) -> hand and inventory show its
+- [x] **YMB-05 Face count:** press the face count button on a 3-layer block -> a count shows, no lag spike.
+- [x] **YMB-06 Item rendering:** pick up a configured Entity Block (Destroy item) -> hand and inventory show its
   layers; a plain Entity Block item shows the normal icon.
 - [x] **YMB-07 Item model cache (B2):** a hotbar of 9 configured Entity and Item Block items, open and close the
   inventory and JEI for 5 minutes -> client heap after GC does not keep growing (JFR or F3 memory).
-- [ ] **YMB-08 Item Block:** place, add 3 item layers, set position, rotation, scale, color, brightness, AO, full-block
+- [x] **YMB-08 Item Block:** place, add 3 item layers, set position, rotation, scale, color, brightness, AO, full-block
   AO, mirror; relog; break with the Destroy item -> everything kept; with full-block AO on, standing inside does
   suffocate on a dedicated server the same as in single player (B3).
 - [ ] **YMB-09 Primitives:** stonecutter on `cube_0` -> 31 options; primitives place into an Item Block and render;
   JEI lists the 32 items and the Modeling Primitive tab.
 - [x] **YMB-10 Recipes and loot (B1):** JEI shows all 52 Yuushya recipes; mining an Entity Block and an Item Block by
   hand drops the block. *2026-12-04 scratch server PASSED (r1204, SQ-RFX-17).*
-- [ ] **YMB-11 Color Picker and History List:** right click a block with the Color Picker, left click -> clipboard
+- [x] **YMB-11 Color Picker and History List:** right click a block with the Color Picker, left click -> clipboard
   gets the color; break 2 Entity Blocks, open the History List -> both listed and restorable.
 - [x] **YMB-12 Reload command:** `/yuushya_reload_model reload all` -> success message, blocks still render.
 - [ ] **YMB-13 Dedicated server:** start a dedicated server with the fork -> no client class loads; a client with the
