@@ -837,6 +837,16 @@ writeup's test list and here, under its family. Ids: writeup tests `PREFIX-NN`, 
 
 - **CQ-HH-401** Boot D world in a client (`sp_world.py`, allowCommands). JEI (R/U) on Salt Block, lightly / well / heavily licked: info page "Keeps animals near..." shows for all four. `/give` each stage: tooltip "Animals lick this" on `salt:salt_block` and the 3 worn stages only, not the waxed four. Scarecrow and Crow Nest (lang name since 2026-11-10): JEI recipe (hay bale + hat + sticks; straw + sticks) and info page. -> LOOK: info pages and the hint line as above (J59, HNH-55, S6). | `blocks/new #19`
 
+## Item Physics (items_and_blocks)
+
+- **IP-40** Glint on the lava surface: drop an enchanted iron sword and an enchanted book into lava -> they rest on top, without sinking or jittering. | `item-physics #13`
+- **IP-42** Heavy blocks on lava: drop obsidian and a netherite block into lava from 2 blocks -> each dips a short way, rises and rests still on the surface. | `item-physics #14`
+- **IP-45** JEI: furnace and blast furnace pages for glass, stained glass and shards give 1 item each; uses of dirty glass show no recipe back to glass. | `item-physics #17`
+- **IP-46** JEI and creative search "gilded rose", "excavation drill" -> no gilded rose tool and no excavation drill. | `item-physics #19`
+- **IP-47** Lava Swimmer: hover the potion, splash, lingering and arrow, open the effect's JEI description -> named Lava Swimmer, description names fire and lava immunity. | `items/item-physics #7`
+- **IP-48** Lava Swimmer feel: swim in deep lava with only that effect -> moves as in water, lava fog stays clear. | `items/item-physics #7`
+- **IP-50** A small magma cube over a lava pool -> stands and hops on the surface without jitter. | `items/item-physics #7`
+
 ## Storage and Item Loss (items_and_blocks)
 
 - **CQ-LB-01** (also LB-01, LB-02) run LB-01, LB-02, LB-07 to LB-11: JEI "lunchbox"; hover each tier; smith an empty Copper Lunchbox onto an Iron one; Lunchbag + a berry basket; Copper + red dye, then + blue; dye a skinned box; Soap twice -> LOOK: names and textures per LB-01; `Slots: 5 / 9 / 14 / 18`; skin, basket look, dye mixes on the base only, soap removes the dye first, then the skin | `items/storage-and-item-loss #9`
