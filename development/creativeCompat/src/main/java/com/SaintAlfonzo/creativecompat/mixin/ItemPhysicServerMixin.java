@@ -1,7 +1,9 @@
 package com.SaintAlfonzo.creativecompat.mixin;
 
 import com.SaintAlfonzo.creativecompat.itemphysic.AllurementItemCurses;
+import com.SaintAlfonzo.creativecompat.compat.HookFaults;
 import com.SaintAlfonzo.creativecompat.itemphysic.ItemBurnTransform;
+import com.SaintAlfonzo.creativecompat.itemphysic.ItemFireBurn;
 import com.SaintAlfonzo.creativecompat.itemphysic.ItemPhysicSplit;
 import com.SaintAlfonzo.creativecompat.itemphysic.ItemSurfaceFloat;
 import net.minecraft.tags.TagKey;
@@ -16,6 +18,7 @@ import org.spongepowered.asm.mixin.injection.At;
 import org.spongepowered.asm.mixin.injection.Inject;
 import org.spongepowered.asm.mixin.injection.Redirect;
 import org.spongepowered.asm.mixin.injection.callback.CallbackInfo;
+import org.spongepowered.asm.mixin.injection.callback.CallbackInfoReturnable;
 import team.creative.creativecore.common.util.type.list.SortingList;
 import team.creative.itemphysic.ItemPhysic;
 import team.creative.itemphysic.ItemPhysicConfig;
@@ -64,6 +67,31 @@ public class ItemPhysicServerMixin {
 	@Inject(method = "updatePre", at = @At("HEAD"), remap = false)
 	private static void creativecompat$surfaceFloatBefore(ItemEntity item, RandomSource rand, CallbackInfo ci) {
 		ItemSurfaceFloat.before(item);
+	}
+
+	/**
+	 * Timed fire transforms and lava's outright destruction ({@link ItemFireBurn}; item-physics #16, #12): before
+	 * ItemPhysic takes health off, a fire-sourced hit on an item with a fire transform either keeps it alive (its
+	 * delay has not passed: no damage) or turns it into its products. Mirrors hurt's own early returns (client side,
+	 * removed, invulnerable, the item's own fire resistance, undestroyableItems) so those items keep ItemPhysic's answer.
+	 */
+	@Inject(method = "hurt", at = @At("HEAD"), cancellable = true, remap = false)
+	private static void creativecompat$timedBurn(ItemEntity item, DamageSource source, float amount,
+												 CallbackInfoReturnable<Boolean> cir) {
+		try {
+			if (source == null || !source.isFire() || item.level == null || item.level.isClientSide || item.isRemoved()) return;
+			ItemStack stack = item.getItem();
+			if (stack.isEmpty() || item.isInvulnerableTo(source) || !stack.getItem().canBeHurtBy(source)) return;
+			ItemPhysicConfig.General cfg = ItemPhysic.CONFIG.general;
+			if (cfg.undestroyableItems.canPass(stack)) return;
+			boolean lava = source == DamageSource.LAVA || ItemPhysicSplit.touchingLava(item);
+			Boolean decision = ItemPhysicSplit.burnDecision(stack, lava);
+			boolean burns = decision != null ? decision.booleanValue() : cfg.burningItems.canPass(stack);
+			Boolean result = ItemFireBurn.onHurt(item, source, burns, lava);
+			if (result != null) cir.setReturnValue(result);
+		} catch (Throwable t) {
+			HookFaults.once("ItemPhysicServerMixin.timedBurn", t);
+		}
 	}
 
 	@Redirect(method = "fireImmune", at = @At(value = "INVOKE", target = CAN_PASS, remap = false), remap = false)

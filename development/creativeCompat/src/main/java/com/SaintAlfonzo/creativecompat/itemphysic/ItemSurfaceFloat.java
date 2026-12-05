@@ -6,6 +6,8 @@ import com.SaintAlfonzo.creativecompat.surface.PassThrough;
 import com.SaintAlfonzo.creativecompat.surface.PassTier;
 import com.SaintAlfonzo.creativecompat.surface.SurfaceLayers;
 import net.minecraft.core.BlockPos;
+import net.minecraft.core.Registry;
+import net.minecraft.resources.ResourceLocation;
 import net.minecraft.core.Direction;
 import net.minecraft.tags.FluidTags;
 import net.minecraft.tags.TagKey;
@@ -13,6 +15,7 @@ import net.minecraft.util.Mth;
 import net.minecraft.world.entity.item.ItemEntity;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.level.Level;
+import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.block.SnowLayerBlock;
 import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.level.material.Fluid;
@@ -20,8 +23,16 @@ import net.minecraft.world.level.material.FluidState;
 import net.minecraft.world.phys.Vec3;
 import net.minecraft.world.phys.shapes.CollisionContext;
 import net.minecraft.world.phys.shapes.VoxelShape;
+import net.minecraftforge.registries.ForgeRegistries;
 import team.creative.itemphysic.ItemPhysic;
 import team.creative.itemphysic.server.ItemPhysicServer;
+
+import java.util.ArrayList;
+import java.util.HashSet;
+import java.util.IdentityHashMap;
+import java.util.List;
+import java.util.Map;
+import java.util.Set;
 
 /**
  * Surface floating for dropped items under ItemPhysic (feature_writeup/item_physics.md 10; rulings 9.6 R4, R16, R17,
@@ -30,8 +41,11 @@ import team.creative.itemphysic.server.ItemPhysicServer;
  * <ul>
  *   <li><b>skim</b> ({@code physics/skims}: foliage, fibre, light powder) rests on the water surface;</li>
  *   <li><b>float</b> (every other floater, with {@code damping} on) dips once, then rests just below it;</li>
- *   <li><b>lava</b> ({@link ItemPhysicSplit#lavaSkims}: lavaproof or fire resistant, not a heavy block) rests on the
- *       lava surface. Heavy blocks keep ItemPhysic's slow sink.</li>
+ *   <li><b>lava</b> ({@link ItemPhysicSplit#lavaSkims}: lavaproof, fire resistant or glint, not a heavy block) rests on
+ *       the lava surface;</li>
+ *   <li><b>lavaRise</b> ({@link ItemPhysicSplit#lavaRises}: a heavy block, {@code physics/lava_sinks}, that survives
+ *       lava) sinks a short way, then rises and rests on the surface (P8). Simulated from a 2-block drop: dips about
+ *       0.67, rests 0.1 below the surface.</li>
  * </ul>
  * In the fluid: {@code vy = vy0 x drag + clamp((rest - y) x spring, +-maxPush)}, where {@code vy0} is the speed before
  * ItemPhysic's own change this tick (taken by the drag twice while still sinking at or below the rest height) and
@@ -95,7 +109,11 @@ public final class ItemSurfaceFloat {
 
 	/** The motion for this stack in water or lava, or null to keep ItemPhysic's. */
 	private static CompatConfig.ItemPhysics.Motion motion(ItemStack stack, boolean lava, CompatConfig.ItemPhysics cfg) {
-		if (lava) return cfg.surfaceFloat.get() && ItemPhysicSplit.lavaSkims(stack) ? cfg.lava : null;
+		if (lava) {
+			if (!cfg.surfaceFloat.get()) return null;
+			if (ItemPhysicSplit.lavaSkims(stack)) return cfg.lava;
+			return ItemPhysicSplit.lavaRises(stack) ? cfg.lavaRise : null;   // P8: heavy survivors dip, then rise
+		}
 		if (ItemPhysicSplit.forcedSink(stack)) return null;
 		if (cfg.surfaceFloat.get() && ItemPhysicSplit.skims(stack)) return cfg.skim;
 		if (cfg.damping.get() && floats(stack)) return cfg.floating;
@@ -151,10 +169,42 @@ public final class ItemSurfaceFloat {
 		}
 	}
 
-	/** Snow layers, the pass-through layer tier and the surface layers: blocks items sink into (R23). */
+	/**
+	 * Snow layers, the pass-through layer tier and the surface layers: blocks items sink into (R23); and the low
+	 * collision blocks of {@code skimSurfaces}: soul sand, mud, honey block (R30).
+	 */
 	public static boolean sinkable(BlockState state) {
 		return state.getBlock() instanceof SnowLayerBlock || PassThrough.tierOf(state) == PassTier.LAYERS
-				|| SurfaceLayers.is(state);
+				|| SurfaceLayers.is(state) || skimSurface(state);
+	}
+
+	/** Parsed skimSurfaces, per config list instance. */
+	private record Surfaces(Set<ResourceLocation> ids, List<TagKey<Block>> tags) {}
+
+	private static final Map<List<?>, Surfaces> SURFACES = new IdentityHashMap<>();
+
+	/** One of the skimSurfaces blocks (ids or #block tags). */
+	private static boolean skimSurface(BlockState state) {
+		List<? extends String> list = CompatConfig.ITEM_PHYSICS.skimSurfaces.get();
+		Surfaces parsed;
+		synchronized (SURFACES) {
+			parsed = SURFACES.get(list);
+			if (parsed == null) {
+				parsed = new Surfaces(new HashSet<>(), new ArrayList<>());
+				for (String s : list) {
+					String v = s.trim();
+					ResourceLocation rl = ResourceLocation.tryParse(v.startsWith("#") ? v.substring(1) : v);
+					if (rl == null) continue;
+					if (v.startsWith("#")) parsed.tags().add(TagKey.create(Registry.BLOCK_REGISTRY, rl));
+					else parsed.ids().add(rl);
+				}
+				SURFACES.clear();
+				SURFACES.put(list, parsed);
+			}
+		}
+		if (!parsed.ids().isEmpty() && parsed.ids().contains(ForgeRegistries.BLOCKS.getKey(state.getBlock()))) return true;
+		for (TagKey<Block> t : parsed.tags()) if (state.is(t)) return true;
+		return false;
 	}
 
 	private static void land(ItemEntity item, double vy, boolean ground) {

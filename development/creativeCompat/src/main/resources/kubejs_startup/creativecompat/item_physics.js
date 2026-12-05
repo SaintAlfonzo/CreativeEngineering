@@ -38,6 +38,12 @@
 //    .burnExplode(idOrTag [, power=3] [, chance=1] [, shrapnel=false])   power 4 ≈ TNT, no block damage
 //    .burnExclude(...idOrTag)                             never transform (checked first)
 //    .burnClear(idOrTag)
+//    .burnDelay(idOrTag, seconds)                         seconds in fire before it burns (timed burn; the
+//                                                         config's [item_physics] fireDelays win over this)
+//    .burnPop(...idOrTag)                                 canned drink: pops with a hiss after the drink delay, nothing left
+//  Built in (Java, ItemFireBurn; config [item_physics]): drinks -> empty container, splash and lingering potions
+//  burst, glass blocks and panes -> dirty glass or shards -> dirty shards, glass containers -> 0 to 2 shards, bowl
+//  foods -> 1 to 2 ash, living coral -> dead coral, tool salvage; ash and dirty shards survive fire.
 //  Backed by Creative Compat ItemBurnTransform + the discard() redirect in ItemPhysicServerMixin.
 //  Bucket membership (#creativecompat:burn/*) is reload-able in the tags file.
 // ─────────────────────────────────────────────────────────────────────────────
@@ -107,6 +113,14 @@ console.log('Item Physics (fire/lava split) starting')
 			BURN.explode(String(idOrTag), power == null ? 3.0 : power, chance == null ? 1.0 : chance, !!shrapnel)
 		},
 		burnClear(idOrTag) { if (BURN && idOrTag) BURN.clear(String(idOrTag)) },
+		burnDelay(idOrTag, seconds) {
+			if (!BURN || !idOrTag || seconds == null) return
+			BURN.delay(String(idOrTag), seconds)
+		},
+		burnPop() {
+			if (!BURN) return
+			each(arguments, s => BURN.pop(s))
+		},
 
 		//   burnExclude(...idOrTag)  — never transform these, even if a rule matches.
 		//   Use it for the end products (dirty glass/pane/shard, ash) so re-dropping one
@@ -144,11 +158,11 @@ console.log('Item Physics (fire/lava split) starting')
 	//  creativecompat/kubejs/tags/item_physics_tags.js; only the params below need a restart.
 
 	// exclusions FIRST — the end products never re-transform when re-dropped
-	api.burnExclude(global.item.dirty_glass, global.item.dirty_glass_pane, global.item.dirty_shard, global.item.ash)
+	api.burnExclude(global.item.dirty_shard, global.item.ash)
 
-	api.burnReplace(global.item.any_glass,       global.item.dirty_glass,      1.0, true)   // glass block  -> dirty glass  (tinted_glass is in #forge:glass)
-	api.burnReplace('#forge:glass_panes', global.item.dirty_glass_pane, 1.0, true)   // glass pane   -> dirty glass pane
-	api.burnReplace('#quark:shards',      global.item.dirty_shard,      1.0, true)   // glass shard  -> dirty shard
+	// glass, drinks, bowl foods, coral and tools are built in (ItemFireBurn); delays in config [item_physics]
+	api.burnReplace(global.item.tankard, global.item.ash, 1.0, true)   // empty tankard -> ash (after woodDelay)
+	api.burnPop(global.item.soda, global.item.reef_cola, global.item.oculemonade)   // canned sodas pop
 	api.burnReplace('#creativecompat:burn/to_ash', global.item.ash, 0.25, true) // wood -> ~1-in-4 ash per plank/log
 
 	api.burnExplode(global.item.tnt,          2.0, 1.0, true)   // shrapnel — see CEConfig.Shrapnel

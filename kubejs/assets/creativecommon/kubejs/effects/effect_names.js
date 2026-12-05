@@ -33,6 +33,20 @@ ClientEvents.lang('en_us', e => {
 			e.add(am, 'item.minecraft.lingering_potion.effect.' + p + 'poison_resistance', 'Lingering Potion of Poison Immunity')
 			e.add(am, 'item.minecraft.tipped_arrow.effect.' + p + 'poison_resistance', 'Arrow of Poison Immunity')
 		})
+
+		// Lava Vision -> Lava Swimmer (items/item-physics #7, item_physics.md 9.6.1 R24, R25): name only, the id and
+		// the lava fog stay. The movement and the immunity are Creative Common's (effect/LavaMovement).
+		var lv = ns(ef.lava_vision)
+		e.add(lv, 'alexsmobs.potion.lava_vision', 'Lava Swimmer')
+		e.add(lv, key(ef.lava_vision) + '.description',
+			'Lets you see through lava and swim in it as in water: full speed, jump to rise, sneak to sink. Grants ' +
+			'immunity to fire and lava, no Fire Immunity needed.')
+		;['', 'long_'].forEach(p => {
+			e.add(lv, 'item.minecraft.potion.effect.' + p + 'lava_vision', 'Potion of Lava Swimmer')
+			e.add(lv, 'item.minecraft.splash_potion.effect.' + p + 'lava_vision', 'Splash Potion of Lava Swimmer')
+			e.add(lv, 'item.minecraft.lingering_potion.effect.' + p + 'lava_vision', 'Lingering Potion of Lava Swimmer')
+			e.add(lv, 'item.minecraft.tipped_arrow.effect.' + p + 'lava_vision', 'Arrow of Lava Swimmer')
+		})
 	}
 
 	// Fire Resistance -> Fire Immunity (food-tuning #56); vanilla's long potion shares the short one's name key

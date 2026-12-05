@@ -84,7 +84,8 @@
     "SteadyWeightedPlateMixin",
     "LeafPiercingTrailMixin",
     "MobShockedMixin",
-    "ServerGamePacketListenerShockedMixin"
+    "ServerGamePacketListenerShockedMixin",
+    "LivingEntityLavaTravelMixin"
   ],
   "client": [
     "KubeJSClientResourceScriptsMixin",

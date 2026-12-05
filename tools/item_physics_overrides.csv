@@ -1,21 +1,20 @@
 match,family,reason
 minecraft:end_rod,metal,audit misfile (wood by material): stays fireproof and sinks
 minecraft:trident,metal,R8: sink and fireproof
-minecraft:totem_of_undying,metal,R7: sinks and fireproof
 minecraft:armor_stand,heavy_wood,R7: sinks and burns
 minecraft:sea_lantern,crystal,prismarine family (R6)
 minecraft:target,packed,hay bale with redstone (R13)
-minecraft:end_crystal,refractory,end keepsake: lavaproof as before
-minecraft:ghast_tear,refractory,fire-immune mob drop: lavaproof as before
-minecraft:magma_cream,refractory,fire-immune mob drop: lavaproof as before
-minecraft:shulker_shell,refractory,lavaproof as before (shulker boxes too)
+minecraft:end_crystal,lavaproof,R31: vanilla lavaproof list
+minecraft:ghast_tear,lavaproof,R31: vanilla lavaproof list
+minecraft:magma_cream,lavaproof,R31: vanilla lavaproof list
+minecraft:shulker_shell,lavaproof,R31: vanilla lavaproof list
 supplementaries:ash,earth,audit: ash is earth
 supplementaries:ash_brick,masonry,audit: fired ash brick
 immersive_weathering:ash_block,earth,audit misfile (ice by material)
 immersive_weathering:ash_layer_block,earth,audit misfile (ice by material)
 immersive_weathering:soot,earth,audit misfile (ice by material)
-~^minecraft:((red_|chiseled_|cracked_)?nether_brick(s|_slab|_stairs|_wall|_fence)?)$,refractory,R6: nether brick lavaproof
-~^(?!.*certus)[^:]+:.*quartz,refractory,R6: quartz lavaproof (not AE2 certus quartz)
+~^minecraft:((red_|chiseled_|cracked_)?nether_brick(s|_slab|_stairs|_wall|_fence)?)$,lavaproof,R6: nether brick lavaproof
+~^(?!.*certus)[^:]+:.*quartz,lavaproof,R6: quartz lavaproof (not AE2 certus quartz)
 ~sandstone,masonry,R6: sandstone fireproof
 ~^minecraft:smooth_stone(_slab)?$,masonry,R6: smooth stone fireproof
 ~prismarine,crystal,"R6: prismarine blocks, shards and crystals fireproof"
@@ -24,19 +23,14 @@ minecraft:smoker,machine,stone-material machine: fireproof as before
 minecraft:stonecutter,machine,stone-material machine: fireproof as before
 minecraft:smithing_table,metal,fireproof as before
 minecraft:spyglass,metal,copper tool: fireproof as before
-minecraft:lodestone,refractory,lavaproof as before
-minecraft:compass,refractory,lavaproof as before
-minecraft:recovery_compass,refractory,lavaproof as before
-minecraft:nether_star,refractory,lavaproof as before
-minecraft:wither_skeleton_skull,refractory,lavaproof as before
-minecraft:dragon_egg,refractory,lavaproof as before
-minecraft:heart_of_the_sea,refractory,lavaproof as before
-minecraft:beacon,refractory,lavaproof as before
-minecraft:conduit,refractory,lavaproof as before
-~^minecraft:infested_,refractory,stone (clay material): lavaproof as before
+minecraft:lodestone,lavaproof,R31: vanilla lavaproof list
+minecraft:nether_star,lavaproof,R31: vanilla lavaproof list
+minecraft:wither_skeleton_skull,lavaproof,lavaproof as before
+minecraft:dragon_egg,lavaproof,R31: vanilla lavaproof list
+minecraft:heart_of_the_sea,lavaproof,R31: vanilla lavaproof list
+minecraft:beacon,lavaproof,R31: vanilla lavaproof list
+minecraft:conduit,lavaproof,R31: vanilla lavaproof list
 minecraft:bone_block,organic,packed bone: floats as before
-~^minecraft:purpur_,produce,chorus family: floats as before
-~^minecraft:sculk,earth,sculk: sinks and fireproof as before
 minecraft:dried_kelp_block,produce,packed kelp: floats as before
 minecraft:slime_block,organic,floats as before
 minecraft:honey_block,organic,floats as before
@@ -53,10 +47,8 @@ minecraft:disc_fragment_5,metal,music disc: fireproof as before
 minecraft:clock,metal,gold: fireproof as before
 minecraft:tripwire_hook,machine,redstone component
 minecraft:rabbit_foot,organic,floats as before
-~coral_block$,earth,"coral blocks, dead ones too: sink, fireproof"
-~coral,organic,"coral and coral fans: float, burn"
 minecraft:glowstone,powder,packed glowstone dust (glass material)
-minecraft:end_portal_frame,refractory,end stone frame
+minecraft:end_portal_frame,lavaproof,end stone frame
 ~^minecraft:(.*command_block(_minecart)?|jigsaw|structure_block|light)$,technical,creative-only
 minecraft:firework_star,explosive,gunpowder (R19)
 minecraft:snowball,ice,snow (R2)
@@ -75,12 +67,50 @@ cookingforblockheads:ice_unit,metal,appliance (name hit ice)
 rusticdelight:coffee,food,R8 2026-11-28: Rustic coffee floats and burns as food
 rusticdelight:cherry_blossom_coffee,food,R8 2026-11-28: Rustic coffee floats and burns as food
 rusticdelight:chocolate_coffee,food,R8 2026-11-28: Rustic coffee floats and burns as food
-rusticdelight:dark_coffee,food,R8 2026-11-28 (owner, chat 2026-11-28: all eight Rustic coffees): Rustic coffee floats and burns as food
-rusticdelight:honey_coffee,food,R8 2026-11-28 (owner, chat 2026-11-28: all eight Rustic coffees): Rustic coffee floats and burns as food
-rusticdelight:milk_coffee,food,R8 2026-11-28 (owner, chat 2026-11-28: all eight Rustic coffees): Rustic coffee floats and burns as food
-rusticdelight:pumpkin_coffee,food,R8 2026-11-28 (owner, chat 2026-11-28: all eight Rustic coffees): Rustic coffee floats and burns as food
-rusticdelight:syrup_coffee,food,R8 2026-11-28 (owner, chat 2026-11-28: all eight Rustic coffees): Rustic coffee floats and burns as food
+rusticdelight:dark_coffee,food,"R8 2026-11-28 (owner, chat 2026-11-28: all eight Rustic coffees): Rustic coffee floats and burns as food"
+rusticdelight:honey_coffee,food,"R8 2026-11-28 (owner, chat 2026-11-28: all eight Rustic coffees): Rustic coffee floats and burns as food"
+rusticdelight:milk_coffee,food,"R8 2026-11-28 (owner, chat 2026-11-28: all eight Rustic coffees): Rustic coffee floats and burns as food"
+rusticdelight:pumpkin_coffee,food,"R8 2026-11-28 (owner, chat 2026-11-28: all eight Rustic coffees): Rustic coffee floats and burns as food"
+rusticdelight:syrup_coffee,food,"R8 2026-11-28 (owner, chat 2026-11-28: all eight Rustic coffees): Rustic coffee floats and burns as food"
 architects_palette:entrails,organic,FTH plan 3.7 (R11): Entrails take Porous Flesh's family
 architects_palette:entrails_slab,organic,FTH plan 3.7 (R11): Entrails take Porous Flesh's family
 architects_palette:entrails_stairs,organic,FTH plan 3.7 (R11): Entrails take Porous Flesh's family
 architects_palette:entrails_vertical_slab,organic,FTH plan 3.7 (R11): Entrails take Porous Flesh's family
+minecraft:totem_of_undying,lavaproof,"R34: boss and mob relic, sinks (R7)"
+minecraft:compass,metal,R31: compasses sink and are fireproof
+minecraft:recovery_compass,metal,R31: compasses sink and are fireproof
+~^minecraft:infested_,stone,stone (clay material); P7: overworld stone burns in lava
+~^(?!securitycraft:)[^:]+:.*purpur,lavaproof_float,"R31: purpur floats and is lavaproof (SecurityCraft reinforced purpur is code fire resistant, R29)"
+~^minecraft:sculk,sculk,R31: sculk floats and is fireproof
+~^[^:]+:(.*_)?dead_.*coral,stone,R31: dead coral sinks and is fireproof
+~coral,coral,R31: living coral sinks and burns into its dead form
+minecraft:elytra,lavaproof_float,"R34: high-tier special, lavaproof; floats as before"
+customizableelytra:customizable_elytra,lavaproof_float,"R34: high-tier special, lavaproof; floats as before"
+customizableelytra:elytra_wing,lavaproof_float,"R34: high-tier special, lavaproof; floats as before"
+alexsmobs:soul_heart,lavaproof_float,"R34: high-tier special, lavaproof; floats as before"
+alexsmobs:void_worm_eye,lavaproof_float,"R34: high-tier special, lavaproof; floats as before"
+alexsmobs:void_worm_beak,lavaproof_float,"R34: high-tier special, lavaproof; floats as before"
+alexsmobs:guster_eye,lavaproof_float,"R34: high-tier special, lavaproof; floats as before"
+oceanic_delight:elder_guardian_eye,lavaproof_float,"R34: high-tier special, lavaproof; floats as before"
+quark:soul_bead,lavaproof,"R34: high-tier special, lavaproof"
+quark:echorang,lavaproof,"R34: high-tier special, lavaproof"
+quark:ancient_tome,lavaproof,"R34: high-tier special, lavaproof"
+xpbook:xp_tome,lavaproof,"R34: high-tier special, lavaproof"
+refinedstorage:construction_core,lavaproof,"R34: high-tier special, lavaproof"
+refinedstorage:destruction_core,lavaproof,"R34: high-tier special, lavaproof"
+~^advancedperipherals:.*automata_core$,lavaproof,"R34: high-tier special, lavaproof"
+geode:echo_crystal,lavaproof,"R34: high-tier special, lavaproof"
+~^quark:[a-z_]*rune$,lavaproof,"R34: high-tier special, lavaproof"
+~^botania:rune_,lavaproof,"R34: high-tier special, lavaproof"
+botania:gaia_head,lavaproof_float,"R34: high-tier special, lavaproof; floats as before"
+botania:gaia_ingot,lavaproof,"R34: high-tier special, lavaproof"
+botania:terrasteel_ingot,lavaproof,"R34: high-tier special, lavaproof"
+botania:terrasteel_nugget,lavaproof,"R34: high-tier special, lavaproof"
+~^botania:terra_(sword|pick|axe)$,lavaproof,"R34: high-tier special, lavaproof"
+botania:dragonstone,lavaproof,"R34: high-tier special, lavaproof"
+~^botania:elementium_(sword|pickaxe|axe|shovel|hoe|shears|helmet|chestplate|leggings|boots)$,lavaproof,"R34: high-tier special, lavaproof"
+heartstone:heartstone,lavaproof,"R34: already lavaproof (name hit stone, P7)"
+~^botania:manasteel_(sword|pick|axe|shovel|hoe|shears)$,lavaproof,P5: Botania tools lavaproof
+delightful:manasteel_knife,lavaproof,P5: Botania tools lavaproof
+delightful:elementium_knife,lavaproof,P5: Botania tools lavaproof
+minecraft:grass_block,earth,dirt block (R27 would read it as a storage form of grass)

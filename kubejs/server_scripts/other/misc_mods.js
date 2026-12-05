@@ -85,6 +85,20 @@ R.remove({id: 'quarkdelight:cutting/knife/bamboo_mat_carpet'}, e)
 //Create tree fertilizer dead recipe, missing tag input but doesnt want to remove
 R.remove({id: 'create:crafting/tree_fertilizer'}, e)
 
+// Glass in furnaces (item-physics #17, item_physics.md 4): the furnace dirties glass, the blast furnace breaks it into
+// shards; every shard recipe gives 1. Quark's dirty glass -> glass (and Clayworks' kiln copy of it) is gone.
+R.remove({id: 'quark:tweaks/smelting/clean_glass'}, e)
+R.remove({id: 'clayworks:quark/clean_glass_from_baking'}, e)
+R.smelting(i.dirty_glass, i.glass, e, 'dirty_glass_from_glass', 0.1)
+R.smelting(i.dirty_shard, i.dirty_glass, e, 'dirty_shard_from_dirty_glass', 0.1)
+R.blasting(i.clear_shard, i.glass, e, 'clear_shard_from_glass', 0.1)
+R.blasting(i.dirty_shard, i.clear_shard, e, 'dirty_shard_from_clear_shard', 0.1)
+;['white', 'orange', 'magenta', 'light_blue', 'yellow', 'lime', 'pink', 'gray', 'light_gray', 'cyan', 'purple', 'blue',
+	'brown', 'green', 'red', 'black'].forEach(c => {
+	R.blasting(i[c + '_shard'], i[c + '_stained_glass'], e, c + '_shard_from_stained_glass', 0.1)
+	R.blasting(i.dirty_shard, i[c + '_shard'], e, 'dirty_shard_from_' + c + '_shard', 0.1)
+})
+
 // ============================================================
 // Upgrade Aquatic
 // ============================================================

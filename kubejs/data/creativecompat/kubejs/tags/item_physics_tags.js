@@ -6,25 +6,28 @@
 //   creativecompat:physics/skims       -> rests on the water surface (light items; implies floats)
 //   creativecompat:physics/sinks       -> force-sink (wins over floats and skims)
 //   creativecompat:physics/fireproof   -> survives open fire, still burns in lava
-//   creativecompat:physics/lavaproof   -> immune to BOTH open fire and lava (wins over fireproof); skims on lava
-//                                         unless it is in physics/lava_sinks (heavy blocks)
+//   creativecompat:physics/lavaproof   -> immune to BOTH open fire and lava (wins over fireproof); skims on lava,
+//                                         except physics/lava_sinks (heavy lava survivors: dip, then rise and rest
+//                                         on the surface; plan_item_physics_2.md P8)
 //
 // Every item is in exactly one material family, creativecompat:physics/family/<family>. The family tags are generated
 // by tools/item_physics_audit.py (/cdevgen run item_physics_audit) into kubejs/data/creativecompat/tags/items/physics/
 // (copied into the Creative Compat jar), together with physics/lava_sinks; a family decision that differs from the
 // rules goes in tools/item_physics_overrides.csv. This script maps the families to behavior
-// (feature_writeup/item_physics.md 9.2, owner rulings 9.6). An untagged item (a mod added since the last generator
+// (feature_writeup/item_physics.md 9.2, owner rulings 9.6, 9.6.1; plan_item_physics_2.md section 2). An untagged item (a mod added since the last generator
 // run) sinks and burns.
 
 console.log('item physics tags starting')
 
-// family -> the behavior tags it joins. Families not listed (technical, unclassified) keep the default: sink, burn.
+// family -> the behavior tags it joins. Families not listed (explosive, glass, fuel, heavy_wood, coral, technical,
+// unclassified) keep the default: sink, burn (coral burns into its dead form in Creative Compat, R31).
 const PHYSICS_FAMILIES = {
 	'creativecompat:physics/floats': ['ice', 'wood', 'nether_wood', 'produce', 'food', 'organic', 'packed',
-		'foliage', 'fibre', 'light_powder'],
+		'foliage', 'fibre', 'light_powder', 'lavaproof_float', 'sculk'],                                // R29, R31
 	'creativecompat:physics/skims': ['foliage', 'fibre', 'light_powder'],                                  // R4
-	'creativecompat:physics/fireproof': ['metal', 'machine', 'masonry', 'earth', 'crystal', 'container', 'powder'],
-	'creativecompat:physics/lavaproof': ['refractory', 'nether_wood'],                                     // R1, R5
+	'creativecompat:physics/fireproof': ['metal', 'machine', 'masonry', 'earth', 'crystal', 'container', 'powder',
+		'stone', 'sculk'],                                                                                // P7, R31
+	'creativecompat:physics/lavaproof': ['lavaproof', 'lavaproof_float', 'nether_wood'],                  // R1, R29, R33
 	// burn transforms, consumed by Creative Compat ItemBurnTransform (outcomes: startup script
 	// creativecompat/item_physics.js): to_ash leaves supplementaries:ash (25% per item), explosive a blast of 1.0 with
 	// no block damage

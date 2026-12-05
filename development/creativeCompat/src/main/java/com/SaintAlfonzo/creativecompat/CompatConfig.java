@@ -367,9 +367,68 @@ public final class CompatConfig {
 			lava = new Motion(b, "lava", "Lavaproof items on lava.", 0.35, 0.10, 0.08);
 			maxPush = b.comment("Most vertical speed the surface spring adds in one tick (blocks per tick).")
 					.defineInRange("maxPush", 0.06, 0.0, 1.0);
+			lavaRise = new Motion(b, "lavaRise", "Heavy blocks that survive lava (physics/lava_sinks): sink a short way, then rise and rest.",
+					0.8, 0.03, 0.10);
+			skimSurfaces = b.comment("Blocks with a low collision top that items skimming on water or lava rest on (with skimOnLayers):",
+					"block ids or #block tags.").defineList("skimSurfaces",
+					List.of("minecraft:soul_sand", "minecraft:mud", "minecraft:honey_block"), o -> o instanceof String);
+
+			// timed burns, drinks, glass, tool salvage, glint (item_physics.md 4 "Drinks and glass in fire", 9.6.1;
+			// plan_item_physics_2.md P1 to P5, P9)
+			timedBurn = b.comment("Items with a fire transform (drinks, glass, wood, bowl foods, tools, coral) stay in fire until",
+					"their delay passes, then turn into their products in place. Off: the old instant burn.").define("timedBurn", true);
+			woodDelay = b.comment("Seconds in fire before wood (burn/to_ash), wooden tools, wooden containers and bowl foods burn.")
+					.defineInRange("woodDelay", 1.0, 0.0, 600.0);
+			drinkDelay = b.comment("Seconds in fire before a drink burns to its empty container (or a can pops, or a potion bursts).")
+					.defineInRange("drinkDelay", 3.0, 0.0, 600.0);
+			glassDelay = b.comment("Seconds in fire before glass (blocks, panes, shards, glass containers) takes its next step.")
+					.defineInRange("glassDelay", 5.0, 0.0, 600.0);
+			fireDelays = b.comment("Per item or #item tag fire delays, \"id=seconds\"; win over the defaults above and the startup",
+					"API (global.itemPhysics.burnDelay).").defineList("fireDelays", List.of(), o -> o instanceof String);
+			woodenContainers = b.comment("Wooden containers: burn after woodDelay (their product comes from their own rule).")
+					.defineList("woodenContainers", List.of("minecraft:bowl", "brewinandchewin:tankard"), o -> o instanceof String);
+			glassContainers = b.comment("Empty glass containers: burn to 0 to 2 clear shards after glassDelay; lava destroys them.")
+					.defineList("glassContainers", List.of("minecraft:glass_bottle", "vintagedelight:empty_mason_jar"),
+							o -> o instanceof String);
+			endProducts = b.comment("Last products of a burn: survive fire, lava destroys them (P1).")
+					.defineList("endProducts", List.of("supplementaries:ash", "quark:dirty_shard"), o -> o instanceof String);
+			glassDirtyChance = b.comment("Chance a burning glass block or pane takes the dirty glass path (else it breaks into clear",
+					"or colored shards). Both paths end in dirty shards.").defineInRange("glassDirtyChance", 0.5, 0.0, 1.0);
+			drinksSink = b.comment("Drinks (drink use animation, potions) sink in water.").define("drinksSink", true);
+			glintLavaproof = b.comment("Items with the enchanted glint (not potions) survive fire and lava and skim on lava (P4).")
+					.define("glintLavaproof", true);
+			renamedFireproof = b.comment("Items renamed in an anvil survive fire (lava still burns them).")
+					.define("renamedFireproof", true);
+			toolSalvage = b.comment("Pickaxes, axes, shovels, hoes, swords and knives below netherite: fire salvages tools below",
+					"diamond into their material by durability, lava destroys them; diamond tools survive fire and lava salvages",
+					"them (R28, P5). Wooden tools leave ash only.").define("toolSalvage", true);
+			salvageAshChance = b.comment("Chance of one ash per salvaged tool.").defineInRange("salvageAshChance", 0.1, 0.0, 1.0);
+			woodToolAshChance = b.comment("Chance of one ash per burned wooden tool.").defineInRange("woodToolAshChance", 0.25, 0.0, 1.0);
+			salvageExempt = b.comment("Tools never salvaged (ids, #tags or namespace:*); lavaproof and fire-resistant tools are exempt anyway.")
+					.defineList("salvageExempt", List.of("botania:*", "delightful:manasteel_knife", "delightful:elementium_knife",
+							"delightful:terra_knife"), o -> o instanceof String);
 
 			b.pop(); // item_physics
 		}
+
+		public final Motion lavaRise;
+		public final ForgeConfigSpec.ConfigValue<List<? extends String>> skimSurfaces;
+		public final ForgeConfigSpec.BooleanValue timedBurn;
+		public final ForgeConfigSpec.DoubleValue woodDelay;
+		public final ForgeConfigSpec.DoubleValue drinkDelay;
+		public final ForgeConfigSpec.DoubleValue glassDelay;
+		public final ForgeConfigSpec.ConfigValue<List<? extends String>> fireDelays;
+		public final ForgeConfigSpec.ConfigValue<List<? extends String>> woodenContainers;
+		public final ForgeConfigSpec.ConfigValue<List<? extends String>> glassContainers;
+		public final ForgeConfigSpec.ConfigValue<List<? extends String>> endProducts;
+		public final ForgeConfigSpec.DoubleValue glassDirtyChance;
+		public final ForgeConfigSpec.BooleanValue drinksSink;
+		public final ForgeConfigSpec.BooleanValue glintLavaproof;
+		public final ForgeConfigSpec.BooleanValue renamedFireproof;
+		public final ForgeConfigSpec.BooleanValue toolSalvage;
+		public final ForgeConfigSpec.DoubleValue salvageAshChance;
+		public final ForgeConfigSpec.DoubleValue woodToolAshChance;
+		public final ForgeConfigSpec.ConfigValue<List<? extends String>> salvageExempt;
 
 		/** One surface spring: vertical speed = speed x drag + (rest height - height) x spring. */
 		public static final class Motion {

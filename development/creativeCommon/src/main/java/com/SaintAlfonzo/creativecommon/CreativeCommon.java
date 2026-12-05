@@ -96,6 +96,8 @@ public class CreativeCommon
 		com.SaintAlfonzo.creativecommon.effect.ShockedUse.register();
 		MinecraftForge.EVENT_BUS.register(com.SaintAlfonzo.creativecommon.effect.ShockedUse.class);
 		MinecraftForge.EVENT_BUS.register(com.SaintAlfonzo.creativecommon.effect.PhantomBaneRules.class);
+		// Movement in lava and Lava Swimmer's fire immunity (mixin LivingEntityLavaTravelMixin; [lava]; TODO items/item-physics #7)
+		MinecraftForge.EVENT_BUS.register(com.SaintAlfonzo.creativecommon.effect.LavaMovement.class);
 		// Raspberry Pie ladder effects (food-tuning #51, #57): Steady's slip immunity, Emptiness's parts
 		MinecraftForge.EVENT_BUS.register(com.SaintAlfonzo.creativecommon.effect.SteadyRules.class);
 		MinecraftForge.EVENT_BUS.register(com.SaintAlfonzo.creativecommon.effect.HeldEffectParts.class);

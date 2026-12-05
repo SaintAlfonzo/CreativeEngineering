@@ -397,7 +397,15 @@ global.removedItems.push(
 	// and its Kebab Wrap and Kebab Sandwich (owner ruling, skewers #1; plan_meals_rolls_bbq.md assumption 4). Their
 	// assembly incomplete items stay registered (Creative Delight cd_transition_items.js) with no recipe.
 	i.kebab_wrap,
-	i.kebab_sandwich
+	i.kebab_sandwich,
+	// Create: Dreams & Desires' gilded rose tools and excavation drill leave the pack (plan_item_physics_2.md P6,
+	// TODO item-physics #19). Recipes removed in creativeengineering/kubejs/engineering/dreams_desires.js.
+	i.gilded_rose_sword,
+	i.gilded_rose_pickaxe,
+	i.gilded_rose_axe,
+	i.gilded_rose_shovel,
+	i.gilded_rose_hoe,
+	i.excavation_drill
 );
 
 // Floral Enchantment's 31 large pots (empty and filled) are hidden; a pack pot replaces them (flower_pots.md 3.2.9).

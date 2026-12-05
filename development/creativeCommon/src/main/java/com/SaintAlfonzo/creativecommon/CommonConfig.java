@@ -46,6 +46,7 @@ public final class CommonConfig {
 	public static final Privacy PRIVACY;
 	public static final BrainFreezeConfig BRAIN_FREEZE;
 	public static final ShockedConfig SHOCKED;
+	public static final LavaConfig LAVA;
 
 	static {
 		ForgeConfigSpec.Builder builder = new ForgeConfigSpec.Builder();
@@ -80,6 +81,8 @@ public final class CommonConfig {
 		BRAIN_FREEZE = new BrainFreezeConfig(builder);
 		// [shocked]: the Shocked effect and its sources (effect/Shocked, TODO effects #29 to #31)
 		SHOCKED = new ShockedConfig(builder);
+		// [lava]: movement in lava, Lava Swimmer (effect/LavaMovement, TODO items/item-physics #7)
+		LAVA = new LavaConfig(builder);
 		// [dragon_gear], [air_brake], [stepstool], [crafting], [armor_enchantability], [shields], [bonemeal_charm],
 		// [bottled_air], [backpackSkins]: creativeequipment-common.toml (Creative Equipment)
 		COMMON_SPEC = builder.build();
@@ -554,6 +557,39 @@ public final class CommonConfig {
 					.defineList("usesPerSecond", List.of(0.5, 1.0, 2.0), o -> o instanceof Number n && n.doubleValue() >= 0 && n.doubleValue() <= 20);
 
 			b.pop(); // shocked
+		}
+	}
+
+	/**
+	 * Movement in lava ({@code effect/LavaMovement}, TODO items/item-physics #7; item_physics.md 9.6.1 R24 to R26,
+	 * plan_item_physics_2.md P10). Speeds are a fraction of the top swimming speed in water. Read live; client and
+	 * server should agree (a player moves on the client).
+	 */
+	public static final class LavaConfig {
+		public final ForgeConfigSpec.DoubleValue lavaSpeed;
+		public final ForgeConfigSpec.DoubleValue lavaSwimmerSpeed;
+		public final ForgeConfigSpec.DoubleValue fireImmuneSpeed;
+		public final ForgeConfigSpec.DoubleValue lavaWalkerMaxWidth;
+
+		private LavaConfig(ForgeConfigSpec.Builder b) {
+			b.comment("Movement in lava. Speeds are a fraction of the top swimming speed in water (1.0 = as in water).").push("lava");
+
+			lavaSpeed = b.comment(
+					"Top speed in lava of a living entity that is not fire immune and has no Lava Swimmer. Vanilla: 0.4.",
+					"Up and down movement stays vanilla."
+			).defineInRange("lavaSpeed", 0.25, 0.0, 1.0);
+			lavaSwimmerSpeed = b.comment(
+					"Top speed in lava with Lava Swimmer (Alex's Mobs' Lava Vision). Moves like water, up and down",
+					"included (jump to rise, sneak to sink)."
+			).defineInRange("lavaSwimmerSpeed", 1.0, 0.0, 2.0);
+			fireImmuneSpeed = b.comment("Top speed in lava of fire-immune mobs (zombified piglins, blazes, magma cubes), which move like in water.")
+					.defineInRange("fireImmuneSpeed", 1.0, 0.0, 2.0);
+			lavaWalkerMaxWidth = b.comment(
+					"Mobs in the entity type tag creativecommon:lava_walkers stand on lava as a surface when at most this",
+					"wide (a small magma cube is 0.52 wide, a medium one 1.04)."
+			).defineInRange("lavaWalkerMaxWidth", 0.6, 0.0, 8.0);
+
+			b.pop(); // lava
 		}
 	}
 }

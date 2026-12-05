@@ -1,3 +1,4 @@
+// SPDX-License-Identifier: GPL-3.0-only
 package com.SaintAlfonzo.creativecompat.itemphysic;
 
 import com.SaintAlfonzo.creativecommon.util.BurnBursts;
@@ -41,7 +42,8 @@ public final class ItemBurnTransform {
 
 	private static final Logger LOGGER = LoggerFactory.getLogger("creativecompat/itemphysic");
 
-	public enum Kind { REPLACE, EXPLODE }
+	/** REPLACE: drop another item; EXPLODE: a blast; POP: a canned drink pops with a hiss and leaves nothing. */
+	public enum Kind { REPLACE, EXPLODE, POP }
 
 	/** One transform. Only the fields relevant to {@link #kind} are meaningful. */
 	public static final class Rule {
@@ -68,6 +70,10 @@ public final class ItemBurnTransform {
 		static Rule explode(float power, float chance, boolean shrapnel) {
 			return new Rule(Kind.EXPLODE, null, false, Math.max(0f, power), chance, shrapnel);
 		}
+
+		static Rule pop() {
+			return new Rule(Kind.POP, null, false, 0f, 1f, false);
+		}
 	}
 
 	private static final Map<ResourceLocation, Rule> BY_ID  = new HashMap<>();
@@ -75,6 +81,9 @@ public final class ItemBurnTransform {
 	private static final Set<ResourceLocation> EXCLUDE_ID  = new HashSet<>();
 	private static final Set<ResourceLocation> EXCLUDE_TAG = new LinkedHashSet<>();
 	private static final Map<ResourceLocation, TagKey<Item>> TAG_CACHE = new HashMap<>();
+	/** Fire delays in ticks from the startup API ({@code burnDelay}); the config's fireDelays win over these. */
+	private static final Map<ResourceLocation, Integer> DELAY_BY_ID  = new HashMap<>();
+	private static final Map<ResourceLocation, Integer> DELAY_BY_TAG = new LinkedHashMap<>();
 
 	/**
 	 * Entity scoreboard tag stamped on items this class spawns, so a REPLACE result that
@@ -94,6 +103,8 @@ public final class ItemBurnTransform {
 		BY_TAG.clear();
 		EXCLUDE_ID.clear();
 		EXCLUDE_TAG.clear();
+		DELAY_BY_ID.clear();
+		DELAY_BY_TAG.clear();
 		LOGGER.info("[burn-transform] rules cleared");
 	}
 
@@ -106,6 +117,38 @@ public final class ItemBurnTransform {
 	public static void explode(String idOrTag, double power, double chance, boolean shrapnel) {
 		Rule r = Rule.explode((float) power, (float) chance, shrapnel);
 		if (isTag(idOrTag)) BY_TAG.put(rl(idOrTag), r); else BY_ID.put(rl(idOrTag), r);
+	}
+
+	/** A canned drink: pops in fire after its delay with a hiss and leaves nothing (item_physics.md 4). */
+	public static void pop(String idOrTag) {
+		Rule r = Rule.pop();
+		if (isTag(idOrTag)) BY_TAG.put(rl(idOrTag), r); else BY_ID.put(rl(idOrTag), r);
+	}
+
+	/** Seconds in fire before this item or tag burns (timed burn, {@link ItemFireBurn}). */
+	public static void delay(String idOrTag, double seconds) {
+		int ticks = (int) Math.round(Math.max(0.0, seconds) * 20.0);
+		if (isTag(idOrTag)) DELAY_BY_TAG.put(rl(idOrTag), ticks); else DELAY_BY_ID.put(rl(idOrTag), ticks);
+	}
+
+	/** The startup API's fire delay for this stack in ticks, or -1 when none is set. */
+	public static int delayFor(ItemStack stack) {
+		if (!DELAY_BY_ID.isEmpty()) {
+			ResourceLocation id = ForgeRegistries.ITEMS.getKey(stack.getItem());
+			Integer d = (id == null) ? null : DELAY_BY_ID.get(id);
+			if (d != null) return d;
+		}
+		for (Map.Entry<ResourceLocation, Integer> e : DELAY_BY_TAG.entrySet()) {
+			if (stack.is(tag(e.getKey()))) return e.getValue();
+		}
+		return -1;
+	}
+
+	/** The rule registered for this exact item id (not a tag), or null; excluded items have none. */
+	public static Rule idRuleFor(ItemStack stack) {
+		if (stack == null || stack.isEmpty() || BY_ID.isEmpty() || isExcluded(stack)) return null;
+		ResourceLocation id = ForgeRegistries.ITEMS.getKey(stack.getItem());
+		return (id == null) ? null : BY_ID.get(id);
 	}
 
 	public static void clear(String idOrTag) {
@@ -138,8 +181,8 @@ public final class ItemBurnTransform {
 	}
 
 	public static String summary() {
-		return String.format("burn-transform: %d id + %d tag rules, %d id + %d tag excludes",
-				BY_ID.size(), BY_TAG.size(), EXCLUDE_ID.size(), EXCLUDE_TAG.size());
+		return String.format("burn-transform: %d id + %d tag rules, %d id + %d tag excludes, %d id + %d tag delays",
+				BY_ID.size(), BY_TAG.size(), EXCLUDE_ID.size(), EXCLUDE_TAG.size(), DELAY_BY_ID.size(), DELAY_BY_TAG.size());
 	}
 
 	// ------------------------------------------------------------------------
@@ -172,6 +215,11 @@ public final class ItemBurnTransform {
 		if (level == null || level.isClientSide) return;
 		RandomSource rng = level.random;
 
+		if (rule.kind == Kind.POP) {
+			ItemFireBurn.hiss(item);
+			return;
+		}
+
 		if (rule.kind == Kind.EXPLODE) {
 			if (rng.nextFloat() < rule.chance) {
 				// 9-arg overload so we can pass our own DamageSource — vanilla's scales with
@@ -188,23 +236,28 @@ public final class ItemBurnTransform {
 		}
 
 		// REPLACE
-		Item result = ForgeRegistries.ITEMS.getValue(rule.result);
-		if (result == null || result == Items.AIR) return;
+		ItemStack product = replaceProduct(stack, rule, rng);
+		if (product.isEmpty()) return;
 
-		int rolls = rule.keepCount ? Math.max(1, stack.getCount()) : 1;
-		int produced = 0;
-		for (int n = 0; n < rolls; n++) {
-			if (rng.nextFloat() < rule.chance) produced++;
-		}
-		if (produced <= 0) return;
-
-		ItemEntity drop = new ItemEntity(level, item.getX(), item.getY() + 0.2D, item.getZ(),
-				new ItemStack(result, produced));
+		ItemEntity drop = new ItemEntity(level, item.getX(), item.getY() + 0.2D, item.getZ(), product);
 		// small upward pop so it has a chance to clear a lava pool; flag it so it can't loop
 		drop.setDeltaMovement((rng.nextDouble() - 0.5D) * 0.1D, 0.28D, (rng.nextDouble() - 0.5D) * 0.1D);
 		drop.setDefaultPickUpDelay();
 		drop.addTag(PRODUCT_TAG);
 		level.addFreshEntity(drop);
+	}
+
+	/** The product of a REPLACE rule for this stack (rolled), or EMPTY. */
+	public static ItemStack replaceProduct(ItemStack stack, Rule rule, RandomSource rng) {
+		if (rule.kind != Kind.REPLACE) return ItemStack.EMPTY;
+		Item result = ForgeRegistries.ITEMS.getValue(rule.result);
+		if (result == null || result == Items.AIR) return ItemStack.EMPTY;
+		int rolls = rule.keepCount ? Math.max(1, stack.getCount()) : 1;
+		int produced = 0;
+		for (int n = 0; n < rolls; n++) {
+			if (rng.nextFloat() < rule.chance) produced++;
+		}
+		return produced <= 0 ? ItemStack.EMPTY : new ItemStack(result, produced);
 	}
 
 	// ------------------------------------------------------------------------

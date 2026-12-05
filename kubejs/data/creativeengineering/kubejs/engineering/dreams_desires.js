@@ -19,4 +19,9 @@ ServerEvents.recipes(e => {
 		{ A: [i.asphalt, i.t_painted_asphalt], D: i['any_dye_' + c] }, e, c + '_painted_asphalt'))
 	R.shaped(Item.of(i.asphalt, 8), ['AAA', 'ASA', 'AAA'], { A: i.t_painted_asphalt, S: i.soap }, e,
 		'asphalt_from_painted_asphalt_soap')
+
+	// ── Gilded rose tools and excavation drill leave the pack (TODO item-physics #19, plan_item_physics_2.md P6) ──
+	// Hidden in JEI and stripped of their tags by global.removedItems (startup_scripts/removed/removed_items.js).
+	R.bulk('remove', [i.gilded_rose_sword, i.gilded_rose_pickaxe, i.gilded_rose_axe, i.gilded_rose_shovel,
+		i.gilded_rose_hoe, i.excavation_drill].map(id => [{ output: id }, e]))
 })

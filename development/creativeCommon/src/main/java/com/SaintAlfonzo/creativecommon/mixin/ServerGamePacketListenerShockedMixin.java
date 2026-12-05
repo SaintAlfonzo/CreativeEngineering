@@ -85,11 +85,16 @@ public abstract class ServerGamePacketListenerShockedMixin {
 
 	@Inject(method = "m_7502_", at = @At("HEAD"), cancellable = true)
 	private void creativecommon$shockedAction(ServerboundPlayerActionPacket packet, CallbackInfo ci) {
-		int from = switch (packet.getAction()) {
-			case SWAP_ITEM_WITH_OFFHAND -> ShockRules.LOOK;
-			case START_DESTROY_BLOCK, STOP_DESTROY_BLOCK, DROP_ITEM, DROP_ALL_ITEMS -> ShockRules.USE;
-			default -> Integer.MAX_VALUE;
-		};
+		// if-chain, not an enum switch: a switch compiles to a synthetic $1 class in the mixin package,
+		// which crashes at load (agent_notes/mixin-package-helpers.md)
+		ServerboundPlayerActionPacket.Action a = packet.getAction();
+		int from;
+		if (a == ServerboundPlayerActionPacket.Action.SWAP_ITEM_WITH_OFFHAND) from = ShockRules.LOOK;
+		else if (a == ServerboundPlayerActionPacket.Action.START_DESTROY_BLOCK
+				|| a == ServerboundPlayerActionPacket.Action.STOP_DESTROY_BLOCK
+				|| a == ServerboundPlayerActionPacket.Action.DROP_ITEM
+				|| a == ServerboundPlayerActionPacket.Action.DROP_ALL_ITEMS) from = ShockRules.USE;
+		else from = Integer.MAX_VALUE;
 		if (!creativecommon$blocked(from)) return;
 		creativecommon$undo(packet.getSequence());
 		ci.cancel();
