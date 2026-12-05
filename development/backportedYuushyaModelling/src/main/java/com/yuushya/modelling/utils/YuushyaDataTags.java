@@ -19,8 +19,14 @@ public class YuushyaDataTags {
    public static final String SHAPES = "Shapes";
    public static final String ENABLE_AO = "EnableAO";
 
+   // Port: upstream's readers used getOrCreateTag, so drawing a plain item gave it an empty tag and it stopped stacking.
+   private static CompoundTag readTag(ItemStack itemStack) {
+      CompoundTag tag = itemStack.getTag();
+      return tag == null ? new CompoundTag() : tag;
+   }
+
    public static int getTransDirection(ItemStack itemStack) {
-      return itemStack.getOrCreateTag().getInt("TransDirection");
+      return readTag(itemStack).getInt("TransDirection");
    }
 
    public static void setTransDirection(ItemStack itemStack, int value) {
@@ -28,7 +34,7 @@ public class YuushyaDataTags {
    }
 
    public static BlockState getBlockState(ItemStack itemStack) {
-      CompoundTag tag = itemStack.getOrCreateTag();
+      CompoundTag tag = readTag(itemStack);
       return tag.contains("BlockState")
          ? BlockState.CODEC.decode(NbtOps.INSTANCE, tag.get("BlockState")).result().<BlockState>map(Pair::getFirst).orElse(null)
          : null;
@@ -44,7 +50,7 @@ public class YuushyaDataTags {
    }
 
    public static CompoundTag getTransformData(ItemStack itemStack) {
-      CompoundTag tag = itemStack.getOrCreateTag();
+      CompoundTag tag = readTag(itemStack);
       if (tag.contains("TransformData")) {
          return tag.getCompound("TransformData");
       } else {
@@ -57,7 +63,7 @@ public class YuushyaDataTags {
    }
 
    public static int getColorData(ItemStack itemStack) {
-      return itemStack.getOrCreateTag().getInt("ColorData");
+      return readTag(itemStack).getInt("ColorData");
    }
 
    public static void setColorData(ItemStack itemStack, int value) {
@@ -65,11 +71,11 @@ public class YuushyaDataTags {
    }
 
    public static boolean hasColorData(ItemStack itemStack) {
-      return itemStack.getOrCreateTag().contains("ColorData");
+      return readTag(itemStack).contains("ColorData");
    }
 
    public static int getLit(ItemStack itemStack) {
-      return itemStack.getOrCreateTag().getInt("Lit");
+      return readTag(itemStack).getInt("Lit");
    }
 
    public static void setLit(ItemStack itemStack, int value) {
@@ -77,7 +83,7 @@ public class YuushyaDataTags {
    }
 
    public static String getShapes(ItemStack itemStack) {
-      CompoundTag tag = itemStack.getOrCreateTag();
+      CompoundTag tag = readTag(itemStack);
       return tag.contains("Shapes") ? tag.getString("Shapes") : null;
    }
 
@@ -86,7 +92,7 @@ public class YuushyaDataTags {
    }
 
    public static boolean getEnableAO(ItemStack itemStack) {
-      return itemStack.getOrCreateTag().getBoolean("EnableAO");
+      return readTag(itemStack).getBoolean("EnableAO");
    }
 
    public static void setEnableAO(ItemStack itemStack, boolean value) {
@@ -94,8 +100,14 @@ public class YuushyaDataTags {
    }
 
    public static CompoundTag getTextData(ItemStack itemStack) {
-      CompoundTag tag = itemStack.getOrCreateTag();
-      return tag.contains("TextData") ? tag.getCompound("TextData") : new CompoundTag();
+      // Upstream read only "TextData", which nothing writes, so an item never showed its text; the text of a picked or
+      // carved Text Block is in BlockEntityTag (as in getTransformData). Reads without creating an item tag.
+      CompoundTag tag = itemStack.getTag();
+      if (tag == null) {
+         return new CompoundTag();
+      } else {
+         return tag.contains("TextData") ? tag.getCompound("TextData") : tag.getCompound("BlockEntityTag");
+      }
    }
 
    public static void setTextData(ItemStack itemStack, CompoundTag textData) {

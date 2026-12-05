@@ -13,6 +13,7 @@ import com.mojang.serialization.DataResult;
 import com.mojang.serialization.JsonOps;
 import com.yuushya.modelling.blockentity.transformData.TransformBlockData;
 import com.yuushya.modelling.blockentity.transformData.TransformItemData;
+import com.yuushya.modelling.blockentity.transformData.TransformTextData;
 import java.util.ArrayList;
 import java.util.HashMap;
 import java.util.HashSet;
@@ -54,7 +55,10 @@ public class ShareUtils {
       return GSON.toJson(shareInformation, ShareUtils.ShareItemInformation.class);
    }
 
-   // PHASE-B: transferText(List<TransformTextData>) returns with the Text Block (plan section 4).
+   public static String transferText(List<TransformTextData> transformDataList) {
+      ShareUtils.SharedTextInformation sharedTextInformation = ShareUtils.SharedTextInformation.from(transformDataList);
+      return GSON.toJson(sharedTextInformation, ShareUtils.SharedTextInformation.class);
+   }
 
    public static ShareUtils.ShareBlockInformation from(String json) {
       return (ShareUtils.ShareBlockInformation)GSON.fromJson(json, ShareUtils.ShareBlockInformation.class);
@@ -64,7 +68,9 @@ public class ShareUtils {
       return (ShareUtils.ShareItemInformation)GSON.fromJson(json, ShareUtils.ShareItemInformation.class);
    }
 
-   // PHASE-B: fromText(String) returns with the Text Block.
+   public static ShareUtils.SharedTextInformation fromText(String json) {
+      return (ShareUtils.SharedTextInformation)GSON.fromJson(json, ShareUtils.SharedTextInformation.class);
+   }
 
    public static CompoundTag jsonToCompoundTag(JsonElement json) {
       DataResult<CompoundTag> result = CompoundTag.CODEC.parse(JsonOps.INSTANCE, json);
@@ -440,8 +446,136 @@ public class ShareUtils {
       }
    }
 
-   // PHASE-B: SharedTextInformation (Text Block share format) returns with the Text Block, as a plain class (a record
-   // upstream; see ShareBlockInformation).
+   public static final class SharedTextInformation {
+      private Set<String> mods;
+      private List<ShareUtils.SharedTextInformation.TextShareData> texts;
+
+      private SharedTextInformation() {
+      }
+
+      public SharedTextInformation(Set<String> mods, List<ShareUtils.SharedTextInformation.TextShareData> texts) {
+         this.mods = mods;
+         this.texts = texts;
+      }
+
+      public Set<String> mods() {
+         return this.mods;
+      }
+
+      public List<ShareUtils.SharedTextInformation.TextShareData> texts() {
+         return this.texts;
+      }
+
+      public static ShareUtils.SharedTextInformation from(List<TransformTextData> transformDataList) {
+         Set<String> modIds = new HashSet<>();
+         List<ShareUtils.SharedTextInformation.TextShareData> shareDataList = new ArrayList<>();
+
+         for (TransformTextData data : transformDataList) {
+            shareDataList.add(ShareUtils.SharedTextInformation.TextShareData.from(data));
+         }
+
+         return new ShareUtils.SharedTextInformation(modIds, shareDataList);
+      }
+
+      public void transferTexts(List<TransformTextData> transformDataList) {
+         if (!transformDataList.isEmpty()) {
+            transformDataList.clear();
+         }
+
+         for (ShareUtils.SharedTextInformation.TextShareData data : this.texts) {
+            transformDataList.add(data.transfer());
+         }
+      }
+
+      public static final class TextShareData {
+         private List<Double> pos;
+         private List<Float> rot;
+         private List<Float> scales;
+         private List<String> textLines;
+         private boolean isCulled;
+         private boolean isMirror;
+         private boolean isShown;
+
+         private TextShareData() {
+         }
+
+         public TextShareData(
+            List<Double> pos, List<Float> rot, List<Float> scales, List<String> textLines, boolean isCulled, boolean isMirror, boolean isShown
+         ) {
+            this.pos = pos;
+            this.rot = rot;
+            this.scales = scales;
+            this.textLines = textLines;
+            this.isCulled = isCulled;
+            this.isMirror = isMirror;
+            this.isShown = isShown;
+         }
+
+         public List<Double> pos() {
+            return this.pos;
+         }
+
+         public List<Float> rot() {
+            return this.rot;
+         }
+
+         public List<Float> scales() {
+            return this.scales;
+         }
+
+         public List<String> textLines() {
+            return this.textLines;
+         }
+
+         public boolean isCulled() {
+            return this.isCulled;
+         }
+
+         public boolean isMirror() {
+            return this.isMirror;
+         }
+
+         public boolean isShown() {
+            return this.isShown;
+         }
+
+         public static ShareUtils.SharedTextInformation.TextShareData from(TransformTextData data) {
+            return new ShareUtils.SharedTextInformation.TextShareData(
+               List.of(data.pos.x, data.pos.y, data.pos.z),
+               List.of(data.rot.x(), data.rot.y(), data.rot.z()),
+               List.of(data.scales.x(), data.scales.y(), data.scales.z()),
+               new ArrayList<>(data.textLines),
+               data.isCulled,
+               data.isMirror,
+               data.isShown
+            );
+         }
+
+         public TransformTextData transfer() {
+            List<Double> posList = new ArrayList<>(this.pos);
+            List<Float> rotList = new ArrayList<>(this.rot);
+            List<Float> scalesList = new ArrayList<>(this.scales);
+            posList.add(0.0);
+            posList.add(0.0);
+            posList.add(0.0);
+            rotList.add(0.0F);
+            rotList.add(0.0F);
+            rotList.add(0.0F);
+            scalesList.add(1.0F);
+            scalesList.add(1.0F);
+            scalesList.add(1.0F);
+            return new TransformTextData(
+               new Vector3d(posList.get(0), posList.get(1), posList.get(2)),
+               new Vector3f(rotList.get(0), rotList.get(1), rotList.get(2)),
+               new Vector3f(scalesList.get(0), scalesList.get(1), scalesList.get(2)),
+               new ArrayList<>(this.textLines),
+               this.isCulled,
+               this.isMirror,
+               this.isShown
+            );
+         }
+      }
+   }
 
    public static class StringSerialization {
       public static CompoundTag transfer(String string) throws CommandSyntaxException {

@@ -841,7 +841,7 @@ The client joined the run's own dedicated server (Power Grid dropped on both sid
 | YMB-01 | PASS | a world made and saved by 2.2.0 loads in the fork: two layers, positions, rotations, scales as saved; shapes none, AO and full block off |
 | YMB-02 | PARTIAL | shapes set by blockstate, not by the screen's button: an armor stand rests at the named height on all 5 shapes; three shapes read again after a restart |
 | YMB-03 | PASS | typed 90.5 rotation and 2.05 offset stored on the server (sent when the screen closes) |
-| YMB-04 | PASS | a cancelled value is not stored; the share code carries a layer to a second block |
+| YMB-04 | PASS | a canceled value is not stored; the share code carries a layer to a second block |
 | YMB-05 | PASS | owner (2026-12-04): shows 6 for one log (drawn beside the button, as upstream) |
 | YMB-06 | PASS | the drop keeps its layer; owner (2026-12-04): passes, the Entity Block is seen on the ground; the hotbar part of the shot is a batch fault |
 | YMB-07 | PASS | Entity Block items only: item wrapper count unchanged over 40 inventory reopenings |
@@ -853,3 +853,36 @@ The client joined the run's own dedicated server (Power Grid dropped on both sid
 
 YMB-10 passed before (r1204). 2.2.0 throws on `/setblock` of its own block (its `updateShape` reads the block entity
 before it exists); the fork does not. Shots: `test_captures/judgement/qrun_cli_res/`.
+
+### Text Block font spike (phase B step B2, jar build 03)
+
+Batch `tools/scratch_query/batches/r1204y/ymb_text.qb`, results `perf/runs/r1204y/txt_res`, single-player client with
+`--xmx 6G` (the 4G default ended in OutOfMemoryError, `generators-and-tests #45`). No render error in the log.
+
+| ID | Result | Evidence |
+|---|---|---|
+| CQ-YMB-01 | LOOK | two text layers in two fonts, drawn from the front and mirrored from behind; owner's verdict open |
+| CQ-YMB-02 | LOOK | no NBT on the three plain items after the inventory drew them; the filled Text Block item shows its text mirrored in the slot (item model `gui` rotation), fixed in stage 2 |
+
+Shots: `test_captures/judgement/qrun_txt_res/`.
+
+### Text Block screens and phase A leftovers (builds 04 and 05)
+
+Batch `tools/scratch_query/batches/r1204y/ymb_phase_b.qb`, results `perf/runs/r1204y/pb_res`, single-player client
+(`--xmx 6G`). Batch faults fixed in-run: the first look aimed above the block, the label "×" matched a slider's cancel
+button (clicked by position now), the mirror flag is stored as `Mirrored`, the preset colors show only after the color
+button opens them, a reject pattern matched `TextLines`.
+
+| ID | Result | Evidence |
+|---|---|---|
+| YMB-14 | PASS (single client) | two lines typed with Enter, the second selected, red and bold, mirror on: the block holds `Line one\n` and a bold red `Line two`, `Mirrored: 1b`; drawn as two rows. A second client and relog not run (one client JVM) |
+| CQ-YMB-03 | PASS | share code copied from one Text Block and pasted into a fresh one carries the text |
+| CQ-YMB-04 | PASS | deleting all text leaves `TextLines: []` on the block |
+| CQ-YMB-05 | PASS | removing a layer right after typing: slot 1 cleared and hidden (REMOVE clears a slot, as upstream for all three blocks), the typed text not restored |
+| CQ-YMB-06 | LOOK | build 05: "Hi" reads from the front in the slot, both hands and an item frame on a wall |
+| CQ-YMB-07, -08 | diagnostic | build 04 drew a framed item's text behind the frame's backing; a scratch-only model override found `fixed` translation z -4.5, built as 05 |
+| YMB-02 | PASS | the screen's shape button turns No Collision into Fence on the block |
+| YMB-09 | LOOK | `cube_0` added from the offhand as an Item Block layer is stored and renders as a white cube |
+
+Shots: `test_captures/judgement/qrun_pb_res/`. The font list opens and lists the pack's fonts; picking one by click is
+not in the rows (owner check).

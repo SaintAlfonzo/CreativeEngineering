@@ -7,6 +7,7 @@ import com.yuushya.modelling.command.ReloadModelCommand;
 import com.yuushya.modelling.event.ClientEvent;
 import com.yuushya.modelling.gui.engrave.EngraveBlockResultLoader;
 import com.yuushya.modelling.gui.engrave.EngraveItemResultLoader;
+import com.yuushya.modelling.gui.engrave.EngraveTextResultLoader;
 import java.util.function.Supplier;
 import net.minecraft.client.Minecraft;
 import net.minecraft.network.FriendlyByteBuf;
@@ -41,7 +42,8 @@ public class ReloadModelPacket {
                   EngraveItemResultLoader.load();
                   break;
                case TEXTS:
-                  // PHASE-B: EngraveTextResultLoader.TEXTBLOCK_ITEM_MAP.clear(); EngraveTextResultLoader.load();
+                  EngraveTextResultLoader.TEXTBLOCK_ITEM_MAP.clear();
+                  EngraveTextResultLoader.load();
                   break;
                case ALL:
                   ClientEvent.load();

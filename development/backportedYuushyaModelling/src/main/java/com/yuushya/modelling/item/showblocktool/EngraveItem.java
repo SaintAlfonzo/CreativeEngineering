@@ -5,6 +5,7 @@ package com.yuushya.modelling.item.showblocktool;
 
 import com.yuushya.modelling.blockentity.itemblock.ItemBlock;
 import com.yuushya.modelling.blockentity.showblock.ShowBlock;
+import com.yuushya.modelling.blockentity.textblock.TextBlock;
 import com.yuushya.modelling.gui.engrave.EngraveMenu;
 import com.yuushya.modelling.item.AbstractMultiPurposeToolItem;
 import net.minecraft.core.BlockPos;
@@ -44,8 +45,7 @@ public class EngraveItem extends AbstractMultiPurposeToolItem {
          ItemStack offhandItem = player.getOffhandItem();
          if (offhandItem.getItem() instanceof BlockItem blockItem) {
             Block block = blockItem.getBlock();
-            // PHASE-B: also `|| block instanceof TextBlock`.
-            if (block instanceof ShowBlock || block instanceof ItemBlock) {
+            if (block instanceof ShowBlock || block instanceof ItemBlock || block instanceof TextBlock) {
                ItemStack itemStack = offhandItem.copy();
                if (player.isCreative()) {
                   player.setItemInHand(InteractionHand.OFF_HAND, ItemStack.EMPTY);

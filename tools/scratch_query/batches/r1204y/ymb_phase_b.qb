@@ -1,0 +1,230 @@
+# Run r1204y: Yuushya Modelling backport phase B screens (plan_yuushya_backport.md B4 to B6, build 04) and the open
+# phase A pieces (YMB-02 shape button, YMB-09 primitive in an Item Block), single-player client.
+# Text Block screen: Mode cycles Incremental -> Fine Tune -> Input -> Text Input. Style buttons B I U S O C, Font.
+@@section 1
+@@title Yuushya Text Block screens and phase A leftovers
+@@date 2026-12-04
+@@table
+
+## YMB-14 | Text Block screen: two lines, bold, color, mirror reach the block
+@group client
+@commands Open the screen with the GUI Terminal, Text Input mode, type two lines, select the second, bold, a preset color, mirror; read the block
+@pass TextLines hold both lines and a bold run; isMirror set; LOOK: two rows on the block, the second bold and colored
+@fails TextBlockScreen, StyledMultiLineEditBox, TextLinesPacket, TextTransformDataOncePacket
+do {"macro": "clean_shot"}
+> setblock 80 -60 40 minecraft:air
+> setblock 80 -60 40 yuushya:textblock{Blocks:[{ShowScales:[.5f,.5f,.5f],isShown:1b,TextLines:[]}]}
+> item replace entity @s weapon.mainhand with yuushya:gui_item
+do {"look": {"from": "80 -59 43", "at": "80 -60 40"}}
+do {"wait": 20}
+do {"use": "block"}
+do {"assert_screen": "TextBlockScreen"}
+do {"click_widget": "Mode:Incremental"}
+do {"click_widget": "Mode:Fine Tune"}
+do {"click_widget": "Mode:Input"}
+do {"wait": 5}
+do {"widgets": true}
+do {"type_into": {"class": "StyledMultiLineEditBox", "n": 0}, "text": "Line one", "enter": true}
+do {"type_into": null, "text": "Line two"}
+do {"press": "home", "shift": true}
+do {"click_widget": {"class": "ColorButton", "n": 0}}
+do {"wait": 5}
+do {"click_widget": {"class": "ColorButton", "n": 3}}
+do {"click_widget": "B"}
+do {"click_widget": "Font"}
+do {"wait": 10}
+shot screen
+do {"click_widget": "Font"}
+do {"click_widget": "⇠"}
+do {"wait": 5}
+do {"screen": "close"}
+do {"wait": 20}
+> data get block 80 -60 40 Blocks
+do {"wait": 10}
+expect 80, -60, 40 has .*Line one
+expect 80, -60, 40 has .*Line two
+expect 80, -60, 40 has .*"bold":true
+expect 80, -60, 40 has .*"color"
+expect 80, -60, 40 has .*Mirrored: 1b
+reject \[.*ERROR\].*(yuushya|[Ff]ont)
+do {"look": {"from": "81 -59 44", "at": "81 -59 40"}}
+do {"wait": 30}
+shot placed
+do {"macro": "clean_shot_end"}
+
+## CQ-YMB-03 | Text Block share code: copy from one block, paste into another
+@group client
+@commands Copy the share code of the YMB-14 block, paste it in a fresh Text Block
+@pass The second block holds Line two
+@fails TextBlockScreen paste, ShareUtils text format
+@needs YMB-14
+> setblock 84 -60 40 minecraft:air
+> setblock 84 -60 40 yuushya:textblock{Blocks:[{ShowScales:[.5f,.5f,.5f],isShown:1b,TextLines:[]}]}
+> item replace entity @s weapon.mainhand with yuushya:gui_item
+do {"look": {"from": "81 -59 44", "at": "80 -60 40"}}
+do {"wait": 20}
+do {"use": "block"}
+do {"click_widget": "↑"}
+do {"screen": "close"}
+do {"look": {"from": "85 -59 44", "at": "84 -60 40"}}
+do {"wait": 20}
+do {"use": "block"}
+do {"click_widget": "↓"}
+do {"wait": 10}
+do {"screen": "close"}
+do {"wait": 20}
+> data get block 84 -60 40 Blocks
+do {"wait": 10}
+expect 84, -60, 40 has .*Line two
+
+## CQ-YMB-04 | Deleting all of a layer's text is saved
+@group client
+@commands Text Input mode on the pasted block, backspace past the start, close, read
+@pass The block no longer holds Line
+@fails TextBlockScreen text sync (upstream did not send empty text)
+@needs CQ-YMB-03
+> item replace entity @s weapon.mainhand with yuushya:gui_item
+do {"look": {"from": "85 -59 44", "at": "84 -60 40"}}
+do {"wait": 20}
+do {"use": "block"}
+do {"click_widget": "Mode:Incremental"}
+do {"click_widget": "Mode:Fine Tune"}
+do {"click_widget": "Mode:Input"}
+do {"type_into": {"class": "StyledMultiLineEditBox", "n": 0}, "text": ""}
+do {"press": "page.down"}
+do {"press": "end"}
+repeat 25
+do {"press": "backspace"}
+end
+do {"wait": 5}
+do {"screen": "close"}
+do {"wait": 20}
+> data get block 84 -60 40 Blocks
+do {"wait": 10}
+expect 84, -60, 40 has
+reject 84, -60, 40 has .*Line (one|two)
+
+## CQ-YMB-05 | Removing a layer right after typing keeps the removal
+@group client
+@commands Two-layer Text Block; Text Input mode, type, press remove at once, close, read
+@pass Slot 1 cleared (empty and hidden; REMOVE clears a slot, as upstream for all three blocks), and the typed text did not come back
+@fails TextBlockScreen removeLayer ordering
+> setblock 88 -60 40 minecraft:air
+> setblock 88 -60 40 yuushya:textblock{Blocks:[{ShowScales:[.5f,.5f,.5f],isShown:1b,TextLines:['{"text":"keep"}']},{ShowScales:[.5f,.5f,.5f],isShown:1b,TextLines:['{"text":"drop"}']}],ControlSlot:1b}
+> item replace entity @s weapon.mainhand with yuushya:gui_item
+do {"look": {"from": "89 -59 44", "at": "88 -60 40"}}
+do {"wait": 20}
+do {"use": "block"}
+do {"click_widget": "Mode:Incremental"}
+do {"click_widget": "Mode:Fine Tune"}
+do {"click_widget": "Mode:Input"}
+do {"type_into": {"class": "StyledMultiLineEditBox", "n": 0}, "text": "zz"}
+do {"click": {"x": 52, "y": 20}}
+do {"wait": 5}
+do {"screen": "close"}
+do {"wait": 20}
+> data get block 88 -60 40 Blocks
+do {"wait": 10}
+expect 88, -60, 40 has .*keep
+expect 88, -60, 40 has .*Slot: 1b, Culled: 0b, isShown: 0b, TextLines: \[\]
+reject 88, -60, 40 has .*(drop|zz)
+
+## CQ-YMB-06 | A Text Block item shows its text from the front in a slot, the offhand and an item frame
+@group client
+@commands Filled Text Block item in the hotbar and offhand, one in an item frame; shots
+@pass LOOK: "Hi" reads left to right in the slot, the offhand and the frame
+@fails models/item/textblock.json display transforms
+do {"macro": "clean_shot"}
+> item replace entity @s hotbar.0 with yuushya:textblock{BlockEntityTag:{Blocks:[{ShowScales:[1f,1f,1f],isShown:1b,TextLines:['{"text":"Hi"}']}]}}
+> item replace entity @s weapon.offhand with yuushya:textblock{BlockEntityTag:{Blocks:[{ShowScales:[1f,1f,1f],isShown:1b,TextLines:['{"text":"Hi"}']}]}}
+> setblock 92 -60 37 minecraft:stone
+> summon item_frame 92 -60 38 {Facing:3b,Fixed:1b,Item:{id:"yuushya:textblock",Count:1b,tag:{BlockEntityTag:{Blocks:[{ShowScales:[1f,1f,1f],isShown:1b,TextLines:['{"text":"Hi"}']}]}}}}
+do {"slot": 0}
+do {"look": {"from": "92 -59 40", "at": "92 -60 38"}}
+do {"wait": 30}
+shot held
+do {"screen": "inventory"}
+do {"wait": 20}
+shot inventory
+do {"screen": "close"}
+do {"macro": "clean_shot_end"}
+
+## YMB-02 | Entity Block screen: the shape button sets the collision shape
+@group client
+@commands Entity Block with shape none; press the shape button once; read the state
+@pass The block is fence after one press
+@fails ShowBlockScreen shapeButton, TransformType.SHAPE
+> setblock 96 -60 40 yuushya:showblock[shapes=none]{ControlSlot:0b,Blocks:[{Slot:0b,ShowPos:[0.0d,0.0d,0.0d],ShowRotation:[0.0f,0.0f,0.0f],ShowScales:[1.0f,1.0f,1.0f],BlockState:{Name:"minecraft:oak_log",Properties:{axis:"y"}},isShown:1b}]}
+> item replace entity @s weapon.mainhand with yuushya:gui_item
+do {"look": {"from": "96 -58 37", "at": "96 -60 40"}}
+do {"wait": 20}
+do {"use": "block"}
+do {"assert_screen": "ShowBlockScreen"}
+do {"click_widget": "No Collision"}
+do {"wait": 5}
+do {"screen": "close"}
+do {"wait": 20}
+> execute if block 96 -60 40 yuushya:showblock[shapes=fence] run say ymb shape fence
+do {"wait": 10}
+expect ymb shape fence
+
+## YMB-09 | A primitive goes into an Item Block as a layer
+@group client
+@commands Item Block with a diamond layer, cube_0 in the offhand, add layer in the screen; read and shot
+@pass The block holds a yuushya:cube_0 layer; LOOK: the cube renders
+@fails ItemBlockScreen add, primitive item models
+do {"macro": "clean_shot"}
+> setblock 100 -60 40 yuushya:itemblock{ControlSlot:0b,Blocks:[{Slot:0b,ShowPos:[0.0d,0.0d,0.0d],ShowRotation:[0.0d,0.0d,0.0d],ShowScales:[1.0d,1.0d,1.0d],ItemStack:{id:"minecraft:diamond",Count:1b},Color:-1,isShown:1b,enableBlock:0b}]}
+> item replace entity @s weapon.mainhand with yuushya:gui_item
+> item replace entity @s weapon.offhand with yuushya:cube_0
+do {"look": {"from": "100 -58 37", "at": "100 -60 40"}}
+do {"wait": 20}
+do {"use": "block"}
+do {"assert_screen": "ItemBlockScreen"}
+do {"click_widget": 70}
+do {"wait": 10}
+do {"screen": "close"}
+do {"wait": 20}
+> data get block 100 -60 40 Blocks
+do {"wait": 10}
+expect 100, -60, 40 has .*cube_0
+> item replace entity @s weapon.offhand with minecraft:air
+> item replace entity @s weapon.mainhand with minecraft:air
+shot placed
+do {"macro": "clean_shot_end"}
+
+## CQ-YMB-07 | Diagnostic: where a framed Text Block item draws its text (frame in open air, both sides)
+@group client
+@commands Fixed item frame facing south with no wall, a filled Text Block item and a diamond frame beside it; shots from south and north
+@pass LOOK: which side shows "Hi" and how far from the frame
+@fails models/item/textblock.json fixed transform, TextBlockSpecialRender
+do {"macro": "clean_shot"}
+> summon item_frame 104 -59 40 {Facing:3b,Fixed:1b,Invisible:0b,Item:{id:"yuushya:textblock",Count:1b,tag:{BlockEntityTag:{Blocks:[{ShowScales:[1f,1f,1f],isShown:1b,TextLines:['{"text":"Hi"}']}]}}}}
+> summon item_frame 106 -59 40 {Facing:3b,Fixed:1b,Item:{id:"minecraft:diamond",Count:1b}}
+do {"look": {"from": "105 -59 43", "at": "105 -59 40"}}
+do {"wait": 30}
+shot south
+do {"look": {"from": "105 -59 37", "at": "105 -59 40"}}
+do {"wait": 30}
+shot north
+do {"macro": "clean_shot_end"}
+
+## CQ-YMB-08 | Diagnostic: framed Text Block item with the fixed transform moved forward or back
+@group client
+@commands Scratch override of the item model (tools/scratch_query/ymb_frame_probe.py), z +4.5 then -4.5, resource reload, shots from the south
+@pass LOOK: which z puts "Hi" in front of the frame, readable
+@fails models/item/textblock.json fixed transform
+@needs CQ-YMB-07
+do {"macro": "clean_shot"}
+shell python3 $INST/tools/scratch_query/ymb_frame_probe.py $INST/development/backportedYuushyaModelling/src/main/resources/assets/yuushya/models/item/textblock.json . 4.5
+do {"reload": true}
+do {"look": {"from": "105 -59 43", "at": "105 -59 40"}}
+do {"wait": 30}
+shot zplus
+shell python3 $INST/tools/scratch_query/ymb_frame_probe.py $INST/development/backportedYuushyaModelling/src/main/resources/assets/yuushya/models/item/textblock.json . -4.5
+do {"reload": true}
+do {"wait": 30}
+shot zminus
+shell python3 $INST/tools/scratch_query/ymb_frame_probe.py x . off
+do {"reload": true}
+do {"macro": "clean_shot_end"}

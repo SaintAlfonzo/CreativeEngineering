@@ -5,8 +5,10 @@ package com.yuushya.modelling.item.showblocktool;
 
 import com.yuushya.modelling.blockentity.itemblock.ItemBlock;
 import com.yuushya.modelling.blockentity.showblock.ShowBlock;
+import com.yuushya.modelling.blockentity.textblock.TextBlock;
 import com.yuushya.modelling.gui.engrave.EngraveBlockResult;
 import com.yuushya.modelling.gui.engrave.EngraveItemResult;
+import com.yuushya.modelling.gui.engrave.EngraveTextResult;
 import com.yuushya.modelling.gui.history.HistoryMenu;
 import com.yuushya.modelling.item.AbstractMultiPurposeToolItem;
 import java.util.ArrayList;
@@ -38,7 +40,7 @@ public class HistoryItem extends AbstractMultiPurposeToolItem {
    public static final int HISTORY_LIMIT = 256;
    public static final Map<String, EngraveBlockResult> HISTORY_SHOWBLOCK_MAP = boundedHistory();
    public static final Map<String, EngraveItemResult> HISTORY_ITEMBLOCK_ITEM_MAP = boundedHistory();
-   // PHASE-B: public static final Map<String, EngraveTextResult> HISTORY_TEXTBLOCK_TEXT_MAP = boundedHistory();
+   public static final Map<String, EngraveTextResult> HISTORY_TEXTBLOCK_TEXT_MAP = boundedHistory();
 
    private static <V> Map<String, V> boundedHistory() {
       return Collections.synchronizedMap(new LinkedHashMap<>(16, 0.75F, true) {
@@ -76,8 +78,7 @@ public class HistoryItem extends AbstractMultiPurposeToolItem {
          ItemStack offhandItem = player.getOffhandItem();
          if (offhandItem.getItem() instanceof BlockItem blockItem) {
             Block block = blockItem.getBlock();
-            // PHASE-B: also `|| block instanceof TextBlock`.
-            if (block instanceof ShowBlock || block instanceof ItemBlock) {
+            if (block instanceof ShowBlock || block instanceof ItemBlock || block instanceof TextBlock) {
                ItemStack itemStack = offhandItem.copy();
                if (player.isCreative()) {
                   player.setItemInHand(InteractionHand.OFF_HAND, ItemStack.EMPTY);

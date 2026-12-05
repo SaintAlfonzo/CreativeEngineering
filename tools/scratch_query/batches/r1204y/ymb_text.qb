@@ -1,0 +1,45 @@
+# Run r1204y: Yuushya Text Block font spike (plan_yuushya_backport.md section 4, B2), single player, build 03.
+@@section 1
+@@title Yuushya Text Block spike
+@@date 2026-12-04
+@@table
+
+## CQ-YMB-01 | Text Block draws two fonts, readable from the front and visible from behind
+@group client
+@commands Place a Text Block with two layers (default and uniform font), shots from both sides
+@pass LOOK: white "Hello 123" above a gold one in another font; from behind the same text, mirrored; no render error
+@fails TextShader, FontRenderUtil, TextBlockEntityRender
+do {"macro": "clean_shot"}
+> setblock 40 -59 40 yuushya:textblock{Blocks:[{ShowScales:[.5f,.5f,.5f],isShown:1b,TextLines:['{"text":"Hello 123"}']},{ShowPos:[0d,-16d,0d],ShowScales:[.5f,.5f,.5f],isShown:1b,TextLines:['{"text":"Hello 123","font":"uniform","color":"gold"}']}]}
+do {"look": {"from": "42 -58 44", "at": "42 -59 40"}}
+do {"wait": 40}
+shot front
+do {"look": {"from": "42 -58 36", "at": "42 -59 40"}}
+do {"wait": 40}
+shot back
+reject \[.*ERROR\].*(yuushya|[Ff]ont|BlockEntity)
+do {"macro": "clean_shot_end"}
+
+## CQ-YMB-02 | Plain Entity, Item and Text Block items keep no tag after being drawn
+@group client
+@commands Three plain items in the hotbar, inventory opened and closed, client stacks read
+@pass No NBT on any of the three
+@fails YuushyaDataTags readers creating a tag
+do {"macro": "clean_shot"}
+> item replace entity @s hotbar.0 with yuushya:showblock
+> item replace entity @s hotbar.1 with yuushya:itemblock
+> item replace entity @s hotbar.2 with yuushya:textblock
+> item replace entity @s hotbar.3 with yuushya:textblock{BlockEntityTag:{Blocks:[{ShowScales:[1f,1f,1f],isShown:1b,TextLines:['{"text":"Hi"}']}]}}
+do {"wait": 40}
+do {"screen": "inventory"}
+do {"wait": 20}
+shot inventory
+do {"screen": "close"}
+do {"slot_item": 0}
+do {"slot_item": 1}
+do {"slot_item": 2}
+expect slot_item 0 yuushya:showblock x1
+expect slot_item 1 yuushya:itemblock x1
+expect slot_item 2 yuushya:textblock x1
+reject slot_item [012] .* nbt
+do {"macro": "clean_shot_end"}

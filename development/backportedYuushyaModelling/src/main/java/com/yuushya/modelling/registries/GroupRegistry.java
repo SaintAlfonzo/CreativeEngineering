@@ -2,7 +2,6 @@
 // Backport of Yuushya Modelling 2.4.1 registries/GroupRegistry (MIT, see NOTICE-upstream-MIT.txt) to Forge 1.19.2:
 // 1.20's registered CreativeModeTab.builder() tabs -> 1.19.2 CreativeModeTab subclasses (created during mod
 // construction; items join them through Item.Properties.tab in ItemRegistry). fillItemList keeps upstream's item order.
-// The Text Block entry follows the Modelling tab's Item Block in phase B (PHASE-B).
 package com.yuushya.modelling.registries;
 
 import net.minecraft.core.NonNullList;
@@ -37,6 +36,7 @@ public class GroupRegistry {
          add(items, ItemRegistry.HISTORY_ITEM);
          add(items, ItemRegistry.SHOW_BLOCK);
          add(items, ItemRegistry.ITEM_BLOCK);
+         add(items, ItemRegistry.TEXT_BLOCK);
          add(items, ItemRegistry.THE_ENCYCLOPEDIA);
          add(items, ItemRegistry.SHIMMERING_PEARL);
          add(items, ItemRegistry.EVERLASTING_WOOD);

@@ -26,7 +26,7 @@ PROJ = ROOT / 'development' / 'backportedYuushyaModelling'
 RES = PROJ / 'src' / 'main' / 'resources'
 SRC = PROJ / 'src' / 'main' / 'java'
 EXPECTED_RECIPES = 52
-VANILLA_KEYS = {'narrator.select', 'options.generic_value', 'options.percent_value'}
+VANILLA_KEYS = {'narration.edit_box', 'narrator.select', 'options.generic_value', 'options.percent_value'}
 
 errors = []
 
@@ -133,7 +133,7 @@ def check_lang(ids):
 	for k in sorted(set(re.findall(r'translatable\(\s*"([A-Za-z0-9_.]+)"', text))):
 		if k not in lang and k not in VANILLA_KEYS and not k.endswith('.'):
 			err(f'lang key {k} used in code, missing from en_us')
-	blocks = {'showblock', 'itemblock'}
+	blocks = {'showblock', 'itemblock', 'textblock'}
 	for i in ids:
 		k = ('block.yuushya.' if i in blocks else 'item.yuushya.') + i
 		if k not in lang:
@@ -144,7 +144,8 @@ def check_lang(ids):
 			err(f'en_us {k}: no registered {m.group(1)} (bug B4 kind)')
 	# enum-built keys: Mode("x") -> gui.<screen>.mode.x, BlockShape -> gui.showBlockScreen.shape.<name>
 	for screen, f in (('showBlockScreen', 'gui/showblock/ShowBlockScreen.java'),
-					  ('itemBlockScreen', 'gui/itemblock/ItemBlockScreen.java')):
+					  ('itemBlockScreen', 'gui/itemblock/ItemBlockScreen.java'),
+					  ('showBlockScreen', 'gui/textblock/TextBlockScreen.java')):
 		p = SRC / 'com' / 'yuushya' / 'modelling' / f
 		body = p.read_text(encoding='utf-8').split('enum Mode', 1)
 		if len(body) == 2:

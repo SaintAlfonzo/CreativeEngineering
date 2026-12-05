@@ -5,8 +5,10 @@ package com.yuushya.modelling.utils;
 
 import com.yuushya.modelling.blockentity.itemblock.ItemBlockEntity;
 import com.yuushya.modelling.blockentity.showblock.ShowBlockEntity;
+import com.yuushya.modelling.blockentity.textblock.TextBlockEntity;
 import com.yuushya.modelling.gui.itemblock.ItemBlockScreen;
 import com.yuushya.modelling.gui.showblock.ShowBlockScreen;
+import com.yuushya.modelling.gui.textblock.TextBlockScreen;
 import com.yuushya.modelling.item.showblocktool.GetBlockStateItem;
 import java.nio.file.Path;
 import net.minecraft.client.Minecraft;
@@ -47,8 +49,9 @@ public class ClientMethod {
          Minecraft.getInstance().setScreen(new ShowBlockScreen(showBlockEntity, newBlockState));
       } else if (blockEntity instanceof ItemBlockEntity itemBlockEntity) {
          Minecraft.getInstance().setScreen(new ItemBlockScreen(itemBlockEntity, newItemStack));
+      } else if (blockEntity instanceof TextBlockEntity textBlockEntity) {
+         Minecraft.getInstance().setScreen(new TextBlockScreen(textBlockEntity));
       }
-      // PHASE-B: else if TextBlockEntity -> new TextBlockScreen(textBlockEntity, new ArrayList<>()).
    }
 
    public static String getClipboard() {

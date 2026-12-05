@@ -1,6 +1,6 @@
 # Yuushya Modelling 2.4.1: jar upgrade and backport report
 
-Written 2026-11-25 as an investigation; phase A of the backport is built since then ([plan_yuushya_backport.md](old_plans_need_execute/plan_yuushya_backport.md),
+Written 2026-11-25 as an investigation; phases A and B of the backport are built since then ([plan_yuushya_backport.md](old_plans_need_execute/plan_yuushya_backport.md),
 status in `mod-integration #29`; the fork replaces the 2.2.0 jar). Before it: `yuushya-modelling-1.19.2-forge-2.2.0.jar` (mod id
 `yuushya_modelling`, item namespace `yuushya`, in `mods/` and `server_mods/`). Newer jar:
 `DecompiledMods/yuushya_modelling-1.20.1-2.4.1.jar` (Forge 47, 1.20.1, built 2026-04-23); a NeoForge 1.21.1 build of
@@ -55,7 +55,7 @@ startup-time note, not a blocker.
 | Id | Name | What it is |
 |---|---|---|
 | `yuushya:itemblock` | Item Block | Like the Entity Block but its layers are item models: per-layer position, rotation, scale, color (RGB picker), brightness, AO and full-block AO, mirror; Incremental, Fine Tune, Input, Color and Custom Size modes; "pre-apply" to all layers. Recipe: quartz + wheat + kelp -> 8. Drops itself. |
-| `yuushya:textblock` | Text Block | Renders text lines in the world: font list (every loaded font), color, mirror, cull face, block/item backdrop, per-line transform. Own text shader and glyph render types (mixin on `GlyphRenderTypes`). |
+| `yuushya:textblock` | Text Block | Renders text lines in the world: font list (every loaded font), color, mirror, cull face, block/item backdrop, per-line transform. Own text shader and glyph render types (mixin on `GlyphRenderTypes`). **Built in phase B (2026-12-04):** no mixin on 1.19.2, `client/TextShader` builds the culling-off render type from each glyph's own one; the screen has a font list (sorted), the style buttons B I U S O, a color widget with 9 presets, share-code copy and paste, and Enter makes a new row (two-line text; the block and item break text at newlines); a filled item shows its text in the slot, both hands and item frames (item transforms fixed in `models/item/textblock.json`). No recipe and no loot table (the Destroy item returns it). Details and deviations: `development/backportedYuushyaModelling/PORT_NOTES.md` sections 3 to 5. |
 
 Both keep the Entity Block's tools (Shifter, Rotator, Sizer, Layer-Switcher, GUI Terminal, Destroy item,
 Modelling Chisel templates).
@@ -203,7 +203,7 @@ Drafted for the build; queue rows (`SQ-YMB-`, `CQ-YMB-`) are written when it is 
 
 - [x] **YMB-01 Old builds load:** a world with 2.2 Entity Blocks (several layers, rotated, scaled, lit) -> with the
   fork every block shows the same layers, has no collision, AO off; no missing-state or NBT errors in the log.
-- [ ] **YMB-02 Collision shapes:** cycle each of the 5 shapes on one Entity Block, walk into and onto it -> No
+- [x] **YMB-02 Collision shapes:** cycle each of the 5 shapes on one Entity Block, walk into and onto it -> No
   Collision passes through, Fence blocks at 1.5 high, Bottom/Top Half and Block collide as named; persists after relog.
 - [x] **YMB-03 Fine Tune mode:** set rotation 90.5 and offset 2.05 in Fine Tune -> values render and survive relog on
   a dedicated server.
@@ -227,7 +227,7 @@ Drafted for the build; queue rows (`SQ-YMB-`, `CQ-YMB-`) are written when it is 
 - [ ] **YMB-13 Dedicated server:** start a dedicated server with the fork -> no client class loads; a client with the
   fork joins and edits a block that a second client sees updated.
 - [ ] **YMB-14 Text Block (phase B):** place, enter two lines, change font, color, mirror, cull -> renders the same
-  for a second client; text survives relog.
+  for a second client; text survives relog. *Single client PASS 2026-12-04 r1204y; second client and relog open.*
 
 ## 4. History
 
@@ -240,3 +240,4 @@ Drafted for the build; queue rows (`SQ-YMB-`, `CQ-YMB-`) are written when it is 
   (run by `tools/test_yuushya_data.sh` in `check_all.py`). The primitive count is 32, not 34.
 - 2026-11-25: A11 look-check: port faults P1 to P3 fixed in build 02 (section 1.5b), upstream bug B7 and three
   upstream behaviors recorded (section 1.5).
+- 2026-12-04: phase B built (plan B0 to B6): Text Block with its screen, two-line text, fonts and item transforms, builds `2.4.1-ce-19.2-03` to `-05`, 05 installed; run r1204y in [scratch_run_2026-12-03b.md](testing/scratch_run_2026-12-03b.md) section 7 (YMB-02 and YMB-14 single client PASS; YMB-09 and the font shots left to the owner). Rows `mod-integration #29` and `#36`.

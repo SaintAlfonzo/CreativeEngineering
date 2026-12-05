@@ -5,8 +5,10 @@ package com.yuushya.modelling.gui;
 
 import com.google.common.collect.Lists;
 import com.yuushya.modelling.blockentity.itemblock.ItemBlock;
+import com.yuushya.modelling.blockentity.textblock.TextBlock;
 import com.yuushya.modelling.gui.engrave.EngraveBlockResult;
 import com.yuushya.modelling.gui.engrave.EngraveItemResult;
+import com.yuushya.modelling.gui.engrave.EngraveTextResult;
 import com.yuushya.modelling.gui.engrave.IEngraveResult;
 import com.yuushya.modelling.network.TransformDataListPacket;
 import java.util.ArrayList;
@@ -151,8 +153,10 @@ public abstract class AbstractEngraveMenu extends AbstractContainerMenu {
          if (blockItem.getBlock() instanceof ItemBlock) {
             this.useItemRecipes = AbstractEngraveMenu.BLOCK_TYPE.BLOCK;
             this.recipes = new ArrayList<>(this.getItemBlockRecipes());
+         } else if (blockItem.getBlock() instanceof TextBlock) {
+            this.useItemRecipes = AbstractEngraveMenu.BLOCK_TYPE.TEXT;
+            this.recipes = new ArrayList<>(this.getTextBlockRecipes());
          } else {
-            // PHASE-B: a TextBlock input sets BLOCK_TYPE.TEXT and lists getTextBlockRecipes() (EngraveTextResult).
             this.useItemRecipes = AbstractEngraveMenu.BLOCK_TYPE.ITEM;
             this.recipes = new ArrayList<>(this.getShowBlockRecipes());
          }
@@ -163,7 +167,7 @@ public abstract class AbstractEngraveMenu extends AbstractContainerMenu {
 
    protected abstract List<EngraveItemResult> getItemBlockRecipes();
 
-   // PHASE-B: protected abstract List<EngraveTextResult> getTextBlockRecipes();
+   protected abstract List<EngraveTextResult> getTextBlockRecipes();
 
    public void setupResultSlotServer(ItemStack resultItemStack) {
       ItemStack itemStack = resultItemStack.copy();

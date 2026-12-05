@@ -30,7 +30,10 @@ public class EngraveMenu extends AbstractEngraveMenu {
       return EngraveItemResultLoader.ITEMBLOCK_ITEM_MAP.values().stream().toList();
    }
 
-   // PHASE-B: getTextBlockRecipes() -> EngraveTextResultLoader.TEXTBLOCK_ITEM_MAP.
+   @Override
+   protected List<EngraveTextResult> getTextBlockRecipes() {
+      return EngraveTextResultLoader.TEXTBLOCK_ITEM_MAP.values().stream().toList();
+   }
 
    public MenuType<?> getType() {
       return MenuRegistry.EngraveMenu.get();

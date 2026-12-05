@@ -90,13 +90,13 @@ Starts after phase A is installed and YMB-01 to YMB-13 pass.
 
 | Step | Work |
 |---|---|
-| B0 | Register `yuushya:textblock`, its block entity (`textblockentity`), `TextBlockItem`, blockstate and model (`block/blank`). |
-| B1 | Text data: `TransformTextData`, `TextTransformType`, `ITransformTextDataInventory`, text packets (`TextLinesPacket`, `TextTransformDataOncePacket`), Engrave text results (`EngraveTextResult*`), reload command `texts`. |
-| B2 | Font path, the risk: 1.19.2 has no `GlyphRenderTypes`; `BakedGlyph` holds its normal, see-through and polygon-offset render types itself. Rewrite `GlyphRenderTypesMixin` as a mixin (or accessor) on 1.19.2 `BakedGlyph` / `Font` that swaps in the custom text render type; `TextShader` and `CustomizableTextureState` on 1.19.2 `RenderType.CompositeState`; `FontRenderUtil` on 1.19.2 `Font.renderChar` (mojang `Matrix4f`); font list from `FontManager.fontSets`. Access transformer entries for these, 1.19.2 names. Spike first: one line of text in one font on a placed block, then the rest. |
-| B3 | Renderers: `TextBlockEntityRender`, `TextBlockSpecialRender`, `SimpleGeneratedModel` (item backdrop), mirror and cull face. |
-| B4 | Screens: `TextBlockScreen`, `StyledMultiLineEditBox` / `StyledMultilineTextField` (1.19.3 multiline field ported to 1.19.2 widgets), `FontList`, `TextIconList`, `TextTransformComponent`. |
-| B5 | Assets and lang for the Text Block; look-check capture of the Text Block screen and a placed block with two fonts. |
-| B6 | Docs, YMB-14 queue rows, changelog bullet, rebuild and install. |
+| B0 (done 2026-12-04) | Register `yuushya:textblock`, its block entity (`textblockentity`), `TextBlockItem`, blockstate and model (`block/blank`). |
+| B1 (done 2026-12-04) | Text data: `TransformTextData`, `TextTransformType`, `ITransformTextDataInventory`, text packets (`TextLinesPacket`, `TextTransformDataOncePacket`), Engrave text results (`EngraveTextResult*`), reload command `texts`. |
+| B2 (done 2026-12-04) | Font path, the risk: 1.19.2 has no `GlyphRenderTypes`; `BakedGlyph` holds its normal, see-through and polygon-offset render types itself. Rewrite `GlyphRenderTypesMixin` as a mixin (or accessor) on 1.19.2 `BakedGlyph` / `Font` that swaps in the custom text render type; `TextShader` and `CustomizableTextureState` on 1.19.2 `RenderType.CompositeState`; `FontRenderUtil` on 1.19.2 `Font.renderChar` (mojang `Matrix4f`); font list from `FontManager.fontSets`. Access transformer entries for these, 1.19.2 names. Spike first: one line of text in one font on a placed block, then the rest. |
+| B3 (done 2026-12-04) | Renderers: `TextBlockEntityRender`, `TextBlockSpecialRender`, `SimpleGeneratedModel` (item backdrop), mirror and cull face. |
+| B4 (done 2026-12-04) | Screens: `TextBlockScreen`, `StyledMultiLineEditBox` / `StyledMultilineTextField` (1.19.3 multiline field ported to 1.19.2 widgets), `FontList`, `TextIconList`, `TextTransformComponent`. |
+| B5 (done 2026-12-04) | Assets and lang for the Text Block; look-check capture of the Text Block screen and a placed block with two fonts. |
+| B6 (done 2026-12-04) | Docs, YMB-14 queue rows, changelog bullet, rebuild and install. |
 
 ## 5. Tests
 
@@ -177,3 +177,4 @@ the look-checks.
   a `\u` escape), P3 icon lists not clipped (scissor as 1.20). Upstream behavior, unchanged: B7 (AO toggle drops the
   unsent color preview until close), Item Block layers untinted, mode reset after the Save dialog; the Grass Block
   `age` property is Immersive Weathering's.
+- 2026-12-04: phase B built, steps B0 to B6 (`mod-integration #36`; phase A leftovers in `#29`). B2 font spike passed with no mixin (`TextShader` builds the culling-off render type from the glyph's own one); screens, two-line text, share-code paste and item transforms fixed over builds 03 to 05; 05 installed (`-PskipChecks`: other sessions' check failures; `server_mods/` copy replaced by hand). Runs: [scratch_run_2026-12-03b.md](../testing/scratch_run_2026-12-03b.md) section 7 (YMB-02 PASS, YMB-14 single client PASS, shots for the owner). A12 names.md and stack_sizes.md: no Text Block row added, those catalogs are dump-generated and hold none of the new Yuushya items. Owner questions: [plan_yuushya_backport_decisions.md](plan_yuushya_backport_decisions.md).
