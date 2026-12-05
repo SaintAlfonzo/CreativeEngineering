@@ -291,15 +291,17 @@ temperature rules are in [plan_cold_sweat.md](plan_cold_sweat.md) section 2 and 
 | Old id | Now |
 |---|---|
 | D1 | Yes, integrate (owner, 2026-12-04) |
-| D2 | CS-12 |
+| D2 | Level effects and damage: plan 2.6 |
 | D3 | The pack's seasons set the temperature (plan 2.3) |
-| D4, D5 | CS-1 |
-| D6, D7 | CS-25, CS-26 |
+| D4, D5 | Off: Cold Sweat's freezing and ice drops (plan 2.12) |
+| D6 | Cold Sweat's goat fur stays, Wardrobe's merges into it (plan 2.14) |
+| D7 | Nether's Delight's hoglin hide stays (plan 2.14) |
 | D8, D9 | Yes (plan 2.7, 2.11, 2.13) |
 | D10 | No potions in the Hearth (plan 2.13) |
-| D11, D12 | CS-27, CS-28 |
-| D13 | Untouched jar; where the pack's code goes is CS-2 |
-| D14 | CS-29 |
+| D11 | Sleep blocked at hot, burning, cold and freezing (plan 2.13) |
+| D12 | "Hearth Smokestack", "Heating Boiler" (plan 2.14) |
+| D13 | Untouched jar; the pack's code goes in the new mod Creative Elements (plan section 5) |
+| D14 | Power Grid devices give off heat by their own heat value (plan 2.11) |
 
 ## 6. File map (planned)
 

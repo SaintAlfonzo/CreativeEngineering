@@ -14,13 +14,14 @@ Nothing is built. Phases build in this order; rows inside a phase can go in any 
 
 | Phase | Work | Rows | Waits on |
 |---|---|---|---|
-| 1 | Add the jar: configs, item merges, tags, loot, potions, names (cold_sweat.md section 4) | `largecontent/mod-additions #77` | CS-25 to CS-28 |
-| 2 | The scale and the world temperature, checked on the height graph before the rest is tuned | `temperature #1`, then `#2`, `#3`, `#4`; `#5` (graph) with them | CS-2 to CS-10 |
-| 3 | What the player feels and sees | `temperature #6`, `#7` | phase 2; CS-12 to CS-15 |
-| 4 | Clothing, food, Hearth fuel | `temperature #8`, `#18`, `#19` | phase 2; CS-16, CS-23 |
-| 5 | Water, fluids, wetness, heat sources | `temperature #10` to `#16`, `blockrunner #32` | phase 2; CS-11, CS-18 to CS-22, CS-29 |
-| 6 | Mobs | `temperature #9` | phases 2 and 4; CS-17 |
-| 7 | Water freezing and icebergs | `temperature #17` | CS-1, CS-24 |
+| 0 | New mod Creative Elements; the parts listed in section 5 move into it first | `creative-split #1` | nothing |
+| 1 | Add the jar: configs, item merges, tags, loot, potions, names (cold_sweat.md section 4) | `largecontent/mod-additions #77` | nothing |
+| 2 | The scale and the world temperature, checked on the height graph before the rest is tuned | `temperature #1`, then `#2`, `#3`, `#4`; `#5` (graph) with them | phase 0 |
+| 3 | What the player feels and sees | `temperature #6`, `#7`; art `#26` | phase 2; art pinned on `texture-tooling #2`, CS-30 to CS-32 |
+| 4 | Clothing, food, Hearth fuel | `temperature #8`, `#18`, `#19` | phase 2 |
+| 5 | Water, fluids, wetness, heat sources | `temperature #10` to `#16`, `blockrunner #32` | phase 2 |
+| 6 | Mobs | `temperature #9`, `#20` to `#25` | phases 2 and 4 |
+| 7 | Water freezing and frozen oceans | `temperature #17` | phase 2 |
 
 ## 2. Rules
 
@@ -31,17 +32,20 @@ corrected at any time. A question that changes the result has an id (CS-n) in th
 
 - One 0 to 100 scale; all behavior follows it. Celsius, Fahrenheit, Kelvin and a plus/minus scale around the center
   (for example -10 to +10) only change how it is shown.
-- Seven levels: freezing, cold, chilly, comfortable, warm, hot, burning. Where each starts: CS-3.
+- Seven levels: freezing 0 to 10, cold to 25, chilly to 40, comfortable to 60, warm to 75, hot to 90, burning to 100.
+  "1 level" is 15 points.
+- Effects follow body temperature, which drifts toward the surroundings.
 - *Reading:* "temperate" as a temperature in the notes means comfortable.
 
 ### 2.2 World temperature
 
-Factors apply in this order; each one is an offset measured in levels (how they combine: CS-5).
+Factors apply in this order; each one is an offset measured in levels, and offsets add up (a hot biome at midnight is
+warm). The Nether, the End and cave biomes set the temperature; only fluids and heat sources change it after that.
 
 | # | Factor | Rule |
 |---|---|---|
 | 1 | Dimension | The Nether is always hot, its flesh biome warm. The End is always cold |
-| 2 | Biome and season, weather, time of day, height | Overworld at or above y48, or 16 blocks below the surface and up (config, CS-6): 2.3 and 2.4 |
+| 2 | Biome and season, weather, time of day, height | Overworld from 16 blocks below the surface up (default), or from y48 up (config): 2.3 and 2.4 |
 | 3 | Underground | Overworld below that line: 2.5 |
 | 4 | Fluid the player is in | 2.10 |
 | 5 | Heat and cold sources | 2.11. Smallest effect, applied last |
@@ -57,7 +61,8 @@ Factors apply in this order; each one is an offset measured in levels (how they 
 | Cold, snows late autumn to early spring | cold in winter, chilly in the rest of autumn and spring |
 | Snows all year | cold; freezing all year in cold mountains, ice spikes and other extreme ice and snow biomes |
 
-Seasons not listed and biomes without a season type: CS-8. The season types are the pack's own
+Temperate biomes are comfortable in spring and autumn, cold biomes in summer. Permanent-season islands follow their own
+season; biomes without a season type are comfortable. The season types are the pack's own
 ([weather.md](weather.md), [weather_by_biome.md](weather_by_biome.md)).
 
 | Weather (only with sky access) | Effect | Cannot go below |
@@ -93,25 +98,25 @@ A cave biome sets the temperature and overrides depth:
 | Cave biome | Temperature |
 |---|---|
 | Lush caves, underground jungle | warm |
-| Dripstone caves, deep caves | chilly |
-| Ice caves | cold |
-| Desert caves | hot |
+| Dripstone caves, deep caves, deep dark | chilly |
+| Ice caves, frostfire caves | cold |
+| Desert caves, thermal caves | hot |
 | Mantle caves | burning |
-| Andesite, diorite, granite, tuff caves | by depth |
-| Thermal, fungal, infested, crystal, frostfire caves, deep dark | CS-10 |
+| Andesite, diorite, granite, tuff, fungal, infested caves | by depth |
 
 Otherwise by depth, changing evenly between the heights:
 
 | Surface biome | y48 down | Then |
 |---|---|---|
-| Hot-ish | to y-16: from the warmer surface temperature to the edge of comfortable (CS-9) | the shared part below |
+| Hot-ish | to y-16: from the warmer surface temperature to the warm edge of comfortable | the shared part below |
 | Temperate | to y32: from comfortable to the middle of chilly; to y-16: back to the edge of comfortable | the shared part below |
 | Cold-ish | to y-16: from the colder surface temperature to the edge of comfortable | the shared part below |
 
 Shared part: y-16 to y-32 comfortable to the edge of warm; y-32 to y-48 to the edge of hot; y-48 to y-64 to the edge of
 burning.
 
-Surface height is Cold Sweat's averaged one, but taken per chunk and counting only naturally generated blocks (CS-7).
+Surface height is averaged per chunk and saved when the chunk generates, before structures, trees and other features.
+Existing chunks save it on first load.
 The graph (`temperature #5`): height up the side, temperature across, several biomes, one per config option.
 
 ### 2.6 Effects on the player
@@ -121,15 +126,28 @@ extreme level also has all the effects of the milder ones on its side.
 
 | Level | Adds |
 |---|---|
-| Freezing | constant frost damage, frozen hearts, ice overlay |
-| Cold | Mining Fatigue, Slowness, shivering |
-| Chilly | hungry faster, lower knockback |
+| Freezing | no sprinting, frozen hearts, ice overlay, 1 heart of frost damage every 3 seconds |
+| Cold | Mining Fatigue, Slowness, shivering, slower attacks (20%), lower jumps |
+| Chilly | hungry faster, slower bow draw (20%), visible breath |
 | Comfortable | nothing |
-| Warm | hungry faster, lower knockback |
-| Hot | Mining Fatigue, Slowness, sweating (white drips like water) |
-| Burning | constant fire damage that does not stack with fire or lava damage; burning hearts or a blur overlay (CS-13) |
+| Warm | hungry faster, costly sprinting and jumping (50% more hunger), minor sweating (white drips like water) |
+| Hot | Mining Fatigue, Slowness, sweating, view sway, weaker attacks (15%) |
+| Burning | no sprinting, heat blur, burning hearts, 1 heart of fire damage every 3 seconds that does not stack with fire or lava damage |
 
-A HUD icon shows the current temperature, and players can see their own acclimation (CS-14, CS-15).
+- HUD: the icon is always on and shows body and surroundings when they differ. The Thermometer (a curio) gives more
+  detail: hovering over the icon in the inventory then shows exact numbers and acclimation. Power Grid's Thermometer
+  block is renamed "Wire Thermometer".
+
+Art (`temperature #26`, pinned on `texture-tooling #2`). Sheets: [art_candidates.png](cold_sweat/art_candidates.png),
+[thermometer_levels.png](cold_sweat/thermometer_levels.png), [burning_hearts.png](cold_sweat/burning_hearts.png).
+
+- Level icons: the flame from vanilla's Fire Resistance icon and the snowflake from Cold Sweat's Ice Resistance icon, cut
+  out and put on a new background, one palette per level (CS-31, CS-32).
+- HUD marks: 8 px, bottom right. World: the Supplementaries globe without its gold stand. Body: CS-30 (a leather
+  chestplate stands in for now).
+- Thermometer level textures: drawn by the owner (the 8 Cold Sweat states do not fit 7 levels).
+- Hearts: vanilla's frozen heart for every cold use (Cold Sweat's frozen heart art is not used). Burning hearts: vanilla's
+  frozen heart recolored with the lava palette.
 
 ### 2.7 Clothing
 
@@ -139,20 +157,61 @@ top. Clothing and armor also work in cosmetic slots, with a tooltip saying so.
 | Set | In heat | In cold |
 |---|---|---|
 | Metal | about 1 level cooler, except in fire or lava | about 1.5 levels colder, not past the edge of freezing |
-| Netherite | about 2 levels cooler, not past comfortable | about 2 levels warmer, not past comfortable |
+| Netherite, echo | about 2 levels cooler, not past comfortable | about 2 levels warmer, not past comfortable |
 | Leather, cloth, fabric | | 1 level warmer |
-| Dragon | immune | immune |
-| Echo | CS-16 | CS-16 |
+| Felsic | immune (*reading* of "warm immune") | as netherite |
+| Dragon, full set | immune | immune |
 
 ### 2.8 Mobs
 
-Cold, temperate, warm or no temperature, each with its own range and reduced penalties (CS-17).
+"+n" is how many levels a mob is outside its own comfortable range.
+
+- **Animals** (`temperature #9`): feel fewer factors (no time of day, no height) and get a flat 1 level pull toward the
+  middle of their range. Small animals (chicken, rabbit, fox, bees): +1 no breeding, +2 slowed, +3 1 heart every 10 s.
+  Large animals (cow, pig, sheep, horse): +1 nothing, +2 no breeding and slowed, +3 slowed. Pets follow their size and
+  never take damage. Neutral animals (wolves, bears, llamas) follow the animal rules.
+- **Water mobs**: feel only the water they are in; +2 and +3 slowed, no breeding; never damaged.
+- **Villagers, pillagers, witches** (`temperature #22`): +1 nothing, +2 slowed (villagers stop breeding), +3 1 heart
+  every 10 s. In cold biomes they spawn in leather: boots 90%, then chestplate, leggings or both about 38/38/25%, no
+  helmets. The armor is drawn only when MCA is installed (vanilla villagers have no armor layer).
+- **Skeletons** (`temperature #21`): cold ones get Slowness and worse aim; a 5% chance a minute to turn into a stray
+  when cold, and they turn after 30 s freezing. Warm ones are unaffected.
+- **Zombies** (`temperature #21`): cold ones get Slowness and Weakness; 5% a minute to turn Frostbitten when cold, and
+  they turn after 30 s freezing. Hot ones get Slowness and Weakness; 5% a minute to turn into a husk when hot, and they
+  turn after 30 s burning, which puts them out.
+- **Frostbitten** (`temperature #20`): Minecraft 26.4's Frostbite, ported and renamed. Ice ball item and projectile,
+  freezing hits, walks on powder snow, own spawns in cold biomes and ice caves. Sometimes spawns holding an icicle that
+  hits like a stone or copper knife, has 4 durability, and never breaks while a Frostbitten holds it.
+- **Creepers** (`temperature #25`): same damage, knockback scaled from 0.25x (freezing) to 3x (burning).
+- **Bugs** (`temperature #25`; spiders, silverfish, cave spiders, centipedes, cockroaches, flies, bees): ignore time of
+  day, height and depth. Chilly: Slowness I, Weakness I; cold: Slowness III, Weakness II; freezing: barely move or bite;
+  burning: Slowness I; otherwise heat does nothing.
+- **Slimes** (`temperature #24`): comfortable at comfortable. Jumps 25% lower at chilly, 50% lower at cold, none at
+  freezing; 10%, 25%, 50% higher at warm, hot, burning. Hot slimes split into smaller ones (10% a minute hot, 30%
+  burning) down to the smallest, with no death animation or particles.
+- **Magma cubes** (`temperature #24`): comfortable at hot. 25% higher jumps at burning, 25% lower at warm, 50% lower at
+  comfortable, none at cold or colder; any but the smallest take damage when freezing.
+- **Nether mobs** (`temperature #23`):
+
+| Level | Fire family (blaze, strider, ghast, wither skeleton, bone serpent, foxhound, laviathan) | Heat family (piglins, hoglins, warped toad, crimson mosquito, straddler, dropbear) |
+|---|---|---|
+| Burning | fine | 1 heart every 10 s |
+| Hot | fine | fine |
+| Warm | slowed | fine |
+| Comfortable | slowed, weak | slowed |
+| Chilly | very slow, weak | slowed, weak |
+| Cold | 1 heart every 10 s | very slow, weak |
+| Freezing | 1 heart every 5 s | 1 heart every 10 s |
+
+- **Flesh mobs**: burn in fire but not from burning heat; growing Slowness and Weakness at comfortable and colder; frost
+  damage when freezing.
+- **Immune**: endermen and every End mob, phantoms, golems and other constructs, bosses.
 
 ### 2.9 Waterskins and drying
 
 - A waterskin takes the temperature of the water it is filled from. A neutral skin is chilly water.
 - Water cauldrons keep their temperature, to and from a waterskin; mixing averages it.
-- Cooling in the Nether goes only down to hot (CS-11).
+- In the Nether they only help against burning, bringing you back to hot.
 - Drying starts once there is no water or rain; after that only temperature sets the speed. Faster in the Nether, never in
   the End. A sponge or burning removes wetness. Any full diving set ignores wetness, even without air.
 
@@ -175,34 +234,47 @@ Water keeps a constant temperature, changing only with the season (instantly).
 - Other fluids apply their temperature only to someone in them. All fluids in pipes and tanks give theirs off, including
   fluids without a block (those get a set value). In large tanks the heat follows the fluid level, so one lava bucket does
   not heat a whole tank; in Create tanks, every block full of fluid gives off heat.
-- Chocolate, honey and milk are warm, and leave the player sticky instead of wet (CS-22).
+- Chocolate, honey and milk are warm, and leave the player sticky instead of wet: Slowness I and lower jumps until
+  water touches you or 30 seconds pass (`blockrunner #32`).
 
 ### 2.11 Heat sources
 
+- Sources reach 5 blocks by default: fluid pipes and tanks, lava, campfires, running furnaces and machines. Power Grid
+  devices give off heat in step with their own heat value.
 - Values come from heat and cold sources reaching the player through air and passable blocks, like the pack's radiant
-  melting ([melting.md](melting.md)). Worked out only when needed, and only between the player and the sources (CS-18).
+  melting ([melting.md](melting.md)). Worked out only when needed, and only between the player and the sources,
+  with walls weakening the heat. Nothing is saved in the air.
 - Skipped when it cannot change the result: heat in the Nether, cold in cold biomes, anything in the End, or a target
   already at that temperature.
 - Sources include pipes and tanks of hot fluid, Nether portals, lit furnaces, smokers and campfires, running machines,
   power blocks and accumulators, burning mobs, fueled furnace minecarts.
 - Every block has one heat value. It replaces Brewin' and Chewin's own keg heat, affects keg speed, and is shown in
-  WTHIT (CS-20).
-- Soul flames are warm, override other temperatures around them and cool hot places; other Cold Sweat soul mechanics stay,
-  with an endothermic tooltip (CS-21).
+  WTHIT. Kegs keep their five temperature steps, read from the new scale, so no recipe changes.
+- Soul flames pull everything within 5 blocks toward warm, heating cold places and cooling hot ones; other Cold Sweat
+  soul mechanics stay, with an endothermic tooltip.
 
 ### 2.12 Freezing water
 
-Held until CS-1 is answered, because the notes also say not to include new ice and freezing rules.
+Cold Sweat's own freezing and ice-drop settings are off. The pack's rules:
 
 - Water below surface ice, or without sky access (rivers included, oceans not), freezes in a frozen enough biome.
-- Remove artificial freezeproof blocks in icebergs; use slow freezing water instead (CS-24).
+- Frozen oceans: vanilla's warmer patches (temperature modifier `frozen`, 0.2) that keep icebergs from freezing into
+  one flat sheet are replaced by slow freezing water (*reading* of the owner's note).
 
 ### 2.13 Hearth and food
 
 - No potions in the Hearth. Clay is not cold fuel. More warm and cold fuels, all values audited, and a tooltip with the
   fuel amount.
-- Warm foods raise the temperature and cold foods lower it, each up or down to its own cap. Spicy foods cancel warm
-  penalties (CS-23).
+- Warm foods raise the temperature 1 level and cold foods lower it 1 level, for 3 minutes.
+- Spicy foods add 2 levels of heat with no cap and cancel every heat penalty except damage. If that reaches burning, its
+  damage stacks with the burning damage and ticks 3 times as often.
+- No sleeping while body temperature is hot, burning, cold or freezing.
+
+### 2.14 Adding the mod
+
+- Goat fur: Cold Sweat's item stays; Wardrobe's merges into it. Hoglin hide: Nether's Delight's stays; Cold Sweat's
+  merges into it.
+- Renamed: "Hearth Smokestack", "Heating Boiler".
 
 ## 3. What Cold Sweat already provides
 
@@ -231,6 +303,34 @@ Read in the decompiled 2.4.5 source; not run.
 | `tooling/scratch-1115-follow-ups #20` | Melting. Not changed by this plan |
 | `gear/tuning #11` | Diving gear for every tier; all of it counts for drying |
 
-## 5. Running changes
+## 5. Creative Elements (new mod)
+
+Owner, 2026-12-04: temperature and the pack's world physics move out of Creative Compat into a new mod, Creative
+Elements (id `creativeelements`), row `creative-split #1`. Move list from a read of the code on 2026-12-04 (counts are
+Java classes):
+
+| Part | From Creative Compat | Config and data |
+|---|---|---|
+| Temperature (new) | none, built here | own `[temperature]` sections |
+| BlockRunner and pass-through | `surface/` (56), mixins `BlockRunner*`, `*Pass*`, `*Sink*`, `LayerJump`, `SnowLayer*`, `Srm*`, `Iw*Layer*`, `IwLeafPileReplace`, `LeafPilePath`, `McaLeafPilePath`, `BambooLeafDrop`, `BoatIceFriction`, `FramedDoubleCamoOrder`, `SuppFodderFall`, `IeSawdustFall`, `FallingBlockWaterSplash`, `SnowMob`, `SnowPath`; `mobs/FleetFootedFov` | `[surface]`, `[boat_friction]`, `[fleet_footed]`, `passthrough_tags.js`, `blocktags.js` rows |
+| Melting | `melting/` (4), mixins `MeltingBlockState`, `BiomeMelt`, `VanillaLightMelt`, `EndFire`, `IwSnowMeltSrm` | `[melting]`, `melting_tags.js` |
+| Item physics and burning | `itemphysic/` (5), mixins `ItemPhysicServer`, `CampfireItemBurn` | `[item_physics]`, `item_physics_tags.js`, `kubejs_startup/creativecompat/item_physics.js`, tags `physics/*` |
+| Gravity | `gravity/LowGravity`, mixins `LowGravity*`, `CreateGravity*` | its config section |
+| Explosions | `shrapnel/` (4) | `[shrapnel]` |
+
+- Rare Ice leaves melting: worldgen and a basic loot table go to Creative Worldgen, its loot tables to Creative Loot
+  (mixins `RareIceNoInsert`, `RareIceLightMelt`).
+- Hooks Creative Common offers to these parts (`BurnBursts`, `StuckInBlock.register`, the JEI burning rows) stay where
+  they are or move with their reader; checked when the move is built.
+- Creative Calendar keeps the seasons; Creative Elements reads them. The snow line code (`SeasonTypes.applySnowRules`)
+  is replaced by the height rule (2.4).
+- Not listed by the owner, left for the move session to raise: electrified blocks and Shocked (Creative Common
+  `effect/Shock*`, being built in another session), Create fan processing (Creative Engineering).
+- Config moves need `MovedKeys`-style carry-over so players keep their settings, and ids that change need swap lists.
+
+## 6. Running changes
 
 - 2026-12-04: plan, decisions doc and rows written from the owner's notes. Nothing built.
+- 2026-12-05: owner rulings from the question rounds of 2026-12-04 and 2026-12-05 written into section 2; rows
+  `temperature #20` to `#26`, `texture-tooling #2`, `creative-split #1` added; art sheets in
+  [cold_sweat/](cold_sweat/).
