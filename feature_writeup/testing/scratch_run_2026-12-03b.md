@@ -757,3 +757,74 @@ SQ-EFB-16 now accepts water deeper than 2 blocks; say if that is wrong.
 ### Open looks
 
 SQ-EFB-03, -04, -10, -13 (dead street ends), -14, SQ-META31-02, -03, -06, SQ-SB-06 mansion half, SQ-SVA-02, -04 (client), and the list in [scratch_run_2026-12-03.md](scratch_run_2026-12-03.md) section 5.
+
+## 6. Targeted run r1204w (owner, 2026-12-04, chat)
+
+58 rows the owner named, in two drives: `r1204w1` (27 rows: wild crops and animals, baselines, villagers, structure
+groups, gameplay and recipe repairs) and `r1204w2` (31 rows: crop yields, crows and nests, flesh recipes, raspberries,
+watering cans). Plans and id list: `perf/runs/r1204w/`. All 31 rows of the second list were stale at preflight
+(their sources changed after the last review), so they are checked against the current docs and code before they run.
+Perf summary: `perf/sessions/r1204w/summary.md`.
+
+### Run notes
+
+- 15:56 drive r1204w1 started (unit r1204w-drive).
+- 16:04 HCS and FLR rows of `r1204w2` refreshed (13 rows, lint clean, not run yet). Found while reading: `RoofNests.java` accepts only starts in `#minecraft:village`, so villages inside meta structures may get no roof nests (not proven; owner question). SQ-HCS-04 may come out under the documented 25 %: 3 of 27 houses in the r1204e world.
+- 16:07 SY, HR and WCT rows refreshed (18 rows, lint clean, not run yet); `r1204w2` (31 rows) queued behind `r1204w1`. Docs to correct at write-back: hearth_and_harvest.md 530 (26 raspberry biomes, other places say 44) and 437 (Golden can also takes rose gold); crop_yields.md 8 and 14; "not installed" lines in visceral_heap.md 6 and hearth_and_harvest.md 4.7.
+- 16:59 steps 1 to 4 of `r1204w1` done, with a judge agent; the three META31 rows miss the same `[meta-structures]` log line.
+- 17:01 judged steps 1 to 4: SQ-RFX-02, -04 PASS; SQ-SVA-03 FAIL (village C); BF-FIX SQ-META31-02, -03, -06: `meta_structures.log` is off by default -> switched on in the row; BF-FIX SQ-CWG-09: pillager died of the fall before its gear was read -> invulnerable. Reruns: `perf/runs/r1204w/rerun.txt`.
+- 17:02 SQ-SVA-03 FAIL explained: the village at [-2496, 2752] (seed 8675309, stony peaks) has its start in the chunk data with pieces at y 314 to 367, so almost all of it is above the build limit of 320. Cause: start height is surface + 150. Addon houses themselves are present in the 4 other villages. TODO row added under Sky Villages.
+- 17:09 steps 5 to 8 done, 7 rows PASS: SQ-W2G-01, -14, SQ-W2D-02, SQ-W3G-03, -08, SQ-W4D-02, -09.
+- 17:49 stall in SQ-W4W-03: a chunk failed to save (known bug, `server-stability #3`), so Chunky never finished `zztest:highlands`. Server thread healthy, not killed; the row ends at its own 1800 s cap (about 18:05). Rerun queued.
+- 17:50 step 9: SQ-W4G-02, -03, -04, -11 PASS; SQ-W4G-07 FAIL (4 items near the bone-mealed grown poppy, type not read; `mob-and-block-tweaks #6`): row now reads the item ids, rerun queued. SQ-W4W-01 PASS; SQ-W4W-02 looks like a batch fault (no cows spawn in snowy plains), judged after the step.
+- 18:24 owner: wrap up gently. Drive stopped at 18:25, cutting off SQ-W4W-07; `r1204w2` not started.
+
+### Stopped (owner, 2026-12-04 18:25)
+
+`r1204w1` stopped after 9 of 11 steps. 25 of its 27 rows have a result; `r1204w2` (31 rows) was never started. Verdicts
+(open reruns and repairs below):
+
+| ID | Result | Evidence |
+|---|---|---|
+| SQ-RFX-02 | PASS | qbaseline diff vs pack-2026-12-04: RECIPES_SAME (33205/33205), TAGS_SAME (0 differ in 4 tag files), FOOD_SAME (1732/1732); no differences to attribute (rows/SQ-RFX-02.she |
+| SQ-RFX-04 | PASS | 3 checks passed |
+| SQ-CWG-09 | BATCH-FAULT | safv pulled y 3.9 -> 478 in the_end, x 210 -> 190, alive (rows/SQ-CWG-09.log 16:02:11-16:02:43); donor line present; witch wears copper boots/backtank/helmet (line 58); p |
+| SQ-META31-02 | BATCH-FAULT | reclassified from FAIL: agent r1204w 2026-12-04: worldgen.meta_structures log defaults false (CWGConfig MetaStructures.log), setup edit of the row never turned it on; Met |
+| SQ-META31-03 | BATCH-FAULT | reclassified from FAIL: agent r1204w 2026-12-04: worldgen.meta_structures log defaults false (CWGConfig MetaStructures.log), setup edit of the row never turned it on; Met |
+| SQ-META31-06 | BATCH-FAULT | reclassified from FAIL: agent r1204w 2026-12-04: worldgen.meta_structures log defaults false (CWGConfig MetaStructures.log), setup edit of the row never turned it on; Met |
+| SQ-SVA-03 | FAIL | villages A,B,D,E: beds+bell 11/17/23/29, addon house blocks 5/43/20/88, villager checks 'Test passed' (log 16:44,16:48,16:55,16:59). Village C [-2496,~,2752]: addon 0, be |
+| SQ-W2G-01 | PASS | 10 checks passed |
+| SQ-W2G-14 | PASS | moved from (1000.5, 1000.5) to (985.69, 985.69), 20.9 blocks toward 0,0; y -60 is the superflat surface; health 20 |
+| SQ-W2D-02 | PASS | 12 checks passed |
+| SQ-W3G-03 | PASS | 12 checks passed |
+| SQ-W3G-08 | PASS | 2 checks passed |
+| SQ-W4D-02 | PASS | 27 checks passed |
+| SQ-W4D-09 | PASS | 3 checks passed |
+| SQ-W4G-02 | PASS | 22 checks passed |
+| SQ-W4G-03 | PASS | 8 checks passed |
+| SQ-W4G-04 | PASS | 25 checks passed |
+| SQ-W4G-07 | FAIL | /\] W4P MT07\s*$/ matched: [04Dec2026 17:14:15.801] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: [Not Secure] [Server] W4P MT07 |
+| SQ-W4G-11 | PASS | 10 checks passed |
+| SQ-W4W-01 | PASS | 35 checks passed |
+| SQ-W4W-02 | BATCH-FAULT | reclassified from FAIL: 2026-12-04 r1204w1: no cow spawns in snowy plains (natspawn gave rabbit, bison, moose, raccoon, tusklin), so the rare-roll share has nothing to me |
+| SQ-W4W-03 | FAIL | timeout 1800 s waiting for /Task finished for zztest:highlands/; shell exit 1: CR-52 jungle: wild rice: False |
+| SQ-W4W-04 | PASS | 17 checks passed |
+| SQ-W4W-05 | PASS | 17 checks passed |
+| SQ-W4W-06 | HARNESS | shell exit 1: CR-48 beach: sugar cane: False |
+
+- SQ-SVA-03: real bug, sky villages over high mountains generate above the build limit (TODO `sky-villages #1`).
+- SQ-META31-02, -03, -06, SQ-CWG-09: batch faults, repaired. SQ-W4G-07: row now reads the item ids. All in `rerun.txt`.
+- SQ-W4W-02: batch fault, needs a biome that has cows and few flowers; not repaired. SQ-W4W-03: timed out on a known chunk save bug (`server-stability #3`); no wild rice in the jungle sample. SQ-W4W-06: no sugar cane on the beach sample. Both zeros may be the sample size (676 chunks), not read further (TODO `farming/wild-crops #1`).
+- Not run: SQ-W4W-07 (cut off at the stop), SQ-MT-03, and the 31 rows of `r1204w2` (refreshed today, lint clean, never run).
+
+### Resume
+
+1. `rm -f perf/runs/r1204w/queue.txt.stop`; open a perf session.
+2. `queue.txt` holds `r1204w1` (resumes with SQ-W4W-07, SQ-MT-03) and `r1204w2`. Add the line `r1204w3 perf/runs/r1204w/rerun.plan.json` for the 6 reruns.
+3. Start: `systemd-run --user --unit=r1204w-drive --collect -p OOMPolicy=continue -E PATH="$PATH" -E QROWS_DIR="$PWD/tools/scratch_query/batches/r1201d/rows" -E JFR_MAX=300m --working-directory="$PWD" bash tools/scratch_query/drive_chain.sh perf/runs/r1204w/queue.txt`
+
+### Owner questions
+
+1. Sky villages over high mountains are cut off at the build limit: cap their height, or keep them out of high mountain biomes?
+2. Should villages inside meta structures get crow nests on the roofs? `RoofNests.java` only accepts `#minecraft:village` (not proven).
+3. `crop_yields.md` says Fortune is stripped from 77 crop tables, the boot log says 71: which is right?

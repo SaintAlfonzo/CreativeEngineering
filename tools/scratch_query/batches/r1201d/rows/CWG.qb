@@ -237,8 +237,8 @@ count entity data: \[-?\d+\.\d+d, [1-5]\d\d\.\d+d, -?\d+\.\d+d\] >= 1
 reject safv fell out of the world
 # judge-9 (2026-11-21): difficulty is peaceful on the scratch server, which removes the summoned pillager and witch
 > difficulty easy
-> execute in minecraft:the_end run summon minecraft:pillager -30 75 30 {PersistenceRequired:1b,Tags:["saendp"]}
-> execute in minecraft:the_end run summon minecraft:witch -28 75 30 {PersistenceRequired:1b,Tags:["saendp"]}
+> execute in minecraft:the_end run summon minecraft:pillager -30 75 30 {PersistenceRequired:1b,Invulnerable:1b,Tags:["saendp"]}
+> execute in minecraft:the_end run summon minecraft:witch -28 75 30 {PersistenceRequired:1b,Invulnerable:1b,Tags:["saendp"]}
 sleep 4
 > execute in minecraft:the_end run data get entity @e[type=minecraft:pillager,tag=saendp,limit=1] ArmorItems
 > execute in minecraft:the_end run data get entity @e[type=minecraft:witch,tag=saendp,limit=1] ArmorItems

@@ -434,7 +434,7 @@ Owner, 2026-10-30: the watering can only, now, through Creative Common; the rest
   |---|---|---|---|---|---|
   | Copper | `hearthandharvest:watering_can` (1.4.1 id) | 1x1 | 8 | 1 | crafted: 5 copper ingots around a bucket |
   | Iron | `hearthandharvest:iron_watering_can` | 2x2 | 12 | 1 | + iron block |
-  | Gold | `hearthandharvest:golden_watering_can` | 3x3 | 16 (1.4.1's can) | 1 | + gold block |
+  | Gold | `hearthandharvest:golden_watering_can` | 3x3 | 16 (1.4.1's can) | 1 | + gold or rose gold block |
   | Diamond | `hearthandharvest:diamond_watering_can` | 4x4 | 20 | 2 | + diamond |
   | Netherite | `hearthandharvest:netherite_watering_can` | 5x5 | 32 | 3 (all) | + netherite ingot; fire resistant |
   | Dragon | `hearthandharvest:dragon_watering_can` | 7x7 | 64 | 3 (all) | + Dragon Loot dragon scale; fire resistant |
@@ -527,7 +527,7 @@ bullets); scratch PASSED r1101 (SQ-HR-01 to -05, CQ-HR-06).
   compost uses the pack rules (seeds and fruit categories), no own row. Cans, food families, names, JEI coverage and
   stack sizes come from `/dumpall` + `/cdevgen` after install.
 - Tests HNH-03, HNH-04 (raspberry half), HNH-34 to HNH-37; scratch SQ-HR-01 to SQ-HR-05, CQ-HR-06: all PASSED r1101
-  (SQ-HR-04: the item id is `hearthandharvest:raspberry`; SQ-HR-05: 26 biomes in `wild_crops/raspberry`).
+  (SQ-HR-04: the item id is `hearthandharvest:raspberry`; SQ-HR-05: 44 biomes in `wild_crops/raspberry`).
 
 ### 4.2 Remaining fold-in, in build order
 
@@ -714,7 +714,7 @@ Member `backportedHearth-1.4.1-ce-19.2-04`, in the Creative Delight jar. Creativ
 
 Also: the Corn Maze's corn walls can be walked through (J38); Alex's Mobs was a hard dependency of the member (J61) until the crow swap (4.7); the Creative Worldgen and Creative Calendar jars were not rebuilt, the instance copies of the generated tables are read first, so a release must rebuild them.
 
-### 4.7 Crow swap: H&H crow, nest spawning, tree and roof nests (built 2026-11-10; not installed, not run)
+### 4.7 Crow swap: H&H crow, nest spawning, tree and roof nests (built 2026-11-10)
 
 Plan and decisions: [plan_hearth_crow_swap.md](old_plans_need_execute/plan_hearth_crow_swap.md) (D-1 to D-7, N1 to N4). Fixes the 1.2.02 chunk
 generation crash (the crow spawn check read past the worldgen region). Scratch rows SQ-HCS-01 to -12, CQ-HCS-01, and the

@@ -16,10 +16,10 @@
 ## SQ-FLR-01 | flesh recipes and result pools load
 @group A
 @commands Boot; `grep -nE "result-pools\|has more outputs\|visceral_heap\|\[NCH\].*(flesh\|pus_bubble\|hair\|eyebulb\|blood\|plantoil)\|Mixing (CrushingOutputCap\|ProcessingInventory\|JeiCrushingPools\|JeiMillingPools)" logs/latest.log`
-@pass the 4 `creativeworldgen:create*/visceral_heap/*` crush and mill recipes and 5 mixing recipes load; no `[result-pools]` error, no Create "more outputs" warning, no NCH warning except the one-time `#forge:plantoil` tag note
-@fails a stale Common jar leaves `i.flesh` undefined (NCH `is undefined`); missing mixin lines mean the Engineering jar is stale
+@pass the `creativeworldgen:create*/visceral_heap/*` recipes load: 4 crushing, 4 milling, 7 mixing (3 blood and 2 cultivation, plus the 2 Entrails ones with Architects' Palette); no `[result-pools]` error, no Create "more outputs" warning, no NCH warning except the one-time `#forge:plantoil` tag note
+@fails a stale Common jar leaves `i.flesh` undefined (NCH `is undefined`); missing mixin lines mean the Engineering jar is stale; no recipe at all: `creativeflesh` is not loaded (the script requires it since 2026-11-29)
 @from batches/r1111/a1.qb
-@reviewed 2026-11-16
+@reviewed 2026-12-04
 shell grep -nE "result-pools|has more outputs|visceral_heap|\[NCH\].*(flesh|pus_bubble|hair|eyebulb|blood|plantoil)|Mixing (CrushingOutputCap|ProcessingInventory|JeiCrushingPools|JeiMillingPools)" logs/latest.log | cut -c1-250 | head -40
 bootreject (?i)\[result-pools\].*error
 bootreject has more outputs
@@ -29,8 +29,9 @@ waitlog \[cdevtest\] verb=bytype serializer=create:crushing n= 30
 waitlog \[cdevtest\] verb=bytype serializer=create:milling n= 30
 > cdevtest bytype create:mixing max=5000
 waitlog \[cdevtest\] verb=bytype serializer=create:mixing n= 30
-count \[cdevtest\] verb=bytype id=creativeworldgen:create\w*/visceral_heap/ >= 9
-look 4 crush/mill + 5 mixing creativeworldgen visceral_heap recipes listed
+count \[cdevtest\] verb=bytype id=creativeworldgen:createcrushing/visceral_heap/ == 4
+count \[cdevtest\] verb=bytype id=creativeworldgen:createmilling/visceral_heap/ == 4
+count \[cdevtest\] verb=bytype id=creativeworldgen:createmixing/visceral_heap/ == 7
 
 ## SQ-FLR-02 | crushing wheels fed by a hopper: 200 flesh, then 200 porous flesh, outputs by pool
 @group A
@@ -38,7 +39,7 @@ look 4 crush/mill + 5 mixing creativeworldgen visceral_heap recipes listed
 @pass flesh: meat items total 200 exactly, bone near 150, eye near 50, misc near 50; porous: meat 300 +/- 25, eye 200 exactly, misc near 100, no bone; item splits near plan section 3
 @fails `fan/ResultPools.roll`; a meat total above 200 means pools did not apply (Create's independent roll); any loss means the wheel inventory did not grow (`ProcessingInventoryMixin`)
 @from batches/r1115/p9_a1.qb
-@reviewed 2026-11-16
+@reviewed 2026-12-04
 > forceload add 40190 39990 40270 40010
 > execute unless block 40220 -58 40000 create:crushing_wheel run setblock 40220 -58 40000 create:crushing_wheel[axis=z]
 > execute unless block 40222 -58 40000 create:crushing_wheel run setblock 40222 -58 40000 create:crushing_wheel[axis=z]
@@ -88,6 +89,9 @@ waitlog \[cdevtest\] verb=tickwarp end=done ticks=1804 90
 waitlog \[cdevtest\] verb=tickwarp end=done ticks=205 60
 > zc4 pools 40221 -59 40000 -5
 waitlog \[zc4\] pools 20
+# pool amounts per crush (plan_flesh_recipes.md 3) x 200, about 3 standard deviations wide
+count \[zc4\] pools meat=200 bone=(1[3-6]\d|170) eye=([3-6]\d|70) misc=([3-6]\d|70) slime=0 string=0 other=0 == 1
+count \[zc4\] pools meat=(27[5-9]|2[89]\d|3[01]\d|32[0-5]) bone=0 eye=200 misc=(7[5-9]|[89]\d|1[01]\d|12[0-5]) slime=0 string=0 other=0 == 1
 look first pools line (flesh): meat=200 exactly, bone near 150, eye near 50, misc near 50, other 0; second (porous): meat 275 to 325, eye=200 exactly, misc near 100, bone=0. Hopper and controller empty before each count (the `verb=inv` summary lines read filled=0)
 
 ## SQ-FLR-03 | Millstone: 20 flesh give exactly 20 meat items (drained into a chest)
@@ -96,7 +100,7 @@ look first pools line (flesh): meat=200 exactly, bone near 150, eye near 50, mis
 @pass 20 meat items exactly
 @fails `rollResults` path in `MillstoneBlockEntity`
 @from batches/r1113/c4_ar2.qb
-@reviewed 2026-11-16
+@reviewed 2026-12-04
 > forceload add 40190 39990 40270 40010
 sleep 3
 > fill 40195 -60 39995 40205 -50 40005 minecraft:air
@@ -127,7 +131,22 @@ look the chest pools line: meat=20 exactly, flesh used up (millstone `verb=inv` 
 @pass about 25 slimeballs, about 50 string, nothing else
 @fails plain chance outputs
 @from batches/r1113/c4_ar2.qb
-@reviewed 2026-11-16
+@reviewed 2026-12-04
+# own rig (the one of SQ-FLR-02, built only where missing); the hopper SQ-FLR-02 leaves on top is removed
+> forceload add 40190 39990 40270 40010
+> execute unless block 40220 -58 40000 create:crushing_wheel run setblock 40220 -58 40000 create:crushing_wheel[axis=z]
+> execute unless block 40222 -58 40000 create:crushing_wheel run setblock 40222 -58 40000 create:crushing_wheel[axis=z]
+> execute unless block 40221 -58 40000 create:crushing_wheel_controller run setblock 40220 -58 39999 create:creative_motor[facing=south]{ScrollValue:128}
+> execute unless block 40221 -58 40000 create:crushing_wheel_controller run setblock 40222 -58 40001 create:creative_motor[facing=north]{ScrollValue:128}
+sleep 5
+> execute unless block 40221 -58 40000 create:crushing_wheel_controller[valid=true] run setblock 40220 -58 39999 minecraft:air
+> execute unless block 40221 -58 40000 create:crushing_wheel_controller[valid=true] run setblock 40222 -58 40001 minecraft:air
+> execute unless block 40221 -58 40000 create:crushing_wheel_controller[valid=true] run setblock 40220 -58 40001 create:creative_motor[facing=north]{ScrollValue:128}
+> execute unless block 40221 -58 40000 create:crushing_wheel_controller[valid=true] run setblock 40222 -58 39999 create:creative_motor[facing=south]{ScrollValue:128}
+sleep 5
+> execute if block 40221 -58 40000 create:crushing_wheel_controller[valid=true] run say FLR crusher valid ok
+expect FLR crusher valid ok
+> setblock 40221 -57 40000 minecraft:air
 > kill @e[type=minecraft:item,x=40215,y=-64,z=39995,dx=12,dy=12,dz=10]
 > summon minecraft:item 40221.5 -56.5 40000.5 {Item:{id:"biomesoplenty:pus_bubble",Count:64b}}
 > cdevtest tickwarp 500
@@ -149,13 +168,15 @@ count \[zc4\] pools meat=0 bone=0 eye=0 misc=0 slime=(1[5-9]|2\d|3[0-5]) string=
 count \[zc4\] pools meat=0 bone=0 eye=0 misc=0 slime=0 string=(3[5-9]|[4-5]\d|6[0-5]) other=0 >= 1
 look first pools line ~25 slime only, second ~50 string only; pus_bubble / hair under "others" means the wheels did not take (or not all of) the stack
 
-## SQ-FLR-05 | Mixer and basin, heated half: blood renders (the unheated half PASSed in c4_ar)
+## SQ-FLR-05 | Mixer and basin: blood renders (heated), flesh cultivation with each plant oil, porous cultivation
 @group A
 @commands Mixer and basin: heated, 1 flesh; 1 porous flesh; 1 flesh tendons. Unheated: 2 porous + 2 flesh + 1000 mB plant oil, again with seed oil and vegetable oil; 2 tendons + 1 flesh + 250 mB blood
 @pass 250 mB blood (+ bone 1 in 4); 500 mB; 250 mB; 2 porous + 3 flesh with each oil; 1 porous flesh
 @fails `createFluidTag` / kubejs-create fluidTag read; no run with one oil = tag not matched
 @from batches/r1113/c4_ar2.qb
-@reviewed 2026-11-16
+@reviewed 2026-12-04
+> forceload add 40190 39990 40270 40010
+sleep 3
 > setblock 40240 -60 40000 create:blaze_burner[blaze=smouldering]
 > setblock 40240 -59 40000 minecraft:air
 > setblock 40240 -59 40000 create:basin
@@ -196,6 +217,52 @@ waitlog \[cdevtest\] verb=tickwarp end=done ticks=502 60
 > cdevtest tank 40240 -59 40000
 waitlog \[cdevtest\] verb=tank done= 20
 count \[cdevtest\] verb=tank tanks=\d+ fluids=\S*biomesoplenty:blood\*250/ >= 2
+# unheated half (r1113 c4_ar): items first, the fluid last (the recipe starts when the basin matches)
+> setblock 40250 -60 40000 minecraft:air
+> setblock 40250 -60 40000 create:basin
+> setblock 40250 -58 40000 create:mechanical_mixer
+> setblock 40251 -58 40000 create:cogwheel[axis=y]
+> setblock 40251 -59 40000 create:creative_motor[facing=up]{ScrollValue:128}
+sleep 3
+> data get block 40250 -58 40000 Speed
+expect 40250, -58, 40000 has the following block data: -?[1-9][0-9]*\.0f
+> zc4 put 40250 -60 40000 biomesoplenty:porous_flesh 2
+> zc4 put 40250 -60 40000 biomesoplenty:flesh 2
+> zc4 fill 40250 -60 40000 immersiveengineering:plantoil 1000
+> cdevtest tickwarp 503
+waitlog \[cdevtest\] verb=tickwarp end=done ticks=503 60
+> zc4 inv 40250 -60 40000
+waitlog \[zc4\] tanks 40250 20
+> setblock 40250 -60 40000 minecraft:air
+> setblock 40250 -60 40000 create:basin
+> zc4 put 40250 -60 40000 biomesoplenty:porous_flesh 2
+> zc4 put 40250 -60 40000 biomesoplenty:flesh 2
+> zc4 fill 40250 -60 40000 createaddition:seed_oil 1000
+> cdevtest tickwarp 504
+waitlog \[cdevtest\] verb=tickwarp end=done ticks=504 60
+> zc4 inv 40250 -60 40000
+waitlog \[zc4\] tanks 40250 20
+> setblock 40250 -60 40000 minecraft:air
+> setblock 40250 -60 40000 create:basin
+> zc4 put 40250 -60 40000 biomesoplenty:porous_flesh 2
+> zc4 put 40250 -60 40000 biomesoplenty:flesh 2
+> zc4 fill 40250 -60 40000 pneumaticcraft:vegetable_oil 1000
+> cdevtest tickwarp 505
+waitlog \[cdevtest\] verb=tickwarp end=done ticks=505 60
+> zc4 inv 40250 -60 40000
+waitlog \[zc4\] tanks 40250 20
+> setblock 40250 -60 40000 minecraft:air
+> setblock 40250 -60 40000 create:basin
+> zc4 put 40250 -60 40000 biomesoplenty:flesh_tendons 2
+> zc4 put 40250 -60 40000 biomesoplenty:flesh 1
+> zc4 fill 40250 -60 40000 biomesoplenty:blood 250
+> cdevtest tickwarp 506
+waitlog \[cdevtest\] verb=tickwarp end=done ticks=506 60
+> zc4 inv 40250 -60 40000
+waitlog \[zc4\] tanks 40250 20
+count \[zc4\] inv 40250 -60 40000 total=5 biomesoplenty:flesh x3, biomesoplenty:porous_flesh x2 == 3
+expect \[zc4\] inv 40250 -60 40000 total=1 biomesoplenty:porous_flesh x1
+reject \[zc4\] (fill|put) .* (filled|inserted)=0$
 look heated: flesh 250 mB blood (+ a bone 1 in 4), porous 500 mB, tendons 250 mB, the `verb=inv` lines show the input used up; the first fuel line (coal block) should already say kindled
 
 ## SQ-FLR-06 | processing inventories keep their items and Size 32 after a restart
@@ -204,6 +271,7 @@ look heated: flesh 250 mB blood (+ a bone 1 in 4), porous 500 mB, tendons 250 mB
 @pass items still there; `/data get block <controller>` shows `Size: 32`
 @fails `ProcessingInventoryMixin.growOnLoad`
 @from batches/r1111/a2.qb passed
+@reviewed 2026-12-04
 # r1118 R4 A2 (2026-11-18): placing and filling rebuilt here (boot 1 of r1111 a1 was not migrated), then the restart in the
 # row; the NBT gives Size 16, so a 32 read back is the mixin's grow on load kept through a save
 > forceload add 2300 0 2310 10
@@ -218,7 +286,8 @@ restart
 sleep 2
 > data get block 2300 -60 2 Inventory
 > data get block 2304 -60 2 Inventory
-count Size: 32, Items: \[\{Slot: 0, id: "biomesoplenty:flesh", Count: 16b\}\] == 2
+count has the following block data: .*Size: 32\b == 2
+count has the following block data: .*id: "biomesoplenty:flesh", Count: 16b == 2
 
 ## CQ-FLR-01
 @group client

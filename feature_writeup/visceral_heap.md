@@ -109,8 +109,8 @@ Needs the game: `/dumpall`, `/cdevgen run all dumps`, `/dumpclimate` (plan secti
 Walk speed (2026-11-10, owner): flesh is in BlockRunner's spongy tier (0.60), porous flesh in very sticky (0.45) with
 honey's jump factor 0.5 instead of slime's feel ([blockrunner.md](blockrunner.md) 3.5). 
 
-Recipes (2026-11-10, [plan_flesh_recipes.md](old_plans_need_execute/plan_flesh_recipes.md), TODO `worldgen/biomes #11`): BUILT, jars NOT
-installed (game open). Crushing wheels and millstone turn flesh and porous flesh into drops from four pools (meat, bone,
+Recipes (2026-11-10, [plan_flesh_recipes.md](old_plans_need_execute/plan_flesh_recipes.md), TODO `worldgen/biomes #11`): BUILT.
+Crushing wheels and millstone turn flesh and porous flesh into drops from four pools (meat, bone,
 eye, misc; plan section 3) through Create result pools; pus bubble gives a slimeball at 25 %, hair string at 50 %.
 Heated mixing renders flesh (250 mB blood, bone at 25 %), porous flesh (500 mB) and tendons (250 mB). Cultivation:
 2 porous + 2 flesh + 1000 mB of any `#forge:plantoil` gives 2 porous + 3 flesh; 2 tendons + 1 flesh + 250 mB blood gives

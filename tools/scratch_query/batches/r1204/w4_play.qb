@@ -769,6 +769,8 @@ repeat 5
 > cdevtest use 9026 -60 9404 held=minecraft:bone_meal face=up stand=9026,-60,9406
 end
 > cdevtest entities 9026 -60 9404 4 type=minecraft:item
+# r1204w1: four items lay there and the read above does not name them
+> execute as @e[type=minecraft:item,x=9026,y=-60,z=9404,distance=..3] run data get entity @s Item
 > execute if entity @e[type=minecraft:item,x=9026,y=-60,z=9404,distance=..3] run say W4P MT07
 reject \] W4P MT07\s*$
 > execute if block 9026 -60 9404 bushierflowers:grown_poppy run say W4P MT07STAYS

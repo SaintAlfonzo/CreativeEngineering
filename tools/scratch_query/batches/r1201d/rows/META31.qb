@@ -34,7 +34,7 @@ look meta count 40 or more (`meta structure(s) take slots` line); Java line `3 r
 @fails islands at the wrong height: `sky_island.json` start height; none placed: `/place structure creativeworldgen:sky_island` alone, check the pool's template ids
 @from batches/r1031/w2_metas_spawns.qb
 # 2026-12-02 r1203 bf2: sky_village_islands is too rare for a 300 s locate: a new world with the soft test override share 1 on its anchor (structure_tuning.md 7.4.8), switched back at the end
-edit cp -f server.properties bf2_sp.bak && cp -f kubejs/generation_scripts/worldgen/structure_test_overrides.json bf2_ov.bak && printf '%s' '{"creativeworldgen:meta/sky_village_islands":{"share":1.0}}' > bf2_ov.new && mv -f bf2_ov.new kubejs/generation_scripts/worldgen/structure_test_overrides.json && python3 "$INST/tools/scratch_query/qrun.py" toml config/creativeworldgen-common.toml worldgen.debug testOverrides true && sed -i 's/^level-name=.*/level-name=bf2m02/' server.properties
+edit cp -f server.properties bf2_sp.bak && cp -f kubejs/generation_scripts/worldgen/structure_test_overrides.json bf2_ov.bak && printf '%s' '{"creativeworldgen:meta/sky_village_islands":{"share":1.0}}' > bf2_ov.new && mv -f bf2_ov.new kubejs/generation_scripts/worldgen/structure_test_overrides.json && python3 "$INST/tools/scratch_query/qrun.py" toml config/creativeworldgen-common.toml worldgen.debug testOverrides true && python3 "$INST/tools/scratch_query/qrun.py" toml config/creativeworldgen-common.toml worldgen.meta_structures log true && sed -i 's/^level-name=.*/level-name=bf2m02/' server.properties
 restart
 expect TEST OVERRIDES ACTIVE
 reject TEST OVERRIDES REFUSED
@@ -71,7 +71,7 @@ restart
 @fails none found in 300 s: rates are 1 per 152/273/193 chunks, widen with test overrides (share 1)
 @from batches/r1031/w2_metas_spawns.qb
 # 2026-12-02 r1203 bf2: the two caravans are too rare for a 300 s locate: a new world with the soft test override share 1 on its anchor (structure_tuning.md 7.4.8), switched back at the end
-edit cp -f server.properties bf2_sp.bak && cp -f kubejs/generation_scripts/worldgen/structure_test_overrides.json bf2_ov.bak && printf '%s' '{"creativeworldgen:meta/witch_cart_caravan":{"share":1.0},"creativeworldgen:meta/pillager_caravan":{"share":1.0}}' > bf2_ov.new && mv -f bf2_ov.new kubejs/generation_scripts/worldgen/structure_test_overrides.json && python3 "$INST/tools/scratch_query/qrun.py" toml config/creativeworldgen-common.toml worldgen.debug testOverrides true && sed -i 's/^level-name=.*/level-name=bf2m03/' server.properties
+edit cp -f server.properties bf2_sp.bak && cp -f kubejs/generation_scripts/worldgen/structure_test_overrides.json bf2_ov.bak && printf '%s' '{"creativeworldgen:meta/witch_cart_caravan":{"share":1.0},"creativeworldgen:meta/pillager_caravan":{"share":1.0}}' > bf2_ov.new && mv -f bf2_ov.new kubejs/generation_scripts/worldgen/structure_test_overrides.json && python3 "$INST/tools/scratch_query/qrun.py" toml config/creativeworldgen-common.toml worldgen.debug testOverrides true && python3 "$INST/tools/scratch_query/qrun.py" toml config/creativeworldgen-common.toml worldgen.meta_structures log true && sed -i 's/^level-name=.*/level-name=bf2m03/' server.properties
 restart
 expect TEST OVERRIDES ACTIVE
 reject TEST OVERRIDES REFUSED
@@ -149,7 +149,7 @@ look the `[meta-structures]` line for creativeworldgen:meta/desert_temple_ruins 
 @fails shower not found in 300 s: about 1 per 240 chunks of desert, use a test override (share 1)
 @from batches/r1031/w2_metas_spawns.qb
 # 2026-12-02 r1203 bf2: the meteor shower is too rare for a 300 s locate: a new world with the soft test override share 1 on its anchor (structure_tuning.md 7.4.8), switched back at the end
-edit cp -f server.properties bf2_sp.bak && cp -f kubejs/generation_scripts/worldgen/structure_test_overrides.json bf2_ov.bak && printf '%s' '{"creativeworldgen:meta/meteor_shower":{"share":1.0}}' > bf2_ov.new && mv -f bf2_ov.new kubejs/generation_scripts/worldgen/structure_test_overrides.json && python3 "$INST/tools/scratch_query/qrun.py" toml config/creativeworldgen-common.toml worldgen.debug testOverrides true && sed -i 's/^level-name=.*/level-name=bf2m06/' server.properties
+edit cp -f server.properties bf2_sp.bak && cp -f kubejs/generation_scripts/worldgen/structure_test_overrides.json bf2_ov.bak && printf '%s' '{"creativeworldgen:meta/meteor_shower":{"share":1.0}}' > bf2_ov.new && mv -f bf2_ov.new kubejs/generation_scripts/worldgen/structure_test_overrides.json && python3 "$INST/tools/scratch_query/qrun.py" toml config/creativeworldgen-common.toml worldgen.debug testOverrides true && python3 "$INST/tools/scratch_query/qrun.py" toml config/creativeworldgen-common.toml worldgen.meta_structures log true && sed -i 's/^level-name=.*/level-name=bf2m06/' server.properties
 restart
 # 2026-12-03 r1203b: bootexpect/bootreject read only the LAST boot (the revert restart at the row end), so the override line of the test boot was never seen; expect/reject read the whole row log
 expect TEST OVERRIDES ACTIVE

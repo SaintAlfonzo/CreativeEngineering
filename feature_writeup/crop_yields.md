@@ -5,13 +5,13 @@ Soils and harvesting mechanics: [crops.md](crops.md). Bell pepper color weights:
 
 ## 0. At a glance
 
-Second wave (rounded bases, no Fortune, own picks, bushes, nether soils, Botany Pots speed): [plan_crop_yields_wave2.md](old_plans_need_execute/plan_crop_yields_wave2.md), BUILT 2026-11-14 (jars built, not installed; SQ-SY-14 to -22 queued). Open: adzuki replant on Rich / Fertile Soil (plan 5.1).
+Second wave (rounded bases, no Fortune, own picks, bushes, nether soils, Botany Pots speed): [plan_crop_yields_wave2.md](old_plans_need_execute/plan_crop_yields_wave2.md), BUILT 2026-11-14 (SQ-SY-14 to -22 not run). Open: adzuki replant on Rich / Fertile Soil (plan 5.1).
 
 | Part | Status | Where |
 |---|---|---|
 | Current drop yields, every overworld farmland crop | reference (loot dump 2026-10-26) | section 2.1 |
 | Soil yield, overworld crops (26) | BUILT 2026-10-28; reworked 2026-11-03 to Rich +33% / Fertile Soil +66% of each crop's average, every crop on, Ender Crop out; Creative Delight jar in `mods/` 2026-11-03; SQ-SY-08 to -13 queued (the 2026-10-28 PASS covered the old values) | section 2.4, 3, `creativedelight/soil_yield.js` |
-| Wave 2: rounded bases, Fortune stripped from 77 crop tables, ripe seeds on cucumber and ghost pepper | BUILT 2026-11-14, not installed; SQ-SY-14, -15, -18 | sections 2.4, 3, 4 |
+| Wave 2: rounded bases, Fortune stripped from 77 crop tables, ripe seeds on cucumber and ghost pepper | BUILT 2026-11-14; SQ-SY-14, -15, -18 | sections 2.4, 3, 4 |
 | Wave 2: own picks (tomato vines, cucumber, ghost pepper, zucchini, 6 bushes, propelplant, colony shearing) | BUILT 2026-11-14, not installed; SQ-SY-16, -17, -19 | section 4 |
 | Wave 2: bushes (6) and nether crops (5) on the soil list | BUILT 2026-11-14, not installed; SQ-SY-17, -19, -20 | sections 2.2, 2.5, 4 |
 

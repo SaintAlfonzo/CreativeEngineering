@@ -20,26 +20,31 @@
 @pass member `hearthandharvest` loads; no missing model / texture for `hearthandharvest:raspberry_bush`; no error in `hearthandharvest/*.js`; recipe `creativedelight:...raspberry_pips_from_raspberry` loaded; watering can still registers
 @fails two registrations under one namespace clash; NCH key missing
 @from batches/r1101/p1_server.qb passed
-@reviewed 2026-11-16
+@reviewed 2026-12-04
 bootreject (?i)(missing|unknown).*(raspberry)
 bootreject hearthandharvest/.*\.js.*(Error|error)
 # id hearthandharvest:raspberry since r1118 (judge-8, 2026-11-18): 'raspberries' was never registered
 > cdevtest item hearthandharvest:raspberry_pips
 > cdevtest item hearthandharvest:raspberry
+> cdevtest item hearthandharvest:watering_can
 > cdevtest makes hearthandharvest:raspberry_pips
 reject Unknown item
-expect raspberry_pips_from_raspberry
+expect id=creativedelight:\S*raspberry_pips_from_raspberry result=hearthandharvest:raspberry_pips
 reject \[cdevtest\] .*done=0
 
 ## SQ-HR-02 | pips plant on dirt, not sand; grow to age 3
 @group A
-@commands `/setblock ~ ~-1 ~ minecraft:dirt`, bot uses `hearthandharvest:raspberry_pips` on it; also on sand; `/gamerule randomTickSpeed 300`, wait; `/execute if block ~ ~ ~ hearthandharvest:raspberry_bush[age=3]`
+@commands Bot uses `hearthandharvest:raspberry_pips` on dirt and on sand; MID_SPRING; `/cdevtest randomtick` on the bush (100 random ticks); `/execute if block ... raspberry_bush[age=3]`
 @pass placed on dirt, refused on sand; reaches age 3
-@fails soil rule
+@fails soil rule; growth: the season rule (`crop_seasons.json` temperate) or light
 @from batches/r1101/p1_server.qb passed
+@reviewed 2026-12-04
 # self-contained since r1118 (rowfix-1, 2026-11-18): bot spawn from r1101 p1_server / r1031 a1_world bot row
+> forceload add 16 -32 47 -1
 > execute unless entity qa run pbot spawn qa 0 -60 0 minecraft:overworld survival
-sleep 3
+sleep 5
+# the starter kit arrives after the spawn
+> clear qa
 > setblock 20 -61 -10 minecraft:dirt
 > setblock 22 -61 -10 minecraft:sand
 > tp qa 21 -60 -12
@@ -50,9 +55,8 @@ sleep 3
 > execute if block 20 -60 -10 hearthandharvest:raspberry_bush
 > execute if block 22 -60 -10 minecraft:air
 count Test passed >= 2
-> gamerule randomTickSpeed 300
-sleep 45
-> gamerule randomTickSpeed 3
+> season set MID_SPRING
+> cdevtest randomtick 20 -60 -10 20 -60 -10 100
 > execute if block 20 -60 -10 hearthandharvest:raspberry_bush[age=3]
 count Test passed >= 3
 
@@ -62,76 +66,120 @@ count Test passed >= 3
 @pass age 2: nothing; age 3: 2-3 raspberries, bush age 1
 @fails `use` override
 @from batches/r1101/p1_server.qb
-# self-contained since r1118 (rowfix-1, 2026-11-18): bot spawn from r1101 p1_server / r1031 a1_world bot row
+@reviewed 2026-12-04
+> forceload add 16 -32 47 -1
 > execute unless entity qa run pbot spawn qa 0 -60 0 minecraft:overworld survival
-sleep 3
-> kill @e[type=item]
+sleep 5
+# the starter kit arrives after the spawn
 > clear qa
+> pbot pickup qa off
+> tp qa 24 -60 -13
+> kill @e[type=item]
 > setblock 24 -61 -10 minecraft:grass_block
 > setblock 24 -60 -10 hearthandharvest:raspberry_bush[age=2]
-> tp qa 24 -60 -12
 > pbot use qa 24 -60 -10 north
 sleep 1
-> execute positioned 24 -60 -10 if entity @e[type=item,distance=..3]
+> execute positioned 24 -60 -10 unless entity @e[type=item,distance=..4] if block 24 -60 -10 hearthandharvest:raspberry_bush[age=2]
+count Test passed == 1
 > setblock 24 -60 -10 hearthandharvest:raspberry_bush[age=3]
 > pbot use qa 24 -60 -10 north
-sleep 2
+sleep 1
 > execute positioned 24 -60 -10 as @e[type=item,distance=..4] run data get entity @s Item
-> data get entity qa Inventory
 > execute if block 24 -60 -10 hearthandharvest:raspberry_bush[age=1]
-look age 2: the first `if entity` fails (no drop); age 3: 2-3 raspberries on the ground or in qa's inventory; bush age 1 Test passed
+> pbot pickup qa on
+expect has the following entity data: \{id: "hearthandharvest:raspberry", Count: [23]b\}
+count Test passed == 2
+reject no such bot|No player was found|That position is not loaded
 
 ## SQ-HR-04 | tags; fox eats from the bush
 @group A
-@commands `/tag` check via `/kubejs` or `/dumptags`: `forge:fruits/raspberries`, `forge:berries`, `minecraft:fox_food`, `forge:seeds/raspberry`, `forge:seeds`; `/summon fox` next to an age 3 bush, wait 60 s
+@commands `/cdevtest tagsof` raspberry and pips; a fox with an empty mouth in a roofed glass pen with an age 3 bush, its mouth read every 4 s for 100 s (a fox eats what it holds after 30 s)
 @pass tags hold the items; the fox empties the bush to age 1 and holds a raspberry
 @fails tags.js not run (member switch); fox goal not added
 @from batches/r1101/p1_server.qb
-@reviewed 2026-11-16
-# id hearthandharvest:raspberry and an empty-mouthed fox since r1118 (judge-8, 2026-11-18): a spawned fox can hold leather and not pick up
+@reviewed 2026-12-04
+> forceload add 16 -32 47 -1
 > cdevtest tagsof hearthandharvest:raspberry
 > cdevtest tagsof hearthandharvest:raspberry_pips
-expect forge:fruits/raspberries
-expect forge:berries
-expect minecraft:fox_food
-expect forge:seeds/raspberry
+expect id=hearthandharvest:raspberry item_tags=.*forge:berries
+expect id=hearthandharvest:raspberry item_tags=.*forge:fruits/raspberries
+expect id=hearthandharvest:raspberry item_tags=.*minecraft:fox_food
+expect id=hearthandharvest:raspberry_pips item_tags=.*forge:seeds(,|\s|$)
+expect id=hearthandharvest:raspberry_pips item_tags=.*forge:seeds/raspberry
+> gamerule mobGriefing true
+> fill 25 -60 -13 31 -58 -7 minecraft:glass
+> fill 26 -60 -12 30 -59 -8 minecraft:air
 > setblock 28 -61 -10 minecraft:grass_block
 > setblock 28 -60 -10 hearthandharvest:raspberry_bush[age=3]
-> fill 26 -60 -12 30 -58 -8 minecraft:glass hollow
-> setblock 28 -60 -10 hearthandharvest:raspberry_bush[age=3]
-> summon fox 27 -60 -10 {HandItems:[{},{}]}
-sleep 60
+> summon fox 27 -60 -11 {Tags:["hr04"],PersistenceRequired:1b,HandItems:[{},{}]}
+repeat 25
+> data get entity @e[type=fox,tag=hr04,limit=1] HandItems
+sleep 2
+end
 > execute if block 28 -60 -10 hearthandharvest:raspberry_bush[age=1]
-> execute as @e[type=fox,limit=1,sort=nearest] at @s run data get entity @s HandItems
-look fox emptied the bush (age 1 Test passed) and holds a raspberry; a fox asleep at noon does not forage (vanilla): rerun at night if it fails
-reject \[cdevtest\] .*done=0
+> kill @e[type=fox,tag=hr04]
+expect has the following entity data: \[\{id: "hearthandharvest:raspberry", Count: 1b\}
+expect Test passed
+reject \[cdevtest\] .*done=0|That position is not loaded|No entity was found
 
 ## SQ-HR-05 | wild raspberry patches in forest
 @phase worldgen
 @group B
-@commands New world, seed 8675309; `/cdevtest tag biome creativedelight:wild_crops/raspberry`; `/locate biome minecraft:forest`, fly there; `/cdevtest count` and `ages` over a 57x76x57 box (under the 262144-block cap)
-@pass tag lists 26 biomes; ripe raspberry bush patches in forest / plains
+@commands New world, seed 8675309; `/cdevtest tag biome creativedelight:wild_crops/raspberry`; 450 chunks at x -560 to -321, z 240 to 719 (339 of them in the rule's biomes: forest, plains, birch taiga, old growth birch), `/cdevtest ages` of the bush over it in 32 boxes of 60x60
+@pass tag lists 44 biomes; ripe raspberry bushes found (1 patch in 62 chunks)
 @fails `requires` skipped the rule; feature json invalid in 1.19.2
 @from batches/r1101/w2_worldgen.qb
-@reviewed 2026-11-18
-# r1118 judge-15 (2026-11-18): bootexpect dropped (the [wild-crops] log names no rules, r1101), own bot spawn, box under the cap
-> execute unless entity qa run pbot spawn qa 0 120 0 minecraft:overworld creative
-sleep 3
+@reviewed 2026-12-04
+@odds 0.0161 339
 > cdevtest tag biome creativedelight:wild_crops/raspberry
-expect verb=tag kind=biome tag=creativedelight:wild_crops/raspberry n=[1-9]
-> locate biome minecraft:forest
-waitlog nearest minecraft:forest is at 300
-capture FO is at \[(-?\d+), (~|-?\d+), (-?\d+)\]
-> tp qa {FO1} 150 {FO3}
-sleep 40
-> forceload add {FO1-28} {FO3-28} {FO1+28} {FO3+28}
-sleep 30
-> cdevtest count {FO1-28} 55 {FO3-28} {FO1+28} 130 {FO3+28} hearthandharvest:raspberry_bush
-expect verb=count block=hearthandharvest:raspberry_bush n=[1-9]
-> cdevtest ages {FO1-28} 55 {FO3-28} {FO1+28} 130 {FO3+28} hearthandharvest:raspberry_bush
+expect verb=tag kind=biome tag=creativedelight:wild_crops/raspberry n=44\b
+# the old 57x57 box held about 13 chunks: four runs in five find no patch. Fixed place, read from three saved worlds of this seed
+> forceload add -560 240 -321 479
+waitlog Marked 225 chunks 900
+> cdevtest tickwarp 20
+waitlog verb=tickwarp end=done ticks=20 300
+> forceload add -560 480 -321 719
+waitlog Marked 225 chunks 900
+> cdevtest tickwarp 20
+waitlog verb=tickwarp end=done ticks=20 300
+pace 0.3
+> cdevtest ages -560 62 240 -501 133 299 hearthandharvest:raspberry_bush
+> cdevtest ages -560 62 300 -501 133 359 hearthandharvest:raspberry_bush
+> cdevtest ages -560 62 360 -501 133 419 hearthandharvest:raspberry_bush
+> cdevtest ages -560 62 420 -501 133 479 hearthandharvest:raspberry_bush
+> cdevtest ages -560 62 480 -501 133 539 hearthandharvest:raspberry_bush
+> cdevtest ages -560 62 540 -501 133 599 hearthandharvest:raspberry_bush
+> cdevtest ages -560 62 600 -501 133 659 hearthandharvest:raspberry_bush
+> cdevtest ages -560 62 660 -501 133 719 hearthandharvest:raspberry_bush
+> cdevtest ages -500 62 240 -441 133 299 hearthandharvest:raspberry_bush
+> cdevtest ages -500 62 300 -441 133 359 hearthandharvest:raspberry_bush
+> cdevtest ages -500 62 360 -441 133 419 hearthandharvest:raspberry_bush
+> cdevtest ages -500 62 420 -441 133 479 hearthandharvest:raspberry_bush
+> cdevtest ages -500 62 480 -441 133 539 hearthandharvest:raspberry_bush
+> cdevtest ages -500 62 540 -441 133 599 hearthandharvest:raspberry_bush
+> cdevtest ages -500 62 600 -441 133 659 hearthandharvest:raspberry_bush
+> cdevtest ages -500 62 660 -441 133 719 hearthandharvest:raspberry_bush
+> cdevtest ages -440 62 240 -381 133 299 hearthandharvest:raspberry_bush
+> cdevtest ages -440 62 300 -381 133 359 hearthandharvest:raspberry_bush
+> cdevtest ages -440 62 360 -381 133 419 hearthandharvest:raspberry_bush
+> cdevtest ages -440 62 420 -381 133 479 hearthandharvest:raspberry_bush
+> cdevtest ages -440 62 480 -381 133 539 hearthandharvest:raspberry_bush
+> cdevtest ages -440 62 540 -381 133 599 hearthandharvest:raspberry_bush
+> cdevtest ages -440 62 600 -381 133 659 hearthandharvest:raspberry_bush
+> cdevtest ages -440 62 660 -381 133 719 hearthandharvest:raspberry_bush
+> cdevtest ages -380 62 240 -321 133 299 hearthandharvest:raspberry_bush
+> cdevtest ages -380 62 300 -321 133 359 hearthandharvest:raspberry_bush
+> cdevtest ages -380 62 360 -321 133 419 hearthandharvest:raspberry_bush
+> cdevtest ages -380 62 420 -321 133 479 hearthandharvest:raspberry_bush
+> cdevtest ages -380 62 480 -321 133 539 hearthandharvest:raspberry_bush
+> cdevtest ages -380 62 540 -321 133 599 hearthandharvest:raspberry_bush
+> cdevtest ages -380 62 600 -321 133 659 hearthandharvest:raspberry_bush
+> cdevtest ages -380 62 660 -321 133 719 hearthandharvest:raspberry_bush
+pace 2
 > forceload remove all
-look the tag lists rule raspberry (26 biomes); bushes counted in the forest square (> 0), ripe (age 3) ones among them (verb=ages hist 3:); record the count
-reject \[cdevtest\] .*done=0
+expect verb=ages block=hearthandharvest:raspberry_bush .*hist=\S*3:[1-9]
+reject verb=ages .*skipped_columns=[1-9]
+reject \[cdevtest\] .*(done=0|error=)
 
 ## CQ-HR-06 | raspberry bush ages and WTHIT growth line
 @group client

@@ -21,7 +21,7 @@
 @pass six can ids registered once; recipes `creativedelight:...watering_can` and the five `smithing/..._watering_can` loaded; no error
 @fails stale Creative Common still registering the id; NCH key missing in item_dict
 @from batches/r1101/p1_server.qb
-@reviewed 2026-11-16
+@reviewed 2026-12-04
 bootreject (?i)duplicate.*watering_can
 > cdevtest item hearthandharvest:watering_can
 > cdevtest item hearthandharvest:iron_watering_can
@@ -32,8 +32,8 @@ bootreject (?i)duplicate.*watering_can
 > cdevtest makes watering_can
 reject Unknown item
 expect id=creativedelight:.*watering_can result=hearthandharvest:watering_can\*
-count smithing/[a-z_]*watering_can >= 5
-look six ids resolve once; base can recipe under creativedelight; five smithing recipes
+count id=creativedelight:smithing/[a-z_]*watering_can == 5
+count verb=item item=hearthandharvest:([a-z]+_)?watering_can == 6
 reject verb=\S+ .*done=0
 
 ## SQ-WCT-02 | cauldron fills by tier
@@ -42,83 +42,91 @@ reject verb=\S+ .*done=0
 @pass WaterLevel 8, cauldron level 2; diamond WaterLevel 20, level 1; netherite WaterLevel 32, empty cauldron; diamond on level 1: WaterLevel 10, empty cauldron; netherite on level 2: WaterLevel 21, empty cauldron
 @fails cauldron interaction map claimed the click; level or partial-fill math
 @from batches/r1101/p1_server.qb passed
+@reviewed 2026-12-04
 # self-contained since r1118 (rowfix-1, 2026-11-18): bot spawn from r1101 p1_server / r1031 a1_world bot row
+> forceload add -32 -32 -17 -1
 > execute unless entity qa run pbot spawn qa 0 -60 0 minecraft:overworld survival
-sleep 3
+sleep 5
+# the starter kit arrives after the spawn
+> clear qa
 > setblock -30 -60 -15 minecraft:water_cauldron[level=3]
 > tp qa -30 -60 -13
 > item replace entity qa weapon.mainhand with hearthandharvest:watering_can
 > pbot use qa -30 -60 -15 up
 > data get entity qa SelectedItem
 > execute if block -30 -60 -15 minecraft:water_cauldron[level=2]
-expect WaterLevel: 8
+expect WaterLevel: 8\b
 > setblock -30 -60 -15 minecraft:water_cauldron[level=3]
 > item replace entity qa weapon.mainhand with hearthandharvest:diamond_watering_can
 > pbot use qa -30 -60 -15 up
 > data get entity qa SelectedItem
 > execute if block -30 -60 -15 minecraft:water_cauldron[level=1]
-expect WaterLevel: 20
+expect WaterLevel: 20\b
 > setblock -30 -60 -15 minecraft:water_cauldron[level=3]
 > item replace entity qa weapon.mainhand with hearthandharvest:netherite_watering_can
 > pbot use qa -30 -60 -15 up
 > data get entity qa SelectedItem
 > execute if block -30 -60 -15 minecraft:cauldron
-expect WaterLevel: 32
+expect WaterLevel: 32\b
 > setblock -30 -60 -15 minecraft:water_cauldron[level=1]
 > item replace entity qa weapon.mainhand with hearthandharvest:diamond_watering_can
 > pbot use qa -30 -60 -15 up
 > data get entity qa SelectedItem
-expect WaterLevel: 10
+> execute if block -30 -60 -15 minecraft:cauldron
+expect WaterLevel: 10\b
 > setblock -30 -60 -15 minecraft:water_cauldron[level=2]
 > item replace entity qa weapon.mainhand with hearthandharvest:netherite_watering_can
 > pbot use qa -30 -60 -15 up
 > data get entity qa SelectedItem
-expect WaterLevel: 21
-count Test passed >= 3
+> execute if block -30 -60 -15 minecraft:cauldron
+expect WaterLevel: 21\b
+count Test passed == 5
 
 ## SQ-WCT-03 | Just a Well fills an iron can (lower and roof half)
 @group A
-@commands Place a Just a Well (`well:well`), wait for it to fill (or `/data merge block` its tank); bot uses `iron_watering_can` on the lower half, then on the roof half with an emptied can; `data get block <well>`
+@commands Just a Well, both halves; `/data merge` 50000 mB of water and a long fill timer into its tank (it refills 1000 mB per fill step); bot uses an empty `iron_watering_can` on the lower half, then (tank reset) on the roof half; `data get block` right after each
 @pass WaterLevel 12 each time; tank down 1000 mB per fill
 @fails well did not pass the click (fluid item check); roof half not routed below
 @from batches/r1101/p1_server.qb
-@reviewed 2026-11-16
-# self-contained since r1118 (rowfix-1, 2026-11-18): bot spawn from r1101 p1_server / r1031 a1_world bot row
+@reviewed 2026-12-04
+> forceload add -48 -32 -33 -1
 > execute unless entity qa run pbot spawn qa 0 -60 0 minecraft:overworld survival
-sleep 3
-> setblock -36 -60 -15 well:well
-# roof half placed (judge-13, 2026-11-18): setblock places only the lower half, so r1118's roof click hit air (use PASS)
-> setblock -36 -59 -15 well:well[half=upper]
-> data get block -36 -60 -15
-> data get block -36 -59 -15
-> cdevtest tickwarp 400
-waitlog verb=tickwarp end=done ticks=400 60
-> cdevtest tank -36 -60 -15
-> data get block -36 -60 -15
+sleep 5
+# the starter kit arrives after the spawn
+> clear qa
+> setblock -36 -60 -15 well:well[axis=x,half=lower]
+> setblock -36 -59 -15 well:well[axis=x,half=upper]
 > tp qa -36 -60 -13
 > item replace entity qa weapon.mainhand with hearthandharvest:iron_watering_can
+> data merge block -36 -60 -15 {FluidName:"minecraft:water",Amount:50000,FillTick:400}
 > pbot use qa -36 -60 -15 north
 > data get entity qa SelectedItem
 > data get block -36 -60 -15
 > item replace entity qa weapon.mainhand with hearthandharvest:iron_watering_can
+> data merge block -36 -60 -15 {FluidName:"minecraft:water",Amount:50000,FillTick:400}
 > pbot use qa -36 -59 -15 north
 > data get entity qa SelectedItem
 > data get block -36 -60 -15
-reject verb=tickwarp .*done=0
-look WaterLevel 12 after each use; well tank down 1000 mB per fill; an empty well (no rain / no water below) = setup, not the can: record the tank NBT
+count has the following entity data: \{.*iron_watering_can.*WaterLevel: 12\b == 2
+count has the following block data: .*Amount: 49000\b == 2
+reject no such bot|No player was found|That position is not loaded|Unknown block
 
 ## SQ-WCT-04 | dragon can soaks 7x7, copper can the center only
 @group A
-@commands `/fill ~-3 ~-1 ~-3 ~3 ~-1 ~3 minecraft:farmland[moisture=0]`, `/fill ~-3 ~ ~-3 ~3 ~ ~3 minecraft:wheat[age=7]`; bot with `dragon_watering_can{WaterLevel:64}` uses it on the centre; `/execute if block ~3 ~-1 ~3 minecraft:farmland[moisture=7]` and the corner `~-3 ~-1 ~-3`; repeat on fresh soil with `watering_can{WaterLevel:8}`, check `~1 ~-1 ~` stays dry
-@pass 7x7 soaked, WaterLevel 63; copper soaks the center only
+@commands `/fill ~-3 ~-1 ~-3 ~3 ~-1 ~3 minecraft:farmland[moisture=0]`, `/fill ~-3 ~ ~-3 ~3 ~ ~3 minecraft:wheat[age=7]`; bot with `dragon_watering_can{WaterLevel:64}` uses it on the center; `/execute if block ~3 ~-1 ~3 minecraft:farmland[moisture=7]` and the corner `~-3 ~-1 ~-3`; repeat on fresh soil with `watering_can{WaterLevel:8}`, check `~1 ~-1 ~` stays dry
+@pass 7x7 soaked, WaterLevel 63, the ripe wheat stays (a can with water does not harvest); copper soaks the center only, WaterLevel 7
 @fails area spans
 @from batches/r1101/p1_server.qb passed
+@reviewed 2026-12-04
 # self-contained since r1118 (rowfix-1, 2026-11-18): bot spawn from r1101 p1_server / r1031 a1_world bot row
+> forceload add -48 -48 -33 -17
 > execute unless entity qa run pbot spawn qa 0 -60 0 minecraft:overworld survival
-sleep 3
+sleep 5
+# the starter kit arrives after the spawn
+> clear qa
 > gamerule randomTickSpeed 0
 > fill -43 -61 -33 -37 -61 -27 minecraft:farmland[moisture=0]
-> fill -43 -60 -33 -37 -60 -27 minecraft:wheat[age=0]
+> fill -43 -60 -33 -37 -60 -27 minecraft:wheat[age=7]
 > item replace entity qa weapon.mainhand with hearthandharvest:dragon_watering_can{WaterLevel:64}
 > item replace entity qa weapon.offhand with minecraft:air
 > tp qa -40 -60 -35
@@ -126,28 +134,34 @@ sleep 3
 > data get entity qa SelectedItem
 > execute if block -37 -61 -27 minecraft:farmland[moisture=7]
 > execute if block -43 -61 -33 minecraft:farmland[moisture=7]
-expect WaterLevel: 63
-count Test passed >= 2
+> execute if block -40 -60 -30 minecraft:wheat[age=7]
+expect WaterLevel: 63\b
+count Test passed == 3
 > fill -43 -61 -33 -37 -61 -27 minecraft:farmland[moisture=0]
 > item replace entity qa weapon.mainhand with hearthandharvest:watering_can{WaterLevel:8}
 > pbot use qa -40 -60 -30 up
+> data get entity qa SelectedItem
 > execute if block -40 -61 -30 minecraft:farmland[moisture=7]
 > execute if block -39 -61 -30 minecraft:farmland[moisture=0]
-count Test passed >= 4
+expect WaterLevel: 7\b
+count Test passed == 5
 > gamerule randomTickSpeed 3
 
 ## SQ-WCT-05 | diamond can smithing recipe; over-full can clamps
 @group A
-@commands Bot has `golden_watering_can{WaterLevel:5,BonemealLevel:3,FertilizerItem:"minecraft:bone_meal"}`, a diamond in the inventory; smithing is a GUI, so check the recipe instead: grep the recipe dump for `smithing/diamond_watering_can`; give `watering_can{WaterLevel:16,BonemealLevel:16}` and `data get` after a soil use
+@commands `/cdevtest rdetail smithing/diamond_watering_can`; bot uses `watering_can{WaterLevel:16,BonemealLevel:16}` on young wheat over dry farmland, then `data get`
 @pass recipe base golden can, addition diamond; old can reads 8, drops to 7 after the use
 @fails recipe id; clamp on read
 @from batches/r1101/p1_server.qb
-@reviewed 2026-11-16
+@reviewed 2026-12-04
 # self-contained since r1118 (rowfix-1, 2026-11-18): bot spawn from r1101 p1_server / r1031 a1_world bot row
+> forceload add -64 -48 -33 -17
 > execute unless entity qa run pbot spawn qa 0 -60 0 minecraft:overworld survival
-sleep 3
+sleep 5
+# the starter kit arrives after the spawn
+> clear qa
 > cdevtest rdetail smithing/diamond_watering_can
-expect golden_watering_can
+expect id=creativedelight:smithing/diamond_watering_can .*result=hearthandharvest:diamond_watering_can.*ingredients=base:hearthandharvest:golden_watering_can,addition:\S*minecraft:diamond
 > gamerule randomTickSpeed 0
 > setblock -48 -61 -30 minecraft:farmland[moisture=0]
 > setblock -48 -60 -30 minecraft:wheat[age=0]
@@ -156,5 +170,5 @@ expect golden_watering_can
 > pbot use qa -48 -60 -30 up
 > data get entity qa SelectedItem
 > gamerule randomTickSpeed 3
-look smithing base golden can, addition diamond; old can reads 8 and drops to 7 after the use (WaterLevel 7 in the NBT, or 15 if the clamp is on read only: record)
+expect WaterLevel: 7\b
 reject verb=\S+ .*done=0
