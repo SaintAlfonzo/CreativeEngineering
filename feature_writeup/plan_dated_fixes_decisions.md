@@ -38,6 +38,9 @@ agent proposal.
   agent lists the Every Compat blocks nobody can tell apart, and you mark them. Alt: cut nothing. Answer:
 - **DF12** (no row): Organic Mash works like 3 bone meals per use, but grows hops by only one stage. An agent chose
   that; you never confirmed it. Rec: confirm. Alt: one stage everywhere. Answer:
+- **DF13** (`structures/rates-and-groups #13`): test SQ-WG30-C02 checks that structures of one group appear about equally
+  often. Its 400 block radius finds only 6 settlements, too few to judge. Rec: 1,600 blocks, about 100 settlements, but
+  16 times the area to generate. Alt: drop the test. Answer:
 
 ## For you to do
 
@@ -48,6 +51,7 @@ agent proposal.
 
 - [plan_1.3.1_decisions.md](plan_1.3.1_decisions.md): REL-1 (settings lost on update), R4-3 (Dragon Tonic stack), R4-4
   (Blazing Apple), R4-5 and R4-6 (structure tests), SR-D3, SR-D4, CR-D3 (`performance-and-server #8`), T-OJ6
-  (`blocks/flower-pots #10`).
+  (`blocks/flower-pots #10`), CR-D2 (tests SQ-UPG-01 to -16 need the old 1.2 jars; new option: retire them, as both
+  machines run 1.3.0).
 - [plan_food_farming_decisions.md](plan_food_farming_decisions.md): WC1 (wild crops in five biomes).
 - Already answered: R4-1 (crow nests, 1 in 6 forest chunks) and R4-2 (golden roll, always edible).

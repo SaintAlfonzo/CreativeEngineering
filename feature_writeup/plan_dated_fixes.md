@@ -25,9 +25,12 @@ The order is an agent default.
 | 3 | Dye and soap: framed glass washes to white, a Botania flower changes color | `dyeing #7`, `#8` | DF2 for the toolbox part |
 | 4 | Ground under structures: grass left on sand | `earth-fill #1` | DF3 for gravel |
 | 5 | Dispensers with flint and steel | `misc-gameplay #4` | DF1 |
-| 6 | Small leftovers | `ui/wthit #14`, `performance-and-server #24`, `process #12` | nothing |
-| 7 | Run again, then decide: the poppy item | `mob-and-block-tweaks #6` | a scratch run |
-| 8 | Retest the built fixes (section 3) | 68 Testing rows | a scratch run |
+| 6 | Create pumps cannot fill or drain the Kettle | `drinks #20` | nothing |
+| 7 | Flesh That Hates: villagers never convert, cows become Pinchers | `mod-integration #103`, `#104` | nothing |
+| 8 | Stomping basin ignores some falls | `hearth-and-harvest #9` | nothing |
+| 9 | Small leftovers | `ui/wthit #14`, `performance-and-server #24`, `process #12`; close `structures/terrain #7` and retire test SQ-WG30-D03 (section 2.1) | nothing |
+| 10 | Run again, then decide: the poppy item | `mob-and-block-tweaks #6` | a scratch run |
+| 11 | Retest the built fixes (section 3) | 68 Testing rows | a scratch run |
 | - | Owner only | `process #11`, `pack/server #21` (DF11), `blocks/flower-pots #10`, `performance-and-server #8` | owner |
 | - | Pinned | `largecontent/mod-additions #2` | owner |
 
@@ -41,6 +44,7 @@ The order is an agent default.
 | Void pepper | Does not spread (SV-R1), so the SQ-EDL-03 failure is an outdated test |
 | Dragon armor | Helmet 9, chestplate 12, leggings 11, boots 8 (SV-R3), not the split of 2026-11-16 |
 | Refilling a salt lick | Rock Salt refills it (2026-11-16), not salt layers as on 2026-11-14 |
+| Flooded cabins under oceans | Accepted (C2 in [plan_worldgen_edit.md](old_plans_need_execute/plan_worldgen_edit.md)); only a hole in the seabed is a defect. SQ-WG30-D03 still asks for dry cabins |
 | Ghast Brew | Removed (2026-11-25, `largecontent/mod-additions #44`); the run asked about it |
 
 ### 2.2 Failures of the last run (r1204) and who owns them
@@ -534,3 +538,7 @@ questions, failures and looks moved here.
 ## 6. Running changes
 
 - 2026-12-04: plan made from the dated fix batches and run r1204.
+- 2026-12-04: findings of the scratch test rewrite added: steps 6 to 8, the flooded cabins ruling and DF13. Wild hops may
+  still be too rare: SQ-HOP-06 and SQ-PS15-11 were rewritten to measure it (`largecontent/mod-additions #71`, food and
+  farming plan). The SQ-SRM-07 failure may be a test fault: it counts a square whose corners lie outside the magma's
+  3 block range (`mod-integration #15`, snow plan).
