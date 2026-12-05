@@ -13,9 +13,7 @@ import java.nio.charset.StandardCharsets;
 import java.util.ArrayList;
 import java.util.Collections;
 import java.util.List;
-import java.util.Optional;
 import java.util.Set;
-import java.util.concurrent.ConcurrentHashMap;
 import java.util.function.Function;
 import java.util.stream.Collectors;
 import net.minecraft.client.Minecraft;
@@ -29,21 +27,20 @@ import net.minecraft.world.level.block.state.BlockState;
  * Swaps a quad's copper sprite for its staged copy {@code creativeoxidation:<block|item>/<stage>/[compat/<namespace>/]<path>}.
  * The source sprite is the quad's own when its UVs lie inside it, else the listed sprite whose atlas area holds all four
  * UVs (Create's connected textures keep the base sprite but move the UVs). A missing staged sprite keeps the quad.
- * Caches are cleared on every model bake; bounding them is P5 (B3).
+ * The result is cached per sprite, UVs and stage ({@link QuadUvCache}, bounded) and cleared on every model bake.
  */
 public final class QuadRemapper {
 	private static final int U_OFFSET = 4;
 	private static final int V_OFFSET = 5;
 	private static final Set<String> OXIDIZABLE_TEXTURES = loadTextureManifest();
 	private static final List<ResourceLocation> OXIDIZABLE_LOCATIONS = OXIDIZABLE_TEXTURES.stream().map(ResourceLocation::tryParse).toList();
-	private static final ConcurrentHashMap<BakedQuad, Optional<ResourceLocation>> SOURCE_CACHE = new ConcurrentHashMap<>();
-	private static final ConcurrentHashMap<CacheKey, BakedQuad> CACHE = new ConcurrentHashMap<>();
+	private static final int MAX_CACHED = 16384;
+	private static final QuadUvCache<Remap> CACHE = new QuadUvCache<>(MAX_CACHED);
 
 	private QuadRemapper() {
 	}
 
 	public static void clearCaches() {
-		SOURCE_CACHE.clear();
 		CACHE.clear();
 	}
 
@@ -56,14 +53,33 @@ public final class QuadRemapper {
 		if (stage == OxidationStage.UNAFFECTED || quads.isEmpty()) return quads;
 		List<BakedQuad> result = new ArrayList<>(quads.size());
 		for (BakedQuad quad : quads) {
-			Optional<ResourceLocation> source = SOURCE_CACHE.computeIfAbsent(quad, q -> Optional.ofNullable(actualSource(q)));
-			if (source.isEmpty()) {
-				result.add(quad);
-			} else {
-				result.add(CACHE.computeIfAbsent(new CacheKey(quad, stage), k -> remapQuad(quad, source.get(), stage)));
-			}
+			result.add(remap(quad, stage));
 		}
 		return result;
+	}
+
+	/** The same quad with the staged sprite's UVs; the cache holds only the UVs, positions and shading stay the quad's own. */
+	private static BakedQuad remap(BakedQuad quad, OxidationStage stage) {
+		int[] uvs = readUvs(quad.getVertices());
+		Remap remap = CACHE.get(new QuadUvCache.Key(quad.getSprite(), stage, uvs), () -> remapUvs(quad, stage, uvs));
+		if (remap == Remap.KEEP) return quad;
+		int[] vertices = quad.getVertices().clone();
+		int stride = vertices.length / 4;
+		for (int vertex = 0; vertex < 4; vertex++) {
+			vertices[vertex * stride + U_OFFSET] = remap.uvs()[vertex * 2];
+			vertices[vertex * stride + V_OFFSET] = remap.uvs()[vertex * 2 + 1];
+		}
+		return new BakedQuad(vertices, quad.getTintIndex(), quad.getDirection(), remap.sprite(), quad.isShade());
+	}
+
+	private static int[] readUvs(int[] vertices) {
+		int stride = vertices.length / 4;
+		int[] uvs = new int[8];
+		for (int vertex = 0; vertex < 4; vertex++) {
+			uvs[vertex * 2] = vertices[vertex * stride + U_OFFSET];
+			uvs[vertex * 2 + 1] = vertices[vertex * stride + V_OFFSET];
+		}
+		return uvs;
 	}
 
 	private static Function<ResourceLocation, TextureAtlasSprite> blockAtlas() {
@@ -136,25 +152,24 @@ public final class QuadRemapper {
 		return sprites;
 	}
 
-	private static BakedQuad remapQuad(BakedQuad quad, ResourceLocation source, OxidationStage stage) {
-		ResourceLocation targetLocation = stagedLocation(source, stage);
-		if (targetLocation == null) return quad;
+	private static Remap remapUvs(BakedQuad quad, OxidationStage stage, int[] uvs) {
+		ResourceLocation source = actualSource(quad);
+		ResourceLocation targetLocation = source == null ? null : stagedLocation(source, stage);
+		if (targetLocation == null) return Remap.KEEP;
 		Function<ResourceLocation, TextureAtlasSprite> atlas = blockAtlas();
 		TextureAtlasSprite target = atlas.apply(targetLocation);
-		if (!target.getName().equals(targetLocation)) return quad;
+		if (!target.getName().equals(targetLocation)) return Remap.KEEP;
 		TextureAtlasSprite sourceSprite = atlas.apply(source);
-		int[] vertices = quad.getVertices().clone();
-		int stride = vertices.length / 4;
+		int[] staged = new int[8];
 		for (int vertex = 0; vertex < 4; vertex++) {
-			int base = vertex * stride;
-			float oldU = Float.intBitsToFloat(vertices[base + U_OFFSET]);
-			float oldV = Float.intBitsToFloat(vertices[base + V_OFFSET]);
+			float oldU = Float.intBitsToFloat(uvs[vertex * 2]);
+			float oldV = Float.intBitsToFloat(uvs[vertex * 2 + 1]);
 			float localU = Math.max(0.0F, Math.min(16.0F, (float) sourceSprite.getUOffset(oldU)));
 			float localV = Math.max(0.0F, Math.min(16.0F, (float) sourceSprite.getVOffset(oldV)));
-			vertices[base + U_OFFSET] = Float.floatToRawIntBits(target.getU(localU));
-			vertices[base + V_OFFSET] = Float.floatToRawIntBits(target.getV(localV));
+			staged[vertex * 2] = Float.floatToRawIntBits(target.getU(localU));
+			staged[vertex * 2 + 1] = Float.floatToRawIntBits(target.getV(localV));
 		}
-		return new BakedQuad(vertices, quad.getTintIndex(), quad.getDirection(), target, quad.isShade());
+		return new Remap(target, staged);
 	}
 
 	private static Set<String> loadTextureManifest() {
@@ -168,6 +183,9 @@ public final class QuadRemapper {
 		}
 	}
 
-	private record CacheKey(BakedQuad quad, OxidationStage stage) {
+	/** The staged sprite and the quad's UVs on it, as raw float bits (u, v per vertex). */
+	private record Remap(TextureAtlasSprite sprite, int[] uvs) {
+		/** No staged copy: the quad stays as it is. */
+		static final Remap KEEP = new Remap(null, null);
 	}
 }

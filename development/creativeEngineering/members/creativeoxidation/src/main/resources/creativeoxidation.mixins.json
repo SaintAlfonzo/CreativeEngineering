@@ -9,6 +9,7 @@
     "BlockItemMixin",
     "BlockMixin",
     "BlockStateBaseMixin",
+    "FluidTransportBehaviourMixin",
     "ItemStackMixin",
     "LightningBoltMixin",
     "RegistrateBlockBuilderMixin",

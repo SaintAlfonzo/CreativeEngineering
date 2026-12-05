@@ -235,6 +235,39 @@ public class CreativeOxidationTest {
 				&& "waxed_unaffected".equals(interp.apply(OxidationItemData.staged(plain, OxidationStage.UNAFFECTED, true), ctxIng)),
 				"JEI subtype: none for plain, stage and wax for the 7 variants");
 
+		// P8c: WTHIT line
+		boolean wthitKeys = lang.containsKey("creativeoxidation.wthit.label");
+		for (OxidationStage st : OxidationStage.values()) for (boolean w : new boolean[]{false, true}) {
+			String key = com.SaintAlfonzo.creativeoxidation.compat.wthit.OxidationWthit.lineKey(new OxidationItemData.StoredState(st, w));
+			if (st == OxidationStage.UNAFFECTED && !w ? key != null : !lang.containsKey(key)) wthitKeys = false;
+		}
+		check(wthitKeys, "WTHIT: no line on a plain block, every other state's text is in en_us.json");
+
+		// P5 B3: quads with the same sprite, UVs and stage share one entry, and the cache stays bounded
+		var cache = new com.SaintAlfonzo.creativeoxidation.client.QuadUvCache<String>(100);
+		Object sprite = new Object(), otherSprite = new Object();
+		int[] made = {0};
+		for (int i = 0; i < 1000; i++) {
+			cache.get(new com.SaintAlfonzo.creativeoxidation.client.QuadUvCache.Key(sprite, OxidationStage.EXPOSED, new int[]{1, 2, 3, 4, 5, 6, 7, 8}), () -> "v" + made[0]++);
+		}
+		check(made[0] == 1 && cache.size() == 1, "quad cache: 1000 rebuilt quads with equal UVs make one entry");
+		cache.get(new com.SaintAlfonzo.creativeoxidation.client.QuadUvCache.Key(sprite, OxidationStage.OXIDIZED, new int[]{1, 2, 3, 4, 5, 6, 7, 8}), () -> "v" + made[0]++);
+		cache.get(new com.SaintAlfonzo.creativeoxidation.client.QuadUvCache.Key(otherSprite, OxidationStage.EXPOSED, new int[]{1, 2, 3, 4, 5, 6, 7, 8}), () -> "v" + made[0]++);
+		check(made[0] == 3, "quad cache: another stage or sprite is its own entry");
+		int largest = 0;
+		for (int i = 0; i < 5000; i++) {
+			cache.get(new com.SaintAlfonzo.creativeoxidation.client.QuadUvCache.Key(sprite, OxidationStage.EXPOSED, new int[]{i, 0, 0, 0, 0, 0, 0, 0}), () -> "x");
+			largest = Math.max(largest, cache.size());
+		}
+		check(largest <= 100, "quad cache: never over its limit (" + largest + ")");
+
+		// P5 B4: a remembered stage is only restored at the same place
+		var here = new net.minecraft.core.BlockPos(1, 2, 3);
+		var pending = new ConversionStage.Pending(net.minecraft.world.level.Level.OVERWORLD, here, new OxidationItemData.StoredState(OxidationStage.WEATHERED, true));
+		check(pending.matches(net.minecraft.world.level.Level.OVERWORLD, new net.minecraft.core.BlockPos(1, 2, 3))
+				&& !pending.matches(net.minecraft.world.level.Level.NETHER, here)
+				&& !pending.matches(net.minecraft.world.level.Level.OVERWORLD, here.above()), "pipe swap: stage restored only at the same block and dimension");
+
 		System.out.println(fails == 0 ? "ALL " + checks + " OK" : fails + " FAILED of " + checks);
 		System.exit(fails == 0 ? 0 : 1);
 	}

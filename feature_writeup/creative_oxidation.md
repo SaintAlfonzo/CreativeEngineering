@@ -4,7 +4,7 @@
 Written 2026-11-25 (plan [plan_creative_oxidation.md](old_plans_need_execute/plan_creative_oxidation.md), phases P0-P8b built; report on the
 upstream mod: [create_oxidized.md](create_oxidized.md)). Member of the Creative Engineering bundle
 ([creative_engineering.md](creative_engineering.md)): project `:creativeOxidation`, directory
-`development/creativeEngineering/members/creativeoxidation`, nested jar `creativeoxidation-1.0.0-ce-19.2-04`, package
+`development/creativeEngineering/members/creativeoxidation`, nested jar `creativeoxidation-1.0.0-ce-19.2-06`, package
 `com.SaintAlfonzo.creativeoxidation`. Port of Create: Oxidized `createoxidized` 1.0.0 (MIT, Mr.Mulle; notice
 `NOTICE-upstream-MIT.txt` in the jar), our files GPL-3.0-only. The old `create_oxidized` 0.1.1 jar is gone
 (`jar_archive/displaced/`). Test prefix `OXD-`. Status words, jars and install state: [README.md](README.md) and the
@@ -18,9 +18,9 @@ generated block below.
 | Aging, wax, scrape, lightning, soap, item stage | section 2 | built |
 | Recipes (321, in `aging.js`) | section 3 | built |
 | JEI: subtype interpreter, world rows, Oxidized Copper family | section 4 | built, needs game to regenerate |
-| WTHIT stage line (R14, plan P8c) | plan section 4 | not built |
-| Quad cache bound and stage kept across Create block swaps (P5, B3, B4) | section 7 | planned after live checks |
-| Tests OXD-01 to OXD-15 | section 6 | queue rows in [rows/OXD.qb](testing/rows/OXD.qb) |
+| WTHIT stage line (R14, plan P8c) | section 2 | built |
+| Quad cache bound and stage kept across Create pipe swaps (P5, B3, B4) | section 2, section 5 | built |
+| Tests OXD-01 to OXD-16 | section 6 | per test |
 
 ## 1. What it adds
 
@@ -55,11 +55,14 @@ item: confirm this cut of ruling R4 (section 7).
 | Supplementaries soap | removes wax and all oxidation (R9); hook is HEAD of `tryWashWithInterface`, gated to Supplementaries 1.19.2-2.4.20 |
 | Spout (250 mB water) and fan washing | one stage per use, waxed not accepted (R2) |
 | Break | drop keeps stage and wax when `keepStageOnBreak`; placing restores it, both door halves, coin stack through the place event |
+| Looking at a block (WTHIT) | "Oxidation: Waxed Weathered" on a staged or waxed block, no line on a plain one (`compat/wthit/OxidationWthit`, the member's own `waila_plugins.json`) |
 | Name | computed from the stage on display, no stored name; an anvil rename shows (R3) |
 | Crafting and machines | staged and waxed items count as the plain item (R15); only the member's own aging recipes match the stage (R10) |
 
-Stage and wax carry across contraptions and schematics (OXD-11). Not kept yet: Create block swaps (pipe encase, glass,
-wrench, tank to boiler; B4, planned P5). Adding a coin to a coin stack resets the stack to the held coin's stage.
+Stage and wax carry across contraptions and schematics (OXD-11). Create rebuilds a pipe from a
+default state when it is wrenched to glass, encased or opened again; `ConversionStage` carries stage and wax across,
+hooked on `FluidTransportBehaviour.cacheFlows` and `loadFlows`, which Create calls around each of those swaps (B4). A
+tank that becomes a boiler keeps its block, so nothing is needed there. Adding a coin to a coin stack resets the stack to the held coin's stage.
 
 ## 3. Recipes (321, `kubejs/data/creativeengineering/kubejs/creativeoxidation/aging.js`)
 
@@ -91,13 +94,14 @@ wrench, tank to boiler; B4, planned P5). Adding a coin to a coin stack resets th
 186 upstream PNGs copied unchanged (3 stages x 62 sprites) under `assets/creativeoxidation/textures/`, manifest
 `oxidizable_textures.txt`, 18 staged partial models for Create 0.5.1's texture keys, rows in
 `texture_sources/sources.csv` (copy). `OxidationClient` adds every staged PNG to the atlas on `TextureStitchEvent.Pre`
-(1.19.2 stitches only sprites a model names). Offline checks: `tools/test_creative_oxidation.sh` (88 checks),
+(1.19.2 stitches only sprites a model names). Staged quads are cached by sprite, UVs and stage
+(`QuadUvCache`, at most 16,384 entries), since Create's connected textures clone their quads on every chunk rebuild
+(B3). Offline checks: `tools/test_creative_oxidation.sh` (93 checks),
 `tools/test_nch_blueprint.sh` (17, Rhino run of `aging.js` on the real NCH).
 
 ## 6. Tests
 
-Queue rows in [rows/OXD.qb](testing/rows/OXD.qb) (SQ-OXD-01 to -16, CQ-OXD-01 to -04); P8c row CQ-OXD-05 comes with
-the WTHIT line. Fresh worlds only (P2 changed the state ids of the targets). Set `speedFactor` 100 for the aging
+UI checks (CQ-OXD) are also in [user_checks.md](testing/user_checks.md). Fresh worlds only (P2 changed the state ids of the targets). Set `speedFactor` 100 for the aging
 tests.
 
 - [ ] **OXD-01 Aging:** place a Fluid Pipe and Copper Casing in the open, wait ~2 minutes -> both step through
@@ -116,9 +120,9 @@ tests.
 - [ ] **OXD-08 Unrelated blocks:** a glass pane, iron bars, an oak door and an Andesite Casing carry no
   `creativeoxidation_*` property (B1); a mod door that random-ticks still does (B2). (SQ-OXD-07, -08)
 - [ ] **OXD-09 Quad cache:** fly over a 32x32 copper casing and tank build for 5 minutes with F3 memory -> heap
-  settles (B3). (SQ-OXD-09, written with P5)
-- [ ] **OXD-10 Conversions:** wrench an oxidized Fluid Pipe to glass and back, encase it, make a weathered tank into a
-  boiler -> the stage is kept (B4). (SQ-OXD-10, written with P5)
+  settles (B3). (SQ-OXD-09)
+- [ ] **OXD-10 Conversions:** wrench an oxidized Fluid Pipe to glass and back, encase it, wrench the casing off, make a
+  weathered tank into a boiler; repeat with a waxed pipe -> stage and wax are kept each time (B4). (SQ-OXD-10)
 - [ ] **OXD-11 Contraption and schematic:** move a weathered Fluid Tank on a contraption, print a schematic of waxed
   pipes -> stages kept. (SQ-OXD-11)
 - [ ] **OXD-12 Server and client:** dedicated server plus client join -> no state-id mismatch, staged blocks render.
@@ -131,6 +135,8 @@ tests.
   block listed, plain items at their usual place, variants in Oxidized Copper. (CQ-OXD-03, -04)
 - [ ] **OXD-15 Recipes use plain:** a weathered waxed Fluid Pipe and an oxidized Copper Casing in their crafting and
   Create recipes work like plain items (R15). (SQ-OXD-16)
+- [ ] **OXD-16 Look-at line:** look at each stage and a waxed Copper Casing -> WTHIT shows "Oxidation: Exposed" (then
+  Weathered, Oxidized, Waxed, Waxed Exposed); a plain one shows no line. (CQ-OXD-05)
 
 ## 7. Known limits and open items
 
@@ -138,9 +144,6 @@ tests.
   blocks have no upstream sprite with a matching layout and stay plain (no new art, texture rule).
 - Coin stack: adding a coin resets the stack to the held coin's stage (Create Deco rebuilds the state).
 - Large chain art is offset 2 px (upstream's link pattern sits 2 px lower; periodic, so it tiles).
-- P5 open (TODO `mod-integration #32`): B3 bounded quad cache and B4 stage kept across Create block swaps, after the
-  live checks.
-- WTHIT stage line (R14, plan P8c) not built.
 - Recipes built at runtime by other mods' code were not scanned for strict-NBT ingredients (R15 check covered the
   jars, `kubejs/data`, `data/` and scripts).
 - Waxed Up compat dropped (mod not in the pack).
@@ -151,5 +154,7 @@ restart. `pack/manifest.json` regeneration is left to the owner.
 
 ## 8. History
 
+- 2026-12-04: P5 and P8c built. The owner waived P5's live checks beforehand: Create's code shows both bugs, and
+  OXD-09 and OXD-10 test the fix.
 - 2026-11-25: report and plan; P0-P2 core, P3-P4 items and interactions, P6-P7 art and recipes, P8-P8b JEI built;
   P9 docs. Per-phase detail: [plan_creative_oxidation.md](old_plans_need_execute/plan_creative_oxidation.md) section 6.

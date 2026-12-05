@@ -13,7 +13,7 @@ cd "$ROOT"
 source "$ROOT/tools/java_test_cp.sh"
 LIBS="$ROOT/development/creativeCommon/libs"
 MIXIN="$(find "$C/org.spongepowered/mixin" -name 'mixin-0.8.5.jar' | head -1)"
-CP2="$CP:$LIBS/create-1.19.2-0.5.1.i.jar:$LIBS/flywheel-forge-1.19.2-0.6.11-22.jar:$LIBS/Registrate-MC1.19-1.1.5.jar:$LIBS/jei-1.19.2-forge-11.8.1.1034.jar:$MIXIN"
+CP2="$CP:$LIBS/create-1.19.2-0.5.1.i.jar:$LIBS/flywheel-forge-1.19.2-0.6.11-22.jar:$LIBS/Registrate-MC1.19-1.1.5.jar:$LIBS/jei-1.19.2-forge-11.8.1.1034.jar:$LIBS/wthit-1.19.2-forge-5.36.1.jar:$MIXIN"
 mkdir -p "$T/stub" "$T/mod" "$T/test"
 javac -proc:none -nowarn -cp "$CP" -d "$T/stub" tools/structure_groups_test/net/minecraftforge/fml/loading/FMLEnvironment.java
 # the shared gated mixin plugin (development/shared/mixinplugin), package rewritten as ce.forge-mod's sharedSources does

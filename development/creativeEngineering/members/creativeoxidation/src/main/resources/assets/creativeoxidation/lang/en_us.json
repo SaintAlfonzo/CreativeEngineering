@@ -9,5 +9,13 @@
   "item.creativeoxidation.variant.waxed.unaffected": "Waxed %s",
   "item.creativeoxidation.variant.waxed.exposed": "Waxed Exposed %s",
   "item.creativeoxidation.variant.waxed.weathered": "Waxed Weathered %s",
-  "item.creativeoxidation.variant.waxed.oxidized": "Waxed Oxidized %s"
+  "item.creativeoxidation.variant.waxed.oxidized": "Waxed Oxidized %s",
+  "creativeoxidation.wthit.label": "Oxidation",
+  "creativeoxidation.wthit.state.exposed": "Exposed",
+  "creativeoxidation.wthit.state.weathered": "Weathered",
+  "creativeoxidation.wthit.state.oxidized": "Oxidized",
+  "creativeoxidation.wthit.state.waxed.unaffected": "Waxed",
+  "creativeoxidation.wthit.state.waxed.exposed": "Waxed Exposed",
+  "creativeoxidation.wthit.state.waxed.weathered": "Waxed Weathered",
+  "creativeoxidation.wthit.state.waxed.oxidized": "Waxed Oxidized"
 }

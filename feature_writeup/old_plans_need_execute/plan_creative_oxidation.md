@@ -279,6 +279,15 @@ P7 (P7c needs P1's ingredient type, P7a with the jar removal in one install) -> 
   nested or helper classes in `mixin/` or `mixin/client/`, `OxidationMixinPlugin` is outside it. Member 1.0.0-ce-19.2-05,
   88 harness checks OK, reinstalled. Note: [mixin-package-helpers](agent_notes/mixin-package-helpers.md).
 
+- 2026-12-04 P5 and P8c built (`creativeoxidation-1.0.0-ce-19.2-06` in `creativeengineering-2.0.0.jar`; TODO
+  `mod-integration #32` and the P8c row). P5 gate: SQ-OXD-09 and -10 were never written, the owner ruled to build from
+  the code reading and test the fix afterwards. B3: `CTModel.getQuads` clones quads per chunk rebuild, so the identity
+  caches grew; now `client/QuadUvCache` (sprite, UVs, stage; bounded). B4: Create brackets every pipe swap with
+  `FluidTransportBehaviour.cacheFlows` / `loadFlows`, one mixin there carries stage and wax (`ConversionStage`).
+  Create 0.5.1 has no block swap for tank -> boiler. P8c deviation: the plugin is the member's own (`compat/wthit`), not
+  Creative Common's, whose WTHIT plugins have since moved to Creative Compat. Harness 93 checks. Every phase is built;
+  open: the live checks and the generator runs named in creative_oxidation.md section 7.
+
 ## 7. History
 
 - 2026-11-25: plan written from the owner's notes on create_oxidized.md; rulings R1 to R9 asked and recorded,
