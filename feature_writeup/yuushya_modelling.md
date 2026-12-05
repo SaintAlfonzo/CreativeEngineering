@@ -217,7 +217,7 @@ Drafted for the build; queue rows (`SQ-YMB-`, `CQ-YMB-`) are written when it is 
 - [x] **YMB-08 Item Block:** place, add 3 item layers, set position, rotation, scale, color, brightness, AO, full-block
   AO, mirror; relog; break with the Destroy item -> everything kept; with full-block AO on, standing inside does
   suffocate on a dedicated server the same as in single player (B3).
-- [ ] **YMB-09 Primitives:** stonecutter on `cube_0` -> 31 options; primitives place into an Item Block and render;
+- [x] **YMB-09 Primitives:** stonecutter on `cube_0` -> 31 options; primitives place into an Item Block and render;
   JEI lists the 32 items and the Modeling Primitive tab.
 - [x] **YMB-10 Recipes and loot (B1):** JEI shows all 52 Yuushya recipes; mining an Entity Block and an Item Block by
   hand drops the block. *2026-12-04 scratch server PASSED (r1204, SQ-RFX-17).*

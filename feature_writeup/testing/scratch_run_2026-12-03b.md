@@ -861,8 +861,8 @@ Batch `tools/scratch_query/batches/r1204y/ymb_text.qb`, results `perf/runs/r1204
 
 | ID | Result | Evidence |
 |---|---|---|
-| CQ-YMB-01 | LOOK | two text layers in two fonts, drawn from the front and mirrored from behind; owner's verdict open |
-| CQ-YMB-02 | LOOK | no NBT on the three plain items after the inventory drew them; the filled Text Block item shows its text mirrored in the slot (item model `gui` rotation), fixed in stage 2 |
+| CQ-YMB-01 | PASS | two text layers in two fonts, drawn from the front and mirrored from behind; owner (2026-12-04): shots look good |
+| CQ-YMB-02 | PASS | no NBT on the three plain items after the inventory drew them; the filled Text Block item shows its text mirrored in the slot (item model `gui` rotation), fixed in stage 2 |
 
 Shots: `test_captures/judgement/qrun_txt_res/`.
 
@@ -879,10 +879,10 @@ button opens them, a reject pattern matched `TextLines`.
 | CQ-YMB-03 | PASS | share code copied from one Text Block and pasted into a fresh one carries the text |
 | CQ-YMB-04 | PASS | deleting all text leaves `TextLines: []` on the block |
 | CQ-YMB-05 | PASS | removing a layer right after typing: slot 1 cleared and hidden (REMOVE clears a slot, as upstream for all three blocks), the typed text not restored |
-| CQ-YMB-06 | LOOK | build 05: "Hi" reads from the front in the slot, both hands and an item frame on a wall |
+| CQ-YMB-06 | PASS | owner (2026-12-04): shots look good. Build 05: "Hi" reads from the front in the slot, both hands and an item frame on a wall |
 | CQ-YMB-07, -08 | diagnostic | build 04 drew a framed item's text behind the frame's backing; a scratch-only model override found `fixed` translation z -4.5, built as 05 |
 | YMB-02 | PASS | the screen's shape button turns No Collision into Fence on the block |
-| YMB-09 | LOOK | `cube_0` added from the offhand as an Item Block layer is stored and renders as a white cube |
+| YMB-09 | PASS | owner (2026-12-04): shot looks good. `cube_0` added from the offhand as an Item Block layer is stored and renders as a white cube |
 
 Shots: `test_captures/judgement/qrun_pb_res/`. The font list opens and lists the pack's fonts; picking one by click is
 not in the rows (owner check).
