@@ -1,6 +1,7 @@
 {
  "replace": false,
  "values": [
+  {"id": "botania:fertilizer", "required": false},
   {"id": "create_confectionery:cocoa_butter", "required": false},
   {"id": "create_confectionery:cocoa_powder", "required": false},
   {"id": "create_confectionery:crushed_cocoa", "required": false},
@@ -8,7 +9,9 @@
   {"id": "creativedelight:cornmeal", "required": false},
   {"id": "creativedelight:powdered_sugar", "required": false},
   {"id": "creativeengineering:creosote_soaked_sawdust", "required": false},
+  {"id": "delightful:matcha", "required": false},
   {"id": "hearthandharvest:sugar_horse_treat", "required": false},
+  {"id": "immersiveengineering:fertilizer", "required": false},
   {"id": "minecraft:black_dye", "required": false},
   {"id": "minecraft:blue_dye", "required": false},
   {"id": "minecraft:brown_dye", "required": false},
@@ -26,7 +29,6 @@
   {"id": "minecraft:sugar", "required": false},
   {"id": "minecraft:white_dye", "required": false},
   {"id": "minecraft:yellow_dye", "required": false},
-  {"id": "pneumaticcraft:wheat_flour", "required": false},
   {"id": "tmted:wheat_flour", "required": false},
   {"id": "vintagedelight:salt_dust", "required": false}
  ]

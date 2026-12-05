@@ -12,6 +12,7 @@
   {"id": "blocky_siege:permafrost", "required": false},
   {"id": "botania:horn_snow", "required": false},
   {"id": "botania:ice_pendant", "required": false},
+  {"id": "brewinandchewin:ice_crate", "required": false},
   {"id": "compressedcreativity:mesh_splashing_frozen", "required": false},
   {"id": "fantasyfurniture:decorations/snowballs", "required": false},
   {"id": "immersive_weathering:frost", "required": false},

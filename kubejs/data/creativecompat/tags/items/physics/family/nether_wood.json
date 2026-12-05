@@ -48,6 +48,8 @@
   {"id": "boatload:warped_boat", "required": false},
   {"id": "boatload:warped_chest_boat", "required": false},
   {"id": "boatload:warped_furnace_boat", "required": false},
+  {"id": "creativedelight:crimson_composter", "required": false},
+  {"id": "creativedelight:warped_composter", "required": false},
   {"id": "decorative_blocks:crimson_beam", "required": false},
   {"id": "decorative_blocks:crimson_palisade", "required": false},
   {"id": "decorative_blocks:crimson_seat", "required": false},

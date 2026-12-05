@@ -1,0 +1,14 @@
+{
+ "replace": false,
+ "values": [
+  {"id": "alexsmobs:sculk_boomer", "required": false},
+  {"id": "minecraft:sculk", "required": false},
+  {"id": "minecraft:sculk_catalyst", "required": false},
+  {"id": "minecraft:sculk_sensor", "required": false},
+  {"id": "minecraft:sculk_shrieker", "required": false},
+  {"id": "minecraft:sculk_vein", "required": false},
+  {"id": "sculktransporting:sculk_emitter", "required": false},
+  {"id": "sculktransporting:sculk_receiver", "required": false},
+  {"id": "sculktransporting:sculk_transmitter", "required": false}
+ ]
+}

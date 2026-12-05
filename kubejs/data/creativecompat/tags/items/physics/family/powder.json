@@ -9,6 +9,7 @@
   {"id": "barbequesdelight:chili_powder", "required": false},
   {"id": "barbequesdelight:cumin_powder", "required": false},
   {"id": "barbequesdelight:pepper_powder", "required": false},
+  {"id": "biomancy:exotic_dust", "required": false},
   {"id": "botania:mana_powder", "required": false},
   {"id": "botania:pixie_dust", "required": false},
   {"id": "create:crushed_raw_aluminum", "required": false},
