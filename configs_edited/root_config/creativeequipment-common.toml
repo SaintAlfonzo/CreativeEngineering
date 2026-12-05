@@ -652,7 +652,7 @@
 #each hand ArmorItem an anonymous material named "felsic" / "echo_armor".
 #Add a row here for more materials - no rebuild needed.
 [armor_enchantability]
-	overrides = ["echo_armor:18", "felsic:21"]
+	overrides = ["echo_armor:18", "felsic:21", "immersiveengineering:faraday:5"]
 
 #Tier shields: copper / gold / iron / diamond / netherite / echo / felsic / dragon. 'iron' is
 #the vanilla minecraft:shield itself, tuned like the others. Immersive Engineering's shield
@@ -1416,3 +1416,6 @@
 	#Range: 1 ~ 9
 	compactRowSpacing = 4
 
+[faraday_glove]
+	#Client: the Faraday Gloves item texture, "original" or "feet".
+	itemTexture = "feet"
