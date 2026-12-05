@@ -34,6 +34,40 @@ The order is an agent default.
 | - | Owner only | `process #11`, `pack/server #21` (DF11), `blocks/flower-pots #10`, `performance-and-server #8` | owner |
 | - | Pinned | `largecontent/mod-additions #2` | owner |
 
+### 1.1 Moved from older plans (2026-12-05)
+
+Rows with no subject plan (owner, 2026-12-05). Their rulings stay in the linked docs.
+
+| Subject | Rows | Rulings and notes |
+|---|---|---|
+| Creative Brewing publish and carve | `creativebrewing/publish #3`, `#18`; `creativeengineering/carve #1` | [creative_brewing.md](creative_brewing.md), [plan_cb_publish.md](old_plans_need_execute/plan_cb_publish.md) |
+| Farming for Blockheads: bin, trap, courier point | `mod-integration #7`, `#8`, `#9`, `#10`, `#12` (pinned) | [farming_for_blockheads.md](farming_for_blockheads.md) |
+| Yuushya Modelling backport | `mod-integration #29`, `#36` | [yuushya_modelling.md](yuushya_modelling.md), [plan_yuushya_backport.md](old_plans_need_execute/plan_yuushya_backport.md); questions Q1 to Q6 |
+| Texture Tools GUI | `texture-tooling #1` | [plan_texture_tools_gui.md](old_plans_need_execute/plan_texture_tools_gui.md) |
+| Structure Catalog world type | `tooling/generators-and-tests #13` | [plan_structure_catalogue.md](old_plans_need_execute/plan_structure_catalogue.md) |
+
+### 1.2 Moved from the serious fixes plan (2026-12-05)
+
+[plan_serious_fixes.md](plan_serious_fixes.md) is closed as a record (rulings SF-R1 to SF-R5 and the DF, BUG-D and SR-D
+answers of 2026-12-05 in its section 0, diagnoses D1 to D21 in section 2, what was built in section 5). All its 42 rows
+now carry `plan = plan_dated_fixes.md`. Its questions SF-D2 to SF-D10 became SF-D2 to SF-D13 in the decisions doc.
+Built and installed 2026-12-05 (rows say what to retest): `server-stability #1`, `#2`, `#3`, `#5`, `#6`,
+`performance-and-server #19`, `pack/server #25`, `#37`, `drinks #20`, `hostile-delight #2`, `#3`, `misc-gameplay #4`,
+`dyeing #7`, `#8`, `gear-tuning #1`, `#3`, `seasoning #31`, `earth-fill #2`, `mob-and-block-tweaks #5`,
+`potions/potions #5`, `worldgen/biomes #9`, `sky-villages #1`.
+
+Remaining work, in order:
+
+| Step | Work | Rows | Waits on |
+|---|---|---|---|
+| 1 | Build the proposed fixes: Cozy cat deferral in Compat; stomping basin fall sampling and pitchfork straw `growth` enum (Delight hearth member); meteorite redirect (Worldgen); iceboatnerf jar removal | `server-stability #4`, `hearth-and-harvest #2`, `structures/metas #12`, `mod-integration #100` | SF-D11 to SF-D13 for the jar, meteorite and cat |
+| 2 | Fix the faulty test rows (row files under `tools/scratch_query/batches/r1201d/rows/`): TER.qb slope, HH.qb weather and pen, HH-1563 bot, WO.qb `tp G`, SQ-EFB-08 biome exclusions, SQ-SPF-51 pit, RD.qb river biome check, PS15.qb -20 jar | `structures/terrain #1`, `hearth-and-harvest #2`, `#7`, `mob-and-block-tweaks #5`, `earth-fill #1`, `recipes/engineering #10`, `dishes/ocean #1`, `tooling/scratch-1115-follow-ups-2 #14` | nothing |
+| 3 | Close: `creative-calendar #2` (passed r1130pub, r1203), `ports/vintageport #1` (SQ-VTD8-02 passed r1204), `server-stability #7` (Lootr barrels, harmless) | those three | SF-R2 strict closure |
+| 4 | JEI soaping tab: Devtools `WorldJeiToolPairs` asks Compat `UndyedLook` first, then a re-dump; Create Framed horizontal and vertical glass are not in a color set | `dyeing #7` | nothing |
+| 5 | Client-class loads in `food_value_copies.js`, `golden_values.js` (Delight) and `potions.js` (Brewing) | `pack/server #37` | nothing |
+| 6 | Needs a run: D1 step 3 pregen of 1,500 chunks, D4 mod bisect, D5 trader confirm without `zz_am_trader_deadlock.js` (then delete it), poppy probe, snow cow sampling, HH-307 census, D8 and D9 on a client, SR-D3 cache regeneration | `server-stability #3`, `#4`, `#2`, `mob-and-block-tweaks #6`, `tooling/scratch-1115-follow-ups #23`, `performance-and-server #8`, `jei/jei-coverage #8`, `pack/server #19` | a run the owner asks for |
+| 7 | Doc pass: lines named in the agents' reports (farmers_respite.md K6 and line 106; hostile_delight.md 53 and 195; armor_effects.md; dyeing.md 2.2, 2.3, 2.5, DY-05, DY-10, DY-12; item_merges.md 184-186; wise_oak.md 102, 203-206, 306-307; structure_tuning.md 642 and 2861; `forge:none` -> `creativeworldgen:off` in mob_spawns.md, flowers.md, mob_block_tweaks.md, creative_delight.md 1364-1375 and three agent notes; creative_engineering.md 7.1 alexsmobs range; SF-D8 stale numbers), new tests (dispenser check, Wise Oak reach growth), one changelog bullet per family | all built rows | steps 1 to 6 |
+
 ## 2. Holes
 
 ### 2.1 Rulings not followed, or replaced
@@ -543,3 +577,4 @@ questions, failures and looks moved here.
   farming plan). The SQ-SRM-07 failure may be a test fault: it counts a square whose corners lie outside the magma's
   3 block range (`mod-integration #15`, snow plan).
 - 2026-12-04: the rows of steps 1 to 9 and the failures of section 2.2 moved to [plan_serious_fixes.md](plan_serious_fixes.md), with their diagnoses; DF1 to DF7 stay in this plan's decisions doc.
+- 2026-12-05: 12 rows (section 1.1), Yuushya questions Q1 to Q6 and T-OJ7 moved here (owner, 2026-12-05).

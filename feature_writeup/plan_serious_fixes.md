@@ -1,6 +1,8 @@
 <!-- SPDX-License-Identifier: GPL-3.0-only -->
 # Serious fixes plan (2026-12-04)
 
+**Closed 2026-12-05:** the remaining work, decisions and all rows moved to [plan_dated_fixes.md](plan_dated_fixes.md) section 1.2 (owner, 2026-12-05). This file stays as the record of rulings, diagnoses and what was built.
+
 **Type:** plan ([layout.md](todo/layout.md) type b). The running record for the open findings of the scratch runs of
 2026-11-28 to 2026-12-04: crashes, possible data loss, worldgen that leaves broken structures, and gameplay bugs a
 player hits. Row status and row text stay in `todo.csv`: link row ids. Any agent working on it adds to it.

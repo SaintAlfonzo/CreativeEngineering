@@ -37,6 +37,33 @@ agent proposal.
 - **YM-Q5** (`mod-integration #29`): The Item Block screen probably queues REMOVE behind pending edits, as the Text Block screen did before its fix; fix it too? Rec: no, keep upstream until seen. Answer:
 - **YM-Q6** (`mod-integration #29`): The "No Collision" label is wider than its button. Rec: keep. Answer:
 
+## Found by the row writers (moved from the serious fixes plan, 2026-12-05)
+
+Each row was written to the code's behavior unless noted; answer "docs" (fix the writeup) or "code" (fix the game). Moved from plan_serious_fixes_decisions.md (owner, 2026-12-05).
+
+- **SF-D2** weeds: CR-16 (ripe weeds harvest to stage 0) vs CR-108 (right-click does nothing); rows follow CR-108. Answer:
+- **SF-D3** TN-03: shrapnel spares the player who lit the TNT, but the ruling of 2026-10-29 says it hurts them
+  (`gameplay/tnt-and-portal #2`); no row until answered. Answer:
+- **SF-D4** wine on a coaster: AL-52 (placeable) vs AL-93 (not); rows follow AL-93. Answer:
+- **SF-D5** flavors: FO-47, FO-57, BBQ-10 say hunger; `flavors.js` gives +2 saturation only (R3). Answer:
+- **SF-D6** ROLL-02 (no Ancient Roll) vs D2 2026-10-31 (kept). Answer:
+- **SF-D7** MB-59 and BM-08 test More Mooblooms and Baby Mobs as their own jars; both are nested in Creative
+  Worldgen now. Retire them? Answer:
+- **SF-D8** stale numbers, rows check the code: cellar aging x2.0 (doc x2.5), apple leaves 1 to 3 (doc 1 to 4), Canned
+  Beef 3 servings (FO-15, -16, -21 say 2), Display Delight links 229 (PL-09 about 90), loot rules 6 / 187 tables (LT-02,
+  LT-14 say 4 / 204), flower features 23 (FL-01 says 19), FGD 16 blocks (doc 17). Rec: fix the docs in the doc pass.
+  Answer:
+- **SF-D9** retire: FX-05 (excavation drill removed), CIC-23 (config is not synced, a server-only change cannot reach
+  the client). Answer:
+- **SF-D10** behavior to confirm in the next run: VB-12 (planted seeds may never grow leaves), NE-17 (golden egg drops
+  as an item on a torch, flower or rail), VN-18 (about 30 % of placed leaves fruit; the test says never), CORN-09 (MCA
+  villagers may not breed on corn), NP-06 (1x1 Smaller Nether Portals frame). Answer:
+
+- **SF-D11** (`mod-integration #100`, new 2026-12-05): boats stop because `mods/iceboatnerf-1.1.1.jar` forces ground friction 0.45
+  over Compat's ice rule (owner ruling R3, 2026-11-16, makes it obsolete). Rec: remove the jar (skill `add-mod`, both sides); boats on plain ground go back to vanilla friction 0.6. Alt: keep it and drop the ice-boat rows. Answer:
+- **SF-D12** (`structures/metas #12`, new 2026-12-05): AE2 meteorite coin flip halves the meteorite desert pyramid (share about 4% not 8%). Rec: build the Worldgen redirect that forces the flip true while a meta builds. Alt: accept 4% and fix the test. Answer:
+- **SF-D13** (`server-stability #4`, new 2026-12-05): entity-section crash, top suspect Cozy's Improved Cats. Rec: build the Compat mixin that defers `replaceVanillaCat` to a server tick. Alt: remove the mod. Answer:
+
 ## For you to do
 
 - `process #11`: run `/dumpall` in your game; three tests compare against a list from 2026-11-17.
