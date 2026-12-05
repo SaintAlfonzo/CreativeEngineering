@@ -5,7 +5,7 @@ Forge 1.19.2), license GPL-3.0 (its `mods.toml` says "GNU General Public License
 version that does not exist; read as GPL-3.0, to confirm against the upstream repository), so a fork is allowed, but none is needed: the jar runs
 on 1.19.2 as is and every change below is config or data. Short name in this file: Cold Sweat. Test prefix `CSW-`.
 TODO row: `largecontent/mod-additions #77` ("Cold Sweat: add or integrate?"; the owner asked for this report on
-2026-11-22, with no add decision yet). Unpacked to `DecompiledMods/ColdSweat-2.4.5/` (decompiled code in `src/`).
+2026-11-22 and chose to integrate on 2026-12-04, see section 5). Unpacked to `DecompiledMods/ColdSweat-2.4.5/` (decompiled code in `src/`).
 
 **Scope rule.** Integration adds no recipe or mechanic that is not in the mod or set by a pack rule unless the owner asks
 for it by name. Upstream bugs are fixed. Cold Sweat is mostly a mechanic (body temperature) driven by config tables.
@@ -20,7 +20,7 @@ mod's own mechanic, but it is still a choice, so each table is a decision in sec
 | Upstream bugs and oddities B1-B5 | 3.6 | found, none fixed |
 | Overlap: 2 duplicate items (goat fur, hoglin hide), 1 parallel armor line (Wardrobe), seasons, water freezing, ice melting, ice drops, sleep, mob drops and spawns | section 2 | read |
 | Fold-in, 18 steps | section 4 | planned |
-| Decisions D1-D14 | section 5 | open |
+| Decisions D1-D14 | section 5 | moved to the plan |
 | Tests CSW-01 to CSW-16 | section 8 | drafted |
 
 - **Jar:** `ColdSweat-2.4.5.jar`, 1456 files, in `disabledmods/` since 2026-11-13. Never loaded in this instance: no
@@ -283,24 +283,23 @@ food), chest loot (none added), structures (none), advancements (the pack drops 
 Ordering: 0 before everything; 1 before any in-game test; 2 before 3-17; 3 and 4 before 5 and 9; 6 before 7; 10 to 12
 after the owner's D8-D9 answers.
 
-## 5. Decisions for the owner
+## 5. Decisions
 
-| # | Question | Recommendation | Default if not answered |
-|---|---|---|---|
-| D1 | Add Cold Sweat to the pack at all? It is a pack-wide survival mechanic, not content you can skip | Owner's call; if yes, start at Normal and tune after a playtest | not added; report stays planned |
-| D2 | Difficulty and damage: Normal (comfortable 50-100 F, 2 damage per 40 ticks), Easy or a custom set | Normal, damage on, Peaceful off | Normal |
-| D3 | Season offsets: keep Cold Sweat's flat offsets for every biome; set them to 0; or (later, Creative Calendar code) feed our season types into Cold Sweat through its KubeJS or Java modifier API | Keep the flat offsets for now and note the mismatch; a Creative Calendar modifier is a new feature the owner would have to ask for | keep flat offsets |
-| D4 | `Custom Freezing Behavior` (Cold Sweat decides freezing and melting, cancels Serene Seasons melting) | Off: keeps our ocean-ice rules and the melt throttle | off |
-| D5 | `Custom Ice Drops` (ice drops itself with any pickaxe, packed ice slower) | Off: vanilla silk-touch rule stays | off |
-| D6 | Goat fur: merge to `wardrobe:goat_fur`, and how many fur sources (Wardrobe death drop, shearing, Cold Sweat death GLM) | Merge; keep Wardrobe death drop + shearing, empty the GLM | merge, GLM emptied |
-| D7 | Hoglin hide: merge to `nethersdelight:hoglin_hide`; barter weight 40 for hide | Merge; empty the hoglin GLM; barter weight down to 10 | merge, weights as shipped |
-| D8 | Armor insulation for pack armor (Wardrobe biome sets and scarves, Immersive Armors, Creative Equipment) | Only Wardrobe snowy/taiga (cold) and desert/savanna/jungle (heat) sets, values like Cold Sweat's goat fur and hoglin sets; everything else sewn by the player | none (sewing only) |
-| D9 | Food temperatures for pack foods (warm soups, stews, hot drinks; cold ice cream, frozen desserts) and heat-source machines (IE, Create Crafts & Additions, Power Grid) | Neither now (scope rule); a later row if wanted | none |
-| D10 | Hearth potion spreading: keep, and which pack effects to block | Keep; block the pack's harmful effects (effects.md "harmful" column) | keep, vanilla blocklist only |
-| D11 | Sleep check (no sleep when too hot or cold) | On; test with the Creative Calendar time pause (CSW-11) | on |
-| D12 | Rename Smokestack and Boiler | "Hearth Smokestack", keep "Boiler" | no rename |
-| D13 | Delivery: untouched jar plus config and data | Untouched jar (GPL-3.0 allows a fork, nothing needs one) | untouched jar |
-| D14 | Restore Power Grid's Cold Sweat compat (device heat to Cold Sweat) | Later row, only after D1 = yes | not restored |
+Moved 2026-12-04. Open questions are only in [plan_cold_sweat_decisions.md](plan_cold_sweat_decisions.md); the owner's
+temperature rules are in [plan_cold_sweat.md](plan_cold_sweat.md) section 2 and replace the defaults named in this report.
+
+| Old id | Now |
+|---|---|
+| D1 | Yes, integrate (owner, 2026-12-04) |
+| D2 | CS-12 |
+| D3 | The pack's seasons set the temperature (plan 2.3) |
+| D4, D5 | CS-1 |
+| D6, D7 | CS-25, CS-26 |
+| D8, D9 | Yes (plan 2.7, 2.11, 2.13) |
+| D10 | No potions in the Hearth (plan 2.13) |
+| D11, D12 | CS-27, CS-28 |
+| D13 | Untouched jar; where the pack's code goes is CS-2 |
+| D14 | CS-29 |
 
 ## 6. File map (planned)
 
