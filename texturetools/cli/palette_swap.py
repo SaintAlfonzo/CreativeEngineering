@@ -87,6 +87,13 @@ rulings R5 to R7): opaque palette pixels only, the source alpha kept, blending w
                 alpha from the palette color)
     --dither D          none (default) or ordered (only where the palette is smaller)
 
+Selection options (2026-12-05, texture-tooling #2), applied to the source before the swap:
+    --cut SPEC          clear the pixels SPEC selects
+    --keep-only SPEC    clear every pixel SPEC does not select (runs before --cut)
+    --select-tol N      per-channel tolerance for #rrggbb terms
+    SPEC is #rrggbb,#rrggbb (exact colors) or HSV terms h=20..60,s>=0.4,v>0.2,a>=1 (h in degrees, may
+    wrap as 340..20; s, v 0..1); clauses joined by ';' are or-ed. Palette "none" saves the selection only.
+
 Texture Tools GUI options (2026-11-22, P6; "Copy as CLI" emits them):
     palette     may be colors:#rrggbb,#rrggbb (a hand-built swatch strip) instead of a file
     --bulk with --in-dir DIR / --out-dir DIR    the bulk folders instead of the constants below
@@ -112,6 +119,7 @@ import numpy as np
 from PIL import Image
 
 from texturetools.core.palette import *  # noqa: F401,F403 (the old module's names, for importers)
+from texturetools.core.select import apply_cuts
 from texturetools.core.palette import DROP_CLASSES, get_colors_by_brightness, load_palette_colors
 from texturetools.core.swap import *  # noqa: F401,F403
 from texturetools.core.swap import (ALPHA_SOURCES, DITHERS, INTERPOLATE, MODES, SPACES, IMAGE_EXTENSIONS, SwapOptions,
@@ -177,6 +185,12 @@ def add_mode_args(parser):
 	parser.add_argument("--alpha", choices=ALPHA_SOURCES, default=None,
 						help="Output alpha source (default source; legacy palette)")
 	parser.add_argument("--dither", choices=DITHERS, default="none", help="Ordered dither for smaller palettes")
+	parser.add_argument("--cut", default=None, metavar="SPEC",
+						help="Clear source pixels first: #rrggbb,... or h=20..60,s>=0.4 (';' = or)")
+	parser.add_argument("--keep-only", default=None, metavar="SPEC",
+						help="Clear every source pixel the spec does not select (before --cut)")
+	parser.add_argument("--select-tol", type=int, default=0, metavar="N",
+						help="Per-channel tolerance for #rrggbb terms of --cut / --keep-only")
 
 
 def options_from_args(args):
@@ -232,7 +246,7 @@ def run_single(args):
 	if not os.path.exists(src_path):
 		sys.stderr.write("Error: source file not found: {0}\n".format(src_path))
 		sys.exit(1)
-	if not os.path.exists(pal_path) and not is_colors_spec(pal_path):
+	if not os.path.exists(pal_path) and not is_colors_spec(pal_path) and pal_path != "none":
 		sys.stderr.write("Error: palette file not found: {0}\n".format(pal_path))
 		sys.exit(1)
 
@@ -241,9 +255,21 @@ def run_single(args):
 	except ValueError as e:
 		sys.stderr.write("Error: {0}\n".format(e))
 		sys.exit(1)
-	pal_img, palette_colors, run = swap_one(pal_path, opts)
 	src_img = Image.open(src_path).convert("RGBA")
 	src_arr = np.array(src_img)
+	cut_spec, keep_spec = getattr(args, "cut", None), getattr(args, "keep_only", None)
+	if cut_spec or keep_spec:
+		try:
+			src_arr = apply_cuts(src_arr, cut_spec, keep_spec, args.select_tol)
+		except ValueError as e:
+			sys.stderr.write("Error: {0}\n".format(e))
+			sys.exit(1)
+		print("Select:  keep-only={0} cut={1} tol={2}".format(keep_spec, cut_spec, args.select_tol))
+	if pal_path == "none":
+		out_path, preview_path = _save(src_arr, out_path, args.preview)
+		print("Saved:   {0} (palette none: selection only)".format(out_path))
+		return
+	pal_img, palette_colors, run = swap_one(pal_path, opts)
 
 	print(
 		"Source:  {0} ({1}x{2}, {3} colors)".format(

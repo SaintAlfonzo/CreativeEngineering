@@ -78,6 +78,9 @@ Layer stack and bulk options (P2, plan_texture_tools_gui.md section 4). Any of t
 parser; without them the old parser and output are unchanged:
     --mode screen|overlay|subtract|min|max
                 New blend modes (W3C separable blends on raw values).
+    --mode keep|cut
+                Mask modes (2026-12-05, texture-tooling #2): keep the base only where the overlay has any alpha
+                (keep), or clear the base there (cut). The overlay's colors are not drawn.
     --opacity O Overlay opacity 0..1 (default 1).
     --offset X,Y
                 Move the overlay by whole pixels after placement (negative allowed).
@@ -138,8 +141,8 @@ from PIL import Image
 
 from texturetools.core.combine import *  # noqa: F401,F403 (the old module's names, for importers)
 from texturetools.core import batch
-from texturetools.core.combine import (ANCHORS, BLEND_MODES, FIT_POLICIES, MODES, NEW_MODES, OFFSET_MODES, Layer,
-										  combine, combine_dir, combine_stack, count_stack_jobs, fit_overlay, lcm_pair,
+from texturetools.core.combine import (ANCHORS, BLEND_MODES, FIT_POLICIES, MASK_MODES, MODES, NEW_MODES, OFFSET_MODES,
+										  Layer, combine, combine_dir, combine_stack, count_stack_jobs, fit_overlay, lcm_pair,
 										  parse_color, stack_from_dict, stack_jobs)
 from texturetools.core.image_io import *  # noqa: F401,F403
 from texturetools.core.image_io import load_rgba_array, save_raw
@@ -154,9 +157,9 @@ def _extended(argv):
 	for i, a in enumerate(argv):
 		if a.split("=", 1)[0] in EXT_FLAGS:
 			return True
-		if a == "--mode" and i + 1 < len(argv) and argv[i + 1] in NEW_MODES:
+		if a == "--mode" and i + 1 < len(argv) and argv[i + 1] in NEW_MODES + MASK_MODES:
 			return True
-		if a.startswith("--mode=") and a[7:] in NEW_MODES:
+		if a.startswith("--mode=") and a[7:] in NEW_MODES + MASK_MODES:
 			return True
 	return False
 

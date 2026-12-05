@@ -17,7 +17,7 @@ Nothing is built. Phases build in this order; rows inside a phase can go in any 
 | 0 | New mod Creative Elements; the parts listed in section 5 move into it first | `creative-split #1` | nothing |
 | 1 | Add the jar: configs, item merges, tags, loot, potions, names (cold_sweat.md section 4) | `largecontent/mod-additions #77` | nothing |
 | 2 | The scale and the world temperature, checked on the height graph before the rest is tuned | `temperature #1`, then `#2`, `#3`, `#4`; `#5` (graph) with them | phase 0 |
-| 3 | What the player feels and sees | `temperature #6`, `#7`; art `#26` | phase 2; art pinned on `texture-tooling #2`, CS-30 to CS-32 |
+| 3 | What the player feels and sees | `temperature #6`, `#7`; art `#26` | phase 2; art waits on CS-30 to CS-32 (tools built) |
 | 4 | Clothing, food, Hearth fuel | `temperature #8`, `#18`, `#19` | phase 2 |
 | 5 | Water, fluids, wetness, heat sources | `temperature #10` to `#16`, `blockrunner #32` | phase 2 |
 | 6 | Mobs | `temperature #9`, `#20` to `#25` | phases 2 and 4 |
@@ -138,7 +138,8 @@ extreme level also has all the effects of the milder ones on its side.
   detail: hovering over the icon in the inventory then shows exact numbers and acclimation. Power Grid's Thermometer
   block is renamed "Wire Thermometer".
 
-Art (`temperature #26`, pinned on `texture-tooling #2`). Sheets: [art_candidates.png](cold_sweat/art_candidates.png),
+Art (`temperature #26`; tools of `texture-tooling #2` built). Sheets: [temp_icon_options.png](cold_sweat/temp_icon_options.png),
+[art_candidates.png](cold_sweat/art_candidates.png),
 [thermometer_levels.png](cold_sweat/thermometer_levels.png), [burning_hearts.png](cold_sweat/burning_hearts.png).
 
 - Level icons: the flame from vanilla's Fire Resistance icon and the snowflake from Cold Sweat's Ice Resistance icon, cut
@@ -334,3 +335,6 @@ Java classes):
 - 2026-12-05: owner rulings from the question rounds of 2026-12-04 and 2026-12-05 written into section 2; rows
   `temperature #20` to `#26`, `texture-tooling #2`, `creative-split #1` added; art sheets in
   [cold_sweat/](cold_sweat/).
+- 2026-12-05: `texture-tooling #2` built (cut and keep-only selection, keep and cut mask modes, scale-down, crop);
+  level icons, backgrounds and corner marks made with it in
+  [temp_icon_options.png](cold_sweat/temp_icon_options.png); CS-30 to CS-32 restated on that sheet.

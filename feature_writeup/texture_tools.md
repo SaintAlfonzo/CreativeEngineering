@@ -83,17 +83,23 @@ the defaults of R5 to R8 changed on 2026-11-22.
 - `palette_swap`: `--invert --drop-lightest N --drop-darkest N --drop CLASS --interpolate --even --preview`; new:
   `--mode {rank,even,role,nearest,ramp} --interp {off,smaller,always} --interp-amount --interp-space {rgb,hsv,lab}
   --palette-alpha N --palette-exclude --palette-tol --keep-source --keep-tol --hue-shift --sat-shift --val-shift
-  --preserve --stretch --alpha {palette,source} --dither {none,ordered}`, plus the bulk flags. Defaults
+  --preserve --stretch --alpha {palette,source} --dither {none,ordered}`, plus the bulk flags. Selection (2026-12-05,
+  `texture-tooling #2`, engine `core/select.py`): `--keep-only SPEC`, then `--cut SPEC`, clear source pixels before
+  the swap; SPEC is `#rrggbb,...` (with `--select-tol N`) or HSV terms `h=20..60,s>=0.4,v>0.2,a>=1` (h may wrap,
+  `340..20`), `;` between clauses means or. Palette `none` saves the selection only (extracting an icon). Defaults
   `--palette-alpha 255 --alpha source --interp smaller`; `--legacy` sets `--palette-alpha 1 --alpha palette --interp
   off` for those not given (the old output). `--interpolate` turns `off` or an unset `--interp` into `always`.
 - `combine_tex`: `--batch --pattern --mode {alpha,add,multiply,paint} --center --lcm --mask --strength --inset --clip`;
   new: more modes, bulk flags, inline `--stack` JSON. `add` and `multiply` respect the overlay's alpha;
   `--legacy-blend` (every form; the old parser stays byte-identical, the flag is taken out before it parses) gives
-  the old blend that ignores it.
+  the old blend that ignores it. Mask modes `keep` and `cut` (2026-12-05): the base stays only where the overlay has
+  any alpha, or is cleared there; the overlay's colors are not drawn.
 - `paint_tex`: `--mode {inplace,projected} --fit --offset-x/-y --scale --tile --flip-h/-v --rotate --inset --strength
   --outline --mask --mask-invert --only --only-tol --keep --keep-tol --material-alpha --clip` and bulk
   `--bulk --in-dir --out-dir --reverse --pattern --overwrite --include --exclude --recursive --dry-run`.
-- `scale_tex`: `--factor | --size, --trim, --canvas, --anchor {topleft,center}`.
+- `scale_tex`: `--factor | --size, --trim, --canvas, --anchor {topleft,center}`; 2026-12-05: `--down N
+  --down-method {mode,topleft}` (whole-number scale-down; mode = each block's most common opaque color, no new
+  colors) and `--crop X,Y,W,H` (an atlas region, before `--trim`). The new flags stay out of the usage line (T2b).
 - `upscale_sprites`: `--factors N... --recursive --flat`.
 
 ## 5. Tests
@@ -111,6 +117,7 @@ Run by `tools/test_texturetools.sh` (every `texturetools/tests/test_*.py`, each 
 | T5 | test_colors.py | suggest differs by exactly the delta on one axis |
 | T6 | test_gui_smoke.py | every screen constructs under xvfb |
 | T8 | test_gui_dialogs_sections.py | R9 and R10: dialog child env (PyInstaller and snap leaks), backend order, zenity / kdialog argv per mode, fake-dialog runs (choose, cancel, failure, none installed); every sidebar sectioned, first open and the rest folded, state kept per screen, dialog result on the main thread, one dialog at a time, failure on the status line |
+| T9 | test_select_cut.py | `texture-tooling #2`: selection specs (exact, tolerance, HSV, wrap, or/and, bad specs), CLI palette `none` and cut before swap, `keep`/`cut` mask modes, `--down` mode/topleft, ties, no new colors, `--crop` |
 | | test_swap_modes, test_combine_stack, test_paint, test_gui_swap_combine, test_gui_editor, test_gui_paint_scale | engine and GUI checks per phase |
 
 Gotchas are in [agent_notes/texturetools-gotchas.md](agent_notes/texturetools-gotchas.md).

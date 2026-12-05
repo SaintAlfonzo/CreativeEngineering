@@ -218,6 +218,20 @@ def combine_max(base_arr, overlay_arr):
 	return _w3c_blend(base_arr, overlay_arr, W3C_FNS["max"])
 
 
+def combine_keep(base_arr, overlay_arr):
+	"""Mask keep (texture-tooling #2): the base stays where the overlay has any alpha, the rest is cleared."""
+	out = np.array(base_arr, dtype=np.float64, copy=True)
+	out[overlay_arr[:, :, 3] <= 0] = 0.0
+	return out
+
+
+def combine_cut(base_arr, overlay_arr):
+	"""Mask cut (texture-tooling #2): the base is cleared where the overlay has any alpha."""
+	out = np.array(base_arr, dtype=np.float64, copy=True)
+	out[overlay_arr[:, :, 3] > 0] = 0.0
+	return out
+
+
 # MODES stays the old four (the old CLI's --mode choices); BLEND_MODES is every mode the stack takes.
 BLEND_MODES = dict(MODES)
 BLEND_MODES.update({
@@ -226,8 +240,11 @@ BLEND_MODES.update({
 	"subtract": combine_subtract,
 	"min": combine_min,
 	"max": combine_max,
+	"keep": combine_keep,
+	"cut": combine_cut,
 })
 NEW_MODES = ("screen", "overlay", "subtract", "min", "max")
+MASK_MODES = ("keep", "cut")  # texture-tooling #2: the overlay is a mask, its colors are not drawn
 
 
 def combine(mode, base_arr, overlay_arr, paint_opts=None, legacy_blend=True):
