@@ -1,0 +1,164 @@
+# Scratch run r1205w row writer S2, fork G2 (2026-12-04): Vinery winemaker set and bone meal charm (alcohol_part_b.md
+# VB-27, VB-40). Not run. Group A superflat; SQ-VB-63 restarts the server twice with other [winemaker_set] values and a
+# third time back to the pack's. Cells at x 52640 + 32 n, z 52000. Map: perf/runs/r1205w/S2_map.csv.
+
+@@section 1
+@@title S2 Vinery winemaker set, server (r1205w)
+@@date 2026-12-04
+@@jars creativebrewing creativeequipment creativecommon creativedevtools
+@@prep difficulty=normal
+@@prep toml loadingprotection-common.toml '"Loading Protection Configuration"' protectionDuration 1
+@@prep toml creativeequipment-common.toml bonemeal_charm chance 1.0
+
+## SQ-VB-62 | Winemaker set keeps the bone meal and damages all 4 pieces by 1 on about 30 % of uses; with the bone meal charm exactly one refund
+@group A
+@commands bots on farmland: A wears the full set, B the set plus `dragonloot:dragon_hoe` (a #creativeequipment:bonemeal_charms item) in the off hand, C the charm only, D nothing; each bone-meals fresh wheat with 8 bone meal held (A 15 times, B to D 3 times); `pbot inv get` reads the armor
+@pass VB-27: A keeps 8 every time (15 `main=minecraft:bone_meal*8` lines from A's uses), each of A's 4 pieces at the same Damage between 1 and 15; B always 8, never 9 (one refund, not two); C 8 (charm chance 1.0 in the section prep); D 7
+@fails Vinery `BoneMealItemMixin` (returns PASS on a refund, ALL_PIECES, damageChance 0.3, damageAmount 1) and Equipment's `BonemealCharmMixin` (refunds only CONSUME; I7)
+@jars creativebrewing
+@code development/creativeBrewing/members/vinery/src/main/java/net/satisfy/vinery/core/mixin/BoneMealItemMixin.java development/creativeBrewing/members/vinery/src/main/java/net/satisfy/vinery/forge/VineryConfig.java development/creativeEquipment/src/main/java/com/SaintAlfonzo/creativeequipment/mixin/BonemealCharmMixin.java
+@sources feature_writeup/alcohol_part_b.md
+@reviewed 2026-12-04
+@from VB-27
+@odds 0.3 15
+pace 0.5
+> gamerule doMobSpawning false
+> gamerule doDaylightCycle false
+> time set noon
+> weather clear 1000000
+> forceload add 52640 52000 52671 52031
+sleep 2
+> fill 52640 -61 52000 52671 -61 52010 minecraft:farmland[moisture=7]
+> pbot spawn vwa 52644.5 -60 52006.5 minecraft:overworld survival
+> pbot spawn vwb 52650.5 -60 52006.5 minecraft:overworld survival
+> pbot spawn vwc 52656.5 -60 52006.5 minecraft:overworld survival
+> pbot spawn vwd 52662.5 -60 52006.5 minecraft:overworld survival
+sleep 5
+> clear vwa
+> effect clear vwa
+> pbot pickup vwa off
+> clear vwb
+> effect clear vwb
+> pbot pickup vwb off
+> clear vwc
+> effect clear vwc
+> pbot pickup vwc off
+> clear vwd
+> effect clear vwd
+> pbot pickup vwd off
+> pbot inv vwa set 36 vinery:vinemaker_boots 1
+> pbot inv vwa set 37 vinery:vinemaker_leggings 1
+> pbot inv vwa set 38 vinery:vinemaker_apron 1
+> pbot inv vwa set 39 vinery:straw_hat 1
+> pbot inv vwb set 36 vinery:vinemaker_boots 1
+> pbot inv vwb set 37 vinery:vinemaker_leggings 1
+> pbot inv vwb set 38 vinery:vinemaker_apron 1
+> pbot inv vwb set 39 vinery:straw_hat 1
+> pbot inv vwb set 40 dragonloot:dragon_hoe 1
+> pbot inv vwc set 40 dragonloot:dragon_hoe 1
+repeat 15
+> setblock 52644 -60 52004 minecraft:wheat[age=0]
+> cdevtest use 52644 -60 52004 as=vwa held=minecraft:bone_meal*8 face=up hand=main
+end
+count verb=use main=minecraft:bone_meal\*8 off=empty state="minecraft:wheat == 15
+repeat 3
+> setblock 52650 -60 52004 minecraft:wheat[age=0]
+> cdevtest use 52650 -60 52004 as=vwb held=minecraft:bone_meal*8 face=up hand=main
+end
+repeat 3
+> setblock 52656 -60 52004 minecraft:wheat[age=0]
+> cdevtest use 52656 -60 52004 as=vwc held=minecraft:bone_meal*8 face=up hand=main
+end
+repeat 3
+> setblock 52662 -60 52004 minecraft:wheat[age=0]
+> cdevtest use 52662 -60 52004 as=vwd held=minecraft:bone_meal*8 face=up hand=main
+end
+count verb=use main=minecraft:bone_meal\*8 off=dragonloot:dragon_hoe\S* state="minecraft:wheat == 6
+count verb=use main=minecraft:bone_meal\*7 off=empty state="minecraft:wheat == 3
+reject verb=use main=minecraft:bone_meal\*9\b
+> pbot inv vwa get
+expect verb=pbot.inv bot=vwa slot=36 item=vinery:vinemaker_boots\*1\{Damage:([1-9]|1[0-5])\}
+expect verb=pbot.inv bot=vwa slot=37 item=vinery:vinemaker_leggings\*1\{Damage:([1-9]|1[0-5])\}
+expect verb=pbot.inv bot=vwa slot=38 item=vinery:vinemaker_apron\*1\{Damage:([1-9]|1[0-5])\}
+expect verb=pbot.inv bot=vwa slot=39 item=vinery:straw_hat\*1\{Damage:([1-9]|1[0-5])\}
+look the four Damage values of vwa are equal (ALL_PIECES hits every piece at once)
+> pbot remove vwa
+> pbot remove vwb
+> pbot remove vwc
+> pbot remove vwd
+> fill 52640 -60 52000 52671 -60 52010 minecraft:air
+> fill 52640 -61 52000 52671 -61 52010 minecraft:grass_block
+reject (\[cdevtest\] .*(done=0|error=)|Unknown (item|block|block type|entity)|Incorrect argument for command|Unknown or incomplete command|That position is not loaded|No player was found)
+
+## SQ-VB-63 | Winemaker set settings: damageMode NONE never damages; ONE_PIECE with damageAmount 3 damages one piece by 3 per use
+@group A
+@commands restart with `[winemaker_set] damageMode = "NONE"`, 50 bone meal uses by a bot in the full set; restart with `ONE_PIECE`, `damageAmount 3`, `damageChance 1.0`, one use by a fresh bot; restart back to the pack values (ALL_PIECES, 1, 0.3)
+@pass VB-40: NONE: 50 kept uses and all 4 pieces `{Damage:0}`; ONE_PIECE: exactly one of the 4 pieces at `{Damage:3}`, the other 3 at `{Damage:0}`
+@fails Vinery `BoneMealItemMixin` damage branch; `VineryConfig.SET_DAMAGE_MODE` / `SET_DAMAGE_AMOUNT` / `SET_DAMAGE_CHANCE` (vinery-common.toml [winemaker_set])
+@jars creativebrewing
+@code development/creativeBrewing/members/vinery/src/main/java/net/satisfy/vinery/core/mixin/BoneMealItemMixin.java development/creativeBrewing/members/vinery/src/main/java/net/satisfy/vinery/forge/VineryConfig.java development/creativeEquipment/src/main/java/com/SaintAlfonzo/creativeequipment/mixin/BonemealCharmMixin.java
+@sources feature_writeup/alcohol_part_b.md
+@reviewed 2026-12-04
+@from VB-40
+edit python3 "$INST/tools/scratch_query/qrun.py" toml config/vinery-common.toml winemaker_set damageMode '"NONE"'
+restart 900
+pace 0.5
+> gamerule doMobSpawning false
+> gamerule doDaylightCycle false
+> time set noon
+> weather clear 1000000
+> forceload add 52672 52000 52703 52031
+sleep 2
+> fill 52672 -61 52000 52703 -61 52010 minecraft:farmland[moisture=7]
+> pbot spawn vwn 52676.5 -60 52006.5 minecraft:overworld survival
+sleep 5
+> clear vwn
+> effect clear vwn
+> pbot pickup vwn off
+> pbot inv vwn set 36 vinery:vinemaker_boots 1
+> pbot inv vwn set 37 vinery:vinemaker_leggings 1
+> pbot inv vwn set 38 vinery:vinemaker_apron 1
+> pbot inv vwn set 39 vinery:straw_hat 1
+repeat 50
+> setblock 52676 -60 52004 minecraft:wheat[age=0]
+> cdevtest use 52676 -60 52004 as=vwn held=minecraft:bone_meal*8 face=up hand=main
+end
+count verb=use main=minecraft:bone_meal\*8 off=empty state="minecraft:wheat == 50
+> pbot inv vwn get
+count verb=pbot.inv bot=vwn slot=3[6-9] item=vinery:\S+\{Damage:0\} == 4
+> pbot remove vwn
+edit python3 "$INST/tools/scratch_query/qrun.py" toml config/vinery-common.toml winemaker_set damageMode '"ONE_PIECE"'
+edit python3 "$INST/tools/scratch_query/qrun.py" toml config/vinery-common.toml winemaker_set damageAmount 3
+edit python3 "$INST/tools/scratch_query/qrun.py" toml config/vinery-common.toml winemaker_set damageChance 1.0
+restart 900
+pace 0.5
+> gamerule doMobSpawning false
+> gamerule doDaylightCycle false
+> time set noon
+> weather clear 1000000
+> forceload add 52672 52000 52703 52031
+sleep 2
+> pbot spawn vwo 52682.5 -60 52006.5 minecraft:overworld survival
+sleep 5
+> clear vwo
+> effect clear vwo
+> pbot pickup vwo off
+> pbot inv vwo set 36 vinery:vinemaker_boots 1
+> pbot inv vwo set 37 vinery:vinemaker_leggings 1
+> pbot inv vwo set 38 vinery:vinemaker_apron 1
+> pbot inv vwo set 39 vinery:straw_hat 1
+repeat 1
+> setblock 52682 -60 52004 minecraft:wheat[age=0]
+> cdevtest use 52682 -60 52004 as=vwo held=minecraft:bone_meal*8 face=up hand=main
+end
+> pbot inv vwo get
+count verb=pbot.inv bot=vwo slot=3[6-9] item=vinery:\S+\{Damage:3\} == 1
+count verb=pbot.inv bot=vwo slot=3[6-9] item=vinery:\S+\{Damage:0\} == 3
+> pbot remove vwo
+> fill 52672 -60 52000 52703 -60 52010 minecraft:air
+> fill 52672 -61 52000 52703 -61 52010 minecraft:grass_block
+edit python3 "$INST/tools/scratch_query/qrun.py" toml config/vinery-common.toml winemaker_set damageMode '"ALL_PIECES"'
+edit python3 "$INST/tools/scratch_query/qrun.py" toml config/vinery-common.toml winemaker_set damageAmount 1
+edit python3 "$INST/tools/scratch_query/qrun.py" toml config/vinery-common.toml winemaker_set damageChance 0.3
+restart 900
+reject (\[cdevtest\] .*(done=0|error=)|Unknown (item|block|block type|entity)|Incorrect argument for command|Unknown or incomplete command|That position is not loaded|No player was found)

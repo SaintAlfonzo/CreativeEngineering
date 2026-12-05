@@ -270,3 +270,10 @@ mapped in `perf/runs/r1205w/*_map.csv`.
   plans' decisions docs. `sky-villages #1` built (SF-R1). The 8 pending jars installed at 20:36
   (Common, Compat, Engineering, Equipment, Calendar, Loot, Power Grid, Yuushya) with `-PskipChecks`: the checks failed
   only on other sessions' docs (spelling, test lines, prefix index) and on two timing tests under load.
+- 2026-12-04: rows for every never-run test without one (owner): 636 new rows in `tools/scratch_query/batches/r1205/`
+  (server and client, 0 lint errors, not run), 1,237 of 1,762 listed tests mapped (`perf/runs/r1205w/*_map.csv`), 525
+  skipped with a reason (`*_skipped.csv`: about 300 already had a row that does not name the test, the rest not built,
+  removed, superseded, mod not in the pack, owner hand checks, two players). 42 client tests not reached at the
+  wrap-up (C3_skipped.csv, "not reached"). The 7 old drafts: 2 written, 5 still blocked (reasons in their rows). Code
+  lists of `generators-and-tests #41` narrowed per row. Strict closure audit: 1 row closed
+  (`tooling/scratch-1115-follow-ups-2 #13`), 4 near (`perf/runs/r1205w/close_near.csv`).

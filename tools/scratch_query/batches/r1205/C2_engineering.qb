@@ -1,0 +1,93 @@
+# Scratch run r1205w row writer C2 (fork F2, 2026-12-04): never-run tests of Creative Engineering's sawmill blades and
+# JEI pages (engineering.md EN) and of belt washing (dyeing.md DY). Not run. Section 1 client (void capture world), section
+# 2 server (bot clicks on a Create belt, cell x 22416, z 22032). Map: perf/runs/r1205w/C2_map.csv.
+
+@@section 1
+@@title C2 Engineering precision blades and JEI pages, client (r1205w)
+@@date 2026-12-04
+@@reviewed 2026-12-04
+@@jars creativecommon creativeengineering creativedevtools
+@@sources feature_writeup/engineering.md
+@@code kubejs/data/creativeengineering/kubejs/engineering/blueprints.js kubejs/client_scripts/tooltips.js development/creativeEngineering/src/main
+
+## CQ-EN-27 | Stairs precision sawblade: blueprint recipe, profile tooltip, planks -> stairs; JEI oak planks, Dragon Breathing, flesh pools
+@group client
+@commands `cdevtest makes creativeengineering:precision_sawblade`, `cdevtest rdetail` the stairs sawmill recipe; tooltip_text of a precision sawblade with `{Profile:"stairs"}` and of a blank one; JEI uses of oak planks (shots); JEI recipes of a shulker shell (Dragon Breathing); JEI uses and recipes of flesh, recipes of a hoglin ear, uses of an iron ore (shots)
+@pass EN-02: an IE blueprint recipe (`precision_sawblades`) makes the stairs blade from a sawblade, wooden stairs and 2 steel plates; a sawmill recipe turns oak planks into oak stairs with that blade; the tooltip has "Sawmill profile: Stairs" (blank blade: "Unprogrammed ..."); EN-04: the oak planks sawmill pages (record whether the blade each output needs is named; the info pages are CQ-EN-26); EN-12: "Dragon Breathing" page with the encased fan and dragon head as catalysts, bucket -> shulker shell 25%; EN-23: the flesh crushing page shows 4 output slots (meat, bone, eye, misc), the millstone page the same slots in a 2x2 grid, the hoglin ear finds both pages, the ore pages unchanged
+@fails no profile line: `tooltips.js` precision_sawblade addAdvanced (client script); stairs recipe missing: `generation_scripts/sawmill.js` profile rows; pool slots: `JeiCrushingPoolsMixin` / `JeiMillingPoolsMixin`
+@from EN-02 EN-04 EN-12 EN-23
+do {"macro": "clean_shot"}
+> cdevtest makes creativeengineering:precision_sawblade
+> cdevtest recipes oak_stairs max=40
+waitlog \[cdevtest\] verb=recipes done= 30
+expect verb=makes .*result=creativeengineering:precision_sawblade
+look the makes lines include an immersiveengineering:blueprint recipe with a wooden-stairs ingredient (precision_sawblade_stairs); the recipes lines list a creativeengineering:sawmill/ recipe from oak planks to oak stairs
+do {"tooltip_text": "creativeengineering:precision_sawblade", "nbt": "{Profile:\"stairs\"}", "expect": "Sawmill profile: Stairs"}
+do {"tooltip_text": "creativeengineering:precision_sawblade", "expect": "Unprogrammed"}
+do {"wait": "jei"}
+do {"screen": "jei_uses:minecraft:oak_planks"}
+do {"screen_info": true}
+shot jei_oak_planks_uses
+do {"screen": "jei_recipes:minecraft:shulker_shell"}
+shot jei_shulker_shell
+do {"screen": "jei_uses:biomesoplenty:flesh"}
+shot jei_flesh_uses
+do {"wait": 30}
+shot jei_flesh_uses_later
+do {"screen": "jei_recipes:biomesoplenty:flesh"}
+shot jei_flesh_recipes
+do {"screen": "jei_recipes:nethersdelight:hoglin_ear"}
+shot jei_hoglin_ear
+do {"screen": "jei_uses:minecraft:iron_ore"}
+shot jei_iron_ore_uses
+do {"screen": "close"}
+look EN-04: jei_oak_planks_uses sawmill pages (note whether the blade is named on each); EN-12: jei_shulker_shell has the Dragon Breathing page (fan and dragon head catalysts, bucket -> shell 25%); EN-23: jei_flesh_uses / jei_flesh_recipes show the 4-slot crushing page and the 2x2 millstone page, the slot items differ between jei_flesh_uses and jei_flesh_uses_later (cycling), jei_hoglin_ear finds both; jei_iron_ore_uses crushing and milling pages look as before. The per-slot chance and pool tooltip lines need a hover by hand
+do {"macro": "clean_shot_end"}
+
+@@section 2
+@@title C2 Create belt washed with a water bucket, server (r1205w)
+@@date 2026-12-04
+@@reviewed 2026-12-04
+@@jars creativecommon creativedevtools
+@@sources feature_writeup/dyeing.md
+@@code kubejs/server_scripts
+
+## SQ-DY-01 | A dyed Create belt and a water bucket: does the color clear, does the bucket stay full
+@group A
+@commands two shafts 4 apart, a bot joins them with a belt connector; red dye on the belt; then a water bucket on the belt; read the belt's block entity and the bot's hand after each
+@pass DY-03 is a record test: the be line after the dye has a color, after the water bucket the color is gone (or not: record which), and the bot still holds a water bucket (or an empty bucket: record which); no water source placed on the belt
+@fails no belt: the connector needs both clicks by the same bot with the item kept between them; no color: Create 0.5.1 belts dye only through `BeltBlock.use` with a dye in hand
+@from DY-03
+> forceload add 22416 22032 22431 22047
+sleep 3
+> fill 22416 -61 22032 22431 -61 22047 minecraft:stone
+> fill 22416 -60 22032 22431 -55 22047 minecraft:air
+> setblock 22420 -60 22038 create:shaft[axis=z]
+> setblock 22424 -60 22038 create:shaft[axis=z]
+> pbot spawn dy3 22422.5 -60 22040.5 minecraft:overworld creative
+sleep 3
+> clear dy3
+> pbot inv dy3 set 0 create:belt_connector 4
+> pbot inv dy3 select 0
+> pbot use dy3 22420 -60 22038 north
+> pbot use dy3 22424 -60 22038 north
+sleep 1
+> cdevtest count 22420 -60 22038 22424 -60 22038 create:belt
+> cdevtest be 22422 -60 22038
+> pbot inv dy3 set 0 minecraft:red_dye 4
+> pbot inv dy3 select 0
+> pbot use dy3 22422 -60 22038 up
+sleep 1
+> cdevtest be 22422 -60 22038
+> pbot inv dy3 set 0 minecraft:water_bucket 1
+> pbot inv dy3 select 0
+> pbot use dy3 22422 -60 22038 up
+sleep 1
+> cdevtest be 22422 -60 22038
+> cdevtest state 22422 -59 22038
+> pbot inv dy3 get
+expect verb=count n=5
+look the second be line (after the dye) carries a color field (e.g. `Dye:"red"`), the third (after the water bucket) has none or still has it; the state line above the belt is air (no water placed); the inv line shows water_bucket*1 (bucket kept) or bucket*1 (emptied). Record both answers in dyeing.md W1
+reject (Unknown (item|block|block type|entity)|Incorrect argument for command|no such bot|\[cdevtest\] .*(done=0|error=))
+> pbot remove dy3
+> fill 22416 -60 22032 22431 -55 22047 minecraft:air

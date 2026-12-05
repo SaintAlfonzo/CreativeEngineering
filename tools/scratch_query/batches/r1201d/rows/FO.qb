@@ -6,7 +6,7 @@
 @@title Deep scan 2026-11-02: food, cooking and farming rows with no test
 @@date 2026-11-02
 @@jars creativebrewing creativecommon creativedelight creativedevtools creativeengineering creativemagic storagedelight
-@@code development/creativeDelight/src/main/java/com/SaintAlfonzo/creativedelight development/creativeDelight/src/main/resources/kubejs_startup development/creativeDelight/src/main/resources/data development/creativeDelight/src/main/resources/creativedelight kubejs/data/creativedelight development/creativeDelight/members development/creativeCommon/src/main/resources/kubejs_startup/creativecommon kubejs/data/creativecommon/kubejs development/creativeCompat/src/main/java/com/SaintAlfonzo/creativecompat/compat/SpoutGunFarmland.java kubejs/data/creativecompat/kubejs/tags development/repackedStorage/src kubejs/generation_scripts/food kubejs/generation_scripts/stacks kubejs/startup_scripts/changes/stack_sizes.js kubejs/startup_scripts/removed kubejs/server_scripts/other/storage_delight.js kubejs/server_scripts/cooking development/creativeEquipment/src/main/resources/kubejs_startup/creativeequipment/func defaultconfigs/solapplepie-server.toml config/quark-common.toml
+@@code config/quark-common.toml defaultconfigs/solapplepie-server.toml development/creativeCommon/src/main/resources/kubejs_startup/creativecommon development/creativeDelight/members development/creativeDelight/src/main/java/com/SaintAlfonzo/creativedelight development/creativeDelight/src/main/resources/creativedelight development/creativeDelight/src/main/resources/data development/creativeDelight/src/main/resources/kubejs_startup development/repackedStorage/src/main/java/com/axperty/storagedelight/registry kubejs/data/creativecommon/kubejs kubejs/data/creativedelight kubejs/generation_scripts/food kubejs/generation_scripts/stacks kubejs/server_scripts/cooking kubejs/server_scripts/other/storage_delight.js kubejs/startup_scripts/changes/stack_sizes.js kubejs/startup_scripts/removed
 @@owns development/creativeDelight/src/main/java/com/SaintAlfonzo/creativedelight/CDConfig.java
 @@text
 @@text Written by the 2026-11-02 night docs deep scan of the cooking, food and farming TODO rows and writeups: every built feature in that scope whose S (or C) tier was open and that had no queue row. Each subsection names its writeup, TODO row and target jar; the IDs are already in the writeups and the TODO Writeup cells. Server rows (SQ-) fit group A unless the row says otherwise; client rows (CQ-) wait for the client round (owner pin at the top). Not in the r1102b scope.
@@ -23,6 +23,7 @@
 @fails `baking.js` lines 152-155 (`F._sweep`, `R.ceBaking`)
 @from batches/r1103/sB_2.qb
 @reviewed 2026-11-26
+@code development/creativeDelight/members/oceanic/src/main kubejs/data/creativedelight/kubejs/creativedelight kubejs/data/creativedelight/kubejs/oceanic_delight
 > cdevtest makes oceanic_delight:sponge_cake
 > cdevtest rdetail sponge_cake
 > cdevtest uses oceanic_delight:sponge_cake
@@ -43,6 +44,7 @@ look the rdetail line: pie crust, minecraft:sponge, minecraft:prismarine_shard, 
 @fails `baking.js` CAKES line 51; `cd_food.js` `cakeBake` second flavor
 @from batches/r1103/sB_2.qb
 @reviewed 2026-11-16
+@code development/creativeDelight/src/main/resources/kubejs_startup/createaddition development/creativeDelight/src/main/resources/kubejs_startup/creativedelight kubejs/data/creativedelight/kubejs/createaddition kubejs/data/creativedelight/kubejs/creativedelight
 > cdevtest makes createaddition:honey_cake
 > cdevtest rdetail honey_cake
 waitlog verb=rdetail text=honey_cake n= 30
@@ -58,6 +60,7 @@ reject verb=\S+ .*done=0
 @fails `bread_tags.js`; a mod jar's own `forge:bread` entry; `food_families.py` not regenerated
 @from batches/r1103/sB_2.qb
 @reviewed 2026-11-16
+@code development/creativeDelight/src/main/resources/kubejs_startup/buzzier_bees development/creativeDelight/src/main/resources/kubejs_startup/fruitsdelight development/creativeDelight/src/main/resources/kubejs_startup/hostiledelight development/creativeDelight/src/main/resources/kubejs_startup/upgrade_aquatic kubejs/data/creativedelight/kubejs/buzzier_bees kubejs/data/creativedelight/kubejs/creativedelight kubejs/data/creativedelight/kubejs/fruitsdelight kubejs/data/creativedelight/kubejs/hostiledelight kubejs/data/creativedelight/kubejs/upgrade_aquatic
 > cdevtest tag item forge:bread
 > cdevtest tag item creativedelight:food_family/bread
 waitlog verb=tag kind=item tag=creativedelight:food_family/bread n= 30
@@ -79,6 +82,7 @@ reject verb=\S+ .*done=0
 @fails CD `minecraft/recipes.js` line 13; Quark Variant Furnaces off in `quark-common.toml`
 @reviewed 2026-11-23
 @from batches/r1103/sB_2.qb
+@code development/creativeDelight/src/main/resources/kubejs_startup/nethersdelight development/creativeDelight/src/main/resources/kubejs_startup/quark kubejs/data/creativedelight/kubejs/minecraft kubejs/data/creativedelight/kubejs/nethersdelight kubejs/data/creativedelight/kubejs/quark
 > cdevtest recipes minecraft:smoker
 > cdevtest makes minecraft:smoker
 waitlog verb=makes item=minecraft:smoker n= 30
@@ -96,6 +100,7 @@ reject verb=\S+ .*done=0
 @fails `baking.js` line 94 `REMOVED_OUTPUTS`
 @from batches/r1103/sB_2.qb
 @reviewed 2026-11-16
+@code development/creativeDelight/src/main/resources/kubejs_startup/create development/creativeDelight/src/main/resources/kubejs_startup/farmersdelight development/creativeDelight/src/main/resources/kubejs_startup/neapolitan kubejs/data/creativedelight/kubejs/create kubejs/data/creativedelight/kubejs/creativedelight kubejs/data/creativedelight/kubejs/farmersdelight kubejs/data/creativedelight/kubejs/neapolitan
 > cdevtest makes minecraft:cake
 waitlog verb=makes item=minecraft:cake n= 30
 expect id=creativedelight:shapeless/cake_manual_only result=minecraft:cake\*
@@ -118,6 +123,7 @@ reject verb=\S+ .*done=0
 @fails NCH can guard (`neoCraftHelper.js` about line 912, `_manual_only` suffix); a mod recipe naming the can directly
 @jars creativedelight
 @from batches/r1103/sB_2.qb
+@code development/creativeCommon/src/main/resources/kubejs_startup/creativecommon development/creativeDelight/src/main/resources/kubejs_startup/create development/creativeDelight/src/main/resources/kubejs_startup/immersiveengineering kubejs/data/creativedelight/kubejs/create kubejs/data/creativedelight/kubejs/immersiveengineering kubejs/generation_scripts/food/can_types.json
 > zsb cans
 waitlog \[zsb\] cans: \d+ recipes take a pack can 180
 expect \[zsb\] cans: [1-9]\d* recipes take a pack can, 0 violations
@@ -144,6 +150,7 @@ look the "cans by serializer" line; any create:mixing / mechanical_crafting / IE
 @fails `i.vinegar` not the jar alias (`item_dict.js`), `vintagedelight/recipes.js` still naming the bottle
 @from batches/r1103/sB_2.qb
 @reviewed 2026-11-16
+@code development/creativeDelight/members/vintage/src/main development/creativeDelight/src/main/resources/kubejs_startup/vintagedelight kubejs/data/creativedelight/kubejs/vintagedelight
 > cdevtest uses vintagedelight:vinegar_jar
 > cdevtest uses vintagedelight:vinegar_bottle
 > cdevtest makes creativedelight:canned_apple
@@ -161,6 +168,7 @@ reject verb=\S+ .*done=0
 @pass remainder is `vintagedelight:empty_mason_jar` (the jar is not lost in a can craft)
 @fails owner decision: the old bottle returned nothing; confirm the jar must come back
 @from batches/r1103/sB_2.qb passed
+@code development/creativeDelight/members/vintage/src/main development/creativeDelight/src/main/resources/kubejs_startup/vintagedelight kubejs/data/creativedelight/kubejs/vintagedelight
 > zsb remitem vintagedelight:vinegar_jar
 > zsb rem {VNGID}
 waitlog \[zsb\] rem slot 30
@@ -181,6 +189,7 @@ reject \[zsb\] (error|unknown|rem \S+: no such recipe)
 @fails `powdered_sugar.js` emitter dropped the chance output
 @from batches/r1103/sB_2.qb passed
 @reviewed 2026-11-16
+@code kubejs/data/creativedelight/kubejs/creativedelight
 > cdevtest rdetail sugar_powdered_sugar
 waitlog verb=rdetail text=sugar_powdered_sugar n= 30
 expect verb=rdetail id=creativedelight:createcrushing/sugar_powdered_sugar part=results value=creativedelight:powdered_sugar\*1@1(\.0)?,creativedelight:powdered_sugar\*1@0\.5
@@ -200,6 +209,7 @@ reject verb=\S+ .*done=0
 @fails `food_types.json` / CD `food_types.js` not regenerated: `python3 tools/food_catalog.py --members`
 @from batches/r1103/sB_2.qb
 @reviewed 2026-11-28
+@code development/creativeDelight/src/main/java/com/SaintAlfonzo/creativedelight/client development/creativeDelight/src/main/resources/kubejs_startup/farmersdelight kubejs/data/creativedelight/kubejs/creativedelight kubejs/data/creativedelight/kubejs/farmersdelight kubejs/generation_scripts/food/food_types.json
 bootexpect \[food types\] \d+ foods in 32 types, \d+ canned sources
 bootreject \[food types\].*(no item_dict key|is in both)
 shell grep -hoE "\[food types\] [0-9]+ foods in [0-9]+ types, [0-9]+ canned sources" logs/latest.log | head -3; grep -n "\[item_dict\] Missing" logs/kubejs/startup.log | grep -vE "catfish_slice|jei_bucket_|tmted_|rs_" | head; true
@@ -213,6 +223,7 @@ look N 1647 or more and M 358 or more in the [food types] line (food.md still sa
 @fails nested tag adds in CD `food_type_tags.js`
 @from batches/r1103/sB_2.qb
 @reviewed 2026-11-16
+@code development/creativeDelight/src/main/java/com/SaintAlfonzo/creativedelight/client development/creativeDelight/src/main/resources/kubejs_startup/farmersdelight development/creativeDelight/src/main/resources/kubejs_startup/neapolitan kubejs/data/creativedelight/kubejs/creativedelight kubejs/data/creativedelight/kubejs/farmersdelight kubejs/data/creativedelight/kubejs/neapolitan
 > cdevtest tagsof farmersdelight:bacon
 > cdevtest tagsof minecraft:cooked_porkchop
 > cdevtest tagsof minecraft:carrot
@@ -233,6 +244,7 @@ reject verb=\S+ .*done=0
 @fails removal list in CD `creativedelight/canning.js`
 @from batches/r1103/sB_2.qb
 @reviewed 2026-11-16
+@code development/creativeDelight/src/main/java/com/SaintAlfonzo/creativedelight/client development/creativeDelight/src/main/resources/kubejs_startup/canned_goods development/creativeDelight/src/main/resources/kubejs_startup/farmersdelight kubejs/data/creativedelight/kubejs/canned_goods kubejs/data/creativedelight/kubejs/creativedelight kubejs/data/creativedelight/kubejs/farmersdelight
 > cdevtest makes canned_goods:empty_can
 > cdevtest recipes canned_goods:
 > cdevtest uses canned_goods:empty_can
@@ -248,6 +260,7 @@ reject verb=\S+ .*done=0
 @fails `F.eggCook` in CD `farmersdelight/recipes.js`; incubation removals
 @from batches/r1103/sB_2.qb
 @reviewed 2026-11-16
+@code development/creativeDelight/members/rustic/src/main development/creativeDelight/src/main/java/com/SaintAlfonzo/creativedelight/campfire development/creativeDelight/src/main/java/com/SaintAlfonzo/creativedelight/client development/creativeDelight/src/main/java/com/SaintAlfonzo/creativedelight/cooking development/creativeDelight/src/main/resources/kubejs_startup/farmersdelight development/creativeDelight/src/main/resources/kubejs_startup/incubation development/creativeDelight/src/main/resources/kubejs_startup/rusticdelight kubejs/data/creativedelight/kubejs/creativedelight kubejs/data/creativedelight/kubejs/farmersdelight kubejs/data/creativedelight/kubejs/incubation kubejs/data/creativedelight/kubejs/rusticdelight
 > cdevtest makes farmersdelight:fried_egg
 > cdevtest rdetail fried_egg
 > cdevtest recipes incubation:fried_egg
@@ -269,6 +282,7 @@ reject verb=\S+ .*done=0
 @fails egg rule in `gen_stack_sizes.py`
 @reviewed 2026-11-23
 @from batches/r1103/sB_2.qb
+@code development/creativeDelight/src/main/java/com/SaintAlfonzo/creativedelight/client development/creativeDelight/src/main/resources/kubejs_startup/alexsmobs development/creativeDelight/src/main/resources/kubejs_startup/farmersdelight development/creativeDelight/src/main/resources/kubejs_startup/quark kubejs/data/creativedelight/kubejs/alexsmobs kubejs/data/creativedelight/kubejs/creativedelight kubejs/data/creativedelight/kubejs/farmersdelight kubejs/data/creativedelight/kubejs/quark
 bootexpect \[stack_sizes\] set \d+ stack sizes
 bootreject no item_dict key
 > cdevtest item minecraft:egg
@@ -293,6 +307,7 @@ look the stack_sizes count is about 1391 (1341 earlier: items were added since)
 @fails defaultconfigs not copied (scratch setup or `build_deploy.py`); attribute name
 @from batches/r1103/sB_2.qb
 @reviewed 2026-11-26
+@code defaultconfigs/solapplepie-server.toml kubejs/data/creativedelight/kubejs/solapplepie
 bootexpect Done \(
 shell L=$(grep -m1 '^level-name=' server.properties | cut -d= -f2); f="$L/serverconfig/solapplepie-server.toml"; ls -l defaultconfigs/solapplepie-server.toml "$f"; grep -nE "minFoodsToActivate|resetOnDeath|queueSize" "$f"; grep -niE "solapplepie" logs/latest.log | grep -iE "warn|error" | head; grep -qE "^[[:space:]]*benefitsUnparsed = \[\]" "$f" && grep -qE "^[[:space:]]*minFoodsToActivate = 5" "$f" && grep -qE "^[[:space:]]*resetOnDeath = false" "$f" && grep -qE "^[[:space:]]*queueSize = 256" "$f"
 bootreject (?i)solapplepie.*(attribute|unknown).*(warn|error|invalid)
@@ -322,6 +337,7 @@ look rows/SQ-CF-02.shell.txt: benefitsUnparsed empty, minFoodsToActivate 5, rese
 @jars creativebrewing creativecommon creativedelight creativedevtools creativeengineering creativemagic
 @from batches/r1103/sB_2.qb
 @reviewed 2026-11-16
+@code development/creativeCommon/src/main/resources/kubejs_startup/creativecommon/effects development/creativeDelight/src/main/resources/kubejs_startup/creativedelight development/creativeDelight/src/main/resources/kubejs_startup/farmersdelight kubejs/data/creativecommon/kubejs/effects kubejs/data/creativedelight/kubejs/farmersdelight
 > cdevtest food farmersdelight:noodle_soup
 > cdevtest food creativedelight:canned_noodle_soup
 > cdevtest food creativedelight:canned_bone_broth
@@ -355,6 +371,7 @@ look the canned noodle soup's nourishment ticks are the noodle soup's x 0.75 (48
 @jars creativedelight
 @from batches/r1103/sB_2.qb
 @reviewed 2026-11-16
+@code development/creativeDelight/src/main/resources/data/creativedelight/moonlight/soft_fluids development/creativeDelight/src/main/resources/kubejs_startup/fruitsdelight kubejs/data/creativedelight/kubejs/fruitsdelight kubejs/generation_scripts/food/food_types.json
 > cdevtest tagsof fruitsdelight:bayberry_soup
 > cdevtest item fruitsdelight:bayberry_soup
 > cdevtest tagsof creativedelight:canned_bayberry_soup
@@ -376,6 +393,7 @@ look the canned_bayberry recipe lines include the canning recipe
 @fails CD `assets/.../names.js` not loaded (F3+T)
 @jars creativedelight
 @reviewed 2026-11-16
+@code development/creativeDelight/src/main/java/com/SaintAlfonzo/creativedelight/client development/creativeDelight/src/main/resources/kubejs_startup/fruitsdelight development/creativeDelight/src/main/resources/kubejs_startup/supplementaries kubejs/data/creativedelight/kubejs/fruitsdelight kubejs/data/creativedelight/kubejs/supplementaries
 do {"wait": "jei"}
 do {"tooltip_text": "fruitsdelight:bayberry_soup", "expect": "Bayberry Juice"}
 do {"tooltip_text": "creativedelight:canned_bayberry_soup", "expect": "Canned Bayberry Juice"}
@@ -406,6 +424,7 @@ look JEI shows the Bayberry Juice fluid by that name; fill the jar with a juice 
 @pass LOOK: "Powdered Sugar" with mod Creative Engineering / Creative Delight, not "Snow Block" / Minecraft; powder snow unchanged
 @fails `creativedelight:powdered_sugar_name` plugin not registered (WTHIT plugin list)
 @reviewed 2026-11-16
+@code development/creativeDelight/src/main/java/com/SaintAlfonzo/creativedelight/client development/creativeDelight/src/main/resources/kubejs_startup/farmersdelight kubejs/data/creativedelight/kubejs/creativedelight kubejs/data/creativedelight/kubejs/farmersdelight
 > fill -2 100 0 6 100 4 minecraft:stone
 > setblock 0 101 2 creativedelight:powdered_sugar_block
 > setblock 3 101 2 minecraft:powder_snow
@@ -427,6 +446,7 @@ look WTHIT reads "Powdered Sugar" with mod Creative Delight (not "Snow Block" / 
 @pass LOOK: names and textures per LB-01; `Slots: 5 / 9 / 14 / 18`; skin, basket look, dye mixes on the base only, soap removes the dye first, then the skin
 @fails `LunchboxRecipes` serializers; tint layer in the item model
 @from batches/r1101/c1_client.qb
+@code development/creativeDelight/src/main/java/com/SaintAlfonzo/creativedelight/client development/creativeDelight/src/main/java/com/SaintAlfonzo/creativedelight/lunchbox kubejs/data/creativedelight/kubejs/solapplepie
 > item replace entity @s hotbar.0 with solapplepie:lunchbox
 > item replace entity @s hotbar.1 with solapplepie:golden_lunchbox
 > item replace entity @s hotbar.2 with solapplepie:netherite_lunchbox
@@ -452,6 +472,7 @@ look names Copper Lunchbox, Iron Lunchbox, Netherite Lunchbox with copper / iron
 @fails `HHItems.can(..., fireResistant)` flag for the two tiers
 @jars creativedelight
 @from batches/r1103/sB_2.qb
+@code development/creativeDelight/members/golden development/creativeDelight/members/hearth/src/main development/creativeDelight/src/main/resources/kubejs_startup/hearthandharvest kubejs/data/creativedelight/kubejs/hearthandharvest
 > forceload add 144 496 212 512
 sleep 3
 > setblock 176 -61 500 minecraft:lava
@@ -477,6 +498,7 @@ look the failed test is the golden can's (third execute)
 @fails `WateringCanItem.isTreeGrower` or the area loop skipping tree growers
 @jars creativedelight
 @from batches/r1103/sB_2.qb
+@code development/creativeDelight/members/hearth/src/main development/creativeDelight/src/main/resources/kubejs_startup/hearthandharvest kubejs/data/creativedelight/kubejs/hearthandharvest
 > forceload add 144 496 212 512
 sleep 3
 > setblock 184 -61 500 minecraft:dirt
@@ -525,6 +547,7 @@ look the first SelectedItem line (after the five clicks) keeps 16 / 16; the whea
 @jars creativedelight
 @from batches/r1103/sB_R.qb
 @reviewed 2026-11-16
+@code development/creativeDelight/members/hearth/src/main development/creativeDelight/src/main/java/com/SaintAlfonzo/creativedelight/campfire development/creativeDelight/src/main/resources/kubejs_startup/hearthandharvest kubejs/data/creativedelight/kubejs/hearthandharvest
 > forceload add 144 496 212 512
 sleep 3
 > setblock 204 -60 500 minecraft:campfire[lit=true]
@@ -560,6 +583,7 @@ look the two "[cdevtest] verb=useair who=wct8" lines: the first result=SUCCESS /
 @fails entity id or the LOADED gate; a summoned shot with no owner may not move, so fire the water Spout Gun from a bot instead
 @jars creativedelight
 @from batches/r1103/sB_2.qb
+@code development/creativeDelight/src/main/java/com/SaintAlfonzo/creativedelight development/creativeDelight/src/main/resources/kubejs_startup development/creativeDelight/src/main/resources/data development/creativeDelight/src/main/resources/creativedelight kubejs/data/creativedelight development/creativeDelight/members development/creativeCommon/src/main/resources/kubejs_startup/creativecommon kubejs/data/creativecommon/kubejs kubejs/generation_scripts/food kubejs/generation_scripts/stacks kubejs/startup_scripts/changes/stack_sizes.js kubejs/startup_scripts/removed kubejs/server_scripts/other/storage_delight.js kubejs/server_scripts/cooking defaultconfigs/solapplepie-server.toml config/quark-common.toml
 > forceload add 144 496 212 512
 sleep 3
 > fill 150 -61 499 152 -61 501 minecraft:farmland[moisture=0]
@@ -582,6 +606,7 @@ look a summoned shot with no owner may not move (row fail note): then fire the w
 @fails the match is not by entity type
 @jars creativedelight
 @from batches/r1103/sB_2.qb
+@code development/creativeDelight/src/main/java/com/SaintAlfonzo/creativedelight development/creativeDelight/src/main/resources/kubejs_startup development/creativeDelight/src/main/resources/data development/creativeDelight/src/main/resources/creativedelight kubejs/data/creativedelight development/creativeDelight/members development/creativeCommon/src/main/resources/kubejs_startup/creativecommon kubejs/data/creativecommon/kubejs kubejs/generation_scripts/food kubejs/generation_scripts/stacks kubejs/startup_scripts/changes/stack_sizes.js kubejs/startup_scripts/removed kubejs/server_scripts/other/storage_delight.js kubejs/server_scripts/cooking defaultconfigs/solapplepie-server.toml config/quark-common.toml
 > forceload add 144 496 212 512
 sleep 3
 > fill 156 -61 499 160 -61 501 minecraft:farmland[moisture=0]
@@ -610,6 +635,7 @@ look valid only if SQ-SGF-01 wet its farmland (same summon path)
 @from batches/r1103/sB_2.qb
 @reviewed 2026-11-28
 @absent vintagedelight:magic_vine_tree (data-driven configured feature in the Vintage member jar, configured features are not in the registry dump)
+@code development/creativeDelight/members/golden development/creativeDelight/members/vintage/src/main development/creativeDelight/src/main/resources/kubejs_startup/vintagedelight kubejs/data/creativedelight/kubejs/vintagedelight kubejs/data/creativedelight/worldgen
 # r1126q I26 (plan_scratch_fixes_r1126q.md): the 2026-11-26 FAIL left the saplings in the dark (no /time set, the world was at night: changed=0, 5 vine fills empty) and the commands cell named the old lane z 0 to 60; the row now sets noon and the cell names z 1000 and 1040
 > forceload add -8 992 200 1060
 > gamerule doDaylightCycle false
@@ -683,6 +709,7 @@ look the 15 egg fills come first (all "No blocks were filled" = no golden egg); 
 @fails LootJS `matchMainHand` still sees no player (THIS_ENTITY not set by `execute as`): check by hand in the client
 @from batches/r1103/sB_R.qb
 @reviewed 2026-11-16
+@code development/creativeDelight/src/main/java/com/SaintAlfonzo/creativedelight/client development/creativeDelight/src/main/resources/kubejs_startup/corn_delight development/creativeDelight/src/main/resources/kubejs_startup/farmersdelight kubejs/data/creativedelight/kubejs/corn_delight kubejs/data/creativedelight/kubejs/farmersdelight
 bootexpect Done \(
 > gamerule doMobSpawning false
 > gamerule doDaylightCycle false
@@ -731,6 +758,7 @@ look the three verb=items lines in order: knife on age 7 (about 10 corncobs of 4
 @fails the Comfort / Nourishment pass stripped it (`tools/gen_comfort_nourishment.py` rule missing, same class as SQ-FDB-04)
 @from batches/r1103/sB_2.qb passed
 @reviewed 2026-11-16
+@code development/creativeCommon/src/main/resources/kubejs_startup/creativecommon/effects development/creativeDelight/src/main/resources/kubejs_startup/farmersdelight development/creativeDelight/src/main/resources/kubejs_startup/moredelight kubejs/data/creativecommon/kubejs/effects kubejs/data/creativedelight/kubejs/farmersdelight kubejs/data/creativedelight/kubejs/moredelight
 > cdevtest food moredelight:carrot_soup
 waitlog verb=food item=moredelight:carrot_soup\S* 30
 expect verb=food item=moredelight:carrot_soup\S* .*farmersdelight:comfort
@@ -743,6 +771,7 @@ reject verb=\S+ .*done=0
 @fails overlay `ItemRegistry` fuel values (300 for overworld woods and bamboo)
 @jars storagedelight
 @from batches/r1103/sB_2.qb
+@code development/repackedStorage/src/main/java/com/axperty/storagedelight/registry
 > setblock 166 -60 500 minecraft:furnace
 > setblock 168 -60 500 minecraft:furnace
 > setblock 170 -60 500 minecraft:furnace
@@ -777,6 +806,7 @@ reject (Unknown (item|block|entity)|Unknown or incomplete command|Incorrect argu
 @fails KubeJS pack order below the mod jar, or a file name mismatch
 @jars creativedelight
 @reviewed 2026-11-16
+@code development/creativeDelight/src/main/java/com/SaintAlfonzo/creativedelight/client development/creativeDelight/src/main/resources/kubejs_startup/farmersdelight kubejs/data/creativedelight/kubejs/farmersdelight
 > clear @s
 > give @s farmersdelight:chicken_soup
 > give @s farmersdelight:honey_glazed_ham
@@ -815,6 +845,7 @@ look the ten 1.3.4 icons, no purple squares; a Display Delight plate of Vegetabl
 @pass LOOK: each toast eats in about 0.8 s; Cheese Toast shapeless Toast + Flaxen Cheese Wedge with its own sprite; knives mine at 2 / 4 (slower than a wooden shovel)
 @fails `moredelight/toast.js` `global.fastToasts`; `tune_tools.js` More Delight block
 @reviewed 2026-11-16
+@code development/creativeDelight/src/main/java/com/SaintAlfonzo/creativedelight/client development/creativeDelight/src/main/resources/kubejs_startup/moredelight kubejs/data/creativedelight/kubejs/moredelight
 > gamemode survival
 > effect give @s minecraft:hunger 5 50
 > clear @s
@@ -855,6 +886,7 @@ look the held line after 30 ticks of use shows one toast gone (fast food: about 
 @pass LOOK: furnace XP 0.35; driftwood parts salvage to planks on the cutting board; Adzuki Curry grid recipe; both pot recipes take two pickerelweed of any color; bucket + 4 bottles -> 4 Milk Bottles and back
 @fails recipe exists (SQ-ABD passed) but JEI hides it: JEI hide list
 @reviewed 2026-11-16
+@code development/creativeDelight/src/main/java/com/SaintAlfonzo/creativedelight/client development/creativeDelight/src/main/resources/kubejs_startup/abnormals_delight development/creativeDelight/src/main/resources/kubejs_startup/farmersdelight development/creativeDelight/src/main/resources/kubejs_startup/neapolitan kubejs/data/creativedelight/kubejs/abnormals_delight kubejs/data/creativedelight/kubejs/farmersdelight kubejs/data/creativedelight/kubejs/neapolitan
 do {"wait": "jei"}
 do {"screen": "jei_recipes:abnormals_delight:perch_slice"}
 shot jei_perch

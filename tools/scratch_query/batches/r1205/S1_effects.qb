@@ -1,0 +1,118 @@
+# Scratch run r1205, row writer S1 (2026-12-04): effect tests without rows (effects.md section 9).
+# Group A superflat, difficulty normal. Phantom rows use the scratch probes cc_phantom_probe.js (/zph: fresh spawner
+# passes) and s5_probe.js (/s5 rest: time since rest), bots on y 70 platforms under open sky (gotchas: phantoms).
+
+@@section 1
+@@title S1 effects (r1205)
+@@date 2026-12-04
+@@reviewed 2026-12-04
+@@jars creativecommon creativedelight creativedevtools
+@@sources feature_writeup/effects.md
+@@prep difficulty=normal spawn-monsters=true
+
+## SQ-EF-12 | Knockback Resistance: level I halves knockback, level II makes it none
+@group A
+@commands a bot gets Alex's Mobs Knockback Resistance I, then II; `/attribute ... generic.knockback_resistance get`
+@pass EF-06 (Resilience remapped to Knockback Resistance, effects.md 2.6): 0.5 at level I, 1 at level II, 0 without
+@fails Alex's Mobs attribute modifier, or the Quark Resilience remap still adding a second modifier
+@code development/creativeCommon/src/main/java/com/SaintAlfonzo/creativecommon/effect
+@reviewed 2026-12-04
+@from EF-06
+pace 0.5
+> forceload add 11440 11000 11471 11031
+sleep 2
+> fill 11440 -61 11000 11471 -61 11031 minecraft:stone
+> pbot spawn ef6 11444.5 -60 11004.5 minecraft:overworld survival
+sleep 5
+> clear ef6
+> effect clear ef6
+> attribute ef6 minecraft:generic.knockback_resistance get
+expect Value of attribute .* for entity ef6 is 0(\.0)?$
+> effect give ef6 alexsmobs:knockback_resistance 60 0
+> attribute ef6 minecraft:generic.knockback_resistance get
+expect Value of attribute .* for entity ef6 is 0\.5$
+> effect give ef6 alexsmobs:knockback_resistance 60 1 true
+> attribute ef6 minecraft:generic.knockback_resistance get
+expect Value of attribute .* for entity ef6 is 1(\.0)?$
+> pbot remove ef6
+reject Unknown or incomplete command|Incorrect argument for command|Unknown effect
+
+## SQ-EF-13 | Caffeinated keeps phantoms away; when it ends, time since rest restarts
+@group A
+@commands two bots on y 70 platforms, time since rest 1,200,000 each; the first drinks Black Tea (Caffeinated); `/zph 10` at midnight; then the first's effects cleared and `/zph 1` reads its rest stat
+@pass EF-07: phantoms come for the second bot, none within 80 blocks of the first; EF-28: after Caffeinated ends the first bot's `rest=` reads below 100 (reset to 0)
+@fails CaffeinatedPhantomBane / CaffeinatedEffectMixin (Creative Delight) or PhantomBaneRules.resetRest (Creative Common)
+@code development/creativeDelight/src/main/java/com/SaintAlfonzo/creativedelight/compat/farmersrespite/CaffeinatedPhantomBane.java development/creativeDelight/src/main/java/com/SaintAlfonzo/creativedelight/mixin/farmersrespite/CaffeinatedEffectMixin.java development/creativeCommon/src/main/java/com/SaintAlfonzo/creativecommon/effect/PhantomBaneRules.java development/creativeCommon/src/main/java/com/SaintAlfonzo/creativecommon/mixin/PhantomSpawnerBaneSkipMixin.java
+@reviewed 2026-12-04
+@from EF-07 EF-28
+pace 0.5
+> gamerule doDaylightCycle false
+> time set 18000
+> weather clear 1000000
+> forceload add 11440 11040 11455 11055
+> forceload add 11640 11040 11655 11055
+sleep 3
+> fill 11446 69 11046 11450 69 11050 minecraft:stone
+> fill 11646 69 11046 11650 69 11050 minecraft:stone
+> pbot spawn ef7a 11448.5 70 11048.5 minecraft:overworld survival
+> pbot spawn ef7b 11648.5 70 11048.5 minecraft:overworld survival
+sleep 5
+> clear ef7a
+> clear ef7b
+> effect clear ef7a
+> effect clear ef7b
+> pbot hunger ef7a 10
+> item replace entity ef7a hotbar.0 with farmersrespite:black_tea
+> pbot inv ef7a select 0
+> pbot eat ef7a main
+waitlog verb=pbot\.useitem bot=ef7a end=finish 30
+> cdevtest player ef7a
+expect verb=player name=ef7a .*effects=\S*farmersrespite:caffeinated
+> s5 rest ef7a 1200000
+> s5 rest ef7b 1200000
+> kill @e[type=minecraft:phantom]
+> zph 10
+waitlog \[zph\] done 60
+sleep 3
+> execute at ef7a if entity @e[type=minecraft:phantom,distance=..80] run say S1EF EF07NEARA
+> execute at ef7b if entity @e[type=minecraft:phantom,distance=..80] run say S1EF EF07NEARB
+reject \] S1EF EF07NEARA$
+expect \] S1EF EF07NEARB$
+> kill @e[type=minecraft:phantom]
+> effect clear ef7a
+sleep 2
+> zph 1
+waitlog \[zph\] player ef7a bane=false rest=\d{1,2} 30
+> kill @e[type=minecraft:phantom]
+> pbot remove ef7a
+> pbot remove ef7b
+reject \[zph\] error|\[s5\] error|Unknown or incomplete command|Incorrect argument for command
+
+## SQ-EF-14 | Shocked: a shocked bot cannot walk
+@group A
+@commands a bot with `creativecommon:shocked` tries a 10 block walk; the same walk after `effect clear`
+@pass EF-08: while Shocked the walk ends `stuck` or `timeout` with under 1 block moved; without it the walk ends `reached`; LOOK: the Tesla coil source and the levels are ELB-01 to ELB-06
+@fails effect/Shocked movement lock (Creative Common)
+@code development/creativeCommon/src/main/java/com/SaintAlfonzo/creativecommon/effect
+@reviewed 2026-12-04
+@from EF-08
+@absent creativecommon:shocked (registered in Java 2026-12-04, after the last effect dump)
+pace 0.5
+> forceload add 11440 11064 11471 11095
+sleep 2
+> fill 11440 -61 11064 11471 -61 11095 minecraft:stone
+> fill 11440 -60 11064 11471 -55 11095 minecraft:air
+> pbot spawn ef8 11444.5 -60 11070.5 minecraft:overworld survival
+sleep 5
+> clear ef8
+> effect clear ef8
+> effect give ef8 creativecommon:shocked 30 0
+> pbot moveto ef8 11454.5 11070.5 walk 100
+waitlog verb=pbot\.moveto bot=ef8 end=(stuck|timeout|reached) 30
+expect verb=pbot\.moveto bot=ef8 end=(stuck|timeout) .*dist=0(\.\d+)?\b
+> effect clear ef8
+> tp ef8 11444.5 -60 11070.5
+> pbot moveto ef8 11454.5 11070.5 walk 200
+waitlog verb=pbot\.moveto bot=ef8 end=reached 30
+> pbot remove ef8
+reject Unknown or incomplete command|Incorrect argument for command|Unknown effect

@@ -1,0 +1,244 @@
+# Scratch run r1205 (row writer S4, 2026-12-04): never-run writeup tests without a row, mixed server checks (compost
+# dump, starter kit, forgiving void, Exposure chest loot, wandering trader, calendar push). Section 1: one group A boot;
+# section 2: its own group A boot with both trader intervals at 1200. Each row has its own 32 x 32 block area in
+# x 51000..51999. perf/runs/r1205w/S4_map.csv maps test ids to rows.
+
+@@section 1
+@@title S4 mixed server checks (r1205)
+@@date 2026-12-04
+@@reviewed 2026-12-04
+@@jars creativecommon creativecompat creativedelight creativeworldgen creativeloot creativecalendar creativedevtools
+@@prep difficulty=normal spawn-monsters=false spawn-animals=true spawn-npcs=true
+@@prep toml loadingprotection-common.toml '"Loading Protection Configuration"' protectionDuration 1
+
+## SQ-CM-44 | /dumpcompost writes compost.json with original, now and excluded
+@group A
+@commands `/dumpcompost`; the JSON read
+@pass `kubejs/exported/compost/compost.json` written this boot with the keys `original`, `now`, `excluded`, each non-empty
+@fails the dump command (Creative Delight compost dump), or the first-rebuild capture of `original`
+@jars creativedelight creativedevtools
+@sources feature_writeup/composting.md
+@code development/creativeDelight/src/main/java kubejs/data/creativedevtools/kubejs/dump
+@from CM-06
+shell touch $OUT/s4_cm06.stamp
+> dumpcompost
+sleep 15
+shell f=kubejs/exported/compost/compost.json; test "$f" -nt $OUT/s4_cm06.stamp && python3 -c "import json;d=json.load(open('$f'));print({k:len(d[k]) for k in ('original','now','excluded')});assert all(len(d[k])>0 for k in ('original','now','excluded'))"
+look skim the shell.txt key counts; odd items in `now` are an owner read (CM-06 F1)
+reject Unknown or incomplete command|Incorrect argument for command
+
+## SQ-FP-02 | Starter kit: a new player gets one of the two kits with boots and shield on; a returning one gets nothing
+@group A
+@commands a new bot spawned, its inventory read 3 s later; the bot removed, its inventory cleared, spawned again under the same name and read
+@pass first read: leather boots in slot 36 and a shield (vanilla or copper) in slot 40, bread in the hotbar; second read: no kit items (the uuid is in `data/starterkit/tracking.json` and the bot has the `collective.firstJoin.starterkit` tag)
+@fails `kubejs/server_scripts/other/starter_kit.js` (loggedIn, marker, tracking file)
+@jars creativecompat
+@sources feature_writeup/feature_porting.md
+@code kubejs/server_scripts/other/starter_kit.js
+@from FP-03
+> gamerule doMobSpawning false
+> forceload add 51000 51000 51031 51031
+sleep 1
+> pbot spawn fp3 51004.5 -60 51004.5 minecraft:overworld survival
+sleep 4
+> pbot inv fp3 get
+waitlog verb=pbot\.inv bot=fp3 filled= 20
+expect verb=pbot\.inv bot=fp3 slot=36 item=minecraft:leather_boots
+expect verb=pbot\.inv bot=fp3 slot=40 item=\S*shield
+expect verb=pbot\.inv bot=fp3 slot=\d+ item=minecraft:bread
+> tag fp3 list
+expect collective\.firstJoin\.starterkit
+> clear fp3
+> pbot remove fp3
+sleep 2
+> pbot spawn fp3 51004.5 -60 51004.5 minecraft:overworld survival
+sleep 4
+> say S4FP03 second
+> pbot inv fp3 get
+waitlog verb=pbot\.inv bot=fp3 filled=0 20
+> pbot remove fp3
+reject (\[cdevtest\] .*(done=0|error=)|Unknown (item|block|block type|entity)|Incorrect argument for command|Unknown or incomplete command|That position is not loaded)
+
+## SQ-FX-01 | Forgiving void AWAY: a void fall lands farther from the anchor
+@group A
+@commands `[forgiving_void] direction = "AWAY"`; a bot dropped into the void at 51010, 51010; read where it lands; direction set back to TOWARD
+@pass the bot stands on the surface 20 to 25 blocks farther from 0, 0 than 51010, 51010 (TOWARD brings it nearer: SQ-W2G-14)
+@fails `ForgivingVoidBridge` direction read
+@jars creativeworldgen
+@sources feature_writeup/fixes_compat.md
+@code development/creativeWorldgen/src/main/java/com/SaintAlfonzo/creativeworldgen/CWGConfig.java#forgiving_void development/creativeWorldgen/src/main/java
+@from FX-02 (steps after SQ-W2G-14, r1204 w2_gameplay.qb)
+pace 0.5
+> gamerule naturalRegeneration false
+> gamerule doMobSpawning false
+> forceload add 51032 51000 51063 51031
+sleep 1
+# live edit on purpose: Common's OwnConfigWatcher reloads Creative Worldgen's toml 1 s after a save
+shell python3 "$INST/tools/scratch_query/qrun.py" toml config/creativeworldgen-common.toml forgiving_void direction '"AWAY"'
+sleep 3
+> pbot spawn fxv 51036.5 -60 51004.5 minecraft:overworld survival
+sleep 5
+> clear fxv
+> pbot vulnerable fxv off
+> tp fxv 51010.5 -100 51010.5
+sleep 20
+> cdevtest player fxv
+look the player line's x and z are 20 to 25 blocks farther from 0, 0 than 51010, 51010 (about 51024 to 51028 each), on the surface
+> pbot remove fxv
+shell python3 "$INST/tools/scratch_query/qrun.py" toml config/creativeworldgen-common.toml forgiving_void direction '"TOWARD"'
+reject (\[cdevtest\] .*(done=0|error=)|Unknown (item|block|block type|entity)|Incorrect argument for command|Unknown or incomplete command|That position is not loaded)
+
+## SQ-EX-03 | Exposure Expanded chest loot: village houses roll their palette film, the simple dungeon the antialias filter
+@group A
+@commands 200 rolls each of the plains, desert, savanna and snowy village house tables and the simple dungeon table
+@pass plains: `exposure_expanded:gameboy_film`; desert: `nes_film`; savanna: `c64_film`; snowy: `cga_film`; simple dungeon: an `exposure_expanded:antialias` filter
+@fails Exposure's `exposure:add_table` modifier entries, or `[misc] loot_chests` off
+@jars creativedevtools
+@sources feature_writeup/exposure.md
+@code config/exposure-common.toml
+@from EX-47 (the pre-exposed film NBT is not in a lootroll line: client view)
+> cdevtest lootroll minecraft:chests/village/village_plains_house 200
+> cdevtest lootroll minecraft:chests/village/village_desert_house 200
+> cdevtest lootroll minecraft:chests/village/village_savanna_house 200
+> cdevtest lootroll minecraft:chests/village/village_snowy_house 200
+> cdevtest lootroll minecraft:chests/simple_dungeon 200
+expect verb=lootroll table=minecraft:chests/village/village_plains_house .*exposure_expanded:gameboy_film
+expect verb=lootroll table=minecraft:chests/village/village_desert_house .*exposure_expanded:nes_film
+expect verb=lootroll table=minecraft:chests/village/village_savanna_house .*exposure_expanded:c64_film
+expect verb=lootroll table=minecraft:chests/village/village_snowy_house .*exposure_expanded:cga_film
+expect verb=lootroll table=minecraft:chests/simple_dungeon .*exposure_expanded:antialias
+reject (\[cdevtest\] .*(done=0|error=)|Unknown or incomplete command)
+
+## SQ-WT-05 | Wandering trader: rareTrades 2 gives 28 offers live; a new world's level.dat trader wait is 96000
+@group A
+@commands `[wandering_trader] rareTrades = 2` in creativeloot-common.toml, a trader summoned and its offers counted; set back to 5; `/save-all`, `WanderingTraderSpawnDelay` read from level.dat
+@pass 28 offers (quill + 25 + 2); level.dat value 90000 to 96000
+@fails `LootConfig` rare count read per trader, or the spawn delay seeded at world creation
+@jars creativeloot
+@sources feature_writeup/wandering_trader.md
+@code development/creativeLoot/src/main/java/com/SaintAlfonzo/creativeloot
+@from WT-04 WT-07 (steps after SQ-WT-04)
+> forceload add 51064 51000 51095 51031
+sleep 1
+# live edit on purpose: Common's OwnConfigWatcher reloads Creative Loot's toml 1 s after a save
+shell python3 "$INST/tools/scratch_query/qrun.py" toml config/creativeloot-common.toml wandering_trader rareTrades 2
+sleep 3
+> scoreboard objectives add s4wt dummy
+> summon minecraft:wandering_trader 51068 -60 51004 {NoAI:1b,PersistenceRequired:1b,Tags:["s4wt"]}
+> execute store result score #r s4wt run data get entity @e[tag=s4wt,limit=1] Offers.Recipes
+> scoreboard players get #r s4wt
+expect #r has 28 \[s4wt\]
+> kill @e[tag=s4wt]
+> scoreboard objectives remove s4wt
+shell python3 "$INST/tools/scratch_query/qrun.py" toml config/creativeloot-common.toml wandering_trader rareTrades 5
+> save-all flush
+sleep 5
+shell python3 -c "import gzip,struct,sys;L=open('server.properties').read().split('level-name=')[1].split()[0];b=gzip.open(L+'/level.dat').read();k=b'WanderingTraderSpawnDelay';i=b.index(k)+len(k);v=struct.unpack('>i',b[i:i+4])[0];print('WanderingTraderSpawnDelay',v);sys.exit(0 if 90000<=v<=96000 else 1)"
+reject (\[cdevtest\] .*(done=0|error=)|Unknown (item|block|block type|entity)|Incorrect argument for command|Unknown or incomplete command|That position is not loaded)
+
+## SQ-TI-02 | Calendar push on start: Serene Seasons and SeasonHUD server files carry the pack day length; /wine time 60 min a day
+@group A
+@commands this boot's log; the world's `serverconfig/sereneseasons-server.toml` and `seasonhud-server.toml`; `/wine time`
+@pass the log lists the pushed values (`[time]` lines); `day_duration = 24000`, `sub_season_duration = 8`; SeasonHUD's day length matches; `/wine time` answers 60 minutes a day
+@fails `TimePush` (Creative Calendar), or a preset other than SINGLEPLAYER in creativecalendar-common.toml
+@jars creativecalendar
+@sources feature_writeup/time.md
+@code development/creativeCalendar/src/main/java/com/SaintAlfonzo/creativecalendar/time
+@from TI-01
+bootexpect \[time\]
+shell grep -hE "\[time\]" logs/latest.log | head -12
+shell L=$(sed -n 's/^level-name=//p' server.properties); grep -hE "^\s*(day_duration|sub_season_duration)\s*=" $L/serverconfig/sereneseasons-server.toml
+shell L=$(sed -n 's/^level-name=//p' server.properties); grep -qE "^\s*day_duration\s*=\s*24000\b" $L/serverconfig/sereneseasons-server.toml && grep -qE "^\s*sub_season_duration\s*=\s*8\b" $L/serverconfig/sereneseasons-server.toml
+shell L=$(sed -n 's/^level-name=//p' server.properties); ls $L/serverconfig/ | grep -i seasonhud; grep -hvE "^\s*#" $L/serverconfig/seasonhud-server.toml 2>/dev/null | grep -E "=" | head -8; true
+> wine time
+look shell.txt: SeasonHUD's day length matches 24000 and 8 per sub-season; the `/wine time` reply says 60 minutes per day
+reject Unknown or incomplete command|Incorrect argument for command
+
+## SQ-MT-18 | Bubble column immunity follows the tag on /reload: squid out of the tag is pushed, back in it is not
+@group A
+@commands a squid in a soul-sand bubble column 8 deep; `en.squid, ` removed from the scratch server's `entitytags.js` and `/reload`; the squid's height read; the line restored and `/reload`; read again
+@pass after the removal the squid rides at the top of the column; after the restore it moves freely in the column again
+@fails `BubbleColumnImmunityMixin` caches the tag at load instead of reading it per entity
+@jars creativeworldgen
+@sources feature_writeup/mob_block_tweaks.md
+@code development/creativeWorldgen/src/main/java/com/SaintAlfonzo/creativeworldgen/mixin/BubbleColumnImmunityMixin.java kubejs/data/creativeworldgen/kubejs/tags/entitytags.js
+@from MT-05 (a KubeJS script edit stands in for the datapack override: the KubeJS tag event runs after datapacks and would re-add squid)
+> gamerule doMobSpawning false
+> forceload add 51128 51000 51159 51031
+sleep 1
+> fill 51130 -62 51002 51136 -52 51008 minecraft:glass
+> fill 51131 -61 51003 51135 -53 51007 minecraft:water
+> fill 51131 -62 51003 51135 -62 51007 minecraft:soul_sand
+> summon minecraft:squid 51133.5 -60 51005.5 {PersistenceRequired:1b,Tags:["mt05"]}
+sleep 8
+> say S4MT05 immune
+> cdevtest entities 51133 -57 51005 8 type=minecraft:squid
+shell f=kubejs/data/creativeworldgen/kubejs/tags/entitytags.js; test -f $f && cp $f $f.s4bak && sed -i "s/en\.squid, //" $f && ! grep -qE "en\.squid," $f
+> reload
+sleep 25
+> say S4MT05 pushed
+> cdevtest entities 51133 -57 51005 8 type=minecraft:squid
+shell f=kubejs/data/creativeworldgen/kubejs/tags/entitytags.js; mv $f.s4bak $f && grep -qE "en\.squid," $f
+> reload
+sleep 25
+> say S4MT05 restored
+> cdevtest entities 51133 -57 51005 8 type=minecraft:squid
+> cdevtest tag entity_type creativeworldgen:bubble_column_immune
+expect verb=tag kind=entity_type tag=creativeworldgen:bubble_column_immune .*minecraft:squid
+look the squid line after `S4MT05 pushed` sits at y -54 to -53 (the column top); after `S4MT05 immune` and `S4MT05 restored` it is anywhere in the column
+> kill @e[tag=mt05]
+reject (\[cdevtest\] .*(done=0|error=)|Unknown (item|block|block type|entity)|Incorrect argument for command|Unknown or incomplete command|That position is not loaded)
+
+## SQ-RP-09 | Removed items lose their tags: the Crafts & Additions zinc sheet has no item tags and is not in forge:plates/zinc
+@group A
+@commands `cdevtest tagsof createaddition:zinc_sheet`; `cdevtest tag item forge:plates/zinc`
+@pass `item_tags=-`; the plates tag lists other zinc plates but not `createaddition:zinc_sheet`
+@fails the removed-items tag strip (`global.removedItems`, Creative Common tag helper)
+@jars creativecommon
+@sources feature_writeup/recipe_progression.md
+@code kubejs/startup_scripts/removed/removed_items.js development/creativeCommon/src/main/resources/kubejs_startup/creativecommon/func/tag_helper.js
+@from RP-03 (the recipe half: an item with no tags cannot match a tag ingredient)
+> cdevtest tagsof createaddition:zinc_sheet
+> cdevtest tag item forge:plates/zinc
+expect verb=tagsof id=createaddition:zinc_sheet .*item_tags=-$
+expect verb=tag kind=item tag=forge:plates/zinc n=[1-9]
+reject verb=tag kind=item tag=forge:plates/zinc .*createaddition:zinc_sheet
+reject (\[cdevtest\] .*(done=0|error=)|Unknown or incomplete command)
+
+@@section 2
+@@title S4 trader natural spawns, both intervals 1200 ticks (r1205)
+@@date 2026-12-04
+@@reviewed 2026-12-04
+@@jars creativeloot creativebrewing creativedevtools
+@@prep difficulty=normal spawn-monsters=false spawn-animals=true spawn-npcs=true
+@@prep toml loadingprotection-common.toml '"Loading Protection Configuration"' protectionDuration 1
+@@prep toml creativeloot-common.toml wandering_trader traderIntervalTicks 1200
+@@prep toml vinery-common.toml trader ownSpawnerInterval 1200
+
+## SQ-WT-06 | Natural spawns: with both intervals at 1200 a Wandering Trader (llamas) and a Winemaker (mules) arrive on their own
+@group A
+@commands boot with both intervals 1200 (section prep); a bot stands still, `doMobSpawning` on; 36000 ticks warped; entities near the bot counted
+@pass at least one `minecraft:wandering_trader` with `minecraft:trader_llama`, and at least one `vinery:wandering_winemaker` with `minecraft:mule`
+@fails Creative Loot trader interval (`traderIntervalTicks`), Vinery's own spawner (`ownSpawnerInterval`), or a spawn chance of 0
+@sources feature_writeup/wandering_trader.md
+@code development/creativeLoot/src/main/java/com/SaintAlfonzo/creativeloot development/creativeBrewing/members
+@from WT-16
+> gamerule doMobSpawning true
+> gamerule doTraderSpawning true
+> forceload add 51096 51000 51127 51031
+sleep 1
+> pbot spawn wt16 51110.5 -60 51016.5 minecraft:overworld survival
+sleep 4
+> cdevtest tickwarp 36000
+waitlog verb=tickwarp .*end=done 900
+> cdevtest entities 51110 -60 51016 96 type=minecraft:wandering_trader
+> cdevtest entities 51110 -60 51016 96 type=minecraft:trader_llama
+> cdevtest entities 51110 -60 51016 96 type=vinery:wandering_winemaker
+> cdevtest entities 51110 -60 51016 96 type=minecraft:mule
+expect verb=entities n=[1-9]\d* by_type=minecraft:wandering_trader
+expect verb=entities n=[1-9]\d* by_type=minecraft:trader_llama
+expect verb=entities n=[1-9]\d* by_type=vinery:wandering_winemaker
+expect verb=entities n=[1-9]\d* by_type=minecraft:mule
+look traders and winemakers came separately (different positions in the entity lines); hostile spawns are off in this prep, so only the custom spawners add villagers
+> pbot remove wt16
+reject (\[cdevtest\] .*(done=0|error=)|Unknown (item|block|block type|entity)|Incorrect argument for command|Unknown or incomplete command|That position is not loaded)

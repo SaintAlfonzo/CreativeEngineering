@@ -1,0 +1,251 @@
+# Row writer C3 (plan_serious_fixes.md step R, 2026-12-04): tests that need a real client joined to a dedicated
+# server, which the server writers skipped (S1, S2, S4 _skipped.csv). Run with `qrun.py pair OUT GAME BATCH RES`
+# (qpair.py docstring): srv> on the server console, do / shot on the client. The one player is `@a[limit=1]`.
+# Rubber-banding shows on the server as vanilla's "moved wrongly" / "moved too quickly" warnings. Each row builds its
+# own floor at y 100 in its own 16 x 16 area (x 71000 and up). Map: perf/runs/r1205w/C3_map.csv. Not run.
+
+@@section 1
+@@title C3 client on a dedicated server: WTHIT server half, sync, keys, stepstool, deforester saw (r1205)
+@@date 2026-12-04
+@@reviewed 2026-12-04
+@@jars creativecompat creativecommon creativeequipment creativebrewing
+@@sources feature_writeup/wthit_lines.md feature_writeup/blockrunner.md feature_writeup/snow_real_magic.md feature_writeup/alcohol_part_b.md feature_writeup/stepstool.md feature_writeup/fixes_compat.md
+@@code development/creativeCompat/src/main/java/com/SaintAlfonzo/creativecompat development/creativeEquipment/src/main/java/com/SaintAlfonzo/creativeequipment/stepstool development/creativeCommon/src/main/java/com/SaintAlfonzo/creativecommon
+@@table
+
+## CQ-WL-20 | Hive and keg WTHIT lines on a dedicated server (WL-19, WL-30 temperature half)
+@group client
+@commands pair run: the server places WL-16's beehive (honey 3, 2 bees) and a keg on stone, then lava by the keg; the client looks at each, shots
+@pass WL-19: "Bees: 2 / 3" first, "Honey Level: 3 / 5" (the count comes from Compat's server data provider); WL-30: keg "Temperature: Normal", then "Warm" or "Hot" by the lava (LOOK)
+@fails "Bees: 0 / 3" on the server only: `WthitHive` server half not registered (WTHIT `blockData` needs Compat on the server); keg lines missing: Brewin's keg plugin server half
+@from WL-19 WL-30
+srv> op @a
+srv> gamemode creative @a
+srv> forceload add 71000 0 71015 15
+sleep 2
+srv> fill 71000 100 0 71015 100 15 minecraft:stone
+srv> fill 71000 101 0 71015 106 15 minecraft:air
+srv> setblock 71003 101 4 minecraft:beehive[honey_level=3]{Bees:[{EntityData:{id:"minecraft:bee"},MinOccupationTicks:100000},{EntityData:{id:"minecraft:bee"},MinOccupationTicks:100000}]}
+srv> setblock 71008 101 4 brewinandchewin:keg
+srv> tp @a 71003 101 7 0 30
+sleep 3
+do {"look": {"from": "71003 103 7", "at": "71003 101 4"}}
+do {"wait": "chunks"}
+do {"wait": 20}
+do {"target": true, "expect": "minecraft:beehive"}
+shot hive_server
+do {"look": {"from": "71008 103 7", "at": "71008 101 4"}}
+do {"wait": 20}
+do {"target": true, "expect": "brewinandchewin:keg"}
+shot keg_server_normal
+srv> setblock 71010 101 4 minecraft:lava
+do {"wait": 40}
+shot keg_server_lava
+look hive_server: Bees 2 / 3 then Honey Level 3 / 5; keg: Normal, then Warm or Hot
+srv> fill 71000 100 0 71015 106 15 minecraft:air
+srv> forceload remove 71000 0 71015 15
+
+## CQ-BR-12 | Camo speeds while connected match single player; no rubber-banding across frames (BR-27)
+@group client
+@commands pair run, survival: a sticky piston facing up, sideways and down; framed cubes camo'd with concrete, honey and wool, and a framed double slab stone then wool (BR-11, BR-15, BR-17); the client walks onto each, the server reads the speed modifier; then the client sprints across the row of frames
+@pass BR-11: piston up -0.035, sideways and down "has no modifier"; BR-15: concrete +0.04, honey -0.055, wool -0.012; BR-17: double slab the wool value; no "moved wrongly" or "moved too quickly" line on the server during the sprint
+@fails values differ from single player: the server half reads a different camo (Creative Common or Compat jar mismatch); rubber-banding: client and server disagree on the sink or speed (CamoSpeed runs on one side only)
+@from BR-27
+@code development/creativeCompat/src/main/java/com/SaintAlfonzo/creativecompat/surface
+srv> op @a
+srv> forceload add 71032 0 71047 15
+sleep 2
+srv> fill 71032 100 0 71047 100 15 minecraft:stone
+srv> fill 71032 101 0 71047 106 15 minecraft:air
+srv> setblock 71034 100 4 minecraft:sticky_piston[facing=up]
+srv> setblock 71036 100 4 minecraft:sticky_piston[facing=east]
+srv> setblock 71038 100 4 minecraft:sticky_piston[facing=down]
+srv> setblock 71034 100 8 framedblocks:framed_cube
+srv> cdevtest use 71034 100 8 held=minecraft:white_concrete face=up
+srv> setblock 71036 100 8 framedblocks:framed_cube
+srv> cdevtest use 71036 100 8 held=minecraft:honey_block face=up
+srv> setblock 71038 100 8 framedblocks:framed_cube
+srv> cdevtest use 71038 100 8 held=minecraft:white_wool face=up
+srv> setblock 71040 100 8 framedblocks:framed_double_slab
+srv> cdevtest use 71040 100 8 held=minecraft:stone face=up
+srv> cdevtest use 71040 100 8 held=minecraft:white_wool face=up
+srv> fill 71033 100 12 71046 100 12 framedblocks:framed_cube
+srv> tp @a 71034 101 2 0 0
+srv> gamemode survival @a
+sleep 3
+do [{"fly": false}, {"wait": 20}]
+srv> tp @a 71034.5 101 4.5
+sleep 1
+srv> attribute @a[limit=1] minecraft:generic.movement_speed modifier value get 23237052-61ad-11eb-ae93-0242ac130002
+srv> tp @a 71036.5 101 4.5
+sleep 1
+srv> attribute @a[limit=1] minecraft:generic.movement_speed modifier value get 23237052-61ad-11eb-ae93-0242ac130002
+srv> tp @a 71038.5 101 4.5
+sleep 1
+srv> attribute @a[limit=1] minecraft:generic.movement_speed modifier value get 23237052-61ad-11eb-ae93-0242ac130002
+srv> tp @a 71034.5 101 8.5
+sleep 1
+srv> attribute @a[limit=1] minecraft:generic.movement_speed modifier value get 23237052-61ad-11eb-ae93-0242ac130002
+srv> tp @a 71036.5 101 8.5
+sleep 1
+srv> attribute @a[limit=1] minecraft:generic.movement_speed modifier value get 23237052-61ad-11eb-ae93-0242ac130002
+srv> tp @a 71038.5 101 8.5
+sleep 1
+srv> attribute @a[limit=1] minecraft:generic.movement_speed modifier value get 23237052-61ad-11eb-ae93-0242ac130002
+srv> tp @a 71040.5 101 8.5
+sleep 1
+srv> attribute @a[limit=1] minecraft:generic.movement_speed modifier value get 23237052-61ad-11eb-ae93-0242ac130002
+srv:expect modifier 23237052\S* .* is -0\.0(350{4,}\d*|35|349{4,}\d*)$
+srv:count has no modifier 23237052 >= 2
+srv:expect modifier 23237052\S* .* is 0\.0(40{4,}\d*|4|39{4,}\d*)$
+srv:expect modifier 23237052\S* .* is -0\.0(550{4,}\d*|55|549{4,}\d*)$
+srv:expect modifier 23237052\S* .* is -0\.0(120{4,}\d*|12|119{4,}\d*)$
+srv> tp @a 71033.5 101 12.5 -90 0
+sleep 2
+do {"walk": 40, "keys": "forward sprint", "after": 10}
+srv:reject moved (wrongly|too quickly)
+look the walk's READ move lines: no backward jump in x (a server correction)
+srv> gamemode creative @a
+srv> fill 71032 100 0 71047 106 15 minecraft:air
+srv> forceload remove 71032 0 71047 15
+
+## CQ-SRM-04 | Wading 5 snow layers and standing on a snowy poppy on a dedicated server: no rubber-banding (SRM-24)
+@group client
+@commands pair run, survival: a strip of 5-layer snow and a poppy covered by snow (`/cdevtest use` with snow on the poppy); the client walks across the snow and stops on the poppy
+@pass no "moved wrongly" or "moved too quickly" on the server; the client's final `player_pos` y matches the snowy poppy's collision top (the server's `cdevtest state` shape top) within 0.01 (LOOK the two numbers)
+@fails Snow! Real Magic's snowy plant collision differs between the sides (client model vs server shape)
+@from SRM-24
+@code feature_writeup/snow_real_magic.md
+srv> op @a
+srv> forceload add 71064 0 71079 15
+sleep 2
+srv> fill 71064 100 0 71079 100 15 minecraft:grass_block
+srv> fill 71064 101 0 71079 106 15 minecraft:air
+srv> fill 71066 101 6 71076 101 6 minecraft:snow[layers=5]
+srv> setblock 71077 101 6 minecraft:poppy
+srv> cdevtest use 71077 101 6 held=minecraft:snow face=up
+srv> cdevtest state 71077 101 6
+srv:expect verb=state .*snowrealmagic
+srv> tp @a 71065 101 6 -90 0
+srv> gamemode survival @a
+sleep 3
+do [{"fly": false}, {"wait": 20}]
+do {"walk": 50, "keys": "forward", "after": 20}
+do {"player_pos": true}
+srv:reject moved (wrongly|too quickly)
+look the client's last pos y against the state line's shape top at the poppy
+srv> gamemode creative @a
+srv> fill 71064 100 0 71079 106 15 minecraft:air
+srv> forceload remove 71064 0 71079 15
+
+## CQ-VB-54 | Double jump (Clark Wine) on a dedicated server: second jump in the air, no kick (VB-22)
+@group client
+@commands pair run, survival: the server gives `vinery:double_jump` for 60 s; the client jumps and presses Jump again 6 ticks in, three times
+@pass a move line at y 103.5 or more (a second jump); no "Flying is not enabled", "moved wrongly" or kick line on the server; the client still connected after (a READ after the jumps)
+@fails kick: the server's fly check counts the mid-air jump (Vinery's double-jump packet not reaching the server); no second jump: the client handler
+@from VB-22
+@code development/creativeBrewing/members/vinery/src/main/java
+srv> op @a
+srv> forceload add 71096 0 71111 15
+sleep 2
+srv> fill 71096 100 0 71111 100 15 minecraft:stone
+srv> fill 71096 101 0 71111 112 15 minecraft:air
+srv> tp @a 71103 101 8 0 0
+srv> gamemode survival @a
+sleep 3
+do [{"fly": false}, {"wait": 20}]
+srv> effect give @a vinery:double_jump 60 0
+do {"wait": 10}
+do {"jump": 6}
+do {"jump": 30}
+do {"jump": 6}
+do {"jump": 30}
+do {"jump": 6}
+do {"jump": 30}
+expect READ move \d+ pos \S+ (10[3-9]\.[5-9]|10[4-9]\.)\S*
+do {"player_pos": true}
+srv:reject (Flying is not enabled|moved wrongly|lost connection|kicked)
+srv> effect clear @a
+srv> gamemode creative @a
+srv> fill 71096 100 0 71111 112 15 minecraft:air
+srv> forceload remove 71096 0 71111 15
+
+## CQ-STL-07 | Stepstool on a dedicated server: stay up 10 s without a kick; a mob hit, unequipping and a block below each step off, no fall damage (STL-07, STL-12)
+@group client
+@commands pair run, survival, red stepstool in the feet slot; step up, release, wait 220 ticks; then: a zombie beside the player hits it; step up again, the server clears the feet slot; step up again, the server sets stone in the space under the player; health read after each
+@pass STL-07: y 102 through the wait, no "Flying is not enabled" line; STL-12: after the hit, the unequip and the block, the stepped-up state ends (client y 101 after the first two; on the stone after the third), and `Health` stays above 19 after the unequip and the block (no fall damage; the zombie's own hit is the only damage)
+@fails kick: the server's fly check not told about the stepped-up player (`Stepstool` server state); no step off: the server-side triggers in `Stepstool` (hurt, slot change, block placed)
+@from STL-07 STL-12
+srv> op @a
+srv> forceload add 71128 0 71143 15
+sleep 2
+srv> fill 71128 100 0 71143 100 15 minecraft:stone
+srv> fill 71128 101 0 71143 106 15 minecraft:air
+srv> tp @a 71135 101 8 0 0
+srv> gamemode survival @a
+srv> difficulty normal
+srv> time set midnight
+srv> curios replace feet 0 @a[limit=1] with creativeequipment:red_stepstool
+sleep 3
+do [{"fly": false}, {"wait": 20}]
+do {"walk": 12, "keys": "sprint jump", "after": 10}
+do {"player_pos": true, "expect": "player_pos \\S+ 102(\\.0+)? "}
+do {"wait": 220}
+do {"player_pos": true, "expect": "player_pos \\S+ 102(\\.0+)? "}
+srv:reject Flying is not enabled
+srv> summon minecraft:zombie 71135 101 9.5 {Tags:["c3stl07z"],IsBaby:0b}
+do {"wait": 60}
+srv> kill @e[tag=c3stl07z]
+do {"player_pos": true, "expect": "player_pos \\S+ 101(\\.0+)? "}
+srv> effect give @a minecraft:instant_health 1 5
+do {"wait": 10}
+do {"walk": 12, "keys": "sprint jump", "after": 10}
+do {"player_pos": true, "expect": "player_pos \\S+ 102(\\.0+)? "}
+srv> curios clear @a[limit=1] feet
+do {"wait": 20}
+do {"player_pos": true, "expect": "player_pos \\S+ 101(\\.0+)? "}
+srv> data get entity @a[limit=1] Health
+srv> curios replace feet 0 @a[limit=1] with creativeequipment:red_stepstool
+do {"wait": 10}
+do {"walk": 12, "keys": "sprint jump", "after": 10}
+do {"player_pos": true, "expect": "player_pos \\S+ 102(\\.0+)? "}
+srv> setblock 71135 101 8 minecraft:stone
+do {"wait": 20}
+do {"player_pos": true}
+srv> data get entity @a[limit=1] Health
+srv:count has the following entity data: (19\.[5-9]|20\.0)\d*f >= 2
+look the READ lines: y 102 through the wait; 101 after the hit and the unequip; standing on the stone after the block (y 102 on it, not stepped up); both Health reads 20
+srv> curios clear @a[limit=1] feet
+srv> gamemode creative @a
+srv> difficulty peaceful
+srv> fill 71128 100 0 71143 106 15 minecraft:air
+srv> forceload remove 71128 0 71143 15
+
+## CQ-FX-06 | Deforester saw fells a whole tree on a dedicated server without a crash (FX-06)
+@group client
+@commands pair run, survival: the server builds an oak (5 logs, leaves) on dirt; the client holds a Dreams & Desires deforester saw and mines the bottom log (attack held); count logs after
+@pass no crash on either side (pair crash watch); no oak log left in the trunk column (`cdevtest count` n=0) after the bottom log breaks
+@fails a server crash naming a client class: `DeforesterSawItemMixin` (fixes_compat.md 2.3) not applied; one log only: the saw's felling did not run (not the fix)
+@from FX-06
+@code development/creativeCompat/src/main/java/com/SaintAlfonzo/creativecompat
+srv> op @a
+srv> forceload add 71160 0 71175 15
+sleep 2
+srv> fill 71160 100 0 71175 100 15 minecraft:dirt
+srv> fill 71160 101 0 71175 112 15 minecraft:air
+srv> fill 71166 101 8 71166 105 8 minecraft:oak_log
+srv> fill 71164 104 6 71168 106 10 minecraft:oak_leaves[persistent=false] keep
+srv> tp @a 71166 101 6 0 20
+srv> gamemode survival @a
+srv> item replace entity @a[limit=1] weapon.mainhand with create_dd:deforester_saw
+sleep 3
+do [{"fly": false}, {"wait": 20}]
+do {"look": {"yaw": 0, "pitch": 30}}
+do {"target": true, "expect": "target block minecraft:oak_log"}
+do {"walk": 80, "keys": "attack", "after": 20}
+srv> cdevtest count 71166 101 8 71166 105 8 minecraft:oak_log
+srv:expect verb=count .*\bn=0\b
+srv:reject (?i)(NoClassDefFoundError|ClassNotFoundException|attempted to load class)
+srv> gamemode creative @a
+srv> fill 71160 100 0 71175 112 15 minecraft:air
+srv> forceload remove 71160 0 71175 15

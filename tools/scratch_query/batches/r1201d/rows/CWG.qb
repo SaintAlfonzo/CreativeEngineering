@@ -4,7 +4,7 @@
 
 @@section 1
 @@title SQ-CWG Creative Worldgen carve, 2026-11-02 ([creative_worldgen.md](../creative_worldgen.md) 5, TODO `creativesplit/worldgen #8`)
-@@code development/creativeWorldgen/src/main development/creativeWorldgen/members development/creativeWorldgen/build.gradle kubejs/data/creativeworldgen kubejs/generation_scripts/worldgen tools/build_deploy.py
+@@code development/creativeWorldgen/build.gradle development/creativeWorldgen/members/babymobs development/creativeWorldgen/src/main/java/com/SaintAlfonzo/creativeworldgen/CreativeWorldgen.java development/creativeWorldgen/src/main/java/com/SaintAlfonzo/creativeworldgen/WorldgenMixinPlugin.java development/creativeWorldgen/src/main/java/com/SaintAlfonzo/creativeworldgen/compat/ModDataPacks.java development/creativeWorldgen/src/main/java/com/SaintAlfonzo/creativeworldgen/mixin development/creativeWorldgen/src/main/java/com/SaintAlfonzo/creativeworldgen/worldgen/donor development/creativeWorldgen/src/main/resources/META-INF/mods.toml development/creativeWorldgen/src/main/resources/creativeworldgen.mixins.json development/creativeWorldgen/src/main/resources/data/creativeworldgen/swaps development/creativeWorldgen/src/main/resources/kubejs_startup/creativeworldgen kubejs/data/creativeworldgen/kubejs/mobs kubejs/data/creativeworldgen/kubejs/tags kubejs/data/creativeworldgen/kubejs/worldgen kubejs/generation_scripts/worldgen tools/build_deploy.py
 @@owns development/creativeWorldgen/src/main/java/com/SaintAlfonzo/creativeworldgen/WorldgenMixinPlugin.java development/creativeWorldgen/src/main/resources/META-INF/mods.toml development/creativeWorldgen/src/main/resources/creativeworldgen.mixins.json development/creativeWorldgen/src/main/java/com/SaintAlfonzo/creativeworldgen/CWGConfig.java
 @@phase worldgen
 @@date 2026-11-02
@@ -26,6 +26,7 @@
 @fails Gate id wrong in `WorldgenMixinPlugin`, a moved mixin still in Creative Common's json, or the old standalone jar left in `mods/`
 @from batches/r1103/sA_2.qb
 @reviewed 2026-11-20
+@code development/creativeWorldgen/build.gradle development/creativeWorldgen/members/babymobs development/creativeWorldgen/src/main/java/com/SaintAlfonzo/creativeworldgen/CreativeWorldgen.java development/creativeWorldgen/src/main/java/com/SaintAlfonzo/creativeworldgen/WorldgenMixinPlugin.java development/creativeWorldgen/src/main/java/com/SaintAlfonzo/creativeworldgen/compat/ModDataPacks.java development/creativeWorldgen/src/main/resources/META-INF/mods.toml development/creativeWorldgen/src/main/resources/creativeworldgen.mixins.json development/creativeWorldgen/src/main/resources/data/creativeworldgen/swaps development/creativeWorldgen/src/main/resources/kubejs_startup/creativeworldgen kubejs/data/creativeworldgen/kubejs/worldgen
 # r1120fix (2026-11-20): patcherMod is Creative Common since 2026-11-04, its json is creativecommon.mixins.json (not
 # creativeengineering.mixins.json); creativeworldgen-1.0.0.jar's json lists 71 common + 3 more mixins (74, read 2026-11-20)
 bootreject (Mixin apply failed|InvalidMixinException|MixinApplyError).*(creativeworldgen|creativecommon|creativeengineering)
@@ -60,6 +61,7 @@ look named_mobs chance 0.02 carried (edited before this boot); [perf] in the Wor
 @fails `cwg_core.js` not in the jar, `registerConfig` class name, or a moved script reading a pack-scope name
 @from batches/r1103/sA_2.qb
 @reviewed 2026-11-26
+@code development/creativeWorldgen/build.gradle development/creativeWorldgen/src/main/java/com/SaintAlfonzo/creativeworldgen/CreativeWorldgen.java development/creativeWorldgen/src/main/java/com/SaintAlfonzo/creativeworldgen/WorldgenMixinPlugin.java development/creativeWorldgen/src/main/java/com/SaintAlfonzo/creativeworldgen/compat/ModDataPacks.java development/creativeWorldgen/src/main/resources/META-INF/mods.toml development/creativeWorldgen/src/main/resources/creativeworldgen.mixins.json development/creativeWorldgen/src/main/resources/data/creativeworldgen/swaps development/creativeWorldgen/src/main/resources/kubejs_startup/creativeworldgen kubejs/data/creativeworldgen/kubejs/worldgen kubejs/generation_scripts/worldgen
 shell grep -hE "startup script packs in order" logs/kubejs/startup.log logs/latest.log | head -3
 shell grep -hE "startup script packs in order" logs/kubejs/startup.log logs/latest.log | grep -q creativeworldgen
 shell ! grep -hE "global\.CWG missing|section in any registered config|\[loot-tuning\] could not read" logs/kubejs/startup.log logs/kubejs/server.log logs/latest.log
@@ -108,6 +110,7 @@ look the "N rules" number equals SQ-CWG-04's /loottuning in sA_2.qb (rows/SQ-CWG
 @from batches/r1103/sA_4.qb
 @absent minecraft:pillager_outpost minecraft:village_plains (structure ids: listed in kubejs/exported/structures.json worldgen, not in the registry dump)
 @reviewed 2026-11-26
+@code development/creativeWorldgen/build.gradle development/creativeWorldgen/src/main/java/com/SaintAlfonzo/creativeworldgen/CreativeWorldgen.java development/creativeWorldgen/src/main/java/com/SaintAlfonzo/creativeworldgen/WorldgenMixinPlugin.java development/creativeWorldgen/src/main/java/com/SaintAlfonzo/creativeworldgen/compat/ModDataPacks.java development/creativeWorldgen/src/main/java/com/SaintAlfonzo/creativeworldgen/mixin development/creativeWorldgen/src/main/resources/META-INF/mods.toml development/creativeWorldgen/src/main/resources/creativeworldgen.mixins.json development/creativeWorldgen/src/main/resources/data/creativeworldgen/swaps development/creativeWorldgen/src/main/resources/kubejs_startup/creativeworldgen kubejs/data/creativeworldgen/kubejs/worldgen
 > locate structure minecraft:pillager_outpost
 waitlog The nearest minecraft:pillager_outpost 600
 > locate structure minecraft:village_plains
@@ -159,6 +162,7 @@ reject (Unknown (item|block|block type|entity)|Incorrect argument for command|Un
 @fails Tag rows lost in the `blocktags.js` split, or the CD guard tripping
 @from batches/r1103/sA_4.qb
 @reviewed 2026-11-20
+@code development/creativeWorldgen/build.gradle development/creativeWorldgen/src/main/java/com/SaintAlfonzo/creativeworldgen/CreativeWorldgen.java development/creativeWorldgen/src/main/java/com/SaintAlfonzo/creativeworldgen/WorldgenMixinPlugin.java development/creativeWorldgen/src/main/java/com/SaintAlfonzo/creativeworldgen/compat/ModDataPacks.java development/creativeWorldgen/src/main/resources/META-INF/mods.toml development/creativeWorldgen/src/main/resources/creativeworldgen.mixins.json development/creativeWorldgen/src/main/resources/data/creativeworldgen/swaps development/creativeWorldgen/src/main/resources/kubejs_startup/creativeworldgen kubejs/data/creativeworldgen/kubejs/tags kubejs/data/creativeworldgen/kubejs/worldgen
 shell ! grep -hE "wild crops off" logs/kubejs/server.log logs/kubejs/startup.log logs/latest.log
 shell grep -hE "biomeRules" logs/kubejs/server.log | head -5 || true
 > dumptags
@@ -175,6 +179,7 @@ look every listed tag has members; the bubble_column_immune entity tag present
 @from batches/r1103/sA_1.qb
 @absent minecraft:village_plains (structure id: listed in kubejs/exported/structures.json worldgen, not in the registry dump)
 @reviewed 2026-11-26
+@code development/creativeWorldgen/build.gradle development/creativeWorldgen/src/main/java/com/SaintAlfonzo/creativeworldgen/CreativeWorldgen.java development/creativeWorldgen/src/main/java/com/SaintAlfonzo/creativeworldgen/WorldgenMixinPlugin.java development/creativeWorldgen/src/main/java/com/SaintAlfonzo/creativeworldgen/compat/ModDataPacks.java development/creativeWorldgen/src/main/resources/META-INF/mods.toml development/creativeWorldgen/src/main/resources/creativeworldgen.mixins.json development/creativeWorldgen/src/main/resources/data/creativeworldgen/swaps development/creativeWorldgen/src/main/resources/kubejs_startup/creativeworldgen kubejs/data/creativeworldgen/kubejs/worldgen
 # r1118 R4 A1 (2026-11-18): boot 1 of SQ-CWG-08 on the current jars (the old 1.1.06 world half is dropped, plan_rowfix_r1118
 # section 4: that migration shipped in 1.2.00); SQ-CWG-08 is @boot 2 on the same world
 bootexpect Done \(
@@ -218,6 +223,7 @@ reject (Unknown (item|block|block type|entity)|does not (have|accept)|Incorrect 
 @fails `forgivingvoid` gate, `end_divers.js`, or `shared_sources=packs` in the Worldgen build
 @from batches/r1103/sA_2.qb
 @reviewed 2026-11-26
+@code development/creativeWorldgen/build.gradle development/creativeWorldgen/src/main/java/com/SaintAlfonzo/creativeworldgen/CreativeWorldgen.java development/creativeWorldgen/src/main/java/com/SaintAlfonzo/creativeworldgen/WorldgenMixinPlugin.java development/creativeWorldgen/src/main/java/com/SaintAlfonzo/creativeworldgen/compat/ModDataPacks.java development/creativeWorldgen/src/main/java/com/SaintAlfonzo/creativeworldgen/worldgen/donor development/creativeWorldgen/src/main/resources/META-INF/mods.toml development/creativeWorldgen/src/main/resources/creativeworldgen.mixins.json development/creativeWorldgen/src/main/resources/data/creativeworldgen/swaps development/creativeWorldgen/src/main/resources/kubejs_startup/creativeworldgen kubejs/data/creativeworldgen/kubejs/mobs kubejs/data/creativeworldgen/kubejs/worldgen
 # r1120fix (2026-11-20): the illager summon spot -30 75 30 gets its own forceload; the donor line is
 # `[farmers-donor] N files from Farmer's Structures 1.0.6 {...}` (logger creativeworldgen/farmers-donor), the old
 # "Farmer's Structures donor" / "FarmersDonor" words are not in it
@@ -259,6 +265,7 @@ reject (Unknown (item|block|block type|entity)|does not (have|accept)|Incorrect 
 @fails `UPSTREAM_DONORS` / `check_climate_reader` paths
 @from batches/r1103/sA_2.qb
 @reviewed 2026-11-20
+@code development/creativeWorldgen/build.gradle development/creativeWorldgen/src/main/java/com/SaintAlfonzo/creativeworldgen/CreativeWorldgen.java development/creativeWorldgen/src/main/java/com/SaintAlfonzo/creativeworldgen/WorldgenMixinPlugin.java development/creativeWorldgen/src/main/java/com/SaintAlfonzo/creativeworldgen/compat/ModDataPacks.java development/creativeWorldgen/src/main/resources/META-INF/mods.toml development/creativeWorldgen/src/main/resources/creativeworldgen.mixins.json development/creativeWorldgen/src/main/resources/data/creativeworldgen/swaps development/creativeWorldgen/src/main/resources/kubejs_startup/creativeworldgen kubejs/data/creativeworldgen/kubejs/worldgen kubejs/generation_scripts/worldgen/climate tools/build_deploy.py
 # 2026-12-02: the release gate (check_all --full) failed on unrelated checks and ended the dry run; this row reads only the payload checks
 shell cd "$INST" && CE_DEPLOY_SKIP_CHECKS=1 python3 tools/build_deploy.py --dry-run --mode install 2>&1 | tail -40; exit ${PIPESTATUS[0]}
 look no error on the Farmer's donor pin or check_climate_reader; the Worldgen script tree and data/moremooblooms reported dev-only (not in the payload)
@@ -271,6 +278,7 @@ look no error on the Farmer's donor pin or check_climate_reader; the Worldgen sc
 @from batches/r1103/sA_2.qb
 @boot 2
 @reviewed 2026-11-26
+@code development/creativeWorldgen/build.gradle development/creativeWorldgen/members/babymobs development/creativeWorldgen/src/main/java/com/SaintAlfonzo/creativeworldgen/CreativeWorldgen.java development/creativeWorldgen/src/main/java/com/SaintAlfonzo/creativeworldgen/WorldgenMixinPlugin.java development/creativeWorldgen/src/main/java/com/SaintAlfonzo/creativeworldgen/compat/ModDataPacks.java development/creativeWorldgen/src/main/java/com/SaintAlfonzo/creativeworldgen/mixin development/creativeWorldgen/src/main/java/com/SaintAlfonzo/creativeworldgen/worldgen/donor development/creativeWorldgen/src/main/resources/META-INF/mods.toml development/creativeWorldgen/src/main/resources/creativeworldgen.mixins.json development/creativeWorldgen/src/main/resources/data/creativeworldgen/swaps development/creativeWorldgen/src/main/resources/kubejs_startup/creativeworldgen kubejs/data/creativeworldgen/kubejs/mobs kubejs/data/creativeworldgen/kubejs/tags kubejs/data/creativeworldgen/kubejs/worldgen kubejs/generation_scripts/worldgen tools/build_deploy.py
 # r1118 R4 A1 (2026-11-18): boot 2 of SQ-CWG-08a (same world, current jars); SAH captured again; old names ceperf / ceplace -> cdevperf / cdevplace
 > data get entity @e[type=minecraft:marker,tag=sahome,limit=1] Pos
 capture SAH entity data: \[(-?\d+)\.\d+d, (-?\d+)\.\d+d, (-?\d+)\.\d+d\]

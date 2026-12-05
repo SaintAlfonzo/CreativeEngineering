@@ -1,0 +1,36 @@
+# Row writer C2 (plan_serious_fixes.md step R, 2026-12-04): Power Grid JEI. Not run.
+# Format: tools/scratch_query/qrows.py and qrun.py docstrings.
+
+@@section 1
+@@title CQ-PWG Power Grid JEI pages, 2026-12-04 ([power_grid.md](../../../../feature_writeup/power_grid.md) 20)
+@@date 2026-12-04
+@@reviewed 2026-12-04
+@@jars powergrid
+@@sources feature_writeup/power_grid.md
+@@code development/backportedPowerGrid/src/main/java/org/patryk3211/powergrid/compat/jei
+@@table
+## CQ-PWG-68 | JEI shows magnetization (andesite alloy) and the circuit pages; the item list has only ported items (PWG-30)
+@group client
+@commands JEI category `powergrid:magnetizing`, uses of andesite alloy, categories `powergrid:circuit_design` and `powergrid:circuit_assembly`; JEI search `@powergrid` (count, shot)
+@pass PWG-30: the Magnetizing page shows andesite alloy -> magnet (B7: not iron ingots) with its catalysts; the circuit design and assembly pages open; `jei_search "@powergrid"` returns items; LOOK the list has no missing-texture or unnamed (raw key) item, as power_grid.md 20 lists
+@fails page missing: `PowerGridJEI.registerCategories` (Create JEI category builder); iron ingot shown: `MagnetizingRecipe` data; stray items: the port's hide list in `PowerGridJEI`
+@jars powergrid
+@sources feature_writeup/power_grid.md
+@from feature_writeup/power_grid.md PWG-30
+@reviewed 2026-12-04
+do {"macro": "clean_shot"}
+do {"wait": "jei"}
+do {"screen": "jei_category:powergrid:magnetizing"}
+shot pwg30_magnetizing
+do {"screen": "jei_uses:create:andesite_alloy"}
+shot pwg30_andesite_alloy_uses
+do {"screen": "jei_category:powergrid:circuit_design"}
+shot pwg30_circuit_design
+do {"screen": "jei_category:powergrid:circuit_assembly"}
+shot pwg30_circuit_assembly
+do {"screen": "close"}
+do {"jei_search": "@powergrid", "expect": "n [1-9]\\d* "}
+shot pwg30_item_list
+do {"jei_search": ""}
+look PWG-30 as in the pass
+do {"macro": "clean_shot_end"}

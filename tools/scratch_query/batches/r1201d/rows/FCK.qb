@@ -7,7 +7,7 @@
 @@date 2026-11-07
 @@jars creativecommon creativedelight creativeworldgen powergrid
 @@sources feature_writeup/old_plans_need_execute/plan_farming_cooking_batch.md
-@@code development/creativeDelight/src/main/java/com/SaintAlfonzo/creativedelight development/creativeDelight/src/main/resources/kubejs_startup development/creativeDelight/src/main/resources/data development/creativeDelight/src/main/resources/creativedelight kubejs/data/creativedelight development/creativeDelight/members development/creativeBrewing/members/vinery/src development/creativeCommon/src/main/java/com/SaintAlfonzo/creativecommon/perf/IdleRandomTicks.java development/creativeCommon/src/main/java/com/SaintAlfonzo/creativecommon/perf/IdleTickRules.java development/creativeCommon/src/main/java/com/SaintAlfonzo/creativecommon/mixin/IdleRandomTickMixin.java development/creativeCommon/src/main/java/com/SaintAlfonzo/creativecommon/swap development/creativeCommon/src/main/resources/kubejs_startup/creativecommon development/creativeCompat/src/main/java/com/SaintAlfonzo/creativecompat/mixin/IwAzaleaFlowersPlaceMixin.java kubejs/data/creativecompat/kubejs/tags development/creativeCalendar/src/main/java/com/SaintAlfonzo/creativecalendar/seasons kubejs/data/creativecalendar/kubejs kubejs/generation_scripts/worldgen/crop_seasons.json kubejs/server_scripts/other kubejs/data/minecraft/worldgen kubejs/startup_scripts/removed kubejs/data/creativecompat/recipes/botanypots kubejs/data/creativeloot/kubejs/loot kubejs/generation_scripts/food kubejs/data/creativeengineering/kubejs config/creativedelight-common.toml#SoilTicks,cookware
+@@code config/creativedelight-common.toml#SoilTicks,cookware development/creativeBrewing/members/vinery/src/main development/creativeCommon/src/main/resources/kubejs_startup/creativecommon development/creativeDelight/members/delightful development/creativeDelight/members/display development/creativeDelight/members/farmers/src/main development/creativeDelight/members/fungi/src/main development/creativeDelight/members/golden development/creativeDelight/members/hearth/src/main development/creativeDelight/members/miners/src/main development/creativeDelight/members/rustic/src/main development/creativeDelight/members/veggies/src/main development/creativeDelight/members/vintage/src/main development/creativeDelight/src/main/java/com/SaintAlfonzo/creativedelight/campfire development/creativeDelight/src/main/java/com/SaintAlfonzo/creativedelight/client development/creativeDelight/src/main/java/com/SaintAlfonzo/creativedelight/compat/cookingforblockheads/rack development/creativeDelight/src/main/java/com/SaintAlfonzo/creativedelight/cooking development/creativeDelight/src/main/java/com/SaintAlfonzo/creativedelight/crops development/creativeDelight/src/main/java/com/SaintAlfonzo/creativedelight/mixin/farmersrespite development/creativeDelight/src/main/java/com/SaintAlfonzo/creativedelight/mixin/minecraft development/creativeDelight/src/main/java/com/SaintAlfonzo/creativedelight/mixin/quark development/creativeDelight/src/main/resources/data/creativedelight/swaps development/creativeDelight/src/main/resources/kubejs_startup/canned_goods development/creativeDelight/src/main/resources/kubejs_startup/corn_delight development/creativeDelight/src/main/resources/kubejs_startup/create development/creativeDelight/src/main/resources/kubejs_startup/delightful development/creativeDelight/src/main/resources/kubejs_startup/endersdelight development/creativeDelight/src/main/resources/kubejs_startup/ends_delight development/creativeDelight/src/main/resources/kubejs_startup/everycomp development/creativeDelight/src/main/resources/kubejs_startup/farmersdelight development/creativeDelight/src/main/resources/kubejs_startup/farmersrespite development/creativeDelight/src/main/resources/kubejs_startup/floralench development/creativeDelight/src/main/resources/kubejs_startup/fruitsdelight development/creativeDelight/src/main/resources/kubejs_startup/fungidelight development/creativeDelight/src/main/resources/kubejs_startup/hearthandharvest development/creativeDelight/src/main/resources/kubejs_startup/hostiledelight development/creativeDelight/src/main/resources/kubejs_startup/immersive_weathering development/creativeDelight/src/main/resources/kubejs_startup/immersiveengineering development/creativeDelight/src/main/resources/kubejs_startup/miners_delight development/creativeDelight/src/main/resources/kubejs_startup/moredelight development/creativeDelight/src/main/resources/kubejs_startup/neapolitan development/creativeDelight/src/main/resources/kubejs_startup/nethersdelight development/creativeDelight/src/main/resources/kubejs_startup/quark development/creativeDelight/src/main/resources/kubejs_startup/rusticdelight development/creativeDelight/src/main/resources/kubejs_startup/supplementaries development/creativeDelight/src/main/resources/kubejs_startup/twigs development/creativeDelight/src/main/resources/kubejs_startup/veggiesdelight development/creativeDelight/src/main/resources/kubejs_startup/vinery development/creativeDelight/src/main/resources/kubejs_startup/vintagedelight kubejs/data/creativecompat/recipes/botanypots/crop kubejs/data/creativedelight/kubejs/_worldgen kubejs/data/creativedelight/kubejs/canned_goods kubejs/data/creativedelight/kubejs/cookingforblockheads kubejs/data/creativedelight/kubejs/corn_delight kubejs/data/creativedelight/kubejs/create kubejs/data/creativedelight/kubejs/creativedelight kubejs/data/creativedelight/kubejs/delightful kubejs/data/creativedelight/kubejs/endersdelight kubejs/data/creativedelight/kubejs/ends_delight kubejs/data/creativedelight/kubejs/farmersdelight kubejs/data/creativedelight/kubejs/farmersrespite kubejs/data/creativedelight/kubejs/fruitsdelight kubejs/data/creativedelight/kubejs/fungidelight kubejs/data/creativedelight/kubejs/hearthandharvest kubejs/data/creativedelight/kubejs/hostiledelight kubejs/data/creativedelight/kubejs/immersive_weathering kubejs/data/creativedelight/kubejs/immersiveengineering kubejs/data/creativedelight/kubejs/miners_delight kubejs/data/creativedelight/kubejs/moredelight kubejs/data/creativedelight/kubejs/neapolitan kubejs/data/creativedelight/kubejs/nethersdelight kubejs/data/creativedelight/kubejs/quark kubejs/data/creativedelight/kubejs/rusticdelight kubejs/data/creativedelight/kubejs/supplementaries kubejs/data/creativedelight/kubejs/veggiesdelight kubejs/data/creativedelight/kubejs/vinery kubejs/data/creativedelight/kubejs/vintagedelight kubejs/data/creativedelight/worldgen kubejs/data/creativeengineering/kubejs/wood kubejs/data/minecraft/worldgen kubejs/server_scripts/other/botany_pots.js kubejs/server_scripts/other/misc_mods.js
 @@owns development/creativeDelight/src/main/java/com/SaintAlfonzo/creativedelight/CDConfig.java
 @@prep difficulty=normal spawn-animals=true spawn-npcs=true
 @@text
@@ -21,6 +21,7 @@
 @fails `crop_tags.js` not in the CD jar; `global.has(item.weeds)` false
 @reviewed 2026-11-16
 @from batches/r1113/c3_a1.qb
+@code config/creativedelight-common.toml development/creativeBrewing/members/vinery/src/main development/creativeDelight/src/main/java/com/SaintAlfonzo/creativedelight/client development/creativeDelight/src/main/resources/kubejs_startup/farmersdelight development/creativeDelight/src/main/resources/kubejs_startup/fruitsdelight development/creativeDelight/src/main/resources/kubejs_startup/immersive_weathering development/creativeDelight/src/main/resources/kubejs_startup/quark development/creativeDelight/src/main/resources/kubejs_startup/supplementaries development/creativeDelight/src/main/resources/kubejs_startup/vinery kubejs/data/creativedelight/kubejs/creativedelight kubejs/data/creativedelight/kubejs/farmersdelight kubejs/data/creativedelight/kubejs/fruitsdelight kubejs/data/creativedelight/kubejs/immersive_weathering kubejs/data/creativedelight/kubejs/quark kubejs/data/creativedelight/kubejs/supplementaries kubejs/data/creativedelight/kubejs/vinery kubejs/data/creativedelight/worldgen
 # self-contained since r1118 (rowfix-1, 2026-11-18): bot spawn from r1113 c3_a1 SQ-C3A-setup
 > forceload add 1000 1000 1480 1080
 > execute unless entity G run pbot spawn G 1000 -60 1000 minecraft:overworld survival
@@ -60,6 +61,7 @@ look the blacklist tag the row means may be the item or the block tag (both prin
 @pass `richSoilTicks = 10`, `fertileSoilTicks = 5`
 @fails old CD jar (defaults 20 / 10)
 @from batches/r1113/c3_a1.qb passed
+@code config/creativedelight-common.toml development/creativeBrewing/members/vinery/src/main development/creativeDelight/src/main/java/com/SaintAlfonzo/creativedelight/client development/creativeDelight/src/main/resources/kubejs_startup/farmersdelight development/creativeDelight/src/main/resources/kubejs_startup/fruitsdelight development/creativeDelight/src/main/resources/kubejs_startup/immersive_weathering development/creativeDelight/src/main/resources/kubejs_startup/supplementaries development/creativeDelight/src/main/resources/kubejs_startup/vinery kubejs/data/creativedelight/kubejs/farmersdelight kubejs/data/creativedelight/kubejs/fruitsdelight kubejs/data/creativedelight/kubejs/immersive_weathering kubejs/data/creativedelight/kubejs/supplementaries kubejs/data/creativedelight/kubejs/vinery kubejs/data/creativedelight/worldgen
 shell grep -A6 "dandelion_maturing" config/creativedelight-common.toml | grep -E "richSoilTicks|fertileSoilTicks"
 shell grep -qE "^\s*richSoilTicks = 10" config/creativedelight-common.toml && grep -qE "^\s*fertileSoilTicks = 5" config/creativedelight-common.toml
 
@@ -69,6 +71,7 @@ shell grep -qE "^\s*richSoilTicks = 10" config/creativedelight-common.toml && gr
 @pass bone broth x2 in the output (the recipe has 2 ingredients, under the pot's 4)
 @fails owner's report stands: find which recipe check rejects it (`CopperPotBlockEntity.getMatchingRecipe`)
 @from batches/r1113/c3_a1.qb
+@code config/creativedelight-common.toml development/creativeBrewing/members/vinery/src/main development/creativeDelight/members/miners/src/main development/creativeDelight/src/main/java/com/SaintAlfonzo/creativedelight/campfire development/creativeDelight/src/main/java/com/SaintAlfonzo/creativedelight/client development/creativeDelight/src/main/resources/kubejs_startup/farmersdelight development/creativeDelight/src/main/resources/kubejs_startup/fruitsdelight development/creativeDelight/src/main/resources/kubejs_startup/immersive_weathering development/creativeDelight/src/main/resources/kubejs_startup/miners_delight development/creativeDelight/src/main/resources/kubejs_startup/supplementaries development/creativeDelight/src/main/resources/kubejs_startup/vinery kubejs/data/creativedelight/kubejs/farmersdelight kubejs/data/creativedelight/kubejs/fruitsdelight kubejs/data/creativedelight/kubejs/immersive_weathering kubejs/data/creativedelight/kubejs/miners_delight kubejs/data/creativedelight/kubejs/supplementaries kubejs/data/creativedelight/kubejs/vinery kubejs/data/creativedelight/worldgen
 > setblock 1010 -60 1080 minecraft:campfire[lit=true]
 > setblock 1010 -59 1080 miners_delight:copper_pot
 > data merge block 1010 -59 1080 {Inventory:{Items:[{Slot:0b,id:"minecraft:bone",Count:1b},{Slot:1b,id:"minecraft:glow_lichen",Count:1b},{Slot:5b,id:"minecraft:bowl",Count:2b}]}}
@@ -85,6 +88,7 @@ look the second data get shows bone broth in the meal or output slot (row says x
 @fails old CD jar (can_types member script)
 @reviewed 2026-11-16
 @from batches/r1113/c3_a1.qb
+@code config/creativedelight-common.toml development/creativeBrewing/members/vinery/src/main development/creativeCommon/src/main/resources/kubejs_startup/creativecommon development/creativeDelight/members/delightful development/creativeDelight/members/fungi/src/main development/creativeDelight/members/hearth/src/main development/creativeDelight/members/miners/src/main development/creativeDelight/members/vintage/src/main development/creativeDelight/src/main/java/com/SaintAlfonzo/creativedelight/campfire development/creativeDelight/src/main/java/com/SaintAlfonzo/creativedelight/client development/creativeDelight/src/main/java/com/SaintAlfonzo/creativedelight/crops development/creativeDelight/src/main/java/com/SaintAlfonzo/creativedelight/mixin/farmersrespite development/creativeDelight/src/main/java/com/SaintAlfonzo/creativedelight/mixin/minecraft development/creativeDelight/src/main/java/com/SaintAlfonzo/creativedelight/mixin/quark development/creativeDelight/src/main/resources/data/creativedelight/swaps development/creativeDelight/src/main/resources/kubejs_startup/canned_goods development/creativeDelight/src/main/resources/kubejs_startup/corn_delight development/creativeDelight/src/main/resources/kubejs_startup/delightful development/creativeDelight/src/main/resources/kubejs_startup/farmersdelight development/creativeDelight/src/main/resources/kubejs_startup/farmersrespite development/creativeDelight/src/main/resources/kubejs_startup/floralench development/creativeDelight/src/main/resources/kubejs_startup/fruitsdelight development/creativeDelight/src/main/resources/kubejs_startup/fungidelight development/creativeDelight/src/main/resources/kubejs_startup/hearthandharvest development/creativeDelight/src/main/resources/kubejs_startup/immersive_weathering development/creativeDelight/src/main/resources/kubejs_startup/immersiveengineering development/creativeDelight/src/main/resources/kubejs_startup/miners_delight development/creativeDelight/src/main/resources/kubejs_startup/neapolitan development/creativeDelight/src/main/resources/kubejs_startup/nethersdelight development/creativeDelight/src/main/resources/kubejs_startup/quark development/creativeDelight/src/main/resources/kubejs_startup/supplementaries development/creativeDelight/src/main/resources/kubejs_startup/vinery development/creativeDelight/src/main/resources/kubejs_startup/vintagedelight kubejs/data/creativedelight/kubejs/_worldgen kubejs/data/creativedelight/kubejs/canned_goods kubejs/data/creativedelight/kubejs/corn_delight kubejs/data/creativedelight/kubejs/creativedelight kubejs/data/creativedelight/kubejs/delightful kubejs/data/creativedelight/kubejs/farmersdelight kubejs/data/creativedelight/kubejs/farmersrespite kubejs/data/creativedelight/kubejs/fruitsdelight kubejs/data/creativedelight/kubejs/fungidelight kubejs/data/creativedelight/kubejs/hearthandharvest kubejs/data/creativedelight/kubejs/immersive_weathering kubejs/data/creativedelight/kubejs/immersiveengineering kubejs/data/creativedelight/kubejs/miners_delight kubejs/data/creativedelight/kubejs/neapolitan kubejs/data/creativedelight/kubejs/nethersdelight kubejs/data/creativedelight/kubejs/quark kubejs/data/creativedelight/kubejs/supplementaries kubejs/data/creativedelight/kubejs/vinery kubejs/data/creativedelight/kubejs/vintagedelight kubejs/data/creativedelight/worldgen kubejs/data/minecraft/worldgen kubejs/server_scripts/other/misc_mods.js
 > cdevtest rdetail canned_oatmeal
 > cdevtest makes creativedelight:canned_oatmeal
 waitlog verb=makes item=creativedelight:canned_oatmeal n=\d+ 30
@@ -100,6 +104,7 @@ look two crafting recipes (plain and `_sugar`): 6 oatmeal; 3 oatmeal + sugar
 @fails old CD jar (0.01 loot table)
 @reviewed 2026-11-16
 @from batches/r1113/c3_a1.qb
+@code config/creativedelight-common.toml development/creativeBrewing/members/vinery/src/main development/creativeDelight/members/vintage/src/main development/creativeDelight/src/main/java/com/SaintAlfonzo/creativedelight/client development/creativeDelight/src/main/resources/kubejs_startup/farmersdelight development/creativeDelight/src/main/resources/kubejs_startup/fruitsdelight development/creativeDelight/src/main/resources/kubejs_startup/immersive_weathering development/creativeDelight/src/main/resources/kubejs_startup/supplementaries development/creativeDelight/src/main/resources/kubejs_startup/vinery development/creativeDelight/src/main/resources/kubejs_startup/vintagedelight kubejs/data/creativedelight/kubejs/farmersdelight kubejs/data/creativedelight/kubejs/fruitsdelight kubejs/data/creativedelight/kubejs/immersive_weathering kubejs/data/creativedelight/kubejs/supplementaries kubejs/data/creativedelight/kubejs/vinery kubejs/data/creativedelight/kubejs/vintagedelight kubejs/data/creativedelight/worldgen
 > setblock 1012 -61 1070 minecraft:farmland[moisture=7]
 > setblock 1012 -60 1070 vintagedelight:peanut_crop[age=7]
 > cdevtest loot 1012 -60 1070 rolls=20000
@@ -115,6 +120,7 @@ look magic peanut about 10 (0.05 %)
 @fails old Engineering jar
 @reviewed 2026-11-16
 @from batches/r1113/c3_a1.qb
+@code config/creativedelight-common.toml development/creativeBrewing/members/vinery/src/main development/creativeDelight/src/main/java/com/SaintAlfonzo/creativedelight/client development/creativeDelight/src/main/resources/kubejs_startup/farmersdelight development/creativeDelight/src/main/resources/kubejs_startup/fruitsdelight development/creativeDelight/src/main/resources/kubejs_startup/immersive_weathering development/creativeDelight/src/main/resources/kubejs_startup/supplementaries development/creativeDelight/src/main/resources/kubejs_startup/vinery kubejs/data/creativedelight/kubejs/farmersdelight kubejs/data/creativedelight/kubejs/fruitsdelight kubejs/data/creativedelight/kubejs/immersive_weathering kubejs/data/creativedelight/kubejs/supplementaries kubejs/data/creativedelight/kubejs/vinery kubejs/data/creativedelight/worldgen
 > cdevtest makes immersive_weathering:mulch_block
 > cdevtest rdetail fertile_soil_from_rich_soil_manual_only
 waitlog verb=rdetail text=fertile_soil_from_rich_soil_manual_only n=1 30
@@ -130,6 +136,7 @@ reject \[cdevtest\] .*done=0
 @fails JSON codec error (1.19.2 IntProvider shape); a mod's biome lists a different lichen feature
 @reviewed 2026-11-16
 @from batches/r1113/c3_b1.qb
+@code config/creativedelight-common.toml development/creativeBrewing/members/vinery/src/main development/creativeDelight/src/main/java/com/SaintAlfonzo/creativedelight/client development/creativeDelight/src/main/resources/kubejs_startup/farmersdelight development/creativeDelight/src/main/resources/kubejs_startup/fruitsdelight development/creativeDelight/src/main/resources/kubejs_startup/immersive_weathering development/creativeDelight/src/main/resources/kubejs_startup/supplementaries development/creativeDelight/src/main/resources/kubejs_startup/vinery kubejs/data/creativedelight/kubejs/farmersdelight kubejs/data/creativedelight/kubejs/fruitsdelight kubejs/data/creativedelight/kubejs/immersive_weathering kubejs/data/creativedelight/kubejs/supplementaries kubejs/data/creativedelight/kubejs/vinery kubejs/data/creativedelight/worldgen kubejs/data/minecraft/worldgen
 # 2026-12-02 r1203 bf2: the control boot (SQ-FCK-07c of a retired batch) never ran with it: the row makes the control world itself (same seed, the two pack files moved out)
 bootreject glow_lichen.*([Cc]odec|[Ee]rror|Failed)|Failed to parse.*glow_lichen
 > locate biome minecraft:plains
@@ -161,6 +168,7 @@ look RECORD the ratio line: documented about 3x or more (FL-15)
 @fails rule `requires` gate moved only the old files (`packs/worldgen/<mod>/` in the built CD jar)
 @reviewed 2026-11-16
 @from batches/r1113/c3_b1.qb
+@code config/creativedelight-common.toml development/creativeBrewing/members/vinery/src/main development/creativeDelight/members/delightful development/creativeDelight/src/main/java/com/SaintAlfonzo/creativedelight/client development/creativeDelight/src/main/resources/kubejs_startup/delightful development/creativeDelight/src/main/resources/kubejs_startup/farmersdelight development/creativeDelight/src/main/resources/kubejs_startup/fruitsdelight development/creativeDelight/src/main/resources/kubejs_startup/immersive_weathering development/creativeDelight/src/main/resources/kubejs_startup/supplementaries development/creativeDelight/src/main/resources/kubejs_startup/vinery kubejs/data/creativedelight/kubejs/_worldgen kubejs/data/creativedelight/kubejs/delightful kubejs/data/creativedelight/kubejs/farmersdelight kubejs/data/creativedelight/kubejs/fruitsdelight kubejs/data/creativedelight/kubejs/immersive_weathering kubejs/data/creativedelight/kubejs/supplementaries kubejs/data/creativedelight/kubejs/vinery kubejs/data/creativedelight/worldgen
 # 2026-12-02 r1203 bf2: the control boot (SQ-FCK-08c of a retired batch) never ran with it: the row makes the control world itself (same seed, the two _common features taken out of the rules); desert and badlands, 256 chunks each
 shell n=$(grep -oE "(hamimelon|mini_cantaloupe)_common" kubejs/data/creativedelight/kubejs/_worldgen/wild_crops.json | sort -u | wc -l); echo "common features $n"; [ "$n" = 2 ]
 > locate biome minecraft:desert
@@ -205,6 +213,7 @@ look RECORD the ratio line: documented about 2.5x (CR-111); the counts are small
 @fails item_dict not rebuilt in Common; feast block key wrong in `gen_can_types.py`
 @from batches/r1113/fix_c3a1.qb
 @reviewed 2026-11-28
+@code config/creativedelight-common.toml development/creativeBrewing/members/vinery/src/main development/creativeDelight/src/main/java/com/SaintAlfonzo/creativedelight/client development/creativeDelight/src/main/resources/data/creativedelight/swaps development/creativeDelight/src/main/resources/kubejs_startup/canned_goods development/creativeDelight/src/main/resources/kubejs_startup/farmersdelight development/creativeDelight/src/main/resources/kubejs_startup/fruitsdelight development/creativeDelight/src/main/resources/kubejs_startup/immersive_weathering development/creativeDelight/src/main/resources/kubejs_startup/supplementaries development/creativeDelight/src/main/resources/kubejs_startup/vinery kubejs/data/creativedelight/kubejs/canned_goods kubejs/data/creativedelight/kubejs/farmersdelight kubejs/data/creativedelight/kubejs/fruitsdelight kubejs/data/creativedelight/kubejs/immersive_weathering kubejs/data/creativedelight/kubejs/supplementaries kubejs/data/creativedelight/kubejs/vinery kubejs/data/creativedelight/worldgen
 shell grep -h "\[cans\] registered" logs/kubejs/startup.log | cut -c1-200
 > cdevtest makes creativedelight:canned_pizza
 > cdevtest rdetail creativedelight:shapeless/canned_pizza
@@ -262,6 +271,7 @@ look 19 `verb=makes ... n=1` lines (the legendary and mythical roll medley cans 
 @fails tag nesting through `global.tags` not expanded
 @reviewed 2026-11-16
 @from batches/r1113/c3_a1.qb
+@code config/creativedelight-common.toml development/creativeBrewing/members/vinery/src/main development/creativeDelight/src/main/java/com/SaintAlfonzo/creativedelight/client development/creativeDelight/src/main/resources/kubejs_startup/farmersdelight development/creativeDelight/src/main/resources/kubejs_startup/fruitsdelight development/creativeDelight/src/main/resources/kubejs_startup/immersive_weathering development/creativeDelight/src/main/resources/kubejs_startup/supplementaries development/creativeDelight/src/main/resources/kubejs_startup/vinery kubejs/data/creativedelight/kubejs/farmersdelight kubejs/data/creativedelight/kubejs/fruitsdelight kubejs/data/creativedelight/kubejs/immersive_weathering kubejs/data/creativedelight/kubejs/supplementaries kubejs/data/creativedelight/kubejs/vinery kubejs/data/creativedelight/worldgen
 # self-contained since r1118 (rowfix-1, 2026-11-18): bot spawn from r1113 c3_a1 SQ-C3A-setup
 > forceload add 1000 1000 1480 1080
 > execute unless entity G run pbot spawn G 1000 -60 1000 minecraft:overworld survival
@@ -289,6 +299,7 @@ reject \[cdevtest\] .*done=0
 @pass Amount drops by what the can took, then rises again (refill)
 @fails the can does not drain the well: `farming/crops #30` back to Bug
 @from batches/r1113/fix_c3a1.qb
+@code config/creativedelight-common.toml development/creativeBrewing/members/vinery/src/main development/creativeDelight/members/hearth/src/main development/creativeDelight/src/main/java/com/SaintAlfonzo/creativedelight/client development/creativeDelight/src/main/resources/kubejs_startup/farmersdelight development/creativeDelight/src/main/resources/kubejs_startup/fruitsdelight development/creativeDelight/src/main/resources/kubejs_startup/hearthandharvest development/creativeDelight/src/main/resources/kubejs_startup/immersive_weathering development/creativeDelight/src/main/resources/kubejs_startup/supplementaries development/creativeDelight/src/main/resources/kubejs_startup/vinery kubejs/data/creativedelight/kubejs/farmersdelight kubejs/data/creativedelight/kubejs/fruitsdelight kubejs/data/creativedelight/kubejs/hearthandharvest kubejs/data/creativedelight/kubejs/immersive_weathering kubejs/data/creativedelight/kubejs/supplementaries kubejs/data/creativedelight/kubejs/vinery kubejs/data/creativedelight/worldgen
 # self-contained since r1118 (rowfix-1, 2026-11-18): bot spawn from r1113 c3_a1 SQ-C3A-setup
 > forceload add 1000 1000 1480 1080
 > execute unless entity G run pbot spawn G 1000 -60 1000 minecraft:overworld survival
@@ -317,6 +328,7 @@ look Amount falls by 1000 after the use (FillTick not wrapped between the two re
 @fails `BeehiveHoneycombMixin` not applied (Creative Delight's `mixin/minecraft/` since the wave 2 carve, 2026-11-24; latest.log, `m_49600_`)
 @reviewed 2026-11-16
 @from batches/r1113/c3_a1.qb passed
+@code config/creativedelight-common.toml development/creativeBrewing/members/vinery/src/main development/creativeDelight/src/main/java/com/SaintAlfonzo/creativedelight/client development/creativeDelight/src/main/java/com/SaintAlfonzo/creativedelight/mixin/minecraft development/creativeDelight/src/main/resources/kubejs_startup/farmersdelight development/creativeDelight/src/main/resources/kubejs_startup/fruitsdelight development/creativeDelight/src/main/resources/kubejs_startup/immersive_weathering development/creativeDelight/src/main/resources/kubejs_startup/supplementaries development/creativeDelight/src/main/resources/kubejs_startup/vinery kubejs/data/creativedelight/kubejs/farmersdelight kubejs/data/creativedelight/kubejs/fruitsdelight kubejs/data/creativedelight/kubejs/immersive_weathering kubejs/data/creativedelight/kubejs/supplementaries kubejs/data/creativedelight/kubejs/vinery kubejs/data/creativedelight/worldgen
 # self-contained since r1118 (rowfix-1, 2026-11-18): bot spawn from r1113 c3_a1 SQ-C3A-setup
 > forceload add 1000 1000 1480 1080
 > execute unless entity G run pbot spawn G 1000 -60 1000 minecraft:overworld survival
@@ -339,6 +351,7 @@ reject \[cdevtest\] .*done=0
 @fails dispenser path not through `dropHoneycomb`; config not read live
 @reviewed 2026-11-16
 @from batches/r1113/fix_c3a1.qb
+@code config/creativedelight-common.toml development/creativeBrewing/members/vinery/src/main development/creativeDelight/src/main/java/com/SaintAlfonzo/creativedelight/client development/creativeDelight/src/main/resources/kubejs_startup/farmersdelight development/creativeDelight/src/main/resources/kubejs_startup/fruitsdelight development/creativeDelight/src/main/resources/kubejs_startup/immersive_weathering development/creativeDelight/src/main/resources/kubejs_startup/supplementaries development/creativeDelight/src/main/resources/kubejs_startup/vinery kubejs/data/creativedelight/kubejs/farmersdelight kubejs/data/creativedelight/kubejs/fruitsdelight kubejs/data/creativedelight/kubejs/immersive_weathering kubejs/data/creativedelight/kubejs/supplementaries kubejs/data/creativedelight/kubejs/vinery kubejs/data/creativedelight/worldgen
 > setblock 1050 -60 1080 minecraft:dispenser[facing=east]{Items:[{Slot:0b,id:"minecraft:shears",Count:1b}]}
 > setblock 1051 -60 1080 minecraft:bee_nest[honey_level=5,facing=north]
 > setblock 1050 -60 1081 minecraft:redstone_block
@@ -373,6 +386,7 @@ look the latest.log reload count is >= 1 (the watcher saw the edit); honeycomb:6
 @fails `WaterOnSoil` not registered; event canceled too late
 @from batches/r1113/c3_a1.qb passed
 @reviewed 2026-11-26
+@code config/creativedelight-common.toml development/creativeBrewing/members/vinery/src/main development/creativeDelight/src/main/java/com/SaintAlfonzo/creativedelight/client development/creativeDelight/src/main/java/com/SaintAlfonzo/creativedelight/crops development/creativeDelight/src/main/resources/kubejs_startup/farmersdelight development/creativeDelight/src/main/resources/kubejs_startup/fruitsdelight development/creativeDelight/src/main/resources/kubejs_startup/immersive_weathering development/creativeDelight/src/main/resources/kubejs_startup/supplementaries development/creativeDelight/src/main/resources/kubejs_startup/vinery kubejs/data/creativedelight/kubejs/farmersdelight kubejs/data/creativedelight/kubejs/fruitsdelight kubejs/data/creativedelight/kubejs/immersive_weathering kubejs/data/creativedelight/kubejs/supplementaries kubejs/data/creativedelight/kubejs/vinery kubejs/data/creativedelight/worldgen
 # self-contained since r1118 (rowfix-1, 2026-11-18): bot spawn from r1113 c3_a1 SQ-C3A-setup
 > forceload add 1000 1000 1480 1080
 > execute unless entity G run pbot spawn G 1000 -60 1000 minecraft:overworld survival
@@ -420,6 +434,7 @@ reject \[cdevtest\] .*done=0
 @fails bottle check wrong; Quark harvest ran first
 @reviewed 2026-11-16
 @from batches/r1113/c3_a1.qb
+@code config/creativedelight-common.toml development/creativeBrewing/members/vinery/src/main development/creativeCommon/src/main/resources/kubejs_startup/creativecommon development/creativeDelight/members/delightful development/creativeDelight/members/fungi/src/main development/creativeDelight/members/hearth/src/main development/creativeDelight/members/miners/src/main development/creativeDelight/members/vintage/src/main development/creativeDelight/src/main/java/com/SaintAlfonzo/creativedelight/campfire development/creativeDelight/src/main/java/com/SaintAlfonzo/creativedelight/client development/creativeDelight/src/main/java/com/SaintAlfonzo/creativedelight/crops development/creativeDelight/src/main/java/com/SaintAlfonzo/creativedelight/mixin/farmersrespite development/creativeDelight/src/main/java/com/SaintAlfonzo/creativedelight/mixin/minecraft development/creativeDelight/src/main/java/com/SaintAlfonzo/creativedelight/mixin/quark development/creativeDelight/src/main/resources/data/creativedelight/swaps development/creativeDelight/src/main/resources/kubejs_startup/canned_goods development/creativeDelight/src/main/resources/kubejs_startup/corn_delight development/creativeDelight/src/main/resources/kubejs_startup/delightful development/creativeDelight/src/main/resources/kubejs_startup/farmersdelight development/creativeDelight/src/main/resources/kubejs_startup/farmersrespite development/creativeDelight/src/main/resources/kubejs_startup/floralench development/creativeDelight/src/main/resources/kubejs_startup/fruitsdelight development/creativeDelight/src/main/resources/kubejs_startup/fungidelight development/creativeDelight/src/main/resources/kubejs_startup/hearthandharvest development/creativeDelight/src/main/resources/kubejs_startup/immersive_weathering development/creativeDelight/src/main/resources/kubejs_startup/immersiveengineering development/creativeDelight/src/main/resources/kubejs_startup/miners_delight development/creativeDelight/src/main/resources/kubejs_startup/neapolitan development/creativeDelight/src/main/resources/kubejs_startup/nethersdelight development/creativeDelight/src/main/resources/kubejs_startup/quark development/creativeDelight/src/main/resources/kubejs_startup/supplementaries development/creativeDelight/src/main/resources/kubejs_startup/vinery development/creativeDelight/src/main/resources/kubejs_startup/vintagedelight kubejs/data/creativedelight/kubejs/_worldgen kubejs/data/creativedelight/kubejs/canned_goods kubejs/data/creativedelight/kubejs/corn_delight kubejs/data/creativedelight/kubejs/creativedelight kubejs/data/creativedelight/kubejs/delightful kubejs/data/creativedelight/kubejs/farmersdelight kubejs/data/creativedelight/kubejs/farmersrespite kubejs/data/creativedelight/kubejs/fruitsdelight kubejs/data/creativedelight/kubejs/fungidelight kubejs/data/creativedelight/kubejs/hearthandharvest kubejs/data/creativedelight/kubejs/immersive_weathering kubejs/data/creativedelight/kubejs/immersiveengineering kubejs/data/creativedelight/kubejs/miners_delight kubejs/data/creativedelight/kubejs/neapolitan kubejs/data/creativedelight/kubejs/nethersdelight kubejs/data/creativedelight/kubejs/quark kubejs/data/creativedelight/kubejs/supplementaries kubejs/data/creativedelight/kubejs/vinery kubejs/data/creativedelight/kubejs/vintagedelight kubejs/data/creativedelight/worldgen kubejs/data/minecraft/worldgen kubejs/server_scripts/other/misc_mods.js
 # self-contained since r1118 (rowfix-1, 2026-11-18): bot spawn from r1113 c3_a1 SQ-C3A-setup
 > forceload add 1000 1000 1480 1080
 > execute unless entity G run pbot spawn G 1000 -60 1000 minecraft:overworld survival
@@ -457,6 +472,7 @@ reject \[cdevtest\] .*done=0
 @fails sneak not respected
 @reviewed 2026-11-16
 @from batches/r1113/fix_c3a1.qb
+@code config/creativedelight-common.toml development/creativeBrewing/members/vinery/src/main development/creativeCommon/src/main/resources/kubejs_startup/creativecommon development/creativeDelight/members/delightful development/creativeDelight/members/fungi/src/main development/creativeDelight/members/hearth/src/main development/creativeDelight/members/miners/src/main development/creativeDelight/members/vintage/src/main development/creativeDelight/src/main/java/com/SaintAlfonzo/creativedelight/campfire development/creativeDelight/src/main/java/com/SaintAlfonzo/creativedelight/client development/creativeDelight/src/main/java/com/SaintAlfonzo/creativedelight/crops development/creativeDelight/src/main/java/com/SaintAlfonzo/creativedelight/mixin/farmersrespite development/creativeDelight/src/main/java/com/SaintAlfonzo/creativedelight/mixin/minecraft development/creativeDelight/src/main/java/com/SaintAlfonzo/creativedelight/mixin/quark development/creativeDelight/src/main/resources/data/creativedelight/swaps development/creativeDelight/src/main/resources/kubejs_startup/canned_goods development/creativeDelight/src/main/resources/kubejs_startup/corn_delight development/creativeDelight/src/main/resources/kubejs_startup/delightful development/creativeDelight/src/main/resources/kubejs_startup/farmersdelight development/creativeDelight/src/main/resources/kubejs_startup/farmersrespite development/creativeDelight/src/main/resources/kubejs_startup/floralench development/creativeDelight/src/main/resources/kubejs_startup/fruitsdelight development/creativeDelight/src/main/resources/kubejs_startup/fungidelight development/creativeDelight/src/main/resources/kubejs_startup/hearthandharvest development/creativeDelight/src/main/resources/kubejs_startup/immersive_weathering development/creativeDelight/src/main/resources/kubejs_startup/immersiveengineering development/creativeDelight/src/main/resources/kubejs_startup/miners_delight development/creativeDelight/src/main/resources/kubejs_startup/neapolitan development/creativeDelight/src/main/resources/kubejs_startup/nethersdelight development/creativeDelight/src/main/resources/kubejs_startup/quark development/creativeDelight/src/main/resources/kubejs_startup/supplementaries development/creativeDelight/src/main/resources/kubejs_startup/vinery development/creativeDelight/src/main/resources/kubejs_startup/vintagedelight kubejs/data/creativedelight/kubejs/_worldgen kubejs/data/creativedelight/kubejs/canned_goods kubejs/data/creativedelight/kubejs/corn_delight kubejs/data/creativedelight/kubejs/creativedelight kubejs/data/creativedelight/kubejs/delightful kubejs/data/creativedelight/kubejs/farmersdelight kubejs/data/creativedelight/kubejs/farmersrespite kubejs/data/creativedelight/kubejs/fruitsdelight kubejs/data/creativedelight/kubejs/fungidelight kubejs/data/creativedelight/kubejs/hearthandharvest kubejs/data/creativedelight/kubejs/immersive_weathering kubejs/data/creativedelight/kubejs/immersiveengineering kubejs/data/creativedelight/kubejs/miners_delight kubejs/data/creativedelight/kubejs/neapolitan kubejs/data/creativedelight/kubejs/nethersdelight kubejs/data/creativedelight/kubejs/quark kubejs/data/creativedelight/kubejs/supplementaries kubejs/data/creativedelight/kubejs/vinery kubejs/data/creativedelight/kubejs/vintagedelight kubejs/data/creativedelight/worldgen kubejs/data/minecraft/worldgen kubejs/server_scripts/other/misc_mods.js
 > fill 1028 -61 1032 1028 -61 1032 minecraft:farmland[moisture=0]
 > pbot spawn W 1028.5 -60 1032.5 minecraft:overworld survival
 sleep 2
@@ -483,6 +499,7 @@ look `pbot use` PASS, farmland moisture 0 both times, water source above after t
 @fails `TeaBushSoilMixin` not applied
 @reviewed 2026-11-16
 @from batches/r1113/c3_a1.qb
+@code config/creativedelight-common.toml development/creativeBrewing/members/vinery/src/main development/creativeDelight/src/main/java/com/SaintAlfonzo/creativedelight/client development/creativeDelight/src/main/java/com/SaintAlfonzo/creativedelight/mixin/farmersrespite development/creativeDelight/src/main/resources/kubejs_startup/farmersdelight development/creativeDelight/src/main/resources/kubejs_startup/farmersrespite development/creativeDelight/src/main/resources/kubejs_startup/fruitsdelight development/creativeDelight/src/main/resources/kubejs_startup/immersive_weathering development/creativeDelight/src/main/resources/kubejs_startup/supplementaries development/creativeDelight/src/main/resources/kubejs_startup/vinery kubejs/data/creativedelight/kubejs/farmersdelight kubejs/data/creativedelight/kubejs/farmersrespite kubejs/data/creativedelight/kubejs/fruitsdelight kubejs/data/creativedelight/kubejs/immersive_weathering kubejs/data/creativedelight/kubejs/supplementaries kubejs/data/creativedelight/kubejs/vinery kubejs/data/creativedelight/worldgen
 # self-contained since r1118 (rowfix-1, 2026-11-18): bot spawn from r1113 c3_a1 SQ-C3A-setup
 > forceload add 1000 1000 1480 1080
 > execute unless entity G run pbot spawn G 1000 -60 1000 minecraft:overworld survival
@@ -518,6 +535,7 @@ look if tea_bush has no age=2 the setblock fails (log says so): BATCH-FAULT, rer
 @fails tag `creativeengineering:crops/harvest_from_bottom` empty; `QuarkTopHalfHarvestMixin` not applied
 @reviewed 2026-11-16
 @from batches/r1113/c3_a1.qb
+@code config/creativedelight-common.toml development/creativeBrewing/members/vinery/src/main development/creativeDelight/src/main/java/com/SaintAlfonzo/creativedelight/client development/creativeDelight/src/main/java/com/SaintAlfonzo/creativedelight/mixin/quark development/creativeDelight/src/main/resources/kubejs_startup/corn_delight development/creativeDelight/src/main/resources/kubejs_startup/farmersdelight development/creativeDelight/src/main/resources/kubejs_startup/fruitsdelight development/creativeDelight/src/main/resources/kubejs_startup/immersive_weathering development/creativeDelight/src/main/resources/kubejs_startup/supplementaries development/creativeDelight/src/main/resources/kubejs_startup/vinery kubejs/data/creativedelight/kubejs/corn_delight kubejs/data/creativedelight/kubejs/farmersdelight kubejs/data/creativedelight/kubejs/fruitsdelight kubejs/data/creativedelight/kubejs/immersive_weathering kubejs/data/creativedelight/kubejs/supplementaries kubejs/data/creativedelight/kubejs/vinery kubejs/data/creativedelight/worldgen
 # self-contained since r1118 (rowfix-1, 2026-11-18): bot spawn from r1113 c3_a1 SQ-C3A-setup
 > forceload add 1000 1000 1480 1080
 > execute unless entity G run pbot spawn G 1000 -60 1000 minecraft:overworld survival
@@ -568,6 +586,7 @@ reject \[cdevtest\] .*done=0
 @fails stopped row ticks: Common jar without `IdleRandomTickMixin` or `[perf] idleRandomTicks` off; fewer than 35 rules: a block id or property renamed (the skipped line names it); growing row below 7: one of them never random-ticked (the audit's unconfirmed "flag" rows), note which in random_tick_audit.md
 @jars creativecommon
 @reviewed 2026-11-26
+@code config/creativedelight-common.toml development/creativeBrewing/members/vinery/src/main development/creativeDelight/members/fungi/src/main development/creativeDelight/src/main/java/com/SaintAlfonzo/creativedelight/client development/creativeDelight/src/main/resources/kubejs_startup/farmersdelight development/creativeDelight/src/main/resources/kubejs_startup/floralench development/creativeDelight/src/main/resources/kubejs_startup/fruitsdelight development/creativeDelight/src/main/resources/kubejs_startup/fungidelight development/creativeDelight/src/main/resources/kubejs_startup/immersive_weathering development/creativeDelight/src/main/resources/kubejs_startup/immersiveengineering development/creativeDelight/src/main/resources/kubejs_startup/neapolitan development/creativeDelight/src/main/resources/kubejs_startup/nethersdelight development/creativeDelight/src/main/resources/kubejs_startup/supplementaries development/creativeDelight/src/main/resources/kubejs_startup/vinery kubejs/data/creativedelight/kubejs/farmersdelight kubejs/data/creativedelight/kubejs/fruitsdelight kubejs/data/creativedelight/kubejs/fungidelight kubejs/data/creativedelight/kubejs/immersive_weathering kubejs/data/creativedelight/kubejs/immersiveengineering kubejs/data/creativedelight/kubejs/neapolitan kubejs/data/creativedelight/kubejs/nethersdelight kubejs/data/creativedelight/kubejs/supplementaries kubejs/data/creativedelight/kubejs/vinery kubejs/data/creativedelight/worldgen
 shell grep -h "\[perf\] idle random ticks\|idleRandomTickRules: skipped" logs/latest.log | cut -c1-300
 # 35 rules on 33 blocks: redeco stone_lantern and deepslate_lantern carry two rules each (IdleTickRules defaults, rule 11)
 # 2026-11-26 (writer-3): the treated-stick rule is Creative Delight's (addModRule, own log line "1 rules ... creativedelight=1") since
@@ -645,6 +664,7 @@ look the two randomtick lines come in command order: the first (stopped row) mus
 @fails rope stays: the +wake_above line missing from `idleRandomTickRules` or the updateShape hook not applied; picked vine `block_ticks=0`: the rule matches below age 3 (`age=max` lost)
 @jars creativecommon
 @reviewed 2026-11-26
+@code config/creativedelight-common.toml development/creativeBrewing/members/vinery/src/main development/creativeDelight/src/main/java/com/SaintAlfonzo/creativedelight/client development/creativeDelight/src/main/resources/kubejs_startup/farmersdelight development/creativeDelight/src/main/resources/kubejs_startup/fruitsdelight development/creativeDelight/src/main/resources/kubejs_startup/immersive_weathering development/creativeDelight/src/main/resources/kubejs_startup/supplementaries development/creativeDelight/src/main/resources/kubejs_startup/vinery kubejs/data/creativedelight/kubejs/farmersdelight kubejs/data/creativedelight/kubejs/fruitsdelight kubejs/data/creativedelight/kubejs/immersive_weathering kubejs/data/creativedelight/kubejs/supplementaries kubejs/data/creativedelight/kubejs/vinery kubejs/data/creativedelight/worldgen
 > time set noon
 # forceload (r1120fix, 2026-11-20): r1120nv batch fault, the row area was not loaded
 > forceload add 1246 1196 1258 1204
@@ -688,6 +708,7 @@ look a climb is 30% per try: 10 tries miss about 3 runs in 100; a rope still the
 @jars creativedelight powergrid
 @reviewed 2026-11-16
 @from batches/r1115/p3_a1b.qb
+@code development/creativeDelight/src/main/resources/kubejs_startup/quark kubejs/data/creativedelight/kubejs/quark kubejs/data/creativedelight/worldgen
 # self-contained since r1118 (rowfix-1, 2026-11-18): bot spawn from r1115 p3_a1 P3-00
 > forceload add 1984 1984 2143 2143
 > execute unless entity m3 run pbot spawn m3 2060 -60 2060 minecraft:overworld survival
@@ -725,6 +746,7 @@ reject \[cdevtest\] .*done=0
 @jars creativedelight powergrid
 @reviewed 2026-11-16
 @from batches/r1113/c3_a1.qb
+@code development/creativeDelight/src/main/java/com/SaintAlfonzo/creativedelight/compat/cookingforblockheads/rack development/creativeDelight/src/main/resources/kubejs_startup/everycomp development/creativeDelight/src/main/resources/kubejs_startup/quark kubejs/data/creativedelight/kubejs/cookingforblockheads kubejs/data/creativedelight/kubejs/quark
 # self-contained since r1118 (rowfix-1, 2026-11-18): bot spawn from r1113 c3_a1 SQ-C3A-setup
 > forceload add 1000 1000 1480 1080
 > execute unless entity G run pbot spawn G 1000 -60 1000 minecraft:overworld survival
@@ -756,6 +778,7 @@ look if the rack does not place on a wall face, retry is a batch fault (rack wan
 @jars creativedelight powergrid
 @reviewed 2026-11-16
 @from batches/r1113/fix_c3a1.qb
+@code development/creativeDelight/src/main/resources/kubejs_startup/immersive_weathering development/creativeDelight/src/main/resources/kubejs_startup/quark kubejs/data/creativedelight/kubejs/immersive_weathering kubejs/data/creativedelight/kubejs/quark kubejs/data/creativeengineering/kubejs/wood
 > cdevtest rdetail azalea_log_to
 waitlog verb=rdetail text=azalea_log_to n=\d+ 30
 expect verb=rdetail id=\S*azalea_log_to\S* part=results value=\S*immersive_weathering:quark/azalea_bark
@@ -770,6 +793,7 @@ look the line for the quark:azalea_log input (not the hollow log) lists the stri
 @jars creativecommon creativedelight
 @reviewed 2026-11-16
 @from batches/r1113/fix_c3a1.qb
+@code development/creativeDelight/members/rustic/src/main development/creativeDelight/src/main/java/com/SaintAlfonzo/creativedelight/mixin/farmersrespite development/creativeDelight/src/main/resources/kubejs_startup/farmersrespite development/creativeDelight/src/main/resources/kubejs_startup/rusticdelight kubejs/data/creativedelight/kubejs/farmersrespite kubejs/data/creativedelight/kubejs/rusticdelight
 > fill 1000 -61 1040 1004 -61 1040 minecraft:basalt
 > setblock 1002 -60 1040 farmersrespite:coffee_bush[half=lower]
 > setblock 1002 -59 1040 farmersrespite:coffee_bush[half=upper]
@@ -798,6 +822,7 @@ look the randomtick box is the bush only (the wheat stays age 3); items: Rustic 
 @jars creativecommon creativedelight
 @reviewed 2026-11-20
 @from batches/r1113/c3_a1.qb
+@code development/creativeCommon/src/main/resources/kubejs_startup/creativecommon development/creativeDelight/src/main/resources/kubejs_startup/create development/creativeDelight/src/main/resources/kubejs_startup/immersive_weathering development/creativeDelight/src/main/resources/kubejs_startup/twigs kubejs/data/creativedelight/kubejs/create kubejs/data/creativedelight/kubejs/immersive_weathering
 # self-contained since r1118 (rowfix-1, 2026-11-18): bot spawn from r1113 c3_a1 SQ-C3A-setup
 > forceload add 1000 1000 1480 1080
 > execute unless entity G run pbot spawn G 1000 -60 1000 minecraft:overworld survival
@@ -826,6 +851,7 @@ look the IW-flowers makes list holds Twigs' flowering-azalea recipes
 @jars creativecommon creativedelight
 @reviewed 2026-11-21
 @from batches/r1113/c3_a1.qb
+@code development/creativeDelight/src/main/resources/kubejs_startup/supplementaries kubejs/data/creativedelight/kubejs/supplementaries kubejs/server_scripts/other/misc_mods.js
 > cdevtest uses supplementaries:flax
 > cdevtest uses supplementaries:flax_seeds
 > cdevtest uses supplementaries:flax_block
@@ -863,6 +889,7 @@ look sack: one recipe, wheat + string (rdetail ingredients line). If the bunker 
 @fails installed Common lacks `scaleRecipeInt`; KubeJS json write-back on `botanypots:crop`
 @reviewed 2026-11-23
 @from batches/r1113/c3_a1.qb
+@code development/creativeBrewing/members/vinery/src/main development/creativeCommon/src/main/resources/kubejs_startup/creativecommon development/creativeDelight/members/display development/creativeDelight/members/fungi/src/main development/creativeDelight/members/veggies/src/main development/creativeDelight/src/main/java/com/SaintAlfonzo/creativedelight/client development/creativeDelight/src/main/resources/kubejs_startup/endersdelight development/creativeDelight/src/main/resources/kubejs_startup/ends_delight development/creativeDelight/src/main/resources/kubejs_startup/farmersdelight development/creativeDelight/src/main/resources/kubejs_startup/fruitsdelight development/creativeDelight/src/main/resources/kubejs_startup/fungidelight development/creativeDelight/src/main/resources/kubejs_startup/veggiesdelight development/creativeDelight/src/main/resources/kubejs_startup/vinery kubejs/data/creativecompat/recipes/botanypots/crop kubejs/data/creativedelight/kubejs/endersdelight kubejs/data/creativedelight/kubejs/ends_delight kubejs/data/creativedelight/kubejs/farmersdelight kubejs/data/creativedelight/kubejs/fruitsdelight kubejs/data/creativedelight/kubejs/fungidelight kubejs/data/creativedelight/kubejs/veggiesdelight kubejs/data/creativedelight/kubejs/vinery kubejs/server_scripts/other/botany_pots.js
 kjsexpect \[botany_pots\] growthTicks scaled on \d+ pot crops \(\d+ flowers x2, the rest x8\); pot fertilizers removed
 kjsreject scaleRecipeInt missing
 shell grep -h "\[botany_pots\]" logs/kubejs/server.log | cut -c1-200
@@ -874,6 +901,7 @@ look count near 212 with 49 flowers (175 crops on 2026-11-12, 212 on 2026-11-23:
 @pass growthTicks 9600, 2400, 9600
 @fails flower set or wild-crop exclusion wrong (`botany_pots.js`)
 @from batches/r1113/c3_a1.qb passed
+@code development/creativeCommon/src/main/resources/kubejs_startup/creativecommon development/creativeDelight/members/display development/creativeDelight/src/main/java/com/SaintAlfonzo/creativedelight/client development/creativeDelight/src/main/resources/kubejs_startup/farmersdelight kubejs/data/creativecompat/recipes/botanypots/crop kubejs/data/creativedelight/kubejs/farmersdelight kubejs/server_scripts/other/botany_pots.js
 > zc3 pot botanypots:minecraft/crop/wheat
 > zc3 pot botanypots:minecraft/crop/poppy
 > zc3 pot botanypots:farmersdelight/crop/wild_tomatoes
@@ -889,6 +917,7 @@ expect pot botanypots:farmersdelight/crop/wild_tomatoes: growthTicks 9600\b
 @fails `R.remove({type:'botanypots:fertilizer'})` did not match
 @from batches/r1113/fix_c3a1.qb
 @reviewed 2026-11-16
+@code development/creativeCommon/src/main/resources/kubejs_startup/creativecommon development/creativeDelight/members/display development/creativeDelight/src/main/java/com/SaintAlfonzo/creativedelight/client development/creativeDelight/src/main/resources/kubejs_startup/farmersdelight kubejs/data/creativecompat/recipes/botanypots/crop kubejs/data/creativedelight/kubejs/farmersdelight kubejs/server_scripts/other/botany_pots.js
 # self-contained since r1118 (rowfix-1, 2026-11-18): bot spawn from r1113 c3_a1 SQ-C3A-setup
 > forceload add 1000 1000 1480 1080
 > execute unless entity G run pbot spawn G 1000 -60 1000 minecraft:overworld survival
@@ -915,6 +944,7 @@ reject \[cdevtest\] verb=\S+ .*error=
 @fails kubejs/data override not loaded
 @from batches/r1113/c3_a1.qb
 @reviewed 2026-11-20
+@code development/creativeCommon/src/main/resources/kubejs_startup/creativecommon development/creativeDelight/members/display development/creativeDelight/src/main/java/com/SaintAlfonzo/creativedelight/client development/creativeDelight/src/main/resources/kubejs_startup/farmersdelight development/creativeDelight/src/main/resources/kubejs_startup/fruitsdelight kubejs/data/creativecompat/recipes/botanypots/crop kubejs/data/creativedelight/kubejs/farmersdelight kubejs/data/creativedelight/kubejs/fruitsdelight kubejs/server_scripts/other/botany_pots.js
 > zc3 pot fruitsdelight:botanypots/lemon
 waitlog \[c3\] pot fruitsdelight:botanypots/lemon 20
 expect pot fruitsdelight:botanypots/lemon: growthTicks 9600\b
@@ -972,6 +1002,7 @@ look the shell count is 0 (no parse or condition error names a generated crop)
 @jars creativecompat
 @from plan_owner_rows_1120.md G5 (farming/crops #36, R11)
 @reviewed 2026-12-04
+@code development/creativeBrewing/members/vinery/src/main development/creativeCommon/src/main/resources/kubejs_startup/creativecommon development/creativeDelight/members/display development/creativeDelight/members/fungi/src/main development/creativeDelight/members/veggies/src/main development/creativeDelight/src/main/java/com/SaintAlfonzo/creativedelight/client development/creativeDelight/src/main/resources/kubejs_startup/endersdelight development/creativeDelight/src/main/resources/kubejs_startup/ends_delight development/creativeDelight/src/main/resources/kubejs_startup/farmersdelight development/creativeDelight/src/main/resources/kubejs_startup/fruitsdelight development/creativeDelight/src/main/resources/kubejs_startup/fungidelight development/creativeDelight/src/main/resources/kubejs_startup/veggiesdelight development/creativeDelight/src/main/resources/kubejs_startup/vinery kubejs/data/creativecompat/recipes/botanypots/crop kubejs/data/creativedelight/kubejs/endersdelight kubejs/data/creativedelight/kubejs/ends_delight kubejs/data/creativedelight/kubejs/farmersdelight kubejs/data/creativedelight/kubejs/fruitsdelight kubejs/data/creativedelight/kubejs/fungidelight kubejs/data/creativedelight/kubejs/veggiesdelight kubejs/data/creativedelight/kubejs/vinery kubejs/server_scripts/other/botany_pots.js
 > execute in minecraft:overworld run forceload add 1060 1060 1075 1075
 > execute in minecraft:overworld run setblock 1062 -60 1062 botanypots:terracotta_botany_pot
 > execute in minecraft:overworld run data merge block 1062 -60 1062 {Inventory:{Items:[{Slot:0b,id:"minecraft:dirt",Count:1b},{Slot:1b,id:"minecraft:wheat_seeds",Count:1b}]}}
@@ -1065,6 +1096,7 @@ look the propelplant rdetail lists the growth ticks only (no drops: Botany Pots 
 @reviewed 2026-11-23
 @jars creativecommon creativedelight
 @from batches/r1113/fix_c3a1.qb
+@code development/creativeDelight/members/miners/src/main development/creativeDelight/src/main/java/com/SaintAlfonzo/creativedelight/client development/creativeDelight/src/main/java/com/SaintAlfonzo/creativedelight/cooking development/creativeDelight/src/main/resources/kubejs_startup/farmersdelight development/creativeDelight/src/main/resources/kubejs_startup/farmersrespite development/creativeDelight/src/main/resources/kubejs_startup/miners_delight kubejs/data/creativedelight/kubejs/farmersdelight kubejs/data/creativedelight/kubejs/farmersrespite kubejs/data/creativedelight/kubejs/miners_delight
 # r1201d fixer (2026-12-02, prescreen of drive_c2): the area was loaded only by an earlier row's forceload, which the c2
 # step does not select; the row loads it itself
 > forceload add 1040 1040 1090 1060
@@ -1098,6 +1130,7 @@ look cooking pot item keeps slot 0 (carrot), slot 7 (bowls) and slot 8 (soup); c
 @jars creativecommon creativedelight
 @reviewed 2026-11-16
 @from batches/r1113/fix_c3a1.qb
+@code development/creativeDelight/members/display development/creativeDelight/members/farmers/src/main development/creativeDelight/src/main/java/com/SaintAlfonzo/creativedelight/client development/creativeDelight/src/main/java/com/SaintAlfonzo/creativedelight/cooking development/creativeDelight/src/main/resources/kubejs_startup/farmersdelight kubejs/data/creativedelight/kubejs/farmersdelight
 # self-contained since r1118 (rowfix-1, 2026-11-18): bot spawn from r1113 c3_a1 SQ-C3A-setup
 > forceload add 1000 1000 1480 1080
 > execute unless entity G run pbot spawn G 1000 -60 1000 minecraft:overworld survival
@@ -1182,6 +1215,7 @@ reject \[cdevtest\] .*done=0
 @jars creativedelight powergrid
 @reviewed 2026-11-16
 @from batches/r1113/c3_a1.qb
+@code development/creativeDelight/src/main/java/com/SaintAlfonzo/creativedelight/client development/creativeDelight/src/main/resources/kubejs_startup/hostiledelight kubejs/data/creativedelight/kubejs/hostiledelight
 bootreject Error occurred while handling event
 > cdevtest item hostiledelight:refinedgelatin
 > cdevtest item redeco:jar
@@ -1197,6 +1231,7 @@ look names half (Gelatin, Empty Terrarium) needs the client lang dump: leave for
 @fails hams still in the meat types (food_types.js stale)
 @jars creativedelight powergrid
 @reviewed 2026-11-20
+@code development/creativeDelight/src/main/resources/kubejs_startup/hostiledelight kubejs/data/creativedelight/kubejs/hostiledelight
 > cdevtest tag item forge:rotten_meat
 > cdevtest tag item creativedelight:food_type/raw/meat
 > cdevtest tag item creativedelight:food_type/cooked/meat
@@ -1216,6 +1251,7 @@ reject \[cdevtest\] .*done=0
 @jars creativedelight powergrid
 @reviewed 2026-11-16
 @from batches/r1113/c3_a1.qb
+@code development/creativeDelight/src/main/resources/kubejs_startup/create development/creativeDelight/src/main/resources/kubejs_startup/hostiledelight development/creativeDelight/src/main/resources/kubejs_startup/moredelight kubejs/data/creativedelight/kubejs/create kubejs/data/creativedelight/kubejs/hostiledelight kubejs/data/creativedelight/kubejs/moredelight
 > cdevtest recipes create:cutting/diced_potatoes
 > cdevtest uses creativedelight:sliced_sweet_potato
 > cdevtest rdetail moredelight: max=2000
@@ -1234,6 +1270,7 @@ look `#forge:sliced_potatoes` = Creative Delight sliced sweet potato and Rustic 
 @jars creativedelight powergrid
 @reviewed 2026-11-16
 @from batches/r1115/p1_a1.qb
+@code development/creativeDelight/members/golden development/creativeDelight/src/main/resources/kubejs_startup/hostiledelight kubejs/data/creativedelight/kubejs/hostiledelight
 > cdevtest tag item forge:plates/gold
 > cdevtest tag item forge:wires/gold
 > cdevtest uses mca:rose_gold_ingot
@@ -1258,6 +1295,7 @@ look uses lines name recipe ids (the old probe printed results): a recipe whose 
 @fails stopped row ticks: Creative Brewing jar without the `isRandomlyTicking` override in PaleStemBlock / LegacyLatticeStemBlock; growing row below 3: the override matches below age 4 or with grape none
 @jars creativebrewing
 @reviewed 2026-11-26
+@code config/creativedelight-common.toml development/creativeBrewing/members/vinery/src/main development/creativeDelight/src/main/java/com/SaintAlfonzo/creativedelight/client development/creativeDelight/src/main/resources/kubejs_startup/farmersdelight development/creativeDelight/src/main/resources/kubejs_startup/fruitsdelight development/creativeDelight/src/main/resources/kubejs_startup/immersive_weathering development/creativeDelight/src/main/resources/kubejs_startup/supplementaries development/creativeDelight/src/main/resources/kubejs_startup/vinery kubejs/data/creativedelight/kubejs/farmersdelight kubejs/data/creativedelight/kubejs/fruitsdelight kubejs/data/creativedelight/kubejs/immersive_weathering kubejs/data/creativedelight/kubejs/supplementaries kubejs/data/creativedelight/kubejs/vinery kubejs/data/creativedelight/worldgen
 # forceload (r1120fix, 2026-11-20): r1120nv batch fault, the row area was not loaded
 > forceload add 1254 1236 1270 1248
 sleep 3

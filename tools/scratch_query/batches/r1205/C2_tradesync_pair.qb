@@ -1,0 +1,29 @@
+# Row writer C2 (plan_serious_fixes.md step R, 2026-12-04): trade sync on a dedicated-server client (trade_sync.md 4).
+# Run as `qrun.py pair OUT GAME tools/scratch_query/batches/r1205/C2_tradesync_pair.qb RES` (the run's own server and
+# client; qpair.py docstring). JER's villager category: page through it with the widget the `widgets` read names.
+
+@@section 1
+@@title CQ-TSY JER villager pages on a client joined to a dedicated server ([trade_sync.md](../../../../feature_writeup/trade_sync.md) 4)
+@@date 2026-12-04
+@@reviewed 2026-12-04
+@@jars creativecommon
+@@sources feature_writeup/trade_sync.md
+@@code development/creativeCommon/src/main/java/com/SaintAlfonzo/creativecommon/trader
+@@table
+
+## CQ-TSY-01 | Joined to a dedicated server, JER's villager pages show the pack's trades (TSY-01, TSY-02)
+@group client
+@commands pair run; server and client trade sync log lines; JER villager category: Butcher, Mechanical Engineer, Hydraulic Engineer, Chef, Cleric and Wandering Trader pages, one shot each
+@pass server `[trade sync] built N trade list(s)` and `sent N trade list(s) to 1 player(s)`; client `[trade sync] applied the server's villager and wandering trader trades` before `[jei] Seasoning page`; Butcher page lists the six Barbeque's Delight seasonings and 64 salt at level 1; the Mechanical Engineer, Hydraulic Engineer, Chef and Cleric pages match the pack trades (economy/trades.js, no removed Cleric trades); the Wandering Trader page shows the pack list (LOOK on the shots)
+@fails no applied line: channel `creativeengineering:trade_sync` not registered on one side (both need the new Creative Common); pages vanilla: JER read the table before the packet (order against `[jei]` lines)
+@from TSY-01 TSY-02
+srv:bootexpect \[trade sync\] built \d+ trade list\(s\)
+cli:waitlog \[trade sync\] applied the server's villager and wandering trader trades 120
+srv:expect \[trade sync\] sent \d+ trade list\(s\) to 1 player\(s\)
+do {"wait": "jei"}
+do {"screen": "jei_category:jeresources:villager"}
+do {"wait": 10}
+do {"widgets": true}
+shot jer_villager_first
+look page through the JER villager category (widget from the `widgets` read, or by hand from the shots): Butcher with the six Barbeque's Delight seasonings and 64 salt at level 1; Mechanical Engineer, Hydraulic Engineer, Chef, Cleric as in economy/trades.js; Wandering Trader the pack list
+do {"screen": "close"}

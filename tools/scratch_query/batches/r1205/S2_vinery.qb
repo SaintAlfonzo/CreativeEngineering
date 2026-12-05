@@ -1,0 +1,150 @@
+# Scratch run r1205, row writer S2 (2026-12-04): Vinery port grape plants and leaves (feature_writeup/vinery.md VN-11, VN-12,
+# VN-15 to VN-18). VN-01 to VN-07 describe Vinery 1.3.10's pot, press and barrel, which the 1.5.5 port replaced: no rows
+# (perf/runs/r1205w/S2_skipped.csv). One group A boot; each row has its own 32 x 32 area at z 52064.
+
+@@section 1
+@@title S2 Vinery port: stems, bushes, jungle vines, apple leaves (r1205)
+@@date 2026-12-04
+@@jars creativebrewing
+@@sources feature_writeup/vinery.md
+@@code development/creativeBrewing/members/vinery/src/main/java/net/satisfy/vinery/core/block/StemBlock.java development/creativeBrewing/members/vinery/src/main/java/net/satisfy/vinery/core/block/PaleStemBlock.java development/creativeBrewing/members/vinery/src/main/java/net/satisfy/vinery/core/block/GrapeBushBlock.java development/creativeBrewing/members/vinery/src/main/java/net/satisfy/vinery/core/block/GrapeVineBlock.java development/creativeBrewing/members/vinery/src/main/java/net/satisfy/vinery/core/block/AppleLeavesBlock.java development/creativeBrewing/members/vinery/src/main/java/net/satisfy/foundation/block/FruitLeavesBlock.java
+
+## SQ-VN-04 | Breaking a planted stem by hand loses the seed
+@group A
+@commands a 2-high `vinery:grapevine_stem`, the upper one planted (`age=1,grape=red`); `/cdevtest break` the upper stem
+@pass the break drops no `vinery:red_grape_seeds` (VN-11)
+@fails a seed dropped: `StemBlock.playerWillDestroy` or the stem loot table returns it (the writeup keeps the loss, 4)
+@reviewed 2026-12-04
+@from VN-11
+pace 0.3
+> forceload add 60000 52064 60031 52095
+sleep 1
+> setblock 60004 -60 52068 vinery:grapevine_stem
+> setblock 60004 -59 52068 vinery:grapevine_stem[age=1,grape=red]
+> cdevtest break 60004 -59 52068
+expect verb=break who=\S+ broken=true
+reject verb=break drops=.*grape_seeds
+> fill 60004 -60 52068 60004 -59 52068 minecraft:air
+reject (\[cdevtest\] .*(done=0|error=)|Unknown (item|block|block type|entity)|Incorrect argument for command|Unknown or incomplete command|That position is not loaded|No player was found)
+
+## SQ-VN-05 | Taiga seeds plant and grow on an upper stem with no podzol, coarse dirt or grass near
+@group A
+@commands an 11 x 11 stone floor (no grass within 5), a 2-high stem in its middle; taiga seeds on the upper stem; `/cdevtest randomtick` 8 rounds
+@pass the seed is taken (`grape=taiga_red`, age 1); the stem then reaches age 4 (VN-12)
+@fails refused: `PaleStemBlock.useItemOn` applies the bush soil rule; planted but no growth: light (open sky here) or the pack's crop seasons cancelling `onCropsGrowPre` (crops.md 2.12.1)
+@reviewed 2026-12-04
+@from VN-12
+pace 0.3
+> forceload add 60032 52064 60063 52095
+sleep 1
+> fill 60036 -61 52068 60046 -61 52078 minecraft:stone
+> setblock 60041 -60 52073 vinery:grapevine_stem
+> setblock 60041 -59 52073 vinery:grapevine_stem
+> cdevtest use 60041 -59 52073 held=vinery:taiga_grape_seeds_red face=up stand=60041,-61,52075
+expect verb=use main=empty off=empty state="vinery:grapevine_stem\[age=1,grape=taiga_red
+> cdevtest randomtick 60041 -59 52073 60041 -59 52073 8
+> execute if block 60041 -59 52073 vinery:grapevine_stem[age=4,grape=taiga_red] run say VN04 GREW
+expect \] VN04 GREW\s*$
+> fill 60041 -60 52073 60041 -59 52073 minecraft:air
+> fill 60036 -61 52068 60046 -61 52078 minecraft:grass_block
+reject (\[cdevtest\] .*(done=0|error=)|Unknown (item|block|block type|entity)|Incorrect argument for command|Unknown or incomplete command|That position is not loaded|No player was found)
+
+## SQ-VN-06 | Savanna seeds need raw light 14: refused under a roof, red seeds still plant there
+@group A
+@commands a 9 x 9 stone roof two blocks over the ground; savanna seeds on the ground under its middle, red seeds beside them, savanna seeds in the open
+@pass under the roof the sky light reads 13 or less, the savanna seed is refused (air stays), the red seed plants; in the open the savanna seed plants (VN-15)
+@fails savanna planted under the roof: `SavannaGrapeBush.minLight` not 14 or the seed item skips `canSurvive`; red refused: light under the roof below 10 (move it nearer the edge)
+@reviewed 2026-12-04
+@from VN-15
+pace 0.3
+> gamerule doDaylightCycle false
+> time set midnight
+> forceload add 60064 52064 60095 52095
+sleep 1
+> fill 60068 -58 52068 60076 -58 52076 minecraft:stone
+sleep 2
+> cdevtest state 60072 -60 52072
+expect verb=state pos=60072,-60,52072 .* light_sky=([0-9]|1[0-3])\b
+> cdevtest use 60072 -61 52072 held=vinery:savanna_grape_seeds_red face=up stand=60072,-61,52074
+> execute if block 60072 -60 52072 minecraft:air run say VN05 SAVANNA_REFUSED
+expect \] VN05 SAVANNA_REFUSED\s*$
+> cdevtest use 60073 -61 52072 held=vinery:red_grape_seeds face=up stand=60073,-61,52074
+> execute if block 60073 -60 52072 vinery:red_grape_bush run say VN05 RED_PLANTED
+expect \] VN05 RED_PLANTED\s*$
+> cdevtest use 60082 -61 52072 held=vinery:savanna_grape_seeds_red face=up stand=60082,-61,52074
+> execute if block 60082 -60 52072 vinery:savanna_grape_bush_red run say VN05 SAVANNA_OPEN
+expect \] VN05 SAVANNA_OPEN\s*$
+> fill 60068 -60 52068 60082 -58 52076 minecraft:air
+> time set noon
+reject (\[cdevtest\] .*(done=0|error=)|Unknown (item|block|block type|entity)|Incorrect argument for command|Unknown or incomplete command|That position is not loaded|No player was found)
+
+## SQ-VN-07 | Grape bush break: nothing at stage 1, one seed at stage 3
+@group A
+@commands `vinery:white_grape_bush[age=1]` and `vinery:red_grape_bush[age=3]` on grass (two kinds, so the seed lines tell apart); `/cdevtest break` each
+@pass stage 1 drops no seed; stage 3 drops exactly one `vinery:red_grape_seeds` (VN-16)
+@fails the bush loot table (port data) or `GrapeBushBlock` drops
+@reviewed 2026-12-04
+@from VN-16
+pace 0.3
+> forceload add 60096 52064 60127 52095
+sleep 1
+> setblock 60100 -60 52068 vinery:white_grape_bush[age=1]
+> cdevtest break 60100 -60 52068
+expect verb=break who=\S+ broken=true before="?vinery:white_grape_bush
+reject verb=break drops=.*vinery:white_grape_seeds
+> setblock 60106 -60 52068 vinery:red_grape_bush[age=3]
+> cdevtest break 60106 -60 52068
+expect verb=break drops=.*vinery:red_grape_seeds:1\b
+reject (\[cdevtest\] .*(done=0|error=)|Unknown (item|block|block type|entity)|Incorrect argument for command|Unknown or incomplete command|That position is not loaded|No player was found)
+
+## SQ-VN-08 | Shears sterilize a jungle grape vine: no ripening, no spread; shears again resume it
+@group A
+@commands a `vinery:jungle_grape_bush_red[age=0,north=true]` on a stone wall; shears; `/cdevtest randomtick` 200; shears again; `/cdevtest randomtick` 100
+@pass sterilized: still one vine at age 0 after 200 rounds; after the second shear `sterilized=false` and the vine ripens past age 0 (VN-17)
+@fails grew while sterilized: `GrapeVineBlock.isRandomlyTicking`; no growth after: light at the block above or the crop seasons (`onCropsGrowPre`)
+@reviewed 2026-12-04
+@from VN-17
+pace 0.3
+> forceload add 60128 52064 60159 52095
+sleep 1
+> fill 60130 -60 52067 60140 -55 52067 minecraft:stone
+> setblock 60135 -57 52068 vinery:jungle_grape_bush_red[age=0,north=true]
+> cdevtest use 60135 -57 52068 held=minecraft:shears face=south stand=60135,-61,52070
+> execute if block 60135 -57 52068 vinery:jungle_grape_bush_red[sterilized=true] run say VN07 STERILE
+expect \] VN07 STERILE\s*$
+> cdevtest randomtick 60129 -61 52068 60141 -52 52070 200
+> cdevtest count 60129 -61 52068 60141 -52 52070 vinery:jungle_grape_bush_red
+expect verb=count block=vinery:jungle_grape_bush_red n=1\b
+> execute if block 60135 -57 52068 vinery:jungle_grape_bush_red[age=0] run say VN07 NO_RIPEN
+expect \] VN07 NO_RIPEN\s*$
+> cdevtest use 60135 -57 52068 held=minecraft:shears face=south stand=60135,-61,52070
+> execute if block 60135 -57 52068 vinery:jungle_grape_bush_red[sterilized=false] run say VN07 RESUMED
+expect \] VN07 RESUMED\s*$
+> cdevtest randomtick 60135 -57 52068 60135 -57 52068 100
+> execute unless block 60135 -57 52068 vinery:jungle_grape_bush_red[age=0] run say VN07 RIPENS
+expect \] VN07 RIPENS\s*$
+> fill 60129 -61 52067 60141 -52 52070 minecraft:air
+> fill 60129 -61 52067 60141 -61 52070 minecraft:grass_block
+reject (\[cdevtest\] .*(done=0|error=)|Unknown (item|block|block type|entity)|Incorrect argument for command|Unknown or incomplete command|That position is not loaded|No player was found)
+
+## SQ-VN-09 | Fruiting apple leaves regrow apples after picking
+@group A
+@commands `vinery:apple_leaves[persistent=true,can_grow_apples=true,has_apples=true,age=3]`; empty-hand `/cdevtest use`; `/cdevtest randomtick` 60
+@pass the pick drops apples and sets `has_apples=false`; after the random ticks `has_apples=true` again (VN-18 second half; the first half, placed leaves never fruit, is not rowed: see S2_skipped.csv)
+@fails no apples: `FruitLeavesBlock.useWithoutItem` (needs age 3); no regrowth: `growthChance`, crop seasons (`onCropsGrowPre`)
+@reviewed 2026-12-04
+@from VN-18
+pace 0.3
+> forceload add 60160 52064 60191 52095
+sleep 1
+> setblock 60164 -58 52068 vinery:apple_leaves[persistent=true,can_grow_apples=true,has_apples=true,age=3]
+> cdevtest use 60164 -58 52068 face=down stand=60164,-61,52068
+> cdevtest items 60164 -58 52068 4
+expect verb=items .*minecraft:apple
+> execute if block 60164 -58 52068 vinery:apple_leaves[has_apples=false] run say VN08 PICKED
+expect \] VN08 PICKED\s*$
+> cdevtest randomtick 60164 -58 52068 60164 -58 52068 60
+> execute if block 60164 -58 52068 vinery:apple_leaves[has_apples=true] run say VN08 REGROWN
+expect \] VN08 REGROWN\s*$
+> setblock 60164 -58 52068 minecraft:air
+reject (\[cdevtest\] .*(done=0|error=)|Unknown (item|block|block type|entity)|Incorrect argument for command|Unknown or incomplete command|That position is not loaded|No player was found)

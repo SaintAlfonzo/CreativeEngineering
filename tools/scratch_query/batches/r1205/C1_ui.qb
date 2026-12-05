@@ -1,0 +1,274 @@
+# Scratch run r1205w row writer C1 (2026-12-04): never-run client tests of sticky notes and labels, Trash Slot, JEI
+# ordering and world tabs, the capture driver itself, pack tooling and Creative Devtools. Not run. Void capture world;
+# rows that build use their own 32 x 32 cell (x 12000 + 32 n, z 12320). Trash slot rows test inventory contents and
+# set their own state. Map: perf/runs/r1205w/C1_map.csv.
+
+@@section 1
+@@title C1 notes, trash slot, JEI, capture driver and tooling, client (r1205w)
+@@date 2026-12-04
+@@reviewed 2026-12-04
+@@jars creativecommon creativelabels creativedevtools
+
+## CQ-SN-01 | Placed sticky notes: five spots, chests, model, open and edit, eraser, covered face, break, WTHIT
+@group client
+@commands right-click a stone face at the four corners and the center, a sixth; sneak-click a chest; look at the notes on wall, floor, ceiling; empty-hand click a note, edit, Done; eraser twice on a red note; five notes on a crafting table; left-click one; middle-click in creative
+@pass SN-01: five notes spaced, a sixth does nothing; SN-03: plain click opens a chest, sneak-click places, five fit on its front; SN-10: Sticky It's curled shape on walls, floors and ceilings; SN-12: the note screen with Sticky It's bars, text and placing day, Done -> WTHIT shows the new text; SN-14: eraser -> text gone, still red, again -> plain yellow; SN-15: clicks between five notes don't open the table, removing one opens it, stairs never blocked; SN-17: one note breaks about as fast as carpet with its data, others stay, only the hovered one outlined, middle-click gives it; SN-47: WTHIT "Sticky Note", color, text
+@fails creativelabels note placement (NoteSpots), its renderer and screen, WTHIT provider
+@sources feature_writeup/sticky_notes.md
+@code development/creativeLabels/src/main
+@from SN-01 SN-03 SN-10 SN-12 SN-14 SN-15 SN-17 SN-47
+do {"macro": "clean_shot"}
+do {"look": {"from": "12004 103 12324", "at": "12004 101 12328"}}
+do {"wait": "chunks"}
+> forceload add 12000 12320 12015 12335
+> fill 12000 100 12320 12015 100 12335 minecraft:stone
+> fill 12000 101 12320 12015 106 12335 minecraft:air
+> fill 12002 101 12330 12010 104 12330 minecraft:stone
+> setblock 12012 101 12328 minecraft:chest[facing=north]
+> item replace entity @s hotbar.0 with sticky_it:sticky_note 16
+do {"slot": 0}
+do {"look": {"from": "12004 102.6 12327", "at": "12003.2 102.8 12330"}}
+do {"use": "block"}
+do {"look": {"from": "12004 102.6 12327", "at": "12003.8 102.8 12330"}}
+do {"use": "block"}
+do {"look": {"from": "12004 102.6 12327", "at": "12003.2 102.2 12330"}}
+do {"use": "block"}
+do {"look": {"from": "12004 102.6 12327", "at": "12003.8 102.2 12330"}}
+do {"use": "block"}
+do {"look": {"from": "12004 102.6 12327", "at": "12003.5 102.5 12330"}}
+do {"use": "block"}
+do {"held": true}
+do {"use": "block"}
+do {"held": true}
+shot five_notes
+> cdevtest be 12003 102 12330
+do {"look": {"from": "12012 102.6 12326", "at": "12012.5 101.5 12328"}}
+> item replace entity @s hotbar.1 with minecraft:air
+do {"slot": 1}
+do {"use": "block"}
+do {"wait": 10}
+do {"screen_info": true}
+do {"screen": "close"}
+do {"slot": 0}
+do {"walk": 2, "keys": "sneak use"}
+do {"held": true}
+do {"look": {"from": "12004 102.6 12327", "at": "12003.5 102.5 12330"}}
+do {"slot": 1}
+do {"use": "block"}
+do {"wait": 10}
+do {"screen_info": true}
+shot note_screen
+do {"screen": "close"}
+do {"macro": "clean_shot_end"}
+look five notes, none overlapping; the sixth use left the held count at 11 (READ held after the fifth and sixth equal); the chest opened with an empty hand (screen_info ContainerScreen) and the sneak-click used one note; note_screen shows Sticky It's bars, text and placing day. Edit and Done, eraser, crafting table, break speed and middle-click (SN-12 rest, -14, -15, -17) by hand; WTHIT in five_notes
+
+## CQ-SN-02 | Note items: JEI recipes, dye colors and gold, write in hand, tooltips, labels in inventory, off hand, eraser, creative tab, drag, crafting block
+@group client
+@commands JEI uses of the sticky note; notes dyed each color; write "Iron" from a stack in the air; note, label and eraser tooltips; a written note right-clicked onto 32 cobblestone in a chest; off-hand method; eraser on the stack; the same in the creative tab; Mouse Tweaks drag over 5 slots; a labeled plank in the grid
+@pass SN-23: the plain note and four specials with example recipes for the 16 dyes; SN-24: dyed notes look like their leather color placed and as items, 200 plain notes about 2 gold with the spark; SN-28: one written note, the rest unchanged; SN-29: the 3.9 lines, each on its own line, no `[Shift]`; SN-30: all 32 cobblestone show the line, one note used; SN-32: the off-hand sword gets the line; SN-34: erased stack merges with clean cobblestone; SN-35: SN-30 and SN-34 in the creative tab; SN-54: only the first dragged slot is labeled, one note used; SN-55: labeled plank no result, with `blockLabelledCrafting = false` an unlabelled output
+@fails creativelabels LabelApply (inventory click, drag gate), the note screen, NoteItem color
+@sources feature_writeup/sticky_notes.md
+@code development/creativeLabels/src/main
+@from SN-23 SN-24 SN-28 SN-29 SN-30 SN-32 SN-34 SN-35 SN-54 SN-55
+do {"wait": "jei"}
+do {"tooltip_text": "sticky_it:sticky_note", "reject": "\\[Shift\\]"}
+do {"tooltip_text": "sticky_it:eraser", "reject": "\\[Shift\\]"}
+do {"tooltip_text": "creativelabels:label", "reject": "\\[Shift\\]"}
+do {"screen": "jei_uses:sticky_it:sticky_note"}
+shot note_uses
+do {"screen": "close"}
+> clear @s
+> item replace entity @s hotbar.0 with sticky_it:sticky_note 4
+do {"slot": 0}
+do {"look": {"yaw": 0, "pitch": -80}}
+do {"use": "item"}
+do {"wait": 10}
+do {"screen_info": true}
+do {"type_into": {"class": "EditBox", "n": 0}, "text": "Iron"}
+do {"click_widget": "Done"}
+do {"wait": 5}
+do {"screen": "inventory"}
+do {"slot_item": 36}
+do {"slot_item": 37}
+do {"screen": "close"}
+look note_uses shows the plain note, four specials and the dye examples; after writing "Iron" one written note and 3 plain ones (slot_item reads; the written one may land in the next free slot). Inventory labeling, off hand, eraser, creative tab, drag and the crafting block (SN-24, -30, -32, -34, -35, -54, -55) by hand: their server halves passed 2026-10-21; the 3.9 tooltip lines against the READ lines
+
+## CQ-SN-03 | Label renderers, distances, bowls, resource reload, performance
+@group client
+@commands labeled chest, shield and Create cogwheel placed; walk away past 6 and 16 blocks; change `creativelabels-client.toml` distances; a labeled bowl with fresh bowls; F3+T; 200 labels and 1,000 notes in view with JFR
+@pass SN-39: chest, shield and cogwheel drawn like their inventory icons; SN-46: pictures gone past 16 blocks (paper stays), names past 6, both follow the toml; SN-48: a bowl stacks with fresh bowls; SN-50: notes, labels and icons right after F3+T; SN-51: JFR shows the icon renderer as the only per-frame cost
+@fails creativelabels label renderer (icon cache), client config
+@sources feature_writeup/sticky_notes.md
+@code development/creativeLabels/src/main
+@from SN-39 SN-46 SN-48 SN-50 SN-51
+@draft a labeled block needs a label item applied by hand (no `/give` NBT form in a past reply); SN-51 needs a JFR recording (owner tool); a first run reads a labeled chest's be NBT (`cdevtest be`) and writes setblock-with-NBT steps from it
+
+## CQ-TS-01 | Trash slot: survival inventory, workstations, chests, off by default, toggle, creative, undo, GUI scale
+@group client
+@jars creativecompat creativecommon creativedevtools
+@commands survival inventory; furnace, blast furnace, smoker, anvil, smithing table, grindstone, stonecutter, loom, cartography table, enchanting table, brewing stand, crafting table, chest, double chest, barrel, shulker box, hopper, a modded machine; `T` on the furnace, reopen, relog; creative screen drop, right-click, Delete key; survival drop and undo; GUI scale 4 with a netherite backpack
+@pass TS-01: slot under the bottom-right corner; TS-02 / TS-03: slot on every listed workstation and chest; TS-04: none on shulker box, hopper, a modded machine, `T` shows it; TS-05: hidden stays hidden after reopen and relog; TS-08: creative slot right of the panel, a dropped item gone, nothing else changes; TS-09: right-click removes one; TS-10: Delete removes only the hovered hotbar item; TS-11: survival stack comes back on an empty click; TS-12: fully on screen at the largest GUI scale; TS-07: dragged slot on an iron backpack kept, gold at default; TS-13: a screen off in the old state is on once after the update
+@fails TrashSlotCompat (Creative Compat) and its `[trash_slot]` config, screen offsets
+@sources feature_writeup/trashslot.md
+@code development/creativeCompat/src/main/java/com/SaintAlfonzo/creativecompat/compat/TrashSlotCompat.java config/trashslot-common.toml
+@from TS-01 TS-02 TS-03 TS-04 TS-05 TS-07 TS-08 TS-09 TS-10 TS-11 TS-12 TS-13
+do {"look": {"from": "12036 103 12324", "at": "12036 101 12328"}}
+do {"wait": "chunks"}
+> forceload add 12032 12320 12047 12335
+> fill 12032 100 12320 12047 100 12335 minecraft:stone
+> fill 12032 101 12320 12047 106 12335 minecraft:air
+> setblock 12034 101 12328 minecraft:furnace
+> setblock 12036 101 12328 minecraft:shulker_box
+> setblock 12038 101 12328 minecraft:anvil
+> setblock 12040 101 12328 minecraft:barrel
+> tp @s 12036 101 12325
+> gamemode survival
+> clear @s
+> item replace entity @s hotbar.0 with minecraft:cobblestone 32
+do {"screen": "inventory"}
+do {"wait": "screen:InventoryScreen"}
+do {"widgets": true}
+shot trash_survival_inventory
+do {"screen": "close"}
+do {"look": {"from": "12034 103 12325", "at": "12034 101.5 12328"}}
+do {"use": "block"}
+do {"wait": 10}
+shot trash_furnace
+do {"screen": "close"}
+do {"look": {"from": "12036 103 12325", "at": "12036 101.5 12328"}}
+do {"use": "block"}
+do {"wait": 10}
+shot trash_shulker_none
+do {"screen": "close"}
+do {"look": {"from": "12038 103 12325", "at": "12038 101.5 12328"}}
+do {"use": "block"}
+do {"wait": 10}
+shot trash_anvil
+do {"screen": "close"}
+do {"look": {"from": "12040 103 12325", "at": "12040 101.5 12328"}}
+do {"use": "block"}
+do {"wait": 10}
+shot trash_barrel
+do {"screen": "close"}
+> tp @s 12036 101 12325
+> gamemode creative
+> clear @s
+look the trash slot under the bottom-right corner in the inventory, on the furnace, anvil and barrel, none on the shulker box; the other workstations, `T` toggling and relog (TS-05), creative drop / right-click / Delete (TS-08 to -10), undo (TS-11), GUI scale (TS-12), backpack drag (TS-07) and the migration (TS-13) by hand: the trash slot's widget is not a Screen child, so click_widget cannot reach it
+
+## CQ-JO-03 | JEI ordering: first page, mod order inside a leaf, untagged last, new leaf, reload, effect tags, rods and backpacks
+@group client
+@jars creativecompat creativecommon creativedevtools
+@commands open JEI with the ordering on; page 1; a leaf on mod order; an untagged item; `jei_order_catalog.md`
+@pass JO-01: page 1 starts with Equipment > Tools in tier order; JO-03: vanilla, then Create, then IE in a mod-order leaf; JO-04: an untagged item after every category; JO-09: a new leaf tag without an entry still shows its items and the missing entry is reported; JO-10: `/reload` / resource reload applies a changed order (or note a restart is needed); JO-11: an effect tagged `creativecompat:jei/...` placed on the client; JO-17: Fishing Rods then Backpacks after the material families, Wardrobe and Simple Hats items after every category; the catalog reports no conflict or unknown id
+@fails the JEI ordering plugin (Creative Compat), ordering data, jei_order_catalog
+@sources feature_writeup/jei_ordering.md
+@code development/creativeCompat/src/main
+@from JO-01 JO-03 JO-04 JO-09 JO-10 JO-11 JO-17
+do {"wait": "jei"}
+do {"jei_search": ""}
+do {"screen": "inventory"}
+shot jei_page1
+do {"screen": "close"}
+do {"jei_search": "fishing rod"}
+do {"jei_search": "backpack"}
+shell grep -nE "conflict|unknown id" feature_writeup/jei_order_catalog.md | head -5; true
+look the empty-search READ first= list starts with tools in tier order (wooden, stone, copper, iron ...); fishing rods in the listed order then backpacks; the catalog shell output names no conflict or unknown id; JO-03, -04, -09, -10, -11 by hand (a new leaf tag and a reload need edits)
+
+## CQ-JW-01 | JEI world tabs: weathering, lava, concrete, salt, dyeing, soap, jars, mobs, burning, budding, moobloom, grapes, stripping, text
+@group client
+@commands JEI uses / recipes as each JW test lists (Brain Coral Block, Oak Leaves, Lava Bucket, IE Concrete, Salt Block, Red Dye, Soap, Honey Bottle, Cookie, Faucet, a Healing potion, Dandelion, Red Grape Seeds, Oak Log, cheese wheel)
+@pass JW-03, JW-05, JW-06, JW-09, JW-10, JW-12, JW-13, JW-14, JW-15, JW-16, JW-18, JW-19, JW-20, JW-21, JW-22, JW-24, JW-25, JW-26 as written; JW-17: on a dedicated server the tabs show the same rows as single player in jei_world_tabs.md (shares, rows, no Barrier icons, notes within three lines, titles and texts)
+@fails the world_jei generator output (kubejs/exported/world_jei) and the Creative Devtools / Common JEI world categories
+@sources feature_writeup/jei_world_tabs.md
+@code development/creativeCommon/src/main development/creativeDevtools/src/main kubejs/exported/world_jei
+@from JW-17 JW-03 JW-05 JW-06 JW-09 JW-10 JW-12 JW-13 JW-14 JW-15 JW-16 JW-18 JW-19 JW-20 JW-21 JW-22 JW-24 JW-25 JW-26
+do {"wait": "jei"}
+shell grep -oE "\[jei_world\] [0-9]+ rows.*" logs/latest.log | tail -1; true
+do {"screen": "jei_uses:minecraft:brain_coral_block"}
+shot jw03_brain_coral
+do {"screen": "jei_uses:minecraft:oak_leaves"}
+shot jw03_oak_leaves
+do {"screen": "jei_uses:minecraft:lava_bucket"}
+shot jw05_lava
+do {"screen": "jei_uses:salt:salt_block"}
+shot jw06_salt
+do {"screen": "jei_uses:minecraft:red_dye"}
+shot jw09_red_dye
+do {"screen": "jei_uses:minecraft:honey_bottle"}
+shot jw10_honey
+do {"screen": "jei_uses:minecraft:cookie"}
+shot jw10_cookie
+do {"screen": "jei_uses:minecraft:potion{Potion:\"minecraft:healing\"}"}
+shot jw24_healing
+do {"screen": "jei_uses:minecraft:dandelion"}
+shot jw15_dandelion
+do {"screen": "jei_uses:vinery:red_grape_seeds"}
+shot jw16_grape_planting
+do {"screen": "jei_uses:minecraft:oak_log"}
+shot jw19_stripping
+do {"screen": "close"}
+look each shot against its JW test text (first page of each tab; page through by hand for the rows on later pages: concrete, soap, faucet, sample syringe, bottling, transformations, burning, campfire, budding, knife drops, grass drops, text checks); the jei_world rows line gives JW-21's join count (compare with an earlier run); JW-17 (dedicated server join) is a `qrun.py pair` follow-up
+
+## CQ-CC-07 | Capture driver: crops, tooltip frame, shift lines, JEI gui crop and frames, GUI crop and hover, anvil widgets, no other windows
+@group client
+@commands one capture of each kind: a world shot with hotbar crop, a `tooltip` with `auto`, a `shift` tooltip of glycerol, `jei_recipes` with `gui` and `frames`, a pickling jar GUI with `hover` on a slot, anvil with `click_slot`, `type_into` and the result slot
+@pass CC-03: the moss shot shows moss and grass at the crosshair, no chat, hand or toast, the hotbar crop is the hotbar only; CC-04: the whole Legendary Tooltips frame inside the crop, no margin over `pad`; CC-05: "Tastes sweet!" once on the shift capture; CC-06: the JEI page cropped, frames cycle ingredients; CC-07: `use` opens the pickling jar, `gui` crop, `hover` shows the slot tooltip; CC-11: other windows over the game never show; CC-15: paper shift-moved in, the name typed, the result slot reads "Capture"
+@fails cdevcapture Steps / Capture / Widgets (Creative Devtools client)
+@sources feature_writeup/client_capture.md
+@code development/creativeDevtools/src/main tools/client_capture
+@from CC-03 CC-04 CC-05 CC-06 CC-07 CC-11 CC-15
+do {"macro": "clean_shot"}
+do {"look": {"from": "12068 103 12324", "at": "12068 101 12328"}}
+do {"wait": "chunks"}
+> forceload add 12064 12320 12079 12335
+> fill 12064 100 12320 12079 100 12335 minecraft:stone
+> fill 12064 101 12320 12079 106 12335 minecraft:air
+> setblock 12068 101 12328 minecraft:anvil
+> clear @s
+> item replace entity @s hotbar.0 with minecraft:paper 1
+do {"look": {"from": "12068 103 12325", "at": "12068 101.5 12328"}}
+do {"use": "block"}
+do {"wait": "screen:AnvilScreen"}
+do {"click_slot": 30, "shift": true}
+do {"slot_item": 0, "expect": "minecraft:paper"}
+do {"type_into": {"class": "EditBox", "n": 0}, "text": "Capture"}
+do {"wait": 5}
+do {"slot_item": 2, "expect": "minecraft:paper"}
+do {"tooltip_text": {"slot": 2}, "expect": "Capture"}
+shot anvil_capture
+do {"screen": "close"}
+do {"key": "shift"}
+do {"tooltip_text": "pneumaticcraft:glycerol", "shift": true}
+do {"macro": "clean_shot_end"}
+look CC-15 by the READ lines (paper in slot 0, result named "Capture"); glycerol shift READ shows "Tastes sweet!" once; the crop kinds of CC-03, -04, -06, -07 and CC-11 need capture specs (`tools/client_capture/specs`), not qrun shots: run the existing spec set (run_captures.py) and look at the crops
+
+## CQ-TL-01 | Pack tooling: recipe ids, removed items, CEConfig live edit and string field, startup generators
+@group client
+@commands JEI on a pack recipe with advanced tooltips; `/give` a NAND gate; Create's config screen `[dragon_gear.autorepair] intervalTicks` and `[crafting.felsic_sword] potion`; `[debug.generators] runAtStartup = true` and restart
+@pass TL-03: the recipe id reads `creativeengineering:<type>/<suffix>`; TL-04: a removed item is hidden from JEI, red "REMOVED ITEM" line, no tags (F3+H); TL-05: the toml changes on disk without a restart; TL-06 / FX-11: the felsic potion field is an editable text field, not "Impl missing"; TL-13: the log shows the core generators during load
+@fails CEConfig (Create config screen bridge), removedItems, generator startup hook
+@sources feature_writeup/pack_tooling.md
+@code development/creativeCommon/src/main
+@from TL-03 TL-04 TL-05 TL-06 TL-13 FX-11
+do {"wait": "jei"}
+do {"tooltip_text": "projectred_integration:nand_gate", "expect": "REMOVED ITEM"}
+do {"tooltip_text": "projectred_integration:nand_gate", "advanced": true}
+do {"jei_search": "nand gate", "expect": "n 0"}
+look the REMOVED ITEM line; the advanced READ lines list no `#` tag lines; the recipe id hover (TL-03) and the Create config screen edits (TL-05, TL-06) by hand: the config screen's text field is a nested widget (READ widgets once, then a type_into step can follow); TL-13 needs a client restart with the toml edit
+
+## CQ-CDV-01 | Creative Devtools commands and scripts
+@group client
+@commands `/cdevgen list`, `/cdevperf status`, `/cdevplace status`, `/recipescan`, `/dumpworldjei`, `/dumpspawns`, `/flowerworld` (tab completion), `/dumpall`; server.log script lines; JEI `creativedevtools:` recipes
+@pass CDV-02: every command exists and runs, `/dumpall` reports every dump ok; CDV-03: `[creativedevtools] server scripts ready`, no `writeExportJson` / `guardThrowable` ReferenceError, the test recipes in JEI under `creativedevtools:`
+@fails Creative Devtools command registration, its server scripts
+@sources feature_writeup/creative_devtools.md
+@code development/creativeDevtools/src/main
+@from CDV-02 CDV-03
+do {"wait": "jei"}
+> cdevgen list
+> cdevperf status
+> cdevplace status
+> dumpall
+shell grep -c "\[creativedevtools\] server scripts ready" logs/kubejs/server.log; grep -cE "(writeExportJson|guardThrowable).*ReferenceError" logs/kubejs/server.log; true
+do {"jei_search": "@creative devtools"}
+look the CMD lines of the four commands return non-zero; `/dumpall` lines say ok for every dump (grep latest.log for the dumpall summary); the shell prints 1 and 0; `/recipescan`, `/dumpworldjei`, `/dumpspawns`, `/flowerworld` exist (tab completion by hand: they write big outputs)

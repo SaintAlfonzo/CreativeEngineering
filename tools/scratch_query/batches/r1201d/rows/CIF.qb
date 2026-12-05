@@ -7,7 +7,7 @@
 @@date 2026-11-07
 @@jars creativebrewing creativecommon creativedelight creativedevtools creativeengineering creativemagic
 @@sources feature_writeup/creative_split.md
-@@code development/creativeBrewing/src/main/resources/kubejs_startup/creativebrewing/potions.js development/creativeBrewing/src/main/java/com/SaintAlfonzo/creativebrewing/potion development/creativeBrewing/src/main/resources/data/creativebrewing/swaps development/creativeCommon/src/main/java/com/SaintAlfonzo/creativecommon/mixin development/creativeCommon/src/main/java/com/SaintAlfonzo/creativecommon/effect development/creativeCommon/src/main/java/com/SaintAlfonzo/creativecommon/perf/CommonMixinPlugin.java development/creativeCommon/src/main/resources/META-INF/mods.toml development/creativeCommon/src/main/resources/creativecommon.mixins.json development/creativeDelight/src/main/java/com/SaintAlfonzo/creativedelight/compat/farmersrespite development/creativeDelight/src/main/java/com/SaintAlfonzo/creativedelight/mixin/farmersrespite development/creativeCompat/src/main/java/com/SaintAlfonzo/creativecompat development/creativeCompat/src/main/resources/META-INF/mods.toml development/creativeCompat/src/main/resources/creativecompat.mixins.json development/creativeEquipment/src/main/java/com/SaintAlfonzo/creativeequipment/compat development/creativeEquipment/src/main/java/com/SaintAlfonzo/creativeequipment/EquipmentMixinPlugin.java development/creativeEquipment/src/main/resources/META-INF/mods.toml development/creativeEquipment/src/main/resources/creativeequipment.mixins.json
+@@code development/creativeBrewing/src/main/java/com/SaintAlfonzo/creativebrewing/potion development/creativeBrewing/src/main/resources/data/creativebrewing/swaps development/creativeBrewing/src/main/resources/kubejs_startup/creativebrewing/potions.js development/creativeCommon/src/main/java/com/SaintAlfonzo/creativecommon/mixin development/creativeCommon/src/main/java/com/SaintAlfonzo/creativecommon/perf/CommonMixinPlugin.java development/creativeCommon/src/main/resources/META-INF/mods.toml development/creativeCommon/src/main/resources/creativecommon.mixins.json development/creativeCompat/src/main/java/com/SaintAlfonzo/creativecompat/CreativeCompat.java development/creativeCompat/src/main/java/com/SaintAlfonzo/creativecompat/compat development/creativeCompat/src/main/java/com/SaintAlfonzo/creativecompat/shrapnel development/creativeCompat/src/main/java/com/SaintAlfonzo/creativecompat/surface development/creativeCompat/src/main/resources/META-INF/mods.toml development/creativeCompat/src/main/resources/creativecompat.mixins.json development/creativeDelight/src/main/java/com/SaintAlfonzo/creativedelight/compat/farmersrespite development/creativeDelight/src/main/java/com/SaintAlfonzo/creativedelight/mixin/farmersrespite
 @@owns development/creativeCommon/src/main/java/com/SaintAlfonzo/creativecommon/perf/CommonMixinPlugin.java development/creativeCommon/src/main/resources/META-INF/mods.toml development/creativeCommon/src/main/resources/creativecommon.mixins.json development/creativeCompat/src/main/java/com/SaintAlfonzo/creativecompat/compat/CompatMixinPlugin.java development/creativeCompat/src/main/resources/META-INF/mods.toml development/creativeCompat/src/main/resources/creativecompat.mixins.json development/creativeEquipment/src/main/java/com/SaintAlfonzo/creativeequipment/EquipmentMixinPlugin.java development/creativeEquipment/src/main/resources/META-INF/mods.toml development/creativeEquipment/src/main/resources/creativeequipment.mixins.json
 @@prep B: difficulty=normal
 @@text
@@ -44,6 +44,7 @@ look the carry log line (`[swaps] config sections ... carried` or similar) in la
 @fails swap list not read (data/creativebrewing/swaps), PotionByNameRemapMixin
 @reviewed 2026-11-23
 @from batches/r1113/c3_b1.qb
+@code development/creativeBrewing/src/main/java/com/SaintAlfonzo/creativebrewing/potion development/creativeBrewing/src/main/resources/data/creativebrewing/swaps development/creativeBrewing/src/main/resources/kubejs_startup/creativebrewing/potions.js development/creativeCommon/src/main/java/com/SaintAlfonzo/creativecommon/mixin development/creativeCommon/src/main/java/com/SaintAlfonzo/creativecommon/perf/CommonMixinPlugin.java development/creativeCommon/src/main/resources/META-INF/mods.toml development/creativeCommon/src/main/resources/creativecommon.mixins.json development/creativeCompat/src/main/java/com/SaintAlfonzo/creativecompat/compat development/creativeCompat/src/main/resources/META-INF/mods.toml development/creativeCompat/src/main/resources/creativecompat.mixins.json
 # self-contained since r1118 (rowfix-1, 2026-11-18): bot spawn from r1113 c3_b1 SQ-C3B-setup
 > forceload add 0 0
 > setblock 0 199 0 minecraft:stone
@@ -73,6 +74,7 @@ look phantom_bane drink gives better_beacons:phantom_bane with a duration near 3
 @fails CaffeinatedPhantomBane not registered (farmersrespite gate) or the mixin compartment gate
 @from batches/r1113/c3_b1.qb
 @reviewed 2026-11-20
+@code development/creativeCommon/src/main/java/com/SaintAlfonzo/creativecommon/perf/CommonMixinPlugin.java development/creativeCommon/src/main/resources/META-INF/mods.toml development/creativeCommon/src/main/resources/creativecommon.mixins.json development/creativeCompat/src/main/java/com/SaintAlfonzo/creativecompat/compat development/creativeCompat/src/main/resources/META-INF/mods.toml development/creativeCompat/src/main/resources/creativecompat.mixins.json development/creativeDelight/src/main/java/com/SaintAlfonzo/creativedelight/compat/farmersrespite development/creativeDelight/src/main/java/com/SaintAlfonzo/creativedelight/mixin/farmersrespite
 # self-contained since r1118 (rowfix-1, 2026-11-18): bot spawn from r1113 c3_b1 SQ-C3B-setup
 > forceload add 0 0
 > setblock 0 199 0 minecraft:stone
@@ -110,6 +112,7 @@ look Caffeinated and Phantom Bane durations equal (third field of each in the fi
 @from batches/r1113/c3_cc1.qb
 @reviewed 2026-11-19
 @modset cpp_chain compat
+@code development/creativeCommon/src/main/java/com/SaintAlfonzo/creativecommon/perf/CommonMixinPlugin.java development/creativeCommon/src/main/resources/META-INF/mods.toml development/creativeCommon/src/main/resources/creativecommon.mixins.json development/creativeCompat/src/main/java/com/SaintAlfonzo/creativecompat/compat development/creativeCompat/src/main/resources/META-INF/mods.toml development/creativeCompat/src/main/resources/creativecompat.mixins.json
 bootexpect Done \(
 bootreject NoClassDefFoundError|ClassNotFoundException|Mixin apply failed|InvalidMixinException
 shell ls mods
@@ -124,6 +127,7 @@ look mods list: Common, Compat, Calendar, Serene Seasons, Devtools, the KubeJS s
 @reviewed 2026-11-19
 # r1118 follow-up (2026-11-19, generators-and-tests #25): the Equipment half of SQ-CIF-04 on its own mod set (modsets/cif_equipment.toml)
 @modset cif_equipment
+@code development/creativeCommon/src/main/java/com/SaintAlfonzo/creativecommon/mixin development/creativeCommon/src/main/java/com/SaintAlfonzo/creativecommon/perf/CommonMixinPlugin.java development/creativeCommon/src/main/resources/META-INF/mods.toml development/creativeCommon/src/main/resources/creativecommon.mixins.json development/creativeCompat/src/main/java/com/SaintAlfonzo/creativecompat/CreativeCompat.java development/creativeCompat/src/main/java/com/SaintAlfonzo/creativecompat/compat development/creativeCompat/src/main/java/com/SaintAlfonzo/creativecompat/shrapnel development/creativeCompat/src/main/java/com/SaintAlfonzo/creativecompat/surface development/creativeCompat/src/main/resources/META-INF/mods.toml development/creativeCompat/src/main/resources/creativecompat.mixins.json development/creativeDelight/src/main/java/com/SaintAlfonzo/creativedelight/compat/farmersrespite
 bootexpect Done \(
 bootreject NoClassDefFoundError|ClassNotFoundException|Mixin apply failed|InvalidMixinException
 shell ls mods; test "$(ls mods | grep -c '^creativeequipment-')" = 1 && test "$(ls mods | grep -ciE '^creative(engineering|magic|delight|brewing|worldgen|labels)-')" = 0

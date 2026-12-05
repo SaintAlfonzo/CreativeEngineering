@@ -1,0 +1,316 @@
+# Scratch run r1205, row writer S1 (2026-12-04): Snow! Real Magic tests without rows (snow_real_magic.md section 8).
+# Group A rows use the superflat (grass at y -61); group B rows build a platform at y 140 in the nearest snowy plains
+# (the SQ-SRM-13 pattern in batches/r1203/w1_world.qb) and keep a creative bot over it so its chunks tick.
+# perf/runs/r1205w/S1_map.csv maps tests.
+
+@@section 1
+@@title S1 Snow! Real Magic movement, storms, grass and Immersive Weathering (r1205)
+@@date 2026-12-04
+@@reviewed 2026-12-04
+@@jars creativecompat creativecalendar
+@@sources feature_writeup/snow_real_magic.md
+
+## SQ-SRM-16 | Snow: leather boots stand on 5 layers at the Snow tier with no extra drag; 8 layers are stood on, 7 waded
+@group A
+@commands a stone lane and a 5-layer snow lane, 36 blocks each; a bot in leather boots walks both (`pbot moveto ... walk`); then barefoot on one 8-layer and one 7-layer cell
+@pass SRM-06: snow-lane speed / stone-lane speed between 0.65 and 0.85 (Snow tier 0.75; Snow! Real Magic's drag would pull it lower each tick); SRM-11 second half: barefoot the bot stands at y -59 on 8 layers and at y -60 (on the ground) in 7
+@fails the leather-boots stand-on rule or the Snow tier (SnowLayers, SurfaceTier), `thinnerBoundingBox` not false, or the 8-layer collision (SrmSnowCollisionMixin)
+@code development/creativeCompat/src/main/java/com/SaintAlfonzo/creativecompat/surface/SnowLayers.java development/creativeCompat/src/main/java/com/SaintAlfonzo/creativecompat/surface/SurfaceTier.java development/creativeCompat/src/main/java/com/SaintAlfonzo/creativecompat/surface/RunSpeed.java development/creativeCompat/src/main/java/com/SaintAlfonzo/creativecompat/mixin/SrmSnowCollisionMixin.java config/snowrealmagic-common.toml
+@reviewed 2026-12-04
+@from SRM-06 SRM-11
+pace 0.5
+> forceload add 11000 11200 11063 11231
+sleep 2
+> season set MID_WINTER
+> fill 11000 -61 11200 11063 -61 11231 minecraft:stone
+> fill 11000 -60 11200 11063 -55 11231 minecraft:air
+> fill 11000 -60 11208 11040 -60 11208 minecraft:snow[layers=5]
+> setblock 11050 -60 11220 minecraft:snow[layers=8]
+> setblock 11054 -60 11220 minecraft:snow[layers=7]
+> pbot spawn s16 11001.5 -60 11204.5 minecraft:overworld survival
+sleep 4
+> clear s16
+> effect clear s16
+> pbot inv s16 set 36 minecraft:leather_boots
+> pbot moveto s16 11038.5 11204.5 walk 600
+waitlog verb=pbot.moveto bot=s16 end=\w+ 60
+expect verb=pbot.moveto bot=s16 end=reached
+> tp s16 11001.5 -59 11208.5
+sleep 3
+> pbot moveto s16 11038.5 11208.5 walk 900
+waitlog verb=pbot.moveto bot=s16 end=\w+ 80
+count verb=pbot.moveto bot=s16 end=reached == 2
+shell python3 -I -c "import re,sys; L=open('logs/latest.log',errors='replace').read(); v=[float(x) for x in re.findall(r'verb=pbot\.moveto bot=s16 end=reached .*?speed_bps=([0-9.]+)', L)[-2:]]; r=v[1]/v[0]; print('SRM-06 stone %.2f snow %.2f ratio %.2f' % (v[0], v[1], r)); sys.exit(0 if 0.65 <= r <= 0.85 else 1)"
+> pbot inv s16 clear
+> tp s16 11050.5 -58 11220.5
+sleep 3
+> cdevtest player s16
+expect verb=player name=s16 .* y=-59\b
+> tp s16 11054.5 -58 11220.5
+sleep 3
+> cdevtest player s16
+expect verb=player name=s16 .* y=-60\b
+> pbot remove s16
+> fill 11000 -61 11200 11063 -55 11231 minecraft:air
+> fill 11000 -61 11200 11063 -61 11231 minecraft:grass_block
+> season set MID_SPRING
+reject (\[cdevtest\] .*(done=0|error=)|Unknown or incomplete command|Incorrect argument for command)
+
+## SQ-SRM-17 | Snow: a 10-block fall into 7 layers does full damage, barefoot and in leather boots, like bare grass
+@group A
+@commands three vulnerable bots, Normal, natural regeneration off: one barefoot over 7 layers, one in leather boots over 7 layers, one over grass; each teleported 10 blocks up and dropped
+@pass SRM-08: the three healths are equal and below 20 (7 damage each, health 13; D2 = full damage)
+@fails `snowReduceFallDamage` not false (0.2x on the booted bot), or the pass-through slowdown resetting the fall (no damage barefoot)
+@code development/creativeCompat/src/main/java/com/SaintAlfonzo/creativecompat/surface/SnowLayers.java development/creativeCompat/src/main/java/com/SaintAlfonzo/creativecompat/surface/StuckInBlock.java config/snowrealmagic-common.toml
+@reviewed 2026-12-04
+@from SRM-08
+pace 0.5
+> forceload add 11000 11232 11031 11263
+sleep 2
+> season set MID_WINTER
+> difficulty normal
+> gamerule naturalRegeneration false
+> fill 11000 -60 11232 11031 -40 11263 minecraft:air
+> setblock 11010 -60 11240 minecraft:snow[layers=7]
+> setblock 11014 -60 11240 minecraft:snow[layers=7]
+> pbot spawn f1 11005.5 -60 11245.5 minecraft:overworld survival
+> pbot spawn f2 11009.5 -60 11245.5 minecraft:overworld survival
+> pbot spawn f3 11013.5 -60 11245.5 minecraft:overworld survival
+sleep 4
+> pbot inv f2 set 36 minecraft:leather_boots
+> pbot vulnerable f1 on
+> pbot vulnerable f2 on
+> pbot vulnerable f3 on
+> effect clear @a[name=f1]
+> effect clear @a[name=f2]
+> effect clear @a[name=f3]
+> tp f1 11010.5 -50 11240.5
+> tp f2 11014.5 -50 11240.5
+> tp f3 11018.5 -50 11240.5
+sleep 5
+> cdevtest player f1
+> cdevtest player f2
+> cdevtest player f3
+shell python3 -I -c "import re,sys; L=open('logs/latest.log',errors='replace').read(); h=[float(re.findall(r'verb=player name='+n+r' .*?health=([0-9.]+)', L)[-1]) for n in ('f1','f2','f3')]; print('SRM-08 barefoot snow, boots snow, grass:', h); sys.exit(0 if h[0]==h[1]==h[2] and h[0] < 20 else 1)"
+> pbot remove f1
+> pbot remove f2
+> pbot remove f3
+> gamerule naturalRegeneration true
+> fill 11000 -60 11232 11031 -60 11263 minecraft:air
+> season set MID_SPRING
+reject (\[cdevtest\] .*(done=0|error=)|Unknown or incomplete command|Incorrect argument for command)
+
+## SQ-SRM-18 | Snow: breaking a snow-topped oak fence and a snowy poppy drops the fence or poppy and the snow
+@group A
+@commands `snowrealmagic:fence{Block:"minecraft:oak_fence"}` and `snowrealmagic:snow[layers=1]{Block:"minecraft:poppy"}`, each broken by a bot holding an iron shovel (`pbot break`); items read around each
+@pass SRM-21 server half: the fence cell drops an oak fence and snow (snowball), the poppy cell a poppy and snow; LOOK pick block (fence or poppy) is a client check
+@fails Snow! Real Magic's loot for its variants (F26), or a pack loot rule eating the held block
+@code development/creativeCompat/src/main/java/com/SaintAlfonzo/creativecompat/compat/SnowRealMagic.java
+@reviewed 2026-12-04
+@from SRM-21
+pace 0.5
+> forceload add 11032 11232 11063 11263
+sleep 2
+> season set MID_WINTER
+> fill 11032 -60 11232 11063 -55 11263 minecraft:air
+> kill @e[type=minecraft:item,x=11032,y=-62,z=11232,dx=31,dy=8,dz=31]
+> setblock 11040 -60 11240 snowrealmagic:fence{Block:"minecraft:oak_fence"}
+> setblock 11048 -60 11240 snowrealmagic:snow[layers=1]{Block:"minecraft:poppy"}
+> cdevtest state 11040 -60 11240
+expect verb=state pos=11040,-60,11240 state="?snowrealmagic:fence
+> pbot spawn s18 11044.5 -60 11244.5 minecraft:overworld survival
+sleep 4
+> pbot pickup s18 off
+> pbot hold s18 minecraft:iron_shovel
+> pbot break s18 11040 -60 11240
+> pbot break s18 11048 -60 11240
+sleep 2
+> cdevtest items 11040 -60 11240 2
+expect verb=items items=\S*minecraft:oak_fence:
+expect verb=items items=\S*minecraft:snow(ball)?:
+> cdevtest items 11048 -60 11240 2
+expect verb=items items=\S*minecraft:poppy:
+expect verb=items items=\S*minecraft:snow(ball)?:
+look SRM-21: the two items lines: each lists the held block and snow; pick block on a snowy fence is a client check (user_checks)
+> pbot remove s18
+> kill @e[type=minecraft:item,x=11032,y=-62,z=11232,dx=31,dy=8,dz=31]
+> season set MID_SPRING
+reject (\[cdevtest\] .*(done=0|error=)|Unknown or incomplete command|Incorrect argument for command)
+
+## SQ-SRM-19 | Snow: Calendar's winter grass rule still slows grass spread with Snow! Real Magic in
+@group A
+@commands `grassOffPenalty` set to 1.0 (live reload) so a winter tick never spreads; a 9x9 dirt pad with a grass center in MID_WINTER, randomTickSpeed 1000 for 60 s; the same on a fresh pad in MID_SPRING; penalty restored
+@pass SRM-18: winter pad holds only its center grass (Calendar's GrassSpreadSeasonMixin runs before Compat's whole-tick replacement); spring pad 3 or more grass; LOOK Neapolitan and Vinery grass are unchanged (Vinery slab spread is SQ-SRM-05)
+@fails mixin order on SpreadingSnowyDirtBlock.randomTick (Calendar priority 800, Compat 900, Snow! Real Magic 1000)
+@code development/creativeCalendar/src/main/java/com/SaintAlfonzo/creativecalendar/mixin/GrassSpreadSeasonMixin.java development/creativeCalendar/src/main/java/com/SaintAlfonzo/creativecalendar/seasons/CropSeasons.java development/creativeCompat/src/main/java/com/SaintAlfonzo/creativecompat/mixin/SrmGrassSpreadMixin.java
+@reviewed 2026-12-04
+@from SRM-18
+pace 0.5
+> forceload add 11064 11232 11127 11263
+sleep 2
+> gamerule doDaylightCycle false
+> time set noon
+> weather clear
+shell sed -i 's/grassOffPenalty = 0.5/grassOffPenalty = 1.0/' config/creativecalendar-common.toml && grep -n 'grassOffPenalty = ' config/creativecalendar-common.toml
+waitlog \[creativecommon\] creativecalendar-common\.toml reloaded 20
+> season set MID_WINTER
+> fill 11067 -61 11235 11077 -61 11245 minecraft:stone
+> fill 11068 -61 11236 11076 -61 11244 minecraft:dirt
+> setblock 11072 -61 11240 minecraft:grass_block
+> fill 11067 -60 11235 11077 -55 11245 minecraft:air
+> pbot spawn s19 11090.5 -60 11250.5 minecraft:overworld creative
+> gamerule randomTickSpeed 1000
+sleep 60
+> gamerule randomTickSpeed 3
+> cdevtest count 11068 -61 11236 11076 -61 11244 minecraft:grass_block
+expect verb=count block=minecraft:grass_block n=1\b
+> season set MID_SPRING
+> fill 11087 -61 11235 11097 -61 11245 minecraft:stone
+> fill 11088 -61 11236 11096 -61 11244 minecraft:dirt
+> setblock 11092 -61 11240 minecraft:grass_block
+> fill 11087 -60 11235 11097 -55 11245 minecraft:air
+> gamerule randomTickSpeed 1000
+sleep 60
+> gamerule randomTickSpeed 3
+> cdevtest count 11088 -61 11236 11096 -61 11244 minecraft:grass_block
+expect verb=count block=minecraft:grass_block n=([3-9]|[1-9]\d)\b
+shell sed -i 's/grassOffPenalty = 1.0/grassOffPenalty = 0.5/' config/creativecalendar-common.toml && grep -n 'grassOffPenalty = ' config/creativecalendar-common.toml
+waitlog \[creativecommon\] creativecalendar-common\.toml reloaded 20
+look SRM-18: Neapolitan and Vinery grass behavior is a writeup-level LOOK (their mixins on the same class still fire: boot log has no mixin apply error naming them)
+bootreject (?i)mixin.*(neapolitan|vinery).*(SpreadingSnowyDirt|GrassBlock).*(fail|error)
+> pbot remove s19
+> fill 11067 -61 11235 11097 -61 11245 minecraft:grass_block
+> gamerule doDaylightCycle true
+reject (\[cdevtest\] .*(done=0|error=)|Unknown or incomplete command|Incorrect argument for command)
+
+## SQ-SRM-20 | Snow: 30 minutes of snowstorm piles snow to 8 layers and no further (no snow block)
+@group B
+@commands nearest snowy plains, a 25x25 grass platform at y 140 with open sky, MID_WINTER, `/weather thunder`, randomTickSpeed 100, 36000 ticks warped; layers read back
+@pass SRM-11: the layers histogram has 8-layer cells; no `minecraft:snow_block` at y 141 and no snow at y 142 (nothing stacks above an 8-layer cell)
+@fails `snowAccumulationMaxLayers` not 8, or Compat `snowFullBecomesBlock` not false (an 8-layer cell turns into a snow block, R5)
+@code development/creativeCompat/src/main/java/com/SaintAlfonzo/creativecompat/mixin/SrmWorldTickMixin.java development/creativeCompat/src/main/java/com/SaintAlfonzo/creativecompat/surface/SnowLayers.java development/creativeCompat/src/main/java/com/SaintAlfonzo/creativecompat/CompatConfig.java config/snowrealmagic-common.toml
+@reviewed 2026-12-04
+@from SRM-11
+pace 0.5
+> gamerule doMobSpawning false
+> gamerule doFireTick false
+> execute unless entity s20 run pbot spawn s20 0 150 0 minecraft:overworld creative
+sleep 3
+> execute positioned 0 70 0 run locate biome minecraft:snowy_plains
+waitlog nearest minecraft:snowy_plains is at 300
+capture SP is at \[(-?\d+), (~|-?\d+), (-?\d+)\]
+> execute positioned {SP1} 70 {SP3} run forceload add ~-16 ~-16 ~16 ~16
+> tp s20 {SP1} 170 {SP3}
+sleep 20
+> season set MID_WINTER
+> fill {SP1-12} 140 {SP3-12} {SP1+12} 140 {SP3+12} minecraft:grass_block
+> fill {SP1-12} 141 {SP3-12} {SP1+12} 150 {SP3+12} minecraft:air
+> gamerule randomTickSpeed 100
+> weather thunder 100000
+> cdevtest tickwarp 36000
+waitlog verb=tickwarp end=done 2400
+> cdevtest ages {SP1-12} 141 {SP3-12} {SP1+12} 141 {SP3+12} minecraft:snow prop=layers
+expect verb=ages .*hist=\S*8:
+> cdevtest count {SP1-12} 141 {SP3-12} {SP1+12} 141 {SP3+12} minecraft:snow_block
+expect verb=count block=minecraft:snow_block n=0\b
+> cdevtest count {SP1-12} 142 {SP3-12} {SP1+12} 143 {SP3+12} minecraft:snow
+expect verb=count block=minecraft:snow n=0\b
+> weather clear
+> gamerule randomTickSpeed 3
+> gamerule doFireTick true
+> pbot remove s20
+> season set MID_SPRING
+reject (\[cdevtest\] .*(done=0|error=)|Unknown or incomplete command|Incorrect argument for command)
+
+## SQ-SRM-21 | Snow: Immersive Weathering snowy stone stairs stay its block in a storm; a torch melts them to stone stairs
+@group B
+@commands nearest snowy plains, stone platform at y 140 (40 east of the snowy plains spot), `immersive_weathering:snowy_stone_stairs` amid 3-layer snow, thunder 12000 ticks warped; then clear weather, a torch beside, randomTickSpeed 100, 6000 ticks warped
+@pass SRM-14: after the storm the block is still `immersive_weathering:snowy_stone_stairs` and no `snowrealmagic:stairs` is on the platform; after the torch it is `minecraft:stone_stairs`
+@fails D9: Snow! Real Magic wrapping IW's snowy stairs (SnowRealMagic.isVariant, the containable rule), or Compat melting missing IW's snowy shapes (meltProducts)
+@code development/creativeCompat/src/main/java/com/SaintAlfonzo/creativecompat/compat/SnowRealMagic.java development/creativeCompat/src/main/java/com/SaintAlfonzo/creativecompat/mixin/IwSnowMeltSrmMixin.java development/creativeCompat/src/main/java/com/SaintAlfonzo/creativecompat/melting kubejs/data/creativecompat/kubejs/tags/melting_tags.js
+@absent immersive_weathering:snowy_stone_stairs
+@reviewed 2026-12-04
+@from SRM-14
+pace 0.5
+> gamerule doMobSpawning false
+> gamerule doFireTick false
+> execute unless entity s21 run pbot spawn s21 0 150 0 minecraft:overworld creative
+sleep 3
+> execute positioned 0 70 0 run locate biome minecraft:snowy_plains
+waitlog nearest minecraft:snowy_plains is at 300
+capture SP is at \[(-?\d+), (~|-?\d+), (-?\d+)\]
+> execute positioned {SP1+40} 70 {SP3} run forceload add ~-16 ~-16 ~16 ~16
+> tp s21 {SP1+40} 170 {SP3}
+sleep 20
+> season set MID_WINTER
+> fill {SP1+36} 140 {SP3-4} {SP1+44} 140 {SP3+4} minecraft:stone
+> fill {SP1+36} 141 {SP3-4} {SP1+44} 150 {SP3+4} minecraft:air
+> fill {SP1+36} 141 {SP3-4} {SP1+44} 141 {SP3+4} minecraft:snow[layers=3]
+> setblock {SP1+40} 141 {SP3} immersive_weathering:snowy_stone_stairs[facing=north]
+> gamerule randomTickSpeed 3
+> weather thunder 100000
+> cdevtest tickwarp 12000
+waitlog verb=tickwarp end=done 900
+> cdevtest state {SP1+40} 141 {SP3}
+expect verb=state .*state="?immersive_weathering:snowy_stone_stairs
+> cdevtest count {SP1+36} 141 {SP3-4} {SP1+44} 142 {SP3+4} snowrealmagic:stairs
+expect verb=count block=snowrealmagic:stairs n=0\b
+> weather clear 100000
+> fill {SP1+41} 141 {SP3} {SP1+41} 142 {SP3} minecraft:air
+> setblock {SP1+41} 141 {SP3} minecraft:torch
+> gamerule randomTickSpeed 100
+> cdevtest tickwarp 6000
+waitlog verb=tickwarp end=done 900
+> gamerule randomTickSpeed 3
+> cdevtest state {SP1+40} 141 {SP3}
+expect verb=state .*state="?minecraft:stone_stairs
+> pbot remove s21
+> gamerule doFireTick true
+> season set MID_SPRING
+reject (\[cdevtest\] .*(done=0|error=)|Unknown or incomplete command|Incorrect argument for command)
+
+## SQ-SRM-22 | Snow: Immersive Weathering snowy cobblestone grows at the pack's 0.5 chance, more than at its default 0.1
+@group B
+@commands nearest snowy plains, a 9x9 cobblestone floor at y 140 (80 east), MID_WINTER, `/weather rain`, randomTickSpeed 3, 6000 ticks warped, snowy cobblestone counted; the scratch copy of `block_growths/block_snowcover.json` set to 0.1, `/reload`, a fresh floor, the same again; file restored
+@pass SRM-32: the 0.5 run has at least 10 snowy cobblestone and more than the 0.1 run (both counts printed)
+@fails the pack's growth_chance override not loaded (IW's 0.1 default)
+@code kubejs/data/immersive_weathering/block_growths/block_snowcover.json
+@absent immersive_weathering:snowy_cobblestone
+@reviewed 2026-12-04
+@from SRM-32
+pace 0.5
+> gamerule doMobSpawning false
+> execute unless entity s22 run pbot spawn s22 0 150 0 minecraft:overworld creative
+sleep 3
+> execute positioned 0 70 0 run locate biome minecraft:snowy_plains
+waitlog nearest minecraft:snowy_plains is at 300
+capture SP is at \[(-?\d+), (~|-?\d+), (-?\d+)\]
+> execute positioned {SP1+80} 70 {SP3} run forceload add ~-16 ~-16 ~16 ~16
+> tp s22 {SP1+80} 170 {SP3}
+sleep 20
+> season set MID_WINTER
+> gamerule randomTickSpeed 3
+> fill {SP1+76} 140 {SP3-4} {SP1+84} 140 {SP3+4} minecraft:cobblestone
+> fill {SP1+76} 141 {SP3-4} {SP1+84} 150 {SP3+4} minecraft:air
+> weather rain 100000
+> cdevtest tickwarp 6000
+waitlog verb=tickwarp end=done 900
+> cdevtest count {SP1+76} 140 {SP3-4} {SP1+84} 140 {SP3+4} immersive_weathering:snowy_cobblestone
+expect verb=count block=immersive_weathering:snowy_cobblestone n=
+shell cp kubejs/data/immersive_weathering/block_growths/block_snowcover.json s1_srm32.bak && sed -i 's/"growth_chance": 0.5/"growth_chance": 0.1/' kubejs/data/immersive_weathering/block_growths/block_snowcover.json && grep -n growth_chance kubejs/data/immersive_weathering/block_growths/block_snowcover.json
+> reload
+sleep 20
+> fill {SP1+76} 140 {SP3-4} {SP1+84} 140 {SP3+4} minecraft:cobblestone
+> fill {SP1+76} 141 {SP3-4} {SP1+84} 150 {SP3+4} minecraft:air
+> cdevtest tickwarp 6000
+waitlog verb=tickwarp end=done 900
+> cdevtest count {SP1+76} 140 {SP3-4} {SP1+84} 140 {SP3+4} immersive_weathering:snowy_cobblestone
+expect verb=count block=immersive_weathering:snowy_cobblestone n=
+shell python3 -I -c "import re,sys; L=open('logs/latest.log',errors='replace').read(); n=[int(x) for x in re.findall(r'verb=count block=immersive_weathering:snowy_cobblestone n=(\d+)', L)[-2:]]; print('SRM-32 snowy cobblestone at 0.5 and 0.1:', n); sys.exit(0 if n[0] >= 10 and n[0] > n[1] else 1)"
+shell mv s1_srm32.bak kubejs/data/immersive_weathering/block_growths/block_snowcover.json
+> reload
+sleep 20
+> weather clear
+> pbot remove s22
+> season set MID_SPRING
+reject (\[cdevtest\] .*(done=0|error=)|Unknown or incomplete command|Incorrect argument for command)

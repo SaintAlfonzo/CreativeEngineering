@@ -1,0 +1,312 @@
+# Scratch run r1205w row writer S3 (fork a, 2026-12-04): crops.md CR-38 to CR-45 and CR-58, the mods' own wild crop
+# spawns, which hold only with `creativedelight-common.toml [worldgen] wildCrops = false` (crops.md 7, note above CR-47).
+# Not run. A fresh normal world (group B) booted with the switch off; each row locates its biome from 0 0, forceloads a
+# 64 x 64 box around the hit and counts the plants (cdevtest count, block below each). One box can miss a rare patch:
+# counts of 0 are a LOOK, not a FAIL. Map: perf/runs/r1205w/S3_map.csv.
+
+@@section 1
+@@title S3a wild crops with the pack placement off (r1205w)
+@@date 2026-12-04
+@@reviewed 2026-12-04
+@@phase worldgen
+@@jars creativedelight creativecommon creativeworldgen
+@@prep difficulty=peaceful spawn-monsters=false spawn-animals=false spawn-npcs=false
+@@prep toml creativedelight-common.toml worldgen wildCrops false
+
+## SQ-CR-04 | Wild crops off: the switch logs its line; plains has the mods' strawberries and corn again
+@group B
+@commands boot log; plains located from 0 0, a 64 x 64 box counted for strawberry bushes and wild corn
+@pass CR-58: the boot log has `[wild-crops] off in creativedelight-common.toml`, no `crop modifiers added` line; LOOK: strawberry bushes and wild corn above 0 in the plains box
+@fails the switch not read (`global.CD.worldgen('wildCrops')`, CDConfig WILD_CROPS) or the toml section name; mods' own biome modifiers still off (`[wild-crops]` system ignored the switch: `enabled()` in wild_crops.js), or the mod spawn is rarer than the 64 x 64 box (look at a second spot of the biome)
+@jars creativedelight creativecommon
+@code kubejs/data/creativedelight/kubejs/_worldgen/wild_crops.js kubejs/data/creativeworldgen/kubejs/worldgen/_biome_rules.js development/creativeDelight/src/main/java/com/SaintAlfonzo/creativedelight/CDConfig.java
+@sources feature_writeup/crops.md
+@reviewed 2026-12-04
+@from CR-58
+pace 0.5
+> gamerule doMobSpawning false
+bootexpect \[wild-crops\] off in creativedelight-common\.toml
+bootreject \[wild-crops\] \d+ crop modifiers added
+> execute positioned 0 70 0 run locate biome minecraft:plains
+waitlog (The nearest minecraft:plains is at|Could not find a biome of type "minecraft:plains") 120
+capture S3P is at \[(-?\d+), (~|-?\d+), (-?\d+)\]
+> execute run forceload add {S3P1-32} {S3P3-32} {S3P1+31} {S3P3+31}
+> cdevtest tickwarp 200
+sleep 12
+> cdevtest count {S3P1-32} 50 {S3P3-32} {S3P1+31} 113 {S3P3+31} neapolitan:strawberry_bush
+> cdevtest count {S3P1-32} 50 {S3P3-32} {S3P1+31} 113 {S3P3+31} corn_delight:wild_corn
+> cdevtest count {S3P1-32} 50 {S3P3-32} {S3P1+31} 113 {S3P3+31} minecraft:grass
+> execute run forceload remove {S3P1-32} {S3P3-32} {S3P1+31} {S3P3+31}
+look plains box: strawberry_bush n and wild_corn n above 0 (mod defaults back); grass above 0 shows the box generated
+reject (\[cdevtest\] .*(done=0|error=)|Unknown (item|block|block type|entity)|Incorrect argument for command|Unknown or incomplete command|That position is not loaded|No player was found)
+
+## SQ-CR-05 | Wild crops off: a vanilla beach has cabbages, sea beets, sandy shrubs, pineapples and cantaloupes; a gravel beach only cantaloupes
+@group B
+@commands `minecraft:beach` and `terralith:gravel_beach` located, 64 x 64 boxes counted
+@pass CR-38: LOOK the beach box has wild cabbages, wild beetroots, sandy shrubs, wild pineapples and cantaloupes on sand; the gravel beach box has cantaloupes and 0 cabbages, beetroots and pineapples
+@fails mods' own biome modifiers still off (`[wild-crops]` system ignored the switch: `enabled()` in wild_crops.js), or the mod spawn is rarer than the 64 x 64 box (look at a second spot of the biome)
+@jars creativedelight creativecommon
+@code kubejs/data/creativedelight/kubejs/_worldgen/wild_crops.js kubejs/data/creativeworldgen/kubejs/worldgen/_biome_rules.js development/creativeDelight/src/main/java/com/SaintAlfonzo/creativedelight/CDConfig.java
+@sources feature_writeup/crops.md
+@reviewed 2026-12-04
+@from CR-38
+pace 0.5
+> gamerule doMobSpawning false
+> execute positioned 0 70 0 run locate biome minecraft:beach
+waitlog (The nearest minecraft:beach is at|Could not find a biome of type "minecraft:beach") 120
+capture S3B is at \[(-?\d+), (~|-?\d+), (-?\d+)\]
+> execute run forceload add {S3B1-32} {S3B3-32} {S3B1+31} {S3B3+31}
+> cdevtest tickwarp 200
+sleep 12
+> cdevtest count {S3B1-32} 50 {S3B3-32} {S3B1+31} 113 {S3B3+31} farmersdelight:wild_cabbages
+> cdevtest count {S3B1-32} 50 {S3B3-32} {S3B1+31} 113 {S3B3+31} farmersdelight:wild_beetroots
+> cdevtest count {S3B1-32} 50 {S3B3-32} {S3B1+31} 113 {S3B3+31} farmersdelight:sandy_shrub
+> cdevtest count {S3B1-32} 50 {S3B3-32} {S3B1+31} 113 {S3B3+31} fruitsdelight:wild_pineapple
+> cdevtest count {S3B1-32} 50 {S3B3-32} {S3B1+31} 113 {S3B3+31} delightful:cantaloupe
+> execute run forceload remove {S3B1-32} {S3B3-32} {S3B1+31} {S3B3+31}
+> execute positioned 0 70 0 run locate biome terralith:gravel_beach
+waitlog (The nearest terralith:gravel_beach is at|Could not find a biome of type "terralith:gravel_beach") 120
+capture S3G is at \[(-?\d+), (~|-?\d+), (-?\d+)\]
+> execute run forceload add {S3G1-32} {S3G3-32} {S3G1+31} {S3G3+31}
+> cdevtest tickwarp 200
+sleep 12
+> cdevtest count {S3G1-32} 50 {S3G3-32} {S3G1+31} 113 {S3G3+31} farmersdelight:wild_cabbages
+> cdevtest count {S3G1-32} 50 {S3G3-32} {S3G1+31} 113 {S3G3+31} farmersdelight:wild_beetroots
+> cdevtest count {S3G1-32} 50 {S3G3-32} {S3G1+31} 113 {S3G3+31} fruitsdelight:wild_pineapple
+> cdevtest count {S3G1-32} 50 {S3G3-32} {S3G1+31} 113 {S3G3+31} delightful:cantaloupe
+> execute run forceload remove {S3G1-32} {S3G3-32} {S3G1+31} {S3G3+31}
+look beach counts above 0 for each plant (on=minecraft:sand for pineapples and cantaloupes); gravel beach: cantaloupe above 0, the other three 0
+reject (\[cdevtest\] .*(done=0|error=)|Unknown (item|block|block type|entity)|Incorrect argument for command|Unknown or incomplete command|That position is not loaded|No player was found)
+
+## SQ-CR-06 | Wild crops off: forest and plains have wild carrots on coarse dirt, onions with alliums and wild corn
+@group B
+@commands `minecraft:forest` and `minecraft:plains` located, 64 x 64 boxes counted
+@pass CR-39: LOOK wild carrots (on=coarse_dirt among the soils), wild onions with alliums, and wild corn about four times the other two, summed over both boxes
+@fails mods' own biome modifiers still off (`[wild-crops]` system ignored the switch: `enabled()` in wild_crops.js), or the mod spawn is rarer than the 64 x 64 box (look at a second spot of the biome)
+@jars creativedelight creativecommon
+@code kubejs/data/creativedelight/kubejs/_worldgen/wild_crops.js kubejs/data/creativeworldgen/kubejs/worldgen/_biome_rules.js development/creativeDelight/src/main/java/com/SaintAlfonzo/creativedelight/CDConfig.java
+@sources feature_writeup/crops.md
+@reviewed 2026-12-04
+@from CR-39
+pace 0.5
+> gamerule doMobSpawning false
+> execute positioned 0 70 0 run locate biome minecraft:forest
+waitlog (The nearest minecraft:forest is at|Could not find a biome of type "minecraft:forest") 120
+capture S3F is at \[(-?\d+), (~|-?\d+), (-?\d+)\]
+> execute run forceload add {S3F1-32} {S3F3-32} {S3F1+31} {S3F3+31}
+> cdevtest tickwarp 200
+sleep 12
+> cdevtest count {S3F1-32} 50 {S3F3-32} {S3F1+31} 113 {S3F3+31} farmersdelight:wild_carrots
+> cdevtest count {S3F1-32} 50 {S3F3-32} {S3F1+31} 113 {S3F3+31} farmersdelight:wild_onions
+> cdevtest count {S3F1-32} 50 {S3F3-32} {S3F1+31} 113 {S3F3+31} minecraft:allium
+> cdevtest count {S3F1-32} 50 {S3F3-32} {S3F1+31} 113 {S3F3+31} corn_delight:wild_corn
+> execute run forceload remove {S3F1-32} {S3F3-32} {S3F1+31} {S3F3+31}
+> execute positioned 0 70 0 run locate biome minecraft:plains
+waitlog (The nearest minecraft:plains is at|Could not find a biome of type "minecraft:plains") 120
+capture S3Q is at \[(-?\d+), (~|-?\d+), (-?\d+)\]
+> execute run forceload add {S3Q1-32} {S3Q3-32} {S3Q1+31} {S3Q3+31}
+> cdevtest tickwarp 200
+sleep 12
+> cdevtest count {S3Q1-32} 50 {S3Q3-32} {S3Q1+31} 113 {S3Q3+31} farmersdelight:wild_carrots
+> cdevtest count {S3Q1-32} 50 {S3Q3-32} {S3Q1+31} 113 {S3Q3+31} farmersdelight:wild_onions
+> cdevtest count {S3Q1-32} 50 {S3Q3-32} {S3Q1+31} 113 {S3Q3+31} minecraft:allium
+> cdevtest count {S3Q1-32} 50 {S3Q3-32} {S3Q1+31} 113 {S3Q3+31} corn_delight:wild_corn
+> execute run forceload remove {S3Q1-32} {S3Q3-32} {S3Q1+31} {S3Q3+31}
+look wild_corn n about 4x carrots and onions; carrots on coarse_dirt
+reject (\[cdevtest\] .*(done=0|error=)|Unknown (item|block|block type|entity)|Incorrect argument for command|Unknown or incomplete command|That position is not loaded|No player was found)
+
+## SQ-CR-07 | Wild crops off: plains strawberries (most ripe red), forest adzuki on dirt; a broken ripe sprout leaves Adzuki Soil
+@group B
+@commands plains and forest located and counted (ages of the strawberry bushes); a ripe adzuki sprout on dirt at y 200 broken by the fake player
+@pass CR-40: LOOK strawberry bushes in plains, most at age 6 (hist), some on coarse dirt; adzuki sprouts in the forest on=minecraft:dirt; the broken sprout leaves `neapolitan:adzuki_soil`
+@fails mods' own biome modifiers still off (`[wild-crops]` system ignored the switch: `enabled()` in wild_crops.js), or the mod spawn is rarer than the 64 x 64 box (look at a second spot of the biome); the soil half: Neapolitan AdzukiSproutsBlock break
+@jars creativedelight creativecommon
+@code kubejs/data/creativedelight/kubejs/_worldgen/wild_crops.js kubejs/data/creativeworldgen/kubejs/worldgen/_biome_rules.js development/creativeDelight/src/main/java/com/SaintAlfonzo/creativedelight/CDConfig.java
+@sources feature_writeup/crops.md
+@reviewed 2026-12-04
+@from CR-40
+pace 0.5
+> gamerule doMobSpawning false
+> execute positioned 0 70 0 run locate biome minecraft:plains
+waitlog (The nearest minecraft:plains is at|Could not find a biome of type "minecraft:plains") 120
+capture S3S is at \[(-?\d+), (~|-?\d+), (-?\d+)\]
+> execute run forceload add {S3S1-32} {S3S3-32} {S3S1+31} {S3S3+31}
+> cdevtest tickwarp 200
+sleep 12
+> cdevtest count {S3S1-32} 50 {S3S3-32} {S3S1+31} 113 {S3S3+31} neapolitan:strawberry_bush
+> cdevtest ages {S3S1-32} 50 {S3S3-32} {S3S1+31} 113 {S3S3+31} neapolitan:strawberry_bush
+> execute run forceload remove {S3S1-32} {S3S3-32} {S3S1+31} {S3S3+31}
+> execute positioned 0 70 0 run locate biome minecraft:forest
+waitlog (The nearest minecraft:forest is at|Could not find a biome of type "minecraft:forest") 120
+capture S3A is at \[(-?\d+), (~|-?\d+), (-?\d+)\]
+> execute run forceload add {S3A1-32} {S3A3-32} {S3A1+31} {S3A3+31}
+> cdevtest tickwarp 200
+sleep 12
+> cdevtest count {S3A1-32} 50 {S3A3-32} {S3A1+31} 113 {S3A3+31} neapolitan:adzuki_sprouts
+> setblock {S3A1} 199 {S3A3} minecraft:dirt
+> setblock {S3A1} 200 {S3A3} neapolitan:adzuki_sprouts[age=6]
+> cdevtest break {S3A1} 200 {S3A3}
+expect verb=break who=fake broken=true
+> cdevtest state {S3A1} 199 {S3A3}
+expect verb=state .*state="?neapolitan:adzuki_soil
+> execute run forceload remove {S3A1-32} {S3A3-32} {S3A1+31} {S3A3+31}
+look strawberry ages hist mostly 6; adzuki count on=minecraft:dirt
+reject (\[cdevtest\] .*(done=0|error=)|Unknown (item|block|block type|entity)|Incorrect argument for command|Unknown or incomplete command|That position is not loaded|No player was found)
+
+## SQ-CR-08 | Wild crops off: windswept hills have a mint pond, usually with a spruce
+@group B
+@commands `minecraft:windswept_hills` located, 64 x 64 box counted
+@pass CR-41: LOOK mint above 0 next to water, a spruce log near it
+@fails mods' own biome modifiers still off (`[wild-crops]` system ignored the switch: `enabled()` in wild_crops.js), or the mod spawn is rarer than the 64 x 64 box (look at a second spot of the biome); the mint pond is Neapolitan's Java feature (rare)
+@jars creativedelight creativecommon
+@code kubejs/data/creativedelight/kubejs/_worldgen/wild_crops.js kubejs/data/creativeworldgen/kubejs/worldgen/_biome_rules.js development/creativeDelight/src/main/java/com/SaintAlfonzo/creativedelight/CDConfig.java
+@sources feature_writeup/crops.md
+@reviewed 2026-12-04
+@from CR-41
+pace 0.5
+> gamerule doMobSpawning false
+> execute positioned 0 70 0 run locate biome minecraft:windswept_hills
+waitlog (The nearest minecraft:windswept_hills is at|Could not find a biome of type "minecraft:windswept_hills") 120
+capture S3W is at \[(-?\d+), (~|-?\d+), (-?\d+)\]
+> execute run forceload add {S3W1-32} {S3W3-32} {S3W1+31} {S3W3+31}
+> cdevtest tickwarp 200
+sleep 12
+> cdevtest count {S3W1-32} 50 {S3W3-32} {S3W1+31} 113 {S3W3+31} neapolitan:mint
+> cdevtest count {S3W1-32} 50 {S3W3-32} {S3W1+31} 113 {S3W3+31} minecraft:spruce_log
+> cdevtest count {S3W1-32} 50 {S3W3-32} {S3W1+31} 113 {S3W3+31} minecraft:water
+> execute run forceload remove {S3W1-32} {S3W3-32} {S3W1+31} {S3W3+31}
+look mint above 0; one box can miss the pond (try a second hit)
+reject (\[cdevtest\] .*(done=0|error=)|Unknown (item|block|block type|entity)|Incorrect argument for command|Unknown or incomplete command|That position is not loaded|No player was found)
+
+## SQ-CR-09 | Wild crops off: jungle has bananas on gravel, wild bell peppers, Rustic wild coffee, melons, cocoa, lychee or mango trees
+@group B
+@commands `minecraft:jungle` located, 64 x 64 box counted
+@pass CR-42: LOOK banana stalks or fronds (on gravel), wild bell peppers, rustic wild coffee, melons, cocoa, lychee or mango leaves above 0
+@fails mods' own biome modifiers still off (`[wild-crops]` system ignored the switch: `enabled()` in wild_crops.js), or the mod spawn is rarer than the 64 x 64 box (look at a second spot of the biome)
+@jars creativedelight creativecommon
+@code kubejs/data/creativedelight/kubejs/_worldgen/wild_crops.js kubejs/data/creativeworldgen/kubejs/worldgen/_biome_rules.js development/creativeDelight/src/main/java/com/SaintAlfonzo/creativedelight/CDConfig.java
+@sources feature_writeup/crops.md
+@reviewed 2026-12-04
+@from CR-42
+pace 0.5
+> gamerule doMobSpawning false
+> execute positioned 0 70 0 run locate biome minecraft:jungle
+waitlog (The nearest minecraft:jungle is at|Could not find a biome of type "minecraft:jungle") 120
+capture S3J is at \[(-?\d+), (~|-?\d+), (-?\d+)\]
+> execute run forceload add {S3J1-32} {S3J3-32} {S3J1+31} {S3J3+31}
+> cdevtest tickwarp 200
+sleep 12
+> cdevtest count {S3J1-32} 50 {S3J3-32} {S3J1+31} 113 {S3J3+31} neapolitan:banana_stalk
+> cdevtest count {S3J1-32} 50 {S3J3-32} {S3J1+31} 113 {S3J3+31} neapolitan:small_banana_frond
+> cdevtest count {S3J1-32} 50 {S3J3-32} {S3J1+31} 113 {S3J3+31} rusticdelight:wild_bell_peppers
+> cdevtest count {S3J1-32} 50 {S3J3-32} {S3J1+31} 113 {S3J3+31} rusticdelight:wild_coffee
+> cdevtest count {S3J1-32} 50 {S3J3-32} {S3J1+31} 113 {S3J3+31} minecraft:melon
+> cdevtest count {S3J1-32} 50 {S3J3-32} {S3J1+31} 113 {S3J3+31} minecraft:cocoa
+> cdevtest count {S3J1-32} 50 {S3J3-32} {S3J1+31} 113 {S3J3+31} fruitsdelight:lychee_leaves
+> cdevtest count {S3J1-32} 50 {S3J3-32} {S3J1+31} 113 {S3J3+31} fruitsdelight:mango_leaves
+> execute run forceload remove {S3J1-32} {S3J3-32} {S3J1+31} {S3J3+31}
+look each count; bananas on=minecraft:gravel
+reject (\[cdevtest\] .*(done=0|error=)|Unknown (item|block|block type|entity)|Incorrect argument for command|Unknown or incomplete command|That position is not loaded|No player was found)
+
+## SQ-CR-10 | Wild crops off: bone meal on jungle grass grows flowers, never wild bell peppers or wild coffee
+@group B
+@commands a 15 x 15 grass platform at y 200 over a located jungle; the fake player bone-meals its centre 8 times; plants counted
+@pass CR-43: 0 wild bell peppers and 0 wild coffee on the platform; LOOK grass and flowers grew
+@fails a crop added as a flower feature of the jungle (wild crop patches must be plain patches since 2026-10-22, V7)
+@jars creativedelight creativecommon
+@code kubejs/data/creativedelight/kubejs/_worldgen/wild_crops.js kubejs/data/creativeworldgen/kubejs/worldgen/_biome_rules.js development/creativeDelight/src/main/java/com/SaintAlfonzo/creativedelight/CDConfig.java
+@sources feature_writeup/crops.md
+@reviewed 2026-12-04
+@from CR-43
+pace 0.5
+> gamerule doMobSpawning false
+> execute positioned 0 70 0 run locate biome minecraft:jungle
+waitlog (The nearest minecraft:jungle is at|Could not find a biome of type "minecraft:jungle") 120
+capture S3K is at \[(-?\d+), (~|-?\d+), (-?\d+)\]
+> forceload add {S3K1-8} {S3K3-8} {S3K1+8} {S3K3+8}
+sleep 8
+> fill {S3K1-7} 199 {S3K3-7} {S3K1+7} 199 {S3K3+7} minecraft:grass_block
+> fill {S3K1-7} 200 {S3K3-7} {S3K1+7} 204 {S3K3+7} minecraft:air
+> cdevtest use {S3K1} 199 {S3K3} held=minecraft:bone_meal face=up
+> cdevtest use {S3K1} 199 {S3K3} held=minecraft:bone_meal face=up
+> cdevtest use {S3K1} 199 {S3K3} held=minecraft:bone_meal face=up
+> cdevtest use {S3K1} 199 {S3K3} held=minecraft:bone_meal face=up
+> cdevtest use {S3K1} 199 {S3K3} held=minecraft:bone_meal face=up
+> cdevtest use {S3K1} 199 {S3K3} held=minecraft:bone_meal face=up
+> cdevtest use {S3K1} 199 {S3K3} held=minecraft:bone_meal face=up
+> cdevtest use {S3K1} 199 {S3K3} held=minecraft:bone_meal face=up
+> cdevtest count {S3K1-7} 200 {S3K3-7} {S3K1+7} 201 {S3K3+7} rusticdelight:wild_bell_peppers
+> cdevtest count {S3K1-7} 200 {S3K3-7} {S3K1+7} 201 {S3K3+7} rusticdelight:wild_coffee
+> cdevtest count {S3K1-7} 200 {S3K3-7} {S3K1+7} 201 {S3K3+7} #minecraft:flowers
+expect verb=count block=rusticdelight:wild_bell_peppers n=0\b
+expect verb=count block=rusticdelight:wild_coffee n=0\b
+look the flowers count above 0
+> forceload remove {S3K1-8} {S3K3-8} {S3K1+8} {S3K3+8}
+reject (\[cdevtest\] .*(done=0|error=)|Unknown (item|block|block type|entity)|Incorrect argument for command|Unknown or incomplete command|That position is not loaded|No player was found)
+
+## SQ-CR-11 | Wild crops off: swamp tea bushes with ferns; basalt deltas coffee and Wither Roots on basalt; crimson forest propelplant on nylium
+@group B
+@commands `minecraft:swamp`, `minecraft:basalt_deltas` and `minecraft:crimson_forest` located, 64 x 64 boxes counted (Nether boxes y 28 to 91)
+@pass CR-44: LOOK swamp wild tea bushes and ferns above 0; basalt deltas wild coffee bushes and wither roots on=minecraft:basalt; crimson forest propelplant on=minecraft:crimson_nylium
+@fails mods' own biome modifiers still off (`[wild-crops]` system ignored the switch: `enabled()` in wild_crops.js), or the mod spawn is rarer than the 64 x 64 box (look at a second spot of the biome)
+@jars creativedelight creativecommon
+@code kubejs/data/creativedelight/kubejs/_worldgen/wild_crops.js kubejs/data/creativeworldgen/kubejs/worldgen/_biome_rules.js development/creativeDelight/src/main/java/com/SaintAlfonzo/creativedelight/CDConfig.java
+@sources feature_writeup/crops.md
+@reviewed 2026-12-04
+@from CR-44
+pace 0.5
+> gamerule doMobSpawning false
+> execute positioned 0 70 0 run locate biome minecraft:swamp
+waitlog (The nearest minecraft:swamp is at|Could not find a biome of type "minecraft:swamp") 120
+capture S3M is at \[(-?\d+), (~|-?\d+), (-?\d+)\]
+> execute run forceload add {S3M1-32} {S3M3-32} {S3M1+31} {S3M3+31}
+> cdevtest tickwarp 200
+sleep 12
+> cdevtest count {S3M1-32} 50 {S3M3-32} {S3M1+31} 113 {S3M3+31} farmersrespite:wild_tea_bush
+> cdevtest count {S3M1-32} 50 {S3M3-32} {S3M1+31} 113 {S3M3+31} minecraft:fern
+> execute run forceload remove {S3M1-32} {S3M3-32} {S3M1+31} {S3M3+31}
+> execute in minecraft:the_nether positioned 0 70 0 run locate biome minecraft:basalt_deltas
+waitlog (The nearest minecraft:basalt_deltas is at|Could not find a biome of type "minecraft:basalt_deltas") 120
+capture S3D is at \[(-?\d+), (~|-?\d+), (-?\d+)\]
+> execute in minecraft:the_nether run forceload add {S3D1-32} {S3D3-32} {S3D1+31} {S3D3+31}
+> cdevtest tickwarp 200
+sleep 12
+> cdevtest count {S3D1-32} 28 {S3D3-32} {S3D1+31} 91 {S3D3+31} farmersrespite:wild_coffee_bush dim=minecraft:the_nether
+> cdevtest count {S3D1-32} 28 {S3D3-32} {S3D1+31} 91 {S3D3+31} farmersrespite:wither_roots dim=minecraft:the_nether
+> execute in minecraft:the_nether run forceload remove {S3D1-32} {S3D3-32} {S3D1+31} {S3D3+31}
+> execute in minecraft:the_nether positioned 0 70 0 run locate biome minecraft:crimson_forest
+waitlog (The nearest minecraft:crimson_forest is at|Could not find a biome of type "minecraft:crimson_forest") 120
+capture S3C is at \[(-?\d+), (~|-?\d+), (-?\d+)\]
+> execute in minecraft:the_nether run forceload add {S3C1-32} {S3C3-32} {S3C1+31} {S3C3+31}
+> cdevtest tickwarp 200
+sleep 12
+> cdevtest count {S3C1-32} 28 {S3C3-32} {S3C1+31} 91 {S3C3+31} nethersdelight:propelplant_cane dim=minecraft:the_nether
+> cdevtest count {S3C1-32} 28 {S3C3-32} {S3C1+31} 91 {S3C3+31} nethersdelight:propelplant_berry_cane dim=minecraft:the_nether
+> execute in minecraft:the_nether run forceload remove {S3C1-32} {S3C3-32} {S3C1+31} {S3C3+31}
+look counts above 0; the on= soils as in the pass
+reject (\[cdevtest\] .*(done=0|error=)|Unknown (item|block|block type|entity)|Incorrect argument for command|Unknown or incomplete command|That position is not loaded|No player was found)
+
+## SQ-CR-12 | Wild crops off: rivers have small river trees on the banks, some with mulberry vines
+@group B
+@commands `minecraft:river` located, 64 x 64 box counted
+@pass CR-45: LOOK river logs and leaves above 0, mulberry vines above 0
+@fails mods' own biome modifiers still off (`[wild-crops]` system ignored the switch: `enabled()` in wild_crops.js), or the mod spawn is rarer than the 64 x 64 box (look at a second spot of the biome); river trees are Upgrade Aquatic's
+@jars creativedelight creativecommon
+@code kubejs/data/creativedelight/kubejs/_worldgen/wild_crops.js kubejs/data/creativeworldgen/kubejs/worldgen/_biome_rules.js development/creativeDelight/src/main/java/com/SaintAlfonzo/creativedelight/CDConfig.java
+@sources feature_writeup/crops.md
+@reviewed 2026-12-04
+@from CR-45
+pace 0.5
+> gamerule doMobSpawning false
+> execute positioned 0 70 0 run locate biome minecraft:river
+waitlog (The nearest minecraft:river is at|Could not find a biome of type "minecraft:river") 120
+capture S3R is at \[(-?\d+), (~|-?\d+), (-?\d+)\]
+> execute run forceload add {S3R1-32} {S3R3-32} {S3R1+31} {S3R3+31}
+> cdevtest tickwarp 200
+sleep 12
+> cdevtest count {S3R1-32} 50 {S3R3-32} {S3R1+31} 113 {S3R3+31} upgrade_aquatic:river_log
+> cdevtest count {S3R1-32} 50 {S3R3-32} {S3R1+31} 113 {S3R3+31} upgrade_aquatic:river_leaves
+> cdevtest count {S3R1-32} 50 {S3R3-32} {S3R1+31} 113 {S3R3+31} upgrade_aquatic:mulberry_vine
+> execute run forceload remove {S3R1-32} {S3R3-32} {S3R1+31} {S3R3+31}
+look counts above 0
+reject (\[cdevtest\] .*(done=0|error=)|Unknown (item|block|block type|entity)|Incorrect argument for command|Unknown or incomplete command|That position is not loaded|No player was found)

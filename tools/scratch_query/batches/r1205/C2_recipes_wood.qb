@@ -1,0 +1,127 @@
+# Row writer C2 (plan_serious_fixes.md step R, 2026-12-04): wood recipes and Mulberry rows. Not run.
+# Format: tools/scratch_query/qrows.py and qrun.py docstrings.
+
+@@section 1
+@@title SQ-RW / CQ-RW driftwood bark, Quark stairs, Mulberry leaves and names, 2026-12-04 ([recipes_wood.md](../../../../feature_writeup/recipes_wood.md))
+@@date 2026-12-04
+@@reviewed 2026-12-04
+@@jars creativecommon creativeengineering creativeworldgen
+@@sources feature_writeup/recipes_wood.md
+@@code kubejs/server_scripts kubejs/data development/creativeCommon/src/main/resources/kubejs_startup/creativecommon/func development/creativeWorldgen/src/main/java/com/SaintAlfonzo/creativeworldgen
+@@table
+## SQ-RW-33 | driftwood on the cutting board and the Create saw gives Driftwood Bark (no Tree Bark), no Abnormals Delight driftwood cutting; no Quark Engineering sawmill recipe from blossom stairs (RW-21, RW-22)
+@group A
+@commands `/cdevtest uses` of the driftwood log and driftwood wood, `rdetail` (its `part=results` lines) of each cutting / saw recipe; `/cdevtest recipes abnormals_delight:cutting`; `/cdevtest uses quark:blossom_planks_stairs`
+@pass RW-21: the log has a `farmersdelight:cutting` and a `create:cutting` recipe to `upgrade_aquatic:stripped_driftwood_log` with `immersive_weathering:upgrade_aquatic/driftwood_bark` at about 0.5, the wood the bark at 0.75; no `farmersdelight:tree_bark` in any of them; no `abnormals_delight:cutting/...driftwood...` recipe; RW-22: no `quarkengineering:` recipe among the stairs' uses
+@fails Tree Bark back: the pack's bark swap for driftwood (wood recipe scripts via `global.NCH`); Abnormals Delight's own left: the remove list; Quark Engineering sawmill back: its stairs-to-planks remove
+@jars creativecommon creativeengineering
+@sources feature_writeup/recipes_wood.md
+@from feature_writeup/recipes_wood.md RW-21 RW-22
+@reviewed 2026-12-04
+> cdevtest uses upgrade_aquatic:driftwood_log
+count verb=uses id=\S+ alone=\S+ serializer=farmersdelight:cutting >= 1
+count verb=uses id=\S+ alone=\S+ serializer=create:cutting >= 1
+capture CA verb=uses id=(\S+) alone=\S+ serializer=farmersdelight:cutting
+> cdevtest rdetail {CA}
+expect verb=rdetail id=\S+ .*(upgrade_aquatic:stripped_driftwood_log)
+expect immersive_weathering:upgrade_aquatic/driftwood_bark
+> cdevtest uses upgrade_aquatic:driftwood
+capture CB verb=uses id=(\S+) alone=\S+ serializer=farmersdelight:cutting
+> cdevtest rdetail {CB}
+> cdevtest recipes driftwood max=60
+reject verb=recipes .*id=abnormals_delight:cutting/\S*driftwood
+reject verb=(recipes|rdetail) .*driftwood.*farmersdelight:tree_bark
+> cdevtest uses quark:blossom_planks_stairs
+reject verb=uses id=quarkengineering:
+look RW-21: the part=results lines give the bark chance (about 0.5 for the log, 0.75 for the wood) for the board and the saw recipes
+reject \[cdevtest\] .*(done=0|error=)
+
+## SQ-RW-34 | Mulberry leaves on the oak trunk stay; one broken leaf leaves the rest; the trunk gone, they decay (RW-30)
+@group A
+@commands `/place feature upgrade_aquatic:river_tree` on grass; leaves counted; 600 random-tick rounds (`randomtick`, about 2 game minutes at speed 3 x 4); one leaf next to the trunk set to air, more random ticks; the trunk filled away, wait 15 s
+@pass RW-30: the `upgrade_aquatic:river_leaves` count is the same after the random ticks; after the broken leaf it is one less and stays; after the trunk is gone it reaches 0 within 15 s
+@fails leaves decay on the tree: the mulberry tree's log is oak while the leaves look for river logs (`#minecraft:logs` distance), the river_tree feature replacement in Worldgen; no decay after the trunk: the leaves not in the fast decay tag
+@jars creativeworldgen
+@sources feature_writeup/recipes_wood.md
+@from feature_writeup/recipes_wood.md RW-30
+@reviewed 2026-12-04
+> forceload add 7104 6400 7135 6431
+sleep 2
+> fill 7104 -61 6400 7135 -61 6431 minecraft:grass_block
+> fill 7104 -60 6400 7135 -40 6431 minecraft:air
+> place feature upgrade_aquatic:river_tree 7118 -60 6416
+sleep 2
+> cdevtest count 7104 -60 6400 7135 -40 6431 upgrade_aquatic:river_leaves
+count verb=count block=upgrade_aquatic:river_leaves n=[1-9]\d* >= 1
+> cdevtest randomtick 7104 -60 6400 7135 -40 6431 600 nofluids
+> cdevtest count 7104 -60 6400 7135 -40 6431 upgrade_aquatic:river_leaves
+shell [ "$(grep -oE 'verb=count block=upgrade_aquatic:river_leaves n=[0-9]+' logs/latest.log | tail -2 | uniq | wc -l)" = 1 ]
+> cdevtest count 7104 -60 6400 7135 -40 6431 #minecraft:logs
+look the leaf count before and after the random ticks is the same (RW-30 first half); then break one leaf next to the trunk by hand from the coordinates in the state lines below, or by the fill below
+> fill 7117 -57 6416 7117 -50 6416 minecraft:air replace upgrade_aquatic:river_leaves
+> fill 7119 -57 6416 7119 -50 6416 minecraft:air replace upgrade_aquatic:river_leaves
+> cdevtest randomtick 7104 -60 6400 7135 -40 6431 300 nofluids
+> cdevtest count 7104 -60 6400 7135 -40 6431 upgrade_aquatic:river_leaves
+look RW-30: the count after the two side columns went is the first count minus those blocks only (the rest stay)
+> fill 7104 -60 6400 7135 -40 6431 minecraft:air replace #minecraft:logs
+sleep 15
+> cdevtest count 7104 -60 6400 7135 -40 6431 upgrade_aquatic:river_leaves
+expect verb=count block=upgrade_aquatic:river_leaves n=0\b
+reject (\[cdevtest\] .*(done=0|error=)|Unknown (item|block|block type|entity|feature)|Incorrect argument for command|Unknown or incomplete command|That position is not loaded)
+> kill @e[type=minecraft:item,x=7118,y=-55,z=6416,distance=..30]
+> fill 7104 -60 6400 7135 -40 6431 minecraft:air
+> forceload remove 7104 6400 7135 6431
+
+## CQ-RW-29 | Mulberry names in hand, JEI and WTHIT; no "River" left (RW-19)
+@group client
+@commands tooltips of the river leaves, sapling, leaf pile, leaf carpet, hedge and the IW leaf pile; JEI search `river` and `mulberry`; the blocks placed (sapling in a pot too), WTHIT shots
+@pass RW-19: tooltips read "Mulberry Leaves", "Mulberry Sapling", "Mulberry Leaf Pile", "Mulberry Leaf Carpet", "Mulberry Hedge" and the IW pile a Mulberry name, none "River"; `jei_search "river"` lists none of these ids; LOOK WTHIT names Mulberry on each placed block and "Potted Mulberry Sapling"
+@fails a River name: the Upgrade Aquatic / IW lang override in kubejs/assets (or Common's assets) not loaded
+@jars creativecommon
+@sources feature_writeup/recipes_wood.md
+@from feature_writeup/recipes_wood.md RW-19
+@reviewed 2026-12-04
+do {"macro": "clean_shot"}
+do {"tooltip_text": "upgrade_aquatic:river_leaves", "expect": "Mulberry Leaves", "reject": "River"}
+do {"tooltip_text": "upgrade_aquatic:river_sapling", "expect": "Mulberry Sapling", "reject": "River"}
+do {"tooltip_text": "upgrade_aquatic:river_leaf_pile", "expect": "Mulberry", "reject": "River"}
+do {"tooltip_text": "upgrade_aquatic:river_leaf_carpet", "expect": "Mulberry", "reject": "River"}
+do {"tooltip_text": "upgrade_aquatic:river_hedge", "expect": "Mulberry Hedge", "reject": "River"}
+do {"tooltip_text": "immersive_weathering:upgrade_aquatic/river_leaf_pile", "expect": "Mulberry", "reject": "River"}
+do {"wait": "jei"}
+do {"jei_search": "river", "reject": "upgrade_aquatic:river_(leaves|sapling|leaf|hedge)|river_leaf_pile"}
+do {"jei_search": "mulberry"}
+shot rw19_jei_mulberry
+do {"jei_search": ""}
+> forceload add 6400 6784 6431 6815
+> fill 6400 100 6784 6414 100 6796 minecraft:grass_block
+> fill 6400 101 6784 6414 104 6796 minecraft:air
+> setblock 6402 101 6790 upgrade_aquatic:river_leaves[persistent=true]
+> setblock 6404 101 6790 upgrade_aquatic:river_sapling
+> setblock 6406 101 6790 upgrade_aquatic:potted_river_sapling
+> setblock 6408 101 6790 upgrade_aquatic:river_leaf_carpet
+> setblock 6410 101 6790 upgrade_aquatic:river_hedge
+> setblock 6412 101 6790 upgrade_aquatic:river_leaf_pile
+do {"look": {"from": "6402 103 6787", "at": "6402 101 6790"}}
+do {"wait": "chunks"}
+do {"wait": 10}
+shot rw19_wthit_leaves
+do {"look": {"from": "6404 103 6787", "at": "6404 101 6790"}}
+do {"wait": 5}
+shot rw19_wthit_sapling
+do {"look": {"from": "6406 103 6787", "at": "6406 101 6790"}}
+do {"wait": 5}
+shot rw19_wthit_potted
+do {"look": {"from": "6408 103 6787", "at": "6408 101 6790"}}
+do {"wait": 5}
+shot rw19_wthit_carpet
+do {"look": {"from": "6410 103 6787", "at": "6410 101 6790"}}
+do {"wait": 5}
+shot rw19_wthit_hedge
+do {"look": {"from": "6412 103 6787", "at": "6412 101 6790"}}
+do {"wait": 5}
+shot rw19_wthit_leaf_pile
+look RW-19: every WTHIT name and the JEI list read Mulberry, no River
+> fill 6400 100 6784 6414 104 6796 minecraft:air
+> forceload remove 6400 6784 6431 6815
+do {"macro": "clean_shot_end"}

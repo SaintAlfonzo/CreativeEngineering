@@ -515,13 +515,13 @@ expect TPF41 fix fish harmless
 @commands MC-122477 baseline: scratch Common jar with `ChatOpenArmMixin` and `ChatOpenCharDropMixin` removed from its mixins json, Debugify MC-122477 off. 50 times: xdotool `/` then Escape (0.3 s apart); 50 times `t`; read the box after each open (shot or `ChatScreen` log line from a scratch client script)
 @pass records the doubled-key rate with both fixes off; also log the gap between key and character if a client script can
 @fails rate 0: xdotool does not reproduce it on this machine; the comparison falls back to the owner's hand test (CQ-CHK-01 method) and to CQ-TPF-64 side effects
-@draft needs a scratch Creative Common jar without ChatOpenArmMixin and ChatOpenCharDropMixin, and a client boot with its own debugify.json (no row step sets either)
+@draft 2026-12-04: needs (1) a scratch Creative Common jar with ChatOpenArmMixin and ChatOpenCharDropMixin taken out of creativecommon.mixins.json, put in the client mods/ before boot (qrun has no client pre-boot step that swaps a jar; a row writer may not build one), (2) the client boot with its own debugify.json (tools/scratch_query/tpf_debugify_cfg.py, also pre-boot), and (3) a reader of the chat box text after each open (no probe logs it; shots only); write the steps once qrun client prep can swap a jar and a config
 ## CQ-TPF-61
 @group client SP
 @commands as CQ-TPF-60 with Debugify MC-122477 on, ours removed
 @pass doubled rate 0
 @fails rate above 0: Debugify misses the late-poll case (thirdparty_fixes.md 4.1)
-@draft needs a scratch Creative Common jar without ChatOpenArmMixin and ChatOpenCharDropMixin, and a client boot with its own debugify.json (no row step sets either)
+@draft 2026-12-04: needs (1) a scratch Creative Common jar with ChatOpenArmMixin and ChatOpenCharDropMixin taken out of creativecommon.mixins.json, put in the client mods/ before boot (qrun has no client pre-boot step that swaps a jar; a row writer may not build one), (2) the client boot with its own debugify.json (tools/scratch_query/tpf_debugify_cfg.py, also pre-boot), and (3) a reader of the chat box text after each open (no probe logs it; shots only); write the steps once qrun client prep can swap a jar and a config
 ## CQ-TPF-62
 @group client SP
 @commands as CQ-TPF-60 with ours (the normal Common jar), Debugify off

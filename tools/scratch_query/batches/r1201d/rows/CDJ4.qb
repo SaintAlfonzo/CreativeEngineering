@@ -7,7 +7,7 @@
 @@date 2026-11-01
 @@jars creativecommon creativedelight
 @@sources feature_writeup/creative_delight.md
-@@code development/creativeDelight/src/main development/creativeDelight/members development/creativeDelight/build.gradle kubejs/data/creativedelight kubejs/data/fruitsdelight/loot_tables/blocks/lemon_tree.json development/creativeEngineering/src/main/resources/creativeengineering.mixins.json development/creativeCompat/src/main/java/com/SaintAlfonzo/creativecompat/compat/RemainderView.java
+@@code development/creativeDelight/build.gradle development/creativeDelight/members/vintage/src/main development/creativeDelight/src/main/java/com/SaintAlfonzo/creativedelight/CreativeDelight.java development/creativeDelight/src/main/java/com/SaintAlfonzo/creativedelight/compat development/creativeDelight/src/main/java/com/SaintAlfonzo/creativedelight/food development/creativeDelight/src/main/java/com/SaintAlfonzo/creativedelight/lunchbox development/creativeDelight/src/main/java/com/SaintAlfonzo/creativedelight/mixin/fruitsdelight development/creativeDelight/src/main/java/com/SaintAlfonzo/creativedelight/oven development/creativeDelight/src/main/resources/META-INF/mods.toml development/creativeDelight/src/main/resources/creativedelight.mixins.json development/creativeDelight/src/main/resources/data/creativedelight/swaps development/creativeDelight/src/main/resources/kubejs_startup/alexsmobs development/creativeDelight/src/main/resources/kubejs_startup/canned_goods development/creativeDelight/src/main/resources/kubejs_startup/creativedelight development/creativeDelight/src/main/resources/kubejs_startup/farmersdelight development/creativeDelight/src/main/resources/kubejs_startup/fruitsdelight development/creativeDelight/src/main/resources/kubejs_startup/immersive_weathering development/creativeDelight/src/main/resources/kubejs_startup/the_dirty_stuff development/creativeDelight/src/main/resources/kubejs_startup/vintagedelight kubejs/data/creativedelight/kubejs/alexsmobs kubejs/data/creativedelight/kubejs/canned_goods kubejs/data/creativedelight/kubejs/creativedelight kubejs/data/creativedelight/kubejs/farmersdelight kubejs/data/creativedelight/kubejs/fruitsdelight kubejs/data/creativedelight/kubejs/immersive_weathering kubejs/data/creativedelight/kubejs/solapplepie kubejs/data/creativedelight/kubejs/vintagedelight kubejs/data/creativedelight/loot_tables
 @@owns development/creativeDelight/src/main/java/com/SaintAlfonzo/creativedelight/compat/CDMixinPlugin.java development/creativeDelight/src/main/resources/META-INF/mods.toml development/creativeDelight/src/main/resources/creativedelight.mixins.json development/creativeDelight/src/main/java/com/SaintAlfonzo/creativedelight/CDConfig.java development/creativeEngineering/src/main/resources/creativeengineering.mixins.json
 @@archived 2026-12-01
 @@prep A: spawn-animals=true
@@ -28,6 +28,7 @@
 @fails A compartment name is not the mod id, or Creative Common still lists a moved mixin
 @reviewed 2026-11-20
 @from batches/r1101/cs4_boot3.qb
+@code development/creativeDelight/build.gradle development/creativeDelight/src/main/java/com/SaintAlfonzo/creativedelight/CreativeDelight.java development/creativeDelight/src/main/java/com/SaintAlfonzo/creativedelight/compat/CDMixinPlugin.java development/creativeDelight/src/main/java/com/SaintAlfonzo/creativedelight/compat/CompatRegistrations.java development/creativeDelight/src/main/resources/META-INF/mods.toml development/creativeDelight/src/main/resources/creativedelight.mixins.json development/creativeDelight/src/main/resources/data/creativedelight/swaps development/creativeDelight/src/main/resources/kubejs_startup/alexsmobs development/creativeDelight/src/main/resources/kubejs_startup/canned_goods development/creativeDelight/src/main/resources/kubejs_startup/creativedelight development/creativeDelight/src/main/resources/kubejs_startup/farmersdelight development/creativeDelight/src/main/resources/kubejs_startup/immersive_weathering development/creativeDelight/src/main/resources/kubejs_startup/the_dirty_stuff kubejs/data/creativedelight/kubejs/alexsmobs kubejs/data/creativedelight/kubejs/canned_goods kubejs/data/creativedelight/kubejs/farmersdelight kubejs/data/creativedelight/kubejs/immersive_weathering
 bootreject creativedelight\.mixins\.json.*(Error|error|failed)
 shell grep -c "from creativedelight.mixins.json" logs/debug.log; grep -o "Mixing [A-Za-z_.]* from creativedelight.mixins.json" logs/debug.log | sed 's/Mixing //;s/ from.*//' | sort -u > cd_mx.txt; wc -l < cd_mx.txt; echo "also from CE:"; grep -o "Mixing [A-Za-z_.]* from creativeengineering.mixins.json" logs/debug.log | sed 's/Mixing //;s/ from.*//' | sort -u | comm -12 - cd_mx.txt; rm -f cd_mx.txt
 look the moved common mixins apply from creativedelight.mixins.json, none also from creativeengineering.mixins.json
@@ -61,6 +62,7 @@ shell grep -E "\[creativedelight\] members" logs/latest.log | cut -c60-400; ls m
 @fails `OvenRegistry` / `PowderedSugarRegistry` / `DisplayDelightDishes` not registered from CD
 @reviewed 2026-11-20
 @from batches/r1101/cs4_boot3.qb passed
+@code development/creativeDelight/build.gradle development/creativeDelight/src/main/java/com/SaintAlfonzo/creativedelight/CreativeDelight.java development/creativeDelight/src/main/java/com/SaintAlfonzo/creativedelight/compat development/creativeDelight/src/main/java/com/SaintAlfonzo/creativedelight/food development/creativeDelight/src/main/java/com/SaintAlfonzo/creativedelight/oven development/creativeDelight/src/main/resources/META-INF/mods.toml development/creativeDelight/src/main/resources/creativedelight.mixins.json development/creativeDelight/src/main/resources/data/creativedelight/swaps development/creativeDelight/src/main/resources/kubejs_startup/creativedelight
 # self-contained since r1118 (judge-4, 2026-11-18): home marker capture {H} was never set; ids follow the owning mod since 2026-11-09 (creativeengineering: -> creativedelight:), bot qa spawned here (r1101 p1_server position)
 > forceload add 0 0 16 16
 > execute unless entity qa run pbot spawn qa 0 -60 0 minecraft:overworld survival
@@ -81,6 +83,7 @@ shell grep -iE "missing.*(oven|powdered_sugar_block|placed_)|Registry Object not
 @fails `cd_core.js` did not register CDConfig, or ran after the first `cfg` call
 @reviewed 2026-11-20
 @from batches/r1101/cs4_boot3.qb
+@code development/creativeDelight/build.gradle development/creativeDelight/src/main/java/com/SaintAlfonzo/creativedelight/CreativeDelight.java development/creativeDelight/src/main/java/com/SaintAlfonzo/creativedelight/compat/CDMixinPlugin.java development/creativeDelight/src/main/java/com/SaintAlfonzo/creativedelight/compat/CompatRegistrations.java development/creativeDelight/src/main/resources/META-INF/mods.toml development/creativeDelight/src/main/resources/creativedelight.mixins.json development/creativeDelight/src/main/resources/data/creativedelight/swaps development/creativeDelight/src/main/resources/kubejs_startup/creativedelight
 shell grep -E "NCH.cfg\] (no .*COOKING|no .*CROP_DROPS|creativedelight:)" logs/kubejs/server.log | head -5 | cut -c1-200; grep "creativedelight config class" logs/kubejs/server.log | head -2 | cut -c1-200; grep -cE "section in any registered config" logs/kubejs/server.log; true
 kjsreject no COOKING section|no CROP_DROPS section
 look no missing-section WARN; overrides name creativedelight:
@@ -92,6 +95,7 @@ look no missing-section WARN; overrides name creativedelight:
 @fails `soil_yield.js` still loading CEConfig
 @reviewed 2026-11-20
 @from batches/r1101/cs4_boot3.qb
+@code development/creativeDelight/build.gradle development/creativeDelight/src/main/java/com/SaintAlfonzo/creativedelight/CreativeDelight.java development/creativeDelight/src/main/java/com/SaintAlfonzo/creativedelight/compat/CDMixinPlugin.java development/creativeDelight/src/main/java/com/SaintAlfonzo/creativedelight/compat/CompatRegistrations.java development/creativeDelight/src/main/resources/META-INF/mods.toml development/creativeDelight/src/main/resources/creativedelight.mixins.json development/creativeDelight/src/main/resources/data/creativedelight/swaps development/creativeDelight/src/main/resources/kubejs_startup/creativedelight kubejs/data/creativedelight/kubejs/creativedelight
 > reload
 waitlog (Reloaded|reload) 180
 sleep 15
@@ -105,6 +109,7 @@ kjsreject no switch in CDConfig
 @fails Lunchbox registration guard or class path wrong
 @reviewed 2026-11-20
 @from batches/r1101/cs4_boot3.qb
+@code development/creativeDelight/build.gradle development/creativeDelight/src/main/java/com/SaintAlfonzo/creativedelight/CreativeDelight.java development/creativeDelight/src/main/java/com/SaintAlfonzo/creativedelight/compat/CDMixinPlugin.java development/creativeDelight/src/main/java/com/SaintAlfonzo/creativedelight/compat/CompatRegistrations.java development/creativeDelight/src/main/java/com/SaintAlfonzo/creativedelight/lunchbox development/creativeDelight/src/main/resources/META-INF/mods.toml development/creativeDelight/src/main/resources/creativedelight.mixins.json development/creativeDelight/src/main/resources/data/creativedelight/swaps development/creativeDelight/src/main/resources/kubejs_startup/creativedelight kubejs/data/creativedelight/kubejs/solapplepie
 # self-contained since r1118 (judge-4, 2026-11-18): lunchbox recipes are creativedelight:lunchbox/ and creativedelight:shaped/*lunchbox*; ids follow the owning mod since 2026-11-09 (creativeengineering: -> creativedelight:), bot qa spawned here (r1101 p1_server position)
 > forceload add 0 0 16 16
 > execute unless entity qa run pbot spawn qa 0 -60 0 minecraft:overworld survival
@@ -125,6 +130,7 @@ reject verb=\S+ .*done=0
 @fails Member not nested or its mixin config missing in the nested jar
 @reviewed 2026-11-26
 @from batches/r1101/cs4_boot3.qb
+@code development/creativeDelight/build.gradle development/creativeDelight/src/main/java/com/SaintAlfonzo/creativedelight/CreativeDelight.java development/creativeDelight/src/main/java/com/SaintAlfonzo/creativedelight/compat/CDMixinPlugin.java development/creativeDelight/src/main/java/com/SaintAlfonzo/creativedelight/compat/CompatRegistrations.java development/creativeDelight/src/main/resources/META-INF/mods.toml development/creativeDelight/src/main/resources/creativedelight.mixins.json development/creativeDelight/src/main/resources/data/creativedelight/swaps development/creativeDelight/src/main/resources/kubejs_startup/creativedelight
 # 2026-11-20 (r1120fix): the {H} home was never captured and qa never spawned; the squid half duplicated SQ-CDJ4-08b, so this row keeps the nest item only
 # r1124fx judge-2 (2026-11-24): id is creativedelight:emu_nest since the compartments carve (swaps/compartments.json maps the old incubation_additions id)
 > forceload add 0 0 16 16
@@ -142,6 +148,7 @@ expect Gave 1\s+\[.*\] to qa
 @fails Baby Mobs member not nested
 @reviewed 2026-11-23
 @from batches/r1102b/s3_A.qb passed
+@code development/creativeDelight/build.gradle development/creativeDelight/src/main/java/com/SaintAlfonzo/creativedelight/CreativeDelight.java development/creativeDelight/src/main/java/com/SaintAlfonzo/creativedelight/compat development/creativeDelight/src/main/java/com/SaintAlfonzo/creativedelight/food development/creativeDelight/src/main/java/com/SaintAlfonzo/creativedelight/lunchbox development/creativeDelight/src/main/java/com/SaintAlfonzo/creativedelight/oven development/creativeDelight/src/main/resources/META-INF/mods.toml development/creativeDelight/src/main/resources/creativedelight.mixins.json development/creativeDelight/src/main/resources/data/creativedelight/swaps development/creativeDelight/src/main/resources/kubejs_startup/alexsmobs development/creativeDelight/src/main/resources/kubejs_startup/canned_goods development/creativeDelight/src/main/resources/kubejs_startup/creativedelight development/creativeDelight/src/main/resources/kubejs_startup/farmersdelight development/creativeDelight/src/main/resources/kubejs_startup/immersive_weathering development/creativeDelight/src/main/resources/kubejs_startup/the_dirty_stuff kubejs/data/creativedelight/kubejs/alexsmobs kubejs/data/creativedelight/kubejs/canned_goods kubejs/data/creativedelight/kubejs/creativedelight kubejs/data/creativedelight/kubejs/farmersdelight kubejs/data/creativedelight/kubejs/immersive_weathering kubejs/data/creativedelight/kubejs/solapplepie
 # r1120lr batch fault: x 130 z 500 was not loaded and spawn-animals was false; the row loads its chunk, the section's @@prep sets spawn-animals=true
 # mobs/tweaks #21, 2026-11-23: r1120lr and r1123cd lost the squid to vanilla despawn, not to the age: the bot qa at 0 0 is
 # over 128 blocks away, so a water animal is discarded on its next tick. PersistenceRequired keeps it; the age is the check.
@@ -168,6 +175,7 @@ reject No entity was found
 @fails `farming/trees #3`, CD `LemonTreePickYieldMixin` (pick), `data/fruitsdelight/loot_tables/blocks/lemon_tree.json` (break)
 @reviewed 2026-11-20
 @from batches/r1102b/s3_A.qb
+@code development/creativeDelight/build.gradle development/creativeDelight/src/main/java/com/SaintAlfonzo/creativedelight/CreativeDelight.java development/creativeDelight/src/main/java/com/SaintAlfonzo/creativedelight/compat/CDMixinPlugin.java development/creativeDelight/src/main/java/com/SaintAlfonzo/creativedelight/compat/CompatRegistrations.java development/creativeDelight/src/main/java/com/SaintAlfonzo/creativedelight/mixin/fruitsdelight development/creativeDelight/src/main/resources/META-INF/mods.toml development/creativeDelight/src/main/resources/creativedelight.mixins.json development/creativeDelight/src/main/resources/data/creativedelight/swaps development/creativeDelight/src/main/resources/kubejs_startup/creativedelight development/creativeDelight/src/main/resources/kubejs_startup/fruitsdelight kubejs/data/creativedelight/kubejs/fruitsdelight kubejs/data/creativedelight/loot_tables
 > forceload add 128 496 140 506
 sleep 3
 > pbot spawn lem 135 -60 503 minecraft:overworld survival
@@ -201,6 +209,7 @@ look pick: the verb=items fruitsdelight:lemon count plus the bot's "Found N" = 2
 @fails `creativedelight/fruit_cuts.js` lemon row (moved from `fruitsdelight/recipes.js`). r1120lr batch fault: the row predated A6
 @reviewed 2026-11-20
 @from batches/r1102b/s3_A.qb
+@code development/creativeDelight/build.gradle development/creativeDelight/src/main/java/com/SaintAlfonzo/creativedelight/CreativeDelight.java development/creativeDelight/src/main/java/com/SaintAlfonzo/creativedelight/compat/CDMixinPlugin.java development/creativeDelight/src/main/java/com/SaintAlfonzo/creativedelight/compat/CompatRegistrations.java development/creativeDelight/src/main/resources/META-INF/mods.toml development/creativeDelight/src/main/resources/creativedelight.mixins.json development/creativeDelight/src/main/resources/data/creativedelight/swaps development/creativeDelight/src/main/resources/kubejs_startup/creativedelight development/creativeDelight/src/main/resources/kubejs_startup/fruitsdelight kubejs/data/creativedelight/kubejs/creativedelight kubejs/data/creativedelight/kubejs/fruitsdelight
 > cdevtest rdetail lemon_cutting
 > cdevtest rdetail lemon_slice_from_whole
 > cdevtest rdetail fruitsdelight:cutting/lemon_slice
@@ -217,6 +226,7 @@ reject verb=\S+ .*done=0
 @fails `baking/sweets #6`, `dishes/jams #6`, CD `fruitsdelight/recipes.js` Jams take slices
 @reviewed 2026-11-20
 @from batches/r1103/sB_2.qb
+@code development/creativeDelight/build.gradle development/creativeDelight/members/vintage/src/main development/creativeDelight/src/main/java/com/SaintAlfonzo/creativedelight/CreativeDelight.java development/creativeDelight/src/main/java/com/SaintAlfonzo/creativedelight/compat/CDMixinPlugin.java development/creativeDelight/src/main/java/com/SaintAlfonzo/creativedelight/compat/CompatRegistrations.java development/creativeDelight/src/main/resources/META-INF/mods.toml development/creativeDelight/src/main/resources/creativedelight.mixins.json development/creativeDelight/src/main/resources/data/creativedelight/swaps development/creativeDelight/src/main/resources/kubejs_startup/creativedelight development/creativeDelight/src/main/resources/kubejs_startup/farmersdelight development/creativeDelight/src/main/resources/kubejs_startup/fruitsdelight development/creativeDelight/src/main/resources/kubejs_startup/vintagedelight kubejs/data/creativedelight/kubejs/farmersdelight kubejs/data/creativedelight/kubejs/fruitsdelight kubejs/data/creativedelight/kubejs/vintagedelight
 > cdevtest rdetail farmersdelight:cooking/orange_jelly
 > cdevtest rdetail farmersdelight:cooking/lemon_jelly
 > cdevtest rdetail fruitsdelight:mixing/flowing_orange_jam
@@ -236,6 +246,7 @@ reject verb=\S+ .*done=0
 @fails same
 @reviewed 2026-11-21
 @from batches/r1103/sB_2.qb
+@code development/creativeDelight/build.gradle development/creativeDelight/members/vintage/src/main development/creativeDelight/src/main/java/com/SaintAlfonzo/creativedelight/CreativeDelight.java development/creativeDelight/src/main/java/com/SaintAlfonzo/creativedelight/compat/CDMixinPlugin.java development/creativeDelight/src/main/java/com/SaintAlfonzo/creativedelight/compat/CompatRegistrations.java development/creativeDelight/src/main/resources/META-INF/mods.toml development/creativeDelight/src/main/resources/creativedelight.mixins.json development/creativeDelight/src/main/resources/data/creativedelight/swaps development/creativeDelight/src/main/resources/kubejs_startup/creativedelight development/creativeDelight/src/main/resources/kubejs_startup/farmersdelight development/creativeDelight/src/main/resources/kubejs_startup/fruitsdelight development/creativeDelight/src/main/resources/kubejs_startup/vintagedelight kubejs/data/creativedelight/kubejs/farmersdelight kubejs/data/creativedelight/kubejs/fruitsdelight kubejs/data/creativedelight/kubejs/vintagedelight
 # r1120lr batch fault: x 130-134 z 500 was not loaded; the row loads its own chunks
 > forceload add 124 494 140 506
 sleep 3

@@ -1,0 +1,234 @@
+# Row writer C3 (plan_serious_fixes.md step R, 2026-12-04): movement tests the server writers skipped because they
+# need the client's own key input (S4 stepstool, S1 effects and elytra). Capture client, single-player void world,
+# survival on a stone floor at y 100 (feet at 101); keys through the driver's walk / jump / sneak steps (client_capture.md
+# 2.2 Movement). Setup as CQ-STL-02 (C2_stepstool.qb). x 70448 and up. Map: perf/runs/r1205w/C3_map.csv. Not run.
+
+@@section 1
+@@title C3 stepstool keys, Double Jump, vanilla elytra takeoff (r1205)
+@@date 2026-12-04
+@@reviewed 2026-12-04
+@@jars creativeequipment creativebrewing creativecommon
+@@sources feature_writeup/stepstool.md feature_writeup/effects.md feature_writeup/gear_tuning.md
+@@code development/creativeEquipment/src/main/java/com/SaintAlfonzo/creativeequipment/stepstool
+@@table
+
+## CQ-STL-03 | Step-up keys: a tap does nothing; W, A, S, D, crouch and a fresh Jump step off; held Jump stays up (STL-06, STL-08, STL-09, STL-10)
+@group client
+@commands red stepstool in the Curios feet slot, survival, still on the floor; tap Sprint + Jump 2 ticks; then step up (Sprint + Jump 12 ticks) and walk 6 ticks with each of W, A, S, D in turn (step up again before each); step up and sneak 6 ticks; step up, release 10 ticks, press Jump; step up and keep holding Jump 40 ticks after letting go of Sprint
+@pass STL-06: after the tap and landing y is 101 (no step up); STL-08: each walk ends at y 101 away from the start; STL-09: crouch ends at 101; the fresh Jump ends at 101 with no move line above 102.0 (no jump); STL-10: y 102 through the 40 held-Jump ticks
+@fails a tap steps up: `holdTicks` (default 5) not read by `StepstoolClient`; no step off: the client's input check or the server's step-off packet; a jump on step off: `jumpWasDown` latch
+@from STL-06 STL-08 STL-09 STL-10
+> forceload add 70448 0 70463 15
+sleep 2
+> effect clear @s
+> clear @s
+> fill 70448 100 0 70463 100 15 minecraft:stone
+> fill 70448 101 0 70463 106 15 minecraft:air
+> tp @s 70455 101 8 0 0
+do [{"fly": false}, {"wait": 20}]
+> gamemode survival
+> curios replace feet 0 @s with creativeequipment:red_stepstool
+do {"player_pos": true, "expect": "player_pos \\S+ 101(\\.0+)? "}
+do {"walk": 2, "keys": "sprint jump", "after": 30}
+do {"player_pos": true, "expect": "player_pos \\S+ 101(\\.0+)? .*ground true"}
+do {"walk": 12, "keys": "sprint jump", "after": 10}
+do {"player_pos": true, "expect": "player_pos \\S+ 102(\\.0+)? "}
+do {"walk": 6, "keys": "forward", "after": 20}
+do {"player_pos": true, "expect": "player_pos \\S+ 101(\\.0+)? "}
+> tp @s 70455 101 8 0 0
+do {"wait": 10}
+do {"walk": 12, "keys": "sprint jump", "after": 10}
+do {"walk": 6, "keys": "left", "after": 20}
+do {"player_pos": true, "expect": "player_pos \\S+ 101(\\.0+)? "}
+> tp @s 70455 101 8 0 0
+do {"wait": 10}
+do {"walk": 12, "keys": "sprint jump", "after": 10}
+do {"walk": 6, "keys": "back", "after": 20}
+do {"player_pos": true, "expect": "player_pos \\S+ 101(\\.0+)? "}
+> tp @s 70455 101 8 0 0
+do {"wait": 10}
+do {"walk": 12, "keys": "sprint jump", "after": 10}
+do {"walk": 6, "keys": "right", "after": 20}
+do {"player_pos": true, "expect": "player_pos \\S+ 101(\\.0+)? "}
+> tp @s 70455 101 8 0 0
+do {"wait": 10}
+do {"walk": 12, "keys": "sprint jump", "after": 10}
+do {"player_pos": true, "expect": "player_pos \\S+ 102(\\.0+)? "}
+do {"sneak": 6}
+do {"wait": 20}
+do {"player_pos": true, "expect": "player_pos \\S+ 101(\\.0+)? "}
+do {"walk": 12, "keys": "sprint jump", "after": 10}
+do {"player_pos": true, "expect": "player_pos \\S+ 102(\\.0+)? "}
+do {"jump": 20}
+do {"player_pos": true, "expect": "player_pos \\S+ 101(\\.0+)? "}
+do {"walk": 12, "keys": "sprint jump", "after": 0}
+do {"walk": 40, "keys": "jump", "after": 0}
+do {"player_pos": true, "expect": "player_pos \\S+ 102(\\.0+)? "}
+look the READ move lines: after the fresh Jump no pos above 102.0 (a step off, not a jump arc); during the 40 held-Jump ticks y stays 102
+do {"wait": 20}
+> gamemode creative
+> curios clear @s feet
+> fill 70448 100 0 70463 106 15 minecraft:air
+> forceload remove 70448 0 70463 15
+
+## CQ-STL-04 | Step-up refusals: moving, in the air, crouching, under a 2-high ceiling, no stool worn (STL-11)
+@group client
+@commands survival, red stepstool worn; Sprint + Jump held while walking forward; Jump then Sprint + Jump mid-air; Sneak + Sprint + Jump; standing under a ceiling 2 blocks up; the stool removed, Sprint + Jump
+@pass every case ends with the player on the floor at y 101 and no stepped-up rest at 102 (move lines: no 20-tick run at 102.0)
+@fails a step up in any case: the shared check in `Stepstool` (still, on ground, not crouching, room above, stool worn) skipped on one side
+@from STL-11
+> forceload add 70480 0 70495 15
+sleep 2
+> effect clear @s
+> clear @s
+> fill 70480 100 0 70495 100 15 minecraft:stone
+> fill 70480 101 0 70495 106 15 minecraft:air
+> setblock 70492 103 8 minecraft:stone
+> tp @s 70483 101 8 -90 0
+do [{"fly": false}, {"wait": 20}]
+> gamemode survival
+> curios replace feet 0 @s with creativeequipment:red_stepstool
+do {"walk": 12, "keys": "forward sprint jump", "after": 30}
+do {"player_pos": true, "expect": "player_pos \\S+ 101(\\.0+)? "}
+> tp @s 70483 101 4 -90 0
+do {"wait": 10}
+do {"jump": 3}
+do {"walk": 12, "keys": "sprint jump", "after": 30}
+do {"player_pos": true, "expect": "player_pos \\S+ 101(\\.0+)? "}
+> tp @s 70483 101 12 -90 0
+do {"wait": 10}
+do {"walk": 12, "keys": "sneak sprint jump", "after": 30}
+do {"player_pos": true, "expect": "player_pos \\S+ 101(\\.0+)? "}
+> tp @s 70492 101 8 -90 0
+do {"wait": 10}
+do {"walk": 12, "keys": "sprint jump", "after": 30}
+do {"player_pos": true, "expect": "player_pos \\S+ 101(\\.0+)? "}
+> curios clear @s feet
+> tp @s 70486 101 8 -90 0
+do {"wait": 10}
+do {"walk": 12, "keys": "sprint jump", "after": 30}
+do {"player_pos": true, "expect": "player_pos \\S+ 101(\\.0+)? "}
+look the READ move lines show jumps landing at 101 and no 20-tick rest at 102.0 in any case
+> gamemode creative
+> fill 70480 100 0 70495 106 15 minecraft:air
+> forceload remove 70480 0 70495 15
+
+## CQ-STL-05 | On the stool the player reaches one block higher (STL-16)
+@group client
+@commands survival, red stepstool worn, a stone block 7 above the floor (y 108); look straight up from the floor: `target`; step up, look up again: `target`
+@pass from the floor `target miss` (the block's underside is past survival reach); on the stool `target block minecraft:stone at ... 108 ...`
+@fails no gain: the stepped-up state moves the player model but not the eye position (the server-side y set by `Stepstool`)
+@from STL-16
+> forceload add 70512 0 70527 15
+sleep 2
+> effect clear @s
+> clear @s
+> fill 70512 100 0 70527 100 15 minecraft:stone
+> fill 70512 101 0 70527 110 15 minecraft:air
+> setblock 70519 108 8 minecraft:stone
+> tp @s 70519 101 8 0 -90
+do [{"fly": false}, {"wait": 20}]
+> gamemode survival
+> curios replace feet 0 @s with creativeequipment:red_stepstool
+do {"look": {"yaw": 0, "pitch": -90}}
+do {"wait": 5}
+do {"target": true, "expect": "target miss"}
+do {"walk": 12, "keys": "sprint jump", "after": 10}
+do {"player_pos": true, "expect": "player_pos \\S+ 102(\\.0+)? "}
+do {"look": {"yaw": 0, "pitch": -90}}
+do {"wait": 5}
+do {"target": true, "expect": "target block minecraft:stone at \\S+ 108 "}
+> gamemode creative
+> curios clear @s feet
+> fill 70512 100 0 70527 110 15 minecraft:air
+> forceload remove 70512 0 70527 15
+
+## CQ-STL-06 | Rebound Step Up key with sprintJump off: only the key steps up, Sprint + Jump jumps (STL-14)
+@group client
+@commands bind `key.creativeengineering.stepstool` (unbound by default) in the client's options.txt, `[stepstool] sprintJump = false` in `config/creativeequipment-common.toml`, relaunch; hold the key 12 ticks standing still; then Sprint + Jump
+@pass the key steps up (y 102); Sprint + Jump makes a normal jump and lands at 101
+@fails `StepstoolClient` reads `sprintJump` once at load, or the key mapping not consulted
+@from STL-14
+@draft the driver's walk step holds only the vanilla movement keys (forward ... attack) and `press` taps a key once, so a hold of the mod's own key mapping has no step yet; the first runner either adds a `keys` name for any mapping to `Moves.java` (devtools change, owner call) or runs it by hand
+
+## CQ-EF-05 | Clark Wine: Jump Boost I height and one mid-air jump; with Jump Boost II on top, the Jump Boost II height and still the mid-air jump (EF-10, EF-31)
+@group client
+@commands survival on the floor: a plain jump (baseline); `/effect give @s minecraft:jump_boost 60 1` alone, a jump; clear; drink a Clark Wine (`eat`), `effects` read, one jump, then a jump with a second press 6 ticks in; `/effect give @s minecraft:jump_boost 60 1`, a jump, then a jump with a second press
+@pass EF-10: after the wine the effects read lists `vinery:double_jump`; the single jump peaks about 0.5 above the baseline peak (Jump Boost I); the double press reaches y 103.5 or more (a second jump in the air); EF-31: with Jump Boost II on top the single jump peaks as the Jump Boost II alone jump, and the double press still goes higher (LOOK the move lines for the peaks)
+@fails no mid-air jump: Vinery's client jump handler (port); JB II plus wine higher than JB II alone: the effects.md 2.7 fix (higher jump power counts, not the sum) regressed
+@from EF-10 EF-31
+@code development/creativeBrewing/members/vinery/src/main/java development/creativeCommon/src/main/java/com/SaintAlfonzo/creativecommon
+> forceload add 70544 0 70559 15
+sleep 2
+> effect clear @s
+> clear @s
+> fill 70544 100 0 70559 100 15 minecraft:stone
+> fill 70544 101 0 70559 112 15 minecraft:air
+> tp @s 70551 101 8 0 0
+do [{"fly": false}, {"wait": 20}]
+> gamemode survival
+do {"jump": 20}
+> effect give @s minecraft:jump_boost 60 1
+do {"wait": 5}
+do {"jump": 20}
+> effect clear @s
+> item replace entity @s weapon.mainhand with vinery:clark_wine 1
+do {"look": {"yaw": 0, "pitch": -90}}
+do {"eat": true}
+do {"effects": true, "expect": "effects vinery:double_jump"}
+do {"wait": 10}
+do {"jump": 20}
+do {"wait": 10}
+do {"jump": 6}
+do {"jump": 30}
+expect READ move \d+ pos \S+ (10[3-9]\.[5-9]|10[4-9]\.)\S*
+do {"wait": 10}
+> effect give @s minecraft:jump_boost 60 1
+do {"wait": 5}
+do {"jump": 20}
+do {"wait": 10}
+do {"jump": 6}
+do {"jump": 30}
+look peaks from the READ move lines in order: baseline about 102.25, JB II alone, wine single about 102.8, wine double 103.5+, wine + JB II single equal to JB II alone, wine + JB II double higher still
+> effect clear @s
+> gamemode creative
+> clear @s
+> fill 70544 100 0 70559 112 15 minecraft:air
+> forceload remove 70544 0 70559 15
+
+## CQ-GR-50 | Vanilla elytra keep Easy Elytra Takeoff's stock rule: launch from one glass block over a drop, none from the floor (GR-29)
+@group client
+@commands creative, not flying, vanilla elytra worn, fireworks in hand; on one glass block 6 above the floor (nothing in the 3 x 3 two below): use a firework, read `FallFlying`; then standing on the floor (blocks two below): use a firework, read `FallFlying`
+@pass glass over the drop: `FallFlying` 1 (stock rule: air below); on the floor: 0 (no forced takeoff; only `#creativeequipment:elytra_chestplates` skip the air check)
+@fails a floor launch: `EasyElytraTakeoffGroundCheckMixin` skips the check for vanilla elytra too (gear_tuning.md 2.8)
+@from GR-29
+@code development/creativeCommon/src/main/java/com/SaintAlfonzo/creativecommon
+do {"macro": "clean_shot"}
+> forceload add 70576 0 70591 15
+sleep 2
+> fill 70576 100 0 70591 100 15 minecraft:stone
+> fill 70576 101 0 70591 112 15 minecraft:air
+> setblock 70583 106 8 minecraft:glass
+> item replace entity @s armor.chest with minecraft:elytra
+> item replace entity @s weapon.mainhand with minecraft:firework_rocket{Fireworks:{Flight:1b}} 4
+> item replace entity @s weapon.offhand with minecraft:air
+> tp @s 70583 107 8 0 -20
+do {"fly": false}
+do {"wait": 10}
+do {"use": true}
+do {"wait": 10}
+> data get entity @s FallFlying
+expect CMD /data get entity @s FallFlying -> 1
+do {"wait": 40}
+> tp @s 70580 101 4 0 -20
+do {"fly": false}
+do {"wait": 20}
+do {"use": true}
+do {"wait": 10}
+> data get entity @s FallFlying
+expect CMD /data get entity @s FallFlying -> 0
+do {"fly": true}
+> clear @s
+> fill 70576 100 0 70591 112 15 minecraft:air
+> forceload remove 70576 0 70591 15
+do {"macro": "clean_shot_end"}

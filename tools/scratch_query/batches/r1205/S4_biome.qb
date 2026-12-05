@@ -1,0 +1,135 @@
+# Scratch run r1205 (row writer S4, 2026-12-04): never-run biome tuning writeup tests without a row. Group B (normal
+# world, made fresh by the step, so after 2026-10-19). Boot 2 is a fresh world with `replace_with` set on
+# terralith:yellowstone. Rows run in file order: locates first, then the solve and switch rows, the climate dumps last
+# (they rewrite the samples the solver reads). perf/runs/r1205w/S4_map.csv maps test ids to rows.
+
+@@section 1
+@@title S4 biome tuning (r1205)
+@@phase worldgen
+@@date 2026-12-04
+@@reviewed 2026-12-04
+@@jars creativeworldgen creativedevtools
+@@sources feature_writeup/biome_tuning.md
+@@code kubejs/data/creativeworldgen/kubejs/worldgen/biome_overrides.js development/creativeWorldgen/src/main/java/com/SaintAlfonzo/creativeworldgen/worldgen/BiomeLayoutTuner.java development/creativeWorldgen/src/main/java/com/SaintAlfonzo/creativeworldgen/CWGConfig.java#biomeLayout kubejs/generation_scripts/worldgen/biome_config.json kubejs/data/creativedevtools/kubejs/dump/dump_climate.js
+@@prep B: boot=2: run python3 -c "import json;p='kubejs/generation_scripts/worldgen/biome_config.json';d=json.load(open(p));d['dimensions']['minecraft:overworld']['biomes']['terralith:yellowstone']['replace_with']='minecraft:plains';json.dump(d,open(p,'w'),indent=1)"
+@@prep B: boot=2: fresh
+
+## SQ-WG-01 | New world: the solve line at creation; the rare and never-hit biomes are found
+@group B
+@commands boot log; from spawn `/locate biome` for the four rarity-floor biomes, the nine once never-spawning ones and the two cave biomes
+@pass the boot log has `[biome-tuning] override minecraft:overworld (N tuned` (or the cache line on a cached solve); every locate answers "The nearest ... is at"
+@fails a biome missing from the tuned layout (`target_pct` in biome_config.json), or the layout not applied at world creation (highPriorityData)
+@from WG-09 WG-10 WG-11 WG-13
+bootexpect \[biome-tuning\] (override minecraft:overworld \(\d+ tuned|inputs unchanged, reusing the last solve)
+> locate biome terralith:lush_desert
+waitlog (The nearest terralith:lush_desert is at|Could not find a biome of type "terralith:lush_desert") 180
+> locate biome terralith:lavender_forest
+waitlog (The nearest terralith:lavender_forest is at|Could not find a biome of type "terralith:lavender_forest") 180
+> locate biome terralith:red_oasis
+waitlog (The nearest terralith:red_oasis is at|Could not find a biome of type "terralith:red_oasis") 180
+> locate biome terralith:siberian_grove
+waitlog (The nearest terralith:siberian_grove is at|Could not find a biome of type "terralith:siberian_grove") 180
+> locate biome minecraft:stony_shore
+waitlog (The nearest minecraft:stony_shore is at|Could not find a biome of type "minecraft:stony_shore") 180
+> locate biome terralith:basalt_cliffs
+waitlog (The nearest terralith:basalt_cliffs is at|Could not find a biome of type "terralith:basalt_cliffs") 180
+> locate biome terralith:caldera
+waitlog (The nearest terralith:caldera is at|Could not find a biome of type "terralith:caldera") 180
+> locate biome terralith:frozen_cliffs
+waitlog (The nearest terralith:frozen_cliffs is at|Could not find a biome of type "terralith:frozen_cliffs") 180
+> locate biome terralith:granite_cliffs
+waitlog (The nearest terralith:granite_cliffs is at|Could not find a biome of type "terralith:granite_cliffs") 180
+> locate biome terralith:valley_clearing
+waitlog (The nearest terralith:valley_clearing is at|Could not find a biome of type "terralith:valley_clearing") 180
+> locate biome terralith:white_cliffs
+waitlog (The nearest terralith:white_cliffs is at|Could not find a biome of type "terralith:white_cliffs") 180
+> locate biome terralith:shield_clearing
+waitlog (The nearest terralith:shield_clearing is at|Could not find a biome of type "terralith:shield_clearing") 180
+> locate biome terralith:volcanic_crater
+waitlog (The nearest terralith:volcanic_crater is at|Could not find a biome of type "terralith:volcanic_crater") 180
+> locate biome terralith:cave/frostfire_caves
+waitlog (The nearest terralith:cave/frostfire_caves is at|Could not find a biome of type "terralith:cave/frostfire_caves") 180
+> locate biome terralith:cave/mantle_caves
+waitlog (The nearest terralith:cave/mantle_caves is at|Could not find a biome of type "terralith:cave/mantle_caves") 180
+count The nearest \S+ is at == 15
+reject Could not find a biome of type
+look the boot line reads "72 tuned" (WG-10's count); world creation time against an earlier group B boot is an owner judgment
+reject Unknown or incomplete command|Incorrect argument for command
+
+## SQ-WG-02 | Solve on /reload: unchanged inputs reuse the cache; an edited multiplier re-solves and writes result_pct
+@group B
+@commands `/reload`; then `minecraft:badlands` multiplier 1 -> 1.3 in the scratch server's biome_config.json and `/reload`; the edit undone and `/reload`
+@pass first reload: `inputs unchanged, reusing the last solve`; after the edit: `override minecraft:overworld (` and badlands' `result_pct` changed in the file
+@fails the cache key misses the multiplier, or the write-back of solver stats
+@from WG-01
+> reload
+waitlog \[biome-tuning\] inputs unchanged, reusing the last solve 120
+shell python3 -c "import json;p='kubejs/generation_scripts/worldgen/biome_config.json';d=json.load(open(p));b=d['dimensions']['minecraft:overworld']['biomes']['minecraft:badlands'];print('before',b['result_pct']);open('$OUT/s4_wg01_before.txt','w').write(str(b['result_pct']));b['multiplier']=1.3;json.dump(d,open(p,'w'),indent=1)"
+> reload
+waitlog \[biome-tuning\] override minecraft:overworld \( 300
+sleep 5
+shell python3 -c "import json;p='kubejs/generation_scripts/worldgen/biome_config.json';d=json.load(open(p));b=d['dimensions']['minecraft:overworld']['biomes']['minecraft:badlands'];a=open('$OUT/s4_wg01_before.txt').read();print('after',b['result_pct'],'before',a);assert str(b['result_pct'])!=a"
+shell python3 -c "import json;p='kubejs/generation_scripts/worldgen/biome_config.json';d=json.load(open(p));d['dimensions']['minecraft:overworld']['biomes']['minecraft:badlands']['multiplier']=1;json.dump(d,open(p,'w'),indent=1)"
+> reload
+sleep 30
+reject \[biome-tuning\] .*(Exception|error)
+reject Unknown or incomplete command|Incorrect argument for command
+
+## SQ-WG-03 | Off switch: biomeLayout false -> no solve on /reload; back on -> solve again
+@group B
+@commands `[worldgen.systems] biomeLayout = false` in creativeworldgen-common.toml, `/reload` between two marks; then true and `/reload`
+@pass no `[biome-tuning]` line between the marks; after the switch back a `[biome-tuning]` line
+@fails `CWGConfig` biomeLayout not read by the solver, or the OwnConfigWatcher did not reload the toml (wait longer)
+@from WG-03 (the reload half; a stock-layout new world would need a third fresh boot)
+# live edit on purpose: Common's OwnConfigWatcher reloads Creative Worldgen's toml 1 s after a save
+shell python3 "$INST/tools/scratch_query/qrun.py" toml config/creativeworldgen-common.toml worldgen.systems biomeLayout false
+sleep 4
+> say S4WG03 A
+> reload
+sleep 30
+> say S4WG03 B
+shell awk '/S4WG03 A$/{p=1} /S4WG03 B$/{p=0} p' logs/latest.log | grep "biome-tuning" | head -5; true
+shell ! (awk '/S4WG03 A$/{p=1} /S4WG03 B$/{p=0} p' logs/latest.log | grep -q "\[biome-tuning\] \(override\|inputs unchanged\)")
+shell python3 "$INST/tools/scratch_query/qrun.py" toml config/creativeworldgen-common.toml worldgen.systems biomeLayout true
+sleep 4
+> reload
+waitlog \[biome-tuning\] (override minecraft:overworld|inputs unchanged) 300
+reject Unknown or incomplete command|Incorrect argument for command
+
+## SQ-WG-04 | /dumpclimate 500 and /dumpclimatecaves 500 rewrite the samples; the Nether and End skip the caves; biome_config names both files
+@group B
+@commands a stamp file, `/dumpclimate 500`, `/dumpclimatecaves 500`, `/reload`; files newer than the stamp listed
+@pass three `<dim>.json.gz` newer than the stamp (`dumpclimate done in` a few seconds); `minecraft__overworld.caves.json.gz` newer; `[dumpclimatecaves] skipping` for the Nether and the End; after the reload `samples.file` names both overworld files
+@fails `dump_climate.js` output path (generation_scripts vs exported), or the caves skip rule
+@from WG-08 WG-12
+shell touch $OUT/s4_wg08.stamp
+> dumpclimate 500
+waitlog dumpclimate done in 300
+> dumpclimatecaves 500
+waitlog dumpclimatecaves done in 600
+shell find kubejs/generation_scripts/worldgen/climate -name "*.json.gz" -newer $OUT/s4_wg08.stamp | sort
+shell test "$(find kubejs/generation_scripts/worldgen/climate -name '*.json.gz' ! -name '*.caves.json.gz' -newer $OUT/s4_wg08.stamp | wc -l)" -eq 3
+shell test -n "$(find kubejs/generation_scripts/worldgen/climate -name 'minecraft__overworld.caves.json.gz' -newer $OUT/s4_wg08.stamp)"
+expect \[dumpclimatecaves\] skipping minecraft:the_nether
+expect \[dumpclimatecaves\] skipping minecraft:the_end
+> reload
+sleep 60
+shell python3 -c "import json;d=json.load(open('kubejs/generation_scripts/worldgen/biome_config.json'));f=d['dimensions']['minecraft:overworld']['samples']['file'];print(f);assert 'minecraft__overworld.json.gz' in f and 'minecraft__overworld.caves.json.gz' in f"
+look `dumpclimate done in` reads a few seconds; no chunk generation lines while it ran
+reject Unknown or incomplete command|Incorrect argument for command
+
+## SQ-WG-05 | replace_with: a new world with terralith:yellowstone replaced by plains never has yellowstone
+@group B
+@boot 2
+@commands boot 2 is a fresh world after `replace_with = minecraft:plains` on terralith:yellowstone (section prep); `/locate biome` both
+@pass yellowstone: "Could not find a biome of type"; plains found; the boot log's overworld line counts 1 replaced
+@fails `replace_with` relabel in `BiomeLayoutTuner`
+@from WG-07
+bootexpect \[biome-tuning\] override minecraft:overworld \(\d+ tuned, \d+ removed, [1-9]\d* replaced
+> locate biome terralith:yellowstone
+waitlog (The nearest terralith:yellowstone is at|Could not find a biome of type "terralith:yellowstone") 300
+> locate biome minecraft:plains
+waitlog (The nearest minecraft:plains is at|Could not find a biome of type "minecraft:plains") 180
+expect Could not find a biome of type "terralith:yellowstone"
+expect The nearest minecraft:plains is at
+reject Unknown or incomplete command|Incorrect argument for command

@@ -1,0 +1,72 @@
+# Row writer C2 (fork F3), 2026-12-04: server rows for never-run wild flower tests (flowers.md 7: FL-01, FL-12, FL-13).
+# The side split listed them as client; all three read the server log or generated blocks, so they are SQ rows here.
+# Method as r1204/w4_world.qb: one scratch dimension zztest:BIOME per biome (fixed biome source), Chunky radius 200,
+# region files read offline with region_blocks.py. Map: perf/runs/r1205w/C2_map.csv.
+
+@@section 1
+@@title SQ-FL wild flowers: load lines, meadow, switch off (r1205 row writer C2)
+@@phase worldgen
+@@date 2026-12-04
+@@jars creativeworldgen creativecommon
+@@sources feature_writeup/flowers.md
+@@code kubejs/data/creativeworldgen/kubejs/worldgen/wild_flowers.js kubejs/generation_scripts/worldgen/wild_flowers.json config/creativeworldgen-common.toml
+@@reviewed 2026-12-04
+@@prep B: run mkdir -p kubejs/data/zztest/dimension && for b in minecraft:meadow minecraft:taiga; do printf '{"type":"minecraft:overworld","generator":{"type":"minecraft:noise","settings":"minecraft:overworld","biome_source":{"type":"minecraft:fixed","biome":"%s"}}}' "$b" > "kubejs/data/zztest/dimension/${b#*:}.json"; done
+@@prep B: boot=2: toml creativeworldgen-common.toml worldgen.systems wildFlowers false
+@@table
+
+## SQ-FL-01 | wild flowers load: palette and flower feature counts, pairs in tags, no problem lines (FL-01)
+@group B
+@commands boot; read the `[wild-flowers]` lines of the boot log
+@pass FL-01: `[wild-flowers] 99 Botania palette features, N flower features` (N 19 in the writeup, 23 since the later entries) and `M flower/biome pairs in K tags`; no `[wild-flowers]` error or warning line (could not read, not in, typo, mod not loaded)
+@fails wild_flowers.js `load()` (config, snapshot or traits path), a stale biome snapshot (rerun tools/gen_wild_flowers.py)
+@reviewed 2026-12-04
+@from FL-01
+bootexpect \[wild-flowers\] 99 Botania palette features, \d+ flower features
+bootexpect \[wild-flowers\] \d+ flower/biome pairs in \d+ tags
+bootreject \[wild-flowers\] (could not|.*is not in|.*typo|mod not loaded|.*follows)
+bootreject \[wild-flowers\] off in
+look the flower feature count (23 on 2026-11-20 runs; FL-01 still says 19)
+
+## SQ-FL-02 | meadow keeps vanilla's flower mix plus a few Flower Patch blocks (FL-13)
+@group B
+@commands Chunky radius 200 in zztest:meadow; offline block counts of vanilla meadow flowers and `flowerpatch:*_patch`
+@pass FL-13: the meadow's vanilla flowers (dandelion, poppy, allium, azure bluet, cornflower, oxeye daisy, tulips) are there and outnumber the patch blocks; some `flowerpatch:` patch blocks; LOOK at the counts against vanilla's mix
+@fails wild_flowers.json `existing` meadow entries (scale, flower_patch share)
+@reviewed 2026-12-04
+@from FL-13
+pace 0.5
+> forceload add 1700 1500
+> chunky world zztest:meadow
+> chunky shape square
+> chunky center 1700 1500
+> chunky radius 200
+> chunky start
+waitlog Task finished for zztest:meadow 1800
+> save-all flush
+waitlog Saved the game 300
+shell L="$(sed -n 's/^level-name=//p' server.properties)/dimensions/zztest/meadow"; python3 -I $INST/tools/scratch_query/region_blocks.py blocks "$L" '^(minecraft:(dandelion|poppy|allium|azure_bluet|cornflower|oxeye_daisy|[a-z]+_tulip)|flowerpatch:[a-z_]+_patch|botania:[a-z_]+_mystical_flower)$' --box 1500 1300 1900 1700 --json fl_meadow.json | sed -n 1,3p
+shell python3 -I -c "import json,re,sys; c=json.load(open('fl_meadow.json'))['by_id']; n=lambda r: sum(v for k,v in c.items() if re.fullmatch(r,k)); v=n('minecraft:(dandelion|poppy|allium|azure_bluet|cornflower|oxeye_daisy|[a-z]+_tulip)'); p=n('flowerpatch:[a-z_]+_patch'); r=(v>0 and 0<p<v); print('FL-13 meadow: vanilla flowers', v, 'patch blocks', p, ':', r); print(sorted(c.items(), key=lambda x:-x[1])[:14]); sys.exit(0 if r else 1)"
+look the meadow mix in the printed counts reads like vanilla's (several flower kinds, none missing), patch blocks a small share
+
+## SQ-FL-03 | wildFlowers = false: new chunks get Botania's random colors and no pack patches (FL-12)
+@group B
+@boot 2
+@commands boot 2 with `[worldgen.systems] wildFlowers = false` (section prep); Chunky radius 200 in zztest:taiga (first generated now); offline counts of Botania colors and Flower Patch blocks
+@pass FL-12: the boot log has `[wild-flowers] off in creativeworldgen-common.toml`; the taiga holds Botania flowers of colors outside its palette (green, blue, brown, orange) and no `flowerpatch:` patch block
+@fails the `enabled()` read in wild_flowers.js (config key path); wildFlowers features still in the biome tags (pack datapack not gated)
+@reviewed 2026-12-04
+@from FL-12
+pace 0.5
+bootexpect \[wild-flowers\] off in creativeworldgen-common.toml
+> forceload add 1700 1500
+> chunky world zztest:taiga
+> chunky shape square
+> chunky center 1700 1500
+> chunky radius 200
+> chunky start
+waitlog Task finished for zztest:taiga 1800
+> save-all flush
+waitlog Saved the game 300
+shell L="$(sed -n 's/^level-name=//p' server.properties)/dimensions/zztest/taiga"; python3 -I $INST/tools/scratch_query/region_blocks.py blocks "$L" '^(flowerpatch:[a-z_]+_patch|botania:[a-z_]+_mystical_flower)$' --box 1500 1300 1900 1700 --json fl_taiga_off.json | sed -n 1,3p
+shell python3 -I -c "import json,re,sys; c=json.load(open('fl_taiga_off.json'))['by_id']; n=lambda r: sum(v for k,v in c.items() if re.fullmatch(r,k)); o=n('botania:(?!(green|blue|brown|orange)_)[a-z_]+_mystical_flower'); p=n('flowerpatch:[a-z_]+_patch'); r=(o>0 and p==0); print('FL-12 taiga off: off-palette Botania', o, 'patch blocks', p, ':', r); sys.exit(0 if r else 1)"

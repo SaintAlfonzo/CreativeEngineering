@@ -1,0 +1,48 @@
+# Row writer C2 (plan_serious_fixes.md step R, 2026-12-04): oven on a dedicated server with a client. Not run.
+# Run with `qrun.py pair OUT GAME BATCH RES` (qpair.py docstring): srv> on the server console, cli> / do on the client.
+
+@@section 1
+@@title CQ-OV oven menu and JEI on a dedicated server, 2026-12-04 ([oven.md](../../../../feature_writeup/oven.md) 7)
+@@date 2026-12-04
+@@reviewed 2026-12-04
+@@jars creativedelight
+@@sources feature_writeup/oven.md
+@@code development/creativeDelight/src/main/java/com/SaintAlfonzo/creativedelight/oven
+@@table
+## CQ-OV-03 | oven on a dedicated server: menu opens, slots sync, a bake shows on the client, JEI Baking page present (OV-14)
+@group client
+@commands pair run: the server places an oven over a lit campfire with a cookie bake; the client player opens it, reads the slots, waits for the bake, reads the output; JEI Baking category
+@pass OV-14: `assert_screen OvenScreen`; client slot 0 reads `creativedelight:cookie_dough`, slot 6 `creativedelight:baking_sheet`; after the bake slot 9 reads `minecraft:cookie x12` on the client; the JEI Baking category opens
+@fails no menu on the client: `OvenMenu` client constructor (IForgeMenuType extra data: the position); slots empty on the client: the menu's slot sync; no JEI page: recipes not sent to the client (`creativedelight:baking` serializer missing on the client side)
+@jars creativedelight
+@sources feature_writeup/oven.md
+@from feature_writeup/oven.md OV-14
+@reviewed 2026-12-04
+srv> op @a
+srv> gamemode creative @a
+srv> forceload add 7040 6400 7071 6431
+sleep 2
+srv> fill 7040 100 6400 7050 100 6410 minecraft:stone
+srv> fill 7040 101 6400 7050 104 6410 minecraft:air
+srv> setblock 7044 100 6406 minecraft:campfire[lit=true]
+srv> setblock 7044 101 6406 creativedelight:oven[facing=north]{Inventory:{Size:10,Items:[{Slot:0,id:"creativedelight:cookie_dough",Count:1b},{Slot:1,id:"minecraft:cocoa_beans",Count:1b},{Slot:2,id:"minecraft:cocoa_beans",Count:1b},{Slot:6,id:"creativedelight:baking_sheet",Count:1b}]}}
+srv> tp @a 7044 101 6403 0 30
+sleep 3
+do {"look": {"from": "7044 103 6403", "at": "7044 101 6406"}}
+do {"wait": "chunks"}
+do {"use": "block"}
+do {"wait": "screen:OvenScreen"}
+do {"assert_screen": "OvenScreen"}
+do {"slot_item": 0, "expect": "creativedelight:cookie_dough"}
+do {"slot_item": 6, "expect": "creativedelight:baking_sheet"}
+do {"wait": 400}
+do {"slot_item": 9, "expect": "minecraft:cookie x12"}
+shot ov14_server_oven_gui
+do {"screen": "close"}
+do {"wait": "jei"}
+do {"screen": "jei_category:creativedelight:baking"}
+shot ov14_server_jei_baking
+do {"screen": "close"}
+look OV-14: the GUI shows the slots and the cookies after the bake; the Baking page lists the oven recipes
+srv> fill 7040 100 6400 7050 104 6410 minecraft:air
+srv> forceload remove 7040 6400 7071 6431

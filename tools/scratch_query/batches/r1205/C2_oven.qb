@@ -1,0 +1,236 @@
+# Row writer C2 (plan_serious_fixes.md step R, 2026-12-04): Creative Delight oven rows (server and client). Not run.
+# Format: tools/scratch_query/qrows.py and qrun.py docstrings. Oven slots (SQ-W2FP-07, -08): 0-5 grid, 6 tool,
+# 8 container (plating), 9 output.
+
+@@section 1
+@@title SQ-OV oven plating and dough blocks on a scratch server, 2026-12-04 ([oven.md](../../../../feature_writeup/oven.md) 7)
+@@date 2026-12-04
+@@reviewed 2026-12-04
+@@jars creativedelight
+@@sources feature_writeup/oven.md
+@@code development/creativeDelight/src/main/java/com/SaintAlfonzo/creativedelight/oven kubejs/data/creativedelight/kubejs/creativedelight/baking.js
+@@table
+## SQ-OV-01 | muffins wait for paper and serve on a right-click with paper; the mangosteen cake needs no bowl; dough blocks craft both ways, drop themselves (OV-07, OV-35 server half)
+@group A
+@commands an oven over a lit campfire with a pumpkin muffin bake and no paper, `tickwarp 400`, oven data; `/cdevtest use` with 4 paper; `rdetail` of the mangosteen cake bake; dough block recipes (`makes` / `uses`); a dough block broken with a shovel
+@pass OV-07: after the bake the muffins wait (no muffin in output slot 9), the use with paper gives `creativedelight:pumpkin_muffin*4` and takes 4 paper; `creativedelight:baking/mangosteen_cake` has no `container` field (result goes straight out); OV-35: each of Gingerdough, Cookie Dough, Sweet Potato Dough, Oat Dough, Cucumber Dough and Sourdough Block has a 9-to-1 craft and a 1-to-9 craft; the broken block drops itself
+@fails muffins out without paper: the muffin bakes lost `container` (`F.muffinBake` in baking.js); paper not taken: `OvenBlockEntity` serve path; dough block recipe missing: the dough block recipes in Creative Delight's KubeJS (OV-35 section of oven.md)
+@code development/creativeDelight/src/main/java/com/SaintAlfonzo/creativedelight/oven kubejs/data/creativedelight/kubejs/creativedelight/baking.js
+@jars creativedelight
+@sources feature_writeup/oven.md
+@from feature_writeup/oven.md OV-07 OV-35
+@reviewed 2026-12-04
+> forceload add 6912 6400 6943 6431
+> weather clear 100000
+sleep 2
+> fill 6912 -60 6400 6943 -55 6431 minecraft:air
+> setblock 6914 -60 6404 minecraft:campfire[lit=true]
+> setblock 6914 -59 6404 creativedelight:oven[facing=north]{Inventory:{Size:10,Items:[{Slot:0,id:"farmersdelight:pumpkin_slice",Count:1b},{Slot:1,id:"farmersdelight:pumpkin_slice",Count:1b},{Slot:2,id:"create:wheat_flour",Count:1b},{Slot:3,id:"farmersdelight:milk_bottle",Count:1b},{Slot:4,id:"minecraft:egg",Count:1b},{Slot:5,id:"minecraft:sugar",Count:1b},{Slot:6,id:"creativedelight:muffin_tin",Count:1b}]}}
+> cdevtest tickwarp 400
+waitlog verb=tickwarp end=done 60
+> data get block 6914 -59 6404
+expect 6914, -59, 6404 has the following block data: .*creativedelight:pumpkin_muffin
+> cdevtest inv 6914 -59 6404
+reject verb=inv slot=9 item=creativedelight:pumpkin_muffin
+> cdevtest use 6914 -59 6404 held=minecraft:paper*8 face=north
+expect verb=use main=creativedelight:pumpkin_muffin\*4|verb=use main=minecraft:paper\*4
+> cdevtest inv 6914 -59 6404
+look OV-07: the data line after the bake holds the 4 muffins in the waiting slot (not slot 9); the use reply shows 4 muffins served (in hand or popped out) and 4 paper used
+> cdevtest rdetail creativedelight:baking/mangosteen_cake
+expect verb=rdetail id=creativedelight:baking/mangosteen_cake serializer=creativedelight:baking result=fruitsdelight:mangosteen_cake
+reject verb=rdetail id=creativedelight:baking/mangosteen_cake part=fields value=.*container
+# OV-35 dough blocks
+> cdevtest makes creativedelight:gingerdough_block
+> cdevtest makes creativedelight:cookie_dough_block
+> cdevtest makes creativedelight:sweet_potato_dough_block
+> cdevtest makes creativedelight:oat_dough_block
+> cdevtest makes creativedelight:cucumber_dough_block
+> cdevtest makes creativedelight:sourdough_block
+count verb=makes item=creativedelight:(gingerdough|cookie_dough|sweet_potato_dough|oat_dough|cucumber_dough|sourdough)_block n=[1-9] >= 6
+> cdevtest uses creativedelight:gingerdough_block
+> cdevtest uses creativedelight:cookie_dough_block
+> cdevtest uses creativedelight:sweet_potato_dough_block
+> cdevtest uses creativedelight:oat_dough_block
+> cdevtest uses creativedelight:cucumber_dough_block
+> cdevtest uses creativedelight:sourdough_block
+count verb=uses id=\S+ alone=true serializer=minecraft:crafting_sha\S+ >= 6
+> setblock 6920 -60 6404 creativedelight:cookie_dough_block
+> cdevtest break 6920 -60 6404 held=minecraft:iron_shovel
+expect verb=break .*creativedelight:cookie_dough_block
+reject (\[cdevtest\] .*(done=0|error=)|Unknown (item|block|block type|entity)|Incorrect argument for command|Unknown or incomplete command|That position is not loaded)
+> fill 6912 -60 6400 6943 -55 6431 minecraft:air
+> forceload remove 6912 6400 6943 6431
+
+@@section 2
+@@title SQ-OV oven ingredient counts on, 2026-12-04 ([oven.md](../../../../feature_writeup/oven.md) 2.6.1, 7)
+@@date 2026-12-04
+@@reviewed 2026-12-04
+@@jars creativedelight
+@@sources feature_writeup/oven.md
+@@code development/creativeDelight/src/main/java/com/SaintAlfonzo/creativedelight/oven kubejs/data/creativedelight/kubejs/creativedelight/baking.js
+@@prep toml creativedelight-common.toml cooking ovenIngredientCounts true
+@@table
+## SQ-OV-02 | counts on: apple pie is 4 slots and takes exactly 1/2/1/1; 1 apple does not start; honey bottles come back (OV-18)
+@group A
+@commands boot with `[cooking] ovenIngredientCounts = true`; `rdetail creativedelight:baking/apple_pie`; three ovens over lit campfires: crust + 1 apple + sugar + sugar; crust x2 + apple x3 + sugar x2 + sugar x2; honey cake rdetail and a bake with its ingredients (2 honey bottles in one slot); `tickwarp 400`, oven data
+@pass OV-18: apple pie rdetail has 4 ingredients with the apple counted 2; the 1-apple oven has no pie and keeps its items; the second oven has one apple pie and keeps crust 1, apple 1, sugar 1, sugar 1; the honey cake oven gives the cake and 2 glass bottles in its leftover slots
+@fails 5 slots shown: the KubeJS bakes ignore the switch (`n(id, count)` in baking.js only with the switch); wrong amounts taken: `BakingRecipe` count matching, `OvenBlockEntity` consume; bottles lost: the leftover path (`Remainders`)
+@code development/creativeDelight/src/main/java/com/SaintAlfonzo/creativedelight/oven kubejs/data/creativedelight/kubejs/creativedelight/baking.js
+@jars creativedelight
+@sources feature_writeup/oven.md
+@from feature_writeup/oven.md OV-18
+@reviewed 2026-12-04
+> forceload add 6976 6400 7007 6431
+> weather clear 100000
+sleep 2
+> fill 6976 -60 6400 7007 -55 6431 minecraft:air
+> cdevtest rdetail creativedelight:baking/apple_pie
+expect verb=rdetail id=creativedelight:baking/apple_pie serializer=creativedelight:baking result=farmersdelight:apple_pie\*1 ingredients=
+> cdevtest rdetail creativedelight:baking/honey_cake
+> setblock 6978 -60 6404 minecraft:campfire[lit=true]
+> setblock 6978 -59 6404 creativedelight:oven[facing=north]{Inventory:{Size:10,Items:[{Slot:0,id:"farmersdelight:pie_crust",Count:1b},{Slot:1,id:"minecraft:apple",Count:1b},{Slot:2,id:"minecraft:sugar",Count:1b},{Slot:3,id:"minecraft:sugar",Count:1b},{Slot:6,id:"creativedelight:pie_tin",Count:1b}]}}
+> setblock 6982 -60 6404 minecraft:campfire[lit=true]
+> setblock 6982 -59 6404 creativedelight:oven[facing=north]{Inventory:{Size:10,Items:[{Slot:0,id:"farmersdelight:pie_crust",Count:2b},{Slot:1,id:"minecraft:apple",Count:3b},{Slot:2,id:"minecraft:sugar",Count:2b},{Slot:3,id:"minecraft:sugar",Count:2b},{Slot:6,id:"creativedelight:pie_tin",Count:1b}]}}
+> cdevtest tickwarp 400
+waitlog verb=tickwarp end=done 60
+> data get block 6978 -59 6404
+> data get block 6982 -59 6404
+reject 6978, -59, 6404 has the following block data: .*farmersdelight:apple_pie"
+expect 6982, -59, 6404 has the following block data: .*farmersdelight:apple_pie"
+> cdevtest inv 6982 -59 6404
+expect verb=inv slot=0 item=farmersdelight:pie_crust\*1
+expect verb=inv slot=1 item=minecraft:apple\*1
+expect verb=inv slot=2 item=minecraft:sugar\*1
+expect verb=inv slot=3 item=minecraft:sugar\*1
+look OV-18: the apple_pie rdetail shows 4 ingredient entries (apple counted 2); the honey_cake rdetail line gives the slots for the hand half (2 honey bottles in one slot -> 2 glass bottles back): set it up in an oven by hand or add the setblock from this line on the next run
+reject (\[cdevtest\] .*(done=0|error=)|Unknown (item|block|block type|entity)|Incorrect argument for command|Unknown or incomplete command|That position is not loaded)
+> fill 6976 -60 6400 7007 -55 6431 minecraft:air
+> forceload remove 6976 6400 7007 6431
+
+@@section 3
+@@title CQ-OV oven looks, GUI, tool slot, JEI, names and dough textures on a client, 2026-12-04 ([oven.md](../../../../feature_writeup/oven.md) 7)
+@@date 2026-12-04
+@@reviewed 2026-12-04
+@@jars creativedelight
+@@sources feature_writeup/oven.md
+@@code development/creativeDelight/src/main/java/com/SaintAlfonzo/creativedelight/oven development/creativeDelight/src/main/resources/assets/creativedelight kubejs/assets/creativedelight
+@@table
+## CQ-OV-01 | oven unlit and lit look, bakeware and dough textures, Sweet Potato Muffin name, other ovens' tooltips (OV-02, OV-03 look, OV-23, OV-34, OV-35 look, OV-37)
+@group client
+@commands platform; an oven on stone and one over a lit campfire, both facing the camera; the six dough blocks placed; hotbar of bakeware, doughs and frosting (inventory shot); tooltips of the CfB and Fantasy Furniture ovens and the sweet potato muffin; JEI search `cupcake`
+@pass OV-37: `tooltip_text veggiesdelight:sweet_potato_cupcake` "Sweet Potato Muffin", `jei_search "cupcake"` finds no item named Cupcake (LOOK at the list); OV-23: CfB oven tooltip "Cooks food like a furnace and a smoker", each of the 7 Fantasy Furniture ovens "Works like a smoker"; LOOK OV-02: the oven faces the camera, unlit like an FD stove, lit front and top on the campfire one; OV-03: baking sheet, pie tin, cake pan own textures, muffin tin like the baking sheet; OV-34: Create Dough FD look, Ginger Dough same shape in ginger colors, Cookie Dough Create's old shape in oat tan, Frosting not the cotton boll, Compressed Dough Block in the new dough color; OV-35: the six dough blocks in their dough colors
+@fails tooltip missing: the oven tooltip lines in Creative Delight's client KubeJS (client log `fantasyfurniture:*/oven -> 7 matches`); Cupcake left: veggiesdelight lang override in `kubejs/assets/creativedelight/kubejs/veggiesdelight/client.js`; textures: CD `assets/creativedelight/textures/item` and the sources.csv rows
+@jars creativedelight
+@sources feature_writeup/oven.md
+@from feature_writeup/oven.md OV-02 OV-03 OV-23 OV-34 OV-35 OV-37
+@reviewed 2026-12-04
+do {"macro": "clean_shot"}
+do {"tooltip_text": "veggiesdelight:sweet_potato_cupcake", "expect": "Sweet Potato Muffin", "reject": "Cupcake"}
+do {"tooltip_text": "cookingforblockheads:oven", "expect": "Cooks food like a furnace and a smoker"}
+do {"tooltip_text": "fantasyfurniture:nordic/oven", "expect": "Works like a smoker"}
+do {"tooltip_text": "fantasyfurniture:dunmer/oven", "expect": "Works like a smoker"}
+do {"tooltip_text": "fantasyfurniture:venthyr/oven", "expect": "Works like a smoker"}
+do {"tooltip_text": "fantasyfurniture:necrolord/oven", "expect": "Works like a smoker"}
+do {"tooltip_text": "fantasyfurniture:royal/oven", "expect": "Works like a smoker"}
+do {"tooltip_text": "fantasyfurniture:bone/skeleton/oven", "expect": "Works like a smoker"}
+do {"tooltip_text": "fantasyfurniture:bone/wither/oven", "expect": "Works like a smoker"}
+expect fantasyfurniture:\*/oven -> 7 matches
+> forceload add 6592 6720 6623 6751
+> fill 6592 100 6720 6606 100 6732 minecraft:stone
+> fill 6592 101 6720 6606 104 6732 minecraft:air
+> setblock 6595 101 6726 creativedelight:oven[facing=north]
+> setblock 6598 100 6726 minecraft:campfire[lit=true]
+> setblock 6598 101 6726 creativedelight:oven[facing=north]
+> setblock 6595 101 6730 creativedelight:gingerdough_block
+> setblock 6597 101 6730 creativedelight:cookie_dough_block
+> setblock 6599 101 6730 creativedelight:sweet_potato_dough_block
+> setblock 6601 101 6730 creativedelight:oat_dough_block
+> setblock 6603 101 6730 creativedelight:cucumber_dough_block
+> setblock 6605 101 6730 creativedelight:sourdough_block
+do {"look": {"from": "6597 103 6722", "at": "6597 101 6726"}}
+do {"wait": "chunks"}
+do {"wait": 20}
+shot ov02_oven_unlit_lit
+do {"look": {"from": "6600 104 6726", "at": "6600 101 6730"}}
+do {"wait": 10}
+shot ov35_dough_blocks_placed
+> item replace entity @s hotbar.0 with creativedelight:baking_sheet
+> item replace entity @s hotbar.1 with creativedelight:muffin_tin
+> item replace entity @s hotbar.2 with creativedelight:pie_tin
+> item replace entity @s hotbar.3 with creativedelight:cake_pan
+> item replace entity @s hotbar.4 with create:dough
+> item replace entity @s hotbar.5 with create_confectionery:gingerdough
+> item replace entity @s hotbar.6 with creativedelight:cookie_dough
+> item replace entity @s hotbar.7 with creativedelight:frosting
+> item replace entity @s hotbar.8 with rusticdelight:cotton_boll
+> item replace entity @s inventory.0 with creativedelight:gingerdough_block
+> item replace entity @s inventory.1 with creativedelight:cookie_dough_block
+> item replace entity @s inventory.2 with creativedelight:sweet_potato_dough_block
+> item replace entity @s inventory.3 with creativedelight:oat_dough_block
+> item replace entity @s inventory.4 with creativedelight:cucumber_dough_block
+> item replace entity @s inventory.5 with creativedelight:sourdough_block
+> item replace entity @s inventory.6 with create_compressed:dough_block
+> item replace entity @s inventory.7 with veggiesdelight:sweet_potato_cupcake
+do {"screen": "inventory"}
+do {"wait": 5}
+shot ov03_ov34_inventory
+do {"screen": "close"}
+do {"wait": "jei"}
+do {"jei_search": "cupcake"}
+shot ov37_jei_cupcake
+do {"jei_search": ""}
+look OV-02, OV-03, OV-34, OV-35, OV-37 as in the pass (hotbar: baking sheet, muffin tin, pie tin, cake pan, Create dough, ginger dough, cookie dough, frosting, cotton boll; row 1: six dough blocks, Compressed Dough Block, Sweet Potato Muffin)
+> clear @s
+> fill 6592 100 6720 6606 104 6732 minecraft:air
+> forceload remove 6592 6720 6623 6751
+do {"macro": "clean_shot_end"}
+
+## CQ-OV-02 | oven GUI: title, layout, heat tooltip, arrow; tool slot takes bakeware only, one at a time, shift-click routes it; JEI Baking page (OV-05, OV-09, OV-11, OV-03 JEI half)
+@group client
+@commands oven over a lit campfire; open it with `use`; screen info and shots; shift-click a baking sheet from the inventory, then a second, then a dough; JEI Baking category and the oven's uses; click the GUI arrow
+@pass OV-05: screen title "Oven"; LOOK FD pot layout, tool slot left of the grid, flame lit, heat tooltip reads right; OV-09: after shift-clicking 2 baking sheets the tool slot holds `creativedelight:baking_sheet x1` and one stays in the inventory; the dough never goes to the tool slot; OV-11: LOOK "Baking" page with the oven as catalyst and the bakeware left of the grid, 48 recipes (page count); the GUI arrow opens it; OV-03: the oven and four bakeware recipes in JEI
+@fails no screen: `OvenMenu` menu type / `OvenScreen` not registered; tool slot takes anything: `OvenMenu` slot `mayPlace` (`#creativedelight:bakeware`); shift-click to the grid: `quickMoveStack`; JEI page missing: `OvenJeiPlugin`
+@jars creativedelight
+@sources feature_writeup/oven.md
+@from feature_writeup/oven.md OV-05 OV-09 OV-11 OV-03
+@reviewed 2026-12-04
+do {"macro": "clean_shot"}
+> forceload add 6656 6720 6687 6751
+> fill 6656 100 6720 6666 100 6730 minecraft:stone
+> fill 6656 101 6720 6666 104 6730 minecraft:air
+> setblock 6660 100 6726 minecraft:campfire[lit=true]
+> setblock 6660 101 6726 creativedelight:oven[facing=north]
+> item replace entity @s inventory.0 with creativedelight:baking_sheet 2
+> item replace entity @s inventory.1 with create:dough 4
+do {"look": {"from": "6660 103 6723", "at": "6660 101 6726"}}
+do {"wait": "chunks"}
+do {"wait": 10}
+do {"use": "block"}
+do {"wait": "screen:OvenScreen"}
+do {"screen_info": true, "expect": "title \"Oven\""}
+shot ov05_gui
+do {"hover": {"anchor": "gui", "x": 55, "y": 62}}
+shot ov05_heat_tooltip
+do {"click_slot": 10, "shift": true}
+do {"click_slot": 10, "shift": true}
+do {"slot_item": 6, "expect": "creativedelight:baking_sheet x1\\b"}
+do {"slot_item": 10, "expect": "creativedelight:baking_sheet x1\\b"}
+do {"click_slot": 11, "shift": true}
+do {"slot_item": 6, "expect": "creativedelight:baking_sheet x1\\b"}
+shot ov09_tool_slot
+do {"screen": "close"}
+do {"wait": "jei"}
+do {"screen": "jei_category:creativedelight:baking"}
+shot ov11_jei_baking
+do {"screen": "jei_uses:creativedelight:baking_sheet"}
+shot ov11_baking_sheet_uses
+do {"screen": "jei_recipes:creativedelight:oven"}
+shot ov03_oven_recipe
+do {"screen": "jei_recipes:creativedelight:cake_pan"}
+shot ov03_cake_pan_recipe
+do {"screen": "close"}
+look OV-05: "Oven" GUI in FD pot layout, tool slot left of the grid, flame shows heat, tooltip text; OV-09: one baking sheet in the tool slot, dough not in it; OV-11: Baking page as in the pass (arrow click by hand: the widgets list has no arrow widget); OV-03: the oven and bakeware recipes
+> clear @s
+> fill 6656 100 6720 6666 104 6730 minecraft:air
+> forceload remove 6656 6720 6687 6751
+do {"macro": "clean_shot_end"}

@@ -1,0 +1,165 @@
+# Row writer C2 (plan_serious_fixes.md step R, 2026-12-04): mob and block tweaks rows. Not run.
+# Format: tools/scratch_query/qrows.py and qrun.py docstrings.
+
+@@section 1
+@@title SQ-MT leaf decay tick cost, 2026-12-04 ([mob_block_tweaks.md](../../../../feature_writeup/mob_block_tweaks.md))
+@@date 2026-12-04
+@@reviewed 2026-12-04
+@@jars creativeworldgen
+@@sources feature_writeup/mob_block_tweaks.md
+@@code development/creativeWorldgen/src/main/java/com/SaintAlfonzo/creativeworldgen
+@@table
+## SQ-MT-08 | felling two big trees costs no lasting tick time (MT-21)
+@group A
+@commands two `minecraft:mega_spruce` and one `minecraft:dark_oak` placed, `forge tps` before, every log filled away at once, `forge tps` 3 s and 15 s later, leaves counted
+@pass MT-21: overworld mean tick time under 50 ms in both `forge tps` reads after the fill; the canopy leaves are gone (count of `#minecraft:leaves` 0 within 15 s, MT-20's fast fall); no exception from the leaf decay code
+@fails high mean tick: the fast decay queue runs every leaf in one tick (`[leaf_decay] decayMinTicks` / `decayMaxTicks` in creativeworldgen-common.toml, Worldgen's leaf decay class); leaves left: decay not queued on log removal
+@code development/creativeWorldgen/src/main/java/com/SaintAlfonzo/creativeworldgen
+@jars creativeworldgen
+@sources feature_writeup/mob_block_tweaks.md
+@from feature_writeup/mob_block_tweaks.md MT-21
+@reviewed 2026-12-04
+> forceload add 6592 6592 6623 6623
+sleep 2
+> fill 6592 -61 6592 6623 -61 6623 minecraft:grass_block
+> place feature minecraft:mega_spruce 6598 -60 6598
+> place feature minecraft:mega_spruce 6614 -60 6600
+> place feature minecraft:dark_oak 6606 -60 6614
+sleep 2
+> cdevtest count 6592 -60 6592 6623 -20 6623 #minecraft:leaves
+count verb=count .*n=[1-9]\d{2,} >= 1
+> forge tps
+sleep 3
+> fill 6592 -60 6592 6623 -20 6623 minecraft:air replace #minecraft:logs
+sleep 3
+> forge tps
+expect Dim minecraft:overworld \(minecraft:overworld\): Mean tick time: ([0-9]|[1-4][0-9])\.\d+ ms
+sleep 12
+> forge tps
+> cdevtest count 6592 -60 6592 6623 -20 6623 #minecraft:leaves
+expect verb=count .*n=0\b
+look the three `forge tps` overworld lines: before, 3 s after (worst), 15 s after; MT-21 judged on the second (under 50 ms, owner's earlier scratch figure 146 ms worst single tick, 2.9 ms mean)
+reject (\[cdevtest\] .*(done=0|error=)|Unknown (item|block|block type|entity|feature)|Incorrect argument for command|Unknown or incomplete command|That position is not loaded|Exception.*[Ll]eaf)
+> kill @e[type=minecraft:item,x=6608,y=-50,z=6608,distance=..40]
+> fill 6592 -60 6592 6623 -20 6623 minecraft:air
+> forceload remove 6592 6592 6623 6623
+
+@@section 2
+@@title CQ-MT named animals and the MCA comb eyes on a client, 2026-12-04 ([mob_block_tweaks.md](../../../../feature_writeup/mob_block_tweaks.md))
+@@date 2026-12-04
+@@reviewed 2026-12-04
+@@jars creativeworldgen creativecompat
+@@sources feature_writeup/mob_block_tweaks.md
+@@code development/creativeWorldgen/src/main/java/com/SaintAlfonzo/creativeworldgen/mobs/NamedMobs.java development/creativeCompat/src/main/java/com/SaintAlfonzo/creativecompat/mixin/McaCombEyeColourMixin.java
+@@text
+@@text Capture client (void world, platforms near y 100). CQ-MT-02 adds COMMAND to `[named_mobs] spawnReasons` for the row
+@@text so `/summon` rolls like a natural spawn (the rolled path is the same `onSpecialSpawn`); natural spawns are SQ-NM-01's.
+@@text
+@@table
+## CQ-MT-02 | named animals: listed types only, bred calves and egg spawns unnamed, rename announced, a tagged pig silent (MT-31, MT-33)
+@group client
+@commands `[named_mobs] chance = 1.0`, spawnReasons + COMMAND (client game dir toml, own watcher); summon cow, mooshroom, pig, sheep, chicken, goat, horse, rabbit; two summoned cows bred (InLove), a cow spawn egg used on the floor; NBT read; a named pig renamed by `data merge` (as a name tag does), killed; a pig summoned with a CustomName killed; chat shot after each kill; config restored
+@pass MT-31: the six listed types have a CustomName and `creativeengineering:named_mob` 2b, horse and rabbit none; the bred calf and the egg cow no CustomName; names are first names (not "Unnamed"); MT-33: LOOK chat: "Rosalind the Pig was killed" (new name) after the renamed pig dies, no line for the tagged pig
+@fails no names: `spawnReasons` parse warning `[named_mobs] unknown spawn reason`, or the toml not reloaded (`[creativecommon] creativeworldgen-common.toml reloaded` missing); calf named: breeding path fires SpecialSpawn; no chat line: `NamedMobs.onDeath` key check or `announceDeaths`; "Unnamed": MCA `Names.pickCitizenName` reflection failed (`MCA name pick failed`)
+@code development/creativeWorldgen/src/main/java/com/SaintAlfonzo/creativeworldgen/mobs/NamedMobs.java development/creativeWorldgen/src/main/java/com/SaintAlfonzo/creativeworldgen/CWGConfig.java
+@jars creativeworldgen
+@sources feature_writeup/mob_block_tweaks.md
+@from feature_writeup/mob_block_tweaks.md MT-31 MT-33
+@reviewed 2026-12-04
+do {"macro": "clean_shot"}
+> forceload add 6656 6400 6687 6431
+> fill 6656 100 6400 6680 100 6424 minecraft:grass_block
+> fill 6656 101 6400 6680 104 6424 minecraft:air
+> fill 6656 101 6400 6680 101 6400 minecraft:oak_fence
+> fill 6656 101 6424 6680 101 6424 minecraft:oak_fence
+> fill 6656 101 6400 6656 101 6424 minecraft:oak_fence
+> fill 6680 101 6400 6680 101 6424 minecraft:oak_fence
+> tp @s 6668 101 6398 0 30
+shell python3 "$INST/tools/scratch_query/qrun.py" toml config/creativeworldgen-common.toml named_mobs chance 1.0
+shell python3 "$INST/tools/scratch_query/qrun.py" toml config/creativeworldgen-common.toml named_mobs spawnReasons '["NATURAL", "CHUNK_GENERATION", "STRUCTURE", "COMMAND"]'
+waitlog creativeworldgen-common.toml reloaded 30
+> summon minecraft:cow 6660 101 6404 {Tags:["qmt2"],NoAI:1b}
+> summon minecraft:mooshroom 6662 101 6404 {Tags:["qmt2"],NoAI:1b}
+> summon minecraft:pig 6664 101 6404 {Tags:["qmt2","qmt2pig"],NoAI:1b}
+> summon minecraft:sheep 6666 101 6404 {Tags:["qmt2"],NoAI:1b}
+> summon minecraft:chicken 6668 101 6404 {Tags:["qmt2"],NoAI:1b}
+> summon minecraft:goat 6670 101 6404 {Tags:["qmt2"],NoAI:1b}
+> summon minecraft:horse 6672 101 6404 {Tags:["qmt2x"],NoAI:1b}
+> summon minecraft:rabbit 6674 101 6404 {Tags:["qmt2x"],NoAI:1b}
+sleep 1
+> cdevtest entities 6667 101 6404 10 nbt
+count verb=entities type=minecraft:(cow|mooshroom|pig|sheep|chicken|goat) .*creativeengineering:named_mob\\?"?:2b >= 6
+reject verb=entities type=minecraft:(horse|rabbit) .*CustomName
+# breeding and the spawn egg: config back to the shipped reasons first, so only the roll-free paths are left
+shell python3 "$INST/tools/scratch_query/qrun.py" toml config/creativeworldgen-common.toml named_mobs spawnReasons '["NATURAL", "CHUNK_GENERATION", "STRUCTURE"]'
+waitlog creativeworldgen-common.toml reloaded 30
+> summon minecraft:cow 6662 101 6418 {Tags:["qmt2b"],InLove:600,Age:0}
+> summon minecraft:cow 6663 101 6418 {Tags:["qmt2b"],InLove:600,Age:0}
+sleep 8
+> cdevtest entities 6662 101 6418 6 type=minecraft:cow nbt
+count verb=entities type=minecraft:cow .*Age:-\d+ >= 1
+reject verb=entities type=minecraft:cow .*Age:-\d+.*CustomName
+> cdevtest use 6672 100 6418 held=minecraft:cow_spawn_egg face=up
+sleep 1
+> cdevtest entities 6672 101 6418 2 type=minecraft:cow nbt
+reject verb=entities type=minecraft:cow .*x=6672\.5 .*CustomName
+# MT-33: rename the rolled pig as a name tag would (keeps the 2b mark), kill it; then a tagged, never-rolled pig
+> data merge entity @e[tag=qmt2pig,limit=1] {CustomName:'"Rosalind"'}
+> kill @e[tag=qmt2pig]
+do {"wait": 10}
+shot mt33_chat_renamed_pig
+> summon minecraft:pig 6676 101 6418 {Tags:["qmt2tag"],CustomName:'"Tagged"'}
+> cdevtest entities 6676 101 6418 2 type=minecraft:pig nbt
+reject verb=entities type=minecraft:pig .*Tagged.*named_mob\\?"?:2b
+> kill @e[tag=qmt2tag]
+do {"wait": 10}
+shot mt33_chat_tagged_pig
+look MT-33: first shot has "Rosalind the Pig was killed" (vanilla /kill message with the title); second shot no "Tagged the Pig" line; MT-31: the CustomNames in the entities lines are real first names (MCA lists), not "Unnamed"
+reject \[named_mobs\] (unknown|bad|MCA name pick failed)|\[cdevtest\] .*(done=0|error=)
+shell python3 "$INST/tools/scratch_query/qrun.py" toml config/creativeworldgen-common.toml named_mobs chance 0.01
+> kill @e[type=!minecraft:player,x=6668,y=101,z=6412,distance=..20]
+> fill 6656 100 6400 6680 104 6424 minecraft:air
+> forceload remove 6656 6400 6687 6431
+do {"macro": "clean_shot_end"}
+
+## CQ-MT-03 | MCA comb: eye color and shape buttons on the hairstyle page, Done saves and uses 1, Escape saves nothing (MT-40)
+@group client
+@commands hold `mca:comb`, use it in the air; read the editor's widgets; `>` twice, shape toggle, shot, Done; comb damage read; open again, `>`, Escape, damage read again; villager and heterochromia parts by hand
+@pass MT-40: widgets list `<`, `Brown Eyes`, `>`, `Eye Shape 1`; after two `>` the label is another color and after the toggle `Eye Shape 2`; comb Damage 1 after Done, still 1 after Escape; LOOK: hair previews show the changed eyes; by hand: a combed MCA villager's eyes change in the world and after a relog, a heterochromia villager keeps its two-color art, hairstyle plus eyes = 2 uses
+@fails buttons missing: `McaCombEyeColourMixin` not applied (client log, `VillagerEditorScreen` page name changed in MCA); no use lost: the comb's own damage path in MCA; labels show raw keys: Compat lang `creativeengineering.mca_eyes.*`
+@code development/creativeCompat/src/main/java/com/SaintAlfonzo/creativecompat/mixin/McaCombEyeColourMixin.java
+@jars creativecompat
+@sources feature_writeup/mob_block_tweaks.md
+@from feature_writeup/mob_block_tweaks.md MT-40
+@reviewed 2026-12-04
+do {"macro": "clean_shot"}
+> forceload add 6720 6400 6751 6431
+> fill 6720 100 6400 6730 100 6410 minecraft:stone
+> tp @s 6725 101 6405 0 0
+> gamemode survival
+> item replace entity @s hotbar.0 with mca:comb
+do {"slot": 0}
+do {"use": "item"}
+do {"wait": 20}
+do {"widgets": true, "expect": "Brown Eyes"}
+do {"widgets": true, "expect": "Eye Shape 1"}
+do {"click_widget": ">"}
+do {"click_widget": ">"}
+do {"click_widget": "Eye Shape"}
+do {"widgets": true, "expect": "Eye Shape 2", "reject": "Brown Eyes"}
+shot mt40_comb_page_changed
+do {"click_widget": "Done"}
+do {"wait": 10}
+do {"slot_item": 0, "expect": "mca:comb .*Damage:1"}
+do {"use": "item"}
+do {"wait": 20}
+do {"click_widget": ">"}
+do {"press": "escape"}
+do {"wait": 10}
+do {"slot_item": 0, "expect": "mca:comb .*Damage:1\\b"}
+shot mt40_after_escape
+look MT-40: the page shows `<` color `>` top right and the shape button top left; the hair previews show the changed eyes; villager parts (combed villager, relog, heterochromia, hairstyle plus eyes = 2 uses) by hand
+> gamemode creative
+> fill 6720 100 6400 6730 100 6410 minecraft:air
+> forceload remove 6720 6400 6751 6431
+do {"macro": "clean_shot_end"}

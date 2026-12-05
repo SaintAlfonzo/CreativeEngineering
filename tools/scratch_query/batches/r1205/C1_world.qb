@@ -1,0 +1,252 @@
+# Scratch run r1205w row writer C1 (2026-12-04): never-run tests of effects, time and wine clock, weather and seasons
+# HUD, Immersive Paintings, Flesh That Hates and TNT shrapnel. Not run. Client rows in the void capture world (plains),
+# own 32 x 32 cell (x 12000 + 32 n, z 12256); effect, time and weather rows set their own state (no clean_shot).
+# Map: perf/runs/r1205w/C1_map.csv.
+
+@@section 1
+@@title C1 effects, time, weather, paintings, Flesh That Hates, shrapnel (r1205w)
+@@date 2026-12-04
+@@reviewed 2026-12-04
+@@jars creativecommon creativecalendar creativebrewing creativedelight creativedevtools
+
+## CQ-EF-01 | Effect names, JEED pages and descriptions, hidden effects, removed items
+@group client
+@commands HUD after `/effect give` of trippy and copper poisoning; JEI searches "Arrow of", "Sunny", the removed effect names, "nectar"; JEED pages of Long Reach, Comfort, Absorption, Teleport, Travel Fatigue, Caffeinated, Dolphin's Grace, Shocked, Horse Boost
+@pass EF-01: trippy and copper poisoning show names (F1 fixed), the Intimidation arrows a name; EF-02 / EF-17 / EF-34: the JEED pages read as listed (no "TODO: write a description", Comfort "Heals half a heart every 4 seconds...", "hearts", "random safe spot", "Prevents fast travel.", Dolphin's Grace sprint swimming near a dolphin, Shocked after Tesla coil damage, Horse Boost names no item, no Power Outage page); EF-11 / EF-19: no Sunny effect entry; EF-27: no Resilience, Restfulness, Insomnia, Power Outage, Agility entries, no Flare spawn egg; EF-12: Passion Aloe Nectar red REMOVED line, no Abnormals Delight entries for "nectar" / "Passion", no `[jeiRemove]` recipe for it (same for Cherry Cream Soda, Dune Platter, Yucca Gateau Slice); EF-25: Caffeinated ends "Compound of: Phantom Bane."
+@fails effect lang keys, jei_potion_descriptions, the JEI effect hide list, removedItems
+@sources feature_writeup/effects.md
+@code development/creativeCommon/src/main kubejs/assets
+@from EF-01 EF-02 EF-11 EF-12 EF-17 EF-19 EF-25 EF-27 EF-34
+do {"wait": "jei"}
+> effect give @s vinery:trippy 30 0 true
+> effect give @s everythingcopper:copper_poisoning 30 0 true
+do {"screen": "inventory"}
+do {"wait": "screen:InventoryScreen"}
+shot effect_names_inventory
+do {"screen": "close"}
+> effect clear @s
+do {"jei_search": "Arrow of Intimidation"}
+do {"jei_search": "Sunny", "reject": "effect"}
+do {"jei_search": "Resilience", "expect": "n 0"}
+do {"jei_search": "Restfulness", "expect": "n 0"}
+do {"jei_search": "Insomnia", "expect": "n 0"}
+do {"jei_search": "Power Outage", "expect": "n 0"}
+do {"jei_search": "Agility", "expect": "n 0"}
+do {"jei_search": "flare spawn egg", "expect": "n 0"}
+do {"jei_search": "Passion", "reject": "first abnormals_delight"}
+do {"jei_search": "nectar", "reject": "first abnormals_delight"}
+do {"tooltip_text": "abnormals_delight:passion_aloe_nectar", "expect": "REMOVED"}
+shell grep -E "\[jeiRemove\]" logs/latest.log | grep -ciE "passion_aloe_nectar|cherry_cream_soda|dune_platter|yucca_gateau"; true
+do {"jei_search": "Long Reach"}
+do {"jei_search": "Comfort"}
+do {"jei_search": "Caffeinated"}
+look effect_names_inventory shows both effect names (no `effect.` key); the searches for removed effects list nothing; the jeiRemove count is 0; JEED pages (R on each search hit's effect) read as the pass text: Long Reach, Comfort, Absorption, Teleport, Travel Fatigue, Caffeinated, Dolphin's Grace, Shocked, Horse Boost by hand with one shot each
+
+## CQ-EF-02 | Effect providers: Regeneration bundles and carriers, Slow Falling sources, potion fluids
+@group client
+@commands JEI: Regeneration effect page (uses), Slow Falling page, the fluid list "Potion of Long Reach" / "Magic Resistance" / "Intimidation"
+@pass EF-21 / EF-16: Regeneration page shows the three potion bundles full (3 bottles, potion color), the potion bucket (three kinds), the IE potion bullet and PneumaticCraft gun ammo filled with Regeneration; EF-20: Slow Falling lists Red Wine and the potions, no Cherry Cream Soda; EF-13: the three pack potions exist as `create:potion` fluid stacks
+@fails the JEED provider list (potion carrier hook), potion fluid registration
+@sources feature_writeup/effects.md
+@code development/creativeCommon/src/main development/creativeBrewing/src/main
+@from EF-13 EF-16 EF-20 EF-21
+do {"wait": "jei"}
+do {"jei_search": "Regeneration"}
+do {"jei_search": "Slow Falling"}
+do {"jei_search": "Potion of Long Reach"}
+do {"jei_search": "Potion of Magic Resistance"}
+do {"jei_search": "Potion of Intimidation"}
+look the three "Potion of ..." searches each list a create:potion stack (first= ids); Regeneration and Slow Falling effect pages opened by hand from the search: bundles drawn full, buckets, IE bullet, PneumaticCraft ammo; Red Wine on Slow Falling, no Cherry Cream Soda
+
+## CQ-EF-03 | Effect tooltips: compound effects, swaps, level caps, Jellie Wine, category colors
+@group client
+@commands tooltips of Coffee, a Stimulation chocolate bar, Clark Wine, banana, chorus jelly, Pond Water, Ice Sickle, an aged Cristel Wine, a Strong Swiftness potion, Jellie Wine, white chocolate bar, the dragon shovel; delete the `create_confectionery:rest` line under `[effects]` and hover again
+@pass EF-24: Coffee "When Applied:" lists Phantom Bane above the speed lines, Stimulation lists Refreshing and Sweetening, Clark Wine Jump Boost and One Mid-Air Jump; EF-26: banana Climbing (not Agility), chorus jelly Teleport; EF-33: Blindness, Fire Resistance and Water Breathing with no level number, Strong Swiftness Speed II; EF-29: Jellie Wine four lines (Regeneration, Absorption, Resistance, Fire Resistance); EF-18: Rest blue, Sensory Perception and Scared Still red; with the rest line deleted Rest goes red without a restart
+@fails the effect tooltip helper (compound effects, swaps, level caps), the `[effects]` category table
+@sources feature_writeup/effects.md
+@code development/creativeCommon/src/main
+@from EF-18 EF-24 EF-26 EF-29 EF-33
+do {"tooltip_text": "farmersrespite:coffee", "expect": "Phantom Bane"}
+do {"tooltip_text": "vinery:clark_wine", "expect": "Jump Boost"}
+do {"tooltip_text": "vinery:clark_wine", "expect": "One Mid-Air Jump"}
+do {"tooltip_text": "alexsmobs:banana", "expect": "Climbing"}
+do {"tooltip_text": "alexsmobs:banana", "reject": "Agility"}
+do {"tooltip_text": "fruitsdelight:chorus_jelly", "expect": "Teleport"}
+do {"tooltip_text": "immersive_weathering:pond_water", "expect": "Blindness"}
+do {"tooltip_text": "immersive_weathering:pond_water", "reject": "Blindness I"}
+do {"tooltip_text": "immersive_weathering:ice_sickle", "reject": "Fire Resistance I"}
+do {"tooltip_text": "minecraft:potion{Potion:\"minecraft:strong_swiftness\"}", "expect": "Speed II"}
+do {"tooltip_text": "vinery:jellie_wine", "expect": "Regeneration"}
+do {"tooltip_text": "vinery:jellie_wine", "expect": "Absorption"}
+do {"tooltip_text": "vinery:jellie_wine", "expect": "Resistance"}
+do {"tooltip_text": "vinery:jellie_wine", "expect": "Fire Resistance"}
+do {"tooltip_text": "create_confectionery:bar_of_white_chocolate", "expect": "Rest"}
+do {"tooltip_text": "dragonloot:dragon_shovel", "expect": "Sensory Perception"}
+look coffee lists Phantom Bane above the speed lines (READ order); the Stimulation bar and an aged Cristel Wine by hand; colors (Rest blue, Sensory Perception / Scared Still red) and the live config edit of EF-18 by hand with a tooltip shot
+
+## CQ-EF-04 | Effect icons on the HUD: Intoxication, food effects, no particles; dragon set Fire Resistance hidden
+@group client
+@commands drink a Beer; eat Cocoa Fudge and a Baklava slice; drink Builder's Tea; wear the dragon set
+@pass EF-22: the Intoxication icon on the HUD and in the inventory; EF-23: Speed and Haste icons, no particles; Builder's Tea, a Farmer's Respite tea, Canned Pufferfish and an Immersive Weathering food show icons; the dragon set's Fire Resistance stays without an icon
+@fails the effect visibility overrides (showIcon / particles) for food effects
+@sources feature_writeup/effects.md
+@code development/creativeCommon/src/main
+@from EF-22 EF-23
+> effect clear @s
+> gamemode survival
+> effect give @s minecraft:hunger 2 200 true
+do {"wait": 60}
+> item replace entity @s weapon.mainhand with brewinandchewin:beer
+do {"eat": true}
+do {"effects": true}
+shot hud_beer
+> item replace entity @s weapon.mainhand with brewinandchewin:cocoa_fudge
+do {"eat": true}
+> item replace entity @s weapon.mainhand with delightful:baklava_slice
+do {"eat": true}
+> item replace entity @s weapon.mainhand with create:builders_tea
+do {"eat": true}
+do {"effects": true}
+shot hud_food_effects
+> gamemode creative
+> effect clear @s
+look hud_beer has the Intoxication icon top right; hud_food_effects shows Speed, Haste and the tea's icon with no particles around the player (third person by hand); the dragon set and the pipe spill by hand (SQ-EFX-13, -18 checked the server half)
+
+## SQ-EF-52 | Comfort, Soul Cross, Chorus Wine teleport, oxidized copper poison (server half)
+@group A
+@commands bot with Comfort and empty saturation; Soul Cross kills a cow and an iron golem; Chorus Wine drunk five times on a flat field; four oxidized copper pieces worn for 20 minutes (tickwarp)
+@pass EF-03: half a heart every 4 s, Slowness stays; EF-04: heal 0.5 HP on the cow, 5 on the golem; EF-09: random directions within 8 blocks; EF-30: poisoned at least once
+@sources feature_writeup/effects.md
+@code development/creativeCommon/src/main
+@from EF-03 EF-04 EF-09 EF-30
+@draft the Comfort and Soul Cross effect ids and the copper armor ids are not in a past reply; a first run reads `cdevtest reg effect` and `pbot` health lines (`cdevtest player`) and writes the checks
+
+## CQ-TI-01 | Calendar and wine clock: tooltips, month = sub-season, level every 3 months, cellar x2.0, presets, date reset
+@group client
+@commands hover the Serene Seasons calendar; a fresh wine; `/wine clock add 1 day`, `add 8 day`, `add 24 day`; `/ccaltime`; `/ccaltime date add 40 day`, `/ccaltime date reset`, `/ccaltime date`; `/ccaltime date next day`; a wine in a dark rack and one under sky
+@pass TI-15 / TI-22: calendar shows day, sub-season, year, time of day, real time to the next sub-season, matching `/ccaltime`, no Vinery calendar; TI-11 / TI-18: one day older, 8 days -> one month older and one sub-season on, JEI Wine Aging 8 h per month; TI-19: 24 days -> level 1, months not years; TI-12 / TI-20: x2.0 in the dark (WTHIT, tooltip, `/wine info`); TI-32: reset -> "Year 1, Early Spring, day 1 of 8, 7:42 am (world day 1)", daytime 0; TI-36: `next day` moves SeasonHUD by exactly 1
+@fails Creative Calendar's clock (CalendarTime, ccaltime command), the port's wine clock
+@sources feature_writeup/time.md
+@code development/creativeCalendar/src/main development/creativeBrewing/members/vinery/src/main
+@from TI-11 TI-12 TI-15 TI-18 TI-19 TI-20 TI-22 TI-32 TI-36
+> ccaltime
+> ccaltime date add 40 day
+> ccaltime date reset
+> ccaltime date
+expect Year 1, Early Spring, day 1 of 8, 7:42 am \(world day 1\)
+> time query daytime
+do {"tooltip_text": "sereneseasons:calendar"}
+> clear @s
+> item replace entity @s weapon.mainhand with vinery:red_wine
+do {"tooltip_text": "held"}
+> wine clock add 8 day
+do {"tooltip_text": "held"}
+> wine clock add 24 day
+do {"tooltip_text": "held", "reject": "[Yy]ears?"}
+> wine info
+> ccaltime
+> ccaltime date next day
+do {"wait": 200}
+> ccaltime date
+shot seasonhud_after_next_day
+> ccaltime date reset
+look the calendar tooltip READ against the first `/ccaltime` reply; the wine tooltip age after +8 days one month more, after +24 days level 1 (READ lines); `next day` moves the date by one day (SeasonHUD in the shot reads day 2); the cellar x2.0 (TI-12, TI-20) needs a dark rack: by hand or a follow-up row with racks under stone
+
+## CQ-TI-02 | Day speed, HUD totals, presets and server sync
+@group client
+@commands `dayMinutes = 22.5` in Create's Configs screen; `enable_show_day = SHOW_WITH_TOTAL_DAYS`; preset SERVER then `daysPerSubSeason` 10 and back; dedicated server with `daysPerSubSeason = 5`
+@pass TI-03: the sun moves twice as fast at once, `/ccaltime` daySpeed 0.544; TI-08: "Day x/24" in temperate, arid / frozen through the 96-day year; TI-28: fresh config SINGLEPLAYER, monthsPerLevel 1, SERVER -> 3 and `/wine time` 3 months per level, 10 days -> CUSTOM, 8 -> SERVER; TI-14: a fresh client on the server shows "Day x/15"
+@fails creativecalendar-common.toml listeners, SeasonHudHelperMixin, preset logic
+@sources feature_writeup/time.md
+@code development/creativeCalendar/src/main
+@from TI-03 TI-08 TI-14 TI-28
+@draft the config screen edits go through Create's Configs UI (widget labels not in a past READ widgets reply); a toml edit plus `/cdevreload` or the own config watcher can stand in: a first run reads `config/creativecalendar-common.toml` keys in the client dir; TI-14 needs `qrun.py pair`
+
+## CQ-WE-01 | Season HUD and precipitation by biome (desert, snowy plains, rivers, highlands, skylands)
+@group client
+@commands SeasonHUD and rain in a desert, snowy plains, a desert river, a jungle river, arid highlands, painted mountains, temperate highlands, skylands summer / winter / spring / autumn, taiga, windswept hills, at the listed sub-seasons
+@pass WE-02 / WE-12 / WE-13 / WE-14 / WE-18 / WE-19 / WE-20 / WE-24 / WE-26 / WE-32 / WE-33 / WE-34 / WE-35 as written in weather.md
+@fails SeasonTypes (Creative Calendar), PrettyRainSeasonMixin, the HUD mixins
+@sources feature_writeup/weather.md
+@code development/creativeCalendar/src/main
+@from WE-02 WE-12 WE-13 WE-14 WE-18 WE-19 WE-20 WE-24 WE-26 WE-32 WE-33 WE-34 WE-35
+@draft every check is bound to a biome: one client spec group per biome (client_capture.md 2.5, no /fillbiome in 1.19.2) or a normal-world client with `/locate biome` and `tp`; the server half (`cdevtest season BIOME`) is SQ rows' work
+
+## CQ-WE-02 | Plains rain: height and snow band, Cool Rain sounds, DH clouds, season switch off
+@group client
+@commands plains, `weather rain`, `/season set mid_summer`, fly up from the ground to y 400; F3 particle count; Cool Rain sounds; vanilla clouds on; `[seasons] enabled = false` and rejoin
+@pass WE-30: rain up to y 319, snow y 320 to about 360, nothing above, `P:` at or below the ground count; WE-25: in plains mid_summer Cool Rain's per-block sounds play; WE-36: DH clouds at y 350, nothing at y 520, rain reaches the cloud layer, vanilla clouds at the same height; WE-17: with seasons off deserts rain in Mid Wet (desert half by hand)
+@fails the rain height mixins, the cloud height config
+@sources feature_writeup/weather.md
+@code development/creativeCalendar/src/main
+@from WE-17 WE-25 WE-30 WE-36
+> weather rain 6000
+> season set mid_summer
+do {"look": {"from": "12004 102 12260", "yaw": 0, "pitch": 0}}
+do {"wait": 40}
+shot rain_ground
+do {"look": {"from": "12004 300 12260", "yaw": 0, "pitch": 0}}
+do {"wait": 40}
+shot rain_y300
+do {"look": {"from": "12004 340 12260", "yaw": 0, "pitch": 0}}
+do {"wait": 40}
+shot snow_y340
+do {"look": {"from": "12004 352 12260", "yaw": 0, "pitch": -10}}
+do {"wait": 40}
+shot clouds_y352
+do {"look": {"from": "12004 380 12260", "yaw": 0, "pitch": 0}}
+do {"wait": 40}
+shot nothing_y380
+do {"look": {"from": "12004 102 12260", "yaw": 0, "pitch": 0}}
+> weather clear
+look rain at the ground and y 300, snow at y 340, DH cloud layer near y 350, no precipitation at y 380; F3 `P:` count, Cool Rain sounds, vanilla clouds and the seasons-off desert (WE-17, -25) by hand
+
+## CQ-PA-03 | Immersive Paintings: Datapacks page, search, 2 x 2 placement, authors
+@group client
+@commands place an Immersive Painting on a wall; Datapacks page; search `rebirth` and a painting name; pick a 2 x 2 pack painting; hover a vanilla painting, Earth, a DarkPaintings one
+@pass PA-01: the Datapacks page lists the pack's 475 paintings next to Immersive's 32 px ones; PA-02: `rebirth` shows only Rebirth Paintings, a name finds its painting; PA-04: placed at 2 x 2, sharp like the vanilla variant; PA-06: "By Kristoffer Zetterstrand", Earth "By Mojang", a DarkPaintings painting its artist
+@fails the painting datapack conversion (paintings.json, author fields)
+@sources feature_writeup/immersive_paintings.md
+@code kubejs/data
+@from PA-01 PA-02 PA-04 PA-06
+do {"macro": "clean_shot"}
+do {"look": {"from": "12036 102 12256", "at": "12036 102 12260"}}
+do {"wait": "chunks"}
+> forceload add 12032 12256 12047 12271
+> fill 12032 100 12256 12047 100 12271 minecraft:stone
+> fill 12032 101 12256 12047 106 12271 minecraft:air
+> fill 12032 101 12261 12047 105 12261 minecraft:stone
+> item replace entity @s hotbar.0 with immersive_paintings:painting
+do {"slot": 0}
+do {"look": {"from": "12036 102.6 12258", "at": "12036 102.5 12261"}}
+do {"use": "block"}
+do {"wait": 20}
+do {"screen_info": true}
+do {"widgets": true}
+shot paintings_screen
+do {"type_into": {"class": "EditBox", "n": 0}, "text": "rebirth"}
+do {"wait": 10}
+shot paintings_search_rebirth
+do {"screen": "close"}
+do {"macro": "clean_shot_end"}
+look the screen opens; the page with the pack's paintings (switch to the Datapacks page by its widget label from the READ widgets line by hand if it is not the default); the rebirth search lists only Rebirth Paintings; a 2 x 2 placement and author hovers (PA-04, PA-06) by hand
+
+## CQ-FTH-64 | Flesh That Hates: infection HUD, SCP mobs render, Biomancy boot, blobs and hidden items
+@group client
+@commands eat raw Flesh until infected; `/effect give` stage 4; milk; summon Herpad, Scuttler, Cradle; JEI search for the hidden items
+@pass FTH-12: HUD icon, damage ticks, overlay at higher stages, milk cures; FTH-16: SCP mobs render and animate, hits on the upper body land, sounds; FTH-26: blobs with tumors and sizes, cradle animates, blooms four stages, membranes tint; hidden items absent from JEI; FTH-17: with Biomancy, BOP and FTH no mixin errors, `primalEnergySupplyOfCradle = NONE`, trades off
+@fails creativeFlesh (port), its GeckoLib renderers, the hide list
+@sources feature_writeup/flesh_that_hates.md
+@code development/creativeFlesh/src/main
+@jars creativeflesh creativecommon creativedevtools
+@from FTH-12 FTH-16 FTH-17 FTH-26
+@draft entity and effect ids of the port are not in the 2026-10 registry dump; FTH-17 needs a Biomancy jar (check it is in `mods/`, else skip it); a first run reads `cdevtest reg entity ^flesh_that_hates:` and `cdevtest reg effect ^flesh_that_hates:` and writes summon / effect steps with one shot per mob
+
+## SQ-TN-41 | Shrapnel against a raised iron shield; TNT item in a campfire
+@group A
+@commands bot with an iron shield raised facing a TNT; a TNT item thrown into a lit campfire next to a bot
+@pass TN-04: shrapnel blocked with the shield sound, 60 % of each hit gets through (iron physical 40 %); TN-13: the item blast hurts about half as much, same push
+@sources feature_writeup/tnt_shrapnel.md
+@code development/creativeCommon/src/main
+@from TN-04 TN-13
+@draft shield raise for a bot (`pbot useitem off TICKS`) and the damage log line of shrapnel are not in a past reply for this feature; model on the SQ-TN rows (grep `verb=pbot.useitem` in perf/runs) once read

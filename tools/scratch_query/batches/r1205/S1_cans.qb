@@ -1,0 +1,187 @@
+# Scratch run r1205, row writer S1 (2026-12-04): can and canned golem tests without rows (cans.md section 7).
+# Group A superflat, difficulty normal (peaceful refills food and would hide nutrition). perf/runs/r1205w/S1_map.csv.
+
+@@section 1
+@@title S1 cans and the canned golem (r1205)
+@@date 2026-12-04
+@@reviewed 2026-12-04
+@@jars creativedelight creativedevtools
+@@sources feature_writeup/cans.md
+@@code development/creativeDelight/src/main/java/com/SaintAlfonzo/creativedelight/food/CanServings.java development/creativeDelight/src/main/java/com/SaintAlfonzo/creativedelight/CDConfig.java kubejs/generation_scripts/food/can_types.json kubejs/generation_scripts/food/can_servings.json
+@@prep difficulty=normal spawn-animals=true spawn-npcs=true
+
+## SQ-CN-08 | Cans: a golden can gives golden-food effects on every serving and holds 10
+@group A
+@commands a fresh bot eats a Canned Golden Apple twice; `/cdevtest player` and the stack's `CanServings` after each
+@pass CN-02: absorption (the golden apple's effect) after each serving; `CanServings` 9 after the first and 8 after the second; `cdevtest food` shows the effects
+@fails CanServings.finishServing (the ItemStack finishUsingItem mixin) or can_types.json effects of canned_golden_apple
+@reviewed 2026-12-04
+@from CN-02
+pace 0.5
+> gamerule naturalRegeneration false
+> gamerule doDaylightCycle false
+> time set noon
+> forceload add 11064 11000 11095 11031
+sleep 1
+> fill 11064 -61 11000 11095 -61 11031 minecraft:stone
+> pbot spawn cn1 11070.5 -60 11010.5 minecraft:overworld survival
+sleep 5
+> clear cn1
+> effect clear cn1
+> pbot pickup cn1 off
+> cdevtest food creativedelight:canned_golden_apple
+expect verb=food item=creativedelight:canned_golden_apple\S* food=true .*effects=.*minecraft:absorption
+> pbot hunger cn1 6
+> item replace entity cn1 hotbar.0 with creativedelight:canned_golden_apple
+> pbot inv cn1 select 0
+> pbot eat cn1 main
+waitlog verb=pbot\.useitem bot=cn1 end=finish 30
+> cdevtest player cn1
+expect verb=player name=cn1 .*effects=\S*minecraft:absorption
+> data get entity cn1 Inventory[{Slot:0b}].tag.CanServings
+expect cn1 has the following entity data: 9$
+> effect clear cn1
+> pbot hunger cn1 6
+> pbot eat cn1 main
+waitlog verb=pbot\.useitem bot=cn1 end=finish 30
+> cdevtest player cn1
+waitlog verb=player name=cn1 .*effects=\S*minecraft:absorption 10
+> data get entity cn1 Inventory[{Slot:0b}].tag.CanServings
+expect cn1 has the following entity data: 8$
+> pbot remove cn1
+reject (\[cdevtest\] .*(done=0|error=)|Unknown or incomplete command|Incorrect argument for command|No entity was found)
+
+## SQ-CN-09 | Cans: 20 last servings leave about 5 crushed cans; the canned golem recipe takes crushed cans
+@group A
+@commands a bot eats the last serving of 20 cans (`CanServings:1`); `clear BOT ID 0` counts empty and crushed cans; `/cdevtest makes canned_goods:canned_golem`
+@pass CN-03: 1 to 12 crushed cans (25 %; 5 expected), the rest mostly empty cans; a canned golem recipe exists and lists the crushed can
+@fails CanServings return roll (CDConfig [canning] emptyCanChance 0.7, crushedCanChance 0.25, crushedCanItem) or the Canned Goods golem recipe
+@odds 0.25 20
+@reviewed 2026-12-04
+@from CN-03
+pace 0.3
+> gamerule naturalRegeneration false
+> forceload add 11064 11032 11095 11063
+sleep 1
+> fill 11064 -61 11032 11095 -61 11063 minecraft:stone
+> pbot spawn cn2 11070.5 -60 11040.5 minecraft:overworld survival
+sleep 5
+> clear cn2
+> effect clear cn2
+> pbot pickup cn2 off
+repeat 20
+> pbot hunger cn2 4
+> item replace entity cn2 hotbar.0 with creativedelight:canned_corn{CanServings:1}
+> pbot inv cn2 select 0
+> pbot eat cn2 main
+waitlog verb=pbot\.useitem bot=cn2 end=finish 30
+end
+> clear cn2 canned_goods:crushed_empty_can 0
+expect Found ([1-9]|1[0-2]) matching items? on player cn2
+> clear cn2 canned_goods:empty_can 0
+expect Found ([5-9]|1\d) matching items? on player cn2
+> cdevtest makes canned_goods:canned_golem
+expect verb=makes item=canned_goods:canned_golem n=[1-9]
+> cdevtest uses canned_goods:crushed_empty_can
+look CN-03: one of the `uses` lines of the crushed can is the canned golem recipe
+> pbot remove cn2
+reject (\[cdevtest\] .*(done=0|error=)|Unknown or incomplete command|Incorrect argument for command)
+
+## SQ-CN-10 | Canned golem: survival dyeing uses one dye, creative none
+@group A
+@commands a survival bot right-clicks a canned golem with 2 blue dye, then in creative with 2 green dye
+@pass CN-05: survival `held_after=minecraft:blue_dye*1` and `Color` 11b; creative `held_after=minecraft:green_dye*2` and `Color` 13b
+@fails CannedGolemDye.interact (shrink only when not creative) or the modified CannedGolemEntity mobInteract hook
+@code development/creativeDelight/members/cannedgoods/src/main/java/com/SaintAlfonzo/creativedelight/cannedgoods/CannedGolemDye.java development/creativeDelight/members/cannedgoods/src/main/java/net/mcreator/cannedgoods/entity/CannedGolemEntity.java
+@reviewed 2026-12-04
+@from CN-05
+pace 0.5
+> forceload add 11064 11064 11095 11095
+sleep 1
+> fill 11064 -61 11064 11095 -61 11095 minecraft:stone
+> summon canned_goods:canned_golem 11070.5 -60 11070.5 {NoAI:1b,PersistenceRequired:1b,Tags:["cn3g"]}
+> pbot spawn cn3 11070.5 -60 11072.5 minecraft:overworld survival
+sleep 5
+> clear cn3
+> effect clear cn3
+> pbot pickup cn3 off
+> pbot inv cn3 set 0 minecraft:blue_dye 2
+> pbot inv cn3 select 0
+> pbot interact cn3 @e[tag=cn3g,limit=1]
+expect verb=pbot\.interact bot=cn3 target=canned_goods:canned_golem .*held_after=minecraft:blue_dye\*1\b
+> data get entity @e[tag=cn3g,limit=1] Color
+expect has the following entity data: 11b$
+> gamemode creative cn3
+> pbot inv cn3 set 0 minecraft:green_dye 2
+> pbot inv cn3 select 0
+> pbot interact cn3 @e[tag=cn3g,limit=1]
+expect verb=pbot\.interact bot=cn3 target=canned_goods:canned_golem .*held_after=minecraft:green_dye\*2\b
+> data get entity @e[tag=cn3g,limit=1] Color
+expect has the following entity data: 13b$
+> kill @e[tag=cn3g]
+> pbot remove cn3
+reject (\[cdevtest\] .*(done=0|error=)|Unknown or incomplete command|Incorrect argument for command|No entity was found)
+
+## SQ-CN-11 | Canned golem: a golem saved with the old `Color` NBT keeps its colour across a restart
+@group A
+@commands summon a golem with `Color:4b` (yellow, as the pre-repack mixin saved it), `save-all`, `restart`, read `Color`
+@pass CN-08: `Color` reads 4b after the restart and the golem is still there
+@fails CannedGolemDye.load / save (NBT key "Color") in the repacked CannedGolemEntity
+@code development/creativeDelight/members/cannedgoods/src/main/java/com/SaintAlfonzo/creativedelight/cannedgoods/CannedGolemDye.java development/creativeDelight/members/cannedgoods/src/main/java/net/mcreator/cannedgoods/entity/CannedGolemEntity.java
+@reviewed 2026-12-04
+@from CN-08
+pace 0.5
+> forceload add 11064 11096 11095 11127
+sleep 1
+> fill 11064 -61 11096 11095 -61 11127 minecraft:stone
+> summon canned_goods:canned_golem 11070.5 -60 11100.5 {NoAI:1b,PersistenceRequired:1b,Color:4b,Tags:["cn4g"]}
+> data get entity @e[tag=cn4g,limit=1] Color
+expect has the following entity data: 4b$
+> save-all flush
+waitlog Saved the game 120
+restart 600
+> forceload add 11064 11096 11095 11127
+sleep 10
+> data get entity @e[type=canned_goods:canned_golem,x=11070.5,y=-60,z=11100.5,distance=..2,limit=1] Color
+waitlog has the following entity data: 4b$ 30
+> kill @e[tag=cn4g]
+reject Unknown or incomplete command|Incorrect argument for command
+
+## SQ-CN-12 | Feast cans: a serving of Canned Cheese Pizza and Canned Bell Pepper Medley gives the serving item's food value
+@group A
+@commands `/cdevtest food` on the serving item and the can (values compared by capture); a bot at food 4 eats one serving of each
+@pass CN-11: each can's nutrition and modifier equal its serving item's (vintagedelight:cheese_pizza_slice, rusticdelight:stuffed_bell_pepper_red); food after eating 4 + nutrition (8 and 14 by can_types.json)
+@fails gen_can_types.py feast section values or the pack's food values for the serving items (food_values.js)
+@code kubejs/generation_scripts/food/can_types.json tools/gen_can_types.py development/creativeDelight/src/main/java/com/SaintAlfonzo/creativedelight/food/CanServings.java
+@reviewed 2026-12-04
+@from CN-11
+pace 0.5
+> gamerule naturalRegeneration false
+> forceload add 11064 11128 11095 11159
+sleep 1
+> fill 11064 -61 11128 11095 -61 11159 minecraft:stone
+> cdevtest food vintagedelight:cheese_pizza_slice
+capture PZ verb=food item=vintagedelight:cheese_pizza_slice\S* food=true nutrition=(\d+) modifier=([0-9.]+)
+> cdevtest food creativedelight:canned_cheese_pizza
+waitlog verb=food item=creativedelight:canned_cheese_pizza\S* food=true nutrition={PZ1} modifier={PZ2}\b 10
+> cdevtest food rusticdelight:stuffed_bell_pepper_red
+capture BP verb=food item=rusticdelight:stuffed_bell_pepper_red\S* food=true nutrition=(\d+) modifier=([0-9.]+)
+> cdevtest food creativedelight:canned_bell_pepper_medley
+waitlog verb=food item=creativedelight:canned_bell_pepper_medley\S* food=true nutrition={BP1} modifier={BP2}\b 10
+> pbot spawn cn5 11070.5 -60 11140.5 minecraft:overworld survival
+sleep 5
+> clear cn5
+> effect clear cn5
+> pbot pickup cn5 off
+> pbot hunger cn5 4 0
+> item replace entity cn5 hotbar.0 with creativedelight:canned_cheese_pizza
+> pbot inv cn5 select 0
+> pbot eat cn5 main
+waitlog verb=pbot\.useitem bot=cn5 end=finish .*food=8\b 30
+> pbot hunger cn5 4 0
+> item replace entity cn5 hotbar.0 with creativedelight:canned_bell_pepper_medley
+> pbot inv cn5 select 0
+> pbot eat cn5 main
+waitlog verb=pbot\.useitem bot=cn5 end=finish .*food=14\b 30
+> pbot remove cn5
+reject (\[cdevtest\] .*(done=0|error=)|Unknown or incomplete command|Incorrect argument for command)

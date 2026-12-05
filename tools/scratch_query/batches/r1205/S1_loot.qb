@@ -1,0 +1,181 @@
+# Scratch run r1205, row writer S1 (2026-12-04): loot tuning tests without rows (loot.md section 7).
+# Rows edit the scratch server's pack-folder kubejs/data/creativeloot/kubejs/loot/loot_config.json (a backup copy
+# first, restored at the row's end), /reload, then read /loottuning, the KubeJS log, /dumploot exports and
+# /cdevtest lootroll. Writeup counts (204 tables, 4 rules) predate the 2026-11-16 split: checks read shapes, the
+# numbers are LOOKs. Group A superflat. perf/runs/r1205w/S1_map.csv maps tests.
+
+@@section 1
+@@title S1 loot tuning (r1205)
+@@date 2026-12-04
+@@reviewed 2026-12-04
+@@jars creativeloot creativedevtools
+@@sources feature_writeup/loot.md
+@@code kubejs/data/creativeloot/kubejs/loot development/creativeLoot/src/main
+
+## SQ-LT-01 | /loottuning status and the boot summary line
+@group A
+@commands `/loottuning`; read the `[loot-tuning] N rules -> rewrote M tables` line of the KubeJS log
+@pass LT-02: the reply has the active, pre-roll, packed, added, post-roll and bans lines; LT-14: one `[loot-tuning] N rules -> rewrote M tables (...)` summary; LOOK the counts against loot.md (writeup: 4 rules, 204 tables; SQ-LOOT-01: 6 rules, 187 tables on 2026-12-03)
+@fails 05_tuning.js stats or the `loottuning` command
+@reviewed 2026-12-04
+@from LT-02 LT-14
+kjsexpect \[loot-tuning\] \d+ rules -> rewrote \d+ tables \(\d+ entries removed, \d+ pools reweighted
+> loottuning
+expect Loot tuning: active, slack=redistribute, \d+ rules \(\d+ bans\)
+expect pre-roll: \d+ tables rewritten, \d+ entries removed
+expect packed: \d+ pairs, rate [0-9.]+, \d+ boosts -> \d+ loose entries split into \d+ crate entries
+expect added: \d+ companions, \d+ items, \d+ pools, \d+ restored injections
+expect post-roll since reload: .*tuned items are post-roll only
+look LT-02 / LT-14 counts: the writeup's numbers (4 rules, 204 tables, 16 pack pairs) against the reply; the row passes on shape, the numbers are an owner question
+reject ALARM:
+
+## SQ-LT-02 | Exported tables: packed food split, golden apple doubled, no goldenfood book, injections restored; crates and tomes in real rolls
+@group A
+@commands `/dumploot`; read `kubejs/exported/loot_tables/minecraft.json`; `/cdevtest lootroll` on the village plains house, pillager outpost, simple dungeon and igloo
+@pass LT-16: the plains house pool holds potato and a potato crate entry (crate weight 20 to 40 % of the loose potato's) and apple with an apple crate; LT-17: 200 plains house rolls give some `farmersdelight:potato_crate`; LT-21: no `gf_enchantment` in minecraft.json, the plains house has more than one pool; LT-22: golden apple 18 to 27 % of simple dungeon pool 0, the igloo gives exactly 1 golden apple per roll
+@fails 05_tuning.js pack split, the golden apple boost in 07_rules.js, or the goldenfood revert list
+@reviewed 2026-12-04
+@from LT-16 LT-17 LT-21 LT-22
+pace 0.5
+> dumploot
+waitlog Dumped \d+ loot tables into \d+ files 120
+shell python3 -I -c "import json,sys; d=json.load(open('kubejs/exported/loot_tables/minecraft.json')); t=json.dumps(d); h=d['chests/village/village_plains_house']; e={x.get('name'):x.get('weight',1) for p in h['pools'] for x in p['entries']}; pc=e.get('farmersdelight:potato_crate',0); po=e.get('minecraft:potato',0); print('LT-16 potato', po, 'crate', pc, {k:v for k,v in e.items() if 'crate' in str(k)}); ok16=po>0 and 0.2*po<=pc<=0.4*po; ok21=('gf_enchantment' not in t) and len(h['pools'])>1; sd=d['chests/simple_dungeon']['pools'][0]['entries']; tot=sum(x.get('weight',1) for x in sd); ga=sum(x.get('weight',1) for x in sd if x.get('name')=='minecraft:golden_apple'); print('LT-22 golden apple share', round(ga/tot,3)); ok22=0.18<=ga/tot<=0.27; print('LT-16', ok16, 'LT-21', ok21, 'LT-22', ok22); sys.exit(0 if ok16 and ok21 and ok22 else 1)"
+> cdevtest lootroll minecraft:chests/village/village_plains_house 200
+expect verb=lootroll table=minecraft:chests/village/village_plains_house .*items=\S*farmersdelight:potato_crate:\d+
+> cdevtest lootroll minecraft:chests/pillager_outpost 200
+look LT-17: the pillager outpost rolls show a crate now and then (writeup: about one per 20 rolls)
+> cdevtest lootroll minecraft:chests/simple_dungeon 100
+expect verb=lootroll table=minecraft:chests/simple_dungeon .*items=\S*minecraft:golden_apple:\d+
+> cdevtest lootroll minecraft:chests/igloo_chest 20
+expect verb=lootroll table=minecraft:chests/igloo_chest .*items=\S*minecraft:golden_apple:20\b
+reject (\[cdevtest\] .*(done=0|error=)|Unknown or incomplete command|Incorrect argument for command)
+
+## SQ-LT-03 | Slack modes: bread at half frequency adds no empty entry under redistribute, adds one under empty
+@group A
+@commands `minecraft:bread` frequency 0.5 in loot_config.json, `/reload`, `/dumploot`; then settings slack "empty", `/reload`, `/dumploot`, `/loottuning`; config restored and `/reload`
+@pass LT-09: first export: the plains house pool has no `minecraft:empty` entry; second: `/loottuning` says `slack=empty` and the pool gained a `minecraft:empty` entry
+@fails 05_tuning.js slack handling
+@reviewed 2026-12-04
+@from LT-09
+pace 1
+shell cp kubejs/data/creativeloot/kubejs/loot/loot_config.json s1_loot_config.bak
+shell python3 -I -c "import json; p='kubejs/data/creativeloot/kubejs/loot/loot_config.json'; d=json.load(open(p)); d['items']['minecraft:bread']['frequency']=0.5; json.dump(d,open(p,'w'),indent=2)"
+> reload
+sleep 20
+> dumploot
+waitlog Dumped \d+ loot tables into \d+ files 120
+shell python3 -I -c "import json,sys; h=json.load(open('kubejs/exported/loot_tables/minecraft.json'))['chests/village/village_plains_house']; n=sum(1 for p in h['pools'] for x in p['entries'] if x.get('type')=='minecraft:empty'); print('LT-09 redistribute: empty entries', n); sys.exit(0 if n==0 else 1)"
+shell python3 -I -c "import json; p='kubejs/data/creativeloot/kubejs/loot/loot_config.json'; d=json.load(open(p)); d['settings']['slack']='empty'; json.dump(d,open(p,'w'),indent=2)"
+> reload
+sleep 20
+> loottuning
+waitlog Loot tuning: active, slack=empty, 30
+> dumploot
+waitlog Dumped \d+ loot tables into \d+ files 120
+shell python3 -I -c "import json,sys; h=json.load(open('kubejs/exported/loot_tables/minecraft.json'))['chests/village/village_plains_house']; n=sum(1 for p in h['pools'] for x in p['entries'] if x.get('type')=='minecraft:empty'); print('LT-09 empty: empty entries', n); sys.exit(0 if n>=1 else 1)"
+shell mv s1_loot_config.bak kubejs/data/creativeloot/kubejs/loot/loot_config.json
+> reload
+sleep 20
+> loottuning
+waitlog Loot tuning: active, slack=redistribute, 30
+
+## SQ-LT-04 | Remove rules: a pattern with except, a formerly out-of-scope IE table, a packed item, a post-roll-only item
+@group A
+@commands loot_config.json: pattern `@quark` remove except `quark:ancient_tome`; items `immersiveengineering:coal_coke`, `farmersdelight:potato_crate`, `quark:ancient_tome` (post-roll) removed, one at a time with `/reload`; rolls by `/cdevtest lootroll`, `/dumploot` reads; config restored
+@pass LT-08: 200 simple dungeon rolls give no `quark:` item but the tome; LT-13: 40 engineer's house rolls never give coal coke and no table of that file lists it; LT-20: no potato crate in any minecraft table and the plains house potato weight is the loose weight again; LT-27: the log line "1 tuned item(s) can only be tuned after the roll ...: quark:ancient_tome", `/loottuning` "1 tuned items are post-roll only", 100 stronghold library rolls never give the tome
+@fails 05_tuning.js patterns, pre-roll scope, pack split switch-off, post-roll listing
+@reviewed 2026-12-04
+@from LT-08 LT-13 LT-20 LT-27
+pace 1
+shell cp kubejs/data/creativeloot/kubejs/loot/loot_config.json s1_loot_config.bak
+# LT-08 pattern with except
+shell python3 -I -c "import json; p='kubejs/data/creativeloot/kubejs/loot/loot_config.json'; d=json.load(open(p)); d.setdefault('patterns',{})['@quark']={'remove':True,'except':['quark:ancient_tome']}; json.dump(d,open(p,'w'),indent=2)"
+> reload
+sleep 20
+> cdevtest lootroll minecraft:chests/simple_dungeon 200
+expect verb=lootroll table=minecraft:chests/simple_dungeon rolls=200\b
+reject verb=lootroll table=minecraft:chests/simple_dungeon .*quark:(?!ancient_tome)
+look LT-08: the 200 rolls list quark:ancient_tome (tomes come through Quark's own injection; none in 200 is possible but unlikely)
+# LT-13 coal coke out of the IE engineer's house
+shell cp s1_loot_config.bak kubejs/data/creativeloot/kubejs/loot/loot_config.json
+shell python3 -I -c "import json; p='kubejs/data/creativeloot/kubejs/loot/loot_config.json'; d=json.load(open(p)); d['items'].setdefault('immersiveengineering:coal_coke',{})['remove']=True; json.dump(d,open(p,'w'),indent=2)"
+> reload
+sleep 20
+> cdevtest lootroll immersiveengineering:chests/engineers_house 40
+expect verb=lootroll table=immersiveengineering:chests/engineers_house rolls=40 empty=0\b
+reject verb=lootroll table=immersiveengineering:chests/engineers_house .*immersiveengineering:coal_coke
+> dumploot
+waitlog Dumped \d+ loot tables into \d+ files 120
+shell ! grep -q '"immersiveengineering:coal_coke"' kubejs/exported/loot_tables/immersiveengineering.json
+# LT-20 a packed item removed
+shell cp s1_loot_config.bak kubejs/data/creativeloot/kubejs/loot/loot_config.json
+shell python3 -I -c "import json; p='kubejs/data/creativeloot/kubejs/loot/loot_config.json'; d=json.load(open(p)); d['items'].setdefault('farmersdelight:potato_crate',{})['remove']=True; json.dump(d,open(p,'w'),indent=2)"
+> reload
+sleep 20
+> dumploot
+waitlog Dumped \d+ loot tables into \d+ files 120
+shell python3 -I -c "import json,sys; d=json.load(open('kubejs/exported/loot_tables/minecraft.json')); t=json.dumps(d); h=d['chests/village/village_plains_house']; e={x.get('name'):x.get('weight',1) for p in h['pools'] for x in p['entries']}; print('LT-20 potato', e.get('minecraft:potato')); ok='farmersdelight:potato_crate' not in t; print('LT-20 no potato crate:', ok); sys.exit(0 if ok else 1)"
+look LT-20: the plains house potato weight printed above is the full loose weight again (SQ-LT-02 printed the split one)
+# LT-27 post-roll-only item
+shell cp s1_loot_config.bak kubejs/data/creativeloot/kubejs/loot/loot_config.json
+shell python3 -I -c "import json; p='kubejs/data/creativeloot/kubejs/loot/loot_config.json'; d=json.load(open(p)); d['items'].setdefault('quark:ancient_tome',{})['remove']=True; json.dump(d,open(p,'w'),indent=2)"
+> reload
+sleep 20
+shell grep -E 'tuned item\(s\) can only be tuned after the roll.*quark:ancient_tome' logs/kubejs/server.log
+> loottuning
+waitlog post-roll since reload: .*\b[1-9]\d* tuned items are post-roll only 30
+> cdevtest lootroll minecraft:chests/stronghold_library 100
+expect verb=lootroll table=minecraft:chests/stronghold_library rolls=100\b
+reject verb=lootroll table=minecraft:chests/stronghold_library .*quark:ancient_tome
+shell mv s1_loot_config.bak kubejs/data/creativeloot/kubejs/loot/loot_config.json
+> reload
+sleep 20
+reject (\[cdevtest\] .*(done=0|error=)|Unknown or incomplete command|Incorrect argument for command)
+
+## SQ-LT-05 | A table-scoped boost: emerald x3 in village tables only
+@group A
+@commands a scratch rules file `07b_s1_boost.js` beside 07_rules.js with `L.frequency(i.emerald, 3, { tables: /village/ })`; `/reload`, `/dumploot` before and after; file removed and `/reload`
+@pass LT-26: the emerald share of the plains house pool about triples (2.4 to 3.6 times); the jungle temple's emerald share unchanged (within 2 %)
+@fails 05_tuning.js `frequency` with a `tables` filter
+@reviewed 2026-12-04
+@from LT-26
+pace 1
+> dumploot
+waitlog Dumped \d+ loot tables into \d+ files 120
+shell python3 -I -c "import json; d=json.load(open('kubejs/exported/loot_tables/minecraft.json')); s=lambda t: [sum(x.get('weight',1) for x in p['entries'] if x.get('name')=='minecraft:emerald')/max(1,sum(x.get('weight',1) for x in p['entries'])) for p in d[t]['pools']]; json.dump({'v': max(s('chests/village/village_plains_house')), 'j': max(s('chests/jungle_temple'))}, open('s1_lt26_before.json','w')); print('LT-26 before', open('s1_lt26_before.json').read())"
+shell printf '%s\n' "(function () { global.lootTuning.frequency(global.item.emerald, 3, { tables: /village/ }) })()" > kubejs/data/creativeloot/kubejs/loot/07b_s1_boost.js
+> reload
+sleep 20
+> dumploot
+waitlog Dumped \d+ loot tables into \d+ files 120
+shell python3 -I -c "import json,sys; d=json.load(open('kubejs/exported/loot_tables/minecraft.json')); s=lambda t: [sum(x.get('weight',1) for x in p['entries'] if x.get('name')=='minecraft:emerald')/max(1,sum(x.get('weight',1) for x in p['entries'])) for p in d[t]['pools']]; b=json.load(open('s1_lt26_before.json')); v=max(s('chests/village/village_plains_house')); j=max(s('chests/jungle_temple')); print('LT-26 after village', v, 'jungle', j, 'before', b); ok=b['v']>0 and 2.4<=v/b['v']<=3.6 and abs(j-b['j'])<=0.02; sys.exit(0 if ok else 1)"
+shell rm -f kubejs/data/creativeloot/kubejs/loot/07b_s1_boost.js s1_lt26_before.json
+> reload
+sleep 20
+
+## SQ-LT-06 | Kill switch: enabled false turns loot tuning off; PNC chest items and crate-free village chests return
+@group A
+@commands `settings.enabled` false in loot_config.json, `/reload`, `/loottuning`; 40 rolls of `pneumaticcraft:chests/mechanic_house`; `/dumploot` and the plains house table; config restored and `/reload`
+@pass LT-10: `Loot tuning: inactive`; the mechanic house rolls give `pneumaticcraft:` items (LT-03's removal off); the plains house table has no `_crate` entry; after the restore `Loot tuning: active`
+@fails isActive() in 05_tuning.js not reading `enabled`, or a rewrite applied outside the switch
+@reviewed 2026-12-04
+@from LT-10
+pace 1
+shell cp kubejs/data/creativeloot/kubejs/loot/loot_config.json s1_loot_config.bak
+shell python3 -I -c "import json; p='kubejs/data/creativeloot/kubejs/loot/loot_config.json'; d=json.load(open(p)); d['settings']['enabled']=False; json.dump(d,open(p,'w'),indent=2)"
+> reload
+sleep 20
+> loottuning
+waitlog Loot tuning: inactive 30
+> cdevtest lootroll pneumaticcraft:chests/mechanic_house 40
+expect verb=lootroll table=pneumaticcraft:chests/mechanic_house .*items=\S*pneumaticcraft:
+> dumploot
+waitlog Dumped \d+ loot tables into \d+ files 120
+shell python3 -I -c "import json,sys; h=json.load(open('kubejs/exported/loot_tables/minecraft.json'))['chests/village/village_plains_house']; c=[x.get('name') for p in h['pools'] for x in p['entries'] if '_crate' in str(x.get('name'))]; print('LT-10 crates in the plains house with tuning off:', c); sys.exit(0 if not c else 1)"
+shell mv s1_loot_config.bak kubejs/data/creativeloot/kubejs/loot/loot_config.json
+> reload
+sleep 20
+> loottuning
+waitlog Loot tuning: active 30
+look LT-10: village chests are goldenfood's copies again (no restored Chalk pool): compare the dumped plains house with goldenfood's table
+reject (\[cdevtest\] .*(done=0|error=)|Unknown or incomplete command|Incorrect argument for command)

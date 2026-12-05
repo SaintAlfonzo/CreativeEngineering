@@ -1,0 +1,142 @@
+# Scratch run r1205 (row writer S4, 2026-12-04): never-run BlockRunner writeup tests without a row (server halves:
+# walk speed modifiers and the audit; sinking and WTHIT lines are client tests). One group A boot; each row has its
+# own 32 x 32 block area in x 54000..54999. perf/runs/r1205w/S4_map.csv maps test ids to rows.
+# Model: SQ-BRA-05 (r1201d/rows/BRA.qb): a bot spawned on a full block's surface reads it at once (no landing re-read).
+
+@@section 1
+@@title S4 BlockRunner server halves (r1205)
+@@date 2026-12-04
+@@reviewed 2026-12-04
+@@jars creativecompat creativedevtools
+@@sources feature_writeup/blockrunner.md
+@@code kubejs/data/creativecompat/kubejs/tags/blocktags.js development/creativeCompat/src/main/java/com/SaintAlfonzo/creativecompat/surface development/creativeCompat/src/main/java/com/SaintAlfonzo/creativecompat/CompatConfig.java#surface tools/blockrunner_scan.py
+@@prep difficulty=normal spawn-monsters=false spawn-animals=true spawn-npcs=true
+@@prep toml loadingprotection-common.toml '"Loading Protection Configuration"' protectionDuration 1
+
+## SQ-BR-01 | Mobs too: a horse on asphalt gets the BlockRunner speed modifier
+@group A
+@commands a horse summoned on an asphalt floor; `/attribute ... modifier value get 23237052-61ad-11eb-ae93-0242ac130002`
+@pass a positive modifier value
+@fails the surface handler skips non-players (`surface/` tick), or asphalt left the asphalt tier
+@from BR-08
+> gamerule doMobSpawning false
+> forceload add 54000 54000 54031 54031
+sleep 2
+> fill 54002 -61 54002 54012 -61 54012 immersivepetroleum:asphalt
+> summon minecraft:horse 54007.5 -60 54007.5 {Tags:["br08"],PersistenceRequired:1b}
+sleep 4
+> attribute @e[tag=br08,limit=1] minecraft:generic.movement_speed modifier value get 23237052-61ad-11eb-ae93-0242ac130002
+expect on attribute Speed for entity \S+ is 0\.\d*[1-9]
+> kill @e[tag=br08]
+> fill 54002 -61 54002 54012 -61 54012 minecraft:grass_block
+reject (\[cdevtest\] .*(done=0|error=)|Unknown (item|block|block type|entity)|Incorrect argument for command|Unknown or incomplete command|That position is not loaded|No entity was found)
+
+## SQ-BR-02 | Copycats+ double slab: the newest camo sets the speed (wool then concrete +0.04; concrete then wool -0.012)
+@group A
+@commands two copycat slabs doubled up by a fake player: one wool first then concrete, one concrete first then wool; a bot spawned on each
+@pass first +0.04, second -0.012
+@fails the newest-camo read for multi-state copycats (`surface/` camouflage), or the use did not fill the halves (LOOK the be reads: batch fault)
+@from BR-19
+> gamerule doMobSpawning false
+> forceload add 54032 54000 54063 54031
+sleep 2
+> fill 54035 -60 54003 54045 -58 54013 minecraft:air
+> setblock 54036 -61 54006 copycats:copycat_slab[type=bottom]
+> cdevtest use 54036 -61 54006 held=minecraft:white_wool face=up hit=0.5,0.25,0.5 stand=54036,-60,54009
+> cdevtest use 54036 -61 54006 held=copycats:copycat_slab face=up hit=0.5,0.5,0.5 stand=54036,-60,54009
+> cdevtest use 54036 -61 54006 held=minecraft:white_concrete face=up hit=0.5,0.99,0.5 stand=54036,-60,54009
+> cdevtest state 54036 -61 54006
+> cdevtest be 54036 -61 54006
+> setblock 54042 -61 54006 copycats:copycat_slab[type=bottom]
+> cdevtest use 54042 -61 54006 held=minecraft:white_concrete face=up hit=0.5,0.25,0.5 stand=54042,-60,54009
+> cdevtest use 54042 -61 54006 held=copycats:copycat_slab face=up hit=0.5,0.5,0.5 stand=54042,-60,54009
+> cdevtest use 54042 -61 54006 held=minecraft:white_wool face=up hit=0.5,0.99,0.5 stand=54042,-60,54009
+> cdevtest state 54042 -61 54006
+> cdevtest be 54042 -61 54006
+> pbot spawn br19a 54036.5 -60 54006.5
+> pbot spawn br19b 54042.5 -60 54006.5
+sleep 3
+> attribute br19a minecraft:generic.movement_speed modifier value get 23237052-61ad-11eb-ae93-0242ac130002
+> attribute br19b minecraft:generic.movement_speed modifier value get 23237052-61ad-11eb-ae93-0242ac130002
+expect on attribute Speed for entity br19a is 0\.0(400|399|4)\b
+expect on attribute Speed for entity br19b is -0\.01(20|19|2)\b
+look both states read `type=double` and each be read holds two materials (wool and concrete) in the order placed; otherwise the uses missed the halves (batch fault, not a product fail)
+> pbot remove br19a
+> pbot remove br19b
+reject (\[cdevtest\] .*(done=0|error=)|Unknown (item|block|block type|entity)|Incorrect argument for command|Unknown or incomplete command|That position is not loaded)
+
+## SQ-BR-03 | Sinking camo switch off: a wool-camo framed cube still walks at wool's -0.012
+@group A
+@commands `[surface.sinking] copyCamo = false`, `/cdevreload compat`; a framed cube camo'd with wool, a bot on it; the switch set back
+@pass -0.012 (walk speed follows `[surface.camouflage]`, not the sinking switch)
+@fails the sinking switch also gates the camo speed read
+@from BR-33 (speed half; the sinking half is client)
+> gamerule doMobSpawning false
+> forceload add 54064 54000 54095 54031
+sleep 2
+shell python3 "$INST/tools/scratch_query/qrun.py" toml config/creativecompat-common.toml surface.sinking copyCamo false
+> cdevreload compat
+waitlog \[cdevreload\] compat: 30
+> fill 54067 -60 54003 54075 -58 54011 minecraft:air
+> setblock 54070 -61 54006 framedblocks:framed_cube
+> cdevtest use 54070 -61 54006 held=minecraft:white_wool face=up stand=54070,-60,54009
+> cdevtest be 54070 -61 54006
+> pbot spawn br33 54070.5 -60 54006.5
+sleep 3
+> attribute br33 minecraft:generic.movement_speed modifier value get 23237052-61ad-11eb-ae93-0242ac130002
+expect on attribute Speed for entity br33 is -0\.01(20|19|2)\b
+> pbot remove br33
+shell python3 "$INST/tools/scratch_query/qrun.py" toml config/creativecompat-common.toml surface.sinking copyCamo true
+> cdevreload compat
+reject (\[cdevtest\] .*(done=0|error=)|Unknown (item|block|block type|entity)|Incorrect argument for command|Unknown or incomplete command|That position is not loaded)
+
+## SQ-BR-04 | Sticky switch: with faceUpOnly off a sideways sticky piston slows (-0.035); back on, no modifier
+@group A
+@commands a sticky piston facing north as the floor block; `[surface.sticky] faceUpOnly = false`, `/cdevreload compat`, a bot spawned on it; then `true`, reload, a fresh bot
+@pass first bot -0.035; second bot "has no modifier"
+@fails `[surface.sticky]` read (`surface/` sticky tier)
+@from BR-42
+> gamerule doMobSpawning false
+> forceload add 54096 54000 54127 54031
+sleep 2
+> fill 54099 -60 54003 54107 -58 54011 minecraft:air
+> setblock 54102 -61 54006 minecraft:sticky_piston[facing=north]
+shell python3 "$INST/tools/scratch_query/qrun.py" toml config/creativecompat-common.toml surface.sticky faceUpOnly false
+> cdevreload compat
+waitlog \[cdevreload\] compat: 30
+> pbot spawn br42a 54102.5 -60 54006.5
+sleep 3
+> attribute br42a minecraft:generic.movement_speed modifier value get 23237052-61ad-11eb-ae93-0242ac130002
+expect on attribute Speed for entity br42a is -0\.03(50|49|5)\b
+> pbot remove br42a
+shell python3 "$INST/tools/scratch_query/qrun.py" toml config/creativecompat-common.toml surface.sticky faceUpOnly true
+> cdevreload compat
+sleep 2
+> pbot spawn br42b 54102.5 -60 54006.5
+sleep 3
+> attribute br42b minecraft:generic.movement_speed modifier value get 23237052-61ad-11eb-ae93-0242ac130002
+expect Attribute Speed for entity br42b has no modifier
+> pbot remove br42b
+reject (\[cdevtest\] .*(done=0|error=)|Unknown (item|block|block type|entity)|Incorrect argument for command|Unknown or incomplete command|That position is not loaded)
+
+## SQ-BR-05 | Audit catches a gap: Upgrade Aquatic beehives dropped from the wood tier show up in --audit
+@group A
+@commands in the scratch server's `blocktags.js`, remove `'upgrade_aquatic:*_beehive', `; `/reload`, `/dumpsurface`, `blockrunner_scan.py --audit`; the line put back and `/reload`
+@pass the audit's untiered list names the two upgrade_aquatic beehives; after the restore and a second dump they are gone from it
+@fails the audit reads a stale `surface_audit.json`, or the wildcard also lives in another tier line
+@from BR-61 (steps after SQ-BRA-02, SQ-BRA-03)
+shell f=kubejs/data/creativecompat/kubejs/tags/blocktags.js; test -f $f && cp $f $f.s4bak && sed -i "s/'upgrade_aquatic:\*_beehive', //" $f && ! grep -q "upgrade_aquatic:\*_beehive" $f
+> reload
+sleep 20
+> dumpsurface
+sleep 15
+shell python3 $INST/tools/blockrunner_scan.py --audit kubejs/exported/surface_audit.json 2>&1 | grep -iE "untiered|upgrade_aquatic" | head -20; true
+shell python3 $INST/tools/blockrunner_scan.py --audit kubejs/exported/surface_audit.json 2>&1 | grep -qE "upgrade_aquatic:[a-z_]*beehive"
+shell f=kubejs/data/creativecompat/kubejs/tags/blocktags.js; mv $f.s4bak $f && grep -q "upgrade_aquatic:\*_beehive" $f
+> reload
+sleep 20
+> dumpsurface
+sleep 15
+shell ! python3 $INST/tools/blockrunner_scan.py --audit kubejs/exported/surface_audit.json 2>&1 | grep -qE "upgrade_aquatic:[a-z_]*beehive"
+look the first audit output (shell.txt) lists the two upgrade_aquatic beehives under upgrade_aquatic
+reject Unknown or incomplete command|Incorrect argument for command

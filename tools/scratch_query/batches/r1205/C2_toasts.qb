@@ -1,0 +1,56 @@
+# Row writer C2 (plan_serious_fixes.md step R, 2026-12-04): toast filter client tests without a row (toasts.md 7).
+# Map: perf/runs/r1205w/C2_map.csv. Client: run_captures.py serve (capture void world), qrun.py client.
+# The tutorial rows TO-02 and TO-05 need their own client launch: C2_toasts_tutorial.qb, C2_toasts_on.qb.
+
+@@section 1
+@@title CQ-TO toast filter on a client: the config section, Exposure hints, other toasts still show ([toasts.md](../../../../feature_writeup/toasts.md) 7)
+@@date 2026-12-04
+@@reviewed 2026-12-04
+@@jars creativecompat
+@@sources feature_writeup/toasts.md
+@@code development/creativeCompat/src/main/java/com/SaintAlfonzo/creativecompat/CompatConfig.java development/creativeCompat/src/main/java/com/SaintAlfonzo/creativecompat/compat/MixinSwitches.java development/creativeCompat/src/main/resources/creativecompat.mixins.json
+@@table
+
+## CQ-TO-01 | `[toasts]` section with both switches off, no ToastFilterMixin error; a recipe toast still shows (TO-01, TO-06 recipe stand-in)
+@group client
+@commands read `[toasts]` in the client's config; latest.log mixin lines; `/recipe take @s *` then `/recipe give @s minecraft:crafting_table`, shot of the toast corner
+@pass TO-01: `[toasts]` is in `config/creativecompat-common.toml` (moved there from creativeengineering-common.toml, the writeup's path is stale) with `tutorial = false` and `advancement = false`; no mixin error naming ToastFilterMixin. TO-06: the "New Recipes Unlocked!" toast shows (LOOK); the narrator (Ctrl+B), AE2 autocraft and FTB Quests toasts are hand checks (the driver cannot press Ctrl+B, and those need an autocraft and a quest)
+@fails section missing: `CompatConfig` toasts spec; mixin error: the `ToastFilterMixin` target (`ToastComponent.addToast`) SRG name; recipe toast hidden: the filter matches more than tutorial and advancement toasts
+@from TO-01 TO-06
+do {"macro": "clean_shot"}
+shell awk '/^\[toasts\]/{f=1;next} /^\[/{f=0} f && /^[[:space:]]*(tutorial|advancement)[[:space:]]*=/' config/creativecompat-common.toml
+shell test "$(awk '/^\[toasts\]/{f=1;next} /^\[/{f=0} f && /^[[:space:]]*(tutorial|advancement)[[:space:]]*=[[:space:]]*false/' config/creativecompat-common.toml | wc -l)" = 2
+bootreject (?i)(Mixin apply failed|InvalidInjectionException|Critical injection failure).*ToastFilterMixin
+> recipe take @s *
+> recipe give @s minecraft:crafting_table
+do {"wait": 10}
+shot recipe_toast
+look recipe_toast: the "New Recipes Unlocked!" toast in the top right corner
+do {"macro": "clean_shot_end"}
+
+## CQ-TO-02 | Exposure's camera attachment hints stay hidden even with `attachments_show_info_toast = true` (TO-03 camera half)
+@group client
+@commands set `[tutorial] attachments_show_info_toast = true` in the client's exposure-client.toml (own config watcher reloads it); camera in hand on a stone floor, Sneak + Use opens the attachments screen; shot
+@pass the attachments screen opens; no hint toast in the corner (LOOK). The lightroom "develop film" half is a hand check (it needs exposed film and a full development)
+@fails a hint toast: `BetterTutorialToast` not matched by the filter (class name changed in Exposure)
+@from TO-03
+do {"macro": "clean_shot"}
+shell python3 "$INST/tools/scratch_query/qrun.py" toml config/exposure-client.toml tutorial attachments_show_info_toast true
+> forceload add 5184 5024 5215 5055
+> fill 5190 100 5035 5200 100 5045 minecraft:stone
+> tp @s 5195 101 5040 0 30
+do [{"fly": false}, {"wait": 20}]
+> item replace entity @s weapon.mainhand with exposure:camera
+do {"slot": 0}
+do {"walk": 6, "keys": "sneak use", "after": 0}
+do {"wait": 20}
+do {"screen_info": true}
+shot attachments_screen
+do {"wait": 60}
+shot attachments_later
+do {"screen": "close"}
+look attachments_screen and attachments_later: the camera attachments screen, no hint toast in the top right
+shell python3 "$INST/tools/scratch_query/qrun.py" toml config/exposure-client.toml tutorial attachments_show_info_toast false
+> fill 5190 100 5035 5200 100 5045 minecraft:air
+> forceload remove 5184 5024 5215 5055
+do {"macro": "clean_shot_end"}

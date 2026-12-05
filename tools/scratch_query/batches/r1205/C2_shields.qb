@@ -1,0 +1,137 @@
+# Row writer C2 (plan_serious_fixes.md step R, 2026-12-04): shield client tests without a row.
+# Map: perf/runs/r1205w/C2_map.csv. Client: run_captures.py serve (capture void world), qrun.py client.
+
+@@section 1
+@@title CQ-SH shields on a client: names, looks, tooltips, smithing NBT, JEI template pages ([shields.md](../../../../feature_writeup/shields.md) 7)
+@@date 2026-12-04
+@@reviewed 2026-12-04
+@@jars creativeequipment creativecompat
+@@sources feature_writeup/shields.md
+@@code development/creativeEquipment/src/main/java/com/SaintAlfonzo/creativeequipment/shield development/creativeEquipment/src/main/resources/assets/creativeequipment development/creativeCompat/src/main/java/com/SaintAlfonzo/creativecompat/compat/jei/SmithingTemplateJEI.java
+@@table
+
+## CQ-SH-01 | Eight shields: names, textures, compact and Shift tooltips (SH-01, SH-03, SH-04)
+@group client
+@commands tooltip_text of the eight shields without and with Shift; tooltip stage shot of each
+@pass SH-01: each has its own name (Copper, Shield (iron, vanilla), Gold, Diamond, Netherite, Echo, Felsic, Dragon Shield) and its own texture, iron looks vanilla, rarity colors differ by tier (LOOK). SH-03: copper compact shows `Physical: 20%`, `Electric: 50%` and `Hold [SHIFT] for full stats`; diamond `Physical: 50%`, `Fire: 50%`, `Magic: 25%`. SH-04: gold with Shift shows Physical, Cold, Chemical, Fire, Electric each 30%, Magic 30%, `Fireproof: No`, `Blocks burning: No`, `Blocks thorns: No`, `Knockback threshold: 2`; iron with Shift has the same kinds of lines; diamond `Blocks thorns: Yes`; netherite `Blocks burning: Yes` and `Blocks thorns: Yes`
+@fails a value off: the `[shields.<tier>]` defaults in CEQConfig or the instance toml changed (read config/creativeequipment-common.toml); lines missing: `ShieldTooltip` not registered on the client
+@from SH-01 SH-03 SH-04
+do {"macro": "clean_shot"}
+do {"tooltip_text": "creativeequipment:copper_shield", "expect": "Copper Shield"}
+do {"tooltip_text": "creativeequipment:copper_shield", "expect": "Physical: (§.)*20%"}
+do {"tooltip_text": "creativeequipment:copper_shield", "expect": "Electric: (§.)*50%"}
+do {"tooltip_text": "creativeequipment:copper_shield", "expect": "Hold \\[SHIFT\\] for full stats"}
+do {"tooltip_text": "creativeequipment:diamond_shield", "expect": "Physical: (§.)*50%"}
+do {"tooltip_text": "creativeequipment:diamond_shield", "expect": "Fire: (§.)*50%"}
+do {"tooltip_text": "creativeequipment:diamond_shield", "expect": "Magic: (§.)*25%"}
+do {"tooltip_text": "creativeequipment:gold_shield", "shift": true}
+expect tooltip_text creativeequipment:gold_shield \d+: .*Physical: (§.)*30%
+expect tooltip_text creativeequipment:gold_shield \d+: .*Cold: (§.)*30%
+expect tooltip_text creativeequipment:gold_shield \d+: .*Chemical: (§.)*30%
+expect tooltip_text creativeequipment:gold_shield \d+: .*Fire: (§.)*30%
+expect tooltip_text creativeequipment:gold_shield \d+: .*Electric: (§.)*30%
+expect tooltip_text creativeequipment:gold_shield \d+: .*Magic: (§.)*30%
+expect tooltip_text creativeequipment:gold_shield \d+: .*Fireproof: (§.)*No
+expect tooltip_text creativeequipment:gold_shield \d+: .*Blocks burning: (§.)*No
+expect tooltip_text creativeequipment:gold_shield \d+: .*Blocks thorns: (§.)*No
+expect tooltip_text creativeequipment:gold_shield \d+: .*Knockback threshold: (§.)*2
+do {"tooltip_text": "minecraft:shield", "shift": true, "expect": "Fireproof: "}
+do {"tooltip_text": "creativeequipment:diamond_shield", "shift": true, "expect": "Blocks thorns: (§.)*Yes"}
+do {"tooltip_text": "creativeequipment:netherite_shield", "shift": true, "expect": "Blocks burning: (§.)*Yes"}
+do {"tooltip_text": "creativeequipment:netherite_shield", "shift": true, "expect": "Blocks thorns: (§.)*Yes"}
+do {"tooltip_text": "creativeequipment:echo_shield", "expect": "Echo Shield"}
+do {"tooltip_text": "creativeequipment:felsic_shield", "expect": "Felsic Shield"}
+do {"tooltip_text": "creativeequipment:dragon_shield", "expect": "Dragon Shield"}
+do {"tooltip": "creativeequipment:copper_shield"}
+shot copper
+do {"tooltip": "minecraft:shield"}
+shot iron
+do {"tooltip": "creativeequipment:gold_shield"}
+shot gold
+do {"tooltip": "creativeequipment:diamond_shield"}
+shot diamond
+do {"tooltip": "creativeequipment:netherite_shield"}
+shot netherite
+do {"tooltip": "creativeequipment:echo_shield"}
+shot echo
+do {"tooltip": "creativeequipment:felsic_shield"}
+shot felsic
+do {"tooltip": "creativeequipment:dragon_shield"}
+shot dragon
+do {"screen": "close"}
+look eight shots: each shield its own texture (iron the vanilla shield), name colors by rarity, no checker texture
+do {"macro": "clean_shot_end"}
+
+## CQ-SH-02 | Smithing a bannered, enchanted, named iron shield to diamond keeps name, enchantments and banner; the banner shows on the diamond texture (SH-26, SH-01 banner part)
+@group client
+@commands give a named, Unbreaking III iron shield with a banner and a diamond; smithing table: shift-click both in (Armor Trims' table, no template for this step), read the result slot; take it and hold it in the off hand, shot
+@pass the result slot holds `creativeequipment:diamond_shield` with `display` Name `Kite`, `Enchantments` unbreaking 3 and `BlockEntityTag` with the pattern; the off-hand shot shows the banner on the diamond texture
+@fails NBT lost: the KubeJS smithing recipe for the diamond shield made as a new stack (shields.md 4 recipe ladder) or Armor Trims' `SmithingMenuNew` result path; no banner drawn: the tier shield renderer (BEWLR) ignores `BlockEntityTag`
+@from SH-26 SH-01
+do {"macro": "clean_shot"}
+> forceload add 5056 5024 5087 5055
+> fill 5060 100 5030 5070 100 5040 minecraft:stone
+> setblock 5065 101 5035 minecraft:smithing_table
+> tp @s 5065 101 5033 0 30
+> item replace entity @s hotbar.0 with minecraft:shield{display:{Name:'{"text":"Kite"}'},Enchantments:[{id:"minecraft:unbreaking",lvl:3s}],BlockEntityTag:{Base:14,Patterns:[{Pattern:"cr",Color:0}]}} 1
+> item replace entity @s hotbar.1 with minecraft:diamond 1
+do {"look": {"from": "5065 103 5033", "at": "5065 101 5035"}}
+do {"wait": "chunks"}
+do [{"slot": 2}, {"use": "block"}, {"wait": 10}]
+do {"screen_info": true}
+do {"widgets": true}
+# Armor Trims' table: template, base, addition, result, then the 36 player slots (hotbar last); read before shifting
+do {"slot_item": 31}
+do {"slot_item": 32}
+do {"click_slot": 31, "shift": true}
+do {"click_slot": 32, "shift": true}
+do {"wait": 5}
+do {"slot_item": 0}
+do {"slot_item": 1}
+do {"slot_item": 2}
+do {"slot_item": 3, "expect": "creativeequipment:diamond_shield .*nbt .*Kite"}
+expect slot_item 3 creativeequipment:diamond_shield .*unbreaking
+expect slot_item 3 creativeequipment:diamond_shield .*Patterns
+shot smithing
+do {"click_slot": 3, "shift": true}
+do {"screen": "close"}
+> clear @s minecraft:diamond
+> item replace entity @s weapon.offhand from entity @s hotbar.0
+> item replace entity @s hotbar.0 with minecraft:air
+do {"look": {"from": "5065 103 5033", "yaw": 0, "pitch": 10}}
+shot offhand_banner
+look smithing: the result slot shows a diamond shield; offhand_banner: the banner (light blue base, white cross) drawn on the diamond shield texture
+> fill 5060 100 5030 5070 102 5040 minecraft:air
+> forceload remove 5056 5024 5087 5055
+do {"macro": "clean_shot_end"}
+
+## CQ-SH-03 | JEI: netherite shield and netherite sword on an Item Upgrading page with the template; iron to diamond on vanilla Smithing; trim templates on Armor Trimming; both log lines (SH-43)
+@group client
+@commands JEI recipes of `creativeequipment:netherite_shield` and `minecraft:netherite_sword`; uses of `minecraft:shield` and of the coast trim template; latest.log
+@pass log has `[jei] Armor Trims pages: N trim recipe(s), M template upgrade recipe(s)` and `[jei] hid K template-only smithing recipe(s)`, no Armor Trims "no recipe category registered" error; the netherite shield and sword pages are Item Upgrading with diamond item, Netherite Upgrade Smithing Template and netherite ingot, no two-slot Smithing page; the iron shield's uses show the diamond shield on the vanilla Smithing page; the coast template's uses show Armor Trimming pages (LOOK on shots)
+@fails no log lines: `SmithingTemplateJEI` (now in Creative Compat, compat/jei) not registered as a JEI plugin; two-slot page still shown: the hide pass failed (warn line `couldn't hide template-only smithing recipes`)
+@code development/creativeCompat/src/main/java/com/SaintAlfonzo/creativecompat/compat/jei/SmithingTemplateJEI.java
+@from SH-43
+do {"macro": "clean_shot"}
+do {"wait": "jei"}
+bootexpect \[jei\] Armor Trims pages: \d+ trim recipe\(s\), \d+ template upgrade recipe\(s\)
+bootexpect \[jei\] hid \d+ template-only smithing recipe\(s\)
+bootreject (?i)armor.?trims.*no recipe category registered|couldn't (fill Armor Trims' JEI pages|hide template-only smithing recipes)
+do {"screen": "jei_recipes:creativeequipment:netherite_shield"}
+do {"wait": 10}
+shot netherite_shield_recipes
+do {"screen": "close"}
+do {"screen": "jei_recipes:minecraft:netherite_sword"}
+do {"wait": 10}
+shot netherite_sword_recipes
+do {"screen": "close"}
+do {"screen": "jei_uses:minecraft:shield"}
+do {"wait": 10}
+shot iron_shield_uses
+do {"screen": "close"}
+do {"screen": "jei_uses:armor_trims:coast_armor_trim_smithing_template"}
+do {"wait": 10}
+shot coast_template_uses
+do {"screen": "close"}
+look netherite_shield_recipes and netherite_sword_recipes: an Item Upgrading page with the diamond item, the Netherite Upgrade Smithing Template and a netherite ingot, no two-slot Smithing page; iron_shield_uses: the diamond shield on the vanilla Smithing page; coast_template_uses: Armor Trimming pages
+do {"macro": "clean_shot_end"}

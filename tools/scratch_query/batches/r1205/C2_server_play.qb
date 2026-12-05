@@ -1,0 +1,271 @@
+# Run r1205 (row writer C2, plan_serious_fixes.md step R, 2026-12-04): server rows for tests the side split listed as
+# client but a dedicated server can check (bots, /cdevtest, config files). World group A (superflat, floor top y -61).
+# Rows take their own area: x 6000 + 64 n, z 6400.
+@@section 1
+@@title SQ-AL / SQ-AE / SQ-BM / SQ-CAL server halves of client-listed tests, 2026-12-04 ([alcohol.md](../../../../feature_writeup/alcohol.md), [armor_effects.md](../../../../feature_writeup/armor_effects.md), [baby_mobs.md](../../../../feature_writeup/baby_mobs.md), [creative_calendar.md](../../../../feature_writeup/creative_calendar.md))
+@@date 2026-12-04
+@@reviewed 2026-12-04
+@@jars creativebrewing creativecommon creativeequipment creativeworldgen creativecalendar creativedevtools
+@@table
+
+## SQ-AL-07 | Raging: Bloody Mary, four charged hits raise attack speed; stacks fall off
+@group A
+@commands bot drinks a Bloody Mary (`pbot eat`), reads attack speed; four charged `pbot attack` on a NoAI zombie 1 s apart, reads attack speed and effects; waits 40 s, reads again
+@pass AL-30: Raging present after the drink; attack speed after 4 hits higher than before; 40 s later lower again (stacks fall off). Particles: client LOOK, not here
+@fails `RagingEffect` stack attachment, `LivingEntityMixin` hit hook; Bloody Mary food (`BnCFoods` line 68)
+@sources feature_writeup/alcohol.md
+@code development/creativeBrewing/members/brewin/src/main/java/umpaz/brewinandchewin/common/effect/RagingEffect.java development/creativeBrewing/members/brewin/src/main/java/umpaz/brewinandchewin/common/mixin/LivingEntityMixin.java development/creativeBrewing/members/brewin/src/main/java/umpaz/brewinandchewin/common/registry/BnCFoods.java
+@from AL-30
+> gamerule doMobSpawning false
+> forceload add 6000 6400 6031 6431
+sleep 1
+> pbot spawn rag1 6004.5 -60 6404.5 minecraft:overworld survival
+sleep 5
+> clear rag1
+> effect clear rag1
+> pbot hunger rag1 10 0
+> pbot inv rag1 set 0 brewinandchewin:bloody_mary 1
+> pbot inv rag1 select 0
+> pbot eat rag1 main
+waitlog verb=pbot\.eat .*end=(finish|released) 20
+> cdevtest player rag1
+expect name=rag1 .*effects=\S*brewinandchewin:raging
+> attribute rag1 minecraft:generic.attack_speed get
+capture AS0 Value of attribute .* for rag1 is (\S+)
+> summon minecraft:zombie 6004.5 -60 6407.5 {NoAI:1b,PersistenceRequired:1b,Health:1000f,Attributes:[{Name:"minecraft:generic.max_health",Base:1000d}],Tags:["c2rag"]}
+> pbot inv rag1 set 0 minecraft:iron_sword 1
+sleep 2
+> pbot attack rag1 @e[tag=c2rag,limit=1]
+sleep 2
+> pbot attack rag1 @e[tag=c2rag,limit=1]
+sleep 2
+> pbot attack rag1 @e[tag=c2rag,limit=1]
+sleep 2
+> pbot attack rag1 @e[tag=c2rag,limit=1]
+sleep 1
+> attribute rag1 minecraft:generic.attack_speed get
+> cdevtest player rag1
+sleep 40
+> attribute rag1 minecraft:generic.attack_speed get
+reject Value of attribute .* for rag1 is \{AS0\}\s*$
+look the three attack speed reads: base {AS0}, higher after the four hits, back down 40 s later (Raging stacks decayed)
+> kill @e[tag=c2rag]
+> pbot remove rag1
+> forceload remove 6000 6400 6031 6431
+
+## SQ-AE-03 | armor set effects: three netherite pieces none, four all three hidden; iron, wooden, dragon sets
+@group A
+@commands bots wearing (pbot inv 36-39): three netherite pieces, then the fourth; full iron; full Immersive Armors wooden; full dragon with `dragon_chestplate`, then `upgraded_dragon_chestplate`
+@pass AE-02: three pieces -> no fire_resistance; four -> fire_resistance, alexsmobs:lava_vision, alexsmobs:knockback_resistance, with ShowIcon:0b and ShowParticles:0b. AE-04: iron -> immersiveengineering:conductive; wooden -> immersiveengineering:flammable. AE-07: dragon set -> 7 effects (resistance, magic_resistance, fire_resistance, poison_resistance, knockback_resistance, feather_feet, long_reach); the upgraded chestplate keeps all 7
+@fails `gear_effects.js` set lists (`global.armorEffects.set`), the armor effect ticker in Creative Common (`armor_effects.js`)
+@sources feature_writeup/armor_effects.md
+@code development/creativeEquipment/src/main/resources/kubejs_startup/creativeequipment/gear_effects.js development/creativeCommon/src/main/resources/kubejs_startup/creativecommon/effects/armor_effects.js
+@from AE-02 AE-04 AE-07
+> forceload add 6064 6400 6095 6431
+sleep 1
+> pbot spawn aen 6068.5 -60 6404.5 minecraft:overworld survival
+> pbot spawn aei 6072.5 -60 6404.5 minecraft:overworld survival
+> pbot spawn aew 6076.5 -60 6404.5 minecraft:overworld survival
+> pbot spawn aed 6080.5 -60 6404.5 minecraft:overworld survival
+sleep 5
+> clear aen
+> effect clear aen
+> clear aei
+> effect clear aei
+> clear aew
+> effect clear aew
+> clear aed
+> effect clear aed
+> pbot inv aen set 39 minecraft:netherite_helmet 1
+> pbot inv aen set 38 minecraft:netherite_chestplate 1
+> pbot inv aen set 37 minecraft:netherite_leggings 1
+sleep 4
+> cdevtest player aen
+reject name=aen .*effects=\S*minecraft:fire_resistance
+> pbot inv aen set 36 minecraft:netherite_boots 1
+sleep 4
+> cdevtest player aen
+expect name=aen .*effects=\S*minecraft:fire_resistance
+expect name=aen .*effects=\S*alexsmobs:lava_vision
+expect name=aen .*effects=\S*alexsmobs:knockback_resistance
+> data get entity aen ActiveEffects
+expect "minecraft:fire_resistance", (?:(?!forge:id).)*ShowIcon: 0b, ShowParticles: 0b
+> pbot inv aei set 39 minecraft:iron_helmet 1
+> pbot inv aei set 38 minecraft:iron_chestplate 1
+> pbot inv aei set 37 minecraft:iron_leggings 1
+> pbot inv aei set 36 minecraft:iron_boots 1
+> pbot inv aew set 39 immersive_armors:wooden_helmet 1
+> pbot inv aew set 38 immersive_armors:wooden_chestplate 1
+> pbot inv aew set 37 immersive_armors:wooden_leggings 1
+> pbot inv aew set 36 immersive_armors:wooden_boots 1
+> pbot inv aed set 39 dragonloot:dragon_helmet 1
+> pbot inv aed set 38 dragonloot:dragon_chestplate 1
+> pbot inv aed set 37 dragonloot:dragon_leggings 1
+> pbot inv aed set 36 dragonloot:dragon_boots 1
+sleep 4
+> cdevtest player aei
+> cdevtest player aew
+> cdevtest player aed
+expect name=aei .*effects=\S*immersiveengineering:conductive
+expect name=aew .*effects=\S*immersiveengineering:flammable
+expect name=aed .*effects=\S*minecraft:resistance
+expect name=aed .*effects=\S*creativeengineering:magic_resistance
+expect name=aed .*effects=\S*minecraft:fire_resistance
+> pbot inv aed set 38 dragonloot:upgraded_dragon_chestplate 1
+> effect clear aed
+sleep 4
+> cdevtest player aed
+look AE-07: both aed reads list the same 7 effects (resistance, magic_resistance, fire_resistance, poison_resistance, knockback_resistance, feather_feet, long_reach); AE-02: the netherite read has all three with ShowIcon 0b and ShowParticles 0b
+> pbot remove aen
+> pbot remove aei
+> pbot remove aew
+> pbot remove aed
+> forceload remove 6064 6400 6095 6431
+
+## SQ-AE-04 | echo tools on hit: Weakness II and Darkness II for 5 s (pickaxe, axe, shovel, hoe)
+@group A
+@commands four bots hold the echo pickaxe, axe, shovel, hoe; each hits its own NoAI zombie once; `data get` the zombie's ActiveEffects
+@pass AE-13: every zombie has minecraft:weakness Amplifier 1b and minecraft:darkness Amplifier 1b, Duration at most 100
+@fails `gear_effects.js` echoHit list (line 105) or the onHit framework; ids `creativeequipment:echo_*`
+@sources feature_writeup/armor_effects.md
+@code development/creativeEquipment/src/main/resources/kubejs_startup/creativeequipment/gear_effects.js development/creativeEquipment/src/main/resources/kubejs_startup/creativeequipment/items/echo_tools.js
+@from AE-13
+> gamerule doMobSpawning false
+> forceload add 6128 6400 6159 6431
+sleep 1
+> pbot spawn ecp 6132.5 -60 6404.5 minecraft:overworld survival
+> pbot spawn eca 6136.5 -60 6404.5 minecraft:overworld survival
+> pbot spawn ecs 6140.5 -60 6404.5 minecraft:overworld survival
+> pbot spawn ech 6144.5 -60 6404.5 minecraft:overworld survival
+sleep 5
+> summon minecraft:zombie 6132.5 -60 6406.5 {NoAI:1b,PersistenceRequired:1b,Tags:["c2ecp"]}
+> summon minecraft:zombie 6136.5 -60 6406.5 {NoAI:1b,PersistenceRequired:1b,Tags:["c2eca"]}
+> summon minecraft:zombie 6140.5 -60 6406.5 {NoAI:1b,PersistenceRequired:1b,Tags:["c2ecs"]}
+> summon minecraft:zombie 6144.5 -60 6406.5 {NoAI:1b,PersistenceRequired:1b,Tags:["c2ech"]}
+> pbot inv ecp set 0 creativeequipment:echo_pickaxe 1
+> pbot inv ecp select 0
+> pbot inv eca set 0 creativeequipment:echo_axe 1
+> pbot inv eca select 0
+> pbot inv ecs set 0 creativeequipment:echo_shovel 1
+> pbot inv ecs select 0
+> pbot inv ech set 0 creativeequipment:echo_hoe 1
+> pbot inv ech select 0
+sleep 2
+> pbot attack ecp @e[tag=c2ecp,limit=1]
+> data get entity @e[tag=c2ecp,limit=1] ActiveEffects
+expect "minecraft:weakness", (?:(?!forge:id).)*Amplifier: 1b
+expect "minecraft:darkness", (?:(?!forge:id).)*Amplifier: 1b
+> pbot attack eca @e[tag=c2eca,limit=1]
+> data get entity @e[tag=c2eca,limit=1] ActiveEffects
+> pbot attack ecs @e[tag=c2ecs,limit=1]
+> data get entity @e[tag=c2ecs,limit=1] ActiveEffects
+> pbot attack ech @e[tag=c2ech,limit=1]
+> data get entity @e[tag=c2ech,limit=1] ActiveEffects
+count "minecraft:weakness", (?:(?!forge:id).)*Amplifier: 1b >= 4
+count "minecraft:darkness", (?:(?!forge:id).)*Amplifier: 1b >= 4
+> kill @e[tag=c2ecp]
+> kill @e[tag=c2eca]
+> kill @e[tag=c2ecs]
+> kill @e[tag=c2ech]
+> pbot remove ecp
+> pbot remove eca
+> pbot remove ecs
+> pbot remove ech
+> forceload remove 6128 6400 6159 6431
+
+## SQ-AE-05 | [magic_resistance] reductionPerLevel live: 0.2 -> 4.8 damage, 0.5 -> 3 from Instant Damage I
+@group A
+@commands bot (vulnerable) with Magic Resistance I takes Instant Damage I; health read; `reductionPerLevel = 0.5` written to creativecommon-common.toml while running (Forge file watch, the same reload the config screen fires); healed, again; set back to 0.2
+@pass AE-24: first hit leaves health 15.2 (6 x 0.8); after the edit the second leaves 17 (6 x 0.5) with no restart; the value back at 0.2 at the end
+@fails `MagicResistanceEffect` reads the value once (not live); `CommonConfig` `[magic_resistance]`; `minecraft:instant_damage` not in `#creativecommon:magic`
+@sources feature_writeup/armor_effects.md
+@code development/creativeCommon/src/main/java/com/SaintAlfonzo/creativecommon/CommonConfig.java development/creativeCommon/src/main/resources/kubejs_startup/creativecommon/effects/magic_resistance.js development/creativeCommon/src/main/java/com/SaintAlfonzo/creativecommon/effect/MagicResistanceEffect.java
+@from AE-24
+> forceload add 6192 6400 6223 6431
+sleep 1
+> pbot spawn mrk 6196.5 -60 6404.5 minecraft:overworld survival
+sleep 5
+> clear mrk
+> effect clear mrk
+> pbot vulnerable mrk on
+> effect give mrk creativeengineering:magic_resistance 120 0
+> effect give mrk minecraft:instant_damage 1 0
+sleep 1
+> cdevtest player mrk
+expect name=mrk .*health=15\.2
+> effect give mrk minecraft:instant_health 1 3
+# live edit on purpose: AE-24 tests that the knob applies without a restart (lint cfgedit W accepted)
+shell python3 "$INST/tools/scratch_query/qrun.py" toml config/creativecommon-common.toml magic_resistance reductionPerLevel 0.5
+sleep 5
+> effect clear mrk
+> effect give mrk creativeengineering:magic_resistance 120 0
+> effect give mrk minecraft:instant_damage 1 0
+sleep 1
+> cdevtest player mrk
+expect name=mrk .*health=17(\.0)?\b
+shell python3 "$INST/tools/scratch_query/qrun.py" toml config/creativecommon-common.toml magic_resistance reductionPerLevel 0.2
+> pbot remove mrk
+> forceload remove 6192 6400 6223 6431
+
+## SQ-BM-08 | spawn egg on an adult squid, glow squid, dolphin gives a baby; on the ground an adult
+@group A
+@commands water pool; adult squid, glow squid, dolphin (NoAI); a survival bot uses each spawn egg on its adult (`pbot interact`), then on the floor (`pbot use`); count babies (`Age` < 0) and eggs left
+@pass BM-09: one new baby per kind next to the adult (Age negative), the egg used up (survival); the floor use gives an adult (Age 0)
+@fails `MobBabyMixin` / the member's spawn-egg hook (`SpawnEggItem.spawnOffspringFromSpawnEgg` path) in Baby Mobs (Creative Worldgen member)
+@sources feature_writeup/baby_mobs.md
+@code development/creativeWorldgen/members/babymobs/src/main
+@from BM-09
+> gamerule doMobSpawning false
+> forceload add 6256 6400 6287 6431
+sleep 1
+> fill 6258 -61 6402 6270 -58 6410 minecraft:water
+> summon minecraft:squid 6260.5 -60 6406.5 {NoAI:1b,PersistenceRequired:1b,Tags:["c2bma"]}
+> summon minecraft:glow_squid 6264.5 -60 6406.5 {NoAI:1b,PersistenceRequired:1b,Tags:["c2bma"]}
+> summon minecraft:dolphin 6268.5 -60 6406.5 {NoAI:1b,PersistenceRequired:1b,Tags:["c2bma"]}
+> pbot spawn bme 6264.5 -57 6403.5 minecraft:overworld survival
+sleep 5
+> clear bme
+> pbot inv bme set 0 minecraft:squid_spawn_egg 2
+> pbot inv bme select 0
+> pbot interact bme @e[type=minecraft:squid,tag=c2bma,limit=1] main
+> pbot inv bme set 0 minecraft:glow_squid_spawn_egg 2
+> pbot interact bme @e[type=minecraft:glow_squid,tag=c2bma,limit=1] main
+> pbot inv bme set 0 minecraft:dolphin_spawn_egg 2
+> pbot interact bme @e[type=minecraft:dolphin,tag=c2bma,limit=1] main
+sleep 2
+> cdevtest entities 6264 -60 6406 8 nbt
+> pbot inv bme get
+expect verb=pbot\.inv bot=bme slot=0 item=minecraft:dolphin_spawn_egg\*1\b
+> execute as @e[type=minecraft:squid,x=6264,y=-60,z=6406,distance=..8] run data get entity @s Age
+> execute as @e[type=minecraft:glow_squid,x=6264,y=-60,z=6406,distance=..8] run data get entity @s Age
+> execute as @e[type=minecraft:dolphin,x=6264,y=-60,z=6406,distance=..8] run data get entity @s Age
+count has the following entity data: -\d+ >= 3
+> kill @e[x=6264,y=-60,z=6406,distance=..12,type=!minecraft:player]
+> pbot inv bme set 0 minecraft:squid_spawn_egg 1
+> cdevtest use 6264 -61 6400 as=bme held=minecraft:squid_spawn_egg face=up
+sleep 1
+> execute as @e[type=minecraft:squid,x=6264,y=-60,z=6400,distance=..4] run data get entity @s Age
+expect has the following entity data: 0\b
+look BM-09: each kind has one baby (negative Age) beside the adult; `pbot inv get` shows one egg left per stack type used (survival); the floor egg gave Age 0
+> kill @e[x=6264,y=-60,z=6406,distance=..12,type=!minecraft:player]
+> fill 6258 -61 6402 6270 -58 6410 minecraft:air
+> pbot remove bme
+> forceload remove 6256 6400 6287 6431
+
+## SQ-CAL-11 | calendar file sections; a toml save pushes the [time] values again
+@group A
+@commands `grep` section headers of creativecalendar-common.toml and creativeengineering-common.toml / creativecommon-common.toml; write `[time.day] dayMinutes` while running (Forge file watch, the reload Create's Configs screen also fires); then set it back
+@pass CAL-03: the calendar file has [seasons], [crop_seasons], [time], [time.day], [time.seasons], [time.wine]; neither CE's nor Common's file has [time], [seasons] or [crop_seasons]; after the edit latest.log gets new `[time]` lines (Better Days speeds). The old-file carry half is SQ-CAL-09
+@fails `TimePush.onConfigReload` not on the mod bus; `ConfigRename.carrySections` left sections in the old file
+@sources feature_writeup/creative_calendar.md
+@code development/creativeCalendar/src/main/java/com/SaintAlfonzo/creativecalendar/CreativeCalendar.java development/creativeCalendar/src/main/java/com/SaintAlfonzo/creativecalendar/time/TimePush.java
+@from CAL-03
+# the live toml edits below are the test (CAL-03 "pushes again"); lint cfgedit W accepted
+shell test "$(grep -cE '^\[(seasons|crop_seasons|time)\]|^\s*\[time\.(day|seasons|wine)\]' config/creativecalendar-common.toml)" = 6
+shell ! grep -E "^\[(time|seasons|crop_seasons)\]" config/creativeengineering-common.toml config/creativecommon-common.toml 2>/dev/null
+shell grep -E "^\s*dayMinutes" config/creativecalendar-common.toml
+shell python3 "$INST/tools/scratch_query/qrun.py" toml config/creativecalendar-common.toml time.day dayMinutes 40.0
+waitlog \[time\] (Better Days from \[time\]|.*dayMinutes|.*daySpeed) 30
+shell python3 "$INST/tools/scratch_query/qrun.py" toml config/creativecalendar-common.toml time.day dayMinutes 45.0
+waitlog \[time\] (Better Days from \[time\]|.*dayMinutes|.*daySpeed) 30
+look the second shell found nothing; both edits logged new [time] push lines

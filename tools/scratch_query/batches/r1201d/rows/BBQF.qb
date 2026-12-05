@@ -6,7 +6,7 @@
 @@title SQ-CDJ7 Creative Delight member open rows, 2026-11-03 (CD and Creative Brewing jars installed 2026-11-03 00:08)
 @@date 2026-11-03
 @@jars creativecommon creativedelight
-@@code development/creativeDelight/members development/creativeDelight/src/main/java/com/SaintAlfonzo/creativedelight development/creativeDelight/src/main/resources/kubejs_startup development/creativeDelight/src/main/resources/data development/creativeDelight/src/main/resources/packs development/creativeDelight/src/main/resources/creativedelight kubejs/data/creativedelight kubejs/generation_scripts/food development/creativeCommon/src/main/resources/kubejs_startup/creativecommon/_lib development/creativeCommon/src/main/resources/kubejs_startup/creativecommon/func development/creativeCommon/src/main/java/com/SaintAlfonzo/creativecommon/swap development/creativeCommon/src/main/java/com/SaintAlfonzo/creativecommon/trader kubejs/data/creativecommon/kubejs/_lib config/creativedelight-common.toml#maxFlavors,grilled development/creativeEngineering/src/main/resources/kubejs_startup/creativeengineering/changes/transition_items.js development/creativeCompat/src/main/java/com/SaintAlfonzo/creativecompat/melting kubejs/data/creativecompat/kubejs/tags/melting_tags.js kubejs/server_scripts/tags/blocktags.js
+@@code config/creativedelight-common.toml#maxFlavors,grilled development/creativeCommon/src/main/java/com/SaintAlfonzo/creativecommon/swap development/creativeCommon/src/main/java/com/SaintAlfonzo/creativecommon/trader/client development/creativeCompat/src/main/java/com/SaintAlfonzo/creativecompat/melting development/creativeDelight/members/barbeques/src/main development/creativeDelight/members/delightful development/creativeDelight/members/golden development/creativeDelight/members/oceanic/src/main development/creativeDelight/members/oceans development/creativeDelight/members/rustic/src/main development/creativeDelight/members/salt development/creativeDelight/members/vintage development/creativeDelight/src/main/java/com/SaintAlfonzo/creativedelight/CDConfig.java development/creativeDelight/src/main/java/com/SaintAlfonzo/creativedelight/campfire development/creativeDelight/src/main/java/com/SaintAlfonzo/creativedelight/client development/creativeDelight/src/main/java/com/SaintAlfonzo/creativedelight/compat development/creativeDelight/src/main/java/com/SaintAlfonzo/creativedelight/cooking development/creativeDelight/src/main/java/com/SaintAlfonzo/creativedelight/food development/creativeDelight/src/main/java/com/SaintAlfonzo/creativedelight/salt development/creativeDelight/src/main/resources/data/creativedelight/swaps development/creativeDelight/src/main/resources/kubejs_startup development/creativeDelight/src/main/resources/packs/incubation kubejs/data/creativedelight/kubejs/_worldgen kubejs/data/creativedelight/kubejs/alexsmobs kubejs/data/creativedelight/kubejs/barbequesdelight kubejs/data/creativedelight/kubejs/brewinandchewin kubejs/data/creativedelight/kubejs/create kubejs/data/creativedelight/kubejs/creativedelight kubejs/data/creativedelight/kubejs/delightful kubejs/data/creativedelight/kubejs/farmersdelight kubejs/data/creativedelight/kubejs/goldenfood kubejs/data/creativedelight/kubejs/incubation kubejs/data/creativedelight/kubejs/minecraft kubejs/data/creativedelight/kubejs/moredelight kubejs/data/creativedelight/kubejs/oceanic_delight kubejs/data/creativedelight/kubejs/rusticdelight kubejs/data/creativedelight/kubejs/salt kubejs/data/creativedelight/kubejs/supplementaries kubejs/data/creativedelight/kubejs/untitledduckmod kubejs/data/creativedelight/kubejs/vintagedelight kubejs/data/creativedelight/loot_tables kubejs/data/creativedelight/worldgen kubejs/generation_scripts/food/comfort_nourishment.json kubejs/server_scripts/tags/blocktags.js
 @@owns development/creativeDelight/src/main/java/com/SaintAlfonzo/creativedelight/CDConfig.java
 @@text
 @@text Not run. Needs a full restart on the installed jars. After boot: `/dumpall`, `/cdevgen food_families` (skewer family), then
@@ -22,6 +22,7 @@
 @reviewed 2026-11-20
 @absent barbequesdelight:cumin barbequesdelight:pepper barbequesdelight:chili barbequesdelight:honey_mustard barbequesdelight:buffalo barbequesdelight:barbeque barbequesdelight:grilled (flavor ids, not registry ids)
 @from batches/r1103/sA_2.qb
+@code development/creativeDelight/members/barbeques/src/main development/creativeDelight/src/main/java/com/SaintAlfonzo/creativedelight/compat development/creativeDelight/src/main/java/com/SaintAlfonzo/creativedelight/cooking development/creativeDelight/src/main/java/com/SaintAlfonzo/creativedelight/food development/creativeDelight/src/main/resources/kubejs_startup/barbequesdelight development/creativeDelight/src/main/resources/kubejs_startup/creativedelight kubejs/data/creativedelight/kubejs/barbequesdelight
 # r1120fix (2026-11-20): seasonings renamed Flavor (plan_food_batch_1119 wave E, 1fd558bd); the log tag is [flavor] from
 # Flavors.java in latest.log, no longer [seasoning] in kubejs startup.log
 shell grep -hE "\[flavor\] defined barbequesdelight:" logs/latest.log | head -20
@@ -37,6 +38,7 @@ look defined lines for the 6 BBQ flavors (barbeque, buffalo, chili, cumin, honey
 @fails BBQ `PackFlavors.java`, `barbequesdelight/recipes.js`; TODO `#11`, `dishes/meals #46`, `#49`
 @reviewed 2026-11-20
 @from batches/r1103/sA_2.qb
+@code development/creativeDelight/members/barbeques/src/main development/creativeDelight/src/main/java/com/SaintAlfonzo/creativedelight/cooking development/creativeDelight/src/main/java/com/SaintAlfonzo/creativedelight/food development/creativeDelight/src/main/resources/kubejs_startup/barbequesdelight kubejs/data/creativedelight/kubejs/barbequesdelight
 # r1120fix (2026-11-20): season/ renamed flavor/ (wave E, 1fd558bd); the recipes live under creativedelight:, and
 # /cdevtest prints "verb=recipes id=X result=Y" (the zq "id -> result" format is retired). Counts from the 2026-11-19
 # recipe dump: 6 BBQ flavor crafts, 10 grilled skewers per route (other skewers, e.g. caveskewer, also match the suffix)
@@ -59,6 +61,7 @@ reject (Unknown or incomplete command|\[cdevtest\] verb=recipes .*done=0)
 @fails `creativedelight/seasoning_tags.js`, BBQ `PackFlavors.java`; TODO `#11`, `#46`
 @reviewed 2026-11-20
 @from batches/r1103/sA_2.qb passed
+@code development/creativeDelight/members/barbeques/src/main development/creativeDelight/src/main/java/com/SaintAlfonzo/creativedelight/cooking development/creativeDelight/src/main/java/com/SaintAlfonzo/creativedelight/food development/creativeDelight/src/main/resources/kubejs_startup/barbequesdelight kubejs/data/creativedelight/kubejs/barbequesdelight
 # r1120fix (2026-11-20): seasonable/* renamed flavorable/* (wave E, 1fd558bd); 2026-11-19 tag dump: cumin 28 entries
 # (raw and grilled beef skewer among them), honey_mustard 10 (grilled skewers only)
 > cdevtest tag item barbequesdelight:flavorable/cumin
@@ -76,6 +79,7 @@ reject (Unknown or incomplete command|\[cdevtest\] verb=tag .*done=0)
 @fails BBQ trades in `BarbequesDelight.java`; TODO `food/seasoning #18`
 @reviewed 2026-11-20
 @from batches/r1103/sA_2.qb
+@code development/creativeDelight/members/barbeques/src/main development/creativeDelight/src/main/java/com/SaintAlfonzo/creativedelight/cooking development/creativeDelight/src/main/java/com/SaintAlfonzo/creativedelight/food development/creativeDelight/src/main/resources/kubejs_startup/barbequesdelight kubejs/data/creativedelight/kubejs/barbequesdelight
 # own home (r1120fix, 2026-11-20): {SAH} came from the retired r1103 home batches; rows run alone with --rows
 > execute unless entity @e[type=minecraft:marker,tag=sahome] run summon minecraft:marker ~ ~ ~ {Tags:["sahome"]}
 sleep 2
@@ -105,6 +109,7 @@ reject (Unknown (item|block|block type|entity)|Incorrect argument for command|Un
 @fails CD `CDConfig.java` `[food]`; TODO `#11`
 @reviewed 2026-11-20
 @from batches/r1103/sA_2.qb passed
+@code config/creativedelight-common.toml development/creativeDelight/members/barbeques/src/main development/creativeDelight/src/main/java/com/SaintAlfonzo/creativedelight/CDConfig.java development/creativeDelight/src/main/java/com/SaintAlfonzo/creativedelight/cooking development/creativeDelight/src/main/java/com/SaintAlfonzo/creativedelight/food development/creativeDelight/src/main/resources/kubejs_startup/barbequesdelight kubejs/data/creativedelight/kubejs/barbequesdelight
 # r1120fix (2026-11-20): maxSeasonings renamed maxFlavors, grilledFlavorSlots added (wave E, 1fd558bd; pack config 2026-11-20)
 shell awk '/^\[food\]/{s=1;next} /^\[/{s=0} s && /(maxFlavors|grilledCountsTowardMax|grilledFlavorSlots)/' config/creativedelight-common.toml
 shell awk '/^\[food\]/{s=1;next} /^\[/{s=0} s' config/creativedelight-common.toml | grep -qE "maxFlavors = 2"
@@ -119,6 +124,7 @@ shell awk '/^\[food\]/{s=1;next} /^\[/{s=0} s' config/creativedelight-common.tom
 @reviewed 2026-11-20
 @absent barbequesdelight:cumin barbequesdelight:grilled (flavor ids in the item NBT, not registry ids)
 @from batches/r1103/sA_2.qb
+@code development/creativeDelight/members/barbeques/src/main development/creativeDelight/src/main/java/com/SaintAlfonzo/creativedelight/cooking development/creativeDelight/src/main/java/com/SaintAlfonzo/creativedelight/food development/creativeDelight/src/main/resources/kubejs_startup/barbequesdelight kubejs/data/creativedelight/kubejs/barbequesdelight
 # r1120fix (2026-11-20): the NBT key is Flavors (Flavors.TAG, wave E 1fd558bd), was Seasonings
 # own home (r1120fix, 2026-11-20): {SAH} came from the retired r1103 home batches; rows run alone with --rows
 > execute unless entity @e[type=minecraft:marker,tag=sahome] run summon minecraft:marker ~ ~ ~ {Tags:["sahome"]}
@@ -144,6 +150,7 @@ reject (Unknown (item|block|block type|entity)|Incorrect argument for command|Un
 @fails `barbequesdelight/recipes.js` cooking rows, BBQ `BBQSkewerItem.java`; TODO `dishes/meals #49`
 @reviewed 2026-11-20
 @from batches/r1103/sA_2.qb passed
+@code development/creativeDelight/members/barbeques/src/main development/creativeDelight/src/main/java/com/SaintAlfonzo/creativedelight/cooking development/creativeDelight/src/main/java/com/SaintAlfonzo/creativedelight/food development/creativeDelight/src/main/resources/kubejs_startup/barbequesdelight kubejs/data/creativedelight/kubejs/barbequesdelight
 # own home (r1120fix, 2026-11-20): {SAH} came from the retired r1103 home batches; rows run alone with --rows
 > execute unless entity @e[type=minecraft:marker,tag=sahome] run summon minecraft:marker ~ ~ ~ {Tags:["sahome"]}
 sleep 2
@@ -169,6 +176,7 @@ reject (Unknown (item|block|block type|entity)|Incorrect argument for command|Un
 @jars creativecommon creativedelight
 @reviewed 2026-11-20
 @from batches/r1103/sA_4.qb
+@code development/creativeDelight/members/delightful development/creativeDelight/members/vintage/src/main development/creativeDelight/src/main/resources/kubejs_startup/brewinandchewin development/creativeDelight/src/main/resources/kubejs_startup/delightful development/creativeDelight/src/main/resources/kubejs_startup/vintagedelight kubejs/data/creativedelight/kubejs/brewinandchewin kubejs/data/creativedelight/kubejs/delightful kubejs/data/creativedelight/kubejs/vintagedelight
 # own home (r1120fix, 2026-11-20): {SBH} came from the retired r1103 setup row SA4-00; rows run alone with --rows
 > execute unless entity @e[type=minecraft:marker,tag=sbhome] run summon minecraft:marker ~ ~ ~ {Tags:["sbhome"]}
 sleep 2
@@ -207,6 +215,7 @@ reject (Unknown (item|block|block type|entity)|Incorrect argument for command|Un
 @reviewed 2026-11-16
 @jars creativecommon creativedelight
 @from batches/r1103/sA_2.qb
+@code development/creativeDelight/members/delightful development/creativeDelight/members/vintage/src/main development/creativeDelight/src/main/resources/kubejs_startup/brewinandchewin development/creativeDelight/src/main/resources/kubejs_startup/delightful development/creativeDelight/src/main/resources/kubejs_startup/vintagedelight kubejs/data/creativedelight/kubejs/brewinandchewin kubejs/data/creativedelight/kubejs/delightful kubejs/data/creativedelight/kubejs/vintagedelight
 > cdevtest makes brewinandchewin:kimchi
 > cdevtest uses brewinandchewin:kimchi
 > cdevtest makes delightful:nut_butter_bottle
@@ -250,6 +259,7 @@ reject (Unknown or incomplete command|\[cdevtest\] .*done=0)
 @reviewed 2026-11-21
 @jars creativecommon creativedelight
 @from batches/r1103/sA_2.qb
+@code development/creativeCommon/src/main/java/com/SaintAlfonzo/creativecommon/swap development/creativeDelight/members/delightful development/creativeDelight/members/vintage/src/main development/creativeDelight/src/main/resources/data/creativedelight/swaps development/creativeDelight/src/main/resources/kubejs_startup/brewinandchewin development/creativeDelight/src/main/resources/kubejs_startup/delightful development/creativeDelight/src/main/resources/kubejs_startup/vintagedelight kubejs/data/creativedelight/kubejs/brewinandchewin kubejs/data/creativedelight/kubejs/delightful kubejs/data/creativedelight/kubejs/vintagedelight
 # own home (r1120fix, 2026-11-20): {SAH} came from the retired r1103 home batches; rows run alone with --rows
 > execute unless entity @e[type=minecraft:marker,tag=sahome] run summon minecraft:marker ~ ~ ~ {Tags:["sahome"]}
 sleep 2
@@ -286,6 +296,7 @@ reject (Unknown (item|block|block type|entity)|Incorrect argument for command|Un
 @reviewed 2026-11-16
 @jars creativecommon creativedelight
 @from batches/r1103/sA_2.qb
+@code development/creativeDelight/members/delightful development/creativeDelight/members/vintage/src/main development/creativeDelight/src/main/resources/kubejs_startup/brewinandchewin development/creativeDelight/src/main/resources/kubejs_startup/delightful development/creativeDelight/src/main/resources/kubejs_startup/vintagedelight kubejs/data/creativedelight/kubejs/brewinandchewin kubejs/data/creativedelight/kubejs/delightful kubejs/data/creativedelight/kubejs/vintagedelight
 > cdevtest rdetail quiche
 sleep 3
 reject \{minecraft:crafting_shape(d|less)\} -> [^<]*quiche
@@ -300,6 +311,7 @@ reject (Unknown or incomplete command|\[cdevtest\] .*done=0)
 @reviewed 2026-11-16
 @jars creativecommon creativedelight
 @from batches/r1103/sA_2.qb passed
+@code development/creativeDelight/members/oceanic/src/main kubejs/data/creativedelight/kubejs/oceanic_delight
 > cdevtest tag block minecraft:mineable/hoe
 expect verb=tag kind=block tag=minecraft:mineable/hoe .*oceanic_delight:sea_grape_plant(,|$)
 reject (Unknown or incomplete command|\[cdevtest\] .*done=0)
@@ -313,6 +325,7 @@ reject (Unknown or incomplete command|\[cdevtest\] .*done=0)
 @reviewed 2026-11-16
 @jars creativecommon creativedelight
 @from batches/r1103/sA_4.qb
+@code development/creativeDelight/members/oceanic/src/main development/creativeDelight/members/oceans kubejs/data/creativedelight/kubejs/_worldgen kubejs/data/creativedelight/kubejs/oceanic_delight kubejs/data/creativedelight/worldgen
 # 2026-12-02 r1203 bf2: 64 chunks hold about two patches at rarity 1 in 30: two 256-chunk boxes (warm and lukewarm ocean), counted from the region files
 > cdevtest tag biome creativedelight:wild_crops/sea_grape
 > locate biome minecraft:warm_ocean
@@ -346,6 +359,7 @@ reject (Unknown or incomplete command|\[cdevtest\] .*done=0)
 @reviewed 2026-11-21
 @jars creativecommon creativedelight
 @from batches/r1103/sA_2.qb
+@code development/creativeDelight/members/oceanic/src/main development/creativeDelight/src/main/resources/kubejs_startup/creativedelight development/creativeDelight/src/main/resources/kubejs_startup/farmersdelight kubejs/data/creativedelight/kubejs/farmersdelight kubejs/data/creativedelight/kubejs/oceanic_delight kubejs/generation_scripts/food/comfort_nourishment.json
 # own home (r1120fix, 2026-11-20): {SAH} came from the retired r1103 home batches; rows run alone with --rows
 > execute unless entity @e[type=minecraft:marker,tag=sahome] run summon minecraft:marker ~ ~ ~ {Tags:["sahome"]}
 sleep 2
@@ -385,6 +399,7 @@ reject (Unknown (item|block|block type|entity)|Incorrect argument for command|Un
 @reviewed 2026-11-20
 @jars creativecommon creativedelight
 @from batches/r1103/sA_2.qb
+@code development/creativeDelight/members/oceanic/src/main development/creativeDelight/members/rustic/src/main development/creativeDelight/src/main/resources/data/creativedelight/swaps development/creativeDelight/src/main/resources/kubejs_startup/moredelight development/creativeDelight/src/main/resources/kubejs_startup/rusticdelight kubejs/data/creativedelight/kubejs/moredelight kubejs/data/creativedelight/kubejs/oceanic_delight kubejs/data/creativedelight/kubejs/rusticdelight
 > cdevtest makes rusticdelight:potato_salad
 > cdevtest rdetail potato_salad
 > cdevtest makes moredelight:potato_salad
@@ -420,6 +435,7 @@ reject (Unknown (item|block|block type|entity)|Incorrect argument for command|Un
 @fails `creativedelight/kubejs/goldenfood/golden.js`, `minecraft/golden.js`; TODO `food/types-and-tuning #22`
 @reviewed 2026-11-26
 @from batches/r1103/sA_2.qb
+@code development/creativeDelight/members/golden development/creativeDelight/src/main/resources/kubejs_startup/goldenfood kubejs/data/creativedelight/kubejs/goldenfood kubejs/data/creativedelight/kubejs/minecraft kubejs/data/creativedelight/kubejs/rusticdelight
 > cdevtest rdetail golden_cooked_beef
 > cdevtest rdetail shaped/golden_cake
 > cdevtest makes minecraft:golden_apple
@@ -436,6 +452,7 @@ reject (Unknown or incomplete command|\[cdevtest\] .*done=0)
 @fails `goldenfood/golden.js`, incomplete items in `startup_scripts/changes/transition_items.js`; TODO `#22`
 @reviewed 2026-11-20
 @from batches/r1103/sA_2.qb
+@code development/creativeDelight/members/golden development/creativeDelight/src/main/resources/kubejs_startup/create development/creativeDelight/src/main/resources/kubejs_startup/goldenfood kubejs/data/creativedelight/kubejs/create kubejs/data/creativedelight/kubejs/goldenfood kubejs/data/creativedelight/kubejs/minecraft kubejs/data/creativedelight/kubejs/rusticdelight
 # r1120fix (2026-11-20): the assemblies are creativedelight:createsequencedassembly/enchanted_golden_{apple,carrot}_sequenced_assembly
 # (2026-11-19 recipe dump); /cdevtest rdetail prints part=start and part=stepN serializer=... lines (the zq "rdetail+ ... step"
 # format is retired); loops and the fill amount are not printed (golden_food.md 3.5: 8 loops, 125 mB liquid experience)
@@ -457,6 +474,7 @@ reject (Unknown or incomplete command|\[cdevtest\] verb=rdetail .*done=0)
 @fails CD `kubejs_startup/goldenfood/golden_values.js`; TODO `#3`
 @reviewed 2026-11-26
 @from batches/r1103/sA_2.qb
+@code development/creativeDelight/members/golden development/creativeDelight/src/main/resources/kubejs_startup/goldenfood kubejs/data/creativedelight/kubejs/goldenfood kubejs/data/creativedelight/kubejs/minecraft kubejs/data/creativedelight/kubejs/rusticdelight
 shell grep -hE "\[golden values\]" logs/kubejs/startup.log logs/latest.log | head -3
 # r1126q (2026-11-26): the startup line is now "[golden values] N golden and gilded foods queued" (39 after the 2026-11-22 honey bottle and milk bucket removal; golden_food.md sec 186 still says 41, sec 3.6 46: docs stale, owner rules the count); the row checks the line, not a number
 shell grep -qhE "\[golden values\] [0-9]+ golden and gilded foods queued" logs/kubejs/startup.log logs/latest.log
@@ -478,6 +496,7 @@ look golden beef nutrition 16 (at the input modifier: modifier as cooked beef), 
 @fails `creativedelight/kubejs/salt/tags.js` (`#salt:can_be_salted`); TODO `food/seasoning #4`
 @reviewed 2026-11-16
 @from batches/r1103/sA_2.qb passed
+@code development/creativeDelight/members/delightful development/creativeDelight/members/rustic/src/main development/creativeDelight/members/salt development/creativeDelight/members/vintage/src/main development/creativeDelight/src/main/java/com/SaintAlfonzo/creativedelight/salt development/creativeDelight/src/main/resources/kubejs_startup/alexsmobs development/creativeDelight/src/main/resources/kubejs_startup/delightful development/creativeDelight/src/main/resources/kubejs_startup/farmersdelight development/creativeDelight/src/main/resources/kubejs_startup/rusticdelight development/creativeDelight/src/main/resources/kubejs_startup/vintagedelight kubejs/data/creativedelight/kubejs/alexsmobs kubejs/data/creativedelight/kubejs/delightful kubejs/data/creativedelight/kubejs/farmersdelight kubejs/data/creativedelight/kubejs/rusticdelight kubejs/data/creativedelight/kubejs/salt kubejs/data/creativedelight/kubejs/vintagedelight
 > cdevtest tag item salt:can_be_salted
 expect verb=tag kind=item tag=salt:can_be_salted .*rusticdelight:calamari_roll(,|$)
 expect verb=tag kind=item tag=salt:can_be_salted .*delightful:crab_rangoon(,|$)
@@ -494,6 +513,7 @@ reject (Unknown or incomplete command|\[cdevtest\] .*done=0)
 @fails `kubejs/data/salt/loot_tables/cauldron_evaporation/`; [salt.md](../salt.md) 6 S1; TODO `food/seasoning #1`
 @reviewed 2026-11-20
 @from batches/r1113/c1_a1.qb
+@code development/creativeDelight/members/rustic/src/main development/creativeDelight/members/salt development/creativeDelight/members/vintage/src/main development/creativeDelight/src/main/java/com/SaintAlfonzo/creativedelight/campfire development/creativeDelight/src/main/java/com/SaintAlfonzo/creativedelight/salt development/creativeDelight/src/main/resources/kubejs_startup/farmersdelight development/creativeDelight/src/main/resources/kubejs_startup/rusticdelight development/creativeDelight/src/main/resources/kubejs_startup/vintagedelight kubejs/data/creativedelight/kubejs/farmersdelight kubejs/data/creativedelight/kubejs/rusticdelight kubejs/data/creativedelight/kubejs/salt kubejs/data/creativedelight/kubejs/vintagedelight kubejs/data/creativedelight/loot_tables
 # r1120fix (2026-11-20): the lane was never forceloaded (r1120nv: "That position is not loaded", skipped_columns=7)
 > forceload add 1056 1024 1071 1039
 sleep 3
@@ -538,6 +558,7 @@ look "Test failed" on a level = the water did not turn into a salt cauldron of t
 @fails CD `creativedelight/salt.js`; salt.md 6 S2, S6
 @reviewed 2026-11-20
 @from batches/r1113/c1_a1.qb
+@code development/creativeDelight/members/rustic/src/main development/creativeDelight/members/salt development/creativeDelight/members/vintage/src/main development/creativeDelight/src/main/java/com/SaintAlfonzo/creativedelight/salt development/creativeDelight/src/main/resources/kubejs_startup/create development/creativeDelight/src/main/resources/kubejs_startup/farmersdelight development/creativeDelight/src/main/resources/kubejs_startup/rusticdelight development/creativeDelight/src/main/resources/kubejs_startup/vintagedelight kubejs/data/creativedelight/kubejs/create kubejs/data/creativedelight/kubejs/creativedelight kubejs/data/creativedelight/kubejs/farmersdelight kubejs/data/creativedelight/kubejs/rusticdelight kubejs/data/creativedelight/kubejs/salt kubejs/data/creativedelight/kubejs/vintagedelight
 # r1120fix (2026-11-20): /cdevtest prints "verb=rdetail id=X serializer=Y result=Z*N ingredients=..." (the zq
 # "id {serializer} -> result" format is retired); the mixing id is creativedelight:createmixing/rock_salt_water_salt
 # (2026-11-19 recipe dump; its result line shows the first output, the salt dust in part=results)
@@ -561,6 +582,7 @@ reject (Unknown or incomplete command|\[cdevtest\] verb=rdetail .*done=0)
 @fails `server_scripts/tags/blocktags.js`; salt.md 6 S3
 @reviewed 2026-11-20
 @from batches/r1113/c1_a1.qb passed
+@code development/creativeDelight/members/rustic/src/main development/creativeDelight/members/salt development/creativeDelight/members/vintage/src/main development/creativeDelight/src/main/java/com/SaintAlfonzo/creativedelight/salt development/creativeDelight/src/main/resources/kubejs_startup/farmersdelight development/creativeDelight/src/main/resources/kubejs_startup/rusticdelight development/creativeDelight/src/main/resources/kubejs_startup/vintagedelight kubejs/data/creativedelight/kubejs/farmersdelight kubejs/data/creativedelight/kubejs/rusticdelight kubejs/data/creativedelight/kubejs/salt kubejs/data/creativedelight/kubejs/vintagedelight kubejs/server_scripts/tags/blocktags.js
 > cdevtest tagsof salt:raw_rock_salt_block
 > cdevtest tagsof salt:salt_block
 # r1120fix (2026-11-20): /cdevtest tagsof prints "verb=tagsof id=X ... block_tags=a,b,..." (the zq "block tags of X:" format is retired)
@@ -576,6 +598,7 @@ reject (Unknown or incomplete command|\[cdevtest\] verb=tagsof .*done=0)
 @fails CD `kubejs/salt/create_salting.js`; salt.md 6 S5
 @reviewed 2026-11-16
 @from batches/r1113/c1_a1.qb
+@code development/creativeDelight/members/rustic/src/main development/creativeDelight/members/salt development/creativeDelight/members/vintage/src/main development/creativeDelight/src/main/java/com/SaintAlfonzo/creativedelight/salt development/creativeDelight/src/main/resources/kubejs_startup/farmersdelight development/creativeDelight/src/main/resources/kubejs_startup/rusticdelight development/creativeDelight/src/main/resources/kubejs_startup/vintagedelight kubejs/data/creativedelight/kubejs/farmersdelight kubejs/data/creativedelight/kubejs/rusticdelight kubejs/data/creativedelight/kubejs/salt kubejs/data/creativedelight/kubejs/vintagedelight
 kjsexpect \[salt\] Create salting: [1-9]\d{2,} mixes added, [1-9]\d*
 shell grep -h "\[salt\] Create salting" logs/kubejs/server.log logs/latest.log | head -3 | cut -c1-300
 > cdevtest makes rusticdelight:calamari_roll
@@ -590,6 +613,7 @@ look the makes list has a mixing id (create__the_salt: or the CD salting namespa
 @pass Overworld: ice -> water source, snow -> air and its salt block kept (a melt never uses up a salt block; the ice's salt block may dissolve in the new water); Nether: both -> air; latest.log `[melting] tags:` with salt > 0
 @fails Common `melting/Melting.java`, `#creativecommon:melting/salt` empty (Common `tags/melting_tags.js`, `has('salt')`); r1113's Nether-only melt was Immersive Weathering's `ice_icicle_and_melt` growth, not salt ([melting.md](../melting.md) 6)
 @from batches/r1115/p3_a1.qb
+@code development/creativeCompat/src/main/java/com/SaintAlfonzo/creativecompat/melting development/creativeDelight/members/rustic/src/main development/creativeDelight/members/salt development/creativeDelight/members/vintage/src/main development/creativeDelight/src/main/java/com/SaintAlfonzo/creativedelight/salt development/creativeDelight/src/main/resources/kubejs_startup/farmersdelight development/creativeDelight/src/main/resources/kubejs_startup/rusticdelight development/creativeDelight/src/main/resources/kubejs_startup/vintagedelight kubejs/data/creativedelight/kubejs/farmersdelight kubejs/data/creativedelight/kubejs/rusticdelight kubejs/data/creativedelight/kubejs/salt kubejs/data/creativedelight/kubejs/vintagedelight
 # self-contained since r1118 (judge-1, 2026-11-18): the build lived in the r1115 setup rows P3-00 / P3-01, not migrated;
 # bots keep the cases random-ticking (no player near = no random ticks); the retired zmelt probe is not used
 > forceload add 1984 2016 2015 2047
@@ -634,6 +658,7 @@ look SaltBlockMeltingEnabled = false (the salt member's own block melt off, so t
 @fails CD `kubejs/salt/trades.js`, `salt-common.toml` `ButcherSaltTradesEnabled = false`; salt.md 6 S9
 @reviewed 2026-11-20
 @from batches/r1113/c1_a1.qb
+@code development/creativeDelight/members/rustic/src/main development/creativeDelight/members/salt development/creativeDelight/members/vintage/src/main development/creativeDelight/src/main/java/com/SaintAlfonzo/creativedelight/salt development/creativeDelight/src/main/resources/kubejs_startup/farmersdelight development/creativeDelight/src/main/resources/kubejs_startup/rusticdelight development/creativeDelight/src/main/resources/kubejs_startup/vintagedelight kubejs/data/creativedelight/kubejs/farmersdelight kubejs/data/creativedelight/kubejs/rusticdelight kubejs/data/creativedelight/kubejs/salt kubejs/data/creativedelight/kubejs/vintagedelight
 # r1120fix (2026-11-20): the summon spot was never forceloaded (r1120nv: "no merchant with that tag")
 > forceload add 1088 1072 1103 1087
 sleep 3
@@ -659,6 +684,7 @@ look every salt-dust offer reads 12 emerald -> 64 salt dust, maxUses 4; none at 
 @fails Salt member `Configuration` (`-03`), CD `compat/SaltConfigBridge`, `MemberConfigMove`; salt.md 6 S10
 @reviewed 2026-11-20
 @from batches/r1113/fix_c1a1.qb
+@code config/creativedelight-common.toml development/creativeCommon/src/main/java/com/SaintAlfonzo/creativecommon/trader/client development/creativeDelight/members/rustic/src/main development/creativeDelight/members/salt development/creativeDelight/members/vintage/src/main development/creativeDelight/src/main/java/com/SaintAlfonzo/creativedelight/client development/creativeDelight/src/main/java/com/SaintAlfonzo/creativedelight/compat development/creativeDelight/src/main/java/com/SaintAlfonzo/creativedelight/salt development/creativeDelight/src/main/resources/kubejs_startup/farmersdelight development/creativeDelight/src/main/resources/kubejs_startup/rusticdelight development/creativeDelight/src/main/resources/kubejs_startup/vintagedelight kubejs/data/creativedelight/kubejs/farmersdelight kubejs/data/creativedelight/kubejs/rusticdelight kubejs/data/creativedelight/kubejs/salt kubejs/data/creativedelight/kubejs/vintagedelight
 # r1120fix (2026-11-20): own fixture. The pack ships salt-common.toml.moved and a full [salt] in creativedelight-common.toml;
 # MemberConfigMove.carry skips a key the target already holds, so the edit restores salt-common.toml from the .moved copy
 # (EvaporationChance 0.3 -> 0.5) and drops every [salt] / [salt.*] table from creativedelight-common.toml (kept as .r1120bak),
@@ -682,6 +708,7 @@ look carried line says 19 values; ls shows salt-client.toml and salt-common.toml
 @reviewed 2026-11-26
 @absent creativedelight:nest_duck creativedelight:nest_goose creativedelight:nest_emu (configured features in the CD jar packs/incubation/<bird mod>/data/creativedelight/worldgen/; no feature dump)
 @from batches/r1103/sA_2.qb
+@code development/creativeDelight/src/main/resources/kubejs_startup/alexsmobs development/creativeDelight/src/main/resources/kubejs_startup/incubation development/creativeDelight/src/main/resources/packs/incubation kubejs/data/creativedelight/kubejs/alexsmobs kubejs/data/creativedelight/kubejs/incubation kubejs/data/creativedelight/kubejs/untitledduckmod kubejs/data/creativedelight/worldgen
 # r1120fix (2026-11-20): the nests moved into Creative Delight (nests.md 1, M8 2026-11-04): ids creativedelight:nest_* (features),
 # creativedelight:*_egg_nest (blocks); the incubation_additions: ids are only swap-list aliases now
 # r1126q (2026-11-26): the section runs spawn-animals=false (Animal entities are discarded), so the birds never stood; this row boots once with spawn-animals=true and puts the property back at the end
@@ -725,6 +752,7 @@ restart
 @fails CD Incubation compartment `packs/incubation/<bird mod>/data/creativedelight/tags/worldgen/` and `forge/biome_modifier/`; TODO `#3`
 @reviewed 2026-11-20
 @from batches/r1103/sA_4.qb
+@code development/creativeDelight/src/main/resources/kubejs_startup/incubation development/creativeDelight/src/main/resources/packs/incubation kubejs/data/creativedelight/kubejs/incubation kubejs/data/creativedelight/worldgen
 # 2026-12-02 r1203 bf2: 49 chunks per biome against a rarity of 1 in 32: three 256-chunk boxes, counted from the region files
 > locate biome minecraft:swamp
 waitlog nearest minecraft:swamp is at 600
@@ -764,6 +792,7 @@ reject (Unknown or incomplete command|\[cdevtest\] .*done=0)
 @pass Comfort 4:00, no Nourishment (the rule, not a generator gap)
 @fails `comfort_nourishment.json` rule; TODO `creativedelight/members #43`
 @reviewed 2026-11-26
+@code development/creativeDelight/members/rustic/src/main development/creativeDelight/src/main/resources/kubejs_startup/farmersdelight development/creativeDelight/src/main/resources/kubejs_startup/rusticdelight kubejs/data/creativedelight/kubejs/farmersdelight kubejs/data/creativedelight/kubejs/rusticdelight kubejs/generation_scripts/food/comfort_nourishment.json
 # own home (r1120fix, 2026-11-20): {SAH} came from the retired r1103 home batches; rows run alone with --rows
 > execute unless entity @e[type=minecraft:marker,tag=sahome] run summon minecraft:marker ~ ~ ~ {Tags:["sahome"]}
 sleep 2
@@ -792,6 +821,7 @@ reject (Unknown (item|block|block type|entity)|Incorrect argument for command|Un
 @fails `/dumpcompost` output stale or missing; TODO `creativedelight/members #44`
 @jars creativecommon creativedelight
 @reviewed 2026-11-26
+@code development/creativeDelight/src/main/resources/kubejs_startup
 > dumpcompost
 sleep 5
 # r1120fix (2026-11-20): the shell exit code is the check (its echo lands in the shell output, not the server log)
@@ -802,6 +832,7 @@ shell test -s kubejs/exported/compost/compost.json && python3 "$INST/tools/gen_c
 @pass SQ-VP-06 pass text; mason jars only (dishes/jams #1, owner 2026-11-03; [vintage_delight.md](../vintage_delight.md) 2.3): the glass bottle stays empty and the jar keeps its jam; the empty mason jar comes back as `pepper_jam_jar` / `relish_jar` (the member soft fluids, not the stale pack copies, are served)
 @fails Pack `kubejs/data/vintagedelight/moonlight/soft_fluids/` copies back (moved to `moved_code_backup/2026-11-02-vintage/`); member `src/own` `moonlight/soft_fluids/pepper_jam.json`, `relish.json` (`tools/port_resources.py` mason-jar pass); TODO `ports/vintageport #1`
 @reviewed 2026-11-30
+@code development/creativeDelight/members/vintage development/creativeDelight/src/main/resources/kubejs_startup/supplementaries development/creativeDelight/src/main/resources/kubejs_startup/vintagedelight kubejs/data/creativedelight/kubejs/supplementaries kubejs/data/creativedelight/kubejs/vintagedelight
 > vtdtest fluids
 waitlog \[vtdtest\] done fluids 120
 expect \[vtdtest\] done fluids: \d+ pass, 0 fail

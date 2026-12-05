@@ -1,0 +1,332 @@
+# Scratch run r1205w row writer C1 (2026-12-04): never-run client tests of the Vinery port and Creative Brewing
+# (alcohol_part_b.md VB, creative_brewing.md CBR). Not run. One throwaway client in the void capture world; each row
+# builds its own stone platform at y 100 in its own 32 x 32 cell (x 12000 + 32 n, z 12000). Map: perf/runs/r1205w/C1_map.csv.
+
+@@section 1
+@@title C1 Vinery port and Creative Brewing, client (r1205w)
+@@date 2026-12-04
+@@reviewed 2026-12-04
+@@jars creativebrewing creativecommon creativedevtools
+@@sources feature_writeup/alcohol_part_b.md
+@@code development/creativeBrewing/members/vinery/src/main development/creativeBrewing/src/main
+
+## CQ-VB-43 | Grapevine pot: 12 grapes, a 13th refused, 4 stomps -> 4 red juice; sneak empty hand empties the juice
+@group client
+@commands place a grapevine pot, click it with 13 red grapes, jump on it 4 times, fill 4 bottles; refill and sneak-click with an empty hand
+@pass VB-10: the pot takes 12 grapes (storage.12, one grape left in hand), 4 stomps -> 4 red grape juice bottles from 4 glass bottles, pot empty after; the JEI Grape Stomping page says 12 grapes / 4 stomps (shot); VB-06: sneak + empty hand on a pot with juice -> juice level 0 (splash sound by hand)
+@fails GrapevinePotBlock / GrapevinePotBlockEntity (MAX_GRAPES, POINTS_PER_STOMP, grapevinePotStomps); the pot's JEI category in the port's plugin
+@from VB-06 VB-10
+do {"macro": "clean_shot"}
+do {"look": {"from": "12004 103 12004", "at": "12004 101 12008"}}
+do {"wait": "chunks"}
+> forceload add 12000 12000 12015 12015
+> fill 12000 100 12000 12015 100 12015 minecraft:stone
+> fill 12000 101 12000 12015 106 12015 minecraft:air
+> setblock 12004 101 12006 vinery:grapevine_pot
+> item replace entity @s hotbar.0 with vinery:red_grape 13
+> item replace entity @s hotbar.1 with minecraft:glass_bottle 4
+do {"slot": 0}
+do {"look": {"from": "12004 103 12004", "at": "12004 101.5 12006"}}
+do {"target": true, "expect": "block vinery:grapevine_pot at 12004 101 12006"}
+do [{"use": "block"}, {"use": "block"}, {"use": "block"}, {"use": "block"}, {"use": "block"}, {"use": "block"}, {"use": "block"}, {"use": "block"}, {"use": "block"}, {"use": "block"}, {"use": "block"}, {"use": "block"}, {"use": "block"}]
+> cdevtest state 12004 101 12006
+expect verb=state pos=12004,101,12006 state="vinery:grapevine_pot\[.*storage.12
+do {"held": true, "expect": "main vinery:red_grape x1"}
+shot pot_full
+> gamemode survival
+> tp @s 12004.5 101.6 12006.5
+do [{"jump": 20}, {"jump": 20}, {"jump": 20}, {"jump": 20}]
+> gamemode creative
+> cdevtest be 12004 101 12006
+do {"slot": 1}
+do {"look": {"from": "12004 103 12004", "at": "12004 101.5 12006"}}
+do [{"use": "block"}, {"use": "block"}, {"use": "block"}, {"use": "block"}]
+do {"slot_item": 1, "expect": "grapejuice"}
+> cdevtest state 12004 101 12006
+look the be line after the jumps holds 4 bottles' worth of red juice; slot 1 holds red grape juice (4 bottles in all, the inventory shot); the pot reads storage=0 after
+> vinery pot fill 12004 101 12006
+> clear @s
+do {"walk": 2, "keys": "sneak use"}
+> cdevtest be 12004 101 12006
+look VB-06: after the sneak click the be line shows no juice (level 0); the splash sound is judged by hand
+do {"screen": "jei_recipes:vinery:red_grapejuice_wine_bottle"}
+shot jei_grape_stomping
+do {"screen": "close"}
+do {"macro": "clean_shot_end"}
+look jei_grape_stomping shows 12 grapes and 4 stomps; pot_full shows the full pot
+
+## CQ-VB-44 | JEI: five Vinery pages from the port in order after Brewin's, none of Common's; juice slot, full-bar hover, transfer
+@group client
+@commands JEI: recipes of red wine (Cask page), uses of red grape juice, recipes of apple mash, a wine's aging page; [+] on a Cask page with and without juice bottles; hover the gauge top on the page
+@pass VB-28: cask, press mashing, press fermenting, grape stomping, wine aging tabs, after Brewin's, no `creativeengineering:vinery_*` category; VB-48: the Cask page shows the juice bottle with its count in the juice slot and uses of red grape juice list the red wines; VB-49: hovering the empty top of the gauge on the page gives the juice tooltip; VB-61: with the items in the inventory [+] fills juice slot 0, ingredients 1-3, bottle 4; without juice the [+] is red; VB-60: Wine Aging page text stays inside the gray page, dark, no shadow
+@fails the port's JEI plugin (VineryJEIPlugin categories, order) and the Cask recipe category slot layout
+@from VB-28 VB-48 VB-49 VB-60 VB-61
+do {"macro": "clean_shot"}
+do {"wait": "jei"}
+shell grep -cE "creativeengineering:vinery_" logs/latest.log; true
+do {"screen": "jei_recipes:vinery:red_wine"}
+do {"screen_info": true}
+shot cask_red_wine
+do {"hover": {"anchor": "gui", "x": 30, "y": 22}}
+shot cask_gauge_hover
+do {"screen": "jei_uses:vinery:red_grapejuice_wine_bottle"}
+shot uses_red_juice
+do {"screen": "jei_recipes:vinery:apple_mash"}
+shot press_mashing
+do {"screen": "jei_category:vinery:wine_aging"}
+shot wine_aging_page
+do {"screen": "close"}
+> clear @s
+> give @s vinery:red_grapejuice_wine_bottle 4
+> give @s vinery:wine_bottle 1
+> give @s minecraft:sugar 4
+> forceload add 12032 12000 12047 12015
+> fill 12032 100 12000 12047 100 12015 minecraft:stone
+> setblock 12036 101 12006 vinery:fermentation_barrel
+do {"look": {"from": "12036 103 12004", "at": "12036 101.5 12006"}}
+do {"use": "block"}
+do {"wait": 10}
+do {"screen_info": true}
+shot cask_open_for_transfer
+do {"screen": "close"}
+do {"macro": "clean_shot_end"}
+look tabs after Brewin's in the order cask, press mashing, press fermenting, grape stomping, wine aging; the juice slot shows the bottle with its count; gauge hover tooltip names the juice; the wine aging text stays in the page. VB-61 [+] transfer: press [+] on the Cask page by hand with and without the juice bottles (no widget for JEI's [+] in the driver)
+
+## CQ-VB-45 | WTHIT lines and the WTHIT Vinery config page
+@group client
+@commands place a pot mid-stomp (`/vinery pot fill`), a cask mid-ferment, a press, a rack of wines in the dark; look at each; open the WTHIT config, Vinery page, turn one toggle off
+@pass VB-39: each block shows the lines of alcohol_part_b.md 4.6; VB-47: the WTHIT config has a Vinery page with 5 toggles, turning one off hides only its lines; a fresh storage pot shows nothing and still gives its loot when opened
+@fails the port's WTHIT plugin (lines per 4.6) and its config keys
+@from VB-39 VB-47
+do {"macro": "clean_shot"}
+do {"look": {"from": "12068 103 12004", "at": "12068 101 12008"}}
+do {"wait": "chunks"}
+> forceload add 12064 12000 12079 12015
+> fill 12064 100 12000 12079 100 12015 minecraft:stone
+> fill 12064 101 12000 12079 106 12015 minecraft:air
+> setblock 12066 101 12006 vinery:grapevine_pot
+> vinery pot fill 12066 101 12006
+> setblock 12068 101 12006 vinery:fermentation_barrel
+> setblock 12070 101 12006 vinery:wine_press
+> setblock 12072 101 12006 vinery:oak_wine_rack_small
+do {"look": {"from": "12066 103 12004", "at": "12066 101.5 12006"}}
+shot wthit_pot
+do {"look": {"from": "12068 103 12004", "at": "12068 101.5 12006"}}
+shot wthit_cask
+do {"look": {"from": "12070 103 12004", "at": "12070 101.5 12006"}}
+shot wthit_press
+do {"look": {"from": "12072 103 12004", "at": "12072 101.5 12006"}}
+shot wthit_rack
+do {"macro": "clean_shot_end"}
+look each shot's WTHIT panel against alcohol_part_b.md 4.6 (pot: grapes / stomps; cask: progress; press; rack: wines and storage). VB-47 by hand: the WTHIT config (key) Vinery page with 5 toggles, one off hides only its lines; a storage pot in a village
+
+## CQ-VB-46 | Removed and renamed Vinery content: no mead, King Danis, calendar, crates, old racks; Cask and Cherry names
+@group client
+@commands `cdevtest reg item` for the removed ids; JEI search "mead", "king danis", "calendar", "dark cherry", "wine rack", "cask"; tooltip names of the cask, cherry planks, cherry barrel, racks
+@pass VB-54 / VB-66 / VB-62 / VB-68 / VB-71: no `vinery:mead`, `king_danis_wine`, `calendar`, `*_crate`, `barrel`, `stove`, `wood_fired_oven`, `kitchen_sink`, `cherry_chair/table/big_table/shelf`, `wine_rack_1/2/3/5` registered or in JEI; the 10 bags, cherry_barrel, cherry_cabinet, cherry_drawer, grapevine_lattice are; one "Miss Lilitus Wine"; VB-57: block, item and JEI category say Cask (decorative and cherry chest barrels keep their names); VB-69 / VB-92: "dark cherry" finds nothing, every wood has Single / Small / Big <Wood> Wine Rack, no "Wine Bottle Storage"; no log error names any of them
+@fails the port's ObjectRegistry removals, lang en_us.json overrides (Cask, Cherry, rack names)
+@from VB-54 VB-57 VB-62 VB-66 VB-68 VB-69 VB-71 VB-92
+do {"wait": "jei"}
+> cdevtest reg item ^vinery:(mead|king_danis_wine|calendar|.*_crate|barrel|stove|wood_fired_oven|kitchen_sink|cherry_(chair|table|big_table|shelf)|wine_rack_[0-9])$
+expect verb=reg kind=item regex=\S+ n=0\b
+> cdevtest reg item ^vinery:(.*_bag|cherry_barrel|cherry_cabinet|cherry_drawer|grapevine_lattice)$
+expect verb=reg kind=item regex=\S+ n=1[3-9]\b
+do {"jei_search": "mead", "reject": "first vinery:mead"}
+do {"jei_search": "king danis", "expect": "n 0"}
+do {"jei_search": "dark cherry", "expect": "n 0"}
+do {"jei_search": "miss lilitus", "expect": "n 1 "}
+do {"jei_search": "wine bottle storage", "expect": "n 0"}
+do {"jei_search": "wine rack"}
+do {"tooltip_text": "vinery:fermentation_barrel", "expect": "0: Cask"}
+do {"tooltip_text": "vinery:cherry_planks", "expect": "0: Cherry Planks"}
+do {"tooltip_text": "vinery:cherry_wine_rack_mid", "expect": "0: Single Cherry Wine Rack"}
+do {"tooltip_text": "vinery:cherry_wine_rack_small", "expect": "0: Small Cherry Wine Rack"}
+do {"tooltip_text": "vinery:cherry_wine_rack_big", "expect": "0: Big Cherry Wine Rack"}
+do {"tooltip_text": "vinery:oak_wine_rack_mid", "expect": "0: Single Oak Wine Rack"}
+do {"tooltip_text": "vinery:cherry_barrel"}
+shell grep -cE "vinery:(mead|king_danis|calendar)" logs/latest.log; true
+look the jei_search "wine rack" READ lists Single / Small / Big racks for every wood; cherry_barrel keeps its own name (not Cask); the shell count is 0; the creative tab side label "Cherry Wood" and the Dramatic Doors cherry doors by hand
+
+## CQ-VB-47 | Wine tooltips: months, storage line, size and rack lines, rack tooltips, block lines without TODO
+@group client
+@commands tooltips of Red Wine, Eiswein, Cristel Wine, every rack size, the wine box, the pot, press, cask, stem, lattice, apple leaves and sapling, Chorus Wine; `/wine info`, `/wine time`, `/wine storage` with a wine in hand
+@pass VB-84: Red Wine "Small bottle: 3 per placed block", "Fits in Single, Small, and Big Wine Rack, and Wine Box"; Eiswein "Medium bottle: 2 per placed block", "Fits in Single and Small Wine Rack, and Wine Box"; Cristel "Large bottle: 1 per placed block", "Fits in Single Wine Rack"; VB-78: every rack and the wine box "Wine aging is sped up by dark and cold environments, slowed by warm ones"; VB-86: the block items show their gray lines (Chorus light purple), no "TODO"; VB-56: wine tooltip, `/wine info`, `/wine time` say months, never years; VB-77: `/wine storage` replies "Storage here: <label>, wine ages at <percent>%"
+@fails the port's tooltip lines (WineItem / tooltip helper), lang keys; VineryCommands storage branch
+@from VB-56 VB-77 VB-78 VB-84 VB-86
+do {"tooltip_text": "vinery:red_wine", "expect": "Small bottle: 3 per placed block"}
+do {"tooltip_text": "vinery:red_wine", "expect": "Fits in Single, Small, and Big Wine Rack, and Wine Box"}
+do {"tooltip_text": "vinery:eiswein", "expect": "Medium bottle: 2 per placed block"}
+do {"tooltip_text": "vinery:eiswein", "expect": "Fits in Single and Small Wine Rack, and Wine Box"}
+do {"tooltip_text": "vinery:cristel_wine", "expect": "Large bottle: 1 per placed block"}
+do {"tooltip_text": "vinery:cristel_wine", "expect": "Fits in Single Wine Rack"}
+do {"tooltip_text": "vinery:red_wine", "reject": "[Yy]ears?"}
+do {"tooltip_text": "vinery:oak_wine_rack_mid", "expect": "Wine aging is sped up by dark and cold environments, slowed by warm ones"}
+do {"tooltip_text": "vinery:oak_wine_rack_small", "expect": "Wine aging is sped up by dark and cold environments"}
+do {"tooltip_text": "vinery:oak_wine_rack_big", "expect": "Wine aging is sped up by dark and cold environments"}
+do {"tooltip_text": "vinery:wine_box", "expect": "Wine aging is sped up by dark and cold environments"}
+do {"tooltip_text": "vinery:grapevine_pot", "reject": "TODO"}
+do {"tooltip_text": "vinery:wine_press", "reject": "TODO"}
+do {"tooltip_text": "vinery:fermentation_barrel", "reject": "TODO"}
+do {"tooltip_text": "vinery:grapevine_stem", "reject": "TODO"}
+do {"tooltip_text": "vinery:grapevine_lattice", "reject": "TODO"}
+do {"tooltip_text": "vinery:apple_leaves", "reject": "TODO"}
+do {"tooltip_text": "vinery:apple_tree_sapling", "reject": "TODO"}
+do {"tooltip_text": "vinery:chorus_wine", "reject": "TODO"}
+> clear @s
+> item replace entity @s weapon.mainhand with vinery:red_wine
+> wine info
+> wine time
+> wine storage
+expect Storage here: .+, wine ages at \d+%
+reject [0-9]+ years?\b
+shell grep -cE "tooltip.*(rror|xception)" logs/latest.log; true
+look the READ tooltip_text lines of the block items each carry a gray description line (Chorus Wine light purple by hand); `/wine info` and `/wine time` replies say months; the JEI Wine Aging page, WTHIT and the config screen by hand (months)
+
+## CQ-VB-48 | Apple press slots and honey bottle; apple wine stacks; Praetorian in racks
+@group client
+@commands open the apple press: click apple mash, honeycomb, wine and glass bottles into each slot; shift-click mash; a hopper with glass bottles above slot 2; place apple wine, click with two more; put Praetorian Wine into a 4x rack, the wine box, the single rack and a 9x rack
+@pass VB-50: slot 1 takes apple mash and honeycomb only, slot 2 wine and glass bottles only; shift-click puts mash in slot 1; honeycomb + glass bottle -> honey bottle, the JEI press page shows the glass bottle; VB-58: 3 apple wines in one block, fits a small rack; VB-59: Praetorian goes into the 4x rack, the box and the single rack, the 9x rack refuses it; two stack in one placed block; looks as its own model in the 4x rack and box, like Stal Wine standing in the single rack
+@fails the port's ApplePressMenu slot filters, the `vinery:large_bottle` / size tags and WineBottleBlock stacking
+@from VB-50 VB-58 VB-59 VB-72
+do {"macro": "clean_shot"}
+do {"look": {"from": "12100 103 12004", "at": "12100 101 12008"}}
+do {"wait": "chunks"}
+> forceload add 12096 12000 12111 12015
+> fill 12096 100 12000 12111 100 12015 minecraft:stone
+> fill 12096 101 12000 12111 106 12015 minecraft:air
+> setblock 12098 101 12006 vinery:wine_press
+> item replace entity @s hotbar.0 with vinery:apple_mash 4
+> item replace entity @s hotbar.1 with minecraft:honeycomb 2
+> item replace entity @s hotbar.2 with minecraft:glass_bottle 4
+> item replace entity @s hotbar.3 with minecraft:stone 4
+do {"look": {"from": "12098 103 12004", "at": "12098 101.5 12006"}}
+do {"use": "block"}
+do {"wait": 10}
+do {"screen_info": true}
+do {"click_slot": 36, "shift": true}
+do {"slot_item": 0, "expect": "vinery:apple_mash"}
+do {"click_slot": 39, "shift": true}
+do {"slot_item": 0, "expect": "vinery:apple_mash"}
+shot press_slots
+do {"screen": "close"}
+> setblock 12102 101 12006 vinery:apple_wine
+> item replace entity @s hotbar.4 with vinery:apple_wine 2
+do {"slot": 4}
+do {"look": {"from": "12102 103 12004", "at": "12102 101.3 12006"}}
+do [{"use": "block"}, {"use": "block"}]
+> cdevtest state 12102 101 12006
+> cdevtest be 12102 101 12006
+shot apple_wine_three
+> setblock 12104 101 12006 vinery:oak_wine_rack_small
+> setblock 12106 101 12006 vinery:oak_wine_rack_big
+> setblock 12108 101 12006 vinery:oak_wine_rack_mid
+> setblock 12110 101 12006 vinery:wine_box
+> item replace entity @s hotbar.5 with vinery:praetorian_wine 8
+do {"slot": 5}
+do {"look": {"from": "12104 103 12004", "at": "12104 101.5 12006"}}
+do {"use": "block"}
+do {"look": {"from": "12106 103 12004", "at": "12106 101.5 12006"}}
+do {"use": "block"}
+do {"look": {"from": "12108 103 12004", "at": "12108 101.5 12006"}}
+do {"use": "block"}
+do {"look": {"from": "12110 103 12004", "at": "12110 101.5 12006"}}
+do {"use": "block"}
+> cdevtest be 12104 101 12006
+> cdevtest be 12106 101 12006
+> cdevtest be 12108 101 12006
+> cdevtest be 12110 101 12006
+> setblock 12100 101 12010 vinery:cherry_wine_rack_mid
+> setblock 12102 101 12010 vinery:oak_wine_rack_mid
+> setblock 12104 101 12010 vinery:cherry_cabinet
+do {"look": {"from": "12100 103 12008", "at": "12100 101.5 12010"}}
+do {"use": "block"}
+do {"look": {"from": "12102 103 12008", "at": "12102 101.5 12010"}}
+do {"use": "block"}
+do {"look": {"from": "12102 102 12007", "at": "12102 101.5 12010"}}
+shot mid_rack_windows
+do {"look": {"from": "12107 103 12003", "at": "12107 101 12006"}}
+shot praetorian_racks
+do {"macro": "clean_shot_end"}
+look the stone (slot 39) stays out of the press; press_slots shows mash in slot 1; the apple wine be/state holds 3 bottles; the be lines show Praetorian in the small rack, the single rack and the box and none in the big rack; the hand-only half of VB-50 (hopper into slot 2, honey bottle craft, JEI glass bottle) and the Praetorian looks by hand from praetorian_racks; mid_rack_windows: the cherry and oak single racks show their bottle through two panes alike, the cabinet door solid
+
+## CQ-VB-49 | Jungle grapes on the grapevine lattice: plant, grow, WTHIT lines, harvest; bags in loot
+@group client
+@commands place a grapevine lattice on grass, plant jungle red grape seeds, `/vinery grow` to ripe, look (WTHIT), harvest by click; `cdevtest lootroll` a village chest with the pack rules
+@pass VB-70: seeds plant on the lattice, grow, show the WTHIT stem line and the Growth % line, and harvest; a packed chest holds an apple / cherry / grape bag, never a crate
+@fails GrapevineLatticeBlock planting rules; the loot swap of crates for bags
+@from VB-70
+do {"macro": "clean_shot"}
+do {"look": {"from": "12132 103 12004", "at": "12132 101 12008"}}
+do {"wait": "chunks"}
+> forceload add 12128 12000 12143 12015
+> fill 12128 100 12000 12143 100 12015 minecraft:grass_block
+> fill 12128 101 12000 12143 106 12015 minecraft:air
+> setblock 12132 101 12006 vinery:grapevine_lattice
+> item replace entity @s hotbar.0 with vinery:jungle_grape_seeds_red 4
+do {"slot": 0}
+do {"look": {"from": "12132 103 12004", "at": "12132 101.5 12006"}}
+do {"use": "block"}
+> cdevtest state 12132 101 12006
+shot lattice_planted
+> vinery grow 12132 101 12006
+> cdevtest state 12132 101 12006
+shot lattice_ripe
+> clear @s
+do {"use": "block"}
+> cdevtest state 12132 101 12006
+do {"held": true}
+> cdevtest lootroll minecraft:chests/village/village_plains_house 40
+reject verb=lootroll .*vinery:\w*crate
+do {"macro": "clean_shot_end"}
+look the state lines: planted after the first use, older after grow, back to a lower age after the empty-hand use; WTHIT stem and Growth % lines in the shots; the lootroll items list may hold a bag, never a crate
+
+## CQ-VB-50 | Wine aging: warm slows, cellar rate, old stored wine
+@group client
+@commands a fresh red wine racked next to a lit furnace in daylight, one unracked; compare the tooltip's next-level estimate; `/wine info` over time
+@pass VB-80: the racked wine's next-level estimate is 4/3 of the unracked one's; `/wine info` age only goes up; VB-79 (old save only): a wine racked before 10.13 keeps "cellar x2.5" until taken out
+@fails the port's storage rate (10.13 cellar / warm rules) and the stored-rate NBT
+@from VB-79 VB-80
+@draft the tooltip of a wine inside a rack is read through the rack (be NBT), not through tooltip_text; write it from a first run's be line; VB-79 needs a save from before 2026-10-20 (no fixture kept)
+
+## CQ-VB-51 | Wine texture dump command
+@group client
+@commands `/dumpwinetextures` (client command), then list `kubejs/exported/wine_textures/` in the client game dir
+@pass VB-90: chat says how many were written; `upstream/block/wine/` holds every wine's textures (Praetorian's too), `generated/block/wine_box/` 8 PNGs (Magnetic's inverted), `index.tsv` one line per wine
+@fails VineryClientEvents dumpwinetextures
+@from VB-90
+@draft /dumpwinetextures is registered on the client dispatcher only, so the driver's `cmd` (integrated server dispatcher) cannot run it; needs a chat-typed command step or a cdevcapture `client_cmd` step
+
+## CQ-VB-52 | Missing art sweep and JEED providers
+@group client
+@commands grep the client's latest.log for missing models / textures under `vinery:` and `foundation:`; JEI: a wine's effect page lists the wine; edit `[wine] effects`, `/reload`, look again
+@pass VB-42: only the 21 known upstream dangling references (4.8); VB-53 / VB-63: the effect page lists the wine as a provider, after the config edit and `/reload` it moves (the old effect no longer lists it)
+@fails the donor layering of 4.8 (resource order); the JEED provider hook reading `[wine] effects`
+@from VB-42 VB-53 VB-63
+do {"wait": "jei"}
+shell grep -E "(Unable to load model|Missing textures|missing texture).*(vinery|foundation):" logs/latest.log | sort -u | wc -l; true
+do {"screen": "jei_uses:vinery:red_wine"}
+shot red_wine_uses
+do {"screen": "close"}
+look the shell count against 21 (4.8 list); the red wine's effect page (JEED) names Red Wine as a provider. VB-53 second half by hand: edit `[wine] effects` in the Brewing toml, `/reload`, the provider moves
+
+## SQ-VB-41 | Upstream donor jar check: a missing or swapped `letsdo-vinery-fabric-1.5.5.jar` stops the boot with its name
+@group A
+@commands boot 1 with `vinery_upstream/letsdo-vinery-fabric-1.5.5.jar` removed from the server folder; boot 2 with it replaced by another jar of the same name
+@pass VB-41: both boots stop with the file name and the download page in the log; a client does the same (by hand)
+@fails UpstreamJars (hash and presence check)
+@from VB-41
+@draft the scratch server folder copy of `vinery_upstream/` is not known from a past run (prep_srv.sh may not copy it); a first runner checks the folder and writes `@@prep rm` / `bootexpect` steps
+
+## CQ-CBR-01 | Mod list and mod name lines say Creative Brewing; Creative Brewing ids for buckets and potions
+@group client
+@commands JEI search `@creative brewing`; tooltips with mod names of a keg, a grapevine, a potion bucket, Magic Resistance; the mod list screen
+@pass CBR-01: Foundation "Foundation (Creative Brewing)", Vinery "Vinery (Creative Brewing)", Brewin' "Brewin' & Chewin' (Creative Brewing)", none ends in "(Alfonzo)"; JEI and WTHIT mod lines the same; CBR-06: JEI lists the potion buckets, the 38 CB potions and Magic Resistance under "Creative Brewing", buckets two-layer tinted
+@fails the members' mods.toml display names; Mod Name Tooltip reading the nested ids
+@from CBR-01 CBR-06
+do {"wait": "jei"}
+do {"tooltip_text": "brewinandchewin:keg", "expect": "Brewin' & Chewin' \\(Creative Brewing\\)"}
+do {"tooltip_text": "vinery:red_grape", "expect": "Vinery \\(Creative Brewing\\)"}
+do {"tooltip_text": "vinery:red_grape", "reject": "Alfonzo"}
+do {"jei_search": "@creative brewing"}
+do {"jei_search": "magic resistance"}
+look the jei_search READ lines list the potion buckets and Magic Resistance; the old-save half of CBR-06 (bucket, effect and `kubejs:wither` potion kept, old bottle reads Uncraftable Potion) needs a pre-M3 save; the mod list screen and the bucket textures by hand

@@ -1,0 +1,25 @@
+# Scratch run r1205, row writer S2 (fork G3), 2026-12-04: a fresh world of the Flower Test preset (CDV-06).
+# Own boot: level-type creativedevtools:flower_test; the table builds itself on the first start.
+
+@@section 1
+@@title S2 Flower Test world (r1205)
+@@date 2026-12-04
+@@jars creativedevtools
+@@reviewed 2026-12-04
+@@prep level-type=creativedevtools:flower_test generate-structures=false
+
+## SQ-CDV-12 | Flower Test preset: a dedicated server world of that type builds its plant x holder table
+@group A
+@commands Fresh world with `level-type=creativedevtools:flower_test`; wait for the builder's chat line; read `logs/kubejs/server.log`
+@pass `[flowerworld] Flower Test world without a table: building`, then `Flower Test: N plants x M holders built` with N and M above 0, `[flowerworld] DONE`; no KubeJS error from flower_world.js. The world type in the client's Create World list is the client half (user_checks)
+@fails Preset or its `minecraft:tags/worldgen/world_preset/normal.json` entry missing from the Devtools jar, `isPresetWorld` layer string out of step with `flower_test.json`, or `[features] flowerWorld` off
+@jars creativedevtools
+@code development/creativeDevtools/src/main/resources/data/creativedevtools/worldgen/world_preset/flower_test.json development/creativeDevtools/src/main/resources/data/minecraft/tags/worldgen/world_preset/normal.json kubejs/data/creativedevtools/kubejs/flowerworld/flower_world.js
+@sources feature_writeup/creative_devtools.md
+@reviewed 2026-12-04
+@from CDV-06
+bootexpect Done \(
+waitlog Flower Test: [1-9]\d* plants x [1-9]\d* holders built 1200
+kjsexpect \[flowerworld\] Flower Test world without a table: building
+kjsexpect \[flowerworld\] DONE
+kjsreject (Error|Exception).*flower_world

@@ -1,0 +1,144 @@
+# Scratch run r1205, row writer S1 (2026-12-04): Nether portal tests without rows (nether_portal.md section 7).
+# Frames are built as SQ-W2G-01 (r1204 w2_gameplay.qb) builds them; Immersive Portals makes the portal its own block
+# (imm_ptl_core:nether_portal_block) and entity (imm_ptl_core:nether_portal_new). Group A superflat.
+
+@@section 1
+@@title S1 Nether portal (r1205)
+@@date 2026-12-04
+@@reviewed 2026-12-04
+@@jars creativemagic creativecommon
+@@sources feature_writeup/nether_portal.md
+@@code development/creativeMagic/src/main/java/com/SaintAlfonzo/creativemagic/dimension development/creativeMagic/src/main/java/com/SaintAlfonzo/creativemagic/block/DarkFireBlock.java development/creativeMagic/src/main/java/com/SaintAlfonzo/creativemagic/item/FlintAndTerraSteelItem.java
+@@prep difficulty=normal
+@@prep toml loadingprotection-common.toml '"Loading Protection Configuration"' protectionDuration 1
+
+## SQ-NP-01 | Nether portal: through a Dark Fire portal to the Nether and back
+@group A
+@commands a 2 x 3 frame lit with Flint and Terrasteel; a bot walks through it, then back through the portal it arrives at
+@pass NP-05: the bot's dimension reads the_nether after the walk, a portal entity stands within 8 blocks of it there, and after the walk back it reads the overworld
+@fails Immersive Portals link (IPNetherPortalBridge) or the Nether side not formed for a Dark Fire portal
+@reviewed 2026-12-04
+@from NP-05
+pace 0.5
+> gamerule doMobSpawning false
+> weather clear 1000000
+> forceload add 11400 11000 11431 11031
+sleep 3
+> fill 11400 -61 11000 11431 -61 11031 minecraft:stone
+> fill 11410 -60 11010 11413 -56 11010 minecraft:obsidian
+> fill 11411 -59 11010 11412 -57 11010 minecraft:air
+> pbot spawn np5 11411.5 -60 11013.5 minecraft:overworld survival
+sleep 5
+> clear np5
+> effect clear np5
+> cdevtest use 11411 -60 11010 as=np5 held=creativemagic:flint_and_terrasteel face=up
+sleep 25
+> cdevtest count 11410 -60 11010 11413 -56 11010 imm_ptl_core:nether_portal_block
+expect verb=count block=imm_ptl_core:nether_portal_block n=6\b
+> tp np5 11411.5 -59 11012.5 180 0
+> pbot moveto np5 11411.5 11006 walk 200
+waitlog verb=pbot\.moveto bot=np5 end= 30
+sleep 5
+> cdevtest player np5
+waitlog verb=player name=np5 dim=minecraft:the_nether 20
+> execute as np5 at @s if entity @e[type=imm_ptl_core:nether_portal_new,distance=..8] run say S1NP NP05NETHERPORTAL
+expect \] S1NP NP05NETHERPORTAL$
+look NP-05 return: the walk back below turns the bot around through the portal it stands beside (its axis is read from the entity; adjust the walk target in rows/ID.log if it missed)
+> execute as np5 at @s run data get entity @e[type=imm_ptl_core:nether_portal_new,distance=..8,limit=1,sort=nearest] Pos
+capture NPP entity data: \[(-?\d+)\.\d+d, (-?\d+)\.\d+d, (-?\d+)\.\d+d\]
+> pbot moveto np5 {NPP1}.5 {NPP3}.5 walk 200
+sleep 15
+> cdevtest player np5
+waitlog verb=player name=np5 dim=minecraft:overworld 20
+> pbot remove np5
+reject (\[cdevtest\] .*(done=0|error=)|Unknown or incomplete command|Incorrect argument for command)
+
+## SQ-NP-02 | Nether portal: the smallest frame Smaller Nether Portals allows lights by Dark Fire and ruins by flint and steel
+@group A
+@commands two 3 x 3 frames (1 x 1 inside); Flint and Terrasteel on one, flint and steel on the other
+@pass NP-06: the first holds 1 portal block; the second none, its 4 side blocks crying obsidian
+@fails PortalFailureHandler's flood fill (1-cell interior) or Smaller Nether Portals' minimum (if 1 x 1 is refused, the next run tries 1 x 2 and notes the minimum)
+@reviewed 2026-12-04
+@from NP-06
+pace 0.5
+> gamerule doMobSpawning false
+> forceload add 11400 11032 11431 11063
+sleep 3
+> fill 11400 -61 11032 11431 -61 11063 minecraft:stone
+> fill 11410 -60 11040 11412 -58 11040 minecraft:obsidian
+> setblock 11411 -59 11040 minecraft:air
+> fill 11420 -60 11040 11422 -58 11040 minecraft:obsidian
+> setblock 11421 -59 11040 minecraft:air
+> pbot spawn np6 11411.5 -60 11043.5 minecraft:overworld survival
+sleep 5
+> clear np6
+> effect clear np6
+> cdevtest use 11411 -60 11040 as=np6 held=creativemagic:flint_and_terrasteel face=up
+> tp np6 11421.5 -60 11043.5
+> cdevtest use 11421 -60 11040 as=np6 held=minecraft:flint_and_steel face=up
+sleep 25
+> cdevtest count 11410 -60 11040 11412 -58 11040 imm_ptl_core:nether_portal_block
+expect verb=count block=imm_ptl_core:nether_portal_block n=1\b
+> cdevtest count 11420 -60 11040 11422 -58 11040 minecraft:crying_obsidian
+expect verb=count block=minecraft:crying_obsidian n=4\b
+> cdevtest count 11420 -60 11040 11422 -58 11040 imm_ptl_core:nether_portal_block
+expect verb=count block=imm_ptl_core:nether_portal_block n=0\b
+> pbot remove np6
+reject (\[cdevtest\] .*(done=0|error=)|Unknown or incomplete command|Incorrect argument for command)
+
+## SQ-NP-03 | Nether portal: Flint and Terrasteel on a frame in the End (finding F2)
+@group A
+@commands an obsidian frame on a platform in the End, lit with Flint and Terrasteel by a bot standing there
+@pass NP-11 is an observation for the owner: LOOK whether portal blocks form (count) and, if they do, where a walk through leads (the bot's dimension after it)
+@fails DarkFireBlock's dimension check (F2: the Overworld and the Nether only, or any dimension)
+@owner true
+@reviewed 2026-12-04
+@from NP-11
+pace 0.5
+> execute in minecraft:the_end run forceload add 300 300 331 331
+sleep 5
+> execute in minecraft:the_end run fill 300 74 300 331 74 331 minecraft:obsidian
+> execute in minecraft:the_end run fill 300 75 300 331 85 331 minecraft:air
+> execute in minecraft:the_end run fill 310 75 310 313 79 310 minecraft:obsidian
+> execute in minecraft:the_end run fill 311 76 310 312 78 310 minecraft:air
+> pbot spawn np11 311.5 75 313.5 minecraft:the_end survival
+sleep 5
+> clear np11
+> effect clear np11
+> cdevtest use 311 75 310 as=np11 held=creativemagic:flint_and_terrasteel face=up dim=minecraft:the_end
+sleep 25
+> cdevtest count 310 75 310 313 79 310 imm_ptl_core:nether_portal_block dim=minecraft:the_end
+> cdevtest count 310 75 310 313 79 310 creativemagic:dark_fire dim=minecraft:the_end
+> tp np11 311.5 76 312.5 180 0
+> pbot moveto np11 311.5 307 walk 200
+sleep 10
+> cdevtest player np11
+look NP-11: portal blocks counted above (0 or 6), and the bot's dimension after the walk (the_end = no portal or no link; the_nether = it leads there)
+> pbot remove np11
+> execute in minecraft:the_end run forceload remove 300 300 331 331
+
+## SQ-NP-04 | Nether portal: a portal that stood before the feature still carries a player
+@group A
+@commands an obsidian frame filled with `minecraft:nether_portal` blocks by `fill` (as an old world holds them, no ignition), a bot inside for 200 ticks
+@pass NP-12: the bot's dimension reads the_nether
+@fails PortalFailureHandler cancelling travel (it should only cancel PortalSpawnEvent) or Immersive Portals refusing vanilla portal blocks
+@reviewed 2026-12-04
+@from NP-12
+pace 0.5
+> gamerule doMobSpawning false
+> forceload add 11400 11064 11431 11095
+sleep 3
+> fill 11400 -61 11064 11431 -61 11095 minecraft:stone
+> fill 11410 -60 11070 11413 -56 11070 minecraft:obsidian
+> fill 11411 -59 11070 11412 -57 11070 minecraft:nether_portal[axis=x]
+> cdevtest count 11410 -60 11070 11413 -56 11070 minecraft:nether_portal
+expect verb=count block=minecraft:nether_portal n=6\b
+> pbot spawn np12 11411.5 -59 11070.5 minecraft:overworld survival
+sleep 2
+> cdevtest tickwarp 200
+waitlog verb=tickwarp end=done 60
+sleep 5
+> cdevtest player np12
+waitlog verb=player name=np12 dim=minecraft:the_nether 20
+> pbot remove np12
+reject (\[cdevtest\] .*(done=0|error=)|Unknown or incomplete command|Incorrect argument for command)

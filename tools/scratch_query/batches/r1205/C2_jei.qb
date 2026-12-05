@@ -1,0 +1,149 @@
+# Row writer C2 (fork F3), 2026-12-04: client rows for never-run JEI coverage tests (jei_coverage.md: JC-03 to JC-31).
+# Capture client on the full pack. JC-01 / JC-02 superseded (JC-18 / JC-07), JC-33 = CQ-JC-02, JC-34 = SQ-JC-01.
+# Map: perf/runs/r1205w/C2_map.csv.
+
+@@section 1
+@@title CQ-JC JEI coverage by hand: cycling pages, grouped tabs (tipped arrows, potion buckets, cans), page switches, fluid scale (r1205 row writer C2)
+@@date 2026-12-04
+@@jars creativecompat creativedelight creativebrewing creativedevtools
+@@sources feature_writeup/jei_coverage.md
+@@code development/creativeCompat/src/main/java/com/SaintAlfonzo/creativecompat/compat/jei development/creativeCompat/src/main/java/com/SaintAlfonzo/creativecompat/mixin/JeiFluidTankScaleMixin.java development/creativeCompat/src/main/java/com/SaintAlfonzo/creativecompat/CompatConfig.java development/creativeBrewing/src/main/java/com/SaintAlfonzo/creativebrewing/compat/jei/PotionPagesJEI.java development/creativeDelight/src/main/java/com/SaintAlfonzo/creativedelight/compat/jei/CanPagesJEI.java config/creativecompat-common.toml
+@@reviewed 2026-12-04
+@@table
+
+## CQ-JC-04 | JEI start log: cycling pages, AE2 facades hidden, build time, tipped arrow / potion bucket / can page counts (JC-06, JC-20, JC-21)
+@group client
+@commands after the join, wait for JEI; grep latest.log for the `[jei cycle]` and `[jei]` page lines
+@pass JC-06: `[jei cycle] N crafting pages, N variants` and `[jei cycle] hid N AE2 facades`; any `no candidate grid matched` names only `immersiveengineering:revolver_cycle`. JC-20: `[jei cycle] built in N ms` with N under 2000. JC-21: `[jei] Tipped Arrows: N page(s); Potion Buckets: N page(s); moved N recipe(s)` (about 119 and 357), `[jei] Canning: N recipe(s); Using Cans: N recipe(s)`, the `hid N tipped arrow / potion bucket` and `hid N can craft(s)` lines; no `couldn't build` warning
+@fails `CyclingCraftingJEI` / `CyclingCraftingPages` (Compat), `PotionPagesJEI` (Creative Brewing), `CanPagesJEI` (CD)
+@reviewed 2026-12-04
+@from JC-06 JC-20 JC-21
+do {"wait": "jei"}
+expect \[jei cycle\] \d+ crafting pages, \d+ variants
+expect \[jei cycle\] hid \d+ AE2 facades
+expect \[jei cycle\] built in \d{1,3}\d? ms
+reject \[jei cycle\] no candidate grid matched, so no page for: (?!immersiveengineering:revolver_cycle$).*
+expect \[jei\] Tipped Arrows: \d+ page\(s\); Potion Buckets: \d+ page\(s\); moved \d+ recipe\(s\)
+expect \[jei\] Canning: \d+ recipe\(s\); Using Cans: \d+ recipe\(s\)
+expect \[jei\] hid \d+ tipped arrow / potion bucket recipe\(s\)
+expect \[jei\] hid \d+ can craft\(s\)
+reject couldn't build|\[jei cycle\] .* failed
+shell grep -E "\[jei cycle\] built in|\[jei\] Tipped Arrows" logs/latest.log | tail -2 | cut -c1-200
+look build time under 2000 ms; tipped arrow pages about 119, potion bucket pages about 357
+
+## CQ-JC-05 | cycling crafting pages: composite lens, flag from banner, film developing, elytra duplication, repairs, dyeing, bedspreads, CC, Quark chest, drawers, AE2 facades (JC-03, JC-04, JC-05, JC-07, JC-08, JC-09, JC-10, JC-13, JC-17, JC-19)
+@group client
+@commands JEI screens one per check (uses / recipes as each test says), one shot each; JEI search `facade`
+@pass JC-19: the `facade` search finds no item (READ n 0). LOOK per shot: JC-03 a composite lens crafting page; JC-04 flag from banner page; JC-05 film developing page; JC-07 elytra + dragon scale -> elytra (original kept); JC-08 vanilla repair (two worn swords, enchantments gone), Mimicream ring (enchanted one loses Mending), IE hammer repair; JC-09 leather boots one page cycling 16 colors then mixes, same for balloon arrow and balloon, red dye uses show only red; JC-10 bed + banner page, remove-pattern page; JC-13 computer color and sponge pages, disk page, printout page; JC-17 mixed-wood chest page with cycling plank slots, drawer upgrade cycling drawers; JC-19 cable anchor facade page cycling blocks
+@fails `CyclingCraftingPages` per special recipe (Compat compat/jei/cycling); an empty page: the `no candidate grid matched` line of CQ-JC-04
+@reviewed 2026-12-04
+@from JC-03 JC-04 JC-05 JC-07 JC-08 JC-09 JC-10 JC-13 JC-17 JC-19
+do {"macro": "clean_shot"}
+do {"wait": "jei"}
+do {"jei_search": "facade", "expect": "n 0\\b"}
+do {"jei_search": ""}
+do {"screen": "jei_uses:botania:lens_normal"}
+shot jc03_composite_lens
+do {"screen": "jei_recipes:supplementaries:flag_white"}
+shot jc04_flag_from_banner
+do {"screen": "jei_recipes:exposure:developed_color_film"}
+shot jc05_film_developing
+do {"screen": "jei_uses:dragonloot:dragon_scale"}
+shot jc07_elytra_duplication
+do {"screen": "jei_uses:minecraft:diamond_sword"}
+shot jc08_sword_repairs
+do {"screen": "jei_recipes:immersiveengineering:hammer"}
+shot jc08_ie_hammer_repair
+do {"screen": "jei_recipes:minecraft:leather_boots"}
+shot jc09_leather_boots
+do {"screen": "jei_recipes:cloudstorage:balloon_arrow"}
+shot jc09_balloon_arrow
+do {"screen": "jei_recipes:cloudstorage:balloon"}
+shot jc09_balloon
+do {"screen": "jei_uses:minecraft:red_dye"}
+shot jc09_red_dye_uses
+do {"screen": "jei_uses:minecraft:red_bed"}
+shot jc10_bed_uses
+do {"screen": "jei_recipes:bedspreads:decorated_bed"}
+shot jc10_patterned_bed
+do {"screen": "jei_uses:computercraft:computer_normal"}
+shot jc13_computer
+do {"screen": "jei_uses:minecraft:paper"}
+shot jc13_paper
+do {"screen": "jei_uses:computercraft:printed_page"}
+shot jc13_printout
+do {"screen": "jei_recipes:minecraft:chest"}
+shot jc17_chest
+do {"screen": "jei_uses:storagedrawers:obsidian_storage_upgrade"}
+shot jc17_drawer_upgrade
+do {"screen": "jei_uses:ae2:cable_anchor"}
+shot jc19_cable_anchor
+do {"screen": "close"}
+look each shot as the row's pass text says (one page per special recipe, slots cycling where the test says so)
+do {"macro": "clean_shot_end"}
+
+## CQ-JC-06 | Tipped Arrows, Potion Buckets, Canning and Using Cans tabs: page rows, icons, arrows, fluid tank fill (JC-22, JC-23, JC-24, JC-25, JC-30, JC-31 LOG)
+@group client
+@commands recipes of a Tipped Arrow, a Potion Bucket and Canned Beef; uses of `create:potion`, of Canned Apple Pie Filling, of Salt (Flavor page for JC-30); recipes of Honey Bottle (spout 250 mB) for the tank fill; hover the arrow page's fluid; shots
+@pass LOOK: JC-22 one Tipped Arrows page: crafting table 8 arrows + lingering potion -> 8 arrows + glass bottle, spout 25 mB, Bottling Machine 20 mB, the fluid tooltip has the effect lines; the Crafting / Spout Filling / Bottling tabs no longer list tipped arrows. JC-23 five rows per Potion Buckets page (fill, empty, spout, drain 1000 mB, Bottling); `create:potion` uses lead there. JC-24 Canning icon = empty can with a small crafting table lower right, Using Cans = crushed can. JC-25 Canned Beef on the Canning tab with a + button; Canned Apple Pie Filling on Using Cans (filling + crust -> pie). JC-30 Tipped Arrows, Potion Buckets and Flavor pages use Feast Plating's arrow, slots aligned. JC-31 the 250 mB tank clearly part-filled (LOG default)
+@fails `PotionPagesJEI` (Creative Brewing), `CanPagesJEI` (CD), `FluidTankScale` / `JeiFluidTankScaleMixin` (Compat)
+@reviewed 2026-12-04
+@from JC-22 JC-23 JC-24 JC-25 JC-30 JC-31
+do {"macro": "clean_shot"}
+do {"wait": "jei"}
+do {"screen": "jei_recipes:minecraft:tipped_arrow"}
+shot jc22_tipped_arrows
+do {"screen": "jei_recipes:creativebrewing:potion_bucket"}
+shot jc23_potion_buckets
+do {"screen": "jei_uses:create:potion"}
+shot jc23_potion_fluid_uses
+do {"screen": "jei_recipes:canned_goods:canned_beef"}
+shot jc24_jc25_canning
+do {"screen": "jei_uses:creativedelight:canned_apple_pie_filling"}
+shot jc25_using_cans
+do {"screen": "jei_uses:salt:salt"}
+shot jc30_flavor_page
+do {"screen": "jei_recipes:minecraft:honey_bottle"}
+shot jc31_tank_log
+do {"screen": "close"}
+reject (?i)mixin.*JeiFluidTankScaleMixin.*(error|fail)|JeiFluidTankScaleMixin.*(error|fail)
+look each shot as the pass text says; jc22: hover over the fluid is not shot (owner hand check if needed)
+do {"macro": "clean_shot_end"}
+
+## CQ-JC-07 | page switches and fluid scale: `pagesOff` drops the four tabs, recipes back on their mod pages; SQRT and LINEAR tank curves (JC-26, JC-31)
+@group client
+@commands `fluidAmountScale = "SQRT"` then `"LINEAR"` in `config/creativecompat-common.toml` (takes effect at once), shots of a 250 mB page; `pagesOff = ["tipped_arrows","potion_buckets","cans"]`, `/reload` (JEI restarts), recipes of a Tipped Arrow and Canned Beef; values put back, `/reload`
+@pass JC-31: LOOK the SQRT tank milder than LOG, LINEAR a thin sliver. JC-26: after the switch the log has no Tipped Arrows / Potion Buckets / Canning page lines for the new JEI start (`moved 0` or absent), tipped arrows back on the Crafting tab, Canned Beef's craft on the Crafting tab (LOOK)
+@fails switches: the page-id check in `PotionPagesJEI` / `CanPagesJEI` (Compat `pagesOff`; the writeup's `tippedArrowCategory` / `potionBucketCategory` / `canCategories` keys were carried into `pagesOff`); scale: `FluidTankScale`
+@reviewed 2026-12-04
+@from JC-26 JC-31
+do {"macro": "clean_shot"}
+do {"wait": "jei"}
+shell python3 $INST/tools/scratch_query/qrun.py toml config/creativecompat-common.toml jei fluidAmountScale '"SQRT"'
+waitlog \[creativecommon\] creativecompat-common\.toml reloaded 30
+do {"screen": "jei_recipes:minecraft:honey_bottle"}
+shot jc31_tank_sqrt
+do {"screen": "close"}
+shell python3 $INST/tools/scratch_query/qrun.py toml config/creativecompat-common.toml jei fluidAmountScale '"LINEAR"'
+waitlog \[creativecommon\] creativecompat-common\.toml reloaded 30
+do {"screen": "jei_recipes:minecraft:honey_bottle"}
+shot jc31_tank_linear
+do {"screen": "close"}
+shell python3 $INST/tools/scratch_query/qrun.py toml config/creativecompat-common.toml jei fluidAmountScale '"LOG"'
+shell python3 $INST/tools/scratch_query/qrun.py toml config/creativecompat-common.toml jei pagesOff '["tipped_arrows", "potion_buckets", "cans"]'
+waitlog \[creativecommon\] creativecompat-common\.toml reloaded 30
+> reload
+do {"wait": 100}
+do {"wait": "jei"}
+do {"screen": "jei_recipes:minecraft:tipped_arrow"}
+shot jc26_tipped_arrow_off
+do {"screen": "jei_recipes:canned_goods:canned_beef"}
+shot jc26_canned_beef_off
+do {"screen": "close"}
+shell python3 $INST/tools/scratch_query/qrun.py toml config/creativecompat-common.toml jei pagesOff '[]'
+waitlog \[creativecommon\] creativecompat-common\.toml reloaded 30
+> reload
+do {"wait": 100}
+do {"wait": "jei"}
+look jc31: SQRT fill milder than the LOG shot of CQ-JC-06, LINEAR a thin sliver; jc26: the tipped arrow on the Crafting tab (no Tipped Arrows tab), Canned Beef's craft on the Crafting tab (no Canning tab)
+do {"macro": "clean_shot_end"}

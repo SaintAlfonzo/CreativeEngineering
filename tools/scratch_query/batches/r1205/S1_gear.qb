@@ -1,0 +1,139 @@
+# Scratch run r1205, row writer S1 (2026-12-04): gear tuning tests without rows (gear_tuning.md). Probes
+# cc_seqasm_probe.js (/zsa: walks a sequenced assembly on an enchanted, renamed input) and sA_probe.js
+# (/sa enchtable). Group A superflat. perf/runs/r1205w/S1_map.csv maps tests.
+
+@@section 1
+@@title S1 gear tuning (r1205)
+@@date 2026-12-04
+@@reviewed 2026-12-04
+@@jars creativeequipment creativeengineering creativedevtools
+@@sources feature_writeup/gear_tuning.md
+@@code development/creativeEquipment/src/main/java/com/SaintAlfonzo/creativeequipment/CEQConfig.java kubejs/data/creativeequipment/kubejs
+
+## SQ-GR-46 | Echo pickaxe on a needs-netherite block
+@group A
+@commands the first block of `#forge:needs_netherite_tool` placed and broken by a bot holding the echo pickaxe
+@pass GR-05 (finding F4) is an observation: LOOK whether the block dropped (the break line's drops) and record it
+@fails echo pickaxe tier (tune_tools.js) below netherite
+@owner true
+@reviewed 2026-12-04
+@from GR-05
+pace 0.5
+> forceload add 11520 11000 11551 11031
+sleep 2
+> fill 11520 -61 11000 11551 -61 11031 minecraft:stone
+> cdevtest tag block forge:needs_netherite_tool
+capture NNT verb=tag kind=block tag=forge:needs_netherite_tool n=[1-9]\d* ids=([a-z0-9_.-]+:[a-z0-9_/.-]+)
+> setblock 11524 -60 11004 {NNT}
+> pbot spawn gr5 11524.5 -60 11006.5 minecraft:overworld survival
+sleep 5
+> clear gr5
+> cdevtest break 11524 -60 11004 as=gr5 held=creativeequipment:echo_pickaxe
+expect verb=break who=gr5 broken=true
+look GR-05: drops of the break line above (none = the echo pickaxe is below netherite tier for this block)
+> pbot remove gr5
+reject (\[cdevtest\] .*(done=0|error=)|Unknown or incomplete command|Incorrect argument for command)
+
+## SQ-GR-47 | Felsic shield config section line on /reload
+@group A
+@commands `/reload`; grep the KubeJS log for `[NCH.cfg] no CEConfig.CRAFTING.FELSIC_SHIELD section`
+@pass GR-09 (finding F1): LOOK whether the line is there (before the fix) or not (after it); the shell step prints it
+@fails NCH cfg lookup of FELSIC_SHIELD (CEQConfig holds it as a FelsicPiece)
+@owner true
+@reviewed 2026-12-04
+@from GR-09
+> reload
+sleep 20
+shell grep -E '\[NCH\.cfg\].*FELSIC_SHIELD' logs/kubejs/server.log; true
+look GR-09: the printed line (or none) against the writeup's expectation; F1 decides which is right
+
+## SQ-GR-48 | Echo, felsic and dragon assembly keep enchantments and the name
+@group A
+@commands `/zsa` on the echo, felsic and dragon sword sequenced assemblies (an Unbreaking III input named "Probe Gear")
+@pass GR-13: each `[zsa] result` line reads `enchantments=true name=true`
+@fails SequencedAssemblyRecipeMixin (Creative Engineering) or NCH echoAssembly / felsicAssembly / dragonAssembly
+@code development/creativeEngineering/src/main/java/com/SaintAlfonzo/creativeengineering/mixin/SequencedAssemblyRecipeMixin.java kubejs/data/creativeequipment/kubejs
+@reviewed 2026-12-04
+@from GR-13
+> zsa creativeequipment:createsequencedassembly/echo_sword_sequenced_assembly
+waitlog \[zsa\] done 30
+> zsa creativeequipment:createsequencedassembly/felsic_sword_sequenced_assembly
+waitlog \[zsa\] done 30
+> zsa creativeequipment:createsequencedassembly/dragon_sword_sequenced_assembly
+waitlog \[zsa\] done 30
+count \[zsa\] result \S+ enchantments=true name=true == 3
+reject \[zsa\] (error|no step recipe)
+
+## SQ-GR-49 | Armor enchantability: echo boots out-roll netherite at 30 levels; an override of 40 rolls higher still
+@group A
+@commands `/sa enchtable` 200 rolls at level 30 on netherite, echo and felsic boots; then `[armor_enchantability] overrides` with `echo_armor:40` (the config watcher applies it), 200 echo rolls again; override restored
+@pass GR-16: mean summed enchantment levels per roll echo above netherite, felsic above echo (printed); GR-17: echo at 40 above echo at 18
+@fails armor enchantability override (CEQConfig armor_enchantability, the item mixin reading it); the edits are live on purpose: Common's own config watcher reloads creativeequipment-common.toml (creative_devtools.md, own config watcher)
+@code development/creativeEquipment/src/main/java/com/SaintAlfonzo/creativeequipment
+@reviewed 2026-12-04
+@from GR-16 GR-17
+pace 1
+> sa enchtable minecraft:netherite_boots 30 200
+waitlog \[sa\] enchtable minecraft:netherite_boots L30: 200 rolls 60
+> sa enchtable create_deep_dark:echo_armor_boots 30 200
+waitlog \[sa\] enchtable create_deep_dark:echo_armor_boots L30: 200 rolls 60
+> sa enchtable felsic_gear:felsic_boots 30 200
+waitlog \[sa\] enchtable felsic_gear:felsic_boots L30: 200 rolls 60
+shell cp config/creativeequipment-common.toml s1_ceq.bak && python3 $INST/tools/scratch_query/qrun.py toml config/creativeequipment-common.toml armor_enchantability overrides '["echo_armor:40", "felsic:21", "immersiveengineering:faraday:5"]'
+waitlog \[creativecommon\] creativeequipment-common\.toml reloaded 20
+> say S1GR GR17MARK
+> sa enchtable create_deep_dark:echo_armor_boots 30 200
+waitlog \[sa\] enchtable create_deep_dark:echo_armor_boots L30: 200 rolls 60
+shell cp s1_ceq.bak config/creativeequipment-common.toml && rm -f s1_ceq.bak
+shell python3 -I -c "import re,sys; L=open('logs/latest.log',errors='replace').read().split('\n'); m=[i for i,l in enumerate(L) if l.rstrip().endswith('S1GR GR17MARK')]; cut=m[-1] if m else len(L); f=lambda it,a,b: [sum(int(x) for x in re.findall(r' (\d+)(?:,|$)', l.split(': ',1)[1])) for l in L[a:b] if re.search(r'\[sa\] enchtable '+re.escape(it)+r' L30 #\d+: ', l)]; mean=lambda v: sum(v)/max(1,len(v)); nb=mean(f('minecraft:netherite_boots',0,cut)); eb=mean(f('create_deep_dark:echo_armor_boots',0,cut)); fb=mean(f('felsic_gear:felsic_boots',0,cut)); e40=mean(f('create_deep_dark:echo_armor_boots',cut,len(L))); print('GR-16 mean levels netherite', nb, 'echo', eb, 'felsic', fb); print('GR-17 echo at 40', e40); sys.exit(0 if eb>nb and fb>eb and e40>eb else 1)"
+reject \[sa\] (error|no player)
+
+## SQ-GR-50 | Dragon gear autorepair: off stops it, a 20 tick interval repairs once a second
+@group A
+@commands a bot carries a damaged dragon sword; `[dragon_gear.autorepair] enabled = false`, 400 ticks; then enabled with `intervalTicks = 20`, 100 ticks; config restored
+@pass GR-20: Damage unchanged while off; then at least 4 repairs of `amountPerInterval` (50) in 100 ticks (Damage down by 200 or more)
+@fails dragon_autorepair.js reading CEQConfig dragon_gear.autorepair live
+@code kubejs/data/creativeequipment/kubejs/equipment/dragon_autorepair.js development/creativeEquipment/src/main/java/com/SaintAlfonzo/creativeequipment/CEQConfig.java
+@reviewed 2026-12-04
+@from GR-20
+pace 0.5
+> forceload add 11520 11032 11551 11063
+sleep 2
+> fill 11520 -61 11032 11551 -61 11063 minecraft:stone
+> pbot spawn gr20 11524.5 -60 11036.5 minecraft:overworld survival
+sleep 5
+> clear gr20
+shell cp config/creativeequipment-common.toml s1_ceq20.bak && python3 $INST/tools/scratch_query/qrun.py toml config/creativeequipment-common.toml dragon_gear.autorepair enabled false
+waitlog \[creativecommon\] creativeequipment-common\.toml reloaded 20
+> item replace entity gr20 hotbar.1 with dragonloot:dragon_sword{Damage:1000}
+> cdevtest tickwarp 400
+waitlog verb=tickwarp end=done 60
+> data get entity gr20 Inventory[{Slot:1b}].tag.Damage
+expect gr20 has the following entity data: 1000$
+shell python3 $INST/tools/scratch_query/qrun.py toml config/creativeequipment-common.toml dragon_gear.autorepair enabled true && python3 $INST/tools/scratch_query/qrun.py toml config/creativeequipment-common.toml dragon_gear.autorepair intervalTicks 20
+waitlog \[creativecommon\] creativeequipment-common\.toml reloaded 20
+> cdevtest tickwarp 100
+waitlog verb=tickwarp end=done 60
+> data get entity gr20 Inventory[{Slot:1b}].tag.Damage
+expect gr20 has the following entity data: ([0-7]\d\d|800|[0-9]{1,2})$
+shell cp s1_ceq20.bak config/creativeequipment-common.toml && rm -f s1_ceq20.bak
+> pbot remove gr20
+reject (\[cdevtest\] .*(done=0|error=)|Unknown or incomplete command|Incorrect argument for command)
+
+## SQ-GR-51 | Old trims: an armor piece outside the trim list, trimmed before the change, still loads
+@group A
+@commands a chest written with a golden helmet carrying a `Trim` tag (pieces outside the standard list, gear_tuning.md 2.10); read it back; the untrimming recipes for that piece
+@pass GR-44: the chest still holds the helmet with its Trim tag (no load error); LOOK on a client whether the trim draws, and whether an untrimming recipe takes it (`/cdevtest uses` printed)
+@fails Armor Trims item filter dropping old NBT
+@owner true
+@reviewed 2026-12-04
+@from GR-44
+pace 0.5
+> forceload add 11520 11064 11551 11095
+sleep 2
+> setblock 11524 -60 11068 minecraft:chest{Items:[{Slot:0b,id:"create_deep_dark:echo_armor_helmet",Count:1b,tag:{Trim:{material:"armortrims:gold",pattern:"armortrims:coast"}}}]}
+> data get block 11524 -60 11068 Items
+expect 11524, -60, 11068 has the following block data: .*create_deep_dark:echo_armor_helmet.*Trim
+> cdevtest uses create_deep_dark:echo_armor_helmet
+look GR-44: whether an untrimming recipe lists the echo helmet among the uses above; the trim drawing is a client look
+reject (\[cdevtest\] .*(done=0|error=)|Unknown or incomplete command|Incorrect argument for command)

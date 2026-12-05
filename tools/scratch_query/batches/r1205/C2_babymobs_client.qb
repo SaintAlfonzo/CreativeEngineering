@@ -1,0 +1,381 @@
+# Run r1205 (row writer C2, plan_serious_fixes.md step R, 2026-12-04): Baby Mobs looks (baby_mobs.md 7). Shots for the
+# owner; the earlier CQ-BM-01 to -07 were superseded to hand checks in user_checks.md, these replace the hand work with
+# lineups (NoAI babies on a stone floor, 2 blocks apart) so a hand check only confirms the shots. Section 1 runs on the
+# default config; section 2 on a client served with
+# `--config babymobs-common.toml:client:variantBabies=NEW_MODELS`; section 3 with
+# `--config babymobs-common.toml:client:babyModels=false`.
+@@section 1
+@@title CQ-BM Baby Mobs lineups, default config, 2026-12-04 ([baby_mobs.md](../../../../feature_writeup/baby_mobs.md) 7)
+@@date 2026-12-04
+@@reviewed 2026-12-04
+@@jars creativeworldgen creativedevtools
+@@sources feature_writeup/baby_mobs.md
+@@code development/creativeWorldgen/members/babymobs/src/main
+@@table
+
+## CQ-BM-09 | baby squid, glow squid, dolphin: 26.1 shape, height, glow
+@group client
+@commands NoAI baby squid, glow squid, dolphin (Age -24000) and an adult squid and dolphin in a glass water tank; shot; hit the glow squid, shot
+@pass BM-03: babies show the 26.1 shape and texture (stubby body, short tentacles; short dolphin, round head), float at the right height, the glow squid baby glows and dims when hit. Hitbox (F3+B) is a hand check: F3 combinations are not driver keys
+@fails `MobBabyMixin` (age on squids), the squid / dolphin kits and their texture paths
+@from BM-03
+do {"macro": "clean_shot"}
+> forceload add 4800 4800 4831 4831
+> fill 4800 99 4800 4831 99 4815 minecraft:stone
+> fill 4800 100 4800 4831 106 4815 minecraft:air
+> fill 4801 99 4803 4812 102 4809 minecraft:glass
+> fill 4802 100 4804 4811 102 4808 minecraft:water
+> summon minecraft:squid 4802 100 4806 {NoAI:1b,PersistenceRequired:1b,Silent:1b,Age:-24000,Tags:["c2bm"]}
+> summon minecraft:glow_squid 4804 100 4806 {NoAI:1b,PersistenceRequired:1b,Silent:1b,Age:-24000,Tags:["c2bm"]}
+> summon minecraft:dolphin 4806 100 4806 {NoAI:1b,PersistenceRequired:1b,Silent:1b,Age:-24000,Tags:["c2bm"]}
+> summon minecraft:squid 4808 100 4806 {NoAI:1b,PersistenceRequired:1b,Silent:1b,Age:-24000,Tags:["c2bm"],Age:0}
+> summon minecraft:dolphin 4810 100 4806 {NoAI:1b,PersistenceRequired:1b,Silent:1b,Age:-24000,Tags:["c2bm"],Age:0}
+do {"look": {"from": "4806 102 4813", "at": "4806 101 4806"}}
+do {"wait": "chunks"}
+do {"wait": 20}
+shot sea_babies
+do {"look": {"from": "4804 101 4810", "at": "4804 101 4806"}}
+do {"target": true}
+do {"attack": true}
+do {"wait": 3}
+shot glow_squid_hit
+> kill @e[tag=c2bm,x=4800,y=100,z=4800,dx=31,dy=8,dz=15]
+> fill 4800 99 4800 4831 106 4815 minecraft:air
+> forceload remove 4800 4800 4831 4831
+look BM-03: babies (first three) small with the 26.1 shapes beside the adults; glow squid bright then dimmed in glow_squid_hit
+do {"macro": "clean_shot_end"}
+
+## CQ-BM-10 | farm babies: mooshrooms remodelled; cow, pig, chicken, sheep, wolf, zombie keep the 1.19.2 baby (keepVanillaBabies)
+@group client
+@commands lineup of baby red and brown mooshroom, cow, pig, chicken, sheep, wolf, zombie, and More Mob Variants ashen wolf, albino cow, fuzzy sheep, muddy pig; shots
+@pass BM-10 (default half): mooshrooms in the 26.1 shape and texture; cow, pig, chicken, sheep, wolf and zombie the 1.19.2 half-size baby with their coats; the variant babies likewise keep the 1.19.2 baby with the coat. The NEW_MODELS half is CQ-BM-16
+@fails `[client] keepVanillaBabies` / `variantBabies` read in the kit selection; More Mob Variants coat lookup
+@from BM-10
+do {"macro": "clean_shot"}
+> forceload add 4864 4800 4895 4831
+> fill 4864 99 4800 4895 99 4815 minecraft:stone
+> fill 4864 100 4800 4895 106 4815 minecraft:air
+> summon minecraft:mooshroom 4866 100 4806 {NoAI:1b,PersistenceRequired:1b,Silent:1b,Age:-24000,Tags:["c2bm"],Type:"red"}
+> summon minecraft:mooshroom 4868 100 4806 {NoAI:1b,PersistenceRequired:1b,Silent:1b,Age:-24000,Tags:["c2bm"],Type:"brown"}
+> summon minecraft:cow 4870 100 4806 {NoAI:1b,PersistenceRequired:1b,Silent:1b,Age:-24000,Tags:["c2bm"]}
+> summon minecraft:pig 4872 100 4806 {NoAI:1b,PersistenceRequired:1b,Silent:1b,Age:-24000,Tags:["c2bm"]}
+> summon minecraft:chicken 4874 100 4806 {NoAI:1b,PersistenceRequired:1b,Silent:1b,Age:-24000,Tags:["c2bm"]}
+> summon minecraft:sheep 4876 100 4806 {NoAI:1b,PersistenceRequired:1b,Silent:1b,Age:-24000,Tags:["c2bm"]}
+> summon minecraft:wolf 4878 100 4806 {NoAI:1b,PersistenceRequired:1b,Silent:1b,Age:-24000,Tags:["c2bm"]}
+> summon minecraft:zombie 4880 100 4806 {NoAI:1b,PersistenceRequired:1b,Silent:1b,Age:-24000,Tags:["c2bm"],IsBaby:1b}
+> summon minecraft:wolf 4882 100 4806 {NoAI:1b,PersistenceRequired:1b,Silent:1b,Age:-24000,Tags:["c2bm"],VariantID:"moremobvariants:ashen"}
+> summon minecraft:cow 4884 100 4806 {NoAI:1b,PersistenceRequired:1b,Silent:1b,Age:-24000,Tags:["c2bm"],VariantID:"moremobvariants:albino"}
+> summon minecraft:sheep 4886 100 4806 {NoAI:1b,PersistenceRequired:1b,Silent:1b,Age:-24000,Tags:["c2bm"],VariantID:"moremobvariants:fuzzy"}
+> summon minecraft:pig 4888 100 4806 {NoAI:1b,PersistenceRequired:1b,Silent:1b,Age:-24000,Tags:["c2bm"],IsMuddy:1b,MuddyTimeLeft:6000}
+do {"wait": "chunks"}
+do {"look": {"from": "4872 102 4811", "at": "4872 100 4806"}}
+do {"wait": 20}
+shot farm_1
+do {"look": {"from": "4884 102 4811", "at": "4884 100 4806"}}
+do {"wait": 20}
+shot farm_2
+> kill @e[tag=c2bm,x=4864,y=100,z=4800,dx=31,dy=8,dz=15]
+> fill 4864 99 4800 4895 106 4815 minecraft:air
+> forceload remove 4864 4800 4895 4831
+look BM-10: mooshroom babies remodelled; the other six and the four variant babies the old half-size babies with their coats; legs walk is a hand check (NoAI)
+do {"macro": "clean_shot_end"}
+
+## CQ-BM-11 | pet babies: cats (coats, collar, sitting, More Mob Variants coat), ocelot, foxes, rabbits
+@group client
+@commands lineup of baby cats (black, tamed calico with a collar, sitting tabby, a More Mob Variants coat), ocelot, red / snow / sleeping / berry-holding fox, rabbits (brown, black-white, Toast, killer); shots
+@pass BM-11: every baby in its 26.1 shape and coat; the tamed cat shows the collar; the sitting cat sits; the More Mob Variants cat shows its vanilla coat's baby; snow fox white; sleeping fox curled; the berry sits in the fox's mouth; Toast and killer rabbit textures. Cozy's improved cat, lie down, sprint, hop and head tilt are hand checks (animation, own entity)
+@fails cat / fox / rabbit kits; `PetCozyYarnMixin` for the Cozy half
+@from BM-11
+do {"macro": "clean_shot"}
+> forceload add 4928 4800 4959 4831
+> fill 4928 99 4800 4959 99 4815 minecraft:stone
+> fill 4928 100 4800 4959 106 4815 minecraft:air
+> summon minecraft:cat 4930 100 4806 {NoAI:1b,PersistenceRequired:1b,Silent:1b,Age:-24000,Tags:["c2bm"],variant:"minecraft:black"}
+> summon minecraft:cat 4932 100 4806 {NoAI:1b,PersistenceRequired:1b,Silent:1b,Age:-24000,Tags:["c2bm"],variant:"minecraft:calico",Owner:[I;1,2,3,4],CollarColor:14b}
+> summon minecraft:cat 4934 100 4806 {NoAI:1b,PersistenceRequired:1b,Silent:1b,Age:-24000,Tags:["c2bm"],variant:"minecraft:tabby",Owner:[I;1,2,3,4],Sitting:1b}
+> summon minecraft:cat 4936 100 4806 {NoAI:1b,PersistenceRequired:1b,Silent:1b,Age:-24000,Tags:["c2bm"],VariantID:"moremobvariants:gray_tabby"}
+> summon minecraft:ocelot 4938 100 4806 {NoAI:1b,PersistenceRequired:1b,Silent:1b,Age:-24000,Tags:["c2bm"]}
+> summon minecraft:fox 4940 100 4806 {NoAI:1b,PersistenceRequired:1b,Silent:1b,Age:-24000,Tags:["c2bm"],Type:"red"}
+> summon minecraft:fox 4942 100 4806 {NoAI:1b,PersistenceRequired:1b,Silent:1b,Age:-24000,Tags:["c2bm"],Type:"snow"}
+> summon minecraft:fox 4944 100 4806 {NoAI:1b,PersistenceRequired:1b,Silent:1b,Age:-24000,Tags:["c2bm"],Type:"red",Sleeping:1b}
+> summon minecraft:fox 4946 100 4806 {NoAI:1b,PersistenceRequired:1b,Silent:1b,Age:-24000,Tags:["c2bm"],Type:"red",HandItems:[{id:"minecraft:sweet_berries",Count:1b},{}]}
+> summon minecraft:rabbit 4948 100 4806 {NoAI:1b,PersistenceRequired:1b,Silent:1b,Age:-24000,Tags:["c2bm"],RabbitType:0}
+> summon minecraft:rabbit 4950 100 4806 {NoAI:1b,PersistenceRequired:1b,Silent:1b,Age:-24000,Tags:["c2bm"],RabbitType:3}
+> summon minecraft:rabbit 4952 100 4806 {NoAI:1b,PersistenceRequired:1b,Silent:1b,Age:-24000,Tags:["c2bm"],CustomName:'"Toast"'}
+> summon minecraft:rabbit 4954 100 4806 {NoAI:1b,PersistenceRequired:1b,Silent:1b,Age:-24000,Tags:["c2bm"],RabbitType:99}
+do {"wait": "chunks"}
+do {"look": {"from": "4936 102 4811", "at": "4936 100 4806"}}
+do {"wait": 20}
+shot pets_1
+do {"look": {"from": "4948 102 4811", "at": "4948 100 4806"}}
+do {"wait": 20}
+shot pets_2
+do {"look": {"from": "4954 102 4811", "at": "4954 100 4806"}}
+do {"wait": 20}
+shot pets_3
+> kill @e[tag=c2bm,x=4928,y=100,z=4800,dx=31,dy=8,dz=15]
+> fill 4928 99 4800 4959 106 4815 minecraft:air
+> forceload remove 4928 4800 4959 4831
+look BM-11: coats, collar, sitting pose, fox variants and mouth item, rabbit types as the pass text says
+do {"macro": "clean_shot_end"}
+
+## CQ-BM-12 | horse babies: 7 coats with markings, skeleton / zombie horse, donkey, mule, llamas, trader llama, armor not drawn
+@group client
+@commands lineup of baby horses (7 coats, markings 0 to 4), skeleton and zombie horse, donkey, mule, two llama colors, trader llama, a horse summoned with diamond horse armor; shots
+@pass BM-12: babies not 1.1x size, legs visible, coats and markings right; trader llama decor fits; the armored baby shows no armor. Rearing, grazing and tail are hand checks (NoAI)
+@fails horse / llama kits; the armor layer must skip babies
+@from BM-12
+do {"macro": "clean_shot"}
+> forceload add 4992 4800 5039 4831
+> fill 4992 99 4800 5039 99 4815 minecraft:stone
+> fill 4992 100 4800 5039 106 4815 minecraft:air
+> summon minecraft:horse 4994 100 4806 {NoAI:1b,PersistenceRequired:1b,Silent:1b,Age:-24000,Tags:["c2bm"],Variant:0}
+> summon minecraft:horse 4997 100 4806 {NoAI:1b,PersistenceRequired:1b,Silent:1b,Age:-24000,Tags:["c2bm"],Variant:257}
+> summon minecraft:horse 5000 100 4806 {NoAI:1b,PersistenceRequired:1b,Silent:1b,Age:-24000,Tags:["c2bm"],Variant:514}
+> summon minecraft:horse 5003 100 4806 {NoAI:1b,PersistenceRequired:1b,Silent:1b,Age:-24000,Tags:["c2bm"],Variant:771}
+> summon minecraft:horse 5006 100 4806 {NoAI:1b,PersistenceRequired:1b,Silent:1b,Age:-24000,Tags:["c2bm"],Variant:1028}
+> summon minecraft:horse 5009 100 4806 {NoAI:1b,PersistenceRequired:1b,Silent:1b,Age:-24000,Tags:["c2bm"],Variant:5}
+> summon minecraft:horse 5012 100 4806 {NoAI:1b,PersistenceRequired:1b,Silent:1b,Age:-24000,Tags:["c2bm"],Variant:262}
+> summon minecraft:skeleton_horse 5015 100 4806 {NoAI:1b,PersistenceRequired:1b,Silent:1b,Age:-24000,Tags:["c2bm"]}
+> summon minecraft:zombie_horse 5018 100 4806 {NoAI:1b,PersistenceRequired:1b,Silent:1b,Age:-24000,Tags:["c2bm"]}
+> summon minecraft:donkey 5021 100 4806 {NoAI:1b,PersistenceRequired:1b,Silent:1b,Age:-24000,Tags:["c2bm"]}
+> summon minecraft:mule 5024 100 4806 {NoAI:1b,PersistenceRequired:1b,Silent:1b,Age:-24000,Tags:["c2bm"]}
+> summon minecraft:llama 5027 100 4806 {NoAI:1b,PersistenceRequired:1b,Silent:1b,Age:-24000,Tags:["c2bm"],Variant:0}
+> summon minecraft:llama 5030 100 4806 {NoAI:1b,PersistenceRequired:1b,Silent:1b,Age:-24000,Tags:["c2bm"],Variant:3}
+> summon minecraft:trader_llama 5033 100 4806 {NoAI:1b,PersistenceRequired:1b,Silent:1b,Age:-24000,Tags:["c2bm"]}
+> summon minecraft:horse 5036 100 4806 {NoAI:1b,PersistenceRequired:1b,Silent:1b,Age:-24000,Tags:["c2bm"],Variant:0,ArmorItem:{id:"minecraft:diamond_horse_armor",Count:1b}}
+do {"wait": "chunks"}
+do {"look": {"from": "5000 102 4811", "at": "5000 100 4806"}}
+do {"wait": 20}
+shot horses_1
+do {"look": {"from": "5015 102 4811", "at": "5015 100 4806"}}
+do {"wait": 20}
+shot horses_2
+do {"look": {"from": "5030 102 4811", "at": "5030 100 4806"}}
+do {"wait": 20}
+shot horses_3
+> kill @e[tag=c2bm,x=4992,y=100,z=4800,dx=47,dy=8,dz=15]
+> fill 4992 99 4800 5039 106 4815 minecraft:air
+> forceload remove 4992 4800 5039 4831
+look BM-12: size, legs, coats and markings; no armor on the last horse; trader llama decor fits
+do {"macro": "clean_shot_end"}
+
+## CQ-BM-13 | other babies: bee, axolotl colors, goat, pandas, polar bear, turtle, strider, hoglin, zoglin
+@group client
+@commands lineup of baby bee (calm, angry), axolotl in 5 colors, goat, pandas (normal, brown, weak), polar bear, turtle, strider, hoglin, zoglin; shots
+@pass BM-13: shapes and textures right; bee hovers at its height; goat head tipped; polar bear not 1.2x; strider full size with the cold texture is a hand check (needs no lava under it); pride bees (Quark, random) and play-dead, sneeze, headbutt animations are hand checks
+@fails bee / axolotl / panda / hoglin kits
+@from BM-13
+do {"macro": "clean_shot"}
+> forceload add 5056 4800 5103 4831
+> fill 5056 99 4800 5103 99 4815 minecraft:stone
+> fill 5056 100 4800 5103 106 4815 minecraft:air
+> summon minecraft:bee 5058 100 4806 {NoAI:1b,PersistenceRequired:1b,Silent:1b,Age:-24000,Tags:["c2bm"]}
+> summon minecraft:bee 5060 100 4806 {NoAI:1b,PersistenceRequired:1b,Silent:1b,Age:-24000,Tags:["c2bm"],Anger:600}
+> summon minecraft:axolotl 5062 100 4806 {NoAI:1b,PersistenceRequired:1b,Silent:1b,Age:-24000,Tags:["c2bm"],Variant:0}
+> summon minecraft:axolotl 5064 100 4806 {NoAI:1b,PersistenceRequired:1b,Silent:1b,Age:-24000,Tags:["c2bm"],Variant:1}
+> summon minecraft:axolotl 5066 100 4806 {NoAI:1b,PersistenceRequired:1b,Silent:1b,Age:-24000,Tags:["c2bm"],Variant:2}
+> summon minecraft:axolotl 5068 100 4806 {NoAI:1b,PersistenceRequired:1b,Silent:1b,Age:-24000,Tags:["c2bm"],Variant:3}
+> summon minecraft:axolotl 5070 100 4806 {NoAI:1b,PersistenceRequired:1b,Silent:1b,Age:-24000,Tags:["c2bm"],Variant:4}
+> summon minecraft:goat 5072 100 4806 {NoAI:1b,PersistenceRequired:1b,Silent:1b,Age:-24000,Tags:["c2bm"]}
+> summon minecraft:panda 5074 100 4806 {NoAI:1b,PersistenceRequired:1b,Silent:1b,Age:-24000,Tags:["c2bm"],MainGene:"normal",HiddenGene:"normal"}
+> summon minecraft:panda 5076 100 4806 {NoAI:1b,PersistenceRequired:1b,Silent:1b,Age:-24000,Tags:["c2bm"],MainGene:"brown",HiddenGene:"brown"}
+> summon minecraft:panda 5078 100 4806 {NoAI:1b,PersistenceRequired:1b,Silent:1b,Age:-24000,Tags:["c2bm"],MainGene:"weak",HiddenGene:"weak"}
+> summon minecraft:polar_bear 5080 100 4806 {NoAI:1b,PersistenceRequired:1b,Silent:1b,Age:-24000,Tags:["c2bm"]}
+> summon minecraft:turtle 5082 100 4806 {NoAI:1b,PersistenceRequired:1b,Silent:1b,Age:-24000,Tags:["c2bm"]}
+> summon minecraft:strider 5084 100 4806 {NoAI:1b,PersistenceRequired:1b,Silent:1b,Age:-24000,Tags:["c2bm"]}
+> summon minecraft:hoglin 5086 100 4806 {NoAI:1b,PersistenceRequired:1b,Silent:1b,Age:-24000,Tags:["c2bm"]}
+> summon minecraft:zoglin 5088 100 4806 {NoAI:1b,PersistenceRequired:1b,Silent:1b,Age:-24000,Tags:["c2bm"],IsBaby:1b}
+do {"wait": "chunks"}
+do {"look": {"from": "5064 102 4811", "at": "5064 100 4806"}}
+do {"wait": 20}
+shot others_1
+do {"look": {"from": "5076 102 4811", "at": "5076 100 4806"}}
+do {"wait": 20}
+shot others_2
+do {"look": {"from": "5086 102 4811", "at": "5086 100 4806"}}
+do {"wait": 20}
+shot others_3
+> kill @e[tag=c2bm,x=5056,y=100,z=4800,dx=47,dy=8,dz=15]
+> fill 5056 99 4800 5103 106 4815 minecraft:air
+> forceload remove 5056 4800 5103 4831
+look BM-13: shapes and textures as the pass text says
+do {"macro": "clean_shot_end"}
+
+## CQ-BM-14 | humanoid babies: husk, drowned, zombie villager, villagers, piglins, armor, held items, chicken jockey
+@group client
+@commands lineup of baby husk, drowned, zombie villager, villagers (snow, desert; vanilla `minecraft:villager`, MCA replaces most), piglin, zombified piglin, zombies in mixed armor (dyed leather, enchanted, turtle helmet), with a sword and a pumpkin, a piglin with gold, a drowned with a trident, a zombie with a modded chestplate and a skull, a chicken jockey; shots
+@pass BM-14: 26.1 shape and texture each, drowned outer layer, zombie arms; armor on each slot fits (glint on the enchanted piece, dyed leather red); sword, gold, trident in hand and pumpkin / skull on the head sit right; the Immersive Armors chestplate falls back to half-size armor; chicken jockey seated. Walk, admire and dance are hand checks
+@fails humanoid kit armor layer (`HumanoidArmorLayer` baby path), held-item transforms
+@from BM-14
+# BM-14 asks for vanilla minecraft:villager babies on purpose (lint villager W accepted)
+do {"macro": "clean_shot"}
+> forceload add 5120 4800 5151 4831
+> fill 5120 99 4800 5151 99 4815 minecraft:stone
+> fill 5120 100 4800 5151 106 4815 minecraft:air
+> summon minecraft:husk 5122 100 4806 {NoAI:1b,PersistenceRequired:1b,Silent:1b,Age:-24000,Tags:["c2bm"],IsBaby:1b}
+> summon minecraft:drowned 5124 100 4806 {NoAI:1b,PersistenceRequired:1b,Silent:1b,Age:-24000,Tags:["c2bm"],IsBaby:1b}
+> summon minecraft:zombie_villager 5126 100 4806 {NoAI:1b,PersistenceRequired:1b,Silent:1b,Age:-24000,Tags:["c2bm"],IsBaby:1b}
+> summon minecraft:villager 5128 100 4806 {NoAI:1b,PersistenceRequired:1b,Silent:1b,Age:-24000,Tags:["c2bm"],VillagerData:{type:"minecraft:snow",profession:"minecraft:none",level:1}}
+> summon minecraft:villager 5130 100 4806 {NoAI:1b,PersistenceRequired:1b,Silent:1b,Age:-24000,Tags:["c2bm"],VillagerData:{type:"minecraft:desert",profession:"minecraft:none",level:1}}
+> summon minecraft:piglin 5132 100 4806 {NoAI:1b,PersistenceRequired:1b,Silent:1b,Age:-24000,Tags:["c2bm"],IsBaby:1b}
+> summon minecraft:zombified_piglin 5134 100 4806 {NoAI:1b,PersistenceRequired:1b,Silent:1b,Age:-24000,Tags:["c2bm"],IsBaby:1b}
+> summon minecraft:zombie 5136 100 4806 {NoAI:1b,PersistenceRequired:1b,Silent:1b,Age:-24000,Tags:["c2bm"],IsBaby:1b,ArmorItems:[{id:"minecraft:iron_boots",Count:1b},{id:"minecraft:leather_leggings",Count:1b,tag:{display:{color:16711680}}},{id:"minecraft:diamond_chestplate",Count:1b,tag:{Enchantments:[{id:"minecraft:protection",lvl:1s}]}},{id:"minecraft:turtle_helmet",Count:1b}]}
+> summon minecraft:zombie 5138 100 4806 {NoAI:1b,PersistenceRequired:1b,Silent:1b,Age:-24000,Tags:["c2bm"],IsBaby:1b,HandItems:[{id:"minecraft:iron_sword",Count:1b},{}],ArmorItems:[{},{},{},{id:"minecraft:carved_pumpkin",Count:1b}]}
+> summon minecraft:piglin 5140 100 4806 {NoAI:1b,PersistenceRequired:1b,Silent:1b,Age:-24000,Tags:["c2bm"],IsBaby:1b,HandItems:[{id:"minecraft:gold_ingot",Count:1b},{}]}
+> summon minecraft:drowned 5142 100 4806 {NoAI:1b,PersistenceRequired:1b,Silent:1b,Age:-24000,Tags:["c2bm"],IsBaby:1b,HandItems:[{id:"minecraft:trident",Count:1b},{}]}
+> summon minecraft:zombie 5144 100 4806 {NoAI:1b,PersistenceRequired:1b,Silent:1b,Age:-24000,Tags:["c2bm"],IsBaby:1b,ArmorItems:[{},{},{id:"immersive_armors:wooden_chestplate",Count:1b},{id:"minecraft:skeleton_skull",Count:1b}]}
+> summon minecraft:chicken 5148 100 4806 {NoAI:1b,PersistenceRequired:1b,Tags:["c2bm"],Passengers:[{id:"minecraft:zombie",IsBaby:1b,NoAI:1b,Tags:["c2bm"]}]}
+do {"wait": "chunks"}
+do {"look": {"from": "5128 102 4811", "at": "5128 100 4806"}}
+do {"wait": 20}
+shot humanoid_1
+do {"look": {"from": "5140 102 4811", "at": "5140 100 4806"}}
+do {"wait": 20}
+shot humanoid_2
+do {"look": {"from": "5146 102 4811", "at": "5146 100 4806"}}
+do {"wait": 20}
+shot humanoid_3
+> kill @e[tag=c2bm,x=5120,y=100,z=4800,dx=31,dy=8,dz=15]
+> fill 5120 99 4800 5151 106 4815 minecraft:air
+> forceload remove 5120 4800 5151 4831
+look BM-14: as the pass text says; the modded chestplate drawn half-size
+do {"macro": "clean_shot_end"}
+
+## CQ-BM-15 | MCA babies keep their own skins; adults unchanged; spawn egg previews; no Baby Mobs errors
+@group client
+@commands baby MCA male / female villagers and zombie villagers; a row of adults (squid, dolphin, mooshroom, cat, fox, horse, llama, bee, panda, piglin, husk); JEI "spawn egg" list; latest.log
+@pass BM-16: MCA babies keep MCA's skins and model (not the 26.1 villager baby). BM-15: adults unchanged; spawn egg icons fine; no "Baby Mobs:" error or warning and no "piglin default poses not reachable" (info lines naming a skipped mod renderer are fine). The babyModels = false half is CQ-BM-17
+@fails MCA renderer class not in the kit skip list; adult path touched by `LivingEntityRendererBabyMixin`
+@from BM-16 BM-15
+do {"macro": "clean_shot"}
+> forceload add 5184 4800 5215 4831
+> fill 5184 99 4800 5215 99 4815 minecraft:stone
+> fill 5184 100 4800 5215 106 4815 minecraft:air
+> summon mca:male_villager 5186 100 4806 {NoAI:1b,PersistenceRequired:1b,Age:-24000,Tags:["c2bm"]}
+> summon mca:female_villager 5188 100 4806 {NoAI:1b,PersistenceRequired:1b,Age:-24000,Tags:["c2bm"]}
+> summon mca:male_zombie_villager 5190 100 4806 {NoAI:1b,PersistenceRequired:1b,Age:-24000,IsBaby:1b,Tags:["c2bm"]}
+> summon mca:female_zombie_villager 5192 100 4806 {NoAI:1b,PersistenceRequired:1b,Age:-24000,IsBaby:1b,Tags:["c2bm"]}
+> summon minecraft:squid 5186 100 4811 {NoAI:1b,PersistenceRequired:1b,Silent:1b,Tags:["c2bm"]}
+> summon minecraft:dolphin 5188 100 4811 {NoAI:1b,PersistenceRequired:1b,Silent:1b,Tags:["c2bm"]}
+> summon minecraft:mooshroom 5190 100 4811 {NoAI:1b,PersistenceRequired:1b,Silent:1b,Tags:["c2bm"]}
+> summon minecraft:cat 5192 100 4811 {NoAI:1b,PersistenceRequired:1b,Silent:1b,Tags:["c2bm"]}
+> summon minecraft:fox 5194 100 4811 {NoAI:1b,PersistenceRequired:1b,Silent:1b,Tags:["c2bm"]}
+> summon minecraft:horse 5196 100 4811 {NoAI:1b,PersistenceRequired:1b,Silent:1b,Tags:["c2bm"]}
+> summon minecraft:llama 5198 100 4811 {NoAI:1b,PersistenceRequired:1b,Silent:1b,Tags:["c2bm"]}
+> summon minecraft:bee 5200 100 4811 {NoAI:1b,PersistenceRequired:1b,Silent:1b,Tags:["c2bm"]}
+> summon minecraft:panda 5202 100 4811 {NoAI:1b,PersistenceRequired:1b,Silent:1b,Tags:["c2bm"]}
+> summon minecraft:piglin 5204 100 4811 {NoAI:1b,PersistenceRequired:1b,Silent:1b,Tags:["c2bm"]}
+> summon minecraft:husk 5206 100 4811 {NoAI:1b,PersistenceRequired:1b,Silent:1b,Tags:["c2bm"]}
+do {"wait": "chunks"}
+do {"look": {"from": "5190 102 4811", "at": "5190 100 4806"}}
+do {"wait": 20}
+shot mca_1
+do {"wait": "chunks"}
+do {"look": {"from": "5192 102 4816", "at": "5192 100 4811"}}
+do {"wait": 20}
+shot adults_1
+do {"look": {"from": "5202 102 4816", "at": "5202 100 4811"}}
+do {"wait": 20}
+shot adults_2
+do {"screen": "inventory"}
+do {"wait": "jei"}
+do {"jei_search": "spawn egg"}
+shot spawn_egg_previews
+do {"jei_search": ""}
+do {"screen": "close"}
+reject (?i)(ERROR|WARN).*Baby Mobs:|Baby Mobs:.*(error|exception)
+reject piglin default poses not reachable
+> kill @e[tag=c2bm,x=5184,y=100,z=4800,dx=31,dy=8,dz=15]
+> fill 5184 99 4800 5215 106 4815 minecraft:air
+> forceload remove 5184 4800 5215 4831
+look BM-16: MCA babies in MCA skins; BM-15: adults as vanilla, spawn egg icons fine
+do {"macro": "clean_shot_end"}
+
+@@section 2
+@@title CQ-BM Baby Mobs with variantBabies = NEW_MODELS (client served with `--config babymobs-common.toml:client:variantBabies=NEW_MODELS`), 2026-12-04
+@@date 2026-12-04
+@@reviewed 2026-12-04
+@@jars creativeworldgen creativedevtools
+@@sources feature_writeup/baby_mobs.md
+@@code development/creativeWorldgen/members/babymobs/src/main
+@@table
+
+## CQ-BM-16 | NEW_MODELS: the six vanilla-kept babies and the variant babies remodelled
+@group client
+@commands with variantBabies = NEW_MODELS: lineup of baby cow, pig, chicken, sheep, wolf, zombie, More Mob Variants ashen wolf (tame, angry), albino cow, fuzzy sheep, muddy pig, a bee; shots
+@pass BM-10 (NEW_MODELS half): all six remodelled; ashen wolf baby shows the ashen baby (tame collar, angry), albino cow the temperate baby, fuzzy sheep baby wool with no horns, muddy pig no mud. BM-13 (pride half): bees plain babies. BM-11 Cozy half: hand check
+@fails `variantBabies` read only at startup (needs the served config); the More Mob Variants texture remap
+@from BM-10 BM-13 BM-11
+do {"macro": "clean_shot"}
+> forceload add 5248 4800 5279 4831
+> fill 5248 99 4800 5279 99 4815 minecraft:stone
+> fill 5248 100 4800 5279 106 4815 minecraft:air
+shell grep -n "variantBabies" config/babymobs-common.toml
+shell grep -q 'variantBabies = "NEW_MODELS"' config/babymobs-common.toml
+> summon minecraft:cow 5250 100 4806 {NoAI:1b,PersistenceRequired:1b,Silent:1b,Age:-24000,Tags:["c2bm"]}
+> summon minecraft:pig 5252 100 4806 {NoAI:1b,PersistenceRequired:1b,Silent:1b,Age:-24000,Tags:["c2bm"]}
+> summon minecraft:chicken 5254 100 4806 {NoAI:1b,PersistenceRequired:1b,Silent:1b,Age:-24000,Tags:["c2bm"]}
+> summon minecraft:sheep 5256 100 4806 {NoAI:1b,PersistenceRequired:1b,Silent:1b,Age:-24000,Tags:["c2bm"]}
+> summon minecraft:wolf 5258 100 4806 {NoAI:1b,PersistenceRequired:1b,Silent:1b,Age:-24000,Tags:["c2bm"]}
+> summon minecraft:zombie 5260 100 4806 {NoAI:1b,PersistenceRequired:1b,Silent:1b,Age:-24000,Tags:["c2bm"],IsBaby:1b}
+> summon minecraft:wolf 5262 100 4806 {NoAI:1b,PersistenceRequired:1b,Silent:1b,Age:-24000,Tags:["c2bm"],VariantID:"moremobvariants:ashen",Owner:[I;1,2,3,4]}
+> summon minecraft:wolf 5264 100 4806 {NoAI:1b,PersistenceRequired:1b,Silent:1b,Age:-24000,Tags:["c2bm"],VariantID:"moremobvariants:ashen",AngerTime:600}
+> summon minecraft:cow 5266 100 4806 {NoAI:1b,PersistenceRequired:1b,Silent:1b,Age:-24000,Tags:["c2bm"],VariantID:"moremobvariants:albino"}
+> summon minecraft:sheep 5268 100 4806 {NoAI:1b,PersistenceRequired:1b,Silent:1b,Age:-24000,Tags:["c2bm"],VariantID:"moremobvariants:fuzzy"}
+> summon minecraft:pig 5270 100 4806 {NoAI:1b,PersistenceRequired:1b,Silent:1b,Age:-24000,Tags:["c2bm"],IsMuddy:1b,MuddyTimeLeft:6000}
+> summon minecraft:bee 5272 100 4806 {NoAI:1b,PersistenceRequired:1b,Silent:1b,Age:-24000,Tags:["c2bm"]}
+do {"wait": "chunks"}
+do {"look": {"from": "5256 102 4811", "at": "5256 100 4806"}}
+do {"wait": 20}
+shot newmodels_1
+do {"look": {"from": "5268 102 4811", "at": "5268 100 4806"}}
+do {"wait": 20}
+shot newmodels_2
+> kill @e[tag=c2bm,x=5248,y=100,z=4800,dx=31,dy=8,dz=15]
+> fill 5248 99 4800 5279 106 4815 minecraft:air
+> forceload remove 5248 4800 5279 4831
+look BM-10: every baby in the lineup remodelled with the coats as the pass text says
+do {"macro": "clean_shot_end"}
+
+@@section 3
+@@title CQ-BM Baby Mobs off (client served with `--config babymobs-common.toml:client:babyModels=false`), 2026-12-04
+@@date 2026-12-04
+@@reviewed 2026-12-04
+@@jars creativeworldgen creativedevtools
+@@sources feature_writeup/baby_mobs.md
+@@code development/creativeWorldgen/members/babymobs/src/main
+@@table
+
+## CQ-BM-17 | babyModels = false: every baby is the 1.19.2 half-size adult
+@group client
+@commands with babyModels = false: lineup of baby squid, mooshroom, cat, fox, horse, bee, panda, piglin, husk; shots
+@pass BM-15 (switch half): all babies are 1.19.2 half-size adults (squid baby small adult-shaped), no 26.1 model
+@fails `BMConfig.babyModels` not checked in `LivingEntityRendererBabyMixin`
+@from BM-15
+do {"macro": "clean_shot"}
+> forceload add 5312 4800 5343 4831
+> fill 5312 99 4800 5343 99 4815 minecraft:stone
+> fill 5312 100 4800 5343 106 4815 minecraft:air
+shell grep -q "babyModels = false" config/babymobs-common.toml
+> summon minecraft:squid 5314 100 4806 {NoAI:1b,PersistenceRequired:1b,Silent:1b,Age:-24000,Tags:["c2bm"]}
+> summon minecraft:mooshroom 5316 100 4806 {NoAI:1b,PersistenceRequired:1b,Silent:1b,Age:-24000,Tags:["c2bm"]}
+> summon minecraft:cat 5318 100 4806 {NoAI:1b,PersistenceRequired:1b,Silent:1b,Age:-24000,Tags:["c2bm"]}
+> summon minecraft:fox 5320 100 4806 {NoAI:1b,PersistenceRequired:1b,Silent:1b,Age:-24000,Tags:["c2bm"]}
+> summon minecraft:horse 5322 100 4806 {NoAI:1b,PersistenceRequired:1b,Silent:1b,Age:-24000,Tags:["c2bm"]}
+> summon minecraft:bee 5324 100 4806 {NoAI:1b,PersistenceRequired:1b,Silent:1b,Age:-24000,Tags:["c2bm"]}
+> summon minecraft:panda 5326 100 4806 {NoAI:1b,PersistenceRequired:1b,Silent:1b,Age:-24000,Tags:["c2bm"]}
+> summon minecraft:piglin 5328 100 4806 {NoAI:1b,PersistenceRequired:1b,Silent:1b,Age:-24000,Tags:["c2bm"],IsBaby:1b}
+> summon minecraft:husk 5330 100 4806 {NoAI:1b,PersistenceRequired:1b,Silent:1b,Age:-24000,Tags:["c2bm"],IsBaby:1b}
+do {"wait": "chunks"}
+do {"look": {"from": "5320 102 4811", "at": "5320 100 4806"}}
+do {"wait": 20}
+shot off_1
+do {"look": {"from": "5328 102 4811", "at": "5328 100 4806"}}
+do {"wait": 20}
+shot off_2
+> kill @e[tag=c2bm,x=5312,y=100,z=4800,dx=31,dy=8,dz=15]
+> fill 5312 99 4800 5343 106 4815 minecraft:air
+> forceload remove 5312 4800 5343 4831
+look BM-15: every baby the half-size adult model
+do {"macro": "clean_shot_end"}

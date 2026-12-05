@@ -208,6 +208,22 @@ look the three tag lines; no melon in any box BE; the poppy uses end with main=e
 @pass each row where the Rich Hanging Pot took a plant has a wall lantern on glass holding the same plant; latest.log has no `wall lantern did not place` or `wall lantern refused`; the owner rules keep (a wall placement for the pot) or remove (POT-19)
 @fails `flower_world.js` `wallOf` column (`setHeldBlock` on Supplementaries' wall lantern block entity)
 @owner true
+@reviewed 2026-12-04
+# 2026-12-04 (r1205 S1): steps use `/flowerworld` (builds the same table in the client's superflat world, no world type
+# needed); the column counts come from the build's `[flowerworld] holder ...` lines in the KubeJS server log.
+> gamerule doDaylightCycle false
+> time set noon
+> flowerworld
+sleep 30
+shell L=logs/kubejs/server.log; grep -E '\[flowerworld\] (holder (beautify:hanging_pot|supplementaries:wall_lantern)|wall lantern (did not place|refused))' $L | tail -4
+shell python3 -I -c "import re,sys; L=open('logs/kubejs/server.log',errors='replace').read(); b=re.findall(r'\[flowerworld\] holder beautify:hanging_pot: (\d+) of', L); w=re.findall(r'\[flowerworld\] holder supplementaries:wall_lantern\S*: (\d+) of', L); bad=re.findall(r'\[flowerworld\] wall lantern (did not place|refused)', L); print('POT-19 beautify', b[-1:], 'wall lantern', w[-1:], 'errors', len(bad)); sys.exit(0 if b and w and b[-1]==w[-1] and not bad else 1)"
+> tp @s 9 -57 -3 0 30
+shot wall_column_rows_0
+> tp @s 9 -57 17 0 30
+shot wall_column_rows_10
+> tp @s 9 -57 37 0 30
+shot wall_column_rows_20
+look the three shots: the wall lantern column (x 10) right of the Rich Hanging Pot column (x 8) holds the same plant on each row; the owner rules keep or remove (POT-19)
 
 @@section 3
 @@title SQ-POT two flower pots in one block, 2026-11-22 ([plan_unblocked_batch_1121.md](../plan_unblocked_batch_1121.md) P1 R3, R4; [flower_pots.md](../flower_pots.md) 3.4, POT-20; TODO `blocks/flower-pots #1`)
@@ -251,7 +267,39 @@ look the be lines; the sneak use left 882 a plain empty flower pot; latest.log h
 @pass two clay pots in one block on a diagonal, the second 2 px taller on a base of the same clay; no missing-texture or see-through faces; dirt on top of each; the poppy in the short pot, the fern (green) in the tall pot, each centered on its pot; F3+T keeps both; the owner rules the look (R4 is an agent default: keep, retune `DoublePot.TALL_RISE_PX` and the model, or new art)
 @fails model `creativecompat:block/double_flower_pot` (pot B base uv rows 14-16 of `block/flower_pot`); `DoublePotClient` offsets (`POT_A_CENTER_PX`, `POT_B_CENTER_PX`, `TALL_RISE_PX`); tint offsets 1000 / 2000
 @owner true
-@reviewed 2026-11-22
+@reviewed 2026-12-04
+> gamerule doDaylightCycle false
+> time set noon
+> weather clear
+> fill 2 100 4 6 104 8 minecraft:air
+> fill 2 99 4 6 99 8 minecraft:stone
+> setblock 4 100 6 minecraft:potted_poppy
+> cdevtest use 4 100 6 held=minecraft:flower_pot face=up
+expect verb=use .*state=creativecompat:double_flower_pot
+> cdevtest use 4 100 6 held=minecraft:fern face=up hit=0.75,0.5,0.75
+> cdevtest be 4 100 6
+expect verb=be (?=.*PlantA:\\*"minecraft:poppy)(?=.*PlantB:\\*"minecraft:fern)
+> tp @s 4.5 101 3.5 0 35
+shot north
+> tp @s 7.5 101 6.5 90 35
+shot east
+> tp @s 4.5 101 9.5 180 35
+shot south
+> tp @s 1.5 101 6.5 -90 35
+shot west
+> tp @s 4.5 103 6.5 0 89
+shot above
+key F3+t
+sleep 15
+> tp @s 4.5 101 3.5 0 35
+shot north_after_f3t
+> time set midnight
+> setblock 4 102 3 minecraft:torch
+shot north_night_torch
+> setblock 4 102 3 minecraft:air
+shot north_night
+> time set noon
+look the seven shots: two clay pots on a diagonal, the second 2 px taller on a same-clay base; no missing texture or see-through face; dirt on each; poppy in the short pot, green fern centered in the tall one; F3+T keeps both; night and torch light shade both pots alike (owner rules the look, R4)
 
 @@section 4
 @@title CQ-POT pottable tooltip, 2026-11-22 ([plan_unblocked_batch_1121.md](../plan_unblocked_batch_1121.md) R11; [flower_pots.md](../flower_pots.md) 3.5; TODO `blocks/flower-pots #2`)

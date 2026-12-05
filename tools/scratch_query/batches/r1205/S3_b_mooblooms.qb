@@ -1,0 +1,656 @@
+# Scratch run r1205w row writer S3 (2026-12-04): mooblooms.md tests never run and without a row. Not run.
+# Section 1: superflat (group A) play rows, animals on, each row in its own 32 x 32 cell at x 15000 + 32 n, z 15000.
+# Section 2: normal world (group B) natural spawn rows with /cdevtest natspawn. Sections 3 and 4: one config each
+# (rareChance 1.0; witherbloomSpawns off on a fresh world). Moobloom NBT: `Variant`, `Sheared`, `Flowers`; a calf
+# has a negative `Age`. Map: perf/runs/r1205w/S3_map.csv.
+
+@@section 1
+@@title S3b mooblooms, play rows on the superflat (r1205w)
+@@date 2026-12-04
+@@reviewed 2026-12-04
+@@jars creativeworldgen creativecommon creativedevtools
+@@sources feature_writeup/mooblooms.md
+@@prep difficulty=normal spawn-monsters=true spawn-animals=true spawn-npcs=true
+@@prep toml loadingprotection-common.toml '"Loading Protection Configuration"' protectionDuration 1
+
+## SQ-MB-09 | Breeding: rosebloom x lilybloom gives about a third peonyblooms (combination rule 0.35)
+@group A
+@commands 20 times: a rosebloom and a lilybloom summoned in love (`InLove:600`) in a glass cell, 200 ticks warped, every moobloom there listed with its NBT, then killed
+@pass MB-77: at least 18 calves; peonybloom calves 2 to 14 (0.35 x 20 = 7); every other calf a random variant
+@fails `peonybloom.json` combination rule not loaded (`MoobloomBreeding` load log), or the miss path never reaches random
+@jars creativeworldgen
+@code development/creativeWorldgen/members/mooblooms/src/main/java/com/SaintAlfonzo/moremooblooms/variant/MoobloomBreeding.java development/creativeWorldgen/members/mooblooms/src/main/java/com/SaintAlfonzo/moremooblooms/entity/Moobloom.java development/creativeWorldgen/members/mooblooms/src/main/resources/data/moremooblooms/moobloom_breeding development/creativeWorldgen/members/mooblooms/src/main/resources/data/moremooblooms/moobloom_variants
+@sources feature_writeup/mooblooms.md
+@reviewed 2026-12-04
+@from MB-77
+pace 0.5
+> gamerule doMobSpawning false
+> gamerule doMobLoot false
+> time set noon
+> forceload add 15000 15000 15031 15031
+sleep 3
+> fill 15000 -60 15000 15031 -50 15031 minecraft:air
+> fill 15003 -60 15003 15005 -58 15005 minecraft:glass hollow
+> setblock 15004 -60 15004 minecraft:air
+> setblock 15004 -59 15004 minecraft:air
+> pbot spawn mb09b 15016 -60 15016 minecraft:overworld creative
+repeat 20
+> summon moremooblooms:moobloom 15004 -60 15004 {Variant:"moremooblooms:rosebloom",InLove:600}
+> summon moremooblooms:moobloom 15004 -60 15004 {Variant:"moremooblooms:lilybloom",InLove:600}
+> cdevtest tickwarp 200
+sleep 6
+> cdevtest entities 15004 -60 15004 3 type=moremooblooms:moobloom nbt
+> kill @e[type=moremooblooms:moobloom,x=15004,y=-60,z=15004,distance=..4]
+end
+count ^(?=.*verb=entities type=moremooblooms:moobloom )(?=.*Age:-\d) >= 18
+count ^(?=.*verb=entities type=moremooblooms:moobloom )(?=.*Age:-\d)(?=.*Variant:\\\"moremooblooms:peonybloom\\\") >= 2
+count ^(?=.*verb=entities type=moremooblooms:moobloom )(?=.*Age:-\d)(?=.*Variant:\\\"moremooblooms:peonybloom\\\") <= 14
+> pbot remove mb09b
+> forceload remove 15000 15000 15031 15031
+reject (\[cdevtest\] .*(done=0|error=)|Unknown (item|block|block type|entity)|Incorrect argument for command|Unknown or incomplete command|That position is not loaded|No player was found)
+
+## SQ-MB-10 | Breeding: sunbloom x rosebloom (no combination) gives mixed variants, never a witherbloom
+@group A
+@commands 20 times: a sunbloom and a rosebloom summoned in love (`InLove:600`) in a glass cell, 200 ticks warped, every moobloom there listed with its NBT, then killed
+@pass MB-79: at least 18 calves; no witherbloom calf; LOOK at least three different calf variants
+@fails `breed_weight` of witherbloom not 0, or same-variant / combination step wrongly matched
+@jars creativeworldgen
+@code development/creativeWorldgen/members/mooblooms/src/main/java/com/SaintAlfonzo/moremooblooms/variant/MoobloomBreeding.java development/creativeWorldgen/members/mooblooms/src/main/java/com/SaintAlfonzo/moremooblooms/entity/Moobloom.java development/creativeWorldgen/members/mooblooms/src/main/resources/data/moremooblooms/moobloom_breeding development/creativeWorldgen/members/mooblooms/src/main/resources/data/moremooblooms/moobloom_variants
+@sources feature_writeup/mooblooms.md
+@reviewed 2026-12-04
+@from MB-79
+pace 0.5
+> gamerule doMobSpawning false
+> gamerule doMobLoot false
+> time set noon
+> forceload add 15032 15000 15063 15031
+sleep 3
+> fill 15032 -60 15000 15063 -50 15031 minecraft:air
+> fill 15035 -60 15003 15037 -58 15005 minecraft:glass hollow
+> setblock 15036 -60 15004 minecraft:air
+> setblock 15036 -59 15004 minecraft:air
+> pbot spawn mb10b 15048 -60 15016 minecraft:overworld creative
+repeat 20
+> summon moremooblooms:moobloom 15036 -60 15004 {Variant:"moremooblooms:sunbloom",InLove:600}
+> summon moremooblooms:moobloom 15036 -60 15004 {Variant:"moremooblooms:rosebloom",InLove:600}
+> cdevtest tickwarp 200
+sleep 6
+> cdevtest entities 15036 -60 15004 3 type=moremooblooms:moobloom nbt
+> kill @e[type=moremooblooms:moobloom,x=15036,y=-60,z=15004,distance=..4]
+end
+count ^(?=.*verb=entities type=moremooblooms:moobloom )(?=.*Age:-\d) >= 18
+count ^(?=.*verb=entities type=moremooblooms:moobloom )(?=.*Age:-\d)(?=.*Variant:\\\"moremooblooms:witherbloom\\\") == 0
+> pbot remove mb10b
+> forceload remove 15032 15000 15063 15031
+reject (\[cdevtest\] .*(done=0|error=)|Unknown (item|block|block type|entity)|Incorrect argument for command|Unknown or incomplete command|That position is not loaded|No player was found)
+
+
+look the calves' `Variant` values in the entities lines: three or more different ones (random pool)
+## SQ-MB-11 | Breeding: two plain mooblooms give about 2 sunblooms in 20, the rest mooblooms
+@group A
+@commands 20 times: a moobloom and a moobloom summoned in love (`InLove:600`) in a glass cell, 200 ticks warped, every moobloom there listed with its NBT, then killed
+@pass MB-91: at least 18 calves; sunbloom calves at most 7 (0.1 x 20 = 2); moobloom calves at least 13
+@fails `sunbloom.json` moobloom x moobloom rule, or same-variant rule ahead of the combination
+@jars creativeworldgen
+@code development/creativeWorldgen/members/mooblooms/src/main/java/com/SaintAlfonzo/moremooblooms/variant/MoobloomBreeding.java development/creativeWorldgen/members/mooblooms/src/main/java/com/SaintAlfonzo/moremooblooms/entity/Moobloom.java development/creativeWorldgen/members/mooblooms/src/main/resources/data/moremooblooms/moobloom_breeding development/creativeWorldgen/members/mooblooms/src/main/resources/data/moremooblooms/moobloom_variants
+@sources feature_writeup/mooblooms.md
+@reviewed 2026-12-04
+@from MB-91
+pace 0.5
+> gamerule doMobSpawning false
+> gamerule doMobLoot false
+> time set noon
+> forceload add 15064 15000 15095 15031
+sleep 3
+> fill 15064 -60 15000 15095 -50 15031 minecraft:air
+> fill 15067 -60 15003 15069 -58 15005 minecraft:glass hollow
+> setblock 15068 -60 15004 minecraft:air
+> setblock 15068 -59 15004 minecraft:air
+> pbot spawn mb11b 15080 -60 15016 minecraft:overworld creative
+repeat 20
+> summon moremooblooms:moobloom 15068 -60 15004 {Variant:"moremooblooms:moobloom",InLove:600}
+> summon moremooblooms:moobloom 15068 -60 15004 {Variant:"moremooblooms:moobloom",InLove:600}
+> cdevtest tickwarp 200
+sleep 6
+> cdevtest entities 15068 -60 15004 3 type=moremooblooms:moobloom nbt
+> kill @e[type=moremooblooms:moobloom,x=15068,y=-60,z=15004,distance=..4]
+end
+count ^(?=.*verb=entities type=moremooblooms:moobloom )(?=.*Age:-\d) >= 18
+count ^(?=.*verb=entities type=moremooblooms:moobloom )(?=.*Age:-\d)(?=.*Variant:\\\"moremooblooms:sunbloom\\\") <= 7
+count ^(?=.*verb=entities type=moremooblooms:moobloom )(?=.*Age:-\d)(?=.*Variant:\\\"moremooblooms:moobloom\\\") >= 13
+> pbot remove mb11b
+> forceload remove 15064 15000 15095 15031
+reject (\[cdevtest\] .*(done=0|error=)|Unknown (item|block|block type|entity)|Incorrect argument for command|Unknown or incomplete command|That position is not loaded|No player was found)
+
+## SQ-MB-12 | No bait: a zombie at night ignores a moobloom and does not burn
+@group A
+@commands night; a moobloom and a zombie 3 blocks apart in a glass box; 600 ticks warped; moobloom health, zombie `Fire` and effects read
+@pass MB-27: the moobloom keeps health 10 of 10; the zombie's `Fire` is -1 or 0 and it has no `buzzier_bees:sunny` effect
+@fails `empty_hostiles_tag` sub-pack (zombies in `#buzzier_bees:moobloom_hostiles` again), Sunny not denied (`BuzzierBeesSet`, `MobSunBurnMixin`)
+@jars creativeworldgen
+@code development/creativeWorldgen/members/mooblooms/src/main/resources/packs/buzzier_bees/empty_hostiles_tag development/creativeWorldgen/members/mooblooms/src/main/java/com/SaintAlfonzo/moremooblooms/compat/BuzzierBeesSet.java development/creativeWorldgen/members/mooblooms/src/main/java/com/SaintAlfonzo/moremooblooms/mixin/MobSunBurnMixin.java
+@sources feature_writeup/mooblooms.md
+@reviewed 2026-12-04
+@from MB-27
+pace 0.5
+> gamerule doMobSpawning false
+> time set midnight
+> forceload add 15096 15000 15127 15031
+sleep 3
+> fill 15096 -60 15000 15127 -50 15031 minecraft:air
+> fill 15098 -60 15002 15106 -57 15010 minecraft:glass hollow
+> fill 15099 -57 15003 15105 -57 15009 minecraft:glass
+> pbot spawn mb12 15116 -60 15020 minecraft:overworld creative
+> summon moremooblooms:moobloom 15100 -60 15006 {Variant:"moremooblooms:sunbloom",PersistenceRequired:1b,Tags:["mb12"]}
+> summon minecraft:zombie 15104 -60 15006 {PersistenceRequired:1b,Tags:["mb12"]}
+> cdevtest tickwarp 600
+waitlog verb=tickwarp end=done 120
+> cdevtest entities 15102 -60 15006 6 type=moremooblooms:moobloom
+expect verb=entities type=moremooblooms:moobloom .*health=10 max=10
+> data get entity @e[type=minecraft:zombie,tag=mb12,limit=1] Fire
+expect has the following entity data: (-1|0)s$
+> execute if entity @e[type=minecraft:zombie,tag=mb12,nbt={ActiveEffects:[{}]}] run say SQ-MB-12 zombie has effects
+reject \] SQ-MB-12 zombie has effects$
+> kill @e[tag=mb12]
+> pbot remove mb12
+> forceload remove 15096 15000 15127 15031
+reject (\[cdevtest\] .*(done=0|error=)|Unknown (item|block|block type|entity)|Incorrect argument for command|Unknown or incomplete command|That position is not loaded|No player was found)
+
+## SQ-MB-13 | Supplementaries: fodder feeds a moobloom, a calf fits in a cage
+@group A
+@commands tags `supplementaries:eats_fodder` and `cage_baby_catchable` read; a moobloom beside a fodder block for 600 ticks (`InLove` read); a bot with a cage right-clicks a calf
+@pass MB-32: both tags list `moremooblooms:moobloom`; LOOK `InLove` above 0 or the fodder layer lower after the wait; the cage interact gives `result=SUCCESS` and a cage holding the calf
+@fails the `packs/supplementaries` entity tags not loaded (pack finder), or Supplementaries' goal not added to our class
+@jars creativeworldgen
+@code development/creativeWorldgen/members/mooblooms/src/main/resources/packs/supplementaries/data/supplementaries/tags/entity_types
+@sources feature_writeup/mooblooms.md
+@reviewed 2026-12-04
+@from MB-32
+pace 0.5
+> gamerule doMobSpawning false
+> time set noon
+> forceload add 15128 15000 15159 15031
+sleep 3
+> fill 15128 -60 15000 15159 -50 15031 minecraft:air
+> cdevtest tag entity_type supplementaries:eats_fodder
+expect verb=tag kind=entity_type tag=supplementaries:eats_fodder n=\d+ ids=.*moremooblooms:moobloom
+> cdevtest tag entity_type supplementaries:cage_baby_catchable
+expect verb=tag kind=entity_type tag=supplementaries:cage_baby_catchable n=\d+ ids=.*moremooblooms:moobloom
+> fill 15130 -60 15002 15136 -58 15008 minecraft:glass hollow
+> setblock 15133 -60 15003 supplementaries:fodder[layers=8]
+> summon moremooblooms:moobloom 15133 -60 15006 {Variant:"moremooblooms:rosebloom",PersistenceRequired:1b,Tags:["mb13"]}
+> pbot spawn mb13 15148 -60 15020 minecraft:overworld survival
+> cdevtest tickwarp 600
+waitlog verb=tickwarp end=done 120
+> data get entity @e[type=moremooblooms:moobloom,tag=mb13,limit=1] InLove
+> cdevtest state 15133 -60 15003
+> summon moremooblooms:moobloom 15148 -60 15022 {Variant:"moremooblooms:rosebloom",Age:-24000,NoAI:1b,Tags:["mb13c"]}
+> pbot hold mb13 supplementaries:cage
+sleep 1
+> pbot interact mb13 @e[tag=mb13c,limit=1] main
+expect verb=pbot.interact bot=mb13 target=moremooblooms:moobloom .*result=(SUCCESS|CONSUME)
+look `InLove` above 0 after the wait, or the fodder `layers` below 8 (a moobloom ate); the cage's held_after shows the caught calf
+> kill @e[tag=mb13]
+> kill @e[tag=mb13c]
+> pbot remove mb13
+> forceload remove 15128 15000 15159 15031
+reject (\[cdevtest\] .*(done=0|error=)|Unknown (item|block|block type|entity)|Incorrect argument for command|Unknown or incomplete command|That position is not loaded|No player was found)
+
+## SQ-MB-14 | Alex's Mobs tiger hunts a moobloom
+@group A
+@commands tag `alexsmobs:tiger_targets` read; a tiger and a moobloom in a glass box for 2400 ticks
+@pass MB-33: the tag lists `moremooblooms:moobloom`; LOOK the moobloom is gone or below 10 health after the wait
+@fails `packs/alexsmobs` tags not loaded
+@jars creativeworldgen
+@code development/creativeWorldgen/members/mooblooms/src/main/resources/packs/alexsmobs/data/alexsmobs/tags/entity_types/tiger_targets.json
+@sources feature_writeup/mooblooms.md
+@reviewed 2026-12-04
+@from MB-33
+pace 0.5
+> gamerule doMobSpawning false
+> time set noon
+> forceload add 15160 15000 15191 15031
+sleep 3
+> fill 15160 -60 15000 15191 -50 15031 minecraft:air
+> cdevtest tag entity_type alexsmobs:tiger_targets
+expect verb=tag kind=entity_type tag=alexsmobs:tiger_targets n=\d+ ids=.*moremooblooms:moobloom
+> fill 15162 -60 15002 15172 -57 15012 minecraft:glass hollow
+> fill 15163 -57 15003 15171 -57 15011 minecraft:glass
+> pbot spawn mb14 15184 -60 15024 minecraft:overworld creative
+> summon moremooblooms:moobloom 15164 -60 15007 {Variant:"moremooblooms:moobloom",PersistenceRequired:1b,Tags:["mb14"]}
+> summon alexsmobs:tiger 15170 -60 15007 {PersistenceRequired:1b,Tags:["mb14"]}
+> cdevtest tickwarp 2400
+waitlog verb=tickwarp end=done 180
+> cdevtest entities 15167 -60 15007 8
+look no moremooblooms:moobloom line, or its health below 10 (the tiger hunted it); a moobloom at 10 of 10 after 2 minutes is a FAIL to recheck by hand
+> kill @e[tag=mb14]
+> pbot remove mb14
+> forceload remove 15160 15000 15191 15031
+reject (\[cdevtest\] .*(done=0|error=)|Unknown (item|block|block type|entity)|Incorrect argument for command|Unknown or incomplete command|That position is not loaded|No player was found)
+
+## SQ-MB-15 | Milk tag: a moobloom is milkable; a bucket still milks it
+@group A
+@commands tag `forge:milkable` read; a bot with a bucket right-clicks a moobloom
+@pass MB-34: the tag lists `moremooblooms:moobloom`; the interact turns the bucket into `minecraft:milk_bucket`
+@fails `data/forge/tags/entity_types/milkable.json` not in the jar, or `Moobloom.mobInteract` swallows the bucket
+@jars creativeworldgen
+@code development/creativeWorldgen/members/mooblooms/src/main/resources/data/forge/tags/entity_types/milkable.json development/creativeWorldgen/members/mooblooms/src/main/java/com/SaintAlfonzo/moremooblooms/entity/Moobloom.java
+@sources feature_writeup/mooblooms.md
+@reviewed 2026-12-04
+@from MB-34
+pace 0.5
+> gamerule doMobSpawning false
+> forceload add 15192 15000 15223 15031
+sleep 3
+> fill 15192 -60 15000 15223 -50 15031 minecraft:air
+> cdevtest tag entity_type forge:milkable
+expect verb=tag kind=entity_type tag=forge:milkable n=\d+ ids=.*moremooblooms:moobloom
+> summon moremooblooms:moobloom 15197 -60 15005 {Variant:"moremooblooms:moobloom",NoAI:1b,Tags:["mb15"]}
+> pbot spawn mb15 15197 -60 15007 minecraft:overworld survival
+sleep 4
+> clear mb15
+> pbot hold mb15 minecraft:bucket
+sleep 1
+> pbot interact mb15 @e[tag=mb15,limit=1] main
+expect verb=pbot.interact bot=mb15 target=moremooblooms:moobloom .*held_after=minecraft:milk_bucket
+> kill @e[tag=mb15]
+> pbot remove mb15
+> forceload remove 15192 15000 15223 15031
+reject (\[cdevtest\] .*(done=0|error=)|Unknown (item|block|block type|entity)|Incorrect argument for command|Unknown or incomplete command|That position is not loaded|No player was found)
+
+## SQ-MB-16 | Dispenser and deployer shear a moobloom like a player; it stays and goes bare
+@group A
+@commands a dispenser with shears fired at a NoAI rosebloom; a Create deployer with shears on a creative motor facing a second one; drops read, `Sheared` and type read
+@pass MB-51: both mooblooms are still `moremooblooms:moobloom` with `Sheared` set (bare), and flowers lie on the ground (`verb=items` lists a flower); LOOK the drops match a player's shear (SQ-W4G-04)
+@fails dispenser: `Shearable` not implemented the vanilla way; deployer: Create's `DeployerHandler` entity use not reaching `mobInteract` / `IForgeShearable`
+@jars creativeworldgen creativecommon
+@code development/creativeWorldgen/members/mooblooms/src/main/java/com/SaintAlfonzo/moremooblooms/entity/Moobloom.java
+@sources feature_writeup/mooblooms.md
+@reviewed 2026-12-04
+@from MB-51
+pace 0.5
+> gamerule doMobSpawning false
+> gamerule doTileDrops true
+> forceload add 15224 15000 15255 15031
+sleep 3
+> fill 15224 -60 15000 15255 -50 15031 minecraft:air
+> summon moremooblooms:moobloom 15230 -60 15004 {Variant:"moremooblooms:rosebloom",NoAI:1b,Tags:["mb16a"]}
+> setblock 15228 -60 15004 minecraft:dispenser[facing=east]
+> item replace block 15228 -60 15004 container.0 with minecraft:shears
+> setblock 15229 -60 15004 minecraft:air
+sleep 2
+> setblock 15228 -60 15003 minecraft:redstone_block
+sleep 2
+> data get entity @e[tag=mb16a,limit=1] Sheared
+> cdevtest items 15230 -60 15004 4
+expect verb=items items=\S*minecraft:(poppy|rose_bush|red_tulip)
+> summon moremooblooms:moobloom 15232 -60 15014 {Variant:"moremooblooms:rosebloom",NoAI:1b,Tags:["mb16b"]}
+> setblock 15229 -60 15014 create:creative_motor[facing=east]
+> setblock 15230 -60 15014 create:deployer[facing=east,axis_along_first=false]
+> data merge block 15230 -60 15014 {HeldItem:{id:"minecraft:shears",Count:1b}}
+> cdevtest tickwarp 200
+waitlog verb=tickwarp end=done 120
+> data get entity @e[tag=mb16b,limit=1] Sheared
+> cdevtest items 15232 -60 15014 5
+> cdevtest entities 15232 -60 15014 5
+expect verb=entities type=moremooblooms:moobloom
+look both `Sheared` reads are true (1b) and each `verb=items` lists flowers; the deployer half: if `Sheared` stayed 0b check the deployer is turning (the motor's speed) before calling it a FAIL
+> kill @e[tag=mb16a]
+> kill @e[tag=mb16b]
+> forceload remove 15224 15000 15255 15031
+reject (\[cdevtest\] .*(done=0|error=)|Unknown (item|block|block type|entity)|Incorrect argument for command|Unknown or incomplete command|That position is not loaded|No player was found)
+
+## SQ-MB-17 | Wandering traders never sell buttercups
+@group A
+@commands 10 wandering traders summoned; `/cdevtest trades` on each
+@pass MB-56: 10 offer lists read (`offers=`), no offer has `result=buzzier_bees:buttercup`
+@fails `remove_buttercup_trade` sub-pack or `BuzzierBeesSet` trade removal not applied
+@jars creativeworldgen creativecommon
+@code development/creativeWorldgen/members/mooblooms/src/main/resources/packs/buzzier_bees development/creativeWorldgen/members/mooblooms/src/main/java/com/SaintAlfonzo/moremooblooms/compat/BuzzierBeesSet.java
+@sources feature_writeup/mooblooms.md
+@reviewed 2026-12-04
+@from MB-56
+pace 0.5
+> gamerule doMobSpawning false
+> forceload add 15256 15000 15287 15031
+sleep 3
+> fill 15256 -60 15000 15287 -50 15031 minecraft:air
+> pbot spawn mb17 15276 -60 15020 minecraft:overworld creative
+repeat 10
+> summon minecraft:wandering_trader 15261 -60 15005 {NoAI:1b,Tags:["mb17"]}
+> cdevtest trades @e[tag=mb17,limit=1]
+> kill @e[tag=mb17]
+end
+count verb=trades offers=\d+ >= 10
+reject verb=trades offer=\d+ .*result=buzzier_bees:buttercup
+> pbot remove mb17
+> forceload remove 15256 15000 15287 15031
+reject (\[cdevtest\] .*(done=0|error=)|Unknown (item|block|block type|entity)|Incorrect argument for command|Unknown or incomplete command|That position is not loaded|No player was found)
+
+## SQ-MB-18 | With Buzzier Bees: its moobloom cannot be summoned or hatched; the sub-packs are on
+@group A
+@commands `/datapack list enabled`; `/summon buzzier_bees:moobloom`; Buzzier Bees' spawn egg used on the ground
+@pass MB-60: after each, `/cdevtest entities` finds no `buzzier_bees:moobloom` (n=0); LOOK the datapack list holds the More Mooblooms `buzzier_bees` sub-packs
+@fails `removeMooblooms` path (`BuzzierBeesSet` join-level removal) or the sub-pack finder
+@jars creativeworldgen creativecommon
+@code development/creativeWorldgen/members/mooblooms/src/main/java/com/SaintAlfonzo/moremooblooms/compat/BuzzierBeesSet.java development/creativeWorldgen/members/mooblooms/src/main/resources/packs/buzzier_bees development/creativeWorldgen/members/mooblooms/src/main/java/com/SaintAlfonzo/moremooblooms/MMConfig.java
+@sources feature_writeup/mooblooms.md
+@reviewed 2026-12-04
+@from MB-60
+pace 0.5
+> gamerule doMobSpawning false
+> forceload add 15288 15000 15319 15031
+sleep 3
+> fill 15288 -60 15000 15319 -50 15031 minecraft:air
+> datapack list enabled
+> summon buzzier_bees:moobloom 15293 -60 15005
+sleep 2
+> cdevtest entities 15293 -60 15005 6 type=buzzier_bees:moobloom
+> cdevtest use 15298 -61 15010 held=buzzier_bees:moobloom_spawn_egg face=up
+sleep 2
+> cdevtest entities 15298 -60 15010 6 type=buzzier_bees:moobloom
+count verb=entities n=0\b >= 2
+reject verb=entities type=buzzier_bees:moobloom\b
+look the `datapack list` reply names More Mooblooms' `buzzier_bees` sub-packs (disable_moobloom_spawns, restore_cow_spawns, remove_buttercup_*)
+> forceload remove 15288 15000 15319 15031
+reject (\[cdevtest\] .*(done=0|error=)|Unknown (item|block|block type|entity)|Incorrect argument for command|Unknown or incomplete command|That position is not loaded|No player was found)
+
+## SQ-MB-19 | Config: removeMooblooms off lets Buzzier Bees' moobloom in; removeButtercupRecipes off brings the yellow dye recipe back
+@group A
+@commands control reads (summon, `makes minecraft:yellow_dye`); `[buzzier_bees] removeMooblooms` and `removeButtercupRecipes` set false, restart, the same reads; both set back true, restart, summon again
+@pass MB-66: control: no `buzzier_bees:moobloom`, no buttercup yellow dye recipe; switched off: the BB moobloom is there (entities n=1) and `makes minecraft:yellow_dye` lists a recipe with `buzzier_bees` in its id; switched back on: the BB moobloom is removed again
+@fails `MMConfig` keys, the sub-pack switch (`remove_buttercup_recipes` pack registered only when true)
+@jars creativeworldgen creativecommon
+@code development/creativeWorldgen/members/mooblooms/src/main/java/com/SaintAlfonzo/moremooblooms/MMConfig.java development/creativeWorldgen/members/mooblooms/src/main/java/com/SaintAlfonzo/moremooblooms/compat/BuzzierBeesSet.java development/creativeWorldgen/members/mooblooms/src/main/resources/packs/buzzier_bees/remove_buttercup_recipes
+@sources feature_writeup/mooblooms.md
+@reviewed 2026-12-04
+@from MB-66
+pace 0.5
+> gamerule doMobSpawning false
+> forceload add 15320 15000 15351 15031
+sleep 3
+> fill 15320 -60 15000 15351 -50 15031 minecraft:air
+> cdevtest makes minecraft:yellow_dye
+> summon buzzier_bees:moobloom 15325 -60 15005 {PersistenceRequired:1b}
+sleep 2
+> cdevtest entities 15325 -60 15005 4 type=buzzier_bees:moobloom
+> say SQ-MB-19 control done
+edit python3 "$INST/tools/scratch_query/qrun.py" toml config/moremooblooms-common.toml buzzier_bees removeMooblooms false
+edit python3 "$INST/tools/scratch_query/qrun.py" toml config/moremooblooms-common.toml buzzier_bees removeButtercupRecipes false
+restart
+> forceload add 15320 15000 15351 15031
+sleep 5
+> cdevtest makes minecraft:yellow_dye
+expect verb=makes id=\S*buzzier_bees\S* result=minecraft:yellow_dye
+> summon buzzier_bees:moobloom 15332 -60 15012 {PersistenceRequired:1b}
+sleep 2
+> cdevtest entities 15332 -60 15012 4 type=buzzier_bees:moobloom
+expect verb=entities type=buzzier_bees:moobloom\b
+edit python3 "$INST/tools/scratch_query/qrun.py" toml config/moremooblooms-common.toml buzzier_bees removeMooblooms true
+edit python3 "$INST/tools/scratch_query/qrun.py" toml config/moremooblooms-common.toml buzzier_bees removeButtercupRecipes true
+restart
+> forceload add 15320 15000 15351 15031
+sleep 10
+> cdevtest entities 15332 -60 15012 4 type=buzzier_bees:moobloom
+> say SQ-MB-19 restored
+look before `control done`: no `buzzier_bees` yellow dye recipe and entities n=0; after `restored`: the last entities read is n=0 (removed at load)
+> forceload remove 15320 15000 15351 15031
+reject (\[cdevtest\] .*(done=0|error=)|Unknown (item|block|block type|entity)|Incorrect argument for command|Unknown or incomplete command|That position is not loaded|No player was found)
+
+@@section 2
+@@title S3b mooblooms, natural spawns in a normal world (r1205w)
+@@date 2026-12-04
+@@reviewed 2026-12-04
+@@jars creativeworldgen creativecommon creativedevtools
+@@sources feature_writeup/mooblooms.md
+@@prep difficulty=normal spawn-monsters=false spawn-animals=true spawn-npcs=false
+
+## SQ-MB-20 | Buzzier Bees spawns off: sunflower plains spawn cows (and our mooblooms), no BB moobloom
+@group B
+@commands `minecraft:sunflower_plains` located from 0 0; `/cdevtest natspawn` 5000 creature calls with keep; the kept mooblooms listed
+@pass MB-61: no `type=buzzier_bees:moobloom` natspawn line; a `type=minecraft:cow` or `type=moremooblooms:moobloom` line with n above 0
+@fails `disable_moobloom_spawns` / `restore_cow_spawns` sub-packs (BB's biome modifier still on)
+@jars creativeworldgen creativecommon
+@code development/creativeWorldgen/members/mooblooms/src/main/java/com/SaintAlfonzo/moremooblooms/spawn/MoobloomSpawns.java development/creativeWorldgen/members/mooblooms/src/main/java/com/SaintAlfonzo/moremooblooms/mixin/NaturalSpawnerMixin.java kubejs/data/moremooblooms/moobloom_spawns development/creativeWorldgen/members/mooblooms/src/main/resources/packs/buzzier_bees/disable_moobloom_spawns development/creativeWorldgen/members/mooblooms/src/main/resources/packs/buzzier_bees/restore_cow_spawns
+@sources feature_writeup/mooblooms.md
+@reviewed 2026-12-04
+@from MB-61
+pace 0.5
+> gamerule doMobSpawning false
+> execute positioned 0 70 0 run locate biome minecraft:sunflower_plains
+waitlog (The nearest minecraft:sunflower_plains is at|Could not find a biome of type "minecraft:sunflower_plains") 300
+capture MA The nearest minecraft:sunflower_plains is at \[(-?\d+), (~|-?\d+), (-?\d+)\]
+> forceload add {MA1-48} {MA3-48} {MA1+47} {MA3+47}
+sleep 10
+> pbot spawn mb20 {MA1+40} 200 {MA3} minecraft:overworld spectator
+sleep 5
+> cdevtest natspawn {MA1} {MA3} creature calls=5000 keep
+waitlog verb=natspawn calls=\d+ mobs= 300
+> execute positioned {MA1} 64 {MA3} run kill @e[type=!minecraft:player,type=!minecraft:cow,type=!moremooblooms:moobloom,distance=..40]
+> cdevtest entities {MA1} 64 {MA3} 40 type=moremooblooms:moobloom nbt
+reject verb=natspawn type=buzzier_bees:moobloom\b
+expect verb=natspawn type=(minecraft:cow|moremooblooms:moobloom) n=[1-9]
+> execute positioned {MA1} 64 {MA3} run kill @e[type=!minecraft:player,distance=..60]
+> pbot remove mb20
+> forceload remove {MA1-48} {MA3-48} {MA1+47} {MA3+47}
+reject (\[cdevtest\] .*(done=0|error=)|Unknown (item|block|block type|entity)|Incorrect argument for command|Unknown or incomplete command|That position is not loaded|No player was found)
+
+## SQ-MB-21 | Witherblooms in soul sand valleys, never another variant
+@group B
+@commands `minecraft:soul_sand_valley` located in the Nether from 0 0; natspawn 5000 creature calls with keep (the witherbloom pack's spawn rule); kept mooblooms listed with NBT
+@pass MB-92: a `type=moremooblooms:moobloom` natspawn line with n above 0; every listed moobloom has `Variant` witherbloom
+@fails `packs/moremooblooms/witherbloom_spawns` (biome tag, modifier, spawn rule), `spawns_in_dark_on` in `witherbloom.json`
+@jars creativeworldgen creativecommon
+@code development/creativeWorldgen/members/mooblooms/src/main/java/com/SaintAlfonzo/moremooblooms/spawn/MoobloomSpawns.java development/creativeWorldgen/members/mooblooms/src/main/java/com/SaintAlfonzo/moremooblooms/mixin/NaturalSpawnerMixin.java kubejs/data/moremooblooms/moobloom_spawns development/creativeWorldgen/members/mooblooms/src/main/resources/packs/moremooblooms/witherbloom_spawns development/creativeWorldgen/members/mooblooms/src/main/resources/data/moremooblooms/moobloom_variants/witherbloom.json
+@sources feature_writeup/mooblooms.md
+@reviewed 2026-12-04
+@from MB-92
+pace 0.5
+> gamerule doMobSpawning false
+> execute in minecraft:the_nether positioned 0 70 0 run locate biome minecraft:soul_sand_valley
+waitlog (The nearest minecraft:soul_sand_valley is at|Could not find a biome of type "minecraft:soul_sand_valley") 300
+capture MB The nearest minecraft:soul_sand_valley is at \[(-?\d+), (~|-?\d+), (-?\d+)\]
+> execute in minecraft:the_nether run forceload add {MB1-48} {MB3-48} {MB1+47} {MB3+47}
+sleep 10
+> pbot spawn mb21 {MB1+40} 200 {MB3} minecraft:the_nether spectator
+sleep 5
+> cdevtest natspawn {MB1} {MB3} creature calls=5000 keep dim=minecraft:the_nether
+waitlog verb=natspawn calls=\d+ mobs= 300
+> execute in minecraft:the_nether positioned {MB1} 64 {MB3} run kill @e[type=!minecraft:player,type=!moremooblooms:moobloom,distance=..40]
+> cdevtest entities {MB1} 64 {MB3} 40 type=moremooblooms:moobloom nbt dim=minecraft:the_nether
+expect verb=natspawn type=moremooblooms:moobloom n=[1-9]
+reject ^(?=.*verb=entities type=moremooblooms:moobloom )(?!.*Variant:\\\"moremooblooms:witherbloom)
+> execute in minecraft:the_nether positioned {MB1} 64 {MB3} run kill @e[type=!minecraft:player,distance=..60]
+> pbot remove mb21
+> execute in minecraft:the_nether run forceload remove {MB1-48} {MB3-48} {MB1+47} {MB3+47}
+reject (\[cdevtest\] .*(done=0|error=)|Unknown (item|block|block type|entity)|Incorrect argument for command|Unknown or incomplete command|That position is not loaded|No player was found)
+
+## SQ-MB-22 | Azaleablooms in lush caves on moss, in the dark too, never another variant
+@group B
+@commands `minecraft:lush_caves` located from 0 0 at y 0; natspawn 5000 creature calls with keep; kept mooblooms listed with NBT; the block under each read by hand
+@pass MB-98: a moobloom natspawn line with n above 0; every listed moobloom has `Variant` azaleabloom; LOOK they stand on moss
+@fails lush caves rule in `kubejs/data/moremooblooms/moobloom_spawns`, `spawns_in_dark_on` of `azaleabloom.json`, block tag `spawnable_on_in_dark`
+@jars creativeworldgen creativecommon
+@code development/creativeWorldgen/members/mooblooms/src/main/java/com/SaintAlfonzo/moremooblooms/spawn/MoobloomSpawns.java development/creativeWorldgen/members/mooblooms/src/main/java/com/SaintAlfonzo/moremooblooms/mixin/NaturalSpawnerMixin.java kubejs/data/moremooblooms/moobloom_spawns development/creativeWorldgen/members/mooblooms/src/main/resources/data/moremooblooms/moobloom_variants/azaleabloom.json development/creativeWorldgen/members/mooblooms/src/main/resources/data/moremooblooms/tags
+@sources feature_writeup/mooblooms.md
+@reviewed 2026-12-04
+@from MB-98
+pace 0.5
+> gamerule doMobSpawning false
+> execute positioned 0 70 0 run locate biome minecraft:lush_caves
+waitlog (The nearest minecraft:lush_caves is at|Could not find a biome of type "minecraft:lush_caves") 300
+capture MC The nearest minecraft:lush_caves is at \[(-?\d+), (~|-?\d+), (-?\d+)\]
+> forceload add {MC1-48} {MC3-48} {MC1+47} {MC3+47}
+sleep 10
+> pbot spawn mb22 {MC1+40} 200 {MC3} minecraft:overworld spectator
+sleep 5
+> cdevtest natspawn {MC1} {MC3} creature calls=5000 keep
+waitlog verb=natspawn calls=\d+ mobs= 300
+> execute positioned {MC1} 64 {MC3} run kill @e[type=!minecraft:player,type=!minecraft:cow,type=!moremooblooms:moobloom,distance=..40]
+> cdevtest entities {MC1} 64 {MC3} 40 type=moremooblooms:moobloom nbt
+expect verb=natspawn type=moremooblooms:moobloom n=[1-9]
+reject ^(?=.*verb=entities type=moremooblooms:moobloom )(?!.*Variant:\\\"moremooblooms:azaleabloom)
+look the y of each listed moobloom is a cave floor; `/cdevtest state` under one or two of them reads moss_block
+> execute positioned {MC1} 64 {MC3} run kill @e[type=!minecraft:player,distance=..60]
+> pbot remove mb22
+> forceload remove {MC1-48} {MC3-48} {MC1+47} {MC3+47}
+reject (\[cdevtest\] .*(done=0|error=)|Unknown (item|block|block type|entity)|Incorrect argument for command|Unknown or incomplete command|That position is not loaded|No player was found)
+
+## SQ-MB-23 | Spawn rule reload: a test rule of lilybloom 50% in taiga applies after /reload, about half the cows
+@group B
+@commands control natspawn in `minecraft:taiga`; a scratch rule file `kubejs/data/zz_s3test/moobloom_spawns/taiga50.json` (taiga, lilybloom 50%) written, `/reload`, natspawn again 5000 calls with keep; the file removed and reloaded
+@pass MB-39 / MB-43: after the reload lilyblooms are 30 to 70 % of cows plus mooblooms (`pct` of the natspawn lines); LOOK the control had almost no mooblooms
+@fails `MoobloomSpawns` reload listener (rules not re-read on /reload), exact-biome beats tag order
+@jars creativeworldgen creativecommon
+@code development/creativeWorldgen/members/mooblooms/src/main/java/com/SaintAlfonzo/moremooblooms/spawn/MoobloomSpawns.java development/creativeWorldgen/members/mooblooms/src/main/java/com/SaintAlfonzo/moremooblooms/mixin/NaturalSpawnerMixin.java kubejs/data/moremooblooms/moobloom_spawns
+@sources feature_writeup/mooblooms.md
+@reviewed 2026-12-04
+@from MB-39 MB-43
+pace 0.5
+> gamerule doMobSpawning false
+> execute positioned -3000 70 0 run locate biome minecraft:taiga
+waitlog (The nearest minecraft:taiga is at|Could not find a biome of type "minecraft:taiga") 300
+capture MD The nearest minecraft:taiga is at \[(-?\d+), (~|-?\d+), (-?\d+)\]
+> forceload add {MD1-48} {MD3-48} {MD1+47} {MD3+47}
+sleep 10
+> pbot spawn mb23 {MD1+40} 200 {MD3} minecraft:overworld spectator
+sleep 5
+> cdevtest natspawn {MD1} {MD3} creature calls=5000 keep
+waitlog verb=natspawn calls=\d+ mobs= 300
+> execute positioned {MD1} 64 {MD3} run kill @e[type=!minecraft:player,type=!minecraft:cow,type=!moremooblooms:moobloom,distance=..40]
+> cdevtest entities {MD1} 64 {MD3} 40 type=moremooblooms:moobloom nbt
+shell mkdir -p kubejs/data/zz_s3test/moobloom_spawns && printf '%s' '{"rules":[{"biomes":["minecraft:taiga"],"replace":[{"variant":"moremooblooms:lilybloom","percent":50}]}]}' > kubejs/data/zz_s3test/moobloom_spawns/taiga50.json
+> reload
+sleep 25
+> execute positioned {MD1} 64 {MD3} run kill @e[type=!minecraft:player,distance=..60]
+> say SQ-MB-23 after reload
+> cdevtest natspawn {MD1} {MD3} creature calls=5000 keep
+waitlog verb=natspawn calls=\d+ mobs= 300
+> cdevtest entities {MD1} 64 {MD3} 40 type=moremooblooms:moobloom nbt
+expect ^(?=.*verb=entities type=moremooblooms:moobloom )(?=.*Variant:\\\"moremooblooms:lilybloom)
+shell rm -rf kubejs/data/zz_s3test
+> reload
+sleep 25
+look after `SQ-MB-23 after reload`: the natspawn lines for cow and moobloom give lilyblooms about half of the two together (30 to 70 %); before it, cows with at most a rare moobloom
+> execute positioned {MD1} 64 {MD3} run kill @e[type=!minecraft:player,distance=..60]
+> pbot remove mb23
+> forceload remove {MD1-48} {MD3-48} {MD1+47} {MD3+47}
+reject (\[cdevtest\] .*(done=0|error=)|Unknown (item|block|block type|entity)|Incorrect argument for command|Unknown or incomplete command|That position is not loaded|No player was found)
+
+## SQ-MB-24 | Pack overrides the mod: a kubejs moobloom_spawns default.json and a variant override apply after /reload
+@group B
+@commands `minecraft:plains` located from 3000 3000; `kubejs/data/moremooblooms/moobloom_spawns/default.json` written with plains = sunbloom 100%, and `kubejs/data/moremooblooms/moobloom_variants/sunbloom.json` copied with `any_weight` 0 written; `/reload`; natspawn with keep; both files removed after
+@pass MB-64: every listed moobloom after the reload is a sunbloom; LOOK the reload log has no moobloom data error
+@fails pack order (KubeJS above the mod's packs), `MoobloomVariants` reload listener
+@jars creativeworldgen creativecommon
+@code development/creativeWorldgen/members/mooblooms/src/main/java/com/SaintAlfonzo/moremooblooms/spawn/MoobloomSpawns.java development/creativeWorldgen/members/mooblooms/src/main/java/com/SaintAlfonzo/moremooblooms/mixin/NaturalSpawnerMixin.java kubejs/data/moremooblooms/moobloom_spawns development/creativeWorldgen/members/mooblooms/src/main/java/com/SaintAlfonzo/moremooblooms/variant/MoobloomVariants.java
+@sources feature_writeup/mooblooms.md
+@reviewed 2026-12-04
+@from MB-64
+pace 0.5
+> gamerule doMobSpawning false
+shell mkdir -p kubejs/data/moremooblooms/moobloom_spawns kubejs/data/moremooblooms/moobloom_variants && for f in kubejs/data/moremooblooms/moobloom_spawns/default.json; do [ -f "$f" ] && cp "$f" "$f.s3bak"; done; printf '%s' '{"rules":[{"biomes":["minecraft:plains"],"replace":[{"variant":"moremooblooms:sunbloom","percent":100}]}]}' > kubejs/data/moremooblooms/moobloom_spawns/default.json; true
+> reload
+sleep 25
+> execute positioned 3000 70 3000 run locate biome minecraft:plains
+waitlog (The nearest minecraft:plains is at|Could not find a biome of type "minecraft:plains") 300
+capture ME The nearest minecraft:plains is at \[(-?\d+), (~|-?\d+), (-?\d+)\]
+> forceload add {ME1-48} {ME3-48} {ME1+47} {ME3+47}
+sleep 10
+> pbot spawn mb24 {ME1+40} 200 {ME3} minecraft:overworld spectator
+sleep 5
+> cdevtest natspawn {ME1} {ME3} creature calls=5000 keep
+waitlog verb=natspawn calls=\d+ mobs= 300
+> execute positioned {ME1} 64 {ME3} run kill @e[type=!minecraft:player,type=!minecraft:cow,type=!moremooblooms:moobloom,distance=..40]
+> cdevtest entities {ME1} 64 {ME3} 40 type=moremooblooms:moobloom nbt
+reject ^(?=.*verb=entities type=moremooblooms:moobloom )(?!.*Variant:\\\"moremooblooms:sunbloom)
+expect ^(?=.*verb=entities type=moremooblooms:moobloom )(?=.*Variant:\\\"moremooblooms:sunbloom)
+shell rm -f kubejs/data/moremooblooms/moobloom_spawns/default.json; [ -f kubejs/data/moremooblooms/moobloom_spawns/default.json.s3bak ] && mv kubejs/data/moremooblooms/moobloom_spawns/default.json.s3bak kubejs/data/moremooblooms/moobloom_spawns/default.json; true
+> reload
+sleep 25
+look the variant-override half (a changed variant file shows in game) is checked by the moobloom list only through the spawn rule here; the variant file override is by hand (JEI egg page)
+> execute positioned {ME1} 64 {ME3} run kill @e[type=!minecraft:player,distance=..60]
+> pbot remove mb24
+> forceload remove {ME1-48} {ME3-48} {ME1+47} {ME3+47}
+reject (\[cdevtest\] .*(done=0|error=)|Unknown (item|block|block type|entity)|Incorrect argument for command|Unknown or incomplete command|That position is not loaded|No player was found)
+
+@@section 3
+@@title S3b mooblooms, rareChance 1.0 (r1205w)
+@@date 2026-12-04
+@@reviewed 2026-12-04
+@@jars creativeworldgen creativecommon creativedevtools
+@@sources feature_writeup/mooblooms.md
+@@prep difficulty=normal spawn-monsters=false spawn-animals=true spawn-npcs=false
+@@prep toml moremooblooms-common.toml spawning rareChance 1.0
+
+## SQ-MB-25 | rareChance 1.0: every cow in a ruleless cow biome is a moobloom, mixed variants, never a witherbloom
+@group B
+@commands `rareChance = 1.0` before boot; `minecraft:forest` located from 0 0 (no pack rule there: check the rule files); natspawn 5000 creature calls with keep
+@pass MB-37: no `type=minecraft:cow` natspawn line; a moobloom line with n above 0; no listed moobloom is a witherbloom; LOOK several variants
+@fails `MoobloomSpawns.swap` rare roll, witherbloom `any_weight` 0
+@jars creativeworldgen creativecommon
+@code development/creativeWorldgen/members/mooblooms/src/main/java/com/SaintAlfonzo/moremooblooms/spawn/MoobloomSpawns.java development/creativeWorldgen/members/mooblooms/src/main/java/com/SaintAlfonzo/moremooblooms/mixin/NaturalSpawnerMixin.java kubejs/data/moremooblooms/moobloom_spawns
+@sources feature_writeup/mooblooms.md
+@reviewed 2026-12-04
+@from MB-37
+pace 0.5
+> gamerule doMobSpawning false
+> execute positioned 0 70 0 run locate biome minecraft:forest
+waitlog (The nearest minecraft:forest is at|Could not find a biome of type "minecraft:forest") 300
+capture MF The nearest minecraft:forest is at \[(-?\d+), (~|-?\d+), (-?\d+)\]
+> forceload add {MF1-48} {MF3-48} {MF1+47} {MF3+47}
+sleep 10
+> pbot spawn mb25 {MF1+40} 200 {MF3} minecraft:overworld spectator
+sleep 5
+> cdevtest natspawn {MF1} {MF3} creature calls=5000 keep
+waitlog verb=natspawn calls=\d+ mobs= 300
+> execute positioned {MF1} 64 {MF3} run kill @e[type=!minecraft:player,type=!minecraft:cow,type=!moremooblooms:moobloom,distance=..40]
+> cdevtest entities {MF1} 64 {MF3} 40 type=moremooblooms:moobloom nbt
+reject verb=natspawn type=minecraft:cow n=[1-9]
+expect verb=natspawn type=moremooblooms:moobloom n=[1-9]
+reject ^(?=.*verb=entities type=moremooblooms:moobloom )(?=.*Variant:\\\"moremooblooms:witherbloom)
+look three or more different `Variant` values among the listed mooblooms; if the forest has a pack rule (`kubejs/data/moremooblooms/moobloom_spawns`), pick a cow biome without one
+> execute positioned {MF1} 64 {MF3} run kill @e[type=!minecraft:player,distance=..60]
+> pbot remove mb25
+> forceload remove {MF1-48} {MF3-48} {MF1+47} {MF3+47}
+reject (\[cdevtest\] .*(done=0|error=)|Unknown (item|block|block type|entity)|Incorrect argument for command|Unknown or incomplete command|That position is not loaded|No player was found)
+
+@@section 4
+@@title S3b mooblooms, witherbloomSpawns off on a fresh world (r1205w)
+@@date 2026-12-04
+@@reviewed 2026-12-04
+@@jars creativeworldgen creativecommon creativedevtools
+@@sources feature_writeup/mooblooms.md
+@@prep difficulty=normal spawn-monsters=false spawn-animals=true spawn-npcs=false
+@@prep toml moremooblooms-common.toml spawning witherbloomSpawns false
+
+## SQ-MB-26 | witherbloomSpawns = false on a new world: no witherblooms in soul sand valleys
+@group B
+@commands fresh world booted with the switch off; soul sand valley located in the Nether; natspawn 5000 creature calls with keep
+@pass MB-92 off half: no `type=moremooblooms:moobloom` natspawn line, no moobloom listed
+@fails `witherbloom_spawns` pack still registered with the switch off (pack finder reads the config at world load)
+@jars creativeworldgen creativecommon
+@code development/creativeWorldgen/members/mooblooms/src/main/java/com/SaintAlfonzo/moremooblooms/spawn/MoobloomSpawns.java development/creativeWorldgen/members/mooblooms/src/main/java/com/SaintAlfonzo/moremooblooms/mixin/NaturalSpawnerMixin.java kubejs/data/moremooblooms/moobloom_spawns development/creativeWorldgen/members/mooblooms/src/main/resources/packs/moremooblooms/witherbloom_spawns
+@sources feature_writeup/mooblooms.md
+@reviewed 2026-12-04
+@from MB-92
+pace 0.5
+> gamerule doMobSpawning false
+> execute in minecraft:the_nether positioned 0 70 0 run locate biome minecraft:soul_sand_valley
+waitlog (The nearest minecraft:soul_sand_valley is at|Could not find a biome of type "minecraft:soul_sand_valley") 300
+capture MG The nearest minecraft:soul_sand_valley is at \[(-?\d+), (~|-?\d+), (-?\d+)\]
+> execute in minecraft:the_nether run forceload add {MG1-48} {MG3-48} {MG1+47} {MG3+47}
+sleep 10
+> pbot spawn mb26 {MG1+40} 200 {MG3} minecraft:the_nether spectator
+sleep 5
+> cdevtest natspawn {MG1} {MG3} creature calls=5000 keep dim=minecraft:the_nether
+waitlog verb=natspawn calls=\d+ mobs= 300
+> execute in minecraft:the_nether positioned {MG1} 64 {MG3} run kill @e[type=!minecraft:player,type=!moremooblooms:moobloom,distance=..40]
+> cdevtest entities {MG1} 64 {MG3} 40 type=moremooblooms:moobloom nbt dim=minecraft:the_nether
+reject verb=natspawn type=moremooblooms:moobloom n=[1-9]
+reject verb=entities type=moremooblooms:moobloom\b
+> execute in minecraft:the_nether positioned {MG1} 64 {MG3} run kill @e[type=!minecraft:player,distance=..60]
+> pbot remove mb26
+> execute in minecraft:the_nether run forceload remove {MG1-48} {MG3-48} {MG1+47} {MG3+47}
+reject (\[cdevtest\] .*(done=0|error=)|Unknown (item|block|block type|entity)|Incorrect argument for command|Unknown or incomplete command|That position is not loaded|No player was found)
+

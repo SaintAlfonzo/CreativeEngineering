@@ -1,0 +1,144 @@
+# Row writer C2 (fork F3), 2026-12-04: rows for never-run gear tuning tests (gear_tuning.md: GR-02 to GR-30).
+# Section 1: server (group A); section 2: capture client on the full pack (void world, each row builds its own floor
+# at y 100). GR-45 is SQ-GR-45 (r1201d/rows/OR1120.qb). Map: perf/runs/r1205w/C2_map.csv.
+
+@@section 1
+@@title SQ-GR felsic sword config and echo pickaxe mining (r1205 row writer C2)
+@@date 2026-12-04
+@@jars creativeequipment creativecommon creativedevtools
+@@sources feature_writeup/gear_tuning.md
+@@code kubejs/data/creativeequipment/kubejs/equipment/end_gear.js development/creativeCommon/src/main/resources/kubejs_startup/creativecommon/func/neoCraftHelper.js config/creativeequipment-common.toml
+@@reviewed 2026-12-04
+@@table
+
+## SQ-GR-52 | `[crafting.felsic_sword] hammerBlows = 6` applies after /reload; the echo pickaxe mines obsidian and ancient debris (GR-08, GR-04 mining half)
+@group A
+@commands edit `hammerBlows` 3 -> 6 in `config/creativeequipment-common.toml`, `/reload`, rdetail the felsic sword assembly, put it back; `/cdevtest break` obsidian and ancient debris with `creativeequipment:echo_pickaxe`
+@pass GR-08: `[NCH.cfg] CRAFTING.FELSIC_SWORD.blows overridden: default 3 -> 6` after the reload; the rdetail steps show 6 blows (LOOK). GR-04: both breaks drop the block (obsidian 1, ancient debris 1)
+@fails config: `R.cfg` in end_gear.js (key `blows` under `CRAFTING.FELSIC_SWORD`), CEQ config not reloaded (own watcher); mining: the echo tier (`tuneTools`, tier tags `minecraft:needs_diamond_tool` / netherite)
+@reviewed 2026-12-04
+@from GR-04 GR-08
+shell python3 -c "import re;p='config/creativeequipment-common.toml';s=open(p).read();s=re.sub(r'(\[crafting\.felsic_sword\][^\[]*?hammerBlows = )3',r'\g<1>6',s);open(p,'w').write(s)"
+sleep 4
+> reload
+waitlog NCH\.cfg.*CRAFTING\.FELSIC_SWORD\.blows overridden 60
+expect NCH\.cfg.*CRAFTING\.FELSIC_SWORD\.blows overridden: default 3 -> 6
+> cdevtest rdetail felsic_sword
+waitlog verb=rdetail .*done=1 30
+shell python3 -c "import re;p='config/creativeequipment-common.toml';s=open(p).read();s=re.sub(r'(\[crafting\.felsic_sword\][^\[]*?hammerBlows = )6',r'\g<1>3',s);open(p,'w').write(s)"
+> forceload add 4448 4000 4479 4031
+> setblock 4452 -60 4004 minecraft:obsidian
+> setblock 4454 -60 4004 minecraft:ancient_debris
+> cdevtest break 4452 -60 4004 held=creativeequipment:echo_pickaxe
+> cdevtest break 4454 -60 4004 held=creativeequipment:echo_pickaxe
+expect verb=break .*drops=\S*minecraft:obsidian:1
+expect verb=break .*drops=\S*minecraft:ancient_debris:1
+reject verb=\S+ .*done=0
+look rdetail of the felsic sword assembly: the hammering step repeats 6 times (or its blow count reads 6) before the value went back
+> forceload remove 4448 4000 4479 4031
+
+@@section 2
+@@title CQ-GR gear by hand: felsic and dragon armor stats, tooltips, echo tools in JEI, rocket takeoff and air brake (r1205 row writer C2)
+@@date 2026-12-04
+@@jars creativeequipment creativecommon creativedevtools
+@@sources feature_writeup/gear_tuning.md
+@@code kubejs/assets/creativeequipment/kubejs/tooltips.js development/creativeEquipment/src/main/java/com/SaintAlfonzo/creativeequipment/gear/AirBrakeHandler.java development/creativeEquipment/src/main/java/com/SaintAlfonzo/creativeequipment/CEQConfig.java config/dragonloot-common.toml
+@@reviewed 2026-12-04
+@@table
+
+## CQ-GR-47 | felsic set 24 armor with +4 toughness per piece, dragon set 36 armor and 18 toughness, bar past 20; felsic, air brake and anvil tooltips; echo tools in JEI (GR-02, GR-30, GR-04 JEI half)
+@group client
+@commands felsic set on (`/item replace`), `/attribute ... armor get`, tooltip of a felsic piece, HUD shot; dragon set on, armor and toughness get, HUD shot; tooltips of every felsic piece, the air brake, dragon scale and dragon anvil; JEI search `echo`
+@pass GR-02: felsic 24 armor, each piece's tooltip has "+4 Armor Toughness"; dragon 36 armor (cap 50), toughness 18; LOOK: the armor bar draws its extra row past 20. GR-30: every felsic piece "Capable of binding to dragon scale"; air brake "Slows horizontal and upward elytra flight, causes stalling at low speeds"; anvil "Unbreakable!"; the dragon scale's line (LOOK). GR-04: JEI lists Echo Pickaxe, Axe, Shovel, Hoe (LOOK: animated textures)
+@fails armor values: `config/dragonloot-common.toml` (F13), felsic tuning in `tuneTools`; tooltips: `kubejs/assets/creativeequipment/kubejs/tooltips.js`; bar: Detail Armor Bar
+@reviewed 2026-12-04
+@from GR-02 GR-04 GR-30
+do {"macro": "clean_shot"}
+> forceload add 4480 4000 4511 4031
+sleep 2
+> fill 4480 100 4000 4511 100 4031 minecraft:stone
+> fill 4480 101 4000 4511 104 4031 minecraft:air
+> tp @s 4490 101 4010
+> gamemode survival
+> item replace entity @s armor.head with felsic_gear:felsic_helmet
+> item replace entity @s armor.chest with felsic_gear:felsic_chestplate
+> item replace entity @s armor.legs with felsic_gear:felsic_leggings
+> item replace entity @s armor.feet with felsic_gear:felsic_boots
+do {"wait": 10}
+> attribute @s minecraft:generic.armor get
+expect CMD /attribute @s minecraft:generic\.armor get -> 24
+do {"tooltip_text": "felsic_gear:felsic_chestplate", "expect": "\\+4 Armor Toughness"}
+shot hud_felsic
+> item replace entity @s armor.head with dragonloot:dragon_helmet
+> item replace entity @s armor.chest with dragonloot:dragon_chestplate
+> item replace entity @s armor.legs with dragonloot:dragon_leggings
+> item replace entity @s armor.feet with dragonloot:dragon_boots
+do {"wait": 10}
+> attribute @s minecraft:generic.armor get
+> attribute @s minecraft:generic.armor_toughness get
+expect CMD /attribute @s minecraft:generic\.armor get -> 36
+expect CMD /attribute @s minecraft:generic\.armor_toughness get -> 18
+shot hud_dragon
+> gamemode creative
+> clear @s
+do {"tooltip_text": "felsic_gear:felsic_helmet", "expect": "Capable of binding to dragon scale"}
+do {"tooltip_text": "felsic_gear:felsic_leggings", "expect": "Capable of binding to dragon scale"}
+do {"tooltip_text": "felsic_gear:felsic_boots", "expect": "Capable of binding to dragon scale"}
+do {"tooltip_text": "felsic_gear:felsic_sword", "expect": "Capable of binding to dragon scale"}
+do {"tooltip_text": "felsic_gear:felsic_pickaxe", "expect": "Capable of binding to dragon scale"}
+do {"tooltip_text": "creativeequipment:air_brake", "expect": "Slows horizontal and upward elytra flight"}
+do {"tooltip_text": "dragonloot:dragon_anvil", "expect": "Unbreakable!"}
+do {"tooltip_text": "dragonloot:dragon_scale"}
+do {"wait": "jei"}
+do {"jei_search": "echo", "expect": "n [4-9]"}
+shot jei_echo
+do {"jei_search": ""}
+look hud_felsic / hud_dragon: armor icons, the dragon bar drawing past 20 (extra row); the dragon scale tooltip READ lines have its own line; jei_echo: Echo Pickaxe, Axe, Shovel, Hoe listed (animated in game)
+> fill 4480 100 4000 4511 104 4031 minecraft:air
+> forceload remove 4480 4000 4511 4031
+do {"macro": "clean_shot_end"}
+
+## CQ-GR-48 | rocket takeoff in the winged dragon chestplate from one glass block; the air brake slows a fast glide (GR-23, GR-24)
+@group client
+@commands creative, not flying, `dragonloot:upgraded_dragon_chestplate` on, on one glass block 6 above a 64 x 64 floor: use a firework (`FallFlying` read), glide 30 ticks; a second rocket, then hold use with the air brake for 40 ticks (`walk` with `use`, per-tick speeds); a plain 40-tick glide without the brake for comparison; back to the floor
+@pass GR-23: `data get entity @s FallFlying` reads 1 after the rocket (launch into gliding from a standstill). GR-24: during the brake hold hspeed falls tick by tick while the plain glide keeps it (LOOK at the READ move lines: braked bps at the end well under the plain glide's), no upward climb (dy <= 0 after the first ticks); stutter and the bow pose are the owner's look in a playtest
+@fails takeoff: Easy Elytra Takeoff and the chestplate's elytra flag (dragonloot upgraded chestplate); brake: `AirBrakeHandler` (use-tick hook, drag values in `CEQConfig` `[air_brake]`)
+@reviewed 2026-12-04
+@from GR-23 GR-24
+do {"macro": "clean_shot"}
+> forceload add 4512 4000 4575 4063
+sleep 2
+> fill 4512 100 4000 4575 100 4063 minecraft:stone
+> fill 4512 101 4000 4575 110 4063 minecraft:air
+> setblock 4544 106 4010 minecraft:glass
+> item replace entity @s armor.chest with dragonloot:upgraded_dragon_chestplate
+> item replace entity @s weapon.mainhand with minecraft:firework_rocket{Fireworks:{Flight:2b}} 4
+> item replace entity @s weapon.offhand with minecraft:air
+> tp @s 4544 107 4010 0 -20
+do {"fly": false}
+do {"wait": 10}
+do {"use": true}
+do {"wait": 10}
+> data get entity @s FallFlying
+expect CMD /data get entity @s FallFlying -> 1
+do {"wait": 30}
+do {"use": true}
+do {"wait": 10}
+> item replace entity @s weapon.mainhand with creativeequipment:air_brake
+do {"walk": 40, "keys": "forward use", "after": 0}
+do {"player_motion": true}
+> tp @s 4544 107 4010 0 -20
+> item replace entity @s weapon.mainhand with minecraft:firework_rocket{Fireworks:{Flight:2b}} 4
+do {"wait": 10}
+do {"use": true}
+do {"wait": 40}
+do {"use": true}
+do {"walk": 40, "keys": "forward", "after": 0}
+do {"player_motion": true}
+> tp @s 4544 101 4010
+do {"fly": true}
+> clear @s
+look compare the READ move lines: the 40 braked ticks lose hspeed steadily and do not climb; the plain 40-tick glide after the same two rockets keeps a higher bps at its end
+> fill 4512 100 4000 4575 110 4063 minecraft:air
+> forceload remove 4512 4000 4575 4063
+do {"macro": "clean_shot_end"}

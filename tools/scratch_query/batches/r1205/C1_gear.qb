@@ -1,0 +1,248 @@
+# Scratch run r1205w row writer C1 (2026-12-04): never-run client tests of gear, curios slots, backpack skins,
+# lunchboxes, potion buckets, cans and arrows. Not run. Void capture world; rows that build use their own 32 x 32 cell
+# (x 12000 + 32 n, z 12064). Map: perf/runs/r1205w/C1_map.csv.
+
+@@section 1
+@@title C1 gear, curios, containers and cans, client (r1205w)
+@@date 2026-12-04
+@@reviewed 2026-12-04
+@@jars creativecommon creativeequipment creativedelight creativebrewing creativedevtools
+
+## CQ-AR-02 | Arrow tooltips and the explosive arrow's shaft tag slot in JEI
+@group client
+@commands tooltips of the seeker, split and drill arrows; JEI recipes of the explosive arrow (fletching table, archery blueprint)
+@pass AR-18: one line each ("Homes in on entities", ...); AR-07: TNT + blaze rod (`#forge:arrow_shaft/blazing`) + fletching -> 4, the shaft slot shows the tag (cycling, tag tooltip)
+@fails the archery tooltip lines (Equipment lang / tooltip script); the fletching recipe category's tag ingredient
+@sources feature_writeup/archery.md
+@code development/creativeEquipment/src/main
+@from AR-07 AR-18
+do {"wait": "jei"}
+do {"tooltip_text": "nock_enough_arrows:seeker_arrow", "expect": "Homes in on entities"}
+do {"tooltip_text": "nock_enough_arrows:split_arrow"}
+do {"tooltip_text": "nock_enough_arrows:drill_arrow"}
+do {"screen": "jei_recipes:nock_enough_arrows:explosive_arrow"}
+shot explosive_arrow_recipes
+do {"hover": {"anchor": "gui", "x": 30, "y": 36}}
+shot explosive_arrow_shaft_hover
+do {"screen": "close"}
+look split and drill each print one behavior line under the name; the explosive arrow page shows TNT, the shaft slot as a tag (hover names `forge:arrow_shaft/blazing`), fletching, output 4 on both the fletching table and blueprint pages
+
+## CQ-BP-01 | Backpack skin (berry basket): held, inventory, dropped, item frame, placed, equip switch
+@group client
+@commands give a Sophisticated backpack with `{CESkin:"berry_good:sweet_berry_basket"}`; hold it, drop it, put it in an item frame, place it, pick it up; try the chest slot, shift-click and the Curios back slot with `[backpackSkins] allowEquip` false then true
+@pass BP-03: the basket shows held, in the inventory, dropped and in a frame; BP-04: placed it shows the basket with the basket's hitbox and the backpack's facing, picking it up keeps the skin, no upgrade / tank / display drawing; BP-05: switch off (default) refuses the chest slot, shift-click and the Curios slot, switch on accepts both and draws the basket on the back
+@fails BackpackSkinItemRendererMixin, BackpackSkinBakedModelMixin, BackpackSkinWornMixin, BackpackSkinEquipMixin (client list of creativeequipment.mixins.json); `[backpackSkins] allowEquip`
+@sources feature_writeup/backpack_skins.md
+@code development/creativeEquipment/src/main
+@from BP-03 BP-04 BP-05
+do {"macro": "clean_shot"}
+do {"look": {"from": "12004 103 12068", "at": "12004 101 12072"}}
+do {"wait": "chunks"}
+> forceload add 12000 12064 12015 12079
+> fill 12000 100 12064 12015 100 12079 minecraft:stone
+> fill 12000 101 12064 12015 106 12079 minecraft:air
+> item replace entity @s hotbar.0 with sophisticatedbackpacks:backpack{CESkin:"berry_good:sweet_berry_basket"}
+do {"slot": 0}
+shot skin_held
+> summon item 12006 101 12070 {Item:{id:"sophisticatedbackpacks:backpack",Count:1b,tag:{CESkin:"berry_good:sweet_berry_basket"}},PickupDelay:32767}
+> setblock 12008 102 12072 minecraft:stone
+> summon item_frame 12008 102 12071 {Facing:2b,Item:{id:"sophisticatedbackpacks:backpack",Count:1b,tag:{CESkin:"berry_good:sweet_berry_basket"}}}
+do {"look": {"from": "12007 102.6 12066", "at": "12007 101.5 12070"}}
+shot skin_dropped_and_frame
+do {"look": {"from": "12004 103 12068", "at": "12004 101.5 12072"}}
+do {"use": "block"}
+> cdevtest state 12004 101 12072
+> cdevtest be 12004 101 12072
+do {"look": {"from": "12004 102.2 12069", "at": "12004 101.4 12072"}}
+shot skin_placed
+do {"screen": "inventory"}
+do {"click_slot": 36, "shift": true}
+do {"slot_item": 6}
+shot skin_inventory_equip_off
+do {"screen": "close"}
+> kill @e[type=item,x=12000,y=95,z=12064,dx=16,dy=12,dz=16]
+> kill @e[type=item_frame,x=12000,y=95,z=12064,dx=16,dy=12,dz=16]
+do {"macro": "clean_shot_end"}
+look the basket in the held, dropped, framed and placed shots (no backpack model, no upgrade or tank drawing); the be line keeps CESkin; with allowEquip false (default) the shift-click leaves the chest slot (slot_item 6) empty. Hand half: pick the placed one up (skin kept), the Curios back slot, and allowEquip = true (Equipment toml) then worn in third person
+
+## CQ-CS-08 | Curios slots: Hands, Face, Feet with icons and names; one slot line per item; Cob Pipe goes to Face; masks drawn
+@group client
+@commands open the Curios screen; tooltips of a stepstool, a hockey mask, the Falconry Glove and the Cob Pipe; `/curios list`; right-click the Cob Pipe with an empty Face slot; wear the hockey mask in Face, third person
+@pass CS-01 / CS-05 / CS-07: Hands, Face (helmet icon) and Feet (boots icon) slots named "Hands", "Face", "Feet", no raw `curios.identifier` key; only stepstools go in Feet; `/curios list` shows feet from the pack; CS-08: one gold "Slot: ..." line each (Feet; Face, Head; Hands; the pipe's slots), never two; CS-09: the Cob Pipe line reads Face, Head (no Mouth), right-click puts it in Face; CS-10: the hockey mask in Face drawn on the head in third person, hidden with the render button off; a Botania cosmetic mask and the Cob Pipe in Face drawn too
+@fails CuriosSlots (slot registration, icons), `curios.identifier.*` lang; curiostags.js; the slot-line dedupe (TT-40)
+@sources feature_writeup/curios_slots.md
+@code development/creativeCommon/src/main kubejs/server_scripts/tags/curiostags.js
+@from CS-01 CS-05 CS-07 CS-08 CS-09 CS-10
+do {"macro": "clean_shot"}
+do {"tooltip_text": "creativeequipment:red_stepstool", "expect": "Feet"}
+do {"tooltip_text": "simplehats:hockeymask", "expect": "Face"}
+do {"tooltip_text": "alexsmobs:falconry_glove", "expect": "Hands"}
+do {"tooltip_text": "creativedelight:cob_pipe", "expect": "Face, Head"}
+do {"tooltip_text": "creativedelight:cob_pipe", "reject": "Mouth"}
+do {"tooltip_text": "simplehats:hockeymask", "reject": "curios\\.identifier"}
+> curios list @s
+> item replace entity @s hotbar.0 with creativedelight:cob_pipe
+do {"slot": 0}
+do {"use": "item"}
+do {"held": true}
+> curios list @s
+> clear @s
+> item replace entity @s hotbar.0 with simplehats:hockeymask
+do {"use": "item"}
+do {"held": true}
+> curios list @s
+do {"look": {"yaw": 0, "pitch": 0}}
+do {"press": "key.inventory"}
+do {"wait": 10}
+shot inventory_curios
+do {"screen": "close"}
+do {"macro": "clean_shot_end"}
+look each item prints one gold "Slot:" line (count them in the READ lines; two lines = FAIL); after the pipe use the hand is empty and the curios list shows it in face; Curios screen names and icons (Hands, Face helmet icon, Feet boots icon) and the third-person mask by hand (F5), with the render toggle off hidden; stepstool-only Feet by hand
+
+## CQ-CORN-02 | Cob Pipe: craft, slot order Face then head, armor head slot, drawn on the head
+@group client
+@commands JEI recipes of the Cob Pipe; right-click it with no helmet (Face empty), then Face full, then with a helmet and Face full; shift-click it in the inventory
+@pass CORN-06: Corncob + stick crafts it; no helmet -> Face slot; Face full -> head; helmet and Face full -> a Curios Head slot if any; the armor head slot by hand and shift-click; drawn on the head from the head slot and from Face / Head curios (3D), flat in the GUI
+@fails the Cob Pipe item's use (equip order) and its curio renderer
+@sources feature_writeup/corn_delight.md
+@code development/creativeDelight/src/main
+@from CORN-06
+do {"wait": "jei"}
+do {"screen": "jei_recipes:creativedelight:cob_pipe"}
+shot cob_pipe_recipe
+do {"screen": "close"}
+> clear @s
+> item replace entity @s hotbar.0 with creativedelight:cob_pipe 3
+do {"slot": 0}
+do {"use": "item"}
+> curios list @s
+do {"use": "item"}
+> data get entity @s Inventory[{Slot:103b}].id
+expect "creativedelight:cob_pipe"
+> clear @s
+> item replace entity @s armor.head with minecraft:iron_helmet
+> item replace entity @s hotbar.0 with creativedelight:cob_pipe 2
+do {"use": "item"}
+> curios list @s
+look first use: pipe in Face (curios list); second use: armor head slot holds the pipe; with a helmet worn and Face full the third use goes to a Curios Head slot if one exists, else stays in hand. Drawn on the head (F5) and flat in the GUI by hand
+
+## CQ-PB-01 | Potion buckets: tint, tooltips, JEI recipes and no noise
+@group client
+@commands give each bucket with swiftness, a blank bucket, a strong regeneration lingering bucket; tooltips; JEI recipes of Arrow of Poison, the potion bucket; uses of it; recipes of Arrow of Awkward and Water Potion Bucket
+@pass PB-01: light-blue liquid, untinted body, a blank bucket's liquid white (shot); PB-02: "Regeneration II (0:22)" in blue, a blank bucket gray "No Effects"; PB-20: Arrow of Poison has crafting, Bottling Machine and Spout recipes; the bucket crafting, Spout, Bottling Machine; uses drain and Item Drain; PB-21: Arrow of Awkward and Water Potion Bucket no recipe, Swiftness bucket recipes still there; the `potion bottling done (N recipes)` count
+@fails PotionBucketItem colors (item color handler), the potion bottling recipe generator's filter
+@sources feature_writeup/potion_buckets.md
+@code development/creativeBrewing/src/main
+@from PB-01 PB-02 PB-20 PB-21
+do {"macro": "clean_shot"}
+do {"wait": "jei"}
+do {"tooltip_text": "creativebrewing:lingering_potion_bucket{Potion:\"minecraft:strong_regeneration\"}", "expect": "Regeneration II \\(0:22\\)"}
+do {"tooltip_text": "creativebrewing:potion_bucket", "expect": "No Effects"}
+> item replace entity @s hotbar.0 with creativebrewing:potion_bucket{Potion:"minecraft:swiftness"}
+> item replace entity @s hotbar.1 with creativebrewing:splash_potion_bucket{Potion:"minecraft:swiftness"}
+> item replace entity @s hotbar.2 with creativebrewing:lingering_potion_bucket{Potion:"minecraft:swiftness"}
+> item replace entity @s hotbar.3 with creativebrewing:potion_bucket
+do {"screen": "inventory"}
+shot buckets_hotbar
+do {"screen": "jei_recipes:minecraft:tipped_arrow{Potion:\"minecraft:poison\"}"}
+shot arrow_of_poison
+do {"screen": "jei_recipes:creativebrewing:potion_bucket{Potion:\"minecraft:swiftness\"}"}
+shot bucket_recipes
+do {"screen": "jei_uses:creativebrewing:potion_bucket{Potion:\"minecraft:swiftness\"}"}
+shot bucket_uses
+do {"screen": "close"}
+shell grep -oE "potion bottling done \([0-9]+ recipes\)" logs/latest.log | tail -1; true
+do {"macro": "clean_shot_end"}
+look buckets_hotbar: light-blue liquid, body untinted, the blank one white; arrow_of_poison has crafting, Bottling Machine and Spout pages; bucket recipes crafting, Spout, Bottling Machine; uses drain and Item Drain. PB-21 Arrow of Awkward / Water Potion Bucket: R on them by hand shows no recipe (the driver's jei_recipes takes no potion NBT check); note the bottling count
+
+## CQ-CN-01 | Canned goods: generated can in JEI and one serving; repack in the mod list; golem colors and behavior
+@group client
+@commands JEI recipes of canned beef stew; eat one serving; `cdevtest reg item ^canned_goods:`; dye a canned golem each color, relog; golem near mushrooms, hurt, lightning
+@pass CN-01: the can's canning recipe shows; one serving gives the stew's food value and `Servings: x / y` drops by one; CN-07: no `CannedGoods-*.jar` in mods/, the mod list shows "Canned Goods (Creative Delight)" nested in CD, the `canned_goods:` items and 202 generated cans; CN-04 / CN-09: each of the 16 dyes shows, color kept after relog; the golem breaks mushrooms, hurt sound, drops on death, reacts to lightning
+@fails the cannedgoods member (nested jar), generated can recipes, CannedGolem entity (decompiled upstream)
+@sources feature_writeup/cans.md
+@code development/creativeDelight/members/cannedgoods
+@from CN-01 CN-04 CN-07 CN-09
+do {"wait": "jei"}
+shell ls mods/ | grep -c "^CannedGoods-"; true
+> cdevtest reg item ^canned_goods:
+> cdevtest reg item ^creativedelight:canned_\w+$
+do {"screen": "jei_recipes:creativedelight:canned_beef_stew"}
+shot canned_stew_recipe
+do {"screen": "close"}
+do {"tooltip_text": "creativedelight:canned_beef_stew", "expect": "Servings"}
+> clear @s
+> gamemode survival
+> effect give @s minecraft:hunger 3 100 true
+do {"wait": 80}
+> item replace entity @s weapon.mainhand with creativedelight:canned_beef_stew
+do {"eat": true}
+do {"tooltip_text": "held", "expect": "Servings"}
+> gamemode creative
+look the shell count is 0; the creativedelight canned_ reg n is near 202; after one serving the held can's Servings line is one lower than the given can's (READ lines). Golem colors, relog and upstream behavior (CN-04, CN-09) by hand: they need a live golem, dyes and a relog
+
+## CQ-LB-02 | Lunchboxes: names, slot counts, tooltips, skins, dye, soap; camera bags unchanged
+@group client
+@commands JEI search "lunchbox"; tooltips; open each box (5 / 9 / 14 / 18 slots); berry basket skin; red then blue dye, soap; camera bag tooltips and looks
+@pass LB-01: Lunchbag, Copper Lunchbox, Iron Lunchbox, Netherite Lunchbox, screen titles match, 5 / 9 / 14 / 18 slots (18 two rows of 9); LB-02: `Food slots: 5` / `9` / `14` / `18`; LB-08: basket look in hand, inventory, dropped; LB-09: red base, outline and latches unchanged, red + blue mixes like leather, tooltip "Dyed", basket-skinned + dye no result; LB-11: soap takes the dye off, keeps the skin, again -> own look, an undyed unskinned box + soap no result, contents kept; LB-13: iron and netherite camera bags keep Spice of Life's textures; LB-15 (screen half; item handler half is SQ-PS15-13): the Copper Lunchbox screen refuses a pumpkin pie and a stick by shift-click, takes cooked beef
+@fails LunchboxItems (slots, names), the lunchbox dye / soap / skin recipes, the item color handler
+@sources feature_writeup/lunchboxes.md
+@code development/creativeDelight/src/main
+@from LB-01 LB-02 LB-08 LB-09 LB-11 LB-13 LB-15
+do {"macro": "clean_shot"}
+do {"wait": "jei"}
+do {"jei_search": "lunchbox"}
+do {"tooltip_text": "solapplepie:lunchbag", "expect": "Food slots: 5"}
+do {"tooltip_text": "solapplepie:lunchbox", "expect": "Food slots: 9"}
+do {"tooltip_text": "solapplepie:golden_lunchbox", "expect": "Food slots: 14"}
+do {"tooltip_text": "creativedelight:netherite_lunchbox", "expect": "Food slots: 18"}
+do {"tooltip_text": "solapplepie:lunchbox", "expect": "0: Copper Lunchbox"}
+do {"tooltip_text": "solapplepie:golden_lunchbox", "expect": "0: Iron Lunchbox"}
+> item replace entity @s hotbar.0 with solapplepie:lunchbag
+> item replace entity @s hotbar.1 with solapplepie:lunchbox
+> item replace entity @s hotbar.2 with solapplepie:golden_lunchbox
+> item replace entity @s hotbar.3 with creativedelight:netherite_lunchbox
+> item replace entity @s hotbar.4 with exposureextras:iron_camera_bag
+> item replace entity @s hotbar.5 with exposureextras:netherite_camera_bag
+do {"slot": 0}
+do {"use": "item"}
+do {"wait": 10}
+do {"screen_info": true}
+shot lunchbag_screen
+do {"screen": "close"}
+> item replace entity @s inventory.0 with minecraft:pumpkin_pie
+> item replace entity @s inventory.1 with minecraft:stick
+> item replace entity @s inventory.2 with minecraft:cooked_beef
+do {"slot": 1}
+do {"use": "item"}
+do {"wait": 10}
+do {"click_slot": 9, "shift": true}
+do {"click_slot": 10, "shift": true}
+do {"click_slot": 11, "shift": true}
+do {"slot_item": 0, "expect": "minecraft:cooked_beef"}
+shot copper_lunchbox_food_only
+do {"screen": "close"}
+do {"slot": 3}
+do {"use": "item"}
+do {"wait": 10}
+do {"screen_info": true}
+shot netherite_lunchbox_screen
+do {"screen": "close"}
+do {"screen": "inventory"}
+shot lunchboxes_and_camera_bags
+do {"screen": "close"}
+do {"screen": "jei_uses:solapplepie:lunchbox"}
+shot lunchbox_uses
+do {"screen": "close"}
+do {"macro": "clean_shot_end"}
+look screen titles match the names, 5 and 18 (two rows of 9) slots; the four looks (paper, copper, iron, netherite) and the old camera bag textures in the inventory shot; lunchbox_uses shows the dye, soap and basket recipes. The dye / soap / skin results (LB-08, LB-09, LB-11) crafted by hand
+
+## CQ-LB-03 | Seagulls never take a lunchbox
+@group client
+@commands stand on a beach with lunchboxes holding food and one Bread; drop a lunchbox near seagulls
+@pass LB-12: gulls take the Bread, never a box; a dropped lunchbox is ignored (MT-26)
+@fails the seagull steal filter (Alex's Mobs seagull target item) and the lunchbox tag exclusion
+@sources feature_writeup/lunchboxes.md
+@code development/creativeDelight/src/main
+@from LB-12
+@draft the steal needs a survival player and a seagull AI pick over minutes; a server row with a pbot bot holding the items (`pbot inv set`) and summoned `alexsmobs:seagull` can check it: write it from a first run's pbot inv replies

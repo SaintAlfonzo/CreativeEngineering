@@ -1,0 +1,125 @@
+# Scratch run r1205, row writer S2 (2026-12-04): Creative Labels sticky notes, server halves (feature_writeup/sticky_notes.md
+# SN-04 to SN-27). The /cltest probe (tools/creative_labels_test/server_probe.js, copied by qrun as a *_probe.js) built its
+# hosts at fixed spots near the origin (x -2 to 190, y -61 to -54, z -4 to 12) when it passed on 2026-10-21; these rows rerun
+# it on the current jar. SQ-SN-06 has its own area at x 60256. perf/runs/r1205w/S2_map.csv maps test ids to rows.
+
+@@section 1
+@@title S2 Creative Labels sticky notes, server halves (r1205)
+@@date 2026-12-04
+@@jars creativelabels
+@@sources feature_writeup/sticky_notes.md feature_writeup/testing/creative_labels_scratch_2026-10-21.txt
+@@code development/creativeLabels/src tools/creative_labels_test/server_probe.js
+
+## SQ-SN-02 | Note spots on stairs, slabs and posts; floor direction; notes or label per face (cltest place)
+@group A
+@commands `/cltest place`: fake-player clicks on every face of 3 stair states, 3 slab states and 7 post blocks, the floor direction pair and the notes-or-label face
+@pass `[cltest] PASS SN-04` 3 times, `SN-05` 3 times, `SN-06` 7 times, `SN-08 floor direction`, `SN-09 notes or label`; no FAIL of those ids (SN-04, SN-05, SN-06, SN-08, SN-09 server halves)
+@fails a spot count off: `Spots.fit` per host class (headless `SpotsTest`); no PASS lines at all: the probe was not installed (qrun probe copy) or `creativelabels` ids changed
+@reviewed 2026-12-04
+@from SN-04 SN-05 SN-06 SN-08 SN-09
+pace 0.3
+> forceload add -16 -16 191 31
+sleep 3
+> cltest place
+waitlog \[cltest\] DONE place: 60
+count \[cltest\] PASS SN-04 == 3
+count \[cltest\] PASS SN-05 == 3
+count \[cltest\] PASS SN-06 == 7
+expect \[cltest\] PASS SN-08 floor direction
+expect \[cltest\] PASS SN-09 notes or label
+reject \[cltest\] FAIL (SN-0[4-9]|ERR)
+look other ids in the place group (SN-01 to -03, -07, -22) are not this row's; read their lines only as context
+reject (\[cdevtest\] .*(done=0|error=)|Unknown (item|block|block type|entity)|Incorrect argument for command|Unknown or incomplete command|That position is not loaded|No player was found)
+
+## SQ-SN-03 | Dye on a placed note: only that note, one dye, mix like leather, specials refuse (cltest actions)
+@group A
+@commands `/cltest actions`
+@pass `[cltest] PASS SN-11 dye placed`; no FAIL of SN-11 (SN-11 server half)
+@fails `FacePaperInteractions` dye path, `NoteColors` mixing (headless color test)
+@reviewed 2026-12-04
+@from SN-11
+pace 0.3
+> forceload add -16 -16 191 31
+sleep 3
+> cltest actions
+waitlog \[cltest\] DONE actions: 60
+expect \[cltest\] PASS SN-11 dye placed
+reject \[cltest\] FAIL (SN-11|ERR)
+reject (\[cdevtest\] .*(done=0|error=)|Unknown (item|block|block type|entity)|Incorrect argument for command|Unknown or incomplete command|That position is not loaded|No player was found)
+
+## SQ-SN-04 | Host mined or blown up: notes drop with data, labels blank, none lost (cltest host)
+@group A
+@commands `/cltest host`: a stone host with five notes and a label mined; TNT beside a papered wall that survives and one that does not
+@pass `[cltest] PASS SN-18 host mined`, `PASS SN-19 explosion, host survives`, `PASS SN-19 explosion, host destroyed`; no FAIL of SN-18 or SN-19 (server halves)
+@fails `FacePaperBlock.updateShape` host check, blast resistance of `face_paper`, label drop without data
+@reviewed 2026-12-04
+@from SN-18 SN-19
+pace 0.3
+> forceload add -16 -16 191 31
+sleep 3
+> cltest host
+waitlog \[cltest\] DONE host: 60
+expect \[cltest\] PASS SN-18 host mined
+expect \[cltest\] PASS SN-19 explosion, host survives
+expect \[cltest\] PASS SN-19 explosion, host destroyed
+reject \[cltest\] FAIL (SN-1[89]|ERR)
+reject (\[cdevtest\] .*(done=0|error=)|Unknown (item|block|block type|entity)|Incorrect argument for command|Unknown or incomplete command|That position is not loaded|No player was found)
+
+## SQ-SN-05 | Grid crafting: dye 12 notes, gunpowder makes creeper notes, eraser blanks and stays (cltest items)
+@group A
+@commands `/cltest items`: real recipe manager and crafting menu
+@pass `[cltest] PASS SN-26 color in the grid`, `PASS SN-26 special + dye gives nothing`, `PASS SN-27 eraser in the grid`; no FAIL of SN-26 or SN-27 (server halves)
+@fails the note recipes (`NoteDyeRecipe`, eraser remainder), FastWorkbench path (`FastBenchResultMixin`)
+@reviewed 2026-12-04
+@from SN-26 SN-27
+pace 0.3
+> forceload add -16 -16 191 31
+sleep 3
+> cltest items
+waitlog \[cltest\] DONE items: 60
+expect \[cltest\] PASS SN-26 color in the grid
+expect \[cltest\] PASS SN-26 special \+ dye gives nothing
+expect \[cltest\] PASS SN-27 eraser in the grid
+reject \[cltest\] FAIL (SN-2[67]|ERR)
+reject (\[cdevtest\] .*(done=0|error=)|Unknown (item|block|block type|entity)|Incorrect argument for command|Unknown or incomplete command|That position is not loaded|No player was found)
+
+## SQ-SN-06 | Punches, arrows and TNT shrapnel on a papered block pop nothing
+@group A
+@commands three notes on a stone wall's north face (`/cdevtest use` with sticky notes); a bot punches the host; three arrows fly into the papered face; the bot leaves and a TNT goes off 7 blocks north
+@pass the `face_paper` cell still holds its notes (`/cdevtest be`), the host is still stone, no `creativelabels:sticky_note` item near the wall (SN-20)
+@fails a note dropped: the host's `updateShape` sees a change it should not, or `face_paper` took damage (3.2 says none)
+@reviewed 2026-12-04
+@from SN-20
+pace 0.3
+> gamerule doMobSpawning false
+> forceload add 60256 52000 60287 52031
+sleep 1
+> fill 60260 -60 52010 60262 -58 52010 minecraft:stone
+> cdevtest use 60261 -59 52010 held=creativelabels:sticky_note face=north
+> cdevtest use 60261 -59 52010 held=creativelabels:sticky_note face=north
+> cdevtest use 60261 -59 52010 held=creativelabels:sticky_note face=north
+> cdevtest state 60261 -59 52009
+expect verb=state pos=60261,-59,52009 state="?creativelabels:face_paper.* be=creativelabels:face_paper
+> pbot spawn snp 60261.5 -60 52005.5 minecraft:overworld survival
+sleep 5
+> clear snp
+> pbot pickup snp off
+> pbot punch snp 60261 -59 52010 north
+> pbot punch snp 60261 -58 52010 north
+> pbot remove snp
+> summon minecraft:arrow 60261.5 -58.6 52004.5 {Motion:[0.0,0.0,2.0],pickup:0b}
+> summon minecraft:arrow 60261.3 -58.4 52004.5 {Motion:[0.0,0.0,2.0],pickup:0b}
+> summon minecraft:arrow 60261.7 -58.5 52004.5 {Motion:[0.0,0.0,2.0],pickup:0b}
+sleep 2
+> summon minecraft:tnt 60261.5 -59 52002.5 {Fuse:1}
+sleep 3
+> cdevtest state 60261 -59 52010
+expect verb=state pos=60261,-59,52010 state=minecraft:stone\b
+> cdevtest be 60261 -59 52009
+expect verb=be be=creativelabels:face_paper nbt=.*Kind:\\"notes\\"
+> cdevtest items 60261 -59 52009 8
+reject verb=items .*creativelabels:sticky_note
+> fill 60256 -60 52000 60287 -55 52031 minecraft:air
+> fill 60256 -61 52000 60287 -61 52031 minecraft:grass_block
+> kill @e[type=arrow,x=60256,y=-64,z=52000,dx=31,dy=20,dz=31]
+reject (\[cdevtest\] .*(done=0|error=)|Unknown (item|block|block type|entity)|Incorrect argument for command|Unknown or incomplete command|That position is not loaded|No player was found)

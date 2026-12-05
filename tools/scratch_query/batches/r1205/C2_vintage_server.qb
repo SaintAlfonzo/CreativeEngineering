@@ -1,0 +1,100 @@
+# Row writer C2 (fork F6), 2026-12-04: server rows for vintage_delight.md and vinery.md tests the side split marked
+# client but a scratch server can check (fake-player use, block ticks). One group A boot (superflat, floor top y -61);
+# each row has its own 32 x 32 area. perf/runs/r1205w/C2_map.csv maps test ids to rows. Not run.
+
+@@section 1
+@@title C2 Vintage and Vinery play checks on a server (r1205)
+@@date 2026-12-04
+@@reviewed 2026-12-04
+@@jars creativedelight creativebrewing creativedevtools
+@@sources feature_writeup/vintage_delight.md feature_writeup/vinery.md
+@@table
+
+## SQ-VTD-01 | Cucumber right-click harvest: 1 to 2 cucumbers, back to age 5; a hoe over an area (VTD-02)
+@group A
+@commands fake player right-clicks a ripe cucumber (age 7) with an empty hand, then an unripe one (age 4); an iron hoe used on the middle of a 3 x 3 of ripe cucumbers; drops and ages read
+@pass ripe: 1 or 2 cucumbers (no seeds), age 5; unripe: unchanged at age 4; hoe: LOOK at the 3 x 3 ages and drops (the test asks to note what each plant does) and whether Quark's replant line fired (age 0 instead of 5 means a generic replant took it)
+@fails age 0 after the click: Quark's right-click harvest ran before the crop's own use (Creative Delight replant rules); no drop: `CucumberCropBlock` use path
+@from VTD-02
+@code development/creativeDelight/members/vintage/src/main/java/net/ribs/vintagedelight/block development/creativeDelight/src/main/resources/data/creativedelight
+pace 0.3
+> forceload add 9600 9600 9631 9631
+sleep 1
+> fill 9600 -61 9600 9631 -61 9631 minecraft:farmland[moisture=7]
+> setblock 9603 -60 9603 vintagedelight:cucumber_crop[age=7]
+> cdevtest use 9603 -60 9603 face=up stand=9603,-60,9605
+> cdevtest state 9603 -60 9603
+expect verb=state pos=9603,-60,9603 state="?vintagedelight:cucumber_crop\[age=5\]
+> cdevtest items 9603 -60 9603 3
+expect verb=items items=vintagedelight:cucumber:[12]\b
+reject verb=items items=.*cucumber_seeds
+> setblock 9607 -60 9603 vintagedelight:cucumber_crop[age=4]
+> cdevtest use 9607 -60 9603 face=up stand=9607,-60,9605
+> cdevtest state 9607 -60 9603
+expect verb=state pos=9607,-60,9603 state="?vintagedelight:cucumber_crop\[age=4\]
+> fill 9610 -60 9610 9612 -60 9612 vintagedelight:cucumber_crop[age=7]
+> cdevtest use 9611 -60 9611 held=minecraft:iron_hoe face=up stand=9611,-60,9614
+> cdevtest ages 9610 -60 9610 9612 -60 9612 vintagedelight:cucumber_crop
+> cdevtest items 9611 -60 9611 4
+look hoe area: the ages histogram and the drops; note per plant (all to 5, only the middle one, or none)
+> fill 9600 -60 9600 9631 -55 9631 minecraft:air
+> forceload remove 9600 9600 9631 9631
+
+## SQ-VTD-02 | Cheese mold: 4 curds -> a wheel after the tick -> taken out; slices from the wheel (VTD-13)
+@group A
+@commands place a cheese mold; fake player uses 4 cheese curds on it; run its scheduled tick; empty-hand use; the wheel's recipes
+@pass level 1 to 4 after the four curds; `blocktick` turns level 4 into 5; the empty-hand use drops one cheese wheel and the mold is back at 0; `makes vintagedelight:cheese_slice` finds at least one recipe from the wheel
+@fails no level change: `CheeseMoldBlock.use` (curds item id); level 4 stays: no tick scheduled; no slice recipe: the cutting recipe was removed by a food rule
+@from VTD-13
+@code development/creativeDelight/members/vintage/src/main/java/net/ribs/vintagedelight/block development/creativeDelight/members/vintage/src/main/resources/data/vintagedelight/recipes
+pace 0.3
+> forceload add 9632 9600 9663 9631
+sleep 1
+> setblock 9640 -60 9610 vintagedelight:cheese_mold
+> cdevtest use 9640 -60 9610 held=vintagedelight:cheese_curds face=up stand=9640,-60,9612
+> cdevtest use 9640 -60 9610 held=vintagedelight:cheese_curds face=up stand=9640,-60,9612
+> cdevtest use 9640 -60 9610 held=vintagedelight:cheese_curds face=up stand=9640,-60,9612
+> cdevtest use 9640 -60 9610 held=vintagedelight:cheese_curds face=up stand=9640,-60,9612
+> cdevtest state 9640 -60 9610
+expect verb=state pos=9640,-60,9610 state="?vintagedelight:cheese_mold\[[^\]]*level=4
+> cdevtest blocktick 9640 -60 9610
+expect verb=blocktick done=1
+> cdevtest state 9640 -60 9610
+expect verb=state pos=9640,-60,9610 state="?vintagedelight:cheese_mold\[[^\]]*level=5
+> cdevtest use 9640 -60 9610 face=up stand=9640,-60,9612
+> cdevtest items 9640 -60 9610 3
+expect verb=items items=vintagedelight:cheese_wheel:1\b
+> cdevtest state 9640 -60 9610
+expect verb=state pos=9640,-60,9610 state="?vintagedelight:cheese_mold\[[^\]]*level=0
+> cdevtest makes vintagedelight:cheese_slice
+expect verb=makes item=vintagedelight:cheese_slice n=[1-9]
+expect verb=makes id=\S+ result=vintagedelight:cheese_slice
+> fill 9632 -60 9600 9663 -55 9631 minecraft:air
+> forceload remove 9632 9600 9663 9631
+
+## SQ-VN-03 | Grapevine stem: ripe right-click drops 3 to 4 grapes, back to stage 2; shears drop the seed, no wear (VN-10)
+@group A
+@commands a red grapevine stem at age 4 on dirt: empty-hand use; a second stem at age 1: shears use (fake player holds shears with Damage 0); drops, states and the shears' damage read
+@pass ripe: 3 or 4 red grapes, state age=2; shears on the age 1 stem: one red grape seed, the stem age 0, the shears still Damage 0
+@fails grapes 2 to 3: `StemBlock.dropGrapes` bonus; seeds lost or shears worn: `PaleStemBlock.useItemOn` shears branch
+@from VN-10
+@code development/creativeBrewing/members/vinery/src/main/java/net/satisfy/vinery/core/block/StemBlock.java development/creativeBrewing/members/vinery/src/main/java/net/satisfy/vinery/core/block/PaleStemBlock.java
+pace 0.3
+> forceload add 9664 9600 9695 9631
+sleep 1
+> fill 9664 -61 9600 9695 -61 9631 minecraft:dirt
+> cdevtest place 9670 -60 9610 vinery:grapevine_stem[age=4,grape=red] flags=18
+> cdevtest use 9670 -60 9610 face=north stand=9670,-60,9608
+> cdevtest items 9670 -60 9610 3
+expect verb=items items=vinery:red_grape:[34]\b
+> cdevtest state 9670 -60 9610
+expect verb=state pos=9670,-60,9610 state="?vinery:grapevine_stem\[[^\]]*age=2
+> cdevtest place 9676 -60 9610 vinery:grapevine_stem[age=1,grape=red] flags=18
+> cdevtest use 9676 -60 9610 held=minecraft:shears{Damage:0} face=north stand=9676,-60,9608
+expect verb=use main=minecraft:shears\*1\{Damage:0\}
+> cdevtest items 9676 -60 9610 3
+expect verb=items items=vinery:red_grape_seeds:1\b
+> cdevtest state 9676 -60 9610
+expect verb=state pos=9676,-60,9610 state="?vinery:grapevine_stem\[[^\]]*age=0
+> fill 9664 -60 9600 9695 -55 9631 minecraft:air
+> forceload remove 9664 9600 9695 9631

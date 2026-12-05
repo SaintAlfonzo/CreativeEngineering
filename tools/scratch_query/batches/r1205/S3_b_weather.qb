@@ -1,0 +1,1175 @@
+# Scratch run r1205w row writer S3 (2026-12-04): weather.md server halves of WE-03 to WE-11, WE-21 to WE-23, WE-27
+# to WE-29, WE-31 (season types: rain, snow and ice by biome and sub-season). Not run. A normal world (group B):
+# each row locates its biome from its own origin, clears a 16 x 16 column to open sky, lays a stone platform and
+# puts a Hearth and Harvest trough on it. The trough fills from rain only where `Level.isRainingAt` is true (4 mB a
+# second; the season hook `isRainingAtHook` decides), and snow layers land on the platform only where the seasonal
+# temperature snows. Each sub-season: set it, warp 1200 ticks with a bot on the platform (random chunk ticks need a
+# player), read the trough and count snow; the reads are echoed as `say` marks the checks anchor on. Ice rows keep
+# a second 16 x 16 of open water beside the platform with a stone line in it (ice forms only at an edge).
+# Map: perf/runs/r1205w/S3_map.csv.
+
+@@section 1
+@@title S3b weather by biome and sub-season, server halves (r1205w)
+@@date 2026-12-04
+@@reviewed 2026-12-04
+@@jars creativecalendar creativedelight creativecommon creativedevtools
+@@sources feature_writeup/weather.md
+@@code development/creativeCalendar/src/main/java/com/SaintAlfonzo/creativecalendar/mixin/SeasonHooksTypesMixin.java development/creativeCalendar/src/main/java/com/SaintAlfonzo/creativecalendar/mixin/SeasonBiomeConfigMixin.java development/creativeCalendar/src/main/java/com/SaintAlfonzo/creativecalendar/seasons kubejs/generation_scripts/worldgen/season_types.json kubejs/data/creativecalendar/kubejs/sereneseasons/seasontags.js
+@@prep difficulty=peaceful spawn-monsters=false spawn-animals=false spawn-npcs=false
+
+## SQ-WE-05 | Eroded badlands stay dry in Early and Mid Spring (arid)
+@group B
+@commands eroded badlands located from 0 0; trough and platform; EARLY_SPRING and MID_SPRING, rain on
+@pass WE-03: the trough stays empty and no snow lands in both sub-seasons (marks `tank empty`, `snow 0`)
+@fails `season_types.json` arid list (eroded_badlands), `SeasonBiomeConfigMixin` / `isRainingAtHook`
+@jars creativecalendar creativedelight
+@code development/creativeCalendar/src/main/java/com/SaintAlfonzo/creativecalendar/mixin/SeasonHooksTypesMixin.java development/creativeCalendar/src/main/java/com/SaintAlfonzo/creativecalendar/mixin/SeasonBiomeConfigMixin.java development/creativeCalendar/src/main/java/com/SaintAlfonzo/creativecalendar/seasons kubejs/generation_scripts/worldgen/season_types.json kubejs/data/creativecalendar/kubejs/sereneseasons/seasontags.js
+@sources feature_writeup/weather.md
+@reviewed 2026-12-04
+@from WE-03
+pace 0.5
+> gamerule doMobSpawning false
+> gamerule doWeatherCycle false
+> gamerule doDaylightCycle false
+> execute positioned 0 70 0 run locate biome minecraft:eroded_badlands
+waitlog (The nearest minecraft:eroded_badlands is at|Could not find a biome of type "minecraft:eroded_badlands") 240
+capture QA is at \[(-?\d+), (~|-?\d+), (-?\d+)\]
+> forceload add {QA1-8} {QA3-8} {QA1+8} {QA3+8}
+sleep 8
+> fill {QA1-7} 71 {QA3-7} {QA1+8} 130 {QA3+8} minecraft:air
+> fill {QA1-7} 70 {QA3-7} {QA1+8} 70 {QA3+8} minecraft:stone
+> setblock {QA1} 71 {QA3} hearthandharvest:trough
+> cdevtest state {QA1} 71 {QA3}
+expect verb=state pos=\S+ state="?hearthandharvest:trough
+> pbot spawn we05 {QA1+6} 71 {QA3+6} minecraft:overworld creative
+sleep 3
+> weather rain 1000000
+# EARLY_SPRING
+> season set EARLY_SPRING
+> setblock {QA1} 71 {QA3} minecraft:air
+> setblock {QA1} 71 {QA3} hearthandharvest:trough
+> fill {QA1-7} 71 {QA3-7} {QA1+8} 71 {QA3+8} minecraft:air replace minecraft:snow
+> cdevtest tickwarp 1200
+waitlog verb=tickwarp end=done 300
+> cdevtest tank {QA1} 71 {QA3}
+capture TEASPA verb=tank tanks=\d+ fluids=0:(\S+)
+> say SQ-WE-05 EARLY_SPRING tank {TEASPA}
+> cdevtest count {QA1-7} 71 {QA3-7} {QA1+8} 71 {QA3+8} minecraft:snow
+capture SEASPA verb=count block=minecraft:snow n=(\d+)
+> say SQ-WE-05 EARLY_SPRING snow {SEASPA}
+# MID_SPRING
+> season set MID_SPRING
+> setblock {QA1} 71 {QA3} minecraft:air
+> setblock {QA1} 71 {QA3} hearthandharvest:trough
+> fill {QA1-7} 71 {QA3-7} {QA1+8} 71 {QA3+8} minecraft:air replace minecraft:snow
+> cdevtest tickwarp 1200
+waitlog verb=tickwarp end=done 300
+> cdevtest tank {QA1} 71 {QA3}
+capture TMISPA verb=tank tanks=\d+ fluids=0:(\S+)
+> say SQ-WE-05 MID_SPRING tank {TMISPA}
+> cdevtest count {QA1-7} 71 {QA3-7} {QA1+8} 71 {QA3+8} minecraft:snow
+capture SMISPA verb=count block=minecraft:snow n=(\d+)
+> say SQ-WE-05 MID_SPRING snow {SMISPA}
+expect \] SQ-WE-05 EARLY_SPRING tank empty/\d+$
+expect \] SQ-WE-05 EARLY_SPRING snow 0$
+expect \] SQ-WE-05 MID_SPRING tank empty/\d+$
+expect \] SQ-WE-05 MID_SPRING snow 0$
+> pbot remove we05
+> weather clear 1000000
+> forceload remove {QA1-8} {QA3-8} {QA1+8} {QA3+8}
+reject (\[cdevtest\] .*(done=0|error=)|Unknown (item|block|block type|entity)|Incorrect argument for command|Unknown or incomplete command|That position is not loaded|No player was found|Invalid season)
+
+## SQ-WE-06 | Savanna rains only in Late Winter and Early Spring (dry type)
+@group B
+@commands savanna located from 0 0; LATE_WINTER, EARLY_SPRING, EARLY_WINTER, MID_SPRING, MID_SUMMER
+@pass WE-04: water in the trough in LATE_WINTER and EARLY_SPRING; empty in EARLY_WINTER, MID_SPRING, MID_SUMMER; never snow
+@fails `season_types.json` dry list, `SeasonTypes` wet window, `isRainingAtHook`
+@jars creativecalendar creativedelight
+@code development/creativeCalendar/src/main/java/com/SaintAlfonzo/creativecalendar/mixin/SeasonHooksTypesMixin.java development/creativeCalendar/src/main/java/com/SaintAlfonzo/creativecalendar/mixin/SeasonBiomeConfigMixin.java development/creativeCalendar/src/main/java/com/SaintAlfonzo/creativecalendar/seasons kubejs/generation_scripts/worldgen/season_types.json kubejs/data/creativecalendar/kubejs/sereneseasons/seasontags.js
+@sources feature_writeup/weather.md
+@reviewed 2026-12-04
+@from WE-04
+pace 0.5
+> gamerule doMobSpawning false
+> gamerule doWeatherCycle false
+> gamerule doDaylightCycle false
+> execute positioned 0 70 0 run locate biome minecraft:savanna
+waitlog (The nearest minecraft:savanna is at|Could not find a biome of type "minecraft:savanna") 240
+capture QB is at \[(-?\d+), (~|-?\d+), (-?\d+)\]
+> forceload add {QB1-8} {QB3-8} {QB1+8} {QB3+8}
+sleep 8
+> fill {QB1-7} 71 {QB3-7} {QB1+8} 130 {QB3+8} minecraft:air
+> fill {QB1-7} 70 {QB3-7} {QB1+8} 70 {QB3+8} minecraft:stone
+> setblock {QB1} 71 {QB3} hearthandharvest:trough
+> cdevtest state {QB1} 71 {QB3}
+expect verb=state pos=\S+ state="?hearthandharvest:trough
+> pbot spawn we06 {QB1+6} 71 {QB3+6} minecraft:overworld creative
+sleep 3
+> weather rain 1000000
+# LATE_WINTER
+> season set LATE_WINTER
+> setblock {QB1} 71 {QB3} minecraft:air
+> setblock {QB1} 71 {QB3} hearthandharvest:trough
+> fill {QB1-7} 71 {QB3-7} {QB1+8} 71 {QB3+8} minecraft:air replace minecraft:snow
+> cdevtest tickwarp 1200
+waitlog verb=tickwarp end=done 300
+> cdevtest tank {QB1} 71 {QB3}
+capture TLAWIB verb=tank tanks=\d+ fluids=0:(\S+)
+> say SQ-WE-06 LATE_WINTER tank {TLAWIB}
+> cdevtest count {QB1-7} 71 {QB3-7} {QB1+8} 71 {QB3+8} minecraft:snow
+capture SLAWIB verb=count block=minecraft:snow n=(\d+)
+> say SQ-WE-06 LATE_WINTER snow {SLAWIB}
+# EARLY_SPRING
+> season set EARLY_SPRING
+> setblock {QB1} 71 {QB3} minecraft:air
+> setblock {QB1} 71 {QB3} hearthandharvest:trough
+> fill {QB1-7} 71 {QB3-7} {QB1+8} 71 {QB3+8} minecraft:air replace minecraft:snow
+> cdevtest tickwarp 1200
+waitlog verb=tickwarp end=done 300
+> cdevtest tank {QB1} 71 {QB3}
+capture TEASPB verb=tank tanks=\d+ fluids=0:(\S+)
+> say SQ-WE-06 EARLY_SPRING tank {TEASPB}
+> cdevtest count {QB1-7} 71 {QB3-7} {QB1+8} 71 {QB3+8} minecraft:snow
+capture SEASPB verb=count block=minecraft:snow n=(\d+)
+> say SQ-WE-06 EARLY_SPRING snow {SEASPB}
+# EARLY_WINTER
+> season set EARLY_WINTER
+> setblock {QB1} 71 {QB3} minecraft:air
+> setblock {QB1} 71 {QB3} hearthandharvest:trough
+> fill {QB1-7} 71 {QB3-7} {QB1+8} 71 {QB3+8} minecraft:air replace minecraft:snow
+> cdevtest tickwarp 1200
+waitlog verb=tickwarp end=done 300
+> cdevtest tank {QB1} 71 {QB3}
+capture TEAWIB verb=tank tanks=\d+ fluids=0:(\S+)
+> say SQ-WE-06 EARLY_WINTER tank {TEAWIB}
+> cdevtest count {QB1-7} 71 {QB3-7} {QB1+8} 71 {QB3+8} minecraft:snow
+capture SEAWIB verb=count block=minecraft:snow n=(\d+)
+> say SQ-WE-06 EARLY_WINTER snow {SEAWIB}
+# MID_SPRING
+> season set MID_SPRING
+> setblock {QB1} 71 {QB3} minecraft:air
+> setblock {QB1} 71 {QB3} hearthandharvest:trough
+> fill {QB1-7} 71 {QB3-7} {QB1+8} 71 {QB3+8} minecraft:air replace minecraft:snow
+> cdevtest tickwarp 1200
+waitlog verb=tickwarp end=done 300
+> cdevtest tank {QB1} 71 {QB3}
+capture TMISPB verb=tank tanks=\d+ fluids=0:(\S+)
+> say SQ-WE-06 MID_SPRING tank {TMISPB}
+> cdevtest count {QB1-7} 71 {QB3-7} {QB1+8} 71 {QB3+8} minecraft:snow
+capture SMISPB verb=count block=minecraft:snow n=(\d+)
+> say SQ-WE-06 MID_SPRING snow {SMISPB}
+# MID_SUMMER
+> season set MID_SUMMER
+> setblock {QB1} 71 {QB3} minecraft:air
+> setblock {QB1} 71 {QB3} hearthandharvest:trough
+> fill {QB1-7} 71 {QB3-7} {QB1+8} 71 {QB3+8} minecraft:air replace minecraft:snow
+> cdevtest tickwarp 1200
+waitlog verb=tickwarp end=done 300
+> cdevtest tank {QB1} 71 {QB3}
+capture TMISUB verb=tank tanks=\d+ fluids=0:(\S+)
+> say SQ-WE-06 MID_SUMMER tank {TMISUB}
+> cdevtest count {QB1-7} 71 {QB3-7} {QB1+8} 71 {QB3+8} minecraft:snow
+capture SMISUB verb=count block=minecraft:snow n=(\d+)
+> say SQ-WE-06 MID_SUMMER snow {SMISUB}
+expect \] SQ-WE-06 LATE_WINTER tank minecraft:water\*\d+/\d+$
+expect \] SQ-WE-06 LATE_WINTER snow 0$
+expect \] SQ-WE-06 EARLY_SPRING tank minecraft:water\*\d+/\d+$
+expect \] SQ-WE-06 EARLY_SPRING snow 0$
+expect \] SQ-WE-06 EARLY_WINTER tank empty/\d+$
+expect \] SQ-WE-06 EARLY_WINTER snow 0$
+expect \] SQ-WE-06 MID_SPRING tank empty/\d+$
+expect \] SQ-WE-06 MID_SPRING snow 0$
+expect \] SQ-WE-06 MID_SUMMER tank empty/\d+$
+expect \] SQ-WE-06 MID_SUMMER snow 0$
+> pbot remove we06
+> weather clear 1000000
+> forceload remove {QB1-8} {QB3-8} {QB1+8} {QB3+8}
+reject (\[cdevtest\] .*(done=0|error=)|Unknown (item|block|block type|entity)|Incorrect argument for command|Unknown or incomplete command|That position is not loaded|No player was found|Invalid season)
+
+## SQ-WE-07 | Jungle rains in summer except Late Summer and Early Autumn (tropical Mid Dry)
+@group B
+@commands jungle located from 0 0; EARLY_SUMMER, MID_SUMMER, LATE_SUMMER, EARLY_AUTUMN
+@pass WE-05: water in EARLY_SUMMER and MID_SUMMER; empty in LATE_SUMMER and EARLY_AUTUMN; never snow
+@fails Serene Seasons tropical split (`usesTropicalSeasons`), `SeasonBiomeConfigMixin`, the jungle's tropical tag
+@jars creativecalendar creativedelight
+@code development/creativeCalendar/src/main/java/com/SaintAlfonzo/creativecalendar/mixin/SeasonHooksTypesMixin.java development/creativeCalendar/src/main/java/com/SaintAlfonzo/creativecalendar/mixin/SeasonBiomeConfigMixin.java development/creativeCalendar/src/main/java/com/SaintAlfonzo/creativecalendar/seasons kubejs/generation_scripts/worldgen/season_types.json kubejs/data/creativecalendar/kubejs/sereneseasons/seasontags.js
+@sources feature_writeup/weather.md
+@reviewed 2026-12-04
+@from WE-05
+pace 0.5
+> gamerule doMobSpawning false
+> gamerule doWeatherCycle false
+> gamerule doDaylightCycle false
+> execute positioned 0 70 0 run locate biome minecraft:jungle
+waitlog (The nearest minecraft:jungle is at|Could not find a biome of type "minecraft:jungle") 240
+capture QC is at \[(-?\d+), (~|-?\d+), (-?\d+)\]
+> forceload add {QC1-8} {QC3-8} {QC1+8} {QC3+8}
+sleep 8
+> fill {QC1-7} 71 {QC3-7} {QC1+8} 130 {QC3+8} minecraft:air
+> fill {QC1-7} 70 {QC3-7} {QC1+8} 70 {QC3+8} minecraft:stone
+> setblock {QC1} 71 {QC3} hearthandharvest:trough
+> cdevtest state {QC1} 71 {QC3}
+expect verb=state pos=\S+ state="?hearthandharvest:trough
+> pbot spawn we07 {QC1+6} 71 {QC3+6} minecraft:overworld creative
+sleep 3
+> weather rain 1000000
+# EARLY_SUMMER
+> season set EARLY_SUMMER
+> setblock {QC1} 71 {QC3} minecraft:air
+> setblock {QC1} 71 {QC3} hearthandharvest:trough
+> fill {QC1-7} 71 {QC3-7} {QC1+8} 71 {QC3+8} minecraft:air replace minecraft:snow
+> cdevtest tickwarp 1200
+waitlog verb=tickwarp end=done 300
+> cdevtest tank {QC1} 71 {QC3}
+capture TEASUC verb=tank tanks=\d+ fluids=0:(\S+)
+> say SQ-WE-07 EARLY_SUMMER tank {TEASUC}
+> cdevtest count {QC1-7} 71 {QC3-7} {QC1+8} 71 {QC3+8} minecraft:snow
+capture SEASUC verb=count block=minecraft:snow n=(\d+)
+> say SQ-WE-07 EARLY_SUMMER snow {SEASUC}
+# MID_SUMMER
+> season set MID_SUMMER
+> setblock {QC1} 71 {QC3} minecraft:air
+> setblock {QC1} 71 {QC3} hearthandharvest:trough
+> fill {QC1-7} 71 {QC3-7} {QC1+8} 71 {QC3+8} minecraft:air replace minecraft:snow
+> cdevtest tickwarp 1200
+waitlog verb=tickwarp end=done 300
+> cdevtest tank {QC1} 71 {QC3}
+capture TMISUC verb=tank tanks=\d+ fluids=0:(\S+)
+> say SQ-WE-07 MID_SUMMER tank {TMISUC}
+> cdevtest count {QC1-7} 71 {QC3-7} {QC1+8} 71 {QC3+8} minecraft:snow
+capture SMISUC verb=count block=minecraft:snow n=(\d+)
+> say SQ-WE-07 MID_SUMMER snow {SMISUC}
+# LATE_SUMMER
+> season set LATE_SUMMER
+> setblock {QC1} 71 {QC3} minecraft:air
+> setblock {QC1} 71 {QC3} hearthandharvest:trough
+> fill {QC1-7} 71 {QC3-7} {QC1+8} 71 {QC3+8} minecraft:air replace minecraft:snow
+> cdevtest tickwarp 1200
+waitlog verb=tickwarp end=done 300
+> cdevtest tank {QC1} 71 {QC3}
+capture TLASUC verb=tank tanks=\d+ fluids=0:(\S+)
+> say SQ-WE-07 LATE_SUMMER tank {TLASUC}
+> cdevtest count {QC1-7} 71 {QC3-7} {QC1+8} 71 {QC3+8} minecraft:snow
+capture SLASUC verb=count block=minecraft:snow n=(\d+)
+> say SQ-WE-07 LATE_SUMMER snow {SLASUC}
+# EARLY_AUTUMN
+> season set EARLY_AUTUMN
+> setblock {QC1} 71 {QC3} minecraft:air
+> setblock {QC1} 71 {QC3} hearthandharvest:trough
+> fill {QC1-7} 71 {QC3-7} {QC1+8} 71 {QC3+8} minecraft:air replace minecraft:snow
+> cdevtest tickwarp 1200
+waitlog verb=tickwarp end=done 300
+> cdevtest tank {QC1} 71 {QC3}
+capture TEAAUC verb=tank tanks=\d+ fluids=0:(\S+)
+> say SQ-WE-07 EARLY_AUTUMN tank {TEAAUC}
+> cdevtest count {QC1-7} 71 {QC3-7} {QC1+8} 71 {QC3+8} minecraft:snow
+capture SEAAUC verb=count block=minecraft:snow n=(\d+)
+> say SQ-WE-07 EARLY_AUTUMN snow {SEAAUC}
+expect \] SQ-WE-07 EARLY_SUMMER tank minecraft:water\*\d+/\d+$
+expect \] SQ-WE-07 EARLY_SUMMER snow 0$
+expect \] SQ-WE-07 MID_SUMMER tank minecraft:water\*\d+/\d+$
+expect \] SQ-WE-07 MID_SUMMER snow 0$
+expect \] SQ-WE-07 LATE_SUMMER tank empty/\d+$
+expect \] SQ-WE-07 LATE_SUMMER snow 0$
+expect \] SQ-WE-07 EARLY_AUTUMN tank empty/\d+$
+expect \] SQ-WE-07 EARLY_AUTUMN snow 0$
+> pbot remove we07
+> weather clear 1000000
+> forceload remove {QC1-8} {QC3-8} {QC1+8} {QC3+8}
+reject (\[cdevtest\] .*(done=0|error=)|Unknown (item|block|block type|entity)|Incorrect argument for command|Unknown or incomplete command|That position is not loaded|No player was found|Invalid season)
+
+## SQ-WE-08 | Snowy plains snow in Mid Summer and the layers stay (frozen)
+@group B
+@commands snowy plains located from 0 0; MID_SUMMER twice (the layers are read after a second warp without clearing)
+@pass WE-06: MID_SUMMER snow above 0, trough empty; LOOK the `layers kept` count is not below the first
+@fails `season_types.json` frozen list, `SeasonHooksTypesMixin` frozen skip, Serene Seasons melting
+@jars creativecalendar creativedelight
+@code development/creativeCalendar/src/main/java/com/SaintAlfonzo/creativecalendar/mixin/SeasonHooksTypesMixin.java development/creativeCalendar/src/main/java/com/SaintAlfonzo/creativecalendar/mixin/SeasonBiomeConfigMixin.java development/creativeCalendar/src/main/java/com/SaintAlfonzo/creativecalendar/seasons kubejs/generation_scripts/worldgen/season_types.json kubejs/data/creativecalendar/kubejs/sereneseasons/seasontags.js
+@sources feature_writeup/weather.md
+@reviewed 2026-12-04
+@from WE-06
+pace 0.5
+> gamerule doMobSpawning false
+> gamerule doWeatherCycle false
+> gamerule doDaylightCycle false
+> execute positioned 0 70 0 run locate biome minecraft:snowy_plains
+waitlog (The nearest minecraft:snowy_plains is at|Could not find a biome of type "minecraft:snowy_plains") 240
+capture QD is at \[(-?\d+), (~|-?\d+), (-?\d+)\]
+> forceload add {QD1-8} {QD3-8} {QD1+8} {QD3+8}
+sleep 8
+> fill {QD1-7} 71 {QD3-7} {QD1+8} 130 {QD3+8} minecraft:air
+> fill {QD1-7} 70 {QD3-7} {QD1+8} 70 {QD3+8} minecraft:stone
+> setblock {QD1} 71 {QD3} hearthandharvest:trough
+> cdevtest state {QD1} 71 {QD3}
+expect verb=state pos=\S+ state="?hearthandharvest:trough
+> pbot spawn we08 {QD1+6} 71 {QD3+6} minecraft:overworld creative
+sleep 3
+> weather rain 1000000
+# MID_SUMMER
+> season set MID_SUMMER
+> setblock {QD1} 71 {QD3} minecraft:air
+> setblock {QD1} 71 {QD3} hearthandharvest:trough
+> fill {QD1-7} 71 {QD3-7} {QD1+8} 71 {QD3+8} minecraft:air replace minecraft:snow
+> cdevtest tickwarp 1200
+waitlog verb=tickwarp end=done 300
+> cdevtest tank {QD1} 71 {QD3}
+capture TMISUD verb=tank tanks=\d+ fluids=0:(\S+)
+> say SQ-WE-08 MID_SUMMER tank {TMISUD}
+> cdevtest count {QD1-7} 71 {QD3-7} {QD1+8} 71 {QD3+8} minecraft:snow
+capture SMISUD verb=count block=minecraft:snow n=(\d+)
+> say SQ-WE-08 MID_SUMMER snow {SMISUD}
+> cdevtest tickwarp 1200
+waitlog verb=tickwarp end=done 300
+> cdevtest count {QD1-7} 71 {QD3-7} {QD1+8} 71 {QD3+8} minecraft:snow
+capture KQD verb=count block=minecraft:snow n=(\d+)
+> say SQ-WE-08 layers kept {KQD}
+expect \] SQ-WE-08 MID_SUMMER tank empty/\d+$
+expect \] SQ-WE-08 MID_SUMMER snow [1-9]\d*$
+> pbot remove we08
+> weather clear 1000000
+> forceload remove {QD1-8} {QD3-8} {QD1+8} {QD3+8}
+look `SQ-WE-08 layers kept N` is at least the `MID_SUMMER snow` count (no melt in a frozen biome in summer)
+reject (\[cdevtest\] .*(done=0|error=)|Unknown (item|block|block type|entity)|Incorrect argument for command|Unknown or incomplete command|That position is not loaded|No player was found|Invalid season)
+
+## SQ-WE-09 | Plains rain in summer, snow in winter (temperate unchanged)
+@group B
+@commands plains located from 0 0; MID_SUMMER, MID_WINTER
+@pass WE-07: MID_SUMMER water and no snow; MID_WINTER snow above 0 and the trough empty
+@fails temperate path unchanged: Serene Seasons temperature, `applySnowRules` below the snow line
+@jars creativecalendar creativedelight
+@code development/creativeCalendar/src/main/java/com/SaintAlfonzo/creativecalendar/mixin/SeasonHooksTypesMixin.java development/creativeCalendar/src/main/java/com/SaintAlfonzo/creativecalendar/mixin/SeasonBiomeConfigMixin.java development/creativeCalendar/src/main/java/com/SaintAlfonzo/creativecalendar/seasons kubejs/generation_scripts/worldgen/season_types.json kubejs/data/creativecalendar/kubejs/sereneseasons/seasontags.js
+@sources feature_writeup/weather.md
+@reviewed 2026-12-04
+@from WE-07
+pace 0.5
+> gamerule doMobSpawning false
+> gamerule doWeatherCycle false
+> gamerule doDaylightCycle false
+> execute positioned 0 70 0 run locate biome minecraft:plains
+waitlog (The nearest minecraft:plains is at|Could not find a biome of type "minecraft:plains") 240
+capture QE is at \[(-?\d+), (~|-?\d+), (-?\d+)\]
+> forceload add {QE1-8} {QE3-8} {QE1+8} {QE3+8}
+sleep 8
+> fill {QE1-7} 71 {QE3-7} {QE1+8} 130 {QE3+8} minecraft:air
+> fill {QE1-7} 70 {QE3-7} {QE1+8} 70 {QE3+8} minecraft:stone
+> setblock {QE1} 71 {QE3} hearthandharvest:trough
+> cdevtest state {QE1} 71 {QE3}
+expect verb=state pos=\S+ state="?hearthandharvest:trough
+> pbot spawn we09 {QE1+6} 71 {QE3+6} minecraft:overworld creative
+sleep 3
+> weather rain 1000000
+# MID_SUMMER
+> season set MID_SUMMER
+> setblock {QE1} 71 {QE3} minecraft:air
+> setblock {QE1} 71 {QE3} hearthandharvest:trough
+> fill {QE1-7} 71 {QE3-7} {QE1+8} 71 {QE3+8} minecraft:air replace minecraft:snow
+> cdevtest tickwarp 1200
+waitlog verb=tickwarp end=done 300
+> cdevtest tank {QE1} 71 {QE3}
+capture TMISUE verb=tank tanks=\d+ fluids=0:(\S+)
+> say SQ-WE-09 MID_SUMMER tank {TMISUE}
+> cdevtest count {QE1-7} 71 {QE3-7} {QE1+8} 71 {QE3+8} minecraft:snow
+capture SMISUE verb=count block=minecraft:snow n=(\d+)
+> say SQ-WE-09 MID_SUMMER snow {SMISUE}
+# MID_WINTER
+> season set MID_WINTER
+> setblock {QE1} 71 {QE3} minecraft:air
+> setblock {QE1} 71 {QE3} hearthandharvest:trough
+> fill {QE1-7} 71 {QE3-7} {QE1+8} 71 {QE3+8} minecraft:air replace minecraft:snow
+> cdevtest tickwarp 1200
+waitlog verb=tickwarp end=done 300
+> cdevtest tank {QE1} 71 {QE3}
+capture TMIWIE verb=tank tanks=\d+ fluids=0:(\S+)
+> say SQ-WE-09 MID_WINTER tank {TMIWIE}
+> cdevtest count {QE1-7} 71 {QE3-7} {QE1+8} 71 {QE3+8} minecraft:snow
+capture SMIWIE verb=count block=minecraft:snow n=(\d+)
+> say SQ-WE-09 MID_WINTER snow {SMIWIE}
+expect \] SQ-WE-09 MID_SUMMER tank minecraft:water\*\d+/\d+$
+expect \] SQ-WE-09 MID_SUMMER snow 0$
+expect \] SQ-WE-09 MID_WINTER tank empty/\d+$
+expect \] SQ-WE-09 MID_WINTER snow [1-9]\d*$
+> pbot remove we09
+> weather clear 1000000
+> forceload remove {QE1-8} {QE3-8} {QE1+8} {QE3+8}
+reject (\[cdevtest\] .*(done=0|error=)|Unknown (item|block|block type|entity)|Incorrect argument for command|Unknown or incomplete command|That position is not loaded|No player was found|Invalid season)
+
+## SQ-WE-10 | A warm river in a desert: no rain or snow over the water in winter (adaptive column)
+@group B
+@commands `terralith:warm_river` located from 0 0 (6.2 found it in a desert), the platform over the water; MID_WINTER, EARLY_WINTER
+@pass WE-08: trough empty and no snow in both; LOOK the `verb=state` biome and that the land around is desert
+@fails `adaptive` list (rivers), CEConfig `[seasons] adaptiveRadius`, the river-to-land swap in `SeasonHooksTypesMixin`
+@jars creativecalendar creativedelight
+@code development/creativeCalendar/src/main/java/com/SaintAlfonzo/creativecalendar/mixin/SeasonHooksTypesMixin.java development/creativeCalendar/src/main/java/com/SaintAlfonzo/creativecalendar/mixin/SeasonBiomeConfigMixin.java development/creativeCalendar/src/main/java/com/SaintAlfonzo/creativecalendar/seasons kubejs/generation_scripts/worldgen/season_types.json kubejs/data/creativecalendar/kubejs/sereneseasons/seasontags.js
+@sources feature_writeup/weather.md
+@reviewed 2026-12-04
+@from WE-08
+pace 0.5
+> gamerule doMobSpawning false
+> gamerule doWeatherCycle false
+> gamerule doDaylightCycle false
+> execute positioned 0 70 0 run locate biome terralith:warm_river
+waitlog (The nearest terralith:warm_river is at|Could not find a biome of type "terralith:warm_river") 240
+capture QF is at \[(-?\d+), (~|-?\d+), (-?\d+)\]
+> forceload add {QF1-8} {QF3-8} {QF1+8} {QF3+8}
+sleep 8
+> fill {QF1-7} 71 {QF3-7} {QF1+8} 130 {QF3+8} minecraft:air
+> fill {QF1-7} 70 {QF3-7} {QF1+8} 70 {QF3+8} minecraft:stone
+> setblock {QF1} 71 {QF3} hearthandharvest:trough
+> cdevtest state {QF1} 71 {QF3}
+expect verb=state pos=\S+ state="?hearthandharvest:trough
+> pbot spawn we10 {QF1+6} 71 {QF3+6} minecraft:overworld creative
+sleep 3
+> weather rain 1000000
+# MID_WINTER
+> season set MID_WINTER
+> setblock {QF1} 71 {QF3} minecraft:air
+> setblock {QF1} 71 {QF3} hearthandharvest:trough
+> fill {QF1-7} 71 {QF3-7} {QF1+8} 71 {QF3+8} minecraft:air replace minecraft:snow
+> cdevtest tickwarp 1200
+waitlog verb=tickwarp end=done 300
+> cdevtest tank {QF1} 71 {QF3}
+capture TMIWIF verb=tank tanks=\d+ fluids=0:(\S+)
+> say SQ-WE-10 MID_WINTER tank {TMIWIF}
+> cdevtest count {QF1-7} 71 {QF3-7} {QF1+8} 71 {QF3+8} minecraft:snow
+capture SMIWIF verb=count block=minecraft:snow n=(\d+)
+> say SQ-WE-10 MID_WINTER snow {SMIWIF}
+# EARLY_WINTER
+> season set EARLY_WINTER
+> setblock {QF1} 71 {QF3} minecraft:air
+> setblock {QF1} 71 {QF3} hearthandharvest:trough
+> fill {QF1-7} 71 {QF3-7} {QF1+8} 71 {QF3+8} minecraft:air replace minecraft:snow
+> cdevtest tickwarp 1200
+waitlog verb=tickwarp end=done 300
+> cdevtest tank {QF1} 71 {QF3}
+capture TEAWIF verb=tank tanks=\d+ fluids=0:(\S+)
+> say SQ-WE-10 EARLY_WINTER tank {TEAWIF}
+> cdevtest count {QF1-7} 71 {QF3-7} {QF1+8} 71 {QF3+8} minecraft:snow
+capture SEAWIF verb=count block=minecraft:snow n=(\d+)
+> say SQ-WE-10 EARLY_WINTER snow {SEAWIF}
+expect \] SQ-WE-10 MID_WINTER tank empty/\d+$
+expect \] SQ-WE-10 MID_WINTER snow 0$
+expect \] SQ-WE-10 EARLY_WINTER tank empty/\d+$
+expect \] SQ-WE-10 EARLY_WINTER snow 0$
+> pbot remove we10
+> weather clear 1000000
+> forceload remove {QF1-8} {QF3-8} {QF1+8} {QF3+8}
+look the land next to the located warm river is desert (`/locate biome minecraft:desert` from the same point lands within about 32 blocks); if it is not, the row tested another land type
+reject (\[cdevtest\] .*(done=0|error=)|Unknown (item|block|block type|entity)|Incorrect argument for command|Unknown or incomplete command|That position is not loaded|No player was found|Invalid season)
+
+## SQ-WE-11 | A river through a jungle rains in winter, no snow
+@group B
+@commands jungle located from 4000 0, then `minecraft:river` located from the jungle hit; MID_WINTER
+@pass WE-09: water in the trough, snow 0; LOOK that the river runs through jungle
+@fails `adaptive` list, adaptive radius, the river-to-land swap
+@jars creativecalendar creativedelight
+@code development/creativeCalendar/src/main/java/com/SaintAlfonzo/creativecalendar/mixin/SeasonHooksTypesMixin.java development/creativeCalendar/src/main/java/com/SaintAlfonzo/creativecalendar/mixin/SeasonBiomeConfigMixin.java development/creativeCalendar/src/main/java/com/SaintAlfonzo/creativecalendar/seasons kubejs/generation_scripts/worldgen/season_types.json kubejs/data/creativecalendar/kubejs/sereneseasons/seasontags.js
+@sources feature_writeup/weather.md
+@reviewed 2026-12-04
+@from WE-09
+pace 0.5
+> gamerule doMobSpawning false
+> gamerule doWeatherCycle false
+> gamerule doDaylightCycle false
+> execute positioned 4000 70 0 run locate biome minecraft:river
+waitlog (The nearest minecraft:river is at|Could not find a biome of type "minecraft:river") 240
+capture QG is at \[(-?\d+), (~|-?\d+), (-?\d+)\]
+> forceload add {QG1-8} {QG3-8} {QG1+8} {QG3+8}
+sleep 8
+> fill {QG1-7} 71 {QG3-7} {QG1+8} 130 {QG3+8} minecraft:air
+> fill {QG1-7} 70 {QG3-7} {QG1+8} 70 {QG3+8} minecraft:stone
+> setblock {QG1} 71 {QG3} hearthandharvest:trough
+> cdevtest state {QG1} 71 {QG3}
+expect verb=state pos=\S+ state="?hearthandharvest:trough
+> pbot spawn we11 {QG1+6} 71 {QG3+6} minecraft:overworld creative
+sleep 3
+> weather rain 1000000
+# MID_WINTER
+> season set MID_WINTER
+> setblock {QG1} 71 {QG3} minecraft:air
+> setblock {QG1} 71 {QG3} hearthandharvest:trough
+> fill {QG1-7} 71 {QG3-7} {QG1+8} 71 {QG3+8} minecraft:air replace minecraft:snow
+> cdevtest tickwarp 1200
+waitlog verb=tickwarp end=done 300
+> cdevtest tank {QG1} 71 {QG3}
+capture TMIWIG verb=tank tanks=\d+ fluids=0:(\S+)
+> say SQ-WE-11 MID_WINTER tank {TMIWIG}
+> cdevtest count {QG1-7} 71 {QG3-7} {QG1+8} 71 {QG3+8} minecraft:snow
+capture SMIWIG verb=count block=minecraft:snow n=(\d+)
+> say SQ-WE-11 MID_WINTER snow {SMIWIG}
+expect \] SQ-WE-11 MID_WINTER tank minecraft:water\*\d+/\d+$
+expect \] SQ-WE-11 MID_WINTER snow 0$
+> pbot remove we11
+> weather clear 1000000
+> forceload remove {QG1-8} {QG3-8} {QG1+8} {QG3+8}
+look the river hit is inside jungle: the jungle locate from the river point is within about 32 blocks; otherwise rerun from another jungle
+reject (\[cdevtest\] .*(done=0|error=)|Unknown (item|block|block type|entity)|Incorrect argument for command|Unknown or incomplete command|That position is not loaded|No player was found|Invalid season)
+
+## SQ-WE-12 | A river through plains snows in winter, like the plains
+@group B
+@commands `minecraft:river` located from -4000 0 (plains country), platform over the water; MID_WINTER
+@pass WE-10: snow above 0, trough empty; LOOK the land next to the river is plains
+@fails `adaptive` list, adaptive radius, the river-to-land swap
+@jars creativecalendar creativedelight
+@code development/creativeCalendar/src/main/java/com/SaintAlfonzo/creativecalendar/mixin/SeasonHooksTypesMixin.java development/creativeCalendar/src/main/java/com/SaintAlfonzo/creativecalendar/mixin/SeasonBiomeConfigMixin.java development/creativeCalendar/src/main/java/com/SaintAlfonzo/creativecalendar/seasons kubejs/generation_scripts/worldgen/season_types.json kubejs/data/creativecalendar/kubejs/sereneseasons/seasontags.js
+@sources feature_writeup/weather.md
+@reviewed 2026-12-04
+@from WE-10
+pace 0.5
+> gamerule doMobSpawning false
+> gamerule doWeatherCycle false
+> gamerule doDaylightCycle false
+> execute positioned -4000 70 0 run locate biome minecraft:river
+waitlog (The nearest minecraft:river is at|Could not find a biome of type "minecraft:river") 240
+capture QH is at \[(-?\d+), (~|-?\d+), (-?\d+)\]
+> forceload add {QH1-8} {QH3-8} {QH1+8} {QH3+8}
+sleep 8
+> fill {QH1-7} 71 {QH3-7} {QH1+8} 130 {QH3+8} minecraft:air
+> fill {QH1-7} 70 {QH3-7} {QH1+8} 70 {QH3+8} minecraft:stone
+> setblock {QH1} 71 {QH3} hearthandharvest:trough
+> cdevtest state {QH1} 71 {QH3}
+expect verb=state pos=\S+ state="?hearthandharvest:trough
+> pbot spawn we12 {QH1+6} 71 {QH3+6} minecraft:overworld creative
+sleep 3
+> weather rain 1000000
+# MID_WINTER
+> season set MID_WINTER
+> setblock {QH1} 71 {QH3} minecraft:air
+> setblock {QH1} 71 {QH3} hearthandharvest:trough
+> fill {QH1-7} 71 {QH3-7} {QH1+8} 71 {QH3+8} minecraft:air replace minecraft:snow
+> cdevtest tickwarp 1200
+waitlog verb=tickwarp end=done 300
+> cdevtest tank {QH1} 71 {QH3}
+capture TMIWIH verb=tank tanks=\d+ fluids=0:(\S+)
+> say SQ-WE-12 MID_WINTER tank {TMIWIH}
+> cdevtest count {QH1-7} 71 {QH3-7} {QH1+8} 71 {QH3+8} minecraft:snow
+capture SMIWIH verb=count block=minecraft:snow n=(\d+)
+> say SQ-WE-12 MID_WINTER snow {SMIWIH}
+expect \] SQ-WE-12 MID_WINTER tank empty/\d+$
+expect \] SQ-WE-12 MID_WINTER snow [1-9]\d*$
+> pbot remove we12
+> weather clear 1000000
+> forceload remove {QH1-8} {QH3-8} {QH1+8} {QH3+8}
+look the land next to the river hit is plains (or another temperate land biome); a river in a desert or jungle tests WE-08 / WE-09 instead
+reject (\[cdevtest\] .*(done=0|error=)|Unknown (item|block|block type|entity)|Incorrect argument for command|Unknown or incomplete command|That position is not loaded|No player was found|Invalid season)
+
+## SQ-WE-13 | Beach beside a desert stays dry; beach beside plains snows in winter
+@group B
+@commands `minecraft:beach` located from 0 -4000 and from 0 4000; MID_SUMMER and MID_WINTER on each, LOOK which land each beach borders
+@pass WE-11: a desert-side beach: trough empty and snow 0 in both; a plains-side beach: MID_WINTER snow above 0
+@fails `adaptive` list (beaches), adaptive radius
+@jars creativecalendar creativedelight
+@code development/creativeCalendar/src/main/java/com/SaintAlfonzo/creativecalendar/mixin/SeasonHooksTypesMixin.java development/creativeCalendar/src/main/java/com/SaintAlfonzo/creativecalendar/mixin/SeasonBiomeConfigMixin.java development/creativeCalendar/src/main/java/com/SaintAlfonzo/creativecalendar/seasons kubejs/generation_scripts/worldgen/season_types.json kubejs/data/creativecalendar/kubejs/sereneseasons/seasontags.js
+@sources feature_writeup/weather.md
+@reviewed 2026-12-04
+@from WE-11
+pace 0.5
+> gamerule doMobSpawning false
+> gamerule doWeatherCycle false
+> gamerule doDaylightCycle false
+> execute positioned 0 70 -4000 run locate biome minecraft:beach
+waitlog (The nearest minecraft:beach is at|Could not find a biome of type "minecraft:beach") 240
+capture QI is at \[(-?\d+), (~|-?\d+), (-?\d+)\]
+> forceload add {QI1-8} {QI3-8} {QI1+8} {QI3+8}
+sleep 8
+> fill {QI1-7} 71 {QI3-7} {QI1+8} 130 {QI3+8} minecraft:air
+> fill {QI1-7} 70 {QI3-7} {QI1+8} 70 {QI3+8} minecraft:stone
+> setblock {QI1} 71 {QI3} hearthandharvest:trough
+> cdevtest state {QI1} 71 {QI3}
+expect verb=state pos=\S+ state="?hearthandharvest:trough
+> pbot spawn we13 {QI1+6} 71 {QI3+6} minecraft:overworld creative
+sleep 3
+> weather rain 1000000
+# MID_SUMMER
+> season set MID_SUMMER
+> setblock {QI1} 71 {QI3} minecraft:air
+> setblock {QI1} 71 {QI3} hearthandharvest:trough
+> fill {QI1-7} 71 {QI3-7} {QI1+8} 71 {QI3+8} minecraft:air replace minecraft:snow
+> cdevtest tickwarp 1200
+waitlog verb=tickwarp end=done 300
+> cdevtest tank {QI1} 71 {QI3}
+capture TMISUI verb=tank tanks=\d+ fluids=0:(\S+)
+> say SQ-WE-13 MID_SUMMER tank {TMISUI}
+> cdevtest count {QI1-7} 71 {QI3-7} {QI1+8} 71 {QI3+8} minecraft:snow
+capture SMISUI verb=count block=minecraft:snow n=(\d+)
+> say SQ-WE-13 MID_SUMMER snow {SMISUI}
+# MID_WINTER
+> season set MID_WINTER
+> setblock {QI1} 71 {QI3} minecraft:air
+> setblock {QI1} 71 {QI3} hearthandharvest:trough
+> fill {QI1-7} 71 {QI3-7} {QI1+8} 71 {QI3+8} minecraft:air replace minecraft:snow
+> cdevtest tickwarp 1200
+waitlog verb=tickwarp end=done 300
+> cdevtest tank {QI1} 71 {QI3}
+capture TMIWII verb=tank tanks=\d+ fluids=0:(\S+)
+> say SQ-WE-13 MID_WINTER tank {TMIWII}
+> cdevtest count {QI1-7} 71 {QI3-7} {QI1+8} 71 {QI3+8} minecraft:snow
+capture SMIWII verb=count block=minecraft:snow n=(\d+)
+> say SQ-WE-13 MID_WINTER snow {SMIWII}
+> pbot remove we13
+> weather clear 1000000
+> forceload remove {QI1-8} {QI3-8} {QI1+8} {QI3+8}
+look per the land the beach borders (desert: both `tank empty` and `snow 0`; plains: MID_WINTER `snow` above 0). Locate a second beach from other origins if the first borders neither
+reject (\[cdevtest\] .*(done=0|error=)|Unknown (item|block|block type|entity)|Incorrect argument for command|Unknown or incomplete command|That position is not loaded|No player was found|Invalid season)
+
+## SQ-WE-14 | Cold ocean: snow in Mid Winter but no ice at the edges; rain in Mid Summer
+@group B
+@commands `minecraft:cold_ocean` located from 0 0, platform at y 70 out at sea, a stone line in the open water beside it; MID_WINTER, MID_SUMMER
+@pass WE-21: MID_WINTER snow above 0 and ice 0; MID_SUMMER water in the trough, snow 0, ice 0
+@fails `vanillaIce` / `shouldFreezeWarmEnoughToRainHook` (oceanIce), cold list
+@jars creativecalendar creativedelight
+@code development/creativeCalendar/src/main/java/com/SaintAlfonzo/creativecalendar/mixin/SeasonHooksTypesMixin.java development/creativeCalendar/src/main/java/com/SaintAlfonzo/creativecalendar/mixin/SeasonBiomeConfigMixin.java development/creativeCalendar/src/main/java/com/SaintAlfonzo/creativecalendar/seasons kubejs/generation_scripts/worldgen/season_types.json kubejs/data/creativecalendar/kubejs/sereneseasons/seasontags.js
+@sources feature_writeup/weather.md
+@reviewed 2026-12-04
+@from WE-21
+pace 0.5
+> gamerule doMobSpawning false
+> gamerule doWeatherCycle false
+> gamerule doDaylightCycle false
+> execute positioned 0 70 0 run locate biome minecraft:cold_ocean
+waitlog (The nearest minecraft:cold_ocean is at|Could not find a biome of type "minecraft:cold_ocean") 240
+capture QJ is at \[(-?\d+), (~|-?\d+), (-?\d+)\]
+> forceload add {QJ1-8} {QJ3-8} {QJ1+31} {QJ3+8}
+sleep 8
+> fill {QJ1-7} 71 {QJ3-7} {QJ1+8} 130 {QJ3+8} minecraft:air
+> fill {QJ1-7} 70 {QJ3-7} {QJ1+8} 70 {QJ3+8} minecraft:stone
+> setblock {QJ1} 71 {QJ3} hearthandharvest:trough
+> fill {QJ1+18} 62 {QJ3-6} {QJ1+18} 62 {QJ3+6} minecraft:stone
+> fill {QJ1+25} 62 {QJ3-6} {QJ1+25} 62 {QJ3+6} minecraft:stone
+> cdevtest count {QJ1+16} 62 {QJ3-7} {QJ1+31} 62 {QJ3+8} minecraft:ice
+capture I0J verb=count block=minecraft:ice n=(\d+)
+> say SQ-WE-14 ice before {I0J}
+> cdevtest state {QJ1} 71 {QJ3}
+expect verb=state pos=\S+ state="?hearthandharvest:trough
+> pbot spawn we14 {QJ1+6} 71 {QJ3+6} minecraft:overworld creative
+sleep 3
+> weather rain 1000000
+# MID_WINTER
+> season set MID_WINTER
+> setblock {QJ1} 71 {QJ3} minecraft:air
+> setblock {QJ1} 71 {QJ3} hearthandharvest:trough
+> fill {QJ1-7} 71 {QJ3-7} {QJ1+8} 71 {QJ3+8} minecraft:air replace minecraft:snow
+> cdevtest tickwarp 1200
+waitlog verb=tickwarp end=done 300
+> cdevtest tank {QJ1} 71 {QJ3}
+capture TMIWIJ verb=tank tanks=\d+ fluids=0:(\S+)
+> say SQ-WE-14 MID_WINTER tank {TMIWIJ}
+> cdevtest count {QJ1-7} 71 {QJ3-7} {QJ1+8} 71 {QJ3+8} minecraft:snow
+capture SMIWIJ verb=count block=minecraft:snow n=(\d+)
+> say SQ-WE-14 MID_WINTER snow {SMIWIJ}
+> cdevtest count {QJ1+16} 62 {QJ3-7} {QJ1+31} 62 {QJ3+8} minecraft:ice
+capture IMIWIJ verb=count block=minecraft:ice n=(\d+)
+> say SQ-WE-14 MID_WINTER ice {IMIWIJ}
+# MID_SUMMER
+> season set MID_SUMMER
+> setblock {QJ1} 71 {QJ3} minecraft:air
+> setblock {QJ1} 71 {QJ3} hearthandharvest:trough
+> fill {QJ1-7} 71 {QJ3-7} {QJ1+8} 71 {QJ3+8} minecraft:air replace minecraft:snow
+> cdevtest tickwarp 1200
+waitlog verb=tickwarp end=done 300
+> cdevtest tank {QJ1} 71 {QJ3}
+capture TMISUJ verb=tank tanks=\d+ fluids=0:(\S+)
+> say SQ-WE-14 MID_SUMMER tank {TMISUJ}
+> cdevtest count {QJ1-7} 71 {QJ3-7} {QJ1+8} 71 {QJ3+8} minecraft:snow
+capture SMISUJ verb=count block=minecraft:snow n=(\d+)
+> say SQ-WE-14 MID_SUMMER snow {SMISUJ}
+> cdevtest count {QJ1+16} 62 {QJ3-7} {QJ1+31} 62 {QJ3+8} minecraft:ice
+capture IMISUJ verb=count block=minecraft:ice n=(\d+)
+> say SQ-WE-14 MID_SUMMER ice {IMISUJ}
+expect \] SQ-WE-14 MID_WINTER tank empty/\d+$
+expect \] SQ-WE-14 MID_WINTER snow [1-9]\d*$
+expect \] SQ-WE-14 MID_WINTER ice 0$
+expect \] SQ-WE-14 MID_SUMMER tank minecraft:water\*\d+/\d+$
+expect \] SQ-WE-14 MID_SUMMER snow 0$
+expect \] SQ-WE-14 MID_SUMMER ice 0$
+> pbot remove we14
+> weather clear 1000000
+> forceload remove {QJ1-8} {QJ3-8} {QJ1+31} {QJ3+8}
+reject (\[cdevtest\] .*(done=0|error=)|Unknown (item|block|block type|entity)|Incorrect argument for command|Unknown or incomplete command|That position is not loaded|No player was found|Invalid season)
+
+## SQ-WE-15 | Warm ocean: rain in Mid Winter (no snow, no ice); nothing in Late Summer
+@group B
+@commands `minecraft:warm_ocean` located from 0 0, platform at sea; MID_WINTER, LATE_SUMMER
+@pass WE-22: MID_WINTER water, snow 0, ice 0; LATE_SUMMER trough empty
+@fails tropical ocean split (`usesTropicalSeasons`), oceanIce
+@jars creativecalendar creativedelight
+@code development/creativeCalendar/src/main/java/com/SaintAlfonzo/creativecalendar/mixin/SeasonHooksTypesMixin.java development/creativeCalendar/src/main/java/com/SaintAlfonzo/creativecalendar/mixin/SeasonBiomeConfigMixin.java development/creativeCalendar/src/main/java/com/SaintAlfonzo/creativecalendar/seasons kubejs/generation_scripts/worldgen/season_types.json kubejs/data/creativecalendar/kubejs/sereneseasons/seasontags.js
+@sources feature_writeup/weather.md
+@reviewed 2026-12-04
+@from WE-22
+pace 0.5
+> gamerule doMobSpawning false
+> gamerule doWeatherCycle false
+> gamerule doDaylightCycle false
+> execute positioned 0 70 0 run locate biome minecraft:warm_ocean
+waitlog (The nearest minecraft:warm_ocean is at|Could not find a biome of type "minecraft:warm_ocean") 240
+capture QK is at \[(-?\d+), (~|-?\d+), (-?\d+)\]
+> forceload add {QK1-8} {QK3-8} {QK1+31} {QK3+8}
+sleep 8
+> fill {QK1-7} 71 {QK3-7} {QK1+8} 130 {QK3+8} minecraft:air
+> fill {QK1-7} 70 {QK3-7} {QK1+8} 70 {QK3+8} minecraft:stone
+> setblock {QK1} 71 {QK3} hearthandharvest:trough
+> fill {QK1+18} 62 {QK3-6} {QK1+18} 62 {QK3+6} minecraft:stone
+> fill {QK1+25} 62 {QK3-6} {QK1+25} 62 {QK3+6} minecraft:stone
+> cdevtest count {QK1+16} 62 {QK3-7} {QK1+31} 62 {QK3+8} minecraft:ice
+capture I0K verb=count block=minecraft:ice n=(\d+)
+> say SQ-WE-15 ice before {I0K}
+> cdevtest state {QK1} 71 {QK3}
+expect verb=state pos=\S+ state="?hearthandharvest:trough
+> pbot spawn we15 {QK1+6} 71 {QK3+6} minecraft:overworld creative
+sleep 3
+> weather rain 1000000
+# MID_WINTER
+> season set MID_WINTER
+> setblock {QK1} 71 {QK3} minecraft:air
+> setblock {QK1} 71 {QK3} hearthandharvest:trough
+> fill {QK1-7} 71 {QK3-7} {QK1+8} 71 {QK3+8} minecraft:air replace minecraft:snow
+> cdevtest tickwarp 1200
+waitlog verb=tickwarp end=done 300
+> cdevtest tank {QK1} 71 {QK3}
+capture TMIWIK verb=tank tanks=\d+ fluids=0:(\S+)
+> say SQ-WE-15 MID_WINTER tank {TMIWIK}
+> cdevtest count {QK1-7} 71 {QK3-7} {QK1+8} 71 {QK3+8} minecraft:snow
+capture SMIWIK verb=count block=minecraft:snow n=(\d+)
+> say SQ-WE-15 MID_WINTER snow {SMIWIK}
+> cdevtest count {QK1+16} 62 {QK3-7} {QK1+31} 62 {QK3+8} minecraft:ice
+capture IMIWIK verb=count block=minecraft:ice n=(\d+)
+> say SQ-WE-15 MID_WINTER ice {IMIWIK}
+# LATE_SUMMER
+> season set LATE_SUMMER
+> setblock {QK1} 71 {QK3} minecraft:air
+> setblock {QK1} 71 {QK3} hearthandharvest:trough
+> fill {QK1-7} 71 {QK3-7} {QK1+8} 71 {QK3+8} minecraft:air replace minecraft:snow
+> cdevtest tickwarp 1200
+waitlog verb=tickwarp end=done 300
+> cdevtest tank {QK1} 71 {QK3}
+capture TLASUK verb=tank tanks=\d+ fluids=0:(\S+)
+> say SQ-WE-15 LATE_SUMMER tank {TLASUK}
+> cdevtest count {QK1-7} 71 {QK3-7} {QK1+8} 71 {QK3+8} minecraft:snow
+capture SLASUK verb=count block=minecraft:snow n=(\d+)
+> say SQ-WE-15 LATE_SUMMER snow {SLASUK}
+> cdevtest count {QK1+16} 62 {QK3-7} {QK1+31} 62 {QK3+8} minecraft:ice
+capture ILASUK verb=count block=minecraft:ice n=(\d+)
+> say SQ-WE-15 LATE_SUMMER ice {ILASUK}
+expect \] SQ-WE-15 MID_WINTER tank minecraft:water\*\d+/\d+$
+expect \] SQ-WE-15 MID_WINTER snow 0$
+expect \] SQ-WE-15 MID_WINTER ice 0$
+expect \] SQ-WE-15 LATE_SUMMER tank empty/\d+$
+expect \] SQ-WE-15 LATE_SUMMER snow 0$
+> pbot remove we15
+> weather clear 1000000
+> forceload remove {QK1-8} {QK3-8} {QK1+31} {QK3+8}
+reject (\[cdevtest\] .*(done=0|error=)|Unknown (item|block|block type|entity)|Incorrect argument for command|Unknown or incomplete command|That position is not loaded|No player was found|Invalid season)
+
+## SQ-WE-16 | Frozen ocean snows in Mid Summer and its open water freezes
+@group B
+@commands `minecraft:frozen_ocean` located from 0 0, platform at sea, stone line in the open water; MID_SUMMER
+@pass WE-23: snow above 0, trough empty; LOOK `ice` after the warp above `ice before`
+@fails frozen list, `shouldFreezeWarmEnoughToRainHook`
+@jars creativecalendar creativedelight
+@code development/creativeCalendar/src/main/java/com/SaintAlfonzo/creativecalendar/mixin/SeasonHooksTypesMixin.java development/creativeCalendar/src/main/java/com/SaintAlfonzo/creativecalendar/mixin/SeasonBiomeConfigMixin.java development/creativeCalendar/src/main/java/com/SaintAlfonzo/creativecalendar/seasons kubejs/generation_scripts/worldgen/season_types.json kubejs/data/creativecalendar/kubejs/sereneseasons/seasontags.js
+@sources feature_writeup/weather.md
+@reviewed 2026-12-04
+@from WE-23
+pace 0.5
+> gamerule doMobSpawning false
+> gamerule doWeatherCycle false
+> gamerule doDaylightCycle false
+> execute positioned 0 70 0 run locate biome minecraft:frozen_ocean
+waitlog (The nearest minecraft:frozen_ocean is at|Could not find a biome of type "minecraft:frozen_ocean") 240
+capture QL is at \[(-?\d+), (~|-?\d+), (-?\d+)\]
+> forceload add {QL1-8} {QL3-8} {QL1+31} {QL3+8}
+sleep 8
+> fill {QL1-7} 71 {QL3-7} {QL1+8} 130 {QL3+8} minecraft:air
+> fill {QL1-7} 70 {QL3-7} {QL1+8} 70 {QL3+8} minecraft:stone
+> setblock {QL1} 71 {QL3} hearthandharvest:trough
+> fill {QL1+18} 62 {QL3-6} {QL1+18} 62 {QL3+6} minecraft:stone
+> fill {QL1+25} 62 {QL3-6} {QL1+25} 62 {QL3+6} minecraft:stone
+> cdevtest count {QL1+16} 62 {QL3-7} {QL1+31} 62 {QL3+8} minecraft:ice
+capture I0L verb=count block=minecraft:ice n=(\d+)
+> say SQ-WE-16 ice before {I0L}
+> cdevtest state {QL1} 71 {QL3}
+expect verb=state pos=\S+ state="?hearthandharvest:trough
+> pbot spawn we16 {QL1+6} 71 {QL3+6} minecraft:overworld creative
+sleep 3
+> weather rain 1000000
+# MID_SUMMER
+> season set MID_SUMMER
+> setblock {QL1} 71 {QL3} minecraft:air
+> setblock {QL1} 71 {QL3} hearthandharvest:trough
+> fill {QL1-7} 71 {QL3-7} {QL1+8} 71 {QL3+8} minecraft:air replace minecraft:snow
+> cdevtest tickwarp 1200
+waitlog verb=tickwarp end=done 300
+> cdevtest tank {QL1} 71 {QL3}
+capture TMISUL verb=tank tanks=\d+ fluids=0:(\S+)
+> say SQ-WE-16 MID_SUMMER tank {TMISUL}
+> cdevtest count {QL1-7} 71 {QL3-7} {QL1+8} 71 {QL3+8} minecraft:snow
+capture SMISUL verb=count block=minecraft:snow n=(\d+)
+> say SQ-WE-16 MID_SUMMER snow {SMISUL}
+> cdevtest count {QL1+16} 62 {QL3-7} {QL1+31} 62 {QL3+8} minecraft:ice
+capture IMISUL verb=count block=minecraft:ice n=(\d+)
+> say SQ-WE-16 MID_SUMMER ice {IMISUL}
+expect \] SQ-WE-16 MID_SUMMER tank empty/\d+$
+expect \] SQ-WE-16 MID_SUMMER snow [1-9]\d*$
+> pbot remove we16
+> weather clear 1000000
+> forceload remove {QL1-8} {QL3-8} {QL1+31} {QL3+8}
+look `SQ-WE-16 MID_SUMMER ice N` above `SQ-WE-16 ice before N` (the open water at the stone line froze)
+reject (\[cdevtest\] .*(done=0|error=)|Unknown (item|block|block type|entity)|Incorrect argument for command|Unknown or incomplete command|That position is not loaded|No player was found|Invalid season)
+
+## SQ-WE-17 | Ocean: rain in Early Spring and Late Autumn, snow in Early Winter
+@group B
+@commands `minecraft:ocean` located from 0 0 (out at sea); EARLY_SPRING, LATE_AUTUMN, EARLY_WINTER
+@pass WE-27 ocean half: water in EARLY_SPRING and LATE_AUTUMN with snow 0; EARLY_WINTER snow above 0; ice 0 throughout
+@fails `snow_seasons` ocean = winter, oceanIce
+@jars creativecalendar creativedelight
+@code development/creativeCalendar/src/main/java/com/SaintAlfonzo/creativecalendar/mixin/SeasonHooksTypesMixin.java development/creativeCalendar/src/main/java/com/SaintAlfonzo/creativecalendar/mixin/SeasonBiomeConfigMixin.java development/creativeCalendar/src/main/java/com/SaintAlfonzo/creativecalendar/seasons kubejs/generation_scripts/worldgen/season_types.json kubejs/data/creativecalendar/kubejs/sereneseasons/seasontags.js
+@sources feature_writeup/weather.md
+@reviewed 2026-12-04
+@from WE-27
+pace 0.5
+> gamerule doMobSpawning false
+> gamerule doWeatherCycle false
+> gamerule doDaylightCycle false
+> execute positioned 0 70 0 run locate biome minecraft:ocean
+waitlog (The nearest minecraft:ocean is at|Could not find a biome of type "minecraft:ocean") 240
+capture QM is at \[(-?\d+), (~|-?\d+), (-?\d+)\]
+> forceload add {QM1-8} {QM3-8} {QM1+31} {QM3+8}
+sleep 8
+> fill {QM1-7} 71 {QM3-7} {QM1+8} 130 {QM3+8} minecraft:air
+> fill {QM1-7} 70 {QM3-7} {QM1+8} 70 {QM3+8} minecraft:stone
+> setblock {QM1} 71 {QM3} hearthandharvest:trough
+> fill {QM1+18} 62 {QM3-6} {QM1+18} 62 {QM3+6} minecraft:stone
+> fill {QM1+25} 62 {QM3-6} {QM1+25} 62 {QM3+6} minecraft:stone
+> cdevtest count {QM1+16} 62 {QM3-7} {QM1+31} 62 {QM3+8} minecraft:ice
+capture I0M verb=count block=minecraft:ice n=(\d+)
+> say SQ-WE-17 ice before {I0M}
+> cdevtest state {QM1} 71 {QM3}
+expect verb=state pos=\S+ state="?hearthandharvest:trough
+> pbot spawn we17 {QM1+6} 71 {QM3+6} minecraft:overworld creative
+sleep 3
+> weather rain 1000000
+# EARLY_SPRING
+> season set EARLY_SPRING
+> setblock {QM1} 71 {QM3} minecraft:air
+> setblock {QM1} 71 {QM3} hearthandharvest:trough
+> fill {QM1-7} 71 {QM3-7} {QM1+8} 71 {QM3+8} minecraft:air replace minecraft:snow
+> cdevtest tickwarp 1200
+waitlog verb=tickwarp end=done 300
+> cdevtest tank {QM1} 71 {QM3}
+capture TEASPM verb=tank tanks=\d+ fluids=0:(\S+)
+> say SQ-WE-17 EARLY_SPRING tank {TEASPM}
+> cdevtest count {QM1-7} 71 {QM3-7} {QM1+8} 71 {QM3+8} minecraft:snow
+capture SEASPM verb=count block=minecraft:snow n=(\d+)
+> say SQ-WE-17 EARLY_SPRING snow {SEASPM}
+> cdevtest count {QM1+16} 62 {QM3-7} {QM1+31} 62 {QM3+8} minecraft:ice
+capture IEASPM verb=count block=minecraft:ice n=(\d+)
+> say SQ-WE-17 EARLY_SPRING ice {IEASPM}
+# LATE_AUTUMN
+> season set LATE_AUTUMN
+> setblock {QM1} 71 {QM3} minecraft:air
+> setblock {QM1} 71 {QM3} hearthandharvest:trough
+> fill {QM1-7} 71 {QM3-7} {QM1+8} 71 {QM3+8} minecraft:air replace minecraft:snow
+> cdevtest tickwarp 1200
+waitlog verb=tickwarp end=done 300
+> cdevtest tank {QM1} 71 {QM3}
+capture TLAAUM verb=tank tanks=\d+ fluids=0:(\S+)
+> say SQ-WE-17 LATE_AUTUMN tank {TLAAUM}
+> cdevtest count {QM1-7} 71 {QM3-7} {QM1+8} 71 {QM3+8} minecraft:snow
+capture SLAAUM verb=count block=minecraft:snow n=(\d+)
+> say SQ-WE-17 LATE_AUTUMN snow {SLAAUM}
+> cdevtest count {QM1+16} 62 {QM3-7} {QM1+31} 62 {QM3+8} minecraft:ice
+capture ILAAUM verb=count block=minecraft:ice n=(\d+)
+> say SQ-WE-17 LATE_AUTUMN ice {ILAAUM}
+# EARLY_WINTER
+> season set EARLY_WINTER
+> setblock {QM1} 71 {QM3} minecraft:air
+> setblock {QM1} 71 {QM3} hearthandharvest:trough
+> fill {QM1-7} 71 {QM3-7} {QM1+8} 71 {QM3+8} minecraft:air replace minecraft:snow
+> cdevtest tickwarp 1200
+waitlog verb=tickwarp end=done 300
+> cdevtest tank {QM1} 71 {QM3}
+capture TEAWIM verb=tank tanks=\d+ fluids=0:(\S+)
+> say SQ-WE-17 EARLY_WINTER tank {TEAWIM}
+> cdevtest count {QM1-7} 71 {QM3-7} {QM1+8} 71 {QM3+8} minecraft:snow
+capture SEAWIM verb=count block=minecraft:snow n=(\d+)
+> say SQ-WE-17 EARLY_WINTER snow {SEAWIM}
+> cdevtest count {QM1+16} 62 {QM3-7} {QM1+31} 62 {QM3+8} minecraft:ice
+capture IEAWIM verb=count block=minecraft:ice n=(\d+)
+> say SQ-WE-17 EARLY_WINTER ice {IEAWIM}
+expect \] SQ-WE-17 EARLY_SPRING tank minecraft:water\*\d+/\d+$
+expect \] SQ-WE-17 EARLY_SPRING snow 0$
+expect \] SQ-WE-17 EARLY_SPRING ice 0$
+expect \] SQ-WE-17 LATE_AUTUMN tank minecraft:water\*\d+/\d+$
+expect \] SQ-WE-17 LATE_AUTUMN snow 0$
+expect \] SQ-WE-17 LATE_AUTUMN ice 0$
+expect \] SQ-WE-17 EARLY_WINTER tank empty/\d+$
+expect \] SQ-WE-17 EARLY_WINTER snow [1-9]\d*$
+expect \] SQ-WE-17 EARLY_WINTER ice 0$
+> pbot remove we17
+> weather clear 1000000
+> forceload remove {QM1-8} {QM3-8} {QM1+31} {QM3+8}
+reject (\[cdevtest\] .*(done=0|error=)|Unknown (item|block|block type|entity)|Incorrect argument for command|Unknown or incomplete command|That position is not loaded|No player was found|Invalid season)
+
+## SQ-WE-18 | Cold ocean: snow in Early Spring and Late Autumn, rain in Mid Spring, no ice
+@group B
+@commands `minecraft:cold_ocean` located from 0 4000; EARLY_SPRING, LATE_AUTUMN, MID_SPRING
+@pass WE-27 cold ocean half: snow above 0 in EARLY_SPRING and LATE_AUTUMN; MID_SPRING water and snow 0; ice 0 in all three
+@fails cold list (`seasonTemperature` floor and cap), `vanillaIce`
+@jars creativecalendar creativedelight
+@code development/creativeCalendar/src/main/java/com/SaintAlfonzo/creativecalendar/mixin/SeasonHooksTypesMixin.java development/creativeCalendar/src/main/java/com/SaintAlfonzo/creativecalendar/mixin/SeasonBiomeConfigMixin.java development/creativeCalendar/src/main/java/com/SaintAlfonzo/creativecalendar/seasons kubejs/generation_scripts/worldgen/season_types.json kubejs/data/creativecalendar/kubejs/sereneseasons/seasontags.js
+@sources feature_writeup/weather.md
+@reviewed 2026-12-04
+@from WE-27
+pace 0.5
+> gamerule doMobSpawning false
+> gamerule doWeatherCycle false
+> gamerule doDaylightCycle false
+> execute positioned 0 70 4000 run locate biome minecraft:cold_ocean
+waitlog (The nearest minecraft:cold_ocean is at|Could not find a biome of type "minecraft:cold_ocean") 240
+capture QN is at \[(-?\d+), (~|-?\d+), (-?\d+)\]
+> forceload add {QN1-8} {QN3-8} {QN1+31} {QN3+8}
+sleep 8
+> fill {QN1-7} 71 {QN3-7} {QN1+8} 130 {QN3+8} minecraft:air
+> fill {QN1-7} 70 {QN3-7} {QN1+8} 70 {QN3+8} minecraft:stone
+> setblock {QN1} 71 {QN3} hearthandharvest:trough
+> fill {QN1+18} 62 {QN3-6} {QN1+18} 62 {QN3+6} minecraft:stone
+> fill {QN1+25} 62 {QN3-6} {QN1+25} 62 {QN3+6} minecraft:stone
+> cdevtest count {QN1+16} 62 {QN3-7} {QN1+31} 62 {QN3+8} minecraft:ice
+capture I0N verb=count block=minecraft:ice n=(\d+)
+> say SQ-WE-18 ice before {I0N}
+> cdevtest state {QN1} 71 {QN3}
+expect verb=state pos=\S+ state="?hearthandharvest:trough
+> pbot spawn we18 {QN1+6} 71 {QN3+6} minecraft:overworld creative
+sleep 3
+> weather rain 1000000
+# EARLY_SPRING
+> season set EARLY_SPRING
+> setblock {QN1} 71 {QN3} minecraft:air
+> setblock {QN1} 71 {QN3} hearthandharvest:trough
+> fill {QN1-7} 71 {QN3-7} {QN1+8} 71 {QN3+8} minecraft:air replace minecraft:snow
+> cdevtest tickwarp 1200
+waitlog verb=tickwarp end=done 300
+> cdevtest tank {QN1} 71 {QN3}
+capture TEASPN verb=tank tanks=\d+ fluids=0:(\S+)
+> say SQ-WE-18 EARLY_SPRING tank {TEASPN}
+> cdevtest count {QN1-7} 71 {QN3-7} {QN1+8} 71 {QN3+8} minecraft:snow
+capture SEASPN verb=count block=minecraft:snow n=(\d+)
+> say SQ-WE-18 EARLY_SPRING snow {SEASPN}
+> cdevtest count {QN1+16} 62 {QN3-7} {QN1+31} 62 {QN3+8} minecraft:ice
+capture IEASPN verb=count block=minecraft:ice n=(\d+)
+> say SQ-WE-18 EARLY_SPRING ice {IEASPN}
+# LATE_AUTUMN
+> season set LATE_AUTUMN
+> setblock {QN1} 71 {QN3} minecraft:air
+> setblock {QN1} 71 {QN3} hearthandharvest:trough
+> fill {QN1-7} 71 {QN3-7} {QN1+8} 71 {QN3+8} minecraft:air replace minecraft:snow
+> cdevtest tickwarp 1200
+waitlog verb=tickwarp end=done 300
+> cdevtest tank {QN1} 71 {QN3}
+capture TLAAUN verb=tank tanks=\d+ fluids=0:(\S+)
+> say SQ-WE-18 LATE_AUTUMN tank {TLAAUN}
+> cdevtest count {QN1-7} 71 {QN3-7} {QN1+8} 71 {QN3+8} minecraft:snow
+capture SLAAUN verb=count block=minecraft:snow n=(\d+)
+> say SQ-WE-18 LATE_AUTUMN snow {SLAAUN}
+> cdevtest count {QN1+16} 62 {QN3-7} {QN1+31} 62 {QN3+8} minecraft:ice
+capture ILAAUN verb=count block=minecraft:ice n=(\d+)
+> say SQ-WE-18 LATE_AUTUMN ice {ILAAUN}
+# MID_SPRING
+> season set MID_SPRING
+> setblock {QN1} 71 {QN3} minecraft:air
+> setblock {QN1} 71 {QN3} hearthandharvest:trough
+> fill {QN1-7} 71 {QN3-7} {QN1+8} 71 {QN3+8} minecraft:air replace minecraft:snow
+> cdevtest tickwarp 1200
+waitlog verb=tickwarp end=done 300
+> cdevtest tank {QN1} 71 {QN3}
+capture TMISPN verb=tank tanks=\d+ fluids=0:(\S+)
+> say SQ-WE-18 MID_SPRING tank {TMISPN}
+> cdevtest count {QN1-7} 71 {QN3-7} {QN1+8} 71 {QN3+8} minecraft:snow
+capture SMISPN verb=count block=minecraft:snow n=(\d+)
+> say SQ-WE-18 MID_SPRING snow {SMISPN}
+> cdevtest count {QN1+16} 62 {QN3-7} {QN1+31} 62 {QN3+8} minecraft:ice
+capture IMISPN verb=count block=minecraft:ice n=(\d+)
+> say SQ-WE-18 MID_SPRING ice {IMISPN}
+expect \] SQ-WE-18 EARLY_SPRING tank empty/\d+$
+expect \] SQ-WE-18 EARLY_SPRING snow [1-9]\d*$
+expect \] SQ-WE-18 EARLY_SPRING ice 0$
+expect \] SQ-WE-18 LATE_AUTUMN tank empty/\d+$
+expect \] SQ-WE-18 LATE_AUTUMN snow [1-9]\d*$
+expect \] SQ-WE-18 LATE_AUTUMN ice 0$
+expect \] SQ-WE-18 MID_SPRING tank minecraft:water\*\d+/\d+$
+expect \] SQ-WE-18 MID_SPRING snow 0$
+expect \] SQ-WE-18 MID_SPRING ice 0$
+> pbot remove we18
+> weather clear 1000000
+> forceload remove {QN1-8} {QN3-8} {QN1+31} {QN3+8}
+reject (\[cdevtest\] .*(done=0|error=)|Unknown (item|block|block type|entity)|Incorrect argument for command|Unknown or incomplete command|That position is not loaded|No player was found|Invalid season)
+
+## SQ-WE-19 | Plains in Mid Summer at y 300: rain, not snow; snow laid up there melts
+@group B
+@commands plains located from 3000 0; platform at y 300 (under the y 320 snow line); MID_SUMMER; 256 snow layers laid on a second platform at y 300 beside it and counted after the warp
+@pass WE-28: trough water, snow 0 on the cleared platform; LOOK the laid snow count falls below 256
+@fails `applySnowRules` (CEConfig `[seasons] snowLineY` 320), Serene Seasons melting
+@jars creativecalendar creativedelight
+@code development/creativeCalendar/src/main/java/com/SaintAlfonzo/creativecalendar/mixin/SeasonHooksTypesMixin.java development/creativeCalendar/src/main/java/com/SaintAlfonzo/creativecalendar/mixin/SeasonBiomeConfigMixin.java development/creativeCalendar/src/main/java/com/SaintAlfonzo/creativecalendar/seasons kubejs/generation_scripts/worldgen/season_types.json kubejs/data/creativecalendar/kubejs/sereneseasons/seasontags.js
+@sources feature_writeup/weather.md
+@reviewed 2026-12-04
+@from WE-28
+pace 0.5
+> gamerule doMobSpawning false
+> gamerule doWeatherCycle false
+> gamerule doDaylightCycle false
+> execute positioned 3000 70 0 run locate biome minecraft:plains
+waitlog (The nearest minecraft:plains is at|Could not find a biome of type "minecraft:plains") 240
+capture QO is at \[(-?\d+), (~|-?\d+), (-?\d+)\]
+> forceload add {QO1-8} {QO3-8} {QO1+8} {QO3+8}
+sleep 8
+> fill {QO1-7} 301 {QO3-7} {QO1+8} 360 {QO3+8} minecraft:air
+> fill {QO1-7} 300 {QO3-7} {QO1+8} 300 {QO3+8} minecraft:stone
+> setblock {QO1} 301 {QO3} hearthandharvest:trough
+> cdevtest state {QO1} 301 {QO3}
+expect verb=state pos=\S+ state="?hearthandharvest:trough
+> pbot spawn we19 {QO1+6} 301 {QO3+6} minecraft:overworld creative
+sleep 3
+> weather rain 1000000
+> forceload add {QO1+9} {QO3-8} {QO1+25} {QO3+8}
+sleep 4
+> fill {QO1+10} 300 {QO3-7} {QO1+25} 300 {QO3+8} minecraft:stone
+> fill {QO1+10} 301 {QO3-7} {QO1+25} 301 {QO3+8} minecraft:snow
+# MID_SUMMER
+> season set MID_SUMMER
+> setblock {QO1} 301 {QO3} minecraft:air
+> setblock {QO1} 301 {QO3} hearthandharvest:trough
+> fill {QO1-7} 301 {QO3-7} {QO1+8} 301 {QO3+8} minecraft:air replace minecraft:snow
+> cdevtest tickwarp 1200
+waitlog verb=tickwarp end=done 300
+> cdevtest tank {QO1} 301 {QO3}
+capture TMISUO verb=tank tanks=\d+ fluids=0:(\S+)
+> say SQ-WE-19 MID_SUMMER tank {TMISUO}
+> cdevtest count {QO1-7} 301 {QO3-7} {QO1+8} 301 {QO3+8} minecraft:snow
+capture SMISUO verb=count block=minecraft:snow n=(\d+)
+> say SQ-WE-19 MID_SUMMER snow {SMISUO}
+> cdevtest count {QO1+10} 301 {QO3-7} {QO1+25} 301 {QO3+8} minecraft:snow
+capture MQO verb=count block=minecraft:snow n=(\d+)
+> say SQ-WE-19 laid snow left {MQO}
+> forceload remove {QO1+9} {QO3-8} {QO1+25} {QO3+8}
+expect \] SQ-WE-19 MID_SUMMER tank minecraft:water\*\d+/\d+$
+expect \] SQ-WE-19 MID_SUMMER snow 0$
+> pbot remove we19
+> weather clear 1000000
+> forceload remove {QO1-8} {QO3-8} {QO1+8} {QO3+8}
+look `SQ-WE-19 laid snow left N` below 256 (melting at high ground in summer)
+reject (\[cdevtest\] .*(done=0|error=)|Unknown (item|block|block type|entity)|Incorrect argument for command|Unknown or incomplete command|That position is not loaded|No player was found|Invalid season)
+
+## SQ-WE-20 | Frozen peaks summit snows in Mid Summer
+@group B
+@commands `minecraft:frozen_peaks` located from 0 0 at y 200; platform at y 280 (summit height); MID_SUMMER
+@pass WE-29: snow above 0, trough empty
+@fails frozen list, the snow line skip for frozen biomes
+@jars creativecalendar creativedelight
+@code development/creativeCalendar/src/main/java/com/SaintAlfonzo/creativecalendar/mixin/SeasonHooksTypesMixin.java development/creativeCalendar/src/main/java/com/SaintAlfonzo/creativecalendar/mixin/SeasonBiomeConfigMixin.java development/creativeCalendar/src/main/java/com/SaintAlfonzo/creativecalendar/seasons kubejs/generation_scripts/worldgen/season_types.json kubejs/data/creativecalendar/kubejs/sereneseasons/seasontags.js
+@sources feature_writeup/weather.md
+@reviewed 2026-12-04
+@from WE-29
+pace 0.5
+> gamerule doMobSpawning false
+> gamerule doWeatherCycle false
+> gamerule doDaylightCycle false
+> execute positioned 0 200 0 run locate biome minecraft:frozen_peaks
+waitlog (The nearest minecraft:frozen_peaks is at|Could not find a biome of type "minecraft:frozen_peaks") 240
+capture QP is at \[(-?\d+), (~|-?\d+), (-?\d+)\]
+> forceload add {QP1-8} {QP3-8} {QP1+8} {QP3+8}
+sleep 8
+> fill {QP1-7} 281 {QP3-7} {QP1+8} 340 {QP3+8} minecraft:air
+> fill {QP1-7} 280 {QP3-7} {QP1+8} 280 {QP3+8} minecraft:stone
+> setblock {QP1} 281 {QP3} hearthandharvest:trough
+> cdevtest state {QP1} 281 {QP3}
+expect verb=state pos=\S+ state="?hearthandharvest:trough
+> pbot spawn we20 {QP1+6} 281 {QP3+6} minecraft:overworld creative
+sleep 3
+> weather rain 1000000
+# MID_SUMMER
+> season set MID_SUMMER
+> setblock {QP1} 281 {QP3} minecraft:air
+> setblock {QP1} 281 {QP3} hearthandharvest:trough
+> fill {QP1-7} 281 {QP3-7} {QP1+8} 281 {QP3+8} minecraft:air replace minecraft:snow
+> cdevtest tickwarp 1200
+waitlog verb=tickwarp end=done 300
+> cdevtest tank {QP1} 281 {QP3}
+capture TMISUP verb=tank tanks=\d+ fluids=0:(\S+)
+> say SQ-WE-20 MID_SUMMER tank {TMISUP}
+> cdevtest count {QP1-7} 281 {QP3-7} {QP1+8} 281 {QP3+8} minecraft:snow
+capture SMISUP verb=count block=minecraft:snow n=(\d+)
+> say SQ-WE-20 MID_SUMMER snow {SMISUP}
+expect \] SQ-WE-20 MID_SUMMER tank empty/\d+$
+expect \] SQ-WE-20 MID_SUMMER snow [1-9]\d*$
+> pbot remove we20
+> weather clear 1000000
+> forceload remove {QP1-8} {QP3-8} {QP1+8} {QP3+8}
+reject (\[cdevtest\] .*(done=0|error=)|Unknown (item|block|block type|entity)|Incorrect argument for command|Unknown or incomplete command|That position is not loaded|No player was found|Invalid season)
+
+## SQ-WE-21 | snow_seasons reload: plains limited to mid_winter rains in Early Winter
+@group B
+@commands plains located from 0 3000; EARLY_WINTER before the edit (control: snow); `season_types.json` copy in the server gets `"minecraft:plains": ["mid_winter"]`, `/reload`; EARLY_WINTER again; the file is put back and reloaded
+@pass WE-31: control `EARLY_WINTER snow` above 0; after the edit the `SQ-WE-21 after` reads show water in the trough and snow 0
+@fails `seasontags.js` (reads the file at /reload into `creativecalendar:snow/no_<sub_season>`), `applySnowRules` snow-season branch
+@jars creativecalendar creativedelight
+@code development/creativeCalendar/src/main/java/com/SaintAlfonzo/creativecalendar/mixin/SeasonHooksTypesMixin.java development/creativeCalendar/src/main/java/com/SaintAlfonzo/creativecalendar/mixin/SeasonBiomeConfigMixin.java development/creativeCalendar/src/main/java/com/SaintAlfonzo/creativecalendar/seasons kubejs/generation_scripts/worldgen/season_types.json kubejs/data/creativecalendar/kubejs/sereneseasons/seasontags.js
+@sources feature_writeup/weather.md
+@reviewed 2026-12-04
+@from WE-31
+pace 0.5
+> gamerule doMobSpawning false
+> gamerule doWeatherCycle false
+> gamerule doDaylightCycle false
+> execute positioned 0 70 3000 run locate biome minecraft:plains
+waitlog (The nearest minecraft:plains is at|Could not find a biome of type "minecraft:plains") 240
+capture QQ is at \[(-?\d+), (~|-?\d+), (-?\d+)\]
+> forceload add {QQ1-8} {QQ3-8} {QQ1+8} {QQ3+8}
+sleep 8
+> fill {QQ1-7} 71 {QQ3-7} {QQ1+8} 130 {QQ3+8} minecraft:air
+> fill {QQ1-7} 70 {QQ3-7} {QQ1+8} 70 {QQ3+8} minecraft:stone
+> setblock {QQ1} 71 {QQ3} hearthandharvest:trough
+> cdevtest state {QQ1} 71 {QQ3}
+expect verb=state pos=\S+ state="?hearthandharvest:trough
+> pbot spawn we21 {QQ1+6} 71 {QQ3+6} minecraft:overworld creative
+sleep 3
+> weather rain 1000000
+# EARLY_WINTER
+> season set EARLY_WINTER
+> setblock {QQ1} 71 {QQ3} minecraft:air
+> setblock {QQ1} 71 {QQ3} hearthandharvest:trough
+> fill {QQ1-7} 71 {QQ3-7} {QQ1+8} 71 {QQ3+8} minecraft:air replace minecraft:snow
+> cdevtest tickwarp 1200
+waitlog verb=tickwarp end=done 300
+> cdevtest tank {QQ1} 71 {QQ3}
+capture TEAWIQ verb=tank tanks=\d+ fluids=0:(\S+)
+> say SQ-WE-21 EARLY_WINTER tank {TEAWIQ}
+> cdevtest count {QQ1-7} 71 {QQ3-7} {QQ1+8} 71 {QQ3+8} minecraft:snow
+capture SEAWIQ verb=count block=minecraft:snow n=(\d+)
+> say SQ-WE-21 EARLY_WINTER snow {SEAWIQ}
+shell cp kubejs/generation_scripts/worldgen/season_types.json season_types.json.s3bak; python3 -c "import json;p='kubejs/generation_scripts/worldgen/season_types.json';d=json.load(open(p));d['snow_seasons']['minecraft:plains']=['mid_winter'];json.dump(d,open(p,'w'),indent=1)"
+> reload
+sleep 25
+> setblock {QQ1} 71 {QQ3} minecraft:air
+> setblock {QQ1} 71 {QQ3} hearthandharvest:trough
+> fill {QQ1-7} 71 {QQ3-7} {QQ1+8} 71 {QQ3+8} minecraft:air replace minecraft:snow
+> cdevtest tickwarp 1200
+waitlog verb=tickwarp end=done 300
+> cdevtest tank {QQ1} 71 {QQ3}
+capture TAQQ verb=tank tanks=\d+ fluids=0:(\S+)
+> say SQ-WE-21 after tank {TAQQ}
+> cdevtest count {QQ1-7} 71 {QQ3-7} {QQ1+8} 71 {QQ3+8} minecraft:snow
+capture SAQQ verb=count block=minecraft:snow n=(\d+)
+> say SQ-WE-21 after snow {SAQQ}
+shell cp season_types.json.s3bak kubejs/generation_scripts/worldgen/season_types.json
+> reload
+sleep 25
+expect \] SQ-WE-21 after tank minecraft:water\*\d+/\d+$
+expect \] SQ-WE-21 after snow 0$
+expect \] SQ-WE-21 EARLY_WINTER tank empty/\d+$
+expect \] SQ-WE-21 EARLY_WINTER snow [1-9]\d*$
+> pbot remove we21
+> weather clear 1000000
+> forceload remove {QQ1-8} {QQ3-8} {QQ1+8} {QQ3+8}
+reject (\[cdevtest\] .*(done=0|error=)|Unknown (item|block|block type|entity)|Incorrect argument for command|Unknown or incomplete command|That position is not loaded|No player was found|Invalid season)
+

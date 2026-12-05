@@ -1,0 +1,243 @@
+# Row writer C2 (plan_serious_fixes.md step R, 2026-12-04): More Mooblooms rows (server and client). Not run.
+# Format: tools/scratch_query/qrows.py and qrun.py docstrings. MB = mooblooms (test_prefix_index.md); the older
+# SQ-MB-01 to -07 / CQ-MB-08 ids were the monster box (now SQ-MBX / CQ-MBX).
+
+@@section 1
+@@title SQ-MB More Mooblooms save, growth and Sunny strip on a scratch server, 2026-12-04 ([mooblooms.md](../../../../feature_writeup/mooblooms.md) 8)
+@@date 2026-12-04
+@@reviewed 2026-12-04
+@@jars creativeworldgen
+@@sources feature_writeup/mooblooms.md
+@@code development/creativeWorldgen/members/mooblooms/src/main/java/com/SaintAlfonzo/moremooblooms/entity development/creativeWorldgen/members/mooblooms/src/main/java/com/SaintAlfonzo/moremooblooms/compat/BuzzierBeesSet.java development/creativeWorldgen/members/mooblooms/src/main/java/com/SaintAlfonzo/moremooblooms/MMConfig.java
+@@prep toml moremooblooms-common.toml moobloom feedChance 1.0
+@@prep toml moremooblooms-common.toml buzzier_bees disableSunny false
+@@table
+## SQ-MB-08 | variants, bare state and flowers survive a restart; converted cows and grown calves show flowers; old Sunny stripped (MB-24, MB-49, MB-52, MB-83)
+@group A
+@commands boot 1 (`feedChance` 1.0, `disableSunny` false): 11 persistent variants, one bare (`Sheared:1b`), NBT read; a bot feeds a cow a dandelion; a moobloom calf grown with `tickwarp`; Sunny given to a persistent cow; edit `disableSunny = true`, restart; NBT read again
+@pass MB-24: after the restart each of the 11 keeps its `Variant` and the rosebloom its three `Flowers` (same strings as before); MB-49: the bare one still `Sheared:1b` with no flowers; MB-52: the fed cow became a moobloom with 3 flowers, the calf grown has 3 flowers; MB-83: `[moremooblooms] removed Sunny from Cow` at load and the cow has no Sunny effect
+@fails variant lost: `Moobloom.addAdditionalSaveData` / `readAdditionalSaveData` key; flowers rerolled: `refreshFlowers(false)` on load drops pool entries; no flowers after growth: `ageBoundaryReached`; fed cow not converted: `CowFeeding.onEntityInteract` (variant `byFlower` table not synced); Sunny kept: `BuzzierBeesSet.stripSunnyOnJoin` not registered (Buzzier Bees missing in the modset)
+@code development/creativeWorldgen/members/mooblooms/src/main/java/com/SaintAlfonzo/moremooblooms/entity development/creativeWorldgen/members/mooblooms/src/main/java/com/SaintAlfonzo/moremooblooms/compat/BuzzierBeesSet.java
+@jars creativeworldgen
+@sources feature_writeup/mooblooms.md
+@from feature_writeup/mooblooms.md MB-24 MB-49 MB-52 MB-83
+@reviewed 2026-12-04
+> gamerule doMobSpawning false
+> forceload add 6784 6400 6815 6431
+sleep 2
+> summon moremooblooms:moobloom 6786.5 -60 6402.5 {NoAI:1b,PersistenceRequired:1b,Variant:"moremooblooms:moobloom",Tags:["qmb8"]}
+> summon moremooblooms:moobloom 6788.5 -60 6402.5 {NoAI:1b,PersistenceRequired:1b,Variant:"moremooblooms:sunbloom",Tags:["qmb8"]}
+> summon moremooblooms:moobloom 6790.5 -60 6402.5 {NoAI:1b,PersistenceRequired:1b,Variant:"moremooblooms:rosebloom",Tags:["qmb8","qmb8rose"]}
+> summon moremooblooms:moobloom 6792.5 -60 6402.5 {NoAI:1b,PersistenceRequired:1b,Variant:"moremooblooms:peonybloom",Tags:["qmb8"]}
+> summon moremooblooms:moobloom 6794.5 -60 6402.5 {NoAI:1b,PersistenceRequired:1b,Variant:"moremooblooms:onionbloom",Tags:["qmb8"]}
+> summon moremooblooms:moobloom 6796.5 -60 6402.5 {NoAI:1b,PersistenceRequired:1b,Variant:"moremooblooms:bluebloom",Tags:["qmb8"]}
+> summon moremooblooms:moobloom 6798.5 -60 6402.5 {NoAI:1b,PersistenceRequired:1b,Variant:"moremooblooms:orchidbloom",Tags:["qmb8"]}
+> summon moremooblooms:moobloom 6800.5 -60 6402.5 {NoAI:1b,PersistenceRequired:1b,Variant:"moremooblooms:lilybloom",Tags:["qmb8"]}
+> summon moremooblooms:moobloom 6802.5 -60 6402.5 {NoAI:1b,PersistenceRequired:1b,Variant:"moremooblooms:oxeyebloom",Tags:["qmb8"]}
+> summon moremooblooms:moobloom 6804.5 -60 6402.5 {NoAI:1b,PersistenceRequired:1b,Variant:"moremooblooms:azaleabloom",Tags:["qmb8"]}
+> summon moremooblooms:moobloom 6806.5 -60 6402.5 {NoAI:1b,PersistenceRequired:1b,Variant:"moremooblooms:witherbloom",Tags:["qmb8"]}
+> summon moremooblooms:moobloom 6786.5 -60 6406.5 {NoAI:1b,PersistenceRequired:1b,Variant:"moremooblooms:rosebloom",Sheared:1b,Tags:["qmb8bare"]}
+sleep 1
+> data get entity @e[tag=qmb8rose,limit=1] Flowers
+expect has the following entity data: \["[^"]+", "[^"]+", "[^"]+"\]
+> data get entity @e[tag=qmb8bare,limit=1] Sheared
+expect has the following entity data: 1b
+# MB-52: a cow fed a dandelion by a bot (feedChance 1.0), a calf grown up
+> summon minecraft:cow 6790.5 -60 6412.5 {PersistenceRequired:1b,NoAI:1b,Tags:["qmb8cow"]}
+> pbot spawn qmb8 6790.5 -60 6414.5 minecraft:overworld survival
+sleep 5
+> pbot inv qmb8 set 0 minecraft:dandelion 4
+> pbot inv qmb8 select 0
+> pbot interact qmb8 @e[tag=qmb8cow,limit=1]
+sleep 1
+> cdevtest entities 6790 -60 6412 3 type=moremooblooms:moobloom nbt
+count verb=entities type=moremooblooms:moobloom .*Flowers:\[\S+,\S+,\S+\] >= 1
+> summon moremooblooms:moobloom 6798.5 -60 6412.5 {PersistenceRequired:1b,NoAI:1b,Age:-100,Variant:"moremooblooms:lilybloom",Tags:["qmb8calf"]}
+sleep 1
+> data get entity @e[tag=qmb8calf,limit=1] Flowers
+expect has the following entity data: \[\]
+> cdevtest tickwarp 140
+waitlog verb=tickwarp end=done 60
+> data get entity @e[tag=qmb8calf,limit=1] Flowers
+expect has the following entity data: \["[^"]+", "[^"]+", "[^"]+"\]
+# MB-83: Sunny on a persistent cow while the switch is off
+> summon minecraft:cow 6806.5 -60 6412.5 {PersistenceRequired:1b,NoAI:1b,Tags:["qmb8sun"]}
+> effect give @e[tag=qmb8sun] buzzier_bees:sunny 100000 0
+> data get entity @e[tag=qmb8sun,limit=1] ActiveEffects
+expect buzzier_bees:sunny|Id:\d+
+> pbot remove qmb8
+> save-all flush
+sleep 3
+edit python3 "$INST/tools/scratch_query/qrun.py" toml config/moremooblooms-common.toml buzzier_bees disableSunny true
+restart
+bootexpect Done \(
+> forceload add 6784 6400 6815 6431
+sleep 5
+waitlog \[moremooblooms\] removed Sunny from Cow 20
+> data get entity @e[tag=qmb8rose,limit=1] Flowers
+expect has the following entity data: \["[^"]+", "[^"]+", "[^"]+"\]
+> data get entity @e[tag=qmb8bare,limit=1] Sheared
+> data get entity @e[tag=qmb8bare,limit=1] Flowers
+expect has the following entity data: \[\]
+> execute as @e[tag=qmb8] run data get entity @s Variant
+count has the following entity data: "moremooblooms:\w+" >= 11
+> data get entity @e[tag=qmb8sun,limit=1] ActiveEffects
+reject buzzier_bees:sunny
+reject (\[cdevtest\] .*(done=0|error=)|Unknown (item|block|block type|entity|effect)|Incorrect argument for command|Unknown or incomplete command|That position is not loaded|No (player|entity) was found|no such bot)
+look the 11 Variant lines name each variant once; Sheared reads 1b after the restart; the rosebloom's Flowers line after the restart equals the one before it (MB-24)
+> kill @e[type=!minecraft:player,x=6800,y=-60,z=6410,distance=..30]
+> forceload remove 6784 6400 6815 6431
+
+@@section 2
+@@title CQ-MB More Mooblooms on a client: looks, names, JEI pages, egg restock, 2026-12-04 ([mooblooms.md](../../../../feature_writeup/mooblooms.md) 5, 8)
+@@date 2026-12-04
+@@reviewed 2026-12-04
+@@jars creativeworldgen
+@@sources feature_writeup/mooblooms.md
+@@code development/creativeWorldgen/members/mooblooms/src/main/java/com/SaintAlfonzo/moremooblooms/client development/creativeWorldgen/members/mooblooms/src/main/java/com/SaintAlfonzo/moremooblooms/compat development/creativeWorldgen/members/mooblooms/src/main/java/com/SaintAlfonzo/moremooblooms/item development/creativeWorldgen/members/mooblooms/src/main/resources
+@@text
+@@text Capture client (void world, platforms near y 100); JEI pages judged from shots.
+@@text
+@@table
+## CQ-MB-09 | the 11 variants render with their flowers, sunbloom faces forward, WTHIT and the death message show the variant name (MB-74, MB-25, MB-105 world half)
+@group client
+@commands platform at 6400 100 6528; the 11 variants summoned in a row (NoAI), shots from the front and the side; WTHIT on the rosebloom; a rosebloom killed, chat shot
+@pass MB-74: LOOK each coat with three flowers from its pool; sunflower, peony, lilac and rose bush show their top halves; azaleabloom's bushes half size; MB-105: the sunbloom's sunflower heads show the face (yellow petals, brown disc) from the front; MB-25: WTHIT reads "Rosebloom", the chat line "Rosebloom was killed"
+@fails coat or flowers wrong: `MoobloomRenderer` / `MoobloomFlowerLayer` and the variant json textures; double plants as stems only: the top-half pass in `MoobloomFlowerLayer`; name "Moobloom" for all: `Moobloom.getTypeName` per variant lang key
+@jars creativeworldgen
+@sources feature_writeup/mooblooms.md
+@from feature_writeup/mooblooms.md MB-74 MB-25 MB-105
+@reviewed 2026-12-04
+do {"macro": "clean_shot"}
+> forceload add 6400 6528 6431 6559
+> fill 6400 100 6528 6428 100 6540 minecraft:grass_block
+> fill 6400 101 6528 6428 106 6540 minecraft:air
+> summon moremooblooms:moobloom 6402 101 6534 {NoAI:1b,PersistenceRequired:1b,Rotation:[180f,0f],Variant:"moremooblooms:moobloom"}
+> summon moremooblooms:moobloom 6404 101 6534 {NoAI:1b,PersistenceRequired:1b,Rotation:[180f,0f],Variant:"moremooblooms:sunbloom"}
+> summon moremooblooms:moobloom 6406 101 6534 {NoAI:1b,PersistenceRequired:1b,Rotation:[180f,0f],Variant:"moremooblooms:rosebloom",Tags:["qmb9rose"]}
+> summon moremooblooms:moobloom 6408 101 6534 {NoAI:1b,PersistenceRequired:1b,Rotation:[180f,0f],Variant:"moremooblooms:peonybloom"}
+> summon moremooblooms:moobloom 6410 101 6534 {NoAI:1b,PersistenceRequired:1b,Rotation:[180f,0f],Variant:"moremooblooms:onionbloom"}
+> summon moremooblooms:moobloom 6412 101 6534 {NoAI:1b,PersistenceRequired:1b,Rotation:[180f,0f],Variant:"moremooblooms:bluebloom"}
+> summon moremooblooms:moobloom 6414 101 6534 {NoAI:1b,PersistenceRequired:1b,Rotation:[180f,0f],Variant:"moremooblooms:orchidbloom"}
+> summon moremooblooms:moobloom 6416 101 6534 {NoAI:1b,PersistenceRequired:1b,Rotation:[180f,0f],Variant:"moremooblooms:lilybloom"}
+> summon moremooblooms:moobloom 6418 101 6534 {NoAI:1b,PersistenceRequired:1b,Rotation:[180f,0f],Variant:"moremooblooms:oxeyebloom"}
+> summon moremooblooms:moobloom 6420 101 6534 {NoAI:1b,PersistenceRequired:1b,Rotation:[180f,0f],Variant:"moremooblooms:azaleabloom"}
+> summon moremooblooms:moobloom 6422 101 6534 {NoAI:1b,PersistenceRequired:1b,Rotation:[180f,0f],Variant:"moremooblooms:witherbloom"}
+do {"look": {"from": "6407 103 6529", "at": "6407 101 6534"}}
+do {"wait": "chunks"}
+do {"wait": 20}
+shot mb74_variants_1_to_5
+do {"look": {"from": "6417 103 6529", "at": "6417 101 6534"}}
+do {"wait": 10}
+shot mb74_variants_6_to_11
+do {"look": {"from": "6404 102 6531", "at": "6404 102 6534"}}
+do {"wait": 10}
+shot mb105_sunbloom_front
+do {"look": {"from": "6412 103 6537", "yaw": 90, "pitch": 20}}
+do {"wait": 10}
+shot mb74_variants_side
+do {"look": {"from": "6406 102 6531", "at": "6406 101 6534"}}
+do {"wait": 10}
+do {"target": true, "expect": "entity moremooblooms:moobloom"}
+shot mb25_wthit_rosebloom
+> kill @e[tag=qmb9rose]
+do {"wait": 10}
+shot mb25_death_message
+look MB-74: each coat and three pool flowers, double plants with tops, azaleabloom bushes half size; MB-105: sunflower faces; MB-25: WTHIT "Rosebloom" and the chat line "Rosebloom was killed"
+> kill @e[type=moremooblooms:moobloom,x=6412,y=101,z=6534,distance=..20]
+> fill 6400 100 6528 6428 106 6540 minecraft:air
+> forceload remove 6400 6528 6431 6559
+do {"macro": "clean_shot_end"}
+
+## CQ-MB-10 | JEI: 11 named eggs with info pages, middle-click egg, no buttercup or Buzzier Bees egg, no Just Enough Breeding page for Buzzier Bees' moobloom (MB-71, MB-102, MB-62, MB-103)
+@group client
+@commands JEI search `moobloom` and `buttercup`; creative inventory search; info page of three eggs; JEI uses of Buzzier Bees' egg; pick-block on a moobloom
+@pass MB-71: `jei_search "moobloom"` lists 11 `moremooblooms:moobloom_spawn_egg` stacks and no `buzzier_bees:moobloom_spawn_egg`; each named "<Name> Spawn Egg"; pick-block on a lilybloom gives the lilybloom egg (Variant in its NBT); MB-62: `jei_search "buttercup"` n 0; MB-103: no Just Enough Breeding page for Buzzier Bees' moobloom; MB-102: LOOK the info pages are a few short lines whose numbers match `moremooblooms-common.toml`
+@fails eggs missing: `MoobloomSpawnEggItem.fillItemCategory` / `MoreMoobloomsJeiPlugin` subtypes; BB egg shown: `hideMoobloomEgg` switch, `BuzzierBeesSet`; JEBr page for BB: `MoreMoobloomsJeiPlugin` JEBR_BREEDING hide
+@jars creativeworldgen
+@sources feature_writeup/mooblooms.md
+@from feature_writeup/mooblooms.md MB-71 MB-102 MB-62 MB-103
+@reviewed 2026-12-04
+do {"macro": "clean_shot"}
+> forceload add 6464 6528 6495 6559
+> fill 6464 100 6528 6474 100 6538 minecraft:stone
+> tp @s 6468 101 6530 0 20
+do {"wait": "jei"}
+do {"jei_search": "moobloom", "expect": "n (1[1-9]|[2-9]\\d) ", "reject": "buzzier_bees:moobloom_spawn_egg"}
+do {"tooltip_text": "moremooblooms:moobloom_spawn_egg", "expect": "Spawn Egg"}
+shot mb71_jei_moobloom_list
+do {"jei_search": "buttercup", "expect": "n 0 "}
+do {"jei_search": ""}
+do {"screen": "jei_recipes:moremooblooms:moobloom_spawn_egg"}
+shot mb102_egg_info_page
+do {"screen": "close"}
+> summon moremooblooms:moobloom 6468 101 6534 {NoAI:1b,PersistenceRequired:1b,Variant:"moremooblooms:lilybloom"}
+do {"look": {"from": "6468 102 6531", "at": "6468 101 6534"}}
+do {"wait": 10}
+do {"target": true, "expect": "entity moremooblooms:moobloom"}
+look MB-71: 11 coloured eggs named per variant; MB-102: each info page a few short lines (pool odds, food, shearing) with the config's numbers; MB-103: no "Breeding" (Just Enough Breeding) page for Buzzier Bees' moobloom; pick-block by hand: middle-click the lilybloom -> the Lilybloom egg
+> kill @e[type=moremooblooms:moobloom,x=6468,y=101,z=6534,distance=..5]
+> fill 6464 100 6528 6474 100 6538 minecraft:air
+> forceload remove 6464 6528 6495 6559
+do {"macro": "clean_shot_end"}
+
+## CQ-MB-11 | JEI Moobloom Breeding, Shearing and Conversion pages (MB-81, MB-101, MB-100, MB-104, MB-105 JEI half)
+@group client
+@commands JEI uses of the rosebloom and moobloom eggs (Breeding), shears (Shearing), dandelion (Conversion); category views of the three; hover the output slots
+@pass LOOK MB-81 MB-101: rosebloom + rosebloom -> rosebloom 100%; rosebloom + lilybloom -> peonybloom 35% / random 65%; a random-calf page without witherbloom; moobloom + moobloom -> sunbloom 10% / moobloom 90%; each parent's food cycles; MB-100: 11 Shearing pages, rosebloom rose bush 1.5, poppy 1.2, red tulip 0.3 per shear, witherbloom wither rose 0.3, the rendered moobloom cycles its pool and turns with the mouse, the cow egg slot shown (shearBareToCow true); MB-104: cow + dandelion -> moobloom 90 % / sunbloom 10 % in the hover, chance per food, calf note on the cow slot; MB-105: sunflower heads face forward on the sunbloom pages
+@fails page missing: `MoreMoobloomsJeiPlugin.registerRecipes` (variant data not synced, `SyncVariantsPacket`); numbers off: `MoobloomBreeding` table or `MoobloomShearingCategory` weights; sunflower backwards: the JEI display entity's yaw in `MoobloomShearingCategory` / `MoobloomConversionCategory`
+@jars creativeworldgen
+@sources feature_writeup/mooblooms.md
+@from feature_writeup/mooblooms.md MB-81 MB-101 MB-100 MB-104 MB-105
+@reviewed 2026-12-04
+do {"macro": "clean_shot"}
+do {"wait": "jei"}
+do {"screen": "jei_category:moremooblooms:breeding"}
+shot mb101_breeding_first
+do {"screen": "jei_uses:moremooblooms:moobloom_spawn_egg"}
+shot mb81_egg_uses
+do {"screen": "jei_category:moremooblooms:shearing"}
+shot mb100_shearing_first
+do {"hover": {"anchor": "gui", "x": 120, "y": 20}}
+shot mb100_shearing_hover
+do {"screen": "jei_uses:minecraft:shears"}
+shot mb100_shears_uses
+do {"screen": "jei_category:moremooblooms:conversion"}
+shot mb104_conversion_first
+do {"screen": "jei_uses:minecraft:dandelion"}
+shot mb104_dandelion_uses
+do {"hover": {"anchor": "gui", "x": 120, "y": 20}}
+shot mb104_dandelion_hover
+do {"screen": "jei_uses:minecraft:sunflower"}
+shot mb105_sunbloom_pages
+do {"screen": "close"}
+look MB-81, MB-101, MB-100, MB-104, MB-105 as in the pass; pages after the first of each category by hand if the shot shows another variant
+do {"macro": "clean_shot_end"}
+
+## CQ-MB-12 | Quark restock ignores the moobloom egg (MB-72)
+@group client
+@commands survival on a floor; a single Rosebloom egg in hotbar slot 0, a Lilybloom egg in main slot 9; use the Rosebloom egg on the floor; read slots 0 and 9
+@pass MB-72: slot 0 empty after the use, slot 9 still holds the Lilybloom egg (Quark's restock ignores `moremooblooms:moobloom_spawn_egg`); the second half (egg removed from Quark's ignored items -> slot 0 refills) by hand
+@fails refilled: the pack's Quark `ignoredItems` entry for the egg missing from the Quark config (configs_edited copy)
+@jars creativeworldgen
+@sources feature_writeup/mooblooms.md
+@from feature_writeup/mooblooms.md MB-72
+@reviewed 2026-12-04
+> forceload add 6528 6528 6559 6559
+> fill 6528 100 6528 6538 100 6538 minecraft:stone
+> clear @s
+> tp @s 6532 101 6532 0 60
+> gamemode survival
+> item replace entity @s hotbar.0 with moremooblooms:moobloom_spawn_egg{EntityTag:{Variant:"moremooblooms:rosebloom"}} 1
+> item replace entity @s inventory.0 with moremooblooms:moobloom_spawn_egg{EntityTag:{Variant:"moremooblooms:lilybloom"}} 1
+do {"slot": 0}
+do {"look": {"from": "6532 102 6531", "at": "6532 100 6534"}}
+do {"use": "block"}
+do {"wait": 10}
+do {"slot_item": 0, "expect": "empty"}
+do {"slot_item": 9, "expect": "moremooblooms:moobloom_spawn_egg"}
+> gamemode creative
+> kill @e[type=moremooblooms:moobloom,x=6532,y=101,z=6534,distance=..6]
+> clear @s
+> fill 6528 100 6528 6538 100 6538 minecraft:air
+> forceload remove 6528 6528 6559 6559

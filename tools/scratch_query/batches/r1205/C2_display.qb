@@ -1,0 +1,109 @@
+# Scratch run r1205w row writer C2 (fork F2, 2026-12-04): never-run tests of the Display Delight port (display_delight.md
+# DDP). Not run. Section 1 is a server row (bot use, block states); section 2 a client row in the void capture world,
+# cell x 22320, z 22000. Map: perf/runs/r1205w/C2_map.csv.
+
+@@section 1
+@@title C2 Display Delight plate interactions, server (r1205w)
+@@date 2026-12-04
+@@reviewed 2026-12-04
+@@jars creativecommon creativedelight creativedevtools
+@@sources feature_writeup/display_delight.md
+@@code development/creativeDelight/members/display/src/main/java/com/jkvin114/displaydelight/events/DisplayEvents.java development/creativeDelight/members/display/src/main/java/com/jkvin114/displaydelight/events/InterationManager.java
+
+## SQ-DDP-08 | Axe hides the plate and drops it; a Food Plate puts it back and is used up
+@group A
+@commands Bot with a stone axe uses a plated hamburger; state and dropped items; then the bot holds 2 Food Plates and uses the same block; state and inventory
+@pass DDP-04: after the axe `plate_hidden=true` and one `displaydelight:food_plate` dropped; after the Food Plate use `plate_hidden=false` and the bot holds 1 Food Plate (one used). The lower food without the plate is visual (CQ-DDP-03 shot)
+@fails nothing happens: `[display]` `DISABLE_HIDE_PLATE_INTERACTION` / `DISABLE_PUT_PLATE_INTERACTION` set, or the RightClickBlock handler in `DisplayEvents` not reached for this block; no plate drop: `BlockAssociations.getPlatedItemFor` has no link for the hamburger (`isCompatLoaded`)
+@from DDP-04
+> forceload add 22320 22032 22335 22047
+sleep 3
+> fill 22320 -61 22032 22335 -61 22047 minecraft:stone
+> fill 22320 -60 22032 22335 -56 22047 minecraft:air
+> kill @e[type=minecraft:item,x=22320,y=-64,z=22032,dx=16,dy=10,dz=16]
+> setblock 22326 -60 22038 displaydelight:plated_hamburger
+> pbot spawn ddp8 22326.5 -60 22036.5 minecraft:overworld survival
+sleep 3
+> clear ddp8
+> pbot inv ddp8 set 0 minecraft:stone_axe 1
+> pbot inv ddp8 select 0
+> pbot use ddp8 22326 -60 22038 up
+sleep 1
+> cdevtest state 22326 -60 22038
+> cdevtest items 22326 -60 22038 3 keep
+expect verb=state pos=22326,-60,22038 state="displaydelight:plated_hamburger\[[^"]*plate_hidden=true
+expect verb=items items=\S*displaydelight:food_plate[*:]1\b
+> kill @e[type=minecraft:item,x=22320,y=-64,z=22032,dx=16,dy=10,dz=16]
+> clear ddp8
+> pbot inv ddp8 set 0 displaydelight:food_plate 2
+> pbot inv ddp8 select 0
+> pbot use ddp8 22326 -60 22038 up
+sleep 1
+> cdevtest state 22326 -60 22038
+> pbot inv ddp8 get
+expect verb=state pos=22326,-60,22038 state="displaydelight:plated_hamburger\[[^"]*plate_hidden=false
+expect verb=pbot.inv bot=ddp8 slot=0 item=displaydelight:food_plate\*1$
+reject (Unknown (item|block|block type|entity)|Incorrect argument for command|no such bot|\[cdevtest\] .*(done=0|error=))
+> pbot remove ddp8
+> fill 22320 -60 22032 22335 -56 22047 minecraft:air
+
+@@section 2
+@@title C2 Display Delight particles, names and icons, client (r1205w)
+@@date 2026-12-04
+@@reviewed 2026-12-04
+@@jars creativecommon creativedelight creativedevtools
+@@sources feature_writeup/display_delight.md
+@@code development/creativeDelight/members/display/src/main kubejs/assets/displaydelight/lang
+
+## CQ-DDP-03 | Blazing Chili flames, Hot Cocoa steam; Placed / Plated names and 3D icons in JEI and WTHIT
+@group client
+@commands place Blazing Chili and Hot Cocoa, shot; a plated hamburger with and without its plate (axe), shot; place 5 new blocks (Plated Cave Hamburger, Plated Bison Burger, Plated Escargot, Placed Blazing Chili, Placed Hot Cocoa): WTHIT shot each, tooltip names, item stage shots, JEI search
+@pass DDP-07: flames above the chili, steam above the cocoa (shot); DDP-04 visual half: without the plate the burger sits lower; DDP-11: names "Plated Cave Hamburger", "Plated Bison Burger", "Plated Escargot", "Placed Blazing Chili", "Placed Hot Cocoa" in the tooltips, WTHIT and JEI; icons 3D, no purple-black cube
+@fails "... Block" names: the pack lang override in kubejs/assets/displaydelight/lang not loaded (lang priority); purple cube: the item model parent missing in the port
+@from DDP-07 DDP-11
+do {"macro": "clean_shot"}
+> forceload add 22320 22000 22335 22015
+> fill 22320 100 22000 22335 100 22015 minecraft:stone
+> fill 22320 101 22000 22335 105 22015 minecraft:air
+> setblock 22322 101 22006 displaydelight:fr_blazing_chili
+> setblock 22324 101 22006 displaydelight:hot_cocoa
+> setblock 22326 101 22006 displaydelight:md_plated_cave_hamburger
+> setblock 22328 101 22006 displaydelight:ad_plated_bison_burger
+> setblock 22330 101 22006 displaydelight:abd_plated_escargot
+> setblock 22332 101 22006 displaydelight:plated_hamburger
+> setblock 22333 101 22006 displaydelight:plated_hamburger[plate_hidden=true]
+do {"look": {"from": "22323 102.4 22004", "at": "22323 101.3 22006"}}
+do {"wait": "chunks"}
+do {"wait": 40}
+shot chili_cocoa_particles
+do {"look": {"from": "22332 102.4 22004", "at": "22332 101.2 22006"}}
+do {"wait": 10}
+shot hamburger_plate_and_no_plate
+do {"look": {"from": "22322 102.62 22004", "at": "22322 101.2 22006"}}
+shot wthit_blazing_chili
+do {"look": {"from": "22324 102.62 22004", "at": "22324 101.2 22006"}}
+shot wthit_hot_cocoa
+do {"look": {"from": "22326 102.62 22004", "at": "22326 101.2 22006"}}
+shot wthit_cave_hamburger
+do {"look": {"from": "22328 102.62 22004", "at": "22328 101.2 22006"}}
+shot wthit_bison_burger
+do {"look": {"from": "22330 102.62 22004", "at": "22330 101.2 22006"}}
+shot wthit_escargot
+do {"tooltip_text": "displaydelight:md_plated_cave_hamburger", "expect": "0: Plated Cave Hamburger$"}
+do {"tooltip_text": "displaydelight:ad_plated_bison_burger", "expect": "0: Plated Bison Burger$"}
+do {"tooltip_text": "displaydelight:abd_plated_escargot", "expect": "0: Plated Escargot$"}
+do {"tooltip_text": "displaydelight:fr_blazing_chili", "expect": "0: Placed Blazing Chili$"}
+do {"tooltip_text": "displaydelight:hot_cocoa", "expect": "0: Placed Hot Cocoa$"}
+do {"tooltip": "displaydelight:ad_plated_bison_burger"}
+shot icon_bison_burger
+do {"tooltip": "displaydelight:abd_plated_escargot"}
+shot icon_escargot
+do {"screen": "close"}
+do {"wait": "jei"}
+do {"jei_search": "plated bison burger"}
+do {"jei_search": "placed blazing chili"}
+do {"jei_search": "plated escargot"}
+do {"screen": "close"}
+look chili_cocoa_particles: flames above the chili, steam above the cocoa; hamburger_plate_and_no_plate: the right burger sits lower with no plate; WTHIT shots name each block "Plated ..." / "Placed ..." (no "Block" suffix); icon shots 3D, no purple-black cube; READ jei_search lines: n 0 means JEI hides the placed blocks (then DDP-11's JEI half is moot: record it, compare with the jei hide list)
+> fill 22320 100 22000 22335 105 22015 minecraft:air
+do {"macro": "clean_shot_end"}

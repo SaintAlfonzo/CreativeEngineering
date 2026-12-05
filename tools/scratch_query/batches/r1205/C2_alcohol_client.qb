@@ -1,0 +1,394 @@
+# Run r1205 (row writer C2, plan_serious_fixes.md step R, 2026-12-04): client rows for alcohol.md tests that had no
+# batch row (Brewin' keg, tooltips, coaster, Vinery banner and stem). Client from run_captures.py serve, single-player
+# capture world (void, platforms near y 100). Rows take their own area: x 3000 + 64 n, z 3000.
+@@section 1
+@@title CQ-AL / CQ-VB Brewin' and Vinery ports, client checks, 2026-12-04 ([alcohol.md](../../../../feature_writeup/alcohol.md) 7, 8, 10, 11, 12)
+@@date 2026-12-04
+@@reviewed 2026-12-04
+@@jars creativebrewing creativedelight creativecompat creativedevtools
+@@sources feature_writeup/alcohol.md
+@@code development/creativeBrewing/members/brewin/src/main development/creativeBrewing/members/vinery/src/main development/creativeBrewing/src/main development/creativeCompat/src/main/java/com/SaintAlfonzo/creativecompat/compat/WthitCoaster.java kubejs/data/creativedelight/kubejs/creativedelight/placeable_tags.js
+@@table
+
+## CQ-AL-01 | heat, cold, keg, cask and crate tooltip lines; coaster tag line; Quark "Intoxicating Drink"
+@group client
+@commands tooltip_text reads of furnace, brazier, blaze burner, campfire, snow block, ice, permafrost, keg (empty and with beer), Heating Cask, Ice Crate, beer, vodka, Bellini, Bottle of Wodka, Aegis Wine, rotten flesh, Hamburger, Hot Cocoa, Green Tea, stone
+@pass AL-77: heat blocks "Heats the surrounding environment" then "Useful for keg brewing and wine casking"; cold blocks "Cools ..." and the same line; keg "Sensitive to hot and cold blocks in the environment". AL-51: cask and crate show the keg source line (cask also stove and steam lines: LOOK at the read). AL-64 (tooltip half): keg shows "Pipes can only drain it while it isn't fermenting". AL-50 (item half): a keg item holding beer lists Tipsy and Intoxication like the beer tankard. AL-88: beer, vodka, Bellini, Wodka, Aegis Wine say "Intoxicating Drink", rotten flesh "Disgusting Snack"; effect lines read "Intoxication (m:ss)"; the wine lists its own effect, then Intoxication and Nausea. AL-93 / AL-52 (tooltip half): "Placeable on a coaster" on the Hamburger, beer and Hot Cocoa, not on Aegis Wine, Green Tea or stone
+@fails heat/cold lines: `BnCClientForgeEvents.onItemTooltip` or the `#brewinandchewin:heat_sources` / `freeze_sources` tags; Quark word: `IntoxicatingDrinkTooltip` (Creative Brewing) or `[alcohol] quarkLine`; coaster line: `placeable_tags.js` tag fill; keg effect lines: `KegItem.appendHoverText` / `BoozeItem.addFluidEffectLines`
+@from AL-77 AL-51 AL-64 AL-50 AL-88 AL-93 AL-52
+do {"tooltip_text": "minecraft:furnace", "expect": "Heats the surrounding environment"}
+do {"tooltip_text": "minecraft:furnace", "expect": "Useful for keg brewing and wine casking"}
+do {"tooltip_text": "decorative_blocks:brazier", "expect": "Heats the surrounding environment"}
+do {"tooltip_text": "create:blaze_burner", "expect": "Heats the surrounding environment"}
+do {"tooltip_text": "minecraft:campfire", "expect": "Heats the surrounding environment"}
+do {"tooltip_text": "minecraft:snow_block", "expect": "Cools the surrounding environment"}
+do {"tooltip_text": "minecraft:ice", "expect": "Cools the surrounding environment"}
+do {"tooltip_text": "quark:permafrost", "expect": "Cools the surrounding environment"}
+do {"tooltip_text": "quark:permafrost", "expect": "Useful for keg brewing and wine casking"}
+do {"tooltip_text": "brewinandchewin:keg", "expect": "Sensitive to hot and cold blocks in the environment"}
+do {"tooltip_text": "brewinandchewin:keg", "expect": "Pipes can only drain it while it isn't fermenting"}
+do {"tooltip_text": "brewinandchewin:keg", "nbt": "{BlockEntityTag:{FluidTank:{FluidName:\"brewinandchewin:beer\",Amount:1000}}}", "expect": "Tipsy"}
+do {"tooltip_text": "brewinandchewin:keg", "nbt": "{BlockEntityTag:{FluidTank:{FluidName:\"brewinandchewin:beer\",Amount:1000}}}", "expect": "Intoxication"}
+do {"tooltip_text": "brewinandchewin:beer", "expect": "Tipsy"}
+do {"tooltip_text": "brewinandchewin:heating_cask"}
+do {"tooltip_text": "brewinandchewin:ice_crate"}
+do {"tooltip_text": "brewinandchewin:beer", "expect": "Intoxicating Drink", "reject": "Disgusting Snack"}
+do {"tooltip_text": "brewinandchewin:beer", "expect": "Intoxication \\(\\d+:\\d\\d\\)"}
+do {"tooltip_text": "brewinandchewin:vodka", "expect": "Intoxicating Drink"}
+do {"tooltip_text": "fruitsdelight:bellini_cocktail", "expect": "Intoxicating Drink"}
+do {"tooltip_text": "tmted:bottle_of_wodka", "expect": "Intoxicating Drink"}
+do {"tooltip_text": "vinery:aegis_wine", "expect": "Intoxicating Drink"}
+do {"tooltip_text": "vinery:aegis_wine", "expect": "Nausea"}
+do {"tooltip_text": "minecraft:rotten_flesh", "expect": "Disgusting Snack"}
+do {"tooltip_text": "farmersdelight:hamburger", "expect": "Placeable on a coaster"}
+do {"tooltip_text": "brewinandchewin:beer", "expect": "Placeable on a coaster"}
+do {"tooltip_text": "farmersdelight:hot_cocoa", "expect": "Placeable on a coaster"}
+do {"tooltip_text": "vinery:aegis_wine", "reject": "Placeable on a coaster"}
+do {"tooltip_text": "farmersrespite:green_tea", "reject": "Placeable on a coaster"}
+do {"tooltip_text": "minecraft:stone", "reject": "Placeable on a coaster"}
+look AL-51: Heating Cask READ lines carry the keg source line plus the stove and steam lines; Ice Crate the keg source line. AL-50: the keg-with-beer Tipsy / Intoxication durations equal the beer tankard's. AL-88: the Aegis Wine lines run its own effect, then Intoxication, then Nausea. AL-52 expects Vinery wine NOT placeable since alcohol.md 12 (AL-93); the older AL-52 text says a Vinery wine is placeable: AL-93 wins
+
+## CQ-AL-02 | keg GUI, recipe book, JEI Fermenting and Cheese pages: slot icon, no missing texture, fluid tank effects
+@group client
+@commands place an empty keg and a keg with 1000 mB beer; open the empty keg (shot), its recipe book (shot); open the beer keg, hover the tank; JEI recipes of beer and of the flaxen cheese wheel (shots)
+@pass AL-78: the empty keg's container slot shows the gray tankard outline. AL-55: no black and purple in the keg GUI, its recipe book or the JEI pages. AL-38: the Fermenting page shows ferment and pour; a Cheese aging page exists. AL-50 (GUI half): the tank tooltip of the beer keg lists the same effect lines as the beer item. AL-49: the beer page's result tank tooltip has Tipsy and Intoxication with the beer tankard's durations; the cheese page none. AL-43 (look half): the recipe book ghost shows the water gauge and the Normal bar
+@fails slot icon: the port's container slot background sprite (KegMenu slot 4, `createKegContainerSlot`); missing texture: keg screen atlas paths; JEI effects: the port's JEI fluid tooltip callback (alcohol.md 8.2)
+@from AL-78 AL-55 AL-38 AL-50 AL-49 AL-43
+do {"macro": "clean_shot"}
+> forceload add 3000 3000 3031 3031
+> fill 3000 99 3000 3015 99 3015 minecraft:stone
+> fill 3000 100 3000 3015 104 3015 minecraft:air
+> setblock 3004 100 3004 brewinandchewin:keg[facing=south]
+> setblock 3008 100 3004 brewinandchewin:keg[facing=south]{FluidTank:{FluidName:"brewinandchewin:beer",Amount:1000}}
+> tp @s 3004 100 3001 0 30
+do {"look": {"from": "3004 101.62 3001", "at": "3004 100 3004"}}
+do {"wait": "chunks"}
+do {"use": "block"}
+do {"wait": 10}
+do {"screen_info": true}
+shot keg_empty_gui
+do {"widgets": true}
+look AL-78: the container slot (right of the four inputs, under the arrow) shows a gray tankard outline; AL-55: no black and purple anywhere; the READ widgets list has the recipe book button (index for the next run)
+do {"click_widget": {"class": "ImageButton", "n": 0}}
+do {"wait": 5}
+shot keg_recipe_book
+do {"screen": "close"}
+do {"look": {"from": "3008 101.62 3001", "at": "3008 100 3004"}}
+do {"use": "block"}
+do {"wait": 10}
+do {"hover": {"anchor": "gui", "x": 16, "y": 35}}
+shot keg_beer_tank_tooltip
+do {"screen": "close"}
+do {"wait": "jei"}
+do {"screen": "jei_recipes:brewinandchewin:beer"}
+shot jei_beer_fermenting
+do {"hover": {"anchor": "center", "x": 40, "y": 0}}
+shot jei_beer_result_hover
+do {"screen": "close"}
+do {"screen": "jei_recipes:brewinandchewin:flaxen_cheese_wheel"}
+shot jei_flaxen_cheese
+do {"screen": "close"}
+look AL-43: recipe book shot shows the keg recipes; AL-50: the tank tooltip (hover at the fluid gauge, gui x 16 y 35; move the hover if the shot misses it) lists Tipsy and Intoxication; AL-38 / AL-49: the beer page has ferment and pour parts, the result-tank hover lists Tipsy and Intoxication (move the hover onto the tank if it missed), the cheese page is an aging page with no effect lines; AL-55: no missing texture in any shot
+> fill 3000 99 3000 3015 104 3015 minecraft:air
+> forceload remove 3000 3000 3031 3031
+do {"macro": "clean_shot_end"}
+
+## CQ-AL-03 | keg: pour beer into tankards in the GUI; a broken keg keeps its tank and places back with it
+@group client
+@commands keg with 1000 mB beer: 4 tankards into the container slot (click_slot), read the output slot and the tank; keg with 500 mB beer broken by `/cdevtest break ... keep`, the dropped item picked up, its tooltip read, placed back, tank read
+@pass AL-02: output slot `brewinandchewin:beer x4`, the tank empty (`/cdevtest tank` amount 0 or no fluid). AL-13: the dropped keg item carries `FluidTank` 500 mB beer (data get), its tooltip lists the beer's Tipsy line; placed again, `/cdevtest tank` shows 500 mB beer
+@fails pour: `KegBlockEntity` container-to-result tick or slot 4 rule (KegMenu line 140); kept tank: the keg's loot table (`copy_nbt` of FluidTank) or `KegItem`
+@from AL-02 AL-13
+do {"macro": "clean_shot"}
+> forceload add 3064 3000 3095 3031
+> fill 3064 99 3000 3079 99 3015 minecraft:stone
+> fill 3064 100 3000 3079 104 3015 minecraft:air
+> setblock 3068 100 3004 brewinandchewin:keg[facing=south]{FluidTank:{FluidName:"brewinandchewin:beer",Amount:1000}}
+> item replace entity @s hotbar.0 with brewinandchewin:tankard 4
+do {"look": {"from": "3068 101.62 3001", "at": "3068 100 3004"}}
+do {"wait": "chunks"}
+do {"use": "block"}
+do {"wait": 10}
+do {"click_slot": 35}
+do {"click_slot": 4}
+do {"wait": 40}
+do {"slot_item": 5, "expect": "brewinandchewin:beer x4"}
+shot keg_poured
+do {"screen": "close"}
+> cdevtest tank 3068 100 3004
+expect \[cdevtest\] verb=tank tanks=\d+ fluids=0:empty/
+> clear @s
+> setblock 3072 100 3004 brewinandchewin:keg[facing=south]{FluidTank:{FluidName:"brewinandchewin:beer",Amount:500}}
+> cdevtest break 3072 100 3004 keep
+sleep 1
+> data get entity @e[type=minecraft:item,x=3072,y=100,z=3004,distance=..3,limit=1] Item
+expect FluidTank: \{(?:(?!\}).)*Amount: 500
+> tp @s 3072 100 3004
+do {"wait": 20}
+do {"slot": 0}
+do {"held": true, "expect": "main brewinandchewin:keg"}
+do {"tooltip_text": "held", "expect": "Tipsy"}
+do {"look": {"from": "3072 101.62 3001", "at": "3072 99 3004"}}
+do {"use": "block"}
+do {"wait": 5}
+> cdevtest tank 3072 100 3004
+expect \[cdevtest\] verb=tank tanks=\d+ fluids=0:brewinandchewin:beer\*500/
+look AL-02: shot keg_poured shows 4 beers in the output and an empty gauge
+> fill 3064 99 3000 3079 104 3015 minecraft:air
+> forceload remove 3064 3000 3095 3031
+do {"macro": "clean_shot_end"}
+
+## CQ-AL-04 | keg JEI [+]: fill one set, shift-fill, empty first, error messages
+@group client
+@commands empty keg at Normal temperature; wheat, wheat seeds, brown mushrooms and water buckets in the inventory; open the keg, JEI beer recipe, click [+] (READ widgets first: the button's label), read the keg's slots and tank; shift-click [+]; beer keg + milk recipe with and without tankards; a keg between lava (hot) for the wrong-temperature message; no containers; a full inventory
+@pass AL-67: one click puts one set into the grid, the tank holds exactly one recipe's water, the empty buckets are back in the inventory. AL-68: shift fills as many sets as items and fluid allow, the tank a whole multiple. AL-44: the [+] moves items into the four slots, the fluid slot does not block it. AL-69: with beer in the tank and tankards in the inventory, a milk recipe's [+] pours the beer into tankards first, then fills milk; with no tankards the button reads "Can't Empty Keg" and nothing moves. AL-70: wrong temperature "Incorrect Temperature"; no fluid containers: the fluid slot red; a full inventory: "inventory full"
+@fails transfer handler of the port (alcohol.md 10.3, `KegRecipeTransferHandler` or the JEI plugin's transfer registration); messages: its lang keys
+@from AL-67 AL-68 AL-44 AL-69 AL-70
+do {"macro": "clean_shot"}
+> forceload add 3128 3000 3159 3031
+> fill 3128 99 3000 3143 99 3015 minecraft:stone
+> fill 3128 100 3000 3143 104 3015 minecraft:air
+> setblock 3132 100 3004 brewinandchewin:keg[facing=south]
+> give @s minecraft:wheat 16
+> give @s minecraft:wheat_seeds 16
+> give @s minecraft:brown_mushroom 16
+> give @s minecraft:water_bucket 1
+> give @s minecraft:water_bucket 1
+> give @s minecraft:water_bucket 1
+> cdevtest makes brewinandchewin:beer
+do {"look": {"from": "3132 101.62 3001", "at": "3132 100 3004"}}
+do {"wait": "chunks"}
+do {"use": "block"}
+do {"wait": 10}
+do {"wait": "jei"}
+do {"screen": "jei_recipes:brewinandchewin:beer"}
+do {"widgets": true}
+shot jei_beer_transfer
+do {"click_widget": "+"}
+do {"wait": 10}
+do {"screen_info": true}
+do {"slot_item": 0}
+do {"slot_item": 1}
+do {"slot_item": 2}
+do {"slot_item": 3}
+shot after_one_set
+> cdevtest tank 3132 100 3004
+do {"screen": "close"}
+> setblock 3132 100 3004 minecraft:air
+> setblock 3132 100 3004 brewinandchewin:keg[facing=south]
+do {"use": "block"}
+do {"wait": 10}
+do {"screen": "jei_recipes:brewinandchewin:beer"}
+do {"key": "shift"}
+do {"click_widget": "+"}
+do {"wait": 10}
+shot after_shift_fill
+> cdevtest tank 3132 100 3004
+do {"screen": "close"}
+> clear @s
+> setblock 3136 100 3004 brewinandchewin:keg[facing=south]{FluidTank:{FluidName:"brewinandchewin:beer",Amount:500}}
+> give @s minecraft:milk_bucket 2
+> cdevtest uses minecraft:milk_bucket
+do {"look": {"from": "3136 101.62 3001", "at": "3136 100 3004"}}
+do {"use": "block"}
+do {"wait": 10}
+do {"screen": "jei_uses:minecraft:milk_bucket"}
+do {"widgets": true}
+shot milk_no_tankards
+look AL-69 (no tankards): the [+] reads "Can't Empty Keg" on hover; nothing moved
+do {"screen": "close"}
+> give @s brewinandchewin:tankard 4
+do {"use": "block"}
+do {"wait": 10}
+do {"screen": "jei_uses:minecraft:milk_bucket"}
+do {"click_widget": "+"}
+do {"wait": 10}
+do {"screen": "close"}
+> cdevtest tank 3136 100 3004
+> clear @s brewinandchewin:beer
+expect \[cdevtest\] verb=tank tanks=\d+ fluids=0:minecraft:milk\*
+> clear @s
+> setblock 3140 100 3004 brewinandchewin:keg[facing=south]
+> fill 3139 100 3003 3139 100 3005 minecraft:magma_block
+> fill 3141 100 3003 3141 100 3005 minecraft:magma_block
+> give @s minecraft:wheat 16
+> give @s minecraft:wheat_seeds 16
+> give @s minecraft:brown_mushroom 16
+do {"look": {"from": "3140 101.62 3001", "at": "3140 100 3004"}}
+do {"use": "block"}
+do {"wait": 10}
+do {"screen": "jei_recipes:brewinandchewin:beer"}
+shot wrong_temp_no_containers
+do {"screen": "close"}
+look AL-67: after one click the four input slots hold one set, the tank one recipe's water (cdevtest tank), the buckets back as empty buckets; AL-68: after shift the tank is a whole multiple; AL-69: the milk keg tank holds milk and beer tankards were filled (the `clear` reply counts them); AL-70: the hot keg page says "Incorrect Temperature" and the fluid slot is red (no water containers); "inventory full" is a hand check if no row fills the inventory
+> fill 3128 99 3000 3143 104 3015 minecraft:air
+> forceload remove 3128 3000 3159 3031
+do {"macro": "clean_shot_end"}
+
+## CQ-AL-05 | Tipsy: sign and name-tag scramble, numbed hearts, Intoxicated food-icon wobble
+@group client
+@commands Tipsy IV: look at a sign and a name-tagged pig (shots); survival on the platform, Tipsy III, Instant Damage I (6 damage) -> shots every 2 s until cardiac arrest; again with Absorption; Intoxication with a bread in hand (two shots 3 ticks apart)
+@pass AL-26: the sign text and the pig's name are scrambled on the tipsy player's screen. AL-45: 3 hearts drawn with the numbed sprite, flicker in the last 4 s, then the delayed damage lands (health drops); the same with absorption hearts. AL-71: the AppleSkin saturation / hunger preview icons sit at different offsets in the two shots (wobble)
+@fails scramble: `TipsySignRendererMixin`, `BnCClientForgeEvents.onNameTag`, client config `scrambleName` / sign threshold; numbed hearts: the port's heart overlay (`numbedHeartFlickering`); wobble: `IntoxicationAppleSkinCompat`, `intoxicationFoodOverlay`
+@from AL-26 AL-45 AL-71
+> forceload add 3192 3000 3223 3031
+> fill 3192 99 3000 3207 99 3015 minecraft:stone
+> fill 3192 100 3000 3207 104 3015 minecraft:air
+> time set day
+> weather clear
+> setblock 3196 101 3006 minecraft:oak_sign[rotation=8]{Text1:'{"text":"Hello tipsy"}',Text2:'{"text":"world"}'}
+> summon minecraft:pig 3199 100 3006 {NoAI:1b,CustomName:'{"text":"Porkchop Pete"}',CustomNameVisible:1b,PersistenceRequired:1b}
+> effect clear @s
+> effect give @s brewinandchewin:tipsy 120 3
+do {"look": {"from": "3197 101.62 3002", "at": "3197 101 3006"}}
+do {"wait": "chunks"}
+do {"wait": 20}
+shot tipsy_sign_nametag
+look AL-26: sign text and the pig's name tag scrambled (not "Hello tipsy" / "Porkchop Pete")
+> effect clear @s
+> tp @s 3200 100 3010
+> gamemode survival
+> effect give @s brewinandchewin:tipsy 60 2
+> effect give @s minecraft:instant_damage 1 0
+do {"wait": 10}
+shot numbed_0s
+do {"effects": true}
+do {"player_pos": true}
+do {"wait": 40}
+shot numbed_2s
+do {"wait": 40}
+shot numbed_4s
+do {"wait": 100}
+shot numbed_late
+> effect clear @s
+> effect give @s minecraft:instant_health 1 4
+> effect give @s minecraft:absorption 60 1
+> effect give @s brewinandchewin:tipsy 60 2
+> effect give @s minecraft:instant_damage 1 0
+do {"wait": 10}
+shot numbed_absorption
+do {"wait": 140}
+shot numbed_absorption_late
+> effect clear @s
+> effect give @s minecraft:instant_health 1 4
+> gamemode creative
+look AL-45: numbed_0s shows 3 hearts in the numbed sprite; they flicker near the end; the health in numbed_late is lower (cardiac arrest landed); the absorption shots show the same on yellow hearts
+> effect give @s brewinandchewin:intoxication 60 0
+> item replace entity @s hotbar.0 with minecraft:bread
+> effect give @s minecraft:hunger 3 0
+do {"slot": 0}
+do {"wait": 20}
+shot wobble_a
+do {"wait": 3}
+shot wobble_b
+look AL-71: the AppleSkin food / saturation preview icons are offset differently in wobble_a and wobble_b (wobble); the `intoxicationFoodOverlay = false` half is a hand check
+> effect clear @s
+> clear @s
+> kill @e[type=minecraft:pig,x=3199,y=100,z=3006,distance=..4]
+> fill 3192 99 3000 3207 104 3015 minecraft:air
+> forceload remove 3192 3000 3223 3031
+
+## CQ-AL-06 | coaster: Display Delight foods drawn as models, WTHIT coaster lines, an old Vinery wine kept
+@group client
+@commands coaster with Hamburger, Bacon and Eggs, Cake Slice, Taco placed by right-clicks (shot); coaster beer, beer, apple (WTHIT shot), sneak-use with an empty hand (put away, WTHIT shot); an empty coaster (WTHIT shot); a coaster set with a Vinery wine in its NBT (shot), right-click it, read the inventory
+@pass AL-92: the four foods drawn with their Display Delight models at about bowl size, none flat, none past the tray. AL-94: WTHIT "Coaster: 3 / 4", "2x Beer", "Apple"; after the sneak-use "Coaster: 3 / 4 (put away)"; empty "Coaster: 0 / 4". AL-95: the old wine stays on the coaster, drawn flat, and a right-click gives it back (inventory holds `vinery:jellie_wine`). AL-52 (sneak half): note what the sneak-use did to a coaster holding a Display Delight food
+@fails models: `CoasterBlockEntityRenderer.parseModels` and the Display Delight model json list; WTHIT: `WthitCoaster` (Creative Compat), `[coaster] wthit` in creativecompat-common.toml; old contents: `CoasterBlockEntity.canPlace` must not eject existing items
+@from AL-92 AL-94 AL-95 AL-52
+do {"macro": "clean_shot"}
+> forceload add 3256 3000 3287 3031
+> fill 3256 99 3000 3271 99 3015 minecraft:stone
+> fill 3256 100 3000 3271 104 3015 minecraft:air
+> setblock 3260 100 3004 brewinandchewin:coaster
+> setblock 3264 100 3004 brewinandchewin:coaster
+> setblock 3268 100 3004 brewinandchewin:coaster
+> setblock 3260 100 3008 brewinandchewin:coaster{Items:[{Slot:0b,id:"vinery:jellie_wine",Count:1b}]}
+do {"look": {"from": "3260 101.62 3002", "at": "3260 100 3004"}}
+do {"wait": "chunks"}
+> item replace entity @s hotbar.0 with farmersdelight:hamburger
+do {"slot": 0}
+do {"use": "block"}
+> item replace entity @s hotbar.0 with farmersdelight:bacon_and_eggs
+do {"use": "block"}
+> item replace entity @s hotbar.0 with farmersdelight:cake_slice
+do {"use": "block"}
+> item replace entity @s hotbar.0 with corn_delight:taco
+do {"use": "block"}
+> data get block 3260 100 3004 Items
+do {"wait": 10}
+shot coaster_foods
+look AL-92: four foods with their Display Delight models, bowl size, none flat or sticking past the tray
+> item replace entity @s hotbar.0 with minecraft:air
+do {"key": "shift"}
+do {"use": "block"}
+do {"wait": 10}
+shot coaster_foods_sneak
+> data get block 3260 100 3004
+look AL-52: note what the sneak-use did (coaster put away, or a food taken)
+> item replace entity @s hotbar.0 with brewinandchewin:beer
+do {"look": {"from": "3264 101.62 3002", "at": "3264 100 3004"}}
+do {"use": "block"}
+> item replace entity @s hotbar.0 with brewinandchewin:beer
+do {"use": "block"}
+> item replace entity @s hotbar.0 with minecraft:apple
+do {"use": "block"}
+> item replace entity @s hotbar.0 with minecraft:air
+do {"wait": 10}
+shot wthit_coaster_3
+do {"key": "shift"}
+do {"use": "block"}
+do {"wait": 10}
+shot wthit_coaster_put_away
+do {"look": {"from": "3268 101.62 3002", "at": "3268 100 3004"}}
+do {"wait": 10}
+shot wthit_coaster_empty
+look AL-94: WTHIT body "Coaster: 3 / 4", "2x Beer", "Apple"; then "Coaster: 3 / 4 (put away)"; the empty one "Coaster: 0 / 4"
+do {"look": {"from": "3260 101.62 3006", "at": "3260 100 3008"}}
+do {"wait": 10}
+shot old_wine_on_coaster
+do {"use": "block"}
+do {"wait": 5}
+> clear @s vinery:jellie_wine 0
+expect (Found|found) 1 match|1 (item|matching)
+look AL-95: the wine stands on the coaster (flat item) before the click; the clear reply counts one jellie wine in the inventory after it
+> clear @s
+> fill 3256 99 3000 3271 104 3015 minecraft:air
+> forceload remove 3256 3000 3287 3031
+do {"macro": "clean_shot_end"}
+
+## CQ-VB-42 | Vinery banner recipe in JEI; grapevine stem and lattice WTHIT lines
+@group client
+@commands `/cdevtest rdetail vinery_standard`; JEI recipes of the Vinery banner (shot); grapevine stems on grass: red age 0 with leaves pending, red age 2, white age 4, an empty lattice (WTHIT shots)
+@pass VB-64: the recipe is a banner over a nether star ringed by the seven wines (the rdetail line lists the nether star among the ingredients); JEI shows it. VB-65: WTHIT "Grapevine leaves still to grow" on the fresh stem, "Growing: <grape>" plus a growth line on the age 2 stem, "Ripe: ready to pick" at age 4, "Nothing planted" on the empty lattice
+@fails recipe: `kubejs` Vinery banner recipe (alcohol.md 10.5) or its NCH call; WTHIT: the Vinery port's WTHIT plugin (`wthit.vinerybackport.stem.*` keys)
+@from VB-64 VB-65
+do {"macro": "clean_shot"}
+> cdevtest rdetail vinery_standard
+expect \[cdevtest\] verb=rdetail id=\S*vinery_standard .*result=vinery:vinery_standard.*ingredients=\S*minecraft:nether_star
+> forceload add 3320 3000 3351 3031
+> fill 3320 99 3000 3335 99 3015 minecraft:grass_block
+> fill 3320 100 3000 3335 104 3015 minecraft:air
+> setblock 3324 100 3004 vinery:grapevine_stem[age=0,grape=red,leaves_done=false,leaves_pending=true]
+> setblock 3327 100 3004 vinery:grapevine_stem[age=2,grape=red]
+> setblock 3330 100 3004 vinery:grapevine_stem[age=4,grape=white]
+> setblock 3333 100 3004 vinery:grapevine_stem[age=0,grape=none]
+do {"wait": "jei"}
+do {"screen": "jei_recipes:vinery:vinery_standard"}
+shot jei_vinery_banner
+do {"screen": "close"}
+do {"look": {"from": "3324 101.62 3001", "at": "3324 100 3004"}}
+do {"wait": "chunks"}
+do {"wait": 10}
+shot wthit_stem_fresh
+do {"look": {"from": "3327 101.62 3001", "at": "3327 100 3004"}}
+do {"wait": 10}
+shot wthit_stem_growing
+do {"look": {"from": "3330 101.62 3001", "at": "3330 100 3004"}}
+do {"wait": 10}
+shot wthit_stem_ripe
+do {"look": {"from": "3333 101.62 3001", "at": "3333 100 3004"}}
+do {"wait": 10}
+shot wthit_stem_empty
+look VB-64: JEI shows a banner over a nether star ringed by Jellie, Mojang Noir, Aegis, Apple, Cristel, Lilitu and Chenet wines. VB-65: fresh "Grapevine leaves still to grow"; age 2 "Growing: Red ..." plus the growth line; age 4 "Ripe: ready to pick"; grape=none "Nothing planted" (the doc names an empty lattice: the stem with grape=none is the empty state the plugin reads; add a `vinery:grapevine_lattice[grape=none]` shot if it differs)
+> fill 3320 99 3000 3335 104 3015 minecraft:air
+> forceload remove 3320 3000 3351 3031
+do {"macro": "clean_shot_end"}

@@ -1,0 +1,349 @@
+# Row writer C2 (fork F3), 2026-12-04: rows for never-run food tests (food.md 8) and Food Dictionary tests
+# (food_dictionary.md). Section 1: server (group A), section 2: capture client on the full pack (void world, each row
+# builds its own floor at y 100). Map: perf/runs/r1205w/C2_map.csv.
+
+@@section 1
+@@title SQ-FO food in the world: eggs cooked in a smoker and on a campfire, powdered sugar recipes (r1205 row writer C2)
+@@date 2026-12-04
+@@jars creativedelight creativecommon creativedevtools
+@@sources feature_writeup/food.md
+@@code kubejs/data/creativedelight/kubejs development/creativeDelight/src/main/resources/kubejs_startup development/creativeCommon/src/main/resources/kubejs_startup/creativecommon/_lib/item_dict.js
+@@reviewed 2026-12-04
+@@table
+
+## SQ-FO-20 | an egg cooks to a fried egg in a smoker and on a campfire, not in a furnace (FO-23 world half)
+@group A
+@commands a smoker and a furnace loaded with an egg and coal, a lit campfire given an egg by the fake player; `tickwarp` 700; read the furnaces and the dropped items
+@pass FO-23: the smoker's output slot holds `farmersdelight:fried_egg`; the campfire drops a fried egg; the furnace leaves the egg uncooked (no smelting recipe since 2026-11-16, FO-62)
+@fails the recipe removals of SQ-FO-07 (CD `farmersdelight` recipe scripts); a pack `minecraft:smelting` egg recipe left
+@reviewed 2026-12-04
+@from FO-23
+> forceload add 4192 4000 4223 4031
+> fill 4192 -61 4000 4223 -61 4031 minecraft:stone
+> fill 4192 -60 4000 4223 -55 4031 minecraft:air
+> setblock 4196 -60 4004 minecraft:smoker{Items:[{Slot:0b,id:"minecraft:egg",Count:1b},{Slot:1b,id:"minecraft:coal",Count:1b}]}
+> setblock 4200 -60 4004 minecraft:furnace{Items:[{Slot:0b,id:"minecraft:egg",Count:1b},{Slot:1b,id:"minecraft:coal",Count:1b}]}
+> setblock 4204 -60 4004 minecraft:campfire[lit=true]
+> cdevtest use 4204 -60 4004 held=minecraft:egg face=up
+> cdevtest tickwarp 700
+waitlog verb=tickwarp end=done 120
+> cdevtest inv 4196 -60 4004
+> cdevtest inv 4200 -60 4004
+> cdevtest items 4204 -60 4004 3
+count verb=inv slot=2 item=farmersdelight:fried_egg == 1
+expect verb=inv slot=0 item=minecraft:egg
+expect verb=items .*farmersdelight:fried_egg
+reject verb=\S+ .*done=0
+> fill 4192 -61 4000 4223 -55 4031 minecraft:air
+> forceload remove 4192 4000 4223 4031
+
+## SQ-FO-21 | powdered sugar: crushing, milling and mortar recipes, `#forge:sugar`, bucket recipes, no Tactical Fishing catch (FO-50, FO-51 server half)
+@group A
+@commands `/cdevtest makes creativedelight:powdered_sugar`, `makes creativedelight:powdered_sugar_bucket`, `uses creativedelight:powdered_sugar_bucket`, `tagsof creativedelight:powdered_sugar`, `makes creativedelight:frosting`
+@pass FO-50: a `create:crushing` and a `create:milling` recipe from sugar (1 plus a 50% second, rdetail), a crafting recipe 3 sugar + mortar -> 4; `forge:sugar` in tagsof; frosting takes `#forge:sugar`. FO-51: a vacuumizing recipe (bucket + 4 sugar) makes the bucket and no 3-sugar one; bucket alone -> 8 powdered sugar (bucket stays), bucket + 8 powdered sugar -> bucket; no `tactical_fishing` use of the bucket
+@fails CD `ingredients` scripts (powdered sugar), the mortar recipe helper, the Tactical Fishing catch removal
+@reviewed 2026-12-04
+@from FO-50 FO-51
+> cdevtest makes creativedelight:powdered_sugar
+> cdevtest makes creativedelight:powdered_sugar_bucket
+> cdevtest uses creativedelight:powdered_sugar_bucket
+> cdevtest tagsof creativedelight:powdered_sugar
+> cdevtest makes creativedelight:frosting
+> cdevtest rdetail powdered_sugar
+waitlog verb=rdetail .*done=1 30
+expect verb=makes id=\S+ result=creativedelight:powdered_sugar\S* serializer=create:crushing
+expect verb=makes id=\S+ result=creativedelight:powdered_sugar\S* serializer=create:milling
+expect verb=makes id=\S+ result=creativedelight:powdered_sugar\*4 serializer=minecraft:crafting
+expect verb=makes id=\S+ result=creativedelight:powdered_sugar_bucket\S* serializer=vintageimprovements:vacuumizing
+expect verb=tagsof .*forge:sugar
+reject verb=uses .*serializer=tactical_fishing
+reject verb=\S+ .*done=0
+look rdetail: crushing and milling give 1 powdered sugar plus a 50% second; the vacuumizing recipe takes 4 sugar; the bucket's shapeless recipes give 8 powdered sugar back with the bucket kept and take 8 to fill it; frosting's ingredient is `#forge:sugar`
+
+@@section 2
+@@title CQ-FO food by hand: can servings tooltip and config, flavor names at game start, JEI views, powdered sugar block; CQ-FDI books (r1205 row writer C2)
+@@date 2026-12-04
+@@jars creativedelight creativecommon creativecompat creativedevtools
+@@sources feature_writeup/food.md feature_writeup/food_dictionary.md
+@@code development/creativeDelight/src/main/java/com/SaintAlfonzo/creativedelight/food development/creativeDelight/src/main/java/com/SaintAlfonzo/creativedelight/compat/jei/FlavorJEI.java development/creativeDelight/src/main/java/com/SaintAlfonzo/creativedelight/compat/jei/CanPagesJEI.java development/creativeDelight/src/main/java/com/SaintAlfonzo/creativedelight/CDConfig.java kubejs/data/creativedelight/kubejs
+@@reviewed 2026-12-04
+@@table
+
+## CQ-FO-65 | flavor names show at game start without F3+T; flavor_lang loads once (FO-59)
+@group client
+@commands first row after the client starts (no F3+T and no reload before it): hold popcorn with each flavor and read its tooltip; grep the KubeJS client log
+@pass FO-59: the garlic popcorn tooltip has a "Garlic:" line with Speed (0:10), and Cheese, Onion and Void Pepper lines show their names; no raw key (`flavor.creativedelight.` or `seasoning.`); `logs/kubejs/client.log` names `flavor_lang.js` once before any reload
+@fails CD assets `creativedelight/flavor_lang.js` runs only on a resource reload; lang keys `flavor.<ns>.<path>` (seasonings.md 7, renamed from seasoning 2026-11-19; the writeup text still says Seasoning)
+@reviewed 2026-12-04
+@from FO-59
+do {"macro": "clean_shot"}
+> item replace entity @s weapon.mainhand with corn_delight:popcorn{Flavors:["creativedelight:garlic"]}
+do {"tooltip_text": "held", "expect": "Garlic: .*Speed \\(0:10\\)"}
+> item replace entity @s weapon.mainhand with corn_delight:popcorn{Flavors:["creativedelight:cheese"]}
+do {"tooltip_text": "held", "expect": "Cheese"}
+> item replace entity @s weapon.mainhand with corn_delight:popcorn{Flavors:["creativedelight:onion"]}
+do {"tooltip_text": "held", "expect": "Onion"}
+> item replace entity @s weapon.mainhand with corn_delight:popcorn{Flavors:["creativedelight:void_pepper"]}
+do {"tooltip_text": "held", "expect": "Void Pepper"}
+reject READ tooltip_text \S+ \d+: .*(flavor\.creativedelight\.|seasoning\.)
+shell grep -c "flavor_lang.js" logs/kubejs/client.log; grep -n "flavor_lang.js" logs/kubejs/client.log | head -3 | cut -c1-200
+look the shell count is 1 (the script loaded once at start)
+do {"macro": "clean_shot_end"}
+
+## CQ-FO-66 | can servings tooltip; [canning] chances and enabled switch (FO-15, FO-21)
+@group client
+@commands tooltips of Canned Beef and Soda; survival, `[canning] emptyCanChance = 0.0`, `crushedCanChance = 1.0` (config watcher), eat 2 Canned Beef down (3 servings each), count crushed cans; `enabled = false`, tooltip and one can eaten, count empty cans; values put back
+@pass FO-15: Canned Beef line 1 `Servings: 3 / 3` (3 since 1.0.6, the writeup's 2 / 2 is older), Soda has no Servings line. FO-21: with the chances 0 / 1 the 2 emptied cans give 2 crushed cans and no empty can; with `enabled = false` the beef tooltip has no Servings line and one eaten can gives 1 empty can
+@fails tooltip: `CanServingsTooltip`; chances / switch: `CDConfig` `[canning]` read once at start (no live reload) or `CanServings` roll
+@reviewed 2026-12-04
+@from FO-15 FO-21
+do {"tooltip_text": "canned_goods:canned_beef", "expect": "Servings: 3 / 3"}
+do {"tooltip_text": "canned_goods:soda", "reject": "Servings"}
+shell python3 $INST/tools/scratch_query/qrun.py toml config/creativedelight-common.toml canning emptyCanChance 0.0 && python3 $INST/tools/scratch_query/qrun.py toml config/creativedelight-common.toml canning crushedCanChance 1.0
+waitlog \[creativecommon\] creativedelight-common\.toml reloaded 30
+> forceload add 4224 4000 4255 4031
+sleep 2
+> fill 4224 100 4000 4255 100 4031 minecraft:stone
+> fill 4224 101 4000 4255 104 4031 minecraft:air
+> tp @s 4230 101 4006
+> clear @s
+> gamemode survival
+> effect clear @s
+> item replace entity @s weapon.mainhand with canned_goods:canned_beef 2
+repeat 6
+> effect give @s minecraft:hunger 3 255
+sleep 3
+> effect clear @s
+do {"eat": true}
+end
+> clear @s canned_goods:crushed_empty_can 0
+> clear @s canned_goods:empty_can 0
+expect CMD /clear @s canned_goods:crushed_empty_can 0 -> 2
+expect CMD /clear @s canned_goods:empty_can 0 -> 0
+shell python3 $INST/tools/scratch_query/qrun.py toml config/creativedelight-common.toml canning enabled false
+waitlog \[creativecommon\] creativedelight-common\.toml reloaded 30
+do {"tooltip_text": "canned_goods:canned_beef", "reject": "Servings"}
+> clear @s
+> item replace entity @s weapon.mainhand with canned_goods:canned_beef 1
+> effect give @s minecraft:hunger 3 255
+sleep 3
+> effect clear @s
+do {"eat": true}
+> clear @s canned_goods:empty_can 0
+expect CMD /clear @s canned_goods:empty_can 0 -> 1
+shell python3 $INST/tools/scratch_query/qrun.py toml config/creativedelight-common.toml canning enabled true && python3 $INST/tools/scratch_query/qrun.py toml config/creativedelight-common.toml canning emptyCanChance 0.7 && python3 $INST/tools/scratch_query/qrun.py toml config/creativedelight-common.toml canning crushedCanChance 0.25
+> gamemode creative
+> clear @s
+> fill 4224 100 4000 4255 104 4031 minecraft:air
+> forceload remove 4224 4000 4255 4031
+
+## CQ-FO-67 | JEI: food type tag searches, Canned Goods food cans without a crafting recipe (FO-06, FO-09)
+@group client
+@commands JEI search `$creativedelight:food_type/meal/feast` and `$creativedelight:food_type/meal`; `/cdevtest tag item` of both for the counts; recipes of Canned Beef, Canned Apples, Soda, Reef-Cola
+@pass FO-06: the feast search finds 10 items (the tag's count), the meal search 75 (or the tag's count today; the writeup counts are from 2026-10). FO-09: Canned Beef and Canned Apples open no Crafting page of Canned Goods' own recipe (LOOK; the pack's Canning page is fine); Soda and Reef-Cola keep their crafting recipes
+@fails food type tags: SQ-FO-02; recipe removals: CD `creativedelight/canning.js` (SQ-FO-03)
+@reviewed 2026-12-04
+@from FO-06 FO-09
+do {"macro": "clean_shot"}
+do {"wait": "jei"}
+> cdevtest tag item creativedelight:food_type/meal/feast
+> cdevtest tag item creativedelight:food_type/meal
+do {"jei_search": "$creativedelight:food_type/meal/feast"}
+do {"jei_search": "$creativedelight:food_type/meal"}
+expect READ jei_search "\$creativedelight:food_type/meal/feast" n [1-9]
+expect READ jei_search "\$creativedelight:food_type/meal" n [1-9]
+do {"jei_search": ""}
+do {"screen": "jei_recipes:canned_goods:canned_beef"}
+shot canned_beef_recipes
+do {"screen": "jei_recipes:canned_goods:canned_apples"}
+shot canned_apples_recipes
+do {"screen": "jei_recipes:canned_goods:soda"}
+shot soda_recipes
+do {"screen": "jei_recipes:canned_goods:reef_cola"}
+shot reef_cola_recipes
+do {"screen": "close"}
+look the two jei_search n values equal the two `verb=tag` counts (10 and 75 in the writeup); canned beef / apples shots: no Crafting page with a Canned Goods recipe; soda and reef cola shots: their crafting recipes
+do {"macro": "clean_shot_end"}
+
+## CQ-FO-68 | JEI: fried egg smoker and campfire only, cooking oil one pot and one mixing recipe, fried chicken mix kept, egg dishes not in a furnace (FO-23, FO-25, FO-26, FO-27, FO-62 JEI halves)
+@group client
+@commands JEI uses of Egg; recipes of Fried Egg, Cooking Oil, Fried Chicken, Omelet; grep latest.log for an NCH line on cooking_oil
+@pass FO-23: smoker (5 s) and campfire (30 s), no furnace, no Incubation page. FO-25: one Cooking Pot recipe for Cooking Oil (3 + 3 seeds -> 2). FO-26: one mixing recipe (3 pumpkin seeds + 1 bottle, heated), none from `sliceanddice:`. FO-27: the Slice & Dice mixing recipe for Fried Chicken is there; no NCH warning for `cooking_oil`. FO-62: the cooking pot fried-egg (oil + 3 eggs -> 3) and omelet (4 fried eggs -> 4) pages; no furnace page for any egg dish
+@fails recipe rows SQ-FO-04, SQ-FO-06, SQ-FO-07 (server); JEI: a hidden-recipe list in CD
+@reviewed 2026-12-04
+@from FO-23 FO-25 FO-26 FO-27 FO-62
+do {"macro": "clean_shot"}
+do {"wait": "jei"}
+do {"screen": "jei_uses:minecraft:egg"}
+shot egg_uses
+do {"screen": "jei_recipes:farmersdelight:fried_egg"}
+shot fried_egg_recipes
+do {"screen": "jei_recipes:rusticdelight:cooking_oil"}
+shot cooking_oil_recipes
+do {"screen": "jei_recipes:sliceanddice:fried_chicken"}
+shot fried_chicken_recipes
+do {"screen": "jei_recipes:moredelight:omelette"}
+shot omelet_recipes
+do {"screen": "close"}
+reject \[NCH\].*cooking_oil
+look egg uses: smoker 5 s and campfire 30 s fried egg pages, no furnace or Incubation fried egg page; fried egg recipes: cooking pot oil + 3 eggs -> 3, no furnace; cooking oil: one Cooking Pot (3 + 3 seeds -> 2) and one heated mixing page (3 pumpkin seeds + bottle), no sliceanddice id; fried chicken: the Slice & Dice mixing page is there; omelet: 4 fried eggs -> 4 in the pot, no furnace
+do {"macro": "clean_shot_end"}
+
+## CQ-FO-69 | JEI Flavor page: log counts, Salt's uses, salted cooked beef only on the Flavor page (FO-30)
+@group client
+@commands grep latest.log for the `[jei] Flavor page` and `hid ... flavor` lines; JEI uses of Salt; recipes of Cooked Beef and of salted cooked beef
+@pass FO-30 (Seasoning renamed Flavor 2026-11-19): `[jei] Flavor page: N page(s), moved N crafting and N mixing recipe(s)` and `[jei] hid N flavor recipe(s)`; Salt's uses show the Flavor tab (crafting table and mechanical mixer pages) and no "food + salt" Crafting page; the Mixing tab of Cooked Beef has no cooked beef + salt mix
+@fails `FlavorJEI` (CD compat/jei); Compat `pagesOff` holding `seasoning`
+@reviewed 2026-12-04
+@from FO-30
+do {"macro": "clean_shot"}
+do {"wait": "jei"}
+expect \[jei\] Flavor page: \d+ page\(s\), moved \d+ crafting and \d+ mixing recipe\(s\)
+expect \[jei\] hid \d+ flavor recipe\(s\)
+do {"screen": "jei_uses:salt:salt"}
+shot salt_uses
+do {"screen": "jei_uses:minecraft:cooked_beef"}
+shot cooked_beef_uses
+do {"screen": "close"}
+look salt uses: a Flavor tab with a crafting table page and a mechanical mixer page; no Crafting page "food + salt"; cooked beef uses: no Mixing page cooked beef + salt, the Flavor page shows only cooked beef -> salted cooked beef
+do {"macro": "clean_shot_end"}
+
+## CQ-FO-70 | powdered sugar in JEI and as a block: texture, sinking, boots, fall, bucket pick-up, no drop (FO-50, FO-51, FO-52)
+@group client
+@commands JEI search powdered sugar, uses of Sugar, recipes of the bucket (shots); place the block from its bucket (use), shot; survival walk in (player_pos), 20 s, health; leather boots on top; 10-block fall into it; empty bucket use; break by hand (`/cdevtest break`)
+@pass FO-50 / FO-51 JEI: Powdered Sugar (white pile) and its bucket listed; Sugar uses show crushing, milling, the mortar craft; the bucket's recipes show the vacuum chamber page (no Tactical Fishing). FO-52: the bucket use leaves `creativedelight:powdered_sugar_block` and an empty bucket in hand; the player sinks (y drops below the block top), health stays 20 after 20 s (no freezing) and after the fall; with leather boots the player stands on top; the empty-bucket use gives the Powdered Sugar Bucket back; the hand break drops nothing; LOOK at the grainy sugar texture (not snow)
+@fails block: CD powdered sugar block class (powder-snow subclass: `canEntityWalkOnPowderSnow`, freeze ticks); texture: CD assets `block/powdered_sugar`
+@reviewed 2026-12-04
+@from FO-50 FO-51 FO-52
+do {"wait": "jei"}
+do {"jei_search": "powdered sugar", "expect": "n [2-9]"}
+do {"screen": "jei_uses:minecraft:sugar"}
+shot sugar_uses
+do {"screen": "jei_recipes:creativedelight:powdered_sugar_bucket"}
+shot bucket_recipes
+do {"screen": "close"}
+do {"jei_search": ""}
+> forceload add 4256 4000 4287 4031
+sleep 2
+> fill 4256 100 4000 4287 100 4031 minecraft:stone
+> fill 4256 101 4000 4287 115 4031 minecraft:air
+> clear @s
+> effect clear @s
+> item replace entity @s weapon.mainhand with creativedelight:powdered_sugar_bucket
+do {"look": {"from": "4260 103 4008", "at": "4260 100 4004"}}
+do {"wait": "chunks"}
+do {"use": true}
+sleep 1
+> cdevtest state 4260 101 4004
+expect verb=state .*creativedelight:powdered_sugar_block
+do {"held": true, "expect": "main minecraft:bucket"}
+shot sugar_block
+> tp @s 4260 101 4004
+> gamemode survival
+do {"wait": 400}
+do {"player_pos": true, "expect": "y 100\\.[0-9]+ "}
+> data get entity @s Health
+expect CMD /data get entity @s Health -> 20
+> item replace entity @s armor.feet with minecraft:leather_boots
+> tp @s 4260 102 4004
+do {"wait": 40}
+do {"player_pos": true, "expect": "y 102\\.0"}
+> item replace entity @s armor.feet with minecraft:air
+> tp @s 4260 112 4004
+do {"wait": 80}
+> data get entity @s Health
+expect CMD /data get entity @s Health -> 20
+> gamemode creative
+> tp @s 4260 102 4007
+> item replace entity @s weapon.mainhand with minecraft:bucket
+do {"look": {"from": "4260 103 4008", "at": "4260 101 4004"}}
+do {"use": true}
+sleep 1
+do {"held": true, "expect": "main creativedelight:powdered_sugar_bucket"}
+> setblock 4262 101 4004 creativedelight:powdered_sugar_block
+> cdevtest break 4262 101 4004
+expect verb=break .*drops=-
+look sugar_block: grainy vitrified-sand-pattern sugar, not snow-like; JEI shots: powdered sugar pile, crushing / milling / mortar pages, vacuum chamber page for the bucket; note any JEI view drawing snow or powder snow for it
+> clear @s
+> fill 4256 100 4000 4287 115 4031 minecraft:air
+> forceload remove 4256 4000 4287 4031
+
+## CQ-FDI-06 | Diet Tracker and Food Dictionary: recipes, names, keybind; eating moves a food to Already Tasted, no feedback, max health 20 after 20 foods (FDI-02, FDI-03)
+@group client
+@commands `/cdevtest makes` of both books; tooltip_text of both; Controls key binds searched for "Diet"; open the Food Dictionary (use), shot; eat 20 different vanilla foods (creative), shot the book again; max health attribute
+@pass FDI-02: book + potato makes `solapplepie:food_book`, book + carrot makes `solcarrot:food_book`; names "Diet Tracker" and "Food Dictionary"; the key bind list shows "Open Diet Tracker". FDI-03: after eating, the foods are on the Already Tasted pages (LOOK); no `[CHAT]` line about a food; max health stays 20 (`attribute ... get -> 20`)
+@fails names: CD assets `creativedelight/names.js`; feedback or hearts: `defaultconfigs/solcarrot-server.toml`, `config/solcarrot-client.toml` (heartsPerMilestone 0, sounds, particles, tooltip off)
+@reviewed 2026-12-04
+@from FDI-02 FDI-03
+> cdevtest makes solapplepie:food_book
+> cdevtest makes solcarrot:food_book
+expect verb=makes id=\S+ result=solapplepie:food_book
+expect verb=makes id=\S+ result=solcarrot:food_book
+do {"tooltip_text": "solapplepie:food_book", "expect": "0: Diet Tracker"}
+do {"tooltip_text": "solcarrot:food_book", "expect": "0: Food Dictionary"}
+do {"press": "escape"}
+do {"click_widget": "Options"}
+do {"click_widget": "Controls"}
+do {"click_widget": "Key Binds"}
+do {"type_into": {"class": "EditBox", "n": 0}, "text": "Diet"}
+shot keybind_diet
+do {"press": "escape"}
+do {"press": "escape"}
+do {"press": "escape"}
+do {"screen": "close"}
+> clear @s
+> effect clear @s
+> item replace entity @s weapon.mainhand with solcarrot:food_book
+do {"use": true}
+do {"screen_info": true}
+shot dictionary_before
+do {"screen": "close"}
+> item replace entity @s weapon.mainhand with minecraft:apple
+do {"eat": true}
+> item replace entity @s weapon.mainhand with minecraft:bread
+do {"eat": true}
+> item replace entity @s weapon.mainhand with minecraft:baked_potato
+do {"eat": true}
+> item replace entity @s weapon.mainhand with minecraft:cooked_beef
+do {"eat": true}
+> item replace entity @s weapon.mainhand with minecraft:cooked_porkchop
+do {"eat": true}
+> item replace entity @s weapon.mainhand with minecraft:cooked_chicken
+do {"eat": true}
+> item replace entity @s weapon.mainhand with minecraft:cooked_mutton
+do {"eat": true}
+> item replace entity @s weapon.mainhand with minecraft:cooked_cod
+do {"eat": true}
+> item replace entity @s weapon.mainhand with minecraft:cooked_salmon
+do {"eat": true}
+> item replace entity @s weapon.mainhand with minecraft:cookie
+do {"eat": true}
+> item replace entity @s weapon.mainhand with minecraft:melon_slice
+do {"eat": true}
+> item replace entity @s weapon.mainhand with minecraft:sweet_berries
+do {"eat": true}
+> item replace entity @s weapon.mainhand with minecraft:carrot
+do {"eat": true}
+> item replace entity @s weapon.mainhand with minecraft:golden_carrot
+do {"eat": true}
+> item replace entity @s weapon.mainhand with minecraft:pumpkin_pie
+do {"eat": true}
+> item replace entity @s weapon.mainhand with minecraft:mushroom_stew
+do {"eat": true}
+> item replace entity @s weapon.mainhand with minecraft:beetroot
+do {"eat": true}
+> item replace entity @s weapon.mainhand with minecraft:beetroot_soup
+do {"eat": true}
+> item replace entity @s weapon.mainhand with minecraft:dried_kelp
+do {"eat": true}
+> item replace entity @s weapon.mainhand with minecraft:rabbit_stew
+do {"eat": true}
+> attribute @s minecraft:generic.max_health get
+expect CMD /attribute @s minecraft:generic\.max_health get -> 20
+reject \[CHAT\].*(food|Food|tasted|milestone|heart)
+> item replace entity @s weapon.mainhand with solcarrot:food_book
+do {"use": true}
+shot dictionary_after
+do {"screen": "close"}
+> clear @s
+look keybind_diet: "Open Diet Tracker" listed; dictionary_after: the 20 eaten foods (apple, bread, cooked meats...) on the Already Tasted pages, gone from the not-yet-tried list of dictionary_before; no particles in the shots

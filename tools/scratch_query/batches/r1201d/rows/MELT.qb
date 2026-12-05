@@ -905,6 +905,7 @@ look glacier {MG2} ms minus stone {MS2} ms under 0.5; JFR glacier window: no `Fo
 @pass G8 within 0.5 ms per tick of the control and below (b); melts per minute of G8 at least 3x the control; JFR `Melting.onScheduledTick` plus `Melting.onRandomTick` under 2 percent of server samples; no `LevelTicks` growth beyond the targets in reach (scheduled tick count steady)
 @fails G8 costs more than (b): raise `meltTickInterval` default or cap scheduling per source tick; report numbers to the owner either way (the G7.1 report)
 @owner true
+@draft 2026-12-04: methods (a) extra rolls and (b) extra random ticks exist only as G7.1 proposals (plan_post_scratch_1115.md); no config key or build gives either, so two of the four windows cannot run; the G8-vs-control half (meltTickInterval 100 vs 0) is writable but the pass compares G8 with (b); write the steps when (a) and (b) get a scratch build or the owner narrows the row to G8 vs control
 
 @@section 3
 @@title SQ-MELT / CQ-MELT G11 and E1: slow tier from lava and magma, hot places, the End, no fire in the End, frozen decor, 2026-11-17 ([plan_post_scratch_1115.md](../plan_post_scratch_1115.md) G11, G12, E1; [melting.md](../melting.md) 1, 3; TODO `tooling/scratch-1115-follow-ups #20`, `#22`, `#9`)

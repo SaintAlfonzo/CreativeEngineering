@@ -1,0 +1,33 @@
+# Scratch run r1205, row writer S2 (fork G3), 2026-12-04: the pack without the Creative Devtools jar (CDV-05).
+# Own boot: the Devtools jar is deleted before boot 1, so no /cdevtest or /pbot test verbs here.
+
+@@section 1
+@@title S2 pack without Creative Devtools (r1205)
+@@date 2026-12-04
+@@jars creativecommon
+@@reviewed 2026-12-04
+@@prep rm mods/creativedevtools-*.jar
+
+## SQ-CDV-11 | Without Devtools: server starts, dev commands gone, removed items still lose their tags
+@group A
+@commands Boot without `creativedevtools-*.jar`; `/dumpall`, `/cdevgen list`, `/recipescan`, `/flowerworld`; `/forge tags minecraft:item get forge:plates/zinc`
+@pass Boot reaches `Done (`, no `[creativedevtools] loaded` line, no ERROR naming creativedevtools; each of the four commands answers `Unknown or incomplete command`; the zinc plates tag does not list the removed `createaddition:zinc_sheet` (the strip is Creative Common's `global.stripRemovedItemTags`, not Devtools'). The Flower Test world type (client world list) is not checked here
+@fails A Common class or script that still needs Devtools (NoClassDefFoundError, `global.CDV` ReferenceError), or the tag strip moved into Devtools (`kubejs/server_scripts/tags/removed_item_tags.js`, Common's `tag_helper.js`)
+@jars creativecommon
+@code kubejs/server_scripts/tags/removed_item_tags.js development/creativeCommon/src/main/resources/kubejs_startup/creativecommon/func/tag_helper.js kubejs/startup_scripts/removed/removed_items.js
+@sources feature_writeup/creative_devtools.md
+@reviewed 2026-12-04
+@from CDV-05
+bootexpect Done \(
+bootreject \[creativedevtools\] loaded
+bootreject (ERROR|Exception).*creativedevtools|NoClassDefFoundError.*creativedevtools
+kjsreject ReferenceError.*(CDV|cdv)
+> dumpall
+> cdevgen list
+> recipescan
+> flowerworld
+count Unknown or incomplete command >= 4
+> forge tags minecraft:item get forge:plates/zinc
+expect forge:plates/zinc
+reject createaddition:zinc_sheet
+look rows/SQ-CDV-11.log: the forge tags reply lists the zinc plates tag members (create or own zinc sheet), never createaddition:zinc_sheet

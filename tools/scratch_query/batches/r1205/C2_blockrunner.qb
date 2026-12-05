@@ -1,0 +1,616 @@
+# Scratch run r1205w row writer C2 (fork F2, 2026-12-04): never-run client tests of BlockRunner surfaces (blockrunner.md
+# BR). Not run. One throwaway client in the void capture world (creative, op); each row builds its own stone platform at
+# y 100 in its own 32 x 32 cell (x 22000 + 32 n, z 22000). Map: perf/runs/r1205w/C2_map.csv.
+# M = /attribute @s minecraft:generic.movement_speed modifier value get 23237052-61ad-11eb-ae93-0242ac130002 (BlockRunner);
+# P = the same for a1386f64-4583-4798-9b29-f040c59b8574 (Creative Compat pass-through). The chat reply is logged as
+# `[CHAT] Value of modifier <uuid> on attribute Speed for entity <name> is <value>` or `... has no modifier ...`.
+# Speed is recalculated on a block change only: every reading tps onto plain stone first, then onto the test block.
+
+@@section 1
+@@title C2 BlockRunner surfaces: camo speed, sinking, WTHIT Run Speed, wall slide, pass-through, layers (r1205w)
+@@date 2026-12-04
+@@reviewed 2026-12-04
+@@jars creativecompat creativecommon creativedevtools
+@@sources feature_writeup/blockrunner.md
+@@code development/creativeCompat/src/main/java/com/SaintAlfonzo/creativecompat/surface development/creativeCompat/src/main/java/com/SaintAlfonzo/creativecompat/mixin kubejs/data/creativecompat/kubejs/tags/blocktags.js config/creativecompat-common.toml
+
+## CQ-BR-01 | Framed double slab keeps the newest camo's speed after the chunk reloads
+@group client
+@commands framed double slab: oak planks into the bottom half, then concrete into the top half (`cdevtest use` with a hit point per half); M on it; tp 2000 blocks away, forceload off, wait, come back; M again
+@pass BR-18: M reads +0.04 (concrete, the newest camo) before and after the chunk reload (2 readings of 0.04)
+@fails after the reload it reads +0.01 (oak): the newest-camo order is not saved with the block entity (`LastInsertedCamo`, `FramedCamo`); no modifier at all: `#blockrunner:surface/camouflage` lost the framed blocks (`has.js` @mod entries, BR-62)
+@from BR-18
+@code development/creativeCompat/src/main/java/com/SaintAlfonzo/creativecompat/surface/FramedCamo.java development/creativeCompat/src/main/java/com/SaintAlfonzo/creativecompat/surface/LastInsertedCamo.java development/creativeCompat/src/main/java/com/SaintAlfonzo/creativecompat/surface/CamoSpeed.java
+> forceload add 22000 22000 22015 22015
+> fill 22000 100 22000 22015 100 22015 minecraft:stone
+> fill 22000 101 22000 22015 105 22015 minecraft:air
+> setblock 22006 101 22006 framedblocks:framed_double_slab
+> cdevtest use 22006 101 22006 held=minecraft:oak_planks face=north hit=0.5,0.25,0.0
+> cdevtest use 22006 101 22006 held=minecraft:white_concrete face=north hit=0.5,0.75,0.0
+> cdevtest be 22006 101 22006
+do {"fly": false}
+> tp @s 22003.5 101 22006.5
+do {"wait": 10}
+> tp @s 22006.5 102 22006.5
+do {"wait": 10}
+> attribute @s minecraft:generic.movement_speed modifier value get 23237052-61ad-11eb-ae93-0242ac130002
+> forceload remove 22000 22000 22015 22015
+> tp @s 24000.5 101 24000.5
+do {"wait": 200}
+> tp @s 22003.5 101 22006.5
+do {"wait": "chunks"}
+do {"wait": 10}
+> tp @s 22006.5 102 22006.5
+do {"wait": 10}
+> attribute @s minecraft:generic.movement_speed modifier value get 23237052-61ad-11eb-ae93-0242ac130002
+count modifier 23237052\S* .* is 0\.0(40{4,}\d*|4|39{4,}\d*)$ >= 2
+reject modifier 23237052\S* .* is 0\.0(10{4,}\d*|1|09{4,}\d*)$
+look the be line shows both camos (oak bottom, concrete top); if the 2000-block trip left the platform chunk loaded (another ticket), redo by hand with a relog
+> forceload add 22000 22000 22015 22015
+> fill 22000 101 22000 22015 105 22015 minecraft:air
+
+## CQ-BR-02 | Camo speed: concrete frame, copyCamo off, stone frame, Copycats+ planks, empty frame
+@group client
+@commands framed cubes with concrete, stone and no camo, a Copycats+ block with oak planks; M on each; `[surface.camouflage] copyCamo = false` (saved; Forge reloads the file), M on the concrete frame, then back to true; WTHIT on the stone frame
+@pass BR-21: concrete frame +0.04, with copyCamo false "has no modifier", back to +0.04 after true; BR-62: stone frame +0.005, Copycats+ planks +0.01, empty frame no modifier; WTHIT on the stone frame reads "from camo" (shot)
+@fails no modifier on any frame: the `@mod` entries dropped from the camouflage tag (`has.js`); copyCamo ignored: `CamoSpeed` reads a cached value, not `CompatConfig` on change
+@from BR-21 BR-62
+@code development/creativeCompat/src/main/java/com/SaintAlfonzo/creativecompat/surface/CamoSpeed.java development/creativeCompat/src/main/java/com/SaintAlfonzo/creativecompat/surface/CopycatsPlusCamo.java development/creativeCompat/src/main/java/com/SaintAlfonzo/creativecompat/surface/WthitRunSpeed.java
+do {"macro": "clean_shot"}
+> forceload add 22032 22000 22047 22015
+> fill 22032 100 22000 22047 100 22015 minecraft:stone
+> fill 22032 101 22000 22047 105 22015 minecraft:air
+> setblock 22036 100 22006 framedblocks:framed_cube
+> cdevtest use 22036 100 22006 held=minecraft:white_concrete face=up
+> setblock 22039 100 22006 framedblocks:framed_cube
+> cdevtest use 22039 100 22006 held=minecraft:stone face=up
+> setblock 22042 100 22006 copycats:copycat_block
+> cdevtest use 22042 100 22006 held=minecraft:oak_planks face=up
+> setblock 22045 100 22006 framedblocks:framed_cube
+do {"fly": false}
+> tp @s 22034.5 101 22003.5
+do {"wait": 10}
+> tp @s 22036.5 101 22006.5
+do {"wait": 10}
+> attribute @s minecraft:generic.movement_speed modifier value get 23237052-61ad-11eb-ae93-0242ac130002
+> tp @s 22034.5 101 22003.5
+do {"wait": 10}
+> tp @s 22039.5 101 22006.5
+do {"wait": 10}
+> attribute @s minecraft:generic.movement_speed modifier value get 23237052-61ad-11eb-ae93-0242ac130002
+> tp @s 22034.5 101 22003.5
+do {"wait": 10}
+> tp @s 22042.5 101 22006.5
+do {"wait": 10}
+> attribute @s minecraft:generic.movement_speed modifier value get 23237052-61ad-11eb-ae93-0242ac130002
+> tp @s 22034.5 101 22003.5
+do {"wait": 10}
+> tp @s 22045.5 101 22006.5
+do {"wait": 10}
+> attribute @s minecraft:generic.movement_speed modifier value get 23237052-61ad-11eb-ae93-0242ac130002
+expect modifier 23237052\S* .* is 0\.0(40{4,}\d*|4|39{4,}\d*)$
+expect modifier 23237052\S* .* is 0\.00(50{4,}\d*|5|49{4,}\d*)$
+expect modifier 23237052\S* .* is 0\.0(10{4,}\d*|1|09{4,}\d*)$
+count has no modifier 23237052 >= 1
+shell python3 "$INST/tools/scratch_query/qrun.py" toml config/creativecompat-common.toml surface.camouflage copyCamo false
+sleep 3
+> cdevreload compat
+> tp @s 22034.5 101 22003.5
+do {"wait": 10}
+> tp @s 22036.5 101 22006.5
+do {"wait": 10}
+> attribute @s minecraft:generic.movement_speed modifier value get 23237052-61ad-11eb-ae93-0242ac130002
+count has no modifier 23237052 >= 2
+shell python3 "$INST/tools/scratch_query/qrun.py" toml config/creativecompat-common.toml surface.camouflage copyCamo true
+sleep 3
+> cdevreload compat
+> tp @s 22034.5 101 22003.5
+do {"wait": 10}
+> tp @s 22036.5 101 22006.5
+do {"wait": 10}
+> attribute @s minecraft:generic.movement_speed modifier value get 23237052-61ad-11eb-ae93-0242ac130002
+count modifier 23237052\S* .* is 0\.0(40{4,}\d*|4|39{4,}\d*)$ >= 2
+do {"look": {"from": "22039 102.62 22003", "at": "22039 100.5 22006"}}
+do {"wait": "chunks"}
+do {"target": true, "expect": "framedblocks:framed_cube"}
+shot wthit_stone_frame
+look wthit_stone_frame: WTHIT Run Speed line "1.05× (Natural Smooth, from camo)" (or the stone tier name with "from camo")
+> fill 22032 100 22000 22047 105 22015 minecraft:air
+do {"macro": "clean_shot_end"}
+
+## CQ-BR-03 | Sinking: frames sink like their camo; no extra sink on carpet over wool, thatch slab or mid-jump
+@group client
+@commands `[surface.sinking] depthPixels = 8`; NoAI pigs on: a wool-camo frame, a stone-camo frame, an empty frame, plain wool, a carpet on wool, a Quark thatch slab; shot side-on; first person standing on the wool frame and on the stone frame (shots); a jump over sand (shot at the top is not possible: judged by hand); depthPixels back to 2
+@pass BR-30: the pig on the wool frame sits as deep as the pig on plain wool; the stone-frame and empty-frame pigs sit on top; the first-person view on the wool frame is lower than on the stone frame; BR-25: the carpet-on-wool and thatch-slab pigs sit on top (no extra sink)
+@fails frame never sinks: `SinkingRender` camo branch (`[surface.sinking] copyCamo`, `FramedCamo`); carpet sinks: the thin-block support check in `SinkingRender.support`
+@from BR-25 BR-30
+@code development/creativeCompat/src/main/java/com/SaintAlfonzo/creativecompat/surface/SinkingRender.java development/creativeCompat/src/main/java/com/SaintAlfonzo/creativecompat/mixin/CameraSinkMixin.java development/creativeCompat/src/main/java/com/SaintAlfonzo/creativecompat/mixin/EntitySinkRenderMixin.java
+do {"macro": "clean_shot"}
+shell python3 "$INST/tools/scratch_query/qrun.py" toml config/creativecompat-common.toml surface.sinking depthPixels 8
+sleep 3
+> cdevreload compat
+> forceload add 22064 22000 22079 22015
+> fill 22064 100 22000 22079 100 22015 minecraft:stone
+> fill 22064 101 22000 22079 105 22015 minecraft:air
+> setblock 22066 100 22008 framedblocks:framed_cube
+> cdevtest use 22066 100 22008 held=minecraft:white_wool face=up
+> setblock 22068 100 22008 framedblocks:framed_cube
+> cdevtest use 22068 100 22008 held=minecraft:stone face=up
+> setblock 22070 100 22008 framedblocks:framed_cube
+> setblock 22072 100 22008 minecraft:white_wool
+> setblock 22074 100 22008 minecraft:white_wool
+> setblock 22074 101 22008 minecraft:red_carpet
+> setblock 22076 100 22008 minecraft:stone
+> setblock 22076 101 22008 quark:thatch_slab[type=bottom]
+> summon minecraft:pig 22066.5 101 22008.5 {NoAI:1b}
+> summon minecraft:pig 22068.5 101 22008.5 {NoAI:1b}
+> summon minecraft:pig 22070.5 101 22008.5 {NoAI:1b}
+> summon minecraft:pig 22072.5 101 22008.5 {NoAI:1b}
+> summon minecraft:pig 22074.5 102.07 22008.5 {NoAI:1b}
+> summon minecraft:pig 22076.5 101.5 22008.5 {NoAI:1b}
+do {"look": {"from": "22071 102 22003", "at": "22071 101 22008"}}
+do {"wait": "chunks"}
+do {"wait": 20}
+shot pigs_frames_wool_carpet_thatch
+look pigs_frames_wool_carpet_thatch, left to right on screen (+x is screen left at yaw 0): thatch slab and carpet pigs on top, plain wool pig sunk, empty frame and stone frame pigs on top, wool frame pig sunk as deep as the plain wool one
+do {"fly": false}
+> tp @s 22066.5 101 22006.5 0 30
+do {"wait": 20}
+shot first_person_on_wool_frame
+> tp @s 22068.5 101 22006.5 0 30
+do {"wait": 20}
+shot first_person_on_stone_frame
+look first_person_on_wool_frame sits half a block lower than first_person_on_stone_frame (depthPixels 8)
+> kill @e[type=minecraft:pig,x=22064,y=95,z=22000,dx=16,dy=15,dz=16]
+> fill 22064 100 22000 22079 105 22015 minecraft:air
+shell python3 "$INST/tools/scratch_query/qrun.py" toml config/creativecompat-common.toml surface.sinking depthPixels 2
+sleep 3
+> cdevreload compat
+do {"macro": "clean_shot_end"}
+
+## CQ-BR-04 | No camera bump at sunken seams; edge stays sunk until the fall
+@group client
+@commands default depthPixels 2; first person on strips slime | honey | slime, wool | mud | wool, wool | dirt path: a shot on each block center and one straddling each seam; then on a wool block at the edge of a 1-block drop, hitbox half over air, shot
+@pass BR-53: the horizon line is at the same height on slime, at the slime/honey seam and on honey, and the same for wool/mud; on the dirt path it is 1 px lower than on wool, and the seam shot matches the wool one (no pop up); BR-55: the edge shot matches the wool-center shot (still sunk)
+@fails pop at a seam: `SinkingRender.depthAt` corner fallback; edge rises: the `support` top check
+@from BR-53 BR-55
+@code development/creativeCompat/src/main/java/com/SaintAlfonzo/creativecompat/surface/SinkingRender.java development/creativeCompat/src/main/java/com/SaintAlfonzo/creativecompat/mixin/CameraSinkMixin.java
+do {"macro": "clean_shot"}
+> forceload add 22096 22000 22111 22015
+> fill 22096 100 22000 22111 100 22015 minecraft:stone
+> fill 22096 101 22000 22111 105 22015 minecraft:air
+> setblock 22098 100 22004 minecraft:slime_block
+> setblock 22099 100 22004 minecraft:honey_block
+> setblock 22100 100 22004 minecraft:slime_block
+> setblock 22098 100 22008 minecraft:white_wool
+> setblock 22099 100 22008 minecraft:mud
+> setblock 22100 100 22008 minecraft:white_wool
+> setblock 22098 100 22012 minecraft:white_wool
+> setblock 22099 100 22012 minecraft:dirt_path
+> fill 22104 99 22008 22111 100 22015 minecraft:air
+> setblock 22103 100 22008 minecraft:white_wool
+do {"fly": false}
+> tp @s 22098.5 101 22004.5 -90 0
+do {"wait": 10}
+shot slime_center
+> tp @s 22099.02 101 22004.5 -90 0
+do {"wait": 10}
+shot slime_honey_seam
+> tp @s 22099.5 101 22004.5 -90 0
+do {"wait": 10}
+shot honey_center
+> tp @s 22098.5 101 22008.5 -90 0
+do {"wait": 10}
+shot wool_center
+> tp @s 22099.02 101 22008.5 -90 0
+do {"wait": 10}
+shot wool_mud_seam
+> tp @s 22099.5 101 22008.5 -90 0
+do {"wait": 10}
+shot mud_center
+> tp @s 22098.98 101 22012.5 -90 0
+do {"wait": 10}
+shot wool_path_seam
+> tp @s 22099.5 101 22012.5 -90 0
+do {"wait": 10}
+shot path_center
+> tp @s 22103.95 101 22008.5 -90 0
+do {"wait": 3}
+do {"player_pos": true}
+shot wool_edge
+look horizon height equal in slime_center, slime_honey_seam, honey_center; equal in wool_center, wool_mud_seam, mud_center; wool_path_seam equals wool_center and path_center is 1 px lower; wool_edge equals wool_center (the player_pos line shows ground true before any fall)
+> fill 22096 99 22000 22111 105 22015 minecraft:air
+do {"macro": "clean_shot_end"}
+
+## CQ-BR-05 | Create's Configs screen: Creative Compat common holds the surface folder
+@group client
+@commands `/create config creativecompat:common.surface` (Create's config command opens its screen at a path); shot; scroll the speed list, shot; `grep` the toml for the top-level sections
+@pass BR-39: a surface folder with speed, sticky, camouflage and sinking (and wthit, passthrough); speed lists all tiers with descriptions; no `block_sinking` or `camouflage_speed` at the top level of the file
+@fails screen does not open: the command path syntax (open it by hand: Mods -> Creative Compat -> Config); missing tiers: `CompatConfig` surface.speed list
+@from BR-39
+@code development/creativeCompat/src/main/java/com/SaintAlfonzo/creativecompat/CompatConfig.java
+do {"macro": "clean_shot"}
+shell grep -nE "^\s*\[(block_sinking|camouflage_speed|surface[a-z._]*)\]" config/creativecompat-common.toml | head -40; grep -cE "^\s*\[(block_sinking|camouflage_speed)\]" config/creativecompat-common.toml; true
+> create config creativecompat:common.surface
+do {"wait": 20}
+do {"screen_info": true}
+shot config_surface
+do {"scroll": -5}
+shot config_surface_scrolled
+do {"screen": "close"}
+look BR-39: the 2026-09-27 writeup says the folder is under Creative Engineering's config; since the Compat carve it is Creative Compat's (config/creativecompat-common.toml). The shots show the surface folder and the tier list with descriptions; the shell count of block_sinking / camouflage_speed sections is 0
+do {"macro": "clean_shot_end"}
+
+## CQ-BR-06 | WTHIT Run Speed lines, live asphalt edit, hide switches, plugin loaded
+@group client
+@commands WTHIT shots on IP asphalt, sand, stone, glass, grass block, a crafting table; asphalt speed 2.0 in the toml, M on asphalt and WTHIT shot; back to 1.5; `hideNormal = false` (glass, crafting table shots), then `hideUntyped = false` (crafting table shot); both back; grep latest.log for the plugin
+@pass BR-44: asphalt "Run Speed: 1.50× (Asphalt)" green, sand "0.85× (Dust)" red, stone "1.05× (Natural Smooth)", glass and grass no line; BR-41: M +0.1 at 2.0 and the asphalt line reads 2.00×; BR-51: hideNormal false -> glass "1.00× (Glass)", crafting table none; hideUntyped false -> crafting table "1.00×"; BR-47: `creativecompat:run_speed` registered, no WTHIT plugin error
+@fails no line anywhere: `WthitRunSpeed` not registered (`waila_plugins.json` / `wthit_plugins.json` in the Compat jar); stale value: `SurfaceSpeeds` not re-applied on config change
+@from BR-41 BR-44 BR-47 BR-51
+@code development/creativeCompat/src/main/java/com/SaintAlfonzo/creativecompat/surface/WthitRunSpeed.java development/creativeCompat/src/main/java/com/SaintAlfonzo/creativecompat/surface/SurfaceSpeeds.java development/creativeCompat/src/main/java/com/SaintAlfonzo/creativecompat/surface/RunSpeed.java
+do {"macro": "clean_shot"}
+shell grep -nE "run_speed" logs/latest.log | head -5; grep -ciE "wthit.*(error|exception).*creativecompat|creativecompat.*wthit.*(error|exception)" logs/latest.log; true
+> forceload add 22128 22000 22143 22015
+> fill 22128 100 22000 22143 100 22015 minecraft:stone
+> fill 22128 101 22000 22143 105 22015 minecraft:air
+> setblock 22130 100 22006 immersivepetroleum:asphalt
+> setblock 22132 100 22006 minecraft:sand
+> setblock 22134 100 22006 minecraft:stone
+> setblock 22136 100 22006 minecraft:glass
+> setblock 22138 100 22006 minecraft:grass_block
+> setblock 22140 100 22006 minecraft:crafting_table
+do {"look": {"from": "22130 102.62 22003", "at": "22130 100.5 22006"}}
+do {"wait": "chunks"}
+shot wthit_asphalt
+do {"look": {"from": "22132 102.62 22003", "at": "22132 100.5 22006"}}
+shot wthit_sand
+do {"look": {"from": "22134 102.62 22003", "at": "22134 100.5 22006"}}
+shot wthit_stone
+do {"look": {"from": "22136 102.62 22003", "at": "22136 100.5 22006"}}
+shot wthit_glass
+do {"look": {"from": "22138 102.62 22003", "at": "22138 100.5 22006"}}
+shot wthit_grass
+shell python3 "$INST/tools/scratch_query/qrun.py" toml config/creativecompat-common.toml surface.speed asphalt 2.0
+sleep 3
+> cdevreload compat
+do {"fly": false}
+> tp @s 22134.5 101 22003.5
+do {"wait": 10}
+> tp @s 22130.5 101 22006.5
+do {"wait": 10}
+> attribute @s minecraft:generic.movement_speed modifier value get 23237052-61ad-11eb-ae93-0242ac130002
+expect modifier 23237052\S* .* is 0\.(10{4,}\d*|1|09{4,}\d*)$
+do {"look": {"from": "22130 102.62 22003", "at": "22130 100.5 22006"}}
+shot wthit_asphalt_2x
+shell python3 "$INST/tools/scratch_query/qrun.py" toml config/creativecompat-common.toml surface.speed asphalt 1.5
+shell python3 "$INST/tools/scratch_query/qrun.py" toml config/creativecompat-common.toml surface.wthit hideNormal false
+sleep 3
+> cdevreload compat
+do {"look": {"from": "22136 102.62 22003", "at": "22136 100.5 22006"}}
+shot wthit_glass_hidenormal_off
+do {"look": {"from": "22140 102.62 22003", "at": "22140 100.5 22006"}}
+shot wthit_table_hidenormal_off
+shell python3 "$INST/tools/scratch_query/qrun.py" toml config/creativecompat-common.toml surface.wthit hideUntyped false
+sleep 3
+> cdevreload compat
+do {"look": {"from": "22140 102.62 22003", "at": "22140 100.5 22006"}}
+shot wthit_table_hideuntyped_off
+shell python3 "$INST/tools/scratch_query/qrun.py" toml config/creativecompat-common.toml surface.wthit hideNormal true; python3 "$INST/tools/scratch_query/qrun.py" toml config/creativecompat-common.toml surface.wthit hideUntyped true
+sleep 3
+> cdevreload compat
+look BR-44: wthit_asphalt "Run Speed: 1.50× (Asphalt)" green, wthit_sand "0.85× (Dust)" red, wthit_stone "1.05× (Natural Smooth)", wthit_glass and wthit_grass no Run Speed line; BR-41: wthit_asphalt_2x reads 2.00×; BR-51: wthit_glass_hidenormal_off "1.00× (Glass)", wthit_table_hidenormal_off no line, wthit_table_hideuntyped_off "1.00×"; BR-47: the shell shows a run_speed plugin line (or none: open WTHIT's config screen, Plugins, by hand) and 0 plugin errors
+> fill 22128 100 22000 22143 105 22015 minecraft:air
+do {"macro": "clean_shot_end"}
+
+## CQ-BR-07 | Wall slide on porous flesh like honey, none on plain flesh, no fall damage
+@group client
+@commands survival; 10-high pillars of porous flesh, honey block, plain flesh and Banana Slug Slime Block; for each: stand on the block beside the pillar top, step off pressed against the pillar (walk forward toward it while falling 60 ticks); `data get entity @s Health` after each; then on top of the porous flesh pillar walking nowhere
+@pass BR-58: porous flesh and honey: the READ move lines show the same slow fall (dy about -0.13 per tick once sliding) and Health 20 after; banana slug block the same; plain flesh: free fall (dy grows past -1) and fall damage; standing on top: no slide
+@fails no slide on flesh: `#creativecompat:wall_slide` lacks porous flesh or `InsideBlocksMixin` not applied (latest.log `Mixing InsideBlocksMixin`); slide particles and sound are by hand
+@from BR-58
+@code development/creativeCompat/src/main/java/com/SaintAlfonzo/creativecompat/surface/WallSlide.java development/creativeCompat/src/main/java/com/SaintAlfonzo/creativecompat/mixin/InsideBlocksMixin.java
+do {"macro": "clean_shot"}
+> forceload add 22160 22000 22175 22015
+> fill 22160 100 22000 22175 100 22015 minecraft:stone
+> fill 22160 101 22000 22175 115 22015 minecraft:air
+> fill 22162 101 22004 22162 110 22004 biomesoplenty:porous_flesh
+> fill 22166 101 22004 22166 110 22004 minecraft:honey_block
+> fill 22170 101 22004 22170 110 22004 biomesoplenty:flesh
+> fill 22174 101 22004 22174 110 22004 alexsmobs:banana_slug_slime_block
+> fill 22161 110 22004 22161 110 22004 minecraft:stone
+> fill 22165 110 22004 22165 110 22004 minecraft:stone
+> fill 22169 110 22004 22169 110 22004 minecraft:stone
+> fill 22173 110 22004 22173 110 22004 minecraft:stone
+do {"fly": false}
+> tp @s 22161.5 111 22004.5 -90 0
+> gamemode survival
+> effect give @s minecraft:instant_health 1 5
+do {"wait": 10}
+> setblock 22161 110 22004 minecraft:air
+do {"walk": 60, "keys": "forward", "after": 20}
+> data get entity @s Health
+> tp @s 22165.5 111 22004.5 -90 0
+> effect give @s minecraft:instant_health 1 5
+> setblock 22165 110 22004 minecraft:stone
+do {"wait": 10}
+> setblock 22165 110 22004 minecraft:air
+do {"walk": 60, "keys": "forward", "after": 20}
+> data get entity @s Health
+> tp @s 22169.5 111 22004.5 -90 0
+> effect give @s minecraft:instant_health 1 5
+> setblock 22169 110 22004 minecraft:stone
+do {"wait": 10}
+> setblock 22169 110 22004 minecraft:air
+do {"walk": 60, "keys": "forward", "after": 20}
+> data get entity @s Health
+> tp @s 22173.5 111 22004.5 -90 0
+> effect give @s minecraft:instant_health 1 5
+> setblock 22173 110 22004 minecraft:stone
+do {"wait": 10}
+> setblock 22173 110 22004 minecraft:air
+do {"walk": 60, "keys": "forward", "after": 20}
+> data get entity @s Health
+> tp @s 22162.5 111 22004.5
+do {"walk": 20, "after": 10}
+> gamemode creative
+look the four READ walk end lines (porous flesh, honey, plain flesh, banana slug, in that order): flesh, honey and slug fall slowly at the same rate with Health 20.0f after; plain flesh falls freely and its Health is below 20; the last walk (on top of the porous pillar, no keys) shows ground true and no descent. Particles and the slide sound are judged by hand
+> fill 22160 100 22000 22175 115 22015 minecraft:air
+do {"macro": "clean_shot_end"}
+
+## CQ-BR-08 | Pass-through crops: wheat field density, corn growth, creative walk and flight, rice paddy wading
+@group client
+@commands 9x9 wheat on farmland at age 0, then age 4 (`fill ... replace`); P at a corner, on an edge and inside; WTHIT shots edge and inside; corn lower age 3 then 4 with the top; walk 40 ticks through the age-4 field and on open farmland (creative, not flying), fly through it; wade through rice in water and through plain water beside it
+@pass BR-67: age 0 no P; age 4: corner -0.25, edge and inside -0.5 (config `dense_crop` neighbours SIDES, denseFrom 3), WTHIT "Walk Through: 0.50x (Dense neighbors) on Farmland (Tilled)" inside; BR-68: corn lower age 3 no P, age 4 (top present) P on both; BR-74: the creative walk in the field is slower than on open farmland, the flight is not; BR-73: wading in rice slower than in plain water
+@fails age ignored: `PassGrowth` (growth HALF / TALL_HALF); creative flight slowed: `PassThrough.apply` ability check; wading: the horizontal drag branch
+@from BR-67 BR-68 BR-73 BR-74
+@code development/creativeCompat/src/main/java/com/SaintAlfonzo/creativecompat/surface/PassThrough.java development/creativeCompat/src/main/java/com/SaintAlfonzo/creativecompat/surface/PassGrowth.java development/creativeCompat/src/main/java/com/SaintAlfonzo/creativecompat/surface/PassCounts.java
+do {"macro": "clean_shot"}
+> forceload add 22192 22000 22223 22031
+> fill 22192 100 22000 22223 100 22031 minecraft:stone
+> fill 22192 101 22000 22223 105 22031 minecraft:air
+> fill 22194 100 22002 22202 100 22010 minecraft:farmland
+> fill 22194 101 22002 22202 101 22010 minecraft:wheat[age=0]
+> fill 22206 100 22002 22214 100 22010 minecraft:farmland
+do {"fly": false}
+> tp @s 22198.5 101 22006.5
+do {"wait": 10}
+> attribute @s minecraft:generic.movement_speed modifier value get a1386f64-4583-4798-9b29-f040c59b8574
+expect has no modifier a1386f64
+> fill 22194 101 22002 22202 101 22010 minecraft:wheat[age=4]
+> tp @s 22194.5 101 22002.5
+do {"wait": 10}
+> attribute @s minecraft:generic.movement_speed modifier value get a1386f64-4583-4798-9b29-f040c59b8574
+> tp @s 22198.5 101 22002.5
+do {"wait": 10}
+> attribute @s minecraft:generic.movement_speed modifier value get a1386f64-4583-4798-9b29-f040c59b8574
+> tp @s 22198.5 101 22006.5
+do {"wait": 10}
+> attribute @s minecraft:generic.movement_speed modifier value get a1386f64-4583-4798-9b29-f040c59b8574
+expect modifier a1386f64\S* .* is -0\.25(0*\d*)?$
+count modifier a1386f64\S* .* is -0\.5(0*\d*)?$ >= 2
+do {"look": {"from": "22198 102.62 22000", "at": "22198 101.2 22002"}}
+do {"wait": "chunks"}
+shot wthit_wheat_edge
+do {"look": {"from": "22198 102.62 22004", "at": "22198 101.2 22006"}}
+shot wthit_wheat_inside
+do {"fly": false}
+> tp @s 22198.5 101 22000.5 0 0
+do {"wait": 10}
+do {"walk": 40, "keys": "forward"}
+> tp @s 22210.5 101 22000.5 0 0
+do {"wait": 10}
+do {"walk": 40, "keys": "forward"}
+> tp @s 22198.5 101.5 22000.5 0 0
+do {"fly": true}
+do {"walk": 40, "keys": "forward"}
+do {"fly": false}
+> setblock 22218 100 22004 minecraft:farmland
+> setblock 22218 101 22004 corn_delight:corn_crop[age=3,upper=false]
+> tp @s 22218.5 101 22004.5
+do {"wait": 10}
+> attribute @s minecraft:generic.movement_speed modifier value get a1386f64-4583-4798-9b29-f040c59b8574
+> setblock 22218 101 22004 corn_delight:corn_crop[age=4,upper=false]
+> setblock 22218 102 22004 corn_delight:corn_crop[age=4,upper=true]
+> tp @s 22216.5 101 22004.5
+do {"wait": 10}
+> tp @s 22218.5 101 22004.5
+do {"wait": 10}
+> attribute @s minecraft:generic.movement_speed modifier value get a1386f64-4583-4798-9b29-f040c59b8574
+> cdevtest state 22218 102 22004
+do {"look": {"from": "22218 103.62 22001", "at": "22218 102.5 22004"}}
+shot wthit_corn_top
+> fill 22194 99 22016 22214 99 22028 minecraft:stone
+> fill 22194 100 22016 22214 100 22028 minecraft:water
+> fill 22194 100 22018 22202 100 22026 farmersdelight:rice[age=3]
+do {"fly": false}
+> tp @s 22198.5 100 22016.5 0 0
+do {"wait": 10}
+do {"walk": 40, "keys": "forward"}
+> tp @s 22210.5 100 22016.5 0 0
+do {"wait": 10}
+do {"walk": 40, "keys": "forward"}
+look READ walk end lines in order: field walk bpt lower than the open-farmland walk (about 0.5x after the edge), the flight through the field not slowed; corn: no modifier at lower age 3, a P reading at age 4 and wthit_corn_top names the farmland; rice wade bpt lower than the plain-water wade. WTHIT: wthit_wheat_edge and wthit_wheat_inside show the Walk Through line and Neighbors count (writeup says Neighbors 5 / 8; the config counts SIDES, so 3 / 4)
+> fill 22192 99 22000 22223 105 22031 minecraft:air
+do {"macro": "clean_shot_end"}
+
+## CQ-BR-09 | Vines slow only while moving; ropes slow on the ground, not while climbing; no fall damage on a rope
+@group client
+@commands a vanilla vine curtain, twisting vines, cave vines: stand still in each (P), walk through each (READ walk); a Farmer's Delight rope and a Quark rope hanging to the floor: walk through the bottom block, then climb (jump held) and sneak on them; survival drop of 15 blocks beside a rope column while pressing into it
+@pass BR-71: standing still no P in every vine; walking through them is slower than open ground (READ walk bpt about 0.75x); BR-72: walking through the rope bottom about 0.75x; climbing and sneaking at vanilla speeds (P absent while climbing); the drop ends with Health 20
+@fails vines slow standing still: `walkOnlyMoving` for the vine tier; rope climb slowed: `PassTier.noWalkWhileClimbing`
+@from BR-71 BR-72
+@code development/creativeCompat/src/main/java/com/SaintAlfonzo/creativecompat/surface/PassThrough.java development/creativeCompat/src/main/java/com/SaintAlfonzo/creativecompat/surface/PassTier.java
+do {"macro": "clean_shot"}
+> forceload add 22224 22000 22239 22015
+> fill 22224 100 22000 22239 100 22015 minecraft:stone
+> fill 22224 101 22000 22239 120 22015 minecraft:air
+> fill 22226 101 22005 22226 103 22005 minecraft:vine[north=true]
+> fill 22226 101 22004 22226 103 22004 minecraft:stone
+> fill 22229 101 22004 22229 103 22004 minecraft:twisting_vines_plant
+> fill 22232 101 22004 22232 103 22004 minecraft:cave_vines_plant
+> setblock 22232 104 22004 minecraft:stone
+> setblock 22229 104 22004 minecraft:twisting_vines
+> fill 22235 101 22004 22235 104 22004 farmersdelight:rope
+> setblock 22235 105 22004 minecraft:stone
+> fill 22238 101 22004 22238 104 22004 quark:rope
+> setblock 22238 105 22004 minecraft:stone
+do {"fly": false}
+> tp @s 22226.5 101 22005.5
+do {"wait": 10}
+> attribute @s minecraft:generic.movement_speed modifier value get a1386f64-4583-4798-9b29-f040c59b8574
+> tp @s 22229.5 101 22004.5
+do {"wait": 10}
+> attribute @s minecraft:generic.movement_speed modifier value get a1386f64-4583-4798-9b29-f040c59b8574
+> tp @s 22232.5 101 22004.5
+do {"wait": 10}
+> attribute @s minecraft:generic.movement_speed modifier value get a1386f64-4583-4798-9b29-f040c59b8574
+count has no modifier a1386f64 >= 3
+> tp @s 22229.5 101 22001.5 0 0
+do {"walk": 30, "keys": "forward"}
+> tp @s 22232.5 101 22001.5 0 0
+do {"walk": 30, "keys": "forward"}
+> tp @s 22224.5 101 22001.5 0 0
+do {"walk": 30, "keys": "forward"}
+> tp @s 22235.5 101 22001.5 0 0
+do {"walk": 30, "keys": "forward"}
+> tp @s 22238.5 101 22004.5
+do {"walk": 30, "keys": "jump"}
+do {"sneak": 20}
+> attribute @s minecraft:generic.movement_speed modifier value get a1386f64-4583-4798-9b29-f040c59b8574
+> fill 22236 101 22004 22236 119 22004 farmersdelight:rope
+> setblock 22236 120 22004 minecraft:stone
+> tp @s 22237.5 118 22004.5 90 0
+> gamemode survival
+> effect give @s minecraft:instant_health 1 5
+do {"walk": 60, "keys": "forward", "after": 20}
+> data get entity @s Health
+> gamemode creative
+look READ walk end lines: twisting vines, cave vines and the open-ground control (third) -> vines bpt about 0.75x of open ground; the rope bottom walk (fourth) about 0.75x; the Quark rope climb gains height at vanilla ladder speed; the P reading on the rope while climbing is absent; Health 20.0f after the drop beside the rope (BR-72 no fall damage)
+> fill 22224 100 22000 22239 120 22015 minecraft:air
+do {"macro": "clean_shot_end"}
+
+## CQ-BR-10 | WTHIT pass-through lines: ripe wheat, young wheat, lone web, web cube center, vine, leaf piles, powder snow
+@group client
+@commands WTHIT shots on: ripe wheat in a 5x5 field (center), wheat age 2, a lone cobweb, the center of a 3x3x3 web cube, a vine, a 3-layer and a 4-layer IW oak leaf pile, powder snow
+@pass BR-87: wheat 7 center "Walk Through" with "(Dense neighbors)" and a Neighbors line; wheat 2 no line; lone web "Walk Through: 0.50x", "Fall Through: 0.85x", "Neighbors: 0"; cube center "Fall Through: stopped"; vine "(while moving through)"; leaf pile line only on the 4-layer one; powder snow the old "Run Speed ... (walking through)" line
+@fails `WthitRunSpeed.passThrough`, `PassThroughFormat.lines`; values from `PassValues.of(true)`
+@from BR-87
+@code development/creativeCompat/src/main/java/com/SaintAlfonzo/creativecompat/surface/WthitRunSpeed.java development/creativeCompat/src/main/java/com/SaintAlfonzo/creativecompat/surface/PassThroughFormat.java
+do {"macro": "clean_shot"}
+> forceload add 22256 22000 22271 22015
+> fill 22256 100 22000 22271 100 22015 minecraft:stone
+> fill 22256 101 22000 22271 106 22015 minecraft:air
+> fill 22257 100 22002 22261 100 22006 minecraft:farmland
+> fill 22257 101 22002 22261 101 22006 minecraft:wheat[age=7]
+> setblock 22263 100 22004 minecraft:farmland
+> setblock 22263 101 22004 minecraft:wheat[age=2]
+> setblock 22265 101 22004 minecraft:cobweb
+> fill 22267 101 22003 22269 103 22005 minecraft:cobweb
+> fill 22257 101 22010 22257 102 22010 minecraft:stone
+> setblock 22257 101 22011 minecraft:vine[north=true]
+> setblock 22260 101 22011 immersive_weathering:oak_leaf_pile[layers=3]
+> setblock 22262 101 22011 immersive_weathering:oak_leaf_pile[layers=4]
+> setblock 22264 101 22011 minecraft:powder_snow
+do {"look": {"from": "22259 102.62 22000", "at": "22259 101.3 22004"}}
+do {"wait": "chunks"}
+shot wthit_wheat7_center
+do {"look": {"from": "22263 102.62 22001", "at": "22263 101.1 22004"}}
+shot wthit_wheat2
+do {"look": {"from": "22265 102.62 22001", "at": "22265 101.5 22004"}}
+shot wthit_lone_web
+> setblock 22268 104 22002 minecraft:glass
+do {"look": {"from": "22268 104.62 22002", "at": "22268 102.5 22004"}}
+> setblock 22268 103 22003 minecraft:air
+do {"look": {"from": "22268 104.62 22002", "at": "22268 102.5 22004"}}
+shot wthit_web_cube_center
+> setblock 22268 103 22003 minecraft:cobweb
+do {"look": {"from": "22257 102.62 22014", "at": "22257 101.5 22011"}}
+shot wthit_vine
+do {"look": {"from": "22260 102.62 22014", "at": "22260 101.1 22011"}}
+shot wthit_leaf_pile_3
+do {"look": {"from": "22262 102.62 22014", "at": "22262 101.2 22011"}}
+shot wthit_leaf_pile_4
+do {"look": {"from": "22264 102.62 22014", "at": "22264 101.5 22011"}}
+shot wthit_powder_snow
+look BR-87 as the pass text; the web cube center shot looks through a gap cut in the cube's front-top web (refilled after), so the target is the center web: check the WTHIT header names the cobweb at 22268 102 22004
+> fill 22256 100 22000 22271 106 22015 minecraft:air
+do {"macro": "clean_shot_end"}
+
+## CQ-BR-11 | Surface layers: same sink at every count, items on top, 1 layer walks like its full block
+@group client
+@commands 1, 2, 4, 7 layers of IW sand, IW ash, Supplementaries ash, salt in rows, a sand block beside; first-person shots standing on each count of sand and on the sand block; items dropped on each; WTHIT on one layer of salt, sand, ash, sawdust, fodder, a 1-layer leaf pile, 1 snow layer; READ walk 40 ticks on a 1-layer sand strip, a sand-block strip and a stone strip
+@pass BR-90: the view sinks the same over every count and the sand block (same horizon offset in the shots); items lie on top of every layer; BR-91: WTHIT "0.85× (Dust)" on 1 layer of salt, sand, ash, sawdust, "0.88× (Soft)" on fodder; the 1-layer leaf pile and snow layer no line; the 1-layer sand walk bpt matches the sand-block walk, not the stone walk
+@fails layer counted as the block below: `SurfaceLayers` collision-top mapping; sink differs by count: `SinkingRender` layer branch
+@from BR-90 BR-91
+@code development/creativeCompat/src/main/java/com/SaintAlfonzo/creativecompat/surface/SurfaceLayers.java development/creativeCompat/src/main/java/com/SaintAlfonzo/creativecompat/surface/SinkingRender.java development/creativeCompat/src/main/java/com/SaintAlfonzo/creativecompat/surface/RunSpeed.java
+do {"macro": "clean_shot"}
+> forceload add 22288 22000 22319 22031
+> fill 22288 100 22000 22319 100 22031 minecraft:stone
+> fill 22288 101 22000 22319 106 22031 minecraft:air
+> setblock 22290 101 22002 immersive_weathering:sand_layer_block[layers=1]
+> setblock 22292 101 22002 immersive_weathering:sand_layer_block[layers=2]
+> setblock 22294 101 22002 immersive_weathering:sand_layer_block[layers=4]
+> setblock 22296 101 22002 immersive_weathering:sand_layer_block[layers=7]
+> setblock 22298 100 22002 minecraft:sand
+> setblock 22290 101 22005 immersive_weathering:ash_layer_block[layers=1]
+> setblock 22292 101 22005 immersive_weathering:ash_layer_block[layers=4]
+> setblock 22290 101 22008 supplementaries:ash[layers=1]
+> setblock 22292 101 22008 supplementaries:ash[layers=4]
+> setblock 22290 101 22011 vintagedelight:salt[layers=1]
+> setblock 22292 101 22011 vintagedelight:salt[layers=4]
+> setblock 22294 101 22011 immersiveengineering:sawdust[layers=1]
+> setblock 22296 101 22011 supplementaries:fodder[layers=1]
+> setblock 22298 101 22011 immersive_weathering:oak_leaf_pile[layers=1]
+> setblock 22300 101 22011 minecraft:snow[layers=1]
+do {"fly": false}
+> tp @s 22290.5 101.2 22002.5 0 20
+do {"wait": 10}
+shot sand_1_layer
+> tp @s 22292.5 101.3 22002.5 0 20
+do {"wait": 10}
+shot sand_2_layers
+> tp @s 22294.5 101.6 22002.5 0 20
+do {"wait": 10}
+shot sand_4_layers
+> tp @s 22296.5 101.9 22002.5 0 20
+do {"wait": 10}
+shot sand_7_layers
+> tp @s 22298.5 101 22002.5 0 20
+do {"wait": 10}
+shot sand_block
+> summon minecraft:item 22290.5 102 22005.5 {Item:{id:"minecraft:apple",Count:8b},PickupDelay:32767s}
+> summon minecraft:item 22292.5 102 22005.5 {Item:{id:"minecraft:apple",Count:8b},PickupDelay:32767s}
+> summon minecraft:item 22290.5 102 22008.5 {Item:{id:"minecraft:apple",Count:8b},PickupDelay:32767s}
+> summon minecraft:item 22292.5 102 22011.5 {Item:{id:"minecraft:apple",Count:8b},PickupDelay:32767s}
+do {"look": {"from": "22291 103.62 22014", "at": "22291 101.2 22008"}}
+do {"wait": 40}
+shot items_on_layers
+do {"look": {"from": "22290 102.62 22014", "at": "22290 101.05 22011"}}
+shot wthit_salt_1
+do {"look": {"from": "22290 102.62 22000", "at": "22290 101.05 22002"}}
+shot wthit_sand_1
+do {"look": {"from": "22290 102.62 22003", "at": "22290 101.05 22005"}}
+shot wthit_iw_ash_1
+do {"look": {"from": "22294 102.62 22014", "at": "22294 101.05 22011"}}
+shot wthit_sawdust_1
+do {"look": {"from": "22296 102.62 22014", "at": "22296 101.05 22011"}}
+shot wthit_fodder_1
+do {"look": {"from": "22298 102.62 22014", "at": "22298 101.05 22011"}}
+shot wthit_leaf_pile_1
+do {"look": {"from": "22300 102.62 22014", "at": "22300 101.05 22011"}}
+shot wthit_snow_1
+> fill 22304 101 22002 22304 101 22029 immersive_weathering:sand_layer_block[layers=1]
+> fill 22308 100 22002 22308 100 22029 minecraft:sand
+do {"fly": false}
+> tp @s 22304.5 101.2 22002.5 0 0
+do {"wait": 10}
+do {"walk": 40, "keys": "forward"}
+> tp @s 22308.5 101 22002.5 0 0
+do {"wait": 10}
+do {"walk": 40, "keys": "forward"}
+> tp @s 22312.5 101 22002.5 0 0
+do {"wait": 10}
+do {"walk": 40, "keys": "forward"}
+look BR-90: horizon offset equal in sand_1_layer to sand_7_layers and sand_block; items_on_layers shows the apples on top of each layer; BR-91: WTHIT shots as the pass text; READ walk end lines: 1-layer sand bpt equals the sand-block bpt and is below the stone bpt
+> fill 22288 100 22000 22319 106 22031 minecraft:air
+do {"macro": "clean_shot_end"}

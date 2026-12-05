@@ -1,0 +1,110 @@
+# Row writer C2 (plan_serious_fixes.md step R, 2026-12-04): mixed jars client rows. Not run.
+# Format: tools/scratch_query/qrows.py and qrun.py docstrings.
+
+@@section 1
+@@title CQ-MJ mixed Supplementaries jars on a client, 2026-12-04 ([mixed_jars.md](../../../../feature_writeup/mixed_jars.md) 7)
+@@date 2026-12-04
+@@reviewed 2026-12-04
+@@jars creativecompat creativedelight
+@@sources feature_writeup/mixed_jars.md
+@@code development/creativeCompat/src/main/java/com/SaintAlfonzo/creativecompat/mixin/SupplementariesJarTileMixin.java development/creativeCompat/src/main/java/com/SaintAlfonzo/creativecompat/mixin/SupplementariesJarRendererMixin.java development/creativeCompat/src/main/java/com/SaintAlfonzo/creativecompat/mixin/SupplementariesJarItemRendererMixin.java development/creativeCompat/src/main/java/com/SaintAlfonzo/creativecompat/mixin/SupplementariesJarItemTooltipMixin.java development/creativeCompat/src/main/java/com/SaintAlfonzo/creativecompat/compat/JarMixing.java development/creativeCompat/src/main/java/com/SaintAlfonzo/creativecompat/compat/WthitHolderContents.java kubejs/data/creativedelight/kubejs/creativedelight/jar_tags.js
+@@text
+@@text Capture client (void world, platforms near y 100). The Golden Cookie mod (`goldenfood`) is not in the pack, so the
+@@text three-cookie jar uses cookie, lemon cookie and honey cookie (all `#creativedelight` cookie family).
+@@text
+@@table
+## CQ-MJ-01 | cookies mix in order, an apple is refused, jar item keeps the layers, WTHIT lists kinds, an old one-kind jar keeps 5 (MJ-01, MJ-02, MJ-07, MJ-08, MJ-10)
+@group client
+@commands platform at 6400 100 6400; empty jar clicked with a cookie, a lemon cookie, a honey cookie, then an apple; WTHIT shot; jar mined into the hotbar by `loot`, tooltip read, placed again; a jar set with 5 cookies in slot 0 (the pre-update one-stack form), WTHIT shot, mined and read
+@pass MJ-01 MJ-02 MJ-07 MJ-08 MJ-10: tooltip of the mined jar has the lines `Cookie x1`, `Lemon Cookie x1`, `Honey Cookie x1` and no apple; the old-form jar's tooltip reads 5 cookies; LOOK: three flat layers bottom to top cookie, lemon cookie, honey cookie (placed, held, replaced); WTHIT "Contents: 1 Cookie, 1 Lemon Cookie, 1 Honey Cookie (3 / 12)" and "Contents: Cookie (5 / 12)"
+@fails no mixing: `SupplementariesJarTileMixin` not applied (latest.log mixin line) or `JarMixing` family tags missing (`jar_tags.js` in the Creative Delight jar); layers drawn as one item: `SupplementariesJarRendererMixin` / `SupplementariesJarItemRendererMixin`; tooltip one line: `SupplementariesJarItemTooltipMixin`; WTHIT line: `WthitHolderContents`
+@code development/creativeCompat/src/main/java/com/SaintAlfonzo/creativecompat/mixin/SupplementariesJarTileMixin.java development/creativeCompat/src/main/java/com/SaintAlfonzo/creativecompat/mixin/SupplementariesJarRendererMixin.java development/creativeCompat/src/main/java/com/SaintAlfonzo/creativecompat/mixin/SupplementariesJarItemRendererMixin.java development/creativeCompat/src/main/java/com/SaintAlfonzo/creativecompat/mixin/SupplementariesJarItemTooltipMixin.java development/creativeCompat/src/main/java/com/SaintAlfonzo/creativecompat/compat/JarMixing.java development/creativeCompat/src/main/java/com/SaintAlfonzo/creativecompat/compat/WthitHolderContents.java kubejs/data/creativedelight/kubejs/creativedelight/jar_tags.js
+@jars creativecompat creativedelight
+@sources feature_writeup/mixed_jars.md
+@from feature_writeup/mixed_jars.md MJ-01 MJ-02 MJ-07 MJ-08 MJ-10
+@reviewed 2026-12-04
+do {"macro": "clean_shot"}
+> forceload add 6400 6400 6431 6431
+> fill 6400 100 6400 6412 100 6412 minecraft:stone
+> fill 6400 101 6400 6412 105 6412 minecraft:air
+> setblock 6404 101 6404 supplementaries:jar
+> item replace entity @s hotbar.0 with minecraft:cookie
+> item replace entity @s hotbar.1 with fruitsdelight:lemon_cookie
+> item replace entity @s hotbar.2 with farmersdelight:honey_cookie
+> item replace entity @s hotbar.3 with minecraft:apple
+do {"look": {"from": "6404 103 6402", "at": "6404 101 6404"}}
+do {"wait": "chunks"}
+do {"target": true, "expect": "supplementaries:jar"}
+do {"slot": 0}
+do {"use": "block"}
+do {"slot": 1}
+do {"use": "block"}
+do {"slot": 2}
+do {"use": "block"}
+do {"slot": 3}
+do {"use": "block"}
+do {"slot": 8}
+do {"wait": 10}
+shot mj01_jar_three_cookies
+> cdevtest be 6404 101 6404
+expect \[cdevtest\] verb=be .*minecraft:cookie.*fruitsdelight:lemon_cookie.*farmersdelight:honey_cookie
+reject \[cdevtest\] verb=be .*minecraft:apple
+> loot replace entity @s hotbar.5 mine 6404 101 6404 minecraft:diamond_pickaxe
+do {"tooltip_text": {"slot": 5}, "expect": "Lemon Cookie x1"}
+do {"tooltip_text": {"slot": 5}, "expect": "Honey Cookie x1"}
+do {"tooltip_text": {"slot": 5}, "reject": "Apple"}
+do {"slot": 5}
+do {"look": {"from": "6404 103 6402", "at": "6404 103 6405"}}
+do {"wait": 5}
+shot mj07_jar_item_in_hand
+do {"screen": "inventory"}
+do {"hover": 41}
+shot mj07_jar_item_inventory
+do {"screen": "close"}
+> setblock 6404 101 6404 minecraft:air
+do {"look": {"from": "6404 103 6402", "at": "6404 100 6404"}}
+do {"use": "block"}
+do {"slot": 8}
+do {"look": {"from": "6404 103 6402", "at": "6404 101 6404"}}
+do {"wait": 10}
+shot mj07_jar_replaced
+# old form: one stack of 5 in slot 0
+> setblock 6408 101 6404 supplementaries:jar{Items:[{Slot:0b,id:"minecraft:cookie",Count:5b}]}
+do {"look": {"from": "6408 103 6402", "at": "6408 101 6404"}}
+do {"wait": 10}
+shot mj10_old_jar_wthit
+> loot replace entity @s hotbar.6 mine 6408 101 6404 minecraft:diamond_pickaxe
+do {"tooltip_text": {"slot": 6}, "expect": "Cookie x5|5"}
+look MJ-01: three layers bottom to top cookie, lemon cookie, honey cookie; MJ-02: no apple; MJ-07: the same layers in hand, in the inventory and on the replaced jar; MJ-08: WTHIT "Contents: 1 Cookie, 1 Lemon Cookie, 1 Honey Cookie (3 / 12)"; MJ-10: old jar drawn with 5 cookies, WTHIT "Contents: Cookie (5 / 12)"
+reject \[cdevtest\] .*done=0
+> fill 6400 100 6400 6412 105 6412 minecraft:air
+> forceload remove 6400 6400 6431 6431
+do {"macro": "clean_shot_end"}
+
+## CQ-MJ-02 | family jars render layer by layer (MJ-06)
+@group client
+@commands four jars set with mixed families (candied apples, chocolate bars, apples, cookies) by block-entity NBT, one item per slot; shot
+@pass MJ-06: LOOK: each jar draws one flat layer per item, bottom to top in slot order; apples and bars look acceptable stacked flat
+@fails layers drawn as one item: `SupplementariesJarRendererMixin`; an item missing: its family tag in `jar_tags.js`
+@code development/creativeCompat/src/main/java/com/SaintAlfonzo/creativecompat/mixin/SupplementariesJarRendererMixin.java kubejs/data/creativedelight/kubejs/creativedelight/jar_tags.js
+@jars creativecompat creativedelight
+@sources feature_writeup/mixed_jars.md
+@from feature_writeup/mixed_jars.md MJ-06
+@owner true
+@reviewed 2026-12-04
+do {"macro": "clean_shot"}
+> forceload add 6464 6400 6495 6431
+> fill 6464 100 6400 6476 100 6412 minecraft:stone
+> fill 6464 101 6400 6476 105 6412 minecraft:air
+> setblock 6466 101 6404 supplementaries:jar{Items:[{Slot:0b,id:"create:honeyed_apple",Count:1b},{Slot:1b,id:"create_factory:caramel_apple",Count:1b},{Slot:2b,id:"create_factory:chocolate_apple",Count:1b}]}
+> setblock 6468 101 6404 supplementaries:jar{Items:[{Slot:0b,id:"create:bar_of_chocolate",Count:1b},{Slot:1b,id:"create_confectionery:bar_of_caramel",Count:1b},{Slot:2b,id:"create:bar_of_chocolate",Count:1b}]}
+> setblock 6470 101 6404 supplementaries:jar{Items:[{Slot:0b,id:"minecraft:apple",Count:1b},{Slot:1b,id:"minecraft:golden_apple",Count:1b},{Slot:2b,id:"minecraft:apple",Count:1b}]}
+> setblock 6472 101 6404 supplementaries:jar{Items:[{Slot:0b,id:"minecraft:cookie",Count:1b},{Slot:1b,id:"farmersdelight:sweet_berry_cookie",Count:1b},{Slot:2b,id:"farmersdelight:honey_cookie",Count:1b}]}
+do {"look": {"from": "6469 102 6401", "at": "6469 101 6404"}}
+do {"wait": "chunks"}
+do {"wait": 10}
+shot mj06_family_jars
+look MJ-06: each of the four jars shows three separate flat layers in slot order (candied apples, chocolate and caramel bars, apples, cookies); no layer drawn as the first item repeated
+> fill 6464 100 6400 6476 105 6412 minecraft:air
+> forceload remove 6464 6400 6495 6431
+do {"macro": "clean_shot_end"}

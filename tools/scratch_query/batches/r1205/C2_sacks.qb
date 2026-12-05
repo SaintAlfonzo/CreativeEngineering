@@ -1,0 +1,102 @@
+# Row writer C2 (plan_serious_fixes.md step R, 2026-12-04): sacks-as-bundles client tests without a row (storage_audit.md 6).
+# SB-10 to SB-12 (sneak pickup) are already covered by SQ-SNP-01 to -03 and CQ-SNP-01 (C2_skipped.csv).
+# Map: perf/runs/r1205w/C2_map.csv. Client: run_captures.py serve (capture void world), qrun.py client. Inventory rows:
+# no clean_shot macro (they set their own inventory).
+
+@@section 1
+@@title CQ-SB sacks as bundles on a client: place 1, insert, 16-kind limit, creative inventory, placed sack screen ([storage_audit.md](../../../../feature_writeup/storage_audit.md) 6)
+@@date 2026-12-04
+@@reviewed 2026-12-04
+@@jars creativecommon creativecompat
+@@sources feature_writeup/storage_audit.md
+@@code development/creativeCompat/src/main/java/com/SaintAlfonzo/creativecompat/mixin/SupplementariesSackItemMixin.java development/creativeCompat/src/main/java/com/SaintAlfonzo/creativecompat/compat/SackBundleScroll.java development/creativeCompat/src/main/java/com/SaintAlfonzo/creativecompat/storage/SneakPickup.java development/creativeCommon/src/main/java/com/SaintAlfonzo/creativecommon/mixin/CreativeMenuDisableMixin.java config/supplementaries-common.toml
+@@table
+
+## CQ-SB-07 | Carried sack puts 1 of the selected item in an empty slot; a stack right-clicked onto a sack goes in; a 17th kind is refused (SB-05, SB-06)
+@group client
+@commands survival; survival inventory: sack (64 cobblestone, 64 dirt) in slot 9; pick it up, right-click empty slot 10, put it back; sand stack from slot 11 right-clicked onto the sack; gravel from slot 13 right-clicked onto a sack holding 16 kinds of wool (slot 12)
+@pass SB-05: slot 10 holds 1 cobblestone, the sack 63 cobblestone. SB-06: slot 11 empty, the sack's NBT has sand; the 16-kind sack still has 16 entries and no gravel (LOOK the slot reads: the gravel back on the cursor or in slot 13, never in the sack)
+@fails place 1 or insert broken: Supplementaries' Quark drop-in off (Quark "Enable Shulker Box Interaction") or `SupplementariesSackItemMixin` returning early for a carried sack; a 17th kind inside: `[functional.sack] slots` changed
+@from SB-05 SB-06
+> forceload add 5120 5024 5151 5055
+> effect clear @s
+> clear @s
+> fill 5130 100 5035 5140 100 5045 minecraft:stone
+> tp @s 5135 101 5040 0 0
+do [{"fly": false}, {"wait": 20}]
+> gamemode survival
+> item replace entity @s inventory.0 with supplementaries:sack{BlockEntityTag:{Items:[{Slot:0b,id:"minecraft:cobblestone",Count:64b},{Slot:1b,id:"minecraft:dirt",Count:64b}]}} 1
+> item replace entity @s inventory.2 with minecraft:sand 32
+> item replace entity @s inventory.3 with supplementaries:sack{BlockEntityTag:{Items:[{Slot:0b,id:"minecraft:white_wool",Count:1b},{Slot:1b,id:"minecraft:orange_wool",Count:1b},{Slot:2b,id:"minecraft:magenta_wool",Count:1b},{Slot:3b,id:"minecraft:light_blue_wool",Count:1b},{Slot:4b,id:"minecraft:yellow_wool",Count:1b},{Slot:5b,id:"minecraft:lime_wool",Count:1b},{Slot:6b,id:"minecraft:pink_wool",Count:1b},{Slot:7b,id:"minecraft:gray_wool",Count:1b},{Slot:8b,id:"minecraft:light_gray_wool",Count:1b},{Slot:9b,id:"minecraft:cyan_wool",Count:1b},{Slot:10b,id:"minecraft:purple_wool",Count:1b},{Slot:11b,id:"minecraft:blue_wool",Count:1b},{Slot:12b,id:"minecraft:brown_wool",Count:1b},{Slot:13b,id:"minecraft:green_wool",Count:1b},{Slot:14b,id:"minecraft:red_wool",Count:1b},{Slot:15b,id:"minecraft:black_wool",Count:1b}]}} 1
+> item replace entity @s inventory.4 with minecraft:gravel 8
+do {"screen": "inventory"}
+do {"wait": 5}
+do {"slot_item": 9, "expect": "supplementaries:sack"}
+do {"click_slot": 9, "button": 0}
+do {"click_slot": 10, "button": 1}
+do {"click_slot": 9, "button": 0}
+do {"wait": 5}
+do {"slot_item": 10, "expect": "minecraft:cobblestone x1\\b"}
+do {"slot_item": 9, "expect": "Count:63b,id:\"minecraft:cobblestone\"|id:\"minecraft:cobblestone\",Count:63b|cobblestone.{0,20}63"}
+do {"click_slot": 11, "button": 0}
+do {"click_slot": 9, "button": 1}
+do {"wait": 5}
+do {"slot_item": 11, "expect": "empty"}
+do {"slot_item": 9, "expect": "minecraft:sand"}
+do {"click_slot": 13, "button": 0}
+do {"click_slot": 12, "button": 1}
+do {"wait": 5}
+do {"slot_item": 12, "expect": "supplementaries:sack", "reject": "gravel"}
+do {"click_slot": 13, "button": 0}
+do {"slot_item": 13}
+shot inventory_after
+do {"screen": "close"}
+look inventory_after: slot 10 one cobblestone; the wool sack unchanged (16 kinds), gravel in slot 13 or the hotbar, not lost
+> gamemode creative
+> clear @s
+> forceload remove 5120 5024 5151 5055
+
+## CQ-SB-08 | Creative mode opens the survival inventory; right-click take-out works there as in survival (SB-08, SB-03 creative)
+@group client
+@commands creative; open the inventory; sack (64 cobblestone, 64 dirt) in slot 9; right-click it with an empty cursor, drop the cursor stack in slot 14
+@pass the open screen is the survival `InventoryScreen` (not CreativeModeInventoryScreen); slot 14 gets 64 cobblestone; the sack keeps only the dirt. The scroll half of SB-01 in creative is a hand check (the driver scrolls at screen coordinates, not over a slot)
+@fails creative tabs open: `CreativeMenuDisableMixin` (fixes_compat 2.19); take-out fails only in creative: the creative branch of the take-out mixin
+@from SB-08
+> effect clear @s
+> clear @s
+> gamemode creative
+> item replace entity @s inventory.0 with supplementaries:sack{BlockEntityTag:{Items:[{Slot:0b,id:"minecraft:cobblestone",Count:64b},{Slot:1b,id:"minecraft:dirt",Count:64b}]}} 1
+do {"screen": "inventory"}
+do {"wait": 5}
+do {"assert_screen": "InventoryScreen"}
+do {"click_slot": 9, "button": 1}
+do {"click_slot": 14, "button": 0}
+do {"wait": 5}
+do {"slot_item": 14, "expect": "minecraft:cobblestone x64"}
+do {"slot_item": 9, "expect": "minecraft:dirt", "reject": "cobblestone"}
+do {"screen": "close"}
+> clear @s
+
+## CQ-SB-09 | A placed sack opens its own screen with the stored order (SB-09)
+@group client
+@commands set a sack with cobblestone, dirt, sand at slots 0 to 2; right-click it; read the first three slots
+@pass the sack screen opens; slots 0, 1, 2 hold cobblestone, dirt, sand. The rotated-order half needs a scroll over an inventory slot first (hand check); the dedicated-server half of SB-01 and SB-03 is SQ-GM-10 (passed 2026-10-22)
+@fails no screen: the world-use path changed by the sneak-pickup handler (`storage/SneakPickup` must act only when sneaking)
+@from SB-09
+do {"macro": "clean_shot"}
+> forceload add 5152 5024 5183 5055
+> fill 5160 100 5035 5170 100 5045 minecraft:stone
+> setblock 5165 101 5040 supplementaries:sack{Items:[{Slot:0b,id:"minecraft:cobblestone",Count:5b},{Slot:1b,id:"minecraft:dirt",Count:5b},{Slot:2b,id:"minecraft:sand",Count:5b}]}
+do {"look": {"from": "5165 103 5037", "at": "5165 101 5040"}}
+do {"wait": "chunks"}
+do {"target": true, "expect": "supplementaries:sack"}
+do [{"slot": 0}, {"use": "block"}, {"wait": 10}]
+do {"screen_info": true}
+do {"slot_item": 0, "expect": "minecraft:cobblestone"}
+do {"slot_item": 1, "expect": "minecraft:dirt"}
+do {"slot_item": 2, "expect": "minecraft:sand"}
+shot sack_screen
+do {"screen": "close"}
+> fill 5160 100 5035 5170 102 5045 minecraft:air
+> forceload remove 5152 5024 5183 5055
+do {"macro": "clean_shot_end"}

@@ -7,7 +7,7 @@
 @@date 2026-11-01
 @@jars creativecommon creativecompat
 @@sources feature_writeup/creative_compat.md
-@@code development/creativeDevtools/src/main/java/com/SaintAlfonzo/creativedevtools/dump kubejs/data/creativedevtools/kubejs/dump/dump_physics.js development/creativeCompat/src/main/java/com/SaintAlfonzo/creativecompat/itemphysic development/creativeCompat/src/main/java/com/SaintAlfonzo/creativecompat/paintings development/creativeCompat/src/main/java/com/SaintAlfonzo/creativecompat/mixin/ImmersivePaintingMotiveAliasMixin.java development/creativeCompat/src/main/resources/kubejs_startup/creativecompat kubejs/data/creativecompat/kubejs
+@@code development/creativeCompat/build.gradle development/creativeCompat/src/main/java/com/SaintAlfonzo/creativecompat/CreativeCompat.java development/creativeCompat/src/main/java/com/SaintAlfonzo/creativecompat/compat/CompatMixinPlugin.java development/creativeCompat/src/main/java/com/SaintAlfonzo/creativecompat/itemphysic development/creativeCompat/src/main/resources/META-INF/mods.toml development/creativeCompat/src/main/resources/creativecompat.mixins.json development/creativeCompat/src/main/resources/data/creativecompat/swaps development/creativeCompat/src/main/resources/kubejs_startup/creativecompat kubejs/data/creativecompat/kubejs/_compat_core.js kubejs/data/creativecompat/kubejs/tags
 @@text
 @@text Run 2026-11-01 (rcs234, [scratch_run_2026-11-01.md](scratch_run_2026-11-01.md) 7): SQ-CMP-01 to -06 and -08 PASS; -07 LOOK (count is a client check).
 @@text
@@ -65,6 +65,7 @@ look pack creativecompat loads; [item_physics] summary line as before
 @fails dump_physics.js class name
 @from batches/r1101/cs2_boot2.qb
 @reviewed 2026-11-25
+@code development/creativeCompat/build.gradle development/creativeCompat/src/main/java/com/SaintAlfonzo/creativecompat/CreativeCompat.java development/creativeCompat/src/main/java/com/SaintAlfonzo/creativecompat/compat/CompatMixinPlugin.java development/creativeCompat/src/main/java/com/SaintAlfonzo/creativecompat/itemphysic development/creativeCompat/src/main/resources/META-INF/mods.toml development/creativeCompat/src/main/resources/creativecompat.mixins.json development/creativeCompat/src/main/resources/data/creativecompat/swaps development/creativeCompat/src/main/resources/kubejs_startup/creativecompat kubejs/data/creativecompat/kubejs/tags
 > dumpphysics
 sleep 5
 reject Unknown or incomplete command
@@ -142,6 +143,7 @@ look block, item and loot resolve; the block carries the BlockRunner soft surfac
 @fails Paintings not loaded from a mod jar datapack (move them back to the pack folder)
 @from batches/r1101/cs2_boot2.qb
 @reviewed 2026-11-26
+@code development/creativeCompat/build.gradle development/creativeCompat/src/main/java/com/SaintAlfonzo/creativecompat/CreativeCompat.java development/creativeCompat/src/main/java/com/SaintAlfonzo/creativecompat/compat/CompatMixinPlugin.java development/creativeCompat/src/main/java/com/SaintAlfonzo/creativecompat/itemphysic development/creativeCompat/src/main/resources/META-INF/mods.toml development/creativeCompat/src/main/resources/creativecompat.mixins.json development/creativeCompat/src/main/resources/data/creativecompat/swaps development/creativeCompat/src/main/resources/kubejs_startup/creativecompat kubejs/data/creativecompat/kubejs/_compat_core.js kubejs/data/creativecompat/kubejs/tags
 shell grep -ciE "paintings" logs/latest.log; grep -E "\[paintings\] [0-9]+ of [0-9]+" logs/latest.log | cut -c1-160; grep -iE "immersive_?paintings" logs/latest.log | grep -iE "error|fail|load" | head -3 | cut -c1-200; ls kubejs/data | head -40 | tr '\n' ' '
 look 445 of 445 painting variants built, no load error
 
@@ -152,6 +154,7 @@ look 445 of 445 painting variants built, no load error
 @fails A moved script reading a top-level name from the pack's scope
 @from batches/r1101/cs2_boot2.qb
 @reviewed 2026-11-25
+@code development/creativeCompat/build.gradle development/creativeCompat/src/main/java/com/SaintAlfonzo/creativecompat/CreativeCompat.java development/creativeCompat/src/main/java/com/SaintAlfonzo/creativecompat/compat/CompatMixinPlugin.java development/creativeCompat/src/main/java/com/SaintAlfonzo/creativecompat/itemphysic development/creativeCompat/src/main/resources/META-INF/mods.toml development/creativeCompat/src/main/resources/creativecompat.mixins.json development/creativeCompat/src/main/resources/data/creativecompat/swaps development/creativeCompat/src/main/resources/kubejs_startup/creativecompat kubejs/data/creativecompat/kubejs/_compat_core.js kubejs/data/creativecompat/kubejs/tags
 shell grep -E "Error occurred while handling event|creativecompat" logs/kubejs/server.log | head -6 | cut -c1-220; grep -c "Error occurred while handling event" logs/latest.log; true
 kjsreject Error occurred while handling event
 > reload

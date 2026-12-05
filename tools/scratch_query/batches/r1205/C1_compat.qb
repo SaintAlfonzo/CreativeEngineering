@@ -1,0 +1,280 @@
+# Scratch run r1205w row writer C1 (2026-12-04): never-run tests of compat fixes, item merges and swaps, treated sticks,
+# recipe progression, oxidation, cozy cats, loot and Death Knell. Not run. Client rows in the void capture world (own
+# 32 x 32 cell, x 12000 + 32 n, z 12384); server rows group A (own cell, x 12000 + 32 n, z 12448).
+# Map: perf/runs/r1205w/C1_map.csv.
+
+@@section 1
+@@title C1 compat fixes, merges, sticks, oxidation, cats, client and server (r1205w)
+@@date 2026-12-04
+@@reviewed 2026-12-04
+@@jars creativecommon creativecompat creativeengineering creativedelight creativedevtools
+
+## CQ-FX-01 | Banner patterns on beds and elytra; armor bar icons and overflow; moss tint
+@group client
+@commands a bed with a Botania and an IE banner pattern and a creeper one; a Customizable Elytra with a Buzzier Bees banner; wear terrasteel armor; wear the full dragon set; moss in the inventory, JEI and in hand; `[moss] biomeTint = false`, F3+T; `tintStrength = 0.5`
+@pass FX-03: the patterns show on the bed, the creeper still right; FX-04: the pattern on the wings; FX-09: colored terrasteel icons; FX-10: a second row above the first, `compact = true` tucks it; FX-44: moss vanilla green in inventory, JEI and hand, tint off -> vanilla everywhere, 0.5 shifts half as far; FX-45: no z-fighting, no missing texture, carpet sides 1 px
+@fails the bed / elytra banner pattern mixins, Detail Armor Bar compat, armor overflow config, moss tint (Creative Compat)
+@sources feature_writeup/fixes_compat.md
+@code development/creativeCompat/src/main development/creativeCommon/src/main
+@from FX-03 FX-04 FX-09 FX-10 FX-44 FX-45
+do {"macro": "clean_shot"}
+do {"look": {"from": "12004 103 12388", "at": "12004 101 12392"}}
+do {"wait": "chunks"}
+> forceload add 12000 12384 12015 12399
+> fill 12000 100 12384 12015 100 12399 minecraft:grass_block
+> fill 12000 101 12384 12015 106 12399 minecraft:air
+> setblock 12004 101 12392 minecraft:moss_block
+> setblock 12006 101 12392 minecraft:moss_carpet
+> item replace entity @s armor.head with botania:terrasteel_helmet
+> item replace entity @s armor.chest with botania:terrasteel_chestplate
+> item replace entity @s armor.legs with botania:terrasteel_leggings
+> item replace entity @s armor.feet with botania:terrasteel_boots
+> item replace entity @s hotbar.0 with minecraft:moss_block
+> gamemode survival
+do {"slot": 0}
+do {"look": {"from": "12005 102.6 12389", "at": "12005 101 12392"}}
+shot moss_and_terrasteel_bar
+> gamemode creative
+> item replace entity @s armor.head with dragonloot:dragon_helmet
+> item replace entity @s armor.chest with dragonloot:dragon_chestplate
+> item replace entity @s armor.legs with dragonloot:dragon_leggings
+> item replace entity @s armor.feet with dragonloot:dragon_boots
+> gamemode survival
+shot dragon_armor_overflow
+> gamemode creative
+> clear @s
+do {"macro": "clean_shot_end"}
+look moss_and_terrasteel_bar: moss in hand vanilla green, placed moss tinted, colored terrasteel icons; dragon_armor_overflow: a second armor row above the first; beds, elytra, the moss toggles and FX-45 render checks by hand (banner patterns need a loom)
+
+## CQ-FX-02 | Screens: title plaque overflow, creative E key, JEI `$` search, Breezy wind particles, falling block splash
+@group client
+@commands rename a chest to 30 characters and open it; creative mode, press E; JEI search `edible` and `$edible`; stand above y 83 in the open; summon an anvil falling block over a pool and sand from 2 blocks
+@pass FX-17: the plaque stretches, latest.log has the overflow line; FX-18: E opens the survival inventory, no freeze; FX-25: `edible` matches no item by tooltip alone, `$edible` does, names still match; FX-26: wind particles about 3x as often; FX-49: each splashes once entering water (bigger for the high drop), none on dry ground, not pushed sideways
+@fails the GUI pack title mixin, creative inventory key mixin, jei-client.ini, breezy-client.toml, the splash handler
+@sources feature_writeup/fixes_compat.md
+@code development/creativeCompat/src/main config/jei/jei-client.ini config/breezy-client.toml
+@from FX-17 FX-18 FX-25 FX-26 FX-49
+do {"wait": "jei"}
+do {"jei_search": "edible"}
+do {"jei_search": "$edible"}
+do {"jei_search": ""}
+do {"macro": "clean_shot"}
+do {"look": {"from": "12036 103 12388", "at": "12036 101 12392"}}
+do {"wait": "chunks"}
+> forceload add 12032 12384 12047 12399
+> fill 12032 100 12384 12047 100 12399 minecraft:stone
+> fill 12032 101 12384 12047 106 12399 minecraft:air
+> fill 12038 100 12390 12042 100 12394 minecraft:water
+> setblock 12034 101 12392 minecraft:chest{CustomName:'{"text":"ABCDEFGHIJKLMNOPQRSTUVWXYZ0123"}'}
+do {"look": {"from": "12034 103 12389", "at": "12034 101.5 12392"}}
+do {"use": "block"}
+do {"wait": 10}
+do {"screen_info": true}
+shot plaque_30_chars
+do {"screen": "close"}
+shell grep -ciE "title.*overflow|overflow.*title" logs/latest.log; true
+do {"press": "e"}
+do {"wait": 10}
+do {"screen_info": true}
+do {"screen": "close"}
+do {"look": {"from": "12036 106 12388", "at": "12040 100 12392"}}
+> summon falling_block 12040 118 12392 {BlockState:{Name:"minecraft:anvil"},HurtEntities:1b}
+do {"wait": 50}
+shot anvil_splash
+do {"macro": "clean_shot_end"}
+look `edible` READ n is 0 (or only items named edible), `$edible` n above 0; the plaque stretches in the shot and the shell count is at least 1; E opened InventoryScreen (screen_info); the anvil splash by hand if the shot misses the moment (sand from 2 blocks, dry ground); Breezy particles (FX-26) by eye at y 90 in the open
+
+## CQ-FX-03 | Trinket Case: any item by click, hotbar key guard, Quark sort and search, quick equip
+@group client
+@commands open a Trinket Case; click cobblestone, a sword, food, a shulker box, a second case in; shift-click; click a stack onto the case item in the inventory; hotbar key of the case on an empty slot; close and reopen; Quark sort button, sort keybind, search bar, deposit / restock; a trinket quick-equip from the screen
+@pass FX-21: all accepted, the hotbar key of the case itself moves nothing, contents kept on reopen; FX-22: sort button and search bar show, sorting keeps every item, search dims, deposit / restock move items; FX-23: a trinket quick-equips, cobblestone does not
+@fails Trinket Case mixins (Creative Magic), IQuarkButtonAllowed on the menu
+@sources feature_writeup/fixes_compat.md
+@code development/creativeMagic/src/main
+@jars creativemagic creativecommon creativedevtools
+@from FX-21 FX-22 FX-23
+@draft the Trinket Case id and its screen class are not in a past client READ; a first run reads `cdevtest reg item trinket` and opens it once with screen_info and widgets, then writes click_slot / press steps
+
+## CQ-FX-04 | Polymorph in the backpack crafting upgrade, IE Engineer's Crafting Table and Pretty Pipes Crafting Terminal
+@group client
+@commands a backpack with a crafting upgrade, a conflicting recipe in its grid; the Polymorph button; close the tab, reopen; two upgrades; the IE Engineer's Crafting Table and a Crafting Terminal on a pipe network the same; normal recipes with a remainder; JEI transfer
+@pass FX-35 to FX-42: the button right of the result, picking the other output changes the result and shift-click crafts it, the button follows the tab, reopen restores the list, each upgrade its own list, no regressions (remainders, vanilla table button, JEI transfer, ghost items and Request button)
+@fails the Polymorph compat mixins (Creative Compat) for SophisticatedBackpacks, IE and Pretty Pipes
+@sources feature_writeup/fixes_compat.md
+@code development/creativeCompat/src/main
+@from FX-35 FX-36 FX-37 FX-38 FX-39 FX-40 FX-42
+@draft the conflicting recipe pair, the Polymorph widget label and the backpack upgrade NBT are not in a past READ; a first run opens each screen once with `widgets` and writes the click steps (the IE table needs no network; the terminal needs a pipe network built with setblock)
+
+## CQ-FX-05 | Axes, IE recycling, OreExcavation undo, Upgrade Aquatic coral, cosmetic armor
+@group client
+@commands iron axe on an oak log with WTHIT; recycle an iron rod in the arc furnace (JEI); `/undo_excavation` after an excavation; acan coral growth in a warm ocean
+@pass FX-08: fast, WTHIT shows the axe; FX-20: iron, never air; FX-30: blocks come back, drops leave, "Excavation undone"; FX-48: acan fans and coral grow until 6 surround it, prismarine coral in cold ocean, dead / elder grow nothing, the Weathering and Growth tab has a UA row
+@fails harvest tool tags, IE recycling recipe fix, OreExcavation undo hook, UA coral growth handler
+@sources feature_writeup/fixes_compat.md
+@code development/creativeCompat/src/main development/creativeCommon/src/main
+@from FX-08 FX-20 FX-30 FX-48
+do {"wait": "jei"}
+do {"screen": "jei_uses:immersiveengineering:stick_iron"}
+shot iron_rod_uses
+do {"screen": "close"}
+do {"macro": "clean_shot"}
+do {"look": {"from": "12068 103 12388", "at": "12068 101 12392"}}
+do {"wait": "chunks"}
+> forceload add 12064 12384 12079 12399
+> fill 12064 100 12384 12079 100 12399 minecraft:stone
+> fill 12064 101 12384 12079 106 12399 minecraft:air
+> setblock 12068 101 12392 minecraft:oak_log
+do {"look": {"from": "12068 102.6 12389", "at": "12068 101.5 12392"}}
+shot wthit_oak_log_axe
+> cdevtest break 12068 101 12392 held=minecraft:iron_axe
+expect verb=break .*broken=true
+do {"macro": "clean_shot_end"}
+look the arc furnace recycling row of the iron rod gives iron (no air / empty output); WTHIT shows an axe as the tool; the undo (FX-30, after a hand excavation) and the coral (FX-48, warm ocean world, server half in its SQ row) by hand
+
+## CQ-MG-51 | Item merges and swaps in JEI and tooltips: cider, pebble dirt, froststone, salt, cantaloupe, fish and chips, purged items
+@group client
+@commands tooltips of Vinery cider, apple juice, the three cider items; JEI: the cider fluids, green tea fluid, Pebble / Rocky Dirt, froststone, salt, Evaporator, Salt Layer, hamimelon / cantaloupe, cantaloupe slice uses, fish and chips; purged items (banana, coffee berries, diced potatoes, Caesar salad)
+@pass MG-13: "Hard Cider", tooltip "Apple Wine and Hard Cider"; MG-16 / MG-17: all "Apple Cider" with "Absorption (1:00)", "(1:30)", "Absorption II (0:30)" in blue; MG-20: green tea fluid effect line; MG-14: Pebble Dirt and Rocky Dirt recipes as listed, one Rocky Dirt; MG-21: froststone 10 from 2 packed ice + 2 stone, no "Permafrost"; MG-29 / MG-30 / MG-38: one salt item, one Salt Block, no Salt Bucket, 9 dust <-> block, Evaporator page and rows as listed; MG-39 / MG-43: Cantaloupe set, no Hamimelon Slice or second popsicle, slice accepted by all its uses; MG-48: one Fish and Chips, `/give` Cod 'n' Chips turns into it, eating returns a bowl; SWP-02: purged items hidden
+@fails the merge scripts and swaps (Creative Common swap lists), tooltip fluid hook
+@sources feature_writeup/item_merges.md
+@code development/creativeCommon/src/main development/creativeDelight/src/main
+@from MG-13 MG-14 MG-16 MG-17 MG-20 MG-21 MG-29 MG-30 MG-38 MG-39 MG-43 MG-48 SWP-02
+do {"wait": "jei"}
+do {"tooltip_text": "vinery:apple_cider", "expect": "Apple Cider"}
+do {"tooltip_text": "farmersdelight:apple_cider", "expect": "Absorption"}
+do {"tooltip_text": "vinery:apple_juice"}
+do {"jei_search": "hamimelon"}
+do {"jei_search": "cantaloupe"}
+do {"jei_search": "froststone"}
+do {"jei_search": "permafrost", "expect": "n 0"}
+do {"jei_search": "salt"}
+do {"jei_search": "salt bucket", "expect": "n 0"}
+do {"jei_search": "fish and chips", "expect": "n 1 "}
+do {"jei_search": "cod 'n' chips", "expect": "n 0"}
+do {"jei_search": "rocky dirt"}
+do {"jei_search": "pebble dirt"}
+do {"screen": "jei_uses:delightful:cantaloupe_slice"}
+shot cantaloupe_slice_uses
+do {"screen": "jei_uses:salt:salt_block"}
+shot salt_block_uses
+do {"screen": "close"}
+> clear @s
+> give @s pneumaticcraft:cod_n_chips
+do {"wait": 20}
+do {"slot_item": 36}
+look the search READ lines: hamimelon finds only the Cantaloupe set (no Hamimelon Slice), one salt item and one Salt Block, one Rocky Dirt; cider tooltips per MG-13, -16, -17 (READ lines); the given Cod 'n' Chips reads as Fish and Chips in slot 36; fluid tooltips (MG-16, -20) and the purged items (SWP-02) by hand
+
+## SQ-MG-65 | Banana peel, wild cantaloupes, swap rewrite on rejoin and the command switch (server half)
+@group A
+@commands a bot eats a Neapolitan banana; `/place feature creativedelight:wild/mini_cantaloupe`; a bot with a purged item logs out, `onPlayerDataLoad=false`, rejoins twice; `onCommand=false`, `/ccswap items`
+@pass MG-03: a banana peel in the inventory; MG-44: both on sand, red sand or terracotta, stem named Cantaloupe Stem (WTHIT: client); SWP-06: rewritten once (`onceWhenUpdated`), the second rejoin logs nothing; SWP-08: refused with the config key named
+@sources feature_writeup/item_merges.md
+@code development/creativeCommon/src/main development/creativeDelight/src/main
+@from MG-03 MG-44 SWP-06 SWP-08
+@draft bot rejoin (`pbot remove` + `pbot spawn` with the same name keeps its data?) and the swap config section path are not in a past reply; a first run checks `pbot` data persistence and the `[swaps]` keys in creativecommon-common.toml
+
+## SQ-TSK-41 | Treated sticks: place on three axes, cross, break, waterlog; containers open; tomato vine on a stick
+@group A
+@commands fake-player places treated sticks on a floor, wall and ceiling; uses a placed stick's side with another; breaks; places one in water; uses a chest, crafting table and lever with a stick; tomato vine on farmland used with a stick, bone meal with two sticks above
+@pass TSK-01: vertical and both horizontals, crossing sticks added per axis, one stick per axis when broken, waterlogged in water; TSK-02: the chest opens, the lever toggles, no stick placed; TSK-03: the vine shows a stick and keeps its age, climbs at most three high, a ripe upper vine gives tomatoes and resets, breaking an upper vine leaves the stick
+@sources feature_writeup/treated_sticks.md
+@code development/creativeCommon/src/main development/creativeDelight/src/main
+@from TSK-01 TSK-02 TSK-03
+@draft the treated stick block id and its axis properties are not in the 2026-10 registry dump; a first run reads `cdevtest reg block treated_stick` and the state after one `cdevtest use`, then writes the axis checks
+
+## CQ-RP-01 | Recipe progression: vanadium hidden, dead coiling removal, IE sawmill recycling
+@group client
+@commands JEI search `vanadium`; `/give` a Vintage Improvements vanadium ingot; JEI vanadium and shadow steel coiling; JEI IE sawmill with oak slabs
+@pass RP-02: nothing in JEI, red "REMOVED ITEM" tooltip; RP-04: no coiling recipes for vanadium or shadow steel; RP-06: note the sawmill output for oak slabs (expect 2 sticks + sawdust; stairs 3, doors 4)
+@fails the removal list, recycle JSONs (2026-10-31 port)
+@sources feature_writeup/recipe_progression.md
+@code development/creativeEngineering/src/main kubejs/server_scripts
+@from RP-02 RP-04 RP-06
+do {"wait": "jei"}
+do {"jei_search": "vanadium", "expect": "n 0"}
+do {"tooltip_text": "vintageimprovements:vanadium_ingot", "expect": "REMOVED ITEM"}
+do {"screen": "jei_uses:minecraft:oak_slab"}
+shot oak_slab_uses
+do {"screen": "close"}
+look no vanadium in JEI and the REMOVED ITEM line; oak_slab_uses: page to the IE sawmill row and note its output (2 sticks + sawdust expected); coiling (RP-04) by hand on the Vintage coiling category
+
+## CQ-OXD-05 | Oxidation in JEI, look-at line, quad cache memory
+@group client
+@commands JEI Waxing and Scraping, Lightning Conversion, Soap Washing; Oxidized Copper tab; WTHIT on each copper casing stage and a waxed one; 5 minutes over a 32 x 32 casing and tank build with F3 memory
+@pass OXD-14: staged rows, 7 variants per block, plain items in place, variants in Oxidized Copper; OXD-16: "Oxidation: Exposed", Weathered, Oxidized, Waxed, Waxed Exposed, a plain casing no line; OXD-09: heap settles
+@fails creativeOxidation JEI plugin, WTHIT provider, quad cache
+@sources feature_writeup/creative_oxidation.md
+@code development/creativeEngineering/src/main
+@from OXD-09 OXD-14 OXD-16
+do {"wait": "jei"}
+do {"screen": "jei_uses:create:copper_casing"}
+shot copper_casing_uses
+do {"screen": "close"}
+do {"jei_search": "exposed copper casing"}
+look staged rows on the Waxing and Scraping, Lightning and Soap pages (copper_casing_uses); the variant ids from the jei_search first= list, then WTHIT per stage by hand (place each id); OXD-09 memory over 5 minutes is an owner look (F3) or a perf bench
+
+## CQ-CIC-01 | Cozy cats: Ancient Cod info page and search, no Gender line, no DI message, Carry Cats
+@group client
+@commands JEI on Raw Ancient Cod; `/give` Ancient Cod; JEI search "ancient"; Training String stats and Cat Collar tooltip; empty-hand click a tamed Cozy cat and a tamed wolf; pick up a Cozy cat with Carry Cats
+@pass CIC-19: an info page with taming and sources; CIC-28: Ancient Cod turns into Cod, nothing in JEI for "ancient" cod; CIC-26: no Gender line; CIC-10 / CIC-30: the cat sits or stands, no Domestication Innovation "following / wandering / staying" message, the wolf cycles DI modes; CIC-12: the cat rides the shoulder with its texture, the same cat after
+@fails the Cozy cats compat (Creative Compat), the item swap of ancient cod, DI interaction filter
+@sources feature_writeup/cozy_cats.md
+@code development/creativeCompat/src/main
+@from CIC-10 CIC-12 CIC-19 CIC-26 CIC-28 CIC-30
+@draft the Cozy cat entity id, the ancient cod ids and the DI chat message are not in a past reply; a first run reads `cdevtest reg entity cat` and `cdevtest reg item ancient`, summons a tamed cat (`{Owner:...}` from `cdevtest player`), then writes jei_search, tooltip_text and `do {"use": "entity"}` steps
+
+## SQ-CIC-41 | Cozy cats in the world: village cats, old tamed cat, texture kept, End cat and endermen (server half)
+@group B
+@commands a village in group B: `cdevtest entities` for cats; a vanilla tamed cat summoned with a More Mob Variants texture before conversion; an End cat following a bot near an enderman
+@pass CIC-02: every village cat is a Cozy cat; CIC-03 / CIC-04: a tamed vanilla cat keeps owner, name, collar color, variant, texture and sitting; CIC-22: the enderman stays calm
+@sources feature_writeup/cozy_cats.md
+@code development/creativeCompat/src/main
+@from CIC-02 CIC-03 CIC-04 CIC-22
+@draft conversion happens on load or spawn (cozy_cats.md); the trigger and the entity ids are not in a past reply: a first run summons `minecraft:cat` with NBT and reads `cdevtest entities ... nbt` after a chunk reload, then writes the checks
+
+## SQ-LT-41 | Loot catalog remove: bread never in village chests after /reload
+@group A
+@commands set `"remove": true` on `minecraft:bread` in the server's loot_config.json, `/reload`, roll a plains house chest 20 times, then put it back
+@pass LT-07: the log reports the rules and tables after reload; no bread in 20 rolls, chests not emptier (empty rolls about as before)
+@fails the creativeloot catalog reader (loot_config.json items), the reload hook
+@sources feature_writeup/loot.md
+@code kubejs/data/creativeloot/kubejs/loot/loot_config.json development/creativeLoot/src/main
+@jars creativeloot creativedevtools
+@from LT-07
+> cdevtest lootroll minecraft:chests/village/village_plains_house 20
+shell python3 -c "import json;p='kubejs/data/creativeloot/kubejs/loot/loot_config.json';d=json.load(open(p));d['items']['minecraft:bread']['remove']=True;json.dump(d,open(p,'w'),indent=1)"
+> reload
+sleep 10
+> cdevtest lootroll minecraft:chests/village/village_plains_house 20
+shell python3 -c "import json;p='kubejs/data/creativeloot/kubejs/loot/loot_config.json';d=json.load(open(p));d['items']['minecraft:bread']['remove']=False;json.dump(d,open(p,'w'),indent=1)"
+> reload
+sleep 10
+look the second lootroll items line has no minecraft:bread and its empty count is close to the first's; the reload's catalog log line (rules and tables) in latest.log; if the server folder holds the catalog elsewhere (inside a jar) the shell edit fails: then a first run finds the path with `find . -name loot_config.json`
+
+## SQ-FP-41 | Death Knell messages on a dedicated server (server half of FP-01)
+@group A
+@commands a vulnerable bot killed by a zombie and by a fall a few times
+@pass FP-01: the death messages are Death Knell's flavor texts ("was bonked by", "fell victim to gravity" and the like), no raw `message.deathknell.*` key in latest.log; the client half (a real client sees no raw keys) by hand
+@sources feature_writeup/feature_porting.md
+@code mods
+@from FP-01
+> forceload add 12032 12448 12047 12463
+> fill 12032 -61 12448 12047 -61 12463 minecraft:stone
+> pbot spawn fp1 12040.5 -60 12456.5 minecraft:overworld survival
+sleep 3
+> pbot vulnerable fp1 on
+repeat 3
+> tp fp1 12040.5 -20 12456.5
+sleep 4
+> pbot spawn fp1 12040.5 -60 12456.5 minecraft:overworld survival
+sleep 3
+> pbot vulnerable fp1 on
+end
+> summon minecraft:zombie 12041 -60 12456 {PersistenceRequired:1b}
+> time set night
+sleep 30
+> kill @e[type=minecraft:zombie,x=12032,y=-64,z=12448,dx=16,dy=10,dz=16]
+> time set day
+> pbot remove fp1
+reject message\.deathknell\.
+look the fp1 death lines in latest.log read as Death Knell flavor texts (not "fp1 hit the ground too hard" vanilla wording only); a bot respawn may need `pbot remove` first if spawn refuses a dead name

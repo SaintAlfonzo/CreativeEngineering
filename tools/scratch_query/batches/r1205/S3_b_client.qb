@@ -1,0 +1,259 @@
+# Scratch run r1205w row writer S3 (2026-12-04): never-run tests of tooltips.md, food.md (popcorn crafting),
+# kitchen.md, mooblooms.md, engineering.md and weather.md that need a client. Not run. One throwaway client in the void
+# capture world; each row builds its own stone platform at y 100 in its own cell (x 17000 + 32 n, z 17000).
+# Map: perf/runs/r1205w/S3_map.csv.
+
+@@section 1
+@@title S3b tooltips, popcorn crafting, kitchen, mooblooms, client (r1205w)
+@@date 2026-12-04
+@@reviewed 2026-12-04
+@@jars creativecompat creativedelight creativeengineering creativeworldgen creativecommon creativedevtools
+
+## CQ-TT-16 | Tooltip lines: hollow log, ladders, Bottled Cloud, Unprogrammed sawblade, schematic and hybrid lines
+@group client
+@commands `tooltip_text` on each item id (no screen open)
+@pass TT-06: Quark hollow oak log "Can be crawled through", an andesite ladder and a Quark spruce ladder the "Right click to extend ladder" line; TT-07: Bottled Cloud "Place a temporary block midair!" (LOOK dark blue and the IE copper wire's gold solder line in the shot); TT-08: an unprogrammed Precision Sawblade "Unprogrammed"; TT-11: framed cube "Create schematics won't save the block inside it", Framed Hammer none, Copycats+ copycat block and Create copycat step "Create schematics save the block inside it"; TT-12: framed slab and panel "Place a second one in the same space", framed double corner "Hybrid block: each part holds its own camo", framed cube neither
+@fails `kubejs/assets/creativecompat/kubejs/tooltips.js` (patterns, framed and copycat lines), `kubejs/client_scripts/tooltips.js` (the sawblade NBT line)
+@jars creativecompat creativeengineering
+@code kubejs/assets/creativecompat/kubejs/tooltips.js kubejs/client_scripts/tooltips.js
+@sources feature_writeup/tooltips.md
+@reviewed 2026-12-04
+@from TT-06 TT-07 TT-08 TT-11 TT-12
+do {"macro": "clean_shot"}
+do {"tooltip_text": "quark:hollow_oak_log", "expect": "Can be crawled through"}
+do {"tooltip_text": "create:andesite_ladder", "expect": "Right click to extend ladder"}
+do {"tooltip_text": "quark:spruce_ladder", "expect": "Right click to extend ladder"}
+do {"tooltip_text": "quark:bottled_cloud", "expect": "Place a temporary block midair!"}
+do {"tooltip_text": "immersiveengineering:wirecoil_copper"}
+do {"tooltip_text": "creativeengineering:precision_sawblade", "expect": "Unprogrammed"}
+do {"tooltip_text": "framedblocks:framed_cube", "expect": "Create schematics won't save the block inside it"}
+do {"tooltip_text": "framedblocks:framed_hammer"}
+do {"tooltip_text": "copycats:copycat_block", "expect": "Create schematics save the block inside it"}
+do {"tooltip_text": "create:copycat_step", "expect": "Create schematics save the block inside it"}
+do {"tooltip_text": "framedblocks:framed_slab", "expect": "Place a second one in the same space"}
+do {"tooltip_text": "framedblocks:framed_panel", "expect": "Place a second one in the same space"}
+do {"tooltip_text": "framedblocks:framed_double_corner", "expect": "Hybrid block: each part holds its own camo"}
+reject tooltip_text framedblocks:framed_hammer \d+: .*schematics
+reject tooltip_text framedblocks:framed_cube \d+: .*(Place a second one|Hybrid block)
+> item replace entity @s hotbar.0 with quark:bottled_cloud
+> item replace entity @s hotbar.1 with immersiveengineering:wirecoil_copper
+do {"press": "e"}
+do {"wait": 10}
+do {"hover": {"slot": 36}}
+shot tt_bottled_cloud_color
+do {"hover": {"slot": 37}}
+shot tt_copper_wire_color
+do {"hover": "off"}
+do {"press": "escape"}
+look `tt_bottled_cloud_color`: the "Place a temporary block midair!" line is dark blue; `tt_copper_wire_color`: the solder line is gold
+do {"macro": "clean_shot_end"}
+
+## CQ-TT-17 | Schematic claim: a camo'd framed cube prints empty, a copycat keeps its material (draft)
+@group client
+@commands a framed cube with a stone camo and a Create copycat step with an oak plank material; Create Schematic and Quill over both, saved; printed with a creative Schematicannon 8 blocks away
+@pass TT-13: the printed framed cube has no camo, the printed copycat step holds oak planks (LOOK shots)
+@fails the tooltip claim (`tooltips.js` lines from TT-11) against Create's schematic save of each block entity
+@jars creativecompat
+@code kubejs/assets/creativecompat/kubejs/tooltips.js
+@sources feature_writeup/tooltips.md
+@reviewed 2026-12-04
+@from TT-13
+@draft the Schematic and Quill save needs two corner clicks and a name screen, and the cannon a loaded schematic; steps not written (no driver run of the schematic GUI yet); a hand check until then
+
+## CQ-TT-18 | Kettle and Oven: food bar under the "Served on" line (draft)
+@group client
+@commands a Farmer's Respite kettle with tea in its finished slot and an Oven with a finished dish; the finished slot hovered in each screen
+@pass TT-20: the food bar tooltip sits under the "Served on" line in both (LOOK shots)
+@fails the "Served on" tooltip hook for container output slots
+@jars creativecompat creativedelight
+@code kubejs/assets/creativecompat/kubejs/tooltips.js
+@sources feature_writeup/tooltips.md
+@reviewed 2026-12-04
+@from TT-20
+@draft TT-20 says "same" as TT-19; filling a finished slot needs a real brew (no `item replace` for a kettle output seen yet) and the oven meant (Creative Delight, Cooking for Blockheads or Handcrafted) is not named
+
+## CQ-FO-71 | Popcorn flavor combine rules and stacking in the inventory crafting grid
+@group client
+@commands survival; popcorn with flavors put in the main inventory; each pair placed in the 2 x 2 grid (slots 1 and 2), the result slot read; the two garlic + onion results crafted and put together
+@pass FO-46: garlic popcorn + onion and onion popcorn + garlic both give popcorn with both flavors; garlic popcorn + garlic, cheese popcorn + onion, cheese popcorn + garlic and onion popcorn + cheese give an empty result slot; FO-48: the two garlic + onion popcorns land in one slot (count 2), a plain popcorn does not join them; no `Seasonings` error in latest.log
+@fails `FlavorRecipe` (combines list, canonical order of `Flavors`), `flavor.js` popcorn recipes
+@jars creativedelight
+@code development/creativeDelight/src/main/java/com/SaintAlfonzo/creativedelight/food/FlavorRecipe.java development/creativeDelight/src/main/resources/kubejs_startup/creativedelight/flavors.js kubejs/data/creativedelight/kubejs/creativedelight/flavor.js
+@sources feature_writeup/food.md
+@reviewed 2026-12-04
+@from FO-46 FO-48
+do {"macro": "clean_shot"}
+> gamemode survival
+> clear @s
+> item replace entity @s inventory.0 with corn_delight:popcorn{Flavors:["creativedelight:garlic"]}
+> item replace entity @s inventory.1 with farmersdelight:onion
+> item replace entity @s inventory.2 with corn_delight:popcorn{Flavors:["creativedelight:onion"]}
+> item replace entity @s inventory.3 with veggiesdelight:garlic
+> item replace entity @s inventory.4 with corn_delight:popcorn{Flavors:["creativedelight:garlic"]}
+> item replace entity @s inventory.5 with veggiesdelight:garlic
+> item replace entity @s inventory.6 with corn_delight:popcorn{Flavors:["creativedelight:cheese"]}
+> item replace entity @s inventory.7 with farmersdelight:onion
+> item replace entity @s inventory.8 with corn_delight:popcorn{Flavors:["creativedelight:cheese"]}
+> item replace entity @s inventory.9 with veggiesdelight:garlic
+> item replace entity @s inventory.10 with corn_delight:popcorn{Flavors:["creativedelight:onion"]}
+> item replace entity @s inventory.11 with brewinandchewin:flaxen_cheese_wedge
+> item replace entity @s inventory.12 with corn_delight:popcorn
+do {"press": "e"}
+do {"wait": 10}
+do {"assert_screen": "InventoryScreen"}
+# pair 1: garlic popcorn (slot 9) + onion (slot 10) -> result taken to the cursor, dropped in slot 27
+do {"click_slot": 9}
+do {"click_slot": 1}
+do {"click_slot": 10}
+do {"click_slot": 2}
+do {"wait": 4}
+do {"slot_item": 0}
+do {"click_slot": 0}
+do {"click_slot": 27}
+# pair 2: onion popcorn (slot 11) + garlic (slot 12) -> onto the same slot 27
+do {"click_slot": 11}
+do {"click_slot": 1}
+do {"click_slot": 12}
+do {"click_slot": 2}
+do {"wait": 4}
+do {"slot_item": 0}
+do {"click_slot": 0}
+do {"click_slot": 27}
+do {"slot_item": 27}
+# refused pairs: each placed, the result read, then shift-clicked back out of the grid
+do {"click_slot": 13}
+do {"click_slot": 1}
+do {"click_slot": 14}
+do {"click_slot": 2}
+do {"wait": 4}
+do {"slot_item": 0}
+do {"click_slot": 1, "shift": true}
+do {"click_slot": 2, "shift": true}
+do {"click_slot": 15}
+do {"click_slot": 1}
+do {"click_slot": 16}
+do {"click_slot": 2}
+do {"wait": 4}
+do {"slot_item": 0}
+do {"click_slot": 1, "shift": true}
+do {"click_slot": 2, "shift": true}
+do {"click_slot": 17}
+do {"click_slot": 1}
+do {"click_slot": 18}
+do {"click_slot": 2}
+do {"wait": 4}
+do {"slot_item": 0}
+do {"click_slot": 1, "shift": true}
+do {"click_slot": 2, "shift": true}
+do {"click_slot": 19}
+do {"click_slot": 1}
+do {"click_slot": 20}
+do {"click_slot": 2}
+do {"wait": 4}
+do {"slot_item": 0}
+do {"click_slot": 1, "shift": true}
+do {"click_slot": 2, "shift": true}
+# plain popcorn (slot 21) clicked onto the stack in 27: it must not merge (the click swaps instead)
+do {"click_slot": 21}
+do {"click_slot": 27}
+do {"slot_item": 27}
+shot fo71_inventory
+do {"press": "escape"}
+count slot_item 0 corn_delight:popcorn x1 nbt .*creativedelight:garlic.*creativedelight:onion|slot_item 0 corn_delight:popcorn x1 nbt .*creativedelight:onion.*creativedelight:garlic >= 2
+expect slot_item 27 corn_delight:popcorn x2 nbt
+count slot_item 0 empty >= 4
+reject Seasonings.*(Exception|error)
+look the second `slot_item 27` read is plain popcorn x1 (the click swapped, no merge) and the shot shows the x2 stack on the cursor
+do {"macro": "clean_shot_end"}
+
+## CQ-KT-35 | A Cooking Table joined to a Kitchen Corner through counters lists recipes from the corner's contents
+@group client
+@commands a row cooking table -> counter -> counter -> corner on a stone platform; the corner holds wheat (3) only, no counter holds anything, the player's inventory is empty; the cooking table opened; the screen read and shot
+@pass KT-12: bread (and the other wheat recipes) shows as craftable in the Cooking Table list (LOOK the shot; `screen_info` names the cooking table screen)
+@fails the corner's item provider for the kitchen multiblock (Creative Delight's corner storage)
+@jars creativedelight
+@code development/creativeDelight/src/main/java
+@sources feature_writeup/kitchen.md
+@reviewed 2026-12-04
+@from KT-12
+do {"macro": "clean_shot"}
+> clear @s
+> forceload add 17000 17000 17015 17015
+> fill 17000 100 17000 17015 100 17015 minecraft:stone
+> setblock 17004 101 17006 cookingforblockheads:cooking_table
+> setblock 17005 101 17006 cookingforblockheads:counter
+> setblock 17006 101 17006 cookingforblockheads:counter
+> setblock 17007 101 17006 cookingforblockheads:corner
+> item replace block 17007 101 17006 container.0 with minecraft:wheat 3
+do {"look": {"from": "17004.5 101 17008.5", "yaw": 180, "pitch": 30}}
+do {"wait": 10}
+do {"target": true}
+do {"use": "block"}
+do {"wait": 20}
+do {"screen_info": true}
+shot kt35_cooking_table
+do {"press": "escape"}
+look `kt35_cooking_table` lists bread (wheat x3 from the corner) as craftable, not grayed
+> forceload remove 17000 17000 17015 17015
+do {"macro": "clean_shot_end"}
+
+## CQ-MB-13 | Moobloom flowers sit on the back and head and follow the head; a moobloom grazes like a sheep
+@group client
+@commands a still moobloom (NoAI) on grass shot from the side and from the front with its head turned; then a free moobloom on a grass field watched for 60 s with shots every 5 s
+@pass MB-20: three flowers, two on the back (front and rear) and one on the head; the head flower turns with the head; MB-69: in some shot the free moobloom has its head lowered to the grass (the sheep's eat pose) and a grass block below turned to dirt
+@fails moobloom model `SlotPose`, the eat-grass goal and animation in the mooblooms member
+@owner true
+@jars creativeworldgen
+@code development/creativeWorldgen/members/mooblooms/src/main
+@sources feature_writeup/mooblooms.md
+@reviewed 2026-12-04
+@from MB-20 MB-69
+do {"macro": "clean_shot"}
+> forceload add 17032 17000 17063 17031
+> fill 17032 100 17000 17063 100 17031 minecraft:grass_block
+> fill 17032 101 17000 17063 106 17031 minecraft:air
+> summon moremooblooms:moobloom 17040 101 17008 {NoAI:1b,PersistenceRequired:1b,Rotation:[90f,0f],Tags:["s3mb"]}
+do {"look": {"from": "17040.5 102 17013", "yaw": 180, "pitch": 15}}
+do {"wait": 20}
+shot mb13_side
+do {"look": {"from": "17044 102 17008.5", "yaw": 90, "pitch": 15}}
+do {"wait": 10}
+shot mb13_front
+> data merge entity @e[tag=s3mb,limit=1] {Rotation:[135f,0f],YHeadRot:135f}
+do {"wait": 10}
+shot mb13_head_turned
+> kill @e[tag=s3mb]
+> summon moremooblooms:moobloom 17050 101 17020 {PersistenceRequired:1b,Tags:["s3mb2"]}
+do {"look": {"from": "17050.5 104 17026", "yaw": 180, "pitch": 30}}
+repeat 12
+do {"wait": 100}
+shot mb13_graze
+end
+look MB-20: three flowers on the back (front, rear) and head in `mb13_side` and `mb13_front`; the head flower moved with the head in `mb13_head_turned`; MB-69: a `mb13_graze` shot with the head lowered to the grass
+> kill @e[tag=s3mb2]
+> forceload remove 17032 17000 17063 17031
+do {"macro": "clean_shot_end"}
+
+## CQ-EN-28 | Sawmill with a door-profile blade: the item drawn on the saw is the door path's (draft)
+@group client
+@commands a formed IE sawmill with a Precision Sawblade programmed with a door blueprint; oak planks fed; the saw watched
+@pass EN-05: the item drawn on the saw is the door path's intermediate, and the output is an oak door (LOOK shots)
+@fails `SawmillRecipeMixin` client recipe lookup (blade from the synced block entity)
+@jars creativeengineering
+@code development/creativeEngineering/src/main/java/com/SaintAlfonzo/creativeengineering/mixin/SawmillRecipeMixin.java
+@sources feature_writeup/engineering.md
+@reviewed 2026-12-04
+@from EN-05
+@draft a formed sawmill needs the multiblock built and the Engineer's Hammer used on it, and the blade programmed at a blueprint table; no driver steps for multiblock forming yet
+
+## CQ-WE-03 | Badlands grass and savanna-badlands trees keep one color through the seasons; plains change (draft)
+@group client
+@commands at a badlands / plains border, shots of the same view after `/season set EARLY_SPRING`, `MID_SUMMER`, `EARLY_AUTUMN`, `MID_WINTER`
+@pass WE-15: the badlands grass and the savanna-badlands trees look the same in all four shots; the plains grass changes (LOOK)
+@fails the Serene Seasons tint blacklist in `season_types.json` / `seasontags.js`
+@jars creativecalendar
+@code kubejs/data/creativecalendar/kubejs/sereneseasons/seasontags.js kubejs/generation_scripts/worldgen/season_types.json
+@sources feature_writeup/weather.md
+@reviewed 2026-12-04
+@from WE-15
+@draft the void capture world has no badlands next to plains; needs a seeded default world and a locate of the border; a hand check until a worldgen client section exists

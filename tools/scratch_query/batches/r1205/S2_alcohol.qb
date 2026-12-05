@@ -1,0 +1,629 @@
+# Run r1205 (row writer S2, fork G1; plan_serious_fixes.md step R, 2026-12-04): server rows for alcohol.md and
+# creative_brewing.md tests that had no batch row (keg pumps, heat and cold sources, cheese and Dread Nog, keg slots and
+# hoppers, leftover stall, numbed damage, coaster, pizza slicing, wine drinking, Creative Brewing spot checks).
+# One group A boot; each row has its own 32 x 32 block area (x 50000 + 32 n, z 52000) and its own bots.
+# perf/runs/r1205w/S2_map.csv maps test ids to rows. SQ-CBR-02 restarts the server: keep it last.
+
+@@section 1
+@@title S2 alcohol server rows (r1205)
+@@date 2026-12-04
+@@reviewed 2026-12-04
+@@jars creativebrewing creativecommon creativedelight creativedevtools
+@@sources feature_writeup/alcohol.md feature_writeup/creative_brewing.md
+@@code development/creativeBrewing/members/brewin/src/main development/creativeBrewing/members/vinery/src/main kubejs/data/creativebrewing/kubejs/brewinandchewin/alcohol.js
+@@prep difficulty=normal spawn-monsters=true spawn-animals=true spawn-npcs=true
+@@prep toml loadingprotection-common.toml '"Loading Protection Configuration"' protectionDuration 1
+
+## SQ-AL-11 | Keg and Create pumps: water piped in, beer drained out, honey piped in ferments mead, a honey bottle pours out
+@group A
+@commands creative motor, pump and pipe between Create fluid tanks and kegs; 30 s; a glass bottle on a honey keg
+@pass the empty keg holds 1000 mB water; the beer keg's tank went into the Create tank; the honey keg holds create:honey and ferments (FermentTime above 0); the honey keg pours a honey bottle and keeps 750 mB
+@fails the keg's fluid capability (`KegBlockEntity.getCapability`, `pipeDrainOnlyWhenIdle`), the honey pouring recipe (`pouring/honey_bottle.json`, create loaded) or the mead recipe in alcohol.js (create:honey base)
+@jars creativebrewing
+@code development/creativeBrewing/members/brewin/src/main/java/umpaz/brewinandchewin/common/block/entity/KegBlockEntity.java development/creativeBrewing/members/brewin/src/main/resources/data/brewinandchewin/recipes/pouring/honey_bottle.json kubejs/data/creativebrewing/kubejs/brewinandchewin/alcohol.js
+@sources feature_writeup/alcohol.md
+@reviewed 2026-12-04
+@from AL-05 AL-06
+pace 0.3
+> gamerule naturalRegeneration false
+> gamerule doMobSpawning false
+> gamerule doDaylightCycle false
+> time set noon
+> weather clear 1000000
+> forceload add 50000 52000 50031 52031
+sleep 1
+# AL-05 water in
+> setblock 50002 -60 52004 create:fluid_tank
+sleep 2
+> data merge block 50002 -60 52004 {TankContent:{FluidName:"minecraft:water",Amount:4000}}
+> setblock 50005 -60 52004 brewinandchewin:keg
+> setblock 50004 -60 52004 create:fluid_pipe[east=true,west=true,north=false,south=false,up=false,down=false]
+> setblock 50003 -60 52004 create:mechanical_pump[facing=east]
+> setblock 50003 -59 52004 create:cogwheel[axis=x]
+> setblock 50002 -59 52004 create:creative_motor[facing=east]{ScrollValue:64}
+# AL-05 beer out
+> setblock 50005 -60 52010 create:fluid_tank
+> setblock 50002 -60 52010 brewinandchewin:keg{FluidTank:{FluidName:"brewinandchewin:beer",Amount:1000}}
+> setblock 50004 -60 52010 create:fluid_pipe[east=true,west=true,north=false,south=false,up=false,down=false]
+> setblock 50003 -60 52010 create:mechanical_pump[facing=east]
+> setblock 50003 -59 52010 create:cogwheel[axis=x]
+> setblock 50002 -59 52010 create:creative_motor[facing=east]{ScrollValue:64}
+# AL-06 honey in, mead ingredients waiting (wheat, red mushroom, sweet berries since alcohol.md 8.6)
+> setblock 50002 -60 52016 create:fluid_tank
+sleep 2
+> data merge block 50002 -60 52016 {TankContent:{FluidName:"create:honey",Amount:4000}}
+> setblock 50005 -60 52016 brewinandchewin:keg{Inventory:{Size:9,Items:[{Slot:0,id:"minecraft:wheat",Count:3b},{Slot:1,id:"minecraft:red_mushroom",Count:3b},{Slot:2,id:"minecraft:sweet_berries",Count:3b}]}}
+> setblock 50004 -60 52016 create:fluid_pipe[east=true,west=true,north=false,south=false,up=false,down=false]
+> setblock 50003 -60 52016 create:mechanical_pump[facing=east]
+> setblock 50003 -59 52016 create:cogwheel[axis=x]
+> setblock 50002 -59 52016 create:creative_motor[facing=east]{ScrollValue:64}
+sleep 2
+> data get block 50003 -60 52004 Speed
+count has the following block data: -?64\.0f$ >= 1
+sleep 30
+> data get block 50005 -60 52004 FluidTank
+expect 50005, -60, 52004 has the following block data: \{FluidName: "minecraft:water", Amount: 1000\}
+> data get block 50005 -60 52010 TankContent
+expect 50005, -60, 52010 has the following block data: \{FluidName: "brewinandchewin:beer", Amount: [1-9]\d*\}
+> data get block 50005 -60 52016 FluidTank
+expect 50005, -60, 52016 has the following block data: \{FluidName: "create:honey", Amount: 1000\}
+> data get block 50005 -60 52016 FermentTime
+expect 50005, -60, 52016 has the following block data: [1-9]
+# AL-06 pour a honey bottle out (option A: the pack's create:honey)
+> setblock 50020 -60 52004 brewinandchewin:keg{FluidTank:{FluidName:"create:honey",Amount:1000}}
+> cdevtest use 50020 -60 52004 held=minecraft:glass_bottle face=north stand=50020,-60,52006
+expect verb=use main=\S*minecraft:honey_bottle
+> data get block 50020 -60 52004 FluidTank.Amount
+expect 50020, -60, 52004 has the following block data: 750$
+> fill 50000 -60 52000 50031 -58 52031 minecraft:air
+reject (\[cdevtest\] .*(done=0|error=)|Unknown (item|block|block type|entity)|does not (have property|accept)|Incorrect argument for command|Unknown or incomplete command|That position is not loaded|No player was found)
+
+## SQ-AL-12 | Keg heat: Heating Cask and Ice Crate count; idle machines and unfueled blazes do not; a fed Blaze Burner and a creative-caked Liquid Blaze Burner do
+@group A
+@commands Jerky (Warm) and Glittering Grenadine (Chilly) kegs beside one source each, 12 s; a water bucket on a Heating Cask
+@pass FermentTime above 0 beside the cask, the crate, the coal-fed Blaze Burner and the caked Liquid Blaze Burner; 0 beside the idle coke oven, furnace heater, air compressor, the smouldering burners and the bare Blaze Enchanter; the cask turns the bucket into an empty bucket
+@fails `BnCHeatSources.isActive` / `withoutIdleBurner`, the heat tag (`#farmersdelight:heat_sources`, blocktags.js additions), `HeatingCaskBlock.use`; a burner that stays smouldering after the coal or the cake (read its `cdevtest state`) is the burner's own use path, not the keg. The running coke oven, heater and compressor are SQ-AL-20
+@jars creativebrewing creativecommon
+@code development/creativeBrewing/members/brewin/src/main/java/umpaz/brewinandchewin/common/utility/BnCHeatSources.java development/creativeBrewing/members/brewin/src/main/java/umpaz/brewinandchewin/common/block/HeatingCaskBlock.java development/creativeBrewing/members/brewin/src/main/resources/data/farmersdelight/tags/blocks/heat_sources.json development/creativeBrewing/members/brewin/src/main/resources/data/brewinandchewin/tags/blocks/freeze_sources.json
+@sources feature_writeup/alcohol.md
+@reviewed 2026-12-04
+@from AL-11 AL-74 AL-75
+pace 0.3
+> gamerule naturalRegeneration false
+> gamerule doMobSpawning false
+> gamerule doDaylightCycle false
+> time set noon
+> weather clear 1000000
+> forceload add 50032 52000 50063 52031
+sleep 1
+# AL-11 cask (warm) and crate (chilly)
+> setblock 50036 -60 52004 brewinandchewin:heating_cask
+> setblock 50035 -60 52004 brewinandchewin:keg{Inventory:{Size:9,Items:[{Slot:0,id:"minecraft:beef",Count:4b},{Slot:1,id:"minecraft:beef",Count:4b},{Slot:2,id:"minecraft:beef",Count:4b}]}}
+> setblock 50042 -60 52004 brewinandchewin:ice_crate
+> setblock 50041 -60 52004 brewinandchewin:keg{FluidTank:{FluidName:"minecraft:water",Amount:1000},Inventory:{Size:9,Items:[{Slot:0,id:"minecraft:glow_berries",Count:3b},{Slot:1,id:"minecraft:glowstone_dust",Count:3b},{Slot:2,id:"minecraft:glow_ink_sac",Count:3b}]}}
+# AL-74 idle half: the machines placed not running
+> setblock 50048 -60 52004 immersiveengineering:coke_oven[active=false,facing=north]
+> setblock 50047 -60 52004 brewinandchewin:keg{Inventory:{Size:9,Items:[{Slot:0,id:"minecraft:beef",Count:4b},{Slot:1,id:"minecraft:beef",Count:4b},{Slot:2,id:"minecraft:beef",Count:4b}]}}
+> setblock 50054 -60 52004 immersiveengineering:furnace_heater[active=false,facing=north]
+> setblock 50053 -60 52004 brewinandchewin:keg{Inventory:{Size:9,Items:[{Slot:0,id:"minecraft:beef",Count:4b},{Slot:1,id:"minecraft:beef",Count:4b},{Slot:2,id:"minecraft:beef",Count:4b}]}}
+> setblock 50060 -60 52004 pneumaticcraft:air_compressor[on=false,facing=north]
+> setblock 50059 -60 52004 brewinandchewin:keg{Inventory:{Size:9,Items:[{Slot:0,id:"minecraft:beef",Count:4b},{Slot:1,id:"minecraft:beef",Count:4b},{Slot:2,id:"minecraft:beef",Count:4b}]}}
+# AL-75 blazes
+> setblock 50036 -60 52012 create:blaze_burner[blaze=smouldering]
+> setblock 50035 -60 52012 brewinandchewin:keg{Inventory:{Size:9,Items:[{Slot:0,id:"minecraft:beef",Count:4b},{Slot:1,id:"minecraft:beef",Count:4b},{Slot:2,id:"minecraft:beef",Count:4b}]}}
+> setblock 50042 -60 52012 create:blaze_burner[blaze=smouldering]
+> setblock 50041 -60 52012 brewinandchewin:keg{Inventory:{Size:9,Items:[{Slot:0,id:"minecraft:beef",Count:4b},{Slot:1,id:"minecraft:beef",Count:4b},{Slot:2,id:"minecraft:beef",Count:4b}]}}
+> cdevtest use 50042 -60 52012 held=minecraft:coal face=north stand=50042,-60,52014
+> setblock 50048 -60 52012 createaddition:liquid_blaze_burner[blaze=smouldering,facing=north]
+> setblock 50047 -60 52012 brewinandchewin:keg{Inventory:{Size:9,Items:[{Slot:0,id:"minecraft:beef",Count:4b},{Slot:1,id:"minecraft:beef",Count:4b},{Slot:2,id:"minecraft:beef",Count:4b}]}}
+> setblock 50054 -60 52012 createaddition:liquid_blaze_burner[blaze=smouldering,facing=north]
+> setblock 50053 -60 52012 brewinandchewin:keg{Inventory:{Size:9,Items:[{Slot:0,id:"minecraft:beef",Count:4b},{Slot:1,id:"minecraft:beef",Count:4b},{Slot:2,id:"minecraft:beef",Count:4b}]}}
+> cdevtest use 50054 -60 52012 held=create:creative_blaze_cake face=north stand=50054,-60,52014
+> setblock 50060 -60 52012 create_enchantment_industry:blaze_enchanter
+> setblock 50059 -60 52012 brewinandchewin:keg{Inventory:{Size:9,Items:[{Slot:0,id:"minecraft:beef",Count:4b},{Slot:1,id:"minecraft:beef",Count:4b},{Slot:2,id:"minecraft:beef",Count:4b}]}}
+# AL-11 steam: a water bucket on the cask (air above) comes back empty
+> setblock 50036 -60 52020 brewinandchewin:heating_cask
+> cdevtest use 50036 -60 52020 held=minecraft:water_bucket face=north stand=50036,-60,52022
+expect verb=use main=minecraft:bucket\*1
+sleep 12
+> execute if block 50042 -60 52012 create:blaze_burner[blaze=kindled] run say S2AL BURNER_FED
+> execute if block 50042 -60 52012 create:blaze_burner[blaze=seething] run say S2AL BURNER_FED
+expect \] S2AL BURNER_FED$
+> execute if block 50054 -60 52012 createaddition:liquid_blaze_burner[blaze=kindled] run say S2AL LIQUID_FED
+> execute if block 50054 -60 52012 createaddition:liquid_blaze_burner[blaze=seething] run say S2AL LIQUID_FED
+expect \] S2AL LIQUID_FED$
+> cdevtest state 50060 -60 52012
+expect verb=state pos=50060,-60,52012 .*blaze_enchanter
+> cdevtest state 50048 -60 52004
+expect verb=state pos=50048,-60,52004 .*coke_oven
+> data get block 50035 -60 52004 FermentTime
+expect 50035, -60, 52004 has the following block data: [1-9]
+> data get block 50041 -60 52004 FermentTime
+expect 50041, -60, 52004 has the following block data: [1-9]
+> data get block 50047 -60 52004 FermentTime
+expect 50047, -60, 52004 has the following block data: 0$
+> data get block 50053 -60 52004 FermentTime
+expect 50053, -60, 52004 has the following block data: 0$
+> data get block 50059 -60 52004 FermentTime
+expect 50059, -60, 52004 has the following block data: 0$
+> data get block 50035 -60 52012 FermentTime
+expect 50035, -60, 52012 has the following block data: 0$
+> data get block 50041 -60 52012 FermentTime
+expect 50041, -60, 52012 has the following block data: [1-9]
+> data get block 50047 -60 52012 FermentTime
+expect 50047, -60, 52012 has the following block data: 0$
+> data get block 50053 -60 52012 FermentTime
+expect 50053, -60, 52012 has the following block data: [1-9]
+> data get block 50059 -60 52012 FermentTime
+expect 50059, -60, 52012 has the following block data: 0$
+> fill 50032 -60 52000 50063 -58 52031 minecraft:air
+reject (\[cdevtest\] .*(done=0|error=)|Unknown (item|block|block type|entity)|does not (have property|accept)|Incorrect argument for command|Unknown or incomplete command|That position is not loaded|No player was found)
+
+## SQ-AL-13 | Keg cold: snow block, thin ice, powder snow, permafrost and cryosol each make a keg chilly; a lit furnace beside cancels one
+@group A
+@commands Glittering Grenadine (Chilly) kegs beside one cold block each; the same with a lit furnace on the other side; one keg alone; 12 s
+@pass FermentTime above 0 beside each cold block alone; 0 with the furnace added and for the lone keg
+@fails `#brewinandchewin:freeze_sources` additions (blocktags.js, ids in block_dict.js), `BnCHeatSources.isActive`; superflat plains is temperate (biome adds nothing)
+@jars creativebrewing creativecommon
+@code development/creativeBrewing/members/brewin/src/main/java/umpaz/brewinandchewin/common/utility/BnCHeatSources.java development/creativeBrewing/members/brewin/src/main/resources/data/brewinandchewin/tags/blocks/freeze_sources.json development/creativeCommon/src/main/resources/kubejs_startup/creativecommon/_lib/block_dict.js
+@sources feature_writeup/alcohol.md
+@reviewed 2026-12-04
+@from AL-76
+pace 0.3
+> gamerule naturalRegeneration false
+> gamerule doMobSpawning false
+> gamerule doDaylightCycle false
+> time set noon
+> weather clear 1000000
+> forceload add 50064 52000 50095 52031
+sleep 1
+> setblock 50068 -60 52004 minecraft:snow_block
+> setblock 50074 -60 52004 immersive_weathering:thin_ice
+> setblock 50080 -60 52004 minecraft:powder_snow
+> setblock 50086 -60 52004 immersive_weathering:permafrost
+> setblock 50092 -60 52004 immersive_weathering:cryosol
+> setblock 50068 -60 52012 minecraft:snow_block
+> setblock 50074 -60 52012 immersive_weathering:thin_ice
+> setblock 50080 -60 52012 minecraft:powder_snow
+> setblock 50086 -60 52012 immersive_weathering:permafrost
+> setblock 50092 -60 52012 immersive_weathering:cryosol
+> setblock 50066 -60 52012 minecraft:furnace[lit=true]
+> setblock 50072 -60 52012 minecraft:furnace[lit=true]
+> setblock 50078 -60 52012 minecraft:furnace[lit=true]
+> setblock 50084 -60 52012 minecraft:furnace[lit=true]
+> setblock 50090 -60 52012 minecraft:furnace[lit=true]
+> setblock 50067 -60 52004 brewinandchewin:keg{FluidTank:{FluidName:"minecraft:water",Amount:1000},Inventory:{Size:9,Items:[{Slot:0,id:"minecraft:glow_berries",Count:3b},{Slot:1,id:"minecraft:glowstone_dust",Count:3b},{Slot:2,id:"minecraft:glow_ink_sac",Count:3b}]}}
+> setblock 50073 -60 52004 brewinandchewin:keg{FluidTank:{FluidName:"minecraft:water",Amount:1000},Inventory:{Size:9,Items:[{Slot:0,id:"minecraft:glow_berries",Count:3b},{Slot:1,id:"minecraft:glowstone_dust",Count:3b},{Slot:2,id:"minecraft:glow_ink_sac",Count:3b}]}}
+> setblock 50079 -60 52004 brewinandchewin:keg{FluidTank:{FluidName:"minecraft:water",Amount:1000},Inventory:{Size:9,Items:[{Slot:0,id:"minecraft:glow_berries",Count:3b},{Slot:1,id:"minecraft:glowstone_dust",Count:3b},{Slot:2,id:"minecraft:glow_ink_sac",Count:3b}]}}
+> setblock 50085 -60 52004 brewinandchewin:keg{FluidTank:{FluidName:"minecraft:water",Amount:1000},Inventory:{Size:9,Items:[{Slot:0,id:"minecraft:glow_berries",Count:3b},{Slot:1,id:"minecraft:glowstone_dust",Count:3b},{Slot:2,id:"minecraft:glow_ink_sac",Count:3b}]}}
+> setblock 50091 -60 52004 brewinandchewin:keg{FluidTank:{FluidName:"minecraft:water",Amount:1000},Inventory:{Size:9,Items:[{Slot:0,id:"minecraft:glow_berries",Count:3b},{Slot:1,id:"minecraft:glowstone_dust",Count:3b},{Slot:2,id:"minecraft:glow_ink_sac",Count:3b}]}}
+> setblock 50067 -60 52012 brewinandchewin:keg{FluidTank:{FluidName:"minecraft:water",Amount:1000},Inventory:{Size:9,Items:[{Slot:0,id:"minecraft:glow_berries",Count:3b},{Slot:1,id:"minecraft:glowstone_dust",Count:3b},{Slot:2,id:"minecraft:glow_ink_sac",Count:3b}]}}
+> setblock 50073 -60 52012 brewinandchewin:keg{FluidTank:{FluidName:"minecraft:water",Amount:1000},Inventory:{Size:9,Items:[{Slot:0,id:"minecraft:glow_berries",Count:3b},{Slot:1,id:"minecraft:glowstone_dust",Count:3b},{Slot:2,id:"minecraft:glow_ink_sac",Count:3b}]}}
+> setblock 50079 -60 52012 brewinandchewin:keg{FluidTank:{FluidName:"minecraft:water",Amount:1000},Inventory:{Size:9,Items:[{Slot:0,id:"minecraft:glow_berries",Count:3b},{Slot:1,id:"minecraft:glowstone_dust",Count:3b},{Slot:2,id:"minecraft:glow_ink_sac",Count:3b}]}}
+> setblock 50085 -60 52012 brewinandchewin:keg{FluidTank:{FluidName:"minecraft:water",Amount:1000},Inventory:{Size:9,Items:[{Slot:0,id:"minecraft:glow_berries",Count:3b},{Slot:1,id:"minecraft:glowstone_dust",Count:3b},{Slot:2,id:"minecraft:glow_ink_sac",Count:3b}]}}
+> setblock 50091 -60 52012 brewinandchewin:keg{FluidTank:{FluidName:"minecraft:water",Amount:1000},Inventory:{Size:9,Items:[{Slot:0,id:"minecraft:glow_berries",Count:3b},{Slot:1,id:"minecraft:glowstone_dust",Count:3b},{Slot:2,id:"minecraft:glow_ink_sac",Count:3b}]}}
+> setblock 50067 -60 52020 brewinandchewin:keg{FluidTank:{FluidName:"minecraft:water",Amount:1000},Inventory:{Size:9,Items:[{Slot:0,id:"minecraft:glow_berries",Count:3b},{Slot:1,id:"minecraft:glowstone_dust",Count:3b},{Slot:2,id:"minecraft:glow_ink_sac",Count:3b}]}}
+sleep 12
+> data get block 50067 -60 52004 FermentTime
+expect 50067, -60, 52004 has the following block data: [1-9]
+> data get block 50073 -60 52004 FermentTime
+expect 50073, -60, 52004 has the following block data: [1-9]
+> data get block 50079 -60 52004 FermentTime
+expect 50079, -60, 52004 has the following block data: [1-9]
+> data get block 50085 -60 52004 FermentTime
+expect 50085, -60, 52004 has the following block data: [1-9]
+> data get block 50091 -60 52004 FermentTime
+expect 50091, -60, 52004 has the following block data: [1-9]
+> data get block 50067 -60 52012 FermentTime
+expect 50067, -60, 52012 has the following block data: 0$
+> data get block 50073 -60 52012 FermentTime
+expect 50073, -60, 52012 has the following block data: 0$
+> data get block 50079 -60 52012 FermentTime
+expect 50079, -60, 52012 has the following block data: 0$
+> data get block 50085 -60 52012 FermentTime
+expect 50085, -60, 52012 has the following block data: 0$
+> data get block 50091 -60 52012 FermentTime
+expect 50091, -60, 52012 has the following block data: 0$
+> data get block 50067 -60 52020 FermentTime
+expect 50067, -60, 52020 has the following block data: 0$
+> fill 50064 -60 52000 50095 -58 52031 minecraft:air
+reject (\[cdevtest\] .*(done=0|error=)|Unknown (item|block|block type|entity)|does not (have property|accept)|Incorrect argument for command|Unknown or incomplete command|That position is not loaded|No player was found)
+
+## SQ-AL-14 | Cheese pour and Dread Nog: honeycomb pours an unripe wheel, the wheel does not pour back and ripens; three poison potions each make Dread Nog at Cold with the bottle kept
+@group A
+@commands a flaxen cheese keg poured with a honeycomb, then clicked with the wheel; an unripe wheel given 200 random ticks; three egg grog kegs with two ice each, the last ticks of a Dread Nog batch
+@pass the pour gives `unripe_flaxen_cheese_wheel` and empties the tank, the wheel puts no cheese back; the placed wheel is a ripe `flaxen_cheese_wheel`; each Dread Nog keg holds dread_nog and a glass bottle in slot 8
+@fails `pouring/unripe_flaxen_cheese_wheel.json` (`can_fill: false`), `UnripeCheeseWheelBlock.randomTick`, `fermenting/dread_nog_from_egg_grog.json` (partial NBT potions, Cold = temperature 1), `BnCItemUtils.getIngredientRemainder` (potion -> glass bottle)
+@jars creativebrewing
+@code development/creativeBrewing/members/brewin/src/main/resources/data/brewinandchewin/recipes/pouring/unripe_flaxen_cheese_wheel.json development/creativeBrewing/members/brewin/src/main/java/umpaz/brewinandchewin/common/block/UnripeCheeseWheelBlock.java development/creativeBrewing/members/brewin/src/main/resources/data/brewinandchewin/recipes/fermenting/dread_nog_from_egg_grog.json development/creativeBrewing/members/brewin/src/main/java/umpaz/brewinandchewin/common/utility/BnCItemUtils.java
+@sources feature_writeup/alcohol.md
+@reviewed 2026-12-04
+@from AL-15 AL-16
+pace 0.3
+> gamerule naturalRegeneration false
+> gamerule doMobSpawning false
+> gamerule doDaylightCycle false
+> time set noon
+> weather clear 1000000
+> forceload add 50096 52000 50127 52031
+sleep 1
+# AL-15
+> setblock 50099 -60 52004 brewinandchewin:keg{FluidTank:{FluidName:"brewinandchewin:flaxen_cheese",Amount:1000}}
+> cdevtest use 50099 -60 52004 held=minecraft:honeycomb face=north stand=50099,-60,52006
+expect verb=use main=\S*brewinandchewin:unripe_flaxen_cheese_wheel
+> cdevtest use 50099 -60 52004 held=brewinandchewin:unripe_flaxen_cheese_wheel face=north stand=50099,-60,52006
+> data get block 50099 -60 52004 FluidTank
+reject 50099, -60, 52004 has the following block data: \{FluidName: "brewinandchewin:flaxen_cheese"
+> setblock 50105 -60 52004 brewinandchewin:unripe_flaxen_cheese_wheel
+> cdevtest randomtick 50105 -60 52004 50105 -60 52004 200
+expect verb=randomtick .*changed=[1-9]
+> execute if block 50105 -60 52004 brewinandchewin:flaxen_cheese_wheel run say S2AL CHEESE_RIPE
+expect \] S2AL CHEESE_RIPE$
+# AL-16 the recipe takes a fermented spider eye (the test text says spider eye)
+> setblock 50098 -60 52012 minecraft:ice
+> setblock 50100 -60 52012 minecraft:ice
+> setblock 50106 -60 52012 minecraft:ice
+> setblock 50108 -60 52012 minecraft:ice
+> setblock 50114 -60 52012 minecraft:ice
+> setblock 50116 -60 52012 minecraft:ice
+> setblock 50099 -60 52012 brewinandchewin:keg{Temperature:-2,FermentTime:4790,FluidTank:{FluidName:"brewinandchewin:egg_grog",Amount:1000},Inventory:{Size:9,Items:[{Slot:0,id:"minecraft:potion",Count:1b,tag:{Potion:"minecraft:poison"}},{Slot:1,id:"minecraft:turtle_egg",Count:1b},{Slot:2,id:"minecraft:fermented_spider_eye",Count:1b}]}}
+> setblock 50107 -60 52012 brewinandchewin:keg{Temperature:-2,FermentTime:4790,FluidTank:{FluidName:"brewinandchewin:egg_grog",Amount:1000},Inventory:{Size:9,Items:[{Slot:0,id:"minecraft:potion",Count:1b,tag:{Potion:"minecraft:long_poison"}},{Slot:1,id:"minecraft:turtle_egg",Count:1b},{Slot:2,id:"minecraft:fermented_spider_eye",Count:1b}]}}
+> setblock 50115 -60 52012 brewinandchewin:keg{Temperature:-2,FermentTime:4790,FluidTank:{FluidName:"brewinandchewin:egg_grog",Amount:1000},Inventory:{Size:9,Items:[{Slot:0,id:"minecraft:potion",Count:1b,tag:{Potion:"minecraft:strong_poison"}},{Slot:1,id:"minecraft:turtle_egg",Count:1b},{Slot:2,id:"minecraft:fermented_spider_eye",Count:1b}]}}
+sleep 12
+> data get block 50099 -60 52012 FluidTank.FluidName
+expect 50099, -60, 52012 has the following block data: "brewinandchewin:dread_nog"
+> data get block 50107 -60 52012 FluidTank.FluidName
+expect 50107, -60, 52012 has the following block data: "brewinandchewin:dread_nog"
+> data get block 50115 -60 52012 FluidTank.FluidName
+expect 50115, -60, 52012 has the following block data: "brewinandchewin:dread_nog"
+> data get block 50099 -60 52012 Inventory
+expect 50099, -60, 52012 has the following block data: .*(Slot: 8, id: "minecraft:glass_bottle"|id: "minecraft:glass_bottle"[^}]*Slot: 8)
+> cdevtest items 50107 -60 52012 3
+expect verb=items items=- stacks=0
+> fill 50096 -60 52000 50127 -58 52031 minecraft:air
+reject (\[cdevtest\] .*(done=0|error=)|Unknown (item|block|block type|entity)|does not (have property|accept)|Incorrect argument for command|Unknown or incomplete command|That position is not loaded|No player was found)
+
+## SQ-AL-15 | Keg fluid slot and hoppers: a water bucket and 4 milk bottles empty into the tank, containers below; side hopper feeds buckets and tankards, a hopper below takes drinks and buckets
+@group A
+@commands kegs set up with filled containers in the fluid slot (6); kegs with a side hopper (buckets, tankards) and a hopper below; 10 s
+@pass slot 6 water bucket -> 1000 mB water, a bucket in slot 7, slot 5 empty; 4 milk bottles -> 1000 mB milk, 4 glass bottles in slot 7; the side hopper's bucket fills the tank and its tankards sit in slot 4; the hopper below holds the empty bucket; on a beer keg the hopper below holds beers
+@fails `KegBlockEntity.fillOneFromFluidSlot` (alcohol.md 8.4), `SidedKegWrapper` (insert / extract slots), `isItemValidForSlot`; the GUI clicks of AL-53 stay a hand check
+@jars creativebrewing
+@code development/creativeBrewing/members/brewin/src/main/java/umpaz/brewinandchewin/common/block/entity/KegBlockEntity.java development/creativeBrewing/members/brewin/src/main/java/umpaz/brewinandchewin/common/block/entity/container/SidedKegWrapper.java
+@sources feature_writeup/alcohol.md
+@reviewed 2026-12-04
+@from AL-53 AL-54
+pace 0.3
+> gamerule naturalRegeneration false
+> gamerule doMobSpawning false
+> gamerule doDaylightCycle false
+> time set noon
+> weather clear 1000000
+> forceload add 50128 52000 50159 52031
+sleep 1
+# AL-53
+> setblock 50131 -60 52004 brewinandchewin:keg{Inventory:{Size:9,Items:[{Slot:6,id:"minecraft:water_bucket",Count:1b}]}}
+> setblock 50137 -60 52004 brewinandchewin:keg{Inventory:{Size:9,Items:[{Slot:6,id:"farmersdelight:milk_bottle",Count:4b}]}}
+# AL-54 (kegs one block up, a hopper below each)
+> setblock 50143 -60 52012 minecraft:hopper[facing=down]
+> setblock 50143 -59 52012 brewinandchewin:keg
+> setblock 50142 -59 52012 minecraft:hopper[facing=east]{Items:[{Slot:0b,id:"minecraft:water_bucket",Count:1b},{Slot:1b,id:"brewinandchewin:tankard",Count:2b}]}
+> setblock 50151 -60 52012 minecraft:hopper[facing=down]
+> setblock 50151 -59 52012 brewinandchewin:keg{FluidTank:{FluidName:"brewinandchewin:beer",Amount:1000}}
+> setblock 50150 -59 52012 minecraft:hopper[facing=east]{Items:[{Slot:0b,id:"brewinandchewin:tankard",Count:2b}]}
+sleep 10
+> data get block 50131 -60 52004 FluidTank
+expect 50131, -60, 52004 has the following block data: \{FluidName: "minecraft:water", Amount: 1000\}
+> data get block 50131 -60 52004 Inventory
+expect 50131, -60, 52004 has the following block data: .*Slot: 7, id: "minecraft:bucket"
+reject 50131, -60, 52004 has the following block data: \{Size: 9, Items: \[.*Slot: [56],
+> data get block 50137 -60 52004 FluidTank
+expect 50137, -60, 52004 has the following block data: \{FluidName: "minecraft:milk", Amount: 1000\}
+> data get block 50137 -60 52004 Inventory
+expect 50137, -60, 52004 has the following block data: .*Slot: 7, id: "minecraft:glass_bottle", Count: 4b
+reject 50137, -60, 52004 has the following block data: \{Size: 9, Items: \[.*Slot: [56],
+> data get block 50143 -59 52012 FluidTank
+expect 50143, -59, 52012 has the following block data: \{FluidName: "minecraft:water", Amount: 1000\}
+> data get block 50143 -59 52012 Inventory
+expect 50143, -59, 52012 has the following block data: .*Slot: 4, id: "brewinandchewin:tankard", Count: 2b
+> data get block 50143 -60 52012 Items
+expect 50143, -60, 52012 has the following block data: .*id: "minecraft:bucket"
+> data get block 50151 -60 52012 Items
+expect 50151, -60, 52012 has the following block data: .*id: "brewinandchewin:beer"
+> fill 50128 -60 52000 50159 -58 52031 minecraft:air
+reject (\[cdevtest\] .*(done=0|error=)|Unknown (item|block|block type|entity)|does not (have property|accept)|Incorrect argument for command|Unknown or incomplete command|That position is not loaded|No player was found)
+
+## SQ-AL-16 | Keg leftovers: a full leftover slot overflows to slot 7; bottles stall the batch until taken out; stallWhenFull = false ferments and throws the bottle
+@group A
+@commands Pale Jane kegs (honey bottle ingredient) beside lit campfires with 64 glass bottles in slot 8: slot 7 empty (last ticks), slot 7 holding a bucket (stall, then slot 8 removed), and the same at `stallWhenFull = false` (live config reload)
+@pass first keg: pale_jane, a glass bottle in slot 7; second: FermentTime 0 while full, above 0 once slot 8 is emptied; third (stallWhenFull false): pale_jane and a glass bottle on the ground; the config is set back to true
+@fails `KegBlockEntity.remaindersFit` / `storeRemainder` / `ejectIngredientRemainder` (alcohol.md 10.16); no reload line = Common's config watcher on `brewinandchewin-common.toml`
+@jars creativebrewing creativecommon
+@code development/creativeBrewing/members/brewin/src/main/java/umpaz/brewinandchewin/common/block/entity/KegBlockEntity.java development/creativeBrewing/members/brewin/src/main/java/umpaz/brewinandchewin/common/BnCConfiguration.java
+@sources feature_writeup/alcohol.md
+@reviewed 2026-12-04
+@from AL-80
+pace 0.3
+> gamerule naturalRegeneration false
+> gamerule doMobSpawning false
+> gamerule doDaylightCycle false
+> time set noon
+> weather clear 1000000
+> forceload add 50160 52000 50191 52031
+sleep 1
+> fill 50162 -58 52002 50186 -58 52014 minecraft:stone
+> setblock 50164 -60 52004 minecraft:campfire[lit=true]
+> setblock 50172 -60 52004 minecraft:campfire[lit=true]
+> setblock 50180 -60 52012 minecraft:campfire[lit=true]
+> setblock 50163 -60 52004 brewinandchewin:keg{Temperature:1,FermentTime:4790,FluidTank:{FluidName:"brewinandchewin:rice_wine",Amount:1000},Inventory:{Size:9,Items:[{Slot:0,id:"minecraft:honey_bottle",Count:1b},{Slot:1,id:"immersive_weathering:oak_bark",Count:1b},{Slot:2,id:"minecraft:lily_of_the_valley",Count:1b},{Slot:3,id:"minecraft:sugar",Count:1b},{Slot:8,id:"minecraft:glass_bottle",Count:64b}]}}
+> setblock 50171 -60 52004 brewinandchewin:keg{Temperature:1,FluidTank:{FluidName:"brewinandchewin:rice_wine",Amount:1000},Inventory:{Size:9,Items:[{Slot:0,id:"minecraft:honey_bottle",Count:1b},{Slot:1,id:"immersive_weathering:oak_bark",Count:1b},{Slot:2,id:"minecraft:lily_of_the_valley",Count:1b},{Slot:3,id:"minecraft:sugar",Count:1b},{Slot:7,id:"minecraft:bucket",Count:1b},{Slot:8,id:"minecraft:glass_bottle",Count:64b}]}}
+sleep 12
+> data get block 50163 -60 52004 FluidTank.FluidName
+expect 50163, -60, 52004 has the following block data: "brewinandchewin:pale_jane"
+> data get block 50163 -60 52004 Inventory
+expect 50163, -60, 52004 has the following block data: .*Slot: 7, id: "minecraft:glass_bottle", Count: 1b
+> data get block 50171 -60 52004 FermentTime
+expect 50171, -60, 52004 has the following block data: 0$
+> data remove block 50171 -60 52004 Inventory.Items[{Slot:8}]
+sleep 6
+> data get block 50171 -60 52004 FermentTime
+expect 50171, -60, 52004 has the following block data: [1-9]
+# stallWhenFull = false, read live (Common's watcher reloads Brewin's own file)
+shell python3 "$INST/tools/scratch_query/qrun.py" toml config/brewinandchewin-common.toml keg stallWhenFull false
+waitlog \[creativecommon\] brewinandchewin-common\.toml reloaded 40
+> setblock 50179 -60 52012 brewinandchewin:keg{Temperature:1,FermentTime:4790,FluidTank:{FluidName:"brewinandchewin:rice_wine",Amount:1000},Inventory:{Size:9,Items:[{Slot:0,id:"minecraft:honey_bottle",Count:1b},{Slot:1,id:"immersive_weathering:oak_bark",Count:1b},{Slot:2,id:"minecraft:lily_of_the_valley",Count:1b},{Slot:3,id:"minecraft:sugar",Count:1b},{Slot:7,id:"minecraft:bucket",Count:1b},{Slot:8,id:"minecraft:glass_bottle",Count:64b}]}}
+sleep 12
+> data get block 50179 -60 52012 FluidTank.FluidName
+expect 50179, -60, 52012 has the following block data: "brewinandchewin:pale_jane"
+> cdevtest items 50179 -60 52012 3
+expect verb=items items=\S*minecraft:glass_bottle:1\b
+shell python3 "$INST/tools/scratch_query/qrun.py" toml config/brewinandchewin-common.toml keg stallWhenFull true
+waitlog \[creativecommon\] brewinandchewin-common\.toml reloaded 40
+shell grep -qE "^\s*stallWhenFull = true" config/brewinandchewin-common.toml
+> fill 50160 -60 52000 50191 -58 52031 minecraft:air
+reject (\[cdevtest\] .*(done=0|error=)|Unknown (item|block|block type|entity)|does not (have property|accept)|Incorrect argument for command|Unknown or incomplete command|That position is not loaded|No player was found)
+
+## SQ-AL-17 | Tipsy numbed damage: part of a hit is held back and lands 12 s later as cardiac arrest, through diamond armor
+@group A
+@commands a bot in full diamond armor with Tipsy III takes Instant Damage I (6); a sober control bot takes the same; 280 ticks warped
+@pass Tipsy bot: health 18 right after (4 held back), 14 after the warp; control: 14 at once
+@fails `BnCCommonEvents.onLivingDamage` (numbed health 4 at Tipsy III, 200 + 20 x amplifier ticks) and the cardiac arrest tick; the hearts drawn are CQ-AL-05 (AL-45)
+@jars creativebrewing
+@code development/creativeBrewing/members/brewin/src/main/java/umpaz/brewinandchewin/forge/event/BnCCommonEvents.java development/creativeBrewing/members/brewin/src/main/java/umpaz/brewinandchewin/common/attachment/TipsyHeartsAttachment.java development/creativeBrewing/members/brewin/src/main/java/umpaz/brewinandchewin/common/utility/BnCDamageSources.java
+@sources feature_writeup/alcohol.md
+@reviewed 2026-12-04
+@from AL-20
+pace 0.3
+> gamerule naturalRegeneration false
+> gamerule doMobSpawning false
+> gamerule doDaylightCycle false
+> time set noon
+> weather clear 1000000
+> forceload add 50192 52000 50223 52031
+sleep 1
+> pbot spawn nmb 50196.5 -60 52004.5 minecraft:overworld survival
+> pbot spawn nmc 50204.5 -60 52004.5 minecraft:overworld survival
+sleep 5
+> clear nmb
+> effect clear nmb
+> pbot vulnerable nmb on
+> pbot pickup nmb off
+> clear nmc
+> effect clear nmc
+> pbot vulnerable nmc on
+> pbot pickup nmc off
+> item replace entity nmb armor.head with minecraft:diamond_helmet
+> item replace entity nmb armor.chest with minecraft:diamond_chestplate
+> item replace entity nmb armor.legs with minecraft:diamond_leggings
+> item replace entity nmb armor.feet with minecraft:diamond_boots
+> effect give nmb brewinandchewin:tipsy 60 2
+> effect give nmb minecraft:instant_damage 1 0
+> effect give nmc minecraft:instant_damage 1 0
+sleep 2
+> cdevtest player nmb
+expect verb=player name=nmb .*health=18(\.0+)? max=
+> cdevtest player nmc
+expect verb=player name=nmc .*health=14(\.0+)? max=
+> cdevtest tickwarp 280
+waitlog verb=tickwarp end=done 120
+> cdevtest player nmb
+expect verb=player name=nmb .*health=14(\.0+)? max=
+> pbot remove nmb
+> pbot remove nmc
+reject (\[cdevtest\] .*(done=0|error=)|Unknown (item|block|block type|entity)|does not (have property|accept)|Incorrect argument for command|Unknown or incomplete command|That position is not loaded|No player was found)
+
+## SQ-AL-18 | Coaster holds 4 tankards, faces the placer, gives them back; a knife breaks a pizza into 8 slices
+@group A
+@commands 4 tankards onto one coaster, an empty-hand click; a bot places coasters at yaw 0 and yaw 90; a full pizza broken with an iron knife
+@pass coaster `size=4` after four, `size=3` and a tankard in hand after the empty click; the placed coasters read `rotation=8` and `rotation=12`; the pizza drops 8 slices
+@fails `CoasterBlockEntity.useItemOn` / `useWithoutItem`, `CoasterBlock.getStateForPlacement`; slices: `BnCSlicingModifier` (pack: 2 per serving) and `loot_modifiers/slicing_pizza.json`
+@jars creativebrewing creativedelight
+@code development/creativeBrewing/members/brewin/src/main/java/umpaz/brewinandchewin/common/block/CoasterBlock.java development/creativeBrewing/members/brewin/src/main/java/umpaz/brewinandchewin/common/block/entity/CoasterBlockEntity.java development/creativeBrewing/members/brewin/src/main/java/umpaz/brewinandchewin/forge/loot/BnCSlicingModifier.java development/creativeBrewing/members/brewin/src/main/java/umpaz/brewinandchewin/common/block/PizzaBlock.java
+@sources feature_writeup/alcohol.md
+@reviewed 2026-12-04
+@from AL-33 AL-34
+pace 0.3
+> gamerule naturalRegeneration false
+> gamerule doMobSpawning false
+> gamerule doDaylightCycle false
+> time set noon
+> weather clear 1000000
+> forceload add 50224 52000 50255 52031
+sleep 1
+# AL-33
+> setblock 50227 -60 52004 brewinandchewin:coaster
+> cdevtest use 50227 -60 52004 held=brewinandchewin:tankard face=up stand=50227,-60,52006
+> cdevtest use 50227 -60 52004 held=brewinandchewin:tankard face=up stand=50227,-60,52006
+> cdevtest use 50227 -60 52004 held=brewinandchewin:tankard face=up stand=50227,-60,52006
+> cdevtest use 50227 -60 52004 held=brewinandchewin:tankard face=up stand=50227,-60,52006
+> execute if block 50227 -60 52004 brewinandchewin:coaster[size=4] run say S2AL COASTER_4
+expect \] S2AL COASTER_4$
+> cdevtest use 50227 -60 52004 held=none face=up stand=50227,-60,52006
+expect verb=use main=brewinandchewin:tankard\*1
+> execute if block 50227 -60 52004 brewinandchewin:coaster[size=3] run say S2AL COASTER_3
+expect \] S2AL COASTER_3$
+> pbot spawn cst 50235.5 -60 52006.5 minecraft:overworld survival
+sleep 5
+> clear cst
+> effect clear cst
+> pbot pickup cst off
+> tp cst 50235.5 -60 52006.5 0 40
+> cdevtest use 50235 -61 52004 as=cst held=brewinandchewin:coaster face=up
+> tp cst 50241.5 -60 52006.5 90 40
+> cdevtest use 50239 -61 52006 as=cst held=brewinandchewin:coaster face=up
+> execute if block 50235 -60 52004 brewinandchewin:coaster[rotation=8] run say S2AL COASTER_ROT8
+expect \] S2AL COASTER_ROT8$
+> execute if block 50239 -60 52006 brewinandchewin:coaster[rotation=12] run say S2AL COASTER_ROT12
+expect \] S2AL COASTER_ROT12$
+> pbot remove cst
+# AL-34
+> setblock 50247 -60 52004 brewinandchewin:pizza
+> cdevtest break 50247 -60 52004 held=farmersdelight:iron_knife
+expect verb=break drops=\S*brewinandchewin:pizza_slice:8\b
+> fill 50224 -60 52000 50255 -58 52031 minecraft:air
+reject (\[cdevtest\] .*(done=0|error=)|Unknown (item|block|block type|entity)|does not (have property|accept)|Incorrect argument for command|Unknown or incomplete command|That position is not loaded|No player was found)
+
+## SQ-AL-19 | Wine still a wine: survival drink gives its effect and the empty bottle; creative keeps the bottle; sneak-place; Apple Cider not alcoholic
+@group A
+@commands bots drink a fresh Red Wine in survival and in creative; a sneaking bot places one; food reads of Red Wine and Farmer's Delight Apple Cider
+@pass survival: Slow Falling (Red Wine's effect) and Intoxication, the hand holds `vinery:wine_bottle`; creative: the hand still holds the wine; the sneak use places a `vinery:red_wine` block; Red Wine reads hunger 1, modifier 0, always edible, Intoxication; Apple Cider has no Intoxication
+@fails Vinery `DrinkBlockItem.finishUsingItem` (`eat()`, `convertStackAfterFinishUsing`), `WineEffects` (`vinery:red_wine|minecraft:slow_falling`), `global.alcohol` (alcohol_drinks.js) for the food values
+@jars creativebrewing creativedelight
+@code development/creativeBrewing/members/vinery/src/main/java/net/satisfy/vinery/core/item/DrinkBlockItem.java development/creativeBrewing/members/vinery/src/main/java/net/satisfy/vinery/core/effect
+@sources feature_writeup/alcohol.md
+@reviewed 2026-12-04
+@from AL-89
+pace 0.3
+> gamerule naturalRegeneration false
+> gamerule doMobSpawning false
+> gamerule doDaylightCycle false
+> time set noon
+> weather clear 1000000
+> forceload add 50256 52000 50287 52031
+sleep 1
+> pbot spawn wsa 50259.5 -60 52004.5 minecraft:overworld survival
+> pbot spawn wcr 50265.5 -60 52004.5 minecraft:overworld survival
+> pbot spawn wsn 50271.5 -60 52006.5 minecraft:overworld survival
+sleep 5
+> clear wsa
+> effect clear wsa
+> pbot pickup wsa off
+> clear wcr
+> effect clear wcr
+> pbot pickup wcr off
+> clear wsn
+> effect clear wsn
+> pbot pickup wsn off
+> pbot inv wsa set 0 vinery:red_wine 1
+> pbot inv wsa select 0
+> pbot eat wsa main
+sleep 4
+> cdevtest player wsa
+expect verb=player name=wsa .*main=vinery:wine_bottle\*1
+expect verb=player name=wsa effects=\S*minecraft:slow_falling:
+expect verb=player name=wsa effects=\S*brewinandchewin:intoxication:
+> gamemode creative wcr
+> pbot inv wcr set 0 vinery:red_wine 1
+> pbot inv wcr select 0
+> pbot eat wcr main
+sleep 4
+> cdevtest player wcr
+expect verb=player name=wcr .*main=vinery:red_wine\*1
+> pbot sneak wsn on
+> tp wsn 50271.5 -60 52006.5 180 40
+> cdevtest use 50271 -61 52004 as=wsn held=vinery:red_wine face=up
+> execute if block 50271 -60 52004 vinery:red_wine run say S2AL WINE_PLACED
+expect \] S2AL WINE_PLACED$
+> cdevtest food vinery:red_wine
+expect verb=food item=vinery:red_wine\S* food=true nutrition=1 modifier=0 .*always=true .*effects=\S*brewinandchewin:intoxication
+> cdevtest food farmersdelight:apple_cider
+expect verb=food item=farmersdelight:apple_cider\S* food=true
+reject verb=food item=farmersdelight:apple_cider.*brewinandchewin:intoxication
+> pbot remove wsa
+> pbot remove wcr
+> pbot remove wsn
+> fill 50256 -60 52000 50287 -58 52031 minecraft:air
+reject (\[cdevtest\] .*(done=0|error=)|Unknown (item|block|block type|entity)|does not (have property|accept)|Incorrect argument for command|Unknown or incomplete command|That position is not loaded|No player was found)
+
+## SQ-AL-20 | Keg heat from running machines: IE coke oven while it cooks, IE furnace heater while powered and heating, PneumaticCraft air compressor while burning
+@group A
+@commands a formed IE coke oven with coal, a powered furnace heater on a burning furnace, an air compressor with fuel; a Jerky keg within 2 blocks of each
+@pass FermentTime above 0 beside each machine while it runs; the idle half is SQ-AL-12
+@fails `BnCHeatSources.isActive` (`active` / `on`), IE setting `active` on the multiblock master only
+@jars creativebrewing creativecommon
+@code development/creativeBrewing/members/brewin/src/main/java/umpaz/brewinandchewin/common/utility/BnCHeatSources.java
+@sources feature_writeup/alcohol.md
+@reviewed 2026-12-04
+@from AL-74
+@draft the running state comes from the machines' block entities, so a block placed `active=true` / `on=true` is likely reset within a tick; the row needs a formed coke oven (27 coke bricks, hammer), a powered heater and a fuelled compressor, which no row has built yet. First runner: build them, or move the running half to a hand check
+
+## SQ-CBR-01 | Creative Brewing spot check: one keg batch finishes and pours a tankard
+@group A
+@commands the last ticks of a beer batch; a tankard on the keg
+@pass the tank holds beer, ingredients down by one; the tankard pours a beer and the tank drops to 750 mB
+@fails the Brewin' member of Creative Brewing (keg, fermenting, pouring); the press and aging halves of CBR-05 are the Vinery tests of alcohol_part_b.md (VB-), not repeated here
+@jars creativebrewing
+@code development/creativeBrewing/members/brewin/src/main/java/umpaz/brewinandchewin/common/block/entity/KegBlockEntity.java kubejs/data/creativebrewing/kubejs/brewinandchewin/alcohol.js
+@sources feature_writeup/creative_brewing.md
+@reviewed 2026-12-04
+@from CBR-05
+pace 0.3
+> gamerule doDaylightCycle false
+> time set noon
+> weather clear 1000000
+> forceload add 50288 52000 50319 52031
+sleep 1
+> setblock 50291 -60 52004 brewinandchewin:keg{FluidTank:{FluidName:"minecraft:water",Amount:1000},Inventory:{Size:9,Items:[{Slot:0,id:"minecraft:wheat",Count:3b},{Slot:1,id:"minecraft:dandelion",Count:3b},{Slot:2,id:"minecraft:brown_mushroom",Count:3b}]},FermentTime:9560}
+sleep 12
+> data get block 50291 -60 52004 FluidTank.FluidName
+expect 50291, -60, 52004 has the following block data: "brewinandchewin:beer"
+> data get block 50291 -60 52004 Inventory.Items[0].Count
+expect 50291, -60, 52004 has the following block data: 2b
+> cdevtest use 50291 -60 52004 held=brewinandchewin:tankard face=north stand=50291,-60,52006
+expect verb=use main=\S*brewinandchewin:beer
+> data get block 50291 -60 52004 FluidTank.Amount
+expect 50291, -60, 52004 has the following block data: 750$
+> fill 50288 -60 52000 50319 -58 52031 minecraft:air
+reject (\[cdevtest\] .*(done=0|error=)|Unknown (item|block|block type|entity)|does not (have property|accept)|Incorrect argument for command|Unknown or incomplete command|That position is not loaded|No player was found)
+
+## SQ-CBR-02 | Old world: kegs, coasters, aging barrels, presses and wine racks keep their blocks and contents across a restart
+@group A
+@commands a beer keg, a coaster with a tankard, a fermentation barrel, a wine press and a wine rack with a Red Wine; `save-all`, restart, read them back
+@pass every block is still there; the keg holds 1000 mB beer, the coaster a tankard, the rack a Red Wine; no missing-registry or unknown-block line for `vinery`, `foundation` or `brewinandchewin` in the new boot
+@fails the member registries of Creative Brewing (ids moved from the standalone jars), block entity save and load of the ports
+@jars creativebrewing
+@code development/creativeBrewing/members/brewin/src/main development/creativeBrewing/members/vinery/src/main/java/net/satisfy/vinery/core/registry/ObjectRegistry.java
+@sources feature_writeup/creative_brewing.md
+@reviewed 2026-12-04
+@from CBR-02
+pace 0.3
+> gamerule doDaylightCycle false
+> time set noon
+> weather clear 1000000
+> forceload add 50320 52000 50351 52031
+sleep 1
+> setblock 50323 -60 52004 brewinandchewin:keg{FluidTank:{FluidName:"brewinandchewin:beer",Amount:1000}}
+> setblock 50327 -60 52004 brewinandchewin:coaster
+> cdevtest use 50327 -60 52004 held=brewinandchewin:tankard face=up stand=50327,-60,52006
+> setblock 50331 -60 52004 vinery:fermentation_barrel
+> setblock 50335 -60 52004 vinery:wine_press
+> setblock 50339 -60 52004 vinery:oak_wine_rack_big
+> cdevtest use 50339 -60 52004 held=vinery:red_wine face=north stand=50339,-60,52006
+> data get block 50339 -60 52004
+expect 50339, -60, 52004 has the following block data: .*vinery:red_wine
+> save-all flush
+sleep 3
+restart 600
+> forceload add 50320 52000 50351 52031
+sleep 5
+> execute if block 50323 -60 52004 brewinandchewin:keg if block 50327 -60 52004 brewinandchewin:coaster if block 50331 -60 52004 vinery:fermentation_barrel if block 50335 -60 52004 vinery:wine_press if block 50339 -60 52004 vinery:oak_wine_rack_big run say S2CBR BLOCKS_KEPT
+expect \] S2CBR BLOCKS_KEPT$
+> data get block 50323 -60 52004 FluidTank
+expect 50323, -60, 52004 has the following block data: \{FluidName: "brewinandchewin:beer", Amount: 1000\}
+> data get block 50327 -60 52004
+expect 50327, -60, 52004 has the following block data: .*brewinandchewin:tankard
+> data get block 50339 -60 52004
+expect 50339, -60, 52004 has the following block data: .*vinery:red_wine
+reject (Missing registry|[Uu]nknown block|Skipping BlockEntity).*(vinery|foundation|brewinandchewin)
+> fill 50320 -60 52000 50351 -58 52031 minecraft:air
+reject (\[cdevtest\] .*(done=0|error=)|Unknown (item|block|block type|entity)|does not (have property|accept)|Incorrect argument for command|Unknown or incomplete command|That position is not loaded|No player was found)

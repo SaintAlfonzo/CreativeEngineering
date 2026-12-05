@@ -1,0 +1,156 @@
+# Scratch run r1205, row writer S2 (2026-12-04): vine shearing, server halves (feature_writeup/vine_shearing.md VS-02, VS-06
+# to VS-09, VS-11). The r1031 rows SQ-VS-01 to -08 lived on one shared world; these stand alone. WTHIT lines and sounds
+# stay client checks. One group A boot; each row has its own 32 x 32 area at z 52032. Map: perf/runs/r1205w/S2_map.csv.
+
+@@section 1
+@@title S2 vine shearing, server halves (r1205)
+@@date 2026-12-04
+@@jars creativecompat creativebrewing
+@@sources feature_writeup/vine_shearing.md
+@@code development/creativeCompat/src/main/java/com/SaintAlfonzo/creativecompat/block/VineShearing.java development/creativeCompat/src/main/java/com/SaintAlfonzo/creativecompat/mixin/VineBlockShearMixin.java development/creativeBrewing/members/vinery/src/main/java/net/satisfy/vinery/core/block/GrapeVineBlock.java
+
+## SQ-VS-09 | A sheared flower vine does not spread; an unsheared one does
+@group A
+@commands a sheared `floralench:poppy_vine[fertile=false]` and an unsheared `floralench:allium_vine` on a stone wall; `/cdevtest randomtick` 200 rounds over both
+@pass the poppy vine is still 1 block; the allium vine is 2 or more (VS-02)
+@fails poppy grew: `VineBlockShearMixin` randomTick cancel for `fertile=false`; allium did not grow: 200 rounds too few (rerun with more) or vine spreading blocked
+@reviewed 2026-12-04
+@from VS-02
+pace 0.3
+> forceload add 60000 52032 60031 52063
+sleep 1
+> fill 60002 -60 52040 60014 -53 52040 minecraft:stone
+> setblock 60004 -55 52039 floralench:poppy_vine[south=true,fertile=false]
+> setblock 60011 -55 52039 floralench:allium_vine[south=true]
+> cdevtest randomtick 60001 -60 52036 60015 -50 52039 200
+expect verb=randomtick .*changed=[1-9]
+> cdevtest count 60001 -60 52036 60015 -50 52039 floralench:poppy_vine
+> cdevtest count 60001 -60 52036 60015 -50 52039 floralench:allium_vine
+expect verb=count block=floralench:poppy_vine n=1\b
+expect verb=count block=floralench:allium_vine n=([2-9]|\d\d+)\b
+> execute if block 60004 -55 52039 floralench:poppy_vine[fertile=false] run say VS09 STILL_SHEARED
+expect \] VS09 STILL_SHEARED\s*$
+> fill 60001 -60 52036 60015 -50 52040 minecraft:air
+reject (\[cdevtest\] .*(done=0|error=)|Unknown (item|block|block type|entity)|Incorrect argument for command|Unknown or incomplete command|That position is not loaded|No player was found)
+
+## SQ-VS-10 | Shears cap twisting vine and kelp tips; bone meal still grows them
+@group A
+@commands `/cdevtest use` with shears on a `twisting_vines[age=0]` tip and an underwater `kelp[age=0]` tip; `/cdevtest randomtick` 100; then bone meal on each
+@pass both tips at age 25 after the shears; no growth after the random ticks; bone meal adds blocks and the new top tip is age 25 (VS-06)
+@fails tip not capped: `VineShearing.onRightClickBlock` growing-plant branch; capped tip grew: vanilla max-age tick; bone meal refused: not ours (vanilla)
+@reviewed 2026-12-04
+@from VS-06
+pace 0.3
+> forceload add 60032 52032 60063 52063
+sleep 1
+> setblock 60036 -60 52036 minecraft:twisting_vines[age=0]
+> cdevtest use 60036 -60 52036 held=minecraft:shears face=up
+> execute if block 60036 -60 52036 minecraft:twisting_vines[age=25] run say VS10 TWIST_CAPPED
+expect \] VS10 TWIST_CAPPED\s*$
+> fill 60042 -61 52034 60046 -55 52038 minecraft:glass hollow
+> fill 60043 -60 52035 60045 -56 52037 minecraft:water
+> setblock 60044 -60 52036 minecraft:kelp[age=0]
+> cdevtest use 60044 -60 52036 held=minecraft:shears face=up
+> execute if block 60044 -60 52036 minecraft:kelp[age=25] run say VS10 KELP_CAPPED
+expect \] VS10 KELP_CAPPED\s*$
+> cdevtest randomtick 60034 -60 52034 60046 -55 52038 100 nofluids
+> execute if block 60036 -59 52036 minecraft:air if block 60044 -59 52036 minecraft:water run say VS10 NO_GROWTH
+expect \] VS10 NO_GROWTH\s*$
+> cdevtest use 60036 -60 52036 held=minecraft:bone_meal face=up
+> cdevtest use 60044 -60 52036 held=minecraft:bone_meal face=up
+> execute if block 60036 -59 52036 minecraft:twisting_vines run say VS10 TWIST_BONEMEAL
+> execute if block 60044 -59 52036 minecraft:kelp run say VS10 KELP_BONEMEAL
+expect \] VS10 TWIST_BONEMEAL\s*$
+expect \] VS10 KELP_BONEMEAL\s*$
+> cdevtest ages 60034 -60 52034 60038 -50 52038 minecraft:twisting_vines prop=age
+expect verb=ages block=minecraft:twisting_vines prop=age n=1 mean=25\.000\b
+look the kelp's new top tip is checked by hand (kelp under water); the twisting line is the counted one
+> fill 60034 -61 52034 60046 -50 52038 minecraft:air
+> fill 60034 -61 52034 60046 -61 52038 minecraft:grass_block
+reject (\[cdevtest\] .*(done=0|error=)|Unknown (item|block|block type|entity)|Incorrect argument for command|Unknown or incomplete command|That position is not loaded|No player was found)
+
+## SQ-VS-11 | Cave vine with berries: shears pick the berries first, then cap the tip
+@group A
+@commands a `cave_vines[age=0,berries=true]` tip under a stone ceiling; shears twice
+@pass after the first use: `berries=false`, age still 0, glow berries dropped; after the second: age 25 (VS-07)
+@fails capped at once: the berry skip in `VineShearing` (`CaveVines.hasGlowBerries`); no berries: vanilla pick did not run
+@reviewed 2026-12-04
+@from VS-07
+pace 0.3
+> forceload add 60064 52032 60095 52063
+sleep 1
+> setblock 60068 -55 52036 minecraft:stone
+> setblock 60068 -56 52036 minecraft:cave_vines[age=0,berries=true]
+> cdevtest use 60068 -56 52036 held=minecraft:shears face=down stand=60068,-61,52036
+> execute if block 60068 -56 52036 minecraft:cave_vines[age=0,berries=false] run say VS11 PICKED
+expect \] VS11 PICKED\s*$
+> cdevtest items 60068 -56 52036 4
+expect verb=items .*minecraft:glow_berries
+> cdevtest use 60068 -56 52036 held=minecraft:shears face=down stand=60068,-61,52036
+> execute if block 60068 -56 52036 minecraft:cave_vines[age=25] run say VS11 CAPPED
+expect \] VS11 CAPPED\s*$
+> fill 60068 -56 52036 60068 -55 52036 minecraft:air
+reject (\[cdevtest\] .*(done=0|error=)|Unknown (item|block|block type|entity)|Incorrect argument for command|Unknown or incomplete command|That position is not loaded|No player was found)
+
+## SQ-VS-12 | Vanilla vine: shears give Quark's cut vine, no fertile state
+@group A
+@commands a `minecraft:vine[south=true]` on a stone wall; shears
+@pass the block is `quark:cut_vine`; its state line has no `fertile` (VS-08)
+@fails a `fertile` state on vanilla's vine: `VineShearing.addsFertile` excludes `VineBlock.class`; no cut vine: Quark's Shear Vines off
+@reviewed 2026-12-04
+@from VS-08
+pace 0.3
+> forceload add 60096 52032 60127 52063
+sleep 1
+> fill 60099 -60 52040 60101 -55 52040 minecraft:stone
+> setblock 60100 -56 52039 minecraft:vine[south=true]
+> cdevtest use 60100 -56 52039 held=minecraft:shears face=north stand=60100,-61,52037
+> cdevtest state 60100 -56 52039
+expect verb=state pos=60100,-56,52039 state="?quark:cut_vine
+reject verb=state pos=60100,-56,52039 .*fertile=
+> fill 60099 -60 52039 60101 -55 52040 minecraft:air
+reject (\[cdevtest\] .*(done=0|error=)|Unknown (item|block|block type|entity)|Incorrect argument for command|Unknown or incomplete command|That position is not loaded|No player was found)
+
+## SQ-VS-13 | Jungle grape vine and ivy keep their own shears handling
+@group A
+@commands a `vinery:jungle_grape_bush_red[age=1,north=true]` and an `immersive_weathering:ivy[north=true]` on a stone wall; shears on each
+@pass the grape vine is `sterilized=true` and has no `fertile` state; the ivy is at age 10 (VS-09 server half; the WTHIT lines "Sheared, stops growing" and "Stopped growing" are client)
+@fails `fertile` on the grape vine or ivy: `VineShearing` own-handling list; not sterilized: `GrapeVineBlock.useItemOn` (port)
+@reviewed 2026-12-04
+@from VS-09
+pace 0.3
+> forceload add 60128 52032 60159 52063
+sleep 1
+> fill 60130 -60 52035 60140 -56 52035 minecraft:stone
+> setblock 60132 -58 52036 vinery:jungle_grape_bush_red[age=1,north=true]
+> setblock 60136 -58 52036 immersive_weathering:ivy[north=true]
+> cdevtest use 60132 -58 52036 held=minecraft:shears face=south stand=60132,-61,52038
+> cdevtest use 60136 -58 52036 held=minecraft:shears face=south stand=60136,-61,52038
+> cdevtest state 60132 -58 52036
+> cdevtest state 60136 -58 52036
+expect verb=state pos=60132,-58,52036 state="?vinery:jungle_grape_bush_red\[.*sterilized[=]true
+reject verb=state pos=60132,-58,52036 .*fertile=
+expect verb=state pos=60136,-58,52036 state="?immersive_weathering:ivy\[age=10\b
+> fill 60130 -60 52035 60140 -56 52036 minecraft:air
+reject (\[cdevtest\] .*(done=0|error=)|Unknown (item|block|block type|entity)|Incorrect argument for command|Unknown or incomplete command|That position is not loaded|No player was found)
+
+## SQ-VS-14 | A sheared flower vine broken with shears and placed again grows again
+@group A
+@commands a `floralench:poppy_vine[south=true,fertile=false]`; `/cdevtest break` with shears; place the dropped vine on the wall again
+@pass the break drops one `floralench:poppy_vine`; the placed vine is `fertile=true` (VS-11)
+@fails no drop: shears harvest of the floral vine; placed sheared: `FERTILE` not the default state
+@reviewed 2026-12-04
+@from VS-11
+pace 0.3
+> forceload add 60160 52032 60191 52063
+sleep 1
+> fill 60163 -60 52040 60165 -55 52040 minecraft:stone
+> setblock 60164 -56 52039 floralench:poppy_vine[south=true,fertile=false]
+> cdevtest break 60164 -56 52039 held=minecraft:shears
+expect verb=break who=\S+ broken=true
+expect verb=break drops=.*floralench:poppy_vine:1\b
+> cdevtest use 60164 -56 52040 held=floralench:poppy_vine face=north stand=60164,-61,52037
+> execute if block 60164 -56 52039 floralench:poppy_vine[fertile=true] run say VS14 PLACED_FERTILE
+expect \] VS14 PLACED_FERTILE\s*$
+> fill 60163 -60 52039 60165 -55 52040 minecraft:air
+reject (\[cdevtest\] .*(done=0|error=)|Unknown (item|block|block type|entity)|Incorrect argument for command|Unknown or incomplete command|That position is not loaded|No player was found)

@@ -1,0 +1,698 @@
+# Scratch run r1205, row writer S2 (fork G4): Fungi Delight and food-family tests that had no batch row (2026-12-04).
+# One group A boot; each row has its own 32 x 32 block area in x 56000 to 56383, z 52000 to 52031, and its own bots.
+# perf/runs/r1205w/S2_map.csv maps test ids to rows.
+
+@@section 1
+@@title S2 Fungi Delight and food families (r1205)
+@@date 2026-12-04
+@@reviewed 2026-12-04
+@@jars creativecommon creativedelight
+@@sources feature_writeup/fungi_delight.md feature_writeup/food_families.md
+@@code development/creativeDelight/members/fungi development/creativeDelight/src/main/java/com/SaintAlfonzo/creativedelight/compat kubejs/data/creativedelight/kubejs
+@@prep difficulty=normal spawn-monsters=true spawn-animals=true spawn-npcs=true
+
+## SQ-FGD-16 | Fungi Delight registry: 32 items, the blocks, 2 cows, 2 effects, 3 potions; no Fungi error at boot
+@group A
+@commands `cdevtest reg item|block|entity|effect|potion ^fungidelight:`; boot log
+@pass items n=32, blocks n=16 (16 in ModBlocks; the writeup says 17: record which), entities n=2, effects n=2 (burrowing, weak_stomach), potions n=3; no ERROR or FATAL line naming fungidelight (FGD-01)
+@fails the port's registries (`common/registry/ModItems.java`, `ModBlocks.java`, `ModEntities.java`) or a nested-jar load problem in Creative Delight
+@jars creativedelight
+@sources feature_writeup/fungi_delight.md
+@code development/creativeDelight/members/fungi/src/main/java/net/mehdinoui/fungidelight/common/registry
+@reviewed 2026-12-04
+@from FGD-01
+pace 0.3
+bootreject ^(?!.*Error parsing recipe ).*/(ERROR|FATAL)\].*fungidelight
+> cdevtest reg item ^fungidelight:
+> cdevtest reg block ^fungidelight:
+> cdevtest reg entity ^fungidelight:
+> cdevtest reg effect ^fungidelight:
+> cdevtest reg potion ^fungidelight:
+sleep 1
+expect verb=reg kind=item regex=\S+ n=32\b
+expect verb=reg kind=block regex=\S+ n=1[67]\b
+expect verb=reg kind=entity regex=\S+ n=2\b
+expect verb=reg kind=effect regex=\S+ n=2\b
+expect verb=reg kind=potion regex=\S+ n=3\b
+look the block count line: 16 (code) or 17 (writeup FGD-01); a 17th block names what it is
+reject (\[cdevtest\] .*(done=0|error=)|Unknown or incomplete command|Incorrect argument for command)
+
+## SQ-FGD-17 | Bone meal on an inky cap and a morel in the dark grows the huge forms; the inky cap gets its veil
+@group A
+@commands two closed stone boxes (dark inside) with a dirt floor cell; an inky cap and a morel on it; a fake player uses bone meal on each up to 15 times; `cdevtest count` stems, caps and veil in each box
+@pass light_sky=0 and light_block=0 at both mushrooms before; inky box: 5 to 7 inky cap stems, cap blocks and edges, veil blocks present; morel box: morel stem and cap blocks present (FGD-04)
+@fails `InkyCapMushroomBlock` / `MorelMushroomBlock` (huge feature supplier `HugeMushroomFeatures`), `HugeInkyCapFeature` / `HugeMorelFeature` `isValidSpace`, configured features `huge_inky_cap_mushroom` / `huge_morel_mushroom`
+@jars creativedelight
+@sources feature_writeup/fungi_delight.md
+@code development/creativeDelight/members/fungi/src/main/java/net/mehdinoui/fungidelight/common/block/mushrooms development/creativeDelight/members/fungi/src/main/java/net/mehdinoui/fungidelight/common/world/feature development/creativeDelight/members/fungi/src/main/resources/data/fungidelight/worldgen/configured_feature
+@reviewed 2026-12-04
+@odds 0.4 15
+@from FGD-04
+pace 0.3
+> gamerule doMobSpawning false
+> gamerule doDaylightCycle false
+> time set noon
+> weather clear 1000000
+> forceload add 56000 52000 56031 52031
+sleep 1
+> fill 56001 -61 52001 56011 -48 52011 minecraft:stone hollow
+> fill 56016 -61 52001 56026 -48 52011 minecraft:stone hollow
+> setblock 56006 -61 52006 minecraft:dirt
+> setblock 56021 -61 52006 minecraft:dirt
+> setblock 56006 -60 52006 fungidelight:inky_cap_mushroom
+> setblock 56021 -60 52006 fungidelight:morel_mushroom
+sleep 2
+> cdevtest state 56006 -60 52006
+> cdevtest state 56021 -60 52006
+expect verb=state pos=56006,-60,52006 state=fungidelight:inky_cap_mushroom .*light_block=0 light_sky=0\b
+expect verb=state pos=56021,-60,52006 state=fungidelight:morel_mushroom .*light_block=0 light_sky=0\b
+> cdevtest use 56006 -60 52006 held=minecraft:bone_meal face=up stand=56003,-60,52003
+> cdevtest use 56006 -60 52006 held=minecraft:bone_meal face=up stand=56003,-60,52003
+> cdevtest use 56006 -60 52006 held=minecraft:bone_meal face=up stand=56003,-60,52003
+> cdevtest use 56006 -60 52006 held=minecraft:bone_meal face=up stand=56003,-60,52003
+> cdevtest use 56006 -60 52006 held=minecraft:bone_meal face=up stand=56003,-60,52003
+> cdevtest use 56006 -60 52006 held=minecraft:bone_meal face=up stand=56003,-60,52003
+> cdevtest use 56006 -60 52006 held=minecraft:bone_meal face=up stand=56003,-60,52003
+> cdevtest use 56006 -60 52006 held=minecraft:bone_meal face=up stand=56003,-60,52003
+> cdevtest use 56006 -60 52006 held=minecraft:bone_meal face=up stand=56003,-60,52003
+> cdevtest use 56006 -60 52006 held=minecraft:bone_meal face=up stand=56003,-60,52003
+> cdevtest use 56006 -60 52006 held=minecraft:bone_meal face=up stand=56003,-60,52003
+> cdevtest use 56006 -60 52006 held=minecraft:bone_meal face=up stand=56003,-60,52003
+> cdevtest use 56006 -60 52006 held=minecraft:bone_meal face=up stand=56003,-60,52003
+> cdevtest use 56006 -60 52006 held=minecraft:bone_meal face=up stand=56003,-60,52003
+> cdevtest use 56006 -60 52006 held=minecraft:bone_meal face=up stand=56003,-60,52003
+> cdevtest use 56021 -60 52006 held=minecraft:bone_meal face=up stand=56018,-60,52003
+> cdevtest use 56021 -60 52006 held=minecraft:bone_meal face=up stand=56018,-60,52003
+> cdevtest use 56021 -60 52006 held=minecraft:bone_meal face=up stand=56018,-60,52003
+> cdevtest use 56021 -60 52006 held=minecraft:bone_meal face=up stand=56018,-60,52003
+> cdevtest use 56021 -60 52006 held=minecraft:bone_meal face=up stand=56018,-60,52003
+> cdevtest use 56021 -60 52006 held=minecraft:bone_meal face=up stand=56018,-60,52003
+> cdevtest use 56021 -60 52006 held=minecraft:bone_meal face=up stand=56018,-60,52003
+> cdevtest use 56021 -60 52006 held=minecraft:bone_meal face=up stand=56018,-60,52003
+> cdevtest use 56021 -60 52006 held=minecraft:bone_meal face=up stand=56018,-60,52003
+> cdevtest use 56021 -60 52006 held=minecraft:bone_meal face=up stand=56018,-60,52003
+> cdevtest use 56021 -60 52006 held=minecraft:bone_meal face=up stand=56018,-60,52003
+> cdevtest use 56021 -60 52006 held=minecraft:bone_meal face=up stand=56018,-60,52003
+> cdevtest use 56021 -60 52006 held=minecraft:bone_meal face=up stand=56018,-60,52003
+> cdevtest use 56021 -60 52006 held=minecraft:bone_meal face=up stand=56018,-60,52003
+> cdevtest use 56021 -60 52006 held=minecraft:bone_meal face=up stand=56018,-60,52003
+sleep 1
+> cdevtest count 56002 -60 52002 56010 -49 52010 fungidelight:inky_cap_mushroom_stem
+> cdevtest count 56002 -60 52002 56010 -49 52010 fungidelight:inky_cap_mushroom_block
+> cdevtest count 56002 -60 52002 56010 -49 52010 fungidelight:inky_cap_mushroom_edge
+> cdevtest count 56002 -60 52002 56010 -49 52010 fungidelight:inky_goo_veil
+> cdevtest count 56017 -60 52002 56025 -49 52010 fungidelight:morel_mushroom_stem
+> cdevtest count 56017 -60 52002 56025 -49 52010 fungidelight:morel_mushroom_block
+expect verb=count block=fungidelight:inky_cap_mushroom_stem n=[5-7]\b
+expect verb=count block=fungidelight:inky_cap_mushroom_block n=[1-9]
+expect verb=count block=fungidelight:inky_cap_mushroom_edge n=[1-9]
+expect verb=count block=fungidelight:inky_goo_veil n=[1-9]
+expect verb=count block=fungidelight:morel_mushroom_stem n=[1-9]
+expect verb=count block=fungidelight:morel_mushroom_block n=[1-9]
+> fill 56000 -61 52000 56031 -48 52031 minecraft:air
+> fill 56000 -61 52000 56031 -61 52031 minecraft:grass_block
+reject (\[cdevtest\] .*(done=0|error=)|Unknown (item|block|block type|entity)|Incorrect argument for command|Unknown or incomplete command|That position is not loaded|No player was found)
+
+## SQ-FGD-18 | An inky cap and a morel on rich soil become colonies; colonies and an inky cap on the cutting board
+@group A
+@commands inky cap and morel on rich soil, `cdevtest randomtick` on each cell (40 rounds); a cutting board takes an inky cap colony, a morel colony and an inky cap from a fake player, then a knife each; `cdevtest items` reads each cut
+@pass both cells are colonies; inky cap colony -> 5 inky caps, morel colony -> 5 morels, inky cap -> 1 cleaned cap and 1 to 2 ink sacs (FGD-05, FGD-06)
+@fails `InkyCapMushroomBlock.randomTick` / `MorelMushroomBlock.randomTick` (FD tag `mushroom_colony_growable_on`); cutting recipes `data/fungidelight/recipes/cutting/` (knife tag `forge:tools/knives`)
+@jars creativedelight
+@sources feature_writeup/fungi_delight.md
+@code development/creativeDelight/members/fungi/src/main/java/net/mehdinoui/fungidelight/common/block/mushrooms development/creativeDelight/members/fungi/src/main/resources/data/fungidelight/recipes/cutting
+@reviewed 2026-12-04
+@odds 0.25 40
+@from FGD-05 FGD-06
+pace 0.3
+> gamerule doMobSpawning false
+> gamerule doDaylightCycle false
+> time set noon
+> weather clear 1000000
+> forceload add 56032 52000 56063 52031
+sleep 1
+# FGD-05
+> setblock 56036 -61 52006 farmersdelight:rich_soil
+> setblock 56040 -61 52006 farmersdelight:rich_soil
+> setblock 56036 -60 52006 fungidelight:inky_cap_mushroom
+> setblock 56040 -60 52006 fungidelight:morel_mushroom
+> cdevtest randomtick 56036 -60 52006 56036 -60 52006 40 nofluids
+> cdevtest randomtick 56040 -60 52006 56040 -60 52006 40 nofluids
+> execute if block 56036 -60 52006 fungidelight:inky_cap_mushroom_colony run say S2F FGD05INKY
+> execute if block 56040 -60 52006 fungidelight:morel_mushroom_colony run say S2F FGD05MOREL
+expect \] S2F FGD05INKY\s*$
+expect \] S2F FGD05MOREL\s*$
+# FGD-06 inky cap colony
+> setblock 56046 -60 52006 farmersdelight:cutting_board
+> cdevtest use 56046 -60 52006 held=fungidelight:inky_cap_mushroom_colony face=up stand=56046,-60,52009
+> cdevtest use 56046 -60 52006 held=farmersdelight:iron_knife face=up stand=56046,-60,52009
+sleep 1
+> cdevtest items 56046 -60 52006 2
+expect verb=items items=\S*fungidelight:inky_cap_mushroom:5\b
+# FGD-06 morel colony
+> setblock 56051 -60 52006 farmersdelight:cutting_board
+> cdevtest use 56051 -60 52006 held=fungidelight:morel_mushroom_colony face=up stand=56051,-60,52009
+> cdevtest use 56051 -60 52006 held=farmersdelight:iron_knife face=up stand=56051,-60,52009
+sleep 1
+> cdevtest items 56051 -60 52006 2
+expect verb=items items=\S*fungidelight:morel_mushroom:5\b
+# FGD-06 inky cap -> cleaned cap and ink sacs
+> setblock 56056 -60 52006 farmersdelight:cutting_board
+> cdevtest use 56056 -60 52006 held=fungidelight:inky_cap_mushroom face=up stand=56056,-60,52009
+> cdevtest use 56056 -60 52006 held=farmersdelight:iron_knife face=up stand=56056,-60,52009
+sleep 1
+> cdevtest items 56056 -60 52006 2
+expect verb=items items=\S*fungidelight:cleaned_cap:1\b
+expect verb=items items=\S*minecraft:ink_sac:[12]\b
+> fill 56032 -60 52000 56063 -60 52031 minecraft:air
+> fill 56032 -61 52000 56063 -61 52031 minecraft:grass_block
+reject (\[cdevtest\] .*(done=0|error=)|Unknown (item|block|block type|entity)|Incorrect argument for command|Unknown or incomplete command|That position is not loaded|No player was found)
+
+## SQ-FGD-19 | Truffle dirt drops 1 to 2 truffles, more with Fortune III, itself with Silk Touch
+@group A
+@commands `cdevtest loot` of a placed truffle dirt, 100 rolls each with an iron shovel, a Fortune III iron shovel and a Silk Touch iron shovel (the worldgen half of the test, truffle dirt under rooted dirt in dark and cold forests, is FGD-32's census)
+@pass plain 120 to 179 truffles (mean 150); Fortune III 250 to 349 (mean 300); Silk Touch 100 truffle dirt and no truffle (FGD-07)
+@fails loot table `data/fungidelight/loot_tables/blocks/truffle_dirt.json` (set_count 1 to 2, uniform_bonus_count Fortune, silk alternative)
+@jars creativedelight
+@sources feature_writeup/fungi_delight.md
+@code development/creativeDelight/members/fungi/src/main/resources/data/fungidelight/loot_tables
+@reviewed 2026-12-04
+@from FGD-07
+pace 0.3
+> forceload add 56064 52000 56095 52031
+sleep 1
+> setblock 56068 -61 52006 fungidelight:truffle_dirt
+> cdevtest loot 56068 -61 52006 tool=minecraft:iron_shovel rolls=100
+expect verb=loot state=fungidelight:truffle_dirt tool=minecraft:iron_shovel\S* rolls=100 drops=\S*fungidelight:truffle:1[2-7]\d\b
+> cdevtest loot 56068 -61 52006 tool=minecraft:iron_shovel{Enchantments:[{id:'minecraft:fortune',lvl:3s}]} rolls=100
+expect verb=loot state=fungidelight:truffle_dirt tool=minecraft:iron_shovel\S*fortune\S* rolls=100 drops=\S*fungidelight:truffle:(2[5-9]\d|3[0-4]\d)\b
+> cdevtest loot 56068 -61 52006 tool=minecraft:iron_shovel{Enchantments:[{id:'minecraft:silk_touch',lvl:1s}]} rolls=100
+expect verb=loot state=fungidelight:truffle_dirt tool=minecraft:iron_shovel\S*silk_touch\S* rolls=100 drops=fungidelight:truffle_dirt:100$
+> setblock 56068 -61 52006 minecraft:grass_block
+reject (\[cdevtest\] .*(done=0|error=)|Unknown (item|block|block type|entity)|Incorrect argument for command|Unknown or incomplete command|That position is not loaded)
+
+## SQ-FGD-20 | A tamed wolf fed a truffle walks to buried truffle dirt and stays at it; the truffle is kept
+@group A
+@commands truffle dirt in the floor 9 blocks from a tamed wolf (any owner id); a bot holding one truffle interacts with the wolf; read the wolf's ForgeData; `cdevtest tickwarp 300`; `cdevtest entities` at the truffle dirt
+@pass the interact answers SUCCESS or CONSUME with the truffle still held (1); the wolf carries `fungidelight.dog_hunting_timer`; after 300 ticks the wolf stands within 2 blocks of the spot above the truffle dirt; the truffle dirt is still there (FGD-08). LOOK (client, CQ): the bark and scratch particles
+@fails `ModEntitiesEvents.onDogInteract` (`fungidelight:truffles` tag), `DogTruffleHuntGoal` (12 x 4 search, goal 6 added on join)
+@jars creativedelight
+@sources feature_writeup/fungi_delight.md
+@code development/creativeDelight/members/fungi/src/main/java/net/mehdinoui/fungidelight/common/event/ModEntitiesEvents.java development/creativeDelight/members/fungi/src/main/java/net/mehdinoui/fungidelight/common/entity/ai/wolf/DogTruffleHuntGoal.java
+@reviewed 2026-12-04
+@from FGD-08
+pace 0.3
+> gamerule doMobSpawning false
+> gamerule doDaylightCycle false
+> time set noon
+> weather clear 1000000
+> forceload add 56096 52000 56127 52031
+sleep 1
+> setblock 56108 -61 52008 fungidelight:truffle_dirt
+> pbot spawn fg20 56101.5 -60 52018.5 minecraft:overworld survival
+sleep 5
+> clear fg20
+> effect clear fg20
+> pbot pickup fg20 off
+> summon minecraft:wolf 56101.5 -60 52016.5 {Owner:[I;1,2,3,4],Sitting:0b,PersistenceRequired:1b,Tags:["fg20w"]}
+sleep 1
+> pbot inv fg20 clear
+> pbot inv fg20 set 0 fungidelight:truffle 1
+> pbot inv fg20 select 0
+> pbot interact fg20 @e[type=minecraft:wolf,tag=fg20w,limit=1]
+expect verb=pbot\.interact bot=fg20 target=minecraft:wolf hand=main held_before=fungidelight:truffle\*1 result=(SUCCESS|CONSUME) held_after=fungidelight:truffle\*1\b
+> data get entity @e[type=minecraft:wolf,tag=fg20w,limit=1] ForgeData
+expect has the following entity data: .*dog_hunting_timer
+> tp fg20 56120.5 -60 52028.5
+> cdevtest tickwarp 300
+waitlog verb=tickwarp .*end=done 300
+> cdevtest entities 56108 -60 52008 2 type=minecraft:wolf
+expect verb=entities n=1 by_type=minecraft:wolf:1\b
+> execute if block 56108 -61 52008 fungidelight:truffle_dirt run say S2F FGD08DIRT
+expect \] S2F FGD08DIRT\s*$
+> pbot remove fg20
+> kill @e[type=minecraft:wolf,tag=fg20w]
+> setblock 56108 -61 52008 minecraft:grass_block
+reject (\[cdevtest\] .*(done=0|error=)|Unknown (item|block|block type|entity)|Incorrect argument for command|Unknown or incomplete command|That position is not loaded|No player was found)
+
+## SQ-FGD-21 | Pigs dig podzol: loot or truffles pop, the block turns to coarse dirt; no loot parameter error
+@group A
+@commands a barrier pen with an 11 x 11 podzol floor and 12 adult pigs; `gamerule mobGriefing true`; `cdevtest tickwarp 16000`; count coarse dirt in the floor; `cdevtest items` over the pen
+@pass coarse dirt n of 1 or more in the podzol floor; item entities in the pen hold at least one of truffle, stick, bone meal, clay ball (the digging table); no "Parameters not allowed" line (FGD-09; the griefing-off case is FGD-33)
+@fails `TruffleDiggingGoal` (chance 2.5e-4, Forge mob griefing event, `fungidelight:pig_can_dig_up`), loot table `fungidelight:gameplay/pig_digging` (CHEST param set)
+@jars creativedelight
+@sources feature_writeup/fungi_delight.md
+@code development/creativeDelight/members/fungi/src/main/java/net/mehdinoui/fungidelight/common/entity/ai development/creativeDelight/members/fungi/src/main/resources/data/fungidelight/loot_tables
+@reviewed 2026-12-04
+@odds 0.00025 96000
+@from FGD-09
+pace 0.3
+> gamerule doMobSpawning false
+> gamerule doDaylightCycle false
+> gamerule mobGriefing true
+> time set noon
+> weather clear 1000000
+> forceload add 56128 52000 56159 52031
+sleep 1
+> fill 56131 -61 52003 56141 -61 52013 minecraft:podzol
+> fill 56130 -60 52002 56142 -59 52002 minecraft:barrier
+> fill 56130 -60 52014 56142 -59 52014 minecraft:barrier
+> fill 56130 -60 52002 56130 -59 52014 minecraft:barrier
+> fill 56142 -60 52002 56142 -59 52014 minecraft:barrier
+> summon minecraft:pig 56132.5 -60 52004.5 {PersistenceRequired:1b,Tags:["fg21p"]}
+> summon minecraft:pig 56135.5 -60 52004.5 {PersistenceRequired:1b,Tags:["fg21p"]}
+> summon minecraft:pig 56138.5 -60 52004.5 {PersistenceRequired:1b,Tags:["fg21p"]}
+> summon minecraft:pig 56140.5 -60 52004.5 {PersistenceRequired:1b,Tags:["fg21p"]}
+> summon minecraft:pig 56132.5 -60 52008.5 {PersistenceRequired:1b,Tags:["fg21p"]}
+> summon minecraft:pig 56135.5 -60 52008.5 {PersistenceRequired:1b,Tags:["fg21p"]}
+> summon minecraft:pig 56138.5 -60 52008.5 {PersistenceRequired:1b,Tags:["fg21p"]}
+> summon minecraft:pig 56140.5 -60 52008.5 {PersistenceRequired:1b,Tags:["fg21p"]}
+> summon minecraft:pig 56132.5 -60 52012.5 {PersistenceRequired:1b,Tags:["fg21p"]}
+> summon minecraft:pig 56135.5 -60 52012.5 {PersistenceRequired:1b,Tags:["fg21p"]}
+> summon minecraft:pig 56138.5 -60 52012.5 {PersistenceRequired:1b,Tags:["fg21p"]}
+> summon minecraft:pig 56140.5 -60 52012.5 {PersistenceRequired:1b,Tags:["fg21p"]}
+sleep 2
+> cdevtest entities 56136 -60 52008 9 type=minecraft:pig
+expect verb=entities n=12 by_type=minecraft:pig:12\b
+> cdevtest tickwarp 16000
+waitlog verb=tickwarp .*end=done 900
+> cdevtest count 56131 -61 52003 56141 -61 52013 minecraft:coarse_dirt
+expect verb=count block=minecraft:coarse_dirt n=[1-9]
+> cdevtest items 56136 -60 52008 9
+expect verb=items items=\S*(fungidelight:truffle|minecraft:stick|minecraft:bone_meal|minecraft:clay_ball):
+reject Parameters not allowed
+> kill @e[type=minecraft:pig,tag=fg21p]
+> fill 56130 -61 52002 56142 -59 52014 minecraft:air
+> fill 56130 -61 52002 56142 -61 52014 minecraft:grass_block
+reject (\[cdevtest\] .*(done=0|error=)|Unknown (item|block|block type|entity)|Incorrect argument for command|Unknown or incomplete command|That position is not loaded|No player was found)
+
+## SQ-FGD-22 | 10 pig pairs bred with truffles: extra piglets in about half the litters
+@group A
+@commands 20 adult pigs in a barrier pen; a bot outside holding 64 truffles interacts with each pig not in love; `cdevtest tickwarp 600`; count the pigs
+@pass every interact answers SUCCESS or CONSUME; 31 to 45 pigs after the births (20 parents + 10 litters + about 6 extras; 30 = no extras ever) (FGD-10)
+@fails `ModEntitiesEvents.onPigInteract` (`FD_TruffleBred` flag) and `onBabySpawn` (0.1 two extras, 0.4 one extra)
+@jars creativedelight
+@sources feature_writeup/fungi_delight.md
+@code development/creativeDelight/members/fungi/src/main/java/net/mehdinoui/fungidelight/common/event/ModEntitiesEvents.java
+@reviewed 2026-12-04
+@odds 0.5 10
+@from FGD-10
+pace 0.3
+> gamerule doMobSpawning false
+> gamerule doDaylightCycle false
+> time set noon
+> weather clear 1000000
+> forceload add 56160 52000 56191 52031
+sleep 1
+> fill 56163 -60 52003 56173 -59 52003 minecraft:barrier
+> fill 56163 -60 52013 56173 -59 52013 minecraft:barrier
+> fill 56163 -60 52003 56163 -59 52013 minecraft:barrier
+> fill 56173 -60 52003 56173 -59 52013 minecraft:barrier
+> summon minecraft:pig 56165.5 -60 52005.5 {PersistenceRequired:1b,Tags:["fg22p"]}
+> summon minecraft:pig 56167.5 -60 52005.5 {PersistenceRequired:1b,Tags:["fg22p"]}
+> summon minecraft:pig 56169.5 -60 52005.5 {PersistenceRequired:1b,Tags:["fg22p"]}
+> summon minecraft:pig 56171.5 -60 52005.5 {PersistenceRequired:1b,Tags:["fg22p"]}
+> summon minecraft:pig 56165.5 -60 52007.5 {PersistenceRequired:1b,Tags:["fg22p"]}
+> summon minecraft:pig 56167.5 -60 52007.5 {PersistenceRequired:1b,Tags:["fg22p"]}
+> summon minecraft:pig 56169.5 -60 52007.5 {PersistenceRequired:1b,Tags:["fg22p"]}
+> summon minecraft:pig 56171.5 -60 52007.5 {PersistenceRequired:1b,Tags:["fg22p"]}
+> summon minecraft:pig 56165.5 -60 52009.5 {PersistenceRequired:1b,Tags:["fg22p"]}
+> summon minecraft:pig 56167.5 -60 52009.5 {PersistenceRequired:1b,Tags:["fg22p"]}
+> summon minecraft:pig 56169.5 -60 52009.5 {PersistenceRequired:1b,Tags:["fg22p"]}
+> summon minecraft:pig 56171.5 -60 52009.5 {PersistenceRequired:1b,Tags:["fg22p"]}
+> summon minecraft:pig 56165.5 -60 52011.5 {PersistenceRequired:1b,Tags:["fg22p"]}
+> summon minecraft:pig 56167.5 -60 52011.5 {PersistenceRequired:1b,Tags:["fg22p"]}
+> summon minecraft:pig 56169.5 -60 52011.5 {PersistenceRequired:1b,Tags:["fg22p"]}
+> summon minecraft:pig 56171.5 -60 52011.5 {PersistenceRequired:1b,Tags:["fg22p"]}
+> summon minecraft:pig 56166.5 -60 52006.5 {PersistenceRequired:1b,Tags:["fg22p"]}
+> summon minecraft:pig 56170.5 -60 52006.5 {PersistenceRequired:1b,Tags:["fg22p"]}
+> summon minecraft:pig 56166.5 -60 52010.5 {PersistenceRequired:1b,Tags:["fg22p"]}
+> summon minecraft:pig 56170.5 -60 52010.5 {PersistenceRequired:1b,Tags:["fg22p"]}
+> pbot spawn fg22 56168.5 -60 52016.5 minecraft:overworld survival
+sleep 5
+> clear fg22
+> effect clear fg22
+> pbot pickup fg22 off
+> pbot inv fg22 clear
+> pbot inv fg22 set 0 fungidelight:truffle 64
+> pbot inv fg22 select 0
+> cdevtest entities 56168 -60 52008 6 type=minecraft:pig
+expect verb=entities n=20 by_type=minecraft:pig:20\b
+> pbot interact fg22 @e[type=minecraft:pig,tag=fg22p,nbt={InLove:0},limit=1]
+> pbot interact fg22 @e[type=minecraft:pig,tag=fg22p,nbt={InLove:0},limit=1]
+> pbot interact fg22 @e[type=minecraft:pig,tag=fg22p,nbt={InLove:0},limit=1]
+> pbot interact fg22 @e[type=minecraft:pig,tag=fg22p,nbt={InLove:0},limit=1]
+> pbot interact fg22 @e[type=minecraft:pig,tag=fg22p,nbt={InLove:0},limit=1]
+> pbot interact fg22 @e[type=minecraft:pig,tag=fg22p,nbt={InLove:0},limit=1]
+> pbot interact fg22 @e[type=minecraft:pig,tag=fg22p,nbt={InLove:0},limit=1]
+> pbot interact fg22 @e[type=minecraft:pig,tag=fg22p,nbt={InLove:0},limit=1]
+> pbot interact fg22 @e[type=minecraft:pig,tag=fg22p,nbt={InLove:0},limit=1]
+> pbot interact fg22 @e[type=minecraft:pig,tag=fg22p,nbt={InLove:0},limit=1]
+> pbot interact fg22 @e[type=minecraft:pig,tag=fg22p,nbt={InLove:0},limit=1]
+> pbot interact fg22 @e[type=minecraft:pig,tag=fg22p,nbt={InLove:0},limit=1]
+> pbot interact fg22 @e[type=minecraft:pig,tag=fg22p,nbt={InLove:0},limit=1]
+> pbot interact fg22 @e[type=minecraft:pig,tag=fg22p,nbt={InLove:0},limit=1]
+> pbot interact fg22 @e[type=minecraft:pig,tag=fg22p,nbt={InLove:0},limit=1]
+> pbot interact fg22 @e[type=minecraft:pig,tag=fg22p,nbt={InLove:0},limit=1]
+> pbot interact fg22 @e[type=minecraft:pig,tag=fg22p,nbt={InLove:0},limit=1]
+> pbot interact fg22 @e[type=minecraft:pig,tag=fg22p,nbt={InLove:0},limit=1]
+> pbot interact fg22 @e[type=minecraft:pig,tag=fg22p,nbt={InLove:0},limit=1]
+> pbot interact fg22 @e[type=minecraft:pig,tag=fg22p,nbt={InLove:0},limit=1]
+count verb=pbot\.interact bot=fg22 target=minecraft:pig .*result=(SUCCESS|CONSUME) == 20
+> pbot inv fg22 get
+> cdevtest tickwarp 600
+waitlog verb=tickwarp .*end=done 300
+> cdevtest entities 56168 -60 52008 6 type=minecraft:pig
+expect verb=entities n=(3[1-9]|4[0-5]) by_type=minecraft:pig:\d+
+look the pig count: 20 parents + 10 litters + extras; the writeup's "about half" is about 5 litters with an extra (about 6 extra piglets)
+> pbot remove fg22
+> kill @e[type=minecraft:pig,x=56163,y=-61,z=52003,dx=10,dy=4,dz=10]
+> fill 56163 -60 52003 56173 -59 52013 minecraft:air
+reject (\[cdevtest\] .*(done=0|error=)|Unknown (item|block|block type|entity)|Incorrect argument for command|Unknown or incomplete command|That position is not loaded|No player was found)
+
+## SQ-FGD-23 | Pigs are tempted by and breed on brown and red mushrooms, inky caps, morels and truffles
+@group A
+@commands 5 barrier lanes 3 wide, 2 pigs at the far end of each; the bot stands at the near end holding one of the 5 items, `cdevtest tickwarp 200`, counts pigs within 3 blocks; then feeds both pigs of that lane and counts the lane after 300 more ticks
+@pass each lane: 1 or 2 pigs within 3 blocks of the bot after the wait (tempted from 9 blocks); both interacts SUCCESS or CONSUME; 3 or more pigs in the lane after (bred) (FGD-11)
+@fails Pig `FOOD_ITEMS` (port AT / `ModEntitiesEvents`), the `fungidelight:truffles` tag; vanilla TemptGoal range 10
+@jars creativedelight
+@sources feature_writeup/fungi_delight.md
+@code development/creativeDelight/members/fungi/src/main/java/net/mehdinoui/fungidelight/common/event/ModEntitiesEvents.java development/creativeDelight/members/fungi/src/main/resources/META-INF
+@reviewed 2026-12-04
+@from FGD-11
+pace 0.3
+> gamerule doMobSpawning false
+> gamerule doDaylightCycle false
+> time set noon
+> weather clear 1000000
+> forceload add 56192 52000 56223 52031
+sleep 1
+> fill 56193 -60 52000 56223 -59 52016 minecraft:barrier
+> fill 56194 -60 52001 56196 -59 52015 minecraft:air
+> fill 56200 -60 52001 56202 -59 52015 minecraft:air
+> fill 56206 -60 52001 56208 -59 52015 minecraft:air
+> fill 56212 -60 52001 56214 -59 52015 minecraft:air
+> fill 56218 -60 52001 56220 -59 52015 minecraft:air
+> summon minecraft:pig 56195.5 -60 52013.5 {PersistenceRequired:1b,Tags:["fg23p"]}
+> summon minecraft:pig 56195.5 -60 52014.5 {PersistenceRequired:1b,Tags:["fg23p"]}
+> summon minecraft:pig 56201.5 -60 52013.5 {PersistenceRequired:1b,Tags:["fg23p"]}
+> summon minecraft:pig 56201.5 -60 52014.5 {PersistenceRequired:1b,Tags:["fg23p"]}
+> summon minecraft:pig 56207.5 -60 52013.5 {PersistenceRequired:1b,Tags:["fg23p"]}
+> summon minecraft:pig 56207.5 -60 52014.5 {PersistenceRequired:1b,Tags:["fg23p"]}
+> summon minecraft:pig 56213.5 -60 52013.5 {PersistenceRequired:1b,Tags:["fg23p"]}
+> summon minecraft:pig 56213.5 -60 52014.5 {PersistenceRequired:1b,Tags:["fg23p"]}
+> summon minecraft:pig 56219.5 -60 52013.5 {PersistenceRequired:1b,Tags:["fg23p"]}
+> summon minecraft:pig 56219.5 -60 52014.5 {PersistenceRequired:1b,Tags:["fg23p"]}
+> pbot spawn fg23 56195.5 -60 52002.5 minecraft:overworld survival
+sleep 5
+> clear fg23
+> effect clear fg23
+> pbot pickup fg23 off
+> pbot inv fg23 clear
+# lane 1 brown mushroom
+> pbot inv fg23 set 0 minecraft:brown_mushroom 8
+> pbot inv fg23 select 0
+> tp fg23 56195.5 -60 52002.5
+> cdevtest tickwarp 200
+waitlog verb=tickwarp .*end=done 300
+> cdevtest entities 56195 -60 52002 3 type=minecraft:pig
+expect verb=entities n=[12] by_type=minecraft:pig:[12]\b
+> pbot interact fg23 @e[type=minecraft:pig,x=56194,y=-60,z=52001,dx=2,dy=1,dz=14,nbt={InLove:0},limit=1]
+> pbot interact fg23 @e[type=minecraft:pig,x=56194,y=-60,z=52001,dx=2,dy=1,dz=14,nbt={InLove:0},limit=1]
+# lane 2 red mushroom
+> pbot inv fg23 set 0 minecraft:red_mushroom 8
+> tp fg23 56201.5 -60 52002.5
+> cdevtest tickwarp 200
+waitlog verb=tickwarp .*end=done 300
+> cdevtest entities 56201 -60 52002 3 type=minecraft:pig
+expect verb=entities n=[12] by_type=minecraft:pig:[12]\b
+> pbot interact fg23 @e[type=minecraft:pig,x=56200,y=-60,z=52001,dx=2,dy=1,dz=14,nbt={InLove:0},limit=1]
+> pbot interact fg23 @e[type=minecraft:pig,x=56200,y=-60,z=52001,dx=2,dy=1,dz=14,nbt={InLove:0},limit=1]
+# lane 3 inky cap
+> pbot inv fg23 set 0 fungidelight:inky_cap_mushroom 8
+> tp fg23 56207.5 -60 52002.5
+> cdevtest tickwarp 200
+waitlog verb=tickwarp .*end=done 300
+> cdevtest entities 56207 -60 52002 3 type=minecraft:pig
+expect verb=entities n=[12] by_type=minecraft:pig:[12]\b
+> pbot interact fg23 @e[type=minecraft:pig,x=56206,y=-60,z=52001,dx=2,dy=1,dz=14,nbt={InLove:0},limit=1]
+> pbot interact fg23 @e[type=minecraft:pig,x=56206,y=-60,z=52001,dx=2,dy=1,dz=14,nbt={InLove:0},limit=1]
+# lane 4 morel
+> pbot inv fg23 set 0 fungidelight:morel_mushroom 8
+> tp fg23 56213.5 -60 52002.5
+> cdevtest tickwarp 200
+waitlog verb=tickwarp .*end=done 300
+> cdevtest entities 56213 -60 52002 3 type=minecraft:pig
+expect verb=entities n=[12] by_type=minecraft:pig:[12]\b
+> pbot interact fg23 @e[type=minecraft:pig,x=56212,y=-60,z=52001,dx=2,dy=1,dz=14,nbt={InLove:0},limit=1]
+> pbot interact fg23 @e[type=minecraft:pig,x=56212,y=-60,z=52001,dx=2,dy=1,dz=14,nbt={InLove:0},limit=1]
+# lane 5 truffle
+> pbot inv fg23 set 0 fungidelight:truffle 8
+> tp fg23 56219.5 -60 52002.5
+> cdevtest tickwarp 200
+waitlog verb=tickwarp .*end=done 300
+> cdevtest entities 56219 -60 52002 3 type=minecraft:pig
+expect verb=entities n=[12] by_type=minecraft:pig:[12]\b
+> pbot interact fg23 @e[type=minecraft:pig,x=56218,y=-60,z=52001,dx=2,dy=1,dz=14,nbt={InLove:0},limit=1]
+> pbot interact fg23 @e[type=minecraft:pig,x=56218,y=-60,z=52001,dx=2,dy=1,dz=14,nbt={InLove:0},limit=1]
+count verb=pbot\.interact bot=fg23 target=minecraft:pig .*result=(SUCCESS|CONSUME) == 10
+> tp fg23 56208.5 -60 52018.5
+> cdevtest tickwarp 300
+waitlog verb=tickwarp .*end=done 300
+> scoreboard objectives add s2fg dummy
+> execute store result score FGD11A s2fg if entity @e[type=minecraft:pig,x=56194,y=-60,z=52001,dx=2,dy=1,dz=14]
+> execute store result score FGD11B s2fg if entity @e[type=minecraft:pig,x=56200,y=-60,z=52001,dx=2,dy=1,dz=14]
+> execute store result score FGD11C s2fg if entity @e[type=minecraft:pig,x=56206,y=-60,z=52001,dx=2,dy=1,dz=14]
+> execute store result score FGD11D s2fg if entity @e[type=minecraft:pig,x=56212,y=-60,z=52001,dx=2,dy=1,dz=14]
+> execute store result score FGD11E s2fg if entity @e[type=minecraft:pig,x=56218,y=-60,z=52001,dx=2,dy=1,dz=14]
+> execute if score FGD11A s2fg matches 3.. run say S2F FGD11BROWN
+> execute if score FGD11B s2fg matches 3.. run say S2F FGD11RED
+> execute if score FGD11C s2fg matches 3.. run say S2F FGD11INKY
+> execute if score FGD11D s2fg matches 3.. run say S2F FGD11MOREL
+> execute if score FGD11E s2fg matches 3.. run say S2F FGD11TRUFFLE
+expect \] S2F FGD11BROWN\s*$
+expect \] S2F FGD11RED\s*$
+expect \] S2F FGD11INKY\s*$
+expect \] S2F FGD11MOREL\s*$
+expect \] S2F FGD11TRUFFLE\s*$
+> pbot remove fg23
+> kill @e[type=minecraft:pig,x=56193,y=-61,z=52000,dx=30,dy=4,dz=16]
+> fill 56193 -60 52000 56223 -59 52016 minecraft:air
+reject (\[cdevtest\] .*(done=0|error=)|Unknown (item|block|block type|entity)|Incorrect argument for command|Unknown or incomplete command|That position is not loaded|No player was found)
+
+## SQ-FGD-24 | Hoglins breed on truffles; a piglin picks up a truffle
+@group A
+@commands two hoglins (immune to zombification) in a barrier pen fed a truffle each by a bot outside; a piglin (immune) in a second pen 20 blocks away with a truffle item on the floor; `cdevtest tickwarp 400`; count hoglins; look for the truffle item
+@pass both hoglin interacts SUCCESS or CONSUME; 3 hoglins after the wait; no truffle item left in the piglin pen (picked up and eaten or held) (FGD-12)
+@fails hoglin food (port `HoglinMixin` / AT), `#minecraft:piglin_food` holding `fungidelight:truffle` (`cookingtags.js`)
+@jars creativedelight creativecommon
+@sources feature_writeup/fungi_delight.md
+@code development/creativeDelight/members/fungi/src/main/java development/creativeDelight/members/fungi/src/main/resources/data
+@reviewed 2026-12-04
+@from FGD-12
+pace 0.3
+> gamerule doMobSpawning false
+> gamerule doDaylightCycle false
+> time set noon
+> weather clear 1000000
+> forceload add 56224 52000 56255 52031
+sleep 1
+> fill 56226 -60 52004 56232 -58 52004 minecraft:barrier
+> fill 56226 -60 52010 56232 -58 52010 minecraft:barrier
+> fill 56226 -60 52004 56226 -58 52010 minecraft:barrier
+> fill 56232 -60 52004 56232 -58 52010 minecraft:barrier
+> fill 56246 -60 52004 56252 -58 52004 minecraft:barrier
+> fill 56246 -60 52010 56252 -58 52010 minecraft:barrier
+> fill 56246 -60 52004 56246 -58 52010 minecraft:barrier
+> fill 56252 -60 52004 56252 -58 52010 minecraft:barrier
+> summon minecraft:hoglin 56228.5 -60 52007.5 {IsImmuneToZombification:1b,PersistenceRequired:1b,Tags:["fg24h"]}
+> summon minecraft:hoglin 56230.5 -60 52007.5 {IsImmuneToZombification:1b,PersistenceRequired:1b,Tags:["fg24h"]}
+> summon minecraft:piglin 56248.5 -60 52007.5 {IsImmuneToZombification:1b,PersistenceRequired:1b,Tags:["fg24g"]}
+> summon minecraft:item 56250.5 -60 52007.5 {Item:{id:"fungidelight:truffle",Count:1b},PickupDelay:0s,Tags:["fg24t"]}
+> pbot spawn fg24 56229.5 -60 52013.5 minecraft:overworld survival
+sleep 5
+> clear fg24
+> effect clear fg24
+> pbot pickup fg24 off
+> pbot inv fg24 clear
+> pbot inv fg24 set 0 fungidelight:truffle 8
+> pbot inv fg24 select 0
+> pbot interact fg24 @e[type=minecraft:hoglin,tag=fg24h,nbt={InLove:0},limit=1]
+> pbot interact fg24 @e[type=minecraft:hoglin,tag=fg24h,nbt={InLove:0},limit=1]
+count verb=pbot\.interact bot=fg24 target=minecraft:hoglin .*result=(SUCCESS|CONSUME) == 2
+> cdevtest tickwarp 400
+waitlog verb=tickwarp .*end=done 300
+> cdevtest entities 56229 -60 52007 4 type=minecraft:hoglin
+expect verb=entities n=3 by_type=minecraft:hoglin:3\b
+> execute unless entity @e[type=minecraft:item,x=56246,y=-61,z=52004,dx=6,dy=4,dz=6,nbt={Item:{id:"fungidelight:truffle"}}] run say S2F FGD12PIGLIN
+expect \] S2F FGD12PIGLIN\s*$
+> data get entity @e[type=minecraft:piglin,tag=fg24g,limit=1] HandItems
+> pbot remove fg24
+> kill @e[type=!minecraft:player,x=56224,y=-61,z=52000,dx=31,dy=6,dz=31]
+> fill 56226 -60 52004 56252 -58 52010 minecraft:air
+reject (\[cdevtest\] .*(done=0|error=)|Unknown (item|block|block type|entity)|Incorrect argument for command|Unknown or incomplete command|That position is not loaded|No player was found)
+
+## SQ-FGD-25 | Shears on an Inky Cap Cow and a Morel Cow: a cow and 5 mushrooms; a bowl on each gives mushroom stew
+@group A
+@commands four NoAI Fungi cows (2 inky cap, 2 morel); a bot with shears interacts with one of each, then with a bowl on the other two; `cdevtest items` and `cdevtest entities` at each
+@pass shears: the Fungi cow is gone, a `minecraft:cow` stands there, 5 inky caps (or 5 morels) lie there; bowl: `held_after=minecraft:mushroom_stew` and the Fungi cow is still there (FGD-13, FGD-14)
+@fails `FDMCow.onSheared` (5 of its own mushroom), MushroomCow bowl path in `mobInteract`
+@jars creativedelight
+@sources feature_writeup/fungi_delight.md
+@code development/creativeDelight/members/fungi/src/main/java/net/mehdinoui/fungidelight/common/entity/custom/FDMCow.java
+@reviewed 2026-12-04
+@from FGD-13 FGD-14
+pace 0.3
+> gamerule doMobSpawning false
+> gamerule doDaylightCycle false
+> time set noon
+> weather clear 1000000
+> forceload add 56256 52000 56287 52031
+sleep 1
+> summon fungidelight:inky_cap_cow 56260.5 -60 52006.5 {NoAI:1b,PersistenceRequired:1b,Tags:["fg25"]}
+> summon fungidelight:morel_cow 56266.5 -60 52006.5 {NoAI:1b,PersistenceRequired:1b,Tags:["fg25"]}
+> summon fungidelight:inky_cap_cow 56272.5 -60 52006.5 {NoAI:1b,PersistenceRequired:1b,Tags:["fg25"]}
+> summon fungidelight:morel_cow 56278.5 -60 52006.5 {NoAI:1b,PersistenceRequired:1b,Tags:["fg25"]}
+> pbot spawn fg25 56269.5 -60 52014.5 minecraft:overworld survival
+sleep 5
+> clear fg25
+> effect clear fg25
+> pbot pickup fg25 off
+> pbot inv fg25 clear
+# FGD-13 shears
+> pbot inv fg25 set 0 minecraft:shears 1
+> pbot inv fg25 select 0
+> pbot interact fg25 @e[type=fungidelight:inky_cap_cow,x=56260.5,y=-60,z=52006.5,distance=..1.5,limit=1]
+sleep 1
+> cdevtest items 56260 -60 52006 3
+expect verb=items items=\S*fungidelight:inky_cap_mushroom:5\b
+> cdevtest entities 56260 -60 52006 2
+expect verb=entities n=1 by_type=minecraft:cow:1\b
+> pbot interact fg25 @e[type=fungidelight:morel_cow,x=56266.5,y=-60,z=52006.5,distance=..1.5,limit=1]
+sleep 1
+> cdevtest items 56266 -60 52006 3
+expect verb=items items=\S*fungidelight:morel_mushroom:5\b
+> cdevtest entities 56266 -60 52006 2
+expect verb=entities n=1 by_type=minecraft:cow:1\b
+# FGD-14 bowl
+> pbot inv fg25 set 0 minecraft:bowl 1
+> pbot interact fg25 @e[type=fungidelight:inky_cap_cow,x=56272.5,y=-60,z=52006.5,distance=..1.5,limit=1]
+expect verb=pbot\.interact bot=fg25 target=fungidelight:inky_cap_cow hand=main held_before=minecraft:bowl\*1 result=(SUCCESS|CONSUME) held_after=minecraft:mushroom_stew\*1\b
+> pbot inv fg25 set 0 minecraft:bowl 1
+> pbot interact fg25 @e[type=fungidelight:morel_cow,x=56278.5,y=-60,z=52006.5,distance=..1.5,limit=1]
+expect verb=pbot\.interact bot=fg25 target=fungidelight:morel_cow hand=main held_before=minecraft:bowl\*1 result=(SUCCESS|CONSUME) held_after=minecraft:mushroom_stew\*1\b
+> pbot remove fg25
+> kill @e[type=!minecraft:player,x=56256,y=-61,z=52000,dx=31,dy=6,dz=31]
+reject (\[cdevtest\] .*(done=0|error=)|Unknown (item|block|block type|entity)|Incorrect argument for command|Unknown or incomplete command|That position is not loaded|No player was found)
+
+## SQ-FF-33 | Furnace fruit; campfire trio; Cooked Arthropod from the campfire and the smoker
+@group A
+@commands furnaces with a pear, a persimmon and durian flesh (coal fuel); a smoker with an arthropod; lit campfires take a ghast tentacle, a rotten ham, a turtle egg and an arthropod from a fake player; `cdevtest tickwarp 800`; read the furnaces' Items and the items each campfire popped
+@pass furnaces hold Baked Pear, Dried Persimmon, Baked Durian in the output slot; the smoker holds Cooked Arthropod; the campfires popped Grilled Ghast, Cooked Rotten Ham, Fried Turtle Egg and Cooked Arthropod (FF-01, FF-02)
+@fails the family cook calls in `kubejs/data/creativedelight/kubejs/hostiledelight/recipes.js` (`F.meatCook`, `F.eggCook`), `miners_delight/recipes.js`, the fruit cook rows of `fruitsdelight`; `CD.FOOD` campfire times
+@jars creativedelight creativecommon
+@sources feature_writeup/food_families.md
+@code kubejs/data/creativedelight/kubejs/hostiledelight/recipes.js kubejs/data/creativedelight/kubejs/miners_delight/recipes.js kubejs/data/creativedelight/kubejs development/creativeCommon/src/main/resources/kubejs_startup/creativecommon/func/neoCraftHelper.js
+@reviewed 2026-12-04
+@from FF-01 FF-02
+pace 0.3
+> gamerule doMobSpawning false
+> gamerule doDaylightCycle false
+> time set noon
+> weather clear 1000000
+> forceload add 56288 52000 56319 52031
+sleep 1
+# FF-01 furnaces, FF-02 smoker
+> setblock 56290 -60 52004 minecraft:furnace{Items:[{Slot:0b,id:"fruitsdelight:pear",Count:1b},{Slot:1b,id:"minecraft:coal",Count:1b}]}
+> setblock 56294 -60 52004 minecraft:furnace{Items:[{Slot:0b,id:"fruitsdelight:persimmon",Count:1b},{Slot:1b,id:"minecraft:coal",Count:1b}]}
+> setblock 56298 -60 52004 minecraft:furnace{Items:[{Slot:0b,id:"fruitsdelight:durian_flesh",Count:1b},{Slot:1b,id:"minecraft:coal",Count:1b}]}
+> setblock 56302 -60 52004 minecraft:smoker{Items:[{Slot:0b,id:"miners_delight:arthropod",Count:1b},{Slot:1b,id:"minecraft:coal",Count:1b}]}
+# FF-02 campfires, 5 blocks apart
+> setblock 56290 -60 52014 minecraft:campfire[lit=true]
+> setblock 56295 -60 52014 minecraft:campfire[lit=true]
+> setblock 56300 -60 52014 minecraft:campfire[lit=true]
+> setblock 56305 -60 52014 minecraft:campfire[lit=true]
+> cdevtest use 56290 -60 52014 held=hostiledelight:ghasttentacle face=up stand=56290,-60,52017
+> cdevtest use 56295 -60 52014 held=hostiledelight:rottenham face=up stand=56295,-60,52017
+> cdevtest use 56300 -60 52014 held=minecraft:turtle_egg face=up stand=56300,-60,52017
+> cdevtest use 56305 -60 52014 held=miners_delight:arthropod face=up stand=56305,-60,52017
+> data get block 56290 -60 52014 Items
+> data get block 56295 -60 52014 Items
+> data get block 56300 -60 52014 Items
+> data get block 56305 -60 52014 Items
+expect 56290, -60, 52014 has the following block data: \[\{Slot: 0b?, id: "hostiledelight:ghasttentacle"
+expect 56295, -60, 52014 has the following block data: \[\{Slot: 0b?, id: "hostiledelight:rottenham"
+expect 56300, -60, 52014 has the following block data: \[\{Slot: 0b?, id: "minecraft:turtle_egg"
+expect 56305, -60, 52014 has the following block data: \[\{Slot: 0b?, id: "miners_delight:arthropod"
+> cdevtest tickwarp 800
+waitlog verb=tickwarp .*end=done 300
+> data get block 56290 -60 52004 Items
+> data get block 56294 -60 52004 Items
+> data get block 56298 -60 52004 Items
+> data get block 56302 -60 52004 Items
+expect 56290, -60, 52004 has the following block data: .*Slot: 2b?, id: "fruitsdelight:baked_pear"
+expect 56294, -60, 52004 has the following block data: .*Slot: 2b?, id: "fruitsdelight:dried_persimmon"
+expect 56298, -60, 52004 has the following block data: .*Slot: 2b?, id: "fruitsdelight:baked_durian"
+expect 56302, -60, 52004 has the following block data: .*Slot: 2b?, id: "miners_delight:cooked_arthropod"
+> cdevtest items 56290 -60 52014 2
+> cdevtest items 56295 -60 52014 2
+> cdevtest items 56300 -60 52014 2
+> cdevtest items 56305 -60 52014 2
+expect verb=items items=\S*hostiledelight:grilledghast:1\b
+expect verb=items items=\S*hostiledelight:cookedrottenham:1\b
+expect verb=items items=\S*hostiledelight:friedturtleegg:1\b
+expect verb=items items=\S*miners_delight:cooked_arthropod:1\b
+> fill 56288 -60 52000 56319 -60 52031 minecraft:air
+reject (\[cdevtest\] .*(done=0|error=)|Unknown (item|block|block type|entity)|Incorrect argument for command|Unknown or incomplete command|That position is not loaded)
+
+## SQ-FF-34 | A sea pickle on a cutting board with a knife gives Prepared Sea Pickle; no ppicklerecp error
+@group A
+@commands `cdevtest makes hostiledelight:preparedseapickle`; a fake player puts a sea pickle on a cutting board, then cuts it with an iron knife; `cdevtest items`; boot log
+@pass `makes` lists a `farmersdelight:cutting` recipe for it; the cut pops `hostiledelight:preparedseapickle`; no ERROR line naming `ppicklerecp` (FF-04)
+@fails the `veggie/raw_cut` board rule for Hostile's Prepared Sea Pickle (`kubejs/data/creativedelight/kubejs/hostiledelight/food_types.js`, family board generator); `R.remove({ id: 'hostiledelight:ppicklerecp' })` in `hostiledelight/recipes.js`
+@jars creativedelight creativecommon
+@sources feature_writeup/food_families.md
+@code kubejs/data/creativedelight/kubejs/hostiledelight
+@reviewed 2026-12-04
+@from FF-04
+pace 0.3
+bootreject (ERROR|Error|error).*ppicklerecp
+> forceload add 56320 52000 56351 52031
+sleep 1
+> cdevtest makes hostiledelight:preparedseapickle
+expect verb=makes id=\S+ result=hostiledelight:preparedseapickle\*\d+ serializer=farmersdelight:cutting
+> setblock 56324 -60 52006 farmersdelight:cutting_board
+> cdevtest use 56324 -60 52006 held=minecraft:sea_pickle face=up stand=56324,-60,52009
+> cdevtest use 56324 -60 52006 held=farmersdelight:iron_knife face=up stand=56324,-60,52009
+sleep 1
+> cdevtest items 56324 -60 52006 2
+expect verb=items items=\S*hostiledelight:preparedseapickle:\d+
+> setblock 56324 -60 52006 minecraft:air
+reject (\[cdevtest\] .*(done=0|error=)|Unknown (item|block|block type|entity)|Incorrect argument for command|Unknown or incomplete command|That position is not loaded)
+
+## SQ-FF-35 | A placed egg dish on a Cooking for Blockheads counter sits on it and breaks with it
+@group A
+@commands a counter; a sneaking fake player uses Shakshouka on its top; `cdevtest state` of the dish; a survival break of the counter (its drops line takes in drops within 3); read the dish cell
+@pass `creativedelight:placed_shakshouka` stands on the counter (y + 1) with its shape top under 1; after the counter breaks the cell is air and a Shakshouka lies there (FF-08). LOOK (client, CQ): the dish sits on the worktop, not floating
+@fails `DisplayDelightDishes` / `DisplayDelightDishBlocks` (Creative Delight compat), Display Delight `InterationManager.placeItemless` (canSurvive on the counter), Display Delight `FoodBlock` survival
+@jars creativedelight
+@sources feature_writeup/food_families.md
+@code development/creativeDelight/src/main/java/com/SaintAlfonzo/creativedelight/compat development/creativeDelight/src/main/resources/creativedelight/displaydelight_dishes.json development/creativeDelight/members/display/src/main/java/com/jkvin114/displaydelight
+@reviewed 2026-12-04
+@from FF-08
+pace 0.3
+> forceload add 56352 52000 56383 52031
+sleep 1
+> setblock 56356 -60 52006 cookingforblockheads:counter
+> cdevtest use 56356 -60 52006 held=veggiesdelight:shakshouka face=up sneak stand=56356,-60,52009
+> execute if block 56356 -59 52006 creativedelight:placed_shakshouka run say S2F FF08ON
+expect \] S2F FF08ON\s*$
+> cdevtest state 56356 -59 52006
+expect verb=state pos=56356,-59,52006 state="?creativedelight:placed_shakshouka
+> cdevtest break 56356 -60 52006 held=minecraft:iron_pickaxe
+expect verb=break drops=\S*veggiesdelight:shakshouka:1\b
+sleep 1
+> execute if block 56356 -59 52006 minecraft:air run say S2F FF08GONE
+expect \] S2F FF08GONE\s*$
+> fill 56352 -60 52000 56383 -59 52031 minecraft:air
+reject (\[cdevtest\] .*(done=0|error=)|Unknown (item|block|block type|entity)|Incorrect argument for command|Unknown or incomplete command|That position is not loaded)

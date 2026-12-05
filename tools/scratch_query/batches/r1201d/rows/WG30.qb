@@ -211,7 +211,7 @@ look structure_tag_report.md: stripped members at weight 100 (swamp outpost, flo
 @commands same world: Chunky square r 400 at 2144 -2592, then `/cwglocate census 96 2144 -2592`
 @pass per group, members that share a biome and have equal frequencies start in about equal numbers (x0.7 to x1.4), e.g. the T&T villages with frequency 1.0 in plains; write the per-member counts into structure_tuning.md 3.27 for TODO #2 (ST-218)
 @fails uneven: check `biome_frequency` and the frequencies (kept on purpose); not a failure of the strip itself
-@draft per-member evenness at density 1 needed far more starts than r400 gives (r1030 PARTIAL: 6 starts in 17 slots); needs an owner ruling on the census radius before steps are written
+@draft 2026-12-04: the census radius is open question DF13 in plan_dated_fixes_decisions.md (1,600 blocks for about 100 settlements, or drop the test), unanswered; r400 gives 6 starts in 17 slots, too few to judge; steps follow the answer
 ## SQ-WG30-C03 **PASS 2026-10-30**: one `TEST OVERRIDES ACTIVE` line with 33 changes, summary `TEST OVERRIDES (33)`, report `## Test overrides`, no REFUSED
 @group B
 @commands stop; scratch toml `[worldgen.debug] testOverrides = true`; new world; boot; `grep 'TEST OVERRIDES' latest.log`
@@ -385,4 +385,4 @@ reject (\[cdevtest\] .*(done=0|error=)|Unknown (item|block|block type|entity)|In
 @commands Chunky r 400 around a jungle coast with deep ocean (`/locate biome minecraft:jungle` from an ocean spawn, or any lush-caves-under-ocean area); then `/locate structure subterrestrial:jungle_cabin` and `terralith:underground/witch_hut` from the ocean side, tp to 3 finds each; stop the server
 @pass no cabin or Terralith cave structure has an open hole in the seabed above it or water inside; stop line `[seabed-clearance] dropped N starts: {...}` with N above 0 for a sea-heavy square, ids only from the tag; finds under land look as before
 @fails flooded start still present: compare its box top with the floor there (8-block clearance too small for a `beard_box` piece: raise `CLEARANCE`); N 0 in an ocean square: tag not bound (D01)
-@draft r1030 FAIL (flooded caves under kept starts) is a design question for the owner (clearance checks only the seabed distance, not aquifer water); rewrite after the fix lands
+@draft 2026-12-04: the r1030 FAIL (kept cabins and witch huts under the ocean flood from cave water below an intact seabed) has no owner ruling: TODO structures/terrain #7 records only the ocean-cabin ruling (C2) and SeabedClearance checks the seabed distance, not aquifer water; steps follow the ruling (flooding accepted, or a clearance fix)

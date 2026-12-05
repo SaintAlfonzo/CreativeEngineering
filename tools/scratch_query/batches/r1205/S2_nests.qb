@@ -1,0 +1,209 @@
+# Scratch run r1205, row writer S2 (2026-12-04): duck, goose and chicken nests (feature_writeup/nests.md NE-04 to NE-09).
+# One group A boot with animals on and the golden egg off; each row has its own 32 x 32 area at z 52000.
+# perf/runs/r1205w/S2_map.csv maps test ids to rows.
+
+@@section 1
+@@title S2 nests: laying, hoppers, fire and compost (r1205)
+@@date 2026-12-04
+@@jars creativedelight
+@@sources feature_writeup/nests.md
+@@code development/creativeDelight/src/main/java/com/SaintAlfonzo/creativedelight/compat/incubation development/creativeDelight/src/main/java/com/SaintAlfonzo/creativedelight/mixin/untitledduckmod development/creativeDelight/src/main/java/com/SaintAlfonzo/creativedelight/mixin/incubation development/creativeDelight/src/main/resources/kubejs_startup/incubation/compost.js
+@@prep difficulty=normal spawn-monsters=false spawn-animals=true spawn-npcs=true
+@@prep toml creativedelight-common.toml incubation goldenEggChance 0
+
+## SQ-NE-02 | Duck nest: a duck about to lay walks to its nest and fills it
+@group A
+@commands a duck with `duckEggLayTime` 300 in a fenced pen with a duck nest; `/cdevtest tickwarp 400`
+@pass the nest is `creativedelight:duck_egg_nest`; no duck egg item in the pen (NE-04)
+@fails duck egg on the ground: `DuckEntityEggLayerMixin` (EggLayer not applied, Incubation's goal not added) or `WaterfowlNests` egg map
+@reviewed 2026-12-04
+@from NE-04
+pace 0.3
+> gamerule doMobSpawning false
+> gamerule doDaylightCycle false
+> time set noon
+> weather clear 1000000
+> forceload add 60000 52000 60031 52031
+sleep 1
+> pbot spawn ne01 60020.5 -60 52020.5 minecraft:overworld survival
+sleep 5
+> kill @e[type=item,x=60000,y=-64,z=52000,dx=31,dy=20,dz=31]
+> fill 60002 -60 52002 60008 -60 52008 minecraft:oak_fence hollow
+> setblock 60006 -60 52005 creativedelight:duck_nest
+> summon untitledduckmod:duck 60004.5 -60 52005.5 {PersistenceRequired:1b,duckEggLayTime:300,Tags:["ne01"]}
+sleep 1
+> cdevtest tickwarp 400
+waitlog verb=tickwarp end=done 60
+> execute if block 60006 -60 52005 creativedelight:duck_egg_nest run say NE01 NEST
+expect \] NE01 NEST\s*$
+> cdevtest items 60005 -60 52005 5
+reject verb=items .*untitledduckmod:duck_egg
+> kill @e[tag=ne01]
+> fill 60002 -60 52002 60008 -60 52008 minecraft:air
+> pbot remove ne01
+reject (\[cdevtest\] .*(done=0|error=)|Unknown (item|block|block type|entity)|Incorrect argument for command|Unknown or incomplete command|That position is not loaded|No player was found)
+
+## SQ-NE-03 | Goose nest: a goose about to lay fills its nest (golden egg off)
+@group A
+@commands a goose with `gooseEggLayTime` 300 in a fenced pen with a goose nest, `goldenEggChance` 0 (section prep); `/cdevtest tickwarp 400`
+@pass the nest is `creativedelight:goose_egg_nest`; no goose egg and no golden egg on the ground (NE-05; NE-15's chance-0 half)
+@fails `GooseEntityEggLayerMixin` (EggLayer, or the golden roll blocking the nest goal at chance 0), `WaterfowlNests`
+@reviewed 2026-12-04
+@from NE-05 NE-15
+pace 0.3
+> gamerule doMobSpawning false
+> gamerule doDaylightCycle false
+> time set noon
+> weather clear 1000000
+> forceload add 60032 52000 60063 52031
+sleep 1
+> pbot spawn ne02 60052.5 -60 52020.5 minecraft:overworld survival
+sleep 5
+> kill @e[type=item,x=60032,y=-64,z=52000,dx=31,dy=20,dz=31]
+> fill 60034 -60 52002 60040 -60 52008 minecraft:oak_fence hollow
+> setblock 60038 -60 52005 creativedelight:goose_nest
+> summon untitledduckmod:goose 60036.5 -60 52005.5 {PersistenceRequired:1b,gooseEggLayTime:300,Tags:["ne02"]}
+sleep 1
+> cdevtest tickwarp 400
+waitlog verb=tickwarp end=done 60
+> execute if block 60038 -60 52005 creativedelight:goose_egg_nest run say NE02 NEST
+expect \] NE02 NEST\s*$
+> cdevtest items 60037 -60 52005 5
+reject verb=items .*(untitledduckmod:goose_egg|vintagedelight:golden_egg)
+> cdevtest count 60034 -60 52002 60040 -59 52008 vintagedelight:golden_egg
+expect verb=count block=vintagedelight:golden_egg n=0\b
+> kill @e[tag=ne02]
+> fill 60034 -60 52002 60040 -60 52008 minecraft:air
+> pbot remove ne02
+reject (\[cdevtest\] .*(done=0|error=)|Unknown (item|block|block type|entity)|Incorrect argument for command|Unknown or incomplete command|That position is not loaded|No player was found)
+
+## SQ-NE-04 | Shared pen: chicken, duck and goose each fill only their own nest
+@group A
+@commands one 9 x 9 pen: a chicken (`EggLayTime` 300), a duck and a goose (lay time 300) and a hay, a duck and a goose nest; `/cdevtest tickwarp 400`
+@pass hay nest -> `incubation:hay_chicken_nest`, duck nest -> `creativedelight:duck_egg_nest`, goose nest -> `creativedelight:goose_egg_nest`; no `hay_duck_nest`; no exception naming the nest goal (NE-06)
+@fails a duck in the hay nest: Incubation's hay nest maps the duck mod's egg (2.2 says it does not); NPE: `LayEggInNestGoalMixin` foreign-nest guard
+@reviewed 2026-12-04
+@from NE-06
+pace 0.3
+> gamerule doMobSpawning false
+> gamerule doDaylightCycle false
+> time set noon
+> weather clear 1000000
+> forceload add 60064 52000 60095 52031
+sleep 1
+> pbot spawn ne03 60088.5 -60 52024.5 minecraft:overworld survival
+sleep 5
+> kill @e[type=item,x=60064,y=-64,z=52000,dx=31,dy=20,dz=31]
+> fill 60066 -60 52002 60076 -60 52012 minecraft:oak_fence hollow
+> setblock 60068 -60 52004 incubation:hay_nest
+> setblock 60074 -60 52004 creativedelight:duck_nest
+> setblock 60071 -60 52010 creativedelight:goose_nest
+> summon minecraft:chicken 60069.5 -60 52005.5 {PersistenceRequired:1b,EggLayTime:300,Tags:["ne03"]}
+> summon untitledduckmod:duck 60073.5 -60 52005.5 {PersistenceRequired:1b,duckEggLayTime:300,Tags:["ne03"]}
+> summon untitledduckmod:goose 60071.5 -60 52008.5 {PersistenceRequired:1b,gooseEggLayTime:300,Tags:["ne03"]}
+sleep 1
+> cdevtest tickwarp 400
+waitlog verb=tickwarp end=done 60
+> execute if block 60068 -60 52004 incubation:hay_chicken_nest run say NE03 HAY
+> execute if block 60074 -60 52004 creativedelight:duck_egg_nest run say NE03 DUCK
+> execute if block 60071 -60 52010 creativedelight:goose_egg_nest run say NE03 GOOSE
+expect \] NE03 HAY\s*$
+expect \] NE03 DUCK\s*$
+expect \] NE03 GOOSE\s*$
+> cdevtest count 60066 -60 52002 60076 -60 52012 incubation:hay_duck_nest
+expect verb=count block=incubation:hay_duck_nest n=0\b
+reject (Exception|/ERROR\]).*(LayEggInNest|incubation\.)
+> kill @e[tag=ne03]
+> fill 60066 -60 52002 60076 -60 52012 minecraft:air
+> pbot remove ne03
+reject (\[cdevtest\] .*(done=0|error=)|Unknown (item|block|block type|entity)|Incorrect argument for command|Unknown or incomplete command|That position is not loaded|No player was found)
+
+## SQ-NE-05 | Hopper under a filled nest pulls the eggs one at a time
+@group A
+@commands a hopper in the ground under `creativedelight:duck_egg_nest[eggs=3]`; `/cdevtest watch` the nest every tick; read the hopper
+@pass the watch shows eggs 3 -> 2 -> 1 -> empty `creativedelight:duck_nest`; the hopper holds 3 duck eggs (NE-07)
+@fails eggs stay: the nest block entity type does not accept our `BirdNestBlock` (`WaterfowlNests` registration); all at once: not Incubation's push
+@reviewed 2026-12-04
+@from NE-07
+pace 0.3
+> forceload add 60096 52000 60127 52031
+sleep 1
+> setblock 60100 -61 52005 minecraft:hopper
+pace 0
+> setblock 60100 -60 52005 creativedelight:duck_egg_nest[eggs=3]
+> cdevtest watch 60100 -60 52005 20 1 what=state
+pace 0.3
+waitlog verb=watch end=done 30
+expect verb=watch t=\d+ state="?creativedelight:duck_egg_nest\[eggs[=]2
+expect verb=watch t=\d+ state="?creativedelight:duck_egg_nest\[eggs[=]1
+expect verb=watch t=\d+ state="?creativedelight:duck_nest
+> cdevtest inv 60100 -61 52005
+expect verb=inv slot=0 item=untitledduckmod:duck_egg\*3\b
+> setblock 60100 -60 52005 minecraft:air
+> setblock 60100 -61 52005 minecraft:grass_block
+reject (\[cdevtest\] .*(done=0|error=)|Unknown (item|block|block type|entity)|Incorrect argument for command|Unknown or incomplete command|That position is not loaded|No player was found)
+
+## SQ-NE-06 | Nests compost at 65 % and catch fire
+@group A
+@commands one duck nest into each of 30 empty composters (`/cdevtest use`), `/cdevtest ages` of the composter levels; then fire on netherrack beside two duck and two goose nests on a stone floor, `/cdevtest tickwarp 2400`
+@pass composter level mean 0.40 to 0.90 (65 % expected, about 19 of 30); no duck or goose nest left beside the fire (NE-09)
+@fails mean 0: `kubejs_startup/incubation/compost.js` row not loaded (startup log); nests kept: flammability not set (`WaterfowlNests`, Incubation `HAY_NEST` properties)
+@reviewed 2026-12-04
+@from NE-09
+pace 0.3
+> gamerule doDaylightCycle false
+> gamerule doFireTick true
+> time set noon
+> weather clear 1000000
+> forceload add 60128 52000 60159 52031
+sleep 1
+> fill 60140 -60 52012 60145 -60 52016 minecraft:composter
+> cdevtest use 60140 -60 52012 held=creativedelight:duck_nest face=up
+> cdevtest use 60141 -60 52012 held=creativedelight:duck_nest face=up
+> cdevtest use 60142 -60 52012 held=creativedelight:duck_nest face=up
+> cdevtest use 60143 -60 52012 held=creativedelight:duck_nest face=up
+> cdevtest use 60144 -60 52012 held=creativedelight:duck_nest face=up
+> cdevtest use 60145 -60 52012 held=creativedelight:duck_nest face=up
+> cdevtest use 60140 -60 52013 held=creativedelight:duck_nest face=up
+> cdevtest use 60141 -60 52013 held=creativedelight:duck_nest face=up
+> cdevtest use 60142 -60 52013 held=creativedelight:duck_nest face=up
+> cdevtest use 60143 -60 52013 held=creativedelight:duck_nest face=up
+> cdevtest use 60144 -60 52013 held=creativedelight:duck_nest face=up
+> cdevtest use 60145 -60 52013 held=creativedelight:duck_nest face=up
+> cdevtest use 60140 -60 52014 held=creativedelight:duck_nest face=up
+> cdevtest use 60141 -60 52014 held=creativedelight:duck_nest face=up
+> cdevtest use 60142 -60 52014 held=creativedelight:duck_nest face=up
+> cdevtest use 60143 -60 52014 held=creativedelight:duck_nest face=up
+> cdevtest use 60144 -60 52014 held=creativedelight:duck_nest face=up
+> cdevtest use 60145 -60 52014 held=creativedelight:duck_nest face=up
+> cdevtest use 60140 -60 52015 held=creativedelight:duck_nest face=up
+> cdevtest use 60141 -60 52015 held=creativedelight:duck_nest face=up
+> cdevtest use 60142 -60 52015 held=creativedelight:duck_nest face=up
+> cdevtest use 60143 -60 52015 held=creativedelight:duck_nest face=up
+> cdevtest use 60144 -60 52015 held=creativedelight:duck_nest face=up
+> cdevtest use 60145 -60 52015 held=creativedelight:duck_nest face=up
+> cdevtest use 60140 -60 52016 held=creativedelight:duck_nest face=up
+> cdevtest use 60141 -60 52016 held=creativedelight:duck_nest face=up
+> cdevtest use 60142 -60 52016 held=creativedelight:duck_nest face=up
+> cdevtest use 60143 -60 52016 held=creativedelight:duck_nest face=up
+> cdevtest use 60144 -60 52016 held=creativedelight:duck_nest face=up
+> cdevtest use 60145 -60 52016 held=creativedelight:duck_nest face=up
+> cdevtest ages 60140 -60 52012 60145 -60 52016 minecraft:composter prop=level
+expect verb=ages block=minecraft:composter prop=level n=30 mean=0\.([4-8]\d\d|900)\b
+> fill 60140 -60 52012 60145 -60 52016 minecraft:air
+> fill 60128 -61 52000 60140 -61 52010 minecraft:stone
+> setblock 60134 -61 52005 minecraft:netherrack
+> setblock 60133 -60 52005 creativedelight:duck_nest
+> setblock 60135 -60 52005 creativedelight:duck_nest
+> setblock 60134 -60 52004 creativedelight:goose_nest
+> setblock 60134 -60 52006 creativedelight:goose_nest
+> setblock 60134 -60 52005 minecraft:fire
+> cdevtest tickwarp 2400
+waitlog verb=tickwarp end=done 120
+> cdevtest count 60130 -60 52001 60138 -58 52009 creativedelight:duck_nest
+> cdevtest count 60130 -60 52001 60138 -58 52009 creativedelight:goose_nest
+expect verb=count block=creativedelight:duck_nest n=0\b
+expect verb=count block=creativedelight:goose_nest n=0\b
+> fill 60128 -60 52000 60140 -58 52010 minecraft:air
+> fill 60128 -61 52000 60140 -61 52010 minecraft:grass_block
+reject (\[cdevtest\] .*(done=0|error=)|Unknown (item|block|block type|entity)|Incorrect argument for command|Unknown or incomplete command|That position is not loaded|No player was found)

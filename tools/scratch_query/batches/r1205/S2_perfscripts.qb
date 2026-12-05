@@ -1,0 +1,71 @@
+# Scratch run r1205, row writer S2 (fork G3), 2026-12-04: the operator perf scripts of the server package
+# (server/perf/dump.sh, report.sh; perf.md 3.1 to 3.5 live checks PF-01 to PF-11).
+# Own boot. The scratch server records JFR from user_jvm_args.txt, which `java @user_jvm_args.txt` hides from the process
+# command line; dump.sh and report.sh find the recording by that command line (as LaunchServer.sh's JVMARGS put it there),
+# so the prep inlines the file into run.sh. Fake secrets (rcon password, a token key in a scratch toml) for the redaction row.
+
+@@section 1
+@@title S2 server perf scripts: dump, report, redaction, clean stop (r1205)
+@@date 2026-12-04
+@@jars creativecommon
+@@reviewed 2026-12-04
+@@sources feature_writeup/perf.md
+@@code server/perf/dump.sh server/perf/report.sh server/perf/ce-server.jfc server/LaunchServer.sh tools/perf/perf_report.py tools/perf/report_html.py
+@@prep rcon.password=FAKERCONPW123
+@@prep toml zzfakesecrets-common.toml discord botToken "FAKEDISCORDTOK456"
+@@prep copy server/perf/dump.sh perf/
+@@prep copy server/perf/report.sh perf/
+@@prep run sed -i 's|@user_jvm_args.txt|$(cat user_jvm_args.txt)|' run.sh && grep -c 'cat user_jvm_args.txt' run.sh
+
+## SQ-PF-22 | Recording starts with the server: console line, repository folder, launch flags
+@group A
+@commands Boot; read `console.log`, `perf/jfr-repo/`, and the server JVM's own flags (pid by working folder, `/proc/PID/cmdline` counted, never printed)
+@pass `console.log` has `Started recording 1`; `perf/jfr-repo/<date>_<pid>/` exists for the running JVM; the JVM has `-Xmx6G`, `-XX:FlightRecorderOptions=stackdepth=256,repository=perf/jfr-repo` and `-XX:StartFlightRecording=name=ce,...` (3 of 3). The scratch launch has no `maxage=30m` (LaunchServer.sh has); the LaunchServer.sh launch itself is the deploy check
+@fails JFR options lost from the launch (`server/LaunchServer.sh` JVMARGS, scratch `user_jvm_args.txt`), or `ce-server.jfc` missing from `perf/`
+@reviewed 2026-12-04
+@from PF-01
+bootexpect Done \(
+shell grep -m1 "Started recording 1" console.log
+shell P=; for p in $(pgrep -x java); do [ "$(readlink -f /proc/$p/cwd)" = "$(pwd -P)" ] && P=$p; done; echo "server pid found: ${P:+yes}"; ls -d perf/jfr-repo/*_"$P"/ && n=$(tr '\0' '\n' < /proc/$P/cmdline | grep -E '^(-Xmx6G|-XX:FlightRecorderOptions=stackdepth=256,repository=perf/jfr-repo|-XX:StartFlightRecording=name=ce,.*)$' | wc -l); echo "launch flags $n of 3"; test "$n" = 3
+
+## SQ-PF-23 | dump.sh saves a window; a lag spike shows in Busy seconds; --baseline adds change columns
+@group A
+@commands `perf/dump.sh 10m`; a 32 x 32 grass layer given 8000 random ticks per block in one command (a server-thread spike of seconds); `perf/dump.sh 5m lagspike`; `perf_report.py` on the first dump, then on the spike dump with `--baseline` the first's `.summary.json`
+@pass Both dumps print `Saved ... to .../perf/recordings/server-<date>-<time>[-lagspike].jfr`; the spike report's Busy seconds section has a table (not "No second reached 50% busy"); the baseline report has `change (pts)` columns. LOOK: the mods whose share jumps in Busy seconds include minecraft/forge or creativedevtools (the random-tick command)
+@fails `server/perf/dump.sh` (pid search by `StartFlightRecording=name=ce`, jcmd path), `tools/perf/perf_report.py` spike or baseline code, `tools/perf/report_html.py`
+@reviewed 2026-12-04
+@from PF-04 PF-06 PF-08
+> forceload add 54064 52000 54095 52031
+sleep 3
+shell bash perf/dump.sh 10m | tee ../pf23_a.txt; grep -qE "^Saved .* to .*/perf/recordings/server-[0-9]+-[0-9]+\.jfr$" ../pf23_a.txt
+sleep 5
+> cdevtest randomtick 54064 -61 52000 54095 -61 52031 8000
+waitlog verb=randomtick .*done=1 900
+sleep 5
+shell bash perf/dump.sh 5m lagspike | tee ../pf23_b.txt; grep -qE "^Saved .* to .*/perf/recordings/server-[0-9]+-[0-9]+-lagspike\.jfr$" ../pf23_b.txt
+shell A=$(ls -t perf/recordings/server-*.jfr | grep -v lagspike | head -1); B=$(ls -t perf/recordings/server-*-lagspike.jfr | head -1); echo "base $A spike $B"; python3 -I $INST/tools/perf/perf_report.py "$A" --out ../pf23_base.html > ../pf23_r1.txt 2>&1; tail -2 ../pf23_r1.txt; python3 -I $INST/tools/perf/perf_report.py "$B" --out ../pf23_spike.html --baseline ../pf23_base.summary.json > ../pf23_r2.txt 2>&1; tail -2 ../pf23_r2.txt; python3 -I -c "import re,sys; t=open(sys.argv[1]).read(); i=t.find('<h2>Busy seconds</h2>'); sec=t[i:t.find('<h2>', i+5)]; rows=re.findall(r'<tr>(.*?)</tr>', sec)[:6]; print('busy section', i >= 0, 'none-busy note', 'No second reached' in sec, 'change cols', t.count('change (pts)')); [print(re.sub(r'<[^>]+>', ' ', r)) for r in rows]; sys.exit(0 if i >= 0 and 'No second reached' not in sec and 'change (pts)' in t else 1)" ../pf23_spike.html
+reject (\[cdevtest\] .*(done=0|error=)|Unknown or incomplete command|Incorrect argument for command|That position is not loaded)
+look rows/SQ-PF-23.shell.txt: the Busy seconds rows name the mods of the spike (minecraft/forge, creativedevtools) with a jump over their overall share
+
+## SQ-PF-24 | report.sh with the server running: archive contents, secrets blanked, player IPs masked
+@group A
+@commands Chat line holding the fake rcon password, the fake toml token and `/10.20.30.40:5555`; `perf/report.sh 10m`; the archive read with python (zip or tar.gz)
+@pass `Saved ... perf/reports/<name>.zip` (or .tar.gz); the archive has `recording.jfr`, `jvm/threads-1..3.txt`, `logs/`, `system.txt`, `files.sha1`, `REPORT.md`; its text files hold neither fake secret (0 hits) nor `10.20.30.40`, and at least one `/<ip>`
+@fails `server/perf/report.sh` redaction (secret list from server.properties and config tomls, the IP gsub) or a section that copies a file without `redact`
+@reviewed 2026-12-04
+@from PF-09 PF-10
+> say pf24 check FAKERCONPW123 FAKEDISCORDTOK456 from /10.20.30.40:5555
+sleep 3
+shell bash perf/report.sh 10m | tee ../pf24.txt; Z=$(sed -nE 's/^Saved .* to (.*\.(zip|tar\.gz))$/\1/p' ../pf24.txt | tail -1); echo "archive: $Z"; python3 -I -c "import sys,zipfile,tarfile; p=sys.argv[1]; z=zipfile.ZipFile(p) if p.endswith('.zip') else None; t=None if z else tarfile.open(p); names=z.namelist() if z else [m.name for m in t.getmembers() if m.isfile()]; rd=(lambda n: z.read(n)) if z else (lambda n: t.extractfile(n).read()); need=['recording.jfr','jvm/threads-1.txt','jvm/threads-2.txt','jvm/threads-3.txt','system.txt','files.sha1','REPORT.md']; miss=[n for n in need if not any(x.endswith('/'+n) for x in names)]; logs=[x for x in names if '/logs/' in x]; blob=b''.join(rd(n) for n in names if not n.endswith('.jfr') and not n.endswith('/')); sec=blob.count(b'FAKERCONPW123')+blob.count(b'FAKEDISCORDTOK456'); ip=blob.count(b'10.20.30.40'); masked=blob.count(b'/<ip>'); print('files', len(names), 'missing', miss, 'logs', len(logs), 'secret hits', sec, 'raw ip', ip, 'masked', masked); sys.exit(0 if not miss and logs and sec == 0 and ip == 0 and masked > 0 else 1)" "$Z"
+
+## SQ-PF-25 | Clean stop: repository folder removed, exit dump written; report.sh after the stop takes it as the previous run
+@group A
+@commands Note the running JVM's `perf/jfr-repo/<date>_<pid>/` and the `perf/exit/` count; restart (a clean `stop`); check both; `perf/report.sh 2m afterstop`
+@pass After the stop the old repository folder is gone and `perf/exit/` holds one more `hotspot-pid-<pid>-...jfr`; the report prints `Took the recording of a previous run: perf/exit/hotspot-pid-...` and its archive has `previous-run/hotspot-pid-...jfr`. Not covered: the watchdog crash and `kill -9` cases of PF-11, and LaunchServer.sh's keep-3 pruning of `perf/exit/`
+@fails JFR `dumponexit` / `filename=perf/exit` lost from the launch flags, or `server/perf/report.sh` previous-run search (PREV_EXIT, LOOKBACK)
+@reviewed 2026-12-04
+@from PF-07 PF-11
+shell P=; for p in $(pgrep -x java); do [ "$(readlink -f /proc/$p/cwd)" = "$(pwd -P)" ] && P=$p; done; ls -d perf/jfr-repo/*_"$P"/ | tee ../pf25_repo.txt; ls perf/exit | wc -l | tee ../pf25_exitn.txt; test -s ../pf25_repo.txt
+restart
+shell R=$(cat ../pf25_repo.txt); B=$(cat ../pf25_exitn.txt); N=$(ls perf/exit | wc -l); H=$(ls -t perf/exit | head -1); echo "old repo $R exists: $([ -d "$R" ] && echo yes || echo no); exit files $B -> $N, newest $H"; test ! -d "$R" && test "$N" -gt "$B" && case "$H" in hotspot-pid-*.jfr) true;; *) false;; esac
+shell bash perf/report.sh 2m afterstop | tee ../pf25.txt; grep -q "Took the recording of a previous run: perf/exit/hotspot-pid-" ../pf25.txt; Z=$(sed -nE 's/^Saved .* to (.*\.(zip|tar\.gz))$/\1/p' ../pf25.txt | tail -1); python3 -I -c "import sys,zipfile,tarfile; p=sys.argv[1]; n=zipfile.ZipFile(p).namelist() if p.endswith('.zip') else tarfile.open(p).getnames(); prev=[x for x in n if '/previous-run/hotspot-pid-' in x and x.endswith('.jfr')]; print('previous-run', prev); sys.exit(0 if prev else 1)" "$Z"

@@ -7,7 +7,7 @@
 @@date 2026-11-01
 @@jars creativecommon creativedevtools
 @@sources feature_writeup/creative_devtools.md
-@@code development/creativeDevtools/src/main/java/com/SaintAlfonzo/creativedevtools development/creativeDevtools/src/main/resources/data development/creativeDevtools/src/main/resources/kubejs_startup/creativedevtools kubejs/data/creativedevtools/kubejs development/creativeDevtools/src/main/resources/META-INF/mods.toml development/creativeCommon/src/main/java/com/SaintAlfonzo/creativecommon/util/LevelRandomHook.java development/creativeCommon/src/main/java/com/SaintAlfonzo/creativecommon/util/BlockStateLookupHook.java development/creativeCommon/src/main/java/com/SaintAlfonzo/creativecommon/mixin/LevelThreadSafeRandomMixin.java
+@@code development/creativeDevtools/build.gradle development/creativeDevtools/src/main/java/com/SaintAlfonzo/creativedevtools/CreativeDevtools.java development/creativeDevtools/src/main/java/com/SaintAlfonzo/creativedevtools/cdevplace development/creativeDevtools/src/main/java/com/SaintAlfonzo/creativedevtools/dump development/creativeDevtools/src/main/java/com/SaintAlfonzo/creativedevtools/probe development/creativeDevtools/src/main/resources/META-INF/mods.toml development/creativeDevtools/src/main/resources/kubejs_startup/creativedevtools kubejs/data/creativedevtools/kubejs/_core kubejs/data/creativedevtools/kubejs/create kubejs/data/creativedevtools/kubejs/dump kubejs/data/creativedevtools/kubejs/flowerworld
 @@text
 @@text Run 2026-11-01 (rcs1, [scratch_run_2026-11-01.md](scratch_run_2026-11-01.md) 6): SQ-CDV-01 to -04 PASS. SQ-CAL-06's locate and
 @@text `/dumpclimatecaves` need a group B world (superflat has no arid biome and no multi_noise overworld).
@@ -38,6 +38,7 @@ look startup core finished; toml has [debug.*], [worldgen.mass_place], [features
 @pass Each command answers (no "Unknown command"); `/recipescan` prints its summary line; `/dumpspawns` writes `kubejs/exported/spawns.json`
 @fails A script without `global.CDV`, or `SpawnDump` class name not updated in `dump_spawns.js`
 @from batches/r1106spf/b1.qb
+@code development/creativeDevtools/build.gradle development/creativeDevtools/src/main/java/com/SaintAlfonzo/creativedevtools/CreativeDevtools.java development/creativeDevtools/src/main/java/com/SaintAlfonzo/creativedevtools/cdevplace development/creativeDevtools/src/main/java/com/SaintAlfonzo/creativedevtools/dump development/creativeDevtools/src/main/resources/META-INF/mods.toml development/creativeDevtools/src/main/resources/kubejs_startup/creativedevtools kubejs/data/creativedevtools/kubejs/_core kubejs/data/creativedevtools/kubejs/dump kubejs/data/creativedevtools/kubejs/flowerworld
 # judge-5, 2026-11-18: roots renamed /cegen /ceperf /ceplace -> /cdevgen /cdevperf /cdevplace
 > cdevgen list
 > cdevperf status
@@ -79,6 +80,7 @@ sleep 5
 @pass The test recipes are listed under `creativedevtools:` ids (one `*_mech_crafting` per metal and wood, netherite, one sequenced assembly); with the probe on the world loads, and only `[LevelRandomProbe] off-thread` WARN lines (or none) appear
 @fails Recipes still under `creativeengineering:` (NCH namespace not switched), or the probe factory not registered on the hook
 @from batches/r1106spf/b1.qb
+@code development/creativeDevtools/build.gradle development/creativeDevtools/src/main/java/com/SaintAlfonzo/creativedevtools/CreativeDevtools.java development/creativeDevtools/src/main/java/com/SaintAlfonzo/creativedevtools/probe development/creativeDevtools/src/main/resources/META-INF/mods.toml development/creativeDevtools/src/main/resources/kubejs_startup/creativedevtools kubejs/data/creativedevtools/kubejs/_core kubejs/data/creativedevtools/kubejs/create kubejs/data/creativedevtools/kubejs/dump
 > dumprecipes create
 sleep 20
 shell grep -rho "creativedevtools:[^\"]*" kubejs/exported/recipes/ | sort -u | head -30

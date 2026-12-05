@@ -1,0 +1,70 @@
+# Scratch run r1205, row writer S1 (2026-12-04): mob spawn tuning tests without rows (mob_spawns.md).
+# Group A superflat (plains, a grassy biome); natural spawns by `/cdevtest natspawn` with a bot in range.
+# perf/runs/r1205w/S1_map.csv maps tests.
+
+@@section 1
+@@title S1 mob spawn tuning (r1205)
+@@date 2026-12-04
+@@reviewed 2026-12-04
+@@jars creativeworldgen creativedevtools
+@@sources feature_writeup/mob_spawns.md
+@@code kubejs/generation_scripts/worldgen/mob_spawns.json kubejs/data/creativeworldgen/kubejs/worldgen/mob_spawns.js kubejs/data/creativedevtools/kubejs/dump/dump_spawns.js
+@@prep difficulty=normal spawn-animals=true spawn-npcs=true spawn-monsters=true
+
+## SQ-MS-01 | Mob spawns: /dumpall runs /dumpspawns
+@group A
+@commands `/dumpall`
+@pass MS-02: the dumpall log names `/dumpspawns`, a `[dumpspawns] N biomes, M mobs -> kubejs/exported/spawns.json` line follows and dumpall ends `all N dumps done`
+@fails dump_spawns.js missing from the dumpall list (DumpAll in Creative Devtools)
+@reviewed 2026-12-04
+@from MS-02
+> dumpall
+waitlog \[dumpall\] all \d+ dumps done 300
+expect \[dumpall\] /dumpspawns
+expect \[dumpspawns\] \d+ biomes, \d+ mobs -> kubejs/exported/spawns\.json
+reject \[dumpall\] .*\bfail
+
+## SQ-MS-02 | Mob spawns: a test rule's change record in spawns.json
+@group A
+@commands add rule `test_cow_plains` (cow x2 in plains) to the scratch mob_spawns.json, restart, `/dumpspawns`, read spawns.json; rule removed and restart
+@pass MS-09: `tuning.biomes["minecraft:plains"].changes` holds `test_cow_plains: scaled x2.0: 8 -> 16` and `before` lists cow 8 (MS-08's log line `1 biomes changed` style is read too)
+@fails mob_spawns.js change record or SpawnDump's tuning block
+@reviewed 2026-12-04
+@from MS-09
+edit cp kubejs/generation_scripts/worldgen/mob_spawns.json s1_mob_spawns.bak && python3 -I -c "import json; p='kubejs/generation_scripts/worldgen/mob_spawns.json'; d=json.load(open(p)); d['rules'].append({'id':'test_cow_plains','mob':'minecraft:cow','action':'scale','factor':2,'add':['minecraft:plains']}); json.dump(d,open(p,'w'),indent=2)"
+restart 900
+> dumpspawns
+waitlog \[dumpspawns\] \d+ biomes, \d+ mobs 120
+shell python3 -I -c "import json,sys; d=json.load(open('kubejs/exported/spawns.json')); b=d['tuning']['biomes']['minecraft:plains']; ch=b.get('changes'); print('MS-09 changes', ch); print('MS-09 before', json.dumps(b.get('before'))[:300]); ok=any('test_cow_plains: scaled x2.0: 8 -> 16' in str(c) for c in (ch if isinstance(ch,list) else [ch])); sys.exit(0 if ok else 1)"
+look MS-09: `before` lists minecraft:cow with weight 8
+edit mv s1_mob_spawns.bak kubejs/generation_scripts/worldgen/mob_spawns.json
+restart 900
+
+## SQ-MS-03 | Mob spawns: animals on dirt at night; ducks on a pond, not on dry grass
+@group A
+@commands three chunks: one of dirt, one a 1-deep pond, one dry grass 16 blocks from the water; midnight; a bot in range; `/cdevtest natspawn ... creature` on each
+@pass MS-16: the dirt chunk spawns animals (mobs at least 1 in 3000 calls, night); MS-20: the pond chunk spawns `untitledduckmod:duck`, the dry grass chunk none
+@fails spawn_ground (#minecraft:animals_spawnable_on gets #minecraft:dirt) or the waterfowl_ponds condition of rule duck_ponds
+@reviewed 2026-12-04
+@from MS-16 MS-20
+pace 0.5
+> gamerule doMobSpawning false
+> gamerule doDaylightCycle false
+> time set midnight
+> forceload add 11296 11296 11375 11343
+sleep 3
+> fill 11296 -61 11296 11311 -61 11311 minecraft:water
+> fill 11328 -61 11296 11343 -61 11311 minecraft:grass_block
+> fill 11360 -61 11296 11375 -61 11311 minecraft:dirt
+> fill 11296 -60 11296 11375 -50 11311 minecraft:air
+> pbot spawn ms3 11336.5 -60 11340.5 minecraft:overworld creative
+sleep 5
+> cdevtest natspawn 11368 11304 creature calls=3000
+expect verb=natspawn calls=3000 mobs=[1-9]\d* chunk=\S+ category=creature
+> cdevtest natspawn 11304 11304 creature calls=3000
+expect verb=natspawn type=untitledduckmod:duck n=[1-9]
+> cdevtest natspawn 11336 11304 creature calls=3000
+count verb=natspawn type=untitledduckmod:duck n=[1-9] == 1
+look MS-20 dry grass: the third natspawn (chunk 708,706) lists other animals but no duck; only the pond call prints a duck line
+> pbot remove ms3
+reject (\[cdevtest\] .*(done=0|error=)|Unknown or incomplete command|Incorrect argument for command)

@@ -1,0 +1,57 @@
+# Row writer C2 (plan_serious_fixes.md step R, 2026-12-04): ST-64 and ST-65 (terrain adaptation switches) on a server:
+# the writeup's "rejoin" is a server restart, "new chunks" a fresh far area per boot. Group B (normal world, seed
+# 8675309). Map: perf/runs/r1205w/C2_map.csv.
+
+@@section 1
+@@title SQ-ST terrain adaptation switches: skirtBump, terrainAdaptation off, templateTrim off ([structure_tuning.md](../../../../feature_writeup/structure_tuning.md) terrain adaptation tests)
+@@date 2026-12-04
+@@reviewed 2026-12-04
+@@jars creativeworldgen
+@@sources feature_writeup/structure_tuning.md
+@@code development/creativeWorldgen/src/main/java/com/SaintAlfonzo/creativeworldgen/worldgen config/creativeworldgen-common.toml
+@@prep level-seed=8675309
+@@table
+
+## SQ-ST-12 | skirtBump 4 widens the blend to vanilla's; terrainAdaptation off brings the flat beard back; templateTrim off too brings pads and notches back (ST-64, ST-65)
+@group B
+@commands per boot a fresh area: locate `watchtower_building:fresh_watchtower`, forceload around it, `cdevtest under` (air_below, over6, ring); boot 1 defaults; restart with `skirtBump = 4`; restart with skirtBump 0 and `terrainAdaptation = false`; restart with `templateTrim = false` as well; then both back on
+@pass ST-64: with skirtBump 4 the ring of adapted columns is about 8 blocks wide (vanilla's) but still follows the building (LOOK on the `under` ring against boot 1). ST-65: with terrainAdaptation off the structure's own flat beard comes back (more ring columns at floor height); with templateTrim off as well, `air_below` / pad columns come back (pads and notches). LOOK, comparing the four `under` blocks
+@fails no change: the switch read only at world creation, or the tag lookup cached across restarts (TerrainAdaptation / TemplateTrim)
+@from ST-64 ST-65
+@absent watchtower_building:fresh_watchtower (structure id: the registry dump has no structure registry)
+> execute positioned 21000 70 0 run locate structure watchtower_building:fresh_watchtower
+waitlog (The nearest watchtower_building:fresh_watchtower is at|Could not find) 900
+capture WA The nearest watchtower_building:fresh_watchtower is at \[(-?\d+), (~|-?\d+), (-?\d+)\]
+> forceload add {WA1-32} {WA3-32} {WA1+32} {WA3+32}
+sleep 20
+> cdevtest under {WA1} {WA3} 2 watchtower_building:fresh_watchtower
+edit python3 "$INST/tools/scratch_query/qrun.py" toml config/creativeworldgen-common.toml worldgen.terrain_adaptation skirtBump 4
+restart
+> execute positioned 31000 70 0 run locate structure watchtower_building:fresh_watchtower
+waitlog (The nearest watchtower_building:fresh_watchtower is at|Could not find) 900
+capture WB The nearest watchtower_building:fresh_watchtower is at \[(-?\d+), (~|-?\d+), (-?\d+)\]
+> forceload add {WB1-32} {WB3-32} {WB1+32} {WB3+32}
+sleep 20
+> cdevtest under {WB1} {WB3} 2 watchtower_building:fresh_watchtower
+edit python3 "$INST/tools/scratch_query/qrun.py" toml config/creativeworldgen-common.toml worldgen.terrain_adaptation skirtBump 0
+edit python3 "$INST/tools/scratch_query/qrun.py" toml config/creativeworldgen-common.toml worldgen.systems terrainAdaptation false
+restart
+> execute positioned 41000 70 0 run locate structure watchtower_building:fresh_watchtower
+waitlog (The nearest watchtower_building:fresh_watchtower is at|Could not find) 900
+capture WC The nearest watchtower_building:fresh_watchtower is at \[(-?\d+), (~|-?\d+), (-?\d+)\]
+> forceload add {WC1-32} {WC3-32} {WC1+32} {WC3+32}
+sleep 20
+> cdevtest under {WC1} {WC3} 2 watchtower_building:fresh_watchtower
+edit python3 "$INST/tools/scratch_query/qrun.py" toml config/creativeworldgen-common.toml worldgen.systems templateTrim false
+restart
+> execute positioned 51000 70 0 run locate structure watchtower_building:fresh_watchtower
+waitlog (The nearest watchtower_building:fresh_watchtower is at|Could not find) 900
+capture WD The nearest watchtower_building:fresh_watchtower is at \[(-?\d+), (~|-?\d+), (-?\d+)\]
+> forceload add {WD1-32} {WD3-32} {WD1+32} {WD3+32}
+sleep 20
+> cdevtest under {WD1} {WD3} 2 watchtower_building:fresh_watchtower
+edit python3 "$INST/tools/scratch_query/qrun.py" toml config/creativeworldgen-common.toml worldgen.systems terrainAdaptation true
+edit python3 "$INST/tools/scratch_query/qrun.py" toml config/creativeworldgen-common.toml worldgen.systems templateTrim true
+restart
+reject (Unknown (item|block|block type|entity)|Incorrect argument for command|Unknown or incomplete command|\[cdevtest\] .*error=)
+look four `under` blocks in order (defaults, skirtBump 4, adaptation off, trim off too): ring columns at floor height grow with adaptation off; air_below / over6 (pads, notches) come back with trim off; skirtBump 4 widens the ring to about 8 blocks against the defaults

@@ -1,0 +1,342 @@
+# Run r1205 (row writer C2, plan_serious_fixes.md step R, 2026-12-04): client rows for advancements, armor effect
+# tooltips, camera bags, can parity, composting and Creative Calendar tests that had no batch row. Client from
+# run_captures.py serve, single-player capture world (void, platforms near y 100); each row its own area x 4000 + 64 n.
+@@section 1
+@@title CQ-AV / CQ-AE / CQ-CB / CQ-CP / CQ-CM / CQ-CAL client checks, 2026-12-04
+@@date 2026-12-04
+@@reviewed 2026-12-04
+@@jars creativecommon creativedelight creativeequipment creativecalendar creativedevtools exposure
+@@table
+
+## CQ-AV-07 | advancement screen empty; crafting-table, log and Nether advancements give no toast or chat line
+@group client
+@commands open the advancement screen (key.advancements), read and shot; give a crafting table and an oak log, go to the Nether and back (shots right after each)
+@pass AV-01: the screen opens with no tabs and no advancements. AV-02: no toast in any shot; latest.log has no "has made the advancement" / "has reached the goal" / "has completed the challenge" line
+@fails Creative Common's advancement drop (`[advancements] enabled` in creativecommon-common.toml, the loader hook in advancements.md 3)
+@sources feature_writeup/advancements.md
+@code development/creativeCommon/src/main/java/com/SaintAlfonzo/creativecommon/CommonConfig.java
+@jars creativecommon
+@from AV-01 AV-02
+do {"macro": "clean_shot"}
+> forceload add 4000 4000 4031 4031
+> fill 4000 99 4000 4015 99 4015 minecraft:stone
+do {"look": {"from": "4004 101.62 4004", "yaw": 0, "pitch": 10}}
+do {"wait": "chunks"}
+do {"press": "key.advancements"}
+do {"wait": 10}
+do {"screen_info": true}
+shot advancement_screen
+do {"screen": "close"}
+> give @s minecraft:crafting_table
+do {"wait": 10}
+shot after_crafting_table
+> give @s minecraft:oak_log
+do {"wait": 10}
+shot after_log
+> execute in minecraft:the_nether run tp @s 4004 120 4004
+do {"wait": 30}
+shot after_nether
+> execute in minecraft:overworld run tp @s 4004 100 4004
+do {"wait": 20}
+reject has (made the advancement|reached the goal|completed the challenge)
+look AV-01: the screen shows no tabs and no advancements; AV-02: no toast at the top right in after_crafting_table, after_log, after_nether
+> clear @s
+> fill 4000 99 4000 4015 99 4015 minecraft:air
+> forceload remove 4000 4000 4031 4031
+do {"macro": "clean_shot_end"}
+
+## CQ-AV-08 | [advancements] enabled = true, /reload fills the screen; false again empties it
+@group client
+@commands `enabled = true` in creativecommon-common.toml, `/reload`, open the advancement screen (shot); `enabled = false`, `/reload`, open again (shot)
+@pass AV-04: with true the screen has tabs and advancements (progress from before the switch is gone, 3.1); with false empty again
+@fails the drop reads the value once at startup instead of on reload
+@sources feature_writeup/advancements.md
+@code development/creativeCommon/src/main/java/com/SaintAlfonzo/creativecommon/CommonConfig.java
+@jars creativecommon
+@from AV-04
+# live edit then /reload is the test (lint cfgedit W accepted)
+do {"macro": "clean_shot"}
+shell python3 "$INST/tools/scratch_query/qrun.py" toml config/creativecommon-common.toml advancements enabled true
+sleep 3
+> reload
+sleep 15
+do {"press": "key.advancements"}
+do {"wait": 10}
+shot advancements_on
+do {"screen": "close"}
+shell python3 "$INST/tools/scratch_query/qrun.py" toml config/creativecommon-common.toml advancements enabled false
+sleep 3
+> reload
+sleep 15
+do {"press": "key.advancements"}
+do {"wait": 10}
+shot advancements_off
+do {"screen": "close"}
+look AV-04: advancements_on shows tabs and advancements, advancements_off none
+do {"macro": "clean_shot_end"}
+
+## CQ-AE-06 | armor set and echo tooltips: one "With full set on" block, infinite lines; echo tool on-hit lines
+@group client
+@commands tooltip_text reads of the four netherite pieces, iron chestplate, upgraded dragon chestplate, the four echo armor pieces, echo pickaxe / axe / shovel / hoe
+@pass AE-01: every netherite piece has "With full set on:", Fire Resistance, Lava Vision, Knockback Resistance, each "(infinite)". AE-04 / AE-07 (tooltip half): the iron chestplate and the winged dragon chestplate show the block once. AE-09: echo pieces show "Night Vision (infinite)" and "Phantom Bane (infinite)", nothing about Resistance or Strength, one "With full set on" block. AE-13 (tooltip half): echo tools "On hit, inflicts to target:", Weakness and Darkness lines with "(5 sec.)"
+@fails `armor_effects.js` tooltip builder (Creative Common), `EchoArmorTooltipMixin` (Equipment), `gear_effects.js` onHit tooltip
+@sources feature_writeup/armor_effects.md
+@code development/creativeCommon/src/main/resources/kubejs_startup/creativecommon/effects/armor_effects.js development/creativeEquipment/src/main/java/com/SaintAlfonzo/creativeequipment/mixin/EchoArmorTooltipMixin.java development/creativeEquipment/src/main/resources/kubejs_startup/creativeequipment/gear_effects.js
+@jars creativecommon creativeequipment
+@from AE-01 AE-04 AE-07 AE-09 AE-13
+do {"tooltip_text": "minecraft:netherite_helmet", "expect": "With full set on"}
+do {"tooltip_text": "minecraft:netherite_chestplate", "expect": "Fire Resistance.*\\(infinite\\)"}
+do {"tooltip_text": "minecraft:netherite_chestplate", "expect": "Lava Vision.*\\(infinite\\)"}
+do {"tooltip_text": "minecraft:netherite_chestplate", "expect": "Knockback Resistance.*\\(infinite\\)"}
+do {"tooltip_text": "minecraft:netherite_leggings", "expect": "With full set on"}
+do {"tooltip_text": "minecraft:netherite_boots", "expect": "Lava Vision"}
+do {"tooltip_text": "minecraft:iron_chestplate", "expect": "With full set on"}
+count READ tooltip_text minecraft:iron_chestplate \d+: .*With full set on == 1
+do {"tooltip_text": "dragonloot:upgraded_dragon_chestplate", "expect": "With full set on"}
+count READ tooltip_text dragonloot:upgraded_dragon_chestplate \d+: .*With full set on == 1
+do {"tooltip_text": "create_deep_dark:echo_armor_chestplate", "expect": "Night Vision \\(infinite\\)", "reject": "Resistance|Strength"}
+do {"tooltip_text": "create_deep_dark:echo_armor_helmet", "expect": "Phantom Bane \\(infinite\\)"}
+count READ tooltip_text create_deep_dark:echo_armor_chestplate \d+: .*With full set on == 1
+do {"tooltip_text": "creativeequipment:echo_pickaxe", "expect": "On hit, inflicts to target"}
+do {"tooltip_text": "creativeequipment:echo_pickaxe", "expect": "Weakness.*\\(5 sec\\.\\)"}
+do {"tooltip_text": "creativeequipment:echo_axe", "expect": "Darkness.*\\(5 sec\\.\\)"}
+do {"tooltip_text": "creativeequipment:echo_shovel", "expect": "On hit, inflicts to target"}
+do {"tooltip_text": "creativeequipment:echo_hoe", "expect": "On hit, inflicts to target"}
+
+## CQ-CB-04 | camera bag: slot lock (click, number key, F, off hand), shift-click in and out, flashes accepted
+@group client
+@commands leather bag in hotbar 0, a camera, a redstone lamp and an IE light bulb in the inventory; open the bag (use), click its slot, number key 1 on another slot, F; shift-click the camera in and out; click the lamp and the bulb into bag slots; again with the bag in the off hand
+@pass CB-05: the bag stays in hotbar 0 after the click, the number key and F (slot_item 32 reads the bag each time); from the off hand the bag stays there (held reads off = bag). CB-06: shift-click moves the camera into bag slot 0, a second shift-click back into the inventory. CB-11: the lamp and the bulb sit in bag slots 1 and 2
+@fails slot lock: `CameraBagMenu` PlayerSlot `mayPickup` / `clicked` swap guard; shift-click: `quickMoveStack`; flashes: the bag tag (`equipmenttags.js`, `CameraBag.canHold`)
+@sources feature_writeup/camera_bags.md
+@code development/exposureBackport/src/extras/java/com/SaintAlfonzo/exposureextras/camerabag kubejs/data/creativeequipment/kubejs/tags/equipmenttags.js
+@jars exposure
+@from CB-05 CB-06 CB-11
+> clear @s
+> item replace entity @s hotbar.0 with exposureextras:leather_camera_bag
+> item replace entity @s inventory.0 with exposure:camera
+> item replace entity @s inventory.1 with minecraft:redstone_lamp
+> item replace entity @s inventory.2 with immersiveengineering:light_bulb
+do {"slot": 0}
+do {"use": "item"}
+do {"wait": 10}
+do {"screen_info": true}
+do {"click_slot": 32}
+do {"wait": 2}
+do {"slot_item": 32, "expect": "exposureextras:leather_camera_bag"}
+do {"hover": {"slot": 6}}
+do {"press": "1"}
+do {"wait": 2}
+do {"slot_item": 32, "expect": "exposureextras:leather_camera_bag"}
+do {"hover": {"slot": 32}}
+do {"press": "key.swapOffhand"}
+do {"wait": 2}
+do {"slot_item": 32, "expect": "exposureextras:leather_camera_bag"}
+do {"click_slot": 5, "shift": true}
+do {"wait": 2}
+do {"slot_item": 0, "expect": "exposure:camera"}
+do {"click_slot": 0, "shift": true}
+do {"wait": 2}
+do {"slot_item": 0, "expect": "empty"}
+do {"click_slot": 6}
+do {"click_slot": 1}
+do {"click_slot": 7}
+do {"click_slot": 2}
+do {"wait": 2}
+do {"slot_item": 1, "expect": "minecraft:redstone_lamp"}
+do {"slot_item": 2, "expect": "immersiveengineering:light_bulb"}
+do {"screen": "close"}
+> clear @s
+> item replace entity @s weapon.offhand with exposureextras:leather_camera_bag
+do {"use": "item"}
+do {"wait": 10}
+do {"screen_info": true}
+do {"press": "key.swapOffhand"}
+do {"press": "1"}
+do {"wait": 2}
+do {"screen": "close"}
+do {"held": true, "expect": "off exposureextras:leather_camera_bag"}
+> clear @s
+
+## CQ-CB-05 | camera bag tooltip: 7 stacks -> 5 lines and "and 2 more"
+@group client
+@commands tooltip_text of a netherite bag whose `CameraBag.Items` NBT holds 7 different camera items
+@pass CB-07: five item lines, then "and 2 more"
+@fails `CameraBagItem.appendHoverText` (TOOLTIP_LINES, `container.shulkerBox.more`)
+@sources feature_writeup/camera_bags.md
+@code development/exposureBackport/src/extras/java/com/SaintAlfonzo/exposureextras/camerabag/CameraBagItem.java
+@jars exposure
+@from CB-07
+do {"tooltip_text": "exposureextras:netherite_camera_bag", "nbt": "{CameraBag:{Items:[{Slot:0b,id:\"exposure:camera\",Count:1b},{Slot:1b,id:\"exposure_polaroid:instant_camera\",Count:1b},{Slot:2b,id:\"exposure:camera_stand\",Count:1b},{Slot:3b,id:\"exposure_polaroid:instant_color_slide\",Count:1b},{Slot:4b,id:\"exposure_polaroid:instant_black_and_white_slide\",Count:1b},{Slot:5b,id:\"exposure_polaroid:high_sensitivity_instant_color_slide\",Count:1b},{Slot:6b,id:\"exposure_polaroid:high_sensitivity_instant_black_and_white_slide\",Count:1b}]}}", "expect": "and 2 more"}
+look CB-07: the READ lines show five item lines before "and 2 more..."
+
+## CQ-CP-05 | can JEI: removed cans absent, white strawberry and strawberry cans, can sprites
+@group client
+@commands JEI searches of the ten removed can names; `/cdevtest uses alexsmobs:banana`; JEI recipes of White Strawberries and Strawberries (shots); JEI search "Canned" (shots, scrolled)
+@pass CP-07: each removed name gives n 0; banana has no canning recipe. CP-02: White Strawberries -> Canned White Strawberries (3 berries, or 2 + sugar or honey); plain Strawberries -> Canned Strawberries only. CP-06 / CP-08: every can shows a sprite, no purple and black; raw beef / mutton / pork / cod / salmon and cranberry cans their own; raw chicken and rabbit the raw beef can; cactus flesh the carrot can; white strawberries and the new fruit cans the apple can; raw pike the raw salmon can
+@fails removed cans: Creative Delight can list (`can_parity.md` 3); sprites: the can model generator and texture overrides
+@sources feature_writeup/can_parity.md
+@code development/creativeDelight/src/main/resources/kubejs_startup development/creativeDelight/src/main/resources/assets
+@jars creativedelight
+@from CP-07 CP-02 CP-06 CP-08
+do {"macro": "clean_shot"}
+> cdevtest uses alexsmobs:banana
+reject verb=uses id=\S*(can|canning)\S* .*alexsmobs:banana|verb=uses id=\S*canned_banana
+do {"screen": "inventory"}
+do {"wait": "jei"}
+do {"jei_search": "Canned Beef Patty", "expect": " n 0\\b"}
+do {"jei_search": "Canned Cooked Bacon", "expect": " n 0\\b"}
+do {"jei_search": "Canned Smoked Ham", "expect": " n 0\\b"}
+do {"jei_search": "Canned Hoglin Sirloin", "expect": " n 0\\b"}
+do {"jei_search": "Canned Cooked Kangaroo", "expect": " n 0\\b"}
+do {"jei_search": "Canned Cooked Moose", "expect": " n 0\\b"}
+do {"jei_search": "Canned Crab Leg", "expect": " n 0\\b"}
+do {"jei_search": "Canned Toast", "expect": " n 0\\b"}
+do {"jei_search": "Canned Tortilla", "expect": " n 0\\b"}
+do {"jei_search": "Canned Bread Slice", "expect": " n 0\\b"}
+do {"jei_search": "Canned"}
+shot jei_canned_1
+do {"scroll": -3, "x": 400, "y": 120}
+shot jei_canned_2
+do {"jei_search": ""}
+do {"screen": "close"}
+do {"screen": "jei_uses:neapolitan:white_strawberries"}
+shot jei_white_strawberry_uses
+do {"screen": "close"}
+do {"screen": "jei_uses:neapolitan:strawberries"}
+shot jei_strawberry_uses
+do {"screen": "close"}
+look CP-02: the white strawberry uses include Canned White Strawberries (3 berries, or 2 + sugar or honey), the strawberry uses Canned Strawberries only; CP-06 / CP-08: the "Canned" list shows the sprites as the pass text says, no missing texture
+do {"macro": "clean_shot_end"}
+
+## CQ-CP-06 | eating one serving: Canned White Strawberries 2/3, Canned Cactus Flesh 1/2
+@group client
+@commands survival, hungry (Hunger 255 for 3 s), eat one bite of each can, read the slots (NBT) and shot the hotbar
+@pass CP-04: the white strawberry can's bar shows 2/3 servings left, the cactus flesh can 1/2 (slot NBT and the bar in the shot)
+@fails serving counts in the can table (Creative Delight cans), the stack-sensitive food hook
+@sources feature_writeup/can_parity.md
+@code development/creativeDelight/src/main/resources/kubejs_startup
+@jars creativedelight
+@from CP-04
+> forceload add 4064 4000 4095 4031
+> fill 4064 99 4000 4079 99 4015 minecraft:stone
+> clear @s
+> effect clear @s
+> tp @s 4068 100 4004
+> gamemode survival
+> effect give @s minecraft:hunger 3 255
+do {"wait": 80}
+> item replace entity @s hotbar.0 with creativedelight:canned_white_strawberry
+> item replace entity @s hotbar.1 with creativedelight:canned_cactus_flesh
+do {"slot": 0}
+do {"eat": true}
+do {"slot": 1}
+do {"eat": true}
+do {"wait": 10}
+do {"slot_item": 36}
+do {"slot_item": 37}
+shot can_servings
+look CP-04: slot 0's bar at 2/3, slot 1's at 1/2 (READ slot_item NBT holds the servings left)
+> gamemode creative
+> effect clear @s
+> clear @s
+> fill 4064 99 4000 4079 99 4015 minecraft:air
+> forceload remove 4064 4000 4095 4031
+
+## CQ-CP-07 | vinegar jar as a can additive
+@group client
+@commands `/cdevtest uses vintagedelight:vinegar_jar`; JEI uses of the Vinegar Jar (shot)
+@pass CP-30: `_vinegar` can recipes for Canned Carrot, Canned Apple, Canned Raw Beef, Canned Raw Cod and Canned Mixed Salad take the jar (uses lines and the JEI page)
+@fails the vinegar additive list in the can recipe generator; the bottle-to-jar merge (SQ-VNG-01)
+@sources feature_writeup/can_parity.md
+@code development/creativeDelight/src/main/resources/kubejs_startup
+@jars creativedelight
+@from CP-30
+do {"macro": "clean_shot"}
+> cdevtest uses vintagedelight:vinegar_jar
+expect verb=uses id=\S*canned_carrot\S*vinegar
+expect verb=uses id=\S*canned_apple\S*vinegar
+expect verb=uses id=\S*canned_raw_beef\S*vinegar
+expect verb=uses id=\S*canned_raw_cod\S*vinegar
+expect verb=uses id=\S*canned_mixed_salad\S*vinegar
+do {"wait": "jei"}
+do {"screen": "jei_uses:vintagedelight:vinegar_jar"}
+shot jei_vinegar_jar_uses
+do {"screen": "close"}
+do {"macro": "clean_shot_end"}
+
+## CQ-CM-44 | composter fill on a dedicated server: the client shows the server's level
+@group client
+@commands run with `qrun.py pair` (the run's own dedicated server plus this client); place a composter, use a modded crop on it ten times, shot; read the server's state
+@pass CM-08: the composter's drawn fill level in the shot equals the server's `level` from `/cdevtest state` (no desync)
+@fails `ComposterBlock` chance map sync: the pack's compost values are set server-side only (composting.md); the client predicts with vanilla's map
+@sources feature_writeup/composting.md
+@code development/creativeDelight/src/main/java
+@jars creativedelight
+@from CM-08
+do {"macro": "clean_shot"}
+> forceload add 4128 4000 4159 4031
+> fill 4128 99 4000 4143 99 4015 minecraft:stone
+> setblock 4132 100 4004 minecraft:composter
+> item replace entity @s hotbar.0 with farmersdelight:tomato 32
+do {"slot": 0}
+do {"look": {"from": "4132 101.62 4001", "at": "4132 100 4004"}}
+do {"wait": "chunks"}
+repeat 10
+do {"use": "block"}
+do {"wait": 4}
+end
+do {"wait": 20}
+shot composter_fill
+> cdevtest state 4132 100 4004
+look CM-08: the fill drawn in the composter (shot) matches the server's `level=` in its own log (pair mode: the server's reply is in the server log)
+> clear @s
+> fill 4128 99 4000 4143 100 4015 minecraft:air
+> forceload remove 4128 4000 4159 4031
+do {"macro": "clean_shot_end"}
+
+## CQ-CM-45 | Organic Compost recipes: the dirt slot cycles all eight dirts
+@group client
+@commands JEI recipes of Organic Compost, three shots 1 s apart per page; `/cdevtest makes farmersdelight:organic_compost`
+@pass CM-09: the dirt slot of the two crafting and two mixing recipes cycles dirt, coarse dirt, rooted dirt, podzol, moss block, mud, humus and silt (podzol crafting is SQ-CP-04)
+@fails the compost dirt tag (`composting.md` dirt list) or the recipes not using it
+@sources feature_writeup/composting.md
+@code kubejs/data/creativedelight
+@jars creativedelight
+@from CM-09
+do {"macro": "clean_shot"}
+> cdevtest makes farmersdelight:organic_compost
+do {"wait": "jei"}
+do {"screen": "jei_recipes:farmersdelight:organic_compost"}
+shot jei_compost_a
+do {"wait": 20}
+shot jei_compost_b
+do {"wait": 20}
+shot jei_compost_c
+do {"screen": "close"}
+look CM-09: across the three shots the dirt slot shows different dirts from the eight; the page lists two crafting and two mixing recipes (cdevtest makes lines)
+do {"macro": "clean_shot_end"}
+
+## CQ-CAL-12 | Creative Calendar in the mod list; Delight and Brewing name it as a dependency
+@group client
+@commands pause menu -> Mods, search "Calendar" (shot); `unzip -p` the Delight and Brewing jars' mods.toml for a creativecalendar dependency
+@pass CAL-01: "Creative Calendar" listed; both mods.toml files have a `[[dependencies.*]]` with `modId="creativecalendar"`
+@fails the calendar jar not in mods/; the dependency block missing from a mods.toml
+@sources feature_writeup/creative_calendar.md
+@code development/creativeCalendar/src/main/resources/META-INF/mods.toml development/creativeDelight/src/main/resources/META-INF/mods.toml development/creativeBrewing/src/main/resources/META-INF/mods.toml
+@jars creativecalendar creativedelight creativebrewing
+@from CAL-01
+do {"macro": "clean_shot"}
+shell for j in mods/creativedelight-*.jar mods/creativebrewing-*.jar; do echo "$j: $(unzip -p "$j" META-INF/mods.toml | grep -c 'modId *= *"creativecalendar"')"; done
+shell for j in mods/creativedelight-*.jar mods/creativebrewing-*.jar; do unzip -p "$j" META-INF/mods.toml | grep -q 'modId *= *"creativecalendar"' || exit 1; done
+do {"press": "escape"}
+do {"wait": 10}
+do {"click_widget": "Mods"}
+do {"wait": 20}
+do {"screen_info": true}
+do {"type_into": {"class": "EditBox", "n": 0}, "text": "Calendar", "clear": true}
+do {"wait": 5}
+shot mod_list_calendar
+do {"screen": "close"}
+look CAL-01: the mod list shows "Creative Calendar"
+do {"macro": "clean_shot_end"}

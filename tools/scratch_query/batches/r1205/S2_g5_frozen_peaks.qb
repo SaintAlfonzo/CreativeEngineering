@@ -1,0 +1,43 @@
+# Scratch run r1205, row writer S2 fork G5 (2026-12-04): Quark frozen peaks caves with IW permafrost (group B, a normal world).
+# perf/runs/r1205w/S2_map.csv maps the test ids. No boot was run while writing.
+
+@@section 1
+@@title S2 G5 frozen peaks cave style (r1205, group B)
+@@date 2026-12-04
+@@reviewed 2026-12-04
+@@jars creativeworldgen creativecommon creativedevtools
+@@sources feature_writeup/item_merges.md
+@@code development/creativeWorldgen/src/main/java/com/SaintAlfonzo/creativeworldgen/mixin/QuarkPermafrostStyleMixin.java
+
+## SQ-MG-56 | Frozen peaks caves at y 105 to 140 lay IW permafrost, packed ice walls, no Froststone
+@group B (a fresh normal world with a frozen peaks biome; the group A superflat has none)
+@commands `locate biome minecraft:frozen_peaks`; forceload the 64 x 64 around it; `/cdevtest count` y 105 to 140 for `immersive_weathering:permafrost`, `minecraft:packed_ice` and `quark:permafrost`; a second box 64 blocks east
+@pass MG-22: permafrost and packed ice counted in the cave band, `quark:permafrost` (Froststone) 0 in both boxes
+@fails `QuarkPermafrostStyleMixin` (Creative Worldgen; `[worldgen.systems] permafrostMerge`); Quark `PermafrostModule` off in its config (then neither block shows)
+@code development/creativeWorldgen/src/main/java/com/SaintAlfonzo/creativeworldgen/mixin/QuarkPermafrostStyleMixin.java
+@jars creativeworldgen
+@reviewed 2026-12-04
+@phase worldgen
+@from MG-22
+pace 1
+> execute unless entity mg56 run pbot spawn mg56 0 200 0 minecraft:overworld creative
+sleep 3
+> execute positioned 0 70 0 run locate biome minecraft:frozen_peaks
+waitlog (The nearest minecraft:frozen_peaks is at|Could not find a biome of type "?minecraft:frozen_peaks) 600
+capture FP The nearest minecraft:frozen_peaks is at \[(-?\d+), (~|-?\d+), (-?\d+)\]
+> forceload add {FP1-32} {FP3-32} {FP1+95} {FP3+31}
+> tp mg56 {FP1} 200 {FP3}
+sleep 20
+> cdevtest count {FP1-32} 105 {FP3-32} {FP1+31} 140 {FP3+31} immersive_weathering:permafrost
+> cdevtest count {FP1-32} 105 {FP3-32} {FP1+31} 140 {FP3+31} minecraft:packed_ice
+> cdevtest count {FP1-32} 105 {FP3-32} {FP1+31} 140 {FP3+31} quark:permafrost
+> cdevtest count {FP1+32} 105 {FP3-32} {FP1+95} 140 {FP3+31} immersive_weathering:permafrost
+> cdevtest count {FP1+32} 105 {FP3-32} {FP1+95} 140 {FP3+31} quark:permafrost
+count verb=count block=quark:permafrost n=0\b == 2
+expect verb=count block=immersive_weathering:permafrost n=[1-9]
+expect verb=count block=minecraft:packed_ice n=[1-9]
+> forceload remove {FP1-32} {FP3-32} {FP1+95} {FP3+31}
+> pbot remove mg56
+reject (\[cdevtest\] .*(done=0|error=)|Unknown (item|block|block type|entity)|Incorrect argument for command|Unknown or incomplete command|That position is not loaded|No player was found|No entity was found)
+look IW permafrost 0 in both boxes with packed ice present: no cave crossed the band there; a frozen peaks spot with a cave (spectator, y 105 to 140) settles it before a FAIL
+

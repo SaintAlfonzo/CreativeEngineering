@@ -1,0 +1,75 @@
+# Scratch run r1205, row writer S2 (fork G3), 2026-12-04: Botany Pots lemon, Creative Calendar persistence, Devtools probes.
+# One group A boot on the full pack; the restart rows come last. perf/runs/r1205w/S2_map.csv maps test ids to rows.
+
+@@section 1
+@@title S2 Devtools, Calendar and Botany Pots (r1205)
+@@date 2026-12-04
+@@jars creativecommon creativedevtools creativecalendar creativedelight creativebrewing
+@@reviewed 2026-12-04
+
+## SQ-BOT-09 | Botany Pots lemon: pot crop grows in 9600 ticks and shows only the lower half of the tree
+@group A
+@commands `/cdevtest rdetail fruitsdelight:botanypots/lemon`; a python check of the server's `kubejs/data/fruitsdelight/recipes/botanypots/lemon.json` display phases
+@pass `getGrowthTicks=9600` (the recipe's 1200 x `BOTANY_GROWTH_MULT` 8); every display phase is `fruitsdelight:lemon_tree` with `half` lower, one per age. The look in a pot (nothing floating or cut mid-leaf) is the client half: TT-43 / user_checks
+@fails `kubejs/server_scripts/other/botany_pots.js` scaling skipped the recipe, or `kubejs/data/fruitsdelight/recipes/botanypots/lemon.json` lost its lower-half display
+@jars creativecommon creativedevtools
+@code kubejs/data/fruitsdelight/recipes/botanypots/lemon.json kubejs/server_scripts/other/botany_pots.js
+@sources feature_writeup/botany_pots.md
+@reviewed 2026-12-04
+@from BOT-06
+> cdevtest rdetail fruitsdelight:botanypots/lemon
+expect verb=rdetail id=fruitsdelight:botanypots/lemon serializer=botanypots:crop
+expect verb=rdetail id=fruitsdelight:botanypots/lemon part=numbers value="getGrowthTicks=9600"
+shell python3 -I -c "import json,sys; d=json.load(open(sys.argv[1]))['display']; p=d.get('phases') or [d]; bad=[x for x in p if x.get('block')!='fruitsdelight:lemon_tree' or x.get('properties',{}).get('half')!='lower']; ages=[x.get('properties',{}).get('age') for x in p]; print('type', d.get('type'), 'phases', len(p), 'ages', ages, 'bad', bad); sys.exit(1 if bad or len(set(ages))!=len(p) else 0)" kubejs/data/fruitsdelight/recipes/botanypots/lemon.json
+reject (\[cdevtest\] .*(done=0|error=)|Unknown or incomplete command|Incorrect argument for command)
+
+## SQ-CAL-10 | Creative Calendar: season, calendar day and world day kept across a save and restart
+@group A
+@commands Daylight cycle off; `/ccaltime date add 1 month`; `/ccaltime date` and `/season get` captured; `save-all flush`; restart; the same two commands must print the captured values
+@pass After the restart `[time] Year Y, SEASON, day D of 8` and `(world day N)` equal the captured ones and `/season get` names the same season and day; wine ages follow the world day (SQ-CAL-07). Client half (SeasonHUD shows the same date) is not covered here
+@fails Calendar state not saved with the world (`development/creativeCalendar` time and seasons saved data), or Serene Seasons' season tick reset at load
+@jars creativecalendar
+@code development/creativeCalendar/src/main/java/com/SaintAlfonzo/creativecalendar
+@sources feature_writeup/creative_calendar.md
+@reviewed 2026-12-04
+@from CAL-02
+> gamerule doDaylightCycle false
+> ccaltime date add 1 month
+waitlog \[time\] Moved to 1 x month 30
+> ccaltime date
+capture CALD \[time\] (Year \d+, [A-Za-z ]+, day \d+ of \d+), [^(]*\(world day (\d+)\)\s*$
+> season get
+capture CALS Current season is ([A-Za-z ]+, day \d+/\d+)
+> save-all flush
+sleep 5
+restart
+> gamerule doDaylightCycle false
+> ccaltime date
+waitlog \[time\] {CALD1}, [^(]*\(world day {CALD2}\) 60
+> season get
+waitlog Current season is {CALS}, 60
+> gamerule doDaylightCycle true
+reject Unknown or incomplete command|Incorrect argument for command
+
+## SQ-CDV-10 | Devtools debug probes: block-state range file on a dedicated server, LevelRandom probe without errors, both off again
+@group A
+@commands `[debug.block_state_sync] enabled = true` and `[debug.level_random] probe = true` in `config/creativedevtools-common.toml`, restart; read the log and `logs/cdev_block_state_ranges_server.txt`; both back to false, restart
+@pass `[CE block-state sync] wrote .../cdev_block_state_ranges_server.txt` and the file is not empty; no `[LevelRandomProbe]` line other than `off-thread` WARNs and no exception naming it; after the revert both keys read false
+@fails `probe/BlockStateSyncDebug.java` (onServerStarted not registered or the write thread failed), `probe/LevelRandomProbe.java` or Creative Common's `util/LevelRandomHook`
+@jars creativedevtools creativecommon
+@code development/creativeDevtools/src/main/java/com/SaintAlfonzo/creativedevtools/probe/BlockStateSyncDebug.java development/creativeDevtools/src/main/java/com/SaintAlfonzo/creativedevtools/probe/LevelRandomProbe.java development/creativeDevtools/src/main/java/com/SaintAlfonzo/creativedevtools/DevtoolsConfig.java development/creativeCommon/src/main/java/com/SaintAlfonzo/creativecommon/util/LevelRandomHook.java
+@sources feature_writeup/creative_devtools.md
+@reviewed 2026-12-04
+@from CDV-04
+shell rm -f logs/cdev_block_state_ranges_server.txt
+edit python3 "$INST/tools/scratch_query/qrun.py" toml config/creativedevtools-common.toml debug.block_state_sync enabled true
+edit python3 "$INST/tools/scratch_query/qrun.py" toml config/creativedevtools-common.toml debug.level_random probe true
+restart
+waitlog \[CE block-state sync\] wrote \S*cdev_block_state_ranges_server\.txt 300
+shell test -s logs/cdev_block_state_ranges_server.txt && wc -l logs/cdev_block_state_ranges_server.txt && head -3 logs/cdev_block_state_ranges_server.txt
+reject \[LevelRandomProbe\](?! off-thread)
+reject (ERROR|Exception).*(LevelRandomProbe|BlockStateSyncDebug|CE block-state sync\] could not write)
+edit python3 "$INST/tools/scratch_query/qrun.py" toml config/creativedevtools-common.toml debug.block_state_sync enabled false
+edit python3 "$INST/tools/scratch_query/qrun.py" toml config/creativedevtools-common.toml debug.level_random probe false
+restart
+shell for s in block_state_sync level_random; do sed -n "/^\s*\[debug\.$s\]/,/^\s*\[/p" config/creativedevtools-common.toml | grep -E "^\s*(enabled|probe) = "; done | tee ../cdv10.txt; test "$(grep -c "= false" ../cdv10.txt)" = 2

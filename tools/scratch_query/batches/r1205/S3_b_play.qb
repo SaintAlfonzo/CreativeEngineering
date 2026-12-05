@@ -1,0 +1,730 @@
+# Scratch run r1205w row writer S3 (2026-12-04): never-run server tests of food.md (cans, popcorn flavors),
+# display_delight.md, dyeing.md, kitchen.md, roll_delight.md, engineering.md and deploy.md that had no row. Not run.
+# One superflat boot (group A); each row has its own 32 x 32 cell at x 16000 + 32 n, z 16000, its own forceload and
+# its own bots. Food rows set `naturalRegeneration false` and stay at normal difficulty (peaceful refills hunger).
+# Map: perf/runs/r1205w/S3_map.csv.
+
+@@section 1
+@@title S3b food, dishes, dyeing, kitchen, rolls, Dragon Breathing (r1205w)
+@@date 2026-12-04
+@@reviewed 2026-12-04
+@@jars creativecommon creativedelight creativeengineering creativecompat creativemagic creativeworldgen creativedevtools
+@@prep difficulty=normal spawn-monsters=true spawn-animals=false spawn-npcs=false
+@@prep toml loadingprotection-common.toml '"Loading Protection Configuration"' protectionDuration 1
+
+## SQ-FO-22 | Can servings load line and the servings tags on Canned Beef
+@group A
+@commands boot `server.log` read for the `[can servings]` line; `/cdevtest tagsof canned_goods:canned_beef`
+@pass FO-14: `[can servings] N cans: ...` with N near 247 and no `[can servings]` warning; Canned Beef has `creativedelight:cans/servings/3`, `creativedelight:cans/servings` and `creativedelight:cans`
+@fails `can_tags.js` (reads `can_servings.json`), the item_dict keys of the cans
+@jars creativedelight
+@code kubejs/data/creativedelight/kubejs/creativedelight/can_tags.js kubejs/generation_scripts/food/can_servings.json
+@sources feature_writeup/food.md
+@reviewed 2026-12-04
+@from FO-14
+pace 0.5
+kjsexpect \[can servings\] \d+ cans:
+kjsreject \[can servings\] .*(warn|missing|unknown|no item_dict)
+> cdevtest tagsof canned_goods:canned_beef
+expect verb=tagsof id=canned_goods:canned_beef item_tags=\S*creativedelight:cans/servings/3\b
+expect verb=tagsof id=canned_goods:canned_beef item_tags=\S*creativedelight:cans/servings(,|$)
+expect verb=tagsof id=canned_goods:canned_beef item_tags=\S*creativedelight:cans(,|$)
+reject (\[cdevtest\] .*(done=0|error=)|Unknown (item|block|block type|entity)|Incorrect argument for command|Unknown or incomplete command|That position is not loaded|No player was found)
+
+## SQ-FO-23 | Eating a Canned Beef takes one serving; from a stack of 5 the opened can goes to the inventory and is eaten next
+@group A
+@commands a survival bot at hunger 6 eats one full Canned Beef (3 servings); then a fresh stack of 5 is eaten twice; hand and inventory read with NBT selectors after each
+@pass FO-16: after one eat the hand holds one Canned Beef with `CanServings:2` and the bot has no empty can; FO-18: from the stack of 5 the hand keeps 4 and the inventory gains a can at `CanServings:2`, after the second eat the hand still has 4 and the opened can is at `CanServings:1`
+@fails `CanServings` (the `ItemStack#finishUsingItem` mixin, the most-eaten-open-can pick)
+@jars creativedelight creativecommon
+@code development/creativeDelight/src/main/java/com/SaintAlfonzo/creativedelight/food/CanServings.java
+@sources feature_writeup/food.md
+@reviewed 2026-12-04
+@from FO-16 FO-18
+pace 0.5
+> gamerule naturalRegeneration false
+> gamerule doMobSpawning false
+> forceload add 16000 16000 16031 16031
+> pbot spawn fo23 16005 -60 16005 minecraft:overworld survival
+sleep 4
+> clear fo23
+> effect clear fo23
+> pbot hunger fo23 6 0
+> pbot hold fo23 canned_goods:canned_beef 1
+> pbot eat fo23 main
+sleep 4
+> execute if entity @a[name=fo23,nbt={SelectedItem:{id:"canned_goods:canned_beef",Count:1b,tag:{CanServings:2}}}] run say SQ-FO-23 one can kept at 2
+expect \] SQ-FO-23 one can kept at 2$
+> execute if entity @a[name=fo23,nbt={Inventory:[{id:"canned_goods:empty_can"}]}] run say SQ-FO-23 empty can appeared
+reject \] SQ-FO-23 empty can appeared$
+> clear fo23
+> pbot hunger fo23 6 0
+> pbot hold fo23 canned_goods:canned_beef 5
+> pbot eat fo23 main
+sleep 4
+> execute if entity @a[name=fo23,nbt={SelectedItem:{id:"canned_goods:canned_beef",Count:4b}}] run say SQ-FO-23 stack 4 after first
+> execute if entity @a[name=fo23,nbt={Inventory:[{id:"canned_goods:canned_beef",Count:1b,tag:{CanServings:2}}]}] run say SQ-FO-23 opened can at 2
+> pbot hunger fo23 6 0
+> pbot eat fo23 main
+sleep 4
+> execute if entity @a[name=fo23,nbt={SelectedItem:{id:"canned_goods:canned_beef",Count:4b}}] run say SQ-FO-23 stack 4 after second
+> execute if entity @a[name=fo23,nbt={Inventory:[{id:"canned_goods:canned_beef",Count:1b,tag:{CanServings:1}}]}] run say SQ-FO-23 opened can at 1
+> data get entity fo23 Inventory
+expect \] SQ-FO-23 stack 4 after first$
+expect \] SQ-FO-23 opened can at 2$
+expect \] SQ-FO-23 stack 4 after second$
+expect \] SQ-FO-23 opened can at 1$
+> pbot remove fo23
+> forceload remove 16000 16000 16031 16031
+reject (\[cdevtest\] .*(done=0|error=)|Unknown (item|block|block type|entity)|Incorrect argument for command|Unknown or incomplete command|That position is not loaded|No player was found)
+
+## SQ-FO-24 | Last serving: 20 cans give roughly 14 empty cans, 5 crushed, 1 nothing
+@group A
+@commands 20 times: a Canned Beef at `CanServings:1` put in the bot's hand, hunger set to 4, eaten; what the hand holds then is marked with `say`
+@pass FO-17: 20 eats; empty cans at least 8 and crushed cans at least 1 (0.7 / 0.25 / 0.05 of 20); LOOK the three counts near 14 / 5 / 1
+@fails `[canning]` chances in `creativedelight-common.toml` (`emptyCanChance`, `crushedCanChance`), the return roll in `CanServings`
+@jars creativedelight creativecommon
+@code development/creativeDelight/src/main/java/com/SaintAlfonzo/creativedelight/food/CanServings.java development/creativeDelight/src/main/java/com/SaintAlfonzo/creativedelight/CDConfig.java
+@sources feature_writeup/food.md
+@reviewed 2026-12-04
+@from FO-17
+pace 0.3
+> gamerule naturalRegeneration false
+> gamerule doMobSpawning false
+> forceload add 16032 16000 16063 16031
+> pbot spawn fo24 16037 -60 16005 minecraft:overworld survival
+sleep 4
+> clear fo24
+> effect clear fo24
+repeat 20
+> item replace entity fo24 weapon.mainhand with canned_goods:canned_beef{CanServings:1}
+> pbot hunger fo24 4 0
+> pbot eat fo24 main
+sleep 3
+> execute if entity @a[name=fo24,nbt={SelectedItem:{id:"canned_goods:empty_can"}}] run say SQ-FO-24 got empty
+> execute if entity @a[name=fo24,nbt={SelectedItem:{id:"canned_goods:crushed_empty_can"}}] run say SQ-FO-24 got crushed
+> execute unless entity @a[name=fo24,nbt={SelectedItem:{}}] run say SQ-FO-24 got nothing
+> execute if entity @a[name=fo24,nbt={SelectedItem:{id:"canned_goods:canned_beef"}}] run say SQ-FO-24 can left
+end
+count \] SQ-FO-24 got empty$ >= 8
+count \] SQ-FO-24 got crushed$ >= 1
+count \] SQ-FO-24 can left$ == 0
+look the counts of `got empty`, `got crushed` and `got nothing` (about 14 / 5 / 1)
+> pbot remove fo24
+> forceload remove 16032 16000 16063 16031
+reject (\[cdevtest\] .*(done=0|error=)|Unknown (item|block|block type|entity)|Incorrect argument for command|Unknown or incomplete command|That position is not loaded|No player was found)
+
+## SQ-FO-25 | Canned Golden Apples: the effects apply on every serving
+@group A
+@commands a bot eats a Canned Golden Apples, its effects read; `effect clear`; it eats again from the same opened can; effects read again
+@pass FO-20: both reads list regeneration and absorption (the golden apple's effects); the hand still holds the can after the second serving
+@fails `CanServings` runs the can's own `finishUsingItem` on a copy (effects lost when the copy is skipped)
+@jars creativedelight creativecommon
+@code development/creativeDelight/src/main/java/com/SaintAlfonzo/creativedelight/food/CanServings.java
+@sources feature_writeup/food.md
+@reviewed 2026-12-04
+@from FO-20
+pace 0.5
+> gamerule naturalRegeneration false
+> gamerule doMobSpawning false
+> forceload add 16064 16000 16095 16031
+> pbot spawn fo25 16069 -60 16005 minecraft:overworld survival
+sleep 4
+> clear fo25
+> effect clear fo25
+> pbot hunger fo25 6 0
+> pbot hold fo25 canned_goods:canned_golden_apples 1
+> pbot eat fo25 main
+sleep 4
+> cdevtest player fo25
+capture GAA verb=player name=fo25 .*effects=(\S+)
+> say SQ-FO-25 first {GAA}
+> effect clear fo25
+> pbot hunger fo25 6 0
+> pbot eat fo25 main
+sleep 4
+> cdevtest player fo25
+capture GAB verb=player name=fo25 .*effects=(\S+)
+> say SQ-FO-25 second {GAB}
+expect \] SQ-FO-25 first \S*(regeneration|absorption)
+expect \] SQ-FO-25 second \S*(regeneration|absorption)
+> execute if entity @a[name=fo25,nbt={SelectedItem:{id:"canned_goods:canned_golden_apples"}}] run say SQ-FO-25 can still in hand
+expect \] SQ-FO-25 can still in hand$
+look both `effects=` values list regeneration and absorption
+> pbot remove fo25
+> forceload remove 16064 16000 16095 16031
+reject (\[cdevtest\] .*(done=0|error=)|Unknown (item|block|block type|entity)|Incorrect argument for command|Unknown or incomplete command|That position is not loaded|No player was found)
+
+## SQ-FO-26 | Popcorn flavor bonuses: onion +2 hunger, cheese +2 saturation, garlic Speed, void pepper +2 / +0.4; plain none
+@group A
+@commands `/cdevtest food` on plain popcorn and popcorn with `Flavors` onion, cheese, garlic, garlic + onion, void pepper; then a bot at hunger 10 eats a plain, an onion, a cheese and a void pepper popcorn, the end values read
+@pass FO-47 / FO-57 server half: `food` lines: onion nutrition = plain + 2, void pepper nutrition = plain + 2, garlic and garlic + onion list a speed effect, plain lists `effects=-`; LOOK the eaten values: onion 2 more hunger than plain, cheese 2 more saturation (not above the hunger), void pepper 2 more hunger and 0.4 more saturation than plain
+# 2026-12-04 (S3): flavors.js gives every flavor `saturation: 2` (onion and void pepper too), food.md says onion and
+# void pepper add hunger: owner question; judge against the writeup and record what the reads show.
+@fails `Flavors` / `FlavorRecipe` food hook (stack-sensitive food properties), `flavors` definitions
+@jars creativedelight creativecommon
+@code development/creativeDelight/src/main/java/com/SaintAlfonzo/creativedelight/food/Flavors.java development/creativeDelight/src/main/java/com/SaintAlfonzo/creativedelight/food/FlavorRecipe.java development/creativeDelight/src/main/java/com/SaintAlfonzo/creativedelight/food/popcorn
+@sources feature_writeup/food.md
+@reviewed 2026-12-04
+@from FO-47 FO-57
+@absent creativedelight:onion creativedelight:cheese creativedelight:garlic creativedelight:void_pepper (flavor ids in NBT, not registry items)
+pace 0.5
+> gamerule naturalRegeneration false
+> gamerule doMobSpawning false
+> cdevtest food corn_delight:popcorn
+capture PCN verb=food item=corn_delight:popcorn\*1 food=true nutrition=(\d+)
+> cdevtest food corn_delight:popcorn{Flavors:['creativedelight:onion']}
+> cdevtest food corn_delight:popcorn{Flavors:['creativedelight:cheese']}
+> cdevtest food corn_delight:popcorn{Flavors:['creativedelight:garlic']}
+> cdevtest food corn_delight:popcorn{Flavors:['creativedelight:garlic','creativedelight:onion']}
+> cdevtest food corn_delight:popcorn{Flavors:['creativedelight:void_pepper']}
+expect verb=food item=corn_delight:popcorn\*1 food=true .*effects=-
+expect verb=food .*effects=\S*speed
+> say SQ-FO-26 plain nutrition {PCN}
+look the onion and void pepper `food` lines read nutrition = the plain value + 2 (`SQ-FO-26 plain nutrition N`); cheese and void pepper saturation above plain; if every flavored line equals plain, the bonus is paid at the eat event instead: judge from the eaten values below
+> forceload add 16096 16000 16127 16031
+> pbot spawn fo26 16101 -60 16005 minecraft:overworld survival
+sleep 4
+> clear fo26
+> effect clear fo26
+> pbot hunger fo26 10 0
+> pbot hold fo26 corn_delight:popcorn 1
+> pbot eat fo26 main
+sleep 4
+> cdevtest player fo26
+> say SQ-FO-26 above plain
+> pbot hunger fo26 10 0
+> item replace entity fo26 weapon.mainhand with corn_delight:popcorn{Flavors:["creativedelight:onion"]}
+> pbot eat fo26 main
+sleep 4
+> cdevtest player fo26
+> say SQ-FO-26 above onion
+> pbot hunger fo26 10 0
+> item replace entity fo26 weapon.mainhand with corn_delight:popcorn{Flavors:["creativedelight:cheese"]}
+> pbot eat fo26 main
+sleep 4
+> cdevtest player fo26
+> say SQ-FO-26 above cheese
+> pbot hunger fo26 10 0
+> item replace entity fo26 weapon.mainhand with corn_delight:popcorn{Flavors:["creativedelight:void_pepper"]}
+> pbot eat fo26 main
+sleep 4
+> cdevtest player fo26
+> say SQ-FO-26 above void pepper
+look each `verb=player name=fo26` line's food and sat against the plain one before `above plain`: onion +2 food, cheese +2 sat (sat never above food), void pepper +2 food and +0.4 sat
+> pbot remove fo26
+> forceload remove 16096 16000 16127 16031
+reject (\[cdevtest\] .*(done=0|error=)|Unknown (item|block|block type|entity)|Incorrect argument for command|Unknown or incomplete command|That position is not loaded|No player was found)
+
+## SQ-DDP-09 | Placed Beef Stew: silk touch drops the placed item; a leg on a fence and a slab, none on a Kitchen Counter
+@group A
+@commands a placed Beef Stew broken with a silk touch pickaxe; stews set over air, then a fence, a bottom slab and a Cooking for Blockheads counter set under each (the neighbor update sets `support`)
+@pass DDP-06: the silk touch break drops `displaydelight:beef_stew` (the Placed Beef Stew item); DDP-08: `support=true` on the fence and the slab, `support=false` on the counter
+@fails `AbstractItemBlock` loot (silk touch branch), `BlockHelper.needSupport` (the counter answer comes from the kitchen hook)
+@jars creativedelight creativecommon
+@code development/creativeDelight/members/display/src/main/java/com/jkvin114/displaydelight/block/AbstractItemBlock.java
+@sources feature_writeup/display_delight.md
+@reviewed 2026-12-04
+@from DDP-06 DDP-08
+pace 0.5
+> gamerule doMobSpawning false
+> forceload add 16128 16000 16159 16031
+> setblock 16132 -60 16004 displaydelight:beef_stew
+> cdevtest break 16132 -60 16004 held=minecraft:diamond_pickaxe{Enchantments:[{id:'minecraft:silk_touch',lvl:1s}]}
+expect verb=break drops=\S*displaydelight:beef_stew:1\b
+> setblock 16136 -59 16004 displaydelight:beef_stew
+> setblock 16136 -60 16004 minecraft:oak_fence
+> cdevtest state 16136 -59 16004
+expect verb=state pos=16136,-59,16004 state="?displaydelight:beef_stew\[[^\]]*support=true
+> setblock 16140 -59 16004 displaydelight:beef_stew
+> setblock 16140 -60 16004 minecraft:oak_slab[type=bottom]
+> cdevtest state 16140 -59 16004
+expect verb=state pos=16140,-59,16004 state="?displaydelight:beef_stew\[[^\]]*support=true
+> setblock 16144 -59 16004 displaydelight:beef_stew
+> setblock 16144 -60 16004 cookingforblockheads:counter
+> cdevtest state 16144 -59 16004
+expect verb=state pos=16144,-59,16004 state="?displaydelight:beef_stew\[[^\]]*support=false
+> forceload remove 16128 16000 16159 16031
+reject (\[cdevtest\] .*(done=0|error=)|Unknown (item|block|block type|entity)|Incorrect argument for command|Unknown or incomplete command|That position is not loaded|No player was found)
+
+## SQ-DY-02 | Soap on a written, dyed canvas sign: record what it wipes
+@group A
+@commands a red canvas sign with text set in its NBT; a bot uses soap on it; block and block entity read
+@pass DY-04 is a record: LOOK which of the three happened (text wiped, sign turned plain `farmersdelight:canvas_sign`, or both); the row passes when the use is handled (`result=` not PASS) and the result is written in the run doc
+@fails `SupplementariesDyeBlocksMixin` (Supplementaries soap on a sign) or the canvas sign color swap
+@jars creativecompat
+@code development/creativeCompat/src/main/java/com/SaintAlfonzo/creativecompat/mixin/SupplementariesDyeBlocksMixin.java
+@sources feature_writeup/dyeing.md
+@reviewed 2026-12-04
+@from DY-04
+pace 0.5
+> gamerule doMobSpawning false
+> forceload add 16160 16000 16191 16031
+> pbot spawn dy02 16165 -60 16008 minecraft:overworld survival
+sleep 4
+> clear dy02
+> effect clear dy02
+> setblock 16165 -60 16005 farmersdelight:red_canvas_sign[rotation=0]{Text1:'{"text":"S3 sign"}'}
+> tp dy02 16165.5 -60 16007.5
+> cdevtest use 16165 -60 16005 as=dy02 held=supplementaries:soap face=up
+> cdevtest state 16165 -60 16005
+> cdevtest be 16165 -60 16005
+expect verb=use who=dy02 .*result=(SUCCESS|CONSUME)
+look the state line (still `red_canvas_sign` or plain `canvas_sign`) and the be NBT (`Text1` still "S3 sign" or empty): write which of text wiped / sign plain / both
+> pbot remove dy02
+> forceload remove 16160 16000 16191 16031
+reject (\[cdevtest\] .*(done=0|error=)|Unknown (item|block|block type|entity)|Incorrect argument for command|Unknown or incomplete command|That position is not loaded|No player was found)
+
+## SQ-DY-03 | Dyeing a filled shulker box, sack, present and vending machine in the world keeps the contents; soap brings each back
+@group A
+@commands each block placed with an apple in slot 0; a bot uses red dye on it (block and contents read), then soap (read again); then each broken by `/cdevtest break` and the drops counted
+@pass DY-07: after the dye the block id is the red variant (shulker box, present, vending machine; the sack's color) and slot 0 still holds the apple; after soap the plain id; the break drops one block item and no loose apple next to it (contents stay in the item); LOOK the vending machine (owner-only blocks may refuse the bot)
+@fails `SupplementariesDyeBlocksMixin` (block entity copied on the swap), a dropped duplicate on break: the old block's loot ran on the swap
+@jars creativecompat
+@code development/creativeCompat/src/main/java/com/SaintAlfonzo/creativecompat/mixin/SupplementariesDyeBlocksMixin.java
+@sources feature_writeup/dyeing.md
+@reviewed 2026-12-04
+@from DY-07
+pace 0.5
+> gamerule doMobSpawning false
+> gamerule doTileDrops true
+> forceload add 16192 16000 16223 16031
+> pbot spawn dy03 16197 -60 16012 minecraft:overworld survival
+sleep 4
+> clear dy03
+> effect clear dy03
+> setblock 16196 -60 16004 minecraft:shulker_box{Items:[{Slot:0b,id:"minecraft:apple",Count:5b}]}
+> setblock 16200 -60 16004 supplementaries:sack{Items:[{Slot:0b,id:"minecraft:apple",Count:5b}]}
+> setblock 16204 -60 16004 supplementaries:present{Items:[{Slot:0b,id:"minecraft:apple",Count:5b}]}
+> setblock 16208 -60 16004 lightmanscurrency:vending_machine
+> tp dy03 16196.5 -60 16006.5
+> cdevtest use 16196 -60 16004 as=dy03 held=minecraft:red_dye face=up
+> tp dy03 16200.5 -60 16006.5
+> cdevtest use 16200 -60 16004 as=dy03 held=minecraft:red_dye face=up
+> tp dy03 16204.5 -60 16006.5
+> cdevtest use 16204 -60 16004 as=dy03 held=minecraft:red_dye face=up
+> tp dy03 16208.5 -60 16006.5
+> cdevtest use 16208 -60 16004 as=dy03 held=minecraft:red_dye face=up
+> cdevtest state 16196 -60 16004
+> cdevtest state 16200 -60 16004
+> cdevtest state 16204 -60 16004
+> cdevtest state 16208 -60 16004
+expect verb=state pos=16196,-60,16004 state="?minecraft:red_shulker_box
+expect verb=state pos=16204,-60,16004 state="?supplementaries:present_red
+expect verb=state pos=16208,-60,16004 state="?lightmanscurrency:vending_machine_red
+> cdevtest inv 16196 -60 16004
+> cdevtest inv 16200 -60 16004
+> cdevtest inv 16204 -60 16004
+count verb=inv slot=0 item=minecraft:apple\*5\b >= 3
+> say SQ-DY-03 soap half
+> tp dy03 16196.5 -60 16006.5
+> cdevtest use 16196 -60 16004 as=dy03 held=supplementaries:soap face=up
+> tp dy03 16200.5 -60 16006.5
+> cdevtest use 16200 -60 16004 as=dy03 held=supplementaries:soap face=up
+> tp dy03 16204.5 -60 16006.5
+> cdevtest use 16204 -60 16004 as=dy03 held=supplementaries:soap face=up
+> tp dy03 16208.5 -60 16006.5
+> cdevtest use 16208 -60 16004 as=dy03 held=supplementaries:soap face=up
+> execute if block 16196 -60 16004 minecraft:shulker_box run say SQ-DY-03 shulker plain again
+> execute if block 16204 -60 16004 supplementaries:present run say SQ-DY-03 present plain again
+> execute if block 16208 -60 16004 lightmanscurrency:vending_machine run say SQ-DY-03 vending plain again
+expect \] SQ-DY-03 shulker plain again$
+expect \] SQ-DY-03 present plain again$
+> tp dy03 16197.5 -60 16020.5
+> pbot pickup dy03 off
+> cdevtest break 16196 -60 16004
+> cdevtest break 16200 -60 16004
+> cdevtest break 16204 -60 16004
+reject verb=break drops=\S*minecraft:apple
+look the sack's dyed state (its id or a color property) in the state lines before `soap half`; the vending machine lines (dyed and soaped back) or a refusal for a non-owner bot; each break line drops exactly one block item
+> pbot remove dy03
+> forceload remove 16192 16000 16223 16031
+reject (\[cdevtest\] .*(done=0|error=)|Unknown (item|block|block type|entity)|Incorrect argument for command|Unknown or incomplete command|That position is not loaded|No player was found)
+
+## SQ-KT-32 | Bamboo bowl recipe; mortar from a lever over 3 polished granite; Old Guns' pestle takes no wheat
+@group A
+@commands `/cdevtest makes minecraft:bowl` and the bamboo recipe's `rdetail`; `makes creativedelight:mortar_and_pestle` and its `rdetail`; `uses oldguns:mortar_and_pestle`
+@pass KT-07: a bowl recipe with `bamboo` in its id gives `minecraft:bowl*1` from 3 bamboo; KT-13: a mortar recipe takes `minecraft:lever` and `minecraft:polished_granite`; LOOK no `uses` line for Old Guns' pestle is a wheat recipe (the name "Powder Pestle" and the texture are the client's: user_checks)
+@fails `kubejs/data/creativedelight/kubejs/minecraft/recipes.js` (bowl_from_bamboo), the mortar recipe and the Old Guns removals
+@jars creativedelight
+@code kubejs/data/creativedelight/kubejs/minecraft/recipes.js
+@sources feature_writeup/kitchen.md
+@reviewed 2026-12-04
+@from KT-07 KT-13
+pace 0.5
+> cdevtest makes minecraft:bowl
+capture KBW verb=makes id=(\S*bamboo\S*) result=minecraft:bowl
+> cdevtest rdetail {KBW}
+expect verb=rdetail id=\S*bamboo\S* serializer=\S+ result=minecraft:bowl\*1\b ingredients=\S*minecraft:bamboo
+> cdevtest makes creativedelight:mortar_and_pestle
+capture KMO verb=makes id=(\S+) result=creativedelight:mortar_and_pestle
+> cdevtest rdetail {KMO}
+expect verb=rdetail id=\S+ serializer=\S+ result=creativedelight:mortar_and_pestle\*1\b ingredients=.*minecraft:lever
+expect verb=rdetail id=\S+ serializer=\S+ result=creativedelight:mortar_and_pestle\*1\b ingredients=.*minecraft:polished_granite
+> cdevtest uses oldguns:mortar_and_pestle
+look the `uses oldguns:mortar_and_pestle` lines: none is a wheat (flour) recipe; when several mortar recipes are listed under `makes`, the lever one is the Old Guns shape
+reject (\[cdevtest\] .*(done=0|error=)|Unknown (item|block|block type|entity)|Incorrect argument for command|Unknown or incomplete command|That position is not loaded|No player was found)
+
+## SQ-KT-33 | Kitchen Corner drops its contents when broken
+@group A
+@commands a `cookingforblockheads:corner` with 5 apples and 3 bread put in its slots; broken by `/cdevtest break`
+@pass KT-11: the break line lists the corner and `minecraft:apple:5` and `minecraft:bread:3`
+@fails the corner's block entity `onRemove` (Creative Delight's corner storage swap)
+@jars creativedelight
+@code development/creativeDelight/src/main/java
+@sources feature_writeup/kitchen.md
+@reviewed 2026-12-04
+@from KT-11
+pace 0.5
+> gamerule doMobSpawning false
+> gamerule doTileDrops true
+> forceload add 16224 16000 16255 16031
+> setblock 16228 -60 16004 cookingforblockheads:corner
+> item replace block 16228 -60 16004 container.0 with minecraft:apple 5
+> item replace block 16228 -60 16004 container.1 with minecraft:bread 3
+> cdevtest inv 16228 -60 16004
+> cdevtest break 16228 -60 16004
+expect verb=break drops=\S*minecraft:apple:5\b
+expect verb=break drops=\S*minecraft:bread:3\b
+> forceload remove 16224 16000 16255 16031
+reject (\[cdevtest\] .*(done=0|error=)|Unknown (item|block|block type|entity)|Incorrect argument for command|Unknown or incomplete command|That position is not loaded|No player was found)
+
+## SQ-ROLL-13 | Roll slices on the cutting board (3 each, values) and Tobiko from frogspawn and 3 rice roll slices
+@group A
+@commands `/cdevtest makes` on the rice, mushroom and amazing salmon (Salmon Maki) roll slices and the tobiko roll; `rdetail` of the tobiko recipe; `/cdevtest food` on the three slices
+@pass ROLL-03: each slice has a `farmersdelight:cutting` recipe giving 3; slice values 5 / 0.3 (rice), 8 / 0.6 (mushroom), 9 / 0.6 (salmon maki) per 3.1.1; ROLL-04: the tobiko recipe gives 3 from `minecraft:frogspawn` and rice roll slices
+@fails Roll Delight member recipes (`kubejs/data/creativedelight/kubejs/roll_delight`), food values in the member's item table
+@jars creativedelight
+@code development/creativeDelight/members
+@sources feature_writeup/roll_delight.md
+@reviewed 2026-12-04
+@from ROLL-03 ROLL-04
+pace 0.5
+> cdevtest makes roll_delight:rice_roll_slice
+expect verb=makes id=\S+ result=roll_delight:rice_roll_slice\*3 serializer=farmersdelight:cutting
+> cdevtest makes roll_delight:mushroom_roll_slice
+expect verb=makes id=\S+ result=roll_delight:mushroom_roll_slice\*3 serializer=farmersdelight:cutting
+> cdevtest makes roll_delight:amazing_salmon_roll_slice
+expect verb=makes id=\S+ result=roll_delight:amazing_salmon_roll_slice\*3 serializer=farmersdelight:cutting
+> cdevtest food roll_delight:rice_roll_slice
+expect verb=food item=roll_delight:rice_roll_slice\*1 food=true nutrition=5 modifier=0\.3\b
+> cdevtest food roll_delight:mushroom_roll_slice
+expect verb=food item=roll_delight:mushroom_roll_slice\*1 food=true nutrition=8 modifier=0\.6\b
+> cdevtest food roll_delight:amazing_salmon_roll_slice
+expect verb=food item=roll_delight:amazing_salmon_roll_slice\*1 food=true nutrition=9 modifier=0\.6\b
+> cdevtest makes roll_delight:tobiko_roll
+capture RTB verb=makes id=(\S+) result=roll_delight:tobiko_roll\*3
+> cdevtest rdetail {RTB}
+expect verb=rdetail id=\S+ serializer=\S+ result=roll_delight:tobiko_roll\*3 ingredients=.*minecraft:frogspawn
+expect verb=rdetail id=\S+ serializer=\S+ result=roll_delight:tobiko_roll\*3 ingredients=.*roll_delight:rice_roll_slice
+reject (\[cdevtest\] .*(done=0|error=)|Unknown (item|block|block type|entity)|Incorrect argument for command|Unknown or incomplete command|That position is not loaded|No player was found)
+
+## SQ-ROLL-14 | Chopsticks: 10 rice roll slices in a row from hunger 10, saturation never above hunger
+@group A
+@commands a survival bot at hunger 10, chopsticks in the main hand, a rice roll slice in the off hand; 10 times `/cdevtest useair as=BOT hand=both`, then food and saturation read and echoed
+@pass ROLL-09: 10 handled uses; every `verb=player` read has sat at or below food; LOOK Spice of Life counts the slice (the bot's food list, by hand)
+@fails Roll Delight's chopstick eat path (`ChopsticksItem`), the saturation cap
+@jars creativedelight
+@code development/creativeDelight/members
+@sources feature_writeup/roll_delight.md
+@reviewed 2026-12-04
+@from ROLL-09
+pace 0.5
+> gamerule naturalRegeneration false
+> gamerule doMobSpawning false
+> forceload add 16256 16000 16287 16031
+> pbot spawn rl14 16261 -60 16005 minecraft:overworld survival
+sleep 4
+> clear rl14
+> effect clear rl14
+> pbot hunger rl14 10 0
+> pbot hold rl14 roll_delight:chopsticks
+> item replace entity rl14 weapon.offhand with roll_delight:rice_roll_slice 16
+repeat 10
+> cdevtest useair as=rl14 hand=both
+sleep 3
+> cdevtest player rl14
+end
+count verb=useair who=rl14 hand=off result=(CONSUME|SUCCESS) >= 10
+look the 10 `verb=player name=rl14` lines: food rises to 20 and sat never above food
+> pbot remove rl14
+> forceload remove 16256 16000 16287 16031
+reject (\[cdevtest\] .*(done=0|error=)|Unknown (item|block|block type|entity)|Incorrect argument for command|Unknown or incomplete command|That position is not loaded|No player was found)
+
+## SQ-EN-26 | Sawmill: oak planks with the plain blade give oak slabs and sawdust
+@group A
+@commands `/cdevtest makes minecraft:oak_slab` and the sawmill recipe's `rdetail`
+@pass EN-01: an `immersiveengineering:sawmill` recipe from oak planks gives oak slabs with a sawdust secondary, no `blade` (plain blade default)
+@fails `wood_types.js` sawmill lines (NCH `sawmillRaw`), vanilla-shaped species keep IE's own planks -> slab
+@jars creativeengineering creativecommon
+@code kubejs/data/creativeengineering/kubejs/wood/wood_types.js development/creativeEngineering/src/main/java/com/SaintAlfonzo/creativeengineering/mixin/SawmillRecipeMixin.java
+@sources feature_writeup/engineering.md
+@reviewed 2026-12-04
+@from EN-01
+pace 0.5
+> cdevtest makes minecraft:oak_slab
+capture ESL verb=makes id=(\S+) result=minecraft:oak_slab\*\d+ serializer=immersiveengineering:sawmill
+> cdevtest rdetail {ESL}
+expect verb=rdetail id=\S+ serializer=immersiveengineering:sawmill result=minecraft:oak_slab\*\d+ ingredients=\S*oak_planks
+look the rdetail `part=` lines name a sawdust secondary and no blade field (or blade empty)
+reject (\[cdevtest\] .*(done=0|error=)|Unknown (item|block|block type|entity)|Incorrect argument for command|Unknown or incomplete command|That position is not loaded|No player was found)
+
+## SQ-EN-27 | Dragon Breathing in the world: thick potion to dragon's breath, sideways head does nothing, works over water, 4 damage through armor
+@group A
+@commands three lanes, each a creative motor, an encased fan blowing east and a dragon head: lane A head facing away from the fan (thick potion and cobblestone dropped in the stream; then a zombie in full diamond armor stands in it), lane B head turned sideways (cobblestone), lane C head facing away with a water source in the stream (cobblestone); 400 ticks warped each, items and the zombie's health read
+@pass EN-08: lane A has `minecraft:dragon_breath` and end stone; EN-09: lane B keeps cobblestone, no end stone; EN-10: lane C turns cobblestone to end stone (Dragon Breathing beats washing); EN-11: the zombie's health falls in steps of about 4 despite its armor (LOOK the health read)
+@fails `DragonBreathingFanProcessingType.isValidAt` (head facing, fan behind), its priority 500 over splashing, `affectEntity` (4 dragon breath damage bypasses armor)
+@jars creativeengineering creativecommon creativemagic
+@code development/creativeEngineering/src/main/java/com/SaintAlfonzo/creativeengineering/fan/DragonBreathingFanProcessingType.java development/creativeEngineering/src/main/java/com/SaintAlfonzo/creativeengineering/fan/CatalystUtils.java
+@sources feature_writeup/engineering.md
+@reviewed 2026-12-04
+@from EN-08 EN-09 EN-10 EN-11
+pace 0.5
+> gamerule doMobSpawning false
+> time set midnight
+> forceload add 16288 16000 16319 16031
+> fill 16288 -60 16000 16319 -55 16031 minecraft:air
+# lane A z 16004
+> setblock 16290 -60 16004 create:creative_motor[facing=east]
+> setblock 16291 -60 16004 create:encased_fan[facing=east]
+> setblock 16292 -60 16004 minecraft:dragon_wall_head[facing=east]
+# lane B z 16012: head turned north
+> setblock 16290 -60 16012 create:creative_motor[facing=east]
+> setblock 16291 -60 16012 create:encased_fan[facing=east]
+> setblock 16292 -60 16012 minecraft:dragon_wall_head[facing=north]
+# lane C z 16020: water in the stream
+> setblock 16290 -60 16020 create:creative_motor[facing=east]
+> setblock 16291 -60 16020 create:encased_fan[facing=east]
+> setblock 16292 -60 16020 minecraft:dragon_wall_head[facing=east]
+> fill 16293 -61 16019 16299 -61 16021 minecraft:glass
+> setblock 16295 -60 16020 minecraft:water
+> fill 16293 -60 16003 16300 -58 16003 minecraft:glass
+> fill 16293 -60 16005 16300 -58 16005 minecraft:glass
+> fill 16293 -60 16011 16300 -58 16011 minecraft:glass
+> fill 16293 -60 16013 16300 -58 16013 minecraft:glass
+> pbot spawn en27 16310 -60 16028 minecraft:overworld creative
+sleep 3
+> summon item 16295 -60 16004 {Item:{id:"minecraft:potion",Count:1b,tag:{Potion:"minecraft:thick"}},PickupDelay:32767}
+> summon item 16296 -60 16004 {Item:{id:"minecraft:cobblestone",Count:4b},PickupDelay:32767}
+> summon item 16296 -60 16012 {Item:{id:"minecraft:cobblestone",Count:4b},PickupDelay:32767}
+> summon item 16296 -60 16020 {Item:{id:"minecraft:cobblestone",Count:4b},PickupDelay:32767}
+> cdevtest tickwarp 400
+waitlog verb=tickwarp end=done 120
+> say SQ-EN-27 lane A
+> cdevtest items 16296 -60 16004 6 keep
+expect verb=items items=\S*minecraft:dragon_breath
+> say SQ-EN-27 lane B
+> cdevtest items 16296 -60 16012 6 keep
+> say SQ-EN-27 lane C
+> cdevtest items 16296 -60 16020 6 keep
+count verb=items items=\S*minecraft:end_stone >= 2
+look lane B's `verb=items` line keeps `minecraft:cobblestone` and has no end stone; lanes A and C have end stone
+> kill @e[type=minecraft:item,x=16296,y=-60,z=16012,distance=..10]
+> summon minecraft:zombie 16294 -60 16004 {PersistenceRequired:1b,Tags:["en27"],ArmorItems:[{id:"minecraft:diamond_boots",Count:1b},{id:"minecraft:diamond_leggings",Count:1b},{id:"minecraft:diamond_chestplate",Count:1b},{id:"minecraft:diamond_helmet",Count:1b}],Attributes:[{Name:"minecraft:generic.movement_speed",Base:0d}]}
+> data get entity @e[tag=en27,limit=1] Health
+> cdevtest tickwarp 20
+waitlog verb=tickwarp end=done 60
+> data get entity @e[tag=en27,limit=1] Health
+look the second Health read is about 4 (or a multiple) below the first, armor notwithstanding (16 of 20 after one hit)
+> kill @e[tag=en27]
+> kill @e[type=minecraft:item,x=16296,y=-60,z=16012,distance=..20]
+> pbot remove en27
+> forceload remove 16288 16000 16319 16031
+reject (\[cdevtest\] .*(done=0|error=)|Unknown (item|block|block type|entity)|Incorrect argument for command|Unknown or incomplete command|That position is not loaded|No player was found)
+
+## SQ-DP-01 | /dumpclimate writes the climate samples; /reload solves the biome layout with them
+@group A
+@commands `/dumpclimate` (about 4.5 min), the files listed with their sizes, `/reload`
+@pass DP-07: a `dumpclimate done in` reply and one `[dumpclimate] <dim>: N points, M live biomes -> ...json.gz` line per multi_noise dimension; the shell lists `climate/*.json.gz` files (about 0.2 MB total); after `/reload` no `need a climate sample` line
+@fails `dump_climate.js`, `BiomeLayoutTuner` reading the samples
+@jars creativeworldgen creativedevtools
+@code kubejs/data/creativedevtools/kubejs/dump/dump_climate.js development/creativeWorldgen/src/main/java/com/SaintAlfonzo/creativeworldgen/worldgen/BiomeLayoutTuner.java
+@sources feature_writeup/deploy.md
+@reviewed 2026-12-04
+@from DP-07
+pace 1
+> dumpclimate
+waitlog dumpclimate done in 900
+expect \[dumpclimate\] minecraft:overworld: \d+ points, \d+ live biomes -> \S+\.json\.gz
+shell ls -l kubejs/generation_scripts/worldgen/climate/ | tail -8; du -ch kubejs/generation_scripts/worldgen/climate/*.json.gz | tail -1
+> reload
+sleep 30
+reject need a climate sample
+look the `du` total about 0.2 MB
+reject (\[cdevtest\] .*(done=0|error=)|Unknown (item|block|block type|entity)|Incorrect argument for command|Unknown or incomplete command|That position is not loaded|No player was found)
+
+## SQ-POT-11 | Flower box takes a mystical flower, a sapling and a sunflower; empty hand takes one back
+@group A
+@commands a `supplementaries:flower_box` at 16324 -60 16004; `/cdevtest use` with a Botania white mystical flower, an oak sapling and a sunflower; `be` read; an empty-hand use; `be` again
+@pass POT-03 server half: the box block entity holds the three plants after the uses, and one fewer after the empty-hand use; LOOK the sunflower drawn with both halves is a client check (user_checks)
+@fails `SuppFlowerBoxPlantsMixin` (`creativecompat:flower_box_plants`), the sunflower entry of the box plant list
+@jars creativecompat
+@code development/creativeCompat/src/main/java/com/SaintAlfonzo/creativecompat/mixin
+@sources feature_writeup/flower_pots.md
+@reviewed 2026-12-04
+@from POT-03
+pace 0.5
+> forceload add 16320 16000 16351 16031
+> setblock 16324 -60 16004 supplementaries:flower_box[facing=north]
+> cdevtest use 16324 -60 16004 held=botania:white_mystical_flower face=up
+> cdevtest use 16324 -60 16004 held=minecraft:oak_sapling face=up
+> cdevtest use 16324 -60 16004 held=minecraft:sunflower face=up
+> cdevtest be 16324 -60 16004
+expect verb=be be=supplementaries:flower_box nbt=".*botania:white_mystical_flower
+expect verb=be be=supplementaries:flower_box nbt=".*minecraft:oak_sapling
+expect verb=be be=supplementaries:flower_box nbt=".*minecraft:sunflower
+> cdevtest use 16324 -60 16004 face=up
+> cdevtest be 16324 -60 16004
+look the second `be` line lists two of the three plants (one taken back by the empty hand)
+> forceload remove 16320 16000 16351 16031
+reject (\[cdevtest\] .*(done=0|error=)|Unknown (item|block|block type|entity)|Incorrect argument for command|Unknown or incomplete command|That position is not loaded|No player was found)
+
+## SQ-POT-12 | Beautify hanging pot and Floral Enchantment's large pot take a rose bush and refuse a modded flower; Vinery pot and box
+@group A
+@commands a `beautify:hanging_pot` under a stone ceiling, a `floralench:large_pot`, a `vinery:flower_pot` and a `vinery:flower_box`; `/cdevtest use` a rose bush, then a Botania mystical flower on the first two; Botania double flower, then wild rice on the Vinery pot (a fresh one each); a poppy and a dandelion on the Vinery box; each block and block entity read
+@pass POT-05: the rose bush goes into the Beautify pot and the large pot (state or block entity names `rose_bush`), the mystical flower is refused by both (no `mystical_flower` in their reads); POT-06: the Vinery pot takes the Botania double flower and wild rice, the box holds both small flowers; LOOK the client draws both (user_checks)
+@fails `creativecompat:flower_box_plants` and the pot plant lists, Beautify / Floral pot item filters, Vinery `LegacyFlowerBoxBlock`
+@jars creativecompat
+@code development/creativeCompat/src/main/java/com/SaintAlfonzo/creativecompat/mixin
+@sources feature_writeup/flower_pots.md
+@reviewed 2026-12-04
+@from POT-05 POT-06
+pace 0.5
+> forceload add 16352 16000 16383 16031
+> fill 16354 -57 16002 16370 -57 16006 minecraft:stone
+> setblock 16356 -58 16004 beautify:hanging_pot
+> cdevtest use 16356 -58 16004 held=minecraft:rose_bush face=down
+> cdevtest state 16356 -58 16004
+> cdevtest be 16356 -58 16004
+> setblock 16358 -58 16004 beautify:hanging_pot
+> cdevtest use 16358 -58 16004 held=botania:white_mystical_flower face=down
+> cdevtest state 16358 -58 16004
+> cdevtest be 16358 -58 16004
+> setblock 16360 -60 16004 floralench:large_pot
+> cdevtest use 16360 -60 16004 held=minecraft:rose_bush face=up
+> cdevtest state 16360 -60 16004
+> cdevtest be 16360 -60 16004
+> setblock 16362 -60 16004 floralench:large_pot
+> cdevtest use 16362 -60 16004 held=botania:white_mystical_flower face=up
+> cdevtest state 16362 -60 16004
+> cdevtest be 16362 -60 16004
+reject verb=(state|be) pos=163(58|62),.*mystical_flower
+reject verb=be be=\S+ nbt=".*x:163(58|62),.*mystical_flower
+> setblock 16364 -60 16004 vinery:flower_pot
+> cdevtest use 16364 -60 16004 held=botania:white_double_flower face=up
+> cdevtest state 16364 -60 16004
+> cdevtest be 16364 -60 16004
+> setblock 16366 -60 16004 vinery:flower_pot
+> cdevtest use 16366 -60 16004 held=farmersdelight:wild_rice face=up
+> cdevtest state 16366 -60 16004
+> cdevtest be 16366 -60 16004
+> setblock 16368 -60 16004 vinery:flower_box[facing=north]
+> cdevtest use 16368 -60 16004 held=minecraft:poppy face=up
+> cdevtest use 16368 -60 16004 held=minecraft:dandelion face=up
+> cdevtest be 16368 -60 16004
+expect verb=be be=vinery:flower_box nbt=".*minecraft:poppy
+expect verb=be be=vinery:flower_box nbt=".*minecraft:dandelion
+look the rose bush in the Beautify pot at 16356 and the large pot at 16360 (state or `be`), the double flower at 16364 and the wild rice at 16366 (each use `main=empty`)
+> forceload remove 16352 16000 16383 16031
+reject (\[cdevtest\] .*(done=0|error=)|Unknown (item|block|block type|entity)|Incorrect argument for command|Unknown or incomplete command|That position is not loaded|No player was found)
+
+## SQ-POT-13 | Oak planter box takes the twelve plants and a sunflower, refuses both azaleas; Vinery flower box takes a sunflower
+@group A
+@commands one `another_furniture:oak_planter_box` per plant along x 16388..16416 (a 48 x 32 area, the last cell of the file); `/cdevtest use` each with its plant; azalea and flowering azalea on two more; a `vinery:flower_box` with a sunflower; every `use` reply and block entity read
+@pass POT-11 server half: every listed plant leaves the hand (`main=empty` or the box block entity names it); azalea and flowering azalea stay in the hand; POT-17: the planter and the Vinery box take the sunflower; LOOK the plants drawn like the Large Flower Box (no seedling, no missing model, lilac whole, grass green) is a client check (user_checks)
+@fails `another_furniture:planter_box_banned`, the planter plant list in creativecompat, the box renderer hook for double plants
+@jars creativecompat
+@code development/creativeCompat/src/main/java/com/SaintAlfonzo/creativecompat/mixin kubejs/data/creativecompat/kubejs
+@sources feature_writeup/flower_pots.md
+@reviewed 2026-12-04
+@from POT-11 POT-17
+pace 0.3
+> forceload add 16384 16000 16431 16031
+> setblock 16388 -60 16004 another_furniture:oak_planter_box
+> cdevtest use 16388 -60 16004 held=minecraft:beetroot_seeds face=up
+> cdevtest be 16388 -60 16004
+> setblock 16390 -60 16004 another_furniture:oak_planter_box
+> cdevtest use 16390 -60 16004 held=minecraft:cactus face=up
+> cdevtest be 16390 -60 16004
+> setblock 16392 -60 16004 another_furniture:oak_planter_box
+> cdevtest use 16392 -60 16004 held=minecraft:carrot face=up
+> cdevtest be 16392 -60 16004
+> setblock 16394 -60 16004 another_furniture:oak_planter_box
+> cdevtest use 16394 -60 16004 held=minecraft:chorus_flower face=up
+> cdevtest be 16394 -60 16004
+> setblock 16396 -60 16004 another_furniture:oak_planter_box
+> cdevtest use 16396 -60 16004 held=minecraft:cocoa_beans face=up
+> cdevtest be 16396 -60 16004
+> setblock 16398 -60 16004 another_furniture:oak_planter_box
+> cdevtest use 16398 -60 16004 held=minecraft:crimson_roots face=up
+> cdevtest be 16398 -60 16004
+> setblock 16400 -60 16004 another_furniture:oak_planter_box
+> cdevtest use 16400 -60 16004 held=minecraft:dead_bush face=up
+> cdevtest be 16400 -60 16004
+> setblock 16402 -60 16004 another_furniture:oak_planter_box
+> cdevtest use 16402 -60 16004 held=minecraft:grass face=up
+> cdevtest be 16402 -60 16004
+> setblock 16404 -60 16004 another_furniture:oak_planter_box
+> cdevtest use 16404 -60 16004 held=minecraft:lilac face=up
+> cdevtest be 16404 -60 16004
+> setblock 16406 -60 16004 another_furniture:oak_planter_box
+> cdevtest use 16406 -60 16004 held=minecraft:nether_wart face=up
+> cdevtest be 16406 -60 16004
+> setblock 16408 -60 16004 another_furniture:oak_planter_box
+> cdevtest use 16408 -60 16004 held=minecraft:glow_berries face=up
+> cdevtest be 16408 -60 16004
+> setblock 16410 -60 16004 another_furniture:oak_planter_box
+> cdevtest use 16410 -60 16004 held=minecraft:glow_lichen face=up
+> cdevtest be 16410 -60 16004
+> setblock 16412 -60 16004 another_furniture:oak_planter_box
+> cdevtest use 16412 -60 16004 held=minecraft:sunflower face=up
+> cdevtest be 16412 -60 16004
+> setblock 16414 -60 16004 another_furniture:oak_planter_box
+> cdevtest use 16414 -60 16004 held=minecraft:azalea face=up
+> cdevtest be 16414 -60 16004
+> setblock 16416 -60 16004 another_furniture:oak_planter_box
+> cdevtest use 16416 -60 16004 held=minecraft:flowering_azalea face=up
+> cdevtest be 16416 -60 16004
+count verb=be be=another_furniture:oak_planter_box nbt=".*minecraft:(beetroot_seeds|cactus|carrot|chorus_flower|cocoa_beans|crimson_roots|dead_bush|grass|lilac|nether_wart|glow_berries|glow_lichen|sunflower)\b >= 13
+reject verb=be be=another_furniture:oak_planter_box nbt=".*minecraft:(flowering_)?azalea\b
+> setblock 16420 -60 16010 vinery:flower_box[facing=north]
+> cdevtest use 16420 -60 16010 held=minecraft:sunflower face=up
+> cdevtest be 16420 -60 16010
+expect verb=be be=vinery:flower_box nbt=".*minecraft:sunflower
+> forceload remove 16384 16000 16431 16031
+reject (\[cdevtest\] .*(done=0|error=)|Unknown (item|block|block type|entity)|Incorrect argument for command|Unknown or incomplete command|That position is not loaded|No player was found)
+
+## SQ-FL-04 | Bone meal on plains grass grows flowers, sometimes a Flower Patch
+@group A
+@commands a 9 x 9 grass patch in the superflat (plains) biome; a bot bone-meals its center 6 times; the plants above it read by a `fill ... replace` count, then the area shot by the owner if wanted
+@pass FL-14: the bone meal uses are handled; the `#minecraft:small_flowers` replace count is at least 1; LOOK whether a `flowerpatch:*_patch` block grew (sometimes, not every run): the `cdevtest state` lines over the patch row name any
+@fails `wild_flowers.js` bone meal flower lists (plains palette), the Flower Patch mixing share
+@jars creativeworldgen
+@code kubejs/data/creativeworldgen/kubejs/worldgen/wild_flowers.js
+@sources feature_writeup/flowers.md
+@reviewed 2026-12-04
+@from FL-14
+pace 0.5
+> forceload add 16448 16000 16479 16031
+> fill 16452 -61 16004 16460 -61 16012 minecraft:grass_block
+> fill 16452 -60 16004 16460 -58 16012 minecraft:air
+> cdevtest state 16456 -61 16008
+expect verb=state pos=16456,-61,16008 .*biome=minecraft:plains
+> pbot spawn fl04 16456 -60 16015 minecraft:overworld survival
+sleep 4
+repeat 6
+> cdevtest use 16456 -61 16008 as=fl04 held=minecraft:bone_meal face=up
+end
+count verb=use who=fl04 .*result=(SUCCESS|CONSUME) >= 1
+> cdevtest state 16454 -60 16008
+> cdevtest state 16455 -60 16008
+> cdevtest state 16457 -60 16008
+> cdevtest state 16458 -60 16008
+> fill 16452 -60 16004 16460 -60 16012 minecraft:air replace #minecraft:small_flowers
+capture FLN Successfully filled (\d+) block
+> say SQ-FL-04 flowers {FLN}
+expect \] SQ-FL-04 flowers [1-9]\d*$
+look any `flowerpatch:` id in the state lines (a Flower Patch is a sometimes result)
+> pbot remove fl04
+> forceload remove 16448 16000 16479 16031
+reject (\[cdevtest\] .*(done=0|error=)|Unknown (item|block|block type|entity)|Incorrect argument for command|Unknown or incomplete command|That position is not loaded|No player was found)

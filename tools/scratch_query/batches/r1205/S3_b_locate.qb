@@ -1,0 +1,162 @@
+# Scratch run r1205w row writer S3 (2026-12-04): locate.md LO-01, LO-03, LO-04, LO-05, LO-13, LO-14, LO-17 on the
+# current jars (the 2026-10-13 / -14 phase results predate the 1.0.7 fixes). Not run. Fresh normal worlds (group B),
+# seed 8675309 as the phase runs. The census and batch rows are long (`@phase long`); the config rows edit
+# `config/creativeworldgen-common.toml` live (Creative Common's watcher reloads it and logs `reloaded`).
+# Map: perf/runs/r1205w/S3_map.csv.
+
+@@section 1
+@@title S3b locate switches, batch stop and tick stalls (r1205w)
+@@date 2026-12-04
+@@reviewed 2026-12-04
+@@jars creativeworldgen creativecommon creativedevtools
+@@sources feature_writeup/locate.md
+@@code development/creativeWorldgen/src/main/java/com/SaintAlfonzo/creativeworldgen/worldgen/LocateCommand.java development/creativeWorldgen/src/main/java/com/SaintAlfonzo/creativeworldgen/worldgen/LocateStats.java development/creativeWorldgen/src/main/java/com/SaintAlfonzo/creativeworldgen/worldgen/LocateLoads.java development/creativeWorldgen/src/main/java/com/SaintAlfonzo/creativeworldgen/compat/AsyncLocatorBridge.java
+@@prep difficulty=peaceful spawn-monsters=false spawn-animals=false spawn-npcs=false level-seed=8675309
+
+## SQ-LO-42 | Locate switches: logMissesAtLeast 0 logs every search, -1 none; nonBlockingLoads false still answers
+@group B
+@commands `logMissesAtLeast` set to 0, a `/locate structure minecraft:village_plains` from 3000 0; set to -1, a pillager outpost locate from -3000 0; `nonBlockingLoads` false, a desert pyramid locate from 0 3000; both put back
+@pass LO-13: at 0 the village search logs a `[locate] minecraft:village_plains from` line; at -1 the outpost answers and logs no `[locate] minecraft:pillager_outpost` line; with nonBlockingLoads false the pyramid locate still answers (`The nearest minecraft:desert_pyramid is at`)
+@fails `LocateStats` close threshold, the config not reloaded live (watcher line missing: edit the toml by hand and `/reload`), `LocateLoads` fallback path
+@jars creativeworldgen creativecommon
+@code development/creativeWorldgen/src/main/java/com/SaintAlfonzo/creativeworldgen/worldgen/LocateStats.java development/creativeWorldgen/src/main/java/com/SaintAlfonzo/creativeworldgen/worldgen/LocateLoads.java development/creativeWorldgen/src/main/java/com/SaintAlfonzo/creativeworldgen/CWGConfig.java
+@sources feature_writeup/locate.md
+@reviewed 2026-12-04
+@from LO-13
+@absent minecraft:village_plains minecraft:pillager_outpost minecraft:desert_pyramid (structures, not in the registry dump)
+pace 1
+shell python3 "$INST/tools/scratch_query/qrun.py" toml config/creativeworldgen-common.toml worldgen.locate logMissesAtLeast 0
+waitlog creativeworldgen-common\.toml reloaded 60
+> execute positioned 3000 70 0 run locate structure minecraft:village_plains
+waitlog (The nearest minecraft:village_plains is at|Could not find a structure of type "minecraft:village_plains") 600
+sleep 2
+expect \[locate\] minecraft:village_plains from
+shell python3 "$INST/tools/scratch_query/qrun.py" toml config/creativeworldgen-common.toml worldgen.locate logMissesAtLeast -1
+waitlog creativeworldgen-common\.toml reloaded 60
+> execute positioned -3000 70 0 run locate structure minecraft:pillager_outpost
+waitlog (The nearest minecraft:pillager_outpost is at|Could not find a structure of type "minecraft:pillager_outpost") 600
+sleep 2
+reject \[locate\] minecraft:pillager_outpost from
+shell python3 "$INST/tools/scratch_query/qrun.py" toml config/creativeworldgen-common.toml worldgen.locate nonBlockingLoads false
+waitlog creativeworldgen-common\.toml reloaded 60
+> execute positioned 0 70 3000 run locate structure minecraft:desert_pyramid
+waitlog (The nearest minecraft:desert_pyramid is at|Could not find a structure of type "minecraft:desert_pyramid") 900
+expect The nearest minecraft:desert_pyramid is at
+shell python3 "$INST/tools/scratch_query/qrun.py" toml config/creativeworldgen-common.toml worldgen.locate nonBlockingLoads true
+shell python3 "$INST/tools/scratch_query/qrun.py" toml config/creativeworldgen-common.toml worldgen.locate logMissesAtLeast 8
+waitlog creativeworldgen-common\.toml reloaded 60
+reject (\[cdevtest\] .*(done=0|error=)|Unknown or incomplete command|Incorrect argument for command)
+
+## SQ-LO-43 | /cwglocate stop during a batch labels queued and running rows `stopped`, no CancellationException
+@group B
+@commands `/cwglocate batch all`; 30 s later `/cwglocate stop`; the report `kubejs/exported/worldgen/locate_batch.json` read for status values
+@pass LO-17: the batch ends; the report has rows with `"stopped"` and none with `CancellationException`; the server keeps answering (`/cwglocate status`)
+@fails `LocateCommand` batch status mapping (line `item.status = cause instanceof CancellationException ? "stopped"`), the stop path not cancelling queued items
+@jars creativeworldgen creativecommon
+@code development/creativeWorldgen/src/main/java/com/SaintAlfonzo/creativeworldgen/worldgen/LocateCommand.java
+@sources feature_writeup/locate.md
+@reviewed 2026-12-04
+@from LO-17
+pace 1
+> cwglocate batch all
+waitlog \[cwglocate\] batch: \d+ structures from 60
+sleep 30
+> cwglocate stop
+waitlog \[cwglocate\] batch done 600
+> cwglocate status
+shell python3 -I -c "import json,collections; d=json.load(open('kubejs/exported/worldgen/locate_batch.json')); rows=d.get('rows', d) if isinstance(d,dict) else d; c=collections.Counter(str(r.get('status')) for r in rows); print('S3LO17', dict(c)); import sys; sys.exit(1 if any('CancellationException' in k for k in c) or c.get('stopped',0)==0 else 0)"
+reject CancellationException
+reject (\[cdevtest\] .*(done=0|error=)|Unknown or incomplete command|Incorrect argument for command)
+
+## SQ-LO-44 | Non-blocking loads: a far, miss-heavy locate does not stall the server thread
+@group B
+@commands `/cdevtest tickwarp status` before; a `/locate structure minecraft:pillager_outpost` from 20000 20000 with a watch running (`/cdevtest watch` 400 ticks on a forceloaded block every 20 ticks); the same with `nonBlockingLoads` false for the comparison
+@pass LO-05: with nonBlockingLoads true the watch lines keep coming about every second while the search runs (no gap over 2 s between `t=` lines; LOOK the line times); with false LOOK whether gaps show (the phase 5 stall)
+@fails `LocateLoads` (the async thread waits for the chunk itself), Async Locator not installed or not routing `/locate`
+@jars creativeworldgen creativecommon
+@code development/creativeWorldgen/src/main/java/com/SaintAlfonzo/creativeworldgen/worldgen/LocateLoads.java development/creativeWorldgen/src/main/java/com/SaintAlfonzo/creativeworldgen/compat/AsyncLocatorBridge.java
+@sources feature_writeup/locate.md
+@reviewed 2026-12-04
+@from LO-05
+@absent minecraft:pillager_outpost (structure, not in the registry dump)
+pace 0.5
+> forceload add 0 0 15 15
+sleep 5
+> setblock 4 120 4 minecraft:stone
+> cdevtest watch 4 120 4 400 20
+> execute positioned 20000 70 20000 run locate structure minecraft:pillager_outpost
+waitlog (The nearest minecraft:pillager_outpost is at|Could not find a structure of type "minecraft:pillager_outpost") 900
+waitlog verb=watch .*end=done 120
+shell python3 "$INST/tools/scratch_query/qrun.py" toml config/creativeworldgen-common.toml worldgen.locate nonBlockingLoads false
+waitlog creativeworldgen-common\.toml reloaded 60
+> say SQ-LO-44 blocking half
+> cdevtest watch 4 120 4 400 20
+> execute positioned -20000 70 20000 run locate structure minecraft:pillager_outpost
+waitlog (The nearest minecraft:pillager_outpost is at|Could not find a structure of type "minecraft:pillager_outpost") 900
+waitlog verb=watch .*end=done 900
+shell python3 "$INST/tools/scratch_query/qrun.py" toml config/creativeworldgen-common.toml worldgen.locate nonBlockingLoads true
+waitlog creativeworldgen-common\.toml reloaded 60
+> forceload remove 0 0 15 15
+look first half: the `verb=watch t=` lines' log times step about 1 s apart while the locate runs (a gap of several seconds = a stall); after `SQ-LO-44 blocking half`: gaps expected (vanilla blocking loads); the `[locate] ... ms` lines give each search's length
+reject (\[cdevtest\] .*(done=0|error=)|Unknown or incomplete command|Incorrect argument for command)
+
+@@section 2
+@@title S3b locate batch with folding off (r1205w)
+@@date 2026-12-04
+@@reviewed 2026-12-04
+@@phase long
+@@jars creativeworldgen creativecommon creativedevtools
+@@sources feature_writeup/locate.md
+@@code development/creativeWorldgen/src/main/java/com/SaintAlfonzo/creativeworldgen/worldgen/LocateCommand.java development/creativeWorldgen/src/main/java/com/SaintAlfonzo/creativeworldgen/worldgen/LocatePrediction.java
+@@prep difficulty=peaceful spawn-monsters=false spawn-animals=false spawn-npcs=false level-seed=8675309
+@@prep toml creativeworldgen-common.toml worldgen.locate foldPlacement false
+@@prep toml creativeworldgen-common.toml worldgen.locate foldBiomes false
+
+## SQ-LO-45 | Folding off baseline: /cwglocate batch all writes a row per live structure, misses recorded, no row timed out
+@group B
+@commands boot with `foldPlacement` and `foldBiomes` false; `/cwglocate batch all`; wait for the done line (about 35 min in phase 5); the report read
+@pass LO-01: `[cwglocate] batch done` line; the report has one row per live structure with a status and a miss count; no row has status `timed_out` (phase 5 had 42 at the 120 s timeout: LOOK whether the current `batchTimeout` still cuts rows)
+@fails `LocateCommand` batch (one search per structure), Async Locator threads, the timeout setting
+@jars creativeworldgen creativecommon
+@code development/creativeWorldgen/src/main/java/com/SaintAlfonzo/creativeworldgen/worldgen/LocateCommand.java
+@sources feature_writeup/locate.md
+@reviewed 2026-12-04
+@from LO-01
+pace 1
+shell grep -nE '^\s*fold(Placement|Biomes)' config/creativeworldgen-common.toml; true
+> cwglocate batch all
+waitlog \[cwglocate\] batch: \d+ structures from
+waitlog \[cwglocate\] batch done 5400
+shell python3 -I -c "import json,collections; d=json.load(open('kubejs/exported/worldgen/locate_batch.json')); rows=d.get('rows', d) if isinstance(d,dict) else d; c=collections.Counter(str(r.get('status')) for r in rows); print('S3LO01 rows', len(rows), dict(c))"
+look the shell line `S3LO01 rows N {...}`: N near the live structure count (258 in phase 5), `timed_out` 0 (else name the rows), every row has a misses value
+reject (\[cdevtest\] .*(done=0|error=)|Unknown or incomplete command|Incorrect argument for command)
+
+@@section 3
+@@title S3b locate census with stages A and B (r1205w)
+@@date 2026-12-04
+@@reviewed 2026-12-04
+@@phase long
+@@jars creativeworldgen creativecommon creativedevtools
+@@sources feature_writeup/locate.md
+@@code development/creativeWorldgen/src/main/java/com/SaintAlfonzo/creativeworldgen/worldgen/LocateCensus.java development/creativeWorldgen/src/main/java/com/SaintAlfonzo/creativeworldgen/worldgen/LocatePrediction.java
+@@prep difficulty=peaceful spawn-monsters=false spawn-animals=false spawn-npcs=false level-seed=8675309
+
+## SQ-LO-46 | Census 128 with stages A + B: no false negatives, per-set shares, miss reasons
+@group B
+@commands `/cwglocate census 128 -1700 1500` (the phase 6 center); wait for the done line; `locate_census.json` read for `sets[].shareOfSlots` and the miss reasons
+@pass LO-03: `[cwglocate] census done: ... 0 false negatives`; LO-14: the report's misses carry reasons (any of earth_fill, priority, surface_check, slot_taken with takenBy, no_start) and each set lists `shareOfSlots`; LO-04: LOOK the shares against `tools/gen_structure_groups.py` estimates (structure_group_estimates.md)
+@fails `LocateCensus` prediction (a false negative names its chunk in `falseNegativeAt`), the report writer
+@jars creativeworldgen creativecommon
+@code development/creativeWorldgen/src/main/java/com/SaintAlfonzo/creativeworldgen/worldgen/LocateCensus.java
+@sources feature_writeup/locate.md
+@reviewed 2026-12-04
+@from LO-03 LO-04 LO-14
+pace 1
+> cwglocate census 128 -1700 1500
+waitlog \[cwglocate\] census: \d+ slot chunks in \d+ regions
+waitlog \[cwglocate\] census done 5400
+expect \[cwglocate\] census done: .*\b0 false negatives,
+reject census done \(stopped\)
+shell python3 -I -c "import json,collections; d=json.load(open('kubejs/exported/worldgen/locate_census.json')); s=json.dumps(d); print('S3LO14 reasons', {k: s.count(k) for k in ('earth_fill','priority','surface_check','slot_taken','takenBy','no_start','shareOfSlots')}); print('S3LO14 keys', list(d.keys())[:20] if isinstance(d,dict) else type(d))"
+look LO-14: the shell counts show reason names and `takenBy` above 0 and `shareOfSlots` present; LO-04: per-set shares beside structure_group_estimates.md (settlements village_savanna about 0.19, village_towers 0.13 in phase 6)
+reject (\[cdevtest\] .*(done=0|error=)|Unknown or incomplete command|Incorrect argument for command)

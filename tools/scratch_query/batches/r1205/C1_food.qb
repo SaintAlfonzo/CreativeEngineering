@@ -1,0 +1,402 @@
+# Scratch run r1205w row writer C1 (2026-12-04): never-run client tests of food content (Barbeque's Delight, food
+# families, placeable food, Miner's Delight, Veggies Delight, cooking recipes, Farmer's Respite, Fungi Delight, Large
+# Meals, remainder buffer). Not run. Void capture world; rows that build use their own 32 x 32 cell (x 12000 + 32 n,
+# z 12128). Map: perf/runs/r1205w/C1_map.csv.
+
+@@section 1
+@@title C1 food content, client (r1205w)
+@@date 2026-12-04
+@@reviewed 2026-12-04
+@@jars creativecommon creativedelight creativedevtools
+
+## CQ-BBQ-01 | Grill on a lit stove: WTHIT countdown per slot, Ready to Flip at half time, burnt at 2x, no updates after
+@group client
+@commands lit Farmer's Delight stove, grill on top, a raw beef skewer on each grill slot; look (WTHIT) at once, at half time, at 2x time
+@pass BBQ-04 / BBQ-17: WTHIT shows a countdown per slot and "Ready to Flip" at half time, no Jade needed; BBQ-06: left to 2x time the skewer is a Burnt Skewer and the grill sends no more block updates (the be line stops changing)
+@fails the barbeques member's GrillBlockEntity (timer, flip state) and its WTHIT provider
+@sources feature_writeup/barbeques_delight.md
+@code development/creativeDelight/members/barbeques
+@from BBQ-04 BBQ-06 BBQ-17
+do {"macro": "clean_shot"}
+do {"look": {"from": "12004 103 12132", "at": "12004 101 12136"}}
+do {"wait": "chunks"}
+> forceload add 12000 12128 12015 12143
+> fill 12000 100 12128 12015 100 12143 minecraft:stone
+> fill 12000 101 12128 12015 106 12143 minecraft:air
+> setblock 12004 101 12134 farmersdelight:stove[lit=true]
+> setblock 12004 102 12134 barbequesdelight:grill
+> item replace entity @s hotbar.0 with barbequesdelight:raw_beef_skewer 2
+do {"slot": 0}
+do {"look": {"from": "12004 104 12132", "at": "12004.25 102.2 12134.25"}}
+do {"use": "block"}
+do {"look": {"from": "12004 104 12132", "at": "12004.75 102.2 12134.75"}}
+do {"use": "block"}
+> cdevtest be 12004 102 12134
+shot grill_start
+do {"wait": 200}
+> cdevtest be 12004 102 12134
+shot grill_later
+do {"wait": 400}
+> cdevtest be 12004 102 12134
+shot grill_late
+do {"wait": 400}
+> cdevtest be 12004 102 12134
+> cdevtest be 12004 102 12134
+do {"macro": "clean_shot_end"}
+look WTHIT in grill_start shows one countdown per slot; "Ready to Flip" at half time in a later shot; the last be lines hold barbequesdelight:burnt_skewer and the two final be reads are identical (no further change). Note the grill time from the first be line and adjust the waits if half time falls outside the shots
+
+## CQ-BBQ-02 | JEI: Skewering and Grilling pages, off-hand icon, Grilled line, compost rows, shulker mollusk
+@group client
+@commands JEI recipes of a raw beef skewer (Skewering), a grilled beef skewer (Grilling), the kebab sandwich; uses of the shulker mollusk; uses of a raw skewer (composting)
+@pass BBQ-14: Skewering and Grilling pages with times "each side", no family mirror recipes; BBQ-32: the off-hand shield icon left of the lower input slot, slots on their frames; BBQ-33: the Grilling result and a Kebab Sandwich of two different cooked skewers with the Grilled line; BBQ-40: mollusk uses list 2 filets, End Skewer and its heatless craft, stuffed shulker on End's meat; BBQ-16: raw skewer 25-50 %, cooked, sandwich, bibimbap compost chances, seasoning and tray not compostable
+@fails the barbeques JEI plugin categories; the compost chances (`compostables` data); End's Delight mollusk recipes
+@sources feature_writeup/barbeques_delight.md
+@code development/creativeDelight/members/barbeques
+@from BBQ-14 BBQ-16 BBQ-32 BBQ-33 BBQ-40
+do {"wait": "jei"}
+do {"screen": "jei_recipes:barbequesdelight:raw_beef_skewer"}
+shot skewering_page
+do {"screen": "jei_recipes:barbequesdelight:grilled_beef_skewer"}
+shot grilling_page
+do {"screen": "jei_recipes:barbequesdelight:kebab_sandwich"}
+shot kebab_sandwich
+do {"screen": "jei_uses:barbequesdelight:raw_beef_skewer"}
+shot raw_skewer_uses
+do {"screen": "jei_uses:barbequesdelight:chili_powder"}
+shot chili_powder_uses
+do {"screen": "close"}
+do {"jei_search": "shulker mollusk"}
+look Skewering page: off-hand shield icon left of the lower input, slots on frames, time per side; Grilling: "each side"; no duplicate family recipes; the sandwich result's tooltip (hover by hand) has the Grilled line; compost chance pages in raw_skewer_uses; the mollusk uses and End Skewer by hand (open the first jei_search hit with U). Composting of cooked skewers, sandwich and bibimbap: `/dumpcompost` by hand (24 rows)
+
+## CQ-BBQ-03 | Seasoned skewers: powder on cooked keeps name and line; sauce on raw refused; basin sneak-take
+@group client
+@commands craft a cooked beef skewer with chili powder, with honey mustard sauce; sauce on a raw skewer; season a raw skewer with a powder and grill it; sneak + right-click a filled basin with a stick and off-hand item, then empty-handed
+@pass BBQ-22: one powder used, "Chili Flavored Beef Skewer", tooltip "Chili: edible when full, 1 heart of burn damage"; sauce on raw refused; BBQ-21: a seasoned raw skewer grilled keeps the seasoning and name prefix; BBQ-31: sneak-click takes one item into the inventory, hands unchanged; empty-handed: one item into the hand; BBQ-02: beef x2 in a slot, stick in main hand, cabbage x2 in off hand -> Raw Beef Skewer using 2 beef, 2 cabbage, 1 stick
+@fails the seasoning recipe serializer and the NBT carry in GrillBlockEntity; BasinBlock use (sneak take)
+@sources feature_writeup/barbeques_delight.md
+@code development/creativeDelight/members/barbeques
+@from BBQ-02 BBQ-21 BBQ-22 BBQ-31
+@draft the seasoning NBT key is not in any past reply: a first run crafts one by hand (or `cdevtest rdetail chili`), reads the item with `/data get entity @s SelectedItem`, then writes the tooltip_text checks with that NBT; the basin rows need its slot layout from `cdevtest inv` on a placed basin
+
+## SQ-BBQ-54 | Basin skewering with a bot: stick in main hand, cabbage in off hand (server half of BBQ-02, BBQ-31)
+@group A
+@commands a pbot bot holds a stick (main) and 2 cabbage (off); a basin with 2 beef; the bot uses the basin; then sneak use
+@pass BBQ-02: a Raw Beef Skewer, 2 beef, 2 cabbage and 1 stick used; BBQ-31: sneak use takes one item, hands unchanged
+@fails BasinBlock use and its recipe match
+@sources feature_writeup/barbeques_delight.md
+@code development/creativeDelight/members/barbeques
+@from BBQ-02 BBQ-31
+@draft how the beef goes into the basin's slot (click with beef in hand, or an item handler) is not in a past reply: a first run reads `cdevtest inv` on a basin after `pbot use` with beef held, then writes the skewer steps
+
+## CQ-FF-07 | Food families in JEI: duck line, removed meats, helper parity, CD.food callers, cookies, pies, quiche
+@group client
+@commands JEI searches and recipe pages for the listed foods
+@pass FF-03: raw duck on a board -> 2 Raw Duck Fillets, a fillet in furnace / smoker / campfire -> Cooked Duck Fillet, Duck Noodles from the Cooking Pot; FF-05: "venison", "chevon" nothing (or REMOVED), Diced Potatoes with Egg and Tomato crafts from 2 baked potatoes, a cooked egg, tomato sauce and an onion; FF-09 / FF-10: no `Error occurred while handling event` or `cd_food.js` error; Apple Pie, Carrot Cake, Cookie (12), Blueberry Muffin (Pot 2 from any dough, oven 4 on paper), Lemon Tart (2), Salmon on a board (6 slices + bone meal), Catfish (6), Culture of Beef (4 raw beef), Culture of Cod (8 slices, no bone meal), Maple / Syrup Cookie oven only (12), Syrup Cheesecake (4 slices back), Glowing Calamari -> Rustic's Cooked Calamari; FF-11: Bat, Chorus, Maple, seven Hostile cookies and the Gingerbread Man one oven recipe each, no crafting / furnace / press, Gingerbread keeps furnace / smoker; FF-12: Rotten, Green, Chorus Flower Pie oven only, Sweet Potato Cupcake oven (4) and pot (2); FF-13: Sponge Pie, Chorus Fruit Pie, Honey Cake recipes as listed, nothing else; FF-14: Zucchini Quiche sequenced assembly on a crust, gray incomplete sprite
+@fails the CD.food helper (cd_food.js) and the family scripts; recipe removals
+@sources feature_writeup/food_families.md
+@code development/creativeDelight/src/main/resources development/creativeCommon/src/main/resources/kubejs_startup/creativecommon/func/neoCraftHelper.js
+@from FF-03 FF-05 FF-09 FF-10 FF-11 FF-12 FF-13 FF-14
+do {"wait": "jei"}
+shell grep -cE "Error occurred while handling event|cd_food\.js.*(rror|xception)" logs/latest.log; true
+do {"jei_search": "venison"}
+do {"jei_search": "chevon"}
+do {"screen": "jei_uses:untitledduckmod:raw_duck"}
+shot raw_duck_uses
+do {"screen": "jei_recipes:abnormals_delight:cooked_duck_fillet"}
+shot cooked_duck_fillet
+do {"screen": "jei_recipes:veggiesdelight:zucchini_quiche"}
+shot zucchini_quiche
+do {"screen": "jei_recipes:minecraft:cookie"}
+shot cookie
+do {"screen": "close"}
+do {"jei_search": "blueberry muffin"}
+do {"jei_search": "hostile cookie"}
+do {"jei_search": "gingerbread"}
+do {"jei_search": "sponge pie"}
+do {"jei_search": "chorus fruit pie"}
+do {"jei_search": "honey cake"}
+do {"jei_search": "diced potatoes"}
+do {"jei_search": "culture of"}
+do {"jei_search": "syrup cheesecake"}
+look the shell count is 0; venison / chevon searches list nothing or only REMOVED entries; pages as in the pass text (shots for duck, quiche, cookie; the rest by R on each jei_search hit, one shot per family by hand when the search lists the item)
+
+## CQ-FF-08 | Placed dishes: egg dishes, sweet potato pancakes, coaster models
+@group client
+@commands sneak-right-click a block top with Shakshouka, an Omelet, a Shulker Omelette, Sweet Potato Pancakes; empty-hand take back; break; coaster with an apple, a carrot, raw beef, a shrimp
+@pass FF-07 / FF-16: each places as a dish facing the player, empty hand takes it back, breaking drops the food (no bowl dupe), WTHIT "Placed ..."; FF-06: apple, carrot, raw beef go on the coaster with "Placeable on a coaster"; a shrimp is refused and has no coaster line
+@fails the placed-dish blocks (FoodBlocks registration), coaster models list
+@sources feature_writeup/food_families.md
+@code development/creativeDelight/src/main
+@from FF-06 FF-07 FF-16
+do {"macro": "clean_shot"}
+do {"look": {"from": "12036 103 12132", "at": "12036 101 12136"}}
+do {"wait": "chunks"}
+> forceload add 12032 12128 12047 12143
+> fill 12032 100 12128 12047 100 12143 minecraft:stone
+> fill 12032 101 12128 12047 106 12143 minecraft:air
+> item replace entity @s hotbar.0 with veggiesdelight:shakshouka
+> item replace entity @s hotbar.1 with ends_delight:shulker_omelette
+> item replace entity @s hotbar.2 with veggiesdelight:sweet_potato_pancakes
+do {"slot": 0}
+do {"look": {"from": "12034 103 12131", "at": "12034 100.9 12134"}}
+do {"walk": 2, "keys": "sneak use"}
+do {"slot": 1}
+do {"look": {"from": "12036 103 12131", "at": "12036 100.9 12134"}}
+do {"walk": 2, "keys": "sneak use"}
+do {"slot": 2}
+do {"look": {"from": "12038 103 12131", "at": "12038 100.9 12134"}}
+do {"walk": 2, "keys": "sneak use"}
+> cdevtest state 12034 101 12134
+> cdevtest state 12036 101 12134
+> cdevtest state 12038 101 12134
+do {"look": {"from": "12036 102.5 12131", "at": "12036 101 12134"}}
+shot placed_dishes
+> cdevtest break 12038 101 12134
+expect verb=break .*drops=veggiesdelight:sweet_potato_pancakes:1
+reject verb=break .*drops=.*minecraft:bowl
+> setblock 12042 101 12134 brewinandchewin:coaster
+do {"tooltip_text": "minecraft:apple", "expect": "Placeable on a coaster"}
+do {"tooltip_text": "minecraft:carrot", "expect": "Placeable on a coaster"}
+do {"tooltip_text": "minecraft:beef", "expect": "Placeable on a coaster"}
+> clear @s
+> item replace entity @s hotbar.0 with minecraft:apple
+do {"slot": 0}
+do {"look": {"from": "12042 103 12132", "at": "12042 101.1 12134"}}
+do {"use": "block"}
+> cdevtest be 12042 101 12134
+do {"macro": "clean_shot_end"}
+look three dishes placed facing the player (states not air), WTHIT "Placed ..." by hand; the coaster be holds the apple; the Omelet (More Delight), empty-hand take back and a shrimp refused by hand
+
+## CQ-PL-04 | Placeable tooltip lines on Display Delight, own-block and jam foods; plates; tableware on a coaster
+@group client
+@commands tooltips of Beef Stew, Hamburger, Cake Slice, Stuffed Potato, Cake, Apple Pie, Pizza, Cherry Wine, Apple Jam, a Handcrafted plate, the Food Plate, Carrot, Sweet Berries, Wood Cup, the four pies; place Beef Stew sneaking; plate a Hamburger and a Cake Slice; tableware on a coaster
+@pass PL-02: Beef Stew "Placeable (while sneaking)", no "Can be placed while sneaking"; PL-03: Hamburger "Placeable on plate" only; PL-04: Cake Slice "Placeable on small plate"; PL-05: Stuffed Potato both; PL-06: Cake, Apple Pie, Pizza "Placeable", Cherry Wine "(while sneaking)"; PL-07: Apple Jam "(while sneaking)", no Fruits Delight "Shift right click to place down"; PL-08: plates have no placeable line, Carrot and Sweet Berries only "Placeable on a coaster"; PL-10: Wood Cup "Placeable on a coaster", four tableware items on a coaster as small models; PL-11: one "Placeable" line right under the name on each pie, Delightful's own gray italic one with `[qol] placeableTooltips` off
+@fails the placeable tooltip handler (placeable catalog), Display Delight plate tags
+@sources feature_writeup/placeable_food.md
+@code development/creativeDelight/src/main development/creativeCommon/src/main
+@from PL-02 PL-03 PL-04 PL-05 PL-06 PL-07 PL-08 PL-10 PL-11
+do {"tooltip_text": "farmersdelight:beef_stew", "expect": "Placeable \\(while sneaking\\)"}
+do {"tooltip_text": "farmersdelight:beef_stew", "reject": "Can be placed while sneaking"}
+do {"tooltip_text": "farmersdelight:hamburger", "expect": "Placeable on plate"}
+do {"tooltip_text": "farmersdelight:hamburger", "reject": "Can be plated on|Food Plate"}
+do {"tooltip_text": "farmersdelight:cake_slice", "expect": "Placeable on small plate"}
+do {"tooltip_text": "farmersdelight:stuffed_potato", "expect": "Placeable on small plate"}
+do {"tooltip_text": "farmersdelight:stuffed_potato", "expect": "Placeable on plate"}
+do {"tooltip_text": "minecraft:cake", "expect": "1: Placeable$"}
+do {"tooltip_text": "farmersdelight:apple_pie", "expect": "1: Placeable$"}
+do {"tooltip_text": "minecraft:pumpkin_pie", "expect": "1: Placeable$"}
+do {"tooltip_text": "vinery:cherry_wine", "expect": "Placeable \\(while sneaking\\)"}
+do {"tooltip_text": "displaydelight:food_plate", "reject": "Placeable"}
+do {"tooltip_text": "minecraft:carrot", "expect": "Placeable on a coaster"}
+do {"tooltip_text": "minecraft:sweet_berries", "expect": "Placeable on a coaster"}
+do {"tooltip_text": "handcrafted:wood_cup", "expect": "Placeable on a coaster"}
+do {"jei_search": "apple jam"}
+do {"jei_search": "pizza"}
+do {"jei_search": "chocolate pie"}
+look Apple Jam, Pizza, Chocolate and Sweet Berry Pie: hover the jei_search hits by hand for the same lines; the plating and coaster tableware (PL-03, PL-04, PL-10) placed by hand; `[qol] placeableTooltips` off for PL-11 by hand
+
+## CQ-MND-04 | Miner's Delight: tab items, copper pot cooking with leftover slot, cups, dedicated-server cup table
+@group client
+@commands creative tab count; JEI copper pot recipes (cave soup, takoyaki); place a copper pot on a heat source, cook with a milk bucket recipe; empty cup on water, a cow, a fish; cup stacks and powder snow cups
+@pass MND-02: 69 items, each with a name and texture; MND-10: the pot cooks cave soup (1.1.2) and takoyaki (1.4.5), meal slot and container rules, recipe book and JEI [+] fill it; MND-18: the empty bucket lands in the leftover slot right of the output, not takeable by hand, shift-click and hopper take it, a full leftover slot stops the meal, `remainderBuffer = false` throws it as before; MND-16: water source = water cup, cow / goat = milk cup, fish / axolotl nothing; water cup pours a source, powder snow cup places powder snow; MND-17: cups stack to 64 (soup cups 32), a stack of 5 powder snow cups places one and returns an empty cup; copper cup craft 3 ingots; MND-15: on a dedicated server the pot's recipe book ghost and JEI show cup results with a Copper Cup container
+@fails the miners member (CopperPotBlockEntity, cup items), the remainder buffer mixin, the cup table sync
+@sources feature_writeup/miners_delight.md
+@code development/creativeDelight/members/miners development/creativeCommon/src/main
+@from MND-02 MND-10 MND-15 MND-16 MND-17 MND-18
+do {"wait": "jei"}
+> cdevtest reg item ^miners_delight:
+do {"screen": "jei_recipes:miners_delight:cave_soup"}
+shot cave_soup_pot
+do {"screen": "jei_uses:miners_delight:copper_pot"}
+shot copper_pot_uses
+do {"screen": "close"}
+do {"macro": "clean_shot"}
+do {"look": {"from": "12068 103 12132", "at": "12068 101 12136"}}
+do {"wait": "chunks"}
+> forceload add 12064 12128 12079 12143
+> fill 12064 100 12128 12079 100 12143 minecraft:stone
+> fill 12064 101 12128 12079 106 12143 minecraft:air
+> setblock 12068 101 12134 minecraft:campfire[lit=true]
+> setblock 12068 102 12134 miners_delight:copper_pot
+do {"look": {"from": "12068 104 12132", "at": "12068 102.3 12134"}}
+do {"use": "block"}
+do {"wait": 10}
+do {"screen_info": true}
+shot copper_pot_gui
+do {"screen": "close"}
+do {"macro": "clean_shot_end"}
+look the reg line counts the registered miners_delight items (69 in the creative tab: the tab itself by hand); cave soup page shows a cup result and the Copper Cup container; copper_pot_gui shows the leftover slot right of the output. Cooking with a milk bucket, the leftover slot rules, the cup interactions (MND-16, MND-17) and the dedicated-server half (MND-15, `qrun.py pair`) by hand or in a follow-up row from this run's be lines
+
+## SQ-MND-59 | Empty copper cup on water, cow, fish; powder snow cup stack places one (server half of MND-16, MND-17)
+@group A
+@commands a bot holds empty copper cups and uses a water source, a cow, a cod; a stack of 5 powder snow cups placed
+@pass MND-16: water cup from water, milk cup from a cow, nothing from a fish (fish stays, cup stays); MND-17: one powder snow placed, 4 cups stay, an empty cup returned; cups stack to 64
+@fails the miners member's cup items
+@sources feature_writeup/miners_delight.md
+@code development/creativeDelight/members/miners
+@from MND-16 MND-17
+@draft the cup item ids are not in the 2026-10 registry dump (`kubejs/exported/items_by_mod`): a first run reads them with `cdevtest reg item ^miners_delight:.*cup` and writes `pbot interact` / `pbot use` steps from the replies
+
+## SQ-MND-60 | Wild cave carrots by height; dropped ids gone (MND-32, MND-41)
+@group B
+@commands fresh world group B, forceload a 64 x 64 area, count `miners_delight:wild_cave_carrots` per Y band with `cdevtest count`; `cdevtest reg item` for the dropped ids
+@pass MND-32: many around Y 0, fewer at Y 25 to 48 and Y -64 to -25, none above Y 48 or on the surface; no `miners_delight:cave_carrots` error in latest.log; MND-41: the dropped ids are not registered and no log line names them
+@fails the cave carrot placed feature (creativeworldgen or CD worldgen data), the drop list
+@sources feature_writeup/miners_delight.md
+@code development/creativeDelight/members/miners development/creativeWorldgen
+@from MND-32 MND-41
+@draft the block id of the wild cave carrot and the drop list of MND-41 are not in a past reply; write count bands from a first `cdevtest reg block ^miners_delight:` reply
+
+## CQ-VD-01 | Veggies Delight: harvest, growth %, merges, placed foods, names
+@group client
+@commands right-click a ripe VD crop, a hoe over a patch; WTHIT on each VD crop; JEI searches fish and chips, mashed, stuffed bell peppers; VD placed pies, cake, tray, lasagna; a ripe zucchini
+@pass VD-02: harvests and replants, hoe over its area; VD-03: WTHIT growth % on every VD crop; VD-15 / VD-47 / VD-49: one Fish and Chips (VD's, pot frying route and Fries + cooked fish + bowl), no VD egg pot recipes; Mashed Potatoes and Mashed Sweet Potatoes both; only Rustic's stuffed bell peppers, no VD feast / serving; VD-17: placed foods show the placeable tooltip and serve; VD-25: a ripe zucchini gives 1 or 2 zucchinis and drops back 3 ages; VD-40: names follow the pack rules (Caesar Salad, Zucchini Seeds), every VD item has a recipe or a use
+@fails the veggies member, crop growth JSON, item merges
+@sources feature_writeup/veggies_delight.md
+@code development/creativeDelight/members/veggies
+@from VD-02 VD-03 VD-15 VD-17 VD-25 VD-40 VD-47 VD-49
+do {"wait": "jei"}
+do {"jei_search": "fish and chips", "expect": "n 1 "}
+do {"jei_search": "mashed"}
+do {"jei_search": "stuffed bell pepper"}
+do {"jei_search": "caesar salad"}
+do {"jei_search": "zucchini seeds"}
+do {"screen": "jei_recipes:veggiesdelight:fish_and_chips"}
+shot fish_and_chips
+do {"screen": "close"}
+look one Fish and Chips with the pot frying route and the Fries route; Mashed Potatoes and Mashed Sweet Potatoes both listed; stuffed bell pepper search lists Rustic's only. Crop harvest, WTHIT growth % and the zucchini drop (VD-02, VD-03, VD-25) are server-checkable: see the crop rows; the placed foods by hand
+
+## CQ-RC-01 | Cooking recipes: Feast Plating tab, garlic cloves, cat food, jams, FD ids, beignet, jam cauldrons
+@group client
+@commands JEI: the Feast Plating tab, uses of a bowl, recipes of roast chicken; garlic and garlic clove pages; cat food; orange and lemon jam; grilled salmon, bacon and eggs, salmon roll, cod roll with advanced tooltips; search beignet; egg fried rice; the cauldron pages
+@pass RC-65: Feast Plating lists the 10 feasts (pizza and stuffed hoglin 2 pages) plus KubeJS Delight feasts, `[jei] Feast Plating: N page(s)` in the log; RC-191: garlic -> 2 cloves craft, 5 on a board and S&D, 5 in a mixer, 6 cloves -> garlic, no 3-clove recipe; RC-190: two cat food recipes, dog food sprite named Cat Food; RC-79: orange and lemon jam slots cycle fruit / slice, no 4- / 5-slice recipe; RC-80: one shapeless `farmersdelight:` recipe each plus the assembly; crab bars `creativeengineering:shapeless/crab_bars_manual_only`; RC-81: beignet nothing, Egg Fried Rice; RC-182: JEI cauldron pages show the jam cauldrons and Apple Jam into an Empty Mason Jar
+@fails the cooking scripts (NCH recipes), the Feast Plating JEI category
+@sources feature_writeup/recipes_cooking.md
+@code development/creativeDelight/src/main development/creativeCommon/src/main
+@from RC-65 RC-79 RC-80 RC-81 RC-182 RC-190 RC-191
+do {"wait": "jei"}
+shell grep -oE "\[jei\] Feast Plating: [0-9]+ page\(s\)" logs/latest.log | tail -1; true
+do {"screen": "jei_uses:minecraft:bowl"}
+shot bowl_uses
+do {"screen": "jei_recipes:veggiesdelight:garlic_clove"}
+shot garlic_clove
+do {"screen": "jei_recipes:veggiesdelight:garlic"}
+shot garlic
+do {"screen": "jei_recipes:creativedelight:cat_food"}
+shot cat_food
+do {"screen": "close"}
+do {"jei_search": "beignet", "expect": "n 0"}
+do {"jei_search": "egg fried rice"}
+do {"jei_search": "orange jam"}
+do {"jei_search": "lemon jam"}
+do {"tooltip_text": "creativedelight:cat_food", "expect": "0: Cat Food"}
+look the Feast Plating log line; bowl_uses reaches the Feast Plating tab; garlic pages: 2 cloves (craft), 5 (board, S&D, mixer), 6 -> garlic, no 3-clove; two cat food recipes; jam pages and FD recipe ids (advanced tooltips) by R on the search hits; the cauldron play-through of RC-182 and cat food on a tamed cat (RC-190) by hand
+
+## CQ-RSP-02 | Kettle: fill and empty boxes, right-click fluids, GUI bar, item and WTHIT tank lines, JEI page
+@group client
+@commands place a kettle on a heat source; open it; pour 4 Black Tea in; glass bottles in the empty box; shift-click; right-click with water bottle, glass bottle, empty bucket; hover the bar; break and place back; WTHIT; JEI Kettle page
+@pass RSP-04: teas pour in one by one, 4 empties in the empty box, glass bottles flip the direction and fill from the tank, shift-click a tea goes to the fill box, stone refused; RSP-08: water bottle +1, glass bottle takes one, empty bucket takes a full tank; RSP-09: four steps in the fluid's color, tooltip "Black Tea: 2 / 4" and mB; RSP-10: item tooltip "Tank: Water, 3 / 4", placed back level 3; RSP-11: WTHIT "Tank: Black Tea 2 / 4"; RSP-12: the JEI page shows the base fluid, Rustic coffees and five Fruits Delight teas listed
+@fails the pack's kettle tank (Farmer's Respite mixins in creativeDelight), the WTHIT provider
+@sources feature_writeup/farmers_respite.md
+@code development/creativeDelight/src/main
+@from RSP-04 RSP-08 RSP-09 RSP-10 RSP-11 RSP-12
+do {"macro": "clean_shot"}
+do {"look": {"from": "12100 103 12132", "at": "12100 101 12136"}}
+do {"wait": "chunks"}
+> forceload add 12096 12128 12111 12143
+> fill 12096 100 12128 12111 100 12143 minecraft:stone
+> fill 12096 101 12128 12111 106 12143 minecraft:air
+> setblock 12100 101 12134 minecraft:campfire[lit=true]
+> setblock 12100 102 12134 farmersrespite:kettle
+> item replace entity @s hotbar.0 with minecraft:potion{Potion:"minecraft:water"} 3
+> item replace entity @s hotbar.1 with minecraft:glass_bottle 2
+do {"slot": 0}
+do {"look": {"from": "12100 104 12132", "at": "12100 102.3 12134"}}
+do [{"use": "block"}, {"use": "block"}, {"use": "block"}]
+> cdevtest tank 12100 102 12134
+do {"slot": 1}
+do {"use": "block"}
+> cdevtest tank 12100 102 12134
+shot kettle_wthit
+do {"slot": 8}
+do {"use": "block"}
+do {"wait": 10}
+do {"screen_info": true}
+do {"hover": {"anchor": "gui", "x": 90, "y": 40}}
+shot kettle_gui_bar
+do {"screen": "close"}
+> cdevtest break 12100 102 12134 keep
+do {"tooltip_text": "farmersrespite:kettle"}
+do {"screen": "jei_uses:farmersrespite:kettle"}
+shot kettle_jei
+do {"screen": "close"}
+do {"macro": "clean_shot_end"}
+look tank after 3 water bottles reads 3 / 4 steps of water (mB), after the glass bottle one less; WTHIT tank line in kettle_wthit; the bar tooltip in kettle_gui_bar (hover position may need moving); the kettle item tooltip "Tank: Water, 2 / 4" style line (break kept the tank); kettle_jei lists Rustic coffees and Fruits Delight teas. Black Tea pours, empty box flip, empty bucket (RSP-04, RSP-08 rest) by hand
+
+## CQ-FGD-01 | Fungi Delight: pot meals and grid meals, colony info page, suspicious stews, truffle pie, trades and sounds
+@group client
+@commands JEI recipes of the fungi meals; info page of a mushroom on rich soil; the 3 suspicious stews eaten; truffle pie recipe; a farmer level 3 and wandering trader trades
+@pass FGD-20: 7 pot meals, 3 grid meals, each cooks; FGD-31: the info page says a mushroom on rich soil becomes the colony and lists the four mushrooms; FGD-34: each suspicious stew gives its named effect, also after a restart with a changed mod list; FGD-38: truffle pie in JEI and obtainable; FGD-39: trades appear, pig and wolf sounds play
+@fails the fungi member's recipes, suspicious stew NBT, trades
+@sources feature_writeup/fungi_delight.md
+@code development/creativeDelight/members/fungi
+@from FGD-20 FGD-31 FGD-34 FGD-38 FGD-39
+do {"wait": "jei"}
+do {"jei_search": "@fungi"}
+do {"jei_search": "truffle pie"}
+do {"jei_search": "suspicious stew"}
+do {"screen": "jei_recipes:create_central_kitchen:truffle_pie"}
+shot truffle_pie
+do {"screen": "close"}
+look the jei_search "@fungi" list: open each meal by hand (7 pot, 3 grid); the colony info page; eating the stews (FGD-34) gives the named effect (`effects` read by hand); trades and sounds (FGD-39) need villagers: server half `cdevtest trades` in a server row
+
+## CQ-LGM-12 | Large Meals: Feast Plating pages, curry names, placed rice pudding, complexity foods, knife drop row
+@group client
+@commands JEI Feast Plating tab; tooltips of both curries; place a Rice Pudding (Display Delight); eat the 18 foods; JEI Knife and Machete Drops for a sheep
+@pass LGM-11: three Large Meals pages in Feast Plating; LGM-12: "Chicken Curry" (Large Meals) and "End Chicken Curry" (Ender's); LGM-14: the placed rice pudding shows and picks back up; LGM-16: no `Item is not food` warning, the SoL food list shows each once, feast servings count from block and hand; LGM-19: the sheep's rack drop in the Knife and Machete Drops tab
+@fails the largemeals member, Display Delight placement tag, SoL food registration
+@sources feature_writeup/large_meals.md
+@code development/creativeDelight/members/largemeals
+@from LGM-11 LGM-12 LGM-14 LGM-16 LGM-19
+do {"wait": "jei"}
+do {"tooltip_text": "largemeals:chicken_curry", "expect": "0: Chicken Curry$"}
+do {"tooltip_text": "endersdelight:chicken_curry", "expect": "0: End Chicken Curry"}
+do {"screen": "jei_uses:minecraft:bowl"}
+shot feast_plating_large_meals
+do {"screen": "jei_uses:minecraft:sheep_spawn_egg"}
+shot sheep_drops
+do {"screen": "close"}
+shell grep -c "Item is not food" logs/latest.log; true
+look three Large Meals pages in the Feast Plating tab; the sheep's rack drop in Knife and Machete Drops (page through by hand if the spawn egg shows other tabs first); the shell count stays 0 after the foods are eaten by hand; placing the rice pudding and the SoL list by hand
+
+## CQ-RB-01 | Remainder buffer: slot frames on pot, kettle, oven; oven leftover stays; recycle flash; pickling jar recycle; dedicated server
+@group client
+@commands open an FD cooking pot, a kettle, an oven: slot frames right of the output; bake blueberry muffins with a milk bottle, GUI open; FD pot meal with the plating slot empty; pickling jar with one container for 3 batches; repeat on a dedicated server
+@pass RB-07: two slot frames right of the output, nothing placeable, shift-click to the inventory, recipe books still shift the GUI; RB-12: the bottle stays in the leftover slot after taking the muffins and after reopening; RB-14: the bowl shows in the plating slot for half a second then the meal is plated; RB-16: all 3 batches run, the container slot ends with 1, nothing thrown; RB-11: the same on a dedicated server (slots sync)
+@fails RemainderBuffer mixins (Creative Common), the GUI slot positions
+@sources feature_writeup/remainder_buffer.md
+@code development/creativeCommon/src/main
+@from RB-07 RB-11 RB-12 RB-14 RB-16
+do {"macro": "clean_shot"}
+do {"look": {"from": "12132 103 12132", "at": "12132 101 12136"}}
+do {"wait": "chunks"}
+> forceload add 12128 12128 12143 12143
+> fill 12128 100 12128 12143 100 12143 minecraft:stone
+> fill 12128 101 12128 12143 106 12143 minecraft:air
+> setblock 12130 101 12134 minecraft:campfire[lit=true]
+> setblock 12130 102 12134 farmersdelight:cooking_pot
+> setblock 12134 101 12134 minecraft:campfire[lit=true]
+> setblock 12134 102 12134 farmersrespite:kettle
+do {"look": {"from": "12130 104 12132", "at": "12130 102.3 12134"}}
+do {"use": "block"}
+do {"wait": 10}
+do {"widgets": true}
+shot pot_leftover_slots
+do {"screen": "close"}
+do {"look": {"from": "12134 104 12132", "at": "12134 102.3 12134"}}
+do {"use": "block"}
+do {"wait": 10}
+shot kettle_leftover_slots
+do {"screen": "close"}
+do {"macro": "clean_shot_end"}
+look two slot frames right of the output in both shots, the recipe book button present (open it by hand: GUI shifts); the oven, muffin bake (RB-12), plating flash (RB-14), pickling jar recycle (RB-16) and the dedicated-server half (RB-11, `qrun.py pair`) by hand

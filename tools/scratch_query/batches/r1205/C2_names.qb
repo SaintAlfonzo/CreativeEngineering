@@ -1,0 +1,195 @@
+# Row writer C2 (plan_serious_fixes.md step R, 2026-12-04): display names on a client. Not run.
+# Format: tools/scratch_query/qrows.py and qrun.py docstrings.
+
+@@section 1
+@@title CQ-NM names in JEI, tooltips and WTHIT, 2026-12-04 ([names.md](../../../../feature_writeup/names.md))
+@@date 2026-12-04
+@@reviewed 2026-12-04
+@@jars creativecommon creativedelight
+@@sources feature_writeup/names.md
+@@code kubejs/assets development/creativeCommon/src/main/resources/assets development/creativeDelight/src/main/resources/assets
+@@text
+@@text Capture client (void world, platforms near y 100). Blocks are placed by `/cdevtest use` (a fake player, `sneak` for
+@@text Display Delight's sneak-place) and judged with WTHIT shots; item names are read with `tooltip_text`.
+@@text
+@@table
+## CQ-NM-02 | Display Delight names: JEI list, placed bowl food, plated and small plated food; plate drops (NM-01, NM-02, NM-03, NM-04)
+@group client
+@commands JEI search `@displaydelight` (shot); tooltips of placed / plated items; beef stew sneak-placed on the floor, a Food Plate with a Hamburger, a Small Food Plate with a Slice of Apple Pie, WTHIT shots; the plated hamburger broken by `/cdevtest break`
+@pass NM-01: `tooltip_text` of `displaydelight:beef_stew` "Placed Beef Stew", `displaydelight:plated_hamburger` "Plated Hamburger", `displaydelight:small_plated_apple_pie_slice` "Small Plated Slice of Apple Pie", `displaydelight:food_plate` "Food Plate", none a `block.displaydelight.` key; NM-02 to NM-04: LOOK WTHIT "Placed Beef Stew", "Plated Hamburger", "Small Plated Slice of Apple Pie"; NM-03: the break drops `farmersdelight:hamburger` and `displaydelight:food_plate`
+@fails raw keys: the pack's Display Delight lang (kubejs/assets or Creative Delight's assets/displaydelight/lang) not loaded or a zip resource pack above it; WTHIT a different name: the block's own lang key (block. vs item.)
+@jars creativedelight
+@sources feature_writeup/names.md
+@from feature_writeup/names.md NM-01 NM-02 NM-03 NM-04
+@reviewed 2026-12-04
+do {"macro": "clean_shot"}
+> forceload add 6400 6656 6431 6687
+> fill 6400 100 6656 6412 100 6668 minecraft:stone
+> fill 6400 101 6656 6412 104 6668 minecraft:air
+> tp @s 6406 101 6658 0 30
+do {"wait": "jei"}
+do {"jei_search": "@displaydelight", "expect": "n [1-9]\\d* "}
+shot nm01_jei_displaydelight
+do {"jei_search": ""}
+do {"tooltip_text": "displaydelight:beef_stew", "expect": "Placed Beef Stew", "reject": "block\\.displaydelight\\."}
+do {"tooltip_text": "displaydelight:plated_hamburger", "expect": "Plated Hamburger", "reject": "block\\.displaydelight\\."}
+do {"tooltip_text": "displaydelight:small_plated_apple_pie_slice", "expect": "Small Plated Slice of Apple Pie", "reject": "block\\.displaydelight\\."}
+do {"tooltip_text": "displaydelight:food_plate", "expect": "Food Plate"}
+do {"tooltip_text": "displaydelight:small_food_plate", "expect": "Small Food Plate"}
+> cdevtest use 6403 100 6662 held=farmersdelight:beef_stew face=up sneak
+> setblock 6406 101 6662 displaydelight:food_plate
+> cdevtest use 6406 101 6662 held=farmersdelight:hamburger face=up sneak
+> setblock 6409 101 6662 displaydelight:small_food_plate
+> cdevtest use 6409 101 6662 held=farmersdelight:apple_pie_slice face=up sneak
+> cdevtest state 6403 101 6662
+> cdevtest state 6406 101 6662
+> cdevtest state 6409 101 6662
+expect verb=state pos=6403,101,6662 state="?displaydelight:beef_stew
+expect verb=state pos=6406,101,6662 state="?displaydelight:plated_hamburger
+expect verb=state pos=6409,101,6662 state="?displaydelight:small_plated_apple_pie_slice
+do {"look": {"from": "6403 103 6660", "at": "6403 101 6662"}}
+do {"wait": "chunks"}
+do {"wait": 10}
+shot nm02_wthit_placed_beef_stew
+do {"look": {"from": "6406 103 6660", "at": "6406 101 6662"}}
+do {"wait": 10}
+shot nm03_wthit_plated_hamburger
+do {"look": {"from": "6409 103 6660", "at": "6409 101 6662"}}
+do {"wait": 10}
+shot nm04_wthit_small_plated_pie
+> cdevtest break 6406 101 6662 held=minecraft:diamond_pickaxe
+expect verb=break .*farmersdelight:hamburger
+expect verb=break .*displaydelight:food_plate
+reject \[cdevtest\] .*(done=0|error=)
+look NM-02 to NM-04: WTHIT names as in the pass; NM-01: the JEI page shows names only, no `block.displaydelight.` keys
+> fill 6400 100 6656 6412 104 6668 minecraft:air
+> forceload remove 6400 6656 6431 6687
+do {"macro": "clean_shot_end"}
+
+## CQ-NM-03 | Rustic Delight crops and potted wild plants in WTHIT (NM-05, NM-06)
+@group client
+@commands farmland with water; bell pepper, cotton and coffee seeds planted by `/cdevtest use`; WTHIT shots at stage 0, after 1 and after 4 random-tick rounds; three flower pots filled with Wild Bell Peppers, Wild Coffee and Wild Cotton, WTHIT shots
+@pass LOOK NM-05: WTHIT "Bell Peppers", "Cotton", "Coffee Plant" on every shot (every growth stage reached); NM-06: "Potted Wild Bell Peppers", "Potted Wild Coffee", "Potted Wild Cotton"
+@fails a raw `block.rusticdelight.` key or another name: the pack's Rustic Delight lang overrides (Creative Delight member assets); potted blocks unnamed: the potted ids missing in the lang
+@jars creativedelight
+@sources feature_writeup/names.md
+@from feature_writeup/names.md NM-05 NM-06
+@reviewed 2026-12-04
+do {"macro": "clean_shot"}
+> forceload add 6464 6656 6495 6687
+> fill 6464 100 6656 6476 100 6668 minecraft:stone
+> fill 6464 101 6656 6476 104 6668 minecraft:air
+> fill 6466 100 6660 6472 100 6660 minecraft:farmland[moisture=7]
+> fill 6466 100 6661 6472 100 6661 minecraft:water
+> cdevtest use 6466 100 6660 held=rusticdelight:bell_pepper_seeds face=up
+> cdevtest use 6469 100 6660 held=rusticdelight:cotton_seeds face=up
+> cdevtest use 6472 100 6660 held=rusticdelight:coffee_beans face=up
+> cdevtest state 6466 101 6660
+> cdevtest state 6469 101 6660
+> cdevtest state 6472 101 6660
+count verb=state pos=64(66|69|72),101,6660 state="?rusticdelight: >= 3
+do {"look": {"from": "6469 103 6657", "at": "6466 101 6660"}}
+do {"wait": "chunks"}
+do {"wait": 10}
+shot nm05_bell_pepper_stage0
+do {"look": {"from": "6469 103 6657", "at": "6469 101 6660"}}
+do {"wait": 5}
+shot nm05_cotton_stage0
+do {"look": {"from": "6469 103 6657", "at": "6472 101 6660"}}
+do {"wait": 5}
+shot nm05_coffee_stage0
+> cdevtest randomtick 6466 101 6660 6472 102 6660 30
+do {"look": {"from": "6469 103 6657", "at": "6466 101 6660"}}
+do {"wait": 5}
+shot nm05_bell_pepper_mid
+do {"look": {"from": "6469 103 6657", "at": "6469 101 6660"}}
+do {"wait": 5}
+shot nm05_cotton_mid
+do {"look": {"from": "6469 103 6657", "at": "6472 101 6660"}}
+do {"wait": 5}
+shot nm05_coffee_mid
+> cdevtest randomtick 6466 101 6660 6472 102 6660 400
+> cdevtest state 6466 101 6660
+> cdevtest state 6469 101 6660
+> cdevtest state 6472 101 6660
+do {"look": {"from": "6469 103 6657", "at": "6466 101 6660"}}
+do {"wait": 5}
+shot nm05_bell_pepper_ripe
+do {"look": {"from": "6469 103 6657", "at": "6469 101 6660"}}
+do {"wait": 5}
+shot nm05_cotton_ripe
+do {"look": {"from": "6469 103 6657", "at": "6472 101 6660"}}
+do {"wait": 5}
+shot nm05_coffee_ripe
+> setblock 6466 101 6665 minecraft:flower_pot
+> setblock 6469 101 6665 minecraft:flower_pot
+> setblock 6472 101 6665 minecraft:flower_pot
+> cdevtest use 6466 101 6665 held=rusticdelight:wild_bell_peppers
+> cdevtest use 6469 101 6665 held=rusticdelight:wild_coffee
+> cdevtest use 6472 101 6665 held=rusticdelight:wild_cotton
+> cdevtest state 6466 101 6665
+> cdevtest state 6469 101 6665
+> cdevtest state 6472 101 6665
+count verb=state pos=64(66|69|72),101,6665 state="?\S*potted\S*wild >= 3
+do {"look": {"from": "6466 103 6663", "at": "6466 101 6665"}}
+do {"wait": 5}
+shot nm06_potted_wild_bell_peppers
+do {"look": {"from": "6469 103 6663", "at": "6469 101 6665"}}
+do {"wait": 5}
+shot nm06_potted_wild_coffee
+do {"look": {"from": "6472 103 6663", "at": "6472 101 6665"}}
+do {"wait": 5}
+shot nm06_potted_wild_cotton
+reject \[cdevtest\] .*(done=0|error=)
+look NM-05: "Bell Peppers", "Cotton", "Coffee Plant" in all nine crop shots (the state lines give the ages reached); NM-06: the three potted names
+> fill 6464 100 6656 6476 104 6668 minecraft:air
+> forceload remove 6464 6656 6495 6687
+do {"macro": "clean_shot_end"}
+
+## CQ-NM-04 | lang fixes and mod names: broom, Lily of the Valley Bush, Acan Coral Fan, Ender Sconce; mod lines and the Mods screen (NM-12, NM-13)
+@group client
+@commands tooltips of `witchmobility:goldenwood_broom_item`, `floralench:lily_of_the_valley_bush`, a Create Deco item, `prettypipes:pipe`; an Acan coral fan and an Ender sconce placed on a stone wall (fan under water), a Farmer's Delight stove; WTHIT shots; the Mods screen from the pause menu
+@pass NM-12: tooltips "Goldenwood Broom" (no `item.witchmobility.` key) and "Lily of the Valley Bush"; NM-13: Create Deco tooltip has the mod line "Create: Deco", the pipe "Pretty Pipes"; LOOK WTHIT "Acan Coral Fan", "Ender Sconce", stove mod line "Farmer's Delight"; the Mods screen lists "Death Knell", "Target Dummy" and "Creative Engineering" (no "(Alfonzo)")
+@fails a raw key or old name: the lang override for that mod (kubejs/assets/<mod>/lang) missing; mod line wrong: the mods.toml display names of the pack's renamed jars or Mod Name Tooltip config
+@jars creativecommon
+@sources feature_writeup/names.md
+@from feature_writeup/names.md NM-12 NM-13
+@reviewed 2026-12-04
+do {"macro": "clean_shot"}
+do {"tooltip_text": "witchmobility:goldenwood_broom_item", "expect": "Goldenwood Broom", "reject": "item\\.witchmobility\\."}
+do {"tooltip_text": "floralench:lily_of_the_valley_bush", "expect": "Lily of the Valley Bush"}
+do {"tooltip_text": "createdeco:cast_iron_block", "expect": "Create: Deco"}
+do {"tooltip_text": "prettypipes:pipe", "expect": "Pretty Pipes"}
+> forceload add 6528 6656 6559 6687
+> fill 6528 100 6656 6540 100 6668 minecraft:stone
+> fill 6528 101 6656 6540 104 6668 minecraft:air
+> fill 6530 101 6664 6538 103 6664 minecraft:stone
+> fill 6530 101 6663 6532 102 6663 minecraft:water
+> cdevtest use 6531 102 6664 held=upgrade_aquatic:acan_coral_fan face=north
+> cdevtest use 6535 102 6664 held=supplementaries:sconce_ender face=north
+> setblock 6538 101 6660 farmersdelight:stove
+> cdevtest state 6531 102 6663
+> cdevtest state 6535 102 6663
+expect verb=state pos=6531,102,6663 state="?upgrade_aquatic:acan_coral_wall_fan
+expect verb=state pos=6535,102,6663 state="?supplementaries:sconce_wall_ender
+do {"look": {"from": "6531 103 6660", "at": "6531 102 6663"}}
+do {"wait": "chunks"}
+do {"wait": 10}
+shot nm12_wthit_acan_coral_fan
+do {"look": {"from": "6535 103 6660", "at": "6535 102 6663"}}
+do {"wait": 10}
+shot nm12_wthit_ender_sconce
+do {"look": {"from": "6538 103 6657", "at": "6538 101 6660"}}
+do {"wait": 10}
+shot nm13_wthit_stove_mod
+do {"press": "escape"}
+do {"wait": 10}
+do {"click_widget": "Mods"}
+do {"wait": 10}
+shot nm13_mods_screen
+do {"screen": "close"}
+reject \[cdevtest\] .*(done=0|error=)
+look NM-12: WTHIT "Acan Coral Fan" and "Ender Sconce"; NM-13: stove WTHIT mod line "Farmer's Delight"; the Mods list (scroll by hand if needed) has "Death Knell", "Target Dummy", "Creative Engineering" without "(Alfonzo)"
+> fill 6528 100 6656 6540 104 6668 minecraft:air
+> forceload remove 6528 6656 6559 6687
+do {"macro": "clean_shot_end"}

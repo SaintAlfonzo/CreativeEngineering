@@ -1,0 +1,273 @@
+# Row writer C2 (fork F6), 2026-12-04: client rows for vintage_delight.md, vinery.md, wandering_trader.md and
+# yuushya_modelling.md tests. Capture client (run_captures.py serve, full pack), creative single-player void world with
+# platforms near y 100; `/cdevtest` runs on the integrated server and logs to the same latest.log. Each row builds its
+# own floor in its own 16 x 16 area. perf/runs/r1205w/C2_map.csv maps test ids to rows. Not run.
+
+@@section 1
+@@title C2 Vintage Delight client checks (r1205)
+@@date 2026-12-04
+@@reviewed 2026-12-04
+@@jars creativedelight creativecompat creativedevtools
+@@sources feature_writeup/vintage_delight.md
+@@code development/creativeDelight/members/vintage/src/main development/creativeDelight/src/main/resources/data/creativedelight/swaps kubejs/assets/creativedelight/kubejs/_qol/placeable_tooltip.js kubejs/data/creativedelight/kubejs/creativedelight/placeable_tags.js
+@@table
+
+## CQ-VTD-01 | WTHIT growth line on every Vintage crop (VTD-05)
+@group client
+@commands oat, peanut and cucumber crops at a middle age on farmland, a ghost pepper crop on soul soil; look at each, shot
+@pass LOOK: each shows WTHIT's growth line (Growth: n %), none shows a raw key
+@fails `creativedelight:crop_growth` WTHIT plugin (crop class list) or the crop's age property not found
+do {"macro": "clean_shot"}
+> forceload add 6800 0 6815 15
+sleep 2
+> fill 6800 100 0 6815 100 15 minecraft:stone
+> fill 6800 101 0 6815 106 15 minecraft:air
+> setblock 6802 100 4 minecraft:farmland[moisture=7]
+> setblock 6805 100 4 minecraft:farmland[moisture=7]
+> setblock 6808 100 4 minecraft:farmland[moisture=7]
+> setblock 6811 100 4 minecraft:soul_soil
+> setblock 6802 101 4 vintagedelight:oat_crop[age=3]
+> setblock 6805 101 4 vintagedelight:peanut_crop[age=3]
+> setblock 6808 101 4 vintagedelight:cucumber_crop[age=3]
+> setblock 6811 101 4 vintagedelight:ghost_pepper_crop[age=3]
+do {"look": {"from": "6802 103 7", "at": "6802 101 4"}}
+do {"wait": "chunks"}
+do {"wait": 20}
+do {"target": true, "expect": "vintagedelight:oat_crop"}
+shot oat
+do {"look": {"from": "6805 103 7", "at": "6805 101 4"}}
+do {"wait": 20}
+do {"target": true, "expect": "vintagedelight:peanut_crop"}
+shot peanut
+do {"look": {"from": "6808 103 7", "at": "6808 101 4"}}
+do {"wait": 20}
+do {"target": true, "expect": "vintagedelight:cucumber_crop"}
+shot cucumber
+do {"look": {"from": "6811 103 7", "at": "6811 101 4"}}
+do {"wait": 20}
+do {"target": true, "expect": "vintagedelight:ghost_pepper_crop"}
+shot ghost_pepper
+look a growth line on all four
+> fill 6800 100 0 6815 106 15 minecraft:air
+> forceload remove 6800 0 6815 15
+do {"macro": "clean_shot_end"}
+
+## CQ-VTD-02 | Placed jars, pizzas and the cheese mold show the placeable line (VTD-25)
+@group client
+@commands read the tooltips of a filled jar (honey, nut mash), an empty mason jar, the three pizzas and the cheese mold
+@pass each shows a "Placeable" line ("Placeable", "Placeable (while sneaking)" or "Placeable on plate")
+@fails the item is missing from `#creativedelight:placeable` (placeable_tags.js) or placeable_tooltip.js not loaded (client.log)
+@from VTD-25
+do {"tooltip_text": "vintagedelight:honey_jar", "expect": "Placeable"}
+do {"tooltip_text": "vintagedelight:nut_mash_jar", "expect": "Placeable"}
+do {"tooltip_text": "vintagedelight:empty_mason_jar", "expect": "Placeable"}
+do {"tooltip_text": "vintagedelight:cheese_pizza", "expect": "Placeable"}
+do {"tooltip_text": "vintagedelight:meat_pizza", "expect": "Placeable"}
+do {"tooltip_text": "vintagedelight:tropical_pizza", "expect": "Placeable"}
+do {"tooltip_text": "vintagedelight:cheese_mold", "expect": "Placeable"}
+
+## CQ-VTD-03 | Salt layer item looks like a thin layer, not the dust pile; it still places one layer (VTD-77)
+@group client
+@commands tooltip stage shot of the Salt layer item; hold it (hotbar slot 0) and shot the hand; JEI search "Salt"; place it on stone by a right-click
+@pass LOOK: a thin pink-white slab like the snow layer item in the stage, the hand and JEI, not the salt dust pile; the placed block is one layer (`layers=1`)
+@fails item model `vintagedelight:item/salt` still points at the dust texture (port `-07`)
+@from VTD-77
+do {"macro": "clean_shot"}
+do {"tooltip": "vintagedelight:salt"}
+do {"wait": 10}
+shot salt_stage
+> forceload add 6816 0 6831 15
+sleep 2
+> fill 6816 100 0 6831 100 15 minecraft:stone
+> fill 6816 101 0 6831 106 15 minecraft:air
+> item replace entity @s hotbar.0 with vintagedelight:salt
+do {"slot": 0}
+do {"look": {"from": "6820 103 7", "at": "6820 100 4"}}
+do {"wait": "chunks"}
+do {"wait": 20}
+shot salt_hand
+do {"use": "block"}
+do {"wait": 10}
+> cdevtest state 6820 101 4
+expect verb=state pos=6820,101,4 state="?vintagedelight:salt\[[^\]]*layers=1
+do {"screen": "inventory"}
+do {"jei_search": "Salt"}
+do {"wait": 10}
+shot salt_jei
+do {"jei_search": ""}
+do {"screen": "close"}
+look salt_stage, salt_hand and salt_jei show the thin layer item
+> clear @s
+> fill 6816 100 0 6831 106 15 minecraft:air
+> forceload remove 6816 0 6831 15
+do {"macro": "clean_shot_end"}
+
+## CQ-VTD-04 | JEI information pages: Organic Mash text, Salt Layer, Cheese Mold, mason jars (VTD-82, VTD-13)
+@group client
+@commands JEI recipes view of Organic Mash, Salt Layer, Cheese Mold, an empty mason jar and a filled jar; shot each information page
+@pass LOOK: Organic Mash reads "Fermented organic mash, used as an enhanced fertilizer or to make compost."; Salt Layer, Cheese Mold (VTD-13: it explains curds -> wheel) and both jars have an information page
+@fails `JEIVintagePlugin.registerRecipes` ingredient info (lang keys `vintagedelight.jei.info.*`)
+@from VTD-82 VTD-13
+do {"macro": "clean_shot"}
+do {"screen": "jei_recipes:vintagedelight:organic_mash"}
+do {"wait": 10}
+shot info_organic_mash
+do {"screen": "jei_recipes:vintagedelight:salt"}
+do {"wait": 10}
+shot info_salt_layer
+do {"screen": "jei_recipes:vintagedelight:cheese_mold"}
+do {"wait": 10}
+shot info_cheese_mold
+do {"screen": "jei_recipes:vintagedelight:empty_mason_jar"}
+do {"wait": 10}
+shot info_empty_jar
+do {"screen": "jei_recipes:vintagedelight:honey_jar"}
+do {"wait": 10}
+shot info_honey_jar
+do {"screen": "close"}
+look each shot has an Information page with the text the pass names (a recipe page first: the runner pages to the Information tab)
+do {"macro": "clean_shot_end"}
+
+## CQ-VTD-05 | Salted Cod and Salted Salmon out of JEI and recipes; Surstromming and canned salmon stay (VTD-65)
+@group client
+@commands `/cdevtest makes` for Salted Cod, Salted Salmon, Surstromming, Canned Fish and Canned Cooked Salmon; JEI search "Salted"
+@pass no recipe makes `vintagedelight:salted_cod` or `salted_salmon`; Surstromming has a fermenting (pickling jar) recipe; Canned Fish and Canned Cooked Salmon have recipes from cooked cod / salmon; JEI "Salted" lists no Vintage salted fish (The Salt's salted cooked fish may show)
+@fails a salted fish recipe back: the removal in Creative Delight's vintage recipe overrides (`ports/vintageport #11`); in JEI: the hide list
+@from VTD-65
+> cdevtest makes vintagedelight:salted_cod
+expect verb=makes item=vintagedelight:salted_cod n=0
+> cdevtest makes vintagedelight:salted_salmon
+expect verb=makes item=vintagedelight:salted_salmon n=0
+> cdevtest makes vintagedelight:surstromming
+expect verb=makes item=vintagedelight:surstromming n=[1-9]
+expect verb=makes id=\S+ result=vintagedelight:surstromming\S* serializer=vintagedelight:fermenting
+> cdevtest makes canned_goods:canned_cooked_salmon
+expect verb=makes item=canned_goods:canned_cooked_salmon n=[1-9]
+> cdevtest makes canned_goods:canned_fish
+expect verb=makes item=canned_goods:canned_fish n=[1-9]
+do {"screen": "inventory"}
+do {"jei_search": "Salted", "reject": "vintagedelight:salted_(cod|salmon)"}
+do {"jei_search": ""}
+do {"screen": "close"}
+look the Canned Fish recipe lines take cooked cod (`cdevtest rdetail` on the ids printed) and Canned Cooked Salmon takes cooked salmon
+
+## CQ-VTD-06 | Kimchi, Nut Mash and the Nut Mash and Jam Sandwich merges (VTD-83, VTD-84, VTD-85)
+@group client
+@commands `/cdevtest makes` and `rdetail` for kimchi, nut mash jar, the sandwich (`vintagedelight:pb_j`) and Pad Thai; `/cdevtest makes` for Brewin's kimchi and Delightful's sandwich; JEI searches "Kimchi", "Nut Butter", "Nut Dough", "Nut Mash"; a chest holding an old Nut Butter bottle
+@pass one kimchi in JEI (Vintage's); kimchi recipes: a pickling jar recipe with 4 cabbage leaves + salt + one of the listed sides giving 4, the ghost pepper recipe kept, no `brewinandchewin:` kimchi recipe; nut mash: a cooking pot recipe of 5 nuts + sugar giving 3 jars into empty mason jars; no nut mash bottle, nut butter or nut dough in JEI; the sandwich from bread + nut mash + jam, both jars back empty; Delightful's sandwich gone; Pad Thai takes a Nut Mash; the old Nut Butter bottle reads as Nut Mash
+@fails kimchi: Creative Delight's pickling recipes (`merges/dishes #9`); nut mash and sandwich: `merges/dishes #7` recipe overrides, `swaps/merges_delightful.json` (nut butter -> nut mash jar, the sandwich)
+@from VTD-83 VTD-84 VTD-85
+> cdevtest makes vintagedelight:kimchi
+expect verb=makes item=vintagedelight:kimchi n=[1-9]
+reject verb=makes id=brewinandchewin:\S+ result=vintagedelight:kimchi
+> cdevtest makes brewinandchewin:kimchi
+reject verb=makes item=brewinandchewin:kimchi n=[1-9]
+> cdevtest makes vintagedelight:nut_mash_jar
+expect verb=makes id=\S+ result=vintagedelight:nut_mash_jar\*3 serializer=farmersdelight:cooking
+> cdevtest makes vintagedelight:pb_j
+expect verb=makes item=vintagedelight:pb_j n=[1-9]
+> cdevtest makes delightful:nut_butter_and_jelly_sandwich
+reject verb=makes item=delightful:nut_butter_and_jelly_sandwich n=[1-9]
+> cdevtest makes vintagedelight:pad_thai
+expect verb=makes item=vintagedelight:pad_thai n=[1-9]
+do {"screen": "inventory"}
+do {"jei_search": "Kimchi"}
+do {"jei_search": "Nut Butter", "reject": "first \\S*(nut_butter|nut_mash_bottle)"}
+do {"jei_search": "Nut Dough", "reject": "first \\S*nut_dough"}
+do {"jei_search": "Nut Mash", "reject": "nut_mash_bottle"}
+do {"jei_search": ""}
+do {"screen": "close"}
+expect READ jei_search "Kimchi" n 1 first vintagedelight:kimchi
+> forceload add 6832 0 6847 15
+sleep 2
+> setblock 6836 100 4 minecraft:chest{Items:[{Slot:0b,id:"delightful:nut_butter_bottle",Count:1b}]}
+> cdevtest inv 6836 100 4
+look rdetail lines (run `cdevtest rdetail ID` on each id the makes lines print): kimchi sides list, nut mash 5 nuts + sugar into jars, sandwich jars back empty, Pad Thai with nut mash; the chest slot reads vintagedelight:nut_mash_jar (or air if swaps only run on chunk load: then check by hand in an old save)
+> setblock 6836 100 4 minecraft:air
+> forceload remove 6832 0 6847 15
+
+@@section 2
+@@title C2 Vinery, Creative Loot and Yuushya client checks (r1205)
+@@date 2026-12-04
+@@reviewed 2026-12-04
+@@jars creativebrewing creativeloot creativedevtools
+@@sources feature_writeup/vinery.md feature_writeup/wandering_trader.md feature_writeup/yuushya_modelling.md
+@@table
+
+## CQ-VN-03 | Wine potency rises with age (VN-19)
+@group client
+@commands hold an apple wine, `/wine fresh`, read its tooltip; `/time add 1536000` (64 days); read the tooltip again; `/wine info` both times
+@pass LOOK: the second tooltip's potency (effect level) is one higher than the fresh one's; `/wine info` shows the age moved by 64 days
+@fails no change: VintageClock does not advance on `/time add` (it measures day ticks) or the scale in vinery-common.toml makes 64 days less than a level (`yearsPerEffectLevel`, `daysPerYear`): then the test's 64 days is stale, use `/wine age add` instead
+@jars creativebrewing
+@code development/creativeBrewing/members/vinery/src/main/java/net/satisfy/vinery/core/wine development/creativeBrewing/members/vinery/src/main/java/net/satisfy/vinery/core/command/WineCommands.java
+@from VN-19
+> clear @s
+> item replace entity @s weapon.mainhand with vinery:apple_wine
+do {"slot": 0}
+> wine fresh
+> wine info
+> wine time
+do {"tooltip_text": "held"}
+> time add 1536000
+sleep 2
+> wine info
+> wine time
+do {"tooltip_text": "held"}
+look the two READ tooltip_text held blocks: potency / effect level one higher in the second
+> clear @s
+
+## CQ-WT-05 | Wandering Trader section in the config screen (WT-01)
+@group client
+@commands the client's `config/creativeloot-common.toml` `[wandering_trader]` keys; Mods list -> Creative Loot -> Config (Create's config screen), shot of the section
+@pass the file has `enabled`, `traderIntervalTicks = 96000`, `commonTrades = 25`, `rareTrades = 5`, `winemakerEnabled`, `winemakerIntervalTicks = 96000`; LOOK: the screen shows a Wandering Trader section with those six keys
+@fails a key missing: `LootConfig` (the section moved from Creative Engineering to Creative Loot); no config button: Creative Loot registers no config screen factory
+@jars creativeloot
+@code development/creativeLoot/src/main/java/com/SaintAlfonzo/creativeloot/LootConfig.java
+@from WT-01
+shell grep -nE "^\[wandering_trader\]|^\s*(enabled|traderIntervalTicks|commonTrades|rareTrades|winemakerEnabled|winemakerIntervalTicks) =" config/creativeloot-common.toml
+shell test "$(grep -cE '^\s*(traderIntervalTicks = 96000|commonTrades = 25|rareTrades = 5|winemakerIntervalTicks = 96000)' config/creativeloot-common.toml)" = 4
+do {"macro": "clean_shot"}
+do {"press": "escape"}
+do {"wait": 5}
+do {"click_widget": "Mods"}
+do {"wait": 10}
+do {"type_into": {"class": "EditBox", "n": 0}, "text": "Creative Loot", "clear": true}
+do {"wait": 5}
+do {"widgets": true}
+shot mods_list
+look the runner selects Creative Loot in the list and presses Config (list entries are not widgets: click the first entry by GUI coordinates), then shots the Wandering Trader section
+do {"screen": "close"}
+do {"macro": "clean_shot_end"}
+
+## CQ-YMB-09 | Stonecutter on cube_0 gives 31 primitives (YMB-09)
+@group client
+@commands `/cdevtest uses yuushya:cube_0` (stonecutting lines); place a stonecutter, hold cube_0, open it, shot
+@pass 31 stonecutting recipes take `yuushya:cube_0`; LOOK: the stonecutter screen lists 31 options. JEI's list of the 32 items passed in r1204y (row YMB-09); placing a primitive into an Item Block is covered by YMB-08's Item Block layers
+@fails fewer recipes: the B1 recipe conversion (`data/yuushya/recipes` stonecutting files)
+@jars yuushya_modelling
+@code development/backportedYuushyaModelling/src/main/resources/data
+@from YMB-09
+> cdevtest uses yuushya:cube_0
+count verb=uses id=\S+ .*serializer=minecraft:stonecutting == 31
+do {"macro": "clean_shot"}
+> forceload add 6848 0 6863 15
+sleep 2
+> fill 6848 100 0 6863 100 15 minecraft:stone
+> fill 6848 101 0 6863 106 15 minecraft:air
+> setblock 6852 101 4 minecraft:stonecutter
+> item replace entity @s hotbar.0 with yuushya:cube_0 64
+do {"slot": 0}
+do {"look": {"from": "6852 103 7", "at": "6852 101 4"}}
+do {"wait": "chunks"}
+do {"wait": 10}
+do [{"use": "block"}, {"wait": "screen:StonecutterScreen"}]
+do {"click_slot": 29, "shift": true}
+do {"wait": 10}
+shot stonecutter
+do {"screen": "close"}
+look the stonecutter shows the cube_0 options (31, scroll to count)
+> clear @s
+> fill 6848 100 0 6863 106 15 minecraft:air
+> forceload remove 6848 0 6863 15
+do {"macro": "clean_shot_end"}

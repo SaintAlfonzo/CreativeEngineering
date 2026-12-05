@@ -1,0 +1,211 @@
+# Scratch run r1205, row writer S1 (2026-12-04): corn, Hostile Delight, potion bucket and diet book tests without rows.
+# Group A superflat, difficulty normal. perf/runs/r1205w/S1_map.csv maps tests.
+
+@@section 1
+@@title S1 food odds and ends (r1205)
+@@date 2026-12-04
+@@reviewed 2026-12-04
+@@jars creativedelight creativedevtools
+@@prep difficulty=normal spawn-monsters=true spawn-animals=true spawn-npcs=true
+@@prep toml loadingprotection-common.toml '"Loading Protection Configuration"' protectionDuration 1
+
+## SQ-CORN-08 | Corn Popsicle: ice cube recipe, stick back in survival only, 4 nutrition, placed on a tray and taken back
+@group A
+@commands `/cdevtest makes` and `rdetail` on the popsicle; a survival and a creative bot eat one; a sneaking bot uses one on a block top, then an empty hand on the placed block
+@pass CORN-05: the shaped recipe lists ice cubes; nutrition 4; survival bot ends with 1 stick, creative bot with none; sneak-use places `creativedelight:placed_corn_popsicle` and the empty-hand use takes it back (block air, popsicle in hand)
+@fails corn_delight/recipes.js (popsicle), corn_items.js (stick return), displaydelight_dishes.json `placed_corn_popsicle` or DisplayDelightDishBlocks
+@sources feature_writeup/corn_delight.md
+@code kubejs/data/creativedelight/kubejs/corn_delight/recipes.js development/creativeDelight/src/main/resources/kubejs_startup/corn_delight/corn_items.js development/creativeDelight/src/main/java/com/SaintAlfonzo/creativedelight/compat/DisplayDelightDishBlocks.java kubejs/data/creativedelight/kubejs/creativedelight/placeable.js
+@reviewed 2026-12-04
+@from CORN-05
+pace 0.5
+> gamerule naturalRegeneration false
+> forceload add 11200 11000 11231 11031
+sleep 1
+> fill 11200 -61 11000 11231 -61 11031 minecraft:stone
+> cdevtest makes creativedelight:corn_popsicle
+capture CPR verb=makes id=(\S+) result=creativedelight:corn_popsicle\*1 serializer=minecraft:crafting_shaped
+> cdevtest rdetail {CPR}
+waitlog verb=rdetail id=\S+ .*ingredients=\S*ice_cube 10
+> cdevtest food creativedelight:corn_popsicle
+expect verb=food item=creativedelight:corn_popsicle\S* food=true nutrition=4\b
+> pbot spawn cp1 11204.5 -60 11004.5 minecraft:overworld survival
+> pbot spawn cp2 11210.5 -60 11004.5 minecraft:overworld creative
+sleep 5
+> clear cp1
+> clear cp2
+> effect clear cp1
+> effect clear cp2
+> pbot pickup cp1 off
+> pbot pickup cp2 off
+> pbot hunger cp1 6 0
+> pbot hunger cp2 6 0
+> item replace entity cp1 hotbar.0 with creativedelight:corn_popsicle
+> item replace entity cp2 hotbar.0 with creativedelight:corn_popsicle
+> pbot inv cp1 select 0
+> pbot inv cp2 select 0
+> pbot eat cp1 main
+waitlog verb=pbot\.useitem bot=cp1 end=finish 30
+> pbot eat cp2 main
+waitlog verb=pbot\.useitem bot=cp2 end=finish 30
+> clear cp1 minecraft:stick 0
+expect Found 1 matching items? on player cp1
+> clear cp2 minecraft:stick 0
+expect No items were found on player cp2|Found 0 matching items? on player cp2
+# the tray: sneak + use on a block top
+> clear cp1
+> item replace entity cp1 hotbar.0 with creativedelight:corn_popsicle
+> pbot inv cp1 select 0
+> pbot sneak cp1 on
+> pbot use cp1 11204 -61 11007 up
+> pbot sneak cp1 off
+> cdevtest state 11204 -60 11007
+expect verb=state .*state="?creativedelight:placed_corn_popsicle\b
+> clear cp1
+> pbot use cp1 11204 -60 11007 up
+> cdevtest state 11204 -60 11007
+expect verb=state .*state="?minecraft:air\b
+> clear cp1 creativedelight:corn_popsicle 0
+expect Found 1 matching items? on player cp1
+> pbot remove cp1
+> pbot remove cp2
+reject (\[cdevtest\] .*(done=0|error=)|Unknown or incomplete command|Incorrect argument for command)
+
+## SQ-CORN-09 | Corn: a villager picks corn up from the ground; two villagers with corn and beds breed
+@group A
+@commands two adult Minecraft Comes Alive villagers in a closed pen with 3 beds, 16 corn dropped beside them, 3 in-game days by `tickwarp`
+@pass CORN-09: corn leaves the ground and shows in a villager's inventory; at least 3 villagers in the pen at the end (a baby)
+@fails Creative Delight compat/CornDelightCompat (WANTED_ITEMS, FOOD_POINTS); if pick-up works but no baby: Minecraft Comes Alive villagers may not use vanilla food breeding (owner question)
+@sources feature_writeup/corn_delight.md
+@code development/creativeDelight/src/main/java/com/SaintAlfonzo/creativedelight/compat/CornDelightCompat.java
+@reviewed 2026-12-04
+@from CORN-09
+pace 0.5
+> gamerule doDaylightCycle true
+> gamerule doMobSpawning false
+> forceload add 11200 11032 11231 11063
+sleep 1
+> fill 11200 -61 11032 11231 -61 11063 minecraft:grass_block
+> fill 11203 -60 11035 11215 -58 11047 minecraft:oak_planks hollow
+> fill 11204 -60 11036 11214 -58 11046 minecraft:air
+> fill 11203 -57 11035 11215 -57 11047 minecraft:glass
+> setblock 11205 -60 11037 minecraft:white_bed[facing=south,part=head]
+> setblock 11205 -60 11036 minecraft:white_bed[facing=south,part=foot]
+> setblock 11208 -60 11037 minecraft:white_bed[facing=south,part=head]
+> setblock 11208 -60 11036 minecraft:white_bed[facing=south,part=foot]
+> setblock 11211 -60 11037 minecraft:white_bed[facing=south,part=head]
+> setblock 11211 -60 11036 minecraft:white_bed[facing=south,part=foot]
+> summon mca:male_villager 11207.5 -60 11042.5 {PersistenceRequired:1b,Tags:["cn9v"]}
+> summon mca:female_villager 11210.5 -60 11042.5 {PersistenceRequired:1b,Tags:["cn9v"]}
+sleep 2
+> summon minecraft:item 11208.5 -60 11043.5 {Item:{id:"corn_delight:corn",Count:8b},PickupDelay:0s}
+> summon minecraft:item 11209.5 -60 11041.5 {Item:{id:"corn_delight:corn",Count:8b},PickupDelay:0s}
+> cdevtest tickwarp 1200
+waitlog verb=tickwarp end=done 300
+> cdevtest items 11209 -60 11042 6 keep
+> execute as @e[tag=cn9v] if data entity @s Inventory[{id:"corn_delight:corn"}] run say S1CORN CN9PICKED
+expect \] S1CORN CN9PICKED$
+> cdevtest tickwarp 72000
+waitlog verb=tickwarp end=done 1800
+> cdevtest entities 11209 -59 11041 8 type=#zq:villagers
+expect verb=entities n=([3-9]|\d{2,}) by_type=
+> kill @e[type=#zq:villagers,x=11209,y=-60,z=11041,distance=..10]
+> kill @e[type=minecraft:item,x=11209,y=-60,z=11041,distance=..10]
+reject (\[cdevtest\] .*(done=0|error=)|Unknown or incomplete command|Incorrect argument for command)
+
+## SQ-HTD-05 | Ghasts: 10 kills without looting drop tears 0-1, gunpowder 0-2, tentacles 0-2 each
+@group A
+@commands `/cdevtest kill` 10 ghasts with an empty hand, drops summed
+@pass HTD-04: 1 to 20 Ghast Tentacles, at most 10 tears, at most 20 gunpowder, no other Hostile item
+@fails the vanilla ghast table override (hostile_delight.md 2.6 names kubejs/data/minecraft/loot_tables/entities/ghast.json, not found in the tree 2026-12-04) or the tentacle loot modifier (hostile_delight.md 2.6, D4)
+@sources feature_writeup/hostile_delight.md
+@code kubejs/data/creativeloot/kubejs/loot
+@reviewed 2026-12-04
+@from HTD-04
+pace 0.5
+> forceload add 11200 11064 11231 11095
+sleep 1
+> fill 11200 -61 11064 11231 -50 11095 minecraft:air
+> fill 11200 -61 11064 11231 -61 11095 minecraft:stone
+> cdevtest kill 11215 -58 11080 minecraft:ghast n=10 held=none
+expect verb=kill drops=\S*hostiledelight:ghasttentacle:([1-9]|1\d|20)\b
+reject verb=kill drops=\S*minecraft:ghast_tear:(1[1-9]|[2-9]\d)\b
+reject verb=kill drops=\S*minecraft:gunpowder:(2[1-9]|[3-9]\d)\b
+reject verb=kill drops=\S*hostiledelight:(?!ghasttentacle:)
+reject (\[cdevtest\] .*(done=0|error=)|Unknown or incomplete command|Incorrect argument for command)
+
+## SQ-PB-01 | Potions: a lingering potion leaves a glass bottle in the crafting grid
+@group A
+@commands `/zsb remitem` on the lingering, splash and plain potion (crafting remainder); `/cdevtest makes minecraft:tipped_arrow`
+@pass PB-17: each potion's remainder is `minecraft:glass_bottle`; the tipped arrow special recipe exists (vanilla `getRemainingItems` returns the item remainder, so the bottle stays in the grid)
+@fails potion_buckets.js `setCraftingRemainder` on the three vanilla potions
+@sources feature_writeup/potion_buckets.md
+@code development/creativeBrewing/src/main/resources/kubejs_startup/creativebrewing/potion_buckets.js
+@jars creativebrewing
+@reviewed 2026-12-04
+@from PB-17
+> zsb remitem minecraft:lingering_potion
+expect \[zsb\] remitem minecraft:lingering_potion => minecraft:glass_bottle
+> zsb remitem minecraft:splash_potion
+expect \[zsb\] remitem minecraft:splash_potion => minecraft:glass_bottle
+> zsb remitem minecraft:potion
+expect \[zsb\] remitem minecraft:potion => minecraft:glass_bottle
+> cdevtest reg recipe_serializer tipped_arrow
+expect verb=reg kind=recipe_serializer regex=tipped_arrow n=[1-9]
+reject (\[cdevtest\] .*(done=0|error=)|Unknown or incomplete command|Incorrect argument for command)
+
+## SQ-FDI-06 | Diet Tracker: seven different foods still give the diet benefit
+@group A
+@commands a fresh bot eats 7 different foods; `/cdevtest player`
+@pass FDI-05: the bot carries the Raspberry Pie diet effect after 7 foods (flat Speed at 7 in the default ladder, raspberry_pie.md 9.3), none before the first food
+@fails the Apple Pie / Raspberry Pie diet benefits config (solapplepie-server.toml) or the Carrot Edition mixins in solRaspberryPie
+@sources feature_writeup/food_dictionary.md
+@code defaultconfigs
+@jars solraspberrypie
+@reviewed 2026-12-04
+@from FDI-05
+pace 0.5
+> gamerule naturalRegeneration false
+> forceload add 11200 11096 11231 11127
+sleep 1
+> fill 11200 -61 11096 11231 -61 11127 minecraft:stone
+> pbot spawn fd5 11204.5 -60 11100.5 minecraft:overworld survival
+sleep 5
+> clear fd5
+> effect clear fd5
+> pbot pickup fd5 off
+> cdevtest player fd5
+expect verb=player name=fd5 .*effects=-
+> pbot hunger fd5 2 0
+> item replace entity fd5 hotbar.0 with minecraft:bread
+> pbot eat fd5 main
+waitlog verb=pbot\.useitem bot=fd5 end=finish item=minecraft:bread 30
+> pbot hunger fd5 2 0
+> item replace entity fd5 hotbar.0 with minecraft:apple
+> pbot eat fd5 main
+waitlog verb=pbot\.useitem bot=fd5 end=finish item=minecraft:apple 30
+> pbot hunger fd5 2 0
+> item replace entity fd5 hotbar.0 with minecraft:carrot
+> pbot eat fd5 main
+waitlog verb=pbot\.useitem bot=fd5 end=finish item=minecraft:carrot 30
+> pbot hunger fd5 2 0
+> item replace entity fd5 hotbar.0 with minecraft:baked_potato
+> pbot eat fd5 main
+waitlog verb=pbot\.useitem bot=fd5 end=finish item=minecraft:baked_potato 30
+> pbot hunger fd5 2 0
+> item replace entity fd5 hotbar.0 with minecraft:cooked_beef
+> pbot eat fd5 main
+waitlog verb=pbot\.useitem bot=fd5 end=finish item=minecraft:cooked_beef 30
+> pbot hunger fd5 2 0
+> item replace entity fd5 hotbar.0 with minecraft:cooked_chicken
+> pbot eat fd5 main
+waitlog verb=pbot\.useitem bot=fd5 end=finish item=minecraft:cooked_chicken 30
+> pbot hunger fd5 2 0
+> item replace entity fd5 hotbar.0 with minecraft:melon_slice
+> pbot eat fd5 main
+waitlog verb=pbot\.useitem bot=fd5 end=finish item=minecraft:melon_slice 30
+sleep 2
+> cdevtest player fd5
+expect verb=player name=fd5 .*effects=\S*minecraft:speed
+> pbot remove fd5
+reject (\[cdevtest\] .*(done=0|error=)|Unknown or incomplete command|Incorrect argument for command)

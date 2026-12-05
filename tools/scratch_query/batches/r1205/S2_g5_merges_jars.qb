@@ -1,0 +1,939 @@
+# Scratch run r1205, row writer S2 fork G5 (2026-12-04): item merges, Large Meals, mixed jars, can parity, potions.
+# Group A superflat, one boot; each row has its own 32 x 32 area at x 58000 to 58383, z 52000 to 52031 and its own bots.
+# perf/runs/r1205w/S2_map.csv maps the test ids to these rows. No boot was run while writing (owner: rows only).
+
+@@section 1
+@@title S2 G5 merges, jars, cans, Large Meals, potions (r1205)
+@@date 2026-12-04
+@@reviewed 2026-12-04
+@@jars creativecommon creativedelight creativecompat creativebrewing creativedevtools
+@@sources feature_writeup/item_merges.md feature_writeup/mixed_jars.md feature_writeup/can_parity.md feature_writeup/large_meals.md feature_writeup/potions.md
+@@code kubejs/data/creativedelight/kubejs/_core/item_merges.js development/creativeCompat/src/main/java/com/SaintAlfonzo/creativecompat/compat/JarMixing.java
+@@prep difficulty=normal spawn-animals=true spawn-npcs=true
+
+## SQ-MG-51 | Capuchin monkey takes the Neapolitan banana and is tamed by it
+@group A
+@commands a bot holding 32 `neapolitan:banana` right-clicks a pinned capuchin 25 times; `/data get` its Owner; `/cdevtest tagsof neapolitan:banana`
+@pass MG-04: the banana is in `#alexsmobs:bananas`; at least one click takes a banana (held count drops); the capuchin has an Owner after the clicks (Alex's Mobs tames on a banana 1 in 5)
+@fails the banana pair in `kubejs/data/creativedelight/kubejs/alexsmobs/item_merges.js` (Neapolitan banana into `#forge:crops/banana` / `#alexsmobs:bananas`); a stale tag after a jar change (full restart)
+@code kubejs/data/creativedelight/kubejs/alexsmobs/item_merges.js kubejs/data/creativedelight/kubejs/neapolitan/item_merges.js
+@jars creativedelight
+@reviewed 2026-12-04
+@odds 0.2 25
+@from MG-04
+pace 0.5
+> gamerule doDaylightCycle false
+> time set noon
+> weather clear 1000000
+> forceload add 58000 52000 58031 52031
+sleep 2
+> fill 58000 -60 52000 58031 -50 52031 minecraft:air
+> fill 58000 -61 52000 58031 -61 52031 minecraft:grass_block
+> pbot spawn mg51 58004.5 -60 52004.5 minecraft:overworld survival
+sleep 5
+> clear mg51
+> effect clear mg51
+> pbot pickup mg51 off
+> cdevtest tagsof neapolitan:banana
+expect verb=tagsof id=neapolitan:banana item_tags=\S*alexsmobs:bananas
+> summon alexsmobs:capuchin_monkey 58006.5 -60 52004.5 {PersistenceRequired:1b,Tags:["mg51c"],Attributes:[{Name:"minecraft:generic.movement_speed",Base:0d}]}
+sleep 2
+> pbot inv mg51 set 0 neapolitan:banana 32
+> pbot inv mg51 select 0
+pace 0.3
+repeat 25
+> pbot interact mg51 @e[tag=mg51c,limit=1]
+end
+pace 0.5
+count verb=pbot\.interact bot=mg51 target=alexsmobs:capuchin_monkey hand=main held_before=neapolitan:banana\*\d+ result=(CONSUME|SUCCESS) >= 1
+> data get entity @e[tag=mg51c,limit=1] Owner
+expect has the following entity data: \[I; -?\d+
+> kill @e[tag=mg51c]
+> pbot remove mg51
+reject (\[cdevtest\] .*(done=0|error=)|Unknown (item|block|block type|entity)|Incorrect argument for command|Unknown or incomplete command|That position is not loaded|No player was found|No entity was found)
+look the interact lines: the held banana count drops on the feeding clicks; a tamed capuchin then sits on a click (result SUCCESS, count kept)
+
+## SQ-MG-52 | Jungle leaves drop no bananas: 24 survival breaks and 400 loot rolls
+@group A
+@commands 24 jungle leaves broken by the fake player with an empty hand; `/cdevtest loot` 400 rolls on one more
+@pass MG-05: no banana (`neapolitan:banana`, `alexsmobs:banana`) in any break drop or loot roll; the leaves do drop (sticks or saplings somewhere)
+@fails `config/alexsmobs.toml` `bananasDropFromLeaves` (must stay false); a jungle leaves loot modifier of another mod
+@code config/alexsmobs.toml kubejs/data/creativedelight/kubejs/alexsmobs/item_merges.js
+@jars creativedelight
+@reviewed 2026-12-04
+@from MG-05
+pace 0.3
+> gamerule doDaylightCycle false
+> time set noon
+> weather clear 1000000
+> forceload add 58032 52000 58063 52031
+sleep 2
+> fill 58032 -60 52000 58063 -50 52031 minecraft:air
+> fill 58032 -61 52000 58063 -61 52031 minecraft:grass_block
+> fill 58034 -60 52002 58039 -60 52005 minecraft:jungle_leaves[persistent=true]
+> cdevtest break 58034 -60 52002
+> cdevtest break 58034 -60 52003
+> cdevtest break 58034 -60 52004
+> cdevtest break 58034 -60 52005
+> cdevtest break 58035 -60 52002
+> cdevtest break 58035 -60 52003
+> cdevtest break 58035 -60 52004
+> cdevtest break 58035 -60 52005
+> cdevtest break 58036 -60 52002
+> cdevtest break 58036 -60 52003
+> cdevtest break 58036 -60 52004
+> cdevtest break 58036 -60 52005
+> cdevtest break 58037 -60 52002
+> cdevtest break 58037 -60 52003
+> cdevtest break 58037 -60 52004
+> cdevtest break 58037 -60 52005
+> cdevtest break 58038 -60 52002
+> cdevtest break 58038 -60 52003
+> cdevtest break 58038 -60 52004
+> cdevtest break 58038 -60 52005
+> cdevtest break 58039 -60 52002
+> cdevtest break 58039 -60 52003
+> cdevtest break 58039 -60 52004
+> cdevtest break 58039 -60 52005
+> setblock 58045 -60 52010 minecraft:jungle_leaves[persistent=true]
+> cdevtest loot 58045 -60 52010 tool=minecraft:air rolls=400
+expect verb=loot state="?minecraft:jungle_leaves\S* tool=\S+ rolls=400 drops=
+count verb=break who=fake broken=true before=minecraft:jungle_leaves >= 24
+reject verb=(break|loot) .*drops=\S*banana
+expect verb=(break|loot) .*drops=\S*(minecraft:stick|minecraft:jungle_sapling)
+reject (\[cdevtest\] .*(done=0|error=)|Unknown (item|block|block type|entity)|Incorrect argument for command|Unknown or incomplete command|That position is not loaded|No player was found|No entity was found)
+
+## SQ-MG-53 | A placed Farmer's Respite coffee stem at age 2 drops Rustic's Coffee Beans, never FR berries
+@group A
+@commands `farmersrespite:coffee_stem[age=2]` placed without updates; `/cdevtest loot` 20 rolls, then a survival break
+@pass MG-28: drops hold `rusticdelight:coffee_beans`, never `farmersrespite:coffee_berries` (the loot swap of the coffee merge)
+@fails the coffee pair in `kubejs/data/creativedelight/kubejs/_core/item_merges.js` (loot swap); the stem loot table of FR 1.19-2.0 (berries pool at age 2)
+@code kubejs/data/creativedelight/kubejs/_core/item_merges.js development/creativeDelight/src/main/java/com/SaintAlfonzo/creativedelight/mixin/farmersrespite/CoffeeBushRemovedMixin.java
+@jars creativedelight
+@reviewed 2026-12-04
+@from MG-28
+pace 0.5
+> gamerule doDaylightCycle false
+> time set noon
+> weather clear 1000000
+> forceload add 58064 52000 58095 52031
+sleep 2
+> fill 58064 -60 52000 58095 -50 52031 minecraft:air
+> fill 58064 -61 52000 58095 -61 52031 minecraft:grass_block
+> setblock 58070 -61 52006 minecraft:basalt
+> cdevtest place 58070 -60 52006 farmersrespite:coffee_stem[age=2,facing=north] flags=18
+expect verb=place .*farmersrespite:coffee_stem
+> cdevtest loot 58070 -60 52006 rolls=20
+expect verb=loot state="?farmersrespite:coffee_stem\S* .*drops=\S*rusticdelight:coffee_beans
+> cdevtest break 58070 -60 52006
+expect verb=break drops=\S*rusticdelight:coffee_beans
+reject verb=(loot|break) .*drops=\S*farmersrespite:coffee_berries
+reject (\[cdevtest\] .*(done=0|error=)|Unknown (item|block|block type|entity)|Incorrect argument for command|Unknown or incomplete command|That position is not loaded|No player was found|No entity was found)
+
+## SQ-MG-54 | Salt family melts touching ice and snow; Salt Block by water dissolves and grows nothing; rain, torch and rock salt keep
+@group A
+@commands cells in 1-deep holes (y -61) so melt water stays put; `/cdevtest randomtick` on the salt cell only (60 ticks, `nofluids`); rain cells after `weather rain`; `/cdevtest makes vintagedelight:salt_bucket`
+@pass MG-36: ice beside salt bricks, a salt brick stair, a Vintage salt lamp, a Salt Layer and a raw rock salt block is gone, and a snow block beside salt bricks; MG-35: an Evaporator beside water grows a Salt Layer, a Salt Block beside water grows nothing above and is gone; MG-37: a Salt Layer and a Salt Block in rain and a torch-lit Salt Layer stay, raw rock salt beside water and in rain stays; MG-33: no recipe makes a salt bucket
+@fails `SaltBlockTicks` (random ticks switched on for the Vintage family), Salt member `Melting` / `Dissolving` (rain off: `SaltDissolvingInRain`), `SaltLayerRandomTickMixin` (light melt replaced); the evaporator is Vintage's own
+@code development/creativeDelight/src/main/java/com/SaintAlfonzo/creativedelight/salt/SaltBlockTicks.java development/creativeDelight/members/salt/src/main/java/io/github/mortuusars/salt/Melting.java development/creativeDelight/members/salt/src/main/java/io/github/mortuusars/salt/Dissolving.java kubejs/data/creativedelight/kubejs/creativedelight/salt.js
+@jars creativedelight
+@reviewed 2026-12-04
+@from MG-33 MG-35 MG-36 MG-37
+pace 0.5
+> gamerule doDaylightCycle false
+> time set noon
+> weather clear 1000000
+> forceload add 58096 52000 58127 52031
+sleep 2
+> fill 58096 -60 52000 58127 -50 52031 minecraft:air
+> fill 58096 -61 52000 58127 -61 52031 minecraft:grass_block
+# MG-36: salt cell at x, the meltable at x+1, both in the ground (y -61); random ticks on the salt cell only
+> setblock 58098 -61 52004 vintagedelight:salt_bricks
+> setblock 58099 -61 52004 minecraft:ice
+> cdevtest randomtick 58098 -61 52004 58098 -61 52004 60 nofluids
+> execute unless block 58099 -61 52004 minecraft:ice run say W5S MG36BRICK
+expect \] W5S MG36BRICK$
+> setblock 58102 -61 52004 vintagedelight:salt_brick_stairs
+> setblock 58103 -61 52004 minecraft:ice
+> cdevtest randomtick 58102 -61 52004 58102 -61 52004 60 nofluids
+> execute unless block 58103 -61 52004 minecraft:ice run say W5S MG36STAIR
+expect \] W5S MG36STAIR$
+> setblock 58106 -61 52004 vintagedelight:salt_lamp_red
+> setblock 58107 -61 52004 minecraft:ice
+> cdevtest randomtick 58106 -61 52004 58106 -61 52004 60 nofluids
+> execute unless block 58107 -61 52004 minecraft:ice run say W5S MG36LAMP
+expect \] W5S MG36LAMP$
+> setblock 58110 -61 52004 vintagedelight:salt[layers=1]
+> setblock 58111 -61 52004 minecraft:ice
+> cdevtest randomtick 58110 -61 52004 58110 -61 52004 60 nofluids
+> execute unless block 58111 -61 52004 minecraft:ice run say W5S MG36LAYER
+expect \] W5S MG36LAYER$
+> setblock 58114 -61 52004 salt:raw_rock_salt_block
+> setblock 58115 -61 52004 minecraft:ice
+> cdevtest randomtick 58114 -61 52004 58114 -61 52004 60 nofluids
+> execute unless block 58115 -61 52004 minecraft:ice run say W5S MG36ROCK
+expect \] W5S MG36ROCK$
+> setblock 58118 -61 52004 vintagedelight:salt_bricks
+> setblock 58119 -61 52004 minecraft:snow_block
+> cdevtest randomtick 58118 -61 52004 58118 -61 52004 60 nofluids
+> execute unless block 58119 -61 52004 minecraft:snow_block run say W5S MG36SNOW
+expect \] W5S MG36SNOW$
+# MG-35: Evaporator beside water grows a layer; Salt Block beside water grows nothing and dissolves
+> setblock 58098 -61 52010 vintagedelight:evaporator
+> setblock 58099 -61 52010 minecraft:water
+> cdevtest randomtick 58098 -61 52010 58098 -61 52010 40 nofluids
+> execute if block 58098 -60 52010 vintagedelight:salt run say W5S MG35EVAP
+expect \] W5S MG35EVAP$
+> setblock 58104 -61 52010 salt:salt_block
+> setblock 58105 -61 52010 minecraft:water
+> cdevtest randomtick 58104 -61 52010 58104 -61 52010 60 nofluids
+> execute if block 58104 -60 52010 minecraft:air unless block 58104 -61 52010 salt:salt_block run say W5S MG35SALTBLOCK
+expect \] W5S MG35SALTBLOCK$
+# MG-37: raw rock salt beside water stays
+> setblock 58110 -61 52010 salt:raw_rock_salt_block
+> setblock 58111 -61 52010 minecraft:water
+> cdevtest randomtick 58110 -61 52010 58110 -61 52010 60 nofluids
+> cdevtest state 58110 -61 52010
+expect verb=state pos=58110,-61,52010 state="?\S*rock_salt
+# MG-37: a torch-lit Salt Layer stays
+> setblock 58116 -60 52010 vintagedelight:salt[layers=1]
+> setblock 58117 -60 52010 minecraft:torch
+> cdevtest randomtick 58116 -60 52010 58116 -60 52010 60 nofluids
+> execute if block 58116 -60 52010 vintagedelight:salt run say W5S MG37TORCH
+expect \] W5S MG37TORCH$
+# MG-37: rain (fades in over about 20 s): Salt Layer, Salt Block and raw rock salt under open sky stay
+> setblock 58098 -60 52016 vintagedelight:salt[layers=1]
+> setblock 58102 -60 52016 salt:salt_block
+> setblock 58106 -60 52016 salt:raw_rock_salt_block
+> weather rain 1000000
+sleep 25
+> cdevtest randomtick 58098 -60 52016 58106 -60 52016 60 nofluids
+> execute if block 58098 -60 52016 vintagedelight:salt if block 58102 -60 52016 salt:salt_block run say W5S MG37RAIN
+expect \] W5S MG37RAIN$
+> cdevtest state 58106 -60 52016
+expect verb=state pos=58106,-60,52016 state="?\S*rock_salt
+> weather clear 1000000
+# MG-33 recipe half: the salt bucket and its recipes are gone
+> cdevtest makes vintagedelight:salt_bucket
+expect verb=makes (item=vintagedelight:salt_bucket n=0|error=)
+reject verb=makes id=\S+ result=vintagedelight:salt_bucket
+reject (\[cdevtest\] verb=(?!makes)\S+ .*(done=0|error=)|Unknown (item|block|block type|entity)|Incorrect argument for command|Unknown or incomplete command|That position is not loaded)
+look MG-33 cauldron half (water cauldron over a fire -> salt dust) runs in SQ-SALT2-02; MG-37 layer-beside-water in SQ-SLT-03 (water floods a layer, so this row does not place one)
+
+## SQ-MG-57 | Vintage beach salt patch lays Salt Layers on raw rock salt, which stays beside water
+@group A
+@commands a 15 x 15 sand pad with a water strip on one side; `/place feature vintagedelight:patch_salt` at its center; `/cdevtest count` the patch blocks; random ticks on the pad (60, `nofluids`); count again
+@pass MG-34: Salt Layers (`vintagedelight:salt`) and raw rock salt blocks placed, no Salt Block (`salt:salt_block`, `vintagedelight:salt_block`); the raw rock salt count is the same after the random ticks
+@fails the state swap `vintagedelight:salt_block` -> `salt:raw_rock_salt_block` (`tools/gen_soil_compat.py` STATE_SWAPS; its override of `patch_salt` is not in `kubejs/data/vintagedelight/` now, so the member jar's own feature may be the one that runs); Salt member `Dissolving` rock salt exemption
+@code tools/gen_soil_compat.py development/creativeDelight/members/vintage/src/main/resources/data/vintagedelight/worldgen/configured_feature/patch_salt.json development/creativeDelight/members/salt/src/main/java/io/github/mortuusars/salt/Dissolving.java
+@jars creativedelight
+@reviewed 2026-12-04
+@from MG-34
+pace 0.5
+> gamerule doDaylightCycle false
+> time set noon
+> weather clear 1000000
+> forceload add 58128 52000 58159 52031
+sleep 2
+> fill 58128 -60 52000 58159 -50 52031 minecraft:air
+> fill 58128 -61 52000 58159 -61 52031 minecraft:grass_block
+> fill 58136 -62 52008 58150 -61 52022 minecraft:sand
+> fill 58136 -61 52008 58136 -61 52022 minecraft:water
+> place feature vintagedelight:patch_salt 58143 -60 52015
+expect (Placed feature|Failed to place feature)
+> cdevtest count 58136 -62 52008 58150 -58 52022 vintagedelight:salt
+expect verb=count block=vintagedelight:salt n=[1-9]
+> cdevtest count 58136 -62 52008 58150 -58 52022 salt:raw_rock_salt_block
+capture RS verb=count block=salt:raw_rock_salt_block n=(\d+)
+expect verb=count block=salt:raw_rock_salt_block n=[1-9]
+> cdevtest count 58136 -62 52008 58150 -58 52022 salt:salt_block
+expect verb=count block=salt:salt_block n=0\b
+> cdevtest count 58136 -62 52008 58150 -58 52022 vintagedelight:salt_block
+expect verb=count block=vintagedelight:salt_block n=0\b
+> cdevtest randomtick 58137 -62 52008 58150 -61 52022 60 nofluids
+> cdevtest count 58136 -62 52008 58150 -58 52022 salt:raw_rock_salt_block
+waitlog verb=count block=salt:raw_rock_salt_block n={RS1}\b 20
+reject (\[cdevtest\] .*(done=0|error=)|Unknown (item|block|block type|entity|feature)|Incorrect argument for command|Unknown or incomplete command|That position is not loaded)
+look "Failed to place feature" or 0 layers: the patch needs sand under air at its tries; rerun the place once at another pad spot before calling it a FAIL
+
+## SQ-MG-55 | Cider tiers: heated Create mixer and IE Mixer recipes, IE base cider, Bottling Machine per tier
+@group A
+@commands `/cdevtest rdetail` of the Create and IE cider recipes, `makes` of the three cider bottles
+@pass MG-18: `createmixing/long_apple_cider` takes 1000 mB cider + a milk bottle (FD or goat) and gives 1000 mB long cider, `strong_apple_cider` a honey bottle; MG-19: `iemixer/apple_cider` (250 mB water + 2 apples + sweetener), `iemixer/long_apple_cider` and `strong_apple_cider` (1500 mB, 6400 RF/t) exist; each cider bottle has an IE Bottling Machine recipe
+@fails `kubejs/data/creativedelight/kubejs/farmersrespite/recipes.js` (tiers), `kubejs/data/creativedelight/kubejs/farmersdelight/recipes.js` (base, bottling), `NCH.ieMixer` / `ieBottling`
+@code kubejs/data/creativedelight/kubejs/farmersrespite/recipes.js kubejs/data/creativedelight/kubejs/farmersdelight/recipes.js development/creativeCommon/src/main/resources/kubejs_startup/creativecommon/func/neoCraftHelper.js
+@jars creativedelight creativecommon
+@reviewed 2026-12-04
+@from MG-18 MG-19
+pace 0.5
+> cdevtest rdetail creativedelight:createmixing/long_apple_cider
+expect verb=rdetail id=creativedelight:createmixing/long_apple_cider serializer=create:mixing result=\S+ ingredients=\S*farmersdelight:milk_bottle
+expect verb=rdetail id=creativedelight:createmixing/long_apple_cider part=fluids value=in:create_central_kitchen:apple_cider@1000mB,out:create_central_kitchen:long_apple_cider@1000mB
+> cdevtest rdetail creativedelight:createmixing/strong_apple_cider
+expect verb=rdetail id=creativedelight:createmixing/strong_apple_cider serializer=create:mixing result=\S+ ingredients=minecraft:honey_bottle
+expect verb=rdetail id=creativedelight:createmixing/strong_apple_cider part=fluids value=in:create_central_kitchen:apple_cider@1000mB,out:create_central_kitchen:strong_apple_cider@1000mB
+> cdevtest rdetail creativedelight:iemixer/apple_cider
+expect verb=rdetail id=creativedelight:iemixer/apple_cider serializer=immersiveengineering:mixer
+> cdevtest rdetail creativedelight:iemixer/long_apple_cider
+expect verb=rdetail id=creativedelight:iemixer/long_apple_cider serializer=immersiveengineering:mixer
+> cdevtest rdetail creativedelight:iemixer/strong_apple_cider
+expect verb=rdetail id=creativedelight:iemixer/strong_apple_cider serializer=immersiveengineering:mixer
+> cdevtest makes farmersdelight:apple_cider
+expect verb=makes id=\S+ result=farmersdelight:apple_cider\S* serializer=immersiveengineering:bottling_machine
+> cdevtest makes farmersrespite:long_apple_cider
+expect verb=makes id=\S+ result=farmersrespite:long_apple_cider\S* serializer=immersiveengineering:bottling_machine
+> cdevtest makes farmersrespite:strong_apple_cider
+expect verb=makes id=\S+ result=farmersrespite:strong_apple_cider\S* serializer=immersiveengineering:bottling_machine
+reject (\[cdevtest\] .*(done=0|error=)|Unknown (item|block|block type|entity)|Incorrect argument for command|Unknown or incomplete command|That position is not loaded|No player was found|No entity was found)
+look the `part=fields` lines of the Create tiers name the heated requirement and the IE lines 1500 mB (tiers) / 250 mB (base) and energy 6400; the glass bottle left in the basin (MG-18) is Create's container remainder and needs a live mixer: owner play check
+
+## SQ-MJ-05 | Mixed jars: take the top layer by hand; each family mixes two kinds and refuses a cookie
+@group A
+@commands `supplementaries:jar`s; `/cdevtest use` with cookie, lemon cookie, golden cookie, then twice with an empty hand; one jar per family with two members, then a cookie
+@pass MJ-03: the empty hand gets the golden cookie, then the lemon cookie; MJ-04: in each of the 8 family jars both members go in (hand empty after each) and the cookie stays in the hand (8 refusals)
+@fails Creative Compat `JarMixing.canMix`, `SupplementariesJarTileMixin` (one item per slot, top-layer extract); the family tags in `kubejs/data/creativedelight/kubejs/creativedelight/jar_tags.js`
+@code development/creativeCompat/src/main/java/com/SaintAlfonzo/creativecompat/compat/JarMixing.java development/creativeCompat/src/main/java/com/SaintAlfonzo/creativecompat/mixin/SupplementariesJarTileMixin.java kubejs/data/creativedelight/kubejs/creativedelight/jar_tags.js
+@jars creativecompat creativedelight
+@reviewed 2026-12-04
+@from MJ-03 MJ-04
+pace 0.4
+> gamerule doDaylightCycle false
+> time set noon
+> weather clear 1000000
+> forceload add 58160 52000 58191 52031
+sleep 2
+> fill 58160 -60 52000 58191 -50 52031 minecraft:air
+> fill 58160 -61 52000 58191 -61 52031 minecraft:grass_block
+# MJ-03
+> setblock 58162 -60 52002 supplementaries:jar
+> cdevtest use 58162 -60 52002 held=minecraft:cookie face=up
+> cdevtest use 58162 -60 52002 held=fruitsdelight:lemon_cookie face=up
+> cdevtest use 58162 -60 52002 held=goldenfood:golden_cookie face=up
+> cdevtest inv 58162 -60 52002
+expect verb=inv slot=2 item=goldenfood:golden_cookie\*1
+> cdevtest use 58162 -60 52002 face=up
+expect verb=use main=goldenfood:golden_cookie\*1 off=empty state="?supplementaries:jar
+> cdevtest use 58162 -60 52002 face=up
+expect verb=use main=fruitsdelight:lemon_cookie\*1 off=empty state="?supplementaries:jar
+# MJ-04: one jar per family, two members, then a cookie (another family)
+# candied_apples
+> setblock 58162 -60 52008 supplementaries:jar
+> cdevtest use 58162 -60 52008 held=create:honeyed_apple face=up
+> cdevtest use 58162 -60 52008 held=create_factory:caramel_apple face=up
+> cdevtest use 58162 -60 52008 held=minecraft:cookie face=up
+# candied_berries
+> setblock 58165 -60 52008 supplementaries:jar
+> cdevtest use 58165 -60 52008 held=create:chocolate_glazed_berries face=up
+> cdevtest use 58165 -60 52008 held=create_factory:honey_glazed_berries face=up
+> cdevtest use 58165 -60 52008 held=minecraft:cookie face=up
+# candies
+> setblock 58168 -60 52008 supplementaries:jar
+> cdevtest use 58168 -60 52008 held=create_confectionery:candy_cane face=up
+> cdevtest use 58168 -60 52008 held=create_confectionery:honey_candy face=up
+> cdevtest use 58168 -60 52008 held=minecraft:cookie face=up
+# marshmallows
+> setblock 58171 -60 52008 supplementaries:jar
+> cdevtest use 58171 -60 52008 held=create_confectionery:marshmallow face=up
+> cdevtest use 58171 -60 52008 held=create_confectionery:chocolate_glazed_marshmallow face=up
+> cdevtest use 58171 -60 52008 held=minecraft:cookie face=up
+# chocolate_bars
+> setblock 58174 -60 52008 supplementaries:jar
+> cdevtest use 58174 -60 52008 held=create:bar_of_chocolate face=up
+> cdevtest use 58174 -60 52008 held=neapolitan:chocolate_bar face=up
+> cdevtest use 58174 -60 52008 held=minecraft:cookie face=up
+# apples
+> setblock 58177 -60 52008 supplementaries:jar
+> cdevtest use 58177 -60 52008 held=minecraft:apple face=up
+> cdevtest use 58177 -60 52008 held=minecraft:golden_apple face=up
+> cdevtest use 58177 -60 52008 held=minecraft:cookie face=up
+# berries
+> setblock 58180 -60 52008 supplementaries:jar
+> cdevtest use 58180 -60 52008 held=minecraft:sweet_berries face=up
+> cdevtest use 58180 -60 52008 held=vinery:red_grape face=up
+> cdevtest use 58180 -60 52008 held=minecraft:cookie face=up
+# dried_fruit
+> setblock 58183 -60 52008 supplementaries:jar
+> cdevtest use 58183 -60 52008 held=fruitsdelight:dried_persimmon face=up
+> cdevtest use 58183 -60 52008 held=neapolitan:dried_banana face=up
+> cdevtest use 58183 -60 52008 held=minecraft:cookie face=up
+count verb=use main=empty off=empty state="?supplementaries:jar >= 19
+count verb=use main=minecraft:cookie\*1 off=empty state="?supplementaries:jar == 8
+reject (\[cdevtest\] .*(done=0|error=)|Unknown (item|block|block type|entity)|Incorrect argument for command|Unknown or incomplete command|That position is not loaded|No player was found|No entity was found)
+
+## SQ-MJ-06 | Every cookie of the cookies family fills an empty jar to 12; a 13th stays in the hand
+@group A
+@commands one `supplementaries:jar` per cookie (26, the `cookies` list of jar_tags.js); `/cdevtest use` 13 times each
+@pass MJ-05: 312 clicks leave an empty hand (12 per cookie), 26 leave the cookie in the hand (the 13th of each)
+@fails a cookie missing from `#creativedelight:jar_family/cookies` / `#supplementaries:cookies` (jar_tags.js, an item_dict key); Supplementaries `[functional.jar]` capacity or jar_cookies
+@code kubejs/data/creativedelight/kubejs/creativedelight/jar_tags.js development/creativeCompat/src/main/java/com/SaintAlfonzo/creativecompat/mixin/SupplementariesJarTileMixin.java
+@jars creativecompat creativedelight
+@reviewed 2026-12-04
+@from MJ-05
+pace 0.15
+> gamerule doDaylightCycle false
+> time set noon
+> weather clear 1000000
+> forceload add 58192 52000 58223 52031
+sleep 2
+> fill 58192 -60 52000 58223 -50 52031 minecraft:air
+> fill 58192 -61 52000 58223 -61 52031 minecraft:grass_block
+# minecraft:cookie
+> setblock 58194 -60 52004 supplementaries:jar
+repeat 13
+> cdevtest use 58194 -60 52004 held=minecraft:cookie face=up
+end
+# farmersdelight:honey_cookie
+> setblock 58196 -60 52004 supplementaries:jar
+repeat 13
+> cdevtest use 58196 -60 52004 held=farmersdelight:honey_cookie face=up
+end
+# farmersdelight:sweet_berry_cookie
+> setblock 58198 -60 52004 supplementaries:jar
+repeat 13
+> cdevtest use 58198 -60 52004 held=farmersdelight:sweet_berry_cookie face=up
+end
+# farmersrespite:green_tea_cookie
+> setblock 58200 -60 52004 supplementaries:jar
+repeat 13
+> cdevtest use 58200 -60 52004 held=farmersrespite:green_tea_cookie face=up
+end
+# abnormals_delight:mulberry_cookie
+> setblock 58202 -60 52004 supplementaries:jar
+repeat 13
+> cdevtest use 58202 -60 52004 held=abnormals_delight:mulberry_cookie face=up
+end
+# abnormals_delight:cherry_cookie
+> setblock 58204 -60 52004 supplementaries:jar
+repeat 13
+> cdevtest use 58204 -60 52004 held=abnormals_delight:cherry_cookie face=up
+end
+# abnormals_delight:maple_cookie
+> setblock 58206 -60 52004 supplementaries:jar
+repeat 13
+> cdevtest use 58206 -60 52004 held=abnormals_delight:maple_cookie face=up
+end
+# fruitsdelight:bayberry_cookie
+> setblock 58208 -60 52004 supplementaries:jar
+repeat 13
+> cdevtest use 58208 -60 52004 held=fruitsdelight:bayberry_cookie face=up
+end
+# fruitsdelight:cranberry_cookie
+> setblock 58210 -60 52004 supplementaries:jar
+repeat 13
+> cdevtest use 58210 -60 52004 held=fruitsdelight:cranberry_cookie face=up
+end
+# fruitsdelight:lemon_cookie
+> setblock 58212 -60 52004 supplementaries:jar
+repeat 13
+> cdevtest use 58212 -60 52004 held=fruitsdelight:lemon_cookie face=up
+end
+# fruitsdelight:persimmon_cookie
+> setblock 58214 -60 52004 supplementaries:jar
+repeat 13
+> cdevtest use 58214 -60 52004 held=fruitsdelight:persimmon_cookie face=up
+end
+# goldenfood:golden_cookie
+> setblock 58216 -60 52004 supplementaries:jar
+repeat 13
+> cdevtest use 58216 -60 52004 held=goldenfood:golden_cookie face=up
+end
+# goldenfood:enchanted_golden_cookie
+> setblock 58218 -60 52004 supplementaries:jar
+repeat 13
+> cdevtest use 58218 -60 52004 held=goldenfood:enchanted_golden_cookie face=up
+end
+# endersdelight:uncanny_cookies
+> setblock 58194 -60 52008 supplementaries:jar
+repeat 13
+> cdevtest use 58194 -60 52008 held=endersdelight:uncanny_cookies face=up
+end
+# botania:mana_cookie
+> setblock 58196 -60 52008 supplementaries:jar
+repeat 13
+> cdevtest use 58196 -60 52008 held=botania:mana_cookie face=up
+end
+# create_confectionery:gingerbread_man
+> setblock 58198 -60 52008 supplementaries:jar
+repeat 13
+> cdevtest use 58198 -60 52008 held=create_confectionery:gingerbread_man face=up
+end
+# vintagedelight:oatmeal_cookie
+> setblock 58200 -60 52008 supplementaries:jar
+repeat 13
+> cdevtest use 58200 -60 52008 held=vintagedelight:oatmeal_cookie face=up
+end
+# miners_delight:bat_cookie
+> setblock 58202 -60 52008 supplementaries:jar
+repeat 13
+> cdevtest use 58202 -60 52008 held=miners_delight:bat_cookie face=up
+end
+# ends_delight:chorus_cookie
+> setblock 58204 -60 52008 supplementaries:jar
+repeat 13
+> cdevtest use 58204 -60 52008 held=ends_delight:chorus_cookie face=up
+end
+# hostiledelight:blazecookie
+> setblock 58206 -60 52008 supplementaries:jar
+repeat 13
+> cdevtest use 58206 -60 52008 held=hostiledelight:blazecookie face=up
+end
+# hostiledelight:ghastcookie
+> setblock 58208 -60 52008 supplementaries:jar
+repeat 13
+> cdevtest use 58208 -60 52008 held=hostiledelight:ghastcookie face=up
+end
+# hostiledelight:guardiancookie
+> setblock 58210 -60 52008 supplementaries:jar
+repeat 13
+> cdevtest use 58210 -60 52008 held=hostiledelight:guardiancookie face=up
+end
+# hostiledelight:magicbuttercookie
+> setblock 58212 -60 52008 supplementaries:jar
+repeat 13
+> cdevtest use 58212 -60 52008 held=hostiledelight:magicbuttercookie face=up
+end
+# hostiledelight:magmacookie
+> setblock 58214 -60 52008 supplementaries:jar
+repeat 13
+> cdevtest use 58214 -60 52008 held=hostiledelight:magmacookie face=up
+end
+# hostiledelight:mitecookie
+> setblock 58216 -60 52008 supplementaries:jar
+repeat 13
+> cdevtest use 58216 -60 52008 held=hostiledelight:mitecookie face=up
+end
+# hostiledelight:pearlcookie
+> setblock 58218 -60 52008 supplementaries:jar
+repeat 13
+> cdevtest use 58218 -60 52008 held=hostiledelight:pearlcookie face=up
+end
+pace 0.5
+count verb=use main=empty off=empty state="?supplementaries:jar >= 312
+count verb=use main=(?!empty)\S+\*1 off=empty state="?supplementaries:jar == 26
+reject (\[cdevtest\] .*(done=0|error=)|Unknown (item|block|block type|entity)|Incorrect argument for command|Unknown or incomplete command|That position is not loaded|No player was found|No entity was found)
+look a cookie that never leaves an empty hand is not jarable: name it from the use lines (its 13 lines all keep the cookie)
+
+## SQ-MJ-07 | Pump out: a jar of 12 honey bottles empties 3000 mB into a tank; a jar of soup gives a pump nothing
+@group A
+@commands bot online; two lines tank - pump - pipe - jar (the SQ-JFP-01b layout), creative motor 64 RPM, pumps facing the tank; jar A filled with 12 honey bottles, jar B with 12 bowls of corn soup; tickwarp 1200
+@pass MJ-16: tank A holds 3000 mB of a honey fluid and jar A is empty; MJ-18 (soup half): jar B still holds 12 and tank B gets nothing
+@fails Creative Compat `JarFluidPipes` (drain side, soft fluid -> Forge fluid map, filled at server start since 2026-11-29); the honey soft fluid's `equivalent_fluids`
+@code development/creativeCompat/src/main/java/com/SaintAlfonzo/creativecompat/compat/JarFluidPipes.java
+@jars creativecompat creativedelight
+@reviewed 2026-12-04
+@from MJ-16 MJ-18
+pace 0.5
+> gamerule doDaylightCycle false
+> time set noon
+> weather clear 1000000
+> forceload add 58224 52000 58255 52031
+sleep 2
+> fill 58224 -60 52000 58255 -50 52031 minecraft:air
+> fill 58224 -61 52000 58255 -61 52031 minecraft:grass_block
+> fill 58224 -61 52000 58255 -61 52031 minecraft:stone
+> pbot spawn mj07 58240.5 -60 52020.5 minecraft:overworld survival
+sleep 5
+# line A
+> setblock 58228 -60 52004 create:fluid_tank
+sleep 1
+> setblock 58231 -60 52004 supplementaries:jar
+repeat 12
+> cdevtest use 58231 -60 52004 held=minecraft:honey_bottle face=up
+end
+> execute if data block 58231 -60 52004 FluidHolder{Count:12} run say W5J MJ07AFULL
+expect \] W5J MJ07AFULL$
+> setblock 58230 -60 52004 create:fluid_pipe[east=true,west=true,north=false,south=false,up=false,down=false]
+> setblock 58229 -60 52004 create:mechanical_pump[facing=west]
+> setblock 58229 -59 52004 create:cogwheel[axis=x]
+> setblock 58228 -59 52004 create:creative_motor[facing=east]{ScrollValue:64}
+# line B
+> setblock 58228 -60 52010 create:fluid_tank
+sleep 1
+> setblock 58231 -60 52010 supplementaries:jar
+repeat 12
+> cdevtest use 58231 -60 52010 held=corn_delight:corn_soup face=up
+end
+> execute if data block 58231 -60 52010 FluidHolder{Count:12} run say W5J MJ07BFULL
+expect \] W5J MJ07BFULL$
+> setblock 58230 -60 52010 create:fluid_pipe[east=true,west=true,north=false,south=false,up=false,down=false]
+> setblock 58229 -60 52010 create:mechanical_pump[facing=west]
+> setblock 58229 -59 52010 create:cogwheel[axis=x]
+> setblock 58228 -59 52010 create:creative_motor[facing=east]{ScrollValue:64}
+sleep 2
+> cdevtest tickwarp 1200
+waitlog verb=tickwarp end=done 180
+> data get block 58228 -60 52004 TankContent
+> data get block 58231 -60 52004 FluidHolder
+> execute if data block 58228 -60 52004 TankContent{Amount:3000} run say W5J MJ16TANK3000
+expect \] W5J MJ16TANK3000$
+expect has the following block data: \{.*FluidName: "[a-z_]+:honey"
+> execute if data block 58231 -60 52010 FluidHolder{Count:12} run say W5J MJ18SOUPKEPT
+expect \] W5J MJ18SOUPKEPT$
+> data get block 58228 -60 52010 TankContent
+> setblock 58228 -59 52004 minecraft:air
+> setblock 58228 -59 52010 minecraft:air
+> pbot remove mj07
+reject (\[cdevtest\] .*(done=0|error=)|Unknown (item|block|block type|entity)|Incorrect argument for command|Unknown or incomplete command|That position is not loaded|No player was found|No entity was found)
+look jar A FluidHolder empty (count 0 or no fluid); tank B empty; tank A empty and jar A full: the pump faces the wrong way for this Create version (SQ-JFP-01b notes which facing fills), swap both pumps to facing=east and rerun
+
+## SQ-CP-05 | Can recipes: Canned Cactus Flesh, the five raw Veggies Delight cans with their salt and vinegar versions, Vintage cans
+@group A
+@commands `/cdevtest rdetail` of each can recipe, `/cdevtest reg item` of the Vintage cans
+@pass CP-03: cactus flesh 4 (plain), 3 + salt or bone broth, 3 + vinegar; CP-27: broccoli, sweet potato, turnip 5 / 3 + additive, cauliflower 2 / 1 + additive, zucchini 3 / 2 + additive; CP-31: 19 Vintage cans registered (the writeup says 16: the can list grew), kimchi fills Canned Kimchi (6, 5 + salt), pickle fills Canned Pickled Pickles
+@fails `tools/gen_can_types.py` output (`kubejs_startup/<mod>/can_types.js` in the Creative Delight jar) not rebuilt; the dict keys of the inputs
+@code development/creativeDelight/src/main/resources/kubejs_startup/delightful/can_types.js development/creativeDelight/src/main/resources/kubejs_startup/veggiesdelight/can_types.js development/creativeDelight/src/main/resources/kubejs_startup/vintagedelight/can_types.js kubejs/generation_scripts/food/can_types.json
+@jars creativedelight
+@reviewed 2026-12-04
+@from CP-03 CP-27 CP-31
+pace 0.4
+> cdevtest rdetail creativedelight:shapeless/canned_cactus_flesh
+expect verb=rdetail id=creativedelight:shapeless/canned_cactus_flesh serializer=\S+ result="?creativedelight:canned_cactus_flesh\*1 ingredients=(?=(?:\S*?delightful:cactus_flesh(?![a-z_])){4})(?!(?:\S*?delightful:cactus_flesh(?![a-z_])){5})
+> cdevtest rdetail creativedelight:shapeless/canned_cactus_flesh_salt
+expect verb=rdetail id=creativedelight:shapeless/canned_cactus_flesh_salt serializer=\S+ result="?creativedelight:canned_cactus_flesh\*1 ingredients=(?=(?:\S*?delightful:cactus_flesh(?![a-z_])){3})(?!(?:\S*?delightful:cactus_flesh(?![a-z_])){4})
+> cdevtest rdetail creativedelight:shapeless/canned_cactus_flesh_vinegar
+expect verb=rdetail id=creativedelight:shapeless/canned_cactus_flesh_vinegar serializer=\S+ result="?creativedelight:canned_cactus_flesh\*1 ingredients=(?=(?:\S*?delightful:cactus_flesh(?![a-z_])){3})(?!(?:\S*?delightful:cactus_flesh(?![a-z_])){4})
+> cdevtest rdetail creativedelight:shapeless/canned_broccoli
+expect verb=rdetail id=creativedelight:shapeless/canned_broccoli serializer=\S+ result="?creativedelight:canned_broccoli\*1 ingredients=(?=(?:\S*?veggiesdelight:broccoli(?![a-z_])){5})(?!(?:\S*?veggiesdelight:broccoli(?![a-z_])){6})
+> cdevtest rdetail creativedelight:shapeless/canned_broccoli_salt
+expect verb=rdetail id=creativedelight:shapeless/canned_broccoli_salt serializer=\S+ result="?creativedelight:canned_broccoli\*1 ingredients=(?=(?:\S*?veggiesdelight:broccoli(?![a-z_])){3})(?!(?:\S*?veggiesdelight:broccoli(?![a-z_])){4})
+> cdevtest rdetail creativedelight:shapeless/canned_broccoli_vinegar
+expect verb=rdetail id=creativedelight:shapeless/canned_broccoli_vinegar serializer=\S+ result="?creativedelight:canned_broccoli\*1 ingredients=(?=(?:\S*?veggiesdelight:broccoli(?![a-z_])){3})(?!(?:\S*?veggiesdelight:broccoli(?![a-z_])){4})
+> cdevtest rdetail creativedelight:shapeless/canned_sweet_potato
+expect verb=rdetail id=creativedelight:shapeless/canned_sweet_potato serializer=\S+ result="?creativedelight:canned_sweet_potato\*1 ingredients=(?=(?:\S*?veggiesdelight:sweet_potato(?![a-z_])){5})(?!(?:\S*?veggiesdelight:sweet_potato(?![a-z_])){6})
+> cdevtest rdetail creativedelight:shapeless/canned_sweet_potato_salt
+expect verb=rdetail id=creativedelight:shapeless/canned_sweet_potato_salt serializer=\S+ result="?creativedelight:canned_sweet_potato\*1 ingredients=(?=(?:\S*?veggiesdelight:sweet_potato(?![a-z_])){3})(?!(?:\S*?veggiesdelight:sweet_potato(?![a-z_])){4})
+> cdevtest rdetail creativedelight:shapeless/canned_sweet_potato_vinegar
+expect verb=rdetail id=creativedelight:shapeless/canned_sweet_potato_vinegar serializer=\S+ result="?creativedelight:canned_sweet_potato\*1 ingredients=(?=(?:\S*?veggiesdelight:sweet_potato(?![a-z_])){3})(?!(?:\S*?veggiesdelight:sweet_potato(?![a-z_])){4})
+> cdevtest rdetail creativedelight:shapeless/canned_turnip
+expect verb=rdetail id=creativedelight:shapeless/canned_turnip serializer=\S+ result="?creativedelight:canned_turnip\*1 ingredients=(?=(?:\S*?veggiesdelight:turnip(?![a-z_])){5})(?!(?:\S*?veggiesdelight:turnip(?![a-z_])){6})
+> cdevtest rdetail creativedelight:shapeless/canned_turnip_salt
+expect verb=rdetail id=creativedelight:shapeless/canned_turnip_salt serializer=\S+ result="?creativedelight:canned_turnip\*1 ingredients=(?=(?:\S*?veggiesdelight:turnip(?![a-z_])){3})(?!(?:\S*?veggiesdelight:turnip(?![a-z_])){4})
+> cdevtest rdetail creativedelight:shapeless/canned_turnip_vinegar
+expect verb=rdetail id=creativedelight:shapeless/canned_turnip_vinegar serializer=\S+ result="?creativedelight:canned_turnip\*1 ingredients=(?=(?:\S*?veggiesdelight:turnip(?![a-z_])){3})(?!(?:\S*?veggiesdelight:turnip(?![a-z_])){4})
+> cdevtest rdetail creativedelight:shapeless/canned_cauliflower
+expect verb=rdetail id=creativedelight:shapeless/canned_cauliflower serializer=\S+ result="?creativedelight:canned_cauliflower\*1 ingredients=(?=(?:\S*?veggiesdelight:cauliflower(?![a-z_])){2})(?!(?:\S*?veggiesdelight:cauliflower(?![a-z_])){3})
+> cdevtest rdetail creativedelight:shapeless/canned_cauliflower_salt
+expect verb=rdetail id=creativedelight:shapeless/canned_cauliflower_salt serializer=\S+ result="?creativedelight:canned_cauliflower\*1 ingredients=(?=(?:\S*?veggiesdelight:cauliflower(?![a-z_])){1})(?!(?:\S*?veggiesdelight:cauliflower(?![a-z_])){2})
+> cdevtest rdetail creativedelight:shapeless/canned_cauliflower_vinegar
+expect verb=rdetail id=creativedelight:shapeless/canned_cauliflower_vinegar serializer=\S+ result="?creativedelight:canned_cauliflower\*1 ingredients=(?=(?:\S*?veggiesdelight:cauliflower(?![a-z_])){1})(?!(?:\S*?veggiesdelight:cauliflower(?![a-z_])){2})
+> cdevtest rdetail creativedelight:shapeless/canned_zucchini
+expect verb=rdetail id=creativedelight:shapeless/canned_zucchini serializer=\S+ result="?creativedelight:canned_zucchini\*1 ingredients=(?=(?:\S*?veggiesdelight:zucchini(?![a-z_])){3})(?!(?:\S*?veggiesdelight:zucchini(?![a-z_])){4})
+> cdevtest rdetail creativedelight:shapeless/canned_zucchini_salt
+expect verb=rdetail id=creativedelight:shapeless/canned_zucchini_salt serializer=\S+ result="?creativedelight:canned_zucchini\*1 ingredients=(?=(?:\S*?veggiesdelight:zucchini(?![a-z_])){2})(?!(?:\S*?veggiesdelight:zucchini(?![a-z_])){3})
+> cdevtest rdetail creativedelight:shapeless/canned_zucchini_vinegar
+expect verb=rdetail id=creativedelight:shapeless/canned_zucchini_vinegar serializer=\S+ result="?creativedelight:canned_zucchini\*1 ingredients=(?=(?:\S*?veggiesdelight:zucchini(?![a-z_])){2})(?!(?:\S*?veggiesdelight:zucchini(?![a-z_])){3})
+> cdevtest rdetail creativedelight:shapeless/canned_cactus_flesh_salt
+expect verb=rdetail id=creativedelight:shapeless/canned_cactus_flesh_salt .*ingredients=\S*farmersdelight:bone_broth
+# CP-31
+> cdevtest reg item ^creativedelight:canned_(cheese_pasta|cheese_pizza|cheese_slice|cucumber|cucumber_salad|ghost_pepper|ghostly_chili|kimchi|meat_pizza|oatmeal|oatmeal_cookie|pad_thai|pickle_soup|pickled_beetroot|pickled_onion|pickled_pepper|pickled_pickles|roasted_peanut|surstromming)$
+expect verb=reg kind=item regex=\S+ n=19\b
+> cdevtest rdetail creativedelight:shapeless/canned_kimchi
+expect verb=rdetail id=creativedelight:shapeless/canned_kimchi serializer=\S+ result="?creativedelight:canned_kimchi\*1 ingredients=(?=(?:\S*?vintagedelight:kimchi(?![a-z_])){6})
+> cdevtest rdetail creativedelight:shapeless/canned_kimchi_salt
+expect verb=rdetail id=creativedelight:shapeless/canned_kimchi_salt serializer=\S+ result="?creativedelight:canned_kimchi\*1
+> cdevtest makes creativedelight:canned_pickled_pickles
+expect verb=makes id=\S+ result=creativedelight:canned_pickled_pickles\*1
+> cdevtest rdetail creativedelight:shapeless/canned_pickled_pickles
+expect verb=rdetail id=creativedelight:shapeless/canned_pickled_pickles .*ingredients=\S*vintagedelight:pickle
+reject (\[cdevtest\] .*(done=0|error=)|Unknown (item|block|block type|entity)|Incorrect argument for command|Unknown or incomplete command|That position is not loaded|No player was found|No entity was found)
+look CP-31 salted cod and salmon: both are removed items now (`vintage_items.js` removedItems), so the Canned Fish / Canned Cooked Salmon half is moot (owner question in the S2 report)
+
+## SQ-CP-06 | Hazard cans: a Canned Pufferfishs serving gives hunger, poison and nausea once; a Canned Tough Jerky serving hunger
+@group A
+@commands `/cdevtest rdetail` of the pufferfish can; a fresh bot eats one serving of each can; `/cdevtest player` and the stack's `CanServings`
+@pass CP-10: the can takes 8 pufferfish; after one pufferfish serving the bot has minecraft:hunger, minecraft:poison and minecraft:nausea and CanServings drops by exactly one; after one tough jerky (`canned_goods:canned_rotten_flesh`) serving minecraft:hunger
+@fails Canned Goods' own effect code with the pack's `CanServings` (finishServing, effects applied twice); `minecraft/can_types.js` hazard rows
+@code development/creativeDelight/src/main/java/com/SaintAlfonzo/creativedelight/food/CanServings.java development/creativeDelight/src/main/resources/kubejs_startup/minecraft/can_types.js
+@jars creativedelight
+@reviewed 2026-12-04
+@from CP-10
+pace 0.5
+> gamerule naturalRegeneration false
+> gamerule doDaylightCycle false
+> time set noon
+> weather clear 1000000
+> forceload add 58256 52000 58287 52031
+sleep 2
+> fill 58256 -60 52000 58287 -50 52031 minecraft:air
+> fill 58256 -61 52000 58287 -61 52031 minecraft:grass_block
+> cdevtest makes canned_goods:canned_pufferfishs
+expect verb=makes id=\S+ result=canned_goods:canned_pufferfishs\*1
+> pbot spawn cp06 58262.5 -60 52006.5 minecraft:overworld survival
+sleep 5
+> clear cp06
+> effect clear cp06
+> pbot pickup cp06 off
+> pbot hunger cp06 6
+> item replace entity cp06 hotbar.0 with canned_goods:canned_pufferfishs
+> pbot inv cp06 select 0
+> data get entity cp06 Inventory[{Slot:0b}].tag
+> pbot eat cp06 main
+waitlog verb=pbot\.useitem bot=cp06 end=finish 30
+> cdevtest player cp06
+expect verb=player name=cp06 .*effects=\S*minecraft:hunger
+expect verb=player name=cp06 .*effects=\S*minecraft:poison
+expect verb=player name=cp06 .*effects=\S*minecraft:nausea
+> data get entity cp06 Inventory[{Slot:0b}].tag.CanServings
+> effect clear cp06
+> pbot hunger cp06 6
+> item replace entity cp06 hotbar.1 with canned_goods:canned_rotten_flesh
+> pbot inv cp06 select 1
+> pbot eat cp06 main
+waitlog verb=pbot\.useitem bot=cp06 end=finish item=canned_goods:canned_rotten_flesh 30
+> cdevtest player cp06
+waitlog verb=player name=cp06 .*effects=\S*minecraft:hunger 10
+> data get entity cp06 Inventory[{Slot:1b}].tag.CanServings
+> pbot remove cp06
+reject (\[cdevtest\] .*(done=0|error=)|Unknown (item|block|block type|entity)|Incorrect argument for command|Unknown or incomplete command|That position is not loaded|No player was found|No entity was found)
+look the first CanServings read is one below the stack's starting count (4 for the pufferfish can; no tag = full); effect amplifiers as one serving (poison and hunger not doubled)
+
+## SQ-LGM-15 | Hearty Lunch gives Regeneration 5 s and Nourishment 3 min
+@group A
+@commands `/cdevtest food largemeals:hearty_lunch`; a fresh bot eats one; `/cdevtest player`
+@pass LGM-15: the food line lists minecraft:regeneration for 100 ticks and farmersdelight:nourishment for 3600; the bot has both after eating
+@fails Large Meals member food properties (member `largemeals`), the pack's food overrides
+@code development/creativeDelight/members
+@jars creativedelight
+@reviewed 2026-12-04
+@from LGM-15
+pace 0.5
+> gamerule naturalRegeneration false
+> gamerule doDaylightCycle false
+> time set noon
+> weather clear 1000000
+> forceload add 58288 52000 58319 52031
+sleep 2
+> fill 58288 -60 52000 58319 -50 52031 minecraft:air
+> fill 58288 -61 52000 58319 -61 52031 minecraft:grass_block
+> cdevtest food largemeals:hearty_lunch
+expect verb=food item=largemeals:hearty_lunch\S* food=true .*effects=\S*minecraft:regeneration:\d+:100:
+expect verb=food item=largemeals:hearty_lunch\S* food=true .*effects=\S*farmersdelight:nourishment:\d+:3600:
+> pbot spawn lgm15 58294.5 -60 52006.5 minecraft:overworld survival
+sleep 5
+> clear lgm15
+> effect clear lgm15
+> pbot hunger lgm15 4
+> item replace entity lgm15 hotbar.0 with largemeals:hearty_lunch
+> pbot inv lgm15 select 0
+> pbot eat lgm15 main
+waitlog verb=pbot\.useitem bot=lgm15 end=finish 30
+> cdevtest player lgm15
+expect verb=player name=lgm15 .*effects=\S*minecraft:regeneration
+expect verb=player name=lgm15 .*effects=\S*farmersdelight:nourishment:\d+:3[0-6]\d\d
+> pbot remove lgm15
+reject (\[cdevtest\] .*(done=0|error=)|Unknown (item|block|block type|entity)|Incorrect argument for command|Unknown or incomplete command|That position is not loaded|No player was found|No entity was found)
+look the Spice of Life complexity half of LGM-15 is gone with the diversity system (Raspberry Pie, hearty_lunch 2.95): owner question in the S2 report
+
+## SQ-LGM-16 | The 13 Large Meals dishes of Display Delight place by sneak-use and break back to the dish
+@group A
+@commands a sneaking bot holds each dish and uses the stone under it (as SQ-CDNS-11); `/cdevtest state`; `/cdevtest break` of each placed block
+@pass LGM-20: each of the 13 places `creativedelight:placed_<dish>` and its break drops `largemeals:<dish>`
+@fails Display Delight member placement (`displaydelight_dishes.json`, the `lm_` prefix brought in by `port_resources.py`), the placed block's loot table
+@code development/creativeDelight/members
+@jars creativedelight
+@reviewed 2026-12-04
+@from LGM-20
+pace 0.5
+> gamerule doDaylightCycle false
+> time set noon
+> weather clear 1000000
+> forceload add 58320 52000 58351 52031
+sleep 2
+> fill 58320 -60 52000 58351 -50 52031 minecraft:air
+> fill 58320 -61 52000 58351 -61 52031 minecraft:grass_block
+> fill 58320 -61 52000 58351 -61 52031 minecraft:stone
+> pbot spawn lgm16 58322.5 -60 52012.5 minecraft:overworld survival
+sleep 5
+> clear lgm16
+> effect clear lgm16
+> pbot pickup lgm16 off
+> pbot sneak lgm16 on
+# chicken_curry
+> tp lgm16 58322.5 -60 52008.5
+> pbot hold lgm16 largemeals:chicken_curry
+> pbot use lgm16 58322 -61 52006 up
+sleep 1
+> cdevtest state 58322 -60 52006
+expect verb=state pos=58322,-60,52006 state="?creativedelight:placed_chicken_curry\b
+> cdevtest break 58322 -60 52006
+expect verb=break drops=\S*largemeals:chicken_curry:1
+# cod_deluxe
+> tp lgm16 58324.5 -60 52008.5
+> pbot hold lgm16 largemeals:cod_deluxe
+> pbot use lgm16 58324 -61 52006 up
+sleep 1
+> cdevtest state 58324 -60 52006
+expect verb=state pos=58324,-60,52006 state="?creativedelight:placed_cod_deluxe\b
+> cdevtest break 58324 -60 52006
+expect verb=break drops=\S*largemeals:cod_deluxe:1
+# hearty_lunch
+> tp lgm16 58326.5 -60 52008.5
+> pbot hold lgm16 largemeals:hearty_lunch
+> pbot use lgm16 58326 -61 52006 up
+sleep 1
+> cdevtest state 58326 -60 52006
+expect verb=state pos=58326,-60,52006 state="?creativedelight:placed_hearty_lunch\b
+> cdevtest break 58326 -60 52006
+expect verb=break drops=\S*largemeals:hearty_lunch:1
+# mushroom_pot_pie
+> tp lgm16 58328.5 -60 52008.5
+> pbot hold lgm16 largemeals:mushroom_pot_pie
+> pbot use lgm16 58328 -61 52006 up
+sleep 1
+> cdevtest state 58328 -60 52006
+expect verb=state pos=58328,-60,52006 state="?creativedelight:placed_mushroom_pot_pie\b
+> cdevtest break 58328 -60 52006
+expect verb=break drops=\S*largemeals:mushroom_pot_pie:1
+# omurice
+> tp lgm16 58330.5 -60 52008.5
+> pbot hold lgm16 largemeals:omurice
+> pbot use lgm16 58330 -61 52006 up
+sleep 1
+> cdevtest state 58330 -60 52006
+expect verb=state pos=58330,-60,52006 state="?creativedelight:placed_omurice\b
+> cdevtest break 58330 -60 52006
+expect verb=break drops=\S*largemeals:omurice:1
+# pasta_with_mushroom_sauce
+> tp lgm16 58332.5 -60 52008.5
+> pbot hold lgm16 largemeals:pasta_with_mushroom_sauce
+> pbot use lgm16 58332 -61 52006 up
+sleep 1
+> cdevtest state 58332 -60 52006
+expect verb=state pos=58332,-60,52006 state="?creativedelight:placed_pasta_with_mushroom_sauce\b
+> cdevtest break 58332 -60 52006
+expect verb=break drops=\S*largemeals:pasta_with_mushroom_sauce:1
+# potato_soup
+> tp lgm16 58334.5 -60 52008.5
+> pbot hold lgm16 largemeals:potato_soup
+> pbot use lgm16 58334 -61 52006 up
+sleep 1
+> cdevtest state 58334 -60 52006
+expect verb=state pos=58334,-60,52006 state="?creativedelight:placed_potato_soup\b
+> cdevtest break 58334 -60 52006
+expect verb=break drops=\S*largemeals:potato_soup:1
+# pufferfish_broth
+> tp lgm16 58336.5 -60 52008.5
+> pbot hold lgm16 largemeals:pufferfish_broth
+> pbot use lgm16 58336 -61 52006 up
+sleep 1
+> cdevtest state 58336 -60 52006
+expect verb=state pos=58336,-60,52006 state="?creativedelight:placed_pufferfish_broth\b
+> cdevtest break 58336 -60 52006
+expect verb=break drops=\S*largemeals:pufferfish_broth:1
+# red_soup
+> tp lgm16 58338.5 -60 52008.5
+> pbot hold lgm16 largemeals:red_soup
+> pbot use lgm16 58338 -61 52006 up
+sleep 1
+> cdevtest state 58338 -60 52006
+expect verb=state pos=58338,-60,52006 state="?creativedelight:placed_red_soup\b
+> cdevtest break 58338 -60 52006
+expect verb=break drops=\S*largemeals:red_soup:1
+# rice_pudding
+> tp lgm16 58340.5 -60 52008.5
+> pbot hold lgm16 largemeals:rice_pudding
+> pbot use lgm16 58340 -61 52006 up
+sleep 1
+> cdevtest state 58340 -60 52006
+expect verb=state pos=58340,-60,52006 state="?creativedelight:placed_rice_pudding\b
+> cdevtest break 58340 -60 52006
+expect verb=break drops=\S*largemeals:rice_pudding:1
+# roasted_mutton_rack
+> tp lgm16 58342.5 -60 52008.5
+> pbot hold lgm16 largemeals:roasted_mutton_rack
+> pbot use lgm16 58342 -61 52006 up
+sleep 1
+> cdevtest state 58342 -60 52006
+expect verb=state pos=58342,-60,52006 state="?creativedelight:placed_roasted_mutton_rack\b
+> cdevtest break 58342 -60 52006
+expect verb=break drops=\S*largemeals:roasted_mutton_rack:1
+# sweet_berry_custard
+> tp lgm16 58344.5 -60 52008.5
+> pbot hold lgm16 largemeals:sweet_berry_custard
+> pbot use lgm16 58344 -61 52006 up
+sleep 1
+> cdevtest state 58344 -60 52006
+expect verb=state pos=58344,-60,52006 state="?creativedelight:placed_sweet_berry_custard\b
+> cdevtest break 58344 -60 52006
+expect verb=break drops=\S*largemeals:sweet_berry_custard:1
+# tomato_egg_soup
+> tp lgm16 58346.5 -60 52008.5
+> pbot hold lgm16 largemeals:tomato_egg_soup
+> pbot use lgm16 58346 -61 52006 up
+sleep 1
+> cdevtest state 58346 -60 52006
+expect verb=state pos=58346,-60,52006 state="?creativedelight:placed_tomato_egg_soup\b
+> cdevtest break 58346 -60 52006
+expect verb=break drops=\S*largemeals:tomato_egg_soup:1
+> pbot sneak lgm16 off
+> pbot remove lgm16
+reject (\[cdevtest\] .*(done=0|error=)|Unknown (item|block|block type|entity)|Incorrect argument for command|Unknown or incomplete command|That position is not loaded|No player was found|No entity was found)
+look a dish that places but drops nothing on a break: Display Delight may hand it back on an empty-hand use instead; try `pbot use` with an empty hand before calling it a FAIL
+
+## SQ-PO-03 | Lingerification of splash Resistance on the IE Refinery; Create lava vision mixing
+@group A
+@commands the `zsa` probe (`tools/scratch_query/cc_seqasm_probe.js`): `/zsa refine creativecommon:resistance` and the swiftness control; `/cdevtest rdetail` of the Create lava vision mixing
+@pass PO-17 (splash half): the refinery finds `creativebrewing:lingerification/creativecommon_resistance_from_splash` and its output is `create:potion` {Bottle:"LINGERING",Potion:"creativecommon:resistance"}; the boot logs the generated list; PO-16 (Create half): `creativebrewing:createmixing/lava_vision_mixing` takes a bone serpent tooth and 1000 mB lava and gives 1000 mB `create:potion`
+@fails `Lingerification` generator (`creativeengineering:lingerification_list`), Engineering `FluidTagInputMixin`; the regular half needs the probe to try a REGULAR input as well (zsa tries SPLASH only)
+@code development/creativeBrewing/src/main/java/com/SaintAlfonzo/creativebrewing/fluidbrewing/Lingerification.java tools/scratch_query/cc_seqasm_probe.js kubejs/data/creativebrewing/kubejs/alexsmobs/lava_vision.js
+@jars creativebrewing creativeengineering
+@reviewed 2026-12-04
+@from PO-17 PO-16
+pace 0.5
+bootexpect Lingerification: generated [1-9]\d* refinery recipes
+> zsa refine creativecommon:resistance
+waitlog \[zsa\] done 20
+expect \[zsa\] refine creativecommon:resistance splash \+ \S+ -> creativebrewing:lingerification/creativecommon_resistance_from_splash -> create:potion \{Bottle:"LINGERING",Potion:"creativecommon:resistance"\}
+> zsa refine minecraft:swiftness
+waitlog \[zsa\] refine minecraft:swiftness 20
+expect \[zsa\] refine minecraft:swiftness splash \+ \S+ -> creativebrewing:lingerification/minecraft_swiftness_from_splash
+# PO-16 Create half: heated basin, 1000 mB lava + bone serpent tooth -> 1000 mB Lava Vision
+> cdevtest rdetail creativebrewing:createmixing/lava_vision_mixing
+expect verb=rdetail id=creativebrewing:createmixing/lava_vision_mixing serializer=create:mixing result=\S+ ingredients=alexsmobs:bone_serpent_tooth
+expect verb=rdetail id=creativebrewing:createmixing/lava_vision_mixing part=fluids value=in:\S*minecraft:lava\S*@1000mB,out:create:potion@1000mB
+reject \[zsa\] (error|refine: no dragon breath)
+reject (\[cdevtest\] .*(done=0|error=)|Unknown (item|block|block type|entity)|Incorrect argument for command|Unknown or incomplete command|That position is not loaded|No player was found|No entity was found)
+
+## SQ-PO-04 | A full splash potion bundle in an Item Drain gives 750 mB splash potion fluid and 3 glass bottles
+@group A
+@commands `create:item_drain`; the fake player uses it holding `potionbundles:splash_potion_bundle` (Swiftness, 3 uses); tickwarp 100; `/cdevtest tank`, `/data get block`, `/cdevtest items`
+@pass PO-22: the drain tank holds `create:potion` 750 mB with Bottle SPLASH; 3 glass bottles come back; the bundle is gone
+@fails Creative Brewing `PotionFluidHandlerMixin` (bundle uses x 250 mB, bottle type), Create's drain route for a non-PotionItem
+@code development/creativeBrewing/src/main/java/com/SaintAlfonzo/creativebrewing/mixin/create/PotionFluidHandlerMixin.java
+@jars creativebrewing
+@reviewed 2026-12-04
+@from PO-22
+pace 0.5
+> gamerule doDaylightCycle false
+> time set noon
+> weather clear 1000000
+> forceload add 58352 52000 58383 52031
+sleep 2
+> fill 58352 -60 52000 58383 -50 52031 minecraft:air
+> fill 58352 -61 52000 58383 -61 52031 minecraft:grass_block
+> setblock 58358 -60 52006 create:item_drain
+sleep 1
+> cdevtest use 58358 -60 52006 held=potionbundles:splash_potion_bundle{Potion:'minecraft:swiftness',Uses:3} face=up stand=58358,-60,52009
+expect verb=use main=(empty|minecraft:glass_bottle\*3)
+> cdevtest tickwarp 100
+waitlog verb=tickwarp end=done 60
+> cdevtest tank 58358 -60 52006
+expect verb=tank .*fluids=0:create:potion\*750/
+> data get block 58358 -60 52006
+expect has the following block data: .*Bottle: "SPLASH"
+> cdevtest items 58358 -60 52006 3 keep
+reject verb=items .*potionbundles:splash_potion_bundle
+reject (\[cdevtest\] .*(done=0|error=)|Unknown (item|block|block type|entity)|Incorrect argument for command|Unknown or incomplete command|That position is not loaded|No player was found|No entity was found)
+look 3 glass bottles: in the drain's HeldItem (Count: 3b) or among the items line; a `TEMP diagnostic` INFO line from the mixin is expected (F4) until it is deleted
+
+## SQ-PO-05 | IE Mixer on create:potion: regular, splash parity, container conversions, thick base, lava vision
+@group A
+@commands a probe lookup of IE `MixerRecipe.findRecipe(level, FluidStack, items)` like `/zsa bottle` and `/zsa refine` (cc_seqasm_probe.js) for each case; the Create half of PO-16 runs in SQ-PO-03
+@pass PO-12: 1500 mB awkward + iron block -> 1500 mB Resistance; PO-13: splash Resistance + redstone -> long splash Resistance; PO-14: regular + gunpowder -> splash, 1000 mB splash + dragon's breath item -> 1000 mB lingering; PO-15: thick + golden apple -> Health Boost; PO-16: 1500 mB lava + bone serpent tooth -> Lava Vision, Create 1000 mB lava + tooth heated -> Lava Vision
+@fails Creative Brewing `PotionRecipeGeneratorsMixin` (IE Mixer on create:potion, +N splash/lingering), `PotionHelperMixin` (thick / mundane skips); `kubejs/data/creativebrewing/kubejs/alexsmobs/lava_vision.js`
+@code development/creativeBrewing/src/main/java/com/SaintAlfonzo/creativebrewing/mixin/immersiveengineering/PotionRecipeGeneratorsMixin.java development/creativeBrewing/src/main/java/com/SaintAlfonzo/creativebrewing/mixin/immersiveengineering/PotionHelperMixin.java
+@jars creativecommon creativebrewing
+@reviewed 2026-12-04
+@from PO-12 PO-13 PO-14 PO-15 PO-16
+@draft IE's generated mixer potion recipes live in IE's own cached list, not the recipe manager (`/cdevtest rdetail` cannot see them) and the Mixer multiblock cannot be built by command; needs a `/zsa mix POTION BOTTLE ITEM AMOUNT` verb in tools/scratch_query/cc_seqasm_probe.js (IE MixerRecipe.findRecipe), which this row writer may not add
+

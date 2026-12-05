@@ -1,0 +1,123 @@
+# Run r1205 (row writer S2, fork G1; plan_serious_fixes.md step R, 2026-12-04): client rows for alcohol.md Tipsy tests
+# that had no batch row (camera spin and drift, signs sobering up, /msg scramble on and off). Client from
+# run_captures.py serve, single-player capture world (void, platforms near y 100). Rows take their own area:
+# x 50000 + 32 n, z 52512. perf/runs/r1205w/S2_map.csv maps test ids to rows.
+
+@@section 1
+@@title S2 alcohol client rows: Tipsy camera, signs, /msg scramble (r1205)
+@@date 2026-12-04
+@@reviewed 2026-12-04
+@@jars creativebrewing creativecommon creativedevtools
+@@sources feature_writeup/alcohol.md
+@@code development/creativeBrewing/members/brewin/src/main
+
+## CQ-AL-11 | Tipsy: the view spins from Tipsy I and spins and drifts harder at Tipsy V
+@group client
+@commands standing still on a platform facing a striped wall: shots 7 ticks apart at Tipsy I and at Tipsy VI (amplifier 5), and a sober pair
+@pass LOOK: the sober pair is identical; each Tipsy pair differs (the view turned and slid) while `player_pos` stays the same; the Tipsy VI pair differs more than the Tipsy I pair. The Distortion Effects 0 half (no spin, no drift) is a hand check: the option is in options.txt, not a row step
+@fails spin: the port's Tipsy camera code; drift: `TipsyCameraDriftMixin` (alcohol.md 10.4); same frames at Tipsy = the client effect hook or a Distortion Effects setting below 1 in the capture game dir
+@jars creativebrewing
+@code development/creativeBrewing/members/brewin/src/main/java/umpaz/brewinandchewin/common/mixin/client
+@sources feature_writeup/alcohol.md
+@reviewed 2026-12-04
+@from AL-21 AL-72
+do {"macro": "clean_shot"}
+> forceload add 50000 52512 50031 52543
+> fill 50000 99 52512 50015 99 52527 minecraft:stone
+> fill 50000 100 52512 50015 106 52527 minecraft:air
+> fill 50002 100 52522 50012 105 52522 minecraft:white_wool
+> fill 50004 100 52522 50004 105 52522 minecraft:black_wool
+> fill 50008 100 52522 50008 105 52522 minecraft:black_wool
+> fill 50002 102 52522 50012 102 52522 minecraft:red_wool
+do {"look": {"from": "50007.5 100 52516.5", "yaw": 0, "pitch": 0}}
+do {"fly": false}
+do {"wait": "chunks"}
+do {"wait": 20}
+shot tipsy_sober_a
+do {"wait": 7}
+shot tipsy_sober_b
+> effect give @s brewinandchewin:tipsy 60 0
+do {"wait": 40}
+do {"player_pos": true}
+shot tipsy1_a
+do {"wait": 7}
+shot tipsy1_b
+do {"player_pos": true}
+> effect give @s brewinandchewin:tipsy 60 5
+do {"wait": 40}
+shot tipsy6_a
+do {"wait": 7}
+shot tipsy6_b
+do {"player_pos": true}
+look AL-21 / AL-72: sober pair identical; tipsy1 pair differs a little, tipsy6 pair clearly (turned and slid); the player_pos reads agree
+> effect clear @s
+> fill 50000 99 52512 50015 106 52527 minecraft:air
+> forceload remove 50000 52512 50031 52543
+do {"macro": "clean_shot_end"}
+
+## CQ-AL-12 | Tipsy: a scrambled sign reads normally again the moment Tipsy drops below the sign threshold
+@group client
+@commands a sign in front of the player; shots at Tipsy IV (scrambled), Tipsy III (below the default threshold 3), and after `effect clear`
+@pass LOOK: the sign is scrambled only in the Tipsy IV shot; the Tipsy III and cleared shots read "Hello tipsy" / "world" at once (no wait)
+@fails `TipsySignRendererMixin` and the client setting `levelSignScramble` (default 3 = Tipsy IV); a sign still scrambled after the effect drops = a cached render
+@jars creativebrewing
+@code development/creativeBrewing/members/brewin/src/main/java/umpaz/brewinandchewin/common/mixin/client development/creativeBrewing/members/brewin/src/main/java/umpaz/brewinandchewin/client/utility/BnCClientTextUtils.java
+@sources feature_writeup/alcohol.md
+@reviewed 2026-12-04
+@from AL-46
+do {"macro": "clean_shot"}
+> forceload add 50032 52512 50063 52543
+> fill 50032 99 52512 50047 99 52527 minecraft:stone
+> fill 50032 100 52512 50047 104 52527 minecraft:air
+> setblock 50037 101 52518 minecraft:oak_sign[rotation=8]{Text1:'{"text":"Hello tipsy"}',Text2:'{"text":"world"}'}
+do {"look": {"from": "50037 101.62 52514", "at": "50037 101 52518"}}
+do {"wait": "chunks"}
+> effect give @s brewinandchewin:tipsy 60 3
+do {"wait": 20}
+shot sign_tipsy4
+> effect clear @s
+> effect give @s brewinandchewin:tipsy 60 2
+do {"wait": 5}
+shot sign_tipsy3
+> effect clear @s
+do {"wait": 5}
+shot sign_sober
+look AL-46: sign_tipsy4 scrambled; sign_tipsy3 and sign_sober read "Hello tipsy" / "world"
+> fill 50032 99 52512 50047 104 52527 minecraft:air
+> forceload remove 50032 52512 50063 52543
+do {"macro": "clean_shot_end"}
+
+## CQ-AL-13 | /msg from a Tipsy IV sender reaches the client scrambled; with scrambleChat = false it reads as sent
+@group client
+@commands a perfBot `tsy` with Tipsy IV sends `/msg` to the client player (execute as the bot); a chat shot; the client's `scrambleChat` set false (Common's watcher reloads Brewin's client file), the same `/msg` again; set back to true
+@pass LOOK: the first message is scrambled on screen, the second reads "Hello tipsy world one two three"; both reload lines are in the client log
+@fails server half: `MsgCommandMixin` (level and seed per target); client half: `BnCClientPacketHandler`, `BnCClientTextUtils`, client setting `scrambleChat`; no reload line = the client config watcher on `brewinandchewin-client.toml` (shell steps run in the client game dir); AL-47 (two receivers) needs a second client
+@jars creativebrewing creativecommon creativedevtools
+@code development/creativeBrewing/members/brewin/src/main/java/umpaz/brewinandchewin/common/mixin/MsgCommandMixin.java development/creativeBrewing/members/brewin/src/main/java/umpaz/brewinandchewin/client/network/BnCClientPacketHandler.java development/creativeBrewing/members/brewin/src/main/java/umpaz/brewinandchewin/client/utility/BnCClientTextUtils.java
+@sources feature_writeup/alcohol.md
+@reviewed 2026-12-04
+@from AL-25 AL-23
+do {"macro": "clean_shot"}
+> forceload add 50064 52512 50095 52543
+> fill 50064 99 52512 50079 99 52527 minecraft:stone
+> fill 50064 100 52512 50079 104 52527 minecraft:air
+do {"look": {"from": "50068.5 100 52516.5", "yaw": 0, "pitch": 0}}
+do {"wait": "chunks"}
+> pbot spawn tsy 50074.5 100 52516.5 minecraft:overworld survival
+do {"wait": 100}
+> effect give tsy brewinandchewin:tipsy 120 3
+> execute as tsy run msg @a[name=!tsy,limit=1] Hello tipsy world one two three
+do {"wait": 10}
+shot msg_scrambled
+shell python3 "$INST/tools/scratch_query/qrun.py" toml config/brewinandchewin-client.toml - scrambleChat false
+waitlog \[creativecommon\] brewinandchewin-client\.toml reloaded 40
+> execute as tsy run msg @a[name=!tsy,limit=1] Hello tipsy world one two three
+do {"wait": 10}
+shot msg_plain
+shell python3 "$INST/tools/scratch_query/qrun.py" toml config/brewinandchewin-client.toml - scrambleChat true
+waitlog \[creativecommon\] brewinandchewin-client\.toml reloaded 40
+look AL-25 / AL-23: msg_scrambled shows the whisper scrambled, msg_plain shows "Hello tipsy world one two three"
+> pbot remove tsy
+> fill 50064 99 52512 50079 104 52527 minecraft:air
+> forceload remove 50064 52512 50095 52543
+do {"macro": "clean_shot_end"}

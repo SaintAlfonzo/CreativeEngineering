@@ -1,0 +1,117 @@
+# Scratch run r1205, row writer S1 (2026-12-04): bee nest tests without rows (bee_nests.md section 7).
+# Group B rows generate fresh fixed-biome scratch dimensions (zztest:BIOME, as r1204 w4_world.qb) and read the
+# counters and region files; the sapling row runs on the group A superflat. perf/runs/r1205w/S1_map.csv maps tests.
+
+@@section 1
+@@title S1 bee nests (r1205)
+@@date 2026-12-04
+@@reviewed 2026-12-04
+@@jars creativeworldgen creativedevtools
+@@sources feature_writeup/bee_nests.md
+@@code development/creativeWorldgen/src/main/java/com/SaintAlfonzo/creativeworldgen/worldgen/BeeNests.java development/creativeWorldgen/src/main/java/com/SaintAlfonzo/creativeworldgen/mixin/ChunkGeneratorBeeNestsMixin.java kubejs/data/creativeworldgen/kubejs/worldgen/bee_nests.js kubejs/generation_scripts/worldgen/bee_nests.json kubejs/data/creativedevtools/kubejs/dump/dump_bee_nests.js
+@@prep B: run mkdir -p kubejs/data/zztest/dimension && for b in minecraft:birch_forest minecraft:dark_forest minecraft:plains minecraft:forest; do printf '{"type":"minecraft:overworld","generator":{"type":"minecraft:noise","settings":"minecraft:overworld","biome_source":{"type":"minecraft:fixed","biome":"%s"}}}' "$b" > "kubejs/data/zztest/dimension/bn_${b#*:}.json"; done
+
+## SQ-BN-01 | Bee nests: /dumpbeenests counts fresh chunks per biome; nests per chunk against the offline estimate; none on bushes or the ground
+@group B
+@phase worldgen
+@commands `/dumpbeenests reset`, Chunky radius 400 in zztest:bn_birch_forest and radius 200 in bn_dark_forest, bn_plains, bn_forest (about 4400 chunks), `/dumpbeenests`; offline nest census with ground neighbours
+@pass BN-02: the dump line reads non-zero chunks and trees and `kubejs/exported/bee_nests.json` lists the four biomes; BN-04: LOOK nests per chunk per biome (printed) near bee_nests_by_biome.md section 1 "after" (Birch about 1 in 25-35, Dark Forest about 1 in 25-35, Forest about 1 in 55, Plains raised); BN-06: no nest has grass or dirt as a neighbour, Birch Forest generated with no exception
+@fails BeeNests counters (ChunkGeneratorBeeNestsMixin, TreeFeatureBeeNestsMixin), bee_nests.json rules or bee_nests.js biome modifier
+@code development/creativeWorldgen/src/main/java/com/SaintAlfonzo/creativeworldgen/worldgen/BeeNests.java development/creativeWorldgen/src/main/java/com/SaintAlfonzo/creativeworldgen/mixin kubejs/data/creativeworldgen/kubejs/worldgen/bee_nests.js kubejs/generation_scripts/worldgen/bee_nests.json kubejs/data/creativedevtools/kubejs/dump/dump_bee_nests.js tools/gen_bee_nests.py
+@reviewed 2026-12-04
+@from BN-02 BN-04 BN-06
+pace 0.5
+> chunky cancel
+> dumpbeenests reset
+expect Bee nest counters reset
+> chunky world zztest:bn_birch_forest
+> chunky shape square
+> chunky center 4700 4500
+> chunky radius 400
+> chunky start
+waitlog Task finished for zztest:bn_birch_forest 3600
+> chunky world zztest:bn_dark_forest
+> chunky shape square
+> chunky center 4700 4500
+> chunky radius 200
+> chunky start
+waitlog Task finished for zztest:bn_dark_forest 1800
+> chunky world zztest:bn_plains
+> chunky shape square
+> chunky center 4700 4500
+> chunky radius 200
+> chunky start
+waitlog Task finished for zztest:bn_plains 1800
+> chunky world zztest:bn_forest
+> chunky shape square
+> chunky center 4700 4500
+> chunky radius 200
+> chunky start
+waitlog Task finished for zztest:bn_forest 1800
+> dumpbeenests
+waitlog \[dumpbeenests\] \d+ chunks 120
+expect \[dumpbeenests\] [1-9]\d* chunks, [1-9]\d* trees, \d+ nests in \d+ biomes
+reject \[dumpbeenests\] 0 chunks
+# BN-02 the exported file lists the generated biomes; BN-04 nests per chunk for the LOOK
+shell python3 -I -c "import json,sys; d=json.load(open('kubejs/exported/bee_nests.json'))['biomes']; bs=('minecraft:birch_forest','minecraft:dark_forest','minecraft:plains','minecraft:forest'); [print('BN-04', b, 'chunks', d.get(b,{}).get('chunks',0), 'trees', d.get(b,{}).get('trees',0), 'nests', d.get(b,{}).get('nests',0)) for b in bs]; ok=all(d.get(b,{}).get('chunks',0)>0 for b in bs); print('BN-02 all four biomes counted:', ok); sys.exit(0 if ok else 1)"
+look BN-04: nests per chunk printed above (1 in N) against feature_writeup/bee_nests_by_biome.md section 1 "after" for the same biomes (judge may copy srv/kubejs/exported/bee_nests.json into the instance and run python3 tools/gen_bee_nests.py, then restore the doc): close where trees per chunk agree
+> save-all flush
+waitlog Saved the game 300
+# BN-06 no nest touches the ground (bushes and fallen logs sit on it; a real trunk nest hangs one below the leaves)
+shell for b in birch_forest dark_forest plains forest; do L="$(sed -n 's/^level-name=//p' server.properties)/dimensions/zztest/bn_$b"; python3 -I $INST/tools/scratch_query/region_blocks.py blocks "$L" '^minecraft:bee_nest$' --box 3900 3700 5500 5300 --near '^minecraft:(grass_block|dirt|coarse_dirt|podzol|rooted_dirt|moss_block)$' --json bn_$b.json | head -3; done
+shell python3 -I -c "import json,sys; ds={b: json.load(open('bn_%s.json' % b)) for b in ('birch_forest','dark_forest','plains','forest')}; g={b: sum(v for k,v in d.items() if k.startswith('near_')) for b,d in ds.items()}; [print('BN-06', b, 'nests', ds[b]['total'], 'on the ground', g[b]) for b in ds]; ok=sum(g.values())==0; print('BN-06 no ground nests:', ok); sys.exit(0 if ok else 1)"
+reject (Exception|/ERROR\]).*(BeeNests|bee_nests|TreeFeature|BeehiveDecorator)
+reject Unknown or incomplete command|Incorrect argument for command
+
+## SQ-BN-02 | Bee nests: grown oak saplings in a boosted plains biome with no flowers never carry a nest
+@group A
+@commands 30 oak saplings on grass, 6 apart, no flowers within 2; `/cdevtest randomtick` until they grow; count bee nests
+@pass BN-08: at least 20 oak trees grew (oak logs counted) and the box holds 0 `minecraft:bee_nest`
+@fails a nest on a sapling tree means the tuning reaches AbstractTreeGrower (BeeNests applies to worldgen trees only; TreeFeatureBeeNestsMixin)
+@code development/creativeWorldgen/src/main/java/com/SaintAlfonzo/creativeworldgen/worldgen/BeeNests.java development/creativeWorldgen/src/main/java/com/SaintAlfonzo/creativeworldgen/mixin
+@reviewed 2026-12-04
+@from BN-08
+pace 0.3
+> gamerule doDaylightCycle false
+> time set noon
+> weather clear 1000000
+> forceload add 11000 11000 11031 11031
+sleep 2
+> fill 11000 -61 11000 11031 -40 11031 minecraft:air
+> fill 11000 -61 11000 11031 -61 11031 minecraft:grass_block
+> setblock 11003 -60 11003 minecraft:oak_sapling
+> setblock 11009 -60 11003 minecraft:oak_sapling
+> setblock 11015 -60 11003 minecraft:oak_sapling
+> setblock 11021 -60 11003 minecraft:oak_sapling
+> setblock 11027 -60 11003 minecraft:oak_sapling
+> setblock 11003 -60 11009 minecraft:oak_sapling
+> setblock 11009 -60 11009 minecraft:oak_sapling
+> setblock 11015 -60 11009 minecraft:oak_sapling
+> setblock 11021 -60 11009 minecraft:oak_sapling
+> setblock 11027 -60 11009 minecraft:oak_sapling
+> setblock 11003 -60 11015 minecraft:oak_sapling
+> setblock 11009 -60 11015 minecraft:oak_sapling
+> setblock 11015 -60 11015 minecraft:oak_sapling
+> setblock 11021 -60 11015 minecraft:oak_sapling
+> setblock 11027 -60 11015 minecraft:oak_sapling
+> setblock 11003 -60 11021 minecraft:oak_sapling
+> setblock 11009 -60 11021 minecraft:oak_sapling
+> setblock 11015 -60 11021 minecraft:oak_sapling
+> setblock 11021 -60 11021 minecraft:oak_sapling
+> setblock 11027 -60 11021 minecraft:oak_sapling
+> setblock 11003 -60 11027 minecraft:oak_sapling
+> setblock 11009 -60 11027 minecraft:oak_sapling
+> setblock 11015 -60 11027 minecraft:oak_sapling
+> setblock 11021 -60 11027 minecraft:oak_sapling
+> setblock 11027 -60 11027 minecraft:oak_sapling
+> cdevtest count 11000 -60 11000 11031 -60 11031 minecraft:oak_sapling
+expect verb=count block=minecraft:oak_sapling n=25\b
+> cdevtest randomtick 11000 -60 11000 11031 -60 11031 120
+expect verb=randomtick .*changed=[1-9]
+> cdevtest randomtick 11000 -60 11000 11031 -60 11031 120
+> cdevtest count 11000 -60 11000 11031 -60 11031 minecraft:oak_sapling
+> cdevtest count 11000 -60 11000 11031 -60 11031 minecraft:oak_log
+expect verb=count block=minecraft:oak_log n=(2\d|[3-9]\d|\d{3,})\b
+> cdevtest count 11000 -60 11000 11031 -40 11031 minecraft:bee_nest
+expect verb=count block=minecraft:bee_nest n=0\b
+reject (\[cdevtest\] .*(done=0|error=)|Unknown or incomplete command|Incorrect argument for command)

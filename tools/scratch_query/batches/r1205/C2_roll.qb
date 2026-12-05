@@ -1,0 +1,150 @@
+# Row writer C2 (plan_serious_fixes.md step R, 2026-12-04): Roll Delight client tests without a row.
+# Map: perf/runs/r1205w/C2_map.csv. Client: run_captures.py serve (capture void world), qrun.py client.
+
+@@section 1
+@@title CQ-ROLL Roll Delight client checks: JEI, chopstick tooltips, chopstick eating and Spice of Life ([roll_delight.md](../../../../feature_writeup/roll_delight.md) 8)
+@@date 2026-12-04
+@@reviewed 2026-12-04
+@@jars creativedelight
+@@sources feature_writeup/roll_delight.md
+@@code development/creativeDelight/members/roll kubejs/server_scripts kubejs/client_scripts/tooltips.js
+@@table
+
+## CQ-ROLL-11 | Chopsticks tooltip, the chopstick-food line on listed foods, no empty INFO log line (ROLL-17, ROLL-21)
+@group client
+@commands tooltip_text of the chopsticks, Salmon Slice, Glowing Calamari Roll, Cooked Rice and bread; chopsticks held with an empty off hand, right-click the air
+@pass ROLL-17: the chopsticks show `Lengthens effects of a food when eaten in offhand` and `Get the juices and sauces in your mouth, not on your hands`; no empty INFO line after the right-click. ROLL-21: Salmon Slice ends `Can be eaten in the offhand w/ chopsticks` (no effect clause); Glowing Calamari Roll and Cooked Rice show `..., lengthens effect length`; bread shows no chopstick line
+@fails tooltip lines: the chopstick tooltip handler of the Roll Delight member (3.3) or `creativedelight:chopstick_foods` tag not filled (`global.tags`); empty INFO line: an upstream `System.out` / logger call left in the chopsticks use (B7)
+@code development/creativeDelight/members/roll kubejs/client_scripts/tooltips.js
+@from ROLL-17 ROLL-21
+do {"macro": "clean_shot"}
+do {"tooltip_text": "roll_delight:chopsticks", "expect": "Lengthens effects of a food when eaten in offhand"}
+do {"tooltip_text": "roll_delight:chopsticks", "expect": "Get the juices and sauces in your mouth, not on your hands"}
+do {"tooltip_text": "farmersdelight:salmon_slice", "expect": "Can be eaten in the offhand w/ chopsticks(§.)*$"}
+do {"tooltip_text": "farmersdelight:salmon_slice", "reject": "lengthens effect length"}
+do {"tooltip_text": "creativedelight:glowing_calamari_roll", "expect": "Can be eaten in the offhand w/ chopsticks, lengthens effect length"}
+do {"tooltip_text": "farmersdelight:cooked_rice", "expect": "Can be eaten in the offhand w/ chopsticks, lengthens effect length"}
+do {"tooltip_text": "minecraft:bread", "reject": "(?i)chopsticks"}
+> item replace entity @s weapon.mainhand with roll_delight:chopsticks
+> item replace entity @s weapon.offhand with minecraft:air
+do [{"slot": 0}, {"look": {"yaw": 0, "pitch": -60}}, {"use": "item"}, {"wait": 10}]
+reject /INFO\]: *$
+do {"macro": "clean_shot_end"}
+
+## CQ-ROLL-12 | JEI: every kept roll has a recipe, Rice Roll, Salmon Maki and Ancient Roll present; Golden Roll Slice uses; no canned roll (ROLL-02, ROLL-26, ROLL-27)
+@group client
+@commands `/cdevtest makes` for each Roll Delight food; JEI search "roll", "rice roll", "salmon maki roll", "ancient roll"; JEI uses of `roll_delight:golden_roll_slice`; JEI search "canned" plus the canned form of each roll name
+@pass ROLL-02: every `makes` line has n of 1 or more; the three searches each find at least one item; shot of the "roll" search. ROLL-26: the uses page of the Golden Roll Slice shows no gilding recipe with the slice as base or result (LOOK). ROLL-27: every "canned <roll>" search finds 0 items, and no roll, slice or medley in the "canned" shot. Note: ROLL-02's "no Ancient Roll (D2)" is stale; D2 was settled 2026-10-31 with the Ancient Roll in (ROLL-20)
+@fails a roll with no recipe: Roll Delight recipe removals in the CD member's server scripts; a canned roll: the can generator's exclusion of the `roll` family (can_parity.md)
+@code development/creativeDelight/members/roll kubejs/server_scripts
+@from ROLL-02 ROLL-26 ROLL-27
+do {"macro": "clean_shot"}
+> cdevtest makes roll_delight:rice_roll
+> cdevtest makes roll_delight:rice_roll_slice
+> cdevtest makes roll_delight:mushroom_roll
+> cdevtest makes roll_delight:mushroom_roll_slice
+> cdevtest makes roll_delight:amazing_salmon_roll
+> cdevtest makes roll_delight:amazing_salmon_roll_slice
+> cdevtest makes roll_delight:ancient_roll
+> cdevtest makes roll_delight:ancient_roll_slice
+> cdevtest makes roll_delight:golden_roll
+> cdevtest makes roll_delight:golden_roll_slice
+> cdevtest makes roll_delight:nether_roll
+> cdevtest makes roll_delight:tobiko_roll
+> cdevtest makes roll_delight:cooked_nether_wart
+> cdevtest makes roll_delight:legendary_roll_medley
+> cdevtest makes roll_delight:mythical_roll_medley
+> cdevtest makes roll_delight:chopsticks
+> cdevtest makes roll_delight:wrapped_chopsticks
+reject \[cdevtest\] verb=makes item=roll_delight:\S+ n=0\b
+count \[cdevtest\] verb=makes item=roll_delight:\S+ n=[1-9] == 17
+do {"screen": "inventory"}
+do {"wait": "jei"}
+do {"jei_search": "rice roll", "expect": "n [1-9]"}
+do {"jei_search": "salmon maki roll", "expect": "n [1-9]"}
+do {"jei_search": "ancient roll", "expect": "n [1-9]"}
+do {"jei_search": "roll"}
+shot jei_roll
+do {"jei_search": "canned rice roll", "expect": "n 0\\b"}
+do {"jei_search": "canned mushroom roll", "expect": "n 0\\b"}
+do {"jei_search": "canned salmon maki", "expect": "n 0\\b"}
+do {"jei_search": "canned tobiko", "expect": "n 0\\b"}
+do {"jei_search": "canned nether roll", "expect": "n 0\\b"}
+do {"jei_search": "canned golden roll", "expect": "n 0\\b"}
+do {"jei_search": "canned ancient roll", "expect": "n 0\\b"}
+do {"jei_search": "canned medley", "expect": "n 0\\b"}
+do {"jei_search": "canned"}
+shot jei_canned
+do {"jei_search": ""}
+do {"screen": "close"}
+do {"screen": "jei_uses:roll_delight:golden_roll_slice"}
+do {"wait": 10}
+shot golden_slice_uses
+do {"screen": "close"}
+look jei_roll: the Roll Delight rolls, slices and medleys listed; golden_slice_uses: only cutting-board pages (the slice as a result is not a use) and no gilding page with the slice as base or result; jei_canned: no Roll Delight roll, slice or medley among the cans
+do {"macro": "clean_shot_end"}
+
+## CQ-ROLL-13 | Chopstick foods eaten from the off hand count for Spice of Life like a normal meal (ROLL-19)
+@group client
+@commands survival on a stone floor, Spice of Life reset; chopsticks in the main hand; eat 5 different chopstick foods from the off hand (hunger emptied before each); `/solrp diversity get @s` before and after each; chopsticks damage at the end; shot of the HUD and the Diet Log
+@pass every food eaten (the off-hand stack gone each time, `eat` step ok); diversity rises after each of the 5 foods as after a hand-eaten food (LOOK on the `diversity` lines); the chopsticks' Damage is 5; Diet Log lists the 5 foods
+@fails the off-hand food not eaten: chopsticks `use` not returning PASS (3.3); diversity unchanged: the `LivingEntityUseItemEvent.Finish` path skipped (Apple Pie counts on the finish event)
+@code development/creativeDelight/members/roll
+@from ROLL-19
+> forceload add 5024 5024 5055 5055
+> gamerule doDaylightCycle false
+> time set day
+> weather clear
+> effect clear @s
+> clear @s
+> fill 5030 100 5030 5040 100 5040 minecraft:stone
+> tp @s 5035 101 5035 0 0
+do [{"fly": false}, {"wait": 20}]
+> gamemode survival
+> solrp reset @s
+> item replace entity @s weapon.mainhand with roll_delight:chopsticks
+do {"slot": 0}
+> solrp diversity get @s
+> effect give @s minecraft:hunger 3 255
+do {"wait": 70}
+> effect clear @s
+> item replace entity @s weapon.offhand with farmersdelight:salmon_slice
+do [{"wait": 15}, {"eat": true}]
+> solrp diversity get @s
+> effect give @s minecraft:hunger 3 255
+do {"wait": 70}
+> effect clear @s
+> item replace entity @s weapon.offhand with farmersdelight:cod_slice
+do [{"wait": 15}, {"eat": true}]
+> solrp diversity get @s
+> effect give @s minecraft:hunger 3 255
+do {"wait": 70}
+> effect clear @s
+> item replace entity @s weapon.offhand with roll_delight:rice_roll_slice
+do [{"wait": 15}, {"eat": true}]
+> solrp diversity get @s
+> effect give @s minecraft:hunger 3 255
+do {"wait": 70}
+> effect clear @s
+> item replace entity @s weapon.offhand with roll_delight:mushroom_roll_slice
+do [{"wait": 15}, {"eat": true}]
+> solrp diversity get @s
+> effect give @s minecraft:hunger 3 255
+do {"wait": 70}
+> effect clear @s
+> item replace entity @s weapon.offhand with farmersdelight:kelp_roll_slice
+do [{"wait": 15}, {"eat": true}]
+> solrp diversity get @s
+do {"held": true}
+> data get entity @s SelectedItem.tag.Damage
+expect has the following entity data: 5\b
+shot hud_after
+do {"press": "key.solraspberrypie.open"}
+do {"wait": 20}
+shot diet_screen
+do {"screen": "close"}
+look six `diversity` replies: each after an eat higher than the one before (or equal only if Apple Pie's window ignores it, which a hand-eaten food would too); hud_after: chopsticks in the main hand, nothing in the off hand; diet_screen lists the five foods
+> gamemode creative
+> clear @s
+> effect clear @s
+> gamerule doDaylightCycle true

@@ -1,0 +1,65 @@
+# Scratch run r1205, row writer S1 (2026-12-04): the server halves of JEI world tab, toast and changelog tests
+# (jei_world_tabs.md, toasts.md, changelog.md). The screens themselves are client checks. Group A superflat.
+
+@@section 1
+@@title S1 server halves of interface tests (r1205)
+@@date 2026-12-04
+@@reviewed 2026-12-04
+@@jars creativedevtools creativecompat creativecommon
+
+## SQ-JW-01 | /dumpworldjei: both parts, no fixture left, no errors; strip pairs carry bark, honeycomb reaches Create and Immersive Weathering
+@group A
+@commands `/dumpworldjei`; read `kubejs/exported/world_jei/tool_pairs.json`; bedrock and doors under the world spawn before and after
+@pass JW-01 server half: `[dumpworldjei] 2/2 parts`; the file has `"errors": 0` and no `_fixture`; the bottom layer under spawn unchanged (no door); JW-07: oak log strips to stripped oak log with `immersive_weathering:oak_bark`; JW-08: honeycomb pairs include `create:` and Immersive Weathering cut iron; LOOK the cut iron scrape pairs (exposed by steel wool only, weathered by axe too)
+@fails WorldJeiDump / WorldJeiToolPairs (fixture block at spawn x, min build height, spawn z, removed after the read)
+@sources feature_writeup/jei_world_tabs.md
+@code development/creativeDevtools/src/main/java/com/SaintAlfonzo/creativedevtools/dump/WorldJeiDump.java development/creativeDevtools/src/main/java/com/SaintAlfonzo/creativedevtools/dump/WorldJeiToolPairs.java
+@reviewed 2026-12-04
+@from JW-01 JW-07 JW-08
+pace 0.5
+> forceload add -16 -16 15 15
+sleep 2
+> cdevtest count -8 -64 -8 8 -64 8 minecraft:bedrock
+expect verb=count block=minecraft:bedrock n=289\b
+> dumpworldjei
+waitlog \[dumpworldjei\] \d+/\d+ parts 60
+expect \[dumpworldjei\] 2/2 parts
+> cdevtest count -8 -64 -8 8 -64 8 minecraft:bedrock
+waitlog verb=count block=minecraft:bedrock n=289\b 10
+> cdevtest count -8 -64 -8 8 -58 8 #minecraft:doors
+expect verb=count block=#minecraft:doors n=0\b
+shell python3 -I -c "import json,sys; t=open('kubejs/exported/world_jei/tool_pairs.json').read(); d=json.loads(t); ok1=d.get('errors')==0 and '_fixture' not in t; oak=[e for e in d['strip'] if e.get('from')=='minecraft:oak_log']; ok2=bool(oak) and oak[0].get('to')=='minecraft:stripped_oak_log' and oak[0].get('bark')=='immersive_weathering:oak_bark'; h=json.dumps(d['honeycomb']); ok3=('\"create:' in h) and ('immersive_weathering:' in h and 'cut_iron' in h); print('JW-01 errors 0, no fixture:', ok1); print('JW-07 oak strip + bark:', ok2); print('JW-08 honeycomb create + IW iron:', ok3); [print('JW-08 scrape', e) for e in d['scrape'] if 'cut_iron' in e.get('from','')+e.get('to','')][:6]; sys.exit(0 if ok1 and ok2 and ok3 else 1)"
+look JW-08: the printed cut iron scrape pairs: no axe pair turns weathered cut iron into exposed only by steel wool (writeup: exposed cut iron is made by steel wool only, weathered by axe and steel wool)
+> forceload remove -16 -16 15 15
+reject (\[cdevtest\] .*(done=0|error=)|Unknown or incomplete command|Incorrect argument for command)
+
+## SQ-TO-01 | Toast filter: a dedicated server loads no ToastFilterMixin
+@group A
+@commands boot; read the boot log
+@pass TO-07 server half: `Done (`; no line names `ToastFilterMixin` (a client-only mixin in creativecompat.mixins.json)
+@fails ToastFilterMixin listed under `mixins` instead of `client` in creativecompat.mixins.json
+@sources feature_writeup/toasts.md
+@code development/creativeCompat/src/main/resources/creativecompat.mixins.json development/creativeCompat/src/main/java/com/SaintAlfonzo/creativecompat/mixin/ToastFilterMixin.java
+@reviewed 2026-12-04
+@from TO-07
+bootexpect Done \(
+bootreject ToastFilterMixin
+> say S1TO TO07
+expect \] S1TO TO07$
+
+## SQ-CL-01 | Changelog: a dedicated server boots with Creative Common and loads no changelog client class
+@group A
+@commands boot; read the boot log and `config/creativecommon-common.toml`
+@pass CL-11: `Done (`; no `invalid dist` or class-load error naming `creativecommon.changelog`; the `[changelog]` section is in the common toml
+@fails a client class (ChangelogButtons, the screen) reached from common code in creativecommon/changelog
+@sources feature_writeup/changelog.md
+@code development/creativeCommon/src/main/java/com/SaintAlfonzo/creativecommon/changelog development/creativeCommon/src/main/java/com/SaintAlfonzo/creativecommon/CommonConfig.java
+@jars creativecommon
+@reviewed 2026-12-04
+@from CL-11
+bootexpect Done \(
+bootreject (invalid dist|RuntimeDistCleaner|NoClassDefFoundError|ClassNotFoundException).*creativecommon\.changelog
+bootreject creativecommon\.changelog.*(invalid dist|RuntimeDistCleaner)
+shell grep -c '^\[changelog\]' config/creativecommon-common.toml; true
+shell grep -q '^\[changelog\]' config/creativecommon-common.toml
+look CL-11: count the `PoseStack ... invalid dist` lines in latest.log against the writeup's 19 (they come from the KubeJS load, not the changelog)

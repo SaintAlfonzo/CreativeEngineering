@@ -1,0 +1,217 @@
+# Scratch run r1205w row writer S3 (fork a, 2026-12-04): never-run client tests of camera bags and WTHIT crop growth
+# lines (camera_bags.md CB, crops.md CR). Not run. One throwaway client in the void capture world; each row builds its
+# own stone platform at y 100 in its own 32 x 32 cell (x 13600 + 32 n, z 13600). Map: perf/runs/r1205w/S3_map.csv.
+
+@@section 1
+@@title S3a camera bags and growth lines, client (r1205w)
+@@date 2026-12-04
+@@reviewed 2026-12-04
+@@jars creativeequipment creativedelight creativecommon creativedevtools
+
+## CQ-CB-01 | Camera bag filter: a camera, a film roll and a lens go in; a photograph, a stick and another bag stay out
+@group client
+@commands a leather bag in hotbar slot 0 is opened; six items in the main inventory are shift-clicked; the stick is also clicked onto a bag slot by hand
+@pass CB-02: bag slots 0 to 2 hold the camera, the film and the spyglass; the photograph, stick and iron bag stay in their inventory slots; bag slot 3 stays empty after the hand click
+@fails `CameraBag.canHold` (tag `#exposureextras:camera_equipment`, bag excluded) or `CameraBagMenu` slot `mayPlace` / `quickMoveStack`
+@jars creativeequipment
+@code development/exposureBackport/src/extras/java/com/SaintAlfonzo/exposureextras/camerabag/CameraBag.java development/exposureBackport/src/extras/java/com/SaintAlfonzo/exposureextras/camerabag/CameraBagMenu.java development/exposureBackport/src/extras/resources/data/exposureextras/tags/items/camera_equipment.json
+@sources feature_writeup/camera_bags.md
+@reviewed 2026-12-04
+@from CB-02
+do {"macro": "clean_shot"}
+> forceload add 13600 13600 13615 13615
+> fill 13600 100 13600 13615 100 13615 minecraft:stone
+> item replace entity @s hotbar.0 with exposureextras:leather_camera_bag
+> item replace entity @s inventory.0 with exposure:camera
+> item replace entity @s inventory.1 with exposure:black_and_white_film
+> item replace entity @s inventory.2 with minecraft:spyglass
+> item replace entity @s inventory.3 with exposure:photograph
+> item replace entity @s inventory.4 with minecraft:stick
+> item replace entity @s inventory.5 with exposureextras:iron_camera_bag
+do {"look": {"from": "13604 101 13604", "yaw": 0, "pitch": 30}}
+do {"slot": 0}
+do {"use": "item"}
+do {"wait": 10}
+do {"screen_info": true}
+do {"click_slot": 5, "shift": true}
+do {"click_slot": 6, "shift": true}
+do {"click_slot": 7, "shift": true}
+do {"click_slot": 8, "shift": true}
+do {"click_slot": 9, "shift": true}
+do {"click_slot": 10, "shift": true}
+do {"click_slot": 9}
+do {"click_slot": 3}
+do {"wait": 5}
+shot bag_filter
+do {"slot_item": 0}
+do {"slot_item": 1}
+do {"slot_item": 2}
+do {"slot_item": 3}
+do {"slot_item": 8}
+do {"slot_item": 10}
+expect slot_item 0 exposure:camera x1
+expect slot_item 1 exposure:black_and_white_film x1
+expect slot_item 2 minecraft:spyglass x1
+expect slot_item 3 empty
+expect slot_item 8 exposure:photograph x1
+expect slot_item 10 exposureextras:iron_camera_bag x1
+do {"screen": "close"}
+> clear @s
+do {"macro": "clean_shot_end"}
+
+## CQ-CB-02 | Camera bag netherite upgrade: refused without the template, made with it; contents and blue dye kept
+@group client
+@commands smithing table: a blue iron bag holding 3 items as base, a netherite ingot as material; result read; then Armor Trims' Netherite Upgrade Smithing Template in its slot; result read and taken
+@pass CB-04: no result without the template (F1, the owner kept the template rule 2026-10-29); with it a netherite bag whose tag still has the 3 `CameraBag` items; CB-08 (upgrade half): the result keeps `display:{color:3949738}`
+@fails Armor Trims' template rule (shields.md F8; slots 0 base, 1 template, 2 material), the pack smithing recipe `creativeequipment:smithing/iron_camera_bag_to_netherite_camera_bag_by_smithing`, or the vanilla upgrade copying the tag. If `slot_item 4` is not the bag, the menu layout differs: read `screen_info` and redo the slot numbers
+@jars creativeequipment
+@code development/exposureBackport/src/extras/java/com/SaintAlfonzo/exposureextras/camerabag/CameraBagItem.java kubejs/data/creativeequipment
+@sources feature_writeup/camera_bags.md
+@reviewed 2026-12-04
+@from CB-04 CB-08
+do {"macro": "clean_shot"}
+> forceload add 13632 13600 13647 13615
+> fill 13632 100 13600 13647 100 13615 minecraft:stone
+> setblock 13636 101 13608 minecraft:smithing_table
+> item replace entity @s inventory.0 with exposureextras:iron_camera_bag{display:{color:3949738},CameraBag:{Items:[{Slot:0b,id:"exposure:camera",Count:1b},{Slot:1b,id:"minecraft:spyglass",Count:1b},{Slot:2b,id:"exposure:color_film",Count:1b}]}}
+> item replace entity @s inventory.1 with minecraft:netherite_ingot
+> item replace entity @s inventory.2 with armor_trims:netherite_upgrade_smithing_template
+do {"look": {"from": "13636 102 13605", "at": "13636 101.5 13608"}}
+do {"wait": "chunks"}
+do {"use": "block"}
+do {"wait": 10}
+do {"screen_info": true}
+do {"slot_item": 4}
+expect slot_item 4 exposureextras:iron_camera_bag x1
+do {"click_slot": 4}
+do {"click_slot": 0}
+do {"click_slot": 5}
+do {"click_slot": 2}
+do {"wait": 5}
+do {"slot_item": 3}
+expect slot_item 3 empty
+shot smithing_no_template
+do {"click_slot": 6}
+do {"click_slot": 1}
+do {"wait": 5}
+do {"slot_item": 3}
+expect slot_item 3 exposureextras:netherite_camera_bag x1 nbt .*CameraBag
+expect slot_item 3 exposureextras:netherite_camera_bag x1 nbt .*color:3949738
+expect slot_item 3 exposureextras:netherite_camera_bag x1 nbt .*exposure:color_film
+shot smithing_with_template
+do {"click_slot": 3}
+do {"click_slot": 13}
+do {"slot_item": 13}
+do {"slot_item": 1}
+expect slot_item 13 exposureextras:netherite_camera_bag x1
+look slot 1 (template) after taking the result: empty = the template is used up (F1 note)
+do {"screen": "close"}
+> clear @s
+do {"macro": "clean_shot_end"}
+
+## CQ-CR-01 | WTHIT growth lines on strawberry, salmonberry, mint, blueberry, cranberry and lemon
+@group client
+@commands strawberry bushes at age 3 and 6; salmonberry at 2, 3, 4; mint, blueberry, cranberry at 2 and 4; a two-high lemon at 2 and 4 (both halves); random ticks off; a WTHIT shot of each
+@pass CR-61: LOOK strawberry 3 "Growth: 50%", 6 "Mature"; salmonberry 2 "50%", 3 "75% (Harvestable)", 4 "Mature"; mint, blueberry, cranberry and lemon (upper and lower half) a percentage at 2 and "Mature" at 4
+@fails Creative Delight's growth rules (`crop_growth.json`, the WTHIT plugin of crops.md 2.9) for that block
+@jars creativedelight
+@code development/creativeDelight/src/main/java/com/SaintAlfonzo/creativedelight
+@sources feature_writeup/crops.md
+@reviewed 2026-12-04
+@from CR-61
+do {"macro": "clean_shot"}
+> gamerule randomTickSpeed 0
+> forceload add 13664 13600 13695 13615
+> fill 13664 100 13600 13695 100 13615 minecraft:grass_block
+> fill 13664 101 13600 13695 104 13615 minecraft:air
+> setblock 13666 101 13606 neapolitan:strawberry_bush[age=3]
+> setblock 13668 101 13606 neapolitan:strawberry_bush[age=6,type=red]
+> setblock 13670 101 13606 delightful:salmonberry_bush[age=2]
+> setblock 13672 101 13606 delightful:salmonberry_bush[age=3]
+> setblock 13674 101 13606 delightful:salmonberry_bush[age=4]
+> setblock 13676 101 13606 neapolitan:mint[sprouts=1,age=2]
+> setblock 13678 101 13606 neapolitan:mint[sprouts=1,age=4]
+> setblock 13680 101 13606 fruitsdelight:blueberry_bush[age=2]
+> setblock 13682 101 13606 fruitsdelight:blueberry_bush[age=4]
+> setblock 13684 101 13606 fruitsdelight:cranberry_bush[age=2]
+> setblock 13686 101 13606 fruitsdelight:cranberry_bush[age=4]
+> setblock 13688 101 13606 fruitsdelight:lemon_tree[age=2,half=lower]
+> setblock 13688 102 13606 fruitsdelight:lemon_tree[age=2,half=upper]
+> setblock 13690 101 13606 fruitsdelight:lemon_tree[age=4,half=lower]
+> setblock 13690 102 13606 fruitsdelight:lemon_tree[age=4,half=upper]
+do {"look": {"from": "13666 103 13603", "at": "13666 101.4 13606"}}
+do {"wait": "chunks"}
+shot strawberry_3
+do {"look": {"from": "13668 103 13603", "at": "13668 101.4 13606"}}
+shot strawberry_6
+do {"look": {"from": "13670 103 13603", "at": "13670 101.4 13606"}}
+shot salmonberry_2
+do {"look": {"from": "13672 103 13603", "at": "13672 101.4 13606"}}
+shot salmonberry_3
+do {"look": {"from": "13674 103 13603", "at": "13674 101.4 13606"}}
+shot salmonberry_4
+do {"look": {"from": "13676 103 13603", "at": "13676 101.2 13606"}}
+shot mint_2
+do {"look": {"from": "13678 103 13603", "at": "13678 101.2 13606"}}
+shot mint_4
+do {"look": {"from": "13680 103 13603", "at": "13680 101.4 13606"}}
+shot blueberry_2
+do {"look": {"from": "13682 103 13603", "at": "13682 101.4 13606"}}
+shot blueberry_4
+do {"look": {"from": "13684 103 13603", "at": "13684 101.4 13606"}}
+shot cranberry_2
+do {"look": {"from": "13686 103 13603", "at": "13686 101.4 13606"}}
+shot cranberry_4
+do {"look": {"from": "13688 103 13603", "at": "13688 101.4 13606"}}
+shot lemon_2_lower
+do {"look": {"from": "13688 104 13603", "at": "13688 102.5 13606"}}
+shot lemon_2_upper
+do {"look": {"from": "13690 103 13603", "at": "13690 101.4 13606"}}
+shot lemon_4_lower
+do {"look": {"from": "13690 104 13603", "at": "13690 102.5 13606"}}
+shot lemon_4_upper
+look each shot's WTHIT panel: strawberry_3 "Growth: 50%", strawberry_6 "Mature"; salmonberry 50%, "75% (Harvestable)", "Mature"; mint, blueberry, cranberry, lemon a percentage at 2 and "Mature" at 4, the same on both lemon halves
+> gamerule randomTickSpeed 3
+do {"macro": "clean_shot_end"}
+
+## CQ-CR-02 | WTHIT growth lines on fruit leaves: natural apple leaves flowering 50%, fruiting Mature, placed none; durian 0 to Mature
+@group client
+@commands Fruits Delight apple leaves (`persistent=false`, next to a log) flowering and fruiting, the same flowering with `persistent=true`; durian leaves none, flowers, small, fruits; random ticks off; a WTHIT shot of each
+@pass CR-63: LOOK apple flowering "Growth: 50%", fruiting "Mature", the persistent one no Growth line; durian 0%, 33%, 67%, "Mature"
+@fails the fruit-leaf growth rule of the Creative Delight WTHIT plugin (crops.md 2.9); if durian refuses `fruit=`, read its states with F3 and fix the row
+@jars creativedelight
+@code development/creativeDelight/src/main/java/com/SaintAlfonzo/creativedelight
+@sources feature_writeup/crops.md
+@reviewed 2026-12-04
+@from CR-63
+do {"macro": "clean_shot"}
+> gamerule randomTickSpeed 0
+> forceload add 13696 13600 13711 13615
+> fill 13696 100 13600 13711 100 13615 minecraft:stone
+> fill 13696 101 13600 13711 104 13615 minecraft:air
+> fill 13697 101 13607 13710 101 13607 minecraft:oak_log
+> setblock 13698 101 13606 fruitsdelight:apple_leaves[type=flowers,persistent=false,distance=1]
+> setblock 13700 101 13606 fruitsdelight:apple_leaves[type=fruits,persistent=false,distance=1]
+> setblock 13702 101 13606 fruitsdelight:apple_leaves[type=flowers,persistent=true,distance=1]
+> setblock 13704 101 13606 fruitsdelight:durian_leaves[fruit=none]
+> setblock 13706 101 13606 fruitsdelight:durian_leaves[fruit=flowers]
+> setblock 13708 101 13606 fruitsdelight:durian_leaves[fruit=small]
+> setblock 13710 101 13606 fruitsdelight:durian_leaves[fruit=fruits]
+do {"look": {"from": "13698 103 13603", "at": "13698 101.5 13606"}}
+do {"wait": "chunks"}
+shot apple_flowering
+do {"look": {"from": "13700 103 13603", "at": "13700 101.5 13606"}}
+shot apple_fruiting
+do {"look": {"from": "13702 103 13603", "at": "13702 101.5 13606"}}
+shot apple_placed
+do {"look": {"from": "13704 103 13603", "at": "13704 101.5 13606"}}
+shot durian_none
+do {"look": {"from": "13706 103 13603", "at": "13706 101.5 13606"}}
+shot durian_flowers
+do {"look": {"from": "13708 103 13603", "at": "13708 101.5 13606"}}
+shot durian_small
+do {"look": {"from": "13710 103 13603", "at": "13710 101.5 13606"}}
+shot durian_fruits
+look apple_flowering "Growth: 50%", apple_fruiting "Mature", apple_placed no Growth line; durian 0%, 33%, 67%, "Mature"
+> gamerule randomTickSpeed 3
+do {"macro": "clean_shot_end"}

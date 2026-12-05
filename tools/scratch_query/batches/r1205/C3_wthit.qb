@@ -1,0 +1,337 @@
+# Row writer C3 (plan_serious_fixes.md step R, 2026-12-04): WTHIT line tests the server writers skipped as client
+# (S1_skipped.csv). Capture client (run_captures.py serve, full pack), creative single-player void world with
+# platforms near y 100; each row builds its own stone floor at y 100 in its own 16 x 16 area (x 70000 and up).
+# Map: perf/runs/r1205w/C3_map.csv. Not run. Setups as C2_wthit.qb (CQ-WL-05 to -07).
+
+@@section 1
+@@title C3 WTHIT contents, hive, state and campfire lines (r1205)
+@@date 2026-12-04
+@@reviewed 2026-12-04
+@@jars creativecompat creativedelight creativebrewing
+@@sources feature_writeup/wthit_lines.md
+@@code development/creativeCompat/src/main/java/com/SaintAlfonzo/creativecompat/compat/WthitHolderContents.java development/creativeCompat/src/main/java/com/SaintAlfonzo/creativecompat/compat/WthitHive.java development/creativeCompat/src/main/java/com/SaintAlfonzo/creativecompat/compat/WthitStateLines.java development/creativeCompat/src/main/java/com/SaintAlfonzo/creativecompat/compat/StateLines.java development/creativeCompat/src/main/java/com/SaintAlfonzo/creativecompat/compat/WthitCampfire.java development/creativeCompat/src/main/java/com/SaintAlfonzo/creativecompat/compat/WthitSheetmetalTank.java development/creativeCompat/src/main/java/com/SaintAlfonzo/creativecompat/compat/WthitKitchenStation.java development/creativeCompat/src/main/resources/assets/creativecompat/state_lines.json development/creativeCompat/src/main/resources/assets/creativecompat/lang/en_us.json
+@@table
+
+## CQ-WL-11 | Jar of honey, goblet of water, jar of potions: Contents lines with counts and effect lines (WL-11, WL-12, WL-13)
+@group client
+@commands four Supplementaries jars filled by `/cdevtest use` (6 honey bottles, then 6 more on a second jar; Splash Healing II; Regeneration long; Lingering Regeneration long; Poison) and a goblet of water; look at each, shot
+@pass WL-11: "Contents: Honey (6 / 12)" and "(12 / 12)"; WL-12: goblet "Contents: Water" with no numbers; WL-13: "Contents: Splash Potion of Healing (1 / 12)" with a blue "Instant Health II" line, Regeneration jar "Regeneration (1:30)", lingering jar "Regeneration (0:22)", Poison jar a red line (LOOK)
+@fails `WthitHolderContents` (fluid count from the jar's soft fluid tank, potion lines from the stored potion); a jar that took nothing: the fake player's use path (the `be` read shows the tank)
+@from WL-11 WL-12 WL-13
+do {"macro": "clean_shot"}
+> forceload add 70000 0 70015 15
+sleep 2
+> fill 70000 100 0 70015 100 15 minecraft:stone
+> fill 70000 101 0 70015 106 15 minecraft:air
+> setblock 70001 101 4 supplementaries:jar
+> setblock 70003 101 4 supplementaries:jar
+> setblock 70005 101 4 supplementaries:goblet
+> setblock 70007 101 4 supplementaries:jar
+> setblock 70009 101 4 supplementaries:jar
+> setblock 70011 101 4 supplementaries:jar
+> setblock 70013 101 4 supplementaries:jar
+> cdevtest use 70001 101 4 held=minecraft:honey_bottle face=up stand=70001,101,6
+> cdevtest use 70001 101 4 held=minecraft:honey_bottle face=up stand=70001,101,6
+> cdevtest use 70001 101 4 held=minecraft:honey_bottle face=up stand=70001,101,6
+> cdevtest use 70001 101 4 held=minecraft:honey_bottle face=up stand=70001,101,6
+> cdevtest use 70001 101 4 held=minecraft:honey_bottle face=up stand=70001,101,6
+> cdevtest use 70001 101 4 held=minecraft:honey_bottle face=up stand=70001,101,6
+> cdevtest be 70001 101 4
+expect verb=be .*honey
+> cdevtest use 70003 101 4 held=minecraft:honey_bottle face=up stand=70003,101,6
+> cdevtest use 70003 101 4 held=minecraft:honey_bottle face=up stand=70003,101,6
+> cdevtest use 70003 101 4 held=minecraft:honey_bottle face=up stand=70003,101,6
+> cdevtest use 70003 101 4 held=minecraft:honey_bottle face=up stand=70003,101,6
+> cdevtest use 70003 101 4 held=minecraft:honey_bottle face=up stand=70003,101,6
+> cdevtest use 70003 101 4 held=minecraft:honey_bottle face=up stand=70003,101,6
+> cdevtest use 70003 101 4 held=minecraft:honey_bottle face=up stand=70003,101,6
+> cdevtest use 70003 101 4 held=minecraft:honey_bottle face=up stand=70003,101,6
+> cdevtest use 70003 101 4 held=minecraft:honey_bottle face=up stand=70003,101,6
+> cdevtest use 70003 101 4 held=minecraft:honey_bottle face=up stand=70003,101,6
+> cdevtest use 70003 101 4 held=minecraft:honey_bottle face=up stand=70003,101,6
+> cdevtest use 70003 101 4 held=minecraft:honey_bottle face=up stand=70003,101,6
+> cdevtest use 70005 101 4 held=minecraft:potion{Potion:'minecraft:water'} face=up stand=70005,101,6
+> cdevtest use 70007 101 4 held=minecraft:splash_potion{Potion:'minecraft:strong_healing'} face=up stand=70007,101,6
+> cdevtest use 70009 101 4 held=minecraft:potion{Potion:'minecraft:long_regeneration'} face=up stand=70009,101,6
+> cdevtest use 70011 101 4 held=minecraft:lingering_potion{Potion:'minecraft:long_regeneration'} face=up stand=70011,101,6
+> cdevtest use 70013 101 4 held=minecraft:potion{Potion:'minecraft:poison'} face=up stand=70013,101,6
+> cdevtest be 70013 101 4
+expect verb=be .*poison
+do {"look": {"from": "70001 103 7", "at": "70001 101 4"}}
+do {"wait": "chunks"}
+do {"wait": 20}
+do {"target": true, "expect": "supplementaries:jar"}
+shot honey_6
+do {"look": {"from": "70003 103 7", "at": "70003 101 4"}}
+do {"wait": 20}
+shot honey_12
+do {"look": {"from": "70005 103 7", "at": "70005 101 4"}}
+do {"wait": 20}
+do {"target": true, "expect": "supplementaries:goblet"}
+shot goblet_water
+do {"look": {"from": "70007 103 7", "at": "70007 101 4"}}
+do {"wait": 20}
+shot splash_healing
+do {"look": {"from": "70009 103 7", "at": "70009 101 4"}}
+do {"wait": 20}
+shot regen_long
+do {"look": {"from": "70011 103 7", "at": "70011 101 4"}}
+do {"wait": 20}
+shot lingering_regen
+do {"look": {"from": "70013 103 7", "at": "70013 101 4"}}
+do {"wait": 20}
+shot poison
+look honey_6 "(6 / 12)", honey_12 "(12 / 12)"; goblet "Contents: Water" no numbers; splash healing "(1 / 12)" + blue Instant Health II; regen 1:30; lingering 0:22; poison red line
+> fill 70000 100 0 70015 106 15 minecraft:air
+> forceload remove 70000 0 70015 15
+do {"macro": "clean_shot_end"}
+
+## CQ-WL-12 | Cookie jar and a bee in a cage: Contents lines (WL-15)
+@group client
+@commands a jar given 5 cookies by `/cdevtest use`; a bot holding a Supplementaries cage right-clicks a bee (`/pbot interact`) and places the cage (`/pbot use`); look at each, shot
+@pass "Contents: Cookie (5 / 12)"; the cage "Contents: Bee" (LOOK)
+@fails `WthitHolderContents` item and mob branches; a cage without the bee: the bot's interact reply (`result=` not SUCCESS or CONSUME) means the capture did not happen, not a line fault
+@from WL-15
+do {"macro": "clean_shot"}
+> forceload add 70032 0 70047 15
+sleep 2
+> fill 70032 100 0 70047 100 15 minecraft:stone
+> fill 70032 101 0 70047 106 15 minecraft:air
+> setblock 70034 101 4 supplementaries:jar
+> cdevtest use 70034 101 4 held=minecraft:cookie face=up stand=70034,101,6
+> cdevtest use 70034 101 4 held=minecraft:cookie face=up stand=70034,101,6
+> cdevtest use 70034 101 4 held=minecraft:cookie face=up stand=70034,101,6
+> cdevtest use 70034 101 4 held=minecraft:cookie face=up stand=70034,101,6
+> cdevtest use 70034 101 4 held=minecraft:cookie face=up stand=70034,101,6
+> cdevtest be 70034 101 4
+expect verb=be .*cookie
+> pbot spawn c3wl12 70040.5 101 8.5 minecraft:overworld survival
+> pbot inv c3wl12 set 0 supplementaries:cage 1
+> pbot inv c3wl12 select 0
+> summon minecraft:bee 70040.5 101 6.5 {NoAI:1b,Tags:["c3wl12bee"]}
+> pbot interact c3wl12 @e[tag=c3wl12bee,limit=1]
+expect verb=pbot.interact .*result=(SUCCESS|CONSUME)
+> pbot use c3wl12 70040 100 4
+> cdevtest be 70040 101 4
+expect verb=be .*[Bb]ee
+do {"look": {"from": "70034 103 7", "at": "70034 101 4"}}
+do {"wait": "chunks"}
+do {"wait": 20}
+do {"target": true, "expect": "supplementaries:jar"}
+shot cookies
+do {"look": {"from": "70040 103 7", "at": "70040 101 4"}}
+do {"wait": 20}
+do {"target": true, "expect": "supplementaries:cage"}
+shot cage_bee
+look cookies "Contents: Cookie (5 / 12)"; cage "Contents: Bee"
+> pbot remove c3wl12
+> kill @e[tag=c3wl12bee]
+> fill 70032 100 0 70047 106 15 minecraft:air
+> forceload remove 70032 0 70047 15
+do {"macro": "clean_shot_end"}
+
+## CQ-WL-13 | Hive with 2 bees and an empty bee nest: Bees line first, Honey Level under it (WL-16, WL-17)
+@group client
+@commands WL-16's setblock (beehive, honey level 3, 2 bees); a bee nest with honey level 2 and no bees; look at each, shot
+@pass WL-16: "Bees: 2 / 3" first, "Honey Level: 3 / 5" under it, no "2 Bee" line; WL-17: "Bees: 0 / 3" first, then "Honey Level: 2 / 5" (LOOK)
+@fails `WthitHive` (bee count from the block entity's data, its line order, the vanilla occupant line hidden)
+@from WL-16 WL-17
+do {"macro": "clean_shot"}
+> forceload add 70064 0 70079 15
+sleep 2
+> fill 70064 100 0 70079 100 15 minecraft:stone
+> fill 70064 101 0 70079 106 15 minecraft:air
+> setblock 70067 101 4 minecraft:beehive[honey_level=3]{Bees:[{EntityData:{id:"minecraft:bee"},MinOccupationTicks:100000},{EntityData:{id:"minecraft:bee"},MinOccupationTicks:100000}]}
+> setblock 70071 101 4 minecraft:bee_nest[honey_level=2]
+do {"look": {"from": "70067 103 7", "at": "70067 101 4"}}
+do {"wait": "chunks"}
+do {"wait": 20}
+do {"target": true, "expect": "minecraft:beehive"}
+shot hive_2_bees
+do {"look": {"from": "70071 103 7", "at": "70071 101 4"}}
+do {"wait": 20}
+do {"target": true, "expect": "minecraft:bee_nest"}
+shot nest_empty
+look hive: Bees 2 / 3 then Honey Level 3 / 5, no "2 Bee"; nest: Bees 0 / 3 then Honey Level 2 / 5
+> fill 70064 100 0 70079 106 15 minecraft:air
+> forceload remove 70064 0 70079 15
+do {"macro": "clean_shot_end"}
+
+## CQ-WL-14 | Servings, Slices, Eggs, Charges, Pickles lines and the state_lines.json override (WL-20, WL-21, WL-22, WL-24)
+@group client
+@commands set states as after the eating the tests name: Roast Chicken block servings 3, Rustic Delight honey pancakes servings 2 (two eaten), cake bites 2, FD apple pie bites 1, Brewin' flaxen cheese wheel servings 1 (cut twice), Incubation hay nest eggs 3, turtle eggs 3, respawn anchor charges 2, 3 sea pickles; look at each, shot; then copy Compat's `state_lines.json` to `kubejs/assets/creativecompat/` without the pickle rule, F3+T, look at the pickles again; remove the copy and F3+T
+@pass WL-20: "Servings: 3 / 4", pancakes "Servings: 4 / 6"; WL-21: cake "Slices: 5 / 7", pie "Slices: 3 / 4", cheese "Slices: 2 / 4" and no "Servings" line; WL-22: "Eggs: 3 / 6", turtle eggs "Eggs" and "Hatching"; WL-24: "Charges: 2 / 4", "Pickles: 3 / 4", gone with the override, back after it is removed (LOOK)
+@fails rule order or `mode` in `state_lines.json` (`taken`, `plus_one`); the override not read: the resource path is `assets/creativecompat/state_lines.json` (the file's own comment says `kubejs/assets/creativecommon/`, which is the wrong folder)
+@from WL-20 WL-21 WL-22 WL-24
+do {"macro": "clean_shot"}
+> forceload add 70096 0 70111 15
+sleep 2
+> fill 70096 100 0 70111 100 15 minecraft:stone
+> fill 70096 101 0 70111 106 15 minecraft:air
+> setblock 70097 101 4 farmersdelight:roast_chicken_block[servings=3]
+> setblock 70099 101 4 rusticdelight:honey_pancakes[servings=2]
+> setblock 70101 101 4 minecraft:cake[bites=2]
+> setblock 70103 101 4 farmersdelight:apple_pie[bites=1]
+> setblock 70105 101 4 brewinandchewin:flaxen_cheese_wheel[servings=1]
+> setblock 70107 101 4 incubation:hay_nest[eggs=3]
+> setblock 70109 101 4 minecraft:turtle_egg[eggs=3,hatch=1]
+> setblock 70097 101 10 minecraft:respawn_anchor[charges=2]
+> setblock 70100 100 10 minecraft:water
+> setblock 70100 101 10 minecraft:water
+> setblock 70100 100 10 minecraft:sea_pickle[pickles=3,waterlogged=true]
+> cdevtest state 70107 101 4
+expect verb=state .*hay_nest\[.*eggs=3
+> cdevtest state 70099 101 4
+expect verb=state .*honey_pancakes\[.*servings=2
+do {"look": {"from": "70097 103 7", "at": "70097 101 4"}}
+do {"wait": "chunks"}
+do {"wait": 20}
+shot roast_chicken
+do {"look": {"from": "70099 103 7", "at": "70099 101 4"}}
+do {"wait": 20}
+shot pancakes
+do {"look": {"from": "70101 103 7", "at": "70101 101 4"}}
+do {"wait": 20}
+shot cake
+do {"look": {"from": "70103 103 7", "at": "70103 101 4"}}
+do {"wait": 20}
+shot apple_pie
+do {"look": {"from": "70105 103 7", "at": "70105 101 4"}}
+do {"wait": 20}
+shot cheese
+do {"look": {"from": "70107 103 7", "at": "70107 101 4"}}
+do {"wait": 20}
+shot hay_nest
+do {"look": {"from": "70109 103 7", "at": "70109 101 4"}}
+do {"wait": 20}
+shot turtle_eggs
+do {"look": {"from": "70097 103 13", "at": "70097 101 10"}}
+do {"wait": 20}
+shot anchor
+do {"look": {"from": "70100 103 13", "at": "70100 100 10"}}
+do {"wait": 20}
+do {"target": true, "expect": "minecraft:sea_pickle"}
+shot pickles
+shell mkdir -p kubejs/assets/creativecompat && unzip -p "$(ls mods/creativecompat-*.jar | head -1)" assets/creativecompat/state_lines.json | python3 -c "import json,sys;d=json.load(sys.stdin);d['rules']=[r for r in d['rules'] if r.get('label')!='pickles'];json.dump(d,open('kubejs/assets/creativecompat/state_lines.json','w'),indent=1);print('rules',len(d['rules']))"
+do {"reload": true}
+do {"look": {"from": "70100 103 13", "at": "70100 100 10"}}
+do {"wait": 20}
+shot pickles_override
+shell rm -f kubejs/assets/creativecompat/state_lines.json; echo removed
+do {"reload": true}
+do {"wait": 20}
+shot pickles_back
+look Servings 3 / 4 and 4 / 6; Slices 5 / 7, 3 / 4, 2 / 4 (cheese: no Servings line); Eggs 3 / 6; turtle Eggs + Hatching; Charges 2 / 4; Pickles 3 / 4, gone in pickles_override, back in pickles_back
+> fill 70096 100 0 70111 106 15 minecraft:air
+> forceload remove 70096 0 70111 15
+do {"macro": "clean_shot_end"}
+
+## CQ-WL-15 | Campfire lines on grass, on a coal block, soul campfire; rain countdown (WL-25, WL-26)
+@group client
+@commands lit campfire on grass and one on a coal block, a lit soul campfire, all open to the sky; look at each, shot; `/weather rain`, look at the grass campfire, frames every 2 s until it is out
+@pass WL-25: grass campfire "Burns forever" and "Rain: Puts it out"; coal block green "Rain: Safe (fuel block below)"; soul campfire "Burns forever" only; WL-26: red "Rain: Going out in 8s" counting down, then the campfire is out and the lines are gone (LOOK)
+@fails `WthitCampfire` (fuel-below check, rain countdown from the campfire's rain timer); no countdown: the rain dousing rule is not on in this pack set (read the campfire state after the frames)
+@from WL-25 WL-26
+do {"macro": "clean_shot"}
+> forceload add 70128 0 70143 15
+sleep 2
+> fill 70128 100 0 70143 100 15 minecraft:stone
+> fill 70128 101 0 70143 120 15 minecraft:air
+> setblock 70130 100 4 minecraft:grass_block
+> setblock 70130 101 4 minecraft:campfire[lit=true]
+> setblock 70134 100 4 minecraft:coal_block
+> setblock 70134 101 4 minecraft:campfire[lit=true]
+> setblock 70138 101 4 minecraft:soul_campfire[lit=true]
+do {"look": {"from": "70130 103 7", "at": "70130 101 4"}}
+do {"wait": "chunks"}
+do {"wait": 20}
+do {"target": true, "expect": "minecraft:campfire"}
+shot grass_campfire
+do {"look": {"from": "70134 103 7", "at": "70134 101 4"}}
+do {"wait": 20}
+shot coal_campfire
+do {"look": {"from": "70138 103 7", "at": "70138 101 4"}}
+do {"wait": 20}
+shot soul_campfire
+do {"look": {"from": "70130 103 7", "at": "70130 101 4"}}
+> weather rain
+do {"wait": 40}
+shot rain_1
+do {"wait": 40}
+shot rain_2
+do {"wait": 40}
+shot rain_3
+do {"wait": 40}
+shot rain_4
+do {"wait": 40}
+shot rain_5
+do {"wait": 40}
+shot rain_6
+do {"wait": 40}
+shot rain_7
+do {"wait": 40}
+shot rain_8
+> cdevtest state 70130 101 4
+expect verb=state .*campfire\[.*lit=false
+> cdevtest state 70134 101 4
+expect verb=state .*campfire\[.*lit=true
+shot rain_after
+look grass: Burns forever + Rain: Puts it out; coal: green Safe line; soul: Burns forever only; rain frames: red Going out in 8s counting down, then out and no lines
+> weather clear
+> fill 70128 100 0 70143 120 15 minecraft:air
+> forceload remove 70128 0 70143 15
+do {"macro": "clean_shot_end"}
+
+## CQ-WL-16 | Keg temperature lines (WL-29, temperature half)
+@group client
+@commands an empty Brewin' keg on stone, then the same keg with lava two blocks away, then with packed ice beside it; look, shot each time
+@pass "Temperature: Normal" on stone; "Warm" or "Hot" by the lava; a cold reading by the ice (LOOK)
+@fails Brewin's own keg WTHIT plugin (`brewinandchewin:keg`) reads the keg's temperature from its neighbors; the line is Brewin's, not Compat's
+@from WL-29
+do {"macro": "clean_shot"}
+> forceload add 70160 0 70175 15
+sleep 2
+> fill 70160 100 0 70175 100 15 minecraft:stone
+> fill 70160 101 0 70175 106 15 minecraft:air
+> setblock 70164 101 4 brewinandchewin:keg
+do {"look": {"from": "70164 103 7", "at": "70164 101 4"}}
+do {"wait": "chunks"}
+do {"wait": 20}
+do {"target": true, "expect": "brewinandchewin:keg"}
+shot keg_normal
+> setblock 70166 101 4 minecraft:lava
+do {"wait": 40}
+shot keg_lava
+> setblock 70166 101 4 minecraft:air
+> setblock 70165 101 4 minecraft:packed_ice
+> setblock 70163 101 4 minecraft:packed_ice
+do {"wait": 40}
+shot keg_ice
+look keg_normal Temperature: Normal; keg_lava Warm or Hot; keg_ice a cold reading
+> fill 70160 100 0 70175 106 15 minecraft:air
+> forceload remove 70160 0 70175 15
+do {"macro": "clean_shot_end"}
+
+## CQ-WL-17 | Keg fermenting line and the wrong-temperature requirement line (WL-29, fermenting half)
+@group client
+@commands a keg at a beer temperature; open it, put in the beer ingredients and water as the recipe book shows; close, look; then put lava next to it; look again
+@pass "Fermenting: Beer n%" with n rising between two shots; by the lava a red "Beer: Must Be ..." line naming the recipe book's requirement (LOOK)
+@fails Brewin's keg plugin; the requirement text comes from the recipe's temperature field
+@from WL-29
+@draft the keg screen's slot numbers and the beer recipe inputs (`/cdevtest uses minecraft:wheat`, `rdetail`) are not read yet; the first runner opens the keg with `use`, reads `widgets` and `slot_item`, and writes the click_slot steps here
+
+## CQ-WL-18 | Sheetmetal tank: one fluid bar on every part, ports once each (WL-27)
+@group client
+@commands build an IE sheetmetal tank (3 x 3 x 4 iron sheetmetal around a treated-wood post base as IE's manual shows), form it with the Engineer's Hammer, fill it with water through a port; look at a wall, the top, the bottom and both ports
+@pass the same fluid bar on every part, each port showing it once (LOOK)
+@fails `WthitSheetmetalTank` (master tank lookup); a part with no bar: `master()` null on that block
+@from WL-27
+@draft the formed structure's block list and the hammer use on its trigger block are not checked against IE 1.19.2 yet; the first runner builds it once (`/cdevtest use X Y Z held=immersiveengineering:hammer`, read `be` for the master) and writes the setblock list here
+
+## CQ-WL-19 | ME Kitchen Station Device Offline / Online lines (WL-28)
+@group client
+@commands an Applied Cooking kitchen station alone; then tied to an AE2 security station on a powered grid (creative energy cell, cable); look at it each time
+@pass alone: red "Device Offline"; tied: green "Device Online" and "Connected to ME Security Terminal at x, y, z" naming the station's position (LOOK)
+@fails `WthitKitchenStation` (`getSecurityStationPos`); offline on a grid: the station is tied by its own link step, not by the cable
+@from WL-28
+@draft how a kitchen station is tied to a security station (link item, menu or adjacency) is not in the writeup; the first runner reads Applied Cooking's menu and writes the steps here

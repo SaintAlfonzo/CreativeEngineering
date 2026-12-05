@@ -1,0 +1,108 @@
+# Scratch run r1205, row writer S2 (fork G4): Flesh That Hates report tests (flesh_that_hates.md section 8) still
+# valid after plan_flesh_that_hates.md and creative_flesh.md (2026-12-04). The rest of FTH-01 to FTH-25 is in
+# perf/runs/r1205w/S2_skipped.csv. One group A boot, normal difficulty; each row has its own area in x 56400 to 56511,
+# z 52000 to 52031, and its own bot. perf/runs/r1205w/S2_map.csv maps test ids to rows.
+
+@@section 1
+@@title S2 Flesh That Hates leftovers (r1205)
+@@date 2026-12-04
+@@reviewed 2026-12-04
+@@jars creativeflesh
+@@sources feature_writeup/flesh_that_hates.md feature_writeup/creative_flesh.md feature_writeup/old_plans_need_execute/plan_flesh_that_hates.md
+@@code development/creativeFlesh
+@@prep difficulty=normal spawn-monsters=true
+
+## SQ-FTH-65 | No Flesh Pillager natural spawns in the Overworld at night after day 3
+@group A
+@commands `cdevtest reg entity` for the kept Flesh Pillager; day 4 midnight; a bot 40 blocks off; `cdevtest natspawn` 3000 monster calls on a plains chunk
+@pass `flesh_that_hates:infected_pillager` is registered (n=1), so the check means something; natspawn spawns monsters (mobs 1 or more) and no `flesh_that_hates:` type (FTH-08; plan_flesh_that_hates.md 3.1: no Overworld spawn)
+@fails the removed Flesh That Hates biome modifier and spawn rule (`fth/FthPackResources.java`), `FthFalseProceduresMixin` (the Pillager's natural spawn rule answers false)
+@jars creativeflesh
+@sources feature_writeup/flesh_that_hates.md feature_writeup/creative_flesh.md
+@code development/creativeFlesh/src/main/java
+@reviewed 2026-12-04
+@from FTH-08
+pace 0.3
+> gamerule doMobSpawning false
+> gamerule doDaylightCycle false
+> time set 114000
+> weather clear 1000000
+> forceload add 56400 52000 56463 52031
+sleep 1
+> cdevtest reg entity ^flesh_that_hates:infected_pillager$
+expect verb=reg kind=entity regex=\S+ n=1\b
+> pbot spawn ft65 56410.5 -60 52008.5 minecraft:overworld creative
+sleep 5
+> cdevtest natspawn 56456 52008 monster calls=3000
+waitlog verb=natspawn calls=3000 mobs=\d+ chunk=3528,3250 300
+expect verb=natspawn calls=3000 mobs=[1-9]\d* chunk=3528,3250 category=monster
+reject verb=natspawn type=flesh_that_hates:
+> pbot remove ft65
+> time set noon
+reject (\[cdevtest\] .*(done=0|error=)|Unknown (item|block|block type|entity)|Incorrect argument for command|Unknown or incomplete command|That position is not loaded|No player was found)
+
+## SQ-FTH-66 | 30 Flesh Humanoids killed by non-player damage outside the Heap hatch no Small Incubator and convert nothing
+@group A
+@commands 30 NoAI Flesh Humanoids (`scp_6101`, upstream SCP-610-1) in a barrier pen in the Overworld; `kill` them (generic damage, no player); `cdevtest tickwarp 400`; `cdevtest entities` over the pen
+@pass `Killed 30 entities`; afterwards no `small_scp_6106` and no flesh mob at all in the pen (FTH-11; incubator hatching S7 gone, plan_flesh_that_hates.md 8)
+@fails `FthCancelProceduresMixin` (the kept mobs' `...EntityDiesProcedure`), death conversion gated to flesh-mob kills in the Heap (`conversion/`)
+@jars creativeflesh
+@sources feature_writeup/flesh_that_hates.md feature_writeup/creative_flesh.md
+@code development/creativeFlesh/src/main/java
+@reviewed 2026-12-04
+@from FTH-11
+pace 0.3
+> gamerule doMobSpawning false
+> gamerule doDaylightCycle false
+> time set noon
+> weather clear 1000000
+> forceload add 56480 52000 56511 52031
+sleep 1
+> fill 56480 -60 52004 56490 -58 52004 minecraft:barrier
+> fill 56480 -60 52014 56490 -58 52014 minecraft:barrier
+> fill 56480 -60 52004 56480 -58 52014 minecraft:barrier
+> fill 56490 -60 52004 56490 -58 52014 minecraft:barrier
+> summon flesh_that_hates:scp_6101 56482.5 -60 52006.5 {NoAI:1b,Tags:["ft66"]}
+> summon flesh_that_hates:scp_6101 56484.5 -60 52006.5 {NoAI:1b,Tags:["ft66"]}
+> summon flesh_that_hates:scp_6101 56486.5 -60 52006.5 {NoAI:1b,Tags:["ft66"]}
+> summon flesh_that_hates:scp_6101 56488.5 -60 52006.5 {NoAI:1b,Tags:["ft66"]}
+> summon flesh_that_hates:scp_6101 56482.5 -60 52008.5 {NoAI:1b,Tags:["ft66"]}
+> summon flesh_that_hates:scp_6101 56484.5 -60 52008.5 {NoAI:1b,Tags:["ft66"]}
+> summon flesh_that_hates:scp_6101 56486.5 -60 52008.5 {NoAI:1b,Tags:["ft66"]}
+> summon flesh_that_hates:scp_6101 56488.5 -60 52008.5 {NoAI:1b,Tags:["ft66"]}
+> summon flesh_that_hates:scp_6101 56482.5 -60 52010.5 {NoAI:1b,Tags:["ft66"]}
+> summon flesh_that_hates:scp_6101 56484.5 -60 52010.5 {NoAI:1b,Tags:["ft66"]}
+> summon flesh_that_hates:scp_6101 56486.5 -60 52010.5 {NoAI:1b,Tags:["ft66"]}
+> summon flesh_that_hates:scp_6101 56488.5 -60 52010.5 {NoAI:1b,Tags:["ft66"]}
+> summon flesh_that_hates:scp_6101 56482.5 -60 52012.5 {NoAI:1b,Tags:["ft66"]}
+> summon flesh_that_hates:scp_6101 56484.5 -60 52012.5 {NoAI:1b,Tags:["ft66"]}
+> summon flesh_that_hates:scp_6101 56486.5 -60 52012.5 {NoAI:1b,Tags:["ft66"]}
+> summon flesh_that_hates:scp_6101 56488.5 -60 52012.5 {NoAI:1b,Tags:["ft66"]}
+> summon flesh_that_hates:scp_6101 56483.5 -60 52007.5 {NoAI:1b,Tags:["ft66"]}
+> summon flesh_that_hates:scp_6101 56485.5 -60 52007.5 {NoAI:1b,Tags:["ft66"]}
+> summon flesh_that_hates:scp_6101 56487.5 -60 52007.5 {NoAI:1b,Tags:["ft66"]}
+> summon flesh_that_hates:scp_6101 56483.5 -60 52009.5 {NoAI:1b,Tags:["ft66"]}
+> summon flesh_that_hates:scp_6101 56485.5 -60 52009.5 {NoAI:1b,Tags:["ft66"]}
+> summon flesh_that_hates:scp_6101 56487.5 -60 52009.5 {NoAI:1b,Tags:["ft66"]}
+> summon flesh_that_hates:scp_6101 56483.5 -60 52011.5 {NoAI:1b,Tags:["ft66"]}
+> summon flesh_that_hates:scp_6101 56485.5 -60 52011.5 {NoAI:1b,Tags:["ft66"]}
+> summon flesh_that_hates:scp_6101 56487.5 -60 52011.5 {NoAI:1b,Tags:["ft66"]}
+> summon flesh_that_hates:scp_6101 56483.5 -60 52013.5 {NoAI:1b,Tags:["ft66"]}
+> summon flesh_that_hates:scp_6101 56485.5 -60 52013.5 {NoAI:1b,Tags:["ft66"]}
+> summon flesh_that_hates:scp_6101 56487.5 -60 52013.5 {NoAI:1b,Tags:["ft66"]}
+> summon flesh_that_hates:scp_6101 56489.5 -60 52005.5 {NoAI:1b,Tags:["ft66"]}
+> summon flesh_that_hates:scp_6101 56481.5 -60 52005.5 {NoAI:1b,Tags:["ft66"]}
+sleep 2
+> cdevtest entities 56485 -60 52009 7 type=flesh_that_hates:scp_6101
+expect verb=entities n=30 by_type=flesh_that_hates:scp_6101:30\b
+> kill @e[type=flesh_that_hates:scp_6101,tag=ft66]
+expect Killed 30 entities
+> cdevtest tickwarp 400
+waitlog verb=tickwarp .*end=done 300
+> cdevtest entities 56485 -60 52009 8 type=flesh_that_hates:small_scp_6106
+expect verb=entities n=0 by_type=-
+> cdevtest entities 56485 -60 52009 8 type=#creativeflesh:flesh_mobs
+expect verb=entities n=0 by_type=-
+> kill @e[type=minecraft:item,x=56480,y=-61,z=52004,dx=10,dy=4,dz=10]
+> fill 56480 -60 52004 56490 -58 52014 minecraft:air
+reject (\[cdevtest\] .*(done=0|error=)|Unknown (item|block|block type|entity)|Incorrect argument for command|Unknown or incomplete command|That position is not loaded|No player was found)

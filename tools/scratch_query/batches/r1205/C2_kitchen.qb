@@ -1,0 +1,225 @@
+# Row writer C2 (fork F3), 2026-12-04: rows for never-run kitchen tests (kitchen.md 8: KT-02 to KT-25).
+# Section 1: server (group A, one restart inside SQ-KT-30); section 2: capture client on the full pack (void world, each
+# row builds its own floor at y 100). Map: perf/runs/r1205w/C2_map.csv.
+
+@@section 1
+@@title SQ-KT kitchen blocks on a server: sink, corner and basket contents across a restart, mortar and slime recipes (r1205 row writer C2)
+@@date 2026-12-04
+@@jars creativedelight creativedevtools
+@@sources feature_writeup/kitchen.md
+@@code development/creativeDelight/src/main/java/com/SaintAlfonzo/creativedelight/compat/cookingforblockheads kubejs/data/creativedelight/kubejs config/cookingforblockheads-common.toml
+@@reviewed 2026-12-04
+@@table
+
+## SQ-KT-30 | sink fills a bucket with nothing piped in; Kitchen Corner and a wood fruit basket keep their items over a restart (KT-02, KT-10, KT-25 contents)
+@group A
+@commands a lone `cookingforblockheads:sink`, `/cdevtest use` with an empty bucket; a `cookingforblockheads:corner` and a `cookingforblockheads:oak_fruit_basket` given items with `/item replace block`; `restart`; `/cdevtest inv` both
+@pass KT-02: the use leaves `main=minecraft:water_bucket`. KT-10 / KT-25: after the restart the corner still holds 5 apples in slot 0 and the basket 3 apples
+@fails sink: `config/cookingforblockheads-common.toml` `sinkRequiresWater = false`; contents: the basket or corner block entity not saved (a wood basket not in the fruit basket block entity type's valid blocks, `BARacks`)
+@reviewed 2026-12-04
+@from KT-02 KT-10 KT-25
+> forceload add 4288 4000 4319 4031
+> fill 4288 -61 4000 4319 -61 4031 minecraft:stone
+> fill 4288 -60 4000 4319 -55 4031 minecraft:air
+> setblock 4292 -60 4004 cookingforblockheads:sink
+> cdevtest use 4292 -60 4004 held=minecraft:bucket face=up
+expect verb=use .*main=minecraft:water_bucket
+> setblock 4296 -60 4004 cookingforblockheads:corner
+> item replace block 4296 -60 4004 container.0 with minecraft:apple 5
+> setblock 4300 -60 4004 cookingforblockheads:oak_fruit_basket
+> item replace block 4300 -60 4004 container.0 with minecraft:apple 3
+> save-all flush
+waitlog Saved the game 120
+restart
+> cdevtest inv 4296 -60 4004
+> cdevtest inv 4300 -60 4004
+expect verb=inv slot=0 item=minecraft:apple\*5
+expect verb=inv slot=0 item=minecraft:apple\*3
+reject verb=\S+ .*done=0
+> fill 4288 -61 4000 4319 -55 4031 minecraft:air
+> forceload remove 4288 4000 4319 4031
+
+## SQ-KT-31 | mortar crafts and the dough-block slime mix exist; racks and baskets break fast with an axe and drop themselves (KT-08, KT-18, KT-22 and KT-25 break halves)
+@group A
+@commands `/cdevtest uses creativedelight:mortar_and_pestle`; `makes create:wheat_flour`; `makes minecraft:slime_block`; `reg block` for the wood racks and baskets; `/cdevtest break` an oak spice rack, crimson tool rack and oak fruit basket with an iron axe
+@pass KT-08: the mortar has grinding crafts (uses n >= 1) and one makes wheat flour; KT-18: a `create:mixing` recipe makes a slime block (heated, dough block + green dye: LOOK rdetail); KT-22 / KT-25: 20 spice racks, 20 tool racks and 20 fruit baskets registered; each break drops the block itself
+@fails mortar: CD `ingredients` scripts (mortar recipes); slime: CD kitchen recipes; racks: `tools/gen_cfb_racks.py` loot tables, `global.tags.mineable` axe tag
+@reviewed 2026-12-04
+@from KT-08 KT-18 KT-22 KT-25
+> cdevtest uses creativedelight:mortar_and_pestle
+> cdevtest makes create:wheat_flour
+> cdevtest makes minecraft:slime_block
+> cdevtest reg block cookingforblockheads:.*_spice_rack
+> cdevtest reg block cookingforblockheads:.*_tool_rack
+> cdevtest reg block cookingforblockheads:.*_fruit_basket
+count verb=uses id=\S+ .*serializer=minecraft:crafting >= 1
+expect verb=makes id=\S+ result=minecraft:slime_block\S* serializer=create:mixing
+> forceload add 4320 4000 4351 4031
+> fill 4320 -61 4000 4351 -61 4031 minecraft:stone
+> fill 4320 -60 4000 4351 -55 4031 minecraft:air
+> setblock 4324 -60 4005 minecraft:stone
+> setblock 4324 -60 4004 cookingforblockheads:oak_spice_rack[facing=north]
+> cdevtest break 4324 -60 4004 held=minecraft:iron_axe
+expect verb=break .*drops=\S*cookingforblockheads:oak_spice_rack:1
+> setblock 4328 -60 4005 minecraft:stone
+> setblock 4328 -60 4004 cookingforblockheads:crimson_tool_rack[facing=north]
+> cdevtest break 4328 -60 4004 held=minecraft:iron_axe
+expect verb=break .*drops=\S*cookingforblockheads:crimson_tool_rack:1
+> setblock 4332 -60 4004 cookingforblockheads:oak_fruit_basket
+> cdevtest break 4332 -60 4004 held=minecraft:iron_axe
+expect verb=break .*drops=\S*cookingforblockheads:oak_fruit_basket:1
+reject verb=\S+ .*done=0
+look the reg counts: spice racks and tool racks 21 each (20 woods plus CfB's own), fruit baskets 21; the mortar uses list grinding crafts; the slime mixing recipe's ingredients are a dough block and green dye, heated
+> fill 4320 -61 4000 4351 -55 4031 minecraft:air
+> forceload remove 4320 4000 4351 4031
+
+@@section 2
+@@title CQ-KT kitchen by hand: coaster models, fridge, corner GUI, wood racks and baskets, JEI pages (r1205 row writer C2)
+@@date 2026-12-04
+@@jars creativedelight creativebrewing creativedevtools
+@@sources feature_writeup/kitchen.md
+@@code development/creativeDelight/src/main/java/com/SaintAlfonzo/creativedelight/compat/cookingforblockheads development/creativeBrewing/members/brewin/src/main/java/umpaz/brewinandchewin/client/renderer/CoasterBlockEntityRenderer.java development/creativeBrewing/members/brewin/src/main/java/umpaz/brewinandchewin/common/block/entity/CoasterBlockEntity.java kubejs/data/creativedelight/kubejs
+@@reviewed 2026-12-04
+@@table
+
+## CQ-KT-32 | coaster draws block-modeled foods in 3D; items with no coaster model are refused, a port drink is taken (KT-19, KT-20)
+@group client
+@commands two coasters filled by real-player uses: (Apple Cider, Hamburger, Long Black Tea, Red Wine) and (Stal Wine, Honey Jar, Enchanted Golden Carrot); a third coaster offered a Blueberry Jelly, a Golden Cookie, Cooked Goose, then Beer; tooltip of the hamburger; shots
+@pass KT-19: the be of coasters 1 and 2 holds the 7 items; tooltip line "Placeable on a coaster"; no `Failed to get model` in latest.log; LOOK: each a small 3D model (wine a bottle, jar a jar, carrot with glint), four fit without much overlap. KT-20: coaster 3 holds only the Beer
+@fails coaster model list `#brewinandchewin:...` tag (304) and `gen_coaster_models.py` models; refusal: the coaster tag check (SQ-KT-21 server half passed r1031)
+@reviewed 2026-12-04
+@from KT-19 KT-20
+do {"macro": "clean_shot"}
+> forceload add 4352 4000 4383 4031
+sleep 2
+> fill 4352 100 4000 4383 100 4031 minecraft:stone
+> fill 4352 101 4000 4383 104 4031 minecraft:air
+> setblock 4356 101 4004 brewinandchewin:coaster
+> setblock 4358 101 4004 brewinandchewin:coaster
+> setblock 4360 101 4004 brewinandchewin:coaster
+do {"look": {"from": "4356 103 4006", "at": "4356 101 4004"}}
+do {"wait": "chunks"}
+> item replace entity @s weapon.mainhand with farmersdelight:apple_cider
+do {"use": true}
+> item replace entity @s weapon.mainhand with farmersdelight:hamburger
+do {"tooltip_text": "held", "expect": "Placeable on a coaster"}
+do {"use": true}
+> item replace entity @s weapon.mainhand with farmersrespite:long_black_tea
+do {"use": true}
+> item replace entity @s weapon.mainhand with vinery:red_wine
+do {"use": true}
+do {"look": {"from": "4358 103 4006", "at": "4358 101 4004"}}
+> item replace entity @s weapon.mainhand with vinery:stal_wine
+do {"use": true}
+> item replace entity @s weapon.mainhand with vintagedelight:honey_jar
+do {"use": true}
+> item replace entity @s weapon.mainhand with goldenfood:enchanted_golden_carrot
+do {"use": true}
+do {"look": {"from": "4360 103 4006", "at": "4360 101 4004"}}
+> item replace entity @s weapon.mainhand with fruitsdelight:blueberry_jelly
+do {"use": true}
+> item replace entity @s weapon.mainhand with goldenfood:golden_cookie
+do {"use": true}
+> item replace entity @s weapon.mainhand with untitledduckmod:cooked_goose
+do {"use": true}
+> item replace entity @s weapon.mainhand with brewinandchewin:beer
+do {"use": true}
+> item replace entity @s weapon.mainhand with minecraft:air
+> cdevtest be 4356 101 4004
+> cdevtest be 4358 101 4004
+> cdevtest be 4360 101 4004
+expect verb=be (?=.*apple_cider)(?=.*hamburger)(?=.*long_black_tea)(?=.*red_wine)
+expect verb=be (?=.*stal_wine)(?=.*honey_jar)(?=.*enchanted_golden_carrot)
+expect verb=be .*brewinandchewin:beer
+reject verb=be .*(blueberry_jelly|golden_cookie|cooked_goose)
+reject Failed to get model
+do {"look": {"from": "4358 102 4007", "at": "4358 101 4004"}}
+shot coasters
+look coasters: 3D models (wines as bottles, the honey jar as a jar, the carrot with glint, cider, hamburger, tea), none flat or invisible, four fit without much overlap; the third coaster holds only the beer
+> fill 4352 100 4000 4383 104 4031 minecraft:air
+> forceload remove 4352 4000 4383 4031
+do {"macro": "clean_shot_end"}
+
+## CQ-KT-33 | 2-tall fridge with its top box, candle, dyed fridge; Kitchen Corner opens a chest titled "Kitchen Corner" (KT-06, KT-09)
+@group client
+@commands a 2-tall fridge (south) beside a full block, a candle on the fridge top; a second fridge dyed red (use with red dye); open the fridge door (use) and shoot it; a `cookingforblockheads:corner`, use, screen info
+@pass KT-06 (LOOK): CfB's own body and doors, a textured white box on top level with the full block, the candle sits on it, the door opens and passes under the box, the dyed fridge's body and box red. KT-09: the corner screen title is "Kitchen Corner" and it has 27 slots (3 rows)
+@fails fridge box: `FridgeTopFill.wrap` / model map key (latest.log `[blockheads_additions] ... did not load`); corner: `CompartmentPacks` / CD corner storage menu
+@reviewed 2026-12-04
+@from KT-06 KT-09
+do {"macro": "clean_shot"}
+> forceload add 4384 4000 4415 4031
+sleep 2
+> fill 4384 100 4000 4415 100 4031 minecraft:stone
+> fill 4384 101 4000 4415 105 4031 minecraft:air
+> setblock 4388 101 4004 cookingforblockheads:fridge[facing=south]
+> setblock 4388 102 4004 cookingforblockheads:fridge[facing=south]
+> setblock 4389 101 4004 minecraft:stone
+> setblock 4389 102 4004 minecraft:stone
+> setblock 4388 103 4004 minecraft:candle[lit=true]
+> setblock 4391 101 4004 cookingforblockheads:fridge[facing=south]
+> setblock 4391 102 4004 cookingforblockheads:fridge[facing=south]
+> item replace entity @s weapon.mainhand with minecraft:red_dye
+do {"look": {"from": "4391 103 4007", "at": "4391 101 4004"}}
+do {"wait": "chunks"}
+do {"use": true}
+> item replace entity @s weapon.mainhand with minecraft:air
+do {"look": {"from": "4389 103 4009", "at": "4389 102 4004"}}
+do {"wait": 10}
+shot fridges
+do {"look": {"from": "4388 103 4007", "at": "4388 101 4004"}}
+do {"use": true}
+do {"wait": 20}
+shot fridge_open
+do {"screen": "close"}
+> setblock 4396 101 4004 cookingforblockheads:corner
+do {"look": {"from": "4396 103 4007", "at": "4396 101 4004"}}
+do {"use": true}
+do {"screen_info": true, "expect": "title \"Kitchen Corner\""}
+do {"slot_item": 26}
+do {"screen": "close"}
+look fridges: CfB body and doors not stretched, a textured white box on top level with the stone column, the candle on it; the right fridge red on body and box; fridge_open: the door open, passing under the box
+> fill 4384 100 4000 4415 105 4031 minecraft:air
+> forceload remove 4384 4000 4415 4031
+do {"macro": "clean_shot_end"}
+
+## CQ-KT-34 | wood racks and baskets in JEI and on a wall; mortar and slime-block pages in JEI (KT-08, KT-18, KT-22, KT-25 client halves)
+@group client
+@commands JEI searches `spice rack`, `tool rack`, `fruit basket`; uses of the Mortar and Pestle; recipes of Slime Block; an oak spice rack, crimson tool rack, rubberwood spice rack and an oak fruit basket placed on a stone wall facing each way (setblock), shots
+@pass KT-22 / KT-25: the searches find 21 each (20 woods plus CfB's own); LOOK: each rack drawn in its wood, no purple-black, all four facings; the basket in oak planks. KT-08: the mortar's uses page lists the grinding crafts (wheat -> wheat flour among them). KT-18: the slime block's Mixing page (dough block + green dye, heated)
+@fails racks: `tools/gen_cfb_racks.py` blockstates, models, textures under `textures/block/rack/`; JEI: CfB's tab registration of the wood blocks
+@reviewed 2026-12-04
+@from KT-08 KT-18 KT-22 KT-25
+do {"macro": "clean_shot"}
+do {"wait": "jei"}
+do {"jei_search": "spice rack"}
+do {"jei_search": "tool rack"}
+do {"jei_search": "fruit basket"}
+expect READ jei_search "spice rack" n 2\d
+expect READ jei_search "tool rack" n 2\d
+expect READ jei_search "fruit basket" n 2\d
+do {"jei_search": ""}
+do {"screen": "jei_uses:creativedelight:mortar_and_pestle"}
+shot mortar_uses
+do {"screen": "jei_recipes:minecraft:slime_block"}
+shot slime_block_recipes
+do {"screen": "close"}
+> forceload add 4416 4000 4447 4031
+sleep 2
+> fill 4416 100 4000 4447 100 4031 minecraft:stone
+> fill 4416 101 4000 4447 105 4031 minecraft:air
+> fill 4420 101 4004 4422 103 4006 minecraft:stone
+> setblock 4421 102 4003 cookingforblockheads:oak_spice_rack[facing=north]
+> setblock 4423 102 4005 cookingforblockheads:crimson_tool_rack[facing=east]
+> setblock 4421 102 4007 cookingforblockheads:rubberwood_spice_rack[facing=south]
+> setblock 4419 102 4005 cookingforblockheads:oak_tool_rack[facing=west]
+> setblock 4426 101 4005 cookingforblockheads:oak_fruit_basket
+do {"look": {"from": "4425 104 4010", "at": "4421 102 4005"}}
+do {"wait": "chunks"}
+shot racks_se
+do {"look": {"from": "4417 104 4000", "at": "4421 102 4005"}}
+shot racks_nw
+look searches: 21 spice racks, 21 tool racks, 21 fruit baskets; racks drawn in their wood (oak, crimson, rubberwood), hooks on, no purple-black on any facing; basket in oak; mortar uses: grinding crafts including wheat flour; slime block: a Mixing page with a dough block and green dye, heated
+> fill 4416 100 4000 4447 105 4031 minecraft:air
+> forceload remove 4416 4000 4447 4031
+do {"macro": "clean_shot_end"}

@@ -1,0 +1,51 @@
+# Scratch run r1205, row writer S1 (2026-12-04): pack tooling tests a scratch server can run (pack_tooling.md).
+# Group A superflat. perf/runs/r1205w/S1_map.csv maps tests.
+
+@@section 1
+@@title S1 pack tooling (r1205)
+@@date 2026-12-04
+@@reviewed 2026-12-04
+@@jars creativecommon creativedevtools
+@@sources feature_writeup/pack_tooling.md
+
+## SQ-TL-11 | NCH strict: an unknown item in a recipe throws; with strict off it only warns
+@group A
+@commands a scratch server script calls `R.shaped('minecraft:stone', ['A'], { A: 'minecraft:not_an_item' }, e)` inside try/catch, `/reload`; again with `global.NCH.strict = false`; the script removed, strict back on, `/reload`
+@pass TL-02: first reload logs `[s1nch] threw` with `[NCH] ... does not exist`; second logs the `[NCH] ... does not exist` warning and `[s1nch] no throw`; the last reload has neither
+@fails NCH `_warn` (strict throw) or the item check in `_validItem`
+@code development/creativeCommon/src/main/resources/kubejs_startup/creativecommon/func/neoCraftHelper.js
+@reviewed 2026-12-04
+@from TL-02
+pace 1
+shell printf '%s\n' "ServerEvents.recipes(e => { var R = global.NCH.forPack('creativecommon'); try { R.shaped('minecraft:stone', ['A'], { A: 'minecraft:not_an_item' }, e, 's1_nch_strict'); console.info('[s1nch] no throw') } catch (x) { console.info('[s1nch] threw ' + x) } })" > kubejs/server_scripts/zz_s1_nch_strict.js
+> reload
+sleep 15
+shell grep -E '\[s1nch\] threw .*\[NCH\].*does not exist' logs/kubejs/server.log
+shell printf '%s\n' "global.NCH.strict = false" "ServerEvents.recipes(e => { var R = global.NCH.forPack('creativecommon'); try { R.shaped('minecraft:stone', ['A'], { A: 'minecraft:not_an_item' }, e, 's1_nch_strict'); console.info('[s1nch] no throw') } catch (x) { console.info('[s1nch] threw ' + x) } })" > kubejs/server_scripts/zz_s1_nch_strict.js
+> reload
+sleep 15
+shell grep -E '\[NCH\].*not_an_item.*does not exist' logs/kubejs/server.log
+shell grep -E '\[s1nch\] no throw' logs/kubejs/server.log
+shell printf '%s\n' "global.NCH.strict = true" > kubejs/server_scripts/zz_s1_nch_strict.js
+> reload
+sleep 15
+shell rm -f kubejs/server_scripts/zz_s1_nch_strict.js
+shell ! grep -E '\[s1nch\]' logs/kubejs/server.log
+> say S1TL TL02DONE
+expect \] S1TL TL02DONE$
+
+## SQ-TL-12 | /dumpall: every dump done, exports written
+@group A
+@commands `/dumpall`; list `kubejs/exported/` files newer than the command
+@pass TL-07: `[dumpall] all N dumps done` (22 on 2026-11-26; the writeup says 22) with no `failed`; at least 20 files under kubejs/exported/ written by it
+@fails a dump that throws (DumpAll in Creative Devtools) or a renamed export path
+@code development/creativeDevtools/src/main/java/com/SaintAlfonzo/creativedevtools/dump kubejs/data/creativedevtools/kubejs/dump
+@reviewed 2026-12-04
+@from TL-07
+shell touch .s1_dumpall_mark
+> dumpall
+waitlog \[dumpall\] all \d+ dumps done 300
+expect \[dumpall\] all 2[0-9] dumps done
+reject \[dumpall\] .*\bfail
+shell n=$(find kubejs/exported -type f -newer .s1_dumpall_mark | wc -l); echo "TL-07 files written: $n"; test "$n" -ge 20
+shell rm -f .s1_dumpall_mark

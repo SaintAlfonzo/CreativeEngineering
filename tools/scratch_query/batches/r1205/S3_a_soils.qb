@@ -1,0 +1,57 @@
+# Scratch run r1205w row writer S3 (fork a, 2026-12-04): crops.md CR-68, plants on Immersive Weathering soils in new
+# chunks with the pack's wild crop placement on (default config). Not run. A fresh normal world (group B); the row locates
+# each biome from 0 0, forceloads a 64 x 64 box and counts plants with the block below them. Map: perf/runs/r1205w/S3_map.csv.
+
+@@section 1
+@@title S3a plants on Immersive Weathering soils (r1205w)
+@@date 2026-12-04
+@@reviewed 2026-12-04
+@@phase worldgen
+@@jars creativedelight creativecommon creativeworldgen
+@@prep difficulty=peaceful spawn-monsters=false spawn-animals=false spawn-npcs=false
+
+## SQ-CR-13 | Soils: Ice Marsh and Orchid Swamp fluvisol and badlands vertisol carry their plants, permafrost none
+@group B
+@commands `terralith:ice_marsh`, `terralith:orchid_swamp` and `minecraft:badlands` located, 64 x 64 boxes counted with the block below each plant
+@pass CR-68: LOOK bushes on Ice Marsh fluvisol, melons and orchids on Orchid Swamp fluvisol, hamimelon possible on badlands vertisol; no count has permafrost under it
+@fails the soil-compat overrides (`tools/gen_soil_compat.py` output in kubejs/data, tag `creativeworldgen:worldgen/grass_like_soils`), or `wild/hamimelon` not taking that tag; one box can miss a rare patch
+@jars creativedelight creativeworldgen
+@code tools/gen_soil_compat.py kubejs/generation_scripts/worldgen/soil_compat_manifest.json kubejs/server_scripts/tags/blocktags.js
+@sources feature_writeup/crops.md
+@reviewed 2026-12-04
+@from CR-68
+pace 0.5
+> gamerule doMobSpawning false
+> execute positioned 0 70 0 run locate biome terralith:ice_marsh
+waitlog (The nearest terralith:ice_marsh is at|Could not find a biome of type "terralith:ice_marsh") 120
+capture S3I is at \[(-?\d+), (~|-?\d+), (-?\d+)\]
+> execute run forceload add {S3I1-32} {S3I3-32} {S3I1+31} {S3I3+31}
+> cdevtest tickwarp 200
+sleep 12
+> cdevtest count {S3I1-32} 50 {S3I3-32} {S3I1+31} 113 {S3I3+31} fruitsdelight:cranberry_bush
+> cdevtest count {S3I1-32} 50 {S3I3-32} {S3I1+31} 113 {S3I3+31} fruitsdelight:blueberry_bush
+> cdevtest count {S3I1-32} 50 {S3I3-32} {S3I1+31} 113 {S3I3+31} minecraft:sweet_berry_bush
+> cdevtest count {S3I1-32} 50 {S3I3-32} {S3I1+31} 113 {S3I3+31} immersive_weathering:fluvisol
+> execute run forceload remove {S3I1-32} {S3I3-32} {S3I1+31} {S3I3+31}
+> execute positioned 0 70 0 run locate biome terralith:orchid_swamp
+waitlog (The nearest terralith:orchid_swamp is at|Could not find a biome of type "terralith:orchid_swamp") 120
+capture S3O is at \[(-?\d+), (~|-?\d+), (-?\d+)\]
+> execute run forceload add {S3O1-32} {S3O3-32} {S3O1+31} {S3O3+31}
+> cdevtest tickwarp 200
+sleep 12
+> cdevtest count {S3O1-32} 50 {S3O3-32} {S3O1+31} 113 {S3O3+31} minecraft:melon
+> cdevtest count {S3O1-32} 50 {S3O3-32} {S3O1+31} 113 {S3O3+31} minecraft:blue_orchid
+> cdevtest count {S3O1-32} 50 {S3O3-32} {S3O1+31} 113 {S3O3+31} immersive_weathering:fluvisol
+> execute run forceload remove {S3O1-32} {S3O3-32} {S3O1+31} {S3O3+31}
+> execute positioned 0 70 0 run locate biome minecraft:badlands
+waitlog (The nearest minecraft:badlands is at|Could not find a biome of type "minecraft:badlands") 120
+capture S3V is at \[(-?\d+), (~|-?\d+), (-?\d+)\]
+> execute run forceload add {S3V1-32} {S3V3-32} {S3V1+31} {S3V3+31}
+> cdevtest tickwarp 200
+sleep 12
+> cdevtest count {S3V1-32} 50 {S3V3-32} {S3V1+31} 113 {S3V3+31} fruitsdelight:hamimelon
+> cdevtest count {S3V1-32} 50 {S3V3-32} {S3V1+31} 113 {S3V3+31} immersive_weathering:vertisol
+> execute run forceload remove {S3V1-32} {S3V3-32} {S3V1+31} {S3V3+31}
+reject verb=count block=\S+ n=[1-9]\d* on=\S*immersive_weathering:permafrost
+look ice marsh: bushes above 0 with on= listing immersive_weathering:fluvisol among the soils; orchid swamp: melons and orchids on fluvisol; badlands: hamimelon on vertisol (can, not must); no plant on permafrost
+reject (\[cdevtest\] .*(done=0|error=)|Unknown (item|block|block type|entity)|Incorrect argument for command|Unknown or incomplete command|That position is not loaded|No player was found)

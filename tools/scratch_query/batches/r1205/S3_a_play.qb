@@ -1,0 +1,353 @@
+# Scratch run r1205w row writer S3 (fork a, 2026-12-04): never-run server tests of advancements, armor effects, camera
+# bags, Creative Oxidation and crops on the superflat (group A). Not run. One boot; each row has its own 32 x 32 cell
+# (x 9600 + 32 n, z 9600) and its own bots. The last row (SQ-AV-06) restarts the server. Map: perf/runs/r1205w/S3_map.csv.
+
+@@section 1
+@@title S3a gameplay: advancements, armor effects, camera bags, oxidation, crops (r1205w)
+@@date 2026-12-04
+@@reviewed 2026-12-04
+@@jars creativecommon creativeequipment creativeengineering creativedelight creativedevtools
+@@prep difficulty=normal spawn-monsters=true spawn-animals=true spawn-npcs=true
+@@prep toml loadingprotection-common.toml '"Loading Protection Configuration"' protectionDuration 1
+@@prep copy tools/scratch_query/c3_probe.js kubejs/server_scripts/zz_c3_probe.js
+
+## SQ-AV-05 | Advancements: /advancement grant of a vanilla advancement is refused as unknown
+@group A
+@commands a bot; `/advancement grant <bot> only minecraft:story/root`
+@pass AV-03: the reply is "Unknown advancement: minecraft:story/root"; nothing granted
+@fails Common's advancement drop (`[advancements] enabled = false`, ServerAdvancementManager mixin) let vanilla advancements load
+@jars creativecommon
+@code development/creativeCommon/src/main/java/com/SaintAlfonzo/creativecommon/mixin development/creativeCommon/src/main/java/com/SaintAlfonzo/creativecommon/CommonConfig.java
+@sources feature_writeup/advancements.md
+@reviewed 2026-12-04
+@from AV-03
+pace 0.3
+> forceload add 9600 9600 9631 9631
+sleep 1
+> pbot spawn av5 9604.5 -60 9604.5 minecraft:overworld survival
+sleep 3
+> advancement grant av5 only minecraft:story/root
+waitlog Unknown advancement: minecraft:story/root 10
+reject Granted the advancement
+> pbot remove av5
+reject (\[cdevtest\] .*(done=0|error=)|Unknown (item|block|block type|entity)|Incorrect argument for command|Unknown or incomplete command|That position is not loaded|No player was found)
+
+## SQ-AE-01 | Armor effects: mountEffectIntervalTicks 20 puts newly equipped horse armor to work within 1 s
+@group A
+@commands config `[perf] mountEffectIntervalTicks = 20` (own config watcher), a tamed horse gets dragon horse armor, ActiveEffects read 1.2 s later; the value goes back to 100
+@pass AE-12: Regeneration, Health Boost and Resistance on the horse 1.2 s after the armor goes on; the config reload lines for 20 and 100
+@fails the horse pass in `armor_effects.js` (interval read through `global.NCH.cfgValue('creativecommon:PERF.mountEffectIntervalTicks')`), or the own config watcher did not reload creativecommon-common.toml
+@jars creativecommon creativeequipment
+@code kubejs/data/creativecommon/kubejs/effects/armor_effects.js development/creativeCommon/src/main/java/com/SaintAlfonzo/creativecommon/CommonConfig.java
+@sources feature_writeup/armor_effects.md
+@reviewed 2026-12-04
+@from AE-12
+pace 0.3
+> gamerule naturalRegeneration false
+> gamerule doMobSpawning false
+> weather clear 1000000
+> forceload add 9632 9600 9663 9631
+sleep 1
+# the horse pass skips a dimension with no player: a bot stands by
+> pbot spawn ae1b 9644.5 -60 9610.5 minecraft:overworld survival
+sleep 3
+shell python3 "$INST/tools/scratch_query/qrun.py" toml config/creativecommon-common.toml perf mountEffectIntervalTicks 20
+waitlog \[creativecommon\] creativecommon-common\.toml reloaded 20
+> summon minecraft:horse 9640 -60 9610 {Tame:1b,NoAI:1b,PersistenceRequired:1b,Tags:["ae1h"]}
+sleep 2
+> item replace entity @e[tag=ae1h,limit=1] horse.armor with dragonloot:dragon_horse_armor
+sleep 1.2
+> data get entity @e[tag=ae1h,limit=1] ActiveEffects
+expect "minecraft:regeneration"
+expect "minecraft:health_boost"
+expect "minecraft:resistance"
+> kill @e[tag=ae1h]
+> pbot remove ae1b
+shell python3 "$INST/tools/scratch_query/qrun.py" toml config/creativecommon-common.toml perf mountEffectIntervalTicks 100
+waitlog \[creativecommon\] creativecommon-common\.toml reloaded 20
+reject (\[cdevtest\] .*(done=0|error=)|Unknown (item|block|block type|entity)|Incorrect argument for command|Unknown or incomplete command|That position is not loaded|No player was found)
+
+## SQ-AE-02 | Magic Resistance I cuts a Botania relic's wrong-player damage from 2 to 1.6
+@group A
+@commands two bots at 20 health hold an Infinite Fruit soulbound to another UUID for 0.3 s (one hit, inside the hurt cooldown); one has Magic Resistance I
+@pass AE-30: the bot with Magic Resistance reads 18.4 health, the control 18.0
+@fails `creativecommon:magic` damage tag (`#creativecommon:psychic` lists `botania-relic`, Botania RelicImpl's damage source) or the Magic Resistance hurt listener
+@jars creativecommon
+@code development/creativeCommon/src/main/resources/data/creativecommon/damage_tags/magic.json development/creativeCommon/src/main/resources/data/creativecommon/damage_tags/psychic.json development/creativeCommon/src/main/java/com/SaintAlfonzo/creativecommon/effect/MagicResistanceEffect.java
+@sources feature_writeup/armor_effects.md
+@reviewed 2026-12-04
+@from AE-30
+pace 0.3
+> gamerule naturalRegeneration false
+> gamerule doMobSpawning false
+> forceload add 9664 9600 9695 9631
+sleep 1
+> pbot spawn ae2m 9668.5 -60 9610.5 minecraft:overworld survival
+> pbot spawn ae2c 9676.5 -60 9610.5 minecraft:overworld survival
+sleep 5
+> clear ae2m
+> effect clear ae2m
+> clear ae2c
+> effect clear ae2c
+> pbot vulnerable ae2m on
+> pbot vulnerable ae2c on
+> effect give ae2m creativecommon:magic_resistance 120 0
+sleep 1
+> data get entity ae2m Health
+expect ae2m has the following entity data: 20\.0f
+pace 0
+> item replace entity ae2m hotbar.4 with botania:infinite_fruit{soulbindUUID:"00000000-0000-0000-0000-00000000a301"}
+> item replace entity ae2c hotbar.4 with botania:infinite_fruit{soulbindUUID:"00000000-0000-0000-0000-00000000a301"}
+sleep 0.3
+> clear ae2m botania:infinite_fruit
+> clear ae2c botania:infinite_fruit
+pace 0.3
+> data get entity ae2m Health
+> data get entity ae2c Health
+expect ae2m has the following entity data: 18\.4\d*f
+expect ae2c has the following entity data: 18\.0f
+> pbot remove ae2m
+> pbot remove ae2c
+reject (\[cdevtest\] .*(done=0|error=)|Unknown (item|block|block type|entity)|Incorrect argument for command|Unknown or incomplete command|That position is not loaded|No player was found)
+
+## SQ-CB-01 | Camera bags: blue dye in the grid colors a leather bag; a water cauldron washes it
+@group A
+@commands `zc3 craft` a leather bag with blue dye on a bot's crafting grid; the fake player uses a dyed bag on a full water cauldron
+@pass CB-08 (grid and wash half): the craft gives a leather bag with `display:{color:...}`; after the wash the held bag has no tag and the cauldron is at level 2
+@fails the dye half: CameraBagItem not a DyeableLeatherItem, or a pack recipe shadows `armordye`; the wash half: no `CauldronInteraction.WATER` entry for the bag items (1.19.2 registers DYED_ITEM only for the vanilla leather items; the bag code adds none)
+@jars creativeequipment
+@code development/exposureBackport/src/extras/java/com/SaintAlfonzo/exposureextras/camerabag/CameraBagItem.java development/exposureBackport/src/extras/java/com/SaintAlfonzo/exposureextras/camerabag/CameraBag.java
+@sources feature_writeup/camera_bags.md
+@reviewed 2026-12-04
+@from CB-08
+pace 0.3
+> forceload add 9696 9600 9727 9631
+sleep 1
+> pbot spawn cb1g 9700.5 -60 9604.5 minecraft:overworld creative
+sleep 3
+> zc3 craft cb1g exposureextras:leather_camera_bag|minecraft:blue_dye|-|-|-|-|-|-|-
+waitlog \[c3\] (craft|done) 10
+expect \[c3\] craft: recipe \S+ -> 1 exposureextras:leather_camera_bag nbt \{.*display:\{color:\d+
+> setblock 9708 -60 9610 minecraft:water_cauldron[level=3]
+> cdevtest use 9708 -60 9610 held=exposureextras:leather_camera_bag{display:{color:3949738}} face=up stand=9708,-60,9612
+expect verb=use main=exposureextras:leather_camera_bag\*1 off=
+reject verb=use main="?exposureextras:leather_camera_bag\*1\{display
+> execute if block 9708 -60 9610 minecraft:water_cauldron[level=2] run say S3A CB1WASHED
+expect \] S3A CB1WASHED\s*$
+> pbot remove cb1g
+reject (\[cdevtest\] .*(done=0|error=)|Unknown (item|block|block type|entity)|Incorrect argument for command|Unknown or incomplete command|That position is not loaded|No player was found)
+
+## SQ-CB-02 | Camera bags: a leather bag burnt in lava spills its contents; a netherite bag survives lava
+@group A
+@commands item entities in two lava pools: a leather bag holding a camera and a film roll, a netherite bag holding a camera
+@pass CB-09: camera and film item entities appear when the leather bag burns, and are gone (burnt) a few seconds later; CB-04 (lava half): the netherite bag is still there after 6 s
+@fails `CameraBagItem.onDestroyed` (ItemUtils.onContainerDestroyed with CameraBag.contents) or the netherite tier's `fireResistant()`
+@jars creativeequipment
+@code development/exposureBackport/src/extras/java/com/SaintAlfonzo/exposureextras/camerabag/CameraBagItem.java development/exposureBackport/src/extras/java/com/SaintAlfonzo/exposureextras/camerabag/CameraBagTier.java
+@sources feature_writeup/camera_bags.md
+@reviewed 2026-12-04
+@from CB-09 CB-04
+pace 0.3
+> gamerule doFireTick false
+> forceload add 9728 9600 9759 9631
+sleep 1
+> fill 9731 -62 9607 9735 -60 9611 minecraft:stone
+> fill 9732 -61 9608 9734 -61 9610 minecraft:lava
+> fill 9741 -62 9607 9745 -60 9611 minecraft:stone
+> fill 9742 -61 9608 9744 -61 9610 minecraft:lava
+> summon minecraft:item 9743.5 -60.8 9609.5 {Tags:["cb2n"],Item:{id:"exposureextras:netherite_camera_bag",Count:1b,tag:{CameraBag:{Items:[{Slot:0b,id:"exposure:camera",Count:1b}]}}}}
+pace 0
+> summon minecraft:item 9733.5 -60.8 9609.5 {Tags:["cb2l"],Item:{id:"exposureextras:leather_camera_bag",Count:1b,tag:{CameraBag:{Items:[{Slot:0b,id:"exposure:camera",Count:1b},{Slot:1b,id:"exposure:black_and_white_film",Count:1b}]}}}}
+> cdevtest waitcount @e[type=minecraft:item,x=9733,y=-61,z=9609,distance=..6,nbt={Item:{id:'exposure:camera'}}] 1 9 100
+pace 0.3
+expect verb=waitcount end=ok
+sleep 6
+> execute unless entity @e[tag=cb2l] run say S3A CB2LEATHERGONE
+expect \] S3A CB2LEATHERGONE\s*$
+> execute if entity @e[tag=cb2n] run say S3A CB2NETHERITEKEPT
+expect \] S3A CB2NETHERITEKEPT\s*$
+> execute unless entity @e[type=minecraft:item,x=9733,y=-61,z=9609,distance=..6,nbt={Item:{id:"exposure:camera"}}] run say S3A CB2CONTENTSBURNT
+look CB-09 "and burn": S3A CB2CONTENTSBURNT means the spilled camera burnt too (item physics); its absence is a note, not a fail
+> kill @e[tag=cb2n]
+reject (\[cdevtest\] .*(done=0|error=)|Unknown (item|block|block type|entity)|Incorrect argument for command|Unknown or incomplete command|That position is not loaded|No player was found)
+
+## SQ-OXD-17 | Oxidation: wrenching to glass and back, encasing and un-encasing a pipe, and a tank turned boiler keep stage and wax
+@group A
+@commands the fake player wrenches a weathered Fluid Pipe to glass and back, encases it with a casing, wrenches the casing off; same with a waxed exposed pipe; a Steam Engine goes on a weathered Fluid Tank
+@pass OXD-10: every step keeps `creativeoxidation_stage` (and `creativeoxidation_waxed=true` on the waxed pipe); the tank stays weathered with the engine on it
+@fails ConversionStage (remember / restore) or FluidTransportBehaviourMixin on `cacheFlows` / `loadFlows` not applied; a step Create does without those calls (B4)
+@jars creativeengineering
+@code development/creativeEngineering/members/creativeoxidation/src/main/java/com/SaintAlfonzo/creativeoxidation/ConversionStage.java development/creativeEngineering/members/creativeoxidation/src/main/java/com/SaintAlfonzo/creativeoxidation/OxidationManager.java
+@sources feature_writeup/creative_oxidation.md
+@reviewed 2026-12-04
+@from OXD-10
+pace 0.3
+> forceload add 9760 9600 9791 9631
+sleep 1
+> fill 9762 -61 9604 9788 -61 9620 minecraft:stone
+# weathered pipe in the middle of a straight east-west run
+> fill 9763 -60 9606 9765 -60 9606 create:fluid_pipe[east=true,west=true]
+> setblock 9764 -60 9606 create:fluid_pipe[east=true,west=true,creativeoxidation_stage=weathered]
+> cdevtest use 9764 -60 9606 held=create:wrench face=up stand=9764,-60,9608
+> execute if block 9764 -60 9606 create:glass_fluid_pipe[creativeoxidation_stage=weathered] run say S3A OXD17GLASS
+expect \] S3A OXD17GLASS\s*$
+> cdevtest use 9764 -60 9606 held=create:wrench face=up stand=9764,-60,9608
+> execute if block 9764 -60 9606 create:fluid_pipe[creativeoxidation_stage=weathered] run say S3A OXD17BACK
+expect \] S3A OXD17BACK\s*$
+> cdevtest use 9764 -60 9606 held=create:copper_casing face=up stand=9764,-60,9608
+> execute if block 9764 -60 9606 create:encased_fluid_pipe[creativeoxidation_stage=weathered] run say S3A OXD17ENCASED
+expect \] S3A OXD17ENCASED\s*$
+> cdevtest use 9764 -60 9606 held=create:wrench face=up stand=9764,-60,9608
+> execute if block 9764 -60 9606 create:fluid_pipe[creativeoxidation_stage=weathered] run say S3A OXD17UNCASED
+expect \] S3A OXD17UNCASED\s*$
+# waxed exposed pipe
+> fill 9769 -60 9606 9771 -60 9606 create:fluid_pipe[east=true,west=true]
+> setblock 9770 -60 9606 create:fluid_pipe[east=true,west=true,creativeoxidation_stage=exposed,creativeoxidation_waxed=true]
+> cdevtest use 9770 -60 9606 held=create:wrench face=up stand=9770,-60,9608
+> execute if block 9770 -60 9606 create:glass_fluid_pipe[creativeoxidation_stage=exposed,creativeoxidation_waxed=true] run say S3A OXD17WGLASS
+expect \] S3A OXD17WGLASS\s*$
+> cdevtest use 9770 -60 9606 held=create:wrench face=up stand=9770,-60,9608
+> execute if block 9770 -60 9606 create:fluid_pipe[creativeoxidation_stage=exposed,creativeoxidation_waxed=true] run say S3A OXD17WBACK
+expect \] S3A OXD17WBACK\s*$
+> cdevtest use 9770 -60 9606 held=create:copper_casing face=up stand=9770,-60,9608
+> execute if block 9770 -60 9606 create:encased_fluid_pipe[creativeoxidation_stage=exposed,creativeoxidation_waxed=true] run say S3A OXD17WENCASED
+expect \] S3A OXD17WENCASED\s*$
+> cdevtest use 9770 -60 9606 held=create:wrench face=up stand=9770,-60,9608
+> execute if block 9770 -60 9606 create:fluid_pipe[creativeoxidation_stage=exposed,creativeoxidation_waxed=true] run say S3A OXD17WUNCASED
+expect \] S3A OXD17WUNCASED\s*$
+# weathered tank becomes a boiler
+> setblock 9776 -60 9612 create:fluid_tank[creativeoxidation_stage=weathered]
+> cdevtest use 9776 -60 9612 held=create:steam_engine face=north stand=9776,-60,9610
+> execute if block 9776 -60 9611 create:steam_engine run say S3A OXD17ENGINE
+expect \] S3A OXD17ENGINE\s*$
+> execute if block 9776 -60 9612 create:fluid_tank[creativeoxidation_stage=weathered] run say S3A OXD17BOILER
+expect \] S3A OXD17BOILER\s*$
+reject (\[cdevtest\] .*(done=0|error=)|Unknown (item|block|block type|entity)|Incorrect argument for command|Unknown or incomplete command|That position is not loaded|No player was found)
+
+## SQ-CR-01 | Crops: Vinery grape bush features land on humus and fluvisol patches
+@group A
+@commands a 15 x 15 humus patch and a 15 x 15 fluvisol patch (the features' xz spread is 7); `/place feature vinery:red_grape_bush` and `vinery:taiga_white_grape_bush` at each centre; block counts with the block below
+@pass CR-14a: each place answers "Placed"; red and taiga white bushes stand on humus and on fluvisol
+@fails the soil-compat overrides `kubejs/data/vinery/worldgen/configured_feature/*_grape_bush.json` (below-block test `#creativeworldgen:worldgen/grass_like_soils`) or that tag
+@jars creativedelight creativebrewing
+@code kubejs/data/vinery/worldgen/configured_feature tools/gen_soil_compat.py kubejs/server_scripts/tags/blocktags.js
+@sources feature_writeup/crops.md
+@reviewed 2026-12-04
+@from CR-14a
+pace 0.3
+> forceload add 9792 9600 9823 9631
+sleep 1
+> fill 9792 -60 9600 9823 -55 9631 minecraft:air
+> fill 9793 -61 9601 9807 -61 9615 immersive_weathering:humus
+> fill 9808 -61 9616 9822 -61 9630 immersive_weathering:fluvisol
+> place feature vinery:red_grape_bush 9800 -60 9608
+> place feature vinery:taiga_white_grape_bush 9800 -60 9608
+> place feature vinery:red_grape_bush 9815 -60 9623
+> place feature vinery:taiga_white_grape_bush 9815 -60 9623
+count Placed "vinery:(red|taiga_white)_grape_bush" >= 4
+reject Failed to place feature
+> cdevtest count 9793 -60 9601 9807 -60 9615 vinery:red_grape_bush
+> cdevtest count 9793 -60 9601 9807 -60 9615 vinery:taiga_grape_bush_white
+> cdevtest count 9808 -60 9616 9822 -60 9630 vinery:red_grape_bush
+> cdevtest count 9808 -60 9616 9822 -60 9630 vinery:taiga_grape_bush_white
+expect verb=count block=vinery:red_grape_bush n=[1-9]\d* on=\S*immersive_weathering:humus
+expect verb=count block=vinery:taiga_grape_bush_white n=[1-9]\d* on=\S*immersive_weathering:humus
+expect verb=count block=vinery:red_grape_bush n=[1-9]\d* on=\S*immersive_weathering:fluvisol
+expect verb=count block=vinery:taiga_grape_bush_white n=[1-9]\d* on=\S*immersive_weathering:fluvisol
+reject (\[cdevtest\] .*(done=0|error=)|Unknown (item|block|block type|entity)|Incorrect argument for command|Unknown or incomplete command|That position is not loaded|No player was found)
+
+## SQ-CR-02 | Crops: tobacco on soaked Fertile Soil grows faster than on dry Fertile Soil
+@group A
+@commands 9 tobacco plants on soaked Fertile Soil (`mulch_block[moisture=7]`) and 9 on dry (`moisture=0`), daylight, 12 random-tick rounds on both rows; stages read
+@pass CR-24: LOOK the soaked row's mean `blockstate` is above the dry row's (soaked mulch bone-meals tobacco through MulchBlockCropGrowthMixin); both rows still there
+@fails `MulchBlockCropGrowthMixin` (tag `creativedelight:crops/farmland_crops`), or tobacco not on `creativedelight:crops/farmland_soils`
+@jars creativedelight
+@code development/creativeDelight/src/main/java/com/SaintAlfonzo/creativedelight/mixin/immersiveweathering/MulchBlockCropGrowthMixin.java development/creativeDelight/src/main/java/com/SaintAlfonzo/creativedelight/crops/CropParity.java
+@sources feature_writeup/crops.md
+@reviewed 2026-12-04
+@from CR-24
+pace 0.3
+> gamerule doDaylightCycle false
+> time set noon
+> weather clear 1000000
+> forceload add 9824 9600 9855 9631
+sleep 1
+> fill 9824 -62 9600 9855 -62 9631 minecraft:stone
+> fill 9824 -61 9600 9855 -61 9631 minecraft:stone
+> fill 9824 -60 9600 9855 -50 9631 minecraft:air
+> fill 9828 -61 9606 9836 -61 9606 immersive_weathering:mulch_block[moisture=7]
+> fill 9828 -61 9612 9836 -61 9612 immersive_weathering:mulch_block[moisture=0]
+> fill 9828 -60 9606 9836 -60 9606 the_dirty_stuff:tobacco_seeds[blockstate=0]
+> fill 9828 -60 9612 9836 -60 9612 the_dirty_stuff:tobacco_seeds[blockstate=0]
+> cdevtest randomtick 9828 -61 9606 9836 -60 9606 12 nofluids
+> cdevtest randomtick 9828 -61 9612 9836 -60 9612 12 nofluids
+> cdevtest ages 9828 -60 9606 9836 -60 9606 the_dirty_stuff:tobacco_seeds prop=blockstate
+> cdevtest ages 9828 -60 9612 9836 -60 9612 the_dirty_stuff:tobacco_seeds prop=blockstate
+expect verb=ages block=the_dirty_stuff:tobacco_seeds prop=blockstate n=9 mean=
+count verb=ages block=the_dirty_stuff:tobacco_seeds prop=blockstate n=9 >= 2
+look the first ages line (soaked) has a higher mean than the second (dry); equal means with both at 0 = tobacco never ticked (raise the rounds)
+reject (\[cdevtest\] .*(done=0|error=)|Unknown (item|block|block type|entity)|Incorrect argument for command|Unknown or incomplete command|That position is not loaded|No player was found)
+
+## SQ-CR-03 | Crops: a pineapple sapling plants on sand and coarse dirt, not on grass or farmland
+@group A
+@commands the fake player uses a Pineapple Sapling on the top face of sand, coarse dirt, a grass block and farmland
+@pass CR-36: a plant stands above sand and coarse dirt; the space above grass and farmland stays air
+@fails Fruits Delight's pineapple block survival rule (`#fruitsdelight:pineapple_grows_on`) or a pack tag edit
+@jars creativedelight
+@code kubejs/server_scripts/tags/blocktags.js
+@sources feature_writeup/crops.md
+@reviewed 2026-12-04
+@from CR-36
+pace 0.3
+> forceload add 9856 9600 9887 9631
+sleep 1
+> fill 9856 -60 9600 9887 -55 9631 minecraft:air
+> setblock 9860 -61 9606 minecraft:sand
+> setblock 9864 -61 9606 minecraft:coarse_dirt
+> setblock 9868 -61 9606 minecraft:grass_block
+> setblock 9872 -61 9606 minecraft:farmland[moisture=7]
+> cdevtest use 9860 -61 9606 held=fruitsdelight:pineapple_sapling face=up stand=9860,-60,9608
+> cdevtest use 9864 -61 9606 held=fruitsdelight:pineapple_sapling face=up stand=9864,-60,9608
+> cdevtest use 9868 -61 9606 held=fruitsdelight:pineapple_sapling face=up stand=9868,-60,9608
+> cdevtest use 9872 -61 9606 held=fruitsdelight:pineapple_sapling face=up stand=9872,-60,9608
+> execute unless block 9860 -60 9606 minecraft:air run say S3A CR03SAND
+> execute unless block 9864 -60 9606 minecraft:air run say S3A CR03COARSE
+> execute if block 9868 -60 9606 minecraft:air run say S3A CR03GRASSREFUSED
+> execute if block 9872 -60 9606 minecraft:air run say S3A CR03FARMREFUSED
+expect \] S3A CR03SAND\s*$
+expect \] S3A CR03COARSE\s*$
+expect \] S3A CR03GRASSREFUSED\s*$
+expect \] S3A CR03FARMREFUSED\s*$
+> cdevtest state 9860 -60 9606
+reject (\[cdevtest\] .*(done=0|error=)|Unknown (item|block|block type|entity)|Incorrect argument for command|Unknown or incomplete command|That position is not loaded|No player was found)
+
+## SQ-AV-06 | Advancements: a dedicated-server join logs "left out" once per data load and drops the saved progress
+@group A
+@commands a bot joins and leaves (its advancement file is written); its file gets a `minecraft:story/root` entry while the server is down; restart, the bot joins again
+@pass AV-05: the new boot logs `[advancements] N advancements left out` exactly once; the join logs "Ignored advancement 'minecraft:story/root'"; no ERROR naming advancements
+@fails Common's ServerAdvancementManager mixin (left-out line) or a changed vanilla PlayerAdvancements load
+@jars creativecommon
+@code development/creativeCommon/src/main/java/com/SaintAlfonzo/creativecommon/mixin development/creativeCommon/src/main/java/com/SaintAlfonzo/creativecommon/CommonConfig.java
+@sources feature_writeup/advancements.md
+@reviewed 2026-12-04
+@from AV-05
+pace 0.3
+> forceload add 9888 9600 9919 9631
+sleep 1
+> pbot spawn av6 9892.5 -60 9604.5 minecraft:overworld survival
+sleep 3
+> save-all flush
+> pbot remove av6
+sleep 2
+> save-all flush
+sleep 2
+edit python3 -c "import glob,json; fs=glob.glob('*/advancements/*.json'); [json.dump(dict(json.load(open(p)),**{'minecraft:story/root':{'criteria':{'crafting_table':'2026-12-04 00:00:00 +0000'},'done':True}}),open(p,'w')) for p in fs]; print(len(fs),'files')"
+restart
+> forceload add 9888 9600 9919 9631
+sleep 2
+> pbot spawn av6 9892.5 -60 9604.5 minecraft:overworld survival
+waitlog Ignored advancement 'minecraft:story/root' 20
+count \[advancements\] \d+ advancements left out == 1
+reject ERROR\].*[Aa]dvancement
+> pbot remove av6
+reject (\[cdevtest\] .*(done=0|error=)|Unknown (item|block|block type|entity)|Incorrect argument for command|Unknown or incomplete command|That position is not loaded|No player was found)

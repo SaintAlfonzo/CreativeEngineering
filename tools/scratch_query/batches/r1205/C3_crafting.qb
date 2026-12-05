@@ -1,0 +1,462 @@
+# Row writer C3 (plan_serious_fixes.md step R, 2026-12-04): crafting-grid, smithing and inventory-screen tests the
+# server writers skipped (S1, S2, S4 _skipped.csv: "no verb crafts in a grid", "client inventory screen").
+# Capture client, creative single-player void world; each row builds its own floor at y 100 (x 70192 and up).
+# Crafting table menu: 0 result, 1-9 grid (row by row), 10-36 main inventory (inventory.0 = 10), 37-45 hotbar.
+# Smithing table (Armor Trims): 0 template, 1 base, 2 addition, 3 result, 4-30 main, 31-39 hotbar (as CQ-SH-02 in
+# C2_shields.qb; read `slot_item` before trusting it). Map: perf/runs/r1205w/C3_map.csv. Not run.
+
+@@section 1
+@@title C3 crafting grids, smithing and inventory clicks (r1205)
+@@date 2026-12-04
+@@reviewed 2026-12-04
+@@jars creativecommon creativeequipment creativedelight creativebrewing
+@@sources feature_writeup/lunchboxes.md feature_writeup/backpack_skins.md feature_writeup/gear_tuning.md feature_writeup/shields.md feature_writeup/food_dictionary.md feature_writeup/alcohol_part_b.md feature_writeup/storage_audit.md
+@@code kubejs/data/creativedelight/kubejs/solapplepie/lunchboxes.js development/creativeCommon/src/main/resources/kubejs_startup/creativecommon/func/neoCraftHelper.js
+@@table
+
+## CQ-LB-04 | Copper Lunchbox from 6 copper and an empty Bundle; a full Bundle refused; Iron upgrade keeps food, slots and name (LB-03, LB-04)
+@group client
+@commands crafting table; copper ingots in the ` A / ABA / AAA` shape with an empty Bundle in the middle, read the result; same with a Bundle holding a stone; then a renamed Copper Lunchbox holding 3 foods in slots 0, 2, 4 in the middle of 6 iron ingots, read the result
+@pass LB-03: result `solapplepie:lunchbox` with the empty Bundle; empty result with the full Bundle; LB-04: result `solapplepie:golden_lunchbox` whose NBT holds the same 3 foods in the same slots and the name `Picnic`
+@fails no copper result: the `lunchboxShaped` recipe in lunchboxes.js (bundle ingredient) or the NCH helper; food or name lost: `LunchboxShapedRecipe` (Creative Delight) (copies contents and display name)
+@from LB-03 LB-04
+@code kubejs/data/creativedelight/kubejs/solapplepie/lunchboxes.js development/creativeCommon/src/main/resources/kubejs_startup/creativecommon/func/neoCraftHelper.js development/creativeDelight/src/main/java/com/SaintAlfonzo/creativedelight/lunchbox development/creativeDelight/src/main/java/com/SaintAlfonzo/creativedelight/mixin/solapplepie/LunchboxFoodOnlyMixin.java
+do {"macro": "clean_shot"}
+> forceload add 70192 0 70207 15
+sleep 2
+> fill 70192 100 0 70207 100 15 minecraft:stone
+> fill 70192 101 0 70207 106 15 minecraft:air
+> setblock 70196 101 4 minecraft:crafting_table
+> item replace entity @s hotbar.0 with minecraft:copper_ingot 6
+> item replace entity @s hotbar.1 with minecraft:bundle 1
+> item replace entity @s hotbar.3 with minecraft:bundle{Items:[{id:"minecraft:stone",Count:1b}]} 1
+> item replace entity @s hotbar.4 with minecraft:iron_ingot 6
+> item replace entity @s hotbar.5 with solapplepie:lunchbox{display:{Name:'{"text":"Picnic"}'},Inventory:{Items:[{Slot:0,id:"minecraft:apple",Count:3b},{Slot:2,id:"minecraft:bread",Count:2b},{Slot:4,id:"minecraft:cookie",Count:5b}]}} 1
+do {"look": {"from": "70196 103 7", "at": "70196 101 4"}}
+do {"wait": "chunks"}
+do [{"slot": 8}, {"use": "block"}, {"wait": "screen:CraftingScreen"}]
+do {"slot_item": 37, "expect": "minecraft:copper_ingot x6"}
+do {"click_slot": 37, "button": 0}
+do {"click_slot": 2, "button": 1}
+do {"click_slot": 4, "button": 1}
+do {"click_slot": 6, "button": 1}
+do {"click_slot": 7, "button": 1}
+do {"click_slot": 8, "button": 1}
+do {"click_slot": 9, "button": 1}
+do {"click_slot": 38, "button": 0}
+do {"click_slot": 5, "button": 0}
+do {"wait": 5}
+do {"slot_item": 0, "expect": "solapplepie:lunchbox"}
+shot copper_result
+do {"click_slot": 5, "button": 0}
+do {"click_slot": 38, "button": 0}
+do {"click_slot": 40, "button": 0}
+do {"click_slot": 5, "button": 0}
+do {"wait": 5}
+do {"slot_item": 0, "expect": "empty"}
+shot full_bundle_refused
+do {"screen": "close"}
+> clear @s minecraft:copper_ingot
+> clear @s minecraft:bundle
+do [{"slot": 8}, {"use": "block"}, {"wait": "screen:CraftingScreen"}]
+do {"slot_item": 41, "expect": "minecraft:iron_ingot x6"}
+do {"click_slot": 41, "button": 0}
+do {"click_slot": 2, "button": 1}
+do {"click_slot": 4, "button": 1}
+do {"click_slot": 6, "button": 1}
+do {"click_slot": 7, "button": 1}
+do {"click_slot": 8, "button": 1}
+do {"click_slot": 9, "button": 1}
+do {"click_slot": 42, "button": 0}
+do {"click_slot": 5, "button": 0}
+do {"wait": 5}
+do {"slot_item": 0, "expect": "solapplepie:golden_lunchbox .*nbt .*Picnic"}
+expect slot_item 0 solapplepie:golden_lunchbox .*apple
+expect slot_item 0 solapplepie:golden_lunchbox .*bread
+expect slot_item 0 solapplepie:golden_lunchbox .*cookie
+shot iron_result
+do {"screen": "close"}
+look copper_result: Copper Lunchbox in the result slot; full_bundle_refused: empty result; iron_result: Iron Lunchbox; the READ slot_item 0 line keeps Slot 0 apple, 2 bread, 4 cookie
+> clear @s
+> fill 70192 100 0 70207 106 15 minecraft:air
+> forceload remove 70192 0 70207 15
+do {"macro": "clean_shot_end"}
+
+## CQ-LB-05 | Netherite Lunchbox by smithing: no result without the template, food kept and template used with it (LB-05)
+@group client
+@commands smithing table; an Iron Lunchbox with 2 foods and a netherite ingot shift-clicked in, no template: read the result; then add the Netherite Upgrade template: read the result, take it, count templates
+@pass no template: result slot empty; with it: `creativedelight:netherite_lunchbox` holding the 2 foods; after taking it the template count is 0
+@fails result without the template: `lunchboxSmithing` (NCH) emits a legacy 2-input recipe that Armor Trims still honors; food lost: the lunchbox smithing recipe class
+@from LB-05
+@code kubejs/data/creativedelight/kubejs/solapplepie/lunchboxes.js development/creativeCommon/src/main/resources/kubejs_startup/creativecommon/func/neoCraftHelper.js development/creativeDelight/src/main/java/com/SaintAlfonzo/creativedelight/lunchbox development/creativeDelight/src/main/java/com/SaintAlfonzo/creativedelight/mixin/solapplepie/LunchboxFoodOnlyMixin.java
+do {"macro": "clean_shot"}
+> forceload add 70224 0 70239 15
+sleep 2
+> fill 70224 100 0 70239 100 15 minecraft:stone
+> fill 70224 101 0 70239 106 15 minecraft:air
+> setblock 70228 101 4 minecraft:smithing_table
+> item replace entity @s hotbar.0 with solapplepie:golden_lunchbox{Inventory:{Items:[{Slot:0,id:"minecraft:apple",Count:3b},{Slot:1,id:"minecraft:bread",Count:2b}]}} 1
+> item replace entity @s hotbar.1 with minecraft:netherite_ingot 1
+> item replace entity @s hotbar.2 with armor_trims:netherite_upgrade_smithing_template 1
+do {"look": {"from": "70228 103 7", "at": "70228 101 4"}}
+do {"wait": "chunks"}
+do [{"slot": 8}, {"use": "block"}, {"wait": 10}]
+do {"screen_info": true}
+do {"slot_item": 31, "expect": "solapplepie:golden_lunchbox"}
+do {"click_slot": 31, "shift": true}
+do {"click_slot": 32, "shift": true}
+do {"wait": 5}
+do {"slot_item": 0}
+do {"slot_item": 1}
+do {"slot_item": 2}
+do {"slot_item": 3, "expect": "empty"}
+shot no_template
+do {"click_slot": 33, "shift": true}
+do {"wait": 5}
+do {"slot_item": 0, "expect": "netherite_upgrade_smithing_template"}
+do {"slot_item": 3, "expect": "creativedelight:netherite_lunchbox .*apple"}
+expect slot_item 3 creativedelight:netherite_lunchbox .*bread
+shot with_template
+do {"click_slot": 3, "shift": true}
+do {"wait": 5}
+do {"slot_item": 0, "expect": "empty"}
+do {"screen": "close"}
+look no_template: empty result; with_template: Netherite Lunchbox
+> clear @s
+> fill 70224 100 0 70239 106 15 minecraft:air
+> forceload remove 70224 0 70239 15
+do {"macro": "clean_shot_end"}
+
+## CQ-BP-02 | Backpack skin by smithing keeps contents and upgrades, untagged item refused; crafting it alone clears the skin (BP-01, BP-02)
+@group client
+@commands smithing table: a backpack holding 1 diamond and a pickup upgrade, plus the Vinery basket (the skin tag's one block): read the result; same with a stone and with a stick; take the skinned one; crafting table: skinned backpack alone, read the result
+@pass BP-01: result is the backpack with the skin value (`vinery:basket` in its NBT) and the diamond and upgrade NBT intact; stone and stick: empty result; BP-02: the lone skinned backpack crafts to the same backpack without the skin value, contents kept
+@fails no result: the skin smithing recipe class or `#creativeequipment:backpack_skins`; contents lost: the recipe built a new stack instead of copying the base's tag (backpack_skins.md 1)
+@from BP-01 BP-02
+@code feature_writeup/backpack_skins.md development/creativeEquipment/src/main/java/com/SaintAlfonzo/creativeequipment
+do {"macro": "clean_shot"}
+> forceload add 70256 0 70271 15
+sleep 2
+> fill 70256 100 0 70271 100 15 minecraft:stone
+> fill 70256 101 0 70271 106 15 minecraft:air
+> setblock 70259 101 4 minecraft:smithing_table
+> setblock 70263 101 4 minecraft:crafting_table
+> item replace entity @s hotbar.0 with sophisticatedbackpacks:backpack{contentsUuid:[I;1,2,3,4],renderInfo:{upgradeItems:[{Count:1b,id:"sophisticatedbackpacks:pickup_upgrade"}]}} 1
+> item replace entity @s hotbar.1 with vinery:basket 1
+> item replace entity @s hotbar.2 with minecraft:stone 1
+> item replace entity @s hotbar.3 with minecraft:stick 1
+do {"look": {"from": "70259 103 7", "at": "70259 101 4"}}
+do {"wait": "chunks"}
+do [{"slot": 8}, {"use": "block"}, {"wait": 10}]
+do {"click_slot": 31, "shift": true}
+do {"click_slot": 32, "shift": true}
+do {"wait": 5}
+do {"slot_item": 1}
+do {"slot_item": 2}
+do {"slot_item": 3, "expect": "sophisticatedbackpacks:backpack .*nbt .*vinery:basket"}
+expect slot_item 3 sophisticatedbackpacks:backpack .*contentsUuid
+expect slot_item 3 sophisticatedbackpacks:backpack .*pickup_upgrade
+shot skinned
+do {"click_slot": 2, "shift": true}
+do {"click_slot": 33, "shift": true}
+do {"wait": 5}
+do {"slot_item": 3, "expect": "empty"}
+do {"click_slot": 2, "shift": true}
+do {"click_slot": 34, "shift": true}
+do {"wait": 5}
+do {"slot_item": 3, "expect": "empty"}
+do {"click_slot": 2, "shift": true}
+do {"click_slot": 32, "shift": true}
+do {"wait": 5}
+do {"click_slot": 3, "shift": true}
+do {"screen": "close"}
+do {"look": {"from": "70263 103 7", "at": "70263 101 4"}}
+do [{"slot": 8}, {"use": "block"}, {"wait": "screen:CraftingScreen"}]
+> clear @s minecraft:stone
+> clear @s minecraft:stick
+do {"slot_item": 37, "expect": "sophisticatedbackpacks:backpack .*vinery:basket"}
+do {"click_slot": 37, "button": 0}
+do {"click_slot": 5, "button": 0}
+do {"wait": 5}
+do {"slot_item": 0, "expect": "sophisticatedbackpacks:backpack .*contentsUuid", "reject": "vinery:basket"}
+shot skin_cleared
+do {"screen": "close"}
+look skinned: a basket-look backpack in the result; skin_cleared: a plain backpack in the result
+> clear @s
+> fill 70256 100 0 70271 106 15 minecraft:air
+> forceload remove 70256 0 70271 15
+do {"macro": "clean_shot_end"}
+
+## CQ-GR-49 | Elytra duplication in the crafting grid: plain elytra out, the enchanted one stays, the scale is used; a third item breaks it (GR-22)
+@group client
+@commands crafting table: a part-damaged Unbreaking III elytra in grid slot 1 and a dragon scale in slot 2; read the result, take it, read the grid; then elytra + scale + a stick: read the result
+@pass result `minecraft:elytra` with no Enchantments and no Damage; after taking it slot 1 still holds the enchanted damaged elytra and slot 2 is empty; with the stick the result is empty
+@fails the original consumed or changed: `creativeequipment:elytra_duplication` recipe class remainder (`getRemainingItems`); a result with the stick: the recipe's `matches` ignores extra items
+@from GR-22
+@code development/creativeEquipment/src/main/java/com/SaintAlfonzo/creativeequipment
+do {"macro": "clean_shot"}
+> forceload add 70288 0 70303 15
+sleep 2
+> fill 70288 100 0 70303 100 15 minecraft:stone
+> fill 70288 101 0 70303 106 15 minecraft:air
+> setblock 70292 101 4 minecraft:crafting_table
+> item replace entity @s hotbar.0 with minecraft:elytra{Damage:100,Enchantments:[{id:"minecraft:unbreaking",lvl:3s}]} 1
+> item replace entity @s hotbar.1 with dragonloot:dragon_scale 2
+> item replace entity @s hotbar.2 with minecraft:stick 1
+do {"look": {"from": "70292 103 7", "at": "70292 101 4"}}
+do {"wait": "chunks"}
+do [{"slot": 8}, {"use": "block"}, {"wait": "screen:CraftingScreen"}]
+do {"click_slot": 37, "button": 0}
+do {"click_slot": 1, "button": 0}
+do {"click_slot": 38, "button": 0}
+do {"click_slot": 2, "button": 1}
+do {"click_slot": 38, "button": 0}
+do {"wait": 5}
+do {"slot_item": 0, "expect": "minecraft:elytra", "reject": "Enchantments|Damage:[1-9]"}
+shot duplication
+do {"click_slot": 0, "shift": true}
+do {"wait": 5}
+do {"slot_item": 1, "expect": "minecraft:elytra .*unbreaking"}
+expect slot_item 1 minecraft:elytra .*Damage:100
+do {"slot_item": 2, "expect": "empty"}
+do {"click_slot": 38, "button": 0}
+do {"click_slot": 2, "button": 1}
+do {"click_slot": 38, "button": 0}
+do {"click_slot": 39, "button": 0}
+do {"click_slot": 3, "button": 0}
+do {"wait": 5}
+do {"slot_item": 0, "expect": "empty"}
+shot with_stick
+do {"screen": "close"}
+look duplication: a plain elytra in the result; with_stick: empty result
+> clear @s
+> fill 70288 100 0 70303 106 15 minecraft:air
+> forceload remove 70288 0 70303 15
+do {"macro": "clean_shot_end"}
+
+## CQ-SH-04 | Banner on every tier shield in the crafting grid; a bannered shield takes no second banner (SH-33)
+@group client
+@commands crafting table: each of copper, gold, diamond, netherite, echo, felsic and dragon shield with a red banner in the grid, read the result each time; then a bannered copper shield with a blue banner; hold the bannered netherite and echo shields, shots
+@pass each tier gives the same tier with `BlockEntityTag` (the red banner); the bannered copper shield + banner gives no result; shots: the banner drawn on the tier texture (LOOK)
+@fails no result for a tier: the tier shield is not a `ShieldItem` for vanilla's ShieldDecorationRecipe or a pack recipe override; banner not drawn: the tier shield renderer (BEWLR) ignores `BlockEntityTag`
+@from SH-33
+@code development/creativeEquipment/src/main/java/com/SaintAlfonzo/creativeequipment
+do {"macro": "clean_shot"}
+> forceload add 70320 0 70335 15
+sleep 2
+> fill 70320 100 0 70335 100 15 minecraft:stone
+> fill 70320 101 0 70335 106 15 minecraft:air
+> setblock 70324 101 4 minecraft:crafting_table
+> item replace entity @s hotbar.0 with creativeequipment:copper_shield 1
+> item replace entity @s hotbar.1 with creativeequipment:gold_shield 1
+> item replace entity @s hotbar.2 with creativeequipment:diamond_shield 1
+> item replace entity @s hotbar.3 with creativeequipment:netherite_shield 1
+> item replace entity @s hotbar.4 with creativeequipment:echo_shield 1
+> item replace entity @s hotbar.5 with creativeequipment:felsic_shield 1
+> item replace entity @s hotbar.6 with creativeequipment:dragon_shield 1
+> item replace entity @s inventory.0 with minecraft:red_banner 7
+do {"look": {"from": "70324 103 7", "at": "70324 101 4"}}
+do {"wait": "chunks"}
+do [{"slot": 7}, {"use": "block"}, {"wait": "screen:CraftingScreen"}]
+do [{"click_slot": 37}, {"click_slot": 1}, {"click_slot": 10}, {"click_slot": 2, "button": 1}, {"click_slot": 10}, {"wait": 5}, {"slot_item": 0, "expect": "creativeequipment:copper_shield .*BlockEntityTag"}, {"click_slot": 0, "shift": true}]
+do [{"click_slot": 38}, {"click_slot": 1}, {"click_slot": 10}, {"click_slot": 2, "button": 1}, {"click_slot": 10}, {"wait": 5}, {"slot_item": 0, "expect": "creativeequipment:gold_shield .*BlockEntityTag"}, {"click_slot": 0, "shift": true}]
+do [{"click_slot": 39}, {"click_slot": 1}, {"click_slot": 10}, {"click_slot": 2, "button": 1}, {"click_slot": 10}, {"wait": 5}, {"slot_item": 0, "expect": "creativeequipment:diamond_shield .*BlockEntityTag"}, {"click_slot": 0, "shift": true}]
+do [{"click_slot": 40}, {"click_slot": 1}, {"click_slot": 10}, {"click_slot": 2, "button": 1}, {"click_slot": 10}, {"wait": 5}, {"slot_item": 0, "expect": "creativeequipment:netherite_shield .*BlockEntityTag"}, {"click_slot": 0, "shift": true}]
+do [{"click_slot": 41}, {"click_slot": 1}, {"click_slot": 10}, {"click_slot": 2, "button": 1}, {"click_slot": 10}, {"wait": 5}, {"slot_item": 0, "expect": "creativeequipment:echo_shield .*BlockEntityTag"}, {"click_slot": 0, "shift": true}]
+do [{"click_slot": 42}, {"click_slot": 1}, {"click_slot": 10}, {"click_slot": 2, "button": 1}, {"click_slot": 10}, {"wait": 5}, {"slot_item": 0, "expect": "creativeequipment:felsic_shield .*BlockEntityTag"}, {"click_slot": 0, "shift": true}]
+do [{"click_slot": 43}, {"click_slot": 1}, {"click_slot": 10}, {"click_slot": 2, "button": 1}, {"click_slot": 10}, {"wait": 5}, {"slot_item": 0, "expect": "creativeequipment:dragon_shield .*BlockEntityTag"}, {"click_slot": 0, "shift": true}]
+do {"wait": 5}
+shot all_bannered
+do {"screen": "close"}
+> clear @s
+> item replace entity @s hotbar.0 with creativeequipment:copper_shield{BlockEntityTag:{Base:14}} 1
+> item replace entity @s hotbar.1 with minecraft:blue_banner 1
+do [{"slot": 7}, {"use": "block"}, {"wait": "screen:CraftingScreen"}]
+do [{"click_slot": 37}, {"click_slot": 1}, {"click_slot": 38}, {"click_slot": 2}, {"wait": 5}]
+do {"slot_item": 0, "expect": "empty"}
+shot second_banner_refused
+do {"screen": "close"}
+> item replace entity @s weapon.mainhand with creativeequipment:netherite_shield{BlockEntityTag:{Base:14}} 1
+> item replace entity @s weapon.offhand with creativeequipment:echo_shield{BlockEntityTag:{Base:14}} 1
+do {"look": {"from": "70324 103 7", "yaw": 0, "pitch": 10}}
+do {"wait": 10}
+shot held_bannered
+look all_bannered: every result read carried BlockEntityTag; held_bannered: a red banner drawn on the netherite and echo textures; second banner: the runner's grid read shows an empty result
+> clear @s
+> fill 70320 100 0 70335 106 15 minecraft:air
+> forceload remove 70320 0 70335 15
+do {"macro": "clean_shot_end"}
+
+## CQ-SH-05 | Netherite shield by smithing needs the Netherite Upgrade template, which is used up (SH-42)
+@group client
+@commands smithing table: diamond shield + netherite ingot, no template: read the result; add the template: read the result, take it, read the template slot
+@pass no template: empty result; with it: `creativeequipment:netherite_shield`; after taking it the template slot is empty
+@fails a result without the template: the shield's netherite recipe is a legacy 2-input smithing recipe Armor Trims still honors (shields.md 4 recipe ladder)
+@from SH-42
+@code development/creativeEquipment/src/main/java/com/SaintAlfonzo/creativeequipment
+do {"macro": "clean_shot"}
+> forceload add 70352 0 70367 15
+sleep 2
+> fill 70352 100 0 70367 100 15 minecraft:stone
+> fill 70352 101 0 70367 106 15 minecraft:air
+> setblock 70356 101 4 minecraft:smithing_table
+> item replace entity @s hotbar.0 with creativeequipment:diamond_shield 1
+> item replace entity @s hotbar.1 with minecraft:netherite_ingot 1
+> item replace entity @s hotbar.2 with armor_trims:netherite_upgrade_smithing_template 1
+do {"look": {"from": "70356 103 7", "at": "70356 101 4"}}
+do {"wait": "chunks"}
+do [{"slot": 8}, {"use": "block"}, {"wait": 10}]
+do {"slot_item": 31, "expect": "creativeequipment:diamond_shield"}
+do {"click_slot": 31, "shift": true}
+do {"click_slot": 32, "shift": true}
+do {"wait": 5}
+do {"slot_item": 3, "expect": "empty"}
+shot no_template
+do {"click_slot": 33, "shift": true}
+do {"wait": 5}
+do {"slot_item": 3, "expect": "creativeequipment:netherite_shield"}
+shot with_template
+do {"click_slot": 3, "shift": true}
+do {"wait": 5}
+do {"slot_item": 0, "expect": "empty"}
+do {"screen": "close"}
+look no_template: empty result; with_template: netherite shield in the result
+> clear @s
+> fill 70352 100 0 70367 106 15 minecraft:air
+> forceload remove 70352 0 70367 15
+do {"macro": "clean_shot_end"}
+
+## CQ-FDI-07 | Lunchboxes are left out of both food books (FDI-08)
+@group client
+@commands tooltip reads of the four lunchboxes; open the Food Dictionary and the Diet Tracker, page to where "Lunch..." would sort, shots
+@pass each lunchbox tooltip carries "This food does not contribute to food diversity." (Apple Pie's blacklist line); no Lunchbag, Lunchbox, Copper, Iron or Netherite Lunchbox entry in either book (LOOK)
+@fails a lunchbox listed: the `blacklist` in `solcarrot-server.toml` / `solapplepie-server.toml` missing from this world's `serverconfig/` (defaultconfigs not copied into a new world)
+@from FDI-08
+@code defaultconfigs/solcarrot-server.toml defaultconfigs/solapplepie-server.toml
+do {"tooltip_text": "solapplepie:lunchbag", "expect": "does not contribute to food diversity"}
+do {"tooltip_text": "solapplepie:lunchbox", "expect": "does not contribute to food diversity"}
+do {"tooltip_text": "solapplepie:golden_lunchbox", "expect": "does not contribute to food diversity"}
+do {"tooltip_text": "creativedelight:netherite_lunchbox", "expect": "does not contribute to food diversity"}
+shell grep -h "blacklist" saves/*/serverconfig/solcarrot-server.toml saves/*/serverconfig/solapplepie-server.toml 2>/dev/null | head -4; true
+> clear @s
+> item replace entity @s weapon.mainhand with solcarrot:food_book
+do {"use": true}
+do {"wait": 10}
+do {"screen_info": true}
+do {"widgets": true}
+shot dictionary_p1
+look page through the Food Dictionary with the page widget the `widgets` read names (a shot per page through L); then the same with `solapplepie:food_book`: no lunchbox entry
+do {"screen": "close"}
+> clear @s
+
+## CQ-FDI-08 | The book blacklist leaves what a lunchbox accepts unchanged (FDI-10)
+@group client
+@commands survival, inventory screen: an empty Copper Lunchbox in slot 9; an apple, a bowl of FD beef stew, a honey bottle, a cake slice and a stick each picked up and right-clicked onto the lunchbox; read the lunchbox after each
+@pass apple, stew, honey bottle and cake slice go in (their slots empty, the lunchbox NBT lists them); the stick stays on the cursor (not a food)
+@fails a food refused: `FoodContainerCapabilityProvider.isItemValid` (Spice of Life) or `LunchboxFoodOnlyMixin`, never the blacklist (food_dictionary.md P2)
+@from FDI-10
+@code kubejs/data/creativedelight/kubejs/solapplepie/lunchboxes.js development/creativeDelight/src/main/java/com/SaintAlfonzo/creativedelight/lunchbox development/creativeDelight/src/main/java/com/SaintAlfonzo/creativedelight/mixin/solapplepie/LunchboxFoodOnlyMixin.java
+> forceload add 70384 0 70399 15
+sleep 2
+> effect clear @s
+> clear @s
+> fill 70384 100 0 70399 100 15 minecraft:stone
+> fill 70384 101 0 70399 106 15 minecraft:air
+> tp @s 70390 101 8 0 0
+do [{"fly": false}, {"wait": 20}]
+> gamemode survival
+> item replace entity @s inventory.0 with solapplepie:lunchbox 1
+> item replace entity @s inventory.1 with minecraft:apple 1
+> item replace entity @s inventory.2 with farmersdelight:beef_stew 1
+> item replace entity @s inventory.3 with minecraft:honey_bottle 1
+> item replace entity @s inventory.4 with farmersdelight:cake_slice 1
+> item replace entity @s inventory.5 with minecraft:stick 1
+do {"screen": "inventory"}
+do {"wait": 5}
+do [{"click_slot": 10}, {"click_slot": 9, "button": 1}, {"wait": 3}, {"slot_item": 10, "expect": "empty"}]
+do [{"click_slot": 11}, {"click_slot": 9, "button": 1}, {"wait": 3}, {"slot_item": 11, "expect": "empty"}]
+do [{"click_slot": 12}, {"click_slot": 9, "button": 1}, {"wait": 3}, {"slot_item": 12, "expect": "empty"}]
+do [{"click_slot": 13}, {"click_slot": 9, "button": 1}, {"wait": 3}, {"slot_item": 13, "expect": "empty"}]
+do {"slot_item": 9, "expect": "solapplepie:lunchbox .*apple"}
+expect slot_item 9 solapplepie:lunchbox .*beef_stew
+expect slot_item 9 solapplepie:lunchbox .*honey_bottle
+expect slot_item 9 solapplepie:lunchbox .*cake_slice
+do [{"click_slot": 14}, {"click_slot": 9, "button": 1}, {"wait": 3}]
+do {"slot_item": 9, "reject": "stick"}
+do {"click_slot": 14}
+shot lunchbox_after
+do {"screen": "close"}
+> gamemode creative
+> clear @s
+
+## CQ-VB-53 | Rack and Wine Box capacity lines, the Wine Box sneak line, the aging hint after them (VB-85)
+@group client
+@commands tooltip reads of the oak 9x, 4x and single racks and the Wine Box
+@pass "Holds 9 wines (small only)", "Holds 4 wines (small or medium)", "Holds 1 wine (any size)", Wine Box "Holds 1 wine (small or medium)" and "Sneak right-click to open or close, with or without an item in hand"; each still has the aging hint line after the capacity line
+@fails `DrinkBlockItem.BottleSize.addHoldsLine` (slot count and largest size per block) or the lang keys `tooltip.vinerybackport.holds*`, `label.vinerybackport.sizes_up_to.*`
+@from VB-85
+@code development/creativeBrewing/members/vinery/src/main/java/net/satisfy/vinery/core/item/DrinkBlockItem.java development/creativeBrewing/members/vinery/src/main/java/net/satisfy/vinery/core/block/WineBoxBlock.java development/creativeBrewing/members/vinery/src/main/resources/assets/vinerybackport/lang/en_us.json
+do {"tooltip_text": "vinery:oak_wine_rack_big"}
+do {"tooltip_text": "vinery:oak_wine_rack_mid"}
+do {"tooltip_text": "vinery:oak_wine_rack_small"}
+do {"tooltip_text": "vinery:wine_box", "expect": "Holds 1 wine \\(small or medium\\)"}
+do {"tooltip_text": "vinery:wine_box", "expect": "Sneak right-click to open or close, with or without an item in hand"}
+expect READ tooltip_text vinery:oak_wine_rack_\w+ \d+: Holds 9 wines \(small only\)
+expect READ tooltip_text vinery:oak_wine_rack_\w+ \d+: Holds 4 wines \(small or medium\)
+expect READ tooltip_text vinery:oak_wine_rack_\w+ \d+: Holds 1 wine \(any size\)
+expect READ tooltip_text vinery:wine_box \d+: Wine aging is sped up by dark and cold environments
+look in the READ lines each block's Holds line comes before its aging hint line
+
+## CQ-SB-10 | Sack in a chest slot and in a backpack: scroll and take-stack work there (SB-07)
+@group client
+@commands a chest holding a sack (cobblestone, dirt, sand) in slot 0: open it, hover the sack, scroll down, shot; right-click the sack with an empty cursor, drop the cursor in chest slot 5, read; then a backpack in hand holding the same sack shift-clicked in: the same right-click take
+@pass SB-03 in the chest: slot 5 holds the sack's selected stack, the sack keeps the other two; in the backpack the same; SB-01: the Quark tooltip's first cell changes after the scroll (LOOK)
+@fails take-out works in the inventory but not in a container: `SupplementariesSackItemMixin` checks the slot's container; scroll: the scroll event goes to the screen center, not the hovered slot, if the shot shows no change (driver, not the pack: note it)
+@from SB-07
+@code development/creativeCommon/src/main/java/com/SaintAlfonzo/creativecommon
+> forceload add 70416 0 70431 15
+sleep 2
+> effect clear @s
+> clear @s
+> fill 70416 100 0 70431 100 15 minecraft:stone
+> fill 70416 101 0 70431 106 15 minecraft:air
+> setblock 70420 101 4 minecraft:chest
+> item replace block 70420 101 4 container.0 with supplementaries:sack{BlockEntityTag:{Items:[{Slot:0b,id:"minecraft:cobblestone",Count:64b},{Slot:1b,id:"minecraft:dirt",Count:64b},{Slot:2b,id:"minecraft:sand",Count:64b}]}} 1
+> tp @s 70420 101 7 180 30
+do [{"fly": false}, {"wait": 20}]
+> gamemode survival
+do {"look": {"from": "70420 103 7", "at": "70420 101 4"}}
+do [{"slot": 8}, {"use": "block"}, {"wait": "screen:ContainerScreen"}]
+do {"slot_item": 0, "expect": "supplementaries:sack"}
+do {"hover": {"slot": 0}}
+shot chest_before_scroll
+do {"scroll": -1}
+do {"wait": 5}
+shot chest_after_scroll
+do {"click_slot": 0, "button": 1}
+do {"click_slot": 5, "button": 0}
+do {"wait": 5}
+do {"slot_item": 5, "expect": "minecraft:(cobblestone|dirt|sand) x64"}
+do {"slot_item": 0, "expect": "supplementaries:sack"}
+do {"screen": "close"}
+> item replace entity @s weapon.mainhand with sophisticatedbackpacks:backpack 1
+> item replace entity @s inventory.0 with supplementaries:sack{BlockEntityTag:{Items:[{Slot:0b,id:"minecraft:cobblestone",Count:64b},{Slot:1b,id:"minecraft:dirt",Count:64b},{Slot:2b,id:"minecraft:sand",Count:64b}]}} 1
+do {"look": {"from": "70420 103 7", "yaw": 0, "pitch": -30}}
+do {"use": true}
+do {"wait": 10}
+do {"screen_info": true}
+do {"slot_item": 27, "expect": "supplementaries:sack"}
+do {"click_slot": 27, "shift": true}
+do {"wait": 5}
+do {"slot_item": 0, "expect": "supplementaries:sack"}
+do {"click_slot": 0, "button": 1}
+do {"click_slot": 5, "button": 0}
+do {"wait": 5}
+do {"slot_item": 5, "expect": "minecraft:(cobblestone|dirt|sand) x64"}
+shot backpack_after
+do {"screen": "close"}
+look chest_before_scroll vs chest_after_scroll: the Quark tooltip's first cell changed; backpack_after: one stack out of the sack in backpack slot 5
+> gamemode creative
+> clear @s
+> fill 70416 100 0 70431 106 15 minecraft:air
+> forceload remove 70416 0 70431 15

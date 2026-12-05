@@ -1,0 +1,338 @@
+# Scratch run r1205 (row writer S4, 2026-12-04): never-run writeup tests without a row, food and pets.
+# One group A boot; each row has its own 32 x 32 block area in x 50000..50999 and its own bots.
+# perf/runs/r1205w/S4_map.csv maps test ids to rows.
+
+@@section 1
+@@title S4 food, skewers, campfire, lunchbox, cats (r1205)
+@@date 2026-12-04
+@@reviewed 2026-12-04
+@@jars creativedelight creativecompat creativedevtools
+@@prep difficulty=normal spawn-monsters=false spawn-animals=true spawn-npcs=true
+@@prep toml loadingprotection-common.toml '"Loading Protection Configuration"' protectionDuration 1
+
+## SQ-ABD-06 | Perch and Pike Slices give 0.35 xp each in a furnace; the smoker read for comparison
+@group A
+@commands 20 Perch Slices and 20 Pike Slices smelted in two furnaces, 20 Perch Slices in a smoker; each block broken (its stored recipe xp pops as orbs)
+@pass each furnace breaks with 20 cooked slices and `xp=7` (20 x 0.35); the smoker's xp is read for the LOOK
+@fails `creativedelight:smelting/cooked_perch_slice_from_perch_slice` experience (recipe CSV), or the furnace kept no RecipesUsed
+@jars creativedelight
+@sources feature_writeup/abnormals_delight.md
+@code development/creativeDelight/src/main/resources/kubejs_startup/upgrade_aquatic kubejs/data/creativedelight
+@from ABD-01
+pace 0.5
+> gamerule doMobSpawning false
+> forceload add 50000 50000 50031 50031
+sleep 1
+> setblock 50004 -60 50004 minecraft:furnace[facing=north]
+> item replace block 50004 -60 50004 container.0 with abnormals_delight:perch_slice 20
+> item replace block 50004 -60 50004 container.1 with minecraft:coal_block 1
+> setblock 50010 -60 50004 minecraft:furnace[facing=north]
+> item replace block 50010 -60 50004 container.0 with abnormals_delight:pike_slice 20
+> item replace block 50010 -60 50004 container.1 with minecraft:coal_block 1
+> setblock 50016 -60 50004 minecraft:smoker[facing=north]
+> item replace block 50016 -60 50004 container.0 with abnormals_delight:perch_slice 20
+> item replace block 50016 -60 50004 container.1 with minecraft:coal_block 1
+> cdevtest tickwarp 4300
+waitlog verb=tickwarp .*end=done 300
+> cdevtest inv 50004 -60 50004
+> cdevtest inv 50010 -60 50004
+> cdevtest inv 50016 -60 50004
+expect verb=inv slot=2 item=abnormals_delight:cooked_perch_slice\*20
+expect verb=inv slot=2 item=abnormals_delight:cooked_pike_slice\*20
+> cdevtest break 50004 -60 50004 held=minecraft:iron_pickaxe
+> cdevtest break 50010 -60 50004 held=minecraft:iron_pickaxe
+count verb=break drops=\S+ stacks=\d+ xp=7 kept == 2
+> cdevtest break 50016 -60 50004 held=minecraft:iron_pickaxe
+look the smoker's break line xp= is the stock smoker value for 20 slices (abnormals_delight.md: smoker and campfire unchanged; upstream smoking json), not 7 unless upstream also gives 0.35
+reject (\[cdevtest\] .*(done=0|error=)|Unknown (item|block|block type|entity)|Incorrect argument for command|Unknown or incomplete command|That position is not loaded)
+
+## SQ-BBQ-14 | Basin: four mutton, a stick, empty off hand -> Raw Lamb Skewer
+@group A
+@commands a bot holding a stick right-clicks a basin well holding 4 mutton, off hand empty
+@pass a Raw Lamb Skewer in the bot's inventory, the well empty
+@fails the skewering recipe for mutton (tag `skewering/*`), or the basin wants an off-hand item
+@jars creativedelight
+@sources feature_writeup/barbeques_delight.md
+@code development/creativeDelight/members kubejs/data/creativedelight
+@from BBQ-03 (steps after SQ-BBQS-02)
+> gamerule doMobSpawning false
+> forceload add 50032 50000 50063 50031
+sleep 1
+> pbot spawn bq3 50036.5 -60 50004.5 minecraft:overworld survival
+sleep 3
+> clear bq3
+> pbot pickup bq3 off
+> setblock 50036 -60 50008 barbequesdelight:basin[facing=north]{Items:{Items:[{Slot:0,id:"minecraft:mutton",Count:4b}]}}
+> cdevtest inv 50036 -60 50008
+expect verb=inv slot=0 item=minecraft:mutton\*4
+> pbot hold bq3 minecraft:stick 1
+> cdevtest use 50036 -60 50008 as=bq3 hit=0.75,0.2,0.5 face=up hand=both
+> cdevtest inv 50036 -60 50008
+> pbot inv bq3 get
+waitlog verb=pbot\.inv bot=bq3 filled= 20
+expect verb=pbot\.inv bot=bq3 slot=\d+ item=barbequesdelight:raw_lamb_skewer
+expect verb=inv via=\S+ slots=\d+ filled=0
+> pbot remove bq3
+reject (\[cdevtest\] .*(done=0|error=)|Unknown (item|block|block type|entity)|Incorrect argument for command|Unknown or incomplete command|That position is not loaded)
+
+## SQ-BBQ-15 | Grill: progress falls back while the grill is cold
+@group A
+@commands a raw beef skewer cooks 100 ticks on a lit grill; the grill is set unlit (same block entity, flags 18) and 20 more ticks pass
+@pass the entry's Time after the cold ticks is below the reading before (B5b: `time -= 2` while cold)
+@fails `GrillBlockEntity` tick without heat; the place reset the block entity (Entries gone: batch fault)
+@jars creativedelight
+@sources feature_writeup/barbeques_delight.md
+@code development/creativeDelight/members
+@from BBQ-08 (setup after SQ-BBQ-06)
+> gamerule doMobSpawning false
+> weather clear 1000000
+> forceload add 50064 50000 50095 50031
+sleep 20
+> setblock 50068 -60 50008 minecraft:campfire[lit=true]
+> pbot spawn bq8 50068.5 -60 50011.5 minecraft:overworld survival
+sleep 3
+> pbot hold bq8 barbequesdelight:grill
+> pbot use bq8 50068 -60 50008 up
+> pbot hold bq8 minecraft:flint_and_steel
+> pbot use bq8 50068 -60 50008 up
+> pbot hold bq8 barbequesdelight:raw_beef_skewer
+> cdevtest use 50068 -60 50008 as=bq8 face=up hit=0.5,0.9,0.5
+> cdevtest state 50068 -60 50008
+capture GF state="barbequesdelight:grill\[facing=(\w+),
+expect state="barbequesdelight:grill\[.*lit=true
+> cdevtest tickwarp 100
+waitlog verb=tickwarp .*end=done 120
+> data get block 50068 -60 50008 Entries
+> cdevtest place 50068 -60 50008 barbequesdelight:grill[facing={GF},has_campfire=true,lit=false,waterlogged=false] flags=18
+> cdevtest tickwarp 20
+waitlog verb=tickwarp .*end=done 120
+> data get block 50068 -60 50008 Entries
+> cdevtest state 50068 -60 50008
+expect barbequesdelight:raw_beef_skewer
+look the second `Entries` read: the raw_beef_skewer entry's Time is below the first read's (about 40 lower); the last state shows lit=false
+> pbot remove bq8
+reject (\[cdevtest\] .*(done=0|error=)|Unknown (item|block|block type|entity)|Incorrect argument for command|Unknown or incomplete command|That position is not loaded)
+
+## SQ-BBQ-16 | Flavored skewers eaten: chili and buffalo burn 2, pepper eats fast, cumin adds saturation, a stick comes back
+@group A
+@commands a vulnerable bot (food 10, saturation 0, no regeneration) eats a Beef Skewer with each of the chili, buffalo, cumin and pepper flavors (`Flavors` tag), one at a time; chili once more at full food
+@pass chili: health 20 -> 18; buffalo: 20 -> 18; pepper: eat start `use_ticks=16`; cumin: saturation 2 above the plain skewer's; chili eaten at food 20 (always edible); a stick in the inventory after each eat
+@fails `Flavors.java` bonus kinds (damage, fast, alwaysEdible, saturation), `flavors.js` BBQ keys; the stick: the skewer's remainder
+@jars creativedelight
+@sources feature_writeup/barbeques_delight.md
+@code development/creativeDelight/src/main/java/com/SaintAlfonzo/creativedelight/food development/creativeDelight/src/main/resources/kubejs_startup/creativedelight/flavors.js
+@from BBQ-10 BBQ-12
+> gamerule doMobSpawning false
+> gamerule naturalRegeneration false
+> forceload add 50096 50000 50127 50031
+sleep 1
+> pbot spawn bq10 50100.5 -60 50004.5 minecraft:overworld survival
+sleep 3
+> clear bq10
+> effect clear bq10
+> pbot vulnerable bq10 on
+> pbot pickup bq10 off
+# plain skewer: saturation baseline
+> pbot hunger bq10 10 0
+> item replace entity bq10 weapon.mainhand with barbequesdelight:grilled_beef_skewer 1
+> pbot eat bq10 main
+sleep 3
+> say S4BBQ plain
+> cdevtest player bq10
+> pbot inv bq10 get
+expect verb=pbot\.inv bot=bq10 slot=\d+ item=minecraft:stick
+# chili
+> clear bq10
+> effect clear bq10
+> effect give bq10 minecraft:instant_health 1 4
+> pbot hunger bq10 10 0
+> item replace entity bq10 weapon.mainhand with barbequesdelight:grilled_beef_skewer{Flavors:["barbequesdelight:chili"]} 1
+> pbot eat bq10 main
+sleep 3
+> say S4BBQ chili
+> cdevtest player bq10
+expect name=bq10 .*health=18\b
+# buffalo
+> clear bq10
+> effect clear bq10
+> effect give bq10 minecraft:instant_health 1 4
+> pbot hunger bq10 10 0
+> item replace entity bq10 weapon.mainhand with barbequesdelight:grilled_beef_skewer{Flavors:["barbequesdelight:buffalo"]} 1
+> pbot eat bq10 main
+sleep 3
+> say S4BBQ buffalo
+> cdevtest player bq10
+count name=bq10 .*health=18\b >= 2
+# cumin
+> clear bq10
+> effect clear bq10
+> pbot hunger bq10 10 0
+> item replace entity bq10 weapon.mainhand with barbequesdelight:grilled_beef_skewer{Flavors:["barbequesdelight:cumin"]} 1
+> pbot eat bq10 main
+sleep 3
+> say S4BBQ cumin
+> cdevtest player bq10
+# pepper
+> clear bq10
+> pbot hunger bq10 10 0
+> item replace entity bq10 weapon.mainhand with barbequesdelight:grilled_beef_skewer{Flavors:["barbequesdelight:pepper"]} 1
+> pbot eat bq10 main
+expect verb=pbot\.eat bot=bq10 item=barbequesdelight:grilled_beef_skewer\S* result=CONSUME using=true use_ticks=16\b
+sleep 3
+# chili at full food
+> clear bq10
+> pbot hunger bq10 20 5
+> item replace entity bq10 weapon.mainhand with barbequesdelight:grilled_beef_skewer{Flavors:["barbequesdelight:chili"]} 1
+> pbot eat bq10 main
+expect verb=pbot\.eat bot=bq10 item=barbequesdelight:grilled_beef_skewer\S* result=CONSUME
+sleep 3
+> pbot inv bq10 get
+look the player line after `S4BBQ cumin` shows sat 2 above the one after `S4BBQ plain` (cumin's heal became +2 saturation, flavors.js R3; BBQ-10 still says "heal 2": owner question); buffalo: any Strength on the bot has amplifier 1 (`strength:1:`), the plain skewer's own effect chance permitting
+> pbot remove bq10
+reject (\[cdevtest\] .*(done=0|error=)|Unknown (item|block|block type|entity)|Incorrect argument for command|Unknown or incomplete command|That position is not loaded)
+
+## SQ-BBQ-17 | Barbeque sauce doubles the Beef Skewer's Strength to 3:00
+@group A
+@commands a bot eats eight Beef Skewers with the barbeque flavor, its effects read after each
+@pass at least one read shows `minecraft:strength:0:` with 3200 to 3600 ticks left (1:30 doubled)
+@fails `Flavors.java` transform duration; the skewer's own effect list
+@jars creativedelight
+@sources feature_writeup/barbeques_delight.md
+@code development/creativeDelight/src/main/java/com/SaintAlfonzo/creativedelight/food development/creativeDelight/src/main/resources/kubejs_startup/creativedelight/flavors.js
+@from BBQ-11
+@odds 0.5 8
+> gamerule doMobSpawning false
+> forceload add 50128 50000 50159 50031
+sleep 1
+> pbot spawn bq11 50132.5 -60 50004.5 minecraft:overworld survival
+sleep 3
+> clear bq11
+> pbot pickup bq11 off
+repeat 8
+> effect clear bq11
+> pbot hunger bq11 10 0
+> item replace entity bq11 weapon.mainhand with barbequesdelight:grilled_beef_skewer{Flavors:["barbequesdelight:barbeque"]} 1
+> pbot eat bq11 main
+sleep 3
+> cdevtest player bq11
+end
+count name=bq11 effects=.*minecraft:strength:0:3[2-6]\d\d\b >= 1
+reject name=bq11 effects=.*minecraft:strength:0:(1[0-9]|[0-9])\d\d\b
+> pbot remove bq11
+reject (\[cdevtest\] .*(done=0|error=)|Unknown (item|block|block type|entity)|Incorrect argument for command|Unknown or incomplete command|That position is not loaded)
+
+## SQ-FP-01 | Campfire comfort: Comfort near a lit campfire, gone after leaving; none by an unlit one; Regeneration when useComfort is off
+@group A
+@commands bots 2 blocks from a lit and an unlit campfire; the first walks 15 blocks off; then `[campfire] useComfort = false` and a third bot by the lit fire
+@pass Comfort on the bot by the lit campfire within 3 s, gone 8 s after it moved away; none on the unlit one; Regeneration (no Comfort) with useComfort false
+@fails Creative Delight campfire comfort handler (`[campfire] comfort`, `useComfort`)
+@jars creativedelight
+@sources feature_writeup/feature_porting.md
+@code development/creativeDelight/src/main/java/com/SaintAlfonzo/creativedelight/CDConfig.java#comfort
+@from FP-12
+> gamerule doMobSpawning false
+> gamerule doDaylightCycle false
+> weather clear 1000000
+> forceload add 50160 50000 50191 50031
+sleep 10
+> setblock 50164 -60 50008 minecraft:campfire[lit=true]
+> setblock 50180 -60 50008 minecraft:campfire[lit=false]
+> pbot spawn fp12a 50166.5 -60 50008.5 minecraft:overworld survival
+> pbot spawn fp12b 50182.5 -60 50008.5 minecraft:overworld survival
+sleep 4
+> effect clear fp12a
+> effect clear fp12b
+sleep 3
+> cdevtest player fp12a
+> cdevtest player fp12b
+expect name=fp12a effects=.*farmersdelight:comfort
+reject name=fp12b effects=.*(farmersdelight:comfort|minecraft:regeneration)
+> tp fp12a 50166.5 -60 50024.5
+sleep 8
+> say S4FP12 away
+> cdevtest player fp12a
+look after `S4FP12 away` the fp12a effects line has no farmersdelight:comfort
+> pbot remove fp12a
+> pbot remove fp12b
+# live edit on purpose: Common's OwnConfigWatcher reloads Creative Delight's toml 1 s after a save (creative_devtools.md "Own config watcher")
+shell python3 "$INST/tools/scratch_query/qrun.py" toml config/creativedelight-common.toml campfire useComfort false
+sleep 3
+> pbot spawn fp12c 50166.5 -60 50008.5 minecraft:overworld survival
+sleep 4
+> effect clear fp12c
+sleep 3
+> cdevtest player fp12c
+expect name=fp12c effects=.*minecraft:regeneration
+reject name=fp12c effects=.*farmersdelight:comfort
+> pbot remove fp12c
+shell python3 "$INST/tools/scratch_query/qrun.py" toml config/creativedelight-common.toml campfire useComfort true
+reject (\[cdevtest\] .*(done=0|error=)|Unknown (item|block|block type|entity)|Incorrect argument for command|Unknown or incomplete command|That position is not loaded)
+
+## SQ-LB-03 | A Netherite Lunchbox floats on lava; an Iron Lunchbox burns
+@group A
+@commands both lunchboxes dropped onto a lava pool, read 10 s later
+@pass the Netherite Lunchbox item still exists (above the lava), the Iron one is gone
+@fails the netherite box's fireResistant property (`LunchboxItems`), or `creativecompat:physics/lavaproof`
+@jars creativedelight creativecompat
+@sources feature_writeup/lunchboxes.md
+@code development/creativeDelight/src/main/java
+@from LB-06
+> gamerule doMobSpawning false
+> forceload add 50192 50000 50223 50031
+sleep 1
+> fill 50196 -62 50004 50202 -61 50010 minecraft:stone
+> fill 50197 -61 50005 50201 -61 50009 minecraft:lava
+> summon minecraft:item 50199.5 -59 50007.5 {Item:{id:"creativedelight:netherite_lunchbox",Count:1b},Tags:["lb6n"],PickupDelay:32767}
+> summon minecraft:item 50198.5 -59 50006.5 {Item:{id:"solapplepie:golden_lunchbox",Count:1b},Tags:["lb6i"],PickupDelay:32767}
+sleep 10
+> execute if entity @e[type=minecraft:item,tag=lb6n] run say S4LB6 NETHERITE_KEPT
+> execute if entity @e[type=minecraft:item,tag=lb6i] run say S4LB6 IRON_KEPT
+> cdevtest entities 50199 -60 50007 6 type=minecraft:item
+expect \] S4LB6 NETHERITE_KEPT$
+reject \] S4LB6 IRON_KEPT$
+look the item line's y is at or above the lava surface (-61 + 8/9), not sunk
+> kill @e[type=minecraft:item,tag=lb6n]
+> fill 50196 -62 50004 50202 -61 50010 minecraft:grass_block
+reject (\[cdevtest\] .*(done=0|error=)|Unknown (item|block|block type|entity)|Incorrect argument for command|Unknown or incomplete command|That position is not loaded)
+
+## SQ-CIC-01 | Cozy cats: a pack raw fish is cat food; Cat Bed and Food Bowl drop themselves to the right tool
+@group A
+@commands the first id of `creativedelight:food_type/raw/fish` fed 12 times to a wild Cozy cat; Cat Bed broken with an axe, Cat Food Bowl with a pickaxe; tags of both
+@pass the fish is in `cozys-improved-cats:cat_food`; the cat gets an owner; each block drops itself; both carry a BlockRunner surface tag
+@fails D4 tag merge (`cat_food` += pack raw fish / meat); block loot tables; `blocktags.js` bed group
+@jars creativecompat creativedelight
+@sources feature_writeup/cozy_cats.md
+@code development/creativeCompat/src/main/java/com/SaintAlfonzo/creativecompat/cats kubejs/data/creativecompat/kubejs
+@from CIC-14 CIC-20
+> gamerule doMobSpawning false
+> forceload add 50224 50000 50255 50031
+sleep 1
+> cdevtest tag item creativedelight:food_type/raw/fish
+capture FISH verb=tag kind=item tag=creativedelight:food_type/raw/fish n=\d+ ids=([a-z0-9_]+:[a-z0-9_]+)
+> cdevtest tagsof {FISH}
+expect verb=tagsof id=\S+ .*item_tags=.*cozys-improved-cats:cat_food
+> pbot spawn ci14 50228.5 -60 50004.5 minecraft:overworld survival
+sleep 3
+> summon cozys-improved-cats:improved_cat 50228.5 -60 50006.5 {NoAI:1b,PersistenceRequired:1b,Tags:["ci14"]}
+sleep 1
+> pbot hold ci14 {FISH} 12
+repeat 12
+> pbot interact ci14 @e[tag=ci14,limit=1]
+sleep 1
+end
+> data get entity @e[tag=ci14,limit=1] Owner
+expect has the following entity data: \[I;
+> kill @e[tag=ci14]
+> pbot remove ci14
+> setblock 50236 -60 50008 cozys-improved-cats:cat_bed
+> setblock 50240 -60 50008 cozys-improved-cats:cat_food_bowl
+> cdevtest tagsof cozys-improved-cats:cat_bed
+> cdevtest tagsof cozys-improved-cats:cat_food_bowl
+expect verb=tagsof id=cozys-improved-cats:cat_bed block_tags=.*minecraft:mineable/axe
+expect verb=tagsof id=cozys-improved-cats:cat_food_bowl block_tags=.*minecraft:mineable/pickaxe
+> cdevtest break 50236 -60 50008 held=minecraft:iron_axe
+expect verb=break drops=\S*cozys-improved-cats:cat_bed
+> cdevtest break 50240 -60 50008 held=minecraft:iron_pickaxe
+expect verb=break drops=\S*cozys-improved-cats:cat_food_bowl
+look both tagsof lines carry a `blockrunner:surface/...` tag; the bed's is the soft tier (cozy_cats.md "BlockRunner soft")
+reject (\[cdevtest\] .*(done=0|error=)|Unknown (item|block|block type|entity)|Incorrect argument for command|Unknown or incomplete command|That position is not loaded)

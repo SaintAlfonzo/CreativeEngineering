@@ -1,0 +1,136 @@
+# Scratch run r1205, row writer S2 (2026-12-04): goose golden egg at chance 1 (feature_writeup/nests.md NE-15 to NE-17,
+# vintage_delight.md VTD-32, VTD-32a). One group A boot, goldenEggChance 1 from the section prep. Already rowed:
+# SQ-VP-13 (open ground, closed 1x1 pen, chance 0). perf/runs/r1205w/S2_map.csv maps test ids to rows.
+
+@@section 1
+@@title S2 goose golden egg at chance 1 (r1205)
+@@date 2026-12-04
+@@jars creativedelight
+@@sources feature_writeup/nests.md feature_writeup/vintage_delight.md
+@@code development/creativeDelight/src/main/java/com/SaintAlfonzo/creativedelight/compat/incubation/goldenegg development/creativeDelight/src/main/java/com/SaintAlfonzo/creativedelight/mixin/untitledduckmod/GooseEntityEggLayerMixin.java development/creativeDelight/src/main/java/com/SaintAlfonzo/creativedelight/mixin/incubation development/creativeDelight/members/vintage/src/main/java/net/ribs/vintagedelight/block/custom/GoldenEggBlock.java development/creativeDelight/members/vintage/src/main/resources/data/vintagedelight/loot_tables/blocks/golden_egg.json
+@@prep difficulty=normal spawn-monsters=false spawn-animals=true spawn-npcs=true
+@@prep toml creativedelight-common.toml incubation goldenEggChance 1
+
+## SQ-NE-07 | Golden egg at chance 1: the goose skips its nest and places a Golden Egg block
+@group A
+@commands a goose with AI and `gooseEggLayTime` 300 in a fenced pen with a goose nest; `/cdevtest tickwarp 400`
+@pass one `vintagedelight:golden_egg` block in the pen; the nest is still the empty `creativedelight:goose_nest`; no goose egg item (NE-15; the without-Vintage half is not covered: Vintage is a Creative Delight member)
+@fails nest filled: `LayEggInNestGoalMixin` does not hold the goal off for a due golden egg; no block: `GoldenGooseEgg.lay` / `DropSpot.pickBlock`, or the config value not read (`[incubation] goldenEggChance`)
+@reviewed 2026-12-04
+@from NE-15
+pace 0.3
+> gamerule doMobSpawning false
+> gamerule doDaylightCycle false
+> time set noon
+> weather clear 1000000
+> forceload add 60160 52000 60191 52031
+sleep 1
+> pbot spawn ne06 60184.5 -60 52024.5 minecraft:overworld survival
+sleep 5
+> kill @e[type=item,x=60160,y=-64,z=52000,dx=31,dy=20,dz=31]
+> fill 60162 -60 52002 60170 -60 52010 minecraft:oak_fence hollow
+> setblock 60168 -60 52006 creativedelight:goose_nest
+> summon untitledduckmod:goose 60165.5 -60 52006.5 {PersistenceRequired:1b,gooseEggLayTime:300,Tags:["ne06"]}
+sleep 1
+> cdevtest tickwarp 400
+waitlog verb=tickwarp end=done 60
+> cdevtest count 60163 -60 52003 60169 -59 52009 vintagedelight:golden_egg
+expect verb=count block=vintagedelight:golden_egg n=1\b
+> execute if block 60168 -60 52006 creativedelight:goose_nest run say NE06 NEST_EMPTY
+expect \] NE06 NEST_EMPTY\s*$
+> cdevtest items 60166 -60 52006 5
+reject verb=items .*untitledduckmod:goose_egg
+> kill @e[tag=ne06]
+> fill 60162 -60 52002 60170 -59 52010 minecraft:air
+> pbot remove ne06
+reject (\[cdevtest\] .*(done=0|error=)|Unknown (item|block|block type|entity)|Incorrect argument for command|Unknown or incomplete command|That position is not loaded|No player was found)
+
+## SQ-NE-08 | Golden egg block away from walls; never past a fence
+@group A
+@commands three NoAI geese (lay time 60): against a 2-high stone wall, in a stone corner, and in the middle of a fence ring around 3 x 3 open ground; `/cdevtest tickwarp 200`
+@pass wall: the block is not on a cell touching the wall, one block within 3; corner: the same for both walls; fence: the block inside the ring, none outside (NE-16)
+@fails on a wall cell: `DropSpot.score` (walls counted at the spot and one above); outside the fence: `reachable` clip (fence collision)
+@reviewed 2026-12-04
+@from NE-16
+pace 0.3
+> gamerule doMobSpawning false
+> gamerule doDaylightCycle false
+> time set noon
+> weather clear 1000000
+> forceload add 60192 52000 60223 52031
+sleep 1
+> kill @e[type=item,x=60192,y=-64,z=52000,dx=31,dy=20,dz=31]
+> scoreboard objectives add ne07 dummy
+# wall along z 52004, goose on its south side
+> fill 60194 -60 52004 60202 -59 52004 minecraft:stone
+> summon untitledduckmod:goose 60198.5 -60 52005.5 {NoAI:1b,PersistenceRequired:1b,gooseEggLayTime:60,Tags:["ne07"]}
+# corner: walls along z 52014 and x 60194
+> fill 60194 -60 52014 60198 -59 52014 minecraft:stone
+> fill 60194 -60 52014 60194 -59 52018 minecraft:stone
+> summon untitledduckmod:goose 60195.5 -60 52015.5 {NoAI:1b,PersistenceRequired:1b,gooseEggLayTime:60,Tags:["ne07"]}
+# fence ring around 60209..60211 x 52005..52007
+> fill 60208 -60 52004 60212 -60 52008 minecraft:oak_fence hollow
+> summon untitledduckmod:goose 60210.5 -60 52006.5 {NoAI:1b,PersistenceRequired:1b,gooseEggLayTime:60,Tags:["ne07"]}
+sleep 1
+> cdevtest tickwarp 200
+waitlog verb=tickwarp end=done 60
+# wall goose: none on the wall row (z 52005), one in the open half
+> cdevtest count 60194 -60 52005 60202 -60 52005 vintagedelight:golden_egg
+> cdevtest count 60194 -61 52005 60202 -59 52009 vintagedelight:golden_egg
+expect verb=count block=vintagedelight:golden_egg n=0\b
+expect verb=count block=vintagedelight:golden_egg n=1\b
+# corner goose: none on x 60195 or z 52015
+> execute store result score NE07C ne07 run fill 60195 -60 52015 60199 -60 52015 minecraft:air replace vintagedelight:golden_egg
+> execute store result score NE07D ne07 run fill 60195 -60 52016 60195 -60 52019 minecraft:air replace vintagedelight:golden_egg
+> execute store result score NE07E ne07 run fill 60196 -61 52016 60199 -59 52019 minecraft:air replace vintagedelight:golden_egg
+> execute if score NE07C ne07 matches 0 if score NE07D ne07 matches 0 if score NE07E ne07 matches 1 run say NE07 CORNER_OK
+expect \] NE07 CORNER_OK\s*$
+# fence goose: one inside the ring, none outside it
+> execute store result score NE07I ne07 run fill 60209 -60 52005 60211 -59 52007 minecraft:air replace vintagedelight:golden_egg
+> execute store result score NE07O ne07 run fill 60204 -61 52000 60216 -59 52012 minecraft:air replace vintagedelight:golden_egg
+> execute if score NE07I ne07 matches 1 if score NE07O ne07 matches 0 run say NE07 FENCE_OK
+expect \] NE07 FENCE_OK\s*$
+look the wall goose's block lands two cells off the wall (60198 -60 52006 by DropSpot's order); a FAIL of CORNER_OK or FENCE_OK: read the scores NE07C/D/E, NE07I/O
+> kill @e[tag=ne07]
+> fill 60194 -60 52004 60212 -59 52018 minecraft:air
+reject (\[cdevtest\] .*(done=0|error=)|Unknown (item|block|block type|entity)|Incorrect argument for command|Unknown or incomplete command|That position is not loaded|No player was found)
+
+## SQ-NE-09 | Golden egg block: never on the goose, falls like sand, drops its loot table
+@group A
+@commands a NoAI goose (lay time 60) on open ground; then a Golden Egg block set on stone whose stone is removed; `/cdevtest loot` of the block without and with Silk Touch
+@pass the goose's own cell holds no egg, one block beside it; the set block falls one down; plain loot has gold nuggets and gold ingots and no egg, Silk Touch gives the egg (NE-17)
+@fails on the goose: `DropSpot` candidate (0,0,0); no fall: `GoldenEggBlock` no longer a `FallingBlock`; loot: `loot_tables/blocks/golden_egg.json`. Not covered: the torch, flower and rail case (see the map note)
+@reviewed 2026-12-04
+@from NE-17
+pace 0.3
+> gamerule doMobSpawning false
+> gamerule doDaylightCycle false
+> time set noon
+> weather clear 1000000
+> forceload add 60224 52000 60255 52031
+sleep 1
+> kill @e[type=item,x=60224,y=-64,z=52000,dx=31,dy=20,dz=31]
+> summon untitledduckmod:goose 60230.5 -60 52005.5 {NoAI:1b,PersistenceRequired:1b,gooseEggLayTime:60,Tags:["ne08"]}
+sleep 1
+> cdevtest tickwarp 200
+waitlog verb=tickwarp end=done 60
+> execute unless block 60230 -60 52005 vintagedelight:golden_egg unless block 60230 -59 52005 vintagedelight:golden_egg run say NE08 NOT_ON_GOOSE
+expect \] NE08 NOT_ON_GOOSE\s*$
+> cdevtest count 60226 -61 52001 60234 -59 52009 vintagedelight:golden_egg
+expect verb=count block=vintagedelight:golden_egg n=1\b
+> setblock 60240 -60 52005 minecraft:stone
+> setblock 60240 -59 52005 vintagedelight:golden_egg
+> setblock 60240 -60 52005 minecraft:air
+sleep 2
+> execute if block 60240 -60 52005 vintagedelight:golden_egg if block 60240 -59 52005 minecraft:air run say NE08 FELL
+expect \] NE08 FELL\s*$
+> cdevtest loot 60240 -60 52005 rolls=10
+expect verb=loot state="?vintagedelight:golden_egg.* drops=.*minecraft:gold_ingot:
+expect verb=loot state="?vintagedelight:golden_egg.* drops=.*minecraft:gold_nugget:
+reject verb=loot .*tool=empty rolls=10 drops=.*vintagedelight:golden_egg
+> cdevtest loot 60240 -60 52005 tool=minecraft:diamond_pickaxe{Enchantments:[{id:'minecraft:silk_touch',lvl:1s}]} rolls=1
+expect verb=loot state="?vintagedelight:golden_egg.* drops=.*vintagedelight:golden_egg:1\b
+> kill @e[tag=ne08]
+> fill 60226 -61 52001 60234 -59 52009 minecraft:air replace vintagedelight:golden_egg
+> setblock 60240 -60 52005 minecraft:air
+reject (\[cdevtest\] .*(done=0|error=)|Unknown (item|block|block type|entity)|Incorrect argument for command|Unknown or incomplete command|That position is not loaded|No player was found)

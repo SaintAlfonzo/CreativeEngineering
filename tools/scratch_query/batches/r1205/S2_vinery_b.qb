@@ -1,0 +1,858 @@
+# Scratch run r1205w row writer S2, fork G2 (2026-12-04): never-run server tests of the Vinery port
+# (alcohol_part_b.md VB). Not run. One group A superflat boot; each row has its own 32 x 32 cell at x 52000 + 32 n,
+# z 52000, its own bots and its own forceload. Map: perf/runs/r1205w/S2_map.csv. Winemaker set rows: S2_vinery_b_set.qb.
+
+@@section 1
+@@title S2 Vinery port, server (r1205w)
+@@date 2026-12-04
+@@jars creativebrewing creativecommon creativedevtools
+@@prep difficulty=normal spawn-monsters=true spawn-animals=true spawn-npcs=true
+@@prep toml loadingprotection-common.toml '"Loading Protection Configuration"' protectionDuration 1
+
+## SQ-VB-42 | Cask: juice fills the gauge, one juice type at a time, Solaris without a bottle, two red wines stack
+@group A
+@commands casks placed by `setblock` with their slots filled by NBT; `/vinery barrel finish` skips the 6000-tick wait; `execute if block ...{NBT}` marks read gauge and slots
+@pass VB-01 mark V01 (FluidLevel 100, slot 4 = 4 wine bottles, slot 0 empty); VB-02 V02 (white juice stays in slot 0, FluidLevel 25, JuiceType red_general); VB-04 V04 (slot 5 one solaris_wine, FluidLevel 85, no bottle in the cask); VB-05 V05 (slot 5 two red_wine in one stack after two finishes, FluidLevel 80)
+@fails `FermentationBarrelBlockEntity.tick` (juice intake, 25 units per bottle = `maxFluidIncrease`), `canCraft` / `fits` (WineYears `brewedAt` is the start of the aging day, so one day's wines stack), the upstream recipes `wine_fermentation/red_wine` (10 red, sugar, bottle) and `solaris_wine` (15 white, honey bottle, sweet berries, no bottle)
+@jars creativebrewing
+@code development/creativeBrewing/members/vinery/src/main/java/net/satisfy/vinery/core/block/entity/FermentationBarrelBlockEntity.java development/creativeBrewing/members/vinery/src/main/java/net/satisfy/vinery/core/command/VineryCommands.java
+@sources feature_writeup/alcohol_part_b.md
+@reviewed 2026-12-04
+@from VB-01 VB-02 VB-04 VB-05
+pace 0.5
+> gamerule doMobSpawning false
+> gamerule doDaylightCycle false
+> time set noon
+> weather clear 1000000
+> forceload add 52000 52000 52031 52031
+sleep 2
+# VB-01 four red juices into an empty cask
+> setblock 52004 -60 52004 vinery:fermentation_barrel{Items:[{Slot:0b,id:"vinery:red_grapejuice_wine_bottle",Count:4b}]}
+# VB-02 a cask holding 25 red units, white juice in slot 0
+> setblock 52008 -60 52004 vinery:fermentation_barrel{FluidLevel:25,JuiceType:"red_general",Items:[{Slot:0b,id:"vinery:white_grapejuice_wine_bottle",Count:1b}]}
+# VB-04 solaris: 100 white units, honey bottle and sweet berries, no wine bottle
+> setblock 52012 -60 52004 vinery:fermentation_barrel{FluidLevel:100,JuiceType:"white_general",Items:[{Slot:1b,id:"minecraft:honey_bottle",Count:1b},{Slot:2b,id:"minecraft:sweet_berries",Count:1b}]}
+# VB-05 two red wines in a row
+> setblock 52016 -60 52004 vinery:fermentation_barrel{FluidLevel:100,JuiceType:"red_general",Items:[{Slot:1b,id:"minecraft:sugar",Count:2b},{Slot:4b,id:"vinery:wine_bottle",Count:2b}]}
+sleep 3
+> execute if block 52004 -60 52004 vinery:fermentation_barrel{FluidLevel:100,Items:[{Slot:4b,id:"vinery:wine_bottle",Count:4b}]} unless data block 52004 -60 52004 Items[{Slot:0b}] run say VBB V01
+expect \] VBB V01\s*$
+> execute if block 52008 -60 52004 vinery:fermentation_barrel{FluidLevel:25,JuiceType:"red_general",Items:[{Slot:0b,id:"vinery:white_grapejuice_wine_bottle",Count:1b}]} run say VBB V02
+expect \] VBB V02\s*$
+> vinery barrel finish 52012 -60 52004
+> vinery barrel finish 52016 -60 52004
+sleep 2
+> vinery barrel finish 52016 -60 52004
+sleep 2
+> cdevtest be 52012 -60 52004
+> cdevtest be 52016 -60 52004
+> execute if block 52012 -60 52004 vinery:fermentation_barrel{FluidLevel:85,Items:[{Slot:5b,id:"vinery:solaris_wine",Count:1b}]} run say VBB V04
+expect \] VBB V04\s*$
+> execute if block 52016 -60 52004 vinery:fermentation_barrel{FluidLevel:80,Items:[{Slot:5b,id:"vinery:red_wine",Count:2b}]} run say VBB V05
+expect \] VBB V05\s*$
+reject command\.vinery\.barrel\.(idle|not_barrel)
+reject (\[cdevtest\] .*(done=0|error=)|Unknown (item|block|block type|entity)|Incorrect argument for command|Unknown or incomplete command|That position is not loaded|No player was found)
+
+## SQ-VB-43 | Cask: 10 red units, sugar and a wine bottle make red wine after 6000 ticks
+@group A
+@commands a cask with 100 red units, sugar and a bottle; `/cdevtest tickwarp` 5900 then 200 more ticks
+@pass VB-03: mark V03EARLY (slot 5 still empty after 5900 ticks) and V03 (slot 5 one red_wine, FluidLevel 90, the bottle and the sugar used up)
+@fails `FermentationBarrelBlockEntity.tick` / `craft` with `totalFermentationTime` 6000 (vinery-common.toml [blocks]); the recipe cache refreshes every 20 ticks
+@jars creativebrewing
+@code development/creativeBrewing/members/vinery/src/main/java/net/satisfy/vinery/core/block/entity/FermentationBarrelBlockEntity.java development/creativeBrewing/members/vinery/src/main/java/net/satisfy/vinery/core/command/VineryCommands.java
+@sources feature_writeup/alcohol_part_b.md
+@reviewed 2026-12-04
+@from VB-03
+pace 0.5
+> gamerule doMobSpawning false
+> gamerule doDaylightCycle false
+> time set noon
+> weather clear 1000000
+> forceload add 52032 52000 52063 52031
+sleep 2
+> setblock 52036 -60 52004 vinery:fermentation_barrel{FluidLevel:100,JuiceType:"red_general",Items:[{Slot:1b,id:"minecraft:sugar",Count:1b},{Slot:4b,id:"vinery:wine_bottle",Count:1b}]}
+sleep 1
+> cdevtest tickwarp 5900
+waitlog verb=tickwarp end=done 400
+> execute unless data block 52036 -60 52004 Items[{Slot:5b}] run say VBB V03EARLY
+expect \] VBB V03EARLY\s*$
+> cdevtest tickwarp 200
+waitlog verb=tickwarp end=done 120
+> cdevtest be 52036 -60 52004
+> execute if block 52036 -60 52004 vinery:fermentation_barrel{FluidLevel:90,Items:[{Slot:5b,id:"vinery:red_wine",Count:1b}]} unless data block 52036 -60 52004 Items[{Slot:1b}] unless data block 52036 -60 52004 Items[{Slot:4b}] run say VBB V03
+expect \] VBB V03\s*$
+reject (\[cdevtest\] .*(done=0|error=)|Unknown (item|block|block type|entity)|Incorrect argument for command|Unknown or incomplete command|That position is not loaded|No player was found)
+
+## SQ-VB-44 | Cask hoppers: juice from the top, sugar from the side, wine out below; nothing jams
+@group A
+@commands hopper above the cask with 4 red juices, hopper on its west side (facing east) with 2 sugar, hopper below; `/vinery barrel finish` twice
+@pass VB-07: V07IN (the top and side hoppers are empty, cask FluidLevel 100 and 4 bottles in slot 4); V07OUT (two red_wine in the bottom hopper, cask FluidLevel 80, slot 5 empty)
+@fails `FermentationBarrelBlockEntity.getSlotsForFace` / `canPlaceItemThroughFace` / `canTakeItemThroughFace` and the port's anti-jam rules (`juiceKeepsWorking`, `ingredientKeepsWorking`; TODO alcohol/vineryport #7)
+@jars creativebrewing
+@code development/creativeBrewing/members/vinery/src/main/java/net/satisfy/vinery/core/block/entity/FermentationBarrelBlockEntity.java development/creativeBrewing/members/vinery/src/main/java/net/satisfy/vinery/core/command/VineryCommands.java
+@sources feature_writeup/alcohol_part_b.md
+@reviewed 2026-12-04
+@from VB-07
+pace 0.5
+> gamerule doMobSpawning false
+> gamerule doDaylightCycle false
+> time set noon
+> weather clear 1000000
+> forceload add 52064 52000 52095 52031
+sleep 2
+> gamerule doTileDrops true
+> setblock 52068 -59 52004 vinery:fermentation_barrel
+> setblock 52068 -60 52004 minecraft:hopper[facing=down]
+> setblock 52067 -59 52004 minecraft:hopper[facing=east]{Items:[{Slot:0b,id:"minecraft:sugar",Count:2b}]}
+> setblock 52068 -58 52004 minecraft:hopper[facing=down]{Items:[{Slot:0b,id:"vinery:red_grapejuice_wine_bottle",Count:4b}]}
+sleep 5
+> cdevtest be 52068 -59 52004
+> execute if block 52068 -59 52004 vinery:fermentation_barrel{FluidLevel:100,Items:[{Slot:4b,id:"vinery:wine_bottle",Count:4b}]} unless data block 52068 -58 52004 Items[0] unless data block 52067 -59 52004 Items[0] run say VBB V07IN
+expect \] VBB V07IN\s*$
+> vinery barrel finish 52068 -59 52004
+sleep 3
+> vinery barrel finish 52068 -59 52004
+sleep 4
+> cdevtest inv 52068 -60 52004
+> cdevtest be 52068 -59 52004
+> execute if block 52068 -60 52004 minecraft:hopper{Items:[{id:"vinery:red_wine",Count:2b}]} if block 52068 -59 52004 vinery:fermentation_barrel{FluidLevel:80} unless data block 52068 -59 52004 Items[{Slot:5b}] run say VBB V07OUT
+expect \] VBB V07OUT\s*$
+reject command\.vinery\.barrel\.(idle|not_barrel)
+reject (\[cdevtest\] .*(done=0|error=)|Unknown (item|block|block type|entity)|Incorrect argument for command|Unknown or incomplete command|That position is not loaded|No player was found)
+
+## SQ-VB-45 | Apple press: apple -> mash -> apple juice, honeycomb block -> 4 honeycomb -> honey bottle; either half drops one press and the contents
+@group A
+@commands presses placed by `setblock` (lower half with NBT slots, then the upper half); `/cdevtest tickwarp` 610 and 810; `/cdevtest break` with an axe on a lower and an upper half
+@pass VB-08: V08MASH (slot 1 apple_mash, slot 1 four honeycomb after 610 ticks); V08JUICE (slot 3 apple_juice, slot 3 honey_bottle and 3 honeycomb left after 810 more); VB-09: the lower-half break drops `minecraft:apple:3,vinery:wine_press:1`, the upper-half break `minecraft:apple:2,vinery:wine_press:1` (one press each, nothing doubled)
+@fails `ApplePressBlockEntity.tick` (mashing slot 0 -> 1 in `applePressMashingTime` 600, fermenting slot 1 + bottle in slot 2 -> 3 in 800), upstream `apple_mashing/*`, `apple_fermenting/*`; `ApplePressBlock.playerWillDestroy` (pops the press and the lower inventory) against the loot table also dropping one
+@jars creativebrewing
+@code development/creativeBrewing/members/vinery/src/main/java/net/satisfy/vinery/core/block/entity/ApplePressBlockEntity.java development/creativeBrewing/members/vinery/src/main/java/net/satisfy/vinery/core/block/ApplePressBlock.java
+@sources feature_writeup/alcohol_part_b.md
+@reviewed 2026-12-04
+@from VB-08 VB-09
+pace 0.5
+> gamerule doMobSpawning false
+> gamerule doDaylightCycle false
+> time set noon
+> weather clear 1000000
+> forceload add 52096 52000 52127 52031
+sleep 2
+> gamerule doTileDrops true
+> setblock 52100 -60 52004 vinery:wine_press[half=lower,facing=north]{Items:[{Slot:0b,id:"minecraft:apple",Count:1b},{Slot:2b,id:"vinery:wine_bottle",Count:1b}]}
+> setblock 52100 -59 52004 vinery:wine_press[half=upper,facing=north]
+> setblock 52110 -60 52004 vinery:wine_press[half=lower,facing=north]{Items:[{Slot:0b,id:"minecraft:honeycomb_block",Count:1b},{Slot:2b,id:"vinery:wine_bottle",Count:1b}]}
+> setblock 52110 -59 52004 vinery:wine_press[half=upper,facing=north]
+sleep 1
+> cdevtest tickwarp 610
+waitlog verb=tickwarp end=done 120
+> cdevtest be 52100 -60 52004
+> cdevtest be 52110 -60 52004
+> execute if block 52100 -60 52004 vinery:wine_press{Items:[{Slot:1b,id:"vinery:apple_mash",Count:1b}]} if block 52110 -60 52004 vinery:wine_press{Items:[{Slot:1b,id:"minecraft:honeycomb",Count:4b}]} run say VBB V08MASH
+expect \] VBB V08MASH\s*$
+> cdevtest tickwarp 810
+waitlog verb=tickwarp end=done 120
+> cdevtest be 52100 -60 52004
+> cdevtest be 52110 -60 52004
+> execute if block 52100 -60 52004 vinery:wine_press{Items:[{Slot:3b,id:"vinery:apple_juice",Count:1b}]} if block 52110 -60 52004 vinery:wine_press{Items:[{Slot:1b,id:"minecraft:honeycomb",Count:3b},{Slot:3b,id:"minecraft:honey_bottle",Count:1b}]} run say VBB V08JUICE
+expect \] VBB V08JUICE\s*$
+# VB-09 lower half, then upper half
+> setblock 52100 -60 52018 vinery:wine_press[half=lower,facing=north]{Items:[{Slot:1b,id:"minecraft:apple",Count:3b}]}
+> setblock 52100 -59 52018 vinery:wine_press[half=upper,facing=north]
+> setblock 52110 -60 52018 vinery:wine_press[half=lower,facing=north]{Items:[{Slot:1b,id:"minecraft:apple",Count:2b}]}
+> setblock 52110 -59 52018 vinery:wine_press[half=upper,facing=north]
+sleep 1
+> cdevtest break 52100 -60 52018 held=minecraft:iron_axe
+> cdevtest items 52100 -60 52018 5
+expect verb=items items=minecraft:apple:3,vinery:wine_press:1 stacks=2\b
+> cdevtest break 52110 -59 52018 held=minecraft:iron_axe
+> cdevtest items 52110 -60 52018 5
+expect verb=items items=minecraft:apple:2,vinery:wine_press:1 stacks=2\b
+> execute if block 52100 -60 52018 minecraft:air if block 52100 -59 52018 minecraft:air if block 52110 -60 52018 minecraft:air if block 52110 -59 52018 minecraft:air run say VBB V09GONE
+expect \] VBB V09GONE\s*$
+reject (\[cdevtest\] .*(done=0|error=)|Unknown (item|block|block type|entity)|Incorrect argument for command|Unknown or incomplete command|That position is not loaded|No player was found)
+
+## SQ-VB-46 | Grapevine pot takes one grape type: red first, then white is refused
+@group A
+@commands a grapevine pot; the fake player uses one red grape, then a white grape on it
+@pass VB-11: the red use takes the grape (`main=vinery:red_grape*1`, pot `stage=1,storage=1,type=red`); the white use keeps both white grapes (`main=vinery:white_grape*2`) and the pot is unchanged
+@fails `GrapevinePotBlock.addGrape` (storage > 0 and another type -> pass)
+@jars creativebrewing
+@code development/creativeBrewing/members/vinery/src/main/java/net/satisfy/vinery/core/block/GrapevinePotBlock.java
+@sources feature_writeup/alcohol_part_b.md
+@reviewed 2026-12-04
+@from VB-11
+pace 0.5
+> gamerule doMobSpawning false
+> gamerule doDaylightCycle false
+> time set noon
+> weather clear 1000000
+> forceload add 52128 52000 52159 52031
+sleep 2
+> setblock 52132 -60 52004 vinery:grapevine_pot
+> cdevtest use 52132 -60 52004 held=vinery:red_grape*2 face=up hand=main
+expect verb=use main=vinery:red_grape\*1 off=\S+ state="vinery:grapevine_pot\[stage=1,storage=1,type=red\]"
+> cdevtest use 52132 -60 52004 held=vinery:white_grape*2 face=up hand=main
+expect verb=use main=vinery:white_grape\*2 off=\S+ state="vinery:grapevine_pot\[stage=1,storage=1,type=red\]"
+reject type=white\]
+reject (\[cdevtest\] .*(done=0|error=)|Unknown (item|block|block type|entity)|Incorrect argument for command|Unknown or incomplete command|That position is not loaded|No player was found)
+
+## SQ-VB-47 | Grapevine leaves: red seeds planted on a stem on dirt grow leaves around it within 4800-9600 ticks
+@group A
+@commands A: one stem on dirt, red seeds used on it; B: a stem on a stem on dirt, red seeds used on the top one; C (control): a stem placed already planted with red; `/cdevtest tickwarp` 4790 then 4820; count `vinery:grapevine_leaves` in the 5 x 5 around each
+@pass VB-12: no leaves anywhere after 4790 ticks; after 9610 at least one leaf block around A or B (the test's path) and around C; the planted stem reads `leaves_done=true`
+@fails `PaleStemBlock.useItemOn`: planting needs `hasTrunk` (a stem below) while the leaves are only scheduled when the block below is NOT a stem, so a planted stem may never schedule them (only `onPlace` with a red or white grape does, C); `grapevineLeavesEnabled` in vinery-common.toml [blocks]
+@jars creativebrewing
+@code development/creativeBrewing/members/vinery/src/main/java/net/satisfy/vinery/core/block/PaleStemBlock.java development/creativeBrewing/members/vinery/src/main/java/net/satisfy/vinery/core/block/StemBlock.java
+@sources feature_writeup/alcohol_part_b.md
+@reviewed 2026-12-04
+@from VB-12
+pace 0.5
+> gamerule doMobSpawning false
+> gamerule doDaylightCycle false
+> time set noon
+> weather clear 1000000
+> forceload add 52160 52000 52191 52031
+sleep 2
+> setblock 52164 -61 52004 minecraft:dirt
+> setblock 52164 -60 52004 vinery:grapevine_stem[age=0,grape=none,leaves_done=false,leaves_pending=false]
+> setblock 52174 -61 52004 minecraft:dirt
+> setblock 52174 -60 52004 vinery:grapevine_stem[age=0,grape=none,leaves_done=false,leaves_pending=false]
+> setblock 52174 -59 52004 vinery:grapevine_stem[age=0,grape=none,leaves_done=false,leaves_pending=false]
+> setblock 52184 -61 52004 minecraft:dirt
+> setblock 52184 -60 52004 vinery:grapevine_stem[age=1,grape=red,leaves_done=false,leaves_pending=false]
+> cdevtest use 52164 -60 52004 held=vinery:red_grape_seeds*2 face=up hand=main
+> cdevtest use 52174 -59 52004 held=vinery:red_grape_seeds*2 face=up hand=main
+> cdevtest state 52164 -60 52004
+> cdevtest state 52174 -59 52004
+> cdevtest state 52184 -60 52004
+> cdevtest tickwarp 4790
+waitlog verb=tickwarp end=done 300
+> cdevtest count 52160 -60 52000 52191 -58 52012 vinery:grapevine_leaves
+expect verb=count block=vinery:grapevine_leaves n=0\b
+> cdevtest tickwarp 4820
+waitlog verb=tickwarp end=done 300
+> cdevtest count 52162 -60 52002 52166 -59 52006 vinery:grapevine_leaves
+> cdevtest count 52172 -60 52002 52176 -59 52006 vinery:grapevine_leaves
+> cdevtest count 52182 -60 52002 52186 -59 52006 vinery:grapevine_leaves
+> cdevtest state 52164 -60 52004
+> cdevtest state 52174 -59 52004
+> cdevtest state 52184 -60 52004
+> execute if block 52184 -60 52004 vinery:grapevine_stem[leaves_done=true] run say VBB V12C
+expect \] VBB V12C\s*$
+> execute if block 52164 -60 52004 vinery:grapevine_stem[grape=red,leaves_done=true] run say VBB V12A
+> execute if block 52174 -59 52004 vinery:grapevine_stem[grape=red,leaves_done=true] run say VBB V12B
+expect \] VBB V12[AB]\s*$
+reject (\[cdevtest\] .*(done=0|error=)|Unknown (item|block|block type|entity)|Incorrect argument for command|Unknown or incomplete command|That position is not loaded|No player was found)
+look the three count lines after 9610 ticks: C (control) shows the leaves mechanism works; if A and B show n=0 while C has leaves, planting seeds never schedules the leaves (hasTrunk against the not-on-a-stem check), a code finding, not a batch fault
+
+## SQ-VB-48 | Grapevine lattice on a wall: jungle seeds plant and grow; shears prune a ripe lattice back to 0 with grapes and seeds
+@group A
+@commands stone wall, `vinery:grapevine_lattice[facing=south]` on its south face; jungle red seeds on one, `/cdevtest randomtick` 400 on it; a second lattice placed at age 3 is sheared
+@pass VB-13 (what the port kept): planted `age=1,facing=south,grape=jungle_red`, after the random ticks age 2 or more; shears: `age=0`, drops `vinery:jungle_grape_seeds_red` and `vinery:jungle_grapes_red`. The oak lattice and the axe support toggle are not in the port (10.10 / 10.11 removed the wood lattices)
+@fails `LegacyLatticeStemBlock.use` (shears branch, seed planting) and its random tick
+@jars creativebrewing
+@code development/creativeBrewing/members/vinery/src/main/java/net/satisfy/vinery/legacy/block/LegacyLatticeStemBlock.java
+@sources feature_writeup/alcohol_part_b.md
+@reviewed 2026-12-04
+@from VB-13
+pace 0.5
+> gamerule doMobSpawning false
+> gamerule doDaylightCycle false
+> time set noon
+> weather clear 1000000
+> forceload add 52192 52000 52223 52031
+sleep 2
+> fill 52195 -60 52004 52201 -58 52004 minecraft:stone
+> cdevtest place 52196 -59 52005 vinery:grapevine_lattice[facing=south] flags=18
+> cdevtest place 52200 -59 52005 vinery:grapevine_lattice[age=3,facing=south,grape=jungle_red] flags=18
+> cdevtest use 52196 -59 52005 held=vinery:jungle_grape_seeds_red*2 hand=main
+expect verb=use main=vinery:jungle_grape_seeds_red\*1 off=\S+ state="vinery:grapevine_lattice\[age=1,facing=south,grape=jungle_red\]"
+> cdevtest randomtick 52196 -59 52005 52196 -59 52005 400
+> cdevtest state 52196 -59 52005
+expect verb=state pos=52196,-59,52005 state="vinery:grapevine_lattice\[age=[2-4],facing=south,grape=jungle_red\]"
+> cdevtest use 52200 -59 52005 held=minecraft:shears face=south hand=main
+> cdevtest state 52200 -59 52005
+expect verb=state pos=52200,-59,52005 state="vinery:grapevine_lattice\[age=0,
+> cdevtest items 52200 -59 52005 4
+expect verb=items items=\S*vinery:jungle_grape_seeds_red:\d+\S*
+expect verb=items items=\S*vinery:jungle_grapes_red:\d+
+reject (\[cdevtest\] .*(done=0|error=)|Unknown (item|block|block type|entity)|Incorrect argument for command|Unknown or incomplete command|That position is not loaded|No player was found)
+
+## SQ-VB-49 | Taiga grape bush grows only with podzol, coarse dirt or grass within 4 blocks
+@group A
+@commands the top grass layer of the cell replaced by stone; one taiga bush with no soil near it, one with podzol 3 blocks away; `/cdevtest randomtick` 60 on each
+@pass VB-15: the bare bush stays `age=0`; the control bush reaches age 1 or more
+@fails `GrapeBushBlock.TaigaGrapeBush.hasTaigaSoil` (radius 4, y -2 to +1) in `canGrowPlace`
+@jars creativebrewing
+@code development/creativeBrewing/members/vinery/src/main/java/net/satisfy/vinery/core/block/GrapeBushBlock.java
+@sources feature_writeup/alcohol_part_b.md
+@reviewed 2026-12-04
+@from VB-15
+pace 0.5
+> gamerule doMobSpawning false
+> gamerule doDaylightCycle false
+> time set noon
+> weather clear 1000000
+> forceload add 52224 52000 52255 52031
+sleep 2
+> fill 52224 -61 52000 52255 -61 52031 minecraft:stone
+> setblock 52247 -61 52020 minecraft:podzol
+> cdevtest place 52228 -60 52004 vinery:taiga_grape_bush_red[age=0] flags=18
+> cdevtest place 52244 -60 52020 vinery:taiga_grape_bush_red[age=0] flags=18
+> cdevtest randomtick 52228 -60 52004 52228 -60 52004 60
+> cdevtest randomtick 52244 -60 52020 52244 -60 52020 60
+> cdevtest state 52228 -60 52004
+> cdevtest state 52244 -60 52020
+expect verb=state pos=52228,-60,52004 state="vinery:taiga_grape_bush_red\[age=0\]"
+expect verb=state pos=52244,-60,52020 state="vinery:taiga_grape_bush_red\[age=[1-3]\]"
+reject (\[cdevtest\] .*(done=0|error=)|Unknown (item|block|block type|entity)|Incorrect argument for command|Unknown or incomplete command|That position is not loaded|No player was found)
+
+## SQ-VB-50 | Foxes eat ripe grapes from a grape bush
+@group A
+@commands night; three glass pens, each with a ripe `vinery:red_grape_bush[age=3]` and an adult fox; `/cdevtest tickwarp` 2400; read the foxes' hands and the bushes
+@pass VB-16: at least one fox holds `vinery:red_grape` (entities line) or a bush is back below age 3
+@fails Vinery's `FoxEatBerriesGoalMixin` (isValidTarget age >= 2, pickGrapes); foxes sleep by day, so the row sets night; needs `spawn-animals=true` (section prep)
+@jars creativebrewing
+@code development/creativeBrewing/members/vinery/src/main/java/net/satisfy/vinery/core/mixin/FoxEatBerriesGoalMixin.java
+@sources feature_writeup/alcohol_part_b.md
+@reviewed 2026-12-04
+@from VB-16
+pace 0.5
+> gamerule doMobSpawning false
+> gamerule doDaylightCycle false
+> time set noon
+> weather clear 1000000
+> forceload add 52256 52000 52287 52031
+sleep 2
+> time set 18000
+> fill 52258 -60 52002 52262 -58 52006 minecraft:glass hollow
+> fill 52259 -60 52003 52261 -58 52005 minecraft:air
+> setblock 52260 -60 52004 vinery:red_grape_bush[age=3]
+> summon minecraft:fox 52259.5 -60 52005.5 {PersistenceRequired:1b,Tags:["vbfox"]}
+> fill 52268 -60 52002 52272 -58 52006 minecraft:glass hollow
+> fill 52269 -60 52003 52271 -58 52005 minecraft:air
+> setblock 52270 -60 52004 vinery:red_grape_bush[age=3]
+> summon minecraft:fox 52269.5 -60 52005.5 {PersistenceRequired:1b,Tags:["vbfox"]}
+> fill 52278 -60 52002 52282 -58 52006 minecraft:glass hollow
+> fill 52279 -60 52003 52281 -58 52005 minecraft:air
+> setblock 52280 -60 52004 vinery:red_grape_bush[age=3]
+> summon minecraft:fox 52279.5 -60 52005.5 {PersistenceRequired:1b,Tags:["vbfox"]}
+sleep 2
+> cdevtest tickwarp 2400
+waitlog verb=tickwarp end=done 300
+> cdevtest entities 52270 -60 52004 16 type=minecraft:fox nbt
+> execute unless block 52260 -60 52004 vinery:red_grape_bush[age=3] run say VBB V16BUSH
+> execute unless block 52270 -60 52004 vinery:red_grape_bush[age=3] run say VBB V16BUSH
+> execute unless block 52280 -60 52004 vinery:red_grape_bush[age=3] run say VBB V16BUSH
+> time set noon
+> kill @e[type=minecraft:fox,tag=vbfox]
+look pass when an entities line of a fox carries vinery:red_grape in HandItems or a `VBB V16BUSH` mark shows; neither after 2400 night ticks = FAIL (check the foxes were awake: Sleeping:0b)
+reject (\[cdevtest\] .*(done=0|error=)|Unknown (item|block|block type|entity)|Incorrect argument for command|Unknown or incomplete command|That position is not loaded|No player was found)
+
+## SQ-VB-51 | Fruit leaves: apple leaves grow apples and drop 1 to 3 when picked; cherry leaves sometimes drop a rotten cherry
+@group A
+@commands a growing apple leaf (`can_grow_apples=true`) gets `/cdevtest randomtick` 200; 10 ripe apple leaves and 30 ripe cherry leaves are picked with an empty hand; `/cdevtest items` sums the drops
+@pass VB-17: the growing leaf reaches `age=3` with `has_apples=true`; 10 to 30 apples from the 10 picks; 30 to 90 cherries and at least one `vinery:rotten_cherry` from the 30 picks (15 % each; `@odds`)
+@fails `FruitLeavesBlock.useWithoutItem` (`nextBoolean ? nextInt(1, 4) : 1` = 1 to 3, the test text says 1-4), `DarkCherryLeavesBlock.useWithoutItem` (`rottenCherryChance` 0.15)
+@jars creativebrewing
+@code development/creativeBrewing/members/vinery/src/main/java/net/satisfy/vinery/core/block/DarkCherryLeavesBlock.java development/creativeBrewing/members/vinery/src/main/java/net/satisfy/foundation/block/FruitLeavesBlock.java
+@sources feature_writeup/alcohol_part_b.md
+@reviewed 2026-12-04
+@from VB-17
+@odds 0.15 30
+pace 0.5
+> gamerule doMobSpawning false
+> gamerule doDaylightCycle false
+> time set noon
+> weather clear 1000000
+> forceload add 52288 52000 52319 52031
+sleep 2
+> cdevtest place 52292 -58 52004 vinery:apple_leaves[age=0,can_grow_apples=true,distance=1,has_apples=false,persistent=true,waterlogged=false] flags=18
+> cdevtest randomtick 52292 -58 52004 52292 -58 52004 200
+> cdevtest state 52292 -58 52004
+> execute if block 52292 -58 52004 vinery:apple_leaves[age=3,has_apples=true] run say VBB V17GROWN
+expect \] VBB V17GROWN\s*$
+> fill 52298 -58 52004 52307 -58 52004 vinery:apple_leaves[age=3,can_grow_apples=true,has_apples=true,persistent=true]
+> cdevtest use 52298 -58 52004 face=down hand=main
+> cdevtest use 52299 -58 52004 face=down hand=main
+> cdevtest use 52300 -58 52004 face=down hand=main
+> cdevtest use 52301 -58 52004 face=down hand=main
+> cdevtest use 52302 -58 52004 face=down hand=main
+> cdevtest use 52303 -58 52004 face=down hand=main
+> cdevtest use 52304 -58 52004 face=down hand=main
+> cdevtest use 52305 -58 52004 face=down hand=main
+> cdevtest use 52306 -58 52004 face=down hand=main
+> cdevtest use 52307 -58 52004 face=down hand=main
+> cdevtest items 52302 -59 52004 8
+expect verb=items items=minecraft:apple:([12]\d|30) stacks=
+> fill 52292 -58 52014 52297 -58 52018 vinery:cherry_leaves[age=3,can_grow_cherries=true,has_cherries=true,persistent=true]
+> cdevtest use 52292 -58 52014 face=down hand=main
+> cdevtest use 52292 -58 52015 face=down hand=main
+> cdevtest use 52292 -58 52016 face=down hand=main
+> cdevtest use 52292 -58 52017 face=down hand=main
+> cdevtest use 52292 -58 52018 face=down hand=main
+> cdevtest use 52293 -58 52014 face=down hand=main
+> cdevtest use 52293 -58 52015 face=down hand=main
+> cdevtest use 52293 -58 52016 face=down hand=main
+> cdevtest use 52293 -58 52017 face=down hand=main
+> cdevtest use 52293 -58 52018 face=down hand=main
+> cdevtest use 52294 -58 52014 face=down hand=main
+> cdevtest use 52294 -58 52015 face=down hand=main
+> cdevtest use 52294 -58 52016 face=down hand=main
+> cdevtest use 52294 -58 52017 face=down hand=main
+> cdevtest use 52294 -58 52018 face=down hand=main
+> cdevtest use 52295 -58 52014 face=down hand=main
+> cdevtest use 52295 -58 52015 face=down hand=main
+> cdevtest use 52295 -58 52016 face=down hand=main
+> cdevtest use 52295 -58 52017 face=down hand=main
+> cdevtest use 52295 -58 52018 face=down hand=main
+> cdevtest use 52296 -58 52014 face=down hand=main
+> cdevtest use 52296 -58 52015 face=down hand=main
+> cdevtest use 52296 -58 52016 face=down hand=main
+> cdevtest use 52296 -58 52017 face=down hand=main
+> cdevtest use 52296 -58 52018 face=down hand=main
+> cdevtest use 52297 -58 52014 face=down hand=main
+> cdevtest use 52297 -58 52015 face=down hand=main
+> cdevtest use 52297 -58 52016 face=down hand=main
+> cdevtest use 52297 -58 52017 face=down hand=main
+> cdevtest use 52297 -58 52018 face=down hand=main
+> cdevtest items 52294 -59 52016 9
+expect verb=items items=\S*vinery:cherry:([3-8]\d|90)\S*
+expect verb=items items=\S*vinery:rotten_cherry:\d+
+reject (\[cdevtest\] .*(done=0|error=)|Unknown (item|block|block type|entity)|Incorrect argument for command|Unknown or incomplete command|That position is not loaded|No player was found)
+
+## SQ-VB-52 | Stackable log: flint and steel lights it, 4 raw beef cook, a log refuels it, a shovel puts it out
+@group A
+@commands a double `vinery:stackable_log`; the fake player uses flint and steel, 4 beef, then after `/cdevtest tickwarp` 620 an oak log and an iron shovel
+@pass VB-18: `fired=true` after the flint; each beef taken (`main=empty`); 4 cooked beef on the ground after 620 ticks; the log is taken and BurnTime is back at 12000; the shovel sets `fired=false`
+@fails `StackableLogBlock.useItemOn` (light, food, refuel with #minecraft:logs_that_burn, shovel) and `StackableLogBlockEntity` (campfire recipes, BurnTime 12000)
+@jars creativebrewing
+@code development/creativeBrewing/members/vinery/src/main/java/net/satisfy/vinery/core/block/StackableLogBlock.java development/creativeBrewing/members/vinery/src/main/java/net/satisfy/vinery/core/block/entity/StackableLogBlockEntity.java
+@sources feature_writeup/alcohol_part_b.md
+@reviewed 2026-12-04
+@from VB-18
+pace 0.5
+> gamerule doMobSpawning false
+> gamerule doDaylightCycle false
+> time set noon
+> weather clear 1000000
+> forceload add 52320 52000 52351 52031
+sleep 2
+> setblock 52324 -60 52004 vinery:stackable_log[type=double,fired=false,facing=north,waterlogged=false]
+> cdevtest use 52324 -60 52004 held=minecraft:flint_and_steel face=up hand=main
+> execute if block 52324 -60 52004 vinery:stackable_log[fired=true] run say VBB V18LIT
+expect \] VBB V18LIT\s*$
+> cdevtest use 52324 -60 52004 held=minecraft:beef face=up hand=main
+> cdevtest use 52324 -60 52004 held=minecraft:beef face=up hand=main
+> cdevtest use 52324 -60 52004 held=minecraft:beef face=up hand=main
+> cdevtest use 52324 -60 52004 held=minecraft:beef face=up hand=main
+count verb=use main=empty off=\S+ state="vinery:stackable_log == 4
+> cdevtest be 52324 -60 52004
+> cdevtest tickwarp 620
+waitlog verb=tickwarp end=done 120
+> cdevtest items 52324 -60 52004 4
+expect verb=items items=minecraft:cooked_beef:4 stacks=
+> cdevtest use 52324 -60 52004 held=minecraft:oak_log face=up hand=main
+> cdevtest be 52324 -60 52004
+expect verb=be .*BurnTime:1(1999|2000)\b
+> cdevtest use 52324 -60 52004 held=minecraft:iron_shovel face=up hand=main
+> cdevtest state 52324 -60 52004
+> execute if block 52324 -60 52004 vinery:stackable_log[fired=false] run say VBB V18OUT
+expect \] VBB V18OUT\s*$
+reject (\[cdevtest\] .*(done=0|error=)|Unknown (item|block|block type|entity)|Incorrect argument for command|Unknown or incomplete command|That position is not loaded|No player was found)
+
+## SQ-VB-53 | Grape juice cures poison and gives the wine bottle back
+@group A
+@commands a bot with Poison drinks a red grape juice (`pbot eat`, 40 ticks)
+@pass VB-21: V21POISONED before; after the drink V21CURED (no Poison, id 19) and the bot holds a `vinery:wine_bottle`
+@fails `GrapejuiceBottleItem.finishUsingItem` (removeEffect POISON, wine bottle back)
+@jars creativebrewing
+@code development/creativeBrewing/members/vinery/src/main/java/net/satisfy/vinery/core/item/GrapejuiceBottleItem.java
+@sources feature_writeup/alcohol_part_b.md
+@reviewed 2026-12-04
+@from VB-21
+pace 0.5
+> gamerule doMobSpawning false
+> gamerule doDaylightCycle false
+> time set noon
+> weather clear 1000000
+> forceload add 52352 52000 52383 52031
+sleep 2
+> pbot spawn vbp 52356.5 -60 52004.5 minecraft:overworld survival
+sleep 5
+> clear vbp
+> effect clear vbp
+> pbot pickup vbp off
+> pbot hunger vbp 10
+> effect give vbp minecraft:poison 60 0
+> execute if data entity vbp ActiveEffects[{Id:19b}] run say VBB V21POISONED
+expect \] VBB V21POISONED\s*$
+> pbot inv vbp set 0 vinery:red_grapejuice_wine_bottle 1
+> pbot inv vbp select 0
+> pbot look vbp 0 -90
+> pbot eat vbp main
+waitlog verb=pbot.useitem bot=vbp end=\S+ 30
+expect verb=pbot.useitem bot=vbp end=finish item=vinery:red_grapejuice_wine_bottle
+> execute unless data entity vbp ActiveEffects[{Id:19b}] run say VBB V21CURED
+expect \] VBB V21CURED\s*$
+> pbot inv vbp get
+expect verb=pbot.inv bot=vbp slot=\d+ item=vinery:wine_bottle\*1
+> pbot remove vbp
+reject (\[cdevtest\] .*(done=0|error=)|Unknown (item|block|block type|entity)|Incorrect argument for command|Unknown or incomplete command|That position is not loaded|No player was found)
+
+## SQ-VB-54 | Walkers: a bot that drank Kelp Cider walks across water, one that drank Bolvar walks across lava; a sober bot sinks
+@group A
+@commands three 15-block strips 2 deep (water, water, lava); bots drink the wine (`pbot eat`), then `pbot moveto` across
+@pass VB-23: `vinery:water_walker` / `vinery:lava_walker` in the effects; the cider and Bolvar bots end at y -60 (on the surface), the sober control ends at y -61 or below
+@fails `WaterWalkerEffect` / `LavaWalkerEffect.applyEffectTick` (server motion); the wine -> effect list in vinery-common.toml [wine] effects; if the control also stays up, perfBot's moveto physics does not model fluids and the row needs a person
+@jars creativebrewing
+@code development/creativeBrewing/members/vinery/src/main/java/net/satisfy/vinery/core/effect/WaterWalkerEffect.java development/creativeBrewing/members/vinery/src/main/java/net/satisfy/vinery/core/effect/LavaWalkerEffect.java development/creativeBrewing/members/vinery/src/main/java/net/satisfy/vinery/core/item/DrinkBlockItem.java
+@sources feature_writeup/alcohol_part_b.md
+@reviewed 2026-12-04
+@from VB-23
+pace 0.5
+> gamerule doMobSpawning false
+> gamerule doDaylightCycle false
+> time set noon
+> weather clear 1000000
+> forceload add 52384 52000 52415 52031
+sleep 2
+> fill 52390 -62 52005 52404 -61 52007 minecraft:water
+> pbot spawn vbk 52387.5 -60 52006.5 minecraft:overworld survival
+> fill 52390 -62 52013 52404 -61 52015 minecraft:water
+> pbot spawn vbc 52387.5 -60 52014.5 minecraft:overworld survival
+> fill 52390 -62 52021 52404 -61 52023 minecraft:lava
+> pbot spawn vbl 52387.5 -60 52022.5 minecraft:overworld survival
+sleep 5
+> clear vbk
+> effect clear vbk
+> pbot pickup vbk off
+> pbot hunger vbk 10
+> pbot inv vbk set 0 vinery:kelp_cider 1
+> pbot inv vbk select 0
+> pbot look vbk 0 -90
+> pbot eat vbk main
+waitlog verb=pbot.useitem bot=vbk end=\S+ 30
+> clear vbc
+> effect clear vbc
+> pbot pickup vbc off
+> pbot hunger vbc 10
+> clear vbl
+> effect clear vbl
+> pbot pickup vbl off
+> pbot hunger vbl 10
+> pbot inv vbl set 0 vinery:bolvar_wine 1
+> pbot inv vbl select 0
+> pbot look vbl 0 -90
+> pbot eat vbl main
+waitlog verb=pbot.useitem bot=vbl end=\S+ 30
+> cdevtest player vbk
+> cdevtest player vbl
+expect name=vbk effects=\S*vinery:water_walker:0:
+expect name=vbl effects=\S*vinery:lava_walker:0:
+> pbot moveto vbk 52408.5 52006.5 walk 200
+waitlog verb=pbot.moveto bot=vbk end= 30
+> pbot moveto vbc 52408.5 52014.5 walk 200
+waitlog verb=pbot.moveto bot=vbc end= 30
+> pbot moveto vbl 52408.5 52022.5 walk 200
+waitlog verb=pbot.moveto bot=vbl end= 30
+expect verb=pbot.moveto bot=vbk end=\S+ .* y=-(60|59\.\d+)(\.0+)? z=
+expect verb=pbot.moveto bot=vbl end=\S+ .* y=-(60|59\.\d+)(\.0+)? z=
+expect verb=pbot.moveto bot=vbc end=\S+ .* y=-6[12]
+> pbot remove vbk
+> pbot remove vbc
+> pbot remove vbl
+> fill 52390 -62 52005 52404 -61 52023 minecraft:dirt
+reject (\[cdevtest\] .*(done=0|error=)|Unknown (item|block|block type|entity)|Incorrect argument for command|Unknown or incomplete command|That position is not loaded|No player was found)
+
+## SQ-VB-55 | Wine effects: Jo Special climbs a wall; Eiswein freezes and adds armor; Aegis +2 armor; Stal +4 max health; no vinery luck / health / resistance effects
+@group A
+@commands bots drink jo_special_mixture, eiswein, aegis_wine, stal_wine (`pbot eat`); the Jo bot walks into a 6-high stone wall; `attribute ... get`, `data get entity ... TicksFrozen`; `effect give` of `vinery:luck_effect`; `/cdevtest reg effect ^vinery:`
+@pass VB-24: Jo bot ends above y -58 against the wall; eiswein bot has `vinery:frosty_armor`, TicksFrozen above 0, Armor 4.0; aegis Armor 2.0; stal Max Health 24.0. VB-51: stal bot has `minecraft:health_boost`; `Unknown effect: vinery:luck_effect`; no `vinery:(luck|health|resistance)_effect` registered
+@fails the wine effect list (vinery-common.toml [wine] effects), `ClimbingEffect` (horizontalCollision), `FrostyArmorEffect` (+4 armor; freezing via isInPowderSnow), `MobEffectRegistry` armor_effect (+2 armor), B7.3 merged effects
+@jars creativebrewing
+@code development/creativeBrewing/members/vinery/src/main/java/net/satisfy/vinery/core/effect/ClimbingEffect.java development/creativeBrewing/members/vinery/src/main/java/net/satisfy/vinery/core/effect/FrostyArmorEffect.java development/creativeBrewing/members/vinery/src/main/java/net/satisfy/vinery/core/registry/MobEffectRegistry.java development/creativeBrewing/members/vinery/src/main/java/net/satisfy/vinery/core/item/DrinkBlockItem.java
+@sources feature_writeup/alcohol_part_b.md
+@reviewed 2026-12-04
+@from VB-24 VB-51
+@absent vinery:luck_effect (removed in B7.3; the row checks that effect give refuses it)
+pace 0.5
+> gamerule doMobSpawning false
+> gamerule doDaylightCycle false
+> time set noon
+> weather clear 1000000
+> forceload add 52416 52000 52447 52031
+sleep 2
+> fill 52420 -60 52001 52420 -55 52007 minecraft:stone
+> pbot spawn vbj 52426.5 -60 52004.5 minecraft:overworld survival
+> pbot spawn vbe 52426.5 -60 52010.5 minecraft:overworld survival
+> pbot spawn vba 52426.5 -60 52016.5 minecraft:overworld survival
+> pbot spawn vbs 52426.5 -60 52022.5 minecraft:overworld survival
+sleep 5
+> clear vbj
+> effect clear vbj
+> pbot pickup vbj off
+> pbot hunger vbj 10
+> pbot inv vbj set 0 vinery:jo_special_mixture 1
+> pbot inv vbj select 0
+> pbot look vbj 0 -90
+> pbot eat vbj main
+waitlog verb=pbot.useitem bot=vbj end=\S+ 30
+> clear vbe
+> effect clear vbe
+> pbot pickup vbe off
+> pbot hunger vbe 10
+> pbot inv vbe set 0 vinery:eiswein 1
+> pbot inv vbe select 0
+> pbot look vbe 0 -90
+> pbot eat vbe main
+waitlog verb=pbot.useitem bot=vbe end=\S+ 30
+> clear vba
+> effect clear vba
+> pbot pickup vba off
+> pbot hunger vba 10
+> pbot inv vba set 0 vinery:aegis_wine 1
+> pbot inv vba select 0
+> pbot look vba 0 -90
+> pbot eat vba main
+waitlog verb=pbot.useitem bot=vba end=\S+ 30
+> clear vbs
+> effect clear vbs
+> pbot pickup vbs off
+> pbot hunger vbs 10
+> pbot inv vbs set 0 vinery:stal_wine 1
+> pbot inv vbs select 0
+> pbot look vbs 0 -90
+> pbot eat vbs main
+waitlog verb=pbot.useitem bot=vbs end=\S+ 30
+sleep 2
+> pbot moveto vbj 52417.5 52004.5 walk 120
+waitlog verb=pbot.moveto bot=vbj end= 30
+expect verb=pbot.moveto bot=vbj end=\S+ .* y=-5[4-7](\.\d+)? z=
+> cdevtest player vbj
+> cdevtest player vbe
+> cdevtest player vba
+> cdevtest player vbs
+expect name=vbj effects=\S*vinery:climbing_effect:0:
+expect name=vbe effects=\S*vinery:frosty_armor:0:
+expect name=vba effects=\S*vinery:armor_effect:0:
+expect name=vbs effects=\S*minecraft:health_boost:0:
+> data get entity vbe TicksFrozen
+expect vbe has the following entity data: [1-9]\d*$
+> attribute vbe minecraft:generic.armor get
+expect Value of attribute Armor for entity vbe is 4\.0
+> attribute vba minecraft:generic.armor get
+expect Value of attribute Armor for entity vba is 2\.0
+> attribute vbs minecraft:generic.max_health get
+expect Value of attribute Max Health for entity vbs is 24\.0
+> effect give vbs vinery:luck_effect 30 0
+expect Unknown effect: vinery:luck_effect
+> cdevtest reg effect ^vinery:
+expect verb=reg kind=effect regex=\S+ n=[1-9]
+reject verb=reg kind=effect id=vinery:(luck|health|resistance)_effect\b
+> pbot remove vbj
+> pbot remove vbe
+> pbot remove vba
+> pbot remove vbs
+reject (\[cdevtest\] .*(done=0|error=)|Unknown (item|block|block type|entity)\b|Incorrect argument for command|Unknown or incomplete command|That position is not loaded|No player was found)
+
+## SQ-VB-56 | Party: after Lilitu Wine a hit on a zombie spawns a firework at the target
+@group A
+@commands a bot drinks lilitu_wine (`pbot eat`); a NoAI zombie with 100 health; `pbot attack`; at pace 0 read firework rockets near the zombie
+@pass VB-25: `vinery:party_effect` in the effects; a `minecraft:firework_rocket` entity line right after the hit
+@fails `EventHandler.onAttack` from Forge's AttackEntityEvent (`VineryCommonEvents`); difficulty normal (section prep) so the zombie stays
+@jars creativebrewing
+@code development/creativeBrewing/members/vinery/src/main/java/net/satisfy/vinery/core/event/EventHandler.java development/creativeBrewing/members/vinery/src/main/java/net/satisfy/vinery/forge/VineryCommonEvents.java
+@sources feature_writeup/alcohol_part_b.md
+@reviewed 2026-12-04
+@from VB-25
+pace 0.5
+> gamerule doMobSpawning false
+> gamerule doDaylightCycle false
+> time set noon
+> weather clear 1000000
+> forceload add 52448 52000 52479 52031
+sleep 2
+> pbot spawn vbq 52452.5 -60 52004.5 minecraft:overworld survival
+sleep 5
+> clear vbq
+> effect clear vbq
+> pbot pickup vbq off
+> pbot hunger vbq 10
+> pbot inv vbq set 0 vinery:lilitu_wine 1
+> pbot inv vbq select 0
+> pbot look vbq 0 -90
+> pbot eat vbq main
+waitlog verb=pbot.useitem bot=vbq end=\S+ 30
+> cdevtest player vbq
+expect name=vbq effects=\S*vinery:party_effect:0:
+> summon minecraft:zombie 52454.5 -60 52004.5 {NoAI:1b,PersistenceRequired:1b,Health:100f,Attributes:[{Name:"minecraft:generic.max_health",Base:100d}],Tags:["vbz"]}
+sleep 1
+pace 0
+> pbot attack vbq @e[tag=vbz,limit=1]
+> cdevtest entities 52454 -60 52004 6 type=minecraft:firework_rocket
+pace 0.5
+expect verb=pbot.attack bot=vbq target=minecraft:zombie
+expect verb=entities type=minecraft:firework_rocket\b
+> kill @e[tag=vbz]
+> pbot remove vbq
+reject (\[cdevtest\] .*(done=0|error=)|Unknown (item|block|block type|entity)|Incorrect argument for command|Unknown or incomplete command|That position is not loaded|No player was found)
+
+## SQ-VB-57 | Cellar: a wine stored in a rack with no sky light ages at the cellar rate, one under the sky at x1
+@group A
+@commands two `vinery:oak_wine_rack_small[facing=south]`, one under the sky and one inside a closed stone box; the fake player puts a red wine into each (front face); `/cdevtest be` reads the stored wine's WineYear
+@pass VB-19 / VB-37: the cellar rack's light_sky=0 and its wine has `storageRate:200` (Creative Calendar `[time.wine.boosts] cellarMultiplier` 2.0; the test text says x2.5, which was the value until 2026-10-19), the sunny one `storageRate:100` and `storageKind:0`
+@fails `WineYears.startStorage` / `storageKind` (sky light 0 = cellar) / `storageRate` with the calendar master's cellar percent; the rack's `StorageBlock.useItemOn` hit section (a miss = the hit point is outside the rack's sections: try hit=0.25,0.25,1.0)
+@jars creativebrewing
+@code development/creativeBrewing/members/vinery/src/main/java/net/satisfy/vinery/core/wine/WineYears.java development/creativeBrewing/members/vinery/src/main/java/net/satisfy/vinery/core/block/BottleStorageBlock.java development/creativeBrewing/members/vinery/src/main/java/net/satisfy/foundation/storage/StorageBlock.java
+@sources feature_writeup/alcohol_part_b.md
+@reviewed 2026-12-04
+@from VB-19 VB-37
+pace 0.5
+> gamerule doMobSpawning false
+> gamerule doDaylightCycle false
+> time set noon
+> weather clear 1000000
+> forceload add 52480 52000 52511 52031
+sleep 2
+> setblock 52484 -60 52004 vinery:oak_wine_rack_small[facing=south]
+> fill 52494 -61 52014 52498 -57 52018 minecraft:stone hollow
+> fill 52495 -60 52015 52497 -58 52017 minecraft:air
+> setblock 52496 -60 52016 vinery:oak_wine_rack_small[facing=south]
+sleep 3
+> cdevtest state 52496 -60 52016
+expect verb=state pos=52496,-60,52016 .*light_sky=0\b
+> cdevtest use 52484 -60 52004 held=vinery:red_wine face=south hit=0.25,0.75,1.0 hand=main
+> cdevtest use 52496 -60 52016 held=vinery:red_wine face=south hit=0.25,0.75,1.0 hand=main
+> cdevtest be 52484 -60 52004
+> cdevtest be 52496 -60 52016
+count verb=use main=empty off=\S+ state="vinery:oak_wine_rack_small == 2
+expect verb=be (?=.*storageKind:0\b)(?=.*storageRate:100\b).*x:52484,y:-60,z:52004\b
+expect verb=be (?=.*storageKind:1\b)(?=.*storageRate:200\b).*x:52496,y:-60,z:52016\b
+reject (\[cdevtest\] .*(done=0|error=)|Unknown (item|block|block type|entity)|Incorrect argument for command|Unknown or incomplete command|That position is not loaded|No player was found)
+
+## SQ-VB-58 | Vinery banner: Health Boost II for 60 s near it, topped up only under 10 s, full hearts; walking away lets it run out
+@group A
+@commands a `vinery:vinery_standard`; a bot 2 blocks off; `/cdevtest tickwarp` 600 and 500; then the bot is teleported 26 blocks off and 1300 more ticks pass
+@pass VB-55: first read `minecraft:health_boost:1:` 1100-1200 ticks; after 600 ticks 5xx-6xx left (no jump) and health=28 max=28; after 1100 ticks back at 1100-1200 (topped up under 200); away for 1300 ticks: V55GONE (no Health Boost, id 21)
+@fails `CompletionistBannerEntity.tick` (every 20 ticks, radius 8, refreshBelowSeconds 10, durationSeconds 60, amplifier 1; vinery-common.toml [banner])
+@jars creativebrewing
+@code development/creativeBrewing/members/vinery/src/main/java/net/satisfy/foundation/banner/CompletionistBannerEntity.java
+@sources feature_writeup/alcohol_part_b.md
+@reviewed 2026-12-04
+@from VB-55
+pace 0.5
+> gamerule doMobSpawning false
+> gamerule doDaylightCycle false
+> time set noon
+> weather clear 1000000
+> forceload add 52512 52000 52543 52031
+sleep 2
+> gamerule naturalRegeneration true
+> setblock 52516 -60 52004 vinery:vinery_standard
+> pbot spawn vbn 52518.5 -60 52004.5 minecraft:overworld survival
+sleep 5
+> clear vbn
+> effect clear vbn
+> pbot pickup vbn off
+sleep 3
+> cdevtest player vbn
+expect name=vbn effects=\S*minecraft:health_boost:1:1[01]\d\d\b
+> cdevtest tickwarp 600
+waitlog verb=tickwarp end=done 120
+> cdevtest player vbn
+expect name=vbn effects=\S*minecraft:health_boost:1:[56]\d\d\b
+expect verb=player name=vbn .*health=28(\.0)? max=28\b
+> cdevtest tickwarp 500
+waitlog verb=tickwarp end=done 120
+> cdevtest player vbn
+> tp vbn 52516.5 -60 52030.5
+> cdevtest tickwarp 1300
+waitlog verb=tickwarp end=done 200
+> execute unless data entity vbn ActiveEffects[{Id:21b}] run say VBB V55GONE
+expect \] VBB V55GONE\s*$
+> pbot remove vbn
+count name=vbn effects=\S*minecraft:health_boost:1:1[01]\d\d\b >= 2
+reject (\[cdevtest\] .*(done=0|error=)|Unknown (item|block|block type|entity)|Incorrect argument for command|Unknown or incomplete command|That position is not loaded|No player was found)
+
+## SQ-VB-59 | Large wines stack 2 per placed block: Eiswein takes a second and refuses a third; Lilitu takes none; Red Wine on an Eiswein makes 2
+@group A
+@commands the fake player sneak-places an Eiswein and a Lilitu on the grass, then uses more wines on the placed blocks (held counts differ per step so each reply is its own)
+@pass VB-67: Eiswein: sneak-place (`*3` -> `*2`), second (`*4` -> `*3`), third refused (`*5` stays); Lilitu: second refused (`*6` stays); Eiswein + Red Wine: red taken (`red_wine*7` -> `*6`), second red refused (`*8` stays)
+@fails `WineBottleBlock.willFitStack` / `getFilledAmountAndBiggest` (cap = the smallest maxCount in the block), `DrinkBlockItem.getPlacementState` (sneak only); TODO alcohol/vineryport #10
+@jars creativebrewing
+@code development/creativeBrewing/members/vinery/src/main/java/net/satisfy/vinery/core/block/WineBottleBlock.java development/creativeBrewing/members/vinery/src/main/java/net/satisfy/vinery/core/item/DrinkBlockItem.java
+@sources feature_writeup/alcohol_part_b.md
+@reviewed 2026-12-04
+@from VB-67
+pace 0.5
+> gamerule doMobSpawning false
+> gamerule doDaylightCycle false
+> time set noon
+> weather clear 1000000
+> forceload add 52544 52000 52575 52031
+sleep 2
+> cdevtest use 52548 -61 52004 held=vinery:eiswein*3 face=up sneak hand=main
+> cdevtest use 52548 -60 52004 held=vinery:eiswein*4 face=up hand=main
+> cdevtest use 52548 -60 52004 held=vinery:eiswein*5 face=up hand=main
+> cdevtest use 52552 -61 52004 held=vinery:lilitu_wine*3 face=up sneak hand=main
+> cdevtest use 52552 -60 52004 held=vinery:lilitu_wine*6 face=up hand=main
+> cdevtest use 52556 -61 52004 held=vinery:eiswein*3 face=up sneak hand=main
+> cdevtest use 52556 -60 52004 held=vinery:red_wine*7 face=up hand=main
+> cdevtest use 52556 -60 52004 held=vinery:red_wine*8 face=up hand=main
+> cdevtest be 52548 -60 52004
+> cdevtest be 52552 -60 52004
+> cdevtest be 52556 -60 52004
+expect verb=use main=vinery:eiswein\*3 off=\S+ state="vinery:eiswein
+expect verb=use main=vinery:eiswein\*5 off=\S+ state="vinery:eiswein
+expect verb=use main=vinery:lilitu_wine\*6 off=\S+ state="vinery:lilitu_wine
+expect verb=use main=vinery:red_wine\*6 off=\S+ state="vinery:eiswein
+expect verb=use main=vinery:red_wine\*8 off=\S+ state="vinery:eiswein
+count verb=use main=vinery:eiswein\*2 off= == 2
+count verb=use main=vinery:lilitu_wine\*2 off= == 1
+reject (\[cdevtest\] .*(done=0|error=)|Unknown (item|block|block type|entity)|Incorrect argument for command|Unknown or incomplete command|That position is not loaded|No player was found)
+
+## SQ-VB-60 | The pack's grape-bush configured features are in use: a red grape bush patch also lands on humus
+@group A
+@commands the cell's top layer turned to `immersive_weathering:humus`; `/place feature vinery:red_grape_bush` at its middle; `/cdevtest count` red grape bushes
+@pass VB-44: at least one `vinery:red_grape_bush` on humus (the pack's override adds #creativeworldgen:worldgen/grass_like_soils; upstream 1.5.5 places on grass only, so 0)
+@fails `kubejs/data/vinery/worldgen/configured_feature/red_grape_bush.json` against the copy the port reads from the upstream jar (UpstreamTranslator): a kubejs/data override must win over the jar's data
+@jars creativebrewing
+@code kubejs/data/vinery/worldgen/configured_feature development/creativeBrewing/members/vinery/src/main/java/net/satisfy/vinery/forge/upstream/UpstreamTranslator.java
+@sources feature_writeup/alcohol_part_b.md
+@reviewed 2026-12-04
+@from VB-44
+pace 0.5
+> gamerule doMobSpawning false
+> gamerule doDaylightCycle false
+> time set noon
+> weather clear 1000000
+> forceload add 52576 52000 52607 52031
+sleep 2
+> fill 52576 -61 52000 52607 -61 52031 immersive_weathering:humus
+> place feature vinery:red_grape_bush 52592 -60 52016
+reject Failed to place feature
+> cdevtest count 52576 -60 52000 52607 -57 52031 vinery:red_grape_bush
+expect verb=count block=vinery:red_grape_bush n=[1-9]\d*\b
+> fill 52576 -60 52000 52607 -57 52031 minecraft:air
+> fill 52576 -61 52000 52607 -61 52031 minecraft:grass_block
+reject (\[cdevtest\] .*(done=0|error=)|Unknown (item|block|block type|entity)|Incorrect argument for command|Unknown or incomplete command|That position is not loaded|No player was found)
+
+## SQ-VB-61 | Dedicated server boots with the Vinery port: vinery and foundation registered, upstream data read, no own errors
+@group A
+@commands read the boot log; `/cdevtest reg` for `^foundation:` entities and `^vinery:` items
+@pass VB-45 (server half): `[vinery-upstream] N data files from the upstream jars`; foundation entity ids registered; over 100 vinery items; no ERROR line from `net.satisfy` classes or `[vinery-upstream]`. The client half stays with the client run
+@fails Creative Brewing's vinery member mods.toml (mod ids vinery, foundation), `UpstreamTranslator.data()`
+@jars creativebrewing
+@code development/creativeBrewing/members/vinery/src/main/java/net/satisfy/vinery/forge/upstream/UpstreamTranslator.java development/creativeBrewing/members/vinery/src/main/resources/META-INF/mods.toml
+@sources feature_writeup/alcohol_part_b.md
+@reviewed 2026-12-04
+@from VB-45
+pace 0.5
+bootexpect \[vinery-upstream\] \d+ data files from the upstream jars
+bootreject /(ERROR|FATAL)\].*(net\.satisfy\.|\[vinery-upstream\])
+> cdevtest reg entity ^foundation:
+expect verb=reg kind=entity regex=\S+ n=[1-9]
+> cdevtest reg item ^vinery:
+expect verb=reg kind=item regex=\S+ n=[1-9]\d\d
+reject (\[cdevtest\] .*(done=0|error=)|Unknown (item|block|block type|entity)|Incorrect argument for command|Unknown or incomplete command|That position is not loaded|No player was found)

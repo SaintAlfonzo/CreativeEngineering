@@ -1,0 +1,111 @@
+# Scratch run r1205 (row writer S4, 2026-12-04): never-run writeup tests that need a verb, fixture or reader the
+# test tools do not have yet. Draft rows: the reason is on each row; the first runner that has the missing piece
+# writes the steps here once. perf/runs/r1205w/S4_map.csv maps test ids to rows.
+
+@@section 1
+@@title S4 drafts: pet beds and collars, villager paths, fishing, map trades, XP pump, food book, wine age (r1205)
+@@date 2026-12-04
+@@reviewed 2026-12-04
+@@jars creativecompat creativedelight creativecalendar creativedevtools
+@@prep difficulty=normal spawn-monsters=true spawn-animals=true spawn-npcs=true
+@@prep toml loadingprotection-common.toml '"Loading Protection Configuration"' protectionDuration 1
+
+## SQ-CIC-02 | Cozy cats and DI pet beds: no DI respawn for cats (collar instead), wolves respawn at dawn, collar revives, lava collar to Cat Bed, Extra Health tag kept
+@group A
+@commands a tamed cat and a tamed wolf (Owner = a bot) set to a DI pet bed, killed; night skipped to dawn; Cat Collar used by the bot; a collar with a linked Cat Bed burnt in lava; a DI Extra Health collar tag on a cat, cat killed and revived
+@pass cat: a Cat Collar drops, no DI respawn at dawn; wolf: back at the bed at dawn; collar use: the cat returns with its stats; lava collar: the cat at its Cat Bed; Extra Health: max health above the Cozy stat, tag kept after revival
+@fails Creative Compat `cats/` (D1, D10), DI pet bed respawn
+@sources feature_writeup/cozy_cats.md
+@code development/creativeCompat/src/main/java/com/SaintAlfonzo/creativecompat/cats
+@from CIC-06 CIC-07 CIC-08 CIC-09 CIC-11
+@draft no verb binds a pet to a DI pet bed (`cdevtest sleep` puts a mob in a vanilla bed; the DI bed link is the pet's own NBT, written by a player's right click with the pet sitting) and none reads DI's dawn respawn queue; write the steps once `pbot interact` on the bed with the pet selected is shown to link it (one live call, r1103w rule)
+
+## SQ-CIC-03 | Cozy cats: Cat Loaf pose works with a Cozy cat
+@group A
+@commands a tamed Cozy cat next to Cat Loaf's trigger, its pose read
+@pass the cat enters the loaf pose
+@fails Cat Loaf's mixin target on Cozy's cat class
+@sources feature_writeup/cozy_cats.md
+@code development/creativeCompat/src/main/java/com/SaintAlfonzo/creativecompat/cats
+@from CIC-13
+@draft the loaf pose is a client render state (no server field to read); a server row can only show no mixin error at boot (SQ-CAT-01 does); the look is a client check
+
+## SQ-CIC-04 | Nether and End cats appear (rare) in a crimson forest and the End highlands
+@group B
+@commands `cdevtest natspawn` CREATURE in a crimson forest chunk and an End highlands chunk, a bot standing 30 blocks off, calls 20000
+@pass at least one Cozy Nether cat in the crimson forest and one End cat in the highlands
+@fails Cozy `dimensionalCats` config, the pack's spawn tuning
+@sources feature_writeup/cozy_cats.md
+@code config/cozys_improved_cats-common.toml
+@from CIC-21
+@draft needs `@target` positions for minecraft:crimson_forest (Nether) and minecraft:end_highlands in the test seed (qtarget.py has no Nether or End biome targets yet) and the Cozy entity ids of the two dimension cats (not in the writeup)
+
+## SQ-MT-15 | Villager paths: gates are walls, tall wooden doors open, tall iron doors do not, short doors only for babies
+@group A
+@commands MCA villagers with a bed or job site behind a fence gate (closed, then open), a Gates metal gate, a Dramatic Doors tall oak door and tall iron door, a short oak door (baby and adult), a vanilla oak door; positions watched until the target is reached or 60 s pass
+@pass gate: never walks into it (open or closed), a cow walks out of the open gate; tall oak: opens, walks in, closes; tall iron: no path; short door: baby uses it, adult not stuck; vanilla door as before
+@fails Creative Compat villager path node rules (`mobs/`)
+@sources feature_writeup/mob_block_tweaks.md
+@code development/creativeCompat/src/main/java/com/SaintAlfonzo/creativecompat/mobs
+@from MT-41 MT-42 MT-43
+@draft no verb gives an MCA villager a walk target (its brain picks bed and job site from POI claims, which a fresh villager gets only after a scan); a `pbot`-style `moveto` for mobs or a probe that sets the walk target memory is needed before the row can be judged by positions
+
+## SQ-MT-16 | Villager paths: up and down a ladder (vanilla, Quark spruce, Create andesite), not up vines, scaffolding or a short ladder
+@group A
+@commands a 6-block wall with a ladder, a platform with the target on top; villager below, then the reverse; a 1 x 1 shaft; vine and scaffolding walls; a ladder one block short
+@pass climbs up and slides down without fall damage on full ladders (all three kinds) and the shaft; no path up vines, scaffolding or the short ladder
+@fails Creative Compat ladder path nodes (`mobs/`)
+@sources feature_writeup/mob_block_tweaks.md
+@code development/creativeCompat/src/main/java/com/SaintAlfonzo/creativecompat/mobs
+@from MT-44 MT-45 MT-46
+@draft same blocker as SQ-MT-15: no way to give an MCA villager a walk target from the console
+
+## SQ-FP-03 | Book Fishing: 500 catches with and without Luck III land near the ladder in section 1
+@group A
+@commands a bot with a fishing rod (plain, then Luck of the Sea III) fishing 500 times into open water; enchanted books counted per tier
+@pass book rates near the feature_porting.md 1.x ladder for each Luck level
+@fails the Book Fishing port's fishing loot hook
+@sources feature_writeup/feature_porting.md
+@code kubejs/server_scripts
+@from FP-02
+@draft 500 real catches need a bot that casts and reels on bites (no verb); `cdevtest lootroll minecraft:gameplay/fishing N` has no luck option and skips the hook's player context, so it cannot show the Luck III rates
+
+## SQ-FX-02 | Lightman's Currency cashier map trade: a "Working..." map, then a real map, no freeze
+@group B
+@commands an LC cashier levelled to its map trade in unexplored land; the trade taken by a bot; tick time watched
+@pass the first result is a "Working..." placeholder map that becomes a real explorer map; no tick over 1 s
+@fails Creative Compat's async map trade fix
+@sources feature_writeup/fixes_compat.md
+@code development/creativeCompat/src/main/java
+@from FX-16
+@draft no verb takes a villager trade as a player (`cdevtest trades` only lists offers); needs a `pbot trade NAME SEL INDEX` verb or a merchant-menu probe
+
+## SQ-FX-03 | Sophisticated Backpacks XP pump to a Create tank: Create's liquid experience at 1 mB per point
+@group A
+@commands a backpack with an XP pump upgrade on a bot with XP, the pump set to fill; its tank drained into a Create fluid tank
+@pass the tank holds `create_enchantment_industry:experience` (or the pack's XP fluid) equal to the points pumped
+@fails the XP fluid tag / conversion fix
+@sources feature_writeup/fixes_compat.md
+@code development/creativeCompat/src/main/java
+@from FX-19
+@draft the pump runs from the backpack's menu settings (no verb sets upgrade tabs); write once a backpack NBT with the pump preset to "fill" is known from a client export
+
+## SQ-LB-04 | Eating from a Netherite Lunchbox counts the food, never the box; flavors apply; bowls come back
+@group A
+@commands a bot with a Netherite Lunchbox holding three foods never eaten (one seasoned, one bowl food) eats three times
+@pass the Spice of Life food list gains those three foods, no lunchbox; diversity rises each time; the seasoning bonus applies; the bowl lands in the inventory
+@fails `LunchboxItems` eat path, Raspberry Pie food tracking
+@sources feature_writeup/lunchboxes.md
+@code development/creativeDelight/src/main/java
+@from LB-14
+@draft no verb reads a player's Spice of Life food list or diversity (`/solrp` prints to the player only); needs a `cdevtest` read of the SoL capability before the row can be judged
+
+## SQ-TI-07 | Sleep ages wine by the same fraction of a day as the day count
+@group A
+@commands a bot holding a fresh wine; `/wine info`; the bot sleeps through the night (`cdevtest sleep`); `/wine info` again; `/ccaltime date` before and after
+@pass the wine's age grows by the same fraction of a day as the world day count
+@fails Creative Calendar wine clock on sleep (`WineTime`)
+@sources feature_writeup/time.md
+@code development/creativeCalendar/src/main/java/com/SaintAlfonzo/creativecalendar/time
+@from TI-17
+@draft `/wine info` reads the caller's held item and answers that player only, so a bot's reading is not in the log; needs `/wine info` to take a target or a log line, or a `cdevtest nbt` read of the wine's age tag (key not in the writeup)

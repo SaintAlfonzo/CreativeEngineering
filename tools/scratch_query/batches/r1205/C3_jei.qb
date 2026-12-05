@@ -1,0 +1,148 @@
+# Row writer C3 (plan_serious_fixes.md step R, 2026-12-04): JEI page and JEI order tests the server writers skipped
+# as client (S1 JW, S4 JC and JO). Capture client, full pack, single-player world; no blocks placed. Page rows take one
+# shot per page (LOOK); the order rows read kubejs/exported/jei_order.json, written at JEI start with Compat's
+# `[jei] orderReport = true`. Models: CQ-JW-01, CQ-JC-05 (C1/C2), CQ-JO-03 (C1_ui.qb). Map: perf/runs/r1205w/C3_map.csv.
+
+@@section 1
+@@title C3 JEI world tabs, coverage pages and the order report (r1205)
+@@date 2026-12-04
+@@reviewed 2026-12-04
+@@jars creativecommon creativecompat creativedevtools
+@@sources feature_writeup/jei_world_tabs.md feature_writeup/jei_coverage.md feature_writeup/jei_ordering.md
+@@code development/creativeCommon/src/main development/creativeCompat/src/main/java/com/SaintAlfonzo/creativecompat/compat/jei kubejs/exported/world_jei kubejs/assets/creativecommon/kubejs/_lib/fluid_jei.js
+@@table
+
+## CQ-JW-02 | Lightning Conversion page from the Lightning Rod; Knife and Machete Drops for a pig; Grass Drops (JW-04, JW-11)
+@group client
+@commands JEI uses of the Lightning Rod; recipes of Farmer's Delight ham; uses of Grass; one shot per page
+@pass JW-04: Lightning Conversion with four copper rows and sand -> vitrified sand with 40% fulgurite; JW-11: the pig row gives ham 50%, not burning, a looting note, knife and machete shown; Grass: 3 Grass Drops rows (hand: seeds 12.5%, hemp 10%; knife: straw 20%; shears: grass) (LOOK)
+@fails a missing page: the Compat JEI plugin's world categories (lightning, knife drops, grass drops) or the world_jei generator output
+@from JW-04 JW-11
+do {"macro": "clean_shot"}
+do {"wait": "jei"}
+do {"screen": "jei_uses:minecraft:lightning_rod"}
+do {"screen_info": true}
+shot jw04_lightning
+do {"screen": "jei_recipes:farmersdelight:ham"}
+do {"screen_info": true}
+shot jw11_ham
+do {"screen": "jei_uses:minecraft:grass"}
+do {"screen_info": true}
+shot jw11_grass
+do {"screen": "close"}
+look jw04: Lightning Conversion, four copper rows and sand -> vitrified sand 40% fulgurite; jw11_ham: Knife and Machete Drops pig row as the pass says; jw11_grass: three Grass Drops rows
+do {"macro": "clean_shot_end"}
+
+## CQ-JC-08 | Coverage pages: Botania, glass wind bell, wand core, elytra, ender chest, fairy light, tug route, paint arrow, powder horn (JC-11, JC-12, JC-14, JC-15)
+@group client
+@commands JEI uses of Resolute Ivy, Phantom Ink, Spellbinding Cloth, Life Essence, the mana lens, a brew vial, a cosmetic bauble, Black Hole Talisman, the glass bells, the angel core, an elytra, an ender chest, a fairy light, a tug route, a paint arrow, gunpowder; a 3-frame capture where pages cycle
+@pass JC-11: each Botania item has its page (shard levels 0 to 19 for Life Essence; lens dye, mana blaster load/unload, split composite; vial merge; bauble attach and remove; talisman extract); JC-12: dye above / bell / dye below cycling base x trim; JC-14: wand pages from the angel core; elytra dye, banner, hide cape, glow and split pages; ender chest dye in each of the three top slots; JC-15: fairy light copy color, route copy with 1-3 blanks, paint arrow dye page, powder horn refill from gunpowder (LOOK)
+@fails a missing page: Creative Common's CyclingCraftingJEI entry for that recipe class (jei_coverage.md table) or the hidden-recipe list
+@from JC-11 JC-12 JC-14 JC-15
+do {"macro": "clean_shot"}
+do {"wait": "jei"}
+do {"screen": "jei_uses:botania:keep_ivy"}
+shot jc11_resolute_ivy
+do {"screen": "jei_uses:botania:phantom_ink"}
+shot jc11_phantom_ink
+do {"screen": "jei_uses:botania:spell_cloth"}
+shot jc11_spell_cloth
+do {"screen": "jei_uses:botania:life_essence"}
+shot jc11_life_essence
+do {"screen": "jei_uses:botania:lens_normal"}
+shot jc11_lens
+do {"screen": "jei_uses:botania:brew_vial"}
+shot jc11_brew_vial
+do {"screen": "jei_uses:botania:cosmetic_black_bowtie"}
+shot jc11_cosmetic
+do {"screen": "jei_uses:botania:black_hole_talisman"}
+shot jc11_black_hole_talisman
+do {"screen": "jei_uses:chimes:glass_bells"}
+shot jc12_glass_bells_1
+do {"wait": 40}
+shot jc12_glass_bells_2
+do {"screen": "jei_uses:constructionwand:core_angel"}
+shot jc14_angel_core
+do {"screen": "jei_uses:minecraft:elytra"}
+shot jc14_elytra
+do {"screen": "jei_uses:enderstorage:ender_chest"}
+shot jc14_ender_chest
+do {"screen": "jei_uses:fairylights:fairy_light"}
+shot jc15_fairy_light
+do {"screen": "jei_uses:littlelogistics:tug_route"}
+shot jc15_tug_route
+do {"screen": "jei_uses:nock_enough_arrows:paint_arrow"}
+shot jc15_paint_arrow
+do {"screen": "jei_uses:minecraft:gunpowder"}
+shot jc15_gunpowder
+do {"screen": "close"}
+look each shot shows the page the pass names (page through a category with its arrows where the first page is another category; the powder horn refill may sit past the first gunpowder pages)
+do {"macro": "clean_shot_end"}
+
+## CQ-JC-09 | Coverage pages: IE gear refills and vanilla copies and fireworks (JC-16, JC-18)
+@group client
+@commands JEI uses of earmuffs, the powerpack, the flare bullet, the potion bullet, the speedloader, the jerrycan, a shader; uses of a written book, a filled map, a patterned banner; recipes of a firework star and a firework rocket; two frames on cycling pages
+@pass JC-16: earmuffs with helmets cycling, powerpack with chestplates, flare with dyes, potion bullet with potions, speedloader with bullets, jerrycan refilling drill and chemthrower, the shader back to its bag; JC-18: book copies 1-8, map copies 1-8, banner copy; firework star shape x effect x color, rocket flight 1-3 with stars (LOOK)
+@fails a missing page: CyclingCraftingJEI entry for the IE special recipe class or the vanilla special recipe (jei_coverage.md table)
+@from JC-16 JC-18
+do {"macro": "clean_shot"}
+do {"wait": "jei"}
+do {"screen": "jei_uses:immersiveengineering:earmuffs"}
+shot jc16_earmuffs_1
+do {"wait": 40}
+shot jc16_earmuffs_2
+do {"screen": "jei_uses:immersiveengineering:powerpack"}
+shot jc16_powerpack
+do {"screen": "jei_uses:immersiveengineering:flare"}
+shot jc16_flare
+do {"screen": "jei_uses:immersiveengineering:potion"}
+shot jc16_potion_bullet
+do {"screen": "jei_uses:immersiveengineering:speedloader"}
+shot jc16_speedloader
+do {"screen": "jei_uses:immersiveengineering:jerrycan"}
+shot jc16_jerrycan
+do {"screen": "jei_uses:immersiveengineering:shader"}
+shot jc16_shader
+do {"screen": "jei_uses:minecraft:written_book"}
+shot jc18_written_book
+do {"screen": "jei_uses:minecraft:filled_map"}
+shot jc18_filled_map
+do {"screen": "jei_uses:minecraft:white_banner"}
+shot jc18_banner
+do {"screen": "jei_recipes:minecraft:firework_star"}
+shot jc18_firework_star_1
+do {"wait": 40}
+shot jc18_firework_star_2
+do {"screen": "jei_recipes:minecraft:firework_rocket"}
+shot jc18_rocket
+do {"screen": "close"}
+look each shot shows the page the pass names; a plain white banner has no copy page, so the banner copy may need a patterned banner from the JEI list (page through `jei_uses:minecraft:white_banner`)
+do {"macro": "clean_shot_end"}
+
+## CQ-JO-04 | JEI order report: type order, own category order, one class per ingredient, pack hides, double-tagged ingredients, fluid_jei fluids sorted in (JO-05, JO-06, JO-07, JO-08, JO-12)
+@group client
+@commands `[jei] orderReport = true` in `config/creativecompat-common.toml`, `/reload` so JEI restarts and writes `kubejs/exported/jei_order.json`; a Python read of the report; JEI list shots at the first fluid and the first effect page; the toml set back
+@pass JO-05: every item's position is before every fluid's, every fluid's before every effect's (multiblock entries, if any, between items and fluids); JO-06: fluids and effects each in their category order (LOOK the shots against jei_ordering.md); JO-07: every entry carries one `class` of shown / hidden_pack / hidden_mod / hidden_player / not_shown, and `create_dd:excavation_drill` (in `global.removedItems`) is `hidden_pack`; JO-08: the `conflicts` list names each double-tagged id with the `kept` leaf as its `path`; JO-12: fluids added by fluid_jei.js (`addedBy` kubejs) do not all sit after every other fluid
+@fails no report: the key lives in `creativecompat-common.toml` (`tools/jei_order_report.py` says `creativecommon-common.toml`; a wrong path there is a tool message fault, not a pack fault); order faults: `PackOrderReport` / the pack order comparator in compat/jei
+@from JO-05 JO-06 JO-07 JO-08 JO-12
+shell python3 "$INST/tools/scratch_query/qrun.py" toml config/creativecompat-common.toml jei orderReport true
+> cdevreload compat
+expect \[cdevreload\] compat: .*reloaded
+shell rm -f kubejs/exported/jei_order.json; echo cleared
+> reload
+do {"wait": 200}
+do {"wait": "jei"}
+shell for i in $(seq 1 30); do [ -s kubejs/exported/jei_order.json ] && break; sleep 2; done; ls -la kubejs/exported/jei_order.json | awk '{print "report bytes", $5}'
+shell python3 -c "import json;d=json.load(open('kubejs/exported/jei_order.json'));E=[e for v in (d.values() if isinstance(d,dict) else [d]) if isinstance(v,list) for e in v if isinstance(e,dict) and 'class' in e and 'id' in e];C={'shown','hidden_pack','hidden_mod','hidden_player','not_shown'};print('entries',len(E),'bad_class',sum(1 for e in E if e['class'] not in C));P=lambda t:[e['position'] for e in E if e.get('type')==t and 'position' in e];I,F,X=P('item'),P('fluid'),P('effect');print('types',sorted({e.get('type') for e in E}));print('JO05 item<fluid',bool(I and F and max(I)<min(F)),'fluid<effect',bool(F and X and max(F)<min(X)));dd=[e for e in E if e['id']=='create_dd:excavation_drill'];print('JO07 drill',dd[0]['class'] if dd else 'absent');pr=d.get('problems',{}) if isinstance(d,dict) else {};cf=pr.get('conflicts',[]);print('JO08 conflicts',len(cf),cf[:3]);K=[e['position'] for e in E if e.get('type')=='fluid' and 'position' in e and 'kubejs' in json.dumps(e.get('addedBy',''))];O=[p for p in F if p not in K];print('JO12 kubejs_fluids',len(K),'interleaved',bool(K and O and min(K)<max(O)))"
+expect bad_class 0
+expect JO05 item<fluid True fluid<effect True
+expect JO07 drill hidden_pack
+expect JO12 kubejs_fluids \d+ interleaved True
+do {"jei_search": "@minecraft water"}
+shot jo06_fluids
+do {"jei_search": "speed"}
+shot jo06_effects
+do {"jei_search": ""}
+shell python3 "$INST/tools/scratch_query/qrun.py" toml config/creativecompat-common.toml jei orderReport false
+> cdevreload compat
+look JO-06: fluids and effects in their category order as jei_ordering.md lists; JO-08: each printed conflict keeps the first leaf

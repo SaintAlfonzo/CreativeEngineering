@@ -1,0 +1,49 @@
+# Row writer C2 (fork F3), 2026-12-04: client row for the never-run item physics look test (item_physics.md IP-27).
+# Capture client on the full pack (void world, the row builds its own channel at y 100). Map: perf/runs/r1205w/C2_map.csv.
+
+@@section 1
+@@title CQ-IP item physics look: seeds and planks in a current, a crimson sign on lava (r1205 row writer C2)
+@@date 2026-12-04
+@@jars creativecompat
+@@sources feature_writeup/item_physics.md
+@@code development/creativeCompat/src/main/java/com/SaintAlfonzo/creativecompat/itemphysic kubejs/data/creativecompat/tags/items/physics
+@@reviewed 2026-12-04
+@@table
+
+## CQ-IP-22 | seeds ride a river current on the surface, planks bob once and drift; a crimson sign floats on lava (IP-27)
+@group client
+@commands an 8-block glass channel with a water source at its head (flowing water down the channel), a stack of wheat seeds and a stack of oak planks summoned at the head; a lava pool with a crimson sign summoned above it; shots at 1 s and 5 s, item positions read with `/cdevtest entities`
+@pass IP-27: after 5 s both item stacks have moved down the channel (entities x larger than at the start), the seeds at the surface (y at the water top); the crimson sign still exists over the lava (`entities` lists it, y at the lava top); LOOK: seeds ride the surface, planks bob once then drift, the sign floats
+@fails float/sink tags `#creativecompat:physics/{floats,sinks,lavaproof}` (KubeJS), `ItemPhysicSplit` / `ItemPhysicServerMixin` (Compat itemphysic)
+@reviewed 2026-12-04
+@from IP-27
+do {"macro": "clean_shot"}
+> forceload add 4576 4000 4607 4031
+sleep 2
+> fill 4576 100 4000 4607 100 4031 minecraft:stone
+> fill 4576 101 4000 4607 106 4031 minecraft:air
+> fill 4578 100 4004 4586 100 4006 minecraft:glass
+> fill 4578 101 4004 4586 101 4004 minecraft:glass
+> fill 4578 101 4006 4586 101 4006 minecraft:glass
+> setblock 4587 101 4005 minecraft:glass
+> setblock 4577 101 4005 minecraft:glass
+> setblock 4578 101 4005 minecraft:water
+> fill 4590 100 4012 4594 100 4016 minecraft:lava
+do {"look": {"from": "4584 106 4011", "at": "4584 101 4005"}}
+do {"wait": "chunks"}
+do {"wait": 40}
+> summon item 4578.5 102 4005.5 {Item:{id:"minecraft:wheat_seeds",Count:16b},PickupDelay:32767}
+> summon item 4579.5 102 4005.5 {Item:{id:"minecraft:oak_planks",Count:16b},PickupDelay:32767}
+> summon item 4592.5 102 4014.5 {Item:{id:"minecraft:crimson_sign",Count:1b},PickupDelay:32767}
+do {"wait": 20}
+shot float_1s
+> cdevtest entities 4588 101 4008 16 type=minecraft:item nbt
+do {"wait": 80}
+shot float_5s
+> cdevtest entities 4588 101 4008 16 type=minecraft:item nbt
+count verb=entities .*crimson_sign >= 2
+look the second entities listing: seeds and planks further down the channel (larger x) than the first, the seeds at the water surface; the crimson sign still on the lava; shots: seeds riding the surface, planks bobbed and drifting, sign on the lava
+> kill @e[type=minecraft:item,x=4576,y=95,z=4000,dx=32,dy=15,dz=32]
+> fill 4576 100 4000 4607 106 4031 minecraft:air
+> forceload remove 4576 4000 4607 4031
+do {"macro": "clean_shot_end"}

@@ -1,0 +1,40 @@
+# Row writer C2 (plan_serious_fixes.md step R, 2026-12-04): TO-02, vanilla tutorial toasts hidden (toasts.md 7).
+# Own client launch: `run_captures.py serve ... --option tutorialStep=movement --file SRC=config/sodium-extra-options.json`,
+# SRC a copy of config/sodium-extra-options.json with "tutorial_toast": true (toasts.md 7: Rubidium Extra must not hide
+# them itself). Run the row first after the join, before anything moves the player.
+
+@@section 1
+@@title CQ-TO tutorial toasts hidden with `[toasts] tutorial = false` ([toasts.md](../../../../feature_writeup/toasts.md) 7)
+@@date 2026-12-04
+@@reviewed 2026-12-04
+@@jars creativecompat
+@@sources feature_writeup/toasts.md
+@@code development/creativeCompat/src/main/java/com/SaintAlfonzo/creativecompat/CompatConfig.java development/creativeCompat/src/main/resources/creativecompat.mixins.json
+@@table
+
+## CQ-TO-03 | Tutorial step "movement" at join: no Move / Look around toast; walking, looking and punching a log show none either (TO-02)
+@group client
+@commands client launched with tutorialStep movement and Rubidium Extra's tutorial toast on; shot at join; walk, turn, punch an oak log; shot after each
+@pass no tutorial toast in any shot (LOOK); `tutorial = false` in `[toasts]` of config/creativecompat-common.toml
+@fails a toast: `ToastFilterMixin` not applied (client mixin, Compat's MixinSwitches) or the `tutorial` switch not read
+@from TO-02
+shell grep -E "^tutorialStep:" options.txt
+shell awk '/^\[toasts\]/{f=1;next} /^\[/{f=0} f && /^[[:space:]]*tutorial[[:space:]]*=[[:space:]]*false/' config/creativecompat-common.toml | grep -q .
+do {"wait": 40}
+shot at_join
+> forceload add 5216 5024 5247 5055
+> fill 5222 100 5035 5232 100 5045 minecraft:stone
+> setblock 5227 101 5043 minecraft:oak_log
+> tp @s 5227 101 5038 0 0
+do [{"fly": false}, {"wait": 20}]
+do {"walk": 20, "keys": "forward", "after": 10}
+do {"look": {"yaw": 90, "pitch": 0}}
+do {"look": {"yaw": 0, "pitch": 10}}
+shot after_move
+do {"look": {"from": "5227 103 5041", "at": "5227 101 5043"}}
+do {"attack": true}
+do {"wait": 20}
+shot after_punch
+look at_join, after_move, after_punch: no tutorial toast ("Move", "Look around", "Find a tree", "Punch the tree") in the top right
+> fill 5222 100 5035 5232 102 5045 minecraft:air
+> forceload remove 5216 5024 5247 5055

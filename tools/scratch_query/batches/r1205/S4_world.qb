@@ -1,0 +1,263 @@
+# Scratch run r1205 (row writer S4, 2026-12-04): never-run writeup tests without a row, leaf decay, troughs, monster
+# box, Quark nerfs. One group A step, three boots on one world (boot 2: [leaf_decay] maxDistance 6 and leafPiles off;
+# boot 3: [leaf_decay] enabled off). Each row has its own 32 x 32 block area in x 52000..52999 and its own bots.
+# perf/runs/r1205w/S4_map.csv maps test ids to rows.
+
+@@section 1
+@@title S4 leaf decay, feeding trough, monster box, Quark nerfs (r1205)
+@@date 2026-12-04
+@@reviewed 2026-12-04
+@@jars creativeworldgen creativedelight creativecompat creativedevtools
+@@sources feature_writeup/mob_block_tweaks.md
+@@prep difficulty=normal spawn-monsters=true spawn-animals=true spawn-npcs=true
+@@prep toml loadingprotection-common.toml '"Loading Protection Configuration"' protectionDuration 1
+@@prep boot=2: toml creativeworldgen-common.toml leaf_decay maxDistance 6
+@@prep boot=2: toml creativeworldgen-common.toml leaf_decay leafPiles false
+@@prep boot=3: toml creativeworldgen-common.toml leaf_decay maxDistance 12
+@@prep boot=3: toml creativeworldgen-common.toml leaf_decay leafPiles true
+@@prep boot=3: toml creativeworldgen-common.toml leaf_decay enabled false
+
+## SQ-MT-17 | Leaf decay reach: a 16-leaf line keeps 12; birch leaves do not count oak; player leaves never decay; no Fast Leaf Decay jar
+@group A
+@commands at y -40 (open air): an oak log with 16 `oak_leaves[persistent=false]` in a line; an oak log with oak leaves 1 to 6 then birch 7 to 12; a lone `oak_leaves[persistent=true]`; tick warp 100; random ticks on the lone leaf; `mods/` and the toml read
+@pass oak line: 12 left at x+1..x+12, 0 at x+13..x+16; mixed line: 6 oak, 0 birch; the lone persistent leaf stays; no fastleafdecay jar; `decayMinTicks` / `decayMaxTicks` in `[leaf_decay]`
+@fails Creative Worldgen leaf decay (`[leaf_decay]` maxDistance, the species check, the persistent check); a FastLeafDecay jar back in mods/
+@code development/creativeWorldgen/src/main/java/com/SaintAlfonzo/creativeworldgen
+@from MT-13 MT-15 MT-18 MT-22
+> gamerule doMobSpawning false
+> forceload add 52000 52000 52031 52031
+sleep 2
+# MT-13
+> setblock 52002 -40 52004 minecraft:oak_log
+> fill 52003 -40 52004 52018 -40 52004 minecraft:oak_leaves[persistent=false]
+# MT-15
+> setblock 52002 -40 52010 minecraft:oak_log
+> fill 52003 -40 52010 52008 -40 52010 minecraft:oak_leaves[persistent=false]
+> fill 52009 -40 52010 52014 -40 52010 minecraft:birch_leaves[persistent=false]
+# MT-18
+> setblock 52010 -40 52020 minecraft:oak_leaves[persistent=true]
+> cdevtest tickwarp 100
+waitlog verb=tickwarp .*end=done 120
+> cdevtest randomtick 52010 -40 52020 52010 -40 52020 200
+> cdevtest count 52003 -40 52004 52014 -40 52004 minecraft:oak_leaves
+> cdevtest count 52015 -40 52004 52018 -40 52004 minecraft:oak_leaves
+> cdevtest count 52003 -40 52010 52008 -40 52010 minecraft:oak_leaves
+> cdevtest count 52009 -40 52010 52014 -40 52010 minecraft:birch_leaves
+> cdevtest count 52010 -40 52020 52010 -40 52020 minecraft:oak_leaves
+count verb=count block=minecraft:oak_leaves n=12\b == 1
+count verb=count block=minecraft:oak_leaves n=0\b == 1
+count verb=count block=minecraft:oak_leaves n=6\b == 1
+expect verb=count block=minecraft:birch_leaves n=0\b
+count verb=count block=minecraft:oak_leaves n=1\b == 1
+# MT-22
+shell ls mods | grep -i fastleaf; echo "fastleaf jars: $(ls mods | grep -ci fastleaf)"; true
+shell test "$(ls mods | grep -ci fastleaf)" -eq 0
+shell awk '/^\[leaf_decay\]/{f=1;next} /^\[/{f=0} f' config/creativeworldgen-common.toml | grep -E "^\s*decay(Min|Max)Ticks = "
+reject (\[cdevtest\] .*(done=0|error=)|Unknown (item|block|block type|entity)|Incorrect argument for command|Unknown or incomplete command|That position is not loaded)
+
+## SQ-MT-09 | An untouched canopy ignores random ticks; felling the trunk clears it within seconds and leaves piles on the grass
+@group A
+@commands an oak trunk (10 logs) with a 9 x 9 x 4 non-persistent oak canopy over grass; 200 random ticks on the canopy; then the logs filled away and 400 ticks warped
+@pass canopy count unchanged after the random ticks; 0 oak leaves left after the fell; some `immersive_weathering:oak_leaf_pile` on the grass below
+@fails `onlyWhenDisturbed` (random ticks start decay), fast decay off, `leafPiles` off or the pile spawn
+@code development/creativeWorldgen/src/main/java/com/SaintAlfonzo/creativeworldgen
+@from MT-19 MT-20 MT-24
+> gamerule doMobSpawning false
+> gamerule randomTickSpeed 3
+> forceload add 52032 52000 52063 52031
+sleep 2
+> fill 52036 -61 52004 52056 -61 52024 minecraft:grass_block
+> fill 52046 -60 52014 52046 -51 52014 minecraft:oak_log
+> fill 52042 -52 52010 52050 -49 52018 minecraft:oak_leaves[persistent=false] replace minecraft:air
+> cdevtest tickwarp 40
+waitlog verb=tickwarp .*end=done 120
+> cdevtest count 52042 -52 52010 52050 -49 52018 minecraft:oak_leaves
+capture C1 verb=count block=minecraft:oak_leaves n=(\d+)
+> cdevtest randomtick 52042 -52 52010 52050 -49 52018 200
+> cdevtest tickwarp 40
+waitlog verb=tickwarp .*end=done 120
+> cdevtest count 52042 -52 52010 52050 -49 52018 minecraft:oak_leaves
+capture C2 verb=count block=minecraft:oak_leaves n=(\d+)
+> say S4MT09 {C1} {C2}
+expect \] S4MT09 (\d+) \1$
+> fill 52046 -60 52014 52046 -51 52014 minecraft:air replace minecraft:oak_log
+> cdevtest tickwarp 400
+waitlog verb=tickwarp .*end=done 120
+> cdevtest count 52042 -52 52010 52050 -49 52018 minecraft:oak_leaves
+> cdevtest count 52036 -60 52004 52056 -59 52024 immersive_weathering:oak_leaf_pile
+expect verb=count block=minecraft:oak_leaves n=0\b
+expect verb=count block=immersive_weathering:oak_leaf_pile n=[1-9]
+look leaf piles about a third of C1 (mob_block_tweaks.md MT-24 "roughly a third"); thin ground piles under an untouched oak over days are not checked here
+> kill @e[type=minecraft:item,x=52032,y=-64,z=52000,dx=32,dy=40,dz=32]
+reject (\[cdevtest\] .*(done=0|error=)|Unknown (item|block|block type|entity)|Incorrect argument for command|Unknown or incomplete command|That position is not loaded)
+
+## SQ-MT-10 | Quark feeding trough: two cows eat from it and breed with no player near, also with the miss cooldown off
+@group A
+@commands two pens (fence ring, 7 x 7) each with two adult cows and a trough of wheat, no player or bot within 64 blocks; pen 2 after `[perf] troughMissCooldownTicks = 0`; 2400 ticks warped per pen
+@pass each pen holds 3 or more cows afterwards (a calf), the trough's wheat went down
+@fails Creative Delight trough miss cooldown (`[perf] troughMissCooldownTicks`) or Quark's trough goal
+@jars creativedelight creativedevtools
+@code development/creativeDelight/src/main/java/com/SaintAlfonzo/creativedelight/CDConfig.java#trough
+@from MT-11 MT-12
+> gamerule doMobSpawning false
+> forceload add 52064 52000 52095 52031
+sleep 2
+> fill 52066 -60 52002 52074 -60 52010 minecraft:oak_fence
+> fill 52067 -60 52003 52073 -60 52009 minecraft:air
+> setblock 52070 -60 52006 quark:feeding_trough
+> item replace block 52070 -60 52006 container.0 with minecraft:wheat 64
+> summon minecraft:cow 52068.5 -60 52004.5 {Age:0,PersistenceRequired:1b,Tags:["mt11"]}
+> summon minecraft:cow 52072.5 -60 52008.5 {Age:0,PersistenceRequired:1b,Tags:["mt11"]}
+> cdevtest tickwarp 2400
+waitlog verb=tickwarp .*end=done 300
+> cdevtest entities 52070 -60 52006 6 type=minecraft:cow
+> cdevtest inv 52070 -60 52006
+expect verb=entities n=[3-9]\b by_type=minecraft:cow
+# MT-12, second pen
+# live edit on purpose: Common's OwnConfigWatcher reloads Creative Delight's toml 1 s after a save
+shell python3 "$INST/tools/scratch_query/qrun.py" toml config/creativedelight-common.toml perf troughMissCooldownTicks 0
+sleep 3
+> fill 52080 -60 52016 52088 -60 52024 minecraft:oak_fence
+> fill 52081 -60 52017 52087 -60 52023 minecraft:air
+> setblock 52084 -60 52020 quark:feeding_trough
+> item replace block 52084 -60 52020 container.0 with minecraft:wheat 64
+> summon minecraft:cow 52082.5 -60 52018.5 {Age:0,PersistenceRequired:1b,Tags:["mt12"]}
+> summon minecraft:cow 52086.5 -60 52022.5 {Age:0,PersistenceRequired:1b,Tags:["mt12"]}
+> cdevtest tickwarp 2400
+waitlog verb=tickwarp .*end=done 300
+> say S4MT12 pen2
+> cdevtest entities 52084 -60 52020 6 type=minecraft:cow
+> cdevtest inv 52084 -60 52020
+count verb=entities n=[3-9]\b by_type=minecraft:cow >= 2
+shell python3 "$INST/tools/scratch_query/qrun.py" toml config/creativedelight-common.toml perf troughMissCooldownTicks 600
+look both trough inv reads show fewer than 64 wheat
+> kill @e[type=minecraft:cow,x=52064,y=-64,z=52000,dx=32,dy=10,dz=32]
+reject (\[cdevtest\] .*(done=0|error=)|Unknown (item|block|block type|entity)|Incorrect argument for command|Unknown or incomplete command|That position is not loaded)
+
+## SQ-MT-11 | Monster box: mined standing it stays, mined sneaking it breaks with no drop; TNT beside it leaves it
+@group A
+@commands a bot breaks a monster box standing, then sneaking; a second box gets a TNT exploding next to it
+@pass standing: the box is still there; sneaking: air and no item; the TNT box still there
+@fails Creative Compat monster box break handler (`[monster_box]`), blast resistance
+@jars creativecompat
+@code development/creativeCompat/src/main/java/com/SaintAlfonzo/creativecompat
+@from MT-48 MT-49
+> gamerule doMobSpawning false
+> forceload add 52096 52000 52127 52031
+sleep 2
+> setblock 52100 -60 52006 quark:monster_box
+> pbot spawn mb49 52100.5 -60 52004.5 minecraft:overworld survival
+sleep 3
+> pbot pickup mb49 off
+> pbot hold mb49 minecraft:diamond_pickaxe
+> pbot break mb49 52100 -60 52006
+> cdevtest state 52100 -60 52006
+expect verb=state pos=52100,-60,52006 state="?quark:monster_box
+> pbot sneak mb49 on
+> pbot break mb49 52100 -60 52006
+> pbot sneak mb49 off
+> cdevtest state 52100 -60 52006
+> cdevtest items 52100 -60 52006 4
+expect verb=state pos=52100,-60,52006 state="?minecraft:air
+reject verb=items items=\S*quark:monster_box
+> pbot remove mb49
+# MT-48 blast half
+> setblock 52116 -60 52020 quark:monster_box
+> summon minecraft:tnt 52117.5 -60 52020.5 {Fuse:1}
+sleep 3
+> cdevtest state 52116 -60 52020
+expect verb=state pos=52116,-60,52020 state="?quark:monster_box
+> kill @e[type=!minecraft:player,x=52096,y=-64,z=52000,dx=32,dy=20,dz=32]
+look MT-48's 9.4 s mining time and MT-49's aqua chat warning need a real player (in game)
+reject (\[cdevtest\] .*(done=0|error=)|Unknown (item|block|block type|entity)|Incorrect argument for command|Unknown or incomplete command|That position is not loaded)
+
+## SQ-MT-12 | Quark nerfs: an enderman beside a grass field picks up nothing
+@group A
+@commands an enderman in a walled 15 x 15 grass and flower field, 6000 ticks warped
+@pass no `carriedBlockState` on the enderman; the field's grass count unchanged
+@fails Quark Game Nerfs "Enderman Anti Griefing" off in `quark-common.toml`
+@jars creativecompat
+@code config/quark-common.toml
+@from MT-55 (enderman half; sheep, golem, creeper in SQ-MT-02)
+> gamerule doMobSpawning false
+> forceload add 52128 52000 52159 52031
+sleep 2
+> fill 52130 -61 52002 52144 -61 52016 minecraft:grass_block
+> fill 52129 -60 52001 52145 -57 52017 minecraft:glass hollow
+> fill 52130 -60 52002 52144 -58 52016 minecraft:air
+> fill 52131 -60 52003 52143 -60 52003 minecraft:poppy
+> cdevtest count 52130 -61 52002 52144 -60 52016 minecraft:grass_block
+> summon minecraft:enderman 52137.5 -60 52009.5 {PersistenceRequired:1b,Tags:["mt55"]}
+> cdevtest tickwarp 6000
+waitlog verb=tickwarp .*end=done 300
+> cdevtest count 52130 -61 52002 52144 -60 52016 minecraft:grass_block
+count verb=count block=minecraft:grass_block n=225\b == 2
+> data get entity @e[tag=mt55,limit=1] carriedBlockState
+expect Found no elements matching carriedBlockState|has the following entity data: \{\}
+> kill @e[tag=mt55]
+reject (\[cdevtest\] .*(done=0|error=)|Unknown (item|block|block type|entity)|Incorrect argument for command|Unknown or incomplete command|That position is not loaded)
+
+## SQ-MT-13 | Leaf decay with maxDistance 6 (boot 2): the 16-leaf line keeps 6; with leafPiles off a fell leaves no piles
+@group A
+@boot 2
+@commands boot 2 runs with `[leaf_decay] maxDistance = 6` and `leafPiles = false`; the SQ-MT-17 line and the SQ-MT-09 fell again at new spots
+@pass line: 6 left at x+1..x+6, 0 at x+7..x+16; fell: 0 leaves left and 0 leaf piles
+@fails maxDistance not read at boot; `leafPiles` ignored
+@code development/creativeWorldgen/src/main/java/com/SaintAlfonzo/creativeworldgen
+@from MT-16 MT-24 (leafPiles half)
+> gamerule doMobSpawning false
+> forceload add 52160 52000 52191 52031
+sleep 2
+> setblock 52162 -40 52004 minecraft:oak_log
+> fill 52163 -40 52004 52178 -40 52004 minecraft:oak_leaves[persistent=false]
+> cdevtest tickwarp 100
+waitlog verb=tickwarp .*end=done 120
+> cdevtest count 52163 -40 52004 52168 -40 52004 minecraft:oak_leaves
+> cdevtest count 52169 -40 52004 52178 -40 52004 minecraft:oak_leaves
+expect verb=count block=minecraft:oak_leaves n=6\b
+expect verb=count block=minecraft:oak_leaves n=0\b
+> fill 52166 -61 52010 52186 -61 52030 minecraft:grass_block
+> fill 52176 -60 52020 52176 -51 52020 minecraft:oak_log
+> fill 52172 -52 52016 52180 -49 52024 minecraft:oak_leaves[persistent=false] replace minecraft:air
+> cdevtest tickwarp 40
+waitlog verb=tickwarp .*end=done 120
+> fill 52176 -60 52020 52176 -51 52020 minecraft:air replace minecraft:oak_log
+> cdevtest tickwarp 400
+waitlog verb=tickwarp .*end=done 120
+> say S4MT13 fell
+> cdevtest count 52172 -52 52016 52180 -49 52024 minecraft:oak_leaves
+> cdevtest count 52166 -60 52010 52186 -59 52030 immersive_weathering:oak_leaf_pile
+expect verb=count block=immersive_weathering:oak_leaf_pile n=0\b
+> kill @e[type=minecraft:item,x=52160,y=-64,z=52000,dx=32,dy=40,dz=32]
+reject (\[cdevtest\] .*(done=0|error=)|Unknown (item|block|block type|entity)|Incorrect argument for command|Unknown or incomplete command|That position is not loaded)
+
+## SQ-MT-14 | Leaf decay off (boot 3): a felled canopy thins slowly, vanilla style
+@group A
+@boot 3
+@commands boot 3 runs with `[leaf_decay] enabled = false`; the SQ-MT-09 fell again; 400 ticks warped, then random ticks
+@pass most of the canopy still there after 400 ticks (no fast decay); after random ticks it thins
+@fails `enabled` not read; the fast path still on
+@code development/creativeWorldgen/src/main/java/com/SaintAlfonzo/creativeworldgen
+@from MT-23
+> gamerule doMobSpawning false
+> forceload add 52192 52000 52223 52031
+sleep 2
+> fill 52196 -61 52004 52216 -61 52024 minecraft:grass_block
+> fill 52206 -60 52014 52206 -51 52014 minecraft:oak_log
+> fill 52202 -52 52010 52210 -49 52018 minecraft:oak_leaves[persistent=false] replace minecraft:air
+> cdevtest tickwarp 40
+waitlog verb=tickwarp .*end=done 120
+> cdevtest count 52202 -52 52010 52210 -49 52018 minecraft:oak_leaves
+capture C3 verb=count block=minecraft:oak_leaves n=(\d+)
+> fill 52206 -60 52014 52206 -51 52014 minecraft:air replace minecraft:oak_log
+> cdevtest tickwarp 400
+waitlog verb=tickwarp .*end=done 120
+> say S4MT14 after400
+> cdevtest count 52202 -52 52010 52210 -49 52018 minecraft:oak_leaves
+> cdevtest randomtick 52202 -52 52010 52210 -49 52018 100
+> say S4MT14 afterrandom
+> cdevtest count 52202 -52 52010 52210 -49 52018 minecraft:oak_leaves
+reject verb=count block=minecraft:oak_leaves n=0\b
+look after `S4MT14 after400` the count is close to C3 (nothing fell fast); after `S4MT14 afterrandom` it is lower (vanilla decay on random ticks, distance up to 6 only)
+> kill @e[type=minecraft:item,x=52192,y=-64,z=52000,dx=32,dy=40,dz=32]
+reject (\[cdevtest\] .*(done=0|error=)|Unknown (item|block|block type|entity)|Incorrect argument for command|Unknown or incomplete command|That position is not loaded)

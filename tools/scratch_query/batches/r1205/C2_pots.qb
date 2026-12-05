@@ -1,0 +1,185 @@
+# Row writer C2 (fork F3), 2026-12-04: client rows for never-run flower pot tests (flower_pots.md 8, POT-10 to POT-15).
+# Capture client (run_captures.py serve) on the full pack; void capture world, each row builds its own stone floor at y 100.
+# Map: perf/runs/r1205w/C2_map.csv.
+
+@@section 1
+@@title CQ-POT flower pot tweaks by hand: framed pot, Large Flower Box, botanist workbench, WTHIT "Contains", Vinery box and pot (r1205 row writer C2)
+@@date 2026-12-04
+@@jars creativecompat creativebrewing creativedevtools
+@@sources feature_writeup/flower_pots.md
+@@code development/creativeCompat/src/main/java/com/SaintAlfonzo/creativecompat/compat/WthitPotContents.java development/creativeCompat/src/main/java/com/SaintAlfonzo/creativecompat/mixin/FramedFlowerPotUnframedMixin.java development/creativeCompat/src/main/java/com/SaintAlfonzo/creativecompat/CompatConfig.java development/creativeCompat/src/main/resources/assets/creativecompat/lang/en_us.json kubejs/assets/creativebrewing/kubejs/vinery/tooltips.js
+@@reviewed 2026-12-04
+@@table
+
+## CQ-POT-11 | framed pot takes a poppy before framing; Large Flower Box takes glow berries and lichen; botanist workbench takes and gives back lichen (POT-10, POT-12)
+@group client
+@commands real-player `use` on an unframed `framedblocks:framed_flower_pot` with a poppy, then with stone, then empty hand; `/cdevtest use` glow berries and glow lichen on `supplementaries:flower_box`, glow lichen on `beautify:botanist_workbench`, then an empty hand; tooltip of the flower box; shots
+@pass POT-10: the poppy goes in (be has the flower), no "not valid" chat line; stone frames it and the poppy stays; the empty hand takes the poppy back. POT-12: the flower box tooltip line 0 is "Large Flower Box"; it holds glow berries and glow lichen (be), drawn as small cross plants (LOOK); the workbench holds glow lichen in its small pot (LOOK) and the empty-hand use gives it back (`main=minecraft:glow_lichen`)
+@fails POT-10: `FramedFlowerPotUnframedMixin` not applied (creativecompat.mixins.json, Framed Blocks version); POT-12: `#creativecompat:flower_box_plants` / `SuppFlowerBoxPlantsMixin`, the botanist pot block entity `creativecompat:botanist_pot`; name: Compat lang
+@from POT-10 POT-12
+do {"macro": "clean_shot"}
+> forceload add 4000 4000 4031 4031
+sleep 2
+> fill 4000 100 4000 4031 100 4031 minecraft:stone
+> fill 4000 101 4000 4031 106 4031 minecraft:air
+> setblock 4004 101 4004 framedblocks:framed_flower_pot
+> item replace entity @s weapon.mainhand with minecraft:poppy
+do {"look": {"from": "4004 103 4007", "at": "4004 101 4004"}}
+do {"wait": "chunks"}
+do {"target": true, "expect": "framedblocks:framed_flower_pot"}
+do {"use": true}
+sleep 1
+> cdevtest be 4004 101 4004
+expect verb=be .*poppy
+reject \[CHAT\].*(not valid|invalid)
+> item replace entity @s weapon.mainhand with minecraft:stone
+do {"use": true}
+sleep 1
+> cdevtest be 4004 101 4004
+expect verb=be (?=.*poppy)(?=.*minecraft:stone)
+shot framed_pot_framed
+> item replace entity @s weapon.mainhand with minecraft:air
+do {"use": true}
+sleep 1
+do {"held": true, "expect": "main minecraft:poppy"}
+> setblock 4010 101 4004 supplementaries:flower_box[facing=south]
+> cdevtest use 4010 101 4004 held=minecraft:glow_berries face=up hit=0.2,0.9,0.5
+> cdevtest use 4010 101 4004 held=minecraft:glow_lichen face=up hit=0.5,0.9,0.5
+> cdevtest be 4010 101 4004
+expect verb=be (?=.*glow_berries)(?=.*glow_lichen)
+do {"tooltip_text": "supplementaries:flower_box", "expect": "0: Large Flower Box"}
+> setblock 4016 101 4004 beautify:botanist_workbench[facing=south]
+> cdevtest use 4016 101 4004 held=minecraft:glow_lichen face=up
+> cdevtest be 4016 101 4004
+expect verb=be .*glow_lichen
+do {"look": {"from": "4013 103 4008", "at": "4013 101 4004"}}
+do {"wait": 10}
+shot flower_box_and_workbench
+> cdevtest use 4016 101 4004 held=air face=up
+expect verb=use main=minecraft:glow_lichen
+look framed_pot_framed: the pot is framed in stone with the poppy still in it; flower_box_and_workbench: the Large Flower Box draws glow berries and glow lichen as small cross plants, the workbench's small pot shows glow lichen
+> fill 4000 100 4000 4031 106 4031 minecraft:air
+> forceload remove 4000 4000 4031 4031
+do {"macro": "clean_shot_end"}
+
+## CQ-POT-12 | wall tooltips, WTHIT "Contains" on every pot kind, silt pot rooted dirt, Floral large pots hidden (POT-14)
+@group client
+@commands tooltip_text of the Large Flower Box, Vinery flower box, oak planter box, silt pot; one of each pot with a poppy (Large Flower Box poppy + dandelion, Floral large poppy pot with a second poppy), WTHIT shots one block at a time; silt pot before and after a rooted dirt use; JEI search and `/cdevtest makes` for Floral large pots
+@pass "Can be placed on walls" on the three boxes, no Vinery "Can be placed" line; silt pot item line "Use Rooted Dirt on it to fill it; plants then grow on top"; LOOK: WTHIT "Contains: Poppy" on each pot, "Poppy, Dandelion" on the box, "2 Poppy" on the Floral pot, nothing on the empty pot, silt pot "Rooted Dirt: No" then "Yes"; JEI search `large poppy pot` finds nothing, no recipe makes a Floral large pot
+@fails tooltips: Compat lang and `kubejs/assets/creativebrewing/kubejs/vinery/tooltips.js`; WTHIT: `WthitPotContents` (per-block readers: Beautify `potflower`, Floral id parse); Floral hidden: the JEI hide list and the removed recipe
+@absent floralench:large_poppy_pot (registered by Floral; the dump id list is per color)
+do {"macro": "clean_shot"}
+do {"tooltip_text": "supplementaries:flower_box", "expect": "Can be placed on walls"}
+do {"tooltip_text": "vinery:flower_box", "expect": "Can be placed on walls"}
+do {"tooltip_text": "another_furniture:oak_planter_box", "expect": "Can be placed on walls"}
+do {"tooltip_text": "twigs:silt_pot", "expect": "Use Rooted Dirt on it to fill it"}
+count READ tooltip_text vinery:flower_box \d+: .*Can be placed == 1
+> forceload add 4064 4000 4095 4031
+sleep 2
+> fill 4064 100 4000 4095 100 4031 minecraft:stone
+> fill 4064 101 4000 4095 106 4031 minecraft:air
+> setblock 4066 101 4004 minecraft:potted_poppy
+> setblock 4068 101 4004 framedblocks:framed_flower_pot
+> cdevtest use 4068 101 4004 held=minecraft:poppy face=up
+> setblock 4070 101 4004 supplementaries:hanging_flower_pot
+> cdevtest use 4070 101 4004 held=minecraft:poppy face=up
+> setblock 4072 101 4004 supplementaries:flower_box[facing=south]
+> cdevtest use 4072 101 4004 held=minecraft:poppy face=up hit=0.2,0.9,0.5
+> cdevtest use 4072 101 4004 held=minecraft:dandelion face=up hit=0.5,0.9,0.5
+> setblock 4074 101 4004 another_furniture:oak_planter_box
+> cdevtest use 4074 101 4004 held=minecraft:poppy face=up
+> setblock 4076 101 4004 beautify:hanging_pot
+> cdevtest use 4076 101 4004 held=minecraft:poppy face=up
+> setblock 4078 101 4004 beautify:botanist_workbench[facing=south]
+> cdevtest use 4078 101 4004 held=minecraft:poppy face=up
+> setblock 4080 101 4004 floralench:large_poppy_pot
+> cdevtest use 4080 101 4004 held=minecraft:poppy face=up
+> setblock 4082 101 4004 vinery:flower_pot
+> cdevtest use 4082 101 4004 held=minecraft:poppy face=up
+> setblock 4084 101 4004 vinery:flower_box
+> cdevtest use 4084 101 4004 held=minecraft:poppy face=up
+> setblock 4086 101 4004 minecraft:flower_pot
+> setblock 4088 101 4004 twigs:silt_pot
+do {"look": {"from": "4066 103 4006", "at": "4066 101 4004"}}
+do {"wait": "chunks"}
+shot wthit_vanilla_pot
+do {"look": {"from": "4068 103 4006", "at": "4068 101 4004"}}
+shot wthit_framed_pot
+do {"look": {"from": "4070 103 4006", "at": "4070 101 4004"}}
+shot wthit_hanging_pot
+do {"look": {"from": "4072 103 4006", "at": "4072 101 4004"}}
+shot wthit_large_flower_box
+do {"look": {"from": "4074 103 4006", "at": "4074 101 4004"}}
+shot wthit_planter_box
+do {"look": {"from": "4076 103 4006", "at": "4076 101 4004"}}
+shot wthit_rich_hanging_pot
+do {"look": {"from": "4078 103 4006", "at": "4078 101 4004"}}
+shot wthit_botanist_workbench
+do {"look": {"from": "4080 103 4006", "at": "4080 101 4004"}}
+shot wthit_floral_large_pot
+do {"look": {"from": "4082 103 4006", "at": "4082 101 4004"}}
+shot wthit_vinery_pot
+do {"look": {"from": "4084 103 4006", "at": "4084 101 4004"}}
+shot wthit_vinery_box
+do {"look": {"from": "4086 103 4006", "at": "4086 101 4004"}}
+shot wthit_empty_pot
+do {"look": {"from": "4088 103 4006", "at": "4088 101 4004"}}
+shot wthit_silt_pot_empty
+> cdevtest use 4088 101 4004 held=minecraft:rooted_dirt face=up
+sleep 1
+shot wthit_silt_pot_filled
+do {"jei_search": "large poppy pot", "expect": "n 0"}
+> cdevtest makes floralench:large_poppy_pot
+expect verb=makes item=floralench:large_poppy_pot n=0\b
+look WTHIT: "Contains: Poppy" on the vanilla, framed, hanging, planter, Rich Hanging, workbench, Vinery pot and box shots; "Contains: Poppy, Dandelion" on the Large Flower Box; "Contains: 2 Poppy" on the Floral pot; no Contains line on the empty pot; silt pot "Rooted Dirt: No" then "Rooted Dirt: Yes"
+> fill 4064 100 4000 4095 106 4031 minecraft:air
+> forceload remove 4064 4000 4095 4031
+do {"macro": "clean_shot_end"}
+
+## CQ-POT-13 | Vinery flower box centered on the floor, at the back on a wall; Vinery pot takes sapling, seeds, cactus, fern, rose bush (POT-15)
+@group client
+@commands a Vinery flower box on the floor and one against a wall, each planted (poppy, fern); a Vinery flower pot used with an oak sapling, wheat seeds, cactus, fern and rose bush (one pot each); shots from the side and above
+@pass each `/cdevtest use` on a Vinery pot leaves the plant in it (be); LOOK: the floor box sits in the middle of its block (model, outline, plants), the wall box at the back; the rose bush shows both halves; the box takes what the planter box takes (poppy, fern, sapling)
+@fails `vinery:flower_box` placement mixin and model in Creative Brewing's Vinery member; the pot plant lists `#creativecompat:flower_box_plants`
+do {"macro": "clean_shot"}
+> forceload add 4128 4000 4159 4031
+sleep 2
+> fill 4128 100 4000 4159 100 4031 minecraft:stone
+> fill 4128 101 4000 4159 106 4031 minecraft:air
+> setblock 4132 101 4004 vinery:flower_box
+> cdevtest use 4132 101 4004 held=minecraft:poppy face=up
+> cdevtest use 4132 101 4004 held=minecraft:fern face=up hit=0.8,0.9,0.5
+> setblock 4136 102 4003 minecraft:stone
+> setblock 4136 102 4004 vinery:flower_box[facing=south]
+> cdevtest use 4136 102 4004 held=minecraft:oak_sapling face=up
+> setblock 4140 101 4004 vinery:flower_pot
+> cdevtest use 4140 101 4004 held=minecraft:oak_sapling face=up
+> setblock 4142 101 4004 vinery:flower_pot
+> cdevtest use 4142 101 4004 held=minecraft:wheat_seeds face=up
+> setblock 4144 101 4004 vinery:flower_pot
+> cdevtest use 4144 101 4004 held=minecraft:cactus face=up
+> setblock 4146 101 4004 vinery:flower_pot
+> cdevtest use 4146 101 4004 held=minecraft:fern face=up
+> setblock 4148 101 4004 vinery:flower_pot
+> cdevtest use 4148 101 4004 held=minecraft:rose_bush face=up
+> cdevtest be 4140 101 4004
+> cdevtest be 4142 101 4004
+> cdevtest be 4144 101 4004
+> cdevtest be 4146 101 4004
+> cdevtest be 4148 101 4004
+expect verb=be .*oak_sapling
+expect verb=be .*wheat_seeds
+expect verb=be .*cactus
+expect verb=be .*fern
+expect verb=be .*rose_bush
+do {"look": {"from": "4134 103 4008", "at": "4134 101 4004"}}
+do {"wait": "chunks"}
+shot vinery_boxes_side
+do {"look": {"from": "4134 106 4004", "yaw": 0, "pitch": 89}}
+shot vinery_boxes_above
+do {"look": {"from": "4144 103 4008", "at": "4144 101 4004"}}
+shot vinery_pots
+look boxes: the floor box centered in its block, the wall box flush at the back; pots: sapling, wheat seeds, cactus, fern and rose bush (both halves) drawn in the Vinery pots
+> fill 4128 100 4000 4159 106 4031 minecraft:air
+> forceload remove 4128 4000 4159 4031
+do {"macro": "clean_shot_end"}

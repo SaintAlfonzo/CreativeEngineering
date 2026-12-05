@@ -1,0 +1,43 @@
+# Scratch run r1205, row writer S1 (2026-12-04): archery test without a row (archery.md). Probe sA_probe.js
+# (/sa enchtable, /sa anvil, /sa enchreg). Group A superflat.
+
+@@section 1
+@@title S1 archery enchantments (r1205)
+@@date 2026-12-04
+@@reviewed 2026-12-04
+@@jars creativemagic
+@@sources feature_writeup/archery.md
+@@code development/creativeMagic/src/main/java/com/SaintAlfonzo/creativemagic/mixin/StockpileEnchantmentMixin.java development/creativeMagic/src/main/java/com/SaintAlfonzo/creativemagic/mixin/RecoveryEnchantmentMixin.java development/creativeMagic/src/main/java/com/SaintAlfonzo/creativemagic/mixin/CycleEnchantmentMixin.java
+@@prep spawn-npcs=true
+
+## SQ-AR-02 | Stockpile, Recovery and Cycle never come from the table, an anvil or a librarian
+@group A
+@commands `/sa enchtable minecraft:book 30 300`; an anvil with a quiver and a Cycle book (`/sa anvil`); a level 5 librarian's offers (`/cdevtest trades`)
+@pass AR-14: no roll names `nock_enough_arrows:(stockpile|recovery|cycle)`; the anvil result is empty; no offer names them; LOOK on a client: a Cycle book's tooltip reads red "REMOVED ITEM: DO NOT USE" (client tooltip)
+@fails the three isDiscoverable / isTradeable overrides (SRG m_6592_) or the MoreJS trade filter (finding F9)
+@reviewed 2026-12-04
+@from AR-14
+pace 0.5
+> forceload add 11480 11000 11511 11031
+sleep 2
+> fill 11480 -61 11000 11511 -61 11031 minecraft:stone
+> sa enchtable minecraft:book 30 300
+waitlog \[sa\] enchtable minecraft:book L30: 300 rolls 60
+reject \[sa\] enchtable minecraft:book L30 #\d+: .*nock_enough_arrows:(stockpile|recovery|cycle)
+> pbot spawn ar14 11484.5 -60 11004.5 minecraft:overworld creative
+sleep 5
+> clear ar14
+> item replace entity ar14 weapon.mainhand with nock_enough_arrows:quiver
+> item replace entity ar14 weapon.offhand with minecraft:enchanted_book{StoredEnchantments:[{id:"nock_enough_arrows:cycle",lvl:1s}]}
+> sa anvil ar14
+waitlog \[sa\] anvil ar14 .* -> empty 30
+> setblock 11490 -60 11010 minecraft:lectern
+> summon mca:male_villager 11490.5 -60 11011.5 {NoAI:1b,PersistenceRequired:1b,Tags:["ar14lib"],VillagerData:{profession:"minecraft:librarian",level:5,type:"minecraft:plains"}}
+sleep 3
+> cdevtest trades @e[tag=ar14lib,limit=1]
+expect verb=trades .*offers=\d+
+reject verb=trades .*nock_enough_arrows:(stockpile|recovery|cycle)
+look AR-14 tooltip: a Cycle book's red "REMOVED ITEM: DO NOT USE" line is a client check
+> kill @e[tag=ar14lib]
+> pbot remove ar14
+reject (\[sa\] (error|no player)|\[cdevtest\] .*(done=0|error=)|Unknown or incomplete command|Incorrect argument for command)

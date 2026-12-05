@@ -1,0 +1,344 @@
+# Scratch run r1205, row writer S1 (2026-12-04): structure tuning tests without rows (structure_tuning.md). Most
+# "fly through and compare with before" and terrain-shape looks are skipped (perf/runs/r1205w/S1_skipped.csv). Section 1
+# runs the pack's worldgen config; section 2 sets earth fill `log = "ALL"` and meta structure logging before the boot.
+# Structure ids follow the owning jar since 2026-11-09 (`creativeworldgen:meta/...`; the writeup still says
+# creativeengineering). perf/runs/r1205w/S1_map.csv maps tests.
+
+@@section 1
+@@title S1 structure tuning, pack config (r1205)
+@@date 2026-12-04
+@@reviewed 2026-12-04
+@@jars creativeworldgen
+@@sources feature_writeup/structure_tuning.md
+@@prep B: run mkdir -p kubejs/data/zztest/dimension && for b in minecraft:river minecraft:beach minecraft:swamp minecraft:ocean; do printf '{"type":"minecraft:overworld","generator":{"type":"minecraft:noise","settings":"minecraft:overworld","biome_source":{"type":"minecraft:fixed","biome":"{'cw': 'development/creativeWorldgen/src/main/java/com/SaintAlfonzo/creativeworldgen', 'rej': 'reject (\\[cdevtest\\] .*(done=0|error=)|Unknown or incomplete command|Incorrect argument for command)'}"}}}' "$b" > "kubejs/data/zztest/dimension/st_${b#*:}.json"; done
+
+## SQ-ST-03 | Ground match and earth fill load clean; /reload and /dumpstructuregen work; a placed ruin keeps its grass pad
+@group A
+@commands boot; the worldgen toml sections; `/reload`; `/dumpstructuregen`; `/place structure philipsruins:ancient_ruins` on the plains superflat
+@pass ST-27: no mixin error naming `StructureTemplateGroundMatchMixin` or `StructureStartGroundMatchMixin`, `[worldgen.ground_match]` in the toml, no `[ground-match]` line after the place (log off); LOOK the grass pad under the ruin; ST-51: no mixin error naming `ChunkGeneratorEarthFillMixin`, `[worldgen.earth_fill]` and `earthFill` in the toml, `/reload` and `/dumpstructuregen` answer
+@fails a ground match or earth fill mixin target moved, or the config spec lost a section
+@code development/creativeWorldgen/src/main/java/com/SaintAlfonzo/creativeworldgen/mixin/StructureTemplateGroundMatchMixin.java development/creativeWorldgen/src/main/java/com/SaintAlfonzo/creativeworldgen/mixin/StructureStartGroundMatchMixin.java development/creativeWorldgen/src/main/java/com/SaintAlfonzo/creativeworldgen/mixin/ChunkGeneratorEarthFillMixin.java development/creativeWorldgen/src/main/java/com/SaintAlfonzo/creativeworldgen/worldgen/GroundMatch.java development/creativeWorldgen/src/main/java/com/SaintAlfonzo/creativeworldgen/worldgen/EarthFill.java
+@absent philipsruins:ancient_ruins (structure ids: worldgen registry, not in the registry dump; listed in kubejs/generation_scripts/worldgen/structure_tag_report.md)
+@reviewed 2026-12-04
+@from ST-27 ST-51
+pace 0.5
+bootexpect Done \(
+bootreject (?i)(mixin|apply).*(StructureTemplateGroundMatchMixin|StructureStartGroundMatchMixin|ChunkGeneratorEarthFillMixin).*(fail|error|exception)
+bootreject (?i)(StructureTemplateGroundMatchMixin|StructureStartGroundMatchMixin|ChunkGeneratorEarthFillMixin).*(could not|failed|InvalidInjection)
+shell grep -nE '^\s*\[worldgen\.(ground_match|earth_fill)\]|^\s*earthFill = ' config/creativeworldgen-common.toml
+shell test "$(grep -cE '^\s*\[worldgen\.(ground_match|earth_fill)\]|^\s*earthFill = ' config/creativeworldgen-common.toml)" -ge 3
+> reload
+sleep 20
+shell touch .s1_st03_mark
+> dumpstructuregen
+sleep 10
+shell test kubejs/exported/worldgen/structuregen.json -nt .s1_st03_mark && python3 -I -c "import json; d=json.load(open('kubejs/exported/worldgen/structuregen.json')); print('ST-51 structure sets', len(d['structure_sets']))"
+shell rm -f .s1_st03_mark
+> forceload add 2944 2944 3071 3071
+sleep 3
+> place structure philipsruins:ancient_ruins 3000 -60 3000
+expect (?i)Generated structure
+sleep 3
+reject \[ground-match\]
+look ST-27: the ruin at 3000 -60 3000 sits on its grass or dirt pad (no bare stone pad); ST-51 dump reply above
+> forceload remove 2944 2944 3071 3071
+reject (\[cdevtest\] .*(done=0|error=)|Unknown or incomplete command|Incorrect argument for command)
+
+## SQ-ST-04 | Deadwood group loads: 16 / 5 grid with six metas, no missing placed feature
+@group A
+@commands read `kubejs/generation_scripts/worldgen/structure_tag_report.md` and the boot log
+@pass ST-228: the report has `deadwood` -> `creativeworldgen:group/deadwood` with `spacing 16, separation 5` and `6 of 6 members live`, six `meta/deadwood_*` rows; no `[meta-structures] placed feature ... does not exist` and no Forge `Configuration file ... is not correct` for creativeworldgen in the boot log
+@fails deadwood metas (meta_structures.json, MetaFeaturePiece) or a renamed Geophilic placed feature
+@code kubejs/generation_scripts/worldgen/meta_structures.json development/creativeWorldgen/src/main/java/com/SaintAlfonzo/creativeworldgen/worldgen/MetaFeaturePiece.java development/creativeWorldgen/src/main/java/com/SaintAlfonzo/creativeworldgen/worldgen/MetaStructure.java
+@reviewed 2026-12-04
+@from ST-228
+bootexpect Done \(
+bootreject \[meta-structures\] placed feature .* does not exist
+bootreject Configuration file .*creativeworldgen.* is not correct
+shell R=kubejs/generation_scripts/worldgen/structure_tag_report.md; grep -A8 '^### `deadwood`' $R | grep -E 'spacing 16, separation 5.*6 of 6 members live'
+shell test "$(grep -cE '^\| `creativeworldgen:meta/deadwood_(acacia|birch|cherry|jungle|oak|spruce)`' kubejs/generation_scripts/worldgen/structure_tag_report.md)" = 6
+> say S1ST ST228
+expect \] S1ST ST228$
+
+## SQ-ST-05 | Deadwood: acacia and spruce patches are located from a savanna and a taiga; logs there, none on water
+@group B
+@commands `/locate biome` savanna, `/locate structure creativeworldgen:meta/deadwood_acacia` from it; the same for spruce from a taiga; the 33x33 square around each start forceloaded and its logs counted
+@pass ST-229: both locates answer; 2 or more acacia (spruce) logs within 16 blocks of the start, none standing on water; LOOK stumps and fallen logs at the spot (natural trees count too)
+@fails the deadwood metas (no start: biome list or grid), or patches placed over water
+@code kubejs/generation_scripts/worldgen/meta_structures.json development/creativeWorldgen/src/main/java/com/SaintAlfonzo/creativeworldgen/worldgen/MetaFeaturePiece.java development/creativeWorldgen/src/main/java/com/SaintAlfonzo/creativeworldgen/worldgen/MetaStructure.java
+@absent creativeworldgen:meta/deadwood_acacia creativeworldgen:meta/deadwood_spruce (structure ids: worldgen registry, not in the registry dump; listed in kubejs/generation_scripts/worldgen/structure_tag_report.md)
+@reviewed 2026-12-04
+@from ST-229
+pace 0.5
+> gamerule doMobSpawning false
+> execute unless entity sdw run pbot spawn sdw 0 200 0 minecraft:overworld creative
+sleep 3
+> execute positioned 0 70 0 run locate biome minecraft:savanna
+waitlog (nearest minecraft:savanna|Could not find) 600
+capture AB nearest minecraft:savanna is at \[(-?\d+), (~|-?\d+), (-?\d+)\]
+> execute positioned {AB1} 70 {AB3} run locate structure creativeworldgen:meta/deadwood_acacia
+waitlog (nearest creativeworldgen:meta/deadwood_acacia|Could not find) 600
+capture AD nearest creativeworldgen:meta/deadwood_acacia is at \[(-?\d+), (~|-?\d+), (-?\d+)\]
+> execute positioned {AD1} 70 {AD3} run forceload add ~-24 ~-24 ~24 ~24
+> tp sdw {AD1} 200 {AD3}
+sleep 25
+> cdevtest count {AD1-16} 40 {AD3-16} {AD1+16} 140 {AD3+16} #minecraft:acacia_logs
+expect verb=count block=#minecraft:acacia_logs n=([2-9]|[1-9]\d+)\b
+reject verb=count block=#minecraft:acacia_logs .*on=\S*minecraft:water
+> execute positioned {AD1} 70 {AD3} run forceload remove ~-24 ~-24 ~24 ~24
+> execute positioned 0 70 0 run locate biome minecraft:taiga
+waitlog (nearest minecraft:taiga|Could not find) 600
+capture SB nearest minecraft:taiga is at \[(-?\d+), (~|-?\d+), (-?\d+)\]
+> execute positioned {SB1} 70 {SB3} run locate structure creativeworldgen:meta/deadwood_spruce
+waitlog (nearest creativeworldgen:meta/deadwood_spruce|Could not find) 600
+capture SD nearest creativeworldgen:meta/deadwood_spruce is at \[(-?\d+), (~|-?\d+), (-?\d+)\]
+> execute positioned {SD1} 70 {SD3} run forceload add ~-24 ~-24 ~24 ~24
+> tp sdw {SD1} 200 {SD3}
+sleep 25
+> cdevtest count {SD1-16} 40 {SD3-16} {SD1+16} 140 {SD3+16} #minecraft:spruce_logs
+expect verb=count block=#minecraft:spruce_logs n=([2-9]|[1-9]\d+)\b
+reject verb=count block=#minecraft:spruce_logs .*on=\S*minecraft:water
+> execute positioned {SD1} 70 {SD3} run forceload remove ~-24 ~-24 ~24 ~24
+> pbot remove sdw
+reject (\[cdevtest\] .*(done=0|error=)|Unknown or incomplete command|Incorrect argument for command)
+
+## SQ-ST-06 | Deep dungeons and the small dungeon are found by /locate
+@group B
+@commands `/locate structure` betterdungeons:skeleton_dungeon, betterdungeons:small_dungeon, philipsruins:bone_dungeon (overworld) and philipsruins:lost_soul_city (Nether)
+@pass ST-115 and ST-196: each locate answers with a position (no `Could not find`); LOOK a `/place` or a visit is the owner's (built at its depth)
+@fails the `land/any/deep` fit or the deep-structure grid (structure_config.json), or `nether/soul` for the Lost Soul City
+@code kubejs/generation_scripts/worldgen/structure_config.json kubejs/generation_scripts/worldgen/biome_fits.json development/creativeWorldgen/src/main/java/com/SaintAlfonzo/creativeworldgen/worldgen
+@absent betterdungeons:skeleton_dungeon betterdungeons:small_dungeon philipsruins:bone_dungeon philipsruins:lost_soul_city (structure ids: worldgen registry, not in the registry dump; listed in kubejs/generation_scripts/worldgen/structure_tag_report.md)
+@reviewed 2026-12-04
+@from ST-115 ST-196
+pace 0.5
+> execute positioned 0 0 0 run locate structure betterdungeons:skeleton_dungeon
+waitlog (nearest betterdungeons:skeleton_dungeon is at|Could not find) 600
+expect nearest betterdungeons:skeleton_dungeon is at \[
+> execute positioned 0 0 0 run locate structure betterdungeons:small_dungeon
+waitlog (nearest betterdungeons:small_dungeon is at|Could not find) 600
+expect nearest betterdungeons:small_dungeon is at \[
+> execute positioned 0 0 0 run locate structure philipsruins:bone_dungeon
+waitlog (nearest philipsruins:bone_dungeon is at|Could not find) 600
+expect nearest philipsruins:bone_dungeon is at \[
+> execute in minecraft:the_nether positioned 0 64 0 run locate structure philipsruins:lost_soul_city
+waitlog (nearest philipsruins:lost_soul_city is at|Could not find) 900
+expect nearest philipsruins:lost_soul_city is at \[
+reject Could not find .*(skeleton_dungeon|small_dungeon|bone_dungeon|lost_soul_city)
+reject (\[cdevtest\] .*(done=0|error=)|Unknown or incomplete command|Incorrect argument for command)
+
+## SQ-ST-07 | Witch huts: vanilla huts are about 1 in 10 of vanilla plus YUNG's, never in the same grid slot
+@group B
+@commands from 12 spread positions (x -6000 / 0 / 6000, z -6000 to 6000) `/locate structure minecraft:swamp_hut` and `betterwitchhuts:witch_hut`; distinct positions compared
+@pass ST-106: both kinds found; no vanilla hut within 64 blocks of a YUNG hut (one grid slot holds one); LOOK the printed vanilla share near 0.1 (0.05 to 0.17 is fine for this sample)
+@fails the swamp_huts replacement share (structure_config.json, MetaSlots replacement) or both placed in one slot
+@odds 24 locates find about 6 to 12 distinct huts; a vanilla count of 0 can happen at a 1 in 10 share (rerun once)
+@code kubejs/generation_scripts/worldgen/structure_config.json development/creativeWorldgen/src/main/java/com/SaintAlfonzo/creativeworldgen/worldgen/MetaSlots.java
+@absent minecraft:swamp_hut betterwitchhuts:witch_hut (structure ids: worldgen registry, not in the registry dump; listed in kubejs/generation_scripts/worldgen/structure_tag_report.md)
+@reviewed 2026-12-04
+@from ST-106
+pace 0.5
+> execute positioned -6000 70 -6000 run locate structure minecraft:swamp_hut
+waitlog (nearest minecraft:swamp_hut is at|Could not find .*minecraft:swamp_hut) 600
+> execute positioned -6000 70 -6000 run locate structure betterwitchhuts:witch_hut
+waitlog (nearest betterwitchhuts:witch_hut is at|Could not find .*betterwitchhuts:witch_hut) 600
+> execute positioned -6000 70 -2000 run locate structure minecraft:swamp_hut
+waitlog (nearest minecraft:swamp_hut is at|Could not find .*minecraft:swamp_hut) 600
+> execute positioned -6000 70 -2000 run locate structure betterwitchhuts:witch_hut
+waitlog (nearest betterwitchhuts:witch_hut is at|Could not find .*betterwitchhuts:witch_hut) 600
+> execute positioned -6000 70 2000 run locate structure minecraft:swamp_hut
+waitlog (nearest minecraft:swamp_hut is at|Could not find .*minecraft:swamp_hut) 600
+> execute positioned -6000 70 2000 run locate structure betterwitchhuts:witch_hut
+waitlog (nearest betterwitchhuts:witch_hut is at|Could not find .*betterwitchhuts:witch_hut) 600
+> execute positioned -6000 70 6000 run locate structure minecraft:swamp_hut
+waitlog (nearest minecraft:swamp_hut is at|Could not find .*minecraft:swamp_hut) 600
+> execute positioned -6000 70 6000 run locate structure betterwitchhuts:witch_hut
+waitlog (nearest betterwitchhuts:witch_hut is at|Could not find .*betterwitchhuts:witch_hut) 600
+> execute positioned 0 70 -6000 run locate structure minecraft:swamp_hut
+waitlog (nearest minecraft:swamp_hut is at|Could not find .*minecraft:swamp_hut) 600
+> execute positioned 0 70 -6000 run locate structure betterwitchhuts:witch_hut
+waitlog (nearest betterwitchhuts:witch_hut is at|Could not find .*betterwitchhuts:witch_hut) 600
+> execute positioned 0 70 -2000 run locate structure minecraft:swamp_hut
+waitlog (nearest minecraft:swamp_hut is at|Could not find .*minecraft:swamp_hut) 600
+> execute positioned 0 70 -2000 run locate structure betterwitchhuts:witch_hut
+waitlog (nearest betterwitchhuts:witch_hut is at|Could not find .*betterwitchhuts:witch_hut) 600
+> execute positioned 0 70 2000 run locate structure minecraft:swamp_hut
+waitlog (nearest minecraft:swamp_hut is at|Could not find .*minecraft:swamp_hut) 600
+> execute positioned 0 70 2000 run locate structure betterwitchhuts:witch_hut
+waitlog (nearest betterwitchhuts:witch_hut is at|Could not find .*betterwitchhuts:witch_hut) 600
+> execute positioned 0 70 6000 run locate structure minecraft:swamp_hut
+waitlog (nearest minecraft:swamp_hut is at|Could not find .*minecraft:swamp_hut) 600
+> execute positioned 0 70 6000 run locate structure betterwitchhuts:witch_hut
+waitlog (nearest betterwitchhuts:witch_hut is at|Could not find .*betterwitchhuts:witch_hut) 600
+> execute positioned 6000 70 -6000 run locate structure minecraft:swamp_hut
+waitlog (nearest minecraft:swamp_hut is at|Could not find .*minecraft:swamp_hut) 600
+> execute positioned 6000 70 -6000 run locate structure betterwitchhuts:witch_hut
+waitlog (nearest betterwitchhuts:witch_hut is at|Could not find .*betterwitchhuts:witch_hut) 600
+> execute positioned 6000 70 -2000 run locate structure minecraft:swamp_hut
+waitlog (nearest minecraft:swamp_hut is at|Could not find .*minecraft:swamp_hut) 600
+> execute positioned 6000 70 -2000 run locate structure betterwitchhuts:witch_hut
+waitlog (nearest betterwitchhuts:witch_hut is at|Could not find .*betterwitchhuts:witch_hut) 600
+> execute positioned 6000 70 2000 run locate structure minecraft:swamp_hut
+waitlog (nearest minecraft:swamp_hut is at|Could not find .*minecraft:swamp_hut) 600
+> execute positioned 6000 70 2000 run locate structure betterwitchhuts:witch_hut
+waitlog (nearest betterwitchhuts:witch_hut is at|Could not find .*betterwitchhuts:witch_hut) 600
+> execute positioned 6000 70 6000 run locate structure minecraft:swamp_hut
+waitlog (nearest minecraft:swamp_hut is at|Could not find .*minecraft:swamp_hut) 600
+> execute positioned 6000 70 6000 run locate structure betterwitchhuts:witch_hut
+waitlog (nearest betterwitchhuts:witch_hut is at|Could not find .*betterwitchhuts:witch_hut) 600
+shell python3 -I -c "import re,sys; L=open('logs/latest.log',errors='replace').read(); f=lambda s: set(re.findall(r'nearest '+s+r' is at \[(-?\d+), \S+, (-?\d+)\]', L)); v=f('minecraft:swamp_hut'); y=f('betterwitchhuts:witch_hut'); both=[(a,b) for a in v for b in y if abs(int(a[0])-int(b[0]))<64 and abs(int(a[1])-int(b[1]))<64]; print('ST-106 vanilla huts', len(v), 'YUNG huts', len(y), 'vanilla share %.2f' % (len(v)/max(1,len(v)+len(y))), 'same slot', both); sys.exit(0 if v and y and not both else 1)"
+reject (\[cdevtest\] .*(done=0|error=)|Unknown or incomplete command|Incorrect argument for command)
+
+## SQ-ST-08 | Villages located far out survive a restart: no invalid pool element on save or load
+@group B
+@commands `/locate structure #minecraft:village` from 4 far positions (their starts saved before placement), restart, then each village area forceloaded and generated
+@pass ST-192: boot log has `[pool-tuning] N pool piece(s) moved to the world's processor lists`; no `not valid in current registry set` at save and no `Invalid pool element found` after the restart; LOOK Cloud Storage and Domestication Innovation houses in the villages (owner flight)
+@fails PoolTuner's processor list holders (pieces that name a list the world does not hold)
+@code development/creativeWorldgen/src/main/java/com/SaintAlfonzo/creativeworldgen/worldgen/PoolTuner.java kubejs/generation_scripts/worldgen/pool_config.json
+@absent #minecraft:village (structure ids: worldgen registry, not in the registry dump; listed in kubejs/generation_scripts/worldgen/structure_tag_report.md)
+@reviewed 2026-12-04
+@from ST-192
+pace 0.5
+bootexpect \[pool-tuning\] \d+ pool piece\(s\) moved to the world's processor lists
+> execute positioned 8000 70 8000 run locate structure #minecraft:village
+waitlog (nearest #minecraft:village|Could not find) 900
+capture VA nearest #minecraft:village[^\[]*is at \[(-?\d+), (~|-?\d+), (-?\d+)\]
+> execute positioned -8000 70 8000 run locate structure #minecraft:village
+waitlog (nearest #minecraft:village|Could not find) 900
+capture VB nearest #minecraft:village[^\[]*is at \[(-?\d+), (~|-?\d+), (-?\d+)\]
+> save-all flush
+sleep 10
+reject not valid in current registry set
+restart 600
+> execute unless entity svl run pbot spawn svl {VA1} 200 {VA3} minecraft:overworld creative
+> execute positioned {VA1} 70 {VA3} run forceload add ~-64 ~-64 ~64 ~64
+> tp svl {VA1} 200 {VA3}
+sleep 40
+> execute positioned {VB1} 70 {VB3} run forceload add ~-64 ~-64 ~64 ~64
+> tp svl {VB1} 200 {VB3}
+sleep 40
+> save-all flush
+sleep 10
+reject Invalid pool element found
+reject not valid in current registry set
+> execute positioned {VA1} 70 {VA3} run forceload remove ~-64 ~-64 ~64 ~64
+> execute positioned {VB1} 70 {VB3} run forceload remove ~-64 ~-64 ~64 ~64
+> pbot remove svl
+reject (\[cdevtest\] .*(done=0|error=)|Unknown or incomplete command|Incorrect argument for command)
+
+## SQ-ST-09 | Driftwood: logs on river, swamp and beach banks, floating on the ocean; no parse error
+@group B
+@phase worldgen
+@commands Chunky radius 160 in fresh fixed-biome dimensions zztest:st_river, st_swamp, st_beach and st_ocean; offline census of driftwood logs and their water neighbours per dimension
+@pass ST-195: river, swamp and beach each hold driftwood logs, ocean holds driftwood; LOOK the printed counts (about one river bank log every few chunks; river and swamp logs mostly next to water, not floating); ST-50: no `upgrade_aquatic:driftwood_*` or `driftwood_land/*` parse error in the log
+@fails the driftwood placed features or biome modifiers (worldgen data under kubejs/data/creativeworldgen)
+@code development/creativeWorldgen/src/main/resources/packs/upgrade_aquatic development/creativeWorldgen/src/main/java/com/SaintAlfonzo/creativeworldgen/compat/ModDataPacks.java
+@reviewed 2026-12-04
+@from ST-195 ST-50
+pace 0.5
+bootreject (?i)(upgrade_aquatic:driftwood_|driftwood_land/).*(parse|error|fail)
+
+> chunky world zztest:st_river
+> chunky shape square
+> chunky center 6000 6000
+> chunky radius 160
+> chunky start
+waitlog Task finished for zztest:st_river 1800
+> chunky world zztest:st_swamp
+> chunky shape square
+> chunky center 6000 6000
+> chunky radius 160
+> chunky start
+waitlog Task finished for zztest:st_swamp 1800
+> chunky world zztest:st_beach
+> chunky shape square
+> chunky center 6000 6000
+> chunky radius 160
+> chunky start
+waitlog Task finished for zztest:st_beach 1800
+> chunky world zztest:st_ocean
+> chunky shape square
+> chunky center 6000 6000
+> chunky radius 160
+> chunky start
+waitlog Task finished for zztest:st_ocean 1800
+> save-all flush
+sleep 15
+reject (?i)(upgrade_aquatic:driftwood_|driftwood_land/).*(parse|error|fail)
+shell for d in river swamp beach ocean; do L="$(sed -n 's/^level-name=//p' server.properties)/dimensions/zztest/st_$d"; python3 -I $INST/tools/scratch_query/region_blocks.py blocks "$L" '^upgrade_aquatic:driftwood(_log|_wood)?$' --box 5840 5840 6160 6160 --near '^minecraft:water$' --json s1_st09_$d.json | sed -n 1,3p; done
+shell python3 -I -c "import json,sys; n={d: json.load(open('s1_st09_%s.json' % d))['total'] for d in ('river','swamp','beach','ocean')}; print('ST-195 driftwood per dimension:', n); sys.exit(0 if all(v > 0 for v in n.values()) else 1)"
+look ST-195: per dimension, the chunks with a match and the near-water count: river and swamp logs on the bank next to water, ocean ones floating
+look ST-50 vs ST-195: ST-50 says a river bank has none; ST-195 (later) wants bank logs; the row follows ST-195
+
+
+@@section 2
+@@title S1 structure tuning, earth fill and meta structure logs on (r1205)
+@@date 2026-12-04
+@@reviewed 2026-12-04
+@@jars creativeworldgen
+@@sources feature_writeup/structure_tuning.md
+@@prep toml creativeworldgen-common.toml worldgen.earth_fill log "ALL"
+@@prep toml creativeworldgen-common.toml worldgen.meta_structures log true
+
+## SQ-ST-10 | Siege camp meta is located and anchored on a pillager camp
+@group B
+@commands `/locate structure creativeworldgen:meta/pillager_camp_siege`; the start area forceloaded; the meta log line read
+@pass ST-120: the locate answers; a `[meta-structures] creativeworldgen:meta/pillager_camp_siege at chunk [...]` line lists its parts (anchor a camp outpost); LOOK the biome (plains or savanna open land)
+@fails meta/pillager_camp_siege anchors (meta_structures.json) or MetaSlots taking no slot
+@code kubejs/generation_scripts/worldgen/meta_structures.json development/creativeWorldgen/src/main/java/com/SaintAlfonzo/creativeworldgen/worldgen/MetaStructure.java development/creativeWorldgen/src/main/java/com/SaintAlfonzo/creativeworldgen/worldgen/MetaSlots.java
+@absent creativeworldgen:meta/pillager_camp_siege (structure ids: worldgen registry, not in the registry dump; listed in kubejs/generation_scripts/worldgen/structure_tag_report.md)
+@reviewed 2026-12-04
+@from ST-120
+pace 0.5
+> execute unless entity ssc run pbot spawn ssc 0 200 0 minecraft:overworld creative
+sleep 3
+> execute positioned 0 70 0 run locate structure creativeworldgen:meta/pillager_camp_siege
+waitlog (nearest creativeworldgen:meta/pillager_camp_siege|Could not find) 900
+capture PC nearest creativeworldgen:meta/pillager_camp_siege is at \[(-?\d+), (~|-?\d+), (-?\d+)\]
+> execute positioned {PC1} 70 {PC3} run forceload add ~-48 ~-48 ~48 ~48
+> tp ssc {PC1} 200 {PC3}
+waitlog \[meta-structures\] creativeworldgen:meta/pillager_camp_siege at chunk \[ 120
+reject \[meta-structures\] creativeworldgen:meta/pillager_camp_siege at chunk .*not placed
+> execute positioned {PC1} 70 {PC3} run forceload remove ~-48 ~-48 ~48 ~48
+> pbot remove ssc
+reject (\[cdevtest\] .*(done=0|error=)|Unknown or incomplete command|Incorrect argument for command)
+
+## SQ-ST-11 | Earth fill sizes the ruined drum tower large or huge with hundreds of base blocks
+@group B
+@commands `/locate structure eugene:ruined_drum_tower` from 3 positions; each start area forceloaded; the `[earth-fill]` lines read
+@pass ST-197: each drum tower line reads `(large, ...)` or `(huge, ...)` with 100 or more earth (not `small` with 10); LOOK one over a cliff or lake `-> CANCELLED`, one on flat ground `-> kept` (a sample may not hold both)
+@fails the size rule (EarthFill SIZES from the piece boxes) or the stone base tag counting the drum tower's base
+@code development/creativeWorldgen/src/main/java/com/SaintAlfonzo/creativeworldgen/worldgen/EarthFill.java development/creativeWorldgen/src/main/java/com/SaintAlfonzo/creativeworldgen/mixin/ChunkGeneratorEarthFillMixin.java
+@absent eugene:ruined_drum_tower (structure ids: worldgen registry, not in the registry dump; listed in kubejs/generation_scripts/worldgen/structure_tag_report.md)
+@reviewed 2026-12-04
+@from ST-197
+pace 0.5
+> execute unless entity sdt run pbot spawn sdt 0 200 0 minecraft:overworld creative
+sleep 3
+
+> execute positioned 0 70 0 run locate structure eugene:ruined_drum_tower
+waitlog (nearest eugene:ruined_drum_tower|Could not find) 900
+capture DA nearest eugene:ruined_drum_tower is at \[(-?\d+), (~|-?\d+), (-?\d+)\]
+> execute positioned {DA1} 70 {DA3} run forceload add ~-48 ~-48 ~48 ~48
+> tp sdt {DA1} 200 {DA3}
+waitlog \[earth-fill\] eugene:ruined_drum_tower at chunk 120
+> execute positioned {DA1} 70 {DA3} run forceload remove ~-48 ~-48 ~48 ~48
+> execute positioned 5000 70 -3000 run locate structure eugene:ruined_drum_tower
+waitlog (nearest eugene:ruined_drum_tower|Could not find) 900
+capture DB nearest eugene:ruined_drum_tower is at \[(-?\d+), (~|-?\d+), (-?\d+)\]
+> execute positioned {DB1} 70 {DB3} run forceload add ~-48 ~-48 ~48 ~48
+> tp sdt {DB1} 200 {DB3}
+waitlog \[earth-fill\] eugene:ruined_drum_tower at chunk 120
+> execute positioned {DB1} 70 {DB3} run forceload remove ~-48 ~-48 ~48 ~48
+> execute positioned -4000 70 4000 run locate structure eugene:ruined_drum_tower
+waitlog (nearest eugene:ruined_drum_tower|Could not find) 900
+capture DC nearest eugene:ruined_drum_tower is at \[(-?\d+), (~|-?\d+), (-?\d+)\]
+> execute positioned {DC1} 70 {DC3} run forceload add ~-48 ~-48 ~48 ~48
+> tp sdt {DC1} 200 {DC3}
+waitlog \[earth-fill\] eugene:ruined_drum_tower at chunk 120
+> execute positioned {DC1} 70 {DC3} run forceload remove ~-48 ~-48 ~48 ~48
+reject \[earth-fill\] eugene:ruined_drum_tower at chunk [^(]*\((tiny|small|medium), \w+\)
+reject \[earth-fill\] eugene:ruined_drum_tower at chunk [^(]*\([a-z]+, \w+\): \d{1,2}\+? earth
+look ST-197: the drum tower `[earth-fill]` lines: kept on flat ground, CANCELLED over a cliff or water
+> pbot remove sdt
+reject (\[cdevtest\] .*(done=0|error=)|Unknown or incomplete command|Incorrect argument for command)

@@ -1,0 +1,86 @@
+# Row writer C2 (plan_serious_fixes.md step R, 2026-12-04): potions (brewing lists, Automatic Brewing, IE Mixer, JEI). Not run.
+# Format: tools/scratch_query/qrows.py and qrun.py docstrings.
+
+@@section 1
+@@title SQ-PO / CQ-PO Burrowing brews, Automatic Brewing and IE potion pages, 2026-12-04 ([potions.md](../../../../feature_writeup/potions.md) 7)
+@@date 2026-12-04
+@@reviewed 2026-12-04
+@@jars creativebrewing creativecommon creativedelight
+@@sources feature_writeup/potions.md
+@@code development/creativeBrewing development/creativeDelight/members/fungi/src/main/java/net/mehdinoui/fungidelight/common/registry/ModPotions.java
+@@table
+## SQ-PO-02 | Burrowing: awkward + truffle, + redstone long, + glowstone II on the stand; the same list feeds Automatic Brewing and the IE Mixer (PO-27 server half)
+@group A
+@commands `/cdevtest potion` for awkward + truffle, burrowing + redstone, burrowing + glowstone; the load lines of Automatic Brewing and the IE Mixer generators
+@pass PO-27: outputs `fungidelight:burrowing`, `fungidelight:long_burrowing`, `fungidelight:strong_burrowing`; server.log / startup.log has `Automatic Brewing: rebuilt N recipes` (N > 0) and the IE Mixer potion line, so the Create mixer and the IE Mixer get the same mixes (both are built from this list, potions.md 1)
+@fails no output: Fungi Delight's brewing mixes not registered in the shared list (MoreJS `PotionBrewing.Mix`, Creative Brewing potions.js); log line missing: the rebuild in potions.js or `PotionRecipeGeneratorsMixin`
+@jars creativebrewing creativecommon creativedelight
+@sources feature_writeup/potions.md
+@from feature_writeup/potions.md PO-27
+@reviewed 2026-12-04
+> cdevtest potion minecraft:awkward fungidelight:truffle
+expect potion=minecraft:awkward ingredient=fungidelight:truffle .*output="?minecraft:potion fungidelight:burrowing"?( |$)
+> cdevtest potion fungidelight:burrowing minecraft:redstone
+expect potion=fungidelight:burrowing ingredient=minecraft:redstone .*output="?minecraft:potion fungidelight:long_burrowing"?( |$)
+> cdevtest potion fungidelight:burrowing minecraft:glowstone_dust
+expect potion=fungidelight:burrowing ingredient=minecraft:glowstone_dust .*output="?minecraft:potion fungidelight:strong_burrowing"?( |$)
+shell grep -hoE "Automatic Brewing: rebuilt [0-9]+ recipes|IE Mixer: \+[0-9]+ [a-z/ ]+recipes" logs/kubejs/startup.log logs/kubejs/server.log logs/latest.log | sort -u | head -5
+look the shell lines: `Automatic Brewing: rebuilt N recipes` with N > 0 and the IE Mixer generator line; the physical Create mixer and IE Mixer bakes of Burrowing by hand (or on a later row with a basin fixture)
+reject \[cdevtest\] .*(done=0|error=)
+
+## CQ-PO-01 | JEI potion pages: Automatic Brewing with pack potions and no duplicates, dragon's breath fluid, IE potion pages, fluid tooltips, fluid list, bundles; JEED Burrowing (PO-08, PO-09, PO-11, PO-19, PO-20, PO-21, PO-23, PO-27 JEED half)
+@group client
+@commands JEI: uses of an iron block and of the dragon's breath fluid (Automatic Brewing), recipes of a long lava vision potion; categories Automated Potion Mixing, Lingerification, Bottling Machine, IE Mixer, IE Refinery; hover their fluid slots; search `Potion of` and `@create`; Spout and Item Drain pages of a potion bundle; JEED search Burrowing and Weak Stomach
+@pass PO-21: `jei_search "Potion of"` lists `create:potion` stacks and no `flowing_` id; LOOK PO-08: awkward + iron block -> Resistance on the Automatic Brewing page; PO-09: one recipe per bottle type for long lava vision; PO-11: splash Swiftness + dragon's breath fluid -> lingering on Automatic Brewing (heated); PO-19: "Automated Potion Mixing" with the IE Mixer as catalyst, "Lingerification" with the Refinery, no potion recipes on IE's own Mixer and Refinery pages; PO-20: fluid slot tooltips name the potion and its effect ("Resistance (3:00)"); PO-23: no Spout recipe filling a potion bundle, the Item Drain page shows 750 mB for a full bundle; PO-27: JEED shows the Burrowing and Weak Stomach descriptions; the in-world mixer brews of PO-08 and PO-11 by hand
+@fails pack potions missing on Automatic Brewing: the rebuild in Creative Brewing's potions.js (log `Automatic Brewing: rebuilt`); duplicates: the dedup in Creative Brewing `fluidbrewing/`; IE pages: `PotionRecipeGeneratorsMixin` and the Lingerification category; fluid tooltips: the JEI fluid tooltip (Creative Brewing / Common) for `create:potion`
+@jars creativebrewing creativecommon creativedelight
+@sources feature_writeup/potions.md
+@from feature_writeup/potions.md PO-08 PO-09 PO-11 PO-19 PO-20 PO-21 PO-23 PO-27
+@reviewed 2026-12-04
+do {"macro": "clean_shot"}
+do {"wait": "jei"}
+do {"jei_search": "Potion of", "expect": "n [1-9]\\d* ", "reject": "flowing_"}
+shot po21_potion_list
+do {"jei_search": "@create potion"}
+shot po21_create_potion_list
+do {"jei_search": "dragon"}
+shot po21_dragon_breath_fluid
+do {"jei_search": ""}
+do {"screen": "jei_uses:minecraft:iron_block"}
+shot po08_iron_block_uses
+do {"screen": "jei_recipes:minecraft:potion{Potion:\"alexsmobs:long_lava_vision\"}"}
+shot po09_long_lava_vision
+do {"screen": "jei_uses:minecraft:dragon_breath"}
+shot po11_dragon_breath_uses
+do {"screen": "jei_category:creativebrewing:automated_potion_mixing"}
+shot po19_automated_potion_mixing
+do {"hover": {"anchor": "gui", "x": 30, "y": 20}}
+shot po20_mixing_fluid_tooltip
+do {"screen": "jei_category:creativebrewing:lingerification"}
+shot po19_lingerification
+do {"hover": {"anchor": "gui", "x": 30, "y": 20}}
+shot po20_lingerification_fluid_tooltip
+do {"screen": "jei_category:immersiveengineering:mixer"}
+shot po19_ie_mixer
+do {"screen": "jei_category:immersiveengineering:refinery"}
+shot po19_ie_refinery
+do {"screen": "jei_category:immersiveengineering:bottling_machine"}
+do {"hover": {"anchor": "gui", "x": 30, "y": 20}}
+shot po20_bottling_fluid_tooltip
+do {"screen": "jei_uses:potionbundles:potion_bundle"}
+shot po23_bundle_uses
+do {"screen": "jei_category:create:spout_filling"}
+shot po23_spout
+do {"screen": "jei_category:create:draining"}
+shot po23_item_drain
+do {"screen": "close"}
+do {"jei_search": "Burrowing"}
+shot po27_jeed_burrowing_search
+do {"screen": "jei_recipes:fungidelight:burrowing"}
+shot po27_jeed_burrowing
+do {"screen": "close"}
+do {"jei_search": "Weak Stomach"}
+shot po27_jeed_weak_stomach
+do {"jei_search": ""}
+look PO-08, PO-09, PO-11, PO-19, PO-20, PO-23, PO-27 as in the pass; a category uid that JEI rejects (step fail) is a batch fault: read the uid from the JEI page title and fix the row
+do {"macro": "clean_shot_end"}

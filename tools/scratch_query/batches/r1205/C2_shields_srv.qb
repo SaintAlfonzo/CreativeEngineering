@@ -1,0 +1,113 @@
+# Row writer C2 (plan_serious_fixes.md step R, 2026-12-04): shield tests listed as client that a server checks.
+# Map: perf/runs/r1205w/C2_map.csv. One group A boot; each row has its own area and bots.
+
+@@section 1
+@@title SQ-SH shields on a server: live durability, a shield breaking, barbed pane ticks ([shields.md](../../../../feature_writeup/shields.md) 7)
+@@date 2026-12-04
+@@reviewed 2026-12-04
+@@jars creativeequipment
+@@sources feature_writeup/shields.md
+@@code development/creativeEquipment/src/main/java/com/SaintAlfonzo/creativeequipment/shield config/creativeequipment-common.toml
+@@prep difficulty=normal
+@@prep toml loadingprotection-common.toml '"Loading Protection Configuration"' protectionDuration 1
+@@table
+
+## SQ-SH-07 | `[shields.copper] durability` changed while the server runs: the copper shield's max durability follows without a restart (SH-20)
+@group A
+@commands `/cdevtest item creativeequipment:copper_shield`; set `[shields.copper] durability = 50` in the toml (own config watcher); read again; put the old value back and read again
+@pass max_damage 242 (or the config's value) first, 50 after the edit, the old value after the restore; no restart. The config screen half (client) uses the same `ShieldConfig.durability`; it is a hand check
+@fails max_damage unchanged: `ShieldConfig.durability` cached at load, or the own config watcher (`OwnConfigWatcher`) does not reload creativeequipment-common.toml (OwnConfigLogic.OWN_MOD_IDS)
+@from SH-20
+pace 0.3
+> cdevtest item creativeequipment:copper_shield
+capture SHD verb=item item=creativeequipment:copper_shield .*max_damage=(\d+)
+shell python3 "$INST/tools/scratch_query/qrun.py" toml config/creativeequipment-common.toml shields.copper durability 50
+sleep 4
+> cdevtest item creativeequipment:copper_shield
+expect verb=item item=creativeequipment:copper_shield .*max_damage=50
+shell python3 "$INST/tools/scratch_query/qrun.py" toml config/creativeequipment-common.toml shields.copper durability {SHD}
+sleep 4
+> cdevtest item creativeequipment:copper_shield
+look the third max_damage equals the first (restored); the cfgedit lint warning is the point of SH-20 (own config watcher reloads a running game)
+reject (\[cdevtest\] .*(done=0|error=)|Unknown (item|block|block type|entity)|Incorrect argument for command|Unknown or incomplete command)
+
+## SQ-SH-08 | A worn-out raised shield breaks on a block: slot emptied, shield lowered (SH-23)
+@group A
+@commands bot raises an iron shield with Damage 335 of 336; a second bot hits it from the front with a wooden sword
+@pass after the hit the blocker's off hand is empty and `using=no`. The break sound is a hand check
+@fails off hand still holds a shield: the shield's `hurtAndBreak` replaced by the tier wear code without the break callback (shield/ ShieldDamage path)
+@from SH-23
+pace 0.3
+> gamerule naturalRegeneration false
+> gamerule doMobSpawning false
+> gamerule doDaylightCycle false
+> time set noon
+> forceload add 8000 8000 8031 8031
+sleep 1
+> pbot spawn shba 8006.5 -60 8010.5 minecraft:overworld survival
+> pbot spawn shbb 8006.5 -60 8012.5 minecraft:overworld survival
+sleep 5
+> clear shba
+> effect clear shba
+> pbot vulnerable shba on
+> pbot pickup shba off
+> clear shbb
+> effect clear shbb
+> pbot vulnerable shbb on
+> pbot pickup shbb off
+> tp shba 8006.5 -60 8010.5 0 0
+> tp shbb 8006.5 -60 8012.5 180 0
+> pbot inv shba set 40 minecraft:shield{Damage:335} 1
+> pbot inv shbb set 0 minecraft:wooden_sword 1
+> pbot inv shbb select 0
+> pbot useitem shba off 400
+sleep 1
+> cdevtest player shba
+expect name=shba .*using=minecraft:shield
+> pbot attack shbb shba
+sleep 1
+> cdevtest player shba
+expect name=shba .*using=no .*off=empty
+> pbot remove shba
+> pbot remove shbb
+reject (\[cdevtest\] .*(done=0|error=)|Unknown (item|block|block type|entity)|Incorrect argument for command|Unknown or incomplete command|That position is not loaded|No player was found)
+
+## SQ-SH-09 | Barbed pane ticks: diamond raised takes no damage, gold does (SH-40)
+@group A
+@commands two bots stand inside Dustrial Decor barbed iron bars, one with a raised diamond shield, one with gold; 5 s
+@pass diamond bot health 20, gold bot below 20. The shield sound per tick is a hand check
+@fails gold blocks it: barbed pane damage not in `contact_tick` (`creativecommon` damage tags, `barb` row of 3.x); diamond hurt: `blocksContactTicks` gate (ShieldTickGate)
+@from SH-40
+pace 0.3
+> gamerule naturalRegeneration false
+> gamerule doMobSpawning false
+> gamerule doDaylightCycle false
+> time set noon
+> forceload add 8032 8000 8063 8031
+sleep 1
+> setblock 8040 -60 8010 dustrial_decor:barbed_iron_bars
+> setblock 8046 -60 8010 dustrial_decor:barbed_iron_bars
+> pbot spawn shda 8040.5 -60 8006.5 minecraft:overworld survival
+> pbot spawn shdb 8046.5 -60 8006.5 minecraft:overworld survival
+sleep 5
+> clear shda
+> effect clear shda
+> pbot vulnerable shda on
+> clear shdb
+> effect clear shdb
+> pbot vulnerable shdb on
+> pbot inv shda set 40 creativeequipment:diamond_shield 1
+> pbot inv shdb set 40 creativeequipment:gold_shield 1
+> pbot useitem shda off 900
+> pbot useitem shdb off 900
+sleep 1
+> tp shda 8040.5 -60 8010.5 0 0
+> tp shdb 8046.5 -60 8010.5 0 0
+sleep 5
+> cdevtest player shda
+> cdevtest player shdb
+expect name=shda .*health=20 max
+expect name=shdb .*health=(1\d|\d)(\.\d+)? max
+> pbot remove shda
+> pbot remove shdb
+reject (\[cdevtest\] .*(done=0|error=)|Unknown (item|block|block type|entity)|Incorrect argument for command|Unknown or incomplete command|That position is not loaded|No player was found)

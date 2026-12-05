@@ -1,0 +1,178 @@
+# Scratch run r1205, row writer S1 (2026-12-04): item physics tests without rows (item_physics.md). Each row builds a
+# 3 deep water pool, a lava pool, a fire on netherrack and a lit campfire and drops summoned item entities into them
+# (ItemPhysic plus the #creativecompat:physics tags). Group A superflat. perf/runs/r1205w/S1_map.csv maps tests.
+
+@@section 1
+@@title S1 item physics (r1205)
+@@date 2026-12-04
+@@reviewed 2026-12-04
+@@jars creativecompat
+@@sources feature_writeup/item_physics.md
+@@code development/creativeCompat/src/main/java/com/SaintAlfonzo/creativecompat/itemphysic kubejs/data/creativecompat/tags/items/physics kubejs/data/creativecompat/kubejs
+
+## SQ-IP-22 | Item physics: a spawn egg (technical family) sinks in water and burns in fire and lava
+@group A
+@commands zombie spawn eggs summoned over the water, the lava and the fire
+@pass IP-01: the water egg rests at the pool bottom; the lava and fire eggs are gone after 8 s
+@fails technical family missing from the default (sink, burn) or ItemPhysic burn rules
+@reviewed 2026-12-04
+@from IP-01
+pace 0.3
+> forceload add 11638 10998 11660 11004
+sleep 2
+> fill 11639 -64 10999 11658 -58 11003 minecraft:stone
+> fill 11640 -63 11000 11657 -58 11002 minecraft:air
+> fill 11640 -63 11000 11642 -61 11002 minecraft:water
+> fill 11646 -63 11000 11648 -61 11002 minecraft:lava
+> setblock 11653 -63 11001 minecraft:netherrack
+> setblock 11653 -62 11001 minecraft:fire
+> setblock 11656 -63 11001 minecraft:campfire[lit=true]
+sleep 1
+> summon minecraft:item 11641.5 -60 11001.5 {Tags:["ip1w"],PickupDelay:32767,Item:{id:"minecraft:zombie_spawn_egg",Count:1b}}
+> summon minecraft:item 11647.5 -60 11001.5 {Tags:["ip1l"],PickupDelay:32767,Item:{id:"minecraft:zombie_spawn_egg",Count:1b}}
+> summon minecraft:item 11653.5 -61.9 11001.5 {Tags:["ip1f"],PickupDelay:32767,Item:{id:"minecraft:zombie_spawn_egg",Count:1b}}
+sleep 8
+> execute if entity @e[tag=ip1w,x=11640,y=-64,z=11000,dx=2,dy=1.6,dz=2] run say S1IP IP01SANK
+expect \] S1IP IP01SANK$
+> execute if entity @e[tag=ip1l] run say S1IP IP01LAVA
+reject \] S1IP IP01LAVA$
+> execute if entity @e[tag=ip1f] run say S1IP IP01FIRE
+reject \] S1IP IP01FIRE$
+> kill @e[type=minecraft:item,x=11639,y=-64,z=10999,dx=20,dy=8,dz=4]
+
+## SQ-IP-23 | Item physics: fireproof iron survives a campfire, not lava; netherrack, diamond and netherite survive lava
+@group A
+@commands an iron block item on a lit campfire and one in lava; netherrack, a diamond and a netherite ingot in lava
+@pass IP-04: the campfire iron block is still there after 10 s, the lava one is gone; IP-05: the three lava items are still there
+@fails the fireproof and lavaproof physics tags (metal family fireproof, lavaproof family)
+@reviewed 2026-12-04
+@from IP-04 IP-05
+pace 0.3
+> forceload add 11638 11006 11660 11012
+sleep 2
+> fill 11639 -64 11007 11658 -58 11011 minecraft:stone
+> fill 11640 -63 11008 11657 -58 11010 minecraft:air
+> fill 11640 -63 11008 11642 -61 11010 minecraft:water
+> fill 11646 -63 11008 11648 -61 11010 minecraft:lava
+> setblock 11653 -63 11009 minecraft:netherrack
+> setblock 11653 -62 11009 minecraft:fire
+> setblock 11656 -63 11009 minecraft:campfire[lit=true]
+sleep 1
+> summon minecraft:item 11656.5 -62 11009.5 {Tags:["ip4c"],PickupDelay:32767,Item:{id:"minecraft:iron_block",Count:1b}}
+> summon minecraft:item 11647.5 -60 11009.5 {Tags:["ip4l"],PickupDelay:32767,Item:{id:"minecraft:iron_block",Count:1b}}
+> summon minecraft:item 11646.5 -60 11008.5 {Tags:["ip5n"],PickupDelay:32767,Item:{id:"minecraft:netherrack",Count:1b}}
+> summon minecraft:item 11647.5 -60 11010.5 {Tags:["ip5d"],PickupDelay:32767,Item:{id:"minecraft:diamond",Count:1b}}
+> summon minecraft:item 11648.5 -60 11009.5 {Tags:["ip5i"],PickupDelay:32767,Item:{id:"minecraft:netherite_ingot",Count:1b}}
+sleep 10
+> execute if entity @e[tag=ip4c] run say S1IP IP04CAMPFIRE
+expect \] S1IP IP04CAMPFIRE$
+> execute if entity @e[tag=ip4l] run say S1IP IP04LAVA
+reject \] S1IP IP04LAVA$
+> execute if entity @e[tag=ip5n] run say S1IP IP05NETHERRACK
+expect \] S1IP IP05NETHERRACK$
+> execute if entity @e[tag=ip5d] run say S1IP IP05DIAMOND
+expect \] S1IP IP05DIAMOND$
+> execute if entity @e[tag=ip5i] run say S1IP IP05NETHERITE
+expect \] S1IP IP05NETHERITE$
+> kill @e[type=minecraft:item,x=11639,y=-64,z=11007,dx=20,dy=8,dz=4]
+
+## SQ-IP-24 | Item physics: an item in both floats and sinks sinks
+@group A
+@commands a datapack tag adds oak planks to `#creativecompat:physics/sinks` (they are in floats), `/reload`, planks dropped in water; the tag file removed and `/reload`
+@pass IP-03: `cdevtest tagsof` lists both tags; the planks rest at the pool bottom
+@fails the sinks-beats-floats order in the Compat ItemPhysic mixin
+@reviewed 2026-12-04
+@from IP-03
+pace 0.3
+> forceload add 11638 11014 11660 11020
+sleep 2
+> fill 11639 -64 11015 11658 -58 11019 minecraft:stone
+> fill 11640 -63 11016 11657 -58 11018 minecraft:air
+> fill 11640 -63 11016 11642 -61 11018 minecraft:water
+> fill 11646 -63 11016 11648 -61 11018 minecraft:lava
+> setblock 11653 -63 11017 minecraft:netherrack
+> setblock 11653 -62 11017 minecraft:fire
+> setblock 11656 -63 11017 minecraft:campfire[lit=true]
+sleep 1
+shell mkdir -p kubejs/data/creativecompat/tags/items/physics && printf '%s\n' '{"replace": false, "values": ["minecraft:oak_planks"]}' > kubejs/data/creativecompat/tags/items/physics/sinks.json
+> reload
+sleep 20
+> cdevtest tagsof minecraft:oak_planks
+expect verb=tagsof id=minecraft:oak_planks .*creativecompat:physics/floats
+expect verb=tagsof id=minecraft:oak_planks .*creativecompat:physics/sinks
+> summon minecraft:item 11641.5 -60 11017.5 {Tags:["ip3"],PickupDelay:32767,Item:{id:"minecraft:oak_planks",Count:1b}}
+sleep 8
+> execute if entity @e[tag=ip3,x=11640,y=-64,z=11016,dx=2,dy=1.6,dz=2] run say S1IP IP03SANK
+expect \] S1IP IP03SANK$
+shell rm -f kubejs/data/creativecompat/tags/items/physics/sinks.json
+> reload
+sleep 20
+> kill @e[type=minecraft:item,x=11639,y=-64,z=11015,dx=20,dy=8,dz=4]
+
+## SQ-IP-25 | Item physics: dropping oak planks from the wood family on /reload makes them sink
+@group A
+@commands the scratch copy of `physics/family/wood.json` without oak planks, `/reload`, planks dropped in water; file restored and `/reload`
+@pass IP-12: `tagsof` no longer lists physics/floats for oak planks; the planks rest at the pool bottom
+@fails the KubeJS physics tag fill not reading the family tags on /reload
+@reviewed 2026-12-04
+@from IP-12
+pace 0.3
+> forceload add 11638 11022 11660 11028
+sleep 2
+> fill 11639 -64 11023 11658 -58 11027 minecraft:stone
+> fill 11640 -63 11024 11657 -58 11026 minecraft:air
+> fill 11640 -63 11024 11642 -61 11026 minecraft:water
+> fill 11646 -63 11024 11648 -61 11026 minecraft:lava
+> setblock 11653 -63 11025 minecraft:netherrack
+> setblock 11653 -62 11025 minecraft:fire
+> setblock 11656 -63 11025 minecraft:campfire[lit=true]
+sleep 1
+shell cp kubejs/data/creativecompat/tags/items/physics/family/wood.json s1_ip12_wood.bak && python3 -I -c "import json; p='kubejs/data/creativecompat/tags/items/physics/family/wood.json'; d=json.load(open(p)); d['values']=[v for v in d['values'] if v!='minecraft:oak_planks']; json.dump(d,open(p,'w'))"
+> reload
+sleep 20
+> cdevtest tagsof minecraft:oak_planks
+reject verb=tagsof id=minecraft:oak_planks .*creativecompat:physics/floats
+> summon minecraft:item 11641.5 -60 11025.5 {Tags:["ip12"],PickupDelay:32767,Item:{id:"minecraft:oak_planks",Count:1b}}
+sleep 8
+> execute if entity @e[tag=ip12,x=11640,y=-64,z=11024,dx=2,dy=1.6,dz=2] run say S1IP IP12SANK
+expect \] S1IP IP12SANK$
+shell mv s1_ip12_wood.bak kubejs/data/creativecompat/tags/items/physics/family/wood.json
+> reload
+sleep 20
+> kill @e[type=minecraft:item,x=11639,y=-64,z=11023,dx=20,dy=8,dz=4]
+
+## SQ-IP-26 | Item physics: burning TNT items hurt a player on Peaceful
+@group A
+@commands `difficulty peaceful`; a vulnerable bot 2 blocks from the lava; a TNT item dropped into the lava
+@pass IP-11: the bot's health is below 20 after the blast
+@fails the item explosion scaling (vanilla Peaceful explosions do no player damage; the pack's item blast should)
+@reviewed 2026-12-04
+@from IP-11
+pace 0.3
+> forceload add 11638 11030 11660 11036
+sleep 2
+> fill 11639 -64 11031 11658 -58 11035 minecraft:stone
+> fill 11640 -63 11032 11657 -58 11034 minecraft:air
+> fill 11640 -63 11032 11642 -61 11034 minecraft:water
+> fill 11646 -63 11032 11648 -61 11034 minecraft:lava
+> setblock 11653 -63 11033 minecraft:netherrack
+> setblock 11653 -62 11033 minecraft:fire
+> setblock 11656 -63 11033 minecraft:campfire[lit=true]
+sleep 1
+> difficulty peaceful
+> gamerule naturalRegeneration false
+> pbot spawn ip11 11650.5 -60 11033.5 minecraft:overworld survival
+sleep 5
+> clear ip11
+> effect clear ip11
+> pbot vulnerable ip11 on
+> pbot pickup ip11 off
+> summon minecraft:item 11648.5 -60 11033.5 {Tags:["ip11"],PickupDelay:32767,Item:{id:"minecraft:tnt",Count:1b}}
+sleep 8
+> cdevtest player ip11
+expect verb=player name=ip11 .*health=(1\d|[0-9])(\.\d+)? max=
+> difficulty normal
+> gamerule naturalRegeneration true
+> pbot remove ip11
+> kill @e[type=minecraft:item,x=11639,y=-64,z=11031,dx=20,dy=8,dz=4]
+reject (\[cdevtest\] .*(done=0|error=)|Unknown or incomplete command|Incorrect argument for command)

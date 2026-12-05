@@ -1,0 +1,171 @@
+# Scratch run r1205w row writer C2 (fork F2, 2026-12-04): never-run tests of the Exposure backport and its nested
+# Expanded and Polaroid members (exposure.md EX). Not run. Section 1 server (loot rolls), section 2 client (void capture
+# world, cell x 22352, z 22000). Rows that need a developed photograph, a death, a relog or a server restart are drafts:
+# no command makes a real exposure in this backport that a row could rely on (`/exposure expose` exists, its id hand-off
+# to a photograph item is unverified). Map: perf/runs/r1205w/C2_map.csv.
+
+@@section 1
+@@title C2 Exposure loot, server (r1205w)
+@@date 2026-12-04
+@@reviewed 2026-12-04
+@@jars creativecommon creativedevtools
+@@sources feature_writeup/exposure.md
+@@code development/exposureBackport
+
+## SQ-EX-02 | Village plains house and shipwreck map chests carry aged photographs
+@group A
+@commands `cdevtest lootroll minecraft:chests/village/village_plains_house 60`; same for `minecraft:chests/shipwreck_map`
+@pass EX-24 (server half): both roll sums include `exposure:aged_photograph`; the shipwreck sum also has chromatic or B&W film; the images are CQ-EX-01's shot
+@fails no photographs: the `exposure` global loot modifiers (`data/exposure/loot_modifiers/village_plains_house.json`, `shipwreck_map.json`) not listed in `forge:loot_modifiers/global_loot_modifiers`, or a pack loot filter strips them
+@from EX-24
+> cdevtest lootroll minecraft:chests/village/village_plains_house 60
+> cdevtest lootroll minecraft:chests/shipwreck_map 60
+waitlog \[cdevtest\] verb=lootroll done= 30
+expect verb=lootroll table=minecraft:chests/village/village_plains_house .*items=\S*exposure:aged_photograph
+expect verb=lootroll table=minecraft:chests/shipwreck_map .*items=\S*exposure:aged_photograph
+reject \[cdevtest\] .*(done=0|error=)
+
+@@section 2
+@@title C2 Exposure JEI, film, filters, instant camera, frames, client (r1205w)
+@@date 2026-12-04
+@@reviewed 2026-12-04
+@@jars creativecommon creativedevtools
+@@sources feature_writeup/exposure.md
+@@code development/exposureBackport configs_edited/root_config/jei/recipe-category-sort-order.ini
+
+## CQ-EX-01 | Aged photographs from chest loot show their images in hand and in the tooltip
+@group client
+@commands `loot give @s loot minecraft:chests/shipwreck_map` until an aged photograph is in the inventory (up to 10 rolls); hold it in the main hand (first person, shot); tooltip stage shot; same for village plains house
+@pass EX-24 (client half): the held aged photograph draws an image (not blank, not purple-black)
+@fails blank photograph: the aged photograph's texture id (loot NBT) points at an image missing from the jar's `assets/exposure/textures/exposure/...`
+@from EX-24
+do {"macro": "clean_shot"}
+> forceload add 22352 22000 22367 22015
+> fill 22352 100 22000 22367 100 22015 minecraft:stone
+> fill 22352 101 22000 22367 105 22015 minecraft:air
+do {"look": {"from": "22358 102.62 22004", "yaw": 0, "pitch": 20}}
+do {"fly": false}
+> clear @s
+> loot give @s loot minecraft:chests/shipwreck_map
+> loot give @s loot minecraft:chests/shipwreck_map
+> loot give @s loot minecraft:chests/village/village_plains_house
+> loot give @s loot minecraft:chests/village/village_plains_house
+> execute if entity @s[nbt={Inventory:[{id:"exposure:aged_photograph"}]}] run say EX24 photograph in inventory
+do [{"slot_item": 0}, {"slot_item": 1}, {"slot_item": 2}, {"slot_item": 3}, {"slot_item": 4}, {"slot_item": 5}, {"slot_item": 6}, {"slot_item": 7}, {"slot_item": 8}]
+do {"screen": "inventory"}
+shot inventory_after_loot
+do {"screen": "close"}
+expect EX24 photograph in inventory
+look inventory_after_loot holds at least one aged photograph; the slot_item READ lines name its hotbar slot (select that slot by hand if it is not slot 0)
+do {"slot": 0}
+do {"held": true}
+shot held_photograph
+look held_photograph shows an image in the first-person hand view (the held READ line names the item in hand)
+> clear @s
+do {"macro": "clean_shot_end"}
+
+## CQ-EX-02 | JEI: Photograph Printing (Lightroom), Photograph Stacking, developing recipes incl. Create, Expanded recipes
+@group client
+@commands JEI uses of the Lightroom, recipes of a photograph, stacked photographs, developed color film, developed B&W film, an Expanded film (hicap color) and a filter; shots
+@pass EX-23: Photograph Printing with the Lightroom as catalyst, Photograph Stacking, developing recipes for color and B&W film including Create ones (fan / spout / mixing); EX-48: the Expanded films and filters have recipes and the 8 Create developing recipes show
+@fails no category: the backport's JEI plugin not registered (latest.log `JEI` plugin list); Create developing missing: the Create compat recipes under `data/exposure/recipes/create` gated by a mod-loaded condition
+@from EX-23 EX-48
+do {"macro": "clean_shot"}
+do {"wait": "jei"}
+do {"screen": "jei_uses:exposure:lightroom"}
+do {"screen_info": true}
+shot jei_lightroom_uses
+do {"screen": "jei_recipes:exposure:photograph"}
+shot jei_photograph
+do {"screen": "jei_recipes:exposure:stacked_photographs"}
+shot jei_stacked
+do {"screen": "jei_recipes:exposure:developed_color_film"}
+shot jei_dev_color
+do {"screen": "jei_recipes:exposure:developed_black_and_white_film"}
+shot jei_dev_bw
+do {"screen": "jei_recipes:exposure_expanded:hicap_color_film"}
+shot jei_hicap_color
+do {"screen": "jei_recipes:exposure_expanded:sobel_filter"}
+shot jei_sobel_filter
+do {"screen": "close"}
+do {"jei_search": "@exposure_expanded", "expect": "n [1-9]"}
+look EX-23: jei_lightroom_uses shows Photograph Printing with the Lightroom catalyst; jei_stacked shows Photograph Stacking; jei_dev_color and jei_dev_bw list the developing recipes with Create pages (count the Create ones: 8 in all with the Expanded films, EX-48); jei_hicap_color and jei_sobel_filter have crafting recipes
+do {"macro": "clean_shot_end"}
+
+## CQ-EX-03 | Hicap film counts 32 frames; Expanded filters show tooltips and fit the filter slot
+@group client
+@commands tooltip_text of hicap color and B&W film; shift tooltips of the 16 Expanded filters; a camera with hicap film and a filter attached: viewfinder up (use), shot
+@pass EX-43: the hicap film tooltip (or the viewfinder counter) shows 32 frames; EX-41: each filter has a shift tooltip line; with the filter in the camera the viewfinder is tinted / distorted (shot); the flip filter's sky upside down is a known fail (exposure.md note)
+@fails 16 frames: the Expanded film's frame count property; no tooltip: the member's lang
+@from EX-41 EX-43
+do {"macro": "clean_shot"}
+do {"tooltip_text": "exposure_expanded:hicap_color_film"}
+do {"tooltip_text": "exposure_expanded:hicap_black_and_white_film"}
+do {"tooltip_text": "exposure_expanded:sobel_filter", "shift": true, "expect": "^tooltip_text \\S+ 1: "}
+do {"tooltip_text": "exposure_expanded:pencil_filter", "shift": true, "expect": "^tooltip_text \\S+ 1: "}
+do {"tooltip_text": "exposure_expanded:bits_filter", "shift": true, "expect": "^tooltip_text \\S+ 1: "}
+do {"tooltip_text": "exposure_expanded:blur_filter", "shift": true, "expect": "^tooltip_text \\S+ 1: "}
+do {"tooltip_text": "exposure_expanded:flip_filter", "shift": true, "expect": "^tooltip_text \\S+ 1: "}
+do {"tooltip_text": "exposure_expanded:ntsc_filter", "shift": true, "expect": "^tooltip_text \\S+ 1: "}
+do {"tooltip_text": "exposure_expanded:art_filter", "shift": true}
+do {"tooltip_text": "exposure_expanded:wobble_filter", "shift": true}
+do {"tooltip": "exposure_expanded:sobel_filter", "shift": true}
+shot sobel_filter_tooltip
+> forceload add 22384 22000 22399 22015
+> fill 22384 100 22000 22399 100 22015 minecraft:grass_block
+> fill 22384 101 22000 22399 105 22015 minecraft:air
+> setblock 22390 101 22008 minecraft:oak_log
+do {"look": {"from": "22390 102.62 22003", "at": "22390 101.5 22008"}}
+do {"fly": false}
+> item replace entity @s weapon.mainhand with exposure:camera
+> item replace entity @s hotbar.1 with exposure_expanded:hicap_color_film
+> item replace entity @s hotbar.2 with exposure_expanded:sobel_filter
+do {"slot": 0}
+look the film and the filter go into the camera through its attachments screen (sneak + use opens it in Exposure 1.19; drag hotbar 1 to the film slot and hotbar 2 to the filter slot by hand if the driver cannot): then raise the viewfinder (use) and take the next shot
+do {"use": "item"}
+do {"wait": 20}
+shot viewfinder_hicap_sobel
+look EX-43: the hicap tooltip_text READ lines or the viewfinder counter read 32 frames; EX-41: every filter's shift tooltip has a line 1; viewfinder_hicap_sobel shows the Sobel edge look and the 0/32 counter (only when the attachments were loaded)
+> clear @s
+> fill 22384 100 22000 22399 105 22015 minecraft:air
+do {"macro": "clean_shot_end"}
+
+## CQ-EX-04 | Glass Photograph Frame shows a photo; sizes and Glow Ink Sac as the plain frame
+@group client
+@commands place a Glass Photograph Frame on a wall with 3x3 space and in a 1-block gap, insert a photograph, Glow Ink Sac; shot
+@pass EX-15: the photo shows in the glass frame; 3x3 on the open wall, 1x1 in the gap; the Glow Ink Sac makes it glow
+@fails frame empty: the glass frame entity renderer; size: the frame's placement size check
+@from EX-15
+@draft needs a photograph with a real exposure and entity right-clicks (the capture driver's use targets blocks and items only); hand check
+
+## CQ-EX-05 | Camera on a stand: Use looks through it; control stops past 100 blocks
+@group client
+@commands place a camera stand, put a loaded camera on it, Use; walk 100 blocks away
+@pass EX-18: Use switches the view to the stand's camera; past 100 blocks the control ends
+@fails `CameraStand` control distance
+@from EX-18
+@draft the stand takes the camera by an entity or block-entity click and the view switch is a client camera entity: write the steps after one hand run shows the clicks the driver can make
+
+## CQ-EX-06 | Photos and the film in cameras survive a server restart and relog
+@group client
+@commands dedicated server and client (`qrun.py pair`): take photos, leave a camera with exposed film, restart the server, relog
+@pass EX-21: the photographs still show their images, the camera's film keeps its frames
+@fails exposure data saved under the world's `exposures/` folder not reloaded
+@from EX-21
+@draft needs a server restart under a connected client (qrun pair) and real exposures; write with CQ-EX-04's photograph steps
+
+## CQ-EX-07 | Viewfinder never eats inventory clicks after death, dimension change, relog, or with E
+@group client
+@commands raise the viewfinder; die and respawn; change dimension; relog; each with the camera in hand, open the inventory and a chest and click items; then with the viewfinder up press E and click items
+@pass EX-25: every click moves items, no shutter sound, no shot taken
+@fails the viewfinder state not cleared on respawn / dimension change / logout (the `-04` fix)
+@from EX-25
+@draft death and relog steps need the respawn macro (r1124w7/respawn.qb) and a reconnect, which the channel cannot do mid-batch; write after the respawn macro is checked on this client
+
+## CQ-EX-08 | Instant camera: 12 slides, a shot gives a print and 11 left; print stacking and a full inventory
+@group client
+@commands craft the instant camera, load 12 instant color slides, shoot; shoot with a photo in the inventory, with a stack, with a full inventory
+@pass EX-30: the print appears in the inventory, the count drops to 11; EX-31: prints stack, a print goes on top of a stack, a full inventory drops the print
+@fails Polaroid member's slide handling
+@from EX-30 EX-31
+@draft how slides are loaded (an attachment screen or a click in the inventory) is not in exposure.md; read the Polaroid member's InstantCameraItem first

@@ -1,0 +1,297 @@
+# Scratch run r1205, row writer S1 (2026-12-04): shield tests without rows (shields.md). Damage is read as the
+# health a raised-shield bot keeps against an unshielded control bot hit by the same source at the same moment
+# (model: SQ-W3G-07 in r1204 w3_play.qb). Group A superflat. perf/runs/r1205w/S1_map.csv maps tests.
+
+@@section 1
+@@title S1 shields (r1205)
+@@date 2026-12-04
+@@reviewed 2026-12-04
+@@jars creativeequipment creativecommon creativedevtools
+@@sources feature_writeup/shields.md
+@@code development/creativeEquipment/src/main/java/com/SaintAlfonzo/creativeequipment development/creativeCommon/src/main/java/com/SaintAlfonzo/creativecommon/damage development/creativeCommon/src/main/resources/data/creativecommon/damage_tags
+@@prep difficulty=normal spawn-monsters=true
+@@prep toml loadingprotection-common.toml '"Loading Protection Configuration"' protectionDuration 1
+
+## SQ-SH-01 | Shields: an iron shield takes 40 % off an arrow from the front; a piercing bolt is never blocked
+@group A
+@commands arrows summoned flying at a bot with a raised iron shield and at an unshielded control; then piercing crossbow bolts (PierceLevel 1) the same way
+@pass SH-08: shielded loss / control loss 0.5 to 0.7 and no crash; SH-09: with the piercing bolt the ratio is 0.95 to 1.05
+@fails the projectile rule of [shields] (iron 40 %), the piercing exception, or the copper-arrow crash back
+@reviewed 2026-12-04
+@from SH-08 SH-09
+pace 0.3
+> gamerule naturalRegeneration false
+> gamerule doMobSpawning false
+> forceload add 11560 11000 11591 11031
+sleep 2
+> fill 11560 -61 11000 11591 -61 11031 minecraft:stone
+> pbot spawn sh8a 11564.5 -60 11010.5 minecraft:overworld survival
+> pbot spawn sh8c 11568.5 -60 11010.5 minecraft:overworld survival
+sleep 5
+> clear sh8a
+> effect clear sh8a
+> pbot vulnerable sh8a on
+> pbot pickup sh8a off
+> clear sh8c
+> effect clear sh8c
+> pbot vulnerable sh8c on
+> pbot pickup sh8c off
+> pbot inv sh8a set 40 minecraft:shield 1
+> tp sh8a 11564.5 -60 11010.5 180 0
+> tp sh8c 11572.5 -60 11010.5 180 0
+> pbot useitem sh8a off 600
+sleep 1
+pace 0
+> summon minecraft:arrow 11564.5 -59 11005.5 {Motion:[0.0d,0.0d,1.5d],damage:4.0d,pickup:0b}
+> summon minecraft:arrow 11572.5 -59 11005.5 {Motion:[0.0d,0.0d,1.5d],damage:4.0d,pickup:0b}
+pace 0.3
+sleep 2
+> cdevtest player sh8a
+> cdevtest player sh8c
+shell python3 -I -c "import re,sys; L=open('logs/latest.log',errors='replace').read(); h=lambda n: float(re.findall(r'verb=player name='+n+r' .*?health=([0-9.]+)', L)[-1]); s=20-h('sh8a'); c=20-h('sh8c'); r=s/c if c else -1; print('SH-08 loss', s, 'control', c, 'ratio', round(r,3)); sys.exit(0 if 0.5<=r<=0.7 else 1)"
+> effect give sh8a minecraft:instant_health 1 5
+> effect give sh8c minecraft:instant_health 1 5
+sleep 2
+> pbot useitem sh8a off 600
+sleep 1
+pace 0
+> summon minecraft:arrow 11564.5 -59 11005.5 {Motion:[0.0d,0.0d,1.5d],damage:4.0d,pickup:0b,PierceLevel:1b,ShotFromCrossbow:1b}
+> summon minecraft:arrow 11572.5 -59 11005.5 {Motion:[0.0d,0.0d,1.5d],damage:4.0d,pickup:0b,PierceLevel:1b,ShotFromCrossbow:1b}
+pace 0.3
+sleep 2
+> cdevtest player sh8a
+> cdevtest player sh8c
+shell python3 -I -c "import re,sys; L=open('logs/latest.log',errors='replace').read(); h=lambda n: float(re.findall(r'verb=player name='+n+r' .*?health=([0-9.]+)', L)[-1]); s=20-h('sh8a'); c=20-h('sh8c'); r=s/c if c else -1; print('SH-09 loss', s, 'control', c, 'ratio', round(r,3)); sys.exit(0 if 0.95<=r<=1.05 else 1)"
+> pbot remove sh8a
+> pbot remove sh8c
+reject (Exception|/ERROR\]).*(shield|Shield|arrow)
+reject (\[cdevtest\] .*(done=0|error=)|Unknown or incomplete command|Incorrect argument for command)
+
+## SQ-SH-02 | Shields: lightning in breakdown mode, copper halves it and iron none; a damage tag override drops lightning from copper
+@group A
+@commands a raised copper shield bot, a raised iron shield bot and a control, each with a lightning bolt beside it; then `electric.json` overridden without `lightningBolt`, `/reload`, the copper and control bolts again; override removed
+@pass SH-13: copper loss / control 0.4 to 0.6, iron 0.95 to 1.05; SH-29: after the override copper / control 0.95 to 1.05
+@fails the electric element of [shields] breakdown mode, or the damage tag loader not reading a datapack override on /reload
+@reviewed 2026-12-04
+@from SH-13 SH-29
+pace 0.3
+> gamerule naturalRegeneration false
+> gamerule doMobSpawning false
+> gamerule doFireTick false
+> forceload add 11560 11032 11607 11063
+sleep 2
+> fill 11560 -61 11032 11607 -61 11063 minecraft:stone
+> pbot spawn sh13a 11564.5 -60 11040.5 minecraft:overworld survival
+> pbot spawn sh13b 11568.5 -60 11040.5 minecraft:overworld survival
+> pbot spawn sh13c 11572.5 -60 11040.5 minecraft:overworld survival
+sleep 5
+> clear sh13a
+> effect clear sh13a
+> pbot vulnerable sh13a on
+> pbot pickup sh13a off
+> clear sh13b
+> effect clear sh13b
+> pbot vulnerable sh13b on
+> pbot pickup sh13b off
+> clear sh13c
+> effect clear sh13c
+> pbot vulnerable sh13c on
+> pbot pickup sh13c off
+> tp sh13a 11564.5 -60 11040.5
+> tp sh13b 11580.5 -60 11040.5
+> tp sh13c 11596.5 -60 11040.5
+> pbot inv sh13a set 40 creativeequipment:copper_shield 1
+> pbot inv sh13b set 40 minecraft:shield 1
+> pbot useitem sh13a off 600
+> pbot useitem sh13b off 600
+sleep 1
+pace 0
+> summon minecraft:lightning_bolt 11564.5 -60 11041.5
+> summon minecraft:lightning_bolt 11580.5 -60 11041.5
+> summon minecraft:lightning_bolt 11596.5 -60 11041.5
+pace 0.3
+sleep 2
+> cdevtest player sh13a
+> cdevtest player sh13b
+> cdevtest player sh13c
+shell python3 -I -c "import re,sys; L=open('logs/latest.log',errors='replace').read(); h=lambda n: float(re.findall(r'verb=player name='+n+r' .*?health=([0-9.]+)', L)[-1]); s=20-h('sh13a'); c=20-h('sh13c'); r=s/c if c else -1; print('SH-13 copper loss', s, 'control', c, 'ratio', round(r,3)); sys.exit(0 if 0.4<=r<=0.6 else 1)"
+shell python3 -I -c "import re,sys; L=open('logs/latest.log',errors='replace').read(); h=lambda n: float(re.findall(r'verb=player name='+n+r' .*?health=([0-9.]+)', L)[-1]); s=20-h('sh13b'); c=20-h('sh13c'); r=s/c if c else -1; print('SH-13 iron loss', s, 'control', c, 'ratio', round(r,3)); sys.exit(0 if 0.95<=r<=1.05 else 1)"
+> effect clear sh13a
+> effect clear sh13c
+> effect give sh13a minecraft:instant_health 1 5
+> effect give sh13c minecraft:instant_health 1 5
+shell mkdir -p kubejs/data/creativecommon/damage_tags && python3 -I -c "import json; v=['ieTesla','ieTeslaPrimary','ieWireShock','ieRazorShock','tesla_coil','securitycraft.electricity','securitycraft.taser','electrocution','live_wire_cutting','zap']; json.dump({'values': v}, open('kubejs/data/creativecommon/damage_tags/electric.json','w'))"
+> reload
+sleep 20
+> pbot useitem sh13a off 600
+sleep 1
+pace 0
+> summon minecraft:lightning_bolt 11564.5 -60 11041.5
+> summon minecraft:lightning_bolt 11596.5 -60 11041.5
+pace 0.3
+sleep 2
+> cdevtest player sh13a
+> cdevtest player sh13c
+shell python3 -I -c "import re,sys; L=open('logs/latest.log',errors='replace').read(); h=lambda n: float(re.findall(r'verb=player name='+n+r' .*?health=([0-9.]+)', L)[-1]); s=20-h('sh13a'); c=20-h('sh13c'); r=s/c if c else -1; print('SH-29 loss', s, 'control', c, 'ratio', round(r,3)); sys.exit(0 if 0.95<=r<=1.05 else 1)"
+shell rm -f kubejs/data/creativecommon/damage_tags/electric.json
+> reload
+sleep 20
+> pbot remove sh13a
+> pbot remove sh13b
+> pbot remove sh13c
+reject (\[cdevtest\] .*(done=0|error=)|Unknown or incomplete command|Incorrect argument for command)
+
+## SQ-SH-03 | Shields: tier repair in an anvil
+@group A
+@commands `/sa anvil` with a damaged diamond shield + diamond, a damaged dragon shield + dragon scale, and a damaged diamond shield + iron ingot
+@pass SH-22: the first two give a repaired shield of the same tier, the third gives nothing
+@fails the shields' repair items (isValidRepairItem)
+@reviewed 2026-12-04
+@from SH-22
+pace 0.5
+> forceload add 11560 11064 11591 11095
+sleep 2
+> pbot spawn sh22 11564.5 -60 11068.5 minecraft:overworld creative
+sleep 5
+> clear sh22
+> item replace entity sh22 weapon.mainhand with creativeequipment:diamond_shield{Damage:300}
+> item replace entity sh22 weapon.offhand with minecraft:diamond
+> sa anvil sh22
+waitlog \[sa\] anvil sh22 creativeequipment:diamond_shield \+ minecraft:diamond -> creativeequipment:diamond_shield 30
+> item replace entity sh22 weapon.mainhand with creativeequipment:dragon_shield{Damage:300}
+> item replace entity sh22 weapon.offhand with dragonloot:dragon_scale
+> sa anvil sh22
+waitlog \[sa\] anvil sh22 creativeequipment:dragon_shield \+ dragonloot:dragon_scale -> creativeequipment:dragon_shield 30
+> item replace entity sh22 weapon.mainhand with creativeequipment:diamond_shield{Damage:300}
+> item replace entity sh22 weapon.offhand with minecraft:iron_ingot
+> sa anvil sh22
+waitlog \[sa\] anvil sh22 creativeequipment:diamond_shield \+ minecraft:iron_ingot -> empty 30
+> pbot remove sh22
+reject \[sa\] (error|no player)
+
+## SQ-SH-04 | Shields: the master switch gives vanilla blocking; the seen-sources log names fire and a player hit
+@group A
+@commands `[shields] enabled = false` in creativeequipment-common.toml (the config watcher applies it); a sword hit on a raised copper shield from the front and a fire block under it; back on. Then `[damage_tags] logSeenSources = true` in creativecommon-common.toml, fire and a player hit on a bot, off again
+@pass SH-24: with the switch off the copper bot loses no health to the sword (vanilla full block) and loses health to the fire; SH-30: `[damage-tags] seen msgId=` lines for `inFire` (or `onFire`) and `player`, one each
+@fails CEQConfig shields.enabled read live, or CommonConfig damage_tags.logSeenSources
+@reviewed 2026-12-04
+@from SH-24 SH-30
+pace 0.3
+> gamerule naturalRegeneration false
+> gamerule doMobSpawning false
+> gamerule doFireTick false
+> forceload add 11600 11064 11631 11095
+sleep 2
+> fill 11600 -61 11064 11631 -61 11095 minecraft:stone
+> pbot spawn sh24a 11604.5 -60 11070.5 minecraft:overworld survival
+> pbot spawn sh24b 11608.5 -60 11070.5 minecraft:overworld survival
+sleep 5
+> clear sh24a
+> effect clear sh24a
+> pbot vulnerable sh24a on
+> pbot pickup sh24a off
+> clear sh24b
+> effect clear sh24b
+> pbot vulnerable sh24b on
+> pbot pickup sh24b off
+shell cp config/creativeequipment-common.toml s1_sh24.bak && python3 $INST/tools/scratch_query/qrun.py toml config/creativeequipment-common.toml shields enabled false
+waitlog \[creativecommon\] creativeequipment-common\.toml reloaded 20
+> pbot inv sh24a set 40 creativeequipment:copper_shield 1
+> pbot inv sh24b set 0 minecraft:iron_sword 1
+> pbot inv sh24b select 0
+> tp sh24a 11606.5 -60 11070.5 0 0
+> tp sh24b 11606.5 -60 11072.5 180 0
+> pbot useitem sh24a off 600
+sleep 1
+> pbot attack sh24b sh24a
+sleep 1
+> cdevtest player sh24a
+expect verb=player name=sh24a .*health=20(\.0)?\b
+> setblock 11606 -60 11070 minecraft:fire
+sleep 3
+> setblock 11606 -60 11070 minecraft:air
+> cdevtest player sh24a
+expect verb=player name=sh24a .*health=(1\d|[0-9])(\.\d+)? max=
+shell cp s1_sh24.bak config/creativeequipment-common.toml && rm -f s1_sh24.bak
+waitlog \[creativecommon\] creativeequipment-common\.toml reloaded 20
+shell cp config/creativecommon-common.toml s1_sh30.bak && python3 $INST/tools/scratch_query/qrun.py toml config/creativecommon-common.toml damage_tags logSeenSources true
+waitlog \[creativecommon\] creativecommon-common\.toml reloaded 20
+> effect give sh24a minecraft:instant_health 1 5
+> pbot inv sh24a clear
+> setblock 11606 -60 11070 minecraft:fire
+sleep 2
+> setblock 11606 -60 11070 minecraft:air
+> pbot attack sh24b sh24a
+sleep 1
+expect \[damage-tags\] seen msgId=(inFire|onFire)\b
+expect \[damage-tags\] seen msgId=player\b
+count \[damage-tags\] seen msgId=player\b == 1
+shell cp s1_sh30.bak config/creativecommon-common.toml && rm -f s1_sh30.bak
+> pbot remove sh24a
+> pbot remove sh24b
+reject (\[cdevtest\] .*(done=0|error=)|Unknown or incomplete command|Incorrect argument for command)
+
+## SQ-SH-05 | Shields: echo, felsic and dragon shield assemblies keep the name and enchantments
+@group A
+@commands `/zsa` on the echo, felsic and dragon shield sequenced assemblies (an Unbreaking III input named "Probe Gear")
+@pass SH-27: each `[zsa] result` line reads `enchantments=true name=true`; the banner half (expected lost, F5) needs a bannered input the probe does not build: LOOK note
+@fails SequencedAssemblyRecipeMixin (Creative Engineering) or NCH echoAssembly for shields
+@code development/creativeEngineering/src/main/java/com/SaintAlfonzo/creativeengineering/mixin/SequencedAssemblyRecipeMixin.java kubejs/data/creativeequipment/kubejs
+@reviewed 2026-12-04
+@from SH-27
+> zsa creativeequipment:createsequencedassembly/echo_shield_sequenced_assembly
+waitlog \[zsa\] done 30
+> zsa creativeequipment:createsequencedassembly/felsic_shield_sequenced_assembly
+waitlog \[zsa\] done 30
+> zsa creativeequipment:createsequencedassembly/dragon_shield_sequenced_assembly
+waitlog \[zsa\] done 30
+count \[zsa\] result \S+ enchantments=true name=true == 3
+look SH-27 banner: not built by /zsa (F5 expects it lost); a client check with a bannered netherite shield
+reject \[zsa\] (error|no step recipe)
+
+## SQ-SH-06 | Shields: a fire charge from a dispenser is blocked as a projectile
+@group A
+@commands a dispenser fires a fire charge at the front of a bot with a raised diamond shield, and another at an unshielded control
+@pass SH-36: shielded loss / control loss 0.3 to 0.7 (physical 50 %), the shield took damage
+@fails the projectile rule of [shields] for small fireballs
+@reviewed 2026-12-04
+@from SH-36
+pace 0.3
+> gamerule naturalRegeneration false
+> gamerule doMobSpawning false
+> gamerule doFireTick false
+> forceload add 11600 11000 11631 11031
+sleep 2
+> fill 11600 -61 11000 11631 -61 11031 minecraft:stone
+> pbot spawn sh36a 11604.5 -60 11010.5 minecraft:overworld survival
+> pbot spawn sh36c 11608.5 -60 11010.5 minecraft:overworld survival
+sleep 5
+> clear sh36a
+> effect clear sh36a
+> pbot vulnerable sh36a on
+> pbot pickup sh36a off
+> clear sh36c
+> effect clear sh36c
+> pbot vulnerable sh36c on
+> pbot pickup sh36c off
+> tp sh36a 11604.5 -60 11010.5 180 0
+> tp sh36c 11614.5 -60 11010.5 180 0
+> pbot inv sh36a set 40 creativeequipment:diamond_shield 1
+> pbot useitem sh36a off 600
+> setblock 11604 -59 11006 minecraft:dispenser[facing=south]{Items:[{Slot:0b,id:"minecraft:fire_charge",Count:1b}]}
+> setblock 11614 -59 11006 minecraft:dispenser[facing=south]{Items:[{Slot:0b,id:"minecraft:fire_charge",Count:1b}]}
+sleep 1
+pace 0
+> setblock 11604 -59 11005 minecraft:redstone_block
+> setblock 11614 -59 11005 minecraft:redstone_block
+pace 0.3
+sleep 3
+> effect clear sh36a
+> cdevtest player sh36a
+> cdevtest player sh36c
+shell python3 -I -c "import re,sys; L=open('logs/latest.log',errors='replace').read(); h=lambda n: float(re.findall(r'verb=player name='+n+r' .*?health=([0-9.]+)', L)[-1]); s=20-h('sh36a'); c=20-h('sh36c'); r=s/c if c else -1; print('SH-36 loss', s, 'control', c, 'ratio', round(r,3)); sys.exit(0 if 0.3<=r<=0.7 else 1)"
+> data get entity sh36a Inventory[{Slot:-106b}].tag.Damage
+expect sh36a has the following entity data: [1-9]\d*$
+> pbot remove sh36a
+> pbot remove sh36c
+reject (\[cdevtest\] .*(done=0|error=)|Unknown or incomplete command|Incorrect argument for command)

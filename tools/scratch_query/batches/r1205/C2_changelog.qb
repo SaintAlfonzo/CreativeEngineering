@@ -1,0 +1,61 @@
+# Scratch run r1205w row writer C2 (fork F2, 2026-12-04): never-run client tests of the in-game changelog (changelog.md
+# CL). Not run. Throwaway client in a world: the title screen is out of the capture driver's reach, so these rows use the
+# pause menu's book button (same `ChangelogButtons` code, `BookButton` with an empty message). Map:
+# perf/runs/r1205w/C2_map.csv.
+
+@@section 1
+@@title C2 What's New screen from the pause menu (r1205w)
+@@date 2026-12-04
+@@reviewed 2026-12-04
+@@jars creativecommon creativedevtools
+@@sources feature_writeup/changelog.md
+@@code development/creativeCommon/src/main/java/com/SaintAlfonzo/creativecommon/changelog kubejs/assets/creativecommon/changelog
+
+## CQ-CL-14 | Pause menu book button opens What's New: list newest first, wrapped text, scroll, formatting, Done back
+@group client
+@commands Esc; read the widgets; hover the book button (shot); click it; screen info, shot; scroll the panel down (shot); click the second version in the list (shot); Done
+@pass CL-10: latest.log `Changelog book button on PauseScreen: right of Back to Game`, a `BookButton` widget; hover shows "What's New"; Done returns to the pause menu (`assert_screen PauseScreen`); CL-02: `ChangelogScreen` with title "What's New", the newest version selected at the top of the list, text wrapped inside the panel, the scroll moves the text; CL-03: family headings with icons, New / Changed / Fixed / Removed labels colored, bold / italic / code styled, sub-bullets indented, no raw Markdown (`**`, backticks, `- `) in the shots
+@fails no button: `[changelog] pauseButton` false or `ChangelogButtons.spot` found no Back to Game button (log line names the spot); raw Markdown: `ChangelogMarkdown` parse
+@from CL-02 CL-03 CL-10
+do {"macro": "clean_shot"}
+do {"press": "escape"}
+do {"assert_screen": "PauseScreen"}
+do {"widgets": true, "expect": "BookButton"}
+waitlog Changelog book button on PauseScreen: right of Back to Game 10
+do {"hover": {"anchor": "center", "x": 112, "y": -16}}
+shot pause_book_hover
+do {"click_widget": {"class": "BookButton", "n": 0}}
+do {"wait": 5}
+do {"screen_info": true, "expect": "ChangelogScreen title \"What's New\""}
+do {"widgets": true}
+shot changelog_top
+do {"scroll": -6, "x": 260, "y": 120}
+shot changelog_scrolled
+do {"scroll": -60, "x": 260, "y": 120}
+shot changelog_bottom
+do {"click_widget": "Done"}
+do {"assert_screen": "PauseScreen"}
+do {"press": "escape"}
+look pause_book_hover: the book button right of Back to Game with the "What's New" tooltip (hover offset is a guess from the button spot; if the tooltip is missing, read the BookButton x y in the widgets READ line); changelog_top: version list newest first with the newest selected, wrapped text inside the panel, family headings with icons, colored New / Changed / Fixed / Removed labels, styled bold / italic / code, indented sub-bullets, no raw Markdown; changelog_scrolled and changelog_bottom: the text moved and nothing is cut at the panel edge
+do {"macro": "clean_shot_end"}
+
+## CQ-CL-15 | Edited bullet shows after F3+T
+@group client
+@commands append a marker bullet to the client copy's `kubejs/assets/creativecommon/changelog/unreleased.md` (the game dir's kubejs/ is a copy made by eval_client setup, not the instance tree); F3+T; open What's New from the pause menu; shot the In development entry; remove the bullet, F3+T
+@pass CL-07: the In development text shows the marker bullet "Row CQ-CL-15 marker" after the reload
+@fails text unchanged: `ChangelogStore` caches the parsed files and does not clear on resource reload (its reload listener)
+@from CL-07
+do {"macro": "clean_shot"}
+shell test -f kubejs/assets/creativecommon/changelog/unreleased.md && ! test "$(readlink -f kubejs)" = "$(readlink -f "$INST/kubejs")" && printf '\n## Test\n\n- Row CQ-CL-15 marker\n' >> kubejs/assets/creativecommon/changelog/unreleased.md && echo appended
+do {"reload": true}
+do {"press": "escape"}
+do {"click_widget": {"class": "BookButton", "n": 0}}
+do {"wait": 5}
+do {"assert_screen": "ChangelogScreen"}
+shot changelog_reloaded
+do {"click_widget": "Done"}
+do {"press": "escape"}
+shell ! test "$(readlink -f kubejs)" = "$(readlink -f "$INST/kubejs")" && python3 -c "p='kubejs/assets/creativecommon/changelog/unreleased.md'; s=open(p, encoding='utf-8').read(); open(p, 'w', encoding='utf-8').write(s.replace(chr(10) + '## Test' + chr(10) + chr(10) + '- Row CQ-CL-15 marker' + chr(10), ''))" && echo removed
+do {"reload": true}
+look changelog_reloaded: the In development entry (selected at the top) shows "Row CQ-CL-15 marker" under a Test heading; the shell output says appended (if the game dir's kubejs is the instance's, the row refuses the edit: do it by hand)
+do {"macro": "clean_shot_end"}

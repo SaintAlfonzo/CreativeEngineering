@@ -1,0 +1,91 @@
+# Row writer C2 (plan_serious_fixes.md step R, 2026-12-04): nests (Creative Delight's Incubation compartment). Not run.
+# Format: tools/scratch_query/qrows.py and qrun.py docstrings.
+
+@@section 1
+@@title SQ-NE / CQ-NE emu laying, taking and breaking nests; duck and goose looks, 2026-12-04 ([nests.md](../../../../feature_writeup/nests.md) 7)
+@@date 2026-12-04
+@@reviewed 2026-12-04
+@@jars creativedelight
+@@sources feature_writeup/nests.md
+@@code development/creativeDelight/src/main/java/com/SaintAlfonzo/creativedelight/compat/incubation development/creativeDelight/src/main/resources/assets/creativedelight
+@@table
+## SQ-NE-01 | an adult emu lays in its nest, not on the ground; a filled nest gives one egg; a hoe breaks it (NE-03, NE-08)
+@group A
+@commands fenced 5 x 5 pen with an emu nest and an adult Alex's Mobs emu; `tickwarp` up to 10 in-game minutes until the nest is `creativedelight:emu_egg_nest`; ground items counted; the filled nest used by an empty hand (`/cdevtest use`); the nest broken with an iron hoe
+@pass NE-03: `waituntil ... end=ok` (an egg nest within 12000 ticks), no `alexsmobs:emu_egg` item entity in the pen; NE-08: the use gives one `alexsmobs:emu_egg` (held after) and the nest goes back to `creativedelight:emu_nest` or keeps fewer eggs; the hoe break drops the nest's loot (oak bark for the emu nest; LOOK whether leftover eggs drop)
+@fails no lay: `EmuNests` goal not added to the emu (Alex's Mobs class name), `LayEggInNestGoalMixin`; egg on the ground: the emu's own lay tick not cancelled near a nest; use gives nothing: Incubation's nest `use` path for the emu egg item
+@code development/creativeDelight/src/main/java/com/SaintAlfonzo/creativedelight/compat/incubation
+@jars creativedelight
+@sources feature_writeup/nests.md
+@from feature_writeup/nests.md NE-03 NE-08
+@reviewed 2026-12-04
+> gamerule doMobSpawning false
+> forceload add 6848 6400 6879 6431
+sleep 2
+> fill 6850 -60 6402 6856 -60 6408 minecraft:oak_fence
+> fill 6851 -60 6403 6855 -60 6407 minecraft:air
+> setblock 6853 -60 6405 creativedelight:emu_nest
+> summon alexsmobs:emu 6852.5 -60 6404.5 {PersistenceRequired:1b,Age:0}
+sleep 1
+> cdevtest tickwarp 12000
+> cdevtest waituntil 6853 -60 6405 creativedelight:emu_egg_nest 12000
+waitlog verb=waituntil .*end=(ok|timeout) 900
+expect verb=waituntil .*end=ok
+> cdevtest tickwarp stop
+> cdevtest items 6853 -60 6405 4 keep
+reject verb=items .*alexsmobs:emu_egg
+> cdevtest state 6853 -60 6405
+> cdevtest use 6853 -60 6405 held=none face=up
+expect verb=use .*alexsmobs:emu_egg
+> cdevtest state 6853 -60 6405
+> cdevtest break 6853 -60 6405 held=minecraft:iron_hoe
+look NE-08: the state lines before and after the use (egg count down or back to emu_nest); the break's drops (bark for the emu nest, and whether leftover eggs drop: note it)
+reject (\[cdevtest\] .*(done=0|error=)|Unknown (item|block|block type|entity)|Incorrect argument for command|Unknown or incomplete command|That position is not loaded)
+> kill @e[type=!minecraft:player,x=6853,y=-60,z=6405,distance=..10]
+> fill 6850 -60 6402 6856 -60 6408 minecraft:air
+> forceload remove 6848 6400 6879 6431
+
+## CQ-NE-01 | duck, goose and emu egg nests show their own eggs; duck and goose egg sprites in hand and thrown (NE-11, NE-13, NE-03 look)
+@group client
+@commands platform; a hay, duck, goose and emu nest, each also as its egg-nest state; shot; a duck egg and a goose egg in the hotbar, held shots, one of each thrown
+@pass LOOK NE-11: duck eggs on the duck nest, larger turkey-shaped goose eggs on the goose nest, bases like the hay nest, no checkerboard; NE-03: the emu eggs in the recoloured emu texture; NE-13: the duck egg is the teal sprite, the goose egg pale pink (not Untitled Duck Mod's originals), also as thrown eggs
+@fails checkerboard or wrong eggs: CD `assets/creativedelight/textures/block/*_eggs.png` and the egg-nest models; old egg sprites: `client/DuckModEggModels` not registered (client log)
+@jars creativedelight
+@sources feature_writeup/nests.md
+@from feature_writeup/nests.md NE-11 NE-13 NE-03
+@reviewed 2026-12-04
+do {"macro": "clean_shot"}
+> forceload add 6400 6720 6431 6751
+> fill 6400 100 6720 6414 100 6732 minecraft:grass_block
+> fill 6400 101 6720 6414 106 6732 minecraft:air
+> setblock 6402 101 6724 incubation:hay_nest
+> setblock 6404 101 6724 creativedelight:duck_nest
+> setblock 6406 101 6724 creativedelight:goose_nest
+> setblock 6408 101 6724 creativedelight:emu_nest
+> setblock 6404 101 6727 creativedelight:duck_egg_nest
+> setblock 6406 101 6727 creativedelight:goose_egg_nest
+> setblock 6408 101 6727 creativedelight:emu_egg_nest
+do {"look": {"from": "6405 104 6721", "at": "6405 101 6726"}}
+do {"wait": "chunks"}
+do {"wait": 10}
+shot ne11_nests
+> item replace entity @s hotbar.0 with untitledduckmod:duck_egg 4
+> item replace entity @s hotbar.1 with untitledduckmod:goose_egg 4
+do {"look": {"from": "6405 102 6721", "yaw": 0, "pitch": 0}}
+do {"slot": 0}
+do {"wait": 5}
+shot ne13_duck_egg_held
+do {"use": "item"}
+do {"wait": 2}
+shot ne13_duck_egg_thrown
+do {"slot": 1}
+do {"wait": 5}
+shot ne13_goose_egg_held
+do {"use": "item"}
+do {"wait": 2}
+shot ne13_goose_egg_thrown
+look NE-11, NE-13, NE-03 as in the pass
+> kill @e[type=!minecraft:player,x=6405,y=101,z=6726,distance=..20]
+> fill 6400 100 6720 6414 106 6732 minecraft:air
+> forceload remove 6400 6720 6431 6751
+do {"macro": "clean_shot_end"}

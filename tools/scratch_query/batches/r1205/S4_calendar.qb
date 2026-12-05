@@ -1,0 +1,73 @@
+# Scratch run r1205 (row writer S4, 2026-12-04): never-run Creative Calendar time writeup tests without a row.
+# Section 1: one group A world over three boots (boot 2: preset SERVER set with the server down; boot 3: [time]
+# enabled false). Section 2: its own boot with dayMinutes 5. perf/runs/r1205w/S4_map.csv maps test ids to rows.
+
+@@section 1
+@@title S4 calendar presets and master switch across boots (r1205)
+@@date 2026-12-04
+@@reviewed 2026-12-04
+@@jars creativecalendar creativedevtools
+@@sources feature_writeup/time.md
+@@code development/creativeCalendar/src/main/java/com/SaintAlfonzo/creativecalendar/time development/creativeCalendar/src/main/java/com/SaintAlfonzo/creativecalendar/CalendarConfig.java
+@@prep difficulty=normal spawn-monsters=false
+@@prep boot=2: toml creativecalendar-common.toml time preset '"SERVER"'
+@@prep boot=3: toml creativecalendar-common.toml time enabled false
+
+## SQ-TI-03 | Boot 1: the Serene Seasons server file as the pack pushed it (baseline for SQ-TI-04, -05)
+@group A
+@commands copy the world's `serverconfig/sereneseasons-server.toml` aside
+@pass the file exists and was copied
+@fails no serverconfig file: Serene Seasons not loaded
+@from TI-13 (setup)
+shell L=$(sed -n 's/^level-name=//p' server.properties); cp $L/serverconfig/sereneseasons-server.toml $OUT/s4_ss_b1.toml && grep -E "^\s*(day_duration|sub_season_duration)" $OUT/s4_ss_b1.toml
+
+## SQ-TI-04 | Preset picked offline: preset SERVER set with the server down -> monthsPerLevel 1 -> 3 at start, no CUSTOM
+@group A
+@boot 2
+@commands boot 2 starts after `[time] preset = "SERVER"` was written with the server stopped (section prep); its log read
+@pass the log has `monthsPerLevel 1 -> 3`; no `-> CUSTOM`; the Serene Seasons file copied aside again
+@fails `TimePresets` apply at start (preset change detected only live)
+@from TI-29
+bootexpect monthsPerLevel 1 -> 3\b
+bootreject -> CUSTOM\b
+shell grep -hE "\[time\]|preset|monthsPerLevel" logs/latest.log | head -12
+shell L=$(sed -n 's/^level-name=//p' server.properties); cp $L/serverconfig/sereneseasons-server.toml $OUT/s4_ss_b2.toml
+
+## SQ-TI-05 | Master off: [time] enabled false -> Better Days back on its own toml; Serene Seasons files left as last written
+@group A
+@boot 3
+@commands boot 3 starts with `[time] enabled = false` (section prep); its log and the Serene Seasons server file read
+@pass no `[time] Better Days from [time]` line this boot; the Serene Seasons file is byte-equal to the boot 2 copy
+@fails `TimePush` still runs with the master off, or it resets the files it no longer owns
+@from TI-13
+bootreject \[time\] Better Days from \[time\]
+shell L=$(sed -n 's/^level-name=//p' server.properties); cmp $L/serverconfig/sereneseasons-server.toml $OUT/s4_ss_b2.toml && echo "serene seasons file unchanged"
+shell grep -hE "\[time\]|betterdays" logs/latest.log | head -8; true
+look Better Days' own values apply (its toml's day / night lengths in the shell.txt log lines), as TI-02 reads them
+
+@@section 2
+@@title S4 calendar with a 5-minute day (r1205)
+@@date 2026-12-04
+@@reviewed 2026-12-04
+@@jars creativecalendar creativedevtools
+@@sources feature_writeup/time.md
+@@code development/creativeCalendar/src/main/java/com/SaintAlfonzo/creativecalendar/time development/creativeCalendar/src/main/java/com/SaintAlfonzo/creativecalendar/CalendarConfig.java
+@@prep difficulty=normal spawn-monsters=false
+@@prep toml creativecalendar-common.toml time.day dayMinutes 5.0
+
+## SQ-TI-06 | No double count: with dayMinutes 5 (time faster than 1) one world day moves the day count by exactly 1
+@group A
+@commands boot with `[time.day] dayMinutes = 5` (section prep); `/ccaltime date`; 24000 ticks warped (5 min day + 15 min night); `/ccaltime date` again
+@pass the world day in the second reply is the first plus 1 (not plus 2)
+@fails the Serene Seasons clock mixin counting the sped-up day twice (`SereneSeasonsClockMixin`, `SeasonClock`)
+@from TI-05
+> gamerule doDaylightCycle true
+> ccaltime date
+capture WD \(world day (\d+)\)
+> cdevtest tickwarp 24000
+waitlog verb=tickwarp .*end=done 900
+> ccaltime date
+waitlog \(world day {WD+1}\) 30
+> season
+look the `/season` reply's day agrees with `/ccaltime date`
+reject Unknown or incomplete command|Incorrect argument for command

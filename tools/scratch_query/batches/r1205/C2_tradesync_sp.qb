@@ -1,0 +1,28 @@
+# Row writer C2 (plan_serious_fixes.md step R, 2026-12-04): trade sync, the singleplayer side (trade_sync.md 4).
+# Client: run_captures.py serve (singleplayer capture world), qrun.py client. The "after leaving a server" order of
+# TSY-03 (restore on LoggingOut) needs the same client process to leave a server first: a hand check, or this row
+# right after C2_tradesync_pair.qb in a client that disconnected and opened the world.
+
+@@section 1
+@@title CQ-TSY JER villager pages in singleplayer: no duplicates ([trade_sync.md](../../../../feature_writeup/trade_sync.md) 4)
+@@date 2026-12-04
+@@reviewed 2026-12-04
+@@jars creativecommon
+@@sources feature_writeup/trade_sync.md
+@@code development/creativeCommon/src/main/java/com/SaintAlfonzo/creativecommon/trader
+@@table
+
+## CQ-TSY-02 | Singleplayer world: same JER villager pages, no duplicate listings, no sync packet (TSY-03)
+@group client
+@commands singleplayer world; latest.log; JER villager category, Butcher and Wandering Trader pages, shots
+@pass no `[trade sync] applied` line in this session's singleplayer join (memory connections are skipped); the Butcher page shows each seasoning and the salt once, the Wandering Trader page shows no repeated listing (LOOK)
+@fails duplicates: the client snapshot not restored on LoggingOut (`TradeSyncClient`), or the sync applied on a memory connection
+@from TSY-03
+reject \[trade sync\] applied
+do {"wait": "jei"}
+do {"screen": "jei_category:jeresources:villager"}
+do {"wait": 10}
+do {"widgets": true}
+shot jer_villager_sp
+look the Butcher page: each Barbeque's Delight seasoning and the 64 salt listed once; Wandering Trader page: no listing twice
+do {"screen": "close"}

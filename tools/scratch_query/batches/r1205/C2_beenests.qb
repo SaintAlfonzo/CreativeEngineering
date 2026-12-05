@@ -1,0 +1,37 @@
+# Run r1205 (row writer C2, plan_serious_fixes.md step R, 2026-12-04): bee nests switch-off on a normal world, two
+# boots on one world (BN-09, BN-10 were listed client; both are server checks).
+@@section 1
+@@title SQ-BN bee nests switch off, 2026-12-04 ([bee_nests.md](../../../../feature_writeup/bee_nests.md) 7)
+@@date 2026-12-04
+@@reviewed 2026-12-04
+@@jars creativeworldgen creativedevtools
+@@sources feature_writeup/bee_nests.md
+@@code kubejs/data/creativeworldgen/kubejs/worldgen/bee_nests.js development/creativeWorldgen/src/main/java/com/SaintAlfonzo/creativeworldgen/worldgen/BeeNests.java development/creativeWorldgen/src/main/java/com/SaintAlfonzo/creativeworldgen/worldgen/WorldgenConfig.java development/creativeWorldgen/src/main/java/com/SaintAlfonzo/creativeworldgen/CWGConfig.java development/creativeWorldgen/src/main/java/com/SaintAlfonzo/creativeworldgen/mixin/ChunkGeneratorBeeNestsMixin.java
+@@table
+
+## SQ-BN-03 | beeNests = false: log says off, explored terrain unchanged, new chunks get the mods' nests only
+@group B
+@commands boot 1 (default): generate a 64 x 64 forest area, count bee nests in it; `edit` beeNests = false, restart; boot 2: the off line, count the same box again; `/dumpbeenests reset`, generate a new forest area, `/dumpbeenests`
+@pass BN-09: boot 2 latest.log has `[bee-nests] off in creativeworldgen-common.toml [worldgen.systems] beeNests`; the new-area `/dumpbeenests` per-tree nest rate is near the "before" baseline (`bee_nests_baseline.json`), not the tuned rate. BN-10: the boot-1 box holds the same number of bee nests after the switch
+@fails no off line: `WorldgenConfig.beeNestsEnabled` not read by `bee_nests.js` line 49; count changed: something regenerates or strips placed nests (it must not)
+@from BN-09 BN-10
+@target minecraft:forest biome
+> forceload add {TX-32} {TZ-32} {TX+31} {TZ+31}
+sleep 20
+> cdevtest count {TX-32} 60 {TZ-32} {TX+31} 123 {TZ+31} minecraft:bee_nest
+capture NESTS \[cdevtest\] verb=count block=minecraft:bee_nest n=(\d+)
+edit python3 "$INST/tools/scratch_query/qrun.py" toml config/creativeworldgen-common.toml worldgen.systems beeNests false
+restart
+bootexpect \[bee-nests\] off in creativeworldgen-common.toml
+> forceload add {TX-32} {TZ-32} {TX+31} {TZ+31}
+sleep 10
+> cdevtest count {TX-32} 60 {TZ-32} {TX+31} 123 {TZ+31} minecraft:bee_nest
+waitlog \[cdevtest\] verb=count block=minecraft:bee_nest n={NESTS} 10
+> dumpbeenests reset
+> forceload add {TX+512} {TZ-64} {TX+639} {TZ+63}
+sleep 40
+> dumpbeenests
+waitlog \[dumpbeenests\] 30
+look BN-09: the dumpbeenests lines for forest show a nests-per-tree rate near bee_nests_baseline.json (mods only), not the tuned rate; the boot-1 and boot-2 box counts match (BN-10)
+> forceload remove {TX+512} {TZ-64} {TX+639} {TZ+63}
+> forceload remove {TX-32} {TZ-32} {TX+31} {TZ+31}

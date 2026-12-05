@@ -1,0 +1,74 @@
+# Scratch run r1205 (row writer S4, 2026-12-04): never-run TNT shrapnel writeup tests without a row. One group A boot
+# with `[shrapnel] speed = 0.2` (gotchas: console pacing cannot catch pieces that fly 0.5 s; at 0.2 blocks a tick a
+# 12-block flight takes 3 s). Own 32 x 32 areas in x 53000..53999. perf/runs/r1205w/S4_map.csv maps test ids to rows.
+
+@@section 1
+@@title S4 TNT shrapnel burst and config (r1205)
+@@date 2026-12-04
+@@reviewed 2026-12-04
+@@jars creativecompat creativedevtools
+@@sources feature_writeup/tnt_shrapnel.md
+@@code development/creativeCompat/src/main/java/com/SaintAlfonzo/creativecompat/shrapnel development/creativeCompat/src/main/java/com/SaintAlfonzo/creativecompat/CompatConfig.java#shrapnel
+@@prep difficulty=normal spawn-monsters=false
+@@prep toml creativecompat-common.toml shrapnel speed 0.2
+@@prep toml creativecompat-common.toml shrapnel speedVariance 0.0
+
+## SQ-TN-13 | Burst: TNT lit with flint and steel throws a level ring of iron-nugget pieces that stop at about 12 blocks
+@group A
+@commands a TNT block 20 blocks up in open air lit by a fake player's flint and steel; shrapnel read 1 s and 2 s after the blast and once more 6 s later
+@pass 24 pieces (`count` 24) in the first read; pieces within 12.5 blocks of the TNT and within about 3.5 blocks of its height; none left 6 s later
+@fails `ShrapnelSpawner.burst` (count, ring spacing, pitch), `ShrapnelEntity` max distance stop
+@from TN-01
+> gamerule doMobSpawning false
+> forceload add 53000 53000 53031 53031
+sleep 2
+> setblock 53016 -40 53016 minecraft:tnt
+> cdevtest use 53016 -40 53016 held=minecraft:flint_and_steel face=up
+pace 0
+sleep 5
+> cdevtest entities 53016 -40 53016 16 type=creativecompat:shrapnel
+sleep 1
+> cdevtest entities 53016 -40 53016 16 type=creativecompat:shrapnel
+pace 2
+sleep 6
+> say S4TN01 late
+> cdevtest entities 53016 -40 53016 40 type=creativecompat:shrapnel
+expect verb=entities n=24\b by_type=creativecompat:shrapnel
+look the shrapnel entity lines spread around a full circle; every piece within 12.5 blocks of 53016.5 x 53016.5 z and y -44 to -36; the read after `S4TN01 late` is n=0 (pieces stop at maxDistance and go)
+reject (\[cdevtest\] .*(done=0|error=)|Unknown (item|block|block type|entity)|Incorrect argument for command|Unknown or incomplete command|That position is not loaded)
+
+## SQ-TN-14 | Config: count 64, maxDistance 30, item flint gives a denser, longer flint burst; enabled false gives none
+@group A
+@commands `[shrapnel] count = 64`, `maxDistance = 30`, `item = "minecraft:flint"`, `/cdevreload compat`, a primed TNT; then `enabled = false`, reload, another; all set back
+@pass first burst: 64 pieces, some farther than 13 blocks, the item in their NBT is flint; second: no pieces
+@fails `CEConfig.SHRAPNEL` read per call (`ShrapnelSpawner`), Compat reload
+@from TN-08
+> gamerule doMobSpawning false
+> forceload add 53040 53000 53103 53063
+sleep 2
+shell for kv in "count 64" "maxDistance 30.0" 'item "minecraft:flint"'; do python3 "$INST/tools/scratch_query/qrun.py" toml config/creativecompat-common.toml shrapnel $kv; done
+> cdevreload compat
+waitlog \[cdevreload\] compat: 30
+> summon minecraft:tnt 53072.5 -40 53032.5 {Fuse:20}
+pace 0
+sleep 3
+> cdevtest entities 53072 -40 53032 40 type=creativecompat:shrapnel nbt
+sleep 5
+> say S4TN08 far
+> cdevtest entities 53072 -40 53032 40 type=creativecompat:shrapnel
+pace 2
+expect verb=entities n=64\b by_type=creativecompat:shrapnel
+look the nbt lines name minecraft:flint; after `S4TN08 far` pieces sit 13 to 30 blocks out (flight past the old 12)
+shell python3 "$INST/tools/scratch_query/qrun.py" toml config/creativecompat-common.toml shrapnel enabled false
+> cdevreload compat
+sleep 2
+> summon minecraft:tnt 53056.5 -40 53056.5 {Fuse:20}
+pace 0
+sleep 3
+> say S4TN08 off
+> cdevtest entities 53056 -40 53056 20 type=creativecompat:shrapnel
+pace 2
+expect verb=entities n=0 by_type=-
+shell for kv in "enabled true" "count 24" "maxDistance 12.0" 'item "minecraft:iron_nugget"'; do python3 "$INST/tools/scratch_query/qrun.py" toml config/creativecompat-common.toml shrapnel $kv; done
+> cdevreload compat
+reject (\[cdevtest\] .*(done=0|error=)|Unknown (item|block|block type|entity)|Incorrect argument for command|Unknown or incomplete command|That position is not loaded)

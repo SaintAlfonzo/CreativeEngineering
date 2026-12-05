@@ -1,0 +1,43 @@
+# Scratch run r1205w row writer S3 (fork a, 2026-12-04): camera_bags.md CB-10, a client joined to a dedicated server
+# whose `[camera_bag] netheriteSlots` is 20 (the client's own file keeps 14). Not run. Pair run:
+# qrun.py pair OUT GAME THIS RES --rows SQ-CB-03; superflat server. Map: perf/runs/r1205w/S3_map.csv.
+
+@@section 1
+@@title S3a camera bag slot count from the server (r1205w)
+@@date 2026-12-04
+@@reviewed 2026-12-04
+@@jars creativeequipment creativedevtools
+@@prep toml exposureextras-common.toml camera_bag netheriteSlots 20
+
+## SQ-CB-03 | Camera bags: on the dedicated server with netheriteSlots 20 a netherite bag opens with 20 slots on the client
+@group A
+@commands `qrun.py pair`: the server gives the joined player a netherite bag holding a camera in slot 19; the client opens it
+@pass CB-10: the client's bag screen has the camera in slot 19 (a 14-slot screen would have spilled it to the inventory) and slot 20 is the player inventory's first slot; shot of the 20-slot screen
+@fails `CameraBagItem.use` (size written to the open-screen buffer) or `CameraBagMenu.fromNetwork` reading the client's own config instead
+@client true
+@jars creativeequipment
+@code development/exposureBackport/src/extras/java/com/SaintAlfonzo/exposureextras/camerabag/CameraBagItem.java development/exposureBackport/src/extras/java/com/SaintAlfonzo/exposureextras/camerabag/CameraBagMenu.java development/exposureBackport/src/extras/java/com/SaintAlfonzo/exposureextras/ExtrasConfig.java
+@sources feature_writeup/camera_bags.md
+@reviewed 2026-12-04
+@from CB-10
+srv> op @a
+srv> gamemode creative @a
+srv> forceload add 9920 9600 9951 9631
+sleep 2
+srv> tp @a 9930.5 -60 9610.5
+srv> clear @a
+srv> item replace entity @a hotbar.0 with exposureextras:netherite_camera_bag{CameraBag:{Items:[{Slot:19b,id:"exposure:camera",Count:1b}]}}
+do {"wait": "chunks"}
+do {"slot": 0}
+do {"use": "item"}
+do {"wait": 20}
+do {"screen_info": true}
+do {"slot_item": 19}
+do {"slot_item": 20}
+expect slot_item 19 exposure:camera x1
+expect slot_item 20 empty
+shot bag_20_slots
+do {"screen": "close"}
+srv> clear @a
+srv> forceload remove 9920 9600 9951 9631
+reject (lost connection|Disconnected|Internal Exception)

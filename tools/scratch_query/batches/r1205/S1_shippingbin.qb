@@ -1,0 +1,41 @@
+# Scratch run r1205, row writer S1 (2026-12-04): shipping bin tests no library row covers (farming_for_blockheads.md).
+# The other SHB tests of S1's share are rows SQ-SHB-02 to -11 in batches/r1201d/rows/SHB.qb (their titles name the
+# tests; see perf/runs/r1205w/S1_skipped.csv). Group A superflat; bins under a stone roof so no balloon is needed.
+
+@@section 1
+@@title S1 shipping bin credit and hopper output (r1205)
+@@date 2026-12-04
+@@reviewed 2026-12-04
+@@jars creativedelight creativecommon
+@@sources feature_writeup/farming_for_blockheads.md
+@@code development/creativeDelight/src/main/java/com/SaintAlfonzo/creativedelight/farm/shippingbin kubejs/data/creativedelight/kubejs/creativedelight/shipping_bin.js
+
+## SQ-SHB-53 | Shipping bin: the credit of one sale counts toward the next; a hopper below pulls the emeralds
+@group A
+@commands bin with 31 carrots (155 points) and a hopper under it; after the sale add carrots to 26 in slot 0; read the bin and the hopper
+@pass SHB-20: first sale leaves `Credit: 2`; the second sale (26 carrots, 130 + 2) leaves `Credit: 4` (credit carried; 2 if dropped); SHB-08: the emeralds end in the hopper below, none left in the bin
+@fails ShippingBin sale logic (credit reset on a sale) or the bin's sided item handler (no extract from below)
+@absent farmingforblockheads:shipping_bin
+@reviewed 2026-12-04
+@from SHB-08 SHB-20
+pace 0.5
+> forceload add 11232 11000 11263 11031
+sleep 2
+> fill 11232 -61 11000 11263 -61 11031 minecraft:stone
+> fill 11236 -57 11004 11244 -57 11012 minecraft:stone
+> setblock 11240 -60 11008 minecraft:hopper[facing=down]
+> setblock 11240 -59 11008 farmingforblockheads:shipping_bin[facing=north]{Items:[{Slot:0b,id:"minecraft:carrot",Count:31b}]}
+> cdevtest tickwarp 80
+waitlog verb=tickwarp end=done 30
+> data get block 11240 -59 11008
+expect 11240, -59, 11008 has the following block data: .*Credit: 2\b
+> data merge block 11240 -59 11008 {Items:[{Slot:0b,id:"minecraft:carrot",Count:26b}]}
+> cdevtest tickwarp 80
+waitlog verb=tickwarp end=done 30
+> data get block 11240 -59 11008
+expect 11240, -59, 11008 has the following block data: .*Credit: 4\b
+reject 11240, -59, 11008 has the following block data: .*minecraft:emerald
+> data get block 11240 -60 11008 Items
+expect 11240, -60, 11008 has the following block data: .*minecraft:emerald
+look SHB-08: the hopper holds 2 emeralds (one per sale); a hopper above feeding the inputs is SQ-SHB-03
+reject (\[cdevtest\] .*(done=0|error=)|Unknown or incomplete command|Incorrect argument for command)
