@@ -96,6 +96,22 @@ Push direction: ruled in R37.
 | R56 | Glove recycling (completes R53) | The Faraday Glove can be recycled, as the armor pieces (1 aluminum ingot) |
 | R57 | Contact cooldown and levels (completes R54) | An entity has a 1 s cooldown before it can pass Shocked back, and never passes it to an entity whose Shocked level is already equal to or higher than the level it would give |
 
+### Rulings of 2026-12-05 (decisions prompts, SE-1 to SE-12)
+
+| # | Item | Ruling |
+|---|---|---|
+| R58 (SE-1) | Touch damage (replaces the R33 values) | Immersive Engineering's real wire damage (a fully powered wire deals up to 16, 40 and 120 at LV, MV, HV). A physics audit of real-world "LV", "MV" and "HV" is also wanted (owner, 2026-12-05) |
+| R59 (SE-2) | Embedded connector look | A merged block model like IE's Feedthrough, as R9 described (owner, 2026-12-05) |
+| R60 (SE-3) | Pylon recipe | The built recipe (3 coil blocks of the tier in a column, rubber on both sides) with an output of 1 pylon (owner, 2026-12-05) |
+| R61 (SE-6) | Shock immunity | Bosses are not exempt. Any mob or player shocked for 15 s consecutively gets 3 s of immunity to electricity: no Shocked, no electric damage, no push, and Shocked ends when the immunity starts (owner, 2026-12-05) |
+| R62 (SE-7) | Advanced: damage | From the current through the body, as for Power Grid wires (owner, 2026-12-05) |
+| R63 (SE-8) | Advanced: block underfoot | A side or bottom touch shocks only with a path to ground. An audit of which blocks insulate and which conduct, and at which voltage, is needed (owner, 2026-12-05) |
+| R64 (SE-9) | Advanced: standing on top | The basic rule is kept: the two feet are in slightly different positions and mostly see a potential difference; only the edge case of feet lined up so that they see none is excluded (owner, 2026-12-05) |
+| R65 (SE-10) | Advanced: Shocked level | From the current, same limits for every source (owner, 2026-12-05) |
+| R66 (SE-11) | Advanced: pylons | One node per pylon, the pylon's resistance between the connector and that node (owner, 2026-12-05) |
+| R67 (SE-12) | Advanced: side connectors | Ordinary connections on the pylon's node, power flows both ways (owner, 2026-12-05) |
+| R68 (SE-4) | Rubber-covered pylon face | Sheet option B: the whole pylon side recolored in rubber. `textureswapper/palette_swap.py` (defaults), source `pylon_lv_side.png`, palette Create: Dreams & Desires `textures/item/rubber.png`; one texture for all three tiers (owner, 2026-12-05) |
+
 ## 3. Development plan
 
 | Phase | Owner jar | Work | Gate |
@@ -117,7 +133,7 @@ Each phase gets its feature writeup, test list, queue rows and changelog bullets
 - S4: Faraday Gloves texture: pick from [glove_rubber_sheet.png](todo/glove_rubber_sheet.png) (Alex's Mobs falconry glove 7 is the only glove art in the pack; IE Faraday armor 9 to 12 as a palette base) and give the palette (untracked sheets, delete after the pick).
 - S5: insulated set source textures and rubber palette: sources on [metal_set_sheet.png](todo/metal_set_sheet.png) (Create Deco, Create, Dustrial Decor, IE sheetmetal) and rubber on glove_rubber_sheet.png (cells 1 to 6).
 - S6: pylon art pick from the preview sheet [todo/pylon_art_sheet.png](todo/pylon_art_sheet.png) (64 numbered candidates from IE, Create, Create Deco, Architect's Palette, Dustrial and Design Decor, Engineer's Decor, Twigs, Immersive Posts, Quark, AE2, others; untracked, delete after the pick).
-- S7: physics review rulings.
+- S7: the audits of R58 (real-world LV, MV, HV) and R63 (block insulation and conduction by voltage).
 
 ## 5. TODO rows
 
@@ -143,3 +159,5 @@ S1 `effects #29`, S2 `effects #30`, S2b `effects #31`, S3 `electrified-blocks #1
 - 2026-11-30: open-decision prompts (R37 to R43): push direction, Faraday set and chestplate, Shocked on mobs, armor recipes and stats, player writeup `shock_faraday.md` with recipe sheets. Glove recipe changed to ` R ` / `RPR` / `PLP` (owner); the `feet` texture is the chosen glove texture (the shipped default switch stays with `electrified-blocks #6`).
 - 2026-11-30: second prompt round (R44 to R53): glove at release, Shocked in the air, row length and conductivity, JEI page, pylon defaults, insulated recipe, unhammering, recycling.
 - 2026-12-04: S1 to S6 built (writeup [electrified_blocks.md](../electrified_blocks.md)); defaults the owner has not confirmed and the S7 physics review are in [plan_shocked_electrified_decisions.md](../plan_shocked_electrified_decisions.md). No test in game yet.
+- 2026-12-05: decisions prompts: R58 to R67 (SE-1 to SE-3, SE-6 to SE-12). SE-4 and SE-5 stay open.
+- 2026-12-05: SE-4 answered from the covering preview sheet (R68).
