@@ -9,11 +9,8 @@ proposal.
 
 ## Snow (plan section 6)
 
-- **WD-H7** (`biomes #21`; candidates [frozen_corpse_candidates.png](cold_sweat/frozen_corpse_candidates.png), A to G; no
-  other ice skeleton art turned up in the scanned jars): sources and palette for the frozen corpse texture (a Frostbitten and ice skeleton mix made
-  with the owner's tools). Open: which ice skeleton art, the palette, and the mix (`combine_tex.py` mask). Rec: after
-  `temperature #20` brings in the 26.4 Frostbite texture, the agent lists candidate ice skeleton sources on a sheet and
-  you pick sources and palette. Alt: you name the sources now, or draw it. Answer:
+- **WD-H8** (`biomes #21`): which corpses of [frozen_corpse_lying.png](cold_sweat/frozen_corpse_lying.png) generate.
+  Rec: 4 (stray with clothes and frost), 5 and 6 (Frostbite without and with frost). Alt: another set. Answer:
 
 ## 26.4 backport (plan 2.8)
 
