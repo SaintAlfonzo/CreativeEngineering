@@ -32,6 +32,9 @@ f.milk = 'minecraft:milk';
 // Any milk: cow, goat and nut milk (plan_wood_bucket_batch_1121.md R11; tag contents: Creative Delight
 // creativedelight/milk.js). Milk fluid inputs take this tag, never f.milk alone.
 f.t_milk = '#forge:milk';
+// chocolate, honey and milk: warm, and leave the player sticky instead of wet (Creative Elements temperature/Wetness;
+// plan_cold_sweat.md 2.10, row blockrunner #32)
+f.t_sticky = '#creativeelements:sticky';
 
 //Create
 f.chocolate = 'create:chocolate';

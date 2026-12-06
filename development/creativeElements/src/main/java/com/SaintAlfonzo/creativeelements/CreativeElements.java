@@ -148,6 +148,23 @@ public class CreativeElements {
 		com.SaintAlfonzo.creativeelements.temperature.PlayerFrost.register();
 		// Deep snow frost (blockrunner #29): pets never hurt by freezing; the freezing itself is mixin DeepSnowFrostMixin.
 		com.SaintAlfonzo.creativeelements.surface.SnowFrost.register();
+		// Phase 5 (plan_cold_sweat.md 2.9 to 2.11; rows temperature #10 to #16, #36, blockrunner #32): water and fluid
+		// temperatures, heat and cold sources, wetness and drying, sticky fluids, lava, soul fire, cauldrons (the
+		// Surroundings step of the body drift); mixins SoulFireColdMixin, CreateWashingWetMixin.
+		MinecraftForge.EVENT_BUS.addListener(com.SaintAlfonzo.creativeelements.temperature.Wetness::onTick);
+		MinecraftForge.EVENT_BUS.addListener(com.SaintAlfonzo.creativeelements.temperature.Wetness::onJump);
+		MinecraftForge.EVENT_BUS.addListener(EventPriority.HIGH, com.SaintAlfonzo.creativeelements.temperature.Wetness::onRightClickItem);
+		MinecraftForge.EVENT_BUS.addListener(com.SaintAlfonzo.creativeelements.temperature.WaterTemp::onRightClickBlock);
+		MinecraftForge.EVENT_BUS.addListener(com.SaintAlfonzo.creativeelements.temperature.SoulFire::onTooltip);
+		MinecraftForge.EVENT_BUS.addListener(EventPriority.NORMAL, false, TagsUpdatedEvent.class, event -> {
+			com.SaintAlfonzo.creativeelements.temperature.BlockHeat.onTags();
+			com.SaintAlfonzo.creativeelements.temperature.FluidHeat.onTags();
+		});
+		MinecraftForge.EVENT_BUS.addListener(EventPriority.NORMAL, false,
+				net.minecraftforge.event.entity.player.PlayerEvent.PlayerLoggedOutEvent.class,
+				event -> com.SaintAlfonzo.creativeelements.temperature.BlockHeat.forget(event.getEntity().getUUID()));
+		// Glass near heat, heat-treated glass, soul fire drawn downward (rows temperature #34, #35, #36; glass/)
+		com.SaintAlfonzo.creativeelements.glass.ElementsGlass.register(modEventBus);
 		if (FMLEnvironment.dist == Dist.CLIENT) {
 			com.SaintAlfonzo.creativeelements.temperature.client.TempClient.init(modEventBus);
 		}

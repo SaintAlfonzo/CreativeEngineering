@@ -469,6 +469,32 @@ Cold Sweat's Ice Resistance snowflake and vanilla's Fire Resistance flame; no bu
   freezing; 4-block pile -> all four needed. Powder snow 1 block deep: boots and leggings enough; 2 blocks: all four.
   A zombie with one leather piece does not freeze; a tamed wolf is slowed but takes no freeze damage; a goat stands on
   top. Warm boots on top of a pile -> no frost until crouching under the surface. (`blockrunner #29`)
+- [ ] **CSW-46 Water and wetness:** stand in a temperate river in spring, then step out -> surroundings chilly while in
+  it, wet after (Thermometer hover); wait in the sun -> dries in about 3 minutes; in rain -> wet up to half; light a
+  campfire 3 blocks under the water -> the water reads warmer; a full Create diving set -> never wet; use a sponge while
+  wet -> dry, wet sponge given. In the Nether dries twice as fast; in the End never. (`temperature #11`, `#12`)
+- [ ] **CSW-47 Heat sources:** in a chilly plains winter, stand 1, 3 and 6 blocks from a lit campfire, then put a stone
+  wall between -> warmer close, less behind the wall, nothing at 6; unlit campfire, idle Blaze Burner -> nothing; a lava
+  pool -> hot; blue ice in a warm room -> cooler; a burning zombie and a fueled furnace minecart warm you; a Create tank
+  with one lava bucket warms only near its bottom, a full one all along; a hot Power Grid device warms. WTHIT on a lit
+  campfire -> "Heat: Hot (83)". (`temperature #13`, `#14`, `#15`)
+- [ ] **CSW-48 Waterskins and cauldrons:** fill a waterskin in a desert river and in a snowy one -> drinking the first
+  warms, the second cools (at most 20 points); fill a cauldron with a hot skin and a cold bucket -> a skin filled from it
+  is in between; in the Nether a cold skin brings burning back to hot, no lower; a hot skin in the hotbar in the cold
+  warms the surroundings a little; pour one over the head -> wet at its temperature. (`temperature #10`)
+- [ ] **CSW-49 Lava, soul fire, sticky, washing:** step into lava with Fire Resistance -> hot at once, burning after a
+  second; stand in soul fire -> never set on fire, cold damage, cools to warm and no further; hover a soul torch ->
+  "Endothermic"; near a soul campfire in a desert or the snow -> pulled toward warm. Swim in honey or chocolate and
+  leave -> Sticky (slower, low jumps) for 30 s or until water; a Create fan washing stream wets you. (`temperature #16`,
+  `#36`, `blockrunner #32`, `temperature #13`)
+- [ ] **CSW-50 Heat-treated glass:** see user_checks CSW-50 (sparkle, recipe 8 glass + 1 diamond grit, drops itself).
+  (`temperature #35`)
+- [ ] **CSW-51 Soul fire drawn down:** see user_checks CSW-51. (`temperature #36`)
+- [ ] **CSW-52 Glass near heat:** see user_checks CSW-52 (fire or magma on a face -> dirty glass; lava within 2 ->
+  shatters into shards; tinted and heat-treated glass stay). (`temperature #34`)
+- [ ] **CSW-53 Keg on the new scale:** a keg in a comfortable room, then beside a lit campfire, then in a snowy biome ->
+  WTHIT "Temperature: Comfortable (50)" then Warm, then Cold, and "Keg speed" between 75% and 125%; a beer needing
+  cold ferments only in the cold. (`temperature #15`)
 
 ## 9. History
 
@@ -485,3 +511,7 @@ Cold Sweat's Ice Resistance snowflake and vanilla's Fire Resistance flame; no bu
   pack's body temperature, acclimation, Warm and Cool clothing tooltips; deep snow frost): rows `temperature #8`,
   `#18`, `#19`, `#28`, `blockrunner #29`; CSW-36 to CSW-45 added; headless CSW-H01 to H07 (ClothingRulesTest) in
   `tools/test_temperature.sh`.
+- 2026-12-06: phase 5 built (water and fluid temperatures, heat and cold sources, wetness and drying, waterskins and
+  cauldrons, lava, sticky fluids, soul fire burning backwards and drawn down, glass near heat, heat-treated glass, kegs
+  on the new scale): rows `temperature #10` to `#16`, `#34` to `#36`, `blockrunner #32`; CSW-46 to CSW-53 added;
+  headless CSW-H08 to H14 (HeatRulesTest) in `tools/test_temperature.sh`.

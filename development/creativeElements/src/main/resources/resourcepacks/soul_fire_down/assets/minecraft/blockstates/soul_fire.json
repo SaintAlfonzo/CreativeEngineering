@@ -1,0 +1,90 @@
+{
+  "multipart": [
+    {
+      "apply": [
+        {
+          "model": "creativeelements:block/soul_fire_down_floor0"
+        },
+        {
+          "model": "creativeelements:block/soul_fire_down_floor1"
+        }
+      ]
+    },
+    {
+      "apply": [
+        {
+          "model": "creativeelements:block/soul_fire_down_side0"
+        },
+        {
+          "model": "creativeelements:block/soul_fire_down_side1"
+        },
+        {
+          "model": "creativeelements:block/soul_fire_down_side_alt0"
+        },
+        {
+          "model": "creativeelements:block/soul_fire_down_side_alt1"
+        }
+      ]
+    },
+    {
+      "apply": [
+        {
+          "model": "creativeelements:block/soul_fire_down_side0",
+          "y": 90
+        },
+        {
+          "model": "creativeelements:block/soul_fire_down_side1",
+          "y": 90
+        },
+        {
+          "model": "creativeelements:block/soul_fire_down_side_alt0",
+          "y": 90
+        },
+        {
+          "model": "creativeelements:block/soul_fire_down_side_alt1",
+          "y": 90
+        }
+      ]
+    },
+    {
+      "apply": [
+        {
+          "model": "creativeelements:block/soul_fire_down_side0",
+          "y": 180
+        },
+        {
+          "model": "creativeelements:block/soul_fire_down_side1",
+          "y": 180
+        },
+        {
+          "model": "creativeelements:block/soul_fire_down_side_alt0",
+          "y": 180
+        },
+        {
+          "model": "creativeelements:block/soul_fire_down_side_alt1",
+          "y": 180
+        }
+      ]
+    },
+    {
+      "apply": [
+        {
+          "model": "creativeelements:block/soul_fire_down_side0",
+          "y": 270
+        },
+        {
+          "model": "creativeelements:block/soul_fire_down_side1",
+          "y": 270
+        },
+        {
+          "model": "creativeelements:block/soul_fire_down_side_alt0",
+          "y": 270
+        },
+        {
+          "model": "creativeelements:block/soul_fire_down_side_alt1",
+          "y": 270
+        }
+      ]
+    }
+  ]
+}

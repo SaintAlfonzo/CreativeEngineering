@@ -50,6 +50,8 @@ public class ElementsMixinPlugin extends GatedMixinPlugin {
 			Map.entry("SuppAshRulesMixin", SUPPLEMENTARIES),
 			// MCA villagers avoid deep leaf piles (surface/LeafThorns, G7.14)
 			Map.entry("McaLeafPilePathMixin", List.of("mca")),
+			// Create fan washing wets players (temperature/Wetness, row temperature #13)
+			Map.entry("CreateWashingWetMixin", List.of("create")),
 			// Create: Gravity low gravity and the dedicated server start fix, from Creative Common (wave 2 carve, W2-4);
 			// the ItemPhysic tie needs Create: Gravity too (NEEDS_ALL)
 			Map.entry("CreateGravityServerStartMixin", GRAVITY),

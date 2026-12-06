@@ -1,0 +1,6 @@
+{
+  "parent": "creativeelements:block/template_fire_floor_down",
+  "textures": {
+    "fire": "minecraft:block/soul_fire_1"
+  }
+}

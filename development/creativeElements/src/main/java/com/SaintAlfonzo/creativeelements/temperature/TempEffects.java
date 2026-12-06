@@ -62,6 +62,8 @@ public final class TempEffects {
 		reg(Level.BURNING, 0xC8321E);
 		// Warmed, Chilled, Spicy (row temperature #19)
 		FoodTemp.register();
+		// Sticky (blockrunner #32)
+		Wetness.registerEffects();
 	}
 
 	private static void reg(Level level, int color) {

@@ -801,3 +801,8 @@ To check at build: Serene Seasons melt on deep drifts, Snow! Real Magic snow gra
   Resistance, Hearth fuel audit and fuel tooltip, Warmed, Chilled and Spicy food, Cold Sweat's Hearth, Boiler, Icebox,
   waterskin and food bridged to the pack's body temperature, acclimation as a per-entity API (CS-59 b), Warm and Cool
   clothing tooltips and JEI pages, deep snow frost; CS-61 to CS-66 opened with their defaults built.
+- 2026-12-06: phase 5 built in Creative Elements, Brewin' and Chewin' and KubeJS (`temperature #10` to `#16`, `#34` to
+  `#36`, `blockrunner #32` at Testing): water temperature by biome and season, fluids the player is in, lava, tanks and
+  pipes, heat and cold sources with walls, wetness and drying, waterskins and cauldrons, Sticky, soul fire burning
+  backwards and drawn down, glass near heat, heat-treated glass, kegs on the new scale with WTHIT; CS-67 to CS-73
+  opened with their defaults built. Art needs: heat-treated glass texture, Sticky icon (interim copies).

@@ -45,6 +45,7 @@ public final class ColdSweatBridge {
 		MinecraftForge.EVENT_BUS.addListener(ColdSweatBridge::onPlayerTick);
 		MinecraftForge.EVENT_BUS.addListener(ColdSweatBridge::onInsulationTick);
 		MinecraftForge.EVENT_BUS.addListener(HearthFuelTooltip::onTooltip);
+		WaterskinBridge.register();
 		MinecraftForge.EVENT_BUS.addListener(EventPriority.LOWEST, true, ColdSweatBridge::onModifierAdd);
 	}
 
@@ -75,10 +76,8 @@ public final class ColdSweatBridge {
 		Temperature.Trait trait = event.getTrait();
 		TempModifier mod = event.getModifier();
 		if (mod instanceof WaterskinTempModifier && trait == Temperature.Trait.CORE) {
-			double units = mod.getNBT().getDouble("Temperature") * Math.max(1, mod.getExpireTime());
+			// phase 5 (row temperature #10): the drink or pour is the pack's, from the skin's water (WaterskinBridge)
 			event.setCanceled(true);
-			TempParams p = WorldTemperature.params();
-			BodyTemperature.set(player, BodyTemperature.get(player) + ClothingRules.fromColdSweatBody(units, p));
 		} else if (mod instanceof FoodTempModifier && (trait == Temperature.Trait.CORE || trait == Temperature.Trait.BASE)) {
 			event.setCanceled(true);
 			if ("cold_sweat:filled_waterskin".equals(mod.getNBT().getString("item"))) return;

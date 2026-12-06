@@ -99,5 +99,13 @@
   "creativeelements.fuel.hearth.heat": "Hearth %s heat",
   "creativeelements.fuel.hearth.cold": "Hearth %s cold",
   "creativeelements.fuel.boiler": "Boiler %s",
-  "creativeelements.fuel.icebox": "Icebox %s"
+  "creativeelements.fuel.icebox": "Icebox %s",
+  "block.creativeelements.heat_treated_glass": "Heat-Treated Glass",
+  "effect.creativeelements.sticky": "Sticky",
+  "effect.creativeelements.sticky.description": "Covered in something sweet and sticky: slower, with lower jumps, until water washes it off.",
+  "tooltip.creativeelements.endothermic": "Endothermic: pulls the air nearby toward warm, cooling hot places and warming cold ones",
+  "creativeelements.wthit.block_heat": "Heat: %s",
+  "creativeelements.wthit.block_heat.value": "%s (%s)",
+  "creativeelements.wthit.block_heat.soul": "Endothermic, toward %s",
+  "config.waila.plugin_creativeelements.block_heat": "Block Heat"
 }
