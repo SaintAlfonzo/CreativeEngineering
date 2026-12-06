@@ -4,7 +4,7 @@
 **Type:** decisions doc for [plan_food_farming.md](plan_food_farming.md). Only questions still waiting on the owner.
 
 Answer by id in chat ("DI1 rec, FM3 alt") or after `Answer:`; "rec" takes the recommended option. An answered item
-becomes a ruling in the plan and leaves this file. The file is deleted when it is empty. Every recommendation is an
+becomes a ruling in the plan and leaves this file. When it is empty it stays, with a note saying so, for reuse by testing and fixes. Every recommendation is an
 agent proposal.
 
 Raspberry Pie questions (food values, diversity, the Diet Log) are in
@@ -15,18 +15,8 @@ Raspberry Pie questions (food values, diversity, the Diet Log) are in
 - **DI1** (`dish-merges #1`, `merges/dishes #10`, `merges/dishes #13`): the food mods have many near-identical burgers
   and patties. You skipped this one twice and asked to have it at the end of the queue. Rec: the agent makes a sheet of
   every burger and patty with its recipe and a proposed survivor, and you mark it. Alt: keep them all. Answer:
-- **OC1** (`dishes/ocean #13`, `ocean-foods #1`): two rulings on poisonous fish. On 2026-11-18: raw fugu 5 %, fugu in a
-  dish 0.5 %, with Wither and Poison. On 2026-11-22: a new Toxin effect, where the row text says 25 % for raw and a tiny
-  chance for cooked. Rec: Toxin, 25 % raw, 0.5 % cooked or in a dish, pufferfish included. Alt: keep 5 % for raw.
-  Answer:
-- **WC1** (`wild-crops #14`, `farming/wild-crops #3`): five Terralith biomes grow no wild crops: crystal, desert and ice
-  caves, mountain steppe, skylands. You already accepted bare rock, ice and gravel biomes. Rec: accept the three caves,
-  give the steppe and skylands the crops of their nearest climate. Alt: accept all five. Answer:
-- **HH1** (`largecontent/mod-additions #59`): the salt lick wears through four textures today. Your later note wants
-  three layers that shrink, then an empty block. Rec: replace the wear stages with the shrinking layers. Alt: keep what
-  is built. Answer:
-- **CK1** (`cooking/oven #2`): the oven's crafting patterns are placeholders, so later bakeware builds on them. Rec:
-  keep the current patterns, after a clash check against every mod's recipes. Alt: you give new patterns. Answer:
+
+OC1, WC1, HH1 and CK1 were answered 2026-12-05 (owner); rulings in [plan_1.3.1.md](plan_1.3.1.md) section 0.1.
 
 ## Baking, dishes and ingredients
 
@@ -113,6 +103,9 @@ Raspberry Pie questions (food values, diversity, the Diet Log) are in
 - **FM16** (`mobs/bees #2`): design of the anchored bee hive. Rec: bees that die respawn in their hive the next day, and
   bees in a crafted hive get a random name. Alt: drop. Answer:
 
+- **FM17** (no row): [crop_yields.md](crop_yields.md) says Fortune is stripped from 77 crop tables, the boot log of run
+  r1204w says 71. Rec: the agent counts the tables and fixes whichever is wrong. Alt: leave it. Answer:
+
 ## Seasoning, cans and kitchen
 
 - **SE1** (`food/seasoning #12`): level and price for the remaining flavor trades. Rec: same as the butcher's current
@@ -136,6 +129,9 @@ Raspberry Pie questions (food values, diversity, the Diet Log) are in
   feathers, at the chicken's rate. Alt: name them. Answer:
 - **HH3** (`largecontent/mod-additions #57`): a water trough speeds up baby growth by about 20 %. How much should it be?
   Rec: 50 %. Alt: 100 %. Answer:
+- **HH4** (`largecontent/mod-additions #60`): should villages inside meta structures get crow nests on their roofs?
+  `RoofNests.java` only accepts `#minecraft:village`, so they may get none (not proven). Rec: yes. Alt: leave them out.
+  Answer:
 - **HD1** (`largecontent/mod-additions #51`): which greens can replace fern in the Candied Salad? Rec: anything the pack
   tags as a salad ingredient. Alt: cabbage leaf and dandelion only. Answer:
 - **HD2** (`hostile-delight #1`): which endermite meats stay? Pick from the [sheet](endermite_foods_sheet.png) (local
@@ -152,7 +148,12 @@ Raspberry Pie questions (food values, diversity, the Diet Log) are in
 - **CD3** (`creativedelight/framework #5`): close the question of which quality-of-life switches the config has? Rec:
   yes, the built list is final. Alt: review the list. Answer:
 
+## Art or palettes from you
+
+OJ3 pizza textures (`baking/baked-goods #20`); OJ4 dessert cookware, muffin textures, batter uses and non-food plates
+(`baking/baked-goods #36`, `#2`, `dishes/ingredients #7`, `placeable-food #1`); OJ8 smoothie sprites (`sweets #10`).
+
 ## Asked in another doc
 
-Answer these in [plan_1.3.1_decisions.md](plan_1.3.1_decisions.md): T-OJ1 (only the cachalot blubber drop is still
-unruled), T-OJ2 (`dairy-fats-and-batter #2`), T-OJ5 (`farming/crops #56`) and BUG-D4 (`farming/crops #42`).
+T-OJ1 (only the cachalot blubber drop is still unruled; owner 2026-12-05: asked as one round here). T-OJ2, T-OJ5 and
+BUG-D4 were answered 2026-12-05, see [plan_1.3.1.md](plan_1.3.1.md) section 0.1.

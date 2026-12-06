@@ -1,5 +1,8 @@
 # Plan: Yuushya Modelling 2.4.1 backport (phases A and B)
 
+> **Superseded by [plan_dated_fixes.md](../plan_dated_fixes.md)** (2026-12-05), which holds its open rows and questions.
+> Kept as a record; do not edit.
+
 Written 2026-11-25 from the owner's request (chat 2026-11-25) and the report [yuushya_modelling.md](yuushya_modelling.md)
 (changes, bugs B1 to B4, tests `YMB-`). Nothing built yet. The fork replaces `yuushya-modelling-1.19.2-forge-2.2.0.jar`
 in `mods/` and `server_mods/`. Rows: `mod-integration #29` (phase A), `mod-integration #36` (phase B).

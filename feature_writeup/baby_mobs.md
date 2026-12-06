@@ -199,7 +199,7 @@ decompiled with Vineflower (models, renderers, `LayerDefinitions`).
   dolphins are babies (never the first of a group); `glowSquidBabyChance` likewise in caves
 - [ ] **BM-07 Config [game]:** *Server half: scratch server PASSED 2026-10-22 (SQ-OM-14, 1200 of 1200 pack members after the first are babies).* `babyModels = false` -> babies render as half-size adults; `squidBabyChance = 1` -> every
   squid after the first of a group is a baby
-- [ ] **BM-08 Without the jar [game]:** remove the jar -> existing babies are adults, no errors
+- [ ] **BM-08 Without the nested Baby Mobs [game] (ships nested in Creative Worldgen; kept, owner 2026-12-05):** run with Creative Worldgen removed or the Baby Mobs member disabled -> existing babies are adults, no errors
 - [ ] **BM-09 Spawn egg on an adult [game]:** a squid / glow squid / dolphin spawn egg used on an adult of its kind
   spawns a baby (egg used up outside creative); used on the ground it still gives an adult
 - [ ] **BM-10 Farm babies [game]:** baby mooshroom (red, brown): 26.1 shape and texture, legs walk; baby cow, pig,

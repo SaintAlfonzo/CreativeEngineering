@@ -76,6 +76,16 @@ Parts of some rows can be built before the art arrives. The list of missing art 
 | Kitchen, oven, cans | `textures/food #1` |
 | Seasoning, placeable food, textures | `food-textures #1`; `food/seasoning #20`; `textures/food #2`, `#6`, `#9`, `#11`; `textures/merges #10` |
 
+### 1.4 Moved from the other jars plan (2026-12-05)
+
+From [plan_combined_other_jars.md](old_plans_need_execute/plan_combined_other_jars.md). Hearth and Harvest rulings: section 4 and
+[hearth_and_harvest.md](hearth_and_harvest.md).
+
+| Subject | Rows |
+|---|---|
+| Hearth and Harvest, crows | `blocks/new #19`, `#21`, `#22`; `gameplay/misc #17`; `largecontent/mod-additions #10`; `locate #6` |
+| Botany Pots | `largecontent/mod-additions #35` |
+
 ## 2. Holes
 
 ### 2.1 Bugs and failed tests
@@ -709,3 +719,4 @@ mixed batches that still hold rows of other subjects.
 ## 7. Running changes
 
 - 2026-12-04: plan made from the old food and farming plans.
+- 2026-12-05: 7 rows (section 1.4), questions HH4 and FM17 and the parked art list moved here (owner, 2026-12-05).

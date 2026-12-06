@@ -6,7 +6,7 @@ and run. Several agents add to it; each adds a line to section 13.
 
 - **Status of a change:** only in its TODO row (`python3 tools/todo.py find --plan plan_1.3.1.md --open`).
 - **Open decisions:** only in [plan_1.3.1_decisions.md](plan_1.3.1_decisions.md). An answer becomes a ruling here and leaves that file.
-- **Separate:** [plan_combined_other_jars.md](old_plans_need_execute/plan_combined_other_jars.md) (Delight, Brewing, Engineering, Equipment, Worldgen, Oxidation, Flesh), [plan_flesh_2.md](plan_flesh_2.md), [plan_cold_sweat.md](plan_cold_sweat.md) section 6 (snow), [plan_raspberry_pie.md](plan_raspberry_pie.md) (Raspberry Pie), [plan_scratch_testing.md](plan_scratch_testing.md) (scratch test tool rows of Generators and Tests, moved there 2026-12-04).
+- **Separate:** [plan_flesh_2.md](plan_flesh_2.md), [plan_cold_sweat.md](plan_cold_sweat.md) section 6 (snow), [plan_raspberry_pie.md](plan_raspberry_pie.md) (Raspberry Pie), [plan_scratch_testing.md](plan_scratch_testing.md) (scratch test tool rows of Generators and Tests, moved there 2026-12-04).
 
 ## Contents
 
@@ -48,6 +48,10 @@ Questions from the old decision lists that no longer need an answer.
 | F1-U5 | R4 |
 | CMP-D3, P8 | R5 |
 | CR-D1 | Built: `spawnRadius 0` in the test config; the 1.2.02 boot passes (r1203) |
+| OC1 | Toxin effect: 25% raw, 0.5% cooked or in a dish, pufferfish included (owner, 2026-12-05; `ocean-foods #2`) |
+| WC1 | Caves (crystal, desert, ice) and mountain steppe stay bare, accepted; skylands gets the common crops of biomes with similar temperatures, owner reviews the result (owner, 2026-12-05; `wild-crops #15`) |
+| HH1 | Salt lick: replace the wear stages with three shrinking layers, then an empty block (owner, 2026-12-05; `largecontent/mod-additions #59`) |
+| CK1 | Oven patterns kept, after a clash check against every mod's recipes (owner, 2026-12-05; `oven #9`) |
 | F2-D5 | The rabbit trap works; the test setup removed the animals (`mod-integration #44` Complete) |
 | F2-D1 | Test rewritten as recommended; SQ-SPF-51 still fails, so it is a bug to diagnose (section 11.3) |
 | F1-D11 | Built: `/place` skips the parts' biome checks; SQ-CWG-06 still fails, cause unproven (section 11.3) |
@@ -62,6 +66,31 @@ Questions from the old decision lists that no longer need an answer.
 | OJ9 | Ruled earlier (R28, R31), built later |
 | OJ10, OJ11 | Closed, nothing left |
 | FX-2 | 1.3.0 was copied out after the changelog reword (owner, 2026-12-04), so the record matches the machines; `--snapshot` repeated (`releases #3`) |
+| REL-1 | Accept the loss: no carry-over of baby_mobs, creative_labels and more_mooblooms values (owner, 2026-12-05; `releases #2`) |
+| CONF (FX-3, SR-D1, SR-D2, SR-D5, SR-D6, F2-D2, F2-D3, F2-D4, F2-D6, F1-D10, F1-D3) | Confirmed as built (owner, 2026-12-05); `structure_group_estimates.md` still to be committed as generated output |
+| R4-1 | Fix the docs: crow nests stay about 1 in 10 forest chunks (owner, 2026-12-05; `largecontent/mod-additions #73`) |
+| R4-2 | All golden and gilded food can be eaten at full hunger (owner, 2026-12-05); audit every golden and gilded food, fix `roll_delight.md` (`largecontent/mod-additions #39`) |
+| R4-3 | Dragon Tonic -> Dragon Brew: a 2-step Brewin' and Chewin' style keg brew (first fluid dragon breath, second Dragon Tonic), keg only, stack 32, texture review against the other brews (owner, 2026-12-05); needs its own row |
+| R4-4 | Blazing Apple stays Fire Resistance I; the pack caps effects that gain nothing above I; fix `hostile_delight.md` (owner, 2026-12-05; `#45`) |
+| R4-5, R4-6 | R4-5: drop the 15 % comparison (`structures/metas #13`). R4-6: owner looks at one waystone ruin in game, then the test text follows (owner, 2026-12-05) |
+| DC-1 | Investigate placeable dreamcatcher models or textures in jars not installed; +5 levels from 0 on every sleep, hand rule kept (owner, 2026-12-05; `gameplay/misc #18`) |
+| FX-1, CR-D2, SNOW-D4 | Keep wagon witch spawns and fix ST-317; keep the 1.2.02 set and add a 1.3.0 boot-1 set after 1.3.0 ships; skip a carried FOV 0.25 (owner, 2026-12-05) |
+| F1-D7, F1-D8, F1-D9 | Remove the microblock recipe. Electrum mixing: the only Create mixing recipe makes Create Additions electrum, so re-point it to `i.ingot_electrum`. Netherite plate (`vintageimprovements:netherite_sheet`) only by the existing 3-blow helve hammer recipe; remove the pressing recipe and any other source (owner, 2026-12-05; `tooling/generators-and-tests #3`) |
+| CMP-D4 | Face slot had raw item and slot names, hands slot missing; full Curios slot audit: dump every slot, add items that logically fit, disable slots nothing fits (owner, 2026-12-05; `creative-compat-publish #40`) |
+| CMP-D6, CMP-D1, CMP-D5, CMP-D7, CMP-D8 | All five MCA rings fit the ring slot; shift-click armor fills cosmetic slots; Lightman's Currency buttons removed from both inventories (Team Manager kept reachable another way); Curios columns fit screen height; agent drafts attribute descriptions (owner, 2026-12-05) |
+| CMP-D2 | Palette swap the outlines and borders to the Engineer's GUI borders, paint the treated wood texture on the blank areas; previews first (owner, 2026-12-05; `creative-compat-publish #44`); sources.csv rows |
+| CMP-D9 | Empty corpse: 2 hits to a skeleton, 2 hits to destroy it, never any drops (owner, 2026-12-05; `creative-compat-publish #48`) |
+| SNOW-D5, SNOW-D6 | D5: camera smoothing only. D6: no Walk Through line on unripe crops (they walk at 1.00x) (owner, 2026-12-05; `blockrunner #22`, `#23`) |
+| CR-D4, BUG-D7 | Creative Delight mixin hands the knife back in creative; split items 1273, 1232 and 307 out of `hearth-and-harvest #2` (owner, 2026-12-05) |
+| F1-D1, F1-D2, F1-D2b, F1-D2c, F1-D5, F1-D6 | Delete the rusty trapdoor splashing recipe; no hand-craft for cut and plate iron; add rusty ingot, nugget and sheet metal to the removed list; door and trapdoor stages exposed, weathered, rusted hand-craft to rusty; compressed steel plate block is the same block with 9 to 1; add the four missing plate block recipes now (owner, 2026-12-05) |
+| T-CM1, CR-D3 | Build the persistent JEI tooltip and color cache now (`performance-and-server #13`); AMD draw-call crash stays pinned (`#8`) (owner, 2026-12-05) |
+| BUG-C1, T-CLOSE, BUG-D5, T-BF4, T-CM2 | Apply the held status changes (owner, 2026-12-05) |
+| BUG-D3, BUG-D4 | Audit all armor textures and models, allow trims only on standard vanilla-shaped armor that takes trims in later versions. Grass, ferns, flowers and other pass-through plants with no growth stages show no WTHIT season line (owner, 2026-12-05) |
+| T-CM3, T-BF3, T-BF5 | Review all 199 loading tip drafts; fold R7 into the F5 rerun; the 91 failed compat recipes are done in U-P2 (owner, 2026-12-05) |
+| T-OJ2, T-OJ5, T-OJ6, T-OJ1, SR-D4 | Cauldron recipe helper, folding in the sap and salt cauldron tweaks; no adzuki replant mixin; hanging pots: owner looks, then remove, include in the flower test world; T-OJ1 goes to the food plan's decisions; flesh mobs: Harvesting is only an extra Looting level, no roll of its own (owner, 2026-12-05) |
+| Rusty sets | Quark rusty iron plate dropped; Dustrial Decor rusty blocks and the Dramatic Doors rusty doors built from them are named Old; Immersive Weathering rusted stages keep their name (owner, 2026-12-05; `mod-integration #106`) |
+| RUSTY-1 | Display names read Old <base name>, ids unchanged (owner, 2026-12-05; `mod-integration #106`) |
+| T-BF2, T-BF6 | T-BF2: stone under the crosshair is correct, no bug (owner, 2026-12-05). T-BF6: flesh spilling into a biome that is not a flesh Heap turns to rotten flesh blocks (`i.rotten_flesh_block`) at world generation (owner, 2026-12-05; `tooling/scratch-1115-follow-ups #16`, new Biomes row) |
 
 Prompts P1 to P7 and P9 of the wave 1 update live on as CMP-D1, CMP-D2 and CR-D4 in the decisions doc, and
 RP-D1 to RP-D5 in [plan_raspberry_pie_decisions.md](plan_raspberry_pie_decisions.md).
@@ -510,6 +539,11 @@ Open decisions: [plan_1.3.1_decisions.md](plan_1.3.1_decisions.md). Settled ones
 
 ## 13. History
 
+- 2026-12-05: from [plan_combined_other_jars.md](old_plans_need_execute/plan_combined_other_jars.md) (owner, 2026-12-05): Creative Split
+  `creativesplit/audit #1`, `deps #26`, `deps #27`, `ids #24`, `ids #25`, `regression #14`; loading tips
+  `ui/loadingtips #1` to `#4`. T-OJ7 and the parked art list left the decisions doc for the dated fixes and food and
+  farming plans.
+
 - 2026-12-04: crash, worldgen and gameplay Bug rows of step 0, 1, 2, 5 and 7 (the `server-stability`, `earth-fill`, `seasoning #31`, `gear-tuning`, `hostile-delight #2`, `#3`, `pack/server #19`, `#25`, `#37` rows and others) moved to [plan_serious_fixes.md](plan_serious_fixes.md); `python3 tools/todo.py find --plan plan_serious_fixes.md` lists them. Their decisions stay here.
 
 - 2026-12-02: section 10 (snow rules, SN-1 to SN-15) added; later the same day SN-16 to SN-20 and the 3-block sink (SN-4 changed); SNOW-D0, D1 and D7 answered; rows `blockrunner #26` to `#31`, `mod-integration #63`, `#64` added, `#59` and `blockrunner #24` unpinned; snow flip removed from step 0a.
@@ -522,3 +556,6 @@ Open decisions: [plan_1.3.1_decisions.md](plan_1.3.1_decisions.md). Settled ones
 - 2026-12-04: consolidated (owner request). Sections 3.3c, 9 and 12 moved to [plan_1.3.1_decisions.md](plan_1.3.1_decisions.md), settled items to section 0.1; sections 4 to 7 reduced to row ids; 11.3 refreshed from r1203 and r1204; 14 bug rows added; 1.3.0 leftovers in 1.3. The five merged plans and the old decision list are in `plans_archive/`.
 - 2026-12-04: snow rules, rows and questions moved to [plan_cold_sweat.md](plan_cold_sweat.md) (owner request).
 - 2026-12-04: Raspberry Pie rows, rulings and questions moved to [plan_raspberry_pie.md](plan_raspberry_pie.md) (owner request).
+- 2026-12-05: every open decision answered by the owner (section 0.1); only the owner looks T-BF2 and T-BF6 remain in the decisions doc.
+- 2026-12-05: rows added from the answers: `mod-integration #106` to `#109` (rusty sets, Dragon Brew, golden food audit, flesh Looting), `hearth-and-harvest #10` to `#12` (BUG-D7 split), `creative-compat-publish #50`, `#51` (Curios audit, LC buttons), `jei-coverage #35` (armor trims), `dairy-fats-and-batter #4` (cauldron helper). Dreamcatcher stays on `gameplay/misc #18`.
+- 2026-12-05: all decisions answered (section 0.1); the decisions doc is kept for the build-time items B-1 to B-8 (owner).

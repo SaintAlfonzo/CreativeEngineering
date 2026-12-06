@@ -21,7 +21,7 @@ Columns: open rows = rows of the plan (by `plan` field, now or before the 2026-1
 | [plan_bugfix_r1118.md](plan_bugfix_r1118.md) | 7 | 2026-11-28 | - (merged into [plan_dated_fixes.md](../plan_dated_fixes.md)) |
 | [plan_cb_publish.md](plan_cb_publish.md) | 4 | 2026-11-28 | `creativebrewing/publish #9` |
 | [plan_cd_namespace.md](plan_cd_namespace.md) | 8 | 2026-11-28 | - |
-| [plan_combined_other_jars.md](plan_combined_other_jars.md) | 145 | 2026-12-01 | 145 rows (`todo.py find --plan plan_combined_other_jars.md`) |
+| [plan_combined_other_jars.md](plan_combined_other_jars.md) | 145 | 2026-12-01 | - (merged into [plan_dated_fixes.md](../plan_dated_fixes.md), food and farming, 1.3.1) |
 | [plan_corpses.md](plan_corpses.md) | 8 | 2026-11-30 | `corpses #9` |
 | [plan_creative_delight.md](plan_creative_delight.md) | 7 | 2026-11-28 | - (merged into [plan_food_farming.md](../plan_food_farming.md)) |
 | [plan_creative_flesh.md](plan_creative_flesh.md) | 0 | 2026-12-01 | - (merged into [plan_flesh_2.md](../plan_flesh_2.md)) |
@@ -78,4 +78,4 @@ Columns: open rows = rows of the plan (by `plan` field, now or before the 2026-1
 | [plan_wave2_publish.md](plan_wave2_publish.md) | 3 | 2026-11-29 | - (merged into [plan_raspberry_pie.md](../plan_raspberry_pie.md)) |
 | [plan_wood_bucket_batch_1121.md](plan_wood_bucket_batch_1121.md) | 13 | 2026-12-01 | - (merged into [plan_dated_fixes.md](../plan_dated_fixes.md)) |
 | [plan_worldgen_edit.md](plan_worldgen_edit.md) | 0 | 2026-11-28 | - |
-| [plan_yuushya_backport.md](plan_yuushya_backport.md) | 2 | 2026-11-28 | `mod-integration #29`, `mod-integration #36` |
+| [plan_yuushya_backport.md](plan_yuushya_backport.md) | 2 | 2026-11-28 | - (merged into [plan_dated_fixes.md](../plan_dated_fixes.md)) |

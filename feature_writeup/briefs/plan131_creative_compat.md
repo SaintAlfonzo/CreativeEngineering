@@ -271,10 +271,10 @@ Build target for every code step: `./gradlew :creativeCompat:build --offline`, t
 
 ## 3. Section 9 decisions
 
-- CP-1 (`corpses #3`): no Compat code; keep pinned on `loot/tables #1`. E30 does not touch ancient corpses.
-- CP-2 (`gameplay/tnt-and-portal #38`, `tooling/scratch-1115-follow-ups #2`): keep pinned (owner, 2026-11-29). E31
+- Decision CP-1 (`corpses #3`): no Compat code; keep pinned on `loot/tables #1`. E30 does not touch ancient corpses.
+- Decision CP-2 (`gameplay/tnt-and-portal #38`, `tooling/scratch-1115-follow-ups #2`): keep pinned (owner, 2026-11-29). E31
   changes fog only, not Immersive Portals drawing; no link.
-- CP-3 (`creative-compat-publish #35`): checked. Pack `config/creativecompat-common.toml:173` and its configs_edited copy
+- Decision CP-3 (`creative-compat-publish #35`): checked. Pack `config/creativecompat-common.toml:173` and its configs_edited copy
   `fov = 0.25`, jar default `cc/CompatConfig.java:310` 0.25. Fix in step B1: both to 0.125. `cc/MovedKeys.java:66-73`
   carries Raspberry Pie's value only when `[fleet_footed]` is absent, so the shipped section wins. Test CQ-RPI-94.
 

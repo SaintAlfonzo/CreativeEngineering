@@ -1,6 +1,9 @@
 <!-- SPDX-License-Identifier: GPL-3.0-only -->
 # Combined plan: other jars
 
+> **Superseded** (2026-12-05): the last open rows moved to [plan_dated_fixes.md](../plan_dated_fixes.md),
+> [plan_food_farming.md](../plan_food_farming.md) and [plan_1.3.1.md](../plan_1.3.1.md). Kept as a record; do not edit.
+
 > Its food and farming rows moved to [plan_food_farming.md](../plan_food_farming.md) and its rows from dated fix batches to [plan_dated_fixes.md](../plan_dated_fixes.md), its Snow! Real Magic rows
 > to [plan_cold_sweat.md](../plan_cold_sweat.md) section 6 (2026-12-04). The other rows stay here.
 

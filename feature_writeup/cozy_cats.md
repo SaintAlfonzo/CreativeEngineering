@@ -285,7 +285,7 @@ CIC-10; 16 before any player-side test.
 - [ ] **CIC-20:** Cat Bed and Cat Food Bowl -> break by the right tool, drop themselves; BlockRunner soft
 - [ ] **CIC-21:** Crimson forest and End highlands -> Nether / End cats appear (rare)
 - [ ] **CIC-22:** End cat following, look at an enderman -> enderman stays calm
-- [ ] **CIC-23:** Dedicated server with a changed config value on the server only -> client matches (configs shipped, step 16)
+- [x] **CIC-23 (retired 2026-12-05, owner: the config is not synced, a server-only change cannot reach the client):** Dedicated server with a changed config value on the server only -> client matches (configs shipped, step 16)
 - [ ] **CIC-24:** DI pet shop and Villagers Sell Animals kitten crate -> cats converted, untamed, tamable with ancient fish
 
 ## 9. History
