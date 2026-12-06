@@ -549,7 +549,35 @@ reject (\[cdevtest\] .*(done=0|error=)|Unknown (item|block|block type|entity)|In
 @jars creativebrewing
 @reviewed 2026-12-04
 @from AL-27
-@draft drinking a milk bottle with a curable effect crashes the server (r1204h, IllegalClassLoadError); bot with `effect give tipsy` and `speed`, `pbot eat`, then Speed gone and Tipsy kept; run it once the pack fixes that
+# r1206: steps written (server-stability #6 fix built 2026-12-05)
+pace 0.3
+> gamerule naturalRegeneration false
+> gamerule doMobSpawning false
+> forceload add 7040 7320 7071 7351
+sleep 1
+> pbot spawn mlk 7043.5 -60 7348.5 minecraft:overworld survival
+sleep 5
+> clear mlk
+> effect clear mlk
+> pbot vulnerable mlk on
+> pbot pickup mlk off
+> pbot hunger mlk 10
+> effect give mlk brewinandchewin:tipsy 300 0
+> effect give mlk minecraft:speed 300 0
+> pbot inv mlk set 0 farmersdelight:milk_bottle 1
+> pbot inv mlk select 0
+> cdevtest player mlk
+> pbot eat mlk main
+sleep 4
+> cdevtest player mlk
+> say W3G6M read
+waitlog \] W3G6M read\s*$ 30
+expect name=mlk effects=\S*brewinandchewin:tipsy
+expect name=mlk effects=(?!\S*minecraft:speed)\S*brewinandchewin:tipsy
+> pbot remove mlk
+> forceload remove 7040 7320 7071 7351
+reject IllegalClassLoadError|PreventTaggedEffectRemoval|Exception in server tick loop
+reject (\[cdevtest\] .*(done=0|error=)|Unknown (item|block|entity)|Incorrect argument for command|Unknown or incomplete command|No player was found)
 ## SQ-W3G-07 | Shields: copper lets 80 % of a hit through from the front, all of it from behind; knockback; an axe lowers it
 @group A
 @commands one bot hits another with the bare hand and an axe

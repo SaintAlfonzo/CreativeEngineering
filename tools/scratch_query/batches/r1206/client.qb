@@ -1,0 +1,82 @@
+# Scratch run r1206 (2026-12-06): client parts of Shocked (input lock), Faraday worn models, item physics 2 JEI names.
+# Driven through tools/client_capture/run_captures.py serve (single-player world) and `qrun.py client GAME BATCH RES`.
+# Shots go to test_captures/judgement/ for the owner; those rows end LOOK.
+
+@@section 1
+@@title r1206 client checks
+@@phase client
+@@date 2026-12-06
+@@reviewed 2026-12-06
+@@jars creativecommon creativeequipment creativecompat
+@@sources feature_writeup/electrified_blocks.md feature_writeup/item_physics.md
+@@code development/creativeCommon/src/main/java/com/SaintAlfonzo/creativecommon/effect development/creativeEquipment/src/main/java/com/SaintAlfonzo/creativeequipment/faraday
+@@table world
+## CQ-ELB-01 | Shocked I locks walking for a real client; walking works again after the effect is cleared
+@group client
+@commands survival, `effect give @s creativecommon:shocked 30 0`, hold forward 40 ticks; `effect clear @s`, hold forward 40 ticks
+@pass ELB-01: under Shocked I the walk moves under 0.5 blocks; without it over 3 blocks; LOOK: zoom and the II and III locks (owner)
+@fails effect/Shocked client input mixins (Creative Common)
+@from ELB-01
+do {"cmd": "gamemode survival"}
+do {"cmd": "effect clear @s"}
+do {"cmd": "time set noon"}
+do {"cmd": "fill -3 99 -3 3 99 60 minecraft:stone"}
+do {"cmd": "fill -3 100 -3 3 103 60 minecraft:air"}
+do {"look": {"from": [0, 101.62, 0], "yaw": 0, "pitch": 0}}
+do {"fly": false}
+do {"wait": 20}
+do {"cmd": "effect give @s creativecommon:shocked 30 0"}
+do {"wait": 10}
+do {"effects": true, "expect": "creativecommon:shocked amp 0"}
+do {"walk": 40, "keys": "forward", "after": 5, "expect": "READ walk ticks \\d+ dist 0\\.[0-4]"}
+shot shocked_one
+do {"cmd": "effect give @s creativecommon:shocked 30 2"}
+do {"wait": 10}
+shot shocked_three
+do {"cmd": "effect clear @s"}
+do {"wait": 10}
+do {"walk": 40, "keys": "forward", "after": 5, "expect": "READ walk ticks \\d+ dist ([3-9]|\\d\\d)\\."}
+look ELB-01 owner: the zoom grows from I (shocked_one) to III (shocked_three); II also locks looking and the hotbar, III item use (by hand)
+
+## CQ-ELB-16 | Faraday Gloves worn in the Curios hands slot show on the arms; the Faraday chestplate draws gloves too
+@group client
+@commands `curios replace hands 0 @s with creativeequipment:faraday_glove`, empty main hand, first person shot; then the IE Faraday chestplate on, gloves off, shot
+@pass ELB-16 / ELB-17: gloves on both arms (owner shots); the curio is in the slot (READ)
+@fails faraday/FaradayGlove render layer (Creative Equipment)
+@from ELB-16 ELB-17
+do {"macro": "clean_shot"}
+do {"cmd": "gamemode survival"}
+do {"cmd": "fill 20 99 -3 26 99 3 minecraft:stone"}
+do {"cmd": "fill 20 100 -3 26 103 3 minecraft:air"}
+do {"look": {"from": [23, 101.62, 0], "yaw": 0, "pitch": 30}}
+do {"fly": false}
+do {"cmd": "curios replace hands 0 @s with creativeequipment:faraday_glove"}
+do {"wait": 20}
+do {"attack": true}
+shot glove_first_person
+do {"cmd": "curios replace hands 0 @s with minecraft:air", "allow_fail": true}
+do {"cmd": "item replace entity @s armor.chest with immersiveengineering:armor_faraday_chest"}
+do {"wait": 20}
+do {"attack": true}
+shot chestplate_first_person
+do {"screen": "inventory"}
+shot chestplate_inventory
+do {"screen": "close"}
+do {"macro": "clean_shot_end"}
+look ELB-16 owner: gloves on the arm in first person (glove_first_person, chestplate_first_person); the inventory doll shows them in third person (chestplate_inventory)
+
+## CQ-IP-46 | D&D gilded rose tools and excavation drill are not in JEI; Lava Swimmer named in JEI
+@group client
+@commands JEI searches "gilded rose", "excavation drill", "Lava Swimmer"; tooltip of a Lava Swimmer potion
+@pass IP-46: both searches n 0; IP-47: "Lava Swimmer" finds at least one entry; LOOK: the potion, splash, lingering and arrow tooltips and the effect description (owner)
+@fails removed_items.js hide list; Lava Swimmer lang (Creative Common)
+@from IP-46 IP-47
+do {"macro": "clean_shot"}
+do {"wait": "jei"}
+do {"jei_search": "gilded rose", "expect": "n 0"}
+do {"jei_search": "excavation drill", "expect": "n 0"}
+do {"jei_search": "Lava Swimmer", "expect": "n [1-9]"}
+shot jei_lava_swimmer
+do {"jei_search": ""}
+do {"macro": "clean_shot_end"}
+look IP-47 owner: jei_lava_swimmer shows the potion forms named Lava Swimmer; the effect description names fire and lava immunity (open by hand)

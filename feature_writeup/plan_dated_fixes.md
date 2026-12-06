@@ -145,6 +145,30 @@ Retired: SQ-CS2-02, -03 (DF8), FX-05 and CIC-23 (SF-D9), SQ-WG30-D03. Retargeted
 waits on `tnt-and-portal #41`), CR-16 and CR-108 (SF-D2), SQ-HOP-12 (DF12), MB-59 and BM-08 (SF-D7), SQ-WG30-C02 (radius 1000,
 DF13). Confirm next run, owner rules after: VB-12, NE-17, VN-18, CORN-09, NP-06 (`generators-and-tests #54`).
 
+### 3.5 Findings of r1206 (2026-12-06)
+
+Run doc: [scratch_run_2026-12-06.md](testing/scratch_run_2026-12-06.md). Product errors only; batch faults are in the run doc.
+
+- SQ-SALT-04: patches put the salt layers on `hearthandharvest:placed_rock_salt_block` and stone, never on
+  `salt:raw_rock_salt_block`, though `patch_salt.json` (Creative Delight vintage member) names it; `seasoning #31`, DF14.
+- SQ-W2G-09 (DY-12): soap turns `botania:red_mystical_flower` white (the dye half is fixed); Compat soap rules;
+  `dyeing #9`.
+- SQ-W2FP-06 (HTD-11): a bot under Dioxide in water reads air -17, health 20 and no effect after 14 s;
+  `DioxideDrownMixin`; `hostile-delight #2`. Same row: Blazing Apple gives Fire Resistance I; `hostile-delight #6`, DF15.
+- SQ-IP-49: walking in lava with Fire Resistance is as fast as in water (0.0777 against 0.0707 blocks a tick);
+  `LavaMovement`, `LivingEntityLavaTravelMixin`; `item-physics #20`, DF16.
+- SQ-CIF-04b boot: 2 NCH ERRORs left (`arrow_to_1_air`, `leather_to_1_air`; likely `archery.js` split arrow and quiver
+  rows, unguarded); `gear-tuning #1`.
+- SQ-PF-43: a chest minecart with a LootTable is gone after `/ccswap items` (the chest keeps its LootTable);
+  `ItemMerges.entity`; `performance-and-server #19`. Not proven: the rerun reads the cart before the scan too.
+- SQ-TL-13: `/dumpall` still blocks one tick for 27.5 s (the conversion; writes are off the tick);
+  `server-stability #5` open part.
+- SQ-PF-42: 312 ERROR lines on a fresh boot, no NoneBiomeModifier; signatures not in `perf/boot_error_baseline.csv`:
+  Separated Leaves (18), HangingEntity invalid position (3), EventSubclassTransformer ClassNotFound
+  TextureSheetParticle (3); `pack/server #37`.
+
+Not run (owner wrap-up 2026-12-06 05:06): the worldgen rows and reruns listed in the run doc section 5.
+
 ## 4. Owner rulings
 
 Copied from the old plans; built and unbuilt alike. Section numbers inside a ruling mean the old plan. "State: planned"
