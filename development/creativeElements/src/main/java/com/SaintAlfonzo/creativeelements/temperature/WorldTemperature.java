@@ -97,8 +97,20 @@ public final class WorldTemperature {
 		return TempScale.levelOf(at(level, pos), params());
 	}
 
+	/**
+	 * The steady temperature at {@code pos}: as {@link #at}, but read as if without sky access, so no weather and no time
+	 * of day (water freezing, 2.12: one edge that does not flip between day and night).
+	 */
+	public static double steady(Level level, BlockPos pos) {
+		return explain(level, pos, false).total();
+	}
+
 	/** The value with each factor's share, and what was read (the /elementstemp readout). */
 	public static Reading explain(Level level, BlockPos pos) {
+		return explain(level, pos, true);
+	}
+
+	private static Reading explain(Level level, BlockPos pos, boolean weather) {
 		TempParams p = params();
 		Reading r = new Reading();
 		ResourceKey<Level> dim = level.dimension();
@@ -141,7 +153,7 @@ public final class WorldTemperature {
 		in.sub = season.getSubSeason().ordinal();
 		in.tropical = season.getTropicalSeason().ordinal();
 		r.subSeason = season.getSubSeason().name();
-		in.sky = level.canSeeSky(pos);
+		in.sky = weather && level.canSeeSky(pos);
 		if (in.sky) {
 			in.rain = level.getRainLevel(1.0F);
 			in.thunder = level.getThunderLevel(1.0F);

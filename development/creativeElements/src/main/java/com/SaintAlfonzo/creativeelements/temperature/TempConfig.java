@@ -55,6 +55,8 @@ public final class TempConfig {
 	public final HeatConfig heat;
 	/** Phase 6: mobs (MobConfig, [temperature.mobs]). */
 	public final MobConfig mobs;
+	/** Phase 7: water freezing (FreezeConfig, [temperature.freezing]). */
+	public final FreezeConfig freezing;
 
 	private volatile TempParams snapshot;
 
@@ -204,6 +206,7 @@ public final class TempConfig {
 		effects = new EffectConfig(b);
 		heat = new HeatConfig(b);
 		mobs = new MobConfig(b);
+		freezing = new FreezeConfig(b);
 
 		b.pop(); // temperature
 	}
@@ -329,6 +332,7 @@ public final class TempConfig {
 			effects.drop();
 			heat.drop();
 			mobs.drop();
+			freezing.drop();
 			WorldTemperature.onConfig();
 		}
 	}

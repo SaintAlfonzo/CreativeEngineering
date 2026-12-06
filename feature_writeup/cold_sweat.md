@@ -521,6 +521,15 @@ Cold Sweat's Ice Resistance snowflake and vanilla's Fire Resistance flame; no bu
   -> the same damage, knockback clearly weaker in the cold and much stronger in the heat. A spider in a snowy biome is
   slowed and weak, frozen it barely moves; the same spider deep underground below a desert reads the desert, not the
   depth. (`temperature #25`)
+- [ ] **CSW-61 Water below ice:** in a snowy plains or frozen river in winter, a pond with surface ice -> over in-game
+  hours the water below freezes downward, about one block per half hour (`/gamerule randomTickSpeed 300` to watch it);
+  an ocean's ice never grows down; a torch or lit campfire beside the water keeps it liquid. (`temperature #17`)
+- [ ] **CSW-62 Water under a roof:** a covered pool (stone roof, no ice) in an ice spikes biome -> one block freezes,
+  then the ice spreads sideways and down; the same pool in a plains in summer stays water; open water below the sky
+  only ice-sheets the vanilla way. In a cold biome's summer the covered ice next to water thaws back; in its spring
+  nothing changes. (`temperature #17`)
+- [ ] **CSW-63 Frozen ocean patches:** a frozen ocean with open water between icebergs -> the open water closes over
+  slowly from its edges (much slower than vanilla's sheet), never all at once. (`temperature #17`)
 
 ## 9. History
 
@@ -545,3 +554,6 @@ Cold Sweat's Ice Resistance snowflake and vanilla's Fire Resistance flame; no bu
   animals, water mobs, pets, villagers with spawn acclimation and cold-biome leather, undead conversions, Nether fire and
   heat families, flesh mobs, slimes and magma cubes, creeper knockback, bugs): rows `temperature #9`, `#21` to `#25`;
   CSW-54 to CSW-60 added; headless CSW-H15 to H21 (MobRulesTest) in `tools/test_temperature.sh`.
+- 2026-12-06: phase 7 built (water freezing below ice and under roofs with a thaw edge, slow frozen ocean patches,
+  `[temperature.freezing]`, `temperature/Freezing`): row `temperature #17`; CSW-61 to CSW-63 added; headless CSW-H22 to
+  H24 (FreezeRulesTest) in `tools/test_temperature.sh`.

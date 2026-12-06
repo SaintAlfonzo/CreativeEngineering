@@ -449,3 +449,36 @@ they fade 2.5 s after the cause. Breeding stops by holding the adult's breeding 
 - a) As built.
 - b) Read every 20 ticks; per mob, no shared cells; sources off for mobs.
 - Recommended: a.
+
+Raised by phase 7 (`temperature #17`, 2026-12-06) under EX-4: each was built with its safe default, which stands until
+answered.
+
+CS-79. **What freezes (2.12).** Built: "covered" water is a water source below the top block of its column where that
+top block is not a fluid (below surface ice, a roof, leaves); water below open water never freezes. "Rivers included,
+oceans not": no water in an ocean biome freezes by this rule, below ice or under a roof (fish and ocean life keep their
+water). The freeze test is the steady temperature at the water (biome, season, height or underground; no weather or
+time of day) with heat sources, at 25 (the top of cold) or colder; also block light under 10 and no magma near, as
+vanilla and the melting system ask. So frozen, extreme cold and permanent winter biomes freeze all year, cold biomes
+from Late Autumn to Early Spring, temperate ones only high up; deep cave water stays liquid.
+- a) As built.
+- b) Read the full world temperature (weather and night count), or freeze at 10 (freezing level) only.
+- c) Oceans also freeze below their ice (not under roofs).
+- Recommended: a.
+
+CS-80. **Thaw and hysteresis.** Built: ice the rule could have made (covered ice touching water, in a place whose coldest
+season could freeze) thaws at 40 (the top of chilly) or warmer; between 25 and 40 nothing changes, so a block never
+flips on one edge (a cold biome's spring and autumn hold, its summer thaws from the water face). Surface ice stays
+Serene Seasons' season melt and the melting system's sources; ice in warm biomes (builds) is never thawed by this rule.
+- a) As built.
+- b) No thaw at all (frozen water stays until a source or the season melt reaches it from above).
+- Recommended: a.
+
+CS-81. **Speed and cost.** Built: an ice block looks at one random face per random tick and freezes covered water there by
+25% (thaws by 25%): about 27 minutes per neighbor at randomTickSpeed 3, so a pond under ice freezes about one block deeper
+per half hour. Covered water with no ice beside it (under a roof) is found by one column look per chunk every 16 ticks,
+at most 16 blocks below the top (about every 3.4 minutes per column, then 25%). Frozen ocean warm patches (the open water
+between icebergs) let 25% of vanilla's freeze rolls through, so they close about 4 times slower than the sheet freezes
+elsewhere; world generation keeps them.
+- a) As built.
+- b) Faster (50%) or slower (10%); patches at vanilla rate (1) or never (0). All are `[temperature.freezing]` keys.
+- Recommended: a.

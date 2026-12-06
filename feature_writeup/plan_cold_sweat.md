@@ -6,7 +6,7 @@ replacing its temperature rules with the pack's own) and for snow (deep snow, th
 drifts in worldgen). Row status and row text stay in `todo.csv`.
 
 Rows: `python3 tools/todo.py find --plan plan_cold_sweat.md --open`. Open decisions:
-[plan_cold_sweat_decisions.md](plan_cold_sweat_decisions.md) (CS-34 to CS-78 open, raised by phases 0 to 6 and snow steps S1 to S4). What the mod contains, its overlaps with the pack and the
+[plan_cold_sweat_decisions.md](plan_cold_sweat_decisions.md) (CS-34 to CS-81 open, raised by phases 0 to 7 and snow steps S1 to S4). What the mod contains, its overlaps with the pack and the
 steps to add the jar: [cold_sweat.md](cold_sweat.md).
 
 **Merged on 2026-12-05** (owner: "snow and cold sweat should be merged into 1 plan"): the snow plan (itself merged on
@@ -812,3 +812,7 @@ To check at build: Serene Seasons melt on deep drifts, Snow! Real Magic snow gra
   (the Frostbitten one waits for Frostbitten Backport's entity), Nether fire and heat families with the EX-10
   multipliers, flesh mobs, slimes and magma cubes, creeper knockback, bugs; CS-74 to CS-78 opened with their defaults
   built.
+- 2026-12-06: phase 7 built in Creative Elements (`temperature #17` at Testing): covered water (below ice, a roof or
+  leaves; not oceans) freezes slowly at the steady temperature's cold edge and such ice thaws at the chilly edge
+  (hysteresis), from ice random ticks and one column look per chunk; frozen ocean warm patches freeze at a quarter of
+  vanilla's rate; CS-79 to CS-81 opened with their defaults built.

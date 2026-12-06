@@ -89,3 +89,12 @@ Written 2026-12-06 at the split. Row status lives in `todo.csv`; this note keeps
   `lastLevel(mob)`; mixins `MobJumpMixin` (Slime and MagmaCube `m_6135_`), `CreeperKnockbackMixin` (Explosion
   `m_46061_`, scales both the server velocity and `getHitPlayers`), `SkeletonAimMixin`. The cold zombie conversion looks
   up `[temperature.mobs] frostbittenId` in the entity registry at runtime and does nothing while it is missing.
+- Temperature phase 7 (2026-12-06, water freezing, `temperature #17`): `Freezing` (game side) + pure `FreezeRules`/
+  `FreezeParams` (headless `FreezeRulesTest`), config `FreezeConfig` = `[temperature.freezing]`. Hooks: ice random
+  tick (`WaterFreezeBlockStateMixin`, same `m_222972_` HEAD as the melt mixin; the thaw cancels the ice's own tick),
+  `WaterFreezeChunkMixin` (ServerLevel.tickChunk `m_8714_` HEAD, one column per chunk every seedOneIn ticks; runs
+  beside Snow! Real Magic's replaced snow and ice roll) and `FrozenOceanPatchMixin` (Biome.shouldFreeze `m_47480_`
+  RETURN, patch = `TemperatureModifier.FROZEN.modifyTemperature(pos, -1)` answering 0.2). The temperature is
+  `WorldTemperature.steady` (explain with sky forced off: no weather, no time) plus `BlockHeat.withSources`. In this
+  pack frozen oceans are Calendar `frozen`-typed, so Serene Seasons already caps the patches at 0.1 and vanilla freezes
+  them; the mixin only slows that (without seasons the patches stay open as in vanilla).
