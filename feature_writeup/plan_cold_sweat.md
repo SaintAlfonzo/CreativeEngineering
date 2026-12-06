@@ -17,7 +17,7 @@ Nothing is built. Phases build in this order; rows inside a phase can go in any 
 | 0 | New mod Creative Elements; the parts listed in section 5 move into it first | `creative-split #1` | nothing |
 | 1 | Add the jar: configs, item merges, tags, loot, potions, names (cold_sweat.md section 4) | `largecontent/mod-additions #77` | nothing |
 | 2 | The scale and the world temperature, checked on the height graph before the rest is tuned | `temperature #1`, then `#2`, `#3`, `#4`; `#5` (graph) with them | phase 0 |
-| 3 | What the player feels and sees | `temperature #6`, `#7`; art `#26` | phase 2; art picked (2.6), textures still to build |
+| 3 | What the player feels and sees | `temperature #6`, `#7`; art `#26` | phase 2; art confirmed (2.6), textures still to build |
 | 4 | Clothing, food, Hearth fuel | `temperature #8`, `#18`, `#19` | phase 2 |
 | 5 | Water, fluids, wetness, heat sources | `temperature #10` to `#16`, `blockrunner #32` | phase 2 |
 | 6 | Mobs | `temperature #9`, `#20` to `#25` | phases 2 and 4 |
@@ -165,7 +165,8 @@ sheet is not kept in the repo). Earlier option sheets: [temp_icon_options.png](c
   snowflake. Freezing gets the vanilla frozen heart and burning the heart recolored with the lava palette as a badge at the
   top left, 36 px on the 112 px icon, 4 px in from the corner (owner, 2026-12-05; options in
   [extreme_overlays.png](cold_sweat/extreme_overlays.png)). Final preview:
-  [final_preview.png](cold_sweat/final_preview.png).
+  [final_preview.png](cold_sweat/final_preview.png). **The seven level icons with these marks and badges are
+  confirmed (owner, 2026-12-05).** Left: build the textures and the player-head drawing, with `sources.csv` rows.
 - Thermometer level textures: drawn by the owner (the 8 Cold Sweat states do not fit 7 levels).
 - Hearts: vanilla's frozen heart for every cold use (Cold Sweat's frozen heart art is not used). Burning hearts: vanilla's
   frozen heart recolored with the lava palette.
