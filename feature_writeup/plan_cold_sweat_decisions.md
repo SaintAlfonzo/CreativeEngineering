@@ -482,3 +482,55 @@ elsewhere; world generation keeps them.
 - a) As built.
 - b) Faster (50%) or slower (10%); patches at vanilla rate (1) or never (0). All are `[temperature.freezing]` keys.
 - Recommended: a.
+
+Raised by the 26.4 backports part A (`creative-split #2`, `temperature #20`, `#29`, `#30`, 2026-12-06) under EX-4: each
+was built with its safe default, which stands until answered. Built from 26.4-rc-1 (EX-6).
+
+CS-82. **The Frostbitten's icicle.** Built: its own weapon item, Sharp Icicle (`frostbittenbackport:sharp_icicle`, the
+26.4 icicle item texture), +1.5 attack damage and -2.0 attack speed (Farmer's Delight's knife numbers on stone), 4
+uses; a Frostbitten's hits never wear it, a player's break it after 4. A Frostbitten without an ice ball holds one 15%
+of the time (`[frostbitten] icicleChance`); it drops like any held zombie item (8.5%). The pack's icicle stays
+Immersive Weathering's block item (FB-5, FB-8), which has no durability.
+- a) As built.
+- b) It holds the pack's icicle instead (no durability, no knife damage), or another chance.
+- Recommended: a.
+
+CS-83. **Ice ball recipe.** Built: "2 snow + 2 ice in an X" reads snow as the Snow item (the layer, `minecraft:snow`,
+worth one snowball here): snow and ice on the diagonals of a 2x2 grid make 1 ice ball. Hammering an ice ball on the
+cutting board (or with the hammer in the grid) gives 2 ice cubes (FB-1), with Immersive Engineering and Neapolitan.
+- a) As built.
+- b) Snowballs or snow blocks instead of layers, or more than 1 ice ball.
+- Recommended: a.
+
+CS-84. **Frostbitten spawns.** Built: the vanilla cold biomes get 26.4's weights from the jar's own biome modifiers
+(10 in snowy plains, snowy slopes and jagged peaks; 25 in ice spikes, frozen river, frozen peaks
+and both frozen oceans), groups of 4; every other snowy biome (Terralith's) gets 10 and Terralith's ice caves 50
+(26.4's ice caves weight) through `mob_spawns.json` rules `frostbitten_snowy` and `frostbitten_ice_caves`.
+- a) As built.
+- b) Other weights, or no spawns outside the vanilla biomes.
+- Recommended: a.
+
+CS-85. **Two effects named Freezing.** 26.4's Freezing (`frostbittenbackport:freezing`, from potions and Frostbitten hits)
+and Creative Elements' freezing body temperature level (`creativeelements:freezing`) both show as "Freezing" in the effect
+list, JEI and JEED.
+- a) Keep both names (built).
+- b) Rename the temperature level (for example "Frozen") or the 26.4 effect.
+- Recommended: b, the temperature level, so the 26.4 name matches the potions ("Potion of Freezing").
+
+CS-86. **Who turns in powder snow.** Built: only vanilla zombies (to Frostbitten), husks and drowned (to zombies) and
+skeletons (to strays, vanilla) turn; zombie villagers and zombified piglins do not (26.4), nor other mods' zombies or
+skeletons. Any armor piece in `#minecraft:freeze_immune_wearables` (leather and the pack's warm clothing) stops it, and
+leaving the snow cancels a running conversion, skeletons included (1.19.2 skeletons kept turning once started). Deep
+snow that Creative Elements counts as powder snow (8+ layers over the feet) counts here too. Switches:
+`[conversions] powderSnow`, `skeletonLeather`.
+- a) As built.
+- b) Other mods' zombies turn too; deep snow does not count.
+- Recommended: a.
+
+CS-87. **Looks that 1.19.2 cannot match.** Built: a baby Frostbitten uses Baby Mobs' 26.1 baby zombie mesh with the
+26.4 baby texture, and no frost layer (26.4); without Baby Mobs it is the scaled adult. The Freezing effect sheds 26.4's
+snowflake particles (sent from the server every 10 ticks on average) beside 1.19.2's colored potion swirls, which an
+effect cannot replace without a mixin.
+- a) As built.
+- b) Hide the swirls for Freezing (a mixin on the effect particle color).
+- Recommended: a.

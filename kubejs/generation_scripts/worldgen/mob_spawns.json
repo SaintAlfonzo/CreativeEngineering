@@ -317,6 +317,44 @@
       ],
       "label": "plan_hearth_crow_swap.md 6.3 C1",
       "notes": "Alex's Mobs' crow no longer spawns; Hearth and Harvest's crow replaces it and spawns only from nests. AM crowSpawnWeight 0 is the second guard."
+    },
+    {
+      "id": "frostbitten_snowy",
+      "mob": "frostbittenbackport:frostbitten",
+      "action": "set",
+      "weight": 10,
+      "min": 4,
+      "max": 4,
+      "category": "monster",
+      "where": [
+        "snowy"
+      ],
+      "except": [
+        "minecraft:snowy_plains",
+        "minecraft:snowy_slopes",
+        "minecraft:jagged_peaks",
+        "minecraft:ice_spikes",
+        "minecraft:frozen_river",
+        "minecraft:frozen_peaks",
+        "minecraft:frozen_ocean",
+        "minecraft:deep_frozen_ocean"
+      ],
+      "label": "temperature #20",
+      "notes": "Frostbitten Backport's Frostbitten in every snowy biome at 26.4's snowy plains weight (10). The vanilla cold biomes keep the weights the jar's own biome modifiers give (10 or 25, as 26.4)."
+    },
+    {
+      "id": "frostbitten_ice_caves",
+      "mob": "frostbittenbackport:frostbitten",
+      "action": "set",
+      "weight": 50,
+      "min": 4,
+      "max": 4,
+      "category": "monster",
+      "add": [
+        "terralith:cave/ice_caves"
+      ],
+      "label": "temperature #20",
+      "notes": "Frostbitten in Terralith's ice caves at 26.4's ice caves weight (50). The 26.4 ice caves biome itself (temperature #32) carries its own spawns."
     }
   ],
   "conditions": [

@@ -81,6 +81,7 @@ RULED = {
 	'mca:female_zombie_villager': ('zombie', 'temperate', 'no conversion'),
 	'minecraft:stray': ('generic', 'cold', 'cold skeleton (reading)'),
 	'minecraft:husk': ('generic', 'warm', 'desert zombie (reading)'),
+	'frostbittenbackport:frostbitten': ('generic', 'cold', 'Frostbitten Backport: 26.4 Frostbite (reading)'),
 	# Nether (#23): fire and heat families
 	'minecraft:blaze': ('fire', 'hot', ''),
 	'minecraft:strider': ('fire', 'hot', ''),

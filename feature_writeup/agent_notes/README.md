@@ -65,5 +65,6 @@ the note. A new note gets a link on its subsystem's line here (add a line for a 
 - **Data catalogs** — names, lang, missing names, stack size, paintings, loot, LootJS: [missing-names-catalog](missing-names-catalog.md), [stack-sizes-catalog](stack-sizes-catalog.md), [stack-size-policy](stack-size-policy.md), [immersive-paintings-all-variants](immersive-paintings-all-variants.md), [loot-system](loot-system.md)
 
 ## Own mods, ports, textures
+- **Frostbitten Backport (26.4 backports)** — 26.4, Frostbitten, Frostbite, ice ball, Freezing effect, powder snow conversion, sharp icicle, backport: [frostbitten-backport](frostbitten-backport.md)
 - **Ported mods (small)** — Glowing Illagers, Comfortable Campfires, Bottled Air, tier 1 ports, Creative Labels, sticky notes, labels: [feature-ports-2026-10-20](feature-ports-2026-10-20.md), [sticky-notes-rebuild](sticky-notes-rebuild.md)
 - **Texture tools** — texturetools, Kivy, texture tool, palette: [texturetools-gotchas](texturetools-gotchas.md)

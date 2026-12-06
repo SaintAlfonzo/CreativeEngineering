@@ -1,0 +1,23 @@
+{
+  "entity.frostbittenbackport.frostbitten": "Frostbitten",
+  "entity.frostbittenbackport.ice_ball": "Ice Ball",
+  "item.frostbittenbackport.ice_ball": "Ice Ball",
+  "item.frostbittenbackport.sharp_icicle": "Sharp Icicle",
+  "item.frostbittenbackport.frostbitten_spawn_egg": "Frostbitten Spawn Egg",
+  "effect.frostbittenbackport.freezing": "Freezing",
+  "effect.frostbittenbackport.freezing.description": "Freezes the target as if it stood in powder snow and stops it from thawing. Fully frozen, it is slowed and takes 1.5 freeze damage every 2 seconds. Leather armor does not help.",
+  "item.minecraft.potion.effect.freezing": "Potion of Freezing",
+  "item.minecraft.splash_potion.effect.freezing": "Splash Potion of Freezing",
+  "item.minecraft.lingering_potion.effect.freezing": "Lingering Potion of Freezing",
+  "item.minecraft.tipped_arrow.effect.freezing": "Arrow of Freezing",
+  "subtitles.entity.frostbitten.ambient": "Frostbitten groans",
+  "subtitles.entity.frostbitten.hurt": "Frostbitten is hurt",
+  "subtitles.entity.frostbitten.death": "Frostbitten dies",
+  "subtitles.entity.frostbitten.throw": "Frostbitten throws",
+  "subtitles.entity.frostbitten.converted_to_zombie": "Frostbitten converts to Zombie",
+  "subtitles.entity.zombie.converted_to_frostbitten": "Zombie converts to Frostbitten",
+  "subtitles.entity.drowned.converted_to_zombie": "Drowned converts to Zombie",
+  "subtitles.entity.ice_ball.throw": "Ice Ball is thrown",
+  "subtitles.entity.ice_ball.break": "Ice Ball hits",
+  "subtitles.event.mob_effect.freezing": "Starting to freeze"
+}

@@ -1,0 +1,96 @@
+{
+  "entity.frostbitten.ambient": {
+    "sounds": [
+      "frostbittenbackport:mob/frostbite/ambient1",
+      "frostbittenbackport:mob/frostbite/ambient2",
+      "frostbittenbackport:mob/frostbite/ambient3",
+      "frostbittenbackport:mob/frostbite/ambient4"
+    ],
+    "subtitle": "subtitles.entity.frostbitten.ambient"
+  },
+  "entity.frostbitten.hurt": {
+    "sounds": [
+      "frostbittenbackport:mob/frostbite/hurt1",
+      "frostbittenbackport:mob/frostbite/hurt2",
+      "frostbittenbackport:mob/frostbite/hurt3",
+      "frostbittenbackport:mob/frostbite/hurt4"
+    ],
+    "subtitle": "subtitles.entity.frostbitten.hurt"
+  },
+  "entity.frostbitten.death": {
+    "sounds": [
+      "frostbittenbackport:mob/frostbite/death"
+    ],
+    "subtitle": "subtitles.entity.frostbitten.death"
+  },
+  "entity.frostbitten.step": {
+    "sounds": [
+      "frostbittenbackport:mob/frostbite/step1",
+      "frostbittenbackport:mob/frostbite/step2",
+      "frostbittenbackport:mob/frostbite/step3",
+      "frostbittenbackport:mob/frostbite/step4",
+      "frostbittenbackport:mob/frostbite/step5"
+    ],
+    "subtitle": "subtitles.block.generic.footsteps"
+  },
+  "entity.frostbitten.throw": {
+    "sounds": [
+      "minecraft:random/bow"
+    ],
+    "subtitle": "subtitles.entity.frostbitten.throw"
+  },
+  "entity.frostbitten.converted_to_zombie": {
+    "sounds": [
+      "frostbittenbackport:mob/frostbite/convert1",
+      "frostbittenbackport:mob/frostbite/convert2"
+    ],
+    "subtitle": "subtitles.entity.frostbitten.converted_to_zombie"
+  },
+  "entity.zombie.converted_to_frostbitten": {
+    "sounds": [
+      "frostbittenbackport:mob/zombie/convert1",
+      "frostbittenbackport:mob/zombie/convert2"
+    ],
+    "subtitle": "subtitles.entity.zombie.converted_to_frostbitten"
+  },
+  "entity.drowned.converted_to_zombie": {
+    "sounds": [
+      "frostbittenbackport:mob/drowned/convert_to_zombie1",
+      "frostbittenbackport:mob/drowned/convert_to_zombie2"
+    ],
+    "subtitle": "subtitles.entity.drowned.converted_to_zombie"
+  },
+  "entity.ice_ball.throw": {
+    "sounds": [
+      "frostbittenbackport:entity/ice_ball/bow"
+    ],
+    "subtitle": "subtitles.entity.ice_ball.throw"
+  },
+  "entity.ice_ball.break": {
+    "sounds": [
+      {
+        "name": "frostbittenbackport:entity/ice_ball/hit1",
+        "pitch": 2.0
+      },
+      {
+        "name": "frostbittenbackport:entity/ice_ball/hit2",
+        "pitch": 2.0
+      },
+      {
+        "name": "frostbittenbackport:entity/ice_ball/hit3",
+        "pitch": 2.0
+      },
+      {
+        "name": "frostbittenbackport:entity/ice_ball/hit4",
+        "pitch": 2.0
+      }
+    ],
+    "subtitle": "subtitles.entity.ice_ball.break"
+  },
+  "event.mob_effect.freezing": {
+    "sounds": [
+      "frostbittenbackport:event/mob_effects/freezing"
+    ],
+    "subtitle": "subtitles.event.mob_effect.freezing"
+  }
+}

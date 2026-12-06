@@ -6,7 +6,7 @@ replacing its temperature rules with the pack's own) and for snow (deep snow, th
 drifts in worldgen). Row status and row text stay in `todo.csv`.
 
 Rows: `python3 tools/todo.py find --plan plan_cold_sweat.md --open`. Open decisions:
-[plan_cold_sweat_decisions.md](plan_cold_sweat_decisions.md) (CS-34 to CS-81 open, raised by phases 0 to 7 and snow steps S1 to S4). What the mod contains, its overlaps with the pack and the
+[plan_cold_sweat_decisions.md](plan_cold_sweat_decisions.md) (CS-34 to CS-87 open, raised by phases 0 to 7, snow steps S1 to S4 and the 26.4 backports). What the mod contains, its overlaps with the pack and the
 steps to add the jar: [cold_sweat.md](cold_sweat.md).
 
 **Merged on 2026-12-05** (owner: "snow and cold sweat should be merged into 1 plan"): the snow plan (itself merged on
@@ -816,3 +816,7 @@ To check at build: Serene Seasons melt on deep drifts, Snow! Real Magic snow gra
   leaves; not oceans) freezes slowly at the steady temperature's cold edge and such ice thaws at the chilly edge
   (hysteresis), from ice random ticks and one column look per chunk; frozen ocean warm patches freeze at a quarter of
   vanilla's rate; CS-79 to CS-81 opened with their defaults built.
+- 2026-12-06: 26.4 backports part A built in the new mod Frostbitten Backport ([frostbitten_backport.md](frostbitten_backport.md);
+  `creative-split #2`, `temperature #20`, `#29`, `#30` at Testing): the Frostbitten, ice ball, sharp icicle, Freezing and
+  its potions, powder snow conversions with freeze-immune armor blocking, from 26.4-rc-1; CS-82 to CS-87 opened with
+  their defaults built. Part B (`#31`, `#32`) next.

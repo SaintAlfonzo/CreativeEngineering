@@ -121,6 +121,7 @@ prefix, its owner doc and the renamed ones are in
 | Hearth and Harvest plan | [hearth_and_harvest.md](hearth_and_harvest.md), [plan_hearth_crow_swap.md](old_plans_need_execute/plan_hearth_crow_swap.md) | `HNH-` |
 | Create: Power Grid overlap, port and integration report | [power_grid.md](power_grid.md) | `PWG-` |
 | Cold Sweat (cold_sweat) overlap and integration report | [cold_sweat.md](cold_sweat.md) | `CSW-` |
+| Frostbitten Backport (frostbittenbackport): Minecraft 26.4 backports | [frostbitten_backport.md](frostbitten_backport.md) | `FBB-` |
 | Energy basic mode | [energy_basic.md](energy_basic.md) | none |
 | Energy advanced mode | [energy_advanced.md](energy_advanced.md) | `(tests in power_grid.md PWG-)` |
 | Cozy's Improved Cats and Domestication Innovation overlap and integration report | [cozy_cats.md](cozy_cats.md) | `CIC-` |
