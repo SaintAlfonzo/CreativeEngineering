@@ -6,7 +6,7 @@ replacing its temperature rules with the pack's own) and for snow (deep snow, th
 drifts in worldgen). Row status and row text stay in `todo.csv`.
 
 Rows: `python3 tools/todo.py find --plan plan_cold_sweat.md --open`. Open decisions:
-[plan_cold_sweat_decisions.md](plan_cold_sweat_decisions.md) (CS-34 to CS-66 open, raised by phases 0 to 4 and snow steps S1 to S4). What the mod contains, its overlaps with the pack and the
+[plan_cold_sweat_decisions.md](plan_cold_sweat_decisions.md) (CS-34 to CS-78 open, raised by phases 0 to 6 and snow steps S1 to S4). What the mod contains, its overlaps with the pack and the
 steps to add the jar: [cold_sweat.md](cold_sweat.md).
 
 **Merged on 2026-12-05** (owner: "snow and cold sweat should be merged into 1 plan"): the snow plan (itself merged on
@@ -806,3 +806,9 @@ To check at build: Serene Seasons melt on deep drifts, Snow! Real Magic snow gra
   pipes, heat and cold sources with walls, wetness and drying, waterskins and cauldrons, Sticky, soul fire burning
   backwards and drawn down, glass near heat, heat-treated glass, kegs on the new scale with WTHIT; CS-67 to CS-73
   opened with their defaults built. Art needs: heat-treated glass texture, Sticky icon (interim copies).
+- 2026-12-06: phase 6 built in Creative Elements (`temperature #9`, `#21` to `#25` at Testing): mob kinds and ranges
+  from [mob_temperature.csv](cold_sweat/mob_temperature.csv) (EX-14, for review), animals with the pull and size tiers,
+  pets never damaged, water mobs, villagers with spawn acclimation and cold-biome leather (EX-10), undead conversions
+  (the Frostbitten one waits for Frostbitten Backport's entity), Nether fire and heat families with the EX-10
+  multipliers, flesh mobs, slimes and magma cubes, creeper knockback, bugs; CS-74 to CS-78 opened with their defaults
+  built.

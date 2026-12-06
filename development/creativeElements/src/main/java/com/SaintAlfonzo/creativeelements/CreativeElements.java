@@ -163,6 +163,11 @@ public class CreativeElements {
 		MinecraftForge.EVENT_BUS.addListener(EventPriority.NORMAL, false,
 				net.minecraftforge.event.entity.player.PlayerEvent.PlayerLoggedOutEvent.class,
 				event -> com.SaintAlfonzo.creativeelements.temperature.BlockHeat.forget(event.getEntity().getUUID()));
+		// Phase 6 (plan_cold_sweat.md 2.8; rows temperature #9, #21 to #25): mob temperature ranges and kinds (table
+		// creativeelements/mob_temperature.csv), spawn acclimation and cold-biome leather, undead conversions, Nether
+		// families, slimes, creepers, bugs; mixins MobJumpMixin, CreeperKnockbackMixin, SkeletonAimMixin.
+		MinecraftForge.EVENT_BUS.addListener(com.SaintAlfonzo.creativeelements.temperature.MobTemperature::onLivingTick);
+		MinecraftForge.EVENT_BUS.addListener(com.SaintAlfonzo.creativeelements.temperature.MobTemperature::onBaby);
 		// Glass near heat, heat-treated glass, soul fire drawn downward (rows temperature #34, #35, #36; glass/)
 		com.SaintAlfonzo.creativeelements.glass.ElementsGlass.register(modEventBus);
 		if (FMLEnvironment.dist == Dist.CLIENT) {

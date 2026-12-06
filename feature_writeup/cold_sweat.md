@@ -495,6 +495,32 @@ Cold Sweat's Ice Resistance snowflake and vanilla's Fire Resistance flame; no bu
 - [ ] **CSW-53 Keg on the new scale:** a keg in a comfortable room, then beside a lit campfire, then in a snowy biome ->
   WTHIT "Temperature: Comfortable (50)" then Warm, then Cold, and "Keg speed" between 75% and 125%; a beer needing
   cold ferments only in the cold. (`temperature #15`)
+- [ ] **CSW-54 Animals and pets:** in a snowy plains at night, `/summon` a chicken, a cow and a tamed wolf (or a tamed
+  cat) and keep them in the cold: the chicken stops breeding, then is slowed, then loses a heart every 10 s only past
+  +3 (a warm-range small animal such as a parrot); the cow only slows and stops breeding at +2; the tamed pet slows but
+  never takes damage. A cow that spawned in the snowy plains (not summoned elsewhere) stays fine (spawn acclimation).
+  (`temperature #9`)
+- [ ] **CSW-55 Water mobs:** a cod in a frozen ocean and a tropical fish moved into it with a bucket -> the tropical
+  fish is slowed, never damaged; out of the water they read the air. (`temperature #9`)
+- [ ] **CSW-56 Villagers:** a new snowy village -> most villagers wear leather boots, some a leather chestplate or
+  leggings, no helmets (drawn only with MCA); none take frost damage on a blizzard night. A desert villager moved by
+  boat into a snowy biome at night is slowed and stops breeding; a pillager or witch in the same spot loses a heart
+  every 10 s past +3. (`temperature #22`)
+- [ ] **CSW-57 Undead:** a skeleton in a snowy biome at night -> slowed, arrows scatter wider; frozen (freezing level)
+  for 30 s -> turns into a stray with the stray sound. A zombie in a desert at noon -> slowed and weak; burning level
+  for 30 s (lava nearby or a hot source) -> turns into a husk and is no longer on fire; a zombie frozen for 30 s stays a
+  zombie while Frostbitten Backport is not installed. (`temperature #21`)
+- [ ] **CSW-58 Nether mobs:** bring a blaze and a piglin to a snowy plains (spawn eggs): the blaze is very slow and
+  weak and loses 2 hearts every 5 s at cold; the piglin is very slow and weak; in the Nether both are fine. A flesh mob
+  (Creative Flesh) in the cold is slowed and weak, frozen it takes frost damage. (`temperature #23`)
+- [ ] **CSW-59 Slimes and magma cubes:** a slime in a cold biome jumps half as high, at freezing not at all; beside a
+  lava pool (hot) it jumps higher and now and then splits into two smaller slimes with no death puff. A magma cube in
+  the Overworld at comfortable jumps half as high; frozen, a big one takes damage, the smallest does not. (`temperature
+  #24`)
+- [ ] **CSW-60 Creepers and bugs:** let a creeper explode beside you in a snowy biome at night and in a desert at noon
+  -> the same damage, knockback clearly weaker in the cold and much stronger in the heat. A spider in a snowy biome is
+  slowed and weak, frozen it barely moves; the same spider deep underground below a desert reads the desert, not the
+  depth. (`temperature #25`)
 
 ## 9. History
 
@@ -515,3 +541,7 @@ Cold Sweat's Ice Resistance snowflake and vanilla's Fire Resistance flame; no bu
   cauldrons, lava, sticky fluids, soul fire burning backwards and drawn down, glass near heat, heat-treated glass, kegs
   on the new scale): rows `temperature #10` to `#16`, `#34` to `#36`, `blockrunner #32`; CSW-46 to CSW-53 added;
   headless CSW-H08 to H14 (HeatRulesTest) in `tools/test_temperature.sh`.
+- 2026-12-06: phase 6 built (mob temperature: kinds and ranges from feature_writeup/cold_sweat/mob_temperature.csv,
+  animals, water mobs, pets, villagers with spawn acclimation and cold-biome leather, undead conversions, Nether fire and
+  heat families, flesh mobs, slimes and magma cubes, creeper knockback, bugs): rows `temperature #9`, `#21` to `#25`;
+  CSW-54 to CSW-60 added; headless CSW-H15 to H21 (MobRulesTest) in `tools/test_temperature.sh`.
