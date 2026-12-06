@@ -362,3 +362,6 @@ temperature rules are in [plan_cold_sweat.md](plan_cold_sweat.md) section 2 and 
 
 - 2026-12-02: investigation written, nothing built. Jar read from `disabledmods/`, decompiled to
   `DecompiledMods/ColdSweat-2.4.5/src`; prefix `CSW-` added to the prefix index.
+- 2026-12-06: phase 1 of plan_cold_sweat.md built (jar in `mods/`, configs, merges, loot modifier overrides, Ice
+  Resistance mixes, names); what was done and what is left: row `largecontent/mod-additions #77` log. The merge
+  direction for goat fur is now Wardrobe's -> Cold Sweat's (plan 2.14), not as section 2.1 proposed.

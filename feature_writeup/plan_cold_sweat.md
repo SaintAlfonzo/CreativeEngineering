@@ -6,7 +6,7 @@ replacing its temperature rules with the pack's own) and for snow (deep snow, th
 drifts in worldgen). Row status and row text stay in `todo.csv`.
 
 Rows: `python3 tools/todo.py find --plan plan_cold_sweat.md --open`. Open decisions:
-[plan_cold_sweat_decisions.md](plan_cold_sweat_decisions.md) (CS-34 to CS-37 open, raised by phase 0). What the mod contains, its overlaps with the pack and the
+[plan_cold_sweat_decisions.md](plan_cold_sweat_decisions.md) (CS-34 to CS-47 open, raised by phases 0 and 1 and snow steps S1 to S4). What the mod contains, its overlaps with the pack and the
 steps to add the jar: [cold_sweat.md](cold_sweat.md).
 
 **Merged on 2026-12-05** (owner: "snow and cold sweat should be merged into 1 plan"): the snow plan (itself merged on
@@ -758,3 +758,7 @@ To check at build: Serene Seasons melt on deep drifts, Snow! Real Magic snow gra
 - 2026-12-06: snow steps S1 to S4 built (`mod-integration #15`, `#23`, `#59` to `#61`, `#63`, `#64`,
   `blockrunner #24`, `#26` to `#28`, `#30`, `#31` at Testing; `blockrunner #29` waits); CS-38 to CS-44 opened
   with their defaults built.
+- 2026-12-06: phase 1 built: Cold Sweat in `mods/` (`largecontent/mod-additions #77`): its world temperature
+  modifiers, freezing, ice drops and Hearth potions off by config; goat fur and hoglin hide merges, loot modifier
+  overrides, Ice Resistance brewing for every bottle and mixer, "Hearth Smokestack" and "Heating Boiler"; CS-45 to CS-47
+  opened with their defaults built.

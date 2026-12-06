@@ -1,0 +1,7 @@
+# Cold Sweat world settings: pack values only (plan_cold_sweat.md 2.12, row largecontent/mod-additions #77).
+# Forge fills in every other key with Cold Sweat's default on the first load.
+# Water freezing, ice melting and ice drops stay the pack's and vanilla's: Cold Sweat's own are off.
+
+[Blocks]
+	"Custom Freezing Behavior" = false
+	"Custom Ice Drops" = false

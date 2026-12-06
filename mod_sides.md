@@ -66,6 +66,7 @@ Mods are matched by **mod id**, so updating a mod to a new version needs no edit
 | both | Chimes | `chimes` | `Chimes-v2.0.1-1.19.2.jar` |  |
 | both | Citadel | `citadel` | `citadel-2.1.4-1.19.jar` | Required by: Alex's Delight, Alex's Mobs, Cloud Storage, Domestication Innovation |
 | both | Clayworks | `clayworks` | `clayworks-1.19.2-2.1.0.jar` |  |
+| both | Cold Sweat | `cold_sweat` | `ColdSweat-2.4.5.jar` | Body temperature (feature_writeup/cold_sweat.md, plan_cold_sweat.md). GPL-3.0 (its mods.toml says "v3.1", no such version: B1). Pack configs in config/coldsweat/; world temperature modifiers off until plan phase 2. Added 2026-12-06 |
 | both | Cloth Config v8 API | `cloth_config` | `cloth-config-8.3.134-forge.jar` | Required by: BetterF3, Tax Free Levels |
 | both | Cloud Storage | `cloudstorage` | `cloudstorage-1.3.4-1.19.2.jar` |  |
 | both | Clumps | `clumps` | `Clumps-forge-1.19.2-9.0.0+14.jar` |  |

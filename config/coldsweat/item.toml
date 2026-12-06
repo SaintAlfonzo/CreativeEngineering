@@ -1,0 +1,6 @@
+# Cold Sweat item settings: pack values only (plan_cold_sweat.md 2.13, row largecontent/mod-additions #77).
+# Forge fills in every other key with Cold Sweat's default on the first load.
+# No potions in the Hearth.
+
+["Hearth Extras"]
+	"Allow Potions in Hearth" = false

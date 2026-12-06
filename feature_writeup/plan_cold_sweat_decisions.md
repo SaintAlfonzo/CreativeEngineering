@@ -100,3 +100,30 @@ snowballs, freezing a snowball into a layer, Botania's snowball duplication and 
 - a) As built.
 - b) Freezing turns 9 snowballs' worth (a stack of 9 layers) into a block instead of removing it.
 - Recommended: a.
+
+Raised by phase 1 (`largecontent/mod-additions #77`, 2026-12-06) under EX-4: each was built with its safe default,
+which stands until answered.
+
+CS-45. **Comfortable range while Cold Sweat's world temperature is off (EX-7).** With its biome, height, shade, cave,
+block, entity and season modifiers disabled (`config/coldsweat/main.toml` `Disabled Temperature Modifiers`), Cold
+Sweat's world temperature is 0 everywhere, below its normal comfortable range (0.5 to 1.7), so every player would cool
+down to freezing damage. Built: difficulty `custom`, comfortable range -0.6 to 0.6, so 0 is comfortable until phase 2
+puts the pack's world temperature in.
+- a) As built; phase 2 sets the range for the pack's scale.
+- b) Keep Cold Sweat's range and turn its temperature damage off until phase 2.
+- Recommended: a; b would still show cold slowdowns and frozen hearts everywhere.
+
+CS-46. **Hoglin hide to leather.** After the merge both ways took Nether's Delight's hide: Cold Sweat's craft (1 hide ->
+2 leather) and Nether's Delight's knife cut (1 hide -> 4 leather). Built: Cold Sweat's craft removed.
+- a) As built.
+- b) Keep both.
+- Recommended: a.
+
+CS-47. **Goat fur drops.** A killed goat dropped Wardrobe's fur (in Wardrobe's code, 1 per kill) and Cold Sweat added one
+of its own (loot modifier); shearing gives Cold Sweat's. Built: Cold Sweat's kill drop is off, so a kill still gives 1
+fur (Wardrobe's item, turned into Cold Sweat's when a player picks it up); shearing unchanged. Hoglins: Cold Sweat's
+extra 1-3 hide and its leather removal are off (Nether's Delight's hoglin table stays); piglins barter Nether's
+Delight's hide at Cold Sweat's weights (hide 40, soul sprout 30).
+- a) As built.
+- b) 2 fur per kill (both drops).
+- Recommended: a. Known gap: a hopper or a mob that picks up Wardrobe's dropped fur keeps Wardrobe's item.
