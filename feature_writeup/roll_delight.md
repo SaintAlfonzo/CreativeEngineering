@@ -526,7 +526,7 @@ SQ-ROLL-03 and -04 (ROLL-07, 08, 09) OPEN: `zq useitem` tries the main hand only
 so nothing was eaten; rerun after the off-hand fallback in the probe.
 
 - [ ] **ROLL-01:** Boot with the CD jar -> no `Failed to parse` naming `roll_delight` in `latest.log`
-- [ ] **ROLL-02:** JEI search "roll" -> every kept Roll item has a recipe; Rice Roll present (D3), no Ancient Roll (D2), Salmon Maki Roll present (D12)
+- [ ] **ROLL-02:** JEI search "roll" -> every kept Roll item has a recipe; Rice Roll present (D3), Ancient Roll present (D2, kept; review: SF-D6), Salmon Maki Roll present (D12)
 - [ ] **ROLL-03:** Cut a Rice Roll and a Mushroom Roll on the board plus Salmon Maki Roll -> 3 slices each, values per 3.1.1
 - [ ] **ROLL-04:** Craft Tobiko from frogspawn + 3 Rice Roll Slices -> 3 Tobiko Rolls
 - [ ] **ROLL-05:** Break frogspawn with shears, then with a hand -> shears drop frogspawn; hand drops nothing

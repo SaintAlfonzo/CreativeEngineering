@@ -1133,7 +1133,7 @@ MB-50, MB-57 and MB-75. Tick a test once it has passed in a client; `[x]` with "
 - [ ] **MB-64 Pack overrides us:** a `kubejs/data/moremooblooms/moobloom_spawns/default.json` and a variant override take effect after `/reload` (pack order: KubeJS above our packs)
 - [ ] **MB-65 Compat tags:** `/dumptags` -> `moremooblooms:moobloom` in every tag from 4.10, and no compat pack loads when its mod is missing (MB-59 server)
 - [ ] **MB-66 Config switches:** turn off `removeMooblooms` -> BB mooblooms can be summoned again; turn it back on -> removed. Turn off `removeButtercupRecipes` -> the yellow dye recipe returns after restart; the other removals stay
-- [ ] **MB-59 Standalone:** scratch server with Forge + More Mooblooms only -> boots; feeding, shearing, regrowth, breeding work; `/datapack list` shows only `moremooblooms:witherbloom_spawns`, no BB or compat packs
+- [ ] **MB-59 Standalone (ships nested in Creative Worldgen; kept, owner 2026-12-05):** scratch server with Forge + Creative Worldgen (carries More Mooblooms) and no other pack mod -> boots; feeding, shearing, regrowth, breeding work; `/datapack list` shows only `moremooblooms:witherbloom_spawns`, no BB or compat packs
 
 **Pack side**
 - [ ] **MB-32 Fodder and cage:** Supplementaries fodder feeds a moobloom; a calf fits in a cage

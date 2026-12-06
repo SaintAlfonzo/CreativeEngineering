@@ -1,5 +1,7 @@
 # Farming for Blockheads: overlap and integration report
 
+> Open rows are in [plan_dated_fixes.md](plan_dated_fixes.md) (since 2026-12-05).
+
 > **Status 2026-12-01: closed.** Open rows moved to [plan_combined_other_jars.md](old_plans_need_execute/plan_combined_other_jars.md) (5); ledger [plan_consolidation_2026-12-01.csv](plan_consolidation_2026-12-01.csv).
 
 Investigation written 2026-11-23. Shipping Bin built 2026-11-25 (phase 1, section 4.1); rabbit trap built 2026-11-25 (phase 2, section 4.2). Jars read: Farming for Blockheads `26.3.0.2` (NeoForge, MC 26.3,

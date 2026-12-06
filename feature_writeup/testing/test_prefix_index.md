@@ -103,6 +103,7 @@ same pass as the renames.
 | `CT-` | [plan_creative_tips.md](../old_plans_need_execute/plan_creative_tips.md) |  |  | not in the README index yet |
 | `CWG-` | [creative_worldgen.md](../creative_worldgen.md) | CQ-CWG (1), SQ-CWG (10) |  |  |
 | `DA-` | [ocean_delight.md](../ocean_delight.md) |  | briefs/farming_crops.md |  |
+| `DC-` | [plan_1.3.1.md](../plan_1.3.1.md) |  |  | doc-local ruling id (owner, 2026-12-05), not a test |
 | `DDP-` | [display_delight.md](../display_delight.md) | CQ-DDP (2), SQ-DDP (7) |  |  |
 | `DF-` | [delightful.md](../delightful.md) | CQ-DF (1), SQ-DF (7) |  | not in the README index yet |
 | `DP-` | [deploy.md](../deploy.md) |  | briefs/alcohol_vineryport.md, plan_1.0.3.md |  |
@@ -187,6 +188,7 @@ same pass as the renames.
 | `RC-` | [recipes_cooking.md](../recipes_cooking.md) |  | briefs/recipes_cooking.md |  |
 | `RD-` | [rustic_delight.md](../rustic_delight.md) | SQ-RD (34) | plan_1.0.3.md |  |
 | `RE-` | [recipes_engineering.md](../recipes_engineering.md) | SQ-RE (1) | briefs/recipes_engineering.md |  |
+| `REL-` | [plan_1.3.1.md](../plan_1.3.1.md) |  |  | doc-local ruling id (owner, 2026-12-05), not a test |
 | `RFX-` | [plan_rules_fixes.md](../old_plans_need_execute/plan_rules_fixes.md) | SQ-RFX (0) |  | new 2026-11-17: dump diffs and checks of the rules fixes (namespace binding, dict keys, moved tags and trades, names, tooltip roles) |
 | `RM-` | [recipes_metal.md](../recipes_metal.md) | SQ-RM (4) | briefs/recipes_metal.md |  |
 | `ROLL-` | [roll_delight.md](../roll_delight.md) | CQ-ROLL (1), SQ-ROLL (12) | plan_meals_rolls_bbq.md |  |
@@ -194,6 +196,7 @@ same pass as the renames.
 | `RPB-` | [perf_rpack.md](../perf_rpack.md) | CQ-RPB (3) |  | new 2026-11-16, was RP- (collided with recipe_progression.md); queue CQ-RP-01 to -03 in the bench section become CQ-RPB |
 | `RPI-` | [raspberry_pie.md](../raspberry_pie.md) | CQ-RPI (40), SQ-RPI (8) |  | new 2026-11-16, was RP- (README only); queue SQ-RP and the Raspberry Pie CQ-RP rows become SQ-RPI, CQ-RPI |
 | `RPS-` | [plan_rp_standalone.md](../old_plans_need_execute/plan_rp_standalone.md) | CQ-RPS (3), SQ-RPS (5) |  | new 2026-11-21 (D8): isolation tests for Raspberry Pie standalone, Forge + solRaspberryPie only; rows in `rows/RPS.qb`; features of the mod keep `RPI-` |
+| `RUSTY-` | [plan_1.3.1.md](../plan_1.3.1.md) |  |  | doc-local ruling id (owner, 2026-12-05), not a test |
 | `RSP-` | [farmers_respite.md](../farmers_respite.md) | CQ-RSP (1), SQ-RSP (15) |  |  |
 | `RW-` | [recipes_wood.md](../recipes_wood.md) | CQ-RW (1), SQ-RW (14) | briefs/recipes_wood.md |  |
 | `SB-` | [storage_audit.md](../storage_audit.md) | SQ-SB (10) |  | not in the README index yet |

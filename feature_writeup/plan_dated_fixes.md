@@ -560,6 +560,37 @@ From [plan_batch_faults_perf_1129.md](old_plans_need_execute/plan_batch_faults_p
 - **BP-R9**: D6 follow-up: pack default for existing installs -> "Only new installs": no code and no bullet; vanilla's
   12 covers new installs, existing settings are left alone; B7 is the dev instance only (2026-11-29)
 
+### 4.19 2026-12-05: owner rulings on the open decisions
+
+- **DF8**: SQ-CS2-02 and -03 -> Retired; both already carry `@superseded` in `CS2.qb` (`generators-and-tests #40`) (owner, 2026-12-05)
+- **DF9**: SQ-EFB-16 -> Stays as is (water deeper than 2 under a structure accepted); multi-angle screenshots of
+  structures over water deeper than 2 blocks go to the owner to judge (`terrain-adaptation #2`) (owner, 2026-12-05)
+- **DF10**: Ground under villages and outposts the fill misses -> Stays off the huge dirt mound limit (owner, 2026-12-05)
+- **DF11**: Block states (about 764,000) -> The agent lists block states to cut: duplicates and redundant blocks from
+  other jars, including every Every Compat block; renders and recipes prepared for the not-so-clear cases; the owner
+  marks (`performance-and-server #29`, `pack/server #21`) (owner, 2026-12-05)
+- **DF12**: Organic Mash on hops -> Advances age 3 (same as 3 bone meals), not one stage; code, SQ-HOP-12 text and
+  changelog bullet (`vintage-delight-port #2`); replaces the hops part of SX-R10 (owner, 2026-12-05)
+- **DF13**: SQ-WG30-C02 census -> Radius 1000 blocks (row edited in `WG30.qb`; `structures/rates-and-groups #13`) (owner, 2026-12-05)
+- **T-OJ7**: Brewing publish sign-offs -> The agent rechecks against later runs, then asks (`creativebrewing/publish #3`) (owner, 2026-12-05)
+- **YM-Q1 to YM-Q4**: Text Block -> Add a recipe and a loot table; fix `isShown` if it is an upstream bug (check first);
+  show the hex color field; fix color and font pick with nothing selected (`mod-integration #111` to `#114`) (owner, 2026-12-05)
+- **YM-Q5, YM-Q6**: Item Block screen REMOVE queueing fixed now; No Collision label width fixed (`mod-integration #115`, `#116`) (owner, 2026-12-05)
+- **SF-D2**: Weeds -> Any harvest of a weed at any age, from any harvest source, removes the weed; CR-16 and CR-108
+  rewritten (`crops #61`) (owner, 2026-12-05)
+- **SF-D3**: TN-03 -> Shrapnel hurts the player who lit the TNT, per the 2026-10-29 ruling (`tnt-and-portal #41`) (owner, 2026-12-05)
+- **SF-D4**: Wine on a coaster -> Placeable (AL-52); AL-93 rewritten (`brewin-port #1`) (owner, 2026-12-05)
+- **SF-D5**: Flavors -> Temporary; left until the actual flavor changes. No action (owner, 2026-12-05)
+- **SF-D6**: Ancient Roll -> Kept (D2 2026-10-31); review its texture and recipe by rendering both, and build a tool
+  that renders recipes in the Engineer's GUI crafting table interface repeatably (`texture-tooling #3`, `#4`) (owner, 2026-12-05)
+- **SF-D7**: MB-59, BM-08 -> Kept; the tests now say More Mooblooms and Baby Mobs ship nested in Creative Worldgen (owner, 2026-12-05)
+- **SF-D8**: Stale numbers -> Docs fixed to match the code, in the doc pass (`process #14`) (owner, 2026-12-05)
+- **SF-D9**: FX-05, CIC-23 -> Retired (marked in `fixes_compat.md`, `cozy_cats.md`) (owner, 2026-12-05)
+- **SF-D10**: VB-12, NE-17, VN-18, CORN-09, NP-06 -> Confirm in the next run, the owner rules after (`generators-and-tests #54`) (owner, 2026-12-05)
+- **SF-D11**: iceboatnerf jar -> Removed (skill `add-mod`, both sides) (`mod-integration #110`) (owner, 2026-12-05)
+- **SF-D12**: AE2 meteorite coin flip -> Worldgen redirect forces it true only while a meta builds (`meta-structures #2`) (owner, 2026-12-05)
+- **SF-D13**: Cozy cat crash -> Compat mixin defers `replaceVanillaCat` to a server tick (`server-stability #8`) (owner, 2026-12-05)
+
 ## 5. Merged from
 
 Records only, not edited any more: the plans linked in section 4, plus
@@ -578,3 +609,4 @@ questions, failures and looks moved here.
   3 block range (`mod-integration #15`, snow plan).
 - 2026-12-04: the rows of steps 1 to 9 and the failures of section 2.2 moved to [plan_serious_fixes.md](plan_serious_fixes.md), with their diagnoses; DF1 to DF7 stay in this plan's decisions doc.
 - 2026-12-05: 12 rows (section 1.1), Yuushya questions Q1 to Q6 and T-OJ7 moved here (owner, 2026-12-05).
+- 2026-12-05: every open item of the decisions doc answered (owner), rulings in section 4.19; rows added or logged per ruling.

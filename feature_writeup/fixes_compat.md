@@ -461,7 +461,7 @@ All in Creative Common `src/main/java/com/SaintAlfonzo/creativeengineering/` unl
 - [ ] **FX-03 Bed patterns:** a bed decorated with a Botania and an IE banner pattern -> the patterns show on the bed; a
   vanilla creeper pattern still looks right.
 - [ ] **FX-04 Elytra patterns:** a Customizable Elytra with a Buzzier Bees banner -> the pattern shows on the wings.
-- [ ] **FX-05 D&D drill on the server:** on the dedicated server, break any block, then mine with the excavation drill
+- [x] **FX-05 (retired 2026-12-05, owner: the excavation drill is removed) D&D drill on the server:** on the dedicated server, break any block, then mine with the excavation drill
   -> no crash; the drill vein-mines unless sneaking.
 - [ ] **FX-06 D&D saw on the server:** fell a tree with the deforester saw on the dedicated server -> whole tree, no crash.
 - [ ] **FX-07 Client exits:** quit the game (NVIDIA, Distant Horizons on) -> the Java process ends and ATLauncher comes back.
