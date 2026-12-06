@@ -89,7 +89,12 @@ def install(src, name, replaces, displaced_dir, mode, note=''):
 			log('moved mods/%s -> %s/' % (f.name, displaced_dir.relative_to(ROOT)))
 	if target.exists():
 		moved.append((target.name + ' (same name)', jarstamp.stamp_of(target)))
-	shutil.copy2(src, target)
+	# copy beside, then rename over: a new inode, never a write into the old file. Scratch and perf servers hard-link
+	# mods/ jars (tools/perf/eval/eval_server.sh); writing through the link changed a running server's open jar and
+	# crashed it with ClassNotFoundException (performance-and-server #34, 2026-12-06)
+	tmp = MODS / ('.%s.installing' % target.name)
+	shutil.copy2(src, tmp)
+	os.replace(tmp, target)
 	stamp = jarstamp.stamp_of(target)
 	log('installed mods/%s %s' % (target.name, stamp or 'unstamped'))
 	ledger(target.name, stamp, ', '.join(n for n, _ in moved), ', '.join(s or 'unstamped' for _, s in moved), mode, note)
