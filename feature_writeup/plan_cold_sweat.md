@@ -755,3 +755,6 @@ To check at build: Serene Seasons melt on deep drifts, Snow! Real Magic snow gra
 - 2026-12-06: CSD-2 refined: soul fire cools down to warm (owner).
 - 2026-12-06: phase 0 built: Creative Elements split out of Creative Compat (`creative-split #1`; layout and gotchas in
   [creative-elements-split](agent_notes/creative-elements-split.md)); CS-34 to CS-37 opened with their defaults built.
+- 2026-12-06: snow steps S1 to S4 built (`mod-integration #15`, `#23`, `#59` to `#61`, `#63`, `#64`,
+  `blockrunner #24`, `#26` to `#28`, `#30`, `#31` at Testing; `blockrunner #29` waits); CS-38 to CS-44 opened
+  with their defaults built.
