@@ -45,7 +45,9 @@ public final class LevelEffect extends MobEffect {
 	public void addAttributeModifiers(LivingEntity entity, AttributeMap map, int amplifier) {
 		removeOwn(map);
 		EffectParams e = ElementsConfig.TEMPERATURE.effects.params();
-		if (EffectRules.slowness(level) && e.slowness > 0) {
+		// spicy food cancels the heat penalties (2.13, row temperature #19); FoodTemp's Spicy calls refresh when it changes
+		boolean spicy = FoodTemp.spicy(entity);
+		if (EffectRules.slowness(level, spicy) && e.slowness > 0) {
 			add(map, Attributes.MOVEMENT_SPEED, SLOW, "temperature slowness", -e.slowness);
 		}
 		double fast = EffectRules.speedBonus(level, e);
@@ -53,9 +55,16 @@ public final class LevelEffect extends MobEffect {
 		if (EffectRules.has(level, EffectRules.Feature.SLOW_ATTACK) && e.coldAttackSpeed > 0) {
 			add(map, Attributes.ATTACK_SPEED, ATTACK_SPEED, "temperature attack speed", -e.coldAttackSpeed);
 		}
-		if (EffectRules.has(level, EffectRules.Feature.WEAK_ATTACK) && e.hotAttackDamage > 0) {
+		if (EffectRules.active(level, EffectRules.Feature.WEAK_ATTACK, spicy) && e.hotAttackDamage > 0) {
 			add(map, Attributes.ATTACK_DAMAGE, ATTACK_DAMAGE, "temperature attack damage", -e.hotAttackDamage);
 		}
+	}
+
+	/** Re-applies the active level effect's attribute changes (Spicy came or went). */
+	static void refresh(LivingEntity entity, AttributeMap map) {
+		TempScale.Level active = TempEffects.activeLevel(entity);
+		LevelEffect effect = TempEffects.effect(active);
+		if (effect != null) effect.addAttributeModifiers(entity, map, 0);
 	}
 
 	@Override

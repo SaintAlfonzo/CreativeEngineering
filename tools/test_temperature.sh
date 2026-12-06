@@ -2,16 +2,17 @@
 # SPDX-License-Identifier: GPL-3.0-only
 # Offline checks of the temperature rules (plan_cold_sweat.md 2.1 to 2.6; rows temperature #1 to #4, #6, #27, #33):
 # TempCurvesTest runs the pure rule classes of Creative Elements (temperature/TempScale, TempParams, TempCurves) and
-# EffectRulesTest the phase 3 ones (EffectRules, EffectParams) with the shipped defaults. Needs development/creativeElements/build/classes (./gradlew :creativeElements:compileJava --offline first).
+# EffectRulesTest the phase 3 ones (EffectRules, EffectParams), ClothingRulesTest the phase 4 ones (ClothingRules: clothing,
+# insulation, Hearth, acclimation, food, spicy; surface/SnowPileMath deep snow frost pieces) with the shipped defaults. Needs development/creativeElements/build/classes (./gradlew :creativeElements:compileJava --offline first).
 # No game, no Minecraft classes.
 set -euo pipefail
 ROOT="$(cd "$(dirname "$0")/.." && pwd)"
 T="$(mktemp -d)"; trap 'rm -rf "$T"' EXIT
 CP="$ROOT/development/creativeElements/build/classes/java/main"
 D="$ROOT"/tools/temperature_test/com/SaintAlfonzo/creativeelements/temperature
-javac -proc:none -nowarn -cp "$CP" -d "$T" "$D"/TempCurvesTest.java "$D"/EffectRulesTest.java
+javac -proc:none -nowarn -cp "$CP" -d "$T" "$D"/TempCurvesTest.java "$D"/EffectRulesTest.java "$D"/ClothingRulesTest.java
 ok=0
-for t in TempCurvesTest EffectRulesTest; do
+for t in TempCurvesTest EffectRulesTest ClothingRulesTest; do
 	java -cp "$T:$CP" com.SaintAlfonzo.creativeelements.temperature.$t > "$T/$t.txt" 2>&1 || true
 	echo "$t:"; grep -E '^(FAIL|ALL|[0-9]+ FAILED)|Exception|Error' "$T/$t.txt" || true
 	grep -q '^ALL [0-9]* OK' "$T/$t.txt" || ok=1

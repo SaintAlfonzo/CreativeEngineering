@@ -43,7 +43,7 @@ ServerEvents.tags('item', e => {
 		i.cs_goat_fur_helmet, i.cs_goat_fur_chestplate, i.cs_goat_fur_leggings, i.cs_goat_fur_boots,
 	])
 	// Cold Sweat's tag also lists the raw leather and goat fur items, which are not worn; out, so they get no "Warm
-	// clothing" line (warm_clothing.js)
+	// clothing" line (clothing_tooltips.js)
 	global.tags.remove(e, i.t_freeze_immune_wearables, [i.leather, i.cs_goat_fur])
 })
 

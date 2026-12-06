@@ -1,21 +1,10 @@
 // SPDX-License-Identifier: GPL-3.0-only
 package com.SaintAlfonzo.creativeelements.temperature;
 
-import javax.annotation.Nullable;
-
-import com.SaintAlfonzo.creativeelements.ElementsConfig;
-
 import net.minecraft.core.BlockPos;
-import net.minecraft.core.Registry;
 import net.minecraft.nbt.CompoundTag;
-import net.minecraft.resources.ResourceLocation;
 import net.minecraft.tags.BlockTags;
-import net.minecraft.tags.TagKey;
-import net.minecraft.world.entity.EquipmentSlot;
 import net.minecraft.world.entity.player.Player;
-import net.minecraft.world.item.ArmorItem;
-import net.minecraft.world.item.Item;
-import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.level.Level;
 import net.minecraftforge.event.TickEvent;
 import net.minecraftforge.event.entity.player.PlayerEvent;
@@ -25,7 +14,8 @@ import net.minecraftforge.event.entity.player.PlayerEvent;
  * toward the world temperature at the player's eyes once a second: 1 level per 15 s by default, faster standing in
  * snow, with sky access and with no armor; slower per worn armor piece (warm clothing more, cool clothing less). Kept
  * in the player's persistent data, server side; a respawned player starts comfortable. Effects (phase 3) read
- * {@link #get} / {@link #level}; phase 4 insulation moves the target the body drifts to.
+ * {@link #get} / {@link #level}; phase 4: clothing, insulation and Cold Sweat's Hearth, Boiler and Icebox move the
+ * target the body drifts to ({@link Clothing}); levels read {@link #felt} (food and acclimation in).
  */
 public final class BodyTemperature {
 
@@ -34,9 +24,8 @@ public final class BodyTemperature {
 	public static final String BODY = "creativeelements:body_temperature";
 	/** The last world temperature the body drifted toward (what the HUD will compare against). */
 	public static final String WORLD = "creativeelements:world_temperature";
-
-	private static volatile String tagSource;
-	@Nullable private static volatile TagKey<Item> warmTag, coolTag;
+	/** The last drift target: the surroundings after clothing, insulation and Hearth-type sources (row temperature #8). */
+	public static final String TARGET = "creativeelements:target_temperature";
 
 	/** The player's body temperature (server side; comfortable before the first drift). */
 	public static double get(Player player) {
@@ -44,8 +33,23 @@ public final class BodyTemperature {
 		return data.contains(BODY) ? data.getDouble(BODY) : TempScale.comfortableCenter(WorldTemperature.params());
 	}
 
+	/**
+	 * The value levels are read from (phase 4): the body plus food (Warmed, Chilled, Spicy; row temperature #19), minus
+	 * the acclimation shift (CS-59).
+	 */
+	public static double felt(Player player) {
+		double body = get(player);
+		return Acclimation.felt(player, body + FoodTemp.offset(player, body));
+	}
+
 	public static TempScale.Level level(Player player) {
-		return TempScale.levelOf(get(player), WorldTemperature.params());
+		return TempScale.levelOf(felt(player), WorldTemperature.params());
+	}
+
+	/** The temperature the body last drifted to (surroundings after clothing and heat sources), or NaN before the first. */
+	public static double lastTarget(Player player) {
+		CompoundTag data = player.getPersistentData();
+		return data.contains(TARGET) ? data.getDouble(TARGET) : Double.NaN;
 	}
 
 	/** The world temperature last used for the drift, or NaN before the first. */
@@ -69,8 +73,13 @@ public final class BodyTemperature {
 		BlockPos eyes = new BlockPos(player.getEyePosition());
 		double world = WorldTemperature.at(player.level, eyes);
 		player.getPersistentData().putDouble(WORLD, world);
+		// phase 4: clothing, insulation and the Hearth move what the body drifts to (2.7, 2.13); acclimation follows
+		// the surroundings themselves (CS-59)
+		double target = Clothing.target(player, world);
+		player.getPersistentData().putDouble(TARGET, target);
+		if (!player.isCreative() && !player.isSpectator()) Acclimation.tick(player, world, 1.0);
 		double factor = factor(player, eyes, p);
-		set(player, TempCurves.drift(get(player), world, 1.0, factor, p));
+		set(player, TempCurves.drift(get(player), target, 1.0, factor, p));
 		// phase 3: the level effect, damage, grace and the HUD state follow the new value (TempEffects)
 		if (player instanceof net.minecraft.server.level.ServerPlayer sp) TempEffects.second(sp);
 	}
@@ -82,40 +91,18 @@ public final class BodyTemperature {
 		boolean inSnow = player.isInPowderSnow || level.getBlockState(feet).is(BlockTags.SNOW)
 				|| level.getBlockState(feet.below()).is(BlockTags.SNOW);
 		boolean sky = level.canSeeSky(eyes);
-		refreshTags();
-		int plain = 0, warm = 0, cool = 0;
-		for (EquipmentSlot slot : EquipmentSlot.values()) {
-			if (slot.getType() != EquipmentSlot.Type.ARMOR) continue;
-			ItemStack stack = player.getItemBySlot(slot);
-			if (stack.isEmpty()) continue;
-			if (warmTag != null && stack.is(warmTag)) warm++;
-			else if (coolTag != null && stack.is(coolTag)) cool++;
-			else if (stack.getItem() instanceof ArmorItem) plain++;
-		}
-		return TempCurves.driftFactor(inSnow, sky, plain, warm, cool, p);
-	}
-
-	private static void refreshTags() {
-		TempConfig cfg = ElementsConfig.TEMPERATURE;
-		String source = cfg.warmClothingTag.get() + "|" + cfg.coolClothingTag.get();
-		if (source.equals(tagSource)) return;
-		warmTag = itemTag(cfg.warmClothingTag.get());
-		coolTag = itemTag(cfg.coolClothingTag.get());
-		tagSource = source;
-	}
-
-	@Nullable
-	private static TagKey<Item> itemTag(String id) {
-		if (id == null || id.isBlank()) return null;
-		ResourceLocation rl = ResourceLocation.tryParse(id.startsWith("#") ? id.substring(1) : id);
-		return rl == null ? null : TagKey.create(Registry.ITEM_REGISTRY, rl);
+		// worn pieces, cosmetic slots included (Clothing; row temperature #8)
+		int[] n = Clothing.pieceCounts(Clothing.worn(player));
+		return TempCurves.driftFactor(inSnow, sky, n[0], n[1], n[2], p);
 	}
 
 	/** Death: the new body starts comfortable (persistent data is not copied); dimension changes keep it. */
 	public static void onClone(PlayerEvent.Clone event) {
+		CompoundTag old = event.getOriginal().getPersistentData();
 		if (!event.isWasDeath()) {
-			CompoundTag old = event.getOriginal().getPersistentData();
 			if (old.contains(BODY)) event.getEntity().getPersistentData().putDouble(BODY, old.getDouble(BODY));
 		}
+		// acclimation is kept through death too (CS-61)
+		Acclimation.copy(old, event.getEntity().getPersistentData());
 	}
 }

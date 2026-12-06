@@ -243,6 +243,7 @@ Icons are interim (EX-3; art row `temperature #26`).
 - a) As built.
 - b) Real acclimation: long exposure shifts a player's level edges, shown on the Thermometer (a phase 4 row).
 - Recommended: b as its own row with phase 4 clothing.
+- Phase 4 (2026-12-06): b built as the default, with phase 4's rows (no row of its own); its readings are CS-65.
 
 CS-60. **Grace and frost readings (EX-16, `temperature #33`).** Built: "new player" is a playtime stat under 1 minute
 at the player's first join after the update; grace counts down only while online and is kept through death. Frost:
@@ -253,3 +254,76 @@ same frost pixels, 3 px wide.
 - a) As built.
 - b) Count the whole snow depth under the feet too.
 - Recommended: a.
+
+Raised by phase 4 (`temperature #8`, `#18`, `#19`, `#28`, `blockrunner #29`, 2026-12-06) under EX-4: each was built
+with its safe default, which stands until answered. Numbers are `[temperature.clothing]`, `[temperature.acclimation]`,
+`[temperature.food]` and `[snow] deepSnowFrost*` keys in creativeelements-common.toml; tag lists in
+`kubejs/data/creativeelements/kubejs/tags/temperature_tags.js`.
+
+CS-61. **Clothing table readings (2.7).** Built: each piece is a quarter of a full set; "heat" and "cold" are above and
+below comfortable's middle (50). Metal (iron, chainmail, gold, copper, compressed iron, Botania's manasteel,
+terrasteel and elementium, Immersive Armors' heavy, warrior and steampunk, Create's copper diving gear and the goggle
+helmets on them): -1 level in heat (none while on fire or in lava), -1.5 levels in cold, never pushing below the freezing
+edge. Netherite and echo, and a partial Felsic or dragon set: 2 levels toward the middle, never past it. Leather, cloth and
+fabric = the warm clothing tag (`#minecraft:freeze_immune_wearables`): +1 level in cold, nothing in heat. Full Felsic set:
+never above the middle (and Fire Resistance, real slots only); full dragon set: always the middle. Untagged armor
+(diamond, turtle, bone, wood, prismarine, cardboard, divine, slime, wither) does nothing in the table but still slows the
+drift (EX-11). Cosmetic Armor Reworked slots count where the real slot holds nothing or untagged armor (temperature
+only, not deep snow or powder snow, which need worn pieces). Cold Sweat insulation adds 0.04 levels a point, at most 2
+levels, toward the middle only: sewn insulators, insulating curios and its insulating armor list, which the pack's
+`config/coldsweat/item.toml` cuts to the hoglin and chameleon sets (leather and goat fur are the table's).
+- a) As built.
+- b) Other sets or numbers (owner's list).
+- Recommended: a.
+
+CS-62. **Hearth fuel audit (2.13).** Built (`config/coldsweat/item.toml`): clay and clay balls are no fuel; added heat
+fuels by furnace burn time against coal 55 (blaze rod 80, blaze powder 40, fire charge 50, magma cream 40, coal coke
+110, coal coke block 1000, blaze cake 200, Boiler and Hearth); cold fuels by the snowball (snow layer 10, snow block 90
+since it is 9 snowballs, blue ice 2500, icicle 30, Icebox and Hearth), Cold Sweat's ice 250 and packed ice 1000 kept.
+The tooltip is one gray line "Fuel: Hearth 55 heat, Boiler 55". The Hearth's area effect reaches the pack's body as a
+share strength/10 of the way to comfortable's middle, like Cold Sweat's own.
+- a) As built.
+- b) Other values (owner's list).
+- Recommended: a.
+
+CS-63. **Food readings (2.13).** Built: Warmed, Chilled and Spicy are mob effects (milk does not remove them; interim
+icons copied from the warm, chilly and burning level icons, EX-3). Warm food never lifts the body past comfortable's top
+edge, cold food never past its bottom edge (the "cap per food"; a warm meal does nothing when already warm); a new warm
+meal replaces Chilled and the other way round; Spicy (+2 levels, no cap) cancels every hot-side penalty (hunger, costly
+sprinting, mining fatigue, slowness, weak attacks, no sprint, sweat, view sway, heat blur) but keeps heat damage, burning
+hearts and the speed trade-off; at burning its heat damage comes every second (3x) and is not skipped on fire or in
+lava; Fire Resistance and a full Felsic set still stop it. Lists by food dict key: warm = soups and stews, teas,
+coffees, hot chocolate and cocoa (not bubble tea); cold = ice cream, popsicles, shaved ice, ice cubes and ice sickle,
+smoothies; spicy = chili, curry, ghost pepper. Canned food is neither warm nor cold (chili stays spicy).
+- a) As built.
+- b) Cans count like their contents; or other lists.
+- Recommended: a.
+
+CS-64. **Cold Sweat bridge (waterskin, food).** Built: Cold Sweat's waterskin and food modifiers on its body
+temperature are turned into the pack's: a drunk waterskin moves the body by its total (Cold Sweat body units x 0.5 =
+points; a waterskin filled at the hottest water is about +25 points with one use), one poured over the head the same at
+once; Cold Sweat's timed foods (soul sprout, -20 for 1 minute) become Chilled or Warmed for their time. A waterskin held
+in the hotbar (Cold Sweat's carried-item temperature) is not bridged yet: phase 5 (waterskins and water temperature).
+- a) As built.
+- b) Spread a drink over 5 seconds as Cold Sweat does.
+- Recommended: a.
+
+CS-65. **Acclimation (CS-59 b, built as the default).** Built: every level edge moves toward where the player lives:
+target half of (surroundings - 50), at most 10 points (2/3 of a level), from 0 to the most in 3 in-game days (1 hour
+of play); it follows the raw surroundings, not clothing; kept through death; creative and spectator players do not
+acclimate. API for phase 6 (`Acclimation`): `get`, `set`, `setMax` (a per-entity cap, for villagers' larger one),
+`acclimateTo` (spawn acclimation), `tick`, `felt`, `level`; stored in persistent data, so any mob can carry it.
+- a) As built.
+- b) Reset on death; or a different cap or speed.
+- Recommended: a.
+
+CS-66. **Deep snow frost readings (`blockrunner #29`).** Built: a pile counts from 8 layers when the feet are more than
+1/16 block under its top (warm boots on top, light and cold-adapted mobs never freeze from it); depth is the larger of
+the pile's depth and the distance under the top (warm boots crouching: the distance only); pieces count from the feet up
+(depth 4 boots, 8 leggings, 12 chestplate, 16 all four; powder snow 1 block boots and leggings, 2 or more blocks all
+four), players only; mobs keep vanilla's any one warm piece (SN-H8). Pets (tamed animals, tamed horses and their kin)
+take no freeze damage anywhere, powder snow included, but still slow. `[snow] deepSnowFrost` switches it off.
+- a) As built.
+- b) Pets freeze like other mobs in powder snow; only deep piles spare them.
+- Recommended: a.
+

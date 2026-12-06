@@ -37,6 +37,17 @@ public final class TempConfig {
 	private final ForgeConfigSpec.DoubleValue bodyPerSecond, snowFactor, skyFactor, bareFactor, armorPiece, warmPiece,
 			coolPiece, minFactor;
 	public final ForgeConfigSpec.ConfigValue<String> warmClothingTag, coolClothingTag;
+	/** [temperature.clothing] (phase 4, row temperature #8). */
+	public final ForgeConfigSpec.ConfigValue<String> metalTag, hardTag, felsicTag, dragonTag;
+	private final ForgeConfigSpec.ConfigValue<List<? extends Number>> slotShares;
+	private final ForgeConfigSpec.DoubleValue metalHeat, metalCold, hardHeat, hardCold, warmCold, insulationPerPoint,
+			insulationMax, thermalStrength;
+	/** [temperature.acclimation] (CS-59). */
+	private final ForgeConfigSpec.BooleanValue acclimation;
+	private final ForgeConfigSpec.DoubleValue acclimationMax, acclimationShare, acclimationDays;
+	/** [temperature.food] (row temperature #19). */
+	private final ForgeConfigSpec.DoubleValue foodWarm, foodCold, foodSpicy, coldSweatBodyPoints;
+	private final ForgeConfigSpec.IntValue foodTicks, spicyDamageRate;
 	public final ForgeConfigSpec.BooleanValue enabled, coldSweatWorld;
 	/** [temperature.effects], [temperature.grace], [temperature.frost] (phase 3). */
 	public final EffectConfig effects;
@@ -139,7 +150,51 @@ public final class TempConfig {
 		coolPiece = dbl(b, "coolPiece", "Share slower per cool clothing piece (coolClothingTag).", d.coolPiece, 0, 1);
 		minFactor = dbl(b, "minFactor", "Never slower than this share.", d.minFactor, 0, 1);
 		warmClothingTag = b.comment("Item tag of warm clothing.").define("warmClothingTag", "minecraft:freeze_immune_wearables");
-		coolClothingTag = b.comment("Item tag of cool clothing (empty: none yet; clothing is phase 4).").define("coolClothingTag", "");
+		coolClothingTag = b.comment("Item tag of cool clothing: everything that cools in heat (metal, netherite, echo, Felsic, dragon).")
+				.define("coolClothingTag", "creativeelements:cool_clothing");
+		b.pop();
+
+		b.comment("Clothing (2.7): each piece moves what the body drifts to; values are levels for a full set, each piece a share",
+				"(slotShares). Heat is above comfortable's middle, cold below. Cosmetic Armor Reworked slots count where the real",
+				"slot holds no temperature clothing. Cold Sweat insulation (sewn on, curios, its insulating armor list) adds on top.").push("clothing");
+		metalTag = b.comment("Metal armor: cooler in heat (not in fire or lava), colder in cold down to the freezing edge.")
+				.define("metalTag", "creativeelements:clothing/metal");
+		hardTag = b.comment("Netherite and echo: toward comfortable from both sides, never past its middle.")
+				.define("netheriteTag", "creativeelements:clothing/netherite");
+		felsicTag = b.comment("Felsic: as netherite; a full set is heat immune and gives Fire Resistance (EX-13).")
+				.define("felsicTag", "creativeelements:clothing/felsic");
+		dragonTag = b.comment("Dragon: as netherite; a full set is immune to heat and cold.").define("dragonTag", "creativeelements:clothing/dragon");
+		slotShares = nums(b, "slotShares", "Share of a full set per piece: head, chest, legs, feet.", d.slotShares);
+		metalHeat = dbl(b, "metalHeat", "Metal in heat: levels cooler.", d.metalHeat, 0, 10);
+		metalCold = dbl(b, "metalCold", "Metal in cold: levels colder (not past the freezing edge).", d.metalCold, 0, 10);
+		hardHeat = dbl(b, "netheriteHeat", "Netherite and echo in heat: levels cooler, not past comfortable's middle.", d.hardHeat, 0, 10);
+		hardCold = dbl(b, "netheriteCold", "Netherite and echo in cold: levels warmer, not past comfortable's middle.", d.hardCold, 0, 10);
+		warmCold = dbl(b, "warmCold", "Warm clothing (warmClothingTag: leather, cloth, fabric) in cold: levels warmer.", d.warmCold, 0, 10);
+		insulationPerPoint = dbl(b, "insulationPerPoint", "Cold Sweat insulation: levels per point (a sewn goat fur is 2 cold points).",
+				d.insulationPerPoint, 0, 10);
+		insulationMax = dbl(b, "insulationMax", "Cold Sweat insulation: most levels, toward comfortable's middle.", d.insulationMax, 0, 10);
+		thermalStrength = dbl(b, "thermalStrength", "Cold Sweat's Hearth, Boiler and Icebox: share of the way to comfortable's middle per strength step of 10 (Hearth strength 10 = all the way at 1).",
+				d.thermalStrength, 0, 10);
+		b.pop();
+
+		b.comment("Acclimation (CS-59): every level edge moves toward where the player lives, over a few in-game days. Shown on",
+				"the Thermometer. Kept through death.").push("acclimation");
+		acclimation = b.define("enabled", d.acclimation);
+		acclimationMax = dbl(b, "max", "Most the edges move, in points (15 = 1 level).", d.acclimationMax, 0, 100);
+		acclimationShare = dbl(b, "share", "Share of (surroundings - comfortable's middle) the edges move toward.", d.acclimationShare, 0, 10);
+		acclimationDays = dbl(b, "days", "In-game days to move from 0 to max.", d.acclimationDays, 0, 1000);
+		b.pop();
+
+		b.comment("Food (2.13): items in #creativeelements:food/warm, food/cold and food/spicy, and Cold Sweat's own food",
+				"temperatures. In points (15 = 1 level).").push("food");
+		foodWarm = dbl(b, "warm", "Warm food: up this much, never past comfortable's top.", d.foodWarm, 0, 100);
+		foodCold = dbl(b, "cold", "Cold food: down this much, never past comfortable's bottom.", d.foodCold, 0, 100);
+		foodSpicy = dbl(b, "spicy", "Spicy food: up this much, no cap; heat penalties except damage are canceled.", d.foodSpicy, 0, 100);
+		foodTicks = b.comment("How long it lasts, ticks (3600 = 3 minutes).").defineInRange("ticks", d.foodTicks, 1, 1_000_000);
+		spicyDamageRate = b.comment("Spicy food at burning: heat damage this many times as often, stacking with fire and lava.")
+				.defineInRange("spicyDamageRate", d.spicyDamageRate, 1, 20);
+		coldSweatBodyPoints = dbl(b, "coldSweatBodyPoints", "Cold Sweat body units (-100 to 100) to points, for its waterskins and foods.",
+				d.coldSweatBodyPoints, 0, 10);
 		b.pop();
 
 		effects = new EffectConfig(b);
@@ -237,6 +292,27 @@ public final class TempConfig {
 		p.warmPiece = warmPiece.get();
 		p.coolPiece = coolPiece.get();
 		p.minFactor = minFactor.get();
+		double[] shares = arr(slotShares);
+		if (shares.length == 4) p.slotShares = shares;
+		else CreativeElements.LOGGER.warn("[creativeelements] [temperature.clothing] slotShares needs 4 numbers; using the defaults");
+		p.metalHeat = metalHeat.get();
+		p.metalCold = metalCold.get();
+		p.hardHeat = hardHeat.get();
+		p.hardCold = hardCold.get();
+		p.warmCold = warmCold.get();
+		p.insulationPerPoint = insulationPerPoint.get();
+		p.insulationMax = insulationMax.get();
+		p.thermalStrength = thermalStrength.get();
+		p.acclimation = acclimation.get();
+		p.acclimationMax = acclimationMax.get();
+		p.acclimationShare = acclimationShare.get();
+		p.acclimationDays = acclimationDays.get();
+		p.foodWarm = foodWarm.get();
+		p.foodCold = foodCold.get();
+		p.foodSpicy = foodSpicy.get();
+		p.foodTicks = foodTicks.get();
+		p.spicyDamageRate = spicyDamageRate.get();
+		p.coldSweatBodyPoints = coldSweatBodyPoints.get();
 		return p;
 	}
 

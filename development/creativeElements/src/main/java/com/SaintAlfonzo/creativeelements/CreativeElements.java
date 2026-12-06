@@ -146,6 +146,8 @@ public class CreativeElements {
 		com.SaintAlfonzo.creativeelements.temperature.TempEffects.register(modEventBus);
 		com.SaintAlfonzo.creativeelements.temperature.TempSync.register();
 		com.SaintAlfonzo.creativeelements.temperature.PlayerFrost.register();
+		// Deep snow frost (blockrunner #29): pets never hurt by freezing; the freezing itself is mixin DeepSnowFrostMixin.
+		com.SaintAlfonzo.creativeelements.surface.SnowFrost.register();
 		if (FMLEnvironment.dist == Dist.CLIENT) {
 			com.SaintAlfonzo.creativeelements.temperature.client.TempClient.init(modEventBus);
 		}

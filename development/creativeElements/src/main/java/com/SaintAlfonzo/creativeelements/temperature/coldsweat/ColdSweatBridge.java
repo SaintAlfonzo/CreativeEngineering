@@ -3,8 +3,19 @@ package com.SaintAlfonzo.creativeelements.temperature.coldsweat;
 
 import com.SaintAlfonzo.creativeelements.CreativeElements;
 import com.SaintAlfonzo.creativeelements.ElementsConfig;
+import com.SaintAlfonzo.creativeelements.temperature.BodyTemperature;
+import com.SaintAlfonzo.creativeelements.temperature.Clothing;
+import com.SaintAlfonzo.creativeelements.temperature.ClothingRules;
+import com.SaintAlfonzo.creativeelements.temperature.FoodTemp;
+import com.SaintAlfonzo.creativeelements.temperature.TempParams;
+import com.SaintAlfonzo.creativeelements.temperature.WorldTemperature;
+import com.momosoftworks.coldsweat.api.event.common.insulation.InsulationTickEvent;
+import com.momosoftworks.coldsweat.api.event.common.temperautre.TempModifierEvent;
 import com.momosoftworks.coldsweat.api.event.core.init.DefaultTempModifiersEvent;
 import com.momosoftworks.coldsweat.api.event.core.registry.TempModifierRegisterEvent;
+import com.momosoftworks.coldsweat.api.temperature.modifier.FoodTempModifier;
+import com.momosoftworks.coldsweat.api.temperature.modifier.TempModifier;
+import com.momosoftworks.coldsweat.api.temperature.modifier.WaterskinTempModifier;
 import com.momosoftworks.coldsweat.api.util.Temperature;
 import com.momosoftworks.coldsweat.api.util.placement.Matcher;
 import com.momosoftworks.coldsweat.api.util.placement.Placement;
@@ -13,12 +24,14 @@ import net.minecraft.resources.ResourceLocation;
 import net.minecraft.world.entity.player.Player;
 import net.minecraftforge.common.MinecraftForge;
 import net.minecraftforge.event.TickEvent;
+import net.minecraftforge.eventbus.api.EventPriority;
 
 /**
  * The pack's world temperature in Cold Sweat (plan_cold_sweat.md 3, row temperature #2). Loaded only when Cold Sweat
  * is (CreativeElements checks ModList first). Registers {@link PackWorldModifier} by id and puts it first on every
  * player's WORLD trait; mobs keep Cold Sweat's own (all off) until phase 6. Holds players' Cold Sweat body
- * temperature at 0 (phase 3).
+ * temperature at 0 (phase 3). Phase 4: its insulation feeds the clothing table, and its waterskins and foods move the
+ * pack's body temperature instead of its own.
  */
 public final class ColdSweatBridge {
 
@@ -30,6 +43,55 @@ public final class ColdSweatBridge {
 		MinecraftForge.EVENT_BUS.addListener(ColdSweatBridge::onRegister);
 		MinecraftForge.EVENT_BUS.addListener(ColdSweatBridge::onDefaults);
 		MinecraftForge.EVENT_BUS.addListener(ColdSweatBridge::onPlayerTick);
+		MinecraftForge.EVENT_BUS.addListener(ColdSweatBridge::onInsulationTick);
+		MinecraftForge.EVENT_BUS.addListener(HearthFuelTooltip::onTooltip);
+		MinecraftForge.EVENT_BUS.addListener(EventPriority.LOWEST, true, ColdSweatBridge::onModifierAdd);
+	}
+
+	/**
+	 * Phase 4 (row temperature #8): Cold Sweat's insulation once a second, as points for the clothing table to add on
+	 * top: sewn insulators, insulating curios and its own insulating armor list (the pack's item.toml keeps only the
+	 * hoglin and chameleon sets there; leather and goat fur are the table's warm clothing). Its armor-point protection is
+	 * not counted (EX-11's drift speed covers armor).
+	 */
+	private static void onInsulationTick(InsulationTickEvent event) {
+		Player player = event.getPlayer();
+		double cold = event.getProperty("cold_insulators") + event.getProperty("cold_curios") + event.getProperty("cold_armor");
+		double heat = event.getProperty("heat_insulators") + event.getProperty("heat_curios") + event.getProperty("heat_armor");
+		Clothing.setInsulation(player.getUUID(), cold, heat);
+	}
+
+	/**
+	 * Phase 4 (rows temperature #18, #19): Cold Sweat's waterskins and foods change its own body temperature, which the
+	 * bridge holds at 0 for players, so they would do nothing. Their modifiers are turned into the pack's: a waterskin
+	 * (drunk or poured over the head) moves the pack's body temperature by its total, in points
+	 * ({@code coldSweatBodyPoints}); a timed food becomes Warmed or Chilled for its duration, an instant one moves the
+	 * body. A waterskin's food entry is skipped (the waterskin itself is counted once). Hearth, Boiler and Icebox need
+	 * nothing here: Clothing reads their Warmth and Frigidness effects.
+	 */
+	private static void onModifierAdd(TempModifierEvent.Add event) {
+		if (!(event.getEntity() instanceof Player player) || player.level.isClientSide) return;
+		if (!ElementsConfig.TEMPERATURE.effects.coldSweatVisuals.get()) return;
+		Temperature.Trait trait = event.getTrait();
+		TempModifier mod = event.getModifier();
+		if (mod instanceof WaterskinTempModifier && trait == Temperature.Trait.CORE) {
+			double units = mod.getNBT().getDouble("Temperature") * Math.max(1, mod.getExpireTime());
+			event.setCanceled(true);
+			TempParams p = WorldTemperature.params();
+			BodyTemperature.set(player, BodyTemperature.get(player) + ClothingRules.fromColdSweatBody(units, p));
+		} else if (mod instanceof FoodTempModifier && (trait == Temperature.Trait.CORE || trait == Temperature.Trait.BASE)) {
+			event.setCanceled(true);
+			if ("cold_sweat:filled_waterskin".equals(mod.getNBT().getString("item"))) return;
+			double units = mod.getNBT().getDouble("temperature");
+			int duration = mod.getNBT().getInt("duration");
+			if (units == 0) return;
+			if (duration > 0) {
+				FoodTemp.apply(player, units > 0, duration);
+			} else {
+				TempParams p = WorldTemperature.params();
+				BodyTemperature.set(player, BodyTemperature.get(player) + ClothingRules.fromColdSweatBody(units, p));
+			}
+		}
 	}
 
 	/**

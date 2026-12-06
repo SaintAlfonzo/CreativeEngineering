@@ -38,6 +38,32 @@ public final class SnowPileMath {
 		return Math.min(MAX_DEPTH, Math.max(0, pile) / 2);
 	}
 
+	/**
+	 * Warm pieces needed against deep snow frost at a depth (SN-8, row blockrunner #29): boots from depth 4 (and below
+	 * it, for anyone whose feet are under the top of an 8+ layer pile), leggings from 8, the chestplate from 12, all four
+	 * at 16. Pieces count from the feet up: boots, leggings, chestplate, helmet.
+	 */
+	public static int frostPieces(int depth) {
+		if (depth >= 16) return 4;
+		if (depth >= 12) return 3;
+		if (depth >= 8) return 2;
+		return 1;
+	}
+
+	/** Warm pieces needed in powder snow (SN-9): 1 block deep boots and leggings, 2 or more blocks all four. */
+	public static int powderPieces(int blocks) {
+		if (blocks <= 0) return 0;
+		return blocks == 1 ? 2 : 4;
+	}
+
+	/** A player is protected when the first {@code pieces} of feet, legs, chest, head (in that order) are warm. */
+	public static boolean frostProtected(boolean[] warmFeetUp, int pieces) {
+		for (int i = 0; i < pieces; i++) {
+			if (i >= warmFeetUp.length || !warmFeetUp[i]) return false;
+		}
+		return true;
+	}
+
 	/** Walk multiplier at a depth: {@code 1 - 0.75 x depth / 16} (equal steps, SN-20). */
 	public static double walk(int depth) {
 		int d = Math.max(0, Math.min(MAX_DEPTH, depth));

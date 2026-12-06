@@ -1,0 +1,120 @@
+// SPDX-License-Identifier: GPL-3.0-only
+package com.SaintAlfonzo.creativeelements.temperature;
+
+import java.util.ArrayList;
+import java.util.List;
+
+import javax.annotation.Nullable;
+
+import com.SaintAlfonzo.creativeelements.CreativeElements;
+
+import net.minecraft.core.Registry;
+import net.minecraft.resources.ResourceLocation;
+import net.minecraft.tags.TagKey;
+import net.minecraft.world.effect.MobEffect;
+import net.minecraft.world.effect.MobEffectCategory;
+import net.minecraft.world.effect.MobEffectInstance;
+import net.minecraft.world.entity.LivingEntity;
+import net.minecraft.world.entity.ai.attributes.AttributeMap;
+import net.minecraft.world.entity.player.Player;
+import net.minecraft.world.item.Item;
+import net.minecraft.world.item.ItemStack;
+import net.minecraft.world.item.UseAnim;
+import net.minecraftforge.event.entity.living.LivingEntityUseItemEvent;
+import net.minecraftforge.registries.RegistryObject;
+
+/**
+ * Food temperature (plan_cold_sweat.md 2.13, row temperature #19): eating or drinking an item in
+ * {@code #creativeelements:food/warm} gives Warmed (up 1 level, never past comfortable's top), in {@code food/cold}
+ * Chilled (down 1 level, never past its bottom), in {@code food/spicy} Spicy (up 2 levels, no cap; it cancels every heat
+ * penalty except damage, and at burning its heat damage stacks with fire and lava and comes 3 times as often), each for
+ * 3 minutes. The three are mob effects so the client sees them (the penalty handlers run on both sides). The offset is
+ * {@link ClothingRules#foodOffset}; Cold Sweat's own food temperatures arrive here through the bridge.
+ */
+public final class FoodTemp {
+
+	private FoodTemp() {}
+
+	public static final TagKey<Item> WARM = tag("food/warm"), COLD = tag("food/cold"), SPICY = tag("food/spicy");
+
+	static RegistryObject<MobEffect> warmed, chilled, spicy;
+
+	private static TagKey<Item> tag(String path) {
+		return TagKey.create(Registry.ITEM_REGISTRY, new ResourceLocation(CreativeElements.MOD_ID, path));
+	}
+
+	static void register() {
+		warmed = TempEffects.EFFECTS.register("warmed", () -> new FoodEffect(MobEffectCategory.BENEFICIAL, 0xE8A040, false));
+		chilled = TempEffects.EFFECTS.register("chilled", () -> new FoodEffect(MobEffectCategory.BENEFICIAL, 0x9CD0F0, false));
+		spicy = TempEffects.EFFECTS.register("spicy", () -> new FoodEffect(MobEffectCategory.NEUTRAL, 0xD8401C, true));
+	}
+
+	private static boolean has(LivingEntity e, @Nullable RegistryObject<MobEffect> r) {
+		return r != null && r.isPresent() && !e.getActiveEffectsMap().isEmpty() && e.hasEffect(r.get());
+	}
+
+	public static boolean spicy(LivingEntity e) {
+		return has(e, spicy);
+	}
+
+	/** The offset food adds to this body value now. */
+	public static double offset(LivingEntity e, double body) {
+		boolean w = has(e, warmed), c = has(e, chilled), s = has(e, spicy);
+		if (!w && !c && !s) return 0;
+		return ClothingRules.foodOffset(body, w, c, s, WorldTemperature.params());
+	}
+
+	/** Server: a finished eat or drink applies the item's food temperature. */
+	static void onFinish(LivingEntityUseItemEvent.Finish event) {
+		LivingEntity e = event.getEntity();
+		if (e.level.isClientSide || !(e instanceof Player)) return;
+		ItemStack stack = event.getItem();
+		UseAnim anim = stack.getUseAnimation();
+		if (anim != UseAnim.EAT && anim != UseAnim.DRINK) return;
+		int ticks = WorldTemperature.params().foodTicks;
+		if (stack.is(SPICY)) give(e, spicy, ticks);
+		else if (stack.is(WARM)) apply(e, true, ticks);
+		else if (stack.is(COLD)) apply(e, false, ticks);
+	}
+
+	/** Warmed or Chilled for {@code ticks}; one replaces the other (Cold Sweat foods use this too). */
+	public static void apply(LivingEntity e, boolean warm, int ticks) {
+		if (ticks <= 0) return;
+		RegistryObject<MobEffect> off = warm ? chilled : warmed;
+		if (off != null && off.isPresent() && e.hasEffect(off.get())) e.removeEffect(off.get());
+		give(e, warm ? warmed : chilled, ticks);
+	}
+
+	private static void give(LivingEntity e, @Nullable RegistryObject<MobEffect> r, int ticks) {
+		if (r == null || !r.isPresent()) return;
+		e.addEffect(new MobEffectInstance(r.get(), ticks, 0, false, false, true));
+	}
+
+	/** Warmed, Chilled or Spicy. Spicy re-applies the level effect's attribute changes when it comes and goes. */
+	static final class FoodEffect extends MobEffect {
+		private final boolean refresh;
+
+		FoodEffect(MobEffectCategory category, int color, boolean refresh) {
+			super(category, color);
+			this.refresh = refresh;
+		}
+
+		@Override
+		public void addAttributeModifiers(LivingEntity entity, AttributeMap map, int amplifier) {
+			super.addAttributeModifiers(entity, map, amplifier);
+			if (refresh) LevelEffect.refresh(entity, map);
+		}
+
+		@Override
+		public void removeAttributeModifiers(LivingEntity entity, AttributeMap map, int amplifier) {
+			super.removeAttributeModifiers(entity, map, amplifier);
+			if (refresh) LevelEffect.refresh(entity, map);
+		}
+
+		/** Milk does not wash out a meal's warmth or spice. */
+		@Override
+		public List<ItemStack> getCurativeItems() {
+			return new ArrayList<>();
+		}
+	}
+}

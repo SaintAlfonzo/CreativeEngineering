@@ -962,6 +962,8 @@ public final class ElementsConfig {
 		public final ForgeConfigSpec.ConfigValue<List<? extends Integer>> naturalWinterOnly, naturalHalfYear,
 				naturalCold, naturalFrozen;
 		public final ForgeConfigSpec.IntValue noiseScale, stormPeak, stormNoise, stormMeltDelaySeconds, stormMeltTicks;
+		public final ForgeConfigSpec.BooleanValue deepSnowFrost;
+		public final ForgeConfigSpec.IntValue deepSnowFrostLayers;
 
 		private Snow(ForgeConfigSpec.Builder b) {
 			b.comment("Snowfall and snow storms (with Snow! Real Magic).").push("snow");
@@ -988,6 +990,13 @@ public final class ElementsConfig {
 					.defineInRange("stormMeltDelaySeconds", 300, 0, 86400);
 			stormMeltTicks = b.comment("Game ticks for the deepest storm excess to melt away (24000 = one in-game day).")
 					.defineInRange("stormMeltTicks", 24000, 20, 1_000_000);
+			deepSnowFrost = b.comment("Deep snow frost (blockrunner #29, SN-7 to SN-9): full vanilla freezing for anyone whose feet are",
+					"under the top of a pile of deepSnowFrostLayers or more. Players need warm clothing by depth (boots from depth 4,",
+					"leggings 8, chestplate 12, all four 16; powder snow: boots and leggings at 1 block, all four at 2); mobs are",
+					"kept warm by any one warm piece; cold-adapted mobs never freeze; pets are slowed but never hurt by it.")
+					.define("deepSnowFrost", true);
+			deepSnowFrostLayers = b.comment("Layers a pile needs for deep snow frost (8 = one block).")
+					.defineInRange("deepSnowFrostLayers", 8, 1, 256);
 			b.pop(); // snow
 		}
 	}

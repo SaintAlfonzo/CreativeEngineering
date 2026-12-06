@@ -18,8 +18,8 @@ import net.minecraftforge.network.simple.SimpleChannel;
 
 /**
  * Server to client temperature sync (plan_cold_sweat.md 2.6; rows temperature #7, #33), channel
- * {@code creativeelements:temperature}. Message 1: the player's own body and surroundings, their levels, drift speed,
- * grace left and Thermometer flag, once a second while it changes (the HUD icon and the inventory hover). Message 2:
+ * {@code creativeelements:temperature}. Message 1: the player's own felt body value and surroundings, their levels,
+ * drift speed, grace left, Thermometer flag, acclimation shift and the drift target (clothing and heat sources in), once a second while it changes (the HUD icon and the inventory hover). Message 2:
  * one player's frost overlay stage, to that player and everyone tracking them. Body temperature itself stays server
  * side. A side without the channel is accepted (no HUD, no frost overlay).
  */
@@ -27,7 +27,7 @@ public final class TempSync {
 
 	private TempSync() {}
 
-	private static final String PROTOCOL = "1";
+	private static final String PROTOCOL = "2";
 
 	public static final SimpleChannel CHANNEL = NetworkRegistry.newSimpleChannel(
 			new ResourceLocation(CreativeElements.MOD_ID, "temperature"),
@@ -40,7 +40,8 @@ public final class TempSync {
 				Optional.of(NetworkDirection.PLAY_TO_CLIENT));
 	}
 
-	public record State(float body, float world, byte bodyLevel, byte worldLevel, float factor, int grace, boolean thermometer) {
+	public record State(float body, float world, byte bodyLevel, byte worldLevel, float factor, int grace, boolean thermometer,
+			float shift, float target) {
 		void encode(FriendlyByteBuf buf) {
 			buf.writeFloat(body);
 			buf.writeFloat(world);
@@ -49,11 +50,13 @@ public final class TempSync {
 			buf.writeFloat(factor);
 			buf.writeVarInt(grace);
 			buf.writeBoolean(thermometer);
+			buf.writeFloat(shift);
+			buf.writeFloat(target);
 		}
 
 		static State decode(FriendlyByteBuf buf) {
 			return new State(buf.readFloat(), buf.readFloat(), buf.readByte(), buf.readByte(), buf.readFloat(),
-					buf.readVarInt(), buf.readBoolean());
+					buf.readVarInt(), buf.readBoolean(), buf.readFloat(), buf.readFloat());
 		}
 
 		void handle(Supplier<NetworkEvent.Context> ctx) {
@@ -67,6 +70,8 @@ public final class TempSync {
 				TempClientState.factor = factor;
 				TempClientState.graceTicks = grace;
 				TempClientState.thermometer = thermometer;
+				TempClientState.shift = shift;
+				TempClientState.target = target;
 				TempClientState.known = true;
 			});
 			c.setPacketHandled(true);
@@ -76,7 +81,8 @@ public final class TempSync {
 		boolean differs(State o) {
 			return o == null || o.bodyLevel != bodyLevel || o.worldLevel != worldLevel || o.thermometer != thermometer
 					|| Math.abs(o.body - body) >= 0.5f || Math.abs(o.world - world) >= 0.5f
-					|| Math.abs(o.factor - factor) >= 0.01f || o.grace / 1200 != grace / 1200;
+					|| Math.abs(o.factor - factor) >= 0.01f || o.grace / 1200 != grace / 1200
+					|| Math.abs(o.shift - shift) >= 0.1f || Math.abs(o.target - target) >= 0.5f;
 		}
 	}
 

@@ -108,6 +108,25 @@ public final class TempScale {
 		};
 	}
 
+	/**
+	 * A difference of {@code d} points as shown to a player, always signed: "+6", "-4.5", "+3.6°C" (Fahrenheit 1.8 times
+	 * the Celsius step; plus/minus and raw are points). Used for acclimation and clothing on the Thermometer.
+	 */
+	public static String formatDelta(double d, Unit unit, TempParams p) {
+		double c = d * (p.celsiusAt100 - p.celsiusAt0) / 100.0;
+		double v = switch (unit) {
+			case PLUS_MINUS, RAW -> d;
+			case CELSIUS, KELVIN -> c;
+			case FAHRENHEIT -> c * 1.8;
+		};
+		String t = trim(v);
+		String sign = v > 0.05 ? "+" : "";
+		return switch (unit) {
+			case PLUS_MINUS, RAW -> sign + t;
+			default -> sign + t + unit.suffix;
+		};
+	}
+
 	/** One decimal, without a trailing ".0". */
 	static String trim(double v) {
 		double r = Math.round(v * 10.0) / 10.0;

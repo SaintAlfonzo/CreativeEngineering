@@ -19,6 +19,8 @@ public final class TempClientState {
 	public static volatile int bodyLevel = TempScale.Level.COMFORTABLE.ordinal(), worldLevel = TempScale.Level.COMFORTABLE.ordinal();
 	public static volatile int graceTicks;
 	public static volatile boolean thermometer;
+	/** Acclimation shift (CS-59) and the drift target after clothing and heat sources (row temperature #8). */
+	public static volatile double shift, target = 50;
 
 	/** Player entity id -> frost overlay stage (1 feet, 2 hands, 3 shoulders; {@link PlayerFrost}). */
 	public static final Map<Integer, Integer> FROST = new ConcurrentHashMap<>();
@@ -38,6 +40,8 @@ public final class TempClientState {
 		bodyLevel = worldLevel = TempScale.Level.COMFORTABLE.ordinal();
 		graceTicks = 0;
 		thermometer = false;
+		shift = 0;
+		target = 50;
 		FROST.clear();
 	}
 }

@@ -60,6 +60,8 @@ public final class TempEffects {
 		reg(Level.WARM, 0xF2C46B);
 		reg(Level.HOT, 0xE8862E);
 		reg(Level.BURNING, 0xC8321E);
+		// Warmed, Chilled, Spicy (row temperature #19)
+		FoodTemp.register();
 	}
 
 	private static void reg(Level level, int color) {
@@ -87,6 +89,7 @@ public final class TempEffects {
 		MinecraftForge.EVENT_BUS.addListener(TempEffects::onSleep);
 		MinecraftForge.EVENT_BUS.addListener(TempEffects::onLogout);
 		MinecraftForge.EVENT_BUS.addListener(TempGrace::onLogin);
+		MinecraftForge.EVENT_BUS.addListener(FoodTemp::onFinish);
 	}
 
 	@Nullable
@@ -114,7 +117,14 @@ public final class TempEffects {
 
 	/** No sprinting at freezing and burning (mixin NoSprintMixin on LivingEntity.setSprinting, both sides). */
 	public static boolean noSprint(LivingEntity entity) {
-		return EffectRules.noSprint(activeLevel(entity));
+		Level level = activeLevel(entity);
+		return level != Level.COMFORTABLE && EffectRules.noSprint(level, FoodTemp.spicy(entity));
+	}
+
+	/** The entity has this feature now: its level effect adds it and spicy food does not cancel it. */
+	static boolean feature(LivingEntity entity, Feature f) {
+		Level level = activeLevel(entity);
+		return level != Level.COMFORTABLE && EffectRules.active(level, f, FoodTemp.spicy(entity));
 	}
 
 	// ── once a second, server (BodyTemperature.onPlayerTick, after the drift) ──
@@ -125,10 +135,13 @@ public final class TempEffects {
 		boolean on = on() && !player.isCreative() && !player.isSpectator();
 		setLevel(player, on ? level : Level.COMFORTABLE);
 		int grace = TempGrace.tick(player, 20, e);
+		boolean spicy = FoodTemp.spicy(player);
 		if (on && player.isAlive()) {
-			if (EffectRules.hungry(level) && e.hungerPerSecond > 0) player.causeFoodExhaustion((float) e.hungerPerSecond);
-			if (player.tickCount % Math.max(20, e.damageInterval) < 20) hurt(player, level, grace, e);
+			if (EffectRules.hungry(level, spicy) && e.hungerPerSecond > 0) player.causeFoodExhaustion((float) e.hungerPerSecond);
+			int every = EffectRules.damageInterval(level, spicy, e, WorldTemperature.params());
+			if (player.tickCount % every < 20) hurt(player, level, grace, spicy, e);
 		}
+		if (player.isAlive()) Clothing.second(player);
 		sendState(player, level, grace);
 	}
 
@@ -143,7 +156,7 @@ public final class TempEffects {
 		}
 	}
 
-	private static void hurt(ServerPlayer player, Level level, int grace, EffectParams e) {
+	private static void hurt(ServerPlayer player, Level level, int grace, boolean spicy, EffectParams e) {
 		DamageSource source;
 		if (EffectRules.has(level, Feature.FROST_DAMAGE)) {
 			// Cold Sweat's Ice Resistance keeps the cold out (CS-57)
@@ -151,8 +164,10 @@ public final class TempEffects {
 			if (ice != null && player.hasEffect(ice)) return;
 			source = HYPOTHERMIA;
 		} else if (EffectRules.has(level, Feature.HEAT_DAMAGE)) {
-			// does not stack with fire or lava damage; Fire Resistance keeps the heat out (CS-57)
-			if (player.isOnFire() || player.isInLava() || player.hasEffect(MobEffects.FIRE_RESISTANCE)) return;
+			// does not stack with fire or lava damage unless spicy food brought it (2.13); Fire Resistance (CS-57) and a
+			// full Felsic set (EX-13) keep the heat out
+			boolean resist = player.hasEffect(MobEffects.FIRE_RESISTANCE) || Clothing.fullFelsic(player);
+			if (EffectRules.heatDamageBlocked(player.isOnFire() || player.isInLava(), spicy, resist)) return;
 			source = HEATSTROKE;
 		} else {
 			return;
@@ -166,8 +181,12 @@ public final class TempEffects {
 		if (Double.isNaN(world)) world = BodyTemperature.get(player);
 		TempParams p = WorldTemperature.params();
 		float factor = (float) BodyTemperature.factor(player, new net.minecraft.core.BlockPos(player.getEyePosition()), p);
-		TempSync.State s = new TempSync.State((float) BodyTemperature.get(player), (float) world, (byte) body.ordinal(),
-				(byte) TempScale.levelOf(world, p).ordinal(), factor, grace, hasThermometer(player));
+		double shift = Acclimation.get(player);
+		double target = BodyTemperature.lastTarget(player);
+		if (Double.isNaN(target)) target = world;
+		TempSync.State s = new TempSync.State((float) BodyTemperature.felt(player), (float) world, (byte) body.ordinal(),
+				(byte) TempScale.levelOf(ClothingRules.felt(world, shift), p).ordinal(), factor, grace, hasThermometer(player),
+				(float) shift, (float) target);
 		TempSync.State last = LAST_SENT.get(player.getUUID());
 		if (s.differs(last)) {
 			LAST_SENT.put(player.getUUID(), s);
@@ -206,7 +225,8 @@ public final class TempEffects {
 
 	/** Mining Fatigue at cold and hot. */
 	private static void onBreakSpeed(PlayerEvent.BreakSpeed event) {
-		if (EffectRules.miningFatigue(activeLevel(event.getEntity()))) {
+		Level level = activeLevel(event.getEntity());
+		if (level != Level.COMFORTABLE && EffectRules.miningFatigue(level, FoodTemp.spicy(event.getEntity()))) {
 			event.setNewSpeed((float) (event.getNewSpeed() * (1.0 - params().miningPenalty)));
 		}
 	}
@@ -221,7 +241,7 @@ public final class TempEffects {
 			Vec3 v = entity.getDeltaMovement();
 			entity.setDeltaMovement(v.x, v.y * e.jumpFactor, v.z);
 		}
-		if (EffectRules.has(level, Feature.COSTLY_SPRINT) && entity instanceof Player player && !player.level.isClientSide) {
+		if (feature(entity, Feature.COSTLY_SPRINT) && entity instanceof Player player && !player.level.isClientSide) {
 			player.causeFoodExhaustion((float) ((player.isSprinting() ? 0.2 : 0.05) * e.sprintJumpExtra));
 		}
 	}
@@ -240,7 +260,7 @@ public final class TempEffects {
 		if (event.phase != TickEvent.Phase.END || event.player.level.isClientSide) return;
 		Player player = event.player;
 		if (!player.isSprinting() || player.isPassenger()) return;
-		if (!EffectRules.has(activeLevel(player), Feature.COSTLY_SPRINT)) return;
+		if (!feature(player, Feature.COSTLY_SPRINT)) return;
 		double dx = player.getX() - player.xo, dz = player.getZ() - player.zo;
 		double dist = Math.sqrt(dx * dx + dz * dz);
 		if (dist > 0 && dist < 2) player.causeFoodExhaustion((float) (0.1 * dist * params().sprintJumpExtra));
@@ -260,6 +280,7 @@ public final class TempEffects {
 
 	private static void onLogout(PlayerEvent.PlayerLoggedOutEvent event) {
 		LAST_SENT.remove(event.getEntity().getUUID());
+		Clothing.forget(event.getEntity().getUUID());
 	}
 
 	/** Curios lookups in their own class, so nothing loads Curios classes without Curios. */
