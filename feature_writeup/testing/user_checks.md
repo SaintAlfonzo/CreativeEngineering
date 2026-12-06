@@ -971,6 +971,7 @@ writeup's test list and here, under its family. Ids: writeup tests `PREFIX-NN`, 
 - **BR-99** WTHIT deep snow (SN-H15): look at piles of 2, 8 and 16 layers -> `Walk Through: 0.95x (2 layers)`, `0.81x (8 layers)`, `0.63x (16 layers)`; any cell of a pile shows the whole pile. | `blockrunner #26`
 - **BR-102** Head covered (SN-H2): stand in a 4-block pile without warm boots, look around -> the powder snow view (white fog) while the eyes are under the snow, no suffocation damage. | `blockrunner #26`
 - **BR-105** Snow block sink (SN-14): first person, walk from grass onto snow blocks -> the view and feet sink 2 px (like wool), the block stays solid, an item dropped on it lies on top. | `blockrunner #31`
+- **BR-106** Warm clothing (SN-H16): hover leather boots, a Wardrobe fox hat and an Immersive Armors robe -> a gold `Warm clothing` line; an iron helmet and a straw hat -> none. JEI (U on the leather boots) -> a Warm clothing information page listing the tagged items. | `blockrunner #30`
 
 ## Misc Gameplay (mechanics)
 
@@ -1202,7 +1203,7 @@ writeup's test list and here, under its family. Ids: writeup tests `PREFIX-NN`, 
 - **CQ-TPF-82** c4 (MC-119417, MC-179072, MC-46766): sleep in a bed then switch to spectator; a creeper hissing at the player then `gamemode creative`; start breaking a block then switch to spectator -> fix: out of the bed; the creeper stops swelling; no break animation or sound | [thirdparty_fixes.md](../thirdparty_fixes.md)
 - **CQ-TPF-90** c5 (MC-162253): fly a fixed route across 40 chunk borders at the same speed, base and fix; client JFR (`jcmd <pid> JFR.dump`) -> fix: fewer frames over 50 ms on border crossings than base (tools/perf/eval report); Rubidium and Distant Horizons loaded in both | [thirdparty_fixes.md](../thirdparty_fixes.md)
 - **SQ-OXD-11** move a weathered Fluid Tank on a contraption and put it down; print a schematic with waxed pipes -> stage and wax are kept after moving and printing | [creative_oxidation.md](../creative_oxidation.md)
-- **SRM-33** 8 layers (SN-1): place 8 snow layers in one cell, look at it with WTHIT -> reads "Snow Block", looks like a snow block, stays `minecraft:snow[layers=8]` (F3), drops as before. | `mod-integration #59`
+- **SRM-33** 8 layers (SN-1): place 8 snow layers in one cell, look at it with WTHIT -> reads "Snow Block", looks like a snow block, stays `minecraft:snow[layers=8]` (F3), drops 8 snowballs (8 snow layers with Silk Touch). | `mod-integration #59`
 - **SRM-34** Drip sides (SNOW-D2): 1 snow layer on a snow block and on powder snow at a ledge -> no drip sides on them; on stone at a ledge -> drip sides as before. | `mod-integration #60`
 
 ## Hostile Delight (mods_and_ports)

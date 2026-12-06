@@ -7,6 +7,8 @@
 //     at the same resource path:
 //       kubejs/data/creativeelements/kubejs/  -> data/creativeelements/kubejs/  (server scripts: surface, pass-through,
 //                                                melting and item physics tags)
+//       kubejs/assets/creativeelements/kubejs/ -> assets/creativeelements/kubejs/ (client scripts: warm clothing tooltip
+//                                                and JEI page)
 //   - the generated item physics family tags (tools/item_physics_audit.py), which keep their creativecompat: ids:
 //       kubejs/data/creativecompat/tags/items/physics/  -> data/creativecompat/tags/items/physics/
 //     Startup scripts live in this project (src/main/resources/kubejs_startup/creativeelements/), loaded from the jar by
@@ -26,7 +28,7 @@ dependencies {
 	compileOnly fileTree(dir: rootProject.file('development/creativeCommon/libs'), include: '*.jar')
 }
 
-def scriptTrees = ['data/creativeelements/kubejs', 'data/creativecompat/tags/items/physics']
+def scriptTrees = ['data/creativeelements/kubejs', 'assets/creativeelements/kubejs', 'data/creativecompat/tags/items/physics']
 
 tasks.named('processResources', ProcessResources).configure {
 	scriptTrees.each { tree ->
@@ -41,7 +43,7 @@ tasks.named('processResources', ProcessResources).configure {
 tasks.named('jar', Jar).configure {
 	doLast {
 		def entries = new java.util.zip.ZipFile(archiveFile.get().asFile).withCloseable { z -> z.entries().collect { it.name } }
-		['kubejs_startup/creativeelements/', 'data/creativeelements/kubejs/'].each { dir ->
+		['kubejs_startup/creativeelements/', 'data/creativeelements/kubejs/', 'assets/creativeelements/kubejs/'].each { dir ->
 			if (!entries.any { it.startsWith(dir) && it.endsWith('.js') }) {
 				throw new GradleException("creativeelements jar has no scripts under ${dir}")
 			}

@@ -13,14 +13,18 @@ en.cat = 'minecraft:cat';
 en.cod = 'minecraft:cod';
 en.cow = 'minecraft:cow';
 en.dolphin = 'minecraft:dolphin';
+en.fox = 'minecraft:fox';
 en.frog = 'minecraft:frog';
+en.goat = 'minecraft:goat';
 en.glow_squid = 'minecraft:glow_squid';
+en.llama = 'minecraft:llama';
 en.ocelot = 'minecraft:ocelot';
 en.pig = 'minecraft:pig';
 en.rabbit = 'minecraft:rabbit';
 en.salmon = 'minecraft:salmon';
 en.sheep = 'minecraft:sheep';
 en.squid = 'minecraft:squid';
+en.trader_llama = 'minecraft:trader_llama';
 en.turtle = 'minecraft:turtle';
 
 // ############################## Alex's Mobs ##############################
@@ -37,6 +41,7 @@ en.warped_toad = 'alexsmobs:warped_toad';
 en.cachalot_whale = 'alexsmobs:cachalot_whale';
 en.frilled_shark = 'alexsmobs:frilled_shark';
 en.giant_squid = 'alexsmobs:giant_squid';
+en.grizzly_bear = 'alexsmobs:grizzly_bear';
 en.giant_squid_part = 'alexsmobs:giant_squid_part';
 en.hammerhead_shark = 'alexsmobs:hammerhead_shark';
 en.orca = 'alexsmobs:orca';
@@ -52,4 +57,6 @@ en.moobloom = 'moremooblooms:moobloom';
 
 // ############################## Entity type tags ##############################
 // Rabbit trap catch list (farming_for_blockheads.md 2.3.1, ruling D11; CD rabbit_trap.js fills it)
+// Cold-adapted mobs: no freezing, stand on deep snow (plan_cold_sweat.md 6.1, blockrunner #30; Creative Elements snow_tags.js)
+en.t_freeze_immune_entity_types = 'minecraft:freeze_immune_entity_types';
 en.t_rabbit_trap_capturable = 'farmingforblockheads:rabbit_trap_capturable';

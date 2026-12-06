@@ -39,6 +39,7 @@ i.baking_sheet = 'creativedelight:baking_sheet';
 i.cake_pan = 'creativedelight:cake_pan';
 i.pie_tin = 'creativedelight:pie_tin';
 i.muffin_tin = 'creativedelight:muffin_tin';
+i.t_freeze_immune_wearables = '#minecraft:freeze_immune_wearables'; // warm clothing: no freezing, warm boots stand on deep snow (blockrunner #30)
 i.t_bakeware = '#creativedelight:bakeware'; // the oven's tool-slot filter (OvenItemHandler.BAKEWARE)
 i.t_bakeware_baking_sheet = '#creativedelight:bakeware/baking_sheet';
 i.t_bakeware_cake_pan = '#creativedelight:bakeware/cake_pan';

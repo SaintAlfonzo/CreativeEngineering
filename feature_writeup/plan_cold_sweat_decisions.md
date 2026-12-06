@@ -79,3 +79,24 @@ day and a smaller one less.
 - a) As built.
 - b) Every column takes a whole day, whatever its excess (faster steps for deeper excess).
 - Recommended: a.
+
+CS-43. **Warm clothing and cold-adapted mob list (`blockrunner #30`).** Built: `#minecraft:freeze_immune_wearables`
+gains Alex's Mobs' froststalker helmet, moose headgear and frontier cap, Wardrobe's fox hat, snow fox hat, wool vest and
+leather top hat, Canned Goods' mysterious beanie, Create Goggles' leather goggles and leather backtank, and Immersive
+Armors' robe set (leather armor, Wardrobe's snowy and taiga sets, Pneumaticcraft's armor and Botania's ice pendant were
+in already). Left out: straw and sun hats, sombrero, flower crown, wooden armor, kimono, fedora, conductor, newsboy,
+musketeer, forgotten and witch hats, Vinemaker apron. `#minecraft:freeze_immune_entity_types` gains goat, llama, trader
+llama, sheep, fox, grizzly bear, seal, orca and cachalot whale (polar bear, stray, snow golem, wolf and Alex's Mobs'
+bison, moose, snow leopard, froststalker, raccoon and tusklin were in already).
+- a) As built.
+- b) Add the decorative cloth hats too (clothing table: cloth is 1 level warmer).
+- c) Owner's list.
+- Recommended: a.
+
+CS-44. **Machine snow recipes (`mod-integration #64` audit).** Built: Vintage Improvements' vibrating table shakes a
+snow layer into 1 snowball (was 2) and Create: Dreams & Desires' freezing fan no longer turns 1 layer into a snow block,
+since both made a layer worth more than a snowball (a loop with layer <-> snowball). Kept: vibrating a snow block into 4
+snowballs, freezing a snowball into a layer, Botania's snowball duplication and Pure Daisy water -> snow block.
+- a) As built.
+- b) Freezing turns 9 snowballs' worth (a stack of 9 layers) into a block instead of removing it.
+- Recommended: a.

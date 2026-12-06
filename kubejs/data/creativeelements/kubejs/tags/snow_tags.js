@@ -26,3 +26,25 @@ ServerEvents.tags('worldgen/biome', e => {
 		b.biome_ice_spikes, b.biome_tl_frozen_cliffs, b.biome_tl_glacial_chasm, b.biome_tl_emerald_peaks,
 		b.biome_tl_scarlet_mountains, b.biome_tl_rocky_mountains, b.biome_tl_ice_marsh])
 })
+
+// Warm clothing audit (blockrunner #30, SN-10, SN-16, SN-H16; list in plan_cold_sweat_decisions.md CS-43): fur, wool,
+// leather and cloth wear joins the vanilla freeze immune tag (leather armor, Wardrobe's snowy and taiga sets,
+// Pneumaticcraft's armor and Botania's ice pendant are in it already). Worn, it stops powder snow freezing; as boots
+// it stands on deep snow. Sun hats, straw, wood and decorative caps stay out.
+ServerEvents.tags('item', e => {
+	var i = global.item
+	global.tags.add(e, i.t_freeze_immune_wearables, [
+		i.froststalker_helmet, i.moose_headgear, i.frontier_cap,
+		i.fox_hat_helmet, i.snow_fox_hat_helmet, i.wool_vest_chestplate, i.leather_top_hat_helmet,
+		i.mysterious_beanie_helmet, i.goggle_leather_helmet, i.leather_backtank,
+		i.ia_robe_helmet, i.ia_robe_chestplate, i.ia_robe_leggings, i.ia_robe_boots,
+	])
+})
+
+// Cold-adapted mobs (blockrunner #30, SN-11, SN-19; CS-43): no freezing, and they stand on deep snow and may spawn on
+// it (SnowPileSpawns). Polar bears, strays, snow golems, wolves and Alex's Mobs' cold animals are in the tag already.
+ServerEvents.tags('entity_type', e => {
+	var en = global.entity
+	global.tags.add(e, en.t_freeze_immune_entity_types, [en.goat, en.llama, en.trader_llama, en.sheep, en.fox,
+		en.grizzly_bear, en.seal, en.orca, en.cachalot_whale])
+})
