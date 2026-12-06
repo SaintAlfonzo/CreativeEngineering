@@ -5,6 +5,12 @@
   perf_suite.py resume RUN          continue after a runner kill, a signal or a reboot of the machine
   perf_suite.py status RUN
   perf_suite.py report RUN [--baseline OTHER_RUN]
+  perf_suite.py plan PLAN [--only ID] [--scale N] [--full] [--check-ids]
+                                    dry print of every scenario's commands (ramps expanded into steps), no server;
+                                    exit 1 if a command is over the RCON limit
+
+A scenario with ramp=dict(start=, factor=, cap=) runs as steps ID@start, ID@start*factor ... until a PFR-3 fault or
+the cap (see "ramps" below; plans/stress.py). --only takes a ramp's id (all its steps) or one step (ID@4).
 
 PLAN is a module in plans/ (general, ...). RUN is a name; everything lands in perf/suite/RUN/ (untracked): state.json,
 results.jsonl (one line per scenario attempt, written as soon as it ends), runner.log, <group>/srv (the scratch
@@ -21,8 +27,10 @@ import glob
 import importlib
 import json
 import os
+import re
 import shutil
 import signal
+import subprocess
 import sys
 import time
 
@@ -94,16 +102,119 @@ class Run:
 
 
 class Ctx:
-	"""What scenario builders may read."""
+	"""What scenario builders may read. A ramp step (ID@N) gets scale N x --scale and its own site row."""
 
-	def __init__(self, gs, scale):
+	def __init__(self, gs, scale, ramp_i=0, step=None):
 		self.spawn = tuple(gs.get("spawn") or (0, 64, 0))
 		self.scale = scale
+		self.ramp_i = ramp_i
+		self.step = step
 
-	@staticmethod
-	def site(k):
-		# flat lab sites 2000 blocks apart, away from the always-loaded spawn chunks
-		return (2000 * (k + 1), 0)
+	def site(self, k):
+		# flat lab sites 2000 blocks apart, away from the always-loaded spawn chunks; ramp step i of a scenario sits
+		# 2000 * i blocks south of step 0, so every step builds on fresh ground and earlier steps unload
+		return (2000 * (k + 1), 2000 * self.ramp_i)
+
+
+# ---------------------------------------------------------------- ramps (plan_performance.md PFR-3 to PFR-5)
+# A scenario with ramp=dict(start=1, factor=2, cap=32) runs as steps ID@1, ID@2, ID@4 ... ID@32, each with ctx.scale =
+# step (times --scale). After each step's final attempt, a PFR-3 fault (the server ended: crash, watchdog, OOM, hang;
+# MSPT mean over 50 ms for the window or for 60 s of it; the heap floor rising across every slice) stops the ramp:
+# the step's row gets ramp_stop {reason, fault_step, last_good}, state.json ramps[ID] keeps it, and the remaining steps
+# are marked skipped_ramp_stop (resume reads that). The last step reaching the cap records ramp_stop reason "cap".
+RAMP_DEFAULTS = dict(settle=20, measure=120, slices=30, retries=0)
+FAULT_MSPT = 50.0
+FAULT_MINUTE_S = 60
+FAULT_HEAP_RISE_MB = 512
+
+
+def ramp_steps(r):
+	start, factor, cap = r.get("start", 1), r.get("factor", 2), r["cap"]
+	if start < 1 or factor < 2 or cap < start:
+		raise ValueError(f"bad ramp {r}")
+	out, s = [], start
+	while s <= cap:
+		out.append(s)
+		s *= factor
+	return out
+
+
+def expand(scenarios):
+	"""Scenario list with every ramp replaced by its steps (other scenarios unchanged, same objects)."""
+	out = []
+	for sc in scenarios:
+		r = sc.get("ramp")
+		if not r:
+			out.append(sc)
+			continue
+		steps = ramp_steps(r)
+		for i, step in enumerate(steps):
+			st = dict(RAMP_DEFAULTS)
+			st.update({k: v for k, v in sc.items() if k != "ramp"})
+			st.update(id=f"{sc['id']}@{step}", ramp_of=sc["id"], ramp_step=step, ramp_i=i,
+					  ramp_prev=steps[i - 1] if i else None, ramp_last=(i == len(steps) - 1),
+					  title=f"{sc.get('title', '')} [x{step}]")
+			out.append(st)
+	return out
+
+
+def ramp_fault(row, sc):
+	"""PFR-3 fault reason for a step's final row, or None."""
+	if row.get("status") != "ok":
+		e = row.get("ending") or {}
+		return f"server ended: {e.get('cause', row.get('status'))}"
+	lim = sc.get("fault_mspt", FAULT_MSPT)
+	w = row.get("window") or {}
+	if w.get("mspt_mean") is not None and w["mspt_mean"] > lim:
+		return f"MSPT mean {w['mspt_mean']} > {lim} over the window"
+	sl = row.get("slices") or []
+	need = max(1, -(-sc.get("fault_minute_s", FAULT_MINUTE_S) // max(1, sc.get("slices", 30))))
+	run_n = 0
+	for s in sl:
+		run_n = run_n + 1 if (s.get("mspt_mean") or 0) > lim else 0
+		if run_n >= need:
+			return f"MSPT mean > {lim} for {run_n} slices of {sc.get('slices')} s (from {s['from_s']} s)"
+	rise = sc.get("fault_heap_rise_mb", FAULT_HEAP_RISE_MB)
+	a, b = row.get("live_heap_start_mb"), row.get("live_heap_end_mb")
+	if a is not None and b is not None:
+		# forced-GC live heap at the window's start and end decides when both were read (r1206ps)
+		if b - a >= rise:
+			return f"live heap after GC rose {a} -> {b} MB over the window"
+		return None
+	floors = [s.get("heap_floor_mb") for s in sl if s.get("heap_floor_mb") is not None]
+	if len(floors) >= 3 and all(b > a for a, b in zip(floors, floors[1:])) and floors[-1] - floors[0] >= rise:
+		return f"heap floor rising every slice, {floors[0]} -> {floors[-1]} MB"
+	return None
+
+
+def live_heap_mb(srv):
+	"""Live heap after a forced full GC (jcmd GC.run, then GC.heap_info 'used'), in MB, or None. r1206ps: the
+	slice heap floor is the lowest in-use reading, which follows G1's headroom and flagged cheap scenes as leaks."""
+	if not getattr(srv, "pid", None):
+		return None
+	try:
+		subprocess.run(["jcmd", str(srv.pid), "GC.run"], capture_output=True, timeout=120)
+		out = subprocess.run(["jcmd", str(srv.pid), "GC.heap_info"], capture_output=True, text=True, timeout=60).stdout
+		m = re.search(r"garbage-first heap\s+total \d+K, used (\d+)K", out)
+		return round(int(m.group(1)) / 1024) if m else None
+	except (OSError, subprocess.SubprocessError):
+		return None
+
+
+def ramp_after_step(run, sc, ss, row):
+	"""Called once a ramp step has its final status: record a stop and mark the rest skipped."""
+	rid = sc["ramp_of"]
+	reason = ramp_fault(row, sc)
+	if reason is None and not sc.get("ramp_last"):
+		return
+	if reason is None:
+		stop = {"reason": "cap", "fault_step": None, "last_good": sc["ramp_step"]}
+	else:
+		stop = {"reason": reason, "fault_step": sc["ramp_step"], "last_good": sc.get("ramp_prev")}
+	row["ramp_stop"] = stop
+	run.state.setdefault("ramps", {})[rid] = stop
+	ss["ramp_stop"] = stop
+	run.log(f"ramp {rid} stopped at x{sc['ramp_step']}: {stop['reason']} (last good x{stop['last_good']})")
 
 
 def as_list(v, ctx):
@@ -206,10 +317,16 @@ def run_scenario(run, srv, gid, sc, ctx, attempt):
 			row["boots"] = boots
 			return row
 		srv.cmd("pbot remove-all")
+		if sc.get("prep"):
+			# e.g. bot spawn + forceload of the build area, then a wait so the chunks are loaded before setup's fills
+			send_all(srv, as_list(sc["prep"], ctx), run, sid)
+			srv.watch(sc.get("prep_wait", 10))
 		send_all(srv, as_list(sc.get("setup"), ctx), run, sid)
 		srv.take_events()
 		srv.watch(sc.get("settle", 60))
 		tick_file = ticklog.newest(os.path.join(srv.srv, "perf/bot"))
+		if sc.get("ramp_of"):
+			row["live_heap_start_mb"] = live_heap_mb(srv)
 		srv.cmd(f"pbot mark start:{label}")
 		t0 = time.time()
 		row["load_start"] = round(os.getloadavg()[0], 2)
@@ -230,6 +347,8 @@ def run_scenario(run, srv, gid, sc, ctx, attempt):
 		else:
 			srv.watch(measure)
 		srv.cmd(f"pbot mark end:{label}")
+		if sc.get("ramp_of"):
+			row["live_heap_end_mb"] = live_heap_mb(srv)
 		row["load_end"] = round(os.getloadavg()[0], 2)
 		row["window"] = ticklog.window(tick_file, f"start:{label}", f"end:{label}")
 		if sc.get("slices"):
@@ -238,8 +357,10 @@ def run_scenario(run, srv, gid, sc, ctx, attempt):
 			os.makedirs(os.path.join(run.dir, "jfr"), exist_ok=True)
 			row["jfr"] = srv.jfr_dump(os.path.join(run.dir, "jfr", f"{sid}-{attempt}.jfr"), time.time() - t0 + 5)
 		if sc.get("census", True):
-			row["census"] = srv.cmd(f"pbot census {sid}").strip()
-			src = os.path.join(srv.srv, f"perf/bot/census-{sid}.json")
+			# pbot's argument parser stops at '@' (ramp step ids STRS-10@4), so the census tag spells it "_x" (r1206ps)
+			ctag = sid.replace("@", "_x")
+			row["census"] = srv.cmd(f"pbot census {ctag}").strip()
+			src = os.path.join(srv.srv, f"perf/bot/census-{ctag}.json")
 			if os.path.exists(src):
 				os.makedirs(os.path.join(run.dir, "census"), exist_ok=True)
 				shutil.copy2(src, os.path.join(run.dir, "census", f"{sid}-{attempt}.json"))
@@ -290,12 +411,18 @@ def run_group(run, group, opts):
 		run.log(f"{gid}: setup {info}")
 	scale = run.state["options"].get("scale", 1)
 	fails_in_row = 0
-	scenarios = [s for s in group["scenarios"] if selected(s, run.state["options"])]
+	scenarios = [s for s in expand(group["scenarios"]) if selected(s, run.state["options"])]
 	i = 0
 	while i < len(scenarios):
 		sc = scenarios[i]
 		ss = run.state["scenarios"].setdefault(sc["id"], {"status": "pending", "attempts": 0})
-		if ss["status"] in ("ok", "failed"):
+		if ss["status"] in ("ok", "failed", "skipped_ramp_stop"):
+			i += 1
+			continue
+		if sc.get("ramp_of") and sc["ramp_of"] in run.state.get("ramps", {}):
+			ss["status"] = "skipped_ramp_stop"
+			run.save()
+			run.log(f"{gid}: {sc['id']} skipped, ramp stopped")
 			i += 1
 			continue
 		if not srv.alive():
@@ -320,11 +447,19 @@ def run_group(run, group, opts):
 					run.save()
 					return
 				continue
-		ctx = Ctx(gs, scale)
+		if sc.get("ramp_of"):
+			ctx = Ctx(gs, scale * sc["ramp_step"], sc["ramp_i"], sc["ramp_step"])
+		else:
+			ctx = Ctx(gs, scale)
 		ss["attempts"] += 1
 		run.save()
 		run.log(f"{gid}: {sc['id']} attempt {ss['attempts']} ({sc.get('title')})")
 		row = run_scenario(run, srv, gid, sc, ctx, ss["attempts"])
+		if sc.get("ramp_of"):
+			row.update(ramp_of=sc["ramp_of"], ramp_step=sc["ramp_step"])
+		final = row["status"] == "ok" or ss["attempts"] > sc.get("retries", 1)
+		if final and sc.get("ramp_of"):
+			ramp_after_step(run, sc, ss, row)
 		run.result(row)
 		if row["status"] == "ok":
 			ss["status"] = "ok"
@@ -332,7 +467,7 @@ def run_group(run, group, opts):
 			i += 1
 		else:
 			fails_in_row += 1
-			if ss["attempts"] > sc.get("retries", 1):
+			if final:
 				ss["status"] = "failed"
 				i += 1
 		run.save()
@@ -348,7 +483,8 @@ def run_group(run, group, opts):
 def selected(sc, options):
 	only = options.get("only")
 	if only:
-		return sc["id"] in only
+		# a ramp is picked whole by its id (STRS-20) or one step at a time (STRS-20@4)
+		return sc["id"] in only or sc.get("ramp_of") in only
 	return sc.get("enabled", True) or options.get("include_disabled")
 
 
@@ -420,6 +556,99 @@ def cmd_status(a):
 		print(f"  group {gid}: {g['status']}, boots {len(g.get('boots', []))}, pregen {g.get('pregen_s')}")
 	for sid, s in st["scenarios"].items():
 		print(f"  {sid}: {s['status']} ({s['attempts']} attempts)")
+	for rid, r in st.get("ramps", {}).items():
+		print(f"  ramp {rid}: stopped, {r['reason']} (fault x{r['fault_step']}, last good x{r['last_good']})")
+
+
+ID_RE = None
+VANILLA_ENTITIES = {"minecraft:item", "minecraft:tnt", "minecraft:zombie", "minecraft:skeleton", "minecraft:spider",
+					"minecraft:creeper", "minecraft:villager"}
+
+
+def known_ids():
+	"""Every registry id the dumps in kubejs/exported show (items by mod, block / entity / fluid tags, effects)."""
+	ids = set(VANILLA_ENTITIES)
+	ex = os.path.join(INST, "kubejs/exported")
+	for p in glob.glob(os.path.join(ex, "items_by_mod/*.json")):
+		with open(p) as fh:
+			ids.update(json.load(fh).get("items", []))
+	for name in ("block_tags_by_block", "entity_type_tags_by_entity_type"):
+		p = os.path.join(ex, "tags", name + ".json")
+		if os.path.exists(p):
+			with open(p) as fh:
+				for per_ns in json.load(fh).values():
+					ids.update(per_ns)
+	for name in ("fluids.json",):
+		p = os.path.join(ex, name)
+		if os.path.exists(p):
+			with open(p) as fh:
+				ids.update(json.load(fh))
+	p = os.path.join(ex, "mob_effects.json")
+	if os.path.exists(p):
+		with open(p) as fh:
+			for per_ns in json.load(fh).values():
+				ids.update(per_ns)
+	return ids
+
+
+def ids_in(cmd):
+	import re
+	global ID_RE
+	if ID_RE is None:
+		# namespaced ids, not inside selectors' tag= values or JSON keys like "creativecompat:corpse":{...}
+		ID_RE = re.compile(r'(?<![\w":/.-])([a-z][a-z0-9_.-]*:[a-z_][a-z0-9_/.-]*)(?![\w"]*":)')
+	return set(ID_RE.findall(cmd))
+
+
+def cmd_plan(a):
+	"""Dry print: every (expanded) scenario's commands as the runner would send them, no server."""
+	from rcon import MAX_COMMAND
+	options = {"groups": a.groups.split(",") if a.groups else None, "only": a.only.split(",") if a.only else None,
+			   "include_disabled": a.include_disabled}
+	gs = {"spawn": [0, -60, 0]}
+	ids = known_ids() if a.check_ids else None
+	too_long, unknown, total = [], {}, 0
+	for group in plan_groups(a.plan, options):
+		print(f"== group {group['id']}: {group.get('title')} (world {group['world']})")
+		for c in as_list(group.get("init"), Ctx(gs, a.scale)):
+			print(f"   init  {c}")
+		for sc in expand(group["scenarios"]):
+			if not selected(sc, options):
+				continue
+			if sc.get("ramp_of"):
+				ctx = Ctx(gs, a.scale * sc["ramp_step"], sc["ramp_i"], sc["ramp_step"])
+			else:
+				ctx = Ctx(gs, a.scale)
+			head = (f"-- {sc['id']}: {sc.get('title')}  kind {sc.get('kind', 'window')}, settle {sc.get('settle', 60)} s, "
+					f"measure {sc.get('measure', 120)} s, scale {ctx.scale}")
+			if sc.get("ramp_of"):
+				head += f", ramp {sc['ramp_of']} step x{sc['ramp_step']}, site row {sc['ramp_i']}"
+			print(head)
+			for phase in ("prep", "setup", "start", "teardown"):
+				cmds = as_list(sc.get(phase), ctx)
+				total += len(cmds)
+				longest = max((len(c) for c in cmds), default=0)
+				if cmds:
+					print(f"   {phase}: {len(cmds)} commands, longest {longest} chars")
+				shown = cmds if a.full or len(cmds) <= 2 * a.head else cmds[:a.head] + [None] + cmds[len(cmds) - a.head:]
+				for c in shown:
+					print(f"     ... {len(cmds) - 2 * a.head} more" if c is None else f"     {c}")
+				for c in cmds:
+					if len(c) > MAX_COMMAND:
+						too_long.append((sc["id"], len(c), c[:80]))
+					if ids is not None:
+						for x in ids_in(c):
+							if x not in ids:
+								unknown.setdefault(x, set()).add(sc.get("ramp_of", sc["id"]))
+	print(f"\n{total} commands in all")
+	for sid, n, c in too_long:
+		print(f"TOO LONG {sid}: {n} chars > {MAX_COMMAND}: {c}...")
+	if ids is not None:
+		for x, where in sorted(unknown.items()):
+			print(f"NOT IN DUMPS {x} ({', '.join(sorted(where))})")
+		print(f"id check: {len(unknown)} ids not found in kubejs/exported")
+	if too_long:
+		sys.exit(1)
 
 
 def read_results(run_dir):
@@ -460,6 +689,9 @@ def write_summary(run_dir, name, baseline=None):
 			extra.append("restarts " + ", ".join(f"{b.get('wall_s')} s" for b in r["boots"]))
 		if r.get("contended"):
 			extra.append("CONTENDED")
+		if r.get("ramp_stop"):
+			rs = r["ramp_stop"]
+			extra.append(f"RAMP STOP: {rs['reason']} (last good x{rs['last_good']})")
 		if w.get("cut_short"):
 			extra.append("window cut short")
 		if r.get("ending"):
@@ -503,6 +735,16 @@ def main():
 		p = sub.add_parser(name)
 		p.add_argument("run")
 		p.set_defaults(fn=fn)
+	p = sub.add_parser("plan", help="dry print of a plan's commands (ramps expanded), no server")
+	p.add_argument("plan")
+	p.add_argument("--groups")
+	p.add_argument("--only")
+	p.add_argument("--scale", type=int, default=1)
+	p.add_argument("--include-disabled", action="store_true")
+	p.add_argument("--full", action="store_true", help="every command (default: first and last --head per phase)")
+	p.add_argument("--head", type=int, default=3)
+	p.add_argument("--check-ids", action="store_true", help="list namespaced ids missing from kubejs/exported dumps")
+	p.set_defaults(fn=cmd_plan)
 	p = sub.add_parser("report")
 	p.add_argument("run")
 	p.add_argument("--baseline")

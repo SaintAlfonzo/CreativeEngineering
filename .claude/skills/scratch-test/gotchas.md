@@ -10,6 +10,12 @@ the removed `feature_writeup/testing/scratch_queue.md` under "World groups" (git
 `git log --diff-filter=D -- feature_writeup/testing/scratch_queue.md`, then `git show <commit>^:<path>`); read both.
 
 ## Server prep, jars and mod sets
+- A hard-linked srv jar is the same file as the `mods/` jar: an install that overwrites in place (copy2 onto the
+  same name) writes into the jar a running scratch server has open, and the next class it loads from it fails with
+  NoClassDefFoundError / ClassNotFoundException (r1206ps STRS-18, `performance-and-server #34`, read first as a
+  module-visibility bug). `tools/install_jar.py` writes a temp file and renames since 29da74310; the perf suite's
+  `eval_server.sh` still hard-links, so a crash naming one of our classes right after a `jar_archive/installed.csv`
+  row is this first.
 - A non-target own jar whose installed build breaks every boot (r1125pub: Creative Delight's rabbit trap, `Failed to load datapacks`, logged only in debug.log as an NPE in `SimpleJsonResourceReloadListener.prepare`): `OVERRIDEJARS="path"` in the drive's env makes prep_srv.sh copy the last good build over it; `run_captures.py serve --jar PATH` does the same for a client. Keep the jar in the run folder, report the bug, defer the rows that need the new build (r1125pub).
 
 - Enforced: own jars hard-linked or symlinked, own jars changed after prep, jars in srv/mods with no mod_sides.md row:

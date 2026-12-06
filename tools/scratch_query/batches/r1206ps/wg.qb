@@ -1,0 +1,96 @@
+# SPDX-License-Identifier: GPL-3.0-only
+# Run r1206ps (2026-12-06): world generation stress, TODO performance-and-server #32, ruling PFR-6
+# (feature_writeup/plan_performance.md), tests STRS-01 to -04 (feature_writeup/perf_stress.md section 2).
+# PERF SESSION REQUIRED (tools/perf/session/perf_session.sh start r1206ps): tick and heap per row come from its report.
+# Prep: NOSWAP=1 prep_srv.sh OUT strswg B   (dev instance's installed jars, normal world, seed 8675309, no player)
+pace 2
+
+@@section 1
+@@title r1206ps world generation stress
+@@phase worldgen
+@@date 2026-12-06
+@@reviewed 2026-12-06
+@@sources feature_writeup/perf_stress.md
+
+## SQ-STRS-01 | Overworld pregen radius 2000 at 0 0: finishes, no crash, no OOM
+@group B
+@commands `chunky world minecraft:overworld`, `chunky center 0 0`, `chunky radius 2000`, `chunky start`; wait for the task to finish; `forge tps`; `/cdevperf dump strs01`
+@pass STRS-01: `Task finished for minecraft:overworld` within 90 min; no OutOfMemoryError, no tick loop exception; LOOK: rate, mean and worst tick, heap from the perf session
+@fails worldgen hot spots (perf.md 10.7 to 10.9); the mod named on top of the report's busy seconds
+@from STRS-01
+> gamerule doDaylightCycle false
+> gamerule doWeatherCycle false
+> time set 6000
+> forge tps
+sleep 30
+> chunky world minecraft:overworld
+> chunky center 0 0
+> chunky radius 2000
+> chunky start
+waitlog Task finished for minecraft:overworld 5400
+sleep 5
+> forge tps
+> cdevperf dump strs01
+sleep 15
+reject OutOfMemoryError
+reject Exception in server tick loop
+reject Encountered an unexpected exception
+look STRS-01: record the last Chunky Rate line, the run time, mean and worst tick, heap floor start and end from the perf session segment
+
+## SQ-STRS-02 | Nether pregen radius 500 at 0 0: finishes, no crash, no OOM
+@group B
+@commands `chunky world minecraft:the_nether`, radius 500, start; wait; `forge tps`; `/cdevperf dump strs02`
+@pass STRS-02: `Task finished for minecraft:the_nether` within 30 min; no OutOfMemoryError, no tick loop exception; LOOK: rate, tick, heap
+@fails Nether worldgen mods (biome and structure mods) on top of the report's busy seconds
+@from STRS-02
+> chunky world minecraft:the_nether
+> chunky center 0 0
+> chunky radius 500
+> chunky start
+waitlog Task finished for minecraft:the_nether 1800
+sleep 5
+> forge tps
+> cdevperf dump strs02
+sleep 15
+reject OutOfMemoryError
+reject Exception in server tick loop
+reject Encountered an unexpected exception
+look STRS-02: rate, run time, mean and worst tick, heap from the perf session segment
+
+## SQ-STRS-03 | End pregen radius 500 at 0 0: finishes, no crash, no OOM
+@group B
+@commands `chunky world minecraft:the_end`, radius 500, start; wait; `forge tps`; `/cdevperf dump strs03`
+@pass STRS-03: `Task finished for minecraft:the_end` within 30 min; no OutOfMemoryError, no tick loop exception; LOOK: rate, tick, heap
+@fails End worldgen mods on top of the report's busy seconds
+@from STRS-03
+> chunky world minecraft:the_end
+> chunky center 0 0
+> chunky radius 500
+> chunky start
+waitlog Task finished for minecraft:the_end 1800
+sleep 5
+> forge tps
+> cdevperf dump strs03
+sleep 15
+reject OutOfMemoryError
+reject Exception in server tick loop
+reject Encountered an unexpected exception
+look STRS-03: rate, run time, mean and worst tick, heap from the perf session segment
+
+## SQ-STRS-04 | after the pregen: idle 5 min, save-all flush, restart reaches Done
+@group B
+@commands 5 min idle, `forge tps`, `save-all flush`, restart, `forge tps`
+@pass STRS-04: `Saved the game`; the restart reaches `Done (`; no OutOfMemoryError; LOOK: heap floor after the restart near the boot's, save time
+@fails region file and save code of mods with big chunk data (the report's save phase)
+@from STRS-04
+sleep 300
+> forge tps
+> save-all flush
+waitlog Saved the game 600
+restart 600
+sleep 60
+> forge tps
+sleep 5
+reject OutOfMemoryError
+reject Exception in server tick loop
+look STRS-04: save time from the log stamps, tick and heap floor after the restart against the boot's
