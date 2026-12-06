@@ -25,6 +25,7 @@ public final class ElementsConfig {
 	public static final ItemPhysics ITEM_PHYSICS;
 	public static final Surface SURFACE;
 	public static final MeltingConfig MELTING;
+	public static final Snow SNOW;
 	public static final Debug DEBUG;
 	public static final Mixins MIXINS;
 
@@ -40,6 +41,8 @@ public final class ElementsConfig {
 		SURFACE = new Surface(builder);
 		// melting, from Creative Common (plan_wave2_publish.md W2-8; melting/, feature_writeup/melting.md)
 		MELTING = new MeltingConfig(builder);
+		// snowfall and deep snow (plan_cold_sweat.md 6)
+		SNOW = new Snow(builder);
 		// developer switches (plan_passthrough.md 7.3)
 		DEBUG = new Debug(builder);
 		// enable keys of the vanilla-changing mixins (compat/ElementsMixinSwitches; publish_readiness.md PR-CP-04)
@@ -943,6 +946,23 @@ public final class ElementsConfig {
 					.define("endNoFire", true);
 
 			b.pop(); // melting
+		}
+	}
+
+	/**
+	 * {@code [snow]}: snowfall and storm piling (plan_cold_sweat.md 6.2, 6.5; {@code compat.SrmSnowfall}). Server side.
+	 */
+	public static final class Snow {
+		public final ForgeConfigSpec.BooleanValue ownSnowfall;
+
+		private Snow(ForgeConfigSpec.Builder b) {
+			b.comment("Snowfall and snow storms (with Snow! Real Magic).").push("snow");
+			ownSnowfall = b.comment(
+					"true: Snow! Real Magic's weather tick is replaced by the pack's: rain on a cold column adds a layer up",
+					"to the column's natural height, thunder up to the storm peak plus Snow! Real Magic's falling snow",
+					"(only where it is cold enough to snow), never near magma. false: Snow! Real Magic's own tick."
+			).define("ownSnowfall", true);
+			b.pop(); // snow
 		}
 	}
 

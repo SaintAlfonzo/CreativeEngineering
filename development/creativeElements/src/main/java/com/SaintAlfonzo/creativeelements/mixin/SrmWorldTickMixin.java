@@ -3,7 +3,9 @@ package com.SaintAlfonzo.creativeelements.mixin;
 
 import com.SaintAlfonzo.creativeelements.melting.Melting;
 import com.SaintAlfonzo.creativecompat.compat.HookFaults;
+import com.SaintAlfonzo.creativeelements.compat.SnowHeights;
 import com.SaintAlfonzo.creativeelements.compat.SnowRealMagic;
+import com.SaintAlfonzo.creativeelements.compat.SrmSnowfall;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Holder;
 import net.minecraft.resources.ResourceKey;
@@ -38,12 +40,27 @@ import org.spongepowered.asm.mixin.injection.callback.CallbackInfo;
  *   <li>Snowfall on a block whose snowy look is off turns the look back on (R19), at the column's top block and the
  *       block above it.</li>
  * </ul>
- * Gated on {@code snowrealmagic} in {@code CompatMixinPlugin}; {@code require = 0} so a changed SRM only loses the
+ * <p>With {@code [snow] ownSnowfall} on (the default) the whole tick is the pack's {@link SrmSnowfall} (HEAD, cancels
+ * SRM's); the redirects below only apply when it is off or fails (2026-12-06, {@code mod-integration #23}).
+ * Gated on {@code snowrealmagic} in {@code ElementsMixinPlugin}; {@code require = 0} so a changed SRM only loses the
  * rule.
  */
 @Pseudo
 @Mixin(targets = "snownee.snow.WorldTickHandler", remap = false)
 public abstract class SrmWorldTickMixin {
+
+	@Inject(method = "tick", at = @At("HEAD"), cancellable = true, remap = false, require = 0)
+	private static void creativeelements$ownSnowfall(ServerLevel level, LevelChunk chunk, RandomSource random,
+													 CallbackInfo ci) {
+		try {
+			if (!SnowHeights.ownSnowfall()) return;
+			SrmSnowfall.tick(level, chunk, random);
+			ci.cancel();
+		} catch (Throwable t) {
+			HookFaults.once("SrmWorldTickMixin#ownSnowfall", t);
+			// SRM's own tick
+		}
+	}
 
 	@Redirect(method = "tick", remap = false, require = 0, at = @At(value = "INVOKE", remap = false,
 			target = "Lsnownee/snow/Hooks;convert(Lnet/minecraft/world/level/LevelAccessor;Lnet/minecraft/core/BlockPos;Lnet/minecraft/world/level/block/state/BlockState;IIZ)Z"))
@@ -70,7 +87,8 @@ public abstract class SrmWorldTickMixin {
 	@Inject(method = "doBlizzard", at = @At("HEAD"), cancellable = true, remap = false, require = 0)
 	private static void creativecompat$blizzardCap(ServerLevel level, BlockPos pos, int strength, CallbackInfo ci) {
 		try {
-			if (SnowRealMagic.fullSnowAbove(level, pos)) ci.cancel();
+			if (SnowRealMagic.fullSnowAbove(level, pos)
+					|| !snownee.snow.ModUtil.coldEnoughToSnow(level, pos, level.getBiome(pos))) ci.cancel();
 		} catch (Throwable t) {
 			HookFaults.once("SrmWorldTickMixin#doBlizzard", t);
 		}

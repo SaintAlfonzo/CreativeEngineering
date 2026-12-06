@@ -39,3 +39,13 @@ powdered sugar slowdown call Elements classes, so Delight's mods.toml now lists 
 - a) Mandatory (built; same as Calendar and Loot).
 - b) Optional, with each call behind a loaded check.
 - Recommended: a; the pack always ships both.
+
+Raised by snow steps S1 to S4 (2026-12-06) under EX-4: each was built with its safe default, which stands until
+answered.
+
+CS-38. **Why plain rain made no snow in r1204 (SQ-SRM-13).** Reading Snow! Real Magic's tick found no fault in the
+pack's hooks; the likely cause is that its cold check answered "too warm" on that server, but that is not proven.
+The tick is now the pack's own (`[snow] ownSnowfall`), with the same cold check.
+- a) Keep the pack's tick and judge it in the end-of-plan scratch run (built).
+- b) Also add a debug line that logs each refused column and why.
+- Recommended: a; add b only if SQ-SRM-13 fails again.

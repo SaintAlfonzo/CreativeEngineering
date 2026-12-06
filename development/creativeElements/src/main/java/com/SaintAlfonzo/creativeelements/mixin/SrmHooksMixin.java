@@ -3,6 +3,7 @@ package com.SaintAlfonzo.creativeelements.mixin;
 
 import com.SaintAlfonzo.creativecompat.compat.HookFaults;
 import com.SaintAlfonzo.creativeelements.compat.SnowRealMagic;
+import com.SaintAlfonzo.creativeelements.melting.Melting;
 import net.minecraft.core.BlockPos;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.util.RandomSource;
@@ -21,7 +22,8 @@ import org.spongepowered.asm.mixin.injection.callback.CallbackInfoReturnable;
  * <ul>
  *   <li>{@code placeLayersOn} (storm piling, falling snow landing, snow put into a plant by hand): new snow turns the
  *       block's snowy look back on (R19). Onto a layer block that is not snow (a salt layer) it adds nothing: SRM would
- *       grow the salt with snow layers (bug B3).</li>
+ *       grow the salt with snow layers (bug B3). Snow no player placed (falling snow, storm piling) is refused
+ *       within {@code [melting] fireRange} of magma ({@code mod-integration #15}, 2026-12-06).</li>
  *   <li>{@code randomTick} (SRM's replacement of every snow-layer block's random tick): only snow and SRM's snowy
  *       plant pile up in storms; a salt layer keeps its own rules (B3).</li>
  * </ul>
@@ -37,6 +39,11 @@ public abstract class SrmHooksMixin {
 											   CallbackInfoReturnable<Boolean> cir) {
 		try {
 			if (SnowRealMagic.notSnowLayer(level.getBlockState(pos))) {
+				cir.setReturnValue(false);
+				return;
+			}
+			if ((context == null || context.getPlayer() == null) && Melting.magmaBlocksFreezing(level, pos)) {
+				// snow no player placed (falling snow landing, storm piling): none within fireRange of magma
 				cir.setReturnValue(false);
 				return;
 			}
