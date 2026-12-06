@@ -8,8 +8,8 @@ ruling in the plan and leaves this file. The file is deleted when it is empty. E
 proposal.
 
 ## 26.4 backport (plan 2.8)
-- **FB-6** (`temperature #31`): the one palette for both icicles. Sheets:
-  [thin in thick palette](cold_sweat/icicle_pairs_26.4_in_iw_palette.png) against
-  [thin as is](cold_sweat/icicle_pairs_26.4.png); [thick in thin palette](cold_sweat/icicle_pairs_iw_in_26.4_palette.png)
-  against [thick as is](cold_sweat/icicle_pairs_iw.png). Rec: the 26.4 palette (matches vanilla ice). Alt: the
-  Immersive Weathering palette. Answer:
+- **FB-7** (`temperature #31`): share of columns of length 4 or more that get the drip-edged base. Rec: half. Alt: 1 in
+  4; or 3 in 4. Answer:
+- **FB-8** (`temperature #31`): recolor the shared icicle item icon to the 26.4 palette
+  ([icicle_item_preview.png](cold_sweat/icicle_item_preview.png)). Rec: yes. Alt: keep Immersive Weathering's colors.
+  Answer:

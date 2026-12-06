@@ -297,6 +297,11 @@ top. Clothing and armor also work in cosmetic slots, with a tooltip saying so.
 - **Frost overlay fit** (FC-2, owner, 2026-12-05): "can you shrink both overlays slightly to be 'painted' on top of the
   armor/skin? boots look fine on armor, the rest bulge out and clip the player. swapping armor on and off should clear
   this effect." *Reading:* it shows with or without armor, flush on whichever surface is there.
+- **Icicle palette and base** (FB-6, owner, 2026-12-05): "26.4 palette, the icicle base only shows after an icicle
+  reaches lv 4, on a random amount of thin and thick icicles". *Reading:* length 4 and up, thin and thick alike; the
+  share that gets it is FB-7. Sheet: [icicle_chosen_palette.png](cold_sweat/icicle_chosen_palette.png). Shared item
+  icon in that palette, awaiting a yes: [icicle_item_preview.png](cold_sweat/icicle_item_preview.png) (FB-8).
+- Player frost with arms out: [player_snow_frost_arms_out.png](cold_sweat/player_snow_frost_arms_out.png).
 - **Frostbitten** (`temperature #20`): Minecraft 26.4's Frostbite, ported and renamed. Ice ball item and projectile,
   freezing hits, walks on powder snow, own spawns in cold biomes and ice caves. Sometimes spawns holding an icicle that
   hits like a stone or copper knife, has 4 durability, and never breaks while a Frostbitten holds it.
@@ -727,3 +732,4 @@ To check at build: Serene Seasons melt on deep drifts, Snow! Real Magic snow gra
 - 2026-12-05: WD-H8 ruled (corpse looks, armor-bound frost on the stray).
 - 2026-12-05: corpse rising, stray chest frost and player frost overlay written in; `temperature #33` added.
 - 2026-12-05: FB-5, FC-1, FC-2 ruled; icicle palette previews and the flush frost render made.
+- 2026-12-05: FB-6 ruled; combined icicle sheet, item icon preview and depth-sorted player frost renders made.
