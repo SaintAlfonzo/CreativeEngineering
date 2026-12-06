@@ -1,0 +1,928 @@
+# Scratch run r1206 (2026-12-06): item physics 2 steps A to D (plan_item_physics_2.md, item_physics.md 7 tests IP-28 to
+# IP-50), never run before. Group A superflat (grass top y -61). Each row loads its own strip at x 13000 + 40 k,
+# z 13000 to 13012: fire on netherrack (fire at y -60), a 2 deep lava basin (surface about -60.11) and, where needed,
+# a water channel. Items are summoned into the fire block and read with `cdevtest items X -60 Z 2 keep`.
+
+@@section 1
+@@title r1206 item physics 2 (steps A to D)
+@@phase server
+@@date 2026-12-06
+@@reviewed 2026-12-06
+@@jars creativecompat creativecommon
+@@sources feature_writeup/item_physics.md feature_writeup/plan_item_physics_2.md
+@@code development/creativeCompat/src/main/java/com/SaintAlfonzo/creativecompat/itemphysic development/creativeCompat/src/main/java/com/SaintAlfonzo/creativecompat/mixin/ItemPhysicServerMixin.java kubejs/data/creativecompat/kubejs/tags/item_physics_tags.js kubejs/server_scripts/other/misc_mods.js development/creativeCommon/src/main/java/com/SaintAlfonzo/creativecommon/effect/LavaMovement.java
+@@table world
+
+## SQ-IP-28 | Timed wood ash: 64 oak planks in fire -> about 16 ash after about 1 s
+@group A
+@commands summoned items into fire or lava, `cdevtest items` reads
+@pass no oak planks left, 5 to 28 supplementaries:ash (expected about 16)
+@fails ItemFireBurn wood rule delay or ash share (BurnMath)
+@reviewed 2026-12-06
+@from IP-28
+pace 0.3
+> forceload add 12998 12998 13034 13014
+sleep 2
+> gamerule doFireTick false
+> fill 12999 -64 12999 13033 -55 13013 minecraft:air
+> fill 12999 -65 12999 13033 -61 13013 minecraft:stone
+> setblock 13002 -61 13002 minecraft:netherrack
+> setblock 13002 -60 13002 minecraft:fire
+> summon minecraft:item 13002.5 -59.9 13002.5 {Tags:["w"],PickupDelay:32767,Item:{id:"minecraft:oak_planks",Count:64b}}
+sleep 4
+> cdevtest items 13002 -60 13002 2 keep
+> say IPR W28 read
+expect \[cdevtest\] verb=items items=(?!\S*minecraft:oak_planks)\S*supplementaries:ash:([5-9]|1\d|2[0-8])\b
+look IP-28: ash count near 16 (25 % of 64); planks stayed about 1 s (timer)
+> kill @e[type=minecraft:item,x=12998,y=-66,z=12998,dx=36,dy=12,dz=16]
+> gamerule doFireTick true
+> forceload remove 12998 12998 13034 13014
+reject (\[cdevtest\] .*(done=0|error=)|Unknown (item|block|entity)|Incorrect argument for command|Unknown or incomplete command|That position is not loaded|No player was found)
+
+## SQ-IP-29 | Glass paths: glass in fire -> dirty glass or clear shards after 5 s, then dirty shards; red stained glass -> red shards
+@group A
+@commands summoned items into fire or lava, `cdevtest items` reads
+@pass after 5.5 s each of 6 pits holds 16 dirty glass or 16 to 64 clear shards; after 14 s 16 to 64 dirty shards only; red pit red shards or dirty glass; both paths among the 6 (look)
+@fails ItemFireBurn glass kind, ItemBurnTransform glass paths
+@reviewed 2026-12-06
+@from IP-29
+pace 0.3
+> forceload add 13038 12998 13074 13014
+sleep 2
+> gamerule doFireTick false
+> fill 13039 -64 12999 13073 -55 13013 minecraft:air
+> fill 13039 -65 12999 13073 -61 13013 minecraft:stone
+> setblock 13042 -61 13002 minecraft:netherrack
+> setblock 13042 -60 13002 minecraft:fire
+> setblock 13047 -61 13002 minecraft:netherrack
+> setblock 13047 -60 13002 minecraft:fire
+> setblock 13052 -61 13002 minecraft:netherrack
+> setblock 13052 -60 13002 minecraft:fire
+> setblock 13057 -61 13002 minecraft:netherrack
+> setblock 13057 -60 13002 minecraft:fire
+> setblock 13062 -61 13002 minecraft:netherrack
+> setblock 13062 -60 13002 minecraft:fire
+> setblock 13067 -61 13002 minecraft:netherrack
+> setblock 13067 -60 13002 minecraft:fire
+> setblock 13042 -61 13008 minecraft:netherrack
+> setblock 13042 -60 13008 minecraft:fire
+> summon minecraft:item 13042.5 -59.9 13002.5 {Tags:["g"],PickupDelay:32767,Item:{id:"minecraft:glass",Count:16b}}
+> summon minecraft:item 13047.5 -59.9 13002.5 {Tags:["g"],PickupDelay:32767,Item:{id:"minecraft:glass",Count:16b}}
+> summon minecraft:item 13052.5 -59.9 13002.5 {Tags:["g"],PickupDelay:32767,Item:{id:"minecraft:glass",Count:16b}}
+> summon minecraft:item 13057.5 -59.9 13002.5 {Tags:["g"],PickupDelay:32767,Item:{id:"minecraft:glass",Count:16b}}
+> summon minecraft:item 13062.5 -59.9 13002.5 {Tags:["g"],PickupDelay:32767,Item:{id:"minecraft:glass",Count:16b}}
+> summon minecraft:item 13067.5 -59.9 13002.5 {Tags:["g"],PickupDelay:32767,Item:{id:"minecraft:glass",Count:16b}}
+> summon minecraft:item 13042.5 -59.9 13008.5 {Tags:["g"],PickupDelay:32767,Item:{id:"minecraft:red_stained_glass",Count:16b}}
+sleep 5.5
+> cdevtest items 13042 -60 13002 2 keep
+> say IPR G29a0 read
+> cdevtest items 13047 -60 13002 2 keep
+> say IPR G29a1 read
+> cdevtest items 13052 -60 13002 2 keep
+> say IPR G29a2 read
+> cdevtest items 13057 -60 13002 2 keep
+> say IPR G29a3 read
+> cdevtest items 13062 -60 13002 2 keep
+> say IPR G29a4 read
+> cdevtest items 13067 -60 13002 2 keep
+> say IPR G29a5 read
+> cdevtest items 13042 -60 13008 2 keep
+> say IPR G29red read
+sleep 7
+> cdevtest items 13042 -60 13002 2 keep
+> say IPR G29b0 read
+> cdevtest items 13047 -60 13002 2 keep
+> say IPR G29b1 read
+> cdevtest items 13052 -60 13002 2 keep
+> say IPR G29b2 read
+> cdevtest items 13057 -60 13002 2 keep
+> say IPR G29b3 read
+> cdevtest items 13062 -60 13002 2 keep
+> say IPR G29b4 read
+> cdevtest items 13067 -60 13002 2 keep
+> say IPR G29b5 read
+count \[cdevtest\] verb=items items=quark:dirty_glass:16 stacks= >= 1
+count \[cdevtest\] verb=items items=quark:(clear|red)_shard:\d+ stacks= >= 1
+count \[cdevtest\] verb=items items=quark:dirty_shard:(1[6-9]|[2-5]\d|6[0-4]) stacks= >= 6
+reject \[cdevtest\] verb=items items=\S*minecraft:(red_stained_)?glass:
+look IP-29: both paths seen in the six first reads (some dirty_glass:16, some clear_shard); red pit: red_shard on the shard path
+> kill @e[type=minecraft:item,x=13038,y=-66,z=12998,dx=36,dy=12,dz=16]
+> gamerule doFireTick true
+> forceload remove 13038 12998 13074 13014
+reject (\[cdevtest\] .*(done=0|error=)|Unknown (item|block|entity)|Incorrect argument for command|Unknown or incomplete command|That position is not loaded|No player was found)
+
+## SQ-IP-30 | Pane counts: 32 glass panes in fire -> 32 dirty panes or 0 to 64 shards, then 0 to 64 dirty shards
+@group A
+@commands summoned items into fire or lava, `cdevtest items` reads
+@pass after 7 s each pit holds 32 dirty panes or 0 to 64 clear shards; after 14 s 0 to 64 dirty shards only
+@fails ItemBurnTransform pane path
+@reviewed 2026-12-06
+@from IP-30
+pace 0.3
+> forceload add 13078 12998 13114 13014
+sleep 2
+> gamerule doFireTick false
+> fill 13079 -64 12999 13113 -55 13013 minecraft:air
+> fill 13079 -65 12999 13113 -61 13013 minecraft:stone
+> setblock 13082 -61 13002 minecraft:netherrack
+> setblock 13082 -60 13002 minecraft:fire
+> setblock 13087 -61 13002 minecraft:netherrack
+> setblock 13087 -60 13002 minecraft:fire
+> setblock 13092 -61 13002 minecraft:netherrack
+> setblock 13092 -60 13002 minecraft:fire
+> setblock 13097 -61 13002 minecraft:netherrack
+> setblock 13097 -60 13002 minecraft:fire
+> setblock 13102 -61 13002 minecraft:netherrack
+> setblock 13102 -60 13002 minecraft:fire
+> setblock 13107 -61 13002 minecraft:netherrack
+> setblock 13107 -60 13002 minecraft:fire
+> summon minecraft:item 13082.5 -59.9 13002.5 {Tags:["p"],PickupDelay:32767,Item:{id:"minecraft:glass_pane",Count:32b}}
+> summon minecraft:item 13087.5 -59.9 13002.5 {Tags:["p"],PickupDelay:32767,Item:{id:"minecraft:glass_pane",Count:32b}}
+> summon minecraft:item 13092.5 -59.9 13002.5 {Tags:["p"],PickupDelay:32767,Item:{id:"minecraft:glass_pane",Count:32b}}
+> summon minecraft:item 13097.5 -59.9 13002.5 {Tags:["p"],PickupDelay:32767,Item:{id:"minecraft:glass_pane",Count:32b}}
+> summon minecraft:item 13102.5 -59.9 13002.5 {Tags:["p"],PickupDelay:32767,Item:{id:"minecraft:glass_pane",Count:32b}}
+> summon minecraft:item 13107.5 -59.9 13002.5 {Tags:["p"],PickupDelay:32767,Item:{id:"minecraft:glass_pane",Count:32b}}
+sleep 5.5
+> cdevtest items 13082 -60 13002 2 keep
+> say IPR P30a0 read
+> cdevtest items 13087 -60 13002 2 keep
+> say IPR P30a1 read
+> cdevtest items 13092 -60 13002 2 keep
+> say IPR P30a2 read
+> cdevtest items 13097 -60 13002 2 keep
+> say IPR P30a3 read
+> cdevtest items 13102 -60 13002 2 keep
+> say IPR P30a4 read
+> cdevtest items 13107 -60 13002 2 keep
+> say IPR P30a5 read
+sleep 7
+> cdevtest items 13082 -60 13002 2 keep
+> say IPR P30b0 read
+> cdevtest items 13087 -60 13002 2 keep
+> say IPR P30b1 read
+> cdevtest items 13092 -60 13002 2 keep
+> say IPR P30b2 read
+> cdevtest items 13097 -60 13002 2 keep
+> say IPR P30b3 read
+> cdevtest items 13102 -60 13002 2 keep
+> say IPR P30b4 read
+> cdevtest items 13107 -60 13002 2 keep
+> say IPR P30b5 read
+count \[cdevtest\] verb=items items=quark:dirty_glass_pane:32 stacks= >= 1
+count \[cdevtest\] verb=items items=(quark:clear_shard:\d+|-) stacks= >= 1
+reject \[cdevtest\] verb=items items=\S*minecraft:glass_pane:
+count \[cdevtest\] verb=items items=(quark:dirty_shard:([1-9]|[1-5]\d|6[0-4])|-) stacks= >= 6
+look IP-30: both paths among the six first reads (dirty_glass_pane:32 and shards or nothing)
+> kill @e[type=minecraft:item,x=13078,y=-66,z=12998,dx=36,dy=12,dz=16]
+> gamerule doFireTick true
+> forceload remove 13078 12998 13114 13014
+reject (\[cdevtest\] .*(done=0|error=)|Unknown (item|block|entity)|Incorrect argument for command|Unknown or incomplete command|That position is not loaded|No player was found)
+
+## SQ-IP-31 | End products: ash and dirty shards survive 30 s of fire; lava destroys them
+@group A
+@commands summoned items into fire or lava, `cdevtest items` reads
+@pass 8 ash and 8 dirty shards still in the fire after 30 s; both gone in lava within 4 s
+@fails end-product rule in ItemFireBurn; lavaDestroys
+@reviewed 2026-12-06
+@from IP-31
+pace 0.3
+> forceload add 13118 12998 13154 13014
+sleep 2
+> gamerule doFireTick false
+> fill 13119 -64 12999 13153 -55 13013 minecraft:air
+> fill 13119 -65 12999 13153 -61 13013 minecraft:stone
+> setblock 13122 -61 13002 minecraft:netherrack
+> setblock 13122 -60 13002 minecraft:fire
+> fill 13130 -62 13001 13134 -61 13003 minecraft:lava
+> summon minecraft:item 13122.5 -59.9 13002.5 {Tags:["a31"],PickupDelay:32767,Item:{id:"supplementaries:ash",Count:8b}}
+> summon minecraft:item 13122.5 -59.9 13002.5 {Tags:["s31"],PickupDelay:32767,Item:{id:"quark:dirty_shard",Count:8b}}
+sleep 30
+> cdevtest items 13122 -60 13002 2 keep
+> say IPR E31fire read
+expect \[cdevtest\] verb=items items=quark:dirty_shard:8,supplementaries:ash:8 stacks=
+> summon minecraft:item 13131.5 -59 13002.5 {Tags:["al"],PickupDelay:32767,Item:{id:"supplementaries:ash",Count:8b}}
+> summon minecraft:item 13133.5 -59 13002.5 {Tags:["sl"],PickupDelay:32767,Item:{id:"quark:dirty_shard",Count:8b}}
+sleep 4
+> execute unless entity @e[tag=al] run say IPR E31 ash gone in lava
+> execute unless entity @e[tag=sl] run say IPR E31 shard gone in lava
+expect \] IPR E31 ash gone in lava
+expect \] IPR E31 shard gone in lava
+> kill @e[type=minecraft:item,x=13118,y=-66,z=12998,dx=36,dy=12,dz=16]
+> gamerule doFireTick true
+> forceload remove 13118 12998 13154 13014
+reject (\[cdevtest\] .*(done=0|error=)|Unknown (item|block|entity)|Incorrect argument for command|Unknown or incomplete command|That position is not loaded|No player was found)
+
+## SQ-IP-32 | Lava takes glass and drinks: glass, pane, bottle, water bottle, milk bucket, splash potion all gone, nothing left
+@group A
+@commands summoned items into fire or lava, `cdevtest items` reads
+@pass no item near the basin after 3 s, no effect cloud
+@fails lavaDestroys kinds in ItemFireBurn
+@reviewed 2026-12-06
+@from IP-32
+pace 0.3
+> forceload add 13158 12998 13194 13014
+sleep 2
+> gamerule doFireTick false
+> fill 13159 -64 12999 13193 -55 13013 minecraft:air
+> fill 13159 -65 12999 13193 -61 13013 minecraft:stone
+> fill 13162 -62 13001 13168 -61 13005 minecraft:lava
+> summon minecraft:item 13163.5 -59 13003.5 {Tags:["l32"],PickupDelay:32767,Item:{id:"minecraft:glass",Count:1b}}
+> summon minecraft:item 13164.5 -59 13003.5 {Tags:["l32"],PickupDelay:32767,Item:{id:"minecraft:glass_pane",Count:1b}}
+> summon minecraft:item 13165.5 -59 13003.5 {Tags:["l32"],PickupDelay:32767,Item:{id:"minecraft:glass_bottle",Count:1b}}
+> summon minecraft:item 13166.5 -59 13003.5 {Tags:["l32"],PickupDelay:32767,Item:{id:"minecraft:potion",Count:1b,tag:{Potion:"minecraft:water"}}}
+> summon minecraft:item 13167.5 -59 13003.5 {Tags:["l32"],PickupDelay:32767,Item:{id:"minecraft:milk_bucket",Count:1b}}
+> summon minecraft:item 13168.5 -59 13003.5 {Tags:["l32"],PickupDelay:32767,Item:{id:"minecraft:splash_potion",Count:1b,tag:{Potion:"minecraft:swiftness"}}}
+sleep 3
+> cdevtest items 13165 -61 13003 6 keep
+> cdevtest entities 13165 -61 13003 6 type=minecraft:area_effect_cloud
+expect \[cdevtest\] verb=items items=- stacks=
+expect \[cdevtest\] verb=entities n=0\b
+> kill @e[type=minecraft:item,x=13158,y=-66,z=12998,dx=36,dy=12,dz=16]
+> gamerule doFireTick true
+> forceload remove 13158 12998 13194 13014
+reject (\[cdevtest\] .*(done=0|error=)|Unknown (item|block|entity)|Incorrect argument for command|Unknown or incomplete command|That position is not loaded|No player was found)
+
+## SQ-IP-33 | Drinks to containers: water bottle -> glass bottle, milk bucket -> bucket, stew -> 1 to 2 ash, beer -> tankard -> ash; a water bottle sinks in water
+@group A
+@commands summoned items into fire or lava, `cdevtest items` reads
+@pass stew pit 1 to 2 ash and no bowl at 2.5 s; glass bottle, bucket and tankard at 4 s; water bottle below the water surface
+@fails drink kinds in ItemFireBurn, ItemBurnTransform containers; drinks family sinks
+@reviewed 2026-12-06
+@from IP-33
+pace 0.3
+> forceload add 13198 12998 13234 13014
+sleep 2
+> gamerule doFireTick false
+> fill 13199 -64 12999 13233 -55 13013 minecraft:air
+> fill 13199 -65 12999 13233 -61 13013 minecraft:stone
+> setblock 13202 -61 13002 minecraft:netherrack
+> setblock 13202 -60 13002 minecraft:fire
+> setblock 13208 -61 13002 minecraft:netherrack
+> setblock 13208 -60 13002 minecraft:fire
+> setblock 13214 -61 13002 minecraft:netherrack
+> setblock 13214 -60 13002 minecraft:fire
+> setblock 13220 -61 13002 minecraft:netherrack
+> setblock 13220 -60 13002 minecraft:fire
+> summon minecraft:item 13202.5 -59.9 13002.5 {Tags:["wb"],PickupDelay:32767,Item:{id:"minecraft:potion",Count:1b,tag:{Potion:"minecraft:water"}}}
+> summon minecraft:item 13208.5 -59.9 13002.5 {Tags:["mb"],PickupDelay:32767,Item:{id:"minecraft:milk_bucket",Count:1b}}
+> summon minecraft:item 13214.5 -59.9 13002.5 {Tags:["st"],PickupDelay:32767,Item:{id:"minecraft:mushroom_stew",Count:1b}}
+> summon minecraft:item 13220.5 -59.9 13002.5 {Tags:["tk"],PickupDelay:32767,Item:{id:"brewinandchewin:beer",Count:1b}}
+sleep 2.5
+> cdevtest items 13214 -60 13002 2 keep
+> say IPR D33stew read
+sleep 1.5
+> cdevtest items 13202 -60 13002 2 keep
+> say IPR D33water read
+> cdevtest items 13208 -60 13002 2 keep
+> say IPR D33milk read
+> cdevtest items 13220 -60 13002 2 keep
+> say IPR D33tankard read
+sleep 2
+> cdevtest items 13220 -60 13002 2 keep
+> say IPR D33tankash read
+expect \[cdevtest\] verb=items items=supplementaries:ash:[12] stacks=
+sleep 4
+> cdevtest items 13220 -60 13002 2 keep
+> say IPR D33tankash2 read
+count \[cdevtest\] verb=items items=supplementaries:ash:\d+ stacks= >= 2
+expect \[cdevtest\] verb=items items=minecraft:glass_bottle:1 stacks=
+expect \[cdevtest\] verb=items items=minecraft:bucket:1 stacks=
+expect \[cdevtest\] verb=items items=brewinandchewin:tankard:1 stacks=
+reject \[cdevtest\] verb=items items=\S*minecraft:bowl
+> fill 13226 -61 13001 13228 -61 13003 minecraft:water
+> summon minecraft:item 13227.5 -59 13002.5 {Tags:["ws"],PickupDelay:32767,Item:{id:"minecraft:potion",Count:1b,tag:{Potion:"minecraft:water"}}}
+sleep 4
+> execute as @e[tag=ws] at @s if entity @s[y=-61.05,dy=0.3] run say IPR D33 water bottle sank
+expect \] IPR D33 water bottle sank
+look IP-33: the tankard read 2 s after the tankard line shows ash (D33tankash read), order of reads in the log
+> kill @e[type=minecraft:item,x=13198,y=-66,z=12998,dx=36,dy=12,dz=16]
+> gamerule doFireTick true
+> forceload remove 13198 12998 13234 13014
+reject (\[cdevtest\] .*(done=0|error=)|Unknown (item|block|entity)|Incorrect argument for command|Unknown or incomplete command|That position is not loaded|No player was found)
+
+## SQ-IP-34 | Soda pop: canned soda, reef cola, oculemonade in fire leave nothing after about 3 s
+@group A
+@commands summoned items into fire or lava, `cdevtest items` reads
+@pass all three pits empty at 5 s
+@fails soda kind (pop) in ItemFireBurn
+@reviewed 2026-12-06
+@from IP-34
+pace 0.3
+> forceload add 13238 12998 13274 13014
+sleep 2
+> gamerule doFireTick false
+> fill 13239 -64 12999 13273 -55 13013 minecraft:air
+> fill 13239 -65 12999 13273 -61 13013 minecraft:stone
+> setblock 13242 -61 13002 minecraft:netherrack
+> setblock 13242 -60 13002 minecraft:fire
+> setblock 13248 -61 13002 minecraft:netherrack
+> setblock 13248 -60 13002 minecraft:fire
+> setblock 13254 -61 13002 minecraft:netherrack
+> setblock 13254 -60 13002 minecraft:fire
+> summon minecraft:item 13242.5 -59.9 13002.5 {Tags:["sd"],PickupDelay:32767,Item:{id:"canned_goods:soda",Count:1b}}
+> summon minecraft:item 13248.5 -59.9 13002.5 {Tags:["sd"],PickupDelay:32767,Item:{id:"canned_goods:reef_cola",Count:1b}}
+> summon minecraft:item 13254.5 -59.9 13002.5 {Tags:["sd"],PickupDelay:32767,Item:{id:"canned_goods:oculemonade",Count:1b}}
+sleep 5
+> cdevtest items 13242 -60 13002 2 keep
+> say IPR S340 read
+> cdevtest items 13248 -60 13002 2 keep
+> say IPR S341 read
+> cdevtest items 13254 -60 13002 2 keep
+> say IPR S342 read
+count \[cdevtest\] verb=items items=- stacks=0 == 3
+look IP-34: a hiss each (sound, owner)
+> kill @e[type=minecraft:item,x=13238,y=-66,z=12998,dx=36,dy=12,dz=16]
+> gamerule doFireTick true
+> forceload remove 13238 12998 13274 13014
+reject (\[cdevtest\] .*(done=0|error=)|Unknown (item|block|entity)|Incorrect argument for command|Unknown or incomplete command|That position is not loaded|No player was found)
+
+## SQ-IP-35 | Potion burst: a splash potion of Swiftness in fire gives the bot beside it Speed; a lingering one leaves a cloud
+@group A
+@commands summoned items into fire or lava, `cdevtest items` reads
+@pass bot has minecraft:speed at 5 s; an area_effect_cloud at the second fire
+@fails splash and lingering burst in ItemFireBurn
+@reviewed 2026-12-06
+@from IP-35
+pace 0.3
+> forceload add 13278 12998 13314 13014
+sleep 2
+> gamerule doFireTick false
+> fill 13279 -64 12999 13313 -55 13013 minecraft:air
+> fill 13279 -65 12999 13313 -61 13013 minecraft:stone
+> setblock 13284 -61 13002 minecraft:netherrack
+> setblock 13284 -60 13002 minecraft:fire
+> setblock 13294 -61 13002 minecraft:netherrack
+> setblock 13294 -60 13002 minecraft:fire
+> pbot spawn pb35 13283.5 -60 13002.5 minecraft:overworld survival
+sleep 5
+> tp pb35 13283.5 -60 13002.5
+sleep 1
+> clear pb35
+> effect clear pb35
+> pbot pickup pb35 off
+> summon minecraft:item 13284.5 -59.9 13002.5 {Tags:["sp"],PickupDelay:32767,Item:{id:"minecraft:splash_potion",Count:1b,tag:{Potion:"minecraft:swiftness"}}}
+> summon minecraft:item 13294.5 -59.9 13002.5 {Tags:["lp"],PickupDelay:32767,Item:{id:"minecraft:lingering_potion",Count:1b,tag:{Potion:"minecraft:swiftness"}}}
+sleep 5
+> cdevtest player pb35
+> cdevtest entities 13294 -60 13002 5 type=minecraft:area_effect_cloud
+expect name=pb35 .*effects=\S*minecraft:speed
+expect \[cdevtest\] verb=entities n=[1-9]
+> pbot remove pb35
+> kill @e[type=minecraft:item,x=13278,y=-66,z=12998,dx=36,dy=12,dz=16]
+> gamerule doFireTick true
+> forceload remove 13278 12998 13314 13014
+reject (\[cdevtest\] .*(done=0|error=)|Unknown (item|block|entity)|Incorrect argument for command|Unknown or incomplete command|That position is not loaded|No player was found)
+
+## SQ-IP-36 | Full tool salvage: a new iron pickaxe in fire -> 3 iron ingots (sometimes 1 ash), 10 times
+@group A
+@commands summoned items into fire or lava, `cdevtest items` reads
+@pass each of 10 pits 3 iron ingots (and at most 1 ash)
+@fails ToolSalvage count from the recipe, BurnMath.salvage
+@reviewed 2026-12-06
+@from IP-36
+pace 0.3
+> forceload add 13318 12998 13354 13014
+sleep 2
+> gamerule doFireTick false
+> fill 13319 -64 12999 13353 -55 13013 minecraft:air
+> fill 13319 -65 12999 13353 -61 13013 minecraft:stone
+> setblock 13322 -61 13002 minecraft:netherrack
+> setblock 13322 -60 13002 minecraft:fire
+> setblock 13322 -61 13008 minecraft:netherrack
+> setblock 13322 -60 13008 minecraft:fire
+> setblock 13328 -61 13002 minecraft:netherrack
+> setblock 13328 -60 13002 minecraft:fire
+> setblock 13328 -61 13008 minecraft:netherrack
+> setblock 13328 -60 13008 minecraft:fire
+> setblock 13334 -61 13002 minecraft:netherrack
+> setblock 13334 -60 13002 minecraft:fire
+> setblock 13334 -61 13008 minecraft:netherrack
+> setblock 13334 -60 13008 minecraft:fire
+> setblock 13340 -61 13002 minecraft:netherrack
+> setblock 13340 -60 13002 minecraft:fire
+> setblock 13340 -61 13008 minecraft:netherrack
+> setblock 13340 -60 13008 minecraft:fire
+> setblock 13346 -61 13002 minecraft:netherrack
+> setblock 13346 -60 13002 minecraft:fire
+> setblock 13346 -61 13008 minecraft:netherrack
+> setblock 13346 -60 13008 minecraft:fire
+> summon minecraft:item 13322.5 -59.9 13002.5 {Tags:["ip"],PickupDelay:32767,Item:{id:"minecraft:iron_pickaxe",Count:1b}}
+> summon minecraft:item 13322.5 -59.9 13008.5 {Tags:["ip"],PickupDelay:32767,Item:{id:"minecraft:iron_pickaxe",Count:1b}}
+> summon minecraft:item 13328.5 -59.9 13002.5 {Tags:["ip"],PickupDelay:32767,Item:{id:"minecraft:iron_pickaxe",Count:1b}}
+> summon minecraft:item 13328.5 -59.9 13008.5 {Tags:["ip"],PickupDelay:32767,Item:{id:"minecraft:iron_pickaxe",Count:1b}}
+> summon minecraft:item 13334.5 -59.9 13002.5 {Tags:["ip"],PickupDelay:32767,Item:{id:"minecraft:iron_pickaxe",Count:1b}}
+> summon minecraft:item 13334.5 -59.9 13008.5 {Tags:["ip"],PickupDelay:32767,Item:{id:"minecraft:iron_pickaxe",Count:1b}}
+> summon minecraft:item 13340.5 -59.9 13002.5 {Tags:["ip"],PickupDelay:32767,Item:{id:"minecraft:iron_pickaxe",Count:1b}}
+> summon minecraft:item 13340.5 -59.9 13008.5 {Tags:["ip"],PickupDelay:32767,Item:{id:"minecraft:iron_pickaxe",Count:1b}}
+> summon minecraft:item 13346.5 -59.9 13002.5 {Tags:["ip"],PickupDelay:32767,Item:{id:"minecraft:iron_pickaxe",Count:1b}}
+> summon minecraft:item 13346.5 -59.9 13008.5 {Tags:["ip"],PickupDelay:32767,Item:{id:"minecraft:iron_pickaxe",Count:1b}}
+sleep 6
+> cdevtest items 13322 -60 13002 2 keep
+> say IPR T36a0 read
+> cdevtest items 13322 -60 13008 2 keep
+> say IPR T36b0 read
+> cdevtest items 13328 -60 13002 2 keep
+> say IPR T36a1 read
+> cdevtest items 13328 -60 13008 2 keep
+> say IPR T36b1 read
+> cdevtest items 13334 -60 13002 2 keep
+> say IPR T36a2 read
+> cdevtest items 13334 -60 13008 2 keep
+> say IPR T36b2 read
+> cdevtest items 13340 -60 13002 2 keep
+> say IPR T36a3 read
+> cdevtest items 13340 -60 13008 2 keep
+> say IPR T36b3 read
+> cdevtest items 13346 -60 13002 2 keep
+> say IPR T36a4 read
+> cdevtest items 13346 -60 13008 2 keep
+> say IPR T36b4 read
+count \[cdevtest\] verb=items items=minecraft:iron_ingot:3(,supplementaries:ash:1)? stacks= == 10
+reject \[cdevtest\] verb=items items=\S*minecraft:iron_pickaxe
+> kill @e[type=minecraft:item,x=13318,y=-66,z=12998,dx=36,dy=12,dz=16]
+> gamerule doFireTick true
+> forceload remove 13318 12998 13354 13014
+reject (\[cdevtest\] .*(done=0|error=)|Unknown (item|block|entity)|Incorrect argument for command|Unknown or incomplete command|That position is not loaded|No player was found)
+
+## SQ-IP-37 | Damaged salvage: iron pickaxes at Damage 1, 125, 200 -> 2 ingots, 1 ingot, 1 to 3 nuggets; iron shovel Damage 1 -> 1 to 3 nuggets
+@group A
+@commands summoned items into fire or lava, `cdevtest items` reads
+@pass the four reads in that order
+@fails BurnMath.salvage by durability, nuggets from forge:nuggets
+@reviewed 2026-12-06
+@from IP-37
+pace 0.3
+> forceload add 13358 12998 13394 13014
+sleep 2
+> gamerule doFireTick false
+> fill 13359 -64 12999 13393 -55 13013 minecraft:air
+> fill 13359 -65 12999 13393 -61 13013 minecraft:stone
+> setblock 13362 -61 13002 minecraft:netherrack
+> setblock 13362 -60 13002 minecraft:fire
+> setblock 13368 -61 13002 minecraft:netherrack
+> setblock 13368 -60 13002 minecraft:fire
+> setblock 13374 -61 13002 minecraft:netherrack
+> setblock 13374 -60 13002 minecraft:fire
+> setblock 13380 -61 13002 minecraft:netherrack
+> setblock 13380 -60 13002 minecraft:fire
+> summon minecraft:item 13362.5 -59.9 13002.5 {Tags:["d"],PickupDelay:32767,Item:{id:"minecraft:iron_pickaxe",Count:1b,tag:{Damage:1}}}
+> summon minecraft:item 13368.5 -59.9 13002.5 {Tags:["d"],PickupDelay:32767,Item:{id:"minecraft:iron_pickaxe",Count:1b,tag:{Damage:125}}}
+> summon minecraft:item 13374.5 -59.9 13002.5 {Tags:["d"],PickupDelay:32767,Item:{id:"minecraft:iron_pickaxe",Count:1b,tag:{Damage:200}}}
+> summon minecraft:item 13380.5 -59.9 13002.5 {Tags:["d"],PickupDelay:32767,Item:{id:"minecraft:iron_shovel",Count:1b,tag:{Damage:1}}}
+sleep 6
+> cdevtest items 13362 -60 13002 2 keep
+> say IPR T37d1 read
+> cdevtest items 13368 -60 13002 2 keep
+> say IPR T37d125 read
+> cdevtest items 13374 -60 13002 2 keep
+> say IPR T37d200 read
+> cdevtest items 13380 -60 13002 2 keep
+> say IPR T37shovel read
+expect \[cdevtest\] verb=items items=minecraft:iron_ingot:2(,supplementaries:ash:1)? stacks=
+expect \[cdevtest\] verb=items items=minecraft:iron_ingot:1(,supplementaries:ash:1)? stacks=
+count \[cdevtest\] verb=items items=minecraft:iron_nugget:[1-3](,supplementaries:ash:1)? == 2
+look IP-37: order of reads is d1, d125, d200, shovel: 2 ingots, 1 ingot, 1 to 3 nuggets, 1 to 3 nuggets
+> kill @e[type=minecraft:item,x=13358,y=-66,z=12998,dx=36,dy=12,dz=16]
+> gamerule doFireTick true
+> forceload remove 13358 12998 13394 13014
+reject (\[cdevtest\] .*(done=0|error=)|Unknown (item|block|entity)|Incorrect argument for command|Unknown or incomplete command|That position is not loaded|No player was found)
+
+## SQ-IP-38 | Stone and wooden tools: stone pickaxe -> 3 cobblestone; 20 wooden pickaxes -> about 5 ash; lava leaves nothing
+@group A
+@commands summoned items into fire or lava, `cdevtest items` reads
+@pass 3 cobblestone; 1 to 12 ash and no wooden pickaxe; the lava basin empty
+@fails ToolSalvage wooden ash share and stone salvage; lava destroys
+@reviewed 2026-12-06
+@from IP-38
+pace 0.3
+> forceload add 13398 12998 13434 13014
+sleep 2
+> gamerule doFireTick false
+> fill 13399 -64 12999 13433 -55 13013 minecraft:air
+> fill 13399 -65 12999 13433 -61 13013 minecraft:stone
+> setblock 13402 -61 13002 minecraft:netherrack
+> setblock 13402 -60 13002 minecraft:fire
+> setblock 13408 -61 13002 minecraft:netherrack
+> setblock 13408 -60 13002 minecraft:fire
+> fill 13414 -62 13001 13418 -61 13003 minecraft:lava
+> summon minecraft:item 13402.5 -59.9 13002.5 {Tags:["sp38"],PickupDelay:32767,Item:{id:"minecraft:stone_pickaxe",Count:1b}}
+> summon minecraft:item 13408.5 -59.9 13002.5 {Tags:["wp38"],PickupDelay:32767,Item:{id:"minecraft:wooden_pickaxe",Count:1b}}
+> summon minecraft:item 13408.5 -59.9 13002.5 {Tags:["wp38"],PickupDelay:32767,Item:{id:"minecraft:wooden_pickaxe",Count:1b}}
+> summon minecraft:item 13408.5 -59.9 13002.5 {Tags:["wp38"],PickupDelay:32767,Item:{id:"minecraft:wooden_pickaxe",Count:1b}}
+> summon minecraft:item 13408.5 -59.9 13002.5 {Tags:["wp38"],PickupDelay:32767,Item:{id:"minecraft:wooden_pickaxe",Count:1b}}
+> summon minecraft:item 13408.5 -59.9 13002.5 {Tags:["wp38"],PickupDelay:32767,Item:{id:"minecraft:wooden_pickaxe",Count:1b}}
+> summon minecraft:item 13408.5 -59.9 13002.5 {Tags:["wp38"],PickupDelay:32767,Item:{id:"minecraft:wooden_pickaxe",Count:1b}}
+> summon minecraft:item 13408.5 -59.9 13002.5 {Tags:["wp38"],PickupDelay:32767,Item:{id:"minecraft:wooden_pickaxe",Count:1b}}
+> summon minecraft:item 13408.5 -59.9 13002.5 {Tags:["wp38"],PickupDelay:32767,Item:{id:"minecraft:wooden_pickaxe",Count:1b}}
+> summon minecraft:item 13408.5 -59.9 13002.5 {Tags:["wp38"],PickupDelay:32767,Item:{id:"minecraft:wooden_pickaxe",Count:1b}}
+> summon minecraft:item 13408.5 -59.9 13002.5 {Tags:["wp38"],PickupDelay:32767,Item:{id:"minecraft:wooden_pickaxe",Count:1b}}
+> summon minecraft:item 13408.5 -59.9 13002.5 {Tags:["wp38"],PickupDelay:32767,Item:{id:"minecraft:wooden_pickaxe",Count:1b}}
+> summon minecraft:item 13408.5 -59.9 13002.5 {Tags:["wp38"],PickupDelay:32767,Item:{id:"minecraft:wooden_pickaxe",Count:1b}}
+> summon minecraft:item 13408.5 -59.9 13002.5 {Tags:["wp38"],PickupDelay:32767,Item:{id:"minecraft:wooden_pickaxe",Count:1b}}
+> summon minecraft:item 13408.5 -59.9 13002.5 {Tags:["wp38"],PickupDelay:32767,Item:{id:"minecraft:wooden_pickaxe",Count:1b}}
+> summon minecraft:item 13408.5 -59.9 13002.5 {Tags:["wp38"],PickupDelay:32767,Item:{id:"minecraft:wooden_pickaxe",Count:1b}}
+> summon minecraft:item 13408.5 -59.9 13002.5 {Tags:["wp38"],PickupDelay:32767,Item:{id:"minecraft:wooden_pickaxe",Count:1b}}
+> summon minecraft:item 13408.5 -59.9 13002.5 {Tags:["wp38"],PickupDelay:32767,Item:{id:"minecraft:wooden_pickaxe",Count:1b}}
+> summon minecraft:item 13408.5 -59.9 13002.5 {Tags:["wp38"],PickupDelay:32767,Item:{id:"minecraft:wooden_pickaxe",Count:1b}}
+> summon minecraft:item 13408.5 -59.9 13002.5 {Tags:["wp38"],PickupDelay:32767,Item:{id:"minecraft:wooden_pickaxe",Count:1b}}
+> summon minecraft:item 13408.5 -59.9 13002.5 {Tags:["wp38"],PickupDelay:32767,Item:{id:"minecraft:wooden_pickaxe",Count:1b}}
+sleep 5
+> cdevtest items 13402 -60 13002 2 keep
+> say IPR T38stone read
+> cdevtest items 13408 -60 13002 2 keep
+> say IPR T38wood read
+> summon minecraft:item 13415.5 -59 13002.5 {Tags:["l38"],PickupDelay:32767,Item:{id:"minecraft:stone_pickaxe",Count:1b}}
+> summon minecraft:item 13416.5 -59 13002.5 {Tags:["l38"],PickupDelay:32767,Item:{id:"minecraft:wooden_pickaxe",Count:1b}}
+> summon minecraft:item 13417.5 -59 13002.5 {Tags:["l38"],PickupDelay:32767,Item:{id:"minecraft:iron_pickaxe",Count:1b}}
+sleep 4
+> cdevtest items 13416 -61 13002 3 keep
+expect \[cdevtest\] verb=items items=minecraft:cobblestone:3 stacks=
+expect \[cdevtest\] verb=items items=supplementaries:ash:([1-9]|1[0-2]) stacks=
+expect \[cdevtest\] verb=items items=- stacks=0
+reject \S*minecraft:wooden_pickaxe:
+look IP-38: wooden ash about 5 of 20 (25 %)
+> kill @e[type=minecraft:item,x=13398,y=-66,z=12998,dx=36,dy=12,dz=16]
+> gamerule doFireTick true
+> forceload remove 13398 12998 13434 13014
+reject (\[cdevtest\] .*(done=0|error=)|Unknown (item|block|entity)|Incorrect argument for command|Unknown or incomplete command|That position is not loaded|No player was found)
+
+## SQ-IP-39 | Diamond and exempt tools: diamond pickaxe survives fire, lava salvages it to 3 diamonds; netherite and manasteel survive lava
+@group A
+@commands summoned items into fire or lava, `cdevtest items` reads
+@pass diamond pickaxe in the fire; 3 diamonds at the lava spot after 8 s; netherite and manasteel pickaxes alive
+@fails ToolSalvage diamond rule, Botania exemption
+@reviewed 2026-12-06
+@from IP-39
+pace 0.3
+> forceload add 13438 12998 13474 13014
+sleep 2
+> gamerule doFireTick false
+> fill 13439 -64 12999 13473 -55 13013 minecraft:air
+> fill 13439 -65 12999 13473 -61 13013 minecraft:stone
+> setblock 13442 -61 13002 minecraft:netherrack
+> setblock 13442 -60 13002 minecraft:fire
+> fill 13448 -62 13001 13454 -61 13003 minecraft:lava
+> summon minecraft:item 13442.5 -59.9 13002.5 {Tags:["dp"],PickupDelay:32767,Item:{id:"minecraft:diamond_pickaxe",Count:1b}}
+> summon minecraft:item 13449.5 -59 13002.5 {Tags:["dl"],PickupDelay:32767,Item:{id:"minecraft:diamond_pickaxe",Count:1b}}
+> summon minecraft:item 13452.5 -59 13002.5 {Tags:["nl"],PickupDelay:32767,Item:{id:"minecraft:netherite_pickaxe",Count:1b}}
+> summon minecraft:item 13454.5 -59 13002.5 {Tags:["ml"],PickupDelay:32767,Item:{id:"botania:manasteel_pick",Count:1b}}
+sleep 8
+> cdevtest items 13442 -60 13002 2 keep
+> say IPR T39fire read
+> cdevtest items 13449 -61 13002 1 keep
+> execute if entity @e[tag=nl] run say IPR T39 netherite kept
+> execute if entity @e[tag=ml] run say IPR T39 manasteel kept
+expect \[cdevtest\] verb=items items=minecraft:diamond_pickaxe:1 stacks=
+expect \[cdevtest\] verb=items items=minecraft:diamond:3 stacks=
+expect \] IPR T39 netherite kept
+expect \] IPR T39 manasteel kept
+> kill @e[type=minecraft:item,x=13438,y=-66,z=12998,dx=36,dy=12,dz=16]
+> gamerule doFireTick true
+> forceload remove 13438 12998 13474 13014
+reject (\[cdevtest\] .*(done=0|error=)|Unknown (item|block|entity)|Incorrect argument for command|Unknown or incomplete command|That position is not loaded|No player was found)
+
+## SQ-IP-40 | Glint: enchanted iron sword, enchanted book, enchanted golden apple survive fire and rest on lava; a splash potion still burns
+@group A
+@commands summoned items into fire or lava, `cdevtest items` reads
+@pass the three items in the fire after 8 s; the three lava ones at the surface (y -60.5 to -59.9); the splash pit empty
+@fails glint rule (lavaproof, skim) in ItemPhysicSplit / ItemFireBurn
+@reviewed 2026-12-06
+@from IP-40
+pace 0.3
+> forceload add 13478 12998 13514 13014
+sleep 2
+> gamerule doFireTick false
+> fill 13479 -64 12999 13513 -55 13013 minecraft:air
+> fill 13479 -65 12999 13513 -61 13013 minecraft:stone
+> setblock 13482 -61 13002 minecraft:netherrack
+> setblock 13482 -60 13002 minecraft:fire
+> fill 13488 -62 13001 13494 -61 13003 minecraft:lava
+> setblock 13500 -61 13002 minecraft:netherrack
+> setblock 13500 -60 13002 minecraft:fire
+> summon minecraft:item 13482.5 -59.9 13002.5 {Tags:["gsf"],PickupDelay:32767,Item:{id:"minecraft:iron_sword",Count:1b,tag:{Enchantments:[{id:"minecraft:sharpness",lvl:1s}]}}}
+> summon minecraft:item 13482.5 -59.9 13002.5 {Tags:["gbf"],PickupDelay:32767,Item:{id:"minecraft:enchanted_book",Count:1b,tag:{StoredEnchantments:[{id:"minecraft:mending",lvl:1s}]}}}
+> summon minecraft:item 13482.5 -59.9 13002.5 {Tags:["gaf"],PickupDelay:32767,Item:{id:"minecraft:enchanted_golden_apple",Count:1b}}
+> summon minecraft:item 13489.5 -59 13002.5 {Tags:["gsl"],PickupDelay:32767,Item:{id:"minecraft:iron_sword",Count:1b,tag:{Enchantments:[{id:"minecraft:sharpness",lvl:1s}]}}}
+> summon minecraft:item 13491.5 -59 13002.5 {Tags:["gbl"],PickupDelay:32767,Item:{id:"minecraft:enchanted_book",Count:1b,tag:{StoredEnchantments:[{id:"minecraft:mending",lvl:1s}]}}}
+> summon minecraft:item 13493.5 -59 13002.5 {Tags:["gal"],PickupDelay:32767,Item:{id:"minecraft:enchanted_golden_apple",Count:1b}}
+> summon minecraft:item 13500.5 -59.9 13002.5 {Tags:["sp40"],PickupDelay:32767,Item:{id:"minecraft:splash_potion",Count:1b,tag:{Potion:"minecraft:swiftness"}}}
+sleep 8
+> cdevtest items 13482 -60 13002 2 keep
+> say IPR G40fire read
+> cdevtest items 13500 -60 13002 2 keep
+> say IPR G40splash read
+> execute as @e[tag=gsl] at @s if entity @s[y=-60.5,dy=0.6] run say IPR G40 gs on the lava
+> execute as @e[tag=gbl] at @s if entity @s[y=-60.5,dy=0.6] run say IPR G40 gb on the lava
+> execute as @e[tag=gal] at @s if entity @s[y=-60.5,dy=0.6] run say IPR G40 ga on the lava
+expect \[cdevtest\] verb=items items=minecraft:enchanted_book:1,minecraft:enchanted_golden_apple:1,minecraft:iron_sword:1 stacks=
+expect \] IPR G40 gs on the lava
+expect \] IPR G40 gb on the lava
+expect \] IPR G40 ga on the lava
+expect \[cdevtest\] verb=items items=- stacks=0
+> kill @e[type=minecraft:item,x=13478,y=-66,z=12998,dx=36,dy=12,dz=16]
+> gamerule doFireTick true
+> forceload remove 13478 12998 13514 13014
+reject (\[cdevtest\] .*(done=0|error=)|Unknown (item|block|entity)|Incorrect argument for command|Unknown or incomplete command|That position is not loaded|No player was found)
+
+## SQ-IP-41 | Renamed: anvil-named paper survives fire, burns in lava; a named netherite ingot survives lava
+@group A
+@commands summoned items into fire or lava, `cdevtest items` reads
+@pass paper in the fire after 8 s; paper gone in lava; netherite alive
+@fails renamed rule in ItemFireBurn
+@reviewed 2026-12-06
+@from IP-41
+pace 0.3
+> forceload add 13518 12998 13554 13014
+sleep 2
+> gamerule doFireTick false
+> fill 13519 -64 12999 13553 -55 13013 minecraft:air
+> fill 13519 -65 12999 13553 -61 13013 minecraft:stone
+> setblock 13522 -61 13002 minecraft:netherrack
+> setblock 13522 -60 13002 minecraft:fire
+> fill 13528 -62 13001 13532 -61 13003 minecraft:lava
+> summon minecraft:item 13522.5 -59.9 13002.5 {Tags:["rp"],PickupDelay:32767,Item:{id:"minecraft:paper",Count:1b,tag:{display:{Name:'{"text":"Note"}'}}}}
+> summon minecraft:item 13529.5 -59 13002.5 {Tags:["rl"],PickupDelay:32767,Item:{id:"minecraft:paper",Count:1b,tag:{display:{Name:'{"text":"Note"}'}}}}
+> summon minecraft:item 13531.5 -59 13002.5 {Tags:["rn"],PickupDelay:32767,Item:{id:"minecraft:netherite_ingot",Count:1b,tag:{display:{Name:'{"text":"Note"}'}}}}
+sleep 8
+> cdevtest items 13522 -60 13002 2 keep
+> say IPR R41fire read
+> execute unless entity @e[tag=rl] run say IPR R41 paper gone in lava
+> execute if entity @e[tag=rn] run say IPR R41 netherite kept
+expect \[cdevtest\] verb=items items=minecraft:paper:1 stacks=
+expect \] IPR R41 paper gone in lava
+expect \] IPR R41 netherite kept
+> kill @e[type=minecraft:item,x=13518,y=-66,z=12998,dx=36,dy=12,dz=16]
+> gamerule doFireTick true
+> forceload remove 13518 12998 13554 13014
+reject (\[cdevtest\] .*(done=0|error=)|Unknown (item|block|entity)|Incorrect argument for command|Unknown or incomplete command|That position is not loaded|No player was found)
+
+## SQ-IP-42 | Stone in lava: cobblestone, iron block, diamond block destroyed; obsidian, netherrack, netherite block sink then rise to the surface; cobblestone survives fire
+@group A
+@commands summoned items into fire or lava, `cdevtest items` reads
+@pass three destroyed, three at the surface after 12 s (4 deep lava), cobblestone in the fire
+@fails stone family, lava_sinks lavaRise (ItemSurfaceFloat)
+@reviewed 2026-12-06
+@from IP-42
+pace 0.3
+> forceload add 13558 12998 13594 13014
+sleep 2
+> gamerule doFireTick false
+> fill 13559 -64 12999 13593 -55 13013 minecraft:air
+> fill 13559 -65 12999 13593 -61 13013 minecraft:stone
+> setblock 13562 -61 13002 minecraft:netherrack
+> setblock 13562 -60 13002 minecraft:fire
+> fill 13568 -64 13001 13580 -61 13003 minecraft:lava
+> summon minecraft:item 13562.5 -59.9 13002.5 {Tags:["cf"],PickupDelay:32767,Item:{id:"minecraft:cobblestone",Count:1b}}
+> summon minecraft:item 13568.5 -59 13002.5 {Tags:["s42c"],PickupDelay:32767,Item:{id:"minecraft:cobblestone",Count:1b}}
+> summon minecraft:item 13570.5 -59 13002.5 {Tags:["s42i"],PickupDelay:32767,Item:{id:"minecraft:iron_block",Count:1b}}
+> summon minecraft:item 13572.5 -59 13002.5 {Tags:["s42d"],PickupDelay:32767,Item:{id:"minecraft:diamond_block",Count:1b}}
+> summon minecraft:item 13574.5 -59 13002.5 {Tags:["s42o"],PickupDelay:32767,Item:{id:"minecraft:obsidian",Count:1b}}
+> summon minecraft:item 13576.5 -59 13002.5 {Tags:["s42n"],PickupDelay:32767,Item:{id:"minecraft:netherrack",Count:1b}}
+> summon minecraft:item 13578.5 -59 13002.5 {Tags:["s42x"],PickupDelay:32767,Item:{id:"minecraft:netherite_block",Count:1b}}
+sleep 12
+> cdevtest items 13562 -60 13002 2 keep
+> say IPR S42fire read
+> execute unless entity @e[tag=s42c] run say IPR S42 c destroyed
+> execute unless entity @e[tag=s42i] run say IPR S42 i destroyed
+> execute unless entity @e[tag=s42d] run say IPR S42 d destroyed
+> execute as @e[tag=s42o] at @s if entity @s[y=-60.5,dy=0.6] run say IPR S42 o on the surface
+> execute as @e[tag=s42n] at @s if entity @s[y=-60.5,dy=0.6] run say IPR S42 n on the surface
+> execute as @e[tag=s42x] at @s if entity @s[y=-60.5,dy=0.6] run say IPR S42 x on the surface
+expect \[cdevtest\] verb=items items=minecraft:cobblestone:1 stacks=
+expect \] IPR S42 c destroyed
+expect \] IPR S42 i destroyed
+expect \] IPR S42 d destroyed
+expect \] IPR S42 o on the surface
+expect \] IPR S42 n on the surface
+expect \] IPR S42 x on the surface
+> kill @e[type=minecraft:item,x=13558,y=-66,z=12998,dx=36,dy=12,dz=16]
+> gamerule doFireTick true
+> forceload remove 13558 12998 13594 13014
+reject (\[cdevtest\] .*(done=0|error=)|Unknown (item|block|entity)|Incorrect argument for command|Unknown or incomplete command|That position is not loaded|No player was found)
+
+## SQ-IP-43 | Coral: tube coral block and fan in fire become dead coral that survives; living coral in lava destroyed
+@group A
+@commands summoned items into fire or lava, `cdevtest items` reads
+@pass dead block and dead fan at 8 s and still at 18 s; lava coral gone
+@fails coral family transform
+@reviewed 2026-12-06
+@from IP-43
+pace 0.3
+> forceload add 13598 12998 13634 13014
+sleep 2
+> gamerule doFireTick false
+> fill 13599 -64 12999 13633 -55 13013 minecraft:air
+> fill 13599 -65 12999 13633 -61 13013 minecraft:stone
+> setblock 13602 -61 13002 minecraft:netherrack
+> setblock 13602 -60 13002 minecraft:fire
+> setblock 13608 -61 13002 minecraft:netherrack
+> setblock 13608 -60 13002 minecraft:fire
+> fill 13614 -62 13001 13618 -61 13003 minecraft:lava
+> summon minecraft:item 13602.5 -59.9 13002.5 {Tags:["cb"],PickupDelay:32767,Item:{id:"minecraft:tube_coral_block",Count:1b}}
+> summon minecraft:item 13608.5 -59.9 13002.5 {Tags:["cf"],PickupDelay:32767,Item:{id:"minecraft:tube_coral_fan",Count:1b}}
+> summon minecraft:item 13615.5 -59 13002.5 {Tags:["cl"],PickupDelay:32767,Item:{id:"minecraft:tube_coral_block",Count:1b}}
+sleep 8
+> cdevtest items 13602 -60 13002 2 keep
+> say IPR C43block read
+> cdevtest items 13608 -60 13002 2 keep
+> say IPR C43fan read
+sleep 10
+> cdevtest items 13602 -60 13002 2 keep
+> say IPR C43block2 read
+> cdevtest items 13608 -60 13002 2 keep
+> say IPR C43fan2 read
+> execute unless entity @e[tag=cl] run say IPR C43 living coral gone in lava
+count \[cdevtest\] verb=items items=minecraft:dead_tube_coral_block:1 == 2
+count \[cdevtest\] verb=items items=minecraft:dead_tube_coral_fan:1 == 2
+expect \] IPR C43 living coral gone in lava
+> kill @e[type=minecraft:item,x=13598,y=-66,z=12998,dx=36,dy=12,dz=16]
+> gamerule doFireTick true
+> forceload remove 13598 12998 13634 13014
+reject (\[cdevtest\] .*(done=0|error=)|Unknown (item|block|entity)|Incorrect argument for command|Unknown or incomplete command|That position is not loaded|No player was found)
+
+## SQ-IP-44 | Skim surfaces: oak leaves rest on top of soul sand, mud and honey; planks settle at the collision height
+@group A
+@commands summoned items into fire or lava, `cdevtest items` reads
+@pass leaves at y about -59.0 on all three; planks at -59.125 (soul sand, mud) and -59.0625 (honey)
+@fails skimSurfaces in ItemSurfaceFloat (R30)
+@reviewed 2026-12-06
+@from IP-44
+pace 0.3
+> forceload add 13638 12998 13674 13014
+sleep 2
+> gamerule doFireTick false
+> fill 13639 -64 12999 13673 -55 13013 minecraft:air
+> fill 13639 -65 12999 13673 -61 13013 minecraft:stone
+> setblock 13642 -60 13002 minecraft:soul_sand
+> setblock 13642 -60 13006 minecraft:soul_sand
+> summon minecraft:item 13642.5 -58 13002.5 {Tags:["lf0"],PickupDelay:32767,Item:{id:"minecraft:oak_leaves",Count:1b}}
+> summon minecraft:item 13642.5 -58 13006.5 {Tags:["pl0"],PickupDelay:32767,Item:{id:"minecraft:oak_planks",Count:1b}}
+> setblock 13646 -60 13002 minecraft:mud
+> setblock 13646 -60 13006 minecraft:mud
+> summon minecraft:item 13646.5 -58 13002.5 {Tags:["lf1"],PickupDelay:32767,Item:{id:"minecraft:oak_leaves",Count:1b}}
+> summon minecraft:item 13646.5 -58 13006.5 {Tags:["pl1"],PickupDelay:32767,Item:{id:"minecraft:oak_planks",Count:1b}}
+> setblock 13650 -60 13002 minecraft:honey_block
+> setblock 13650 -60 13006 minecraft:honey_block
+> summon minecraft:item 13650.5 -58 13002.5 {Tags:["lf2"],PickupDelay:32767,Item:{id:"minecraft:oak_leaves",Count:1b}}
+> summon minecraft:item 13650.5 -58 13006.5 {Tags:["pl2"],PickupDelay:32767,Item:{id:"minecraft:oak_planks",Count:1b}}
+sleep 5
+> data get entity @e[tag=lf0,limit=1] Pos[1]
+> data get entity @e[tag=pl0,limit=1] Pos[1]
+> data get entity @e[tag=lf1,limit=1] Pos[1]
+> data get entity @e[tag=pl1,limit=1] Pos[1]
+> data get entity @e[tag=lf2,limit=1] Pos[1]
+> data get entity @e[tag=pl2,limit=1] Pos[1]
+> execute as @e[tag=lf0] at @s if entity @s[y=-59.03,dy=0.05] run say IPR K44 leaves 0 on top
+> execute as @e[tag=lf1] at @s if entity @s[y=-59.03,dy=0.05] run say IPR K44 leaves 1 on top
+> execute as @e[tag=lf2] at @s if entity @s[y=-59.03,dy=0.05] run say IPR K44 leaves 2 on top
+> execute as @e[tag=pl0] at @s if entity @s[y=-59.15,dy=0.05] run say IPR K44 planks 0 at collision
+> execute as @e[tag=pl1] at @s if entity @s[y=-59.15,dy=0.05] run say IPR K44 planks 1 at collision
+> execute as @e[tag=pl2] at @s if entity @s[y=-59.09,dy=0.05] run say IPR K44 planks 2 at collision
+expect \] IPR K44 leaves 0 on top
+expect \] IPR K44 leaves 1 on top
+expect \] IPR K44 leaves 2 on top
+expect \] IPR K44 planks 0 at collision
+expect \] IPR K44 planks 1 at collision
+expect \] IPR K44 planks 2 at collision
+look IP-44: soul sand and mud collision 14/16 (-59.125), honey 15/16 (-59.0625); leaves at -59.0
+> kill @e[type=minecraft:item,x=13638,y=-66,z=12998,dx=36,dy=12,dz=16]
+> gamerule doFireTick true
+> forceload remove 13638 12998 13674 13014
+reject (\[cdevtest\] .*(done=0|error=)|Unknown (item|block|entity)|Incorrect argument for command|Unknown or incomplete command|That position is not loaded|No player was found)
+
+## SQ-IP-45 | Furnace glass recipes: furnace glass -> dirty glass -> dirty shard; blast furnace glass and stained glass -> shards -> dirty shard; Quark and Clayworks clean glass gone
+@group A
+@commands `cdevtest recipes` by recipe id text
+@pass the six recipes exist with 1 output each; no clean_glass recipe from Quark or Clayworks
+@fails kubejs/server_scripts/other/misc_mods.js glass block (item-physics #17)
+@reviewed 2026-12-06
+@from IP-45
+> cdevtest recipes dirty_glass_from_glass
+> cdevtest recipes dirty_shard_from_dirty_glass
+> cdevtest recipes clear_shard_from_glass
+> cdevtest recipes dirty_shard_from_clear_shard
+> cdevtest recipes red_shard_from_stained_glass
+> cdevtest recipes dirty_shard_from_red_shard
+> cdevtest recipes clean_glass
+expect \[cdevtest\] verb=recipes id=\S*dirty_glass_from_glass result=quark:dirty_glass\*1
+expect \[cdevtest\] verb=recipes id=\S*dirty_shard_from_dirty_glass result=quark:dirty_shard\*1
+expect \[cdevtest\] verb=recipes id=\S*clear_shard_from_glass result=quark:clear_shard\*1
+expect \[cdevtest\] verb=recipes id=\S*dirty_shard_from_clear_shard result=quark:dirty_shard\*1
+expect \[cdevtest\] verb=recipes id=\S*red_shard_from_stained_glass result=quark:red_shard\*1
+expect \[cdevtest\] verb=recipes id=\S*dirty_shard_from_red_shard result=quark:dirty_shard\*1
+reject \[cdevtest\] verb=recipes id=(quark:tweaks/smelting/clean_glass|clayworks:quark/clean_glass_from_baking)\b
+look IP-45: JEI uses of dirty glass show no recipe back to glass (client, owner)
+reject (\[cdevtest\] .*(done=0|error=)|Unknown (item|block|entity)|Incorrect argument for command|Unknown or incomplete command|That position is not loaded|No player was found)
+
+## SQ-IP-46 | D&D gilded rose tools and excavation drill: no recipe makes them
+@group A
+@commands `cdevtest makes` for the 6 ids
+@pass n=0 for each
+@fails removed_items.js / dreams_desires.js (item-physics #19)
+@reviewed 2026-12-06
+@from IP-46
+> cdevtest makes create_dd:gilded_rose_pickaxe
+> cdevtest makes create_dd:gilded_rose_axe
+> cdevtest makes create_dd:gilded_rose_shovel
+> cdevtest makes create_dd:gilded_rose_hoe
+> cdevtest makes create_dd:gilded_rose_sword
+> cdevtest makes create_dd:excavation_drill
+count \[cdevtest\] verb=makes item=create_dd:(gilded_rose_\w+|excavation_drill) n=0\b == 6
+look IP-46: JEI and creative search show none of them (client, owner)
+reject (\[cdevtest\] .*(done=0|error=)|Unknown (item|block|entity)|Incorrect argument for command|Unknown or incomplete command|That position is not loaded|No player was found)
+
+## SQ-IP-49 | Lava speed: a bot with Fire Resistance walks through lava much slower than through water; with Lava Swimmer about as fast as water, unhurt
+@group A
+@commands summoned items into fire or lava, `cdevtest items` reads
+@pass fire-resistance lava speed under 0.6 x water; Lava Swimmer lava speed over 0.7 x water (shell); both bots at full health
+@fails LavaMovement lavaSpeed (0.25) and the water branch for Lava Swimmer (LivingEntityLavaTravelMixin)
+@reviewed 2026-12-06
+@from IP-48 IP-49
+pace 0.3
+> forceload add 13678 12998 13714 13014
+sleep 2
+> gamerule doFireTick false
+> fill 13679 -64 12999 13713 -55 13013 minecraft:air
+> fill 13679 -65 12999 13713 -61 13013 minecraft:stone
+> fill 13681 -63 13001 13710 -62 13001 minecraft:water
+> fill 13681 -63 13005 13710 -62 13005 minecraft:lava
+> fill 13681 -63 13009 13710 -62 13009 minecraft:lava
+> fill 13681 -61 13001 13710 -61 13001 minecraft:air
+> fill 13681 -61 13005 13710 -61 13005 minecraft:air
+> fill 13681 -61 13009 13710 -61 13009 minecraft:air
+> pbot spawn sw 13682.5 -63 13001.5 minecraft:overworld survival
+> pbot spawn sf 13682.5 -63 13005.5 minecraft:overworld survival
+> pbot spawn sl 13682.5 -63 13009.5 minecraft:overworld survival
+sleep 5
+> effect clear sw
+> effect clear sf
+> effect clear sl
+> effect give sf minecraft:fire_resistance 120 0
+> effect give sl alexsmobs:lava_vision 120 0
+> tp sw 13682.5 -63 13001.5
+> tp sf 13682.5 -63 13005.5
+> tp sl 13682.5 -63 13009.5
+sleep 1
+> pbot moveto sw 13702.5 13001.5 walk 400
+> pbot moveto sf 13702.5 13005.5 walk 400
+> pbot moveto sl 13702.5 13009.5 walk 400
+waitlog verb=pbot\.moveto bot=sw end= 30
+waitlog verb=pbot\.moveto bot=sl end= 30
+waitlog verb=pbot\.moveto bot=sf end= 30
+capture VW verb=pbot\.moveto bot=sw end=\w+ .*speed_bpt=([\d.]+)
+capture VF verb=pbot\.moveto bot=sf end=\w+ .*speed_bpt=([\d.]+)
+capture VL verb=pbot\.moveto bot=sl end=\w+ .*speed_bpt=([\d.]+)
+> cdevtest player sl
+> cdevtest player sf
+expect name=sl .*health=20
+expect name=sf .*health=20
+shell python3 -c "w,f,l=float('{VW}'),float('{VF}'),float('{VL}'); print('IP49 water',w,'fire_res lava',f,'lava_vision lava',l); import sys; sys.exit(0 if (f < 0.6*w and l > 0.7*w) else 1)"
+look IP-49: fire-resistance lava speed about a quarter of water speed (vanilla 40 %); Lava Swimmer about water speed; zombified piglin part not driven
+> pbot remove sw
+> pbot remove sf
+> pbot remove sl
+> kill @e[type=minecraft:item,x=13678,y=-66,z=12998,dx=36,dy=12,dz=16]
+> gamerule doFireTick true
+> forceload remove 13678 12998 13714 13014
+reject (\[cdevtest\] .*(done=0|error=)|Unknown (item|block|entity)|Incorrect argument for command|Unknown or incomplete command|That position is not loaded|No player was found)
+
+@@section 2
+@@title r1206 item physics 2: magma cubes on lava (needs Normal difficulty)
+@@phase server
+@@date 2026-12-06
+@@reviewed 2026-12-06
+@@jars creativecommon
+@@prep difficulty=normal spawn-monsters=true
+@@sources feature_writeup/item_physics.md
+@@code development/creativeCommon/src/main/java/com/SaintAlfonzo/creativecommon/effect/LavaMovement.java
+@@table world
+## SQ-IP-50 | Magma cubes on lava: a size 0 cube stands on the lava surface, a size 1 cube swims
+@group A
+@commands summoned items into fire or lava, `cdevtest items` reads
+@pass size 0 cube y between -61.2 and -59.6 at 8 s
+@fails LAVA_WALKERS tag, canStandOnFluid mixin
+@reviewed 2026-12-06
+# r1206 BF-FIX: on the default Peaceful superflat the cubes despawn at once (no Pos read); own section on Normal
+@from IP-50
+pace 0.3
+> forceload add 13718 12998 13754 13014
+sleep 2
+> gamerule doFireTick false
+> fill 13719 -64 12999 13753 -55 13013 minecraft:air
+> fill 13719 -65 12999 13753 -61 13013 minecraft:stone
+> fill 13722 -64 13001 13732 -61 13005 minecraft:lava
+> summon minecraft:magma_cube 13724.5 -60 13003.5 {Size:0,Tags:["mc0"],NoAI:0b,PersistenceRequired:1b}
+> summon minecraft:magma_cube 13730.5 -60 13003.5 {Size:1,Tags:["mc1"],PersistenceRequired:1b}
+sleep 8
+> data get entity @e[tag=mc0,limit=1] Pos[1]
+> data get entity @e[tag=mc1,limit=1] Pos[1]
+> execute as @e[tag=mc0] at @s if entity @s[y=-61.2,dy=1.6] run say IPR M50 small on the surface
+> execute as @e[tag=mc1] at @s if entity @s[y=-64,dy=2.75] run say IPR M50 big in the lava
+expect \] IPR M50 small on the surface
+look IP-50: small one stands and hops on the surface (y about -60.11 or above), the larger one swims (y below)
+> kill @e[tag=mc0]
+> kill @e[tag=mc1]
+> kill @e[type=minecraft:item,x=13718,y=-66,z=12998,dx=36,dy=12,dz=16]
+> gamerule doFireTick true
+> forceload remove 13718 12998 13754 13014
+reject (\[cdevtest\] .*(done=0|error=)|Unknown (item|block|entity)|Incorrect argument for command|Unknown or incomplete command|That position is not loaded|No player was found)

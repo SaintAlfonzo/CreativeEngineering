@@ -1,0 +1,110 @@
+# Scratch run r1206 (2026-12-06): serious-fix retests without a row (plan_dated_fixes.md, plan_serious_fixes.md):
+# dumps off the server tick (server-stability #5), the swap scan skipping unrolled loot (performance-and-server #19,
+# brief plan131_bug_rows.md PF-43), boot ERROR lines against perf/boot_error_baseline.csv (pack/server #37, PF-42).
+
+@@section 1
+@@title r1206 serious fixes, superflat
+@@phase server
+@@date 2026-12-06
+@@reviewed 2026-12-06
+@@jars creativedevtools creativecommon
+@@sources feature_writeup/plan_dated_fixes.md feature_writeup/briefs/plan131_bug_rows.md
+@@code development/creativeDevtools/src/main/java/com/SaintAlfonzo/creativedevtools/dump development/creativeCommon/src/main/java/com/SaintAlfonzo/creativecommon/swap/ItemMerges.java
+@@table world
+## SQ-TL-13 | /dumpall writes its files off the server tick: dump written lines, no watchdog, no minute-long tick
+@group A
+@commands `/dumpall`, then a `say` while the writer works; wait for `dump writer idle`
+@pass `[creativedevtools] dump written:` lines; `[dumpall] all N dumps done`; no ModernFix watchdog line and no `Can't keep up` over 60 s
+@fails DumpWriter (Creative Devtools); KubeJS writeExportJson still on the tick
+@code development/creativeDevtools/src/main/java/com/SaintAlfonzo/creativedevtools/dump/DumpWriter.java
+@reviewed 2026-12-06
+@from TL-07
+> dumpall
+> say TL13 tick alive
+waitlog \] TL13 tick alive\s*$ 600
+waitlog \[dumpall\] all \d+ dumps done 600
+waitlog \[creativedevtools\] dump writer idle 600
+expect \[creativedevtools\] dump written: \S+
+reject \[dumpall\] .*\bfail
+reject (?i)watchdog|Server thread.*(hasn't responded|has not responded)
+reject Can't keep up! Is the server overloaded\? Running ([6-9]\d{4}|\d{6,})ms
+look server-stability #5: time from the dumpall line to the TL13 say line (the conversion still runs on the tick; the writes should not)
+
+## SQ-PF-43 | Swap scan leaves unrolled loot alone: /ccswap items keeps a chest's and a chest minecart's LootTable
+@group A
+@commands a chest and a chest minecart with a LootTable and no items, plus a plain chest with a stone stack; `/ccswap items`; read LootTable after
+@pass both LootTable tags still there after the scan; the plain chest keeps its stone (scan ran: `[swaps] /ccswap items:` line)
+@fails ItemMerges.blockEntity / entity LootTableHolder skip (performance-and-server #19); a missing LootTable = unpacked by getItem
+@code development/creativeCommon/src/main/java/com/SaintAlfonzo/creativecommon/swap/ItemMerges.java
+@reviewed 2026-12-06
+@from PF-43
+> forceload add 13800 13000 13815 13015
+sleep 2
+> fill 13801 -60 13001 13810 -58 13010 minecraft:air
+> setblock 13802 -60 13002 minecraft:chest{LootTable:"minecraft:chests/simple_dungeon",LootTableSeed:7L}
+> setblock 13804 -60 13002 minecraft:chest{Items:[{Slot:0b,id:"minecraft:stone",Count:5b}]}
+> summon minecraft:chest_minecart 13806.5 -60 13002.5 {Tags:["pf43m"],LootTable:"minecraft:chests/abandoned_mineshaft",LootTableSeed:7L}
+sleep 1
+# r1206: read the cart before the scan too (r1206n: gone after the scan, cause unknown)
+> data get entity @e[tag=pf43m,limit=1] LootTable
+> ccswap items
+waitlog \[swaps\] /ccswap items: 60
+> data get block 13802 -60 13002 LootTable
+> data get entity @e[tag=pf43m,limit=1] LootTable
+> data get block 13804 -60 13002 Items
+expect has the following block data: "minecraft:chests/simple_dungeon"
+count has the following entity data: "minecraft:chests/abandoned_mineshaft" == 2
+expect has the following block data: \[\{Slot: 0b, id: "minecraft:stone", Count: 5b\}\]
+> kill @e[tag=pf43m]
+> fill 13801 -60 13001 13810 -58 13010 minecraft:air
+> forceload remove 13800 13000 13815 13015
+reject (Unknown (item|block|entity)|Incorrect argument for command|Unknown or incomplete command|That position is not loaded|Found no elements matching)
+look PF-43 profile part (ItemMerges#onServerTick under 2 ms a tick under bot load) is not driven here
+
+## SQ-DSP-01 | A dispenser with flint and steel lights a fire in front of it again (Tinted Campfires fallback)
+@group A
+@commands a dispenser facing north with flint and steel, netherrack in front one block down, a redstone block beside it
+@pass fire at the block in front; the flint and steel stays in the dispenser with 1 damage; no flint and steel item thrown out
+@fails Compat TintedCampfiresDispenseMixin (misc-gameplay #4)
+@code development/creativeCompat/src/main/java/com/SaintAlfonzo/creativecompat/mixin
+@reviewed 2026-12-06
+@from misc-gameplay #4
+> forceload add 13840 13000 13855 13015
+sleep 2
+> fill 13841 -61 13001 13850 -61 13010 minecraft:stone
+> fill 13841 -60 13001 13850 -57 13010 minecraft:air
+> setblock 13845 -61 13004 minecraft:netherrack
+> setblock 13845 -60 13005 minecraft:dispenser[facing=north]{Items:[{Slot:0b,id:"minecraft:flint_and_steel",Count:1b}]}
+sleep 1
+> setblock 13846 -60 13005 minecraft:redstone_block
+sleep 2
+> execute if block 13845 -60 13004 minecraft:fire run say DSP01 fire lit
+> data get block 13845 -60 13005 Items
+> cdevtest items 13845 -60 13004 3 keep
+expect \] DSP01 fire lit\s*$
+expect has the following block data: \[\{Slot: 0b, id: "minecraft:flint_and_steel", Count: 1b, tag: \{Damage: 1\}\}\]
+expect \[cdevtest\] verb=items items=- stacks=0
+> fill 13841 -61 13001 13850 -57 13010 minecraft:air
+> forceload remove 13840 13000 13855 13015
+reject (Unknown (item|block|entity)|Incorrect argument for command|Unknown or incomplete command|That position is not loaded)
+
+@@section 2
+@@title r1206 boot ERROR lines on a fresh normal world (pack/server #37)
+@@phase worldgen
+@@date 2026-12-06
+@@reviewed 2026-12-06
+@@jars creativeworldgen creativecommon
+@@sources feature_writeup/briefs/plan131_bug_rows.md
+@@code development/creativeWorldgen/src/main/java/com/SaintAlfonzo/creativeworldgen/worldgen/OffModifier.java
+@@table world
+## SQ-PF-42 | Fresh normal-world boot: no NoneBiomeModifier duplicate lines; ERROR total within the baseline
+@group B fresh world
+@commands count `/ERROR]` lines of the boot log; compare with perf/boot_error_baseline.csv (19 signatures, 361 lines incl. 69 BE-01)
+@pass no `Adding duplicate value 'net.minecraftforge.common.world.NoneBiomeModifier` line (BE-01 fixed); ERROR lines at most 330 (361 less 69, plus 10 %)
+@fails the creativeworldgen:off biome modifier type (OffModifier) or a JSON still on forge:none
+@reviewed 2026-12-06
+@from PF-42
+bootreject Adding duplicate value 'net\.minecraftforge\.common\.world\.NoneBiomeModifier
+bootexpect Done \(
+shell n=$(grep -c '/ERROR\]' logs/latest.log); d=$(grep -c "NoneBiomeModifier" logs/latest.log); r=$(grep -c "RuntimeDistCleaner" logs/latest.log); echo "PF42 error_lines=$n nonebiome=$d distcleaner=$r"; test "$n" -le 330
+look PF-42: group the ERROR lines by logger and message against perf/boot_error_baseline.csv (any new signature is a finding)

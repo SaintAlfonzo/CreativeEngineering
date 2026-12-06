@@ -583,6 +583,8 @@ pace 0.2
 > setblock 500 -60 300 mysticaloaktree:wise_oak
 > pbot punch G 500 -60 300
 sleep 1
+# r1206: the first blow pushes G out of reach (mob-and-block-tweaks #5 log, 2026-12-05)
+> tp G 498 -60 300
 > pbot punch G 500 -60 300
 sleep 0.8
 > cdevtest state 500 -60 300

@@ -1,0 +1,471 @@
+# Scratch run r1206, row writer shock (2026-12-06): server-checkable tests of Shocked, pylons, insulated blocks and
+# Faraday gear (electrified_blocks.md section 3, ELB-01 to ELB-18). Group A superflat (ground y -61), own area
+# x 12000-12400, z 12000-12400. Not here: client input locks, zoom, models, WTHIT (client rows), and every part that
+# needs a powered Immersive Engineering wire network (no verified setblock route: SQ-ELB-13 is a draft).
+# A shocked perfBot still walks: the player walk lock is the client's input plus dropped move packets
+# (ServerGamePacketListenerShockedMixin), and a bot sends no packets. No row here checks a shocked bot's walk or look.
+
+@@section 1
+@@title shock: Shocked, pylons, insulated blocks, Faraday gear (r1206)
+@@phase server
+@@date 2026-12-06
+@@reviewed 2026-12-06
+@@jars creativecommon creativeengineering creativeequipment
+@@sources feature_writeup/electrified_blocks.md feature_writeup/shock_faraday.md
+@@prep difficulty=normal spawn-monsters=true
+
+## SQ-ELB-01 | Shocked levels on a bot: amplifier 0, 1, 2; III stops item use, II does not
+@group A
+@commands three bots get `creativecommon:shocked` at amplifier 0, 1 and 2; the II and III bots start eating bread
+@pass ELB-01 server side: the effects read `creativecommon:shocked:0:`, `:1:`, `:2:`; the II bot's eat ends `finish`; the III bot's eat never finishes (`using=no`, food stays 10)
+@fails Shocked.tick (stopUsingItem from acting level 3), ShockRules.USE; a wrong amplifier is the effect registration
+@code development/creativeCommon/src/main/java/com/SaintAlfonzo/creativecommon/effect
+@reviewed 2026-12-06
+@from ELB-01
+pace 0.5
+> forceload add 12000 12000 12015 12015
+sleep 2
+> fill 12000 -61 12000 12015 -61 12015 minecraft:stone
+> fill 12000 -60 12000 12015 -55 12015 minecraft:air
+> pbot spawn e1a 12002.5 -60 12004.5 minecraft:overworld survival
+> pbot spawn e1b 12006.5 -60 12004.5 minecraft:overworld survival
+> pbot spawn e1c 12010.5 -60 12004.5 minecraft:overworld survival
+sleep 5
+> clear e1a
+> effect clear e1a
+> clear e1b
+> effect clear e1b
+> clear e1c
+> effect clear e1c
+> pbot hunger e1b 10
+> pbot hunger e1c 10
+> pbot inv e1b set 0 minecraft:bread 4
+> pbot inv e1b select 0
+> pbot inv e1c set 0 minecraft:bread 4
+> pbot inv e1c select 0
+> effect give e1a creativecommon:shocked 60 0
+> effect give e1b creativecommon:shocked 60 1
+> effect give e1c creativecommon:shocked 60 2
+sleep 1
+> cdevtest player e1a
+> cdevtest player e1b
+> cdevtest player e1c
+expect name=e1a effects=\S*creativecommon:shocked:0:
+expect name=e1b effects=\S*creativecommon:shocked:1:
+expect name=e1c effects=\S*creativecommon:shocked:2:
+> pbot eat e1b main
+waitlog verb=pbot\.useitem bot=e1b end=\S+ 30
+expect verb=pbot\.useitem bot=e1b end=finish item=minecraft:bread
+> pbot eat e1c main
+sleep 4
+> cdevtest player e1c
+count name=e1c dim=\S+ .*\bfood=10 sat=\S+ .*\busing=no\b == 2
+reject verb=pbot\.useitem bot=e1c end=finish
+> pbot remove e1a
+> pbot remove e1b
+> pbot remove e1c
+> forceload remove 12000 12000 12015 12015
+reject Unknown or incomplete command|Incorrect argument for command|Unknown effect
+
+## SQ-ELB-02 | Lightning gives Shocked III for about 5 s
+@group A
+@commands a vulnerable bot with Fire Resistance is struck by `summon minecraft:lightning_bolt`
+@pass ELB-02 (lightning part): within 1 s the bot has `creativecommon:shocked:2:` with 50 to 100 ticks left (lightningSeconds 5) and took damage. Revolver and wire parts: no server route (revolver needs a real shot; wires need a powered network)
+@fails Shocked.onHurt `lightningBolt` case, CommonConfig [shocked] lightningSeconds; a bot left invulnerable takes no hurt event
+@code development/creativeCommon/src/main/java/com/SaintAlfonzo/creativecommon/effect development/creativeCommon/src/main/java/com/SaintAlfonzo/creativecommon/CommonConfig.java
+@reviewed 2026-12-06
+@from ELB-02
+pace 0.5
+> forceload add 12032 12000 12047 12015
+sleep 2
+> fill 12032 -61 12000 12047 -61 12015 minecraft:stone
+> fill 12032 -60 12000 12047 -55 12015 minecraft:air
+> pbot spawn e2 12038.5 -60 12006.5 minecraft:overworld survival
+sleep 5
+> clear e2
+> effect clear e2
+> pbot vulnerable e2 on
+> effect give e2 minecraft:fire_resistance 60 0
+> summon minecraft:lightning_bolt 12038.5 -60 12006.5
+sleep 1
+> cdevtest player e2
+expect name=e2 effects=\S*creativecommon:shocked:2:([5-9]\d|100)\b
+expect name=e2 dim=\S+ .*\bhealth=(?!20 )\d
+> pbot remove e2
+> fill 12032 -60 12000 12047 -55 12015 minecraft:air
+> forceload remove 12032 12000 12047 12015
+reject Unknown or incomplete command|Incorrect argument for command|Unknown effect
+
+## SQ-ELB-04 | Shocked zombies: I no walking, II no turning, III no attack
+@group A
+@commands five zombies (leather helmet, no spawn randomness): A Shocked I and B Shocked II with a bot 6 blocks east, D Shocked III and E Shocked II with a bot 1.3 blocks east, C unshocked with a bot 6 blocks east; all bots vulnerable (an invulnerable entity is never targeted); 6 s
+@pass ELB-04: A stays within 1.5 blocks and has turned (yaw no longer 0); B keeps yaw 0; C walked off (control); the bot next to D keeps 20 health, the bot next to E lost health (II still attacks)
+@fails MobShockedMixin (serverAiStep wrap: speed 0 at I, yaw and head restored at II, the whole AI step canceled at III); A not turning or C not walking means the zombies never targeted the bots (setup, not product)
+@code development/creativeCommon/src/main/java/com/SaintAlfonzo/creativecommon/mixin/MobShockedMixin.java development/creativeCommon/src/main/java/com/SaintAlfonzo/creativecommon/effect
+@reviewed 2026-12-06
+@from ELB-04
+pace 0.5
+> gamerule doMobSpawning false
+> gamerule naturalRegeneration false
+> forceload add 12064 12000 12159 12015
+sleep 2
+> fill 12064 -61 12000 12159 -61 12015 minecraft:stone
+> fill 12064 -60 12000 12159 -55 12015 minecraft:air
+> kill @e[type=minecraft:zombie,x=12064,y=-62,z=12000,dx=95,dy=10,dz=15]
+pace 0
+> summon minecraft:zombie 12066.5 -60 12004.5 {PersistenceRequired:1b,IsBaby:0b,Tags:["elb4a"],Rotation:[0.0f,0.0f],ArmorItems:[{},{},{},{id:"minecraft:leather_helmet",Count:1b}]}
+> effect give @e[tag=elb4a] creativecommon:shocked 120 0
+> summon minecraft:zombie 12086.5 -60 12004.5 {PersistenceRequired:1b,IsBaby:0b,Tags:["elb4b"],Rotation:[0.0f,0.0f],ArmorItems:[{},{},{},{id:"minecraft:leather_helmet",Count:1b}]}
+> effect give @e[tag=elb4b] creativecommon:shocked 120 1
+> summon minecraft:zombie 12106.5 -60 12004.5 {PersistenceRequired:1b,IsBaby:0b,Tags:["elb4d"],Rotation:[0.0f,0.0f],ArmorItems:[{},{},{},{id:"minecraft:leather_helmet",Count:1b}]}
+> effect give @e[tag=elb4d] creativecommon:shocked 120 2
+> summon minecraft:zombie 12126.5 -60 12004.5 {PersistenceRequired:1b,IsBaby:0b,Tags:["elb4e"],Rotation:[0.0f,0.0f],ArmorItems:[{},{},{},{id:"minecraft:leather_helmet",Count:1b}]}
+> effect give @e[tag=elb4e] creativecommon:shocked 120 1
+pace 0.5
+> summon minecraft:zombie 12146.5 -60 12004.5 {PersistenceRequired:1b,IsBaby:0b,Tags:["elb4c"],Rotation:[0.0f,0.0f],ArmorItems:[{},{},{},{id:"minecraft:leather_helmet",Count:1b}]}
+> pbot spawn e4a 12072.5 -60 12004.5 minecraft:overworld survival
+> pbot spawn e4b 12092.5 -60 12004.5 minecraft:overworld survival
+> pbot spawn e4d 12107.8 -60 12004.5 minecraft:overworld survival
+> pbot spawn e4e 12127.8 -60 12004.5 minecraft:overworld survival
+> pbot spawn e4c 12152.5 -60 12004.5 minecraft:overworld survival
+> pbot vulnerable e4a on
+> pbot vulnerable e4b on
+> pbot vulnerable e4d on
+> pbot vulnerable e4e on
+> pbot vulnerable e4c on
+sleep 3
+> tp e4a 12072.5 -60 12004.5
+> tp e4b 12092.5 -60 12004.5
+> tp e4d 12107.8 -60 12004.5
+> tp e4e 12127.8 -60 12004.5
+> tp e4c 12152.5 -60 12004.5
+# r1206 BF-FIX: bots are not where they spawn after the join (SQ-IP-35 found one 17 blocks off); teleport them
+> effect clear e4d
+> effect clear e4e
+> effect give e4d minecraft:saturation 1 0
+> effect give e4e minecraft:saturation 1 0
+sleep 6
+> execute positioned 12066.5 -60 12004.5 if entity @e[tag=elb4a,distance=..1.5] run say ELB4 A_STAYED
+> execute unless entity @e[tag=elb4a,y_rotation=-5..5] if entity @e[tag=elb4a] run say ELB4 A_TURNED
+> execute positioned 12086.5 -60 12004.5 if entity @e[tag=elb4b,distance=..1.5] run say ELB4 B_STAYED
+> execute if entity @e[tag=elb4b,y_rotation=-1..1] run say ELB4 B_NOTURN
+> execute positioned 12146.5 -60 12004.5 unless entity @e[tag=elb4c,distance=..2] if entity @e[tag=elb4c] run say ELB4 C_WALKED
+> cdevtest player e4d
+> cdevtest player e4e
+expect \] ELB4 A_STAYED\s*$
+expect \] ELB4 A_TURNED\s*$
+expect \] ELB4 B_STAYED\s*$
+expect \] ELB4 B_NOTURN\s*$
+expect \] ELB4 C_WALKED\s*$
+expect name=e4d dim=\S+ .*\bhealth=20 max=
+expect name=e4e dim=\S+ .*\bhealth=(?!20 )\d
+> pbot remove e4a
+> pbot remove e4b
+> pbot remove e4d
+> pbot remove e4e
+> pbot remove e4c
+> kill @e[type=minecraft:zombie,x=12064,y=-62,z=12000,dx=95,dy=10,dz=15]
+> gamerule naturalRegeneration true
+> forceload remove 12064 12000 12159 12015
+reject Unknown or incomplete command|Incorrect argument for command|Unknown effect
+
+## SQ-ELB-05 | Contact: touching a Shocked III zombie gives Shocked II for 2 s
+@group A
+@commands a zombie with Shocked III; a bot is teleported into it
+@pass ELB-05: within 1 s the bot has `creativecommon:shocked:1:` with at most 40 ticks left (contactLevel 3 -> 2, contactTicks 2 x 20); the push is not checked (overlap pushes apart anyway)
+@fails Shocked.tick / touch (box inflate 0.05, ShockRules.contactLevel, contactTicks, passes)
+@code development/creativeCommon/src/main/java/com/SaintAlfonzo/creativecommon/effect
+@reviewed 2026-12-06
+@from ELB-05
+pace 0.5
+> gamerule doMobSpawning false
+> forceload add 12192 12000 12207 12015
+sleep 2
+> fill 12192 -61 12000 12207 -61 12015 minecraft:stone
+> fill 12192 -60 12000 12207 -55 12015 minecraft:air
+> kill @e[type=minecraft:zombie,x=12192,y=-62,z=12000,dx=15,dy=10,dz=15]
+> pbot spawn e5 12194.5 -60 12004.5 minecraft:overworld survival
+sleep 5
+> clear e5
+> effect clear e5
+> summon minecraft:zombie 12200.5 -60 12004.5 {PersistenceRequired:1b,IsBaby:0b,Tags:["elb5z"],ArmorItems:[{},{},{},{id:"minecraft:leather_helmet",Count:1b}]}
+> effect give @e[tag=elb5z] creativecommon:shocked 60 2
+> cdevtest player e5
+expect name=e5 effects=-
+> tp e5 12200.5 -60 12004.5
+sleep 1
+> cdevtest player e5
+expect name=e5 effects=\S*creativecommon:shocked:1:([1-3]?\d|40)\b
+> pbot remove e5
+> kill @e[tag=elb5z]
+> forceload remove 12192 12000 12207 12015
+reject Unknown or incomplete command|Incorrect argument for command|Unknown effect
+
+## SQ-ELB-06 | Random item use while shocked (useItemsWhenShocked)
+@group A
+@commands `qrun.py toml OUT/srv/config/creativecommon-common.toml shocked useItemsWhenShocked true`, a player with an axe in hand faces a log, `effect give @s creativecommon:shocked 30 2`
+@pass ELB-06: off by default (no random use); on: the log may be stripped, no block broken or placed, an open container only closes
+@fails ShockedUse (Ask / Go channel, onPlace, onBreak, onBucket)
+@code development/creativeCommon/src/main/java/com/SaintAlfonzo/creativecommon/effect/ShockedUse.java
+@reviewed 2026-12-06
+@from ELB-06
+@draft needs a real client: ShockedUse.tick asks the client over the `creativecommon:shocked_use` channel and acts only on its answer (`CHANNEL.isRemotePresent`), so a perfBot (BotConnection, no channel) never acts; write it as a client row (CQ-ELB) on a run with a client
+
+## SQ-ELB-12 | Pylons: 8 per pylon, rubber covering, axe drops the rubber, break drops
+@group A
+@commands nine LV pylons placed by clicks on top of each other; one middle pylon broken; rubber and an axe used on a face; a covered pylon broken with a pickaxe
+@pass ELB-12: indexes 0 to 7, the ninth is index 0 (a pylon of its own, the gap); after a middle break the one above restarts at 0. ELB-14: rubber sets `insulated_north=true`, the axe sets it back and drops 1 rubber; a pylon with two covered faces drops itself and 2 rubber. Not checked: no shock through rubber (needs power)
+@fails PylonBlock (getStateForPlacement, updateShape, use, getDrops), RowRules.pylonIndex, ElectrifiedConfig pylonLength (8); `minecraft:mineable/pickaxe` for the pylons in conductive_tags.js
+@code development/creativeEngineering/src/main/java/com/SaintAlfonzo/creativeengineering/electrified kubejs/data/creativeengineering/kubejs/tags/conductive_tags.js
+@reviewed 2026-12-06
+@from ELB-12 ELB-14
+pace 0.5
+> forceload add 12224 12000 12239 12015
+sleep 2
+> fill 12224 -61 12000 12239 -61 12015 minecraft:stone
+> fill 12224 -60 12000 12239 -45 12015 minecraft:air
+> cdevtest use 12228 -61 12004 held=creativeengineering:pylon_lv face=up
+> cdevtest use 12228 -60 12004 held=creativeengineering:pylon_lv face=up
+> cdevtest use 12228 -59 12004 held=creativeengineering:pylon_lv face=up
+> cdevtest use 12228 -58 12004 held=creativeengineering:pylon_lv face=up
+> cdevtest use 12228 -57 12004 held=creativeengineering:pylon_lv face=up
+> cdevtest use 12228 -56 12004 held=creativeengineering:pylon_lv face=up
+> cdevtest use 12228 -55 12004 held=creativeengineering:pylon_lv face=up
+> cdevtest use 12228 -54 12004 held=creativeengineering:pylon_lv face=up
+> cdevtest use 12228 -53 12004 held=creativeengineering:pylon_lv face=up
+> cdevtest count 12228 -60 12004 12228 -50 12004 creativeengineering:pylon_lv
+expect verb=count .*\bn=9\b
+> cdevtest state 12228 -60 12004
+> cdevtest state 12228 -59 12004
+> cdevtest state 12228 -53 12004
+> cdevtest state 12228 -52 12004
+expect pos=12228,-60,12004 state="creativeengineering:pylon_lv\[[^\]]*\bindex=0\b
+expect pos=12228,-59,12004 state="creativeengineering:pylon_lv\[[^\]]*\bindex=1\b
+expect pos=12228,-53,12004 state="creativeengineering:pylon_lv\[[^\]]*\bindex=7\b
+expect pos=12228,-52,12004 state="creativeengineering:pylon_lv\[[^\]]*\bindex=0\b
+> cdevtest use 12228 -52 12004 held=create_dd:rubber face=north
+expect verb=use main=\S+ off=\S+ state="creativeengineering:pylon_lv\[[^\]]*\binsulated_north=true\b
+> cdevtest use 12228 -52 12004 held=minecraft:iron_axe face=north
+expect verb=use main=\S+ off=\S+ state="creativeengineering:pylon_lv\[[^\]]*\binsulated_north=false\b
+sleep 2
+> cdevtest items 12228 -56 12003 8
+expect verb=items items=\S*create_dd:rubber:1\b
+> cdevtest use 12228 -52 12004 held=create_dd:rubber face=north
+> cdevtest use 12228 -52 12004 held=create_dd:rubber face=east
+expect verb=use main=\S+ off=\S+ state="creativeengineering:pylon_lv\[(?=[^\]]*\binsulated_east=true\b)(?=[^\]]*\binsulated_north=true\b)
+> cdevtest break 12228 -52 12004 held=minecraft:iron_pickaxe
+expect verb=break who=fake broken=true before="creativeengineering:pylon_lv
+expect verb=break drops=(?=\S*creativeengineering:pylon_lv:1\b)(?=\S*create_dd:rubber:2\b)
+> cdevtest break 12228 -56 12004 held=minecraft:iron_pickaxe
+> cdevtest state 12228 -55 12004
+> cdevtest state 12228 -54 12004
+expect pos=12228,-55,12004 state="creativeengineering:pylon_lv\[[^\]]*\bindex=0\b
+expect pos=12228,-54,12004 state="creativeengineering:pylon_lv\[[^\]]*\bindex=1\b
+> fill 12224 -60 12000 12239 -45 12015 minecraft:air
+> cdevtest items 12228 -56 12004 12
+> forceload remove 12224 12000 12239 12015
+reject Unknown or incomplete command|Incorrect argument for command
+reject verb=(use|break|state|items|count) .*error=
+
+## SQ-ELB-13 | Powered pylon rows and taps; Faraday Gloves make mining a live block safe
+@group A
+@commands an LV connector on a pylon top wired to a source (capacitor or creative source), a copper row from the pylon's side to a second connector, a side connector as a tap; a bot with `creativeequipment:faraday_glove` in the Curios hands slot (`curios replace hands 0 BOT with creativeequipment:faraday_glove`) breaks a live row block, then walks into it
+@pass ELB-13: the row is live, the tap delivers energy (`cdevtest energy`); ELB-16 server part: the gloved bot takes no shock while mining, walking into the row shocks
+@fails Rows, WirePower (IE wire network read), PylonBlock.find, FaradayGlove, Curios hands slot
+@code development/creativeEngineering/src/main/java/com/SaintAlfonzo/creativeengineering/electrified development/creativeEquipment/src/main/java/com/SaintAlfonzo/creativeequipment/faraday
+@reviewed 2026-12-06
+@from ELB-13 ELB-16
+@draft power comes from Immersive Engineering's global wire network (WirePower.visit: GlobalWireNetwork local nets and EnergyTransferHandler sources), which no setblock or block-entity NBT sets up; a first run needs a verified wiring route (a coil `use` from connector to connector with a bot, then `cdevtest energy` on the tap) before these steps can be written
+
+## SQ-ELB-15 | Insulated blocks: six shapes from metal plus rubber, nothing crafts them back, never conductive
+@group A
+@commands `cdevtest makes`, `rdetail`, `uses` and `tagsof` for each of the six insulated blocks; `cdevtest tag item` for each metal shape tag
+@pass ELB-15 server part: each shape has one shapeless recipe with rubber and a non-empty `creativeengineering:metal_shapes/<shape>` tag; `uses` lists no recipe (alone=0 shared=0); no insulated block is in a `creativeengineering:conductive/` block tag. Models and the cut row: client and power rows
+@fails engineering/electrified.js (recipes), tags/conductive_tags.js (metal_shapes item tags; conductive regexes must not match creativeengineering ids); a recycling recipe that takes the block back to metal
+@code kubejs/data/creativeengineering/kubejs/engineering/electrified.js kubejs/data/creativeengineering/kubejs/tags/conductive_tags.js development/creativeEngineering/src/main/java/com/SaintAlfonzo/creativeengineering/electrified/Electrified.java
+@reviewed 2026-12-06
+@from ELB-15
+pace 0.5
+> cdevtest makes creativeengineering:insulated_block
+waitlog verb=makes item=creativeengineering:insulated_block n= 20
+capture IB verb=makes id=(\S+) result=creativeengineering:insulated_block\*1 serializer=minecraft:crafting_shapeless
+> cdevtest makes creativeengineering:insulated_fence
+waitlog verb=makes item=creativeengineering:insulated_fence n= 20
+capture IF verb=makes id=(\S+) result=creativeengineering:insulated_fence\*1 serializer=minecraft:crafting_shapeless
+> cdevtest makes creativeengineering:insulated_bars
+waitlog verb=makes item=creativeengineering:insulated_bars n= 20
+capture IR verb=makes id=(\S+) result=creativeengineering:insulated_bars\*1 serializer=minecraft:crafting_shapeless
+> cdevtest makes creativeengineering:insulated_door
+waitlog verb=makes item=creativeengineering:insulated_door n= 20
+capture ID verb=makes id=(\S+) result=creativeengineering:insulated_door\*1 serializer=minecraft:crafting_shapeless
+> cdevtest makes creativeengineering:insulated_trapdoor
+waitlog verb=makes item=creativeengineering:insulated_trapdoor n= 20
+capture IT verb=makes id=(\S+) result=creativeengineering:insulated_trapdoor\*1 serializer=minecraft:crafting_shapeless
+> cdevtest makes creativeengineering:insulated_fence_gate
+waitlog verb=makes item=creativeengineering:insulated_fence_gate n= 20
+capture IG verb=makes id=(\S+) result=creativeengineering:insulated_fence_gate\*1 serializer=minecraft:crafting_shapeless
+expect verb=makes item=creativeengineering:insulated_block n=1\b
+expect verb=makes item=creativeengineering:insulated_fence n=1\b
+expect verb=makes item=creativeengineering:insulated_bars n=1\b
+expect verb=makes item=creativeengineering:insulated_door n=1\b
+expect verb=makes item=creativeengineering:insulated_trapdoor n=1\b
+expect verb=makes item=creativeengineering:insulated_fence_gate n=1\b
+> cdevtest rdetail {IB}
+> cdevtest rdetail {IF}
+> cdevtest rdetail {IR}
+> cdevtest rdetail {ID}
+> cdevtest rdetail {IT}
+> cdevtest rdetail {IG}
+count verb=rdetail id=\S+ serializer=minecraft:crafting_shapeless result=creativeengineering:insulated_\w+\*1 ingredients=\S*create_dd:rubber >= 6
+> cdevtest tag item creativeengineering:metal_shapes/block
+> cdevtest tag item creativeengineering:metal_shapes/fence
+> cdevtest tag item creativeengineering:metal_shapes/bars
+> cdevtest tag item creativeengineering:metal_shapes/door
+> cdevtest tag item creativeengineering:metal_shapes/trapdoor
+> cdevtest tag item creativeengineering:metal_shapes/fence_gate
+count verb=tag kind=item tag=creativeengineering:metal_shapes/\w+ n=[1-9] >= 6
+reject verb=tag kind=item tag=creativeengineering:metal_shapes/\w+ n=\d+ ids=\S*creativeengineering:insulated_
+> cdevtest uses creativeengineering:insulated_block
+> cdevtest uses creativeengineering:insulated_fence
+> cdevtest uses creativeengineering:insulated_bars
+> cdevtest uses creativeengineering:insulated_door
+> cdevtest uses creativeengineering:insulated_trapdoor
+> cdevtest uses creativeengineering:insulated_fence_gate
+count verb=uses item=creativeengineering:insulated_\w+ alone=0 shared=0 == 6
+> cdevtest tagsof creativeengineering:insulated_block
+> cdevtest tagsof creativeengineering:insulated_fence
+> cdevtest tagsof creativeengineering:insulated_bars
+> cdevtest tagsof creativeengineering:insulated_door
+> cdevtest tagsof creativeengineering:insulated_trapdoor
+> cdevtest tagsof creativeengineering:insulated_fence_gate
+count verb=tagsof id=creativeengineering:insulated_\w+ block_tags= == 6
+reject verb=tagsof id=creativeengineering:insulated_\w+ block_tags=\S*creativeengineering:conductive/
+reject Unknown or incomplete command|Incorrect argument for command
+reject verb=(makes|rdetail|tag|uses|tagsof) .*error=
+
+## SQ-ELB-17 | Full Faraday set blocks every shock; three pieces do not
+@group A
+@commands bot f17 wears all four Faraday pieces, bot p17 three (no boots); `effect give`, lightning on each, then f17 is teleported into a Shocked III zombie
+@pass ELB-17 (full set): `creativecommon:faraday_armor` holds the four pieces; the effect on f17 is refused once ("Unable to apply this effect"), on p17 it applies; after lightning p17 has Shocked III and f17 none; touching the zombie gives f17 nothing
+@fails Shocked.onApplicable / fullFaraday / touch, shocked_tags.js (#creativecommon:faraday_armor); the IE ids of the armor
+@code development/creativeCommon/src/main/java/com/SaintAlfonzo/creativecommon/effect kubejs/data/creativecommon/kubejs/tags/shocked_tags.js
+@reviewed 2026-12-06
+@from ELB-17
+pace 0.5
+> gamerule doMobSpawning false
+> forceload add 12256 12000 12303 12015
+sleep 2
+> fill 12256 -61 12000 12303 -61 12015 minecraft:stone
+> fill 12256 -60 12000 12303 -55 12015 minecraft:air
+> kill @e[type=minecraft:zombie,x=12256,y=-62,z=12000,dx=47,dy=10,dz=15]
+> cdevtest tag item creativecommon:faraday_armor
+expect verb=tag kind=item tag=creativecommon:faraday_armor n=4 ids=(?=\S*immersiveengineering:armor_faraday_head)(?=\S*immersiveengineering:armor_faraday_chest)(?=\S*immersiveengineering:armor_faraday_legs)(?=\S*immersiveengineering:armor_faraday_feet)
+> pbot spawn f17 12260.5 -60 12004.5 minecraft:overworld survival
+> pbot spawn p17 12290.5 -60 12004.5 minecraft:overworld survival
+sleep 5
+> clear f17
+> effect clear f17
+> clear p17
+> effect clear p17
+> pbot vulnerable f17 on
+> pbot vulnerable p17 on
+> pbot inv f17 set 36 immersiveengineering:armor_faraday_feet 1
+> pbot inv f17 set 37 immersiveengineering:armor_faraday_legs 1
+> pbot inv f17 set 38 immersiveengineering:armor_faraday_chest 1
+> pbot inv f17 set 39 immersiveengineering:armor_faraday_head 1
+> pbot inv p17 set 37 immersiveengineering:armor_faraday_legs 1
+> pbot inv p17 set 38 immersiveengineering:armor_faraday_chest 1
+> pbot inv p17 set 39 immersiveengineering:armor_faraday_head 1
+> effect give f17 minecraft:fire_resistance 120 0
+> effect give p17 minecraft:fire_resistance 120 0
+sleep 1
+> effect give f17 creativecommon:shocked 10 2
+> effect give p17 creativecommon:shocked 10 2
+> cdevtest player p17
+expect name=p17 effects=\S*creativecommon:shocked:2:
+count Unable to apply this effect == 1
+> effect clear p17 creativecommon:shocked
+> summon minecraft:lightning_bolt 12260.5 -60 12004.5
+> summon minecraft:lightning_bolt 12290.5 -60 12004.5
+sleep 1
+> cdevtest player f17
+> cdevtest player p17
+expect name=p17 effects=\S*creativecommon:shocked:2:([5-9]\d|100)\b
+> summon minecraft:zombie 12275.5 -60 12004.5 {PersistenceRequired:1b,IsBaby:0b,Tags:["elb17z"],ArmorItems:[{},{},{},{id:"minecraft:leather_helmet",Count:1b}]}
+> effect give @e[tag=elb17z] creativecommon:shocked 60 2
+> tp f17 12275.5 -60 12004.5
+sleep 2
+> cdevtest player f17
+expect name=f17 effects=\S*minecraft:fire_resistance
+reject name=f17 effects=\S*creativecommon:shocked
+> pbot remove f17
+> pbot remove p17
+> kill @e[tag=elb17z]
+> fill 12256 -60 12000 12303 -55 12015 minecraft:air
+> forceload remove 12256 12000 12303 12015
+reject Unknown or incomplete command|Incorrect argument for command|Unknown effect
+
+## SQ-ELB-18 | Faraday Gloves and armor: tags, recipes, armor 2/6/5/2, smelting to 1 aluminum ingot
+# r1206 BF-FIX: IE armor results print {Damage:0} after *1 (makes reply); captures allow it
+@group A
+@commands `cdevtest tagsof`, `tag`, `makes`, `rdetail`, `attrs`, `recipes` for the glove and the four armor pieces
+@pass ELB-16 (data): the glove is in `curios:hands` and `creativecommon:faraday_gloves`, the chestplate in `creativecommon:faraday_chestplate`. ELB-17: each piece has one pack shaped recipe (aluminum plate, rubber, the leather piece; the chestplate takes a glove; the helmet ersatz leather) and no Immersive Engineering one; armor 2, 6, 5, 2. ELB-18: glove and pieces smelt and blast to 1 aluminum ingot, IE's nugget recycling gone
+@fails equipment/faraday.js (recipes, removes), tags/curiostags.js, tags/shocked_tags.js, func/tune_armor.js (armor values)
+@code kubejs/data/creativeequipment/kubejs/equipment/faraday.js kubejs/data/creativeequipment/kubejs/tags/curiostags.js kubejs/data/creativecommon/kubejs/tags/shocked_tags.js development/creativeEquipment/src/main/resources/kubejs_startup/creativeequipment/func/tune_armor.js development/creativeEquipment/src/main/java/com/SaintAlfonzo/creativeequipment/faraday
+@reviewed 2026-12-06
+@from ELB-16 ELB-17 ELB-18
+pace 0.5
+> cdevtest tagsof creativeequipment:faraday_glove
+expect verb=tagsof id=creativeequipment:faraday_glove block_tags=\S+ item_tags=(?=\S*\bcurios:hands\b)(?=\S*creativecommon:faraday_gloves\b)
+> cdevtest tag item creativecommon:faraday_chestplate
+expect verb=tag kind=item tag=creativecommon:faraday_chestplate n=1 ids=immersiveengineering:armor_faraday_chest\b
+> cdevtest makes creativeequipment:faraday_glove
+waitlog verb=makes item=creativeequipment:faraday_glove n= 20
+capture FG verb=makes id=(\S+) result=creativeequipment:faraday_glove\*1 serializer=minecraft:crafting_shaped
+> cdevtest makes immersiveengineering:armor_faraday_head
+waitlog verb=makes item=immersiveengineering:armor_faraday_head n= 20
+capture FH verb=makes id=(\S+) result=immersiveengineering:armor_faraday_head\*1(\{Damage:0\})? serializer=minecraft:crafting_shaped
+> cdevtest makes immersiveengineering:armor_faraday_chest
+waitlog verb=makes item=immersiveengineering:armor_faraday_chest n= 20
+capture FC verb=makes id=(\S+) result=immersiveengineering:armor_faraday_chest\*1(\{Damage:0\})? serializer=minecraft:crafting_shaped
+> cdevtest makes immersiveengineering:armor_faraday_legs
+waitlog verb=makes item=immersiveengineering:armor_faraday_legs n= 20
+capture FL verb=makes id=(\S+) result=immersiveengineering:armor_faraday_legs\*1(\{Damage:0\})? serializer=minecraft:crafting_shaped
+> cdevtest makes immersiveengineering:armor_faraday_feet
+waitlog verb=makes item=immersiveengineering:armor_faraday_feet n= 20
+capture FF verb=makes id=(\S+) result=immersiveengineering:armor_faraday_feet\*1(\{Damage:0\})? serializer=minecraft:crafting_shaped
+expect verb=makes item=creativeequipment:faraday_glove n=1\b
+expect verb=makes item=immersiveengineering:armor_faraday_head n=1\b
+expect verb=makes item=immersiveengineering:armor_faraday_chest n=1\b
+expect verb=makes item=immersiveengineering:armor_faraday_legs n=1\b
+expect verb=makes item=immersiveengineering:armor_faraday_feet n=1\b
+reject verb=makes id=immersiveengineering:\S+ result=immersiveengineering:armor_faraday_
+> cdevtest rdetail {FG}
+> cdevtest rdetail {FH}
+> cdevtest rdetail {FC}
+> cdevtest rdetail {FL}
+> cdevtest rdetail {FF}
+expect ^(?=.*verb=rdetail id=\S+ serializer=minecraft:crafting_shaped result=creativeequipment:faraday_glove\*1)(?=.*create_dd:rubber)(?=.*immersiveengineering:plate_aluminum)(?=.*immersiveengineering:ersatz_leather)
+expect ^(?=.*verb=rdetail id=\S+ serializer=minecraft:crafting_shaped result=immersiveengineering:armor_faraday_head\*1)(?=.*create_dd:rubber)(?=.*immersiveengineering:plate_aluminum)(?=.*minecraft:leather_helmet)(?=.*immersiveengineering:ersatz_leather)
+expect ^(?=.*verb=rdetail id=\S+ serializer=minecraft:crafting_shaped result=immersiveengineering:armor_faraday_chest\*1)(?=.*create_dd:rubber)(?=.*immersiveengineering:plate_aluminum)(?=.*minecraft:leather_chestplate)(?=.*creativeequipment:faraday_glove)
+expect ^(?=.*verb=rdetail id=\S+ serializer=minecraft:crafting_shaped result=immersiveengineering:armor_faraday_legs\*1)(?=.*create_dd:rubber)(?=.*immersiveengineering:plate_aluminum)(?=.*minecraft:leather_leggings)(?=.*immersiveengineering:ersatz_leather)
+expect ^(?=.*verb=rdetail id=\S+ serializer=minecraft:crafting_shaped result=immersiveengineering:armor_faraday_feet\*1)(?=.*create_dd:rubber)(?=.*immersiveengineering:plate_aluminum)(?=.*minecraft:leather_boots)
+> cdevtest attrs immersiveengineering:armor_faraday_head
+> cdevtest attrs immersiveengineering:armor_faraday_chest
+> cdevtest attrs immersiveengineering:armor_faraday_legs
+> cdevtest attrs immersiveengineering:armor_faraday_feet
+expect verb=attrs slot=head attribute=minecraft:generic\.armor op=ADDITION amount=2(\.0+)?(\s|$)
+expect verb=attrs slot=chest attribute=minecraft:generic\.armor op=ADDITION amount=6(\.0+)?(\s|$)
+expect verb=attrs slot=legs attribute=minecraft:generic\.armor op=ADDITION amount=5(\.0+)?(\s|$)
+expect verb=attrs slot=feet attribute=minecraft:generic\.armor op=ADDITION amount=2(\.0+)?(\s|$)
+> cdevtest recipes faraday max=200
+waitlog verb=recipes text=faraday n= 20
+expect verb=recipes id=\S+:smelting/\S*faraday_glove\S* result=immersiveengineering:ingot_aluminum\*1
+expect verb=recipes id=\S+:blasting/\S*faraday_glove\S* result=immersiveengineering:ingot_aluminum\*1
+expect verb=recipes id=\S+:smelting/\S*armor_faraday_head\S* result=immersiveengineering:ingot_aluminum\*1
+expect verb=recipes id=\S+:smelting/\S*armor_faraday_chest\S* result=immersiveengineering:ingot_aluminum\*1
+expect verb=recipes id=\S+:smelting/\S*armor_faraday_legs\S* result=immersiveengineering:ingot_aluminum\*1
+expect verb=recipes id=\S+:smelting/\S*armor_faraday_feet\S* result=immersiveengineering:ingot_aluminum\*1
+reject verb=recipes id=immersiveengineering:smelting/nugget_aluminum_recycle_faraday
+reject Unknown or incomplete command|Incorrect argument for command
+reject verb=(makes|rdetail|tag|tagsof|attrs|recipes) .*error=

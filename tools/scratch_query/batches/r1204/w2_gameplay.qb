@@ -400,7 +400,32 @@ reject (\[cdevtest\] .*(done=0|error=)|Unknown (item|block|block type|entity)|In
 @jars creativeequipment
 @reviewed 2026-12-04
 @from AE-06
-@draft a full felsic set crashes the server (r1204f, NullPointerException in PlayerAdvancements); run it once the pack fixes that
+# r1206: steps written (server-stability #1 fix built 2026-12-05)
+pace 0.3
+> gamerule naturalRegeneration false
+> gamerule doMobSpawning false
+> forceload add 5040 5320 5071 5351
+sleep 1
+> pbot spawn arf 5043.5 -60 5328.5 minecraft:overworld survival
+sleep 5
+> clear arf
+> effect clear arf
+> pbot vulnerable arf on
+> pbot inv arf set 36 felsic_gear:felsic_boots 1
+> pbot inv arf set 37 felsic_gear:felsic_leggings 1
+> pbot inv arf set 38 felsic_gear:felsic_chestplate 1
+> pbot inv arf set 39 felsic_gear:felsic_helmet 1
+sleep 10
+> cdevtest player arf
+> say W2E6F read
+waitlog \] W2E6F read\s*$ 30
+expect name=arf effects=\S*minecraft:jump_boost
+expect name=arf effects=\S*\w+:magic_resistance
+expect name=arf effects=\S*better_beacons:long_reach
+> pbot remove arf
+> forceload remove 5040 5320 5071 5351
+reject NullPointerException.*PlayerAdvancements|Exception in server tick loop|Encountered an unexpected exception
+reject (\[cdevtest\] .*(done=0|error=)|Unknown (item|block|entity)|Incorrect argument for command|Unknown or incomplete command|No player was found)
 ## SQ-W2E-07 | Dragon horse armor: Regeneration, Health Boost and Resistance II on the horse, gone after 7 s
 @group A
 @commands a tamed horse with the armor, then without it
@@ -437,7 +462,8 @@ reject (\[cdevtest\] .*(done=0|error=)|Unknown (item|block|block type|entity)|In
 ## SQ-W2E-08 | Dragon tools: hit effects and held effects of sword, axe, shovel and trident
 @group A
 @commands four bots hold one tool each and hit a ravager
-@pass the effects and levels of armor_effects.md
+@pass the effects and levels of armor_effects.md; level-capped effects (Darkness, Nausea, Trippy, Earthquake, Fear, Soul Cross, Slow Falling) at I (plan_dated_fixes.md DF4, gear-tuning #3)
+# r1206 BF-FIX: the four capped effects read amplifier 0 (DF4, built 2026-12-05); armor_effects.md still says II until the doc pass
 @fails `gear_effects.js` onHit / held
 @jars creativeequipment
 @reviewed 2026-12-03
@@ -483,10 +509,10 @@ sleep 4
 > cdevtest player dta
 > cdevtest player dto
 > cdevtest player dtt
-expect name=dts effects=\S*botania:soul_cross:1\b
+expect name=dts effects=\S*botania:soul_cross:0\b
 expect name=dta effects=\S*minecraft:jump_boost:2\b
 expect name=dto effects=\S*alexsmobs:knockback_resistance:1\b
-expect name=dtt effects=\S*minecraft:slow_falling:1\b
+expect name=dtt effects=\S*minecraft:slow_falling:0\b
 > pbot attack dts @e[tag=w2dts,limit=1]
 > data get entity @e[tag=w2dts,limit=1] ActiveEffects
 expect "minecraft:weakness", (?:(?!forge:id).)*Amplifier: 2b
@@ -497,9 +523,9 @@ expect "minecraft:levitation", (?:(?!forge:id).)*Amplifier: 1b
 expect "alexsmobs:exsanguination", (?:(?!forge:id).)*Amplifier: 1b
 > pbot attack dto @e[tag=w2dto,limit=1]
 > data get entity @e[tag=w2dto,limit=1] ActiveEffects
-expect "minecraft:nausea", (?:(?!forge:id).)*Amplifier: 1b
+expect "minecraft:nausea", (?:(?!forge:id).)*Amplifier: 0b
 expect "supplementaries:overencumbered", (?:(?!forge:id).)*Amplifier: 1b
-expect "vinery:trippy", (?:(?!forge:id).)*Amplifier: 1b
+expect "vinery:trippy", (?:(?!forge:id).)*Amplifier: 0b
 > pbot attack dtt @e[tag=w2dtt,limit=1]
 > data get entity @e[tag=w2dtt,limit=1] ActiveEffects
 expect "minecraft:mining_fatigue", (?:(?!forge:id).)*Amplifier: 1b
@@ -1198,7 +1224,7 @@ expect \[ztrades\] wandering.* 6 minecraft:emerald -> 1 \S*(golden|gilded)\S*
 expect \[ztrades\] wandering.*12 minecraft:emerald -> 1 \S*canned_\S*gold\S*
 reject (\[cdevtest\] .*(done=0|error=)|Unknown (item|block|block type|entity)|Incorrect argument for command|Unknown or incomplete command|That position is not loaded|No player was found)
 
-## SQ-W2G-09 | Soap: stained glass turns clear, a toolbox and a valve handle white, Botania flowers stay
+## SQ-W2G-09 | Soap: stained glass turns clear, a toolbox brown and a valve handle copper, Botania flowers stay
 @group A
 @commands a bot uses soap on placed blocks
 @pass the uncolored block of each family; the flower is unchanged
@@ -1206,6 +1232,7 @@ reject (\[cdevtest\] .*(done=0|error=)|Unknown (item|block|block type|entity)|In
 @jars creativecompat
 @reviewed 2026-12-03
 @from DY-05 DY-10 DY-12
+# r1206: toolbox -> brown, valve handle -> copper (plan_dated_fixes.md DF2, dyeing.md P3; built 2026-12-05)
 pace 0.3
 > gamerule naturalRegeneration false
 > gamerule doMobSpawning false
@@ -1234,15 +1261,15 @@ sleep 5
 > cdevtest use 5011 -60 6230 as=dya held=supplementaries:soap face=up
 > execute if block 5011 -60 6230 quark:framed_glass run say W2D red_framed_glass
 # DY-05
-> setblock 5015 -60 6230 create:brown_toolbox
+> setblock 5015 -60 6230 create:red_toolbox
 > tp dya 5015.5 -60 6232.5
 > cdevtest use 5015 -60 6230 as=dya held=supplementaries:soap face=up
-> execute if block 5015 -60 6230 create:white_toolbox run say W2D brown_toolbox
+> execute if block 5015 -60 6230 create:brown_toolbox run say W2D brown_toolbox
 # DY-05
 > setblock 5019 -60 6230 create:red_valve_handle
 > tp dya 5019.5 -60 6232.5
 > cdevtest use 5019 -60 6230 as=dya held=supplementaries:soap face=up
-> execute if block 5019 -60 6230 create:white_valve_handle run say W2D red_valve_handle
+> execute if block 5019 -60 6230 create:copper_valve_handle run say W2D red_valve_handle
 expect \] W2D red_stained_framed_glass\s*$
 expect \] W2D red_stained_glass\s*$
 expect \] W2D red_framed_glass\s*$
