@@ -137,7 +137,14 @@ decay, names and render are Creative Compat's ([creative_compat.md](creative_com
   does not own since 2026-11-18). Worldgen values apply to chunks generated after the change. A block with
   `"requires": <mod id>` is skipped when the mod is absent (the remains on Biomes O' Plenty, the wood and copper armor
   sets on Immersive Armors and Everything Is Copper, the bone chunk and cracked bone drops on Philip's Ruins), which
-  keeps `tools/optional_ref_audit.py` clean. Loot tables in the jar: `corpse/cave`, `corpse/ocean` only.
+  keeps `tools/optional_ref_audit.py` clean. Loot tables in the jar: `corpse/cave`, `corpse/ocean`, `corpse/frozen` and
+  `chests/cold_equipment` (below).
+- **Cold equipment and frozen corpses** (2026-12-06, rows `loot-tables #4`, `biomes #21`; plan_cold_sweat.md 4, 6.6.4):
+  `chests/cold_equipment` is one warm piece (any `#minecraft:freeze_immune_wearables` item 3, leather boots 4, the other
+  leather pieces 1 each; leather worn 30% to 90%) and 1 to 3 cold supplies (snowballs, torches, coal, leather, rabbit
+  hide, cooked rabbit, sweet berries, packed ice). `corpse/frozen` rolls it once; Creative Worldgen's snow drift corpses
+  carry it in `creativeloot:corpse_loot`, so `CorpseHooks` rolls it on first open as for ancient corpses. Not yet in any
+  structure chest of the cold biomes (CS-101).
 - **Lang** `assets/creativeloot/lang/en_us.json`: `entity.creativeloot.ancient_corpse`, `entity.creativeloot.ancient_remains`.
 
 ## 2d. Wandering Trader spawn and offers (2026-11-24)
@@ -185,6 +192,9 @@ in Common; what the pools hold is still `kubejs/server_scripts/economy/wandering
   Ocean ones have no `NoGravity` (sinking itself: Compat SQ-CMP-16). Queue SQ-LOOT-11, CQ-LOOT-12.
 - [ ] **LOOT-12 Wandering Trader settings:** the carry-over from Common's file and the offer counts read from Loot's
   file ([wandering_trader.md](wandering_trader.md) WT-18). Queue SQ-WT-03, SQ-WT-04.
+- [ ] **LOOT-14 Cold equipment:** `/loot give @s loot creativeloot:chests/cold_equipment` a few times and open a frozen
+  corpse (CWG-16) -> one warm piece (often leather boots) and 1 to 3 cold supplies; the corpse holds them after the
+  first open, a second open rolls nothing more.
 - [ ] **LOOT-09 Remains:** remains in the Visceral Heap -> a hit breaks them and drops bones; they never despawn. Queue
   SQ-LOOT-09.
 

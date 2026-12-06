@@ -1,0 +1,7 @@
+{
+  "__comment": "Snow drifts (plan_cold_sweat.md 6.6.1): the biomes of every drift group, after the vanilla snow and freeze top layer.",
+  "type": "forge:add_features",
+  "biomes": "#creativeworldgen:snow_drifts/any",
+  "features": "creativeworldgen:snow_drift",
+  "step": "top_layer_modification"
+}

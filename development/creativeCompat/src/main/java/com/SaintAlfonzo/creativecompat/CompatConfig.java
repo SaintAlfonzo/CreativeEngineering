@@ -861,6 +861,7 @@ public final class CompatConfig {
 		public final ForgeConfigSpec.DoubleValue sinkSpeed;
 		public final ForgeConfigSpec.BooleanValue sectionedScreen;
 		public final ForgeConfigSpec.IntValue curioCap;
+		public final ForgeConfigSpec.IntValue frozenRiseTime;
 
 		private Corpses(ForgeConfigSpec.Builder b) {
 			b.comment("Corpse mod decay on world time (server side). Times are in ticks (20 = 1 second, 24000 = 1 in-game day)",
@@ -895,6 +896,9 @@ public final class CompatConfig {
 					"window, each item where it was worn, instead of on the Additional Items pages.").define("sectionedScreen", true);
 			curioCap = b.comment("Curio slots on the corpse screen (columns of 12). Curios past this count stay on the Additional Items pages.",
 					"Synced to clients through the corpse, so only the server's value counts.").defineInRange("curioCap", 24, 0, 48);
+			frozenRiseTime = b.comment("Frozen corpses (snow drifts): ticks after one is fully looted before it rises as a stray or a",
+					"Frostbitten (1200 = 1 minute). Putting an item back resets it. Applies whether or not enabled is on.")
+					.defineInRange("frozenRiseTime", 1200, 0, Integer.MAX_VALUE);
 
 			b.pop(); // corpses
 		}

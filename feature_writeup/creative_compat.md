@@ -89,6 +89,19 @@ plus the features moved from Creative Common and Raspberry Pie in wave 2 (sectio
   Skeletons sink (`skeletonsSink`, `sinkSpeed` 0.1 blocks a tick; ruling 27, TODO `corpses #9`): a skeleton-stage
   corpse (player, ancient or remains) in water or lava speeds down to `sinkSpeed` instead of the Corpse mod's upward
   drift (a `@ModifyArg` on the y of its one `setDeltaMovement` in `tick`); player-model corpses keep floating.
+- **Frozen corpses (2026-12-06, snow drifts `biomes #21`, [plan_cold_sweat.md](plan_cold_sweat.md) 2.8 and 6.6.4):**
+  `corpse/FrozenCorpses` (look bits, rising), `FrozenCorpseRender` (client looks), `BareStray` with `StrayBareMixin`
+  (common) and `StrayClothingBareMixin` (client), all gated on `corpse`. Creative Worldgen's drift feature sets
+  `Frozen` (1 a disrobed stray, 2 a Frostbitten, 3 a Frostbitten with its frost layer) in the `creativecompat:corpse`
+  compound; three synced flag bits carry it. Named "Frozen Corpse" (`entity.creativecompat.frozen_corpse`). Drawn on
+  the corpse's dummy skeleton: the stray model and texture without clothes, its 26.4 frost split by armor (lower half
+  of the leg frost while boots are in the corpse, upper half of the arm frost while a chestplate is); or the
+  Frostbitten body (Frostbitten Backport's texture, arms down) with or without its whole frost layer. Existing textures
+  only, read from their paths; without Frostbitten Backport a Frostbitten corpse draws and rises as the stray. Frozen
+  corpses never decay or despawn. Once fully looted (Creative Loot's `creativeloot:corpse_loot` table rolled and every
+  item taken) and `[corpses] frozenRiseTime` (1200 ticks, FC-1) later, it rises: a stray with no bow and no clothes
+  (synced, saved `CreativeCompatBare` flag on the stray) or a Frostbitten, with no random gear; an item put back resets
+  the wait. Any corpse whose loot table is still to roll now counts as holding items for the empty timers.
 - **Corpse screen sections (round 1 of TODO `corpses #4`, [plan_corpses.md](old_plans_need_execute/plan_corpses.md) 3.6, rulings 10, 31, 32):**
   `corpse/CorpseSections` (layout, tags, the server slot view), `CorpseCurios` (the only Curios API caller) and
   `CorpseSectionsClient` (frames, tooltips, model). Cosmetic armor and curios stay in the Corpse mod's additional items
@@ -237,6 +250,13 @@ tab). Corpse decay: SQ-CMP-10 to -13 and CQ-CMP-14 (queue section 3); sinking sk
 SQ-CMP-17 and CQ-CMP-18 (screenshot look-check), -19, -20.
 Scratch run r1122cc (2026-11-22, [scratch_run_2026-11-22.md](testing/scratch_run_2026-11-22.md) 8, Compat 23c5050d): SQ-CMP-03 to -08, -11 to -13 PASS; SQ-CMP-01 BATCH-FAULT (typed mixin count; fixed 2026-11-22, `cmp_mixin_check.py`); sand-layer recipes without Immersive Weathering FAIL (SQ-CC-03, SQ-CC12-02, SQ-CPP-05, TODO `blockrunner #18`; guarded 2026-11-22, rerun after the Compat rebuild).
 Scratch run r1123cx (2026-11-23, [scratch_run_2026-11-23.md](testing/scratch_run_2026-11-23.md) 10, Compat 2e68d8807, publish gate): 34 rows, PASS 30; SQ-CMP-01 (86 listed, 76 applied, 10 gated), -03 to -08, -11 to -13, -23 to -25, SQ-SMK-18 to -20, SQ-PA-01 to -04, SQ-MT-01, -02, SQ-BPT-01, CQ-BPT-01, -03 PASS; SQ-NS-01 FAIL (nightstand with a hopper below takes nothing, TODO `decor-and-framed-blocks #3`); SQ-SG-02, -03 FAIL (no grass spreads, controls included, TODO `creative-calendar #2`); CQ-TSL-02 shots for the owner.
+
+Frozen corpses (2026-12-06, `biomes #21`): **CMP-53** look: summon or find frozen corpses of each look (CWG-16) ->
+a stray without clothes, frost on the legs only while boots are in it and on the upper arms only while a chestplate is
+(taking a piece out takes its frost), a Frostbitten with and without the frost layer, all lying; WTHIT and the name say
+"Frozen Corpse" (user_checks.md). **CMP-54** rising: take every item from a frozen corpse -> about 1 minute later a
+stray with no bow and no clothes (it stays bare after a rejoin) or a Frostbitten stands in its place; putting an item
+back first stops it; a frozen corpse never opened never despawns.
 
 Box move and squid (2026-11-24, `creative-compat-publish #8`, `#9`): SQ-CMP-09s and CQ-CMP-09 superseded by SQ-CEN-09 and
 CQ-CEN-02 (the box is Creative Engineering's, [creative_engineering.md](creative_engineering.md) 4.2); squid and whales

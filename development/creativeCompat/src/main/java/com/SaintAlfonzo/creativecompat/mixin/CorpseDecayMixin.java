@@ -4,6 +4,7 @@ import com.SaintAlfonzo.creativecompat.CompatConfig;
 import com.SaintAlfonzo.creativecompat.corpse.CorpseDecay;
 import com.SaintAlfonzo.creativecompat.corpse.CorpseSections;
 import com.SaintAlfonzo.creativecompat.corpse.CorpseState;
+import com.SaintAlfonzo.creativecompat.corpse.FrozenCorpses;
 import de.maxhenkel.corpse.Main;
 import de.maxhenkel.corpse.entities.CorpseEntity;
 import net.minecraft.core.NonNullList;
@@ -55,6 +56,9 @@ public abstract class CorpseDecayMixin implements CorpseState {
 	private int creativecompat$stage = CorpseDecay.PLAYER;
 	@Unique
 	private boolean creativecompat$checked;
+	/** Frozen corpses: game time it was found empty (its loot already rolled), -1 while it holds items. */
+	@Unique
+	private long creativecompat$frozenEmptiedAt = -1L;
 
 	@Unique
 	private CorpseEntity creativecompat$self() {
@@ -129,8 +133,14 @@ public abstract class CorpseDecayMixin implements CorpseState {
 			corpse.setIsSkeleton(true);
 			return;
 		}
+		// Frozen corpses never decay or despawn; looted, they rise (creativecompat$frozenRise)
+		if (creativecompat$frozen()) {
+			corpse.setIsSkeleton(true);
+			return;
+		}
 
-		boolean empty = corpse.isEmpty();
+		// a corpse whose loot table is still to be rolled on first open (Creative Loot) is not empty
+		boolean empty = corpse.isEmpty() && !FrozenCorpses.pendingLoot(corpse);
 		if (empty && creativecompat$emptiedAt < 0) creativecompat$emptiedAt = now;
 		else if (!empty) creativecompat$emptiedAt = -1L;
 
@@ -144,6 +154,28 @@ public abstract class CorpseDecayMixin implements CorpseState {
 		creativecompat$stage = Math.max(creativecompat$stage, r.target());
 		corpse.setIsSkeleton(creativecompat$stage >= CorpseDecay.SKELETON);
 		creativecompat$setFlag(FLAG_WITHERED, creativecompat$stage >= CorpseDecay.WITHERED);
+	}
+
+	/**
+	 * Frozen corpses (snow drifts, biomes #21; plan_cold_sweat.md 2.8, FC-1): once a second, a corpse found empty with
+	 * its loot already rolled rises as a stray or a Frostbitten after {@code [corpses] frozenRiseTime} ticks
+	 * ({@link FrozenCorpses#rise}); putting an item back resets the wait. Independent of {@code [corpses] enabled}.
+	 */
+	@Inject(method = "m_8119_", at = @At("TAIL"), remap = false)
+	private void creativecompat$frozenRise(CallbackInfo ci) {
+		CorpseEntity corpse = creativecompat$self();
+		if (corpse.level.isClientSide || corpse.isRemoved() || !creativecompat$frozen()) return;
+		if ((corpse.tickCount + corpse.getId()) % 20 != 0) return;
+		if (!corpse.isEmpty() || FrozenCorpses.pendingLoot(corpse)) {
+			creativecompat$frozenEmptiedAt = -1L;
+			return;
+		}
+		long now = corpse.level.getGameTime();
+		if (creativecompat$frozenEmptiedAt < 0) {
+			creativecompat$frozenEmptiedAt = now;
+			return;
+		}
+		if (now - creativecompat$frozenEmptiedAt >= FrozenCorpses.riseTicks()) FrozenCorpses.rise(corpse, creativecompat$corpseFlags());
 	}
 
 	/**
@@ -168,6 +200,11 @@ public abstract class CorpseDecayMixin implements CorpseState {
 		tag.putByte("Stage", (byte) creativecompat$stage);
 		tag.putBoolean("Ancient", creativecompat$has(FLAG_ANCIENT));
 		tag.putBoolean("Remains", creativecompat$has(FLAG_REMAINS));
+		byte frozen = FrozenCorpses.look(creativecompat$corpseFlags());
+		if (frozen != 0) {
+			tag.putByte("Frozen", frozen);
+			tag.putLong("FrozenEmptiedAt", creativecompat$frozenEmptiedAt);
+		}
 		compound.put(CorpseDecay.TAG, tag);
 	}
 
@@ -184,6 +221,14 @@ public abstract class CorpseDecayMixin implements CorpseState {
 		creativecompat$stage = stage;
 		creativecompat$setFlag(FLAG_ANCIENT, ancient);
 		creativecompat$setFlag(FLAG_REMAINS, remains);
+		byte frozenFlags = FrozenCorpses.flags(tag.getByte("Frozen"));
+		creativecompat$setFlag(FROZEN_MASK, false);
+		if (frozenFlags != 0) {
+			creativecompat$setFlag(frozenFlags, true);
+			stage = Math.max(stage, CorpseDecay.SKELETON);
+			creativecompat$stage = stage;
+		}
+		creativecompat$frozenEmptiedAt = tag.contains("FrozenEmptiedAt") ? tag.getLong("FrozenEmptiedAt") : -1L;
 		creativecompat$setFlag(FLAG_WITHERED, stage >= CorpseDecay.WITHERED);
 		creativecompat$self().setIsSkeleton(stage >= CorpseDecay.SKELETON);
 		creativecompat$checked = false;

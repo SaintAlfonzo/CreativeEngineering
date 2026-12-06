@@ -87,9 +87,60 @@ own Java plus two nested members. Same behavior as before the carve; every regis
   `dump_structuregen.js` now also require Worldgen.
 - Tests SQ-SPFX-04, -05, -07: PASS r1106spfx (sky_island 1120 blocks out, floating; scratch_run_2026-11-06.md 7).
 
-## 4c. Pinned: snow drifts
+## 4c. Snow drifts (2026-12-06)
 
-Deep snow layer patches in snowy biomes: section 6.6 of [plan_cold_sweat.md](plan_cold_sweat.md). Not built.
+Deep snow layer patches in snowy biomes (rules: [plan_cold_sweat.md](plan_cold_sweat.md) 6.6; rows `biomes #18` to
+`#21`; open questions CS-96 to CS-103 in [plan_cold_sweat_decisions.md](plan_cold_sweat_decisions.md)).
+
+- **Java** `worldgen/drift/`: `SnowDrifts` (the feature type `creativeworldgen:snow_drift`, tags, config),
+  `SnowDriftFeature` (spot, shape, cells), `DriftMath` (column rules, no Minecraft classes), `SrmCells` (Snow! Real
+  Magic snowy plants), `FrozenCorpse` (the corpse NBT). **Data**: `configured_feature` and `placed_feature/snow_drift.json`,
+  `forge/biome_modifier/snow_drifts.json` (step top_layer_modification) on `#creativeworldgen:snow_drifts/any`; biome
+  tags `snow_drifts/open`, `forest`, `mountain`, `marsh` (6.6.1, Terralith entries optional). Block tags
+  `creativeworldgen:snow_drift/ground` (may turn into snow: dirts, snow block, powder snow, cryosol, permafrost) and
+  `snow_drift/soil` (becomes cryosol or permafrost) in `kubejs/data/creativeworldgen/kubejs/tags/blocktags.js`.
+- **Per chunk** of a drift biome (its surface biome at the chunk center): open snow rolls a snowfield (1 in 8);
+  forests a small patch (1 in 12), else a shallow buried ball (1 in 20); mountains a buried ball (1 in 8), else a mound
+  with a pocket (1 in 20); the ice marsh a buried ball (1 in 8). Sizes as 6.6.2. Rates in `[worldgen.snow_drifts]`.
+- **Spot**: 6 centers in the middle of the chunk, scored by the share of columns at a usable height (traps: mixed with
+  how much of the ring outside the rim stands as high as the center); best over `minFit` 0.6 wins. Skipped when a piece
+  of any structure but a ruin (`#creativeworldgen:type/ruin`) is within 2 blocks; balls and mounds never within 128
+  blocks of the world spawn.
+- **Columns**: snowfields and patches rise at most 1 block and replace whole ground blocks below for the rest (6.6.3);
+  balls stay level with the spot (a hollow is filled up to 1 block, a mound raised 1 or 2 blocks) and dig their depth
+  out, a remainder under a block on top. Ground turns into snow only in the ground tag, only under columns that see the
+  sky, never beside an opening or a fluid. No snow wall is taller than a block. The block under each column becomes
+  cryosol (up to 16 layers) or permafrost (more), where it is soil. Logs, leaves and solid blocks stop a column; a small
+  plant on a column's own ground becomes a Snow! Real Magic snowy plant, in a dug column it is snowed over. Full cells
+  are `minecraft:snow[layers=8]`; `debugGlass` makes them glass.
+- **Frozen corpse** (`biomes #21`): one in 10 balls and mounds with at least 16 layers in the middle gets a Corpse mod
+  corpse at the bottom of its deepest middle column (`FrozenCorpse`): a disrobed stray (boots and a chestplate at 50%
+  each, leather or 1 in 4 iron, worn) or a Frostbitten with or without its frost layer, a third each. Look, name, rising
+  and the bare stray are Creative Compat's (`corpse/FrozenCorpses`, [creative_compat.md](creative_compat.md)); the loot
+  (`creativeloot:corpse/frozen`, the cold equipment table) is rolled by Creative Loot on first open.
+- **With Creative Elements**: drift snow is worldgen snow, so the storm melt never takes it back and ordinary snowfall
+  adds nothing above a biome's natural height; heat and light melting apply as to any snow. Mobs: deep piles spawn only
+  cold-adapted mobs, on the surface (`SnowPileSpawns`, chunk generation included), so no passive mob starts inside a
+  trap. Immersive Weathering's cryosol and permafrost keep their own rules (to check in game).
+- **Cost**: one biome lookup per chunk of a drift biome. A rolled drift (at most 1 in 8 chunks there) scores up to 6
+  spots on every second column (at most 6 x 441 short column reads for the largest snowfield, about 6 x 50 for a
+  ball), reads the structure references of the chunks under it, then reads the chosen area once (at most 41 x 41
+  columns) and writes the shape's columns (a snowfield up to about 800, a ball up to about 80). No work outside the
+  drift biomes.
+
+Tests (live, `tests` tier S C P; headless `tools/test_snow_drifts.sh` checks DriftMath):
+
+- [ ] **CWG-12 Drift shapes:** with `debugGlass` on, fly over snowy plains, a snowy taiga or grove, snowy slopes or
+  jagged peaks and the ice marsh -> glass shapes as 6.6.1 (wide fields; small patches and buried balls; balls and
+  mounds), none inside a village or other non-ruin structure, no ball or mound within 128 blocks of spawn.
+- [ ] **CWG-13 Snowfield:** without debug, walk across one -> the rim is 1 or 2 layers, deeper parts sink (depth table
+  6.1), no snow wall taller than a block, cryosol under shallow and permafrost under deep columns (F3 look).
+- [ ] **CWG-14 Buried ball:** dig a cross-section -> flush with the ground, the depth dug out of dirt, a 1 to 2 layer
+  rim, no snow beside water or a cave opening.
+- [ ] **CWG-15 Plants and trees:** a snowy taiga patch -> logs and leaves untouched, grass and flowers on undug columns
+  held in snow (Snow! Real Magic).
+- [ ] **CWG-16 Frozen corpse:** with `corpseOneIn = 1` find a ball -> a "Frozen Corpse" at its bottom; opening it rolls
+  cold equipment (LOOT-14); its look and rising are CMP-53 and CMP-54.
 
 ## 5. Tests
 
