@@ -15,11 +15,11 @@
 ## Temperature and Snow <!-- icon: minecraft:snowball -->
 
 - **New:** Body temperature (Cold Sweat added) from biome, season, weather, time, height, caves, water, heat and cold blocks, clothing and food.
-  - Scale 0 to 100, shown as -50 to +50; six levels, Freezing to Burning, with effects and damage that can kill outside Peaceful. New players get 1 hour without damage.
+  - Scale 0 to 100, shown as -50 to +50; seven levels, Freezing to Burning, with effects and damage that can kill outside Peaceful. New players get 1 hour without damage.
   - Warm and cool clothing, Warmed, Chilled and Spicy food, Hearth fuel values, Thermometer readout.
   - Animals, villagers, undead, Nether mobs, slimes and creepers react to temperature.
   - Covered water freezes slowly and thaws; frozen ocean patches freeze at a quarter of the normal rate.
-  - Soul fire burns backwards and cools; glass next to heat turns dirty; heat-treated glass resists it; Brewin' and Chewin' kegs use the new scale.
-  - Deep snow: storms pile up to about 32 layers [8], depth slows you, falling in and climbing out take time, unprotected players freeze; 8 layers make a snow block [stayed 8 layers]; layers can sit on ice.
+  - Soul fire cools what it burns, down to warm; glass next to heat turns dirty; heat-treated glass resists it; Brewin' and Chewin' kegs use the new scale.
+  - Deep snow: storms pile up to about 32 layers [8], depth slows you, falling in and climbing out take time, unprotected players freeze; 8 layers stay snow layers that look and read like a snow block [became a snow block]; layers can sit on ice.
   - Snow drifts and frozen corpses with cold equipment generate in snowy biomes.
-  - From Minecraft 26.4: Frostbitten, Freezing, ice balls, icicles, snow and ice brick sets, ice crystals, brittle ice, ice caves.
+  - From Minecraft 26.4: Frostbitten, Freezing, ice balls, icicles, snow and ice brick sets, ice crystals; crystals and crevasses in ice caves.
