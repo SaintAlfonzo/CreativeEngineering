@@ -38,6 +38,27 @@ can go in any order unless noted. Snow steps (S) run beside them.
 | 6 | Mobs | `temperature #9`, `#20` to `#25` | Creative Elements | phases 2 and 4; `#20`: the 26.4 release (2.8) |
 | 7 | Water freezing and frozen oceans | `temperature #17` | Creative Elements | phase 2 |
 
+**Execution rulings (owner, 2026-12-06, AskUserQuestion), for the unattended run:**
+
+| # | Ruling |
+|---|---|
+| EX-1 | Execute the whole plan in order, over as many sessions as it takes; one code agent at a time |
+| EX-2 | Phase 0 moves the code now, item physics and surface included, even though the item physics 2 and Shocked sessions have uncommitted work in those files; those sessions rebase onto the Creative Elements paths |
+| EX-3 | Art rows (`temperature #26`, Frostbitten and heat-treated glass textures) are skipped: logic is built on existing vanilla or upstream textures, and each art need is listed for the owner |
+| EX-4 | Unattended: no prompts mid-run; a new question gets the safe default, is noted in the decisions doc, and work goes on with the rows it does not block |
+| EX-5 | Headless checks only per phase (check_all, javac harnesses); rows end at Testing with test ids; one full scratch run over every built row at the end |
+| EX-6 | 26.4 backports (`creative-split #2`, `temperature #20`, `#29` to `#32`) are built now from the installed 26.4 rc1, to be rechecked against the release |
+| EX-7 | Cold Sweat moves into `mods/` at phase 1, with its world temperature modifiers off until phase 2 replaces them |
+| EX-8 | The phase 2 graph (`temperature #5`) does not gate: it is made, linked here for review, and the run goes on; the numbers stay in config |
+| EX-9 | Player temperature damage (2.6) can kill on normal and hard difficulty, never on peaceful |
+| EX-10 | Mobs: "villagers spawn with frequent leather gear and a large equivalent acclimation otherwise, all villagers spawn with enough gear and acclimation to survive in their village biome. animals get decent acclimation for the biome they spawn in too, enough to keep them alive if it makes sense for that animal. nether mobs take 1.5x damage and 1.5x faster damage rate, and fire mobs take 2x for each" (2.8) |
+| EX-11 | Body drift: 1 level per 15 s. Standing in snow, sky access and no armor speed it up; armor slows it by piece count (full standard armor without temperature tags: 40% slower), warm clothing slows it more, cool clothing less; a minor effect next to insulation (config values) |
+| EX-12 | Default display: -50 to +50 centered on comfortable (2.1); other units stay player options |
+| EX-13 | Readings confirmed: Felsic heat immunity (and the Felsic set also gives Fire Resistance), arid height steps of 128, frozen ocean patches, CS-33 trade-off numbers |
+| EX-14 | Defaults confirmed: FB-1 2 ice cubes, storm peak noise +/- 4, modded mob ranges by spawn biome (table for owner review). Snow patches are dropped from the pack (ported in Frostbitten Backport, not generated in Terralith ice caves; replaces the FB-3 reading) |
+| EX-15 | Release: this plan ships in 1.3.1 (temperature included) but stays its own plan; it is not merged into plan_1.3.1.md (owner, 2026-12-06) |
+| EX-16 | Grace: new players only (first join of that world after the update) get 1 hour of playtime, counted across leaving and rejoining, without temperature damage; effects, HUD and slowdowns work as normal. On that first join a chat message shown only to that player explains the grace period |
+
 *Reading:* phase 0 moves the surface and snow code (section 5) out of Creative Compat. Snow steps built before it go
 into Creative Compat and move with it; built after it they go into Creative Elements.
 
@@ -755,6 +776,8 @@ To check at build: Serene Seasons melt on deep drifts, Snow! Real Magic snow gra
 - 2026-12-05: scratchpad intake: rows `temperature #34` to `#36` (glass near heat, heat-treated glass, soul fire); CSD-1, CSD-2 asked.
 - 2026-12-06: CSD-1 and CSD-2 ruled (section 3.9); decisions doc empty and kept.
 - 2026-12-06: CSD-2 refined: soul fire cools down to warm (owner).
+- 2026-12-06: execution rulings EX-1 to EX-8 (section 1); unattended run started.
+- 2026-12-06: front-loaded rulings EX-9 to EX-16 (section 1).
 - 2026-12-06: phase 0 built: Creative Elements split out of Creative Compat (`creative-split #1`; layout and gotchas in
   [creative-elements-split](agent_notes/creative-elements-split.md)); CS-34 to CS-37 opened with their defaults built.
 - 2026-12-06: snow steps S1 to S4 built (`mod-integration #15`, `#23`, `#59` to `#61`, `#63`, `#64`,
