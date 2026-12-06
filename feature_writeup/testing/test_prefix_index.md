@@ -99,7 +99,7 @@ same pass as the renames.
 | `CR-` | [crops.md](../crops.md) |  | briefs/farming_crops.md, briefs/farming_wild-crops.md |  |
 | `CRN-` | [archive/carnivore.md](../archive/carnivore.md) |  |  |  |
 | `CS-` | [curios_slots.md](../curios_slots.md) | CQ-CS (1), SQ-CS (8) |  |  |
-| `CSW-` | [cold_sweat.md](../cold_sweat.md) |  |  | integration report only; nothing built |
+| `CSW-` | [cold_sweat.md](../cold_sweat.md) |  | plan_cold_sweat.md | tests CSW-01 to CSW-63 and headless `CSW-H` ids (history of cold_sweat.md); the Creative Elements temperature code is described in [creative_elements.md](../creative_elements.md) |
 | `CT-` | [plan_creative_tips.md](../old_plans_need_execute/plan_creative_tips.md) |  |  | not in the README index yet |
 | `CWG-` | [creative_worldgen.md](../creative_worldgen.md) | CQ-CWG (1), SQ-CWG (10) |  |  |
 | `DA-` | [ocean_delight.md](../ocean_delight.md) |  | briefs/farming_crops.md |  |
@@ -211,7 +211,7 @@ same pass as the renames.
 | `SMO-` | [smoothies.md](../smoothies.md) | CQ-SMO (2), SQ-SMO (6) | plan_smoothies.md | new 2026-11-23 (`sweets #8`, `#9`) |
 | `SN-` | [sticky_notes.md](../sticky_notes.md) | SQ-SN (4) |  |  |
 | `SP-` | [plan_1.0.3.md](../plans_archive/plan_1.0.3.md) |  |  | not in the README index yet |
-| `SRM-` | [snow_real_magic.md](../snow_real_magic.md) |  |  | integration report 2026-11-24, nothing built |
+| `SRM-` | [snow_real_magic.md](../snow_real_magic.md) |  | plan_cold_sweat.md | integration report 2026-11-24; SRM-33 to SRM-38 added 2026-12-06 for the snow rules |
 | `ST-` | [structure_tuning.md](../structure_tuning.md) |  | meat_blocks.md (ST-149), nether_swaps.md (ST-150 to ST-152), briefs/mobs_pillagers.md, briefs/structures_contents.md | ranges handed to other docs stay ST- (one series) |
 | `STD-` | [storage_delight.md](../storage_delight.md) | CQ-STD (1), SQ-STD (3) |  | not in the README index yet |
 | `STL-` | [stepstool.md](../stepstool.md) | SQ-STL (2) |  |  |
@@ -560,3 +560,4 @@ they use the feature's writeup prefix (section 0). Rows with no owner get one at
 - 2026-11-18: `UPG-` added for [plan_rowfix_r1118.md](../plans_archive/plan_rowfix_r1118.md) section 4 (1.2.02 upgrade section, rows `SQ-UPG-NN`).
 - 2026-11-21: queue series `SQ-SNP-` / `CQ-SNP-` added for the sack pickup rows of [storage_audit.md](../storage_audit.md) section 7 (SB-10 to SB-14). Collision found: `SQ-SB-01` to `-08` (`rows/SB.qb`) are spawn-box rows, not storage_audit.md's `SB-` tests; left as is, the owner decides on a rename.
 - 2026-12-02: `CSW-` added for [cold_sweat.md](../cold_sweat.md) (Cold Sweat integration report).
+- 2026-12-06: plan_cold_sweat.md doc pass: `CSW-H`, `BR-97` to `BR-106` and `SRM-33` to `SRM-38` indexed; `CSW-` and `SRM-` notes updated.

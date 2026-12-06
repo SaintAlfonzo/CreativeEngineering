@@ -1,10 +1,16 @@
-# Melting: salt, fire and lava melt ice and snow (Creative Compat)
+# Melting: salt, fire and lava melt ice and snow (Creative Elements)
 
 Creative Compat (`development/creativeCompat`, package `creativecompat/melting/`; moved out of Creative Common 2026-11-24, wave 2 carve, TODO `creative-common-publish #17`, [plan_wave2_publish.md](old_plans_need_execute/plan_wave2_publish.md)); state is in the
 TODO rows below and the scratch queue (section 7). Plan: [plan_bugfix_1114.md](old_plans_need_execute/plan_bugfix_1114.md) 3.8 (owner, 2026-11-14). TODO
 `creativedelight/members #56`. Rework of 2026-11-17 (melt ticks, snow by layer, magma, saltable tag, slow tier frozen):
 [plan_post_scratch_1115.md](old_plans_need_execute/plan_post_scratch_1115.md) G7, G8; TODO `tooling/scratch-1115-follow-ups #20`. G11 rulings
 and E1 frozen decor built 2026-11-17 (lane C1, plan G12; TODO `#20`, `#22`, `#9`). Related: [salt.md](salt.md) (The Salt's item click and the switched-off block melt).
+
+> **Code moved (2026-12-06, row `creative-split #1`):** `melting/` and its mixins are now in Creative Elements
+> (`development/creativeElements/.../creativeelements/melting/`, config `[melting]` in `creativeelements-common.toml`, tags
+> script `kubejs/data/creativeelements/kubejs/tags/melting_tags.js`, headless test `tools/test_melting.sh` under
+> `tools/melting_test/com/SaintAlfonzo/creativeelements/melting/`); see [creative_elements.md](creative_elements.md). Tag ids keep
+> the `creativecompat:melting/` namespace. Mentions of Creative Compat below are the pre-split state.
 
 ## 0. At a glance
 

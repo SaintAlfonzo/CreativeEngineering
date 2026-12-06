@@ -181,7 +181,7 @@ Vinery port's plugin); `KegBlockEntity#getFermentTime()` added for it. The keg o
 inventory changes, so the server sends: temperature, and for a matching recipe its result, wanted temperature,
 progress.
 
-- "Temperature: Warm" (the keg GUI's names: Cold, Chilly, Normal, Warm, Hot), always.
+- "Temperature: Warm" (the keg GUI's names: Cold, Chilly, Normal, Warm, Hot), always. Since 2026-12-06 (`temperature #15`, plan_cold_sweat.md phase 5) the keg reads the pack's 0 to 100 scale and the line is "Temperature: Comfortable (50)" with the level name, followed by "Keg speed: 110%" (75% to 125%); the five steps for recipes are unchanged.
 - "Fermenting: Beer 45%" while a recipe matches at the right temperature.
 - "Beer: Must Be Cold" in red when the temperature is wrong (the recipe book's words).
 
@@ -478,7 +478,7 @@ Line-specific tests elsewhere: BR-44 to BR-47 ([blockrunner.md](blockrunner.md))
   two ports (once each).
 - [ ] **WL-28 Kitchen station:** an ME Kitchen Station on its own -> red "Device Offline"; tied to an ME Security
   Terminal on a grid -> green "Device Online" and "Connected to ME Security Terminal at x, y, z".
-- [ ] **WL-29 Keg:** an empty keg -> "Temperature: Normal" (near a heat source "Warm"/"Hot"). Load a beer recipe at a
+- [ ] **WL-29 Keg:** an empty keg -> "Temperature: Comfortable (50)" and "Keg speed" (near a heat source Warm or Hot, in snow Cold; see CSW-53). Load a beer recipe at a
   valid temperature -> "Fermenting: Beer n%" rising; move it somewhere the recipe can't run (wrong temperature) -> red
   "Beer: Must Be ..." (the requirement the recipe book shows).
 - [ ] **WL-30 Keg on the server:** WL-29 on the dedicated server.

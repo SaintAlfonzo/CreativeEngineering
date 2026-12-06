@@ -9,6 +9,12 @@ Written for: the owner and agents working on the split. Own mod `creativecompat`
 `creativecompat-1.0.0.jar`, side both): the pack's tweaks to third-party mods that have no wider system of their own,
 plus the features moved from Creative Common and Raspberry Pie in wave 2 (section 1).
 
+> **Moved to Creative Elements (2026-12-06, row `creative-split #1`):** surface and pass-through (`surface/`), melting,
+> item physics, gravity, shrapnel, the field of view part of Fleet Footed and the Snow! Real Magic code now live in
+> [creative_elements.md](creative_elements.md) (`development/creativeElements`, config `creativeelements-common.toml`,
+> where [agent_notes/creative-elements-split.md](agent_notes/creative-elements-split.md) lists every path). Sections below
+> that describe them under `creativecompat/` give the pre-split paths; ids keep the `creativecompat` namespace.
+
 ## 0. At a glance
 
 ## 1. What it holds
