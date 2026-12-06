@@ -1423,6 +1423,52 @@
 	#Most vertical speed the surface spring adds in one tick (blocks per tick).
 	#Range: 0.0 ~ 1.0
 	maxPush = 0.06
+	#Blocks with a low collision top that items skimming on water or lava rest on (with skimOnLayers):
+	#block ids or #block tags.
+	skimSurfaces = ["minecraft:soul_sand", "minecraft:mud", "minecraft:honey_block"]
+	#Items with a fire transform (drinks, glass, wood, bowl foods, tools, coral) stay in fire until
+	#their delay passes, then turn into their products in place. Off: the old instant burn.
+	timedBurn = true
+	#Seconds in fire before wood (burn/to_ash), wooden tools, wooden containers and bowl foods burn.
+	#Range: 0.0 ~ 600.0
+	woodDelay = 1.0
+	#Seconds in fire before a drink burns to its empty container (or a can pops, or a potion bursts).
+	#Range: 0.0 ~ 600.0
+	drinkDelay = 3.0
+	#Seconds in fire before glass (blocks, panes, shards, glass containers) takes its next step.
+	#Range: 0.0 ~ 600.0
+	glassDelay = 5.0
+	#Per item or #item tag fire delays, "id=seconds"; win over the defaults above and the startup
+	#API (global.itemPhysics.burnDelay).
+	fireDelays = []
+	#Wooden containers: burn after woodDelay (their product comes from their own rule).
+	woodenContainers = ["minecraft:bowl", "brewinandchewin:tankard"]
+	#Empty glass containers: burn to 0 to 2 clear shards after glassDelay; lava destroys them.
+	glassContainers = ["minecraft:glass_bottle", "vintagedelight:empty_mason_jar"]
+	#Last products of a burn: survive fire, lava destroys them (P1).
+	endProducts = ["supplementaries:ash", "quark:dirty_shard"]
+	#Chance a burning glass block or pane takes the dirty glass path (else it breaks into clear
+	#or colored shards). Both paths end in dirty shards.
+	#Range: 0.0 ~ 1.0
+	glassDirtyChance = 0.5
+	#Drinks (drink use animation, potions) sink in water.
+	drinksSink = true
+	#Items with the enchanted glint (not potions) survive fire and lava and skim on lava (P4).
+	glintLavaproof = true
+	#Items renamed in an anvil survive fire (lava still burns them).
+	renamedFireproof = true
+	#Pickaxes, axes, shovels, hoes, swords and knives below netherite: fire salvages tools below
+	#diamond into their material by durability, lava destroys them; diamond tools survive fire and lava salvages
+	#them (R28, P5). Wooden tools leave ash only.
+	toolSalvage = true
+	#Chance of one ash per salvaged tool.
+	#Range: 0.0 ~ 1.0
+	salvageAshChance = 0.1
+	#Chance of one ash per burned wooden tool.
+	#Range: 0.0 ~ 1.0
+	woodToolAshChance = 0.25
+	#Tools never salvaged (ids, #tags or namespace:*); lavaproof and fire-resistant tools are exempt anyway.
+	salvageExempt = ["botania:*", "delightful:manasteel_knife", "delightful:elementium_knife", "delightful:terra_knife"]
 
 	#Light items on water.
 	[item_physics.skim]
@@ -1459,4 +1505,16 @@
 		#How far below the surface the item's bottom rests (blocks).
 		#Range: 0.0 ~ 1.0
 		depth = 0.08
+
+	#Heavy blocks that survive lava (physics/lava_sinks): sink a short way, then rise and rest.
+	[item_physics.lavaRise]
+		#Share of the vertical speed kept each tick (lower settles faster).
+		#Range: 0.0 ~ 1.0
+		drag = 0.8
+		#Pull toward the rest height, per block of distance.
+		#Range: 0.0 ~ 1.0
+		spring = 0.03
+		#How far below the surface the item's bottom rests (blocks).
+		#Range: 0.0 ~ 1.0
+		depth = 0.1
 

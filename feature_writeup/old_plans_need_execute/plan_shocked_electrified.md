@@ -111,6 +111,8 @@ Push direction: ruled in R37.
 | R66 (SE-11) | Advanced: pylons | One node per pylon, the pylon's resistance between the connector and that node (owner, 2026-12-05) |
 | R67 (SE-12) | Advanced: side connectors | Ordinary connections on the pylon's node, power flows both ways (owner, 2026-12-05) |
 | R68 (SE-4) | Rubber-covered pylon face | Sheet option B: the whole pylon side recolored in rubber. `textureswapper/palette_swap.py` (defaults), source `pylon_lv_side.png`, palette Create: Dreams & Desires `textures/item/rubber.png`; one texture for all three tiers (owner, 2026-12-05) |
+| R69 | "pylons transfer power losslessly up/down, can be placed sideways, make length 64" | conflict (R50) | Pylons place upward and sideways, carry power 8 blocks, and are lossless inside the pylon; replaces the R50 loss rate (`electrified-blocks #4`) | 2026-12-05 | AskUserQuestion 2026-12-05 |
+| R70 (SE-30) | Live wire hold: stuck until a jump, thrown back by hold time | Basic mode too, a fixed chance per voltage tier (`electrified-blocks #8`) | 2026-12-06 | AskUserQuestion 2026-12-06 |
 
 ## 3. Development plan
 
@@ -165,3 +167,5 @@ S1 `effects #29`, S2 `effects #30`, S2b `effects #31`, S3 `electrified-blocks #1
   rulings R37, R38, R46, R48, R54, R64: energy_advanced.md section 9; questions SE-13 to SE-23. Section 4 refreshed.
 - 2026-12-05: owner: advanced versions pinned to the advanced mode build; S7 leaves this plan. Review of the built code
   added SE-24 to SE-29.
+- 2026-12-05: scratchpad intake: R69 (pylons) ruled; live wire hold row `electrified-blocks #8` added (SE-30); shock physics note on `electrified-blocks #5`.
+- 2026-12-06: SE-30 ruled (R70).

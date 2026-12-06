@@ -285,3 +285,4 @@ subjects), [plan_rp_2_0.md](old_plans_need_execute/plan_rp_2_0.md), and sections
 ## 8. Running changes
 
 - 2026-12-04: plan made from the old Raspberry Pie plans (owner request); rows retargeted here. Nothing built.
+- 2026-12-05: scratchpad intake: rows `raspberry-pie-publish #53`, `#54`, unordered.

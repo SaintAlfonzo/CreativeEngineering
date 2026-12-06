@@ -171,3 +171,54 @@
 	#covers every later roll. A hit resets the count.
 	lengths = [5, 8, 11, 14, 20]
 
+#Shocked: how long each source lasts, the push of a shocked mob or player, random item use.
+[shocked]
+	#Seconds of Shocked III from a lightning strike.
+	#Range: 0 ~ 600
+	lightningSeconds = 5
+	#Seconds of Shocked II from a revolver with Amplifier Electron Tubes.
+	#Range: 0 ~ 600
+	revolverSeconds = 3
+	#Seconds of Shocked from a live wire (the level follows the wire).
+	#Range: 0 ~ 600
+	wireSeconds = 2
+	#Push when something touches a shocked mob or player.
+	#Range: 0.0 ~ 4.0
+	contactPush = 0.2
+	#Push of a live wire.
+	#Range: 0.0 ~ 4.0
+	wirePush = 0.4
+	#Shocked players use and attack at random with the items in both hands. Never breaks or places a
+	#block; while a container or inventory is open it only closes it.
+	useItemsWhenShocked = false
+	#Average random uses per second at Shocked I, II and III.
+	usesPerSecond = [0.5, 1.0, 2.0]
+
+#Movement in lava. Speeds are a fraction of the top swimming speed in water (1.0 = as in water).
+[lava]
+	#Top speed in lava of a living entity that is not fire immune and has no Lava Swimmer. Vanilla: 0.4.
+	#Up and down movement stays vanilla.
+	#Range: 0.0 ~ 1.0
+	lavaSpeed = 0.25
+	#Top speed in lava with Lava Swimmer (Alex's Mobs' Lava Vision). Moves like water, up and down
+	#included (jump to rise, sneak to sink).
+	#Range: 0.0 ~ 2.0
+	lavaSwimmerSpeed = 1.0
+	#Top speed in lava of fire-immune mobs (zombified piglins, blazes, magma cubes), which move like in water.
+	#Range: 0.0 ~ 2.0
+	fireImmuneSpeed = 1.0
+	#Mobs in the entity type tag creativecommon:lava_walkers stand on lava as a surface when at most this
+	#wide (a small magma cube is 0.52 wide, a medium one 1.04).
+	#Range: 0.0 ~ 8.0
+	lavaWalkerMaxWidth = 0.6
+
+#Chunk saving: protects chunk data on its way to the region file.
+[chunk_save]
+	#true: a chunk that is loaded again while its save is still queued gets a copy of the queued data,
+	#so the load cannot change the data being written (the cause of "Failed to store chunk" with a
+	#ConcurrentModificationException during pregeneration). Default true. Read live.
+	copyPendingOnLoad = true
+	#true: the save thread gets its own copy of each chunk's data, so code that changes the data after the
+	#save started cannot break the write. Costs one copy per chunk save. Default true. Read live.
+	copyOnSave = true
+

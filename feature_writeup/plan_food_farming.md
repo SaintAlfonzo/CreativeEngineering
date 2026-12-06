@@ -720,3 +720,4 @@ mixed batches that still hold rows of other subjects.
 
 - 2026-12-04: plan made from the old food and farming plans.
 - 2026-12-05: 7 rows (section 1.4), questions HH4 and FM17 and the parked art list moved here (owner, 2026-12-05).
+- 2026-12-05: scratchpad intake: rows `kitchen #44`, `dairy-fats-and-batter #5`, `#6`, `tooltips #22`, `creative-brewing #3`, unordered.

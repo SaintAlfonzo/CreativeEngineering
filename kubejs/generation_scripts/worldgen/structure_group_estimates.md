@@ -406,7 +406,7 @@ Grid: spacing 14, separation 7 (members never start closer than 8 chunks = 128 b
 | `twigs:bloodstone_obelisk` | 100 | 1.0 | 20 | 30 | 0.44 |  |
 | `philipsruins:lost_soul_dungeon` | 100 | 0.5993 | 60 | 36 | 2.75 |  |
 | `philipsruins:rare_ruin` | 6 | 0.3759 | 360 | 174 | 4.27 |  |
-| `philipsruins:start_nether_ruin` | 100 | 0.5993 | 310 | 39 | 63.66 |  |
+| `philipsruins:start_nether_ruin` | 100 | 0.5993 | 310 | 39 | 63.67 |  |
 
 ### `way_signs` -> `creativeworldgen:group/way_signs`
 

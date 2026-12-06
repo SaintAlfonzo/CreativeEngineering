@@ -1,6 +1,6 @@
 # Structure tuning report
 
-Written 2026-12-02 06:06:07 UTC at world load by `kubejs/data/creativeworldgen/kubejs/worldgen/structure_overrides.js` (Creative Worldgen). Do not edit, it is rewritten every load. Edit `structure_groups.json` (rates) or the `group/*` tags in `structure_tags.json` (membership), then rejoin the world. Expected rates per biome: `structure_group_estimates.md` (`python3 tools/gen_structure_groups.py --check`).
+Written 2026-12-05 06:51:40 UTC at world load by `kubejs/data/creativeworldgen/kubejs/worldgen/structure_overrides.js` (Creative Worldgen). Do not edit, it is rewritten every load. Edit `structure_groups.json` (rates) or the `group/*` tags in `structure_tags.json` (membership), then rejoin the world. Expected rates per biome: `structure_group_estimates.md` (`python3 tools/gen_structure_groups.py --check`).
 
 ## Biome rules
 
@@ -48,7 +48,7 @@ A structure in a fit's structure tag spawns in that fit's biomes plus its parent
 | `land/mushroom` | `land/mushroom` + `land` | 2 | `towns_and_towers:pillager_outpost_mushroom_fields`, `towns_and_towers:village_mushroom_fields` |
 | `land/any` | `land/any` + `land` | 113 | `betterdungeons:small_dungeon`, `betterdungeons:spider_dungeon`, `betterdungeons:zombie_dungeon` |
 | `land/any/deep` | `land/any/deep` + `land/any` + `land` | 14 | `betterdungeons:skeleton_dungeon`, `philipsruins:bone_dungeon` |
-| `land/sky` | `land/sky` + `land` | 114 | `skyvillages:skyvillage` |
+| `land/sky` | `land/sky` + `land` | 73 | `skyvillages:skyvillage` |
 | `ocean/deep` | `ocean/deep` | 1 | `philipsruins:ocean_fortress` |
 | `nether/soul` | `nether/soul` | 1 | `philipsruins:lost_soul_city`, `philipsruins:lost_soul_dungeon` |
 | `nether/forest` | `nether/forest` | 2 | `philipsruins:rare_ruin` |

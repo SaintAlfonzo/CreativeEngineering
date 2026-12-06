@@ -37,5 +37,7 @@
   "tempad:main": true,
   "creativeengineering:crop_seasons": true,
   "creativecompat:snowy_name": true,
-  "creativedelight:shipping_bin": true
+  "creativedelight:shipping_bin": true,
+  "creativeoxidation:stage": true,
+  "creativeengineering:electrified": true
 }

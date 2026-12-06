@@ -427,6 +427,13 @@ Read in the decompiled 2.4.5 source; not run.
 | Fuel and potions | `item.toml` lists all fuels (clay ball 37, clay 333 as cold fuel) and has `Allow Potions in Hearth` |
 | Mobs | `Enable Entity Climates`, off by default |
 
+## 3.9 Glass and soul fire rulings (2026-12-06)
+
+| # | Item (owner's words) | Ruling | Date | Source |
+|---|---|---|---|---|
+| CSD-1 | "glass blocks/panes 'melting' near warm blocks shatter into shards" | Only lava, fire and magma count: lava within 2 blocks, fire and magma on contact; contact turns glass dirty, near shatters; tinted and heat-treated glass exempt (`temperature #34`, `#35`) | 2026-12-06 | AskUserQuestion 2026-12-06 |
+| CSD-2 | "soul fire should burn backwards" | Endothermic: cools what it burns (2.12 soul flames), flames drawn pointing down; the cooling stops at warm, never below (`temperature #36`) | 2026-12-06 | AskUserQuestion 2026-12-06 |
+
 ## 4. Related rows and rulings
 
 | Row or doc | Relation |
@@ -743,3 +750,6 @@ To check at build: Serene Seasons melt on deep drifts, Snow! Real Magic snow gra
 - 2026-12-05: FB-6 ruled; combined icicle sheet, item icon preview and depth-sorted player frost renders made.
 - 2026-12-05: FB-7, FB-8 and the frost overlay depths ruled; the decisions doc is empty and deleted.
 - 2026-12-05: decisions doc restored empty and kept (owner); decisions docs are no longer deleted when empty.
+- 2026-12-05: scratchpad intake: rows `temperature #34` to `#36` (glass near heat, heat-treated glass, soul fire); CSD-1, CSD-2 asked.
+- 2026-12-06: CSD-1 and CSD-2 ruled (section 3.9); decisions doc empty and kept.
+- 2026-12-06: CSD-2 refined: soul fire cools down to warm (owner).
