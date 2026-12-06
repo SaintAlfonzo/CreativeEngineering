@@ -1,0 +1,8 @@
+{
+  "pack": {
+    "description": "Creative Worldgen: Minecraft 26.4 ice cave features (Frostbitten Backport) in Terralith's ice caves, with Immersive Weathering's thin ice (temperature #32)",
+    "pack_format": 10,
+    "forge:resource_pack_format": 9,
+    "forge:data_pack_format": 10
+  }
+}

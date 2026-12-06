@@ -1,0 +1,9 @@
+{
+  "replace": false,
+  "values": [
+    "frostbittenbackport:snow_bricks",
+    "frostbittenbackport:snow_brick_slab",
+    "frostbittenbackport:snow_brick_stairs",
+    "frostbittenbackport:snow_brick_wall"
+  ]
+}

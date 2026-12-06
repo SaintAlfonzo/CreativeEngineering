@@ -28,6 +28,8 @@ import net.minecraftforge.fml.javafmlmod.FMLJavaModLoadingContext;
  *   <li>{@code temperature #20}: the Frostbitten ({@link com.SaintAlfonzo.frostbittenbackport.entity.Frostbitten}).</li>
  *   <li>{@code temperature #29}: the ice ball and the Freezing effect and potions.</li>
  *   <li>{@code temperature #30}: powder snow conversions with freeze-immune armor blocking.</li>
+ *   <li>{@code temperature #31}: the ice and snow blocks, ice crystal and icicle ({@link com.SaintAlfonzo.frostbittenbackport.block.FBBlocks}).</li>
+ *   <li>{@code temperature #32}: brittle ice, the ice caves biome (data) and its crevasse and icicle cluster features.</li>
  * </ul>
  */
 @Mod(FrostbittenBackport.MOD_ID)

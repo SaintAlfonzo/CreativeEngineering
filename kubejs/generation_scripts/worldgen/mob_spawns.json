@@ -355,6 +355,20 @@
       ],
       "label": "temperature #20",
       "notes": "Frostbitten in Terralith's ice caves at 26.4's ice caves weight (50). The 26.4 ice caves biome itself (temperature #32) carries its own spawns."
+    },
+    {
+      "id": "stray_ice_caves",
+      "mob": "minecraft:stray",
+      "action": "set",
+      "weight": 10,
+      "min": 4,
+      "max": 4,
+      "category": "monster",
+      "add": [
+        "terralith:cave/ice_caves"
+      ],
+      "label": "temperature #32",
+      "notes": "Strays in Terralith's ice caves at 26.4's ice caves weight (10), the other cold mob 26.4's ice caves add (owner 2026-12-05: cold mob spawns move into Terralith's ice caves). The Frostbitten has its own rule above."
     }
   ],
   "conditions": [

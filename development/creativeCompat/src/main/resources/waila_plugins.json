@@ -97,5 +97,15 @@
       "framedblocks",
       "supplementaries"
     ]
+  },
+  "creativecompat:icicles": {
+    "entrypoints": {
+      "client": "com.SaintAlfonzo.creativecompat.compat.WthitIcicles"
+    },
+    "side": "client",
+    "required": [
+      "immersive_weathering",
+      "frostbittenbackport"
+    ]
   }
 }

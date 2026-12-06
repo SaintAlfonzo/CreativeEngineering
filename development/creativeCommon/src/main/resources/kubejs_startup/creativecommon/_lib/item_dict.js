@@ -15266,6 +15266,21 @@ i.t_leather_hoglin               = '#forge:leather/hoglin';
 i.ice_ball                       = 'frostbittenbackport:ice_ball';
 i.sharp_icicle                   = 'frostbittenbackport:sharp_icicle';
 i.frostbitten_spawn_egg          = 'frostbittenbackport:frostbitten_spawn_egg';
+// Part B (temperature #31, #32): 26.4's decorative ice and snow blocks, ice crystal, icicle, brittle ice. fb_ keys where
+// another mod's block has the same name (Immersive Weathering's snow bricks, Architects Palette's chiseled packed ice,
+// the pack's icicle i.icicle). The 26.4 icicle item is merged into Immersive Weathering's (FB-5).
+i.fb_snow_bricks                 = 'frostbittenbackport:snow_bricks';
+i.fb_snow_brick_slab             = 'frostbittenbackport:snow_brick_slab';
+i.fb_snow_brick_stairs           = 'frostbittenbackport:snow_brick_stairs';
+i.fb_snow_brick_wall             = 'frostbittenbackport:snow_brick_wall';
+i.packed_ice_bricks              = 'frostbittenbackport:packed_ice_bricks';
+i.packed_ice_brick_slab          = 'frostbittenbackport:packed_ice_brick_slab';
+i.packed_ice_brick_stairs        = 'frostbittenbackport:packed_ice_brick_stairs';
+i.packed_ice_brick_wall          = 'frostbittenbackport:packed_ice_brick_wall';
+i.fb_chiseled_packed_ice         = 'frostbittenbackport:chiseled_packed_ice';
+i.ice_crystal                    = 'frostbittenbackport:ice_crystal';
+i.fb_icicle                      = 'frostbittenbackport:icicle';
+i.brittle_ice                    = 'frostbittenbackport:brittle_ice';
 
 // ############################## Validation ##############################
 

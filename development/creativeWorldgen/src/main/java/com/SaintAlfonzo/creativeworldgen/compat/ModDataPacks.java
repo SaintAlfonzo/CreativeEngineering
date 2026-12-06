@@ -27,6 +27,9 @@ import java.util.stream.Stream;
  * land, the flotilla driftwood meta part), farmersdelight and fungidelight (wild mushroom colonies and patches),
  * miners_delight (cave carrots), vintagedelight (wild ghost peppers).
  * packs/immersive_weathering+upgrade_aquatic/: Immersive Weathering coral growth for Upgrade Aquatic corals.
+ * packs/frostbittenbackport+immersive_weathering/: 26.4 (thin) icicle clusters beside Immersive Weathering's in icy
+ * biomes (FB-5; the pack's kubejs/data halves Immersive Weathering's own). packs/frostbittenbackport+immersive_weathering+terralith/:
+ * 26.4 ice crystals and thin-ice crevasses in Terralith's ice caves (temperature #32, plan_cold_sweat.md 2.8).
  * packs/biomesoplenty+creativeflesh/: the Visceral Heap's Nether surface rule and biome tags, on only with Creative Flesh
  * (plan_creative_flesh.md A3; the BOP containment itself is Java, visceralheap/, and stays on with BOP alone).
  * Also Upgrade Aquatic's own overridden ids (upgrade_aquatic:river_tree configured feature, trees_river

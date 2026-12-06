@@ -6,7 +6,7 @@ replacing its temperature rules with the pack's own) and for snow (deep snow, th
 drifts in worldgen). Row status and row text stay in `todo.csv`.
 
 Rows: `python3 tools/todo.py find --plan plan_cold_sweat.md --open`. Open decisions:
-[plan_cold_sweat_decisions.md](plan_cold_sweat_decisions.md) (CS-34 to CS-87 open, raised by phases 0 to 7, snow steps S1 to S4 and the 26.4 backports). What the mod contains, its overlaps with the pack and the
+[plan_cold_sweat_decisions.md](plan_cold_sweat_decisions.md) (CS-34 to CS-95 open, raised by phases 0 to 7, snow steps S1 to S4 and the 26.4 backports). What the mod contains, its overlaps with the pack and the
 steps to add the jar: [cold_sweat.md](cold_sweat.md).
 
 **Merged on 2026-12-05** (owner: "snow and cold sweat should be merged into 1 plan"): the snow plan (itself merged on
@@ -820,3 +820,8 @@ To check at build: Serene Seasons melt on deep drifts, Snow! Real Magic snow gra
   `creative-split #2`, `temperature #20`, `#29`, `#30` at Testing): the Frostbitten, ice ball, sharp icicle, Freezing and
   its potions, powder snow conversions with freeze-immune armor blocking, from 26.4-rc-1; CS-82 to CS-87 opened with
   their defaults built. Part B (`#31`, `#32`) next.
+- 2026-12-06: 26.4 backports part B built in Frostbitten Backport (`temperature #31`, `#32` at Testing): snow and packed
+  ice brick sets, chiseled packed ice, ice crystal, icicle, brittle ice, the ice caves biome as data (not generated),
+  crevasses and icicle clusters; in the pack one icicle item for both icicles, 26.4 palette, base on 2/3 of long thin
+  columns, IW/AP recipes from the 26.4 bricks, crystals, thin-ice crevasses and strays in Terralith's ice caves;
+  CS-88 to CS-95 opened with their defaults built.

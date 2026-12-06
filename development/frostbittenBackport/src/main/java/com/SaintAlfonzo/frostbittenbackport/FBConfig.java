@@ -3,7 +3,7 @@ package com.SaintAlfonzo.frostbittenbackport;
 
 import net.minecraftforge.common.ForgeConfigSpec;
 
-/** {@code config/frostbittenbackport-common.toml}. Defaults are Minecraft 26.4's, plus the pack's icicle. */
+/** {@code config/frostbittenbackport-common.toml}. Defaults are Minecraft 26.4's, except the pack's icicle chance and icicle base rule (26.4's values in the comments). */
 public final class FBConfig {
 	private FBConfig() {}
 
@@ -12,6 +12,8 @@ public final class FBConfig {
 	public static final ForgeConfigSpec.DoubleValue ICICLE_CHANCE;
 	public static final ForgeConfigSpec.BooleanValue POWDER_SNOW_CONVERSIONS;
 	public static final ForgeConfigSpec.BooleanValue SKELETON_LEATHER;
+	public static final ForgeConfigSpec.IntValue ICICLE_BASE_MIN_LENGTH;
+	public static final ForgeConfigSpec.DoubleValue ICICLE_BASE_SHARE;
 
 	static {
 		ForgeConfigSpec.Builder b = new ForgeConfigSpec.Builder();
@@ -29,6 +31,14 @@ public final class FBConfig {
 		SKELETON_LEATHER = b.comment("26.4 rule for skeletons turning into strays in powder snow (vanilla since 1.17): "
 						+ "freeze-immune armor stops it and leaving the snow cancels it.")
 				.define("skeletonLeather", true);
+		b.pop();
+		b.push("icicles");
+		ICICLE_BASE_MIN_LENGTH = b.comment("An icicle column shows the attached base (the frosty collar at its support) only at this "
+						+ "length and longer. 26.4: 1 (every column). Pack: 4 (FB-6).")
+				.defineInRange("baseMinLength", 4, 1, 16);
+		ICICLE_BASE_SHARE = b.comment("Share of long enough icicle columns that show the base, picked by the column's first "
+						+ "segment. 26.4: 1.0. Pack: 2/3 (FB-7; Immersive Weathering's thick icicles have no base state).")
+				.defineInRange("baseShare", 0.6667, 0.0, 1.0);
 		b.pop();
 		SPEC = b.build();
 	}

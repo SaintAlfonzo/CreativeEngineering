@@ -21,6 +21,9 @@ global.addItemMerges('pack', [
 	// use it); Cold Sweat's hoglin hide -> Nether's Delight's (Nether's Delight's hoglin table drops it)
 	[i.wardrobe_goat_fur, i.cs_goat_fur],
 	[i.cs_hoglin_hide, i.nethersdelight_hoglin_hide],
+	// Frostbitten Backport's 26.4 icicle -> Immersive Weathering's (FB-5, temperature #31): one icicle item places
+	// either type (Creative Compat IwIciclePlaceMixin); the 26.4 icicle block stays and drops the survivor
+	[i.fb_icicle, i.icicle],
 ])
 
 console.log(`[itemMerges] ${global.itemMergeGroups.pack.length} pack merges registered`)

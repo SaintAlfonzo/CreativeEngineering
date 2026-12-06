@@ -36,6 +36,7 @@
     "QuarkSortingHandlerMixin",
     "VineBlockShearMixin",
     "IwAzaleaFlowersPlaceMixin",
+    "IwIciclePlaceMixin",
     "MonsterBoxBlockEntityMixin",
     "CreateBreakerMonsterBoxMixin",
     "DiFeatherEntityMixin",
