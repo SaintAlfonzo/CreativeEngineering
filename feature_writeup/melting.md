@@ -68,6 +68,10 @@ melt ticks (about every 5 s), plus its random ticks.
   lanterns no longer melt ice or snow layers. Torches, lanterns and glowstone melt through the fire rule (3 blocks).
   `vanillaLightMelting = true` brings vanilla's light melt back (it then runs beside this system).
 - Not touched: Serene Seasons' seasonal melt, Immersive Weathering's ice melt (section 6).
+- Water freezing (plan_cold_sweat.md 2.12, `temperature #17`, Creative Elements `temperature/Freezing`): covered water
+  does not freeze at block light 10 or more, with magma within `fireRange`, or where heat sources lift its temperature
+  past the cold edge, so it never refreezes what a source here melts; its own thaw runs only on covered ice touching
+  water, at the chilly edge (hysteresis).
 - Salt by hand never melts: a salt dust click places a salt layer, which then melts by the rule above. One stage at
   once (`meltStep`, no roll) only from a salt dispenser and the Salt Melt item; a salt layer may lose a layer when it
   melts something ([salt.md](salt.md) 7, since 2026-11-15).

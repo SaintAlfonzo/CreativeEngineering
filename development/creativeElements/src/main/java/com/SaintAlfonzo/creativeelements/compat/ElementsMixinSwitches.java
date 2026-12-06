@@ -63,6 +63,9 @@ public final class ElementsMixinSwitches {
 		put("MobJumpMixin", "Temperature: slime and magma cube jump height by temperature ([temperature.mobs]).");
 		put("CreeperKnockbackMixin", "Temperature: creeper explosion knockback by the creeper's temperature ([temperature.mobs]).");
 		put("SkeletonAimMixin", "Temperature: cold skeletons aim worse ([temperature.mobs]).");
+		put("WaterFreezeBlockStateMixin", "Water freezing: ice freezes covered water beside it and thaws ([temperature.freezing]).");
+		put("WaterFreezeChunkMixin", "Water freezing: one column per chunk looked at for covered water ([temperature.freezing]).");
+		put("FrozenOceanPatchMixin", "Water freezing: frozen ocean warm patches freeze slowly ([temperature.freezing]).");
 	}
 
 	private ElementsMixinSwitches() {}
