@@ -234,7 +234,7 @@ top. Clothing and armor also work in cosmetic slots, with a tooltip saying so.
   the Frostbitten and every other 26.4 backport go into the new mod Frostbitten Backport. Reference textures from
   26.4-rc-1: [cold_sweat/mc264_rc1/](cold_sweat/mc264_rc1/).
 - **Ice ball and Freezing** (owner, 2026-12-05): both are backported. "ice ball should be 2 snow + 2 ice in an x
-  pattern, hammer on the cutting board similar to ice to ice cubes" (the cutting board part is asked as FB-1).
+  pattern, hammer on the cutting board similar to ice to ice cubes". The cutting board part: FB-1 below.
 - **Powder snow conversions** (owner, 2026-12-05): backported with leather armor blocking; the temperature-based
   conversions above stay.
 - Compared with the pack on 2026-12-05: Immersive Weathering has icicles, thin ice and snow bricks, Architects Palette
@@ -244,9 +244,10 @@ top. Clothing and armor also work in cosmetic slots, with a tooltip saying so.
 - **26.4 blocks** (owner, 2026-12-05): packed ice bricks and ice crystals are added; "keep all 26.4 decorative blocks
   and make iw/ap versions either an alternate recipe if one is already defined for those and/or a stonecutter recipe
   from the 'vanilla' set". "icicle item from iw for the icicle item in the pack, but 26.4 ships the vanilla texture"
-  (*reading:* the pack has one icicle item, Immersive Weathering's; Frostbitten Backport alone uses the 26.4 texture).
+  (*reading:* the pack has one icicle item, Immersive Weathering's, recolored per FB-8; Frostbitten Backport alone uses
+  the 26.4 texture).
 - **Ice caves** (owner, 2026-12-05): "port biome, disable in pack and move crystals/cold mob spawns in terralith ice
-  caves". Crevasses and snow patches in Terralith's biome: FB-3.
+  caves". Crevasses and snow patches: FB-3 below.
 - **Ice ball hammering** (FB-1, 2026-12-05): hammering an ice ball on the cutting board gives ice cubes (*agent
   default:* 2).
 - Sheets for these: [icicle lengths](cold_sweat/icicle_lengths_26.4.png) (26.4-rc-1 code grows icicles to 4),
@@ -260,8 +261,8 @@ top. Clothing and armor also work in cosmetic slots, with a tooltip saying so.
   ice, otherwise spawn predamaged". Thick spots are stacked thin ice; falling 1 block onto the next layer must damage
   it, and if that cannot be ensured the lower layers generate already damaged (check Immersive Weathering at build).
 - Floor icicles, both mods: [icicle_floor_iw_vs_26.4.png](cold_sweat/icicle_floor_iw_vs_26.4.png).
-- Icicle lengths, both mods: [icicle_lengths_iw_vs_26.4.png](cold_sweat/icicle_lengths_iw_vs_26.4.png). Which hanging
-  icicle the pack uses: FB-5.
+- Icicle lengths, both mods: [icicle_lengths_iw_vs_26.4.png](cold_sweat/icicle_lengths_iw_vs_26.4.png). The pack uses both:
+  FB-5 below.
 - **Icicle facts** (read in the 26.4-rc-1 and Immersive Weathering 1.2.10 classes, 2026-12-05): 26.4 grows a column to
   4, Immersive Weathering's growth code searches to 7; cave generation and stacking by hand are not held to those. 26.4's
   attached base is the first segment of a column whose support is not an icicle (set on placement and by the cave
@@ -269,7 +270,8 @@ top. Clothing and armor also work in cosmetic slots, with a tooltip saying so.
   [Immersive Weathering](cold_sweat/icicle_pairs_iw.png).
 - **Frozen corpse look** (WD-H7, owner, 2026-12-05): "disrobed stray, give me a isometric render of it laying down. also
   show with the frostbitten frost layer. both frostbitten variants will be used laying down"; parts mixed on: Frostbite
-  clothes and frost layer. Preview: [frozen_corpse_lying.png](cold_sweat/frozen_corpse_lying.png). Which become corpses: WD-H8.
+  clothes and frost layer. Preview: [frozen_corpse_lying.png](cold_sweat/frozen_corpse_lying.png). Which become corpses, and the
+  clothes: WD-H8 below.
 - **Frozen corpse looks** (WD-H8, owner, 2026-12-05; replaces the clothes of WD-H7): "disrobed stray, frostbitten with
   and without frost layer. on stray, frost layer should be split between boots and chestplate, and only show when the
   corpse spawns with armor in those slots, and disappears once the corpse is looted and the armor disappears from the
@@ -280,16 +282,16 @@ top. Clothing and armor also work in cosmetic slots, with a tooltip saying so.
 - **Corpses rising, chest frost** (owner, 2026-12-05): "empty frozen corpses rise to a frostbitten or bow-less/clothless
   stray once fully looted and past the despawn timer. frozen corpses w/ stray texture and chestplates on should only
   show the top half of the frost overlay." *Reading:* a stray corpse rises as the stray, a Frostbite corpse as the
-  Frostbitten. Timer: FC-1. Preview: [frozen_corpse_stray_top_frost.png](cold_sweat/frozen_corpse_stray_top_frost.png).
+  Frostbitten. Timer: 1 minute (FC-1). Preview: [frozen_corpse_stray_top_frost.png](cold_sweat/frozen_corpse_stray_top_frost.png).
 - **Player frost overlay** (`temperature #33`, owner, 2026-12-05): "the frost overlay should be applied to players
   after they fall/walk into powedered or snow layers (4 layers for boots, 1.25 for lower chestplate, 1.75 for upper
   chestplate) for ~15 seconds or until their state goes to warm or above which melts in instantly". *Reading:* 1.25 and
-  1.75 are blocks of snow reached; "melts in instantly" is melts instantly. With or without armor: FC-2. Preview:
+  1.75 are blocks of snow reached; "melts in instantly" is melts instantly. With or without armor (FC-2). The depths are replaced below. Preview:
   [player_snow_frost_stages.png](cold_sweat/player_snow_frost_stages.png).
 - **Both icicles** (FB-5, `temperature #31`, owner, 2026-12-05): "1 palette will be chosen, both will generate and place
   from the same icicle item. both show as 'icicle' in wthit at stage 1-2, but after that the 26.4 shows 'thin icicle' and
   the iw shows 'thick icicle'. coords dont determine which one starts, its random on worldgen and placing and breaking a
-  stage 1 will cycle the types randomly". *Reading:* stage is column length. Palette: FB-6. Recolored previews (textures
+  stage 1 will cycle the types randomly". *Reading:* stage is column length. Palette: the 26.4 one (FB-6). Recolored previews (textures
   in [cold_sweat/icicle_swap/](cold_sweat/icicle_swap/)):
   [thin in thick palette](cold_sweat/icicle_pairs_26.4_in_iw_palette.png),
   [thick in thin palette](cold_sweat/icicle_pairs_iw_in_26.4_palette.png).
@@ -299,8 +301,8 @@ top. Clothing and armor also work in cosmetic slots, with a tooltip saying so.
   this effect." *Reading:* it shows with or without armor, flush on whichever surface is there.
 - **Icicle palette and base** (FB-6, owner, 2026-12-05): "26.4 palette, the icicle base only shows after an icicle
   reaches lv 4, on a random amount of thin and thick icicles". *Reading:* length 4 and up, thin and thick alike; the
-  share that gets it is FB-7. Sheet: [icicle_chosen_palette.png](cold_sweat/icicle_chosen_palette.png). Shared item
-  icon in that palette, awaiting a yes: [icicle_item_preview.png](cold_sweat/icicle_item_preview.png) (FB-8).
+  share that gets it: FB-7 below. Sheet: [icicle_chosen_palette.png](cold_sweat/icicle_chosen_palette.png). Shared item
+  icon in that palette, [icicle_item_preview.png](cold_sweat/icicle_item_preview.png) (accepted, FB-8).
 - Player frost with arms out: [player_snow_frost_arms_out.png](cold_sweat/player_snow_frost_arms_out.png).
 - **Base share** (FB-7, owner, 2026-12-05): "2/3 thin, 1/3 thick". *Reading:* of columns of length 4 or more, 2/3 of
   thin and 1/3 of thick ones get the base.
@@ -684,8 +686,8 @@ depth         0  1  2  2  4  4  4  6  6  8  8  8  12 12 8  8  6  6  4  4  2  2  
 - Drifts may overlap ruins only; never villages or other structure bounds (WD-H2).
 - Logs and leaves stay; small plants inside a patch become snow-holding cells (WD-H3).
 - No deep traps within 128 blocks of the world spawn; no passive mobs generated inside a deep trap (WD-H4).
-- Frozen corpse (`biomes #21`): a motionless body with cold equipment loot at the bottom of 1 in 10 deep traps. Its
-  texture is a mix of the Frostbitten and an ice skeleton; sources ruled under WD-H7 (2.8); looks ruled under WD-H8 (2.8).
+- Frozen corpse (`biomes #21`): a motionless body with cold equipment loot at the bottom of 1 in 10 deep traps. It looks
+  like a disrobed stray or a Frostbite with or without its frost layer (WD-H8 and the corpse rulings in 2.8).
 - Debug config option, off by default: worldgen places glass in place of every full 8-layer snow cell, so shapes can be seen from outside (dev viewing, for the size and rarity evaluation).
 
 To check at build: Serene Seasons melt on deep drifts, Snow! Real Magic snow gravity and plant-holding cells, and the existing Immersive Weathering permafrost and cryosol melt rules.
