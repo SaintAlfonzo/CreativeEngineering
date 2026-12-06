@@ -1,0 +1,34 @@
+// SPDX-License-Identifier: GPL-3.0-only
+// frostbittenBackport: Frostbitten Backport (mod id frostbittenbackport), the home of every Minecraft 26.4 backport
+// (feature_writeup/plan_cold_sweat.md 2.8, row creative-split #2). Shared Forge setup comes from
+// build-logic/src/main/groovy/ce.forge-mod.gradle (+ ce.forge-mod-refmap: mixins use Mojang names).
+// Its server script tree is authored in the pack folder so /reload picks it up without a rebuild, and copied into the
+// jar at the same resource path:
+//   kubejs/data/frostbittenbackport/kubejs/ -> data/frostbittenbackport/kubejs/ (ice ball recipes, through global.NCH)
+// Build: ./gradlew :frostbittenBackport:build --offline   Install: ./gradlew :frostbittenBackport:installToMods
+plugins {
+	id 'ce.forge-mod-refmap'
+}
+
+def scriptTrees = ['data/frostbittenbackport/kubejs']
+
+tasks.named('processResources', ProcessResources).configure {
+	scriptTrees.each { tree ->
+		from(rootProject.file("kubejs/${tree}")) {
+			into tree
+			exclude '**/*.md'
+		}
+	}
+}
+
+// The scripts in the jar run only through KubeJS; a missing tree means the pack-folder path moved.
+tasks.named('jar', Jar).configure {
+	doLast {
+		def entries = new java.util.zip.ZipFile(archiveFile.get().asFile).withCloseable { z -> z.entries().collect { it.name } }
+		scriptTrees.collect { it + '/' }.each { dir ->
+			if (!entries.any { it.startsWith(dir) && it.endsWith('.js') }) {
+				throw new GradleException("frostbittenbackport jar has no scripts under ${dir}")
+			}
+		}
+	}
+}

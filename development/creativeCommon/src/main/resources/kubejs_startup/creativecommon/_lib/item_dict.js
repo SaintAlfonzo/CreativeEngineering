@@ -15261,6 +15261,12 @@ i.nethersdelight_hoglin_hide     = 'nethersdelight:hoglin_hide';
 i.t_furs_goat                    = '#forge:furs/goat';
 i.t_leather_hoglin               = '#forge:leather/hoglin';
 
+// ############################## Frostbitten Backport (plan_cold_sweat.md 2.8, rows temperature #20, #29) ##############################
+// Minecraft 26.4 backports. The sharp icicle is the Frostbitten's weapon, not the pack's icicle (i.icicle, Immersive Weathering).
+i.ice_ball                       = 'frostbittenbackport:ice_ball';
+i.sharp_icicle                   = 'frostbittenbackport:sharp_icicle';
+i.frostbitten_spawn_egg          = 'frostbittenbackport:frostbitten_spawn_egg';
+
 // ############################## Validation ##############################
 
 StartupEvents.postInit(() => {

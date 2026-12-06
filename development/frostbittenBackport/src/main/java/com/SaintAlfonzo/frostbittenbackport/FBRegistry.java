@@ -1,0 +1,115 @@
+// SPDX-License-Identifier: GPL-3.0-only
+package com.SaintAlfonzo.frostbittenbackport;
+
+import com.SaintAlfonzo.frostbittenbackport.effect.FreezingEffect;
+import com.SaintAlfonzo.frostbittenbackport.entity.Frostbitten;
+import com.SaintAlfonzo.frostbittenbackport.entity.IceBall;
+import com.SaintAlfonzo.frostbittenbackport.item.IceBallItem;
+import com.SaintAlfonzo.frostbittenbackport.item.SharpIcicleItem;
+import net.minecraft.core.particles.ParticleType;
+import net.minecraft.core.particles.SimpleParticleType;
+import net.minecraft.resources.ResourceLocation;
+import net.minecraft.sounds.SoundEvent;
+import net.minecraft.world.effect.MobEffect;
+import net.minecraft.world.effect.MobEffectCategory;
+import net.minecraft.world.effect.MobEffectInstance;
+import net.minecraft.world.entity.EntityType;
+import net.minecraft.world.entity.MobCategory;
+import net.minecraft.world.entity.SpawnPlacements;
+import net.minecraft.world.entity.monster.Monster;
+import net.minecraft.world.item.CreativeModeTab;
+import net.minecraft.world.item.Item;
+import net.minecraft.world.item.alchemy.Potion;
+import net.minecraft.world.level.levelgen.Heightmap;
+import net.minecraftforge.common.ForgeSpawnEggItem;
+import net.minecraftforge.event.entity.EntityAttributeCreationEvent;
+import net.minecraftforge.event.entity.SpawnPlacementRegisterEvent;
+import net.minecraftforge.eventbus.api.IEventBus;
+import net.minecraftforge.registries.DeferredRegister;
+import net.minecraftforge.registries.ForgeRegistries;
+import net.minecraftforge.registries.RegistryObject;
+
+/** Everything Frostbitten Backport registers. Ids follow 26.4 with Frostbite renamed Frostbitten. */
+public final class FBRegistry {
+	private FBRegistry() {}
+
+	private static final String ID = FrostbittenBackport.MOD_ID;
+
+	public static final DeferredRegister<EntityType<?>> ENTITY_TYPES = DeferredRegister.create(ForgeRegistries.ENTITY_TYPES, ID);
+	public static final DeferredRegister<Item> ITEMS = DeferredRegister.create(ForgeRegistries.ITEMS, ID);
+	public static final DeferredRegister<MobEffect> EFFECTS = DeferredRegister.create(ForgeRegistries.MOB_EFFECTS, ID);
+	public static final DeferredRegister<Potion> POTIONS = DeferredRegister.create(ForgeRegistries.POTIONS, ID);
+	public static final DeferredRegister<SoundEvent> SOUNDS = DeferredRegister.create(ForgeRegistries.SOUND_EVENTS, ID);
+	public static final DeferredRegister<ParticleType<?>> PARTICLES = DeferredRegister.create(ForgeRegistries.PARTICLE_TYPES, ID);
+
+	// ---------------------------------------------------------------------------------------------------- entities
+
+	/** The id Creative Elements' cold zombie conversion looks up ({@code [temperature.mobs] frostbittenId}). */
+	public static final RegistryObject<EntityType<Frostbitten>> FROSTBITTEN = ENTITY_TYPES.register("frostbitten",
+			() -> EntityType.Builder.<Frostbitten>of(Frostbitten::new, MobCategory.MONSTER)
+					.sized(0.6F, 1.95F).clientTrackingRange(8).build(ID + ":frostbitten"));
+	public static final RegistryObject<EntityType<IceBall>> ICE_BALL_ENTITY = ENTITY_TYPES.register("ice_ball",
+			() -> EntityType.Builder.<IceBall>of(IceBall::new, MobCategory.MISC)
+					.sized(0.25F, 0.25F).clientTrackingRange(4).updateInterval(10).build(ID + ":ice_ball"));
+
+	// ---------------------------------------------------------------------------------------------------- items
+
+	public static final RegistryObject<Item> ICE_BALL = ITEMS.register("ice_ball",
+			() -> new IceBallItem(new Item.Properties().stacksTo(FrostbittenRules.ICE_BALL_STACK).tab(CreativeModeTab.TAB_MISC)));
+	public static final RegistryObject<Item> SHARP_ICICLE = ITEMS.register("sharp_icicle",
+			() -> new SharpIcicleItem(new Item.Properties().durability(FrostbittenRules.ICICLE_DURABILITY).tab(CreativeModeTab.TAB_COMBAT)));
+	/** White on white: the 26.4 egg texture is drawn untinted. */
+	public static final RegistryObject<Item> FROSTBITTEN_SPAWN_EGG = ITEMS.register("frostbitten_spawn_egg",
+			() -> new ForgeSpawnEggItem(FROSTBITTEN, 0xFFFFFF, 0xFFFFFF, new Item.Properties().tab(CreativeModeTab.TAB_MISC)));
+
+	// ---------------------------------------------------------------------------------------------------- effect, potions
+
+	public static final RegistryObject<MobEffect> FREEZING = EFFECTS.register("freezing",
+			() -> new FreezingEffect(MobEffectCategory.HARMFUL, 0x9EEEEE));
+	/** Both are named "freezing" so the potion, splash, lingering and arrow names share one lang key each. */
+	public static final RegistryObject<Potion> FREEZING_POTION = POTIONS.register("freezing",
+			() -> new Potion("freezing", new MobEffectInstance(FREEZING.get(), FrostbittenRules.POTION_TICKS)));
+	public static final RegistryObject<Potion> LONG_FREEZING_POTION = POTIONS.register("long_freezing",
+			() -> new Potion("freezing", new MobEffectInstance(FREEZING.get(), FrostbittenRules.LONG_POTION_TICKS)));
+
+	public static final RegistryObject<SimpleParticleType> FREEZING_PARTICLE = PARTICLES.register("freezing",
+			() -> new SimpleParticleType(false));
+
+	// ---------------------------------------------------------------------------------------------------- sounds
+
+	public static final RegistryObject<SoundEvent> FROSTBITTEN_AMBIENT = sound("entity.frostbitten.ambient");
+	public static final RegistryObject<SoundEvent> FROSTBITTEN_HURT = sound("entity.frostbitten.hurt");
+	public static final RegistryObject<SoundEvent> FROSTBITTEN_DEATH = sound("entity.frostbitten.death");
+	public static final RegistryObject<SoundEvent> FROSTBITTEN_STEP = sound("entity.frostbitten.step");
+	public static final RegistryObject<SoundEvent> FROSTBITTEN_THROW = sound("entity.frostbitten.throw");
+	public static final RegistryObject<SoundEvent> FROSTBITTEN_TO_ZOMBIE = sound("entity.frostbitten.converted_to_zombie");
+	public static final RegistryObject<SoundEvent> ZOMBIE_TO_FROSTBITTEN = sound("entity.zombie.converted_to_frostbitten");
+	public static final RegistryObject<SoundEvent> DROWNED_TO_ZOMBIE = sound("entity.drowned.converted_to_zombie");
+	public static final RegistryObject<SoundEvent> ICE_BALL_THROW = sound("entity.ice_ball.throw");
+	public static final RegistryObject<SoundEvent> ICE_BALL_BREAK = sound("entity.ice_ball.break");
+	public static final RegistryObject<SoundEvent> FREEZING_APPLIED = sound("event.mob_effect.freezing");
+
+	private static RegistryObject<SoundEvent> sound(String name) {
+		return SOUNDS.register(name, () -> new SoundEvent(new ResourceLocation(ID, name)));
+	}
+
+	static void register(IEventBus bus) {
+		ENTITY_TYPES.register(bus);
+		ITEMS.register(bus);
+		EFFECTS.register(bus);
+		POTIONS.register(bus);
+		SOUNDS.register(bus);
+		PARTICLES.register(bus);
+		bus.addListener(FBRegistry::attributes);
+		bus.addListener(FBRegistry::spawnPlacements);
+	}
+
+	private static void attributes(EntityAttributeCreationEvent e) {
+		e.put(FROSTBITTEN.get(), Frostbitten.createAttributes().build());
+	}
+
+	private static void spawnPlacements(SpawnPlacementRegisterEvent e) {
+		e.register(FROSTBITTEN.get(), SpawnPlacements.Type.ON_GROUND, Heightmap.Types.MOTION_BLOCKING_NO_LEAVES,
+				Monster::checkMonsterSpawnRules, SpawnPlacementRegisterEvent.Operation.REPLACE);
+	}
+}

@@ -118,6 +118,7 @@ same pass as the renames.
 | `EP-` | [enchant_power.md](../enchant_power.md) |  |  |  |
 | `EX-` | [exposure.md](../exposure.md) |  |  |  |
 | `EXD-` | [extra_delight.md](../extra_delight.md) |  |  |  |
+| `FBB-` | [frostbitten_backport.md](../frostbitten_backport.md) |  |  | new 2026-12-06, Frostbitten Backport (26.4 backports, plan_cold_sweat.md 2.8) |
 | `FDI-` | [food_dictionary.md](../food_dictionary.md) | SQ-FDI (7) |  | not in the README index yet |
 | `FF-` | [food_families.md](../food_families.md) | CQ-FF (1), SQ-FF (3) |  |  |
 | `FFH-` | [food_families.md](../food_families.md) | SQ-FFH (3) |  | not in the README index yet |
