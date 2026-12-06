@@ -182,7 +182,7 @@ Result dirs `perf/runs/r1203c/s33_res` to `s37_res` (7 rows). Judged by the scra
 | SQ-MG-18 | PASS | 31 checks passed (gorillas under jungle leaves) |
 | SQ-WCD-04 | PASS | `block_census.py` of the radius-400 world: `farmersdelight:wild_cabbages` 2 in 1 chunk (chunk 124 103, y 146) |
 | SQ-EFB-02 (air) | PASS | 10 checks passed; `over6 0` on every piece kind with `--level` |
-| SQ-EFB-03 (air, mounds) | OWNER | all checks pass (`over6 0`, `gone`: 0 contradictions, mound-cancelled starts have no probe line); the side look at two kept mound starts is a client look |
+| SQ-EFB-03 (air, mounds) | OWNER | all checks pass (`over6 0`, `gone`: 0 contradictions, mound-canceled starts have no probe line); the side look at two kept mound starts is a client look |
 | SQ-EFB-04 (air, earthless pieces) | INCONCLUSIVE | was CRASH: the server hung at 18:08 (finding 5: chunk store `ConcurrentModificationException`, Chunky stalled) and the orchestrator killed it; no product verdict; rerun is in r1204b |
 
 Counts (7 rows): PASS 4, HARNESS 1, OWNER 1, INCONCLUSIVE 1; FAIL 0, BATCH-FAULT 0. No batch fix this pass, `rerun_c.txt` not created.
@@ -311,7 +311,7 @@ Result dirs `perf/runs/r1203d/s00_res` to `s17_res` (58 rows; SQ-WG30-A03 of ste
 | SQ-VH-06c | FAIL | flesh outside the Heap: crimson_forest flesh 257, porous 4; warped_forest flesh 3168, porous 67 (interior flesh 339); nether_wastes, soul_sand_valley, basalt_deltas flesh 0, quartz and gold ore above 0 |
 | SQ-FTH-34b | PASS | 5 checks passed |
 | SQ-GFB-02 | FAIL | falling_block 96 (61 sand, 35 gravel) against near 0; gravel 35 against under 21; same as r1203 |
-| SQ-WG30-A01 | BATCH-FAULT | `village` regex also matched mod houses `villager_fish_shop` and `oldvillagerstatue` (limit 24, cancelled); the 26 village-type lines are all kept, 0 cancelled; regex narrowed (`WG30.qb`), lint clean |
+| SQ-WG30-A01 | BATCH-FAULT | `village` regex also matched mod houses `villager_fish_shop` and `oldvillagerstatue` (limit 24, canceled); the 26 village-type lines are all kept, 0 canceled; regex narrowed (`WG30.qb`), lint clean |
 
 Counts (58 rows): PASS 36, FAIL 13, BATCH-FAULT 9.
 
@@ -430,7 +430,7 @@ Result dirs `perf/runs/r1204e2/s00_res`, `s02_res`, `s03_res` and `perf/runs/r12
 
 Counts (10 rows): PASS 5 (SQ-WO-14, SQ-WO-02, SQ-WO-08, SQ-WG30-A03, SQ-WGE-09), FAIL 2 (SQ-WO-09, SQ-EFB-21), BATCH-FAULT 3 (SQ-EFB-16, SQ-WGE-11, SQ-WGE-14).
 
-BF-FIX SQ-WGE-14: count and forceload box 16 -> 32 blocks around each locate point, sleep 10 -> 20 (`WGE.qb`); lint clean; rerun queued (`perf/runs/r1204/rerun_h.txt`, which now holds only this row). Product note: the waystone piece lies 14 to 21 blocks from the meta index piece, while `4 to 12 blocks from its center` in the row's pass line is not met on four of four (a client look decides what counts as the centre).
+BF-FIX SQ-WGE-14: count and forceload box 16 -> 32 blocks around each locate point, sleep 10 -> 20 (`WGE.qb`); lint clean; rerun queued (`perf/runs/r1204/rerun_h.txt`, which now holds only this row). Product note: the waystone piece lies 14 to 21 blocks from the meta index piece, while `4 to 12 blocks from its center` in the row's pass line is not met on four of four (a client look decides what counts as the center).
 
 ### r1203e (food drive, 21 rows, 2026-12-04 judged)
 

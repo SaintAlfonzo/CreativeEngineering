@@ -620,3 +620,7 @@ Lines moved out of code comments (2026-11-22, plan_rules_fixes.md section 17):
 - 2026-11-21: palette_swap() as of 2026-11-21, frozen for the parity check (tools/test_palette_swap.sh)
 
 Scratch run r1126q (2026-11-26, [scratch_run_2026-11-26.md](testing/scratch_run_2026-11-26.md) 7.2): SQ-NCH-02 PASS; SQ-TL-09 BATCH-FAULT (not judged: scratch server lacked tools/generators.json, copy step added, rerun queued); SQ-TL-10 BATCH-FAULT (not judged: summary logged at boot, now bootexpect, rerun queued; 2 flagged tags to check: any_bricks, no_world_dye empty on purpose).
+
+Lines moved out of code comments (2026-12-05, plan_rules_fixes.md section 17):
+
+- 2026-12-01: the row library since 2026-12-01 (tools/scratch_query/qrows.py)

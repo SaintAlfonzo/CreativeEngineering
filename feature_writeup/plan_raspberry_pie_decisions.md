@@ -8,7 +8,7 @@ a ruling in the plan and leaves this file. When it is empty it stays, with a not
 
 ## Answer first
 
-- **PL-1** (`food-tuning #70` to `#72`): does Raspberry Pie 2.0.0 (XP from new foods, plan section 3) ship in pack 1.3.1? Rec:
+- Decision **PL-1** (`food-tuning #70` to `#72`): does Raspberry Pie 2.0.0 (XP from new foods, plan section 3) ship in pack 1.3.1? Rec:
   its own update after 1.3.1. Alt: in 1.3.1 with the other Raspberry Pie steps. Answer:
 
 ## Raspberry Pie screens (1.3.1)

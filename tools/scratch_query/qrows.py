@@ -97,7 +97,7 @@ import sys
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[2]
-ROWS = Path(os.environ.get('QROWS_DIR', ROOT / 'tools/scratch_query/batches/r1201d/rows'))   # the row library since 2026-12-01
+ROWS = Path(os.environ.get('QROWS_DIR', ROOT / 'tools/scratch_query/batches/r1201d/rows'))   # the row library
 BATCHES = ROOT / 'tools/scratch_query/batches'
 RUNS = ROOT / 'perf/runs'
 
