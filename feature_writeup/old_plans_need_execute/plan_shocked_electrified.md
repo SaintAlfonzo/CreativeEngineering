@@ -130,9 +130,10 @@ Each phase gets its feature writeup, test list, queue rows and changelog bullets
 
 ## 4. Open items still waiting on the owner
 
-Art picks for S4 to S6 were made and built (section 6). Open: the questions in
-[plan_shocked_electrified_decisions.md](../plan_shocked_electrified_decisions.md) (SE-5, SE-13 to SE-23), from the S7
-audit in [energy_advanced.md](../energy_advanced.md) section 9.
+Basic mode: [plan_shocked_electrified_decisions.md](../plan_shocked_electrified_decisions.md) (SE-19, SE-24 to SE-29).
+S7 and every advanced version of these mechanics (R62 to R67, SE-5, SE-13 to SE-18, SE-20 to SE-23) are pinned to the
+advanced mode build (owner, 2026-12-05): [energy_advanced.md](../energy_advanced.md) section 6 step A10 and
+[plan_energy_advanced_decisions.md](../plan_energy_advanced_decisions.md).
 
 ## 5. TODO rows
 
@@ -162,3 +163,5 @@ S1 `effects #29`, S2 `effects #30`, S2b `effects #31`, S3 `electrified-blocks #1
 - 2026-12-05: SE-4 answered from the covering preview sheet (R68).
 - 2026-12-05: S7 audits done (R58 real voltage bands, R63 ground path by block) with a realism review of Power Grid and of
   rulings R37, R38, R46, R48, R54, R64: energy_advanced.md section 9; questions SE-13 to SE-23. Section 4 refreshed.
+- 2026-12-05: owner: advanced versions pinned to the advanced mode build; S7 leaves this plan. Review of the built code
+  added SE-24 to SE-29.

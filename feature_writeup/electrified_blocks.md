@@ -3,7 +3,8 @@
 
 Test prefix **ELB-**. Work and status: TODO `effects #29` to `#31`, `electrified-blocks #1` to `#7`. Owner rulings (R
 numbers): [plan_shocked_electrified.md](old_plans_need_execute/plan_shocked_electrified.md). Open questions:
-[plan_shocked_electrified_decisions.md](plan_shocked_electrified_decisions.md). Player page:
+[plan_shocked_electrified_decisions.md](plan_shocked_electrified_decisions.md) (advanced mode:
+[plan_energy_advanced_decisions.md](plan_energy_advanced_decisions.md)). Player page:
 [shock_faraday.md](shock_faraday.md).
 
 ## 1. Where things are
@@ -26,7 +27,7 @@ Create Crafts & Additions' own effect is remapped to Creative Common's, so the T
 - The connector blocks stay in the world; embedding is logical, without a merged model.
 - Power is read at the end of the level tick. Immersive Engineering moves energy at the start of it, so its sources have
   refilled by then, as they have for its live wires.
-- A pylon looks for rows on its open faces once a second. A row that ends at a pylon is not hammered.
+- A pylon looks for rows on its open faces every 2 seconds. A row that ends at a pylon is not hammered.
 - One full block between two connectors stays Immersive Engineering's Feedthrough.
 
 `tools/test_shocked.sh` and `tools/test_electrified.sh` check the rules without the game.

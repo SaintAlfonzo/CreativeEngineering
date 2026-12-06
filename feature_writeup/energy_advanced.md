@@ -94,6 +94,7 @@ smaller. Mapping by power would make PG machines absurdly expensive to feed from
 | A7 | Circuit integration with PneumaticCraft, IE, ProjectRed and Control Engineering (after basic integration; D5) |
 | A8 | Balance pass (power_grid.md H10) with the tier mapping of section 3 |
 | A9 | World upgrade / downgrade tool and mode flag (section 5) |
+| A10 | Advanced shock and electrified mechanics (section 9, rulings R62 to R67; pinned here from plan_shocked_electrified.md, owner, 2026-12-05) |
 
 ## 7. Tests
 
@@ -173,7 +174,8 @@ the port, H5) becomes the default.
 Research for TODO `electrified-blocks #5` ([plan_shocked_electrified.md](old_plans_need_execute/plan_shocked_electrified.md)
 S7): the audits asked by R58 (real-world LV, MV, HV) and R63 (which blocks insulate or conduct, by voltage), and a
 realism review of the rest of the shock and Power Grid physics. **Nothing here is ruled:** every proposal is a question in
-[plan_shocked_electrified_decisions.md](plan_shocked_electrified_decisions.md) (SE-5, SE-13 to SE-23).
+[plan_energy_advanced_decisions.md](plan_energy_advanced_decisions.md) (SE-5, SE-13 to SE-18, SE-20 to SE-23); SE-19,
+which concerns the basic rows too, is in [plan_shocked_electrified_decisions.md](plan_shocked_electrified_decisions.md).
 
 Sources: IEC 60479-1 (body impedance Table 1, current zones Figure 20), IEC 60038 and IEC 61140 (voltage bands), IEC
 60364-4-41 (insulating floors), IEEE 80 (foot resistance, touch and step), ASTM D120 / IEC 60903 (rubber glove classes);
@@ -361,7 +363,7 @@ per tick from 9.2 (SE-13).
 ## 10. History
 
 - 2026-12-05: section 9, the S7 shock physics audit (R58, R63) and a realism review of Power Grid; questions SE-13 to
-  SE-23 in plan_shocked_electrified_decisions.md.
+  SE-23; the advanced ones pinned to the advanced mode build (plan_energy_advanced_decisions.md).
 - 2026-11-16: owner ruling: the mode is a world creation value, not changeable in play; admins can force a switch
   with the destructive clean-up (sections 0 intro and 5). Recorded from plan_process_overhaul.md Phase 3 (D15).
 - 2026-11-13: section 8 (P11 evaluation scaffolding): keep / drop / merge table with our facts, H7 method on the bare
