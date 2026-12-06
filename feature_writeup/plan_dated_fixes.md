@@ -340,12 +340,12 @@ Owner (2026-11-17):
 
 From [plan_bugfix_r1118.md](old_plans_need_execute/plan_bugfix_r1118.md).
 
-- **BR-1**: F8 rose gold block in the gold block tag -> "add the rose gold block, ensure logically gold only recipes
+- Ruling **BR-1**: F8 rose gold block in the gold block tag -> "add the rose gold block, ensure logically gold only recipes
   still only gold, but gold as material can use both" (2026-11-18)
-- **BR-2**: F4 91 failed compat recipes for absent mods -> "leave for now, mark as a later log noise cleanup task": row
+- Ruling **BR-2**: F4 91 failed compat recipes for absent mods -> "leave for now, mark as a later log noise cleanup task": row
   `performance-and-server #1` (2026-11-18)
-- **BR-3**: B2 approach: `global.has.datapack(ns)` from the resource manager -> agent default, unconfirmed (2026-11-18)
-- **BR-4**: B5 removing the transitional zucchini quiche item -> "keep zucchini quiche": not removed (2026-11-18)
+- Ruling **BR-3**: B2 approach: `global.has.datapack(ns)` from the resource manager -> agent default, unconfirmed (2026-11-18)
+- Ruling **BR-4**: B5 removing the transitional zucchini quiche item -> "keep zucchini quiche": not removed (2026-11-18)
 
 ### 4.9 2026-11-19: owner notes
 
