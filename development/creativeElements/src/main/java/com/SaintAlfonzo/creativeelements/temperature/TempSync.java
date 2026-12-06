@@ -1,0 +1,114 @@
+// SPDX-License-Identifier: GPL-3.0-only
+package com.SaintAlfonzo.creativeelements.temperature;
+
+import java.util.Optional;
+import java.util.function.Supplier;
+
+import com.SaintAlfonzo.creativeelements.CreativeElements;
+
+import net.minecraft.network.FriendlyByteBuf;
+import net.minecraft.resources.ResourceLocation;
+import net.minecraft.server.level.ServerPlayer;
+import net.minecraft.world.entity.Entity;
+import net.minecraftforge.network.NetworkDirection;
+import net.minecraftforge.network.NetworkEvent;
+import net.minecraftforge.network.NetworkRegistry;
+import net.minecraftforge.network.PacketDistributor;
+import net.minecraftforge.network.simple.SimpleChannel;
+
+/**
+ * Server to client temperature sync (plan_cold_sweat.md 2.6; rows temperature #7, #33), channel
+ * {@code creativeelements:temperature}. Message 1: the player's own body and surroundings, their levels, drift speed,
+ * grace left and Thermometer flag, once a second while it changes (the HUD icon and the inventory hover). Message 2:
+ * one player's frost overlay stage, to that player and everyone tracking them. Body temperature itself stays server
+ * side. A side without the channel is accepted (no HUD, no frost overlay).
+ */
+public final class TempSync {
+
+	private TempSync() {}
+
+	private static final String PROTOCOL = "1";
+
+	public static final SimpleChannel CHANNEL = NetworkRegistry.newSimpleChannel(
+			new ResourceLocation(CreativeElements.MOD_ID, "temperature"),
+			() -> PROTOCOL, NetworkRegistry.acceptMissingOr(PROTOCOL), NetworkRegistry.acceptMissingOr(PROTOCOL));
+
+	public static void register() {
+		CHANNEL.registerMessage(1, State.class, State::encode, State::decode, State::handle,
+				Optional.of(NetworkDirection.PLAY_TO_CLIENT));
+		CHANNEL.registerMessage(2, Frost.class, Frost::encode, Frost::decode, Frost::handle,
+				Optional.of(NetworkDirection.PLAY_TO_CLIENT));
+	}
+
+	public record State(float body, float world, byte bodyLevel, byte worldLevel, float factor, int grace, boolean thermometer) {
+		void encode(FriendlyByteBuf buf) {
+			buf.writeFloat(body);
+			buf.writeFloat(world);
+			buf.writeByte(bodyLevel);
+			buf.writeByte(worldLevel);
+			buf.writeFloat(factor);
+			buf.writeVarInt(grace);
+			buf.writeBoolean(thermometer);
+		}
+
+		static State decode(FriendlyByteBuf buf) {
+			return new State(buf.readFloat(), buf.readFloat(), buf.readByte(), buf.readByte(), buf.readFloat(),
+					buf.readVarInt(), buf.readBoolean());
+		}
+
+		void handle(Supplier<NetworkEvent.Context> ctx) {
+			NetworkEvent.Context c = ctx.get();
+			c.enqueueWork(() -> {
+				int n = TempScale.Level.values().length;
+				TempClientState.body = body;
+				TempClientState.world = world;
+				TempClientState.bodyLevel = Math.floorMod(bodyLevel, n);
+				TempClientState.worldLevel = Math.floorMod(worldLevel, n);
+				TempClientState.factor = factor;
+				TempClientState.graceTicks = grace;
+				TempClientState.thermometer = thermometer;
+				TempClientState.known = true;
+			});
+			c.setPacketHandled(true);
+		}
+
+		/** Worth sending: a level, the Thermometer flag or the grace minute changed, or a value moved 0.5 or more. */
+		boolean differs(State o) {
+			return o == null || o.bodyLevel != bodyLevel || o.worldLevel != worldLevel || o.thermometer != thermometer
+					|| Math.abs(o.body - body) >= 0.5f || Math.abs(o.world - world) >= 0.5f
+					|| Math.abs(o.factor - factor) >= 0.01f || o.grace / 1200 != grace / 1200;
+		}
+	}
+
+	public record Frost(int entityId, byte stage) {
+		void encode(FriendlyByteBuf buf) {
+			buf.writeVarInt(entityId);
+			buf.writeByte(stage);
+		}
+
+		static Frost decode(FriendlyByteBuf buf) {
+			return new Frost(buf.readVarInt(), buf.readByte());
+		}
+
+		void handle(Supplier<NetworkEvent.Context> ctx) {
+			NetworkEvent.Context c = ctx.get();
+			c.enqueueWork(() -> {
+				if (stage <= 0) TempClientState.FROST.remove(entityId);
+				else TempClientState.FROST.put(entityId, (int) stage);
+			});
+			c.setPacketHandled(true);
+		}
+	}
+
+	static void sendState(ServerPlayer player, State state) {
+		CHANNEL.send(PacketDistributor.PLAYER.with(() -> player), state);
+	}
+
+	static void sendFrost(Entity entity, int stage) {
+		CHANNEL.send(PacketDistributor.TRACKING_ENTITY_AND_SELF.with(() -> entity), new Frost(entity.getId(), (byte) stage));
+	}
+
+	static void sendFrostTo(ServerPlayer to, Entity entity, int stage) {
+		CHANNEL.send(PacketDistributor.PLAYER.with(() -> to), new Frost(entity.getId(), (byte) stage));
+	}
+}

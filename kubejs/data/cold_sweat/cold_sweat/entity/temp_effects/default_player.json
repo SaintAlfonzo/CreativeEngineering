@@ -1,0 +1,25 @@
+{
+  "entity": {
+    "entities": [
+      "minecraft:player"
+    ]
+  },
+  "effects": [
+    {
+      "effect": "cold_sweat:freeze_shiver",
+      "range": { "min": -40, "max": -100 }
+    },
+    {
+      "effect": "cold_sweat:freeze_overlay",
+      "range": { "min": -70, "max": -100 }
+    },
+    {
+      "effect": "cold_sweat:heat_sway",
+      "range": { "min": 40, "max": 100 }
+    },
+    {
+      "effect": "cold_sweat:heat_blur",
+      "range": { "min": 70, "max": 100 }
+    }
+  ]
+}

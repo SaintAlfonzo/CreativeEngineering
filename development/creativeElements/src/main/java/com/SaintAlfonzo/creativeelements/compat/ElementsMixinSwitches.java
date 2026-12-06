@@ -56,6 +56,8 @@ public final class ElementsMixinSwitches {
 		put("EndFireMixin", "No ordinary fire in the End ([melting] endNoFire).");
 		put("ChunkGeneratorSurfaceMixin", "Temperature: each new chunk saves its surface height before features "
 				+ "generate (off: worked out on first use, trees and builds included).");
+		put("NoSprintMixin", "Temperature: no sprinting at freezing and burning body temperature.");
+		put("FrozenHeartsMixin", "Temperature: frozen hearts at freezing body temperature (client).");
 	}
 
 	private ElementsMixinSwitches() {}

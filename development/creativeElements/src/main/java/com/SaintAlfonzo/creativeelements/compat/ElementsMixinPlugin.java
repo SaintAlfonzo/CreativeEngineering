@@ -90,7 +90,9 @@ public class ElementsMixinPlugin extends GatedMixinPlugin {
 			Map.entry("BotaniaChakramPassMixin", List.of("botania")),
 			// Camouflage order on Framed Blocks and Copycats+ (surface/LastInserted*)
 			Map.entry("FramedDoubleCamoOrderMixin", List.of("framedblocks")),
-			Map.entry("CopycatMaterialOrderMixin", List.of("copycats")));
+			Map.entry("CopycatMaterialOrderMixin", List.of("copycats")),
+			// temperature phase 3: Cold Sweat's visual effects read the pack's body temperature (ColdSweatVisuals)
+			Map.entry("ColdSweatTempEffectMixin", List.of("cold_sweat")));
 
 	/**
 	 * Tested version range of every gated mod (the same rows as Creative Compat's, publish_readiness.md PR-CP-05): outside

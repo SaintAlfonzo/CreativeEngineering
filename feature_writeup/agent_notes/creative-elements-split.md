@@ -57,3 +57,12 @@ Written 2026-12-06 at the split. Row status lives in `todo.csv`; this note keeps
   must never read a biome temperature itself. Surface heights live in a field on ChunkAccess (three `*Surface*`
   mixins) and in chunk NBT, not in a capability (ProtoChunks have none). `/ce...` command names are reserved for
   Creative Engineering (id_owner_lint).
+- Temperature phase 3 (2026-12-06): the six level effects (`LevelEffect`, ids `creativeelements:<level>`) are the
+  source of truth for penalties: every handler reads the active effect, not the body value, so it works client side
+  (effects are synced) and with `/effect give`. Their attribute modifiers share UUIDs across levels: take the old level
+  effect off before adding the new one (`TempEffects.setLevel`), or the removal strips the new modifiers. Pure rules in
+  `EffectRules`/`EffectParams` (headless). Cold Sweat's own body temperature is held at 0 and its visual temp effects
+  read the pack's value through `ColdSweatTempEffectMixin` (Cold Sweat's `TempEffect#getTemperature`); which of its
+  effects run is the data override `kubejs/data/cold_sweat/cold_sweat/entity/temp_effects/default_player.json`.
+  `Gui$HeartType` is package-private: `FrozenHeartsMixin` finds FROZEN by enum name. Channel
+  `creativeelements:temperature` (`TempSync`): state to the player, frost stage to trackers.
