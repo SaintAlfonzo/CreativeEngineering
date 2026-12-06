@@ -49,3 +49,33 @@ The tick is now the pack's own (`[snow] ownSnowfall`), with the same cold check.
 - a) Keep the pack's tick and judge it in the end-of-plan scratch run (built).
 - b) Also add a debug line that logs each refused column and why.
 - Recommended: a; add b only if SQ-SRM-13 fails again.
+
+CS-39. **Snow caps on fences, slabs and stairs in a pile (SN-H1).** SN-H1 counts Snow! Real Magic's snow-holding cells
+as part of a pile. Its snowy plant (a snow layer holding a plant) is a pile cell; its snow-topped fences, walls, gates,
+slabs and stairs have no layer count and are solid.
+- a) They are a pile's base, like any solid block (built).
+- b) Count their snow cap as one block of layers under the snow above them.
+- Recommended: a.
+
+CS-40. **Who stands on top of deep snow.** Built readings: cold-adapted mobs (`#minecraft:freeze_immune_entity_types`,
+the `blockrunner #30` audit) stand on top like warm boots and light mobs (SN-11 "snow-adapted mobs immune"; this also
+puts them on the surface when they spawn on deep piles, SN-H12). A fall of more than 2 blocks breaks into the pile for
+everyone, warm boots included, and sinks to 3 blocks under the top.
+- a) As built.
+- b) Cold-adapted mobs sink like other mobs (only immune to frost); warm boots always land on top.
+- Recommended: a.
+
+CS-41. **Which biomes get the frozen natural snow height (12 to 18 layers).** Built: frozen peaks, jagged peaks, snowy
+slopes, ice spikes and Terralith's frozen cliffs, glacial chasm, emerald peaks, scarlet mountains, rocky mountains and
+ice marsh (biome tag `creativecompat:snow_height/frozen`). The other frozen season type biomes get 6 to 10, cold 3 to 6,
+the rest 1 to 3.
+- a) As built.
+- b) Owner's list.
+- Recommended: a; the list is the snow drift plan's mountain group plus ice spikes and ice marsh.
+
+CS-42. **Storm snow melt rate.** Built: from 5 minutes after a storm, each storm column loses one layer every 750 ticks
+(an in-game day over the storm peak of 32) while it is above its natural height, so a full 30-layer excess takes about a
+day and a smaller one less.
+- a) As built.
+- b) Every column takes a whole day, whatever its excess (faster steps for deeper excess).
+- Recommended: a.

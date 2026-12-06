@@ -3,6 +3,7 @@ package com.SaintAlfonzo.creativeelements.mixin;
 
 import com.SaintAlfonzo.creativecompat.compat.HookFaults;
 import com.SaintAlfonzo.creativeelements.compat.SnowRealMagic;
+import com.SaintAlfonzo.creativeelements.compat.StormSnow;
 import com.SaintAlfonzo.creativeelements.melting.Melting;
 import net.minecraft.core.BlockPos;
 import net.minecraft.server.level.ServerLevel;
@@ -23,7 +24,8 @@ import org.spongepowered.asm.mixin.injection.callback.CallbackInfoReturnable;
  *   <li>{@code placeLayersOn} (storm piling, falling snow landing, snow put into a plant by hand): new snow turns the
  *       block's snowy look back on (R19). Onto a layer block that is not snow (a salt layer) it adds nothing: SRM would
  *       grow the salt with snow layers (bug B3). Snow no player placed (falling snow, storm piling) is refused
- *       within {@code [melting] fireRange} of magma ({@code mod-integration #15}, 2026-12-06).</li>
+ *       within {@code [melting] fireRange} of magma ({@code mod-integration #15}); in a storm it stops at
+ *       the storm peak and is recorded as storm snow ({@code compat.StormSnow}, {@code mod-integration #63}).</li>
  *   <li>{@code randomTick} (SRM's replacement of every snow-layer block's random tick): only snow and SRM's snowy
  *       plant pile up in storms; a salt layer keeps its own rules (B3).</li>
  * </ul>
@@ -42,14 +44,40 @@ public abstract class SrmHooksMixin {
 				cir.setReturnValue(false);
 				return;
 			}
-			if ((context == null || context.getPlayer() == null) && Melting.magmaBlocksFreezing(level, pos)) {
+			if (context == null || context.getPlayer() == null) {
 				// snow no player placed (falling snow landing, storm piling): none within fireRange of magma
-				cir.setReturnValue(false);
-				return;
+				if (Melting.magmaBlocksFreezing(level, pos)) {
+					cir.setReturnValue(false);
+					return;
+				}
+				// storms pile to the storm peak and their layers are recorded for the melt after (mod-integration #63)
+				if (!StormSnow.beforePlace(level, pos, fallingEffect)) {
+					StormSnow.afterPlace(level);
+					cir.setReturnValue(false);
+					return;
+				}
+				placing.set(placing.get() + 1);
 			}
 			SnowRealMagic.lookOn(level, pos);
 		} catch (Throwable t) {
 			HookFaults.once("SrmHooksMixin#placeLayersOn", t);
+		}
+	}
+
+	/** Nesting of natural placeLayersOn calls that went through {@link StormSnow#beforePlace} on this thread. */
+	private static final ThreadLocal<Integer> placing = ThreadLocal.withInitial(() -> 0);
+
+	@Inject(method = "placeLayersOn", at = @At("RETURN"), remap = false, require = 0)
+	private static void creativeelements$stormRecord(Level level, BlockPos pos, int layers, boolean fallingEffect,
+													 BlockPlaceContext context, boolean playSound, boolean canConvert,
+													 CallbackInfoReturnable<Boolean> cir) {
+		try {
+			int n = placing.get();
+			if (n <= 0) return;
+			placing.set(n - 1);
+			StormSnow.afterPlace(level);
+		} catch (Throwable t) {
+			HookFaults.once("SrmHooksMixin#stormRecord", t);
 		}
 	}
 

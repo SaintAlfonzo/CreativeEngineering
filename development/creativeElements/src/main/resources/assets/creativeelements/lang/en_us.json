@@ -15,6 +15,7 @@
   "creativecompat.wthit.pass_through.stopped": "stopped",
   "creativecompat.wthit.pass_through.neighbours": "Neighbors: %s of %s",
   "creativecompat.wthit.pass_through.layers": "%s of %s layers",
+  "creativecompat.wthit.pass_through.pile_layers": "%s layers",
   "creativecompat.wthit.pass_through.dense": "Dense neighbors",
   "creativecompat.wthit.pass_through.while_moving": "while moving through",
   "creativecompat.wthit.pass_through.on_soil": "on %s",

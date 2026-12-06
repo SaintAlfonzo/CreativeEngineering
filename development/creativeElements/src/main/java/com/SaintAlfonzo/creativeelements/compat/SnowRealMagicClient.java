@@ -69,6 +69,14 @@ public final class SnowRealMagicClient {
 	}
 
 	/**
+	 * Blocks that never get drip sides under a snow layer (snow blocks, powder snow; {@code mod-integration #60},
+	 * SNOW-D2): {@code #creativecompat:no_snow_drip}, holding {@code #minecraft:snow}.
+	 */
+	public static final net.minecraft.tags.TagKey<net.minecraft.world.level.block.Block> NO_SNOW_DRIP =
+			net.minecraft.tags.BlockTags.create(new net.minecraft.resources.ResourceLocation(
+					com.SaintAlfonzo.creativeelements.CreativeElements.NS, "no_snow_drip"));
+
+	/**
 	 * The drip sides belong on the block under a snow layer at {@code pos}, and one of its four sides can be seen (SRM
 	 * draws the sides unculled, so flat snowfields would otherwise add hidden faces under every layer).
 	 */
@@ -76,7 +84,8 @@ public final class SnowRealMagicClient {
 		BlockPos under = pos.below();
 		BlockState below = world.getBlockState(under);
 		if (below.isAir() || below.getBlock() instanceof net.minecraft.world.level.block.SnowLayerBlock
-				|| below.hasProperty(net.minecraft.world.level.block.state.properties.BlockStateProperties.SNOWY)) {
+				|| below.hasProperty(net.minecraft.world.level.block.state.properties.BlockStateProperties.SNOWY)
+				|| below.is(NO_SNOW_DRIP)) {
 			return false;
 		}
 		for (net.minecraft.core.Direction side : net.minecraft.core.Direction.Plane.HORIZONTAL) {

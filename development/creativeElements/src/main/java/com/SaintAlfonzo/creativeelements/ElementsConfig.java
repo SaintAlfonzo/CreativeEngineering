@@ -524,14 +524,16 @@ public final class ElementsConfig {
 						minLayers = b.comment("Piles with fewer layers than this are ignored (one layer never slows).")
 								.defineInRange("minLayers", d.minLayers(), 1, 16);
 						parent.snowWalkThrough = b.comment(
-								"Snow layers 1 to 7 have no collision for mobs and players (8: snowFullEnterLayers): they walk through at the",
-								"slowdown above. Leather boots and light mobs (snowLightVolume, entity tag",
-								"creativecompat:snow_layer_light) stand on top at the snow surface speed; sneaking sinks in.",
+								"Snow layers have no collision for mobs and players above where a pile holds them: half the pile without",
+								"warm footwear (at most 3 blocks under its top), slowed by depth down to 0.25x at 2 blocks deep. Warm",
+								"footwear, cold-adapted and light mobs (snowLightVolume, entity tag creativecompat:snow_layer_light) stand",
+								"on top at the snow surface speed; sneaking sinks in.",
 								"Off: vanilla snow collision.")
 								.define("snowWalkThrough", true);
 						parent.snowFullBecomesBlock = b.comment(
-								"A snow layer that reaches 8 layers (placed, or found on a random tick) becomes a snow block.")
-								.define("snowFullBecomesBlock", true);
+								"A snow layer that reaches 8 layers (placed, or found on a random tick) becomes a snow block.",
+								"Off by default: 8 layers stay a layer, part of a deep snow pile (plan_cold_sweat.md SN-1).")
+								.define("snowFullBecomesBlock", false);
 						parent.snowFullEnterLayers = b.comment(
 								"A full snow layer (8 layers) is walk-through for a mob or player on the ground inside snow of",
 								"at least this many layers beside it (or already inside it), at snowMaxSlow; anyone else stands",
@@ -954,6 +956,9 @@ public final class ElementsConfig {
 	 */
 	public static final class Snow {
 		public final ForgeConfigSpec.BooleanValue ownSnowfall;
+		public final ForgeConfigSpec.ConfigValue<List<? extends Integer>> naturalWinterOnly, naturalHalfYear,
+				naturalCold, naturalFrozen;
+		public final ForgeConfigSpec.IntValue noiseScale, stormPeak, stormNoise, stormMeltDelaySeconds, stormMeltTicks;
 
 		private Snow(ForgeConfigSpec.Builder b) {
 			b.comment("Snowfall and snow storms (with Snow! Real Magic).").push("snow");
@@ -962,8 +967,31 @@ public final class ElementsConfig {
 					"to the column's natural height, thunder up to the storm peak plus Snow! Real Magic's falling snow",
 					"(only where it is cold enough to snow), never near magma. false: Snow! Real Magic's own tick."
 			).define("ownSnowfall", true);
+			b.comment("Natural snow height (plan_cold_sweat.md 6.2): ordinary snowfall builds a column up to it. Per biome as",
+					"[lowest, highest] layers; inside the range it varies in a smooth noise pattern. Biomes come from",
+					"Creative Calendar's season types; the frozen range is for the biome tag creativecompat:snow_height/frozen.");
+			naturalWinterOnly = intPair(b, "naturalWinterOnly", "Biomes that snow only in winter (temperate).", 1, 3);
+			naturalHalfYear = intPair(b, "naturalHalfYear", "Biomes that snow half the year (cold).", 3, 6);
+			naturalCold = intPair(b, "naturalCold", "Biomes that snow all year (frozen season type).", 6, 10);
+			naturalFrozen = intPair(b, "naturalFrozen", "The extreme ice and snow biomes (cold mountains, ice spikes).", 12, 18);
+			noiseScale = b.comment("Blocks between the noise pattern's points (natural height and storm peak).")
+					.defineInRange("noiseScale", 16, 1, 512);
+			stormPeak = b.comment("Thunder storms pile snow up to this many layers (32 = 4 blocks), varied by stormNoise.")
+					.defineInRange("stormPeak", 32, 1, 128);
+			stormNoise = b.comment("Plus or minus this many layers on stormPeak, in the noise pattern.")
+					.defineInRange("stormNoise", 4, 0, 64);
+			stormMeltDelaySeconds = b.comment("Snow a storm piled above the natural height starts melting this long after the",
+					"storm ends, whatever the temperature (player-placed and worldgen snow is never touched).")
+					.defineInRange("stormMeltDelaySeconds", 300, 0, 86400);
+			stormMeltTicks = b.comment("Game ticks for the deepest storm excess to melt away (24000 = one in-game day).")
+					.defineInRange("stormMeltTicks", 24000, 20, 1_000_000);
 			b.pop(); // snow
 		}
+	}
+
+	private static ForgeConfigSpec.ConfigValue<List<? extends Integer>> intPair(ForgeConfigSpec.Builder b, String key,
+			String comment, int lo, int hi) {
+		return b.comment(comment).defineList(key, List.of(lo, hi), o -> o instanceof Integer i && i >= 0 && i <= 256);
 	}
 
 	/** Developer switches; all off by default. */

@@ -60,6 +60,16 @@ public final class PassState {
 	/** Amount of the speed modifier currently on the entity, NaN when none. */
 	double modifierAmount = Double.NaN;
 
+	// ---- warm boots in deep snow and powder snow (SnowPileMotion, plan_cold_sweat.md 6.2; both sides) ----
+	/** The world half block a warm-boot wearer caught at after a crouch; NaN = on top. */
+	double snowBootLevel = Double.NaN;
+	boolean snowWasDescending;
+
+	void clearSnowBoot() {
+		snowBootLevel = Double.NaN;
+		snowWasDescending = false;
+	}
+
 	boolean hasModifier() {
 		return !Double.isNaN(modifierAmount);
 	}

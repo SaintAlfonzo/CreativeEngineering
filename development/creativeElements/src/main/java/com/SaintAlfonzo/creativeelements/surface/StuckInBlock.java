@@ -41,7 +41,7 @@ public final class StuckInBlock {
 
 	static {
 		// only while you're in it; standing on top (leather boots) is the snow tier instead
-		RULES.put(PowderSnowBlock.class.getName(), (s, p, on) -> on ? NONE : 0.9);
+		RULES.put(PowderSnowBlock.class.getName(), (s, p, on) -> on ? NONE : SnowPileMath.MAX_SLOW); // 0.25x (SN-6)
 		RULES.put("net.mehvahdjukaar.supplementaries.common.block.blocks.BambooSpikesBlock",
 				(s, p, on) -> p != null && p.isCreative() ? NONE : 0.95);
 		// untiered plants with their own makeStuckInBlock (phase 0 brief 1.2)

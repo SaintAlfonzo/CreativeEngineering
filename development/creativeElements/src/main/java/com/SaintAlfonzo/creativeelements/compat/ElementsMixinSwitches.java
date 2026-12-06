@@ -38,6 +38,9 @@ public final class ElementsMixinSwitches {
 		put("SnowPathMixin", "Path searches of mobs sunk in snow layers start from the layer.");
 		put("LevelChunkPassMixin", "Pass-through neighbor counts stored in chunks (off: counted each time).");
 		put("MakeStuckInBlockMixin", "Pass-through blocks set their own slowdown instead of the cobweb one.");
+		put("SnowFallDamageMixin", "Deep snow: a fall into a snow pile hurts less the deeper it sinks, none from 1 block.");
+		put("PowderSnowWalkMixin", "Warm footwear walks on powder snow and catches at half blocks after a crouch.");
+		put("CameraSnowFogMixin", "Eyes under a snow pile see the powder snow view (client).");
 		put("EntityPassMixin", "Pass-through state saved with entities; items stuck in webs picked up on touch.");
 		put("LivingClimbMixin", "Climbing and hanging in surrounded webs.");
 		put("ArrowPassMixin", "Arrows hang in pass-through webs and despawn on their own timer.");
