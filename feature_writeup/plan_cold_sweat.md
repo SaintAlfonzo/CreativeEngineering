@@ -134,7 +134,9 @@ extreme level also has all the effects of the milder ones on its side.
 | Hot | Mining Fatigue, Slowness, sweating, view sway, weaker attacks (15%) |
 | Burning | no sprinting, heat blur, burning hearts, 1 heart of fire damage every 3 seconds that does not stack with fire or lava damage |
 
-- HUD: the icon is always on and shows body and surroundings when they differ. The Thermometer (a curio) gives more
+- HUD (owner, 2026-12-05): the icon is on whenever the temperature is not comfortable and shows body and
+  surroundings when they differ. The temperate icon shows only when the two temperatures differ and one of them is
+  temperate; when both are temperate nothing is shown. The Thermometer (a curio) gives more
   detail: hovering over the icon in the inventory then shows exact numbers and acclimation. Power Grid's Thermometer
   block is renamed "Wire Thermometer".
 
@@ -167,6 +169,9 @@ sheet is not kept in the repo). Earlier option sheets: [temp_icon_options.png](c
   [extreme_overlays.png](cold_sweat/extreme_overlays.png)). Final preview:
   [final_preview.png](cold_sweat/final_preview.png). **The seven level icons with these marks and badges are
   confirmed (owner, 2026-12-05).** Left: build the textures and the player-head drawing, with `sources.csv` rows.
+- Trade-offs (owner note, 2026-12-05): hotter levels give speed and colder levels give resistance, as a trade-off for
+  their penalties. Amounts and which levels are open, in [plan_cold_sweat_decisions.md](plan_cold_sweat_decisions.md)
+  (CS-33, `temperature #27`).
 - Thermometer level textures: drawn by the owner (the 8 Cold Sweat states do not fit 7 levels).
 - Hearts: vanilla's frozen heart for every cold use (Cold Sweat's frozen heart art is not used). Burning hearts: vanilla's
   frozen heart recolored with the lava palette.
@@ -360,3 +365,4 @@ Java classes):
   level icons, backgrounds and corner marks made with it in
   [temp_icon_options.png](cold_sweat/temp_icon_options.png); CS-30 to CS-32 restated on that sheet.
 - 2026-12-05: art rulings (level icons, outlines, marks) written into 2.6; the decisions doc is empty and deleted.
+- 2026-12-05: temperate icon rule, speed and resistance trade-off note written into 2.6; the decisions doc is back with CS-33.
