@@ -1,0 +1,51 @@
+<!-- SPDX-License-Identifier: GPL-3.0-only -->
+# creative-elements-split
+
+> Creative Elements (`development/creativeElements`, mod id `creativeelements`, package
+> `com.SaintAlfonzo.creativeelements`) holds the pack's world physics split out of Creative Compat by row
+> `creative-split #1` (plan_cold_sweat.md section 5): surface/, melting/, itemphysic/, gravity/, shrapnel/,
+> mobs/FleetFootedFov, the Snow! Real Magic fold-in and their mixins. Temperature (Cold Sweat phases) is built here.
+
+Written 2026-12-06 at the split. Row status lives in `todo.csv`; this note keeps where things went and the gotchas.
+
+**Where things are now**
+- Java: `development/creativeElements/src/main/java/com/SaintAlfonzo/creativeelements/` with the same subpackages as
+  before (`surface/`, `melting/`, `itemphysic/`, `gravity/`, `shrapnel/`, `mobs/FleetFootedFov`, `mixin/` (69
+  mixins), `compat/SnowRealMagic*`, `compat/SrmLookFlag`, `compat/WthitSnowy`, `compat/jei/BurnRows`). Main class
+  `CreativeElements`, config `ElementsConfig` (`config/creativeelements-common.toml`), `ElementsConfigReload`,
+  `MovedKeys`, mixin plugin `compat/ElementsMixinPlugin` + `compat/ElementsMixinSwitches` (the `[mixins]` keys).
+- Stayed in Compat: `compat/HookFaults` (moved code calls it across jars), the JEI World tab (`WorldRows`, `WorldTab`;
+  Elements registers the Burning rows into it), `mixin/FleetFootedMixin` (the Alex's Mobs fix; only the field of view
+  moved), `RareIceNoInsertMixin`. `RareIceLightMeltMixin` moved (it calls `melting/Melting`).
+- Scripts: `kubejs/data/creativeelements/kubejs/` (`_elements_core.js`, `tags/surface_tags.js` = the BlockRunner part
+  and dust particles of Compat's old `blocktags.js`, `passthrough_tags.js`, `melting_tags.js`,
+  `item_physics_tags.js`); startup `kubejs_startup/creativeelements/item_physics.js` (defines `global.itemPhysics`).
+  The generated physics family tags stay at `kubejs/data/creativecompat/tags/items/physics/` (path follows the tag
+  id) and ship in the Elements jar; Compat's build excludes them.
+- Headless tests: `tools/passthrough_test/com/SaintAlfonzo/creativeelements/surface/`,
+  `tools/melting_test/com/SaintAlfonzo/creativeelements/melting/`; `test_passthrough.sh` / `test_melting.sh` put
+  both Elements and Compat `build/classes` on the classpath. Tag sims read the new script paths.
+
+**Gotchas**
+- Ids keep the `creativecompat` namespace (`CreativeElements.NS`): entities `falling_layer`, `shrapnel`, block
+  `bamboo_leaves_full` (its blockstate and models moved into the Elements jar at `assets/creativecompat/`), capability
+  `pass_counts`, every tag (`creativecompat:passthrough/*`, `melting/*`, `physics/*`, ...), lang and NBT keys. So no
+  swap list was needed; renaming them is open question CS-34. `CreativeElements.MOD_ID` (`creativeelements`) is used
+  for `@Mod.EventBusSubscriber`, the network channel `creativeelements:surface` and the WTHIT plugin and option ids
+  (`creativeelements:run_speed`, `snowy_name`, `pass_*`: players' WTHIT toggles for these reset to default once).
+- An `@Mod.EventBusSubscriber(modid = ...)` must name the jar's own mod id, or Forge never registers it.
+- Config carry-over (`MovedKeys`, runs in the constructor before Forge loads configs): `[fleet_footed]`,
+  `[boat_friction]`, `[shrapnel]`, `[item_physics]`, `[surface]`, `[melting]`, `[debug]`, `[mixins]` are copied from
+  `creativecompat-common.toml` when the Elements file lacks them; Forge then drops Compat's `[mixins]` keys from the
+  Elements file and the moved sections from Compat's. The older carries (Common `[melting]`, Raspberry Pie
+  `fleetFootedFov`) moved here too. The mixin plugin reads `[mixins]` from the Elements file, or from the Compat file
+  while the Elements file does not exist yet (first start after the split).
+- `configs_edited/` still holds only `creativecompat-common.toml` with these sections; after the first run with the new
+  jars, copy `config/creativeelements-common.toml` there (CLAUDE.md hand-edited config rule).
+- Compat is 1.1.0 and Elements requires `creativecompat [1.1.0,)`: with Compat 1.0.0 the moved mixins would apply twice.
+- Creative Delight now requires `creativeelements` (salt calls `melting/Melting`, powdered sugar `StuckInBlock`; the
+  Salt member finds `com.SaintAlfonzo.creativeelements.melting.Melting` by reflection). Creative Devtools uses it
+  optionally (`/cdevbench passthrough`, `/dumpsurface`).
+- `/cdevreload elements` reloads `creativeelements-common.toml`; `/cdevreload compat` reloads both files, so older
+  scratch batches that tune `[surface]` through it keep working.
+- Shocked / electrified blocks and Create fan processing were not moved (plan_cold_sweat_decisions.md).
