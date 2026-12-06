@@ -255,7 +255,11 @@ top. Clothing and armor also work in cosmetic slots, with a tooltip saying so.
 - **Brittle ice** (FB-2, owner, 2026-12-05): "port brittle ice behavior in backport, disable and use iw thin ice in pack".
 - **Crevasses and snow patches** (FB-3, owner, 2026-12-05): "port both, add crevasses in terralith caves w/ iw thin ice
   in the pack, add random thickness to crevass ice in some spots (edges of large crevasses, takes multiple steps to
-  break through)". *Reading:* snow patches go into Terralith's ice caves too. What "thickness" is: FB-4.
+  break through)". *Reading:* snow patches go into Terralith's ice caves too.
+- **Thick crevasse ice** (FB-4, owner, 2026-12-05): "stacked blocks, ensure 1 block of fall momentum will damage a thin
+  ice, otherwise spawn predamaged". Thick spots are stacked thin ice; falling 1 block onto the next layer must damage
+  it, and if that cannot be ensured the lower layers generate already damaged (check Immersive Weathering at build).
+- Floor icicles, both mods: [icicle_floor_iw_vs_26.4.png](cold_sweat/icicle_floor_iw_vs_26.4.png).
 - Icicle lengths, both mods: [icicle_lengths_iw_vs_26.4.png](cold_sweat/icicle_lengths_iw_vs_26.4.png). Which hanging
   icicle the pack uses: FB-5.
 - **Frostbitten** (`temperature #20`): Minecraft 26.4's Frostbite, ported and renamed. Ice ball item and projectile,
@@ -683,3 +687,4 @@ To check at build: Serene Seasons melt on deep drifts, Snow! Real Magic snow gra
 - 2026-12-05: rulings on 26.4 blocks, ice caves, ice ball hammering; SN-H20: ordinary snowfall builds up to the natural
   height, storms go on to 32.
 - 2026-12-05: FB-2, FB-3 and CS-33 ruled.
+- 2026-12-05: FB-4 ruled; floor icicle sheet and frozen corpse candidate sheet made.
