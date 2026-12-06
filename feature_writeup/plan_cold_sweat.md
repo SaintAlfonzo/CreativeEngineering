@@ -286,6 +286,17 @@ top. Clothing and armor also work in cosmetic slots, with a tooltip saying so.
   chestplate) for ~15 seconds or until their state goes to warm or above which melts in instantly". *Reading:* 1.25 and
   1.75 are blocks of snow reached; "melts in instantly" is melts instantly. With or without armor: FC-2. Preview:
   [player_snow_frost_stages.png](cold_sweat/player_snow_frost_stages.png).
+- **Both icicles** (FB-5, `temperature #31`, owner, 2026-12-05): "1 palette will be chosen, both will generate and place
+  from the same icicle item. both show as 'icicle' in wthit at stage 1-2, but after that the 26.4 shows 'thin icicle' and
+  the iw shows 'thick icicle'. coords dont determine which one starts, its random on worldgen and placing and breaking a
+  stage 1 will cycle the types randomly". *Reading:* stage is column length. Palette: FB-6. Recolored previews (textures
+  in [cold_sweat/icicle_swap/](cold_sweat/icicle_swap/)):
+  [thin in thick palette](cold_sweat/icicle_pairs_26.4_in_iw_palette.png),
+  [thick in thin palette](cold_sweat/icicle_pairs_iw_in_26.4_palette.png).
+- **Corpse timer** (FC-1, owner, 2026-12-05): 1 minute.
+- **Frost overlay fit** (FC-2, owner, 2026-12-05): "can you shrink both overlays slightly to be 'painted' on top of the
+  armor/skin? boots look fine on armor, the rest bulge out and clip the player. swapping armor on and off should clear
+  this effect." *Reading:* it shows with or without armor, flush on whichever surface is there.
 - **Frostbitten** (`temperature #20`): Minecraft 26.4's Frostbite, ported and renamed. Ice ball item and projectile,
   freezing hits, walks on powder snow, own spawns in cold biomes and ice caves. Sometimes spawns holding an icicle that
   hits like a stone or copper knife, has 4 durability, and never breaks while a Frostbitten holds it.
@@ -715,3 +726,4 @@ To check at build: Serene Seasons melt on deep drifts, Snow! Real Magic snow gra
 - 2026-12-05: WD-H7 ruled (disrobed stray base, Frostbite clothes and frost layer); icicle and corpse sheets made.
 - 2026-12-05: WD-H8 ruled (corpse looks, armor-bound frost on the stray).
 - 2026-12-05: corpse rising, stray chest frost and player frost overlay written in; `temperature #33` added.
+- 2026-12-05: FB-5, FC-1, FC-2 ruled; icicle palette previews and the flush frost render made.
