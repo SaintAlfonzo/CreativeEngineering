@@ -1,0 +1,24 @@
+// SPDX-License-Identifier: GPL-3.0-only
+package com.SaintAlfonzo.creativeelements.temperature.client;
+
+import net.minecraftforge.common.MinecraftForge;
+import net.minecraftforge.eventbus.api.IEventBus;
+
+/**
+ * Client side of temperature phase 3 (plan_cold_sweat.md 2.6; rows temperature #6, #7, #33): the HUD icon and its
+ * inventory hover ({@link TempHud}), breath and sweat ({@link TempClientFx}), frost on players ({@link FrostLayer}).
+ * Called from CreativeElements on the client only.
+ */
+public final class TempClient {
+
+	private TempClient() {}
+
+	public static void init(IEventBus modBus) {
+		modBus.addListener(TempHud::registerOverlay);
+		modBus.addListener(FrostLayer::registerLayers);
+		modBus.addListener(FrostLayer::addLayers);
+		MinecraftForge.EVENT_BUS.addListener(TempHud::onScreenRender);
+		MinecraftForge.EVENT_BUS.addListener(TempClientFx::onClientTick);
+		MinecraftForge.EVENT_BUS.addListener(TempClientFx::onLoggingOut);
+	}
+}

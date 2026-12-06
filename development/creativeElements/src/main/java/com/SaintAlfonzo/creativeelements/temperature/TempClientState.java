@@ -1,0 +1,43 @@
+// SPDX-License-Identifier: GPL-3.0-only
+package com.SaintAlfonzo.creativeelements.temperature;
+
+import java.util.Map;
+import java.util.concurrent.ConcurrentHashMap;
+
+/**
+ * What the client knows about temperature (filled by {@link TempSync}): the local player's body and surroundings,
+ * their levels as the server worked them out, the drift speed, the grace time left and whether a Thermometer is
+ * carried; and the frost stage of each player entity in view. Plain fields, no client classes, so the common
+ * Cold Sweat mixin can read it on either side.
+ */
+public final class TempClientState {
+
+	private TempClientState() {}
+
+	public static volatile boolean known;
+	public static volatile double body = 50, world = 50, factor = 1;
+	public static volatile int bodyLevel = TempScale.Level.COMFORTABLE.ordinal(), worldLevel = TempScale.Level.COMFORTABLE.ordinal();
+	public static volatile int graceTicks;
+	public static volatile boolean thermometer;
+
+	/** Player entity id -> frost overlay stage (1 feet, 2 hands, 3 shoulders; {@link PlayerFrost}). */
+	public static final Map<Integer, Integer> FROST = new ConcurrentHashMap<>();
+
+	public static TempScale.Level bodyLevel() {
+		return TempScale.Level.values()[bodyLevel];
+	}
+
+	public static TempScale.Level worldLevel() {
+		return TempScale.Level.values()[worldLevel];
+	}
+
+	public static void clear() {
+		known = false;
+		body = world = 50;
+		factor = 1;
+		bodyLevel = worldLevel = TempScale.Level.COMFORTABLE.ordinal();
+		graceTicks = 0;
+		thermometer = false;
+		FROST.clear();
+	}
+}

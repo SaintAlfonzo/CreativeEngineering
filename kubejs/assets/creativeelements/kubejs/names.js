@@ -6,4 +6,8 @@ ClientEvents.lang('en_us', e => {
 	// its boiler is a heater, not Create's steam boiler or the decorative boilers
 	e.renameItem(global.item.cs_smokestack, 'Hearth Smokestack')
 	e.renameItem(global.item.cs_boiler, 'Heating Boiler')
+	// Power Grid's Thermometer block reads machine heat; Cold Sweat's Thermometer reads the air (plan_cold_sweat.md 2.6,
+	// temperature #7). Lang keys, not an item id: Power Grid has no item_dict entry, and its display source shares the name.
+	e.add('powergrid', 'block.powergrid.thermometer', 'Wire Thermometer')
+	e.add('powergrid', 'powergrid.display_source.thermometer', 'Wire Thermometer')
 })

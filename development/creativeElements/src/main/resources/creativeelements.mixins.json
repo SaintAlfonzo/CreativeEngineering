@@ -72,7 +72,9 @@
     "CopycatMaterialOrderMixin",
     "ChunkAccessSurfaceMixin",
     "LevelChunkSurfaceMixin",
-    "ChunkGeneratorSurfaceMixin"
+    "ChunkGeneratorSurfaceMixin",
+    "NoSprintMixin",
+    "ColdSweatTempEffectMixin"
   ],
   "client": [
     "SrmRenderMixin",
@@ -81,7 +83,8 @@
     "CameraSinkMixin",
     "CameraSnowFogMixin",
     "PassFovMixin",
-    "BlockRunnerFovMixin"
+    "BlockRunnerFovMixin",
+    "FrozenHeartsMixin"
   ],
   "server": []
 }

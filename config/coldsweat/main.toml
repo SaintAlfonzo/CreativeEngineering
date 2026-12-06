@@ -3,6 +3,8 @@
 # EX-7: Cold Sweat's world temperature modifiers are off until phase 2 replaces them with the pack's own.
 # With them off the world temperature stays at 0 (Minecraft units), so the habitable range is centered on 0
 # (CS-45; Cold Sweat's normal range is 0.5 to 1.7) and nobody freezes or overheats before phase 2.
+# Phase 3 (CS-58): the pack's body temperature drives effects, damage and grace (Creative Elements); Cold Sweat's own
+# body temperature is held at 0, its damage is 0 and its grace period is off (the pack's grace is EX-16).
 
 [Builtin]
 	Difficulty = "custom"
@@ -10,6 +12,10 @@
 [Difficulty]
 	"Minimum Habitable Temperature" = 0.48
 	"Maximum Habitable Temperature" = 1.12
+	"Temperature Damage" = 0.0
+
+["Grace Period"]
+	"Grace Period Enabled" = false
 
 [Misc]
 	"Disabled Temperature Modifiers" = ["cold_sweat:biomes", "cold_sweat:elevation", "cold_sweat:shade", "cold_sweat:cave_biomes", "cold_sweat:blocks", "cold_sweat:sublevel_blocks", "cold_sweat:entities", "sereneseasons:season"]

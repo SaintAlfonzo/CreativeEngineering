@@ -38,6 +38,8 @@ public final class TempConfig {
 			coolPiece, minFactor;
 	public final ForgeConfigSpec.ConfigValue<String> warmClothingTag, coolClothingTag;
 	public final ForgeConfigSpec.BooleanValue enabled, coldSweatWorld;
+	/** [temperature.effects], [temperature.grace], [temperature.frost] (phase 3). */
+	public final EffectConfig effects;
 
 	private volatile TempParams snapshot;
 
@@ -140,6 +142,8 @@ public final class TempConfig {
 		coolClothingTag = b.comment("Item tag of cool clothing (empty: none yet; clothing is phase 4).").define("coolClothingTag", "");
 		b.pop();
 
+		effects = new EffectConfig(b);
+
 		b.pop(); // temperature
 	}
 
@@ -240,6 +244,7 @@ public final class TempConfig {
 	public void onConfig(ModConfigEvent event) {
 		if (event.getConfig().getSpec() == com.SaintAlfonzo.creativeelements.ElementsConfig.SPEC) {
 			snapshot = null;
+			effects.drop();
 			WorldTemperature.onConfig();
 		}
 	}

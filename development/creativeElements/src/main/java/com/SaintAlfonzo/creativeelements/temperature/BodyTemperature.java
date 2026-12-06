@@ -60,14 +60,19 @@ public final class BodyTemperature {
 
 	public static void onPlayerTick(TickEvent.PlayerTickEvent event) {
 		if (event.phase != TickEvent.Phase.END || event.player.level.isClientSide || event.player.tickCount % 20 != 0) return;
-		if (!WorldTemperature.enabled()) return;
 		Player player = event.player;
+		if (!WorldTemperature.enabled()) {
+			if (player instanceof net.minecraft.server.level.ServerPlayer sp) TempEffects.second(sp);
+			return;
+		}
 		TempParams p = WorldTemperature.params();
 		BlockPos eyes = new BlockPos(player.getEyePosition());
 		double world = WorldTemperature.at(player.level, eyes);
 		player.getPersistentData().putDouble(WORLD, world);
 		double factor = factor(player, eyes, p);
 		set(player, TempCurves.drift(get(player), world, 1.0, factor, p));
+		// phase 3: the level effect, damage, grace and the HUD state follow the new value (TempEffects)
+		if (player instanceof net.minecraft.server.level.ServerPlayer sp) TempEffects.second(sp);
 	}
 
 	/** The drift speed share for the player now (EX-11). */

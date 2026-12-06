@@ -791,3 +791,8 @@ To check at build: Serene Seasons melt on deep drifts, Snow! Real Magic snow gra
   world temperature (dimension, biome and season, weather, time), height snow replacing Calendar's snow line, underground
   with per-chunk surface heights, body drift (EX-11), `/elementstemp`, Cold Sweat fed the pack's value with its
   comfortable range set to 40 to 60; graph linked in 2.5; CS-48 to CS-55 opened with their defaults built.
+- 2026-12-06: phase 3 built in Creative Elements (`temperature #6`, `#7`, `#27`, `#33` at Testing): six level effects
+  with their penalties and trade-offs, frost and heat damage (EX-9), new-player grace (EX-16), no sleeping when cold or
+  hot, Cold Sweat's own body temperature held at 0 with its visuals fed the pack's value, HUD icon and Thermometer hover,
+  player frost overlay, "Wire Thermometer"; art interim (EX-3, needs listed in `temperature #26`); CS-56 to CS-60 opened
+  with their defaults built.

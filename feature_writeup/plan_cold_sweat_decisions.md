@@ -199,3 +199,57 @@ pack's world temperature for players only (mobs in phase 6).
 - a) As built.
 - b) A separate `temperature/extreme_cold` biome tag.
 - Recommended: a.
+
+Raised by phase 3 (`temperature #6`, `#7`, `#27`, `#33`, 2026-12-06) under EX-4: each was built with its safe default,
+which stands until answered. Numbers are `[temperature.effects]`, `[temperature.grace]` and `[temperature.frost]` keys
+in creativeelements-common.toml.
+
+CS-56. **Penalty readings (2.6).** Built: each level is one effect (Freezing, Cold, Chilly, Warm, Hot, Burning) that
+carries its own penalties, not vanilla effects stacked on it: "Mining Fatigue" is 30% slower mining (vanilla Mining
+Fatigue I would be 70%), "Slowness" 15% slower movement (as Slowness I), "lower jumps" 0.92 of the jump speed (still
+clears one block), "hungry faster" 0.05 food exhaustion a second (half of Hunger I), costly sprinting and jumping 50%
+more of their hunger, slower bow draw holds the draw back one tick in four. The level effect is ambient (the inventory's
+permanent column), its icon is not repeated at the top right (the temperature icon is the HUD), milk does not remove
+it, and creative and spectator players get none.
+- a) As built.
+- b) Apply vanilla Mining Fatigue I and Slowness I themselves next to the level effect.
+- Recommended: a; vanilla Mining Fatigue I would make cold and hot players mine at a third of the speed.
+
+CS-57. **Temperature damage (EX-9).** Built: 1 heart every 3 s at freezing and burning, through armor, not reduced by
+the cold levels' resistance trade-off; none on peaceful; on easy it stops at half a heart; on normal and hard it can
+kill ("froze to death", "died of heatstroke"). Fire Resistance stops the heat damage and Cold Sweat's Ice Resistance the
+frost damage (as Cold Sweat did; the Felsic set's heat immunity is phase 4).
+- a) As built.
+- b) Easy can kill too; or Fire Resistance and Ice Resistance do not protect.
+- Recommended: a.
+
+CS-58. **Cold Sweat's own body temperature (CS-52).** Built: held at 0 for players (its damage 0, its grace period off,
+its sleep refusal never triggers), its body icon, body readout, world gauge and hotbar layout off
+(`config/coldsweat/client.toml`). Its shivering (from just inside cold), ice overlay (inside freezing, growing toward
+0), view sway (from just inside hot) and heat blur (inside burning) stay, fed the pack's body temperature (pack override
+of its `default_player.json` temp effects, mixin ColdSweatTempEffectMixin). Its frozen hearts (Cold Sweat art, not
+vanilla's), heat fog, heat vignette and its own slowdowns are dropped.
+- a) As built.
+- b) Keep its heat vignette and fog too.
+- Recommended: a; 2.6 lists heat blur and view sway only.
+
+CS-59. **HUD, Thermometer and acclimation (`temperature #7`).** Built: the icon sits left of the offhand slot (client
+offsets `hudOffsetX`/`hudOffsetY` in creativeelements-client.toml); in the inventory it is drawn over the screen and its
+hover lists the two levels; with Cold Sweat's Thermometer carried or in a Curios slot, the numbers in the player's unit
+and "acclimation". The pack has no acclimation that moves the level edges (Cold Sweat's did, but its body temperature
+is now held at 0), so acclimation is shown as the body's drift speed (armor slows it, snow, sky and no armor speed it
+up). Breath and sweat particles show for the local player only (other players' effects are not sent to a client).
+Icons are interim (EX-3; art row `temperature #26`).
+- a) As built.
+- b) Real acclimation: long exposure shifts a player's level edges, shown on the Thermometer (a phase 4 row).
+- Recommended: b as its own row with phase 4 clothing.
+
+CS-60. **Grace and frost readings (EX-16, `temperature #33`).** Built: "new player" is a playtime stat under 1 minute
+at the player's first join after the update; grace counts down only while online and is kept through death. Frost:
+how far up the player the snow reaches, from the feet to the top of the deep snow pile, or of the snow layer and powder
+snow column, the feet are in; standing on top of ordinary snow layers counts only the part above the walking surface,
+so frost comes from sinking in (deep snow piles, powder snow) or falling in. Other players see it. Slim arms use the
+same frost pixels, 3 px wide.
+- a) As built.
+- b) Count the whole snow depth under the feet too.
+- Recommended: a.

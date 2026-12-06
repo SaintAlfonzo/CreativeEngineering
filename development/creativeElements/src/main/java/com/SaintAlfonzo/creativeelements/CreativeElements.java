@@ -140,6 +140,15 @@ public class CreativeElements {
 		if (ModList.get().isLoaded("cold_sweat")) {
 			com.SaintAlfonzo.creativeelements.temperature.coldsweat.ColdSweatBridge.register();
 		}
+		// Phase 3 (plan_cold_sweat.md 2.6; rows temperature #6, #7, #27, #33): level effects and their penalties,
+		// trade-offs, frost and heat damage, new-player grace, no sleeping when too hot or cold, the HUD state and frost
+		// overlay sync, frost on players; mixins NoSprintMixin, FrozenHeartsMixin, ColdSweatTempEffectMixin.
+		com.SaintAlfonzo.creativeelements.temperature.TempEffects.register(modEventBus);
+		com.SaintAlfonzo.creativeelements.temperature.TempSync.register();
+		com.SaintAlfonzo.creativeelements.temperature.PlayerFrost.register();
+		if (FMLEnvironment.dist == Dist.CLIENT) {
+			com.SaintAlfonzo.creativeelements.temperature.client.TempClient.init(modEventBus);
+		}
 
 		if (ModList.get().isLoaded("jei")) {
 			// JEI World Interactions: Burning rows (Creative Compat's WorldRows is JEI-free; JEI loads its plugin later)

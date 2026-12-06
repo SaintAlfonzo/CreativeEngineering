@@ -333,15 +333,33 @@ Minecraft side `WorldTemperature` (`at`, `level`, `explain`, `climate`, `heightS
 `coldsweat/PackWorldModifier` (Cold Sweat modifier `creativeelements:world`, first on players' WORLD trait). Display
 unit: `config/creativeelements-client.toml`. Readout: `/elementstemp [pos]` (operators). Readings: CS-48 to CS-55.
 
+**What the player feels as built (phase 3, rows `temperature #6`, `#7`, `#27`, `#33`).** `temperature/LevelEffect`: six
+effects `creativeelements:freezing`, `cold`, `chilly`, `warm`, `hot`, `burning`, set once a second from the body
+temperature by `TempEffects` (ambient, no top-right icon, milk-proof, none in creative or spectator); their attribute
+changes (slowness, attack speed, attack damage, the speed trade-off) and every other penalty follow the active effect,
+so `/effect give` works too. The 2.6 table and the trade-off are `EffectRules` (pure, `tools/test_temperature.sh`),
+numbers in `EffectParams` / `[temperature.effects]`. Frost and heat damage every 3 s (`creativeelements.hypothermia`,
+`.heatstroke`), grace for new players (`TempGrace`, `[temperature.grace]`), no sleeping at hot, burning, cold or
+freezing. No sprinting: mixin `NoSprintMixin`; frozen hearts: `FrozenHeartsMixin` (vanilla's). Cold Sweat's shivering,
+ice overlay, view sway and heat blur read the pack's body value (`coldsweat/ColdSweatVisuals`,
+`ColdSweatTempEffectMixin`, pack override `kubejs/data/cold_sweat/cold_sweat/entity/temp_effects/default_player.json`);
+its own body temperature is held at 0, its damage, grace and HUD are off (`config/coldsweat/main.toml`,
+`client.toml`). HUD icon and inventory hover: `client/TempHud`; breath and sweat: `client/TempClientFx`; frost on
+players: `PlayerFrost` (server) and `client/FrostLayer` (26.4 frost layer). Sync: channel `creativeelements:temperature`
+(`TempSync`). Power Grid's Thermometer is "Wire Thermometer" (`kubejs/assets/creativeelements/kubejs/names.js`).
+Readings: CS-56 to CS-60. Art still to come (EX-3, `temperature #26`): the effect and HUD icons are interim copies of
+Cold Sweat's Ice Resistance snowflake and vanilla's Fire Resistance flame; no burning hearts yet.
+
 ## 8. In-game test suite (drafted)
 
 - [ ] **CSW-01 Load:** start the pack with the jar and configs -> no `cold_sweat` errors or `Failed to parse` in
   `logs/latest.log`; `config/coldsweat/` matches `configs_edited/`.
-- [ ] **CSW-02 Cold damage:** survival, no armor, frozen peaks at night, wait -> `/elementstemp` world freezing, body
-  falls toward it; Cold Sweat's body temperature falls (its effects until phase 3), slowness and frozen hearts, then
-  damage.
-- [ ] **CSW-03 Heat damage:** survival, no armor, Nether -> `/elementstemp` hot (82.5); Cold Sweat's heat blur and fog,
-  then damage; Fire Resistance stops the damage. A desert at noon in the wet season reads hot too.
+- [ ] **CSW-02 Cold damage:** survival, normal difficulty, no armor, frozen peaks at night, wait -> `/elementstemp` world
+  freezing, body falls toward it; Chilly, then Cold, then Freezing in the inventory's permanent column; frozen hearts,
+  then 1 heart every 3 s ("froze to death" if left); Cold Sweat's own gauges stay hidden.
+- [ ] **CSW-03 Heat damage:** survival, no armor, Nether -> `/elementstemp` hot (82.5); Warm then Hot, view sway; at
+  burning (Terralith's mantle caves, 95) heat blur, then 1 heart every 3 s; none while on fire
+  or in lava; Fire Resistance stops the damage. A desert at noon in the wet season reads hot too.
 - [ ] **CSW-04 Hearth:** build a closed room with Hearth and Smokestack, fuel with coal, stand inside in a snowy biome ->
   Warmth effect inside only; a potion in the Hearth spreads its effect; a blocklisted effect is refused.
 - [ ] **CSW-05 Sewing Table:** sew goat fur onto an iron chestplate -> insulation tooltip; survives a netherite smithing
@@ -357,8 +375,8 @@ unit: `config/creativeelements-client.toml`. Readout: `/elementstemp [pos]` (ope
   (D5 off).
 - [ ] **CSW-10 Goat fur:** kill a goat; shear a goat; dispenser-shear a goat -> only `wardrobe:goat_fur` drops, at the
   counts D6 sets; Cold Sweat goat fur armor crafts from it.
-- [ ] **CSW-11 Sleep:** sleep in a cold room without heat, then with a Hearth -> refused, then allowed; time skip as in
-  [creative_calendar.md](creative_calendar.md).
+- [ ] **CSW-11 Sleep:** sleep with the body cold (or hot), then once it is back to chilly (or warm) -> refused with "You
+  are too cold to sleep" ("too hot"), then allowed; time skip as in [creative_calendar.md](creative_calendar.md).
 - [ ] **CSW-12 Hoglin hide:** kill hoglins, barter with piglins -> only `nethersdelight:hoglin_hide`; hoglin armor crafts
   from it; no leather from hoglins.
 - [ ] **CSW-13 Ice Resistance:** brew awkward + soul sprout, then + redstone -> 3:00 and 6:00 potions; splash, lingering,
@@ -390,6 +408,35 @@ unit: `config/creativeelements-client.toml`. Readout: `/elementstemp [pos]` (ope
 - [ ] **CSW-24 Body drift:** survival in frozen peaks with no armor -> `/elementstemp` body falls about 1.6 points a
   second (drift x1.56 with sky); full iron armor -> x0.60 indoors; full leather (warm clothing) -> x0.40; standing in
   snow speeds it x1.5; die -> body back to 50. Cold Sweat's thermometer shows the pack's world value in Celsius.
+- [ ] **CSW-25 Level effects:** `/effect give @s creativeelements:<level>` for each of the six (survival) -> the effect's
+  inventory hover lists what it does (JEED); cold: slower attacks (attack cooldown), lower jumps (still clears a
+  block), slower mining; hot: weaker hits; chilly: bow draws slower; freezing and burning: sprint key does nothing;
+  milk does not clear it; in creative the body effect is removed within a second.
+- [ ] **CSW-26 Trade-off:** F3 or a speed readout at warm, hot, burning -> faster (burning about Speed III); take a fixed
+  hit (a zombie) at chilly, cold, freezing -> 5%, 10%, 60% less; frost damage itself not reduced.
+- [ ] **CSW-27 Hunger:** chilly or warm for 2 minutes -> hunger falls faster than comfortable; warm sprint-jumping costs
+  more than at comfortable.
+- [ ] **CSW-28 Peaceful and easy:** freezing on peaceful -> no damage; on easy -> damage stops at half a heart; hard ->
+  can die.
+- [ ] **CSW-29 Grace:** a new player in a fresh world -> one chat message about the grace hour; freezing does no damage
+  but the effects show; leave and rejoin -> no new message, the inventory hover shows the minutes left; an existing
+  player gets no message and no grace.
+- [ ] **CSW-30 Cold Sweat visuals:** cold -> shivering; freezing -> ice overlay at the screen edge; hot -> view sway;
+  burning -> heat blur; comfortable -> none; Cold Sweat's body icon, readout and world gauge never show; the hotbar
+  layout is vanilla.
+- [ ] **CSW-31 HUD icon:** comfortable everywhere -> no icon; cold body in a cold place -> one cold icon left of the
+  hotbar; walk into a warm room while still cold -> two icons, cold with your skin's face, comfortable or warm with a
+  globe; freezing shows the frozen heart badge.
+- [ ] **CSW-32 Inventory hover:** open the inventory, hover the icon -> body and surroundings levels and the Thermometer
+  hint; put Cold Sweat's Thermometer in the inventory or the charm slot -> numbers in the client unit and the
+  acclimation (drift speed) line.
+- [ ] **CSW-33 Breath and sweat:** chilly -> a puff in front of the face every 2 s (third person); warm -> a drip every
+  2 s; hot -> every half second.
+- [ ] **CSW-34 Frost overlay:** fall into powder snow 2 blocks deep, or sink into a deep snow pile -> frost on feet, then
+  hands, then shoulders by depth; climb out -> it stays about 15 s; get warm -> it melts at once; take off a boot -> it
+  clears; with and without armor it sits flush, not bulging; a second player sees it.
+- [ ] **CSW-35 Wire Thermometer:** Power Grid's Thermometer block shows as "Wire Thermometer" in JEI, its tooltip and as
+  a display source; Cold Sweat's Thermometer is still "Thermometer".
 
 ## 9. History
 
