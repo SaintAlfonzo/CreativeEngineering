@@ -51,6 +51,8 @@ public final class TempConfig {
 	public final ForgeConfigSpec.BooleanValue enabled, coldSweatWorld;
 	/** [temperature.effects], [temperature.grace], [temperature.frost] (phase 3). */
 	public final EffectConfig effects;
+	/** Phase 5: water, fluids, sources, wetness, kegs (HeatConfig). */
+	public final HeatConfig heat;
 
 	private volatile TempParams snapshot;
 
@@ -198,6 +200,7 @@ public final class TempConfig {
 		b.pop();
 
 		effects = new EffectConfig(b);
+		heat = new HeatConfig(b);
 
 		b.pop(); // temperature
 	}
@@ -321,6 +324,7 @@ public final class TempConfig {
 		if (event.getConfig().getSpec() == com.SaintAlfonzo.creativeelements.ElementsConfig.SPEC) {
 			snapshot = null;
 			effects.drop();
+			heat.drop();
 			WorldTemperature.onConfig();
 		}
 	}

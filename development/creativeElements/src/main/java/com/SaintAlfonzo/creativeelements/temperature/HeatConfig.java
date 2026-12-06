@@ -1,0 +1,183 @@
+// SPDX-License-Identifier: GPL-3.0-only
+package com.SaintAlfonzo.creativeelements.temperature;
+
+import java.util.List;
+
+import net.minecraftforge.common.ForgeConfigSpec;
+
+/**
+ * {@code [temperature.water]}, {@code [temperature.sources]}, {@code [temperature.wetness]} and
+ * {@code [temperature.kegs]} in creativeelements-common.toml (plan_cold_sweat.md 2.9 to 2.11; rows temperature #10 to
+ * #16, blockrunner #32). Built inside {@link TempConfig}'s {@code [temperature]} table; every default is the matching
+ * {@link HeatParams#DEFAULTS} field. {@link #params()} is the current snapshot, dropped by {@link TempConfig#onConfig}.
+ */
+public final class HeatConfig {
+
+	private final ForgeConfigSpec.IntValue waterLevelsBelow, lavaBurningTicks, reach, maxSources, cacheTicks, stickyTicks;
+	private final ForgeConfigSpec.DoubleValue waterMax, neutralSkin, pipeShare, share, wall, belowWater, soulTarget,
+			wetShare, rainMax, rainPerSecond, drySecondsCold, drySecondsMid, drySecondsHot, netherDry, stickyJump,
+			drinkPoints, heldShare, heldMax, kegSlow, kegFast, soulCoolPerSecond;
+	private final ForgeConfigSpec.ConfigValue<List<? extends String>> warmWaterBiomes;
+	/** Block sources: "id=temperature", "#tag=temperature", "id=soul" (pulls toward soulTarget), "id=blaze" (Create's burner). */
+	public final ForgeConfigSpec.ConfigValue<List<? extends String>> blocks;
+	/** Fluid temperatures: "fluid id=temperature" or "#tag=temperature"; others from the fluid's own temperature. */
+	public final ForgeConfigSpec.ConfigValue<List<? extends String>> fluids;
+	/** Drying items: "item=result". */
+	public final ForgeConfigSpec.ConfigValue<List<? extends String>> dryingItems;
+	public final ForgeConfigSpec.ConfigValue<String> stickyFluidTag, divingHelmetTag, divingChestTag, divingBootsTag;
+	public final ForgeConfigSpec.BooleanValue sources, entities, machines, wetness, soulFire;
+
+	private volatile HeatParams snapshot;
+
+	HeatConfig(ForgeConfigSpec.Builder b) {
+		HeatParams d = HeatParams.DEFAULTS;
+		b.comment("Water (2.10): a constant temperature by biome and season, warmed by heat sources near it.").push("water");
+		waterLevelsBelow = b.comment("Water is this many levels below the biome's seasonal level.")
+				.defineInRange("levelsBelow", d.waterLevelsBelow, 0, 6);
+		waterMax = dbl(b, "max", "Warmest water (points).", d.waterMax, 0, 100);
+		warmWaterBiomes = b.comment("Biomes whose water is warm.").defineListAllowEmpty(List.of("warmWaterBiomes"),
+				() -> d.warmWaterBiomes, o -> o instanceof String);
+		neutralSkin = dbl(b, "neutralSkin", "The water a waterskin without a temperature holds (2.9: chilly).", d.neutralSkin, 0, 100);
+		drinkPoints = dbl(b, "drinkPoints", "One drink moves the body at most this far toward the water (points). In the Nether only down, never below hot.",
+				d.drinkPoints, 0, 100);
+		heldShare = dbl(b, "heldShare", "Each filled waterskin in the hotbar or offhand pulls the surroundings this share toward its water.",
+				d.heldShare, 0, 1);
+		heldMax = dbl(b, "heldMax", "At most this share for all held waterskins.", d.heldMax, 0, 1);
+		lavaBurningTicks = b.comment("Lava: the body is at least hot at once and at least burning after this many ticks.")
+				.defineInRange("lavaBurningTicks", d.lavaBurningTicks, 0, 1200);
+		fluids = b.comment("Fluid temperatures for someone in the fluid and for tanks and pipes: \"fluid id=points\" or",
+				"\"#tag=points\", first match wins. Other fluids: their own temperature (Forge kelvin through the display",
+				"mapping); water is the water temperature; a fluid left at Forge's default 300 K gives off nothing.")
+				.defineListAllowEmpty(List.of("fluids"), () -> List.of("#creativeelements:sticky=67.5", "minecraft:lava=100",
+						"minecraft:flowing_lava=100"), o -> o instanceof String);
+		pipeShare = dbl(b, "pipeShare", "Pull of a tank block full of fluid or a pipe carrying it, as a share of a block source.",
+				d.pipeShare, 0, 1);
+		b.pop();
+
+		b.comment("Heat and cold sources (2.11): every source within reach pulls the surroundings toward its own temperature,",
+				"by share x falloff (1 beside, 0 past the reach) x wall per wall between. Worked out once a second per player,",
+				"only when a source could change the value, from loaded chunks only.").push("sources");
+		sources = b.comment("false: no block, tank or entity sources.").define("enabled", true);
+		entities = b.comment("Burning mobs and fueled furnace minecarts count.").define("entities", true);
+		machines = b.comment("Tanks, pipes and Power Grid devices count (block entities).").define("machines", true);
+		reach = b.comment("Reach in blocks.").defineInRange("reach", d.reach, 1, 8);
+		share = dbl(b, "share", "Share of the way to the source's temperature, beside it.", d.share, 0, 1);
+		wall = dbl(b, "wall", "Share kept per wall (full block) between source and player.", d.wall, 0, 1);
+		belowWater = dbl(b, "belowWater", "Sources under water heat it this many times, through blocks.", d.belowWater, 0, 10);
+		soulTarget = dbl(b, "soulTarget", "Soul flames pull toward this from both sides (warm).", d.soulTarget, 0, 100);
+		soulCoolPerSecond = dbl(b, "soulCoolPerSecond", "Standing in soul fire cools the body this much a second, never below soulTarget.",
+				15, 0, 100);
+		soulFire = b.comment("Soul fire burns backwards (CSD-2): it never sets things on fire and cools players to warm.")
+				.define("soulFireCools", true);
+		maxSources = b.comment("At most this many (nearest) sources per reading.").defineInRange("maxSources", d.maxSources, 1, 512);
+		cacheTicks = b.comment("A player who has not moved a block reuses the last reading this many ticks.")
+				.defineInRange("cacheTicks", d.cacheTicks, 0, 200);
+		blocks = b.comment("Block sources, first match wins: \"id=points\", \"#tag=points\", \"id=soul\" (soul flame),",
+				"\"id=blaze\" (Create's Blaze Burner by its heat). A block with a lit property counts only when lit.")
+				.defineListAllowEmpty(List.of("blocks"), HeatConfig::defaultBlocks, o -> o instanceof String);
+		b.pop();
+
+		b.comment("Wetness and drying (2.9).").push("wetness");
+		wetness = b.comment("false: no wetness.").define("enabled", true);
+		wetShare = dbl(b, "share", "Fully wet: this share of the way from the surroundings to the water's temperature.", d.wetShare, 0, 1);
+		rainMax = dbl(b, "rainMax", "Rain soaks up to this wetness (water is 1).", d.rainMax, 0, 1);
+		rainPerSecond = dbl(b, "rainPerSecond", "Rain soaks this much a second.", d.rainPerSecond, 0, 1);
+		drySecondsCold = dbl(b, "drySecondsCold", "Seconds to dry fully at 0.", d.drySecondsCold, 1, 100000);
+		drySecondsMid = dbl(b, "drySecondsMid", "Seconds to dry fully at 50.", d.drySecondsMid, 1, 100000);
+		drySecondsHot = dbl(b, "drySecondsHot", "Seconds to dry fully at 100.", d.drySecondsHot, 1, 100000);
+		netherDry = dbl(b, "netherDry", "The Nether dries this many times as fast (the End never dries).", d.netherDry, 0, 100);
+		dryingItems = b.comment("Using one of these while wet dries you: \"item=result\".")
+				.defineListAllowEmpty(List.of("dryingItems"), () -> List.of("minecraft:sponge=minecraft:wet_sponge"), o -> o instanceof String);
+		divingHelmetTag = b.comment("A full diving set (one of each tag worn) ignores wetness.")
+				.define("divingHelmetTag", "creativeelements:diving/helmets");
+		divingChestTag = b.define("divingChestTag", "creativeelements:diving/backtanks");
+		divingBootsTag = b.define("divingBootsTag", "creativeelements:diving/boots");
+		stickyFluidTag = b.comment("Leaving these fluids leaves the player sticky instead of wet (blockrunner #32).")
+				.define("stickyFluidTag", "creativeelements:sticky");
+		stickyTicks = b.comment("Sticky lasts this many ticks, or until water touches the player.")
+				.defineInRange("stickyTicks", d.stickyTicks, 1, 72000);
+		stickyJump = dbl(b, "stickyJump", "Jump speed kept while sticky.", d.stickyJump, 0, 1);
+		b.pop();
+
+		b.comment("Kegs (2.11): Brewin' and Chewin' kegs read the block heat at the keg; five steps kept.").push("kegs");
+		kegSlow = dbl(b, "slow", "Fermenting speed at the cold edge of the keg's step.", d.kegSlow, 0.05, 10);
+		kegFast = dbl(b, "fast", "Fermenting speed at the warm edge of the keg's step.", d.kegFast, 0.05, 10);
+		b.pop();
+	}
+
+	static List<String> defaultBlocks() {
+		return List.of(
+				"minecraft:soul_fire=soul", "minecraft:soul_campfire=soul", "minecraft:soul_torch=soul",
+				"minecraft:soul_wall_torch=soul", "minecraft:soul_lantern=soul",
+				"minecraft:lava=100", "#minecraft:fire=90", "#minecraft:campfires=82.5", "minecraft:magma_block=75",
+				"minecraft:furnace=75", "minecraft:smoker=75", "minecraft:blast_furnace=82.5",
+				"minecraft:nether_portal=75", "farmersdelight:stove=75", "create:blaze_burner=blaze",
+				"create:lit_blaze_burner=75",
+				"minecraft:blue_ice=5", "minecraft:packed_ice=17.5", "minecraft:ice=25", "minecraft:powder_snow=17.5");
+	}
+
+	private static ForgeConfigSpec.DoubleValue dbl(ForgeConfigSpec.Builder b, String key, String comment, double def,
+			double min, double max) {
+		return b.comment(comment).defineInRange(key, def, min, max);
+	}
+
+	public HeatParams params() {
+		HeatParams p = snapshot;
+		if (p != null) return p;
+		try {
+			p = read();
+		} catch (IllegalStateException notLoaded) {
+			return HeatParams.DEFAULTS;
+		}
+		snapshot = p;
+		return p;
+	}
+
+	/** Standing in soul fire: points a second. */
+	public double soulCoolPerSecond() {
+		try {
+			return soulCoolPerSecond.get();
+		} catch (IllegalStateException notLoaded) {
+			return 15;
+		}
+	}
+
+	void drop() {
+		snapshot = null;
+		BlockHeat.onConfig();
+		FluidHeat.onConfig();
+		Wetness.onConfig();
+	}
+
+	private HeatParams read() {
+		HeatParams p = new HeatParams();
+		p.waterLevelsBelow = waterLevelsBelow.get();
+		p.waterMax = waterMax.get();
+		p.warmWaterBiomes = List.copyOf(warmWaterBiomes.get());
+		p.neutralSkin = neutralSkin.get();
+		p.lavaBurningTicks = lavaBurningTicks.get();
+		p.pipeShare = pipeShare.get();
+		p.reach = reach.get();
+		p.share = share.get();
+		p.wall = wall.get();
+		p.belowWater = belowWater.get();
+		p.soulTarget = soulTarget.get();
+		p.maxSources = maxSources.get();
+		p.cacheTicks = cacheTicks.get();
+		p.wetShare = wetShare.get();
+		p.rainMax = rainMax.get();
+		p.rainPerSecond = rainPerSecond.get();
+		p.drySecondsCold = drySecondsCold.get();
+		p.drySecondsMid = drySecondsMid.get();
+		p.drySecondsHot = drySecondsHot.get();
+		p.netherDry = netherDry.get();
+		p.stickyTicks = stickyTicks.get();
+		p.stickyJump = stickyJump.get();
+		p.drinkPoints = drinkPoints.get();
+		p.heldShare = heldShare.get();
+		p.heldMax = heldMax.get();
+		p.kegSlow = kegSlow.get();
+		p.kegFast = kegFast.get();
+		return p;
+	}
+}

@@ -16,5 +16,11 @@
     "required": [
       "snowrealmagic"
     ]
+  },
+  "creativeelements:block_heat": {
+    "entrypoints": {
+      "client": "com.SaintAlfonzo.creativeelements.temperature.WthitBlockHeat"
+    },
+    "side": "client"
   }
 }

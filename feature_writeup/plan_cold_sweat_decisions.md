@@ -327,3 +327,73 @@ take no freeze damage anywhere, powder snow included, but still slow. `[snow] de
 - b) Pets freeze like other mobs in powder snow; only deep piles spare them.
 - Recommended: a.
 
+
+Raised by phase 5 (2026-12-06, rows `temperature #10` to `#16`, `#34` to `#36`, `blockrunner #32`) under EX-4: each
+was built with its safe default, which stands until answered. All numbers are in `[temperature.water]`,
+`[temperature.sources]`, `[temperature.wetness]` and `[temperature.kegs]`.
+
+CS-67. **Water and wetness readings (2.9, 2.10).** Built: water is one level below the biome's seasonal level (biome
+and season only), never above warm; warm and lukewarm oceans are warm. Standing in water moves the surroundings to the
+water's temperature (all the way with the eyes under, halfway at the feet). Wetness: water soaks fully, rain up to half
+at 5% a second (on top of the rain's own weather offset); fully wet feels half way from the surroundings to the water.
+Drying takes 600 s at 0, 180 s at comfortable's middle, 45 s at 100 (twice as fast in the Nether, never in the End).
+A sponge used while wet dries you (it becomes a wet sponge). Cold Sweat's own wetness keeps running for its dripping
+particles only (it no longer changes anything).
+- a) As built.
+- b) Other numbers; or rain soaks without its weather offset.
+- Recommended: a.
+
+CS-68. **Heat source readings (2.11).** Built: each source pulls toward its own value by half the difference beside the
+player, falling to nothing past 5 blocks, each wall between halving it; pulls add up, never past the warmest (or
+coldest) source. Values: lava 100, fire 90, campfires 82.5, lit furnace and smoker 75, blast furnace 82.5, magma 75,
+Nether portal 75, Farmer's Delight stove 75, Blaze Burner by heat (idle none, fading 75, kindled 82.5, seething 95),
+blue ice 5, packed ice and powder snow 17.5, ice 25; burning mobs 90, fueled furnace minecarts 75. Tanks: Create tanks
+per block by the fluid level, other tanks by how full they are, at half a block's pull; Create pipes and pumps by the
+fluid they carry. A fluid left at Forge's default 300 K gives off nothing; water in a tank is the water temperature.
+Power Grid devices count once they run 10 C over their ambient. Other mods' machines (Immersive Engineering furnaces,
+and so on) are not listed yet.
+- a) As built.
+- b) Add machines or change values (config list `blocks`).
+- Recommended: a, with machines added when the owner names them.
+
+CS-69. **Waterskins (2.9, CS-64's open hotbar part).** Built: Cold Sweat's own skin value is the one value (water
+minus 50); a skin filled from a cauldron takes the cauldron's water, from water elsewhere the water there warmed by
+nearby sources. A drink moves the body toward the water at most 20 points (in the Nether only down, never below hot);
+pouring it over the head does the same and soaks you at its temperature. Held in the hotbar or offhand, each skin pulls
+the surroundings 10% toward its water (20% at most); Cold Sweat still drains a carried skin toward neutral. Cauldrons:
+buckets, bottles and skins mix by levels; rain filling a cauldron is not tracked.
+- a) As built.
+- b) Spread a drink over time; or carried skins keep their temperature.
+- Recommended: a.
+
+CS-70. **Soul fire and lava (CSD-2, 2.10).** Built: soul fire never sets anything on fire; its 2 damage stays but as
+cold (freeze) damage; a player in it cools 15 points a second, never below warm's middle (67.5). Soul flames as
+sources pull toward 67.5 from both sides. Cold Sweat's Cold Soul Fire (freezing) is switched off at runtime while the
+pack's rule is on. Lava: the body is at least hot at once and at least burning after 1 s (Fire Resistance stops the
+damage, not the heat).
+- a) As built.
+- b) Soul fire deals no damage at all; or cools to warm's bottom edge (60).
+- Recommended: a.
+
+CS-71. **Sticky (`blockrunner #32`).** Built: the fluid tag `creativeelements:sticky` (Create chocolate, honey, the milk
+tag); in it or after leaving it: Sticky for 30 s (15% slower, jumps at 70%), refreshed while in it, removed by water or
+rain. Flowing chocolate is not in the tag (no dict id yet). Chocolate, honey and milk are warm (67.5) for someone in
+them.
+- a) As built.
+- b) Other fluids or numbers.
+- Recommended: a.
+
+CS-72. **Diving sets and glass (`temperature #11`, `#34`).** Built: a full diving set is one helmet, one backtank and
+one pair of boots from the `creativeelements:diving/*` item tags, tiers mixed allowed (Create copper and netherite,
+Create Goggles helmets and backtanks). Glass: stained and modded glass sooted by fire or magma become plain dirty glass
+(color lost); soul fire counts as fire for sooting.
+- a) As built.
+- b) A set must be one tier; stained glass only shatters.
+- Recommended: a.
+
+CS-73. **Kegs (`temperature #15`).** Built: the keg reads the block heat at its own position (world temperature plus
+sources in reach) every 4 s; steps 1 freezing and cold, 2 chilly, 3 comfortable, 4 warm, 5 hot and burning; speed 75%
+at the cold edge of its step to 125% at the warm edge. Vinery's cold storage keeps the old count.
+- a) As built.
+- b) Other speeds; or Vinery's cold storage reads the new scale too.
+- Recommended: a.

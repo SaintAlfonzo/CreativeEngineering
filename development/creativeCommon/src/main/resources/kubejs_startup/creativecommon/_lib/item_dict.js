@@ -49,6 +49,11 @@ i.t_clothing_dragon = '#creativeelements:clothing/dragon';
 i.t_food_warm = '#creativeelements:food/warm';
 i.t_food_cold = '#creativeelements:food/cold';
 i.t_food_spicy = '#creativeelements:food/spicy';
+// a full diving set ignores wetness (Creative Elements temperature/Wetness, plan_cold_sweat.md 2.9; row temperature #11)
+i.t_diving_helmets = '#creativeelements:diving/helmets';
+i.t_diving_backtanks = '#creativeelements:diving/backtanks';
+i.t_diving_boots = '#creativeelements:diving/boots';
+i.heat_treated_glass = 'creativeelements:heat_treated_glass'; // never sooted or shattered by heat (Creative Elements glass/, rows temperature #34, #35)
 i.t_bakeware = '#creativedelight:bakeware'; // the oven's tool-slot filter (OvenItemHandler.BAKEWARE)
 i.t_bakeware_baking_sheet = '#creativedelight:bakeware/baking_sheet';
 i.t_bakeware_cake_pan = '#creativedelight:bakeware/cake_pan';

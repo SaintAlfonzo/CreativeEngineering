@@ -1,0 +1,63 @@
+// SPDX-License-Identifier: GPL-3.0-only
+package com.SaintAlfonzo.creativeelements.temperature;
+
+import javax.annotation.Nullable;
+
+import net.minecraft.core.BlockPos;
+import net.minecraft.server.level.ServerPlayer;
+import net.minecraft.tags.FluidTags;
+import net.minecraft.world.level.Level;
+import net.minecraft.world.level.material.FluidState;
+
+/**
+ * What a player's surroundings are after the world temperature (plan_cold_sweat.md 2.2 factors 4 and 5; phase 5): the
+ * fluid the player is in (2.10), heat and cold sources (2.11, {@link BlockHeat}), wetness (2.9, {@link Wetness}) and
+ * waterskins held in the hotbar or offhand (the Cold Sweat bridge sets {@link #held}). Once a second from
+ * {@link BodyTemperature#onPlayerTick}, before clothing ({@link Clothing#target}).
+ */
+public final class Surroundings {
+
+	private Surroundings() {}
+
+	/** Held waterskins: fills {@code out} with each one's water, returns how many (Cold Sweat bridge). */
+	public interface Held {
+		int waters(ServerPlayer player, double[] out);
+	}
+
+	@Nullable public static volatile Held held;
+
+	public static double of(ServerPlayer player, BlockPos eyes, double world) {
+		TempParams p = WorldTemperature.params();
+		HeatParams h = BlockHeat.heat();
+		Level level = player.level;
+		double s = world;
+		// 4: the fluid the player is in
+		boolean water = false;
+		if (player.isInLava()) {
+			s = TempParams.MAX; // lava: burning (2.10)
+		} else if (player.isInWater()) {
+			water = true;
+			double sub = player.isEyeInFluid(FluidTags.WATER) ? 1 : 0.5;
+			s = HeatRules.inFluid(s, WaterTemp.at(level, player.blockPosition()), sub);
+		} else {
+			FluidState feet = level.getFluidState(player.blockPosition());
+			FluidState top = level.getFluidState(eyes);
+			FluidState in = !top.isEmpty() ? top : feet;
+			if (!in.isEmpty()) {
+				double t = FluidHeat.fixed(in.getType());
+				if (!Double.isNaN(t)) s = HeatRules.inFluid(s, t, !top.isEmpty() ? 1 : 0.5);
+			}
+		}
+		// 5: sources (water: those under it heat it through blocks)
+		s = BlockHeat.forPlayer(player, water ? player.blockPosition() : eyes, s, water);
+		// wetness (2.9), then held waterskins
+		s = Wetness.second(player, s, p, h);
+		Held hook = held;
+		if (hook != null) {
+			double[] waters = new double[10];
+			int n = hook.waters(player, waters);
+			s = HeatRules.held(s, waters, n, h);
+		}
+		return TempScale.clamp(s);
+	}
+}

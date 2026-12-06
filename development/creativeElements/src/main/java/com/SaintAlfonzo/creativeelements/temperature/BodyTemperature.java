@@ -72,10 +72,13 @@ public final class BodyTemperature {
 		TempParams p = WorldTemperature.params();
 		BlockPos eyes = new BlockPos(player.getEyePosition());
 		double world = WorldTemperature.at(player.level, eyes);
-		player.getPersistentData().putDouble(WORLD, world);
+		// phase 5: the fluid the player is in, heat and cold sources, wetness and held waterskins (Surroundings);
+		// acclimation keeps following the world temperature itself
+		double around = player instanceof net.minecraft.server.level.ServerPlayer sp0 ? Surroundings.of(sp0, eyes, world) : world;
+		player.getPersistentData().putDouble(WORLD, around);
 		// phase 4: clothing, insulation and the Hearth move what the body drifts to (2.7, 2.13); acclimation follows
 		// the surroundings themselves (CS-59)
-		double target = Clothing.target(player, world);
+		double target = Clothing.target(player, around);
 		player.getPersistentData().putDouble(TARGET, target);
 		if (!player.isCreative() && !player.isSpectator()) Acclimation.tick(player, world, 1.0);
 		double factor = factor(player, eyes, p);

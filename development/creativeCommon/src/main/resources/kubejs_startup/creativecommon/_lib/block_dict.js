@@ -300,6 +300,14 @@ b.t_srm_not_containables = '#snowrealmagic:not_containables';  // blocks SRM nev
 b.t_salt_meltables = '#salt:meltables';                         // The Salt's own melt tag (item click, no-Common fallback); Creative Delight salt/block_tags.js follows melting/saltable
 b.t_fire = '#minecraft:fire';                                   // fire, soul fire, modded fires
 b.t_campfires = '#minecraft:campfires';
+// Glass near heat (Creative Elements glass/GlassHeat.java, rows temperature #34, #35): lava within 2 shatters glass,
+// these sources on a face soot it to dirty glass; heat-proof glass is exempt from both
+b.t_glass = '#forge:glass';
+b.t_glass_panes = '#forge:glass_panes';
+b.t_glass_tinted = '#forge:glass/tinted';
+b.t_glass_panes_tinted = '#forge:glass_panes/tinted';
+b.t_heat_proof_glass = '#creativeelements:heat_proof_glass';
+b.t_glass_soot_sources = '#creativeelements:glass_soot_sources';
 b.ice = 'minecraft:ice';
 b.frosted_ice = 'minecraft:frosted_ice';
 b.packed_ice = 'minecraft:packed_ice';

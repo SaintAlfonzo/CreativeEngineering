@@ -160,6 +160,9 @@
   "brewinandchewin.wthit.keg.temperature": "Temperature",
   "brewinandchewin.wthit.keg.fermenting": "Fermenting",
   "brewinandchewin.wthit.keg.progress": "%s %s%%",
+  "brewinandchewin.wthit.keg.heat": "%s (%s)",
+  "brewinandchewin.wthit.keg.speed": "Keg speed",
+  "brewinandchewin.wthit.keg.speed_value": "%s%%",
   "config.waila.plugin_brewinandchewin": "Brewin' And Chewin'",
   "config.waila.plugin_brewinandchewin.keg": "Keg Fermentation"
 }
