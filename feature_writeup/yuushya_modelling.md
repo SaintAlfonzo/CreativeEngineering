@@ -88,7 +88,9 @@ Lang has `item.yuushya.cube_12` (Small Pillar) with no item registered; harmless
   anyway), the optional `yuushya` content mod dependency.
 - **Recipes**: 17 -> 52 (6 shaped, 15 shapeless, 31 stonecutting); the 17 old ids keep their names.
 - **Loot**: `blocks/showblock` (was in 2.2) and new `blocks/itemblock` (self drop, survives explosion). No Text Block
-  table (it drops via its item code).
+  table yet; the owner ruled 2026-12-05 to add a recipe and a loot table, fix `isShown` if it is an upstream bug, show the hex
+  color field and fix color and font pick with nothing selected (`mod-integration #111` to `#114`, planned; Item Block REMOVE queueing and
+  the No Collision label: `#115`, `#116`).
 
 ### 1.5 Upstream bugs
 

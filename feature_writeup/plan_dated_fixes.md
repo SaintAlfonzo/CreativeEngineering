@@ -31,6 +31,9 @@ The order is an agent default.
 | 9 | Small leftovers | `ui/wthit #14`, `performance-and-server #24`, `process #12`; close `structures/terrain #7` and retire test SQ-WG30-D03 (section 2.1) | nothing |
 | 10 | Run again, then decide: the poppy item | `mob-and-block-tweaks #6` | a scratch run |
 | 11 | Retest the built fixes (section 3) | 68 Testing rows | a scratch run |
+| 10a | Build the 2026-12-05 rulings (section 4.19): weeds `crops #61`; TNT owner hurt `tnt-and-portal #41`; wine on a coaster `brewin-port #1`; Organic Mash on hops `vintage-delight-port #2`; Text Block and Item/Entity Block screens `mod-integration #111` to `#116`; iceboatnerf removal `mod-integration #110`; meteorite `meta-structures #2`; Cozy cat `server-stability #8` | listed rows | nothing |
+| 10b | Renders and reviews: Ancient Roll `texture-tooling #3`, `#4`; structures over deep water `terrain-adaptation #2`; block state cut list `performance-and-server #29` | listed rows | owner marks, `pack/server #21` |
+| 10c | Doc pass SF-D8 stale numbers | `process #14` | nothing |
 | - | Owner only | `process #11`, `pack/server #21` (DF11), `blocks/flower-pots #10`, `performance-and-server #8` | owner |
 | - | Pinned | `largecontent/mod-additions #2` | owner |
 
@@ -78,8 +81,11 @@ Remaining work, in order:
 | Void pepper | Does not spread (SV-R1), so the SQ-EDL-03 failure is an outdated test |
 | Dragon armor | Helmet 9, chestplate 12, leggings 11, boots 8 (SV-R3), not the split of 2026-11-16 |
 | Refilling a salt lick | Rock Salt refills it (2026-11-16), not salt layers as on 2026-11-14 |
-| Flooded cabins under oceans | Accepted (C2 in [plan_worldgen_edit.md](old_plans_need_execute/plan_worldgen_edit.md)); only a hole in the seabed is a defect. SQ-WG30-D03 still asks for dry cabins |
+| Flooded cabins under oceans | Accepted (C2 in [plan_worldgen_edit.md](old_plans_need_execute/plan_worldgen_edit.md)); only a hole in the seabed is a defect. SQ-WG30-D03 is retired (close `structures/terrain #7`) |
 | Ghast Brew | Removed (2026-11-25, `largecontent/mod-additions #44`); the run asked about it |
+| TNT shrapnel and its lighter | Hurts the lighter (2026-10-29, confirmed 2026-12-05, `tnt-and-portal #41`); the code and TN-03 had it immune |
+| Organic Mash on hops | Advances age 3 (DF12), replacing the one-stage ruling of SX-R10 |
+| Wine on a coaster | Placeable (SF-D4); AL-93 and the user check were rewritten |
 
 ### 2.2 Failures of the last run (r1204) and who owns them
 
@@ -94,7 +100,7 @@ Remaining work, in order:
 | SQ-HH-1563, SQ-DNR-E-02, SQ-GFB-02 | `hearth-and-harvest #7`, `locate #7`, `pack/server #25` | 1.3.1 |
 | SQ-MT-07, SQ-W2FP-06, SQ-W2FR-07 | `mod-integration #100`, `hostile-delight #2`, `#3` | 1.3.1 |
 | SQ-W2E-08, SQ-W2E-10, SQ-WO-20 | `gear-tuning #3`, `item-physics #18`, `mob-and-block-tweaks #5` | 1.3.1 (DF4, DF5) |
-| SQ-W2FR-08 | none: Dragon Tonic stack, R4-3 | 1.3.1 |
+| SQ-W2FR-08 | none: Dragon Tonic stack, answered as R4-3 in the 1.3.1 plan (Dragon Brew, stack 32) | 1.3.1 |
 | SQ-PS15B-24 | `tooling/scratch-1115-follow-ups #23` | 1.3.1 |
 | SQ-EFB-10, SQ-WGE-05b (server crashes) | `server-stability #2`, `#4` | 1.3.1 |
 | SQ-HH-307, SQ-LGM-07, SQ-ROLL-11, SQ-VTD8-03, SQ-W3D-13, SQ-W3G-06, SQ-W4D-08 | see its section 2 | food and farming |
@@ -107,7 +113,7 @@ Remaining work, in order:
 
 | Subject | Rows |
 |---|---|
-| Alcohol | `alcohol/vineryport #24` |
+| Alcohol | `alcohol/vineryport #24` (AL-93 retargeted: wine shows the coaster line, see `brewin-port #1`) |
 | Creative mods | `creative-brewing #1`, `#2`; `creative-calendar #1`; `creative-common-publish #16`; `creativecommon/publish #5`; `licence/cd #4` |
 | Gear and combat | `camera-bags #5`; `gear-tuning #2` |
 | Interface and jei | `effect-text #1`; `jei/jei-coverage #29`; `ui/misc #7`; `ui/tooltips #16` |
@@ -125,13 +131,19 @@ Remaining work, in order:
 
 ### 3.2 Looks for the owner
 
-Structures: SQ-EFB-01, -03, -04, -05, -07, -10, -13 (dead street ends), -14, SQ-META31-02, -03, -06, SQ-SB-06 (mansion),
+Structures: SQ-EFB-16 (water deeper than 2 under a structure: multi-angle screenshots, DF9, `terrain-adaptation #2`), SQ-EFB-01, -03, -04, -05, -07, -10, -13 (dead street ends), -14, SQ-META31-02, -03, -06, SQ-SB-06 (mansion),
 SQ-SVA-02, -04. Other: SQ-EF-05, SQ-FTW-03, SQ-PSW-05, SQ-SPF-100, SQ-MOB-N8.
 
 ### 3.3 Not run when r1204 stopped
 
 7 wild crop, flower and animal tests; about 115 of the 150 tests that have waited longest; 13 repaired tests. The
 commands to resume are in [the run doc](testing/scratch_run_2026-12-03b.md), section 5 "Resume".
+
+### 3.4 Retired or retargeted by section 4.19 (2026-12-05)
+
+Retired: SQ-CS2-02, -03 (DF8), FX-05 and CIC-23 (SF-D9), SQ-WG30-D03. Retargeted: AL-93 and AL-52 (SF-D4), TN-03 (SF-D3,
+waits on `tnt-and-portal #41`), CR-16 and CR-108 (SF-D2), SQ-HOP-12 (DF12), MB-59 and BM-08 (SF-D7), SQ-WG30-C02 (radius 1000,
+DF13). Confirm next run, owner rules after: VB-12, NE-17, VN-18, CORN-09, NP-06 (`generators-and-tests #54`).
 
 ## 4. Owner rulings
 
@@ -610,3 +622,4 @@ questions, failures and looks moved here.
 - 2026-12-04: the rows of steps 1 to 9 and the failures of section 2.2 moved to [plan_serious_fixes.md](plan_serious_fixes.md), with their diagnoses; DF1 to DF7 stay in this plan's decisions doc.
 - 2026-12-05: 12 rows (section 1.1), Yuushya questions Q1 to Q6 and T-OJ7 moved here (owner, 2026-12-05).
 - 2026-12-05: every open item of the decisions doc answered (owner), rulings in section 4.19; rows added or logged per ruling.
+- 2026-12-05: doc pass (owner: update all docs): sections 1, 2, 3 and 6 brought in line with 4.19; the decisions doc dropped the stale list of ids asked in the 1.3.1 doc; writeups of TNT shrapnel, hops, Yuushya, Ancient Roll, structure tuning and user checks updated. No changelog bullet (nothing built).

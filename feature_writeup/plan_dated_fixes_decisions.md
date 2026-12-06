@@ -16,8 +16,5 @@ No open questions: every item was answered by the owner on 2026-12-05 and became
 
 ## Asked in another doc
 
-- [plan_1.3.1_decisions.md](plan_1.3.1_decisions.md): REL-1 (settings lost on update), R4-3 (Dragon Tonic stack), R4-4
-  (Blazing Apple), R4-5 and R4-6 (structure tests), SR-D3, SR-D4, CR-D3 (`performance-and-server #8`), T-OJ6
-  (`blocks/flower-pots #10`), CR-D2 (tests SQ-UPG-01 to -16 need the old 1.2 jars; new option: retire them, as both
-  machines run 1.3.0).
-- Already answered: R4-1 (crow nests, 1 in 6 forest chunks) and R4-2 (golden roll, always edible).
+Only the owner looks B-1 to B-8 in [plan_1.3.1_decisions.md](plan_1.3.1_decisions.md) are open there; REL-1, R4-3 to R4-6,
+SR-D3, SR-D4, CR-D3, T-OJ6 and CR-D2 are answered (2026-12-05) and no longer listed in it.
