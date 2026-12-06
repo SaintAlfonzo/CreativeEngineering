@@ -285,7 +285,7 @@ after the owner's D8-D9 answers.
 
 ## 5. Decisions
 
-Moved 2026-12-04. Open questions are only in [plan_cold_sweat_decisions.md](plan_cold_sweat_decisions.md); the owner's
+Moved 2026-12-04. No questions are open (the decisions doc was deleted 2026-12-05); the owner's
 temperature rules are in [plan_cold_sweat.md](plan_cold_sweat.md) section 2 and replace the defaults named in this report.
 
 | Old id | Now |

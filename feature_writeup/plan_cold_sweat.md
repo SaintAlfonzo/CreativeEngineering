@@ -4,8 +4,8 @@
 **Type:** plan ([layout.md](todo/layout.md) type b). The running record for adding Cold Sweat and replacing its
 temperature rules with the pack's own. Row status and row text stay in `todo.csv`.
 
-Rows: `python3 tools/todo.py find --plan plan_cold_sweat.md --open`. Open decisions:
-[plan_cold_sweat_decisions.md](plan_cold_sweat_decisions.md). What the mod contains, its overlaps with the pack and the
+Rows: `python3 tools/todo.py find --plan plan_cold_sweat.md --open`. No open decisions (the decisions doc was
+deleted 2026-12-05 when its last items were answered). What the mod contains, its overlaps with the pack and the
 steps to add the jar: [cold_sweat.md](cold_sweat.md).
 
 ## 1. Order
@@ -17,7 +17,7 @@ Nothing is built. Phases build in this order; rows inside a phase can go in any 
 | 0 | New mod Creative Elements; the parts listed in section 5 move into it first | `creative-split #1` | nothing |
 | 1 | Add the jar: configs, item merges, tags, loot, potions, names (cold_sweat.md section 4) | `largecontent/mod-additions #77` | nothing |
 | 2 | The scale and the world temperature, checked on the height graph before the rest is tuned | `temperature #1`, then `#2`, `#3`, `#4`; `#5` (graph) with them | phase 0 |
-| 3 | What the player feels and sees | `temperature #6`, `#7`; art `#26` | phase 2; art waits on CS-30 to CS-32 (tools built) |
+| 3 | What the player feels and sees | `temperature #6`, `#7`; art `#26` | phase 2; art picked (2.6), textures still to build |
 | 4 | Clothing, food, Hearth fuel | `temperature #8`, `#18`, `#19` | phase 2 |
 | 5 | Water, fluids, wetness, heat sources | `temperature #10` to `#16`, `blockrunner #32` | phase 2 |
 | 6 | Mobs | `temperature #9`, `#20` to `#25` | phases 2 and 4 |
@@ -138,14 +138,24 @@ extreme level also has all the effects of the milder ones on its side.
   detail: hovering over the icon in the inventory then shows exact numbers and acclimation. Power Grid's Thermometer
   block is renamed "Wire Thermometer".
 
-Art (`temperature #26`; tools of `texture-tooling #2` built). Sheets: [temp_icon_options.png](cold_sweat/temp_icon_options.png),
-[art_candidates.png](cold_sweat/art_candidates.png),
+Art (`temperature #26`; tools of `texture-tooling #2` built). Picked sheets:
+[levels_picked.png](cold_sweat/levels_picked.png) and [level_marks.png](cold_sweat/level_marks.png) (the owner's own-skin
+sheet is not kept in the repo). Earlier option sheets: [temp_icon_options.png](cold_sweat/temp_icon_options.png),
+[base_cold.png](cold_sweat/base_cold.png), [base_hot.png](cold_sweat/base_hot.png),
+[round_outline_cold.png](cold_sweat/round_outline_cold.png), [art_candidates.png](cold_sweat/art_candidates.png),
 [thermometer_levels.png](cold_sweat/thermometer_levels.png), [burning_hearts.png](cold_sweat/burning_hearts.png).
 
-- Level icons: the flame from vanilla's Fire Resistance icon and the snowflake from Cold Sweat's Ice Resistance icon, cut
-  out and put on a new background, one palette per level (CS-31, CS-32).
-- HUD marks: 8 px, bottom right. World: the Supplementaries globe without its gold stand. Body: CS-30 (a leather
-  chestplate stands in for now).
+- Level icons (owner, 2026-12-05): the vanilla round advancement frame recolored with one block or item palette per
+  level, with a 1 px outline around the frame in a darkened copy of the palette. Freezing lapis lazuli, cold blue ice,
+  chilly permafrost (snowflake from Cold Sweat's Ice Resistance icon, doubled); warm blaze rod and hot pumpkin (the Buzzier
+  Bees Sunny icon, as is), burning red nether bricks (the flame from vanilla's Fire Resistance icon, doubled). Made at
+  4x (112 px) from the 28 px frame, each icon with a 1 px outline: freezing the background's 2nd color from the center,
+  cold and chilly that color darkened to 70%, warm, hot and burning 82% of the background's average color.
+- HUD marks (owner, 2026-12-05): a globe for the environment temperature (the Supplementaries globe without its gold
+  stand, 50 px on the 112 px icon) and the player's skin head plus its hat layer for the player's temperature (40 px),
+  at the bottom right, pushed 8 px past the icon corner. When the two differ the icon is shown with the mark of each;
+  otherwise the blank icon is shown. When the player's skin cannot be loaded the Steve head is used. Chestplate marks
+  are dropped.
 - Thermometer level textures: drawn by the owner (the 8 Cold Sweat states do not fit 7 levels).
 - Hearts: vanilla's frozen heart for every cold use (Cold Sweat's frozen heart art is not used). Burning hearts: vanilla's
   frozen heart recolored with the lava palette.
@@ -338,3 +348,4 @@ Java classes):
 - 2026-12-05: `texture-tooling #2` built (cut and keep-only selection, keep and cut mask modes, scale-down, crop);
   level icons, backgrounds and corner marks made with it in
   [temp_icon_options.png](cold_sweat/temp_icon_options.png); CS-30 to CS-32 restated on that sheet.
+- 2026-12-05: art rulings (level icons, outlines, marks) written into 2.6; the decisions doc is empty and deleted.
