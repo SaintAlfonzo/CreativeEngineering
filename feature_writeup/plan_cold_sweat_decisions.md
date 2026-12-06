@@ -12,3 +12,7 @@ proposal.
 - **FB-5** (`temperature #31`): which hanging icicle the pack uses (sheets
   [hanging](cold_sweat/icicle_lengths_iw_vs_26.4.png), [floor](cold_sweat/icicle_floor_iw_vs_26.4.png)). Rec: the 26.4 block with Immersive Weathering's
   icicle item. Alt: Immersive Weathering's block and item; or both blocks with one item. Answer:
+- **FC-1** (`biomes #21`): the despawn timer after which an emptied corpse rises. Rec: 5 minutes after the last item is
+  taken. Alt: another time, or counted from when the corpse first loads. Answer:
+- **FC-2** (`temperature #33`): does the player frost overlay show without armor? Rec: yes, on the body or on worn
+  armor. Alt: only over worn boots and chestplate, like the corpses. Answer:
