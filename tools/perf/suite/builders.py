@@ -42,3 +42,21 @@ def stacks_nbt(item, slots, count=64):
 def gamerules_fixed(time=6000):
 	"""Reproducible world state: no day or weather cycle, fixed time."""
 	return ["gamerule doDaylightCycle false", "gamerule doWeatherCycle false", f"time set {time}", "weather clear"]
+
+
+def grid_fill(x0, z0, n, width, y, block):
+	"""n copies of `block` (state and NBT allowed) packed in rows of `width` along x from (x0, z0), rows along z:
+	one fill for the full rows, one for the rest."""
+	out = []
+	rows, rest = divmod(n, width)
+	if rows:
+		out.append(f"fill {x0} {y} {z0} {x0 + width - 1} {y} {z0 + rows - 1} {block}")
+	if rest:
+		out.append(f"fill {x0} {y} {z0 + rows} {x0 + rest - 1} {y} {z0 + rows} {block}")
+	return out
+
+
+def side_for(n, per_block=1.0, least=8):
+	"""Side of a square holding n things at per_block blocks of side each (pens, boxes, fields)."""
+	import math
+	return max(least, int(math.ceil(math.sqrt(n) * per_block)))

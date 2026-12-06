@@ -1,12 +1,13 @@
 # Scratch runner claim
 
 One session runs scratch servers or clients at a time (skill `scratch-test`, part B1). Claim this file before
-Updated: 2026-12-06 05:15
+Updated: 2026-12-06 14:50
 State: idle
 Runner: -
 ETA: -
 Phase: -
-Run: r1206w stopped 2026-12-06 05:06 (owner wrap-up): 3/8 steps done (stopped, resumable); qrun.py drive status r1206w
+Run: r1206ps finished 2026-12-06 14:45: worldgen STRS-01 to -04 (2 PASS, 2 FAIL: Distant Horizons heap, #33) and per-mod ramps STRS-10 to -25 (14 PASS, 1 FAIL third-party #35, 1 INCONCLUSIVE); [scratch_run_2026-12-06b.md](scratch_run_2026-12-06b.md) 8
+Previous: r1206w stopped 2026-12-06 05:06 (owner wrap-up): 3/8 steps done (stopped, resumable); qrun.py drive status r1206w
 Previous: r1204k stopped 2026-12-04 12:58: 2/3 steps done (stopped, resumable); qrun.py drive status r1204k
 Previous: r1201d stopped 2026-12-02 16:53: 85/94 steps done (stopped, resumable); qrun.py drive status r1201d
 Previous: r1130w2 stopped 2026-11-30 17:38: 58/284 steps done (stopped, resumable); qrun.py drive status r1130w2
@@ -17,7 +18,8 @@ Previous: r1129g finished 2026-11-29 03:55: wave 1 gate finish, 8 server rows PA
 Previous: r1126gp finished 2026-11-26 01:07: SQ-CMP-39, -40, SQ-IP-15, CQ-RPS-14, CQ-CMP-37, -41 PASS (scratch_run_2026-11-24.md 10)
 ```
 
-Last run: 2026-12-06 r1206 STOPPED (owner wrap-up 05:05): latest changes 2026-12-04 to -05, 54 rows PASS 39, FAIL 5, BATCH-FAULT 8, LOOK 1; worldgen rows, reruns and client rows deferred, resumable; [scratch_run_2026-12-06.md](scratch_run_2026-12-06.md) section 5.
+Last run: 2026-12-06 r1206ps DONE (session creativeengineering2-68, 06:35 to 14:50, performance stress, plan_performance.md): worldgen and per-mod ramps; findings performance-and-server #33, #34, #35; [scratch_run_2026-12-06b.md](scratch_run_2026-12-06b.md) 8.
+Run before that: 2026-12-06 r1206 STOPPED (owner wrap-up 05:05): latest changes 2026-12-04 to -05, 54 rows PASS 39, FAIL 5, BATCH-FAULT 8, LOOK 1; worldgen rows, reruns and client rows deferred, resumable; [scratch_run_2026-12-06.md](scratch_run_2026-12-06.md) section 5.
 Run before that: 2026-12-04 r1204y (Yuushya phases A and B): phase B rows 6 checks PASS, shots for the owner, scratch_run_2026-12-03b.md section 7.
 Run before that: 2026-12-04 r1204w STOPPED (owner wrap-up 18:25): 25 rows have a result, 33 not run; resumable, see [scratch_run_2026-12-03b.md](scratch_run_2026-12-03b.md) section 6.
 Run before that: 2026-12-04 r1204 STOPPED (owner wind-down 12:57): 284 rows latest PASS 215, FAIL 30, BATCH-FAULT 24, LOOK 5, OWNER 5, CRASH 2, INCONCLUSIVE 2, HARNESS 1; resumable, see [scratch_run_2026-12-03b.md](scratch_run_2026-12-03b.md) section 5.
