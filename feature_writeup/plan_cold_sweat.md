@@ -6,7 +6,7 @@ replacing its temperature rules with the pack's own) and for snow (deep snow, th
 drifts in worldgen). Row status and row text stay in `todo.csv`.
 
 Rows: `python3 tools/todo.py find --plan plan_cold_sweat.md --open`. Open decisions:
-[plan_cold_sweat_decisions.md](plan_cold_sweat_decisions.md) (empty on 2026-12-05). What the mod contains, its overlaps with the pack and the
+[plan_cold_sweat_decisions.md](plan_cold_sweat_decisions.md) (CS-34 to CS-37 open, raised by phase 0). What the mod contains, its overlaps with the pack and the
 steps to add the jar: [cold_sweat.md](cold_sweat.md).
 
 **Merged on 2026-12-05** (owner: "snow and cold sweat should be merged into 1 plan"): the snow plan (itself merged on
@@ -753,3 +753,5 @@ To check at build: Serene Seasons melt on deep drifts, Snow! Real Magic snow gra
 - 2026-12-05: scratchpad intake: rows `temperature #34` to `#36` (glass near heat, heat-treated glass, soul fire); CSD-1, CSD-2 asked.
 - 2026-12-06: CSD-1 and CSD-2 ruled (section 3.9); decisions doc empty and kept.
 - 2026-12-06: CSD-2 refined: soul fire cools down to warm (owner).
+- 2026-12-06: phase 0 built: Creative Elements split out of Creative Compat (`creative-split #1`; layout and gotchas in
+  [creative-elements-split](agent_notes/creative-elements-split.md)); CS-34 to CS-37 opened with their defaults built.

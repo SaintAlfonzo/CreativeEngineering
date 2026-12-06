@@ -7,8 +7,9 @@ Moved out of CLAUDE.md 2026-12-01 (process slim-down session 1). Read before wor
   datapack files.
 - `development/` = in-tree mods: `creativeCommon` (the shared core, mod id `creativecommon`), `creativeEngineering`
   (machines and engineering, mod id `creativeengineering`), `creativeEquipment`, `creativeMagic`, `creativeLabels`,
-  `exposureBackport`, the carved Creative jars (`creativeCompat`, `creativeCalendar`, `creativeDevtools`), and three
-  bundles: `creativeWorldgen` (worldgen and fauna; members More Mooblooms and Baby Mobs), `creativeDelight` (food;
+  `exposureBackport`, the carved Creative jars (`creativeCompat`, `creativeElements` (world physics and
+  temperature, split from Compat; [creative-elements-split](creative-elements-split.md)), `creativeCalendar`,
+  `creativeDevtools`), and three bundles: `creativeWorldgen` (worldgen and fauna; members More Mooblooms and Baby Mobs), `creativeDelight` (food;
   its ports and repacks, Veggies, Vintage, Fungi, Miner's and Display included, are members in `members/`) and
   `creativeBrewing` (brewing, alcohol, potions; nests the Vinery and Brewin' ports, `members/vinery`,
   `members/brewin`). Root `settings.gradle` + `build-logic/` build them all.
