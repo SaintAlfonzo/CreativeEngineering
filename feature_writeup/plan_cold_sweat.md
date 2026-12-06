@@ -28,7 +28,7 @@ can go in any order unless noted. Snow steps (S) run beside them.
 | S3 | Deep snow (1.3.1 step 3), in this order | `blockrunner #26`, then `mod-integration #59`, `blockrunner #27`, `#28`, `#29`, `mod-integration #63`; any time: `blockrunner #24`, `mod-integration #60` | Creative Compat (see the note below) | `blockrunner #29`: phases 2 and 4; `mod-integration #63`: nothing |
 | S4 | No jar needed | `blockrunner #30`, `#31`, `mod-integration #64` | KubeJS | nothing |
 | S5 | In-game checks still open on built rows | `mod-integration #13` to `#26` | game | owner asks for a run |
-| S6 | Snow drifts (6.6), unpinned 2026-12-05 | `biomes #18` to `#21` | Creative Worldgen, Creative Loot | `blockrunner #26`; `#21`: WD-H7 and `temperature #20` |
+| S6 | Snow drifts (6.6), unpinned 2026-12-05 | `biomes #18` to `#21` | Creative Worldgen, Creative Loot | `blockrunner #26`; `#21`: WD-H8 and `temperature #20` |
 | 0 | New mod Creative Elements; the parts listed in section 5 move into it first | `creative-split #1` | Creative Elements | nothing |
 | 1 | Add the jar: configs, item merges, tags, loot, potions, names (cold_sweat.md section 4) | `largecontent/mod-additions #77` | pack | nothing |
 | 2 | The scale and the world temperature, checked on the height graph before the rest is tuned | `temperature #1`, then `#2`, `#3`, `#4`; `#5` (graph) with them | Creative Elements | phase 0 |
@@ -262,6 +262,15 @@ top. Clothing and armor also work in cosmetic slots, with a tooltip saying so.
 - Floor icicles, both mods: [icicle_floor_iw_vs_26.4.png](cold_sweat/icicle_floor_iw_vs_26.4.png).
 - Icicle lengths, both mods: [icicle_lengths_iw_vs_26.4.png](cold_sweat/icicle_lengths_iw_vs_26.4.png). Which hanging
   icicle the pack uses: FB-5.
+- **Icicle facts** (read in the 26.4-rc-1 and Immersive Weathering 1.2.10 classes, 2026-12-05): 26.4 grows a column to
+  4, Immersive Weathering's growth code searches to 7; cave generation and stacking by hand are not held to those. 26.4's
+  attached base is the first segment of a column whose support is not an icicle (set on placement and by the cave
+  cluster); Immersive Weathering has none. All lengths 1-7: [26.4](cold_sweat/icicle_pairs_26.4.png),
+  [Immersive Weathering](cold_sweat/icicle_pairs_iw.png).
+- **Frozen corpse look** (WD-H7, owner, 2026-12-05): "disrobed stray, give me a isometric render of it laying down. also
+  show with the frostbitten frost layer. both frostbitten variants will be used laying down"; parts mixed on: Frostbite
+  clothes and frost layer. Preview: [frozen_corpse_lying.png](cold_sweat/frozen_corpse_lying.png). Which of its six
+  become corpses: WD-H8.
 - **Frostbitten** (`temperature #20`): Minecraft 26.4's Frostbite, ported and renamed. Ice ball item and projectile,
   freezing hits, walks on powder snow, own spawns in cold biomes and ice caves. Sometimes spawns holding an icicle that
   hits like a stone or copper knife, has 4 durability, and never breaks while a Frostbitten holds it.
@@ -639,7 +648,7 @@ depth         0  1  2  2  4  4  4  6  6  8  8  8  12 12 8  8  6  6  4  4  2  2  
 - Logs and leaves stay; small plants inside a patch become snow-holding cells (WD-H3).
 - No deep traps within 128 blocks of the world spawn; no passive mobs generated inside a deep trap (WD-H4).
 - Frozen corpse (`biomes #21`): a motionless body with cold equipment loot at the bottom of 1 in 10 deep traps. Its
-  texture is a mix of the Frostbitten and an ice skeleton; sources and palette are open (WD-H7).
+  texture is a mix of the Frostbitten and an ice skeleton; sources ruled under WD-H7 (2.8); which looks generate is WD-H8.
 - Debug config option, off by default: worldgen places glass in place of every full 8-layer snow cell, so shapes can be seen from outside (dev viewing, for the size and rarity evaluation).
 
 To check at build: Serene Seasons melt on deep drifts, Snow! Real Magic snow gravity and plant-holding cells, and the existing Immersive Weathering permafrost and cryosol melt rules.
@@ -688,3 +697,4 @@ To check at build: Serene Seasons melt on deep drifts, Snow! Real Magic snow gra
   height, storms go on to 32.
 - 2026-12-05: FB-2, FB-3 and CS-33 ruled.
 - 2026-12-05: FB-4 ruled; floor icicle sheet and frozen corpse candidate sheet made.
+- 2026-12-05: WD-H7 ruled (disrobed stray base, Frostbite clothes and frost layer); icicle and corpse sheets made.
