@@ -5,8 +5,8 @@
 replacing its temperature rules with the pack's own) and for snow (deep snow, the Snow! Real Magic integration, snow
 drifts in worldgen). Row status and row text stay in `todo.csv`.
 
-Rows: `python3 tools/todo.py find --plan plan_cold_sweat.md --open`. Open decisions:
-[plan_cold_sweat_decisions.md](plan_cold_sweat_decisions.md). What the mod contains, its overlaps with the pack and the
+Rows: `python3 tools/todo.py find --plan plan_cold_sweat.md --open`. No decisions are open
+(2026-12-05). What the mod contains, its overlaps with the pack and the
 steps to add the jar: [cold_sweat.md](cold_sweat.md).
 
 **Merged on 2026-12-05** (owner: "snow and cold sweat should be merged into 1 plan"): the snow plan (itself merged on
@@ -302,6 +302,12 @@ top. Clothing and armor also work in cosmetic slots, with a tooltip saying so.
   share that gets it is FB-7. Sheet: [icicle_chosen_palette.png](cold_sweat/icicle_chosen_palette.png). Shared item
   icon in that palette, awaiting a yes: [icicle_item_preview.png](cold_sweat/icicle_item_preview.png) (FB-8).
 - Player frost with arms out: [player_snow_frost_arms_out.png](cold_sweat/player_snow_frost_arms_out.png).
+- **Base share** (FB-7, owner, 2026-12-05): "2/3 thin, 1/3 thick". *Reading:* of columns of length 4 or more, 2/3 of
+  thin and 1/3 of thick ones get the base.
+- **Icicle item icon** (FB-8, owner, 2026-12-05): recolored to the 26.4 palette.
+- **Frost overlay depths** (owner, 2026-12-05; replaces 4 layers, 1.25 and 1.75 above): the renders "all look good. set
+  the depth to add snowy feet to 2 layers, 10 layers for hands, 12 for shoulders". *Reading:* how far up the player the
+  snow reaches, in 2 px layers (8 to a block).
 - **Frostbitten** (`temperature #20`): Minecraft 26.4's Frostbite, ported and renamed. Ice ball item and projectile,
   freezing hits, walks on powder snow, own spawns in cold biomes and ice caves. Sometimes spawns holding an icicle that
   hits like a stone or copper knife, has 4 durability, and never breaks while a Frostbitten holds it.
@@ -733,3 +739,4 @@ To check at build: Serene Seasons melt on deep drifts, Snow! Real Magic snow gra
 - 2026-12-05: corpse rising, stray chest frost and player frost overlay written in; `temperature #33` added.
 - 2026-12-05: FB-5, FC-1, FC-2 ruled; icicle palette previews and the flush frost render made.
 - 2026-12-05: FB-6 ruled; combined icicle sheet, item icon preview and depth-sorted player frost renders made.
+- 2026-12-05: FB-7, FB-8 and the frost overlay depths ruled; the decisions doc is empty and deleted.

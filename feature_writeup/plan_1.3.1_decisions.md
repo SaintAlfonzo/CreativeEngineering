@@ -5,8 +5,8 @@
 
 Answer by id in chat ("CR-D2 rec, CMP-D1 alt 1") or after `Answer:`; "rec" takes the recommended option. An answered
 item moves to the plan (section 0, settled decisions) and leaves this file. The file is deleted when it is empty.
-Steps are the plan's section 11.2. Snow questions (SN-H, WD-H, SNOW-D2, SNOW-D3) are in
-[plan_cold_sweat_decisions.md](plan_cold_sweat_decisions.md), Raspberry Pie questions (RP-D, PL-1) in
+Steps are the plan's section 11.2. Snow questions (SN-H, WD-H, SNOW-D2, SNOW-D3) are ruled in
+[plan_cold_sweat.md](plan_cold_sweat.md), Raspberry Pie questions (RP-D, PL-1) in
 [plan_raspberry_pie_decisions.md](plan_raspberry_pie_decisions.md).
 
 ## Answer first
