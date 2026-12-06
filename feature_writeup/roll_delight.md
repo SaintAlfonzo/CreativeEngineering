@@ -102,7 +102,7 @@ that hand out rolls, a pot-cooked nether wart, and chopsticks that eat the off-h
 | Mushroom Roll / Slice | none (first vegetarian maki) | cabbage + brown mushroom colony in a roll | **added** (owner) |
 | Tobiko Roll | *overlaps w/ Oceanic Delight Fish Egg Roll / Slice* and Miner's Weird Caviar (fish roe) | Same idea (roe roll); Tobiko uses frog spawn, Oceanic uses fish eggs | **added** (owner); frogspawn source in 2.4 |
 | Golden Roll / Slice | *overlaps w/ Golden Food* (golden carrot, golden cooked cod / mutton) | Made from 2 iron + 3 gold ingots + golden carrot; a gold food outside the pack's golden-food rules | **added, folded into the golden food system** (2.3) |
-| Ancient Roll / Slice | none (pitcher plant, torchflower upstream) | Both upstream ingredients are 1.20-only (B2) | **added** (owner): Ancient Fruit + Chorus Flower (3.1) |
+| Ancient Roll / Slice | none (pitcher plant, torchflower upstream) | Both upstream ingredients are 1.20-only (B2) | **added** (owner): Ancient Fruit + Chorus Flower (3.1); kept, texture and recipe get rendered and reviewed (owner, 2026-12-05; `texture-tooling #3`, `#4`) |
 | Nether Roll | none (raw porkchop + cooked nether wart upstream) | | **added** (owner): raw pork, raw bacon or Prepared Flesh (3.1) |
 | Cooked Nether Wart | Farmer's Respite Nether Wart Sourdough uses wart, no cooked form exists | bowl food | **added** (owner); family and stack in 4.1 |
 | Legendary / Mythical Roll Medley | *overlaps w/ FD Rice Roll Medley* (`RiceRollMedleyBlock`, a `FeastBlock`, 8 servings, taken with an empty hand) | The FD medley already hands out rolls with no bowl, so the upstream behavior is the FD behavior | **added** (owner), built as the FD medley (3.2); D8 settled |

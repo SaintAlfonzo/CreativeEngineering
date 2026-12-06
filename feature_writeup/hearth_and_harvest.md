@@ -1043,7 +1043,7 @@ Scratch run r1126q (2026-11-26, [scratch_run_2026-11-26.md](testing/scratch_run_
 | HNH-99 | Alex's Mobs crow drops Crow Feathers, not feathers | |
 | HNH-100 | Waffle with Syrup shows its syrup model at each stack size | |
 | HNH-96 | Crow nests (N26-2): nest generates, crows use it alongside both crows in the eval; if kept, nests appear more often in villages | |
-| HNH-101 | Hops vine (4.9): a stick or empty hand on ages 0 to 2 does nothing; age 3 gives 1 to 2 hops and goes to age 1; bone meal, manure, tree fertilizer, IE and Botania fertilizer, organic mash grow it one age and are used up; the fertilizer bag grows it and loses 1 durability (SQ-HOP-12, -13, -04) | |
+| HNH-101 | Hops vine (4.9): a stick or empty hand on ages 0 to 2 does nothing; age 3 gives 1 to 2 hops and goes to age 1; bone meal, manure, tree fertilizer, IE and Botania fertilizer, organic mash grow it one age and are used up (Organic Mash instead advances age 3, like 3 bone meals: owner 2026-12-05, `vintage-delight-port #2`, planned); the fertilizer bag grows it and loses 1 durability (SQ-HOP-12, -13, -04) | |
 | HNH-102 | Straw rug, hay rug, canvas rug (4.9): breaking one shows the crack only on the 0 to 1 block box, no crack on the overhanging fringe; the rug itself still draws its fringe; a full block's crack is unchanged (CQ-HOP-02) | |
 
 ### 8.1 Scratch coverage (2026-11-08)

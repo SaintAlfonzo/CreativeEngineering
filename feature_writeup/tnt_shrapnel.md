@@ -29,7 +29,7 @@ or how much it hurts. Supplementaries' spiky bomb has its own shrapnel; this is 
 
 ### 2.1 What triggers a burst
 
-| Source | Burst | Owner (immune to its own shrapnel) |
+| Source | Burst | Owner (hurt by its own shrapnel, ruling 2026-12-05) |
 |---|---|---|
 | Primed TNT (lit block TNT) exploding | yes | whoever lit it (`Explosion#getSourceMob`), else none |
 | TNT minecart exploding | yes | same |
@@ -43,7 +43,8 @@ or how much it hurts. Supplementaries' spiky bomb has its own shrapnel; this is 
 - Each piece flies straight (no gravity) until it has gone `maxDistance` blocks, hits a block (it just stops: no block
   damage, no sticking), or hits a living thing: `damage` as a thrown-projectile hit (armor applies; a raised shield
   blocks it as a projectile, [shields.md](shields.md)), then it's gone.
-- It never hits its owner, item entities or spectators, and with `hitsNonLiving` false (default) nothing that is not
+- Ruling 2026-12-05 (`gameplay/tnt-and-portal #41`, planned): the player who lit the TNT is hurt too, so the code that excludes the
+  owner changes. It never hits item entities or spectators, and with `hitsNonLiving` false (default) nothing that is not
   alive: minecarts, boats, item frames and armor stands are passed through. Before this a burst broke nearby carts
   and turned TNT minecarts into items instead of letting them chain (the minecart half of `gameplay/tnt-and-portal #3`).
 - A burst fires at most `maxNearby` minus the pieces already flying within 32 blocks, so a chain of TNT keeps about 32
@@ -67,7 +68,7 @@ With the defaults: 24 pieces, about 12 blocks, 3 damage each; a mob standing clo
 
 ### Findings (2026-10-18)
 
-- **F1. The player who lit the TNT is immune to its shrapnel. Your call.** The owner is excluded from hits. TNT lit by
+- **F1. Settled (owner, 2026-12-05): shrapnel hurts the player who lit the TNT** (`gameplay/tnt-and-portal #41`; the text below is the earlier state). The owner is excluded from hits. TNT lit by
   redstone, a dispenser, fire or another explosion has no owner and hits everyone. Keep (no self-damage for the
   lighter), or include the owner. Owner 2026-10-29: "keep (shrapnel hurts the igniter)"; the two halves disagree
   (the code excludes the owner, `ShrapnelEntity#canHitEntity`), so confirm which is meant (TODO `gameplay/tnt-and-portal #2`).
@@ -107,8 +108,8 @@ Use a flat test area, armor off, a few zombies or armor stands around.
 - [ ] **TN-01 Burst:** light TNT with flint and steel -> a ring of iron-nugget fragments flies out roughly level and
   stops at about 12 blocks.
 - [x] **TN-02 Damage:** zombies 6-10 blocks away (outside the blast) take about 3 damage per hit. *2026-12-04 scratch server PASSED (r1204, SQ-W2G-10).*
-- [ ] **TN-03 Owner immune (F1):** stand 8 blocks away from TNT you lit -> no shrapnel damage; stand at the same spot when
-  a redstone-lit TNT goes off -> you're hit.
+- [ ] **TN-03 Owner hurt (F1, ruling 2026-12-05; waits on `gameplay/tnt-and-portal #41`):** stand 8 blocks away from TNT you lit -> shrapnel can damage you; the same spot
+  with a redstone-lit TNT -> you're hit too.
 - [ ] **TN-04 Shield:** raise an iron shield facing the TNT -> shrapnel blocked (shield sound), 60 % of each hit gets through (iron: physical 40 %).
 - [x] **TN-05 Minecart:** a TNT minecart over an activator rail -> burst. *2026-12-04 scratch server PASSED (r1204, SQ-W4G-09).*
 - [ ] **TN-06 Burning TNT item:** throw a TNT item into fire -> a small explosion, no block damage, and a burst.

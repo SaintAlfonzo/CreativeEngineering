@@ -1740,7 +1740,7 @@ cached box after earth fill has read it; not built.
 - [x] **ST-233 Islands [scratch]:** SQ-WG30-D02 PASSED 2026-10-30: 13 `/place feature` islands (7 over deep ocean,
   6 on land), one island each, all 16+ above sea and ground; the `over water` count label also fires on land when a
   sample point has grass or flowers (`WORLD_SURFACE_WG` vs `OCEAN_FLOOR_WG`).
-- [ ] **ST-234 Seabed [scratch]:** SQ-WG30-D03 FAILED 2026-10-30: 145 / 148 starts dropped per world, no seabed hole over
+- [ ] **ST-234 Seabed [scratch]:** SQ-WG30-D03 (retired 2026-12-05: flooded cabins under oceans are accepted, only a seabed hole is a defect; `structures/terrain #7`) FAILED 2026-10-30: 145 / 148 starts dropped per world, no seabed hole over
   any of 9 finds, but kept starts under the ocean still flood from cave or aquifer water below an intact seabed (jungle
   cabin [104, 84] on seed 8675309: box top 28, seabed 51, water around its floor; witch huts [-92, 0], [94, 93]).
 
