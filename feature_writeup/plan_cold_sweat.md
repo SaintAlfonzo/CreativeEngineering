@@ -25,7 +25,7 @@ can go in any order unless noted. Snow steps (S) run beside them.
 |---|---|---|---|---|
 | S1 | Two failed tests (6.5) | `mod-integration #15`, `#23` | Creative Compat | nothing |
 | S2 | Snow on ice (1.3.1 step 1) | `mod-integration #61` | Creative Common, KubeJS tags | nothing |
-| S3 | Deep snow (1.3.1 step 3), in this order | `blockrunner #26`, then `mod-integration #59`, `blockrunner #27`, `#28`, `#29`, `mod-integration #63`; any time: `blockrunner #24`, `mod-integration #60` | Creative Compat (see the note below) | `blockrunner #29`: SN-H18, SN-H19; `mod-integration #63`: SN-H20 |
+| S3 | Deep snow (1.3.1 step 3), in this order | `blockrunner #26`, then `mod-integration #59`, `blockrunner #27`, `#28`, `#29`, `mod-integration #63`; any time: `blockrunner #24`, `mod-integration #60` | Creative Compat (see the note below) | `blockrunner #29`: phases 2 and 4; `mod-integration #63`: nothing |
 | S4 | No jar needed | `blockrunner #30`, `#31`, `mod-integration #64` | KubeJS | nothing |
 | S5 | In-game checks still open on built rows | `mod-integration #13` to `#26` | game | owner asks for a run |
 | S6 | Snow drifts (6.6), unpinned 2026-12-05 | `biomes #18` to `#21` | Creative Worldgen, Creative Loot | `blockrunner #26`; `#21`: WD-H7 and `temperature #20` |
@@ -228,6 +228,28 @@ top. Clothing and armor also work in cosmetic slots, with a tooltip saying so.
 - **Zombies** (`temperature #21`): cold ones get Slowness and Weakness; 5% a minute to turn Frostbitten when cold, and
   they turn after 30 s freezing. Hot ones get Slowness and Weakness; 5% a minute to turn into a husk when hot, and they
   turn after 30 s burning, which puts them out.
+- **26.4 backports** (owner, chat 2026-12-05: "any 26.4 backports will be in a new mod called frostbitten backport"):
+  the Frostbitten and every other 26.4 backport go into the new mod Frostbitten Backport. Reference textures from
+  26.4-rc-1: [cold_sweat/mc264_rc1/](cold_sweat/mc264_rc1/).
+- **Ice ball and Freezing** (owner, 2026-12-05): both are backported. "ice ball should be 2 snow + 2 ice in an x
+  pattern, hammer on the cutting board similar to ice to ice cubes" (the cutting board part is asked as FB-1).
+- **Powder snow conversions** (owner, 2026-12-05): backported with leather armor blocking; the temperature-based
+  conversions above stay.
+- Compared with the pack on 2026-12-05: Immersive Weathering has icicles, thin ice and snow bricks, Architects Palette
+  has polished, chiseled and pillar packed ice, Terralith has `ice_caves` and `frostfire_caves` cave biomes. Sheets:
+  [icicles](cold_sweat/icicle_compare_26.4.png), [ice crystal](cold_sweat/ice_crystal_26.4.png),
+  [ice blocks](cold_sweat/ice_blocks_compare_26.4.png).
+- **26.4 blocks** (owner, 2026-12-05): packed ice bricks and ice crystals are added; "keep all 26.4 decorative blocks
+  and make iw/ap versions either an alternate recipe if one is already defined for those and/or a stonecutter recipe
+  from the 'vanilla' set". "icicle item from iw for the icicle item in the pack, but 26.4 ships the vanilla texture"
+  (*reading:* the pack has one icicle item, Immersive Weathering's; Frostbitten Backport alone uses the 26.4 texture).
+- **Ice caves** (owner, 2026-12-05): "port biome, disable in pack and move crystals/cold mob spawns in terralith ice
+  caves". Crevasses and snow patches in Terralith's biome: FB-3.
+- **Ice ball hammering** (FB-1, 2026-12-05): hammering an ice ball on the cutting board gives ice cubes (*agent
+  default:* 2).
+- Sheets for these: [icicle lengths](cold_sweat/icicle_lengths_26.4.png) (26.4-rc-1 code grows icicles to 4),
+  [brittle and thin ice stages](cold_sweat/brittle_thin_stages.png), [crevasse](cold_sweat/ice_crevasse_26.4.png) and
+  [snow patches](cold_sweat/ice_cave_snow_patches_26.4.png) (the last two drawn from the feature data).
 - **Frostbitten** (`temperature #20`): Minecraft 26.4's Frostbite, ported and renamed. Ice ball item and projectile,
   freezing hits, walks on powder snow, own spawns in cold biomes and ice caves. Sometimes spawns holding an icicle that
   hits like a stone or copper knife, has 4 durability, and never breaks while a Frostbitten holds it.
@@ -349,7 +371,7 @@ Read in the decompiled 2.4.5 source; not run.
 
 | Row or doc | Relation |
 |---|---|
-| Section 6 (snow), `blockrunner #29`, `#30` | Deep snow frost and the warm clothing audit. Both touch the clothing table (`temperature #8`); the order is open as SN-H18 |
+| Section 6 (snow), `blockrunner #29`, `#30` | Deep snow frost and the warm clothing audit. Both touch the clothing table (`temperature #8`); `blockrunner #29` waits for phases 2 and 4 (SN-H18) |
 | `blockrunner #21` | Less fall damage in passable layers, snow included; SN-H4 (6.3) sets the snow half |
 | `tooling/scratch-1115-follow-ups #23` | Jumping, falling and boots in layers; SQ-PS15B-24 fails (a cow still climbs out of a snow trench) |
 | `loot-tables #4` | Warm boots in a cold equipment loot table; also feeds the frozen corpse (`biomes #21`) |
@@ -422,11 +444,11 @@ From the question round of 2026-12-05 (rulings in 6.3). Lines marked *reading* a
 | Under stand height | No horizontal movement until back up to stand height, by climbing or digging |
 | Climbing, bare feet | Slow climb against the side of the pile at half the rate of a warm-boot wearer. *Reading:* under stand height holding jump climbs without needing a side |
 | Warm boots, crouching | Down to the same floor as a bare player (stand height); slowdown and frost use the current distance under the surface. Steps are on world half blocks; releasing crouch catches at the next step down |
-| Mobs | Everything not cold-adapted freezes, villagers and pets included (against 2.8 for pets: SN-H19). Any one warm piece protects a mob. A rider's slowdown follows the mount; the rider freezes only if their own feet are under the surface |
+| Mobs | Everything not cold-adapted freezes, villagers included; pets are slowed and never damaged (SN-H19). Any one warm piece protects a mob. A rider's slowdown follows the mount; the rider freezes only if their own feet are under the surface |
 | Spawning | Deep piles: only cold-adapted mobs, on the surface; nothing spawns inside a pile. *Reading:* deep means over 8 layers, and up to 8 the old R14 stands |
 | Items, arrows | Unchanged: they rest on top |
 | Storm piling | Everywhere, paths, farmland and structures included. Peak 32 layers, varied by noise (agent default: +/- 4 layers) |
-| Natural snow height | Per biome, varying inside its range in a Perlin noise pattern (table below). How snow gets up to it is open: SN-H20 |
+| Natural snow height | Per biome, varying inside its range in a Perlin noise pattern (table below). Ordinary snowfall builds up to it (SN-H20) |
 | Storm snow melt | Snow a blizzard piled above the natural height melts after a storm whatever the temperature: starts 5 real minutes after the storm, excess gone in about one in-game day (20 minutes). Player-placed and worldgen snow is never touched by this, so storm columns need a marker |
 | WTHIT | Speed and layers, for example "Walk: 0.81x (8 layers)" |
 | Warm and cool clothing | Tooltip "Warm clothing" on freeze immune items and a JEI information page; the same for cool clothing (`temperature #28`). *Reading:* cool clothing is what cools in heat in the clothing table (2.7) |
@@ -483,7 +505,10 @@ From the question round of 2026-12-05 (rulings in 6.3). Lines marked *reading* a
 | SN-H14 | "drop 8 layers, snow layer and snowball are craftable into each other and worth the same" | clear | 6.2 snow recipes | 2026-12-05 | AskUserQuestion 2026-12-05 |
 | SN-H15 | "speed and layers" | clear | 6.2 WTHIT | 2026-12-05 | AskUserQuestion 2026-12-05 |
 | SN-H16 | "tooltip ('Warm clothing'), and jei page. mirror for cool clothing too" | clear | 6.2 warm and cool clothing | 2026-12-05 | AskUserQuestion 2026-12-05 |
-| SN-H17 | "snow and cold sweat should be merged into 1 plan" | clear | This plan. Whether `blockrunner #29` waits for Cold Sweat was not answered: SN-H18 | 2026-12-05 | AskUserQuestion 2026-12-05 |
+| SN-H17 | "snow and cold sweat should be merged into 1 plan" | clear | This plan. `blockrunner #29` waits for Cold Sweat (SN-H18) | 2026-12-05 | AskUserQuestion 2026-12-05 |
+| SN-H18 | "Wait for Cold Sweat" | clear | `blockrunner #29` is built after phases 2 and 4 | 2026-12-05 | AskUserQuestion 2026-12-05 |
+| SN-H19 | "Pets never damaged" | clear | Deep snow slows pets and never damages them | 2026-12-05 | AskUserQuestion 2026-12-05 |
+| SN-H20 | "Snowfall builds it" | clear | Ordinary snowfall builds to the biome natural height; storms go on to 32 | 2026-12-05 | AskUserQuestion 2026-12-05 |
 | SNOW-D3 | "Everywhere" | open | 6.2 snow on ice | 2026-12-05 | AskUserQuestion 2026-12-05 |
 | SNOW-D2 | "Compat tag" | open | 6.2 drip sides | 2026-12-05 | AskUserQuestion 2026-12-05 |
 
@@ -644,3 +669,8 @@ To check at build: Serene Seasons melt on deep drifts, Snow! Real Magic snow gra
   doc merged into this plan and deleted; drifts unpinned; rows `temperature #28`, `biomes #21` added; SN-H18 to H20 and
   WD-H7 opened. Nothing built.
 - Before the merge (snow plan): 2026-12-04 written from the merged docs (owner request). Nothing built.
+- 2026-12-05: owner ruling: 26.4 backports go into the new mod Frostbitten Backport.
+- 2026-12-05: SN-H18: `blockrunner #29` waits for Cold Sweat (phases 2 and 4). SN-H19: pets are slowed by deep snow
+  and never damaged (replaces "all freeze" for pets). Ice ball, Freezing and powder snow conversions to be backported.
+- 2026-12-05: rulings on 26.4 blocks, ice caves, ice ball hammering; SN-H20: ordinary snowfall builds up to the natural
+  height, storms go on to 32.
