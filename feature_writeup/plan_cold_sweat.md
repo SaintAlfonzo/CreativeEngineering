@@ -155,7 +155,9 @@ sheet is not kept in the repo). Earlier option sheets: [temp_icon_options.png](c
   stand, 50 px on the 112 px icon) and the player's skin head plus its hat layer for the player's temperature (40 px),
   at the bottom right, pushed 8 px past the icon corner. When the two differ the icon is shown with the mark of each;
   otherwise the blank icon is shown. When the player's skin cannot be loaded the Steve head is used. Chestplate marks
-  are dropped.
+  are dropped. [level_marks.png](cold_sweat/level_marks.png) shows the chosen marks (Steve stands in for the skin).
+- Comfortable level icon (2026-12-05, not yet picked): the sun on a green round frame, options in
+  [temperate_options.png](cold_sweat/temperate_options.png).
 - Thermometer level textures: drawn by the owner (the 8 Cold Sweat states do not fit 7 levels).
 - Hearts: vanilla's frozen heart for every cold use (Cold Sweat's frozen heart art is not used). Burning hearts: vanilla's
   frozen heart recolored with the lava palette.
