@@ -9,9 +9,6 @@ proposal.
 
 ## Snow (plan section 6)
 
-- **WD-H8** (`biomes #21`): which corpses of [frozen_corpse_lying.png](cold_sweat/frozen_corpse_lying.png) generate.
-  Rec: 4 (stray with clothes and frost), 5 and 6 (Frostbite without and with frost). Alt: another set. Answer:
-
 ## 26.4 backport (plan 2.8)
 
 - **FB-5** (`temperature #31`): which hanging icicle the pack uses (sheets
