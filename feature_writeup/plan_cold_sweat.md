@@ -6,7 +6,7 @@ replacing its temperature rules with the pack's own) and for snow (deep snow, th
 drifts in worldgen). Row status and row text stay in `todo.csv`.
 
 Rows: `python3 tools/todo.py find --plan plan_cold_sweat.md --open`. Open decisions:
-[plan_cold_sweat_decisions.md](plan_cold_sweat_decisions.md) (CS-34 to CS-47 open, raised by phases 0 and 1 and snow steps S1 to S4). What the mod contains, its overlaps with the pack and the
+[plan_cold_sweat_decisions.md](plan_cold_sweat_decisions.md) (CS-34 to CS-55 open, raised by phases 0 to 2 and snow steps S1 to S4). What the mod contains, its overlaps with the pack and the
 steps to add the jar: [cold_sweat.md](cold_sweat.md).
 
 **Merged on 2026-12-05** (owner: "snow and cold sweat should be merged into 1 plan"): the snow plan (itself merged on
@@ -140,6 +140,8 @@ burning.
 Surface height is averaged per chunk and saved when the chunk generates, before structures, trees and other features.
 Existing chunks save it on first load.
 The graph (`temperature #5`): height up the side, temperature across, several biomes, one per config option.
+Graph for review (EX-8; drawn by `tools/temperature_graph.sh` from the built rule classes and config defaults):
+[temperature_by_height.png](cold_sweat/temperature_by_height.png). Readings built into it: CS-48 to CS-51.
 
 ### 2.6 Effects on the player
 
@@ -762,3 +764,7 @@ To check at build: Serene Seasons melt on deep drifts, Snow! Real Magic snow gra
   modifiers, freezing, ice drops and Hearth potions off by config; goat fur and hoglin hide merges, loot modifier
   overrides, Ice Resistance brewing for every bottle and mixer, "Hearth Smokestack" and "Heating Boiler"; CS-45 to CS-47
   opened with their defaults built.
+- 2026-12-06: phase 2 built in Creative Elements (`temperature #1` to `#5`): 0 to 100 scale, levels and display units,
+  world temperature (dimension, biome and season, weather, time), height snow replacing Calendar's snow line, underground
+  with per-chunk surface heights, body drift (EX-11), `/elementstemp`, Cold Sweat fed the pack's value with its
+  comfortable range set to 40 to 60; graph linked in 2.5; CS-48 to CS-55 opened with their defaults built.

@@ -26,6 +26,7 @@ public final class ElementsConfig {
 	public static final Surface SURFACE;
 	public static final MeltingConfig MELTING;
 	public static final Snow SNOW;
+	public static final com.SaintAlfonzo.creativeelements.temperature.TempConfig TEMPERATURE;
 	public static final Debug DEBUG;
 	public static final Mixins MIXINS;
 
@@ -43,6 +44,8 @@ public final class ElementsConfig {
 		MELTING = new MeltingConfig(builder);
 		// snowfall and deep snow (plan_cold_sweat.md 6)
 		SNOW = new Snow(builder);
+		// temperature: scale, world temperature, height, underground, body drift (plan_cold_sweat.md 2.1 to 2.5)
+		TEMPERATURE = new com.SaintAlfonzo.creativeelements.temperature.TempConfig(builder);
 		// developer switches (plan_passthrough.md 7.3)
 		DEBUG = new Debug(builder);
 		// enable keys of the vanilla-changing mixins (compat/ElementsMixinSwitches; publish_readiness.md PR-CP-04)

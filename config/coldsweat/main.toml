@@ -8,8 +8,8 @@
 	Difficulty = "custom"
 
 [Difficulty]
-	"Minimum Habitable Temperature" = -0.6
-	"Maximum Habitable Temperature" = 0.6
+	"Minimum Habitable Temperature" = 0.48
+	"Maximum Habitable Temperature" = 1.12
 
 [Misc]
 	"Disabled Temperature Modifiers" = ["cold_sweat:biomes", "cold_sweat:elevation", "cold_sweat:shade", "cold_sweat:cave_biomes", "cold_sweat:blocks", "cold_sweat:sublevel_blocks", "cold_sweat:entities", "sereneseasons:season"]

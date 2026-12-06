@@ -62,9 +62,9 @@ import java.util.concurrent.ConcurrentHashMap;
  *     {@code SeasonHud*Mixin} (HUD shows Arid / Frozen / a permanent season and its day),
  *     {@code PrettyRainSeasonMixin} (Pretty Rain's particles and sounds, which replace the vanilla renderer).
  *   - {@link #seasonTemperature} (getBiomeTemperatureInSeason): what each type's season does to temperature.
- *   - {@link #applySnowRules} (every Level temperature read): the snow line at CalendarConfig seasons.snowLineY
- *     (build height): below it nothing snows from height alone; above it temperate and cold biomes always
- *     snow (a height gauge for flyers). Plus per-biome snow seasons ({@code creativecalendar:snow/no_<sub_season>}
+ *   - {@link #applySnowRules} (every Level temperature read): height snow from Creative Elements ({@link HeightSnow},
+ *     plan_cold_sweat.md 2.4) or, without it, the snow line at CalendarConfig seasons.snowLineY (build height):
+ *     below it nothing snows from height alone; above it temperate and cold biomes always snow. Plus per-biome snow seasons ({@code creativecalendar:snow/no_<sub_season>}
  *     tags, season_types.json snow_seasons).
  *
  * PERMANENT SEASONS (permanent_spring|summer|autumn|winter):
@@ -367,7 +367,11 @@ public final class SeasonTypes {
 		Type type = tagged(biome);
 		if (frozenLike(type) || permanent(type)) return temperature;
 		boolean seasons = ServerConfig.isDimensionWhitelisted(level.dimension());
-		if (pos.getY() >= CalendarConfig.SEASONS.snowLineY.get()) {
+		HeightSnow height = heightSnow;
+		if (height != null) {
+			// Creative Elements' height rule replaces the snow line (plan_cold_sweat.md 2.4)
+			if (seasons && height.snows(level, biome, pos)) return Math.min(temperature, FROZEN_MAX_TEMPERATURE);
+		} else if (pos.getY() >= CalendarConfig.SEASONS.snowLineY.get()) {
 			boolean temperate = temperateLike(type) || type == null && BiomeConfig.enablesSeasonalEffects(biome)
 					&& !BiomeConfig.usesTropicalSeasons(biome);
 			return seasons && temperate ? Math.min(temperature, FROZEN_MAX_TEMPERATURE) : temperature;
@@ -381,6 +385,24 @@ public final class SeasonTypes {
 			return RAIN_MIN_TEMPERATURE;
 		}
 		return temperature;
+	}
+
+	/**
+	 * Height snow (plan_cold_sweat.md 2.4, row temperature #3): Creative Elements sets this at load to its
+	 * WorldTemperature.heightSnows. When set, it replaces the snow line in {@link #applySnowRules}: a column snows where
+	 * the hook says height makes it cold or colder (seasonal dimensions only); everything else is unchanged.
+	 * Must not read a biome temperature (it is called from inside one).
+	 */
+	@FunctionalInterface
+	public interface HeightSnow {
+		boolean snows(Level level, Holder<Biome> biome, BlockPos pos);
+	}
+
+	@Nullable
+	private static volatile HeightSnow heightSnow;
+
+	public static void setHeightSnow(@Nullable HeightSnow hook) {
+		heightSnow = hook;
 	}
 
 	/** Days in a Serene Seasons year (12 sub-seasons). */

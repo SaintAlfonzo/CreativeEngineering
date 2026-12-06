@@ -69,7 +69,10 @@
     "BotaniaChakramPassMixin",
     "BlockRunnerSpeedConfigMixin",
     "FramedDoubleCamoOrderMixin",
-    "CopycatMaterialOrderMixin"
+    "CopycatMaterialOrderMixin",
+    "ChunkAccessSurfaceMixin",
+    "LevelChunkSurfaceMixin",
+    "ChunkGeneratorSurfaceMixin"
   ],
   "client": [
     "SrmRenderMixin",
