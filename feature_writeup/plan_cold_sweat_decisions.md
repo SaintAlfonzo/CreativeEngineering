@@ -7,8 +7,6 @@ Answer by id in chat ("CS-33 rec") or after `Answer:`; "rec" takes the recommend
 ruling in the plan and leaves this file. The file is deleted when it is empty. Every recommendation is an agent
 proposal.
 
-## Snow (plan section 6)
-
 ## 26.4 backport (plan 2.8)
 
 - **FB-5** (`temperature #31`): which hanging icicle the pack uses (sheets
