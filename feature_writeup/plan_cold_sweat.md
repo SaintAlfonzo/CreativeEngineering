@@ -277,6 +277,15 @@ top. Clothing and armor also work in cosmetic slots, with a tooltip saying so.
   goes with boots, the arm part with the chestplate. Preview:
   [frozen_corpse_stray_armor.png](cold_sweat/frozen_corpse_stray_armor.png).
 - 26.4 attached icicle base, drawn in parts: [icicle_attached_how.png](cold_sweat/icicle_attached_how.png).
+- **Corpses rising, chest frost** (owner, 2026-12-05): "empty frozen corpses rise to a frostbitten or bow-less/clothless
+  stray once fully looted and past the despawn timer. frozen corpses w/ stray texture and chestplates on should only
+  show the top half of the frost overlay." *Reading:* a stray corpse rises as the stray, a Frostbite corpse as the
+  Frostbitten. Timer: FC-1. Preview: [frozen_corpse_stray_top_frost.png](cold_sweat/frozen_corpse_stray_top_frost.png).
+- **Player frost overlay** (`temperature #33`, owner, 2026-12-05): "the frost overlay should be applied to players
+  after they fall/walk into powedered or snow layers (4 layers for boots, 1.25 for lower chestplate, 1.75 for upper
+  chestplate) for ~15 seconds or until their state goes to warm or above which melts in instantly". *Reading:* 1.25 and
+  1.75 are blocks of snow reached; "melts in instantly" is melts instantly. With or without armor: FC-2. Preview:
+  [player_snow_frost_stages.png](cold_sweat/player_snow_frost_stages.png).
 - **Frostbitten** (`temperature #20`): Minecraft 26.4's Frostbite, ported and renamed. Ice ball item and projectile,
   freezing hits, walks on powder snow, own spawns in cold biomes and ice caves. Sometimes spawns holding an icicle that
   hits like a stone or copper knife, has 4 durability, and never breaks while a Frostbitten holds it.
@@ -705,3 +714,4 @@ To check at build: Serene Seasons melt on deep drifts, Snow! Real Magic snow gra
 - 2026-12-05: FB-4 ruled; floor icicle sheet and frozen corpse candidate sheet made.
 - 2026-12-05: WD-H7 ruled (disrobed stray base, Frostbite clothes and frost layer); icicle and corpse sheets made.
 - 2026-12-05: WD-H8 ruled (corpse looks, armor-bound frost on the stray).
+- 2026-12-05: corpse rising, stray chest frost and player frost overlay written in; `temperature #33` added.
