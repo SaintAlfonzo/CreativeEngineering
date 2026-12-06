@@ -4,7 +4,7 @@
 **Type:** decisions doc for [plan_1.3.1.md](plan_1.3.1.md). Only questions still waiting on the owner.
 
 Answer by id in chat ("CR-D2 rec, CMP-D1 alt 1") or after `Answer:`; "rec" takes the recommended option. An answered
-item moves to the plan (section 0, settled decisions) and leaves this file. The file is deleted when it is empty.
+item moves to the plan (section 0, settled decisions) and leaves this file. When it is empty it stays, with a note saying so, for reuse by testing and fixes.
 Steps are the plan's section 11.2. Snow questions (SN-H, WD-H, SNOW-D2, SNOW-D3) are ruled in
 [plan_cold_sweat.md](plan_cold_sweat.md), Raspberry Pie questions (RP-D, PL-1) in
 [plan_raspberry_pie_decisions.md](plan_raspberry_pie_decisions.md).

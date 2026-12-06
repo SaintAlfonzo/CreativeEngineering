@@ -8,7 +8,8 @@ copies row text: it links the row id.
 
 **Where things live (owner, 2026-12-04):** todos only in `todo.csv`; the running record of a batch in its one plan doc,
 which several agents may add to; its open decisions in one `plan_<name>_decisions.md`. An answered decision becomes a
-ruling in the plan and is deleted from the decisions doc, which is deleted when empty. No other decision lists, in briefs
+ruling in the plan and is deleted from the decisions doc, which stays when empty, with a note saying
+so (owner, 2026-12-05). No other decision lists, in briefs
 or elsewhere.
 
 ## Doc types
@@ -17,7 +18,7 @@ or elsewhere.
 |---|---|---|---|
 | (a) TODO row | The unit of work: change, status, tests, log, decisions. Links to its writeups go in the `writeup` field, its plan in `plan` | [todo.csv](todo.csv), edited only with `python3 tools/todo.py` | Kept; Complete rows stay as the record |
 | (b) Plan | The running record of a batch: scope, rulings, order, what is built, run state, findings. May grow large. Lists row ids, never row text | `feature_writeup/plan_<name>.md`, from [templates/plan.md](templates/plan.md) | Archived when its rows close |
-| (b2) Decisions doc | Only the plan's questions still waiting on the owner, with a recommended option each | `feature_writeup/plan_<name>_decisions.md`, from [templates/decisions.md](templates/decisions.md) | Shrinks with each answer, deleted when empty |
+| (b2) Decisions doc | Only the plan's questions still waiting on the owner, with a recommended option each | `feature_writeup/plan_<name>_decisions.md`, from [templates/decisions.md](templates/decisions.md) | Shrinks with each answer; kept when empty, with a note |
 | (c) Disposable doc | Working notes for one or a few rows (a brief, an investigation) | `feature_writeup/briefs/` | Archived once the rows are implemented |
 | (d) Design doc | A medium or large feature with many decisions, written to guide exploration before code: goal, constraints, options with trade-offs, decisions to make and who makes them, the decision log, the build steps it hands over | `feature_writeup/design_<name>.md`, from [templates/design_doc.md](templates/design_doc.md) | Archived once built |
 | (e) Feature or process writeup | Durable description of how a feature or process works, and its test list | `feature_writeup/<feature>.md`, listed in the [README](../README.md) Index | Kept; updated at plan finish or milestone |
