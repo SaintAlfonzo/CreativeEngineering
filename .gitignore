@@ -119,3 +119,8 @@ __pycache__/
 # no later "!/test_captures/" un-ignores the pixels.
 /test_captures/
 /test_captures/judgement/
+
+# Caves and Chasms review sheets (plan_caves_and_chasms.md R41): unmodified third-party textures (Abnormals, Everything
+# Copper, Architect's Palette, Twigs, IE, Quark, Mojang) pasted side by side for owner review. The Abnormals License
+# forbids publishing copies, so they stay local and are never committed.
+/feature_writeup/caves_and_chasms/*.png
