@@ -155,7 +155,9 @@ sheet is not kept in the repo). Earlier option sheets: [temp_icon_options.png](c
   stand, 50 px on the 112 px icon) and the player's skin head plus its hat layer for the player's temperature (40 px),
   at the bottom right, pushed 8 px past the icon corner. When the two differ the icon is shown with the mark of each;
   otherwise the blank icon is shown. When the player's skin cannot be loaded the Steve head is used. Chestplate marks
-  are dropped. [level_marks.png](cold_sweat/level_marks.png) shows the chosen marks (Steve stands in for the skin).
+  are dropped. The chosen marks sheet (owner, 2026-12-05: globe, own-skin head, Steve head) shows the owner's skin, so it
+  is not kept in the repo; [level_marks.png](cold_sweat/level_marks.png) is the same with Steve. The jar draws the player
+  head icon itself from the loaded skin (face plus hat layer, 40 px at this scale) instead of shipping a texture.
 - Comfortable level icon (2026-12-05, not yet picked): the sun on a green round frame, options in
   [temperate_options.png](cold_sweat/temperate_options.png).
 - Thermometer level textures: drawn by the owner (the 8 Cold Sweat states do not fit 7 levels).
