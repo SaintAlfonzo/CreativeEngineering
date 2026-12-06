@@ -44,6 +44,18 @@ side="BOTH"
 # The mods the hooks target: optional, each mixin is gated on its mods (compat/ElementsMixinPlugin) and each listener on
 # ModList. No ordering, so the load order stays the default.
 [[dependencies.creativeelements]]
+modId="creativecalendar"
+mandatory=true
+versionRange="[1.0.0,)"
+ordering="AFTER"
+side="BOTH"
+[[dependencies.creativeelements]]
+modId="cold_sweat"
+mandatory=false
+versionRange="*"
+ordering="AFTER"
+side="BOTH"
+[[dependencies.creativeelements]]
 modId="blockrunner"
 mandatory=false
 versionRange="*"

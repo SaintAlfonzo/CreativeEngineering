@@ -123,6 +123,24 @@ public class CreativeElements {
 			MinecraftForge.EVENT_BUS.addListener(com.SaintAlfonzo.creativeelements.surface.PassTiming::onClientTick);
 		}
 
+		// Temperature (temperature/; [temperature]; plan_cold_sweat.md 2.1 to 2.5, rows temperature #1 to #4): the 0 to 100
+		// scale and display units, the world temperature, height snow (Creative Calendar's snow rules call
+		// WorldTemperature.heightSnows instead of the old snow line), per-chunk surface heights (saved in chunk NBT; the
+		// Chunk*Surface mixins), body drift, /elementstemp, and the pack's world temperature as Cold Sweat's.
+		ModLoadingContext.get().registerConfig(ModConfig.Type.CLIENT, com.SaintAlfonzo.creativeelements.temperature.TempClientConfig.SPEC,
+				MOD_ID + "-client.toml");
+		modEventBus.addListener(ElementsConfig.TEMPERATURE::onConfig);
+		MinecraftForge.EVENT_BUS.addListener(com.SaintAlfonzo.creativeelements.temperature.SurfaceHeights::onSave);
+		MinecraftForge.EVENT_BUS.addListener(com.SaintAlfonzo.creativeelements.temperature.SurfaceHeights::onLoad);
+		MinecraftForge.EVENT_BUS.addListener(com.SaintAlfonzo.creativeelements.temperature.BodyTemperature::onPlayerTick);
+		MinecraftForge.EVENT_BUS.addListener(com.SaintAlfonzo.creativeelements.temperature.BodyTemperature::onClone);
+		MinecraftForge.EVENT_BUS.addListener(com.SaintAlfonzo.creativeelements.temperature.TempCommand::register);
+		com.SaintAlfonzo.creativecalendar.seasons.SeasonTypes.setHeightSnow(
+				com.SaintAlfonzo.creativeelements.temperature.WorldTemperature::heightSnows);
+		if (ModList.get().isLoaded("cold_sweat")) {
+			com.SaintAlfonzo.creativeelements.temperature.coldsweat.ColdSweatBridge.register();
+		}
+
 		if (ModList.get().isLoaded("jei")) {
 			// JEI World Interactions: Burning rows (Creative Compat's WorldRows is JEI-free; JEI loads its plugin later)
 			WorldRows.provider(WorldTab.BURNING, BurnRows::rows);

@@ -24,6 +24,8 @@ dependencies {
 	compileOnly project(':creativeCommon')
 	// Creative Compat: required by every Creative jar (creative_split.md 7.6); compat/HookFaults and its JEI world tab.
 	compileOnly project(':creativeCompat')
+	// Creative Calendar: season types and the snow rules the height rule hooks into (temperature, plan_cold_sweat.md 2.3, 2.4)
+	compileOnly project(':creativeCalendar')
 	// The mods the hooks target: the pack's jars, shared with Creative Common (git-ignored libs/, SRG-named).
 	compileOnly fileTree(dir: rootProject.file('development/creativeCommon/libs'), include: '*.jar')
 }

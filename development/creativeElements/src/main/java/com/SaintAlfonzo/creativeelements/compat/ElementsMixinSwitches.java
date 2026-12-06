@@ -54,6 +54,8 @@ public final class ElementsMixinSwitches {
 		put("BiomeMeltMixin", "Melting: no snow or ice forms near magma ([melting]).");
 		put("VanillaLightMeltMixin", "Melting: vanilla light melting of ice and snow follows [melting] vanillaLightMelting.");
 		put("EndFireMixin", "No ordinary fire in the End ([melting] endNoFire).");
+		put("ChunkGeneratorSurfaceMixin", "Temperature: each new chunk saves its surface height before features "
+				+ "generate (off: worked out on first use, trees and builds included).");
 	}
 
 	private ElementsMixinSwitches() {}

@@ -109,7 +109,8 @@ block, entity and season modifiers disabled (`config/coldsweat/main.toml` `Disab
 Sweat's world temperature is 0 everywhere, below its normal comfortable range (0.5 to 1.7), so every player would cool
 down to freezing damage. Built: difficulty `custom`, comfortable range -0.6 to 0.6, so 0 is comfortable until phase 2
 puts the pack's world temperature in.
-- a) As built; phase 2 sets the range for the pack's scale.
+- a) As built; phase 2 sets the range for the pack's scale (done 2026-12-06: 0.48 to 1.12 MC, the pack's 40 to 60,
+  comfortable; see CS-50).
 - b) Keep Cold Sweat's range and turn its temperature damage off until phase 2.
 - Recommended: a; b would still show cold slowdowns and frozen hearts everywhere.
 
@@ -127,3 +128,74 @@ Delight's hide at Cold Sweat's weights (hide 40, soul sprout 30).
 - a) As built.
 - b) 2 fur per kill (both drops).
 - Recommended: a. Known gap: a hopper or a mob that picks up Wardrobe's dropped fur keeps Wardrobe's item.
+
+Raised by phase 2 (`temperature #1` to `#5`, 2026-12-06) under EX-4: each was built with its safe default, which stands
+until answered. Every number is a `[temperature]` key in creativeelements-common.toml; the height graph shows the
+defaults: [temperature_by_height.png](cold_sweat/temperature_by_height.png).
+
+CS-48. **Reading of the height table (2.4).** Built: each row is an offset in levels on the biome's own season value,
+by season type: frozen is the plan's "Cold" row (-1 level at y192), cold the "Chilly" row (-1 at y192, -2 at y384),
+temperate -1 at y192, -2 at y320, -3 at y384, arid, dry, tropical and seasonless -3 at y320, -4 at y448, -5 at y576;
+linear from y64, held above the last point. Precipitation is snow where season value plus height is cold or colder
+(25 and below). So a temperate biome snows from about y128 in winter and about y277 in spring and autumn.
+- a) As built.
+- b) Absolute: the table's heights hold whatever the season (temperate always chilly at y192).
+- Recommended: a; it keeps "offsets add up" (2.2).
+
+CS-49. **What "the biome is warm" means as a number.** Built: the middle of the level (freezing 5, cold 17.5, chilly
+32.5, comfortable 50, warm 67.5, hot 82.5, burning 95). Season values change in one step at each sub-season (the
+body's 15 s per level drift smooths it). Permanent spring and autumn islands are comfortable all year, summer warm,
+winter cold (like frozen). Cold biomes are cold from Late Autumn to Early Spring (their snow months).
+- a) As built.
+- b) Blend between sub-seasons over a few days.
+- Recommended: a.
+
+CS-50. **Display units and Cold Sweat's units.** Built: 0 is -20 C and 100 is 60 C (25, the top of cold, is 0 C;
+50 is 20 C); Fahrenheit and Kelvin follow. The default display is plus/minus (-50 to +50, EX-12), a client option
+(`config/creativeelements-client.toml`). Cold Sweat gets the same Celsius (its 1 MC = 25 C), and its comfortable range is
+the pack's 40 to 60 (0.48 to 1.12 MC in `config/coldsweat/main.toml`).
+- a) As built.
+- b) Other anchors (owner's numbers).
+- Recommended: a.
+
+CS-51. **Between the underground line and y48, and the depth classes (2.5).** Built: inside high ground above y48
+(below the line but above the depth curves) the temperature is the biome's season value plus height, with no weather
+or time. The depth curve's class comes from the season value: warmer than comfortable goes to 60 at y-16, colder to
+40, comfortable dips to 32.5 at y32 first, so a comfortable surface (49) is colder at y32 than a warm one (61).
+Old chunks without a saved surface work it out on first use from the lower of the ground and the no-leaves heights
+(player builds count there).
+- a) As built.
+- b) Comfortable surfaces skip the dip when warm is close.
+- Recommended: a; it is the plan's table.
+
+CS-52. **Body temperature (EX-11).** Built: the pack keeps its own body value (player persistent data, server side,
+comfortable after a death) drifting at 1 point a second; x1.5 standing in snow, x1.25 with sky access, x1.25 with no
+armor; each armor piece 10% slower (warm clothing tag 15%, cool clothing 5%, no cool tag yet), never below 20%; only
+armor items or tagged clothing count. Cold Sweat's own body temperature still runs on the pack's world value (its
+effects and damage) until phase 3 replaces the effects.
+- a) As built.
+- b) Turn Cold Sweat's body temperature effects off now (no temperature effects at all until phase 3).
+- Recommended: a.
+
+CS-53. **Weather (2.3).** Built: the rules do not add up (the coldest applicable one wins: a thunderstorm in a temperate
+biome is 2 levels, not 3); each fades in and out with the rain and thunder strength; "warm, arid, dry and tropical
+biomes" are the season types arid, dry, tropical and permanent summer (seasonless counts as temperate); a blizzard is
+thunder where snow falls.
+- a) As built.
+- b) Rain and thunder add up.
+- Recommended: a.
+
+CS-54. **Creative Elements requires Creative Calendar.** The world temperature reads Calendar's season types and the
+height rule replaces Calendar's snow line through a hook (`SeasonTypes.setHeightSnow`), so Elements' mods.toml lists
+`creativecalendar` as mandatory (and Cold Sweat as optional). Calendar's `snowLineY` is unused while Elements is loaded.
+- a) As built.
+- b) Optional, with the temperature off without Calendar.
+- Recommended: a; the pack always ships both.
+
+CS-55. **Ids and lists.** Built: the extreme cold biomes reuse the snow height tag `creativecompat:snow_height/frozen`
+(CS-41's list); the Nether's warm flesh biome is `biomesoplenty:visceral_heap`; Terralith's crystal caves go by depth;
+the readout command is `/elementstemp [pos]` (operators; `/ce...` names are Creative Engineering's); Cold Sweat gets the
+pack's world temperature for players only (mobs in phase 6).
+- a) As built.
+- b) A separate `temperature/extreme_cold` biome tag.
+- Recommended: a.

@@ -21,7 +21,7 @@ mod's own mechanic, but it is still a choice, so each table is a decision in sec
 | Overlap: 2 duplicate items (goat fur, hoglin hide), 1 parallel armor line (Wardrobe), seasons, water freezing, ice melting, ice drops, sleep, mob drops and spawns | section 2 | read |
 | Fold-in, 18 steps | section 4 | planned |
 | Decisions D1-D14 | section 5 | moved to the plan |
-| Tests CSW-01 to CSW-16 | section 8 | drafted |
+| Tests CSW-01 to CSW-24 | section 8 | drafted; CSW-17 to -24 for phase 2 |
 
 - **Jar:** `ColdSweat-2.4.5.jar`, 1456 files, in `disabledmods/` since 2026-11-13. Never loaded in this instance: no
   `config/coldsweat/`, no log lines.
@@ -322,23 +322,35 @@ temperature rules are in [plan_cold_sweat.md](plan_cold_sweat.md) section 2 and 
 - `tools/food_families.py --check` after step 8.
 - `python3 tools/test_prefix_lint.py` (CSW- row in the prefix index).
 - Dump diff after `/dumpall`: no `cold_sweat:goat_fur` / `cold_sweat:hoglin_hide` in recipe outputs or loot.
+- `tools/test_temperature.sh` (phase 2 rule classes with the config defaults); `tools/temperature_graph.sh` redraws
+  [temperature_by_height.png](cold_sweat/temperature_by_height.png).
+
+**Temperature as built (phase 2, Creative Elements `temperature/`, rows `temperature #1` to `#5`).** The pack's own
+0 to 100 scale (`TempScale`: levels, units, Cold Sweat conversion); every number in `TempParams`, read from
+`[temperature]` in creativeelements-common.toml (`TempConfig`); the rules as pure functions (`TempCurves`); the
+Minecraft side `WorldTemperature` (`at`, `level`, `explain`, `climate`, `heightSnows`), `BodyTemperature` (`get`,
+`level`, `lastWorld`; drift once a second), `SurfaceHeights` (chunk NBT `creativeelements_surface_y`) and
+`coldsweat/PackWorldModifier` (Cold Sweat modifier `creativeelements:world`, first on players' WORLD trait). Display
+unit: `config/creativeelements-client.toml`. Readout: `/elementstemp [pos]` (operators). Readings: CS-48 to CS-55.
 
 ## 8. In-game test suite (drafted)
 
 - [ ] **CSW-01 Load:** start the pack with the jar and configs -> no `cold_sweat` errors or `Failed to parse` in
   `logs/latest.log`; `config/coldsweat/` matches `configs_edited/`.
-- [ ] **CSW-02 Cold damage:** survival, no armor, frozen peaks at night, wait -> body temperature falls, slowness and
-  frozen hearts at -50 and below, 2 damage every 2 s at -100.
-- [ ] **CSW-03 Heat damage:** survival, no armor, desert or Nether at noon -> heat blur and fog, then damage at +100;
-  Fire Resistance stops the damage.
+- [ ] **CSW-02 Cold damage:** survival, no armor, frozen peaks at night, wait -> `/elementstemp` world freezing, body
+  falls toward it; Cold Sweat's body temperature falls (its effects until phase 3), slowness and frozen hearts, then
+  damage.
+- [ ] **CSW-03 Heat damage:** survival, no armor, Nether -> `/elementstemp` hot (82.5); Cold Sweat's heat blur and fog,
+  then damage; Fire Resistance stops the damage. A desert at noon in the wet season reads hot too.
 - [ ] **CSW-04 Hearth:** build a closed room with Hearth and Smokestack, fuel with coal, stand inside in a snowy biome ->
   Warmth effect inside only; a potion in the Hearth spreads its effect; a blocklisted effect is refused.
 - [ ] **CSW-05 Sewing Table:** sew goat fur onto an iron chestplate -> insulation tooltip; survives a netherite smithing
   upgrade.
-- [ ] **CSW-06 Wetness:** stand in rain in a plains biome, then in a biome above the snow line in winter -> wet in rain,
-  not wet where it snows.
-- [ ] **CSW-07 Seasons:** `/season set` to early winter and mid summer in a temperate and a tropical biome; read the
-  thermometer -> offsets as configured (D3).
+- [ ] **CSW-06 Wetness:** stand in rain in a plains biome, then in winter at y140 or higher over a plains or forest
+  (height snow, CSW-21) -> wet in rain, not wet where it snows.
+- [ ] **CSW-07 Seasons:** `/season set` to mid winter and mid summer in a temperate, a cold and a tropical biome; read
+  `/elementstemp` -> temperate chilly then warm, cold biome cold then comfortable, tropical warm in the dry season and
+  hot in the wet one (plan 2.3).
 - [ ] **CSW-08 Freezing:** with D4 off, a frozen-tagged ocean and a temperate ocean in winter -> freeze as
   [weather.md](weather.md) says; ice melts at the throttled rate.
 - [ ] **CSW-09 Ice drops:** break ice, packed ice and blue ice with a plain pickaxe and with silk touch -> vanilla drops
@@ -357,6 +369,27 @@ temperature rules are in [plan_cold_sweat.md](plan_cold_sweat.md) section 2 and 
   molt on interaction; chameleon armor crafts.
 - [ ] **CSW-16 Soul stalk and lamp:** find soul stalk in the Nether, grow it with glowstone, eat a sprout -> cools; the
   Soulspring Lamp burns sprouts and cools only in the Nether.
+- [ ] **CSW-17 Scale readout:** `/elementstemp` in plains at noon, mid spring, clear -> about 50 comfortable, shown as 0,
+  20°C, 68°F, 293.2 K; set `unit` in creativeelements-client.toml to each value -> the option saves (the HUD that uses it
+  is phase 3).
+- [ ] **CSW-18 Dimensions:** `/elementstemp` in the Nether (82.5 hot), in Biomes O' Plenty's visceral heap (67.5 warm)
+  and in the End (17.5 cold) -> no time or weather share in any of them.
+- [ ] **CSW-19 Weather:** plains in spring, `/weather rain` -> weather -15 (35); `/weather thunder` -> -30 (20); stand
+  under a roof -> 0; desert, `/weather thunder` -> -15; snowy plains in a thunderstorm -> down to 0 at most.
+- [ ] **CSW-20 Time of day:** plains, clear, `/time set noon` -> time 0; `/time set midnight` -> -15; `/time set 12000`
+  -> about -7.5; under a roof or below y48 -> 0.
+- [ ] **CSW-21 Height snow:** plains in mid winter, rain: fly up -> snow from about y128 (where `/elementstemp` reaches
+  25 or less without weather); mid spring -> snow only from about y277; desert never below y320; in a frozen biome
+  snow as before; `snowLineY` in creativecalendar's config has no effect.
+- [ ] **CSW-22 Underground:** in lush caves -> 67.5 (source cave); dripstone caves -> 32.5; an ordinary cave under
+  plains in spring at y32 -> 32.5, at y-16 -> 40, at y-60 -> about 86 (source depth); set `[temperature.underground]
+  fromSurface = false`, `/cdevreload elements` -> the line reads y48.
+- [ ] **CSW-23 Surface heights:** in a newly generated chunk `/elementstemp` shows a surface y near the ground (not
+  the tree tops); restart -> the same value; in a chunk generated before this jar -> a value on first read, kept after a
+  restart.
+- [ ] **CSW-24 Body drift:** survival in frozen peaks with no armor -> `/elementstemp` body falls about 1.6 points a
+  second (drift x1.56 with sky); full iron armor -> x0.60 indoors; full leather (warm clothing) -> x0.40; standing in
+  snow speeds it x1.5; die -> body back to 50. Cold Sweat's thermometer shows the pack's world value in Celsius.
 
 ## 9. History
 
@@ -365,3 +398,6 @@ temperature rules are in [plan_cold_sweat.md](plan_cold_sweat.md) section 2 and 
 - 2026-12-06: phase 1 of plan_cold_sweat.md built (jar in `mods/`, configs, merges, loot modifier overrides, Ice
   Resistance mixes, names); what was done and what is left: row `largecontent/mod-additions #77` log. The merge
   direction for goat fur is now Wardrobe's -> Cold Sweat's (plan 2.14), not as section 2.1 proposed.
+- 2026-12-06: phase 2 built (temperature scale, world temperature, height, underground, body drift, graph): rows
+  `temperature #1` to `#5`; CSW-02, -03, -06, -07 rewritten for the pack's scale, CSW-17 to CSW-24 added (CSW-11 waits
+  for phase 4).

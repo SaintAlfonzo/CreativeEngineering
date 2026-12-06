@@ -49,3 +49,11 @@ Written 2026-12-06 at the split. Row status lives in `todo.csv`; this note keeps
 - `/cdevreload elements` reloads `creativeelements-common.toml`; `/cdevreload compat` reloads both files, so older
   scratch batches that tune `[surface]` through it keep working.
 - Shocked / electrified blocks and Create fan processing were not moved (plan_cold_sweat_decisions.md).
+- Temperature (phase 2, 2026-12-06): `temperature/` (pure rules `TempScale`, `TempParams`, `TempCurves`, tested
+  headless by `tools/test_temperature.sh`; game side `WorldTemperature`, `BodyTemperature`, `SurfaceHeights`,
+  `TempConfig` = `[temperature]`, `TempClientConfig` = creativeelements-client.toml, `/elementstemp`, `coldsweat/`
+  bridge loaded only with Cold Sweat). Elements now requires Creative Calendar: it sets `SeasonTypes.setHeightSnow`,
+  so a Calendar jar without that hook fails Elements at load. The hook runs inside every biome temperature read: it
+  must never read a biome temperature itself. Surface heights live in a field on ChunkAccess (three `*Surface*`
+  mixins) and in chunk NBT, not in a capability (ProtoChunks have none). `/ce...` command names are reserved for
+  Creative Engineering (id_owner_lint).

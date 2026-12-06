@@ -81,7 +81,8 @@ public final class CalendarConfig {
 					"into snow (vanilla cools 0.05 per 40 blocks above y80): a column snows only if its biome snows at",
 					"y80 in the current sub-season. At and above it temperate and cold biomes always snow, so falling",
 					"snow tells a flyer they are above build height. Frozen and permanent-season biomes keep their own",
-					"rules. Also the ceiling for the snow_seasons lists in season_types.json."
+					"rules. Also the ceiling for the snow_seasons lists in season_types.json. Not used while Creative",
+					"Elements is loaded: its [temperature.height] rule decides where height turns rain into snow."
 			).defineInRange("snowLineY", 320, -64, 4096);
 
 			b.pop(); // seasons
