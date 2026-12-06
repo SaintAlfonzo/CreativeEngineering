@@ -1,7 +1,7 @@
 // requires: frostbittenbackport
 // Pack recipes joining Frostbitten Backport's 26.4 ice and snow blocks with the pack's older sets (plan_cold_sweat.md
-// 2.8, row temperature #31; owner 2026-12-05: "keep all 26.4 decorative blocks and make iw/ap versions either an
-// alternate recipe if one is already defined for those and/or a stonecutter recipe from the 'vanilla' set").
+// 2.8, row temperature #31): every 26.4 decorative block is kept, and the Immersive Weathering and Architects Palette
+// versions get an alternate or a stonecutter recipe from the 26.4 set.
 // Immersive Weathering's snow bricks and Architects Palette's polished packed ice used the same 4-block square as the
 // 26.4 snow bricks and packed ice bricks, so those two crafting recipes go; both sets come from the 26.4 bricks in the
 // stonecutter. Their other recipes (slabs, stairs, walls, pillar, chiseled, AP's packed ice stonecutting) stay.
