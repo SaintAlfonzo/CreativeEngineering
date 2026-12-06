@@ -91,7 +91,7 @@ def install(src, name, replaces, displaced_dir, mode, note=''):
 		moved.append((target.name + ' (same name)', jarstamp.stamp_of(target)))
 	# copy beside, then rename over: a new inode, never a write into the old file. Scratch and perf servers hard-link
 	# mods/ jars (tools/perf/eval/eval_server.sh); writing through the link changed a running server's open jar and
-	# crashed it with ClassNotFoundException (performance-and-server #34, 2026-12-06)
+	# crashed it with ClassNotFoundException (performance-and-server #34)
 	tmp = MODS / ('.%s.installing' % target.name)
 	shutil.copy2(src, tmp)
 	os.replace(tmp, target)

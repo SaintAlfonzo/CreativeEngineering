@@ -397,3 +397,55 @@ at the cold edge of its step to 125% at the warm edge. Vinery's cold storage kee
 - a) As built.
 - b) Other speeds; or Vinery's cold storage reads the new scale too.
 - Recommended: a.
+
+Raised by phase 6 (2026-12-06, rows `temperature #9`, `#21` to `#25`) under EX-4: each was built with its safe default,
+which stands until answered. The mob table for review (EX-14): [mob_temperature.csv](cold_sweat/mob_temperature.csv).
+
+CS-74. **Mob ranges and the table (2.8, EX-14).** Built: a range is a shift of the comfortable level: cold -1,
+temperate 0, warm +1, hot +2, none (immune). Mobs the rulings name have their kind; other mobs take the range their
+spawn weight puts at least 60% of in one climate (cold, warm, Nether hot), else temperate; End spawners are immune.
+Mobs with no natural spawns are temperate. Bees follow the bug rules (they are in both lists). Strays are generic cold,
+husks generic warm; drowned and guardians feel water; wardens, elder guardians, vexes, allays, stonelings, canned
+golems and gingerbread men are immune. Unlisted modded mobs at runtime: animals by size (narrower than 0.8 blocks is
+small), water animals, villagers, monsters generic, everything else immune. Generic mobs (no ruling): +2 slowed, +3
+slowed more and weak, never damaged.
+- a) As built; review the table rows.
+- b) Other ranges for named rows (edit the CSV or `[temperature.mobs] overrides`), or another threshold.
+- Recommended: a.
+
+CS-75. **Spawn acclimation and leather (EX-10).** Built: at a mob's first reading (new and already saved mobs alike, once)
+animals and water mobs get up to 30 points, villagers and traders up to 45, pillagers, other illagers and witches up to
+30: the shift that puts the middle of the biome's year at the middle of the mob's range. Mob acclimation does not drift
+afterward. In cold biomes (cold, frozen, extreme cold, permanent winter) villagers, pillagers and witches get leather
+(boots 90%; then chestplate 38%, leggings 38%, both 25%); each warm-clothing piece a mob wears counts 7.5 points on the
+cold side, and the villager's acclimation is that much smaller. So a bare snowy-village villager stays chilly or better
+on the worst night; leather drops at the vanilla mob chance.
+- a) As built.
+- b) Acclimation drifts toward where the mob lives now; leather never drops; existing mobs are left alone.
+- Recommended: a.
+
+CS-76. **Mob damage and Nether multipliers (EX-10).** Built: "1 heart every 10 s" is 2 damage every 200 ticks, the
+frost or heat damage the player takes. Heat family, flesh mobs and magma cubes take 1.5x the damage 1.5x as often (3
+every 133 ticks); the fire family 2x each (4 every 100 ticks cold, 4 every 50 ticks freezing). No mob temperature damage
+on peaceful, never to tamed animals; Fire Resistance stops heat damage, Cold Sweat's Ice Resistance frost damage. The
+fire family is also very slow and weak at cold and freezing (the table only lists damage there); magma cubes at chilly
+jump 25% (the table skips chilly).
+- a) As built.
+- b) Literal table (no slowness with the damage), or other numbers.
+- Recommended: a.
+
+CS-77. **Undead and slimes (#21, #24).** Built: "cold" and "hot" are the felt levels cold and hot or past them (chilly
+and warm do nothing); only plain skeletons and zombies turn (zombie villagers, Quark's Forgotten keep their kind); a
+cold zombie turns into the entity in `[temperature.mobs] frostbittenId` (default `frostbittenbackport:frostbitten`)
+and stays a zombie while that is not registered; cold skeletons shoot with 2.5x + 4 inaccuracy. Hot slimes split into
+two of half their size; a slime or magma cube that cannot jump is also held still (Slowness VII).
+- a) As built.
+- b) Zombie villagers turn too; other aim or split numbers.
+- Recommended: a.
+
+CS-78. **Mob readings and cost.** Built: each mob is read every 40 ticks, staggered; mobs in one 8x8x8 cell with the same
+sky and water state share a reading for those 40 ticks; heat sources count. Effects last 50 ticks and are renewed, so
+they fade 2.5 s after the cause. Breeding stops by holding the adult's breeding cooldown (no food used up).
+- a) As built.
+- b) Read every 20 ticks; per mob, no shared cells; sources off for mobs.
+- Recommended: a.

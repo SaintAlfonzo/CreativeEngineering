@@ -33,6 +33,10 @@ dependencies {
 def scriptTrees = ['data/creativeelements/kubejs', 'assets/creativeelements/kubejs', 'data/creativecompat/tags/items/physics']
 
 tasks.named('processResources', ProcessResources).configure {
+	// the mob temperature table (tools/gen_mob_temperature.py; plan_cold_sweat.md 2.8, EX-14), kept beside the plan for review
+	from(rootProject.file('feature_writeup/cold_sweat/mob_temperature.csv')) {
+		into 'creativeelements'
+	}
 	scriptTrees.each { tree ->
 		from(rootProject.file("kubejs/${tree}")) {
 			into tree

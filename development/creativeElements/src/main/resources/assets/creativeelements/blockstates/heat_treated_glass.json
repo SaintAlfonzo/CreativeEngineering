@@ -1,5 +1,5 @@
 {
-  "variants": {
-    "": { "model": "creativeelements:block/heat_treated_glass" }
-  }
+	"variants": {
+		"": { "model": "creativeelements:block/heat_treated_glass" }
+	}
 }

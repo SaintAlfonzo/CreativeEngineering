@@ -53,6 +53,8 @@ public final class TempConfig {
 	public final EffectConfig effects;
 	/** Phase 5: water, fluids, sources, wetness, kegs (HeatConfig). */
 	public final HeatConfig heat;
+	/** Phase 6: mobs (MobConfig, [temperature.mobs]). */
+	public final MobConfig mobs;
 
 	private volatile TempParams snapshot;
 
@@ -201,6 +203,7 @@ public final class TempConfig {
 
 		effects = new EffectConfig(b);
 		heat = new HeatConfig(b);
+		mobs = new MobConfig(b);
 
 		b.pop(); // temperature
 	}
@@ -325,6 +328,7 @@ public final class TempConfig {
 			snapshot = null;
 			effects.drop();
 			heat.drop();
+			mobs.drop();
 			WorldTemperature.onConfig();
 		}
 	}

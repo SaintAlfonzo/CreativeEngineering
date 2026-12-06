@@ -60,6 +60,9 @@ public final class ElementsMixinSwitches {
 		put("FrozenHeartsMixin", "Temperature: frozen hearts at freezing body temperature (client).");
 		put("DeepSnowFrostMixin", "Deep snow frost: vanilla freezing in 8+ layer snow piles, warm clothing needed by depth "
 				+ "([snow] deepSnowFrost).");
+		put("MobJumpMixin", "Temperature: slime and magma cube jump height by temperature ([temperature.mobs]).");
+		put("CreeperKnockbackMixin", "Temperature: creeper explosion knockback by the creeper's temperature ([temperature.mobs]).");
+		put("SkeletonAimMixin", "Temperature: cold skeletons aim worse ([temperature.mobs]).");
 	}
 
 	private ElementsMixinSwitches() {}

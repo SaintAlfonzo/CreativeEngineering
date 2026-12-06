@@ -1,0 +1,232 @@
+entity,kind,range,size,basis,spawns,note
+alexsmobs:alligator_snapping_turtle,animal,warm,large,spawn,warm 67% / cold 33%,
+alexsmobs:anaconda,animal,warm,large,spawn,warm 86% / cold 14%,
+alexsmobs:anteater,animal,warm,large,spawn,warm 100%,
+alexsmobs:bald_eagle,animal,temperate,small,spawn,temperate 61% / cold 33% / warm 6%,
+alexsmobs:banana_slug,animal,cold,small,spawn,cold 83% / temperate 17%,
+alexsmobs:bison,animal,cold,large,spawn,cold 60% / temperate 40%,
+alexsmobs:blobfish,water,temperate,,spawn,cold 50% / warm 25% / temperate 25%,
+alexsmobs:blue_jay,animal,temperate,small,spawn,cold 51% / temperate 46% / warm 3%,
+alexsmobs:bone_serpent,fire,hot,,ruling,nether 100%,
+alexsmobs:bunfungus,generic,temperate,,spawn,temperate 100%,
+alexsmobs:cachalot_whale,water,temperate,,ruling,cold 57% / warm 29% / temperate 14%,
+alexsmobs:capuchin_monkey,animal,warm,small,spawn,warm 100%,
+alexsmobs:catfish,water,temperate,,spawn,temperate 40% / warm 40% / cold 20%,
+alexsmobs:centipede_head,bug,temperate,,ruling,cold 35% / temperate 34% / warm 31%,
+alexsmobs:cockroach,bug,temperate,,ruling,cold 35% / temperate 34% / warm 31%,
+alexsmobs:comb_jelly,water,cold,,spawn,cold 100%,
+alexsmobs:cosmaw,immune,none,,ruling,end 100%,End mob
+alexsmobs:cosmic_cod,immune,none,,ruling,end 100%,End mob
+alexsmobs:crimson_mosquito,heat,hot,,ruling,nether 100%,
+alexsmobs:crocodile,animal,temperate,large,ruling,warm 57% / temperate 29% / cold 14%,large; lives on land and in water
+alexsmobs:crow,animal,temperate,small,spawn,,no natural spawns: temperate
+alexsmobs:devils_hole_pupfish,water,temperate,,spawn,temperate 35% / cold 34% / warm 30%,
+alexsmobs:dropbear,heat,hot,,ruling,nether 100%,
+alexsmobs:elephant,animal,warm,large,spawn,warm 100%,
+alexsmobs:emu,animal,warm,large,spawn,warm 100%,
+alexsmobs:endergrade,immune,none,,ruling,end 100%,End mob
+alexsmobs:enderiophage,immune,none,,ruling,end 100%,End mob
+alexsmobs:farseer,generic,temperate,,spawn,temperate 32% / cold 32% / warm 28% / nether 4% / end 4%,
+alexsmobs:flutter,animal,temperate,small,spawn,temperate 100%,
+alexsmobs:fly,bug,temperate,,ruling,temperate 36% / cold 34% / warm 30%,
+alexsmobs:flying_fish,water,temperate,,spawn,warm 50% / temperate 50%,
+alexsmobs:frilled_shark,water,temperate,,spawn,cold 50% / warm 25% / temperate 25%,
+alexsmobs:froststalker,animal,cold,large,spawn,cold 86% / temperate 14%,
+alexsmobs:gazelle,animal,warm,large,spawn,warm 100%,
+alexsmobs:gelada_monkey,animal,temperate,small,spawn,cold 57% / temperate 29% / warm 14%,
+alexsmobs:giant_squid,water,temperate,,spawn,cold 50% / warm 25% / temperate 25%,
+alexsmobs:gorilla,animal,warm,large,spawn,warm 100%,
+alexsmobs:grizzly_bear,animal,temperate,large,spawn,cold 51% / temperate 46% / warm 3%,
+alexsmobs:guster,generic,warm,,spawn,warm 100%,
+alexsmobs:hammerhead_shark,water,warm,,spawn,warm 100%,
+alexsmobs:hummingbird,animal,temperate,small,spawn,temperate 58% / warm 42%,
+alexsmobs:jerboa,animal,warm,small,spawn,warm 100%,
+alexsmobs:kangaroo,animal,warm,large,spawn,warm 100%,
+alexsmobs:komodo_dragon,animal,warm,large,spawn,warm 100%,
+alexsmobs:laviathan,fire,hot,,ruling,nether 100%,
+alexsmobs:leafcutter_ant,bug,temperate,,ruling,,ant (reading); no natural spawns: temperate
+alexsmobs:lobster,water,temperate,,spawn,temperate 100%,
+alexsmobs:maned_wolf,animal,warm,small,spawn,warm 100%,
+alexsmobs:mantis_shrimp,water,warm,,ruling,warm 100%,
+alexsmobs:mimic_octopus,water,warm,,ruling,warm 100%,
+alexsmobs:mimicube,immune,none,,ruling,,End mob
+alexsmobs:moose,animal,cold,large,spawn,cold 100%,
+alexsmobs:mudskipper,animal,temperate,small,spawn,warm 50% / temperate 50%,
+alexsmobs:mungus,animal,temperate,small,spawn,temperate 100%,
+alexsmobs:murmur,generic,temperate,,spawn,cold 35% / temperate 34% / warm 31%,
+alexsmobs:orca,water,cold,,ruling,cold 100%,
+alexsmobs:platypus,animal,temperate,small,spawn,temperate 100%,
+alexsmobs:potoo,animal,temperate,small,spawn,temperate 100%,
+alexsmobs:raccoon,animal,temperate,small,spawn,temperate 49% / cold 49% / warm 2%,
+alexsmobs:rain_frog,animal,warm,small,spawn,warm 100%,
+alexsmobs:rattlesnake,animal,warm,small,spawn,warm 100%,
+alexsmobs:rhinoceros,animal,warm,large,spawn,warm 100%,
+alexsmobs:roadrunner,animal,warm,small,spawn,warm 100%,
+alexsmobs:rocky_roller,generic,temperate,,spawn,temperate 100%,
+alexsmobs:seagull,animal,temperate,small,spawn,temperate 100%,
+alexsmobs:seal,animal,temperate,large,spawn,temperate 50% / cold 50%,
+alexsmobs:shoebill,animal,warm,small,spawn,warm 75% / cold 25%,
+alexsmobs:skelewag,generic,temperate,,spawn,,no natural spawns: temperate
+alexsmobs:skreecher,generic,temperate,,spawn,temperate 100%,
+alexsmobs:skunk,animal,temperate,small,spawn,temperate 93% / cold 7%,
+alexsmobs:snow_leopard,animal,cold,large,spawn,cold 93% / temperate 7%,
+alexsmobs:soul_vulture,heat,hot,,ruling,,Nether mob (reading)
+alexsmobs:spectre,immune,none,,ruling,end 100%,End mob
+alexsmobs:straddler,heat,hot,,ruling,nether 100%,
+alexsmobs:stradpole,fire,hot,,ruling,nether 100%,young strider (reading)
+alexsmobs:sugar_glider,animal,temperate,small,spawn,temperate 100%,
+alexsmobs:sunbird,animal,temperate,small,spawn,cold 39% / warm 35% / temperate 26%,
+alexsmobs:tarantula_hawk,bug,warm,,ruling,warm 100%,wasp (reading)
+alexsmobs:tasmanian_devil,animal,temperate,small,spawn,temperate 93% / cold 7%,
+alexsmobs:terrapin,water,temperate,,ruling,temperate 100%,
+alexsmobs:tiger,animal,temperate,large,spawn,warm 50% / temperate 50%,
+alexsmobs:toucan,animal,warm,small,spawn,warm 100%,
+alexsmobs:tusklin,animal,cold,large,spawn,cold 100%,
+alexsmobs:underminer,generic,temperate,,spawn,,no natural spawns: temperate
+alexsmobs:void_worm,immune,none,,ruling,,End boss
+alexsmobs:warped_mosco,heat,hot,,ruling,,mosquito kin (reading)
+alexsmobs:warped_toad,heat,hot,,ruling,nether 100%,
+biomancy:flesh_blob,flesh,warm,,ruling,,flesh mob
+biomancy:hungry_flesh_blob,flesh,warm,,ruling,,flesh mob
+biomancy:legacy_flesh_blob,flesh,warm,,ruling,,flesh mob
+biomancy:primordial_flesh_blob,flesh,warm,,ruling,,flesh mob
+biomancy:primordial_hungry_flesh_blob,flesh,warm,,ruling,,flesh mob
+buzzier_bees:grizzly_bear,animal,temperate,large,spawn,,no natural spawns: temperate
+buzzier_bees:moobloom,animal,temperate,large,spawn,,no natural spawns: temperate
+campsite_structures:camper,villager,temperate,,ruling,,human (reading)
+canned_goods:canned_golem,immune,none,,ruling,,construct
+cloudstorage:badloon,generic,temperate,,spawn,,no natural spawns: temperate
+cloudstorage:bloviator,generic,temperate,,spawn,,no natural spawns: temperate
+cozys-improved-cats:improved_cat,animal,temperate,small,ruling,nether 50% / end 50%,village cat
+create_confectionery:little_gingerbread_man,immune,none,,ruling,,construct (reading)
+create_dd:inert_blazeling,fire,hot,,ruling,,blaze kin (reading)
+create_dd:seething_ablaze,fire,hot,,ruling,,blaze kin (reading)
+flesh_that_hates:big_scp_6106,flesh,warm,,ruling,,flesh mob
+flesh_that_hates:infected_pillager,flesh,warm,,ruling,,flesh mob
+flesh_that_hates:scp_6101,flesh,warm,,ruling,,flesh mob
+flesh_that_hates:scp_61010,flesh,warm,,ruling,,flesh mob
+flesh_that_hates:scp_61011,flesh,warm,,ruling,,flesh mob
+flesh_that_hates:scp_6102,flesh,warm,,ruling,,flesh mob
+flesh_that_hates:scp_6103,flesh,warm,,ruling,,flesh mob
+flesh_that_hates:scp_6105,flesh,warm,,ruling,,flesh mob
+flesh_that_hates:scp_6107,flesh,warm,,ruling,,flesh mob
+flesh_that_hates:scp_6108,flesh,warm,,ruling,,flesh mob
+flesh_that_hates:scp_6109,flesh,warm,,ruling,,flesh mob
+flesh_that_hates:small_scp_6106,flesh,warm,,ruling,,flesh mob
+fungidelight:inky_cap_cow,animal,temperate,large,spawn,temperate 100%,
+fungidelight:morel_cow,animal,temperate,large,spawn,temperate 60% / warm 30% / cold 10%,
+hearthandharvest:crow,animal,temperate,small,spawn,,no natural spawns: temperate
+immersiveengineering:bulwark,villager,temperate,,ruling,,illager (reading)
+immersiveengineering:commando,villager,temperate,,ruling,,illager (reading)
+immersiveengineering:fusilier,villager,temperate,,ruling,,illager (reading)
+mca:female_villager,villager,temperate,,ruling,,MCA draws the armor
+mca:female_zombie_villager,zombie,temperate,,ruling,,no conversion
+mca:grim_reaper,immune,none,,ruling,,boss
+mca:male_villager,villager,temperate,,ruling,,MCA draws the armor
+mca:male_zombie_villager,zombie,temperate,,ruling,,no conversion
+minecraft:allay,immune,none,,ruling,temperate 71% / warm 29%,spirit (reading)
+minecraft:axolotl,water,temperate,,ruling,temperate 67% / warm 33%,
+minecraft:bat,generic,temperate,,spawn,cold 35% / temperate 34% / warm 31%,
+minecraft:bee,bug,temperate,,ruling,,also a small animal in 2.8; bug rules apply (CS-74); no natural spawns: temperate
+minecraft:blaze,fire,hot,,ruling,,
+minecraft:cat,animal,temperate,small,spawn,,no natural spawns: temperate
+minecraft:cave_spider,bug,temperate,,ruling,temperate 100%,
+minecraft:chicken,animal,temperate,small,spawn,cold 36% / warm 33% / temperate 31%,
+minecraft:cod,water,temperate,,spawn,cold 35% / temperate 35% / warm 29%,
+minecraft:cow,animal,temperate,large,spawn,cold 43% / temperate 31% / warm 26%,
+minecraft:creeper,creeper,temperate,,ruling,cold 35% / temperate 35% / warm 31%,knockback 0.25x to 3x
+minecraft:dolphin,water,temperate,,ruling,warm 58% / temperate 33% / cold 8%,
+minecraft:donkey,animal,temperate,large,spawn,warm 44% / cold 32% / temperate 24%,
+minecraft:drowned,water,temperate,,ruling,temperate 90% / cold 5% / warm 4%,feels the water it walks in (reading)
+minecraft:elder_guardian,immune,none,,ruling,,boss (reading)
+minecraft:ender_dragon,immune,none,,ruling,,boss
+minecraft:enderman,immune,none,,ruling,warm 59% / cold 20% / temperate 18% / end 2% / nether 0%,End mob
+minecraft:endermite,immune,none,,ruling,,End mob
+minecraft:evoker,villager,temperate,,ruling,,pillager kin (reading)
+minecraft:fox,animal,cold,small,spawn,cold 92% / temperate 8%,
+minecraft:frog,animal,warm,small,spawn,warm 71% / cold 29%,
+minecraft:ghast,fire,hot,,ruling,nether 100%,
+minecraft:giant,immune,none,,ruling,,unused boss-size zombie (reading)
+minecraft:glow_squid,water,temperate,,spawn,temperate 35% / cold 34% / warm 31%,
+minecraft:goat,animal,cold,large,spawn,cold 74% / warm 15% / temperate 12%,
+minecraft:guardian,water,warm,,ruling,,ocean monuments are warm-sea structures (reading)
+minecraft:hoglin,heat,hot,,ruling,nether 100%,
+minecraft:horse,animal,temperate,large,spawn,cold 51% / temperate 25% / warm 24%,
+minecraft:husk,generic,warm,,ruling,warm 100%,desert zombie (reading)
+minecraft:illusioner,villager,temperate,,ruling,,pillager kin (reading)
+minecraft:iron_golem,immune,none,,ruling,,golem
+minecraft:llama,animal,temperate,large,spawn,warm 56% / cold 44%,
+minecraft:magma_cube,magma_cube,hot,,ruling,nether 100%,
+minecraft:mooshroom,animal,temperate,large,spawn,temperate 100%,
+minecraft:mule,animal,temperate,large,spawn,,no natural spawns: temperate
+minecraft:ocelot,animal,warm,small,spawn,warm 100%,
+minecraft:panda,animal,warm,large,spawn,warm 100%,
+minecraft:parrot,animal,warm,small,spawn,warm 100%,
+minecraft:phantom,immune,none,,ruling,end 100%,
+minecraft:pig,animal,temperate,large,spawn,cold 43% / temperate 30% / warm 27%,
+minecraft:piglin,heat,hot,,ruling,nether 100%,
+minecraft:piglin_brute,heat,hot,,ruling,,
+minecraft:pillager,villager,temperate,,ruling,,
+minecraft:polar_bear,animal,cold,large,spawn,cold 100%,
+minecraft:pufferfish,water,warm,,spawn,warm 100%,
+minecraft:rabbit,animal,temperate,small,spawn,cold 58% / warm 30% / temperate 12%,
+minecraft:ravager,generic,temperate,,spawn,,no natural spawns: temperate
+minecraft:salmon,water,cold,,spawn,cold 86% / temperate 14%,
+minecraft:sheep,animal,temperate,large,spawn,cold 44% / warm 30% / temperate 26%,
+minecraft:shulker,immune,none,,ruling,,End mob
+minecraft:silverfish,bug,temperate,,ruling,,no natural spawns: temperate
+minecraft:skeleton,skeleton,temperate,,ruling,temperate 35% / cold 33% / warm 32% / nether 0%,turns into a stray
+minecraft:skeleton_horse,animal,temperate,large,spawn,,no natural spawns: temperate
+minecraft:slime,slime,temperate,,ruling,cold 35% / temperate 34% / warm 31%,
+minecraft:snow_golem,immune,none,,ruling,,golem; melts by vanilla rules
+minecraft:spider,bug,temperate,,ruling,cold 36% / temperate 33% / warm 31%,
+minecraft:squid,water,warm,,spawn,warm 64% / temperate 19% / cold 17%,
+minecraft:stray,generic,cold,,ruling,cold 100%,cold skeleton (reading)
+minecraft:strider,fire,hot,,ruling,nether 100%,
+minecraft:tadpole,water,temperate,,spawn,,no natural spawns: temperate
+minecraft:trader_llama,animal,temperate,large,spawn,,no natural spawns: temperate
+minecraft:tropical_fish,water,warm,,spawn,warm 65% / temperate 35%,
+minecraft:turtle,water,temperate,,ruling,temperate 100%,
+minecraft:vex,immune,none,,ruling,,spirit (reading)
+minecraft:villager,villager,temperate,,ruling,temperate 71% / cold 29%,acclimated and dressed for the village biome (EX-10)
+minecraft:vindicator,villager,temperate,,ruling,,pillager kin (reading)
+minecraft:wandering_trader,villager,temperate,,ruling,,
+minecraft:warden,immune,none,,ruling,,boss (reading)
+minecraft:witch,villager,temperate,,ruling,temperate 35% / cold 34% / warm 31%,
+minecraft:wither,immune,none,,ruling,,boss
+minecraft:wither_skeleton,fire,hot,,ruling,,
+minecraft:wolf,animal,cold,small,spawn,cold 83% / warm 9% / temperate 8%,
+minecraft:zoglin,heat,hot,,ruling,,hoglin (reading)
+minecraft:zombie,zombie,temperate,,ruling,cold 38% / temperate 34% / warm 28%,turns Frostbitten or husk
+minecraft:zombie_horse,animal,temperate,large,spawn,,no natural spawns: temperate
+minecraft:zombie_villager,zombie,temperate,,ruling,cold 39% / temperate 33% / warm 28%,no conversion
+minecraft:zombified_piglin,heat,hot,,ruling,nether 100%,piglin (reading)
+moremooblooms:moobloom,animal,temperate,large,spawn,temperate 91% / nether 9%,
+neapolitan:chimpanzee,animal,temperate,large,spawn,,no natural spawns: temperate
+neapolitan:plantain_spider,bug,temperate,,ruling,,spider; no natural spawns: temperate
+quark:crab,animal,temperate,small,spawn,temperate 100%,
+quark:forgotten,skeleton,temperate,,ruling,,no conversion
+quark:foxhound,fire,hot,,ruling,nether 100%,
+quark:shiba,animal,temperate,small,spawn,,no natural spawns: temperate
+quark:stoneling,immune,none,,ruling,temperate 35% / cold 34% / warm 30%,construct (reading)
+quark:toretoise,animal,temperate,large,spawn,temperate 35% / cold 34% / warm 30%,
+quark:wraith,generic,hot,,spawn,nether 100%,
+supplementaries:red_merchant,villager,temperate,,ruling,,trader (reading)
+takesapillage:archer,villager,temperate,,ruling,,illager (reading)
+takesapillage:legioner,villager,temperate,,ruling,,illager (reading)
+takesapillage:skirmisher,villager,temperate,,ruling,,illager (reading)
+untitledduckmod:duck,animal,temperate,small,spawn,cold 39% / temperate 34% / warm 28%,
+untitledduckmod:goose,animal,temperate,small,spawn,cold 39% / temperate 33% / warm 27%,
+upgrade_aquatic:box_jellyfish,water,temperate,,spawn,,no natural spawns: temperate
+upgrade_aquatic:cassiopea_jellyfish,water,temperate,,spawn,,no natural spawns: temperate
+upgrade_aquatic:flare,generic,temperate,,spawn,,no natural spawns: temperate
+upgrade_aquatic:goose,animal,temperate,small,spawn,,no natural spawns: temperate
+upgrade_aquatic:great_thrasher,generic,temperate,,spawn,,no natural spawns: temperate
+upgrade_aquatic:immortal_jellyfish,water,temperate,,spawn,,no natural spawns: temperate
+upgrade_aquatic:lionfish,water,warm,,spawn,warm 100%,
+upgrade_aquatic:nautilus,water,warm,,spawn,warm 60% / temperate 40%,
+upgrade_aquatic:perch,water,warm,,spawn,warm 100%,
+upgrade_aquatic:pike,water,temperate,,spawn,warm 50% / temperate 33% / cold 17%,
+upgrade_aquatic:thrasher,generic,cold,,spawn,cold 100%,
+vinery:mule,animal,temperate,large,spawn,,no natural spawns: temperate
+vinery:wandering_winemaker,villager,temperate,,ruling,,trader (reading)
