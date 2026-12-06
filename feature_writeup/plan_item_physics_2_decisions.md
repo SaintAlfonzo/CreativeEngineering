@@ -2,7 +2,7 @@
 # Item physics 2: open decisions
 
 **Type:** decisions file of [plan_item_physics_2.md](plan_item_physics_2.md). Each item is an agent reading, built as
-described until the owner answers; delete it when answered, and the file when empty.
+described until the owner answers; delete it when answered; the file stays when empty, with a note saying so.
 
 - **Q1. Loose gems in lava.** P7 makes gem blocks burn in lava. Reading: only the blocks; a diamond, emerald or other
   gem item keeps its family (diamond stays lavaproof, so lava-salvaged diamonds survive).

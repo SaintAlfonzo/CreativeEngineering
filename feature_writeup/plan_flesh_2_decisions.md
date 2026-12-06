@@ -4,7 +4,7 @@
 **Type:** decisions doc for [plan_flesh_2.md](plan_flesh_2.md). Only questions still waiting on the owner.
 
 Answer by id in chat ("H1 rec, H3 alt 1") or after `Answer:`; "rec" takes the recommended option. An answered item
-becomes a ruling in the plan and leaves this file. The file is deleted when it is empty.
+becomes a ruling in the plan and leaves this file. When it is empty it stays, with a note saying so, for reuse by testing and fixes.
 
 Rows are `mod-integration` unless named. Steps are the plan's section 1.
 

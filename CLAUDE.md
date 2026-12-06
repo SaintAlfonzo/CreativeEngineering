@@ -7,7 +7,7 @@ causes). Before changing a subsystem, grep the table of contents for it and read
 
 **Process (2026-12-01):** every change is one row in `feature_writeup/todo/todo.csv` (via `tools/todo.py`); ordered
 or multi-session work gets one plan doc, the running record several agents may add to. Its open questions go only in
-`plan_<name>_decisions.md`, which shrinks with each answer and is deleted when empty (owner, 2026-12-04). Writeups, test
+`plan_<name>_decisions.md`, which shrinks with each answer and stays when empty, with a note saying so, for reuse by testing and fixes (owner, 2026-12-05). Writeups, test
 lists and the changelog bullet update at plan or feature finish. Live checks are writeup tests plus the row's `tests` tier (no
 scratch queue); UI and tooltip checks also go in `feature_writeup/testing/user_checks.md`. Every new or altered texture
 gets a `sources.csv` row.

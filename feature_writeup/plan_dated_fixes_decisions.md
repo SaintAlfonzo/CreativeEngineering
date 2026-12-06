@@ -4,7 +4,7 @@
 **Type:** decisions doc for [plan_dated_fixes.md](plan_dated_fixes.md). Only questions still waiting on the owner.
 
 Answer by id in chat ("DF1 rec, DF3 alt") or after `Answer:`; "rec" takes the recommended option. An answered item
-becomes a ruling in the plan and leaves this file. The file is deleted when it is empty. Every recommendation is an
+becomes a ruling in the plan and leaves this file. When it is empty it stays, with a note saying so, for reuse by testing and fixes. Every recommendation is an
 agent proposal.
 
 ## Blocks a fix

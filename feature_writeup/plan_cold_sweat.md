@@ -5,8 +5,8 @@
 replacing its temperature rules with the pack's own) and for snow (deep snow, the Snow! Real Magic integration, snow
 drifts in worldgen). Row status and row text stay in `todo.csv`.
 
-Rows: `python3 tools/todo.py find --plan plan_cold_sweat.md --open`. No decisions are open
-(2026-12-05). What the mod contains, its overlaps with the pack and the
+Rows: `python3 tools/todo.py find --plan plan_cold_sweat.md --open`. Open decisions:
+[plan_cold_sweat_decisions.md](plan_cold_sweat_decisions.md) (empty on 2026-12-05). What the mod contains, its overlaps with the pack and the
 steps to add the jar: [cold_sweat.md](cold_sweat.md).
 
 **Merged on 2026-12-05** (owner: "snow and cold sweat should be merged into 1 plan"): the snow plan (itself merged on
@@ -742,3 +742,4 @@ To check at build: Serene Seasons melt on deep drifts, Snow! Real Magic snow gra
 - 2026-12-05: FB-5, FC-1, FC-2 ruled; icicle palette previews and the flush frost render made.
 - 2026-12-05: FB-6 ruled; combined icicle sheet, item icon preview and depth-sorted player frost renders made.
 - 2026-12-05: FB-7, FB-8 and the frost overlay depths ruled; the decisions doc is empty and deleted.
+- 2026-12-05: decisions doc restored empty and kept (owner); decisions docs are no longer deleted when empty.

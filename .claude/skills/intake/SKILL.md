@@ -40,7 +40,7 @@ Premise checks catch "already done" and "works differently than assumed". Grep t
   Textures follow the CLAUDE.md texture rule: never drawn or generated; ask for source and palette.
 - Items independent of the open ones may be built meanwhile.
 - Questions the owner will answer later go in the plan's decisions doc (`plan_<name>_decisions.md`, from
-  `templates/decisions.md`), nowhere else. Delete each item there when it is answered, and the file when it is empty.
+  `templates/decisions.md`), nowhere else. Delete each item there when it is answered; keep the file when it is empty, with a note saying so.
 
 ## 4. Record
 
