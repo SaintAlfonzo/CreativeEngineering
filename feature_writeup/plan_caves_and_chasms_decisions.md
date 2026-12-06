@@ -4,18 +4,12 @@
 
 Answer by id in chat or after `Answer:`; "rec" takes the recommended option. An answered item becomes a ruling in the
 plan and leaves this file. When it is empty it stays, with a note saying so, for reuse by testing and fixes.
-
-- **D1** (`#2`, `#3`): which groups get the palette swap now: nickel group (tin textures stay as the palette source), IE-matched silver set, soul silver ore. Rec: nickel first, silver and soul silver after the crowded-grey review (nickel is near zinc and aluminum). Answer:
-- **D2** (`#4`): bars and chains, buttons and pressure plates (lift, hold, weighted), rails (copper, iron, spiked, halt, slaughter): merge into existing pack blocks (Create Deco, design_decor chains) or keep? Overlap to be listed per set. Rec: ask per set (owner, 2026-12-06). Answer:
-- **D3** (`#4`): decorative sets, one prompt each with overlap noted: schist set, sanguine tiles, silver/nickel bricks, lamps (amethyst to zirconia), trial and caviar blocks. Answer:
-- **D4** (`#5`): removals overview needed first: toolbox (weathering storage block, animated, holds items), storage ducts (inventory network block, achievement for 100 ducts), wearable potion (not found by that name in 3.0.1; probably the impact potions, to be confirmed), golden buckets (scope). Rec: remove toolbox and ducts; golden buckets do not stack, milk keeps 64. Answer:
-- **D5** (`#6`): placeable ingots for every ingot. Answer:
-- **D6** (`#6`): C&C smithing templates and the bejeweled anvil with the pack's smithing, anvil and repair systems. Answer:
-- **D7** (`#6`): one cheap randomizer (what it randomizes). Answer:
-- **D8** (`#6`): caviar (block and item in 3.0.1; food side goes to Creative Delight). Answer:
-- **D9** (`#6`): trial chamber backport (3.0.1 has trial token and ominous trial token). Answer:
-- **D10** (`#6`): packing container (3.0.1 bundle-like). Needs wiki behavior check first. Answer:
-- **D11** (`#6`): necromium and sanguine (armor, tools, blocks; the owner's note said "necronium / sanguiphage"). Answer:
-- **D12** (`#6`): copper armor and tools with weathering (3.0.1 has the full set; prefer C&C's?). Abnormals Delight's 8 copper knives follow it ([abnormals_delight.md](abnormals_delight.md) 2.1). Answer:
-- **D13** (`#6`): arrows (blunt, large, ricochet), potions and effects (duplicates, automation), armor bonuses. Answer:
-- **D14** (`creative-abnormal #1`): list of Abnormals mods to cover, and which strips are in the base state. Answer:
+- **D22** (`caverns-and-chasms-port #6`): review the apple effect lists in [bejeweled_apple_effects.md](caves_and_chasms/bejeweled_apple_effects.md) after your drops (61 include, 103 exclude). Answer:
+- **D24** (`creative-abnormal #1`): the strips that make the base state per Abnormals mod (what is removed or disabled), with R40 ruled (jars are donors only; Creative Abnormal keeps the unmodified public jars as they are). Answer:
+- **D25** (`ports/cavesandchasmsport #1`): C&C mobs and worldgen not yet decided: cavefish, glare, grazer, mime, peeper, deeper, evendeeper, fly, copper golem (the tuning fork commands it); structures forge, vault, mineshaft_lush, tin monolith (nickel monolith); cave growths, fragile stone, rocky dirt (Twigs merge noted in recipes_materials.md), rhyolite, false hope, gold and dirt ore features. Answer:
+- **D26** (`#2`, `#3`): the silver tool and armor set (and silver horse armor): tier relative to echo, stats, the magic-defense note from your first scratchpad entry; necromium horse armor; tinplate versus the pack's existing nickel plate block; tin bulb, bars, chains and bricks as nickel. Answer:
+- **D27** (`caverns-and-chasms-port #5`): placeable ingots design: one block with up to 8 ingots rendered from the item sprite, or models per ingot; sound, hardness, drop on break. Answer:
+- **D28** (`creative-caves #1`): which cave structure mods and which cave food generation (cave carrots, source mod) Creative Caves hooks, and what changes to Alex's Mobs it makes. Answer:
+- **D29** (`caverns-and-chasms-port #4`): sanguine self-repair by health: cost (hearts per durability point), floor (never below how many hearts), applies to held and worn pieces. Answer:
+- **D30** (`ports/cavesandchasmsport #4`): azalea merge into Quark's azalea: C&C's azalea also has hedge, beehive, bookshelf, crate, boards, post, ladder, chest and trapped chest; which map to Quark equivalents and which are dropped. Answer:
+- **D31** (palettes, R40, R44): per group (nickel group, silver group, soul silver ore, Everything Copper gear) name the base art (your own, a license-clear source, or an openly licensed pack item such as Quark or Old Guns) and give the custom set of pixel colors for the swap. I do not pick bases or palettes. Closest existing colors for reference only (brightness-step distance, lower is closer): nickel old art: Architect's Palette nether brass ingot (11), Dustrial Decor rusty iron ingot (11), IE nickel ingot (14); silver old art: IE silver ingot (10), vanilla iron (12), Old Guns mercury (12). Answer:
