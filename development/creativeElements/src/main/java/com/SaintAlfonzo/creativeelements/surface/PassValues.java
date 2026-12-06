@@ -88,7 +88,7 @@ public final class PassValues {
 	public static PassValues defaults() {
 		Map<PassTier, PassTier.Values> m = new EnumMap<>(PassTier.class);
 		for (PassTier t : PassTier.values()) m.put(t, t.defaults());
-		return new PassValues(true, 12000, 128, DEFAULT_STALL_TICKS, true, true, m);
+		return new PassValues(true, 12000, 128, DEFAULT_STALL_TICKS, true, false, m); // snowFullBecomesBlock off (SN-1)
 	}
 
 	// ---- which copy ----

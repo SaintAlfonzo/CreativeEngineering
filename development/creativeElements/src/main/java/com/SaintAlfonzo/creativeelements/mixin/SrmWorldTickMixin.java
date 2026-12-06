@@ -41,7 +41,7 @@ import org.spongepowered.asm.mixin.injection.callback.CallbackInfo;
  *       block above it.</li>
  * </ul>
  * <p>With {@code [snow] ownSnowfall} on (the default) the whole tick is the pack's {@link SrmSnowfall} (HEAD, cancels
- * SRM's); the redirects below only apply when it is off or fails (2026-12-06, {@code mod-integration #23}).
+ * SRM's); the redirects below only apply when it is off or fails ({@code mod-integration #23}).
  * Gated on {@code snowrealmagic} in {@code ElementsMixinPlugin}; {@code require = 0} so a changed SRM only loses the
  * rule.
  */

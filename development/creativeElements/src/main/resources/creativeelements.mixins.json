@@ -57,6 +57,8 @@
     "SnowPathMixin",
     "LevelChunkPassMixin",
     "MakeStuckInBlockMixin",
+    "SnowFallDamageMixin",
+    "PowderSnowWalkMixin",
     "EntityPassMixin",
     "LivingClimbMixin",
     "ArrowPassMixin",
@@ -74,6 +76,7 @@
     "FallingBlockWaterSplashMixin",
     "EntitySinkRenderMixin",
     "CameraSinkMixin",
+    "CameraSnowFogMixin",
     "PassFovMixin",
     "BlockRunnerFovMixin"
   ],

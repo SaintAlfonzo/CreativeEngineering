@@ -128,6 +128,11 @@ public final class WthitRunSpeed implements IWailaClientPlugin, IBlockComponentP
 		}
 		if (cell == null) return true;
 		int[] layers = tier.layered() ? PassThrough.layers(state) : new int[]{0, 0};
+		if (PassThrough.snowPile(state)) {
+			// a snow pile: its whole layers (plan_cold_sweat.md 6.2 SN-H15)
+			SnowPiles.Pile pile = SnowPiles.at(level, pos);
+			if (pile != null) layers = new int[]{pile.layers(), PassThroughFormat.PILE};
+		}
 
 		RunSpeed.Soil soil = RunSpeed.soil(level, pos, player);
 		double soilFactor = soil != null ? soil.info().factor() : 1.0;
@@ -164,7 +169,7 @@ public final class WthitRunSpeed implements IWailaClientPlugin, IBlockComponentP
 
 	/** " (Dense neighbors, while moving through, 3 of 8 layers)" in gray, when any applies. */
 	private static void notes(MutableComponent line, PassThroughFormat.Line l) {
-		boolean layers = l.kind() == PassThroughFormat.Kind.WALK && l.of() > 0;
+		boolean layers = l.kind() == PassThroughFormat.Kind.WALK && l.of() != 0;
 		if (!l.dense() && !l.whileMoving() && !layers) return;
 		MutableComponent d = Component.literal(" (");
 		boolean first = true;
@@ -179,7 +184,8 @@ public final class WthitRunSpeed implements IWailaClientPlugin, IBlockComponentP
 		}
 		if (layers) {
 			if (!first) d.append(", ");
-			d.append(Component.translatable(KEY + "layers", l.layers(), l.of()));
+			d.append(l.of() == PassThroughFormat.PILE ? Component.translatable(KEY + "pile_layers", l.layers())
+					: Component.translatable(KEY + "layers", l.layers(), l.of()));
 		}
 		line.append(d.append(")").withStyle(ChatFormatting.GRAY));
 	}

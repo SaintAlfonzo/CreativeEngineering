@@ -58,14 +58,21 @@ public final class PassThroughFormat {
 		return lines(cell, v, soil, hideNormal, 0, 0);
 	}
 
-	/** As above, for a layer height block with {@code layers} of {@code layersMax} (0, 0 for any other block). */
+	/** {@code layersMax} of a snow pile: the walk line notes the pile's layers ("8 layers") and is never hidden. */
+	public static final int PILE = -1;
+
+	/**
+	 * As above, for a layer height block with {@code layers} of {@code layersMax} (0, 0 for any other block; layers of
+	 * the whole pile and {@link #PILE} for snow, plan_cold_sweat.md 6.2 SN-H15, shown at 1.00x too, SN-3).
+	 */
 	public static List<Line> lines(PassRule.Cell cell, PassTier.Values v, double soil, boolean hideNormal, int layers,
 								   int layersMax) {
 		List<Line> out = new ArrayList<>(3);
 		double walk = cell.walk() * soil;
-		if (!(hideNormal && isNormal(walk))) {
+		boolean pile = layersMax == PILE;
+		if (pile || !(hideNormal && isNormal(walk))) {
 			out.add(new Line(Kind.WALK, walk, false, cell.walkDense(), v.walkOnlyMoving(), !isNormal(soil),
-					layersMax > 0 ? layersMax : 0, layersMax > 0 ? layers : 0));
+					layersMax > 0 || pile ? layersMax : 0, layersMax > 0 || pile ? layers : 0));
 		}
 		if (cell.surrounded()) {
 			out.add(new Line(Kind.FALL, 0.0, true, false, false, false));
@@ -108,6 +115,7 @@ public final class PassThroughFormat {
 		if (line.dense()) notes.add("Dense neighbors");
 		if (line.whileMoving()) notes.add("while moving through");
 		if (line.kind() == Kind.WALK && line.of() > 0) notes.add(line.layers() + " of " + line.of() + " layers");
+		if (line.kind() == Kind.WALK && line.of() == PILE) notes.add(line.layers() + " layers");
 		if (!notes.isEmpty()) b.append(" (").append(String.join(", ", notes)).append(')');
 		if (line.soil() && soilName != null) {
 			b.append(" on ").append(soilName);

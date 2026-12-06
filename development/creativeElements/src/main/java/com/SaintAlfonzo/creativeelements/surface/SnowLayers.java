@@ -8,6 +8,8 @@ import com.SaintAlfonzo.creativeelements.CreativeElements;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Registry;
 import net.minecraft.resources.ResourceLocation;
+import net.minecraft.tags.EntityTypeTags;
+import net.minecraft.tags.ItemTags;
 import net.minecraft.tags.TagKey;
 import net.minecraft.world.entity.EntityType;
 import net.minecraft.world.entity.EquipmentSlot;
@@ -31,21 +33,15 @@ import net.minecraft.world.phys.shapes.Shapes;
 import net.minecraft.world.phys.shapes.VoxelShape;
 
 /**
- * Snow layers as walk-through blocks (plan_post_scratch_1115.md G7.4), {@code mixin/SnowLayerPassMixin}:
+ * Snow layers as walk-through blocks (plan_post_scratch_1115.md G7.4), {@code mixin/SnowLayerPassMixin}. A
+ * living entity (plan_cold_sweat.md 6.1, {@code blockrunner #26}) is held in the whole pile of layers by
+ * {@link SnowPileMotion}: half the pile without warm boots (at most 3 blocks under its top), on top with warm footwear,
+ * as a light or a cold-adapted mob ({@link #standsOn}). The older full-layer rules ({@link #entersFull},
+ * {@link #deepIn}, {@code snowFullEnterLayers}) are no longer used for collision.
  * <ul>
- *   <li><b>Walk-through</b> ({@code [surface.passthrough.layers] snowWalkThrough}): a snow layer of 1 to 7 layers in
- *       the layer tier ({@code #creativecompat:passthrough_layers}) has no collision for a living entity, which walks
- *       through it at the layer tier's height slowdown ({@link PassThrough#layerWalk}). Leather boots or a light
- *       mob ({@link #light}, G11) above the layer's top and not sneaking stands on it instead, on the full layer height (the outline), at BlockRunner's snow surface speed:
- *       the "on top" speed. Sneaking sinks in, like powder snow. Items, falling blocks, projectiles and any
- *       context without an entity (pathfinding, placement checks) keep vanilla's collision.</li>
- *   <li><b>Full layer</b> ({@code snowFullEnterLayers}, plan_passthrough.md 2.1a): 8 layers are stood on from above by
- *       anyone (sneaking does not sink), and walked into only from the ground inside snow of at least that many layers
- *       beside it ({@link #entersFull}); inside, it wades at {@code snowMaxSlow}. A jump from the snow lands on top
- *       when it clears the full height (from {@code snowJumpLayers} up, the powder snow hop does not).</li>
- *   <li><b>Full layer to snow block</b> ({@code snowFullBecomesBlock}, off in the pack, snow_real_magic.md R5): vanilla snow that reaches 8 layers becomes a
- *       snow block, on placement ({@code getStateForPlacement}) and on a random tick for one already in the world.
- *       {@link #fullToBlock} is the shared seam for any other code that stacks snow (falling layers merging).</li>
+ *   <li><b>Full layer to snow block</b> ({@code snowFullBecomesBlock}, off: 8 layers stay a layer, SN-1): vanilla snow
+ *       that reaches 8 layers becomes a snow block, on placement and on a random tick. {@link #fullToBlock} is the
+ *       shared seam for any other code that stacks snow (falling layers merging).</li>
  *   <li><b>Mobs</b> (G11): light mobs stand on top, others sink in. A sunk mob climbs out when it walks
  *       into a block ({@link #mobMove}); path searches plan over the top (vanilla's view) unless the mob is already
  *       sunk, then through the layers ({@link #openForPath}).</li>
@@ -61,7 +57,9 @@ public final class SnowLayers {
 
 	/**
 	 * The collision shape of a walk-through snow layer for {@code ctx}, or null to keep vanilla's ({@code vanilla} is
-	 * not read; the mixin passes the state and leaves the return value alone on null).
+	 * not read; the mixin passes the state and leaves the return value alone on null). A living
+	 * entity is held in the whole pile by the deep snow rules ({@link SnowPileMotion}, plan_cold_sweat.md 6.1): half the
+	 * pile without warm boots, on top with them.
 	 */
 	@Nullable
 	public static VoxelShape collision(BlockState state, BlockGetter level, BlockPos pos, CollisionContext ctx) {
@@ -71,12 +69,11 @@ public final class SnowLayers {
 		if (!(e instanceof LivingEntity le)) return null;
 		PassValues values = PassValues.of(e.level.isClientSide);
 		if (!walkThrough(state, values)) return null;
-		VoxelShape top = state.getShape(level, pos);
-		if (state.getValue(SnowLayerBlock.LAYERS) >= FULL) {
-			// full layer (plan_passthrough.md 2.1a): stood on from above by anyone, sneaking or not; entered only from deep snow
-			if (ctx.isAbove(top, pos, false)) return top;
-			return entersFull(le, pos, values) ? Shapes.empty() : top;
+		if (SnowPiles.isCell(state) && !PassThrough.openLayers(state)) {
+			VoxelShape pile = SnowPileMotion.collision(level, pos, le);
+			if (pile != null) return pile;
 		}
+		VoxelShape top = state.getShape(level, pos);
 		if (standsOn(e) && ctx.isAbove(top, pos, false) && !ctx.isDescending()) return top;
 		return Shapes.empty();
 	}
@@ -125,23 +122,33 @@ public final class SnowLayers {
 
 	/**
 	 * The state is a snow layer the walk-through rule covers: the system and {@code snowWalkThrough} on, a
-	 * {@link SnowLayerBlock} in the layer tier (the leaf layers have no collision of their own), below full.
+	 * {@link SnowLayerBlock} in the layer tier (the leaf layers have no collision of their own), full layers included
+	 * (part of a pile, plan_cold_sweat.md 6.1).
 	 */
 	public static boolean walkThrough(BlockState state, PassValues values) {
 		if (!values.enabled || !values.snowWalkThrough) return false;
-		if (!(state.getBlock() instanceof SnowLayerBlock) || PassThrough.tierOf(state) != PassTier.LAYERS) return false;
-		return state.getValue(SnowLayerBlock.LAYERS) < FULL || values.snowFullEnterLayers > 0;
+		return state.getBlock() instanceof SnowLayerBlock && PassThrough.tierOf(state) == PassTier.LAYERS;
 	}
 
 	/**
-	 * Stands on snow layers unless sneaking (G11): anything wearing boots that walk on powder snow (leather
-	 * boots), or a light mob ({@link #light}). Vanilla's {@code #minecraft:powder_snow_walkable_mobs} no longer counts on
-	 * its own: in this pack it holds tigers and bison.
+	 * Stands on snow layers and powder snow unless sneaking: anything wearing warm footwear (any item in
+	 * {@code #minecraft:freeze_immune_wearables} in the feet slot, or boots that walk on powder snow; SN-16), a
+	 * cold-adapted mob ({@code #minecraft:freeze_immune_entity_types}, SN-11), or a light mob ({@link #light}, G11).
+	 * Vanilla's {@code #minecraft:powder_snow_walkable_mobs} no longer counts on its own: in this pack it holds tigers
+	 * and bison.
 	 */
 	public static boolean standsOn(Entity e) {
 		if (!(e instanceof LivingEntity le)) return false;
-		if (le.getItemBySlot(EquipmentSlot.FEET).canWalkOnPowderedSnow(le)) return true;
+		if (warmFeet(le)) return true;
+		if (!(e instanceof Player) && e.getType().is(EntityTypeTags.FREEZE_IMMUNE_ENTITY_TYPES)) return true;
 		return light(le);
+	}
+
+	/** Warm footwear in the feet slot (SN-16): freeze immune, or vanilla's powder snow boots. */
+	public static boolean warmFeet(LivingEntity le) {
+		net.minecraft.world.item.ItemStack feet = le.getItemBySlot(EquipmentSlot.FEET);
+		if (feet.isEmpty()) return false;
+		return feet.is(ItemTags.FREEZE_IMMUNE_WEARABLES) || feet.canWalkOnPowderedSnow(le);
 	}
 
 	/**
@@ -252,10 +259,6 @@ public final class SnowLayers {
 	 */
 	public static boolean viewedFromTop(BlockState state, Entity viewer, PassValues values) {
 		if (!walkThrough(state, values)) return false;
-		if (state.getValue(SnowLayerBlock.LAYERS) >= FULL) {
-			// a full layer is stood on by anyone not already deep in the snow
-			return !(viewer instanceof LivingEntity le && deepIn(le, values));
-		}
 		return standsOn(viewer) && !viewer.isDescending();
 	}
 

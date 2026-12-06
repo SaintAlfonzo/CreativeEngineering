@@ -122,6 +122,7 @@ public final class PassThroughTest {
 		exemptTags();
 		config();
 		PassPhase35Test.run(java.nio.file.Path.of("").toAbsolutePath());
+		SnowPileTest.run();
 		PassFixesTest.run();
 		PassRework1115bTest.run();
 
@@ -311,7 +312,8 @@ public final class PassThroughTest {
 		World w = new World();
 		for (int n = 1; n <= 8; n++) {
 			BlockState s = Blocks.SNOW.defaultBlockState().setValue(SnowLayerBlock.LAYERS, n);
-			check("layers " + n + " vs minLayers 2: " + (n >= 2), PassThrough.grown(w, BlockPos.ZERO, s, PassTier.LAYERS, v) == (n >= 2));
+			// snow piles count from one layer (blockrunner #24, SN-3): minLayers is for leaf layers only
+			check("snow layers " + n + ": counted (snow ignores minLayers 2)", PassThrough.grown(w, BlockPos.ZERO, s, PassTier.LAYERS, v));
 		}
 		check("minLayers ignored for blocks without layers", PassThrough.grown(w, BlockPos.ZERO, Blocks.COBWEB.defaultBlockState(),
 				PassTier.COBWEB, PassTier.COBWEB.defaults()));
@@ -578,10 +580,10 @@ public final class PassThroughTest {
 				!cfg.contains(List.of("surface", "passthrough", "layers", "walk"))
 						&& !cfg.contains(List.of("surface", "passthrough", "layers", "neighbours"))
 						&& !cfg.contains(List.of("surface", "passthrough", "cobweb", "minLayers")));
-		check("toml breakStallTicks 3, snow switches on, no solidBelowFull keys",
+		check("toml breakStallTicks 3, snowWalkThrough on, snowFullBecomesBlock off (SN-1), no solidBelowFull keys",
 				Integer.valueOf(3).equals(cfg.get(List.of("surface", "passthrough", "breakStallTicks")))
 						&& Boolean.TRUE.equals(cfg.get(List.of("surface", "passthrough", "layers", "snowWalkThrough")))
-						&& Boolean.TRUE.equals(cfg.get(List.of("surface", "passthrough", "layers", "snowFullBecomesBlock")))
+						&& Boolean.FALSE.equals(cfg.get(List.of("surface", "passthrough", "layers", "snowFullBecomesBlock")))
 						&& !cfg.contains(List.of("surface", "passthrough", "layers", "solidBelowFull"))
 						&& !cfg.contains(List.of("surface", "passthrough", "layers", "solidBelowFullOverrides")));
 		check("toml enabled / arrowLifeTicks / arrowLongLifeCap",

@@ -283,7 +283,7 @@ public final class PassThrough {
 
 	/** The block passes its tier's growth rule and its layers rule (no entity involved). */
 	public static boolean grown(BlockGetter level, BlockPos pos, BlockState state, PassTier tier, PassTier.Values v) {
-		if (v.minLayers() > 1) {
+		if (v.minLayers() > 1 && !snowPile(state)) {
 			int layers = PassGrowth.layers(state);
 			if (layers >= 0 && layers < v.minLayers()) return false;
 		}
@@ -312,7 +312,7 @@ public final class PassThrough {
 							  PassValues values) {
 		if (!grown(level, pos, state, tier, v)) return null;
 		if (tier.layered()) {
-			double w = layerWalk(state, v, values);
+			double w = snowPile(state) ? SnowPileMotion.walk(level, pos) : layerWalk(state, v, values);
 			return Double.isNaN(w) ? null : PassRule.layerCell(tier, v, w);
 		}
 		int n = PassRule.needsCount(v) ? PassCounts.count(level, pos, tier, v.neighbours()) : 0;
@@ -331,6 +331,14 @@ public final class PassThrough {
 		if (l < 0 || max <= 0 || l < v.minLayers()) return Double.NaN;
 		boolean open = openLayers(state);
 		return PassRule.layerWalk(l, max, open, open ? v.leafMaxSlow() : v.snowMaxSlow(), values.snowFullEnterLayers > 0);
+	}
+
+	/**
+	 * A cell of a snow pile (plan_cold_sweat.md 6.1): slowed by the pile's depth from one layer on (one layer walks at
+	 * 1.00x, SN-3), never by {@code minLayers}.
+	 */
+	public static boolean snowPile(BlockState state) {
+		return SnowPiles.isCell(state) && !openLayers(state);
 	}
 
 	/** A leaf layer block (walk-through at every height): {@code #creativecompat:passthrough_layers_open}. */
@@ -418,7 +426,9 @@ public final class PassThrough {
 					if (!grown(level, pos, state, tier, v)) continue;
 					double layerWalk = Double.NaN;
 					if (tier.layered()) {
-						layerWalk = layerWalk(state, v, values);
+						// a snow pile slows by its depth (plan_cold_sweat.md 6.1); other layer blocks by their height
+						layerWalk = snowPile(state) && e instanceof LivingEntity le ? SnowPileMotion.walk(level, pos, le)
+								: layerWalk(state, v, values);
 						if (Double.isNaN(layerWalk)) continue; // acts whole: normal terrain
 					}
 					if (PassOwner.ownerPasses(level, pos, state, e)) continue;

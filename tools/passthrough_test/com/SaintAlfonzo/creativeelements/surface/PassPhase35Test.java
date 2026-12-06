@@ -124,8 +124,8 @@ final class PassPhase35Test {
 	static void stuckInBlock() {
 		check("StuckInBlock: cobweb no longer listed (tiered)", Double.isNaN(StuckInBlock.horizontal(Blocks.COBWEB.defaultBlockState(), null, false)));
 		check("StuckInBlock: sweet berry bush no longer listed", Double.isNaN(StuckInBlock.horizontal(Blocks.SWEET_BERRY_BUSH.defaultBlockState(), null, false)));
-		check("StuckInBlock: powder snow inside 0.9, standing on it none",
-				near(StuckInBlock.horizontal(Blocks.POWDER_SNOW.defaultBlockState(), null, false), 0.9)
+		check("StuckInBlock: powder snow inside 0.25 (SN-6), standing on it none",
+				near(StuckInBlock.horizontal(Blocks.POWDER_SNOW.defaultBlockState(), null, false), 0.25)
 						&& Double.isNaN(StuckInBlock.horizontal(Blocks.POWDER_SNOW.defaultBlockState(), null, true)));
 	}
 }

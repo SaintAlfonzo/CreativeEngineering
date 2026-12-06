@@ -1,6 +1,7 @@
 package com.SaintAlfonzo.creativeelements.mixin;
 
 import com.SaintAlfonzo.creativeelements.surface.PassThrough;
+import com.SaintAlfonzo.creativeelements.surface.SnowPileMotion;
 
 import net.minecraft.world.entity.LivingEntity;
 import net.minecraft.world.phys.Vec3;
@@ -15,7 +16,8 @@ import org.spongepowered.asm.mixin.injection.callback.CallbackInfoReturnable;
  * motion the land move of {@code travel} is about to use, the same place vanilla caps a ladder slide. In a surrounded
  * web {@code surface.PassThrough#surroundedMotion} sets the vertical speed: jump ({@code jumping}, {@code f_20899_};
  * players' input, mobs' jump control) climbs, sneak descends, otherwise the entity hangs. Common side: the local player
- * moves itself on the client, mobs on the server. SRG names, {@code remap = false}.
+ * moves itself on the client, mobs on the server. Deep snow ({@code surface.SnowPileMotion#motion}, plan_cold_sweat.md
+ * 6.2): climbing and the sideways lock under the stand height. SRG names, {@code remap = false}.
  */
 @Mixin(value = LivingEntity.class, remap = false)
 public abstract class LivingClimbMixin {
@@ -27,6 +29,7 @@ public abstract class LivingClimbMixin {
 	private void creativecompat$surroundedClimb(Vec3 motion, CallbackInfoReturnable<Vec3> cir) {
 		try {
 			Vec3 out = PassThrough.surroundedMotion((LivingEntity) (Object) this, cir.getReturnValue(), f_20899_);
+			if (out == null) out = SnowPileMotion.motion((LivingEntity) (Object) this, cir.getReturnValue(), f_20899_);
 			if (out != null) cir.setReturnValue(out);
 		} catch (Throwable t) {
 			com.SaintAlfonzo.creativecompat.compat.HookFaults.once("LivingClimbMixin", t);
