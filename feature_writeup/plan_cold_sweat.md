@@ -1,27 +1,49 @@
 <!-- SPDX-License-Identifier: GPL-3.0-only -->
-# Cold Sweat integration plan (2026-12-04)
+# Cold Sweat and snow plan (2026-12-04)
 
-**Type:** plan ([layout.md](todo/layout.md) type b). The running record for adding Cold Sweat and replacing its
-temperature rules with the pack's own. Row status and row text stay in `todo.csv`.
+**Type:** plan ([layout.md](todo/layout.md) type b). The one running record for temperature (adding Cold Sweat and
+replacing its temperature rules with the pack's own) and for snow (deep snow, the Snow! Real Magic integration, snow
+drifts in worldgen). Row status and row text stay in `todo.csv`.
 
-Rows: `python3 tools/todo.py find --plan plan_cold_sweat.md --open`. No open decisions (the decisions doc was
-deleted 2026-12-05 when its last items were answered). What the mod contains, its overlaps with the pack and the
+Rows: `python3 tools/todo.py find --plan plan_cold_sweat.md --open`. Open decisions:
+[plan_cold_sweat_decisions.md](plan_cold_sweat_decisions.md). What the mod contains, its overlaps with the pack and the
 steps to add the jar: [cold_sweat.md](cold_sweat.md).
+
+**Merged on 2026-12-05** (owner: "snow and cold sweat should be merged into 1 plan"): the snow plan (itself merged on
+2026-12-04 from the snow drift plan and design doc, the Snow! Real Magic rows of
+[plan_combined_other_jars.md](old_plans_need_execute/plan_combined_other_jars.md) and the snow rules of
+[plan_1.3.1.md](plan_1.3.1.md) section 10). Snow is section 6; ruling and question ids are unchanged.
+
+**Release:** snow steps S2 to S4 were part of 1.3.1 and still are. They build in the same jar steps as that plan.
 
 ## 1. Order
 
-Nothing is built. Phases build in this order; rows inside a phase can go in any order unless noted.
+Nothing is built except the Snow! Real Magic integration (6.5). Temperature phases build in order; rows inside a phase
+can go in any order unless noted. Snow steps (S) run beside them.
 
-| Phase | Work | Rows | Waits on |
-|---|---|---|---|
-| 0 | New mod Creative Elements; the parts listed in section 5 move into it first | `creative-split #1` | nothing |
-| 1 | Add the jar: configs, item merges, tags, loot, potions, names (cold_sweat.md section 4) | `largecontent/mod-additions #77` | nothing |
-| 2 | The scale and the world temperature, checked on the height graph before the rest is tuned | `temperature #1`, then `#2`, `#3`, `#4`; `#5` (graph) with them | phase 0 |
-| 3 | What the player feels and sees | `temperature #6`, `#7`; art `#26` | phase 2; art confirmed (2.6), textures still to build |
-| 4 | Clothing, food, Hearth fuel | `temperature #8`, `#18`, `#19` | phase 2 |
-| 5 | Water, fluids, wetness, heat sources | `temperature #10` to `#16`, `blockrunner #32` | phase 2 |
-| 6 | Mobs | `temperature #9`, `#20` to `#25` | phases 2 and 4 |
-| 7 | Water freezing and frozen oceans | `temperature #17` | phase 2 |
+| Step | Work | Rows | Target | Waits on |
+|---|---|---|---|---|
+| S1 | Two failed tests (6.5) | `mod-integration #15`, `#23` | Creative Compat | nothing |
+| S2 | Snow on ice (1.3.1 step 1) | `mod-integration #61` | Creative Common, KubeJS tags | nothing |
+| S3 | Deep snow (1.3.1 step 3), in this order | `blockrunner #26`, then `mod-integration #59`, `blockrunner #27`, `#28`, `#29`, `mod-integration #63`; any time: `blockrunner #24`, `mod-integration #60` | Creative Compat (see the note below) | `blockrunner #29`: SN-H18, SN-H19; `mod-integration #63`: SN-H20 |
+| S4 | No jar needed | `blockrunner #30`, `#31`, `mod-integration #64` | KubeJS | nothing |
+| S5 | In-game checks still open on built rows | `mod-integration #13` to `#26` | game | owner asks for a run |
+| S6 | Snow drifts (6.6), unpinned 2026-12-05 | `biomes #18` to `#21` | Creative Worldgen, Creative Loot | `blockrunner #26`; `#21`: WD-H7 and `temperature #20` |
+| 0 | New mod Creative Elements; the parts listed in section 5 move into it first | `creative-split #1` | Creative Elements | nothing |
+| 1 | Add the jar: configs, item merges, tags, loot, potions, names (cold_sweat.md section 4) | `largecontent/mod-additions #77` | pack | nothing |
+| 2 | The scale and the world temperature, checked on the height graph before the rest is tuned | `temperature #1`, then `#2`, `#3`, `#4`; `#5` (graph) with them | Creative Elements | phase 0 |
+| 3 | What the player feels and sees | `temperature #6`, `#7`; art `#26` | Creative Elements | phase 2; art confirmed (2.6), textures still to build |
+| 4 | Clothing, food, Hearth fuel | `temperature #8`, `#18`, `#19`, `#28` | Creative Elements, KubeJS | phase 2; `#28` also needs `blockrunner #30` |
+| 5 | Water, fluids, wetness, heat sources | `temperature #10` to `#16`, `blockrunner #32` | Creative Elements | phase 2 |
+| 6 | Mobs | `temperature #9`, `#20` to `#25` | Creative Elements | phases 2 and 4; `#20`: the 26.4 release (2.8) |
+| 7 | Water freezing and frozen oceans | `temperature #17` | Creative Elements | phase 2 |
+
+*Reading:* phase 0 moves the surface and snow code (section 5) out of Creative Compat. Snow steps built before it go
+into Creative Compat and move with it; built after it they go into Creative Elements.
+
+Code findings for `mod-integration #59` to `#61` and `blockrunner #24`:
+[plan131_snow_blockrunner.md](briefs/plan131_snow_blockrunner.md). Its fixes for E1 (8 layers become a snow block) and E34
+(one layer slows) are replaced by SN-1 and SN-3.
 
 ## 2. Rules
 
@@ -209,6 +231,9 @@ top. Clothing and armor also work in cosmetic slots, with a tooltip saying so.
 - **Frostbitten** (`temperature #20`): Minecraft 26.4's Frostbite, ported and renamed. Ice ball item and projectile,
   freezing hits, walks on powder snow, own spawns in cold biomes and ice caves. Sometimes spawns holding an icicle that
   hits like a stone or copper knife, has 4 durability, and never breaks while a Frostbitten holds it.
+  Upstream state (web search 2026-12-05): the Frostbite first appeared in Java Edition 26.4 Snapshot 3 (2026-10-06);
+  26.4 is not yet fully released, release candidate 1 came out on 2026-12-03 and the release is scheduled for 2026-12-08.
+  *Reading:* port from the released 26.4.
 - **Creepers** (`temperature #25`): same damage, knockback scaled from 0.25x (freezing) to 3x (burning).
 - **Bugs** (`temperature #25`; spiders, silverfish, cave spiders, centipedes, cockroaches, flies, bees): ignore time of
   day, height and depth. Chilly: Slowness I, Weakness I; cold: Slowness III, Weakness II; freezing: barely move or bite;
@@ -324,7 +349,11 @@ Read in the decompiled 2.4.5 source; not run.
 
 | Row or doc | Relation |
 |---|---|
-| [plan_snow.md](plan_snow.md), `blockrunner #29`, `#30` | Deep snow frost and the warm clothing audit. Both need the clothing table (`temperature #8`); SN-H17 asks which comes first |
+| Section 6 (snow), `blockrunner #29`, `#30` | Deep snow frost and the warm clothing audit. Both touch the clothing table (`temperature #8`); the order is open as SN-H18 |
+| `blockrunner #21` | Less fall damage in passable layers, snow included; SN-H4 (6.3) sets the snow half |
+| `tooling/scratch-1115-follow-ups #23` | Jumping, falling and boots in layers; SQ-PS15B-24 fails (a cow still climbs out of a snow trench) |
+| `loot-tables #4` | Warm boots in a cold equipment loot table; also feeds the frozen corpse (`biomes #21`) |
+| `blockrunner #22`, `#23`, `#25`, `creative-compat-publish #35` | No snow part: honey, crops, cobwebs and the Fleet-Footed view. They share the snow brief and stay in 1.3.1 with SNOW-D4 to D6 |
 | [weather.md](weather.md) 3.4 | Snow line at the build limit (owner, 2026-10-11), replaced by 2.4 |
 | `alcohol/brewinport #2` | The current keg heat and cold tags, replaced by 2.11 |
 | `tooling/scratch-1115-follow-ups #20` | Melting. Not changed by this plan |
@@ -355,7 +384,252 @@ Java classes):
   `effect/Shock*`, being built in another session), Create fan processing (Creative Engineering).
 - Config moves need `MovedKeys`-style carry-over so players keep their settings, and ids that change need swap lists.
 
-## 6. Running changes
+## 6. Snow
+
+Rules ruled on 2026-12-02 and 2026-12-05. They replace the full-layer rule of `creative-compat-publish #31` (8 layers
+stood on by anyone).
+
+### 6.1 Terms and depth table
+
+A **pile** is a column of snow layers; 8 layers fill one block. **Stand height** is where a player without leather boots stands: pile layers / 2, rounded down, in 2 px layers above the pile's base. **Depth** is the number used for slowdown and armor: the same halved value, capped at 16. The **sink** below the surface keeps growing to 3 blocks (48 layers).
+
+| Pile layers | Stand height (layers) | Depth | Walk speed | Leather armor against frost |
+|---|---|---|---|---|
+| 1 | 0 (the ground) | 0 | 1.00x | none (no frost) |
+| 2-3 | 1 | 1 | 0.95x | none |
+| 4-5 | 2 | 2 | 0.91x | none |
+| 6-7 | 3 | 3 | 0.86x | none |
+| 8 (1 block) | 4 | 4 | 0.81x | boots |
+| 16 (2 blocks) | 8 (1 block) | 8 | 0.63x | boots, leggings |
+| 24 (3 blocks) | 12 | 12 | 0.44x | boots, leggings, chestplate |
+| 32 (4 blocks) | 16 (2 blocks) | 16 | 0.25x | all four |
+| 40 (5 blocks) | 20 (sink 2.5 blocks) | 16 | 0.25x | all four |
+| 48 (6 blocks) | 24 (sink 3 blocks) | 16 | 0.25x | all four |
+| over 48 | pile height minus 3 blocks | 16 | 0.25x | all four |
+
+Walk speed is `1 - 0.75 x depth / 16` (equal steps, confirmed in SN-20). The armor column is for players; mobs follow
+SN-H8.
+
+### 6.2 Behavior added on 2026-12-05
+
+From the question round of 2026-12-05 (rulings in 6.3). Lines marked *reading* are the agent's interpretation.
+
+| Topic | Rule |
+|---|---|
+| What counts as a pile | Only the unbroken column of `minecraft:snow` cells, Snow! Real Magic snow-holding cells (plants, fences, slabs, stairs) included. A snow block or any solid block is the base; powder snow is counted on its own |
+| Head covered | Treated like powder snow. *Reading:* the powder snow view when the eyes are inside, no suffocation damage |
+| Falling in, bare feet | Fall damage shrinks with the distance sunk and is gone from 1 block of sink. The fall keeps going, slower, and can pass stand height, stopping at most 3 blocks under the surface (*reading:* never under the pile's base) |
+| Under stand height | No horizontal movement until back up to stand height, by climbing or digging |
+| Climbing, bare feet | Slow climb against the side of the pile at half the rate of a warm-boot wearer. *Reading:* under stand height holding jump climbs without needing a side |
+| Warm boots, crouching | Down to the same floor as a bare player (stand height); slowdown and frost use the current distance under the surface. Steps are on world half blocks; releasing crouch catches at the next step down |
+| Mobs | Everything not cold-adapted freezes, villagers and pets included (against 2.8 for pets: SN-H19). Any one warm piece protects a mob. A rider's slowdown follows the mount; the rider freezes only if their own feet are under the surface |
+| Spawning | Deep piles: only cold-adapted mobs, on the surface; nothing spawns inside a pile. *Reading:* deep means over 8 layers, and up to 8 the old R14 stands |
+| Items, arrows | Unchanged: they rest on top |
+| Storm piling | Everywhere, paths, farmland and structures included. Peak 32 layers, varied by noise (agent default: +/- 4 layers) |
+| Natural snow height | Per biome, varying inside its range in a Perlin noise pattern (table below). How snow gets up to it is open: SN-H20 |
+| Storm snow melt | Snow a blizzard piled above the natural height melts after a storm whatever the temperature: starts 5 real minutes after the storm, excess gone in about one in-game day (20 minutes). Player-placed and worldgen snow is never touched by this, so storm columns need a marker |
+| WTHIT | Speed and layers, for example "Walk: 0.81x (8 layers)" |
+| Warm and cool clothing | Tooltip "Warm clothing" on freeze immune items and a JEI information page; the same for cool clothing (`temperature #28`). *Reading:* cool clothing is what cools in heat in the clothing table (2.7) |
+| Snow recipes | 1 snow layer and 1 snowball craft into each other and are worth the same. 8 layers mined with silk touch drop 8 snow layers. The other recipes of SN-15 and SN-17 stand |
+| Snow on ice | Allowed everywhere, natural snowfall included |
+| Drip sides | Skipped for blocks in a Compat tag `no_snow_drip` holding `#minecraft:snow` |
+
+| Biome snows | Natural snow height (layers) | *Reading:* season type in 2.3 |
+|---|---|---|
+| Only in winter | 1-3 | temperate, snows only in winter |
+| Half the year | 3-6 | cold, snows late autumn to early spring |
+| Cold biomes | 6-10 | snows all year |
+| Frozen biomes | 12-18 | the freezing-all-year ones (cold mountains, ice spikes, other extreme ice and snow biomes) |
+
+### 6.3 Rulings
+
+| # | Item (owner's words) | Class | Ruling | Date | Source |
+|---|---|---|---|---|---|
+| SN-1 | "8 layer snow blocks turn into a 'snow layer block' shown identically to a snow block in wthit/in_game" | open | Keep `minecraft:snow[layers=8]`; it looks and reads (name, WTHIT) like a snow block, drops unchanged | 2026-12-02 | AskUserQuestion 2026-12-02 |
+| SN-2 | "snow layers should have a real depth of about half the layer depth" (with the 1 to 32 layer examples) | clear | Table 6.1; layers between 8 and 32 interpolate the same way | 2026-12-02 | chat 2026-12-02 |
+| SN-3 | "1 layer is the same as walking across the ground" | clear | One layer: stand on the ground, no slowdown (answers SNOW-D7) | 2026-12-02 | chat 2026-12-02 |
+| SN-4 | Piles over 32 layers; later "a mob can fall up to 3 blocks below snow at 6+ blocks of layers" | conflict | Sink grows to half the pile, at most 3 blocks (48 layers and up); slowdown and armor still cap at 2 blocks deep (before the same day: sink stopped at 2 blocks) | 2026-12-02 | AskUserQuestion 2026-12-02 |
+| SN-5 | Natural piling (replaces SNOW-D1) | open | Storms pile to 32 layers | 2026-12-02 | AskUserQuestion 2026-12-02 |
+| SN-6 | "2 blocks sunk in snow layer blocks and powdered snow have a slowdown of .25"; later "powderred snow fall speed should be vanilla fall speed, and horizontal walk speed .25" | clear | Layer piles reach 0.25x at depth 16; powder snow walks at 0.25x horizontally at any depth and keeps the vanilla powder snow fall speed (the later message) | 2026-12-02 | chat 2026-12-02 |
+| SN-7 | "the snow block layer and any layers higher than 8 apply the frost effect" | open | Full vanilla freezing, its own slowdown included (stacks on the depth slowdown) | 2026-12-02 | AskUserQuestion 2026-12-02 |
+| SN-8 | "4 layers deep needs boots, 8 ... leggings, 12 ... chest, 16 ... full leather" | open | Each value is a threshold: depth 4-7 boots; 8-11 boots and leggings; 12-15 adds the chestplate; 16 all four | 2026-12-02 | AskUserQuestion 2026-12-02 |
+| SN-9 | Armor in powder snow | open | "powdered snow is only a full block, so 1 block needs boots/leggings and 2+ blocks needs a full set": 1 block of powder snow needs boots and leggings, 2 or more blocks deep need all four | 2026-12-02 | AskUserQuestion 2026-12-02 |
+| SN-10 | Which armor counts | open | Any item in vanilla `freeze_immune_wearables`, counted per slot; "audit clothing/armor and add freeze immune tags" | 2026-12-02 | AskUserQuestion 2026-12-02 |
+| SN-11 | Mobs | open | Mobs freeze too: same sink, slowdown and frost; light mobs still stand on top; snow-adapted mobs immune | 2026-12-02 | AskUserQuestion 2026-12-02 |
+| SN-12 | "leather boots allow standing on top of all snow layers and powdered snow blocks, falling when crouching ... standing ... at each 0.5 block interval, and quick crouches dropping to the next half block" | clear | As quoted: hold crouch falls at the powder snow rate, a quick crouch drops to the next half block | 2026-12-02 | chat 2026-12-02 |
+| SN-13 | "climbing up powdered snow at the falling rate" in layer piles | open | Same in layer piles | 2026-12-02 | AskUserQuestion 2026-12-02 |
+| SN-14 | Ordinary snow block | open | "stays solid, 1 layer visual sink" (2 px camera and model sink) | 2026-12-02 | AskUserQuestion 2026-12-02 |
+| SN-15 | "snow block now crafted from 9 snowballs"; "drop 4-8 snowballs, need 9 to craft" | clear | 9 snowballs craft a snow block (the 2x2 recipe goes); mined without silk touch it drops 4 to 8 snowballs | 2026-12-02 | AskUserQuestion 2026-12-02 |
+| SN-16 | "any warm shoes should allow walking on snow (check for snow shoes ...)" | clear | Any freeze-immune footwear walks on snow layers and powder snow (replaces "leather boots" in SN-12). No snowshoe item turned up in the item dumps; no new item, tag existing boots (`wardrobe:snowy_boots` and the audit's finds) | 2026-12-02 | AskUserQuestion 2026-12-02 |
+| SN-17 | "3 snow blocks as 'xxx' craft to 24 layers" | clear | Replaces the 3 snow blocks -> 6 layers recipe | 2026-12-02 | chat 2026-12-02 |
+| SN-18 | "a layer can be crafted to a snowball" | clear | 1 snow layer -> 1 snowball | 2026-12-02 | chat 2026-12-02 |
+| SN-19 | "add freezing immunity to all mobs that makes sense" | clear | Every mob that sensibly resists cold gets freeze immunity; the audit lists them | 2026-12-02 | chat 2026-12-02 |
+| SN-20 | "the rest of the defaults are good" | clear | Confirmed: equal speed steps, both pieces for one block of powder snow, equal drop chances 4 to 8, WTHIT 1.00x line on one layer | 2026-12-02 | chat 2026-12-02 |
+| SN-H1 | "Unbroken snow column" | open | What counts as a pile: 6.2 | 2026-12-05 | AskUserQuestion 2026-12-05 |
+| SN-H2 | "treat like powdered snow when head is entirely covered" | clear | 6.2 head covered | 2026-12-05 | AskUserQuestion 2026-12-05 |
+| SN-H3 | "Slow side climb"; "Half the boot rate" | open | 6.2 climbing | 2026-12-05 | AskUserQuestion 2026-12-05 |
+| SN-H4 | "reduce by depth, 1 block of sink eliminates fall damage, but falling continues slower until stopped at 3 blocks deep (max sink)"; "below stand height, no horizontal movement allowed"; "Until back up" | clear | 6.2 falling in and under stand height (replaces R2 for snow) | 2026-12-05 | AskUserQuestion 2026-12-05 |
+| SN-H5 | "Same floor as bare" | open | 6.2 warm boots | 2026-12-05 | AskUserQuestion 2026-12-05 |
+| SN-H6 | "World half blocks" | open | 6.2 warm boots | 2026-12-05 | AskUserQuestion 2026-12-05 |
+| SN-H7 | "All freeze" | open | 6.2 mobs | 2026-12-05 | AskUserQuestion 2026-12-05 |
+| SN-H8 | "Any warm piece" | open | 6.2 mobs | 2026-12-05 | AskUserQuestion 2026-12-05 |
+| SN-H9 | "Mount slows" | open | 6.2 mobs | 2026-12-05 | AskUserQuestion 2026-12-05 |
+| SN-H10 | "pile everywhere, special melting rules for blizzard snow above normal height that melts it faster after a short period after a snowstorm ends" | clear | 6.2 storm piling and storm snow melt | 2026-12-05 | AskUserQuestion 2026-12-05 |
+| SN-H11 | "thunderstorm snow melts outside of temperature rules" | clear | 6.2 storm snow melt | 2026-12-05 | AskUserQuestion 2026-12-05 |
+| SN-H10/11 height | "define vanilla max natural snow height. new max snow height should hover around this value (or a different, probably higher value) by a few layers in a perlin noise pattern. blizzard snow(not player placed) will melt faster after a period when above this 'natural' height"; "Storm snow only"; "5 min wait, 1 day" | clear | 6.2 natural snow height and storm snow melt | 2026-12-05 | AskUserQuestion 2026-12-05 |
+| SN-H10/11 ranges | "natural snow height is defined per biome. any biome only snowy in winter has a natural snow height of 1-3 layers. any biome snowy for half the year have a natural snow height of 3-6, cold biomes have anatural snow height of 6-10, frozen biomes have a natural snow height of 12-18."; "use defined ranges"; storm peak "32 with noise" | clear | 6.2 biome table and storm piling | 2026-12-05 | AskUserQuestion 2026-12-05 |
+| SN-H12 | "Cold mobs on surface" | open | 6.2 spawning | 2026-12-05 | AskUserQuestion 2026-12-05 |
+| SN-H13 | "Rest on top" | open | 6.2 items | 2026-12-05 | AskUserQuestion 2026-12-05 |
+| SN-H14 | "drop 8 layers, snow layer and snowball are craftable into each other and worth the same" | clear | 6.2 snow recipes | 2026-12-05 | AskUserQuestion 2026-12-05 |
+| SN-H15 | "speed and layers" | clear | 6.2 WTHIT | 2026-12-05 | AskUserQuestion 2026-12-05 |
+| SN-H16 | "tooltip ('Warm clothing'), and jei page. mirror for cool clothing too" | clear | 6.2 warm and cool clothing | 2026-12-05 | AskUserQuestion 2026-12-05 |
+| SN-H17 | "snow and cold sweat should be merged into 1 plan" | clear | This plan. Whether `blockrunner #29` waits for Cold Sweat was not answered: SN-H18 | 2026-12-05 | AskUserQuestion 2026-12-05 |
+| SNOW-D3 | "Everywhere" | open | 6.2 snow on ice | 2026-12-05 | AskUserQuestion 2026-12-05 |
+| SNOW-D2 | "Compat tag" | open | 6.2 drip sides | 2026-12-05 | AskUserQuestion 2026-12-05 |
+
+### 6.4 Rows
+
+| Row | Covers | Jar or target |
+|---|---|---|
+| `mod-integration #59` | SN-1 | Creative Compat |
+| `mod-integration #63` | SN-5, SN-H10, SN-H11, SN-H20; needs code, since Snow! Real Magic does not stack on a full 8-layer cell (snow_real_magic.md R5) | Creative Compat, SRM config |
+| `blockrunner #24` | SN-3 | Creative Compat |
+| `blockrunner #26` | SN-2, SN-4, SN-6 (layers), SN-11, SN-H1 to H4, H12, H13, H15 | Creative Compat |
+| `blockrunner #27` | SN-6 (powder snow) | Creative Compat |
+| `blockrunner #28` | SN-12, SN-13, SN-16, SN-H3, H5, H6 | Creative Compat |
+| `blockrunner #29` | SN-7 to SN-9, SN-11, SN-H2, H7 to H9 | Creative Compat |
+| `blockrunner #30` | SN-10, SN-16, SN-19, SN-H16 audit and warm tooltip; items are tagged from the audit, the list is reported at hand-over | KubeJS tags |
+| `temperature #28` | SN-H16: warm and cool clothing tooltips and JEI pages | KubeJS |
+| `mod-integration #60`, `#61` | SNOW-D2, SNOW-D3 | Creative Compat, Common, KubeJS tags |
+| `blockrunner #31` | SN-14 | KubeJS tags |
+| `mod-integration #64` | SN-15, SN-17, SN-18, SN-H14, with other recipes that make or unpack a snow block | KubeJS recipes and loot |
+| `loot-tables #4` | Note for the loot review: cold equipment table with warm boots (not a build step here; the row stays in its own plan) | Creative Loot |
+
+### 6.5 Snow! Real Magic
+
+Built 2026-11-25. How it works, rulings R1 to R20 and the test list: [snow_real_magic.md](snow_real_magic.md). Rows:
+`mod-integration #13` (umbrella) and `#14` to `#26`.
+
+#### Failed tests
+
+Run r1204 ([results](testing/scratch_run_2026-12-03b.md)). Neither cause is proven.
+
+| Test | Row | Result |
+|---|---|---|
+| SQ-SRM-07 | `mod-integration #15` | Snow within 3 blocks of magma in 36 columns. Possible cause: storm piling is not checked for magma (snow_real_magic.md 4b) |
+| SQ-SRM-13 | `mod-integration #23` | No snow layers formed in plain rain; blizzards in thunder work |
+
+#### Older rulings the snow rules touch
+
+| Ruling (2026-11-24) | Now |
+|---|---|
+| R2: full fall damage into snow | Replaced by SN-H4 |
+| R5: 8 layers stay a layer; storms stop at 8 | First half stands (SN-1); storms now pile to 32 (SN-5) |
+| R13: a blizzard skips a column that has 8 layers | That check has to follow the new cap (`mod-integration #63`) |
+| R14: mobs spawn on snow up to 8 layers | Deeper piles: only cold-adapted mobs, on the surface (SN-H12) |
+
+Tests SRM-05 (wading speeds) and SRM-11 (storm cap) check the old rules; rewrite them when `blockrunner #26` and
+`mod-integration #63` are built.
+
+### 6.6 Snow drifts
+
+Deep patches of snow layers in snowy biomes, part of Creative Worldgen. Held by the owner on 2026-12-02, unpinned on
+2026-12-05; not built.
+
+#### 6.6.1 Shapes by biome
+
+| Biome group | Biomes | Shape | How common |
+|---|---|---|---|
+| Open snow | `minecraft:snowy_plains`, `terralith:snowy_shield`, `terralith:snowy_badlands`, `terralith:wintry_lowlands` | wide snowfields | common |
+| Snowy forests | `minecraft:snowy_taiga`, `minecraft:grove`, `terralith:snowy_maple_forest`, `terralith:siberian_grove`, `terralith:alpine_grove`, `terralith:wintry_forest` | small patches; shallow buried balls as deep traps | semi-common |
+| Mountains | `minecraft:snowy_slopes`, `minecraft:jagged_peaks`, `minecraft:frozen_peaks`, `terralith:frozen_cliffs`, `terralith:alpine_highlands`, `terralith:glacial_chasm`, `terralith:emerald_peaks`, `terralith:scarlet_mountains`, `minecraft:ice_spikes` | buried balls as deep traps (common); small mound + pocket (less common) | higher chance, deeper on average |
+| Ice marsh | `terralith:ice_marsh` | the deep buried balls | *reading:* at the mountain rate and size |
+
+No drifts in `terralith:alpha_islands_winter`, `cold_shrubland`, `rocky_shrubland` or `gravel_desert` (*reading:* not
+named in WD-H1).
+
+Shape sketches (`.` = snow layers, `#` = terrain):
+
+```
+buried ball (mountain)      shallow buried ball (forest)    small mound + pocket (mountain)
+####.......####             ###.............###                  .......
+###.........###             ####...........####               .............
+###.........###             ######.......######             ##...........##
+####.......####             ###################             ####.......####
+######...######                                             ######...######
+```
+
+#### 6.6.2 Numbers (accepted for building; to be evaluated in game)
+
+| Shape | Width (blocks) | Pile layers (center; the rim thins to 1) | Rate |
+|---|---|---|---|
+| Snowfield | 16-32 | 4-16, spots up to 24 | about 1 per 8 chunks |
+| Forest small patch | 4-8 | 4-16 | about 1 per 12 chunks |
+| Forest shallow ball | 6-9 | 32-48 | about 1 per 20 chunks |
+| Mountain buried ball | 6-10 | 40-64 | about 1 per 8 chunks |
+| Mountain mound + pocket | 5-8 | 32-56, mound 1-2 blocks above ground | about 1 per 20 chunks |
+
+#### 6.6.3 Open snow cross-section
+
+An example 24-wide snowfield cut through its middle, one column of three characters per block, one text row per half block. `.` snow, `:` a thin top of 1 or 2 layers, `C` cryosol, `P` permafrost, `#` ground.
+
+```
++0.5..1.0                 .........      .....................      ......               
++0..0.5       ::::::............................................................::::::   
+ground     ------------------------------------------------------------------------
+-0..0.5    ###CCCCCCCCCCCCCCCCCCCCC.................................CCCCCCCCCCCCCCCCCC###
+-0.5..1.0  ########################.................................#####################
+-1.0..1.5  ########################CCCCCCCCCCCCCCC......CCCCCCCCCCCC#####################
+-1.5..2.0  #######################################......#################################
+-2.0..2.5  #######################################PPPPPP#################################
+layers        1  2  4  4  8  8  8  12 12 16 16 16 24 24 16 16 12 12 8  8  4  4  2  1  
+depth         0  1  2  2  4  4  4  6  6  8  8  8  12 12 8  8  6  6  4  4  2  2  1  0  
+```
+
+- `layers` is the whole pile; `depth` is the value used for slowdown and armor (half the pile, section 6.1).
+- The rim lies on the ground; deeper columns replace whole dirt blocks below it, so the surface never rises more than 1 block.
+- The 24-layer spot sinks a player without warm boots 1.5 blocks (depth 12: boots, leggings, chestplate).
+- Support under each column: cryosol up to 16 layers, permafrost over 16 (WD-H6).
+
+#### 6.6.4 Ground rules
+
+- A mob can fall up to 3 blocks below the snow surface in 6 or more blocks (48 layers) of snow. Deep and shallow portions are designed around this: every deep trap has a shallow rim.
+- Dirt blocks under a patch may be replaced by snow to reach depth, only in columns whose patch blocks see the sky.
+- Immersive Weathering cryosol or permafrost goes under patches to support the snow, chosen by snow depth: deeper is permafrost (cryosol up to 16 layers, permafrost over 16; WD-H6). Applies to every shape.
+- Placement prefers spots where the shape mostly fits (enclosed sides, no open cliff face).
+- New chunks only.
+- Drifts may overlap ruins only; never villages or other structure bounds (WD-H2).
+- Logs and leaves stay; small plants inside a patch become snow-holding cells (WD-H3).
+- No deep traps within 128 blocks of the world spawn; no passive mobs generated inside a deep trap (WD-H4).
+- Frozen corpse (`biomes #21`): a motionless body with cold equipment loot at the bottom of 1 in 10 deep traps. Its
+  texture is a mix of the Frostbitten and an ice skeleton; sources and palette are open (WD-H7).
+- Debug config option, off by default: worldgen places glass in place of every full 8-layer snow cell, so shapes can be seen from outside (dev viewing, for the size and rarity evaluation).
+
+To check at build: Serene Seasons melt on deep drifts, Snow! Real Magic snow gravity and plant-holding cells, and the existing Immersive Weathering permafrost and cryosol melt rules.
+
+#### 6.6.5 Rulings
+
+| # | Item (owner's words) | Class | Ruling | Date | Source |
+|---|---|---|---|---|---|
+| SD-1 | "deep patches of snow layer blocks generating in certain snowy biomes as part of a creative worldgen plan" | clear | Section 6.6 | 2026-12-02 | chat 2026-12-02 |
+| SD-2 | "open snowy and mountains, mountains has a higher chance and deeper snow on average" | open | Section 6.6.1 groups | 2026-12-02 | AskUserQuestion 2026-12-02 |
+| SD-3 | "common wide snowfields in open snowy, semi common deep traps and small patches in snowy forrests. common deep traps and less common 'spherical' patches" | open | Section 6.6.1 shapes; the last two read as mountains | 2026-12-02 | AskUserQuestion 2026-12-02 |
+| SD-4 | "use buried ball and small_mound + pocket in mountains. use shallow buried balls as deep traps in forests" | open | Section 6.6.1 shapes | 2026-12-02 | AskUserQuestion 2026-12-02 |
+| SD-5 | "a mob can fall up to 3 blocks below snow at 6+ blocks of layers and design deep/shallow portions accordingly" | conflict | 3 blocks at 6+ blocks (changes SN-4) | 2026-12-02 | AskUserQuestion 2026-12-02 |
+| SD-6 | "allow snow to replace dirts (only under patch blocks with sky access above them) to achieve depth and place permafrost/cryosol under snow patches to support snow" | clear | Section 6.6.4 | 2026-12-02 | AskUserQuestion 2026-12-02 |
+| SD-7 | "still push patches to aim for spots they can mostly fit" | clear | Section 6.6.4 | 2026-12-02 | AskUserQuestion 2026-12-02 |
+| SD-8 | "build an open snow crosssection in the design, biomes look good" | clear | Section 6.6.3; the section 6.6.1 biome groups are confirmed | 2026-12-02 | chat 2026-12-02 |
+| SD-9 | "other size and rarity look good but need an eval in game (add a debug config option to swap full layer blocks to glass blocks in worldgen for dev viewing)" | clear | Section 6.6.2 numbers are built as written and evaluated in game; debug glass option (Section 6.6.4) | 2026-12-02 | chat 2026-12-02 |
+| SD-10 | "use cryosol or permafrost as a supporting block depending on snow depth, deeper is permafrost" | clear | Section 6.6.4 (replaces the agent default of permafrost in open snow and forests, cryosol in mountains) | 2026-12-02 | chat 2026-12-02 |
+| WD-H1 | "wintry forest with forest, wintry lowlands with open, emerald and scarlet with mountains, ice spikes mountsins, ice marsh gets the deep buried drifts" | clear | Section 6.6.1 | 2026-12-05 | AskUserQuestion 2026-12-05 |
+| WD-H2 | "just ruins" | clear | Section 6.6.4 | 2026-12-05 | AskUserQuestion 2026-12-05 |
+| WD-H3 | "Plants snowed in" | open | Section 6.6.4 | 2026-12-05 | AskUserQuestion 2026-12-05 |
+| WD-H4 | "Limit" | open | Section 6.6.4 | 2026-12-05 | AskUserQuestion 2026-12-05 |
+| WD-H5 | "frozen corpse, use stray/frostbitten/skelenton_with_ice_texture?"; "use frostbitten and ice skeleton mix, investigate if frostbitten update is published yet and what version that is"; "Lootable corpse"; "1 in 10" | clear | Section 6.6.4; upstream state of the Frostbite in 2.8 | 2026-12-05 | AskUserQuestion 2026-12-05 |
+| WD-H6 | "16 layers" | open | Cryosol up to 16 layers, permafrost over 16 | 2026-12-05 | AskUserQuestion 2026-12-05 |
+| WD pin | "Answer now and unpin" | clear | `biomes #18` to `#20` unpinned; build after `blockrunner #26` | 2026-12-05 | AskUserQuestion 2026-12-05 |
+
+## 7. Running changes
 
 - 2026-12-04: plan, decisions doc and rows written from the owner's notes. Nothing built.
 - 2026-12-05: owner rulings from the question rounds of 2026-12-04 and 2026-12-05 written into section 2; rows
@@ -366,3 +640,7 @@ Java classes):
   [temp_icon_options.png](cold_sweat/temp_icon_options.png); CS-30 to CS-32 restated on that sheet.
 - 2026-12-05: art rulings (level icons, outlines, marks) written into 2.6; the decisions doc is empty and deleted.
 - 2026-12-05: temperate icon rule, speed and resistance trade-off note written into 2.6; the decisions doc is back with CS-33.
+- 2026-12-05: snow question round answered (SN-H1 to H17, SNOW-D2, D3, WD-H1 to H6); the snow plan and its decisions
+  doc merged into this plan and deleted; drifts unpinned; rows `temperature #28`, `biomes #21` added; SN-H18 to H20 and
+  WD-H7 opened. Nothing built.
+- Before the merge (snow plan): 2026-12-04 written from the merged docs (owner request). Nothing built.

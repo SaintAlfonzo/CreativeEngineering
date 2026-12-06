@@ -8,7 +8,7 @@ Rows: `python3 tools/todo.py find --plan plan_dated_fixes.md --open`. Open decis
 [plan_dated_fixes_decisions.md](plan_dated_fixes_decisions.md).
 
 **Not in this plan:** rows that a subject plan already owns: [1.3.1](plan_1.3.1.md), [food and
-farming](plan_food_farming.md), [flesh](plan_flesh_2.md), [snow](plan_snow.md), [Raspberry Pie](plan_raspberry_pie.md)
+farming](plan_food_farming.md), [flesh](plan_flesh_2.md), [snow](plan_cold_sweat.md), [Raspberry Pie](plan_raspberry_pie.md)
 and [scratch testing](plan_scratch_testing.md) (test tools and faulty test rows). Section 2.2 says who owns each
 failure.
 

@@ -89,7 +89,7 @@ own Java plus two nested members. Same behavior as before the carve; every regis
 
 ## 4c. Pinned: snow drifts
 
-Deep snow layer patches in snowy biomes: pinned, in section 4 of [plan_snow.md](plan_snow.md). Not built.
+Deep snow layer patches in snowy biomes: section 6.6 of [plan_cold_sweat.md](plan_cold_sweat.md). Not built.
 
 ## 5. Tests
 

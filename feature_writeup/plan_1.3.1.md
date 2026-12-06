@@ -6,7 +6,7 @@ and run. Several agents add to it; each adds a line to section 13.
 
 - **Status of a change:** only in its TODO row (`python3 tools/todo.py find --plan plan_1.3.1.md --open`).
 - **Open decisions:** only in [plan_1.3.1_decisions.md](plan_1.3.1_decisions.md). An answer becomes a ruling here and leaves that file.
-- **Separate:** [plan_combined_other_jars.md](old_plans_need_execute/plan_combined_other_jars.md) (Delight, Brewing, Engineering, Equipment, Worldgen, Oxidation, Flesh), [plan_flesh_2.md](plan_flesh_2.md), [plan_snow.md](plan_snow.md) (snow), [plan_raspberry_pie.md](plan_raspberry_pie.md) (Raspberry Pie), [plan_scratch_testing.md](plan_scratch_testing.md) (scratch test tool rows of Generators and Tests, moved there 2026-12-04).
+- **Separate:** [plan_combined_other_jars.md](old_plans_need_execute/plan_combined_other_jars.md) (Delight, Brewing, Engineering, Equipment, Worldgen, Oxidation, Flesh), [plan_flesh_2.md](plan_flesh_2.md), [plan_cold_sweat.md](plan_cold_sweat.md) section 6 (snow), [plan_raspberry_pie.md](plan_raspberry_pie.md) (Raspberry Pie), [plan_scratch_testing.md](plan_scratch_testing.md) (scratch test tool rows of Generators and Tests, moved there 2026-12-04).
 
 ## Contents
 
@@ -18,7 +18,7 @@ and run. Several agents add to it; each adds a line to section 13.
 | 3 | Wave 1 update: Common, Compat, Raspberry Pie jars |
 | 4 to 6 | Rows of the merged plans, by id |
 | 7, 8 | Raspberry Pie: moved to [plan_raspberry_pie.md](plan_raspberry_pie.md) |
-| 10 | Snow rules: moved to [plan_snow.md](plan_snow.md) |
+| 10 | Snow rules: moved to [plan_cold_sweat.md](plan_cold_sweat.md) |
 | 11 | Execution order and scratch results |
 | 13 | History |
 
@@ -44,7 +44,7 @@ Questions from the old decision lists that no longer need an answer.
 |---|---|
 | RP-1, RP-H1 | Allay gives Harmony (owner, 2026-11-22; `food-tuning #58`) |
 | CR-D5, CP-2 | Portal crash rows stay pinned until seen again (owner, 2026-11-29) |
-| SNOW-D0, D1, D7 | SN-1, SN-5, SN-3 in [plan_snow.md](plan_snow.md) |
+| SNOW-D0, D1, D7 | SN-1, SN-5, SN-3 in [plan_cold_sweat.md](plan_cold_sweat.md) 6.3 |
 | F1-U5 | R4 |
 | CMP-D3, P8 | R5 |
 | CR-D1 | Built: `spawnRadius 0` in the test config; the 1.2.02 boot passes (r1203) |
@@ -403,7 +403,7 @@ changelog bullet was added.
 
 #### From [plan_scratch_fixes_r1126q.md](old_plans_need_execute/plan_scratch_fixes_r1126q.md)
 
-None left: `mod-integration #26` is in [plan_snow.md](plan_snow.md).
+None left: `mod-integration #26` is in [plan_cold_sweat.md](plan_cold_sweat.md).
 
 #### From [plan_small_fixes_1116.md](old_plans_need_execute/plan_small_fixes_1116.md)
 
@@ -432,7 +432,7 @@ Open decisions: [plan_1.3.1_decisions.md](plan_1.3.1_decisions.md).
 
 ## 10. Snow rules: moved
 
-Moved to [plan_snow.md](plan_snow.md) on 2026-12-04: the rules and rulings SN-1 to SN-20 (its section 2), rows
+Moved to [plan_cold_sweat.md](plan_cold_sweat.md) on 2026-12-04: the rules and rulings SN-1 to SN-20 (its section 2), rows
 `blockrunner #24`, `#26` to `#31` and `mod-integration #26`, `#59`, `#60`, `#61`, `#63`, `#64`. They still ship with 1.3.1
 (steps 1 and 3).
 
@@ -463,9 +463,9 @@ New rows from this pass: `generators-and-tests #51` (perfBot use fallback, kill 
 | 0a Config, text and row fixes (no jar) | `generators-and-tests #46` (Hearth `spawnRadius 0`, freeze 1.2.02 set, drop netherite lunchbox from SQ-UPG-02); `creative-compat-publish #35` (fov 0.125, with `configs_edited/`); `creative-compat-publish #37` (Simple Hats config); `effect-text #3` (Weak Stomach text) | config, lang, docs | agent (doc-pass) | CR-D2, SNOW-D4 |
 | 0b Row and test fixes (no jar) | `dishes/ocean #1`, `largecontent/mod-additions #18`, `pack/server #9`, `pack/server #37`, `blocks/framed-and-decor #6`, `creative-compat-publish #34`, `generators-and-tests #50`, `seasoning #30`, `items/jars #7`, `jars #15`, `hearth-and-harvest #2` (1232 probe), `mod-integration #34`, `farming/wild-crops #10` (rewrite SQ-RD-26), `tooling/generators-and-tests #3` (recipes_to_remove.txt, dead_recipe_removal.js: 43 remove, 1 re-point), `generators-and-tests #45` (eval_client xmx) | pack scripts, run rows, tools | agent (doc-pass or general-purpose for scripts) | F1-D7 to F1-D9, BUG-D2 |
 | 0c Tooling-only work | rows #32, #36, #37 (qrun), #34 (tool) of Generators and Tests, `generators-and-tests #48` (ratios from spawns.json) | `tools/` | agent (general-purpose) | none |
-| 1 Creative Common | snow: [plan_snow.md](plan_snow.md) step 2 (`mod-integration #61`), `performance-and-server #19` (ItemMerges loot accessor), Raspberry Pie: [plan_raspberry_pie.md](plan_raspberry_pie.md) step 1 (`raspberry-pie-publish #52`), fluid-fill fix if placed in NCH | `:creativeCommon:` build, install, restart | agent (impl) | RP-D9 (see its plan); snow: SNOW-D3 |
+| 1 Creative Common | snow: [plan_cold_sweat.md](plan_cold_sweat.md) step S2 (`mod-integration #61`), `performance-and-server #19` (ItemMerges loot accessor), Raspberry Pie: [plan_raspberry_pie.md](plan_raspberry_pie.md) step 1 (`raspberry-pie-publish #52`), fluid-fill fix if placed in NCH | `:creativeCommon:` build, install, restart | agent (impl) | RP-D9 (see its plan); snow: SNOW-D3 |
 | 2 Creative Equipment | `gear-tuning #1` (`global.has` guards), `creative-compat-publish #40` (slot names, worn-item drawing), `creative-compat-publish #41` (five MCA rings) | `:creativeEquipment:` | agent (impl) | BUG-D6, CMP-D4, CMP-D6 |
-| 3 Creative Compat | B2 `#36`, `#48`; B3 `#38`, `#39`; B5 `#45`, `#46`, `#43`, `#42`; B6 `#47`; B7 `#49`; `blockrunner #22`, `#23`, `#25`; snow: [plan_snow.md](plan_snow.md) steps 3 and 4; T1 `#44` textures | `:creativeCompat:` | agent (impl); textures: owner palette, agent runs `palette_swap.py` | CMP-D1, D2, D5, D7 to D9, SNOW-D5, D6; snow: see its plan |
+| 3 Creative Compat | B2 `#36`, `#48`; B3 `#38`, `#39`; B5 `#45`, `#46`, `#43`, `#42`; B6 `#47`; B7 `#49`; `blockrunner #22`, `#23`, `#25`; snow: [plan_cold_sweat.md](plan_cold_sweat.md) steps S3 and S4; T1 `#44` textures | `:creativeCompat:` | agent (impl); textures: owner palette, agent runs `palette_swap.py` | CMP-D1, D2, D5, D7 to D9, SNOW-D5, D6; snow: see its plan |
 | 4 Raspberry Pie | [plan_raspberry_pie.md](plan_raspberry_pie.md) steps 2 to 6 | `:solRaspberryPie:` | agent (impl) | see its plan |
 | 5 Creative Delight | `hearth-and-harvest #2` (HH-1273 isMature), `hearth-and-harvest #7` (diagnostic row), `farming/wild-crops #10` (wild_crops.json, generator), `baking/baked-goods #2` and `creative-delight-members #6` (fluid-tag fill), `mod-integration #44` (rabbit trap after chicken diagnostic), `cooking/kitchen #35` (cutting board), Corn, Vintage Delight diagnostics | `:creativeDelight:` | agent (impl) | CR-D4, BUG-D7 |
 | 6 Creative Engineering | `engineering-recipes #3` (plate blocks, steel block 9<->1), `mod-integration #62` (iron door, trapdoor, rusty crafts) | `:creativeEngineering:` | agent (impl) | F1-D1 to D2c, D5, D6 |
@@ -520,5 +520,5 @@ Open decisions: [plan_1.3.1_decisions.md](plan_1.3.1_decisions.md). Settled ones
 - 2026-12-01: merged plan_wave1_update, plan_combined_bugfixes, plan_combined_common, plan_combined_compat, plan_combined_rp, plan_rp_2_0 and open_decisions_2026-12-01 into this plan (owner request, chat 2026-12-01); open rows retargeted here. Earlier history stays in the closed plans.
 - 2026-12-02: eight investigation briefs applied (`briefs/plan131_*.md`), investigated log lines added to the rows; sections 11 (execution order) and 12 (decisions to prompt) added; corrections to sections 3.3b F1, 8.5 and 9; History renumbered 13.
 - 2026-12-04: consolidated (owner request). Sections 3.3c, 9 and 12 moved to [plan_1.3.1_decisions.md](plan_1.3.1_decisions.md), settled items to section 0.1; sections 4 to 7 reduced to row ids; 11.3 refreshed from r1203 and r1204; 14 bug rows added; 1.3.0 leftovers in 1.3. The five merged plans and the old decision list are in `plans_archive/`.
-- 2026-12-04: snow rules, rows and questions moved to [plan_snow.md](plan_snow.md) (owner request).
+- 2026-12-04: snow rules, rows and questions moved to [plan_cold_sweat.md](plan_cold_sweat.md) (owner request).
 - 2026-12-04: Raspberry Pie rows, rulings and questions moved to [plan_raspberry_pie.md](plan_raspberry_pie.md) (owner request).

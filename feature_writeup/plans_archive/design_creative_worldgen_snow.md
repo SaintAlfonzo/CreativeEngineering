@@ -1,7 +1,7 @@
 <!-- SPDX-License-Identifier: GPL-3.0-only -->
 # Design: Creative Worldgen snow drifts (2026-12-02)
 
-> **Closed 2026-12-04:** this design doc is merged into [plan_snow.md](../plan_snow.md). Kept for history.
+> **Closed 2026-12-04:** this design doc is merged into [plan_cold_sweat.md](../plan_cold_sweat.md) (section 6). Kept for history.
 
 **Type:** design doc ([layout.md](../todo/layout.md) type d). Decisions before code; rows hold status.
 

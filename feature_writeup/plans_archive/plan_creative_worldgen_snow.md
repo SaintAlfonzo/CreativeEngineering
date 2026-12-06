@@ -1,7 +1,7 @@
 <!-- SPDX-License-Identifier: GPL-3.0-only -->
 # Creative Worldgen snow drifts plan (2026-12-02)
 
-> **Closed 2026-12-04:** this plan is merged into [plan_snow.md](../plan_snow.md). Kept for history.
+> **Closed 2026-12-04:** this plan is merged into [plan_cold_sweat.md](../plan_cold_sweat.md) (section 6). Kept for history.
 
 **Status: Pinned** (owner, 2026-12-02): nothing here is built until unpinned. Part of Creative Worldgen ([creative_worldgen.md](../creative_worldgen.md)).
 

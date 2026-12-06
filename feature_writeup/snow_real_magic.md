@@ -1,6 +1,6 @@
 # Snow! Real Magic: overlap and integration report
 
-> Open rows are in [plan_snow.md](plan_snow.md) (since 2026-12-04). Its section 3.2 lists the rulings below that newer snow rules change.
+> Open rows are in [plan_cold_sweat.md](plan_cold_sweat.md) (since 2026-12-05). Its section 6.5 lists the rulings below that newer snow rules change.
 
 Investigation written 2026-11-24; fold-in part A built 2026-11-25 (section 4b), part B open. Jar `mods/SnowRealMagic-1.19.2-forge-6.5.4.jar` (added by the
 owner 2026-11-24, not booted yet), mod id `snowrealmagic`, by Snownee, minzhi and WZD, license **MIT** (a fork or
