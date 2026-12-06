@@ -1,13 +1,4 @@
 {
-  "creativecompat:run_speed": {
-    "entrypoints": {
-      "client": "com.SaintAlfonzo.creativecompat.surface.WthitRunSpeed"
-    },
-    "side": "client",
-    "required": [
-      "blockrunner"
-    ]
-  },
   "creativecompat:block_model_icon": {
     "entrypoints": {
       "client": "com.SaintAlfonzo.creativecompat.compat.WthitBlockModelIcon"
@@ -105,15 +96,6 @@
     "required": [
       "framedblocks",
       "supplementaries"
-    ]
-  },
-  "creativecompat:snowy_name": {
-    "entrypoints": {
-      "client": "com.SaintAlfonzo.creativecompat.compat.WthitSnowy"
-    },
-    "side": "client",
-    "required": [
-      "snowrealmagic"
     ]
   }
 }

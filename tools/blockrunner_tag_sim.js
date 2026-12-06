@@ -1,4 +1,4 @@
-// Offline check for the BlockRunner speed tiers: runs the real tag_helper.js + blocktags.js in
+// Offline check for the BlockRunner speed tiers: runs the real tag_helper.js + surface_tags.js in
 // node against the last /dumptags export (kubejs/exported/tags) and prints each tier's size,
 // dead patterns and cross-tier overlaps. No game needed. Re-run /dumptags after adding mods.
 //   node tools/blockrunner_tag_sim.js                 summary only
@@ -65,7 +65,7 @@ eval(fs.readFileSync(ROOT + 'development/creativeCommon/src/main/resources/kubej
 eval(fs.readFileSync(ROOT + 'development/creativeCommon/src/main/resources/kubejs_startup/creativecommon/_lib/block_dict.js', 'utf8'))
 eval(fs.readFileSync(ROOT + 'development/creativeCommon/src/main/resources/kubejs_startup/creativecommon/_lib/fluid_dict.js', 'utf8'))
 eval(fs.readFileSync(ROOT + 'development/creativeCommon/src/main/resources/kubejs_startup/creativecommon/func/tag_helper.js', 'utf8'))
-eval(fs.readFileSync(ROOT + 'kubejs/data/creativecompat/kubejs/tags/blocktags.js', 'utf8'))
+eval(fs.readFileSync(ROOT + 'kubejs/data/creativeelements/kubejs/tags/surface_tags.js', 'utf8'))
 handler(event)
 console.log(warnings.length ? 'WARNINGS:\n' + warnings.join('\n') : 'no dead patterns / unknown ids')
 const out = {}

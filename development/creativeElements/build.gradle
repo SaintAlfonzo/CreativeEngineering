@@ -1,0 +1,50 @@
+// SPDX-License-Identifier: GPL-3.0-only
+// creativeElements: Creative Elements (mod id creativeelements, feature_writeup/plan_cold_sweat.md section 5), split out
+// of Creative Compat (row creative-split #1). Shared Forge setup comes from
+// build-logic/src/main/groovy/ce.forge-mod.gradle. This file adds what is specific to Elements, the same way
+// creativeCompat/build.gradle does:
+//   - the Elements script tree, authored in the pack folder so /reload picks it up without a rebuild, copied into the jar
+//     at the same resource path:
+//       kubejs/data/creativeelements/kubejs/  -> data/creativeelements/kubejs/  (server scripts: surface, pass-through,
+//                                                melting and item physics tags)
+//   - the generated item physics family tags (tools/item_physics_audit.py), which keep their creativecompat: ids:
+//       kubejs/data/creativecompat/tags/items/physics/  -> data/creativecompat/tags/items/physics/
+//     Startup scripts live in this project (src/main/resources/kubejs_startup/creativeelements/), loaded from the jar by
+//     Creative Common's startup loader.
+// Build: ./gradlew :creativeElements:build --offline   Install: ./gradlew :creativeElements:installToMods
+plugins {
+	id 'ce.forge-mod'
+}
+
+dependencies {
+	// Creative Common (creativecommon): a hard dependency (KubeJS, the shared helpers, the startup loader) and the
+	// Common APIs this jar calls (swap/ConfigRename, surface/LeafPileSlow, util/BurnBursts, compat/jei/world/WorldRows).
+	compileOnly project(':creativeCommon')
+	// Creative Compat: required by every Creative jar (creative_split.md 7.6); compat/HookFaults and its JEI world tab.
+	compileOnly project(':creativeCompat')
+	// The mods the hooks target: the pack's jars, shared with Creative Common (git-ignored libs/, SRG-named).
+	compileOnly fileTree(dir: rootProject.file('development/creativeCommon/libs'), include: '*.jar')
+}
+
+def scriptTrees = ['data/creativeelements/kubejs', 'data/creativecompat/tags/items/physics']
+
+tasks.named('processResources', ProcessResources).configure {
+	scriptTrees.each { tree ->
+		from(rootProject.file("kubejs/${tree}")) {
+			into tree
+			exclude '**/*.md'
+		}
+	}
+}
+
+// The scripts in the jar run only through KubeJS; a missing tree means the pack-folder path moved.
+tasks.named('jar', Jar).configure {
+	doLast {
+		def entries = new java.util.zip.ZipFile(archiveFile.get().asFile).withCloseable { z -> z.entries().collect { it.name } }
+		['kubejs_startup/creativeelements/', 'data/creativeelements/kubejs/'].each { dir ->
+			if (!entries.any { it.startsWith(dir) && it.endsWith('.js') }) {
+				throw new GradleException("creativeelements jar has no scripts under ${dir}")
+			}
+		}
+	}
+}

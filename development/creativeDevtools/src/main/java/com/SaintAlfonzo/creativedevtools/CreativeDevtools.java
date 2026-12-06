@@ -54,13 +54,20 @@ public class CreativeDevtools {
 		BlockStateSyncDebug.register();
 		LevelRandomProbe.register();
 
-		// /cdevbench passthrough: Creative Compat's pass-through micro benchmark (plan_passthrough.md 7.1)
 		if (ModList.get().isLoaded("creativecompat")) {
-			MinecraftForge.EVENT_BUS.addListener(com.SaintAlfonzo.creativedevtools.perf.PassBenchCommand::onRegisterCommands);
 			// /cdevreload compat (server) and /cdevreloadclient compat (client): CompatConfigReload (plan_post_scratch_1115b.md E2)
 			MinecraftForge.EVENT_BUS.addListener(com.SaintAlfonzo.creativedevtools.compat.CompatReloadCommand::onRegisterCommands);
 			if (net.minecraftforge.fml.loading.FMLEnvironment.dist == net.minecraftforge.api.distmarker.Dist.CLIENT) {
 				MinecraftForge.EVENT_BUS.addListener(com.SaintAlfonzo.creativedevtools.compat.CompatReloadClient::onRegisterClientCommands);
+			}
+		}
+		// /cdevbench passthrough: Creative Elements' pass-through micro benchmark (plan_passthrough.md 7.1); /cdevreload
+		// elements and /cdevreloadclient elements: ElementsConfigReload (creative-split #1)
+		if (ModList.get().isLoaded("creativeelements")) {
+			MinecraftForge.EVENT_BUS.addListener(com.SaintAlfonzo.creativedevtools.perf.PassBenchCommand::onRegisterCommands);
+			MinecraftForge.EVENT_BUS.addListener(com.SaintAlfonzo.creativedevtools.compat.ElementsReloadCommand::onRegisterCommands);
+			if (net.minecraftforge.fml.loading.FMLEnvironment.dist == net.minecraftforge.api.distmarker.Dist.CLIENT) {
+				MinecraftForge.EVENT_BUS.addListener(com.SaintAlfonzo.creativedevtools.compat.ElementsReloadClient::onRegisterClientCommands);
 			}
 		}
 

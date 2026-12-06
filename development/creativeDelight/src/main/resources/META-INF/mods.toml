@@ -39,6 +39,14 @@ mandatory=true
 versionRange="[1.0.0,)"
 ordering="AFTER"
 side="BOTH"
+# Creative Elements: melting (salt dust and The Salt's melting call melting/Melting) and the powdered sugar slowdown
+# (surface/StuckInBlock), split out of Creative Compat (creative-split #1).
+[[dependencies.creativedelight]]
+modId="creativeelements"
+mandatory=true
+versionRange="[1.0.0,)"
+ordering="AFTER"
+side="BOTH"
 # Creative Calendar: seasons, season types and crop seasons the CD crops grow by (feature_writeup/creative_calendar.md).
 # AFTER so its startup script pack (global.CAL) runs before CD's.
 [[dependencies.creativedelight]]

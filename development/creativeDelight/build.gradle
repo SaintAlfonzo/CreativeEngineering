@@ -26,6 +26,8 @@ dependencies {
 	// (a hard dependency); the pot (QoL-1), kettle (QoL-1) and WTHIT (QoL-6) jars as in creativeCommon/libs.
 	compileOnly project(':creativeCommon')
 	compileOnly project(':creativeCompat')
+	// Creative Elements (required since creative-split #1): melting/Melting for salt, surface/StuckInBlock for powdered sugar
+	compileOnly project(':creativeElements')
 	// Creative Loot (required, D25): GlmMerge.gate for the members' global loot modifier fragments
 	compileOnly project(':creativeLoot')
 	compileOnly 'local:FarmersDelight:1.19.2-1.2.4'

@@ -6,9 +6,10 @@
 // Starter Kit, feature ports, misc_mods, dead_recipe_removal, coin, feature_port_tags) moved to the pack's
 // kubejs/server_scripts/ (publish_readiness.md D1), and the pack tuning (Botany Pots growth, flowers.js recipes, the
 // flower tag removals) followed (creative-compat-publish #13).
-// The startup half (item_physics.js, decor_blocks.js) ships in the jar's kubejs_startup/creativecompat/.
+// The startup half (func/jei_order.js) ships in the jar's kubejs_startup/creativecompat/. Item physics, surface,
+// pass-through and melting scripts moved to Creative Elements (kubejs/data/creativeelements/kubejs/, creative-split #1).
 // Each script pack has its own scope: these scripts read only global.* (NCH, tags, item, blocks, fluid) at event time.
 ServerEvents.loaded(e => {
-	if (!global.itemPhysics) console.error('[creativecompat] global.itemPhysics missing: the Compat jar\'s startup ' +
+	if (!global.jeiOrder) console.error('[creativecompat] global.jeiOrder missing: the Compat jar\'s startup ' +
 		'scripts did not run (Creative Common without the startup loader, or no creativecompat jar in mods/)')
 })

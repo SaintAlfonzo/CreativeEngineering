@@ -9,7 +9,7 @@
 # break stall, region counts, per-tick count cache); the 1115b rework (plan_post_scratch_1115b.md: lone / stacked /
 # dense web fall, breakStallTicks, 4 / 6 neighbor model, baked chunk counts and their invalidation keying, growth vs
 # neighbors, config migration, sync format 2, layer height rule). Runs against
-# development/creativeCompat/build/classes: build first (./gradlew :creativeCompat:build --offline). No game needed.
+# development/creativeElements (and creativeCompat) build/classes: build first (./gradlew :creativeElements:build --offline). No game needed.
 set -euo pipefail
 ROOT="$(cd "$(dirname "$0")/.." && pwd)"
 T="$(mktemp -d)"; trap 'rm -rf "$T"' EXIT
@@ -17,11 +17,11 @@ L="$HOME/.local/share/atlauncher/libraries"
 C="$HOME/.gradle/caches/modules-2/files-2.1"
 cd "$ROOT"
 source "$ROOT/tools/java_test_cp.sh"
-CP="$CP:$ROOT/development/creativeCompat/build/classes/java/main"
+CP="$CP:$ROOT/development/creativeElements/build/classes/java/main:$ROOT/development/creativeCompat/build/classes/java/main"
 mkdir -p "$T/stub" "$T/test"
 javac -proc:none -nowarn -cp "$CP" -d "$T/stub" tools/structure_groups_test/net/minecraftforge/fml/loading/FMLEnvironment.java
-javac -proc:none -nowarn -cp "$T/stub:$CP" -d "$T/test" tools/passthrough_test/com/SaintAlfonzo/creativecompat/surface/*.java 2>&1 \
+javac -proc:none -nowarn -cp "$T/stub:$CP" -d "$T/test" tools/passthrough_test/com/SaintAlfonzo/creativeelements/surface/*.java 2>&1 \
   | grep -E 'error' || true
-java -cp "$T/stub:$T/test:$CP" com.SaintAlfonzo.creativecompat.surface.PassThroughTest 2>&1 \
+java -cp "$T/stub:$T/test:$CP" com.SaintAlfonzo.creativeelements.surface.PassThroughTest 2>&1 \
   | grep -E '^(ok|FAIL|ALL|[0-9]+ FAILED)|Exception|Error|at com\.Saint' || true
-java -cp "$T/stub:$T/test:$CP" com.SaintAlfonzo.creativecompat.surface.PassThroughTest > /dev/null 2>&1
+java -cp "$T/stub:$T/test:$CP" com.SaintAlfonzo.creativeelements.surface.PassThroughTest > /dev/null 2>&1

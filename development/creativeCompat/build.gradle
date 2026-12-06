@@ -11,6 +11,8 @@
 //     Startup scripts live in this project (src/main/resources/kubejs_startup/creativecompat/), loaded from the jar by
 //     Creative Common's startup loader.
 //   - no nested members so Compat needs no donor jar.
+//   - walking on blocks, melting, item physics, gravity and shrapnel moved to Creative Elements
+//     (development/creativeElements, row creative-split #1), with their scripts and the physics tags.
 // Build: ./gradlew :creativeCompat:build --offline   Install: ./gradlew :creativeCompat:installToMods
 plugins {
 	id 'ce.forge-mod'
@@ -35,6 +37,8 @@ tasks.named('processResources', ProcessResources).configure {
 		from(rootProject.file("kubejs/${tree}")) {
 			into tree
 			exclude '**/*.md'
+			// the item physics family tags ship in Creative Elements (creative-split #1)
+			exclude 'items/physics/**'
 		}
 	}
 }

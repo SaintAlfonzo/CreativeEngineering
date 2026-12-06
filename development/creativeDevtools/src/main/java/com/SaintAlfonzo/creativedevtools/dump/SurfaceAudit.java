@@ -2,8 +2,8 @@ package com.SaintAlfonzo.creativedevtools.dump;
 
 import com.SaintAlfonzo.creativedevtools.CreativeDevtools;
 
-import com.SaintAlfonzo.creativecompat.surface.RunSpeed;
-import com.SaintAlfonzo.creativecompat.surface.SurfaceTier;
+import com.SaintAlfonzo.creativeelements.surface.RunSpeed;
+import com.SaintAlfonzo.creativeelements.surface.SurfaceTier;
 import com.google.gson.Gson;
 import com.google.gson.GsonBuilder;
 import com.google.gson.JsonArray;
@@ -53,7 +53,7 @@ public final class SurfaceAudit {
 
 	@SubscribeEvent
 	public static void onRegisterCommands(RegisterCommandsEvent event) {
-		if (!net.minecraftforge.fml.ModList.get().isLoaded("creativecompat")) return; // reads Compat's surface tiers
+		if (!net.minecraftforge.fml.ModList.get().isLoaded("creativeelements")) return; // reads Elements' surface tiers
 		event.getDispatcher().register(Commands.literal("dumpsurface")
 				.requires(src -> src.hasPermission(2))
 				.executes(ctx -> {

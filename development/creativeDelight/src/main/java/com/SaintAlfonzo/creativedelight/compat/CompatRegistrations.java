@@ -4,11 +4,11 @@ import com.SaintAlfonzo.creativecommon.perf.IdleTickRules;
 import com.SaintAlfonzo.creativecompat.block.VineShearing;
 import com.SaintAlfonzo.creativecompat.compat.JarMixing;
 import com.SaintAlfonzo.creativecompat.compat.jei.world.WorldTab;
-import com.SaintAlfonzo.creativecompat.surface.StuckInBlock;
+import com.SaintAlfonzo.creativeelements.surface.StuckInBlock;
 import com.SaintAlfonzo.creativedelight.CreativeDelight;
 
 /**
- * What this jar hands to Creative Common and Creative Compat, so neither names it (design_rules.md DR-C7,
+ * What this jar hands to Creative Common, Creative Compat and Creative Elements, so none names it (design_rules.md DR-C7,
  * publish_readiness.md PR-CP-12): the Hearth and Harvest hops vine keeps its own shears handling, powdered sugar's
  * slowdown for the WTHIT speed line, this namespace's {@code jar_family/} tags as mixed-jar families, the sample
  * syringe as the tool of the Sample Syringe JEI world tab, and the idle random tick rule for treated-stick tomatoes.
