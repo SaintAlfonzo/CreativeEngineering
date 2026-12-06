@@ -392,6 +392,7 @@ A1 to A4, A9 to A11 and A13 to A15 were confirmed by R58 to R62.
 
 ## 7. Running changes
 
+- 2026-12-05: scratchpad intake: rows `mod-integration #118` to `#120` (bone structures, fleshy villager houses, flesh pillager conversion), unordered.
 - 2026-12-04: all flesh plans merged here. Their rows now name this plan. Holes H1 to H9 found by checking the rulings
   against each other and the Biomancy jar. Nothing built.
 - 2026-12-03: r1203 and r1204 ran the FTH tests ([2026-12-03](testing/scratch_run_2026-12-03.md),

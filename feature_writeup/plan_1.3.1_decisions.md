@@ -11,8 +11,7 @@ All earlier questions were answered 2026-12-05; the rulings are in the plan's se
 
 ## Needed from the owner during the build
 
-- **B-1** (`creative-compat-publish #44`): the agent shows palette-swap previews of the Curios, cosmetic armor and
-  Attributes screen borders (Engineer's GUI) with the treated wood fill; you approve or adjust. Answer:
+- **B-1** (`creative-compat-publish #44`): answered (owner, 2026-12-05): previews approved; Cosmetic Armor and Curios built from copied Engineer's pieces, Curios multi-column design approved (brief E26). Open: Attributes screen route, audit rows (see below).
 - **B-2** (`mod-integration #107`): Dragon Brew bottle or tankard texture: source and palette. Answer:
 - **B-3** (`gameplay/misc #18`): Dreamcatcher block model and texture: the agent reports what it found in jars not
   installed; you pick one. Answer:

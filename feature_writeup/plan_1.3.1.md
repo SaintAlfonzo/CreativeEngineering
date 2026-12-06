@@ -78,7 +78,7 @@ Questions from the old decision lists that no longer need an answer.
 | F1-D7, F1-D8, F1-D9 | Remove the microblock recipe. Electrum mixing: the only Create mixing recipe makes Create Additions electrum, so re-point it to `i.ingot_electrum`. Netherite plate (`vintageimprovements:netherite_sheet`) only by the existing 3-blow helve hammer recipe; remove the pressing recipe and any other source (owner, 2026-12-05; `tooling/generators-and-tests #3`) |
 | CMP-D4 | Face slot had raw item and slot names, hands slot missing; full Curios slot audit: dump every slot, add items that logically fit, disable slots nothing fits (owner, 2026-12-05; `creative-compat-publish #40`) |
 | CMP-D6, CMP-D1, CMP-D5, CMP-D7, CMP-D8 | All five MCA rings fit the ring slot; shift-click armor fills cosmetic slots; Lightman's Currency buttons removed from both inventories (Team Manager kept reachable another way); Curios columns fit screen height; agent drafts attribute descriptions (owner, 2026-12-05) |
-| CMP-D2 | Palette swap the outlines and borders to the Engineer's GUI borders, paint the treated wood texture on the blank areas; previews first (owner, 2026-12-05; `creative-compat-publish #44`); sources.csv rows |
+| CMP-D2 | Palette swap the outlines and borders to the Engineer's GUI borders, paint the treated wood texture on the blank areas; previews first (owner, 2026-12-05; `creative-compat-publish #44`); sources.csv rows. Built as copied Engineer's pieces instead of a swap; Curios multi-column design approved (owner, 2026-12-05), see the brief E26 |
 | CMP-D9 | Empty corpse: 2 hits to a skeleton, 2 hits to destroy it, never any drops (owner, 2026-12-05; `creative-compat-publish #48`) |
 | SNOW-D5, SNOW-D6 | D5: camera smoothing only. D6: no Walk Through line on unripe crops (they walk at 1.00x) (owner, 2026-12-05; `blockrunner #22`, `#23`) |
 | CR-D4, BUG-D7 | Creative Delight mixin hands the knife back in creative; split items 1273, 1232 and 307 out of `hearth-and-harvest #2` (owner, 2026-12-05) |
@@ -157,7 +157,7 @@ Open items are asked before anything that depends on them is built (skill `intak
 | E23 | `creative-compat-publish #41` | Audit: rings without the Curios ring slot (MCA and others) | clear |
 | E24 | `creative-compat-publish #42` | Curios columns grow leftward with the scroll bar | clear |
 | E25 | `creative-compat-publish #43` | Armor auto-fills cosmetic armor while its window is open | open |
-| E26 | `creative-compat-publish #44` | Engineer's GUI on the Curios, Cosmetic Armor and Attributes screens | open |
+| E26 | `creative-compat-publish #44` | Engineer's GUI on the Curios, Cosmetic Armor and Attributes screens | built (Cosmetic Armor, Curios sheet); multi-column panel code goes with E24; Attributes open |
 | E27 | `creative-compat-publish #45` | Remove Team Manager and notifications buttons from the inventory | clear |
 | E28 | `creative-compat-publish #46` | Cosmetic Armor and Curios buttons toggle between the two screens | clear |
 | E29 | `creative-compat-publish #47` | Attributes screen collapsed by default, short descriptions, shift expands | premise |
@@ -197,7 +197,7 @@ Jars built from [plan_wave1_update.md](plans_archive/plan_wave1_update.md) (merg
 ### 3.2. In-game checks (moved from plan_wave1_rebuild.md section 8)
 
 Run on the update's release jars. "Seen 2026-12-01" is the owner's in-game pass on the pre-release jars (chat
-2026-12-01, the PUBLISH GOOD list in todo/scratchpad.md); it is evidence, not the verdict on the update jars.
+2026-12-01, the owner's PUBLISH GOOD list, summarized under the table); it is evidence, not the verdict on the update jars.
 
 | Rows | In-game check | Setup | Seen 2026-12-01 |
 |---|---|---|---|

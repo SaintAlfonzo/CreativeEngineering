@@ -166,6 +166,33 @@ Build target for every code step: `./gradlew :creativeCompat:build --offline`, t
 - Tests: new CQ-CMP-47 (shots of the three screens beside the vanilla inventory; user_checks.md line).
 - Changelog: yes.
 
+#### E26 built and approved design (owner, 2026-12-05)
+
+Route changed from palette swap to copying the Engineer's pieces with the owner's tools (`scale_tex.py --crop`,
+`combine_tex.py --offset`, rotate from `texturetools/core/edit.py`); no pixel is hand-drawn. Previews:
+[cosmetic_armor_preview.png](../creative_compat_gui/cosmetic_armor_preview.png),
+[curios_columns_preview.png](../creative_compat_gui/curios_columns_preview.png).
+
+- **Cosmetic Armor:** `kubejs/assets/cosmeticarmorreworked/textures/gui/cosarmorinventory.png` is the
+  Engineer's 176x166 inventory panel over the sheet, plus a rotated copy of its 4-slot armor column at 96,60 (the mod's
+  cosmetic slots already sit at 98,62, so no code change). The shirt and toggle button icons are unchanged (owner:
+  they look good).
+- **Curios sheet (interim):** `kubejs/assets/curios/textures/gui/inventory.png` redrawn in the
+  Engineer's wood (JEI `gui_background.png` nine-slice, 4 px corners, 16 px edge and center tiles) with gold-framed slot
+  columns (the 20x74 armor column crop). It is the single-column design; the multi-column rule below supersedes its
+  slot offsets (slots there are 2 px left of the mod's slot positions and need the layout code).
+- **Curios multi-column widget (approved, code open, belongs to #42):** columns of 8 slots, rightmost always full, the
+  leftmost may hold 4 (1.5 and 2.5 column cases); column pitch 18 px, so only a 2 px gold divider separates slots
+  (draw the rightmost column first, left columns over it); 3 px of wood between a slot frame and the widget border on
+  both sides; panel width 10 + 18 per column, 158 high at 8 rows; the widget's top edge level with the inventory panel's
+  top and 1 px left of the inventory panel's left edge. The panel must be drawn at that width (nine-slice of the JEI
+  background) by the Curios screen mixin of #42; the sheet pieces alone cannot do it.
+- **Attributes screen:** the L2 Library tab has no panel texture (its only GUI file is a blank `empty.png`; tab icons
+  come from the creative tabs sheet the Engineer's pack already restyles); Engineer's borders there need a screen mixin,
+  open.
+- Build scripts: `textureswapper/packart/engineers_gui/`. `sources.csv` rows added (status confirm until the owner
+  checks them in game).
+
 ### E27 `creative-compat-publish #45` (remove Team Manager and notifications buttons) -- clear, premise corrected
 
 - Premise: not FTB. The two buttons are Lightman's Currency `client/gui/widget/button/inventory/TeamManagerButton` and

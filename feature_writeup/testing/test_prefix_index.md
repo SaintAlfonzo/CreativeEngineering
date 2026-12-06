@@ -202,6 +202,8 @@ same pass as the renames.
 | `SB-` | [storage_audit.md](../storage_audit.md) | SQ-SB (10) |  | not in the README index yet |
 | `SCAT-` | [plan_structure_catalogue.md](../old_plans_need_execute/plan_structure_catalogue.md) | CQ-SCAT (5), SQ-SCAT (3) |  |  |
 | `SD-` | [plan_cold_sweat.md](../plan_cold_sweat.md) section 6.6.5 |  | plans_archive/design_creative_worldgen_snow.md | snow drift rulings (not tests) |
+| `CSD-` | [plan_cold_sweat.md](../plan_cold_sweat.md) section 3.9 |  |  | glass and soul fire rulings (not tests) |
+| `PFR-` | [plan_performance.md](../plan_performance.md) |  |  | performance plan rulings (not tests) |
 | `SH-` | [shields.md](../shields.md) |  |  |  |
 | `SHB-` | [farming_for_blockheads.md](../farming_for_blockheads.md) |  |  |  |
 | `SLT-` | [salt.md](../salt.md) | CQ-SLT (2), SQ-SLT (5) |  |  |

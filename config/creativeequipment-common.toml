@@ -1419,3 +1419,4 @@
 [faraday_glove]
 	#Client: the Faraday Gloves item texture, "original" or "feet".
 	itemTexture = "feet"
+

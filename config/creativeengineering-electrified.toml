@@ -1,0 +1,20 @@
+#Metals that carry power, "metal=conductivity". A metal is the block tag
+#creativeengineering:conductive/<metal>. Conductivity times maxLength is the longest row.
+conductivity = ["copper=1.0", "gold=1.0", "electrum=1.0", "aluminum=1.0", "iron=0.5", "steel=0.5", "zinc=0.5", "brass=0.5", "lead=0.5", "silver=0.5", "nickel=0.5", "uranium=0.5", "constantan=0.5", "netherite=0.5", "cast_iron=0.5", "industrial_iron=0.5", "andesite_alloy=0.5", "rose_gold=0.5"]
+#Longest row of a metal with conductivity 1.
+#Range: 1 ~ 256
+maxLength = 32
+#Damage of a touch at low, medium and high voltage.
+damage = [0.5, 1.0, 1.5]
+#Energy (FE) one shock takes from the source at low, medium and high voltage.
+energyPerShock = [256, 1024, 4096]
+#Push of a live side.
+#Range: 0.0 ~ 4.0
+push = 0.4
+#Seconds of Shocked after standing on a live top.
+#Range: 1 ~ 600
+shockSeconds = 2
+#Blocks of one pylon; a longer pillar starts a new pylon.
+#Range: 1 ~ 16
+pylonLength = 8
+
