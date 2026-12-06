@@ -162,8 +162,10 @@ sheet is not kept in the repo). Earlier option sheets: [temp_icon_options.png](c
   icon outline 82% of the background average like the hot levels. The seven-level set with it is the icon set going
   forward. Options considered: [temperate_options.png](cold_sweat/temperate_options.png). Hot has the flame, like
   burning, not the sun (owner, 2026-12-05, [level_tweaks.png](cold_sweat/level_tweaks.png) tweak A); chilly keeps the
-  snowflake. Freezing and burning still need something to tell them from cold and hot; overlay options in
-  [extreme_overlays.png](cold_sweat/extreme_overlays.png) (open).
+  snowflake. Freezing gets the vanilla frozen heart and burning the heart recolored with the lava palette as a badge at the
+  top left, 36 px on the 112 px icon, 4 px in from the corner (owner, 2026-12-05; options in
+  [extreme_overlays.png](cold_sweat/extreme_overlays.png)). Final preview:
+  [final_preview.png](cold_sweat/final_preview.png).
 - Thermometer level textures: drawn by the owner (the 8 Cold Sweat states do not fit 7 levels).
 - Hearts: vanilla's frozen heart for every cold use (Cold Sweat's frozen heart art is not used). Burning hearts: vanilla's
   frozen heart recolored with the lava palette.
