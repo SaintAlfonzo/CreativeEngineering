@@ -17,6 +17,10 @@ global.addItemMerges('pack', [
 	// Engineering's transport.js)
 	[i.ll_receiver_component, i.redstone_link],
 	[i.ll_transmitter_component, i.redstone_link],
+	// Cold Sweat (plan_cold_sweat.md 2.14): Wardrobe's goat fur -> Cold Sweat's (its shearing, armor and Sewing Table
+	// use it); Cold Sweat's hoglin hide -> Nether's Delight's (Nether's Delight's hoglin table drops it)
+	[i.wardrobe_goat_fur, i.cs_goat_fur],
+	[i.cs_hoglin_hide, i.nethersdelight_hoglin_hide],
 ])
 
 console.log(`[itemMerges] ${global.itemMergeGroups.pack.length} pack merges registered`)

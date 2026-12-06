@@ -159,6 +159,15 @@ if (global.has('alexsmobs')) {
 	}
 }
 
+// Cold Sweat's Ice Resistance (plan_cold_sweat.md phase 1). Cold Sweat brews it with its own BrewingRecipe class, locked to
+// the regular potion item, so splash and lingering bottles and the mixers never saw it. Same reagents, item-agnostic.
+const CS_POTION_MIXES = []
+if (global.has('cold_sweat')) {
+	CS_POTION_MIXES.push(
+	[global.item.cs_soul_sprout, 'minecraft:awkward',          'cold_sweat:ice_resistance'],
+	[global.item.redstone,       'cold_sweat:ice_resistance', 'cold_sweat:long_ice_resistance'])
+}
+
 // 1. The potions are registered by Creative Common (kubejs_startup/creativecommon/effects/potions.js).
 
 // ── 2. brewing mixes (brewing stand + every mixer) ────────────────────────── MoreJS supplies the
@@ -246,6 +255,9 @@ MoreJSEvents.registerPotionBrewing(event => {
 
 	// Haste — Rustic Delight's own potions, made item-agnostic
 	RD_POTION_MIXES.forEach(row => mix(row[0], row[1], row[2]))
+
+	// Ice Resistance — Cold Sweat's own potions, made item-agnostic
+	CS_POTION_MIXES.forEach(row => mix(row[0], row[1], row[2]))
 
 	console.log(`[CE potions] added ${added} item-agnostic potion mixes`)
 })

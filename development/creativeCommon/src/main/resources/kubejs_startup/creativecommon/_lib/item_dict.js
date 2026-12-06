@@ -15209,6 +15209,44 @@ i.createframed_vertical_tinted_framed_glass_pane   = 'createframed:vertical_tint
 i.createframed_tinted_tiled_glass_pane             = 'createframed:tinted_tiled_glass_pane';
 i.reinforced_tinted_glass                          = 'securitycraft:reinforced_tinted_glass';
 
+// ############################## Cold Sweat (feature_writeup/cold_sweat.md, plan_cold_sweat.md phase 1) ##############################
+// Cold Sweat's goat fur is the survivor of Wardrobe's; Nether's Delight's hoglin hide is the survivor of Cold Sweat's
+// (startup_scripts/removed/item_merges.js, plan 2.14).
+i.cs_thermometer                 = 'cold_sweat:thermometer';
+i.cs_waterskin                   = 'cold_sweat:waterskin';
+i.cs_filled_waterskin            = 'cold_sweat:filled_waterskin';
+i.cs_soulspring_lamp             = 'cold_sweat:soulspring_lamp';
+i.cs_minecart_insulation         = 'cold_sweat:minecart_insulation';
+i.cs_insulated_minecart          = 'cold_sweat:insulated_minecart';
+i.cs_goat_fur                    = 'cold_sweat:goat_fur';
+i.cs_hoglin_hide                 = 'cold_sweat:hoglin_hide';
+i.cs_chameleon_molt              = 'cold_sweat:chameleon_molt';
+i.cs_soul_sprout                 = 'cold_sweat:soul_sprout';
+i.cs_slush_bucket                = 'cold_sweat:slush_bucket';
+i.cs_chameleon_spawn_egg         = 'cold_sweat:chameleon_spawn_egg';
+i.cs_hoglin_helmet               = 'cold_sweat:hoglin_helmet';
+i.cs_hoglin_chestplate           = 'cold_sweat:hoglin_chestplate';
+i.cs_hoglin_leggings             = 'cold_sweat:hoglin_leggings';
+i.cs_hoglin_boots                = 'cold_sweat:hoglin_boots';
+i.cs_goat_fur_helmet             = 'cold_sweat:goat_fur_helmet';
+i.cs_goat_fur_chestplate         = 'cold_sweat:goat_fur_chestplate';
+i.cs_goat_fur_leggings           = 'cold_sweat:goat_fur_leggings';
+i.cs_goat_fur_boots              = 'cold_sweat:goat_fur_boots';
+i.cs_chameleon_helmet            = 'cold_sweat:chameleon_helmet';
+i.cs_chameleon_chestplate        = 'cold_sweat:chameleon_chestplate';
+i.cs_chameleon_leggings          = 'cold_sweat:chameleon_leggings';
+i.cs_chameleon_boots             = 'cold_sweat:chameleon_boots';
+i.cs_hearth                      = 'cold_sweat:hearth';
+i.cs_boiler                      = 'cold_sweat:boiler';
+i.cs_icebox                      = 'cold_sweat:icebox';
+i.cs_sewing_table                = 'cold_sweat:sewing_table';
+i.cs_thermolith                  = 'cold_sweat:thermolith';
+i.cs_smokestack                  = 'cold_sweat:smokestack';
+i.wardrobe_goat_fur              = 'wardrobe:goat_fur';
+i.nethersdelight_hoglin_hide     = 'nethersdelight:hoglin_hide';
+i.t_furs_goat                    = '#forge:furs/goat';
+i.t_leather_hoglin               = '#forge:leather/hoglin';
+
 // ############################## Validation ##############################
 
 StartupEvents.postInit(() => {

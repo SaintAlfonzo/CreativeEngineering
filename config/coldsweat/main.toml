@@ -1,0 +1,15 @@
+# Cold Sweat main settings: pack values only (plan_cold_sweat.md phase 1, row largecontent/mod-additions #77).
+# Forge fills in every other key with Cold Sweat's default on the first load.
+# EX-7: Cold Sweat's world temperature modifiers are off until phase 2 replaces them with the pack's own.
+# With them off the world temperature stays at 0 (Minecraft units), so the habitable range is centered on 0
+# (CS-45; Cold Sweat's normal range is 0.5 to 1.7) and nobody freezes or overheats before phase 2.
+
+[Builtin]
+	Difficulty = "custom"
+
+[Difficulty]
+	"Minimum Habitable Temperature" = -0.6
+	"Maximum Habitable Temperature" = 0.6
+
+[Misc]
+	"Disabled Temperature Modifiers" = ["cold_sweat:biomes", "cold_sweat:elevation", "cold_sweat:shade", "cold_sweat:cave_biomes", "cold_sweat:blocks", "cold_sweat:sublevel_blocks", "cold_sweat:entities", "sereneseasons:season"]

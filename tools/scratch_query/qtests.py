@@ -169,7 +169,7 @@ def t22b():
 		f.unlink()
 	same, edit = 'tools/jarstamp.py', 'tools/session_role.py'
 	mj = 'development/creativeCompat/src/main/resources/creativecompat.mixins.json'
-	cls = 'development/creativeCompat/src/main/java/com/SaintAlfonzo/creativecompat/melting'
+	cls = 'development/creativeElements/src/main/java/com/SaintAlfonzo/creativeelements/melting'
 
 	def sec(name, jar, extra):
 		write_rows(name + '.qb', SECTION.replace('@@jars %s', '@@jars %s\n' + extra) % (jar, 'T2')
@@ -182,12 +182,12 @@ def t22b():
 	sec('ZE', 'jarb', '@@code ' + edit)
 	sec('ZF', 'jara', '@@code %s %s' % (same, mj))
 	sec('ZG', 'jara', '@@code %s\n@@owns %s' % (mj, mj))
-	sec('ZH', 'creativecompat', '@@code ' + cls)
+	sec('ZH', 'creativeelements', '@@code ' + cls)
 	saved = (qplan.jar_state, qplan.history, qplan._commit_at, qplan._diff_files, qplan._commit_ok, qplan._changed_lines)
 	qplan.jar_state = lambda: {'jara': {'id': 'A2', 'changed': time.time(), 'name': 'a.jar', 'side': 'server'},
 							   'jarb': {'id': 'B1', 'changed': time.time(), 'name': 'b.jar', 'side': 'server'},
-							   'creativecompat': {'id': 'C2', 'changed': time.time(), 'name': 'c.jar', 'side': 'server'}}
-	stamps = {'jara': 'A1', 'jarb': 'B1', 'creativecompat': '1.0.0+abcdef0.2611210000'}
+							   'creativeelements': {'id': 'C2', 'changed': time.time(), 'name': 'c.jar', 'side': 'server'}}
+	stamps = {'jara': 'A1', 'jarb': 'B1', 'creativeelements': '1.0.0+abcdef0.2611210000'}
 	qplan.history = lambda: {'SQ-%s-01' % n: ('2026-11-16', 'rz', 'PASS', stamps, 0) for n in
 							 ('ZA', 'ZB', 'ZC', 'ZD', 'ZE', 'ZF', 'ZG', 'ZH')}
 	# the tree at the PASS time differs from now in edit and the mixins list; the stamped Compat build in mj only

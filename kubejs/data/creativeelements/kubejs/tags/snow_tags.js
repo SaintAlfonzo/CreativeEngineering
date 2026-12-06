@@ -38,11 +38,18 @@ ServerEvents.tags('item', e => {
 		i.fox_hat_helmet, i.snow_fox_hat_helmet, i.wool_vest_chestplate, i.leather_top_hat_helmet,
 		i.mysterious_beanie_helmet, i.goggle_leather_helmet, i.leather_backtank,
 		i.ia_robe_helmet, i.ia_robe_chestplate, i.ia_robe_leggings, i.ia_robe_boots,
+		// Cold Sweat's goat fur set (its own data tags it too; kept here so the warm list is in one place). Its hoglin
+		// set is heat wear and its chameleon set adapts, so neither is warm clothing.
+		i.cs_goat_fur_helmet, i.cs_goat_fur_chestplate, i.cs_goat_fur_leggings, i.cs_goat_fur_boots,
 	])
+	// Cold Sweat's tag also lists the raw leather and goat fur items, which are not worn; out, so they get no "Warm
+	// clothing" line (warm_clothing.js)
+	global.tags.remove(e, i.t_freeze_immune_wearables, [i.leather, i.cs_goat_fur])
 })
 
 // Cold-adapted mobs (blockrunner #30, SN-11, SN-19; CS-43): no freezing, and they stand on deep snow and may spawn on
 // it (SnowPileSpawns). Polar bears, strays, snow golems, wolves and Alex's Mobs' cold animals are in the tag already.
+// Cold Sweat adds no cold mob (its chameleon lives in jungles; goats are listed here).
 ServerEvents.tags('entity_type', e => {
 	var en = global.entity
 	global.tags.add(e, en.t_freeze_immune_entity_types, [en.goat, en.llama, en.trader_llama, en.sheep, en.fox,
