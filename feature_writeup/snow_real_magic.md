@@ -31,7 +31,7 @@ snow tweak integrate with Immersive Weathering, melting and the other mods that 
 | Upstream and interplay bugs B1 to B7 | 3.3 | 1 blocker, 6 others |
 | Fold-in steps | 4, 4b | part A built 2026-11-25 (steps 1 to 9, 13; config step 10 written as a plan until the first boot); part B (scoops, overlay, WTHIT name, blizzards, salt, look toggle) open |
 | Decisions D1 to D14 | 5, 5b | answered 2026-11-24 (R1 to R19) |
-| Tests SRM-01 to SRM-32 | 8 | drafted |
+| Tests SRM-01 to SRM-38 | 8 | drafted; SRM-33 to SRM-38 for the snow rules (plan_cold_sweat.md section 6) |
 
 - Dependencies: Kiwi 8 (already in `mods/` for Per-Dimension Game Rules), Forge 43.2+. Optional: Jade (not in the pack;
   WTHIT is), Rubidium (in the pack: SRM's two Rubidium renderer mixins apply), Serene Seasons (in the pack: SRM's
@@ -464,13 +464,13 @@ Still waiting for the first boot: `config/snowrealmagic-common.toml` and `-clien
 - [x] **SRM-02 Light melt off:** 3 snow layers beside a sea lantern and a redstone lamp, wait 5 minutes (`randomTickSpeed` 100) -> they stay; beside a torch -> they lose layers (fire rule). *2026-12-04 scratch server PASSED (r1204, SQ-W4G-12).*
 - [ ] **SRM-03 Snowy plant melts:** (queue SQ-SRM-02)**:** place snow on a poppy (one `snowrealmagic:snow`), put a torch beside it -> the snow melts layer by layer and the poppy is left standing.
 - [ ] **SRM-04 Magma vs SRM snowfall:** (queue SQ-SRM-07)**:** a magma block in a snowy plains clearing, `/weather thunder` for 10 minutes at `randomTickSpeed` 100 -> no snow within 3 of it; snow beyond.
-- [ ] **SRM-05 Wading:** walk and sprint through 2, 5 and 7 layers of snow barefoot -> the same speeds as before SRM (BR walk-through values); WTHIT shows "N of 8 layers".
+- [ ] **SRM-05 Wading:** walk and sprint through 2, 5 and 7 layers of snow barefoot -> the deep snow speeds of the BR-99 table (rewritten 2026-12-06 for `blockrunner #26`: 2 layers 0.95x, 8 layers 0.81x); WTHIT shows "Walk Through: N.NNx (N layers)".
 - [ ] **SRM-06 Standing on top:** the same in leather boots -> Snow tier 0.75, no extra drag (F2 off).
 - [ ] **SRM-07 Wading a snowy plant:** (queue CQ-SRM-01, with SRM-17, SRM-24)**:** walk through snow on tall grass and on a sweet berry bush -> walk-through like snow, the bush's 0.36 where it is lower; no SRM 0.8 stuck.
 - [ ] **SRM-08 Fall into snow:** drop 10 blocks into 7 layers barefoot and in leather boots, and onto bare grass -> the same damage all three times (D2 = full).
 - [ ] **SRM-09 Falling snow (R3):** break the block under 5 layers on a pillar -> one fall as SRM's falling snow, the layers land and merge; no FallingLayers entity for snow; a salt layer on a pillar falls as salt (FallingLayers), never as snow. Queued as SQ-CMP-38 (2026-11-24).
 - [ ] **SRM-10 Replace:** place cobblestone into 3 and 4 layers of snow and into a snowy poppy -> 3 replaced, 4 on top (`replaceMaxLayers` 3). *2026-12-04 scratch server (r1204, SQ-W4G-12): the recipe, tag, data or server half only passed; the rest needs the game.*
-- [ ] **SRM-11 Storm cap (R5):** snowy plains, `/weather thunder` 30 minutes at `randomTickSpeed` 100 -> snow piles to 8 layers and stays a layer (no snow block, nothing stacks above it); 8 layers are stood on, 1 to 7 waded.
+- [ ] **SRM-11 Storm cap (R5):** snowy plains, `/weather thunder` 30 minutes at `randomTickSpeed` 100 -> snow piles past 8 layers to about 32 (rewritten 2026-12-06 for `mod-integration #63`; see SRM-36); nothing becomes a snow block by itself.
 - [ ] **SRM-12 Season melt (R6):** (queue SQ-SRM-06)**:** Calendar spring in a temperate biome, 3 layers and ice outdoors -> Serene Seasons melts them as before SRM (its handler runs, throttled); snow beside a sea lantern does not melt; in a frozen-type biome -> they stay.
 - [ ] **SRM-13 IW rain melt on a snowy plant:** (queue SQ-SRM-04)**:** rain on a snowy dandelion in a warm biome -> the snow goes, the dandelion stays.
 - [ ] **SRM-14 IW snowy stairs:** IW snowy stone stairs beside snow in a storm -> they stay IW's block (not wrapped by SRM); a torch beside them melts them to stone stairs.
@@ -492,6 +492,14 @@ Still waiting for the first boot: `config/snowrealmagic-common.toml` and `-clien
 - [ ] **SRM-30 WTHIT name (R12):** (queue CQ-SRM-02)**:** look at a snow-topped oak stair and a snowy poppy -> "Snowy Oak Stairs", "Snowy Poppy".
 - [ ] **SRM-31 Snow look off (R19):** (queue SQ-SRM-11, CQ-SRM-02)**:** empty-hand right-click a snowy poppy, a snow-topped oak stair, a plain 3-layer snow on stone and IW snowy cobblestone -> each loses its snowy look (no snowy texture, no drip sides; the snow layers stay, walk-through unchanged; the cobblestone becomes plain cobblestone); place one snow layer on each (or let snow fall) -> the look comes back; sneak right-click still scoops 1 layer.
 - [ ] **SRM-32 IW snowy stone rate (R19):** a 9x9 cobblestone floor in a snowy biome, `/weather rain` for 5 minutes at `randomTickSpeed` 3 -> noticeably more snowy cobblestone than with IW's default 0.1 (count both runs).
+
+**Snow rules built 2026-12-06 (plan_cold_sweat.md section 6, steps S2 to S4; the code is in Creative Elements)**
+- [ ] **SRM-33 8 layers (SN-1):** place 8 snow layers in one cell, look at it with WTHIT -> reads "Snow Block", looks like a snow block, stays `minecraft:snow[layers=8]` (F3), drops 8 snowballs (8 snow layers with Silk Touch). (`mod-integration #59`)
+- [ ] **SRM-34 Drip sides (SNOW-D2):** 1 snow layer on a snow block and on powder snow at a ledge -> no drip sides on them; on stone at a ledge -> drip sides as before. (`mod-integration #60`)
+- [ ] **SRM-35 Snow on ice (SNOW-D3):** place layers on ice, packed ice, reinforced ice; snowfall at `randomTickSpeed` 100 settles on an ice patch; melting the ice under a layer removes the layer, no floating snow. (`mod-integration #61`)
+- [ ] **SRM-36 Storm piling (SN-H10, SN-H11):** `/weather thunder` in a snowy plains -> snow piles to about 32 layers, paths and farmland included; after the storm it melts down to the natural height (starts after 5 real minutes, gone in about 20). Replaces the old SRM-11 cap check. (`mod-integration #63`)
+- [ ] **SRM-37 Snow recipes (SN-15, SN-17):** 1 snow layer and 1 snowball craft into each other; the other layer and block recipes work. (`mod-integration #64`)
+- [ ] **SRM-38 Snow drops (SN-18, SN-H14):** 8 layers mined with Silk Touch drop 8 snow layers; a layer broken by hand drops 1 snowball; a Create: Dreams & Desires freezing layer's block is removed. (`mod-integration #64`)
 
 ## 9. History
 

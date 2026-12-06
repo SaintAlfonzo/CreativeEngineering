@@ -6,7 +6,7 @@ replacing its temperature rules with the pack's own) and for snow (deep snow, th
 drifts in worldgen). Row status and row text stay in `todo.csv`.
 
 Rows: `python3 tools/todo.py find --plan plan_cold_sweat.md --open`. Open decisions:
-[plan_cold_sweat_decisions.md](plan_cold_sweat_decisions.md) (CS-34 to CS-95 open, raised by phases 0 to 7, snow steps S1 to S4 and the 26.4 backports). What the mod contains, its overlaps with the pack and the
+[plan_cold_sweat_decisions.md](plan_cold_sweat_decisions.md) (CS-34 to CS-103, built defaults awaiting owner review, raised by phases 0 to 7, snow steps S1 to S4 and S6 and the 26.4 backports). What the mod contains, its overlaps with the pack and the
 steps to add the jar: [cold_sweat.md](cold_sweat.md).
 
 **Merged on 2026-12-05** (owner: "snow and cold sweat should be merged into 1 plan"): the snow plan (itself merged on
@@ -18,8 +18,9 @@ steps to add the jar: [cold_sweat.md](cold_sweat.md).
 
 ## 1. Order
 
-Nothing is built except the Snow! Real Magic integration (6.5). Temperature phases build in order; rows inside a phase
-can go in any order unless noted. Snow steps (S) run beside them.
+**Built (2026-12-06, rows at Testing; see section 7):** phases 0 to 7, snow steps S1 to S4 and S6, both 26.4 backport parts
+(EX-6). Open: S5 (the in-game checks, one full scratch run), the art needs (EX-3) and `temperature #26`.
+Temperature phases build in order; rows inside a phase can go in any order unless noted. Snow steps (S) run beside them.
 
 | Step | Work | Rows | Target | Waits on |
 |---|---|---|---|---|
@@ -830,3 +831,4 @@ To check at build: Serene Seasons melt on deep drifts, Snow! Real Magic snow gra
   mountain balls and mounds, ice marsh balls) with dug ground, cryosol or permafrost support and a debug glass
   switch; frozen corpses (disrobed stray or Frostbitten) with cold equipment loot that rise once looted; CS-96 to
   CS-103 opened with their defaults built.
+- 2026-12-06: all build steps done; doc pass (writeups [creative_elements.md](creative_elements.md), [cold_sweat.md](cold_sweat.md), moved-code notes in creative_compat, blockrunner, melting and item_physics; test lists BR-97 to BR-106 and SRM-33 to SRM-38; changelog bullet under Temperature and Snow). Next: the full scratch run.

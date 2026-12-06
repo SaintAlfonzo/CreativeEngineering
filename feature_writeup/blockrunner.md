@@ -2,6 +2,12 @@
 
 Test prefix **BR-** · Last updated **2026-11-15** · Overall status **DEPLOYED (2026-09-27 16:45; live in every pack release since, 1.0.9 on 2026-10-19), in-game tests pending**
 
+> **Code moved (2026-12-06, row `creative-split #1`):** the surface, pass-through, sinking and layer code described below is
+> in Creative Elements (`development/creativeElements/.../creativeelements/surface/`, config
+> `creativeelements-common.toml` `[surface]`, scripts `kubejs/data/creativeelements/kubejs/tags/`), not Creative Compat; see
+> [creative_elements.md](creative_elements.md) and [agent_notes/creative-elements-split.md](agent_notes/creative-elements-split.md). Older
+> mentions of Creative Compat paths below are history. Deep snow (BR-97 to BR-106) is plan_cold_sweat.md section 6.
+
 ## 0. At a glance
 
 Every block you walk on belongs to at most one speed tier (asphalt 1.50 down to very sticky 0.45).
@@ -772,7 +778,7 @@ into it. At full height it is a full block. The 2026-11-18 audit wrongly listed 
 - Audit dump: `/dumpsurface` (in `/dumpall`), [SurfaceAudit.java](../development/creativeDevtools/src/main/java/com/SaintAlfonzo/creativedevtools/dump/SurfaceAudit.java)
   in Creative Devtools, writes `kubejs/exported/surface_audit.json`; reads `RunSpeed.REGISTER_HEIGHT` and `RunSpeed.runnerFactor`
   from Creative Compat (install both jars together). Generator entry `blockrunner_audit` in [tools/generators.json](../tools/generators.json)
-- Pass-through (3.10), all in [Creative Compat surface/](../development/creativeCompat/src/main/java/com/SaintAlfonzo/creativecompat/surface/):
+- Pass-through (3.10), all in [Creative Elements surface/](../development/creativeElements/src/main/java/com/SaintAlfonzo/creativeelements/surface/):
   `PassTier` (tiers, defaults), `PassThrough` (block -> tier cache, rule per entity, movement), `PassRule`,
   `PassResult`, `PassMath`, `PassGrowth`, `PassState` / `PassHolder`, `PassOwner`, `PassValues` / `PassSync` /
   `PassSyncClient`, `PassFov` / `BlockRunnerFov`, `PassItems`, `PassProjectiles`, `PassGroup`, `PassArrows`,
@@ -954,6 +960,17 @@ a1386f64-4583-4798-9b29-f040c59b8574` (the pass-through modifier: walk 0.75 read
 - [ ] **BR-92 Layer fall damage:** fall 10 blocks onto 4 and 8 layers each of sand, IW ash, Supplementaries ash and salt, and onto stone -> the same damage every time (no 0.3x). Queue: CQ-SINK-07.
 - [ ] **BR-93 Ninth layer:** a sand layer item on an 8-layer sand pile -> a sand block, nothing on top; red sand the same; salt dust on 8 salt layers -> a Salt Block; a dispenser with salt facing an 8-layer salt pile -> a Salt Block; a 3-layer sand pile falling onto 8 sand layers -> sand plus 2 layers on top; a 3-layer salt pile falling onto 8 salt -> Salt Block plus 2. Crafting: 1 sand -> 9 sand layers, 9 layers -> 1 sand (red sand too). Queue: CQ-SINK-08.
 - [ ] **BR-94 Replacing layers:** place cobblestone against 1 layer of sand, IW ash, Supplementaries ash, salt, sawdust and fodder -> it goes on top, the layer stays; against 1 and 3 layers of snow, a leaf pile and bamboo leaves -> it replaces them; 4 layers -> on top. `replaceMaxLayers = 0` -> nothing is replaced. More of a layer's own item still adds layers. Queue: CQ-SINK-09.
+
+**Deep snow and snow rules (2026-12-06, plan_cold_sweat.md section 6, rulings SN-*; the code is in Creative Elements)**
+- [ ] **BR-97 WTHIT one snow layer (SN-3):** look at 1 snow layer on grass -> `Walk Through: 1.00x (1 layers)`; walking on it is as fast as grass. (`blockrunner #24`)
+- [ ] **BR-99 WTHIT deep snow (SN-H15):** look at piles of 2, 8 and 16 layers -> `Walk Through: 0.95x (2 layers)`, `0.81x (8 layers)`, `0.63x (16 layers)`; any cell of a pile shows the whole pile. (`blockrunner #26`)
+- [ ] **BR-100 Falling in, bare feet:** drop into a 4-block pile from 10 blocks -> fall damage shrinks with the distance sunk and is gone from 1 block of sink; the fall slows and stops at most 3 blocks under the surface; under stand height no sideways movement until climbing (slowly, half the rate of warm boots) or digging out. (`blockrunner #26`; `blockrunner #29` adds the climb rules)
+- [ ] **BR-101 Spawning:** a pile over 8 layers deep -> only cold-adapted mobs spawn, on the surface, nothing inside it; up to 8 layers the old rule stands. (`blockrunner #26`)
+- [ ] **BR-102 Head covered (SN-H2):** stand in a 4-block pile without warm boots, look around -> the powder snow view (white fog) while the eyes are under the snow, no suffocation damage. (`blockrunner #26`)
+- [ ] **BR-103 Powder snow walk (SN-6):** timed walk across 10 blocks of powder snow at the bottom -> about 4 times a grass walk; fall speed unchanged; WTHIT reads 0.25x. (`blockrunner #27`)
+- [ ] **BR-104 Warm boots and crouching (SN-12, SN-13):** in a pile with warm boots, crouch -> down to the stand height of a bare player; slowdown and frost follow the current depth; releasing crouch catches at the next half-block step down. (`blockrunner #28`)
+- [ ] **BR-105 Snow block sink (SN-14):** first person, walk from grass onto snow blocks -> the view and feet sink 2 px (like wool), the block stays solid, an item dropped on it lies on top. (`blockrunner #31`)
+- [ ] **BR-106 Warm clothing (SN-H16):** hover leather boots, a Wardrobe fox hat and an Immersive Armors robe -> a gold `Warm clothing` line; an iron helmet and a straw hat -> none. JEI (U on the leather boots) -> a Warm clothing information page listing the tagged items. (`blockrunner #30`)
 
 **Server side (only when the dedicated server is back)**
 - [ ] **BR-27 Server parity:** with the new Creative Common jar on the server, repeat BR-11, BR-15 and BR-17 while connected. -> Same values, and no rubber-banding when walking across camo'd frames.

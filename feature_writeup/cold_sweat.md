@@ -12,6 +12,10 @@ for it by name. Upstream bugs are fixed. Cold Sweat is mostly a mechanic (body t
 Filling those tables for pack content (armor insulation, food temperatures, heat-source blocks) is configuration of the
 mod's own mechanic, but it is still a choice, so each table is a decision in section 5 and not a default.
 
+**Status (2026-12-06):** the integration is built (plan phases 0 to 7, [plan_cold_sweat.md](plan_cold_sweat.md) section 1). The
+sections below are the original report and its test list; the code that replaces Cold Sweat's temperature rules is
+described in [creative_elements.md](creative_elements.md), and its history is in section 9.
+
 ## 0. At a glance
 
 | Part | Where | Status |
@@ -21,7 +25,7 @@ mod's own mechanic, but it is still a choice, so each table is a decision in sec
 | Overlap: 2 duplicate items (goat fur, hoglin hide), 1 parallel armor line (Wardrobe), seasons, water freezing, ice melting, ice drops, sleep, mob drops and spawns | section 2 | read |
 | Fold-in, 18 steps | section 4 | planned |
 | Decisions D1-D14 | section 5 | moved to the plan |
-| Tests CSW-01 to CSW-24 | section 8 | drafted; CSW-17 to -24 for phase 2 |
+| Tests CSW-01 to CSW-63 | section 8 | drafted; all phases built 2026-12-06, rows at Testing |
 
 - **Jar:** `ColdSweat-2.4.5.jar`, 1456 files, in `disabledmods/` since 2026-11-13. Never loaded in this instance: no
   `config/coldsweat/`, no log lines.

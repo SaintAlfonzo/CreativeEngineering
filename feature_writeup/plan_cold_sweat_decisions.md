@@ -7,6 +7,9 @@ Answer by id in chat ("CS-34 rec") or after `Answer:`; "rec" takes the recommend
 ruling in the plan and leaves this file. When it is empty it stays, with a note saying so, for reuse by testing and
 fixes. Every recommendation is an agent proposal.
 
+Status 2026-12-06: the questions below are built defaults for owner review. They were raised under EX-4 by phases 0 to 7, snow steps and
+the 26.4 backports; each was built with its safe default, which stands until answered.
+
 Raised by phase 0 (`creative-split #1`, 2026-12-06) under EX-4: each was built with its safe default, which stands
 until answered.
 

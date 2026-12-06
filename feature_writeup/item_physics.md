@@ -1,5 +1,12 @@
 # Item physics: fire vs lava burning, floating, and what burned items leave behind
 
+> **Code moved (2026-12-06, row `creative-split #1`):** `itemphysic/` and its mixins are now in Creative Elements
+> (`development/creativeElements`, config `[item_physics]` in `creativeelements-common.toml`, tags script
+> `kubejs/data/creativeelements/kubejs/tags/item_physics_tags.js`, startup script
+> `kubejs_startup/creativeelements/item_physics.js` defining `global.itemPhysics`); see
+> [creative_elements.md](creative_elements.md). Tag ids keep the `creativecompat:physics/*` and `burn/*` namespace. Mentions
+> of Creative Compat below are the pre-split state.
+
 ## 0. At a glance
 
 Tag namespace: `creativecompat:physics/*` and `creativecompat:burn/*` since 2026-11-08 (were `creativeengineering:`; renamed with the Compat build of 13:21, creative_engineering.md 7.4).
