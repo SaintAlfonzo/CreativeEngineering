@@ -74,7 +74,8 @@
     "LevelChunkSurfaceMixin",
     "ChunkGeneratorSurfaceMixin",
     "NoSprintMixin",
-    "ColdSweatTempEffectMixin"
+    "ColdSweatTempEffectMixin",
+    "DeepSnowFrostMixin"
   ],
   "client": [
     "SrmRenderMixin",

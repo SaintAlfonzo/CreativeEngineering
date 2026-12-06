@@ -105,6 +105,39 @@ public final class TempParams {
 	/** Never slower than this share of the base. */
 	public double minFactor = 0.2;
 
+	// ── clothing (2.7, row temperature #8), in levels for a full set ────
+	/** Share of a full set per piece: head, chest, legs, feet. */
+	public double[] slotShares = {0.25, 0.25, 0.25, 0.25};
+	/** Metal: cooler in heat (not in fire or lava), colder in cold down to the freezing edge. */
+	public double metalHeat = 1.0, metalCold = 1.5;
+	/** Netherite and echo (and partial Felsic or dragon sets): toward comfortable from both sides, never past its middle. */
+	public double hardHeat = 2.0, hardCold = 2.0;
+	/** Leather, cloth and fabric (warm clothing): warmer in cold. */
+	public double warmCold = 1.0;
+	/** Cold Sweat insulation (sewn insulators, curios, its own insulating armor list): levels per point, and the most. */
+	public double insulationPerPoint = 0.04, insulationMax = 2.0;
+	/** Hearth, Boiler and Icebox (Cold Sweat's Warmth and Frigidness): share of the way to comfortable per strength step of 10. */
+	public double thermalStrength = 1.0;
+
+	// ── acclimation (CS-59) ─────────────────────────────────────────────
+	public boolean acclimation = true;
+	/** Most a body's level edges move toward where it lives, in points (per-entity caps can be set through the API). */
+	public double acclimationMax = 10;
+	/** Share of (surroundings - comfortable middle) the edges move toward. */
+	public double acclimationShare = 0.5;
+	/** In-game days to move from 0 to the most (20 real minutes each). */
+	public double acclimationDays = 3;
+
+	// ── food (2.13, row temperature #19), in points ─────────────────────
+	/** Warm foods: up, never past comfortable's top; cold foods: down, never past its bottom; spicy: up, no cap. */
+	public double foodWarm = 15, foodCold = 15, foodSpicy = 30;
+	/** How long a food's temperature lasts, ticks (3 minutes). */
+	public int foodTicks = 3600;
+	/** Spicy food at burning: heat damage comes this many times as often (and stacks with fire and lava). */
+	public int spicyDamageRate = 3;
+	/** Cold Sweat body units (-100 to 100) to points, for its waterskins and foods. */
+	public double coldSweatBodyPoints = 0.5;
+
 	static Map<String, Double> defaultCaves() {
 		Map<String, Double> m = new LinkedHashMap<>();
 		m.put("minecraft:lush_caves", 67.5);

@@ -186,7 +186,7 @@ public final class PassThrough {
 
 	// ---- the stuck cancel ----
 
-	/** {@code Entity#makeStuckInBlock} for this state is cancelled: the block is in a tier and the system is on. */
+	/** {@code Entity#makeStuckInBlock} for this state is canceled: the block is in a tier and the system is on. */
 	public static boolean cancelsStuck(Entity entity, BlockState state) {
 		return tierOf(state) != null && PassValues.of(entity.level.isClientSide).enabled;
 	}

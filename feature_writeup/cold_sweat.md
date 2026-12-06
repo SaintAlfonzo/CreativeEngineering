@@ -437,6 +437,38 @@ Cold Sweat's Ice Resistance snowflake and vanilla's Fire Resistance flame; no bu
   clears; with and without armor it sits flush, not bulging; a second player sees it.
 - [ ] **CSW-35 Wire Thermometer:** Power Grid's Thermometer block shows as "Wire Thermometer" in JEI, its tooltip and as
   a display source; Cold Sweat's Thermometer is still "Thermometer".
+- [ ] **CSW-36 Clothing table:** `/elementstemp` in a desert at noon (hot) and a snowy plains at night (cold), each with no
+  armor, full iron, full netherite, full leather, full Felsic, full dragon; carry a Thermometer and hover the HUD icon ->
+  the "Clothing and heat sources" line: iron about -15 in heat and -22 in cold (not below the freezing edge), netherite
+  pulls toward comfortable and stops there, leather +15 in cold only, Felsic and dragon sets keep the heat out, dragon
+  the cold too; the body drifts to that value. In lava or on fire iron does not cool. (`temperature #8`)
+- [ ] **CSW-37 Cosmetic slots:** empty armor slots, leather in the Cosmetic Armor slots -> the same +15 in the cold as
+  worn leather; iron worn with leather cosmetic -> iron counts. (`temperature #8`)
+- [ ] **CSW-38 Insulation:** sew goat fur into an iron chestplate at the Sewing Table -> the clothing line in the cold rises
+  by about 0.6 per point, never past comfortable; hoglin armor cools in the Nether. (`temperature #8`)
+- [ ] **CSW-39 Felsic:** full Felsic set -> Fire Resistance stays on (ambient, no particles); in the Nether the body never
+  passes comfortable; no heat damage even when spicy food makes it burning. (`temperature #8`, EX-13)
+- [ ] **CSW-40 Hearth, Boiler, Icebox:** stand by a fueled Hearth in the cold -> the clothing line moves toward
+  comfortable and the body follows; Icebox in a desert -> cools; no potion goes into the Hearth; clay and clay balls
+  are no fuel; hover coal, blaze rod, snowball, blue ice -> "Fuel: Hearth 55 heat, Boiler 55" style line. (`temperature
+  #18`)
+- [ ] **CSW-41 Waterskin and soul sprout:** drink a hot and a cold waterskin, pour one over the head, eat a soul sprout ->
+  the pack's body value (`/elementstemp`) jumps or Chilled starts (soul sprout, 1 minute); Cold Sweat's own body
+  readout stays 0. (`temperature #18`, `#19`)
+- [ ] **CSW-42 Food:** in the cold eat a stew -> Warmed (3:00), the body level 1 warmer but not past comfortable; in a
+  desert eat ice cream -> Chilled; eat blazing chili -> Spicy: 2 levels warmer, hot penalties (slowness, mining fatigue,
+  sway, sweat, hunger) gone, speed bonus kept; at burning heat damage every second, on fire too. Tooltips "Warming
+  food", "Cooling food", "Spicy food"; JEI pages. (`temperature #19`)
+- [ ] **CSW-43 Acclimation:** spend 3 in-game days in a desert with a Thermometer -> "Acclimation: +10, used to heat",
+  the hot level reads warm; die -> kept; go to a snowy biome -> it moves back. (CS-59, CS-65)
+- [ ] **CSW-44 Warm and Cool clothing tooltips:** hover leather boots -> "Warm clothing" and "Works in a cosmetic armor
+  slot"; iron, netherite, echo, Felsic and dragon pieces -> "Cool clothing" and the cosmetic line; a straw hat ->
+  none; JEI (U) on iron boots -> the Cool clothing page. (`temperature #28`)
+- [ ] **CSW-45 Deep snow frost:** no armor, walk into a 2-block (16-layer) pile -> the powder snow frost overlay grows,
+  then freeze damage; leather boots only -> still freezes (leggings needed at depth 8); boots and leggings -> no
+  freezing; 4-block pile -> all four needed. Powder snow 1 block deep: boots and leggings enough; 2 blocks: all four.
+  A zombie with one leather piece does not freeze; a tamed wolf is slowed but takes no freeze damage; a goat stands on
+  top. Warm boots on top of a pile -> no frost until crouching under the surface. (`blockrunner #29`)
 
 ## 9. History
 
@@ -448,3 +480,8 @@ Cold Sweat's Ice Resistance snowflake and vanilla's Fire Resistance flame; no bu
 - 2026-12-06: phase 2 built (temperature scale, world temperature, height, underground, body drift, graph): rows
   `temperature #1` to `#5`; CSW-02, -03, -06, -07 rewritten for the pack's scale, CSW-17 to CSW-24 added (CSW-11 waits
   for phase 4).
+- 2026-12-06: phase 4 built (clothing table with cosmetic slots and Cold Sweat insulation, Hearth fuel audit and
+  tooltip, food temperature with Warmed, Chilled and Spicy, Cold Sweat's Hearth, waterskin and food bridged to the
+  pack's body temperature, acclimation, Warm and Cool clothing tooltips; deep snow frost): rows `temperature #8`,
+  `#18`, `#19`, `#28`, `blockrunner #29`; CSW-36 to CSW-45 added; headless CSW-H01 to H07 (ClothingRulesTest) in
+  `tools/test_temperature.sh`.

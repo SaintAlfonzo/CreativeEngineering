@@ -6,7 +6,7 @@ replacing its temperature rules with the pack's own) and for snow (deep snow, th
 drifts in worldgen). Row status and row text stay in `todo.csv`.
 
 Rows: `python3 tools/todo.py find --plan plan_cold_sweat.md --open`. Open decisions:
-[plan_cold_sweat_decisions.md](plan_cold_sweat_decisions.md) (CS-34 to CS-55 open, raised by phases 0 to 2 and snow steps S1 to S4). What the mod contains, its overlaps with the pack and the
+[plan_cold_sweat_decisions.md](plan_cold_sweat_decisions.md) (CS-34 to CS-66 open, raised by phases 0 to 4 and snow steps S1 to S4). What the mod contains, its overlaps with the pack and the
 steps to add the jar: [cold_sweat.md](cold_sweat.md).
 
 **Merged on 2026-12-05** (owner: "snow and cold sweat should be merged into 1 plan"): the snow plan (itself merged on
@@ -796,3 +796,8 @@ To check at build: Serene Seasons melt on deep drifts, Snow! Real Magic snow gra
   hot, Cold Sweat's own body temperature held at 0 with its visuals fed the pack's value, HUD icon and Thermometer hover,
   player frost overlay, "Wire Thermometer"; art interim (EX-3, needs listed in `temperature #26`); CS-56 to CS-60 opened
   with their defaults built.
+- 2026-12-06: phase 4 built in Creative Elements and KubeJS (`temperature #8`, `#18`, `#19`, `#28` and `blockrunner #29`
+  at Testing): clothing table with cosmetic slots and Cold Sweat insulation on top, Felsic heat immunity and Fire
+  Resistance, Hearth fuel audit and fuel tooltip, Warmed, Chilled and Spicy food, Cold Sweat's Hearth, Boiler, Icebox,
+  waterskin and food bridged to the pack's body temperature, acclimation as a per-entity API (CS-59 b), Warm and Cool
+  clothing tooltips and JEI pages, deep snow frost; CS-61 to CS-66 opened with their defaults built.

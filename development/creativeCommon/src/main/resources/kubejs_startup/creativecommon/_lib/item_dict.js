@@ -40,6 +40,15 @@ i.cake_pan = 'creativedelight:cake_pan';
 i.pie_tin = 'creativedelight:pie_tin';
 i.muffin_tin = 'creativedelight:muffin_tin';
 i.t_freeze_immune_wearables = '#minecraft:freeze_immune_wearables'; // warm clothing: no freezing, warm boots stand on deep snow (blockrunner #30)
+// temperature clothing table and food (Creative Elements, plan_cold_sweat.md 2.7, 2.13; rows temperature #8, #19, #28)
+i.t_cool_clothing = '#creativeelements:cool_clothing'; // cools in heat: metal, netherite, echo, Felsic, dragon ("Cool clothing" tooltip)
+i.t_clothing_metal = '#creativeelements:clothing/metal';
+i.t_clothing_netherite = '#creativeelements:clothing/netherite'; // netherite and echo
+i.t_clothing_felsic = '#creativeelements:clothing/felsic';
+i.t_clothing_dragon = '#creativeelements:clothing/dragon';
+i.t_food_warm = '#creativeelements:food/warm';
+i.t_food_cold = '#creativeelements:food/cold';
+i.t_food_spicy = '#creativeelements:food/spicy';
 i.t_bakeware = '#creativedelight:bakeware'; // the oven's tool-slot filter (OvenItemHandler.BAKEWARE)
 i.t_bakeware_baking_sheet = '#creativedelight:bakeware/baking_sheet';
 i.t_bakeware_cake_pan = '#creativedelight:bakeware/cake_pan';

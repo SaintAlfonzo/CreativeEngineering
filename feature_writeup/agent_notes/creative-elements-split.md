@@ -66,3 +66,16 @@ Written 2026-12-06 at the split. Row status lives in `todo.csv`; this note keeps
   effects run is the data override `kubejs/data/cold_sweat/cold_sweat/entity/temp_effects/default_player.json`.
   `Gui$HeartType` is package-private: `FrozenHeartsMixin` finds FROZEN by enum name. Channel
   `creativeelements:temperature` (`TempSync`): state to the player, frost stage to trackers.
+- Temperature phase 4 (2026-12-06): the body drifts to `Clothing.target` (clothing table, Cold Sweat insulation, its
+  Warmth/Frigidness effects from the Hearth, Boiler and Icebox), not the raw world value; levels read
+  `BodyTemperature.felt` (body + food offset - acclimation), so any new reader of the body level should use `level`/`felt`,
+  never `get`. Pure rules in `ClothingRules` (headless `ClothingRulesTest`). Spicy food cancels hot-side penalties through
+  `EffectRules.active(level, feature, spicy)`; the Spicy effect re-applies the level effect's attribute modifiers when it
+  comes and goes (`LevelEffect.refresh`), because the modifiers are worked out when the level effect is applied.
+  Acclimation (`Acclimation`, persistent data, any LivingEntity) is the API for phase 6 mobs. Cold Sweat bridge: its
+  `TempModifierEvent.Add` for waterskin and food modifiers on players is canceled and turned into the pack's body or
+  food effects; `InsulationTickEvent` feeds insulation. Cosmetic Armor Reworked is read by reflection
+  (`CosArmorAPI.getCAStacks`, slots in armor inventory order). `TempSync` protocol is "2" (state carries acclimation and
+  target). Deep snow frost (`surface/SnowFrost`, mixin `DeepSnowFrostMixin`): sets `isInPowderSnow` at HEAD of
+  `LivingEntity#aiStep` (`Entity#baseTick` clears it each tick) and answers `canFreeze` for players by depth.
+

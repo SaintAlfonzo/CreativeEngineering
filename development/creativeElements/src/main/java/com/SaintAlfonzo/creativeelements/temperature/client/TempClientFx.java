@@ -44,7 +44,10 @@ public final class TempClientFx {
 						0.005, look.z * 0.02 + (r.nextDouble() - 0.5) * 0.01);
 			}
 		}
-		int sweatEvery = EffectRules.has(level, Feature.SWEAT) ? 10 : EffectRules.has(level, Feature.SWEAT_MINOR) ? 40 : 0;
+		// spicy food cancels sweating with the other heat penalties (2.13)
+		boolean spicy = com.SaintAlfonzo.creativeelements.temperature.FoodTemp.spicy(player);
+		int sweatEvery = EffectRules.active(level, Feature.SWEAT, spicy) ? 10
+				: EffectRules.active(level, Feature.SWEAT_MINOR, spicy) ? 40 : 0;
 		if (sweatEvery > 0 && t % sweatEvery == 0 && !player.isInWater()) {
 			double a = r.nextDouble() * Math.PI * 2;
 			double x = player.getX() + Math.cos(a) * 0.3, z = player.getZ() + Math.sin(a) * 0.3;

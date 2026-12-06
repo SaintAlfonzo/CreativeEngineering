@@ -8,6 +8,7 @@ import com.SaintAlfonzo.creativeelements.temperature.LevelEffect;
 import com.SaintAlfonzo.creativeelements.temperature.TempClientConfig;
 import com.SaintAlfonzo.creativeelements.temperature.TempClientState;
 import com.SaintAlfonzo.creativeelements.temperature.TempEffects;
+import com.SaintAlfonzo.creativeelements.temperature.TempParams;
 import com.SaintAlfonzo.creativeelements.temperature.TempScale;
 import com.SaintAlfonzo.creativeelements.temperature.TempScale.Level;
 import com.SaintAlfonzo.creativeelements.temperature.WorldTemperature;
@@ -37,8 +38,8 @@ import net.minecraftforge.registries.ForgeRegistries;
  * the body's with the player's head (face and hat layer drawn from the loaded skin; Steve's when it is not loaded) and
  * the surroundings' with a globe; a comfortable side then shows the comfortable icon. Nothing when both are
  * comfortable. In the inventory the icons are drawn again over the screen, and hovering them lists the levels; with a
- * Thermometer carried or worn, the exact numbers (in the player's display unit) and acclimation (the body's drift
- * speed).
+ * Thermometer carried or worn, the exact numbers (in the player's display unit), what clothing and heat sources move
+ * the surroundings to, the acclimation shift (CS-59) and the body's drift speed.
  *
  * Art (EX-3, row temperature #26 skipped): interim icons from existing textures, drawn by code: the vanilla HUD
  * effect frame, the level effect's own icon (Cold Sweat's Ice Resistance snowflake or vanilla's Fire Resistance
@@ -127,7 +128,23 @@ public final class TempHud {
 		lines.add(line("creativeelements.temperature.body", TempClientState.bodyLevel(), TempClientState.body, exact, unit));
 		lines.add(line("creativeelements.temperature.world", TempClientState.worldLevel(), TempClientState.world, exact, unit));
 		if (exact) {
-			lines.add(Component.translatable("creativeelements.temperature.acclimation",
+			TempParams p = WorldTemperature.params();
+			// clothing, insulation and the Hearth (row temperature #8): what the body drifts to, when it differs
+			double moved = TempClientState.target - TempClientState.world;
+			if (Math.abs(moved) >= 0.5) {
+				lines.add(Component.translatable("creativeelements.temperature.clothing",
+						TempScale.formatDelta(moved, unit, p)).withStyle(ChatFormatting.GRAY));
+			}
+			// acclimation (CS-59): the level edges moved toward where the player lives
+			double shift = TempClientState.shift;
+			if (Math.abs(shift) >= 0.05) {
+				lines.add(Component.translatable(shift > 0 ? "creativeelements.temperature.acclimation.heat"
+						: "creativeelements.temperature.acclimation.cold", TempScale.formatDelta(shift, unit, p))
+						.withStyle(ChatFormatting.GRAY));
+			} else {
+				lines.add(Component.translatable("creativeelements.temperature.acclimation.none").withStyle(ChatFormatting.GRAY));
+			}
+			lines.add(Component.translatable("creativeelements.temperature.drift",
 					Math.round(TempClientState.factor * 100)).withStyle(ChatFormatting.GRAY));
 			lines.add(Component.translatable("creativeelements.temperature.acclimation.hint").withStyle(ChatFormatting.DARK_GRAY));
 		} else {

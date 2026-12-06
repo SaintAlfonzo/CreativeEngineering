@@ -1,6 +1,19 @@
-# Cold Sweat item settings: pack values only (plan_cold_sweat.md 2.13, row largecontent/mod-additions #77).
+# Cold Sweat item settings: pack values only (plan_cold_sweat.md 2.13, rows largecontent/mod-additions #77, temperature #8, #18).
 # Forge fills in every other key with Cold Sweat's default on the first load.
 # No potions in the Hearth.
+# Fuel audit (temperature #18, CS-62): clay is no cold fuel; furnace-type heat fuels follow their furnace burn time against
+# coal (55); cold fuels follow the snowball (10): a snow layer is one snowball (10), a snow block 9 of them (90, SN-15);
+# Cold Sweat's ice (250) and packed ice (1000) kept, blue ice 2500. Positive Hearth values heat, negative cool.
 
 ["Hearth Extras"]
 	"Allow Potions in Hearth" = false
+
+["Fuel Items"]
+	Boiler = [["#minecraft:planks", 10], ["#minecraft:coals", 55], ["#minecraft:logs_that_burn", 40], ["minecraft:dried_kelp_block", 40], ["minecraft:coal_block", 500], ["minecraft:magma_block", 333], ["minecraft:lava_bucket", 1000], ["minecraft:blaze_rod", 80], ["minecraft:blaze_powder", 40], ["minecraft:fire_charge", 50], ["minecraft:magma_cream", 40], ["immersiveengineering:coal_coke", 110], ["immersiveengineering:coke", 1000], ["create:blaze_cake", 200]]
+	Icebox = [["minecraft:snowball", 10], ["minecraft:snow", 10], ["minecraft:snow_block", 90], ["minecraft:powder_snow_bucket", 100], ["minecraft:ice", 250], ["minecraft:packed_ice", 1000], ["minecraft:blue_ice", 2500], ["immersive_weathering:icicle", 30]]
+	Hearth = [["#minecraft:planks", 10], ["#minecraft:coals", 55], ["#minecraft:logs_that_burn", 40], ["minecraft:dried_kelp_block", 40], ["minecraft:coal_block", 500], ["minecraft:magma_block", 333], ["minecraft:lava_bucket", 1000], ["minecraft:blaze_rod", 80], ["minecraft:blaze_powder", 40], ["minecraft:fire_charge", 50], ["minecraft:magma_cream", 40], ["immersiveengineering:coal_coke", 110], ["immersiveengineering:coke", 1000], ["create:blaze_cake", 200], ["minecraft:snowball", -10], ["minecraft:snow", -10], ["minecraft:snow_block", -90], ["minecraft:powder_snow_bucket", -100], ["minecraft:ice", -250], ["minecraft:packed_ice", -1000], ["minecraft:blue_ice", -2500], ["immersive_weathering:icicle", -30]]
+
+# Insulating armor (temperature #8, CS-61): the pack's clothing table covers leather, goat fur and the other warm and cool
+# sets, so Cold Sweat's own insulation is kept only for its hoglin (heat) and chameleon (adaptive) sets; it adds on top.
+[Insulation]
+	"Insulating Armor" = [["cold_sweat:hoglin_helmet", 0, 10], ["cold_sweat:hoglin_chestplate", 0, 14], ["cold_sweat:hoglin_leggings", 0, 12], ["cold_sweat:hoglin_boots", 0, 10], ["cold_sweat:chameleon_helmet", 10, 0.0085, "adaptive"], ["cold_sweat:chameleon_chestplate", 14, 0.0085, "adaptive"], ["cold_sweat:chameleon_leggings", 12, 0.0085, "adaptive"], ["cold_sweat:chameleon_boots", 10, 0.0085, "adaptive"]]

@@ -42,6 +42,51 @@ public final class EffectRules {
 		return s != 0 && Integer.signum(s) == Integer.signum(from) && Math.abs(s) >= Math.abs(from);
 	}
 
+	/**
+	 * Spicy food (2.13, row temperature #19) cancels every heat penalty except damage: every hot-side feature but the
+	 * heat damage, the burning hearts that show it, and the speed trade-off (a bonus, not a penalty).
+	 */
+	public static boolean canceled(Feature f, boolean spicy) {
+		return spicy && f.from.steps() > 0 && f != Feature.HEAT_DAMAGE && f != Feature.BURNING_HEARTS && f != Feature.SPEED;
+	}
+
+	/** {@link #has}, minus what spicy food cancels. */
+	public static boolean active(Level level, Feature f, boolean spicy) {
+		return has(level, f) && !canceled(f, spicy);
+	}
+
+	public static boolean hungry(Level l, boolean spicy) {
+		return active(l, Feature.HUNGER_COLD, spicy) || active(l, Feature.HUNGER_WARM, spicy);
+	}
+
+	public static boolean miningFatigue(Level l, boolean spicy) {
+		return active(l, Feature.MINING_FATIGUE_COLD, spicy) || active(l, Feature.MINING_FATIGUE_HOT, spicy);
+	}
+
+	public static boolean slowness(Level l, boolean spicy) {
+		return active(l, Feature.SLOWNESS_COLD, spicy) || active(l, Feature.SLOWNESS_HOT, spicy);
+	}
+
+	public static boolean noSprint(Level l, boolean spicy) {
+		return active(l, Feature.NO_SPRINT_COLD, spicy) || active(l, Feature.NO_SPRINT_HOT, spicy);
+	}
+
+	/** Ticks between temperature damage hits: spicy food at burning hits spicyDamageRate times as often (2.13). */
+	public static int damageInterval(Level l, boolean spicy, EffectParams e, TempParams p) {
+		int base = Math.max(20, e.damageInterval);
+		if (spicy && has(l, Feature.HEAT_DAMAGE) && p.spicyDamageRate > 1) return Math.max(20, base / p.spicyDamageRate);
+		return base;
+	}
+
+	/**
+	 * Frost or heat damage is skipped while it would double other damage: heat damage does not stack with fire or lava
+	 * (2.6), except when spicy food brought the burning (2.13: it stacks). Fire Resistance, a full Felsic set (EX-13)
+	 * and Ice Resistance keep it out.
+	 */
+	public static boolean heatDamageBlocked(boolean onFireOrLava, boolean spicy, boolean fireResistant) {
+		return fireResistant || (onFireOrLava && !spicy);
+	}
+
 	public static boolean hungry(Level l) {
 		return has(l, Feature.HUNGER_COLD) || has(l, Feature.HUNGER_WARM);
 	}

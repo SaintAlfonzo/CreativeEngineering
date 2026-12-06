@@ -4,6 +4,7 @@ package com.SaintAlfonzo.creativeelements.temperature.coldsweat;
 import com.SaintAlfonzo.creativeelements.ElementsConfig;
 import com.SaintAlfonzo.creativeelements.temperature.BodyTemperature;
 import com.SaintAlfonzo.creativeelements.temperature.EffectRules;
+import com.SaintAlfonzo.creativeelements.temperature.FoodTemp;
 import com.SaintAlfonzo.creativeelements.temperature.TempClientState;
 import com.SaintAlfonzo.creativeelements.temperature.WorldTemperature;
 
@@ -31,10 +32,13 @@ public final class ColdSweatVisuals {
 		double t;
 		if (player.level.isClientSide) {
 			if (!TempClientState.known) return Double.NaN;
-			t = TempClientState.body;
+			t = TempClientState.body; // the felt value (acclimation and food in)
 		} else {
-			t = BodyTemperature.get(player);
+			t = BodyTemperature.felt(player);
 		}
-		return EffectRules.coldSweatBody(t, WorldTemperature.params());
+		double v = EffectRules.coldSweatBody(t, WorldTemperature.params());
+		// spicy food cancels the heat penalties, view sway and heat blur included (2.13, row temperature #19)
+		if (v > 0 && FoodTemp.spicy(player)) return 0;
+		return v;
 	}
 }
