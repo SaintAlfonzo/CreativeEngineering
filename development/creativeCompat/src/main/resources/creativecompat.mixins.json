@@ -65,7 +65,8 @@
     "CorpseAdditionalContainerMixin",
     "CorpseGuisMixin",
     "CorpseNameMixin",
-    "CorpseTransferMessageMixin"
+    "CorpseTransferMessageMixin",
+    "StrayBareMixin"
   ],
   "client": [
     "GeckoItemHudBatchMixin",
@@ -127,7 +128,8 @@
     "SignTextDistanceMixin",
     "CorpseRendererMixin",
     "CorpseScreenMixin",
-    "CorpseInventoryScreenMixin"
+    "CorpseInventoryScreenMixin",
+    "StrayClothingBareMixin"
   ],
   "server": []
 }

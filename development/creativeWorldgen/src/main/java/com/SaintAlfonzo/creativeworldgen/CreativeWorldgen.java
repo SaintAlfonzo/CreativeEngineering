@@ -93,6 +93,9 @@ public class CreativeWorldgen {
 		// Meta structures: the creativeworldgen:meta structure type and its piece types (worldgen/MetaStructure; the
 		// structures themselves are kubejs meta_structures.json).
 		MetaStructure.register(modEventBus);
+		// Snow drifts: the creativeworldgen:snow_drift feature type (worldgen/drift, plan_cold_sweat.md 6.6); its placed
+		// feature and biome modifier are data.
+		com.SaintAlfonzo.creativeworldgen.worldgen.drift.SnowDrifts.register(modEventBus);
 
 		// Leaf decay ([leaf_decay]): Fast Leaf Decay's air-neighbor trigger, ported in; the range and timing rules are
 		// mixin.LeavesDecayRangeMixin + block.LeafDecayRange.

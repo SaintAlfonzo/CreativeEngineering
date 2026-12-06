@@ -83,6 +83,7 @@
   "creativecommon.wthit.no": "No",
   "block.creativecompat.double_flower_pot": "Flower Pots",
   "entity.creativecompat.ancient_corpse": "Ancient Corpse",
+  "entity.creativecompat.frozen_corpse": "Frozen Corpse",
   "entity.creativecompat.ancient_remains": "Ancient Remains",
   "tooltip.creativecompat.corpse.curio": "Curio: %s",
   "tooltip.creativecompat.corpse.curio_cosmetic": "Curio: %s (cosmetic)",

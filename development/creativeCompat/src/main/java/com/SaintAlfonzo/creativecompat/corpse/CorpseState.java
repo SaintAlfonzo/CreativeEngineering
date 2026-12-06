@@ -12,6 +12,11 @@ public interface CorpseState {
 	byte FLAG_WITHERED = 1;
 	byte FLAG_ANCIENT = 2;
 	byte FLAG_REMAINS = 4;
+	/** Frozen corpses (snow drifts, biomes #21; {@link FrozenCorpses}): the look, saved as {@code Frozen} 1 to 3. */
+	byte FLAG_FROZEN_STRAY = 8;
+	byte FLAG_FROZEN_BITTEN = 16;
+	byte FLAG_FROZEN_FROST = 32;
+	byte FROZEN_MASK = FLAG_FROZEN_STRAY | FLAG_FROZEN_BITTEN | FLAG_FROZEN_FROST;
 
 	byte creativecompat$corpseFlags();
 
@@ -25,11 +30,18 @@ public interface CorpseState {
 		return (creativecompat$corpseFlags() & flag) != 0;
 	}
 
+	/** True for a frozen corpse (any frozen look). */
+	default boolean creativecompat$frozen() {
+		return (creativecompat$corpseFlags() & FROZEN_MASK) != 0;
+	}
+
 	/**
-	 * "Ancient Remains" / "Ancient Corpse" for a corpse with the Remains / Ancient flag, else null. Used for both the
-	 * display name (kill replies, chat) and the plain name (WTHIT and other tooltips; creative-compat-publish #22).
+	 * "Frozen Corpse" / "Ancient Remains" / "Ancient Corpse" for a corpse with a frozen look / the Remains / Ancient flag,
+	 * else null. Used for both the display name (kill replies, chat) and the plain name (WTHIT and other tooltips;
+	 * creative-compat-publish #22).
 	 */
 	default net.minecraft.network.chat.Component creativecompat$ancientName() {
+		if (creativecompat$frozen()) return net.minecraft.network.chat.Component.translatable("entity.creativecompat.frozen_corpse");
 		if (creativecompat$has(FLAG_REMAINS)) return net.minecraft.network.chat.Component.translatable("entity.creativecompat.ancient_remains");
 		if (creativecompat$has(FLAG_ANCIENT)) return net.minecraft.network.chat.Component.translatable("entity.creativecompat.ancient_corpse");
 		return null;

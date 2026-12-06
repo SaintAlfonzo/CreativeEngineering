@@ -73,4 +73,13 @@ ServerEvents.tags('block', e => {
 		item.grass_block, item.humus, item.fluvisol, item.immersive_weathering_silt, item.vertisol,
 		item.cryosol, item.rooted_grass_block,
 	])
+
+	// ── Snow drifts (Creative Worldgen worldgen/drift, plan_cold_sweat.md 6.6, rows biomes #18, #19) ──
+	// Ground a drift may turn into snow layers to reach depth, under columns that see the sky (SD-6): dirts, snow
+	// blocks, powder snow and Immersive Weathering's frozen soils. Stone, sand and ice stay.
+	t.add(e, 'creativeworldgen:snow_drift/ground', [
+		item.t_dirt, b.snow_block, b.powder_snow, b.iw_cryosol, b.iw_permafrost,
+	])
+	// Soil under a drift that becomes cryosol (up to 16 layers of snow) or permafrost (deeper; SD-10, WD-H6).
+	t.add(e, 'creativeworldgen:snow_drift/soil', [item.t_dirt])
 })

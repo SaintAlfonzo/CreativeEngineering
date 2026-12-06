@@ -1,0 +1,9 @@
+{
+  "replace": false,
+  "values": [
+    "#creativeworldgen:snow_drifts/open",
+    "#creativeworldgen:snow_drifts/forest",
+    "#creativeworldgen:snow_drifts/mountain",
+    "#creativeworldgen:snow_drifts/marsh"
+  ]
+}

@@ -612,3 +612,72 @@ and snow block) and the crevasses, plus strays at 26.4's weight 10; no 26.4 icic
 - a) As built.
 - b) 26.4 icicle clusters in Terralith's ice caves too; other shares.
 - Recommended: a.
+
+Raised by snow step S6, snow drifts (`biomes #18` to `#21`, `loot-tables #4`, 2026-12-06) under EX-4: each was built
+with its safe default, which stands until answered. How it works: [creative_worldgen.md](creative_worldgen.md) 4c.
+
+CS-96. **Where the frozen corpse lives.** Built: it is a Corpse mod corpse, like the ancient corpses. Creative
+Worldgen's drift feature builds it from NBT (no compile link to Compat or Loot); Creative Compat's corpse code gives it
+the look, the name "Frozen Corpse", no decay and the rising (`corpse/FrozenCorpses`, `FrozenCorpseRender`); Creative
+Loot's first-open hook rolls its table (`corpse/frozen`). Without the Corpse mod no corpse generates.
+- a) As built.
+- b) An entity of its own (in Frostbitten Backport or Creative Worldgen) with its own loot screen.
+- Recommended: a (the corpse screen, live armor and decay rules already exist).
+
+CS-97. **Mountain depth.** SD-6 lets drifts replace dirts, so ground that turns into snow is the tag
+`creativeworldgen:snow_drift/ground`: dirts, snow blocks, powder snow, cryosol and permafrost. Stone and ice are never
+carved: on bare rock a mountain ball only fills a hollow (up to 1 block) and is shallower than 40 to 64 layers, and the
+spot search prefers enclosed hollows.
+- a) As built.
+- b) Also carve stone (and packed ice) in the mountain and marsh groups, so balls reach their depth anywhere.
+- Recommended: a; look at the depths in CWG-12.
+
+CS-98. **Reading of the shapes.** Built: snowfields and forest patches rise at most 1 block and dig whole blocks for
+the rest (6.6.3: 12 layers = 1 block dug + 4 on top, 24 = 2 dug + 8); balls are flush with the spot's ground, dig
+their depth and keep a remainder under a block on top; mounds are raised 1 or 2 blocks in a dome over the same bowl;
+the rim thins to 1 layer. Rim outline wobbles; snowfields are stretched (0.65 to 1) and get 1 or 2 deep spots up to
+24 layers. No snow wall taller than a block next to its neighbor. Forest chunks roll the patch first, then the ball;
+mountain chunks the ball, then the mound; at most one drift per chunk.
+- a) As built.
+- b) Other profiles (say it in the CWG-12 review).
+- Recommended: a.
+
+CS-99. **Plants and dug columns.** Built: a small plant on an undug column becomes a Snow! Real Magic snowy plant; on a
+column whose ground was dug out it is snowed over (a held plant would float on snow and pop). Tall plants are snowed
+over, both halves.
+- a) As built.
+- b) Keep plants: never dig a column that has a plant.
+- Recommended: a.
+
+CS-100. **Corpse looks and armor.** Built: stray, Frostbitten and Frostbitten with frost a third each (config weights);
+a stray corpse wears boots and a chestplate at 50% each, leather or (1 in 4) iron, 20% to 80% worn; Frostbitten
+corpses wear nothing. The stray's frost: lower half of the leg frost with boots, upper half of the arm frost with a
+chestplate, 0.25 px out from the limb as the Frostbitten's own frost layer. The corpse lies at the bottom of the deepest middle column of balls and mounds
+with at least 16 layers there; spot 1 in 10 (WD-H5).
+- a) As built.
+- b) Other weights or armor (leather only, more pieces).
+- Recommended: a.
+
+CS-101. **Cold equipment table (`loot-tables #4`).** Built: `creativeloot:chests/cold_equipment` (one warm piece: any
+freeze-immune wearable or leather, boots most often; 1 to 3 cold supplies) feeds the frozen corpse only. The row's
+"for most cold biomes" (structure chests in cold biomes) is left for the loot review; the row stays In progress.
+- a) As built; cold-biome chests in the loot review.
+- b) Inject it now into every chest of structures in cold biomes.
+- Recommended: a.
+
+CS-102. **Rising.** Built: the risen stray and Frostbitten get no random gear (no finalizeSpawn: no bow, no ice ball,
+never a baby); the bare stray carries a saved, synced flag added to vanilla's stray by a Compat mixin (gated on the
+Corpse mod). The minute counts from when the corpse is found empty with its loot already rolled, in loaded time. A
+frozen corpse never decays or despawns before that.
+- a) As built.
+- b) Risen mobs with normal spawn gear (strays with bows).
+- Recommended: a.
+
+CS-103. **Tags and limits.** Built: the drift biome groups are biome tag JSONs in the Creative Worldgen jar (Terralith
+entries optional), not KubeJS keys, to avoid a Creative Common dictionary rebuild; the block tags go through
+`global.tags`. Only `#creativeworldgen:type/ruin` structures may overlap (ruined portals, ocean ruins and the rest may
+not, WD-H2). Deep traps for the spawn radius and the corpse are balls and mounds. Passive mobs never start inside a
+trap through Creative Elements' deep snow spawn rule (chunk generation included; cold-adapted animals on top).
+- a) As built.
+- b) Move the biome lists to KubeJS with dictionary keys; let ruined portals overlap too.
+- Recommended: a.

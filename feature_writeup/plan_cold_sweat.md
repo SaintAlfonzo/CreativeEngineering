@@ -649,7 +649,7 @@ Tests SRM-05 (wading speeds) and SRM-11 (storm cap) check the old rules; rewrite
 ### 6.6 Snow drifts
 
 Deep patches of snow layers in snowy biomes, part of Creative Worldgen. Held by the owner on 2026-12-02, unpinned on
-2026-12-05; not built.
+2026-12-05; built 2026-12-06 (S6; how it works: [creative_worldgen.md](creative_worldgen.md) 4c; CS-96 to CS-103).
 
 #### 6.6.1 Shapes by biome
 
@@ -825,3 +825,8 @@ To check at build: Serene Seasons melt on deep drifts, Snow! Real Magic snow gra
   crevasses and icicle clusters; in the pack one icicle item for both icicles, 26.4 palette, base on 2/3 of long thin
   columns, IW/AP recipes from the 26.4 bricks, crystals, thin-ice crevasses and strays in Terralith's ice caves;
   CS-88 to CS-95 opened with their defaults built.
+- 2026-12-06: snow step S6 built in Creative Worldgen, Creative Compat and Creative Loot (`biomes #18` to `#21` at
+  Testing, `loot-tables #4` In Progress): snow drifts by biome group (snowfields, forest patches and shallow balls,
+  mountain balls and mounds, ice marsh balls) with dug ground, cryosol or permafrost support and a debug glass
+  switch; frozen corpses (disrobed stray or Frostbitten) with cold equipment loot that rise once looted; CS-96 to
+  CS-103 opened with their defaults built.

@@ -1,0 +1,111 @@
+// SPDX-License-Identifier: GPL-3.0-only
+package com.SaintAlfonzo.creativeworldgen.worldgen.drift;
+
+import com.SaintAlfonzo.creativeworldgen.worldgen.drift.DriftMath.Kind;
+
+/** Headless checks of {@link DriftMath} (tools/test_snow_drifts.sh). */
+public final class DriftMathTest {
+	static int fails, checks;
+
+	static void eq(String what, long want, long got) {
+		checks++;
+		if (want != got) {
+			fails++;
+			System.out.println("FAIL " + what + ": want " + want + ", got " + got);
+		}
+	}
+
+	static void ok(String what, boolean b) {
+		checks++;
+		if (!b) {
+			fails++;
+			System.out.println("FAIL " + what);
+		}
+	}
+
+	public static void main(String[] args) {
+		int gt = 70 * 8; // ground top of a block at y 69
+
+		// 6.6.3: the snowfield cross-section; layers per column, whole blocks dug, never more than 1 block above ground
+		int[] layers = {1, 2, 4, 4, 8, 8, 8, 12, 12, 16, 16, 16, 24, 24};
+		int[] dug = {0, 0, 0, 0, 0, 0, 0, 1, 1, 1, 1, 1, 2, 2};
+		for (int i = 0; i < layers.length; i++) {
+			int[] c = DriftMath.column(Kind.FLAT, gt, 0, 0, layers[i], 4);
+			eq("flat " + layers[i] + " dug blocks", dug[i], (gt - c[0]) / 8);
+			eq("flat " + layers[i] + " pile", layers[i], c[1] - c[0]);
+			ok("flat " + layers[i] + " rises at most a block", c[1] - gt <= 8 && c[1] > gt);
+			eq("flat " + layers[i] + " floor on a block edge", 0, Math.floorMod(c[0], 8));
+		}
+		// dig limited by the ground that may turn into snow: the pile is shallower, still at most a block above ground
+		int[] c = DriftMath.column(Kind.FLAT, gt, 0, 0, 24, 1);
+		eq("flat 24 with 1 diggable: pile", 16, c[1] - c[0]);
+		c = DriftMath.column(Kind.FLAT, gt, 0, 0, 24, 0);
+		eq("flat 24 under trees (no dig): pile", 8, c[1] - c[0]);
+
+		// traps: flush with the spot, depth dug out, a remainder under a block on top
+		c = DriftMath.column(Kind.TRAP, gt, gt, 8, 40, 8);
+		eq("trap 40 flush: surface", gt, c[1]);
+		eq("trap 40 flush: pile", 40, c[1] - c[0]);
+		c = DriftMath.column(Kind.TRAP, gt, gt, 8, 45, 8);
+		eq("trap 45: rise", 5, c[1] - gt);
+		eq("trap 45: pile", 45, c[1] - c[0]);
+		c = DriftMath.column(Kind.TRAP, gt, gt, 8, 1, 8);
+		eq("trap rim 1: on the ground", gt, c[0]);
+		eq("trap rim 1: pile", 1, c[1] - c[0]);
+		c = DriftMath.column(Kind.TRAP, gt - 8, gt, 8, 40, 8);
+		eq("trap in a hollow: surface at the level", gt, c[1]);
+		eq("trap in a hollow: pile", 40, c[1] - c[0]);
+		c = DriftMath.column(Kind.TRAP, gt, gt, 8, 40, 2);
+		eq("trap 40, 2 diggable: pile", 23, c[1] - c[0]);
+		ok("trap 40, 2 diggable: below a block above ground", c[1] - gt < 8);
+		c = DriftMath.column(Kind.TRAP, gt, gt + 16, 16, 48, 8);
+		eq("mound 2 blocks: surface", gt + 16, c[1]);
+		eq("mound 2 blocks: pile", 48, c[1] - c[0]);
+		c = DriftMath.column(Kind.TRAP, gt, gt, 8, 0, 8);
+		eq("no layers: nothing", 0, c[1] - c[0]);
+
+		// wall cap: a column 5 blocks above its neighbors comes down to one block above the lowest
+		int w = 3;
+		int[] s = {gt, gt, gt, gt, gt + 40, gt, gt, gt, gt};
+		boolean[] in = {false, false, false, false, true, false, false, false, false};
+		DriftMath.smooth(s, in, w, 4);
+		eq("smooth center", gt + 8, s[4]);
+		// a 5x5 grid: a 3x3 block 30 layers above the ground around it steps down a block at a time
+		int[] g = new int[25];
+		boolean[] gin = new boolean[25];
+		for (int i = 0; i < 25; i++) {
+			int x = i % 5, z = i / 5;
+			boolean mid = x > 0 && x < 4 && z > 0 && z < 4;
+			g[i] = mid ? gt + 30 : gt;
+			gin[i] = mid;
+		}
+		DriftMath.smooth(g, gin, 5, 8);
+		for (int i = 1; i < 5; i++) ok("smooth step " + i, Math.abs(g[10 + i] - g[10 + i - 1]) <= 8);
+		eq("smooth middle", gt + 16, g[12]);
+
+		// cryosol up to 16 layers, permafrost over 16 (WD-H6)
+		ok("16 layers: cryosol", !DriftMath.permafrost(16));
+		ok("17 layers: permafrost", DriftMath.permafrost(17));
+
+		// profiles
+		eq("bowl center", 1000, Math.round(DriftMath.bowl(0) * 1000));
+		eq("flat falloff inside half", 1000, Math.round(DriftMath.flatFalloff(0.4) * 1000));
+		eq("rim: nothing outside", 0, DriftMath.layers(40, DriftMath.bowl(1.0)));
+		eq("rim: at least one layer inside", 1, DriftMath.layers(40, DriftMath.bowl(0.9999)));
+		double prev = 2;
+		for (double d = 0; d < 1; d += 0.05) {
+			double f = DriftMath.flatFalloff(d);
+			ok("flat falloff falls at " + d, f <= prev + 1e-9);
+			prev = f;
+		}
+		// wobble keeps the rim within 20% of the radius
+		for (double a = 0; a < Math.PI * 2; a += 0.3) {
+			double dn = DriftMath.dn(Math.cos(a) * 10, Math.sin(a) * 10, 10, 1, 0, 1.3, 4.1);
+			ok("wobble at " + a, dn > 1 / 1.21 && dn < 1 / 0.79);
+		}
+		eq("center dn", 0, Math.round(DriftMath.dn(0, 0, 10, 0.7, 1, 0, 0) * 1000));
+
+		System.out.println("DriftMathTest: " + (checks - fails) + "/" + checks + " passed");
+		if (fails > 0) System.exit(1);
+	}
+}

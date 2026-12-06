@@ -1,0 +1,15 @@
+{
+ "__comment": "Frozen corpse at the bottom of a snow drift trap (biomes #21): the cold equipment table, rolled on first open (Creative Loot corpse/CorpseHooks).",
+ "type": "minecraft:chest",
+ "pools": [
+  {
+   "rolls": 1,
+   "entries": [
+    {
+     "type": "minecraft:loot_table",
+     "name": "creativeloot:chests/cold_equipment"
+    }
+   ]
+  }
+ ]
+}
