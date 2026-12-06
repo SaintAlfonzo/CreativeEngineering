@@ -1,0 +1,30 @@
+{
+  "variants": {
+    "facing=down": {
+      "model": "frostbittenbackport:block/ice_crystal",
+      "x": 180
+    },
+    "facing=east": {
+      "model": "frostbittenbackport:block/ice_crystal",
+      "x": 90,
+      "y": 90
+    },
+    "facing=north": {
+      "model": "frostbittenbackport:block/ice_crystal",
+      "x": 90
+    },
+    "facing=south": {
+      "model": "frostbittenbackport:block/ice_crystal",
+      "x": 90,
+      "y": 180
+    },
+    "facing=up": {
+      "model": "frostbittenbackport:block/ice_crystal"
+    },
+    "facing=west": {
+      "model": "frostbittenbackport:block/ice_crystal",
+      "x": 90,
+      "y": 270
+    }
+  }
+}

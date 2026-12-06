@@ -1,0 +1,8 @@
+{
+  "parent": "frostbittenbackport:block/template_icicle_base",
+  "textures": {
+    "cross": "frostbittenbackport:block/icicle_middle",
+    "side": "frostbittenbackport:block/icicle_side",
+    "top": "frostbittenbackport:block/icicle_top"
+  }
+}

@@ -1,0 +1,9 @@
+{
+  "type": "forge:add_features",
+  "biomes": "terralith:cave/ice_caves",
+  "features": [
+    "creativeworldgen:ice_caves/ice_crystals",
+    "creativeworldgen:ice_caves/crevasse"
+  ],
+  "step": "underground_decoration"
+}

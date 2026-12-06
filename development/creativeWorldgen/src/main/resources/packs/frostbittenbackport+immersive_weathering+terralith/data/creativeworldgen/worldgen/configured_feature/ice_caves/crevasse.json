@@ -1,0 +1,89 @@
+{
+  "__comment": "26.4's ice crevasse (frostbittenbackport:crevasse, same numbers) in Terralith's ice caves with Immersive Weathering's thin ice as the lid (FB-2, FB-3). Thin ice holds water and would leak into air below it, so each column is filled to just under its lid (fill_to_surface). Thick spots (FB-4): edge columns of crevasses of 30+ columns, 40% of them, get 1 or 2 more thin ice layers under the lid, already cracked twice: water under the lid resets fall distance, so a fall through the lid can never crack the next layer (Immersive Weathering 1.2.10 cracks thin ice on a fall only past 0.5 blocks); standing on a layer still cracks it (1 in 15 a tick).",
+  "type": "frostbittenbackport:crevasse",
+  "config": {
+    "acceptable_barrier": {
+      "type": "minecraft:solid"
+    },
+    "carvable_blocks": {
+      "type": "minecraft:any_of",
+      "predicates": [
+        {
+          "type": "minecraft:matching_block_tag",
+          "tag": "frostbittenbackport:ice_crevasse_replaceables"
+        },
+        {
+          "type": "minecraft:matching_blocks",
+          "blocks": [
+            "minecraft:ice",
+            "minecraft:blue_ice",
+            "minecraft:snow_block"
+          ]
+        }
+      ]
+    },
+    "carve_depth": {
+      "type": "minecraft:uniform",
+      "value": {
+        "min_inclusive": 6,
+        "max_inclusive": 10
+      }
+    },
+    "column_surface_search_range": 8,
+    "cursor_surface_search_range": 8,
+    "fill_block": {
+      "type": "minecraft:simple_state_provider",
+      "state": {
+        "Name": "minecraft:water",
+        "Properties": {
+          "level": "0"
+        }
+      }
+    },
+    "fill_depth": {
+      "type": "minecraft:uniform",
+      "value": {
+        "min_inclusive": 4,
+        "max_inclusive": 6
+      }
+    },
+    "max_length": 16,
+    "max_width": 4,
+    "min_footprint": 10,
+    "surface_block": {
+      "type": "minecraft:simple_state_provider",
+      "state": {
+        "Name": "immersive_weathering:thin_ice",
+        "Properties": {
+          "cracked": "0",
+          "can_expand": "false"
+        }
+      }
+    },
+    "tapering": 0.6,
+    "turn_factor": 0.05,
+    "twistiness": 4.0,
+    "fill_to_surface": true,
+    "thick_spots": {
+      "min_footprint": 30,
+      "chance": 0.4,
+      "layers": {
+        "type": "minecraft:uniform",
+        "value": {
+          "min_inclusive": 1,
+          "max_inclusive": 2
+        }
+      },
+      "lower_block": {
+        "type": "minecraft:simple_state_provider",
+        "state": {
+          "Name": "immersive_weathering:thin_ice",
+          "Properties": {
+            "cracked": "2",
+            "can_expand": "false"
+          }
+        }
+      }
+    }
+  }
+}

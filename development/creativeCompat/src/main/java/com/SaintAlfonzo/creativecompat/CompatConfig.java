@@ -33,6 +33,7 @@ public final class CompatConfig {
 	public static final ImmersivePortals IMMERSIVE_PORTALS;
 	public static final PortalGun PORTAL_GUN;
 	public static final Corpses CORPSES;
+	public static final Icicles ICICLES;
 	public static final Mixins MIXINS;
 
 	static {
@@ -59,12 +60,37 @@ public final class CompatConfig {
 		PORTAL_GUN = new PortalGun(builder);
 		// Corpse mod decay (feature_writeup/plan_corpses.md 3.1, rulings 1 to 4, 18 to 20, 23)
 		CORPSES = new Corpses(builder);
+		// one icicle item for both icicles (plan_cold_sweat.md 2.8, FB-5)
+		ICICLES = new Icicles(builder);
 		// enable keys of the vanilla-changing mixins (compat/MixinSwitches; publish_readiness.md PR-CP-04)
 		MIXINS = new Mixins(builder);
 		SPEC = builder.build();
 	}
 
 	private CompatConfig() {}
+
+	/**
+	 * Immersive Weathering's and Frostbitten Backport's icicles from one item (FB-5, row {@code temperature #31}):
+	 * {@code mixin.IwIciclePlaceMixin} and the WTHIT names in {@code compat.WthitIcicles}.
+	 */
+	public static final class Icicles {
+		public final ForgeConfigSpec.DoubleValue sharedItemThinChance;
+		public final ForgeConfigSpec.BooleanValue wthitNames;
+
+		private Icicles(ForgeConfigSpec.Builder b) {
+			b.comment(
+					"Immersive Weathering's icicle item places Immersive Weathering's thick icicle or Minecraft 26.4's thin",
+					"one (Frostbitten Backport). A segment added to a column keeps that column's type."
+			).push("icicles");
+			sharedItemThinChance = b.comment("Chance a new icicle column is the thin (26.4) type. 0: always thick (Immersive Weathering's).")
+					.defineInRange("sharedItemThinChance", 0.5, 0.0, 1.0);
+			wthitNames = b.comment(
+					"WTHIT: an icicle column of 1 or 2 is named 'Icicle'; from 3 on 'Thin Icicle' (26.4) or 'Thick Icicle'",
+					"(Immersive Weathering)."
+			).define("wthitNames", true);
+			b.pop(); // icicles
+		}
+	}
 
 	/** Biome-tinted moss block and moss carpet ({@code block.MossTint}). Client side only. */
 	public static final class Moss {

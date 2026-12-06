@@ -33,3 +33,17 @@ Written 2026-12-06 at part A. Row status lives in `todo.csv`; this note keeps se
 - Creative Elements reads `[temperature.mobs] frostbittenId` and its mob table row `frostbittenbackport:frostbitten`
   (`tools/gen_mob_temperature.py`, generic, cold).
 - Two "Freezing" effects exist (this mod's and Elements' temperature level): CS-85.
+
+**Part B (2026-12-06, `temperature #31`, `#32`)**
+- Assets: a one-off copy script (not kept) from the rc1 jar: textures byte for byte, models with the namespace moved,
+  `shade_direction_override` -> `"shade": false`, `render_type` added (cutout: icicles, crystal; translucent: brittle
+  ice). Item models come from 26.4's `items/*.json`. Sounds: 26.4's `block.{brittle_ice,ice_crystal,icicle,packed_ice}.*`.
+- The pack's icicle pieces live in three jars: Frostbitten Backport (the thin block), Creative Compat
+  (`IwIciclePlaceMixin` on `BlockItem#place` m_40576_ for Immersive Weathering's item, `WthitIcicles`, `[icicles]`),
+  Creative Worldgen packs (`frostbittenbackport+immersive_weathering[+terralith]`). The override halving Immersive
+  Weathering's `icicles` placed feature is in `kubejs/data/immersive_weathering/`: Creative Worldgen's packs are added
+  at `Pack.Position.BOTTOM`, below mod data, so they cannot override another mod's data JSON.
+- Immersive Weathering thin ice reports a water source as its fluid: over air it leaks, and water under it resets fall
+  distance (its fall crack needs more than 0.5 blocks). Hence `fill_to_surface` and pre-cracked lower layers (CS-92).
+- `IcicleBlock` keeps the base in `onPlace` / `onRemove` (server only, walks to the column's first segment); worldgen
+  sets it directly. Thick (Immersive Weathering) icicles have no base state (CS-88).

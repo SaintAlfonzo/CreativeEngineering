@@ -1,0 +1,12 @@
+{
+  "replace": false,
+  "values": [
+    "frostbittenbackport:packed_ice_bricks",
+    "frostbittenbackport:packed_ice_brick_slab",
+    "frostbittenbackport:packed_ice_brick_stairs",
+    "frostbittenbackport:packed_ice_brick_wall",
+    "frostbittenbackport:chiseled_packed_ice",
+    "frostbittenbackport:ice_crystal",
+    "frostbittenbackport:brittle_ice"
+  ]
+}

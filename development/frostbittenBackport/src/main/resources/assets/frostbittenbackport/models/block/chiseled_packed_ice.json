@@ -1,0 +1,6 @@
+{
+  "parent": "minecraft:block/cube_all",
+  "textures": {
+    "all": "frostbittenbackport:block/chiseled_packed_ice"
+  }
+}

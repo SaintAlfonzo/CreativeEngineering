@@ -19,5 +19,21 @@
   "subtitles.entity.drowned.converted_to_zombie": "Drowned converts to Zombie",
   "subtitles.entity.ice_ball.throw": "Ice Ball is thrown",
   "subtitles.entity.ice_ball.break": "Ice Ball hits",
-  "subtitles.event.mob_effect.freezing": "Starting to freeze"
+  "subtitles.event.mob_effect.freezing": "Starting to freeze",
+  "block.frostbittenbackport.snow_bricks": "Snow Bricks",
+  "block.frostbittenbackport.snow_brick_slab": "Snow Brick Slab",
+  "block.frostbittenbackport.snow_brick_stairs": "Snow Brick Stairs",
+  "block.frostbittenbackport.snow_brick_wall": "Snow Brick Wall",
+  "block.frostbittenbackport.packed_ice_bricks": "Packed Ice Bricks",
+  "block.frostbittenbackport.packed_ice_brick_slab": "Packed Ice Brick Slab",
+  "block.frostbittenbackport.packed_ice_brick_stairs": "Packed Ice Brick Stairs",
+  "block.frostbittenbackport.packed_ice_brick_wall": "Packed Ice Brick Wall",
+  "block.frostbittenbackport.chiseled_packed_ice": "Chiseled Packed Ice",
+  "block.frostbittenbackport.ice_crystal": "Ice Crystal",
+  "block.frostbittenbackport.icicle": "Icicle",
+  "block.frostbittenbackport.brittle_ice": "Brittle Ice",
+  "biome.frostbittenbackport.ice_caves": "Ice Caves",
+  "subtitles.block.brittle_ice.crack": "Brittle Ice cracks",
+  "subtitles.block.ice_crystal.ambient": "Ice Crystal chimes",
+  "subtitles.block.icicle.land": "Icicle crashes down"
 }

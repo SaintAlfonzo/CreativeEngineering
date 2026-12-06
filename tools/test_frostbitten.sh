@@ -1,8 +1,9 @@
 #!/usr/bin/env bash
 # SPDX-License-Identifier: GPL-3.0-only
-# Offline checks of Frostbitten Backport's pure rules (plan_cold_sweat.md 2.8; rows temperature #20, #29, #30):
+# Offline checks of Frostbitten Backport's pure rules (plan_cold_sweat.md 2.8; rows temperature #20, #29 to #32):
 # FrostbittenRulesTest runs FrostbittenRules (ice ball damage, throw timing and range, the powder snow conversion
-# timer, the Freezing effect's frozen ticks) with Minecraft 26.4-rc-1's numbers. Needs
+# timer, the Freezing effect's frozen ticks; part B: icicle base share, WTHIT stages, segments, clusters, crevasse thick
+# spots) with Minecraft 26.4-rc-1's numbers. Needs
 # development/frostbittenBackport/build/classes (./gradlew :frostbittenBackport:compileJava --offline first).
 # No game, no Minecraft classes.
 set -euo pipefail

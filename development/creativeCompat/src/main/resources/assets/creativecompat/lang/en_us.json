@@ -87,5 +87,8 @@
   "tooltip.creativecompat.corpse.curio": "Curio: %s",
   "tooltip.creativecompat.corpse.curio_cosmetic": "Curio: %s (cosmetic)",
   "tooltip.creativecompat.corpse.cosmetic": "Cosmetic armor",
-  "tooltip.creativecompat.pottable": "Pottable"
+  "tooltip.creativecompat.pottable": "Pottable",
+  "creativecompat.wthit.icicle": "Icicle",
+  "creativecompat.wthit.icicle.thin": "Thin Icicle",
+  "creativecompat.wthit.icicle.thick": "Thick Icicle"
 }

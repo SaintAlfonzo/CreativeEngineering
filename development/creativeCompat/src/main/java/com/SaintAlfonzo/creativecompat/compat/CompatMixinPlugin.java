@@ -239,6 +239,8 @@ public class CompatMixinPlugin extends GatedMixinPlugin {
 			Map.entry("CreateBreakerMonsterBoxMixin", List.of("create", "quark")),
 			// Immersive Weathering's azalea flowers place Twigs' azalea flowers block (item_merges.md 2.21)
 			Map.entry("IwAzaleaFlowersPlaceMixin", List.of("immersive_weathering", "twigs")),
+			// Immersive Weathering's icicle item places Frostbitten Backport's 26.4 icicle too (FB-5, temperature #31)
+			Map.entry("IwIciclePlaceMixin", List.of("immersive_weathering", "frostbittenbackport")),
 			// Transfer Items returns curios to their recorded slots (corpse/CorpseCurios, plan_corpses.md 3.6 item 4)
 			Map.entry("CorpseTransferMessageMixin", List.of("corpse", "curios")),
 			// GeckoLib item in the hotbar flushing ImmediatelyFast's HUD item batch (plan_portal_gun.md 2)

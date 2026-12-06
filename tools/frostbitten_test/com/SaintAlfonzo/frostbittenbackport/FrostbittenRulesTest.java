@@ -72,6 +72,33 @@ public final class FrostbittenRulesTest {
 
 		check(FrostbittenRules.POTION_TICKS == 900 && FrostbittenRules.LONG_POTION_TICKS == 1800, "potions 45 s and 90 s");
 		check(FrostbittenRules.ICICLE_DURABILITY == 4, "icicle has 4 uses");
+
+		// Part B (FBB-H02): icicle base share, WTHIT stages, segment kinds, clusters, crevasse thick spots
+		int shown = 0, n = 30000;
+		for (int k = 0; k < n; k++) if (FrostbittenRules.baseShown(4, 4, 0.6667, k * 7919L + 13)) shown++;
+		check(Math.abs(shown / (double) n - 0.6667) < 0.02, "base on about 2/3 of length 4 columns (" + shown + ")");
+		check(!FrostbittenRules.baseShown(3, 4, 1.0, 5L), "no base below length 4");
+		check(FrostbittenRules.baseShown(1, 1, 1.0, 5L), "26.4 settings: every column");
+		check(!FrostbittenRules.baseShown(9, 4, 0.0, 5L), "share 0: never");
+		check(FrostbittenRules.baseShown(4, 4, 0.5, 42L) == FrostbittenRules.baseShown(7, 4, 0.5, 42L), "a column keeps its answer as it grows");
+		check(FrostbittenRules.icicleStageName(1, true).equals("icicle") && FrostbittenRules.icicleStageName(2, false).equals("icicle"),
+				"stage 1-2: icicle");
+		check(FrostbittenRules.icicleStageName(3, true).equals("thin") && FrostbittenRules.icicleStageName(5, false).equals("thick"),
+				"stage 3+: thin or thick");
+		check(FrostbittenRules.segmentFromTip(0, 1) == 0, "length 1: tip");
+		check(FrostbittenRules.segmentFromTip(1, 2) == 1, "length 2: frustum over the tip");
+		check(FrostbittenRules.segmentFromTip(2, 3) == 3, "length 3: base at the support");
+		check(FrostbittenRules.segmentFromTip(2, 5) == 2 && FrostbittenRules.segmentFromTip(4, 5) == 3, "length 5: middles, then base");
+		check(FrostbittenRules.clusterLength(5, 0, 6, 0, 10) == 5, "cluster center: full height");
+		check(FrostbittenRules.clusterLength(5, 6, 6, -1, 10) == 1, "cluster rim: at least 1");
+		check(FrostbittenRules.clusterLength(5, 0, 6, 1, 3) == 3, "never longer than the room");
+		check(Math.abs(FrostbittenRules.clusterChance(0.5, 0, 6, 3, 0.1) - 0.5) < 1e-9, "inside: full density");
+		check(Math.abs(FrostbittenRules.clusterChance(0.5, 6, 6, 3, 0.1) - 0.05) < 1e-9, "rim: 0.1 x density");
+		check(FrostbittenRules.thickSpotLayers(true, 40, 30, 0.4, 0.1, 2) == 2, "large crevasse edge: thick");
+		check(FrostbittenRules.thickSpotLayers(false, 40, 30, 0.4, 0.1, 2) == 0, "inner column: single lid");
+		check(FrostbittenRules.thickSpotLayers(true, 20, 30, 0.4, 0.1, 2) == 0, "small crevasse: single lid");
+		check(FrostbittenRules.thickSpotLayers(true, 40, 30, 0.4, 0.5, 2) == 0, "roll over the chance: single lid");
+		check(FrostbittenRules.ICICLE_MAX_GROWTH == 4 && FrostbittenRules.BRITTLE_ICE_DELAY == 24, "26.4 growth cap 4, brittle ice 24 ticks");
 		System.out.println(fails == 0 ? "ALL " + checks + " OK" : fails + " FAILED of " + checks);
 		System.exit(fails == 0 ? 0 : 1);
 	}

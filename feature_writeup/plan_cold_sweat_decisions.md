@@ -534,3 +534,81 @@ effect cannot replace without a mixin.
 - a) As built.
 - b) Hide the swirls for Freezing (a mixin on the effect particle color).
 - Recommended: a.
+
+Raised by the 26.4 backports part B (`temperature #31`, `#32`, 2026-12-06) under EX-4.
+
+CS-88. **Thick icicle base.** FB-6 and FB-7 give both icicles the attached base at length 4 and up (2/3 of thin, 1/3
+of thick columns). Built for the thin (26.4) icicle only: Immersive Weathering's icicle block has no `attached` state,
+and adding one means a mixin into pointed dripstone's state definition (Immersive Weathering's icicle subclasses it)
+plus a pack blockstate with the base model; no thick column shows a base yet. The thick base model needs no new
+texture (26.4's `icicle_top` and `icicle_side` over the thick segment).
+- a) Leave thick icicles without a base (built).
+- b) Add the state by mixin and the pack blockstate, with the 1/3 share.
+- Recommended: b, as its own row with an in-game check of Immersive Weathering's growth and falling.
+
+CS-89. **Sharp icicle look.** Part A's Sharp Icicle uses 26.4's `item/icicle.png` unchanged. The pack's icicle item is
+Immersive Weathering's in the 26.4 palette (FB-8), a different shape in the same colors, so the two look alike in a
+hotbar. Frostbitten Backport alone also has its own 26.4 icicle item with the very same texture as the Sharp Icicle.
+- a) Keep both as they are (built); the names differ ("Sharp Icicle", "Icicle").
+- b) Merge the Sharp Icicle into the icicle (26.4's Frostbite holds the plain icicle), giving the icicle item the knife
+  damage.
+- c) A distinct Sharp Icicle texture (art need).
+- Recommended: a until the owner looks at both in game.
+
+CS-90. **One icicle item, two icicles (FB-5).** Built: Immersive Weathering's icicle item places its own (thick) icicle
+or the 26.4 (thin) one; a segment added to a column keeps that column's type (neither hangs from the other), a new
+column is thin with `creativecompat-common.toml [icicles] sharedItemThinChance` 0.5. The server decides, so a thin
+placement shows thick on the placing client for one tick. The 26.4 icicle item is merged into Immersive Weathering's
+(hidden, drops and stacks swap). *Reading* of "breaking a stage 1 will cycle the types randomly": the type of a column is
+fixed while it stands; picked up and placed again, it is drawn again. Immersive Weathering's own growth from snow keeps
+making thick icicles; thin ones grow under packed ice (26.4).
+- a) As built.
+- b) Other chance; or breaking a length 1 icicle swaps the block type in place.
+- Recommended: a.
+
+CS-91. **Which columns get the base.** Built: the share is picked by a hash of the column's first segment (FB-7 "random
+amount"), so a column keeps its answer while it grows and regrows the same way. The 26.4 rule (every column, at any
+length) is `frostbittenbackport-common.toml [icicles] baseMinLength = 1`, `baseShare = 1.0`; the pack values are the
+defaults (4, 0.6667).
+- a) As built.
+- b) A true random draw each time a column reaches length 4 (needs a stored flag per column).
+- Recommended: a.
+
+CS-92. **Crevasse lids in the pack (FB-3, FB-4).** Checked in Immersive Weathering 1.2.10: thin ice always holds water
+(its fluid is a water source) and only cracks from a fall of more than 0.5 blocks or, standing on it, 1 in 15 a tick;
+water resets fall distance. So 26.4's air gap under the lid cannot be kept (the lid would leak water into it) and a
+fall through the lid onto the next layer can never crack it. Built: each crevasse column is water up to its lid; edge
+columns of crevasses of 30 or more columns get 1 or 2 more layers under the lid 40% of the time, already cracked twice
+(FB-4's fallback), so breaking through takes about 2 more cracks per layer.
+- a) As built.
+- b) Other numbers (size, share, layers, crack stage).
+- Recommended: a; tune after the scratch run.
+
+CS-93. **The 26.4 ice caves biome.** Built as data only (`frostbittenbackport:ice_caves`): 26.4's spawns (Frostbitten for
+Frostbite), colors, carvers, 26.4's ice crystals, snow patches, icicle clusters and crevasses with brittle ice. Not
+generated anywhere: 1.19.2 places a new cave biome only through a biome source mod, and the pack disables it anyway.
+Not ported: 26.4's ice cave ore variants and its ice band surface rule (vanilla ores stand in), large icicles
+(packed ice spikes) and the new cave music (no music). 26.4 also gave packed ice itself new sounds; only the new packed
+ice blocks use them.
+- a) As built.
+- b) Port the large icicles and surface bands for Terralith's ice caves too.
+- Recommended: a.
+
+CS-94. **Overlapping recipes.** 26.4's snow bricks and packed ice bricks use the same 4-block square as Immersive
+Weathering's snow bricks and Architects Palette's polished packed ice. Built: those two crafting recipes are removed;
+the Immersive Weathering snow brick set comes from 26.4 snow bricks in the stonecutter (slabs and vertical slabs 2),
+the Architects Palette polished packed ice set, pillar and chiseled packed ice from 26.4 packed ice bricks (Architects
+Palette's own packed ice stonecutting stays). Their other crafting recipes stay. Frostbitten Backport's recipes come
+from KubeJS scripts in its jar (as in part A), so the mod alone without KubeJS has none.
+- a) As built.
+- b) Keep the old square recipes and give the 26.4 bricks another one.
+- Recommended: a.
+
+CS-95. **Icicles in worldgen (FB-5).** Built: in Immersive Weathering's icy biomes half of its icicle clusters become
+26.4 icicle clusters (its placement with a 1 in 2 filter each, the 26.4 one simplified: 26.4 lengths 3 to 5 at the
+center), so a cluster's type is random. Terralith's ice caves get 26.4's ice crystals (on packed ice, ice, blue ice
+and snow block) and the crevasses, plus strays at 26.4's weight 10; no 26.4 icicle clusters or snow patches there
+(EX-14), Terralith keeps its own.
+- a) As built.
+- b) 26.4 icicle clusters in Terralith's ice caves too; other shares.
+- Recommended: a.

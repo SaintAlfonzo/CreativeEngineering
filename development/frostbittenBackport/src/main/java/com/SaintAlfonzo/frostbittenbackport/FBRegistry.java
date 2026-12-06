@@ -29,7 +29,8 @@ import net.minecraftforge.registries.DeferredRegister;
 import net.minecraftforge.registries.ForgeRegistries;
 import net.minecraftforge.registries.RegistryObject;
 
-/** Everything Frostbitten Backport registers. Ids follow 26.4 with Frostbite renamed Frostbitten. */
+/** Everything Frostbitten Backport registers (blocks: {@link com.SaintAlfonzo.frostbittenbackport.block.FBBlocks}, features:
+ * {@link com.SaintAlfonzo.frostbittenbackport.worldgen.FBFeatures}). Ids follow 26.4 with Frostbite renamed Frostbitten. */
 public final class FBRegistry {
 	private FBRegistry() {}
 
@@ -89,12 +90,40 @@ public final class FBRegistry {
 	public static final RegistryObject<SoundEvent> ICE_BALL_BREAK = sound("entity.ice_ball.break");
 	public static final RegistryObject<SoundEvent> FREEZING_APPLIED = sound("event.mob_effect.freezing");
 
+	// 26.4 block sound sets (part B, temperature #31, #32)
+	public static final RegistryObject<SoundEvent> BRITTLE_ICE_BREAK = sound("block.brittle_ice.break");
+	public static final RegistryObject<SoundEvent> BRITTLE_ICE_STEP = sound("block.brittle_ice.step");
+	public static final RegistryObject<SoundEvent> BRITTLE_ICE_PLACE = sound("block.brittle_ice.place");
+	public static final RegistryObject<SoundEvent> BRITTLE_ICE_HIT = sound("block.brittle_ice.hit");
+	public static final RegistryObject<SoundEvent> BRITTLE_ICE_FALL = sound("block.brittle_ice.fall");
+	public static final RegistryObject<SoundEvent> BRITTLE_ICE_CRACK = sound("block.brittle_ice.crack");
+	public static final RegistryObject<SoundEvent> ICE_CRYSTAL_BREAK = sound("block.ice_crystal.break");
+	public static final RegistryObject<SoundEvent> ICE_CRYSTAL_STEP = sound("block.ice_crystal.step");
+	public static final RegistryObject<SoundEvent> ICE_CRYSTAL_PLACE = sound("block.ice_crystal.place");
+	public static final RegistryObject<SoundEvent> ICE_CRYSTAL_HIT = sound("block.ice_crystal.hit");
+	public static final RegistryObject<SoundEvent> ICE_CRYSTAL_FALL = sound("block.ice_crystal.fall");
+	public static final RegistryObject<SoundEvent> ICE_CRYSTAL_AMBIENT = sound("block.ice_crystal.ambient");
+	public static final RegistryObject<SoundEvent> ICICLE_BREAK = sound("block.icicle.break");
+	public static final RegistryObject<SoundEvent> ICICLE_STEP = sound("block.icicle.step");
+	public static final RegistryObject<SoundEvent> ICICLE_PLACE = sound("block.icicle.place");
+	public static final RegistryObject<SoundEvent> ICICLE_HIT = sound("block.icicle.hit");
+	public static final RegistryObject<SoundEvent> ICICLE_FALL = sound("block.icicle.fall");
+	public static final RegistryObject<SoundEvent> ICICLE_LAND = sound("block.icicle.land");
+	public static final RegistryObject<SoundEvent> PACKED_ICE_BREAK = sound("block.packed_ice.break");
+	public static final RegistryObject<SoundEvent> PACKED_ICE_STEP = sound("block.packed_ice.step");
+	public static final RegistryObject<SoundEvent> PACKED_ICE_PLACE = sound("block.packed_ice.place");
+	public static final RegistryObject<SoundEvent> PACKED_ICE_HIT = sound("block.packed_ice.hit");
+	public static final RegistryObject<SoundEvent> PACKED_ICE_FALL = sound("block.packed_ice.fall");
+
 	private static RegistryObject<SoundEvent> sound(String name) {
 		return SOUNDS.register(name, () -> new SoundEvent(new ResourceLocation(ID, name)));
 	}
 
 	static void register(IEventBus bus) {
 		ENTITY_TYPES.register(bus);
+		com.SaintAlfonzo.frostbittenbackport.block.FBBlocks.BLOCKS.register(bus);
+		com.SaintAlfonzo.frostbittenbackport.block.FBBlocks.init();
+		com.SaintAlfonzo.frostbittenbackport.worldgen.FBFeatures.FEATURES.register(bus);
 		ITEMS.register(bus);
 		EFFECTS.register(bus);
 		POTIONS.register(bus);

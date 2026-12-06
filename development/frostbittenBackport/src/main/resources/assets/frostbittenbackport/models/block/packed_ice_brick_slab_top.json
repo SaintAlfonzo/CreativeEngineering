@@ -1,0 +1,8 @@
+{
+  "parent": "minecraft:block/slab_top",
+  "textures": {
+    "bottom": "frostbittenbackport:block/packed_ice_bricks",
+    "side": "frostbittenbackport:block/packed_ice_bricks",
+    "top": "frostbittenbackport:block/packed_ice_bricks"
+  }
+}

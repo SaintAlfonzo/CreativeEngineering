@@ -1,0 +1,13 @@
+{
+  "variants": {
+    "type=bottom": {
+      "model": "frostbittenbackport:block/packed_ice_brick_slab"
+    },
+    "type=double": {
+      "model": "frostbittenbackport:block/packed_ice_bricks"
+    },
+    "type=top": {
+      "model": "frostbittenbackport:block/packed_ice_brick_slab_top"
+    }
+  }
+}

@@ -133,4 +133,82 @@ public final class FrostbittenRules {
 		if (inSnow) return Math.min(required, frozen + 1);
 		return Math.min(required + 2, frozen + 3);
 	}
+	// ---------------------------------------------------------------------------------------------------- part B: ice blocks
+
+	/** 26.4 icicles grow (random ticks under packed ice) only while the column is shorter than this. */
+	public static final int ICICLE_MAX_GROWTH = 4;
+	/** 26.4 growth chance per random tick at the start of a column (an average of 5 days per segment). */
+	public static final float ICICLE_GROWTH_CHANCE = 0.011377778F;
+	/** An icicle melts above this block light (26.4). */
+	public static final int ICICLE_MELT_LIGHT = 4;
+	/** Brittle ice: ticks before the same block can crack again (26.4). */
+	public static final int BRITTLE_ICE_DELAY = 24;
+	/** WTHIT stages (FB-5): a column of this length or longer is named by its type (thin or thick). */
+	public static final int ICICLE_TYPE_NAME_LENGTH = 3;
+
+	/** A uniform number in [0, 1) from a position seed (splitmix64), the same on every call. */
+	public static double unit(long seed) {
+		long z = seed + 0x9E3779B97F4A7C15L;
+		z = (z ^ (z >>> 30)) * 0xBF58476D1CE4E5B9L;
+		z = (z ^ (z >>> 27)) * 0x94D049BB133111EBL;
+		z = z ^ (z >>> 31);
+		return (z >>> 11) * 0x1.0p-53;
+	}
+
+	/**
+	 * Whether a column shows the attached base (FB-6, FB-7): only at {@code minLength} and longer, and then on a share of
+	 * columns picked by the seed of the column's first segment, so a column keeps its answer while it grows. 26.4
+	 * itself is {@code minLength} 1 and share 1.
+	 */
+	public static boolean baseShown(int length, int minLength, double share, long startSeed) {
+		return length >= Math.max(1, minLength) && unit(startSeed) < share;
+	}
+
+	/** WTHIT name of an icicle column (FB-5): "icicle" below {@link #ICICLE_TYPE_NAME_LENGTH}, else "thin" or "thick". */
+	public static String icicleStageName(int length, boolean thin) {
+		if (length < ICICLE_TYPE_NAME_LENGTH) return "icicle";
+		return thin ? "thin" : "thick";
+	}
+
+	/**
+	 * Segment kinds of a hanging (or standing) column of {@code length} from its tip: index 0 is the tip. Mirrors 26.4's
+	 * thickness rule for a column that meets nothing: tip, then frustum, then middle, and base at the support end once
+	 * the column is 3 or longer. Values: 0 tip, 1 frustum, 2 middle, 3 base.
+	 */
+	public static int segmentFromTip(int indexFromTip, int length) {
+		if (indexFromTip == 0) return 0;
+		if (indexFromTip == 1) return 1;
+		return indexFromTip == length - 1 ? 3 : 2;
+	}
+
+	/**
+	 * Length of a generated icicle in a cluster (26.4 icicle_cluster, simplified): the full {@code height} at the
+	 * center, shorter toward the rim, plus {@code jitter} (-1 to 1), at least 1 and at most {@code room}.
+	 */
+	public static int clusterLength(int height, double dist, int radius, int jitter, int room) {
+		double f = radius <= 0 ? 1.0 : Math.max(0.0, 1.0 - dist / (radius + 1.0));
+		int len = (int) Math.round(height * f) + jitter;
+		return Math.max(1, Math.min(room, len));
+	}
+
+	/**
+	 * Chance of a column in a cluster: {@code density} within {@code radius - edge}, falling to {@code rimChance} x
+	 * density at the rim (26.4 icicle_cluster: edge 3, rim 0.1).
+	 */
+	public static double clusterChance(double density, double dist, int radius, int edge, double rimChance) {
+		double fromEdge = radius - dist;
+		if (fromEdge >= edge) return density;
+		double t = Math.max(0.0, fromEdge) / Math.max(1, edge);
+		return density * (rimChance + (1.0 - rimChance) * t);
+	}
+
+	/**
+	 * Crevasse thick spots (FB-3, FB-4, pack addition): extra stacked layers under the surface of an edge column of a
+	 * crevasse with at least {@code minFootprint} columns, with {@code chance}; {@code roll} is a uniform [0, 1) draw
+	 * and {@code layers} the drawn layer count. 0 means a single layer.
+	 */
+	public static int thickSpotLayers(boolean edge, int footprint, int minFootprint, double chance, double roll, int layers) {
+		if (!edge || footprint < minFootprint || roll >= chance) return 0;
+		return Math.max(0, layers);
+	}
 }

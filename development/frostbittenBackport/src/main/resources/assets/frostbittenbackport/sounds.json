@@ -92,5 +92,378 @@
       "frostbittenbackport:event/mob_effects/freezing"
     ],
     "subtitle": "subtitles.event.mob_effect.freezing"
+  },
+  "block.brittle_ice.break": {
+    "sounds": [
+      "frostbittenbackport:block/brittle_ice/break1",
+      "frostbittenbackport:block/brittle_ice/break2",
+      "frostbittenbackport:block/brittle_ice/break3",
+      "frostbittenbackport:block/brittle_ice/break4",
+      "frostbittenbackport:block/brittle_ice/break5",
+      "frostbittenbackport:block/brittle_ice/break6"
+    ],
+    "subtitle": "subtitles.block.generic.break"
+  },
+  "block.brittle_ice.crack": {
+    "sounds": [
+      "frostbittenbackport:block/brittle_ice/crack1",
+      "frostbittenbackport:block/brittle_ice/crack2",
+      "frostbittenbackport:block/brittle_ice/crack3",
+      "frostbittenbackport:block/brittle_ice/crack4",
+      "frostbittenbackport:block/brittle_ice/crack5"
+    ],
+    "subtitle": "subtitles.block.brittle_ice.crack"
+  },
+  "block.brittle_ice.fall": {
+    "sounds": [
+      "frostbittenbackport:block/brittle_ice/break1",
+      "frostbittenbackport:block/brittle_ice/break2",
+      "frostbittenbackport:block/brittle_ice/break3",
+      "frostbittenbackport:block/brittle_ice/break4",
+      "frostbittenbackport:block/brittle_ice/break5",
+      "frostbittenbackport:block/brittle_ice/break6"
+    ],
+    "subtitle": "subtitles.block.generic.fall"
+  },
+  "block.brittle_ice.hit": {
+    "sounds": [
+      "frostbittenbackport:block/brittle_ice/hit1",
+      "frostbittenbackport:block/brittle_ice/hit2",
+      "frostbittenbackport:block/brittle_ice/hit3",
+      "frostbittenbackport:block/brittle_ice/hit4",
+      "frostbittenbackport:block/brittle_ice/hit5",
+      "frostbittenbackport:block/brittle_ice/hit6"
+    ],
+    "subtitle": "subtitles.block.generic.hit"
+  },
+  "block.brittle_ice.place": {
+    "sounds": [
+      "frostbittenbackport:block/brittle_ice/place1",
+      "frostbittenbackport:block/brittle_ice/place2",
+      "frostbittenbackport:block/brittle_ice/place3",
+      "frostbittenbackport:block/brittle_ice/place4",
+      "frostbittenbackport:block/brittle_ice/place5",
+      "frostbittenbackport:block/brittle_ice/place6"
+    ],
+    "subtitle": "subtitles.block.generic.place"
+  },
+  "block.brittle_ice.step": {
+    "sounds": [
+      "frostbittenbackport:block/brittle_ice/step1",
+      "frostbittenbackport:block/brittle_ice/step2",
+      "frostbittenbackport:block/brittle_ice/step3",
+      "frostbittenbackport:block/brittle_ice/step4",
+      "frostbittenbackport:block/brittle_ice/step5",
+      "frostbittenbackport:block/brittle_ice/step6"
+    ],
+    "subtitle": "subtitles.block.generic.footsteps"
+  },
+  "block.ice_crystal.ambient": {
+    "sounds": [
+      {
+        "name": "frostbittenbackport:block/ice_crystal/ambient1",
+        "volume": 4.0,
+        "weight": 3
+      },
+      {
+        "name": "frostbittenbackport:block/ice_crystal/ambient2",
+        "volume": 4.0,
+        "weight": 3
+      },
+      {
+        "name": "frostbittenbackport:block/ice_crystal/ambient3",
+        "volume": 4.0
+      },
+      {
+        "name": "frostbittenbackport:block/ice_crystal/ambient4",
+        "volume": 4.0
+      },
+      {
+        "name": "frostbittenbackport:block/ice_crystal/ambient5",
+        "volume": 4.0
+      },
+      {
+        "name": "frostbittenbackport:block/ice_crystal/ambient6",
+        "volume": 4.0,
+        "weight": 2
+      },
+      {
+        "name": "frostbittenbackport:block/ice_crystal/ambient7",
+        "volume": 4.0,
+        "weight": 2
+      },
+      {
+        "name": "frostbittenbackport:block/ice_crystal/ambient8",
+        "volume": 4.0,
+        "weight": 2
+      },
+      {
+        "name": "frostbittenbackport:block/ice_crystal/ambient9",
+        "volume": 4.0,
+        "weight": 2
+      },
+      {
+        "name": "frostbittenbackport:block/ice_crystal/ambient10",
+        "volume": 4.0,
+        "weight": 2
+      },
+      {
+        "name": "frostbittenbackport:block/ice_crystal/ambient11",
+        "volume": 4.0,
+        "weight": 2
+      },
+      {
+        "name": "frostbittenbackport:block/ice_crystal/ambient12",
+        "volume": 4.0,
+        "weight": 3
+      },
+      {
+        "name": "frostbittenbackport:block/ice_crystal/ambient13",
+        "volume": 4.0,
+        "weight": 3
+      },
+      {
+        "name": "frostbittenbackport:block/ice_crystal/ambient14",
+        "volume": 4.0,
+        "weight": 3
+      },
+      {
+        "name": "frostbittenbackport:block/ice_crystal/ambient15",
+        "volume": 4.0,
+        "weight": 2
+      },
+      {
+        "name": "frostbittenbackport:block/ice_crystal/ambient16",
+        "volume": 4.0,
+        "weight": 3
+      },
+      {
+        "name": "frostbittenbackport:block/ice_crystal/ambient17",
+        "volume": 4.0,
+        "weight": 3
+      },
+      {
+        "name": "frostbittenbackport:block/ice_crystal/ambient18",
+        "volume": 4.0,
+        "weight": 2
+      },
+      {
+        "name": "frostbittenbackport:block/ice_crystal/ambient19",
+        "volume": 4.0,
+        "weight": 2
+      },
+      {
+        "name": "frostbittenbackport:block/ice_crystal/ambient20",
+        "volume": 4.0,
+        "weight": 2
+      },
+      {
+        "name": "frostbittenbackport:block/ice_crystal/ambient21",
+        "volume": 4.0
+      },
+      {
+        "name": "frostbittenbackport:block/ice_crystal/ambient22",
+        "volume": 4.0,
+        "weight": 2
+      },
+      {
+        "name": "frostbittenbackport:block/ice_crystal/ambient23",
+        "volume": 4.0
+      },
+      {
+        "name": "frostbittenbackport:block/ice_crystal/ambient24",
+        "volume": 4.0
+      },
+      {
+        "name": "frostbittenbackport:block/ice_crystal/ambient25",
+        "volume": 4.0,
+        "weight": 2
+      },
+      {
+        "name": "frostbittenbackport:block/ice_crystal/ambient26",
+        "volume": 4.0,
+        "weight": 3
+      },
+      {
+        "name": "frostbittenbackport:block/ice_crystal/ambient27",
+        "volume": 4.0,
+        "weight": 2
+      },
+      {
+        "name": "frostbittenbackport:block/ice_crystal/ambient28",
+        "volume": 4.0,
+        "weight": 2
+      }
+    ],
+    "subtitle": "subtitles.block.ice_crystal.ambient"
+  },
+  "block.ice_crystal.break": {
+    "sounds": [
+      "frostbittenbackport:block/ice_crystal/break1",
+      "frostbittenbackport:block/ice_crystal/break2",
+      "frostbittenbackport:block/ice_crystal/break3",
+      "frostbittenbackport:block/ice_crystal/break4",
+      "frostbittenbackport:block/ice_crystal/break5"
+    ],
+    "subtitle": "subtitles.block.generic.break"
+  },
+  "block.ice_crystal.fall": {
+    "sounds": [
+      "frostbittenbackport:block/ice_crystal/hit1",
+      "frostbittenbackport:block/ice_crystal/hit2",
+      "frostbittenbackport:block/ice_crystal/hit3",
+      "frostbittenbackport:block/ice_crystal/hit4",
+      "frostbittenbackport:block/ice_crystal/hit5"
+    ],
+    "subtitle": "subtitles.block.generic.fall"
+  },
+  "block.ice_crystal.hit": {
+    "sounds": [
+      "frostbittenbackport:block/ice_crystal/hit1",
+      "frostbittenbackport:block/ice_crystal/hit2",
+      "frostbittenbackport:block/ice_crystal/hit3",
+      "frostbittenbackport:block/ice_crystal/hit4",
+      "frostbittenbackport:block/ice_crystal/hit5"
+    ],
+    "subtitle": "subtitles.block.generic.hit"
+  },
+  "block.ice_crystal.place": {
+    "sounds": [
+      "frostbittenbackport:block/ice_crystal/place1",
+      "frostbittenbackport:block/ice_crystal/place2",
+      "frostbittenbackport:block/ice_crystal/place3",
+      "frostbittenbackport:block/ice_crystal/place4",
+      "frostbittenbackport:block/ice_crystal/place5"
+    ],
+    "subtitle": "subtitles.block.generic.place"
+  },
+  "block.ice_crystal.step": {
+    "sounds": [
+      "frostbittenbackport:block/ice_crystal/step1",
+      "frostbittenbackport:block/ice_crystal/step2",
+      "frostbittenbackport:block/ice_crystal/step3",
+      "frostbittenbackport:block/ice_crystal/step4",
+      "frostbittenbackport:block/ice_crystal/step5"
+    ],
+    "subtitle": "subtitles.block.generic.footsteps"
+  },
+  "block.icicle.break": {
+    "sounds": [
+      "frostbittenbackport:block/icicle/break1",
+      "frostbittenbackport:block/icicle/break2",
+      "frostbittenbackport:block/icicle/break3",
+      "frostbittenbackport:block/icicle/break4",
+      "frostbittenbackport:block/icicle/break5",
+      "frostbittenbackport:block/icicle/break6"
+    ],
+    "subtitle": "subtitles.block.generic.break"
+  },
+  "block.icicle.fall": {
+    "sounds": [
+      "frostbittenbackport:block/icicle/hit1",
+      "frostbittenbackport:block/icicle/hit2",
+      "frostbittenbackport:block/icicle/hit3",
+      "frostbittenbackport:block/icicle/hit4",
+      "frostbittenbackport:block/icicle/hit5"
+    ],
+    "subtitle": "subtitles.block.generic.fall"
+  },
+  "block.icicle.hit": {
+    "sounds": [
+      "frostbittenbackport:block/icicle/hit1",
+      "frostbittenbackport:block/icicle/hit2",
+      "frostbittenbackport:block/icicle/hit3",
+      "frostbittenbackport:block/icicle/hit4",
+      "frostbittenbackport:block/icicle/hit5"
+    ],
+    "subtitle": "subtitles.block.generic.hit"
+  },
+  "block.icicle.land": {
+    "sounds": [
+      "frostbittenbackport:block/icicle/land1",
+      "frostbittenbackport:block/icicle/land2",
+      "frostbittenbackport:block/icicle/land3",
+      "frostbittenbackport:block/icicle/land4",
+      "frostbittenbackport:block/icicle/land5",
+      "frostbittenbackport:block/icicle/land6"
+    ],
+    "subtitle": "subtitles.block.icicle.land"
+  },
+  "block.icicle.place": {
+    "sounds": [
+      "frostbittenbackport:block/icicle/place1",
+      "frostbittenbackport:block/icicle/place2",
+      "frostbittenbackport:block/icicle/place3",
+      "frostbittenbackport:block/icicle/place4",
+      "frostbittenbackport:block/icicle/place5",
+      "frostbittenbackport:block/icicle/place6"
+    ],
+    "subtitle": "subtitles.block.generic.place"
+  },
+  "block.icicle.step": {
+    "sounds": [
+      "frostbittenbackport:block/icicle/step1",
+      "frostbittenbackport:block/icicle/step2",
+      "frostbittenbackport:block/icicle/step3",
+      "frostbittenbackport:block/icicle/step4",
+      "frostbittenbackport:block/icicle/step5",
+      "frostbittenbackport:block/icicle/step6"
+    ],
+    "subtitle": "subtitles.block.generic.footsteps"
+  },
+  "block.packed_ice.break": {
+    "sounds": [
+      "frostbittenbackport:block/packed_ice/break1",
+      "frostbittenbackport:block/packed_ice/break2",
+      "frostbittenbackport:block/packed_ice/break3",
+      "frostbittenbackport:block/packed_ice/break4",
+      "frostbittenbackport:block/packed_ice/break5",
+      "frostbittenbackport:block/packed_ice/break6"
+    ],
+    "subtitle": "subtitles.block.generic.break"
+  },
+  "block.packed_ice.fall": {
+    "sounds": [
+      "frostbittenbackport:block/packed_ice/hit1",
+      "frostbittenbackport:block/packed_ice/hit2",
+      "frostbittenbackport:block/packed_ice/hit3",
+      "frostbittenbackport:block/packed_ice/hit4",
+      "frostbittenbackport:block/packed_ice/hit5",
+      "frostbittenbackport:block/packed_ice/hit6"
+    ],
+    "subtitle": "subtitles.block.generic.fall"
+  },
+  "block.packed_ice.hit": {
+    "sounds": [
+      "frostbittenbackport:block/packed_ice/hit1",
+      "frostbittenbackport:block/packed_ice/hit2",
+      "frostbittenbackport:block/packed_ice/hit3",
+      "frostbittenbackport:block/packed_ice/hit4",
+      "frostbittenbackport:block/packed_ice/hit5",
+      "frostbittenbackport:block/packed_ice/hit6"
+    ],
+    "subtitle": "subtitles.block.generic.hit"
+  },
+  "block.packed_ice.place": {
+    "sounds": [
+      "frostbittenbackport:block/packed_ice/place1",
+      "frostbittenbackport:block/packed_ice/place2",
+      "frostbittenbackport:block/packed_ice/place3",
+      "frostbittenbackport:block/packed_ice/place4",
+      "frostbittenbackport:block/packed_ice/place5",
+      "frostbittenbackport:block/packed_ice/place6"
+    ],
+    "subtitle": "subtitles.block.generic.place"
+  },
+  "block.packed_ice.step": {
+    "sounds": [
+      "frostbittenbackport:block/packed_ice/step1",
+      "frostbittenbackport:block/packed_ice/step2",
+      "frostbittenbackport:block/packed_ice/step3",
+      "frostbittenbackport:block/packed_ice/step4",
+      "frostbittenbackport:block/packed_ice/step5",
+      "frostbittenbackport:block/packed_ice/step6"
+    ],
+    "subtitle": "subtitles.block.generic.footsteps"
   }
 }

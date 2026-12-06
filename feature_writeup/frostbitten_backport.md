@@ -4,13 +4,14 @@
 **Type:** writeup of the in-tree mod Frostbitten Backport (`development/frostbittenBackport`, mod id
 `frostbittenbackport`), the home of every Minecraft 26.4 backport (owner, 2026-12-05; plan
 [plan_cold_sweat.md](plan_cold_sweat.md) section 2.8). Row status lives in `todo.csv`: `creative-split #2` (the mod),
-`temperature #20` (Frostbitten), `#29` (ice ball, Freezing), `#30` (powder snow conversions). Open questions:
-[plan_cold_sweat_decisions.md](plan_cold_sweat_decisions.md) CS-82 to CS-87. Test prefix `FBB-`.
+`temperature #20` (Frostbitten), `#29` (ice ball, Freezing), `#30` (powder snow conversions), `#31` (ice and snow
+blocks, ice crystal, icicles), `#32` (ice caves, brittle ice, crevasses). Open questions:
+[plan_cold_sweat_decisions.md](plan_cold_sweat_decisions.md) CS-82 to CS-95. Test prefix `FBB-`.
 
 Built 2026-12-06 from the installed 26.4-rc-1 client (EX-6); recheck against the 26.4 release (scheduled 2026-12-08).
 Behavior is written on Forge 1.19.2 from what 26.4 does; textures and sounds are Mojang's 26.4 assets copied unchanged
 (rows in `texture_sources/sources.csv`). Part B (decorative ice and snow blocks, both icicles, the ice caves biome,
-`temperature #31`, `#32`) goes into this mod too.
+`temperature #31`, `#32`) was built the same day.
 
 ## 1. What it adds
 
@@ -38,12 +39,57 @@ Behavior is written on Forge 1.19.2 from what 26.4 does; textures and sounds are
   drowned a zombie; skeletons keep turning into strays. Any freeze-immune armor piece (leather, warm clothing) stops it
   and leaving the snow cancels it. Switches `[conversions] powderSnow`, `skeletonLeather`.
 
+- **Ice and snow blocks** (`temperature #31`): snow bricks with slab, stairs and wall (snow sounds, shovel); packed
+  ice bricks with slab, stairs and wall and chiseled packed ice (26.4's new packed ice sounds, pickaxe, normal
+  friction). Recipes as 26.4: 4 snow blocks -> 4 snow bricks, 4 packed ice -> 4 packed ice bricks, 2 packed ice brick
+  slabs -> chiseled packed ice, the usual slab, stairs and wall shapes; the stonecutter makes the packed ice set from
+  packed ice or packed ice bricks.
+- **Ice crystal**: a crystal cluster (7 high) on any sturdy face, waterloggable, light 4; on packed ice it chimes now
+  and then. Drops itself.
+- **Icicle** (26.4's, "thin"): hangs from or stands on a sturdy face or another icicle, segments shaped like pointed
+  dripstone; under packed ice a hanging column grows down to 4 long (about 5 days a segment). It melts above block
+  light 4, in the Nether, or over magma (a hanging one falls, a standing one breaks); a falling one hurts what it
+  lands on, landing on a standing tip hurts like a stalagmite, a trident breaks one, snow dust drips from free tips.
+  The attached base (a frosty collar where the column meets its support) shows only on columns of 4 and longer, on
+  2/3 of them (`[icicles] baseMinLength`, `baseShare`; 26.4 is every column, CS-91).
+- **Brittle ice** (`temperature #32`, FB-2): mobs and players standing on it crack it (4 stages, one per 24 ticks,
+  cracking spreads to brittle ice beside a break) until it breaks into nothing; strays and Frostbitten never crack
+  it (`#frostbittenbackport:does_not_break_brittle_ice`), mobs only with mobGriefing. Silk Touch drops it.
+- **Ice caves** (`temperature #32`): 26.4's biome as data (`frostbittenbackport:ice_caves`: spawns with the
+  Frostbitten at 50, colors, ice crystals on packed ice, snow patches, icicle clusters, crevasses), not generated
+  (CS-93). Feature types `frostbittenbackport:crevasse` (26.4's crevasse: a wandering pit carved in the cave floor,
+  water at the bottom, a brittle ice lid) and `frostbittenbackport:icicle_cluster` (ceiling icicles).
+
+### 1.1 In the pack
+
+- **One icicle item** (FB-5, CS-90): Immersive Weathering's icicle item places its own (thick) icicle or the 26.4
+  (thin) one, half and half for a new column; a segment added to a column keeps its type (Creative Compat
+  `IwIciclePlaceMixin`, `[icicles] sharedItemThinChance`). The 26.4 icicle item is merged into it. Both icicles
+  are in the 26.4 palette (FB-6; the thick textures and the item icon, FB-8, are the owner's palette-swapped
+  Immersive Weathering textures in `kubejs/assets/immersive_weathering/`). WTHIT names a column of 1 or 2 "Icicle",
+  longer ones "Thin Icicle" or "Thick Icicle" (Creative Compat `WthitIcicles`, `[icicles] wthitNames`). Thick
+  icicles have no base yet (CS-88).
+- **Worldgen icicles**: in Immersive Weathering's icy biomes half the icicle clusters are 26.4 ones (Creative Worldgen
+  `packs/frostbittenbackport+immersive_weathering/`; the pack's `kubejs/data/immersive_weathering/` halves Immersive
+  Weathering's own, CS-95).
+- **Terralith's ice caves** (Creative Worldgen `packs/frostbittenbackport+immersive_weathering+terralith/`): 26.4's
+  ice crystals (on packed ice, ice, blue ice, snow block) and crevasses with Immersive Weathering's thin ice for a lid
+  (FB-2, FB-3): water up to the lid, and at the edges of large crevasses 1 or 2 more lid layers already cracked twice
+  (FB-4, CS-92). Strays at 26.4's weight 10 (`mob_spawns.json` rule `stray_ice_caves`); the Frostbitten rule is part
+  A's. No snow patches (EX-14).
+- **Recipes** (CS-94): Immersive Weathering's snow bricks and Architects Palette's polished packed ice lose their square
+  recipe (26.4's bricks have it); both sets, the pillar and Architects Palette's chiseled packed ice come from the 26.4
+  bricks in the stonecutter (`kubejs/server_scripts/other/frostbitten_backport.js`).
+
 ## 2. Code
 
 `FrostbittenRules` (pure numbers and decisions, headless), `FBRegistry`, `FBConfig`
 (`frostbittenbackport-common.toml`), `entity/` (`Frostbitten`, `FrostbittenGoals`, `IceBall`), `item/`, `effect/`
 (`FreezingEffect`, `FreezingEvents`), `conversion/PowderSnowConversion`, `mixin/SkeletonFreezeMixin` (Mojang names,
-refmap), `client/`. Recipes: `kubejs/data/frostbittenbackport/kubejs/recipes.js` (copied into the jar). Agent note:
+refmap), `client/`, `block/` (`FBBlocks`, `IcicleBlock`, `IceCrystalBlock`, `BrittleIceBlock`, `FBTags`), `worldgen/`
+(`FBFeatures`, `CrevasseFeature` and config, `IcicleClusterFeature` and config). Recipes:
+`kubejs/data/frostbittenbackport/kubejs/recipes.js` and `blocks.js` (copied into the jar). Worldgen data in
+`data/frostbittenbackport/worldgen/`. Agent note:
 [frostbitten-backport](agent_notes/frostbitten-backport.md).
 
 ## 3. Tests
@@ -74,7 +120,47 @@ In game (`temperature #20`, `#29`, `#30`):
   balls, a few with sharp icicles; killed, they drop rotten flesh and ice balls; a sharp icicle picked up hits for knife
   damage and breaks after 4 hits. A baby Frostbitten (spawn egg on an adult) has the 26.4 baby texture.
 
+In game, part B (`temperature #31`, `#32`; UI checks also in [user_checks.md](testing/user_checks.md)):
+
+- [ ] **FBB-07 Ice and snow blocks:** JEI and the creative tabs list Snow Bricks, Snow Brick Slab, Stairs, Wall,
+  Packed Ice Bricks, Slab, Stairs, Wall, Chiseled Packed Ice (26.4 textures); craft each from its recipe; the
+  stonecutter turns packed ice into each packed ice brick block; snow bricks break fast with a shovel, packed ice
+  bricks with a pickaxe (both drop themselves) and sound like 26.4's packed ice.
+- [ ] **FBB-08 Pack recipes:** 4 snow blocks in a square make only 26.4 Snow Bricks; 4 packed ice only Packed Ice
+  Bricks; in the stonecutter, 26.4 snow bricks make Immersive Weathering's snow bricks, slab (2), stairs, wall and
+  vertical slab (2); packed ice bricks make Architects Palette's polished packed ice set, pillar and chiseled packed
+  ice.
+- [ ] **FBB-09 Ice crystal:** place one on a floor, wall and ceiling -> it faces out, gives light 4, takes water; on
+  packed ice it chimes now and then; mined, it drops itself.
+- [ ] **FBB-10 One icicle item:** with Immersive Weathering's icicle item (26.4 colors), hang 20 new icicles under a
+  stone ceiling -> about half are thin (26.4) and half thick; adding under a column keeps its type; WTHIT reads
+  "Icicle" at length 1 and 2, "Thin Icicle" or "Thick Icicle" from 3; no 26.4 icicle item in JEI; breaking a thin
+  one drops Immersive Weathering's item.
+- [ ] **FBB-11 Thin icicle:** under packed ice with `/gamerule randomTickSpeed 300`, thin icicles grow down to 4 and
+  stop; about 2 of 3 length-4 columns show the frosty collar at the top, shorter ones never; break the tip of a
+  collared column -> the collar goes; a torch beside a column -> it melts (hanging ones fall and hurt a mob under
+  them); a thrown trident breaks one; falling onto a standing tip hurts more than the fall.
+- [ ] **FBB-12 Brittle ice:** `/setblock ~ ~-1 ~ frostbittenbackport:brittle_ice` in a 3x3 -> standing on it cracks it
+  stage by stage (crack sound, "Brittle Ice cracks" subtitle) until it breaks into nothing and cracks its neighbors;
+  a summoned stray or Frostbitten walks on it without cracking; with Silk Touch it drops itself.
+- [ ] **FBB-13 Terralith ice caves:** a new world, `/locate biome terralith:cave/ice_caves` -> ice crystals on the
+  floors, crevasses lidded with thin ice over water, some edges 2 or 3 layers deep that take several cracks to break
+  through; strays among the spawns; no snow layers from 26.4; `logs/latest.log` has no worldgen errors.
+- [ ] **FBB-14 Icy biome icicles:** a new world in Immersive Weathering's icy biomes (snowy slopes, frozen peaks) ->
+  icicle clusters under overhangs of both types; `/locate biome frostbittenbackport:ice_caves` finds none (not
+  generated).
+
+Offline (part B), `bash tools/test_frostbitten.sh`:
+
+- [x] **FBB-H02 Ice rules:** the base share (about 2/3 at length 4, none shorter, the 26.4
+settings, stable as a column grows), WTHIT stage names, segment kinds by length, cluster lengths and chances, crevasse
+thick spots.
+
 ## 4. History
 
 - 2026-12-06: part A built (the mod, Frostbitten, ice ball, sharp icicle, Freezing and potions, powder snow
   conversions); rows `creative-split #2`, `temperature #20`, `#29`, `#30`. Decisions CS-82 to CS-87.
+- 2026-12-06: part B built (`temperature #31`, `#32`): the 26.4 ice and snow blocks, ice crystal, icicle, brittle ice,
+  the ice caves biome as data with crevasses and icicle clusters; in the pack one icicle item for both icicles, the
+  26.4 palette, worldgen in icy biomes and Terralith's ice caves, recipes for the Immersive Weathering and Architects
+  Palette sets. Decisions CS-88 to CS-95.
