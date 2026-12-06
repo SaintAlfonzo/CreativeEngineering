@@ -27,7 +27,6 @@ public class CompatMixinPlugin extends GatedMixinPlugin {
 	private static final List<String> DOMESTICATION = List.of("domesticationinnovation");
 	private static final List<String> COZY = List.of("cozys_improved_cats");
 	private static final List<String> ORE_EXCAVATION = List.of("oreexcavation");
-	private static final List<String> BLOCKRUNNER = List.of("blockrunner");
 	private static final List<String> IMM_PTL = List.of("imm_ptl_core");
 
 	private static final Map<String, List<String>> NEEDS_MOD = Map.ofEntries(
@@ -50,33 +49,15 @@ public class CompatMixinPlugin extends GatedMixinPlugin {
 			Map.entry("SupplementariesJarItemRendererMixin", SUPPLEMENTARIES),
 			// Moonlight's ItemDisplayTile, used by the jar mixin
 			Map.entry("ItemDisplayTileAccessor", List.of("moonlight")),
-			Map.entry("ItemPhysicServerMixin", List.of("itemphysic")),
-			Map.entry("CampfireItemBurnMixin", List.of("itemphysic")),
 			Map.entry("BotanistWorkbenchPotMixin", List.of("beautify")),
 			// Nether / End crops grow only in their dimension (BotanyPotDimensionMixin, botany_pots.md 3)
 			Map.entry("BotanyPotDimensionMixin", List.of("botanypots")),
 			Map.entry("FramedFlowerPotUnframedMixin", List.of("framedblocks")),
 			Map.entry("SiltPotSoilMixin", List.of("twigs")),
-			// falling and stacking layers, bamboo leaf drops (surface/FallingLayers, BambooLeafDrops; G7.5, G7.9)
-			Map.entry("TwigsBambooLeavesMixin", List.of("twigs")),
-			Map.entry("BambooLeafDropMixin", List.of("twigs")),
-			Map.entry("IeSawdustFallMixin", List.of("immersiveengineering")),
 			// Shocked: wire push, full Faraday set (Common effect/Shocked; plan_shocked_electrified.md)
 			Map.entry("IeWirePushMixin", List.of("immersiveengineering")),
 			Map.entry("IeFaradaySetMixin", List.of("immersiveengineering")),
 			Map.entry("PowerGridWirePushMixin", List.of("powergrid")),
-			Map.entry("SuppFodderFallMixin", SUPPLEMENTARIES),
-			// surface layers stand on their visible top (surface/SurfaceLayers)
-			Map.entry("IwLayerCollisionMixin", List.of("immersive_weathering")),
-			Map.entry("SuppAshCollisionMixin", SUPPLEMENTARIES),
-			Map.entry("IeSawdustCollisionMixin", List.of("immersiveengineering")),
-			// layer rules: replacing, full fall damage, 9th layer to the full block (surface/SurfaceLayers)
-			Map.entry("IwLayerRulesMixin", List.of("immersive_weathering")),
-			Map.entry("IwSandLayerFallMixin", List.of("immersive_weathering")),
-			Map.entry("IwLeafPileReplaceMixin", List.of("immersive_weathering")),
-			Map.entry("SuppAshRulesMixin", SUPPLEMENTARIES),
-			// MCA villagers avoid deep leaf piles (surface/LeafThorns, G7.14)
-			Map.entry("McaLeafPilePathMixin", List.of("mca")),
 			// cached villager sleeping flag behind Room For Two's bounding box hook (plan_load_tick_perf.md P3)
 			Map.entry("VillagerSleepCacheMixin", List.of("roomfortwo")),
 			Map.entry("QuarkSortingHandlerMixin", QUARK),
@@ -106,37 +87,8 @@ public class CompatMixinPlugin extends GatedMixinPlugin {
 			Map.entry("AmGiantSquidAvoidWhalesMixin", List.of("alexsmobs")),
 			// Alex's Mobs Fleet-Footed fix, from Raspberry Pie (W2-3); also needs its target's members (fleetFootedMatches)
 			Map.entry("FleetFootedMixin", List.of("alexsmobs")),
-			// Create: Gravity low gravity and the dedicated server start fix, from Creative Common (wave 2 carve, W2-4);
-			// the ItemPhysic tie needs Create: Gravity too (NEEDS_ALL)
-			Map.entry("CreateGravityServerStartMixin", List.of("create_gravity")),
-			Map.entry("CreateGravityConfigAccessor", List.of("create_gravity")),
-			Map.entry("LowGravityPullMixin", List.of("create_gravity")),
-			Map.entry("LowGravitySlowPullMixin", List.of("create_gravity")),
-			Map.entry("LowGravityArrowMixin", List.of("create_gravity")),
-			Map.entry("LowGravityLlamaSpitMixin", List.of("create_gravity")),
-			Map.entry("LowGravityBoatMixin", List.of("create_gravity")),
-			Map.entry("LowGravityThrowableMixin", List.of("create_gravity")),
-			// melting, from Creative Common: Rare Ice's own light melting. No MOD_RANGE row: the jar's mods.toml version
-			// is ${file.jarVersion} with no Implementation-Version, and the redirect is require = 0, so any loaded Rare
-			// Ice keeps it (SQ-MELT-09)
-			Map.entry("RareIceLightMeltMixin", List.of("rare_ice")),
 			// Rare Ice from world generation only: no hand insertion into ice (melting.md)
 			Map.entry("RareIceNoInsertMixin", List.of("rare_ice")),
-			// Snow! Real Magic fold-in (snow_real_magic.md 4, rulings R6, R16, R17): magma vs its snowfall and no SRM ice
-			// melt, walk-through for its snowy plant, one pack grass spread tick
-			Map.entry("SrmWorldTickMixin", List.of("snowrealmagic")),
-			Map.entry("SrmSnowCollisionMixin", List.of("snowrealmagic")),
-			Map.entry("SrmGrassSpreadMixin", List.of("snowrealmagic")),
-			// part B (snow_real_magic.md 4c, R10 to R13, R18, R19): scoops, look off, salt guards, blizzards, ice chance,
-			// drip sides
-			Map.entry("SrmUseMixin", List.of("snowrealmagic")),
-			Map.entry("SrmHooksMixin", List.of("snowrealmagic")),
-			Map.entry("SrmFallingSnowMixin", List.of("snowrealmagic")),
-			Map.entry("SrmGameruleDefaultsMixin", List.of("snowrealmagic")),
-			Map.entry("SrmSnowPlaceLookMixin", List.of("snowrealmagic")),
-			Map.entry("SrmLookOptionsMixin", List.of("snowrealmagic")),
-			Map.entry("SrmLookSaveMixin", List.of("snowrealmagic")),
-			Map.entry("SrmRenderMixin", List.of("snowrealmagic")),
 			// Ore Excavation undo rules (excavation/)
 			// a bleed-out death keeps its attacker (revive/BleedOut)
 			Map.entry("NumaReviveBleedOutMixin", List.of("numarevive")),
@@ -145,18 +97,6 @@ public class CompatMixinPlugin extends GatedMixinPlugin {
 			Map.entry("OreExcavationHistoryMixin", ORE_EXCAVATION),
 			Map.entry("OreExcavationMiningAgentMixin", ORE_EXCAVATION),
 			Map.entry("OreExcavationSchedulerMixin", ORE_EXCAVATION),
-			// BlockRunner surfaces (surface/)
-			Map.entry("BlockRunnerBlockStateMixin", BLOCKRUNNER),
-			Map.entry("BlockRunnerSpeedConfigMixin", BLOCKRUNNER),
-			// pass-through field of view: BlockRunner's own FOV recompute steps aside for surface.PassFov
-			Map.entry("BlockRunnerFovMixin", BLOCKRUNNER),
-			// pass-through phase 2 (plan_passthrough.md 5.1, 5.3): pickarang and chakram snag, torch arrow web pickup
-			Map.entry("QuarkPickarangPassMixin", QUARK),
-			Map.entry("QuarkTorchArrowPickupMixin", QUARK),
-			Map.entry("BotaniaChakramPassMixin", List.of("botania")),
-			// Camouflage order on Framed Blocks and Copycats+ (surface/LastInserted*)
-			Map.entry("FramedDoubleCamoOrderMixin", List.of("framedblocks")),
-			Map.entry("CopycatMaterialOrderMixin", List.of("copycats")),
 			// Portal changes (plan_portal_changes.md): gun portal despawn, opaque gun portals, mirror glass, mirror
 			// limits and portal fog
 			Map.entry("PortalGunHeartbeatMixin", List.of("portalgun")),
@@ -301,12 +241,8 @@ public class CompatMixinPlugin extends GatedMixinPlugin {
 			Map.entry("IwAzaleaFlowersPlaceMixin", List.of("immersive_weathering", "twigs")),
 			// Transfer Items returns curios to their recorded slots (corpse/CorpseCurios, plan_corpses.md 3.6 item 4)
 			Map.entry("CorpseTransferMessageMixin", List.of("corpse", "curios")),
-			// Immersive Weathering's rain melt on Snow! Real Magic's snowy plant keeps the plant (snow_real_magic.md B5)
-			Map.entry("IwSnowMeltSrmMixin", List.of("immersive_weathering", "snowrealmagic")),
 			// GeckoLib item in the hotbar flushing ImmediatelyFast's HUD item batch (plan_portal_gun.md 2)
-			Map.entry("GeckoItemHudBatchMixin", List.of("geckolib3", "immediatelyfast")),
-			// Dropped items follow Create: Gravity's low gravity: ItemPhysic's pull, scaled by gravity.LowGravity (wave 2)
-			Map.entry("LowGravityItemPhysicMixin", List.of("itemphysic", "create_gravity")));
+			Map.entry("GeckoItemHudBatchMixin", List.of("geckolib3", "immediatelyfast")));
 
 	/** True when {@code modId} is loaded at a version in {@code spec}; a loaded jar at another version logs once. */
 	private static boolean exactOn(String mixin, String modId, String spec) {
@@ -345,12 +281,6 @@ public class CompatMixinPlugin extends GatedMixinPlugin {
 		if (all != null) return all.stream().allMatch(this::modOn);
 		if (!super.shouldApplyMixin(targetClassName, mixinClassName)) return false;
 		if (name.equals("FleetFootedMixin")) return fleetFootedMatches(targetClassName);
-		if (name.equals("VanillaLightMeltMixin") && targetClassName.endsWith(".SnowLayerBlock") && modOn("snowrealmagic")) {
-			// Snow! Real Magic replaces SnowLayerBlock's random tick (no light read left to redirect) and melts snow
-			// layers itself; the ice target keeps the light melt.
-			LOGGER.info("[creativecompat] Snow! Real Magic loaded: snow layers melt by its rules, not [melting]");
-			return false;
-		}
 		return true;
 	}
 

@@ -35,8 +35,9 @@ EXP = os.path.join(ROOT, 'kubejs', 'exported')
 OUT_MD = os.path.join(ROOT, 'feature_writeup', 'item_physics_audit.md')
 OUT_JSON = os.path.join(ROOT, 'kubejs', 'generation_scripts', 'physics', 'item_physics_families.json')
 OVERRIDES = os.path.join(ROOT, 'tools', 'item_physics_overrides.csv')
-# family tags: in the Compat script tree, copied into the Creative Compat jar (development/creativeCompat/build.gradle);
-# the namespace is the owning jar's (creativecompat), like the four behavior tags ItemPhysicSplit reads
+# family tags: in the pack's kubejs/data tree, copied into the Creative Elements jar (development/creativeElements/
+# build.gradle; Compat's build excludes them since creative-split #1); the namespace stays creativecompat, like the four
+# behavior tags ItemPhysicSplit reads (plan_cold_sweat_decisions.md CS-34)
 TAG_DIR = os.path.join(ROOT, 'kubejs', 'data', 'creativecompat', 'tags', 'items', 'physics')
 OUT_LEFTOVERS = os.path.join(ROOT, 'feature_writeup', 'item_physics_leftovers.csv')
 P = 'creativecompat:physics/'

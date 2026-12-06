@@ -5,5 +5,5 @@
 // (misc mods, Quark, Supplementaries, Framed, flower pots) reads the pack's tooltip helpers through global.tooltips;
 // names.js holds the flower pot names.
 ClientEvents.loggedIn(e => {
-	if (!global.itemPhysics) console.error('[creativecompat] global.itemPhysics missing on the client: the Compat jar\'s startup scripts did not run')
+	if (!global.jeiOrder) console.error('[creativecompat] global.jeiOrder missing on the client: the Compat jar\'s startup scripts did not run')
 })

@@ -11,7 +11,7 @@ const fs = require('fs')
 const ROOT = require('path').resolve(__dirname, '..') + '/'
 const read = p => JSON.parse(fs.readFileSync(ROOT + p))
 const exists = p => fs.existsSync(ROOT + p)
-const SCRIPT = 'kubejs/data/creativecompat/kubejs/tags/passthrough_tags.js'
+const SCRIPT = 'kubejs/data/creativeelements/kubejs/tags/passthrough_tags.js'
 const LIB = 'development/creativeCommon/src/main/resources/kubejs_startup/creativecommon/'
 
 function registryFor(type) {

@@ -1,0 +1,12 @@
+// requires: creativeelements
+// priority: 1000
+// Creative Elements server scripts (feature_writeup/plan_cold_sweat.md section 5, row creative-split #1). Authored here
+// in the pack folder (loads on /reload); the Elements build copies this tree into the jar at the same path
+// (data/creativeelements/kubejs/). tags/: walking on blocks (surface_tags.js), pass-through blocks (passthrough_tags.js),
+// melting (melting_tags.js) and item physics (item_physics_tags.js). Their tag ids keep the creativecompat namespace.
+// The startup half (item_physics.js) ships in the jar's kubejs_startup/creativeelements/.
+// Each script pack has its own scope: these scripts read only global.* (NCH, tags, item, blocks, fluid) at event time.
+ServerEvents.loaded(e => {
+	if (!global.itemPhysics) console.error('[creativeelements] global.itemPhysics missing: the Elements jar\'s startup ' +
+		'scripts did not run (Creative Common without the startup loader, or no creativeelements jar in mods/)')
+})

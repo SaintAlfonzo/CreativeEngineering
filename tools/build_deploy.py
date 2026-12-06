@@ -149,6 +149,9 @@ IN_TREE_MODS = [
 	('creativeCalendar', 'creativecalendar', True),
 	# Creative Compat: tweaks to third-party mods (feature_writeup/creative_compat.md); every other Creative jar requires it.
 	('creativeCompat', 'creativecompat', True),
+	# Creative Elements: temperature and world physics (walking on blocks, pass-through, melting, item physics, gravity,
+	# shrapnel), split out of Compat (plan_cold_sweat.md section 5, creative-split #1). Delight requires it.
+	('creativeElements', 'creativeelements', True),
 	# Tempad 3.0.4 port (feature_writeup/immersive_portals.md 2.1.1): its own jar (so
 	# Compat ships without a donor jar); planned to fold into Creative Computing. Reads tempad_upstream/.
 	('backportedTempad', 'backportedTempad', True),
@@ -189,6 +192,8 @@ IN_TREE_EXTRA_SRC = {
 						'kubejs/assets/creativebrewing/kubejs'],
 	'creativeCalendar': ['kubejs/data/creativecalendar/kubejs'],
 	'creativeCompat': ['kubejs/data/creativecompat/kubejs', 'kubejs/assets/creativecompat/kubejs'],
+	'creativeElements': ['kubejs/data/creativeelements/kubejs', 'kubejs/data/creativecompat/tags/items/physics',
+						 'development/shared'],
 	'creativeLoot': ['kubejs/data/creativeloot/kubejs'],
 	'creativeWorldgen': ['development/creativeWorldgen/members', 'kubejs/data/creativeworldgen/kubejs',
 						 'kubejs/data/moremooblooms/moobloom_spawns', 'development/shared'],
@@ -300,6 +305,8 @@ KUBEJS_CLASSES = [
 	# Creative Compat's script trees: the same, shipped only inside the creativecompat jar
 	('data/creativecompat/kubejs/*', 'dev'),
 	('assets/creativecompat/kubejs/*', 'dev'),
+	# Creative Elements' server script tree: the same, shipped only inside the creativeelements jar
+	('data/creativeelements/kubejs/*', 'dev'),
 	# Creative Loot's server script tree (with the loot framework's loot_config.json / loot_index.json): the same,
 	# shipped only inside the creativeloot jar
 	('data/creativeloot/kubejs/*', 'dev'),

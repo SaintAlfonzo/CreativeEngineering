@@ -155,7 +155,7 @@ public class Melting {
         }
     }
 
-    /** Creative Compat's com.SaintAlfonzo.creativecompat.melting.Melting, looked up once; null without Compat. */
+    /** Creative Elements' com.SaintAlfonzo.creativeelements.melting.Melting, looked up once; null without Elements. */
     private static final class CommonMelting {
         private static volatile boolean looked;
         private static CommonMelting instance;
@@ -172,7 +172,7 @@ public class Melting {
                 synchronized (CommonMelting.class) {
                     if (!looked) {
                         try {
-                            Class<?> c = Class.forName("com.SaintAlfonzo.creativecompat.melting.Melting");
+                            Class<?> c = Class.forName("com.SaintAlfonzo.creativeelements.melting.Melting");
                             java.lang.invoke.MethodHandles.Lookup l = java.lang.invoke.MethodHandles.publicLookup();
                             java.lang.invoke.MethodType test = java.lang.invoke.MethodType.methodType(boolean.class, BlockState.class);
                             // Salt melts only saltable blocks (Compat's creativecompat:melting/saltable, G7.11); an

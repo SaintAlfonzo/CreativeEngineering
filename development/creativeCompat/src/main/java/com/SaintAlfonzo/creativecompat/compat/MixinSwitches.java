@@ -13,7 +13,8 @@ import java.util.Set;
 
 /**
  * The {@code [mixins]} table of creativecompat-common.toml: one enable key, default on, for each mixin that changes
- * vanilla behavior with no third-party mod to gate it (publish_readiness.md PR-CP-04; owner ruling P3).
+ * vanilla behavior with no third-party mod to gate it (publish_readiness.md PR-CP-04; owner ruling P3). The keys of the
+ * mixins that moved to Creative Elements (creative-split #1) are in its ElementsMixinSwitches.
  * Read twice: {@link CompatMixinPlugin} parses the file as text at mixin time (before Forge loads any config) and skips
  * a mixin whose key is false; {@code CompatConfig} declares the same keys so Forge writes them with their comments.
  * A change applies on the next game start. Plain Java only: the plugin loads this class before the game does.
@@ -25,30 +26,9 @@ public final class MixinSwitches {
 
 	static {
 		put("VillagerGolemCooldownMixin", "Iron golem farm cooldown ([golems]).");
-		put("BoatIceFrictionMixin", "Boat-only block friction ([boat_friction]).");
 		put("BlockItemOwnStackFillMixin", "Sweet berries and glow berries listed in the creative tabs and JEI again.");
 		put("StructureTemplateBotanistPotMixin", "Botanist workbenches placed by structures start with a flower (Beautify).");
 		put("VineBlockShearMixin", "Sheared vines stop growing ([vine_shearing]).");
-		put("InsideBlocksMixin", "Pass-through blocks: each entity's pass-through state and the movement hook "
-				+ "([surface.passthrough]). Off: entities walk through as vanilla.");
-		put("BlockStatePassMixin", "Pass-through blocks: the tier cached on each block state (off: looked up each time).");
-		put("SnowLayerPassMixin", "Snow layers can be walked through.");
-		put("SnowLayerFallMixin", "Snow and salt layers fall like sand.");
-		put("SnowLayerReplaceMixin", "A placed block replaces snow layers up to [surface] replaceMaxLayers deep.");
-		put("LeafPilePathMixin", "Mobs do not path through deep leaf piles.");
-		put("LayerJumpMixin", "Weaker jumps inside deep snow and leaf layers.");
-		put("SnowMobMixin", "Mobs sunk in snow layers climb out when they walk into a block.");
-		put("SnowPathMixin", "Path searches of mobs sunk in snow layers start from the layer.");
-		put("LevelChunkPassMixin", "Pass-through neighbor counts stored in chunks (off: counted each time).");
-		put("MakeStuckInBlockMixin", "Pass-through blocks set their own slowdown instead of the cobweb one.");
-		put("EntityPassMixin", "Pass-through state saved with entities; items stuck in webs picked up on touch.");
-		put("LivingClimbMixin", "Climbing and hanging in surrounded webs.");
-		put("ArrowPassMixin", "Arrows hang in pass-through webs and despawn on their own timer.");
-		put("FireworkPassMixin", "Fireworks slowed in webs.");
-		put("ProjectilePassMixin", "Projectiles in surrounded webs hit the web block.");
-		put("FallingBlockWaterSplashMixin", "Falling blocks splash when they enter water (client).");
-		put("EntitySinkRenderMixin", "Entities standing on sinking blocks drawn lower (client).");
-		put("CameraSinkMixin", "The camera lowered on sinking blocks (client).");
 		put("ScreenTooltipTopMixin", "A tooltip taller than the screen keeps its top on screen (client).");
 		put("ContainerTitlePlaqueMixin", "GUI resource pack title plaques stretched to long titles ([gui_title], client).");
 		put("ToastFilterMixin", "Tutorial and advancement toasts filtered ([toasts], client).");
@@ -56,11 +36,6 @@ public final class MixinSwitches {
 		put("RenderSystemShaderTextureMixin", "Finds a container screen's background for the title plaques (client).");
 		put("GuiEffectIconMixin", "HUD effect icons for effects listed in Creative Common's [effects] forceHudIcon (client).");
 		put("SignTextDistanceMixin", "Sign text not drawn far from the camera (client).");
-		put("PassFovMixin", "Field of view ignores block walking speeds (client).");
-		put("MeltingBlockStateMixin", "Melting: salt, fire and lava melt ice and snow ([melting]).");
-		put("BiomeMeltMixin", "Melting: no snow or ice forms near magma ([melting]).");
-		put("VanillaLightMeltMixin", "Melting: vanilla light melting of ice and snow follows [melting] vanillaLightMelting.");
-		put("EndFireMixin", "No ordinary fire in the End ([melting] endNoFire).");
 	}
 
 	private MixinSwitches() {}

@@ -1,0 +1,20 @@
+{
+  "creativeelements:run_speed": {
+    "entrypoints": {
+      "client": "com.SaintAlfonzo.creativeelements.surface.WthitRunSpeed"
+    },
+    "side": "client",
+    "required": [
+      "blockrunner"
+    ]
+  },
+  "creativeelements:snowy_name": {
+    "entrypoints": {
+      "client": "com.SaintAlfonzo.creativeelements.compat.WthitSnowy"
+    },
+    "side": "client",
+    "required": [
+      "snowrealmagic"
+    ]
+  }
+}

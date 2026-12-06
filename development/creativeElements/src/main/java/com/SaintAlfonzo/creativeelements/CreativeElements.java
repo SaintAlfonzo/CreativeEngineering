@@ -1,0 +1,175 @@
+// SPDX-License-Identifier: GPL-3.0-only
+package com.SaintAlfonzo.creativeelements;
+
+import com.SaintAlfonzo.creativecommon.util.BurnBursts;
+import com.SaintAlfonzo.creativecompat.compat.jei.world.WorldRows;
+import com.SaintAlfonzo.creativecompat.compat.jei.world.WorldTab;
+import com.SaintAlfonzo.creativeelements.compat.jei.BurnRows;
+import com.SaintAlfonzo.creativeelements.shrapnel.ShrapnelEntities;
+import com.SaintAlfonzo.creativeelements.shrapnel.ShrapnelSpawner;
+import com.SaintAlfonzo.creativeelements.shrapnel.TntShrapnelHandler;
+import com.SaintAlfonzo.creativeelements.surface.CamoSpeedTooltip;
+import com.SaintAlfonzo.creativeelements.surface.PassSync;
+import com.SaintAlfonzo.creativeelements.surface.PassSyncClient;
+import com.SaintAlfonzo.creativeelements.surface.PassThrough;
+import com.SaintAlfonzo.creativeelements.surface.PassValues;
+import com.SaintAlfonzo.creativeelements.surface.SurfaceSpeeds;
+import com.mojang.logging.LogUtils;
+
+import net.minecraft.client.renderer.entity.ThrownItemRenderer;
+import net.minecraftforge.api.distmarker.Dist;
+import net.minecraftforge.client.event.EntityRenderersEvent;
+import net.minecraftforge.common.MinecraftForge;
+import net.minecraftforge.event.TagsUpdatedEvent;
+import net.minecraftforge.eventbus.api.EventPriority;
+import net.minecraftforge.eventbus.api.IEventBus;
+import net.minecraftforge.eventbus.api.SubscribeEvent;
+import net.minecraftforge.fml.ModList;
+import net.minecraftforge.fml.ModLoadingContext;
+import net.minecraftforge.fml.common.Mod;
+import net.minecraftforge.fml.config.ModConfig;
+import net.minecraftforge.fml.event.lifecycle.FMLClientSetupEvent;
+import net.minecraftforge.fml.event.lifecycle.FMLCommonSetupEvent;
+import net.minecraftforge.fml.javafmlmod.FMLJavaModLoadingContext;
+import net.minecraftforge.fml.loading.FMLEnvironment;
+import org.slf4j.Logger;
+
+/**
+ * Creative Elements (feature_writeup/plan_cold_sweat.md section 5): temperature and the pack's world physics. Split
+ * out of Creative Compat (row creative-split #1): walking on blocks and pass-through blocks (surface/),
+ * melting (melting/), dropped item physics and burning (itemphysic/, the JEI Burning rows), Create: Gravity low gravity
+ * (gravity/), TNT shrapnel (shrapnel/), the Fleet-Footed field of view (mobs/FleetFootedFov) and the Snow! Real Magic
+ * fold-in (compat/SnowRealMagic*). Requires Creative Common and Creative Compat. Each hook on another mod applies only
+ * when that mod is loaded: mixins through compat/ElementsMixinPlugin, listeners through the {@link ModList} checks below.
+ *
+ * Ids: {@link #MOD_ID} is the jar's identity, its config file, its script pack, its network channel and its WTHIT
+ * plugin and option ids. The ids the moved code registers or reads that a world, a data pack or another jar holds (the
+ * falling layer and shrapnel entities, the full bamboo leaves block, the pass_counts capability, every tag, lang and NBT
+ * key) keep the creativecompat namespace ({@link #NS}), so worlds and data packs carry over with no swap list
+ * (plan_cold_sweat_decisions.md CS-34).
+ */
+@Mod(CreativeElements.MOD_ID)
+public class CreativeElements {
+
+	public static final String MOD_ID = "creativeelements";
+	/** The namespace of the ids this mod registers and reads: Creative Compat's, unchanged by the split (CS-34). */
+	public static final String NS = "creativecompat";
+	public static final Logger LOGGER = LogUtils.getLogger();
+
+	private static final String FILE = MOD_ID + "-common.toml";
+
+	public CreativeElements() {
+		// The sections that moved here keep the player's values (MovedKeys), before the config registers.
+		MovedKeys.carryOver(FILE);
+		ModLoadingContext.get().registerConfig(ModConfig.Type.COMMON, ElementsConfig.SPEC, FILE);
+
+		IEventBus modEventBus = FMLJavaModLoadingContext.get().getModEventBus();
+		modEventBus.addListener(CreativeElements::commonSetup);
+		// on-demand reload of this file (/cdevreload elements in Creative Devtools; plan_post_scratch_1115b.md E2)
+		ElementsConfigReload.init(modEventBus);
+
+		// The TNT shrapnel entity (shrapnel/, id creativecompat:shrapnel): fired on primed-TNT-entity detonation, and for
+		// the itemphysic.ItemBurnTransform burn-explosion rule through Common's util.BurnBursts. Tuning: [shrapnel].
+		ShrapnelEntities.register(modEventBus);
+		MinecraftForge.EVENT_BUS.register(TntShrapnelHandler.class);
+		MinecraftForge.EVENT_BUS.register(com.SaintAlfonzo.creativeelements.itemphysic.BurnBlastDamage.class);
+		BurnBursts.register(ShrapnelSpawner::burst);
+		// Melting (melting/; [melting], mixins MeltingBlockStateMixin, BiomeMeltMixin, VanillaLightMeltMixin,
+		// RareIceLightMeltMixin, EndFireMixin; the Saltable tooltip is melting/SaltableTooltip). Create: Gravity low
+		// gravity is gravity/LowGravity and the LowGravity* mixins; its dimension limit stays in Common (W2-4).
+		MinecraftForge.EVENT_BUS.register(com.SaintAlfonzo.creativeelements.melting.Melting.class);
+		modEventBus.addListener(com.SaintAlfonzo.creativeelements.melting.Melting::onConfig);
+		// Alex's Mobs Fleet-Footed field of view (mobs/FleetFootedFov; the fix itself stays Creative Compat's
+		// mixin/FleetFootedMixin), from Raspberry Pie (W2-3)
+		if (FMLEnvironment.dist == Dist.CLIENT && ModList.get().isLoaded("alexsmobs")) {
+			MinecraftForge.EVENT_BUS.addListener(EventPriority.LOW, com.SaintAlfonzo.creativeelements.mobs.FleetFootedFov::onFov);
+		}
+		// Snow! Real Magic falls snow by its snowGravity; the pack's layer fall keeps salt and the rest
+		com.SaintAlfonzo.creativeelements.surface.FallingLayers.srmLoaded();
+
+		// Walking on blocks (surface/; [surface]). Framed / copycat blocks: say on BlockRunner's speed tooltip line
+		// whether they walk like their camo. BlockRunner tier speeds come from [surface.speed]
+		// (mixin/BlockRunnerSpeedConfigMixin): re-apply them when the toml is saved, and log an error if the mixin never ran.
+		MinecraftForge.EVENT_BUS.register(CamoSpeedTooltip.class);
+		modEventBus.addListener(SurfaceSpeeds::onConfigReload);
+		MinecraftForge.EVENT_BUS.register(SurfaceSpeeds.class);
+		// Pass-through blocks (surface/PassThrough, plan_passthrough.md): the block -> tier cache follows tag reloads; the
+		// value snapshot follows the toml, and the server sends its values to players on join and on save (PassSync).
+		MinecraftForge.EVENT_BUS.addListener(EventPriority.NORMAL, false, TagsUpdatedEvent.class, event -> {
+			PassThrough.clearCache();
+			com.SaintAlfonzo.creativeelements.surface.PassCounts.onTagsUpdated();
+		});
+		// neighbor counts baked into the chunk (surface/PassCounts, plan_post_scratch_1115b.md C2): a chunk capability,
+		// saved on the server; block changes drop them through mixin/LevelChunkPassMixin
+		modEventBus.addListener(com.SaintAlfonzo.creativeelements.surface.PassCounts::registerCaps);
+		MinecraftForge.EVENT_BUS.addGenericListener(net.minecraft.world.level.chunk.LevelChunk.class,
+				com.SaintAlfonzo.creativeelements.surface.PassCounts::attach);
+		MinecraftForge.EVENT_BUS.addListener(com.SaintAlfonzo.creativeelements.surface.PassCounts::onChunkLoad);
+		modEventBus.addListener(PassValues::onConfig);
+		// layers fall and stack, the full bamboo leaves, leaf thorns (plan_post_scratch_1115.md G7.5, G7.9, G7.14)
+		com.SaintAlfonzo.creativeelements.surface.FallingLayerEntities.register(modEventBus);
+		MinecraftForge.EVENT_BUS.addListener(com.SaintAlfonzo.creativeelements.surface.FallingLayers::onLevelTick);
+		MinecraftForge.EVENT_BUS.addListener(com.SaintAlfonzo.creativeelements.surface.FallingLayers::onLevelUnload);
+		MinecraftForge.EVENT_BUS.addListener(com.SaintAlfonzo.creativeelements.surface.LeafThorns::onPlayerTick);
+		PassSync.register();
+		MinecraftForge.EVENT_BUS.addListener(PassSync::onLogin);
+		// [debug.passthrough] timing: the 200-tick timing lines (surface/PassTiming, plan 7.3)
+		MinecraftForge.EVENT_BUS.addListener(com.SaintAlfonzo.creativeelements.surface.PassTiming::onServerTick);
+		// phase 2: per-chunk long-life arrow sets (surface/PassArrows, plan 5.4)
+		MinecraftForge.EVENT_BUS.addListener(com.SaintAlfonzo.creativeelements.surface.PassArrows::onLeave);
+		MinecraftForge.EVENT_BUS.addListener(com.SaintAlfonzo.creativeelements.surface.PassArrows::onLevelUnload);
+		if (FMLEnvironment.dist == Dist.CLIENT) {
+			MinecraftForge.EVENT_BUS.addListener(PassSyncClient::onLoggingOut);
+			MinecraftForge.EVENT_BUS.addListener(com.SaintAlfonzo.creativeelements.surface.PassTiming::onClientTick);
+		}
+
+		if (ModList.get().isLoaded("jei")) {
+			// JEI World Interactions: Burning rows (Creative Compat's WorldRows is JEI-free; JEI loads its plugin later)
+			WorldRows.provider(WorldTab.BURNING, BurnRows::rows);
+		}
+
+		LOGGER.info("[creativeelements] loaded (config/{})", FILE);
+	}
+
+	private static void commonSetup(FMLCommonSetupEvent event) {
+		// Before any chunk loads: sections count their random tickers on load (melting)
+		event.enqueueWork(com.SaintAlfonzo.creativeelements.melting.Melting::initRandomTicks);
+		// ItemPhysicServerMixin applies when ItemPhysic first loads its server helper; pre-load the split registry it
+		// references so a late transform can resolve it.
+		if (ModList.get().isLoaded("itemphysic")) {
+			forceLoad("com.SaintAlfonzo.creativeelements.itemphysic.ItemPhysicSplit");
+		}
+	}
+
+	/** Define a class now (with linking) so it exists before any late Mixin transform needs it. */
+	private static void forceLoad(String className) {
+		try {
+			Class.forName(className, true, CreativeElements.class.getClassLoader());
+		} catch (Throwable t) {
+			LOGGER.error("[creativeelements] failed to pre-load {}", className, t);
+		}
+	}
+
+	/** Client half: MOD bus, client only. */
+	@Mod.EventBusSubscriber(modid = MOD_ID, bus = Mod.EventBusSubscriber.Bus.MOD, value = Dist.CLIENT)
+	public static final class ClientModEvents {
+
+		private ClientModEvents() {}
+
+		@SubscribeEvent
+		public static void onClientSetup(FMLClientSetupEvent event) {
+			if (ModList.get().isLoaded("snowrealmagic")) {
+				// plain snow also renders in the pass that draws Snow! Real Magic's drip sides (R11)
+				event.enqueueWork(com.SaintAlfonzo.creativeelements.compat.SnowRealMagicClient::setup);
+			}
+		}
+
+		@SubscribeEvent
+		public static void onRegisterRenderers(EntityRenderersEvent.RegisterRenderers event) {
+			event.registerEntityRenderer(ShrapnelEntities.SHRAPNEL.get(),
+					context -> new ThrownItemRenderer<>(context, 1.0F, false));
+			event.registerEntityRenderer(com.SaintAlfonzo.creativeelements.surface.FallingLayerEntities.FALLING_LAYER.get(),
+					net.minecraft.client.renderer.entity.FallingBlockRenderer::new);
+		}
+	}
+}
