@@ -192,8 +192,10 @@ sheet is not kept in the repo). Earlier option sheets: [temp_icon_options.png](c
   [final_preview.png](cold_sweat/final_preview.png). **The seven level icons with these marks and badges are
   confirmed (owner, 2026-12-05).** Left: build the textures and the player-head drawing, with `sources.csv` rows.
 - Trade-offs (owner note, 2026-12-05): hotter levels give speed and colder levels give resistance, as a trade-off for
-  their penalties. Amounts and which levels are open, in [plan_cold_sweat_decisions.md](plan_cold_sweat_decisions.md)
-  (CS-33, `temperature #27`).
+  their penalties (`temperature #27`).
+- **Temperature trade-off** (CS-33, owner, 2026-12-05): "small flat bonus for chilly/cold/warm/hot, speed 3 for burning
+  and resistance 3 for freezing". *Agent defaults:* speed +5% warm, +10% hot; damage reduction 5% chilly, 10% cold;
+  Speed III at burning, Resistance III at freezing.
 - Thermometer level textures: drawn by the owner (the 8 Cold Sweat states do not fit 7 levels).
 - Hearts: vanilla's frozen heart for every cold use (Cold Sweat's frozen heart art is not used). Burning hearts: vanilla's
   frozen heart recolored with the lava palette.
@@ -250,6 +252,12 @@ top. Clothing and armor also work in cosmetic slots, with a tooltip saying so.
 - Sheets for these: [icicle lengths](cold_sweat/icicle_lengths_26.4.png) (26.4-rc-1 code grows icicles to 4),
   [brittle and thin ice stages](cold_sweat/brittle_thin_stages.png), [crevasse](cold_sweat/ice_crevasse_26.4.png) and
   [snow patches](cold_sweat/ice_cave_snow_patches_26.4.png) (the last two drawn from the feature data).
+- **Brittle ice** (FB-2, owner, 2026-12-05): "port brittle ice behavior in backport, disable and use iw thin ice in pack".
+- **Crevasses and snow patches** (FB-3, owner, 2026-12-05): "port both, add crevasses in terralith caves w/ iw thin ice
+  in the pack, add random thickness to crevass ice in some spots (edges of large crevasses, takes multiple steps to
+  break through)". *Reading:* snow patches go into Terralith's ice caves too. What "thickness" is: FB-4.
+- Icicle lengths, both mods: [icicle_lengths_iw_vs_26.4.png](cold_sweat/icicle_lengths_iw_vs_26.4.png). Which hanging
+  icicle the pack uses: FB-5.
 - **Frostbitten** (`temperature #20`): Minecraft 26.4's Frostbite, ported and renamed. Ice ball item and projectile,
   freezing hits, walks on powder snow, own spawns in cold biomes and ice caves. Sometimes spawns holding an icicle that
   hits like a stone or copper knife, has 4 durability, and never breaks while a Frostbitten holds it.
@@ -674,3 +682,4 @@ To check at build: Serene Seasons melt on deep drifts, Snow! Real Magic snow gra
   and never damaged (replaces "all freeze" for pets). Ice ball, Freezing and powder snow conversions to be backported.
 - 2026-12-05: rulings on 26.4 blocks, ice caves, ice ball hammering; SN-H20: ordinary snowfall builds up to the natural
   height, storms go on to 32.
+- 2026-12-05: FB-2, FB-3 and CS-33 ruled.
