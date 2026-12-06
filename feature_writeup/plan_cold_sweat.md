@@ -158,8 +158,10 @@ sheet is not kept in the repo). Earlier option sheets: [temp_icon_options.png](c
   are dropped. The chosen marks sheet (owner, 2026-12-05: globe, own-skin head, Steve head) shows the owner's skin, so it
   is not kept in the repo; [level_marks.png](cold_sweat/level_marks.png) is the same with Steve. The jar draws the player
   head icon itself from the loaded skin (face plus hat layer, 40 px at this scale) instead of shipping a texture.
-- Comfortable level icon (2026-12-05, not yet picked): the sun on a green round frame, options in
-  [temperate_options.png](cold_sweat/temperate_options.png).
+- Comfortable (temperate) level icon (owner, 2026-12-05): the sun on a round frame recolored with the cactus palette, the
+  icon outline 82% of the background average like the hot levels. The seven-level set with it is the icon set going
+  forward. Options considered: [temperate_options.png](cold_sweat/temperate_options.png). Tweaks being tested (not
+  decided): flame on hot, sun on chilly, [level_tweaks.png](cold_sweat/level_tweaks.png).
 - Thermometer level textures: drawn by the owner (the 8 Cold Sweat states do not fit 7 levels).
 - Hearts: vanilla's frozen heart for every cold use (Cold Sweat's frozen heart art is not used). Burning hearts: vanilla's
   frozen heart recolored with the lava palette.
