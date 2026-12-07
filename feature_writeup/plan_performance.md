@@ -26,6 +26,9 @@ Rows: `python3 tools/todo.py find --plan plan_performance.md --open`. Open decis
 | PFR-12 | "a villager wont get in bed with a player unless they have a relationship through mca" | Players and villagers share a bed only when married or engaged (MCA), both ways; a player trying an unrelated villager's bed kicks the villager out. A spouse sleeps in the player's spawn bed by default and joins the player in another bed nearby; villager couples each keep a bed and pick one of the two a night, with a chance to sleep apart (D3) | 2026-12-06 | AskUserQuestion 2026-12-06 |
 | PFR-13 | "the combinations look good" | Combinations: Create contraptions with IE conveyors; Creative Delight and Creative Brewing blocks with crowded Creative Flesh mobs; floating items with Create fans | 2026-12-06 | chat 2026-12-06 |
 | PFR-14 | "expand it for a round 2 with further stress testing" | Round 2: higher caps (4x), moving bots, a long soak, and the scenes round 1 could not build | 2026-12-06 | AskUserQuestion 2026-12-06 |
+| PFR-15 (D3) | couples' chance to sleep apart | 20 % a night, villager couples only; a player's spouse always follows the player's bed rule | 2026-12-06 | AskUserQuestion 2026-12-06 |
+| PFR-16 | "joins the player in another bed nearby" | Nearby = within 48 blocks of the spouse's spawn-bed; farther, the spouse stays in the spawn bed | 2026-12-06 | AskUserQuestion 2026-12-06 |
+| PFR-17 | session scope | Session of 2026-12-06 runs round 1 only (steps 1 to 5); round 2 waits for a later session; soak length pinned (D4) | 2026-12-06 | AskUserQuestion 2026-12-06 |
 
 ## Order
 
@@ -37,7 +40,7 @@ Round 1 (isolation, combinations, worldgen):
 | 2 | `performance-and-server #31` | agent | no | not run | none (PFR-13); design in [perf_stress.md](perf_stress.md) 4 |
 | 3 | `performance-and-server #32`, `#33` | agent | batch r1206ps/wg.qb; config changed (PFR-9) | run 2026-12-06: 2 PASS, 2 FAIL | rerun STRS-01, -04 with Distant Horizons in |
 | 4 | `room-for-two-fork #1`, `#2`, then `performance-and-server #35` | agent | no | not run | none; `#35` closes on the STRS-10 rerun |
-| 5 | `room-for-two-fork #3`, `#4`, `#5` | agent | no | not run | D3 for `#5` only |
+| 5 | `room-for-two-fork #3`, `#4`, `#5` | agent | no | not run | none (PFR-15, PFR-16) |
 
 Round 2 (PFR-14), after round 1 steps 1 to 4:
 
@@ -46,7 +49,7 @@ Round 2 (PFR-14), after round 1 steps 1 to 4:
 | 6 | `performance-and-server #36` | agent | no | not run | none |
 | 7 | `performance-and-server #37` | agent | no | not run | none |
 | 8 | `performance-and-server #39` | agent | no | not run | none |
-| 9 | `performance-and-server #38` | agent | no | not run | steps 6 to 8 (the soak mixes their scenes) |
+| 9 | `performance-and-server #38` | agent | no | not run | steps 6 to 8 (the soak mixes their scenes); D4 soak length |
 
 ## Running changes
 
@@ -59,3 +62,4 @@ Round 2 (PFR-14), after round 1 steps 1 to 4:
   wrote through a running server's jar, fixed by the build session) and `#35` (Room for Two in crowds).
 - 2026-12-06: rulings PFR-9 to PFR-14 (chat and AskUserQuestion): Distant Horizons server generation off, Room for Two
   fork with sleep positions and MCA couples (family `room-for-two-fork`), combinations designed, round 2 added; D3 open.
+- 2026-12-06: D3 ruled (PFR-15), spouse radius (PFR-16), round 1 only this session (PFR-17); D4 soak length opened, pinned for a later session.
