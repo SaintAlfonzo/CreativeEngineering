@@ -1,0 +1,450 @@
+# Scratch run r1206cs (2026-12-06), row writer csw: client rows for the Cold Sweat / Creative Elements temperature work
+# (cold_sweat.md section 8; user_checks.md CSW-25 to CSW-53b). Server halves are in csw.qb.
+# Driven through tools/client_capture/run_captures.py serve (single-player world) and `qrun.py client GAME BATCH RES`;
+# shots go to test_captures/judgement/ for the owner (those rows end LOOK). Rows build their own platform at y 99 in
+# x 300 to 700 (each row 20 blocks apart). Hot body: the Nether (82.5); cold body: the End (17.5); the body drifts about
+# 1.5 points a second, so each row waits before its shots.
+# CSW-25 note: a level effect given with /effect on a player is taken off within a second unless the body is at that
+# level (TempEffects.setLevel), so CQ-CSW-25 also reads the effect list right after the give.
+
+@@section 1
+@@title csw client: tooltips, JEI, HUD, visuals (r1206cs)
+@@phase client
+@@date 2026-12-06
+@@reviewed 2026-12-06
+@@jars creativeelements creativedevtools
+@@sources feature_writeup/cold_sweat.md feature_writeup/testing/user_checks.md
+@@code development/creativeElements/src/main/java/com/SaintAlfonzo/creativeelements/temperature kubejs/assets/creativeelements/kubejs
+@@table world
+
+## CSW-35 | Wire Thermometer: Power Grid's Thermometer block is "Wire Thermometer"; Cold Sweat's Thermometer stays "Thermometer"
+@group client
+@commands tooltip text of powergrid:thermometer and cold_sweat:thermometer; JEI search "Wire Thermometer"
+@pass `0: Wire Thermometer` for the Power Grid block; `0: Thermometer` for Cold Sweat's; JEI search finds it. LOOK: the display source name on a Create display link (not driven)
+@fails kubejs/assets/creativeelements/kubejs/names.js (lang override), resource pack order
+@from CSW-35
+do {"tooltip_text": "powergrid:thermometer", "expect": "0: Wire Thermometer$"}
+do {"tooltip_text": "cold_sweat:thermometer", "expect": "0: Thermometer$"}
+do {"jei_search": "Wire Thermometer", "expect": "n [1-9]"}
+do {"jei_search": "", "allow_fail": true}
+
+## CSW-44 | Warm and Cool clothing tooltips; the cosmetic slot line; none on diamond
+@group client
+@commands tooltip text of leather boots, iron boots, netherite boots, a Felsic helmet, diamond boots; JEI uses page of iron boots (shot)
+@pass leather "Warm clothing" and "Works in a cosmetic armor slot"; iron, netherite, Felsic "Cool clothing" and the cosmetic line; diamond neither. LOOK: colors (gold, aqua, dark gray), the JEI Cool clothing page, a straw hat none, echo and dragon pieces
+@fails kubejs/assets/creativeelements/kubejs/clothing_tooltips.js, tags minecraft:freeze_immune_wearables / creativeelements:cool_clothing
+@from CSW-44
+do {"tooltip_text": "minecraft:leather_boots", "expect": "Warm clothing"}
+do {"tooltip_text": "minecraft:leather_boots", "expect": "Works in a cosmetic armor slot"}
+do {"tooltip_text": "minecraft:iron_boots", "expect": "Cool clothing"}
+do {"tooltip_text": "minecraft:netherite_boots", "expect": "Cool clothing"}
+do {"tooltip_text": "felsic_gear:felsic_helmet", "expect": "Cool clothing"}
+do {"tooltip_text": "minecraft:diamond_boots", "reject": "(Warm|Cool) clothing"}
+do {"screen": "jei_uses:minecraft:iron_boots"}
+do {"wait": 10}
+shot jei_iron_boots
+do {"screen": "close"}
+look CSW-44: jei_iron_boots shows the Cool clothing information page
+
+## CSW-40b | Fuel tooltip: coal, blaze rod, snowball, blue ice show the Hearth / Boiler / Icebox line; clay none
+@group client
+@commands tooltip text of coal, blaze rod, snowball, blue ice, clay ball, clay
+@pass coal and blaze rod `Fuel:` with `Hearth N heat` and `Boiler N`; snowball and blue ice `Hearth N cold` and `Icebox N`; clay ball and clay no `Fuel:`
+@fails HearthFuelTooltip (Creative Elements coldsweat), the fuel audit (clay out of the cold fuel list)
+@from CSW-40
+do {"tooltip_text": "minecraft:coal", "expect": "Fuel:.*Hearth \\d+ heat"}
+do {"tooltip_text": "minecraft:coal", "expect": "Boiler \\d+"}
+do {"tooltip_text": "minecraft:blaze_rod", "expect": "Hearth \\d+ heat"}
+do {"tooltip_text": "minecraft:snowball", "expect": "Hearth \\d+ cold"}
+do {"tooltip_text": "minecraft:snowball", "expect": "Icebox \\d+"}
+do {"tooltip_text": "minecraft:blue_ice", "expect": "Hearth \\d+ cold"}
+do {"tooltip_text": "minecraft:clay_ball", "reject": "Fuel:"}
+do {"tooltip_text": "minecraft:clay", "reject": "Fuel:"}
+
+## CSW-49b | Endothermic tooltip on soul torch, soul lantern, soul campfire; Sticky effect text
+@group client
+@commands tooltip text of soul torch, soul lantern, soul campfire, torch; `effect give @s creativeelements:sticky 30`, inventory shot
+@pass "Endothermic" on the three soul items, not on the torch. LOOK: the Sticky icon and JEED text in the inventory shot
+@fails tooltip.creativeelements.endothermic (SoulFire tooltip), Wetness sticky effect registration
+@from CSW-49
+do {"tooltip_text": "minecraft:soul_torch", "expect": "Endothermic"}
+do {"tooltip_text": "minecraft:soul_lantern", "expect": "Endothermic"}
+do {"tooltip_text": "minecraft:soul_campfire", "expect": "Endothermic"}
+do {"tooltip_text": "minecraft:torch", "reject": "Endothermic"}
+do {"macro": "clean_shot"}
+do {"cmd": "gamemode survival", "allow_fail": true}
+do {"cmd": "effect give @s creativeelements:sticky 30 0", "allow_fail": true}
+do {"wait": 5}
+do {"effects": true, "expect": "creativeelements:sticky"}
+do {"screen": "inventory"}
+do {"wait": 5}
+shot sticky_inventory
+do {"screen": "close"}
+do {"macro": "clean_shot_end"}
+look CSW-49b: sticky_inventory shows the Sticky effect (interim Slowness icon) with its JEED text on hover (owner)
+
+## CSW-42b | Food tooltips: blazing chili shows "Spicy food"; warming and cooling food lines; JEI pages
+@group client
+@commands tooltip text of farmersrespite:blazing_chili and of the first items of the warm and cold food tags (shot of a JEI search)
+@pass blazing chili "Spicy food"; LOOK: a stew "Warming food", ice cream "Cooling food", the Warmed / Chilled / Spicy effects with JEED text after eating (owner)
+@fails kubejs/assets/creativeelements/kubejs/clothing_tooltips.js food lines, tags creativeelements:food/*
+@from CSW-42
+do {"tooltip_text": "farmersrespite:blazing_chili", "expect": "Spicy food"}
+do {"tooltip_text": "minecraft:mushroom_stew", "allow_fail": true}
+do {"tooltip_text": "minecraft:beetroot_soup", "allow_fail": true}
+look CSW-42b: the READ lines of the stews show "Warming food" when they are in #creativeelements:food/warm (cdevtest tag in CSW-42 lists the tag)
+
+## CQ-CSW-13 | Ice Resistance forms in JEI: potion, splash, lingering, tipped arrow (and potion bucket)
+@group client
+@commands JEI search "Ice Resistance"
+@pass at least four results (potion, splash, lingering, tipped arrow); LOOK: durations 3:00 and 6:00 in the shot, a potion bucket form
+@fails Cold Sweat potion registration, the pack's JEI hiding
+@from CSW-13
+do {"jei_search": "Ice Resistance", "expect": "n ([4-9]|\\d\\d)"}
+do {"screen": "inventory"}
+do {"wait": 10}
+shot jei_ice_resistance
+do {"screen": "close"}
+do {"jei_search": "", "allow_fail": true}
+look CQ-CSW-13: jei_ice_resistance lists the forms; hover durations 3:00 and 6:00
+
+## CQ-CSW-17 | Unit option: unit in creativeelements-client.toml takes each value and saves
+@group client
+@commands for CELSIUS, FAHRENHEIT, KELVIN, RAW, PLUS_MINUS: `qrun.py toml config/creativeelements-client.toml temperature unit VALUE`, wait 3 s, read the file back
+@pass the file keeps each value (no correction back to the default); `[creativecommon] creativeelements-client.toml reloaded` in the client log when Common watches the file. LOOK: the HUD hover numbers use the unit (CSW-32b)
+@fails TempClientConfig (enum unit), Common's own config watcher list
+@from CSW-17
+shell for u in CELSIUS FAHRENHEIT KELVIN RAW PLUS_MINUS; do python3 "$INST/tools/scratch_query/qrun.py" toml config/creativeelements-client.toml temperature unit "\"$u\""; sleep 3; echo "CQCSW17 $u -> $(grep -E '^\s*unit' config/creativeelements-client.toml)"; done; true
+look CQ-CSW-17: shell.txt shows each value kept (last PLUS_MINUS, the default)
+
+## CQ-CSW-25 | Level effect hover: each of the six level effects in the inventory shows its JEED text
+@group client
+@commands survival; for each level `effect give @s creativeelements:<level> 60 0`, effects read at once, inventory shot
+@pass each effect is read right after the give (it may be taken off within a second: a comfortable body sets no level effect; doc vs code, see csw.qb CSW-25); LOOK: the hover lists the level's penalties, the milder levels' ones and the trade-off (owner)
+@fails LevelEffect descriptions (lang effect.creativeelements.*.description), JEED
+@from CSW-25
+do {"macro": "clean_shot"}
+do {"cmd": "gamemode survival", "allow_fail": true}
+do {"cmd": "effect give @s creativeelements:cold 60 0", "allow_fail": true}
+do {"effects": true, "expect": "creativeelements:cold"}
+do {"screen": "inventory"}
+do {"wait": 2}
+shot effect_cold
+do {"screen": "close"}
+do {"cmd": "effect give @s creativeelements:freezing 60 0", "allow_fail": true}
+do {"effects": true, "expect": "creativeelements:freezing"}
+do {"screen": "inventory"}
+do {"wait": 2}
+shot effect_freezing
+do {"screen": "close"}
+do {"cmd": "effect give @s creativeelements:burning 60 0", "allow_fail": true}
+do {"effects": true, "expect": "creativeelements:burning"}
+do {"screen": "inventory"}
+do {"wait": 2}
+shot effect_burning
+do {"screen": "close"}
+do {"wait": 40}
+do {"effects": true}
+do {"macro": "clean_shot_end"}
+look CQ-CSW-25: shots show the effect with its text; the last effects READ (2 s later) shows whether the given effect stayed (doc says it does in survival)
+
+## CSW-30 | Cold Sweat visuals: hot -> view sway; cold -> shivering; comfortable none; Cold Sweat's own gauges never show; vanilla hotbar
+@group client
+@commands survival; a stone room in the Nether (82.5 hot) 40 s, shot; the End platform (17.5 cold) 40 s, shot; back to an overworld room in daylight, 40 s, shot
+@pass LOOK: hot shot with view sway (and sweat), cold shot with shivering, comfortable none; no Cold Sweat body icon, readout or world gauge; vanilla hotbar layout. Freezing (ice overlay) and burning (heat blur): owner in game (needs a freezing or burning place)
+@fails ColdSweatVisuals (coldSweatVisuals), ColdSweatBridge (Cold Sweat's body held at 0), Cold Sweat client config (gauges off)
+@from CSW-30
+do {"macro": "clean_shot"}
+do {"cmd": "gamemode survival", "allow_fail": true}
+do {"cmd": "execute in minecraft:the_nether run tp @s 303 100 3", "allow_fail": true}
+do {"wait": 40}
+do {"cmd": "execute in minecraft:the_nether run fill 300 99 0 306 104 6 minecraft:stone hollow", "allow_fail": true}
+do {"cmd": "execute in minecraft:the_nether run tp @s 303 100 3"}
+do {"wait": 400}
+do {"wait": 400}
+shot hot_nether
+do {"cmd": "execute in minecraft:the_end run tp @s 303 100 3", "allow_fail": true}
+do {"wait": 40}
+do {"cmd": "execute in minecraft:the_end run fill 300 99 0 306 99 6 minecraft:obsidian", "allow_fail": true}
+do {"cmd": "execute in minecraft:the_end run fill 300 100 0 306 104 6 minecraft:air", "allow_fail": true}
+do {"cmd": "execute in minecraft:the_end run tp @s 303 100 3"}
+do {"wait": 400}
+do {"wait": 400}
+do {"wait": 400}
+shot cold_end
+do {"cmd": "execute in minecraft:overworld run tp @s 303 100 3", "allow_fail": true}
+do {"wait": 40}
+do {"cmd": "execute in minecraft:overworld run fill 300 99 0 306 99 6 minecraft:stone", "allow_fail": true}
+do {"cmd": "execute in minecraft:overworld run fill 300 100 0 306 104 6 minecraft:air", "allow_fail": true}
+do {"cmd": "execute in minecraft:overworld run tp @s 303 100 3"}
+do {"wait": 400}
+do {"wait": 400}
+do {"wait": 400}
+shot comfortable
+do {"macro": "clean_shot_end"}
+look CSW-30: hot_nether sway, cold_end shivering, comfortable none; no Cold Sweat gauges in any shot (owner)
+
+## CSW-31 | HUD icon: none when comfortable; one cold icon in the cold; two icons (face and globe) when body and surroundings differ
+@group client
+@commands survival; overworld daylight room 40 s, hotbar shot; End platform 60 s, shot; back to the overworld room at once, shot within 5 s
+@pass LOOK: no icon comfortable; one cold icon left of the offhand slot in the End; two icons right after the return (cold with the skin face, comfortable with a globe); not over the hotbar or offhand item. Frozen heart badge: owner
+@fails TempHud (client), TempSync state
+@from CSW-31
+do {"macro": "clean_shot"}
+do {"cmd": "gamemode survival", "allow_fail": true}
+do {"cmd": "execute in minecraft:overworld run tp @s 323 100 3", "allow_fail": true}
+do {"wait": 40}
+do {"cmd": "execute in minecraft:overworld run fill 320 99 0 326 99 6 minecraft:stone", "allow_fail": true}
+do {"cmd": "execute in minecraft:overworld run fill 320 100 0 326 104 6 minecraft:air", "allow_fail": true}
+do {"cmd": "execute in minecraft:overworld run tp @s 323 100 3"}
+do {"wait": 400}
+do {"wait": 400}
+shot hud_comfortable
+do {"cmd": "execute in minecraft:the_end run tp @s 323 100 3", "allow_fail": true}
+do {"wait": 40}
+do {"cmd": "execute in minecraft:the_end run fill 320 99 0 326 99 6 minecraft:obsidian", "allow_fail": true}
+do {"cmd": "execute in minecraft:the_end run fill 320 100 0 326 104 6 minecraft:air", "allow_fail": true}
+do {"cmd": "execute in minecraft:the_end run tp @s 323 100 3"}
+do {"wait": 400}
+do {"wait": 400}
+do {"wait": 400}
+shot hud_cold
+do {"cmd": "execute in minecraft:overworld run tp @s 323 100 3"}
+do {"wait": 60}
+shot hud_two_icons
+do {"macro": "clean_shot_end"}
+look CSW-31: hud_comfortable none, hud_cold one icon, hud_two_icons face plus globe (owner)
+
+## CSW-32 | Inventory hover: the icon's tooltip lists body and surroundings levels and the Thermometer hint
+@group client
+@commands survival in the End (cold) 60 s, open the inventory, hover the icon left of the offhand slot, shot; creative inventory, same
+@pass LOOK: body and surroundings levels and the Thermometer hint; the tooltip above the screen, not under it
+@fails TempHud hover (client)
+@from CSW-32
+do {"macro": "clean_shot"}
+do {"cmd": "gamemode survival", "allow_fail": true}
+do {"cmd": "execute in minecraft:the_end run tp @s 343 100 3", "allow_fail": true}
+do {"wait": 40}
+do {"cmd": "execute in minecraft:the_end run fill 340 99 0 346 99 6 minecraft:obsidian", "allow_fail": true}
+do {"cmd": "execute in minecraft:the_end run fill 340 100 0 346 104 6 minecraft:air", "allow_fail": true}
+do {"cmd": "execute in minecraft:the_end run tp @s 343 100 3"}
+do {"wait": 400}
+do {"wait": 400}
+do {"wait": 400}
+do {"screen": "inventory"}
+do {"wait": 5}
+shot hover_inventory_open
+look CSW-32: hover the temperature icon (left of the offhand slot) in hover_inventory_open: no hover coordinates are known for the icon yet, so the owner hovers it by hand; the row records the screen
+do {"screen": "close"}
+do {"macro": "clean_shot_end"}
+
+## CSW-32b | Thermometer hover: clothing and heat sources line, acclimation line, drift speed line in the client unit
+@group client
+@commands survival, a Thermometer in the inventory, iron armor on, in the End 60 s; inventory open, shot
+@pass LOOK: "Clothing and heat sources: ...", "Acclimation: ... (or none)", "Body follows the surroundings at N% speed" and the hint, in the chosen unit (owner hovers the icon)
+@fails TempHud thermometer lines, Clothing / Acclimation state sync
+@from CSW-32
+do {"macro": "clean_shot"}
+do {"cmd": "gamemode survival", "allow_fail": true}
+do {"cmd": "give @s cold_sweat:thermometer"}
+do {"cmd": "item replace entity @s armor.chest with minecraft:iron_chestplate"}
+do {"cmd": "execute in minecraft:the_end run tp @s 363 100 3", "allow_fail": true}
+do {"wait": 40}
+do {"cmd": "execute in minecraft:the_end run fill 360 99 0 366 99 6 minecraft:obsidian", "allow_fail": true}
+do {"cmd": "execute in minecraft:the_end run fill 360 100 0 366 104 6 minecraft:air", "allow_fail": true}
+do {"cmd": "execute in minecraft:the_end run tp @s 363 100 3"}
+do {"wait": 400}
+do {"wait": 400}
+do {"wait": 400}
+do {"screen": "inventory"}
+do {"wait": 5}
+shot thermometer_inventory
+do {"screen": "close"}
+do {"macro": "clean_shot_end"}
+look CSW-32b: owner hovers the icon with the Thermometer carried and reads the three lines
+
+## CSW-33 | Breath and sweat: chilly a puff every 2 s, warm a drip every 2 s, hot every half second (third person)
+@group client
+@commands survival; the End (cold, so chilly breath is on) and the Nether (hot, so warm drips are on), third person shots
+@pass LOOK: puffs in front of the face in the End, drips in the Nether at the stated rates (owner, a short screen recording is better than shots)
+@fails TempClientFx particles
+@from CSW-33
+do {"macro": "clean_shot"}
+do {"cmd": "gamemode survival", "allow_fail": true}
+do {"cmd": "execute in minecraft:the_end run tp @s 383 100 3", "allow_fail": true}
+do {"wait": 40}
+do {"cmd": "execute in minecraft:the_end run fill 380 99 0 386 99 6 minecraft:obsidian", "allow_fail": true}
+do {"cmd": "execute in minecraft:the_end run fill 380 100 0 386 104 6 minecraft:air", "allow_fail": true}
+do {"cmd": "execute in minecraft:the_end run tp @s 383 100 3 180 0"}
+do {"wait": 400}
+do {"wait": 400}
+do {"wait": 400}
+key F5
+do {"wait": 10}
+shot breath_end_a
+do {"wait": 20}
+shot breath_end_b
+key F5
+key F5
+do {"cmd": "execute in minecraft:the_nether run tp @s 383 100 3", "allow_fail": true}
+do {"wait": 40}
+do {"cmd": "execute in minecraft:the_nether run fill 380 99 0 386 104 6 minecraft:stone hollow", "allow_fail": true}
+do {"cmd": "execute in minecraft:the_nether run tp @s 383 100 3 180 0"}
+do {"wait": 400}
+do {"wait": 400}
+key F5
+do {"wait": 10}
+shot sweat_nether_a
+do {"wait": 10}
+shot sweat_nether_b
+key F5
+key F5
+do {"macro": "clean_shot_end"}
+look CSW-33: breath puffs (End) and sweat drips (Nether) visible in third person (owner)
+
+## CSW-34 | Frost overlay on players by depth in powder snow or deep snow; stays about 15 s; melts when warm; flush on armor
+@group client
+@commands fall into powder snow 2 deep, third person shots at feet / hands / shoulders depth; climb out, shots at 5 s and 20 s
+@pass LOOK: feet, then hands, then shoulders by depth; stays about 15 s out of the snow; melts at once when warm; flush with and without armor, wide and slim skins; a second player sees it
+@fails FrostLayer (client render), PlayerFrost (server, depths 2 / 10 / 12 layers, frostTicks 300)
+@owner true
+@from CSW-34
+do {"macro": "clean_shot"}
+do {"cmd": "gamemode survival", "allow_fail": true}
+do {"cmd": "execute in minecraft:overworld run tp @s 403 100 3", "allow_fail": true}
+do {"wait": 40}
+do {"cmd": "execute in minecraft:overworld run fill 400 96 0 406 99 6 minecraft:stone hollow", "allow_fail": true}
+do {"cmd": "execute in minecraft:overworld run fill 401 97 1 405 98 5 minecraft:powder_snow", "allow_fail": true}
+do {"cmd": "execute in minecraft:overworld run tp @s 403 101 3 180 0"}
+do {"wait": 60}
+key F5
+do {"wait": 5}
+shot frost_in_snow
+do {"cmd": "execute in minecraft:overworld run tp @s 403 100 8 180 0"}
+do {"wait": 100}
+shot frost_out_5s
+do {"wait": 300}
+shot frost_out_20s
+key F5
+key F5
+do {"macro": "clean_shot_end"}
+look CSW-34: frost_in_snow overlay at the depth's stage; frost_out_5s still there; frost_out_20s gone (owner; skins and armor variants by hand)
+
+## CQ-CSW-50 | Heat-treated glass: sparkle in a dark room, looks like clear glass, JEI recipe
+@group client
+@commands place creativeelements:heat_treated_glass in a closed dark room, shots; JEI recipe screen
+@pass LOOK: a white wax-off sparkle now and then outside its faces; clear-glass look; JEI shows 8 glass + 1 diamond grit
+@fails HeatTreatedGlassBlock animateTick, the texture row (sources.csv), the recipe
+@from CSW-50
+do {"macro": "clean_shot"}
+do {"cmd": "time set midnight", "allow_fail": true}
+do {"cmd": "execute in minecraft:overworld run tp @s 423 100 3", "allow_fail": true}
+do {"wait": 40}
+do {"cmd": "execute in minecraft:overworld run fill 420 99 0 426 104 6 minecraft:stone hollow", "allow_fail": true}
+do {"cmd": "execute in minecraft:overworld run setblock 423 101 1 creativeelements:heat_treated_glass", "allow_fail": true}
+do {"cmd": "execute in minecraft:overworld run tp @s 423 100 5 180 10"}
+do {"fly": false}
+do {"wait": 40}
+shot glass_dark_a
+do {"wait": 40}
+shot glass_dark_b
+do {"screen": "jei_recipes:creativeelements:heat_treated_glass"}
+do {"wait": 10}
+shot glass_recipe
+do {"screen": "close"}
+do {"macro": "clean_shot_end"}
+look CQ-CSW-50: sparkles in glass_dark_a or _b; glass_recipe 8 glass + 1 diamond grit
+
+## CSW-51 | Soul fire drawn down: soul fire on soul sand points down; regular fire, soul campfire, torch, lantern unchanged
+@group client
+@commands soul fire on soul sand, regular fire on netherrack, a soul campfire, soul torch and soul lantern side by side; shots
+@pass LOOK: soul fire flames point down (tips at the ground, wide part on top), animated; the others unchanged; with SHC Enhanced Fire on too (owner)
+@fails soul fire model / render override (temperature #36)
+@from CSW-51
+do {"macro": "clean_shot"}
+do {"cmd": "execute in minecraft:overworld run tp @s 443 100 3", "allow_fail": true}
+do {"wait": 40}
+do {"cmd": "execute in minecraft:overworld run fill 440 99 0 450 99 6 minecraft:stone", "allow_fail": true}
+do {"cmd": "execute in minecraft:overworld run fill 440 100 0 450 104 6 minecraft:air", "allow_fail": true}
+do {"cmd": "execute in minecraft:overworld run setblock 442 99 3 minecraft:soul_sand", "allow_fail": true}
+do {"cmd": "execute in minecraft:overworld run setblock 442 100 3 minecraft:soul_fire", "allow_fail": true}
+do {"cmd": "execute in minecraft:overworld run setblock 444 99 3 minecraft:netherrack", "allow_fail": true}
+do {"cmd": "execute in minecraft:overworld run setblock 444 100 3 minecraft:fire", "allow_fail": true}
+do {"cmd": "execute in minecraft:overworld run setblock 446 100 3 minecraft:soul_campfire", "allow_fail": true}
+do {"cmd": "execute in minecraft:overworld run setblock 448 100 3 minecraft:soul_torch", "allow_fail": true}
+do {"cmd": "execute in minecraft:overworld run setblock 449 100 3 minecraft:soul_lantern", "allow_fail": true}
+do {"look": {"from": "445.5 101.6 8.5", "yaw": 180, "pitch": 15}}
+do {"wait": 20}
+shot soul_fire_row
+do {"macro": "clean_shot_end"}
+look CSW-51: soul_fire_row: the soul fire points down, the rest normal (owner)
+
+## CQ-CSW-52 | Dirty glass and shatter, seen: panes stay joined; shatter sound
+@group client
+@commands a glass block, a stained glass block and a 3-pane row with fire beside each; a glass wall with lava 2 blocks off; shots
+@pass LOOK: dirty glass and a dirty pane still joined to its neighbors; the wall breaks with the glass sound into shards (states are checked in csw.qb CSW-52)
+@fails GlassHeat, Quark dirty glass models
+@from CSW-52
+do {"macro": "clean_shot"}
+do {"cmd": "execute in minecraft:overworld run tp @s 463 100 3", "allow_fail": true}
+do {"wait": 40}
+do {"cmd": "execute in minecraft:overworld run fill 460 99 0 470 99 8 minecraft:stone", "allow_fail": true}
+do {"cmd": "execute in minecraft:overworld run fill 460 100 0 470 104 8 minecraft:air", "allow_fail": true}
+do {"cmd": "execute in minecraft:overworld run setblock 462 100 2 minecraft:glass", "allow_fail": true}
+do {"cmd": "execute in minecraft:overworld run setblock 464 100 2 minecraft:red_stained_glass", "allow_fail": true}
+do {"cmd": "execute in minecraft:overworld run fill 466 100 1 466 100 3 minecraft:glass_pane", "allow_fail": true}
+do {"cmd": "execute in minecraft:overworld run setblock 463 99 2 minecraft:netherrack", "allow_fail": true}
+do {"cmd": "execute in minecraft:overworld run setblock 463 100 2 minecraft:fire", "allow_fail": true}
+do {"cmd": "execute in minecraft:overworld run setblock 467 99 2 minecraft:netherrack", "allow_fail": true}
+do {"cmd": "execute in minecraft:overworld run setblock 467 100 2 minecraft:fire", "allow_fail": true}
+do {"look": {"from": "464.5 101.6 7.5", "yaw": 180, "pitch": 15}}
+do {"wait": 20}
+shot dirty_glass
+do {"cmd": "execute in minecraft:overworld run fill 462 100 6 466 102 6 minecraft:glass", "allow_fail": true}
+do {"wait": 10}
+do {"cmd": "execute in minecraft:overworld run setblock 464 100 8 minecraft:lava", "allow_fail": true}
+do {"wait": 20}
+shot shattered_wall
+do {"macro": "clean_shot_end"}
+look CQ-CSW-52: dirty_glass shows the soot, the pane row still joined; shattered_wall has shards on the floor (owner hears the sound by hand)
+
+## CSW-53b | WTHIT block heat and keg: lit campfire "Heat: Hot (83)", blue ice "Heat: Freezing (5)", soul torch "Endothermic", unlit furnace none
+@group client
+@commands look at a lit campfire, blue ice, a soul torch, an unlit furnace, a Brewin' keg; a shot each
+@pass LOOK: WTHIT lines "Heat: Hot (83)", "Heat: Freezing (5)", "Heat: Endothermic, toward Warm", none on the furnace; the keg "Temperature: Comfortable (50)" style and "Keg speed: N%"
+@fails WthitBlockHeat (Creative Elements), the keg WTHIT provider (temperature #15)
+@from CSW-53
+do {"macro": "clean_shot"}
+do {"cmd": "execute in minecraft:overworld run tp @s 483 100 3", "allow_fail": true}
+do {"wait": 40}
+do {"cmd": "execute in minecraft:overworld run fill 480 99 0 492 99 6 minecraft:stone", "allow_fail": true}
+do {"cmd": "execute in minecraft:overworld run fill 480 100 0 492 104 6 minecraft:air", "allow_fail": true}
+do {"cmd": "execute in minecraft:overworld run setblock 482 100 3 minecraft:campfire[lit=true]", "allow_fail": true}
+do {"cmd": "execute in minecraft:overworld run setblock 484 100 3 minecraft:blue_ice", "allow_fail": true}
+do {"cmd": "execute in minecraft:overworld run setblock 486 100 3 minecraft:soul_torch", "allow_fail": true}
+do {"cmd": "execute in minecraft:overworld run setblock 488 100 3 minecraft:furnace", "allow_fail": true}
+do {"cmd": "execute in minecraft:overworld run setblock 490 100 3 brewinandchewin:keg", "allow_fail": true}
+do {"look": {"from": "482.5 101.6 5.5", "at": [482.5, 100.3, 3.5]}}
+do {"wait": 10}
+shot wthit_campfire
+do {"look": {"from": "484.5 101.6 5.5", "at": [484.5, 100.5, 3.5]}}
+do {"wait": 10}
+shot wthit_blue_ice
+do {"look": {"from": "486.5 101.6 5.5", "at": [486.5, 100.3, 3.5]}}
+do {"wait": 10}
+shot wthit_soul_torch
+do {"look": {"from": "488.5 101.6 5.5", "at": [488.5, 100.5, 3.5]}}
+do {"wait": 10}
+shot wthit_furnace
+do {"look": {"from": "490.5 101.6 5.5", "at": [490.5, 100.5, 3.5]}}
+do {"wait": 10}
+shot wthit_keg
+do {"macro": "clean_shot_end"}
+look CSW-53b: the five WTHIT shots read as the pass says (owner)
+
+## CSW-05 | Sewing Table: sew goat fur onto an iron chestplate -> insulation tooltip; survives a netherite smithing upgrade
+@group client
+@commands Sewing Table GUI: iron chestplate plus goat fur; tooltip; smithing to netherite
+@pass insulation tooltip on the chestplate, kept after the upgrade
+@fails Cold Sweat sewing (insulation NBT), the smithing carry
+@draft the Sewing Table is a menu craft whose slot layout and result slot are not known to the capture driver (no widget or slot map yet); owner in game, or a later runner maps its slots with `widgets` / `slot_item` first

@@ -1,0 +1,822 @@
+# SPDX-License-Identifier: GPL-3.0-only
+# Scratch run r1206cs (2026-12-06): Frostbitten Backport parts A and B (plan_cold_sweat.md 2.8), server rows.
+# Rows: creative-split #2, temperature #20, #29, #30, #31, #32; tests FBB-01 to FBB-14 (frostbitten_backport.md 3).
+# Section 1: group A superflat (ground y -61), own area x 16000-16420, z 16000-16015; hostiles need difficulty normal,
+# the cow needs spawn-animals. Section 2: group B, fresh worldgen in fixed-biome scratch dimensions zztest:<biome>
+# (one biome everywhere, model r1204 w4_world.qb), 1700 1500 is land on seed 8675309.
+# Not here (client file fbb_client.qb): textures, sounds, subtitles, WTHIT and JEI names, overlay, the chime.
+# The 26.4 ice caves biome (frostbittenbackport:ice_caves) has no switch: it is data only and never generated (CS-93);
+# FBB-14 checks that /locate finds none. FBB-13 runs Terralith's ice caves (terralith:cave/ice_caves).
+# Frostbitten Backport ids are newer than the last /dumpall: rows list them in @absent.
+
+@@section 1
+@@title r1206cs Frostbitten Backport, superflat (FBB-01 to FBB-12)
+@@phase server
+@@date 2026-12-06
+@@reviewed 2026-12-06
+@@jars frostbittenbackport creativecommon creativecompat creativebrewing creativedevtools
+@@sources feature_writeup/frostbitten_backport.md
+@@code development/frostbittenBackport kubejs/data/frostbittenbackport/kubejs kubejs/server_scripts/other/frostbitten_backport.js
+@@prep difficulty=normal spawn-monsters=true spawn-animals=true
+@@table world
+
+## FBB-01 | Frostbitten: 24 health, stands on powder snow where a zombie sinks, burns in daylight
+@group A
+@commands night: a Frostbitten and a zombie (movement speed 0) summoned on 2-deep powder snow pads, tickwarp 100, entity reads; noon: a Frostbitten on stone, tickwarp 200, NBT read
+@pass FBB-01 server part: Frostbitten `health=24 max=24` at y -58 (on top of the snow); the zombie sank to y -60; at noon the Frostbitten has `Fire` above 0 and health under 24
+@fails entity/Frostbitten (attributes, isSunSensitive); data/minecraft/tags/entity_types/powder_snow_walkable_mobs.json in the jar
+@absent frostbittenbackport:frostbitten (registered after the last /dumpall)
+@from FBB-01
+pace 1
+> gamerule doDaylightCycle false
+> gamerule doMobSpawning false
+> time set 18000
+> forceload add 16000 16000 16031 16015
+sleep 3
+> fill 16000 -61 16000 16031 -61 16015 minecraft:stone
+> fill 16000 -60 16000 16031 -54 16015 minecraft:air
+> fill 16002 -60 16002 16004 -59 16004 minecraft:powder_snow
+> fill 16008 -60 16002 16010 -59 16004 minecraft:powder_snow
+> summon frostbittenbackport:frostbitten 16003.5 -58 16003.5 {Tags:["fb01a"],PersistenceRequired:1b,Attributes:[{Name:"generic.movement_speed",Base:0.0d}]}
+> summon minecraft:zombie 16009.5 -58 16003.5 {Tags:["fb01z"],PersistenceRequired:1b,Attributes:[{Name:"generic.movement_speed",Base:0.0d}]}
+> cdevtest tickwarp 100
+waitlog verb=tickwarp end=done 60
+> cdevtest entities 16003 -59 16003 3 type=frostbittenbackport:frostbitten
+> cdevtest entities 16009 -59 16003 3 type=minecraft:zombie
+expect verb=entities type=frostbittenbackport:frostbitten uuid=\S+ x=16003\.5 y=-(58|57\.9\d*)\b.* health=24 max=24
+expect verb=entities type=minecraft:zombie uuid=\S+ x=16009\.5 y=-(60|59\.9\d*)\b
+> kill @e[tag=fb01a]
+> kill @e[tag=fb01z]
+> weather clear 100000
+> time set 6000
+> summon frostbittenbackport:frostbitten 16020.5 -60 16008.5 {Tags:["fb01b"],PersistenceRequired:1b,Attributes:[{Name:"generic.movement_speed",Base:0.0d}]}
+> summon minecraft:zombie 16026.5 -60 16008.5 {Tags:["fb01c"],PersistenceRequired:1b,Attributes:[{Name:"generic.movement_speed",Base:0.0d}]}
+> cdevtest tickwarp 200
+waitlog verb=tickwarp end=done 60
+> cdevtest entities 16026 -60 16008 3 type=minecraft:zombie nbt
+> cdevtest entities 16020 -60 16008 3 type=frostbittenbackport:frostbitten nbt
+expect verb=entities type=minecraft:zombie .*Fire:[1-9]\d*s
+expect verb=entities type=frostbittenbackport:frostbitten .*health=(1?\d|2[0-3])(\.\d+)? max=24
+expect verb=entities type=frostbittenbackport:frostbitten .*Fire:[1-9]\d*s
+> kill @e[tag=fb01b]
+> kill @e[tag=fb01c]
+> time set 18000
+> forceload remove 16000 16000 16031 16015
+reject Unknown or incomplete command|Incorrect argument|Unable to summon entity
+
+## FBB-02 | Frostbitten throws ice balls at range (3 damage) and keeps its ball; melee gives Freezing
+@group A
+@commands night; a Frostbitten holding an ice ball 10 blocks from a NoAI MCA villager (both fixed in place), tickwarp 200, golem health and the Frostbitten's hand; a second Frostbitten without a ball 0.6 blocks (inside melee reach, its speed is 0) from another NoAI MCA villager, tickwarp 100, its NBT
+@pass FBB-02: the far villager lost health (hit by ice balls) and the Frostbitten still holds `frostbittenbackport:ice_ball`; the near villager has `TicksFrozen` above 0 (Freezing from the hit) and lost health
+@fails FrostbittenGoals.Throw / Melee, IceBall damage (speed x 1.3 rounded up, MOB_THROW_SPEED 1.6), FreezingEvents
+@absent frostbittenbackport:frostbitten frostbittenbackport:ice_ball (registered after the last /dumpall)
+@from FBB-02
+pace 1
+> gamerule doDaylightCycle false
+> gamerule doMobSpawning false
+> time set 18000
+> forceload add 16040 16000 16071 16015
+> forceload add 16100 16000 16115 16015
+sleep 3
+> fill 16040 -61 16000 16071 -61 16015 minecraft:stone
+> fill 16040 -60 16000 16071 -54 16015 minecraft:air
+> fill 16100 -61 16000 16115 -61 16015 minecraft:stone
+> fill 16100 -60 16000 16115 -54 16015 minecraft:air
+> summon mca:male_villager 16060.5 -60 16008.5 {Tags:["fb02g"],NoAI:1b,PersistenceRequired:1b}
+> summon frostbittenbackport:frostbitten 16050.5 -60 16008.5 {Tags:["fb02f"],PersistenceRequired:1b,HandItems:[{id:"frostbittenbackport:ice_ball",Count:1b},{}],HandDropChances:[0.0f,0.0f],Attributes:[{Name:"generic.movement_speed",Base:0.0d}]}
+> summon mca:female_villager 16107.5 -60 16008.5 {Tags:["fb02h"],NoAI:1b,PersistenceRequired:1b,Health:400.0f,Attributes:[{Name:"generic.max_health",Base:400.0d}]}
+> summon frostbittenbackport:frostbitten 16106.9 -60 16008.5 {Tags:["fb02m"],PersistenceRequired:1b,Attributes:[{Name:"generic.movement_speed",Base:0.0d}]}
+> cdevtest tickwarp 200
+waitlog verb=tickwarp end=done 60
+> cdevtest entities 16060 -60 16008 2 type=mca:male_villager
+> cdevtest entities 16050 -60 16008 2 type=frostbittenbackport:frostbitten nbt
+> cdevtest entities 16107 -60 16008 1 type=mca:female_villager nbt
+expect verb=entities type=mca:male_villager uuid=\S+ x=16060\.5 .*health=(\d|1\d)(\.\d+)? max=20
+expect verb=entities type=frostbittenbackport:frostbitten uuid=\S+ x=16050\.5 .*HandItems:\[\{[^}]*frostbittenbackport:ice_ball
+expect verb=entities type=mca:female_villager uuid=\S+ x=16107\.5 .*health=(?!400(\.0+)? )\d+(\.\d+)? max=400
+expect verb=entities type=mca:female_villager uuid=\S+ x=16107\.5 .*TicksFrozen:[1-9]\d*
+look FBB-02: the near villager's ActiveEffects (in the NBT) carry the Freezing effect; the far villager's health fell by about 3 a hit
+> kill @e[tag=fb02g]
+> kill @e[tag=fb02f]
+> kill @e[tag=fb02h]
+> kill @e[tag=fb02m]
+> kill @e[type=frostbittenbackport:ice_ball]
+> forceload remove 16040 16000 16071 16015
+> forceload remove 16100 16000 16115 16015
+reject Unknown or incomplete command|Incorrect argument|Unable to summon entity
+
+## FBB-03 | Freezing effect: frozen ticks build and hold, 1.5 freeze damage; the potions brew
+@group A
+@commands a vulnerable bot gets `frostbittenbackport:freezing` 30 s, tickwarp 160, TicksFrozen and the player read; tickwarp 200, health; `/cdevtest potion` for the brews
+@pass FBB-03 server part: TicksFrozen 140 or more after 160 ticks; the effect reads `frostbittenbackport:freezing:0:`; health after 200 more ticks is down in 1.5 steps; awkward + ice ball -> Freezing, + redstone -> long Freezing, water + ice ball -> mundane, + gunpowder -> splash Freezing
+@fails effect/FreezingEffect, FreezingEvents (damage x1.5); potion mixes FBRegistry and Creative Brewing potions.js FB_POTION_MIXES
+@absent frostbittenbackport:freezing frostbittenbackport:long_freezing frostbittenbackport:ice_ball (registered after the last /dumpall)
+@from FBB-03
+pace 1
+> gamerule naturalRegeneration false
+> forceload add 16120 16000 16135 16015
+sleep 3
+> fill 16120 -61 16000 16135 -61 16015 minecraft:stone
+> fill 16120 -60 16000 16135 -54 16015 minecraft:air
+> pbot spawn fb3a 16124.5 -60 16008.5 minecraft:overworld survival
+sleep 5
+> pbot vulnerable fb3a on
+> clear fb3a
+> effect clear fb3a
+> effect give fb3a frostbittenbackport:freezing 30 0
+> cdevtest tickwarp 160
+waitlog verb=tickwarp end=done 60
+> data get entity fb3a TicksFrozen
+> cdevtest player fb3a
+expect fb3a has the following entity data: (1[4-9]\d|[2-9]\d\d)$
+expect name=fb3a effects=\S*frostbittenbackport:freezing:0:
+> cdevtest tickwarp 200
+waitlog verb=tickwarp end=done 60
+> cdevtest player fb3a
+expect verb=player name=fb3a .*health=(\d|1[0-3])(\.\d+)? max=20
+> cdevtest potion frostbittenbackport:freezing
+> cdevtest potion minecraft:awkward frostbittenbackport:ice_ball
+> cdevtest potion frostbittenbackport:freezing minecraft:redstone
+> cdevtest potion minecraft:water frostbittenbackport:ice_ball
+> cdevtest potion frostbittenbackport:freezing minecraft:gunpowder
+waitlog verb=potion potion=frostbittenbackport:freezing ingredient=minecraft:gunpowder 20
+expect verb=potion potion=frostbittenbackport:freezing registered=true
+expect verb=potion potion=minecraft:awkward ingredient=frostbittenbackport:ice_ball output="minecraft:potion frostbittenbackport:freezing"
+expect verb=potion potion=frostbittenbackport:freezing ingredient=minecraft:redstone output="minecraft:potion frostbittenbackport:long_freezing"
+expect verb=potion potion=minecraft:water ingredient=frostbittenbackport:ice_ball output="minecraft:potion minecraft:mundane"
+expect verb=potion potion=frostbittenbackport:freezing ingredient=minecraft:gunpowder output="minecraft:splash_potion frostbittenbackport:freezing"
+look FBB-03: health fell from about 18.6 (read 1) to about 10 (read 2): 5 or 6 freeze hits of 1.5 in 200 ticks, other cold damage adds fractions
+> pbot remove fb3a
+> gamerule naturalRegeneration true
+> forceload remove 16120 16000 16135 16015
+reject Unknown or incomplete command|Incorrect argument
+
+## FBB-04 | Ice ball: X recipe, hammered to 2 ice cubes, a thrown one does 2 to a cow, a dispenser shoots them
+@group A
+@commands `/cdevtest makes` and `rdetail` for the ice ball and the ice cubes; a bot throws one at a fixed cow 4 blocks off; a powered dispenser with 4 ice balls
+@pass FBB-04: a shaped recipe of 2 snow + 2 ice makes 1 ice ball; `ice_cubes_from_ice_ball` makes 2 neapolitan:ice_cubes; the cow reads `health=8 max=10`; the dispenser holds 3 and no ice ball item lies in front of it
+@fails kubejs/data/frostbittenbackport/kubejs/recipes.js (global.NCH shaped, hammering needs immersiveengineering and neapolitan); IceBallItem, the dispenser behavior in FrostbittenBackport setup
+@absent frostbittenbackport:ice_ball (registered after the last /dumpall)
+@from FBB-04
+pace 1
+> gamerule doDaylightCycle false
+> gamerule doMobSpawning false
+> time set 6000
+> forceload add 16140 16000 16171 16015
+sleep 3
+> fill 16140 -61 16000 16171 -61 16015 minecraft:stone
+> fill 16140 -60 16000 16171 -54 16015 minecraft:air
+> cdevtest makes frostbittenbackport:ice_ball
+capture IBR verb=makes id=(\S+) result=frostbittenbackport:ice_ball\*1 serializer=minecraft:crafting_shaped
+> cdevtest rdetail {IBR}
+waitlog verb=rdetail id=\S+ serializer=minecraft:crafting_shaped result=frostbittenbackport:ice_ball\*1 ingredients= 20
+expect verb=rdetail id=\S+ serializer=minecraft:crafting_shaped result=frostbittenbackport:ice_ball\*1 ingredients=minecraft:snow,minecraft:ice,minecraft:ice,minecraft:snow\b
+> cdevtest makes neapolitan:ice_cubes
+waitlog verb=makes id=\S*ice_cubes_from_ice_ball\S* result=neapolitan:ice_cubes\*2 20
+> summon minecraft:cow 16148.5 -60 16008.5 {Tags:["fb04c"],PersistenceRequired:1b,Attributes:[{Name:"generic.movement_speed",Base:0.0d}]}
+> pbot spawn fb4a 16144.5 -60 16008.5 minecraft:overworld survival
+sleep 5
+> clear fb4a
+> pbot inv fb4a set 0 frostbittenbackport:ice_ball 4
+> pbot inv fb4a select 0
+> pbot lookat fb4a 16148.5 -59.4 16008.5
+> pbot useitem fb4a main
+sleep 3
+> cdevtest entities 16148 -60 16008 2 type=minecraft:cow
+expect verb=entities type=minecraft:cow uuid=\S+ x=161[45]\d(\.\d+)? .*health=8 max=10
+> setblock 16160 -60 16008 minecraft:dispenser[facing=east]{Items:[{Slot:0b,id:"frostbittenbackport:ice_ball",Count:4b}]}
+sleep 1
+> setblock 16160 -60 16009 minecraft:redstone_block
+sleep 2
+> cdevtest inv 16160 -60 16008
+> cdevtest items 16166 -60 16008 6
+expect verb=inv slot=0 item=frostbittenbackport:ice_ball\*3\b
+reject verb=items items=\S*frostbittenbackport:ice_ball
+> kill @e[tag=fb04c]
+> pbot remove fb4a
+> fill 16140 -60 16000 16171 -54 16015 minecraft:air
+> forceload remove 16140 16000 16171 16015
+reject Unknown or incomplete command|Incorrect argument|Unable to summon entity
+
+## FBB-05 | Powder snow conversions: zombie -> Frostbitten, husk and drowned -> zombie, skeleton -> stray; leather boots stop it; leaving resets it
+@group A
+@commands night; seven mobs (movement speed 0) in 1x1 powder snow pits 2 deep: zombie, husk, drowned, skeleton, zombie and skeleton in leather boots, a zombie that is moved out after 200 ticks and back; tickwarp 200, move, tickwarp 300, reads; tickwarp 200, read the moved one
+@pass FBB-05: after 510 ticks the pits hold a Frostbitten, a zombie (was husk), a zombie (was drowned), a stray; the booted zombie and skeleton are unchanged; the moved zombie has no `frostbittenbackport:freeze` data right after leaving, is still a zombie 310 ticks after its return and a Frostbitten 200 ticks later
+@fails conversion/PowderSnowConversion (140 + 300 ticks, freezeImmuneArmor), mixin/SkeletonFreezeMixin; [conversions] powderSnow, skeletonLeather in frostbittenbackport-common.toml
+@absent frostbittenbackport:frostbitten (registered after the last /dumpall)
+@from FBB-05
+pace 0.5
+> gamerule doDaylightCycle false
+> gamerule doMobSpawning false
+> time set 18000
+> forceload add 16180 16000 16211 16015
+sleep 3
+> fill 16180 -61 16000 16211 -61 16015 minecraft:stone
+> fill 16180 -60 16000 16211 -54 16015 minecraft:air
+> fill 16180 -60 16004 16211 -59 16012 minecraft:stone
+> fill 16182 -60 16008 16182 -59 16008 minecraft:powder_snow
+> fill 16186 -60 16008 16186 -59 16008 minecraft:powder_snow
+> fill 16190 -60 16008 16190 -59 16008 minecraft:powder_snow
+> fill 16194 -60 16008 16194 -59 16008 minecraft:powder_snow
+> fill 16198 -60 16008 16198 -59 16008 minecraft:powder_snow
+> fill 16202 -60 16008 16202 -59 16008 minecraft:powder_snow
+> fill 16206 -60 16008 16206 -59 16008 minecraft:powder_snow
+> summon minecraft:zombie 16182.5 -59 16008.5 {Tags:["fb5z"],PersistenceRequired:1b,CanPickUpLoot:0b,Attributes:[{Name:"generic.movement_speed",Base:0.0d}]}
+> summon minecraft:husk 16186.5 -59 16008.5 {Tags:["fb5h"],PersistenceRequired:1b,CanPickUpLoot:0b,Attributes:[{Name:"generic.movement_speed",Base:0.0d}]}
+> summon minecraft:drowned 16190.5 -59 16008.5 {Tags:["fb5d"],PersistenceRequired:1b,CanPickUpLoot:0b,Attributes:[{Name:"generic.movement_speed",Base:0.0d}]}
+> summon minecraft:skeleton 16194.5 -59 16008.5 {Tags:["fb5s"],PersistenceRequired:1b,CanPickUpLoot:0b,Attributes:[{Name:"generic.movement_speed",Base:0.0d}]}
+> summon minecraft:zombie 16198.5 -59 16008.5 {Tags:["fb5zb"],PersistenceRequired:1b,CanPickUpLoot:0b,ArmorItems:[{id:"minecraft:leather_boots",Count:1b},{},{},{}],Attributes:[{Name:"generic.movement_speed",Base:0.0d}]}
+> summon minecraft:skeleton 16202.5 -59 16008.5 {Tags:["fb5sb"],PersistenceRequired:1b,CanPickUpLoot:0b,ArmorItems:[{id:"minecraft:leather_boots",Count:1b},{},{},{}],Attributes:[{Name:"generic.movement_speed",Base:0.0d}]}
+> summon minecraft:zombie 16206.5 -59 16008.5 {Tags:["fb5zc"],PersistenceRequired:1b,CanPickUpLoot:0b,Attributes:[{Name:"generic.movement_speed",Base:0.0d}]}
+> cdevtest tickwarp 200
+waitlog verb=tickwarp end=done 60
+> tp @e[tag=fb5zc,limit=1] 16208.5 -58 16008.5
+> cdevtest tickwarp 10
+waitlog verb=tickwarp end=done 60
+> cdevtest entities 16208 -58 16008 1 type=minecraft:zombie nbt
+waitlog verb=entities type=minecraft:zombie uuid=\S+ x=16208\.5 20
+> tp @e[tag=fb5zc,limit=1] 16206.5 -59 16008.5
+> cdevtest tickwarp 300
+waitlog verb=tickwarp end=done 60
+> cdevtest entities 16182 -60 16008 1
+> cdevtest entities 16186 -60 16008 1
+> cdevtest entities 16190 -60 16008 1
+> cdevtest entities 16194 -60 16008 1
+> cdevtest entities 16198 -60 16008 1
+> cdevtest entities 16202 -60 16008 1
+> cdevtest entities 16206 -60 16008 1
+expect verb=entities type=frostbittenbackport:frostbitten uuid=\S+ x=16182\.5
+expect verb=entities type=minecraft:zombie uuid=\S+ x=16186\.5
+expect verb=entities type=minecraft:zombie uuid=\S+ x=16190\.5
+expect verb=entities type=minecraft:stray uuid=\S+ x=16194\.5
+expect verb=entities type=minecraft:zombie uuid=\S+ x=16198\.5
+expect verb=entities type=minecraft:skeleton uuid=\S+ x=16202\.5
+expect verb=entities type=minecraft:zombie uuid=\S+ x=16206\.5
+reject verb=entities type=minecraft:zombie uuid=\S+ x=16208\.5 .*frostbittenbackport:freeze
+> cdevtest tickwarp 200
+waitlog verb=tickwarp end=done 60
+> cdevtest entities 16206 -60 16008 1
+waitlog verb=entities type=frostbittenbackport:frostbitten uuid=\S+ x=16206\.5 20
+> kill @e[x=16180,y=-62,z=16000,dx=32,dy=10,dz=16,type=!minecraft:player]
+> forceload remove 16180 16000 16211 16015
+reject Unknown or incomplete command|Incorrect argument|Unable to summon entity
+
+## FBB-06 | Frostbitten drops rotten flesh and ice balls; the sharp icicle: +1.5 damage, -2.0 speed, breaks after 4 hits
+@group A
+@commands `/cdevtest kill` 40 Frostbitten; `item` and `attrs` of the sharp icicle; a bot hits a NoAI iron golem 4 times with one
+@pass FBB-06 server part: kill drops hold minecraft:rotten_flesh and frostbittenbackport:ice_ball; the icicle `max_damage=4`, attack_damage 1.5 and attack_speed -2; the first hit takes the golem from 100 to 97.5; after the 4th hit the bot's main hand is empty
+@fails loot_tables/entities/frostbitten.json; item/SharpIcicleItem (hurtAndBreak), FBRegistry durability
+@absent frostbittenbackport:frostbitten frostbittenbackport:ice_ball frostbittenbackport:sharp_icicle (registered after the last /dumpall)
+@from FBB-06
+pace 1
+> gamerule doDaylightCycle false
+> gamerule doMobSpawning false
+> time set 18000
+> forceload add 16220 16000 16235 16015
+sleep 3
+> fill 16220 -61 16000 16235 -61 16015 minecraft:stone
+> fill 16220 -60 16000 16235 -54 16015 minecraft:air
+> cdevtest kill 16222 -60 16004 frostbittenbackport:frostbitten n=40
+waitlog verb=kill drops= 120
+expect verb=kill type=frostbittenbackport:frostbitten n=40 killed=40
+expect verb=kill drops=\S*minecraft:rotten_flesh:\d+
+expect verb=kill drops=\S*frostbittenbackport:ice_ball:\d+
+> cdevtest item frostbittenbackport:sharp_icicle
+> cdevtest attrs frostbittenbackport:sharp_icicle
+expect verb=item item=frostbittenbackport:sharp_icicle .*max_damage=4 max_stack=1\b
+expect verb=attrs slot=mainhand attribute=minecraft:generic.attack_damage op=ADDITION amount=1\.5\b
+expect verb=attrs slot=mainhand attribute=minecraft:generic.attack_speed op=ADDITION amount=-2(\.0)?\b
+> summon minecraft:iron_golem 16230.5 -60 16008.5 {Tags:["fb6g"],NoAI:1b,PersistenceRequired:1b}
+> pbot spawn fb6a 16228.5 -60 16008.5 minecraft:overworld survival
+sleep 5
+> clear fb6a
+> pbot inv fb6a set 0 frostbittenbackport:sharp_icicle 1
+> pbot inv fb6a select 0
+> pbot attack fb6a @e[tag=fb6g,limit=1]
+> pbot attack fb6a @e[tag=fb6g,limit=1]
+> pbot attack fb6a @e[tag=fb6g,limit=1]
+> pbot attack fb6a @e[tag=fb6g,limit=1]
+waitlog verb=pbot\.attack bot=fb6a .*health_before=9\d 20
+expect verb=pbot\.attack bot=fb6a target=minecraft:iron_golem strength=1 main=frostbittenbackport:sharp_icicle\*1\S* health_before=100 health_after=97\.5
+> pbot inv fb6a get
+waitlog verb=pbot\.inv bot=fb6a 20
+look FBB-06: the 4th attack line, or the inv read after it, shows the main hand empty (the icicle broke); kill drop counts near 1 rotten flesh and 1.5 ice balls a kill
+> kill @e[tag=fb6g]
+> pbot remove fb6a
+> kill @e[type=minecraft:item,x=16220,y=-62,z=16000,dx=16,dy=10,dz=16]
+> forceload remove 16220 16000 16235 16015
+reject Unknown or incomplete command|Incorrect argument|Unable to summon entity
+
+## FBB-07 | Ice and snow blocks: recipes, stonecutter set, mineable tags, drops with the right tool only
+@group A
+@commands `/cdevtest makes` for the nine 26.4 blocks; `tagsof` snow bricks and packed ice bricks; place each, `/cdevtest loot` with a shovel or pickaxe and bare-handed
+@pass FBB-07 server part: each block has its crafting recipe; packed ice -> bricks, slab (2), stairs, wall, chiseled in the stonecutter; snow bricks in minecraft:mineable/shovel, packed ice bricks in minecraft:mineable/pickaxe; each drops itself with its tool and nothing bare-handed
+@fails kubejs/data/frostbittenbackport/kubejs/blocks.js; block/FBBlocks (requiresCorrectToolForDrops); data/minecraft/tags/blocks/mineable in the jar; loot_tables/blocks
+@absent frostbittenbackport:snow_bricks frostbittenbackport:snow_brick_slab frostbittenbackport:snow_brick_stairs frostbittenbackport:snow_brick_wall frostbittenbackport:packed_ice_bricks frostbittenbackport:packed_ice_brick_slab frostbittenbackport:packed_ice_brick_stairs frostbittenbackport:packed_ice_brick_wall frostbittenbackport:chiseled_packed_ice (registered after the last /dumpall)
+@from FBB-07
+pace 0.5
+> forceload add 16240 16000 16255 16015
+sleep 3
+> fill 16240 -61 16000 16255 -61 16015 minecraft:stone
+> fill 16240 -60 16000 16255 -54 16015 minecraft:air
+> cdevtest makes frostbittenbackport:snow_bricks
+> cdevtest makes frostbittenbackport:snow_brick_slab
+> cdevtest makes frostbittenbackport:snow_brick_stairs
+> cdevtest makes frostbittenbackport:snow_brick_wall
+> cdevtest makes frostbittenbackport:packed_ice_bricks
+> cdevtest makes frostbittenbackport:packed_ice_brick_slab
+> cdevtest makes frostbittenbackport:packed_ice_brick_stairs
+> cdevtest makes frostbittenbackport:packed_ice_brick_wall
+> cdevtest makes frostbittenbackport:chiseled_packed_ice
+waitlog verb=makes id=\S+ result=frostbittenbackport:chiseled_packed_ice\*1 serializer=minecraft:crafting_shaped 20
+expect verb=makes id=\S+ result=frostbittenbackport:snow_bricks\*4 serializer=minecraft:crafting_shaped
+expect verb=makes id=\S+ result=frostbittenbackport:snow_brick_slab\*6 serializer=minecraft:crafting_shaped
+expect verb=makes id=\S+ result=frostbittenbackport:snow_brick_stairs\*4 serializer=minecraft:crafting_shaped
+expect verb=makes id=\S+ result=frostbittenbackport:snow_brick_wall\*6 serializer=minecraft:crafting_shaped
+expect verb=makes id=\S+ result=frostbittenbackport:packed_ice_bricks\*4 serializer=minecraft:crafting_shaped
+expect verb=makes id=\S+ result=frostbittenbackport:packed_ice_bricks\*1 serializer=minecraft:stonecutting
+expect verb=makes id=\S+_from_packed_ice result=frostbittenbackport:packed_ice_brick_slab\*2 serializer=minecraft:stonecutting
+expect verb=makes id=\S+_from_packed_ice result=frostbittenbackport:packed_ice_brick_stairs\*1 serializer=minecraft:stonecutting
+expect verb=makes id=\S+_from_packed_ice result=frostbittenbackport:packed_ice_brick_wall\*1 serializer=minecraft:stonecutting
+expect verb=makes id=\S+_from_packed_ice result=frostbittenbackport:chiseled_packed_ice\*1 serializer=minecraft:stonecutting
+> cdevtest tagsof frostbittenbackport:snow_bricks
+> cdevtest tagsof frostbittenbackport:packed_ice_bricks
+expect verb=tagsof id=frostbittenbackport:snow_bricks block_tags=\S*minecraft:mineable/shovel
+expect verb=tagsof id=frostbittenbackport:packed_ice_bricks block_tags=\S*minecraft:mineable/pickaxe
+> setblock 16242 -60 16004 frostbittenbackport:snow_bricks
+> setblock 16244 -60 16004 frostbittenbackport:packed_ice_bricks
+> setblock 16246 -60 16004 frostbittenbackport:chiseled_packed_ice
+> setblock 16248 -60 16004 frostbittenbackport:snow_brick_slab
+> setblock 16250 -60 16004 frostbittenbackport:packed_ice_brick_wall
+> cdevtest loot 16242 -60 16004 tool=minecraft:iron_shovel
+> cdevtest loot 16244 -60 16004 tool=minecraft:iron_pickaxe
+> cdevtest loot 16246 -60 16004 tool=minecraft:iron_pickaxe
+> cdevtest loot 16248 -60 16004 tool=minecraft:iron_shovel
+> cdevtest loot 16250 -60 16004 tool=minecraft:iron_pickaxe
+expect verb=loot state=frostbittenbackport:snow_bricks tool=minecraft:iron_shovel\S* rolls=1 drops=frostbittenbackport:snow_bricks:1$
+expect verb=loot state=frostbittenbackport:packed_ice_bricks tool=minecraft:iron_pickaxe\S* rolls=1 drops=frostbittenbackport:packed_ice_bricks:1$
+# bare hands: the loot verb ignores requiresCorrectToolForDrops (r1206cs3 log: drops the block), so break with the fake player
+> cdevtest break 16242 -60 16004
+sleep 1
+> cdevtest break 16244 -60 16004
+sleep 1
+expect verb=break who=fake broken=true before="?frostbittenbackport:snow_bricks"? after=minecraft:air main=empty
+expect verb=break who=fake broken=true before="?frostbittenbackport:packed_ice_bricks"? after=minecraft:air main=empty
+reject verb=break drops=\S*frostbittenbackport:(snow|packed_ice)_bricks
+expect verb=loot state=frostbittenbackport:chiseled_packed_ice tool=minecraft:iron_pickaxe\S* rolls=1 drops=frostbittenbackport:chiseled_packed_ice:1$
+expect verb=loot state="frostbittenbackport:snow_brick_slab\[[^]]*\]" tool=minecraft:iron_shovel\S* rolls=1 drops=frostbittenbackport:snow_brick_slab:1$
+expect verb=loot state="frostbittenbackport:packed_ice_brick_wall\[[^]]*\]" tool=minecraft:iron_pickaxe\S* rolls=1 drops=frostbittenbackport:packed_ice_brick_wall:1$
+> fill 16240 -60 16000 16255 -54 16015 minecraft:air
+> forceload remove 16240 16000 16255 16015
+reject Unknown or incomplete command|Incorrect argument
+
+## FBB-08 | Pack recipes: one square recipe each; Immersive Weathering and Architects Palette sets from the 26.4 bricks in the stonecutter
+@group A
+@commands `/cdevtest makes` for Immersive Weathering's snow brick set and Architects Palette's polished packed ice set; `uses` of the 26.4 bricks
+@pass FBB-08: no crafting recipe left with id immersive_weathering:snow_bricks or architects_palette:polished_packed_ice; snow bricks (IW) and polished packed ice come from the stonecutter; 26.4 snow bricks have at least 5 stonecutting uses, 26.4 packed ice bricks at least 11 (own 4 + Architects Palette 7)
+@fails kubejs/server_scripts/other/frostbitten_backport.js (global.NCH remove and stonecutting); item_dict keys for the IW and AP ids
+@absent frostbittenbackport:snow_bricks frostbittenbackport:packed_ice_bricks (registered after the last /dumpall)
+@from FBB-08
+pace 0.5
+> cdevtest makes immersive_weathering:snow_bricks
+> cdevtest makes immersive_weathering:snow_brick_slab
+> cdevtest makes immersive_weathering:snow_brick_vertical_slab
+> cdevtest makes architects_palette:polished_packed_ice
+> cdevtest makes architects_palette:packed_ice_pillar
+> cdevtest uses frostbittenbackport:snow_bricks
+> cdevtest uses frostbittenbackport:packed_ice_bricks
+waitlog verb=uses item=frostbittenbackport:packed_ice_bricks alone= 30
+expect verb=makes id=\S+ result=immersive_weathering:snow_bricks\*1 serializer=minecraft:stonecutting
+expect verb=makes id=\S+ result=immersive_weathering:snow_brick_slab\*2 serializer=minecraft:stonecutting
+expect verb=makes id=\S+ result=immersive_weathering:snow_brick_vertical_slab\*2 serializer=minecraft:stonecutting
+expect verb=makes id=\S+ result=architects_palette:polished_packed_ice\*1 serializer=minecraft:stonecutting
+expect verb=makes id=\S+ result=architects_palette:packed_ice_pillar\*1 serializer=minecraft:stonecutting
+reject verb=(makes|uses) id=immersive_weathering:snow_bricks\b
+reject verb=(makes|uses) id=architects_palette:polished_packed_ice\b
+count verb=uses id=\S+ alone=\S+ serializer=minecraft:stonecutting >= 16
+look FBB-08: of the stonecutting uses, at least 5 are the snow bricks' (IW set) and at least 11 the packed ice bricks' (own set plus AP); the count above is the two together
+reject Unknown or incomplete command|Incorrect argument
+
+## FBB-09 | Ice crystal: faces out from floor, wall and ceiling, light 4, takes water, drops itself
+@group A
+@commands a stone floor, wall and ceiling; `/cdevtest use` with an ice crystal on each face; `state` reads; a water bucket used on the floor crystal; `break` it
+@pass FBB-09 server part: floor crystal `facing=up`, wall `facing=east`, ceiling `facing=down`; light_block=4 at a crystal; after the bucket `waterlogged=true`; the broken wall crystal drops frostbittenbackport:ice_crystal:1
+@fails block/IceCrystalBlock (AmethystClusterBlock), FBBlocks lightLevel; loot_tables/blocks/ice_crystal.json
+@absent frostbittenbackport:ice_crystal (registered after the last /dumpall)
+@from FBB-09
+pace 1
+> forceload add 16260 16000 16275 16015
+sleep 3
+> fill 16260 -61 16000 16275 -61 16015 minecraft:stone
+> fill 16260 -60 16000 16275 -54 16015 minecraft:air
+> setblock 16264 -60 16008 minecraft:stone
+> setblock 16268 -57 16008 minecraft:stone
+> cdevtest use 16262 -61 16008 held=frostbittenbackport:ice_crystal face=up
+> cdevtest use 16264 -60 16008 held=frostbittenbackport:ice_crystal face=east
+> cdevtest use 16268 -57 16008 held=frostbittenbackport:ice_crystal face=down
+> cdevtest state 16262 -60 16008
+> cdevtest state 16265 -60 16008
+> cdevtest state 16268 -58 16008
+expect verb=state pos=16262,-60,16008 state="frostbittenbackport:ice_crystal\[facing=up,waterlogged=false\]" .*light_block=4\b
+expect verb=state pos=16265,-60,16008 state="frostbittenbackport:ice_crystal\[facing=east,waterlogged=false\]"
+expect verb=state pos=16268,-58,16008 state="frostbittenbackport:ice_crystal\[facing=down,waterlogged=false\]"
+# r1206cs5 and r1206cs6: a bot bucket use places nothing, and water beside the crystal did not waterlog it in 100 ticks.
+# Place a second crystal INTO a water source cell instead (the placement state takes the fluid; untested edit, r1206cs6 judge)
+> setblock 16270 -60 16008 minecraft:water
+> cdevtest use 16270 -61 16008 held=frostbittenbackport:ice_crystal face=up
+> cdevtest state 16270 -60 16008
+expect verb=state pos=16270,-60,16008 state="frostbittenbackport:ice_crystal\[facing=up,waterlogged=true\]"
+> cdevtest break 16265 -60 16008
+waitlog verb=break drops= 20
+expect verb=break drops=frostbittenbackport:ice_crystal:1 stacks=1
+> fill 16260 -60 16000 16275 -54 16015 minecraft:air
+> forceload remove 16260 16000 16275 16015
+reject Unknown or incomplete command|Incorrect argument
+
+## FBB-10 | One icicle item: Immersive Weathering's icicle places thin or thick about half and half; an added segment keeps the column's type; a thin one drops IW's item
+@group A
+@commands a stone ceiling at y -56 over 20 columns; `/cdevtest use` with immersive_weathering:icicle under each; count each type; use again under 4 columns and compare the second segment's id with the first; break a set thin icicle
+@pass FBB-10 server part: 20 icicles at y -57, at least 3 of each type (both shares near 10); each second segment has the same block id as the first; breaking a thin icicle drops immersive_weathering:icicle:1
+@fails Creative Compat IwIciclePlaceMixin ([icicles] sharedItemThinChance), Creative Common item merge fb_icicle -> icicle (startup_scripts/removed/item_merges.js)
+@absent frostbittenbackport:icicle (registered after the last /dumpall)
+@from FBB-10
+pace 0.5
+> forceload add 16280 16000 16311 16015
+sleep 3
+> fill 16280 -61 16000 16311 -61 16015 minecraft:stone
+> fill 16280 -60 16000 16311 -54 16015 minecraft:air
+> fill 16280 -56 16008 16299 -56 16008 minecraft:stone
+> cdevtest use 16280 -56 16008 held=immersive_weathering:icicle face=down
+> cdevtest use 16281 -56 16008 held=immersive_weathering:icicle face=down
+> cdevtest use 16282 -56 16008 held=immersive_weathering:icicle face=down
+> cdevtest use 16283 -56 16008 held=immersive_weathering:icicle face=down
+> cdevtest use 16284 -56 16008 held=immersive_weathering:icicle face=down
+> cdevtest use 16285 -56 16008 held=immersive_weathering:icicle face=down
+> cdevtest use 16286 -56 16008 held=immersive_weathering:icicle face=down
+> cdevtest use 16287 -56 16008 held=immersive_weathering:icicle face=down
+> cdevtest use 16288 -56 16008 held=immersive_weathering:icicle face=down
+> cdevtest use 16289 -56 16008 held=immersive_weathering:icicle face=down
+> cdevtest use 16290 -56 16008 held=immersive_weathering:icicle face=down
+> cdevtest use 16291 -56 16008 held=immersive_weathering:icicle face=down
+> cdevtest use 16292 -56 16008 held=immersive_weathering:icicle face=down
+> cdevtest use 16293 -56 16008 held=immersive_weathering:icicle face=down
+> cdevtest use 16294 -56 16008 held=immersive_weathering:icicle face=down
+> cdevtest use 16295 -56 16008 held=immersive_weathering:icicle face=down
+> cdevtest use 16296 -56 16008 held=immersive_weathering:icicle face=down
+> cdevtest use 16297 -56 16008 held=immersive_weathering:icicle face=down
+> cdevtest use 16298 -56 16008 held=immersive_weathering:icicle face=down
+> cdevtest use 16299 -56 16008 held=immersive_weathering:icicle face=down
+> cdevtest count 16280 -57 16008 16299 -57 16008 frostbittenbackport:icicle
+> cdevtest count 16280 -57 16008 16299 -57 16008 immersive_weathering:icicle
+expect verb=count block=frostbittenbackport:icicle n=([3-9]|1[0-7]) on=
+expect verb=count block=immersive_weathering:icicle n=([3-9]|1[0-7]) on=
+> cdevtest state 16280 -57 16008
+> cdevtest state 16281 -57 16008
+> cdevtest state 16282 -57 16008
+> cdevtest state 16283 -57 16008
+capture T0 verb=state pos=16280,-57,16008 state="?([a-z_]+:icicle)\[
+capture T1 verb=state pos=16281,-57,16008 state="?([a-z_]+:icicle)\[
+capture T2 verb=state pos=16282,-57,16008 state="?([a-z_]+:icicle)\[
+capture T3 verb=state pos=16283,-57,16008 state="?([a-z_]+:icicle)\[
+> cdevtest use 16280 -57 16008 held=immersive_weathering:icicle face=down
+> cdevtest use 16281 -57 16008 held=immersive_weathering:icicle face=down
+> cdevtest use 16282 -57 16008 held=immersive_weathering:icicle face=down
+> cdevtest use 16283 -57 16008 held=immersive_weathering:icicle face=down
+> cdevtest state 16280 -58 16008
+waitlog verb=state pos=16280,-58,16008 state="?{T0}\[ 20
+> cdevtest state 16281 -58 16008
+waitlog verb=state pos=16281,-58,16008 state="?{T1}\[ 20
+> cdevtest state 16282 -58 16008
+waitlog verb=state pos=16282,-58,16008 state="?{T2}\[ 20
+> cdevtest state 16283 -58 16008
+waitlog verb=state pos=16283,-58,16008 state="?{T3}\[ 20
+> setblock 16305 -56 16008 minecraft:stone
+> setblock 16305 -57 16008 frostbittenbackport:icicle[vertical_direction=down,thickness=tip]
+> cdevtest break 16305 -57 16008
+waitlog verb=break drops= 20
+expect verb=break drops=immersive_weathering:icicle:1 stacks=1
+> fill 16280 -60 16000 16311 -54 16015 minecraft:air
+> forceload remove 16280 16000 16311 16015
+reject Unknown or incomplete command|Incorrect argument
+
+## FBB-11 | Thin icicle: grows to 4 under packed ice and stops; base on about 2 of 3 long columns, none on short; breaking the tip drops the base; melts by a torch and falls on a mob; a trident breaks one; landing on a standing tip hurts more
+@group A
+@commands 12 thin icicles under a packed ice ceiling (y -54) with room to grow, 3 more over a floor 2 below the ceiling; `/cdevtest randomtick` 3000; count and state reads; break the tip of a based column; a torch beside a separate set column over a zombie, randomtick; a trident shot up into a third column; two zombies dropped 8 blocks onto a standing tip and onto stone
+@pass FBB-11: 48 icicles in the 12 long columns (4 each, none longer); 3 to 11 of their top segments `attached=true`; no short column (length 2) attached; the broken column's top turns `attached=false`; the melt column is gone and the zombie under it hurt; the trident's column is gone; the zombie on the tip has less health than the one on stone
+@fails block/IcicleBlock (grow, refreshBase, baseShown, melting, fallOn, onProjectileHit); FrostbittenRules ICICLE_MAX_GROWTH, [icicles] baseMinLength, baseShare
+@absent frostbittenbackport:icicle (registered after the last /dumpall)
+@from FBB-11
+pace 0.5
+> gamerule doDaylightCycle false
+> gamerule doMobSpawning false
+> time set 18000
+> forceload add 16320 16000 16383 16015
+sleep 3
+> fill 16320 -61 16000 16383 -61 16015 minecraft:stone
+> fill 16320 -60 16000 16383 -50 16015 minecraft:air
+> fill 16320 -54 16008 16352 -54 16008 minecraft:packed_ice
+> setblock 16322 -55 16008 frostbittenbackport:icicle[vertical_direction=down,thickness=tip]
+> setblock 16324 -55 16008 frostbittenbackport:icicle[vertical_direction=down,thickness=tip]
+> setblock 16326 -55 16008 frostbittenbackport:icicle[vertical_direction=down,thickness=tip]
+> setblock 16328 -55 16008 frostbittenbackport:icicle[vertical_direction=down,thickness=tip]
+> setblock 16330 -55 16008 frostbittenbackport:icicle[vertical_direction=down,thickness=tip]
+> setblock 16332 -55 16008 frostbittenbackport:icicle[vertical_direction=down,thickness=tip]
+> setblock 16334 -55 16008 frostbittenbackport:icicle[vertical_direction=down,thickness=tip]
+> setblock 16336 -55 16008 frostbittenbackport:icicle[vertical_direction=down,thickness=tip]
+> setblock 16338 -55 16008 frostbittenbackport:icicle[vertical_direction=down,thickness=tip]
+> setblock 16340 -55 16008 frostbittenbackport:icicle[vertical_direction=down,thickness=tip]
+> setblock 16342 -55 16008 frostbittenbackport:icicle[vertical_direction=down,thickness=tip]
+> setblock 16344 -55 16008 frostbittenbackport:icicle[vertical_direction=down,thickness=tip]
+> fill 16346 -57 16008 16350 -57 16008 minecraft:stone
+> setblock 16346 -55 16008 frostbittenbackport:icicle[vertical_direction=down,thickness=tip]
+> setblock 16348 -55 16008 frostbittenbackport:icicle[vertical_direction=down,thickness=tip]
+> setblock 16350 -55 16008 frostbittenbackport:icicle[vertical_direction=down,thickness=tip]
+> cdevtest randomtick 16320 -60 16008 16352 -54 16008 3000
+waitlog verb=randomtick rounds=3000 120
+> cdevtest count 16320 -60 16008 16345 -54 16008 frostbittenbackport:icicle
+> cdevtest count 16320 -60 16008 16345 -59 16008 frostbittenbackport:icicle
+> cdevtest count 16346 -56 16008 16350 -56 16008 frostbittenbackport:icicle
+expect verb=count block=frostbittenbackport:icicle n=48 on=
+expect verb=count block=frostbittenbackport:icicle n=0 on=
+expect verb=count block=frostbittenbackport:icicle n=3 on=
+> cdevtest state 16322 -55 16008
+> cdevtest state 16324 -55 16008
+> cdevtest state 16326 -55 16008
+> cdevtest state 16328 -55 16008
+> cdevtest state 16330 -55 16008
+> cdevtest state 16332 -55 16008
+> cdevtest state 16334 -55 16008
+> cdevtest state 16336 -55 16008
+> cdevtest state 16338 -55 16008
+> cdevtest state 16340 -55 16008
+> cdevtest state 16342 -55 16008
+> cdevtest state 16344 -55 16008
+> cdevtest state 16346 -55 16008
+> cdevtest state 16348 -55 16008
+> cdevtest state 16350 -55 16008
+waitlog verb=state pos=16350,-55,16008 20
+count verb=state pos=163[2-4]\d,-55,16008 state="frostbittenbackport:icicle\[(attached)=true >= 3
+count verb=state pos=163[2-4]\d,-55,16008 state="frostbittenbackport:icicle\[(attached)=true <= 11
+reject verb=state pos=1634[68],-55,16008 state="frostbittenbackport:icicle\[(attached)=true
+reject verb=state pos=16350,-55,16008 state="frostbittenbackport:icicle\[(attached)=true
+capture CX verb=state pos=(163[2-4]\d),-55,16008 state="frostbittenbackport:icicle\[(attached)=true
+> cdevtest break {CX} -58 16008
+> cdevtest state {CX} -55 16008
+waitlog verb=state pos={CX},-55,16008 state="frostbittenbackport:icicle\[(attached)=false 20
+# melt: a set column of 4 over a fixed zombie, a torch beside its tip, far from the growth row
+> setblock 16370 -54 16008 minecraft:packed_ice
+> setblock 16370 -55 16008 frostbittenbackport:icicle[vertical_direction=down,thickness=base]
+> setblock 16370 -56 16008 frostbittenbackport:icicle[vertical_direction=down,thickness=middle]
+> setblock 16370 -57 16008 frostbittenbackport:icicle[vertical_direction=down,thickness=frustum]
+> setblock 16370 -58 16008 frostbittenbackport:icicle[vertical_direction=down,thickness=tip]
+> summon minecraft:zombie 16370.5 -60 16008.5 {Tags:["fb11z"],PersistenceRequired:1b,Attributes:[{Name:"generic.movement_speed",Base:0.0d}]}
+> setblock 16371 -58 16008 minecraft:stone
+> setblock 16371 -57 16008 minecraft:torch
+> cdevtest randomtick 16370 -58 16008 16370 -55 16008 300
+waitlog verb=randomtick rounds=300 60
+> cdevtest tickwarp 60
+waitlog verb=tickwarp end=done 60
+> cdevtest count 16370 -58 16008 16370 -55 16008 frostbittenbackport:icicle
+> cdevtest entities 16370 -60 16008 2 type=minecraft:zombie
+expect verb=count block=frostbittenbackport:icicle n=0 on=
+expect verb=entities type=minecraft:zombie uuid=\S+ x=16370\.5 .*health=(1?\d)(\.\d+)? max=20
+# trident: one segment under packed ice, a trident fired straight up into it
+> setblock 16376 -54 16008 minecraft:packed_ice
+> setblock 16376 -55 16008 frostbittenbackport:icicle[vertical_direction=down,thickness=tip]
+> summon minecraft:trident 16376.5 -59 16008.5 {Motion:[0.0d,1.5d,0.0d],pickup:0b}
+sleep 2
+> cdevtest state 16376 -55 16008
+waitlog verb=state pos=16376,-55,16008 state=minecraft:air 20
+# landing: zombies dropped from y -52 onto a standing tip and onto stone
+> setblock 16380 -60 16004 frostbittenbackport:icicle[vertical_direction=up,thickness=tip]
+> summon minecraft:zombie 16380.5 -52 16004.5 {Tags:["fb11t"],PersistenceRequired:1b,Attributes:[{Name:"generic.movement_speed",Base:0.0d}]}
+> summon minecraft:zombie 16380.5 -52 16012.5 {Tags:["fb11s"],PersistenceRequired:1b,Attributes:[{Name:"generic.movement_speed",Base:0.0d}]}
+> cdevtest tickwarp 60
+waitlog verb=tickwarp end=done 60
+> cdevtest entities 16380 -60 16004 2 type=minecraft:zombie
+> cdevtest entities 16380 -60 16012 2 type=minecraft:zombie
+expect verb=entities type=minecraft:zombie uuid=\S+ x=16380\.5 y=\S+ z=16012\.5 health=1[3-7](\.\d+)? max=20
+look FBB-11: the tip zombie (z 16004.5) is well below the stone one (z 16012.5) or dead (no line); the falling column hurt the melt zombie
+> kill @e[x=16320,y=-62,z=16000,dx=64,dy=14,dz=16,type=!minecraft:player]
+> fill 16320 -60 16000 16383 -50 16015 minecraft:air
+> forceload remove 16320 16000 16383 16015
+reject Unknown or incomplete command|Incorrect argument|Unable to summon entity
+
+## FBB-12 | Brittle ice: a mob or player standing on it cracks it to nothing and cracks its neighbors; strays and Frostbitten do not; Silk Touch drops it
+@group A
+@commands night; a 3x3 brittle ice floor with a fixed zombie on the middle; single brittle ice pads under a fixed stray, a fixed Frostbitten and a bot; tickwarp 200; state reads; `/cdevtest loot` with and without Silk Touch
+@pass FBB-12 server part: the middle block under the zombie is air; its side neighbors are air or `age` 1 to 3; the stray's and the Frostbitten's pads still `age=0`; the bot's pad is cracked or gone; only the Silk Touch roll drops frostbittenbackport:brittle_ice
+@fails block/BrittleIceBlock (stepOn, crack, 24-tick delay), tag frostbittenbackport:does_not_break_brittle_ice; loot_tables/blocks/brittle_ice.json
+@absent frostbittenbackport:brittle_ice frostbittenbackport:frostbitten (registered after the last /dumpall)
+@from FBB-12
+pace 0.5
+> gamerule doDaylightCycle false
+> gamerule doMobSpawning false
+> gamerule mobGriefing true
+> time set 18000
+> forceload add 16390 16000 16421 16015
+sleep 3
+> fill 16390 -61 16000 16421 -61 16015 minecraft:stone
+> fill 16390 -60 16000 16421 -54 16015 minecraft:air
+> fill 16392 -61 16006 16394 -61 16008 frostbittenbackport:brittle_ice
+> setblock 16400 -61 16007 frostbittenbackport:brittle_ice
+> setblock 16404 -61 16007 frostbittenbackport:brittle_ice
+> setblock 16408 -61 16007 frostbittenbackport:brittle_ice
+> setblock 16414 -61 16007 frostbittenbackport:brittle_ice
+> setblock 16416 -61 16007 frostbittenbackport:brittle_ice
+> summon minecraft:zombie 16393.5 -60 16007.5 {Tags:["fb12z"],PersistenceRequired:1b,Attributes:[{Name:"generic.movement_speed",Base:0.0d}]}
+> summon minecraft:stray 16400.5 -60 16007.5 {Tags:["fb12s"],PersistenceRequired:1b,Attributes:[{Name:"generic.movement_speed",Base:0.0d}]}
+> summon frostbittenbackport:frostbitten 16404.5 -60 16007.5 {Tags:["fb12f"],PersistenceRequired:1b,Attributes:[{Name:"generic.movement_speed",Base:0.0d}]}
+> pbot spawn fb12b 16408.5 -60 16007.5 minecraft:overworld survival
+> cdevtest tickwarp 200
+waitlog verb=tickwarp end=done 60
+> cdevtest state 16393 -61 16007
+> cdevtest state 16392 -61 16007
+> cdevtest state 16394 -61 16007
+> cdevtest state 16393 -61 16006
+> cdevtest state 16393 -61 16008
+> cdevtest state 16400 -61 16007
+> cdevtest state 16404 -61 16007
+> cdevtest state 16408 -61 16007
+waitlog verb=state pos=16408,-61,16007 20
+expect verb=state pos=16393,-61,16007 state=minecraft:air
+count verb=state pos=(16392,-61,16007|16394,-61,16007|16393,-61,16006|16393,-61,16008) state=(minecraft:air|"frostbittenbackport:brittle_ice\[age=[1-3]\]") == 4
+expect verb=state pos=16400,-61,16007 state="frostbittenbackport:brittle_ice\[age=0\]"
+expect verb=state pos=16404,-61,16007 state="frostbittenbackport:brittle_ice\[age=0\]"
+expect verb=state pos=16408,-61,16007 state=(minecraft:air|"frostbittenbackport:brittle_ice\[age=[1-3]\]")
+> cdevtest loot 16414 -61 16007 tool=minecraft:diamond_pickaxe{Enchantments:[{id:'minecraft:silk_touch',lvl:1s}]}
+> cdevtest loot 16416 -61 16007 tool=minecraft:diamond_pickaxe
+waitlog verb=loot state=\S+ tool=minecraft:diamond_pickaxe\S* rolls=1 drops= 20
+count verb=loot state=\S+ tool=\S+ rolls=1 drops=frostbittenbackport:brittle_ice:1$ == 1
+> pbot remove fb12b
+> kill @e[x=16390,y=-64,z=16000,dx=32,dy=12,dz=16,type=!minecraft:player]
+> fill 16390 -61 16000 16421 -61 16015 minecraft:stone
+> forceload remove 16390 16000 16421 16015
+reject Unknown or incomplete command|Incorrect argument|Unable to summon entity
+
+@@section 2
+@@title r1206cs Frostbitten Backport, fresh worldgen in fixed-biome scratch dimensions (FBB-06 spawns, FBB-13, FBB-14)
+@@phase worldgen
+@@date 2026-12-06
+@@reviewed 2026-12-06
+@@jars frostbittenbackport creativeworldgen creativedevtools
+@@sources feature_writeup/frostbitten_backport.md
+@@code development/frostbittenBackport development/creativeWorldgen/src/main/resources/packs kubejs/data/immersive_weathering
+@@prep B: difficulty=normal spawn-monsters=true
+@@prep B: run mkdir -p kubejs/data/zztest/dimension && for b in minecraft:snowy_plains minecraft:snowy_slopes minecraft:frozen_peaks terralith:cave/ice_caves; do n="${b#*:}"; n="${n#cave/}"; printf '{"type":"minecraft:overworld","generator":{"type":"minecraft:noise","settings":"minecraft:overworld","biome_source":{"type":"minecraft:fixed","biome":"%s"}}}' "$b" > "kubejs/data/zztest/dimension/${n}.json"; done
+@@table world
+
+## SQ-FBB-06b | Frostbitten spawn in snowy plains at night; about 1 in 4 hold an ice ball
+@group B
+@commands a creative bot over zztest:snowy_plains (snowy plains everywhere), night, `/cdevtest natspawn` monster 4000 calls with keep; entity NBT reads of the kept Frostbitten
+@pass FBB-06 spawns: natspawn lists frostbittenbackport:frostbitten with n above 0; at least one kept Frostbitten holds frostbittenbackport:ice_ball; LOOK: ice ball holders near 25 %, sharp icicle holders near 11 % (15 % of the rest)
+@fails jar biome modifiers forge/biome_modifier/frostbitten_weight_10.json (snowy plains 10); mob_spawns.json rule frostbitten_snowy; Frostbitten.populateDefaultEquipmentSlots ([frostbitten] iceBallChance, icicleChance)
+@absent frostbittenbackport:frostbitten frostbittenbackport:ice_ball (registered after the last /dumpall)
+@odds 0.25 20
+@from FBB-06
+pace 0.5
+> gamerule doDaylightCycle false
+> gamerule maxEntityCramming 0
+> time set 18000
+> execute in zztest:snowy_plains run forceload add 1632 1432 1767 1567
+# natspawn needs the bot 24 to 128 blocks from the chunk surface (r1206cs5: y 200 gave nearest_player=144, mobs=0)
+> pbot spawn f6b 1700 100 1500 zztest:snowy_plains creative
+sleep 30
+> cdevtest natspawn 1656 1500 monster calls=20000 keep dim=zztest:snowy_plains
+waitlog verb=natspawn calls=.*biome=\S*snowy_plains 300
+expect verb=natspawn type=frostbittenbackport:frostbitten n=[1-9]
+> cdevtest entities 1656 100 1500 64 type=frostbittenbackport:frostbitten nbt dim=zztest:snowy_plains
+waitlog verb=entities n=\d+ by_type= 60
+# r1206cs6: natspawn gave only 2 Frostbitten (zero ice balls is likely at 25 %): read a 60-mob summoned sample for the equipment shares (untested edit)
+> execute in zztest:snowy_plains run summon frostbittenbackport:frostbitten 1650.5 100 1490.5 {Tags:["fb06s"],PersistenceRequired:1b,NoAI:1b,NoGravity:1b}
+> execute in zztest:snowy_plains run summon frostbittenbackport:frostbitten 1651.5 100 1490.5 {Tags:["fb06s"],PersistenceRequired:1b,NoAI:1b,NoGravity:1b}
+> execute in zztest:snowy_plains run summon frostbittenbackport:frostbitten 1652.5 100 1490.5 {Tags:["fb06s"],PersistenceRequired:1b,NoAI:1b,NoGravity:1b}
+> execute in zztest:snowy_plains run summon frostbittenbackport:frostbitten 1653.5 100 1490.5 {Tags:["fb06s"],PersistenceRequired:1b,NoAI:1b,NoGravity:1b}
+> execute in zztest:snowy_plains run summon frostbittenbackport:frostbitten 1654.5 100 1490.5 {Tags:["fb06s"],PersistenceRequired:1b,NoAI:1b,NoGravity:1b}
+> execute in zztest:snowy_plains run summon frostbittenbackport:frostbitten 1655.5 100 1490.5 {Tags:["fb06s"],PersistenceRequired:1b,NoAI:1b,NoGravity:1b}
+> execute in zztest:snowy_plains run summon frostbittenbackport:frostbitten 1656.5 100 1490.5 {Tags:["fb06s"],PersistenceRequired:1b,NoAI:1b,NoGravity:1b}
+> execute in zztest:snowy_plains run summon frostbittenbackport:frostbitten 1657.5 100 1490.5 {Tags:["fb06s"],PersistenceRequired:1b,NoAI:1b,NoGravity:1b}
+> execute in zztest:snowy_plains run summon frostbittenbackport:frostbitten 1658.5 100 1490.5 {Tags:["fb06s"],PersistenceRequired:1b,NoAI:1b,NoGravity:1b}
+> execute in zztest:snowy_plains run summon frostbittenbackport:frostbitten 1659.5 100 1490.5 {Tags:["fb06s"],PersistenceRequired:1b,NoAI:1b,NoGravity:1b}
+> execute in zztest:snowy_plains run summon frostbittenbackport:frostbitten 1650.5 100 1491.5 {Tags:["fb06s"],PersistenceRequired:1b,NoAI:1b,NoGravity:1b}
+> execute in zztest:snowy_plains run summon frostbittenbackport:frostbitten 1651.5 100 1491.5 {Tags:["fb06s"],PersistenceRequired:1b,NoAI:1b,NoGravity:1b}
+> execute in zztest:snowy_plains run summon frostbittenbackport:frostbitten 1652.5 100 1491.5 {Tags:["fb06s"],PersistenceRequired:1b,NoAI:1b,NoGravity:1b}
+> execute in zztest:snowy_plains run summon frostbittenbackport:frostbitten 1653.5 100 1491.5 {Tags:["fb06s"],PersistenceRequired:1b,NoAI:1b,NoGravity:1b}
+> execute in zztest:snowy_plains run summon frostbittenbackport:frostbitten 1654.5 100 1491.5 {Tags:["fb06s"],PersistenceRequired:1b,NoAI:1b,NoGravity:1b}
+> execute in zztest:snowy_plains run summon frostbittenbackport:frostbitten 1655.5 100 1491.5 {Tags:["fb06s"],PersistenceRequired:1b,NoAI:1b,NoGravity:1b}
+> execute in zztest:snowy_plains run summon frostbittenbackport:frostbitten 1656.5 100 1491.5 {Tags:["fb06s"],PersistenceRequired:1b,NoAI:1b,NoGravity:1b}
+> execute in zztest:snowy_plains run summon frostbittenbackport:frostbitten 1657.5 100 1491.5 {Tags:["fb06s"],PersistenceRequired:1b,NoAI:1b,NoGravity:1b}
+> execute in zztest:snowy_plains run summon frostbittenbackport:frostbitten 1658.5 100 1491.5 {Tags:["fb06s"],PersistenceRequired:1b,NoAI:1b,NoGravity:1b}
+> execute in zztest:snowy_plains run summon frostbittenbackport:frostbitten 1659.5 100 1491.5 {Tags:["fb06s"],PersistenceRequired:1b,NoAI:1b,NoGravity:1b}
+> execute in zztest:snowy_plains run summon frostbittenbackport:frostbitten 1650.5 100 1492.5 {Tags:["fb06s"],PersistenceRequired:1b,NoAI:1b,NoGravity:1b}
+> execute in zztest:snowy_plains run summon frostbittenbackport:frostbitten 1651.5 100 1492.5 {Tags:["fb06s"],PersistenceRequired:1b,NoAI:1b,NoGravity:1b}
+> execute in zztest:snowy_plains run summon frostbittenbackport:frostbitten 1652.5 100 1492.5 {Tags:["fb06s"],PersistenceRequired:1b,NoAI:1b,NoGravity:1b}
+> execute in zztest:snowy_plains run summon frostbittenbackport:frostbitten 1653.5 100 1492.5 {Tags:["fb06s"],PersistenceRequired:1b,NoAI:1b,NoGravity:1b}
+> execute in zztest:snowy_plains run summon frostbittenbackport:frostbitten 1654.5 100 1492.5 {Tags:["fb06s"],PersistenceRequired:1b,NoAI:1b,NoGravity:1b}
+> execute in zztest:snowy_plains run summon frostbittenbackport:frostbitten 1655.5 100 1492.5 {Tags:["fb06s"],PersistenceRequired:1b,NoAI:1b,NoGravity:1b}
+> execute in zztest:snowy_plains run summon frostbittenbackport:frostbitten 1656.5 100 1492.5 {Tags:["fb06s"],PersistenceRequired:1b,NoAI:1b,NoGravity:1b}
+> execute in zztest:snowy_plains run summon frostbittenbackport:frostbitten 1657.5 100 1492.5 {Tags:["fb06s"],PersistenceRequired:1b,NoAI:1b,NoGravity:1b}
+> execute in zztest:snowy_plains run summon frostbittenbackport:frostbitten 1658.5 100 1492.5 {Tags:["fb06s"],PersistenceRequired:1b,NoAI:1b,NoGravity:1b}
+> execute in zztest:snowy_plains run summon frostbittenbackport:frostbitten 1659.5 100 1492.5 {Tags:["fb06s"],PersistenceRequired:1b,NoAI:1b,NoGravity:1b}
+> execute in zztest:snowy_plains run summon frostbittenbackport:frostbitten 1650.5 100 1493.5 {Tags:["fb06s"],PersistenceRequired:1b,NoAI:1b,NoGravity:1b}
+> execute in zztest:snowy_plains run summon frostbittenbackport:frostbitten 1651.5 100 1493.5 {Tags:["fb06s"],PersistenceRequired:1b,NoAI:1b,NoGravity:1b}
+> execute in zztest:snowy_plains run summon frostbittenbackport:frostbitten 1652.5 100 1493.5 {Tags:["fb06s"],PersistenceRequired:1b,NoAI:1b,NoGravity:1b}
+> execute in zztest:snowy_plains run summon frostbittenbackport:frostbitten 1653.5 100 1493.5 {Tags:["fb06s"],PersistenceRequired:1b,NoAI:1b,NoGravity:1b}
+> execute in zztest:snowy_plains run summon frostbittenbackport:frostbitten 1654.5 100 1493.5 {Tags:["fb06s"],PersistenceRequired:1b,NoAI:1b,NoGravity:1b}
+> execute in zztest:snowy_plains run summon frostbittenbackport:frostbitten 1655.5 100 1493.5 {Tags:["fb06s"],PersistenceRequired:1b,NoAI:1b,NoGravity:1b}
+> execute in zztest:snowy_plains run summon frostbittenbackport:frostbitten 1656.5 100 1493.5 {Tags:["fb06s"],PersistenceRequired:1b,NoAI:1b,NoGravity:1b}
+> execute in zztest:snowy_plains run summon frostbittenbackport:frostbitten 1657.5 100 1493.5 {Tags:["fb06s"],PersistenceRequired:1b,NoAI:1b,NoGravity:1b}
+> execute in zztest:snowy_plains run summon frostbittenbackport:frostbitten 1658.5 100 1493.5 {Tags:["fb06s"],PersistenceRequired:1b,NoAI:1b,NoGravity:1b}
+> execute in zztest:snowy_plains run summon frostbittenbackport:frostbitten 1659.5 100 1493.5 {Tags:["fb06s"],PersistenceRequired:1b,NoAI:1b,NoGravity:1b}
+> execute in zztest:snowy_plains run summon frostbittenbackport:frostbitten 1650.5 100 1494.5 {Tags:["fb06s"],PersistenceRequired:1b,NoAI:1b,NoGravity:1b}
+> execute in zztest:snowy_plains run summon frostbittenbackport:frostbitten 1651.5 100 1494.5 {Tags:["fb06s"],PersistenceRequired:1b,NoAI:1b,NoGravity:1b}
+> execute in zztest:snowy_plains run summon frostbittenbackport:frostbitten 1652.5 100 1494.5 {Tags:["fb06s"],PersistenceRequired:1b,NoAI:1b,NoGravity:1b}
+> execute in zztest:snowy_plains run summon frostbittenbackport:frostbitten 1653.5 100 1494.5 {Tags:["fb06s"],PersistenceRequired:1b,NoAI:1b,NoGravity:1b}
+> execute in zztest:snowy_plains run summon frostbittenbackport:frostbitten 1654.5 100 1494.5 {Tags:["fb06s"],PersistenceRequired:1b,NoAI:1b,NoGravity:1b}
+> execute in zztest:snowy_plains run summon frostbittenbackport:frostbitten 1655.5 100 1494.5 {Tags:["fb06s"],PersistenceRequired:1b,NoAI:1b,NoGravity:1b}
+> execute in zztest:snowy_plains run summon frostbittenbackport:frostbitten 1656.5 100 1494.5 {Tags:["fb06s"],PersistenceRequired:1b,NoAI:1b,NoGravity:1b}
+> execute in zztest:snowy_plains run summon frostbittenbackport:frostbitten 1657.5 100 1494.5 {Tags:["fb06s"],PersistenceRequired:1b,NoAI:1b,NoGravity:1b}
+> execute in zztest:snowy_plains run summon frostbittenbackport:frostbitten 1658.5 100 1494.5 {Tags:["fb06s"],PersistenceRequired:1b,NoAI:1b,NoGravity:1b}
+> execute in zztest:snowy_plains run summon frostbittenbackport:frostbitten 1659.5 100 1494.5 {Tags:["fb06s"],PersistenceRequired:1b,NoAI:1b,NoGravity:1b}
+> execute in zztest:snowy_plains run summon frostbittenbackport:frostbitten 1650.5 100 1495.5 {Tags:["fb06s"],PersistenceRequired:1b,NoAI:1b,NoGravity:1b}
+> execute in zztest:snowy_plains run summon frostbittenbackport:frostbitten 1651.5 100 1495.5 {Tags:["fb06s"],PersistenceRequired:1b,NoAI:1b,NoGravity:1b}
+> execute in zztest:snowy_plains run summon frostbittenbackport:frostbitten 1652.5 100 1495.5 {Tags:["fb06s"],PersistenceRequired:1b,NoAI:1b,NoGravity:1b}
+> execute in zztest:snowy_plains run summon frostbittenbackport:frostbitten 1653.5 100 1495.5 {Tags:["fb06s"],PersistenceRequired:1b,NoAI:1b,NoGravity:1b}
+> execute in zztest:snowy_plains run summon frostbittenbackport:frostbitten 1654.5 100 1495.5 {Tags:["fb06s"],PersistenceRequired:1b,NoAI:1b,NoGravity:1b}
+> execute in zztest:snowy_plains run summon frostbittenbackport:frostbitten 1655.5 100 1495.5 {Tags:["fb06s"],PersistenceRequired:1b,NoAI:1b,NoGravity:1b}
+> execute in zztest:snowy_plains run summon frostbittenbackport:frostbitten 1656.5 100 1495.5 {Tags:["fb06s"],PersistenceRequired:1b,NoAI:1b,NoGravity:1b}
+> execute in zztest:snowy_plains run summon frostbittenbackport:frostbitten 1657.5 100 1495.5 {Tags:["fb06s"],PersistenceRequired:1b,NoAI:1b,NoGravity:1b}
+> execute in zztest:snowy_plains run summon frostbittenbackport:frostbitten 1658.5 100 1495.5 {Tags:["fb06s"],PersistenceRequired:1b,NoAI:1b,NoGravity:1b}
+> execute in zztest:snowy_plains run summon frostbittenbackport:frostbitten 1659.5 100 1495.5 {Tags:["fb06s"],PersistenceRequired:1b,NoAI:1b,NoGravity:1b}
+> cdevtest entities 1655 100 1495 20 type=frostbittenbackport:frostbitten nbt dim=zztest:snowy_plains
+waitlog verb=entities n=\d+ by_type= 60
+count verb=entities type=frostbittenbackport:frostbitten .*HandItems:\[\{[^}]*frostbittenbackport:ice_ball >= 5
+look FBB-06: count the Frostbitten lines with an ice ball and with a sharp icicle against all lines of the 60-mob summoned sample (25 % and about 11 %); the natspawn pass only proves the spawn
+> execute in zztest:snowy_plains run kill @e[type=!minecraft:player,x=1600,y=-64,z=1400,dx=200,dy=400,dz=200]
+> pbot remove f6b
+> execute in zztest:snowy_plains run forceload remove 1632 1432 1767 1567
+
+## FBB-13 | Terralith ice caves: 26.4 ice crystals, thin-ice-lidded crevasses over water, strays among the spawns, no 26.4 snow patches, no worldgen errors
+@group B
+@commands Chunky radius 160 in zztest:ice_caves (Terralith's ice caves everywhere); save; offline block census of ice crystals, Immersive Weathering thin ice beside water, 26.4 snow layer features; `/cdevtest natspawn` monster in the dimension
+@pass FBB-13: frostbittenbackport:ice_crystal over 0; immersive_weathering:thin_ice over 0 with water beside some; natspawn lists minecraft:stray; no ERROR line naming frostbittenbackport or creativeworldgen during the generation; LOOK: crevasse edges 2 or 3 lids deep (owner, client)
+@fails Creative Worldgen packs/frostbittenbackport+immersive_weathering+terralith (biome_modifier ice_caves_26_4.json, placed_feature ice_caves/crevasse); CrevasseFeature; mob_spawns.json rule stray_ice_caves
+@absent frostbittenbackport:ice_crystal (registered after the last /dumpall)
+@from FBB-13
+pace 0.5
+> chunky cancel
+> gamerule doDaylightCycle false
+> time set 18000
+> chunky world zztest:ice_caves
+> chunky shape square
+> chunky center 1700 1500
+> chunky radius 160
+> chunky start
+waitlog Task finished for zztest:ice_caves 1800
+> save-all flush
+waitlog Saved the game 300
+shell L="$(sed -n 's/^level-name=//p' server.properties)/dimensions/zztest/ice_caves"; python3 -I $INST/tools/scratch_query/region_blocks.py blocks "$L" '^frostbittenbackport:ice_crystal$' --box 1540 1340 1860 1660 | sed -n 1,6p
+shell L="$(sed -n 's/^level-name=//p' server.properties)/dimensions/zztest/ice_caves"; python3 -I $INST/tools/scratch_query/region_blocks.py blocks "$L" '^immersive_weathering:thin_ice$' --near '^minecraft:water$' --box 1540 1340 1860 1660 --json fb13_thin.json | sed -n 1,6p
+shell python3 -I -c "import json,sys; d=json.load(open('fb13_thin.json')); n=sum(d['by_id'].values()); w=sum(v for k, v in d.items() if k.startswith('near_')); print('FBB-13 thin ice', n, 'beside water', w); sys.exit(0 if n > 0 and w > 0 else 1)"
+shell L="$(sed -n 's/^level-name=//p' server.properties)/dimensions/zztest/ice_caves"; python3 -I $INST/tools/scratch_query/region_blocks.py blocks "$L" '^frostbittenbackport:ice_crystal$' --box 1540 1340 1860 1660 --json fb13_crystal.json > /dev/null; python3 -I -c "import json,sys; d=json.load(open('fb13_crystal.json')); n=sum(d['by_id'].values()); print('FBB-13 ice crystals', n); sys.exit(0 if n > 0 else 1)"
+> execute in zztest:ice_caves run forceload add 1632 1432 1767 1567
+> pbot spawn f13 1700 200 1500 zztest:ice_caves creative
+sleep 20
+# r1206cs5: 4000 calls gave 13 mobs and no stray (weight 10 of about 330); 60000 calls for a sample
+> cdevtest natspawn 1656 1500 monster calls=60000 dim=zztest:ice_caves
+waitlog verb=natspawn calls=.*biome=\S*ice_caves 300
+expect verb=natspawn type=minecraft:stray n=[1-9]
+reject /ERROR\].*(frostbittenbackport|creativeworldgen)
+look FBB-13: by_y_band of the thin ice in the shell output sits at cave floors; the owner judges lid depth at edges in a client (crevasse lids 2 or 3 deep); `snow_layer` features from 26.4 absent (EX-14)
+> pbot remove f13
+> execute in zztest:ice_caves run forceload remove 1632 1432 1767 1567
+
+## FBB-14 | Icy biome icicles: both icicle types in Immersive Weathering's icy biomes; /locate finds no 26.4 ice caves
+@group B
+@commands Chunky radius 160 in zztest:snowy_slopes and zztest:frozen_peaks; save; offline census of frostbittenbackport:icicle and immersive_weathering:icicle; `/locate biome frostbittenbackport:ice_caves` in the overworld
+@pass FBB-14: both icicle ids over 0 across the two dimensions; locate answers that it could not find frostbittenbackport:ice_caves
+@fails Creative Worldgen packs/frostbittenbackport+immersive_weathering (half the clusters 26.4, CS-95); kubejs/data/immersive_weathering (IW's own clusters halved); the ice caves biome must stay data only (CS-93)
+@absent frostbittenbackport:icicle frostbittenbackport:ice_caves (registered after the last /dumpall)
+@from FBB-14
+pace 0.5
+> chunky cancel
+> chunky world zztest:snowy_slopes
+> chunky shape square
+> chunky center 1700 1500
+> chunky radius 160
+> chunky start
+waitlog Task finished for zztest:snowy_slopes 1800
+> chunky world zztest:frozen_peaks
+> chunky shape square
+> chunky center 1700 1500
+> chunky radius 160
+> chunky start
+waitlog Task finished for zztest:frozen_peaks 1800
+> save-all flush
+waitlog Saved the game 300
+shell W="$(sed -n 's/^level-name=//p' server.properties)/dimensions/zztest"; for d in snowy_slopes frozen_peaks; do python3 -I $INST/tools/scratch_query/region_blocks.py blocks "$W/$d" '^(frostbittenbackport|immersive_weathering):icicle$' --box 1540 1340 1860 1660 --json fb14_$d.json | sed -n 1,4p; done
+shell python3 -I -c "import json,sys; c={}; [c.__setitem__(k, c.get(k, 0) + v) for f in ('fb14_snowy_slopes.json', 'fb14_frozen_peaks.json') for k, v in json.load(open(f))['by_id'].items()]; print('FBB-14 icicles', c); sys.exit(0 if c.get('frostbittenbackport:icicle', 0) > 0 and c.get('immersive_weathering:icicle', 0) > 0 else 1)"
+> locate biome frostbittenbackport:ice_caves
+waitlog (The nearest frostbittenbackport:ice_caves is at|Could not find a biome of type "?frostbittenbackport:ice_caves) 300
+expect Could not find a biome of type "?frostbittenbackport:ice_caves
+reject The nearest frostbittenbackport:ice_caves is at

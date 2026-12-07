@@ -1,0 +1,332 @@
+# Scratch run r1206cs (2026-12-06): client halves of the snow tests of plan_cold_sweat.md S1 to S4 (server rows in
+# snow.qb). Section 1: one throwaway client in the void capture world (creative, op; capture driver, qrun.py client),
+# each row builds its own stone platform at y 100 in its own 32 x 32 cell at x 24000 + 32 n, z 24000 (C2 model,
+# r1205/C2_blockrunner.qb). Section 2: a client joined to a dedicated server (qrun.py pair, C3 model r1205/C3_pair.qb).
+# WTHIT text has no readback: WTHIT rows end LOOK on shots; tooltips are read with tooltip_text.
+
+@@section 1
+@@title r1206cs snow client rows: drip sides, WTHIT lines, snow block look and sink, head in snow, warm clothing
+@@date 2026-12-06
+@@reviewed 2026-12-06
+@@jars creativeelements creativecompat creativedevtools
+@@sources feature_writeup/snow_real_magic.md feature_writeup/blockrunner.md feature_writeup/plan_cold_sweat.md
+@@code development/creativeElements/src/main/java/com/SaintAlfonzo/creativeelements/compat development/creativeElements/src/main/java/com/SaintAlfonzo/creativeelements/surface development/creativeElements/src/main/java/com/SaintAlfonzo/creativeelements/mixin kubejs/data/creativeelements/kubejs kubejs/assets/creativeelements/kubejs
+@@table
+
+## SRM-25 | Drip sides: the block under a snow layer shows Snow! Real Magic's drip on its open sides
+@group client
+@commands snow layers (1 and 3) on stone at a ledge, on dirt at a ledge, a snowy poppy on grass at a ledge; shots from the side
+@pass LOOK: the stone, dirt and grass under each layer show the white drip on their open faces; no missing textures
+@fails no drip: the client render hook (SnowRealMagicClient, SrmRenderMixin) not applied or the cutout-mipped pass missing (client log)
+@code development/creativeElements/src/main/java/com/SaintAlfonzo/creativeelements/compat/SnowRealMagicClient.java
+@from SRM-25 (CQ-SRM-02 superseded hand check)
+do {"macro": "clean_shot"}
+> forceload add 24000 24000 24015 24015
+> fill 24000 96 24000 24015 100 24015 minecraft:stone
+> fill 24000 101 24000 24015 106 24015 minecraft:air
+> fill 24000 96 24008 24015 100 24015 minecraft:air
+> setblock 24002 100 24007 minecraft:stone
+> setblock 24002 101 24007 minecraft:snow[layers=1]
+> setblock 24005 100 24007 minecraft:dirt
+> setblock 24005 101 24007 minecraft:snow[layers=3]
+> setblock 24008 100 24007 minecraft:grass_block
+> setblock 24008 101 24007 snowrealmagic:snow[layers=1]{Block:"minecraft:poppy"}
+do {"look": {"from": "24005 101.5 24012", "at": "24005 100.5 24007"}}
+do {"wait": "chunks"}
+do {"wait": 20}
+shot drip_sides_front
+do {"look": {"from": "24005 103 24011", "at": "24005 100.5 24007"}}
+shot drip_sides_above
+look SRM-25: drip on stone (left), dirt (middle) and grass with the snowy poppy (right) in both shots
+> fill 24000 96 24000 24015 106 24015 minecraft:air
+do {"macro": "clean_shot_end"}
+
+## SRM-34 | No drip sides on a snow block or powder snow under a layer; stone still has them
+@group client
+@commands 1 snow layer on a snow block, on powder snow and on stone, each at a ledge; shots from the open side
+@pass LOOK: the snow block and the powder snow show no drip on their open faces; the stone does
+@fails drip on the snow block: `#creativecompat:no_snow_drip` missing it (snow_tags.js) or SnowRealMagicClient.dripUnder not reading the tag (mod-integration #60)
+@code development/creativeElements/src/main/java/com/SaintAlfonzo/creativeelements/compat/SnowRealMagicClient.java kubejs/data/creativeelements/kubejs/tags/snow_tags.js
+@from SRM-34
+do {"macro": "clean_shot"}
+> forceload add 24032 24000 24047 24015
+> fill 24032 96 24000 24047 100 24007 minecraft:stone
+> fill 24032 101 24000 24047 106 24015 minecraft:air
+> fill 24032 96 24008 24047 100 24015 minecraft:air
+> setblock 24034 100 24007 minecraft:snow_block
+> setblock 24034 101 24007 minecraft:snow[layers=1]
+> setblock 24037 100 24007 minecraft:powder_snow
+> setblock 24037 101 24007 minecraft:snow[layers=1]
+> setblock 24040 101 24007 minecraft:snow[layers=1]
+do {"look": {"from": "24037 101.5 24012", "at": "24037 100.5 24007"}}
+do {"wait": "chunks"}
+do {"wait": 20}
+shot no_drip_snow_powder_stone
+look SRM-34: snow block (left) and powder snow (middle) plain, no drip; stone (right) with drip
+> fill 24032 96 24000 24047 106 24015 minecraft:air
+do {"macro": "clean_shot_end"}
+
+## SRM-30 | WTHIT names a snowed block "Snowy <Block>"; the snow-topped oak stair reads Wood 1.10x
+@group client
+@commands a snow-topped oak stair and a snowy poppy on stone; WTHIT shots on each
+@pass LOOK: "Snowy Oak Stairs" with the Run Speed line Wood 1.10x (SRM-17); "Snowy Poppy"
+@fails the plain block name: WthitSnowy not registered (needs snowrealmagic, Creative Elements client); stair speed 1.00x: CamoSpeed not reading the held block
+@code development/creativeElements/src/main/java/com/SaintAlfonzo/creativeelements/compat/WthitSnowy.java
+@from SRM-30 SRM-17
+do {"macro": "clean_shot"}
+> forceload add 24064 24000 24079 24015
+> fill 24064 100 24000 24079 100 24015 minecraft:stone
+> fill 24064 101 24000 24079 106 24015 minecraft:air
+> setblock 24068 101 24006 snowrealmagic:stairs[facing=north]{Block:"minecraft:oak_stairs"}
+> setblock 24068 100 24010 minecraft:grass_block
+> setblock 24068 101 24010 snowrealmagic:snow[layers=1]{Block:"minecraft:poppy"}
+do {"look": {"from": "24068 102.62 24003", "at": "24068 101.5 24006"}}
+do {"wait": "chunks"}
+do {"wait": 20}
+do {"target": true, "expect": "snowrealmagic:stairs"}
+shot wthit_snowy_oak_stairs
+do {"look": {"from": "24068 102.12 24012", "at": "24068 100.6 24010"}}
+do {"wait": 20}
+do {"target": true, "expect": "snowrealmagic:snow"}
+shot wthit_snowy_poppy
+look SRM-30: "Snowy Oak Stairs" with Wood 1.10x; "Snowy Poppy"
+> fill 24064 100 24000 24079 106 24015 minecraft:air
+do {"macro": "clean_shot_end"}
+
+## SRM-33c | 8 snow layers read "Snow Block" in WTHIT and look like a snow block, yet stay minecraft:snow
+@group client
+@commands 8 snow layers beside a snow block on stone; the target read; WTHIT shot on each; a side shot of the two
+@pass target `minecraft:snow` on the 8 layers; LOOK: WTHIT "Snow Block" on both; the two look the same
+@fails WTHIT "Snow": WthitSnowy's 8-layer name (mod-integration #59); a different look: the 8-layer model
+@code development/creativeElements/src/main/java/com/SaintAlfonzo/creativeelements/compat/WthitSnowy.java
+@from SRM-33
+do {"macro": "clean_shot"}
+> forceload add 24096 24000 24111 24015
+> fill 24096 100 24000 24111 100 24015 minecraft:stone
+> fill 24096 101 24000 24111 106 24015 minecraft:air
+> setblock 24100 101 24006 minecraft:snow[layers=8]
+> setblock 24101 101 24006 minecraft:snow_block
+do {"look": {"from": "24100 102.62 24003", "at": "24100 101.5 24006"}}
+do {"wait": "chunks"}
+do {"wait": 20}
+do {"target": true, "expect": "minecraft:snow at"}
+shot wthit_eight_layers
+do {"look": {"from": "24101 102.62 24003", "at": "24101 101.5 24006"}}
+do {"wait": 20}
+shot wthit_snow_block
+do {"look": {"from": "24100.5 101.6 24002", "at": "24100.5 101.5 24006"}}
+do {"wait": 20}
+shot eight_layers_beside_snow_block
+look SRM-33: WTHIT "Snow Block" on both; the left (8 layers) and right (snow block) cubes look alike
+> fill 24096 100 24000 24111 106 24015 minecraft:air
+do {"macro": "clean_shot_end"}
+
+## BR-97c | WTHIT on one snow layer: Walk Through: 1.00x (1 layers)
+@group client
+@commands 1 snow layer on grass; WTHIT shot
+@pass LOOK: `Walk Through: 1.00x (1 layers)` (shown even with hideNormal)
+@fails no line: snow still under minLayers 2, or hideNormal hides the 1.00x line (blockrunner #24, SN-3)
+@code development/creativeElements/src/main/java/com/SaintAlfonzo/creativeelements/surface
+@from BR-97
+do {"macro": "clean_shot"}
+> forceload add 24128 24000 24143 24015
+> fill 24128 100 24000 24143 100 24015 minecraft:grass_block
+> fill 24128 101 24000 24143 106 24015 minecraft:air
+> setblock 24132 101 24006 minecraft:snow[layers=1]
+do {"look": {"from": "24132 102.62 24003", "at": "24132 101.05 24006"}}
+do {"wait": "chunks"}
+do {"wait": 20}
+shot wthit_one_layer
+look BR-97: `Walk Through: 1.00x (1 layers)`
+> fill 24128 100 24000 24143 106 24015 minecraft:air
+do {"macro": "clean_shot_end"}
+
+## BR-99c | WTHIT on deep snow: 0.95x (2 layers), 0.81x (8 layers), 0.63x (16 layers); any cell shows the whole pile
+@group client
+@commands piles of 2, 8 and 16 layers (two cells) on stone; WTHIT shots on each, and on the lower cell of the 16-layer pile from the side
+@pass LOOK: `Walk Through: 0.95x (2 layers)`, `0.81x (8 layers)`, `0.63x (16 layers)` on both cells of the 16-layer pile
+@fails per-cell values: the WTHIT line reads the cell, not SnowPiles.at (blockrunner #26)
+@code development/creativeElements/src/main/java/com/SaintAlfonzo/creativeelements/surface
+@from BR-99
+do {"macro": "clean_shot"}
+> forceload add 24160 24000 24175 24015
+> fill 24160 100 24000 24175 100 24015 minecraft:stone
+> fill 24160 101 24000 24175 106 24015 minecraft:air
+> setblock 24163 101 24006 minecraft:snow[layers=2]
+> setblock 24166 101 24006 minecraft:snow[layers=8]
+> fill 24169 101 24006 24169 102 24006 minecraft:snow[layers=8]
+do {"look": {"from": "24163 102.62 24003", "at": "24163 101.1 24006"}}
+do {"wait": "chunks"}
+do {"wait": 20}
+shot wthit_two_layers
+do {"look": {"from": "24166 102.62 24003", "at": "24166 101.5 24006"}}
+do {"wait": 20}
+shot wthit_eight_layers
+do {"look": {"from": "24169 103.62 24003", "at": "24169 102.5 24006"}}
+do {"wait": 20}
+shot wthit_sixteen_top_cell
+do {"look": {"from": "24169 101.5 24003", "at": "24169 101.5 24006"}}
+do {"wait": 20}
+shot wthit_sixteen_lower_cell
+look BR-99: 0.95x (2 layers), 0.81x (8 layers), 0.63x (16 layers) on both cells of the 16-layer pile
+> fill 24160 100 24000 24175 106 24015 minecraft:air
+do {"macro": "clean_shot_end"}
+
+## BR-102c | Head under a 4-block pile: the white powder snow view, no damage
+@group client
+@commands survival, no armor, in a 32-layer pile (stand height 2 blocks under the top); first-person shots looking ahead and up; health and effects read
+@pass LOOK: white powder snow fog over the view; READ player_pos y about 99.0 + 2 (stand height); no suffocation hurt flash
+@fails a clear view: CameraSnowFogMixin not applied (client); stood on top: warm boots from the clean_shot kit
+@code development/creativeElements/src/main/java/com/SaintAlfonzo/creativeelements/mixin/CameraSnowFogMixin.java
+@from BR-102
+do {"macro": "clean_shot"}
+> forceload add 24192 24000 24207 24015
+> fill 24192 100 24000 24207 100 24015 minecraft:stone
+> fill 24192 101 24000 24207 108 24015 minecraft:air
+> fill 24196 101 24004 24202 104 24010 minecraft:snow[layers=8]
+> clear @s
+> gamemode survival @s
+do {"fly": false}
+> tp @s 24199.5 104 24007.5 0 0
+do {"wait": 40}
+do {"player_pos": true}
+shot head_in_snow_ahead
+> tp @s ~ ~ ~ 0 -60
+do {"wait": 10}
+shot head_in_snow_up
+do {"effects": true}
+look BR-102: both shots white (powder snow view); player_pos y about 103.0 (pile top 105.0, half of 32 layers)
+> gamemode creative @s
+> fill 24192 100 24000 24207 108 24015 minecraft:air
+do {"macro": "clean_shot_end"}
+
+## BR-103c | WTHIT on powder snow reads 0.25x
+@group client
+@commands a powder snow block on stone; WTHIT shot
+@pass LOOK: the powder snow walk line reads 0.25x
+@fails the old 0.41x: WTHIT still on vanilla's 0.9 stuck value (blockrunner #27)
+@code development/creativeElements/src/main/java/com/SaintAlfonzo/creativeelements/mixin/MakeStuckInBlockMixin.java
+@from BR-103
+do {"macro": "clean_shot"}
+> forceload add 24224 24000 24239 24015
+> fill 24224 100 24000 24239 100 24015 minecraft:stone
+> fill 24224 101 24000 24239 106 24015 minecraft:air
+> setblock 24228 101 24006 minecraft:powder_snow
+do {"look": {"from": "24228 102.62 24003", "at": "24228 101.5 24006"}}
+do {"wait": "chunks"}
+do {"wait": 20}
+shot wthit_powder_snow
+look BR-103: 0.25x on the powder snow line
+> fill 24224 100 24000 24239 106 24015 minecraft:air
+do {"macro": "clean_shot_end"}
+
+## BR-105c | Walking onto snow blocks sinks the view and feet 2 px like wool; an item lies on top
+@group client
+@commands a grass strip, then snow blocks, then wool; survival first-person shots standing on each; an apple dropped on the snow block
+@pass LOOK: the view on the snow block sits 2 px lower than on grass, the same as on wool; READ player_pos y equal (the block stays solid); the apple lies on the snow block's top
+@fails no sink: minecraft:snow_block missing from `#creativecompat:sinking` (snow_tags.js, blockrunner #31); a lower y: the collision changed
+@code kubejs/data/creativeelements/kubejs/tags/snow_tags.js
+@from BR-105
+do {"macro": "clean_shot"}
+> forceload add 24256 24000 24271 24015
+> fill 24256 100 24000 24271 100 24015 minecraft:grass_block
+> fill 24256 101 24000 24271 106 24015 minecraft:air
+> fill 24256 100 24006 24271 100 24008 minecraft:snow_block
+> fill 24256 100 24010 24271 100 24012 minecraft:white_wool
+> gamemode survival @s
+do {"fly": false}
+> tp @s 24260.5 101 24003.5 0 30
+do {"wait": 20}
+do {"player_pos": true}
+shot view_on_grass
+> tp @s 24260.5 101 24007.5 0 30
+do {"wait": 20}
+do {"player_pos": true}
+shot view_on_snow_block
+> tp @s 24260.5 101 24011.5 0 30
+do {"wait": 20}
+do {"player_pos": true}
+shot view_on_wool
+> summon minecraft:item 24264.5 101.5 24007.5 {Item:{id:"minecraft:apple",Count:1b},PickupDelay:32767s}
+do {"look": {"from": "24264.5 102.6 24004", "at": "24264.5 101 24007.5"}}
+do {"wait": 30}
+shot apple_on_snow_block
+look BR-105: the horizon in view_on_snow_block matches view_on_wool and sits lower than view_on_grass; the three player_pos y equal; the apple on top
+> gamemode creative @s
+> fill 24256 100 24000 24271 106 24015 minecraft:air
+do {"macro": "clean_shot_end"}
+
+## BR-106c | Warm clothing: a gold "Warm clothing" tooltip line and a JEI information page
+@group client
+@commands tooltip_text on leather boots, a Wardrobe fox hat, an Immersive Armors robe (expect the line), an iron helmet and a straw hat (reject it); JEI recipes view of leather boots, shot
+@pass the three warm items have a `Warm clothing` line, the iron helmet and straw hat none; LOOK: the line is gold; the JEI page lists the tagged items
+@fails no line: clothing_tooltips.js / warm_clothing.js (Creative Elements client scripts) not loaded or reading another tag (blockrunner #30, SN-H16)
+@code kubejs/data/creativeelements/kubejs/tags/snow_tags.js kubejs/assets/creativeelements/kubejs
+@from BR-106
+do {"macro": "clean_shot"}
+do {"tooltip_text": "minecraft:leather_boots", "expect": "Warm clothing"}
+do {"tooltip_text": "wardrobe:fox_hat_helmet", "expect": "Warm clothing"}
+do {"tooltip_text": "immersive_armors:robe_chestplate", "expect": "Warm clothing"}
+do {"tooltip_text": "minecraft:iron_helmet", "reject": "Warm clothing"}
+do {"tooltip_text": "vinery:straw_hat", "reject": "Warm clothing"}
+do {"tooltip": "minecraft:leather_boots"}
+shot tooltip_leather_boots
+do {"wait": "jei"}
+do {"screen": "jei_recipes:minecraft:leather_boots"}
+do {"wait": 20}
+shot jei_leather_boots_warm_clothing
+do {"screen": "close"}
+look BR-106: the Warm clothing line is gold; the JEI page names Warm clothing and lists the tagged items
+do {"macro": "clean_shot_end"}
+
+@@section 2
+@@title r1206cs snow on a dedicated server: walk sync (pair run)
+@@date 2026-12-06
+@@reviewed 2026-12-06
+@@jars creativeelements creativecompat
+@@sources feature_writeup/snow_real_magic.md
+@@code development/creativeElements/src/main/java/com/SaintAlfonzo/creativeelements/surface development/creativeElements/src/main/java/com/SaintAlfonzo/creativeelements/compat
+@@text Run with `qrun.py pair OUT GAME BATCH RES --section 2` (qpair.py docstring): srv> on the server console, do / shot
+@@text on the client. Rubber-banding shows on the server as vanilla's "moved wrongly" / "moved too quickly" warnings.
+@@table
+
+## SRM-24 | Client and server agree in snow: wading 5 layers and a 16-layer pile, standing on a snowy poppy, no rubber-banding
+@group client
+@commands pair run, survival: the client walks 12 blocks through 5 layers, through a 16-layer pile, and onto a snowy poppy (2 layers); player_pos read on the client
+@pass no "moved wrongly" or "moved too quickly" line in the server log during the walks; READ walk end lines reach the far end; LOOK: no snap-back in the shots
+@fails rubber-banding: the pile collision differs between client and server (SnowPileMotion runs on one side only) or Snow! Real Magic's collision cache (thinnerBoundingBox)
+@code development/creativeElements/src/main/java/com/SaintAlfonzo/creativeelements/surface/SnowPileMotion.java
+@from SRM-24
+srv> op @a
+srv> gamemode survival @a
+srv> forceload add 72000 0 72031 15
+sleep 2
+srv> fill 72000 100 0 72031 100 15 minecraft:stone
+srv> fill 72000 101 0 72031 108 15 minecraft:air
+srv> fill 72002 101 3 72015 101 3 minecraft:snow[layers=5]
+srv> fill 72002 101 7 72015 102 7 minecraft:snow[layers=8]
+srv> setblock 72010 100 11 minecraft:grass_block
+srv> setblock 72010 101 11 snowrealmagic:snow[layers=2]{Block:"minecraft:poppy"}
+srv> clear @a
+srv> effect clear @a
+srv> tp @a 72002.5 101.7 3.5 -90 10
+sleep 3
+do {"fly": false}
+do {"wait": 20}
+do {"walk": 60, "keys": "forward", "after": 10}
+do {"player_pos": true}
+shot wade_five_layers
+srv> tp @a 72002.5 103 7.5 -90 10
+do {"wait": 30}
+do {"walk": 80, "keys": "forward", "after": 10}
+do {"player_pos": true}
+shot wade_sixteen_layers
+srv> tp @a 72010.5 101.5 11.5 -90 30
+do {"wait": 30}
+do {"player_pos": true}
+shot stand_on_snowy_poppy
+reject moved wrongly|moved too quickly
+look SRM-24: walk end lines moved about 10 blocks on 5 layers and fewer in the 16-layer pile, no snap-back; the poppy cell holds the player at its snow height
+srv> gamemode creative @a
+srv> fill 72000 100 0 72031 108 15 minecraft:air
+srv> forceload remove 72000 0 72031 15
