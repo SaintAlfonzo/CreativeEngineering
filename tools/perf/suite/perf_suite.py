@@ -316,7 +316,8 @@ def run_scenario(run, srv, gid, sc, ctx, attempt):
 				send_all(srv, as_list(run.group_init, ctx), run, sid)
 			row["boots"] = boots
 			return row
-		srv.cmd("pbot remove-all")
+		if not sc.get("keep_bots"):
+			srv.cmd("pbot remove-all")
 		if sc.get("prep"):
 			# e.g. bot spawn + forceload of the build area, then a wait so the chunks are loaded before setup's fills
 			send_all(srv, as_list(sc["prep"], ctx), run, sid)
@@ -325,7 +326,7 @@ def run_scenario(run, srv, gid, sc, ctx, attempt):
 		srv.take_events()
 		srv.watch(sc.get("settle", 60))
 		tick_file = ticklog.newest(os.path.join(srv.srv, "perf/bot"))
-		if sc.get("ramp_of"):
+		if sc.get("ramp_of") or sc.get("live_heap"):
 			row["live_heap_start_mb"] = live_heap_mb(srv)
 		srv.cmd(f"pbot mark start:{label}")
 		t0 = time.time()
@@ -347,8 +348,11 @@ def run_scenario(run, srv, gid, sc, ctx, attempt):
 		else:
 			srv.watch(measure)
 		srv.cmd(f"pbot mark end:{label}")
-		if sc.get("ramp_of"):
+		if sc.get("ramp_of") or sc.get("live_heap"):
 			row["live_heap_end_mb"] = live_heap_mb(srv)
+		if sc.get("probe"):
+			# scene checks after the window (round 2, r1207): each command's reply kept, first 1500 chars
+			row["probe"] = [[c, srv.cmd(c).strip()[:1500]] for c in as_list(sc["probe"], ctx)]
 		row["load_end"] = round(os.getloadavg()[0], 2)
 		row["window"] = ticklog.window(tick_file, f"start:{label}", f"end:{label}")
 		if sc.get("slices"):

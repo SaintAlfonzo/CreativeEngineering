@@ -32,6 +32,7 @@ Rows: `python3 tools/todo.py find --plan plan_performance.md --open`. Open decis
 | PFR-18 (D5, D6, D7, D10) | "the rest of the defaults are good" | As built: the second sleeper's clickable box on its drawn side; couples never share beds over 48 blocks apart and never use a spawn bed over 128 blocks from the spouse's own bed; a second sleeper who clicks the taken side gets the free side; the spawn bed is wherever the spawn is now | 2026-12-07 | chat 2026-12-07 |
 | PFR-19 (D8) | "limit sleepers to 2" | A bed holds at most two sleepers; a third is refused | 2026-12-07 | chat 2026-12-07 |
 | PFR-20 (D9) | "disable the server side detail building for dh" | Distant Horizons' server-side LOD building is off in the pack config as well (with server generation, PFR-9); STRS-01 and -04 rerun | 2026-12-07 | chat 2026-12-07 |
+| PFR-21 (D4) | soak length | 6 h of mixed load, restart under load at 5 h; round 2 runs all four steps in plan order this session | 2026-12-07 | AskUserQuestion 2026-12-07 |
 
 ## Order
 
@@ -49,10 +50,10 @@ Round 2 (PFR-14), after round 1 steps 1 to 4:
 
 | Step | Rows | Who | Built | Run state | Blocker |
 |---|---|---|---|---|---|
-| 6 | `performance-and-server #36` | agent | no | not run | none |
-| 7 | `performance-and-server #37` | agent | no | not run | none |
-| 8 | `performance-and-server #39` | agent | no | not run | none |
-| 9 | `performance-and-server #38` | agent | no | not run | steps 6 to 8 (the soak mixes their scenes); D4 soak length |
+| 6 | `performance-and-server #36` | agent | perf suite plan `stress2` group R2 | running 2026-12-07 (r2a) | none |
+| 7 | `performance-and-server #37` | agent | plan `stress2` group M | not run | none |
+| 8 | `performance-and-server #39` | agent | plan `stress2` STRS-40 to -44 (command routes unproven) | not run | none |
+| 9 | `performance-and-server #38` | agent | plan `stress2` group K | not run | steps 6 to 8 (the soak mixes their scenes) |
 
 ## Running changes
 
@@ -68,3 +69,4 @@ Round 2 (PFR-14), after round 1 steps 1 to 4:
 - 2026-12-06: D3 ruled (PFR-15), spouse radius (PFR-16), round 1 only this session (PFR-17); D4 soak length opened, pinned for a later session.
 - 2026-12-07: round 1 run r1206pr ([scratch_run_2026-12-06d.md](testing/scratch_run_2026-12-06d.md) 1): Room for Two fork built and installed (`room-for-two-fork #1` to `#6`), STRS-10 fixed, combinations pass, Distant Horizons heap still grows (D9); decisions D5 to D10 open. Round 1 done except the owner's decisions and RFT-08; no changelog bullet until the plan finishes.
 - 2026-12-07: D5 to D10 ruled (PFR-18 to PFR-20): bed capped at two, Distant Horizons server LOD building off; D4 still pinned.
+- 2026-12-07: round 2 started: D4 ruled (PFR-21); runs after the round 1 session's Room for Two cap run (PFR-8 order).
