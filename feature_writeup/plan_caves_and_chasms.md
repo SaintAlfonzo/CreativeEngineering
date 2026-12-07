@@ -99,6 +99,7 @@ part of this plan.
 | R65 | D25 false hope | Integrate (cave ceiling plant, potted form) | 2026-12-06 | AskUserQuestion 2026-12-06 |
 | R66 | D25 rocky dirt | Keep Twigs' rocky dirt only; drop C&C's block and its vanilla dirt ore replacement | 2026-12-06 | AskUserQuestion 2026-12-06 |
 | R67 | D25 gold and dirt ore features | Leave pack gold and dirt generation alone; drop C&C's gold-buried-with-silver and dirt-ore-replacement features; silver ore generates on its own (rules set at build) | 2026-12-06 | AskUserQuestion 2026-12-06 |
+| R68 | D25 rhyolite ("drop twigs, use c&c ryholite") | Twigs' rhyolite family is dropped and C&C's rhyolite family (plain, polished, bricks, chiseled, four magmatic forms, slabs, stairs, walls) replaces it, with a swap list carrying saves and Twigs' rhyolite ore feature disabled. Reading: only Twigs' rhyolite goes; Twigs' schist, rocky dirt and the rest stay. Textures follow R42/R44 (own art or owner-named base and palette, not C&C art): base art and palette join D31 | 2026-12-06 | chat 2026-12-06 |
 
 ## Order
 
