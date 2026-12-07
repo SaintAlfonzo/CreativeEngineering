@@ -12,6 +12,7 @@ import java.util.UUID;
 import net.minecraft.core.BlockPos;
 import sircow.roomfortwo.util.BedSlots;
 import sircow.roomfortwo.util.CouplePlan;
+import sircow.roomfortwo.util.JoinRule;
 import sircow.roomfortwo.util.SleepingHitbox;
 
 public class BedRulesTest {
@@ -86,6 +87,19 @@ public class BedRulesTest {
 			check(b.slotOf(42) == -1, "unknown sleeper: -1");
 		}
 		check(SleepingHitbox.sideOfSlot(BedSlots.MIDDLE) == SleepingHitbox.MIDDLE, "face-up hitbox centered");
+		check(!SleepDebug.ON, "debug lines off unless -Droomfortwo.debugSleep=true (shipped jar silent)");
+
+		// --- a player's click on a bed (rows #4, #7, #8: SQ-RFT-09's three bots, PFR-12, PFR-19)
+		{
+			BedSlots b = new BedSlots();
+			check(JoinRule.playerClick(0, false) == JoinRule.Result.JOIN && b.enter(2, false, 0), "bot 1 on an empty bed lies down");
+			check(JoinRule.playerClick(b.count(), false) == JoinRule.Result.JOIN && b.enter(6, false, 0) && b.count() == 2,
+				"bot 2 joins a bed with one player (players share), first sleeper keeps its slot " + b.slotOf(2));
+			check(JoinRule.playerClick(b.count(), false) == JoinRule.Result.FULL, "bot 3: full bed, occupied message, nobody kicked");
+			check(JoinRule.playerClick(1, true) == JoinRule.Result.KICK, "a bed with an unrelated villager: kick it out");
+			check(JoinRule.playerClick(1, false) == JoinRule.Result.JOIN, "a bed with the player's partner: join");
+			check(JoinRule.playerClick(2, true) == JoinRule.Result.FULL, "a full bed with an unrelated villager: still nobody kicked");
+		}
 
 		// --- CouplePlan
 		UUID a = new UUID(0x1234L, 0x5678L);

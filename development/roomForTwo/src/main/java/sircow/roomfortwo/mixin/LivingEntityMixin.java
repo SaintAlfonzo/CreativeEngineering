@@ -14,6 +14,7 @@ import org.spongepowered.asm.mixin.Unique;
 import org.spongepowered.asm.mixin.injection.At;
 import org.spongepowered.asm.mixin.injection.Inject;
 import org.spongepowered.asm.mixin.injection.callback.CallbackInfo;
+import sircow.roomfortwo.SleepDebug;
 import sircow.roomfortwo.util.BedOccupancyTracker;
 
 @Mixin({LivingEntity.class})
@@ -41,7 +42,9 @@ public class LivingEntityMixin {
 		if (!self.getLevel().isClientSide() && self.getLevel() instanceof ServerLevel serverLevel) {
 			Vec3 entry = BedOccupancyTracker.entryPoint(self, this.roomfortwo$preSleepPos);
 			this.roomfortwo$preSleepPos = null;
-			if (!BedOccupancyTracker.updateBedOccupancy(serverLevel, pos, -1, self.getId(), entry)) {
+			boolean entered = BedOccupancyTracker.updateBedOccupancy(serverLevel, pos, -1, self.getId(), entry);
+			SleepDebug.start(self, pos, BedOccupancyTracker.getSlot(self), entered);
+			if (!entered) {
 				// a third sleeper that got past the bed rules (a command or another mod): refused, gets up (PFR-19)
 				self.stopSleeping();
 			}
@@ -54,6 +57,7 @@ public class LivingEntityMixin {
 	)
 	private void roomfortwo$onStopSleeping(CallbackInfo ci) {
 		LivingEntity self = (LivingEntity)(Object)this;
+		SleepDebug.stop(self);
 		this.roomfortwo$leftBed = null;
 		if (!self.getLevel().isClientSide() && self.getLevel() instanceof ServerLevel serverLevel) {
 			self.getSleepingPos().ifPresent(pos -> {

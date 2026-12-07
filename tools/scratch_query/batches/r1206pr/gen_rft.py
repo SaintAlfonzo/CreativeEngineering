@@ -38,7 +38,7 @@ def main():
 	a("""# SPDX-License-Identifier: GPL-3.0-only
 # Run r1206pr (2026-12-06): Room for Two fork server rows (rows room-for-two-fork #1, #2, #4, #5; rulings PFR-11, -12,
 # -15, -16). Written by gen_rft.py; edit that, not this file. Probe: tools/scratch_query/rft_probe.js (/zrft).
-# Prep: prep_srv.sh OUT rft A  (flat, the instance's mods/ with the fork jar roomForTwo-0.2.0-ce-19.2-01.jar installed)
+# Prep: prep_srv.sh OUT rft A, plus the section @@prep (-Droomfortwo.debugSleep=true)  (flat, the instance's mods/ with the fork jar roomForTwo-0.2.0-ce-19.2-01.jar installed)
 # Row #3 (sleep position look) is a client check: feature_writeup/testing/user_checks.md, not here.
 pace 1
 
@@ -48,6 +48,7 @@ pace 1
 @@date 2026-12-06
 @@reviewed 2026-12-07
 @@sources feature_writeup/room_for_two.md
+@@prep run echo -Droomfortwo.debugSleep=true >> user_jvm_args.txt
 """)
 	# 01 boot
 	a("""## SQ-RFT-01 | fork jar replaces Room for Two; boots without mixin errors
@@ -276,6 +277,12 @@ look RFT-01: shell lists only roomForTwo-0.2.0-ce-19.2-01.jar and count 0 for ro
 @pass RFT-09: rbot9a and rbot9b sleeping=true in the bed, rbot9c sleeping=false; the villager sleeping=false (refused); LOOK: rbot9c got the bed-occupied message, nobody was kicked
 @fails util/BedSlots (CAPACITY), sleep/SleepPlanner.blocksPlayer, mixin/BedBlockMixin (kick skipped when full), mixin/LivingEntityMixin (third refused)
 @from RFT-09""")
+	# its own night rules: run alone (rft_res4, --rows 01,09) the fresh world kept vanilla's 100 % sleep rule, so one
+	# sleeping bot skipped the night and woke (room-for-two-fork #8)
+	a("> forceload add 96 0 143 31")
+	a("> gamerule playersSleepingPercentage 101")
+	a("> gamerule doDaylightCycle false")
+	a("> gamerule doMobSpawning false")
 	L.extend(bed(120, 10, "purple"))
 	a("> time set 18000")
 	for n, x in (("rbot9a", 121.5), ("rbot9b", 119.5), ("rbot9c", 121.5)):
@@ -285,6 +292,7 @@ look RFT-01: shell lists only roomForTwo-0.2.0-ce-19.2-01.jar and count 0 for ro
 		a("sleep 1")
 		a(f"> pbot use {n} 120 {Y} 11")
 		a("sleep 2")
+		a(f"> zrft state {n}")
 	a(summon("female", 120, 14, ["rft9v"]))
 	a("sleep 1")
 	a(f"> cdevtest sleep @e[tag=rft9v,limit=1] 120 {Y} 11")
@@ -293,9 +301,15 @@ look RFT-01: shell lists only roomForTwo-0.2.0-ce-19.2-01.jar and count 0 for ro
 	a("> zrft state rbot9b")
 	a("> zrft state rbot9c")
 	a("> zrft state rft9v")
-	a("count \\[zrft\\] state \\d+ type=\\S*player sleeping=true bed=120,-60,11 == 2")
+	a("count \\[zrft\\] state \\d+ type=\\S*player sleeping=true bed=120,-60,11 == 4")
+	# 4 = rbot9a and rbot9b each read after their own click and again at the end
 	a("expect \\[zrft\\] state \\d+ type=\\S*player sleeping=false")
 	a("expect \\[zrft\\] state \\d+ type=\\S*female_villager sleeping=false")
+	# the fork's debug lines (room-for-two-fork #8; on through the section's @@prep JVM flag): each click's JoinRule
+	# result and Forge's sleep event result (a mod's refusal), each lie-down, and each get-up with its callers
+	a("expect \\[rft-debug\\] click \\S+ id=\\d+ name=rbot9a bed=")
+	a("expect \\[rft-debug\\] sleepevent \\S+ id=\\d+ name=rbot9a bed=")
+	a("look RFT-09 debug: every [rft-debug] stop line's by= frames name who woke each bot; sleepevent result=null unless a mod refused (OTHER_PROBLEM = Creative Elements temperature)")
 	a(REJECT)
 	a("look RFT-09: rbot9c's chat or action bar shows the bed-occupied message; rbot9a and rbot9b still asleep after the villager's try")
 	a("> zrft wake rbot9a")
