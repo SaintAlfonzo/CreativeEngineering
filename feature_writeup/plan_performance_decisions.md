@@ -7,13 +7,12 @@ Answer by id in chat ("D1 rec") or after `Answer:`; "rec" takes the recommended 
 ruling in the plan and leaves this file. When it is empty it stays, with a note saying so, for reuse by testing and
 fixes. Every recommendation is an agent proposal.
 
-## D3 Couples: chance to sleep apart (`room-for-two-fork #5`)
+## D4 Long soak length (`performance-and-server #38`)
 
-Married or engaged villagers pick one of their two beds each night, "with a random chance to sleep separate". How
-likely, and does the same chance apply to a villager married or engaged to a player?
+Pinned by the owner for a later session (2026-12-06). The row says 6 to 8 h of mixed load with a restart under load.
 
-- a. 20 % a night, villager couples only; a player's spouse always follows the player's bed rule (rec)
-- b. 20 % a night, also for a player's spouse
-- c. another value (say which)
+- a. 6 h, restart under load at 5 h (rec)
+- b. 8 h, restart at 6 h
+- c. 4 h, restart at 3 h
 
 Answer:
