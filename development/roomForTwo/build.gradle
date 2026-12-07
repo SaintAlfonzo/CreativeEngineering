@@ -1,0 +1,11 @@
+// SPDX-License-Identifier: GPL-3.0-only
+// roomForTwo: in-tree fork of Room for Two 0.2.0 by Sir_Cow (MIT; mod id roomfortwo and package sircow.roomfortwo kept),
+// rows room-for-two-fork #1 to #5 (feature_writeup/plan_performance.md, PFR-10, PFR-11). The sleeping-villager hitbox is
+// a Villager-only makeBoundingBox override instead of upstream's inject into Entity.getBoundingBox
+// (performance-and-server #35). NOTICE-upstream-MIT.txt keeps upstream's notice and lists the deviations.
+// Replaces roomfortwo-forge-1.19.2-0.2.0.jar (replaces_jars in gradle.properties).
+// Shared Forge setup comes from build-logic/src/main/groovy/ce.forge-mod.gradle (+ ce.forge-mod-refmap.gradle).
+// Build: ./gradlew :roomForTwo:build --offline   Install: ./gradlew :roomForTwo:installToMods
+plugins {
+	id 'ce.forge-mod-refmap'
+}
