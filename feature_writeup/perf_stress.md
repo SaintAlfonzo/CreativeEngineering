@@ -75,9 +75,24 @@ fault rule, JFR per step).
 
 ## 5. Round 2 (PFR-14)
 
-Rows `performance-and-server #36` to `#39`; tests are written when each is built.
+Rows `performance-and-server #36` to `#39`; perf suite plan `stress2` (`tools/perf/suite/plans/stress2.py`), groups R2
+(flat lab), M (normal world), K (soak). Fault rule as section 3 (PFR-3).
 
-- **Higher caps (`#36`):** the section 3 scenes that reached their cap, caps raised 4x.
-- **Moving players (`#37`):** perfBot players flying apart into new chunks, 16 to 64, and elytra-speed travel.
-- **Long soak (`#38`):** 6 to 8 h of mixed load: memory growth, autosave time, a restart under load.
-- **Scenes not yet built (`#39`):** the "not built" list in section 3, once each has a command route.
+- [ ] **Higher caps (`#36`), STRS-11, -12, -14 to -25 again:** each ramp starts at its round 1 cap and doubles to 4x
+  it (three steps); the fans, presses and furnace heater scenes are laid out as grids at these sizes (same units) so
+  one forceload holds them -> each ramp's fault step and cause, or the new cap reached.
+- [ ] **STRS-35 bots flying apart at horse speed:** 4 to 64 bots (doubling) start on a ring of radius 64 and fly
+  straight out at 10 blocks/s into ungenerated normal-world land for the 2 min window; each step on fresh land
+  20000 blocks east -> the bot count where the server faults, with chunk count, MSPT and heap per step.
+- [ ] **STRS-36 bots flying apart at elytra speed:** the same at 30 blocks/s, 1 to 16 bots.
+- [ ] **STRS-40 to -44 scenes new in round 2 (`#39`):** IE crushers, IE arc furnaces, IE wire networks, Creative
+  Engineering electrified blocks, Create mixers over basins, ramped as section 3; each step's probe replies show the
+  scene really runs (formed, powered, processing) -> fault step or cap; a probe that shows an idle scene makes the
+  step INCONCLUSIVE.
+- [ ] **STRS-50 to -54 soak (`#38`, PFR-21):** one site holds the mix (Common effects on 256 animals, 512 floating
+  items, 512 grills, 512 kegs, 128 flesh mobs, 256 bearing contraptions, 512 conveyor belts, 512 pressure tubes, 256
+  corpses), 4 bots parked over it and 4 shuttling 2000 blocks out and back each 30 min window; ten windows (5 h), a
+  restart of the world under load (STRS-52), bots respawned and two more windows (1 h), then a timed `save-all
+  flush` (STRS-54) -> no PFR-3 fault in any window, live heap after GC at the last window's end within 512 MB of the
+  first window's start, the restart boots and the mix still runs after it, autosave spikes (MSPT max per 5 min
+  slice) recorded.

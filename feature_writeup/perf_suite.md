@@ -117,6 +117,9 @@ that hangs after "All dimensions are saved" (Async Locator threads).
 `pbot remove-all` -> `setup` commands -> settle (`settle` s) -> marker `start:ID#attempt` -> `start` commands ->
 window (`measure` s; `kind` save / reload / restart time their action instead) -> marker `end:` -> window stats from
 the tick log -> JFR dump of the window (`jcmd JFR.dump maxage=`) -> `pbot census ID` -> `teardown`.
+Optional fields (2026-12-07, plan_performance round 2): `keep_bots` skips the opening `pbot remove-all` (soak
+windows that carry moving bots over), `live_heap` reads live heap after a forced GC at the window's start and end
+(ramp steps always do), `probe` commands run after the window with each reply kept in the row (scene checks).
 
 Result row: tick count, real TPS, MSPT mean / p50 / p95 / p99 / max, ticks over 50 ms, entities (mean, max), loaded
 chunks, heap floor and peak (the floor is the lowest heap-in-use reading, a stand-in for live heap after GC; JFR has
