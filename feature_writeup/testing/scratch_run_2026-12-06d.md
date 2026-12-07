@@ -96,6 +96,8 @@ creativeCalendar, creativeCommon; not used.
 
 - 2026-12-07 12:51 (r1207rft): room-for-two-fork #7 (bed cap) installed 12:03; SQ-RFT-01, -09 on a fresh server (rft_res4): -09 FAIL; hand-run with a state read after each click (evidence/rft09_handrun.txt): first bot never lies down, second lies down, third's click wakes the second; finding `room-for-two-fork #8`. Server handed to the round 2 session after this.
 
+- 2026-12-07 13:12 to 13:20 (r1207rft, server lent by the round 2 session): debug build of room-for-two-fork #8 installed; SQ-RFT-09 with its own gamerules and -Droomfortwo.debugSleep=true (rft_res5): PASS. rft_res4's FAIL was the row's missing night gamerules (test fault); #8 closed.
+
 ### 1.2 Verdicts
 
 | ID | Result | Evidence |
@@ -116,3 +118,4 @@ creativeCalendar, creativeCommon; not used.
 | SQ-RFT-02 | PASS (rerun after `room-for-two-fork #6`) | rft_res3: pickall n=9 hit=9 woke=9 |
 | SQ-RFT-03 | PASS (rerun after `room-for-two-fork #6`) | rft_res3: pickall n=6 hit=6 woke=6 |
 | SQ-RFT-09 | FAIL (product, `room-for-two-fork #8`) | rft_res4: rbot9a, -b not asleep, villager not refused; hand-run: third click woke the second sleeper |
+| SQ-RFT-09 | PASS (rerun, rft_res5) | debug lines: rbot9a FREE slot 0, rbot9b JOIN slot 1, rbot9c FULL, villager refused; no stray wake |

@@ -1,7 +1,7 @@
 # SPDX-License-Identifier: GPL-3.0-only
 # Run r1206pr (2026-12-06): Room for Two fork server rows (rows room-for-two-fork #1, #2, #4, #5; rulings PFR-11, -12,
 # -15, -16). Written by gen_rft.py; edit that, not this file. Probe: tools/scratch_query/rft_probe.js (/zrft).
-# Prep: prep_srv.sh OUT rft A  (flat, the instance's mods/ with the fork jar roomForTwo-0.2.0-ce-19.2-01.jar installed)
+# Prep: prep_srv.sh OUT rft A, plus the section @@prep (-Droomfortwo.debugSleep=true)  (flat, the instance's mods/ with the fork jar roomForTwo-0.2.0-ce-19.2-01.jar installed)
 # Row #3 (sleep position look) is a client check: feature_writeup/testing/user_checks.md, not here.
 pace 1
 
@@ -11,6 +11,7 @@ pace 1
 @@date 2026-12-06
 @@reviewed 2026-12-07
 @@sources feature_writeup/room_for_two.md
+@@prep run echo -Droomfortwo.debugSleep=true >> user_jvm_args.txt
 
 ## SQ-RFT-01 | fork jar replaces Room for Two; boots without mixin errors
 @group A
@@ -304,6 +305,10 @@ reject (\[zrft\] (error|unknown verb)|Unknown or incomplete command|Incorrect ar
 @pass RFT-09: rbot9a and rbot9b sleeping=true in the bed, rbot9c sleeping=false; the villager sleeping=false (refused); LOOK: rbot9c got the bed-occupied message, nobody was kicked
 @fails util/BedSlots (CAPACITY), sleep/SleepPlanner.blocksPlayer, mixin/BedBlockMixin (kick skipped when full), mixin/LivingEntityMixin (third refused)
 @from RFT-09
+> forceload add 96 0 143 31
+> gamerule playersSleepingPercentage 101
+> gamerule doDaylightCycle false
+> gamerule doMobSpawning false
 > setblock 120 -60 10 minecraft:purple_bed[part=foot,facing=south]
 > setblock 120 -60 11 minecraft:purple_bed[part=head,facing=south]
 > time set 18000
@@ -313,18 +318,21 @@ sleep 1
 sleep 1
 > pbot use rbot9a 120 -60 11
 sleep 2
+> zrft state rbot9a
 > pbot spawn rbot9b 120 -60 4
 sleep 1
 > tp rbot9b 119.5 -60 11.5
 sleep 1
 > pbot use rbot9b 120 -60 11
 sleep 2
+> zrft state rbot9b
 > pbot spawn rbot9c 120 -60 4
 sleep 1
 > tp rbot9c 121.5 -60 11.5
 sleep 1
 > pbot use rbot9c 120 -60 11
 sleep 2
+> zrft state rbot9c
 > summon mca:female_villager 120.5 -60 14.5 {NoAI:1b,PersistenceRequired:1b,Tags:["rft9v"]}
 sleep 1
 > cdevtest sleep @e[tag=rft9v,limit=1] 120 -60 11
@@ -333,9 +341,12 @@ sleep 2
 > zrft state rbot9b
 > zrft state rbot9c
 > zrft state rft9v
-count \[zrft\] state \d+ type=\S*player sleeping=true bed=120,-60,11 == 2
+count \[zrft\] state \d+ type=\S*player sleeping=true bed=120,-60,11 == 4
 expect \[zrft\] state \d+ type=\S*player sleeping=false
 expect \[zrft\] state \d+ type=\S*female_villager sleeping=false
+expect \[rft-debug\] click \S+ id=\d+ name=rbot9a bed=
+expect \[rft-debug\] sleepevent \S+ id=\d+ name=rbot9a bed=
+look RFT-09 debug: every [rft-debug] stop line's by= frames name who woke each bot; sleepevent result=null unless a mod refused (OTHER_PROBLEM = Creative Elements temperature)
 reject (\[zrft\] (error|unknown verb)|Unknown or incomplete command|Incorrect argument for command|No entity was found|Exception in server tick loop)
 look RFT-09: rbot9c's chat or action bar shows the bed-occupied message; rbot9a and rbot9b still asleep after the villager's try
 > zrft wake rbot9a

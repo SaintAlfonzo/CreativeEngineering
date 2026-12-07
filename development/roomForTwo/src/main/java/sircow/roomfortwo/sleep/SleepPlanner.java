@@ -23,10 +23,11 @@ import net.minecraft.world.entity.npc.Villager;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.level.block.BedBlock;
 import net.minecraft.world.level.block.state.BlockState;
+import sircow.roomfortwo.SleepDebug;
 import sircow.roomfortwo.compat.Relations;
 import sircow.roomfortwo.util.BedOccupancyTracker;
-import sircow.roomfortwo.util.BedSlots;
 import sircow.roomfortwo.util.CouplePlan;
+import sircow.roomfortwo.util.JoinRule;
 
 public final class SleepPlanner {
 	private static final int RECHECK_TICKS = 20;
@@ -121,18 +122,20 @@ public final class SleepPlanner {
 	// lets them in (upstream let everyone in); a bed with two is full (PFR-19, row #7).
 	public static boolean blocksPlayer(ServerLevel level, BlockState head, BlockPos headPos, Player player) {
 		if (!head.getValue(BedBlock.OCCUPIED)) {
+			SleepDebug.click(player, headPos, 0, false, "FREE");
 			return false;
 		}
 		List<LivingEntity> sleepers = BedOccupancyTracker.sleepersIn(level, headPos, player.getId());
-		if (sleepers.size() >= BedSlots.CAPACITY) {
-			return true;
-		}
+		boolean unrelatedVillager = false;
 		for (LivingEntity sleeper : sleepers) {
 			if (!(sleeper instanceof Player) && !Relations.couple(level, player, sleeper)) {
-				return true;
+				unrelatedVillager = true;
+				break;
 			}
 		}
-		return false;
+		JoinRule.Result result = JoinRule.playerClick(sleepers.size(), unrelatedVillager);
+		SleepDebug.click(player, headPos, sleepers.size(), unrelatedVillager, result);
+		return result != JoinRule.Result.JOIN;
 	}
 
 	// SleepInBed: true keeps a villager out of an occupied bed; it may join one sleeper who is its partner.
