@@ -1,7 +1,7 @@
 // SPDX-License-Identifier: GPL-3.0-only
 // Headless checks of the Room For Two fork's bed rules, run by tools/test_room_for_two.sh:
 //   BedSlots (row room-for-two-fork #3, PFR-11): first sleeper right, left or face-up by the roll; the second takes
-//   the clicked side, a face-up sleeper rolls over and stays; full first row falls back to upstream's rows.
+//   the clicked side, a face-up sleeper rolls over and stays; a third sleeper is refused (#7, PFR-19).
 //   CouplePlan (rows #5, PFR-15, PFR-16): 20 % apart nights, both partners agree, the 48-block player-bed rule, the
 //   share and spawn-bed guards, night numbering.
 package sircow.roomfortwo;
@@ -58,17 +58,21 @@ public class BedRulesTest {
 			Map<Integer, Integer> slots = c.slots();
 			check(slots.size() == 2 && slots.get(1) == 0 && slots.get(2) == 1, "sync map " + slots);
 		}
-		// third sleeper and on: upstream rows
+		// a bed holds two (PFR-19, row #7)
 		{
 			BedSlots b = new BedSlots();
 			b.enter(1, false, 0);
 			b.enter(2, true, 0);
-			b.enter(3, true, 0);
-			check(b.slotOf(3) == 3, "third sleeper clicking left: upstream slot 3 (got " + b.slotOf(3) + ")");
-			b.enter(4, false, 0);
-			check(b.slotOf(4) == 2, "fourth sleeper clicking right: slot 2 (got " + b.slotOf(4) + ")");
+			boolean third = b.enter(3, true, 0);
+			check(!third && b.slotOf(3) == -1 && b.count() == 2, "third sleeper refused, bed keeps two");
+			BedSlots m = new BedSlots();
+			m.enter(1, false, 2);
+			m.enter(2, true, 0);
+			check(!m.enter(3, false, 1) && m.slots().size() == 2, "third refused after a face-up roll-over too");
 			b.retain(id -> id != 2);
-			check(b.slotOf(3) == 1 && b.slotOf(1) == 0 && b.slotOf(4) == 2, "slot 1 leaves: slot 3 moves up to 1 (upstream)");
+			check(b.slotOf(1) == BedSlots.RIGHT && b.count() == 1, "second leaves: first keeps its side");
+			check(b.enter(3, true, 0) && b.slotOf(3) == BedSlots.LEFT, "a new second fits again");
+			check(b.enter(1, false, 0) && b.count() == 2, "a sleeper already in the bed re-entering is not a third");
 			b.retain(id -> false);
 			check(b.isEmpty() && b.slots().isEmpty(), "everyone leaves: bed empty");
 			b.enter(5, true, 2);

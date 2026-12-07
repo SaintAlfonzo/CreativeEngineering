@@ -25,6 +25,7 @@ import net.minecraft.world.level.block.BedBlock;
 import net.minecraft.world.level.block.state.BlockState;
 import sircow.roomfortwo.compat.Relations;
 import sircow.roomfortwo.util.BedOccupancyTracker;
+import sircow.roomfortwo.util.BedSlots;
 import sircow.roomfortwo.util.CouplePlan;
 
 public final class SleepPlanner {
@@ -82,7 +83,7 @@ public final class SleepPlanner {
 				spawn = null;
 			}
 			BlockPos playerBed = player.getLevel() == level && player.isSleeping() ? player.getSleepingPos().orElse(null) : null;
-			return CouplePlan.playerSpouseBed(ownBed, spawn, playerBed);
+			return notFull(level, villager, CouplePlan.playerSpouseBed(ownBed, spawn, playerBed), ownBed);
 		}
 		if (!(level.getEntity(partner.id()) instanceof Villager other)) {
 			return ownBed;
@@ -92,7 +93,13 @@ public final class SleepPlanner {
 		if (otherBed == null || !isBed(level, otherBed)) {
 			return ownBed;
 		}
-		return CouplePlan.villagerBed(villager.getUUID(), ownBed, partner.id(), otherBed, CouplePlan.night(level.getDayTime()));
+		return notFull(level, villager, CouplePlan.villagerBed(villager.getUUID(), ownBed, partner.id(), otherBed,
+			CouplePlan.night(level.getDayTime())), ownBed);
+	}
+
+	// A shared bed that already holds two is not claimed tonight (PFR-19): the villager keeps its own.
+	private static BlockPos notFull(ServerLevel level, LivingEntity villager, BlockPos bed, BlockPos ownBed) {
+		return !bed.equals(ownBed) && BedOccupancyTracker.isFull(level, bed, villager.getId()) ? ownBed : bed;
 	}
 
 	private static boolean isBed(ServerLevel level, BlockPos pos) {
@@ -109,13 +116,17 @@ public final class SleepPlanner {
 		return true;
 	}
 
-	// BedBlock.use: true turns the player away (vanilla then kicks a sleeping villager out). A bed with only players in
-	// it, or only the player's partner, lets them in (upstream let everyone in).
+	// BedBlock.use: true turns the player away (vanilla then kicks a sleeping villager out, BedBlockMixin skips the kick
+	// for a full bed so the player gets the bed-occupied message). A bed with one player, or the player's partner, in it
+	// lets them in (upstream let everyone in); a bed with two is full (PFR-19, row #7).
 	public static boolean blocksPlayer(ServerLevel level, BlockState head, BlockPos headPos, Player player) {
 		if (!head.getValue(BedBlock.OCCUPIED)) {
 			return false;
 		}
 		List<LivingEntity> sleepers = BedOccupancyTracker.sleepersIn(level, headPos, player.getId());
+		if (sleepers.size() >= BedSlots.CAPACITY) {
+			return true;
+		}
 		for (LivingEntity sleeper : sleepers) {
 			if (!(sleeper instanceof Player) && !Relations.couple(level, player, sleeper)) {
 				return true;

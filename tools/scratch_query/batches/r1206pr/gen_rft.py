@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 # SPDX-License-Identifier: GPL-3.0-only
-"""Writes rft.qb: Room for Two fork server rows SQ-RFT-01 to -07 (rows room-for-two-fork #1, #2, #4, #5; rulings
-PFR-11, PFR-12, PFR-15, PFR-16 in feature_writeup/plan_performance.md; tests in feature_writeup/room_for_two.md).
+"""Writes rft.qb: Room for Two fork server rows SQ-RFT-01 to -07 and -09 (rows room-for-two-fork #1, #2, #4, #5, #7;
+rulings PFR-11, PFR-12, PFR-15, PFR-16, PFR-19 in feature_writeup/plan_performance.md; tests in feature_writeup/room_for_two.md).
 Run r1206pr, 2026-12-06. Probe tools/scratch_query/rft_probe.js (/zrft, copied in by qrun).
 
     python3 tools/scratch_query/batches/r1206pr/gen_rft.py
@@ -53,11 +53,11 @@ pace 1
 	a("""## SQ-RFT-01 | fork jar replaces Room for Two; boots without mixin errors
 @group A
 @commands boot; `shell` jar listing
-@pass RFT-01: the fork jar is in mods/, the upstream roomfortwo-forge jar is not; no mixin error naming roomfortwo or its classes; RoomForTwo initialised
+@pass RFT-01: the fork jar is in mods/, the upstream roomfortwo-forge jar is not; no mixin error naming roomfortwo or its classes; RoomForTwo initialized (log line spelled as upstream)
 @fails development/roomForTwo mixins (VillagerMixin makeBoundingBox, McaWalkTowardsMixin @Pseudo, BedBlockMixin redirects)
 @from RFT-01
 shell ls mods | grep -i -E "roomfortwo" ; ls mods | grep -c -E "^roomfortwo-forge" || true
-bootexpect Initialising RoomForTwo
+bootexpect Initiali[sz]ing RoomForTwo
 bootreject (?i)(mixin.*(roomfortwo|sircow)|(roomfortwo|sircow).*(mixin|InvalidInjection|InjectionError|ClassNotFound|NoSuchMethod|NoClassDefFound))
 bootreject (?i)MCA family tree not readable
 look RFT-01: shell lists only roomForTwo-0.2.0-ce-19.2-01.jar and count 0 for roomfortwo-forge
@@ -267,6 +267,39 @@ look RFT-01: shell lists only roomForTwo-0.2.0-ce-19.2-01.jar and count 0 for ro
 	a("expect \\[zrft\\] state \\d+ type=\\S*female_villager sleeping=true bed=100,-60,41")
 	a("expect \\[zrft\\] state \\d+ type=\\S*female_villager sleeping=true bed=70,-60,41")
 	a(REJECT)
+	a("")
+	# 09 a bed holds two (row #7, PFR-19)
+	a("""## SQ-RFT-09 | a bed holds two: a third bot is turned away and a villager forced in as a third gets up
+@group A
+@needs SQ-RFT-02
+@commands night; bots rbot9a and rbot9b lie down in one bed (pbot use), rbot9c uses it next; then a NoAI MCA villager is forced asleep in it (cdevtest sleep); `zrft state`
+@pass RFT-09: rbot9a and rbot9b sleeping=true in the bed, rbot9c sleeping=false; the villager sleeping=false (refused); LOOK: rbot9c got the bed-occupied message, nobody was kicked
+@fails util/BedSlots (CAPACITY), sleep/SleepPlanner.blocksPlayer, mixin/BedBlockMixin (kick skipped when full), mixin/LivingEntityMixin (third refused)
+@from RFT-09""")
+	L.extend(bed(120, 10, "purple"))
+	a("> time set 18000")
+	for n, x in (("rbot9a", 121.5), ("rbot9b", 119.5), ("rbot9c", 121.5)):
+		a(f"> pbot spawn {n} 120 {Y} 4")
+		a("sleep 1")
+		a(f"> tp {n} {x} {Y} 11.5")
+		a("sleep 1")
+		a(f"> pbot use {n} 120 {Y} 11")
+		a("sleep 2")
+	a(summon("female", 120, 14, ["rft9v"]))
+	a("sleep 1")
+	a(f"> cdevtest sleep @e[tag=rft9v,limit=1] 120 {Y} 11")
+	a("sleep 2")
+	a("> zrft state rbot9a")
+	a("> zrft state rbot9b")
+	a("> zrft state rbot9c")
+	a("> zrft state rft9v")
+	a("count \\[zrft\\] state \\d+ type=\\S*player sleeping=true bed=120,-60,11 == 2")
+	a("expect \\[zrft\\] state \\d+ type=\\S*player sleeping=false")
+	a("expect \\[zrft\\] state \\d+ type=\\S*female_villager sleeping=false")
+	a(REJECT)
+	a("look RFT-09: rbot9c's chat or action bar shows the bed-occupied message; rbot9a and rbot9b still asleep after the villager's try")
+	a("> zrft wake rbot9a")
+	a("> zrft wake rbot9b")
 	a("")
 	with open(os.path.join(HERE, "rft.qb"), "w") as f:
 		f.write("\n".join(L) + "\n")

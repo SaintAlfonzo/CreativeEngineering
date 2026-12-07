@@ -1,7 +1,8 @@
 // SPDX-License-Identifier: GPL-3.0-only
 // Derived from Room For Two 0.2.0 LivingEntityMixin.java (Sir_Cow, MIT, see NOTICE-upstream-MIT.txt), recovered from
 // the release jar. Fork changes (room-for-two-fork #3): a player's side comes from where they clicked the bed
-// (BedOccupancyTracker.entryPoint); a bed someone still sleeps in stays occupied when the other sleeper gets up.
+// (BedOccupancyTracker.entryPoint); a bed someone still sleeps in stays occupied when the other sleeper gets up; a third sleeper
+// is refused (#7, PFR-19).
 package sircow.roomfortwo.mixin;
 
 import net.minecraft.core.BlockPos;
@@ -39,8 +40,11 @@ public class LivingEntityMixin {
 		LivingEntity self = (LivingEntity)(Object)this;
 		if (!self.getLevel().isClientSide() && self.getLevel() instanceof ServerLevel serverLevel) {
 			Vec3 entry = BedOccupancyTracker.entryPoint(self, this.roomfortwo$preSleepPos);
-			BedOccupancyTracker.updateBedOccupancy(serverLevel, pos, -1, self.getId(), entry);
 			this.roomfortwo$preSleepPos = null;
+			if (!BedOccupancyTracker.updateBedOccupancy(serverLevel, pos, -1, self.getId(), entry)) {
+				// a third sleeper that got past the bed rules (a command or another mod): refused, gets up (PFR-19)
+				self.stopSleeping();
+			}
 		}
 	}
 

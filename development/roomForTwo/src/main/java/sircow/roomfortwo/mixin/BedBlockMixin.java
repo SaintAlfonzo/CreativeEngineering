@@ -2,7 +2,8 @@
 // Derived from Room For Two 0.2.0 BedBlockMixin.java (Sir_Cow, MIT, see NOTICE-upstream-MIT.txt). Upstream made
 // BedBlock.use read every bed as unoccupied, so a player joined any sleeper. Fork changes: the player joins only other
 // players or their MCA partner; a bed with any other villager in it stays occupied, so vanilla kicks that villager out
-// (room-for-two-fork #4, PFR-12). The click point is kept to pick the player's side of the bed (#3).
+// (room-for-two-fork #4, PFR-12). The click point is kept to pick the player's side of the bed (#3). A bed with two
+// sleepers is full: the player gets vanilla's bed-occupied message and nobody is kicked out (#7, PFR-19).
 package sircow.roomfortwo.mixin;
 
 import net.minecraft.core.BlockPos;
@@ -17,6 +18,7 @@ import net.minecraft.world.level.block.state.properties.BedPart;
 import net.minecraft.world.level.block.state.properties.Property;
 import net.minecraft.world.phys.BlockHitResult;
 import org.spongepowered.asm.mixin.Mixin;
+import org.spongepowered.asm.mixin.Shadow;
 import org.spongepowered.asm.mixin.injection.At;
 import org.spongepowered.asm.mixin.injection.Inject;
 import org.spongepowered.asm.mixin.injection.Redirect;
@@ -56,5 +58,22 @@ public class BedBlockMixin {
 			? pos.relative(clicked.getValue(BedBlock.FACING))
 			: pos;
 		return SleepPlanner.blocksPlayer(serverLevel, head, headPos, player);
+	}
+
+	// A full bed (two sleepers, PFR-19) kicks nobody out: vanilla then shows the bed-occupied message.
+	@Redirect(
+		method = {"use(Lnet/minecraft/world/level/block/state/BlockState;Lnet/minecraft/world/level/Level;Lnet/minecraft/core/BlockPos;Lnet/minecraft/world/entity/player/Player;Lnet/minecraft/world/InteractionHand;Lnet/minecraft/world/phys/BlockHitResult;)Lnet/minecraft/world/InteractionResult;"},
+		at = @At(
+			value = "INVOKE",
+			target = "Lnet/minecraft/world/level/block/BedBlock;kickVillagerOutOfBed(Lnet/minecraft/world/level/Level;Lnet/minecraft/core/BlockPos;)Z"
+		)
+	)
+	private boolean roomfortwo$kick(BedBlock bed, Level level, BlockPos headPos) {
+		return !BedOccupancyTracker.isFull(level, headPos, -1) && this.kickVillagerOutOfBed(level, headPos);
+	}
+
+	@Shadow
+	private boolean kickVillagerOutOfBed(Level level, BlockPos pos) {
+		throw new AssertionError();
 	}
 }

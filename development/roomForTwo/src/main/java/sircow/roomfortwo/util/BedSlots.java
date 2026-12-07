@@ -1,13 +1,13 @@
 // SPDX-License-Identifier: GPL-3.0-only
-// Who lies where in one bed (row room-for-two-fork #3, ruling PFR-11 in feature_writeup/plan_performance.md). Slots as
-// upstream Room For Two 0.2.0 numbers them (BedOccupancyTracker, MIT, see NOTICE-upstream-MIT.txt): an even slot lies on
-// the right side, an odd slot on the left, slot / 2 is the row toward the foot (a third sleeper and on); plus MIDDLE,
-// face-up in the middle. Rules:
+// Who lies where in one bed (rows room-for-two-fork #3 and #7, rulings PFR-11 and PFR-19 in
+// feature_writeup/plan_performance.md). Slots as upstream Room For Two 0.2.0 numbers them (BedOccupancyTracker, MIT,
+// see NOTICE-upstream-MIT.txt): slot 0 lies on the right side, slot 1 on the left; plus MIDDLE, face-up in the middle.
+// Rules:
 //   - the first sleeper in an empty bed: right, left or face-up, one in three each (the caller's roll 0, 1, 2);
 //   - the next sleeper takes the side nearer where they clicked; a face-up sleeper rolls to the other side and stays
-//     there when the second leaves; when the clicked side is taken, the other side of the first row;
-//   - when both sides of the first row are taken, upstream's rule (the first free slot on the clicked side, rows
-//     moving up when a sleeper leaves).
+//     there when the second leaves; when the clicked side is taken, the other side;
+//   - a bed holds two (PFR-19): a third is refused (enter returns false). Upstream's further rows toward the foot are
+//     gone.
 // Pure Java (no Minecraft classes) so tools/test_room_for_two.sh can run it.
 package sircow.roomfortwo.util;
 
@@ -21,6 +21,7 @@ public final class BedSlots {
 	public static final int MIDDLE = -2;
 	public static final int RIGHT = 0;
 	public static final int LEFT = 1;
+	public static final int CAPACITY = 2;
 	private static final int EMPTY = -1;
 
 	private final List<Integer> order = new ArrayList<>();
@@ -38,7 +39,7 @@ public final class BedSlots {
 		return id == EMPTY ? -1 : this.order.indexOf(id);
 	}
 
-	// Drops every sleeper the predicate rejects (left the bed or gone); later rows move up as upstream's did.
+	// Drops every sleeper the predicate rejects (left the bed or gone); the others keep their side.
 	public void retain(IntPredicate keep) {
 		if (this.middle != EMPTY && !keep.test(this.middle)) {
 			this.middle = EMPTY;
@@ -49,19 +50,15 @@ public final class BedSlots {
 				this.order.set(i, EMPTY);
 			}
 		}
-		for (int i = 0; i < this.order.size(); i++) {
-			if (this.order.get(i) == EMPTY) {
-				for (int x = i + 2; x < this.order.size(); x += 2) {
-					this.order.set(x - 2, this.order.get(x));
-					this.order.set(x, EMPTY);
-				}
-			}
-		}
 		trim();
 	}
 
-	// roll: 0 right, 1 left, 2 face-up (used only when the bed is empty).
-	public void enter(int id, boolean clickedLeft, int roll) {
+	public int count() {
+		return (this.middle == EMPTY ? 0 : 1) + (int)this.order.stream().filter(id -> id != EMPTY).count();
+	}
+
+	// roll: 0 right, 1 left, 2 face-up (used only when the bed is empty). False when the bed already holds two.
+	public boolean enter(int id, boolean clickedLeft, int roll) {
 		retain(other -> other != id);
 		if (isEmpty()) {
 			this.order.clear();
@@ -70,7 +67,10 @@ public final class BedSlots {
 			} else {
 				put(roll == 1 ? LEFT : RIGHT, id);
 			}
-			return;
+			return true;
+		}
+		if (count() >= CAPACITY) {
+			return false;
 		}
 		int clicked = clickedLeft ? LEFT : RIGHT;
 		int other = clickedLeft ? RIGHT : LEFT;
@@ -80,25 +80,10 @@ public final class BedSlots {
 			this.order.clear();
 			put(clicked, id);
 			put(other, rolled);
-			return;
-		}
-		if (get(clicked) == EMPTY) {
-			put(clicked, id);
-		} else if (get(other) == EMPTY) {
-			put(other, id);
 		} else {
-			// upstream: the first free slot on the clicked side, else a new one at the end
-			for (int i = 0; i < this.order.size(); i++) {
-				if (this.order.get(i) == EMPTY && i % 2 == clicked) {
-					this.order.set(i, id);
-					return;
-				}
-			}
-			if (this.order.size() % 2 != clicked) {
-				this.order.add(EMPTY);
-			}
-			this.order.add(id);
+			put(get(clicked) == EMPTY ? clicked : other, id);
 		}
+		return true;
 	}
 
 	// entity id -> slot, for the client sync and the renderers.

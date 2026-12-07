@@ -18,6 +18,8 @@ Deviations from 0.2.0:
 - Sleep positions (util/BedSlots): the first sleeper lies on the right, the left or face-up in the middle at random;
   the next takes the side nearer where they clicked (a player's click point on the bed, else where they stood) and a
   face-up sleeper rolls to the other side. A bed stays occupied while anyone still sleeps in it.
+- A bed holds two sleepers: a third player gets the bed-occupied message, a third villager does not claim it.
+  Upstream's further rows toward the foot of the bed are removed.
 - Who shares a bed (sleep/SleepPlanner, mixin/BedBlockMixin, mixin/SleepInBedMixin): players with players as upstream;
   a player and a villager only when MCA has them married or engaged (otherwise the player kicks the villager out, as
   vanilla does); villager couples (MCA) share one of their two beds most nights; a player's spouse sleeps in the

@@ -2,8 +2,8 @@
 # Room for Two fork (RFT-)
 
 **Type:** writeup and test list for the in-tree fork of Room for Two (`development/roomForTwo`, mod id `roomfortwo`),
-rows `room-for-two-fork #1` to `#5`, plan [plan_performance.md](plan_performance.md) (rulings PFR-11, PFR-12, PFR-15,
-PFR-16). How the fork works is written at the plan's finish; this file holds the tests until then.
+rows `room-for-two-fork #1` to `#7`, plan [plan_performance.md](plan_performance.md) (rulings PFR-11, PFR-12, PFR-15,
+PFR-16, PFR-19). How the fork works is written at the plan's finish; this file holds the tests until then.
 
 ## Tests
 
@@ -26,3 +26,6 @@ Server rows: `tools/scratch_query/batches/r1206pr/rft.qb` (written by `gen_rft.p
 - [ ] **RFT-07 A player's spouse (`#5`, PFR-16):** the spouse sleeps in the player's bed when the player sleeps
   within 48 blocks of their spawn bed, else in the spawn bed.
 - [ ] **RFT-08 Sleep position look (`#3`, PFR-11, client):** see user_checks.md.
+- [ ] **RFT-09 A bed holds two (`#7`, PFR-19):** with two sleepers in a bed, a third player who clicks it gets the
+  bed-occupied message and does not lie down, nobody is kicked out; a villager forced in as a third gets up again
+  (server row SQ-RFT-09).

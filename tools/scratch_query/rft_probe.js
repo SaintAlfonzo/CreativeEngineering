@@ -15,7 +15,7 @@
 //   zrft couplesum              tallies of the couple lines so far
 //   zrft wake A                 A stops sleeping (players and mobs)
 //   zrft selftest TAG            every accessor route the probe uses, on the first entity with TAG (route= lines)
-// Rhino on the server (r1206pr rft_res, 2026-12-07): Entity.getUUID is unreachable on MCA villagers (MCA's
+// Rhino on the server: Entity.getUUID is unreachable on MCA villagers (MCA's
 // EntityRelationship declares its own getUUID), KubeJS getType() is the id string, level.dimension is KubeJS's
 // property, Direction steps are invisible, getSlot(int) shadows getSlot(LivingEntity): see the helpers below.
 (() => {
