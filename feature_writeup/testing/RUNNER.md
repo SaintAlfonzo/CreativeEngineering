@@ -1,12 +1,14 @@
 # Scratch runner claim
 
 One session runs scratch servers or clients at a time (skill `scratch-test`, part B1). Claim this file before
-Updated: 2026-12-07 12:03
-State: idle
-Runner: -
-ETA: -
-Phase: -
-Run: r1207dh canceled by owner before running (2026-12-07 12:03): STRS-01/-04 rerun after PFR-20, no boot
+Updated: 2026-12-07 13:08
+State: running
+Runner: plan_performance round 2 session (creativeengineering2-c8)
+ETA: 2026-12-08 05:00
+Phase: preflight; then perf suite r2a (#36), r2b (#39), r2m (#37), r2k soak (#38)
+Run: r2 plan_performance round 2, scratch_run_2026-12-07.md 1
+Previous: r1207rft finished 2026-12-07 13:05: SQ-RFT-09 FAIL (room-for-two-fork #8), SQ-RFT-01 LOOK; scratch_run_2026-12-06d.md 1; next runner: round 2 session creativeengineering2-c8
+Previous: r1207dh canceled by owner before running (2026-12-07 12:03): STRS-01/-04 rerun after PFR-20, no boot
 Previous: r1206pr finished 2026-12-07 11:25: plan_performance round 1, STRS-01, -04 FAIL (Distant Horizons heap, D9), STRS-10, -30 to -32 PASS, SQ-RFT-01 to -07 PASS (after room-for-two-fork #6); [scratch_run_2026-12-06d.md](scratch_run_2026-12-06d.md) 1
 Previous: r1206pr running: STRS-01/-04 rerun with Distant Horizons, STRS-30 to -32 combos, STRS-10 rerun; [scratch_run_2026-12-06d.md](scratch_run_2026-12-06d.md)
 Previous: r1206cs finished 2026-12-06 22:06: plan_cold_sweat rows, 137 ids PASS 66, FAIL 24, LOOK 25, BATCH-FAULT 14, HARNESS 5, OWNER 2, CRASH 1; [scratch_run_2026-12-06c.md](scratch_run_2026-12-06c.md) 8
