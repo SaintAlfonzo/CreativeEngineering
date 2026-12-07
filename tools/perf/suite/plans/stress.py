@@ -300,6 +300,75 @@ def pnc_heat(ctx, x, z):
 	return w // 2 + 5, cmds
 
 
+# ---------------------------------------------------------------- combinations (row performance-and-server #31, PFR-13)
+# Two mods on the same entities or blocks, both loads doubled each step (perf_stress.md section 4; run r1206pr).
+
+def combo_contraptions_conveyors(ctx, x, z):
+	"""STRS-30: IE conveyor loops (as STRS-22, 2 loops = 64 belts and 16 riding items per unit) with mechanical
+	bearings hanging over them (8 per unit, 4 per loop): creative motor (facing down) -> bearing (facing down) -> a
+	2-sail arm one block over the belts (sails attach to each other in their plane, so the belts stay put), sweeping
+	both belt columns of its loop."""
+	loops = 2 * ctx.scale
+	length = 16
+	per_band = 32
+	bands = int(math.ceil(loops / per_band))
+	x0 = x - min(loops, per_band)
+	z0 = z - bands * 9
+	cmds = []
+	for i in range(loops):
+		lx = x0 + (i % per_band) * 2
+		a = z0 + (i // per_band) * (length + 2)
+		b = a + length - 1
+		cmds += [f"fill {lx} {FLAT_Y} {a} {lx} {FLAT_Y} {b - 1} {CONVEYOR}[facing=south]",
+				 f"setblock {lx} {FLAT_Y} {b} {CONVEYOR}[facing=east]",
+				 f"fill {lx + 1} {FLAT_Y} {a + 1} {lx + 1} {FLAT_Y} {b} {CONVEYOR}[facing=north]",
+				 f"setblock {lx + 1} {FLAT_Y} {a} {CONVEYOR}[facing=west]"]
+		for m in range(8):
+			side, step = divmod(m, 4)
+			cmds.append(f'summon item {lx + side + 0.5} {FLAT_Y + 0.2} {a + 1 + step * 4 + 0.5} '
+						f'{{Item:{{id:"{LOOP_ITEMS[m % 4]}",Count:1b}},{ITEM_TAIL}}}')
+		for j in range(4):
+			bz = a + 1 + j * 4 + (i % 2) * 2  # odd loops offset 2 in z: no two arms touch, so each assembles alone
+			cmds += [f"fill {lx} {FLAT_Y + 1} {bz} {lx + 1} {FLAT_Y + 1} {bz} create:white_sail[facing=down]",
+					 f"setblock {lx} {FLAT_Y + 2} {bz} create:mechanical_bearing[facing=down]",
+					 f"setblock {lx} {FLAT_Y + 3} {bz} create:creative_motor[facing=down]"]
+	return max(per_band, bands * 9) + 6, cmds
+
+
+COMBO_BLOCKS = [GRILL, "brewinandchewin:keg", BARREL]
+
+
+def combo_food_flesh(ctx, x, z):
+	"""STRS-31: lit grills, kegs and fermentation barrels (as STRS-14, -16, -17; 32 blocks per unit, one in three of
+	each) on every other floor tile of a dark stone box holding Creative Flesh's infected mobs (8 per unit)."""
+	nb = 32 * ctx.scale
+	nm = 8 * ctx.scale
+	cols = int(math.ceil(math.sqrt(nb)))
+	h = max(cols, side_for(nm, 1.5, 16) // 2) + 1
+	cmds = [f"fill {x - h - 1} {FLAT_Y} {z - h - 1} {x + h + 1} {FLAT_Y + 5} {z + h + 1} minecraft:stone hollow"]
+	x0, z0 = x - cols + 1, z - cols + 1
+	cmds += [f"setblock {x0 + (i % cols) * 2} {FLAT_Y} {z0 + (i // cols) * 2} {COMBO_BLOCKS[i % 3]}" for i in range(nb)]
+	cmds += summon_scatter(FLESH, nm, x - h, z - h, x + h, z + h, FLAT_Y + 1, PERSIST)
+	return h + 4, cmds
+
+
+def combo_float_fans(ctx, x, z):
+	"""STRS-32: items floating in a one-deep water pool (as STRS-12, 128 per unit) blown by encased fans on creative
+	motors along the pool's west rim (4 per unit, facing east, blowing at the water surface)."""
+	n = 128 * ctx.scale
+	nf = 4 * ctx.scale
+	cols = int(math.ceil(math.sqrt(n)))
+	h = int(math.ceil(cols * 1.5 / 2)) + 2
+	cmds = [f"fill {x - h} {GROUND} {z - h} {x + h} {GROUND} {z + h} minecraft:water"]
+	cmds += item_grid(FLOAT_ITEMS, n, x - h + 2, z - h + 2, GROUND + 0.6, spacing=1.5, cols=cols)
+	span = 2 * h + 1
+	for i in range(nf):
+		fz = z - h + (i * span) // nf
+		cmds += [f"setblock {x - h - 1} {FLAT_Y} {fz} create:encased_fan[facing=east]",
+				 f"setblock {x - h - 2} {FLAT_Y} {fz} create:creative_motor[facing=east]"]
+	return h + 5, cmds
+
+
 def strs(sid, k, title, build, r, **kw):
 	d = dict(id=sid, title=title, ramp=r, **scene(k, build))
 	d.update(kw)
@@ -334,6 +403,13 @@ R = dict(
 			 ramp(1, 16)),
 		strs("STRS-24", 14, "PneumaticCraft: pressure tube plane at 4 bar (unit 256 tubes)", pnc_tubes, ramp(1, 8)),
 		strs("STRS-25", 15, "PneumaticCraft: heat pipe plane over lava (unit 256 pipes)", pnc_heat, ramp(1, 8)),
+		# combinations (row performance-and-server #31)
+		strs("STRS-30", 16, "Create + IE: bearing contraptions over conveyor loops (unit 8 contraptions, 64 belts)",
+			 combo_contraptions_conveyors, ramp(1, 8)),
+		strs("STRS-31", 17, "Delight + Brewing + Flesh: grills, kegs, barrels in a box of flesh mobs (unit 32 blocks, "
+			 "8 mobs)", combo_food_flesh, ramp(1, 32)),
+		strs("STRS-32", 18, "Elements + Create: floating items blown by encased fans (unit 128 items, 4 fans)",
+			 combo_float_fans, ramp(1, 16)),
 	],
 )
 

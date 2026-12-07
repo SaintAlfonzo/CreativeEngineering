@@ -1581,6 +1581,10 @@ writeup's test list and here, under its family. Ids: writeup tests `PREFIX-NN`, 
 - **WE-35** skylands autumn: `/season set EARLY_SPRING` -> "Early Autumn" day 1 of 30 (24 in single-player), rain; `EARLY_SUMMER` -> "Mid Autumn" day 1 of 60 (48); `EARLY_WINTER` -> "Late Autumn" day 1 of 30 (24), snow. HUD with sub-seasons off: "Autumn", day N of 120 (96) | [weather.md](../weather.md)
 - **SQ-MIN-02** stand in a desert and run `/weather rain`; look at a wheat crop there with WTHIT -> no rain in the desert; WTHIT shows the crop's "Season: ..." line | [creative_calendar.md](../creative_calendar.md)
 
+## Room for Two Fork (mods)
+
+- **RFT-08** Sleep position (fork jar installed): sleep alone in a bed several nights -> you lie on the left side, the right side or face-up in the middle at random (F5 to look). With a married MCA villager (or a second player) already asleep, click the bed on one side -> you lie on the side you clicked, a face-up sleeper rolls to the other side and stays there after you get up; the camera sits over your own half; villagers in either half are drawn on their half and a right-click on the drawn villager wakes it. | [room_for_two.md](../room_for_two.md) `room-for-two-fork #3`
+
 ## Unsorted (no TODO row or family found)
 
 - **BOT-02** Crop time: JEI on wheat seeds in a pot -> 9600 ticks (8:00) [1200]; a pot of wheat on dirt grows in about 8 minutes. | [botany_pots.md](../botany_pots.md)

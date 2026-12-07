@@ -745,3 +745,7 @@ the removed `feature_writeup/testing/scratch_queue.md` under "World groups" (git
 - `qclean.py --old` keeps the whole live run, so freeing a running drive's finished steps is by hand. `qrun.py drive
   status` numbers steps from 1, but step dirs start at `s00`: status step N running = dir `s(N-1)`. Stop a hand
   cleanup at `s(N-2)`. r1201d (2026-12-02) deleted three running steps' worlds this way and lost five results.
+
+- **A wait loop that greps for its own command (2026-12-07, r1206pr):** `until ! pgrep -f "perf_suite.py run X" ...`
+  inside a `bash -c` matches the loop's own command line and never ends (7.5 h lost). Wait on the recorded pid
+  (`while kill -0 PID`), or run the tool in the foreground of a background Bash call so its exit is the event.
