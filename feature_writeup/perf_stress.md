@@ -32,8 +32,8 @@ held 2 min until a PFR-3 fault or the cap. Each step builds on fresh ground (its
 over 50 ms, two back-to-back slices are over 50 ms, or the live heap (read after a forced GC just before and just
 after the window) rises by 512 MB or more (the slice heap floor follows G1's headroom and flagged cheap scenes, r1206ps);
 the ramp then stops and records `ramp_stop` with the reason and the last good step (also "cap" at the top step).
-Run: `PERF_DROPJARS="DistantHorizons-*" perf_suite.py run stress RUN` (Distant Horizons out until
-`performance-and-server #33` is decided); dry print `perf_suite.py plan stress --check-ids`; ramp selftest
+Run: `perf_suite.py run stress RUN` (round 1 dropped Distant Horizons with `PERF_DROPJARS="DistantHorizons-*"`; since
+`performance-and-server #33` its server generation is off and it stays in); dry print `perf_suite.py plan stress --check-ids`; ramp selftest
 `tools/perf/suite/selftest/ramp_selftest.py`. About 80 steps, 3.7 h.
 
 Each test: **STRS-NN:** run the ramp -> no fault below the cap, or the fault step and its cause recorded (report busy
@@ -61,6 +61,23 @@ mods from the step's JFR); a fault from one of our jars gets a TODO row (PFR-7).
 Not built (no command route): IE crusher and arc furnace multiblocks, IE wires, Creative Engineering's electrified
 rows, Create mixers and basins.
 
-## 4. Combinations (`performance-and-server #31`)
+## 4. Combinations (`performance-and-server #31`, PFR-13)
 
-After section 3. Not designed yet.
+Two mods that touch the same entities or blocks, ramped together as in section 3 (both loads doubled each step, same
+fault rule, JFR per step).
+
+- [ ] **STRS-30 Create contraptions with IE conveyors:** bearing contraptions sweeping over conveyor loops with riding
+  items; unit 8 contraptions and 64 belts, cap 512 belts.
+- [ ] **STRS-31 Creative Delight and Creative Brewing blocks with Creative Flesh crowds:** lit grills, kegs and
+  barrels inside a dark box of infected mobs; unit 32 blocks and 8 mobs, cap 256 mobs.
+- [ ] **STRS-32 floating items with Create fans:** item entities floating in a water pool blown by encased fans;
+  unit 128 items and 4 fans, cap 2048 items.
+
+## 5. Round 2 (PFR-14)
+
+Rows `performance-and-server #36` to `#39`; tests are written when each is built.
+
+- **Higher caps (`#36`):** the section 3 scenes that reached their cap, caps raised 4x.
+- **Moving players (`#37`):** perfBot players flying apart into new chunks, 16 to 64, and elytra-speed travel.
+- **Long soak (`#38`):** 6 to 8 h of mixed load: memory growth, autosave time, a restart under load.
+- **Scenes not yet built (`#39`):** the "not built" list in section 3, once each has a command route.
