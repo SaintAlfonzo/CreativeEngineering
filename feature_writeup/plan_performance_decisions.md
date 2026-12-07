@@ -52,3 +52,17 @@ Third and later sleepers keep upstream's extra rows, so players can pile into on
 - b. Keep upstream's rows, as built
 
 Answer:
+
+## D9 Distant Horizons server memory (`performance-and-server #33`)
+
+r1206pr reran STRS-01 and -04 with server generation off (PFR-9): heap still grows about 20 KB per generated chunk
+(was 40 to 50 KB) and does not drain after idle; JFR old-object samples point at Distant Horizons' server-side LOD
+building (real-time updates, sync on load), not its world generation
+([scratch_run_2026-12-06d.md](testing/scratch_run_2026-12-06d.md) 1).
+
+- a. Turn off server-side LOD building too (real-time updates and sync on load), keep the mod on the server; rerun
+  STRS-01 and -04 (rec)
+- b. Make Distant Horizons client-only (drop it from the server jar set)
+- c. Keep as is; heap growth accepted
+
+Answer:

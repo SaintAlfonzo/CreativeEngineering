@@ -1,12 +1,13 @@
 # Scratch runner claim
 
 One session runs scratch servers or clients at a time (skill `scratch-test`, part B1). Claim this file before
-Updated: 2026-12-06 22:06
-State: idle
-Runner: -
-ETA: -
-Phase: -
-Run: r1206cs finished 2026-12-06 22:06: plan_cold_sweat rows, 137 ids PASS 66, FAIL 24, LOOK 25, BATCH-FAULT 14, HARNESS 5, OWNER 2, CRASH 1; [scratch_run_2026-12-06c.md](scratch_run_2026-12-06c.md) 8
+Updated: 2026-12-07 10:40
+State: running
+Runner: main session of plan_performance round 1 (took over from its runner agent 2026-12-07 09:52), run r1206pr
+ETA: 2026-12-07 11:30
+Phase: 3 of 3, SQ-RFT-01 to -07 (Room for Two fork server rows); STRS-30 to -32 and STRS-10 done
+Run: r1206pr running: STRS-01/-04 rerun with Distant Horizons, STRS-30 to -32 combos, STRS-10 rerun; [scratch_run_2026-12-06d.md](scratch_run_2026-12-06d.md)
+Previous: r1206cs finished 2026-12-06 22:06: plan_cold_sweat rows, 137 ids PASS 66, FAIL 24, LOOK 25, BATCH-FAULT 14, HARNESS 5, OWNER 2, CRASH 1; [scratch_run_2026-12-06c.md](scratch_run_2026-12-06c.md) 8
 Previous: r1206ps finished 2026-12-06 14:45: worldgen STRS-01 to -04 (2 PASS, 2 FAIL: Distant Horizons heap, #33) and per-mod ramps STRS-10 to -25 (14 PASS, 1 FAIL third-party #35, 1 INCONCLUSIVE); [scratch_run_2026-12-06b.md](scratch_run_2026-12-06b.md) 8
 Previous: r1206w stopped 2026-12-06 05:06 (owner wrap-up): 3/8 steps done (stopped, resumable); qrun.py drive status r1206w
 Previous: r1204k stopped 2026-12-04 12:58: 2/3 steps done (stopped, resumable); qrun.py drive status r1204k

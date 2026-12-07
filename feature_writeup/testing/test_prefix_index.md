@@ -206,6 +206,7 @@ same pass as the renames.
 | `CSD-` | [plan_cold_sweat.md](../plan_cold_sweat.md) section 3.9 |  |  | glass and soul fire rulings (not tests) |
 | `PFR-` | [plan_performance.md](../plan_performance.md) |  |  | performance plan rulings (not tests) |
 | `STRS-` | [perf_stress.md](../perf_stress.md) | SQ-STRS |  | new 2026-12-06, performance stress (plan_performance.md) |
+| `RFT-` | [room_for_two.md](../room_for_two.md) | SQ-RFT |  | new 2026-12-06, Room for Two fork (plan_performance.md) |
 | `SH-` | [shields.md](../shields.md) |  |  |  |
 | `SHB-` | [farming_for_blockheads.md](../farming_for_blockheads.md) |  |  |  |
 | `SLT-` | [salt.md](../salt.md) | CQ-SLT (2), SQ-SLT (5) |  |  |

@@ -1,0 +1,64 @@
+# SPDX-License-Identifier: GPL-3.0-only
+# Run r1206pr (2026-12-06): rerun of STRS-01 and -04 with Distant Horizons in the jar set and its server generation off
+# (TODO performance-and-server #32, #33; rulings PFR-6, PFR-9). Copied from r1206ps/wg.qb; changes: STRS-01 waitlog
+# 5400 -> 7200 (r1206ps: the timeout let the next row start a second task; the 90 min limit is judged from the stamps),
+# live heap after a forced GC at each checkpoint (tools/scratch_query/live_heap.sh), DH config check.
+# (feature_writeup/plan_performance.md), tests STRS-01 to -04 (feature_writeup/perf_stress.md section 2).
+# PERF SESSION REQUIRED (tools/perf/session/perf_session.sh start r1206pr): tick and heap per row come from its report.
+# Prep: NOSWAP=1 prep_srv.sh OUT strswg2 B   (dev instance's installed jars, normal world, seed 8675309, no player)
+pace 2
+
+@@section 1
+@@title r1206pr world generation stress with Distant Horizons
+@@phase worldgen
+@@date 2026-12-06
+@@reviewed 2026-12-06
+@@sources feature_writeup/perf_stress.md
+
+## SQ-STRS-01 | Overworld pregen radius 2000 at 0 0: finishes, no crash, no OOM
+@group B
+@commands `chunky world minecraft:overworld`, `chunky center 0 0`, `chunky radius 2000`, `chunky start`; wait for the task to finish; `forge tps`; `/cdevperf dump strs01`
+@pass STRS-01: `Task finished for minecraft:overworld` within 90 min; no OutOfMemoryError, no tick loop exception; LOOK: rate, mean and worst tick, heap from the perf session
+@fails worldgen hot spots (perf.md 10.7 to 10.9); the mod named on top of the report's busy seconds
+@from STRS-01
+> gamerule doDaylightCycle false
+> gamerule doWeatherCycle false
+> time set 6000
+> forge tps
+sleep 30
+shell grep -n enableServerGeneration config/DistantHorizons.toml
+shell bash $INST/tools/scratch_query/live_heap.sh . $INST/perf/runs/r1206pr/evidence/histo_boot.txt
+> chunky world minecraft:overworld
+> chunky center 0 0
+> chunky radius 2000
+> chunky start
+waitlog Task finished for minecraft:overworld 7200
+sleep 5
+shell bash $INST/tools/scratch_query/live_heap.sh . $INST/perf/runs/r1206pr/evidence/histo_after_pregen.txt
+> forge tps
+> cdevperf dump strs01
+sleep 15
+reject OutOfMemoryError
+reject Exception in server tick loop
+reject Encountered an unexpected exception
+look STRS-01: DH config line false; live heap boot vs after the pregen (no growth per generated chunk); record the last Chunky Rate line, the run time, mean and worst tick, heap floor start and end from the perf session segment
+
+## SQ-STRS-04 | after the pregen: idle 5 min, save-all flush, restart reaches Done
+@group B
+@commands 5 min idle, `forge tps`, `save-all flush`, restart, `forge tps`
+@pass STRS-04: `Saved the game`; the restart reaches `Done (`; no OutOfMemoryError; LOOK: heap floor after the restart near the boot's, save time
+@fails region file and save code of mods with big chunk data (the report's save phase)
+@from STRS-04
+sleep 300
+shell bash $INST/tools/scratch_query/live_heap.sh . $INST/perf/runs/r1206pr/evidence/histo_before_restart.txt
+> forge tps
+> save-all flush
+waitlog Saved the game 600
+restart 600
+sleep 60
+shell bash $INST/tools/scratch_query/live_heap.sh . $INST/perf/runs/r1206pr/evidence/histo_after_restart.txt
+> forge tps
+sleep 5
+reject OutOfMemoryError
+reject Exception in server tick loop
+look STRS-04: live heap before vs after the restart (PFR-3: near each other); save time from the log stamps, tick and heap floor after the restart against the boot's
