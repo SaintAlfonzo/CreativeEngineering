@@ -99,6 +99,16 @@ public final class SleepPlanner {
 		return level.isLoaded(pos) && level.getBlockState(pos).is(BlockTags.BEDS);
 	}
 
+	// Right-click on a sleeping villager (upstream VillagerMixin; MCA villagers through McaVillagerInteractMixin, row #6):
+	// on the server it gets up; true = the click is used.
+	public static boolean wakeOnClick(LivingEntity villager) {
+		if (!villager.isSleeping() || villager.getLevel().isClientSide()) {
+			return false;
+		}
+		villager.stopSleeping();
+		return true;
+	}
+
 	// BedBlock.use: true turns the player away (vanilla then kicks a sleeping villager out). A bed with only players in
 	// it, or only the player's partner, lets them in (upstream let everyone in).
 	public static boolean blocksPlayer(ServerLevel level, BlockState head, BlockPos headPos, Player player) {

@@ -554,6 +554,13 @@ the removed `feature_writeup/testing/scratch_queue.md` under "World groups" (git
   `getStringUUID`; `DamageSource.getMsgId` (read the field); static getters like `ModdedFluids.acid()` (look fluids and
   items up by registry id) (r1107cc, r1107tp, r1108hh, r1113, r1115). `java.lang.Integer` as a bare global throws an
   uncatchable error inside a command handler: use `Java.loadClass` (r1107cc).
+- MCA villagers (r1206pr `rft_probe.js`): `getUUID()` is "Cannot find function" (MCA's EntityRelationship declares its
+  own unmapped `getUUID`): use `FamilyTree.get(level).getOrCreate(e).id()`; a player's Brain has no HOME (`getMemory`
+  throws "Unregistered memory fetched"); a static method overloaded on `int` and an entity type (the fork's
+  `BedOccupancyTracker.getSlot`) picks the `int` one: call `$C['getSlot(net.minecraft.world.entity.LivingEntity)'](e)`.
+  A probe changed mid-run is not recopied by `qrun.py run` (it copies only a missing file): copy it and `/reload`.
+- Vanilla: `tp NAME 9 -60 11` centers whole numbers (x 9.5); write coordinates with a decimal point. A player lying
+  down sets its spawn to that bed (`spawnpoint` after the lie-down to test a different spawn bed) (r1206pr SQ-RFT-07).
 - `ForgeRegistries.ENTITY_TYPES.getKey(e.getType())` and `Registry.ENTITY_TYPE.getKey` return `minecraft:pig` for every
   entity from Rhino (a contraption scan reported "contraptions 0" for a working bearing; r1113 pwg10b, r1114 `zc3
   portals` read 0): use `e.getEncodeId()`. KubeJS `entity.getType()` returns the id string (r1108cge). A goal's

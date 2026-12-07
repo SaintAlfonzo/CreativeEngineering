@@ -5,6 +5,7 @@
 	"plugin": "sircow.roomfortwo.compat.McaMixinPlugin",
 	"compatibilityLevel": "JAVA_17",
 	"mixins": [
+		"McaVillagerInteractMixin",
 		"McaWalkTowardsMixin"
 	],
 	"client": [],
