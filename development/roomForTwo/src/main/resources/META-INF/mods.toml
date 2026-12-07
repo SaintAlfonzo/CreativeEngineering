@@ -1,0 +1,29 @@
+# Room For Two (fork of Sir_Cow's Room For Two 0.2.0, MIT; development/roomForTwo, rows room-for-two-fork #1 to #5).
+# Same mod id as upstream. Players and villagers share a bed; sleeping villagers get a larger hitbox so a player can
+# click one out of the bed.
+modLoader="javafml"
+loaderVersion="${loader_version_range}"
+license="${mod_license}"
+issueTrackerURL="https://github.com/SaintAlfonzo/CreativeEngineering/issues"
+[[mods]]
+modId="${mod_id}"
+version="${mod_version}"
+displayName="${mod_name}"
+displayURL="https://github.com/Sir-Cow/room-for-two"
+logoFile="icon.png"
+credits="Upstream: Sir_Cow (Room For Two, MIT); contributors ChaosTheLegend, LokiLeiche"
+authors="${mod_authors}"
+description='''${mod_description}'''
+
+[[dependencies.roomfortwo]]
+modId="forge"
+mandatory=true
+versionRange="${forge_version_range}"
+ordering="NONE"
+side="BOTH"
+[[dependencies.roomfortwo]]
+modId="minecraft"
+mandatory=true
+versionRange="${minecraft_version_range}"
+ordering="NONE"
+side="BOTH"

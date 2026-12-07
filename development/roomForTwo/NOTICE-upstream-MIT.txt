@@ -1,0 +1,51 @@
+roomForTwo is a fork of Room For Two 0.2.0 (Forge, Minecraft 1.19.2) by Sir_Cow, contributors ChaosTheLegend and
+LokiLeiche. Upstream: https://github.com/Sir-Cow/room-for-two (jar roomfortwo-forge-1.19.2-0.2.0.jar, mod id
+roomfortwo). The Java sources were recovered from the release jar with Vineflower and Mojang names; the icon,
+service files and mixin config are upstream's.
+
+Which parts are ours: a Java file whose header says "SPDX-License-Identifier: MIT" is upstream's class, unchanged, and is
+distributed under the MIT License below. A file whose header says "GPL-3.0-only" is either derived from an upstream
+class (it names that class) or written for the fork; our work and our changes are licensed under the GNU General Public
+License v3 (see LICENSE.txt), the upstream parts stay under the MIT License below.
+
+Deviations from 0.2.0:
+- The sleeping-villager hitbox is built by a Villager override of Entity.makeBoundingBox (mixin/VillagerMixin,
+  util/SleepingHitbox) instead of a cancellable inject on Entity.getBoundingBox (upstream EntityMixin, removed), so
+  other entities no longer run it. Same size and offsets.
+- That hitbox now moves to the side of the bed the villager lies on (its bed slot); upstream always used the first
+  slot's side.
+- The empty roomfortwo.forge.mixins.json is left out.
+- Sleep positions (util/BedSlots): the first sleeper lies on the right, the left or face-up in the middle at random;
+  the next takes the side nearer where they clicked (a player's click point on the bed, else where they stood) and a
+  face-up sleeper rolls to the other side. A bed stays occupied while anyone still sleeps in it.
+- Who shares a bed (sleep/SleepPlanner, mixin/BedBlockMixin, mixin/SleepInBedMixin): players with players as upstream;
+  a player and a villager only when MCA has them married or engaged (otherwise the player kicks the villager out, as
+  vanilla does); villager couples (MCA) share one of their two beds most nights; a player's spouse sleeps in the
+  player's spawn bed or joins the player in a bed nearby (util/CouplePlan). MCA is optional (compat/, mcamixin/).
+
+Upstream's licence (LICENSE_Room For Two in the 0.2.0 jar), verbatim:
+
+-------------------------------------------------------------------------------------------------------
+MIT License
+
+Copyright (c) 2026 Sir_Cow
+
+Permission is hereby granted, free of charge, to any person obtaining a copy
+of this software and associated documentation files (the "Software"), to deal
+in the Software without restriction, including without limitation the rights
+to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
+copies of the Software, and to permit persons to whom the Software is
+furnished to do so, subject to the following conditions:
+
+The above copyright notice and this permission notice shall be included in all
+copies or substantial portions of the Software.
+
+THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
+LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
+OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
+SOFTWARE.
+
+-------------------------------------------------------------------------------------------------------

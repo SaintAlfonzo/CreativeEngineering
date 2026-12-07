@@ -26,7 +26,7 @@ Mods are matched by **mod id**, so updating a mod to a new version needs no edit
 |---|---|---|---|---|
 | both | Botany Pots | `botanypots` | `BotanyPots-Forge-1.19.2-9.0.44.jar` |  |
 | both | Cozy's Improved Cats | `cozys_improved_cats` | `cozys-improved-cats-2.1.0-forge-1.19.2.jar` |  |
-| both | Room for Two | `roomfortwo` | `roomfortwo-forge-1.19.2-0.2.0.jar` |  |
+| both | Room for Two | `roomfortwo` | `roomForTwo-0.2.0-ce-19.2-01.jar` (own fork, GPLv3 + upstream MIT) | The pack's fork of Room For Two 0.2.0 (Sir_Cow, MIT; development/roomForTwo, rows room-for-two-fork #1 to #5, plan_performance.md): same mod id, the sleeping-villager hitbox moved from an every-entity hook to a villager-only override. Replaces `roomfortwo-forge-1.19.2-0.2.0.jar` on install. Bed slot packets and render mixins, so both sides |
 | both | Dustrial Decor | `dustrial_decor` | `DustrialDecor-1.3.3-1.19.2.jar` |  |
 | both | Advanced Peripherals | `advancedperipherals` | `AdvancedPeripherals-1.19.2-0.7.37r.jar` |  |
 | both | Alex's Delight | `alexsdelight` | `alexsdelight-1.4.1.jar` |  |
