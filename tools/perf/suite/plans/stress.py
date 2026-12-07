@@ -10,7 +10,7 @@ stressed separately.
     setsid nohup python3 tools/perf/suite/perf_suite.py run stress st1 > /dev/null 2>&1 &
     python3 tools/perf/suite/perf_suite.py run stress st1 --only STRS-20   one mod's ramp
 
-Each scene: `prep` spawns the bot hovering over the site centre and force-loads the build area, the runner waits
+Each scene: `prep` spawns the bot hovering over the site center and force-loads the build area, the runner waits
 `prep_wait` s for the chunks, `setup` builds and releases the force-load (the bot keeps the site loaded; a crash
 mid-setup is cleaned by the next step's `forceload remove all`). `unit` in each title is what one step of x1 adds.
 """

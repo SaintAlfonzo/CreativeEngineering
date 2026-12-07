@@ -1,0 +1,280 @@
+# SPDX-License-Identifier: GPL-3.0-only
+# Scratch run r1206cs (2026-12-06): client rows for Frostbitten Backport (FBB user checks) and snow drifts.
+# Driven through tools/client_capture/run_captures.py serve (single-player world) and `qrun.py client GAME BATCH RES`.
+# Own area x 40 to 120, z -3 to 30, floor y 99. Shots go to test_captures/judgement/ for the owner; those rows end LOOK.
+# Ids: the user check ids of frostbitten_backport.md / user_checks.md (FBB-01b, -03b, -07b, -10b, CMP-53); client halves
+# of server tests without a user check id are CQ-FBB-09, CQ-FBB-11, CQ-CWG-12.
+
+@@section 1
+@@title r1206cs Frostbitten Backport and snow drift client checks
+@@phase client
+@@date 2026-12-06
+@@reviewed 2026-12-06
+@@jars frostbittenbackport creativecompat creativeworldgen creativecommon
+@@sources feature_writeup/frostbitten_backport.md feature_writeup/testing/user_checks.md feature_writeup/creative_compat.md feature_writeup/creative_worldgen.md
+@@code development/frostbittenBackport/src/main/java/com/SaintAlfonzo/frostbittenbackport/client development/frostbittenBackport/src/main/resources/assets development/creativeCompat/src/main/java/com/SaintAlfonzo/creativecompat/corpse
+@@table world
+
+## FBB-01b | Frostbitten names and looks: WTHIT and JEI names, frost layer, baby texture
+@group client
+@client true
+@commands survival at noon then night; summon a Frostbitten (NoAI) and a baby one in front of the player; target read, shots; JEI search "Frostbitten"; tooltip names of the spawn egg, ice ball and sharp icicle
+@pass FBB-01b: the target reads entity frostbittenbackport:frostbitten; JEI finds "Frostbitten" (n 1 or more); tooltips read "Frostbitten Spawn Egg", "Ice Ball", "Sharp Icicle"; LOOK: 26.4 frost texture with the outer layer on arms and legs, the baby with the 26.4 baby texture and no frost layer, WTHIT "Frostbitten", the egg untinted (owner)
+@fails client/FrostbittenRenderer, FrostbittenOuterLayer, Baby Mobs kit (Creative Worldgen); assets/frostbittenbackport/lang/en_us.json
+@absent frostbittenbackport:frostbitten frostbittenbackport:frostbitten_spawn_egg frostbittenbackport:ice_ball frostbittenbackport:sharp_icicle (registered after the last /dumpall)
+@from FBB-01
+do {"macro": "clean_shot"}
+do {"cmd": "gamemode survival", "allow_fail": true}
+do {"cmd": "time set 18000", "allow_fail": true}
+do {"cmd": "fill 40 99 -3 50 99 10 minecraft:stone", "allow_fail": true}
+do {"cmd": "fill 40 100 -3 50 104 10 minecraft:air", "allow_fail": true}
+do {"look": {"from": "45 100 0", "yaw": 0, "pitch": 10}}
+do {"fly": false}
+do {"cmd": "summon frostbittenbackport:frostbitten 45.5 100 3.5 {NoAI:1b,PersistenceRequired:1b,Rotation:[180f,0f],Tags:[\"cfb01\"]}"}
+do {"cmd": "summon frostbittenbackport:frostbitten 47.5 100 3.5 {NoAI:1b,PersistenceRequired:1b,IsBaby:1b,Rotation:[180f,0f],Tags:[\"cfb01\"]}"}
+do {"wait": 20}
+do {"target": true, "expect": "entity frostbittenbackport:frostbitten"}
+shot frostbitten_front
+do {"look": {"from": "46 100 6", "yaw": 180, "pitch": 10}}
+do {"wait": 10}
+shot frostbitten_back
+do {"wait": "jei"}
+do {"jei_search": "Frostbitten", "expect": "n [1-9]"}
+shot jei_frostbitten
+do {"jei_search": ""}
+do {"tooltip_text": "frostbittenbackport:frostbitten_spawn_egg", "expect": "Frostbitten Spawn Egg"}
+do {"tooltip_text": "frostbittenbackport:ice_ball", "expect": "Ice Ball"}
+do {"tooltip_text": "frostbittenbackport:sharp_icicle", "expect": "Sharp Icicle"}
+do {"cmd": "kill @e[tag=cfb01]", "allow_fail": true}
+do {"macro": "clean_shot_end"}
+look FBB-01b owner: frostbitten_front and frostbitten_back show the 26.4 frost texture with the outer layer on arms and legs; the baby has the 26.4 baby texture and no frost layer; WTHIT reads "Frostbitten"; subtitles and sounds by hand
+
+## FBB-03b | Freezing in the UI: icon, overlay, JEED text, JEI potions and arrows
+@group client
+@client true
+@commands survival; `effect give @s frostbittenbackport:freezing 30`; shots after 8 s (overlay) and of the inventory; JEI searches "Freezing" and "Arrow of Freezing"
+@pass FBB-03b: the effect read shows frostbittenbackport:freezing; JEI "Freezing" n 4 or more (potion, splash, lingering, arrow; plus the temperature level name); "Arrow of Freezing" n 1 or more; LOOK: the frost overlay full after about 7 s, the 26.4 snowflake icon in HUD and inventory, JEED text, the name clash with the temperature level (CS-85) (owner)
+@fails effect/FreezingEffect, client particles and icon; Creative Brewing potion pipeline (FB_POTION_MIXES); JEED description lang
+@absent frostbittenbackport:freezing (registered after the last /dumpall)
+@from FBB-03
+do {"macro": "clean_shot"}
+do {"cmd": "gamemode survival", "allow_fail": true}
+do {"cmd": "time set noon", "allow_fail": true}
+do {"cmd": "fill 52 99 -3 58 99 3 minecraft:stone", "allow_fail": true}
+do {"cmd": "fill 52 100 -3 58 103 3 minecraft:air", "allow_fail": true}
+do {"look": {"from": "55 100 0", "yaw": 0, "pitch": 0}}
+do {"fly": false}
+do {"cmd": "effect give @s frostbittenbackport:freezing 30 0", "allow_fail": true}
+do {"wait": 10}
+do {"effects": true, "expect": "frostbittenbackport:freezing amp 0"}
+do {"wait": 160}
+shot freezing_overlay
+do {"screen": "inventory"}
+shot freezing_inventory
+do {"screen": "close"}
+do {"cmd": "effect clear @s", "allow_fail": true}
+do {"wait": "jei"}
+do {"jei_search": "Freezing", "expect": "n ([4-9]|\\d\\d)"}
+shot jei_freezing
+do {"jei_search": "Arrow of Freezing", "expect": "n [1-9]"}
+do {"jei_search": ""}
+do {"macro": "clean_shot_end"}
+look FBB-03b owner: freezing_overlay shows the full frost overlay; freezing_inventory the 26.4 snowflake icon; jei_freezing the four potion forms (45 s and 1:30); the JEED text by hand
+
+## FBB-07b | 26.4 ice and snow blocks in the UI: JEI and creative tab names, WTHIT names; no 26.4 icicle item and no brittle ice in JEI
+@group client
+@client true
+@commands JEI searches; tooltip names of the ten blocks; place each in a row and target them for WTHIT shots
+@pass FBB-07b: tooltips read Snow Bricks, Snow Brick Slab, Snow Brick Stairs, Snow Brick Wall, Packed Ice Bricks, Packed Ice Brick Slab, Packed Ice Brick Stairs, Packed Ice Brick Wall, Chiseled Packed Ice, Ice Crystal; JEI "Brittle Ice" n 0; JEI "icicle" lists no frostbittenbackport:icicle; LOOK: 26.4 textures, WTHIT names (owner)
+@fails assets/frostbittenbackport (lang, models, textures); JEI hide list for the merged icicle and brittle ice (Creative Common)
+@absent frostbittenbackport:snow_bricks frostbittenbackport:snow_brick_slab frostbittenbackport:snow_brick_stairs frostbittenbackport:snow_brick_wall frostbittenbackport:packed_ice_bricks frostbittenbackport:packed_ice_brick_slab frostbittenbackport:packed_ice_brick_stairs frostbittenbackport:packed_ice_brick_wall frostbittenbackport:chiseled_packed_ice frostbittenbackport:ice_crystal frostbittenbackport:icicle (registered after the last /dumpall)
+@from FBB-07
+do {"macro": "clean_shot"}
+do {"cmd": "gamemode creative", "allow_fail": true}
+do {"cmd": "time set noon", "allow_fail": true}
+do {"tooltip_text": "frostbittenbackport:snow_bricks", "expect": "Snow Bricks"}
+do {"tooltip_text": "frostbittenbackport:snow_brick_slab", "expect": "Snow Brick Slab"}
+do {"tooltip_text": "frostbittenbackport:snow_brick_stairs", "expect": "Snow Brick Stairs"}
+do {"tooltip_text": "frostbittenbackport:snow_brick_wall", "expect": "Snow Brick Wall"}
+do {"tooltip_text": "frostbittenbackport:packed_ice_bricks", "expect": "Packed Ice Bricks"}
+do {"tooltip_text": "frostbittenbackport:packed_ice_brick_slab", "expect": "Packed Ice Brick Slab"}
+do {"tooltip_text": "frostbittenbackport:packed_ice_brick_stairs", "expect": "Packed Ice Brick Stairs"}
+do {"tooltip_text": "frostbittenbackport:packed_ice_brick_wall", "expect": "Packed Ice Brick Wall"}
+do {"tooltip_text": "frostbittenbackport:chiseled_packed_ice", "expect": "Chiseled Packed Ice"}
+do {"tooltip_text": "frostbittenbackport:ice_crystal", "expect": "Ice Crystal"}
+do {"wait": "jei"}
+do {"jei_search": "Brittle Ice", "expect": "n 0"}
+do {"jei_search": "icicle", "expect": "n \\d+ first (?!.*frostbittenbackport:icicle)"}
+do {"jei_search": "Packed Ice Brick"}
+shot jei_packed_ice_bricks
+do {"jei_search": "Snow Brick"}
+shot jei_snow_bricks
+do {"jei_search": ""}
+do {"cmd": "fill 60 99 -3 72 99 3 minecraft:stone", "allow_fail": true}
+do {"cmd": "fill 60 100 -3 72 103 3 minecraft:air", "allow_fail": true}
+do {"cmd": "setblock 61 100 2 frostbittenbackport:snow_bricks"}
+do {"cmd": "setblock 62 100 2 frostbittenbackport:snow_brick_slab"}
+do {"cmd": "setblock 63 100 2 frostbittenbackport:snow_brick_stairs"}
+do {"cmd": "setblock 64 100 2 frostbittenbackport:snow_brick_wall"}
+do {"cmd": "setblock 65 100 2 frostbittenbackport:packed_ice_bricks"}
+do {"cmd": "setblock 66 100 2 frostbittenbackport:packed_ice_brick_slab"}
+do {"cmd": "setblock 67 100 2 frostbittenbackport:packed_ice_brick_stairs"}
+do {"cmd": "setblock 68 100 2 frostbittenbackport:packed_ice_brick_wall"}
+do {"cmd": "setblock 69 100 2 frostbittenbackport:chiseled_packed_ice"}
+do {"cmd": "setblock 70 100 2 frostbittenbackport:ice_crystal[facing=up]"}
+do {"look": {"from": "65.5 100 -1.5", "yaw": 0, "pitch": 15}}
+do {"fly": true}
+do {"wait": 10}
+shot blocks_row
+do {"look": {"from": "61.5 100 0.5", "yaw": 0, "pitch": 30}}
+do {"target": true, "expect": "block frostbittenbackport:snow_bricks"}
+shot wthit_snow_bricks
+do {"look": {"from": "65.5 100 0.5", "yaw": 0, "pitch": 30}}
+do {"target": true, "expect": "block frostbittenbackport:packed_ice_bricks"}
+shot wthit_packed_ice_bricks
+do {"cmd": "fill 60 100 -3 72 103 3 minecraft:air", "allow_fail": true}
+do {"macro": "clean_shot_end"}
+look FBB-07b owner: blocks_row shows the 26.4 textures; the WTHIT shots name Snow Bricks and Packed Ice Bricks; jei_* shots list the sets; place and break sounds by hand (26.4 packed ice sounds)
+
+## FBB-10b | Icicle names and icon: WTHIT "Icicle" at length 1 and 2, "Thin Icicle" or "Thick Icicle" from 3; the 26.4-palette item icon
+@group client
+@client true
+@commands a stone ceiling; set thin (frostbittenbackport:icicle) and thick (immersive_weathering:icicle placed with the item) columns of 1, 2, 3 and 5; target the bottom of each, WTHIT shots; tooltip of the icicle item
+@pass FBB-10b: the icicle item tooltip reads "Icicle"; targets read the right block ids; LOOK: WTHIT "Icicle", "Icicle", then "Thin Icicle" or "Thick Icicle"; a collared thin column of 4 or more still "Thin Icicle"; the item icon in the 26.4 palette (owner)
+@fails Creative Compat WthitIcicles ([icicles] wthitNames), IwIciclePlaceMixin; kubejs/assets/immersive_weathering textures (FB-8)
+@absent frostbittenbackport:icicle (registered after the last /dumpall)
+@from FBB-10
+do {"macro": "clean_shot"}
+do {"cmd": "gamemode creative", "allow_fail": true}
+do {"cmd": "time set noon", "allow_fail": true}
+do {"tooltip_text": "immersive_weathering:icicle", "expect": "Icicle"}
+do {"cmd": "fill 76 99 -3 92 99 6 minecraft:stone", "allow_fail": true}
+do {"cmd": "fill 76 100 -3 92 107 6 minecraft:air", "allow_fail": true}
+do {"cmd": "fill 76 107 2 92 107 2 minecraft:stone", "allow_fail": true}
+do {"cmd": "setblock 78 106 2 frostbittenbackport:icicle[vertical_direction=down,thickness=tip]"}
+do {"cmd": "setblock 80 106 2 frostbittenbackport:icicle[vertical_direction=down,thickness=base]"}
+do {"cmd": "setblock 80 105 2 frostbittenbackport:icicle[vertical_direction=down,thickness=tip]"}
+do {"cmd": "setblock 82 106 2 frostbittenbackport:icicle[vertical_direction=down,thickness=base]"}
+do {"cmd": "setblock 82 105 2 frostbittenbackport:icicle[vertical_direction=down,thickness=frustum]"}
+do {"cmd": "setblock 82 104 2 frostbittenbackport:icicle[vertical_direction=down,thickness=tip]"}
+do {"cmd": "setblock 84 106 2 frostbittenbackport:icicle[vertical_direction=down,thickness=base]"}
+do {"cmd": "setblock 84 105 2 frostbittenbackport:icicle[vertical_direction=down,thickness=middle]"}
+do {"cmd": "setblock 84 104 2 frostbittenbackport:icicle[vertical_direction=down,thickness=middle]"}
+do {"cmd": "setblock 84 103 2 frostbittenbackport:icicle[vertical_direction=down,thickness=frustum]"}
+do {"cmd": "setblock 84 102 2 frostbittenbackport:icicle[vertical_direction=down,thickness=tip]"}
+do {"look": {"from": "78.5 100 -1.5", "yaw": 0, "pitch": -45}}
+do {"fly": true}
+do {"wait": 10}
+do {"target": true, "expect": "block frostbittenbackport:icicle"}
+shot wthit_thin_1
+do {"look": {"from": "80.5 100 -1.5", "yaw": 0, "pitch": -45}}
+do {"wait": 10}
+shot wthit_thin_2
+do {"look": {"from": "82.5 100 -1.5", "yaw": 0, "pitch": -40}}
+do {"wait": 10}
+shot wthit_thin_3
+do {"look": {"from": "84.5 100 -1.5", "yaw": 0, "pitch": -30}}
+do {"wait": 10}
+shot wthit_thin_5
+do {"cmd": "fill 76 100 -3 92 106 6 minecraft:air", "allow_fail": true}
+do {"macro": "clean_shot_end"}
+look FBB-10b owner: wthit_thin_1 and _2 read "Icicle", _3 and _5 "Thin Icicle"; thick columns (placed by hand with Immersive Weathering's icicle item, about half come out thick) read "Icicle" then "Thick Icicle"; the item icon colors
+
+## CQ-FBB-09 | Ice crystal on packed ice chimes now and then; its look on floor, wall and ceiling
+@group client
+@client true
+@owner true
+@commands ice crystals on packed ice (floor, wall, ceiling); stand by them a minute with subtitles on
+@pass FBB-09 client part: LOOK: crystal shapes face out; the chime subtitle shows now and then (owner)
+@fails block/IceCrystalBlock animateTick, tag frostbittenbackport:triggers_ambient_ice_crystal_sounds; sounds.json
+@absent frostbittenbackport:ice_crystal (registered after the last /dumpall)
+@from FBB-09
+do {"macro": "clean_shot"}
+do {"cmd": "gamemode creative", "allow_fail": true}
+do {"cmd": "fill 96 99 -3 104 99 6 minecraft:packed_ice", "allow_fail": true}
+do {"cmd": "fill 96 100 -3 104 104 6 minecraft:air", "allow_fail": true}
+do {"cmd": "fill 96 104 2 104 104 2 minecraft:packed_ice", "allow_fail": true}
+do {"cmd": "setblock 100 100 2 frostbittenbackport:ice_crystal[facing=up]"}
+do {"cmd": "setblock 101 100 3 minecraft:packed_ice"}
+do {"cmd": "setblock 100 100 3 frostbittenbackport:ice_crystal[facing=north]"}
+do {"cmd": "setblock 98 103 2 frostbittenbackport:ice_crystal[facing=down]"}
+do {"look": {"from": "100.5 100 -1.5", "yaw": 0, "pitch": 10}}
+do {"fly": true}
+do {"wait": 20}
+shot ice_crystals
+do {"macro": "clean_shot_end"}
+look CQ-FBB-09 owner: ice_crystals shows floor, wall and ceiling crystals facing out; listen for the chime by hand
+
+## CQ-FBB-11 | Thin icicle base: the frosty collar on a long column, none on a short one
+@group client
+@client true
+@commands thin columns of 4 (one with attached=true at the top, one without) and of 2 under packed ice; shot
+@pass FBB-11 client part: LOOK: the collar shows only on the attached column (owner)
+@fails block/IcicleBlock ATTACHED, models/blockstates of frostbittenbackport:icicle
+@absent frostbittenbackport:icicle (registered after the last /dumpall)
+@from FBB-11
+do {"macro": "clean_shot"}
+do {"cmd": "gamemode creative", "allow_fail": true}
+do {"cmd": "fill 106 99 -3 116 99 6 minecraft:stone", "allow_fail": true}
+do {"cmd": "fill 106 100 -3 116 106 6 minecraft:air", "allow_fail": true}
+do {"cmd": "fill 106 106 2 116 106 2 minecraft:packed_ice", "allow_fail": true}
+do {"cmd": "setblock 108 105 2 frostbittenbackport:icicle[vertical_direction=down,thickness=base,attached=true]"}
+do {"cmd": "setblock 108 104 2 frostbittenbackport:icicle[vertical_direction=down,thickness=middle]"}
+do {"cmd": "setblock 108 103 2 frostbittenbackport:icicle[vertical_direction=down,thickness=frustum]"}
+do {"cmd": "setblock 108 102 2 frostbittenbackport:icicle[vertical_direction=down,thickness=tip]"}
+do {"cmd": "setblock 111 105 2 frostbittenbackport:icicle[vertical_direction=down,thickness=base,attached=false]"}
+do {"cmd": "setblock 111 104 2 frostbittenbackport:icicle[vertical_direction=down,thickness=middle]"}
+do {"cmd": "setblock 111 103 2 frostbittenbackport:icicle[vertical_direction=down,thickness=frustum]"}
+do {"cmd": "setblock 111 102 2 frostbittenbackport:icicle[vertical_direction=down,thickness=tip]"}
+do {"cmd": "setblock 114 105 2 frostbittenbackport:icicle[vertical_direction=down,thickness=frustum]"}
+do {"cmd": "setblock 114 104 2 frostbittenbackport:icicle[vertical_direction=down,thickness=tip]"}
+do {"look": {"from": "111.5 101 -2.5", "yaw": 0, "pitch": -25}}
+do {"fly": true}
+do {"wait": 20}
+shot icicle_bases
+do {"macro": "clean_shot_end"}
+look CQ-FBB-11 owner: icicle_bases shows the collar at the top of the left column only (the block's own updates may recompute it: compare with the server row FBB-11 attached reads)
+
+## CMP-53 | Frozen corpses: each look lying, frost follows the worn pieces, named "Frozen Corpse"
+@group client
+@client true
+@commands summon frozen corpses: stray look with leather boots and an iron chestplate, Frostbitten look, Frostbitten with frost; shots; take the stray's boots, shot; then its chestplate, shot; target read
+@pass CMP-53: the target reads entity corpse:corpse; LOOK: a lying stray without clothes, frost on the lower legs only with boots and on the upper arms only with the chestplate (gone with the piece), a lying Frostbitten with and without its frost layer; WTHIT and the name tag read "Frozen Corpse" (owner)
+@fails Creative Compat corpse/FrozenCorpseRender, FrozenCorpses flags, corpse naming; Creative Worldgen FrozenCorpse NBT
+@absent creativecompat:corpse (an NBT key, not a registry id)
+@from CMP-53
+do {"macro": "clean_shot"}
+do {"cmd": "gamemode creative", "allow_fail": true}
+do {"cmd": "time set noon", "allow_fail": true}
+do {"cmd": "fill 40 99 14 56 99 24 minecraft:stone", "allow_fail": true}
+do {"cmd": "fill 40 100 14 56 104 24 minecraft:air", "allow_fail": true}
+do {"cmd": "summon corpse:corpse 43.5 100 20.5 {Tags:[\"c53s\"],Death:{PlayerName:\"\",MainInventory:[],OffHandInventory:[],ArmorInventory:[{Slot:0,id:\"minecraft:leather_boots\",Count:1b},{Slot:2,id:\"minecraft:iron_chestplate\",Count:1b}],Equipment:[{},{},{id:\"minecraft:leather_boots\",Count:1b},{},{id:\"minecraft:iron_chestplate\",Count:1b},{}]},\"creativecompat:corpse\":{Frozen:1b,Stage:1b}}"}
+do {"cmd": "summon corpse:corpse 48.5 100 20.5 {Death:{PlayerName:\"\",MainInventory:[],OffHandInventory:[],ArmorInventory:[]},\"creativecompat:corpse\":{Frozen:2b,Stage:1b}}"}
+do {"cmd": "summon corpse:corpse 53.5 100 20.5 {Death:{PlayerName:\"\",MainInventory:[],OffHandInventory:[],ArmorInventory:[]},\"creativecompat:corpse\":{Frozen:3b,Stage:1b}}"}
+do {"look": {"from": "48.5 102 16.5", "yaw": 0, "pitch": 30}}
+do {"fly": true}
+do {"wait": 20}
+shot frozen_corpses
+do {"look": {"from": "43.5 101 18.5", "yaw": 0, "pitch": 40}}
+do {"wait": 10}
+do {"target": true, "expect": "entity corpse:corpse"}
+shot frozen_stray_dressed
+do {"cmd": "data modify entity @e[tag=c53s,limit=1] Death.ArmorInventory set value [{Slot:2,id:\"minecraft:iron_chestplate\",Count:1b}]"}
+do {"wait": 10}
+shot frozen_stray_no_boots
+do {"cmd": "data modify entity @e[tag=c53s,limit=1] Death.ArmorInventory set value []"}
+do {"wait": 10}
+shot frozen_stray_bare
+do {"cmd": "kill @e[type=corpse:corpse,x=40,y=98,z=14,dx=17,dy=8,dz=11]", "allow_fail": true}
+do {"macro": "clean_shot_end"}
+look CMP-53 owner: frozen_corpses shows the three looks lying; the stray shots lose leg frost, then arm frost; WTHIT names "Frozen Corpse" (a data edit may not resync the corpse look: if the frost stays, take the pieces by hand)
+
+## CQ-CWG-12 | Snow drift shapes by eye (debugGlass), snowfield walk, buried ball cross-section, plants in snow
+@group client
+@client true
+@owner true
+@draft owner playtest: needs a fresh client world made with [worldgen.snow_drifts] debugGlass on (shapes, sizes, rarity, villages, spawn distance), then a second fresh world with it off (walk a snowfield, dig a ball, plants held in snow, cryosol and permafrost by F3); not scriptable by the capture driver beyond flying shots
+@commands set debugGlass true in creativeworldgen-common.toml before the world is made; fly over snowy plains, a snowy taiga or grove, snowy slopes or peaks and the ice marsh; then a world with it off
+@pass CWG-12 to CWG-15 by eye (user_checks.md CWG-12): glass fields, patches, balls and mounds as plan_cold_sweat.md 6.6.1, none in villages or non-ruin structures, none within 128 blocks of spawn; rims 1 to 2 layers; balls flush; plants held in snow
+@fails SnowDriftFeature shapes and rates; the server rows CWG-12 to CWG-15 give the numbers
+@from CWG-12 CWG-13 CWG-14 CWG-15

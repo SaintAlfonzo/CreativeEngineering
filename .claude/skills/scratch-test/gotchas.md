@@ -293,6 +293,12 @@ the removed `feature_writeup/testing/scratch_queue.md` under "World groups" (git
 - Common's `[swaps] load report: every listed id resolved` line is written at server stop (SwapReport onStopping), not
   at boot: a row reads it after a `restart`, from the newest `logs/qrun_bootN.log` (r1123cc SQ-SMK-01).
 - A plan that picks rows out of a section without its setup row loses that row's world state: SQ-TPF-00's forceload, SQ-PS15B-01's `difficulty normal`, night and bot spawn. Prescreen catches the unloaded coordinates but not difficulty, time or a missing bot. Rows run alone must set these themselves (r1129cmr: 10 batch faults). Group A superflat starts at day: summoned zombies and skeletons burn (`onFire` in DamageTagLogger, `[zpth] mod ... none found`); add `> time set night` (r1129cmr).
+- `qrerun.py` finds ids only in the standard rows dirs: ids from `batches/rMMDD/*.qb` are "not in any rows file".
+  Build the rerun plan from the batch file (list of `{id, file, section, phase, state, why, tier, client}`), as
+  r1206cs did with perf/runs/r1206cs/mkplan.py.
+- `qprescreen.py` reads `execute in DIM run forceload add` as an overworld forceload: rows in scratch dimensions show
+  "likely unloaded" false positives (r1206cs).
+
 ## Regexes and log matching
 
 - Enforced: a regex that does not compile, or with `(?i)` after its start (Python 3.10 warns and applies it to the whole
@@ -418,6 +424,11 @@ the removed `feature_writeup/testing/scratch_queue.md` under "World groups" (git
 - `zpth watchnew` tags every entity of the type in its box that lacks the new tag, so an earlier projectile still hanging
   there joins the new watch and its `count`: use a fresh box or kill the old one first. A per-5-tick `zpth watch` hides
   climb and sink rates in webs; use every 1 tick for rate rows (r1116 phase 2).
+- Summoned mobs take the spawn biome's Creative Elements acclimation (-30 in snow), so a cold-biome mob test shows no
+  effect until `ForgeData."creativeelements:acclimation"` is reset to 0 (after a `sleep`, the summon is not ready at
+  once under lag). Superflat plains is `seasonless` (50 all year): rows that need cold set `temperature.climate
+  seasonless` per row and reset it. A joining bot gets the starter kit (leather boots) about 5 s later: `sleep 6`
+  then `clear` for a bare body (r1206cs).
 
 ## Bots and fake players
 
@@ -707,6 +718,12 @@ the removed `feature_writeup/testing/scratch_queue.md` under "World groups" (git
   player on the floor (`tp`) before `gamemode survival`, or fall damage kills it the same way (r1124w7).
 - `--config FILE:SECTION:KEY=-1` on an int key below its range is clamped to the range bound by Forge 43, not reset to
   the default; a wrong type (`KEY='"x"'`) resets it to the default (r1124w7, CQ-RPS-15).
+- Capture-driver `look` takes `from` as a string `"x y z"`; an array logs "bad step: null" and the player never turns,
+  so later `target` reads miss. `cmd` steps that legitimately change nothing (`/gamemode` to the same mode, `/fill` on
+  air) fail unless `"allow_fail": true`. `wait` over 600 ticks times out: split it (r1206cs).
+- Client heap: with the 2026-12-06 jars (Cold Sweat, Creative Elements, Frostbitten Backport) the 4 GB default died with
+  OutOfMemoryError (Distant Horizons world gen, then JEI plugin load without it): `serve --xmx 6G --drop
+  'DistantHorizons-*.jar'` (r1206cs). `qrun.py pair` launched its client at the default and never joined in 590 s.
 
 ## Perf and timing
 

@@ -1,0 +1,257 @@
+# SPDX-License-Identifier: GPL-3.0-only
+# Scratch run r1206cs (2026-12-06): snow drifts (plan_cold_sweat.md S6), server rows. TODO rows biomes #18, #19, #20,
+# #21; tests CWG-12 to CWG-16 (creative_worldgen.md 4), CMP-54 (creative_compat.md), LOOT-14 (creative_loot.md).
+# Sections 1 and 2: group B, fresh worldgen in fixed-biome scratch dimensions zztest:<biome> (one biome everywhere,
+# model r1204 w4_world.qb; 1700 1500 is land on seed 8675309, far from the world spawn, so balls and mounds may form).
+# Section 1 runs with [worldgen.snow_drifts] debugGlass on, section 2 with it off and corpseOneIn 1; each section is its
+# own server and world. Section 3: group A superflat, summoned frozen corpses (rising) and the cold equipment table.
+# Offline judge: tools/scratch_query/drift_judge.py (pile of snow layers per column, supports, walls, snow beside fluid).
+# Not here (client file fbb_client.qb): drift shapes by eye (CQ-CWG-12, owner), corpse looks and names (CMP-53).
+
+@@section 1
+@@title r1206cs snow drifts with debugGlass (CWG-12)
+@@phase worldgen
+@@date 2026-12-06
+@@reviewed 2026-12-06
+@@jars creativeworldgen creativedevtools
+@@sources feature_writeup/creative_worldgen.md
+@@code development/creativeWorldgen/src/main/java/com/SaintAlfonzo/creativeworldgen/worldgen/drift development/creativeWorldgen/src/main/resources/data/creativeworldgen/tags/worldgen/biome/snow_drifts development/creativeWorldgen/src/main/resources/data/creativeworldgen/forge/biome_modifier/snow_drifts.json
+@@prep B: toml creativeworldgen-common.toml worldgen.snow_drifts debugGlass true
+@@prep B: run mkdir -p kubejs/data/zztest/dimension && for b in minecraft:plains minecraft:snowy_plains minecraft:snowy_taiga minecraft:grove minecraft:snowy_slopes minecraft:jagged_peaks terralith:ice_marsh; do printf '{"type":"minecraft:overworld","generator":{"type":"minecraft:noise","settings":"minecraft:overworld","biome_source":{"type":"minecraft:fixed","biome":"%s"}}}' "$b" > "kubejs/data/zztest/dimension/${b#*:}.json"; done
+@@table world
+
+## CWG-12 | Drift shapes with debugGlass: glass cells in open, forest, mountain and marsh biomes, none in plains; rates per chunk
+@group B
+@commands Chunky radius 160 at 1700 1500 in zztest:plains, snowy_plains, snowy_taiga, grove, snowy_slopes, jagged_peaks, ice_marsh; save; `drift_judge.py --glass` per snowy dimension, `region_blocks.py` glass count in plains
+@pass CWG-12 server part: every snowy dimension has drift columns with glass (drift_judge exit 0); plains has no minecraft:glass; LOOK: the share of chunks with a drift near 1 in 8 (open snow), 1 in 12 plus 1 in 20 (forests), 1 in 8 plus 1 in 20 (mountains), 1 in 8 (ice marsh), from the `chunks with a drift` lines
+@fails SnowDriftFeature, SnowDrifts (rates, biome tags snow_drifts/open, forest, mountain, marsh), biome_modifier snow_drifts.json; CWGConfig [worldgen.snow_drifts] debugGlass
+@from CWG-12
+pace 0.5
+> chunky cancel
+> gamerule doDaylightCycle false
+> time set noon
+> weather clear 1000000
+> chunky world zztest:plains
+> chunky shape square
+> chunky center 1700 1500
+> chunky radius 160
+> chunky start
+waitlog Task finished for zztest:plains 1800
+> chunky world zztest:snowy_plains
+> chunky shape square
+> chunky center 1700 1500
+> chunky radius 160
+> chunky start
+waitlog Task finished for zztest:snowy_plains 1800
+> chunky world zztest:snowy_taiga
+> chunky shape square
+> chunky center 1700 1500
+> chunky radius 160
+> chunky start
+waitlog Task finished for zztest:snowy_taiga 1800
+> chunky world zztest:grove
+> chunky shape square
+> chunky center 1700 1500
+> chunky radius 160
+> chunky start
+waitlog Task finished for zztest:grove 1800
+> chunky world zztest:snowy_slopes
+> chunky shape square
+> chunky center 1700 1500
+> chunky radius 160
+> chunky start
+waitlog Task finished for zztest:snowy_slopes 1800
+> chunky world zztest:jagged_peaks
+> chunky shape square
+> chunky center 1700 1500
+> chunky radius 160
+> chunky start
+waitlog Task finished for zztest:jagged_peaks 1800
+> chunky world zztest:ice_marsh
+> chunky shape square
+> chunky center 1700 1500
+> chunky radius 160
+> chunky start
+waitlog Task finished for zztest:ice_marsh 1800
+> save-all flush
+waitlog Saved the game 300
+shell W="$(sed -n 's/^level-name=//p' server.properties)/dimensions/zztest"; rc=0; for d in snowy_plains snowy_taiga grove snowy_slopes jagged_peaks ice_marsh; do python3 -I $INST/tools/scratch_query/drift_judge.py "$W/$d" --glass --box 1540 1340 1860 1660 --min-drift 20 --json cwg12_$d.json || rc=1; done; exit $rc
+shell W="$(sed -n 's/^level-name=//p' server.properties)/dimensions/zztest"; python3 -I $INST/tools/scratch_query/region_blocks.py blocks "$W/plains" '^minecraft:glass$' --box 1540 1340 1860 1660 --json cwg12_plains.json | sed -n 1,3p; python3 -I -c "import json,sys; d=json.load(open('cwg12_plains.json')); n=sum(v for k, v in d['by_depth'].items() if k != '13+'); print('CWG-12 plains glass near the surface (depth under 13; deeper glass is not drift, r1206cs5: 30 at depth 113+)', n, 'of', d['total']); sys.exit(0 if n == 0 else 1)"
+look CWG-12: in rows/CWG-12.shell.txt, each snowy dimension's `chunks with a drift` share against the rates in @pass; pile histograms (snowfields up to 16 layers, balls deeper); the owner judges the shapes in CQ-CWG-12
+
+@@section 2
+@@title r1206cs snow drifts in play form: snowfields, buried balls, plants, frozen corpses (CWG-13 to CWG-16, LOOT-14)
+@@phase worldgen
+@@date 2026-12-06
+@@reviewed 2026-12-06
+@@jars creativeworldgen creativecompat creativeloot creativedevtools
+@@sources feature_writeup/creative_worldgen.md feature_writeup/creative_compat.md feature_writeup/creative_loot.md
+@@code development/creativeWorldgen/src/main/java/com/SaintAlfonzo/creativeworldgen/worldgen/drift kubejs/data/creativeworldgen/kubejs/tags/blocktags.js development/creativeLoot/src/main/java/com/SaintAlfonzo/creativeloot/corpse/CorpseHooks.java
+@@prep B: toml creativeworldgen-common.toml worldgen.snow_drifts debugGlass false
+@@prep B: toml creativeworldgen-common.toml worldgen.snow_drifts corpseOneIn 1
+@@prep B: run mkdir -p kubejs/data/zztest/dimension && for b in minecraft:snowy_plains minecraft:snowy_taiga minecraft:snowy_slopes; do printf '{"type":"minecraft:overworld","generator":{"type":"minecraft:noise","settings":"minecraft:overworld","biome_source":{"type":"minecraft:fixed","biome":"%s"}}}' "$b" > "kubejs/data/zztest/dimension/${b#*:}.json"; done
+@@table world
+
+## CWG-13 | Snowfields: no snow wall taller than a block, cryosol under shallow piles, permafrost under deep ones, no snow beside fluid
+@group B
+@commands Chunky radius 160 at 1700 1500 in zztest:snowy_plains; save; `drift_judge.py --max-walls 0 --max-wet 0`
+@pass CWG-13 and biomes #19: drift columns over 50; walls 0; snow beside water or lava 0; supports of piles up to 16 layers include immersive_weathering:cryosol and none is permafrost; LOOK: the pile histogram (rim 1 or 2 layers are below the judge's 3-layer floor)
+@fails SnowDriftFeature columns (6.6.3: rise at most 1 block), DriftMath.permafrost (cryosol up to 16 layers), snow_drift/ground and snow_drift/soil tags (blocktags.js)
+@from CWG-13
+pace 0.5
+> chunky cancel
+> chunky world zztest:snowy_plains
+> chunky shape square
+> chunky center 1700 1500
+> chunky radius 160
+> chunky start
+waitlog Task finished for zztest:snowy_plains 1800
+> save-all flush
+waitlog Saved the game 300
+shell W="$(sed -n 's/^level-name=//p' server.properties)/dimensions/zztest"; python3 -I $INST/tools/scratch_query/drift_judge.py "$W/snowy_plains" --box 1540 1340 1860 1660 --min-drift 50 --max-walls 0 --max-wet 0 --json cwg13.json
+shell python3 -I -c "import json,sys; d=json.load(open('cwg13.json')); s=d['support_shallow']; p=d['support_deep']; ok=s.get('immersive_weathering:cryosol', 0) > 0 and s.get('immersive_weathering:permafrost', 0) == 0 and p.get('immersive_weathering:cryosol', 0) == 0; print('CWG-13 supports shallow', s, 'deep', p, 'ok', ok); sys.exit(0 if ok else 1)"
+look CWG-13: rows/CWG-13.shell.txt pile histogram and supports; depth against plan_cold_sweat.md 6.1 (owner walks one in CQ-CWG-12)
+
+## CWG-14 | Buried balls and mounds in mountains: flush, dug out, permafrost under deep piles, no snow beside water or a cave opening
+@group B
+@commands Chunky radius 160 at 1700 1500 in zztest:snowy_slopes; save; `drift_judge.py --max-wet 0` (walls printed, not judged: mounds rise 1 or 2 blocks)
+@pass CWG-14 and biomes #19: drift columns over 10; snow beside water or lava 0; piles over 16 layers stand on permafrost where the support is soil, never on cryosol; LOOK: walls and the pile histogram (balls are deeper than snowfields)
+@fails SnowDriftFeature ball and mound shapes (level with the spot, hollow filled up to 1 block), the sky-open and opening checks, DriftMath.permafrost
+@from CWG-14
+pace 0.5
+> chunky cancel
+> chunky world zztest:snowy_slopes
+> chunky shape square
+> chunky center 1700 1500
+> chunky radius 160
+> chunky start
+waitlog Task finished for zztest:snowy_slopes 1800
+> save-all flush
+waitlog Saved the game 300
+shell W="$(sed -n 's/^level-name=//p' server.properties)/dimensions/zztest"; python3 -I $INST/tools/scratch_query/drift_judge.py "$W/snowy_slopes" --box 1540 1340 1860 1660 --min-drift 10 --max-wet 0 --json cwg14.json
+shell python3 -I -c "import json,sys; d=json.load(open('cwg14.json')); p=d['support_deep']; ok=p.get('immersive_weathering:cryosol', 0) == 0; print('CWG-14 deep supports', p, 'no cryosol under deep', ok); sys.exit(0 if ok else 1)"
+look CWG-14: rows/CWG-14.shell.txt walls (mounds may show up to 2 blocks) and supports; the owner digs a cross-section in a client (CQ-CWG-12)
+
+## CWG-15 | Snowy taiga patches: logs and leaves never covered, small plants held in Snow! Real Magic cells
+@group B
+@commands Chunky radius 160 at 1700 1500 in zztest:snowy_taiga; save; `drift_judge.py`; block census of Snow! Real Magic blocks and of logs and leaves next to drift snow
+@pass CWG-15 server part: drift columns over 10; no drift column has a log or leaves as its support; Snow! Real Magic blocks present (LOOK: they also come from natural snow, so presence alone does not prove the drift path)
+@fails SnowDriftFeature (logs, leaves and solid blocks stop a column), SrmCells.hold (snownee.snow.Hooks)
+@from CWG-15
+pace 0.5
+> chunky cancel
+> chunky world zztest:snowy_taiga
+> chunky shape square
+> chunky center 1700 1500
+> chunky radius 160
+> chunky start
+waitlog Task finished for zztest:snowy_taiga 1800
+> save-all flush
+waitlog Saved the game 300
+shell W="$(sed -n 's/^level-name=//p' server.properties)/dimensions/zztest"; python3 -I $INST/tools/scratch_query/drift_judge.py "$W/snowy_taiga" --box 1540 1340 1860 1660 --min-drift 10 --json cwg15.json
+shell python3 -I -c "import json,sys; d=json.load(open('cwg15.json')); s=dict(d['support_shallow']); s.update(d['support_deep']); bad={k: v for k, v in s.items() if k.endswith(('_log', '_leaves', '_wood'))}; print('CWG-15 log or leaf supports', bad); sys.exit(1 if bad else 0)"
+shell W="$(sed -n 's/^level-name=//p' server.properties)/dimensions/zztest"; python3 -I $INST/tools/scratch_query/region_blocks.py blocks "$W/snowy_taiga" '^snowrealmagic:' --box 1540 1340 1860 1660 | sed -n 1,6p
+look CWG-15: Snow! Real Magic cell counts in rows/CWG-15.shell.txt; the owner checks plants held in snow on undug columns in a client (CQ-CWG-12)
+
+## CWG-16 | Frozen corpse at the bottom of each deep trap (corpseOneIn 1); first open rolls cold equipment (LOOT-14)
+@group B
+@commands Chunky radius 160 at 1700 1500 in zztest:snowy_slopes; save; offline entity census of corpse:corpse; forceload the middle, read corpse NBT, a creative bot opens one (`/pbot interact`), read it again
+@pass CWG-16: corpse:corpse entities over 0; a corpse carries `creativecompat:corpse` with Frozen 1 to 3 and ForgeData `creativeloot:corpse_loot` "creativeloot:corpse/frozen"; LOOT-14: after the bot's open the loot key is gone and the corpse's MainInventory holds items
+@fails FrozenCorpse.spawn (Creative Worldgen, corpse at the deepest middle column of balls and mounds with 16 layers or more); CorpseHooks.onInteract (Creative Loot); creativeloot:corpse/frozen
+@from CWG-16 LOOT-14
+pace 0.5
+> chunky cancel
+> gamerule doDaylightCycle false
+> time set noon
+> chunky world zztest:snowy_slopes
+> chunky shape square
+> chunky center 1700 1500
+> chunky radius 160
+> chunky start
+waitlog Task finished for zztest:snowy_slopes 1800
+> save-all flush
+waitlog Saved the game 300
+shell W="$(sed -n 's/^level-name=//p' server.properties)/dimensions/zztest"; python3 -I $INST/tools/scratch_query/region_blocks.py entities "$W/snowy_slopes" '^corpse:corpse$' --box 1540 1340 1860 1660 --json cwg16.json | sed -n 1,6p; python3 -I -c "import json,sys; d=json.load(open('cwg16.json')); n=sum((d.get('by_id') or {}).values()); print('CWG-16 corpses', n); sys.exit(0 if n > 0 else 1)"
+> execute in zztest:snowy_slopes run forceload add 1580 1380 1819 1619
+sleep 20
+> cdevtest entities 1700 160 1500 160 type=corpse:corpse nbt dim=zztest:snowy_slopes
+waitlog verb=entities n=\d+ by_type= 60
+expect verb=entities type=corpse:corpse .*creativecompat:corpse\\":\{[^}]*Frozen:[123]b
+expect verb=entities type=corpse:corpse .*creativeloot:corpse_loot\\":\\"creativeloot:corpse/frozen\\"
+# the log prints NBT quotes escaped (\"); entities takes integer positions (r1206cs5)
+capture CP verb=entities type=corpse:corpse uuid=\S+ x=(-?\d+)(?:\.\d+)? y=(-?\d+)(?:\.\d+)? z=(-?\d+)(?:\.\d+)?
+> pbot spawn c16 {CP1} {CP2} {CP3} zztest:snowy_slopes creative
+sleep 5
+> execute in zztest:snowy_slopes run pbot interact c16 @e[type=corpse:corpse,x={CP1},y={CP2},z={CP3},distance=..2,limit=1]
+waitlog verb=pbot\.interact bot=c16 target=corpse:corpse 120
+> cdevtest entities {CP1} {CP2} {CP3} 2 type=corpse:corpse nbt dim=zztest:snowy_slopes
+waitlog verb=entities n=\d+ by_type= 20
+look CWG-16 and LOOT-14: the last corpse NBT line has no creativeloot:corpse_loot and Death.MainInventory holds one warm piece (often leather boots) and 1 to 3 cold supplies; a stray corpse may wear boots or a chestplate (ArmorInventory)
+> pbot remove c16
+> execute in zztest:snowy_slopes run forceload remove 1580 1380 1819 1619
+
+@@section 3
+@@title r1206cs frozen corpses rising and the cold equipment table, superflat (CMP-54, LOOT-14)
+@@phase server
+@@date 2026-12-06
+@@reviewed 2026-12-06
+@@jars creativecompat creativeloot frostbittenbackport creativedevtools
+@@sources feature_writeup/creative_compat.md feature_writeup/creative_loot.md
+@@code development/creativeCompat/src/main/java/com/SaintAlfonzo/creativecompat/corpse development/creativeCompat/src/main/java/com/SaintAlfonzo/creativecompat/mixin/CorpseDecayMixin.java development/creativeLoot/src/main/resources/data/creativeloot/loot_tables
+@@prep difficulty=normal spawn-monsters=true
+@@table world
+
+## CMP-54 | Frozen corpses rise: an empty Frostbitten corpse turns Frostbitten, an empty stray corpse a bare stray; one with an item or unrolled loot stays
+@group A
+@commands night; four summoned frozen corpses on stone: Frostbitten look empty, stray look empty, stray look with a stone, Frostbitten look with the unrolled loot key; tickwarp 1300; entity reads
+@pass CMP-54: a Frostbitten stands at the first corpse's spot and a stray at the second (no hand items, no armor in its NBT); the third and fourth corpses are still corpses
+@fails CorpseDecayMixin frozen rise tick (empty and no pending loot, [corpses] frozenRiseTime 1200), FrozenCorpses.rise, StrayBareMixin
+@absent frostbittenbackport:frostbitten (registered after the last /dumpall)
+@absent creativecompat:corpse (an NBT key, not a registry id)
+@from CMP-54
+pace 1
+> gamerule doDaylightCycle false
+> gamerule doMobSpawning false
+> time set 18000
+> forceload add 17000 16000 17031 16015
+sleep 3
+> fill 17000 -61 16000 17031 -61 16015 minecraft:stone
+> fill 17000 -60 16000 17031 -54 16015 minecraft:air
+> summon corpse:corpse 17004.5 -60 16008.5 {Death:{PlayerName:"",MainInventory:[],ArmorInventory:[],OffHandInventory:[]},"creativecompat:corpse":{Frozen:2b,Stage:1b}}
+> summon corpse:corpse 17012.5 -60 16008.5 {Death:{PlayerName:"",MainInventory:[],ArmorInventory:[],OffHandInventory:[]},"creativecompat:corpse":{Frozen:1b,Stage:1b}}
+> summon corpse:corpse 17020.5 -60 16008.5 {Death:{PlayerName:"",MainInventory:[{Slot:0b,id:"minecraft:stone",Count:1b}],ArmorInventory:[],OffHandInventory:[]},"creativecompat:corpse":{Frozen:1b,Stage:1b}}
+> summon corpse:corpse 17028.5 -60 16008.5 {Death:{PlayerName:"",MainInventory:[],ArmorInventory:[],OffHandInventory:[]},"creativecompat:corpse":{Frozen:3b,Stage:1b},ForgeData:{"creativeloot:corpse_loot":"creativeloot:corpse/frozen"}}
+sleep 2
+> cdevtest entities 17016 -60 16008 16 type=corpse:corpse
+waitlog verb=entities n=4 by_type=corpse:corpse:4 20
+> cdevtest tickwarp 1300
+waitlog verb=tickwarp end=done 120
+> cdevtest entities 17004 -60 16008 1
+> cdevtest entities 17012 -60 16008 1 nbt
+> cdevtest entities 17020 -60 16008 1
+> cdevtest entities 17028 -60 16008 1
+waitlog verb=entities .*by_type= 20
+expect verb=entities type=frostbittenbackport:frostbitten uuid=\S+ x=17004\.5
+expect verb=entities type=minecraft:stray uuid=\S+ x=17012\.5 .*HandItems:\[\{\},\{\}\]
+expect verb=entities type=minecraft:stray uuid=\S+ x=17012\.5 .*ArmorItems:\[\{\},\{\},\{\},\{\}\]
+expect verb=entities type=corpse:corpse uuid=\S+ x=17020\.5
+expect verb=entities type=corpse:corpse uuid=\S+ x=17028\.5
+look CMP-54: the risen stray stays bare after a restart or rejoin (owner, not driven here)
+> kill @e[x=17000,y=-62,z=16000,dx=32,dy=10,dz=16,type=!minecraft:player]
+> forceload remove 17000 16000 17031 16015
+reject Unknown or incomplete command|Incorrect argument|Unable to summon entity
+
+## LOOT-14 | Cold equipment table: one warm piece and 1 to 3 cold supplies a roll
+@group A
+@commands `/cdevtest lootroll creativeloot:chests/cold_equipment 200` and `creativeloot:corpse/frozen 200`
+@pass LOOT-14 table part: no empty roll; leather boots among the items; snowball, torch, coal, leather, rabbit hide, cooked rabbit, sweet berries or packed ice among them; the corpse table rolls the same items
+@fails creativeloot loot_tables/chests/cold_equipment.json, corpse/frozen.json (LootJS layer may add or swap items)
+@from LOOT-14
+pace 1
+> cdevtest lootroll creativeloot:chests/cold_equipment 200
+> cdevtest lootroll creativeloot:corpse/frozen 200
+waitlog verb=lootroll table=creativeloot:corpse/frozen rolls=200 20
+expect verb=lootroll table=creativeloot:chests/cold_equipment rolls=200 empty=0 items=\S*minecraft:leather_boots:\d+
+expect verb=lootroll table=creativeloot:chests/cold_equipment rolls=200 empty=0 items=\S*minecraft:(snowball|torch|coal|leather|rabbit_hide|cooked_rabbit|sweet_berries|packed_ice):\d+
+expect verb=lootroll table=creativeloot:corpse/frozen rolls=200 empty=0 items=\S*minecraft:leather_boots:\d+
+look LOOT-14: warm pieces total about 200 (one a roll), cold supplies about 400 (1 to 3 a roll)
