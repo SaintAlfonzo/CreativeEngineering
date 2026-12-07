@@ -29,6 +29,9 @@ Rows: `python3 tools/todo.py find --plan plan_performance.md --open`. Open decis
 | PFR-15 (D3) | couples' chance to sleep apart | 20 % a night, villager couples only; a player's spouse always follows the player's bed rule | 2026-12-06 | AskUserQuestion 2026-12-06 |
 | PFR-16 | "joins the player in another bed nearby" | Nearby = within 48 blocks of the spouse's spawn-bed; farther, the spouse stays in the spawn bed | 2026-12-06 | AskUserQuestion 2026-12-06 |
 | PFR-17 | session scope | Session of 2026-12-06 runs round 1 only (steps 1 to 5); round 2 waits for a later session; soak length pinned (D4) | 2026-12-06 | AskUserQuestion 2026-12-06 |
+| PFR-18 (D5, D6, D7, D10) | "the rest of the defaults are good" | As built: the second sleeper's clickable box on its drawn side; couples never share beds over 48 blocks apart and never use a spawn bed over 128 blocks from the spouse's own bed; a second sleeper who clicks the taken side gets the free side; the spawn bed is wherever the spawn is now | 2026-12-07 | chat 2026-12-07 |
+| PFR-19 (D8) | "limit sleepers to 2" | A bed holds at most two sleepers; a third is refused | 2026-12-07 | chat 2026-12-07 |
+| PFR-20 (D9) | "disable the server side detail building for dh" | Distant Horizons' server-side LOD building is off in the pack config as well (with server generation, PFR-9); STRS-01 and -04 rerun | 2026-12-07 | chat 2026-12-07 |
 
 ## Order
 
@@ -64,3 +67,4 @@ Round 2 (PFR-14), after round 1 steps 1 to 4:
   fork with sleep positions and MCA couples (family `room-for-two-fork`), combinations designed, round 2 added; D3 open.
 - 2026-12-06: D3 ruled (PFR-15), spouse radius (PFR-16), round 1 only this session (PFR-17); D4 soak length opened, pinned for a later session.
 - 2026-12-07: round 1 run r1206pr ([scratch_run_2026-12-06d.md](testing/scratch_run_2026-12-06d.md) 1): Room for Two fork built and installed (`room-for-two-fork #1` to `#6`), STRS-10 fixed, combinations pass, Distant Horizons heap still grows (D9); decisions D5 to D10 open. Round 1 done except the owner's decisions and RFT-08; no changelog bullet until the plan finishes.
+- 2026-12-07: D5 to D10 ruled (PFR-18 to PFR-20): bed capped at two, Distant Horizons server LOD building off; D4 still pinned.
