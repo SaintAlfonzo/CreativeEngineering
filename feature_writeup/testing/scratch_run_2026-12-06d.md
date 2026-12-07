@@ -94,6 +94,8 @@ creativeCalendar, creativeCommon; not used.
 
 - 2026-12-07 11:17: room-for-two-fork #6 fix (MCA villager interact hook) installed 11:09; rerun SQ-RFT-01 to -03 on a fresh server (rft_res3): all PASS, woke 9/9 and 6/6.
 
+- 2026-12-07 12:51 (r1207rft): room-for-two-fork #7 (bed cap) installed 12:03; SQ-RFT-01, -09 on a fresh server (rft_res4): -09 FAIL; hand-run with a state read after each click (evidence/rft09_handrun.txt): first bot never lies down, second lies down, third's click wakes the second; finding `room-for-two-fork #8`. Server handed to the round 2 session after this.
+
 ### 1.2 Verdicts
 
 | ID | Result | Evidence |
@@ -113,3 +115,4 @@ creativeCalendar, creativeCommon; not used.
 | SQ-RFT-07 | PASS (after BF-FIX) | night 1: rbot7 at 100 (30 from the spawn bed 70), spouse tonight=100 and asleep there; night 2: rbot7 at 130 (60 away), tonight=70 and asleep there (PFR-16) |
 | SQ-RFT-02 | PASS (rerun after `room-for-two-fork #6`) | rft_res3: pickall n=9 hit=9 woke=9 |
 | SQ-RFT-03 | PASS (rerun after `room-for-two-fork #6`) | rft_res3: pickall n=6 hit=6 woke=6 |
+| SQ-RFT-09 | FAIL (product, `room-for-two-fork #8`) | rft_res4: rbot9a, -b not asleep, villager not refused; hand-run: third click woke the second sleeper |
