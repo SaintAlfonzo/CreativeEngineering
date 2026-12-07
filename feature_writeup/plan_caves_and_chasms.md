@@ -76,6 +76,29 @@ part of this plan.
 | R42 | license gap 4 "behavior spec only" | Clean-room rule for every backport row: the donor jars are read for behavior and numbers only; recipes, loot, structures, models, textures, sounds and lang are our own; no decompiled code or donor data files copied | 2026-12-06 | AskUserQuestion 2026-12-06 |
 | R43 | license gap 5 "data and events only" | Creative Abnormal changes Abnormals content through tags, KubeJS removals, loot and recipe overrides and event handlers only; no mixins into Abnormals classes | 2026-12-06 | AskUserQuestion 2026-12-06 |
 | R44 | license gap 1 "one of the first 2, of a custom built palette of a set of pixel colors used for a swap" | Palette-swap base art is the owner's own art or a license-clear source the owner names, or art from an openly licensed pack item (Quark, Old Guns); the palette is a custom-built set of pixel colors for the swap, never C&C art as base. Amends R40 and D31: the owner supplies the palette color set, the agent runs `palette_swap.py` only with a base and palette the owner names | 2026-12-06 | AskUserQuestion 2026-12-06 |
+| R45 | D29 sanguine self-repair | Any sanguine piece, held or worn, repairs by spending wearer health: 1 heart per 20 durability, never below 3 hearts (6 HP) | 2026-12-06 | AskUserQuestion 2026-12-06 |
+| R46 | D27 placeable ingots design | Per-ingot generated models (not one shared sprite-rendered block); every pack ingot gets its own model, up to 8 per block; hardness, sound and drop-on-break still open in implementation | 2026-12-06 | AskUserQuestion 2026-12-06 |
+| R47 | D30 azalea set | Drop the entire C&C azalea wood set (boards, post, ladder, bookshelf, chests, hedge, beehive, crate); keep only the azalea tree and leaves already merged into Quark's. Amends R7 | 2026-12-06 | AskUserQuestion 2026-12-06 |
+| R48 | D26 silver gear tier | Silver tools and armor sit between iron and diamond, armor with a small magic-protection bonus; silver horse armor matches; necromium horse armor at echo tier. Exact numbers set at build | 2026-12-06 | AskUserQuestion 2026-12-06 |
+| R49 | D28 Creative Caves scope | First build carries C&C content and the cave carrot generation hook only; other cave structure mods and Alex's Mobs edits wait for a survey (own later row) | 2026-12-06 | AskUserQuestion 2026-12-06 |
+| R50 | D26 tinplate | Add C&C tinplate as a nickel-palette plate item (nickel ingot + honeycomb -> 16, wax-tagged) and its rotatable arrow-deflecting block, separate from the existing IE-based nickel plate block | 2026-12-06 | AskUserQuestion 2026-12-06 |
+| R51 | D25 cavefish | Integrate as is; raw cavefish gets a Creative Delight food entry | 2026-12-06 | AskUserQuestion 2026-12-06 |
+| R52 | D25 glare | Integrate as is (lush caves, glow-berry fed) | 2026-12-06 | AskUserQuestion 2026-12-06 |
+| R53 | D25 grazer | Drop (and its saddled egg mount) | 2026-12-06 | AskUserQuestion 2026-12-06 |
+| R54 | D25 mime | Integrate with a rarer spawn than upstream (weight below 100, set at build) | 2026-12-06 | AskUserQuestion 2026-12-06 |
+| R55 | D25 peeper | Integrate as is | 2026-12-06 | AskUserQuestion 2026-12-06 |
+| R56 | D25 deeper and evendeeper | Integrate both with cave growth hats; depends on the cave growths worldgen | 2026-12-06 | AskUserQuestion 2026-12-06 |
+| R57 | D25 copper golem | Integrate as is, with button pressing and the tuning fork (R34 kept) | 2026-12-06 | AskUserQuestion 2026-12-06 |
+| R58 | D25 forge structure | Integrate as our own template, rarer (spacing about 32); loot adapted to pack metals | 2026-12-06 | AskUserQuestion 2026-12-06 |
+| R59 | D25 vault structure | Integrate as our own template; loot adapted to pack gems and metals (bejeweled apple and pearl, spinel, zirconia, nickel, silver) | 2026-12-06 | AskUserQuestion 2026-12-06 |
+| R60 | D25 nickel monolith | Integrate the monolith with the distance rule: nickel-bearing ore only generates within 512 blocks of one; IE nickel ore overlap checked at build | 2026-12-06 | AskUserQuestion 2026-12-06 |
+| R61 | D25 fly | Integrate C&C's fly as `cave fly` (distinct id from alexsmobs:fly, which stays) with C&C behavior: rotten flesh lure, Weakness bite, alerts zombies; spawn rule set at build since upstream has none | 2026-12-06 | AskUserQuestion 2026-12-06 |
+| R62 | D25 lush mineshaft | Integrate as our own structure type using Quark azalea planks (not the dropped C&C azalea set), lush caves only | 2026-12-06 | AskUserQuestion 2026-12-06 |
+| R63 | D25 cave growths | Integrate all 7 climate variants and potted forms as upstream (needed for deeper hats) | 2026-12-06 | AskUserQuestion 2026-12-06 |
+| R64 | D25 fragile stone | Integrate (fragile stone and fragile deepslate, buried feature) | 2026-12-06 | AskUserQuestion 2026-12-06 |
+| R65 | D25 false hope | Integrate (cave ceiling plant, potted form) | 2026-12-06 | AskUserQuestion 2026-12-06 |
+| R66 | D25 rocky dirt | Keep Twigs' rocky dirt only; drop C&C's block and its vanilla dirt ore replacement | 2026-12-06 | AskUserQuestion 2026-12-06 |
+| R67 | D25 gold and dirt ore features | Leave pack gold and dirt generation alone; drop C&C's gold-buried-with-silver and dirt-ore-replacement features; silver ore generates on its own (rules set at build) | 2026-12-06 | AskUserQuestion 2026-12-06 |
 
 ## Order
 
