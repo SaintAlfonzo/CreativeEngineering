@@ -23,6 +23,7 @@ import org.spongepowered.asm.mixin.injection.At;
 import org.spongepowered.asm.mixin.injection.Inject;
 import org.spongepowered.asm.mixin.injection.callback.CallbackInfo;
 import org.spongepowered.asm.mixin.injection.callback.CallbackInfoReturnable;
+import sircow.roomfortwo.sleep.SleepPlanner;
 import sircow.roomfortwo.util.SleepingHitbox;
 
 @Mixin({Villager.class})
@@ -31,19 +32,16 @@ public abstract class VillagerMixin extends AbstractVillager {
 		super(type, level);
 	}
 
-	// Upstream, unchanged: right-clicking a sleeping villager wakes it (its hitbox is grown so it can be clicked).
+	// Upstream: right-clicking a sleeping villager wakes it (its hitbox is grown so it can be clicked). MCA villagers
+	// override mobInteract without the super call; mcamixin/McaVillagerInteractMixin wakes them (room-for-two-fork #6).
 	@Inject(
 		method = {"mobInteract"},
 		at = {@At("HEAD")},
 		cancellable = true
 	)
 	private void roomfortwo$kickFromBed(Player player, InteractionHand hand, CallbackInfoReturnable<InteractionResult> cir) {
-		Villager villager = (Villager)(Object)this;
-		if (villager.isSleeping()) {
-			if (!villager.getLevel().isClientSide()) {
-				villager.stopSleeping();
-				cir.setReturnValue(InteractionResult.SUCCESS);
-			}
+		if (SleepPlanner.wakeOnClick((Villager)(Object)this)) {
+			cir.setReturnValue(InteractionResult.SUCCESS);
 		}
 	}
 

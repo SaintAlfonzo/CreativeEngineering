@@ -1,0 +1,299 @@
+# SPDX-License-Identifier: GPL-3.0-only
+# Run r1206pr (2026-12-06): Room for Two fork server rows (rows room-for-two-fork #1, #2, #4, #5; rulings PFR-11, -12,
+# -15, -16). Written by gen_rft.py; edit that, not this file. Probe: tools/scratch_query/rft_probe.js (/zrft).
+# Prep: prep_srv.sh OUT rft A  (flat, the instance's mods/ with the fork jar roomForTwo-0.2.0-ce-19.2-01.jar installed)
+# Row #3 (sleep position look) is a client check: feature_writeup/testing/user_checks.md, not here.
+pace 1
+
+@@section 1
+@@title r1206pr Room for Two fork
+@@phase server
+@@date 2026-12-06
+@@reviewed 2026-12-07
+@@sources feature_writeup/room_for_two.md
+
+## SQ-RFT-01 | fork jar replaces Room for Two; boots without mixin errors
+@group A
+@commands boot; `shell` jar listing
+@pass RFT-01: the fork jar is in mods/, the upstream roomfortwo-forge jar is not; no mixin error naming roomfortwo or its classes; RoomForTwo initialised
+@fails development/roomForTwo mixins (VillagerMixin makeBoundingBox, McaWalkTowardsMixin @Pseudo, BedBlockMixin redirects)
+@from RFT-01
+shell ls mods | grep -i -E "roomfortwo" ; ls mods | grep -c -E "^roomfortwo-forge" || true
+bootexpect Initialising RoomForTwo
+bootreject (?i)(mixin.*(roomfortwo|sircow)|(roomfortwo|sircow).*(mixin|InvalidInjection|InjectionError|ClassNotFound|NoSuchMethod|NoClassDefFound))
+bootreject (?i)MCA family tree not readable
+look RFT-01: shell lists only roomForTwo-0.2.0-ce-19.2-01.jar and count 0 for roomfortwo-forge
+
+## SQ-RFT-02 | sleeping MCA villager, first sleeper in a bed: a bot's pick hits it on its drawn side and a click wakes it
+@group A
+@needs SQ-RFT-01
+@commands 9 beds, an NoAI MCA villager forced asleep in each (cdevtest sleep); `zrft pickall bot1 rft2`
+@pass RFT-02: pickall n=9 hit=9 woke=9; LOOK: first-sleeper slots spread over right, left and face-up (PFR-11; 9 sleepers miss a kind with p about 0.08)
+@fails sircow.roomfortwo.mixin.VillagerMixin (makeBoundingBox, mobInteract HEAD: MCA's own mobInteract may skip it), util/SleepingHitbox
+@from RFT-02
+> forceload add 0 0 143 63
+> gamerule playersSleepingPercentage 101
+> gamerule doDaylightCycle false
+> gamerule doMobSpawning false
+> gamerule doWeatherCycle false
+> weather clear
+> time set 18000
+> pbot spawn bot1 2 -60 2
+sleep 3
+> setblock 10 -60 10 minecraft:red_bed[part=foot,facing=south]
+> setblock 10 -60 11 minecraft:red_bed[part=head,facing=south]
+> summon mca:male_villager 10.5 -60 13.5 {NoAI:1b,PersistenceRequired:1b,Tags:["rft2","rft2_0"]}
+> setblock 14 -60 10 minecraft:red_bed[part=foot,facing=south]
+> setblock 14 -60 11 minecraft:red_bed[part=head,facing=south]
+> summon mca:female_villager 14.5 -60 13.5 {NoAI:1b,PersistenceRequired:1b,Tags:["rft2","rft2_1"]}
+> setblock 18 -60 10 minecraft:red_bed[part=foot,facing=south]
+> setblock 18 -60 11 minecraft:red_bed[part=head,facing=south]
+> summon mca:male_villager 18.5 -60 13.5 {NoAI:1b,PersistenceRequired:1b,Tags:["rft2","rft2_2"]}
+> setblock 22 -60 10 minecraft:red_bed[part=foot,facing=south]
+> setblock 22 -60 11 minecraft:red_bed[part=head,facing=south]
+> summon mca:female_villager 22.5 -60 13.5 {NoAI:1b,PersistenceRequired:1b,Tags:["rft2","rft2_3"]}
+> setblock 26 -60 10 minecraft:red_bed[part=foot,facing=south]
+> setblock 26 -60 11 minecraft:red_bed[part=head,facing=south]
+> summon mca:male_villager 26.5 -60 13.5 {NoAI:1b,PersistenceRequired:1b,Tags:["rft2","rft2_4"]}
+> setblock 30 -60 10 minecraft:red_bed[part=foot,facing=south]
+> setblock 30 -60 11 minecraft:red_bed[part=head,facing=south]
+> summon mca:female_villager 30.5 -60 13.5 {NoAI:1b,PersistenceRequired:1b,Tags:["rft2","rft2_5"]}
+> setblock 34 -60 10 minecraft:red_bed[part=foot,facing=south]
+> setblock 34 -60 11 minecraft:red_bed[part=head,facing=south]
+> summon mca:male_villager 34.5 -60 13.5 {NoAI:1b,PersistenceRequired:1b,Tags:["rft2","rft2_6"]}
+> setblock 38 -60 10 minecraft:red_bed[part=foot,facing=south]
+> setblock 38 -60 11 minecraft:red_bed[part=head,facing=south]
+> summon mca:female_villager 38.5 -60 13.5 {NoAI:1b,PersistenceRequired:1b,Tags:["rft2","rft2_7"]}
+> setblock 42 -60 10 minecraft:red_bed[part=foot,facing=south]
+> setblock 42 -60 11 minecraft:red_bed[part=head,facing=south]
+> summon mca:male_villager 42.5 -60 13.5 {NoAI:1b,PersistenceRequired:1b,Tags:["rft2","rft2_8"]}
+sleep 2
+> cdevtest sleep @e[tag=rft2_0,limit=1] 10 -60 11
+> cdevtest sleep @e[tag=rft2_1,limit=1] 14 -60 11
+> cdevtest sleep @e[tag=rft2_2,limit=1] 18 -60 11
+> cdevtest sleep @e[tag=rft2_3,limit=1] 22 -60 11
+> cdevtest sleep @e[tag=rft2_4,limit=1] 26 -60 11
+> cdevtest sleep @e[tag=rft2_5,limit=1] 30 -60 11
+> cdevtest sleep @e[tag=rft2_6,limit=1] 34 -60 11
+> cdevtest sleep @e[tag=rft2_7,limit=1] 38 -60 11
+> cdevtest sleep @e[tag=rft2_8,limit=1] 42 -60 11
+sleep 2
+> zrft selftest rft2_0
+> zrft state rft2
+> zrft pickall bot1 rft2
+waitlog \[zrft\] pickall n= 30
+expect \[zrft\] pickall n=9 hit=9 woke=9
+reject (\[zrft\] (error|unknown verb)|Unknown or incomplete command|Incorrect argument for command|No entity was found|Exception in server tick loop)
+look RFT-02: slots in the pick lines (0 right/first side, 1 second, -2 face-up) and box vs aim per sleeper
+
+## SQ-RFT-03 | second sleeper in a bed (married villagers): each one's pick lands on its own drawn side and a click wakes it
+@group A
+@needs SQ-RFT-02
+@commands 3 beds, two NoAI MCA villagers married (zrft marry) forced asleep in each; `zrft pickall rbot3 rft3`
+@pass RFT-03: pickall n=6 hit=6 woke=6; the two sleepers of a bed hold different slots
+@fails util/SleepingHitbox side by slot, LivingEntityMixin slot assignment (BedSlots)
+@from RFT-03
+> setblock 60 -60 10 minecraft:blue_bed[part=foot,facing=south]
+> setblock 60 -60 11 minecraft:blue_bed[part=head,facing=south]
+> summon mca:female_villager 60.5 -60 13.5 {NoAI:1b,PersistenceRequired:1b,Tags:["rft3","rft3a_0"]}
+> summon mca:male_villager 60.5 -60 14.5 {NoAI:1b,PersistenceRequired:1b,Tags:["rft3","rft3b_0"]}
+> setblock 64 -60 10 minecraft:blue_bed[part=foot,facing=south]
+> setblock 64 -60 11 minecraft:blue_bed[part=head,facing=south]
+> summon mca:female_villager 64.5 -60 13.5 {NoAI:1b,PersistenceRequired:1b,Tags:["rft3","rft3a_1"]}
+> summon mca:male_villager 64.5 -60 14.5 {NoAI:1b,PersistenceRequired:1b,Tags:["rft3","rft3b_1"]}
+> setblock 68 -60 10 minecraft:blue_bed[part=foot,facing=south]
+> setblock 68 -60 11 minecraft:blue_bed[part=head,facing=south]
+> summon mca:female_villager 68.5 -60 13.5 {NoAI:1b,PersistenceRequired:1b,Tags:["rft3","rft3a_2"]}
+> summon mca:male_villager 68.5 -60 14.5 {NoAI:1b,PersistenceRequired:1b,Tags:["rft3","rft3b_2"]}
+sleep 2
+> zrft marry rft3a_0 rft3b_0 MARRIED_TO_VILLAGER
+> cdevtest sleep @e[tag=rft3a_0,limit=1] 60 -60 11
+> cdevtest sleep @e[tag=rft3b_0,limit=1] 60 -60 11
+> zrft marry rft3a_1 rft3b_1 MARRIED_TO_VILLAGER
+> cdevtest sleep @e[tag=rft3a_1,limit=1] 64 -60 11
+> cdevtest sleep @e[tag=rft3b_1,limit=1] 64 -60 11
+> zrft marry rft3a_2 rft3b_2 MARRIED_TO_VILLAGER
+> cdevtest sleep @e[tag=rft3a_2,limit=1] 68 -60 11
+> cdevtest sleep @e[tag=rft3b_2,limit=1] 68 -60 11
+sleep 2
+> zrft state rft3
+> pbot spawn rbot3 3 -60 3
+sleep 2
+> zrft pickall rbot3 rft3
+waitlog \[zrft\] pickall n= 30
+expect \[zrft\] pickall n=6 hit=6 woke=6
+count \[zrft\] marry .* partner_ok=true == 3
+reject (\[zrft\] (error|unknown verb)|Unknown or incomplete command|Incorrect argument for command|No entity was found|Exception in server tick loop)
+look RFT-03: per bed, the two state lines hold different slots (one of 0/1, or -2 rolled to a side)
+
+## SQ-RFT-04 | a bot clicking an unrelated villager's occupied bed kicks the villager out and does not lie down
+@group A
+@needs SQ-RFT-02
+@commands NoAI MCA villager asleep in a bed; bot rbot4 next to it uses the bed (pbot use) at night
+@pass RFT-04: villager sleeping=false after the click, rbot4 sleeping=false
+@fails mixin/BedBlockMixin, sleep/SleepPlanner.blocksPlayer
+@from RFT-04
+> setblock 80 -60 10 minecraft:green_bed[part=foot,facing=south]
+> setblock 80 -60 11 minecraft:green_bed[part=head,facing=south]
+> summon mca:female_villager 80.5 -60 13.5 {NoAI:1b,PersistenceRequired:1b,Tags:["rft4"]}
+sleep 1
+> cdevtest sleep @e[tag=rft4,limit=1] 80 -60 11
+> zrft state rft4
+> pbot spawn rbot4 4 -60 3
+sleep 2
+> tp rbot4 81.5 -60 11.5
+sleep 1
+> pbot use rbot4 80 -60 11
+sleep 2
+> zrft state rft4
+> zrft state rbot4
+expect \[zrft\] state \d+ type=\S*female_villager sleeping=true bed=80,-60,11
+expect \[zrft\] state \d+ type=\S*female_villager sleeping=false bed=none
+expect \[zrft\] state \d+ type=\S*player sleeping=false
+reject (\[zrft\] (error|unknown verb)|Unknown or incomplete command|Incorrect argument for command|No entity was found|Exception in server tick loop)
+
+## SQ-RFT-05 | a bot married (or engaged) to the sleeping villager lies down beside it
+@group A
+@needs SQ-RFT-02
+@commands villager m MARRIED_TO_PLAYER with bot rbot5m, villager g ENGAGED with rbot5g (zrft marry); each asleep in its bed; the bot uses the bed
+@pass RFT-05: rbot5m and rbot5g sleeping=true in their partner's bed; m and g still sleeping, on the other slot
+@fails mixin/BedBlockMixin, compat/McaRelations (family tree read), sleep/SleepPlanner.blocksPlayer
+@from RFT-05
+> setblock 90 -60 10 minecraft:yellow_bed[part=foot,facing=south]
+> setblock 90 -60 11 minecraft:yellow_bed[part=head,facing=south]
+> pbot spawn rbot5m 90 -60 4
+> summon mca:female_villager 90.5 -60 13.5 {NoAI:1b,PersistenceRequired:1b,Tags:["rft5m"]}
+sleep 1
+> zrft marry rft5m rbot5m MARRIED_TO_PLAYER
+> cdevtest sleep @e[tag=rft5m,limit=1] 90 -60 11
+> tp rbot5m 91.5 -60 11.5
+sleep 1
+> pbot use rbot5m 90 -60 11
+sleep 2
+> zrft state rbot5m
+> zrft state rft5m
+> setblock 96 -60 10 minecraft:yellow_bed[part=foot,facing=south]
+> setblock 96 -60 11 minecraft:yellow_bed[part=head,facing=south]
+> pbot spawn rbot5g 96 -60 4
+> summon mca:male_villager 96.5 -60 13.5 {NoAI:1b,PersistenceRequired:1b,Tags:["rft5g"]}
+sleep 1
+> zrft marry rft5g rbot5g ENGAGED
+> cdevtest sleep @e[tag=rft5g,limit=1] 96 -60 11
+> tp rbot5g 97.5 -60 11.5
+sleep 1
+> pbot use rbot5g 96 -60 11
+sleep 2
+> zrft state rbot5g
+> zrft state rft5g
+count \[zrft\] marry .* partner_ok=true == 2
+expect \[zrft\] state \d+ type=\S*player sleeping=true bed=90,-60,11
+expect \[zrft\] state \d+ type=\S*player sleeping=true bed=96,-60,11
+expect \[zrft\] state \d+ type=\S*female_villager sleeping=true bed=90,-60,11
+expect \[zrft\] state \d+ type=\S*male_villager sleeping=true bed=96,-60,11
+reject (\[zrft\] (error|unknown verb)|Unknown or incomplete command|Incorrect argument for command|No entity was found|Exception in server tick loop)
+look RFT-05: bot and villager of each bed on different slots
+> zrft wake rbot5m
+> zrft wake rbot5g
+
+## SQ-RFT-06 | a married villager couple shares one of their two beds a night, about 20 % of nights apart
+@group A
+@needs SQ-RFT-02
+@commands two AI MCA villagers married, own beds 6 apart in a pen (zrft sethome); 30 nights: time to night, tickwarp 1600, `zrft couple`, time to morning, tickwarp 200; `zrft couplesum`
+@pass RFT-06: every night both asleep, where they sleep matches CouplePlan (mismatch 0); LOOK: apart nights near 20 % (exp_apart count is the plan's own)
+@fails sleep/SleepPlanner (home), util/CouplePlan, mcamixin/McaWalkTowardsMixin, ValidateNearbyPoiMixin
+@from RFT-06
+> fill 14 -60 34 34 -60 34 minecraft:oak_fence
+> fill 14 -60 48 34 -60 48 minecraft:oak_fence
+> fill 14 -60 34 14 -60 48 minecraft:oak_fence
+> fill 34 -60 34 34 -60 48 minecraft:oak_fence
+> setblock 20 -60 40 minecraft:white_bed[part=foot,facing=south]
+> setblock 20 -60 41 minecraft:white_bed[part=head,facing=south]
+> setblock 26 -60 40 minecraft:white_bed[part=foot,facing=south]
+> setblock 26 -60 41 minecraft:white_bed[part=head,facing=south]
+> summon mca:female_villager 22.5 -60 44.5 {PersistenceRequired:1b,Tags:["rft6a"]}
+> summon mca:male_villager 24.5 -60 44.5 {PersistenceRequired:1b,Tags:["rft6b"]}
+sleep 2
+> zrft marry rft6a rft6b MARRIED_TO_VILLAGER
+> zrft sethome rft6a 20 -60 41
+> zrft sethome rft6b 26 -60 41
+> time set 1000
+> cdevtest tickwarp 200
+waitlog verb=tickwarp end=done ticks=200 120
+repeat 30
+> time add 12500
+> cdevtest tickwarp 1600
+waitlog verb=tickwarp end=done ticks=1600 300
+> zrft couple rft6a rft6b
+> time add 11500
+> cdevtest tickwarp 200
+waitlog verb=tickwarp end=done ticks=200 120
+end
+> zrft couplesum
+> zrft state rft6a
+> zrft state rft6b
+expect \[zrft\] couplesum .*"nights":30
+expect \[zrft\] couplesum .*"mismatch":0
+reject (\[zrft\] (error|unknown verb)|Unknown or incomplete command|Incorrect argument for command|No entity was found|Exception in server tick loop)
+look RFT-06: couplesum both = nights (both asleep every night), apart / both near 0.2, apart == expApart
+
+## SQ-RFT-07 | a player's spouse sleeps in the player's bed within 48 blocks of the spawn bed, else in the spawn bed
+@group A
+@needs SQ-RFT-02
+@commands AI villager s MARRIED_TO_PLAYER with rbot7, own bed 10 from rbot7's spawn bed; night 1: rbot7 asleep 30 blocks from the spawn bed; night 2: 60 blocks; `zrft home`, tickwarp 1600, `zrft state`
+@pass RFT-07: night 1 tonight=rbot7's bed and s asleep in it; night 2 tonight=the spawn bed and s asleep there (PFR-16)
+@fails sleep/SleepPlanner (player partner branch), util/CouplePlan.playerSpouseBed
+@from RFT-07
+> fill 54 -60 36 136 -60 36 minecraft:oak_fence
+> fill 54 -60 46 136 -60 46 minecraft:oak_fence
+> fill 54 -60 36 54 -60 46 minecraft:oak_fence
+> fill 136 -60 36 136 -60 46 minecraft:oak_fence
+> setblock 60 -60 40 minecraft:orange_bed[part=foot,facing=south]
+> setblock 60 -60 41 minecraft:orange_bed[part=head,facing=south]
+> setblock 70 -60 40 minecraft:orange_bed[part=foot,facing=south]
+> setblock 70 -60 41 minecraft:orange_bed[part=head,facing=south]
+> setblock 100 -60 40 minecraft:orange_bed[part=foot,facing=south]
+> setblock 100 -60 41 minecraft:orange_bed[part=head,facing=south]
+> setblock 130 -60 40 minecraft:orange_bed[part=foot,facing=south]
+> setblock 130 -60 41 minecraft:orange_bed[part=head,facing=south]
+> summon mca:female_villager 62.5 -60 43.5 {PersistenceRequired:1b,Tags:["rft7s"]}
+> pbot spawn rbot7 72 -60 43
+sleep 2
+> zrft marry rft7s rbot7 MARRIED_TO_PLAYER
+> zrft sethome rft7s 60 -60 41
+> spawnpoint rbot7 70 -60 41
+> time set 13500
+> tp rbot7 101.5 -60 41.5
+sleep 1
+> pbot use rbot7 100 -60 41
+sleep 2
+> spawnpoint rbot7 70 -60 41
+> zrft state rbot7
+> zrft home rft7s
+> cdevtest tickwarp 1600
+waitlog verb=tickwarp end=done ticks=1600 300
+> zrft state rft7s
+> zrft wake rbot7
+> zrft wake rft7s
+> time set 25000
+> cdevtest tickwarp 400
+waitlog verb=tickwarp end=done ticks=400 120
+> zrft state rft7s
+> time set 37500
+> tp rbot7 131.5 -60 41.5
+sleep 1
+> pbot use rbot7 130 -60 41
+sleep 2
+> spawnpoint rbot7 70 -60 41
+> zrft state rbot7
+> zrft home rft7s
+> cdevtest tickwarp 1600
+waitlog verb=tickwarp end=done ticks=1600 300
+> zrft state rft7s
+expect \[zrft\] state \d+ type=\S*player sleeping=true bed=100,-60,41
+expect \[zrft\] state \d+ type=\S*player sleeping=true bed=130,-60,41
+expect \[zrft\] home \d+ own=60,-60,41 tonight=100,-60,41
+expect \[zrft\] home \d+ own=60,-60,41 tonight=70,-60,41
+expect \[zrft\] state \d+ type=\S*female_villager sleeping=true bed=100,-60,41
+expect \[zrft\] state \d+ type=\S*female_villager sleeping=true bed=70,-60,41
+reject (\[zrft\] (error|unknown verb)|Unknown or incomplete command|Incorrect argument for command|No entity was found|Exception in server tick loop)
+

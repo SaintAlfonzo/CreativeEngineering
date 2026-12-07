@@ -71,6 +71,28 @@ creativeCalendar, creativeCommon; not used.
   command line and never returned (gotcha), so the run sat idle from about 02:20 to 09:52.
 - 2026-12-07 09:57: Room for Two fork installed (`installToMods -PskipChecks`: the only check FAIL was tab_indent on
   another session's untracked tools/scratch_query/csw01_cmp.py); STRS-10 rerun started as perf suite run pr2.
+- 2026-12-07 10:45: SQ-RFT first run (rft_res): boot clean 10.1 s; SQ-RFT-01 LOOK, -02 to -07 FAIL on probe names
+  only (`[zrft] error TypeError`: Entity.getUUID unreachable on MCA villagers, whose EntityRelationship declares its
+  own getUUID; KubeJS `getType()` is the id string, no `toShortString`; `level.dimension` is KubeJS's property).
+  Environment fault, no verdict. Runner agent rewrote `rft_probe.js` (UUID from MCA's FamilyTree node id, Direction
+  steps by hand, `getSlot(LivingEntity)` by signature, `Level.OVERWORLD`, bot moved by `tp`, maps written by hand
+  since JSON.stringify prints 30.0, `zrft selftest`), gen_rft.py adds `zrft selftest rft2_0` and `@@reviewed
+  2026-12-07`; lint clean. Second run to perf/runs/r1206pr/rft_res2.
+- 2026-12-07 10:46 to 11:07 (runner agent): rft_res2. Boot 1 (10:46, Done 10.4 s): selftest shows every route
+  resolving; the pick aim (bed top + 0.1) sat under the box, in the mattress, and a changed probe is not recopied by
+  qrun (copied by hand, `/reload`); players' Brain has no HOME (state errored on bots). Probe fixed (aim at the drawn
+  body, bed + 0.6875 + 0.25; bot `tp` with decimals, since `tp 9` centers to 9.5; no HOME read on players); earlier
+  tries kept in `rft_res2/try2/`. Boot 2 (10:56, fresh prep, Done 11.5 s): full batch, PASS 3, FAIL 3, LOOK 3.
+  BF-FIX SQ-RFT-07: lying down sets the bot's spawn to that bed (vanilla startSleepInBed; `data get entity rbot7
+  SpawnX` = 130 after night 2) and the spouse slept on from night 1, so night 2 read its sleeping bed -> gen_rft.py
+  sets `spawnpoint rbot7 70` after each lie-down and wakes the spouse with a 400-tick day; rerun PASS (night 1
+  tonight=100, night 2 tonight=70, spouse asleep in each). Product FAIL SQ-RFT-02, -03: a click wakes no MCA
+  villager (VillagerEntityMCA.mobInteract never calls Villager.mobInteract, where the fork's wake hook sits): new row
+  `room-for-two-fork #6`. Server stopped 11:07, log in `rft_res2/server.log`; game_jvms.sh empty.
+
+- 2026-12-07 11:40: perf session r1206pr stopped and reported: perf/sessions/r1206pr/summary.md.
+
+- 2026-12-07 11:17: room-for-two-fork #6 fix (MCA villager interact hook) installed 11:09; rerun SQ-RFT-01 to -03 on a fresh server (rft_res3): all PASS, woke 9/9 and 6/6.
 
 ### 1.2 Verdicts
 
@@ -82,3 +104,12 @@ creativeCalendar, creativeCommon; not used.
 | STRS-31 | PASS (cap) | Creative Delight and Creative Brewing blocks with Creative Flesh crowds, x32 = cap (256 mobs): mean 13.28 ms, single spikes to 120 ms, no minute over 50 ms |
 | STRS-32 | PASS (cap), at the limit | floating items with Create fans, x16 = cap (2048 items): mean 49.22 ms, 438 ticks over 50 ms; x8 mean 23.27 ms. The cap sits at the fault line: item entities scale linearly (about 24 ms per 1000 floating items); round 2 `#36` finds the real limit |
 | STRS-10 | PASS (rerun with the Room for Two fork) | perf suite pr2: x16 (1616 entities) mean 31.89 ms (r1206ps 58.3 ms, FAULT); Room for Two's getExpandedSleepingBox (34.95 ms, 54.7 %) gone from the profile; fault now at x32 (3391 entities, mean 68.83 ms: Mob AI, sheep, item entities, Immersive Portals' collision redirect 9.67 ms at x16); evidence perf/runs/r1206pr/evidence/strs10_x16_fork.md |
+| SQ-RFT-01 | PASS | rft_res2: only roomForTwo-0.2.0-ce-19.2-01.jar in mods/, roomfortwo-forge count 0; `Initialising RoomForTwo`, no fork mixin error; Done 11.5 s |
+| SQ-RFT-02 | FAIL (product) | pick ray hits all 9 first sleepers on their drawn side (slots -2:5, 0:3, 1:1, so face-up and both sides), click returns PASS, woke 0 of 9: MCA's mobInteract skips the fork's wake hook (`room-for-two-fork #6`) |
+| SQ-RFT-03 | FAIL (product) | married pairs: each bed holds slots 0 and 1, hit 6 of 6, woke 0 of 6 (same cause, `#6`) |
+| SQ-RFT-04 | PASS | rbot4 on an unrelated villager's bed: villager sleeping=false bed=none after the click, rbot4 sleeping=false |
+| SQ-RFT-05 | PASS | rbot5m (married) and rbot5g (engaged) asleep in their villager's bed on slot 0, villager on slot 1, both still asleep |
+| SQ-RFT-06 | PASS | 30 nights: both asleep 30, CouplePlan match 30, mismatch 0, apart 8 (27 %, plan's own expApart 8; n=30 at p 0.2: mean 6, sd 2.2) |
+| SQ-RFT-07 | PASS (after BF-FIX) | night 1: rbot7 at 100 (30 from the spawn bed 70), spouse tonight=100 and asleep there; night 2: rbot7 at 130 (60 away), tonight=70 and asleep there (PFR-16) |
+| SQ-RFT-02 | PASS (rerun after `room-for-two-fork #6`) | rft_res3: pickall n=9 hit=9 woke=9 |
+| SQ-RFT-03 | PASS (rerun after `room-for-two-fork #6`) | rft_res3: pickall n=6 hit=6 woke=6 |

@@ -36,11 +36,11 @@ Round 1 (isolation, combinations, worldgen):
 
 | Step | Rows | Who | Built | Run state | Blocker |
 |---|---|---|---|---|---|
-| 1 | `performance-and-server #30` | agent | ramp plan built (perf suite plan `stress`) | run 2026-12-06: 14 PASS, 1 FAIL (third-party), 1 INCONCLUSIVE | STRS-10 rerun after step 4; STRS-13 shrapnel probe |
-| 2 | `performance-and-server #31` | agent | no | not run | none (PFR-13); design in [perf_stress.md](perf_stress.md) 4 |
-| 3 | `performance-and-server #32`, `#33` | agent | batch r1206ps/wg.qb; config changed (PFR-9) | run 2026-12-06: 2 PASS, 2 FAIL | rerun STRS-01, -04 with Distant Horizons in |
-| 4 | `room-for-two-fork #1`, `#2`, then `performance-and-server #35` | agent | no | not run | none; `#35` closes on the STRS-10 rerun |
-| 5 | `room-for-two-fork #3`, `#4`, `#5` | agent | no | not run | none (PFR-15, PFR-16) |
+| 1 | `performance-and-server #30` | agent | ramp plan built (perf suite plan `stress`) | run 2026-12-06: 14 PASS, 1 FAIL (third-party), 1 INCONCLUSIVE; STRS-10 rerun PASS 2026-12-07 (r1206pr) | STRS-13 shrapnel probe |
+| 2 | `performance-and-server #31` | agent | scenes in perf suite plan `stress` | run 2026-12-07 (r1206pr): STRS-30 to -32 PASS at cap; STRS-32 at the fault line | none |
+| 3 | `performance-and-server #32`, `#33` | agent | batch r1206pr/wg.qb; config changed (PFR-9) | rerun 2026-12-07 (r1206pr): STRS-01, -04 FAIL (heap, about 20 KB per chunk, Distant Horizons server LOD building) | D9 |
+| 4 | `room-for-two-fork #1`, `#2`, `#6`, then `performance-and-server #35` | agent | yes, installed 2026-12-07 | SQ-RFT-01 to -03 PASS; STRS-10 PASS, `#35` closed | D5 |
+| 5 | `room-for-two-fork #3`, `#4`, `#5` | agent | yes, installed 2026-12-07 | SQ-RFT-04 to -07 PASS; RFT-08 (#3 client look) in user_checks.md | D6, D7, D8, D10 |
 
 Round 2 (PFR-14), after round 1 steps 1 to 4:
 
@@ -63,3 +63,4 @@ Round 2 (PFR-14), after round 1 steps 1 to 4:
 - 2026-12-06: rulings PFR-9 to PFR-14 (chat and AskUserQuestion): Distant Horizons server generation off, Room for Two
   fork with sleep positions and MCA couples (family `room-for-two-fork`), combinations designed, round 2 added; D3 open.
 - 2026-12-06: D3 ruled (PFR-15), spouse radius (PFR-16), round 1 only this session (PFR-17); D4 soak length opened, pinned for a later session.
+- 2026-12-07: round 1 run r1206pr ([scratch_run_2026-12-06d.md](testing/scratch_run_2026-12-06d.md) 1): Room for Two fork built and installed (`room-for-two-fork #1` to `#6`), STRS-10 fixed, combinations pass, Distant Horizons heap still grows (D9); decisions D5 to D10 open. Round 1 done except the owner's decisions and RFT-08; no changelog bullet until the plan finishes.

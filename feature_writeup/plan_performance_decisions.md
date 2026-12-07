@@ -66,3 +66,13 @@ building (real-time updates, sync on load), not its world generation
 - c. Keep as is; heap growth accepted
 
 Answer:
+
+## D10 "Spawn bed" for a player's spouse (PFR-16, `room-for-two-fork #5`)
+
+r1206pr SQ-RFT-07: lying down in a bed sets the player's spawn there, so while the player sleeps the "farther than 48
+blocks, use the spawn bed" case cannot happen in normal play; it applies only while the player is awake.
+
+- a. Keep PFR-16 as built (the spawn bed is wherever the spawn is now) (rec)
+- b. The spouse remembers the bed the spawn was in before the player lay down elsewhere
+
+Answer:
