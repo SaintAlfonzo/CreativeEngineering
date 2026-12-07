@@ -1,12 +1,13 @@
 # Scratch runner claim
 
 One session runs scratch servers or clients at a time (skill `scratch-test`, part B1). Claim this file before
-Updated: 2026-12-07 11:25
+Updated: 2026-12-07 12:03
 State: idle
 Runner: -
 ETA: -
 Phase: -
-Run: r1206pr finished 2026-12-07 11:25: plan_performance round 1, STRS-01, -04 FAIL (Distant Horizons heap, D9), STRS-10, -30 to -32 PASS, SQ-RFT-01 to -07 PASS (after room-for-two-fork #6); [scratch_run_2026-12-06d.md](scratch_run_2026-12-06d.md) 1
+Run: r1207dh canceled by owner before running (2026-12-07 12:03): STRS-01/-04 rerun after PFR-20, no boot
+Previous: r1206pr finished 2026-12-07 11:25: plan_performance round 1, STRS-01, -04 FAIL (Distant Horizons heap, D9), STRS-10, -30 to -32 PASS, SQ-RFT-01 to -07 PASS (after room-for-two-fork #6); [scratch_run_2026-12-06d.md](scratch_run_2026-12-06d.md) 1
 Previous: r1206pr running: STRS-01/-04 rerun with Distant Horizons, STRS-30 to -32 combos, STRS-10 rerun; [scratch_run_2026-12-06d.md](scratch_run_2026-12-06d.md)
 Previous: r1206cs finished 2026-12-06 22:06: plan_cold_sweat rows, 137 ids PASS 66, FAIL 24, LOOK 25, BATCH-FAULT 14, HARNESS 5, OWNER 2, CRASH 1; [scratch_run_2026-12-06c.md](scratch_run_2026-12-06c.md) 8
 Previous: r1206ps finished 2026-12-06 14:45: worldgen STRS-01 to -04 (2 PASS, 2 FAIL: Distant Horizons heap, #33) and per-mod ramps STRS-10 to -25 (14 PASS, 1 FAIL third-party #35, 1 INCONCLUSIVE); [scratch_run_2026-12-06b.md](scratch_run_2026-12-06b.md) 8

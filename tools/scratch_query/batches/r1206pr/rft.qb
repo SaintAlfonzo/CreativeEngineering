@@ -15,11 +15,11 @@ pace 1
 ## SQ-RFT-01 | fork jar replaces Room for Two; boots without mixin errors
 @group A
 @commands boot; `shell` jar listing
-@pass RFT-01: the fork jar is in mods/, the upstream roomfortwo-forge jar is not; no mixin error naming roomfortwo or its classes; RoomForTwo initialised
+@pass RFT-01: the fork jar is in mods/, the upstream roomfortwo-forge jar is not; no mixin error naming roomfortwo or its classes; RoomForTwo initialized (log line spelled as upstream)
 @fails development/roomForTwo mixins (VillagerMixin makeBoundingBox, McaWalkTowardsMixin @Pseudo, BedBlockMixin redirects)
 @from RFT-01
 shell ls mods | grep -i -E "roomfortwo" ; ls mods | grep -c -E "^roomfortwo-forge" || true
-bootexpect Initialising RoomForTwo
+bootexpect Initiali[sz]ing RoomForTwo
 bootreject (?i)(mixin.*(roomfortwo|sircow)|(roomfortwo|sircow).*(mixin|InvalidInjection|InjectionError|ClassNotFound|NoSuchMethod|NoClassDefFound))
 bootreject (?i)MCA family tree not readable
 look RFT-01: shell lists only roomForTwo-0.2.0-ce-19.2-01.jar and count 0 for roomfortwo-forge
@@ -296,4 +296,48 @@ expect \[zrft\] home \d+ own=60,-60,41 tonight=70,-60,41
 expect \[zrft\] state \d+ type=\S*female_villager sleeping=true bed=100,-60,41
 expect \[zrft\] state \d+ type=\S*female_villager sleeping=true bed=70,-60,41
 reject (\[zrft\] (error|unknown verb)|Unknown or incomplete command|Incorrect argument for command|No entity was found|Exception in server tick loop)
+
+## SQ-RFT-09 | a bed holds two: a third bot is turned away and a villager forced in as a third gets up
+@group A
+@needs SQ-RFT-02
+@commands night; bots rbot9a and rbot9b lie down in one bed (pbot use), rbot9c uses it next; then a NoAI MCA villager is forced asleep in it (cdevtest sleep); `zrft state`
+@pass RFT-09: rbot9a and rbot9b sleeping=true in the bed, rbot9c sleeping=false; the villager sleeping=false (refused); LOOK: rbot9c got the bed-occupied message, nobody was kicked
+@fails util/BedSlots (CAPACITY), sleep/SleepPlanner.blocksPlayer, mixin/BedBlockMixin (kick skipped when full), mixin/LivingEntityMixin (third refused)
+@from RFT-09
+> setblock 120 -60 10 minecraft:purple_bed[part=foot,facing=south]
+> setblock 120 -60 11 minecraft:purple_bed[part=head,facing=south]
+> time set 18000
+> pbot spawn rbot9a 120 -60 4
+sleep 1
+> tp rbot9a 121.5 -60 11.5
+sleep 1
+> pbot use rbot9a 120 -60 11
+sleep 2
+> pbot spawn rbot9b 120 -60 4
+sleep 1
+> tp rbot9b 119.5 -60 11.5
+sleep 1
+> pbot use rbot9b 120 -60 11
+sleep 2
+> pbot spawn rbot9c 120 -60 4
+sleep 1
+> tp rbot9c 121.5 -60 11.5
+sleep 1
+> pbot use rbot9c 120 -60 11
+sleep 2
+> summon mca:female_villager 120.5 -60 14.5 {NoAI:1b,PersistenceRequired:1b,Tags:["rft9v"]}
+sleep 1
+> cdevtest sleep @e[tag=rft9v,limit=1] 120 -60 11
+sleep 2
+> zrft state rbot9a
+> zrft state rbot9b
+> zrft state rbot9c
+> zrft state rft9v
+count \[zrft\] state \d+ type=\S*player sleeping=true bed=120,-60,11 == 2
+expect \[zrft\] state \d+ type=\S*player sleeping=false
+expect \[zrft\] state \d+ type=\S*female_villager sleeping=false
+reject (\[zrft\] (error|unknown verb)|Unknown or incomplete command|Incorrect argument for command|No entity was found|Exception in server tick loop)
+look RFT-09: rbot9c's chat or action bar shows the bed-occupied message; rbot9a and rbot9b still asleep after the villager's try
+> zrft wake rbot9a
+> zrft wake rbot9b
 

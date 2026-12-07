@@ -3,7 +3,7 @@
 // the release jar with Vineflower and Mojang names. Fork changes: getSlot(LivingEntity), the sleeper's bed slot on
 // either side, for the sleeping hitbox (room-for-two-fork #2); the slot rules moved to BedSlots (first sleeper right,
 // left or face-up at random, #3); a player's click point on the bed picks the side (#3); the bed's sleepers are listed
-// for the sharing rules (#4) and keep the bed occupied when one of them gets up.
+// for the sharing rules (#4) and keep the bed occupied when one of them gets up; a bed holds two (#7).
 package sircow.roomfortwo.util;
 
 import java.util.List;
@@ -96,20 +96,22 @@ public final class BedOccupancyTracker {
 			|| facing == Direction.EAST && z < middleZ;
 	}
 
-	public static void updateBedOccupancy(ServerLevel level, BlockPos bedPos, int leavingEntityId, int enteringEntityId, Vec3 enteringPos) {
+	// False when the entering sleeper was refused: the bed already holds two (PFR-19, row #7).
+	public static boolean updateBedOccupancy(ServerLevel level, BlockPos bedPos, int leavingEntityId, int enteringEntityId, Vec3 enteringPos) {
 		if (bedPos == null) {
-			return;
+			return true;
 		}
 		List<LivingEntity> sleepers = sleepersIn(level, bedPos, leavingEntityId);
 		Set<Integer> present = sleepers.stream().<Integer>map(Entity::getId).collect(Collectors.toSet());
 		BedSlots slots = serverBeds.computeIfAbsent(bedPos, k -> new BedSlots());
 		slots.retain(present::contains);
+		boolean entered = true;
 		if (enteringPos != null) {
-			slots.enter(enteringEntityId, isLeftSide(level.getBlockState(bedPos), bedPos, enteringPos), level.random.nextInt(3));
+			entered = slots.enter(enteringEntityId, isLeftSide(level.getBlockState(bedPos), bedPos, enteringPos), level.random.nextInt(3));
 		}
 		if (slots.isEmpty()) {
 			serverBeds.remove(bedPos);
-			return;
+			return entered;
 		}
 		Services.NETWORK.broadcastBedOccupancy(level, bedPos, slots.slots());
 		// a face-up sleeper may have rolled to a side: villagers rebuild their hitbox (VillagerMixin.makeBoundingBox)
@@ -118,6 +120,12 @@ public final class BedOccupancyTracker {
 				sleeper.setPos(sleeper.getX(), sleeper.getY(), sleeper.getZ());
 			}
 		}
+		return entered;
+	}
+
+	// The bed already holds two sleepers (PFR-19), not counting exceptId.
+	public static boolean isFull(Level level, BlockPos bedPos, int exceptId) {
+		return sleepersIn(level, bedPos, exceptId).size() >= BedSlots.CAPACITY;
 	}
 
 	// Vanilla clears OCCUPIED when any sleeper gets up; a bed someone still sleeps in stays occupied.
