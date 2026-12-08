@@ -1,11 +1,11 @@
 # Scratch runner claim
 
 One session runs scratch servers or clients at a time (skill `scratch-test`, part B1). Claim this file before
-Updated: 2026-12-07 12:58
+Updated: 2026-12-07 20:52
 State: running
 Runner: plan_performance round 2 session (creativeengineering2-c8)
-ETA: 2026-12-08 05:00
-Phase: preflight; then perf suite r2a (#36), r2b (#39), r2m (#37), r2k soak (#38)
+ETA: 2026-12-08 03:40
+Phase: r2k soak (#38), 6.5 h; then write-back
 Run: r2 plan_performance round 2, scratch_run_2026-12-07.md 1
 Previous: r1207rft finished 2026-12-07 13:05: SQ-RFT-09 FAIL (room-for-two-fork #8), SQ-RFT-01 LOOK; scratch_run_2026-12-06d.md 1; next runner: round 2 session creativeengineering2-c8
 Previous: r1207dh canceled by owner before running (2026-12-07 12:03): STRS-01/-04 rerun after PFR-20, no boot

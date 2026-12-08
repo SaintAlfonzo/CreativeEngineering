@@ -276,7 +276,9 @@ def mixer_layout(ctx, x, z):
 
 def create_mixers(ctx, x, z):
 	"""Rows of 32 mechanical mixers (meshed small cogs) over basins of andesite and iron nuggets (256 andesite alloy
-	each), a cogwheel on a creative motor (16 RPM) at each row's west end: unit 32 mixers."""
+	each), a cogwheel on a creative motor (32 RPM) at each row's west end: unit 32 mixers. The mixer needs Create's
+	medium speed (MechanicalMixerBlock min level MEDIUM, server config mediumSpeed 30): at the motor's default 16 RPM it
+	turns but never starts a recipe (Running:0b), so the motor is set to 32 (ScrollValue)."""
 	rows, half = mixer_layout(ctx, x, z)
 	y = FLAT_Y
 	cmds = []
@@ -284,7 +286,7 @@ def create_mixers(ctx, x, z):
 		cmds += [f"fill {x0} {y} {zr} {x0 + MIX_ROW - 1} {y} {zr} {BASIN}",
 				 f"fill {x0} {y + 2} {zr} {x0 + MIX_ROW - 1} {y + 2} {zr} create:mechanical_mixer",
 				 f"setblock {x0 - 1} {y + 2} {zr} create:cogwheel[axis=y]",
-				 f"setblock {x0 - 1} {y + 1} {zr} create:creative_motor[facing=up]"]
+				 f"setblock {x0 - 1} {y + 1} {zr} create:creative_motor[facing=up]{{ScrollValue:32}}"]
 	return half, cmds
 
 
@@ -295,8 +297,8 @@ def create_mixers_probe(ctx):
 	out = []
 	for x0, zr in ends(rows):
 		xl = x0 + MIX_ROW - 1  # the far end of the cog chain
-		out += [f"cdevtest be {xl} {y + 2} {zr}",  # mixer: Speed, Running
-				f"cdevtest inv {xl} {y} {zr}"]     # basin: andesite down, create:andesite_alloy up
+		out += [f"cdevtest be {xl} {y + 2} {zr}",  # mixer: Speed 32.0f, Running 1b mid-batch
+				f"cdevtest inv {xl} {y} {zr}"]     # basin: andesite, nuggets below 64; andesite_alloy in slot 9+
 	return out
 
 

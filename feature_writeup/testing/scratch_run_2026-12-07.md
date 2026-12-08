@@ -37,5 +37,47 @@ server generation off, PFR-9, PFR-20).
   furnace `data merge`, creative energy enough for the arc furnace, mixer meshing, Shocked on the cows. Order: after
   r2a, a rehearsal `r2b0` (each at x1, probes read), fixes, then the ramps `r2b`. Probe replies kept to 1500 chars.
   Open (agent): STRS-43 has no pylons.
+- 2026-12-07 13:10: paused for the round 1 session (PFR-8, SQ-RFT-09 check with a debug jar): STRS-11@32 done,
+  STRS-11@64 had just started and is discarded; runner stopped by SIGTERM (state saved), server down. Resume:
+  `perf_suite.py resume r2a`.
+- 2026-12-07 13:14: "go" from the round 1 session (mods/ now has its Room for Two debug build, silent without its
+  flag; the r2a srv keeps its hard-linked jars from 12:57). `perf_suite.py resume r2a`, boot pid 1647599.
+- 2026-12-07 18:37: r2a done, 14 ramps, no server death. Faults (MSPT mean over 50 ms): STRS-11 x128 (65.2 ms, last
+  good x64 33.2), STRS-12 x32 (57.2, x16 30.6), STRS-19 x128 (74.7, x64 37.6), STRS-23 x64 (90.2, x32 47.0); the
+  other ten reached 4x their round 1 cap. Live heap after GC flat within every step; the step-start reading drifts
+  2.40 -> 2.64 GB over the 40 steps (earlier sites unloaded, not a PFR-3 fault; the soak checks drift properly).
+  STRS-21 x64 8.1 ms against round 1's 19.9 ms at the same size (round 1 likely contended). Started r2b0: STRS-40
+  to -44 at x1 (rehearsal), boot pid 1871818.
+- 2026-12-07 18:53: r2b0 done; probes: STRS-40 crushers formed (crusher_dummy), 32000 FE, output chests 293 and 287
+  gravel; STRS-41 arc furnaces formed, 64000 FE, 324 and 322 iron ingots out; STRS-42 far heater 31992 of 32000 FE
+  through the wires, far furnace lit; STRS-43 cows Shocked (duration refreshed 35 to 39 ticks), held in place,
+  sources 256 FE; STRS-44 mixers turning (16 RPM, network 34) but `Running:0b` and basins untouched.
+  BF-FIX STRS-44: a basin set with NBT never marks its contents changed, so no recipe lookup -> one andesite item
+  dropped into each basin after setup (stress2_scenes.py create_mixers); rerun r2b1 STRS-44@1.
+- 2026-12-07 18:58: r2b1 STRS-44@1: still `Running:0b`, basin untouched, the dropped item not taken. Second fault
+  after one fix: BATCH-FAULT (run default 11); a helper agent reads Create's mixer start condition offline. Started
+  r2b: ramps STRS-40 to -43 (runner pid 1895976).
+- 2026-12-07 19:10: STRS-44 cause (helper, from the Create jar's bytecode): the mixer's minimum speed level is MEDIUM
+  (`mediumSpeed = 30` RPM) and `BasinOperatingBlockEntity.updateBasin` returns before any recipe lookup below it;
+  the motor gave 16 RPM. Basin NBT key, layout and recipe were fine (the dropped andesite was refused because basin
+  slots hold one item type each). Fix: creative motor at 32 RPM (`ScrollValue:32`), item drop removed. Runs as r2b2
+  after r2b. Round 1's STRS-20 presses also run at 16 RPM (empty presses, idle kinetics; not rechecked).
+- 2026-12-07 20:14: r2b done, no server death, every ramp at its cap: STRS-40 crushers x32 (128) 5.2 ms, STRS-41 arc
+  furnaces x32 (64) 8.4 ms, STRS-42 wire networks x16 (256 heaters, 544 wires) 9.7 ms, STRS-43 electrified rows x16
+  (128 rows) 9.0 ms; live heap flat in every step. Probes at the cap step still show formed, powered, producing
+  (gravel, iron ingots), the far furnace lit, cows Shocked. Started r2b2: STRS-44 ramp with the 32 RPM fix.
+- 2026-12-07 20:29: r2b2 done: STRS-44 mixers working (`Running:1b`, 32 RPM, 45 to 50 andesite alloy per basin per
+  step), cap x16 (512 mixers) 4.1 ms, heap flat. BF-FIX STRS-44 rerun PASS. Started r2m (#37, group M).
+- 2026-12-07 20:40: r2m done in 10 min: both ramps faulted on their first step. STRS-35@4 (4 bots, 10 blocks/s into
+  new land) 80.8 ms mean, max tick 6017 ms, live heap 3320 -> 3740 MB; STRS-36@1 (1 bot at 30 blocks/s) 55.6 ms,
+  max 3248 ms. r2m1 (STRS-35 ramp now starts at x1): x1 20.8 ms (max 3086 ms), x2 19.4 ms (max 1713 ms): last good
+  x2, fault x4.
+- 2026-12-07 20:50: JFR of STRS-35@4 (`perf/reports/r2m_strs35x4.md`): 60 % of the tick is "chunk waits" inside
+  Immersive Portals' `Entity#redirectHandleCollisions` (the server thread blocks on chunk generation when a moving
+  player collides into unloaded chunks; 31 ticks over 1 s, 62 s in all, 61.7 s of it chunk waits); the slowest tick
+  (6.0 s) is Cloud Storage's `SkyMobSpawner#generateFarAwayPos` waiting for a chunk. Both third-party. Host RAM was
+  14.1 of 14.5 GB used and swap 6 GB in that window (machine pressure, not flagged CONTENDED). Bots are perfBot
+  server players: their moves use the same server collision path as a real player's.
+- 2026-12-07 20:52: started r2k (#38 soak, group K), runner pid 2000974, ETA about 03:40.
 
 ### 1.2 Verdicts

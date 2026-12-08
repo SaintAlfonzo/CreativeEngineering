@@ -50,10 +50,10 @@ Round 2 (PFR-14), after round 1 steps 1 to 4:
 
 | Step | Rows | Who | Built | Run state | Blocker |
 |---|---|---|---|---|---|
-| 6 | `performance-and-server #36` | agent | perf suite plan `stress2` group R2 | running 2026-12-07 (r2a) | none |
-| 7 | `performance-and-server #37` | agent | plan `stress2` group M | not run | none |
-| 8 | `performance-and-server #39` | agent | plan `stress2` STRS-40 to -44 (command routes unproven) | not run | none |
-| 9 | `performance-and-server #38` | agent | plan `stress2` group K | not run | steps 6 to 8 (the soak mixes their scenes) |
+| 6 | `performance-and-server #36` | agent | perf suite plan `stress2` group R2 | run 2026-12-07 (r2a): 4 ramps fault before 4x (STRS-11, -12, -19, -23), 10 reach 4x | none |
+| 7 | `performance-and-server #37` | agent | plan `stress2` group M | run 2026-12-07 (r2m, r2m1): STRS-35 fault at 4 bots, STRS-36 at 1; chunk waits, `performance-and-server #40` | #40 |
+| 8 | `performance-and-server #39` | agent | plan `stress2` STRS-40 to -44 | run 2026-12-07 (r2b, r2b2): all five at cap, probes show them working | none |
+| 9 | `performance-and-server #38` | agent | plan `stress2` group K | running 2026-12-07 (r2k) | steps 6 to 8 (the soak mixes their scenes) |
 
 ## Running changes
 

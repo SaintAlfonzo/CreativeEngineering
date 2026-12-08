@@ -146,7 +146,7 @@ M = dict(
 	init=lambda ctx: gamerules_fixed(6000) + ["gamerule doMobSpawning true"],
 	scenarios=[
 		moving("STRS-35", "bots flying apart at horse speed, 10 blocks/s, into new land (unit 1 bot)", 0.5,
-			   ramp(4, 64)),
+			   ramp(1, 64)),  # r2m: x4 faulted on its first step; r2m1 runs x1 and x2
 		moving("STRS-36", "bots flying apart at elytra speed, 30 blocks/s, into new land (unit 1 bot)", 1.5,
 			   ramp(1, 16)),
 	],
