@@ -79,5 +79,37 @@ server generation off, PFR-9, PFR-20).
   14.1 of 14.5 GB used and swap 6 GB in that window (machine pressure, not flagged CONTENDED). Bots are perfBot
   server players: their moves use the same server collision path as a real player's.
 - 2026-12-07 20:52: started r2k (#38 soak, group K), runner pid 2000974, ETA about 03:40.
+- 2026-12-08 00:20: owner: "extend the soak by 4 hours" (PFR-22). The 4 h go after the restart (restart stays at 5 h
+  per PFR-21): STRS-53.0 to 53.9, ten 30 min windows (was 53.0, 53.1). The runner loaded its plan at start, so at the
+  start of STRS-51.7 it is SIGKILLed (the server JVM, its own session, keeps running) and `perf_suite.py resume r2k`
+  adopts the live server (no extra restart; STRS-51.7 reruns as attempt 2, a few seconds lost). New ETA about 07:30.
+  Done 00:34:20: old runner killed, new runner pid 2157939 adopted server pid 2003114, STRS-51.7 attempt 2 running.
+- 2026-12-08 07:10: r2k done, no server death, no fault, no CONTENDED window. 20 windows of 30 min (10 before the
+  restart, 10 after): MSPT mean 23.5 to 24.2 ms (p99 31 to 35, max 156 to 200 ms, 8 to 21 ticks over 50 ms per
+  window, about two per 5 min slice, likely autosave; not traced), TPS 20.0, 8 players, 1410 entities and 2583 block
+  entities before and after the restart. Live heap after GC 2520 MB at STRS-50's start, 2463 MB at STRS-53.9's end
+  (-57 MB); per window it alternates 2545 / 2610 MB with the shuttle leg (chunks 8580 / 10996) and sits about 70 MB
+  lower after the restart. STRS-52 reboot 70.1 s wall (`Done (3.776s)`), STRS-53.0 23.7 ms with the bots respawned.
+  STRS-54 `save-all flush` 0.4 s, window max 39 ms. Server down, `game_jvms.sh` empty; RUNNER released.
 
 ### 1.2 Verdicts
+
+| Test | Row | Run | Verdict | Result |
+|---|---|---|---|---|
+| STRS-11 x64 to x128 | `performance-and-server #36` | r2a | FAULT x128 | 65.2 ms; last good x64 33.2 ms |
+| STRS-12 x16 to x64 | #36 | r2a | FAULT x32 | 57.2 ms; last good x16 30.6 ms |
+| STRS-19 x32 to x128 | #36 | r2a | FAULT x128 | 74.7 ms; last good x64 37.6 ms |
+| STRS-23 x16 to x64 | #36 | r2a | FAULT x64 | 90.2 ms; last good x32 47.0 ms |
+| STRS-14 to -18, -20 to -22, -24, -25 | #36 | r2a | PASS | all ten reached 4x their round 1 cap, live heap flat |
+| STRS-35 | `#37` | r2m, r2m1 | FAULT x4 | 80.8 ms, 6.0 s tick, +420 MB live heap; last good x2 19.4 ms (ticks to 1.7 s); chunk waits `#40` |
+| STRS-36 | #37 | r2m | FAULT x1 | 55.6 ms, 3.2 s tick; chunk waits `#40` |
+| STRS-40 | `#39` | r2b | PASS | crushers x32, 5.2 ms, producing |
+| STRS-41 | #39 | r2b | PASS | arc furnaces x32, 8.4 ms, producing |
+| STRS-42 | #39 | r2b | PASS | wire networks x16, 9.7 ms, far heater powered |
+| STRS-43 | #39 | r2b | PASS | electrified rows x16, 9.0 ms, cows Shocked (open: no pylons in the scene) |
+| STRS-44 | #39 | r2b0, r2b1, r2b2 | BATCH-FAULT, then PASS | mixers idle at 16 RPM (below Create's 30 RPM minimum); at 32 RPM x16, 4.1 ms, mixing |
+| STRS-50, -51.1 to -51.9 | `#38` | r2k | PASS | 10 windows, 23.9 to 24.2 ms mean, no fault |
+| STRS-52 | #38 | r2k | PASS | restart under load, boot 70.1 s |
+| STRS-53.0 to -53.9 | #38 | r2k | PASS | 10 windows (PFR-22), 23.5 to 23.9 ms mean, mix unchanged after the restart |
+| STRS-54 | #38 | r2k | PASS | save-all flush 0.4 s |
+| Soak heap drift | #38 | r2k | PASS | live heap 2520 -> 2463 MB over 10 h (limit +512 MB) |

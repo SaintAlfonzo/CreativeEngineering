@@ -33,6 +33,7 @@ Rows: `python3 tools/todo.py find --plan plan_performance.md --open`. Open decis
 | PFR-19 (D8) | "limit sleepers to 2" | A bed holds at most two sleepers; a third is refused | 2026-12-07 | chat 2026-12-07 |
 | PFR-20 (D9) | "disable the server side detail building for dh" | Distant Horizons' server-side LOD building is off in the pack config as well (with server generation, PFR-9); STRS-01 and -04 rerun | 2026-12-07 | chat 2026-12-07 |
 | PFR-21 (D4) | soak length | 6 h of mixed load, restart under load at 5 h; round 2 runs all four steps in plan order this session | 2026-12-07 | AskUserQuestion 2026-12-07 |
+| PFR-22 | "extend the soak by 4 hours" | The soak runs 10 h: the restart stays at 5 h, followed by ten 30 min windows (5 h, was 1 h); the running r2k picks them up through a runner resume that adopts the live server (no extra restart) | 2026-12-08 | chat 2026-12-08 |
 
 ## Order
 
@@ -53,7 +54,7 @@ Round 2 (PFR-14), after round 1 steps 1 to 4:
 | 6 | `performance-and-server #36` | agent | perf suite plan `stress2` group R2 | run 2026-12-07 (r2a): 4 ramps fault before 4x (STRS-11, -12, -19, -23), 10 reach 4x | none |
 | 7 | `performance-and-server #37` | agent | plan `stress2` group M | run 2026-12-07 (r2m, r2m1): STRS-35 fault at 4 bots, STRS-36 at 1; chunk waits, `performance-and-server #40` | #40 |
 | 8 | `performance-and-server #39` | agent | plan `stress2` STRS-40 to -44 | run 2026-12-07 (r2b, r2b2): all five at cap, probes show them working | none |
-| 9 | `performance-and-server #38` | agent | plan `stress2` group K | running 2026-12-07 (r2k) | steps 6 to 8 (the soak mixes their scenes) |
+| 9 | `performance-and-server #38` | agent | plan `stress2` group K | run 2026-12-07 to -08 (r2k, 10 h, PFR-22): PASS, no fault in 20 windows, live heap flat, restart and save clean | none |
 
 ## Running changes
 
@@ -70,3 +71,4 @@ Round 2 (PFR-14), after round 1 steps 1 to 4:
 - 2026-12-07: round 1 run r1206pr ([scratch_run_2026-12-06d.md](testing/scratch_run_2026-12-06d.md) 1): Room for Two fork built and installed (`room-for-two-fork #1` to `#6`), STRS-10 fixed, combinations pass, Distant Horizons heap still grows (D9); decisions D5 to D10 open. Round 1 done except the owner's decisions and RFT-08; no changelog bullet until the plan finishes.
 - 2026-12-07: D5 to D10 ruled (PFR-18 to PFR-20): bed capped at two, Distant Horizons server LOD building off; D4 still pinned.
 - 2026-12-07: round 2 started: D4 ruled (PFR-21); runs after the round 1 session's Room for Two cap run (PFR-8 order).
+- 2026-12-08: soak extended to 10 h (PFR-22); round 2 run r2 done ([scratch_run_2026-12-07.md](testing/scratch_run_2026-12-07.md) 1): steps 6 to 9 run, rows `#36` to `#39` in Testing; `#40` (chunk waits) open.

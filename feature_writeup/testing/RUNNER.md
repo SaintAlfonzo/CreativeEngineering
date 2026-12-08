@@ -1,12 +1,13 @@
 # Scratch runner claim
 
 One session runs scratch servers or clients at a time (skill `scratch-test`, part B1). Claim this file before
-Updated: 2026-12-07 20:52
-State: running
-Runner: plan_performance round 2 session (creativeengineering2-c8)
-ETA: 2026-12-08 03:40
-Phase: r2k soak (#38), 6.5 h; then write-back
-Run: r2 plan_performance round 2, scratch_run_2026-12-07.md 1
+Updated: 2026-12-08 07:20
+State: idle
+Runner: none
+ETA: none
+Phase: none
+Run: none
+Previous: r2 finished 2026-12-08 07:10: plan_performance round 2, #36 4 ramps fault before 4x, #37 STRS-35/-36 fault (chunk waits, performance-and-server #40), #39 STRS-40 to -44 PASS, #38 10 h soak PASS; [scratch_run_2026-12-07.md](scratch_run_2026-12-07.md) 1
 Previous: r1207rft finished 2026-12-07 13:05: SQ-RFT-09 FAIL (room-for-two-fork #8), SQ-RFT-01 LOOK; scratch_run_2026-12-06d.md 1; next runner: round 2 session creativeengineering2-c8
 Previous: r1207dh canceled by owner before running (2026-12-07 12:03): STRS-01/-04 rerun after PFR-20, no boot
 Previous: r1206pr finished 2026-12-07 11:25: plan_performance round 1, STRS-01, -04 FAIL (Distant Horizons heap, D9), STRS-10, -30 to -32 PASS, SQ-RFT-01 to -07 PASS (after room-for-two-fork #6); [scratch_run_2026-12-06d.md](scratch_run_2026-12-06d.md) 1

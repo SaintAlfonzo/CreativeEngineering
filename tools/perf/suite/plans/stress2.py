@@ -6,9 +6,10 @@ tests in feature_writeup/perf_stress.md section 5). Fault rule and ramps as roun
       -25); #39 the scenes round 1 had no command route for (STRS-40 to -44, plans/stress2_scenes.py)
   M   normal world: #37 moving players into new land: STRS-35 bots at horse speed (10 blocks/s), STRS-36 bots at
       elytra speed (30 blocks/s), each step on fresh land 20000 blocks east of the last
-  K   flat lab: #38 the soak (PFR-21: 6 h of mixed load, restart under load at 5 h): STRS-50 builds the mix and holds
+  K   flat lab: #38 the soak (PFR-21: 6 h of mixed load, restart under load at 5 h; 10 h since 2026-12-08): STRS-50 builds the mix and holds
       30 min, STRS-51 is nine more 30 min windows with the bots shuttling over a fixed band, STRS-52 restarts the
-      world under load, STRS-53 respawns the bots and holds two 30 min windows, STRS-54 times a save-all flush.
+      world under load, STRS-53 respawns the bots and holds ten 30 min windows (5 h; the owner extended the soak by
+      4 h on 2026-12-08), STRS-54 times a save-all flush.
       Every soak window reads live heap after a forced GC at its start and end.
 
     python3 tools/perf/suite/perf_suite.py plan stress2 --check-ids
@@ -221,7 +222,7 @@ def soak_window(sid, title, leg, **kw):
 
 
 K = dict(
-	id="K", title="flat lab, 6 h soak under mixed load with a restart at 5 h (#38, PFR-21)", world="flat", level="pgK",
+	id="K", title="flat lab, 10 h soak under mixed load with a restart at 5 h (#38, PFR-21, extended 4 h by the owner 2026-12-08)", world="flat", level="pgK",
 	props={"difficulty": "normal", "spawn-monsters": "false", "spawn-animals": "true"},
 	init=lambda ctx: gamerules_fixed(6000) + ["gamerule doMobSpawning false", "gamerule doFireTick false"],
 	scenarios=(
@@ -229,9 +230,9 @@ K = dict(
 			  setup=soak_setup, settle=120, measure=SOAK_WIN, slices=300, live_heap=True, start=shuttle(0))]
 		+ [soak_window(f"STRS-51.{i}", f"soak window {i + 2} of 10 before the restart", i) for i in range(1, 10)]
 		+ [dict(id="STRS-52", title="soak: restart of the world under load", kind="restart", repeat=1)]
-		+ [soak_window("STRS-53.0", "soak after the restart, window 1 of 2 (bots respawned)", 0,
+		+ [soak_window("STRS-53.0", "soak after the restart, window 1 of 10 (bots respawned)", 0,
 					   setup=soak_bots, settle=120)]
-		+ [soak_window("STRS-53.1", "soak after the restart, window 2 of 2", 1)]
+		+ [soak_window(f"STRS-53.{i}", f"soak after the restart, window {i + 1} of 10", i) for i in range(1, 10)]
 		+ [dict(id="STRS-54", title="soak: save-all flush at the end", kind="save", keep_bots=True, settle=0,
 				measure=120)]
 	),

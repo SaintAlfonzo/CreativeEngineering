@@ -89,10 +89,10 @@ Rows `performance-and-server #36` to `#39`; perf suite plan `stress2` (`tools/pe
   Engineering electrified blocks, Create mixers over basins, ramped as section 3; each step's probe replies show the
   scene really runs (formed, powered, processing) -> fault step or cap; a probe that shows an idle scene makes the
   step INCONCLUSIVE.
-- [ ] **STRS-50 to -54 soak (`#38`, PFR-21):** one site holds the mix (Common effects on 256 animals, 512 floating
+- [ ] **STRS-50 to -54 soak (`#38`, PFR-21, PFR-22):** one site holds the mix (Common effects on 256 animals, 512 floating
   items, 512 grills, 512 kegs, 128 flesh mobs, 256 bearing contraptions, 512 conveyor belts, 512 pressure tubes, 256
   corpses), 4 bots parked over it and 4 shuttling 2000 blocks out and back each 30 min window; ten windows (5 h), a
-  restart of the world under load (STRS-52), bots respawned and two more windows (1 h), then a timed `save-all
-  flush` (STRS-54) -> no PFR-3 fault in any window, live heap after GC at the last window's end within 512 MB of the
+  restart of the world under load (STRS-52), bots respawned and ten more windows (5 h; 1 h before PFR-22), then a
+  timed `save-all flush` (STRS-54) -> no PFR-3 fault in any window, live heap after GC at the last window's end within 512 MB of the
   first window's start, the restart boots and the mix still runs after it, autosave spikes (MSPT max per 5 min
   slice) recorded.
