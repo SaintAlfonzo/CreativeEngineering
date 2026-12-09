@@ -36,6 +36,8 @@
 
 @@section 2
 @@title SQ-RP Spice of Life: Raspberry Pie Edition, 2026-11-12 ([raspberry_pie.md](../raspberry_pie.md) section 14, TODO `food/types-and-tuning #21`)
+@@family client/world/food
+@@feature raspberry_pie
 @@date 2026-11-12
 @@jars creativebrewing creativedelight solraspberrypie
 @@sources feature_writeup/raspberry_pie.md
@@ -53,6 +55,7 @@
 @@text
 @@table
 ## SQ-RPI-01 | boot: ladder loaded, no mixin errors, no Apple Pie warnings
+@family server/load/food
 @group A
 @commands Boot. `grep -nE "solraspberrypie\|Raspberry Pie\|Mixin apply.*solraspberrypie\|InvalidInjectionException" logs/latest.log` (RPI-01)
 @pass `Diet ladder: N rungs, 5 slots, M pool effects` with N, M about 81, 37 (raspberry_pie.md 3.3; fewer only with one `skipped N entries` warning naming a missing mod); no mixin or injection error; no `Apple Pie's own benefit list is not empty` note; no `resetOnDeath is true` problem and no `APPLE PIE SETTINGS RASPBERRY PIE CANNOT WORK WITH` block
@@ -70,6 +73,7 @@ shell grep -nE "solraspberrypie|Raspberry Pie" logs/latest.log | cut -c1-300 | h
 look the `Diet ladder:` line's rung and pool counts are about 81 and 37; any `skipped N entries` line names only ids of mods not in the pack
 
 ## SQ-RPI-02 | ladder.json seeded from defaultconfigs
+@family server/load/food
 @group A
 @commands Same boot: `ls saves/<world>/serverconfig/solraspberrypie/ladder.json`; `diff` it with `defaultconfigs/solraspberrypie/ladder.json`
 @pass file exists, identical (seeded from defaultconfigs)
@@ -80,6 +84,7 @@ bootexpect Seeded .*ladder\.json from .*defaultconfigs
 shell L=$(sed -n 's/^level-name=//p' server.properties); ls -l "$L"/serverconfig/solraspberrypie/ladder.json && diff "$L"/serverconfig/solraspberrypie/ladder.json defaultconfigs/solraspberrypie/ladder.json && echo IDENTICAL
 
 ## SQ-RPI-03 | unregistered and unsafe entries skipped, ladder still 38 rungs
+@family server/jarsets/food
 @group A
 @commands Stop. In the world's `ladder.json` add `{"threshold": 3, "type": "unlock", "effect": "nosuchmod:thing"}` and `{"threshold": 4, "type": "flat", "effect": "minecraft:absorption"}`; boot (RPI-20, RPI-35, V10)
 @pass exactly one line `skipped N entries naming effects or attributes that are not registered: ...` that names `unlock nosuchmod:thing at 3.0`; one `V10: flat minecraft:absorption at 4.0 ...` warning; the `Diet ladder:` rung count equals the unedited boot's
@@ -96,6 +101,7 @@ shell grep -cE "skipped [0-9]+ entries" logs/latest.log; grep -cE "V10: flat min
 look exactly one skipped line and one absorption V10 line (counts above both 1); the rung count equals boot 1's (qrun_boot1.log line above): the two added rungs are both dropped
 
 ## SQ-RPI-04 | broken ladder file: loud error, built-in ladder, server runs
+@family server/jarsets/food
 @group A
 @commands Stop. Break the world's `ladder.json` (delete a comma); boot (V13, Q-H)
 @pass `DIET LADDER FILE IS BROKEN OR MISSING` block; `Diet ladder` line absent but the server runs on the built-in ladder (`/solrp pause list` works)
@@ -112,6 +118,7 @@ bootreject Diet ladder: [0-9]+ rungs, 5 slots
 expect rpb|paused
 
 ## SQ-RPI-05 | pause / resume commands
+@family server/load/food
 @group A
 @commands Restore the ladder. Console: `/solrp pause list`, then with a bot or player `<name>`: `/solrp pause <name>`, `/solrp pause list`, `/solrp resume <name>`, `/solrp pause list` (RPI-37 commands)
 @pass "No player has paused diet bonuses"; "Paused diet bonuses for 1 players"; list names the player; "Resumed ..."; list empty again. Stop and boot: list state survives
@@ -133,6 +140,7 @@ expect rpb
 look none -> paused 1 -> list names rpb -> resumed -> empty -> paused again (left paused to check it survives the restart in rp2)
 
 ## SQ-RPI-06 | Raspberry Pie recipes loaded (CD half waits for a Creative Delight rebuild)
+@family server/data/food
 @group A
 @commands `/kubejs` probe or JEI dump: recipes of type `solraspberrypie:diet_book` and `solraspberrypie:liquid_diet_log` loaded; `/zq recipes food_book` (`diet_log.js` loads from the pack's `kubejs/data/creativedelight/kubejs/`, no rebuild needed)
 @pass both Raspberry Pie recipes load; Apple Pie's `solapplepie:food_book` recipe is removed (0 matches), no NCH remove error
@@ -597,6 +605,7 @@ reject \[cdevtest\] verb=pbot\.\S+ .*error=
 @@text
 @@table
 ## SQ-RPI-07 | /solrp reset clears the Apple Pie food list and the Raspberry Pie diet cap
+@family server/player/food
 @group A
 @commands Fresh world, bot `<name>`: `/solrp reset <name>`; `/data get entity <name> ForgeCaps` (#30)
 @pass "Reset the diet of 1 players"; the bot gets "Your diet was reset"; Apple Pie's food list has `foodsEaten` 0, an empty `foodList` and an empty `solrp_gateFoods`; Raspberry Pie's `diet` cap has `maxDiversity` 0 and empty `slots` and `drinks`
@@ -635,6 +644,7 @@ reject \[cdevtest\] verb=pbot\.\S+ bot=rp7 error=
 look ForgeCaps after the reset: Apple Pie food list foodsEaten 0, foodList [] and solrp_gateFoods []; solraspberrypie:diet maxDiversity 0, slots [], drinks []; zc4 sol counts 0 after (3 before)
 
 ## SQ-RPI-08 | Apple Pie benefits left in its config: warning at boot, no max-health bonus applied
+@family server/jarsets/food
 @group A
 @commands Stop. In the world's `serverconfig/solapplepie-server.toml` set `thresholds = [0.0]`, `benefitsUnparsed = ["attribute,generic.max_health,4"]`, `minFoodsToActivate = 0`; boot; bot joins; `/attribute <name> minecraft:generic.max_health get`; `/data get entity <name> Attributes` (#33)
 @pass boot log has the INFO note `Apple Pie settings: Apple Pie's own benefit list is not empty; Raspberry Pie keeps it off (its ladder replaces it)`; max health 20; no attribute modifier named `..._modifier_...` (Apple Pie would add 4 at login without the fix)
@@ -967,6 +977,8 @@ reject \[cdevtest\] verb=pbot\.\S+ .*error=
 
 @@section 3
 @@title CQ-RPI Diet Log and effect screen polish, 2026-11-19 ([plan_diet_books.md](../plan_diet_books.md) phase 1; TODO `food-tuning #2` to `#11`)
+@@family server/load/food
+@@feature raspberry_pie
 @@date 2026-11-19
 @@jars solraspberrypie
 @@sources feature_writeup/old_plans_need_execute/plan_diet_books.md feature_writeup/raspberry_pie.md
@@ -1029,6 +1041,7 @@ bootexpect Diet ladder: [0-9]+ rungs, 5 slots
 @superseded covered by CQ-RPS-14 (the wheel turns the pages)
 
 ## CQ-RPI-52
+@family client/screens/food
 @group client
 @commands Diet Log shots: Overview with the gate closed; Diet Ladder at diversity 0, 10, 50 and 100; the Milestones pages at 50
 @pass LOOK: as the look line says
@@ -1133,6 +1146,8 @@ do {"macro": "clean_shot_end"}
 
 @@section 4
 @@title CQ-RPI-57 to -61 Diet Log: meals on the first page, unlock strikethrough, diversity icon, 2026-11-19 ([plan_owner_notes_1119.md](../plan_owner_notes_1119.md) rulings 1, 6 to 12)
+@@family server/player/food
+@@feature raspberry_pie
 @@date 2026-11-19
 @@jars solraspberrypie
 @@sources feature_writeup/old_plans_need_execute/plan_owner_notes_1119.md feature_writeup/raspberry_pie.md
@@ -1333,6 +1348,7 @@ look the ForgeCaps text: the Liquid Diet Log (`drinks`) holds the hot cocoa; the
 > pbot remove rp12
 
 ## SQ-RPI-13 | Cooking Pot coating recipes (food-tuning #36)
+@family server/data/food
 @group A
 @commands `/cdevtest recipes pot_mirror`; `/cdevtest rdetail creativedelight:farmersdelightcooking/pot_mirror/chocolate_apple` and the glazed porkchop; `grep` the KubeJS log for filling_pot_mirrors errors
 @pass about 44 to 46 `pot_mirror` recipes with Create Factory, Create Confectionery and Buzzier Bees loaded (44 counted 2026-11-21: skipped when an item is absent); the chocolate apple recipe makes 2 chocolate apples from 2 apples and 3 bars; no error for create/filling_pot_mirrors.js
@@ -1368,6 +1384,8 @@ look the chocolate apple pot recipe takes 2 apples and 3 chocolate bars (the par
 
 @@section 5
 @@title RPI pack ladder: toggles, Ladder bar ticks, taglines, 2026-11-21 ([plan_rp_standalone.md](../plan_rp_standalone.md) P7; [raspberry_pie.md](../raspberry_pie.md) 3.3, 12.10; TODO `food-tuning #44`)
+@@family server/load/food
+@@feature raspberry_pie
 @@date 2026-11-21
 @@jars solraspberrypie
 @@sources feature_writeup/old_plans_need_execute/plan_rp_standalone.md feature_writeup/raspberry_pie.md
@@ -1422,6 +1440,8 @@ look the start line reads about `83 rungs, 5 slots, 39 pool effects`; any `skipp
 
 @@section 6
 @@title RPI owner notes 2026-11-22: gate line, Ladder page, Milestones columns, book tooltips, whole-number milestones ([raspberry_pie.md](../raspberry_pie.md) 12.10, 12.11; TODO `food-tuning #59`, `#60`)
+@@family server/load/food
+@@feature raspberry_pie
 @@code tools/gen_rp_ladder.py kubejs/generation_scripts/food/rp_ladder.csv kubejs/generation_scripts/food/rp_ladder.json defaultconfigs/solraspberrypie/ladder.json development/solRaspberryPie/src/main/java/com/SaintAlfonzo/solraspberrypie/ladder development/solRaspberryPie/src/main/java/com/SaintAlfonzo/solraspberrypie/RpConfig.java#ilestone development/solRaspberryPie/src/main/java/com/SaintAlfonzo/solraspberrypie/client/DietLogPages.java
 @@owns development/solRaspberryPie/src/main/java/com/SaintAlfonzo/solraspberrypie/RpConfig.java
 
@@ -1535,6 +1555,8 @@ look shell output: `non-whole []`; `has` lists 18, 19, 26, 27, 49, 50 (the forme
 
 @@section 7
 @@title RPI owner notes 2026-11-23: diversity and ladder commands, Stimulation, level numeral, reached icons ([raspberry_pie.md](../raspberry_pie.md) 12.14, TODO `food-tuning #63`)
+@@family client/world/food
+@@feature raspberry_pie
 @@date 2026-11-23
 @@jars solraspberrypie
 @@sources feature_writeup/raspberry_pie.md feature_writeup/old_plans_need_execute/plan_rp_standalone.md
@@ -1682,6 +1704,7 @@ expect Diet ladder replaced from .*; \d+ rungs, 5 slots, \d+ pool effects|solras
 shell L=$(sed -n "s/^level-name=//p" server.properties); D="$L/serverconfig/solraspberrypie"; ls "$D"; ls "$D" | grep -E '^ladder\.json\.[0-9]{4}-[0-9]{2}-[0-9]{2}_[0-9]{4}\.bak$' && cmp "$D/ladder.json" defaultconfigs/solraspberrypie/ladder.json
 
 ## SQ-RPI-92 | Ladder auto-update of unedited world copies (raspberry-pie-publish #11)
+@family server/jarsets/food
 @group A
 @commands Start a world (seeds `ladder.json` and `ladder.json.seeded`); stop; change `defaultconfigs/solraspberrypie/ladder.json` (one threshold); start again; then hand-edit the world copy, change the default once more, start again
 @pass second start: log "Updated <world>/serverconfig/solraspberrypie/ladder.json from defaultconfigs/... (the copy was unedited; old copy saved as ladder.json.<date>.bak)" and the world copy equals the new default; third start: one warning "... was edited or predates edit tracking; kept", the edited copy is unchanged; no log line holds an absolute path or a player name
@@ -1745,6 +1768,7 @@ look the Updated line, then the one "was edited or predates edit tracking; kept"
 @superseded the reply is checked in CQ-RPI-83; the refusal is Brigadier's own permission check (`requires` level 2 on `/solrp`)
 
 ## CQ-RPI-94 | Fleet-Footed config carry-over: fleetFootedFov moves from Raspberry Pie to Creative Compat (raspberry-pie-publish #25)
+@family client/screens/food
 @group client
 @commands put `tools/scratch_query/fixtures/wave2_carry/old_solraspberrypie-client.toml` (fleetFootedFov 0.5) as `config/solraspberrypie-client.toml` with no `[fleet_footed]` in `config/creativecompat-common.toml`; start the client; read both files and the log; then give Fleet-Footed and sprint-jump
 @pass Compat's toml has `[fleet_footed]` `fov = 0.5`; Raspberry Pie's file no longer has `fleetFootedFov`; log has `[swaps] config [effects] fleetFootedFov = 0.5 carried over`; the view shift matches 0.5
@@ -1780,6 +1804,7 @@ look shots: the sprint_jump view is only slightly wider than sprint_ground (fov 
 @reviewed 2026-11-30
 
 ## SQ-RPI-97 | Fleet-Footed bonus is per player: a walker keeps no bonus while another player sprint-jumps (raspberry-pie-publish #25)
+@family server/player/food
 @group A (full pack: Alex's Mobs and Creative Compat)
 @commands two perf bots with Fleet-Footed (`effect give BOT alexsmobs:fleet_footed 120 0 true`): ffa sprints down a lane of 1-high bumps (jumps at each), ffb sprint-jumps one bump, then walks on flat ground beside it; read both bots' `minecraft:generic.movement_speed` modifier 7e0292f2-9434-48d5-a29f-9583af7df29a 8 times, 1 s apart
 @pass the walker ffb never has the modifier during the walk (`Attribute Speed for entity ffb has no modifier`, 8 of 8); the jumper ffa has it (value 0.2) in at least one sample; no `Fleet-Footed fix failed` warning (raspberry_pie.md 12.2: the bonus and its 5-tick removal countdown are per entity, creative_compat.md 1)
@@ -1840,6 +1865,7 @@ expect Value of modifier \S+ on attribute \S+ for entity ffa is 0\.2
 reject (Unknown (item|block|effect)|Incorrect argument for command|Unknown or incomplete command|No entity was found)
 
 ## SQ-RPI-96 | Raspberry Pie alone without Compat: boots clean, no Fleet-Footed fix (W2-3 accepted)
+@family server/jarsets/food
 @group A (Raspberry Pie + Alex's Mobs, no Compat)
 @commands boot Raspberry Pie with Alex's Mobs and without Creative Compat; grep latest.log for `FleetFooted` and mixin errors
 @pass boots to `Done (`; no `FleetFootedMixin` error or warning from Raspberry Pie; no Fleet-Footed fix applied (accepted loss)
@@ -1855,6 +1881,7 @@ shell n=$(unzip -l mods/solRaspberryPie-*.jar | grep -ci 'fleetfooted'); echo fl
 shell grep -n -i 'fleet' config/solraspberrypie-*.toml; true
 
 ## SQ-RPI-98 | /solrp reset [players] carrot also clears the Carrot Edition food list
+@family server/player/food
 @reviewed 2026-12-01
 @group A
 @commands Fresh world, bot `rp98` eats an apple and bread; `/solrp reset rp98`; `/data get entity rp98 ForgeCaps`; `/solrp reset rp98 carrot`; `/data get entity rp98 ForgeCaps`

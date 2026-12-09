@@ -1,11 +1,14 @@
 @@section 1
 @@title bundle A1 (run batch, not queue rows): BBQ2.qb CDJ.qb CS2.qb FF.qb LGM.qb MND.qb OXD.qb POT.qb SALT.qb SHB.qb SPF.qb
+@@family server/data/food
+@@feature creative_split
 @@date 2026-11-21
 @@phase server
 @@text Run-only copy of plan rows that share one group A boot (qbundle.py); the queue rows stay in rows/*.qb.
 @@table
 
 ## SQ-CS2-02 | swap lists and registry remap
+@family server/load/food
 @group A
 @commands Boot 2 (new jars): `grep -E "\[swaps\]" logs/latest.log`
 @pass `[swaps] 2 list file(s): 2 namespace move(s), 0 single id(s)`; `[swaps] minecraft:block: N id(s) remapped`, the same for `minecraft:item`; no `left missing` WARN; no `Missing Registry Entries` / "missing blocks" world-load screen or log block
@@ -56,6 +59,7 @@ waitlog Saved the game 120
 look save written; a village located
 
 ## SQ-CS2-03 | remapped blocks keep their states; chest unchanged (the old CD had no items)
+@superseded reads the superseded CS2-01 boot (owner superseded the migration 2026-11-18)
 @group A
 @commands Same boot: `/data get block` on both placed sticks, `/data get block` on the chest, check the bot's inventory, and the dropped item entity (`/data get entity @e[type=item,limit=1,sort=nearest]`)
 @pass Every id reads `creativedelight:treated_stick*`, counts 3 / 2 / 1 unchanged, block states (stick shape, tomato age) kept
@@ -75,6 +79,8 @@ expect immersiveengineering:stick_treated", Count: 3b
 reject creative_delight:
 
 ## SQ-MND-18 | potted gossypium drops the pot and the gossypium
+@family server/blocks/food
+@feature miners_delight
 @group any
 @commands place `miners_delight:potted_gossypium` on a 9x9 stone floor, break it with `/setblock ... air destroy`; count the item entities within 6 blocks
 @pass one `minecraft:flower_pot` and one `miners_delight:gossypium` drop; no loot table parse error for `miners_delight:blocks/potted_gossypium` in the log
@@ -103,6 +109,7 @@ look both execute lines "Test passed"
 > kill @e[type=item]
 
 ## SQ-FF-23 | Muffins take cornmeal and assemble on paper
+@feature food_families
 @group A
 @commands rdetail `blueberry_muffin`, `cranberry_muffin`, `sweet_potato_cupcake`; registry probe `kubejs:incomplete_blueberry_muffin`
 @pass each oven muffin recipe's flour slot reads `#creativedelight:flour_or_cornmeal`; `*_muffin_sequenced_assembly` / `sweet_potato_cupcake_sequenced_assembly` exist on paper (flour or cornmeal, egg, sweetener, 2 fruit, 250 mB `#forge:milk`) -> 6 (the oven stays 4); the three incomplete items are registered
@@ -128,6 +135,7 @@ look the registry lines: the three incomplete muffin items exist
 reject verb=\S+ .*done=0
 
 ## SQ-SALT-01 | 
+@feature item_merges
 @group any
 @commands latest.log: `[itemMerges]` counts include the two salt pairs, no script error; no loaded recipe takes or makes the items `salt:salt`, `vintagedelight:salt_block` or `vintagedelight:salt_bucket`. The recipe id `vintagedelight:salt_block` stays on purpose (item_merges.md 2.9: any `#forge:salt` x9 -> `salt:salt_block`; the 2026-10-27 FAIL read the id as the item); `salt:salt_packing`, `vintagedelight:salt_block_deconstruct`, `vintagedelight:salt_from_smelting`, `vintagedelight:salt_bucket_to_salt`, `salt:salt_lamp` gone; `creativedelight:shaped/large_salt_lamp` present
 @pass Existing test: MG-30, MG-31
@@ -165,6 +173,7 @@ expect verb=rdetail id=vintagedelight:salt_block serializer=\S+ result=salt:salt
 reject \[cdevtest\] .*done=0
 
 ## SQ-SPF-51 | Equipment moved in: wooden water bucket place and pick up, fletching recipes
+@family server/player/food
 @group A
 @commands Equipment, moved in 2026-11-06: the fixture wooden water bucket placed and picked up (bot); `/zq recipes` arrow fletching; `/zq makes creativedelight:wooden_bucket`
 @pass bucket places and refills, keeps its id; fletching and bucket recipes present
@@ -197,6 +206,8 @@ expect verb=recipes text=fletching n=[1-9]
 reject \[cdevtest\] verb=\S+ .*error=
 
 ## SQ-LGM-07 | Omurice feast: 4 bowls then the plate; full and part-eaten drops (block at 200)
+@family server/player/food
+@feature large_meals
 @group A
 @commands `/setblock ~ ~ ~ largemeals:omurice_block`, bot right-clicks with bowls 5 times; break a full and a `[servings=2]` one
 @pass 4 Bowl of Omurice, then the plate leftover; full drops the feast item, part-eaten a bowl (LGM-09, 10)
@@ -229,6 +240,8 @@ look after the 4th bowl the block is the plate leftover (5th use); the setblock 
 reject \[cdevtest\] verb=\S+ .*error=
 
 ## SQ-OXD-14 | iron rusting: cut iron and iron door by spout and fan, one stage each
+@family server/entities/tech
+@feature create_oxidized
 @group A
 @commands `cdevtest rdetail` on the iron recipes; fan lanes with Cut Iron and an Iron Door; LOOK: a Spout on Cut Iron and an Exposed Iron Door
 @pass rdetail lists `creativeoxidation:createfilling/iron/cut_iron_exposed` and `createsplashing/iron/iron_door_exposed` (33 of each, vertical slabs with Quark); Cut Iron becomes Exposed Cut Iron, the Iron Door an Exposed Iron Door (not weathered in one pass); LOOK: the Spout turns Cut Iron exposed and an Exposed Iron Door weathered, 250 mB each
@@ -258,6 +271,7 @@ expect immersive_weathering:exposed_iron_door
 look Spout over a Depot fed water: Cut Iron comes out Exposed Cut Iron and an Exposed Iron Door a Weathered Iron Door, 250 mB each
 
 ## SQ-FF-26 | New baked goods and kitchen items registered with their recipes
+@feature food_families
 @group A
 @commands reg probes for the 17 new items and the block; rdetail `plain_donut`, `blueberry_scone`, `orange_cranberry_muffin`, `carrot_muffin`, `oatmeal_raisin_cookie`, `baking_dish`, `pickled_garlic`, `boxed_raw_pasta`; tag `creativedelight:bakeware`
 @pass items exist; oven `creativedelight:baking/plain_donut` -> 2 (batter, cooking oil, salt, sugar, baking sheet); `baking/blueberry_scone` -> 1 (butter, 2 blueberries, sugar, batter); `baking/orange_cranberry_muffin` -> 4 and its paper assembly -> 6; `baking/carrot_muffin` -> 4; `baking/oatmeal_raisin_cookie` -> 12 (oat dough, 2 sweeteners, raw oats, a grape); shaped `baking_dish` from 5 glass; pickling `pickled_garlic` (5 garlic, salt); `boxed_raw_pasta` 9 <-> 1; `#creativedelight:bakeware` holds `#creativedelight:bakeware/baking_dish`
@@ -303,6 +317,8 @@ expect verb=tag kind=item tag=creativedelight:bakeware n=\d+ ids=.*creativedelig
 reject verb=\S+ .*done=0
 
 ## SQ-ROLL-11 | golden roll +20, slice +10 hunger; not eaten at full hunger; control eat measures any hunger offset
+@family server/player/food
+@feature roll_delight
 @group A
 @commands Bot eats `roll_delight:golden_roll` and `golden_roll_slice` from hunger 4; `startup.log` grep `golden values`
 @pass +20 / +10 hunger, no effects; the `[golden values]` line counts one more food; neither eaten at full hunger (ROLL-25)
@@ -347,6 +363,8 @@ look bread from 0 must read food 5: if it reads 9, the +4 is a pack-wide eat bon
 reject \[cdevtest\] verb=\S+ .*error=
 
 ## SQ-VTD8-03 (Vintage -18, strict per slot) | 
+@family server/blocks/food
+@feature creative_delight display_delight vintage_delight
 @group A
 @commands place a jar; (a) `/data merge block` slots 0-4 with 1 cucumber each and slot 5 with 1 salt (pickle: 5 cucumbers + salt); (b) slots 0-2 with 2 cucumbers each, slot 3 with 1 salt (6 cucumbers in 3 slots); (c) slots 0-4 with 3 cucumbers each, slot 5 with 3 salt; wait the recipe time + 20 t after each, `/data get block`
 @pass (a) 5 pickles in slot 7, slots 0-5 empty; (b) no batch, progress 0, slots unchanged; (c) three batches, each slot loses exactly 1 per batch (3, 2, 1, 0), 15 pickles
@@ -375,6 +393,8 @@ look inv lines per jar: (a) 1245: 5 pickles in slot 7, slots 0-5 empty; (b) 1248
 reject \[cdevtest\] verb=\S+ .*error=
 
 ## SQ-POT-04 | accepted plants come back when the holder breaks
+@family server/load/farming
+@feature flower_pots
 @group same run
 @commands grep `PP-04`
 @pass `PASS PP-04` for every `pot` holder: an accepted plant comes back when the holder breaks; `beautify:hanging_pot` rows carry `toggle: true` (the second click takes the plant back, the probe replants once) and drop the pot plus the plant

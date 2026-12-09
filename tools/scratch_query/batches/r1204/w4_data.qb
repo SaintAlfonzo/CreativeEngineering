@@ -3,6 +3,7 @@
 
 @@section 1
 @@title W4 recipes, tags, spawn tables and boot lines (r1204)
+@@family server/data/food
 @@date 2026-12-04
 @@jars creativecommon creativeengineering creativeequipment creativebrewing creativedelight creativemagic creativecompat creativeworldgen creativedevtools
 @@prep difficulty=peaceful spawn-monsters=false spawn-animals=false spawn-npcs=false
@@ -304,6 +305,7 @@ expect verb=tagsof id=minecraft:mycelium .*minecraft:animals_spawnable_on
 reject (\[cdevtest\] .*(done=0|error=)|Unknown (item|block|block type|entity)|Incorrect argument for command|Unknown or incomplete command|That position is not loaded|No player was found)
 
 ## SQ-W4D-06 | Boot and reload log: compost, swaps, pot crops, coaster models, trader counts, Hostile Delight
+@family server/load/farming
 @group A
 @commands reads of the boot log, one `/reload`
 @pass the lines of the writeups are there and no error line names the feature
@@ -338,6 +340,7 @@ reject (?i)(metal|crushed|ingot|plate|dust)\S*\.js.*\b(ERROR|validation)\b
 reject (\[cdevtest\] .*(done=0|error=)|Unknown (item|block|block type|entity)|Incorrect argument for command|Unknown or incomplete command|That position is not loaded|No player was found)
 
 ## SQ-W4D-07 | Spawn table dump: vanilla weights, pack rules, spawn conditions
+@family server/load/mobs
 @group A
 @commands `/dumpspawns`, then reads of `kubejs/exported/spawns.json`
 @pass weights as in mob_spawns.md 2.3 and section 9

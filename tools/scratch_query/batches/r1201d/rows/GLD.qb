@@ -4,6 +4,8 @@
 
 @@section 1
 @@title SQ-CDJ6 Creative Delight plan J and open rows, 2026-11-02 night ([plan_creative_delight.md](../plan_creative_delight.md) section K)
+@@family server/load/food
+@@feature golden_food
 @@date 2026-11-02
 @@jars creativecommon creativedelight creativeworldgen
 @@sources feature_writeup/old_plans_need_execute/plan_creative_delight.md
@@ -21,6 +23,7 @@
 @@text
 @@table
 ## SQ-SLT-01 | Salt and Create: The Salt nested in Creative Delight
+@feature salt
 @group A
 @commands Boot. `grep -nE "salt\|create__the_salt" srv/logs/latest.log \| grep -iE "error\|exception\|mixin"`; `ls srv/mods \| grep -iE "^salt-\|create_salt"`
 @pass Server reaches `Done`. latest.log lists mod `salt` version `1.2.4.1-ce-19.2-04` (`repackedSalt-1.2.4.1-ce-19.2-04`) and `create__the_salt` version `1.19.2-1.1.0-ce-19.2-01` (Jar-in-Jar from the creativedelight jar); no `Mixin apply failed` / `InvalidMixinException` for `mixins.salt.json`; no `creativedelight.mixins.json` error naming `SaltRockNoDissolveMixin`; no duplicate-mod error for `salt` / `create__the_salt`; grep in `srv/mods` empty
@@ -36,6 +39,7 @@ shell ! ls mods | grep -iE "^salt-|create_salt"
 look mod salt 1.2.4.1-ce-19.2-04 and create__the_salt 1.19.2-1.1.0-ce-19.2-01 listed (Jar-in-Jar); the error grep above shows nothing from Salt (unrelated Create mixing input-count WARNs may show)
 
 ## SQ-SLT-02 | Salt's access transformer reaches the nested jar
+@feature salt
 @group A
 @reviewed 2026-11-20
 @commands Same boot. `grep -nE "IllegalAccessError\|f_60445_\|isRandomlyTicking\|m_182450_\|accesstransformer" srv/logs/latest.log`
@@ -48,6 +52,7 @@ shell grep -hE "Vintage salt blocks random tick like The Salt" logs/latest.log l
 shell grep -qhE "\[salt\] 30 Vintage salt blocks random tick like The Salt" logs/latest.log logs/kubejs/startup.log logs/kubejs/server.log
 
 ## SQ-SLT-03 | /salttest: salt layer and salt blocks dissolve by water; raw rock salt becomes its placed twin and stays
+@feature salt
 @group A
 @reviewed 2026-11-28
 @commands Copy `tools/salt_probe/salt_probe.js` to `srv/kubejs/server_scripts/zz_salt_probe.js`, `/reload`, `/salttest`
@@ -68,6 +73,8 @@ reject \[salttest\] FAIL .*(Rhino|error|Error)
 look the remaining FAIL lines are only the "now hearthandharvest:placed_rock_salt_block" twin-swap line, the melting cases (12 melts lines: block melting moved to Creative Common 2026-11-14) and the five rain cases (NOTE rain cases: isRainingAt false on plains)
 
 ## SQ-SLT-04 | Salt recipes and tags after the move (pre-move baseline: batches/r1103/sA_baseline, 2026-10-30 dump)
+@family server/data/food
+@feature salt
 @group A
 @commands `/dumpall` (or the recipe and tag dumps), then grep the dumps: recipe type `salt:salting`; tag `#salt:can_be_salted`; recipe ids `create__the_salt:bread`, `create__the_salt:cooked_beef_salted`; the three ids `kubejs/data/creativedelight/kubejs/creativedelight/salt.js` removes (`create__the_salt:salt_create_crushing`, `create__the_salt:salt_create_milling`, `create__the_salt:salt_create_recipe`) and `salt:salt_from_raw_rock_salt`
 @pass `salt:salting` recipes and `#salt:can_be_salted` present with the same counts as the pre-move dump in `exported/` (`#salt:can_be_salted` held 290 entries in the pre-move dump and 285 after the 2026-11-22 removals; the row asserts 280 or more, salt.md 5 names no count); the two Create: The Salt mixing recipes present; the removed ids absent; the rebuilt raw rock salt to 4 salt dust recipe present
@@ -97,6 +104,8 @@ look salting count and Create: The Salt recipe count match the baseline (ids unc
 reject (Unknown (item|block|block type|entity)|Incorrect argument for command|Unknown or incomplete command|No player was found|Invalid (block state|tag)|\[sa\] (error|no player)|\[cdevtest\] verb=\S+ .*error=)
 
 ## SQ-SLT-05 | Salt config lives in creativedelight-common.toml [salt]: SaltDissolvingChance 1.0 dissolves the Salt Layer in 1 tick
+@family server/jarsets/food
+@feature salt
 @group A
 @reviewed 2026-11-26
 @commands `qrun.py toml config/creativedelight-common.toml salt.Dissolving SaltDissolvingChance 1.0`, restart, `/salttest`
@@ -122,6 +131,8 @@ reject (Unknown or incomplete command)
 @fails Old "Create: The Salt" name: the live `config/creativeengineering-common.toml` `[mod_names] overrides` still has the old value (Creative Common default changed only)
 @superseded hand check in feature_writeup/testing/user_checks.md
 ## CQ-SLT-02 | a water cauldron on a lit campfire boils down to a salt cauldron
+@family client/world/food
+@feature salt
 @group A
 @reviewed 2026-12-04
 @commands Water cauldron (level 3) on a lit campfire, a second one with no heat; `/cdevtest randomtick` 400 rounds on each; empty-hand click on the first
@@ -162,6 +173,7 @@ reject \[cdevtest\] .*done=0
 @@text
 @@table
 ## SQ-CNG-01 | Canned Goods repack nested in Creative Delight, no golem mixins
+@feature cans
 @group A
 @reviewed 2026-11-20
 @commands Boot 2: `grep -E "canned_goods\|repackedCannedGoods\|creativedelight.mixins.json" logs/latest.log \| head -20`; `grep -i "canned_golem\|CannedGolem" logs/latest.log`
@@ -178,6 +190,8 @@ shell ! ls mods | grep -i "^CannedGoods-"
 look canned_goods version 1.19.2-3-ce-19.2-01 in the debug.log mod list, found by JarInJarDependencyLocator
 
 ## SQ-CNG-02 | Canned Goods items exist, generated cans registered with servings
+@family server/player/food
+@feature cans
 @group A
 @commands Boot 2: `/give @p canned_goods:canned_beef`, `canned_goods:empty_can`, `canned_goods:crushed_empty_can`, one generated can (`creativeengineering:` id from `can_types.json`); `grep -E "\[cans\] registered" logs/kubejs/startup.log`; `/kubejs hand` on a Canned Goods can
 @pass Items exist; `[cans] registered 277` (r1103; or the current count); servings NBT and tags `#creativedelight:cans/servings/*` on the held can
@@ -224,6 +238,8 @@ expect has the following entity data: 14b
 reject (Unknown (item|block|block type|entity)|does not (have|accept)|Incorrect argument for command|Unknown or incomplete command|That position is not loaded|No player was found|no such bot|no such item|Invalid (block state|tag))
 
 ## SQ-CNG-04 | a new golem: red default, dyed 5b (the restart, lightning and kill half: SQ-CNG-04b in sA_3.qb)
+@family server/entities/food
+@feature cans
 @group A
 @reviewed 2026-11-20
 @commands Boot 2: `/summon canned_goods:canned_golem ~ ~ ~`; `/data get entity @e[type=canned_goods:canned_golem,limit=1,sort=nearest] Color`; `/data merge entity ... {Color:5b}`; save, restart, read again; `/summon lightning_bolt` on it; `/kill` it
@@ -269,6 +285,7 @@ reject (Unknown (item|block|block type|entity)|Incorrect argument for command|Un
 @@text
 @@table
 ## SQ-ENM-01 | End's member: ends_delight and endersadditions once, from repackedEnds
+@feature ends_delight
 @group A
 @reviewed 2026-12-04
 @commands Boot; `grep -nE "endersadditions\|ends_delight\|Duplicate\|DuplicateModsFound\|endersAdditions" logs/latest.log`; `/forge mods` or the log's mod list
@@ -315,6 +332,8 @@ look clone counts equal SQ-ENM-02o's (End House blocks kept); LOOK only if -02o 
 reject (Unknown (item|block|block type|entity)|does not (have|accept)|Incorrect argument for command|Unknown or incomplete command|That position is not loaded|No player was found|no such bot|no such item|Invalid (block state|tag))
 
 ## SQ-ENM-03 | without Ender's 1.2.2: boot, gives, plants grow on end stone, stew eaten, no script errors, pepper recipes
+@family server/jarsets/food
+@feature ends_delight
 @group A
 @commands Move `mods/endersdelight-1.19-1.2.2.jar` aside, boot a fresh superflat; `/give @s endersdelight:voidpepper`, `endersdelight:amberveil_stew`; place the 4 plants on end stone, `/gamerule randomTickSpeed 100`; eat the stew; `grep -E "Error occurred while handling event\|additions.js\|endersdelight" logs/latest.log`; restore the jar
 @pass Boot succeeds (no missing-dependency screen); both gives work; plants survive on end stone and grow; stew eaten with no bowl back (the Shulker Bowl belongs to Ender's 1.2.2 and is returned only when that jar is present, ends_delight.md section 5.9 and test ENM-03); no NCH or script error from `endersdelight/additions.js` (meal rows skipped); Crushed Void Pepper knife and millstone recipes present in JEI or `/kubejs` recipe dump; startup log has no `[CE potions]` error and no `registerPotionBrewing` exception (the levitation reagent is End's Delight's shulker meat slice, always present)
@@ -383,6 +402,8 @@ look chorusflame ages above 0 (20 random ticks per block, 60 random ticks each a
 reject ^(?!.*create:milling/compat/)(Unknown (item|block|block type|entity)|Incorrect argument for command|Unknown or incomplete command|No player was found|Invalid (block state|tag)|\[sa\] (error|no player)|\[cdevtest\] verb=\S+ .*error=)
 
 ## SQ-ENM-04 | chorusflameGrowthSlow 0: chorusflame on end stone stays age 0
+@family server/jarsets/food
+@feature ends_delight
 @group A
 @commands `qrun.py toml config/endersadditions-common.toml growth chorusflameGrowthSlow 0`, restart, tick a chorusflame on end stone (the switch half is SQ-ENM-04b)
 @pass `config/endersadditions-common.toml` (renamed from enders_additions-common.toml by CD on the first boot, DR-C10) holds `chorusflameGrowthSlow = 0`; Chorusflame on end stone stays age 0 (config read under the new file name)
@@ -416,6 +437,8 @@ look ages histogram all 0 (4 plants, 60 random ticks each, 60 random ticks each)
 reject ^(?!.*create:milling/compat/)(Unknown (item|block|block type|entity)|Incorrect argument for command|Unknown or incomplete command|No player was found|Invalid (block state|tag)|\[sa\] (error|no player)|\[cdevtest\] verb=\S+ .*error=)
 
 ## SQ-ENM-04b | members.endersadditions false, /reload: no Void Pepper or 1.1.4 meal recipe from Creative Delight
+@family server/data/food
+@feature ends_delight
 @group A
 @commands boot; `qrun.py toml config/creativedelight-common.toml members.endersadditions false`, `/reload`; JEI uses of Void Pepper and `/kubejs` recipe dump for the 1.1.4 meals; set it back to true, `/reload`
 @pass The toml has `[members] endersadditions = true` (the old `enders_additions` switch is carried to this name by CD) and the boot log has no `Incorrect key members.endersadditions` line; with false the `creativedelight:` Void Pepper and 1.1.4 meal recipes are gone, with true they are back
@@ -442,6 +465,8 @@ bootreject Incorrect key members\.endersadditions
 reject \[cdevtest\] verb=\S+ .*error=
 
 ## SQ-ENM-05 | spice and End soil tags, with Ender's Delight 1.2.2 (the without half: SQ-ENM-05b in sA_4.qb)
+@family server/end/jarsets
+@feature ends_delight
 @group A
 @commands With and without Ender's 1.2.2 (both boots of SQ-ENM-03): `/kubejs` tag dump or `/dumptags`, look up `#creativedelight:spices`, `#creativedelight:end_plant_soil_slow`, `#creativedelight:end_plant_soil_fast` (with Endercrop)
 @pass Spices hold `endersdelight:voidpepper` and `crushed_voidpepper` in both boots; soil_slow holds `minecraft:end_stone`; soil_fast holds the tilled end stone
@@ -459,6 +484,8 @@ expect verb=tag kind=block tag=creativedelight:end_plant_soil_fast .*ids=(\S*,)?
 reject (Unknown (item|block|block type|entity)|Incorrect argument for command|Unknown or incomplete command|No player was found|Invalid (block state|tag)|\[sa\] (error|no player)|\[cdevtest\] verb=\S+ .*error=)
 
 ## SQ-ENM-05b | spice and End soil tags without Ender's Delight 1.2.2
+@family server/end/jarsets
+@feature ends_delight
 @group A
 @commands Both boots of SQ-ENM-03 (with and without `mods/endersdelight-1.19-1.2.2.jar`): brewing stand with awkward potions and `ends_delight:shulker_meat_slice`; then `endersdelight:shulker_filet` (with the jar only) and `minecraft:shulker_shell`
 @pass Both boots: the slice brews Potion of Levitation (`kubejs:levitation`), lengthen and amplify steps work; the filet is not a reagent (merged into the slice); the shell brews nothing; no `[CE potions] mix skipped ... levitation` line
@@ -508,6 +535,7 @@ look both chests list all 27 + 23 stacks as in SQ-GLD-01o (64 golden carrots, en
 reject (Unknown (item|block|block type|entity)|does not (have|accept)|Incorrect argument for command|Unknown or incomplete command|That position is not loaded|No player was found|no such bot|no such item|Invalid (block state|tag))
 
 ## SQ-GLD-02 | golden and enchanted bread, golden carrot, enchanted golden apple: edible full, effects, stack 1
+@family server/player/food
 @group A
 @commands `/give @p goldenfood:golden_bread`, `goldenfood:enchanted_golden_bread`, `minecraft:golden_carrot`, `minecraft:enchanted_golden_apple`; at full hunger eat each; `/effect give @p minecraft:poison 30`; then `/data get entity @p ActiveEffects` after each
 @pass Every one is edible at full hunger. Golden: Regeneration amp 1 for 100 t, Absorption amp 0 for 2400 t. Enchanted: Regeneration amp 1 400 t, Resistance amp 0 6000 t, Fire Resistance 6000 t, Absorption amp 3 2400 t. Golden carrot behaves like the golden bread. Golden and enchanted foods, stews and honeys stack to 16 (`/give ... 20` gives 16 + 4), the golden apple, golden carrot and enchanted golden apple too; the golden and enchanted milk buckets and cakes stack to 8; enchanted items show a glint (plan_scratch_bugfix_1103 7.1)
@@ -573,6 +601,7 @@ reject (Unknown (item|block|block type|entity)|Incorrect argument for command|Un
 @draft no batch holds this row yet
 @superseded obsolete 2026-11-22: golden honey and milk removed (TODO food/types-and-tuning #26); replaced by SQ-GLD-17
 ## SQ-GLD-04 | golden cake slices at full hunger, 7 slices, no drop
+@family server/player/food
 @group A
 @commands Place a golden cake and an enchanted golden cake; at full hunger right-click each 7 times, `/data get entity @p ActiveEffects` after the first slice of each
 @pass Each slice eats at full hunger; golden slice: Regeneration amp 1 100 t, Absorption amp 1 2400 t; enchanted slice: Regeneration amp 1 400 t, Resistance and Fire Resistance 6000 t, Absorption amp 3 2400 t; after the 7th slice the block is gone, no drop
@@ -617,6 +646,7 @@ look the two effects lines: first golden slice: Regeneration amp 1 100t, Absorpt
 reject (Unknown (item|block|block type|entity)|Incorrect argument for command|Unknown or incomplete command|No player was found|Invalid (block state|tag)|\[sa\] (error|no player)|\[cdevtest\] verb=\S+ .*error=)
 
 ## SQ-GLD-05 | golden cake + white candle: the candle does nothing, no candle cake
+@family server/player/food
 @group A
 @commands Place a golden cake; right-click it with a white candle (survival bot); then eat one bite with an empty hand
 @pass A candle does nothing: the cake stays, the candle is kept, no candle cake; the bite still works
@@ -654,6 +684,7 @@ expect SA5 bite one
 reject (Unknown (item|block|block type|entity)|Incorrect argument for command|Unknown or incomplete command|No player was found|Invalid (block state|tag)|\[sa\] (error|no player)|\[cdevtest\] verb=\S+ .*error=)
 
 ## SQ-GLD-06 | no Golden Food enchantment: anvil gives nothing, /enchant refuses, not registered
+@family server/data/food
 @group A
 @reviewed 2026-11-20
 @commands Anvil: `/give @p minecraft:enchanted_book{StoredEnchantments:[{id:"goldenfood:gf_enchantment",lvl:1s}]}`, `goldenfood:golden_bread`, `minecraft:golden_apple`; book left + bread right; bread left + book right; book + apple; hover the book; `/enchant @p goldenfood:gf_enchantment` with a sword in hand
@@ -682,6 +713,7 @@ look book hover: client (CQ row); /enchant refused as unknown
 reject \[sa\] (error|no player)
 
 ## SQ-GLD-07 | golden and enchanted chorus fruit teleport, short cooldowns
+@family server/player/food
 @group A
 @commands Eat a golden chorus fruit and an enchanted one on a flat area, note positions before and after (`/data get entity @p Pos`), check cooldown by trying to eat again at once
 @pass Both teleport (distance can exceed 16 blocks; enchanted up to 32 sideways from the post-vanilla spot); cooldown about 10 ticks (golden) and 5 ticks (enchanted), shorter than a chorus fruit's 20
@@ -721,6 +753,7 @@ look both teleport (Pos before/after differ; golden can exceed 16 blocks, enchan
 reject (Unknown (item|block|block type|entity)|Incorrect argument for command|Unknown or incomplete command|No player was found|Invalid (block state|tag)|\[sa\] (error|no player)|\[cdevtest\] verb=\S+ .*error=)
 
 ## SQ-GLD-08 | golden recipes (8 nuggets), no donor carrot recipe, donor data pack, no enchantment book
+@family server/data/food
 @group A
 @commands `/recipe give @p *`; check the recipe book or JEI for `goldenfood:golden_cake` and `goldenfood:golden_honey_bottle`; JEI search "Golden Food Enchantment"
 @pass The golden recipes exist under `creativedelight:` ids (the donor ids are gone): the golden cake has a crafting (8 gold nuggets), an arc furnace and a Create mixing recipe, and the golden honey bottle has no recipe (removed 2026-11-22) (golden_food.md 3.4a; the golden apple keeps 8 ingots); no `minecraft:golden_carrot` crafting recipe from the donor (the pack's own carrot recipes as before); JEI has no Golden Food Enchantment book
@@ -746,6 +779,7 @@ look the rdetail line of creativedelight:shaped/golden_cake shows the 8 gold nug
 reject (Unknown (item|block|block type|entity)|Incorrect argument for command|Unknown or incomplete command|No player was found|Invalid (block state|tag)|\[sa\] (error|no player)|\[cdevtest\] verb=\S+ .*error=)
 
 ## SQ-GLD-09 | village chests: no Golden Food book; Chalk / Botania / CC loot injected once; no reverted tables
+@family server/worldgen/structures
 @group B
 @commands `/loot spawn ~ ~ ~ loot <table>` 50 times each for `minecraft:chests/village/village_temple`, `village_toolsmith`, `village_weaponsmith`, `village_cartographer` (200 rolls) and 20 times `village_plains_house`; count items by namespace; `grep -iE "village_botania_cc\|reverted\|restored\|goldenfood" logs/latest.log`
 @pass No Golden Food Enchantment book; 0 `botania:` and 0 `computercraft:` stacks in all 200 rolls (owner 2026-11-03: kept out, LootJS `CE/loot/removals/village_botania_cc`); Chalk loot present in the cartographer / plains house rolls; no Chalk doubling
@@ -777,6 +811,7 @@ look cdevtest items lines: chalk / botania / computercraft items appear (one inj
 reject (Unknown (item|block|block type|entity)|Incorrect argument for command|Unknown or incomplete command)
 
 ## SQ-GLD-10 | Golden Food member stops startup naming the missing donor jar
+@family server/jarsets/food
 @group A
 @reviewed 2026-11-26
 @commands own step (`@modset port_chain chain +creativedevtools-*.jar noupstream=goldenfood_upstream`: the step's server has no `goldenfood_upstream` link); boot; `grep -n -A6 "reads its textures" logs/latest.log` or the crash report
@@ -806,6 +841,7 @@ look the crash report or log blames only Golden Food (Creative Delight) (Suspect
 @superseded hand check in feature_writeup/testing/user_checks.md
 
 ## SQ-GLD-11 | enchanted golden bread, milk and carrot by sequenced assembly (recipe half; the physical Create line: sA_skip.md)
+@family server/data/food
 @group A
 @commands Recipe probe `cdevtest rdetail` of the enchanted golden bread and carrot assemblies (the milk bucket form was removed 2026-11-22: its rdetail reads n=0; the physical Create line: sA_skip.md)
 @pass Bread and carrot come out as `goldenfood:enchanted_golden_bread` / `enchanted_golden_carrot` (8 loops of one gold ingot and 125 mB experience each, golden_food.md 3.4: rdetail prints the deploy, fill and press steps but not the loop count or the mB, so those two numbers are not read here); the milk bucket assembly no longer exists; in-between items are `kubejs:incomplete_enchanted_golden_*`
@@ -826,6 +862,7 @@ look bread and carrot alike: start = the golden form, the steps deploy a gold in
 reject (Unknown (item|block|block type|entity)|Incorrect argument for command|Unknown or incomplete command|No player was found|Invalid (block state|tag)|\[sa\] (error|no player)|\[cdevtest\] verb=\S+ .*error=)
 
 ## SQ-GLD-12 | 19 enchanted golden assemblies (stews, honey bottle and milk bucket removed), no golden.js errors
+@family server/data/food
 @group A
 @commands `/cdevtest recipes enchanted_golden_`; `grep -iE "goldenEnchant\|incomplete_enchanted_golden\|golden.js" logs/latest.log` and the KubeJS server log
 @pass 19 enchanted golden assemblies (24 before the 3 enchanted stews were removed 2026-11-10 and the honey bottle and milk bucket 2026-11-22, golden_food.md section 0); no KubeJS error naming golden.js or an incomplete item
@@ -840,6 +877,7 @@ shell ! grep -hiE "(goldenEnchant|incomplete_enchanted_golden|golden\.js).*(rror
 reject (Unknown (item|block|block type|entity)|Incorrect argument for command|Unknown or incomplete command|No player was found|Invalid (block state|tag)|\[sa\] (error|no player)|\[cdevtest\] verb=\S+ .*error=)
 
 ## SQ-GLD-13 | no recipe for the enchanted golden cake
+@family server/data/food
 @group A
 @commands `/give @p goldenfood:enchanted_golden_cake`; JEI: recipes for the enchanted golden cake
 @pass No recipe (as upstream); the item places and eats as in SQ-GLD-04
@@ -852,6 +890,7 @@ look places and eats as in SQ-GLD-04 (that row)
 reject (Unknown (item|block|block type|entity)|Incorrect argument for command|Unknown or incomplete command|No player was found|Invalid (block state|tag)|\[sa\] (error|no player)|\[cdevtest\] verb=\S+ .*error=)
 
 ## SQ-GLD-14 | fresh world: no Golden Food Enchantment from /enchant, the table or librarians
+@family server/entities/food
 @group A
 @reviewed 2026-11-26
 @commands Fresh world: enchanting table at 30 levels on 20 swords and 20 books, one librarian's offers
@@ -893,6 +932,7 @@ reject (Unknown (item|block|block type|entity)|Incorrect argument for command|Un
 @draft no batch holds this row yet
 @superseded obsolete 2026-11-10: the golden stews were removed; replaced by SQ-GLD-16 (2026-11-16 P2.5, from the row text)
 ## SQ-GLD-16 | removed golden stews and cans: old stacks in a chest gone without warnings; /give fails; other golden foods intact
+@family server/jarsets/food
 @group A (no old save)
 @commands A chest written with `goldenfood:golden_mushroom_stew`, `goldenfood:golden_beetroot_soup`, `creativedelight:canned_golden_mushroom_stew` (removed ids in the NBT) next to `goldenfood:golden_bread`, `creativedelight:canned_golden_bread` and `minecraft:mushroom_stew`; `/give @p goldenfood:golden_mushroom_stew`; JEI search `golden stew`, `golden soup`, `canned golden`
 @pass the removed stacks are gone from the chest with no missing-registry warning, the other three stay; `/give` fails (unknown item); JEI shows no golden or gilded stew, soup or can and no jar fill row; latest.log has no KubeJS error from `goldenfood` scripts; the other golden foods, cans and vanilla stews still eat and can; a vanilla stack of 3 mushroom stew still leaves one bowl. A jar filled with the removed fluid is the 1.2.02 upgrade section's
@@ -955,8 +995,9 @@ reject ^(?!.*KubeJS Recipe Event)(?!.*Unknown item '(goldenfood|creativedelight)
 @@text
 @@table
 ## SQ-MDL-01 | Miner's drops on the pack loot engine (boot load; the /reload half is SQ-MDL-01b in sA_3.qb)
+@feature miners_delight
 @group A
-@reviewed 2026-11-26
+@reviewed 2026-12-08
 @commands boot, `/reload`; grep `logs/latest.log` and `logs/kubejs/server.log`
 @pass `[loot-drops] 27 drop pools and 2 shared entries in N tables` once per load (17 Miner's pools, 9 Creative Delight pools moved into the engine 2026-11-17 (SQ-RFX-21) and the cachalot blubber rule of plan_food_batch_1119.md R12); no `[loot-drops]` warning; no `[miners_delight] the loot engine has no drop rules`; no loot modifier or `Error occurred while handling event` line naming `miners_delight`
 @fails the Worldgen jar lacks `09_drops.js` (error line from CD `miners_delight/loot.js`), or a rule warning (item id)
@@ -970,6 +1011,8 @@ shell grep -hE "\[loot-drops\]" logs/kubejs/server.log | head -10
 look one "[loot-drops] 27 drop pools ..." line per load (count 1 above); no [loot-drops] warning line
 
 ## SQ-MDL-02 | Miner's drops by knife and by hand: bat, spider, cave spider, silverfish (300 rolls each)
+@family server/entities/food
+@feature miners_delight
 @phase long
 @group A
 @commands summon a bat, a spider, a cave spider, a silverfish (`NoAI:1b`); 300 x `/loot spawn ~ ~ ~ kill <each>` with a knife, then 300 x with an empty hand
@@ -977,7 +1020,7 @@ look one "[loot-drops] 27 drop pools ..." line per load (count 1 above); no [loo
 @fails the knife condition (`#forge:tools/knives` killer main hand) or the rule rates in CD `miners_delight/loot.js`
 @jars creativedelight creativeworldgen
 @from batches/r1103/sA_2.qb
-@reviewed 2026-11-16
+@reviewed 2026-12-08
 # 2026-12-02 r1203 bf2: 300 loot commands per target at 2 s each ran for 50 minutes and the items despawned after 5: real kills in one command (cdevtest kill), summed drops range-checked
 > forceload add 2000 1200 2063 1247
 sleep 3
@@ -1019,6 +1062,8 @@ reject (Unknown or incomplete command|Incorrect argument for command)
 > forceload remove 2000 1200 2063 1247
 
 ## SQ-MDL-03 | the same targets burning: cooked drops only; one real Fire knife kill
+@family server/entities/food
+@feature miners_delight
 @phase long
 @group A
 @commands as -02 with every target summoned burning (`{Fire:2000s}`), knife and empty hand
@@ -1026,7 +1071,7 @@ reject (Unknown or incomplete command|Incorrect argument for command)
 @fails the `alternatives` entry / `is_on_fire` condition in `09_drops.js`
 @jars creativedelight creativeworldgen
 @from batches/r1103/sA_2.qb
-@reviewed 2026-11-16
+@reviewed 2026-12-08
 # 2026-12-02 r1203 bf2: 300 loot commands per target at 2 s each ran for 50 minutes and the items despawned after 5: real kills in one command (cdevtest kill), summed drops range-checked
 > forceload add 2000 1200 2063 1247
 sleep 3
@@ -1061,6 +1106,8 @@ reject (Unknown or incomplete command|Incorrect argument for command)
 > forceload remove 2000 1200 2063 1247
 
 ## SQ-MDL-04 | infested blocks: silverfish eggs by pickaxe, none by shovel, block + eggs by silk touch
+@family server/blocks/food
+@feature miners_delight
 @phase long
 @group A
 @commands `/setblock` each of the 6 infested blocks (stone, stone bricks, cracked, mossy, chiseled, deepslate) and break with `/loot spawn ~ ~ ~ mine x y z minecraft:iron_pickaxe`, 200 x per block; then 100 x with `minecraft:iron_shovel` and 100 x with a silk touch pickaxe
@@ -1068,7 +1115,7 @@ reject (Unknown or incomplete command|Incorrect argument for command)
 @fails `forge:can_tool_perform_action` pool condition, or the 6 table ids
 @jars creativedelight creativeworldgen
 @from batches/r1103/sA_2.qb
-@reviewed 2026-11-16
+@reviewed 2026-12-08
 # 2026-12-02 r1203 bf2: 300 loot commands per target at 2 s each ran for 50 minutes and the items despawned after 5: block loot rolls in one command (cdevtest loot), summed drops range-checked
 # 2026-12-03 r1203b: the pickaxe targets roll 1000 times: 75 % of 1-3 eggs = mean 1.5, sd sqrt(1.25 x n), so 1500 +- 4 sd = 1360..1640 (at 200 rolls the range 240..360 was only 3.8 sd and one target read 238)
 > forceload add 2000 1200 2063 1247
@@ -1126,6 +1173,8 @@ reject (Unknown or incomplete command|Invalid (block state|tag))
 > forceload remove 2000 1200 2063 1247
 
 ## SQ-MDL-05 | fishing: Miner's squid about 5 %, glow squid about 0.5 %; mineshaft carrots
+@family server/entities/food
+@feature miners_delight
 @phase long
 @group A
 @commands 4000 x `/loot spawn ~ ~ ~ fish minecraft:gameplay/fishing x y z minecraft:fishing_rod` over open water (3x3x3 water)
@@ -1133,7 +1182,7 @@ reject (Unknown or incomplete command|Invalid (block state|tag))
 @fails `dropShare` on the fishing pool (`09_drops.js`), or `L.addPool` on the mineshaft (05_tuning, `/loottuning` pools added count)
 @jars creativedelight creativeworldgen
 @from batches/r1103/sA_2.qb
-@reviewed 2026-11-16
+@reviewed 2026-12-08
 # 2026-12-02 r1203 bf2: 5000 single loot commands outlast the 5-minute item despawn: 100 markers run 100 rolls per command
 > forceload add 2000 1200 2063 1247
 sleep 3
@@ -1176,6 +1225,7 @@ reject (Unknown (item|block|block type|entity)|Incorrect argument for command|Un
 @@text
 @@table
 ## SQ-PCK-01 | Pancake family: no food types or Display Delight dish warnings
+@feature food_families
 @group A
 @reviewed 2026-11-20
 @commands boot; `grep -n "Error occurred while handling event\|\[food types\]\|\[food families\]\|Display Delight dish\|placed_sweet_potato_pancakes" logs/latest.log logs/kubejs/server.log logs/kubejs/startup.log \| head -30`
@@ -1189,13 +1239,15 @@ shell ! grep -hiE "(missing model|loot).*placed_sweet_potato_pancakes" logs/late
 shell ! grep -hE "(food_type_tags|seasoning_tags)\.js.*(rror|xception)" logs/kubejs/server.log logs/kubejs/startup.log
 
 ## SQ-PCK-02 | pancake food type and family tags (runtime tags by /zq; the /dumptags file is written for the record)
+@family server/data/food
+@feature food_families
 @group A
 @commands `/dumptags item`; in `kubejs/exported/tags/item_tags.json` read `creativedelight:food_type/sweet/pancake`, `creativedelight:food_type/sweet`, `creativedelight:food_family/dessert/pancake`, `creativedelight:food_family/dessert/pastry`, `creativedelight:food_family/baked/misc`
 @pass `food_type/sweet/pancake` and `food_family/dessert/pancake` each hold exactly `veggiesdelight:sweet_potato_pancakes` and `rusticdelight:{honey,chocolate,cherry_blossom,vegetable,pumpkin,coffee}_pancake` (7); all 7 also in `food_type/sweet`; `veggiesdelight:sweet_potato_pancakes` not in `food_family/dessert/pastry`; `hearthandharvest:waffle` is in `food_type/baked` and `food_family/baked/misc`, not in `food_family/dessert/pastry` and in neither pancake tag (misc baked like Adzuki Bun, owner 2026-11-20, food_families.md 4.9)
 @fails `food_types.json` / member `food_types.js` (`food_catalog.py --members`); `food_families.json` hand sync (`dessert/pancake` key); tag nesting in `food_type_tags.js`
 @jars creativecommon creativedelight
 @from batches/r1103/sA_2.qb
-@reviewed 2026-11-21
+@reviewed 2026-12-08
 # r1121b fix (2026-11-21, judge-2): waffle moved dessert/pastry -> baked/misc (food_families.md 4.9, owner 2026-11-20); row still expected pastry
 > cdevtest tag item creativedelight:food_type/sweet/pancake
 > cdevtest tag item creativedelight:food_family/dessert/pancake
@@ -1217,6 +1269,8 @@ look the 7: veggiesdelight:sweet_potato_pancakes and rusticdelight:{honey,chocol
 reject (Unknown (item|block|block type|entity)|Incorrect argument for command|Unknown or incomplete command|No player was found|Invalid (block state|tag)|\[sa\] (error|no player)|\[cdevtest\] verb=\S+ .*error=)
 
 ## SQ-PCK-03 | Sweet Potato Pancakes displayable; placed block registered, drops exactly one
+@family server/entities/food
+@feature food_families
 @group A
 @commands `/dumptags item` (`displaydelight:displayable`); `/setblock ~2 ~ ~ creativedelight:placed_sweet_potato_pancakes`; `/setblock ~2 ~ ~ air destroy`; count item entities at the spot
 @pass tag holds `veggiesdelight:sweet_potato_pancakes`; the block places (registered); destroy drops exactly 1 Sweet Potato Pancakes and no Bowl
@@ -1245,6 +1299,7 @@ reject verb=items items=\S*minecraft:bowl:
 reject (Unknown (item|block|block type|entity)|Incorrect argument for command|Unknown or incomplete command|No player was found|Invalid (block state|tag)|\[sa\] (error|no player)|\[cdevtest\] verb=\S+ .*error=)
 
 ## SQ-PCK-04 | /dumpplaceable links Sweet Potato Pancakes to the placed block
+@feature food_families
 @group A
 @reviewed 2026-11-26
 @commands `/dumpplaceable`
@@ -1261,6 +1316,8 @@ shell python3 -c "import json,sys;d=json.load(open('kubejs/exported/food/placeab
 look the link is present and the placed count is at least 136 (the 2026-10-30 baseline was 135; other links were added since, 149 on 2026-11-20)
 
 ## SQ-PCK-05 | pancake recipes unchanged
+@family server/data/food
+@feature food_families
 @group A
 @commands Recipe lookup by output: `supplementaries:pancake`, `rusticdelight:pancakes`, `rusticdelight:honey_pancakes`, `rusticdelight:honey_pancake`, `veggiesdelight:sweet_potato_pancakes`
 @pass recipes unchanged by this change: Supplementaries Pancake grid 3 and heated Mixer 5 (milk, egg solution); the plates' Cooking Pot recipes and `<plate>_from_<single>` / `<single>_from_<plate>`; Sweet Potato Pancakes `veggiesdelight:cooking/sweet_potato_pancakes` (pot) and its Mixer copy
@@ -1304,6 +1361,7 @@ reject (Unknown (item|block|block type|entity)|Incorrect argument for command|Un
 @@text
 @@table
 ## SQ-SWP-01 | swap lists: merge count, live in the world, swaps toml created
+@feature creative_delight
 @group A
 @reviewed 2026-11-26
 @commands Boot: `grep -E "\[swaps\]\|item merge" logs/latest.log logs/kubejs/startup.log`; `grep -E "\[itemMerges\] creativedelight" logs/kubejs/server.log`; `ls config/creativecommon-swaps.toml` (the file moved from creativeengineering-swaps.toml; item_merges.md section 6 still names the old name)
@@ -1320,6 +1378,8 @@ shell cat logs/latest.log logs/kubejs/startup.log logs/kubejs/server.log | pytho
 look record the logged merge count N (the shell check above fails unless the four counts agree) and put it in item_merges.md 6.1; five keys under [swappers]
 
 ## SQ-SWP-02 | purged ids not hidden as JEI removals; long coffee becomes coffee
+@family server/player/food
+@feature creative_delight
 @group A
 @commands Same boot: `grep -c "\[jeiRemove\]" logs/kubejs/server.log`; `/give @p farmersrespite:long_coffee 2` then check the inventory after one tick
 @pass No `[jeiRemove]` line for any of the 38 purged ids (recipes still swapped); the long coffee becomes 2 `rusticdelight:coffee`
@@ -1354,8 +1414,10 @@ look first pbot inv (before the relog) shows whether the give alone converted; t
 reject (Unknown (item|block|block type|entity)|Incorrect argument for command|Unknown or incomplete command|No player was found|Invalid (block state|tag)|\[sa\] (error|no player)|\[cdevtest\] verb=\S+ .*error=)
 
 ## SQ-SWP-03 | /ceswap items rewrites a chest stack, keeps its name
+@family server/entities/food
+@feature creative_delight
 @group A
-@reviewed 2026-11-20
+@reviewed 2026-12-08
 @commands `/setblock ~ ~ ~1 chest`; `/data merge block ~ ~ ~1 {Items:[{Slot:0b,id:"alexsmobs:banana",Count:5b,tag:{display:{Name:'{"text":"Kept"}'}}}]}`; `/ccswap items`; `/data get block ~ ~ ~1 Items`
 @pass Command reports >= 1 stack rewritten; slot 0 is `neapolitan:banana`, Count 5b, name "Kept"
 @fails `ItemMerges.chunk` (chunk not in `LOADED`), `convert` (tag lost)
@@ -1380,6 +1442,8 @@ look /ceswap reports >= 1 stack rewritten
 reject (Unknown (item|block|block type|entity)|Incorrect argument for command|Unknown or incomplete command)
 
 ## SQ-SWP-04 | 64 vinegar bottles become jar stacks within the stack size
+@family server/entities/farming
+@feature creative_delight
 @group A
 @commands `/setblock ~ ~ ~2 chest`; `/data merge block ~ ~ ~2 {Items:[{Slot:0b,id:"vintagedelight:vinegar_bottle",Count:64b}]}`; open the chest as the bot/player (or `/ccswap items`); `/data get block ~ ~ ~2 Items`
 @pass Only `vintagedelight:vinegar_jar` stacks, each at most its stack size, counts summing to 64; nothing on the ground unless the chest was full
@@ -1408,6 +1472,8 @@ look only vinegar_jar stacks, each at most the max_stack in the cdevtest item li
 reject (Unknown (item|block|block type|entity)|Incorrect argument for command|Unknown or incomplete command|No player was found|Invalid (block state|tag)|\[sa\] (error|no player)|\[cdevtest\] verb=\S+ .*error=)
 
 ## SQ-SWP-05 | nested shulker box contents rewritten
+@family server/entities/farming
+@feature creative_delight
 @group A
 @reviewed 2026-11-20
 @commands `/data merge block ~ ~ ~1 {Items:[{Slot:1b,id:"minecraft:shulker_box",Count:1b,tag:{BlockEntityTag:{Items:[{Slot:0b,id:"farmersrespite:coffee",Count:3b}]}}}]}`; `/ccswap items`; `/data get block ~ ~ ~1 Items[{Slot:1b}]`
@@ -1434,6 +1500,8 @@ reject farmersrespite:coffee"
 reject (Unknown (item|block|block type|entity)|Incorrect argument for command|Unknown or incomplete command)
 
 ## SQ-SWP-06 | onPlayerDataLoad: off, a stamped player keeps an old stack on login; on, the login rewrites it once
+@family server/jarsets/food
+@feature creative_delight
 @group A
 @reviewed 2026-11-26
 @commands Give a bot/player `alexsmobs:banana` (`/give`, then `/data` check before the KubeJS swap runs is not possible: use the ender chest: `/item replace entity @p enderchest.0 with alexsmobs:banana 4`); qrun.py toml `creativecommon-swaps.toml swappers.onPlayerDataLoad false` (restart); rejoin; then true (restart), rejoin, rejoin again
@@ -1484,6 +1552,8 @@ look the first join with the toggle off left alexsmobs:banana in EnderItems (no 
 reject ^(?!.*create:milling/compat/)(Unknown (item|block|block type|entity)|Incorrect argument for command|Unknown or incomplete command|No player was found|no such bot)
 
 ## SQ-SWP-07 | a dropped old item becomes the survivor as it enters the world
+@family server/entities/food
+@feature creative_delight
 @group A
 @reviewed 2026-11-20
 @commands `/summon item ~ ~1 ~ {Item:{id:"alexsmobs:banana",Count:3b}}`; `/data get entity @e[type=item,limit=1,sort=nearest] Item`
@@ -1507,6 +1577,8 @@ reject alexsmobs:banana"
 reject (Unknown (item|block|block type|entity)|Incorrect argument for command|Unknown or incomplete command)
 
 ## SQ-SWP-08 | onCommand off: /ccswap items refused, nothing rewritten
+@family server/entities/food
+@feature creative_delight
 @group A
 @reviewed 2026-11-26
 @commands qrun.py toml `creativecommon-swaps.toml swappers.onCommand false`; `/ccswap items`
@@ -1535,6 +1607,7 @@ shell python3 "$INST/tools/scratch_query/qrun.py" toml config/creativecommon-swa
 waitlog \[creativecommon\] creativecommon-swaps\.toml reloaded 40
 
 ## SQ-GLD-17 | removed golden honey bottle and milk bucket sets: old stacks gone without warnings; /give fails; other golden foods intact
+@family server/jarsets/food
 @group A
 @commands A chest written with `goldenfood:golden_honey_bottle`, `goldenfood:enchanted_golden_milk_bucket`, `creativedelight:canned_golden_honey_bottle` (removed ids in the NBT) next to `goldenfood:golden_bread`, `minecraft:honey_bottle` and `minecraft:milk_bucket`; `/give` both removed ids
 @pass the removed stacks are gone from the chest with no missing-registry warning, the other three stay; `/give` fails (unknown item); no KubeJS error from the golden food scripts; golden bread still has its food value and its can recipe

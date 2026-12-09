@@ -165,6 +165,11 @@ the removed `feature_writeup/testing/scratch_queue.md` under "World groups" (git
   pattern (`pgrep -f "[q]run.py drive resume RUN"`) (r1123cc).
 ## Driving the server and processes
 
+- A running driver keeps the `qrows.py` it started with: a new row or section field added to the parser while it runs
+  (r1208fr, 2026-12-08: `@@family`) and then written into a pending step's `.qb` kills the driver at that step start
+  ("unknown section field"). Before adding new fields to a live drive's files, `drive stop` it at a row boundary, edit,
+  then `drive resume` (the new process loads the current parser).
+
 - A detached drive (`setsid nohup`) stays in the editor's cgroup: systemd-oomd killed the whole editor scope under memory
   pressure and took the driver, its server and the perf collector with it, no crash report or hs_err (r1124nw, 09:50).
   Start long drives and the collector as user units: `systemd-run --user --unit=RUN-drive --working-directory=INST -E

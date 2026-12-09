@@ -4,6 +4,8 @@
 
 @@section 1
 @@title SQ-JC, SQ-TL, SQ-NCH owner rows G1: orphan tabs, dict tag check, tag results, 2026-11-20 ([jei_coverage.md](../jei_coverage.md) 5.4, [pack_tooling.md](../pack_tooling.md), TODO `jei/jei-coverage #29`, `tooling/dictionaries #2`, `creativebrewing/publish #25`)
+@@family server/load/interface
+@@feature jei_coverage pack_tooling
 @@date 2026-11-20
 @@jars creativecommon creativedevtools
 @@sources feature_writeup/jei_coverage.md feature_writeup/pack_tooling.md development/creativeCommon/src/main/java/com/SaintAlfonzo/creativecommon/util/OrphanTabs.java development/creativeCommon/src/main/java/com/SaintAlfonzo/creativecommon/mixin/ItemOrphanTabMixin.java kubejs/data/creativecommon/kubejs/_lib/dict_tag_check.js kubejs/data/creativedevtools/kubejs/dump/dump_notab.js development/creativeCommon/src/main/resources/kubejs_startup/creativecommon/func/neoCraftHelper.js
@@ -52,6 +54,8 @@ look one dough line before G2, none after; no parse error
 
 @@section 2
 @@title CQ-JC owner rows G1: orphan items in JEI and the jar storage wording, 2026-11-20 ([jei_coverage.md](../jei_coverage.md) 5.4, [jei_world_tabs.md](../jei_world_tabs.md), TODO `jei/jei-coverage #29`, `items/jars #6`)
+@@family client/jei/interface
+@@feature jei_coverage jei_world_tabs
 @@date 2026-11-20
 @@jars creativecommon
 @@sources feature_writeup/jei_coverage.md development/creativeCommon/src/main/java/com/SaintAlfonzo/creativecommon/util/OrphanTabs.java tools/jei_world/tab_drops.py kubejs/assets/creativecommon/jei_world/jar_storage/generated.json
@@ -77,6 +81,8 @@ look hand: the lone-cookie row's note reads "These don't mix: one kind per jar."
 
 @@section 3
 @@title SQ-HTD, SQ-DA owner rows G2a: rotten foods, Green Eggs and Ham, gummies, Guardian Shell and soup, 2026-11-20 ([hostile_delight.md](../hostile_delight.md) 5.1, [ocean_delight.md](../ocean_delight.md) 9, TODO `largecontent/mod-additions #46`, `#48`, `#49`, `dishes/ocean #11`, `#12`)
+@@family server/data/food
+@@feature hostile_delight ocean_delight
 @@date 2026-11-20
 @@jars creativecommon creativedelight
 @@sources feature_writeup/hostile_delight.md feature_writeup/ocean_delight.md development/creativeDelight/src/main/resources/kubejs_startup/hostiledelight/hostile_items.js kubejs/data/creativedelight/kubejs/hostiledelight/recipes.js kubejs/data/creativedelight/kubejs/salt/tags.js kubejs/data/creativedelight/kubejs/oceansdelight/loot.js kubejs/data/creativedelight/kubejs/oceansdelight/recipes.js development/creativeDelight/src/main/resources/data/creativedelight/swaps/merges_oceansdelight.json development/creativeDelight/members/oceans/src/main/resources/data/forge/loot_modifiers/global_loot_modifiers.json
@@ -87,6 +93,7 @@ look hand: the lone-cookie row's note reads "These don't mix: one kind per jar."
 @@table
 ## SQ-HTD-01 | rotten foods are hazard with 20% Poison II 5 s; three are no longer saltable
 @group A
+@reviewed 2026-12-08
 @commands `cdevtest food` each of the six; `cdevtest tag item salt:can_be_salted`; `cdevtest tag item creativedelight:food_type/hazard`
 @pass Rotten Ham, Cooked Rotten Ham, Rotten Pie, Green Pie, Fried Turtle Egg and Suspicious Bacon and Eggs each list `minecraft:poison` amplifier 1, 100 ticks, chance 0.2, hunger and saturation as before (2/0.1, 4/0.3, 4/0.3, 5/0.4, 5/0.4, 8/1.0); all six in the hazard type tag; the salt tag has no rottenpie, greenpie or suspiciousbaconandaggs, still has cookedrottenham
 @fails `hostile_items.js` modification not applied (MCreator item builds its FoodProperties elsewhere); `food_types.js` hostiledelight part stale in the jar
@@ -122,10 +129,12 @@ reject verb=\S+ .*done=0
 
 ## SQ-HTD-04 | Frozen Flesh removed: no recipe, no food type tag
 @group A
+@reviewed 2026-12-08
 @commands `cdevtest recipes hostiledelight:ffleshrecp`; tag probe `creativedelight:food_type/hazard`
 @pass the recipe is absent; the hazard tag does not hold Frozen Flesh and still holds Rotten Ham
 @fails CD jar older than the `hostile_items.js` push (restart needed); `recipes.js` removal not reached
 @jars creativedelight
+@absent hostiledelight:ffleshrecp (removed recipe the negative test gives)
 > cdevtest recipes hostiledelight:ffleshrecp
 > cdevtest tag item creativedelight:food_type/hazard
 waitlog verb=tag kind=item tag=creativedelight:food_type/hazard 60
@@ -135,6 +144,7 @@ reject verb=tag kind=item tag=creativedelight:food_type/hazard .*hostiledelight:
 reject verb=\S+ .*done=0
 
 ## CQ-HTD-03 | names: Green Eggs and Ham, Magma Gummy, Slime Gummy, Guardian Shell
+@family client/tooltips/food
 @group client
 @commands JEI search: green eggs, gummy, guardian shell
 @pass the names read Green Eggs and Ham, Magma Gummy, Slime Gummy and Guardian Shell, on their old sprites; no "Suspicious Bacon And Eggs", "Magma Brownie", "Slime Brownie" or plain "Guardian" item
@@ -184,6 +194,8 @@ reject verb=\S+ .*done=0
 
 @@section 4
 @@title SQ-CP, SQ-FF, SQ-CDFL owner rows G2b: compost rot and dirt slots, misc baked and gingerbread, bone broth fluid, 2026-11-20 ([composting.md](../composting.md) 3, [food_families.md](../food_families.md), [oven.md](../oven.md), [recipes_cooking.md](../recipes_cooking.md), TODO `farming/composting #5`, `#6`, `baking/baked-goods #39`, `dishes/ingredients #36`)
+@@family server/data/farming
+@@feature composting food_families oven recipes_cooking
 @@date 2026-11-20
 @@jars creativecommon creativedelight
 @@sources feature_writeup/composting.md feature_writeup/food_families.md feature_writeup/oven.md feature_writeup/recipes_cooking.md kubejs/data/creativedelight/kubejs/creativedelight/compost_tags.js kubejs/data/creativedelight/kubejs/vintagedelight/recipes.js development/creativeDelight/src/main/resources/kubejs_startup/vintagedelight/compost.js kubejs/data/creativedelight/kubejs/creativedelight/baking.js tools/food_families.py development/creativeDelight/src/main/resources/kubejs_startup/creativedelight/fluids.js kubejs/data/creativedelight/kubejs/creativedelight/fluid_tags.js development/creativeDelight/src/main/resources/kubejs_startup/creativedelight/cd_food.js kubejs/data/creativedelight/kubejs/farmersdelight/recipes.js
@@ -284,6 +296,7 @@ look the count is 0 (no Adding duplicate key ERROR for the bone broth soft fluid
 reject verb=\S+ .*done=0
 
 ## CQ-CDFL-02 | bone broth fluid looks like the jar's soup in JEI, a tank and a basin
+@family client/jei/farming
 @group A
 @commands client: JEI search Bone Broth (fluids); a Create Spout over a Basin with bone broth fluid; fill a bowl
 @pass JEI lists the Bone Broth fluid with the soup sprite tinted tan (as in a Supplementaries jar), not purple-black; JEI shows the spout and drain recipes at 250 mB; the basin shows the fluid; a Spout fills an empty bowl into Bone Broth
@@ -292,6 +305,8 @@ look hand: the fluid's look in JEI, the basin and a fluid tank
 
 @@section 5
 @@title SQ-RM, SQ-RW, SQ-CP owner rows G3: polished iron bars polishing, IE stripped-log sawmill duplicates, compost dirt slot, 2026-11-21 ([recipes_metal.md](../recipes_metal.md), [recipes_wood.md](../recipes_wood.md) F4, [composting.md](../composting.md) 3, TODO `recipes/metal #5`, `recipes/wood #1`, `farming/composting #5`)
+@@family server/data/farming
+@@feature composting recipes_metal recipes_wood
 @@date 2026-11-21
 @@jars creativecommon creativedelight creativeengineering
 @@sources feature_writeup/recipes_metal.md feature_writeup/recipes_wood.md feature_writeup/composting.md kubejs/data/creativeengineering/kubejs/metal/metal_building.js kubejs/data/creativeengineering/kubejs/wood/bark.js kubejs/data/creativeengineering/kubejs/wood/sawdust.js
@@ -328,6 +343,7 @@ expect verb=rdetail id=creativeengineering:sawmill/stripped_oak_log-oak_planks s
 reject verb=\S+ .*done=0
 
 ## SQ-CP-04 | Organic Compost recipes take any compost dirt block in the dirt slot
+@family server/player/farming
 @group A
 @commands rdetail the four Organic Compost ids; client: JEI recipes for Organic Compost
 @pass the two crafting and two Create mixing recipes exist; their dirt slot cycles dirt, coarse dirt, rooted dirt, podzol, moss block, mud, humus and silt in JEI; crafting one with podzol works
@@ -362,6 +378,8 @@ count \[c3\] .*craft: no recipe == 1
 
 @@section 6
 @@title SQ-GR owner rows G4: End gear recipes read Creative Equipment's config, 2026-11-21 ([gear_tuning.md](../gear_tuning.md) 3, TODO `gear/tuning #12`)
+@@family server/data/gear
+@@feature gear_tuning
 @@date 2026-11-21
 @@jars creativecommon creativeequipment
 @@sources feature_writeup/gear_tuning.md development/creativeEquipment/src/main/java/com/SaintAlfonzo/creativeequipment/CEQConfig.java kubejs/data/creativeequipment/kubejs/equipment/end_gear.js development/creativeCommon/src/main/resources/kubejs_startup/creativecommon/func/neoCraftHelper.js

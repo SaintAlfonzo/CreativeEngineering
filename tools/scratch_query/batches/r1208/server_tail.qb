@@ -1,0 +1,435 @@
+# SPDX-License-Identifier: GPL-3.0-only
+# Scratch run r1208fr (2026-12-08): server rows for Testing TODO rows whose server tier was open with no runnable row
+# (perf/runs/r1208fr/backlog/tail_server_rows.txt). Each title names its TODO row for the runner's row map.
+# Group A superflat (ground top y -61), own area x 24000-24223, z 24000-24031; no row needs a normal world.
+# Rows SQ-RPI-104, -107 to -110 rewrite the steps of r1203/w1_gameplay.qb SQ-RPI-99 to -103 (verdicts r1203d s20,
+# r1204e s03) under new ids, with the TODO row in the title and LOOKs turned into checks.
+# Not here (no server half to test): food-tuning #50 (a slot is filled only from the client screen, no server verb),
+# #55 (client FOV event), #56 (client lang script), tooling/scratch-1115-follow-ups #24 (Diet Log screen layout).
+
+@@section 1
+@@title r1208fr server tail: data reads (creativedelight/framework #14, food-tuning #49)
+@@family server/data/food
+@@feature raspberry_pie
+@@phase server
+@@date 2026-12-08
+@@reviewed 2026-12-08
+@@jars creativedelight solraspberrypie
+@@sources feature_writeup/old_plans_need_execute/plan_cb_publish.md feature_writeup/raspberry_pie.md
+@@code development/creativeDelight/src/main/resources/kubejs_startup/creativedelight/cultures.js development/creativeDelight/src/main/resources/kubejs_startup/creativedelight/baking_ingredients.js defaultconfigs/solraspberrypie/ladder.json development/solRaspberryPie/src/main/java/com/SaintAlfonzo/solraspberrypie/ladder
+@@table world
+
+## SQ-CBA-19 | culture and dough blocks registered, jar holds their textures and the startup scripts point there (creativedelight/framework #14)
+@group A
+@commands `/cdevtest reg block` for the 7 culture and 6 dough blocks; shell: the srv Creative Delight jar's `block/culture_block/` and `block/dough_block/` textures and the `.textureAll(...)` lines of `cultures.js` and `baking_ingredients.js`
+@pass 7 culture blocks and 6 dough blocks registered; the jar holds all 13 textures under `textures/block/culture_block/` and `textures/block/dough_block/`; both scripts set `.textureAll(<ns>:block/culture_block/<id>)` / `block/dough_block/<id>` (shell exits 0, `CBA19 textures=13 textureAll=2`); the missing-texture look itself is client (SQ-MIN-05, CQ-CBA-01)
+@fails jar built before 2026-11-06 (no `textureAll`), textures moved in the jar; `cultures.js`, `baking_ingredients.js` in development/creativeDelight kubejs_startup
+@jars creativedelight
+> cdevtest reg block ^creativedelight:(beef|pork|mutton|poultry|rabbit|cod|salmon)_culture_block$
+> cdevtest reg block ^creativedelight:(gingerdough|cookie_dough|sweet_potato_dough|oat_dough|cucumber_dough|sourdough)_block$
+expect verb=reg kind=block regex=\S*culture_block\S* n=7\b
+expect verb=reg kind=block regex=\S*sourdough\S* n=6\b
+shell J=$(ls mods/creativedelight-*.jar | head -1); n=$(unzip -l "$J" | grep -cE 'assets/creativedelight/textures/block/(culture_block/(beef|pork|mutton|poultry|rabbit|cod|salmon)_culture_block|dough_block/(gingerdough|cookie_dough|sweet_potato_dough|oat_dough|cucumber_dough|sourdough)_block)\.png$'); t=$(unzip -p "$J" kubejs_startup/creativedelight/cultures.js kubejs_startup/creativedelight/baking_ingredients.js | grep -cE "textureAll\([cd]\[0\]\.replace\(':', ':block/(culture|dough)_block/'\)\)"); echo "CBA19 jar=$J textures=$n textureAll=$t"; [ "$n" = 13 ] && [ "$t" = 2 ]
+reject (\[cdevtest\] .*(done=0|error=)|Unknown or incomplete command|Incorrect argument for command)
+
+## SQ-RPI-106 | ladder replacements: Clinging replaces Climbing, Recovering replaces Poison and Wither Immunity (food-tuning #49)
+@family server/load/food
+@group A
+@commands Fresh world (ladder seeded from defaultconfigs); start line and warnings in `latest.log`; shell reads the world's `serverconfig/solraspberrypie/ladder.json` pool `replaces` fields
+@pass start line `Diet ladder: N rungs, 5 slots, N pool effects` with no `replaces:` warning; pool `alexsmobs:clinging` replaces `vinery:climbing_effect`, `fruitsdelight:recovering` replaces `alexsmobs:poison_resistance` and `creativecommon:wither_immunity`, every replaced id is itself in the pool (shell exits 0); the slot, picker and chat-line half is the client row CQ-RPI-74
+@fails `LadderLoader` replaces parse (V-warnings `replaces: ...`), `tools/gen_rp_ladder.py` (rp_ladder.json `replaces`), world seeded from an old copy (`/solrp ladder reset`)
+@jars solraspberrypie
+bootexpect Diet ladder: [0-9]+ rungs, 5 slots, [0-9]+ pool effects
+bootreject Diet ladder \(.*\): .*replaces:
+shell L=$(sed -n "s/^level-name=//p" server.properties); python3 -c 'import json,sys; d=json.load(open(sys.argv[1])); pool={e["effect"]: e.get("replaces", []) for e in d["pool"]}; r={k: sorted(v) for k, v in pool.items() if v}; print("RPI106 replaces", r); bad=[x for v in r.values() for x in v if x not in pool]; print("RPI106 not in pool", bad); ok=r.get("alexsmobs:clinging")==["vinery:climbing_effect"] and r.get("fruitsdelight:recovering")==["alexsmobs:poison_resistance","creativecommon:wither_immunity"] and not bad; print("RPI106", "ok" if ok else "BAD"); sys.exit(0 if ok else 1)' "$L/serverconfig/solraspberrypie/ladder.json"
+
+@@section 2
+@@title r1208fr server tail: cave carrot soils and light (farming/crops #57)
+@@family server/player/farming
+@@feature crop_yields crops
+@@phase server
+@@date 2026-12-08
+@@reviewed 2026-12-08
+@@jars creativedelight creativecommon creativecalendar
+@@sources feature_writeup/crop_yields.md feature_writeup/crops.md
+@@table world
+
+## SQ-SY-22 | cave carrots plant on farmland soils only, grow in light, not in the dark (farming/crops #57)
+@group A
+@commands a Cave Carrot used on Farmland, Rich Farmland, Fertile Soil (mulch block), Rich Soil, Dirt and Stone; one planted crop under open sky and one set inside a closed stone shell (walls 2 away, light 0), each given 100 random ticks
+@pass planted on Farmland, Rich Farmland and Fertile Soil; nothing placed on Rich Soil, Dirt or Stone (crop_yields.md 5: farmland only); the open crop's age above 0, the dark crop's age 0 with `light_block=0 light_sky=0` (grows at light 9 or more, no cave exemption)
+@fails Miner's Delight member `CaveCarrotBlock` (plain CropBlock, `mayPlaceOn` farmland), the soil mixins and tags (`farmersdelight:rich_soil_farmland`, `immersive_weathering:mulch_block`), Creative Calendar crop seasons (cave type by height) if the open crop stays at 0
+pace 0.3
+> gamerule doDaylightCycle false
+> gamerule doMobSpawning false
+> time set 6000
+> weather clear 1000000
+> forceload add 24192 24000 24223 24015
+sleep 2
+> fill 24192 -60 24000 24223 -55 24015 minecraft:air
+> setblock 24195 -61 24004 minecraft:farmland[moisture=7]
+> cdevtest use 24195 -61 24004 held=miners_delight:cave_carrot face=up stand=24195,-60,24006
+> execute if block 24195 -60 24004 miners_delight:cave_carrots run say SY22 planted_F
+> setblock 24198 -61 24004 farmersdelight:rich_soil_farmland[moisture=7]
+> cdevtest use 24198 -61 24004 held=miners_delight:cave_carrot face=up stand=24198,-60,24006
+> execute if block 24198 -60 24004 miners_delight:cave_carrots run say SY22 planted_RF
+> setblock 24201 -61 24004 immersive_weathering:mulch_block
+> cdevtest use 24201 -61 24004 held=miners_delight:cave_carrot face=up stand=24201,-60,24006
+> execute if block 24201 -60 24004 miners_delight:cave_carrots run say SY22 planted_M
+> setblock 24204 -61 24004 farmersdelight:rich_soil
+> cdevtest use 24204 -61 24004 held=miners_delight:cave_carrot face=up stand=24204,-60,24006
+> execute unless block 24204 -60 24004 minecraft:air run say SY22 planted_R
+> setblock 24207 -61 24004 minecraft:dirt
+> cdevtest use 24207 -61 24004 held=miners_delight:cave_carrot face=up stand=24207,-60,24006
+> execute unless block 24207 -60 24004 minecraft:air run say SY22 planted_D
+> setblock 24210 -61 24004 minecraft:stone
+> cdevtest use 24210 -61 24004 held=miners_delight:cave_carrot face=up stand=24210,-60,24006
+> execute unless block 24210 -60 24004 minecraft:air run say SY22 planted_S
+expect SY22 planted_F
+expect SY22 planted_RF
+expect SY22 planted_M
+reject SY22 planted_(R|D|S)\b
+# light: a closed stone shell, interior 3 x 3 x 3, crop in the middle (no wall or roof next to it)
+> fill 24214 -61 24008 24218 -57 24012 minecraft:stone hollow
+> setblock 24216 -61 24010 minecraft:farmland[moisture=7]
+> setblock 24216 -60 24010 miners_delight:cave_carrots[age=0]
+> cdevtest tickwarp 40
+waitlog verb=tickwarp end=done 60
+> cdevtest state 24216 -60 24010
+expect verb=state pos=24216,-60,24010 state="miners_delight:cave_carrots\[age=0\]" .*light_block=0 light_sky=0\b
+> cdevtest randomtick 24195 -60 24004 24195 -60 24004 100
+> cdevtest randomtick 24216 -60 24010 24216 -60 24010 100
+> cdevtest state 24195 -60 24004
+> cdevtest state 24216 -60 24010
+expect verb=state pos=24195,-60,24004 state="miners_delight:cave_carrots\[age=[1-7]\]"
+count verb=state pos=24216,-60,24010 state="miners_delight:cave_carrots\[age=0\]" == 2
+> fill 24192 -61 24000 24223 -55 24015 minecraft:air
+reject (\[cdevtest\] .*(done=0|error=)|Unknown (item|block|block type|entity)|Incorrect argument for command|Unknown or incomplete command|That position is not loaded)
+
+@@section 3
+@@title r1208fr server tail: Raspberry Pie effects (food-tuning #51, #52, #53, #54, #57)
+@@family server/player/food
+@@feature raspberry_pie
+@@phase server
+@@date 2026-12-08
+@@reviewed 2026-12-08
+@@jars creativecommon creativedelight creativebrewing solraspberrypie creativedevtools
+@@sources feature_writeup/raspberry_pie.md
+@@code development/creativeCommon/src/main/java/com/SaintAlfonzo/creativecommon/effect development/creativeCommon/src/main/java/com/SaintAlfonzo/creativecommon/mixin
+@@table world
+
+## SQ-RPI-108 | Emptiness carries Patrol Nullifier and Phantom Bane, and takes them along when removed (food-tuning #57)
+@family server/load/food
+@group A
+@commands give a bot Emptiness, read its effects, clear Emptiness, read again
+@pass with Emptiness the bot has `botania:emptiness`, `better_beacons:patrol_nullifier` and `better_beacons:phantom_bane`; after `/effect clear ... botania:emptiness` none is left
+@fails Creative Common `effect.EmptinessParts`, `CompoundEffects` entry `botania:emptiness`
+@jars creativecommon
+@from tools/scratch_query/batches/r1203/w1_gameplay.qb SQ-RPI-101 passed
+> forceload add 24080 24000 24095 24015
+sleep 2
+> pbot spawn em08 24084 -60 24004 minecraft:overworld survival
+sleep 2
+> effect clear em08
+> effect give em08 botania:emptiness 120 0
+sleep 1
+> cdevtest player em08
+> effect clear em08 botania:emptiness
+sleep 1
+> cdevtest player em08
+expect verb=player name=em08 effects=(?=\S*botania:emptiness)(?=\S*better_beacons:patrol_nullifier)(?=\S*better_beacons:phantom_bane)
+expect verb=player name=em08 effects=-
+> pbot remove em08
+reject (\[cdevtest\] .*(done=0|error=)|Unknown (item|block|block type|entity)|Incorrect argument for command|Unknown or incomplete command|That position is not loaded|No player was found)
+
+## SQ-RPI-107 | Steady: slip effects refused and cleared; stone and weighted plates and big dripleaf ignore the holder (food-tuning #51)
+@group A
+@commands a bot walks onto a stone and a light weighted pressure plate and stands on a big dripleaf without effects; then gets Slippery, Steady, Slippery and Slipping again and repeats on fresh blocks
+@pass without Steady both plates power and the dripleaf tilts; with Steady the bot's effects hold `fruitsdelight:astringent` and no slip effect (Slippery given before Steady is cleared, later ones refused), neither plate powers, the second dripleaf stays `tilt=none`; tripwire and the slide on ice are the client row CQ-RPI-77
+@fails Creative Common `effect.SteadyRules`, `mixin/SteadyBlockTriggersMixin` (stone plate), `SteadyWeightedPlateMixin`, `SteadyDripleafMixin`; a control line missing means the bot did not reach the block (moveto end line)
+@jars creativecommon
+@from tools/scratch_query/batches/r1203/w1_gameplay.qb SQ-RPI-100 passed
+> gamerule doMobSpawning false
+> gamerule doDaylightCycle false
+> forceload add 24048 24000 24079 24015
+sleep 2
+> fill 24048 -61 24000 24079 -61 24015 minecraft:stone
+> fill 24048 -60 24000 24079 -55 24015 minecraft:air
+> setblock 24054 -60 24004 minecraft:stone_pressure_plate
+> setblock 24058 -60 24004 minecraft:light_weighted_pressure_plate
+> setblock 24064 -60 24004 minecraft:stone_pressure_plate
+> setblock 24068 -60 24004 minecraft:light_weighted_pressure_plate
+> setblock 24062 -61 24010 minecraft:dirt
+> setblock 24062 -60 24010 minecraft:big_dripleaf[facing=north]
+> setblock 24068 -61 24010 minecraft:dirt
+> setblock 24068 -60 24010 minecraft:big_dripleaf[facing=north]
+> pbot spawn st07 24050 -60 24004 minecraft:overworld survival
+sleep 2
+> effect clear st07
+> pbot moveto st07 24054 24004
+waitlog verb=pbot\.moveto bot=st07 .*end= 20
+> execute if block 24054 -60 24004 minecraft:stone_pressure_plate[powered=true] run say ST07 control_stone
+> pbot moveto st07 24058 24004
+waitlog verb=pbot\.moveto bot=st07 .*end= 20
+> execute unless block 24058 -60 24004 minecraft:light_weighted_pressure_plate[power=0] run say ST07 control_weighted
+> tp st07 24062.5 -59 24010.5
+sleep 1
+> execute unless block 24062 -60 24010 minecraft:big_dripleaf[tilt=none] run say ST07 control_tilt
+> tp st07 24060.5 -60 24004.5
+sleep 2
+> effect give st07 immersiveengineering:slippery 60 0
+> effect give st07 fruitsdelight:astringent 120 0
+> effect give st07 immersiveengineering:slippery 60 0
+> effect give st07 neapolitan:slipping 60 0
+> cdevtest player st07
+> pbot moveto st07 24064 24004
+waitlog verb=pbot\.moveto bot=st07 .*end= 20
+sleep 1
+> execute if block 24064 -60 24004 minecraft:stone_pressure_plate[powered=true] run say ST07 steady_stone
+> pbot moveto st07 24068 24004
+waitlog verb=pbot\.moveto bot=st07 .*end= 20
+sleep 1
+> execute unless block 24068 -60 24004 minecraft:light_weighted_pressure_plate[power=0] run say ST07 steady_weighted
+> tp st07 24068.5 -59 24010.5
+sleep 1
+> execute unless block 24068 -60 24010 minecraft:big_dripleaf[tilt=none] run say ST07 steady_tilt
+expect ST07 control_stone
+expect ST07 control_weighted
+expect ST07 control_tilt
+reject ST07 steady_(stone|weighted|tilt)
+expect verb=player name=st07 effects=\S*fruitsdelight:astringent
+reject verb=player name=st07 effects=\S*(slippery|slipping)
+> pbot remove st07
+> fill 24048 -61 24000 24079 -55 24015 minecraft:air
+reject (\[cdevtest\] .*(done=0|error=)|Unknown (item|block|block type|entity)|Incorrect argument for command|Unknown or incomplete command|That position is not loaded|No player was found)
+
+## SQ-RPI-109 | Prickly I spares tamed animals only, Prickly II passive mobs too (food-tuning #53)
+@family server/entities/food
+@group A
+@commands a bot standing in a cow, a tamed wolf and a husk (all NoAI) with Prickly I, then with Prickly II beside a fresh set
+@pass level I: cow and husk hurt, wolf not; level II: only the husk hurt (the angered iron golem case and the JEI text are the client row CQ-RPI-79)
+@fails Creative Delight hearth member `PricklyEffect.isPassive` / `isPet` (needs a Creative Delight jar of 2026-11-23 or later); a tamed wolf is healed to 20 on load, so it is summoned at 20
+@jars creativedelight
+@from tools/scratch_query/batches/r1203/w1_gameplay.qb SQ-RPI-102 passed
+> gamerule doMobSpawning false
+> gamerule doDaylightCycle false
+> gamerule naturalRegeneration false
+> forceload add 24096 24000 24127 24031
+sleep 2
+> pbot spawn pr09 24100.5 -60 24004.5 minecraft:overworld survival
+sleep 2
+> tp pr09 24100.5 -60 24004.5
+> summon minecraft:cow 24100.5 -60 24004.5 {NoAI:1b,Tags:["pr09c1"],Health:10f}
+> summon minecraft:wolf 24100.5 -60 24004.5 {NoAI:1b,Tags:["pr09w1"],Health:20f,Owner:[I;1,2,3,4]}
+> summon minecraft:husk 24100.5 -60 24004.5 {NoAI:1b,Tags:["pr09h1"],Health:20f}
+> effect give pr09 hearthandharvest:prickly 2 0
+sleep 2
+> execute if entity @e[tag=pr09c1,nbt={Health:10f}] run say PR09A cow_unhurt
+> execute if entity @e[tag=pr09w1,nbt={Health:20f}] run say PR09A wolf_unhurt
+> execute if entity @e[tag=pr09h1,nbt={Health:20f}] run say PR09A husk_unhurt
+> tp pr09 24100.5 -60 24016.5
+> summon minecraft:cow 24100.5 -60 24016.5 {NoAI:1b,Tags:["pr09c2"],Health:10f}
+> summon minecraft:wolf 24100.5 -60 24016.5 {NoAI:1b,Tags:["pr09w2"],Health:20f,Owner:[I;1,2,3,4]}
+> summon minecraft:husk 24100.5 -60 24016.5 {NoAI:1b,Tags:["pr09h2"],Health:20f}
+> effect give pr09 hearthandharvest:prickly 2 1
+sleep 2
+> execute if entity @e[tag=pr09c2,nbt={Health:10f}] run say PR09B cow_unhurt
+> execute if entity @e[tag=pr09w2,nbt={Health:20f}] run say PR09B wolf_unhurt
+> execute if entity @e[tag=pr09h2,nbt={Health:20f}] run say PR09B husk_unhurt
+expect PR09A wolf_unhurt
+reject PR09A (cow|husk)_unhurt
+expect PR09B cow_unhurt
+expect PR09B wolf_unhurt
+reject PR09B husk_unhurt
+> kill @e[type=!minecraft:player,x=24100,y=-60,z=24010,distance=..14]
+> pbot remove pr09
+reject (\[cdevtest\] .*(done=0|error=)|Unknown (item|block|block type|entity)|Incorrect argument for command|Unknown or incomplete command|That position is not loaded|No player was found)
+
+## SQ-RPI-110 | Lava Walker: stands on lava, crouching drops into it (food-tuning #54)
+@group A
+@commands a bot with Lava Walker and Fire Resistance over a 3-deep lava pool (lava top y -56), standing, then sneaking
+@pass standing: the bot's y is at the lava surface (-56.x or -55.x); sneaking: it sinks to the pool floor (-59.x or -58.x); release and the magma burn are the client row CQ-RPI-80
+@fails Creative Brewing Vinery member `LavaWalkerEffect.applyEffectTick` (crouch skips the lift and surface)
+@jars creativebrewing
+@from tools/scratch_query/batches/r1203/w1_gameplay.qb SQ-RPI-103
+> forceload add 24128 24000 24143 24015
+sleep 2
+> fill 24130 -60 24002 24136 -57 24008 minecraft:stone
+> fill 24131 -59 24003 24135 -57 24007 minecraft:lava
+> fill 24128 -56 24000 24143 -52 24015 minecraft:air
+> pbot spawn lw10 24133.5 -55 24005.5 minecraft:overworld survival
+> effect give lw10 minecraft:fire_resistance 120 0
+> effect give lw10 vinery:lava_walker 120 0
+> tp lw10 24133.5 -55 24005.5
+sleep 4
+> data get entity lw10 Pos
+> pbot sneak lw10 on
+sleep 5
+> data get entity lw10 Pos
+expect lw10 has the following entity data: \[24133\.5d, -5[56]\.\d+d, 24005\.5d\]
+expect lw10 has the following entity data: \[24133\.5d, -5[89]\.\d+d, 24005\.5d\]
+> pbot sneak lw10 off
+> pbot remove lw10
+> fill 24130 -60 24002 24136 -57 24008 minecraft:air
+reject (\[cdevtest\] .*(done=0|error=)|Unknown (item|block|block type|entity)|Incorrect argument for command|Unknown or incomplete command|That position is not loaded|No player was found)
+
+## SQ-RPI-111 | Leaf Piercing: a tagged arrow flies through a leaf wall, an untagged one sticks; the trail code runs clean (food-tuning #52)
+@family server/entities/food
+@group A
+@commands two arrows summoned at 1.5 blocks a tick toward a 3-thick persistent oak leaf wall (x 24150 to 24152), one with the entity tag `fruitsdelight:leaf_piercing`; tickwarp 60; both positions
+@pass the tagged arrow lands beyond the wall (x 24153 or more), the untagged one stops at its face (x 24149 to 24150); no exception naming `LeafPiercingTrail` in the log; the particle puff and trail are seen only on a client (CQ-RPI-78)
+@fails Creative Common `mixin/LeafPiercingTrailMixin`, `effect/LeafPiercingTrail` (tag check `arrow.getTags()`); a tagged arrow that also sticks: Fruits Delight may read the shooter's effect, not the tag (then shoot from a bot with the effect: `pbot useitem NAME main 20` with a bow)
+@jars creativecommon
+> gamerule doMobSpawning false
+> forceload add 24144 24000 24191 24015
+sleep 2
+> fill 24144 -61 24000 24191 -61 24015 minecraft:stone
+> fill 24144 -60 24000 24191 -52 24015 minecraft:air
+> fill 24150 -60 24000 24152 -54 24015 minecraft:oak_leaves[persistent=true]
+> summon minecraft:arrow 24146.5 -57.5 24004.5 {Tags:["fruitsdelight:leaf_piercing","lp11a"],Motion:[1.5d,0.0d,0.0d],pickup:0b}
+> summon minecraft:arrow 24146.5 -57.5 24010.5 {Tags:["lp11b"],Motion:[1.5d,0.0d,0.0d],pickup:0b}
+> cdevtest tickwarp 60
+waitlog verb=tickwarp end=done 60
+> data get entity @e[tag=lp11a,limit=1] Pos
+> data get entity @e[tag=lp11b,limit=1] Pos
+expect has the following entity data: \[24(15[3-9]|1[6-9]\d)\.\d+d, \S+, 24004\.5d\]
+expect has the following entity data: \[24(149|150)\.\d+d, \S+, 24010\.5d\]
+reject LeafPiercingTrail.*(Exception|Error)|Exception.*LeafPiercing
+> kill @e[type=minecraft:arrow,x=24168,y=-58,z=24008,distance=..30]
+> fill 24144 -61 24000 24191 -52 24015 minecraft:air
+reject (\[cdevtest\] .*(done=0|error=)|Unknown (item|block|block type|entity)|Incorrect argument for command|Unknown or incomplete command|That position is not loaded|No entity was found)
+
+@@section 4
+@@title r1208fr server tail: Raspberry Pie diet data from a bot eating (food-tuning #3, #14, #25)
+@@family server/player/food
+@@feature food_dictionary raspberry_pie
+@@phase server
+@@date 2026-12-08
+@@reviewed 2026-12-08
+@@jars solraspberrypie creativedevtools
+@@sources feature_writeup/raspberry_pie.md feature_writeup/food_dictionary.md
+@@code development/solRaspberryPie/src/main/java/com/SaintAlfonzo/solraspberrypie/mixin/FoodListMixin.java development/solRaspberryPie/src/main/java/com/SaintAlfonzo/solraspberrypie/mixin/CarrotFoodListMixin.java development/solRaspberryPie/src/main/java/com/SaintAlfonzo/solraspberrypie/data
+@@table world
+
+## SQ-RPI-104 | unlocks wait for the unique-food gate (food-tuning #25)
+@group A
+@commands a fresh bot eats 4 different foods, `/solrp diversity get`, then a fifth, get again (minFoodsToActivate 5, raspberry_pie.md 12.4 gate)
+@pass after four foods `highest 0.00` (current above 0: foods count, unlocks wait); after the fifth highest above 0; the unlock chat lines are the client half
+@fails `RpData.gateOpened`, `GateFoods` (FoodListMixin `solrp_gateFoods`), world `serverconfig/solraspberrypie-server.toml` `uniqueFoodsToActivate`
+@jars solraspberrypie
+@from tools/scratch_query/batches/r1203/w1_gameplay.qb SQ-RPI-99
+> gamerule doMobSpawning false
+> gamerule doDaylightCycle false
+> gamerule naturalRegeneration false
+> forceload add 24000 24000 24015 24015
+sleep 2
+> pbot spawn rp04 24004 -60 24004 minecraft:overworld survival
+sleep 2
+> solrp reset rp04
+> pbot hunger rp04 2
+> pbot inv rp04 set 0 minecraft:apple 1
+> pbot inv rp04 select 0
+> pbot eat rp04
+waitlog verb=pbot\.useitem bot=rp04 end=finish item=minecraft:apple 30
+> pbot hunger rp04 2
+> pbot inv rp04 set 0 minecraft:bread 1
+> pbot inv rp04 select 0
+> pbot eat rp04
+waitlog verb=pbot\.useitem bot=rp04 end=finish item=minecraft:bread 30
+> pbot hunger rp04 2
+> pbot inv rp04 set 0 minecraft:cooked_beef 1
+> pbot inv rp04 select 0
+> pbot eat rp04
+waitlog verb=pbot\.useitem bot=rp04 end=finish item=minecraft:cooked_beef 30
+> pbot hunger rp04 2
+> pbot inv rp04 set 0 minecraft:carrot 1
+> pbot inv rp04 select 0
+> pbot eat rp04
+waitlog verb=pbot\.useitem bot=rp04 end=finish item=minecraft:carrot 30
+> solrp diversity get rp04
+> pbot hunger rp04 2
+> pbot inv rp04 set 0 minecraft:cooked_mutton 1
+> pbot inv rp04 select 0
+> pbot eat rp04
+waitlog verb=pbot\.useitem bot=rp04 end=finish item=minecraft:cooked_mutton 30
+> solrp diversity get rp04
+expect rp04: food diversity (0\.0*[1-9]|[1-9])\S*, highest 0(\.0+)?\s*$
+expect rp04: food diversity \S+, highest (0\.0*[1-9]|[1-9])
+> pbot remove rp04
+reject (\[cdevtest\] .*(done=0|error=)|Unknown (item|block|block type|entity)|Incorrect argument for command|Unknown or incomplete command|That position is not loaded|No player was found)
+
+## SQ-RPI-105 | meal log keeps every meal, newest first, duplicates kept (food-tuning #3)
+@group A
+@commands a fresh bot eats apple, bread, apple; read `ForgeCaps."solapplepie:food".solrp_meals`
+@pass `["minecraft:apple", "minecraft:bread", "minecraft:apple"]` (newest first, the repeat kept; raspberry_pie.md 12.6 "Last meals"); the Last 32 Meals grid is the client half (CQ-RPI-57)
+@fails `FoodListMixin.solrp$countUnique` (meal log `addFirst`), `MealLog.length` (Apple Pie `endDecay`), save key `solrp_meals`
+@jars solraspberrypie
+> gamerule doMobSpawning false
+> gamerule naturalRegeneration false
+> forceload add 24016 24000 24031 24015
+sleep 2
+> pbot spawn ml05 24020 -60 24004 minecraft:overworld survival
+sleep 2
+> solrp reset ml05
+> pbot hunger ml05 2
+> pbot inv ml05 set 0 minecraft:apple 1
+> pbot inv ml05 select 0
+> pbot eat ml05
+waitlog verb=pbot\.useitem bot=ml05 end=finish item=minecraft:apple 30
+> pbot hunger ml05 2
+> pbot inv ml05 set 0 minecraft:bread 1
+> pbot inv ml05 select 0
+> pbot eat ml05
+waitlog verb=pbot\.useitem bot=ml05 end=finish item=minecraft:bread 30
+> pbot hunger ml05 2
+> pbot inv ml05 set 0 minecraft:apple 1
+> pbot inv ml05 select 0
+> pbot eat ml05
+waitlog verb=pbot\.useitem bot=ml05 end=finish item=minecraft:apple 30
+> data get entity ml05 ForgeCaps."solapplepie:food".solrp_meals
+expect ml05 has the following entity data: \["minecraft:apple", "minecraft:bread", "minecraft:apple"\]
+> pbot remove ml05
+reject (\[cdevtest\] .*(done=0|error=)|Unknown (item|block|block type|entity)|Incorrect argument for command|Unknown or incomplete command|That position is not loaded|No player was found|Found no elements matching)
+
+## SQ-FDI-07 | Food Dictionary unlock order stored on first eat and saved (food-tuning #14)
+@group A
+@commands a fresh bot eats apple, bread, apple, cooked beef; read `ForgeCaps."solcarrot:food".solrp_unlockOrder`; remove the bot, spawn it again (saved player data), read again
+@pass both reads `["minecraft:apple", "minecraft:bread", "minecraft:cooked_beef"]` (first eat appended once, repeat not added; food_dictionary.md "Sorting": newest-unlock state sorts from this list); the sort button and its states are the client rows CQ-FDI-02 to -04
+@fails Raspberry Pie `CarrotFoodListMixin` (`solrp_unlockOrder`, gated on solcarrot 1.19.2-1.14.0 in RpMixinPlugin)
+@jars solraspberrypie
+> gamerule doMobSpawning false
+> gamerule naturalRegeneration false
+> forceload add 24032 24000 24047 24015
+sleep 2
+> pbot spawn fd07 24036 -60 24004 minecraft:overworld survival
+sleep 2
+> solrp reset fd07 carrot
+> pbot hunger fd07 2
+> pbot inv fd07 set 0 minecraft:apple 1
+> pbot inv fd07 select 0
+> pbot eat fd07
+waitlog verb=pbot\.useitem bot=fd07 end=finish item=minecraft:apple 30
+> pbot hunger fd07 2
+> pbot inv fd07 set 0 minecraft:bread 1
+> pbot inv fd07 select 0
+> pbot eat fd07
+waitlog verb=pbot\.useitem bot=fd07 end=finish item=minecraft:bread 30
+> pbot hunger fd07 2
+> pbot inv fd07 set 0 minecraft:apple 1
+> pbot inv fd07 select 0
+> pbot eat fd07
+waitlog verb=pbot\.useitem bot=fd07 end=finish item=minecraft:apple 30
+> pbot hunger fd07 2
+> pbot inv fd07 set 0 minecraft:cooked_beef 1
+> pbot inv fd07 select 0
+> pbot eat fd07
+waitlog verb=pbot\.useitem bot=fd07 end=finish item=minecraft:cooked_beef 30
+> data get entity fd07 ForgeCaps."solcarrot:food".solrp_unlockOrder
+> pbot remove fd07
+sleep 2
+> pbot spawn fd07 24036 -60 24004 minecraft:overworld survival
+sleep 2
+> data get entity fd07 ForgeCaps."solcarrot:food".solrp_unlockOrder
+count fd07 has the following entity data: \["minecraft:apple", "minecraft:bread", "minecraft:cooked_beef"\] == 2
+> pbot remove fd07
+reject (\[cdevtest\] .*(done=0|error=)|Unknown (item|block|block type|entity)|Incorrect argument for command|Unknown or incomplete command|That position is not loaded|No player was found|Found no elements matching)

@@ -4,6 +4,8 @@
 
 @@section 1
 @@title SQ-HOP / Hearth and Harvest hops, tilled end stone, stomping basin, 2026-11-14 ([plan_bugfix_1114.md](../plan_bugfix_1114.md) 3.1, 3.2, 3.10; [hearth_and_harvest.md](../hearth_and_harvest.md) J75, J76; TODO `largecontent/mod-additions #70`, `#71`, `#73`, `#75`)
+@@family server/player/farming
+@@feature hearth_and_harvest
 @@date 2026-11-14
 @@jars creativedelight powergrid
 @@sources feature_writeup/old_plans_need_execute/plan_bugfix_1114.md feature_writeup/hearth_and_harvest.md
@@ -40,6 +42,7 @@ expect verb=player name=G .*main=hearthandharvest:hops\*1
 reject \[cdevtest\] verb=\S+ done=0
 
 ## SQ-HOP-03 | hops vine grows to age 3 at randomTickSpeed 3000 in 10 s (open sky, mid autumn)
+@family server/blocks/farming
 @group A
 @commands `/setblock 602 -60 520 minecraft:oak_log`; `/setblock 602 -60 521 hearthandharvest:hops_vine[north=true,age=0]`; `/cdevtest randomtick 602 -60 521 602 -60 521 150` (was randomTickSpeed 3000 for 10 s); `/execute if block 602 -60 521 hearthandharvest:hops_vine[age=3]`; `/gamerule randomTickSpeed 3`
 @pass "Test passed" (open sky, light 15). Out of season the crop season may stop growth: run at an in-season date
@@ -129,6 +132,7 @@ expect HOP05-unsterilized$
 reject \[cdevtest\] verb=\S+ done=0
 
 ## SQ-HOP-06 | hops vine chunks over four forest sites: 1 to 20 in 1024 chunks
+@family server/worldgen/features
 @phase worldgen
 @group B (fresh world)
 @commands Four located forests, 256 chunks each: `/zhh2 countset` of `hearthandharvest:hops_vine` and `farmersdelight:wild_carrots`; a shell check sums the chunks
@@ -136,12 +140,15 @@ reject \[cdevtest\] verb=\S+ done=0
 @fails `worldgen/placed_feature/wild/wild_hops.json` (rarity 96, `MOTION_BLOCKING_NO_LEAVES`), `TrunkVineFeature` (trunk search: a log with a non-log below within origin y-6..+10); zero vines at both sites with carrots present: the feature is not placed (Brewing jar out)
 @from batches/r1115/p5_b1.qb
 @jars creativedelight powergrid
-@reviewed 2026-11-26
+@reviewed 2026-12-08
 # self-contained since 2026-11-26 (r1126q, BATCH-FAULT in r1124fx: the row had no steps and was judged from another step's lines); steps of SQ-HH-304 plus the compare
 # 240 blocks per side span at most 16 chunks; a 256-chunk box needs about 300 s to load
+# locate biome reads the biome source and needs no loaded chunk; the origin chunk is forceloaded only so the row stands alone (r1208fr prescreen)
+> forceload add -300 0
 > execute positioned -300 70 0 run locate biome minecraft:forest
 waitlog (minecraft:forest is at \[|Could not find) 300
 capture P is at \[(-?\d+), (~|-?\d+), (-?\d+)\]
+> forceload remove -300 0
 > forceload add {P1-120} {P3-120} {P1+119} {P3+119}
 sleep 300
 > zhh2 countset {P1-120} 40 {P3-120} {P1+119} 120 {P3+119} hearthandharvest:hops_vine,farmersdelight:wild_carrots
@@ -185,6 +192,7 @@ shell python3 -c "import sys; h={HP}+{HQ}+{HS}+{HT}; w={WP}+{WQ}+{WS}+{WT}; prin
 reject \[zhh2\] .*(error|Error)
 
 ## SQ-HOP-15 | judged from SQ-HH-304's countsets: wild carrots and adzuki sprouts found in the forest boxes (chance 60, rarity 64)
+@family server/worldgen/features
 @phase worldgen
 @group B (fresh world, with SQ-HH-304)
 @commands As SQ-HH-304 (two located forests, 256 chunks each, seed 8675309) with two more countsets on the same boxes: `farmersdelight:wild_carrots` and `neapolitan:adzuki_sprouts`; `shell grep -A3 "wild_carrots\]" config/farmersdelight-common.toml`
@@ -239,6 +247,7 @@ expect verb=player name=G .*main=hearthandharvest:hops\*1
 look "Test passed"
 
 ## SQ-HOP-08 | hops lattice grows to age 4 in the open at randomTickSpeed 3000 in 15 s; a dark one (stone box, light 0) stays age 1
+@family server/blocks/farming
 @group A
 @commands Lattice as -07 at 612 with `[age=1,grape=hops]`; `/cdevtest randomtick` 220 on each lattice (was randomTickSpeed 3000 for 15 s); `/execute if block 612 -60 521 vinery:grapevine_lattice[age=4,grape=hops]`; `/gamerule randomTickSpeed 3`; a second lattice under a stone roof at light 0 (`/fill` a 3x3 box around it) does not grow
 @pass "Test passed" in the open; the dark one stays age 1
@@ -361,6 +370,7 @@ reject \[cdevtest\] verb=\S+ done=0
 look watch lines: loaded states (grape none), then grape=hops after the 75 random ticks on the two lattices (the old 5 s at randomTickSpeed 3000); 624 loads as endercrop:tilled_end_stone (outside the randomtick box)
 
 ## CQ-HOP-01
+@family client/world/farming
 @group client
 @commands Place hops vines at age 0 to 3 on a log, and lattices with hops at age 1 to 4; open JEI on `hearthandharvest:hops`
 @pass vine and lattice stages show the white jungle grape art (tinted green, cutout, no missing texture); JEI: Grape Planting has a vine page (logs) and a lattice page for hops; Grape Stomping has no hops page; lattice tooltip "Plant jungle grape seeds or hops on it"
@@ -388,6 +398,7 @@ bootexpect hops states drawn with the white jungle grape models: \d+
 bootreject (?i)missing texture.*hearthandharvest:hops
 look vine and lattice stages show the white jungle grape art tinted green, cutout, no missing texture; JEI: Grape Planting has a vine page and a lattice page for hops, Grape Stomping has no hops page
 ## SQ-HH-304 (rewritten)
+@family server/worldgen/features
 @phase worldgen
 @group B
 @commands As SQ-HH-304 above, counting `hearthandharvest:hops_vine` instead of `hearthandharvest:wild_hops`
@@ -601,6 +612,8 @@ look `remainder 3`; basin slots empty both times; use PASS (or not SUCCESS) and 
 
 @@section 2
 @@title SQ-HOP hops harvest and fertilizer, rug crack overlay, 2026-11-16 ([plan_small_fixes_1116.md](../plan_small_fixes_1116.md) P2 R4, R5; [hearth_and_harvest.md](../hearth_and_harvest.md) 4.9, HNH-101, HNH-102; TODO `largecontent/mod-additions #89`, `#63`)
+@@family server/player/farming
+@@feature hearth_and_harvest
 @@date 2026-11-16
 @@jars creativebrewing creativecommon creativedelight
 @@sources feature_writeup/hearth_and_harvest.md development/creativeDelight/members/hearth/src/main/java/com/SaintAlfonzo/creativedelight/hearth/block/HopsVineBlock.java kubejs/data/creativedelight/kubejs/hearthandharvest/tags.js kubejs/data/creativedelight/kubejs/hearthandharvest/machine_tags.js
@@ -671,6 +684,7 @@ expect verb=items .*hearthandharvest:hops:[12]\b
 look bone meal used once and the vine grown; the bag damaged, not used up; the ripe vine picked with the fertilizer kept
 
 ## SQ-HOP-14 | tags: #creativedelight:bonemeal_like holds the five fertilizers; block tag #creativedelight:clip_break_overlay holds the three rugs
+@family server/data/farming
 @group A
 @commands `/cdevtest tag item creativedelight:bonemeal_like`; `/cdevtest tag block creativedelight:clip_break_overlay`
 @pass item tag n=5 (`create:tree_fertilizer`, `botania:fertilizer`, `immersiveengineering:fertilizer`, `hearthandharvest:fertilizer_bag`, `vintagedelight:organic_mash`); block tag n=3 (`hearthandharvest:straw_rug`, `hearthandharvest:hay_rug`, `farmersdelight:canvas_rug`)
@@ -691,6 +705,8 @@ look the item tag lists the five fertilizers, the block tag the three rugs
 
 @@section 3
 @@title SQ-HOP no Creative Brewing: hops content absent, 2026-11-14 ([plan_bugfix_1114.md](../plan_bugfix_1114.md) 3.1; [hearth_and_harvest.md](../hearth_and_harvest.md); moved out of section 1 on 2026-11-18, plan_rowfix_r1118 R4)
+@@family server/data/farming
+@@feature hearth_and_harvest
 @@date 2026-11-14
 @@jars creativedelight powergrid
 @@sources feature_writeup/old_plans_need_execute/plan_bugfix_1114.md feature_writeup/hearth_and_harvest.md

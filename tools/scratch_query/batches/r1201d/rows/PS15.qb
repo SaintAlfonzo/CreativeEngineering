@@ -4,10 +4,12 @@
 
 @@section 1
 @@title SQ-PS15 / CQ-PS15 Post-scratch r1115 follow-ups, 2026-11-15 ([plan_post_scratch_1115.md](../plan_post_scratch_1115.md); TODO `tooling/scratch-1115-follow-ups`)
+@@family server/player/gameplay
+@@feature melting
 @@date 2026-11-15
 @@jars creativedelight
 @@sources feature_writeup/old_plans_need_execute/plan_post_scratch_1115.md
-@@code development/creativeDelight/members/hearth/src development/creativeDelight/members/salt/src development/creativeDelight/src/main/java/com/SaintAlfonzo/creativedelight/salt development/creativeDelight/src/main/java/com/SaintAlfonzo/creativedelight/mixin/solapplepie development/creativeDelight/src/main/java/com/SaintAlfonzo/creativedelight/mixin/minecraft development/creativeDelight/src/main/java/com/SaintAlfonzo/creativedelight/mixin/farmersdelight development/creativeDelight/src/main/java/com/SaintAlfonzo/creativedelight/lunchbox development/creativeDelight/src/main/java/com/SaintAlfonzo/creativedelight/compat development/creativeDelight/src/main/java/com/SaintAlfonzo/creativedelight/CDConfig.java#alt development/creativeDelight/src/main/resources/data kubejs/data/creativedelight/kubejs/salt kubejs/data/creativedelight/kubejs/creativedelight/crop_tags.js development/creativeCompat/src/main/java/com/SaintAlfonzo/creativecompat/melting kubejs/data/creativecompat/kubejs/tags/melting_tags.js development/backportedPowerGrid/src/main/java/org/patryk3211/powergrid/mixin/ArmBlockEntityMixin.java development/backportedPowerGrid/src/main/java/org/patryk3211/powergrid/kinetics development/backportedPowerGrid/src/main/resources kubejs/server_scripts/other/power_grid.js development/creativeWorldgen/src/main/resources/packs development/creativeWorldgen/src/main/java/com/SaintAlfonzo/creativeworldgen/compat/ModDataPacks.java kubejs/data/creativedelight/kubejs/creativedelight/salt.js config/creativedelight-common.toml#SaltLayer
+@@code development/creativeDelight/members/hearth/src development/creativeDelight/members/salt/src development/creativeDelight/src/main/java/com/SaintAlfonzo/creativedelight/salt development/creativeDelight/src/main/java/com/SaintAlfonzo/creativedelight/mixin/solapplepie development/creativeDelight/src/main/java/com/SaintAlfonzo/creativedelight/mixin/minecraft development/creativeDelight/src/main/java/com/SaintAlfonzo/creativedelight/mixin/farmersdelight development/creativeDelight/src/main/java/com/SaintAlfonzo/creativedelight/lunchbox development/creativeDelight/src/main/java/com/SaintAlfonzo/creativedelight/compat development/creativeDelight/src/main/java/com/SaintAlfonzo/creativedelight/CDConfig.java#alt development/creativeDelight/src/main/resources/data kubejs/data/creativedelight/kubejs/salt kubejs/data/creativedelight/kubejs/creativedelight/crop_tags.js development/creativeElements/src/main/java/com/SaintAlfonzo/creativeelements/melting kubejs/data/creativeelements/kubejs/tags/melting_tags.js development/backportedPowerGrid/src/main/java/org/patryk3211/powergrid/mixin/ArmBlockEntityMixin.java development/backportedPowerGrid/src/main/java/org/patryk3211/powergrid/kinetics development/backportedPowerGrid/src/main/resources kubejs/server_scripts/other/power_grid.js development/creativeWorldgen/src/main/resources/packs development/creativeWorldgen/src/main/java/com/SaintAlfonzo/creativeworldgen/compat/ModDataPacks.java kubejs/data/creativedelight/kubejs/creativedelight/salt.js config/creativedelight-common.toml#SaltLayer
 @@owns development/creativeDelight/src/main/java/com/SaintAlfonzo/creativedelight/CDConfig.java
 @@prep toml hearthandharvest-common.toml salt saltLickInterval 200
 @@prep toml hearthandharvest-common.toml salt saltAnimalStageChance 1.0
@@ -79,6 +81,7 @@ reject ^(?!.*RuntimeDistCleaner).*(Exception|/ERROR\]).*(salt|hearth|creativedel
 look after the click (salt.md 208, owner 2026-11-17): ice -> water, packed ice -> ice, snow 1 and 3 -> air, no layer above any of them, dust 4 -> 3 per click; after the ticks nothing else changes
 
 ## SQ-PS15-02 | dispenser with salt dust facing air over grass, air over air, ice, packed ice, snow layer, salt layer 3, stone
+@family server/blocks/gameplay
 @group A
 @commands Dispenser with salt dust facing air over grass; facing air over air; facing ice, packed ice, a snow layer; facing a salt layer of 3; facing a stone block. Then `[salt.Melting] SaltItemMeltingEnabled = false`, restart, facing ice
 @pass air over grass: a layer placed, dust -1; air over air: dust dropped as an item; ice: water, packed ice: ice, snow layer: air, dust -1 each; salt layer: 4 layers; stone: dust dropped; switch off: ice kept, dust dropped
@@ -153,6 +156,7 @@ reject ^(?!.*RuntimeDistCleaner).*(Exception|/ERROR\]).*(salt|hearth|creativedel
 look grass: front salt[layers=1], dust 3, no item; air: item dropped (vintagedelight:salt_dust:1), dust 3; ice: water; packed: ice; snow layer: air; dust 3 each; layer3: layers=4; stone: dust dropped
 
 ## SQ-PS15-03 | SaltLayerVanishChance 1.0: 20 ice under a 1-layer salt layer (L1), beside a Salt Block (L2), beside a 1-layer salt layer (L3)
+@family server/jarsets/gameplay
 @group A
 @commands `[salt.Melting] SaltLayerVanishChance` 1.0, then 0.0 (restart each): 20 ice each under a 1-layer salt layer and 20 ice each beside a Salt Block; wait for all to melt
 @pass 1.0: every 1-layer salt layer air after its ice melts, every Salt Block stays; 0.0: no layer lost; default 0.05: about 1 of 20
@@ -502,7 +506,7 @@ reject ^(?!.*RuntimeDistCleaner).*(Exception|/ERROR\]).*(salt|hearth|creativedel
 look refills are one stage per Rock Salt (heavily -> well licked, waxed stays waxed); dust and a layer of 2 do not refill; the full lick takes no Rock Salt by hand or dispenser and gets no layer on top; no item entities from the full-lick dispenser
 
 ## SQ-PS15-07 | Salt Melt: recipe, melts ice, packed, blue, snow block, powder snow; stone nothing; 64 uses; dispenser on ice and on stone
-@reviewed 2026-11-29
+@reviewed 2026-12-08
 @group A
 @commands Craft Salt Melt (shapeless: 2 salt dust, 2 raw rock salt); use on ice, packed ice, blue ice, snow block, powder snow, stone; use 65 times; then a dispenser facing ice, then facing stone; JEI info page
 @pass 64 uses, 1 durability per melt, breaks at the 64th; packed -> ice, blue -> packed; stone: nothing, no durability; dispenser on ice melts and damages, on stone fails and keeps it; icon is the pack's pink salt crystal texture (`salt:item/salt`, restored 2026-11-17), not the Rock Salt icon; name "Salt Melt"; JEI page present
@@ -586,6 +590,7 @@ look recipe 2 salt dust + 2 raw rock salt; Damage 1 per melt, stone no damage; u
 @fails per block
 @superseded SQ-MELT-17 to -20 and CQ-MELT-01 (E1 built 2026-11-17, MELT.qb section 3)
 ## SQ-PS15-09 | glowstone cage lantern out of the fire tag; no SQ-MELT-10 warning
+@family server/data/gameplay
 @group A
 @commands Boot; `/zq blocktag` the fire tag
 @pass `glowstone_cage_lantern` not in the fire tag; no SQ-MELT-10 warning
@@ -668,6 +673,7 @@ reject ^(?!.*RuntimeDistCleaner).*(Exception|/ERROR\]).*(salt|hearth|creativedel
 look each of the 12 clicks: the vine state unchanged (state= line names the vine); the item went beside it (z 381) or nowhere; hops: a new face (east=true) on the hops vine; record where stick/torch/dirt went
 
 ## SQ-PS15-11 | Hops vines on forest trunks: about 1 chunk in 96
+@family server/worldgen/features
 @group B
 @commands An all-forest scratch dimension, 800 x 800 blocks generated with Chunky, hops vines counted offline per chunk
 @pass 9 to 60 of about 2500 chunks hold a hops vine (1 in 96 gives 26)
@@ -746,6 +752,7 @@ reject ^(?!.*RuntimeDistCleaner).*(Exception|/ERROR\]).*(salt|hearth|creativedel
 look pie, apple pie and stick: notInserted=1 and the box empty; cooked beef inside; netherite box refuses the pie too; no mixin error in the shell lines
 
 ## SQ-PS15-14 | SQ-PWG-82 rerun on -19 (D3): the arm takes 1 circuit component per grab; circuit locks, 1/3 -> 3/3, board at the end depot; part depots lose only what went in; stone x64
+@family server/jarsets/gameplay
 @group A
 @reviewed 2026-11-26
 @commands Power Grid arm takes 1 circuit component per grab (D3, `ArmBlockEntityMixin` `getDistributableAmount` cap, jar `jar_archive/pwg_gate/backportedPowerGrid-0.6.2-ce-19.2-19.jar`). Rerun SQ-PWG-82 as written (Z 1906; parts x8 in the depots before the circuit arrives); then `zpwg9c show 1146 -60 1908` (the arm) and the two part depots
@@ -822,6 +829,7 @@ reject ^(?!.*RuntimeDistCleaner).*(Exception|/ERROR\]).*(powergrid|patryk)
 look arm show lines: HeldItem never more than 1 part; circuit locked about @4.5, Assembly 1/3 -> 3/3; end depot circuit_board, design same; part depots: 8 minus what went in or onto the belt (count loose single parts at the end: items line); stone x64
 
 ## SQ-PS15-15 | acid recipe: one heated recipe only (redstone, blaze powder, rotten flesh, 250 mB water); no in-water variant; unheated nothing; water first no longer becomes salt
+@family server/blocks/gameplay
 @group A
 @reviewed 2026-11-26
 @commands `/cdevtest recipes powergrid_acid`, `/cdevtest recipes powergrid_acid_in_water`, `/cdevtest makes powergrid:acid_bucket`; heated basin (`zpwg9c basin 1142 -60 1894`, SQ-PWG-80b setup): `zpwg9c bfill 1142 -60 1894 minecraft:water 1000` first, then `zpwg9c put` redstone, blaze powder, rotten flesh, wait, `zpwg9c show`; an unheated basin on stone (`zpwg9c basin 1150 -60 1894`, stone at y -61) with the same fill and items
@@ -871,6 +879,7 @@ reject ^(?!.*RuntimeDistCleaner).*(Exception|/ERROR\]).*(powergrid|patryk)
 look recipes powergrid_acid: exactly the one heated recipe (id contains powergrid_acid, no _in_water); heated basin 1142: tanks water 750 + powergrid:acid 250, no items left, no salt; unheated basin 1150: no acid, redstone, blaze powder and rotten flesh still in the basin; mixer speed non-zero
 
 ## SQ-PS15-16 | boot 1 (full pack): upgrade_aquatic in the on list; /place feature upgrade_aquatic:river_tree: oak trunk, mulberry leaves
+@family server/worldgen/features
 @phase worldgen
 @group A
 @commands Upgrade Aquatic guard (D5: the 7 `upgrade_aquatic` worldgen JSONs moved from `kubejs/data/upgrade_aquatic/worldgen` into Creative Worldgen `packs/upgrade_aquatic/`, build 2026-11-15). Boot 1 with the full pack: `grep -n "mod data packs on" logs/latest.log`; `/place feature upgrade_aquatic:river_tree` on river bank grass; locate a river and check mulberry trees and driftwood as before. Boot 2: SQ-DEP-09b extra pair, `upgrade_aquatic` and `alexsabnormalities` removed from a scratch `mods/`
@@ -890,6 +899,7 @@ expect \[cdevtest\] verb=count .*ids=[^ ]*minecraft:oak_log
 reject \[cdevtest\] verb=count .*upgrade_aquatic:river_log
 look tree placed (place feature reply in the log); logs = oak only; leaves = mulberry (upgrade_aquatic:mulberry_leaves or the override id); the river walk (mulberry trees, driftwood) needs a group B world: not run here
 ## SQ-PS15-16c | IW coral growth guard: the 11 ua_*_coral growths load only with Upgrade Aquatic; no unknown coral id ERROR without it
+@family server/jarsets/gameplay
 @group A
 @commands Boot with the full pack, boot without Upgrade Aquatic and Alex's Abnormalities, then the jars go back
 @pass the pack `immersive_weathering+upgrade_aquatic` is on, then off; neither boot logs an error naming a `ua_*_coral` growth
@@ -910,6 +920,8 @@ reject (\[cdevtest\] .*(done=0|error=)|Unknown (item|block|block type|entity)|In
 
 @@section 2
 @@title SQ-PS15 / CQ-PS15 Melting G7 and G8: melt ticks, snow by layer, magma, saltable, slow tier frozen, 2026-11-17 ([plan_post_scratch_1115.md](../plan_post_scratch_1115.md) G7, G8; [melting.md](../melting.md); TODO `tooling/scratch-1115-follow-ups #20`)
+@@family server/player/gameplay
+@@feature melting
 @@date 2026-11-17
 @@jars creativecommon
 @@sources feature_writeup/melting.md feature_writeup/old_plans_need_execute/plan_post_scratch_1115.md
@@ -960,6 +972,7 @@ reject (Unknown (item|block|block type|entity)|Incorrect argument for command|Un
 look the six snow state lines (every 20 s of game time): layers fall one at a time (8, 7, 6 ... never several at once), first drop within about 70 s, air within 2 minutes (the last lines); the ice line turns minecraft:water[level=0] within 2 minutes
 
 ## SQ-PS15-18 | a scheduled melt tick survives save and restart
+@family server/jarsets/gameplay
 @group A
 @reviewed 2026-11-30
 @commands Snow `[layers=8]` 2 from a torch, under a glass roof; wait for the first layer to go (SQ-PS15-17); `randomTickSpeed 0`; `save-all`, `stop`, boot again on the same world, forceload the spot; probe the layer count every 20 s for 2 minutes
@@ -1051,6 +1064,7 @@ reject (Unknown (item|block|block type|entity)|Incorrect argument for command|Un
 look the four distance-2 and above-the-magma snows are air straight after placement; the distance-3 stack reads 8 layers right after placement (placement does not remove it), then loses layers one at a time over the 500-tick reads (not 8 to air within one read) and the last state line is air within about 4 minutes of game time
 
 ## SQ-PS15-20 | magma: no snowfall and no freezing within 3; snow and ice form outside
+@family server/worldgen/weather
 @group B
 @commands Snowy plains platform at y 180 with a magma block in the floor and two water pools, one with magma under it; 7 minutes of thunder
 @pass no snow within 2 blocks of the magma and no ice in its pool; snow on the rest, ice in the other pool
@@ -1153,6 +1167,7 @@ look stacks A to C (blue ice, permafrost, blue ice beside magma) still 8 layers 
 @fails a heat spot changed: `slowHeatMelting` on or the target path ignores it; salted packed ice unchanged: salt block not scanning on its own tick (salt blocks must random tick; Creative Delight SaltBlockTicks)
 @superseded SQ-MELT-11 (G11, 2026-11-17: lava and magma melt the slow tier again; `slowHeatMelting` removed)
 ## SQ-PS15-23 | salt dispenser removes 3 snow layers; a snow block becomes 5 layers; blue ice refused
+@family server/blocks/gameplay
 @group A
 @reviewed 2026-11-26
 @commands Dispensers with salt dust facing `minecraft:snow[layers=8]` (fired twice), `minecraft:snow_block` and `minecraft:blue_ice` (once each), fired by a redstone block
@@ -1201,6 +1216,8 @@ look the layer stack: 8 -> 4 after the first fire (saltMeltSnowLayers 4, melting
 
 @@section 3
 @@title SQ-PS15 / CQ-PS15 Small fixes G3 and canopy-proof wild crops E2, 2026-11-17 ([plan_post_scratch_1115.md](../plan_post_scratch_1115.md) G3, G7.8, G7.13, G7.14, E2; TODO `tooling/scratch-1115-follow-ups #22`, `#14`)
+@@family server/player/farming
+@@feature creative_delight crops
 @@date 2026-11-17
 @@jars creativedelight
 @@prep B: run mkdir -p kubejs/data/zztest/dimension && for b in forest jungle; do printf '{"type":"minecraft:overworld","generator":{"type":"minecraft:noise","settings":"minecraft:overworld","biome_source":{"type":"minecraft:fixed","biome":"minecraft:%s"}}}' "$b" > "kubejs/data/zztest/dimension/ps15_$b.json"; done
@@ -1298,6 +1315,7 @@ reject \[cdevtest\] verb=\S+ .*error=
 look off: the first campfire stays unlit and the torch count stays 2; on with torchConsumed false: the second campfire lit and the torch count still 2 (the defaults are restored at the end of the row)
 
 ## SQ-PS15-27 | dragon armor 9/12/11/8 = 40; Rare Ice takes no items
+@family server/player/gear
 @group A
 @reviewed 2026-11-30
 @commands A bot with the dragon armor pieces in the armor slots one at a time: `attribute <bot> minecraft:generic.armor get`; then the upgraded dragon chestplate; then a flint on `minecraft:ice` (a stick is no probe: Supplementaries places sticks as a block)
@@ -1353,6 +1371,7 @@ look the five armor lines read 9, 21, 32, 40 (full set) and 40 with the upgraded
 @superseded covered by SQ-PS15-29 (off half)
 
 ## SQ-PS15-29 | Canopy-proof wild crops: more bell peppers reach the jungle floor with the switch on
+@family server/worldgen/features
 @group B
 @commands An all-jungle scratch dimension: 400 x 400 blocks generated with `wildCropCanopyProofHeightmap` off, another 400 x 400 with it on, wild bell peppers counted offline
 @pass on: 8 or more wild bell peppers and over twice the count with it off
@@ -1388,6 +1407,7 @@ restart 900
 reject (\[cdevtest\] .*(done=0|error=)|Unknown (item|block|block type|entity)|Incorrect argument for command|Unknown or incomplete command|That position is not loaded|No player was found)
 
 ## SQ-PS15-30 | the End: campfires cannot be lit by torch, flint and steel or fire charge; soul campfires can
+@family server/end/player
 @group A
 @reviewed 2026-11-26
 @commands `/execute in minecraft:the_end run tp @p 100 50 0` onto a platform; survival player with torch, flint and steel (note durability), fire charge, soul torch. Place an unlit campfire and an unlit soul campfire; right click the campfire with each of torch, flint and steel, fire charge; then the soul campfire with flint and steel, then a second soul campfire with a soul torch
@@ -1417,6 +1437,7 @@ count \[cdevtest\] verb=use main=minecraft:flint_and_steel\*1(\{Damage:\d+\})? .
 look the three plain campfires stay unlit (torch and fire charge kept: 2 stay 2; the flint and steel line shows the campfire unlit and, if the line prints the stack, the same Damage as before); extinguish (fizz) sound each time; both soul campfires light (flint and steel used, soul torch 2 -> 1)
 
 ## SQ-PS15-31 | the End: a campfire lit any other way goes out at once; switch off restores lighting
+@family server/end/player
 @group A
 @reviewed 2026-11-26
 @commands In the End: `/setblock ~ ~ ~ minecraft:campfire[lit=true]`; a dispenser with flint and steel facing an unlit campfire, powered; a dispenser with a fire charge facing one; a flame-enchanted bow shot at one; in creative, place a campfire with Unlit Campfire removed or `/give` a lit-state item if available. Then `[campfire] endUnlightable = false`, config reload, flint and steel on an unlit campfire; back in the Overworld flint and steel on a campfire
@@ -1468,6 +1489,8 @@ look the three End campfires are unlit within a tick (fizz sound and smoke); wit
 
 @@section 4
 @@title SQ-PS15 Rare Ice from world generation only, 2026-11-29 (Creative Compat RareIceNoInsertMixin; [melting.md](../melting.md); TODO `tooling/scratch-1115-follow-ups #12`)
+@@family server/player/gameplay
+@@feature melting
 @@date 2026-11-29
 @@jars creativecompat
 @@sources feature_writeup/melting.md

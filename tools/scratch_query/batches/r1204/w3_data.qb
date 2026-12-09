@@ -3,6 +3,7 @@
 
 @@section 1
 @@title W3 recipes, potions, stats and boot lines (r1204)
+@@family server/data/food
 @@date 2026-12-04
 @@jars creativecommon creativeengineering creativeequipment creativebrewing creativedelight creativemagic creativecompat creativedevtools
 @@prep difficulty=peaceful spawn-monsters=false spawn-animals=false spawn-npcs=false
@@ -600,6 +601,7 @@ count id=creativeequipment:createsequencedassembly/felsic_helmet_sequenced_assem
 reject (\[cdevtest\] .*(done=0|error=)|Unknown (item|block|block type|entity)|Incorrect argument for command|Unknown or incomplete command|That position is not loaded|No player was found)
 
 ## SQ-W3D-11 | Shields, quiver, slime arrow, camera bags
+@family server/data/gear
 @group A
 @commands `/cdevtest rdetail`, `makes` and `uses` of the recipes the writeups name
 @pass every check matches the value of the writeup
@@ -648,6 +650,7 @@ expect verb=rdetail id=creativeequipment:smithing/leather_camera_bag_to_iron_cam
 reject (\[cdevtest\] .*(done=0|error=)|Unknown (item|block|block type|entity)|Incorrect argument for command|Unknown or incomplete command|That position is not loaded|No player was found)
 
 ## SQ-W3D-12 | Nests, egg crates, grown cornflower, hanging pot, guardian soup, frozen flesh
+@family server/data/farming
 @group A
 @commands `/cdevtest rdetail`, `makes` and `uses` of the recipes the writeups name
 @pass every check matches the value of the writeup
@@ -705,6 +708,7 @@ expect id=exposure:black_and_white_film_developing
 reject (\[cdevtest\] .*(done=0|error=)|Unknown (item|block|block type|entity)|Incorrect argument for command|Unknown or incomplete command|That position is not loaded|No player was found)
 
 ## SQ-W3D-13 | Boot log: corn, loot drops, bee nests, wild crops, keg mixins, recipe book
+@family server/data/farming
 @group A
 @commands boot log lines
 @pass every check matches the value of the writeup

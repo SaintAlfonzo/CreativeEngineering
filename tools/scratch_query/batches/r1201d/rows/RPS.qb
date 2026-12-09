@@ -4,6 +4,8 @@
 
 @@section 1
 @@title SQ-RPS Raspberry Pie standalone, isolation tests, 2026-11-21 ([plan_rp_standalone.md](../plan_rp_standalone.md) section 6, TODO `food-tuning #38` to `#46`)
+@@family client/tooltips/food
+@@feature raspberry_pie
 @@date 2026-11-21
 @@jars solraspberrypie
 @@sources feature_writeup/old_plans_need_execute/plan_rp_standalone.md development/solRaspberryPie
@@ -34,6 +36,7 @@
 @@text
 @@table
 ## SQ-RPS-01 | isolated boot: ladder loads clean, nested mods found
+@family server/worldgen/features
 @group B
 @commands Boot with `rps only`. `grep -nE "Diet ladder|Raspberry Pie|solapplepie|solcarrot|Mixin apply|Missing or unsupported" logs/latest.log` (RPS-01)
 @pass exactly one `Diet ladder: 44 rungs, 4 slots, 8 pool effects` info line; no `Diet ladder (` warning line (V12 included); no `APPLE PIE SETTINGS RASPBERRY PIE CANNOT WORK WITH` block; no missing-dependency, mixin or injection error; `Done (` reached
@@ -184,6 +187,7 @@ shot diet_log_p3
 do {"screen": "close"}
 look the Diet Log diversity page shows the same total as `solrp diversity get` (bread 0.80 plus golden apple 4.00 at Apple Pie's decay weights) and the meal list shows bread and golden apple; cake has no item tooltip value (a placed block; Apple Pie counts its slices when eaten), so the cake read only shows its lines
 ## CQ-RPS-05 | Apple Pie defaults: eat, respec, drop, die; ageing-out and gate
+@family client/world/food
 @group client
 @commands Client with `rps only` (Apple Pie settings at their defaults: `queueSize` 32, `minFoodsToActivate` 0). Eat a run of different foods past 32 entries, respec at the ladder screen, drop a food, die (RPS-05)
 @pass eating adds diversity; `minFoodsToActivate` 0 opens the gate at the first meal; a respec removes the oldest window foods from Apple Pie's memory and diversity falls by exactly what they gave (6.1, raspberry-pie-publish #26); death removes the whole window (diversity 0, `resetOnDeath` false); start log has no boxed `APPLE PIE SETTINGS RASPBERRY PIE CANNOT WORK WITH` warning and exactly one INFO line from `Raspberry Pie`: `Apple Pie settings: Apple Pie's own benefit list is not empty; Raspberry Pie keeps it off (its ladder replaces it)`
@@ -467,6 +471,7 @@ bootreject Fleet-Footed fix is off|Fleet-Footed fix failed|InvalidInjectionExcep
 look no warning about EffectFleetFooted anywhere in latest.log; the mixin is listed as applied if `-Dmixin.debug` output is present
 
 ## CQ-RPS-09 | isolated client: default unlocks all slottable, vanilla icons (PR-RP-11, PR-RP-15)
+@family client/world/food
 @group client
 @commands Fresh survival world with the rps only set; eat varied vanilla foods to diversity 30 and above; open the effect screen at each slot; open the Diet Log Milestones and Overview pages
 @pass the picker offers Regeneration I from 5 (until the flat Regeneration at 10), Jump Boost I, Luck I (until 17.5), Night Vision, Water Breathing, Fire Resistance, Jump Boost II as they unlock; Speed, Haste and Strength never appear in the picker; no `V14` warning in the log; Diet Log icons are vanilla (awkward potion, diamond, item frame) and the diversity icon fallback with nothing eaten is a vanilla seed or rotten flesh / spider eye; the Adjustment meal's hover on the Overview page shows the diversity it gives (its "This meal" value equals the current diversity)
@@ -627,6 +632,8 @@ shell grep -c "the Fleet-Footed fix is off" logs/latest.log; test "$(grep -c "th
 
 @@section 3
 @@title SQ-RPS-10 Raspberry Pie standalone with a wrong-shape diversity table, 2026-11-23 ([plan_rp_standalone.md](../plan_rp_standalone.md) section 10 PR-RP-04)
+@@family server/worldgen/features
+@@feature raspberry_pie
 @@date 2026-11-23
 @@jars solraspberrypie
 @@sources feature_writeup/old_plans_need_execute/plan_rp_standalone.md development/solRaspberryPie
@@ -653,6 +660,8 @@ shell grep -c "has the wrong shape" logs/latest.log; test "$(grep -c "has the wr
 
 @@section 4
 @@title SQ-RPS-07 Raspberry Pie in the pack: table split with an extra table file, 2026-11-23 ([plan_rp_standalone.md](../plan_rp_standalone.md) section 6 RPS-07, P8)
+@@family server/player/food
+@@feature raspberry_pie
 @@date 2026-11-23
 @@jars solraspberrypie creativedelight
 @@sources feature_writeup/old_plans_need_execute/plan_rp_standalone.md development/solRaspberryPie
@@ -711,6 +720,8 @@ look ForgeCaps: solraspberrypie:diet maxDiversity about 11.97 (bread at the fixt
 
 @@section 5
 @@title SQ-RPS-04 Raspberry Pie standalone beside a loose Apple Pie 2.2.0, 2026-11-23 ([plan_rp_standalone.md](../plan_rp_standalone.md) section 6 RPS-04)
+@@family server/worldgen/features
+@@feature raspberry_pie
 @@date 2026-11-23
 @@jars solraspberrypie
 @@sources feature_writeup/old_plans_need_execute/plan_rp_standalone.md development/solRaspberryPie
@@ -739,6 +750,8 @@ look srv/mods holds the loose solapplepie-1.19.2-2.2.0.jar beside the Raspberry 
 
 @@section 6
 @@title SQ-RPS-11 Raspberry Pie standalone: Diet Log recipe on any food, server diversity table on the client, 2026-11-23 ([raspberry_pie.md](../raspberry_pie.md) section 13, TODO `raspberry-pie-publish #10`, `#13`)
+@@family server/worldgen/features
+@@feature raspberry_pie
 @@date 2026-11-23
 @@jars solraspberrypie
 @@sources feature_writeup/raspberry_pie.md development/solRaspberryPie
@@ -762,6 +775,8 @@ look the crafting checks are in CQ-RPS-12 (a client is needed to craft without K
 
 @@section 7
 @@title SQ-RPS-13 Raspberry Pie in the pack: Diet Log excludes drinks and non-foods, 2026-11-23 ([raspberry_pie.md](../raspberry_pie.md) section 12.15, TODO `raspberry-pie-publish #10`, owner ruling R5)
+@@family server/data/food
+@@feature raspberry_pie
 @@date 2026-11-23
 @@jars solraspberrypie creativedelight
 @@sources feature_writeup/raspberry_pie.md kubejs/data/creativedelight/kubejs/solapplepie/diet_log.js
@@ -788,6 +803,8 @@ reject diet_log\.js.*(Error|error)
 
 @@section 8
 @@title CQ-RPS-14 Raspberry Pie standalone: drop loses one slot, aged-out foods leave Apple Pie's memory, Hardest sort, 2026-11-23 ([raspberry_pie.md](../raspberry_pie.md) section 12.16, TODO `raspberry-pie-publish #24`, `#26`, `#27`, `#28`)
+@@family client/world/food
+@@feature raspberry_pie
 @@date 2026-11-23
 @@jars solraspberrypie
 @@sources feature_writeup/raspberry_pie.md development/solRaspberryPie
@@ -1009,6 +1026,7 @@ sleep 2
 cli:capture E3 food diversity ([0-9.]+), highest
 look after_drop3: slots 1 and 2 keep their effects, slot 3 empty and grayed; drop3_confirm lists slot 3 and its effect as lost, counts the lowered Adjustment entry in the foods-age-out line (not 0) and shows it with its icon marked as lowered (owner ruling N2, 2026-11-28); changed pages: the 5 oldest of the 17 foods gone from the Last meals grid and the history, E1 - E2 = what they gave (change1_confirm); death pages: grid and history empty; E3 = apple's full value (0.51; Apple Pie's own 0.52 shown rounded down) (an aged-out food counts in full again)
 ## CQ-RPS-15 | Food Dictionary Hardest sort; Diet Log width default 48 (#27, #28)
+@family client/load/food
 @group client
 @commands Client with `rps only`, fresh `config/` (jar defaults). Open the Diet Log; read `config/solraspberrypie-client.toml`; set `[foodDictionary] uneatenSort = "HARDEST"`, reopen the Food Dictionary uneaten pages; set `"EASIEST"`, reopen (RPS-15)
 @pass the generated config has `extraWidth = 48` and lists `HARDEST` after `EASIEST` in the uneatenSort comment and allowed values; Hardest lists the uneaten foods from the highest base diversity down (ties: more hunger first), Easiest the reverse order of base diversity; the Diet Log opens at the same about 25% extra width as before
@@ -1101,6 +1119,8 @@ look nothing eaten, so every food is uneaten: hardest pages start with the encha
 
 @@section 9
 @@title CQ-RPS-12 Raspberry Pie standalone, paired: the server's diversity table reaches the client, 2026-11-24 ([raspberry_pie.md](../raspberry_pie.md) section 13, TODO `raspberry-pie-publish #10`, `#13`)
+@@family client/load/food
+@@feature raspberry_pie
 @@date 2026-11-24
 @@jars solraspberrypie
 @@sources feature_writeup/raspberry_pie.md development/solRaspberryPie
@@ -1228,6 +1248,8 @@ look liquid_log: the drinks newest first with the third drink (potion) on top, m
 
 @@section 10
 @@title SQ-RPS-16 Raspberry Pie standalone: Carrot Edition grants no hearts by default, 2026-11-28 ([raspberry_pie.md](../raspberry_pie.md), TODO `raspberry-pie-publish #38`, owner ruling N4)
+@@family server/worldgen/features
+@@feature raspberry_pie
 @@date 2026-11-28
 @@jars solraspberrypie
 @@sources feature_writeup/raspberry_pie.md development/solRaspberryPie/src/main/java/com/SaintAlfonzo/solraspberrypie/mixin/CarrotConfigDefaultsMixin.java

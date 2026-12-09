@@ -4,6 +4,8 @@
 
 @@section 1
 @@title SQ-BREED Animal breeding and bee flower audit, 2026-11-10 ([breeding_audit.md](../breeding_audit.md) section 7; TODO `mobs/tweaks #14`, `mobs/bees #1`)
+@@family server/blocks/mobs
+@@feature breeding_audit
 @@date 2026-11-10
 @@sources feature_writeup/breeding_audit.md kubejs/server_scripts/tags/flower_tags.js kubejs/server_scripts/tags/animal_tags.js
 @@code kubejs/server_scripts/tags/flower_tags.js kubejs/server_scripts/tags/animal_tags.js development/creativeDelight/src/main/resources/kubejs_startup/farmersdelight/cat_food.js development/creativeCompat/src/main/java/com/SaintAlfonzo/creativecompat/cats development/creativeCompat/src/main/java/com/SaintAlfonzo/creativecompat/mobs development/creativeDelight/members/hearth/src/main/java/com/SaintAlfonzo/creativedelight/hearth/event development/creativeDelight/members/hearth/src/main/java/com/SaintAlfonzo/creativedelight/hearth/crow development/creativeDelight/members/fungi/src/main/java development/creativeWorldgen/members/mooblooms/src/main/java tools/breeding_audit.py development/creativeCompat/src/main/java/com/SaintAlfonzo/creativecompat/compat/jei/BreedingPagesJEI.java
@@ -24,6 +26,7 @@ shell ls -l kubejs/exported/breeding_dump.json; python3 -c "import json;d=json.l
 look rows in breeding_audit.md 3 and 4 (maned wolf, duck, goose, crab, toretoise) get their food lists; F-B7 candidates classed
 
 ## SQ-BREED-02 | flower and breeding tags (server half; JEI pages are client)
+@family server/data/mobs
 @group A+client
 @commands after the Creative Compat and Creative Delight jars are installed: `/reload`, then `/dumptags item,block`; JEI, Just Enough Breeding pages
 @pass `#minecraft:flowers` items have no `wild_` item, no `botania:special_flowers` member, no flower crown or leaf pile; block flowers hold `wild_onions`, `wild_carrots`, `wild_potatoes` and no other `wild_`; `blueprint:pig_food` 3 items, `cat_food` and `ocelot_food` 2; no `alexmobs:bison_breedables`; JEI shows breeding pages for duck, goose, BB grizzly bear, both Fungi cows and the Cozy cat; latest.log has `[jei] Just Enough Breeding: 6 extra breeding page(s)`
@@ -52,6 +55,7 @@ look block flowers: no wild_ id other than wild_onions, wild_carrots, wild_potat
 reject \[cdevtest\] .*done=0
 
 ## SQ-BREED-03 | a bee pollinates a wild carrot (poppy hive as control; isfood half PASSed in c4_ar)
+@family server/entities/mobs
 @group A
 @commands `/reload`; feed a pig carrot, a cat and an ocelot cod, a bee a wild carrot item and a poppy; place a wild carrot and a wild rice near a hive
 @pass pig, cat, ocelot breed; the bee refuses the wild carrot and accepts the poppy; bees pollinate the wild carrot and ignore the wild rice
@@ -100,6 +104,8 @@ look bee positions change between the readings (the bees move); a carrot-hive be
 
 @@section 2
 @@title SQ-BREED flower tag cascade fix, 2026-11-16 ([plan_small_fixes_1116.md](../plan_small_fixes_1116.md) P7; [breeding_audit.md](../breeding_audit.md) section 8 last row; TODO `mobs/bees #4`)
+@@family server/jarsets/mobs
+@@feature breeding_audit
 @@date 2026-11-16
 @@sources feature_writeup/breeding_audit.md kubejs/server_scripts/tags/animal_tags.js
 @@code kubejs/server_scripts/tags/flower_tags.js kubejs/server_scripts/tags/animal_tags.js kubejs/data/creativecompat/kubejs/tags/misctags.js kubejs/data/creativeworldgen/kubejs/tags/blocktags.js kubejs/data/creativeworldgen/kubejs/worldgen/ground_match.js
