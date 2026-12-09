@@ -43,6 +43,11 @@ extensive testing will be needed for these respawn/lantern mechanics".
 | PET-27 | "set 'carried; to a tracked cat position, and allow respawn/return if lost or die on shoulder somehow"; "Every pet" | A carried, shouldered or stored pet is tracked at its carrier's position and is covered by respawn and return | 2026-12-08 | AskUserQuestion 2026-12-08 |
 | PET-28 | "No duplicates, Crash safe, Keep if mod missing, Oldest first" | Numbered revivals with older copies removed; backup deleted only once the pet is in the world; records of a missing mod kept; longest waiting return first | 2026-12-08 | AskUserQuestion 2026-12-08 |
 | PET-29 | "Comes back sitting, Cats full hunger, Soul particles and sound" | Bed respawn: pet sits, cats have full hunger, the Cat Collar particles and sound play for cats | 2026-12-08 | AskUserQuestion 2026-12-08 |
+| PET-30 | "soul particles on all pet respawns"; "No, respawns only" | Every pet respawn, at a bed or a lantern, shows soul particles (widens PET-29); a lost pet walking in does not | 2026-12-08 | chat and AskUserQuestion 2026-12-08 |
+| PET-31 | Sound: "All pets" | The soul escape sound plays with the particles for every pet | 2026-12-08 | AskUserQuestion 2026-12-08 |
+| PET-32 | Whose pets: "Wearer's only" | A worn lantern returns only its wearer's pets; a placed one any nearby owner's | 2026-12-08 | AskUserQuestion 2026-12-08 |
+| PET-33 | "should already be multiple charm slots ... wayward lantern is a charm" | The lantern is a charm in the existing slots (size 3). The belt that adds slots is a separate note, not part of this plan | 2026-12-08 | AskUserQuestion 2026-12-08 |
+| PET-34 | "renders on belt?"; "Yes, hanging at the hip" | A worn lantern is drawn small at the hip from its own block model, with the Curios show/hide toggle; no new texture | 2026-12-08 | AskUserQuestion 2026-12-08 |
 
 ## Current behavior (code read 2026-12-08, not run in game)
 
@@ -83,3 +88,4 @@ used while the same cat is in the DI queue.
   yet, jar not built or installed).
 - 2026-12-08: PET-19 added (`mod-integration #134`); edge case fixes proposed as D2 to D6.
 - 2026-12-08: D2 to D6 answered (PET-20 to PET-29); no open decisions.
+- 2026-12-08: PET-30 to PET-34 (soul effects, worn lantern ownership and rendering).
