@@ -54,8 +54,11 @@ public class TextBlockEntityRender extends AbstractTransformBlockEntityRender<Te
    ) {
       super.render(blockEntity, tickDelta, matrixStack, multiBufferSource, light, overlay);
       if (blockEntity.getLevel() instanceof ClientLevel) {
+         // Upstream drew every layer: its shown button only toggled the layer list's icon (the Item Block hides it).
          for (TransformTextData transformData : blockEntity.getTransformData()) {
-            renderLayer(this.font, transformData, matrixStack, multiBufferSource, light);
+            if (transformData.isShown) {
+               renderLayer(this.font, transformData, matrixStack, multiBufferSource, light);
+            }
          }
       }
    }

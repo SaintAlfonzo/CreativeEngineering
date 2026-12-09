@@ -220,6 +220,8 @@ Scratch server (SQ-CDV, `scratch_queue.md` (removed 2026-12-01)) and in game:
   `[worldgen.mass_place]`; `creativeengineering-common.toml` has neither after a start.
 - [ ] **CDV-02 Commands:** `/cdevgen list`, `/cdevperf status`, `/cdevplace status`, `/recipescan`, `/dumpworldjei`,
   `/dumpspawns`, `/flowerworld` exist (tab completion) and run; `/dumpall` reports every dump ok.
+  `/dumpall` still blocks the server for one tick while it converts (about 27.5 s, measured 2026-12-06, SQ-TL-13); accepted
+  for a dev command (owner, 2026-12-09).
 - [ ] **CDV-03 Scripts:** `logs/kubejs/server.log` has `[creativedevtools] server scripts ready` and no
   `writeExportJson` / `guardThrowable` ReferenceError; the test recipes show in JEI under `creativedevtools:` ids.
 - [ ] **CDV-04 Probes:** with `[debug.block_state_sync] enabled = true` a dedicated server writes

@@ -3,7 +3,9 @@
 // Button constructor, so the 2.4.1 screens keep their builder chains. See PORT_NOTES.md.
 package com.yuushya.modelling.gui.compat;
 
+import java.util.stream.Stream;
 import javax.annotation.Nullable;
+import net.minecraft.client.gui.Font;
 import net.minecraft.client.gui.components.Button;
 import net.minecraft.client.gui.components.Button.OnPress;
 import net.minecraft.client.gui.components.Button.OnTooltip;
@@ -12,6 +14,11 @@ import net.minecraft.network.chat.Component;
 public class ButtonUtils {
    public static ButtonUtils.Builder builder(Component message, OnPress onPress) {
       return new ButtonUtils.Builder(message, onPress);
+   }
+
+   /** A width that fits each label with a margin: 1.19.2 buttons neither clip nor scroll a label wider than they are. */
+   public static int fitWidth(Font font, int minWidth, Stream<Component> labels) {
+      return Math.max(minWidth, labels.mapToInt(font::width).max().orElse(0) + 12);
    }
 
    public static class Builder {

@@ -681,7 +681,7 @@ temperature 3, 9600 ticks. The recipe is only active when Farmer's Respite is lo
 - [ ] **AL-88 Tooltip name (11):** Beer, Vodka, the Bellini, Bottle of Wodka and a wine show Quark's gray saturation word as "Intoxicating Drink" (not "Disgusting Snack"); rotten flesh still says "Disgusting Snack"; the effect lines read "Intoxication (m:ss)"; a wine lists its own effect, then Intoxication and Nausea; `[alcohol] quarkLine = false` brings "Disgusting Snack" back
 - [ ] **AL-89 Wine still a wine (11):** drink a wine in survival -> its own effect (aged level and duration), the empty wine bottle back; in creative the bottle stays; sneak-place still works; Apple Cider from Farmer's Delight unchanged (no rotten shank)
 - [ ] **AL-90 Log (11):** *Server half: scratch server PASSED 2026-10-22 (SQ-OM-00, 44 of 44 drinks).* after the restart `logs/latest.log` has `[alcohol] food values set on 44 of 44 drinks` and no `[alcohol]` warnings
-- [ ] **AL-91 Coaster takes modeled items only (12):** *Logic: scratch server PASSED 2026-10-22 (SQ-OM-02).* right-click an empty coaster with a Vinery wine, a Farmer's Respite tea and a stone block -> none goes on; with a beer, an apple and FD hot cocoa -> each goes on with its own model; `[coaster] taggedItemsOnly = false` in `brewinandchewin-common.toml` -> the wine goes on again, drawn flat
+- [ ] **AL-91 Coaster takes modeled items only (12):** *Logic: scratch server PASSED 2026-10-22 (SQ-OM-02).* right-click an empty coaster with a Vinery wine (all 26 wines and ciders are in `#brewinandchewin:placeable_on_coaster`), a beer, an apple and FD hot cocoa -> each goes on with its own bottle or item model; with a Farmer's Respite tea and a stone block -> neither goes on; `[coaster] taggedItemsOnly = false` in `brewinandchewin-common.toml` -> the tea goes on too, drawn flat
 - [ ] **AL-92 Display Delight foods on a coaster (12):** put a Hamburger, Bacon and Eggs, a Cake Slice and a Corn Delight Taco on one coaster (plain right-click) -> each drawn with its Display Delight model, about bowl size, none of them a flat item, none sticking far past the tray
 - [ ] **AL-93 Tooltip follows the tag (12):** "Placeable on a coaster" on the Hamburger and on a beer, on a Vinery wine, not on a Farmer's Respite tea (owner, 2026-12-05: wine is placeable on a coaster)
 - [ ] **AL-94 WTHIT on a coaster (12):** look at a coaster with beer, beer, apple -> body "Coaster: 3 / 4", "2x Beer", "Apple"; sneak-right-click with an empty hand (coaster put away) -> "Coaster: 3 / 4 (put away)"; an empty coaster -> "Coaster: 0 / 4"; `[coaster] wthit = false` in `creativeengineering-common.toml` -> no lines
@@ -799,7 +799,9 @@ Lines go in [../kubejs/client_scripts/tooltips.js](../kubejs/client_scripts/tool
   - About 110 items have their own coaster model in the port's `assets/brewinandchewin/brewinandchewin/coaster/`.
     These are vanilla foods, Farmer's Delight meals and drinks, and every Brewin drink. Anything else is drawn as a
     plain item.
-  - So it works with other mods' items (Vinery wines, Farmer's Respite teas), but only the modeled ones look placed.
+  - Superseded by 12 (`brewin-port #1`): the coaster takes only items in `#brewinandchewin:placeable_on_coaster`, which has
+    all 26 Vinery wines and ciders (drawn with their bottle model) and the modeled foods; Farmer's Respite teas and
+    stone are refused.
 - **Display Delight overlap.** A plain right-click on a coaster always goes to the coaster: the block's own use runs
   before the held item's. A **sneak** right-click with something in hand skips the block, so a Display Delight food
   (which places on sneak) would try to put a plate on top of the coaster. Vinery bottles place on a plain click
@@ -1035,7 +1037,7 @@ This also ticks the "quiche: sequenced assembly" item in cooking.md (the cooking
   `jar_archive/`, not installed (the game was running). AL-85 to AL-90 added.
 - 2026-10-20: 12 built (`alcohol/brewinport #8`): coasters take only items with a coaster model, Display Delight foods
   get one, WTHIT lines. Brewin' `-03` and Creative Common 1.0.10 rebuilt into `build/libs/` and `jar_archive/`, not installed
-  (the game was running). AL-91 to AL-96 added; AL-52's Vinery wine half is superseded by AL-91.
+  (the game was running). AL-91 to AL-96 added; AL-52's "Vinery wine is refused" reading never held: wines are in the coaster tag and go on with their bottle model (AL-91).
 - 2026-10-20: WTHIT keg lines in the port (`integration/wthit/KegWthit`, its own `waila_plugins.json`,
   `KegBlockEntity#getFermentTime()`): temperature, "Fermenting: Beer 45%", "Beer: Must Be Cold". `-03` rebuilt and
   installed in `mods/` and `server_mods/`. Tests WL-29, WL-30 ([wthit_lines.md](wthit_lines.md) 2.8).

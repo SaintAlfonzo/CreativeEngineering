@@ -118,6 +118,17 @@ public class TextFieldTest {
 		f.setCharacterLimit(8);
 		f.insertText("xyz");
 		eq("character limit", "one twox", runs(f));
+		// mod-integration #114: a color picked with nothing selected styles the next typed text, which the run continues.
+		f = field(600, run("ab", red));
+		f.applyStyleToNextText(s -> s.withColor(7));
+		eq("a pick with nothing selected changes no text", "ab#5", runs(f));
+		f.insertText("X");
+		f.insertText("Y");
+		eq("the next typed text takes the picked color, the run continues it", "ab#5|XY#7", runs(f));
+		f.applyStyleToNextText(s -> s.withColor(9));
+		f.setValue(List.of(run("cd", Style.EMPTY)));
+		f.insertText("Z");
+		eq("switching the text drops a waiting pick", "cdZ", runs(f));
 		System.out.println(failed == 0 ? "ALL OK" : failed + " FAILED");
 	}
 }

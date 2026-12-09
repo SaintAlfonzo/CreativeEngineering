@@ -17,7 +17,7 @@ public final class ShrapnelSpawner {
 
 	private ShrapnelSpawner() {}
 
-	/** {@code owner}, if non-null, is excluded from shrapnel hits (see {@link ShrapnelEntity#canHitEntity}). */
+	/** {@code owner}, if non-null, is credited with the hits; shrapnel hurts it too (tnt_shrapnel.md F1). */
 	public static void burst(Level level, Vec3 center, Entity owner) {
 		if (level.isClientSide || !ElementsConfig.SHRAPNEL.enabled.get()) return;
 

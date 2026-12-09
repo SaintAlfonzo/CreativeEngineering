@@ -391,7 +391,7 @@ reject (\[cdevtest\] .*(done=0|error=)|Unknown (item|block|block type|entity)|In
 ## SQ-W2FP-06 | Ghost Charcoal, Ender Substance, Blazing Apple and Dioxide on bots
 @group A
 @commands Fresh bots eat each item; `/effect give` Dioxide on land and under water
-@pass Ghost Charcoal: Wither I 0:05, Fire Resistance 3:00; Ender Substance: 8 damage, Resistance IV 0:30; Blazing Apple: Fire Resistance II, Absorption III 0:30; Dioxide hurts only in water without Water Breathing
+@pass Ghost Charcoal: Wither I 0:05, Fire Resistance 3:00; Ender Substance: 8 damage, Resistance IV 0:30; Blazing Apple: Fire Resistance I, Absorption III 0:30; Dioxide hurts only in water without Water Breathing
 @fails the item food properties, the Hostile Delight procedures
 @jars creativecommon creativedelight
 @reviewed 2026-12-03
@@ -456,7 +456,7 @@ expect verb=player name=w2ch effects=(\S*,)?minecraft:wither:0:\d+
 expect verb=player name=w2ch effects=(\S*,)?minecraft:fire_resistance:0:3[45]\d\d\b
 expect verb=player name=w2es .* health=12\b
 expect verb=player name=w2es effects=(\S*,)?minecraft:resistance:3:5\d\d\b
-expect verb=player name=w2ba effects=(\S*,)?minecraft:fire_resistance:1:5\d\d\b
+expect verb=player name=w2ba effects=(\S*,)?minecraft:fire_resistance:0:5\d\d\b
 expect verb=player name=w2ba effects=(\S*,)?minecraft:absorption:2:5\d\d\b
 expect verb=player name=w2di .* health=20\b
 reject verb=player name=w2wa .* health=20\b

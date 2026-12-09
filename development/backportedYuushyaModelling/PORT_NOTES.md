@@ -206,12 +206,17 @@ Built (B0 to B5): block, item, block entity, packets (ids 2 and 3), share format
 - Item display transforms (`models/item/textblock.json`): `gui` y 225 -> 45 and `firstperson_lefthand` y 225 -> 45
   showed the text's back (mirrored); `fixed` y 0 -> 180 likewise in item frames (vanilla flat items use 180), with translation z -4.5 (build 05):
   the text is drawn on the item's back plane, which without it sat behind the frame's backing (r1204y CQ-YMB-07/-08).
-- Upstream behavior, unchanged: the hex color field (`colorEditBox`) is built but never added to the screen; picking a
-  color or font with nothing selected does not affect text typed next; the screen mode resets to Incremental on
-  re-init.
+- Upstream behavior, unchanged: the screen mode resets to Incremental on re-init.
+- Fixed in the fork (2026-12-09): the hex color field (`colorEditBox`) was built but never added to the screen; it now sits
+  under the color picker, follows a drag or preset, and `#RRGGBB` plus the check recolors the selection; it hides with the
+  picker (`#113`). Picking a color or font with nothing selected now styles the text typed next (`#114`).
+- Fixed in the fork (2026-12-09): `isShown` hid nothing upstream; a hidden layer is hidden on the block and on the item, and
+  a new layer starts shown (`#112`). A block saved with its first layer hidden loses its text until the layer is toggled
+  shown. Item Block and Text Block REMOVE is sent after the pending edits (`#115`). The collision button widens to fit its
+  label on the Entity, Item and Text Block screens (`#116`). Recipe (paper, ink sac, kelp -> 8) and a self-drop loot table
+  with the explosion condition were added (`#111`).
 - Upstream behavior, unchanged: the entries of `TextLines` are style runs that follow each other (newlines aside, one
-  row; a second row elsewhere is a second layer); `isShown` does not hide a layer's text; the block has no recipe and no loot table (it drops nothing when
-  broken by hand, the Destroy item returns it); the text does not turn with the block's facing; a Text Block item inside
+  row; a second row elsewhere is a second layer); the text does not turn with the block's facing; a Text Block item inside
   an Item Block is not drawn. `zh_hk` and `zh_tw` have no Text Block keys upstream (English shows).
 
 ## 5. Phase state

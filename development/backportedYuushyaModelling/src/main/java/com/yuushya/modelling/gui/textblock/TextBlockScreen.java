@@ -3,6 +3,7 @@
 // deviations from 2.4.1 are listed in PORT_NOTES.md.
 package com.yuushya.modelling.gui.textblock;
 
+import com.yuushya.modelling.Yuushya;
 import com.mojang.blaze3d.vertex.PoseStack;
 import com.yuushya.modelling.gui.compat.ButtonUtils;
 import com.yuushya.modelling.blockentity.BlockShape;
@@ -30,6 +31,7 @@ import com.yuushya.modelling.utils.ShareUtils;
 import java.awt.Color;
 import java.io.IOException;
 import java.util.ArrayList;
+import java.util.Arrays;
 import java.util.HashMap;
 import java.util.LinkedHashMap;
 import java.util.List;
@@ -96,6 +98,7 @@ public class TextBlockScreen extends AbstractColorScreen {
    public CycleButton<Boolean> cullButton;
    public CycleButton<Boolean> mirrorButton;
    public EditBox colorEditBox;
+   private Button colorFinishButton;
    public ColorWidget colorWidget;
    public StyledMultiLineEditBox textEditBox;
    public FontList fontList;
@@ -332,14 +335,16 @@ public class TextBlockScreen extends AbstractColorScreen {
             .create(102, 10, 20, 20, Component.empty(), (btn, bl) -> this.updateTransformDataClient(TextTransformType.MIRROR, bl ? 1.0 : 0.0));
          this.textIconList = new TextIconList(this.minecraft, 40, 137, 2, 35, 40, 45, this.blockEntity.getTransformData(), this);
          this.textIconList.setRenderTopAndBottom(false);
+         // Upstream: 40 wide at leftColumnX() - 50, too narrow for "No Collision"; grows to the left to fit its widest label.
+         int shapeWidth = ButtonUtils.fitWidth(this.font, 40, Arrays.stream(BlockShape.values()).map(BlockShape::getSymbol));
          CycleButton<BlockShape> shapeButton = CycleButton.builder(BlockShape::getSymbol)
             .displayOnlyValue()
             .withValues(BlockShape.values())
             .withInitialValue(TextTransformType.SHAPE.extractShape(this.blockEntity))
             .create(
-               this.leftColumnX() - 50,
+               this.leftColumnX() - 10 - shapeWidth,
                10,
-               40,
+               shapeWidth,
                20,
                Component.literal("shape"),
                (button, shape) -> this.updateTransformDataClient(TextTransformType.SHAPE, (double)shape.ordinal())
@@ -536,10 +541,6 @@ public class TextBlockScreen extends AbstractColorScreen {
             .initial(TextTransformType.LIT.extract(this.blockEntity, this.slot))
             .bounds(this.leftColumnX(), top(7, 30), this.leftColumnWidth(), 20)
             .build();
-         this.colorEditBox = new EditBox(
-            this.font, this.leftColumnX() - 5, top(6, 30), this.leftColumnWidth(), 20, Component.translatable("gui.yuushya.itemBlockScreen.color_text")
-         );
-         this.colorEditBox.setMaxLength(7);
          this.fontList = new FontList(this.minecraft, this, 200, 160, this.leftColumnX() - 200, top(0, 30), 30);
          this.fontList.setRenderTopAndBottom(false);
          this.boldButton = CycleButton.booleanBuilder(
@@ -589,6 +590,8 @@ public class TextBlockScreen extends AbstractColorScreen {
                   for (ColorButton rainbowColorButtonx : this.rainbowColorButtons) {
                      rainbowColorButtonx.visible = !bl;
                   }
+
+                  this.syncColorEditBox();
                }
 
                this.fontList.updateRenderList(Minecraft.getInstance().fontManager.fontSets.keySet().stream().sorted().toList());
@@ -599,6 +602,7 @@ public class TextBlockScreen extends AbstractColorScreen {
          this.colorButton = new ColorButton(this.leftColumnX() - 60, top(0, 0), 20, 20, button -> {
             this.colorButton.showEditor = !this.colorButton.showEditor;
             this.colorWidget.visible = this.colorButton.showEditor;
+            this.syncColorEditBox();
             if (this.fontList.isVisible()) {
                this.fontList.setVisible(!this.colorButton.showEditor);
                this.fontButton.setValue(!this.colorButton.showEditor);
@@ -611,12 +615,32 @@ public class TextBlockScreen extends AbstractColorScreen {
          this.colorWidget = new ColorWidget(
             this.leftColumnX() - 120, top(0, 30), 110, 160, Color.WHITE.getRGB(), Component.translatable("gui.yuushya.itemBlockScreen.color_text"), this
          );
+         // Upstream built the hex field (at the Item Block screen's place, inside the text box here) but never added it.
+         // It sits under the picker's HSV line; the check button applies a typed #RRGGBB, as on the Item Block screen.
+         this.colorEditBox = new EditBox(
+            this.font, this.colorWidget.x + 5, this.colorWidget.y + 162, 80, 18, Component.translatable("gui.yuushya.itemBlockScreen.color_text")
+         );
+         this.colorEditBox.setMaxLength(7);
+         this.colorEditBox.setValue(hex(this.colorWidget.getColor()));
+         this.colorFinishButton = ButtonUtils.builder(Component.literal("\u221a").withStyle(ChatFormatting.GREEN), button -> {
+            String text = this.colorEditBox.getValue();
+            if (text.startsWith("#") && text.length() == 7) {
+               try {
+                  int color = Integer.parseInt(text.substring(1), 16);
+                  this.colorWidget.setColor(color);
+                  this.updateColorData(color);
+               } catch (NumberFormatException e) {
+                  Yuushya.LOGGER.error("Invalid color number");
+               }
+            }
+         }).bounds(this.colorWidget.x + 87, this.colorWidget.y + 161, 18, 20).build();
 
          for (int i = 0; i < rainbowColors.length; i++) {
             this.rainbowColorButtons[i] = new ColorButton(this.leftColumnX() - 20 * (4 + i), top(0, 0), 20, 20, button -> {
                if (button instanceof ColorButton selectButton) {
                   this.colorWidget.setColor(selectButton.color);
                   this.colorButton.color = selectButton.color;
+                  this.colorEditBox.setValue(hex(selectButton.color));
                   this.textEditBox.setColorTextStyle();
                }
             }, rainbowColors[i]);
@@ -631,8 +655,8 @@ public class TextBlockScreen extends AbstractColorScreen {
          this.clearButton.visible = false;
          this.fontButton.visible = false;
          this.colorButton.visible = false;
-         this.colorEditBox.visible = false;
          this.colorWidget.visible = false;
+         this.syncColorEditBox();
          this.fontList.setVisible(false);
          this.textEditBox = new StyledMultiLineEditBox(
             this.font, this.leftColumnX(), top(1, 0), this.leftColumnWidth(), 160, Component.literal(""), Component.literal("Text"), this
@@ -643,6 +667,7 @@ public class TextBlockScreen extends AbstractColorScreen {
          TextColor textColor = components.isEmpty() ? null : components.get(0).getStyle().getColor();
          if (textColor != null) {
             this.colorWidget.setColor(textColor.getValue());
+            this.colorEditBox.setValue(hex(textColor.getValue()));
          }
 
          for (TextTransformComponent component : this.panel.values()) {
@@ -677,6 +702,8 @@ public class TextBlockScreen extends AbstractColorScreen {
          this.addRenderableWidget(this.colorButton);
          this.addRenderableWidget(this.fontButton);
          this.addRenderableWidget(this.colorWidget);
+         this.addRenderableWidget(this.colorEditBox);
+         this.addRenderableWidget(this.colorFinishButton);
          this.addRenderableWidget(this.fontList);
 
          for (ColorButton rainbowColorButton : this.rainbowColorButtons) {
@@ -816,16 +843,29 @@ public class TextBlockScreen extends AbstractColorScreen {
       this.obfuscatedButton.visible = visible;
       this.clearButton.visible = visible;
       this.fontButton.visible = visible;
-      this.colorEditBox.visible = visible;
       this.colorButton.visible = visible;
       this.colorWidget.visible = false;
       this.colorButton.showEditor = false;
+      this.syncColorEditBox();
       this.fontList.setVisible(false);
       this.fontButton.setValue(false);
 
       for (ColorButton rainbowColorButton : this.rainbowColorButtons) {
          rainbowColorButton.visible = false;
       }
+   }
+
+   // The hex field and its check button show with the color picker.
+   private void syncColorEditBox() {
+      this.colorEditBox.visible = this.colorWidget.visible;
+      this.colorFinishButton.visible = this.colorWidget.visible;
+      if (!this.colorWidget.visible && this.getFocused() == this.colorEditBox) {
+         this.setFocused(null);
+      }
+   }
+
+   private static String hex(int color) {
+      return String.format("#%06X", 16777215 & color);
    }
 
    @Override

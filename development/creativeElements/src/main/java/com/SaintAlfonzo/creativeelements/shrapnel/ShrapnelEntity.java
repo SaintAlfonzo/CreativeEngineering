@@ -95,7 +95,8 @@ public class ShrapnelEntity extends ThrowableItemProjectile {
 
 	@Override
 	protected boolean canHitEntity(Entity target) {
-		if (!super.canHitEntity(target) || target == this.getOwner()) return false;
+		// The owner (the player who lit the TNT) is hit too (ruling SF-D3; tnt_shrapnel.md F1)
+		if (!super.canHitEntity(target)) return false;
 		// Living things only unless configured (tnt_shrapnel.md 4, plan_bugfix_1117 B1): hits broke nearby carts and
 		// turned TNT minecarts into items instead of letting them chain
 		return ElementsConfig.SHRAPNEL.hitsNonLiving.get() || (target instanceof LivingEntity && !(target instanceof ArmorStand));

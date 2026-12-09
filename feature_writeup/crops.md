@@ -1246,6 +1246,10 @@ G1 to G3 are fixed (§2.6). The rest are open, each with a suggested fix for you
   right-click does nothing, break them. Same tag script: weeds can be hand-planted on Rich Farmland
   (`#immersive_weathering:fertile_blocks`, read only by `WeedsBlock.mayPlaceOn`); natural growth stays on vanilla
   Farmland (IW `block_growths/weeds*.json` owner block), so rich soils never grow weeds by themselves (Q1, `farming/crops #4`). CR-108, CR-109.
+  **Update 2026-12-09 (`crops #61`):** right-click now harvests: empty hand or hoe at any age drops the loot and removes
+  the weed (CD `WeedHarvest`); the Create harvester takes weeds at any age and leaves air (`HarvesterWeedsMixin`);
+  a weed set back to age 0 from a higher age is removed (`WeedsNoReplantMixin`); the Quark hoe area harvest still skips weeds.
+  `/setblock ...weeds[age=0]` places a fresh weed and stays, so do not use it to test the reset.
 - **G9 Flax top half doesn't respond to right-click.** Flax forwards the click to its lower half, but
   Quark rejects the forwarded click because the hit position is still the top block. Click the lower
   half or the farmland.
@@ -1508,7 +1512,7 @@ Everything in §2 was read from decompiled classes (2026-10-02). To re-check aft
 - [x] **CR-14 Nether Wart soils:** plants on Fertile Soul Soil (Nulch). Refused on Fertile Soil. *2026-12-04 scratch server PASSED (r1204, SQ-W2G-03).*
 - [ ] **CR-14a Grape bushes on IW soils:** stand on a humus or fluvisol patch and run `/place feature vinery:red_grape_bush`, then `/place feature vinery:taiga_white_grape_bush` -> bushes land on the soil blocks as well as on grass (before the fix they skipped them).
 - [ ] **CR-15 Ender Crop light:** ender seeds on Rich Farmland in daylight -> refused. Under a roof with no light -> plant.
-- [ ] **CR-16 Weeds:** harvest weeds at any age by any harvest source (right-click, break, harvester, farmer) -> the weed is removed, no stage 0 regrowth (owner, 2026-12-05).
+- [ ] **CR-16 Weeds:** harvest weeds at any age by any harvest source (empty-hand or hoe right-click, break, Create harvester; the Quark hoe area harvest still skips weeds) -> the weed is removed (the harvester leaves air), no stage 0 regrowth; a weed set back to age 0 from a higher age is removed too (owner, 2026-12-05, `crops #61`).
 - [ ] **CR-17 Tomatoes:** right-click a ripe bottom vine -> replanted at stage 0. Right-click a ripe vine on a rope -> tomatoes picked, back to stage 0.
 - [ ] **CR-18 Stems and hoe break:** break a crop with a hoe next to a pumpkin stem -> the stem breaks too.
 - [x] **CR-19 Sugar cane without water:** sugar cane on Rich Soil and on Fertile Soil with no water nearby -> it plants. *2026-12-04 scratch server PASSED (r1204, SQ-W2G-03).*
@@ -1678,6 +1682,9 @@ PASSED r1031 (2026-10-31; SQ-CS-03 to -05 on a plains superflat), including the 
   water bucket on the side face of Farmland next to a 1-deep hole -> water goes into the hole.
 - [ ] **CR-108 Weeds no replant [game]:** harvest Weeds at any age with an empty hand, a hoe and a harvester -> the weed is removed and its drops come out
   (owner, 2026-12-05: any harvest removes it); break them -> dandelions and weeds drop.
+  Also: a Create harvester on a young weed (age 0 to 2) -> the weed is taken and the block is air, not replanted.
+  Caveat: `/setblock immersive_weathering:weeds[age=0]` places a fresh weed (no reset from a higher age), so it stays;
+  test the reset rule only by harvesting a grown weed.
 - [ ] **CR-109 Weeds on rich soils [game]:** plant the weed item on Rich Farmland, Rich Soil and Fertile Soil -> it
   places on all three; leave a field of Rich Farmland and Fertile Soil next to tall grass for a few days -> no weeds
   appear by themselves (vanilla Farmland nearby can still get them).

@@ -33,6 +33,7 @@ import com.yuushya.modelling.utils.YuushyaDataTags;
 import com.yuushya.modelling.utils.YuushyaUtils;
 import java.io.IOException;
 import java.util.Collection;
+import java.util.Arrays;
 import java.util.HashMap;
 import java.util.LinkedHashMap;
 import java.util.List;
@@ -112,7 +113,8 @@ public class ItemBlockScreen extends AbstractColorScreen {
       return 40 + 20 * i + offset;
    }
 
-   public void setSlot(int slot) {
+   /** Sends the current layer's changes. */
+   private void sendChanges() {
       for (ItemTransformType key : this.storage.keySet()) {
          ItemTransformDataOncePacket.sendToServerSide(this.blockEntity.getBlockPos(), this.slot, key, this.storage.get(key));
       }
@@ -123,6 +125,20 @@ public class ItemBlockScreen extends AbstractColorScreen {
 
       this.itemStack = ItemStack.EMPTY;
       this.storage.clear();
+   }
+
+   // Sent at once, after the pending changes: upstream queued it with them (sent in hash order when the layer or the
+   // screen changed), so the layer's item, sent after it, came back on the server.
+   private void removeLayer() {
+      this.sendChanges();
+      ItemTransformType.REMOVE.modify(this.blockEntity, this.slot, 0.0);
+      ItemTransformDataOncePacket.sendToServerSide(this.blockEntity.getBlockPos(), this.slot, ItemTransformType.REMOVE, 0.0);
+      this.setSlot(this.slot);
+      this.blockEntity.getLevel().sendBlockUpdated(this.blockEntity.getBlockPos(), this.blockEntity.getBlockState(), this.blockEntity.getBlockState(), 11);
+   }
+
+   public void setSlot(int slot) {
+      this.sendChanges();
       this.slot = slot;
       this.blockEntity.setSlot(slot);
 
@@ -231,7 +247,7 @@ public class ItemBlockScreen extends AbstractColorScreen {
                this.itemStackList.setSelectedSlot(this.slot);
             }
          }).tooltip(Tooltip.create(Component.translatable("gui.showBlockScreen.display.copy"))).bounds(22, 10, 20, 20).build();
-         Button removeItemButton = ButtonUtils.builder(Component.literal("\u00d7"), btn -> this.updateTransformDataClient(ItemTransformType.REMOVE, 0.0))
+         Button removeItemButton = ButtonUtils.builder(Component.literal("\u00d7"), btn -> this.removeLayer())
             .tooltip(Tooltip.create(Component.translatable("gui.showBlockScreen.display.remove")))
             .bounds(42, 10, 20, 20)
             .build();
@@ -435,14 +451,16 @@ public class ItemBlockScreen extends AbstractColorScreen {
             .build();
          this.itemStackList = new ItemStackIconList(this.minecraft, 40, 137, 2, 35, 40, 45, this.blockEntity.getTransformData(), this);
          this.itemStackList.setRenderTopAndBottom(false);
+         // Upstream: 40 wide at leftColumnX() - 50, too narrow for "No Collision"; grows to the left to fit its widest label.
+         int shapeWidth = ButtonUtils.fitWidth(this.font, 40, Arrays.stream(BlockShape.values()).map(BlockShape::getSymbol));
          CycleButton<BlockShape> shapeButton = CycleButton.builder(BlockShape::getSymbol)
             .displayOnlyValue()
             .withValues(BlockShape.values())
             .withInitialValue(ItemTransformType.SHAPE.extractShape(this.blockEntity))
             .create(
-               this.leftColumnX() - 50,
+               this.leftColumnX() - 10 - shapeWidth,
                10,
-               40,
+               shapeWidth,
                20,
                Component.literal("shape"),
                (button, shape) -> this.updateTransformDataClient(ItemTransformType.SHAPE, (double)shape.ordinal())
@@ -883,16 +901,7 @@ public class ItemBlockScreen extends AbstractColorScreen {
    }
 
    public void removed() {
-      for (ItemTransformType key : this.storage.keySet()) {
-         ItemTransformDataOncePacket.sendToServerSide(this.blockEntity.getBlockPos(), this.slot, key, this.storage.get(key));
-      }
-
-      if (!this.itemStack.isEmpty()) {
-         ItemStackPacket.sendToServer(this.blockEntity.getBlockPos(), this.slot, this.itemStack);
-      }
-
-      this.itemStack = ItemStack.EMPTY;
-      this.storage.clear();
+      this.sendChanges();
       ItemTransformDataOncePacket.sendToServerSideSuccess(this.blockEntity.getBlockPos());
    }
 

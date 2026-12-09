@@ -55,7 +55,7 @@ startup-time note, not a blocker.
 | Id | Name | What it is |
 |---|---|---|
 | `yuushya:itemblock` | Item Block | Like the Entity Block but its layers are item models: per-layer position, rotation, scale, color (RGB picker), brightness, AO and full-block AO, mirror; Incremental, Fine Tune, Input, Color and Custom Size modes; "pre-apply" to all layers. Recipe: quartz + wheat + kelp -> 8. Drops itself. |
-| `yuushya:textblock` | Text Block | Renders text lines in the world: font list (every loaded font), color, mirror, cull face, block/item backdrop, per-line transform. Own text shader and glyph render types (mixin on `GlyphRenderTypes`). **Built in phase B (2026-12-04):** no mixin on 1.19.2, `client/TextShader` builds the culling-off render type from each glyph's own one; the screen has a font list (sorted), the style buttons B I U S O, a color widget with 9 presets, share-code copy and paste, and Enter makes a new row (two-line text; the block and item break text at newlines); a filled item shows its text in the slot, both hands and item frames (item transforms fixed in `models/item/textblock.json`). No recipe and no loot table (the Destroy item returns it). Details and deviations: `development/backportedYuushyaModelling/PORT_NOTES.md` sections 3 to 5. |
+| `yuushya:textblock` | Text Block | Renders text lines in the world: font list (every loaded font), color, mirror, cull face, block/item backdrop, per-line transform. Own text shader and glyph render types (mixin on `GlyphRenderTypes`). **Built in phase B (2026-12-04):** no mixin on 1.19.2, `client/TextShader` builds the culling-off render type from each glyph's own one; the screen has a font list (sorted), the style buttons B I U S O, a color widget with 9 presets, share-code copy and paste, and Enter makes a new row (two-line text; the block and item break text at newlines); a filled item shows its text in the slot, both hands and item frames (item transforms fixed in `models/item/textblock.json`). Recipe (`mod-integration #111`): shapeless paper + ink sac + kelp -> 8 Text Blocks; it drops itself when broken, not when exploded (the loot table has the explosion-survives condition). Screen fixes of 2026-12-09 (`#112` to `#116`): hidden layers are hidden on the block and the item (upstream ignored `isShown`); new layers start shown; an old block whose first layer was saved hidden loses its text until the layer is toggled shown; a hex field sits under the color picker (`#113`); picking a color with nothing selected styles the text typed next (`#114`); Item Block REMOVE is sent after the pending edits (`#115`); the collision button widens to fit its label on all three screens (`#116`). Details and deviations: `development/backportedYuushyaModelling/PORT_NOTES.md` sections 3 to 5. |
 
 Both keep the Entity Block's tools (Shifter, Rotator, Sizer, Layer-Switcher, GUI Terminal, Destroy item,
 Modelling Chisel templates).
@@ -87,10 +87,10 @@ Lang has `item.yuushya.cube_12` (Small Pillar) with no item registered; harmless
   [mod_sides.md](../mod_sides.md)), the Patchouli guide book and its join advancement (the pack drops advancements
   anyway), the optional `yuushya` content mod dependency.
 - **Recipes**: 17 -> 52 (6 shaped, 15 shapeless, 31 stonecutting); the 17 old ids keep their names.
-- **Loot**: `blocks/showblock` (was in 2.2) and new `blocks/itemblock` (self drop, survives explosion). No Text Block
-  table yet; the owner ruled 2026-12-05 to add a recipe and a loot table, fix `isShown` if it is an upstream bug, show the hex
-  color field and fix color and font pick with nothing selected (`mod-integration #111` to `#114`, planned; Item Block REMOVE queueing and
-  the No Collision label: `#115`, `#116`).
+- **Loot**: `blocks/showblock` (was in 2.2) and new `blocks/itemblock` (self drop, survives explosion). `blocks/textblock` (self drop, survives
+  explosion; built 2026-12-09, `mod-integration #111`). The owner ruled 2026-12-05 to add a recipe and a loot table, fix `isShown`
+  (an upstream bug), show the hex color field and fix color and font pick with nothing selected (`#111` to `#114`); Item Block
+  REMOVE queueing and the collision label: `#115`, `#116`; all built 2026-12-09.
 
 ### 1.5 Upstream bugs
 
@@ -230,6 +230,7 @@ Drafted for the build; queue rows (`SQ-YMB-`, `CQ-YMB-`) are written when it is 
   fork joins and edits a block that a second client sees updated.
 - [ ] **YMB-14 Text Block (phase B):** place, enter two lines, change font, color, mirror, cull -> renders the same
   for a second client; text survives relog. *Single client PASS 2026-12-04 r1204y; second client and relog open.*
+- [ ] **YMB-15 to YMB-20 Text Block recipe and screens (2026-12-09, `mod-integration #111` to `#116`):** recipe and self-drop, layer shown toggle on block and item, hex field under the picker, color pick with no selection, Item Block remove after edits, collision button labels on all three screens. Text in [user_checks.md](testing/user_checks.md).
 
 ## 4. History
 

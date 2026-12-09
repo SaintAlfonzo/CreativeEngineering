@@ -288,6 +288,16 @@ CIC-10; 16 before any player-side test.
 - [x] **CIC-23 (retired 2026-12-05, owner: the config is not synced, a server-only change cannot reach the client):** Dedicated server with a changed config value on the server only -> client matches (configs shipped, step 16)
 - [ ] **CIC-24:** DI pet shop and Villagers Sell Animals kitten crate -> cats converted, untamed, tamable with ancient fish
 
+### 3.7 Deferred cat swap (`server-stability #8`, 2026-12-09)
+
+Cozy's `CatReplacementHandler.replaceVanillaCat(Cat, ServerLevel)` swaps a vanilla cat from the entity load event: it adds
+the Cozy cat and discards the old one at once. When the load comes from a chunk's entity section changing status, vanilla is
+still walking that section's list and the swap threw a ConcurrentModificationException (server crash, SQ-WGE-05b).
+Creative Compat's `CozyCatReplaceDeferMixin` runs the swap as a server task after the current tick work instead, and skips
+it when the cat is no longer live (unloaded again, killed, already replaced); Cozy swaps it on its next load. Tests:
+SQ-WGE-05b (no crash), CIC-03 (a pre-install tamed cat is still converted, owned, same name, collar and variant), CIC-24
+(pet shop and kitten crate cats still convert).
+
 ## 9. History
 
 - 2026-10-30: investigation written (Cozy jar and decompiled code, DI code and the pack's DI fold-in, overlap search

@@ -12,6 +12,40 @@
 ## Yuushya Modelling <!-- icon: yuushya:showblock -->
 
 - **Changed:** Yuushya Modelling updated to 2.4.1 [2.2.0]: Entity Block collision shapes, ambient occlusion, Fine Tune and Input modes; new Item Block, Text Block, Color Picker, History List and modeling primitives; old builds are kept.
+- **New:** Text Block recipe: Paper, Ink Sac and Kelp make 8; it drops itself when broken (not when exploded).
+- **Fixed:** Yuushya screens:
+  - Hidden Text Block layers are hidden on the block and the item [stayed visible].
+  - A hex color field sits under the color picker [was missing]; picking a color with nothing selected styles the next typed text [ignored].
+  - Removing an Item Block layer right after editing keeps it removed [came back].
+  - The collision button fits all five labels.
+
+## Weeds <!-- icon: minecraft:fern -->
+
+- **Changed:** Right-clicking Weeds at any age with an empty hand or a hoe harvests them and removes the weed; Create Mechanical Harvesters take Weeds at any age and leave air [they regrew from age 0].
+
+## Hops <!-- icon: hearthandharvest:hops -->
+
+- **Changed:** Organic Mash on a Hops Vine grows it 3 ages, up to age 3, and uses one Organic Mash [1 age].
+
+## Salt <!-- icon: salt:raw_rock_salt_block -->
+
+- **Fixed:** Salt patches placed as a feature keep their Raw Rock Salt Blocks [became salt licks]; a Rock Salt Block placed by hand still becomes a lick.
+
+## Dyeing <!-- icon: minecraft:red_dye -->
+
+- **Fixed:** Soap no longer changes Botania mystical flowers placed in the world [turned them white].
+
+## TNT <!-- icon: minecraft:tnt -->
+
+- **Changed:** TNT shrapnel hurts the player who lit the TNT [it passed through them].
+
+## Meteorites <!-- icon: minecraft:sandstone -->
+
+- **Changed:** Desert pyramids struck by a meteorite generate more often [AE2's skip chance also applied to them]; meteorites outside pyramids are unchanged.
+
+## Boats <!-- icon: minecraft:oak_boat -->
+
+- **Removed:** Ice Boat Nerf: boats on plain ground slide as in vanilla again [0.45 friction everywhere]; on ice, blue ice is fastest.
 
 ## Temperature and Snow <!-- icon: minecraft:snowball -->
 

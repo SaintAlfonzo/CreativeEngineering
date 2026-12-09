@@ -42,6 +42,9 @@ public final class MeteoriteHeights {
 	static void enterMeta() { IN_META.set(IN_META.get() + 1); }
 	static void exitMeta() { IN_META.set(Math.max(0, IN_META.get() - 1)); }
 
+	/** True while MetaStructure builds a part on this thread (AeMeteoriteHeightMixin skips AE2's coin flip then). */
+	public static boolean inMeta() { return IN_META.get() > 0; }
+
 	public static void apply(StructurePiecesBuilder builder, Structure.GenerationContext ctx) {
 		if (IN_META.get() > 0 || builder.isEmpty()) return;
 		List<StructurePiece> pieces = builder.build().pieces();

@@ -56,15 +56,23 @@ public final class SaltEvents {
      * (plan_post_scratch_1115 G11): players, fake players (Create's Deployer), dispensers, Create's Schematicannon,
      * commands. Called from {@code BlockPlaceLickMixin} on {@code BlockBehaviour.onPlace}, which runs only for blocks set
      * in a full chunk on the server (after Forge's place event for item placement). World generation writes proto
-     * chunks, which never call it, so generated Rock Salt Blocks stay The Salt's block. A piston or a Create contraption
-     * moving a block is not a placement and keeps the block it carries.
+     * chunks, which never call it, so generated Rock Salt Blocks stay The Salt's block. A feature placed in a loaded level
+     * ({@code /place feature}, any feature run on a full chunk) is world generation too and keeps The Salt's block
+     * ({@link #FEATURE_DEPTH}, seasoning #31). A piston or a Create contraption moving a block is not a placement and
+     * keeps the block it carries.
      */
     public static void afterPlace(Block self, Level level, BlockPos pos, BlockState oldState, boolean isMoving) {
-        if (isMoving || level.isClientSide() || self != rockBlock() || oldState.is(Blocks.MOVING_PISTON)) {
+        if (isMoving || level.isClientSide() || self != rockBlock() || oldState.is(Blocks.MOVING_PISTON) || FEATURE_DEPTH.get()[0] > 0) {
             return;
         }
         level.setBlock(pos, HHSaltRegistry.PLACED_ROCK_SALT.get().defaultBlockState(), Block.UPDATE_ALL);
     }
+
+    /**
+     * Nesting depth of {@code Feature.place} on this thread, kept by {@code FeaturePlaceMixin}: above 0, blocks are being
+     * set by a feature (a beach salt patch, {@code /place feature}), not placed.
+     */
+    public static final ThreadLocal<int[]> FEATURE_DEPTH = ThreadLocal.withInitial(() -> new int[1]);
 
     private static Block rockCache;
 

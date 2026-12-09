@@ -226,6 +226,12 @@ beach patches, structures generated with their chunk) are never lick targets and
 | Tooltip | The Rock Salt Block item keeps the "Animals lick this" line (placing it makes a lick); the JEI lick page names the placements | `SaltEvents.onTooltip`, hearth lang |
 | Tags | Pickaxe tag and salt melting source (`#creativecommon:melting/salt`, as the Rock Salt Block) through `crow_salt_tags.js`, inert until Creative Common's block dict has `b.placed_rock_salt_block`; until then it breaks by hand at the same hardness and does not melt ice. Blockrunner surface tags of the Rock Salt Block are not copied | CD `hearthandharvest/crow_salt_tags.js` |
 
+Features (`seasoning #31`): a Rock Salt Block that a feature sets (beach patches and cave deposits, also `/place feature`)
+stays The Salt's block and is not a lick. `FeaturePlaceMixin` counts a depth on `Feature.place` (nested features
+included) and `SaltEvents.afterPlace` skips the swap while the depth is above 0. Placement by a player, a Deployer, a
+dispenser or a command still makes a lick. SQ-SALT2-10 checks the player (bot) placement, SQ-SALT2-19 the generated
+blocks and `/setblock`, `/fill`.
+
 Assumed (G11 build, 2026-11-17): `/setblock`, `/fill` and structures placed later (`/place`, structure blocks) count
 as placements; a structure that a mod writes into an already loaded chunk turns its Rock Salt Blocks into licks too.
 

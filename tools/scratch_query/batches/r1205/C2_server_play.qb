@@ -129,10 +129,10 @@ look AE-07: both aed reads list the same 7 effects (resistance, magic_resistance
 > pbot remove aed
 > forceload remove 6064 6400 6095 6431
 
-## SQ-AE-04 | echo tools on hit: Weakness II and Darkness II for 5 s (pickaxe, axe, shovel, hoe)
+## SQ-AE-04 | echo tools on hit: Weakness II and Darkness I for 5 s (pickaxe, axe, shovel, hoe)
 @group A
 @commands four bots hold the echo pickaxe, axe, shovel, hoe; each hits its own NoAI zombie once; `data get` the zombie's ActiveEffects
-@pass AE-13: every zombie has minecraft:weakness Amplifier 1b and minecraft:darkness Amplifier 1b, Duration at most 100
+@pass AE-13: every zombie has minecraft:weakness Amplifier 1b and minecraft:darkness Amplifier 0b, Duration at most 100
 @fails `gear_effects.js` echoHit list (line 105) or the onHit framework; ids `creativeequipment:echo_*`
 @sources feature_writeup/armor_effects.md
 @code development/creativeEquipment/src/main/resources/kubejs_startup/creativeequipment/gear_effects.js development/creativeEquipment/src/main/resources/kubejs_startup/creativeequipment/items/echo_tools.js
@@ -164,7 +164,7 @@ sleep 2
 > pbot attack ecp @e[tag=c2ecp,limit=1]
 > data get entity @e[tag=c2ecp,limit=1] ActiveEffects
 expect "minecraft:weakness", (?:(?!forge:id).)*Amplifier: 1b
-expect "minecraft:darkness", (?:(?!forge:id).)*Amplifier: 1b
+expect "minecraft:darkness", (?:(?!forge:id).)*Amplifier: 0b
 > pbot attack eca @e[tag=c2eca,limit=1]
 > data get entity @e[tag=c2eca,limit=1] ActiveEffects
 > pbot attack ecs @e[tag=c2ecs,limit=1]
@@ -172,7 +172,7 @@ expect "minecraft:darkness", (?:(?!forge:id).)*Amplifier: 1b
 > pbot attack ech @e[tag=c2ech,limit=1]
 > data get entity @e[tag=c2ech,limit=1] ActiveEffects
 count "minecraft:weakness", (?:(?!forge:id).)*Amplifier: 1b >= 4
-count "minecraft:darkness", (?:(?!forge:id).)*Amplifier: 1b >= 4
+count "minecraft:darkness", (?:(?!forge:id).)*Amplifier: 0b >= 4
 > kill @e[tag=c2ecp]
 > kill @e[tag=c2eca]
 > kill @e[tag=c2ecs]

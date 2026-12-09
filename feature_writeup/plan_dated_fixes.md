@@ -31,7 +31,7 @@ The order is an agent default.
 | 9 | Small leftovers | `ui/wthit #14`, `performance-and-server #24`, `process #12`; close `structures/terrain #7` and retire test SQ-WG30-D03 (section 2.1) | nothing |
 | 10 | Run again, then decide: the poppy item | `mob-and-block-tweaks #6` | a scratch run |
 | 11 | Retest the built fixes (section 3) | 68 Testing rows | a scratch run |
-| 10a | Build the 2026-12-05 rulings (section 4.19): weeds `crops #61`; TNT owner hurt `tnt-and-portal #41`; wine on a coaster `brewin-port #1`; Organic Mash on hops `vintage-delight-port #2`; Text Block and Item/Entity Block screens `mod-integration #111` to `#116`; iceboatnerf removal `mod-integration #110`; meteorite `meta-structures #2`; Cozy cat `server-stability #8` | listed rows | nothing |
+| 10a | Built 2026-12-09, retest: rulings of 4.19 and 4.20 (rows of step 10a and `seasoning #31`, `dyeing #9`, `gear-tuning #3`, `hostile-delight #6`); follow-up: loading tip 88 `interface #34` | listed rows | a scratch run; owner wording for `interface #34` |
 | 10b | Renders and reviews: Ancient Roll `texture-tooling #3`, `#4`; structures over deep water `terrain-adaptation #2`; block state cut list `performance-and-server #29` | listed rows | owner marks, `pack/server #21` |
 | 10c | Doc pass SF-D8 stale numbers | `process #14` | nothing |
 | - | Owner only | `process #11`, `pack/server #21` (DF11), `blocks/flower-pots #10`, `performance-and-server #8` | owner |
@@ -168,6 +168,19 @@ Run doc: [scratch_run_2026-12-06.md](testing/scratch_run_2026-12-06.md). Product
   TextureSheetParticle (3); `pack/server #37`.
 
 Not run (owner wrap-up 2026-12-06 05:06): the worldgen rows and reruns listed in the run doc section 5.
+### 3.6 Since r1206: run r1209ff (2026-12-09)
+
+Run doc: [scratch_run_2026-12-09b.md](testing/scratch_run_2026-12-09b.md). Only results on this plan's rows; nothing
+here was built.
+
+- SQ-CR-41: weeds stay at age 7 after hand and hoe use, so `crops #61` is still unbuilt (as planned).
+- SQ-CORN-09: 2 villagers, no baby after 72000 ticks, so the CORN-09 confirm of 3.4 failed; `generators-and-tests #54`
+  (owner rules after the confirm run).
+- SQ-AE-04: armor Darkness amplifier is 0, the docs say II; `gear-tuning #3`, DF19.
+- CQ-WGE-07c passes (`worldgen/biomes #9`); SQ-WGE-01b and -04b still wait for their rerun.
+- Looks left for the owner: CQ-POT-03 and -04 (`blocks/flower-pots #9`, `#1`), CQ-RE-01 (`textures/art #9`), CQ-CBP-01
+  (`creativebrewing/publish #18`).
+- Rows run on 2026-12-06 and not rerun since (the other rows of section 1 steps 1 to 9) stay as section 1 and 3.5 say.
 
 ## 4. Owner rulings
 
@@ -627,6 +640,21 @@ From [plan_batch_faults_perf_1129.md](old_plans_need_execute/plan_batch_faults_p
 - **SF-D12**: AE2 meteorite coin flip -> Worldgen redirect forces it true only while a meta builds (`meta-structures #2`) (owner, 2026-12-05)
 - **SF-D13**: Cozy cat crash -> Compat mixin defers `replaceVanillaCat` to a server tick (`server-stability #8`) (owner, 2026-12-05)
 
+### 4.20 2026-12-09: rulings on the r1206 and r1209ff questions
+
+- **DF14**: Beach salt patches -> A bug: the patch must place `salt:raw_rock_salt_block` as `patch_salt.json` says, not
+  Hearth and Harvest's placed rock salt block; SQ-SALT-04 stays as written (`seasoning #31`) (owner, 2026-12-09)
+- **DF17**: Soap on Botania mystical flowers -> Leaves them alone, as DY-12 says: add them to the soap exclusion the dye
+  fix used (`dyeing #9`) (owner, 2026-12-09)
+- **DF18**: `/dumpall` 27.5 s tick -> Accepted for a dev command; the open part of `server-stability #5` closes and the
+  Devtools docs note the tick (owner, 2026-12-09)
+- **DF19**: Darkness from armor and held gear -> Stays at level I (one useful strength, as DF4); `armor_effects.md` and
+  SQ-AE-04 change to level I (`gear-tuning #3`) (owner, 2026-12-09)
+- **DF15**: Blazing Apple -> Stays at Fire Resistance I (no second level); the Hostile Delight writeup and SQ-W2FP-06
+  change to level I (`hostile-delight #6`) (owner, 2026-12-09)
+- **DF16**: Lava speed with Fire Resistance -> Check with a real player on a client first; fix only if it holds
+  (`item-physics #20`) (owner, 2026-12-09)
+
 ## 5. Merged from
 
 Records only, not edited any more: the plans linked in section 4, plus
@@ -647,3 +675,6 @@ questions, failures and looks moved here.
 - 2026-12-05: 12 rows (section 1.1), Yuushya questions Q1 to Q6 and T-OJ7 moved here (owner, 2026-12-05).
 - 2026-12-05: every open item of the decisions doc answered (owner), rulings in section 4.19; rows added or logged per ruling.
 - 2026-12-05: doc pass (owner: update all docs): sections 1, 2, 3 and 6 brought in line with 4.19; the decisions doc dropped the stale list of ids asked in the 1.3.1 doc; writeups of TNT shrapnel, hops, Yuushya, Ancient Roll, structure tuning and user checks updated. No changelog bullet (nothing built).
+- 2026-12-09: section 3.6 added from run r1209ff; DF19 asked (Darkness level of armor). No row changed status; no changelog bullet (nothing built).
+- 2026-12-09: DF14 to DF19 answered (owner), rulings in section 4.20; rows logged.
+- 2026-12-09: step 10a and the 4.20 rulings built and installed (Worldgen, Compat, Elements, Delight, Yuushya 06; iceboatnerf jar out of mods/); `server-stability #5` closed (DF18); new row `interface #34` (loading tip 88 false without iceboatnerf). Rows say what to retest; changelog bullets added at this milestone.

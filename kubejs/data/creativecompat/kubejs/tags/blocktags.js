@@ -24,6 +24,7 @@ ServerEvents.tags('block', e => {
 	// never dye in world (sacks lost their contents, canvas signs their text); no_world_dye is for plain blocks the
 	// dyeing audit takes out too (TODO blocks/dyeing #1). Botania's colored plants and petal blocks are Moonlight color
 	// sets, so dye turned one placed flower into another color (dyeing #8, DY-12); floating flowers have a block entity.
+	// Soap leaves these alone too (SupplementariesSoapUndyedMixin; it turned them white, dyeing #9, DF17).
 	t.addMatching(e, b.t_no_world_dye, ['botania:*_mystical_flower', 'botania:*_double_flower', 'botania:*_shiny_flower',
 		'botania:*_mushroom', 'botania:*_buried_petals', 'botania:*_petal_block'])
 
