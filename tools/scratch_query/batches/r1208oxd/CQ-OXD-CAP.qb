@@ -94,6 +94,7 @@ look each copper_casing shot: the four stages tint in order on every face; no mi
 @commands Build white concrete backdrops at 5000 120 0; place create:fluid_pipe at the four stages per variant (cdevtest place); shoot floor (top, 3/4 high), walls (front, 3/4 high) and ceiling (up) grids; 10 shots
 @pass every shot: columns or rows run unaffected, exposed, weathered, oxidized (near to far on floor and ceiling, bottom to top on walls); each stage shows its copper tint on every copper face, incl. moving parts; no purple-black, no plain copper face on an aged block, no z-fighting or missing face
 @fails purple-black: staged PNG missing or not stitched (OxidationClient); plain face on an aged block: QuadRemapper missed the sprite (oxidizable_textures.txt) or a partial model JSON; a variant missing from a grid: its state does not exist (check the cdevtest place reply)
+@reviewed 2026-12-09
 do {"macro": "clean_shot"}
 > time set noon
 > forceload add 4952 -48 5048 48
@@ -325,6 +326,7 @@ look each fluid_pipe shot: the four stages tint in order on every face; no missi
 @commands Build white concrete backdrops at 5000 120 0; place create:encased_fluid_pipe at the four stages per variant (cdevtest place); shoot floor (top, 3/4 high), walls (front, 3/4 high) and ceiling (up) grids; 10 shots
 @pass every shot: columns or rows run unaffected, exposed, weathered, oxidized (near to far on floor and ceiling, bottom to top on walls); each stage shows its copper tint on every copper face, incl. moving parts; no purple-black, no plain copper face on an aged block, no z-fighting or missing face
 @fails purple-black: staged PNG missing or not stitched (OxidationClient); plain face on an aged block: QuadRemapper missed the sprite (oxidizable_textures.txt) or a partial model JSON; a variant missing from a grid: its state does not exist (check the cdevtest place reply)
+@reviewed 2026-12-09
 do {"macro": "clean_shot"}
 > time set noon
 > forceload add 4952 -48 5048 48
@@ -556,6 +558,7 @@ look each encased_fluid_pipe shot: the four stages tint in order on every face; 
 @commands Build white concrete backdrops at 5000 120 0; place create:glass_fluid_pipe at the four stages per variant (cdevtest place); shoot floor (top, 3/4 high), walls (front, 3/4 high) and ceiling (up) grids; 10 shots
 @pass every shot: columns or rows run unaffected, exposed, weathered, oxidized (near to far on floor and ceiling, bottom to top on walls); each stage shows its copper tint on every copper face, incl. moving parts; no purple-black, no plain copper face on an aged block, no z-fighting or missing face
 @fails purple-black: staged PNG missing or not stitched (OxidationClient); plain face on an aged block: QuadRemapper missed the sprite (oxidizable_textures.txt) or a partial model JSON; a variant missing from a grid: its state does not exist (check the cdevtest place reply)
+@reviewed 2026-12-09
 do {"macro": "clean_shot"}
 > time set noon
 > forceload add 4952 -48 5048 48
@@ -727,6 +730,7 @@ look each glass_fluid_pipe shot: the four stages tint in order on every face; no
 @commands Build white concrete backdrops at 5000 120 0; place create:mechanical_pump at the four stages per variant (cdevtest place); shoot floor (top, 3/4 high), walls (front, 3/4 high) and ceiling (up) grids; 5 shots
 @pass every shot: columns or rows run unaffected, exposed, weathered, oxidized (near to far on floor and ceiling, bottom to top on walls); each stage shows its copper tint on every copper face, incl. moving parts; no purple-black, no plain copper face on an aged block, no z-fighting or missing face
 @fails purple-black: staged PNG missing or not stitched (OxidationClient); plain face on an aged block: QuadRemapper missed the sprite (oxidizable_textures.txt) or a partial model JSON; a variant missing from a grid: its state does not exist (check the cdevtest place reply)
+@reviewed 2026-12-09
 do {"macro": "clean_shot"}
 > time set noon
 > forceload add 4952 -48 5048 48
@@ -867,6 +871,7 @@ look each mechanical_pump shot: the four stages tint in order on every face; no 
 @commands Build white concrete backdrops at 5000 120 0; place create:smart_fluid_pipe at the four stages per variant (cdevtest place); shoot floor (top, 3/4 high), walls (front, 3/4 high) and ceiling (up) grids; 11 shots
 @pass every shot: columns or rows run unaffected, exposed, weathered, oxidized (near to far on floor and ceiling, bottom to top on walls); each stage shows its copper tint on every copper face, incl. moving parts; no purple-black, no plain copper face on an aged block, no z-fighting or missing face
 @fails purple-black: staged PNG missing or not stitched (OxidationClient); plain face on an aged block: QuadRemapper missed the sprite (oxidizable_textures.txt) or a partial model JSON; a variant missing from a grid: its state does not exist (check the cdevtest place reply)
+@reviewed 2026-12-09
 do {"macro": "clean_shot"}
 > time set noon
 > forceload add 4952 -48 5048 48
@@ -1034,6 +1039,7 @@ look each smart_fluid_pipe shot: the four stages tint in order on every face; no
 @commands Build white concrete backdrops at 5000 120 0; place create:fluid_valve at the four stages per variant (cdevtest place); shoot floor (top, 3/4 high), walls (front, 3/4 high) and ceiling (up) grids; 10 shots
 @pass every shot: columns or rows run unaffected, exposed, weathered, oxidized (near to far on floor and ceiling, bottom to top on walls); each stage shows its copper tint on every copper face, incl. moving parts; no purple-black, no plain copper face on an aged block, no z-fighting or missing face
 @fails purple-black: staged PNG missing or not stitched (OxidationClient); plain face on an aged block: QuadRemapper missed the sprite (oxidizable_textures.txt) or a partial model JSON; a variant missing from a grid: its state does not exist (check the cdevtest place reply)
+@reviewed 2026-12-09
 do {"macro": "clean_shot"}
 > time set noon
 > forceload add 4952 -48 5048 48
@@ -2036,6 +2042,7 @@ look each hose_pulley shot: the four stages tint in order on every face; no miss
 @commands Build white concrete backdrops at 5000 120 0; place create:item_drain at the four stages per variant (cdevtest place); shoot floor (top, 3/4 high), walls (front, 3/4 high) and ceiling (up) grids; 5 shots
 @pass every shot: columns or rows run unaffected, exposed, weathered, oxidized (near to far on floor and ceiling, bottom to top on walls); each stage shows its copper tint on every copper face, incl. moving parts; no purple-black, no plain copper face on an aged block, no z-fighting or missing face
 @fails purple-black: staged PNG missing or not stitched (OxidationClient); plain face on an aged block: QuadRemapper missed the sprite (oxidizable_textures.txt) or a partial model JSON; a variant missing from a grid: its state does not exist (check the cdevtest place reply)
+@reviewed 2026-12-09
 do {"macro": "clean_shot"}
 > time set noon
 > forceload add 4952 -48 5048 48
@@ -2336,6 +2343,7 @@ look each portable_fluid_interface shot: the four stages tint in order on every 
 @commands Build white concrete backdrops at 5000 120 0; place create:steam_engine at the four stages per variant (cdevtest place); shoot floor (top, 3/4 high), walls (front, 3/4 high) and ceiling (up) grids; 11 shots
 @pass every shot: columns or rows run unaffected, exposed, weathered, oxidized (near to far on floor and ceiling, bottom to top on walls); each stage shows its copper tint on every copper face, incl. moving parts; no purple-black, no plain copper face on an aged block, no z-fighting or missing face
 @fails purple-black: staged PNG missing or not stitched (OxidationClient); plain face on an aged block: QuadRemapper missed the sprite (oxidizable_textures.txt) or a partial model JSON; a variant missing from a grid: its state does not exist (check the cdevtest place reply); engines sit on white concrete, not a tank; placed without updates so they stay
+@reviewed 2026-12-09
 do {"macro": "clean_shot"}
 > time set noon
 > forceload add 4952 -48 5048 48
@@ -6118,6 +6126,7 @@ look each copper_light shot: the four stages tint in order on every face; no mis
 @commands White concrete wall at 5000 120 0; fixed item frames (summon), items along the wall, 8 per shot, stages top to bottom (unaffected, exposed, weathered, oxidized; stage tag CreativeOxidationStage); 4 shots
 @pass every frame shows its item; each stage shows its copper tint on the item model; no purple-black, no empty frame
 @fails empty frame: the id has no item (check the summon reply); plain item at an aged stage: the baked model wrapper does not cover that item id (OxidationClient), or the stage tag key differs (OxidationItemData.STAGE_KEY)
+@reviewed 2026-12-09
 do {"macro": "clean_shot"}
 > time set noon
 > forceload add 4952 -48 5048 48
