@@ -20,6 +20,7 @@
 @sources feature_writeup/cozy_cats.md
 @code development/creativeCompat/src/main/java/com/SaintAlfonzo/creativecompat/cats
 @from CIC-06 CIC-07 CIC-08 CIC-09 CIC-11
+@draft waits for the DI revival port (cozy_cats.md D1 and D10, owner 2026-12-08; TODO mod-integration #6): cat expectations and steps change
 @reviewed 2026-12-08
 # 2026-12-08 steps written (plan_test_families.md step 5): the DI bed link is DI's CitadelData on the pet
 # (HasPetBed, PetBedX/Y/Z, PetBedDimension; TameableUtils), set by /summon; DI respawns a bed's requests when
