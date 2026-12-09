@@ -226,7 +226,7 @@ CIC-10; 16 before any player-side test.
 
 | # | Question | Recommendation | Default if not answered |
 |---|---|---|---|
-| D1 | Which revival system for cats? | Cozy's collar for cats (it keeps stats); DI pet beds for every other pet; Creative Common skips DI's respawn request for `improved_cat` | as recommended |
+| D1 | Which revival system for cats? | was: Cozy's collar, DI respawn skipped for cats | **owner 2026-12-08: DI pet beds revive cats, with every Cozy death and revival effect ported to the DI path** (not built, `mod-integration #6`) |
 | D2 | Which command system for cats? | Cozy's four modes; DI's three-mode right-click canceled on Cozy cats only | **built 2026-11-01** (10.3) |
 | D3 | Three pet-bed sets (DI, Redeco, Cozy) | keep all three: DI = respawn, Cozy = cat home, Redeco = decor | keep |
 | D4 | Cats eat only vanilla raw meat and fish | add `food_type/raw/fish` and `/raw/meat` to `cat_food` | add |
@@ -235,7 +235,7 @@ CIC-10; 16 before any player-side test.
 | D7 | Cat spawns in the crimson forest and the outer End | keep (they give the Nether / End cat lines) | keep |
 | D8 | Cooked ancient fish in cans | treated as cod / salmon in cans (the random effect is lost when canned) | as cod / salmon |
 | D9 | `allowVanillaTaming` | keep off (ancient fish is Cozy's design) | **owner 2026-11-01: on** (10.2) |
-| D10 | Bed revival (`bedRevivalEnabled`, revival at the Cat Bed when the collar is destroyed) | turn on: a lost collar should not end a cat | on |
+| D10 | Bed revival (`bedRevivalEnabled`, revival at the Cat Bed when the collar is destroyed) | was: turn on | **owner 2026-12-08: stays off, DI beds handle revival** |
 
 ## 6. File map (planned)
 
@@ -268,10 +268,10 @@ CIC-10; 16 before any player-side test.
 - [ ] **CIC-03:** Load a tamed vanilla cat from before the install -> still owned, same name, collar color and variant; sitting
 - [ ] **CIC-04:** Cat with a More Mob Variants texture -> same texture after conversion
 - [ ] **CIC-05:** Tame a stray with vanilla cod, then Raw Ancient Cod -> cod refused; ancient cod tames (about 1 in 2)
-- [ ] **CIC-06:** Tamed cat slept in a DI pet bed, then killed -> Cat Collar given; no DI respawn at dawn (D1)
+- [ ] **CIC-06:** Tamed cat slept in a DI pet bed, then killed -> Cat Collar given; no DI respawn at dawn (D1) [outdated by D1 / D10, 2026-12-08: rewrite when the DI port is built]
 - [ ] **CIC-07:** Tamed wolf slept in a DI pet bed, then killed -> respawns at the bed at dawn
 - [ ] **CIC-08:** Use the Cat Collar -> cat revived with its stats
-- [ ] **CIC-09:** Destroy a collar (lava) with a linked Cat Bed -> cat respawns at the bed (D10)
+- [ ] **CIC-09:** Destroy a collar (lava) with a linked Cat Bed -> cat respawns at the bed (D10) [outdated by D1 / D10, 2026-12-08: rewrite when the DI port is built]
 - [ ] **CIC-10:** Empty-hand right-click a tamed Cozy cat -> Cozy behavior only, no DI "following / wandering / staying" message (D2); a wolf still cycles DI modes
 - [ ] **CIC-11:** DI collar tag with Extra Health on a Cozy cat -> health above the Cozy stat; tag kept on revival
 - [ ] **CIC-12:** Carry Cats: pick up and put down a Cozy cat -> rides the shoulder with its texture; same cat after
