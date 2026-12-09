@@ -48,6 +48,11 @@ extensive testing will be needed for these respawn/lantern mechanics".
 | PET-32 | Whose pets: "Wearer's only" | A worn lantern returns only its wearer's pets; a placed one any nearby owner's | 2026-12-08 | AskUserQuestion 2026-12-08 |
 | PET-33 | "should already be multiple charm slots ... wayward lantern is a charm" | The lantern is a charm in the existing slots (size 3). The belt that adds slots is a separate note, not part of this plan | 2026-12-08 | AskUserQuestion 2026-12-08 |
 | PET-34 | "renders on belt?"; "Yes, hanging at the hip" | A worn lantern is drawn small at the hip from its own block model, with the Curios show/hide toggle; no new texture | 2026-12-08 | AskUserQuestion 2026-12-08 |
+| PET-35 | "lantern should have the same effect while held"; "Either hand" | A lantern held in either hand works like a worn one (PET-20, PET-32) | 2026-12-08 | chat and AskUserQuestion 2026-12-08 |
+| PET-36 | "all of them, create 'large pet bed' as 2x2 bed, also add hay bed thats also 2x2, both respawn horses and other tamed mountsd"; "any bed until the 2x2 beds are build, low priority"; "Reuse existing textures" | Every tameable counts, DI's axolotls, horses, foxes, rabbits and frogs included. Large Pet Bed and Hay Bed (2x2, low priority) respawn mounts; until built any bed works. Art: DI pet bed and vanilla hay textures on bigger models, no new pixels | 2026-12-08 | AskUserQuestion 2026-12-08 |
+| PET-37 | Owner kill: "Respawn always" | A protected pet respawns whatever killed it, owner and commands included | 2026-12-08 | AskUserQuestion 2026-12-08 |
+| PET-38 | "feeding a pet a poisonous potato, even when an adult, removes them from their bed and sets them back to a normal pet. a hotbar line should note this when it happens"; "Both"; "Yes" | The owner feeding a poisonous potato removes the bed link and the safety net record at once, with a hotbar line; on a baby, Quark's growth pause also applies. Sleeping in a bed again restores protection | 2026-12-08 | AskUserQuestion 2026-12-08 |
+| PET-39 | Transform: "Carries over" | A Rotten Apple or Sinister Carrot transformation moves bed link, stats, death count and record to the new form; the old form can never respawn | 2026-12-08 | AskUserQuestion 2026-12-08 |
 
 ## Current behavior (code read 2026-12-08, not run in game)
 
@@ -71,13 +76,15 @@ extensive testing will be needed for these respawn/lantern mechanics".
 | 2 Lantern fallback and persistence | `mod-integration #130` | agent | no | not run | step 1 |
 | 3 Hotbar lines and chat | `mod-integration #131` | agent | no | not run | none |
 | 3b Worn lantern | `mod-integration #134` | agent | no | not run | none |
+| 3c Potato release | `mod-integration #137` | agent | no | not run | step 1 |
 | 4 Pet hover card, share | `mod-integration #132`, `mod-integration #133` | agent | no | not run | low priority |
+| 5 Mount beds | `mod-integration #138` | agent | no | not run | low priority |
 
 ## Respawn safety cases the tests must cover
 
 Each case ends with exactly one living copy of the pet and its data unchanged: dawn with the bed chunk unloaded; bed
 broken by a player, an explosion or a block change while a respawn waits; bed blocked or unsafe; bed in another
-dimension; frozen daylight cycle; more than 3 pets waiting and two owners at once (PET-17); night, no sky, combat and monsters near (PET-22, PET-23); no walkable path (PET-24); original copy loading after a rebuild (PET-28); carried and shoulder pets (PET-27); relog, clean restart and killed server at each stage (dead, waiting, in the lantern
+dimension; frozen daylight cycle; more than 3 pets waiting and two owners at once (PET-17); night, no sky, combat and monsters near (PET-22, PET-23); no walkable path (PET-24); original copy loading after a rebuild (PET-28); carried and shoulder pets (PET-27); potato release at each stage (PET-38); transformed horse or rabbit (PET-39); relog, clean restart and killed server at each stage (dead, waiting, in the lantern
 pool, lost); lantern broken or absent; pet dies again; owner offline; death by void, lava and `/kill`; old Cat Collar
 used while the same cat is in the DI queue.
 
@@ -89,3 +96,4 @@ used while the same cat is in the DI queue.
 - 2026-12-08: PET-19 added (`mod-integration #134`); edge case fixes proposed as D2 to D6.
 - 2026-12-08: D2 to D6 answered (PET-20 to PET-29); no open decisions.
 - 2026-12-08: PET-30 to PET-34 (soul effects, worn lantern ownership and rendering).
+- 2026-12-08: PET-35 to PET-39 (held lantern, all tameables, mount beds, release, transforms).
