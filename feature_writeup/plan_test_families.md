@@ -23,6 +23,9 @@ Rows: `python3 tools/todo.py find --plan plan_test_families.md --open`. Open dec
 | TF-10 | D2: Nether and End their own branches | `server/nether/<method>`, `server/end/<method>` | 2026-12-08 | chat 2026-12-08 |
 | TF-11 | D3: `server/setup` | Helper rows are tagged `server/setup` | 2026-12-08 | chat 2026-12-08 |
 | TF-12 | D4: feature tags optional | Writeup doc names; lint warns when a row has none | 2026-12-08 | chat 2026-12-08 |
+| TF-13 | D5: "recc" | SQ-MND-59 is an absence check (no cup ids, no recipes) | 2026-12-08 | chat 2026-12-08 |
+| TF-14 | D7: "pregenerate 1536" | SQ-WG30-C02 pregen radius 1536 blocks (was 1000, DF13); census radius stays 96 chunks. The census builds starts itself, so counts do not depend on the pregen | 2026-12-08 | chat 2026-12-08 |
+| TF-15 | D8: "keep code" | Camera Stand control ends out of reach and 100 blocks is the shot range; writeup, EX-18 and CQ-EX-05 reworded. The remote camera stand idea is `exposure-port #1` | 2026-12-08 | chat 2026-12-08 |
 
 ## Order
 
@@ -127,3 +130,5 @@ in [plan_dated_fixes.md](plan_dated_fixes.md) 2.1). 25 stay drafts with a one-li
 - 2026-12-08: step 5 done: 46 drafts written, 25 left (table above), 3 owner rows, 1 retired; lint 0 E in all 23 edited
   files (MELT.qb keeps 420 older dead-id E on rows outside this work). Open questions D5 to D8. `qfamily.py check`: 4,785
   live rows, 0 without a family.
+- 2026-12-08: D5, D7, D8 answered and applied (TF-13 to TF-15); D6 stays open (the answer was tentative and does not
+  match the records).

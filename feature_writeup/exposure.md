@@ -65,8 +65,8 @@ Right clicking the camera with one of those items in an inventory swaps it strai
 - **Copying and aging:** crafting copies a photo (paper + dyes) or ages it (brown dye or Supplementaries
   antique ink).
 
-**Camera Stand.** A camera placed on it is operated remotely from up to 100 blocks away. Sneak + Use
-configures the camera. It has a self-timer, can take redstone-triggered shots, and malfunctions when nobody
+**Camera Stand.** A camera placed on it is looked through and operated from within reach of the stand; its
+shots work with the player up to 100 blocks away. Sneak + Use configures the camera. It has a self-timer, can take redstone-triggered shots, and malfunctions when nobody
 is in range to fix it.
 
 **Interplanar Projector.** Rename it to an image URL or a file path, then use it as a camera filter: the
@@ -323,7 +323,7 @@ Photographs:
 
 Camera stand and projector:
 - [x] **EX-17 stand film count:** a camera on a stand, take shots remotely -> the film count updates without opening the menu. PASSED 2026-10-01 (after the fix).
-- [ ] **EX-18 stand control:** place a camera on a stand, Use -> you look through it; walk past 100 blocks -> control stops.
+- [ ] **EX-18 stand control:** place a camera on a stand, Use -> you look through it; step out of reach -> control stops; a redstone shot works within 100 blocks and malfunctions past it.
 - [ ] **EX-19 projector:** rename an Interplanar Projector to an imgur image URL, use it as the filter, shoot -> the photo is that image; the projector is consumed only in consume mode.
 
 Server and sharing:

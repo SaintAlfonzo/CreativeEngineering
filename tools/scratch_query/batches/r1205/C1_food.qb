@@ -332,17 +332,24 @@ do {"screen": "close"}
 do {"macro": "clean_shot_end"}
 look the reg line counts the registered miners_delight items (69 in the creative tab: the tab itself by hand); cave soup page shows a cup result and the Copper Cup container; copper_pot_gui shows the leftover slot right of the output. Cooking with a milk bucket, the leftover slot rules, the cup interactions (MND-16, MND-17) and the dedicated-server half (MND-15, `qrun.py pair`) by hand or in a follow-up row from this run's be lines
 
-## SQ-MND-59 | Empty copper cup on water, cow, fish; powder snow cup stack places one (server half of MND-16, MND-17)
-@family server/blocks/food
+## SQ-MND-59 | Copper cup family absent: no cup item, no recipe makes or is named for one
+@family server/data/food
 @feature miners_delight
 @group A
-@commands a bot holds empty copper cups and uses a water source, a cow, a cod; a stack of 5 powder snow cups placed
-@pass MND-16: water cup from water, milk cup from a cow, nothing from a fish (fish stays, cup stays); MND-17: one powder snow placed, 4 cups stay, an empty cup returned; cups stack to 64
-@fails the miners member's cup items
+@commands `cdevtest reg item` for any miners_delight or delightful id ending in `_cup`; `cdevtest recipes _cup`
+@pass no cup item is registered (n=0); no recipe id or result is a miners_delight or delightful cup
+@fails `MinersTranslator.REMOVED` misses an id, or a script or data recipe still names a cup
 @sources feature_writeup/miners_delight.md
 @code development/creativeDelight/members/miners
 @from MND-16 MND-17
-@draft needs owner: false premise, the copper cup family (copper, water, milk, powder snow cups) is not registered since TODO dishes/meals #53 (MinersTranslator.REMOVED); drop MND-16 / MND-17 or turn the row into a `cdevtest reg item` absence check
+# 2026-12-08 owner (TF-13): was the cup interactions of MND-16 / MND-17; the cup family is gone (TODO dishes/meals #53)
+> cdevtest reg item ^(miners_delight|delightful):.*_cup$
+expect verb=reg kind=item regex=\S+ n=0
+> cdevtest recipes _cup max=200
+expect verb=recipes text=_cup n=\d+
+reject verb=recipes id=(miners_delight|delightful):\S*_cup\s
+reject verb=recipes id=\S+ result=(miners_delight|delightful):\S*_cup\*
+reject (\[cdevtest\] .*(done=0|error=)|Unknown or incomplete command|Incorrect argument for command)
 
 ## SQ-MND-60 | Wild cave carrots by height; dropped ids gone (MND-32, MND-41)
 @family server/worldgen/features
