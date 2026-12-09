@@ -1,0 +1,52 @@
+@@section 1
+@@title CQ-OXD Creative Oxidation fixes of 2026-12-09: JEI rows, the Oxidized Copper family at the end of the list, WTHIT line ([plan_creative_oxidation.md](../../../../../feature_writeup/old_plans_need_execute/plan_creative_oxidation.md) section 6, 2026-12-09 note; TODO `jei-ordering #9`, `mod-integration #35`, `#105`, `#143`)
+@@date 2026-12-09
+@@family client/jei/tech
+@@feature creative_oxidation
+@@jars creativeengineering creativecompat creativedevtools
+@@sources development/creativeEngineering/members/creativeoxidation/src development/creativeCompat/src/main/java/com/SaintAlfonzo/creativecompat/compat/jei/PackIngredientOrder.java development/creativeCompat/src/main/resources/kubejs_startup/creativecompat/func/jei_order.js kubejs/startup_scripts/jei/order.js
+@@text
+@@text Creative Engineering 2.0.0 with Creative Oxidation 1.0.0-ce-19.2-11 nested (33 targets, 31 items, no copper coin stack: R19) and Creative Compat 1.1.0 of 2026-12-09 (node option `atEnd`). The world rows (CQ-OXD-03) need `/dumpworldjei` and `/cdevgen jei_world` once after the install, then a client restart.
+@@table
+## CQ-OXD-04 | JEI lists 7 variants per staged item; plain items in place; the Oxidized Copper family at the end of the item list (R16, R17, jei-ordering #9)
+@group client
+@commands JEI search `fluid pipe`, `copper casing`, `copper coinstack`; uses of the plain Copper Casing; the owner pages the unfiltered item list to its last pages by hand
+@pass latest.log `[jei order] definition: 4 types` with no `bad definition`; `fluid pipe` search n counts the plain pipe plus 7 variants (other pipe ids aside); `copper coinstack` search shows only plain coin stacks (R19); LOOK: the last pages of the unfiltered list are the Oxidized Copper family, per item Exposed, Weathered, Oxidized, Waxed, Waxed Exposed, Waxed Weathered, Waxed Oxidized, in the plain items' order; plain copper items where they were
+@fails family not at the end: `atEnd` lost in jei_order.js `_nodes` or PackIngredientOrder Node parse (Key.atEnd); one stack per item: OxidationJEI subtype interpreter not registered; coin variants: an old Creative Oxidation jar (check the nested version)
+do {"wait": "jei"}
+do {"jei_search": "fluid pipe"}
+shot jei_fluid_pipe
+do {"jei_search": "copper casing"}
+shot jei_copper_casing
+do {"jei_search": "copper coinstack"}
+shot jei_coinstack
+do {"jei_search": ""}
+look jei_fluid_pipe and jei_copper_casing: plain item plus 7 tinted variants each; jei_coinstack: plain only; then by hand page the unfiltered list to the end: the Oxidized Copper family is last
+
+## CQ-OXD-03 | JEI: Waxing and Scraping, Lightning Conversion, Soap Washing rows for staged blocks (P8)
+@group client
+@commands After `/dumpworldjei`, `/cdevgen jei_world` and a restart: uses of the plain Fluid Pipe and Copper Casing; the three category tabs
+@pass Waxing and Scraping: honeycomb (4), axe (7) and steel wool (7) rows, slots cycle every target item, input and output the same item; Lightning Conversion: 3 rows; Soap Washing: 7 rows; slot names read "Waxed Exposed Copper Casing" style; no copper coin stack in any slot (R19)
+@fails no rows: tool_pairs.json lacks `creativeoxidation` or generated.json not regenerated; plain items on both sides: the `nbt` on the stacks entries lost; coin in the cycle: world JEI data not regenerated after R19
+do {"wait": "jei"}
+do {"screen": "jei_uses:create:fluid_pipe"}
+shot fluid_pipe_uses
+do {"screen": "close"}
+do {"screen": "jei_uses:create:copper_casing"}
+shot copper_casing_uses
+do {"screen": "close"}
+look fluid_pipe_uses and copper_casing_uses: page to the Waxing and Scraping, Lightning Conversion and Soap Washing rows; counts as @pass; slots tinted
+
+## CQ-OXD-05 | WTHIT line on staged blocks (P8c, R14)
+@group client
+@commands Place a copper casing at each stage and one waxed exposed (setblock with the stage and waxed properties); look at each with WTHIT
+@pass OXD-16: "Oxidation: Exposed", "Weathered", "Oxidized", "Waxed", "Waxed Exposed"; a plain casing shows no oxidation line
+@fails WTHIT provider OxidationWthit not loaded (waila_plugins.json in the member), lang keys missing
+@from OXD-16
+do {"macro": "clean_shot"}
+> setblock ~2 ~ ~ create:copper_casing[creativeoxidation_stage=exposed,creativeoxidation_waxed=false]
+> setblock ~2 ~ ~2 create:copper_casing[creativeoxidation_stage=weathered,creativeoxidation_waxed=false]
+> setblock ~2 ~ ~4 create:copper_casing[creativeoxidation_stage=oxidized,creativeoxidation_waxed=false]
+> setblock ~2 ~ ~6 create:copper_casing[creativeoxidation_stage=exposed,creativeoxidation_waxed=true]
+> setblock ~2 ~ ~8 create:copper_casing
+look by hand: WTHIT on each of the five casings, lines as @pass

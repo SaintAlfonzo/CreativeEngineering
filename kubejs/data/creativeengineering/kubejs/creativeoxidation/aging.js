@@ -40,11 +40,11 @@ ServerEvents.recipes(e => {
 	})
 
 	// c: staged copper blocks (the items of OxidationTargets; glass and encased fluid pipes have no item of their own,
-	// the coin stack block is placed by the coin stack item)
+	// no copper coin ages: plan R19)
 	var stagedItems = [i.copper_casing, i.cr_pipe, i.mechanical_pump, i.smart_fluid_pipe, i.cr_fluid_valve, i.copper_valve_handle,
 		i.cr_tank, i.hose_pulley, i.item_drain, i.spout, i.portable_fluid_interface, i.steam_engine, i.copper_ladder,
 		i.ornate_copper_bars, i.copper_scaffolding, i.copper_door,
-		i.blue_copper_lamp, i.copper_bars, i.copper_bars_overlay, i.copper_catwalk, i.copper_catwalk_stairs, i.copper_coinstack,
+		i.blue_copper_lamp, i.copper_bars, i.copper_bars_overlay, i.copper_catwalk, i.copper_catwalk_stairs,
 		i.copper_hull, i.copper_mesh_fence, i.copper_sheet_metal, i.copper_support, i.green_copper_lamp, i.locked_copper_door,
 		i.red_copper_lamp, i.yellow_copper_lamp,
 		i.copper_large_chain, i.copper_light]

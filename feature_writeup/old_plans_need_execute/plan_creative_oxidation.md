@@ -91,6 +91,7 @@ Listed so nothing is assumed covered. No art means no oxidation (texture rule: n
 | R16 | "all oxidized added should be viewable in jei" | premise | All 7 variants per block (exposed, weathered, oxidized, and waxed of each stage plus waxed unaffected) are listed in JEI. Checked: JEI merges stacks that differ only in NBT unless a subtype interpreter is registered (jei_ordering.md:235); the member registers one on the stage and wax tags for the 45 items | 2026-11-25 | chat 2026-11-25 |
 | R17 | "jei families: unoxidized unwaxed items sit where that block logically sits, and all oxidized states sit in another family" | premise | The plain item stays at its place in the JEI order tree; every staged or waxed variant goes to a separate family (name "Oxidized Copper", ordered by block, then stage, then waxed). Checked: the order tree places by item id and NBT variants follow their item (jei_ordering.md:235, 411), so the tree definition needs an NBT-aware entry (item id + stage predicate) | 2026-11-25 | chat 2026-11-25 |
 | R18 | "drop the unmatched oxidized textures" (after the comparison sheets `dndecor_oxidation_compare*.png`) | clear | R4 narrowed: Design n' Decor gets oxidation only on Copper Light and Large Copper Chain, the two blocks whose upstream dndecor art matches the layout; the other 11 (boilers, boiler structure, bolt, screw, catwalk, railing, floodlight, floor, gas tank, lamp) stay plain. Nothing unmatched was shipped, so no file changes | 2026-11-25 | chat 2026-11-25 |
+| R19 | "no copper coins age, item or block" (answer on the coin item not tinting in CQ-OXD-44) | clear | Create Deco's copper coin stack leaves the targets (33 blocks, 31 items); its staged recipes and art go; CQ-OXD-36 retired, row numbers kept | 2026-12-09 | AskUserQuestion 2026-12-09 |
 
 ## 4. Phases (build order)
 
@@ -294,6 +295,15 @@ P7 (P7c needs P1's ingredient type, P7a with the jar removal in one install) -> 
   tools (palette-swapped Create 0.5.1 art pasted over upstream's in the owner's regions or every gap chunk; sources.csv
   rows). Staged items drew as plain copper (BakedModelWrapper.applyTransform returned the unwrapped model); fixed in
   `client/OxidationClient`. Member 1.0.0-ce-19.2-07.
+
+- 2026-12-09 fixes from r1209oxd (TODO `mod-integration #142`, `#143`, `jei-ordering #9`; member 1.0.0-ce-19.2-11 in
+  `creativeengineering-2.0.0.jar`, Creative Compat 1.1.0): staged `item_drain_side.png` rebuilt as the pump (Create 0.5.1
+  art palette-swapped with `--copper` on each stage's upstream sprite; sources.csv row). Copper coin stack out of the
+  targets (R19): tag, manifest, `aging.js` (315 recipes), 12 PNGs, harness 92, aging test 18. JEI: the oxidized family
+  sorted right after Storage Delight (placed before unplaced), so it sat near the top; new node option `atEnd` puts it
+  after every unplaced item (`jei-ordering #10` merged into `#9`). Rows `mod-integration #122` and `jei-coverage #36`
+  closed (owner: fixed in the r1209oxd shots). The large chain item does tint (CQ-OXD-44, small sprite); no change.
+  Client retest queued, not run: [scratch_run_2026-12-09c.md](../testing/scratch_run_2026-12-09c.md).
 
 ## 7. History
 

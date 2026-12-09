@@ -14,9 +14,9 @@ generated block below.
 
 | Part | Where | Status |
 |---|---|---|
-| Target blocks (34) and items (32), properties only on those ids | section 1 | built |
+| Target blocks (33) and items (31), properties only on those ids | section 1 | built |
 | Aging, wax, scrape, lightning, soap, item stage | section 2 | built |
-| Recipes (321, in `aging.js`) | section 3 | built |
+| Recipes (315, in `aging.js`) | section 3 | built |
 | JEI: subtype interpreter, world rows, Oxidized Copper family | section 4 | built, needs game to regenerate |
 | WTHIT stage line (R14, plan P8c) | section 2 | built |
 | Quad cache bound and stage kept across Create pipe swaps (P5, B3, B4) | section 2, section 5 | built |
@@ -30,13 +30,13 @@ iron bars and doors; that is fixed, B1). A block that is not a target carries no
 ticking (B2). Item variants are NBT on the existing items (`CreativeOxidationStage`, `CreativeOxidationWaxed`); a plain
 item has neither tag.
 
-**Targets: 34 blocks, 32 items.** Create (18): copper casing, fluid pipe, encased fluid pipe, glass fluid pipe,
+**Targets: 33 blocks, 31 items.** Create (18): copper casing, fluid pipe, encased fluid pipe, glass fluid pipe,
 mechanical pump, smart fluid pipe, fluid valve, copper valve handle, fluid tank, hose pulley, item drain, spout,
-portable fluid interface, steam engine, copper ladder, copper bars, copper scaffolding, copper door. Create Deco (14):
-the four colored copper lamps, copper bars, bars overlay, catwalk, catwalk stairs, coin stack (block
-`copper_coinstack_block`, item `copper_coinstack`), hull, mesh fence, sheet metal, support, locked copper door. Design
+portable fluid interface, steam engine, copper ladder, copper bars, copper scaffolding, copper door. Create Deco (13):
+the four colored copper lamps, copper bars, bars overlay, catwalk, catwalk stairs, hull, mesh fence, sheet metal,
+support, locked copper door (no copper coin ages, item or block: the coin stack left the list, plan R19). Design
 n' Decor (2): copper light and copper large chain. Glass and encased fluid pipes have no item of their own (they drop
-the fluid pipe item), so 32 items. The plan counted 45 targets (32 plus 13 Design n' Decor); only two Design n' Decor
+the fluid pipe item), so 31 items. The plan counted 45 targets (32 plus 13 Design n' Decor); only two Design n' Decor
 blocks have upstream art with a matching layout, the other 11 left the list (plan section 6, P6-P7 note). Open owner
 item: confirm this cut of ruling R4 (section 7).
 
@@ -54,7 +54,7 @@ item: confirm this cut of ruling R4 (section 7).
 | Lightning on a rod or copper | anchor block reset to unaffected, 3 to 5 walks of 1 to 8 steps, one stage each |
 | Supplementaries soap | removes wax and all oxidation (R9); hook is HEAD of `tryWashWithInterface`, gated to Supplementaries 1.19.2-2.4.20 |
 | Spout (250 mB water) and fan washing | one stage per use, waxed not accepted (R2) |
-| Break | drop keeps stage and wax when `keepStageOnBreak`; placing restores it, both door halves, coin stack through the place event |
+| Break | drop keeps stage and wax when `keepStageOnBreak`; placing restores it, both door halves |
 | Looking at a block (WTHIT) | "Oxidation: Waxed Weathered" on a staged or waxed block, no line on a plain one (`compat/wthit/OxidationWthit`, the member's own `waila_plugins.json`) |
 | Name | computed from the stage on display, no stored name; an anvil rename shows (R3) |
 | Crafting and machines | staged and waxed items count as the plain item (R15); only the member's own aging recipes match the stage (R10) |
@@ -62,15 +62,15 @@ item: confirm this cut of ruling R4 (section 7).
 Stage and wax carry across contraptions and schematics (OXD-11). Create rebuilds a pipe from a
 default state when it is wrenched to glass, encased or opened again; `ConversionStage` carries stage and wax across,
 hooked on `FluidTransportBehaviour.cacheFlows` and `loadFlows`, which Create calls around each of those swaps (B4). A
-tank that becomes a boiler keeps its block, so nothing is needed there. Adding a coin to a coin stack resets the stack to the held coin's stage.
+tank that becomes a boiler keeps its block, so nothing is needed there.
 
-## 3. Recipes (321, `kubejs/data/creativeengineering/kubejs/creativeoxidation/aging.js`)
+## 3. Recipes (315, `kubejs/data/creativeengineering/kubejs/creativeoxidation/aging.js`)
 
 | Group | Count | Notes |
 |---|---|---|
 | Old-jar spout recipes | 30 | copper block, cut copper block, slab, stairs, Create shingles and tiles block, slab, stairs; 250 mB water, one stage |
 | Copper Splashing (fan) | 33 | moved from `feature_ports.js`; ids now `creativeoxidation:createsplashing/` (were `creativecompat:`) |
-| Staged blocks | 192 | 32 items x 3 stages x spout and fan; ids `staged/<namespace>/<path>_<stage>`; ingredient type `creativeoxidation:staged` {item, stage, waxed}; unaffected matches only items without a stage tag |
+| Staged blocks | 186 | 31 items x 3 stages x spout and fan; ids `staged/<namespace>/<path>_<stage>`; ingredient type `creativeoxidation:staged` {item, stage, waxed}; unaffected matches only items without a stage tag |
 | Iron rusting | 66 | IW chain base, exposed, weathered, rusted for cut iron (and slab, stairs, Quark vertical slab), plate iron (same), vanilla iron bars, iron door, iron trapdoor; 33 x spout and fan; vertical slabs guarded by `global.has` |
 
 `NCH.createFilling` and `createSplashing` route raw ingredient objects and NBT results through `e.custom`
@@ -142,7 +142,6 @@ tests.
 
 - **Design n' Decor:** only copper light and copper large chain age (owner ruling R18, 2026-11-25); the other 11
   blocks have no upstream sprite with a matching layout and stay plain (no new art, texture rule).
-- Coin stack: adding a coin resets the stack to the held coin's stage (Create Deco rebuilds the state).
 - Large chain art is offset 2 px (upstream's link pattern sits 2 px lower; periodic, so it tiles).
 - Recipes built at runtime by other mods' code were not scanned for strict-NBT ingredients (R15 check covered the
   jars, `kubejs/data`, `data/` and scripts).

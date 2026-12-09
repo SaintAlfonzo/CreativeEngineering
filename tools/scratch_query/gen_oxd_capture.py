@@ -134,8 +134,10 @@ def lamps():
 BLOCKS = []
 
 
-def add(bid, facing, props=None, kind="standard", flags=18, note=""):
-	BLOCKS.append({"id": bid, "facing": facing, "props": props or [], "kind": kind, "flags": flags, "note": note})
+def add(bid, facing, props=None, kind="standard", flags=18, note="", retired=False):
+	# retired: no longer a target; keeps its row number so later CQ-OXD ids do not shift, but writes no row
+	BLOCKS.append({"id": bid, "facing": facing, "props": props or [], "kind": kind, "flags": flags, "note": note,
+				   "retired": retired})
 
 
 add("create:copper_casing", [one()])
@@ -169,8 +171,9 @@ add("createdeco:copper_bars", bars())
 add("createdeco:copper_bars_overlay", bars())
 add("createdeco:copper_catwalk", [one()], [one(f"bottom={b}", name=f"bottom-{b}") for b in ("false", "true")])
 add("createdeco:copper_catwalk_stairs", facing4())
+# CQ-OXD-36: no copper coin ages, item or block (plan R19)
 add("createdeco:copper_coinstack_block", [one("layers=1")], [one(f"layers={n}", name=f"layers-{n}") for n in range(2, 9)],
-	kind="ground")
+	kind="ground", retired=True)
 add("createdeco:copper_hull", facing6())
 add("createdeco:copper_mesh_fence", bars())
 add("createdeco:copper_sheet_metal", [one()])
@@ -400,6 +403,8 @@ def gen(path):
 	total_shots = 0
 	for i, block in enumerate(BLOCKS):
 		rid = f"CQ-OXD-{10 + i}"
+		if block["retired"]:
+			continue
 		row = Row()
 		row.lines.append('do {"macro": "clean_shot"}')
 		row.cmd("time set noon")
@@ -440,8 +445,7 @@ def gen(path):
 		total_shots += row.shots
 	# item frames (owner request): every target item at the four stages in fixed frames on a white wall, for the
 	# item textures; items along the wall (8 per shot), stages top to bottom (unaffected on top)
-	items = [b["id"] for b in BLOCKS if b["id"] not in ("create:glass_fluid_pipe", "create:encased_fluid_pipe")]
-	items = ["createdeco:copper_coinstack" if i == "createdeco:copper_coinstack_block" else i for i in items]
+	items = [b["id"] for b in BLOCKS if not b["retired"] and b["id"] not in ("create:glass_fluid_pipe", "create:encased_fluid_pipe")]
 	rid = f"CQ-OXD-{10 + len(BLOCKS)}"
 	row = Row()
 	row.lines.append('do {"macro": "clean_shot"}')

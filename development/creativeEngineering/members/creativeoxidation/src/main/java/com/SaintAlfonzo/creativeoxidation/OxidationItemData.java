@@ -94,7 +94,7 @@ public final class OxidationItemData {
 
 	/**
 	 * Breaking a staged or waxed block (P3, R8): with keepStageOnBreak on, every drop that is a target's own item
-	 * takes the stage and wax (the coin stack block drops createdeco:copper_coinstack; glass and encased fluid pipes
+	 * takes the stage and wax (glass and encased fluid pipes
 	 * drop the fluid pipe). Off, drops stay plain.
 	 */
 	public static void keepStageInDrops(BlockState state, List<ItemStack> drops) {
