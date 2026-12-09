@@ -169,5 +169,6 @@ coast is usually in `beach`, which has no cod, tropical fish, pufferfish or flyi
 | G9 | Sleeping bags and hammocks do not count as beds for gifts (no change). |
 | G10 | Cave Centipede Leg is an underground gift (bed below the surface with no sky access; exact rule to settle at build time). |
 | G11 | Vanilla weights and Terralith inclusion follow the proposal above unless changed; weights are tuned at build time. |
+| G12 | Dropped from the candidates (2026-12-09): Magma Cream, Cinder Flour, Elastic Tendon, Mosquito Larva and Proboscis, Sculk Flour, every Botania, Geode, Lightman's Currency, Buzzier Bees and Fungi Delight item, Heartstone, golden food (Golden Carrot), Cosmic Cod, Blobfish, Truffle. Wither Rose also dropped (Nether item). Nether items (Crimson Fungus, Warped Fungus, Soul Sand) roll only in the Nether; End items only in the End. Amethyst Shard stays (vanilla, not a Geode-mod item). |
 
-Open: nothing from the owner side until the candidate list is pruned (see the row's log).
+Open: nothing; [candidates.csv](candidates.csv) is pruned (114 rows). Weights and the underground rule are set at build time.
