@@ -226,7 +226,7 @@ CIC-10; 16 before any player-side test.
 
 | # | Question | Recommendation | Default if not answered |
 |---|---|---|---|
-| D1 | Which revival system for cats? | was: Cozy's collar, DI respawn skipped for cats | **owner 2026-12-08: DI pet beds revive cats, with every Cozy death and revival effect ported to the DI path** (not built, `mod-integration #6`) |
+| D1 | Which revival system for cats? | was: Cozy's collar, DI respawn skipped for cats | **owner 2026-12-08: DI pet beds revive cats, with every Cozy death and revival effect ported to the DI path** (not built; [plan_pet_respawn.md](plan_pet_respawn.md)) |
 | D2 | Which command system for cats? | Cozy's four modes; DI's three-mode right-click canceled on Cozy cats only | **built 2026-11-01** (10.3) |
 | D3 | Three pet-bed sets (DI, Redeco, Cozy) | keep all three: DI = respawn, Cozy = cat home, Redeco = decor | keep |
 | D4 | Cats eat only vanilla raw meat and fish | add `food_type/raw/fish` and `/raw/meat` to `cat_food` | add |
