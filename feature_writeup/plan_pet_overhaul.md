@@ -1,11 +1,24 @@
-# Pet respawn plan (2026-12-08)
+# Pet overhaul plan (2026-12-09)
 
 **Type:** plan ([layout.md](todo/layout.md) type b). The running record of this batch of changes; any agent working on it
 adds to it. Row status and row text stay in `todo.csv`: link row ids.
 
-Rows: `python3 tools/todo.py find --plan plan_pet_respawn.md --open`. Open decisions:
-[plan_pet_respawn_decisions.md](plan_pet_respawn_decisions.md). Background: [cozy_cats.md](cozy_cats.md);
+Rows: `python3 tools/todo.py find --plan plan_pet_overhaul.md --open`. Open decisions:
+[plan_pet_overhaul_decisions.md](plan_pet_overhaul_decisions.md). Background: [cozy_cats.md](cozy_cats.md);
 `mod-integration #6` keeps the rest of the Cozy Cats pass (bed merge included).
+
+Scope (owner, 2026-12-09: "merge the pet respawn plan into a pet overhaul plan, group all pet plans and open decisions
+in those docs"). This plan was `plan_pet_respawn.md`; every pet and cat change now lives here, in four parts:
+
+| Part | Content | Rows |
+|---|---|---|
+| A Respawn and lantern | DI pet beds revive every pet, wayward lantern net, hotbar lines, worn lantern, release, mount beds | `mod-integration #129` to `#134`, `#137`, `#138` |
+| B Cat content | morning gifts, whiskers and Cat's Grace, sleep, item behaviors, Cozy Cats pass | `mob-and-block-tweaks #7`, `#9`, `#10`; `mobs/tweaks #10`, `#16`; `mod-integration #6`; `largecontent/mod-additions #34`; `dishes/meals #56` (cat food) |
+| C Charm slots | belt that adds charm slots, central Curios slot registration | `mod-integration #135`, `#136` (Compat slot audit: `creative-compat-publish #50`, `#54`, in plan_1.3.1.md) |
+| D Chat features | pet hover card, share a pet | `mod-integration #132`, `#133` |
+
+Writeups: [cozy_cats.md](cozy_cats.md), [cat_gifts/audit.md](cat_gifts/audit.md) (gift rulings G1 to G13, candidate
+list). Open owner questions for every part: [plan_pet_overhaul_decisions.md](plan_pet_overhaul_decisions.md).
 
 Standing rule (owner, 2026-12-08): "pet deaths from failed respawn mechanics are an UNACCEPTABLE bug in the pack,
 extensive testing will be needed for these respawn/lantern mechanics".
@@ -53,6 +66,13 @@ extensive testing will be needed for these respawn/lantern mechanics".
 | PET-37 | Owner kill: "Respawn always" | A protected pet respawns whatever killed it, owner and commands included | 2026-12-08 | AskUserQuestion 2026-12-08 |
 | PET-38 | "feeding a pet a poisonous potato, even when an adult, removes them from their bed and sets them back to a normal pet. a hotbar line should note this when it happens"; "Both"; "Yes" | The owner feeding a poisonous potato removes the bed link and the safety net record at once, with a hotbar line; on a baby, Quark's growth pause also applies. Sleeping in a bed again restores protection | 2026-12-08 | AskUserQuestion 2026-12-08 |
 | PET-39 | Transform: "Carries over" | A Rotten Apple or Sinister Carrot transformation moves bed link, stats, death count and record to the new form; the old form can never respawn | 2026-12-08 | AskUserQuestion 2026-12-08 |
+| PET-40 | "whiskers should not be morning gifts, instead, they should randomly drop while a cat is in the wandering mode"; "Only wander drops"; "cat has 1 day cooldown on whisker drop and usually wanders 3 days before dropping 1, 20% chance of a drop on feather toy play, restarts cooldown" | Cat whiskers (`mobs/tweaks #16`): dropped only by a cat wandering on its own (usually after about 3 days of wandering); any-mode cat playing with DI's Feather on a Stick has a 20% chance per play; a drop restarts a 1 day cooldown; sitting cats drop none; never a morning gift | 2026-12-08 | chat and AskUserQuestion 2026-12-08 |
+| PET-41 | "new effect, cats grace, super effect of speed1, jumpboost 2, fleetfooted, and feather feet"; "change speed 1 to speed 2, brew is speed 2 + whisker (same effect lengths, 1 level only)" | Cat's Grace: Speed II, Jump Boost II, Fleet-Footed, Feather Feet; 90 s, 4 min extended, one level; brewed from a Speed II potion plus a whisker | 2026-12-08 | chat and AskUserQuestion 2026-12-08 |
+| PET-42 | "cat whisker, from alexs mobs roadrunner feather (hand adjusted, no swap mostly just a reference)" | Whisker art is hand-adjusted by the owner from Alex's Mobs' roadrunner feather (copy kept at `todo/cat_whisker/`); the Cat's Grace effect icon: show candidates first | 2026-12-08 | chat |
+| PET-43 | "About half, config" | Cats sleep about half the time, with a config (`mobs/tweaks #10`) | 2026-12-08 | AskUserQuestion 2026-12-08 |
+| PET-44 | gift audit chat 2026-12-09 | Cat morning gifts: biome-dependent pool remembered from the bed's biome, nearest-water fish, Fish Bones, witch-cat brewing share, pruned candidate list; rulings G1 to G13 in [cat_gifts/audit.md](cat_gifts/audit.md) (`mob-and-block-tweaks #7`) | 2026-12-09 | chat and AskUserQuestion 2026-12-09 |
+| PET-45 | cat item notes | Notes only: cats seek out inedible ground items and drop them 5 to 10 blocks away (`mob-and-block-tweaks #9`); cats bat items around and target items on ledges (`mob-and-block-tweaks #10`) | 2026-12-09 | chat 2026-12-09 |
+| PET-46 | "belt item that increases charm slots"; "centralize all curios slot registering ... slot auditor" | Notes only: belt item (`mod-integration #135`); one Compat function registers every Curios slot, with an auditor (`mod-integration #136`) | 2026-12-08 | chat 2026-12-08 |
 
 ## Current behavior (code read 2026-12-08, not run in game)
 
@@ -78,7 +98,7 @@ extensive testing will be needed for these respawn/lantern mechanics".
 | C4 | Do cats chase DI's Feather on a Stick at all (whisker rule, mobs/tweaks #16) | not this plan; noted here as it shares DI code | code read |
 | C5 | DI saved data has no dimension or entity data per request: data model for the pool (id, type, owner, dimension, last position, full entity NBT, state dead/lost/waiting, time) and its migration | PET-9, PET-10, PET-21, PET-28 | design at the start of step 2 |
 
-## Order
+## Order (part A)
 
 | Step | Rows | Who | Built | Run state | Blocker |
 |---|---|---|---|---|---|
@@ -108,3 +128,4 @@ used while the same cat is in the DI queue.
 - 2026-12-08: PET-30 to PET-34 (soul effects, worn lantern ownership and rendering).
 - 2026-12-08: PET-35 to PET-39 (held lantern, all tameables, mount beds, release, transforms).
 - 2026-12-09: open checks C1 to C5 written; owner decisions D1 to D5 listed in the decisions doc.
+- 2026-12-09: renamed from `plan_pet_respawn.md`; parts B to D (cats, charm slots, chat) merged in; PET-40 to PET-46 recorded from earlier chat.
