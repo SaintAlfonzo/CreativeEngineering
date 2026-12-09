@@ -56,8 +56,9 @@ were preview and contact sheets only.
   pixel test plus a name or shared-pixel rule, tool not recorded); the 93 whose source was not found are listed for the
   owner in [source_unknown.csv](texture_sources/source_unknown.csv), kept as they are. `--backlog` lists any left.
 - Copper rule (owner, 2026-12-09): a copper oxidation palette swap leaves non-copper colors out on both sides, via
-  `palette_swap.py --copper`. Source pixels that are not copper (grays, black, indicator lights, pale swatches) stay as
-  they are; palette pixels that are not copper (steel grays, black, a valve handle, marker pixels) are not sampled. The
+  `palette_swap.py --copper`. Source pixels that are not copper (grays, black, indicator lights) stay as they are, while
+  pale cream highlights count as copper (owner, 2026-12-09); a part the owner leaves out by position is pasted back
+  from the source with `combine_tex.py --rect`; palette pixels that are not copper (steel grays, black, a valve handle, marker pixels) are not sampled. The
   two selections are `COPPER_SOURCE_KEEP` and `COPPER_PALETTE` in `texturetools/core/palette.py`. `texture_rows` FAILs
   a `sources.csv` row under `creativeoxidation/` or a stage folder (`exposed/`, `weathered/`, `oxidized/`) whose tool
   runs `palette_swap` without `--copper`. Applied backwards: the five Creative Oxidation swap rows (15 textures) were
