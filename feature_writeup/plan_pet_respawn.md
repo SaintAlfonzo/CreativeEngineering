@@ -32,7 +32,17 @@ extensive testing will be needed for these respawn/lantern mechanics".
 | PET-16 | "right away for lost, next morning only applies to death" | A lost pet returns as soon as the owner is at a lantern; a dead one from the next morning | 2026-12-08 | AskUserQuestion 2026-12-08 |
 | PET-17 | "wayward lantern should return up to 3 pets at once, with a 15 second cooldown between pet returns for a single owner (2 different owners bypass this)" | Up to 3 pets per return, then 15 s before that owner's next return; each owner has their own cooldown | 2026-12-08 | AskUserQuestion 2026-12-08 |
 | PET-18 | "the 'hotbar message handler' in compat will be built later, but build a way to sent the pet hotbar messages to a future handler"; "build a tiny sender now" | Pet lines are sent through Creative Common's `HotbarMessages.send(player, "pet", type, text)`; the later handler in Creative Compat reads the tag and orders them | 2026-12-08 | chat and AskUserQuestion 2026-12-08 |
-| PET-19 | "allow wayward lanterns to be worn in the charm slot of curios" | The Wayward Lantern fits the Curios charm slot; what it does there is D2 | 2026-12-08 | chat 2026-12-08 |
+| PET-19 | "allow wayward lanterns to be worn in the charm slot of curios" | The Wayward Lantern fits the Curios charm slot; it works as in PET-20 | 2026-12-08 | chat 2026-12-08 |
+| PET-20 | D2: "suggested" | A worn lantern counts as a placed lantern at the wearer, same rules | 2026-12-08 | chat 2026-12-08 |
+| PET-21 | D3: "record, return to that lanterns dimension, only show lost hotbar message when entering/joining in the biome"; "Dimension" | The net records the pet's dimension; the pet returns in the lantern's dimension. The lost line shows when it happens and again only on joining in, or entering, the dimension where it was lost (changes PET-8's after-login reminder) | 2026-12-08 | chat 2026-12-08 |
+| PET-22 | "only works in daylight with sky access"; "Skip the rule there"; "Yes, lost waits too" | Lantern returns, lost and dead alike, need day and open sky; dimensions without a day cycle skip this. Narrows PET-16: "right away" means as soon as the return rules are met | 2026-12-08 | chat 2026-12-08 |
+| PET-23 | "out of combat and 15 seconds after damage is taken"; "owner and arrival area, 'there are monsters nearby' check used for beds needs to have no mobs for pet to arrive" | No return until the owner is out of combat for 15 s, and the bed's "monsters nearby" check finds none at the arrival area (replaces the 10 s of D5) | 2026-12-08 | AskUserQuestion 2026-12-08 |
+| PET-24 | "spawns the pet a distance away with a flat simple pathfind to the lantern (or player when worn)"; "16 to 24 blocks"; "Appear beside it" | The pet appears 16 to 24 blocks away and walks in over a simple flat path; with none, closer spots, then a safe block beside the lantern or wearer | 2026-12-08 | AskUserQuestion 2026-12-08 |
+| PET-25 | "pet will switch to pathfinding to close to owner if the owner gets closer than lantern, then resuming follow behavior. pets who reach the lantern go to their owner if possible, or set to wander mode around lantern until owner can be pathfinded to" | On the way, an owner nearer than the lantern becomes the target, then the pet follows. At the lantern it goes to the owner, or wanders there until a path to the owner exists | 2026-12-08 | chat 2026-12-08 |
+| PET-26 | "pet has damage immunity for 15 seconds on spawn"; "Immunity only" | 15 s damage immunity after a lantern arrival and after a bed respawn; bed respawns keep their dawn timing with monsters near | 2026-12-08 | AskUserQuestion 2026-12-08 |
+| PET-27 | "set 'carried; to a tracked cat position, and allow respawn/return if lost or die on shoulder somehow"; "Every pet" | A carried, shouldered or stored pet is tracked at its carrier's position and is covered by respawn and return | 2026-12-08 | AskUserQuestion 2026-12-08 |
+| PET-28 | "No duplicates, Crash safe, Keep if mod missing, Oldest first" | Numbered revivals with older copies removed; backup deleted only once the pet is in the world; records of a missing mod kept; longest waiting return first | 2026-12-08 | AskUserQuestion 2026-12-08 |
+| PET-29 | "Comes back sitting, Cats full hunger, Soul particles and sound" | Bed respawn: pet sits, cats have full hunger, the Cat Collar particles and sound play for cats | 2026-12-08 | AskUserQuestion 2026-12-08 |
 
 ## Current behavior (code read 2026-12-08, not run in game)
 
@@ -55,14 +65,14 @@ extensive testing will be needed for these respawn/lantern mechanics".
 | 1 Bed revival with full data, collar off | `mod-integration #129` | agent | no | not run | none |
 | 2 Lantern fallback and persistence | `mod-integration #130` | agent | no | not run | step 1 |
 | 3 Hotbar lines and chat | `mod-integration #131` | agent | no | not run | none |
-| 3b Worn lantern | `mod-integration #134` | agent | no | not run | D2 |
+| 3b Worn lantern | `mod-integration #134` | agent | no | not run | none |
 | 4 Pet hover card, share | `mod-integration #132`, `mod-integration #133` | agent | no | not run | low priority |
 
 ## Respawn safety cases the tests must cover
 
 Each case ends with exactly one living copy of the pet and its data unchanged: dawn with the bed chunk unloaded; bed
 broken by a player, an explosion or a block change while a respawn waits; bed blocked or unsafe; bed in another
-dimension; frozen daylight cycle; more than 3 pets waiting and two owners at once (PET-17); relog, clean restart and killed server at each stage (dead, waiting, in the lantern
+dimension; frozen daylight cycle; more than 3 pets waiting and two owners at once (PET-17); night, no sky, combat and monsters near (PET-22, PET-23); no walkable path (PET-24); original copy loading after a rebuild (PET-28); carried and shoulder pets (PET-27); relog, clean restart and killed server at each stage (dead, waiting, in the lantern
 pool, lost); lantern broken or absent; pet dies again; owner offline; death by void, lava and `/kill`; old Cat Collar
 used while the same cat is in the DI queue.
 
@@ -72,3 +82,4 @@ used while the same cat is in the DI queue.
 - 2026-12-08: PET-14 to PET-18; sender `creativecommon/util/HotbarMessages.java` written and compiled (nothing calls it
   yet, jar not built or installed).
 - 2026-12-08: PET-19 added (`mod-integration #134`); edge case fixes proposed as D2 to D6.
+- 2026-12-08: D2 to D6 answered (PET-20 to PET-29); no open decisions.
