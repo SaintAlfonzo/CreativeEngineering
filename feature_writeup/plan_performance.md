@@ -72,3 +72,55 @@ Round 2 (PFR-14), after round 1 steps 1 to 4:
 - 2026-12-07: D5 to D10 ruled (PFR-18 to PFR-20): bed capped at two, Distant Horizons server LOD building off; D4 still pinned.
 - 2026-12-07: round 2 started: D4 ruled (PFR-21); runs after the round 1 session's Room for Two cap run (PFR-8 order).
 - 2026-12-08: soak extended to 10 h (PFR-22); round 2 run r2 done ([scratch_run_2026-12-07.md](testing/scratch_run_2026-12-07.md) 1): steps 6 to 9 run, rows `#36` to `#39` in Testing; `#40` (chunk waits) open.
+- 2026-12-08: findings and next open items written up (sections below); decisions D11 and D12 opened.
+
+## Findings (2026-12-08)
+
+Rounds 1 and 2 are run. Detail and numbers: [scratch_run_2026-12-06d.md](testing/scratch_run_2026-12-06d.md) 1 (round
+1), [scratch_run_2026-12-07.md](testing/scratch_run_2026-12-07.md) 1 (round 2), [perf_stress.md](perf_stress.md).
+
+**Round 1**
+
+- Room for Two was the one product fault of the isolation ramps (STRS-10): its `Entity.getBoundingBox` hook took 34.95 ms
+  (54.7 %) of the tick at x16. The in-tree fork (`room-for-two-fork`) overrides the hitbox on villagers only: x16 is now
+  31.89 ms (was 58.3) and the fault moves to x32. `performance-and-server #35` closed.
+- Fork behavior as built (PFR-11 to -16, -18, -19): first sleeper random side, second takes the clicked side, only
+  married or engaged pairs share, villager couples apart 20 % of nights, at most two per bed. SQ-RFT-01 to -09 PASS on
+  the server tier. Two fork bugs found and fixed on the way: right-clicking a sleeping MCA villager did not wake it
+  (`room-for-two-fork #6`), and a third sleeper test that failed because the row lacked night gamerules (`#8`, a test
+  fault, no product change).
+- Combinations (`#31`): STRS-30 and -31 PASS at cap (6.81 and 13.28 ms); STRS-32 PASS at cap but on the fault line
+  (49.22 ms, 2048 floating items).
+- World generation (`#32`, `#33`): Distant Horizons server generation off (PFR-9) still leaves about 20 KB of heap per
+  generated chunk (STRS-01 and -04 FAIL on heap); JFR old-object samples point at its server LOD building. PFR-20 turned
+  that off in `config/DistantHorizons.toml` and `configs_edited/`; **not yet re-measured** (owner canceled the rerun
+  on 2026-12-07 to give round 2 the server).
+- Install wrote through a running server's jar and crashed it (`#34`), fixed by the build session.
+
+**Round 2** (r2, 2026-12-07 to -08)
+
+- Higher caps (`#36`): ten ramps reach 4x their round 1 cap with flat live heap. Four fault first: STRS-11 corpses (Creative
+  Compat) at x128 (65.2 ms, last good x64 33.2), STRS-12 floating items in water (Creative Elements) at x32 (57.2, x16
+  30.6), STRS-19 infected mobs (Creative Flesh) at x128 (74.7, x64 37.6), STRS-23 furnace heaters (Immersive Engineering)
+  at x64 (90.2, x32 47.0). These are ceilings, not bugs; no row opened (PFR-7 asks for one only where a fix is wanted, see D12).
+- Moving bots (`#37`): STRS-35 faults at 4 bots (80.8 ms, a 6.0 s tick, +420 MB live heap; last good x2), STRS-36 at 1 bot
+  at elytra speed (55.6 ms, 3.2 s tick). JFR: 60 % of the tick is the server thread waiting on chunk generation, inside
+  Immersive Portals' collision redirect and Cloud Storage's sky mob spawner. Row `performance-and-server #40` (Bug).
+- New scenes (`#39`): STRS-40 to -44 all reach cap and produce (crushers x32, arc furnaces x32, wire networks x16,
+  electrified rows x16, mixers x16 at 32 RPM; 16 RPM is under Create's mixer minimum, a scene fault fixed in the batch).
+- Soak (`#38`, 10 h by PFR-22): PASS. 20 windows at 23.5 to 24.2 ms, live heap 2520 -> 2463 MB (flat), restart under
+  load at 5 h clean (boot 70.1 s), `save-all flush` 0.4 s.
+
+## Next open items
+
+| # | Item | Owner of next step | Needs |
+|---|---|---|---|
+| 1 | Chunk waits on player movement (`performance-and-server #40`, third-party mixins) | owner | D11 |
+| 2 | Re-measure Distant Horizons heap with LOD building off: rerun STRS-01 and -04 (`#32`, `#33` stay Testing until then) | agent, needs server slot | D12 |
+| 3 | RFT-08: sleep positions seen in a client ([user_checks.md](testing/user_checks.md)) | owner | in game |
+| 4 | Room for Two fork rows `#1` to `#5`, `#7` in Testing; close when RFT-08 passes | agent | item 3 |
+| 5 | STRS-13 shrapnel probe (round 1 INCONCLUSIVE) and STRS-43 pylons (scene has none) | agent | none |
+| 6 | Four ramps that fault before 4x (STRS-11, -12, -19, -23): decide whether any is worth a fix | owner | D12 |
+| 7 | Plan finish: writeups, test lists, one changelog bullet, rows `#30` to `#39` to Complete | agent | items 1 to 4 |
+
+Not in this plan: the round 1 third-party FAIL (step 1) is recorded in the run doc; the swap-scan stall is `performance-and-server #19`.
