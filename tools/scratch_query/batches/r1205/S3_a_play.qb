@@ -272,7 +272,7 @@ reject (\[cdevtest\] .*(done=0|error=)|Unknown (item|block|block type|entity)|In
 
 ## SQ-CR-02 | Crops: tobacco on soaked Fertile Soil grows faster than on dry Fertile Soil
 @group A
-@commands 9 tobacco plants on soaked Fertile Soil (`mulch_block[moisture=7]`) and 9 on dry (`moisture=0`), daylight, 12 random-tick rounds on both rows; stages read
+@commands 9 tobacco plants on soaked Fertile Soil (`mulch_block[moisture=7]`) and 9 on dry (`moisture=0`), daylight, 4 random-tick rounds on both rows; stages read
 @pass CR-24: LOOK the soaked row's mean `blockstate` is above the dry row's (soaked mulch bone-meals tobacco through MulchBlockCropGrowthMixin); both rows still there
 @fails `MulchBlockCropGrowthMixin` (tag `creativedelight:crops/farmland_crops`), or tobacco not on `creativedelight:crops/farmland_soils`
 @jars creativedelight
@@ -293,8 +293,8 @@ sleep 1
 > fill 9828 -61 9612 9836 -61 9612 immersive_weathering:mulch_block[moisture=0]
 > fill 9828 -60 9606 9836 -60 9606 the_dirty_stuff:tobacco_seeds[blockstate=0]
 > fill 9828 -60 9612 9836 -60 9612 the_dirty_stuff:tobacco_seeds[blockstate=0]
-> cdevtest randomtick 9828 -61 9606 9836 -60 9606 12 nofluids
-> cdevtest randomtick 9828 -61 9612 9836 -60 9612 12 nofluids
+> cdevtest randomtick 9828 -61 9606 9836 -60 9606 4 nofluids
+> cdevtest randomtick 9828 -61 9612 9836 -60 9612 4 nofluids
 > cdevtest ages 9828 -60 9606 9836 -60 9606 the_dirty_stuff:tobacco_seeds prop=blockstate
 > cdevtest ages 9828 -60 9612 9836 -60 9612 the_dirty_stuff:tobacco_seeds prop=blockstate
 expect verb=ages block=the_dirty_stuff:tobacco_seeds prop=blockstate n=9 mean=

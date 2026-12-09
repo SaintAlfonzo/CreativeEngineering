@@ -31,7 +31,7 @@ do {"wait": "chunks"}
 do {"slot": 0}
 do {"look": {"from": "12004 104 12132", "at": "12004.25 102.2 12134.25"}}
 do {"use": "block"}
-do {"look": {"from": "12004 104 12132", "at": "12004.75 102.2 12134.75"}}
+do {"look": {"from": "12004 104 12132", "at": "12003.75 102.2 12133.75"}}
 do {"use": "block"}
 > cdevtest be 12004 102 12134
 shot grill_start
@@ -323,7 +323,7 @@ do {"wait": "chunks"}
 > fill 12064 101 12128 12079 106 12143 minecraft:air
 > setblock 12068 101 12134 minecraft:campfire[lit=true]
 > setblock 12068 102 12134 miners_delight:copper_pot
-do {"look": {"from": "12068 104 12132", "at": "12068 102.3 12134"}}
+do {"look": {"from": "12068 104 12132", "at": "12068 101.8 12134"}}
 do {"use": "block"}
 do {"wait": 10}
 do {"screen_info": true}
@@ -454,7 +454,7 @@ do {"wait": "chunks"}
 > item replace entity @s hotbar.0 with minecraft:potion{Potion:"minecraft:water"} 3
 > item replace entity @s hotbar.1 with minecraft:glass_bottle 2
 do {"slot": 0}
-do {"look": {"from": "12100 104 12132", "at": "12100 102.3 12134"}}
+do {"look": {"from": "12100 104 12132", "at": "12100 101.8 12134"}}
 do [{"use": "block"}, {"use": "block"}, {"use": "block"}]
 > cdevtest tank 12100 102 12134
 do {"slot": 1}
@@ -541,7 +541,7 @@ do {"wait": 10}
 do {"widgets": true}
 shot pot_leftover_slots
 do {"screen": "close"}
-do {"look": {"from": "12134 104 12132", "at": "12134 102.3 12134"}}
+do {"look": {"from": "12134 104 12132", "at": "12134 101.8 12134"}}
 do {"use": "block"}
 do {"wait": 10}
 shot kettle_leftover_slots

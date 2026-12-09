@@ -88,8 +88,7 @@ expect \] S1RSP RSP02POURED$
 > item replace entity rs2 weapon.mainhand with farmersrespite:black_tea 1
 > pbot use rs2 11172 -59 11040 north
 > data merge block 11172 -59 11040 {Inventory:{Size:5,Items:[{Slot:0,id:"farmersdelight:milk_bottle",Count:1b},{Slot:3,id:"minecraft:glass_bottle",Count:1b}]}}
-> cdevtest tickwarp 400
-waitlog verb=tickwarp end=done 60
+sleep 22
 > data get block 11166 -59 11040 Inventory
 expect farmersrespite:strong_black_tea
 > execute if block 11166 -59 11040 farmersrespite:kettle[water_level=1] run say S1RSP RSP02LEVEL1
@@ -120,16 +119,13 @@ sleep 1
 > data merge block 11166 -59 11070 {Inventory:{Size:5,Items:[{Slot:0,id:"minecraft:glass_bottle",Count:3b},{Slot:1,id:"farmersrespite:black_tea_leaves",Count:2b},{Slot:3,id:"minecraft:glass_bottle",Count:1b}]}}
 # RSP-17 timing
 > data merge block 11172 -59 11070 {Inventory:{Size:5,Items:[{Slot:0,id:"farmersrespite:black_tea_leaves",Count:2b},{Slot:3,id:"minecraft:glass_bottle",Count:1b}]}}
-> cdevtest tickwarp 20
-waitlog verb=tickwarp end=done 30
+sleep 1
 > data get block 11172 -59 11070 BrewTimeTotal
 expect has the following block data: 200$
-> cdevtest tickwarp 140
-waitlog verb=tickwarp end=done 30
+sleep 6
 > execute if block 11172 -59 11070 farmersrespite:kettle[water_level=4] run say S1RSP RSP17NOTYET
 expect \] S1RSP RSP17NOTYET$
-> cdevtest tickwarp 80
-waitlog verb=tickwarp end=done 30
+sleep 5
 > data get block 11172 -59 11070 Inventory
 expect 11172, -59, 11070 has the following block data: .*farmersrespite:black_tea"
 > execute if block 11172 -59 11070 farmersrespite:kettle[water_level=3] run say S1RSP RSP17LEVEL3
@@ -245,8 +241,7 @@ sleep 10
 > execute if block 11166 -59 11166 farmersrespite:kettle[water_level=3] run say S1RSP RSP16KEPT
 waitlog \] S1RSP RSP16KEPT$ 20
 > data merge block 11166 -59 11166 {Inventory:{Size:5,Items:[{Slot:0,id:"farmersrespite:black_tea_leaves",Count:2b},{Slot:3,id:"minecraft:glass_bottle",Count:1b}]}}
-> cdevtest tickwarp 240
-waitlog verb=tickwarp end=done 60
+sleep 13
 > data get block 11166 -59 11166 Inventory
 waitlog 11166, -59, 11166 has the following block data: .*farmersrespite:black_tea" 20
 > execute if block 11166 -59 11166 farmersrespite:kettle[water_level=2] run say S1RSP RSP16BREWED
@@ -263,9 +258,9 @@ reject Unknown or incomplete command|Incorrect argument for command
 @reviewed 2026-12-04
 @from RSP-07
 kjsreject Error parsing recipe creativedelight:create(filling|emptying)/
-> cdevtest recipes createfilling max=300
+> cdevtest recipes creativedelight:createfilling max=500
 expect verb=recipes id=\S*createfilling\S* result=[a-z_]+:water_cup\*1
-> cdevtest recipes createemptying max=300
+> cdevtest recipes creativedelight:createemptying max=500
 expect verb=recipes id=\S*createemptying\S* result=[a-z_]+:copper_cup\*1
 look RSP-07: each drink fluid of farmers_respite.md K9 (fluids.js) shows one createfilling and one createemptying line
 reject (\[cdevtest\] .*(done=0|error=)|Unknown or incomplete command|Incorrect argument for command)

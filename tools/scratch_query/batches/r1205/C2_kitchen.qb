@@ -27,8 +27,12 @@
 > cdevtest use 4292 -60 4004 held=minecraft:bucket face=up
 expect verb=use .*main=minecraft:water_bucket
 > setblock 4296 -60 4004 cookingforblockheads:corner
-> item replace block 4296 -60 4004 container.0 with minecraft:apple 5
-> setblock 4300 -60 4004 cookingforblockheads:oak_fruit_basket
+# the corner is a capability store, not a Container: `item replace` cannot fill it; a hopper above feeds it (5 apples, 8 ticks each)
+> setblock 4296 -59 4004 minecraft:hopper[facing=down]{Items:[{Slot:0b,id:"minecraft:apple",Count:5b}]}
+> cdevtest tickwarp 100
+waitlog verb=tickwarp end=done 60
+> setblock 4296 -59 4004 minecraft:air
+> setblock 4300 -60 4004 creativedelight:oak_fruit_basket
 > item replace block 4300 -60 4004 container.0 with minecraft:apple 3
 > save-all flush
 waitlog Saved the game 120
@@ -52,25 +56,25 @@ reject verb=\S+ .*done=0
 > cdevtest uses creativedelight:mortar_and_pestle
 > cdevtest makes create:wheat_flour
 > cdevtest makes minecraft:slime_block
-> cdevtest reg block cookingforblockheads:.*_spice_rack
-> cdevtest reg block cookingforblockheads:.*_tool_rack
-> cdevtest reg block cookingforblockheads:.*_fruit_basket
-count verb=uses id=\S+ .*serializer=minecraft:crafting >= 1
+> cdevtest reg block creativedelight:.*_spice_rack
+> cdevtest reg block creativedelight:.*_tool_rack
+> cdevtest reg block creativedelight:.*_fruit_basket
+count verb=uses id=\S+ .*serializer=(minecraft:crafting\S*|kubejs:shapeless) >= 1
 expect verb=makes id=\S+ result=minecraft:slime_block\S* serializer=create:mixing
 > forceload add 4320 4000 4351 4031
 > fill 4320 -61 4000 4351 -61 4031 minecraft:stone
 > fill 4320 -60 4000 4351 -55 4031 minecraft:air
 > setblock 4324 -60 4005 minecraft:stone
-> setblock 4324 -60 4004 cookingforblockheads:oak_spice_rack[facing=north]
+> setblock 4324 -60 4004 creativedelight:oak_spice_rack[facing=north]
 > cdevtest break 4324 -60 4004 held=minecraft:iron_axe
-expect verb=break .*drops=\S*cookingforblockheads:oak_spice_rack:1
+expect verb=break .*drops=\S*creativedelight:oak_spice_rack:1
 > setblock 4328 -60 4005 minecraft:stone
-> setblock 4328 -60 4004 cookingforblockheads:crimson_tool_rack[facing=north]
+> setblock 4328 -60 4004 creativedelight:crimson_tool_rack[facing=north]
 > cdevtest break 4328 -60 4004 held=minecraft:iron_axe
-expect verb=break .*drops=\S*cookingforblockheads:crimson_tool_rack:1
-> setblock 4332 -60 4004 cookingforblockheads:oak_fruit_basket
+expect verb=break .*drops=\S*creativedelight:crimson_tool_rack:1
+> setblock 4332 -60 4004 creativedelight:oak_fruit_basket
 > cdevtest break 4332 -60 4004 held=minecraft:iron_axe
-expect verb=break .*drops=\S*cookingforblockheads:oak_fruit_basket:1
+expect verb=break .*drops=\S*creativedelight:oak_fruit_basket:1
 reject verb=\S+ .*done=0
 look the reg counts: spice racks and tool racks 21 each (20 woods plus CfB's own), fruit baskets 21; the mortar uses list grinding crafts; the slime mixing recipe's ingredients are a dough block and green dye, heated
 > fill 4320 -61 4000 4351 -55 4031 minecraft:air
@@ -102,7 +106,7 @@ sleep 2
 > setblock 4356 101 4004 brewinandchewin:coaster
 > setblock 4358 101 4004 brewinandchewin:coaster
 > setblock 4360 101 4004 brewinandchewin:coaster
-do {"look": {"from": "4356 103 4006", "at": "4356 101 4004"}}
+do {"look": {"from": "4356 103 4006", "at": "4356 100.55 4004"}}
 do {"wait": "chunks"}
 > item replace entity @s weapon.mainhand with farmersdelight:apple_cider
 do {"use": true}
@@ -113,14 +117,14 @@ do {"use": true}
 do {"use": true}
 > item replace entity @s weapon.mainhand with vinery:red_wine
 do {"use": true}
-do {"look": {"from": "4358 103 4006", "at": "4358 101 4004"}}
+do {"look": {"from": "4358 103 4006", "at": "4358 100.55 4004"}}
 > item replace entity @s weapon.mainhand with vinery:stal_wine
 do {"use": true}
 > item replace entity @s weapon.mainhand with vintagedelight:honey_jar
 do {"use": true}
 > item replace entity @s weapon.mainhand with goldenfood:enchanted_golden_carrot
 do {"use": true}
-do {"look": {"from": "4360 103 4006", "at": "4360 101 4004"}}
+do {"look": {"from": "4360 103 4006", "at": "4360 100.55 4004"}}
 > item replace entity @s weapon.mainhand with fruitsdelight:blueberry_jelly
 do {"use": true}
 > item replace entity @s weapon.mainhand with goldenfood:golden_cookie
@@ -214,11 +218,11 @@ sleep 2
 > fill 4416 100 4000 4447 100 4031 minecraft:stone
 > fill 4416 101 4000 4447 105 4031 minecraft:air
 > fill 4420 101 4004 4422 103 4006 minecraft:stone
-> setblock 4421 102 4003 cookingforblockheads:oak_spice_rack[facing=north]
-> setblock 4423 102 4005 cookingforblockheads:crimson_tool_rack[facing=east]
-> setblock 4421 102 4007 cookingforblockheads:rubberwood_spice_rack[facing=south]
-> setblock 4419 102 4005 cookingforblockheads:oak_tool_rack[facing=west]
-> setblock 4426 101 4005 cookingforblockheads:oak_fruit_basket
+> setblock 4421 102 4003 creativedelight:oak_spice_rack[facing=north]
+> setblock 4423 102 4005 creativedelight:crimson_tool_rack[facing=east]
+> setblock 4421 102 4007 creativedelight:rubberwood_spice_rack[facing=south]
+> setblock 4419 102 4005 creativedelight:oak_tool_rack[facing=west]
+> setblock 4426 101 4005 creativedelight:oak_fruit_basket
 do {"look": {"from": "4425 104 4010", "at": "4421 102 4005"}}
 do {"wait": "chunks"}
 shot racks_se

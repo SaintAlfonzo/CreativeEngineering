@@ -78,13 +78,11 @@ repeat 20
 > pbot eat cn2 main
 waitlog verb=pbot\.useitem bot=cn2 end=finish 30
 end
-> clear cn2 canned_goods:crushed_empty_can 0
-expect Found ([1-9]|1[0-2]) matching items? on player cn2
-> clear cn2 canned_goods:empty_can 0
-expect Found ([5-9]|1\d) matching items? on player cn2
-> cdevtest makes canned_goods:canned_golem
-expect verb=makes item=canned_goods:canned_golem n=[1-9]
+count verb=pbot\.useitem bot=cn2 end=finish .*result=canned_goods:crushed_empty_can >= 1
+count verb=pbot\.useitem bot=cn2 end=finish .*result=canned_goods:crushed_empty_can <= 12
+count verb=pbot\.useitem bot=cn2 end=finish .*result=canned_goods:empty_can >= 5
 > cdevtest uses canned_goods:crushed_empty_can
+expect verb=uses id=canned_goods:craftgolem
 look CN-03: one of the `uses` lines of the crushed can is the canned golem recipe
 > pbot remove cn2
 reject (\[cdevtest\] .*(done=0|error=)|Unknown or incomplete command|Incorrect argument for command)

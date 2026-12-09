@@ -126,9 +126,11 @@ repeat 50
 > setblock 52676 -60 52004 minecraft:wheat[age=0]
 > cdevtest use 52676 -60 52004 as=vwn held=minecraft:bone_meal*8 face=up hand=main
 end
-count verb=use main=minecraft:bone_meal\*8 off=empty state="minecraft:wheat == 50
+# 50 NONE uses plus the one ONE_PIECE use later in the row log (kept 8 as well)
+count verb=use main=minecraft:bone_meal\*8 off=empty state="minecraft:wheat == 51
 > pbot inv vwn get
-count verb=pbot.inv bot=vwn slot=3[6-9] item=vinery:\S+\{Damage:0\} == 4
+# 4 echoed by `pbot inv set` plus 4 from `get`
+count verb=pbot.inv bot=vwn slot=3[6-9] item=vinery:\S+\{Damage:0\} == 8
 > pbot remove vwn
 edit python3 "$INST/tools/scratch_query/qrun.py" toml config/vinery-common.toml winemaker_set damageMode '"ONE_PIECE"'
 edit python3 "$INST/tools/scratch_query/qrun.py" toml config/vinery-common.toml winemaker_set damageAmount 3
@@ -156,7 +158,8 @@ repeat 1
 end
 > pbot inv vwo get
 count verb=pbot.inv bot=vwo slot=3[6-9] item=vinery:\S+\{Damage:3\} == 1
-count verb=pbot.inv bot=vwo slot=3[6-9] item=vinery:\S+\{Damage:0\} == 3
+# 4 set echoes plus 3 undamaged pieces from `get`
+count verb=pbot.inv bot=vwo slot=3[6-9] item=vinery:\S+\{Damage:0\} == 7
 > pbot remove vwo
 > fill 52672 -60 52000 52703 -60 52010 minecraft:air
 > fill 52672 -61 52000 52703 -61 52010 minecraft:grass_block

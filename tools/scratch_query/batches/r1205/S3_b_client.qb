@@ -93,7 +93,7 @@ do {"target": true, "expect": "farmersrespite:kettle"}
 do {"use": "block"}
 do {"wait": 20}
 do {"screen_info": true}
-do {"slot_item": 2, "expect": "slot_item 2 farmersrespite:green_tea"}
+do {"slot_item": 2, "expect": "2 farmersrespite:green_tea"}
 do {"hover": {"slot": 2}}
 do {"wait": 5}
 shot tt18_kettle_meal_slot
@@ -220,7 +220,7 @@ do {"macro": "clean_shot"}
 > setblock 17006 101 17006 cookingforblockheads:counter
 > setblock 17007 101 17006 cookingforblockheads:corner
 > item replace block 17007 101 17006 container.0 with minecraft:wheat 3
-do {"look": {"from": "17004.5 101 17008.5", "yaw": 180, "pitch": 30}}
+do {"look": {"from": "17004 103 17009", "at": "17004 101 17006"}}
 do {"wait": 10}
 do {"target": true}
 do {"use": "block"}

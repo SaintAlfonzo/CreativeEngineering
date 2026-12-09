@@ -369,8 +369,8 @@ expect verb=rdetail id=\S*bamboo\S* serializer=\S+ result=minecraft:bowl\*1\b in
 > cdevtest makes creativedelight:mortar_and_pestle
 capture KMO verb=makes id=(\S+) result=creativedelight:mortar_and_pestle
 > cdevtest rdetail {KMO}
-expect verb=rdetail id=\S+ serializer=\S+ result=creativedelight:mortar_and_pestle\*1\b ingredients=.*minecraft:lever
-expect verb=rdetail id=\S+ serializer=\S+ result=creativedelight:mortar_and_pestle\*1\b ingredients=.*minecraft:polished_granite
+expect verb=rdetail id=\S+ serializer=\S+ result=creativedelight:mortar_and_pestle\*1(\{\S*\})? ingredients=.*minecraft:lever
+expect verb=rdetail id=\S+ serializer=\S+ result=creativedelight:mortar_and_pestle\*1(\{\S*\})? ingredients=.*minecraft:polished_granite
 > cdevtest uses oldguns:mortar_and_pestle
 look the `uses oldguns:mortar_and_pestle` lines: none is a wheat (flour) recipe; when several mortar recipes are listed under `makes`, the lever one is the Old Guns shape
 reject (\[cdevtest\] .*(done=0|error=)|Unknown (item|block|block type|entity)|Incorrect argument for command|Unknown or incomplete command|That position is not loaded|No player was found)
@@ -391,8 +391,11 @@ pace 0.5
 > gamerule doTileDrops true
 > forceload add 16224 16000 16255 16031
 > setblock 16228 -60 16004 cookingforblockheads:corner
-> item replace block 16228 -60 16004 container.0 with minecraft:apple 5
-> item replace block 16228 -60 16004 container.1 with minecraft:bread 3
+# the corner is a capability store, not a Container: `item replace` cannot fill it; a hopper above feeds it (8 ticks per item)
+> setblock 16228 -59 16004 minecraft:hopper[facing=down]{Items:[{Slot:0b,id:"minecraft:apple",Count:5b},{Slot:1b,id:"minecraft:bread",Count:3b}]}
+> cdevtest tickwarp 150
+waitlog verb=tickwarp end=done 60
+> setblock 16228 -59 16004 minecraft:air
 > cdevtest inv 16228 -60 16004
 > cdevtest break 16228 -60 16004
 expect verb=break drops=\S*minecraft:apple:5\b
@@ -405,7 +408,7 @@ reject (\[cdevtest\] .*(done=0|error=)|Unknown (item|block|block type|entity)|In
 @feature roll_delight
 @group A
 @commands `/cdevtest makes` on the rice, mushroom and amazing salmon (Salmon Maki) roll slices and the tobiko roll; `rdetail` of the tobiko recipe; `/cdevtest food` on the three slices
-@pass ROLL-03: each slice has a `farmersdelight:cutting` recipe giving 3; slice values 5 / 0.3 (rice), 8 / 0.6 (mushroom), 9 / 0.6 (salmon maki) per 3.1.1; ROLL-04: the tobiko recipe gives 3 from `minecraft:frogspawn` and rice roll slices
+@pass ROLL-03: each slice has a `farmersdelight:cutting` recipe giving 3; slice values 7 / 0.5 (rice), 6 / 0.5 (mushroom), 6 / 0.5 (salmon maki) per roll_delight.md 3.1.1 (D6 table; 5 / 8 / 9 were the upstream values); ROLL-04: the tobiko recipe gives 3 from `minecraft:frogspawn` and rice roll slices
 @fails Roll Delight member recipes (`kubejs/data/creativedelight/kubejs/roll_delight`), food values in the member's item table
 @jars creativedelight
 @code development/creativeDelight/members
@@ -420,11 +423,11 @@ expect verb=makes id=\S+ result=roll_delight:mushroom_roll_slice\*3 serializer=f
 > cdevtest makes roll_delight:amazing_salmon_roll_slice
 expect verb=makes id=\S+ result=roll_delight:amazing_salmon_roll_slice\*3 serializer=farmersdelight:cutting
 > cdevtest food roll_delight:rice_roll_slice
-expect verb=food item=roll_delight:rice_roll_slice\*1 food=true nutrition=5 modifier=0\.3\b
+expect verb=food item=roll_delight:rice_roll_slice\*1 food=true nutrition=7 modifier=0\.5\b
 > cdevtest food roll_delight:mushroom_roll_slice
-expect verb=food item=roll_delight:mushroom_roll_slice\*1 food=true nutrition=8 modifier=0\.6\b
+expect verb=food item=roll_delight:mushroom_roll_slice\*1 food=true nutrition=6 modifier=0\.5\b
 > cdevtest food roll_delight:amazing_salmon_roll_slice
-expect verb=food item=roll_delight:amazing_salmon_roll_slice\*1 food=true nutrition=9 modifier=0\.6\b
+expect verb=food item=roll_delight:amazing_salmon_roll_slice\*1 food=true nutrition=6 modifier=0\.5\b
 > cdevtest makes roll_delight:tobiko_roll
 capture RTB verb=makes id=(\S+) result=roll_delight:tobiko_roll\*3
 > cdevtest rdetail {RTB}
@@ -455,6 +458,8 @@ sleep 4
 > pbot hold rl14 roll_delight:chopsticks
 > item replace entity rl14 weapon.offhand with roll_delight:rice_roll_slice 16
 repeat 10
+# a slice is 7 hunger, so hunger is back at 10 (sat 10 kept near the cap) before each of the 10 uses
+> pbot hunger rl14 10 10
 > cdevtest useair as=rl14 hand=both
 sleep 3
 > cdevtest player rl14
@@ -588,14 +593,15 @@ reject (\[cdevtest\] .*(done=0|error=)|Unknown (item|block|block type|entity)|In
 pace 0.5
 > forceload add 16320 16000 16351 16031
 > setblock 16324 -60 16004 supplementaries:flower_box[facing=north]
-> cdevtest use 16324 -60 16004 held=botania:white_mystical_flower face=up
-> cdevtest use 16324 -60 16004 held=minecraft:oak_sapling face=up
-> cdevtest use 16324 -60 16004 held=minecraft:sunflower face=up
+> cdevtest use 16324 -60 16004 held=botania:white_mystical_flower face=up hit=0.15,1.0,0.5
+> cdevtest use 16324 -60 16004 held=minecraft:oak_sapling face=up hit=0.5,1.0,0.5
+> cdevtest use 16324 -60 16004 held=minecraft:sunflower face=up hit=0.85,1.0,0.5
 > cdevtest be 16324 -60 16004
 expect verb=be be=supplementaries:flower_box nbt=".*botania:white_mystical_flower
 expect verb=be be=supplementaries:flower_box nbt=".*minecraft:oak_sapling
 expect verb=be be=supplementaries:flower_box nbt=".*minecraft:sunflower
-> cdevtest use 16324 -60 16004 face=up
+# one slot per third of the box width: the three uses need three different hit points
+> cdevtest use 16324 -60 16004 face=up hit=0.5,1.0,0.5
 > cdevtest be 16324 -60 16004
 look the second `be` line lists two of the three plants (one taken back by the empty hand)
 > forceload remove 16320 16000 16351 16031
@@ -643,11 +649,11 @@ reject verb=be be=\S+ nbt=".*x:163(58|62),.*mystical_flower
 > cdevtest state 16366 -60 16004
 > cdevtest be 16366 -60 16004
 > setblock 16368 -60 16004 vinery:flower_box[facing=north]
-> cdevtest use 16368 -60 16004 held=minecraft:poppy face=up
-> cdevtest use 16368 -60 16004 held=minecraft:dandelion face=up
+> cdevtest use 16368 -60 16004 held=minecraft:poppy face=up hit=0.25,1.0,0.5
+> cdevtest use 16368 -60 16004 held=minecraft:dandelion face=up hit=0.75,1.0,0.5
 > cdevtest be 16368 -60 16004
-expect verb=be be=vinery:flower_box nbt=".*minecraft:poppy
-expect verb=be be=vinery:flower_box nbt=".*minecraft:dandelion
+expect verb=be be=vinery:storage nbt=".*minecraft:poppy
+expect verb=be be=vinery:storage nbt=".*minecraft:dandelion
 look the rose bush in the Beautify pot at 16356 and the large pot at 16360 (state or `be`), the double flower at 16364 and the wild rice at 16366 (each use `main=empty`)
 > forceload remove 16352 16000 16383 16031
 reject (\[cdevtest\] .*(done=0|error=)|Unknown (item|block|block type|entity)|Incorrect argument for command|Unknown or incomplete command|That position is not loaded|No player was found)
@@ -711,12 +717,12 @@ pace 0.3
 > setblock 16416 -60 16004 another_furniture:oak_planter_box
 > cdevtest use 16416 -60 16004 held=minecraft:flowering_azalea face=up
 > cdevtest be 16416 -60 16004
-count verb=be be=another_furniture:oak_planter_box nbt=".*minecraft:(beetroot_seeds|cactus|carrot|chorus_flower|cocoa_beans|crimson_roots|dead_bush|grass|lilac|nether_wart|glow_berries|glow_lichen|sunflower)\b >= 13
-reject verb=be be=another_furniture:oak_planter_box nbt=".*minecraft:(flowering_)?azalea\b
+count verb=be be=another_furniture:planter_box nbt=".*minecraft:(beetroot_seeds|cactus|carrot|chorus_flower|cocoa_beans|crimson_roots|dead_bush|grass|lilac|nether_wart|glow_berries|glow_lichen|sunflower)\b >= 13
+reject verb=be be=another_furniture:planter_box nbt=".*minecraft:(flowering_)?azalea\b
 > setblock 16420 -60 16010 vinery:flower_box[facing=north]
 > cdevtest use 16420 -60 16010 held=minecraft:sunflower face=up
 > cdevtest be 16420 -60 16010
-expect verb=be be=vinery:flower_box nbt=".*minecraft:sunflower
+expect verb=be be=vinery:storage nbt=".*minecraft:sunflower
 > forceload remove 16384 16000 16431 16031
 reject (\[cdevtest\] .*(done=0|error=)|Unknown (item|block|block type|entity)|Incorrect argument for command|Unknown or incomplete command|That position is not loaded|No player was found)
 

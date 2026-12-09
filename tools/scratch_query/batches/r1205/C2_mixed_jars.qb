@@ -60,7 +60,7 @@ do {"look": {"from": "6404 103 6402", "at": "6404 103 6405"}}
 do {"wait": 5}
 shot mj07_jar_item_in_hand
 do {"screen": "inventory"}
-do {"hover": 41}
+do {"hover": {"slot": 41}}
 shot mj07_jar_item_inventory
 do {"screen": "close"}
 > setblock 6404 101 6404 minecraft:air

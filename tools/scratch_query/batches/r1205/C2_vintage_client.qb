@@ -85,7 +85,7 @@ sleep 2
 > fill 6816 101 0 6831 106 15 minecraft:air
 > item replace entity @s hotbar.0 with vintagedelight:salt
 do {"slot": 0}
-do {"look": {"from": "6820 103 7", "at": "6820 100 4"}}
+do {"look": {"from": "6820 103 6", "at": "6820 100 4"}}
 do {"wait": "chunks"}
 do {"wait": 20}
 shot salt_hand

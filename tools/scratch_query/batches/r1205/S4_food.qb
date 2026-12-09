@@ -44,7 +44,8 @@ expect verb=inv slot=2 item=abnormals_delight:cooked_perch_slice\*20
 expect verb=inv slot=2 item=abnormals_delight:cooked_pike_slice\*20
 > cdevtest break 50004 -60 50004 held=minecraft:iron_pickaxe
 > cdevtest break 50010 -60 50004 held=minecraft:iron_pickaxe
-count verb=break drops=\S+ stacks=\d+ xp=7 kept == 2
+# the smoker recipe is also 0.35 (abnormals_delight.md 3.5: smoking and campfire were already 0.35), so 3 breaks read xp=7
+count verb=break drops=\S+ stacks=\d+ xp=7 kept == 3
 > cdevtest break 50016 -60 50004 held=minecraft:iron_pickaxe
 look the smoker's break line xp= is the stock smoker value for 20 slices (abnormals_delight.md: smoker and campfire unchanged; upstream smoking json), not 7 unless upstream also gives 0.35
 reject (\[cdevtest\] .*(done=0|error=)|Unknown (item|block|block type|entity)|Incorrect argument for command|Unknown or incomplete command|That position is not loaded)
@@ -180,7 +181,7 @@ sleep 3
 > pbot hunger bq10 10 0
 > item replace entity bq10 weapon.mainhand with barbequesdelight:grilled_beef_skewer{Flavors:["barbequesdelight:pepper"]} 1
 > pbot eat bq10 main
-expect verb=pbot\.eat bot=bq10 item=barbequesdelight:grilled_beef_skewer\S* result=CONSUME using=true use_ticks=16\b
+expect verb=pbot\.eat bot=bq10 item="?barbequesdelight:grilled_beef_skewer\S* result=CONSUME using=true use_ticks=16\b
 sleep 3
 # chili at full food
 > clear bq10

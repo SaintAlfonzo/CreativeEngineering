@@ -297,6 +297,9 @@ sleep 3
 sleep 3
 > clear lb4
 > effect clear lb4
+# bots are invulnerable by default: the chili flavor damages 2 only on a vulnerable bot (S4_food.qb SQ-BBQ-16)
+> gamerule naturalRegeneration false
+> pbot vulnerable lb4 on
 > pbot pickup lb4 on
 > solrp reset lb4
 > summon minecraft:item 52204.5 -60 52004.5 {Item:{id:"creativedelight:netherite_lunchbox",Count:1b,ForgeCaps:{Parent:{Size:18,Items:[{Slot:0,id:"minecraft:baked_potato",Count:1b},{Slot:1,id:"barbequesdelight:grilled_beef_skewer",Count:1b,tag:{Flavors:["barbequesdelight:chili"]}},{Slot:2,id:"minecraft:mushroom_stew",Count:1b}]}}}}
@@ -339,7 +342,7 @@ expect lb4 has the following entity data: .*minecraft:mushroom_stew
 reject lb4 has the following entity data: .*netherite_lunchbox
 > pbot inv lb4 get
 expect verb=pbot\.inv bot=lb4 slot=\d+ item=minecraft:bowl
-look LB-14 flavor: the `cdevtest player lb4` line after the skewer bite (the bite whose foodsEaten gains the skewer) shows the chili flavor's effect, as the plain-hand chili skewer does in S4_food.qb SQ-BQ rows
+look LB-14 flavor: the `cdevtest player lb4` line after the skewer bite (the bite whose foodsEaten gains the skewer) shows the chili flavor's effect (health 18 on the vulnerable bot, 2 damage), as the plain-hand chili skewer does in S4_food.qb SQ-BQ rows
 > pbot remove lb4
 > forceload remove 52200 52000 52231 52031
 reject (\[cdevtest\] .*(done=0|error=)|Unknown or incomplete command|Incorrect argument for command|That position is not loaded|No player was found|Unknown (item|block|entity))

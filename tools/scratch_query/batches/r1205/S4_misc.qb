@@ -23,10 +23,10 @@
 @sources feature_writeup/composting.md
 @code development/creativeDelight/src/main/java kubejs/data/creativedevtools/kubejs/dump
 @from CM-06
-shell touch $OUT/s4_cm06.stamp
+shell touch .s4_cm06.stamp
 > dumpcompost
 sleep 15
-shell f=kubejs/exported/compost/compost.json; test "$f" -nt $OUT/s4_cm06.stamp && python3 -c "import json;d=json.load(open('$f'));print({k:len(d[k]) for k in ('original','now','excluded')});assert all(len(d[k])>0 for k in ('original','now','excluded'))"
+shell f=kubejs/exported/compost/compost.json; test "$f" -nt .s4_cm06.stamp && python3 -c "import json;d=json.load(open('$f'));print({k:len(d[k]) for k in ('original','now','excluded')});assert all(len(d[k])>0 for k in ('original','now','excluded'))"
 look skim the shell.txt key counts; odd items in `now` are an owner read (CM-06 F1)
 reject Unknown or incomplete command|Incorrect argument for command
 
