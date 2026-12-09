@@ -438,7 +438,7 @@ def gen(path):
 		rows_out.append("\n".join(head + row.lines + [
 			f"look each {short} shot: the four stages tint in order on every face; no missing texture; list any shot with a render fault"]))
 		total_shots += row.shots
-	# item frames (owner, 2026-12-08): every target item at the four stages in fixed frames on a white wall, for the
+	# item frames (owner request): every target item at the four stages in fixed frames on a white wall, for the
 	# item textures; items along the wall (8 per shot), stages top to bottom (unaffected on top)
 	items = [b["id"] for b in BLOCKS if b["id"] not in ("create:glass_fluid_pipe", "create:encased_fluid_pipe")]
 	items = ["createdeco:copper_coinstack" if i == "createdeco:copper_coinstack_block" else i for i in items]

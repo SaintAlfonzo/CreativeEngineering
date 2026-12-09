@@ -288,6 +288,13 @@ P7 (P7c needs P1's ingredient type, P7a with the jar removal in one install) -> 
   Creative Common's, whose WTHIT plugins have since moved to Creative Compat. Harness 93 checks. Every phase is built;
   open: the live checks and the generator runs named in creative_oxidation.md section 7.
 
+- 2026-12-08 render capture and fixes (scratch run r1208oxd, [scratch_run_2026-12-08b.md](../testing/scratch_run_2026-12-08b.md);
+  TODO `mod-integration #139`, `#140`): upstream's staged `pipes`, `pipes_connected`, `fluid_valve`, `engine` and `pump`
+  sprites have Create 6 layouts, so aged pipes, pumps, valves and engines showed black faces; rebuilt with the owner's
+  tools (palette-swapped Create 0.5.1 art pasted over upstream's in the owner's regions or every gap chunk; sources.csv
+  rows). Staged items drew as plain copper (BakedModelWrapper.applyTransform returned the unwrapped model); fixed in
+  `client/OxidationClient`. Member 1.0.0-ce-19.2-07.
+
 ## 7. History
 
 - 2026-11-25: plan written from the owner's notes on create_oxidized.md; rulings R1 to R9 asked and recorded,

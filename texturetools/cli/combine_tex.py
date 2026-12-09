@@ -10,6 +10,7 @@ Usage:
     python combine_textures.py --batch <base> <overlay_dir> <output_dir>
                                [--pattern "{name}.png"] [--mode ...]
     Add --center to either form to allow an overlay smaller than the base.
+    Add --rect X0,Y0,X1,Y1 (repeatable) to use only the overlay pixels inside those boxes (single-file mode).
     Add --lcm to either form to scale both images up to a shared size first.
 
 Arguments:
@@ -197,6 +198,8 @@ def _build_parser(extended):
 		action="store_true",
 		help="Scale both images to the least common multiple of their sizes first",
 	)
+	# --rect X0,Y0,X1,Y1 (module docstring): kept out of usage so the old parser's text stays byte-identical (parity T2)
+	parser.add_argument("--rect", action="append", help=argparse.SUPPRESS)
 	parser.add_argument("--mask", help="paint: PNG whose alpha > 0 pixels are painted (default: base's opaque pixels)")
 	parser.add_argument("--strength", type=float, default=1.0, help="paint: share of the base's shading kept, 0..1 (default 1)")
 	parser.add_argument("--inset", type=int, default=0, help="paint: sample the overlay N px in from its edges")
@@ -207,6 +210,21 @@ def _build_parser(extended):
 
 
 LEGACY_BLEND = "--legacy-blend"
+
+
+def _keep_rects(arr, rects):
+	"""The overlay with alpha 0 outside the union of the --rect boxes (X0,Y0,X1,Y1, top-left origin, inclusive)."""
+	import numpy as np
+	keep = np.zeros(arr.shape[:2], dtype=bool)
+	for text in rects:
+		try:
+			x0, y0, x1, y1 = (int(v) for v in text.split(","))
+		except ValueError:
+			raise SystemExit("Error: --rect must be X0,Y0,X1,Y1: {0}".format(text))
+		keep[max(0, y0):y1 + 1, max(0, x0):x1 + 1] = True
+	out = arr.copy()
+	out[..., 3] = np.where(keep, out[..., 3], 0)
+	return out
 
 
 def _add_ext_args(parser):
@@ -411,6 +429,8 @@ def main(argv=None):
 
 	base_arr = load_rgba_array(args.base)
 	overlay_arr = load_rgba_array(args.overlay)
+	if getattr(args, "rect", None):
+		overlay_arr = _keep_rects(overlay_arr, args.rect)
 	info = None
 	if args.lcm:
 		try:

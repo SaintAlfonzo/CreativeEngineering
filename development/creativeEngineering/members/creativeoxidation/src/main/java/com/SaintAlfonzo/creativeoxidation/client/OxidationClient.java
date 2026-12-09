@@ -14,6 +14,8 @@ import net.minecraft.client.multiplayer.ClientLevel;
 import net.minecraft.client.renderer.RenderType;
 import net.minecraft.client.renderer.block.model.BakedQuad;
 import net.minecraft.client.renderer.block.model.ItemOverrides;
+import net.minecraft.client.renderer.block.model.ItemTransforms;
+import com.mojang.blaze3d.vertex.PoseStack;
 import net.minecraft.client.renderer.texture.TextureAtlas;
 import net.minecraft.client.resources.model.BakedModel;
 import net.minecraft.core.Direction;
@@ -101,6 +103,17 @@ public final class OxidationClient {
 		@Override
 		public ItemOverrides getOverrides() {
 			return overrides;
+		}
+
+		/**
+		 * The item renderer swaps the model for applyTransform's result before it draws, and BakedModelWrapper hands back the
+		 * original there: keep the wrapper (or wrap a different model the delegate returns) so item quads stay staged in
+		 * every display context (GUI, hand, item frame).
+		 */
+		@Override
+		public BakedModel applyTransform(ItemTransforms.TransformType type, PoseStack poseStack, boolean applyLeftHandTransform) {
+			BakedModel out = originalModel.applyTransform(type, poseStack, applyLeftHandTransform);
+			return out == originalModel ? this : new OxidizedModel(out, forcedStage);
 		}
 
 		/** The wrapper itself is the pass, so item quads come through remap (BakedModelWrapper would hand back the original). */
