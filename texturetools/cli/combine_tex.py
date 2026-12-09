@@ -11,6 +11,8 @@ Usage:
                                [--pattern "{name}.png"] [--mode ...]
     Add --center to either form to allow an overlay smaller than the base.
     Add --rect X0,Y0,X1,Y1 (repeatable) to use only the overlay pixels inside those boxes (single-file mode).
+    With --offset the boxes are in the overlay's own coordinates and the cut piece is then moved, so
+    --rect 18,2,29,13 --offset=-6,-2 pastes that box at 12,0 (2026-12-09).
     Add --lcm to either form to scale both images up to a shared size first.
 
 Arguments:
@@ -361,6 +363,8 @@ def ext_main(argv):
 					 inset=args.inset, clip=args.clip, anchor=anchor, legacy_blend=args.legacy_blend, **layer_opts)
 
 	if args.batch:
+		if getattr(args, "rect", None):
+			_fail("--rect works in single-file mode only")
 		if not os.path.isdir(args.overlay):
 			_fail("overlay directory not found: {0}".format(args.overlay))
 		layers = [Layer(args.base), top(None)]
@@ -382,8 +386,11 @@ def ext_main(argv):
 		return
 	if not os.path.exists(args.overlay):
 		_fail("overlay file not found: {0}".format(args.overlay))
+	overlay = args.overlay
+	if getattr(args, "rect", None):   # boxes in the unmoved overlay's coordinates, cut before --offset moves it
+		overlay = _keep_rects(load_rgba_array(args.overlay), args.rect)
 	try:
-		arr, layout = combine_stack([Layer(args.base), top(args.overlay)], return_layout=True, **opts)
+		arr, layout = combine_stack([Layer(args.base), top(overlay)], return_layout=True, **opts)
 	except ValueError as e:
 		_fail(e)
 	if args.dry_run:

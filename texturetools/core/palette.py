@@ -12,6 +12,14 @@ from PIL import Image
 
 # --drop classes, tested on (hue degrees, saturation, value). The Vinery port's
 # BottleLooks.Drop uses the same bounds -- keep the two in step.
+# Copper presets (palette_swap --copper; owner rule: non-copper colors stay out of copper oxidation swaps).
+# Source: Create 0.5.1 style copper is red-orange (h 340..45) with saturation 0.3..0.9; everything else (grays,
+# black, pure red and green indicator lights, pale cream swatches) is kept as is.
+# Palette: any stage of copper (orange exposed, muted olive weathered s ~0.2, teal oxidized) is h 0..175 with
+# saturation >= 0.15; steel grays (s < 0.1), black, the light-blue valve handle and pink or blue marker pixels are out.
+COPPER_SOURCE_KEEP = "s<0.3;s>=0.9;h=46..339"
+COPPER_PALETTE = "s>=0.15,h=0..175"
+
 DROP_CLASSES = {
 	"brown": lambda h, s, v: 10 <= h <= 45 and s >= 0.4 and v <= 0.7,
 	"white": lambda h, s, v: s <= 0.15 and v >= 0.85,

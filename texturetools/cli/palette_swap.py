@@ -80,6 +80,11 @@ rulings R5 to R7): opaque palette pixels only, the source alpha kept, blending w
     --palette-tol N     also leave out colors within N per channel of those
     --keep-source C,C   source colors left untouched (outlines, eyes)
     --keep-tol N        tolerance for --keep-source
+    --palette-only SPEC sample only the palette pixels SPEC selects (selection grammar below)
+    --keep-source-where SPEC   source pixels SPEC selects are left untouched (not ranked, not recolored)
+    --copper            copper swap (owner rule 2026-12-09): --palette-only COPPER_PALETTE and
+                        --keep-source-where COPPER_SOURCE_KEEP (core/palette.py) unless given; non-copper colors
+                        (steel, black, indicator lights) neither feed the palette nor get recolored
     --hue-shift DEG, --sat-shift F, --val-shift F   shift the palette first (F in -1..1)
     --preserve F        0..1, blend the result back toward the source
     --stretch           contrast stretch the source lightness (nearest, ramp)
@@ -120,7 +125,8 @@ from PIL import Image
 
 from texturetools.core.palette import *  # noqa: F401,F403 (the old module's names, for importers)
 from texturetools.core.select import apply_cuts
-from texturetools.core.palette import DROP_CLASSES, get_colors_by_brightness, load_palette_colors
+from texturetools.core.palette import (COPPER_PALETTE, COPPER_SOURCE_KEEP, DROP_CLASSES, get_colors_by_brightness,
+									   load_palette_colors)
 from texturetools.core.swap import *  # noqa: F401,F403
 from texturetools.core.swap import (ALPHA_SOURCES, DITHERS, INTERPOLATE, MODES, SPACES, IMAGE_EXTENSIONS, SwapOptions,
 									 _save, is_colors_spec, load_palette_source, load_rgba_u8, prepare_palette,
@@ -177,6 +183,12 @@ def add_mode_args(parser):
 	parser.add_argument("--keep-source", type=parse_color_list, default=[], metavar="C,C",
 						help="Source colors left untouched (#rrggbb, comma separated)")
 	parser.add_argument("--keep-tol", type=int, default=0, metavar="N", help="Tolerance for --keep-source")
+	parser.add_argument("--palette-only", default="", metavar="SPEC",
+						help="Sample only the palette pixels SPEC selects (h=..,s>=..; ';' = or)")
+	parser.add_argument("--keep-source-where", default="", metavar="SPEC",
+						help="Source pixels SPEC selects are left untouched")
+	parser.add_argument("--copper", action="store_true",
+						help="Copper swap: non-copper colors neither feed the palette nor get recolored")
 	parser.add_argument("--hue-shift", type=float, default=0.0, metavar="DEG", help="Shift palette hue")
 	parser.add_argument("--sat-shift", type=float, default=0.0, metavar="F", help="Shift palette saturation (-1..1)")
 	parser.add_argument("--val-shift", type=float, default=0.0, metavar="F", help="Shift palette value (-1..1)")
@@ -207,6 +219,8 @@ def options_from_args(args):
 		palette_alpha=d.palette_alpha if args.palette_alpha is None else args.palette_alpha,
 		palette_exclude=list(args.palette_exclude),
 		palette_exclude_tol=args.palette_tol, source_keep=list(args.keep_source), source_keep_tol=args.keep_tol,
+		palette_select=args.palette_only or (COPPER_PALETTE if args.copper else ""),
+		source_keep_select=args.keep_source_where or (COPPER_SOURCE_KEEP if args.copper else ""),
 		hue_shift=args.hue_shift, sat_shift=args.sat_shift, val_shift=args.val_shift, preserve=args.preserve,
 		stretch=args.stretch, alpha=d.alpha if args.alpha is None else args.alpha, dither=args.dither).validate()
 

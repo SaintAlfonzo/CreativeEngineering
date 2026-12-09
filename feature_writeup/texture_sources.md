@@ -55,6 +55,17 @@ were preview and contact sheets only.
   copies are covered by the ledger's match; the rest were backfilled (240 rows, notes "backfill 2026-12-01", source by
   pixel test plus a name or shared-pixel rule, tool not recorded); the 93 whose source was not found are listed for the
   owner in [source_unknown.csv](texture_sources/source_unknown.csv), kept as they are. `--backlog` lists any left.
+- Copper rule (owner, 2026-12-09): a copper oxidation palette swap leaves non-copper colors out on both sides, via
+  `palette_swap.py --copper`. Source pixels that are not copper (grays, black, indicator lights, pale swatches) stay as
+  they are; palette pixels that are not copper (steel grays, black, a valve handle, marker pixels) are not sampled. The
+  two selections are `COPPER_SOURCE_KEEP` and `COPPER_PALETTE` in `texturetools/core/palette.py`. `texture_rows` FAILs
+  a `sources.csv` row under `creativeoxidation/` or a stage folder (`exposed/`, `weathered/`, `oxidized/`) whose tool
+  runs `palette_swap` without `--copper`. Applied backwards: the five Creative Oxidation swap rows (15 textures) were
+  rebuilt on 2026-12-09 (TODO `mod-integration #141`).
+- Shape rule for art fitted to another layout: the output has exactly the target layout's shape (alpha). Build on
+  the palette-swapped target sheet and paste the other art only where it has the same part, cut with
+  `combine_tex.py --rect` and moved with `--offset`; never use the other art as the base, since `combine_tex.py`
+  pastes and never erases.
 
 ## 2. Statuses and what to do
 

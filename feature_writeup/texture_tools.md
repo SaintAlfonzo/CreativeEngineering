@@ -89,11 +89,16 @@ the defaults of R5 to R8 changed on 2026-11-22.
   `340..20`), `;` between clauses means or. Palette `none` saves the selection only (extracting an icon). Defaults
   `--palette-alpha 255 --alpha source --interp smaller`; `--legacy` sets `--palette-alpha 1 --alpha palette --interp
   off` for those not given (the old output). `--interpolate` turns `off` or an unset `--interp` into `always`.
+  Copper (2026-12-09, `texture-tooling #7`): `--palette-only SPEC` samples only the palette pixels SPEC selects,
+  `--keep-source-where SPEC` leaves the source pixels it selects untouched, and `--copper` sets both to the copper
+  presets (`COPPER_PALETTE`, `COPPER_SOURCE_KEEP` in `core/palette.py`; rule in texture_sources.md section 1).
 - `combine_tex`: `--batch --pattern --mode {alpha,add,multiply,paint} --center --lcm --mask --strength --inset --clip`;
   new: more modes, bulk flags, inline `--stack` JSON. `add` and `multiply` respect the overlay's alpha;
   `--legacy-blend` (every form; the old parser stays byte-identical, the flag is taken out before it parses) gives
   the old blend that ignores it. Mask modes `keep` and `cut` (2026-12-05): the base stays only where the overlay has
-  any alpha, or is cleared there; the overlay's colors are not drawn.
+  any alpha, or is cleared there; the overlay's colors are not drawn. `--rect X0,Y0,X1,Y1` (repeatable, single
+  file) keeps only the overlay pixels in those boxes; with `--offset=DX,DY` (2026-12-09) the boxes are in the
+  overlay's own coordinates and the cut piece is then moved (before, the extended parser ignored `--rect`).
 - `paint_tex`: `--mode {inplace,projected} --fit --offset-x/-y --scale --tile --flip-h/-v --rotate --inset --strength
   --outline --mask --mask-invert --only --only-tol --keep --keep-tol --material-alpha --clip` and bulk
   `--bulk --in-dir --out-dir --reverse --pattern --overwrite --include --exclude --recursive --dry-run`.
