@@ -175,6 +175,9 @@ class SwapOptions:
 	palette_exclude, palette_exclude_tol  colors (hex strings or tuples) left out of the palette, with every color
 	               within tol per channel
 	source_keep, source_keep_tol   source colors left untouched (outlines, eyes) and not ranked
+	palette_select  selection SPEC (core/select.py): only the palette pixels it selects are sampled ("" = all)
+	source_keep_select  selection SPEC: the source pixels it selects are left untouched and not ranked ("" = none)
+	               --copper sets both to the copper presets (COPPER_PALETTE, COPPER_SOURCE_KEEP, 2026-12-09)
 	hue_shift, sat_shift, val_shift    applied to the palette before mapping (degrees, -1..1, -1..1)
 	preserve       0..1, blend the result back toward the source per pixel
 	stretch        contrast stretch: nearest and ramp fit the source lightness range onto the palette's (rank,
@@ -196,6 +199,8 @@ class SwapOptions:
 	palette_exclude_tol: int = 0
 	source_keep: list = field(default_factory=list)
 	source_keep_tol: int = 0
+	palette_select: str = ""
+	source_keep_select: str = ""
 	hue_shift: float = 0.0
 	sat_shift: float = 0.0
 	val_shift: float = 0.0
@@ -236,7 +241,8 @@ class SwapOptions:
 		--even/--interpolate with palette alpha 1, alpha palette, interpolate off or always)."""
 		d = SwapOptions.legacy()
 		return all(getattr(self, k) == getattr(d, k) for k in (
-			"interp_amount", "interp_space", "palette_alpha", "palette_exclude", "source_keep", "hue_shift",
+			"interp_amount", "interp_space", "palette_alpha", "palette_exclude", "source_keep", "palette_select",
+			"source_keep_select", "hue_shift",
 			"sat_shift", "val_shift", "preserve", "stretch", "alpha", "dither")) \
 			and self.mode in ("rank", "even") and self.interpolate in ("off", "always")
 
@@ -267,6 +273,10 @@ class SwapOptions:
 			out += ["--palette-exclude", ",".join(_hex(c) for c in self.palette_exclude)]
 		if self.source_keep:
 			out += ["--keep-source", ",".join(_hex(c) for c in self.source_keep)]
+		if self.palette_select:
+			out += ["--palette-only", self.palette_select]
+		if self.source_keep_select:
+			out += ["--keep-source-where", self.source_keep_select]
 		if self.stretch:
 			out.append("--stretch")
 		return out
@@ -623,6 +633,9 @@ def prepare_palette(pal_arr, opts=None):
 	"""Palette colors (ordered as palette_swap expects) and pixel counts from a palette RGBA array, with the
 	options' alpha threshold, exclusions, drops and HSV shift."""
 	o = opts or SwapOptions()
+	if o.palette_select:
+		from texturetools.core.select import keep_only
+		pal_arr = keep_only(pal_arr, o.palette_select)
 	return extract_palette(pal_arr, o.invert, o.drops, o.drop_darkest, o.drop_lightest, o.palette_alpha,
 						   o.palette_exclude, o.palette_exclude_tol, (o.hue_shift, o.sat_shift, o.val_shift))
 
@@ -639,6 +652,9 @@ def swap_colors(src_arr, palette_colors, opts=None, palette_counts=None):
 	if o.source_keep:
 		from texturetools.core.palette import color_match_mask
 		keep = color_match_mask(src_arr, o.source_keep, o.source_keep_tol) & (src_arr[:, :, 3] > 0)
+	if o.source_keep_select:
+		from texturetools.core.select import select_mask
+		keep |= select_mask(src_arr, o.source_keep_select)
 	work = src_arr.copy()
 	work[keep, 3] = 0   # kept colors are neither ranked nor changed
 	src_colors = get_colors_by_brightness(work)

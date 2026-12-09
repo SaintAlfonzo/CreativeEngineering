@@ -258,7 +258,21 @@ def check_commits(base):
 		print('FAIL %s: added or changed since %s with no row in %s' % (p, base, os.path.relpath(SOURCES, ROOT)))
 	print('texture rows: %d texture(s) added or changed since %s, %d without a row: %s'
 		  % (len(changed), base, len(missing), 'FAIL' if missing else 'OK'))
-	return 1 if missing else 0
+	bad = copper_rule(src)
+	return 1 if missing or bad else 0
+
+
+COPPER_ROW = re.compile(r'/creativeoxidation/|/textures/[^,]*/(exposed|weathered|oxidized)/')
+
+
+def copper_rule(src):
+	"""Owner rule 2026-12-09: a copper oxidation texture made with palette_swap passes --copper (non-copper colors
+	neither feed the palette nor get recolored). Rows: sources.csv path under creativeoxidation or a stage folder."""
+	bad = [r[0] for r in src if COPPER_ROW.search(r[0]) and 'palette_swap' in r[3] and '--copper' not in r[3]]
+	for p in bad:
+		print('FAIL %s: copper oxidation palette_swap without --copper (texture_sources.md, copper rule)' % p)
+	print('copper rule: %d copper oxidation swap row(s) without --copper: %s' % (len(bad), 'FAIL' if bad else 'OK'))
+	return bad
 
 
 def auto(cls, match, ev):

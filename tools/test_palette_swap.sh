@@ -157,6 +157,37 @@ r = subprocess.run([sys.executable, os.path.abspath(script), src_p, '--bulk', '-
 check('5b CLI bulk run with --even --interpolate', r.returncode == 0 and os.path.exists(os.path.join(bulk, 'out', 'pepper.png')),
 	  r.stdout[-300:] + r.stderr[-300:])
 
+# 6. --copper: non-copper source pixels untouched, non-copper palette colors never sampled
+cu_src = image([(230, 140, 100, 255), (180, 90, 70, 255), (120, 50, 40, 255), (200, 0, 0, 255), (60, 60, 60, 255)])
+cu_pal = image([(80, 170, 140, 255), (60, 140, 110, 255), (40, 100, 80, 255), (128, 128, 128, 255), (0, 0, 0, 255),
+				(150, 200, 230, 255)])
+cs_p, cp_p, co_p = (os.path.join(T, n) for n in ('cu_src.png', 'cu_pal.png', 'cu_out.png'))
+Image.fromarray(cu_src, 'RGBA').save(cs_p)
+Image.fromarray(cu_pal, 'RGBA').save(cp_p)
+r = subprocess.run([sys.executable, script, cs_p, cp_p, co_p, '--copper'], capture_output=True, text=True)
+out = np.array(Image.open(co_p).convert('RGBA')).reshape(-1, 4)[:5].tolist() if not r.returncode else []
+teal = [tuple(c) for c in cu_pal.reshape(-1, 4)[:3].tolist()]
+check('6a --copper: red light and gray source pixels untouched', out[3:5] == [[200, 0, 0, 255], [60, 60, 60, 255]],
+	  r.stderr[-300:] + str(out))
+check('6b --copper: copper pixels take only copper palette colors (no gray, black, light blue)',
+	  len(out) == 5 and all(tuple(c) in teal for c in out[:3]), str(out))
+
+# 7. combine_tex --rect with --offset: the box is cut in overlay coordinates, then moved
+base = np.zeros((8, 8, 4), np.uint8)
+over = np.zeros((8, 8, 4), np.uint8)
+over[4:6, 4:6] = (10, 20, 30, 255)
+over[0, 0] = (99, 99, 99, 255)   # outside the box: never pasted
+b_p, o_p, r_p = (os.path.join(T, n) for n in ('cb.png', 'co.png', 'cr.png'))
+Image.fromarray(base, 'RGBA').save(b_p)
+Image.fromarray(over, 'RGBA').save(o_p)
+r = subprocess.run([sys.executable, os.path.join('textureswapper', 'combine_tex.py'), b_p, o_p, r_p,
+					'--rect', '4,4,5,5', '--offset=-3,-2'], capture_output=True, text=True)
+res = np.array(Image.open(r_p).convert('RGBA')) if not r.returncode else np.zeros((8, 8, 4), np.uint8)
+want = np.zeros((8, 8), bool)
+want[2:4, 1:3] = True
+check('7a combine_tex --rect then --offset moves only the box', np.array_equal(res[..., 3] > 0, want),
+	  r.stderr[-300:])
+
 print('palette_swap: %d failed' % len(fails))
 sys.exit(1 if fails else 0)
 EOF
