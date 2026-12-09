@@ -28,6 +28,11 @@ File format (on top of the qrun batch format in qrun.py's docstring; qrun ignore
                               `port_chain cooking +"alexsmobs-*.jar"`): the driver builds the step's server from it
                               instead of plain prep_srv.sh; part of the step key. A row overrides it with @modset SPEC
                               (`@modset none` = the full pack)
+    @@family PATH             the test family of the section's rows (tree: tools/scratch_query/families.csv, qfamily.py;
+                              plan_test_families.md): side, then how the rows test, then domain, e.g.
+                              server/player/food. Required on every row that is not superseded (lint `family`);
+                              `qfamily.py fill BATCH --apply` writes the suggested one
+    @@feature NAME ...        what the rows test: writeup doc names without .md (raspberry_pie); optional, lint warns
     @@reviewed YYYY-MM-DD     the rows were last matched to their sources that day (default: @@date); qrowlint.py
                               flags a row whose sources changed later (stale)
     @@archived YYYY-MM-DD     every row PASSed on the jars still installed (qrun.py archive): the section is shown in
@@ -66,6 +71,7 @@ File format (on top of the qrun batch format in qrun.py's docstring; qrun ignore
     ## ID | title             a row (ID exactly as the queue shows it)
     @group / @commands / @pass / @fails TEXT     the table cells (columns 2 to 5; @c6, @c7 for wider tables)
     @jars / @sources / @code / @owns / @tier / @phase  override the section defaults
+    @family PATH / @feature NAME ...   override the section's @@family / @@feature for this row
     @owner true               design-feel row the owner judges in a playtest (never automated)
     @client true              needs a client (default: true for CQ- ids)
     @reviewed YYYY-MM-DD      as @@reviewed, for this row
@@ -107,8 +113,10 @@ STD_SEP = '|---|---|---|---|---|'
 CELL_KEYS = ['id', 'group', 'commands', 'pass', 'fails']
 ROW_RE = re.compile(r'^\|\s*((?:SQ|CQ)-[A-Za-z][A-Za-z0-9]*)-\S')
 CODE_RE = re.compile(r'\b(?:SQ|CQ)-([A-Za-z][A-Za-z0-9]*)(?=-[A-Za-z0-9])')
-SECTION_META = ('title', 'date', 'reviewed', 'jars', 'sources', 'code', 'owns', 'tier', 'phase', 'archived', 'modset')
-ROW_META = ('group', 'commands', 'pass', 'fails', 'jars', 'sources', 'tier', 'phase', 'owner', 'client', 'reviewed', 'from', 'draft', 'superseded', 'absent', 'boot', 'modset', 'code', 'owns', 'odds', 'needs', 'target')
+SECTION_META = ('title', 'date', 'reviewed', 'jars', 'sources', 'code', 'owns', 'tier', 'phase', 'archived', 'modset',
+				'family', 'feature')
+ROW_META = ('group', 'commands', 'pass', 'fails', 'jars', 'sources', 'tier', 'phase', 'owner', 'client', 'reviewed', 'from', 'draft', 'superseded', 'absent', 'boot', 'modset', 'code', 'owns', 'odds', 'needs', 'target',
+			'family', 'feature')
 TIERS = ('T1', 'T2', 'T3')
 # run order (scratch-test skill step 6); longwait is never written, qplan.py derives it from long + a Testing TODO row
 PHASES = ('priority', 'server', 'longwait', 'worldgen', 'client', 'long')
@@ -256,7 +264,7 @@ def runnable(row):
 def effective(sec, row):
 	"""Row metadata with the section defaults filled in."""
 	m = dict(row['meta'])
-	for k in ('jars', 'sources', 'code', 'owns', 'tier', 'date'):
+	for k in ('jars', 'sources', 'code', 'owns', 'tier', 'date', 'family', 'feature'):
 		if not m.get(k) and sec['meta'].get(k):
 			m[k] = sec['meta'][k]
 	m.setdefault('tier', 'T2')

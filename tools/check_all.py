@@ -99,6 +99,9 @@ LINTS = {
 	'test_prefix_lint': (['python3', 'tools/test_prefix_lint.py', '--quiet'],
 						 ['feature_writeup/', 'tools/test_prefix_lint.py'], 1, False),
 	'plan_lint': (['python3', 'tools/plan_lint.py'], ['feature_writeup/', 'tools/plan_lint.py'], 2, False),
+	# every live scratch row carries a test family in the tree (plan_test_families.md TF-7)
+	'family_tags': (['python3', 'tools/scratch_query/qfamily.py', 'check'], ['tools/scratch_query/batches/',
+					'tools/scratch_query/qfamily.py', 'tools/scratch_query/families.csv'], 2, False),
 	'test_lines': (['python3', 'tools/test_line_fix.py', '--lint'], ['feature_writeup/', 'tools/test_line_fix.py',
 															 'tools/test_prefix_lint.py'], 1, False),
 	'cleanup': (['python3', 'tools/cleanup_check.py'], ['feature_writeup/', 'tools/cleanup_check.py',

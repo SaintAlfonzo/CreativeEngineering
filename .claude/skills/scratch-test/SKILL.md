@@ -125,6 +125,12 @@ Batch rows are written only for a run the owner asks for (part B), into
    runner writes them. `@owner true` for design-feel rows only the owner judges.
    - ID: the writeup test id it runs (`PREFIX-NN`), or `SQ-<CODE>-NN` server / `CQ-<CODE>-NN` client for a run-only
      row (`<CODE>` from test_prefix_index.md).
+   - Family and feature (required; plan_test_families.md): `@@family PATH` on the section (or `@family` on a row
+     that differs), from the tree in `tools/scratch_query/families.csv`: side, then how the row tests (`server/data`,
+     `load`, `blocks`, `player`, `entities`, `jarsets`, `worldgen`, `nether`, `end`, `perf`, `setup`; `client/jei`,
+     `tooltips`, `world`, `screens`, `input`, `load`), then the domain. `@@feature NAME ...`: the writeup doc names the
+     rows test (`raspberry_pie`). `qfamily.py fill BATCH --apply` writes the suggested tags; check them, then lint
+     (E `family` for a missing or unknown family).
    - Group: a world group (A superflat, B normal world, B-nether, ...; see the latest bulk run doc) or `client`.
      Worldgen-registry changes need a fresh world: say so.
    - Commands: exact console commands, probe commands, config edits (`qrun.py toml ...`). A new probe script goes in
@@ -259,6 +265,10 @@ everything below is the default unless the prompt says otherwise.
   `7. Run notes`, `8. Final verdicts`. Model: [scratch_run_2026-10-31.md](../../../feature_writeup/testing/scratch_run_2026-10-31.md).
 - **Targeted run** (one feature, phase or carve): a new section in today's run doc (or a new doc): owner request,
   batches, results dir, jars, boots, then the verdict table. Model: scratch_run_2026-11-01.md sections 6 and 7.
+- **What to run by family or feature** ("run the raspberry pie scratch tests"): `qfamily.py select --feature
+  raspberry_pie [--family PATH] [--open] --out IDS` lists the rows across every batch (newest copy; one qrun line per
+  file), and `qrerun.py IDS` turns the list into a drive plan. A family path or glob (`server/player`, `*/*/food`)
+  groups rows that run alike. A plan doc may name a family or feature instead of listing row ids.
 - **What to run**: the scope the owner names: TODO rows (`python3 tools/todo.py find ...`; open tiers in `tests`,
   test needs in `log`), their writeup test lists, and [user_checks.md](../../../feature_writeup/testing/user_checks.md)
   lines for client rows. Write the batch (part A), `qrun.py lint BATCH` (codes in `qlint.py`; fix every E, read the W)

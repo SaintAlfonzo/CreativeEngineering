@@ -1,0 +1,42 @@
+kind,name,children,description
+side,server,,Rows run on a scratch server (SQ- ids)
+side,client,,"Rows that need a client (CQ- ids, @client true)"
+branch,server/data,domains,"Reads only: recipes, tags, registry, loot tables, item and food data; no world setup"
+branch,server/load,domains,Boot and script log lines only
+branch,server/blocks,domains,"Placed blocks on the superflat: block states, tick warp, random ticks, probe reads"
+branch,server/player,domains,"perfBot actions: use, eat, break, attack, hold; inventory and hunger reads"
+branch,server/entities,domains,"Summoned mobs and items in the world: drops, kills, AI, item entities"
+branch,server/jarsets,domains,"Mod sets, restarts, multi-boot steps, old saves, config carry-over"
+branch,server/worldgen,structures features weather biomes,"Fresh normal worlds: locate, pregen, census, layer dumps"
+branch,server/nether,methods,Rows that run in the Nether
+branch,server/end,methods,Rows that run in the End
+branch,server/perf,,"Tick, load and memory cost; run alone"
+branch,server/setup,,"Helper rows (gamerules, forceloads, bots), not tests"
+branch,client/jei,domains,"JEI pages, search, recipe screens"
+branch,client/tooltips,domains,"Tooltips, WTHIT lines, names"
+branch,client/world,domains,"Placed blocks, held items, models, renders, ponders"
+branch,client/screens,domains,"GUIs, menus, HUD, config screens, toasts"
+branch,client/input,domains,Keys and player movement
+branch,client/load,domains,"Client boot, world join, client jar sets"
+leaf,structures,,"worldgen: structures, villages, metas, census, earth fill"
+leaf,features,,"worldgen: placed features, plants, ores, terrain blocks"
+leaf,weather,,"worldgen: weather, snow, seasons in a fresh world"
+leaf,biomes,,"worldgen: biome layout, terrain shape, biome tuning"
+method,data,,see server/data
+method,load,,see server/load
+method,blocks,,see server/blocks
+method,player,,see server/player
+method,entities,,see server/entities
+method,jarsets,,see server/jarsets
+method,worldgen,,fresh worlds in that dimension
+domain,food,,"Cooking, eating, jars, cans, drinks, food processing, Delight members"
+domain,farming,,"Growing, plant and animal husbandry in the world, nests, composting, homesteading"
+domain,effects,,"Effects, potions, armor effects, Shocked"
+domain,gear,,"Tools, armor, shields, curios, carried containers"
+domain,mobs,,"Mobs, spawns, breeding, mob conversions"
+domain,gameplay,,"Movement, item physics, melting, temperature, portals, storage, corpses, trash slot, time"
+domain,tech,,"Engineering, power, oxidation, material and wood recipes, magic"
+domain,loot,,"Loot tables, trades, chest contents"
+domain,worldgen,,World features checked outside a fresh world
+domain,interface,,"JEI, tooltips, WTHIT, names, loading tips, toasts"
+domain,pack,,"Jar splits, namespaces, devtools, publish checks, third-party fixes"

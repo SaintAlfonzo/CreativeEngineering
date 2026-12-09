@@ -1,12 +1,16 @@
 #!/usr/bin/env python3
 """Runs a scratch-queue batch file against a scratch server or a throwaway client and records a result per row.
 
-    qrun.py run OUT BATCH RES [--rows ID,ID,...] [--from ID] [--section K,..] [--tier T1,..] [watch options]
+    qrun.py run OUT BATCH RES [--rows ID,ID,...] [--from ID] [--section K,..] [--tier T1,..] [--family PATH]
+                              [--feature NAME] [watch options]           --family: a test family path or glob
+                                                                (qfamily.py; server/player matches server/player/food),
+                                                                --feature: rows carrying that feature tag
                                                                 server: OUT = scratch_server.sh dir; BATCH may be a
                                                                 queue row file (feature_writeup/testing/rows/*.qb,
                                                                 qrows.py): --section / --tier select from it, rows
                                                                 without steps (@draft) are listed and not run
-    qrun.py client GAME BATCH RES [--rows ...] [--from ID] [watch options] [--xdotool]   client: GAME = eval_client.py
+    qrun.py client GAME BATCH RES [--rows ...] [--from ID] [--family PATH] [--feature NAME] [watch options] [--xdotool]
+                                                                client: GAME = eval_client.py
                                                                 or run_captures.py serve game dir
     qrun.py list BATCH                                          row ids, titles and kinds
     qrun.py lint BATCH [BATCH ...] [--rows|--from|--vars F|--res RES|--client|--quiet]   offline batch checks (qlint.py)
@@ -128,6 +132,7 @@ def parse(path, errors=None):
     batch line of each step, parallel to steps; repeat copies keep the line of their source). errors: a list to
     collect format errors into instead of exiting (lint and dry)."""
 	rows, pace, cur, rep, section, sec_modset, sec_prep = [], 2.0, None, None, None, "", False
+	sec_tags = {}   # @@family / @@feature: defaults for the rows after them (a file without sections: the whole file)
 
 	def bad(n, msg):
 		if errors is None:
@@ -144,7 +149,9 @@ def parse(path, errors=None):
 				# queue row file (feature_writeup/testing/rows/*.qb, qrows.py): section start and section text
 				word, _, rest = s[2:].partition(" ")
 				if word == "section":
-					section, cur, sec_modset, sec_prep = rest.strip(), None, "", False
+					section, cur, sec_modset, sec_prep, sec_tags = rest.strip(), None, "", False, {}
+				elif word in ("family", "feature"):
+					sec_tags[word] = rest.strip()
 				elif word == "prep":
 					sec_prep = True
 				elif word == "modset":
@@ -157,7 +164,7 @@ def parse(path, errors=None):
 				continue
 			if s.startswith("## "):
 				rid, _, title = s[3:].partition("|")
-				cur = {"id": rid.strip(), "title": title.strip(), "line": n, "steps": [], "lines": [], "meta": {},
+				cur = {"id": rid.strip(), "title": title.strip(), "line": n, "steps": [], "lines": [], "meta": dict(sec_tags),
 					   "section": section, "section_modset": sec_modset, "section_prep": sec_prep}
 				rows.append(cur)
 				continue
@@ -1074,6 +1081,11 @@ def run_batch(a, mode, t=None):
 	target, batch, res = a[1], a[2], a[3]
 	opt = lambda k, d=None: a[a.index(k) + 1] if k in a else d  # noqa: E731
 	only = set(opt("--rows").split(",")) if "--rows" in a else None
+	if "--family" in a or "--feature" in a:
+		# test families (qfamily.py): the rows whose @family matches the path or glob and that carry the feature
+		import qfamily
+		hit = {r["id"] for r in parse(batch, errors=[]) if qfamily.row_matches(r["meta"], opt("--family"), opt("--feature"))}
+		only = hit if only is None else only & hit
 	start = opt("--from")
 	setup_only = set(opt("--setup", "").split(",")) - {""}
 	sections = set(opt("--section").split(",")) if "--section" in a else None

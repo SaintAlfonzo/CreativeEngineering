@@ -423,6 +423,8 @@ def load(batch, opts):
 def lint(batch, opts):
 	rows, sel, vars0, logs, perr = load(batch, opts)
 	out = lint_rows(sel, rows, opts.get("client"), vars0, logs, perr)
+	import qfamily
+	out += qfamily.lint_rows(sel)
 	import qprecheck
 	out += qprecheck.lint(sel, rows, batch, opts.get("client"), out)
 	with open(batch, errors="replace") as fh:
