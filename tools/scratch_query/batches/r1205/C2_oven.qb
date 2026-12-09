@@ -34,8 +34,12 @@ waitlog verb=tickwarp end=done 60
 expect 6914, -59, 6404 has the following block data: .*creativedelight:pumpkin_muffin
 > cdevtest inv 6914 -59 6404
 reject verb=inv slot=9 item=creativedelight:pumpkin_muffin
+# one paper plates one muffin per use (oven.md OV-07: one per muffin, 4 a bake): four uses serve the four
 > cdevtest use 6914 -59 6404 held=minecraft:paper*8 face=north
-expect verb=use main=creativedelight:pumpkin_muffin\*4|verb=use main=minecraft:paper\*4
+> cdevtest use 6914 -59 6404 held=minecraft:paper*8 face=north
+> cdevtest use 6914 -59 6404 held=minecraft:paper*8 face=north
+> cdevtest use 6914 -59 6404 held=minecraft:paper*8 face=north
+count verb=use main=minecraft:paper\*7 >= 4
 > cdevtest inv 6914 -59 6404
 look OV-07: the data line after the bake holds the 4 muffins in the waiting slot (not slot 9); the use reply shows 4 muffins served (in hand or popped out) and 4 paper used
 > cdevtest rdetail creativedelight:baking/mangosteen_cake

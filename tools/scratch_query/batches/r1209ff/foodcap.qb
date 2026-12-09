@@ -1,0 +1,41 @@
+# SPDX-License-Identifier: GPL-3.0-only
+# Scratch run r1209ff (2026-12-09): run-only client row confirming the client crash cause seen twice in the run
+# (scratch_run_2026-12-09b.md section 7): after a player death and respawn, the client player lacks the Spice of Life
+# food capability and a food tooltip throws FoodListNotFoundException. Run last on a client: a confirmed fault crashes it.
+
+@@section 1
+@@title r1209ff food capability after respawn
+@@family client/tooltips/food
+@@feature raspberry_pie
+@@phase client
+@@date 2026-12-09
+@@reviewed 2026-12-09
+@@jars solraspberrypie creativedevtools
+@@sources feature_writeup/raspberry_pie.md
+@@code development/solRaspberryPie/src/main/java/com/SaintAlfonzo/solraspberrypie
+
+## CQ-RPI-121 | food tooltip after a death and respawn (client crash in r1209ff)
+@group client
+@commands hover bread (control), `/kill @s` with doImmediateRespawn, hover bread again
+@pass both reads show the bread tooltip; no FoodListNotFoundException in the client log
+@fails solraspberrypie FoodList mixin / Spice of Life `TooltipHandler.onItemTooltip`: the food capability is missing on the respawned client player
+do {"tooltip_text": "minecraft:bread", "expect": " 0: .*Bread$"}
+> gamerule doImmediateRespawn true
+> gamemode survival
+> kill @s
+do {"wait": 60}
+> gamemode creative
+do {"tooltip_text": "minecraft:bread", "expect": " 0: .*Bread$"}
+reject FoodListNotFoundException
+> gamerule doImmediateRespawn false
+
+## CQ-RPI-122 | food tooltip while the player is dead (death screen up, no respawn)
+@group client
+@commands hover bread (control), `/kill @s` in survival without immediate respawn, hover bread on the dead player
+@pass r1209ff probe: the read on the dead player shows the full bread tooltip (2026-12-09: it did, no exception; the crash cause is not a plain dead player)
+@fails a pass here (no exception) means the r1209ff crash cause is something else
+do {"tooltip_text": "minecraft:bread", "expect": " 0: .*Bread$"}
+> gamemode survival
+> kill @s
+do {"wait": 40}
+do {"tooltip_text": "minecraft:bread", "expect": " 0: .*Bread$"}

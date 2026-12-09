@@ -211,6 +211,11 @@ reject (\[cdevtest\] .*(done=0|error=)|Unknown (item|block|block type|entity)|In
 @fails Creative Delight hearth member `PricklyEffect.isPassive` / `isPet` (needs a Creative Delight jar of 2026-11-23 or later); a tamed wolf is healed to 20 on load, so it is summoned at 20
 @jars creativedelight
 @from tools/scratch_query/batches/r1203/w1_gameplay.qb SQ-RPI-102 passed
+# r1209ff: group A runs spawn-animals=false and peaceful, which discard the cow, the wolf and the husk; the row turns
+# animals on and the difficulty up for itself, and back after
+edit sed -i 's/^spawn-animals=.*/spawn-animals=true/' server.properties
+restart
+> difficulty normal
 > gamerule doMobSpawning false
 > gamerule doDaylightCycle false
 > gamerule naturalRegeneration false
@@ -244,6 +249,9 @@ reject PR09B husk_unhurt
 > kill @e[type=!minecraft:player,x=24100,y=-60,z=24010,distance=..14]
 > pbot remove pr09
 reject (\[cdevtest\] .*(done=0|error=)|Unknown (item|block|block type|entity)|Incorrect argument for command|Unknown or incomplete command|That position is not loaded|No player was found)
+> difficulty peaceful
+edit sed -i 's/^spawn-animals=.*/spawn-animals=false/' server.properties
+restart
 
 ## SQ-RPI-110 | Lava Walker: stands on lava, crouching drops into it (food-tuning #54)
 @group A

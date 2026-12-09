@@ -165,7 +165,7 @@ reject (\[cdevtest\] .*(done=0|error=)|Unknown or incomplete command|Incorrect a
 @feature food_dictionary
 @group A
 @commands a fresh bot eats 7 different foods; `/cdevtest player`
-@pass FDI-05: the bot carries the Raspberry Pie diet effect after 7 foods (flat Speed at 7 in the default ladder, raspberry_pie.md 9.3), none before the first food
+@pass FDI-05: the bot carries a Raspberry Pie diet effect after 7 foods (the pack ladder has a slot rung at 3 and unlocks Speed at 6 only as a slot choice, defaultconfigs/solraspberrypie/ladder.json, raspberry_pie.md 4), none before the first food
 @fails the Apple Pie / Raspberry Pie diet benefits config (solapplepie-server.toml) or the Carrot Edition mixins in solRaspberryPie
 @sources feature_writeup/food_dictionary.md
 @code defaultconfigs
@@ -214,6 +214,6 @@ waitlog verb=pbot\.useitem bot=fd5 end=finish item=minecraft:cooked_chicken 30
 waitlog verb=pbot\.useitem bot=fd5 end=finish item=minecraft:melon_slice 30
 sleep 2
 > cdevtest player fd5
-expect verb=player name=fd5 .*effects=\S*minecraft:speed
+expect verb=player name=fd5 .*effects=[a-z_]+:
 > pbot remove fd5
 reject (\[cdevtest\] .*(done=0|error=)|Unknown or incomplete command|Incorrect argument for command)

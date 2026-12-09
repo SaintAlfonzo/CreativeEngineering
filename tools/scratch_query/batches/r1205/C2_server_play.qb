@@ -29,11 +29,14 @@ sleep 5
 > pbot inv rag1 set 0 brewinandchewin:bloody_mary 1
 > pbot inv rag1 select 0
 > pbot eat rag1 main
-waitlog verb=pbot\.eat .*end=(finish|released) 20
+waitlog verb=pbot\.(eat|useitem) .*end=(finish|released) 20
 > cdevtest player rag1
 expect name=rag1 .*effects=\S*brewinandchewin:raging
 > attribute rag1 minecraft:generic.attack_speed get
-capture AS0 Value of attribute .* for rag1 is (\S+)
+capture AS0 Value of attribute .* for (?:entity )?rag1 is (\S+)
+# the test server is peaceful (discards zombies) and day (zombies burn): normal and night for this row, restored after
+> difficulty normal
+> time set night
 > summon minecraft:zombie 6004.5 -60 6407.5 {NoAI:1b,PersistenceRequired:1b,Health:1000f,Attributes:[{Name:"minecraft:generic.max_health",Base:1000d}],Tags:["c2rag"]}
 > pbot inv rag1 set 0 minecraft:iron_sword 1
 sleep 2
@@ -49,9 +52,11 @@ sleep 1
 > cdevtest player rag1
 sleep 40
 > attribute rag1 minecraft:generic.attack_speed get
-reject Value of attribute .* for rag1 is \{AS0\}\s*$
+reject Value of attribute .* for (?:entity )?rag1 is \{AS0\}\s*$
 look the three attack speed reads: base {AS0}, higher after the four hits, back down 40 s later (Raging stacks decayed)
 > kill @e[tag=c2rag]
+> difficulty peaceful
+> time set day
 > pbot remove rag1
 > forceload remove 6000 6400 6031 6431
 
@@ -83,7 +88,7 @@ sleep 5
 > pbot inv aen set 37 minecraft:netherite_leggings 1
 sleep 4
 > cdevtest player aen
-reject name=aen .*effects=\S*minecraft:fire_resistance
+expect verb=player name=aen effects=-
 > pbot inv aen set 36 minecraft:netherite_boots 1
 sleep 4
 > cdevtest player aen
@@ -140,6 +145,9 @@ sleep 1
 > pbot spawn ecs 6140.5 -60 6404.5 minecraft:overworld survival
 > pbot spawn ech 6144.5 -60 6404.5 minecraft:overworld survival
 sleep 5
+# the test server is peaceful (discards zombies) and day (zombies burn): normal and night for this row, restored after
+> difficulty normal
+> time set night
 > summon minecraft:zombie 6132.5 -60 6406.5 {NoAI:1b,PersistenceRequired:1b,Tags:["c2ecp"]}
 > summon minecraft:zombie 6136.5 -60 6406.5 {NoAI:1b,PersistenceRequired:1b,Tags:["c2eca"]}
 > summon minecraft:zombie 6140.5 -60 6406.5 {NoAI:1b,PersistenceRequired:1b,Tags:["c2ecs"]}
@@ -169,6 +177,8 @@ count "minecraft:darkness", (?:(?!forge:id).)*Amplifier: 1b >= 4
 > kill @e[tag=c2eca]
 > kill @e[tag=c2ecs]
 > kill @e[tag=c2ech]
+> difficulty peaceful
+> time set day
 > pbot remove ecp
 > pbot remove eca
 > pbot remove ecs
@@ -188,6 +198,8 @@ sleep 1
 > pbot spawn mrk 6196.5 -60 6404.5 minecraft:overworld survival
 sleep 5
 > clear mrk
+# a fed bot regenerates the 6 damage within 3 s: hunger 6 stops regeneration
+> pbot hunger mrk 6 0
 > effect clear mrk
 > pbot vulnerable mrk on
 > effect give mrk creativeengineering:magic_resistance 120 0
@@ -217,6 +229,9 @@ shell python3 "$INST/tools/scratch_query/qrun.py" toml config/creativecommon-com
 @sources feature_writeup/baby_mobs.md
 @code development/creativeWorldgen/members/babymobs/src/main
 @from BM-09
+# r1209ff: group A runs spawn-animals=false, which discards squid and dolphins; the row turns animals on, and off after
+edit sed -i 's/^spawn-animals=.*/spawn-animals=true/' server.properties
+restart
 > gamerule doMobSpawning false
 > forceload add 6256 6400 6287 6431
 sleep 1
@@ -253,6 +268,8 @@ look BM-09: each kind has one baby (negative Age) beside the adult; `pbot inv ge
 > fill 6258 -61 6402 6270 -58 6410 minecraft:air
 > pbot remove bme
 > forceload remove 6256 6400 6287 6431
+edit sed -i 's/^spawn-animals=.*/spawn-animals=false/' server.properties
+restart
 
 ## SQ-CAL-11 | calendar file sections; a toml save pushes the [time] values again
 @family server/load/food
@@ -268,7 +285,7 @@ shell test "$(grep -cE '^\[(seasons|crop_seasons|time)\]|^\s*\[time\.(day|season
 shell ! grep -E "^\[(time|seasons|crop_seasons)\]" config/creativeengineering-common.toml config/creativecommon-common.toml 2>/dev/null
 shell grep -E "^\s*dayMinutes" config/creativecalendar-common.toml
 shell python3 "$INST/tools/scratch_query/qrun.py" toml config/creativecalendar-common.toml time.day dayMinutes 40.0
-waitlog \[time\] (Better Days from \[time\]|.*dayMinutes|.*daySpeed) 30
+waitlog \[time\] (preset|Better Days|sereneseasons|seasonhud|.*dayMinutes|.*daySpeed) 30
 shell python3 "$INST/tools/scratch_query/qrun.py" toml config/creativecalendar-common.toml time.day dayMinutes 45.0
-waitlog \[time\] (Better Days from \[time\]|.*dayMinutes|.*daySpeed) 30
+waitlog \[time\] (preset|Better Days|sereneseasons|seasonhud|.*dayMinutes|.*daySpeed) 30
 look the second shell found nothing; both edits logged new [time] push lines

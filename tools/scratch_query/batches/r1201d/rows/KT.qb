@@ -161,7 +161,7 @@ sleep 2
 > setblock 276 101 0 cookingforblockheads:fridge[facing=south,flipped=false]
 > setblock 277 101 0 cookingforblockheads:fridge[facing=south,flipped=false]
 bootreject double fridges are drawn apart
-do {"look": {"from": "273 103 6", "at": "273 101 0"}}
+do {"look": {"from": "273 103 4", "at": "273 101 0"}}
 do {"wait": "chunks"}
 do {"wait": 20}
 do {"target": true, "expect": "cookingforblockheads:fridge"}

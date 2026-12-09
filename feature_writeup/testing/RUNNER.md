@@ -1,12 +1,14 @@
 # Scratch runner claim
 
 One session runs scratch servers or clients at a time (skill `scratch-test`, part B1). Claim this file before
-Updated: 2026-12-08 23:24
+Updated: 2026-12-09 09:09
 State: idle
 Runner: none
 ETA: none
 Phase: none
 Run: none
+Previous: r1209ff finished 2026-12-09 09:05: never-run food and farming rows, server drive 41 steps + reruns (server PASS 118, FAIL 35, BATCH-FAULT 15), client pass 7 launches ended early on dead-player rows and a damaged capture world (client PASS 15, FAIL 42, BATCH-FAULT 64, LOOK 107 owner shots); [scratch_run_2026-12-09b.md](scratch_run_2026-12-09b.md) 8
+Previous: r1209oxd finished 2026-12-09 01:35: Creative Oxidation captures after the art rebuild, CQ-OXD-11 to -16, -20, -23, -44, 76 shots, 9 LOOK (owner), 0 black, 0 magenta (mod-integration #141); [scratch_run_2026-12-09.md](scratch_run_2026-12-09.md) 7
 Previous: r1208oxd fix reruns finished 2026-12-08 23:24: CQ-OXD-11,-14,-15,-16,-23 after the pipe-art fix, CQ-OXD-44 item frames after the item render fix (mod-integration #139, #140); [scratch_run_2026-12-08b.md](scratch_run_2026-12-08b.md) 7
 Previous: r1208oxd finished 2026-12-08 21:40: Creative Oxidation render captures CQ-OXD-10 to -43, 317 shots, 34 LOOK (owner), black aged pipes-sheet faces (mod-integration #139); [scratch_run_2026-12-08b.md](scratch_run_2026-12-08b.md) 8
 Previous: r1208fr stopped 2026-12-08 18:48 (owner wrap-up): 9/34 steps, 19 rows PASS 15, FAIL 2, BATCH-FAULT 2; resumable `qrun.py drive resume r1208fr`, tail batches r1208/ not run; [scratch_run_2026-12-08.md](scratch_run_2026-12-08.md) 8
@@ -28,7 +30,8 @@ Previous: r1129g finished 2026-11-29 03:55: wave 1 gate finish, 8 server rows PA
 Previous: r1126gp finished 2026-11-26 01:07: SQ-CMP-39, -40, SQ-IP-15, CQ-RPS-14, CQ-CMP-37, -41 PASS (scratch_run_2026-11-24.md 10)
 ```
 
-Last run: 2026-12-06 r1206cs DONE (main session, 17:12 to 22:06: Cold Sweat plan rows, 6 drives + client block; findings temperature #37 to #48, corpses #10, #11, biomes #23, blockrunner #33, mod-integration #127, #128); [scratch_run_2026-12-06c.md](scratch_run_2026-12-06c.md) 8.
+Last run: 2026-12-09 r1209ff DONE (main session, 02:04 to 09:10: plan_scratch_food_farming.md, never-run food and farming rows; server 169 rows + reruns, client 228 rows in 7 launches); [scratch_run_2026-12-09b.md](scratch_run_2026-12-09b.md) 8.
+Run before that: 2026-12-06 r1206cs DONE (main session, 17:12 to 22:06: Cold Sweat plan rows, 6 drives + client block; findings temperature #37 to #48, corpses #10, #11, biomes #23, blockrunner #33, mod-integration #127, #128); [scratch_run_2026-12-06c.md](scratch_run_2026-12-06c.md) 8.
 Run before that: 2026-12-06 r1206ps DONE (session creativeengineering2-68, 06:35 to 14:50, performance stress, plan_performance.md): worldgen and per-mod ramps; findings performance-and-server #33, #34, #35; [scratch_run_2026-12-06b.md](scratch_run_2026-12-06b.md) 8.
 Run before that: 2026-12-06 r1206 STOPPED (owner wrap-up 05:05): latest changes 2026-12-04 to -05, 54 rows PASS 39, FAIL 5, BATCH-FAULT 8, LOOK 1; worldgen rows, reruns and client rows deferred, resumable; [scratch_run_2026-12-06.md](scratch_run_2026-12-06.md) section 5.
 Run before that: 2026-12-04 r1204y (Yuushya phases A and B): phase B rows 6 checks PASS, shots for the owner, scratch_run_2026-12-03b.md section 7.

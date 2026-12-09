@@ -46,8 +46,15 @@ def read_ids(path):
 
 def index():
 	idx = {}
-	for p in qrows.all_files():
-		f = qrows.load(p)
+	# batch files after the rows files, in date order, so the newest copy wins (r1209ff: 330 of 334 never-run
+	# food and farming rows live only in tools/scratch_query/batches/)
+	import qfamily
+	files = list(qrows.all_files()) + [Path(f) for f in qfamily.batch_files()]
+	for p in files:
+		try:
+			f = qrows.load(p)
+		except (SystemExit, ValueError):  # old-format batches (row before the first @@section): not drivable
+			continue
 		for sec in f['sections']:
 			for kind, r in sec['items']:
 				if kind == 'row':
@@ -55,7 +62,10 @@ def index():
 					old = idx.get(r['id'])
 					# a draft run-log entry with the same id (SALT.qb "Run log" rows) never hides the real row
 					# (r1130pub: SQ-SV-01 was left out as a draft)
-					if old is None or (old[3].get('draft') and not hit[3].get('draft') and qrows.runnable(r)):
+					# a later file's copy wins (newest batch), unless it is a draft and the earlier one is not
+					new_ok = not hit[3].get('draft') and qrows.runnable(r)
+					old_ok = old is not None and not old[3].get('draft') and qrows.runnable(old[2])
+					if old is None or new_ok or not old_ok:
 						idx[r['id']] = hit
 	return idx
 

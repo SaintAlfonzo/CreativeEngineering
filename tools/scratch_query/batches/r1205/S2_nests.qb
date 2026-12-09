@@ -150,7 +150,7 @@ reject (\[cdevtest\] .*(done=0|error=)|Unknown (item|block|block type|entity)|In
 @family server/player/farming
 @group A
 @commands one duck nest into each of 30 empty composters (`/cdevtest use`), `/cdevtest ages` of the composter levels; then fire on netherrack beside two duck and two goose nests on a stone floor, `/cdevtest tickwarp 2400`
-@pass composter level mean 0.40 to 0.90 (65 % expected, about 19 of 30); no duck or goose nest left beside the fire (NE-09)
+@pass composter level mean 1.40 to 1.90 (composters start at level 1: an empty one always takes the first item; 65 % expected after, about 19 of 30); no duck or goose nest left beside the fire (NE-09)
 @fails mean 0: `kubejs_startup/incubation/compost.js` row not loaded (startup log); nests kept: flammability not set (`WaterfowlNests`, Incubation `HAY_NEST` properties)
 @reviewed 2026-12-04
 @from NE-09
@@ -161,7 +161,7 @@ pace 0.3
 > weather clear 1000000
 > forceload add 60128 52000 60159 52031
 sleep 1
-> fill 60140 -60 52012 60145 -60 52016 minecraft:composter
+> fill 60140 -60 52012 60145 -60 52016 minecraft:composter[level=1]
 > cdevtest use 60140 -60 52012 held=creativedelight:duck_nest face=up
 > cdevtest use 60141 -60 52012 held=creativedelight:duck_nest face=up
 > cdevtest use 60142 -60 52012 held=creativedelight:duck_nest face=up
@@ -193,7 +193,7 @@ sleep 1
 > cdevtest use 60144 -60 52016 held=creativedelight:duck_nest face=up
 > cdevtest use 60145 -60 52016 held=creativedelight:duck_nest face=up
 > cdevtest ages 60140 -60 52012 60145 -60 52016 minecraft:composter prop=level
-expect verb=ages block=minecraft:composter prop=level n=30 mean=0\.([4-8]\d\d|900)\b
+expect verb=ages block=minecraft:composter prop=level n=30 mean=1\.([4-8]\d\d|900)\b
 > fill 60140 -60 52012 60145 -60 52016 minecraft:air
 > fill 60128 -61 52000 60140 -61 52010 minecraft:stone
 > setblock 60134 -61 52005 minecraft:netherrack

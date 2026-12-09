@@ -23,8 +23,12 @@
 > forceload add 4192 4000 4223 4031
 > fill 4192 -61 4000 4223 -61 4031 minecraft:stone
 > fill 4192 -60 4000 4223 -55 4031 minecraft:air
-> setblock 4196 -60 4004 minecraft:smoker{Items:[{Slot:0b,id:"minecraft:egg",Count:1b},{Slot:1b,id:"minecraft:coal",Count:1b}]}
-> setblock 4200 -60 4004 minecraft:furnace{Items:[{Slot:0b,id:"minecraft:egg",Count:1b},{Slot:1b,id:"minecraft:coal",Count:1b}]}
+# r1209ff: a furnace placed with its input in NBT loads CookTimeTotal 0 and never cooks; the input goes in by
+# `item replace` (Container.setItem sets the cook time)
+> setblock 4196 -60 4004 minecraft:smoker{Items:[{Slot:1b,id:"minecraft:coal",Count:1b}]}
+> item replace block 4196 -60 4004 container.0 with minecraft:egg
+> setblock 4200 -60 4004 minecraft:furnace{Items:[{Slot:1b,id:"minecraft:coal",Count:1b}]}
+> item replace block 4200 -60 4004 container.0 with minecraft:egg
 > setblock 4204 -60 4004 minecraft:campfire[lit=true]
 > cdevtest use 4204 -60 4004 held=minecraft:egg face=up
 > cdevtest tickwarp 700
@@ -56,7 +60,8 @@ reject verb=\S+ .*done=0
 waitlog verb=rdetail .*done=1 30
 expect verb=makes id=\S+ result=creativedelight:powdered_sugar\S* serializer=create:crushing
 expect verb=makes id=\S+ result=creativedelight:powdered_sugar\S* serializer=create:milling
-expect verb=makes id=\S+ result=creativedelight:powdered_sugar\*4 serializer=minecraft:crafting
+expect verb=makes id=\S+ result=creativedelight:powdered_sugar\*4 serializer=kubejs:shapeless
+reject verb=makes id=tactical_fishing:\S+ result=creativedelight:powdered_sugar_bucket
 expect verb=makes id=\S+ result=creativedelight:powdered_sugar_bucket\S* serializer=vintageimprovements:vacuumizing
 expect verb=tagsof .*forge:sugar
 reject verb=uses .*serializer=tactical_fishing
@@ -235,7 +240,8 @@ sleep 2
 > clear @s
 > effect clear @s
 > item replace entity @s weapon.mainhand with creativedelight:powdered_sugar_bucket
-do {"look": {"from": "4260 103 4008", "at": "4260 100 4004"}}
+> gamemode survival
+do {"look": {"from": "4260 103 4005", "at": "4260 100 4004"}}
 do {"wait": "chunks"}
 do {"use": true}
 sleep 1

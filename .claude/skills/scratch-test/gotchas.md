@@ -207,6 +207,8 @@ the removed `feature_writeup/testing/scratch_queue.md` under "World groups" (git
 - `qrun.py drive stop` during a boot ends the step "failed: server not ready in 600 s" (the stop shuts the booting
   server down); `drive resume` resets failed and incomplete steps to pending and reruns them first. A driver code change
   needs a stop and resume to load; qrun changes reach the next step without one (r1120nv).
+- The driver loop claims RUNNER.md itself: `drive start` refuses while RUNNER.md says running, so set it idle first (the runner re-claims after), then `drive resume` (r1209ff).
+- `tools/scratch_query/qclient_list.py PLAN GAME RESDIR [--skip-pair] [--pid]` (new, r1209ff) runs one `qrun.py client` per batch line of a plan file against one serving capture client; it stops when the client pid is gone or the driver answers "not serving" (the cdev_channel dir outlives a dead client). Pair batches (`srv>` lines) are skipped with `--skip-pair` and need the client's own server (r1209ff).
 
 ## Configs and /reload
 
@@ -303,6 +305,9 @@ the removed `feature_writeup/testing/scratch_queue.md` under "World groups" (git
   r1206cs did with perf/runs/r1206cs/mkplan.py.
 - `qprescreen.py` reads `execute in DIM run forceload add` as an overworld forceload: rows in scratch dimensions show
   "likely unloaded" false positives (r1206cs).
+- Rows' `$OUT` is unset in the row shell: a stamp written to `$OUT/...` lands cwd-relative; take the path from the row's own prep or a literal run dir (r1209ff SQ-CM-44).
+- Block-entity ids differ from block ids: `vinery:storage` for the Vinery storage blocks, `another_furniture:planter_box` for planter boxes; a `data get` or `expect` on the block id finds nothing (r1209ff).
+- Capture-driver `look`: the string is "x y z" (a JSON array gives "bad step: null"); the driver adds +0.5 to `at` y and doubles an x.5, so give whole-block x/z and an eye y a block clear of the platform (102.6 on a y 101 platform), not the block top; worth a lint (r1209ff, generators-and-tests #61).
 
 ## Regexes and log matching
 
@@ -394,6 +399,8 @@ the removed `feature_writeup/testing/scratch_queue.md` under "World groups" (git
 - A row that builds at y -60 assumes the superflat (group A); in a group B normal world it builds underground and finds nothing (SQ-BREED-03, r1118). Keep such rows in group A or build relative to the surface.
 - With no player online and no forced chunk, entities stop ticking: spawn a bot (or forceload) before entity rows (SQ-EFX-02, -04, r1118). Console command pacing is too slow to catch short-lived entities such as TNT shrapnel: slow them with a `@@prep` config value.
 - A big `forceload add` box in a fresh normal world generates every chunk synchronously on the server thread, inside the console command; all later console lines, `stop` included, wait behind it (and SIGTERM's shutdown waits too). Six 169-chunk boxes held a group B server for over 10 minutes after its rows ended (SQ-HCS, r1118). Keep forceload boxes small in group B, or `/cdevtest tickwarp` after each one.
+- A vanilla furnace or smoker placed by `setblock ... {Items:[...]}` loads CookTimeTotal 0 and never cooks (cooking finishes when progress equals the total; `Container.setItem` sets it). Put inputs in with `item replace block X Y Z container.0 with ...` (r1209ff SQ-FO-20, SQ-FF-33).
+- Tickwarp reads land about 20 ticks late: a value read right after a warp is already the later state; sample inside the warp or widen the window (r1209ff). A kettle also did not brew under tickwarp, but real-time waits did not fix it either (product, drinks #22).
 
 ## Difficulty, spawning and mobs
 
@@ -500,6 +507,8 @@ the removed `feature_writeup/testing/scratch_queue.md` under "World groups" (git
   Speed at 7 in the default ladder), re-added the tick after milk or `/effect clear` by design (raspberry_pie.md 9.3).
   Rows that check "no effects" after a cure use their own fresh bot that has eaten nothing (r1120nv SQ-GLD-03).
 - Farmer's Respite 1.19-2.0 kettle water is the `water_level` blockstate (`farmersrespite:kettle[water_level=4]`), not a FluidTank NBT merge; a dry kettle never brews (r1120nv SQ-STN-04).
+- `pbot inv set` echoes a `pbot.inv` line, so a count regex on the log counts every item twice; match the first line or `expect` the exact doubled count (r1209ff).
+- A bot's ActiveEffects are not readable by `data get entity`; use `cdevtest player effects=` (r1209ff SQ-AE-05, SQ-RPI-110).
 
 ## Rhino and KubeJS probes
 
@@ -736,6 +745,9 @@ the removed `feature_writeup/testing/scratch_queue.md` under "World groups" (git
 - Client heap: with the 2026-12-06 jars (Cold Sweat, Creative Elements, Frostbitten Backport) the 4 GB default died with
   OutOfMemoryError (Distant Horizons world gen, then JEI plugin load without it): `serve --xmx 6G --drop
   'DistantHorizons-*.jar'` (r1206cs). r1208oxd: `--xmx 6G` alone (Distant Horizons kept) joined and ran 34 rows. `qrun.py pair` launched its client at the default and never joined in 590 s.
+- Capture client, dead player (r1209ff): no batch respawns a dead player and later rows run on a removed player (position packets to a removed player, no Spice of Life capability), so food tooltips throw FoodListNotFoundException or UIElement.render NPEs and the client crashed three times; fall distance also carries across `/tp`, so a survival row can die on a platform. `doImmediateRespawn true` in the capture world (batches/r1209ff/setup.qb) keeps a death from looping on the death screen, but over a cleared spawn area it loops deaths; give survival rows a respawn and a fall-distance reset (generators-and-tests #58). The death screen also makes every later `screen close` time out.
+- Capture driver heartbeat is 60 s: a `/reload` after F3+T keeps the client busy longer and the driver aborts the row (r1209ff CQ-CR-07); restart the client before reruns that follow an F3+T batch.
+- The driver `eat` step only sees a stack-count drop, so multi-serving cans read "nothing eaten" (generators-and-tests #57); capture world spawn area was damaged by the void falls, a fresh capture world is needed (#59) (r1209ff).
 
 ## Perf and timing
 

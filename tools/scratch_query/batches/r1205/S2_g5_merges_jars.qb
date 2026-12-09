@@ -100,7 +100,7 @@ sleep 2
 > setblock 58045 -60 52010 minecraft:jungle_leaves[persistent=true]
 > cdevtest loot 58045 -60 52010 tool=minecraft:air rolls=400
 expect verb=loot state="?minecraft:jungle_leaves\S* tool=\S+ rolls=400 drops=
-count verb=break who=fake broken=true before=minecraft:jungle_leaves >= 24
+count verb=break who=fake broken=true before="?minecraft:jungle_leaves >= 24
 reject verb=(break|loot) .*drops=\S*banana
 expect verb=(break|loot) .*drops=\S*(minecraft:stick|minecraft:jungle_sapling)
 reject (\[cdevtest\] .*(done=0|error=)|Unknown (item|block|block type|entity)|Incorrect argument for command|Unknown or incomplete command|That position is not loaded|No player was found|No entity was found)
@@ -244,18 +244,18 @@ sleep 2
 > fill 58136 -62 52008 58150 -61 52022 minecraft:sand
 > fill 58136 -61 52008 58136 -61 52022 minecraft:water
 > place feature vintagedelight:patch_salt 58143 -60 52015
-expect (Placed feature|Failed to place feature)
+expect (Placed "?vintagedelight:patch_salt|Failed to place feature)
 > cdevtest count 58136 -62 52008 58150 -58 52022 vintagedelight:salt
 expect verb=count block=vintagedelight:salt n=[1-9]
-> cdevtest count 58136 -62 52008 58150 -58 52022 salt:raw_rock_salt_block
-capture RS verb=count block=salt:raw_rock_salt_block n=(\d+)
-expect verb=count block=salt:raw_rock_salt_block n=[1-9]
+> cdevtest count 58136 -62 52008 58150 -58 52022 hearthandharvest:placed_rock_salt_block
+capture RS verb=count block=hearthandharvest:placed_rock_salt_block n=(\d+)
+expect verb=count block=hearthandharvest:placed_rock_salt_block n=[1-9]
 > cdevtest count 58136 -62 52008 58150 -58 52022 salt:salt_block
 expect verb=count block=salt:salt_block n=0\b
 > cdevtest count 58136 -62 52008 58150 -58 52022 vintagedelight:salt_block
 expect verb=count block=vintagedelight:salt_block n=0\b
 > cdevtest randomtick 58137 -62 52008 58150 -61 52022 60 nofluids
-> cdevtest count 58136 -62 52008 58150 -58 52022 salt:raw_rock_salt_block
+> cdevtest count 58136 -62 52008 58150 -58 52022 hearthandharvest:placed_rock_salt_block
 waitlog verb=count block=salt:raw_rock_salt_block n={RS1}\b 20
 reject (\[cdevtest\] .*(done=0|error=)|Unknown (item|block|block type|entity|feature)|Incorrect argument for command|Unknown or incomplete command|That position is not loaded)
 look "Failed to place feature" or 0 layers: the patch needs sand under air at its tries; rerun the place once at another pad spot before calling it a FAIL
@@ -733,7 +733,7 @@ look the Spice of Life complexity half of LGM-15 is gone with the diversity syst
 ## SQ-LGM-16 | The 13 Large Meals dishes of Display Delight place by sneak-use and break back to the dish
 @group A
 @commands a sneaking bot holds each dish and uses the stone under it (as SQ-CDNS-11); `/cdevtest state`; `/cdevtest break` of each placed block
-@pass LGM-20: each of the 13 places `creativedelight:placed_<dish>` and its break drops `largemeals:<dish>`
+@pass LGM-20: each of the 13 places `displaydelight:lm_<dish>` and its break drops `largemeals:<dish>`
 @fails Display Delight member placement (`displaydelight_dishes.json`, the `lm_` prefix brought in by `port_resources.py`), the placed block's loot table
 @code development/creativeDelight/members
 @jars creativedelight
@@ -760,7 +760,7 @@ sleep 5
 > pbot use lgm16 58322 -61 52006 up
 sleep 1
 > cdevtest state 58322 -60 52006
-expect verb=state pos=58322,-60,52006 state="?creativedelight:placed_chicken_curry\b
+expect verb=state pos=58322,-60,52006 state="?displaydelight:lm_chicken_curry\b
 > cdevtest break 58322 -60 52006
 expect verb=break drops=\S*largemeals:chicken_curry:1
 # cod_deluxe
@@ -769,7 +769,7 @@ expect verb=break drops=\S*largemeals:chicken_curry:1
 > pbot use lgm16 58324 -61 52006 up
 sleep 1
 > cdevtest state 58324 -60 52006
-expect verb=state pos=58324,-60,52006 state="?creativedelight:placed_cod_deluxe\b
+expect verb=state pos=58324,-60,52006 state="?displaydelight:lm_cod_deluxe\b
 > cdevtest break 58324 -60 52006
 expect verb=break drops=\S*largemeals:cod_deluxe:1
 # hearty_lunch
@@ -778,7 +778,7 @@ expect verb=break drops=\S*largemeals:cod_deluxe:1
 > pbot use lgm16 58326 -61 52006 up
 sleep 1
 > cdevtest state 58326 -60 52006
-expect verb=state pos=58326,-60,52006 state="?creativedelight:placed_hearty_lunch\b
+expect verb=state pos=58326,-60,52006 state="?displaydelight:lm_hearty_lunch\b
 > cdevtest break 58326 -60 52006
 expect verb=break drops=\S*largemeals:hearty_lunch:1
 # mushroom_pot_pie
@@ -787,7 +787,7 @@ expect verb=break drops=\S*largemeals:hearty_lunch:1
 > pbot use lgm16 58328 -61 52006 up
 sleep 1
 > cdevtest state 58328 -60 52006
-expect verb=state pos=58328,-60,52006 state="?creativedelight:placed_mushroom_pot_pie\b
+expect verb=state pos=58328,-60,52006 state="?displaydelight:lm_mushroom_pot_pie\b
 > cdevtest break 58328 -60 52006
 expect verb=break drops=\S*largemeals:mushroom_pot_pie:1
 # omurice
@@ -796,7 +796,7 @@ expect verb=break drops=\S*largemeals:mushroom_pot_pie:1
 > pbot use lgm16 58330 -61 52006 up
 sleep 1
 > cdevtest state 58330 -60 52006
-expect verb=state pos=58330,-60,52006 state="?creativedelight:placed_omurice\b
+expect verb=state pos=58330,-60,52006 state="?displaydelight:lm_omurice\b
 > cdevtest break 58330 -60 52006
 expect verb=break drops=\S*largemeals:omurice:1
 # pasta_with_mushroom_sauce
@@ -805,7 +805,7 @@ expect verb=break drops=\S*largemeals:omurice:1
 > pbot use lgm16 58332 -61 52006 up
 sleep 1
 > cdevtest state 58332 -60 52006
-expect verb=state pos=58332,-60,52006 state="?creativedelight:placed_pasta_with_mushroom_sauce\b
+expect verb=state pos=58332,-60,52006 state="?displaydelight:lm_pasta_with_mushroom_sauce\b
 > cdevtest break 58332 -60 52006
 expect verb=break drops=\S*largemeals:pasta_with_mushroom_sauce:1
 # potato_soup
@@ -814,7 +814,7 @@ expect verb=break drops=\S*largemeals:pasta_with_mushroom_sauce:1
 > pbot use lgm16 58334 -61 52006 up
 sleep 1
 > cdevtest state 58334 -60 52006
-expect verb=state pos=58334,-60,52006 state="?creativedelight:placed_potato_soup\b
+expect verb=state pos=58334,-60,52006 state="?displaydelight:lm_potato_soup\b
 > cdevtest break 58334 -60 52006
 expect verb=break drops=\S*largemeals:potato_soup:1
 # pufferfish_broth
@@ -823,7 +823,7 @@ expect verb=break drops=\S*largemeals:potato_soup:1
 > pbot use lgm16 58336 -61 52006 up
 sleep 1
 > cdevtest state 58336 -60 52006
-expect verb=state pos=58336,-60,52006 state="?creativedelight:placed_pufferfish_broth\b
+expect verb=state pos=58336,-60,52006 state="?displaydelight:lm_pufferfish_broth\b
 > cdevtest break 58336 -60 52006
 expect verb=break drops=\S*largemeals:pufferfish_broth:1
 # red_soup
@@ -832,7 +832,7 @@ expect verb=break drops=\S*largemeals:pufferfish_broth:1
 > pbot use lgm16 58338 -61 52006 up
 sleep 1
 > cdevtest state 58338 -60 52006
-expect verb=state pos=58338,-60,52006 state="?creativedelight:placed_red_soup\b
+expect verb=state pos=58338,-60,52006 state="?displaydelight:lm_red_soup\b
 > cdevtest break 58338 -60 52006
 expect verb=break drops=\S*largemeals:red_soup:1
 # rice_pudding
@@ -841,7 +841,7 @@ expect verb=break drops=\S*largemeals:red_soup:1
 > pbot use lgm16 58340 -61 52006 up
 sleep 1
 > cdevtest state 58340 -60 52006
-expect verb=state pos=58340,-60,52006 state="?creativedelight:placed_rice_pudding\b
+expect verb=state pos=58340,-60,52006 state="?displaydelight:lm_rice_pudding\b
 > cdevtest break 58340 -60 52006
 expect verb=break drops=\S*largemeals:rice_pudding:1
 # roasted_mutton_rack
@@ -850,7 +850,7 @@ expect verb=break drops=\S*largemeals:rice_pudding:1
 > pbot use lgm16 58342 -61 52006 up
 sleep 1
 > cdevtest state 58342 -60 52006
-expect verb=state pos=58342,-60,52006 state="?creativedelight:placed_roasted_mutton_rack\b
+expect verb=state pos=58342,-60,52006 state="?displaydelight:lm_roasted_mutton_rack\b
 > cdevtest break 58342 -60 52006
 expect verb=break drops=\S*largemeals:roasted_mutton_rack:1
 # sweet_berry_custard
@@ -859,7 +859,7 @@ expect verb=break drops=\S*largemeals:roasted_mutton_rack:1
 > pbot use lgm16 58344 -61 52006 up
 sleep 1
 > cdevtest state 58344 -60 52006
-expect verb=state pos=58344,-60,52006 state="?creativedelight:placed_sweet_berry_custard\b
+expect verb=state pos=58344,-60,52006 state="?displaydelight:lm_sweet_berry_custard\b
 > cdevtest break 58344 -60 52006
 expect verb=break drops=\S*largemeals:sweet_berry_custard:1
 # tomato_egg_soup
@@ -868,7 +868,7 @@ expect verb=break drops=\S*largemeals:sweet_berry_custard:1
 > pbot use lgm16 58346 -61 52006 up
 sleep 1
 > cdevtest state 58346 -60 52006
-expect verb=state pos=58346,-60,52006 state="?creativedelight:placed_tomato_egg_soup\b
+expect verb=state pos=58346,-60,52006 state="?displaydelight:lm_tomato_egg_soup\b
 > cdevtest break 58346 -60 52006
 expect verb=break drops=\S*largemeals:tomato_egg_soup:1
 > pbot sneak lgm16 off
@@ -925,7 +925,7 @@ expect verb=use main=(empty|minecraft:glass_bottle\*3)
 > cdevtest tickwarp 100
 waitlog verb=tickwarp end=done 60
 > cdevtest tank 58358 -60 52006
-expect verb=tank .*fluids=0:create:potion\*750/
+expect verb=tank .*fluids="?0:create:potion\*750
 > data get block 58358 -60 52006
 expect has the following block data: .*Bottle: "SPLASH"
 > cdevtest items 58358 -60 52006 3 keep

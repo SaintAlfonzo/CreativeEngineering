@@ -450,10 +450,10 @@ look JEI shows the Bayberry Juice fluid by that name; fill the jar with a juice 
 > fill -2 100 0 6 100 4 minecraft:stone
 > setblock 0 101 2 creativedelight:powdered_sugar_block
 > setblock 3 101 2 minecraft:powder_snow
-do {"look": {"from": "0.5 102.6 0.5", "at": "0.5 101.5 2.5"}}
+do {"look": {"from": "0 102.6 0", "at": "0 101.5 2"}}
 do {"target": true, "expect": "block creativedelight:powdered_sugar"}
 shot wthit_sugar
-do {"look": {"from": "3.5 102.6 0.5", "at": "3.5 101.5 2.5"}}
+do {"look": {"from": "3 102.6 0", "at": "3 101.5 2"}}
 shot wthit_powder_snow
 look WTHIT reads "Powdered Sugar" with mod Creative Delight (not "Snow Block" / Minecraft); powder snow unchanged
 @@text

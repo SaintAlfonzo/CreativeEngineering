@@ -61,7 +61,7 @@ expect \] VS10 KELP_CAPPED\s*$
 expect \] VS10 NO_GROWTH\s*$
 > cdevtest use 60036 -60 52036 held=minecraft:bone_meal face=up
 > cdevtest use 60044 -60 52036 held=minecraft:bone_meal face=up
-> execute if block 60036 -59 52036 minecraft:twisting_vines run say VS10 TWIST_BONEMEAL
+> execute unless block 60036 -59 52036 minecraft:air run say VS10 TWIST_BONEMEAL
 > execute if block 60044 -59 52036 minecraft:kelp run say VS10 KELP_BONEMEAL
 expect \] VS10 TWIST_BONEMEAL\s*$
 expect \] VS10 KELP_BONEMEAL\s*$

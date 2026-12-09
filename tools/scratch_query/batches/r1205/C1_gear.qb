@@ -121,7 +121,7 @@ do {"screen": "jei_recipes:creativedelight:cob_pipe"}
 shot cob_pipe_recipe
 do {"screen": "close"}
 > clear @s
-> item replace entity @s hotbar.0 with creativedelight:cob_pipe 3
+> item replace entity @s hotbar.0 with creativedelight:cob_pipe 1
 do {"slot": 0}
 do {"use": "item"}
 > curios list @s
@@ -130,7 +130,7 @@ do {"use": "item"}
 expect "creativedelight:cob_pipe"
 > clear @s
 > item replace entity @s armor.head with minecraft:iron_helmet
-> item replace entity @s hotbar.0 with creativedelight:cob_pipe 2
+> item replace entity @s hotbar.0 with creativedelight:cob_pipe 1
 do {"use": "item"}
 > curios list @s
 look first use: pipe in Face (curios list); second use: armor head slot holds the pipe; with a helmet worn and Face full the third use goes to a Curios Head slot if one exists, else stays in hand. Drawn on the head (F5) and flat in the GUI by hand

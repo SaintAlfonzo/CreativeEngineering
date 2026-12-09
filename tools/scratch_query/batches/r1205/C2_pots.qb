@@ -26,7 +26,7 @@ sleep 2
 > fill 4000 101 4000 4031 106 4031 minecraft:air
 > setblock 4004 101 4004 framedblocks:framed_flower_pot
 > item replace entity @s weapon.mainhand with minecraft:poppy
-do {"look": {"from": "4004 103 4007", "at": "4004 101 4004"}}
+do {"look": {"from": "4004 103 4007", "at": "4004 100.6 4004"}}
 do {"wait": "chunks"}
 do {"target": true, "expect": "framedblocks:framed_flower_pot"}
 do {"use": true}

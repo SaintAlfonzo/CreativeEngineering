@@ -59,7 +59,7 @@ do {"macro": "clean_shot"}
 > cdevtest makes roll_delight:chopsticks
 > cdevtest makes roll_delight:wrapped_chopsticks
 reject \[cdevtest\] verb=makes item=roll_delight:\S+ n=0\b
-count \[cdevtest\] verb=makes item=roll_delight:\S+ n=[1-9] == 17
+count \[cdevtest\] verb=makes item=roll_delight:\S+ n=[1-9] == 34
 do {"screen": "inventory"}
 do {"wait": "jei"}
 do {"jei_search": "rice roll", "expect": "n [1-9]"}

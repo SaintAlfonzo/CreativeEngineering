@@ -4524,7 +4524,7 @@ look log matches `ids sound hearthandharvest:entities\.fart true`; shell output 
 > setblock 4 101 4 hearthandharvest:waffle[count=3,syrup=true]
 > setblock 5 101 4 hearthandharvest:waffle[count=4,syrup=true]
 > setblock 6 101 4 hearthandharvest:waffle[count=4,syrup=false]
-do {"look": {"from": "4.5 101 1.5", "at": "4.5 101 4.5"}}
+do {"look": {"from": "4 102.6 1", "at": "4 101.2 4"}}
 do {"wait": "chunks"}
 shot stacks_1_to_4_syrup
 > gamemode survival
@@ -4532,9 +4532,9 @@ shot stacks_1_to_4_syrup
 > item replace entity @s hotbar.0 with hearthandharvest:waffle 4
 > item replace entity @s hotbar.1 with rusticdelight:syrup 1
 do {"slot": 0}
-do {"look": {"from": "1.5 101 8.5", "at": "1.5 101 6.5"}}
+do {"look": {"from": "1 102.6 8", "at": "1 101.2 6"}}
 do {"use": "block"}
-do {"look": {"from": "1.5 101 8.5", "at": "1.5 101.1 6.5"}}
+do {"look": {"from": "1 102.6 8", "at": "1 101.1 6"}}
 do {"target": true, "expect": "block hearthandharvest:waffle at 1 101 6"}
 do [{"use": "block"}, {"use": "block"}, {"use": "block"}]
 > cdevtest state 1 101 6
@@ -4647,7 +4647,7 @@ look the two walk end lines: the forward+use walk (charging) has a lower bpt tha
 > gamemode creative
 > clear @s
 > setblock 4 101 4 hearthandharvest:spruce_half_cabinet[facing=west]
-do {"look": {"from": "6.5 101 4.5", "at": "4.25 101.5 4.5"}}
+do {"look": {"from": "6 102.6 4", "at": "4 101.5 4"}}
 do {"wait": "chunks"}
 shot half_depth
 do {"target": true, "expect": "block hearthandharvest:spruce_half_cabinet"}
@@ -4678,18 +4678,18 @@ look shots: shape is half depth (back half of the block space); the GUI has 3 ro
 > setblock 2 101 4 hearthandharvest:raspberry_pie
 > setblock 4 101 4 hearthandharvest:grape_pie[bites=1]
 > setblock 6 101 4 hearthandharvest:peanut_butter_pie[bites=2]
-do {"look": {"from": "4.5 102 1.5", "at": "4.5 101 4.5"}}
+do {"look": {"from": "4 102.6 1", "at": "4 101.2 4"}}
 do {"wait": "chunks"}
 shot pies_bites
 > gamemode creative
 > clear @s
-do {"look": {"from": "2.5 101 1.5", "at": "2.5 101.3 4.5"}}
+do {"look": {"from": "2 102.6 1", "at": "2 101.3 4"}}
 do {"use": "block"}
 > cdevtest state 2 101 4
 expect verb=state .*state="hearthandharvest:raspberry_pie\[bites=1
 > item replace entity @s hotbar.0 with farmersdelight:flint_knife
 do {"slot": 0}
-do {"look": {"from": "4.5 101 1.5", "at": "4.5 101.3 4.5"}}
+do {"look": {"from": "4 102.6 1", "at": "4 101.3 4"}}
 do {"use": "block"}
 > cdevtest items 4 101 4 3 keep
 expect verb=items items=.*hearthandharvest:grape_pie_slice:1

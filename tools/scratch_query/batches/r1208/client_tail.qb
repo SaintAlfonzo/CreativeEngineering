@@ -57,13 +57,13 @@ do {"tooltip_text": "vintagedelight:tropical_pizza_slice", "expect": "Misnomer, 
 > forceload add 13992 13992 14008 14008
 > fill 13996 100 13996 14004 100 14004 minecraft:stone
 > fill 13996 101 13996 14004 105 14004 minecraft:air
-do {"look": {"from": [14000.5, 101, 14000.5], "yaw": 0, "pitch": 30}}
+do {"look": {"from": "14000 102.6 14000", "yaw": 0, "pitch": 30}}
 do {"fly": false}
 do {"wait": 10}
 > setblock 14000 101 14002 vintagedelight:tropical_pizza
 > cdevtest state 14000 101 14002
 expect verb=state pos=14000,101,14002 state="vintagedelight:tropical_pizza
-do {"look": {"from": [14000.5, 102.2, 14000.5], "at": [14000.5, 101.2, 14002.5]}}
+do {"look": {"from": "14000 102.2 14000", "at": "14000 101.2 14002"}}
 do {"wait": 10}
 shot pizza_placed
 > effect give @s minecraft:hunger 30 255
@@ -166,7 +166,13 @@ do {"tooltip_text": "solcarrot:food_book", "expect": " 0: .*Food Dictionary$", "
 > clear @s
 > item replace entity @s hotbar.0 with minecraft:book
 > item replace entity @s hotbar.1 with minecraft:bread
+> forceload add 14492 13992 14508 14008
+> fill 14496 100 13996 14504 100 14004 minecraft:stone
+> fill 14496 101 13996 14504 105 14004 minecraft:air
+do {"look": {"from": "14500 102.6 14000", "yaw": 0, "pitch": 30}}
 > gamemode survival
+do {"fly": false}
+do {"wait": 10}
 do {"screen": "inventory"}
 do {"wait": "screen:InventoryScreen"}
 do {"click_slot": 36}
@@ -205,6 +211,8 @@ do {"screen": "close"}
 > clear @s
 > gamemode creative
 > gamerule sendCommandFeedback false
+> fill 14496 100 13996 14504 105 14004 minecraft:air
+> forceload remove 14492 13992 14508 14008
 do {"macro": "clean_shot_end"}
 
 ## CQ-FDI-09 | Food Dictionary crafts from a book and a carrot (food/types-and-tuning #16)
@@ -217,7 +225,13 @@ do {"macro": "clean_shot"}
 > clear @s
 > item replace entity @s hotbar.0 with minecraft:book
 > item replace entity @s hotbar.1 with minecraft:carrot
+> forceload add 14512 13992 14528 14008
+> fill 14516 100 13996 14524 100 14004 minecraft:stone
+> fill 14516 101 13996 14524 105 14004 minecraft:air
+do {"look": {"from": "14520 102.6 14000", "yaw": 0, "pitch": 30}}
 > gamemode survival
+do {"fly": false}
+do {"wait": 10}
 do {"screen": "inventory"}
 do {"wait": "screen:InventoryScreen"}
 do {"click_slot": 36}
@@ -230,6 +244,8 @@ do {"tooltip_text": {"slot": 0}, "expect": "Food Dictionary"}
 do {"screen": "close"}
 > clear @s
 > gamemode creative
+> fill 14516 100 13996 14524 105 14004 minecraft:air
+> forceload remove 14512 13992 14528 14008
 do {"macro": "clean_shot_end"}
 
 ## TT-43 | Botany Pots tooltip "Useful for flowers, not great for crops" (largecontent/mod-additions #35)
@@ -268,7 +284,7 @@ do {"macro": "clean_shot_end"}
 do {"macro": "clean_shot"}
 do {"wait": "jei"}
 do {"tooltip_text": "salt:salt_melt", "expect": " 0: .*Salt Melt$"}
-do {"tooltip_text": "salt:salt_melt", "advanced": true, "expect": "Durability: 64 / 64"}
+do {"tooltip_text": "salt:salt_melt", "advanced": true, "expect": "Durability: 64( / 64)?$"}
 do {"jei_search": "Salt Melt", "expect": "n [1-9]"}
 do {"jei_search": ""}
 do {"screen": "jei_recipes:salt:salt_melt"}
@@ -432,7 +448,7 @@ do [{"fly": false}, {"slot": 0}]
 > forceload add 14024 13992 14040 14008
 > fill 14028 100 13996 14036 100 14004 minecraft:stone
 > fill 14028 101 13996 14036 105 14004 minecraft:air
-do {"look": {"from": [14032.5, 101, 14000.5], "yaw": 0, "pitch": 30}}
+do {"look": {"from": "14032 102.6 14000", "yaw": 0, "pitch": 30}}
 do {"fly": false}
 do {"wait": 10}
 do {"tooltip_text": "minecraft:baked_potato", "expect": "Diversity: \\d+\\.\\d\\d$", "reject": "Food Diversity:|contributes"}
@@ -470,7 +486,7 @@ do [{"fly": false}, {"slot": 0}]
 > forceload add 14040 13992 14056 14008
 > fill 14044 100 13996 14052 100 14004 minecraft:stone
 > fill 14044 101 13996 14052 105 14004 minecraft:air
-do {"look": {"from": [14048.5, 101, 14000.5], "yaw": 0, "pitch": 30}}
+do {"look": {"from": "14048 102.6 14000", "yaw": 0, "pitch": 30}}
 do {"fly": false}
 do {"wait": 10}
 do {"tooltip_text": "minecraft:enchanted_golden_apple", "expect": "Diversity: 4\\.57"}
@@ -532,7 +548,7 @@ shot bread_stage
 do {"screen": "close"}
 > item replace entity @s hotbar.0 with minecraft:bread
 do {"screen": "inventory"}
-do {"wait": "screen:InventoryScreen"}
+do {"wait": "screen:CreativeModeInventoryScreen"}
 do {"hover": {"slot": 36}}
 do {"wait": 10}
 shot bread_inventory
@@ -557,7 +573,7 @@ do [{"fly": false}, {"slot": 0}]
 > forceload add 14056 13992 14072 14008
 > fill 14060 100 13996 14068 100 14004 minecraft:stone
 > fill 14060 101 13996 14068 105 14004 minecraft:air
-do {"look": {"from": [14064.5, 101, 14000.5], "yaw": 0, "pitch": 30}}
+do {"look": {"from": "14064 102.6 14000", "yaw": 0, "pitch": 30}}
 do {"fly": false}
 do {"wait": 10}
 > item replace entity @s weapon.mainhand with solapplepie:food_book
@@ -575,7 +591,7 @@ do [{"wait": 5}, {"use": "item"}]
 do [{"wait": "screen:FoodBookScreen"}, {"wait": 10}]
 do {"screen": "close"}
 do {"wait": 10}
-count Diet Log open: pages \d+ ms \(diversity icon \d+ ms, meals grid \d+ ms\), first frame \d+ ms >= 3
+count Diet Log open: pages \d+(?:\.\d+)? ms \(diversity icon \d+(?:\.\d+)? ms, meals grid \d+(?:\.\d+)? ms\), first frame \d+(?:\.\d+)? ms >= 3
 do {"screen": "close"}
 > effect clear @s
 > clear @s
@@ -604,7 +620,7 @@ do [{"fly": false}, {"slot": 0}]
 > forceload add 14072 13992 14088 14008
 > fill 14076 100 13996 14084 100 14004 minecraft:stone
 > fill 14076 101 13996 14084 105 14004 minecraft:air
-do {"look": {"from": [14080.5, 101, 14000.5], "yaw": 0, "pitch": 30}}
+do {"look": {"from": "14080 102.6 14000", "yaw": 0, "pitch": 30}}
 do {"fly": false}
 do {"wait": 10}
 > gamemode creative
@@ -617,7 +633,7 @@ do {"screen_info": true}
 do {"wait": 100}
 do {"screen": "close"}
 > time query daytime
-expect \[CHAT\] The time is 10[0-7]\d$
+expect The time is 10[0-7]\d$
 > gamerule doDaylightCycle false
 do {"screen": "close"}
 > effect clear @s
@@ -647,7 +663,7 @@ do {"jei_search": ""}
 > forceload add 14088 13992 14104 14008
 > fill 14092 100 13996 14100 100 14004 minecraft:stone
 > fill 14092 101 13996 14100 105 14004 minecraft:air
-do {"look": {"from": [14096.5, 101, 14000.5], "yaw": 0, "pitch": 30}}
+do {"look": {"from": "14096 102.6 14000", "yaw": 0, "pitch": 30}}
 do {"fly": false}
 do {"wait": 10}
 > setblock 14096 101 14002 minecraft:crafting_table
@@ -655,7 +671,7 @@ do {"wait": 10}
 > item replace entity @s hotbar.0 with minecraft:spruce_slab 7
 > gamemode survival
 do {"fly": false}
-do {"look": {"from": [14096.5, 101, 14000.5], "at": [14096.5, 101.5, 14002.5]}}
+do {"look": {"from": "14096 102.6 14000", "at": "14096 101.5 14002"}}
 do {"wait": 5}
 do {"use": "block"}
 do {"wait": "screen:CraftingScreen"}
@@ -690,24 +706,24 @@ do {"macro": "clean_shot"}
 > forceload add 14104 13992 14120 14008
 > fill 14108 100 13996 14116 100 14004 minecraft:stone
 > fill 14108 101 13996 14116 105 14004 minecraft:air
-do {"look": {"from": [14112.5, 101, 14000.5], "yaw": 0, "pitch": 30}}
+do {"look": {"from": "14112 102.6 14000", "yaw": 0, "pitch": 30}}
 do {"fly": false}
 do {"wait": 10}
 > item replace entity @s hotbar.0 with veggiesdelight:sweet_potato_pancakes
 do {"slot": 0}
-do {"look": {"from": [14112.5, 103, 14000.5], "at": [14112.5, 100.9, 14002.5]}}
+do {"look": {"from": "14112 103 14000", "at": "14112 100.9 14002"}}
 do {"walk": 2, "keys": "sneak use"}
 do {"wait": 5}
 > cdevtest state 14112 101 14002
 reject verb=state pos=14112,101,14002 state="minecraft:air
-do {"look": {"from": [14112.5, 102.5, 14000.5], "at": [14112.5, 101, 14002.5]}}
+do {"look": {"from": "14112 102.5 14000", "at": "14112 101 14002"}}
 do {"wait": 5}
 shot pancakes_placed
 > item replace entity @s hotbar.0 with minecraft:air
 do {"use": "block"}
 do {"wait": 5}
 do {"held": true, "expect": "main veggiesdelight:sweet_potato_pancakes"}
-do {"look": {"from": [14112.5, 103, 14000.5], "at": [14112.5, 100.9, 14002.5]}}
+do {"look": {"from": "14112 103 14000", "at": "14112 100.9 14002"}}
 do {"walk": 2, "keys": "sneak use"}
 do {"wait": 5}
 > cdevtest break 14112 101 14002
@@ -967,35 +983,35 @@ do {"tooltip_text": "handcrafted:white_plate", "reject": "Placeable"}
 > forceload add 14120 13992 14136 14008
 > fill 14124 100 13996 14132 100 14004 minecraft:stone
 > fill 14124 101 13996 14132 105 14004 minecraft:air
-do {"look": {"from": [14128.5, 101, 14000.5], "yaw": 0, "pitch": 30}}
+do {"look": {"from": "14128 102.6 14000", "yaw": 0, "pitch": 30}}
 do {"fly": false}
 do {"wait": 10}
 > setblock 14128 101 14002 brewinandchewin:coaster
 > clear @s
 > item replace entity @s hotbar.0 with handcrafted:wood_cup
 do {"slot": 0}
-do {"look": {"from": [14128.5, 102.6, 14000.5], "at": [14128.5, 101.05, 14002.5]}}
+do {"look": {"from": "14128 102.6 14000", "at": "14128 101.05 14002"}}
 do {"use": "block"}
 do {"wait": 5}
 > item replace entity @s hotbar.0 with fantasyfurniture:decorations/tankards_milk
 do {"slot": 0}
-do {"look": {"from": [14128.5, 102.6, 14000.5], "at": [14128.5, 101.05, 14002.5]}}
+do {"look": {"from": "14128 102.6 14000", "at": "14128 101.05 14002"}}
 do {"use": "block"}
 do {"wait": 5}
 > item replace entity @s hotbar.0 with supplementaries:goblet
 do {"slot": 0}
-do {"look": {"from": [14128.5, 102.6, 14000.5], "at": [14128.5, 101.05, 14002.5]}}
+do {"look": {"from": "14128 102.6 14000", "at": "14128 101.05 14002"}}
 do {"use": "block"}
 do {"wait": 5}
 > item replace entity @s hotbar.0 with fantasyfurniture:decorations/venthyr_tea_cups
 do {"slot": 0}
-do {"look": {"from": [14128.5, 102.6, 14000.5], "at": [14128.5, 101.05, 14002.5]}}
+do {"look": {"from": "14128 102.6 14000", "at": "14128 101.05 14002"}}
 do {"use": "block"}
 do {"wait": 5}
 > cdevtest be 14128 101 14002
 expect verb=be .*handcrafted:wood_cup
 expect verb=be .*supplementaries:goblet
-do {"look": {"from": [14129.5, 102.2, 14000.5], "at": [14128.5, 101.05, 14002.5]}}
+do {"look": {"from": "14129 102.2 14000", "at": "14128 101.05 14002"}}
 do {"wait": 10}
 shot coaster_tableware
 > item replace entity @s hotbar.0 with minecraft:air
@@ -1051,7 +1067,7 @@ do [{"fly": false}, {"slot": 0}]
 > forceload add 14192 13992 14208 14008
 > fill 14196 100 13996 14204 100 14004 minecraft:stone
 > fill 14196 101 13996 14204 105 14004 minecraft:air
-do {"look": {"from": [14200.5, 101, 14000.5], "yaw": 0, "pitch": 30}}
+do {"look": {"from": "14200 102.6 14000", "yaw": 0, "pitch": 30}}
 do {"fly": false}
 do {"wait": 10}
 > effect give @s minecraft:hunger 60 255
@@ -1113,7 +1129,7 @@ do [{"fly": false}, {"slot": 0}]
 > forceload add 14208 13992 14224 14008
 > fill 14212 100 13996 14220 100 14004 minecraft:stone
 > fill 14212 101 13996 14220 105 14004 minecraft:air
-do {"look": {"from": [14216.5, 101, 14000.5], "yaw": 0, "pitch": 30}}
+do {"look": {"from": "14216 102.6 14000", "yaw": 0, "pitch": 30}}
 do {"fly": false}
 do {"wait": 10}
 > solrp diversity set @s 30
@@ -1171,7 +1187,7 @@ do [{"fly": false}, {"slot": 0}]
 > forceload add 14224 13992 14240 14008
 > fill 14228 100 13996 14236 100 14004 minecraft:stone
 > fill 14228 101 13996 14236 105 14004 minecraft:air
-do {"look": {"from": [14232.5, 101, 14000.5], "yaw": 0, "pitch": 30}}
+do {"look": {"from": "14232 102.6 14000", "yaw": 0, "pitch": 30}}
 do {"fly": false}
 do {"wait": 10}
 shell python3 $INST/tools/scratch_query/qrun.py toml config/solraspberrypie-client.toml dietLog extraWidth 40
@@ -1218,7 +1234,7 @@ do [{"fly": false}, {"slot": 0}]
 > forceload add 14240 13992 14256 14008
 > fill 14244 100 13996 14252 100 14004 minecraft:stone
 > fill 14244 101 13996 14252 105 14004 minecraft:air
-do {"look": {"from": [14248.5, 101, 14000.5], "yaw": 0, "pitch": 30}}
+do {"look": {"from": "14248 102.6 14000", "yaw": 0, "pitch": 30}}
 do {"fly": false}
 do {"wait": 10}
 > effect give @s minecraft:hunger 60 255
@@ -1280,7 +1296,7 @@ do [{"fly": false}, {"slot": 0}]
 > forceload add 14256 13992 14272 14008
 > fill 14260 100 13996 14268 100 14004 minecraft:stone
 > fill 14260 101 13996 14268 105 14004 minecraft:air
-do {"look": {"from": [14264.5, 101, 14000.5], "yaw": 0, "pitch": 30}}
+do {"look": {"from": "14264 102.6 14000", "yaw": 0, "pitch": 30}}
 do {"fly": false}
 do {"wait": 10}
 > effect give @s minecraft:hunger 60 255
@@ -1352,7 +1368,7 @@ do [{"fly": false}, {"slot": 0}]
 > forceload add 14272 13992 14288 14008
 > fill 14276 100 13996 14284 100 14004 minecraft:stone
 > fill 14276 101 13996 14284 105 14004 minecraft:air
-do {"look": {"from": [14280.5, 101, 14000.5], "yaw": 0, "pitch": 30}}
+do {"look": {"from": "14280 102.6 14000", "yaw": 0, "pitch": 30}}
 do {"fly": false}
 do {"wait": 10}
 > effect give @s minecraft:hunger 60 255
@@ -1420,7 +1436,7 @@ do [{"fly": false}, {"slot": 0}]
 > forceload add 14288 13992 14304 14008
 > fill 14292 100 13996 14300 100 14004 minecraft:stone
 > fill 14292 101 13996 14300 105 14004 minecraft:air
-do {"look": {"from": [14296.5, 101, 14000.5], "yaw": 0, "pitch": 30}}
+do {"look": {"from": "14296 102.6 14000", "yaw": 0, "pitch": 30}}
 do {"fly": false}
 do {"wait": 10}
 > effect give @s minecraft:hunger 60 255
@@ -1480,7 +1496,7 @@ do [{"fly": false}, {"slot": 0}]
 > forceload add 14304 13992 14320 14008
 > fill 14308 100 13996 14316 100 14004 minecraft:stone
 > fill 14308 101 13996 14316 105 14004 minecraft:air
-do {"look": {"from": [14312.5, 101, 14000.5], "yaw": 0, "pitch": 30}}
+do {"look": {"from": "14312 102.6 14000", "yaw": 0, "pitch": 30}}
 do {"fly": false}
 do {"wait": 10}
 > effect give @s minecraft:hunger 60 255
@@ -1561,7 +1577,7 @@ do [{"fly": false}, {"slot": 0}]
 > forceload add 14320 13992 14336 14008
 > fill 14324 100 13996 14332 100 14004 minecraft:stone
 > fill 14324 101 13996 14332 105 14004 minecraft:air
-do {"look": {"from": [14328.5, 101, 14000.5], "yaw": 0, "pitch": 30}}
+do {"look": {"from": "14328 102.6 14000", "yaw": 0, "pitch": 30}}
 do {"fly": false}
 do {"wait": 10}
 > effect give @s minecraft:hunger 60 255
@@ -1651,7 +1667,7 @@ do [{"fly": false}, {"slot": 0}]
 > forceload add 14336 13992 14352 14008
 > fill 14340 100 13996 14348 100 14004 minecraft:stone
 > fill 14340 101 13996 14348 105 14004 minecraft:air
-do {"look": {"from": [14344.5, 101, 14000.5], "yaw": 0, "pitch": 30}}
+do {"look": {"from": "14344 102.6 14000", "yaw": 0, "pitch": 30}}
 do {"fly": false}
 do {"wait": 10}
 > effect give @s minecraft:hunger 60 255
@@ -1707,7 +1723,7 @@ do [{"fly": false}, {"slot": 0}]
 > forceload add 14352 13992 14368 14008
 > fill 14356 100 13996 14364 100 14004 minecraft:stone
 > fill 14356 101 13996 14364 105 14004 minecraft:air
-do {"look": {"from": [14360.5, 101, 14000.5], "yaw": 0, "pitch": 30}}
+do {"look": {"from": "14360 102.6 14000", "yaw": 0, "pitch": 30}}
 do {"fly": false}
 do {"wait": 10}
 > effect give @s minecraft:hunger 60 255
@@ -1778,7 +1794,7 @@ do [{"fly": false}, {"slot": 0}]
 > forceload add 14368 13992 14384 14008
 > fill 14372 100 13996 14380 100 14004 minecraft:stone
 > fill 14372 101 13996 14380 105 14004 minecraft:air
-do {"look": {"from": [14376.5, 101, 14000.5], "yaw": 0, "pitch": 30}}
+do {"look": {"from": "14376 102.6 14000", "yaw": 0, "pitch": 30}}
 do {"fly": false}
 do {"wait": 10}
 > effect give @s minecraft:hunger 60 255
@@ -1843,7 +1859,7 @@ do [{"fly": false}, {"slot": 0}]
 > forceload add 14384 13992 14400 14008
 > fill 14388 100 13996 14396 100 14004 minecraft:stone
 > fill 14388 101 13996 14396 105 14004 minecraft:air
-do {"look": {"from": [14392.5, 101, 14000.5], "yaw": 0, "pitch": 30}}
+do {"look": {"from": "14392 102.6 14000", "yaw": 0, "pitch": 30}}
 do {"fly": false}
 do {"wait": 10}
 > item replace entity @s weapon.mainhand with solapplepie:food_book
@@ -1905,7 +1921,7 @@ do [{"fly": false}, {"slot": 0}]
 > forceload add 14400 13992 14416 14008
 > fill 14404 100 13996 14412 100 14004 minecraft:stone
 > fill 14404 101 13996 14412 105 14004 minecraft:air
-do {"look": {"from": [14408.5, 101, 14000.5], "yaw": 0, "pitch": 30}}
+do {"look": {"from": "14408 102.6 14000", "yaw": 0, "pitch": 30}}
 do {"fly": false}
 do {"wait": 10}
 > solrp diversity set @s 30
@@ -1947,7 +1963,7 @@ do [{"fly": false}, {"slot": 0}]
 > forceload add 14416 13992 14432 14008
 > fill 14420 100 13996 14428 100 14004 minecraft:stone
 > fill 14420 101 13996 14428 105 14004 minecraft:air
-do {"look": {"from": [14424.5, 101, 14000.5], "yaw": 0, "pitch": 30}}
+do {"look": {"from": "14424 102.6 14000", "yaw": 0, "pitch": 30}}
 do {"fly": false}
 do {"wait": 10}
 > effect give @s minecraft:hunger 60 255
@@ -2003,7 +2019,7 @@ do [{"fly": false}, {"slot": 0}]
 > forceload add 14432 13992 14448 14008
 > fill 14436 100 13996 14444 100 14004 minecraft:stone
 > fill 14436 101 13996 14444 105 14004 minecraft:air
-do {"look": {"from": [14440.5, 101, 14000.5], "yaw": 0, "pitch": 30}}
+do {"look": {"from": "14440 102.6 14000", "yaw": 0, "pitch": 30}}
 do {"fly": false}
 do {"wait": 10}
 > effect give @s minecraft:hunger 60 255
@@ -2081,7 +2097,7 @@ do [{"fly": false}, {"slot": 0}]
 > forceload add 14448 13992 14464 14008
 > fill 14452 100 13996 14460 100 14004 minecraft:stone
 > fill 14452 101 13996 14460 105 14004 minecraft:air
-do {"look": {"from": [14456.5, 101, 14000.5], "yaw": 0, "pitch": 30}}
+do {"look": {"from": "14456 102.6 14000", "yaw": 0, "pitch": 30}}
 do {"fly": false}
 do {"wait": 10}
 > effect give @s minecraft:hunger 60 255
@@ -2148,7 +2164,7 @@ do [{"fly": false}, {"slot": 0}]
 > forceload add 14464 13992 14480 14008
 > fill 14468 100 13996 14476 100 14004 minecraft:stone
 > fill 14468 101 13996 14476 105 14004 minecraft:air
-do {"look": {"from": [14472.5, 101, 14000.5], "yaw": 0, "pitch": 30}}
+do {"look": {"from": "14472 102.6 14000", "yaw": 0, "pitch": 30}}
 do {"fly": false}
 do {"wait": 10}
 > effect give @s minecraft:hunger 60 255
