@@ -61,7 +61,8 @@ public class TextBlockSpecialRender extends BlockEntityWithoutLevelRenderer {
          CompoundTag textDataTag = YuushyaDataTags.getTextData(itemStack);
          List<TransformTextData> transformDatas = new ArrayList<>();
          ITransformTextDataInventory.load(textDataTag, transformDatas);
-         if (ITransformTextDataInventory.of(transformDatas).isEmpty()) {
+         // Hidden layers are not drawn (as on the block); with no shown text the item shows the backdrop cube.
+         if (transformDatas.stream().noneMatch(transformData -> transformData.isShown && !transformData.textLines.isEmpty())) {
             mc.getBlockRenderer()
                .getModelRenderer()
                .renderModel(
@@ -77,7 +78,9 @@ public class TextBlockSpecialRender extends BlockEntityWithoutLevelRenderer {
                );
          } else {
             for (TransformTextData transformData : transformDatas) {
-               TextBlockEntityRender.renderLayer(mc.font, transformData, matrixStack, multiBufferSource, FULL_BRIGHT);
+               if (transformData.isShown) {
+                  TextBlockEntityRender.renderLayer(mc.font, transformData, matrixStack, multiBufferSource, FULL_BRIGHT);
+               }
             }
          }
       }

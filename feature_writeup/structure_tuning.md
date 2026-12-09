@@ -2077,6 +2077,11 @@ lower vanilla rate: plain pyramid 10% -> 5% of YUNG's temple slots, struck pyram
 87% of their slots (the only anchor whose rate changes in this batch; the 35% `desert_temple_ruins` share is of the
 slots YUNG's temple keeps).
 
+**Struck pyramids no longer lose AE2's coin flip (`meta-structures #2`, 2026-12-09).** AE2's meteorite structure skips half
+of its placements with a 50% coin flip, so a struck pyramid's meteorite part often failed and, with the meteorite as the
+meta's core, so did the meta. `AeMeteoriteHeightMixin` redirects that flip to true only while a meta builds the part
+(`MeteoriteHeights.inMeta()`); free meteorites keep AE2's 50% skip. Struck pyramids therefore appear at their full 8% share.
+
 **Floating islands (`creativeengineering:sky_island`).** Sky Structures' islands are features (3.26), which a meta can't
 place at a chosen spot (the feature rolls 150 in a million and picks its own spot in the chunk). So
 `kubejs/data/creativeengineering/worldgen/structure/sky_island.json` is a one-piece jigsaw over the mod's 9 templates

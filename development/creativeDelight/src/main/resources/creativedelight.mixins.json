@@ -87,7 +87,9 @@
     "farmersrespite.KettleKeepContentsMixin",
     "minecraft.ItemStackCookwareGlintMixin",
     "farmersrespite.CoffeeBushRemovedMixin",
-    "sliceanddice.SliceAndDiceMilkTagMixin"
+    "sliceanddice.SliceAndDiceMilkTagMixin",
+    "minecraft.WeedsNoReplantMixin",
+    "create.HarvesterWeedsMixin"
   ],
   "client": [
     "minecraft.BreakOverlayClipMixin",

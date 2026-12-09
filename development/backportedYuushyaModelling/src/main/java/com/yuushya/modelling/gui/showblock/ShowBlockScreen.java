@@ -343,14 +343,16 @@ public class ShowBlockScreen extends Screen {
             BlockState nextBlockState = YuushyaBlockStates.cycleState(this.getBlockState(), this.property, false);
             this.updateTransformData(TransformType.BLOCK_STATE, (double)Block.getId(nextBlockState));
          }).bounds(62, 197, 10, 20).build();
+         // Upstream: 40 wide at leftColumnX() - 50, too narrow for "No Collision"; grows to the left to fit its widest label.
+         int shapeWidth = ButtonUtils.fitWidth(this.font, 40, Arrays.stream(BlockShape.values()).map(BlockShape::getSymbol));
          CycleButton<BlockShape> shapeButton = CycleButton.builder(BlockShape::getSymbol)
             .displayOnlyValue()
             .withValues(BlockShape.values())
             .withInitialValue(TransformType.SHAPE.extractShape(this.blockEntity))
             .create(
-               this.leftColumnX() - 50,
+               this.leftColumnX() - 10 - shapeWidth,
                10,
-               40,
+               shapeWidth,
                20,
                Component.literal("shape"),
                (button, shape) -> this.updateTransformData(TransformType.SHAPE, (double)shape.ordinal())

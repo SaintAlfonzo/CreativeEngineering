@@ -83,6 +83,8 @@ public class CompatMixinPlugin extends GatedMixinPlugin {
 			Map.entry("FishingHookFeatherPullMixin", DOMESTICATION),
 			// Cozy's Improved Cats (cats.CozyCats)
 			Map.entry("CozyMessageGenderMixin", COZY),
+			// vanilla cat -> Cozy cat swap deferred out of the entity load (server-stability #8, SF-D13)
+			Map.entry("CozyCatReplaceDeferMixin", COZY),
 			// Alex's Mobs giant squid never flees cachalot whales (it fights them, mobs/SquidsAndWhales)
 			Map.entry("AmGiantSquidAvoidWhalesMixin", List.of("alexsmobs")),
 			// Alex's Mobs Fleet-Footed fix, from Raspberry Pie (W2-3); also needs its target's members (fleetFootedMatches)

@@ -194,6 +194,8 @@ public class CreativeDelight {
 		MinecraftForge.EVENT_BUS.register(com.SaintAlfonzo.creativedelight.crops.HoeHarvestTooltip.class);
 		// Water bucket / bottle soaks farmland soils (farming/crops #17)
 		MinecraftForge.EVENT_BUS.register(com.SaintAlfonzo.creativedelight.crops.WaterOnSoil.class);
+		// Weeds: any harvest removes them, never a replant (crops #61)
+		MinecraftForge.EVENT_BUS.register(com.SaintAlfonzo.creativedelight.crops.WeedHarvest.class);
 		modBus.addListener(CreativeDelight::commonSetup);
 	}
 

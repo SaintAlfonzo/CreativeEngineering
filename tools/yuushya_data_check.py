@@ -8,7 +8,7 @@ Upstream's 1.20.1 jar shipped 1.21 data (singular `recipe/` and `loot_table/` fo
 - pack.mcmeta pack_format 9
 - data/<ns>/ has no 1.21 singular folders; recipes in recipes/, loot in loot_tables/
 - every recipe parses, has a known type, result in the 1.19.2 form (crafting {"item": id[, "count"]}; stonecutting
-  "result": id + "count"), no "category", 52 recipes
+  "result": id + "count"), no "category", 53 recipes (52 upstream + the Text Block, mod-integration #111)
 - every loot table parses, entries name an item
 - every yuushya: id a recipe or loot table names is registered in the source (ItemRegistry / BlockRegistry)
 - every literal lang key in the Java source, every registered item/block name and the enum-built screen keys
@@ -25,7 +25,7 @@ ROOT = Path(__file__).resolve().parent.parent
 PROJ = ROOT / 'development' / 'backportedYuushyaModelling'
 RES = PROJ / 'src' / 'main' / 'resources'
 SRC = PROJ / 'src' / 'main' / 'java'
-EXPECTED_RECIPES = 52
+EXPECTED_RECIPES = 53
 VANILLA_KEYS = {'narration.edit_box', 'narrator.select', 'options.generic_value', 'options.percent_value'}
 
 errors = []
@@ -122,7 +122,7 @@ def check_data(ids):
 			walk_items(d, where, ids)
 	if n != EXPECTED_RECIPES:
 		err(f'{n} recipes, expected {EXPECTED_RECIPES}')
-	for t in ('showblock', 'itemblock'):
+	for t in ('showblock', 'itemblock', 'textblock'):
 		if not (RES / 'data' / 'yuushya' / 'loot_tables' / 'blocks' / f'{t}.json').is_file():
 			err(f'loot_tables/blocks/{t}.json missing')
 

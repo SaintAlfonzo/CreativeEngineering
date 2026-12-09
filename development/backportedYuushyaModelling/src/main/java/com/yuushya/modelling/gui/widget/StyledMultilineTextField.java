@@ -16,6 +16,7 @@ import net.minecraft.network.chat.Component;
 import net.minecraft.network.chat.FormattedText;
 import net.minecraft.network.chat.MutableComponent;
 import net.minecraft.network.chat.Style;
+import org.jetbrains.annotations.Nullable;
 import net.minecraft.util.Mth;
 
 /**
@@ -38,6 +39,10 @@ public class StyledMultilineTextField {
    private int characterLimit = Integer.MAX_VALUE;
    private Runnable cursorListener = () -> {
    };
+   // A color or font picked with nothing selected (upstream dropped it): applies to the text typed or pasted next, then
+   // the run continues it. Null when none is waiting.
+   @Nullable
+   private Style pendingStyle;
 
    /** editListener hears the user's edits, not setValue. */
    public StyledMultilineTextField(StringSplitter splitter, int width, Consumer<List<Component>> editListener) {
@@ -66,6 +71,7 @@ public class StyledMultilineTextField {
    }
 
    public void setValue(List<Component> components) {
+      this.pendingStyle = null;
       this.replaceComponents(components);
       this.cursor = this.plainText.length();
       this.selectCursor = this.cursor;
@@ -94,6 +100,10 @@ public class StyledMultilineTextField {
          // default color and font; it goes where the cursor is and continues the run there.
          StyledMultilineTextField.StringView selection = this.getSelected();
          Style style = component.getStyle().applyTo(this.styleAt(this.hasSelection() ? selection.beginIndex : selection.beginIndex - 1));
+         if (this.pendingStyle != null && !this.hasSelection() && !insertText.isEmpty()) {
+            style = this.pendingStyle.applyTo(style);
+            this.pendingStyle = null;
+         }
          List<Component> newComponents = this.slice(0, selection.beginIndex);
          if (!insertText.isEmpty()) {
             newComponents.add(Component.literal(insertText).setStyle(style));
@@ -125,6 +135,11 @@ public class StyledMultilineTextField {
          this.onValueChange();
          this.editListener.accept(this.getComponents());
       }
+   }
+
+   /** Changes the style the text typed next gets (used when nothing is selected). */
+   public void applyStyleToNextText(UnaryOperator<Style> change) {
+      this.pendingStyle = change.apply(this.pendingStyle == null ? Style.EMPTY : this.pendingStyle);
    }
 
    /** The style of the character at index (clamped to the text). */

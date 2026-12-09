@@ -325,6 +325,7 @@ glow chalk marks wash off with soap like plain marks (assumed yes, to nothing).
 - [ ] **DY-11:** soap a colored glow wool: white glow wool; soap again: plain wool; glow ink on wool: glow wool.
 - [ ] **DY-12:** dye a Botania flower with dye and soap: nothing. Colored water: dye interaction off. Turtle with a water bucket:
   dye stays. *2026-12-04 scratch server FAILED (r1204, SQ-W2G-09): blue dye turns `botania:red_mystical_flower` into `botania:blue_mystical_flower` in the world.*
+  *Soap half fixed 2026-12-09 (`dyeing #9`): soap now honors `#creativecompat:no_world_dye` like dye (`SupplementariesSoapUndyedMixin`); retest both halves.*
 - [ ] **DY-14:** crushed glow ink dye on white wool and carpet: glow version in the dye colour. Chalk on wool and carpet dyes it; glow chalk gives the glow version; glow ink costs 1 per block.
 - [ ] **DY-13:** shears on overgrown algal bricks and floral mossy cobblestone; hoe on muddy mangrove roots; soap on one of each of
   the 3.6 states.

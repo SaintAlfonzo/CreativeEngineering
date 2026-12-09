@@ -146,7 +146,7 @@ nutrition / saturation modifier. Stack is the item's own max stack. "Returns" is
 | Item (id) | Values | Stack, returns | On eat | Recipe |
 |---|---|---|---|---|
 | Ardent Sauce (`ardentsauce`) | 4 / 0.3, drink | 64, bowl | | pot: 2 blaze powder + bowl |
-| Blazing Apple (`blazingapple`) | 5 / 0.6, always edible | 64 | Fire Resistance II 30 s, Absorption III 30 s | 4 blaze powder + apple. *overlaps w/ the golden apple tier (`golden` overlay)* |
+| Blazing Apple (`blazingapple`) | 5 / 0.6, always edible | 64 | Fire Resistance I 30 s, Absorption III 30 s | 4 blaze powder + apple. *overlaps w/ the golden apple tier (`golden` overlay)* |
 | Blazing Ale (`blazingale`) | 4 / 0.2, always edible, drink, fire-proof item | 16, bottle | Fire Resistance II 30 s | pot: 2 blaze powder + sugar + bottle. No alcohol effect despite the name |
 | Emitting Cookie (`blazecookie`) | 3 / 0.3 | 64 | Strength III 18 s | 2 wheat + blaze rod -> 8 |
 | Magma Brownie (`magmabrownie`) | 6 / 0.6 | 64 | Absorption III 30 s, Fire Resistance II 60 s | blaze powder + carrot + magma cream + Ardent Sauce |
@@ -599,7 +599,7 @@ All three raw items are cabbage roll ingredients. The pack's End barbecue stick 
 - [ ] **HTD-17:** Eat Trembling cookie -> an endermite appears
 - [x] **HTD-18:** Eat Ender Substance at 20 health -> 8 damage, Resistance IV 30 s *2026-12-04 scratch server PASSED (r1204, SQ-W2FP-06).*
 - [ ] **HTD-19:** AppleSkin / JEED on Blazing Apple, Glow Wax Shuffle -> the effects show (D10)
-- [ ] **HTD-20:** Eat Blazing Apple -> Fire Resistance and Absorption apply once each (no double from procedure and properties) *2026-12-04 scratch server FAILED (r1204, SQ-W2FP-06): Blazing Apple gives Fire Resistance I (amplifier 0) for 30 s, this text says II; Absorption III ok (owner question 12).*
+- [ ] **HTD-20:** Eat Blazing Apple -> Fire Resistance I and Absorption III apply once each (no double from procedure and properties) *2026-12-04 scratch server FAILED (r1204, SQ-W2FP-06): Blazing Apple gives Fire Resistance I (amplifier 0) for 30 s, the text said II, now I (DF15, 2026-12-09); Absorption III ok (owner question 12).*
 - [ ] **HTD-21:** Tooltips on 5 Hostile items -> no flavor line (D11); effect lines present
 - [x] **HTD-22:** Cookies in JEI -> oven only, on cookie dough; no grid recipe *2026-12-04 scratch server PASSED (r1204, SQ-W3D-05).*
 - [x] **HTD-23:** Rotten / Green Pie -> oven on pie crust *2026-12-04 scratch server PASSED (r1204, SQ-W2FR-03).*

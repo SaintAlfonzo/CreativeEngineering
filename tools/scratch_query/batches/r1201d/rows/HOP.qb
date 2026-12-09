@@ -624,10 +624,10 @@ look `remainder 3`; basin slots empty both times; use PASS (or not SUCCESS) and 
 @@text SQ-HOP-04 (section 1) was rewritten for the same change: run it beside these.
 @@text
 @@table
-## SQ-HOP-12 | hops vine ages 0 to 2: tree fertilizer, IE and Botania fertilizer, organic mash, manure grow it one age and are used up; a feather passes
+## SQ-HOP-12 | hops vine ages 0 to 2: tree fertilizer, IE and Botania fertilizer, manure grow it one age and are used up; organic mash runs bone meal 3 times (age 1 -> 3, one mash used); a feather passes
 @group A
 @commands per item a log at x -60 520 and `hearthandharvest:hops_vine[north=true,age=1]` at x -60 521; `/cdevtest use x -60 521 held=ITEM*2 face=north`; feather on an age 1 vine
-@pass each fertilizer: `main=ITEM*1`, state `age=2`; the feather: `main=minecraft:feather*2`, state still `age=1`; no hops item dropped
+@pass each fertilizer except mash: `main=ITEM*1`, state `age=2`; organic mash on the age 1 vine: `main=vintagedelight:organic_mash*1`, state `age=3` (3 ages, capped at 3); the feather: `main=minecraft:feather*2`, state still `age=1`; no hops item dropped
 @fails `HopsVineBlock.use` (`isFertilizer`, `#creativedelight:bonemeal_like`, `#hearthandharvest:bonemeal_substitutes`); tags not loaded: SQ-HOP-14
 @reviewed 2026-11-20
 > forceload add 650 500 680 540
@@ -653,7 +653,7 @@ look `remainder 3`; basin slots empty both times; use PASS (or not SUCCESS) and 
 expect verb=use main=create:tree_fertilizer\*1 off=empty state="?hearthandharvest:hops_vine\[age=2,
 expect verb=use main=immersiveengineering:fertilizer\*1 off=empty state="?hearthandharvest:hops_vine\[age=2,
 expect verb=use main=botania:fertilizer\*1 off=empty state="?hearthandharvest:hops_vine\[age=2,
-expect verb=use main=vintagedelight:organic_mash\*1 off=empty state="?hearthandharvest:hops_vine\[age=2,
+expect verb=use main=vintagedelight:organic_mash\*1 off=empty state="?hearthandharvest:hops_vine\[age=3,
 expect verb=use main=hearthandharvest:manure\*1 off=empty state="?hearthandharvest:hops_vine\[age=2,
 expect verb=use main=minecraft:feather\*2 off=empty state="?hearthandharvest:hops_vine\[age=1,
 reject verb=items .*hearthandharvest:hops:

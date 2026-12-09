@@ -27,6 +27,7 @@ import net.minecraft.client.renderer.GameRenderer;
 import net.minecraft.network.chat.Component;
 import net.minecraft.network.chat.Style;
 import net.minecraft.network.chat.TextColor;
+import net.minecraft.resources.ResourceLocation;
 
 public class StyledMultiLineEditBox extends AbstractScrollWidget {
    private static final int CURSOR_COLOR = -3092272;
@@ -222,13 +223,23 @@ public class StyledMultiLineEditBox extends AbstractScrollWidget {
       this.textField.applyStyleToSelection(change);
    }
 
+   // With nothing selected these set the style of the text typed next at the cursor (upstream did nothing).
    public void setColorTextStyle() {
       int color = this.screen.colorWidget.getColor() & 16777215;
-      this.applyStyle(style -> style.withColor(color));
+      this.applyStyleOrNext(style -> style.withColor(color));
    }
 
    public void setFontTextStyle() {
-      this.applyStyle(style -> style.withFont(this.screen.fontList.getSelectedFont()));
+      ResourceLocation font = this.screen.fontList.getSelectedFont();
+      this.applyStyleOrNext(style -> style.withFont(font));
+   }
+
+   private void applyStyleOrNext(UnaryOperator<Style> change) {
+      if (this.textField.hasSelection()) {
+         this.textField.applyStyleToSelection(change);
+      } else {
+         this.textField.applyStyleToNextText(change);
+      }
    }
 
    public void clearStyle() {

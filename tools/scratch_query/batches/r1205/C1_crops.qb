@@ -283,7 +283,6 @@ look CR-66: stage 3 salmonberry "(Harvestable)" in the default shot, gone with t
 @family server/blocks/farming
 @group A
 @commands fake-player right clicks (`cdevtest use`) on ripe flax top / bottom, ripe weeds (empty hand, hoe), a ripe bottom tomato vine and a vine on a rope, an iron hoe under a ripe glow berry vine; weed item on rich farmland, rich soil, fertile soil
-@pass CR-09: flax top half nothing, bottom half harvested, replanted, top gone; CR-16 / CR-108: ripe weeds nothing with an empty hand or a hoe; broken they drop dandelions and weeds (CR-16 "back at stage 0" is replaced by CR-108's no replant, crops.md G8); CR-17: bottom vine replanted at stage 0, rope vine picked back to stage 0; CR-20: only the tip in range is picked; CR-109: the weed item places on all three soils
 @fails the right-click harvest rules (Creative Delight harvest), weeds placement tag
 @code development/creativeDelight/src/main
 @from CR-09 CR-16 CR-17 CR-20 CR-108 CR-109

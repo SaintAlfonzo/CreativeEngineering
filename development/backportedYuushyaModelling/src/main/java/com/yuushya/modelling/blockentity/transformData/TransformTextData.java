@@ -19,7 +19,9 @@ public class TransformTextData implements ITransformDataProvider {
    public List<String> textLines = new ArrayList<>();
    public boolean isCulled = false;
    public boolean isMirror = false;
-   public boolean isShown = false;
+   // Upstream: false, which did not matter while hidden layers were still drawn. Now that they are not, a new or reset
+   // layer (the block's first layer, which takes text without the add button) starts shown.
+   public boolean isShown = true;
 
    public TransformTextData() {
    }
@@ -56,7 +58,7 @@ public class TransformTextData implements ITransformDataProvider {
       this.textLines.clear();
       this.isCulled = false;
       this.isMirror = false;
-      this.isShown = false;
+      this.isShown = true;
    }
 
    public void load(CompoundTag compoundTag) {
@@ -68,7 +70,7 @@ public class TransformTextData implements ITransformDataProvider {
       this.scales.set(listTagScales.getFloat(0), listTagScales.getFloat(1), listTagScales.getFloat(2));
       this.isCulled = compoundTag.getBoolean("Culled");
       this.isMirror = compoundTag.getBoolean("Mirrored");
-      this.isShown = compoundTag.getBoolean("isShown");
+      this.isShown = !compoundTag.contains("isShown") || compoundTag.getBoolean("isShown");
       this.textLines.clear();
       ListTag textListTag = compoundTag.getList("TextLines", 8);
 
