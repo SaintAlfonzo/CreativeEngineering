@@ -1,12 +1,13 @@
 # Scratch runner claim
 
 One session runs scratch servers or clients at a time (skill `scratch-test`, part B1). Claim this file before
-Updated: 2026-12-08 18:50
+Updated: 2026-12-08 21:45
 State: idle
 Runner: none
 ETA: none
 Phase: none
 Run: none
+Previous: r1208oxd finished 2026-12-08 21:40: Creative Oxidation render captures CQ-OXD-10 to -43, 317 shots, 34 LOOK (owner), black aged pipes-sheet faces (mod-integration #139); [scratch_run_2026-12-08b.md](scratch_run_2026-12-08b.md) 8
 Previous: r1208fr stopped 2026-12-08 18:48 (owner wrap-up): 9/34 steps, 19 rows PASS 15, FAIL 2, BATCH-FAULT 2; resumable `qrun.py drive resume r1208fr`, tail batches r1208/ not run; [scratch_run_2026-12-08.md](scratch_run_2026-12-08.md) 8
 Previous: r2 finished 2026-12-08 07:10: plan_performance round 2, #36 4 ramps fault before 4x, #37 STRS-35/-36 fault (chunk waits, performance-and-server #40), #39 STRS-40 to -44 PASS, #38 10 h soak PASS; [scratch_run_2026-12-07.md](scratch_run_2026-12-07.md) 1
 Previous: r1207rft finished 2026-12-07 13:05: SQ-RFT-09 FAIL (room-for-two-fork #8), SQ-RFT-01 LOOK; scratch_run_2026-12-06d.md 1; next runner: round 2 session creativeengineering2-c8
