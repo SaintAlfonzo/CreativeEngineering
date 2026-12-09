@@ -298,8 +298,9 @@ global.jeiOrder.define({
 			// Oxidized Copper (plan_creative_oxidation.md R17, writeup 12.7): Creative Oxidation's staged and waxed
 			// variants (item NBT on the plain ids); the plain items stay where they are. By block in the plain items'
 			// order, then exposed, weathered, oxidized, then waxed unaffected to waxed oxidized. No ids listed: any
-			// item carrying the stage keys lands here, so the target list can grow in the member alone.
-			{ id: 'oxidized_copper', nbt: jeiOxidizedVariants },
+			// item carrying the stage keys lands here, so the target list can grow in the member alone. atEnd: after
+			// every unplaced item, at the end of the list (jei-ordering #9).
+			{ id: 'oxidized_copper', atEnd: true, nbt: jeiOxidizedVariants },
 		],
 
 		multiblock: [

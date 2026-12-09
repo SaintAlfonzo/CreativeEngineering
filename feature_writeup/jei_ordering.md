@@ -588,7 +588,9 @@ Built 2026-11-25 (`jei-ordering #9`; Creative Compat `PackIngredientOrder`, `fun
   keys lands there. Inside the node: by the plain (NBT-less) element of the same item's own sort key (its place in
   the tree, or JEI's order when it is unplaced), then the entry's position. Stacks with NBT no entry matches follow
   their item as before. Entries make no tag; the report still lists ids only (variants under their item's path).
-- `item` tree: `oxidized_copper` after `storage_delight`, entries `CreativeOxidationStage` + `CreativeOxidationWaxed`
+- `item` tree: `oxidized_copper` after `storage_delight`, with `atEnd: true` (`jei-ordering #9`, which took in `#10`):
+  a node option that sorts the node and its children after every unplaced ingredient of the type, so the family is the
+  end of the item list (placed sorted before unplaced, so it sat near the top, where the owner did not find it); entries `CreativeOxidationStage` + `CreativeOxidationWaxed`
   in the order exposed, weathered, oxidized, waxed unaffected, waxed exposed, waxed weathered, waxed oxidized. The
   plain Create copper items are unplaced, so they keep JEI's own order and the family follows it block by block.
 - Every variant is listed because Creative Oxidation registers a JEI subtype interpreter on its target items

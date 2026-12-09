@@ -41,9 +41,6 @@ create:block/smart_pipe_2
 create:block/spout
 create:block/valve_handle/valve_handle_copper
 create:item/copper_door
-createdeco:block/copper_coinstack_bottom
-createdeco:block/copper_coinstack_side
-createdeco:block/copper_coinstack_top
 createdeco:block/palettes/cage_lamp/copper_lamp
 createdeco:block/palettes/catwalks/copper_catwalk
 createdeco:block/palettes/catwalks/copper_catwalk_connected
@@ -59,7 +56,6 @@ createdeco:block/palettes/metal_bars/copper_bars_overlay
 createdeco:block/palettes/sheet_metal/copper_sheet_metal
 createdeco:block/palettes/sheet_metal/copper_sheet_metal_connected
 createdeco:block/palettes/support/copper_support
-createdeco:item/copper_coinstack
 createdeco:item/locked_copper_door
 design_decor:block/copper_large_chain
 design_decor:block/copper_light

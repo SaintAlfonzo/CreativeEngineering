@@ -42,8 +42,6 @@ public final class OxidationTargets {
 		"createdeco:copper_bars_overlay",
 		"createdeco:copper_catwalk",
 		"createdeco:copper_catwalk_stairs",
-		// upstream's createdeco:copper_coinstack (Create Deco 2.x block id); in 1.3.3 copper_coinstack is the item
-		"createdeco:copper_coinstack_block",
 		"createdeco:copper_hull",
 		"createdeco:copper_mesh_fence",
 		"createdeco:copper_sheet_metal",
@@ -58,10 +56,10 @@ public final class OxidationTargets {
 	public static final Set<String> BLOCK_IDS = Set.copyOf(ORDERED_BLOCK_IDS);
 
 	/**
-	 * Target blocks whose item is not a BlockItem of the block: item id -> block id. Create Deco 1.3.3's coin stack block
-	 * drops and is placed by the plain item createdeco:copper_coinstack (CoinStackItem).
+	 * Target blocks whose item is not a BlockItem of the block: item id -> block id. Empty since Create Deco's copper
+	 * coin stack left the targets (no copper coin ages, item or block: plan R19).
 	 */
-	public static final Map<String, String> PLACER_ITEMS = Map.of("createdeco:copper_coinstack", "createdeco:copper_coinstack_block");
+	public static final Map<String, String> PLACER_ITEMS = Map.of();
 
 	/** The id of the block Registrate is constructing on this thread, or null. */
 	private static final ThreadLocal<String> PENDING = new ThreadLocal<>();

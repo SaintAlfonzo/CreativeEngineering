@@ -13,7 +13,7 @@ import net.minecraft.world.level.block.Blocks;
 import net.minecraft.world.level.material.Fluids;
 
 /**
- * Headless checks of Creative Oxidation (plan_creative_oxidation.md P1, P2, P6): the 34 target ids, the staged art, the B1 decision that
+ * Headless checks of Creative Oxidation (plan_creative_oxidation.md P1, P2, P6): the 33 target ids, the staged art, the B1 decision that
  * StateDefinitionBuilderMixin asks (properties only while Registrate builds a target id; vanilla iron bars and doors,
  * built outside Registrate, and create:andesite_casing get none), the B2 random tick decisions, the aging chances, the
  * item NBT round trip and the creativeoxidation:staged matching rule (R10).
@@ -48,10 +48,10 @@ public class CreativeOxidationTest {
 
 		// target list (plan 2.1 + 2.2)
 		List<String> ids = OxidationTargets.ORDERED_BLOCK_IDS;
-		check(ids.size() == 34, "34 target ids (" + ids.size() + ")");
+		check(ids.size() == 33, "33 target ids (" + ids.size() + ")");
 		check(new HashSet<>(ids).size() == ids.size(), "no duplicate target id");
 		check(ids.stream().filter(i -> i.startsWith("create:")).count() == 18, "18 Create ids");
-		check(ids.stream().filter(i -> i.startsWith("createdeco:")).count() == 14, "14 Create Deco ids");
+		check(ids.stream().filter(i -> i.startsWith("createdeco:")).count() == 13, "13 Create Deco ids (the copper coin stack left out, R19)");
 		check(ids.stream().filter(i -> i.startsWith("design_decor:")).count() == 2, "2 Design n' Decor ids (the 11 without fitting upstream art left out)");
 		String tag = java.nio.file.Files.readString(java.nio.file.Path.of(
 				"development/creativeEngineering/members/creativeoxidation/src/main/resources/data/creativeoxidation/tags/blocks/oxidizable_blocks.json"));
@@ -75,7 +75,7 @@ public class CreativeOxidationTest {
 				if (!java.nio.file.Files.exists(java.nio.file.Path.of(file))) missingArt.add(file);
 			}
 		}
-		check(manifest.size() == 62 && missingArt.isEmpty(), "62 manifest sprites, each with 3 staged PNGs (missing " + missingArt + ")");
+		check(manifest.size() == 58 && missingArt.isEmpty(), "58 manifest sprites, each with 3 staged PNGs (missing " + missingArt + ")");
 		long partials = 0;
 		for (String stage : List.of("exposed", "weathered", "oxidized")) {
 			for (String part : List.of("steam_engine/gauge", "steam_engine/gauge_dial", "portable_fluid_interface/block_top",
@@ -173,12 +173,12 @@ public class CreativeOxidationTest {
 		check(!OxidationRules.dropKeepsStage(false, true, OxidationStage.OXIDIZED), "keepStageOnBreak off: drops plain");
 		check(!OxidationRules.dropKeepsStage(true, false, OxidationStage.UNAFFECTED), "plain block: nothing written");
 		check(OxidationTargets.isTargetItem("create:fluid_pipe", "create:fluid_pipe"), "fluid pipe item takes the stage");
-		check(OxidationTargets.isTargetItem("createdeco:copper_coinstack", null), "coin stack item (not a BlockItem) takes the stage");
+		// no copper coin ages, item or block (plan R19)
+		check(!OxidationTargets.isTarget("createdeco:copper_coinstack_block") && !OxidationTargets.isTargetItem("createdeco:copper_coinstack", null)
+				&& OxidationTargets.PLACER_ITEMS.isEmpty(), "copper coin stack is no target, its coin item stays plain");
 		check(!OxidationTargets.isTargetItem("minecraft:copper_ingot", null) && !OxidationTargets.isTargetItem("create:andesite_casing", "create:andesite_casing"),
 				"other drops stay plain");
-		check("createdeco:copper_coinstack_block".equals(OxidationTargets.placedBlockOf("createdeco:copper_coinstack"))
-				&& OxidationTargets.placedBlockOf("create:fluid_pipe") == null, "placer item map");
-		check(OxidationTargets.isTarget(OxidationTargets.PLACER_ITEMS.get("createdeco:copper_coinstack")), "placer item places a target");
+		check(OxidationTargets.placedBlockOf("createdeco:copper_coinstack") == null && OxidationTargets.placedBlockOf("create:fluid_pipe") == null, "placer item map empty");
 		net.minecraft.network.chat.Component base = net.minecraft.network.chat.Component.literal("Fluid Pipe");
 		net.minecraft.network.chat.Component named = OxidationItemData.displayName(weatheredWaxed, base);
 		check(named.getContents() instanceof net.minecraft.network.chat.contents.TranslatableContents tc

@@ -57,7 +57,7 @@ public final class OxidationClient {
 	private static void onBakingCompleted(ModelEvent.BakingCompleted event) {
 		QuadRemapper.clearCaches();
 		OxidizedModel.STAGE_MODELS.clear();
-		// block ids plus the item ids of their items (createdeco:copper_coinstack_block drops createdeco:copper_coinstack)
+		// block ids plus the item ids of their items
 		Set<String> ids = new HashSet<>(OxidationTargets.BLOCK_IDS);
 		for (String blockId : OxidationTargets.BLOCK_IDS) {
 			ResourceLocation id = ResourceLocation.tryParse(blockId);

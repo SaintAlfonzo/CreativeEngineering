@@ -60,7 +60,8 @@ import java.util.function.Consumer;
  * <p>Order: ingredient type (definition {@code types}), then placed before unplaced, then the path (defined nodes in
  * definition order, undefined path segments after them by name; a node's own members before its children's), then
  * the leaf's sort chain ({@code list}, {@code mod}, {@code name}, {@code creative}), then JEI's own order. Unplaced
- * ingredients keep JEI's own order (its {@code IngredientSortStages}), after every placed one of their type.
+ * ingredients keep JEI's own order (its {@code IngredientSortStages}), after every placed one of their type. A node
+ * with {@code atEnd: true} (and everything under it) goes after the unplaced ones instead, at the end of the list.
  *
  * <p>NBT variants follow their item, except where a node's {@code nbt} entries name them: an item stack whose tag
  * holds every key and value of an entry sits at that node (the entry with the most keys wins; on a tie the first in
@@ -239,7 +240,7 @@ public final class PackIngredientOrder {
 					keys.put(plain, base);
 				}
 				if (base == null) base = idKey(element, typeRank, fallback, helper, ingredient, id, placed, typeKey);
-				return new Key(typeRank, rule.placement.ranks, rule.placement.names, new Object[]{base, rule.index}, fallback);
+				return new Key(typeRank, rule.placement.atEnd, rule.placement.ranks, rule.placement.names, new Object[]{base, rule.index}, fallback);
 			}
 		}
 		return idKey(element, typeRank, fallback, helper, ingredient, id, placed, typeKey);
@@ -249,7 +250,7 @@ public final class PackIngredientOrder {
 	private static <V> Key idKey(IListElement<V> element, int typeRank, long fallback, IIngredientHelper<V> helper,
 								 V ingredient, @Nullable ResourceLocation id, Placements placed, String typeKey) {
 		Placement placement = id == null ? null : placed.get(typeKey, id);
-		if (placement == null) return new Key(typeRank, null, null, NO_LEAF, fallback);
+		if (placement == null) return new Key(typeRank, false, null, null, NO_LEAF, fallback);
 
 		Node node = placement.node;
 		List<String> sort = node != null && node.sort != null ? node.sort : DEFAULT_SORT;
@@ -273,7 +274,7 @@ public final class PackIngredientOrder {
 				default -> { }
 			}
 		}
-		return new Key(typeRank, placement.ranks, placement.names, Arrays.copyOf(leaf, n), fallback);
+		return new Key(typeRank, placement.atEnd, placement.ranks, placement.names, Arrays.copyOf(leaf, n), fallback);
 	}
 
 	// ------------------------------------------------------------------------------------------------
@@ -320,13 +321,15 @@ public final class PackIngredientOrder {
 	// Sort key
 	// ------------------------------------------------------------------------------------------------
 
-	private record Key(int typeRank, @Nullable int[] ranks, @Nullable String[] names, Object[] leaf, long fallback)
+	private record Key(int typeRank, boolean atEnd, @Nullable int[] ranks, @Nullable String[] names, Object[] leaf, long fallback)
 			implements Comparable<Key> {
 
 		@Override
 		@SuppressWarnings({"unchecked", "rawtypes"})
 		public int compareTo(Key o) {
 			int c = Integer.compare(typeRank, o.typeRank);
+			if (c != 0) return c;
+			c = Boolean.compare(atEnd, o.atEnd); // atEnd nodes after the unplaced
 			if (c != 0) return c;
 			if (ranks == null || o.ranks == null) {
 				if (ranks != o.ranks) return ranks == null ? 1 : -1; // placed first
@@ -365,6 +368,8 @@ public final class PackIngredientOrder {
 		final Map<ResourceLocation, Integer> listIndex = new LinkedHashMap<>();
 		/** {@code nbt} entries: key -> wanted value (JSON string, number or boolean), in definition order. */
 		final List<Map<String, JsonElement>> nbt = new ArrayList<>();
+		/** {@code atEnd}: this node and its children sort after every unplaced ingredient of the type. */
+		boolean atEnd;
 		final Map<String, Node> children = new LinkedHashMap<>();
 
 		Node(String type, List<String> path, @Nullable List<String> sort, @Nullable List<String> modOrder) {
@@ -455,6 +460,7 @@ public final class PackIngredientOrder {
 					ResourceLocation rl = ResourceLocation.tryParse(entry);
 					if (rl != null) node.listIndex.putIfAbsent(rl, node.listIndex.size());
 				}
+				node.atEnd = o.has("atEnd") && o.get("atEnd").getAsBoolean();
 				if (o.has("nbt") && o.get("nbt").isJsonArray()) {
 					for (JsonElement entry : o.getAsJsonArray("nbt")) {
 						if (!entry.isJsonObject() || entry.getAsJsonObject().size() == 0) continue;
@@ -490,8 +496,11 @@ public final class PackIngredientOrder {
 		final String[] names;
 		@Nullable final Node node;
 		final String source; // "tag" or "list"
+		/** A node on the path has {@code atEnd}. */
+		final boolean atEnd;
 
-		Placement(List<String> segs, int[] ranks, String[] names, @Nullable Node node, String source) {
+		Placement(List<String> segs, int[] ranks, String[] names, @Nullable Node node, String source, boolean atEnd) {
+			this.atEnd = atEnd;
 			this.segs = segs;
 			this.ranks = ranks;
 			this.names = names;
@@ -587,17 +596,19 @@ public final class PackIngredientOrder {
 			int[] ranks = new int[segs.size()];
 			String[] names = new String[segs.size()];
 			Node node = def.roots.get(typeKey);
+			boolean atEnd = false;
 			for (int i = 0; i < segs.size(); i++) {
 				names[i] = segs.get(i);
 				if (node != null) {
 					ranks[i] = node.rankOf(segs.get(i));
 					node = node.children.get(segs.get(i));
+					if (node != null && node.atEnd) atEnd = true;
 				} else {
 					ranks[i] = Integer.MAX_VALUE;
 				}
 			}
 			if (node == null) undefinedPaths.add(typeKey + ":" + String.join("/", segs));
-			return new Placement(segs, ranks, names, node, source);
+			return new Placement(segs, ranks, names, node, source, atEnd);
 		}
 
 		private static int comparePaths(Placement a, Placement b) {

@@ -37,6 +37,8 @@
 //                                                             //   at this node (most keys wins, then the first entry);
 //                                                             //   order: the plain item's own place, then entry order.
 //                                                             //   Values: string, number, boolean (a byte 0/1 tag)
+//     atEnd:    true,                                         // this node and its children sort after every unplaced
+//                                                             //   ingredient of the type (the end of the list)
 //   }
 // A node holds its own members before its children's. Multiblocks have no registry: their nodes place by `list`
 // only. An ingredient's deepest creativecompat:jei/... tag is its place; see the writeup for conflicts.
@@ -143,6 +145,7 @@ global.jeiOrder = {
 					else out.nbt.push(plain)
 				})
 			}
+			if (node.atEnd) out.atEnd = true
 			if (node.from) out.from = this._strings(node.from)
 			if (node.except) out.except = this._strings(node.except)
 			if (node.except && !node.from) console.warn('global.jeiOrder: ' + type + ' node "' + path + '" has `except` but no `from`')
