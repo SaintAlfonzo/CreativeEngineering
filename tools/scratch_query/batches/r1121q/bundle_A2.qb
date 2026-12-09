@@ -1,11 +1,15 @@
 @@section 1
 @@title bundle A2 (run batch, not queue rows): DEP.qb DNR.qb DRK.qb EX.qb FDI.qb FF.qb FO.qb GLD.qb HOP.qb IP.qb IPO.qb JFP.qb
+@@family server/data/food
+@@feature mixed_jars
 @@date 2026-11-21
 @@phase server
 @@text Run-only copy of plan rows that share one group A boot (qbundle.py); the queue rows stay in rows/*.qb.
 @@table
 
 ## SQ-DEP-05 | rain puts out an open-sky campfire on stone, not one on a coal block; the douse tag is present
+@family server/blocks/pack
+@feature creative_split
 @group A
 @commands Same boot: `/setblock` a `minecraft:campfire` under open sky and one on a `minecraft:coal_block` beside it, `/weather thunder`, wait 400 ticks, then `/execute if block <pos> minecraft:campfire[lit=false]` for each; `/dumpall`, `grep -c "creativecommon:campfire/rain_douses" kubejs/exported/tags/block_tags.json`
 @pass open-sky campfire out, the one on coal lit; tag present (1)
@@ -36,6 +40,8 @@ reject \[cdevtest\] .*done=0
 look the row's /dumpall grep is replaced by the live tag query (same tag)
 
 ## SQ-DNR-O-02 | 
+@family server/player/farming
+@feature creative_delight ends_delight ocean_delight
 @group A
 @commands Eat Shrimp Stew, Bowl of Paella, Sea Grape, Sea Grape Juice and Nautilus Juice; use the paella and pufferfish with and without a bowl; knife the sponge cake, then eat from it; bone meal a sea grape plant; brew Awkward + Elder Guardian Eye, then + redstone, + glowstone
 @pass Bowls, bottle and shell come back; Comfort 4:00 (paella), Nourishment 4:00 (shrimp stew) by the pack rule (upstream 5:00), Instant Breath (air full) apply, with blue tooltip lines; no bowl gives "You need a Bowl to eat this."; the empty paella pan is picked up (pan + skillet); a slice drops; bone meal adds a plant; the three Mining Fatigue potions brew and JEI shows them
@@ -110,6 +116,8 @@ reject (\[cdevtest\] .*done=0|verb=pbot\.\S+ .*error=|Unknown item|No player was
 look the five player lines: Comfort 4:00, Nourishment 4:00, Instant Breath (air=300) after the right food; the sea grape count above 1 after the bone meal; the empty paella pan pick-up (pan + skillet), the "You need a Bowl" message, the blue tooltip lines and JEI are client (CQ)
 
 ## SQ-DRK-01 | drink scripts load clean; 14 items and 17 fluids registered
+@family server/entities/food
+@feature creative_delight_drinks
 @group A
 @commands Boot; `grep -nE "Error occurred while handling event\|drinks.js\|drink_tags.js\|kettle.js" logs/latest.log logs/kubejs/startup.log logs/kubejs/server.log \| head -30`; `grep -n "\[NCH\]" logs/kubejs/server.log \| grep -iE "tea\|juice\|coffee\|latte\|nectar" \| head`
 @pass No error; no NCH warning naming a drink; no duplicate recipe id; startup registers the 14 items and 17 fluids (`/give @p creativeengineering:kiwi_tea`, `creativeengineering:peach_juice` work)
@@ -169,6 +177,7 @@ reject (Unknown (item|block|block type|entity)|does not (have|accept)|Incorrect 
 look the pickerelweed and sea grape fluids may be another mod's (abnormals_delight / oceanic_delight) when the fluid dict maps them there; 14 + 3 non-empty tags
 
 ## SQ-DRK-04 | spout fills a bottle from Kiwi Tea (diagnostic: recipe presence)
+@feature creative_delight_drinks
 @group A
 @commands Spout and Item Drain: fill a glass bottle from 250 mB of `creativeengineering:kiwi_tea`, `lychee_juice`, `chorus_tea`, `sea_grape_juice` (creative fluid tank); drain a Kiwi Tea back
 @pass each fills one bottle of the matching item and drains back to 250 mB
@@ -195,6 +204,8 @@ expect \[cdevtest\] verb=recipes id=creativedelight:createemptying/lychee_juice 
 look the rdetail of createfilling/kiwi_tea takes a glass bottle and 250 mB creativedelight:kiwi_tea; the two s5 spout lines are diagnostic (probe control reads -1 for water too: probe fault, not the pack)
 
 ## SQ-EX-01 | camera bags written under the old ids load under exposureextras ids; no hand remap left
+@family server/jarsets/gameplay
+@feature exposure
 @group A (no old save)
 @commands `> setblock 30 -61 0 chest{Items:[...]}` with `creativeengineering:iron_camera_bag` and `exposure_extras:leather_camera_bag` (each with a `CameraBag` tag); `> data get block 30 -61 0 Items`; `> give @p exposureextras:leather_camera_bag`
 @pass the chest holds `exposureextras:iron_camera_bag` and `exposureextras:leather_camera_bag` with their `CameraBag` tags; the give works; no `[exposureextras]` remap line; no missing-registry warning for any `camera_bag`
@@ -221,6 +232,8 @@ shell ! grep -E "[Mm]issing.*camera_bag|Identifier .*camera_bag.* is missing|\[e
 reject (Unknown (block|block type|entity)|Incorrect argument for command|Unknown or incomplete command|That position is not loaded)
 
 ## SQ-FDI-05 | lunchbox blacklist in the new world's server configs (static half)
+@family server/load/food
+@feature food_dictionary
 @group A
 @commands Blacklist is set in `defaultconfigs/` (new worlds) and the three worlds' Apple Pie copies; check `saves/<world>/serverconfig/solcarrot-server.toml` has it too. Put each food kind into a lunchbox; open both books; hover a lunchbox (FDI-08, FDI-10)
 @pass no lunchbox listed in the Food Dictionary; lunchbox still accepts foods; lunchbox tooltip says it does not contribute to food diversity
@@ -234,6 +247,7 @@ shell L=$(grep -m1 '^level-name=' server.properties | cut -d= -f2); for f in "$L
 look both files list solapplepie:lunchbox, lunchbag, golden_lunchbox and creativedelight:netherite_lunchbox; book listing and the lunchbox tooltip are client (CQ)
 
 ## SQ-FF-07 | fruit cuts and whole-from-slices
+@feature food_families
 @group A
 @commands `cdevtest makes` for each slice and whole; `cdevtest food`-free; rdetail of each `_from_whole` and `_from_slices`
 @pass knife: melon 8, pumpkin 8, hamimelon 8, lemon 5 + seeds, orange 5, pineapple 6 + sapling + 50% sapling, mini cantaloupe 4; Create saw the same for hamimelon, lemon, orange, pineapple (no 8-slice pineapple saw); whole from slices, shapeless only: melon 9, pumpkin 9, hamimelon 9, lemon 6, orange 6, pineapple 9, cantaloupe 4; no `minecraft:melon` 3x3, `farmersdelight:pumpkin_from_slices` or 2x2 cantaloupe; a pumpkin broken with a knife drops 8 slices
@@ -261,6 +275,7 @@ look each _from_whole and _from_slices line against the pass column counts
 reject verb=\S+ .*done=0
 
 ## SQ-FF-04 | cheesy dishes' food values went up
+@feature food_families
 @group A
 @commands `cdevtest food` for each dish
 @pass broccoli soup 13 / 0.7, pasta with broccoli 15 / 0.8, stuffed potato 13 / 0.7, truffle pasta 15 / 0.8, both creamy pastas 15 / 0.8, nachos 13 / 1.0, lasagna slice 15 / 0.75, fiery fondue 15 / 0.75
@@ -290,6 +305,7 @@ expect verb=food item=brewinandchewin:fiery_fondue\S* food=true nutrition=15 mod
 reject verb=\S+ .*done=0
 
 ## SQ-FF-09 | edible seeds: values, tag, trail mix and stuffed cantaloupe
+@feature food_families
 @group A
 @commands `cdevtest food` for the five seeds; tag probe; rdetail of trail mix and stuffed cantaloupe
 @pass sunflower seeds and corn kernels nutrition 1 modifier 0.25; pumpkin, oat and mixed seeds nutrition 1 modifier 0; `creativedelight:edible_seeds` holds the five; trail mix and stuffed cantaloupe take the tag, not `#forge:seeds`
@@ -317,6 +333,7 @@ look trail mix and stuffed cantaloupe list an edible seed slot (no wheat or beet
 reject verb=\S+ .*done=0
 
 ## SQ-FF-11 | pizza recipes: knife cut 8, ring of 8 recrafts, no 2x2
+@feature food_families
 @group A
 @commands rdetail of `_pizza_slices` and `_pizza_from_slices`; recipes probe of the mods' cut and 2x2 ids
 @pass for cheese, meat, tropical, vegan and Supreme (`brewinandchewin:pizza`) pizza: one knife cut `creativedelight:farmersdelightcutting/<name>_slices` giving 8 slices; one shaped `creativedelight:shaped/<name>_from_slices` (ring of 8, center empty); no `vintagedelight:*_pizza_from_slices`, `veggiesdelight:vegan_pizza_from_slices`, `brewinandchewin:pizza_from_slices` or the mods' 4-slice cuts
@@ -337,6 +354,7 @@ reject verb=recipes text=cutting/pizza .*brewinandchewin:cutting/pizza\b
 reject verb=\S+ .*done=0
 
 ## SQ-CNS-03 | Comfort / Nourishment on cans match their dishes
+@feature comfort_nourishment
 @group A
 @commands `/zq food farmersdelight:noodle_soup`; `/zq food creativeengineering:canned_noodle_soup`; `/zq food creativeengineering:canned_bone_broth`; `/zq food farmersdelight:beef_stew`; `/zq food creativeengineering:canned_beef_stew`
 @pass canned noodle soup has `farmersdelight:nourishment` with ticks = the noodle soup's x the section `dur` (soup 0.75: 4800 -> 3600); canned bone broth has neither effect; canned beef stew has the beef stew's Comfort at 0.75 (4800 -> 3600) (plan_scratch_bugfix_1103 7.9: durations stay scaled)
@@ -365,6 +383,8 @@ look the canned noodle soup's nourishment ticks are the noodle soup's x 0.75 (48
 # removed duplicate copy (dedupe 2026-11-17, CNS.qb, SQ-CNS-03): reject \[cdevtest\] verb=\S+ done=0
 
 ## SQ-CORN-04b | corn knife harvest by a player: corncobs from age 7 with a knife only (x 100..106)
+@family server/player/food
+@feature corn_delight
 @group A
 @commands `setblock` farmland + `corn_delight:corn_crop[age=7,upper=false]` / `[age=7,upper=true]`, and an age 3 crop beside it; `pbot spawn cn4 <2 blocks away> minecraft:overworld survival`; `pbot hold cn4 farmersdelight:iron_knife`; 40 times: re-set the age 7 crop, `execute as cn4 run loot spawn <pos> mine <crop pos> mainhand`; `zcount`; then 20 rolls with `pbot hold cn4 minecraft:air`, and 20 knife rolls on the age 3 crop
 @pass about 10 `creativedelight:corncob` from 40 knife rolls (accept 4 to 18); 0 with an empty hand; 0 from age 3
@@ -415,6 +435,7 @@ reject (Unknown (item|block|entity)|Unknown or incomplete command|Incorrect argu
 look the three verb=items lines in order: knife on age 7 (about 10 corncobs of 40), empty hand (0), knife on age 3 (0); if the first is 0 too, LootJS matchMainHand sees no player (the row's fail note: check by hand in the client)
 
 ## SQ-FO-02 | nested food_type tags, canned_source
+@feature food
 @group A
 @commands `/zq tagsof farmersdelight:bacon`; `/zq tagsof minecraft:cooked_porkchop`; `/zq tagsof minecraft:carrot`; `/zq tagsof neapolitan:strawberries`; `/zq itemtag creativeengineering:food_type/meal/feast`
 @pass bacon: `food_type/raw/meat/sliced`, `food_type/raw/meat`, `food_type/raw`, `food_type`; porkchop: `food_type/cooked/meat` and `creativeengineering:canned_source`; carrot: `canned_source` (it has a generated can, accepted 2026-11-03); strawberries: `food_type/raw/fruit`; feast tag not empty
@@ -437,6 +458,7 @@ expect verb=tag kind=item tag=creativedelight:food_type/meal/feast n=[1-9]
 reject verb=\S+ .*done=0
 
 ## SQ-FO-04 | fried egg, cooking oil, fried chicken recipes
+@feature food
 @group A
 @commands `/zq makes farmersdelight:fried_egg`; `/zq recipes incubation:fried_egg`; `/zq tagsof minecraft:pumpkin_seeds`; `/zq rdetail cooking_oil`; `/zq recipes fried_chicken`; `grep -n "\[NCH\].*cooking_oil" logs/kubejs/server.log`
 @pass fried egg from `minecraft:egg` by smoking 100 t and campfire 600 t, no smelting (removed 2026-11-16, SQ-FO-06); no `incubation:fried_egg*` recipe; pumpkin seeds in `rusticdelight:cooking_oil_ingredients`; one FD cooking `..._manual_only` (3 + 3 seeds -> 2 `rusticdelight:cooking_oil`), one heated mixing (3 seeds + glass bottle -> 1), no `sliceanddice:` cooking oil recipe; the Slice & Dice fried chicken mixing still present; no NCH warning
@@ -460,6 +482,8 @@ look fried egg from minecraft:egg: smoking 100 t, campfire 600 t, no smelting (2
 reject verb=\S+ .*done=0
 
 ## SQ-FFB-04 | bread tags without the four foreign breads
+@family server/jarsets/food
+@feature food_families
 @group A
 @commands tag probe: `#forge:bread` and the generated `food_family/bread` tag
 @pass `#forge:bread` holds garlic, banana and cantaloupe bread, bread slice, toast; neither tag holds `buzzier_bees:honey_bread`, `upgrade_aquatic:mulberry_bread`, `hostiledelight:glowbread`, `fruitsdelight:jelly_bread`
@@ -477,6 +501,7 @@ look forge:bread holds garlic, banana and cantaloupe bread, the bread slice and 
 reject verb=\S+ .*done=0
 
 ## SQ-PS-06 | powdered sugar crushing and milling: second result at 0.5
+@feature dishes_meals
 @group A
 @commands recipe probe on `creativedelight:createcrushing/sugar_powdered_sugar` and `createmilling/sugar_powdered_sugar`, printing every result with its chance
 @pass each has `creativeengineering:powdered_sugar` x1 at chance 1.0 plus a second x1 at chance 0.5 (replaces the JEI-only part of SQ-PS-05)
@@ -512,6 +537,8 @@ look the jar's uses list the raw veggie, fruit, meat, fish and salad _vinegar ca
 reject verb=\S+ .*done=0
 
 ## SQ-STD-03 | Storage Delight fuel: bamboo drawer and oak cabinet burn, warped cabinet does not (x 166..170)
+@family server/blocks/food
+@feature storage_delight
 @group A
 @commands `/setblock ~2 ~ ~ minecraft:furnace`; `/data merge block ~2 ~ ~ {Items:[{Slot:0b,id:"minecraft:raw_iron",Count:1b},{Slot:1b,id:"storagedelight:bamboo_drawer",Count:1b}]}`; after 2 s `/data get block ~2 ~ ~ BurnTime`; repeat on a fresh furnace with `storagedelight:oak_cabinet_with_polished_tuff_countertop` and `storagedelight:warped_cabinet_with_stone_bricks_countertop`
 @pass bamboo and oak: BurnTime 250 to 300, fuel slot empty; warped: BurnTime 0, the cabinet still in slot 1
@@ -540,6 +567,8 @@ reject 166, -60, 500 has the following block data: \[.*Slot: 1b
 reject (Unknown (item|block|entity)|Unknown or incomplete command|Incorrect argument for command|That position is not loaded)
 
 ## SQ-CNP-01 | can grid guard: crafting recipes taking a can are _manual_only, no automation recipe takes one
+@family server/blocks/food
+@feature cans
 @group A
 @commands recipe probe over every recipe with an ingredient that is a pack can (`can_types.json` ids plus the hand-written raw cans)
 @pass every crafting recipe taking a can has an id ending `_manual_only`; no `create:mixing`, `create:mechanical_crafting`, `immersiveengineering:*` or `ae2:*` recipe takes a can, except the canning routes (empty can + food)
@@ -554,6 +583,7 @@ reject \[zsb\] (error|unknown)
 look the "cans by serializer" line; any create:mixing / mechanical_crafting / IE / AE2 line printed is a canning route (result is a can)
 
 ## SQ-FO-07 | no furnace recipe for an egg dish; smoker and campfire forms stay
+@feature food
 @group A
 @commands `/cdevtest bytype minecraft:smelting max=4000`, then grep the lines for fried egg, fried turtle egg, omelette, shulker omelette, fried dragon egg, boiled emu egg; `/cdevtest makes farmersdelight:fried_egg`; `/cdevtest makes moredelight:omelette`
 @pass no `minecraft:smelting` recipe makes `farmersdelight:fried_egg`, `moredelight:omelette`, `ends_delight:shulker_omelette`, `ends_delight:fried_dragon_egg`, `alexsmobs:boiled_emu_egg` or a fried turtle egg; `makes` lists smoking and campfire recipes for the fried egg and the omelette; ids `creativedelight:smelting/fried_egg_from_egg`, `moredelight:omelette_smelting`, `ends_delight:food_smelting/fried_dragon_egg`, `ends_delight:food_smelting/shulker_omelette`, `alexsmobs:boiled_emu_egg` absent
@@ -578,6 +608,7 @@ reject verb=recipes id=ends_delight:food_smelting/(fried_dragon_egg|shulker_omel
 look makes lines: the fried egg and the omelette still have a smoking and a campfire recipe
 
 ## SQ-FO-08 | blubber: registered, cachalot drop, knife cut, animal fat tag, soap
+@feature food
 @group A
 @commands `cdevtest reg item creativedelight:blubber`; loot of `alexsmobs:entities/cachalot_whale`; rdetail of the blubber cut and the soap recipes; tag probe `forge:animal_fat`
 @pass the item exists (Delightful's animal fat sprite); a cachalot kill drops 3-6 blubber; knife cut gives 2 `delightful:animal_fat`; `#forge:animal_fat` holds blubber; `supplementaries:soap` and `creativecompat:createmixing/soap_heated_mixing` take blubber and whale oil
@@ -599,6 +630,7 @@ look the soap recipes list blubber and whale oil among the fats; a cachalot kill
 reject verb=\S+ .*done=0
 
 ## SQ-FO-14 | milled powders
+@feature seasonings
 @group A
 @commands `cdevtest reg item` for the three powders; rdetail `onion_powder`, `garlic_powder`, `ghost_pepper_powder`
 @pass the three items exist; Create crushing, millstone and mortar recipes give 2 powder from one onion, garlic and ghost pepper; the onion and garlic flavors take the powders as well as the crops; the ghost pepper flavor takes ghost pepper powder
@@ -620,6 +652,8 @@ expect verb=rdetail id=creativedelight:\S*ghost_pepper_powder\S* .*result=creati
 reject verb=\S+ .*done=0
 
 ## SQ-CNG-01 | Canned Goods repack nested in Creative Delight, no golem mixins
+@family server/load/food
+@feature cans
 @group A
 @commands Boot 2: `grep -E "canned_goods\|repackedCannedGoods\|creativedelight.mixins.json" logs/latest.log \| head -20`; `grep -i "canned_golem\|CannedGolem" logs/latest.log`
 @pass `repackedCannedGoods-1.19.2-3-ce-19.2-01` found by `JarInJarDependencyLocator`; mod `canned_goods` version `1.19.2-3-ce-19.2-01`; no mixin error, no `CannedGolemColorMixin` / `CannedGolemRendererMixin` line (removed); no "member canned_goods is loaded from CannedGoods-..." error
@@ -639,6 +673,8 @@ shell ! ls mods | grep -i "^CannedGoods-"
 look canned_goods version 1.19.2-3-ce-19.2-01 in the debug.log mod list, found by JarInJarDependencyLocator
 
 ## SQ-ENM-01 | End's member: ends_delight and enders_additions once, from repackedEnds
+@family server/load/food
+@feature ends_delight
 @group A
 @commands Boot with the new CD jar and Ender's 1.2.2; `grep -nE "enders_additions\|ends_delight\|Duplicate\|DuplicateModsFound\|endersAdditions" logs/latest.log`; `/forge mods` or the log's mod list
 @pass `ends_delight` and `enders_additions` each loaded once, both from the repackedEnds nested jar; no `endersAdditions-` jar in the jarjar list; no duplicate-mod error; `enders_upstream_data` pack listed (the assets pack is client-only, absent on a dedicated server)
@@ -656,6 +692,8 @@ shell grep -hoE "enders_upstream_(assets|data)" logs/latest.log logs/debug.log |
 look both mod ids from repackedEnds-...-03 only; both enders_upstream packs listed
 
 ## SQ-GLD-02 | golden and enchanted bread, golden carrot, enchanted golden apple: edible full, effects, stack 1
+@family server/player/food
+@feature golden_food
 @group A
 @commands `/give @p goldenfood:golden_bread`, `goldenfood:enchanted_golden_bread`, `minecraft:golden_carrot`, `minecraft:enchanted_golden_apple`; at full hunger eat each; `/effect give @p minecraft:poison 30`; then `/data get entity @p ActiveEffects` after each
 @pass Every one is edible at full hunger. Golden: Regeneration amp 1 for 100 t, Absorption amp 0 for 2400 t. Enchanted: Regeneration amp 1 400 t, Resistance amp 0 6000 t, Fire Resistance 6000 t, Absorption amp 3 2400 t. Golden carrot behaves like the golden bread. Golden and enchanted foods, stews and honeys stack to 16 (`/give ... 20` gives 16 + 4), the golden apple, golden carrot and enchanted golden apple too; the golden and enchanted milk buckets and cakes stack to 8; enchanted items show a glint (plan_scratch_bugfix_1103 7.1)
@@ -717,6 +755,8 @@ look the four effects lines in order (golden bread, enchanted bread, golden carr
 reject (Unknown (item|block|block type|entity)|Incorrect argument for command|Unknown or incomplete command|No player was found|Invalid (block state|tag)|\[sa\] (error|no player)|\[cdevtest\] verb=\S+ .*error=)
 
 ## SQ-SWP-03 | /ceswap items rewrites a chest stack, keeps its name
+@family server/entities/food
+@feature creative_delight
 @group A
 @commands `/setblock ~ ~ ~1 chest`; `/data merge block ~ ~ ~1 {Items:[{Slot:0b,id:"alexsmobs:banana",Count:5b,tag:{display:{Name:'{"text":"Kept"}'}}}]}`; `/ccswap items`; `/data get block ~ ~ ~1 Items`
 @pass Command reports >= 1 stack rewritten; slot 0 is `neapolitan:banana`, Count 5b, name "Kept"
@@ -745,6 +785,8 @@ look /ceswap reports >= 1 stack rewritten
 reject (Unknown (item|block|block type|entity)|Incorrect argument for command|Unknown or incomplete command)
 
 ## SQ-SWP-04 | 64 vinegar bottles become jar stacks within the stack size
+@family server/entities/farming
+@feature creative_delight
 @group A
 @commands `/setblock ~ ~ ~2 chest`; `/data merge block ~ ~ ~2 {Items:[{Slot:0b,id:"vintagedelight:vinegar_bottle",Count:64b}]}`; open the chest as the bot/player (or `/ccswap items`); `/data get block ~ ~ ~2 Items`
 @pass Only `vintagedelight:vinegar_jar` stacks, each at most its stack size, counts summing to 64; nothing on the ground unless the chest was full
@@ -775,6 +817,8 @@ look only vinegar_jar stacks, each at most the max_stack in the cdevtest item li
 reject (Unknown (item|block|block type|entity)|Incorrect argument for command|Unknown or incomplete command|No player was found|Invalid (block state|tag)|\[sa\] (error|no player)|\[cdevtest\] verb=\S+ .*error=)
 
 ## SQ-SWP-05 | nested shulker box contents rewritten
+@family server/entities/farming
+@feature creative_delight
 @group A
 @commands `/data merge block ~ ~ ~1 {Items:[{Slot:1b,id:"minecraft:shulker_box",Count:1b,tag:{BlockEntityTag:{Items:[{Slot:0b,id:"farmersrespite:coffee",Count:3b}]}}}]}`; `/ccswap items`; `/data get block ~ ~ ~1 Items[{Slot:1b}]`
 @pass Nested item is `rusticdelight:coffee`, Count 3b; the box id unchanged
@@ -803,6 +847,8 @@ reject farmersrespite:coffee"
 reject (Unknown (item|block|block type|entity)|Incorrect argument for command|Unknown or incomplete command)
 
 ## SQ-GLD-03 | golden honey (cures Poison), milk (clears effects, no food effects); containers and stack sizes
+@family server/player/food
+@feature golden_food
 @group A
 @commands Own fresh bot `sagldm` that has eaten nothing (Raspberry Pie's diet ladder re-adds its 800 t effects the tick after milk, raspberry_pie.md 9.3; r1120nv's ~800 t Speed came from the 8 foods `sagld` had eaten). Milk first: `effect give @s minecraft:speed 60`, drink golden milk, again with enchanted milk; then golden and enchanted honey with Poison on; returned items and stack sizes
 @pass each milk clears every effect (Speed gone), gives no food effects (upstream), returns a bucket; honey removes Poison, gives its food effects (golden: Regeneration II 5 s, Absorption 2 min; enchanted: the enchanted set), returns a glass bottle; both honeys stack to 16
@@ -862,6 +908,7 @@ look effects lines: the two milk lines are empty (effects=-); the two honey line
 reject (Unknown (item|block|block type|entity)|Incorrect argument for command|Unknown or incomplete command|No player was found|Invalid (block state|tag)|\[sa\] (error|no player)|\[cdevtest\] verb=\S+ .*error=)
 
 ## SQ-PCK-02 | pancake food type and family tags (runtime tags by /zq; the /dumptags file is written for the record)
+@feature food_families
 @group A
 @commands `/dumptags item`; in `kubejs/exported/tags/item_tags.json` read `creativedelight:food_type/sweet/pancake`, `creativedelight:food_type/sweet`, `creativedelight:food_family/dessert/pancake`, `creativedelight:food_family/dessert/pastry`
 @pass `food_type/sweet/pancake` and `food_family/dessert/pancake` each hold exactly `veggiesdelight:sweet_potato_pancakes` and `rusticdelight:{honey,chocolate,cherry_blossom,vegetable,pumpkin,coffee}_pancake` (7); all 7 also in `food_type/sweet`; `veggiesdelight:sweet_potato_pancakes` not in `food_family/dessert/pastry`; `hearthandharvest:waffle` is in `food_type/baked` and `food_family/dessert/pastry`, in neither pancake tag (misc baked like Adzuki Bun, owner 2026-11-20)
@@ -889,6 +936,8 @@ look the 7: veggiesdelight:sweet_potato_pancakes and rusticdelight:{honey,chocol
 reject (Unknown (item|block|block type|entity)|Incorrect argument for command|Unknown or incomplete command|No player was found|Invalid (block state|tag)|\[sa\] (error|no player)|\[cdevtest\] verb=\S+ .*error=)
 
 ## SQ-HOP-12 | hops vine ages 0 to 2: tree fertilizer, IE and Botania fertilizer, organic mash, manure grow it one age and are used up; a feather passes
+@family server/player/farming
+@feature hearth_and_harvest
 @group A
 @commands per item a log at x -60 520 and `hearthandharvest:hops_vine[north=true,age=1]` at x -60 521; `/cdevtest use x -60 521 held=ITEM*2 face=north`; feather on an age 1 vine
 @pass each fertilizer: `main=ITEM*1`, state `age=2`; the feather: `main=minecraft:feather*2`, state still `age=1`; no hops item dropped
@@ -927,6 +976,8 @@ reject verb=items .*hearthandharvest:hops:
 look five fertilizers each used once and the vine one age up; the feather kept and the vine unchanged; no hops on the ground
 
 ## SQ-PRT-01 | obsidian frames lit by flint, fire charge, lightning, sneak flint, small frame: no portal, crying obsidian + soul fire
+@family server/player/gameplay
+@feature nether_portal
 @group A
 @commands #17 build a 4x5 obsidian frame in the Overworld; light it with flint and steel (bot `qa`), a fire charge from a dispenser, and lightning (`/summon lightning_bolt` on top of a lit-fire frame); a fresh frame each time; also crouch + flint and steel on the obsidian; flint and steel on the smallest frame Smaller Nether Portals takes (2x3 inside)
 @pass no portal (no `imm_ptl_core:nether_portal_new` entity, no `minecraft:nether_portal` blocks); frame turns to crying obsidian, soul fire in it; `PortalSpawnEvent fired` in the log for each, the full-size frames with `state=Block{minecraft:fire}` (not `nether_portal`: that is Smaller Nether Portals' late event); the small frame also turns to crying obsidian, its portal blocks gone
@@ -994,6 +1045,8 @@ count \[cdevtest\] verb=state pos=12[0-4][01],-(60|58),1000 state=minecraft:cryi
 look all ten edge-middle reads crying obsidian (corners stay obsidian: the converter takes only frame blocks beside the interior); soul fire inside each; small frame 1240 too (row: its portal blocks gone)
 
 ## SQ-IPO-03 | 
+@family server/perf
+@feature perf
 @group A
 @commands Use a silver fence, a gold fence and a nether brick fence on a post base
 @pass Nothing happens (fence places as a normal block or the click is ignored), no exception in the log
@@ -1015,6 +1068,7 @@ reject \[cdevtest\] .*done=0
 look the three use lines: the click is ignored or the fence places as a plain block
 
 ## SQ-JFP-01b | diagnostic: pump with a pipe segment between it and the jar moves water (plan_scratch_findings_1121 F7)
+@family server/entities/food
 @group A
 @commands Tank T (4000 mB water), mechanical pump P, one fluid pipe, jar J along +x at x+410; cogwheel above P, creative motor above T at 64 RPM; pump east 40 s, then west 40 s; `/data get block` the jar and the tank after each
 @pass after one direction the jar `FluidHolder` holds water and the tank is below 4000 mB; after the other the jar is empty again
@@ -1056,6 +1110,7 @@ reject (Unknown (item|block|block type|entity)|does not (have|accept)|Incorrect 
 look one phase ends with jar FluidHolder water (count up to 12) and the tank below 4000; the other drains the jar; note which pump facing fills
 
 ## SQ-JFP-01c | control: the same pump layout moves water from tank to tank (no jar)
+@family server/entities/food
 @group A
 @commands As SQ-JFP-01b one row south (z+6), with a second, empty Create fluid tank in place of the jar
 @pass after one direction the far tank holds water and the near one is below 4000 mB
@@ -1096,6 +1151,7 @@ reject (Unknown (item|block|block type|entity)|does not (have|accept)|Incorrect 
 look one phase ends with the far tank holding water; if neither does, the layout is at fault
 
 ## SQ-JFP-01 | pump water from a Create tank into a Supplementaries jar (both pump directions tried)
+@family server/entities/food
 @group A
 @commands Place `supplementaries:jar`; `/setblock` a `create:fluid_tank` beside it with `/data merge block` 4000 mB water (or a creative fluid tank), mechanical pump + pipe from the tank to the jar, creative motor 64 RPM; wait 20 s; `/data get block <jar>`
 @pass `FluidHolder` water, count 12; no `Error occurred` in latest.log
@@ -1137,6 +1193,7 @@ reject (Unknown (item|block|block type|entity)|does not (have|accept)|Incorrect 
 look phase 1 or phase 2 (next row) ends with the jar FluidHolder water, count 12, and the tank down to 1000 mB; no Error occurred line
 
 ## SQ-JFP-02 | reverse the pump: the jar drains back into the tank
+@family server/blocks/food
 @group same
 @commands Reverse the pump; empty tank on the far side
 @pass Tank 3000 mB water, jar `FluidHolder` empty, `ForgeCaps` has no PendingMb
@@ -1160,6 +1217,7 @@ shell ! grep -n 'Error occurred' logs/latest.log | grep -iE 'jar|fluid|supplemen
 look across phases 1-3: one direction fills the jar to water 12 from the tank, the other empties the jar and the tank gets the water back (row: tank 3000 mB from an empty far-side tank; here the same tank holds 4000 again); after a drain the jar FluidHolder is empty and ForgeCaps has no PendingMb
 
 ## SQ-JFP-03 | motor stopped mid-fill: PendingMb kept over a chunk unload and reload
+@family server/entities/food
 @group same
 @commands Stop the motor mid-fill (between bottles); `/data get block <jar>`
 @pass `ForgeCaps.creativecompat:jar_fluid_pipes.PendingMb` 1-249; after a save and reload it is still there
@@ -1218,6 +1276,7 @@ reject (Unknown (item|block|block type|entity)|does not (have|accept)|Incorrect 
 look the filling-direction jar shows ForgeCaps creativecompat:jar_fluid_pipes PendingMb 1-249 before the unload and the same value after it (the other jar pulled nothing)
 
 ## SQ-JFP-04 | potion fluid keeps its NBT into the jar
+@family server/entities/food
 @group same
 @commands Fill a tank with `create:potion` NBT `{Potion:"minecraft:swiftness",Bottle:"REGULAR"}`, pump into an empty jar
 @pass Jar fluid `minecraft:potion` (soft fluid), tank NBT Potion swiftness
@@ -1256,6 +1315,7 @@ reject (Unknown (item|block|block type|entity)|does not (have|accept)|Incorrect 
 look in the filling phase the jar FluidHolder is minecraft:potion (soft fluid) with Potion swiftness, the tank TankContent keeps Potion swiftness / Bottle REGULAR
 
 ## SQ-JFP-05 | jar holding cookies is not filled by a pump
+@family server/entities/food
 @group same
 @commands Jar with 3 cookies, pump water at it
 @pass Jar unchanged

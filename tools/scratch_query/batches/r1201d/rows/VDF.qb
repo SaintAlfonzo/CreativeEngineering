@@ -4,6 +4,8 @@
 
 @@section 1
 @@title SQ-VDF Veggies Delight merges and family folds, 2026-11-01 ([veggies_delight.md](../veggies_delight.md) 3.3, 5.1, 8; TODO `merges/dishes #1` to `#3`, `creativedelight/members #30`)
+@@family server/data/food
+@@feature veggies_delight
 @@date 2026-11-01
 @@jars creativecommon creativedelight
 @@sources feature_writeup/veggies_delight.md
@@ -50,6 +52,7 @@ kjsreject (?i)already merged.*cod_n_chips
 reject verb=\S+ .*done=0
 
 ## SQ-VDF-01 | Veggies edits load; the five incomplete items exist
+@family server/load/food
 @group A
 @commands `grep -n "Error occurred while handling event\|veggiesdelight/\|moredelight/recipes\|pneumaticcraft/recipes\|creativeengineering/recipes" logs/kubejs/server.log \| head -30`; `grep -n "no incomplete item registered" logs/kubejs/*.log`
 @pass no error from the edited files; no missing incomplete item for vegan_pizza, stuffed_zucchini_boat, stuffed_zucchinis, turnip_mutton_skewer, vegetarian_burger

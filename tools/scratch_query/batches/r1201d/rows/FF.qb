@@ -4,6 +4,8 @@
 
 @@section 1
 @@title Firefly bush biomes, 2026-10-30
+@@family client/world/food
+@@feature food_families
 @@phase worldgen
 @@date 2026-10-30
 @@jars creativecommon creativedelight creativeworldgen
@@ -94,6 +96,8 @@ sleep 3
 
 @@section 2
 @@title Food batch 2026-11-19 wave A: cheese, stuffed pumpkin, fruit cuts, quiche ([plan_food_batch_1119.md](../plan_food_batch_1119.md) wave A, TODO `dishes/meals #45`, `#44`, `#60`, `fruit #3`, `baking/baked-goods #19`, `#21`, `food/types-and-tuning #6`, `dishes/ingredients #33`)
+@@family server/data/food
+@@feature food_families
 @@date 2026-11-19
 @@reviewed 2026-11-24
 @@jars creativecommon creativedelight
@@ -221,6 +225,8 @@ reject verb=\S+ .*done=0
 
 @@section 3
 @@title Food batch 2026-11-19 wave B: names, edible seeds, warm drinks ([plan_food_batch_1119.md](../plan_food_batch_1119.md) wave B, TODO `dishes/ingredients #33`, `#40`, `baking/baked-goods #21`, `food/drinks #14`)
+@@family server/data/food
+@@feature food_families
 @@date 2026-11-19
 @@reviewed 2026-11-24
 @@jars creativecommon creativedelight
@@ -277,6 +283,8 @@ reject verb=\S+ .*done=0
 
 @@section 4
 @@title Food batch 2026-11-19 wave C: pizza slices, Tropical Pizza, Display Delight onion soup ([plan_food_batch_1119.md](../plan_food_batch_1119.md) wave C, TODO `dishes/meals #5`, `#27`, `#54`)
+@@family server/data/food
+@@feature food_families
 @@date 2026-11-19
 @@reviewed 2026-11-24
 @@jars creativecommon creativedelight creativebrewing
@@ -304,6 +312,7 @@ reject verb=recipes text=cutting/pizza .*brewinandchewin:cutting/pizza\b
 reject verb=\S+ .*done=0
 
 ## SQ-FF-12 | a placed pizza gives 2 slices a bite, by hand or knife; break loot 8/6/4/2
+@family server/player/food
 @group A
 @reviewed 2026-12-01
 @commands place `vintagedelight:cheese_pizza`, `veggiesdelight:vegan_pizza`, `brewinandchewin:pizza`; a bot uses each once empty-handed and once with a knife; break a fresh and a twice-used cheese pizza and vegan pizza (vegan with a knife), and a Supreme with a knife
@@ -395,6 +404,8 @@ look the reg lines: onion_soup absent, bnc_creamy_onion_soup present
 
 @@section 5
 @@title Unblocked batch 2026-11-22 P2: potato dough, tofu, cheese milk, potato compat, produce fixes ([plan_unblocked_batch_1121.md](../plan_unblocked_batch_1121.md) P2, TODO `dishes/ingredients #27`, `#17`, `#35`, `#9`, `#21`, `#8`, `#7`)
+@@family server/data/food
+@@feature food_families
 @@date 2026-11-22
 @@jars creativecommon creativedelight creativebrewing
 @@sources feature_writeup/old_plans_need_execute/plan_unblocked_batch_1121.md kubejs/data/creativedelight/kubejs/creativedelight/potato_compat.js kubejs/data/creativedelight/kubejs/creativedelight/patties.js kubejs/data/creativedelight/kubejs/creativedelight/milk.js kubejs/data/creativebrewing/kubejs/brewinandchewin/alcohol.js development/creativeDelight/src/main/resources/kubejs_startup/creativedelight/produce.js
@@ -516,6 +527,8 @@ reject verb=\S+ .*done=0
 
 @@section 6
 @@title Unblocked batch 2026-11-22 P3: oven cookies, muffins, brownie tray, desserts ([plan_unblocked_batch_1121.md](../plan_unblocked_batch_1121.md) P3, TODO `baking/baked-goods #22`, `#23`, `#2`, `#18`, `#36`)
+@@family server/data/food
+@@feature food_families
 @@date 2026-11-22
 @@jars creativedelight
 @@sources feature_writeup/old_plans_need_execute/plan_unblocked_batch_1121.md kubejs/data/creativedelight/kubejs/creativedelight/baking.js development/creativeDelight/src/main/resources/kubejs_startup/creativedelight/cd_food.js development/creativeDelight/src/main/resources/kubejs_startup/creativedelight/cd_transition_items.js kubejs/data/creativedelight/kubejs/neapolitan/recipes.js kubejs/data/creativedelight/kubejs/endersdelight/recipes.js kubejs/data/creativedelight/kubejs/fruitsdelight/recipes.js kubejs/data/creativedelight/kubejs/create/recipes.js
@@ -606,6 +619,8 @@ reject verb=\S+ .*done=0
 
 @@section 7
 @@title Food wave 2026-11-22: new baked goods, cheesecakes, gingerbread block, pizza values and assemblies, vinegar, feasts, flavors, kebab combos ([plan_food_batch_1119.md](../plan_food_batch_1119.md) R25, R26; [plan_unblocked_batch_1121.md](../plan_unblocked_batch_1121.md); [plan_owner_rows_1120.md](../plan_owner_rows_1120.md) R19; [plan_meals_rolls_bbq.md](../plan_meals_rolls_bbq.md) assumptions; TODO `baking/baked-goods #2`, `#23`, `#30`, `#39`, `#40`, `#20`, `baking-types-and-bakeware #1`, `ingredients #47`, `dishes/meals #5`, `food/seasoning #3`, `skewers #1`, `pickles-and-ferments #17`, `dishes/ingredients #8`)
+@@family server/data/food
+@@feature food_families
 @@date 2026-11-22
 @@jars creativecommon creativedelight
 @@sources development/creativeDelight/src/main/resources/kubejs_startup/creativedelight/new_foods.js kubejs/data/creativedelight/kubejs/creativedelight/new_foods.js development/creativeDelight/src/main/resources/kubejs_startup/creativedelight/cd_food.js kubejs/data/creativedelight/kubejs/rusticdelight/recipes.js kubejs/data/creativedelight/kubejs/creativedelight/baking.js kubejs/data/creativedelight/kubejs/creativedelight/pizza.js development/creativeDelight/src/main/resources/kubejs_startup/creativedelight/pizza_values.js kubejs/data/creativedelight/kubejs/vintagedelight/jams.js kubejs/data/creativedelight/kubejs/farmersdelight/recipes.js kubejs/data/creativedelight/kubejs/corn_delight/recipes.js development/creativeDelight/src/main/resources/kubejs_startup/creativedelight/flavors.js kubejs/data/creativedelight/kubejs/barbequesdelight/recipes.js
@@ -751,6 +766,7 @@ expect verb=tag kind=item tag=creativedelight:flavorable/ice n=[1-9]\d*
 reject verb=\S+ .*done=0
 
 ## SQ-FF-31 | Placeable popcorn boxes registered with their recipes; no Cream and Onion
+@family server/player/food
 @group A
 @commands reg probes for the six popcorn boxes and the removed Cream and Onion box; rdetail `cheese_popcorn_box`, `plain_popcorn_box`; recipe probe of the removed Cream and Onion flavor craft
 @pass blocks `creativedelight:{plain,cheese,onion,garlic,ghost_pepper,void_pepper}_popcorn_box` exist (void pepper box recipe only with Ender's Delight Additions), no `cream_and_onion_popcorn_box`; shapeless `cheese_popcorn_box` from 4 popcorn with partial NBT `Flavors` cheese + paper; `plain_popcorn_box` from 4 popcorn + paper; no `creativedelight:shapeless/flavor/cream_and_onion`

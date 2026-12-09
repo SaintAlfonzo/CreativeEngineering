@@ -773,6 +773,8 @@ look after the first spawns the log has "N structure(s) boxed" (about 75); re-ch
 @@table
 @@section 2
 @@title Salt merge, 2026-10-26 ([item_merges.md](../item_merges.md) 2.9, TODO `food/seasoning #6`)
+@@family server/load/food
+@@feature item_merges
 @@date 2026-10-26
 @@jars creativecommon creativedelight
 @@sources feature_writeup/item_merges.md
@@ -784,6 +786,7 @@ look after the first spawns the log has "N structure(s) boxed" (about 75); re-ch
 @@text
 @@table world
 ## SQ-SALT-01
+@family server/data/food
 @group any
 @commands latest.log: `[itemMerges]` counts include the two salt pairs, no script error; no loaded recipe takes or makes the items `salt:salt`, `vintagedelight:salt_block` or `vintagedelight:salt_bucket`. The recipe id `vintagedelight:salt_block` stays on purpose (item_merges.md 2.9: any `#forge:salt` x9 -> `salt:salt_block`; the 2026-10-27 FAIL read the id as the item); `salt:salt_packing`, `vintagedelight:salt_block_deconstruct`, `vintagedelight:salt_from_smelting`, `vintagedelight:salt_bucket_to_salt`, `salt:salt_lamp` gone; `creativedelight:shaped/large_salt_lamp` present
 @pass Existing test: MG-30, MG-31
@@ -818,6 +821,7 @@ expect verb=recipes id=creativedelight:shaped/large_salt_lamp result=
 expect verb=rdetail id=vintagedelight:salt_block serializer=\S+ result=salt:salt_block\*1
 reject \[cdevtest\] .*done=0
 ## SQ-SALT-02
+@family server/data/food
 @group same
 @commands `#forge:salts`, `#forge:salt`, `#forge:dusts` hold salt dust and not `salt:salt`; Salting craft accepts salt dust
 @pass Existing test: MG-32 (the Salting craft takes `#forge:salts`, so salt dust in that tag is what makes it accept dust)
@@ -831,6 +835,7 @@ expect verb=tag kind=item tag=forge:dusts n=[1-9]\d* ids=\S*vintagedelight:salt_
 reject verb=tag kind=item tag=forge:(salts|salt|dusts) .*ids=(\S*,)?salt:salt(,|$)
 reject \[cdevtest\] .*done=0
 ## SQ-SALT-03
+@family server/player/food
 @group same
 @commands Give `salt:salt 3`, `vintagedelight:salt_block 1`: swapped to 3 salt dust, 1 `salt:salt_block`. Evaporate a full water cauldron 20 times: only salt dust
 @pass Existing test: MG-32, MG-33
@@ -860,6 +865,7 @@ expect verb=items items=\S*vintagedelight:salt_dust:\d+
 reject verb=items items=(\S*,)?salt:salt:\d
 reject \[cdevtest\] .*done=0
 ## SQ-SALT-04
+@family server/worldgen/weather
 @phase worldgen
 @group new world
 @commands `/place feature vintagedelight:patch_salt` on a beach 10 times: layers on `salt:raw_rock_salt_block`, no `salt:salt_block` / `vintagedelight:salt_block`; after 5 min at `randomTickSpeed 300` no rock salt next to water is gone
@@ -966,6 +972,8 @@ expect \[salttest\] NOTE rain cases: .*isRainingAt true
 
 @@section 3
 @@title Salt redesign, 2026-11-17 ([salt.md](../salt.md) 8, plan_post_scratch_1115 G2, G7.6, G7.7; TODO `tooling/scratch-1115-follow-ups #21`, `#6`, 1115b `#12`)
+@@family server/player/food
+@@feature salt
 @@date 2026-11-17
 @@jars creativedelight
 @@sources feature_writeup/salt.md development/creativeDelight/members/hearth/src/main/java/com/SaintAlfonzo/creativedelight/hearth/salt development/creativeDelight/members/salt/src/main/java/io/github/mortuusars/salt kubejs/data/creativedelight/kubejs/creativedelight/salt.js development/creativeDelight/src/main/java/com/SaintAlfonzo/creativedelight/compat/jei/SaltEvaporationJEI.java
@@ -976,6 +984,7 @@ expect \[salttest\] NOTE rain cases: .*isRainingAt true
 @@text
 @@table
 ## SQ-SALT2-10 | a placed Rock Salt Block is the lick: a cow walks to it and wears it; Salt Dust Block is not licked
+@family server/jarsets/food
 @group A
 @commands Fenced 9x9 pasture with a survival bot inside and 2 cows; the bot places a Rock Salt Block (`salt:raw_rock_salt_block`) at one end and a Salt Dust Block (`salt:salt_block`) at the other; `time set 1000`, `/cdevtest tickwarp 12000` (10 minutes), state of both blocks
 @pass the placed block reads `hearthandharvest:placed_rock_salt_block` right after placing; after the warp it is `lightly_licked`, `well_licked` or `heavily_licked` (a cow wore it); the Salt Dust Block is still `salt:salt_block`; latest.log has no "Salt lick POI clash" line
@@ -1109,6 +1118,7 @@ reject verb=items items=(\S*,)?salt:salt:\d
 reject \[cdevtest\] .*done=0
 
 ## SQ-SALT2-13 | recipes: Rock Salt Block 4 <-> 4, heated basin water over a Rock Salt Block, Large Salt Lamp, no water_salt
+@family server/data/food
 @group any
 @commands `/cdevtest rdetail` for `creativedelight:shaped/rock_salt_block`, `creativedelight:shapeless/rock_salt_from_block`, `creativedelight:createmixing/rock_salt_water_salt`, `creativedelight:shaped/large_salt_lamp`; `recipes` text checks for the removed `salt:raw_rock_salt`, `salt:raw_rock_salt_block` and `creativedelight:createmixing/water_salt`. The live heated basin (Create mixer, blaze burner, kinetics) is not driven: the mixing is checked at recipe level and by a LOOK
 @pass Rock Salt Block = 4 Rock Salt (2x2); the block back to 4 Rock Salt; the mixing takes the block and 1000 mB water and gives the block back plus 2 salt dust; Large Salt Lamp = 7 Rock Salt, glowstone block, wooden slab; no `water_salt` recipe and no upstream `salt:raw_rock_salt*` recipe
@@ -1133,6 +1143,7 @@ reject \[cdevtest\] verb=rdetail .*done=0
 look rdetail of the lamp lists 7 Rock Salt, 1 glowstone block and a wooden slab in its stepN or fields lines; the mixing result keeps the block (first output) and adds 2 salt dust; heat needs JEI (heated) or the owner
 
 ## SQ-SALT2-14 | Power Grid acid needs a heated basin and rotten flesh; the in-water variant is gone
+@family server/jarsets/food
 @group any
 @commands `/cdevtest rdetail creativeengineering:createmixing/powergrid_acid`; `/cdevtest recipes powergrid_acid_in_water`; `/cdevtest recipes powergrid:mixing/acid` (upstream, removed)
 @pass the acid mixing is a Create mixing with redstone, blaze powder, rotten flesh and 250 mB water in, 250 mB `powergrid:acid` out; no `powergrid_acid_in_water` recipe and no upstream `powergrid:mixing/acid` recipe (salt.md 8 Acid, owner 2026-11-17: water first no longer becomes salt, so one heated acid recipe is enough)
@@ -1193,6 +1204,7 @@ reject verb=pbot\.\S+ .*error=
 reject \[cdevtest\] .*done=0
 
 ## SQ-SALT2-16 | Salt Melt in a dispenser: a stack of 4 melts and keeps the used one in the dispenser
+@family server/blocks/food
 @group A
 @commands Dispenser with 4 unused Salt Melts facing down onto `minecraft:snow[layers=8]`; power once; `/cdevtest inv` of the dispenser
 @pass snow 8 -> 4 layers (4 of 8 layers melt per use, `saltMeltSnowLayers` default 4 since the changelog [3]; r1126q2a judge-2a6); the dispenser holds 3 unused and 1 with `Damage:1` in another slot; no item entity near it
@@ -1246,6 +1258,7 @@ reject \[cdevtest\] .*done=0
 look no block with rare_ice in its id appears on the ice (state lines above show water)
 
 ## SQ-SALT2-18 | `#salt:meltables` follows the saltable tag
+@family server/data/food
 @group any
 @commands boot log after load: no `t_salt_meltables` warning (needs the Creative Common block_dict key); `/cdevtest tag block salt:meltables` and `creativecompat:melting/saltable`
 @pass `salt:meltables` is non-empty, holds `minecraft:ice` and `minecraft:snow_block` like the saltable tag, and holds no `minecraft:blue_ice` and no `securitycraft:reinforced_snow_block`; no warning line
@@ -1263,6 +1276,7 @@ expect verb=tag kind=block tag=creativecompat:melting/saltable n=[1-9]\d*
 reject \[cdevtest\] .*done=0
 
 ## SQ-SALT2-19 | generated Rock Salt Blocks are never licks; any later placement (/setblock included) is one
+@family server/worldgen/features
 @phase worldgen
 @group B
 @commands Group B seed: `locate biome minecraft:beach`, forceload the 65x65 block area around it (chunks generate with the world), count `hearthandharvest:placed_rock_salt_block` (must be 0) and `salt:raw_rock_salt_block` (recorded); then above the beach at y 150: `/setblock salt:raw_rock_salt_block`, a `/fill` of 3, a piston pushing one placed block one step

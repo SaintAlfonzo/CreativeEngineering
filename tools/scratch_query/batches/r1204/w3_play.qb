@@ -3,6 +3,7 @@
 
 @@section 1
 @@title W3 gameplay (r1204)
+@@family server/player/farming
 @@date 2026-12-04
 @@jars creativecommon creativeequipment creativecompat creativebrewing creativedelight moremooblooms
 @@prep difficulty=normal spawn-monsters=true spawn-animals=true spawn-npcs=true
@@ -358,6 +359,7 @@ expect \] W3C MB48\s*$
 reject (\[cdevtest\] .*(done=0|error=)|Unknown (item|block|block type|entity)|Incorrect argument for command|Unknown or incomplete command|That position is not loaded|No player was found)
 
 ## SQ-W3G-05 | Keg: beer ferments to the tank, pouring both ways, milk, exact multiples, temperature ranges, decay, kombucha
+@family server/player/food
 @group A
 @commands kegs placed with inputs and fluids
 @pass each keg ferments or stays as its test says
@@ -438,6 +440,7 @@ expect 7027, -60, 7278 has the following block data: 0$
 reject (\[cdevtest\] .*(done=0|error=)|Unknown (item|block|block type|entity)|Incorrect argument for command|Unknown or incomplete command|That position is not loaded|No player was found)
 
 ## SQ-W3G-06 | Drinks and effects: Intoxication, Sweet Heart, Ghast Brew, Heal Aura, Collapsing, helmet repair
+@family server/player/food
 @group A
 @commands bots eat, drink or get an effect
 @pass health, food and effects as documented
@@ -542,6 +545,7 @@ expect \] W3C GR18REPAIRED\s*$
 reject (\[cdevtest\] .*(done=0|error=)|Unknown (item|block|block type|entity)|Incorrect argument for command|Unknown or incomplete command|That position is not loaded|No player was found)
 
 ## SQ-W3G-06M | Milk bottle with Tipsy and another curable effect (crashes the server until the pack fixes it)
+@family server/player/food
 @group A
 @commands a bot with Tipsy and Speed drinks a milk bottle
 @pass Speed is gone, Tipsy stays (it goes last)
@@ -579,6 +583,7 @@ expect name=mlk effects=(?!\S*minecraft:speed)\S*brewinandchewin:tipsy
 reject IllegalClassLoadError|PreventTaggedEffectRemoval|Exception in server tick loop
 reject (\[cdevtest\] .*(done=0|error=)|Unknown (item|block|entity)|Incorrect argument for command|Unknown or incomplete command|No player was found)
 ## SQ-W3G-07 | Shields: copper lets 80 % of a hit through from the front, all of it from behind; knockback; an axe lowers it
+@family server/player/gear
 @group A
 @commands one bot hits another with the bare hand and an axe
 @pass health left 16.8 from the front (80 % of a 4 damage hit), 16 from behind
@@ -663,6 +668,7 @@ expect name=sva .*using=no
 reject (\[cdevtest\] .*(done=0|error=)|Unknown (item|block|block type|entity)|Incorrect argument for command|Unknown or incomplete command|That position is not loaded|No player was found)
 
 ## SQ-W3G-08 | A shovel takes the sand off a sandy stone brick, one step per click
+@family server/player/pack
 @group A
 @commands a bot uses an iron shovel on a placed sandy stone brick
 @pass sandiness 1 steps down to 0 (DY-09 shovel half; the soap half is in SQ-W3G-08U)
@@ -693,6 +699,7 @@ expect \] W3C DY09SHOVEL\s*$
 reject (\[cdevtest\] .*(done=0|error=)|Unknown (item|block|block type|entity)|Incorrect argument for command|Unknown or incomplete command|That position is not loaded|No player was found)
 
 ## SQ-W3G-08U | Soap, glow ink, shears, hoe and banner dye on placed blocks (not built yet)
+@family server/blocks/pack
 @group A
 @commands the fake player uses soap, glow ink, shears and a hoe on blocks
 @pass each block becomes its documented twin
@@ -777,6 +784,7 @@ reject (\[cdevtest\] .*(done=0|error=)|Unknown (item|block|block type|entity)|In
 #~ reject (\[cdevtest\] .*(done=0|error=)|Unknown (item|block|block type|entity)|Incorrect argument for command|Unknown or incomplete command|That position is not loaded|No player was found)
 
 ## SQ-W3G-09 | Dispenser and bone meal, mixed cookie jar by hopper, TNT item in fire
+@family server/entities/farming
 @group A
 @commands a powered dispenser, a hopper over a jar, items in fire
 @pass no Bushier Flowers grown dandelion (the dispenser fired, Flower Patch's patch is the expected result); 12 cookies in the jar and 8 left, comparator 15; the TNT explodes and breaks nothing

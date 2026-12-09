@@ -1,0 +1,2179 @@
+# SPDX-License-Identifier: GPL-3.0-only
+# Scratch run r1208fr (2026-12-08): client rows for the TODO rows whose only open test tier is C
+# (perf/runs/r1208fr/backlog/tail_client_rows.txt; plan_food_farming.md and plan_raspberry_pie.md).
+# Driven through tools/client_capture/run_captures.py serve (single-player world, full pack) and
+# `qrun.py client GAME BATCH RES`. Each row title names its TODO row ids in brackets: the runner maps rows to TODO
+# rows by them. Rows that build a floor use their own 9 x 9 plot at y 100 (x 14000 to 14400, z 14000), forceloaded
+# and cleared by the row. Raspberry Pie rows reset the diet (`solrp reset`, `solrp carrot reset`) at start and end,
+# switch command feedback on for their chat reads and back off at the end. Config rows edit
+# GAME/config/solraspberrypie-client.toml through `shell` (Forge reloads client configs on save) and put the
+# installed values back (lint cfgedit warns that a live reload has failed before: when a config row's shots show no
+# change, rerun it on a client launched with `run_captures.py serve --config 'config/solraspberrypie-client.toml:...'`
+# per value). food-tuning #8 has no row here: CQ-RPI-52 (r1201d RP.qb, in the run's client_ids) is its check. Shots go to test_captures/judgement/qrun_<RES>/; rows with a shot end LOOK. Rows marked
+# @owner are design-feel looks; the other LOOKs are facts readable in the shot (text, counts, which item shows).
+
+@@section 1
+@@title r1208 tail client rows: names, tooltip lines and JEI searches read as text
+@@family client/jei/farming
+@@feature botany_pots comfort_nourishment composting food_families raspberry_pie roll_delight tooltips
+@@phase client
+@@date 2026-12-08
+@@reviewed 2026-12-08
+@@jars creativedelight creativecommon solraspberrypie
+@@sources feature_writeup/testing/user_checks.md feature_writeup/food_families.md feature_writeup/raspberry_pie.md feature_writeup/tooltips.md feature_writeup/botany_pots.md feature_writeup/comfort_nourishment.md feature_writeup/roll_delight.md feature_writeup/composting.md
+@@code kubejs/assets/creativedelight/kubejs kubejs/client_scripts/tooltips.js development/solRaspberryPie/src/main/java/com/SaintAlfonzo/solraspberrypie/client
+@@table world
+
+## CQ-FF-09 | Veggie Dough, Lasagna and Crimson Lasagna names (baking/baked-goods #21, dishes/ingredients #33)
+@group client
+@client true
+@commands tooltips of vintagedelight:cucumber_dough, creativedelight:cucumber_dough_block, veggiesdelight:lasagna_pan, brewinandchewin:horror_lasagna; JEI searches "Veggie Dough", "Crimson Lasagna"
+@pass CQ-FF-02 text half: names read Veggie Dough, Veggie Dough Block, Lasagna, Crimson Lasagna; no "Cucumber Dough", "Lasagna Pan" or "Horror Lasagna"; both searches n 1 or more
+@fails CD client names.js (vintagedelight, veggiesdelight, brewinandchewin renameItem lines); a resource pack lang outranking it
+@from CQ-FF-02 (user_checks.md; the placed Display Delight name needs WTHIT, by hand)
+do {"macro": "clean_shot"}
+do {"wait": "jei"}
+do {"tooltip_text": "vintagedelight:cucumber_dough", "expect": " 0: .*Veggie Dough$", "reject": "Cucumber Dough"}
+do {"tooltip_text": "creativedelight:cucumber_dough_block", "expect": " 0: .*Veggie Dough Block$", "reject": "Cucumber Dough"}
+do {"tooltip_text": "veggiesdelight:lasagna_pan", "expect": " 0: .*Lasagna$", "reject": "Lasagna Pan"}
+do {"tooltip_text": "brewinandchewin:horror_lasagna", "expect": " 0: .*Crimson Lasagna$", "reject": "Horror Lasagna"}
+do {"jei_search": "Veggie Dough", "expect": "n [1-9]"}
+do {"jei_search": "Crimson Lasagna", "expect": "n [1-9]"}
+do {"jei_search": ""}
+do {"macro": "clean_shot_end"}
+
+## CQ-FF-10 | Tropical Pizza and slice: names, italic pun tooltip, placed and bitten art (dishes/meals #27)
+@group client
+@client true
+@commands tooltips of vintagedelight:tropical_pizza and vintagedelight:tropical_pizza_slice; place the pizza on a floor, two bites (empty-hand use), shots
+@pass CQ-FF-03: names Tropical Pizza / Tropical Pizza Slice; "Misnomer, invented in Canada" on both; the placed block reads as vintagedelight:tropical_pizza; LOOK: placed and bitten states show the cheese pizza art
+@fails CD vintagedelight client tooltip script (pun line), names; the Vintage member block (Tropical Pizza, wave C)
+@from CQ-FF-03 (user_checks.md)
+do {"macro": "clean_shot"}
+do {"tooltip_text": "vintagedelight:tropical_pizza", "expect": " 0: .*Tropical Pizza$"}
+do {"tooltip_text": "vintagedelight:tropical_pizza", "expect": "Misnomer, invented in Canada"}
+do {"tooltip_text": "vintagedelight:tropical_pizza_slice", "expect": " 0: .*Tropical Pizza Slice$"}
+do {"tooltip_text": "vintagedelight:tropical_pizza_slice", "expect": "Misnomer, invented in Canada"}
+> forceload add 13992 13992 14008 14008
+> fill 13996 100 13996 14004 100 14004 minecraft:stone
+> fill 13996 101 13996 14004 105 14004 minecraft:air
+do {"look": {"from": [14000.5, 101, 14000.5], "yaw": 0, "pitch": 30}}
+do {"fly": false}
+do {"wait": 10}
+> setblock 14000 101 14002 vintagedelight:tropical_pizza
+> cdevtest state 14000 101 14002
+expect verb=state pos=14000,101,14002 state="vintagedelight:tropical_pizza
+do {"look": {"from": [14000.5, 102.2, 14000.5], "at": [14000.5, 101.2, 14002.5]}}
+do {"wait": 10}
+shot pizza_placed
+> effect give @s minecraft:hunger 30 255
+> gamemode survival
+do {"fly": false}
+do {"use": "block"}
+do {"wait": 10}
+do {"use": "block"}
+do {"wait": 10}
+> cdevtest state 14000 101 14002
+shot pizza_bitten
+> gamemode creative
+> effect clear @s
+> fill 13996 100 13996 14004 105 14004 minecraft:air
+> forceload remove 13992 13992 14008 14008
+do {"macro": "clean_shot_end"}
+look CQ-FF-03: pizza_placed and pizza_bitten show the cheese pizza art (no missing texture), the bitten state with slices gone
+
+## CQ-HTD-04 | Green Eggs and Ham, Magma Gummy, Slime Gummy, Guardian Shell names (dishes/ocean #11)
+@group client
+@client true
+@commands tooltips of hostiledelight:suspiciousbaconandaggs, hostiledelight:magmabrownie, hostiledelight:slimebrownie, oceansdelight:guardian; JEI searches "Guardian Shell", "Magma Brownie", "Slime Brownie", "Suspicious Bacon"
+@pass CQ-HTD-03 text half: the four names read Green Eggs and Ham, Magma Gummy, Slime Gummy, Guardian Shell; "Guardian Shell" n 1 or more; the three old names n 0
+@fails CD client hostiledelight/names.js, oceansdelight/names.js; a resource pack zip setting the same lang keys
+@from CQ-HTD-03 (user_checks.md; "on their old sprites" by hand)
+do {"macro": "clean_shot"}
+do {"wait": "jei"}
+do {"tooltip_text": "hostiledelight:suspiciousbaconandaggs", "expect": " 0: .*Green Eggs and Ham$"}
+do {"tooltip_text": "hostiledelight:magmabrownie", "expect": " 0: .*Magma Gummy$"}
+do {"tooltip_text": "hostiledelight:slimebrownie", "expect": " 0: .*Slime Gummy$"}
+do {"tooltip_text": "oceansdelight:guardian", "expect": " 0: .*Guardian Shell$"}
+do {"jei_search": "Guardian Shell", "expect": "n [1-9]"}
+do {"jei_search": "Magma Brownie", "expect": "n 0"}
+do {"jei_search": "Slime Brownie", "expect": "n 0"}
+do {"jei_search": "Suspicious Bacon", "expect": "n 0"}
+do {"jei_search": ""}
+do {"macro": "clean_shot_end"}
+
+## CQ-FF-11 | Beetroot Brownie Tray: name and its oven recipe in JEI (baking/baked-goods #18)
+@group client
+@client true
+@commands tooltip of veggiesdelight:beetroot_brownie_tray; JEI recipes of the tray, shot
+@pass name Beetroot Brownie Tray; LOOK: an oven (cake pan) recipe from 2 beetroot, sugar, an egg, dough and cocoa beans; no crafting-grid recipe (Veggies' grid recipe swept)
+@fails CD cd_food.js F.brownieBake; the Veggies grid recipe sweep
+do {"macro": "clean_shot"}
+do {"wait": "jei"}
+do {"tooltip_text": "veggiesdelight:beetroot_brownie_tray", "expect": " 0: .*Beetroot Brownie Tray$"}
+do {"screen": "jei_recipes:veggiesdelight:beetroot_brownie_tray"}
+do {"wait": 20}
+shot brownie_recipes
+do {"screen": "close"}
+do {"macro": "clean_shot_end"}
+look baking/baked-goods #18 log: brownie_recipes shows the oven page with 2 beetroot + sugar + egg + dough + cocoa beans in the cake pan, and no crafting page
+
+## CQ-GLD2-05 | Gilded names: Gilded Carrot, Canned Gilded Bread, Gilded in JEI (food/types-and-tuning #23)
+@group client
+@client true
+@commands tooltips of goldenfood:enchanted_golden_carrot and creativedelight:canned_enchanted_golden_bread; JEI search "Gilded"; JEI recipes of minecraft:enchanted_golden_apple, shot
+@pass CQ-GLD2-04: "Gilded Carrot", "Canned Gilded Bread", no "Enchanted Golden" in either; "Gilded" n 1 or more; LOOK: the assembly shows "Incomplete Gilded Apple"
+@fails CD client goldenfood/names.js (enchanted_golden_* dict ids named Gilded ...)
+@from CQ-GLD2-04 (user_checks.md)
+do {"macro": "clean_shot"}
+do {"wait": "jei"}
+do {"tooltip_text": "goldenfood:enchanted_golden_carrot", "expect": " 0: .*Gilded Carrot$", "reject": "Enchanted Golden"}
+do {"tooltip_text": "creativedelight:canned_enchanted_golden_bread", "expect": " 0: .*Canned Gilded Bread$", "reject": "Enchanted Golden"}
+do {"jei_search": "Gilded", "expect": "n [1-9]"}
+do {"jei_search": ""}
+do {"screen": "jei_recipes:minecraft:enchanted_golden_apple"}
+do {"wait": 20}
+shot gilded_apple
+do {"screen": "close"}
+do {"macro": "clean_shot_end"}
+look CQ-GLD2-04: gilded_apple names the incomplete item "Incomplete Gilded Apple" (hover it by hand if the shot does not show the name)
+
+## CQ-RPI-99 | Raspberry Pie and slice: "Doesn't run programs" line (food/types-and-tuning #29)
+@group client
+@client true
+@commands tooltips of hearthandharvest:raspberry_pie and hearthandharvest:raspberry_pie_slice
+@pass CQ-RPI-29: both carry the line "Doesn't run programs"
+@fails CD hearthandharvest/client.js (gray italic tip line)
+@from CQ-RPI-29 (user_checks.md; gray italic by hand)
+do {"macro": "clean_shot"}
+do {"tooltip_text": "hearthandharvest:raspberry_pie", "expect": "Doesn't run programs"}
+do {"tooltip_text": "hearthandharvest:raspberry_pie_slice", "expect": "Doesn't run programs"}
+do {"macro": "clean_shot_end"}
+
+## CQ-RPS-16 | Diet Log and Food Dictionary names in the full pack; Apple Pie book recipe gone; book crafts (food-tuning #41)
+@group client
+@client true
+@commands `recipe give @s solapplepie:food_book`; tooltips of both books; survival inventory 2x2: book + bread, book + carrot, book + milk bucket
+@pass CQ-RPS-02 in the pack: names Diet Log and Food Dictionary, no "Food Book"; the recipe give is refused (Unknown recipe); book + bread -> solapplepie:food_book, book + carrot -> solcarrot:food_book, book + milk bucket -> solraspberrypie:liquid_diet_log
+@fails Raspberry Pie lang overrides (ClientLanguageMixin, LangOverrides), RecipeManagerMixin; CD names.js lines removed
+@from CQ-RPS-02 (r1201d RPS.qb steps, pack client instead of the isolated set)
+do {"macro": "clean_shot"}
+> gamerule sendCommandFeedback true
+do {"cmd": "recipe give @s solapplepie:food_book", "allow_fail": true}
+expect \[CHAT\].*Unknown recipe
+do {"tooltip_text": "solapplepie:food_book", "expect": " 0: .*Diet Log$", "reject": "Food Book"}
+do {"tooltip_text": "solcarrot:food_book", "expect": " 0: .*Food Dictionary$", "reject": "Food Book"}
+> clear @s
+> item replace entity @s hotbar.0 with minecraft:book
+> item replace entity @s hotbar.1 with minecraft:bread
+> gamemode survival
+do {"screen": "inventory"}
+do {"wait": "screen:InventoryScreen"}
+do {"click_slot": 36}
+do {"click_slot": 1}
+do {"click_slot": 37}
+do {"click_slot": 2}
+do {"wait": 10}
+do {"slot_item": 0, "expect": "solapplepie:food_book"}
+do {"screen": "close"}
+> clear @s
+> item replace entity @s hotbar.0 with minecraft:book
+> item replace entity @s hotbar.1 with minecraft:carrot
+> gamemode survival
+do {"screen": "inventory"}
+do {"wait": "screen:InventoryScreen"}
+do {"click_slot": 36}
+do {"click_slot": 1}
+do {"click_slot": 37}
+do {"click_slot": 2}
+do {"wait": 10}
+do {"slot_item": 0, "expect": "solcarrot:food_book"}
+do {"screen": "close"}
+> clear @s
+> item replace entity @s hotbar.0 with minecraft:book
+> item replace entity @s hotbar.1 with minecraft:milk_bucket
+> gamemode survival
+do {"screen": "inventory"}
+do {"wait": "screen:InventoryScreen"}
+do {"click_slot": 36}
+do {"click_slot": 1}
+do {"click_slot": 37}
+do {"click_slot": 2}
+do {"wait": 10}
+do {"slot_item": 0, "expect": "solraspberrypie:liquid_diet_log"}
+do {"screen": "close"}
+> clear @s
+> gamemode creative
+> gamerule sendCommandFeedback false
+do {"macro": "clean_shot_end"}
+
+## CQ-FDI-09 | Food Dictionary crafts from a book and a carrot (food/types-and-tuning #16)
+@group client
+@client true
+@commands survival inventory 2x2: book + carrot; tooltip of the result
+@pass the result slot holds solcarrot:food_book, named Food Dictionary
+@fails the shapeless solcarrot:food_book recipe (2026-11-19 recipe dump); Raspberry Pie RecipeManagerMixin dropping the wrong id
+do {"macro": "clean_shot"}
+> clear @s
+> item replace entity @s hotbar.0 with minecraft:book
+> item replace entity @s hotbar.1 with minecraft:carrot
+> gamemode survival
+do {"screen": "inventory"}
+do {"wait": "screen:InventoryScreen"}
+do {"click_slot": 36}
+do {"click_slot": 1}
+do {"click_slot": 37}
+do {"click_slot": 2}
+do {"wait": 10}
+do {"slot_item": 0, "expect": "solcarrot:food_book"}
+do {"tooltip_text": {"slot": 0}, "expect": "Food Dictionary"}
+do {"screen": "close"}
+> clear @s
+> gamemode creative
+do {"macro": "clean_shot_end"}
+
+## TT-43 | Botany Pots tooltip "Useful for flowers, not great for crops" (largecontent/mod-additions #35)
+@group client
+@client true
+@commands tooltips of botanypots:terracotta_botany_pot, botanypots:white_concrete_botany_pot, botanypots:terracotta_hopper_botany_pot
+@pass TT-43 / BOT-07: each has "Useful for flowers, not great for crops"
+@fails kubejs/client_scripts/tooltips.js addTooltipPattern botanypots:*botany_pot
+do {"macro": "clean_shot"}
+do {"tooltip_text": "botanypots:terracotta_botany_pot", "expect": "Useful for flowers, not great for crops"}
+do {"tooltip_text": "botanypots:white_concrete_botany_pot", "expect": "Useful for flowers, not great for crops"}
+do {"tooltip_text": "botanypots:terracotta_hopper_botany_pot", "expect": "Useful for flowers, not great for crops"}
+do {"macro": "clean_shot_end"}
+
+## TT-44 | Pot soil speed tooltips on Rich Soil, Rich Soil Farmland, Fertile Soil (largecontent/mod-additions #35)
+@group client
+@client true
+@commands tooltips of farmersdelight:rich_soil, farmersdelight:rich_soil_farmland, immersive_weathering:mulch_block (Fertile Soil)
+@pass TT-44: Rich Soil and Rich Soil Farmland "Growth speed in Botany Pots +10%" and "Does not change yield"; Fertile Soil "+20%" and the same second line
+@fails kubejs/client_scripts/tooltips.js (BOTANY_SOIL_SPEED lines, i.fertile_soil = mulch block)
+do {"macro": "clean_shot"}
+do {"tooltip_text": "farmersdelight:rich_soil", "expect": "Growth speed in Botany Pots \\+10%"}
+do {"tooltip_text": "farmersdelight:rich_soil", "expect": "Does not change yield"}
+do {"tooltip_text": "farmersdelight:rich_soil_farmland", "expect": "Growth speed in Botany Pots \\+10%"}
+do {"tooltip_text": "farmersdelight:rich_soil_farmland", "expect": "Does not change yield"}
+do {"tooltip_text": "immersive_weathering:mulch_block", "expect": "Growth speed in Botany Pots \\+20%"}
+do {"tooltip_text": "immersive_weathering:mulch_block", "expect": "Does not change yield"}
+do {"macro": "clean_shot_end"}
+
+## CQ-PS15-06 | Salt Melt: name, 64 uses, in JEI (tooling/scratch-1115-follow-ups #8)
+@group client
+@client true
+@commands tooltip of salt:salt_melt (advanced, for durability); JEI search "Salt Melt"; JEI recipes, shot
+@pass name Salt Melt; advanced tooltip "Durability: 64 / 64"; search n 1 or more; LOOK: the recipe page shows 2 salt dust + 2 rock salt
+@fails CD salt member overlay (SaltMeltItem, recipe, lang)
+do {"macro": "clean_shot"}
+do {"wait": "jei"}
+do {"tooltip_text": "salt:salt_melt", "expect": " 0: .*Salt Melt$"}
+do {"tooltip_text": "salt:salt_melt", "advanced": true, "expect": "Durability: 64 / 64"}
+do {"jei_search": "Salt Melt", "expect": "n [1-9]"}
+do {"jei_search": ""}
+do {"screen": "jei_recipes:salt:salt_melt"}
+do {"wait": 20}
+shot salt_melt_recipe
+do {"screen": "close"}
+do {"macro": "clean_shot_end"}
+look salt_melt_recipe: a crafting recipe from 2 salt dust and 2 rock salt (plan_post_scratch_1115.md B6)
+
+## CQ-FO-72 | Onion, garlic and ghost pepper powders: names, milled in JEI (seasoning #28)
+@group client
+@client true
+@commands tooltips of creativedelight:onion_powder, garlic_powder, ghost_pepper_powder; JEI recipes of each, shots
+@pass names Onion Powder, Garlic Powder, Ghost Pepper Powder; LOOK: each has a milling (food grinding) recipe, 2 a crop, and its own sprite on the chili powder shape
+@fails CD seasoning items (wave E) and grinding recipes; palette_swap.py art
+do {"macro": "clean_shot"}
+do {"wait": "jei"}
+do {"tooltip_text": "creativedelight:onion_powder", "expect": " 0: .*Onion Powder$"}
+do {"tooltip_text": "creativedelight:garlic_powder", "expect": " 0: .*Garlic Powder$"}
+do {"tooltip_text": "creativedelight:ghost_pepper_powder", "expect": " 0: .*Ghost Pepper Powder$"}
+do {"screen": "jei_recipes:creativedelight:onion_powder"}
+do {"wait": 20}
+shot onion_powder
+do {"screen": "close"}
+do {"screen": "jei_recipes:creativedelight:garlic_powder"}
+do {"wait": 20}
+shot garlic_powder
+do {"screen": "close"}
+do {"screen": "jei_recipes:creativedelight:ghost_pepper_powder"}
+do {"wait": 20}
+shot ghost_pepper_powder
+do {"screen": "close"}
+do {"macro": "clean_shot_end"}
+look seasoning #28: each page shows a milling recipe giving 2 powder from 1 crop (onion, garlic, ghost pepper); the three sprites differ in color
+
+## CQ-FO-73 | Fats: Blubber and Whale Oil names, animal fat and seed oil to cooking oil in JEI (dishes/ingredients #10)
+@group client
+@client true
+@commands tooltips of creativedelight:blubber, creativedelight:whale_oil, delightful:animal_fat; JEI recipes of rusticdelight:cooking_oil and uses of creativedelight:blubber, shots
+@pass names Blubber, Whale Oil, Animal Fat; LOOK: cooking oil from animal fat and from seeds; blubber on the knife gives 2 animal fat
+@fails CD fats rows (wave D): blubber, whale oil, [fats] switches
+do {"macro": "clean_shot"}
+do {"wait": "jei"}
+do {"tooltip_text": "creativedelight:blubber", "expect": " 0: .*Blubber$"}
+do {"tooltip_text": "creativedelight:whale_oil", "expect": " 0: .*Whale Oil$"}
+do {"tooltip_text": "delightful:animal_fat", "expect": " 0: .*Animal Fat$"}
+do {"screen": "jei_recipes:rusticdelight:cooking_oil"}
+do {"wait": 20}
+shot cooking_oil
+do {"screen": "close"}
+do {"screen": "jei_uses:creativedelight:blubber"}
+do {"wait": 20}
+shot blubber_uses
+do {"screen": "close"}
+do {"macro": "clean_shot_end"}
+look dishes/ingredients #10 log: cooking_oil lists animal fat -> cooking oil and seed -> cooking oil; blubber_uses shows a knife cut to 2 animal fat and soap
+
+## FF-18 | Potato Dough and Tofu: names and JEI recipes (dishes/ingredients #17, dishes/ingredients #27)
+@group client
+@client true
+@commands tooltips of creativedelight:potato_dough and creativedelight:tofu; JEI recipes of both, uses of tofu, shots
+@pass names Potato Dough and Tofu; LOOK: FF-18 recipes (potato dough 2 potatoes + flour + egg or water bucket -> 3, knife -> 2 gnocchi; tofu in the Cooking Pot from 2 mushrooms + nut milk; tofu in the Veggie Burger patty slot, not in beef patty slots)
+@fails CD startup produce.js (potato dough), creativedelight/patties.js (#creativedelight:veggie_patty), tofu pot recipe
+do {"macro": "clean_shot"}
+do {"wait": "jei"}
+do {"tooltip_text": "creativedelight:potato_dough", "expect": " 0: .*Potato Dough$"}
+do {"tooltip_text": "creativedelight:tofu", "expect": " 0: .*Tofu$"}
+do {"screen": "jei_recipes:creativedelight:potato_dough"}
+do {"wait": 20}
+shot potato_dough
+do {"screen": "close"}
+do {"screen": "jei_uses:creativedelight:potato_dough"}
+do {"wait": 20}
+shot potato_dough_uses
+do {"screen": "close"}
+do {"screen": "jei_recipes:creativedelight:tofu"}
+do {"wait": 20}
+shot tofu
+do {"screen": "close"}
+do {"screen": "jei_uses:creativedelight:tofu"}
+do {"wait": 20}
+shot tofu_uses
+do {"screen": "close"}
+do {"macro": "clean_shot_end"}
+look FF-18: potato_dough shows the two shapeless recipes (3 dough), potato_dough_uses the knife cut to 2 gnocchi; tofu the Cooking Pot recipe (2 mushrooms + nut milk); tofu_uses the Vegetarian Burger, no beef patty recipe
+
+## CQ-OB-05 | Raw and Cooked Veggie Patty names; cave carrot cuts to 2 patties in JEI (dishes/ingredients #43)
+@group client
+@client true
+@commands tooltips of veggiesdelight:raw_vegetarian_patty and cooked_vegetarian_patty; JEI uses of miners_delight:cave_carrot, shot
+@pass names Raw Veggie Patty and Cooked Veggie Patty, no "Vegetarian"; LOOK: the cutting board page gives 2 patties (not air)
+@fails CD veggiesdelight names and recipes.js (Item.of(..., 2) in the cutting recipes)
+do {"macro": "clean_shot"}
+do {"wait": "jei"}
+do {"tooltip_text": "veggiesdelight:raw_vegetarian_patty", "expect": " 0: .*Raw Veggie Patty$", "reject": " 0: .*Vegetarian"}
+do {"tooltip_text": "veggiesdelight:cooked_vegetarian_patty", "expect": " 0: .*Cooked Veggie Patty$", "reject": " 0: .*Vegetarian"}
+do {"screen": "jei_uses:miners_delight:cave_carrot"}
+do {"wait": 20}
+shot cave_carrot_uses
+do {"screen": "close"}
+do {"macro": "clean_shot_end"}
+look dishes/ingredients #43: cave_carrot_uses has a cutting board page with 2 veggie patties as output
+
+## CQ-FF-12 | Onion soup: Display Delight orphan gone, creamy onion soup placeable (dishes/meals #54)
+@group client
+@client true
+@commands JEI search "onion soup"; tooltip of brewinandchewin:creamy_onion_soup
+@pass the search lists no displaydelight:onion_soup (n 1 or more, creamy onion soup present); creamy onion soup has a "Placeable" line
+@fails Display Delight unregistering (wave C), placeable catalog
+do {"macro": "clean_shot"}
+do {"wait": "jei"}
+do {"jei_search": "onion soup", "expect": "n [1-9]", "reject": "displaydelight:onion_soup"}
+do {"jei_search": ""}
+do {"tooltip_text": "brewinandchewin:creamy_onion_soup", "expect": "Placeable"}
+do {"macro": "clean_shot_end"}
+
+## CNS-02 | Comfort and Nourishment on the food tooltips (food/types-and-tuning #15)
+@group client
+@client true
+@commands tooltips of farmersdelight:noodle_soup, farmersdelight:roast_chicken, farmersdelight:beef_stew, farmersdelight:bone_broth
+@pass CNS-02: noodle soup and roast chicken show Nourishment, no Comfort; CNS-03: beef stew shows Comfort; CNS-04: bone broth neither (durations recorded, not judged: they are scaled since SQ-CNS-03)
+@fails tools/gen_comfort_nourishment.py json and its startup reader (Creative Delight)
+@from CNS-02 to CNS-04 (comfort_nourishment.md 7)
+do {"macro": "clean_shot"}
+do {"tooltip_text": "farmersdelight:noodle_soup", "expect": "Nourishment", "reject": "Comfort"}
+do {"tooltip_text": "farmersdelight:roast_chicken", "expect": "Nourishment", "reject": "Comfort"}
+do {"tooltip_text": "farmersdelight:beef_stew", "expect": "Comfort"}
+do {"tooltip_text": "farmersdelight:bone_broth", "reject": "Comfort|Nourishment"}
+do {"macro": "clean_shot_end"}
+
+## CQ-ROLL-14 | Chopsticks food tooltip: the chopsticks line once (tooltips #20)
+@group client
+@client true
+@commands tooltip of farmersdelight:cooked_salmon_slice (a chopstick food); stage shot of the rendered tooltip
+@pass exactly one "Can be eaten in the offhand w/ chopsticks" line in the read; LOOK: the rendered tooltip has one mod name label
+@fails Roll member RollClient.onTooltip (added once per tooltip, 2026-11-20); Mod Name Tooltip dedupe
+do {"macro": "clean_shot"}
+do {"tooltip_text": "farmersdelight:cooked_salmon_slice"}
+count READ tooltip_text farmersdelight:cooked_salmon_slice \d+: .*Can be eaten in the offhand w/ chopsticks == 1
+do {"tooltip": "farmersdelight:cooked_salmon_slice"}
+do {"wait": 10}
+shot chopstick_tooltip
+do {"screen": "close"}
+do {"macro": "clean_shot_end"}
+look tooltips #20: chopstick_tooltip shows the mod name label once (at the bottom) and the chopsticks line once
+
+## CQ-RPI-100 | Food tooltip line "Diversity: X (contributes Y)", two decimals; Apple Pie bottom line gone (food-tuning #28)
+@group client
+@client true
+@commands reset the diet; tooltip of minecraft:baked_potato; eat one; tooltip again
+@pass uneaten: "Diversity: N.NN", no "Food Diversity:"; eaten: "Diversity: N.NN (contributes N.NN)", no "Diversity Contribution:", "Last eaten" line kept
+@fails Raspberry Pie client/FoodTooltips (line text, Icons.diversity rounding); Apple Pie label-prefix removal
+@from CQ-RPI-63 (user_checks.md) and raspberry_pie.md 12.7 food tooltips
+do {"macro": "clean_shot"}
+> gamerule sendCommandFeedback true
+> solrp reset @s
+> solrp carrot reset @s
+> clear @s
+> gamemode survival
+do [{"fly": false}, {"slot": 0}]
+> forceload add 14024 13992 14040 14008
+> fill 14028 100 13996 14036 100 14004 minecraft:stone
+> fill 14028 101 13996 14036 105 14004 minecraft:air
+do {"look": {"from": [14032.5, 101, 14000.5], "yaw": 0, "pitch": 30}}
+do {"fly": false}
+do {"wait": 10}
+do {"tooltip_text": "minecraft:baked_potato", "expect": "Diversity: \\d+\\.\\d\\d$", "reject": "Food Diversity:|contributes"}
+> effect give @s minecraft:hunger 60 255
+> item replace entity @s weapon.mainhand with minecraft:baked_potato 2
+do [{"wait": 15}, {"eat": true}]
+> effect clear @s
+do {"tooltip_text": "minecraft:baked_potato", "expect": "Diversity: \\d+\\.\\d\\d \\(contributes \\d+\\.\\d\\d\\)", "reject": "Diversity Contribution:"}
+do {"tooltip_text": "minecraft:baked_potato", "expect": "Last eaten"}
+do {"screen": "close"}
+> effect clear @s
+> clear @s
+> solrp reset @s
+> solrp carrot reset @s
+> gamemode creative
+> gamerule sendCommandFeedback false
+> fill 14028 100 13996 14036 105 14004 minecraft:air
+> forceload remove 14024 13992 14040 14008
+do {"macro": "clean_shot_end"}
+
+## CQ-RPI-101 | Diversity table values on tooltips; family member contributes after the head is eaten (food-tuning #32)
+@group client
+@client true
+@commands tooltips of minecraft:enchanted_golden_apple, creativedelight:canned_enchanted_golden_apple, create_factory:chocolate_apple; eat a red stuffed bell pepper, tooltip of the green one; Food Dictionary sorted by highest diversity, shot
+@pass CQ-RPI-64: "Diversity: 4.57", "Diversity: 3.65", "Diversity: 2.22"; green stuffed pepper shows "(contributes" after the red one is eaten; LOOK: the Food Dictionary top entries are dragon dishes at 9.38
+@fails CD solraspberrypie/diversity/creativedelight.json (tools/food_diversity.py), Raspberry Pie Diversity / FoodListMixin family head
+@from CQ-RPI-64 (user_checks.md)
+do {"macro": "clean_shot"}
+> gamerule sendCommandFeedback true
+> solrp reset @s
+> solrp carrot reset @s
+> clear @s
+> gamemode survival
+do [{"fly": false}, {"slot": 0}]
+> forceload add 14040 13992 14056 14008
+> fill 14044 100 13996 14052 100 14004 minecraft:stone
+> fill 14044 101 13996 14052 105 14004 minecraft:air
+do {"look": {"from": [14048.5, 101, 14000.5], "yaw": 0, "pitch": 30}}
+do {"fly": false}
+do {"wait": 10}
+do {"tooltip_text": "minecraft:enchanted_golden_apple", "expect": "Diversity: 4\\.57"}
+do {"tooltip_text": "creativedelight:canned_enchanted_golden_apple", "expect": "Diversity: 3\\.65"}
+do {"tooltip_text": "create_factory:chocolate_apple", "expect": "Diversity: 2\\.22"}
+> effect give @s minecraft:hunger 60 255
+> item replace entity @s weapon.mainhand with rusticdelight:stuffed_bell_pepper_red 2
+do [{"wait": 15}, {"eat": true}]
+> effect clear @s
+do {"tooltip_text": "rusticdelight:stuffed_bell_pepper_green", "expect": "\\(contributes \\d+\\.\\d\\d\\)"}
+shell python3 $INST/tools/scratch_query/qrun.py toml config/solraspberrypie-client.toml foodDictionary uneatenSort '"HIGHEST_DIVERSITY"'
+sleep 2
+> item replace entity @s weapon.mainhand with solcarrot:food_book
+do [{"wait": 5}, {"use": "item"}]
+do {"wait": 20}
+do [{"scroll": -1}, {"wait": 10}]
+shot dictionary_highest_diversity
+shell python3 $INST/tools/scratch_query/qrun.py toml config/solraspberrypie-client.toml foodDictionary uneatenSort '"MOD_NAME"'
+do {"screen": "close"}
+> effect clear @s
+> clear @s
+> solrp reset @s
+> solrp carrot reset @s
+> gamemode creative
+> gamerule sendCommandFeedback false
+> fill 14044 100 13996 14052 105 14004 minecraft:air
+> forceload remove 14040 13992 14056 14008
+do {"macro": "clean_shot_end"}
+look CQ-RPI-64: dictionary_highest_diversity (first uneaten page) starts with dragon dishes at 9.38; if the shot is still the eaten page, flip by hand. The chocolate coin (no diversity line) and the candy are by hand (ids not in the dumps)
+
+## CQ-RPI-102 | Food tooltip order: AppleSkin row at the top, diversity line, Quark word (tooltips #19)
+@group client
+@client true
+@commands tooltip of minecraft:cooked_beef read and drawn on the stage, shot
+@pass a "Diversity:" line in the read, no "Food Diversity:"; LOOK: order name, AppleSkin shanks and saturation on one row, the diversity line, Quark's saturation word, the rest; no Quark shank row
+@fails Raspberry Pie client/FoodTooltips (GatherComponents LOWEST), AppleSkinTooltipRendererMixin; quark-common.toml Food Tooltips off
+do {"macro": "clean_shot"}
+do {"tooltip_text": "minecraft:cooked_beef", "expect": "Diversity: \\d+\\.\\d\\d", "reject": "Food Diversity:"}
+do {"tooltip": "minecraft:cooked_beef"}
+do {"wait": 10}
+shot beef_tooltip
+do {"screen": "close"}
+do {"macro": "clean_shot_end"}
+look tooltips #19 (plan_diet_books_r2.md ruling 20, 21): beef_tooltip reads name, the AppleSkin row (shanks then saturation icons), "Diversity: X", the Quark saturation word, then the rest; one shank row only
+
+## CQ-RPI-103 | Food tooltips are never an empty frame (food-tuning #61)
+@group client
+@client true
+@commands tooltips of minecraft:bread, minecraft:cooked_beef, a gingerbread man read; bread drawn on the stage and in the inventory, shots
+@pass each read has a name line and a "Diversity:" line; LOOK: the drawn tooltips show the name, separator, shank row and diversity line, not an empty frame
+@fails Raspberry Pie client/FoodTooltips.afterTitle (Iceberg title break order)
+@from CQ-RPI-73 (user_checks.md)
+do {"macro": "clean_shot"}
+do {"tooltip_text": "minecraft:bread", "expect": "Diversity: \\d"}
+do {"tooltip_text": "minecraft:cooked_beef", "expect": "Diversity: \\d"}
+do {"tooltip": "minecraft:bread"}
+do {"wait": 10}
+shot bread_stage
+do {"screen": "close"}
+> item replace entity @s hotbar.0 with minecraft:bread
+do {"screen": "inventory"}
+do {"wait": "screen:InventoryScreen"}
+do {"hover": {"slot": 36}}
+do {"wait": 10}
+shot bread_inventory
+do {"screen": "close"}
+> clear @s
+do {"macro": "clean_shot_end"}
+look food-tuning #61: bread_stage and bread_inventory are full tooltips (name, separator, shanks, Diversity line); the bug was launch dependent, so one clean launch is weak evidence (CQ-RPI-73 asks for three)
+
+## CQ-RPI-104 | Diet Log open logs a timing line (food-tuning #23)
+@group client
+@client true
+@commands open the Diet Log three times
+@pass three "Diet Log open: pages N ms (diversity icon N ms, meals grid N ms), first frame N ms" lines; the values are recorded for the owner (no limit is documented)
+@fails Raspberry Pie DietLogPages.OpenTiming
+do {"macro": "clean_shot"}
+> gamerule sendCommandFeedback true
+> solrp reset @s
+> solrp carrot reset @s
+> clear @s
+> gamemode survival
+do [{"fly": false}, {"slot": 0}]
+> forceload add 14056 13992 14072 14008
+> fill 14060 100 13996 14068 100 14004 minecraft:stone
+> fill 14060 101 13996 14068 105 14004 minecraft:air
+do {"look": {"from": [14064.5, 101, 14000.5], "yaw": 0, "pitch": 30}}
+do {"fly": false}
+do {"wait": 10}
+> item replace entity @s weapon.mainhand with solapplepie:food_book
+do [{"wait": 5}, {"use": "item"}]
+do [{"wait": "screen:FoodBookScreen"}, {"wait": 10}]
+do {"screen": "close"}
+do {"wait": 10}
+> item replace entity @s weapon.mainhand with solapplepie:food_book
+do [{"wait": 5}, {"use": "item"}]
+do [{"wait": "screen:FoodBookScreen"}, {"wait": 10}]
+do {"screen": "close"}
+do {"wait": 10}
+> item replace entity @s weapon.mainhand with solapplepie:food_book
+do [{"wait": 5}, {"use": "item"}]
+do [{"wait": "screen:FoodBookScreen"}, {"wait": 10}]
+do {"screen": "close"}
+do {"wait": 10}
+count Diet Log open: pages \d+ ms \(diversity icon \d+ ms, meals grid \d+ ms\), first frame \d+ ms >= 3
+do {"screen": "close"}
+> effect clear @s
+> clear @s
+> solrp reset @s
+> solrp carrot reset @s
+> gamemode creative
+> gamerule sendCommandFeedback false
+> fill 14060 100 13996 14068 105 14004 minecraft:air
+> forceload remove 14056 13992 14072 14008
+do {"macro": "clean_shot_end"}
+look food-tuning #23: copy the three timing lines into the run doc for the owner; "the owner's log decides further caching"
+
+## CQ-RPI-105 | Liquid Diet Log pauses the game in single player (food-tuning #24)
+@group client
+@client true
+@commands `time set 1000` with the daylight cycle on; open the Liquid Diet Log, wait 100 ticks, close; `time query daytime`
+@pass the queried time is under 1080 (the world did not run during the 100 ticks the book was open; open time about 20 ticks)
+@fails Raspberry Pie LiquidDietLogScreen.isPauseScreen
+do {"macro": "clean_shot"}
+> gamerule sendCommandFeedback true
+> solrp reset @s
+> solrp carrot reset @s
+> clear @s
+> gamemode survival
+do [{"fly": false}, {"slot": 0}]
+> forceload add 14072 13992 14088 14008
+> fill 14076 100 13996 14084 100 14004 minecraft:stone
+> fill 14076 101 13996 14084 105 14004 minecraft:air
+do {"look": {"from": [14080.5, 101, 14000.5], "yaw": 0, "pitch": 30}}
+do {"fly": false}
+do {"wait": 10}
+> gamemode creative
+> gamerule doDaylightCycle true
+> time set 1000
+> item replace entity @s weapon.mainhand with solraspberrypie:liquid_diet_log
+do [{"wait": 5}, {"use": "item"}]
+do {"wait": 20}
+do {"screen_info": true}
+do {"wait": 100}
+do {"screen": "close"}
+> time query daytime
+expect \[CHAT\] The time is 10[0-7]\d$
+> gamerule doDaylightCycle false
+do {"screen": "close"}
+> effect clear @s
+> clear @s
+> solrp reset @s
+> solrp carrot reset @s
+> gamemode creative
+> gamerule sendCommandFeedback false
+> fill 14076 100 13996 14084 105 14004 minecraft:air
+> forceload remove 14072 13992 14088 14008
+do {"macro": "clean_shot_end"}
+
+## CM-10 | Wood composters: names, JEI count, crafting table result and Polymorph choice (farming/composting #3)
+@group client
+@client true
+@commands tooltips of creativedelight:spruce_composter, birch_composter, warped_composter; JEI search "Composter"; crafting table with 7 spruce slabs in the composter shape, result read, widgets read, shot
+@pass names Spruce Composter, Birch Composter, Warped Composter; search n 13 or more (12 wood + vanilla); the result slot holds creativedelight:spruce_composter (listed first); LOOK: the Polymorph button offers Spruce Composter then Composter
+@fails CD farm/composter/WoodComposters, creativedelight/composters.js recipes; Polymorph sort by translation key
+@from CM-10 (composting.md; SQ-CM-37 is the server half)
+do {"macro": "clean_shot"}
+do {"wait": "jei"}
+do {"tooltip_text": "creativedelight:spruce_composter", "expect": " 0: .*Spruce Composter$"}
+do {"tooltip_text": "creativedelight:birch_composter", "expect": " 0: .*Birch Composter$"}
+do {"tooltip_text": "creativedelight:warped_composter", "expect": " 0: .*Warped Composter$"}
+do {"jei_search": "Composter", "expect": "n (1[3-9]|[2-9]\\d)"}
+do {"jei_search": ""}
+> forceload add 14088 13992 14104 14008
+> fill 14092 100 13996 14100 100 14004 minecraft:stone
+> fill 14092 101 13996 14100 105 14004 minecraft:air
+do {"look": {"from": [14096.5, 101, 14000.5], "yaw": 0, "pitch": 30}}
+do {"fly": false}
+do {"wait": 10}
+> setblock 14096 101 14002 minecraft:crafting_table
+> clear @s
+> item replace entity @s hotbar.0 with minecraft:spruce_slab 7
+> gamemode survival
+do {"fly": false}
+do {"look": {"from": [14096.5, 101, 14000.5], "at": [14096.5, 101.5, 14002.5]}}
+do {"wait": 5}
+do {"use": "block"}
+do {"wait": "screen:CraftingScreen"}
+do {"click_slot": 37}
+do {"click_slot": 1, "button": 1}
+do {"click_slot": 3, "button": 1}
+do {"click_slot": 4, "button": 1}
+do {"click_slot": 6, "button": 1}
+do {"click_slot": 7, "button": 1}
+do {"click_slot": 8, "button": 1}
+do {"click_slot": 9, "button": 1}
+do {"wait": 10}
+do {"slot_item": 0, "expect": "creativedelight:spruce_composter"}
+do {"widgets": true}
+shot composter_polymorph
+do {"screen": "close"}
+> clear @s
+> gamemode creative
+> fill 14092 100 13996 14100 105 14004 minecraft:air
+> forceload remove 14088 13992 14104 14008
+do {"macro": "clean_shot_end"}
+look CM-10: composter_polymorph shows the Polymorph button with Spruce Composter first, then Composter (open its list by hand if collapsed)
+
+## FF-16 | Sweet Potato Pancakes placed as a dish, taken back, broken (dishes/meals #12)
+@group client
+@client true
+@commands sneak + use Sweet Potato Pancakes on a floor block top; state read; shot; empty-hand use; place again and break
+@pass FF-16: the placed block is not air; the empty-hand use puts veggiesdelight:sweet_potato_pancakes in the hand; the break drops the pancakes, no bowl; LOOK: a bowl of pancakes facing the player, no missing texture
+@fails CD placed-dish blocks (FoodBlocks), placeable catalog
+@from CQ-FF-08 (r1205 C1_food.qb), CQ-PCK-01 (user_checks.md)
+do {"macro": "clean_shot"}
+> forceload add 14104 13992 14120 14008
+> fill 14108 100 13996 14116 100 14004 minecraft:stone
+> fill 14108 101 13996 14116 105 14004 minecraft:air
+do {"look": {"from": [14112.5, 101, 14000.5], "yaw": 0, "pitch": 30}}
+do {"fly": false}
+do {"wait": 10}
+> item replace entity @s hotbar.0 with veggiesdelight:sweet_potato_pancakes
+do {"slot": 0}
+do {"look": {"from": [14112.5, 103, 14000.5], "at": [14112.5, 100.9, 14002.5]}}
+do {"walk": 2, "keys": "sneak use"}
+do {"wait": 5}
+> cdevtest state 14112 101 14002
+reject verb=state pos=14112,101,14002 state="minecraft:air
+do {"look": {"from": [14112.5, 102.5, 14000.5], "at": [14112.5, 101, 14002.5]}}
+do {"wait": 5}
+shot pancakes_placed
+> item replace entity @s hotbar.0 with minecraft:air
+do {"use": "block"}
+do {"wait": 5}
+do {"held": true, "expect": "main veggiesdelight:sweet_potato_pancakes"}
+do {"look": {"from": [14112.5, 103, 14000.5], "at": [14112.5, 100.9, 14002.5]}}
+do {"walk": 2, "keys": "sneak use"}
+do {"wait": 5}
+> cdevtest break 14112 101 14002
+expect verb=break .*drops=veggiesdelight:sweet_potato_pancakes:1
+reject verb=break .*drops=.*minecraft:bowl
+> clear @s
+> fill 14108 100 13996 14116 105 14004 minecraft:air
+> forceload remove 14104 13992 14120 14008
+do {"macro": "clean_shot_end"}
+look FF-16: pancakes_placed shows a Display Delight bowl with a pancake-colored food surface, facing the player; WTHIT "Placed Sweet Potato Pancakes" by hand
+
+@@section 2
+@@title r1208 tail client rows: JEI recipe pages and placed models (shots, facts in the shot)
+@@family client/jei/food
+@@feature food_families fruit golden_food placeable_food
+@@phase client
+@@date 2026-12-08
+@@reviewed 2026-12-08
+@@jars creativedelight creativecommon
+@@sources feature_writeup/food_families.md feature_writeup/testing/user_checks.md feature_writeup/placeable_food.md feature_writeup/golden_food.md feature_writeup/fruit.md
+@@code kubejs/data/creativedelight/kubejs development/creativeDelight/src/main/resources/kubejs_startup/creativedelight
+@@table world
+
+## CQ-FF-13 | Quiche bakes in the oven with 2 filling (baking/baked-goods #19)
+@group client
+@client true
+@commands JEI recipes of brewinandchewin:quiche, shot
+@pass LOOK: the oven recipes take 2 filling
+@fails Brewin quiche oven recipes (wave A, food_families.py)
+do {"macro": "clean_shot"}
+do {"wait": "jei"}
+do {"screen": "jei_recipes:brewinandchewin:quiche"}
+do {"wait": 20}
+shot quiche
+do {"screen": "close"}
+do {"macro": "clean_shot_end"}
+look baking/baked-goods #19: quiche shows Brewin' quiche oven recipes, each with 2 filling items
+
+## CQ-FF-14 | Banana bunch cuts into 6 bananas (dishes/ingredients #18)
+@group client
+@client true
+@commands JEI uses of neapolitan:banana_bunch, shot
+@pass LOOK: a knife cutting board recipe, 1 bunch -> 6 bananas
+@fails plan_small_fixes_1116.md P2 R15 cutting recipe
+do {"macro": "clean_shot"}
+do {"wait": "jei"}
+do {"screen": "jei_uses:neapolitan:banana_bunch"}
+do {"wait": 20}
+shot banana_bunch
+do {"screen": "close"}
+do {"macro": "clean_shot_end"}
+look dishes/ingredients #18: banana_bunch shows the cutting board page with 6 bananas out
+
+## FF-20 | Potato dishes take a sweet potato (dishes/ingredients #21)
+@group client
+@client true
+@commands JEI uses of veggiesdelight:sweet_potato, recipes of farmersdelight:beef_stew, shots
+@pass FF-20 LOOK: Beef Stew, Potato Soup, Shepherd's Pie take a sweet potato or a baked sweet potato (the potato slot cycles both)
+@fails creativedelight/potato_compat.js (#forge:vegetables/potato)
+do {"macro": "clean_shot"}
+do {"wait": "jei"}
+do {"screen": "jei_uses:veggiesdelight:sweet_potato"}
+do {"wait": 20}
+shot sweet_potato_uses
+do {"screen": "close"}
+do {"screen": "jei_recipes:farmersdelight:beef_stew"}
+do {"wait": 20}
+shot beef_stew
+do {"screen": "close"}
+do {"macro": "clean_shot_end"}
+look FF-20: sweet_potato_uses lists Beef Stew, Potato Soup and Shepherd's Pie; beef_stew's potato slot is a tag slot (hover by hand to see the sweet potato)
+
+## CQ-FF-15 | Sliced potato slots: no barrier icon (dishes/ingredients #28)
+@group client
+@client true
+@commands JEI uses of rusticdelight:potato_slices and creativedelight:sliced_sweet_potato, shots (frames while slots cycle)
+@pass CQ-FF-04 LOOK: no barrier icon in any recipe that takes a sliced potato; slots cycle Rustic potato slices and the sliced sweet potato
+@fails moredelight/item_merges.js (barrier recipes removed), #forge:sliced_potato(es) tags
+@from CQ-FF-04 (user_checks.md)
+do {"macro": "clean_shot"}
+do {"wait": "jei"}
+do {"screen": "jei_uses:rusticdelight:potato_slices"}
+do {"wait": 20}
+shot potato_slices_uses
+do {"screen": "close"}
+do {"screen": "jei_uses:creativedelight:sliced_sweet_potato"}
+do {"wait": 20}
+shot sliced_sweet_potato_uses
+do {"screen": "close"}
+do {"macro": "clean_shot_end"}
+look CQ-FF-04: no barrier icon on either uses page; note the id of any recipe that still shows one (page through by hand when there is more than one page)
+
+## CQ-FF-16 | Fried egg and omelette batches; no furnace egg recipe (dishes/meals #23)
+@group client
+@client true
+@commands JEI recipes of farmersdelight:fried_egg and moredelight:omelette, shots
+@pass LOOK: cooking oil + 3 eggs -> 3 fried eggs and 4 fried eggs -> 4 omelettes in the pot; egg recipes in the smoker and campfire, none in the furnace
+@fails plan_small_fixes_1116.md P2 R13
+do {"macro": "clean_shot"}
+do {"wait": "jei"}
+do {"screen": "jei_recipes:farmersdelight:fried_egg"}
+do {"wait": 20}
+shot fried_egg
+do {"screen": "close"}
+do {"screen": "jei_recipes:moredelight:omelette"}
+do {"wait": 20}
+shot omelette
+do {"screen": "close"}
+do {"macro": "clean_shot_end"}
+look dishes/meals #23: fried_egg has the pot batch (oil + 3 eggs -> 3) and smoker / campfire pages, no furnace page; omelette the pot batch (4 fried eggs -> 4)
+
+## CQ-FF-17 | One stuffed pumpkin recipe (dishes/meals #44)
+@group client
+@client true
+@commands JEI recipes of farmersdelight:stuffed_pumpkin_block, shot
+@pass LOOK: one Cooking Pot recipe (creativedelight:farmersdelightcooking/stuffed_pumpkin_block), no Farmer's or Corn Delight copy
+@fails CD wave A recipe swap
+do {"macro": "clean_shot"}
+do {"wait": "jei"}
+do {"screen": "jei_recipes:farmersdelight:stuffed_pumpkin_block"}
+do {"wait": 20}
+shot stuffed_pumpkin
+do {"screen": "close"}
+do {"macro": "clean_shot_end"}
+look dishes/meals #44: stuffed_pumpkin shows one pot recipe (hover the recipe id by hand if two look alike)
+
+## CQ-FF-18 | Broccoli soup takes cheese, not milk (dishes/meals #45)
+@group client
+@client true
+@commands JEI recipes of veggiesdelight:broccoli_soup, shot
+@pass LOOK: the pot recipe has a cheese slot (any cheese) where milk was
+@fails creativedelight/cheese_for_milk.js
+do {"macro": "clean_shot"}
+do {"wait": "jei"}
+do {"screen": "jei_recipes:veggiesdelight:broccoli_soup"}
+do {"wait": 20}
+shot broccoli_soup
+do {"screen": "close"}
+do {"macro": "clean_shot_end"}
+look dishes/meals #45: broccoli_soup's pot recipe shows cheese, no milk bottle or bucket
+
+## VTD-87 | Vinegar from apple mash and a mushroom; no jam route (dishes/pickles-and-ferments #6)
+@group client
+@client true
+@commands JEI recipes of vintagedelight:vinegar_jar, shot
+@pass VTD-87 LOOK: Pickling Jar, 3 apple mash + a mushroom -> 1 Vinegar Jar (+ 3 Organic Mash); no recipe from jam
+@fails plan_small_fixes_1116.md P2 R9
+@from VTD-87 (user_checks.md; the jar run is server tier)
+do {"macro": "clean_shot"}
+do {"wait": "jei"}
+do {"screen": "jei_recipes:vintagedelight:vinegar_jar"}
+do {"wait": 20}
+shot vinegar
+do {"screen": "close"}
+do {"macro": "clean_shot_end"}
+look VTD-87: vinegar shows the apple mash + mushroom pickling jar recipe and no jam recipe
+
+## CQ-FF-19 | Fruit cut yields and slices back to whole fruit (fruit #3)
+@group client
+@client true
+@commands JEI uses of minecraft:melon, fruitsdelight:pineapple and recipes of minecraft:melon, shots
+@pass LOOK: melon cuts to 8 slices and 9 slices craft a melon; pineapple cuts to 6 slices + 2 saplings (no 8-slice cut) and 9 slices craft one
+@fails creativedelight/fruit_cuts.js
+do {"macro": "clean_shot"}
+do {"wait": "jei"}
+do {"screen": "jei_uses:minecraft:melon"}
+do {"wait": 20}
+shot melon_uses
+do {"screen": "close"}
+do {"screen": "jei_recipes:minecraft:melon"}
+do {"wait": 20}
+shot melon_recipes
+do {"screen": "close"}
+do {"screen": "jei_uses:fruitsdelight:pineapple"}
+do {"wait": 20}
+shot pineapple_uses
+do {"screen": "close"}
+do {"macro": "clean_shot_end"}
+look fruit #3: melon_uses a cutting page with 8 slices; melon_recipes a shapeless 9 slices; pineapple_uses one cutting page with 6 slices + 2 saplings
+
+## CQ-GLD2-06 | Golden food from 8 nuggets; gilded by 8 assembly loops (food/types-and-tuning #22)
+@group client
+@client true
+@commands JEI recipes of minecraft:golden_carrot and goldenfood:enchanted_golden_carrot, shots
+@pass LOOK: golden = the food + 8 gold nuggets (shaped, also mixer and Arc Furnace); gilded = Create sequenced assembly, 8 loops of 1 gold ingot + 125 mB experience + press
+@fails CD goldenGild / goldenEnchant helpers
+do {"macro": "clean_shot"}
+do {"wait": "jei"}
+do {"screen": "jei_recipes:minecraft:golden_carrot"}
+do {"wait": 20}
+shot golden_carrot
+do {"screen": "close"}
+do {"screen": "jei_recipes:goldenfood:enchanted_golden_carrot"}
+do {"wait": 20}
+shot gilded_carrot
+do {"screen": "close"}
+do {"macro": "clean_shot_end"}
+look food/types-and-tuning #22: golden_carrot shaped carrot + 8 nuggets; gilded_carrot a sequenced assembly with 8 loops, gold ingot and 125 mB
+
+## CQ-FO-74 | Flavor (was Seasoning): JEI page title and popcorn flavor pages (seasoning #25)
+@group client
+@client true
+@commands JEI uses of creativedelight:garlic_powder and recipes of creativedelight:garlic_popcorn_box, shots
+@pass LOOK: the flavor page is titled "Flavor" (no "Seasoning"); the powders show their sprites
+@fails food/Flavors (Java), recipe type, lang (wave E rename)
+@from CQ-FO-62 (user_checks.md)
+do {"macro": "clean_shot"}
+do {"wait": "jei"}
+do {"screen": "jei_uses:creativedelight:garlic_powder"}
+do {"wait": 20}
+shot garlic_uses
+do {"screen": "close"}
+do {"screen": "jei_recipes:creativedelight:garlic_popcorn_box"}
+do {"wait": 20}
+shot garlic_popcorn
+do {"screen": "close"}
+do {"macro": "clean_shot_end"}
+look CQ-FO-62: garlic_uses shows a page titled Flavor; nowhere "Seasoning"; the tooltip lines of a flavored popcorn ("Garlic: +2 saturation, Speed (0:10)") by hand
+
+## CQ-FO-75 | Sauce flavors: chorus, glowing, ardent sauce and relish (seasoning #27)
+@group client
+@client true
+@commands JEI uses of ends_delight:chorus_sauce, hostiledelight:glowingsauce, hostiledelight:ardentsauce, vintagedelight:relish_jar, shots
+@pass LOOK: each lists a Flavor page that puts it on a grilled skewer (kind sauce)
+@fails CD wave E sauce flavor rows
+do {"macro": "clean_shot"}
+do {"wait": "jei"}
+do {"screen": "jei_uses:ends_delight:chorus_sauce"}
+do {"wait": 20}
+shot chorus_sauce
+do {"screen": "close"}
+do {"screen": "jei_uses:hostiledelight:glowingsauce"}
+do {"wait": 20}
+shot glowing_sauce
+do {"screen": "close"}
+do {"screen": "jei_uses:hostiledelight:ardentsauce"}
+do {"wait": 20}
+shot ardent_sauce
+do {"screen": "close"}
+do {"screen": "jei_uses:vintagedelight:relish_jar"}
+do {"wait": 20}
+shot relish
+do {"screen": "close"}
+do {"macro": "clean_shot_end"}
+look seasoning #27: each shot has a Flavor page with the sauce and a grilled skewer (flip to that tab by hand if another tab opens first)
+
+## PL-10 | Tableware on a coaster: own small models, four slots; plate refused (food/placeable #6)
+@group client
+@client true
+@commands tooltips of handcrafted:wood_cup and handcrafted:white_plate; a coaster on a floor; use it with a Wood Cup, Milk Tankards, a Goblet, Venthyr Tea Cups; block entity read; shot; empty-hand use
+@pass PL-10: Wood Cup "Placeable on a coaster", the plate no placeable line; the coaster block entity holds the four items; an empty-hand use gives one back; LOOK: each a small 3D model, not a flat sprite
+@fails COASTER_TABLEWARE, gen_coaster_models.py models, #brewinandchewin:placeable_on_coaster
+@from PL-10 (placeable_food.md), CQ-PL-02 (user_checks.md)
+do {"macro": "clean_shot"}
+do {"tooltip_text": "handcrafted:wood_cup", "expect": "Placeable on a coaster"}
+do {"tooltip_text": "handcrafted:white_plate", "reject": "Placeable"}
+> forceload add 14120 13992 14136 14008
+> fill 14124 100 13996 14132 100 14004 minecraft:stone
+> fill 14124 101 13996 14132 105 14004 minecraft:air
+do {"look": {"from": [14128.5, 101, 14000.5], "yaw": 0, "pitch": 30}}
+do {"fly": false}
+do {"wait": 10}
+> setblock 14128 101 14002 brewinandchewin:coaster
+> clear @s
+> item replace entity @s hotbar.0 with handcrafted:wood_cup
+do {"slot": 0}
+do {"look": {"from": [14128.5, 102.6, 14000.5], "at": [14128.5, 101.05, 14002.5]}}
+do {"use": "block"}
+do {"wait": 5}
+> item replace entity @s hotbar.0 with fantasyfurniture:decorations/tankards_milk
+do {"slot": 0}
+do {"look": {"from": [14128.5, 102.6, 14000.5], "at": [14128.5, 101.05, 14002.5]}}
+do {"use": "block"}
+do {"wait": 5}
+> item replace entity @s hotbar.0 with supplementaries:goblet
+do {"slot": 0}
+do {"look": {"from": [14128.5, 102.6, 14000.5], "at": [14128.5, 101.05, 14002.5]}}
+do {"use": "block"}
+do {"wait": 5}
+> item replace entity @s hotbar.0 with fantasyfurniture:decorations/venthyr_tea_cups
+do {"slot": 0}
+do {"look": {"from": [14128.5, 102.6, 14000.5], "at": [14128.5, 101.05, 14002.5]}}
+do {"use": "block"}
+do {"wait": 5}
+> cdevtest be 14128 101 14002
+expect verb=be .*handcrafted:wood_cup
+expect verb=be .*supplementaries:goblet
+do {"look": {"from": [14129.5, 102.2, 14000.5], "at": [14128.5, 101.05, 14002.5]}}
+do {"wait": 10}
+shot coaster_tableware
+> item replace entity @s hotbar.0 with minecraft:air
+do {"use": "block"}
+do {"wait": 5}
+do {"held": true, "reject": "main minecraft:air"}
+> clear @s
+> fill 14124 100 13996 14132 105 14004 minecraft:air
+> forceload remove 14120 13992 14136 14008
+do {"macro": "clean_shot_end"}
+look PL-10: coaster_tableware shows four small 3D models (cup, tankards, goblet, tea cups) on the coaster, not flat sprites; a plate refused by hand
+
+## CQ-CDFL-03 | Bone broth fluid in JEI and a basin: soup sprite tinted tan (dishes/ingredients #36)
+@group client
+@client true
+@commands JEI search "Bone Broth", shot
+@pass the search lists the item and the fluid (n 2 or more); LOOK: the fluid shows the soup sprite tinted tan (as in a Supplementaries jar), not purple-black
+@fails tools/gen_soup_soft_fluids.py soft_fluids/bone_broth.json, CD fluids.js
+@from CQ-CDFL-02 (user_checks.md)
+do {"macro": "clean_shot"}
+do {"wait": "jei"}
+do {"jei_search": "Bone Broth", "expect": "n ([2-9]|\\d\\d)"}
+shot jei_bone_broth
+do {"jei_search": ""}
+do {"macro": "clean_shot_end"}
+look CQ-CDFL-02: jei_bone_broth shows the Bone Broth fluid as a tan soup, not purple-black or missing texture; the basin, the spout filling a bowl and the 250 mB spout and drain pages by hand
+
+@@section 3
+@@title r1208 tail client rows: Raspberry Pie Diet Log, effect screen and Food Dictionary (shots)
+@@family client/screens/food
+@@feature food_dictionary raspberry_pie
+@@phase client
+@@date 2026-12-08
+@@reviewed 2026-12-08
+@@jars solraspberrypie
+@@sources feature_writeup/raspberry_pie.md feature_writeup/food_dictionary.md feature_writeup/old_plans_need_execute/plan_diet_books_r2.md feature_writeup/testing/user_checks.md
+@@code development/solRaspberryPie defaultconfigs/solraspberrypie defaultconfigs/solapplepie-server.toml config/solraspberrypie-client.toml
+@@table world
+
+## CQ-RPI-106 | Diversity printed rounded down: 4.996 shows 4.99, the milestone at 5 not reached (food-tuning #4)
+@group client
+@client true
+@commands gate open (5 foods); `solrp diversity set @s 4.996`; `solrp diversity get @s`; Diet Ladder page and effect screen shots
+@pass the get reply prints 4.99, never 5.00; LOOK: the Diet Log, Ladder page and effect screen print 4.99 and the 5 milestone is grayed (two decimals rounded down, plan_diet_books_r2.md ruling 4 supersedes the one decimal of CQ-RPI-48)
+@fails Raspberry Pie Icons.diversity (epsilon 1e-6), DiversityPageMixin String.format redirect
+do {"macro": "clean_shot"}
+> gamerule sendCommandFeedback true
+> solrp reset @s
+> solrp carrot reset @s
+> clear @s
+> gamemode survival
+do [{"fly": false}, {"slot": 0}]
+> forceload add 14192 13992 14208 14008
+> fill 14196 100 13996 14204 100 14004 minecraft:stone
+> fill 14196 101 13996 14204 105 14004 minecraft:air
+do {"look": {"from": [14200.5, 101, 14000.5], "yaw": 0, "pitch": 30}}
+do {"fly": false}
+do {"wait": 10}
+> effect give @s minecraft:hunger 60 255
+> item replace entity @s weapon.mainhand with minecraft:apple 2
+do [{"wait": 15}, {"eat": true}]
+> effect give @s minecraft:hunger 60 255
+> item replace entity @s weapon.mainhand with minecraft:bread 2
+do [{"wait": 15}, {"eat": true}]
+> effect give @s minecraft:hunger 60 255
+> item replace entity @s weapon.mainhand with minecraft:carrot 2
+do [{"wait": 15}, {"eat": true}]
+> effect give @s minecraft:hunger 60 255
+> item replace entity @s weapon.mainhand with minecraft:cookie 2
+do [{"wait": 15}, {"eat": true}]
+> effect give @s minecraft:hunger 60 255
+> item replace entity @s weapon.mainhand with minecraft:melon_slice 2
+do [{"wait": 15}, {"eat": true}]
+> effect clear @s
+> solrp diversity set @s 4.996
+sleep 1
+> solrp diversity get @s
+expect \[CHAT\].*4\.99
+reject \[CHAT\].*\b5\.00
+> item replace entity @s weapon.mainhand with solapplepie:food_book
+do [{"wait": 5}, {"use": "item"}]
+do [{"wait": "screen:FoodBookScreen"}, {"wait": 10}]
+shot overview
+do [{"scroll": -1}, {"wait": 10}]
+shot ladder
+do {"screen": "close"}
+do [{"press": "key.solraspberrypie.open"}, {"wait": 10}]
+shot effect_screen
+do {"screen": "close"}
+> effect clear @s
+> clear @s
+> solrp reset @s
+> solrp carrot reset @s
+> gamemode creative
+> gamerule sendCommandFeedback false
+> fill 14196 100 13996 14204 105 14004 minecraft:air
+> forceload remove 14192 13992 14208 14008
+do {"macro": "clean_shot_end"}
+look food-tuning #4: overview, ladder and effect_screen print 4.99 (never 5 or 5.00); the milestone at 5 is grayed on the ladder
+
+## CQ-RPI-107 | Diet Log per-page x, y, scale config; ladder and milestones one line lower (food-tuning #5)
+@group client
+@client true
+@commands Diet Log pages at the installed `[dietLog.pages]`; then diversity x 10 scale 0.8, ladder y 20 scale 1.0; reopen; shots; values put back
+@pass LOOK: defaults: ladder and milestones content one line lower at 85% size; after the edit the diversity page shrinks around its top center and moves right, the ladder page grows and moves down
+@fails Raspberry Pie RpConfig dietLog.pages, DietLogPages page transforms
+@from CQ-RPI-49 (user_checks.md)
+do {"macro": "clean_shot"}
+> gamerule sendCommandFeedback true
+> solrp reset @s
+> solrp carrot reset @s
+> clear @s
+> gamemode survival
+do [{"fly": false}, {"slot": 0}]
+> forceload add 14208 13992 14224 14008
+> fill 14212 100 13996 14220 100 14004 minecraft:stone
+> fill 14212 101 13996 14220 105 14004 minecraft:air
+do {"look": {"from": [14216.5, 101, 14000.5], "yaw": 0, "pitch": 30}}
+do {"fly": false}
+do {"wait": 10}
+> solrp diversity set @s 30
+sleep 1
+> item replace entity @s weapon.mainhand with solapplepie:food_book
+do [{"wait": 5}, {"use": "item"}]
+do [{"wait": "screen:FoodBookScreen"}, {"wait": 10}]
+shot overview_default
+do [{"scroll": -1}, {"wait": 10}]
+shot ladder_default
+do {"screen": "close"}
+shell python3 $INST/tools/scratch_query/qrun.py toml config/solraspberrypie-client.toml dietLog.pages.diversity x 10
+shell python3 $INST/tools/scratch_query/qrun.py toml config/solraspberrypie-client.toml dietLog.pages.diversity scale 0.8
+shell python3 $INST/tools/scratch_query/qrun.py toml config/solraspberrypie-client.toml dietLog.pages.ladder y 20
+shell python3 $INST/tools/scratch_query/qrun.py toml config/solraspberrypie-client.toml dietLog.pages.ladder scale 1.0
+sleep 2
+> item replace entity @s weapon.mainhand with solapplepie:food_book
+do [{"wait": 5}, {"use": "item"}]
+do [{"wait": "screen:FoodBookScreen"}, {"wait": 10}]
+shot overview_edited
+do [{"scroll": -1}, {"wait": 10}]
+shot ladder_edited
+do {"screen": "close"}
+shell python3 $INST/tools/scratch_query/qrun.py toml config/solraspberrypie-client.toml dietLog.pages.diversity x 0
+shell python3 $INST/tools/scratch_query/qrun.py toml config/solraspberrypie-client.toml dietLog.pages.diversity scale 1.0
+shell python3 $INST/tools/scratch_query/qrun.py toml config/solraspberrypie-client.toml dietLog.pages.ladder y 10
+shell python3 $INST/tools/scratch_query/qrun.py toml config/solraspberrypie-client.toml dietLog.pages.ladder scale 0.85
+do {"screen": "close"}
+> effect clear @s
+> clear @s
+> solrp reset @s
+> solrp carrot reset @s
+> gamemode creative
+> gamerule sendCommandFeedback false
+> fill 14212 100 13996 14220 105 14004 minecraft:air
+> forceload remove 14208 13992 14224 14008
+do {"macro": "clean_shot_end"}
+look CQ-RPI-49: *_default vs *_edited: the diversity page smaller and further right, the ladder page larger and lower; bar and key hovers by hand
+
+## CQ-RPI-108 | Diet Log background widened by repeating its center strip (food-tuning #6)
+@group client
+@client true
+@commands `[dietLog] extraWidth` 40, then 0, then back to the installed 48; Diet Log shots each time
+@pass LOOK: at 40 the book is wider with the center column repeated, no seam or gap, page arrows further out; at 0 Apple Pie's width
+@fails Raspberry Pie DietLogPages background stretch, RpConfig extraWidth
+@owner true
+@from CQ-RPI-50 (user_checks.md)
+do {"macro": "clean_shot"}
+> gamerule sendCommandFeedback true
+> solrp reset @s
+> solrp carrot reset @s
+> clear @s
+> gamemode survival
+do [{"fly": false}, {"slot": 0}]
+> forceload add 14224 13992 14240 14008
+> fill 14228 100 13996 14236 100 14004 minecraft:stone
+> fill 14228 101 13996 14236 105 14004 minecraft:air
+do {"look": {"from": [14232.5, 101, 14000.5], "yaw": 0, "pitch": 30}}
+do {"fly": false}
+do {"wait": 10}
+shell python3 $INST/tools/scratch_query/qrun.py toml config/solraspberrypie-client.toml dietLog extraWidth 40
+sleep 2
+> item replace entity @s weapon.mainhand with solapplepie:food_book
+do [{"wait": 5}, {"use": "item"}]
+do [{"wait": "screen:FoodBookScreen"}, {"wait": 10}]
+shot width_40
+do {"screen": "close"}
+shell python3 $INST/tools/scratch_query/qrun.py toml config/solraspberrypie-client.toml dietLog extraWidth 0
+sleep 2
+> item replace entity @s weapon.mainhand with solapplepie:food_book
+do [{"wait": 5}, {"use": "item"}]
+do [{"wait": "screen:FoodBookScreen"}, {"wait": 10}]
+shot width_0
+do {"screen": "close"}
+shell python3 $INST/tools/scratch_query/qrun.py toml config/solraspberrypie-client.toml dietLog extraWidth 48
+do {"screen": "close"}
+> effect clear @s
+> clear @s
+> solrp reset @s
+> solrp carrot reset @s
+> gamemode creative
+> gamerule sendCommandFeedback false
+> fill 14228 100 13996 14236 105 14004 minecraft:air
+> forceload remove 14224 13992 14240 14008
+do {"macro": "clean_shot_end"}
+look CQ-RPI-50 (owner): width_40 has no visible seam or gap in the repeated strip; width_0 is Apple Pie's book; GUI scale 4 by hand
+
+## CQ-FDI-10 | Mouse wheel flips pages in the Food Dictionary and the Diet Log (food-tuning #7)
+@group client
+@client true
+@commands Food Dictionary: scroll down 2 notches, shot, up 3 notches, shot; Diet Log: scroll down once, shot
+@pass LOOK: one page per notch, nothing past the first page; the Diet Log turns to the Diet Ladder page
+@fails Raspberry Pie screen scroll mixins (plan_diet_books.md 1.6, 2.3)
+@from CQ-FDI-04 (user_checks.md)
+do {"macro": "clean_shot"}
+> gamerule sendCommandFeedback true
+> solrp reset @s
+> solrp carrot reset @s
+> clear @s
+> gamemode survival
+do [{"fly": false}, {"slot": 0}]
+> forceload add 14240 13992 14256 14008
+> fill 14244 100 13996 14252 100 14004 minecraft:stone
+> fill 14244 101 13996 14252 105 14004 minecraft:air
+do {"look": {"from": [14248.5, 101, 14000.5], "yaw": 0, "pitch": 30}}
+do {"fly": false}
+do {"wait": 10}
+> effect give @s minecraft:hunger 60 255
+> item replace entity @s weapon.mainhand with minecraft:apple 2
+do [{"wait": 15}, {"eat": true}]
+> effect give @s minecraft:hunger 60 255
+> item replace entity @s weapon.mainhand with minecraft:bread 2
+do [{"wait": 15}, {"eat": true}]
+> effect give @s minecraft:hunger 60 255
+> item replace entity @s weapon.mainhand with minecraft:carrot 2
+do [{"wait": 15}, {"eat": true}]
+> effect give @s minecraft:hunger 60 255
+> item replace entity @s weapon.mainhand with minecraft:cookie 2
+do [{"wait": 15}, {"eat": true}]
+> effect give @s minecraft:hunger 60 255
+> item replace entity @s weapon.mainhand with minecraft:melon_slice 2
+do [{"wait": 15}, {"eat": true}]
+> effect clear @s
+> item replace entity @s weapon.mainhand with solcarrot:food_book
+do [{"wait": 5}, {"use": "item"}]
+do {"wait": 20}
+shot dict_page1
+do [{"scroll": -1}, {"wait": 10}, {"scroll": -1}, {"wait": 10}]
+shot dict_page3
+do [{"scroll": 1}, {"wait": 10}, {"scroll": 1}, {"wait": 10}, {"scroll": 1}, {"wait": 10}]
+shot dict_back
+do {"screen": "close"}
+> item replace entity @s weapon.mainhand with solapplepie:food_book
+do [{"wait": 5}, {"use": "item"}]
+do [{"wait": "screen:FoodBookScreen"}, {"wait": 10}]
+do [{"scroll": -1}, {"wait": 10}]
+shot dietlog_page2
+do {"screen": "close"}
+> effect clear @s
+> clear @s
+> solrp reset @s
+> solrp carrot reset @s
+> gamemode creative
+> gamerule sendCommandFeedback false
+> fill 14244 100 13996 14252 105 14004 minecraft:air
+> forceload remove 14240 13992 14256 14008
+do {"macro": "clean_shot_end"}
+look CQ-FDI-04: dict_page3 is two pages on from dict_page1; dict_back equals dict_page1 (stops at the first page); dietlog_page2 is the Diet Ladder page; page turn sound by hand
+
+## CQ-RPI-109 | Diet Log icons: locked unlocks alternate, reached unlocks gray in a frame, slot rungs a metal frame (food-tuning #9)
+@group client
+@client true
+@commands gate open; diversity 30; Speed in slot 1; Ladder and Milestones shots, two of the ladder 10 ticks apart; diversity 10, ladder shot
+@pass LOOK: locked unlocks alternate the lock item and the effect sprite (ladder_a vs ladder_b), gray frame; reached unlocks grayed in a purple frame, also after diversity falls; slot rungs a metal frame in a teal frame, no effect name; active Milestones rows green
+@fails Raspberry Pie DietLogPages.drawIcon, drawKindIcon, Icons
+@from CQ-RPI-53 (user_checks.md)
+do {"macro": "clean_shot"}
+> gamerule sendCommandFeedback true
+> solrp reset @s
+> solrp carrot reset @s
+> clear @s
+> gamemode survival
+do [{"fly": false}, {"slot": 0}]
+> forceload add 14256 13992 14272 14008
+> fill 14260 100 13996 14268 100 14004 minecraft:stone
+> fill 14260 101 13996 14268 105 14004 minecraft:air
+do {"look": {"from": [14264.5, 101, 14000.5], "yaw": 0, "pitch": 30}}
+do {"fly": false}
+do {"wait": 10}
+> effect give @s minecraft:hunger 60 255
+> item replace entity @s weapon.mainhand with minecraft:apple 2
+do [{"wait": 15}, {"eat": true}]
+> effect give @s minecraft:hunger 60 255
+> item replace entity @s weapon.mainhand with minecraft:bread 2
+do [{"wait": 15}, {"eat": true}]
+> effect give @s minecraft:hunger 60 255
+> item replace entity @s weapon.mainhand with minecraft:carrot 2
+do [{"wait": 15}, {"eat": true}]
+> effect give @s minecraft:hunger 60 255
+> item replace entity @s weapon.mainhand with minecraft:cookie 2
+do [{"wait": 15}, {"eat": true}]
+> effect give @s minecraft:hunger 60 255
+> item replace entity @s weapon.mainhand with minecraft:melon_slice 2
+do [{"wait": 15}, {"eat": true}]
+> effect clear @s
+> solrp diversity set @s 30
+sleep 1
+do {"screen": "close"}
+do [{"press": "key.solraspberrypie.open"}, {"wait": 10}]
+do [{"click_widget": "Choose"}, {"wait": 5}, {"widgets": true}]
+do [{"click_widget": 0}, {"wait": 10}]
+do {"screen": "close"}
+> item replace entity @s weapon.mainhand with solapplepie:food_book
+do [{"wait": 5}, {"use": "item"}]
+do [{"wait": "screen:FoodBookScreen"}, {"wait": 10}]
+do [{"scroll": -1}, {"wait": 10}]
+shot ladder_a
+do {"wait": 10}
+shot ladder_b
+do [{"scroll": -1}, {"wait": 10}]
+shot milestones
+do {"screen": "close"}
+> solrp diversity set @s 10
+sleep 1
+> item replace entity @s weapon.mainhand with solapplepie:food_book
+do [{"wait": 5}, {"use": "item"}]
+do [{"wait": "screen:FoodBookScreen"}, {"wait": 10}]
+do [{"scroll": -1}, {"wait": 10}]
+shot ladder_low
+do {"screen": "close"}
+> effect clear @s
+> clear @s
+> solrp reset @s
+> solrp carrot reset @s
+> gamemode creative
+> gamerule sendCommandFeedback false
+> fill 14260 100 13996 14268 105 14004 minecraft:air
+> forceload remove 14256 13992 14272 14008
+do {"macro": "clean_shot_end"}
+look CQ-RPI-53: as @pass; in ladder_low the unlocks reached at 30 keep the purple frame
+
+## CQ-RPI-110 | Gate text "N more unique foods to activate diet" (food-tuning #10, food/types-and-tuning #36)
+@group client
+@client true
+@commands fresh diet: eat the same food 3 times, then 1 more different food (2 unique, gate 5); Diet Log overview and ladder, effect screen shots; eat 2 more (4 unique); shots
+@pass LOOK: at 2 unique "3 more unique foods to activate diet" on the ladder page and the effect screen, the overview "3 more unique foods" / "to activate diet" (repeats do not count); at 4 unique "1 more unique food to activate diet" and "1 more unique food"
+@fails Raspberry Pie DiversityPageMixin, FoodBookScreenMixin.solrp$gateCount, S2CState.uniqueGate; pack minFoodsToActivate 5
+@from CQ-RPI-54, CQ-RPI-31 (user_checks.md)
+do {"macro": "clean_shot"}
+> gamerule sendCommandFeedback true
+> solrp reset @s
+> solrp carrot reset @s
+> clear @s
+> gamemode survival
+do [{"fly": false}, {"slot": 0}]
+> forceload add 14272 13992 14288 14008
+> fill 14276 100 13996 14284 100 14004 minecraft:stone
+> fill 14276 101 13996 14284 105 14004 minecraft:air
+do {"look": {"from": [14280.5, 101, 14000.5], "yaw": 0, "pitch": 30}}
+do {"fly": false}
+do {"wait": 10}
+> effect give @s minecraft:hunger 60 255
+> item replace entity @s weapon.mainhand with minecraft:apple 2
+do [{"wait": 15}, {"eat": true}]
+> effect give @s minecraft:hunger 60 255
+> item replace entity @s weapon.mainhand with minecraft:apple 2
+do [{"wait": 15}, {"eat": true}]
+> effect give @s minecraft:hunger 60 255
+> item replace entity @s weapon.mainhand with minecraft:apple 2
+do [{"wait": 15}, {"eat": true}]
+> effect give @s minecraft:hunger 60 255
+> item replace entity @s weapon.mainhand with minecraft:bread 2
+do [{"wait": 15}, {"eat": true}]
+> effect clear @s
+> item replace entity @s weapon.mainhand with solapplepie:food_book
+do [{"wait": 5}, {"use": "item"}]
+do [{"wait": "screen:FoodBookScreen"}, {"wait": 10}]
+shot overview_2
+do [{"scroll": -1}, {"wait": 10}]
+shot ladder_2
+do {"screen": "close"}
+do [{"press": "key.solraspberrypie.open"}, {"wait": 10}]
+shot effect_2
+do {"screen": "close"}
+> effect give @s minecraft:hunger 60 255
+> item replace entity @s weapon.mainhand with minecraft:carrot 2
+do [{"wait": 15}, {"eat": true}]
+> effect give @s minecraft:hunger 60 255
+> item replace entity @s weapon.mainhand with minecraft:cookie 2
+do [{"wait": 15}, {"eat": true}]
+> effect clear @s
+> item replace entity @s weapon.mainhand with solapplepie:food_book
+do [{"wait": 5}, {"use": "item"}]
+do [{"wait": "screen:FoodBookScreen"}, {"wait": 10}]
+shot overview_4
+do [{"scroll": -1}, {"wait": 10}]
+shot ladder_4
+do {"screen": "close"}
+> effect clear @s
+> clear @s
+> solrp reset @s
+> solrp carrot reset @s
+> gamemode creative
+> gamerule sendCommandFeedback false
+> fill 14276 100 13996 14284 105 14004 minecraft:air
+> forceload remove 14272 13992 14288 14008
+do {"macro": "clean_shot_end"}
+look CQ-RPI-54 / CQ-RPI-31 with the pack gate of 5 (defaultconfigs minFoodsToActivate 5; CQ-RPI-54 says 10): the counts as @pass
+
+## CQ-RPI-111 | Effect screen: smaller Change/Drop labels; Drop panel counts the foods that age out (food-tuning #11)
+@group client
+@client true
+@commands gate open; diversity 30; fill two slots; effect screen shot; click Drop, shot of the confirm panel; cancel
+@pass LOOK: Change and Drop buttons keep their size with smaller labels; the Drop panel names how many foods age out (the hovers "N foods age out" by hand)
+@fails Raspberry Pie effect screen (plan_diet_books.md 1.10)
+@from CQ-RPI-55 (user_checks.md)
+do {"macro": "clean_shot"}
+> gamerule sendCommandFeedback true
+> solrp reset @s
+> solrp carrot reset @s
+> clear @s
+> gamemode survival
+do [{"fly": false}, {"slot": 0}]
+> forceload add 14288 13992 14304 14008
+> fill 14292 100 13996 14300 100 14004 minecraft:stone
+> fill 14292 101 13996 14300 105 14004 minecraft:air
+do {"look": {"from": [14296.5, 101, 14000.5], "yaw": 0, "pitch": 30}}
+do {"fly": false}
+do {"wait": 10}
+> effect give @s minecraft:hunger 60 255
+> item replace entity @s weapon.mainhand with minecraft:apple 2
+do [{"wait": 15}, {"eat": true}]
+> effect give @s minecraft:hunger 60 255
+> item replace entity @s weapon.mainhand with minecraft:bread 2
+do [{"wait": 15}, {"eat": true}]
+> effect give @s minecraft:hunger 60 255
+> item replace entity @s weapon.mainhand with minecraft:carrot 2
+do [{"wait": 15}, {"eat": true}]
+> effect give @s minecraft:hunger 60 255
+> item replace entity @s weapon.mainhand with minecraft:cookie 2
+do [{"wait": 15}, {"eat": true}]
+> effect give @s minecraft:hunger 60 255
+> item replace entity @s weapon.mainhand with minecraft:melon_slice 2
+do [{"wait": 15}, {"eat": true}]
+> effect clear @s
+> solrp diversity set @s 30
+sleep 1
+do {"screen": "close"}
+do [{"press": "key.solraspberrypie.open"}, {"wait": 10}]
+do [{"click_widget": "Choose"}, {"wait": 5}, {"click_widget": 0}, {"wait": 10}]
+do [{"click_widget": "Choose"}, {"wait": 5}, {"click_widget": 0}, {"wait": 10}]
+do {"widgets": true}
+shot effect_screen
+do [{"click_widget": "Drop"}, {"wait": 10}]
+shot drop_panel
+do {"press": "escape"}
+do {"screen": "close"}
+> effect clear @s
+> clear @s
+> solrp reset @s
+> solrp carrot reset @s
+> gamemode creative
+> gamerule sendCommandFeedback false
+> fill 14292 100 13996 14300 105 14004 minecraft:air
+> forceload remove 14288 13992 14304 14008
+do {"macro": "clean_shot_end"}
+look CQ-RPI-55: as @pass; the Change hover "5 foods age out" and the Drop hover matching the panel count by hand (hover targets need widget positions)
+
+## CQ-FDI-11 | Food Dictionary uneaten sort config: MOD_NAME, NAME, EASIEST, HARDEST (food-tuning #13)
+@family client/tooltips/food
+@group client
+@client true
+@commands eat 5 foods; for each `[foodDictionary] uneatenSort` value open the dictionary, flip to the first uneaten page, shot; back to MOD_NAME
+@pass LOOK: by mod then A-Z; A-Z; simple foods first; complex foods first
+@fails Raspberry Pie FoodDictionarySort, RpConfig uneatenSort
+@from CQ-FDI-01 (user_checks.md)
+do {"macro": "clean_shot"}
+> gamerule sendCommandFeedback true
+> solrp reset @s
+> solrp carrot reset @s
+> clear @s
+> gamemode survival
+do [{"fly": false}, {"slot": 0}]
+> forceload add 14304 13992 14320 14008
+> fill 14308 100 13996 14316 100 14004 minecraft:stone
+> fill 14308 101 13996 14316 105 14004 minecraft:air
+do {"look": {"from": [14312.5, 101, 14000.5], "yaw": 0, "pitch": 30}}
+do {"fly": false}
+do {"wait": 10}
+> effect give @s minecraft:hunger 60 255
+> item replace entity @s weapon.mainhand with minecraft:apple 2
+do [{"wait": 15}, {"eat": true}]
+> effect give @s minecraft:hunger 60 255
+> item replace entity @s weapon.mainhand with minecraft:bread 2
+do [{"wait": 15}, {"eat": true}]
+> effect give @s minecraft:hunger 60 255
+> item replace entity @s weapon.mainhand with minecraft:carrot 2
+do [{"wait": 15}, {"eat": true}]
+> effect give @s minecraft:hunger 60 255
+> item replace entity @s weapon.mainhand with minecraft:cookie 2
+do [{"wait": 15}, {"eat": true}]
+> effect give @s minecraft:hunger 60 255
+> item replace entity @s weapon.mainhand with minecraft:melon_slice 2
+do [{"wait": 15}, {"eat": true}]
+> effect clear @s
+shell python3 $INST/tools/scratch_query/qrun.py toml config/solraspberrypie-client.toml foodDictionary uneatenSort '"MOD_NAME"'
+sleep 2
+> item replace entity @s weapon.mainhand with solcarrot:food_book
+do [{"wait": 5}, {"use": "item"}]
+do {"wait": 20}
+do [{"scroll": -1}, {"wait": 10}]
+shot uneaten_mod_name
+do {"screen": "close"}
+shell python3 $INST/tools/scratch_query/qrun.py toml config/solraspberrypie-client.toml foodDictionary uneatenSort '"NAME"'
+sleep 2
+> item replace entity @s weapon.mainhand with solcarrot:food_book
+do [{"wait": 5}, {"use": "item"}]
+do {"wait": 20}
+do [{"scroll": -1}, {"wait": 10}]
+shot uneaten_name
+do {"screen": "close"}
+shell python3 $INST/tools/scratch_query/qrun.py toml config/solraspberrypie-client.toml foodDictionary uneatenSort '"EASIEST"'
+sleep 2
+> item replace entity @s weapon.mainhand with solcarrot:food_book
+do [{"wait": 5}, {"use": "item"}]
+do {"wait": 20}
+do [{"scroll": -1}, {"wait": 10}]
+shot uneaten_easiest
+do {"screen": "close"}
+shell python3 $INST/tools/scratch_query/qrun.py toml config/solraspberrypie-client.toml foodDictionary uneatenSort '"HARDEST"'
+sleep 2
+> item replace entity @s weapon.mainhand with solcarrot:food_book
+do [{"wait": 5}, {"use": "item"}]
+do {"wait": 20}
+do [{"scroll": -1}, {"wait": 10}]
+shot uneaten_hardest
+do {"screen": "close"}
+shell python3 $INST/tools/scratch_query/qrun.py toml config/solraspberrypie-client.toml foodDictionary uneatenSort '"MOD_NAME"'
+do {"screen": "close"}
+> effect clear @s
+> clear @s
+> solrp reset @s
+> solrp carrot reset @s
+> gamemode creative
+> gamerule sendCommandFeedback false
+> fill 14308 100 13996 14316 105 14004 minecraft:air
+> forceload remove 14304 13992 14320 14008
+do {"macro": "clean_shot_end"}
+look CQ-FDI-01: uneaten_mod_name, _name, _easiest, _hardest in that order as @pass
+
+## CQ-FDI-12 | Food Dictionary sorts: highest food, saturation, diversity; custom hidden (food-tuning #27)
+@group client
+@client true
+@commands eat 5 foods; `eatenSort` NEWEST_UNLOCK, HIGHEST_FOOD, HIGHEST_SATURATION, HIGHEST_DIVERSITY: open the eaten page, shot; uneatenSort HIGHEST_FOOD shot; widgets read; values put back
+@pass LOOK: the eaten page orders change as named (cooked foods first for highest food, the button icon per state: cooked beef, rabbit stew, suspicious stew); no Custom state while customOrder is empty
+@fails Raspberry Pie FoodDictionarySort (plan_diet_books_r2.md A8)
+@from raspberry_pie.md 12.7 Food Dictionary sorts
+do {"macro": "clean_shot"}
+> gamerule sendCommandFeedback true
+> solrp reset @s
+> solrp carrot reset @s
+> clear @s
+> gamemode survival
+do [{"fly": false}, {"slot": 0}]
+> forceload add 14320 13992 14336 14008
+> fill 14324 100 13996 14332 100 14004 minecraft:stone
+> fill 14324 101 13996 14332 105 14004 minecraft:air
+do {"look": {"from": [14328.5, 101, 14000.5], "yaw": 0, "pitch": 30}}
+do {"fly": false}
+do {"wait": 10}
+> effect give @s minecraft:hunger 60 255
+> item replace entity @s weapon.mainhand with minecraft:apple 2
+do [{"wait": 15}, {"eat": true}]
+> effect give @s minecraft:hunger 60 255
+> item replace entity @s weapon.mainhand with minecraft:bread 2
+do [{"wait": 15}, {"eat": true}]
+> effect give @s minecraft:hunger 60 255
+> item replace entity @s weapon.mainhand with minecraft:carrot 2
+do [{"wait": 15}, {"eat": true}]
+> effect give @s minecraft:hunger 60 255
+> item replace entity @s weapon.mainhand with minecraft:cookie 2
+do [{"wait": 15}, {"eat": true}]
+> effect give @s minecraft:hunger 60 255
+> item replace entity @s weapon.mainhand with minecraft:melon_slice 2
+do [{"wait": 15}, {"eat": true}]
+> effect clear @s
+shell python3 $INST/tools/scratch_query/qrun.py toml config/solraspberrypie-client.toml foodDictionary eatenSort '"NEWEST_UNLOCK"'
+sleep 2
+> item replace entity @s weapon.mainhand with solcarrot:food_book
+do [{"wait": 5}, {"use": "item"}]
+do {"wait": 20}
+do {"widgets": true}
+shot eaten_newest_unlock
+do {"screen": "close"}
+shell python3 $INST/tools/scratch_query/qrun.py toml config/solraspberrypie-client.toml foodDictionary eatenSort '"HIGHEST_FOOD"'
+sleep 2
+> item replace entity @s weapon.mainhand with solcarrot:food_book
+do [{"wait": 5}, {"use": "item"}]
+do {"wait": 20}
+do {"widgets": true}
+shot eaten_highest_food
+do {"screen": "close"}
+shell python3 $INST/tools/scratch_query/qrun.py toml config/solraspberrypie-client.toml foodDictionary eatenSort '"HIGHEST_SATURATION"'
+sleep 2
+> item replace entity @s weapon.mainhand with solcarrot:food_book
+do [{"wait": 5}, {"use": "item"}]
+do {"wait": 20}
+do {"widgets": true}
+shot eaten_highest_saturation
+do {"screen": "close"}
+shell python3 $INST/tools/scratch_query/qrun.py toml config/solraspberrypie-client.toml foodDictionary eatenSort '"HIGHEST_DIVERSITY"'
+sleep 2
+> item replace entity @s weapon.mainhand with solcarrot:food_book
+do [{"wait": 5}, {"use": "item"}]
+do {"wait": 20}
+do {"widgets": true}
+shot eaten_highest_diversity
+do {"screen": "close"}
+shell python3 $INST/tools/scratch_query/qrun.py toml config/solraspberrypie-client.toml foodDictionary eatenSort '"NEWEST_UNLOCK"'
+shell python3 $INST/tools/scratch_query/qrun.py toml config/solraspberrypie-client.toml foodDictionary uneatenSort '"HIGHEST_FOOD"'
+sleep 2
+> item replace entity @s weapon.mainhand with solcarrot:food_book
+do [{"wait": 5}, {"use": "item"}]
+do {"wait": 20}
+do [{"scroll": -1}, {"wait": 10}]
+shot uneaten_highest_food
+do {"screen": "close"}
+shell python3 $INST/tools/scratch_query/qrun.py toml config/solraspberrypie-client.toml foodDictionary uneatenSort '"MOD_NAME"'
+do {"screen": "close"}
+> effect clear @s
+> clear @s
+> solrp reset @s
+> solrp carrot reset @s
+> gamemode creative
+> gamerule sendCommandFeedback false
+> fill 14324 100 13996 14332 105 14004 minecraft:air
+> forceload remove 14320 13992 14336 14008
+do {"macro": "clean_shot_end"}
+look food-tuning #27 (raspberry_pie.md 12.7): eaten_highest_food lists the 5 eaten foods by hunger (bread first), eaten_highest_saturation by saturation points, eaten_highest_diversity by base diversity; the sort button icon differs per shot
+
+## CQ-RPI-112 | Meals grid: "Last 32 Meals", 8 x 4, label centered (food-tuning #20, food-tuning #21)
+@group client
+@client true
+@commands eat 6 foods (one repeated); Diet Log overview shot
+@pass LOOK: the title reads "Last 32 Meals", centered over an 8-column grid; the six meals in the first row; hover lines ("Full meal", "Food total" only when different, "This meal" struck) by hand
+@fails Raspberry Pie DietLogPages meals grid (MEAL_COLS 8, MEAL_ROWS 4), endDecay 32
+@from raspberry_pie.md 12.7 meals grid
+do {"macro": "clean_shot"}
+> gamerule sendCommandFeedback true
+> solrp reset @s
+> solrp carrot reset @s
+> clear @s
+> gamemode survival
+do [{"fly": false}, {"slot": 0}]
+> forceload add 14336 13992 14352 14008
+> fill 14340 100 13996 14348 100 14004 minecraft:stone
+> fill 14340 101 13996 14348 105 14004 minecraft:air
+do {"look": {"from": [14344.5, 101, 14000.5], "yaw": 0, "pitch": 30}}
+do {"fly": false}
+do {"wait": 10}
+> effect give @s minecraft:hunger 60 255
+> item replace entity @s weapon.mainhand with minecraft:apple 2
+do [{"wait": 15}, {"eat": true}]
+> effect give @s minecraft:hunger 60 255
+> item replace entity @s weapon.mainhand with minecraft:bread 2
+do [{"wait": 15}, {"eat": true}]
+> effect give @s minecraft:hunger 60 255
+> item replace entity @s weapon.mainhand with minecraft:carrot 2
+do [{"wait": 15}, {"eat": true}]
+> effect give @s minecraft:hunger 60 255
+> item replace entity @s weapon.mainhand with minecraft:cookie 2
+do [{"wait": 15}, {"eat": true}]
+> effect give @s minecraft:hunger 60 255
+> item replace entity @s weapon.mainhand with minecraft:melon_slice 2
+do [{"wait": 15}, {"eat": true}]
+> effect clear @s
+> effect give @s minecraft:hunger 60 255
+> item replace entity @s weapon.mainhand with minecraft:apple 2
+do [{"wait": 15}, {"eat": true}]
+> effect clear @s
+> item replace entity @s weapon.mainhand with solapplepie:food_book
+do [{"wait": 5}, {"use": "item"}]
+do [{"wait": "screen:FoodBookScreen"}, {"wait": 10}]
+shot meals_grid
+do {"screen": "close"}
+> effect clear @s
+> clear @s
+> solrp reset @s
+> solrp carrot reset @s
+> gamemode creative
+> gamerule sendCommandFeedback false
+> fill 14340 100 13996 14348 105 14004 minecraft:air
+> forceload remove 14336 13992 14352 14008
+do {"macro": "clean_shot_end"}
+look food-tuning #20 / #21: as @pass
+
+## CQ-RPI-113 | Aged-out meals leave the grid after Change (food-tuning #17)
+@group client
+@client true
+@commands eat 7 different foods; Diet Log shot; slot an effect at diversity 30 and Change it (5 foods age out); Diet Log shot
+@pass LOOK: after the Change the 5 aged meals are gone and the rest close up from the top left; the title stays "Last 32 Meals"
+@fails Raspberry Pie DietLogPages meals grid (aged-out filter)
+@from CQ-RPI-59 (user_checks.md)
+do {"macro": "clean_shot"}
+> gamerule sendCommandFeedback true
+> solrp reset @s
+> solrp carrot reset @s
+> clear @s
+> gamemode survival
+do [{"fly": false}, {"slot": 0}]
+> forceload add 14352 13992 14368 14008
+> fill 14356 100 13996 14364 100 14004 minecraft:stone
+> fill 14356 101 13996 14364 105 14004 minecraft:air
+do {"look": {"from": [14360.5, 101, 14000.5], "yaw": 0, "pitch": 30}}
+do {"fly": false}
+do {"wait": 10}
+> effect give @s minecraft:hunger 60 255
+> item replace entity @s weapon.mainhand with minecraft:apple 2
+do [{"wait": 15}, {"eat": true}]
+> effect give @s minecraft:hunger 60 255
+> item replace entity @s weapon.mainhand with minecraft:bread 2
+do [{"wait": 15}, {"eat": true}]
+> effect give @s minecraft:hunger 60 255
+> item replace entity @s weapon.mainhand with minecraft:carrot 2
+do [{"wait": 15}, {"eat": true}]
+> effect give @s minecraft:hunger 60 255
+> item replace entity @s weapon.mainhand with minecraft:cookie 2
+do [{"wait": 15}, {"eat": true}]
+> effect give @s minecraft:hunger 60 255
+> item replace entity @s weapon.mainhand with minecraft:melon_slice 2
+do [{"wait": 15}, {"eat": true}]
+> effect clear @s
+> effect give @s minecraft:hunger 60 255
+> item replace entity @s weapon.mainhand with minecraft:baked_potato 2
+do [{"wait": 15}, {"eat": true}]
+> effect give @s minecraft:hunger 60 255
+> item replace entity @s weapon.mainhand with minecraft:cooked_beef 2
+do [{"wait": 15}, {"eat": true}]
+> effect clear @s
+> item replace entity @s weapon.mainhand with solapplepie:food_book
+do [{"wait": 5}, {"use": "item"}]
+do [{"wait": "screen:FoodBookScreen"}, {"wait": 10}]
+shot grid_before
+do {"screen": "close"}
+do {"screen": "close"}
+do [{"press": "key.solraspberrypie.open"}, {"wait": 10}]
+do [{"click_widget": "Choose"}, {"wait": 5}, {"click_widget": 0}, {"wait": 10}]
+do [{"click_widget": "Change"}, {"wait": 5}, {"click_widget": 1}, {"wait": 10}]
+shot change_panel
+do {"press": "enter"}
+do {"wait": 10}
+do {"screen": "close"}
+> item replace entity @s weapon.mainhand with solapplepie:food_book
+do [{"wait": 5}, {"use": "item"}]
+do [{"wait": "screen:FoodBookScreen"}, {"wait": 10}]
+shot grid_after
+do {"screen": "close"}
+> effect clear @s
+> clear @s
+> solrp reset @s
+> solrp carrot reset @s
+> gamemode creative
+> gamerule sendCommandFeedback false
+> fill 14356 100 13996 14364 105 14004 minecraft:air
+> forceload remove 14352 13992 14368 14008
+do {"macro": "clean_shot_end"}
+look CQ-RPI-59: grid_after has 5 fewer meals than grid_before, packed from the top left; if change_panel shows no confirm panel, the Change step missed: do it by hand
+
+## CQ-RPI-114 | Milestones: reached unlocks struck through, off the ladder bar; Satiated at 100; Wither Immunity at 48; whole numbers (food-tuning #18, food-tuning #47, food-tuning #48, food-tuning #60)
+@group client
+@client true
+@commands gate open; diversity 100; Diet Ladder and every Milestones page, shots; `effects` read
+@pass LOOK: reached one-time unlocks struck through in Milestones and absent from the ladder bar; Satiated listed at 100; Wither Immunity an unlock at 48; every milestone value a whole number
+@fails Raspberry Pie DietLogPages milestones; pack ladder.json (gen_rp_ladder.py decimals 0, Wither Immunity row, V10 exception for minecraft:saturation)
+do {"macro": "clean_shot"}
+> gamerule sendCommandFeedback true
+> solrp reset @s
+> solrp carrot reset @s
+> clear @s
+> gamemode survival
+do [{"fly": false}, {"slot": 0}]
+> forceload add 14368 13992 14384 14008
+> fill 14372 100 13996 14380 100 14004 minecraft:stone
+> fill 14372 101 13996 14380 105 14004 minecraft:air
+do {"look": {"from": [14376.5, 101, 14000.5], "yaw": 0, "pitch": 30}}
+do {"fly": false}
+do {"wait": 10}
+> effect give @s minecraft:hunger 60 255
+> item replace entity @s weapon.mainhand with minecraft:apple 2
+do [{"wait": 15}, {"eat": true}]
+> effect give @s minecraft:hunger 60 255
+> item replace entity @s weapon.mainhand with minecraft:bread 2
+do [{"wait": 15}, {"eat": true}]
+> effect give @s minecraft:hunger 60 255
+> item replace entity @s weapon.mainhand with minecraft:carrot 2
+do [{"wait": 15}, {"eat": true}]
+> effect give @s minecraft:hunger 60 255
+> item replace entity @s weapon.mainhand with minecraft:cookie 2
+do [{"wait": 15}, {"eat": true}]
+> effect give @s minecraft:hunger 60 255
+> item replace entity @s weapon.mainhand with minecraft:melon_slice 2
+do [{"wait": 15}, {"eat": true}]
+> effect clear @s
+> solrp diversity set @s 100
+sleep 1
+do {"effects": true}
+> item replace entity @s weapon.mainhand with solapplepie:food_book
+do [{"wait": 5}, {"use": "item"}]
+do [{"wait": "screen:FoodBookScreen"}, {"wait": 10}]
+do [{"scroll": -1}, {"wait": 10}]
+shot ladder_100
+do [{"scroll": -1}, {"wait": 10}]
+shot milestones_1
+do [{"scroll": -1}, {"wait": 10}]
+shot milestones_2
+do [{"scroll": -1}, {"wait": 10}]
+shot milestones_3
+do [{"scroll": -1}, {"wait": 10}]
+shot milestones_4
+do [{"scroll": -1}, {"wait": 10}]
+shot milestones_5
+do {"screen": "close"}
+> effect clear @s
+> clear @s
+> solrp reset @s
+> solrp carrot reset @s
+> gamemode creative
+> gamerule sendCommandFeedback false
+> fill 14372 100 13996 14380 105 14004 minecraft:air
+> forceload remove 14368 13992 14384 14008
+do {"macro": "clean_shot_end"}
+look food-tuning #18 / #47 / #48 / #60: as @pass (pages past the last Milestones page show the food history; ignore them)
+
+## CQ-RPI-115 | Diversity icon: a fallback seed or moss with nothing eaten, an eaten food after (food-tuning #19, food-tuning #26)
+@group client
+@client true
+@commands fresh diet: Diet Log overview shot; eat 6 foods; shot again
+@pass LOOK: with nothing eaten the icon is one of the fallback list (seeds, moss, rotten flesh, spider eye, dandelion leaf); after eating it is one of the eaten foods (not a drink); hover names it by hand
+@fails Raspberry Pie DietLogPages diversity icon (average base value, closest eaten food), [dietLog] diversityIconFallback
+do {"macro": "clean_shot"}
+> gamerule sendCommandFeedback true
+> solrp reset @s
+> solrp carrot reset @s
+> clear @s
+> gamemode survival
+do [{"fly": false}, {"slot": 0}]
+> forceload add 14384 13992 14400 14008
+> fill 14388 100 13996 14396 100 14004 minecraft:stone
+> fill 14388 101 13996 14396 105 14004 minecraft:air
+do {"look": {"from": [14392.5, 101, 14000.5], "yaw": 0, "pitch": 30}}
+do {"fly": false}
+do {"wait": 10}
+> item replace entity @s weapon.mainhand with solapplepie:food_book
+do [{"wait": 5}, {"use": "item"}]
+do [{"wait": "screen:FoodBookScreen"}, {"wait": 10}]
+shot icon_fresh
+do {"screen": "close"}
+> effect give @s minecraft:hunger 60 255
+> item replace entity @s weapon.mainhand with minecraft:apple 2
+do [{"wait": 15}, {"eat": true}]
+> effect give @s minecraft:hunger 60 255
+> item replace entity @s weapon.mainhand with minecraft:bread 2
+do [{"wait": 15}, {"eat": true}]
+> effect give @s minecraft:hunger 60 255
+> item replace entity @s weapon.mainhand with minecraft:carrot 2
+do [{"wait": 15}, {"eat": true}]
+> effect give @s minecraft:hunger 60 255
+> item replace entity @s weapon.mainhand with minecraft:cookie 2
+do [{"wait": 15}, {"eat": true}]
+> effect give @s minecraft:hunger 60 255
+> item replace entity @s weapon.mainhand with minecraft:melon_slice 2
+do [{"wait": 15}, {"eat": true}]
+> effect clear @s
+> effect give @s minecraft:hunger 60 255
+> item replace entity @s weapon.mainhand with minecraft:cooked_beef 2
+do [{"wait": 15}, {"eat": true}]
+> effect clear @s
+> item replace entity @s weapon.mainhand with solapplepie:food_book
+do [{"wait": 5}, {"use": "item"}]
+do [{"wait": "screen:FoodBookScreen"}, {"wait": 10}]
+shot icon_eaten
+do {"screen": "close"}
+> effect clear @s
+> clear @s
+> solrp reset @s
+> solrp carrot reset @s
+> gamemode creative
+> gamerule sendCommandFeedback false
+> fill 14388 100 13996 14396 105 14004 minecraft:air
+> forceload remove 14384 13992 14400 14008
+do {"macro": "clean_shot_end"}
+look food-tuning #19 / #26: icon_fresh shows a fallback item, icon_eaten one of apple, bread, carrot, cookie, melon slice, cooked beef
+
+## CQ-RPI-116 | Diet Log width and side insets; first-page lines fit (food-tuning #22)
+@group client
+@client true
+@commands diversity 30; Diet Log overview, ladder and Milestones shots at the installed extraWidth 48
+@pass LOOK: the book about a quarter wider than Apple Pie's; Ladder and Milestones content about a sixth of the page in from each side, no text over the edges or arrows; overview diversity and gate lines each on one line
+@fails Raspberry Pie DietLogPages.SIDE_INSET, FitLabel, extraWidth
+@owner true
+@from CQ-RPI-62 (user_checks.md)
+do {"macro": "clean_shot"}
+> gamerule sendCommandFeedback true
+> solrp reset @s
+> solrp carrot reset @s
+> clear @s
+> gamemode survival
+do [{"fly": false}, {"slot": 0}]
+> forceload add 14400 13992 14416 14008
+> fill 14404 100 13996 14412 100 14004 minecraft:stone
+> fill 14404 101 13996 14412 105 14004 minecraft:air
+do {"look": {"from": [14408.5, 101, 14000.5], "yaw": 0, "pitch": 30}}
+do {"fly": false}
+do {"wait": 10}
+> solrp diversity set @s 30
+sleep 1
+> item replace entity @s weapon.mainhand with solapplepie:food_book
+do [{"wait": 5}, {"use": "item"}]
+do [{"wait": "screen:FoodBookScreen"}, {"wait": 10}]
+shot overview
+do [{"scroll": -1}, {"wait": 10}]
+shot ladder
+do [{"scroll": -1}, {"wait": 10}]
+shot milestones
+do {"screen": "close"}
+> effect clear @s
+> clear @s
+> solrp reset @s
+> solrp carrot reset @s
+> gamemode creative
+> gamerule sendCommandFeedback false
+> fill 14404 100 13996 14412 105 14004 minecraft:air
+> forceload remove 14400 13992 14416 14008
+do {"macro": "clean_shot_end"}
+look CQ-RPI-62: as @pass; GUI scale 4 by hand
+
+## CQ-RPI-117 | Pack ladder toggles: Night Vision permanent buff present and switchable (food-tuning #44)
+@group client
+@client true
+@commands gate open; diversity 40; `effects` read; effect screen shot; widgets read
+@pass the effects read has minecraft:night_vision (flat Night Vision on by default); LOOK: the effect screen shows the permanent buffs with On/Off marks and the toggle hover by hand (CQ-RPI-66)
+@fails Raspberry Pie toggles (pack rp_ladder.csv toggle column)
+@from CQ-RPI-66 (user_checks.md)
+do {"macro": "clean_shot"}
+> gamerule sendCommandFeedback true
+> solrp reset @s
+> solrp carrot reset @s
+> clear @s
+> gamemode survival
+do [{"fly": false}, {"slot": 0}]
+> forceload add 14416 13992 14432 14008
+> fill 14420 100 13996 14428 100 14004 minecraft:stone
+> fill 14420 101 13996 14428 105 14004 minecraft:air
+do {"look": {"from": [14424.5, 101, 14000.5], "yaw": 0, "pitch": 30}}
+do {"fly": false}
+do {"wait": 10}
+> effect give @s minecraft:hunger 60 255
+> item replace entity @s weapon.mainhand with minecraft:apple 2
+do [{"wait": 15}, {"eat": true}]
+> effect give @s minecraft:hunger 60 255
+> item replace entity @s weapon.mainhand with minecraft:bread 2
+do [{"wait": 15}, {"eat": true}]
+> effect give @s minecraft:hunger 60 255
+> item replace entity @s weapon.mainhand with minecraft:carrot 2
+do [{"wait": 15}, {"eat": true}]
+> effect give @s minecraft:hunger 60 255
+> item replace entity @s weapon.mainhand with minecraft:cookie 2
+do [{"wait": 15}, {"eat": true}]
+> effect give @s minecraft:hunger 60 255
+> item replace entity @s weapon.mainhand with minecraft:melon_slice 2
+do [{"wait": 15}, {"eat": true}]
+> effect clear @s
+> solrp diversity set @s 40
+sleep 1
+do {"wait": 40}
+do {"effects": true, "expect": "minecraft:night_vision"}
+do {"screen": "close"}
+do [{"press": "key.solraspberrypie.open"}, {"wait": 10}]
+do {"widgets": true}
+shot bonuses_40
+do {"screen": "close"}
+> effect clear @s
+> clear @s
+> solrp reset @s
+> solrp carrot reset @s
+> gamemode creative
+> gamerule sendCommandFeedback false
+> fill 14420 100 13996 14428 105 14004 minecraft:air
+> forceload remove 14416 13992 14432 14008
+do {"macro": "clean_shot_end"}
+look CQ-RPI-66: bonuses_40 shows the permanent Night Vision icon with a green bar (on); click it twice by hand for off / on
+
+## CQ-RPI-118 | Ladder page: windowed milestones with kind icons and the six-row key (food/types-and-tuning #32, food/types-and-tuning #37)
+@group client
+@client true
+@commands gate open; Diet Ladder page at diversity 0, 6 and 22, shots; the Milestones page at 22
+@pass LOOK: the bar runs from just before the last milestone reached to the next ones; one-time unlocks the replacement lock, permanent buffs the diamond shard, empty slots the metal frame, toughness the netherite chestplate, knockback the shield; key rows Hearts, Toughness, Knockback resistance, Effect slot, Permanent buff, One-time unlock; reached in color with a frame, unreached grayed
+@fails Raspberry Pie DietLogPages.Window, Icons; client [icons] config
+@from CQ-RPI-44, CQ-RPI-33 (user_checks.md)
+do {"macro": "clean_shot"}
+> gamerule sendCommandFeedback true
+> solrp reset @s
+> solrp carrot reset @s
+> clear @s
+> gamemode survival
+do [{"fly": false}, {"slot": 0}]
+> forceload add 14432 13992 14448 14008
+> fill 14436 100 13996 14444 100 14004 minecraft:stone
+> fill 14436 101 13996 14444 105 14004 minecraft:air
+do {"look": {"from": [14440.5, 101, 14000.5], "yaw": 0, "pitch": 30}}
+do {"fly": false}
+do {"wait": 10}
+> effect give @s minecraft:hunger 60 255
+> item replace entity @s weapon.mainhand with minecraft:apple 2
+do [{"wait": 15}, {"eat": true}]
+> effect give @s minecraft:hunger 60 255
+> item replace entity @s weapon.mainhand with minecraft:bread 2
+do [{"wait": 15}, {"eat": true}]
+> effect give @s minecraft:hunger 60 255
+> item replace entity @s weapon.mainhand with minecraft:carrot 2
+do [{"wait": 15}, {"eat": true}]
+> effect give @s minecraft:hunger 60 255
+> item replace entity @s weapon.mainhand with minecraft:cookie 2
+do [{"wait": 15}, {"eat": true}]
+> effect give @s minecraft:hunger 60 255
+> item replace entity @s weapon.mainhand with minecraft:melon_slice 2
+do [{"wait": 15}, {"eat": true}]
+> effect clear @s
+> solrp diversity set @s 0
+sleep 1
+> item replace entity @s weapon.mainhand with solapplepie:food_book
+do [{"wait": 5}, {"use": "item"}]
+do [{"wait": "screen:FoodBookScreen"}, {"wait": 10}]
+do [{"scroll": -1}, {"wait": 10}]
+shot ladder_0
+do {"screen": "close"}
+> solrp diversity set @s 6
+sleep 1
+> item replace entity @s weapon.mainhand with solapplepie:food_book
+do [{"wait": 5}, {"use": "item"}]
+do [{"wait": "screen:FoodBookScreen"}, {"wait": 10}]
+do [{"scroll": -1}, {"wait": 10}]
+shot ladder_6
+do {"screen": "close"}
+> solrp diversity set @s 22
+sleep 1
+> item replace entity @s weapon.mainhand with solapplepie:food_book
+do [{"wait": 5}, {"use": "item"}]
+do [{"wait": "screen:FoodBookScreen"}, {"wait": 10}]
+do [{"scroll": -1}, {"wait": 10}]
+shot ladder_22
+do {"screen": "close"}
+> item replace entity @s weapon.mainhand with solapplepie:food_book
+do [{"wait": 5}, {"use": "item"}]
+do [{"wait": "screen:FoodBookScreen"}, {"wait": 10}]
+do [{"scroll": -1}, {"wait": 10}]
+do [{"scroll": -1}, {"wait": 10}]
+shot milestones_22
+do {"screen": "close"}
+> effect clear @s
+> clear @s
+> solrp reset @s
+> solrp carrot reset @s
+> gamemode creative
+> gamerule sendCommandFeedback false
+> fill 14436 100 13996 14444 105 14004 minecraft:air
+> forceload remove 14432 13992 14448 14008
+do {"macro": "clean_shot_end"}
+look CQ-RPI-44 / CQ-RPI-33: as @pass
+
+## CQ-RPI-119 | No Apple Pie benefit pages at the end of the Diet Log (food/types-and-tuning #38)
+@group client
+@client true
+@commands gate open; diversity 30; flip the Diet Log to the last page (12 notches), shots of the last two
+@pass LOOK: pages are overview, Diet Ladder, Milestones, food history; no "Active benefits" / "Inactive benefits" page
+@fails Raspberry Pie DietLogPages.insert (BenefitsPage removal)
+@from CQ-RPI-32 (user_checks.md)
+do {"macro": "clean_shot"}
+> gamerule sendCommandFeedback true
+> solrp reset @s
+> solrp carrot reset @s
+> clear @s
+> gamemode survival
+do [{"fly": false}, {"slot": 0}]
+> forceload add 14448 13992 14464 14008
+> fill 14452 100 13996 14460 100 14004 minecraft:stone
+> fill 14452 101 13996 14460 105 14004 minecraft:air
+do {"look": {"from": [14456.5, 101, 14000.5], "yaw": 0, "pitch": 30}}
+do {"fly": false}
+do {"wait": 10}
+> effect give @s minecraft:hunger 60 255
+> item replace entity @s weapon.mainhand with minecraft:apple 2
+do [{"wait": 15}, {"eat": true}]
+> effect give @s minecraft:hunger 60 255
+> item replace entity @s weapon.mainhand with minecraft:bread 2
+do [{"wait": 15}, {"eat": true}]
+> effect give @s minecraft:hunger 60 255
+> item replace entity @s weapon.mainhand with minecraft:carrot 2
+do [{"wait": 15}, {"eat": true}]
+> effect give @s minecraft:hunger 60 255
+> item replace entity @s weapon.mainhand with minecraft:cookie 2
+do [{"wait": 15}, {"eat": true}]
+> effect give @s minecraft:hunger 60 255
+> item replace entity @s weapon.mainhand with minecraft:melon_slice 2
+do [{"wait": 15}, {"eat": true}]
+> effect clear @s
+> solrp diversity set @s 30
+sleep 1
+> item replace entity @s weapon.mainhand with solapplepie:food_book
+do [{"wait": 5}, {"use": "item"}]
+do [{"wait": "screen:FoodBookScreen"}, {"wait": 10}]
+do [{"scroll": -1}, {"wait": 10}]
+do [{"scroll": -1}, {"wait": 10}]
+do [{"scroll": -1}, {"wait": 10}]
+do [{"scroll": -1}, {"wait": 10}]
+do [{"scroll": -1}, {"wait": 10}]
+do [{"scroll": -1}, {"wait": 10}]
+do [{"scroll": -1}, {"wait": 10}]
+do [{"scroll": -1}, {"wait": 10}]
+do [{"scroll": -1}, {"wait": 10}]
+do [{"scroll": -1}, {"wait": 10}]
+do [{"scroll": -1}, {"wait": 10}]
+shot second_last
+do [{"scroll": -1}, {"wait": 10}]
+shot last
+do {"screen": "close"}
+> effect clear @s
+> clear @s
+> solrp reset @s
+> solrp carrot reset @s
+> gamemode creative
+> gamerule sendCommandFeedback false
+> fill 14452 100 13996 14460 105 14004 minecraft:air
+> forceload remove 14448 13992 14464 14008
+do {"macro": "clean_shot_end"}
+look CQ-RPI-32: neither shot shows an Apple Pie benefits page
+
+## CQ-RPI-120 | Pepper family: three roasted pepper slices log as the family head (food-tuning #34)
+@group client
+@client true
+@commands eat red, yellow and green roasted bell pepper slices; Diet Log overview shot
+@pass no exception in the row's log; LOOK: three meals shown as the red slice (the family head)
+@fails Raspberry Pie FoodListMixin family head; CD diversity table families
+@from CQ-RPI-65 (user_checks.md)
+do {"macro": "clean_shot"}
+> gamerule sendCommandFeedback true
+> solrp reset @s
+> solrp carrot reset @s
+> clear @s
+> gamemode survival
+do [{"fly": false}, {"slot": 0}]
+> forceload add 14464 13992 14480 14008
+> fill 14468 100 13996 14476 100 14004 minecraft:stone
+> fill 14468 101 13996 14476 105 14004 minecraft:air
+do {"look": {"from": [14472.5, 101, 14000.5], "yaw": 0, "pitch": 30}}
+do {"fly": false}
+do {"wait": 10}
+> effect give @s minecraft:hunger 60 255
+> item replace entity @s weapon.mainhand with rusticdelight:roasted_bell_pepper_slice_red 2
+do [{"wait": 15}, {"eat": true}]
+> effect give @s minecraft:hunger 60 255
+> item replace entity @s weapon.mainhand with rusticdelight:roasted_bell_pepper_slice_yellow 2
+do [{"wait": 15}, {"eat": true}]
+> effect give @s minecraft:hunger 60 255
+> item replace entity @s weapon.mainhand with rusticdelight:roasted_bell_pepper_slice_green 2
+do [{"wait": 15}, {"eat": true}]
+> effect clear @s
+> item replace entity @s weapon.mainhand with solapplepie:food_book
+do [{"wait": 5}, {"use": "item"}]
+do [{"wait": "screen:FoodBookScreen"}, {"wait": 10}]
+shot pepper_meals
+reject Exception
+do {"screen": "close"}
+> effect clear @s
+> clear @s
+> solrp reset @s
+> solrp carrot reset @s
+> gamemode creative
+> gamerule sendCommandFeedback false
+> fill 14468 100 13996 14476 105 14004 minecraft:air
+> forceload remove 14464 13992 14480 14008
+do {"macro": "clean_shot_end"}
+look CQ-RPI-65: pepper_meals shows three red slices; hover diversity (the family value) by hand
