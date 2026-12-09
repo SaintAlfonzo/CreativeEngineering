@@ -18,7 +18,7 @@ Source of the findings: [scratch_run_2026-12-03b.md](testing/scratch_run_2026-12
 
 **Not in this plan** (their subject plans own them): Flesh That Hates failures SQ-FTH-33, -37, -42, -64d, SQ-VH-06c
 ([plan_flesh_2.md](plan_flesh_2.md)); Snow! Real Magic SQ-SRM-07, -13 ([plan_cold_sweat.md](plan_cold_sweat.md) 6.5); food rows
-`hostile-delight #4`, `#5`, `wild-crops #14`, `cooking/kitchen #35`, `hearth-and-harvest #8` (crow item duplication),
+`hostile-delight #4`, `#5`, `wild-crops #14`, `cooking/kitchen #35`,
 `mod-updates #5` and SQ-HH-307, SQ-LGM-07, SQ-ROLL-11, SQ-VTD8-03, SQ-W3D-13, SQ-W3G-06, SQ-W4D-08
 ([plan_food_farming.md](plan_food_farming.md)); client-only Bug rows `gameplay/time #4`, `farming/crops #42`,
 `mobs/tweaks #2` stay in [plan_1.3.1.md](plan_1.3.1.md).

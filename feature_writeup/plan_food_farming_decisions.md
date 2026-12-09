@@ -129,10 +129,6 @@ OC1, WC1, HH1 and CK1 were answered 2026-12-05 (owner); rulings in [plan_1.3.1.m
   feathers, at the chicken's rate. Alt: name them. Answer:
 - **HH3** (`largecontent/mod-additions #57`): a water trough speeds up baby growth by about 20 %. How much should it be?
   Rec: 50 %. Alt: 100 %. Answer:
-- **HH5** (`hearth-and-harvest #8`): the row holds two things: a suspected crow item duplication (its title; not
-  reproduced, SQ-HH-439 passed twice) and a crow nest rate of about 1 in 10 forest chunks against your 1 in 6. Rec:
-  retitle the row to the nest rate and drop the duplication suspicion. Alt: close it and give the nest rate its own row;
-  or close it and accept 1 in 10. Answer:
 - **HH4** (`largecontent/mod-additions #60`): should villages inside meta structures get crow nests on their roofs?
   `RoofNests.java` only accepts `#minecraft:village`, so they may get none (not proven). Rec: yes. Alt: leave them out.
   Answer:

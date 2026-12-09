@@ -22,7 +22,7 @@ fix plans not listed in section 4 are in their rows' `decisions` field.
 
 | Step | Work | Rows | Waits on |
 |---|---|---|---|
-| 1 | Bugs and failed tests (section 2.1) | 6 bug rows, plus failures on built rows | nothing |
+| 1 | Bugs and failed tests (section 2.1) | 5 bug rows, plus failures on built rows | nothing |
 | 2 | Rows with no open question (1.1), by subject from the top | 81 | nothing |
 | 3 | Rows with an open question (1.2) | 61 | the decisions doc |
 | 4 | Rows waiting on art or a palette (1.3) | 20 | owner |
@@ -101,7 +101,6 @@ From [plan_combined_other_jars.md](old_plans_need_execute/plan_combined_other_ja
 | `largecontent/mod-additions #21` | RSP-02 | Wrong number of recipes (last seen 2026-11-28) |
 | `largecontent/mod-additions #71` | SQ-HH-307 | Wild mums: 3 found, 8 expected |
 | `mod-updates #1` | SQ-LGM-07 | Omurice drops both the block and the bowl |
-| `hearth-and-harvest #8` | none for the nest rate; SQ-HH-439 for the duplication | Crow nests are in about 1 in 10 forest chunks; the ruling is 1 in 6 (HC-N2). The suspected item duplication was not reproduced (SQ-HH-439 PASS in r1204b and r1208fr). Question HH5 |
 | `mod-updates #5` | SQ-ROLL-11 | The game is right (MR-3: the golden roll is always edible). Correct ROLL-25 in roll_delight.md and the test |
 
 Not product bugs: SQ-EDL-03 (`largecontent/mod-additions #28`, void pepper no longer spreads, owner 2026-11-23),
@@ -662,6 +661,8 @@ The nest part is replaced by HC-D-5 and HC-D-6 (2026-11-10).
 - **HC-D-7**: One build; no separate hotfix (was O5). 1.2.02 worlds keep the crash until this ships.
 - **HC-N1**: Numbers: flock 2 to 3, cap 3 within 24, refill every 5 min, player within 48 -> as listed
 - **HC-N2**: Tree nest rate 1 in 6 chunks of temperate forest; roof chance 25 percent per house -> as listed
+- **HH5** (owner, 2026-12-08): the measured tree nest rate, about 1 in 10 forest chunks, is good; no change.
+  `hearth-and-harvest #8` is closed.
 - **HC-N3**: Loot: two tables as 5.3, about half the nests empty -> as listed
 - **HC-N4**: TODO #60 rest: rename "Nest" to "Crow Nest" (lang) and the straw recipes in this build: crafting a nest
   gives 2 `i.straw`, milling it gives 3 (recipes through `global.NCH`, one-way, no nest from straw) -> both in (owner,
@@ -721,7 +722,7 @@ mixed batches that still hold rows of other subjects.
 - 2026-12-04: plan made from the old food and farming plans.
 - 2026-12-05: 7 rows (section 1.4), questions HH4 and FM17 and the parked art list moved here (owner, 2026-12-05).
 - 2026-12-05: scratchpad intake: rows `kitchen #44`, `dairy-fats-and-batter #5`, `#6`, `tooltips #22`, `creative-brewing #3`, unordered.
-- 2026-12-08: scratch run r1208fr (section 8); question HH5.
+- 2026-12-08: scratch run r1208fr (section 8); HH5 answered, `hearth-and-harvest #8` closed.
 
 ## 8. Test findings (r1208fr, 2026-12-08)
 
