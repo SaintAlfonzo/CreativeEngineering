@@ -60,7 +60,7 @@ Batch format (one directive per line, '#' comments, blank lines ignored):
     kjsexpect REGEX / kjsreject REGEX   same against the KubeJS log (logs/kubejs/server.log or client.log); /reload
                                   truncates that file, so put these rows before any /reload
     look TEXT                     a human or agent judges this; the row ends LOOK unless a check FAILed
-    shot NAME                     client: window screenshot RES/shots/ID_NAME.png (server: ignored)
+    shot NAME [hide=hud,...]      client: window screenshot RES/shots/ID_NAME.png (server: ignored); hide = capture hide list (driver only)
     key KEYS                      client: xdotool key KEYS (e.g. "e", "Escape", "F3+t")
     click X Y                     client: click at window coordinates
     do JSON                       client on the capture driver only: one driver step object or a list of them
@@ -448,7 +448,10 @@ class DriverClient:
 	def shot(self, path):
 		"""Pixels go only to the judgement folder (plan scratch_testing_expansion 0); returns the copied file."""
 		name = os.path.basename(path)[:-4]
-		r = self.run([{"capture": {"name": ""}}])
+		cap = {"name": ""}
+		if getattr(self, "shot_hide", None):
+			cap["hide"] = list(self.shot_hide)
+		r = self.run([{"capture": cap}])
 		raw = [f for f in r.get("files", []) if not f.endswith("__failed.png")]
 		if not raw or not self.judge:
 			return False
@@ -709,6 +712,9 @@ def run_row(t, row, res, checks=None):
 		elif word == "look":
 			looks.append(arg)
 		elif word == "shot":
+			# `shot NAME [hide=hud,hand,crosshair]`: hide goes to the driver's capture step (client_capture.md 2.3)
+			arg, _, opt = arg.partition(" ")
+			t.shot_hide = [h for h in opt.strip()[5:].split(",") if h] if opt.strip().startswith("hide=") else []
 			p = os.path.join(res, "shots", f"{row['id']}_{arg}.png")
 			os.makedirs(os.path.dirname(p), exist_ok=True)
 			got = t.shot(p)

@@ -735,7 +735,7 @@ the removed `feature_writeup/testing/scratch_queue.md` under "World groups" (git
   air) fail unless `"allow_fail": true`. `wait` over 600 ticks times out: split it (r1206cs).
 - Client heap: with the 2026-12-06 jars (Cold Sweat, Creative Elements, Frostbitten Backport) the 4 GB default died with
   OutOfMemoryError (Distant Horizons world gen, then JEI plugin load without it): `serve --xmx 6G --drop
-  'DistantHorizons-*.jar'` (r1206cs). `qrun.py pair` launched its client at the default and never joined in 590 s.
+  'DistantHorizons-*.jar'` (r1206cs). r1208oxd: `--xmx 6G` alone (Distant Horizons kept) joined and ran 34 rows. `qrun.py pair` launched its client at the default and never joined in 590 s.
 
 ## Perf and timing
 
@@ -761,3 +761,6 @@ the removed `feature_writeup/testing/scratch_queue.md` under "World groups" (git
 - **A wait loop that greps for its own command (2026-12-07, r1206pr):** `until ! pgrep -f "perf_suite.py run X" ...`
   inside a `bash -c` matches the loop's own command line and never ends (7.5 h lost). Wait on the recorded pid
   (`while kill -0 PID`), or run the tool in the foreground of a background Bash call so its exit is the event.
+- (r1208oxd) A `look` teleport can be followed by a drift of a few blocks before the shot (2.5 blocks on CQ-OXD-28):
+  repeat the look 2 ticks before `shot`, and check the sidecars with `tools/scratch_query/capture_drift.py BATCH SHOTDIR`.
+  `shot NAME hide=hud` keeps the hand and crosshair out (qrun passes the list to the driver's capture).
