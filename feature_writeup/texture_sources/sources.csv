@@ -3,6 +3,7 @@
 # origin: upstream | vanilla | mojang-26.1 | human | owned-tool | ai-transform | ai-drawn | unknown
 # status: ok | redo | swap | confirm   (feature_writeup/texture_sources.md section 2)
 pattern,origin,source,tool,used_for,status,note
+feature_writeup/todo/cat_whisker/cat_whisker.png,upstream,"Alex's Mobs 1.21.1 (AlexModGuy, GNU LGPL) item/roadrunner_feather.png, used as a reference for a hand-adjusted whisker; no palette swap",,"Cat Whisker item (mobs/tweaks #16), owner working file",ok,"Copied 2026-12-08 unmodified; the owner adjusts it by hand; not in any jar yet"
 development/creativeDelight/members/hearth/src/main/resources/assets/hearthandharvest/textures/item/raspberry_pie.png,human,"Hearth and Harvest 1.4.1 (AlabasterLeking, MIT) item/raspberry_pie.png; crust edit by the owner",,Raspberry Pie item,ok,"Owner edit 2026-11-26 (3 px); source copy textureswapper/packart/pies/"
 development/creativeDelight/members/hearth/src/main/resources/assets/hearthandharvest/textures/item/grape_pie.png,human,"Hearth and Harvest 1.4.1 (AlabasterLeking, MIT) item/grape_pie.png; crust edit by the owner",,Grape Pie item,ok,"Owner edit 2026-11-26 (3 px); source copy textureswapper/packart/pies/"
 kubejs/assets/hostiledelight/textures/items/rotten_pie.png,human,"Hostile Delight 0.2.2 (AFL-3.0) items/rotten_pie.png; crust edit by the owner",,Rotten Pie item,ok,"Owner edit 2026-11-26 (second pass); modified from the original"
