@@ -39,8 +39,6 @@ twigs:twig,Twig,Twigs,trinket,forest family,6,common,no,cheap forest litter
 twigs:silt_ball,Silt Ball,Twigs,biome_signature,river;swamp;beach,3,common,no,silt
 upgrade_aquatic:driftwood,Driftwood,Upgrade Aquatic,biome_signature,beach;river;stony_shore,3,common,no,shore wash-up
 upgrade_aquatic:mulberry,Mulberry,Upgrade Aquatic,biome_signature,river;swamp,3,common,no,river berry
-upgrade_aquatic:thrasher_tooth,Thrasher Tooth,Upgrade Aquatic,trinket,deep ocean,1,rare,no,thrasher monster drop; ocean tooth
-upgrade_aquatic:guardian_spine,Guardian Spine,Upgrade Aquatic,trinket,ocean,1,rare,no,guardian drop
 minecraft:prismarine_shard,Prismarine Shard,Minecraft,biome_signature,ocean;warm_ocean,2,uncommon,no,ocean monument material
 minecraft:prismarine_crystals,Prismarine Crystals,Minecraft,biome_signature,ocean;warm_ocean,1,rare,no,ocean monument material
 minecraft:ink_sac,Ink Sac,Minecraft,biome_signature,ocean;river;swamp,3,common,no,squid drop; squid in 17 biomes
@@ -97,7 +95,6 @@ alexsmobs:fish_bones,Fish Bones,Alex's Mobs,trinket,any near water,3,common,no,p
 minecraft:honeycomb,Honeycomb,Minecraft,trinket,meadow;flower_forest;forest,3,uncommon,no,bees nearby
 minecraft:cobweb,Cobweb,Minecraft,underground,caves;infested_caves,3,uncommon,no,cave decoration
 alexsmobs:centipede_leg,Cave Centipede Leg,Alex's Mobs,underground,any cave; centipede spawns 132 biomes,2,uncommon,no,"centipede_head spawns in 132 overworld biomes (spawns.json); hostile, but bed-side cat prey is a stretch"
-minecraft:glistering_melon_slice,Glistering Melon Slice,Minecraft,brewing,any,1,uncommon,no,healing potion base
 minecraft:sugar_cane,Sugar Cane,Minecraft,brewing,swamp;river;beach;jungle,4,common,no,sugar source
 minecraft:glow_lichen,Glow Lichen,Minecraft,brewing,lush_caves;caves,2,uncommon,no,cave plant
 minecraft:crimson_fungus,Crimson Fungus,Minecraft,brewing,the_nether dimension only,1,rare,no,nether flora
@@ -107,9 +104,10 @@ minecraft:poisonous_potato,Poisonous Potato,Minecraft,brewing,any farmland,2,com
 oceanic_delight:shrimp,Shrimp,Oceanic Delight,fish,warm_ocean;mangrove_swamp,3,common,no,mantis shrimp spawns 2 biomes; item id verified; drop source unverified
 oceanic_delight:squid_tentacles,Squid Tentacles,Oceanic Delight,fish,ocean;river;swamp,3,common,no,squid in 17 biomes
 oceanic_delight:salmon_eggs,Salmon Eggs,Oceanic Delight,fish,river;cold_ocean;frozen_river,2,uncommon,no,salmon biomes
-oceanic_delight:ancient_fish_eggs,Ancient Fish Eggs,Oceanic Delight,fish,ocean,1,rare,no,cozy ancient fish theme; unverified source
 miners_delight:squid,Squid,Miners Delight,fish,cave water; glow squid biomes,2,uncommon,no,glow squid spawns 143 biomes underground water
 alexsmobs:lost_tentacle,Lost Tentacle,Alex's Mobs,fish,deep_ocean,1,rare,no,giant squid spawns in 4 deep biomes
 farmersrespite:rose_hips,Rose Hips,Farmers Respite,biome_signature,forest;taiga;meadow,3,common,no,wild shrub berry
 farmersrespite:green_tea_leaves,Green Tea Leaves,Farmers Respite,biome_signature,forest;taiga;jungle,3,common,no,wild tea; also brewing
 farmersrespite:coffee_berries,Coffee Berries,Farmers Respite,biome_signature,jungle;savanna,2,uncommon,no,coffee crop
+fungidelight:morel_mushroom,Morel Mushroom,Fungi Delight,biome_signature,mushroom_fields;terralith:mirage_isles,6,common,no,owner re-added 2026-12-09 for mushroom biomes only
+fungidelight:inky_cap_mushroom,Inky Cap Mushroom,Fungi Delight,biome_signature,mushroom_fields;terralith:mirage_isles,6,common,no,owner re-added 2026-12-09 for mushroom biomes only
