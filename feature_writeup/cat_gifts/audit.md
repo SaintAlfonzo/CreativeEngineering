@@ -154,14 +154,20 @@ coast is usually in `beach`, which has no cod, tropical fish, pufferfish or flyi
 - The pack's `global.NCH` helper has no loot-table entry function that fits; `global.tags` only helps the LootJS route.
 - Witchling's list is hardcoded. Changing it needs a mixin.
 
-## 6. Questions for the owner
+## 6. Owner rulings (2026-12-09, chat and AskUserQuestion)
 
-1. Accept the additions and weights, or trim? Furs, hides and rattles are mob drops that a bed-side cat makes passive.
-2. Should vanilla entries keep their weight, or should local items take a fixed share of gifts?
-3. Ocean fish: strict spawn biomes (almost never seen), also allow them on beach and stony shore, or look for nearby
-   water (needs Java)?
-4. Terralith biomes: include all that the spawn dump lists, skylands included?
-5. Biomancy: keep replacing gifts, new ones included?
-6. Witchling class: leave as is, trim the list, or slow it down?
-7. Should Comforts sleeping bags and hammocks count as beds for gifts?
-8. Fish Bones and Cave Centipede Leg: add or drop?
+| # | Ruling |
+|---|---|
+| G1 | Flesh Slice and Biotic Matter are removed from cat gifts. Sharp Claw and Sharp Fang stay (Biomancy replacement 10%, black cats 25%). |
+| G2 | A cat looks for the nearest water within 48 blocks and picks a fish that lives in that water (beaches included, so ocean fish work for coastal homes). No water in range: no fish. The search runs once when the cat sleeps in its bed and is cached. Needs Java. |
+| G3 | Fish Bones joins every fish roll at a 40% chance (an extra item with the fish). |
+| G4 | Every biome is in a biome list, Terralith included; players can live anywhere with a cat. |
+| G5 | When a cat sleeps in its bed it remembers the bed's biome and rolls that biome's whole pool until it sleeps in a different bed (not a fixed subset). |
+| G6 | Biome families dominate the pool with signature items: mushroom biomes (mushrooms), volcanic biomes (Cockroach Wing Fragment, charcoal, sticks, dead bush). Other families get their own signature items. |
+| G7 | More biome-specific and general trinkets, artifacts and materials are added: candidate list [candidates.csv](candidates.csv), notes [candidates_notes.md](candidates_notes.md). |
+| G8 | Witch cats (Witchling class): 50% of morning gifts are common brewing ingredients. The 5-minute Witchling inventory gifts are removed (needs a mixin). |
+| G9 | Sleeping bags and hammocks do not count as beds for gifts (no change). |
+| G10 | Cave Centipede Leg is an underground gift (bed below the surface with no sky access; exact rule to settle at build time). |
+| G11 | Vanilla weights and Terralith inclusion follow the proposal above unless changed; weights are tuned at build time. |
+
+Open: nothing from the owner side until the candidate list is pruned (see the row's log).
