@@ -52,6 +52,8 @@ def steps_from(argv):
 
 
 def classify(sev, code, msg):
+	if code in ("family", "feature"):
+		return "risk"   # a missing or unknown test family tag (qfamily.py) does not break the row's run
 	if sev == "E":
 		return "likely"
 	if code in LIKELY_W:
