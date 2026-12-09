@@ -1401,7 +1401,7 @@ do {"screen": "close"}
 > fill 14276 100 13996 14284 105 14004 minecraft:air
 > forceload remove 14272 13992 14288 14008
 do {"macro": "clean_shot_end"}
-look CQ-RPI-54 / CQ-RPI-31 with the pack gate of 5 (defaultconfigs minFoodsToActivate 5; CQ-RPI-54 says 10): the counts as @pass
+look CQ-RPI-54 / CQ-RPI-31 with the pack gate of 5 (defaultconfigs minFoodsToActivate 5, GATE-1): the counts as @pass
 
 ## CQ-RPI-111 | Effect screen: smaller Change/Drop labels; Drop panel counts the foods that age out (food-tuning #11)
 @group client

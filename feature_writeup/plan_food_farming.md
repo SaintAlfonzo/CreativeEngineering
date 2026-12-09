@@ -95,13 +95,13 @@ From [plan_combined_other_jars.md](old_plans_need_execute/plan_combined_other_ja
 | `cooking/kitchen #35` | none | A knife picked up from a cutting board disappears |
 | `hostile-delight #4` | SQ-W4D-08 | Two roll recipes fail to load; the Guardian Roll recipe of `largecontent/mod-additions #50` replaces one |
 | `hostile-delight #5` | SQ-W3G-06 | Instant Damage with Collapsing takes 9 health, 6 expected |
-| `wild-crops #14` | SQ-W3D-13 | Five biomes have no wild crops (question WC1) |
+| `wild-crops #14` | SQ-W3D-13 | Five biomes have no wild crops and the boot warns about them (WC1 answered 2026-12-05; still failing in r1208fr) |
 | `creativedelight/members #1`, `#37` | SQ-VTD8-03 | A batch gave 5 pickles, 15 wanted |
 | `watering-and-soil #1` | SQ-HH-1608 | The iron watering can misses the clicked column |
 | `largecontent/mod-additions #21` | RSP-02 | Wrong number of recipes (last seen 2026-11-28) |
 | `largecontent/mod-additions #71` | SQ-HH-307 | Wild mums: 3 found, 8 expected |
 | `mod-updates #1` | SQ-LGM-07 | Omurice drops both the block and the bowl |
-| `hearth-and-harvest #8` | none | Crow nests are in about 1 in 10 forest chunks; the ruling is 1 in 6 (HC-N2). The suspected item duplication was not reproduced |
+| `hearth-and-harvest #8` | none for the nest rate; SQ-HH-439 for the duplication | Crow nests are in about 1 in 10 forest chunks; the ruling is 1 in 6 (HC-N2). The suspected item duplication was not reproduced (SQ-HH-439 PASS in r1204b and r1208fr). Question HH5 |
 | `mod-updates #5` | SQ-ROLL-11 | The game is right (MR-3: the golden roll is always edible). Correct ROLL-25 in roll_delight.md and the test |
 
 Not product bugs: SQ-EDL-03 (`largecontent/mod-additions #28`, void pepper no longer spreads, owner 2026-11-23),
@@ -721,3 +721,21 @@ mixed batches that still hold rows of other subjects.
 - 2026-12-04: plan made from the old food and farming plans.
 - 2026-12-05: 7 rows (section 1.4), questions HH4 and FM17 and the parked art list moved here (owner, 2026-12-05).
 - 2026-12-05: scratchpad intake: rows `kitchen #44`, `dairy-fats-and-batter #5`, `#6`, `tooltips #22`, `creative-brewing #3`, unordered.
+- 2026-12-08: scratch run r1208fr (section 8); question HH5.
+
+## 8. Test findings (r1208fr, 2026-12-08)
+
+Run record: [scratch_run_2026-12-08.md](testing/scratch_run_2026-12-08.md). Stopped by the owner after 9 of 34 drive
+steps; resume steps are in its section 8.
+
+| What | State |
+|---|---|
+| SQ-W4D-08 (`hostile-delight #4`) | still FAIL: `hostiledelight:grollrecp` and `grolllrecp` do not parse (component key `ingredients`) |
+| SQ-W3D-13 (`wild-crops #14`) | still FAIL: `[wild-crops] 5 overworld biomes ... match no rule` (crystal, desert and ice caves, mountain steppe, skylands) |
+| SQ-ROLL-11 (`mod-updates #5`) | the test was wrong, as section 2.1 says; row corrected, rerun not run. ROLL-25 in roll_delight.md is still to correct |
+| SQ-HH-1257 (`blocks/new #21`) | test fault (day zombies burned before the read); row corrected, rerun not run |
+| SQ-HH-439, SQ-SWP-03, SQ-HTD-04 | PASS. Server tier closed on `hearth-and-harvest #8`, `creativedelight/swappers #3`, `largecontent/mod-additions #46` |
+| SQ-MDL-01, SQ-PCK-02, SQ-HTD-01, SQ-LGM-11, SQ-ROLL-01, -10, -12, SQ-HH-309 | PASS; their rows have tests left |
+| SQ-W3G-06 (`hostile-delight #5`) | not run: its server had not booted when the run stopped |
+| SQ-LGM-07 (`mod-updates #1`), SQ-HH-307 (`largecontent/mod-additions #71`) | not reached |
+

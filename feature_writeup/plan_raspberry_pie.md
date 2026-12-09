@@ -260,6 +260,12 @@ Complete.
 - **W2-7**: commands on project pages use square brackets: `/solrp reset [players]`.
 - **W2-8, W2-9**: moved settings keep the player's values. The 12 composters have Creative Delight ids.
 
+### 4.5 Diet gate
+
+- **GATE-1** (owner, 2026-12-08): the diet turns on at 5 unique foods (`minFoodsToActivate` 5, as in
+  `defaultconfigs/`). The 10 in user check CQ-RPI-54 was out of date. Existing worlds keep their own `serverconfig/`
+  value ([raspberry_pie.md](raspberry_pie.md), top).
+
 ## 5. Constraints
 
 - Raspberry Pie is one jar (`:solRaspberryPie:`) and steps 2 to 6 edit the same files: one code session, in order.
@@ -286,3 +292,32 @@ subjects), [plan_rp_2_0.md](old_plans_need_execute/plan_rp_2_0.md), and sections
 
 - 2026-12-04: plan made from the old Raspberry Pie plans (owner request); rows retargeted here. Nothing built.
 - 2026-12-05: scratchpad intake: rows `raspberry-pie-publish #53`, `#54`, unordered.
+- 2026-12-08: scratch run r1208fr and ruling GATE-1 (section 9).
+
+## 9. Test findings (r1208fr, 2026-12-08)
+
+Run record: [scratch_run_2026-12-08.md](testing/scratch_run_2026-12-08.md). Stopped by the owner after 9 of 34 drive
+steps; resume steps are in its section 8. No client row ran. No product fault was found in a Raspberry Pie row.
+
+| What | State |
+|---|---|
+| SQ-CF-02, SQ-FO-01, SQ-FO-02, SQ-GLD-17 | PASS. Server tier closed on `food/types-and-tuning #4` and `#11` |
+| SQ-GLD-03 (`food/types-and-tuning #26`), SQ-RPI-01, SQ-RPS-01 (`food-tuning #46`) | not reached |
+| New server rows in `batches/r1208/server_tail.qb` (SQ-RPI-104 to -111, SQ-FDI-07) | written, not run |
+| New client rows in `batches/r1208/client_tail.qb` | written, not run |
+| Client ids that already had rows (`perf/runs/r1208fr/backlog/client_ids.txt`) | not run |
+
+Earlier results the planner missed (the row titles name no TODO id), from r1203d and r1204e: SQ-RPI-100, -101, -102
+PASS; SQ-RPI-99, -103 LOOK, still to be judged.
+
+Rows the harness cannot check, so they need a hand check or another method:
+
+| Row | Why |
+|---|---|
+| `raspberry-pie-publish #22`, `#23` | hovers on picker entries and slot icons (CQ-RPI-67) |
+| `food/types-and-tuning #2` | the per-can values are written down nowhere a client read can check |
+| `food-tuning #50` | a slot can only be filled from the client screen: no server row |
+| `food-tuning #55`, `#56` | client only (field of view; names from a client lang script): no server row |
+
+Watch when the client rows run: CQ-RPI-101, -107, -108, CQ-FDI-11 and -12 edit the client config while the game is up;
+if their shots show no change, rerun them with `run_captures.py serve --config`.

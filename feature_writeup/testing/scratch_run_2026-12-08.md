@@ -138,5 +138,5 @@ hearth-and-harvest #8 (status left Bug: its test passes, the owner decides wheth
 
 ### Owner questions
 
-- CQ-RPI-110: pack gate `minFoodsToActivate` 5 vs user check CQ-RPI-54's 10: which is intended?
+- CQ-RPI-110: pack gate `minFoodsToActivate` 5 vs user check CQ-RPI-54's 10. Answered 2026-12-08: 5 (plan_raspberry_pie.md GATE-1).
 - hearth-and-harvest #8: SQ-HH-439 passes; close the Bug?
