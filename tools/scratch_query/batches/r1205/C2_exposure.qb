@@ -195,13 +195,14 @@ look EX-15: glass_frame_3x3_photo shows the ship dock image over 3x3 blocks with
 > forceload remove 22416 22000 22431 22015
 do {"macro": "clean_shot_end"}
 
-## CQ-EX-05 | Camera on a stand: Use looks through it; control stops past 100 blocks
+## CQ-EX-05 | Camera on a stand: Use looks through it; control ends out of reach, shots work to 100 blocks
 @family client/world/gameplay
 @group client
 @commands place a camera stand, put a loaded camera on it, Use; walk 100 blocks away
-@pass EX-18: Use switches the view to the stand's camera; past 100 blocks the control ends
+@pass EX-18: Use switches the view to the stand's camera; control ends once the operator is out of reach; a shot works within 100 blocks and malfunctions past it
 @fails `CameraStand` control distance
 @from EX-18
+@reviewed 2026-12-08
 # Code (CameraStandEntity.tick): remote control ends when the operator leaves the stand's interaction range (attack
 # range, a few blocks); the 100-block working_range is the range for a shot (redstone or remote) and past it the stand
 # malfunctions (out_of_working_range_malfunction). The row checks both.
@@ -265,7 +266,7 @@ do {"wait": 10}
 do {"wait": 20}
 > execute if entity @e[type=exposure:camera_stand,x=22455.5,y=101,z=22008.5,distance=..1.5,nbt={Malfunctioned:1b}] run say EX18 out of range malfunction
 expect EX18 out of range malfunction
-look EX-18: stand_control is the view through the stand's camera (viewfinder from the stand's position); after_leaving is the player's own view again; the redstone shot within 100 blocks did not malfunction, past 100 it did (the test text's "control stops past 100 blocks" is the shot range; control itself ends a few blocks away)
+look EX-18: stand_control is the view through the stand's camera (viewfinder from the stand's position); after_leaving is the player's own view again; the redstone shot within 100 blocks did not malfunction, past 100 it did
 > tp @s 22455 101 22004
 > kill @e[type=exposure:camera_stand,x=22448,y=100,z=22000,dx=16,dy=8,dz=16]
 > clear @s
