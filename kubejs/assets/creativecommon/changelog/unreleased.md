@@ -3,6 +3,7 @@
 ## Copper and Iron Aging <!-- icon: create:fluid_pipe -->
 
 - **Changed:** Looking at an aged or waxed copper block shows its stage and wax, and pipes keep both when wrenched or encased [they reset].
+- **Fixed:** Aged Fluid Pipes, Smart Fluid Pipes, Mechanical Pumps, Fluid Valves and Steam Engines showed black faces. Aged and waxed copper items showed as plain copper in inventories, hands and item frames.
 
 ## Electricity <!-- icon: creativeengineering:pylon_lv -->
 

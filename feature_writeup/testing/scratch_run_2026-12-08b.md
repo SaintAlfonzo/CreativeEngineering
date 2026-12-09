@@ -61,6 +61,14 @@ Creative Devtools capture driver from its build (run_captures.py swaps it in).
   CQ-OXD-44 added to the generator (4 shots, 8 items each). Client relaunched, then stopped unrun on the owner's word:
   relaunch only once the black-faced blocks have fixed UV maps (`mod-integration #139`). Next run: CQ-OXD-44, then
   rerun CQ-OXD-11, -14, -15, -16, -23 after the fix.
+- 2026-12-08 22:05 to 23:20 owner: build the fix, rerun the affected rows and capture the items. Pipe sheets rebuilt in
+  the owner's regions (palette_swap.py + combine_tex.py, new `--rect`), installed (22:31); rerun `fix_res`: fluid pipe and
+  smart pipe clean, valve, engine and pump still black (sprite audit: `fluid_valve`, `engine`, `pump` also have Create 6
+  layouts). Item frames: every stage plain copper (`mod-integration #140`, BakedModelWrapper.applyTransform). Owner:
+  paste every gap chunk for the 3 sprites, fix the items. Member 1.0.0-ce-19.2-07 installed (23:05); rerun `fix2_res`
+  (51 shots, drift 0): fluid pipe, smart pipe, steam engine no black; pump and valve keep a few black pixels from
+  upstream's opaque black art and the swap's darkest shade (owner's call); items tint by stage. Shots and sheets
+  `test_captures/oxidation_2026-12-08/fix_shots/`, `fix2_shots/`, `fix_sheets/`, `fix2_sheets/`.
 
 ## 8. Final verdicts
 
@@ -69,7 +77,8 @@ with shots are judged by the owner; the scan results stand as text evidence.
 
 | ID | Block | Result | Evidence |
 |---|---|---|---|
-| CQ-OXD-11, -14, -15, -16, -23 | fluid pipe, mechanical pump, smart fluid pipe, fluid valve, steam engine | LOOK (scan: FAIL likely) | black faces on exposed, weathered, oxidized only; `mod-integration #139` |
+| CQ-OXD-11, -14, -15, -16, -23 | fluid pipe, mechanical pump, smart fluid pipe, fluid valve, steam engine | LOOK | first run: black faces on aged stages (`mod-integration #139`); after the fix (`fix2_res`): none on pipe, smart pipe, engine; a few black pixels on pump and valve |
+| CQ-OXD-44 | 32 items in item frames | LOOK | first run plain copper at every stage (`mod-integration #140`); after the fix the stage rows tint in order |
 | CQ-OXD-10, -12, -13, -17 to -22, -24 to -43 | the other 29 targets | LOOK | no magenta, no black faces confined to aged columns; owner's look open |
 
 Not covered: waxed states (render as unwaxed; possible later capture), fluid tank window shapes (wrench only),
