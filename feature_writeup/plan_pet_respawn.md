@@ -27,6 +27,11 @@ extensive testing will be needed for these respawn/lantern mechanics".
 | PET-11 | "Yes, permanent" | A pet that never had a DI bed dies permanently | 2026-12-08 | AskUserQuestion 2026-12-08 |
 | PET-12 | "hovering over a pet name in chat should give it a render and show its stats if any (low priority)" | Low priority | 2026-12-08 | AskUserQuestion 2026-12-08 |
 | PET-13 | "a way to share your pet in chat should be built (low priority)" | Low priority, not designed | 2026-12-08 | AskUserQuestion 2026-12-08 |
+| PET-14 | "all pets that die, even those about to respawn, should enter the lantern safety net. if a pet is somehow dead without being in world or having a respawn point, it should return to the owner at wayward lanterns"; "only if theyve slept in a pet bet once" | Every pet that has slept in a pet bed enters the net when it dies, bed respawn pending or not; one that is neither in the world nor due to respawn returns at a wayward lantern. A pet that never slept in a bed stays permanently dead (PET-11) | 2026-12-08 | chat and AskUserQuestion 2026-12-08 |
+| PET-15 | "Bed has priority" | While a bed respawn can still happen the net is only a backup | 2026-12-08 | AskUserQuestion 2026-12-08 |
+| PET-16 | "right away for lost, next morning only applies to death" | A lost pet returns as soon as the owner is at a lantern; a dead one from the next morning | 2026-12-08 | AskUserQuestion 2026-12-08 |
+| PET-17 | "wayward lantern should return up to 3 pets at once, with a 15 second cooldown between pet returns for a single owner (2 different owners bypass this)" | Up to 3 pets per return, then 15 s before that owner's next return; each owner has their own cooldown | 2026-12-08 | AskUserQuestion 2026-12-08 |
+| PET-18 | "the 'hotbar message handler' in compat will be built later, but build a way to sent the pet hotbar messages to a future handler"; "build a tiny sender now" | Pet lines are sent through Creative Common's `HotbarMessages.send(player, "pet", type, text)`; the later handler in Creative Compat reads the tag and orders them | 2026-12-08 | chat and AskUserQuestion 2026-12-08 |
 
 ## Current behavior (code read 2026-12-08, not run in game)
 
@@ -48,17 +53,19 @@ extensive testing will be needed for these respawn/lantern mechanics".
 |---|---|---|---|---|---|
 | 1 Bed revival with full data, collar off | `mod-integration #129` | agent | no | not run | none |
 | 2 Lantern fallback and persistence | `mod-integration #130` | agent | no | not run | step 1 |
-| 3 Hotbar lines and chat | `mod-integration #131` | agent | no | not run | D1 |
+| 3 Hotbar lines and chat | `mod-integration #131` | agent | no | not run | none |
 | 4 Pet hover card, share | `mod-integration #132`, `mod-integration #133` | agent | no | not run | low priority |
 
 ## Respawn safety cases the tests must cover
 
 Each case ends with exactly one living copy of the pet and its data unchanged: dawn with the bed chunk unloaded; bed
 broken by a player, an explosion or a block change while a respawn waits; bed blocked or unsafe; bed in another
-dimension; frozen daylight cycle; relog, clean restart and killed server at each stage (dead, waiting, in the lantern
+dimension; frozen daylight cycle; more than 3 pets waiting and two owners at once (PET-17); relog, clean restart and killed server at each stage (dead, waiting, in the lantern
 pool, lost); lantern broken or absent; pet dies again; owner offline; death by void, lava and `/kill`; old Cat Collar
 used while the same cat is in the DI queue.
 
 ## Running changes
 
 - 2026-12-08: plan written from chat and two rounds of prompts; nothing built.
+- 2026-12-08: PET-14 to PET-18; sender `creativecommon/util/HotbarMessages.java` written and compiled (nothing calls it
+  yet, jar not built or installed).
