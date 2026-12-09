@@ -68,6 +68,16 @@ extensive testing will be needed for these respawn/lantern mechanics".
   shutdown and dimension change).
 - To check: whether Cozy cats' follow mode is what DI reads as "following".
 
+## Open checks (technical, for the agent that builds, not owner questions)
+
+| # | Check | Where it matters | How to settle |
+|---|---|---|---|
+| C1 | List every Cozy death and revival effect (what `NativeAcceptedDeathMixin` and the collar revival path do: counter, effects, particles, sound, equipment, ledger) and mark each as ported, dropped (collar item) or n/a | PET-2, step 1 | read Cozy's code first, write the list into this plan, owner confirms it (D1) |
+| C2 | Does Cozy's follow mode count as "following" for DI's lantern request | PET-8, PET-14, step 2 | code read, then a scratch row |
+| C3 | Does DI's leave-level event fire on logout, shutdown and dimension change, and can it be told from the owner walking away | PET-8, PET-9, step 2 | code read, then scratch rows for each |
+| C4 | Do cats chase DI's Feather on a Stick at all (whisker rule, mobs/tweaks #16) | not this plan; noted here as it shares DI code | code read |
+| C5 | DI saved data has no dimension or entity data per request: data model for the pool (id, type, owner, dimension, last position, full entity NBT, state dead/lost/waiting, time) and its migration | PET-9, PET-10, PET-21, PET-28 | design at the start of step 2 |
+
 ## Order
 
 | Step | Rows | Who | Built | Run state | Blocker |
@@ -97,3 +107,4 @@ used while the same cat is in the DI queue.
 - 2026-12-08: D2 to D6 answered (PET-20 to PET-29); no open decisions.
 - 2026-12-08: PET-30 to PET-34 (soul effects, worn lantern ownership and rendering).
 - 2026-12-08: PET-35 to PET-39 (held lantern, all tameables, mount beds, release, transforms).
+- 2026-12-09: open checks C1 to C5 written; owner decisions D1 to D5 listed in the decisions doc.
