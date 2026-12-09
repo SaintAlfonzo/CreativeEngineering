@@ -3,6 +3,8 @@
 
 @@section 1
 @@title CQ-MJ mixed Supplementaries jars on a client, 2026-12-04 ([mixed_jars.md](../../../../feature_writeup/mixed_jars.md) 7)
+@@family client/tooltips/food
+@@feature mixed_jars
 @@date 2026-12-04
 @@reviewed 2026-12-04
 @@jars creativecompat creativedelight
@@ -82,6 +84,7 @@ reject \[cdevtest\] .*done=0
 do {"macro": "clean_shot_end"}
 
 ## CQ-MJ-02 | family jars render layer by layer (MJ-06)
+@family client/world/food
 @group client
 @commands four jars set with mixed families (candied apples, chocolate bars, apples, cookies) by block-entity NBT, one item per slot; shot
 @pass MJ-06: LOOK: each jar draws one flat layer per item, bottom to top in slot order; apples and bars look acceptable stacked flat

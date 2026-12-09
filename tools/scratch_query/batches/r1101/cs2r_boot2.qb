@@ -3,6 +3,8 @@
 pace 2
 
 ## SQ-CS2-02f | swap remap with the fixed jar
+@family server/load/food
+@feature creative_split
 bootexpect \[swaps\] 2 list file\(s\): 2 namespace move\(s\), 0 single id\(s\)
 bootexpect \[swaps\] minecraft:block: 2 id\(s\) remapped to their survivors
 bootreject left missing
@@ -10,6 +12,8 @@ bootreject listed id\(s\) had no survivor
 shell grep -E "\[swaps\]" logs/latest.log | cut -c60-260
 
 ## SQ-CS2-03f | remapped blocks keep their states
+@family server/data/pack
+@feature creative_split
 > pbot spawn qa {H1} {H2} {H3} minecraft:overworld survival
 sleep 5
 > execute if block {H1+2} {H2} {H3} creativedelight:treated_stick[axis_y=true] run say CS2 stick ok

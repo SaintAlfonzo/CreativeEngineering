@@ -4,6 +4,8 @@
 
 @@section 1
 @@title SQ-OB Owner batch of easy rows, 2026-11-09 (TODO `food/seasoning #24`, `largecontent/mod-additions #54`, `#56`, `#62`, `gameplay/tnt-and-portal #26`, `ui/tooltips #15`, `farming/crops #47`, `#48`, `baking/baked-goods #41`, `dishes/ingredients #43`, `dishes/meals #63`, `#64`, `mobs/tweaks #24`)
+@@family server/worldgen/weather
+@@feature raspberry_pie
 @@date 2026-11-09
 @@prep A: spawn-animals=true
 @@code config/breedablekillerrabbit.json5 development/creativeDelight/src/main/resources/kubejs_startup kubejs/data/creativedelight/kubejs development/creativeDelight/src/main/resources/data development/creativeDelight/src/main/java/com/SaintAlfonzo/creativedelight/farm/bucket development/creativeDelight/members/hearth/src development/creativeCommon/src/main/java/com/SaintAlfonzo/creativecommon/swap development/creativeCommon/src/main/resources/kubejs_startup/creativecommon/_lib kubejs/data/creativecompat/kubejs/tags kubejs/server_scripts/tags kubejs/startup_scripts/removed kubejs/generation_scripts/names kubejs/client_scripts kubejs/generation_scripts/food kubejs/assets/creativedelight/kubejs kubejs/startup_scripts/jei
@@ -22,6 +24,7 @@ shell grep -E "Error occurred while handling event|Exception" logs/kubejs/*.log 
 look nothing printed
 
 ## SQ-OB-02 | display names after /dumpall
+@family server/data/food
 @group client
 @commands Client row: the names come from client lang scripts (`names.js`, `namechanges.js`), not visible to a server (r1112, r1115). `/kubejs dump_registry minecraft:item`; in JEI data or `kubejs/exported/display_names.json` after `/dumpall` check names
 @pass `vintagedelight:salt_dust` is Salt; `corn_delight:corn` is Corn; spool is Spool of String; veggie patties are Veggie Patty
@@ -225,6 +228,7 @@ sleep 30
 look config 0.0; first count 50 (no adult died); second (babies) Test passed with count at least 15; RabbitType 99 Test failed
 
 ## CQ-OB-01
+@family client/tooltips/food
 @group client
 @commands Hover Goat Milk Bottle and Chocolate Milk Bottle
 @pass LOOK: FD tooltip line "Clears 1 Effect" shows
@@ -242,6 +246,7 @@ look the Farmer's Delight "Clears 1 Effect" line shows on both (READ tooltip_tex
 @fails Lang or `names.js` not loaded
 @superseded hand check in feature_writeup/testing/user_checks.md
 ## CQ-OB-03
+@family client/tooltips/food
 @group client
 @commands Hover Farmer's Hat harvest tooltip
 @pass LOOK: Summer Hat not listed
@@ -287,6 +292,7 @@ look the wooden bucket recipe (makes creativedelight:wooden_bucket) is from plan
 reject \[cdevtest\] verb=\S+ done=0
 
 ## SQ-OB-11 | old creativeengineering wooden buckets written into a chest load as Creative Delight wooden buckets
+@family server/jarsets/food
 @group A (no old save)
 @commands `setblock` a chest holding `creativeengineering:wooden_bucket` and `creativeengineering:wooden_water_bucket` (old ids in the NBT); `/data get block`; after `save-all flush` and a chunk reload, again
 @pass both read back as `creativedelight:wooden_bucket` / `creativedelight:wooden_water_bucket`, before and after the reload; no `[swaps] unresolved` line
@@ -325,6 +331,7 @@ look part=results value= of the corn cutting recipe: 6 kernels, cob @0.75, husk 
 reject \[cdevtest\] verb=\S+ done=0
 
 ## CQ-OB-04 | wooden bucket: milks a cow and a goat, the milk clears an effect, a full tapper fills it with sap
+@family client/tooltips/food
 @group A
 @commands Bot with a wooden bucket: right-click a cow, drink with Luck active, right-click a goat, right-click a tree tapper holding 1000 mB of sap
 @pass Wooden Milk Bucket from both animals; drinking removes Luck and leaves the empty wooden bucket; the tapper gives a Wooden Sap Bucket

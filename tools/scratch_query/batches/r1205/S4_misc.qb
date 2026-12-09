@@ -5,6 +5,8 @@
 
 @@section 1
 @@title S4 mixed server checks (r1205)
+@@family server/load/gameplay
+@@feature composting
 @@date 2026-12-04
 @@reviewed 2026-12-04
 @@jars creativecommon creativecompat creativedelight creativeworldgen creativeloot creativecalendar creativedevtools
@@ -12,6 +14,7 @@
 @@prep toml loadingprotection-common.toml '"Loading Protection Configuration"' protectionDuration 1
 
 ## SQ-CM-44 | /dumpcompost writes compost.json with original, now and excluded
+@family server/data/farming
 @group A
 @commands `/dumpcompost`; the JSON read
 @pass `kubejs/exported/compost/compost.json` written this boot with the keys `original`, `now`, `excluded`, each non-empty
@@ -28,6 +31,8 @@ look skim the shell.txt key counts; odd items in `now` are an owner read (CM-06 
 reject Unknown or incomplete command|Incorrect argument for command
 
 ## SQ-FP-02 | Starter kit: a new player gets one of the two kits with boots and shield on; a returning one gets nothing
+@family server/player/pack
+@feature feature_porting
 @group A
 @commands a new bot spawned, its inventory read 3 s later; the bot removed, its inventory cleared, spawned again under the same name and read
 @pass first read: leather boots in slot 36 and a shield (vanilla or copper) in slot 40, bread in the hotbar; second read: no kit items (the uuid is in `data/starterkit/tracking.json` and the bot has the `collective.firstJoin.starterkit` tag)
@@ -60,6 +65,8 @@ waitlog verb=pbot\.inv bot=fp3 filled=0 20
 reject (\[cdevtest\] .*(done=0|error=)|Unknown (item|block|block type|entity)|Incorrect argument for command|Unknown or incomplete command|That position is not loaded)
 
 ## SQ-FX-01 | Forgiving void AWAY: a void fall lands farther from the anchor
+@family server/player/gameplay
+@feature fixes_compat
 @group A
 @commands `[forgiving_void] direction = "AWAY"`; a bot dropped into the void at 51010, 51010; read where it lands; direction set back to TOWARD
 @pass the bot stands on the surface 20 to 25 blocks farther from 0, 0 than 51010, 51010 (TOWARD brings it nearer: SQ-W2G-14)
@@ -89,6 +96,7 @@ shell python3 "$INST/tools/scratch_query/qrun.py" toml config/creativeworldgen-c
 reject (\[cdevtest\] .*(done=0|error=)|Unknown (item|block|block type|entity)|Incorrect argument for command|Unknown or incomplete command|That position is not loaded)
 
 ## SQ-EX-03 | Exposure Expanded chest loot: village houses roll their palette film, the simple dungeon the antialias filter
+@feature exposure
 @group A
 @commands 200 rolls each of the plains, desert, savanna and snowy village house tables and the simple dungeon table
 @pass plains: `exposure_expanded:gameboy_film`; desert: `nes_film`; savanna: `c64_film`; snowy: `cga_film`; simple dungeon: an `exposure_expanded:antialias` filter
@@ -110,6 +118,8 @@ expect verb=lootroll table=minecraft:chests/simple_dungeon .*exposure_expanded:a
 reject (\[cdevtest\] .*(done=0|error=)|Unknown or incomplete command)
 
 ## SQ-WT-05 | Wandering trader: rareTrades 2 gives 28 offers live; a new world's level.dat trader wait is 96000
+@family server/entities/loot
+@feature wandering_trader
 @group A
 @commands `[wandering_trader] rareTrades = 2` in creativeloot-common.toml, a trader summoned and its offers counted; set back to 5; `/save-all`, `WanderingTraderSpawnDelay` read from level.dat
 @pass 28 offers (quill + 25 + 2); level.dat value 90000 to 96000
@@ -137,6 +147,7 @@ shell python3 -c "import gzip,struct,sys;L=open('server.properties').read().spli
 reject (\[cdevtest\] .*(done=0|error=)|Unknown (item|block|block type|entity)|Incorrect argument for command|Unknown or incomplete command|That position is not loaded)
 
 ## SQ-TI-02 | Calendar push on start: Serene Seasons and SeasonHUD server files carry the pack day length; /wine time 60 min a day
+@feature time
 @group A
 @commands this boot's log; the world's `serverconfig/sereneseasons-server.toml` and `seasonhud-server.toml`; `/wine time`
 @pass the log lists the pushed values (`[time]` lines); `day_duration = 24000`, `sub_season_duration = 8`; SeasonHUD's day length matches; `/wine time` answers 60 minutes a day
@@ -155,6 +166,8 @@ look shell.txt: SeasonHUD's day length matches 24000 and 8 per sub-season; the `
 reject Unknown or incomplete command|Incorrect argument for command
 
 ## SQ-MT-18 | Bubble column immunity follows the tag on /reload: squid out of the tag is pushed, back in it is not
+@family server/entities/mobs
+@feature mob_block_tweaks
 @group A
 @commands a squid in a soul-sand bubble column 8 deep; `en.squid, ` removed from the scratch server's `entitytags.js` and `/reload`; the squid's height read; the line restored and `/reload`; read again
 @pass after the removal the squid rides at the top of the column; after the restore it moves freely in the column again
@@ -190,6 +203,8 @@ look the squid line after `S4MT05 pushed` sits at y -54 to -53 (the column top);
 reject (\[cdevtest\] .*(done=0|error=)|Unknown (item|block|block type|entity)|Incorrect argument for command|Unknown or incomplete command|That position is not loaded)
 
 ## SQ-RP-09 | Removed items lose their tags: the Crafts & Additions zinc sheet has no item tags and is not in forge:plates/zinc
+@family server/data/tech
+@feature recipe_progression
 @group A
 @commands `cdevtest tagsof createaddition:zinc_sheet`; `cdevtest tag item forge:plates/zinc`
 @pass `item_tags=-`; the plates tag lists other zinc plates but not `createaddition:zinc_sheet`
@@ -207,6 +222,8 @@ reject (\[cdevtest\] .*(done=0|error=)|Unknown or incomplete command)
 
 @@section 2
 @@title S4 trader natural spawns, both intervals 1200 ticks (r1205)
+@@family server/entities/loot
+@@feature wandering_trader
 @@date 2026-12-04
 @@reviewed 2026-12-04
 @@jars creativeloot creativebrewing creativedevtools

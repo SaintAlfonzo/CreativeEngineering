@@ -5,6 +5,8 @@
 
 @@section 1
 @@title S4 leaf decay, feeding trough, monster box, Quark nerfs (r1205)
+@@family server/blocks/mobs
+@@feature mob_block_tweaks
 @@date 2026-12-04
 @@reviewed 2026-12-04
 @@jars creativeworldgen creativedelight creativecompat creativedevtools
@@ -92,6 +94,7 @@ look leaf piles about a third of C1 (mob_block_tweaks.md MT-24 "roughly a third"
 reject (\[cdevtest\] .*(done=0|error=)|Unknown (item|block|block type|entity)|Incorrect argument for command|Unknown or incomplete command|That position is not loaded)
 
 ## SQ-MT-10 | Quark feeding trough: two cows eat from it and breed with no player near, also with the miss cooldown off
+@family server/entities/mobs
 @group A
 @commands two pens (fence ring, 7 x 7) each with two adult cows and a trough of wheat, no player or bot within 64 blocks; pen 2 after `[perf] troughMissCooldownTicks = 0`; 2400 ticks warped per pen
 @pass each pen holds 3 or more cows afterwards (a calf), the trough's wheat went down
@@ -135,6 +138,7 @@ look both trough inv reads show fewer than 64 wheat
 reject (\[cdevtest\] .*(done=0|error=)|Unknown (item|block|block type|entity)|Incorrect argument for command|Unknown or incomplete command|That position is not loaded)
 
 ## SQ-MT-11 | Monster box: mined standing it stays, mined sneaking it breaks with no drop; TNT beside it leaves it
+@family server/player/mobs
 @group A
 @commands a bot breaks a monster box standing, then sneaking; a second box gets a TNT exploding next to it
 @pass standing: the box is still there; sneaking: air and no item; the TNT box still there
@@ -172,6 +176,7 @@ look MT-48's 9.4 s mining time and MT-49's aqua chat warning need a real player 
 reject (\[cdevtest\] .*(done=0|error=)|Unknown (item|block|block type|entity)|Incorrect argument for command|Unknown or incomplete command|That position is not loaded)
 
 ## SQ-MT-12 | Quark nerfs: an enderman beside a grass field picks up nothing
+@family server/entities/mobs
 @group A
 @commands an enderman in a walled 15 x 15 grass and flower field, 6000 ticks warped
 @pass no `carriedBlockState` on the enderman; the field's grass count unchanged
@@ -198,6 +203,7 @@ expect Found no elements matching carriedBlockState|has the following entity dat
 reject (\[cdevtest\] .*(done=0|error=)|Unknown (item|block|block type|entity)|Incorrect argument for command|Unknown or incomplete command|That position is not loaded)
 
 ## SQ-MT-13 | Leaf decay with maxDistance 6 (boot 2): the 16-leaf line keeps 6; with leafPiles off a fell leaves no piles
+@family server/jarsets/mobs
 @group A
 @boot 2
 @commands boot 2 runs with `[leaf_decay] maxDistance = 6` and `leafPiles = false`; the SQ-MT-17 line and the SQ-MT-09 fell again at new spots
@@ -232,6 +238,7 @@ expect verb=count block=immersive_weathering:oak_leaf_pile n=0\b
 reject (\[cdevtest\] .*(done=0|error=)|Unknown (item|block|block type|entity)|Incorrect argument for command|Unknown or incomplete command|That position is not loaded)
 
 ## SQ-MT-14 | Leaf decay off (boot 3): a felled canopy thins slowly, vanilla style
+@family server/jarsets/mobs
 @group A
 @boot 3
 @commands boot 3 runs with `[leaf_decay] enabled = false`; the SQ-MT-09 fell again; 400 ticks warped, then random ticks

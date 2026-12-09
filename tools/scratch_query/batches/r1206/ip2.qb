@@ -5,6 +5,8 @@
 
 @@section 1
 @@title r1206 item physics 2 (steps A to D)
+@@family server/entities/gameplay
+@@feature item_physics
 @@phase server
 @@date 2026-12-06
 @@reviewed 2026-12-06
@@ -179,6 +181,7 @@ look IP-30: both paths among the six first reads (dirty_glass_pane:32 and shards
 reject (\[cdevtest\] .*(done=0|error=)|Unknown (item|block|entity)|Incorrect argument for command|Unknown or incomplete command|That position is not loaded|No player was found)
 
 ## SQ-IP-31 | End products: ash and dirty shards survive 30 s of fire; lava destroys them
+@family server/end/entities
 @group A
 @commands summoned items into fire or lava, `cdevtest items` reads
 @pass 8 ash and 8 dirty shards still in the fire after 30 s; both gone in lava within 4 s
@@ -337,6 +340,7 @@ look IP-34: a hiss each (sound, owner)
 reject (\[cdevtest\] .*(done=0|error=)|Unknown (item|block|entity)|Incorrect argument for command|Unknown or incomplete command|That position is not loaded|No player was found)
 
 ## SQ-IP-35 | Potion burst: a splash potion of Swiftness in fire gives the bot beside it Speed; a lingering one leaves a cloud
+@family server/player/gameplay
 @group A
 @commands summoned items into fire or lava, `cdevtest items` reads
 @pass bot has minecraft:speed at 5 s; an area_effect_cloud at the second fire
@@ -791,6 +795,7 @@ look IP-44: soul sand and mud collision 14/16 (-59.125), honey 15/16 (-59.0625);
 reject (\[cdevtest\] .*(done=0|error=)|Unknown (item|block|entity)|Incorrect argument for command|Unknown or incomplete command|That position is not loaded|No player was found)
 
 ## SQ-IP-45 | Furnace glass recipes: furnace glass -> dirty glass -> dirty shard; blast furnace glass and stained glass -> shards -> dirty shard; Quark and Clayworks clean glass gone
+@family server/data/gameplay
 @group A
 @commands `cdevtest recipes` by recipe id text
 @pass the six recipes exist with 1 output each; no clean_glass recipe from Quark or Clayworks
@@ -815,6 +820,7 @@ look IP-45: JEI uses of dirty glass show no recipe back to glass (client, owner)
 reject (\[cdevtest\] .*(done=0|error=)|Unknown (item|block|entity)|Incorrect argument for command|Unknown or incomplete command|That position is not loaded|No player was found)
 
 ## SQ-IP-46 | D&D gilded rose tools and excavation drill: no recipe makes them
+@family server/data/gameplay
 @group A
 @commands `cdevtest makes` for the 6 ids
 @pass n=0 for each
@@ -832,6 +838,7 @@ look IP-46: JEI and creative search show none of them (client, owner)
 reject (\[cdevtest\] .*(done=0|error=)|Unknown (item|block|entity)|Incorrect argument for command|Unknown or incomplete command|That position is not loaded|No player was found)
 
 ## SQ-IP-49 | Lava speed: a bot with Fire Resistance walks through lava much slower than through water; with Lava Swimmer about as fast as water, unhurt
+@family server/player/gameplay
 @group A
 @commands summoned items into fire or lava, `cdevtest items` reads
 @pass fire-resistance lava speed under 0.6 x water; Lava Swimmer lava speed over 0.7 x water (shell); both bots at full health
@@ -888,6 +895,8 @@ reject (\[cdevtest\] .*(done=0|error=)|Unknown (item|block|entity)|Incorrect arg
 
 @@section 2
 @@title r1206 item physics 2: magma cubes on lava (needs Normal difficulty)
+@@family server/entities/gameplay
+@@feature item_physics
 @@phase server
 @@date 2026-12-06
 @@reviewed 2026-12-06

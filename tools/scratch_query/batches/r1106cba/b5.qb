@@ -1,5 +1,7 @@
 # r1106cba Boot 5: new OUT, KubeJS Delight, Serene Seasons, MoreJS dropped (SQ-CBA-14). FML error screen; run after the stop.
 ## SQ-CBA-14 | missing hard dependencies reported by FML
+@family server/load/pack
+@feature creative_brewing
 bootexpect Missing or unsupported mandatory dependencies
 bootexpect kubejsdelight
 bootexpect sereneseasons

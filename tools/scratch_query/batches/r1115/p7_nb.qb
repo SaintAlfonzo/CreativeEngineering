@@ -4,6 +4,7 @@
 pace 1
 
 ## P7-setup | gamerules, forceload, probe check (not a test row)
+@family server/setup
 bootexpect Done \(
 > gamerule doMobSpawning false
 > gamerule doDaylightCycle false
@@ -17,6 +18,8 @@ waitlog \[c3\] done 20
 waitlog \[zhh2\] done 20
 
 ## SQ-DEP-02 | no Brewing: Done, no ERR line naming brewinandchewin or vinery, placed_vegetable_omelet absent, corn maze gives items
+@family server/jarsets/farming
+@feature creative_split
 bootreject CoasterBlockEntityRenderer|CoasterRendererOffset.*(rror|ail)
 # Create Central Kitchen's own optional KegBlockEntityMixin logs a mixin 'Error loading class: umpaz/brewinandchewin/...'
 # WARN without Brewin' (third party, r1114 and r1115): not ours, excluded
@@ -39,6 +42,8 @@ shell grep -iE "error" logs/kubejs/server.log | grep -iE "brewin|vinery" | head 
 look the setblock fails (no such block); grape bush lines recorded for TODO creativesplit/deps #27 (not a FAIL)
 
 ## SQ-HOP-01 | no Brewing: no hops item, salad, bag, wild hops or hops vine registered; no hearthandharvest:hops error
+@family server/blocks/farming
+@feature hearth_and_harvest
 > zq items hearthandharvest:hops
 waitlog \[zq\] done 20
 reject \[zq\] items id hearthandharvest:hops

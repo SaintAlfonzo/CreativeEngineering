@@ -3,6 +3,8 @@
 # Rows take their own area: x 6000 + 64 n, z 6400.
 @@section 1
 @@title SQ-AL / SQ-AE / SQ-BM / SQ-CAL server halves of client-listed tests, 2026-12-04 ([alcohol.md](../../../../feature_writeup/alcohol.md), [armor_effects.md](../../../../feature_writeup/armor_effects.md), [baby_mobs.md](../../../../feature_writeup/baby_mobs.md), [creative_calendar.md](../../../../feature_writeup/creative_calendar.md))
+@@family server/player/food
+@@feature alcohol armor_effects baby_mobs creative_calendar
 @@date 2026-12-04
 @@reviewed 2026-12-04
 @@jars creativebrewing creativecommon creativeequipment creativeworldgen creativecalendar creativedevtools
@@ -253,6 +255,7 @@ look BM-09: each kind has one baby (negative Age) beside the adult; `pbot inv ge
 > forceload remove 6256 6400 6287 6431
 
 ## SQ-CAL-11 | calendar file sections; a toml save pushes the [time] values again
+@family server/load/food
 @group A
 @commands `grep` section headers of creativecalendar-common.toml and creativeengineering-common.toml / creativecommon-common.toml; write `[time.day] dayMinutes` while running (Forge file watch, the reload Create's Configs screen also fires); then set it back
 @pass CAL-03: the calendar file has [seasons], [crop_seasons], [time], [time.day], [time.seasons], [time.wine]; neither CE's nor Common's file has [time], [seasons] or [crop_seasons]; after the edit latest.log gets new `[time]` lines (Better Days speeds). The old-file carry half is SQ-CAL-09

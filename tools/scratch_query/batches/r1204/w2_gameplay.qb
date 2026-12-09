@@ -3,6 +3,7 @@
 
 @@section 1
 @@title W2 gear and gameplay (r1204)
+@@family server/player/gear
 @@date 2026-12-03
 @@jars creativecommon creativeequipment creativecompat creativebrewing creativedelight creativemagic
 @@prep difficulty=normal spawn-monsters=true spawn-animals=true spawn-npcs=true
@@ -393,6 +394,7 @@ expect name=ard effects=(?!\S*minecraft:speed)
 reject (\[cdevtest\] .*(done=0|error=)|Unknown (item|block|block type|entity)|Incorrect argument for command|Unknown or incomplete command|That position is not loaded|No player was found)
 
 ## SQ-W2E-06F | Felsic armor set effects (a full set crashes the server until the pack fixes Felsic Gear's advancement)
+@family server/player/food
 @group A
 @commands a bot carries a full felsic set
 @pass the felsic effects of armor_effects.md: long reach, jump boost, magic resistance
@@ -427,6 +429,7 @@ expect name=arf effects=\S*better_beacons:long_reach
 reject NullPointerException.*PlayerAdvancements|Exception in server tick loop|Encountered an unexpected exception
 reject (\[cdevtest\] .*(done=0|error=)|Unknown (item|block|entity)|Incorrect argument for command|Unknown or incomplete command|No player was found)
 ## SQ-W2E-07 | Dragon horse armor: Regeneration, Health Boost and Resistance II on the horse, gone after 7 s
+@family server/entities/gear
 @group A
 @commands a tamed horse with the armor, then without it
 @pass three effects with amplifier 1; none 9 s after the armor is removed
@@ -585,6 +588,7 @@ expect \] W2GR carried_unchanged
 reject (\[cdevtest\] .*(done=0|error=)|Unknown (item|block|block type|entity)|Incorrect argument for command|Unknown or incomplete command|That position is not loaded|No player was found)
 
 ## SQ-W2E-10 | Items in lava and fire: fireproof gear survives, a gold block burns, planks turn to ash
+@family server/entities/gear
 @group A
 @commands item entities dropped into one-deep lava and into fire
 @pass the survivors and products of the writeups
@@ -821,6 +825,7 @@ reject \] W2NPB wall_fire_left
 reject (\[cdevtest\] .*(done=0|error=)|Unknown (item|block|block type|entity)|Incorrect argument for command|Unknown or incomplete command|That position is not loaded|No player was found)
 
 ## SQ-W2G-03 | Crop soils: tobacco, cabbage, nether wart, sugar cane and corn plant and are refused as documented
+@family server/player/farming
 @group A
 @commands each seed used on each soil
 @pass planted on the listed soils only
@@ -933,6 +938,7 @@ reject \] W2C CR-32_R\s*$
 reject (\[cdevtest\] .*(done=0|error=)|Unknown (item|block|block type|entity)|Incorrect argument for command|Unknown or incomplete command|That position is not loaded|No player was found)
 
 ## SQ-W2G-04 | Hoe area break: 1, 4, 9, 16 and 25 wheat for wooden, copper, iron, netherite and dragon hoes
+@family server/player/farming
 @group A
 @commands a bot breaks the middle plant of five 9 x 9 wheat fields
 @pass the plants gone match the size of each hoe
@@ -980,6 +986,7 @@ expect verb=count block=minecraft:wheat n=56\b
 reject (\[cdevtest\] .*(done=0|error=)|Unknown (item|block|block type|entity)|Incorrect argument for command|Unknown or incomplete command|That position is not loaded|No player was found)
 
 ## SQ-W2G-05 | Mooblooms: a fed flower picks its variant; wheat, mooshrooms and Buzzier Bees mooblooms convert nothing
+@family server/player/farming
 @group A
 @commands nine cows fed one flower each with `feedChance` 1, then wheat and a mooshroom
 @pass each cow becomes the variant that holds the flower, one flower used
@@ -1102,6 +1109,7 @@ reject \] W2M bb_left
 reject (\[cdevtest\] .*(done=0|error=)|Unknown (item|block|block type|entity)|Incorrect argument for command|Unknown or incomplete command|That position is not loaded|No player was found)
 
 ## SQ-W2G-06 | Keg heat: lit campfires and a lit furnace warm it, an unlit furnace and an empty Blaze Burner do not
+@family server/blocks/food
 @group A
 @commands Jerky (needs a warm Keg) in four Kegs
 @pass FermentTime above 0 only beside the lit blocks
@@ -1137,6 +1145,7 @@ expect 5027, -60, 6032 has the following block data: 0$
 reject (\[cdevtest\] .*(done=0|error=)|Unknown (item|block|block type|entity)|Incorrect argument for command|Unknown or incomplete command|That position is not loaded|No player was found)
 
 ## SQ-W2G-07 | Alcohol: beer stacks Tipsy, Tipsy X brings no nausea or poison, stout gives Resistance II, zombies stay sober
+@family server/player/mobs
 @group A
 @commands bots drink two beers and one Steel Toe Stout; Tipsy X and Intoxication by command
 @pass Tipsy II; Resistance II for 90 s; no nausea; no Intoxication on the zombie
@@ -1198,6 +1207,7 @@ reject \] W2A zombie_drunk
 reject (\[cdevtest\] .*(done=0|error=)|Unknown (item|block|block type|entity)|Incorrect argument for command|Unknown or incomplete command|That position is not loaded|No player was found)
 
 ## SQ-W2G-08 | Wandering Trader: removed stock never shows, delivery agreements and golden foods do
+@family server/blocks/food
 @group A
 @commands `/ztrades wandering 0 80` (80 fresh traders)
 @pass no removed mod items; agreements at 6 and 12 emeralds; golden food at 6, its can at 12
@@ -1225,6 +1235,7 @@ expect \[ztrades\] wandering.*12 minecraft:emerald -> 1 \S*canned_\S*gold\S*
 reject (\[cdevtest\] .*(done=0|error=)|Unknown (item|block|block type|entity)|Incorrect argument for command|Unknown or incomplete command|That position is not loaded|No player was found)
 
 ## SQ-W2G-09 | Soap: stained glass turns clear, a toolbox brown and a valve handle copper, Botania flowers stay
+@family server/player/farming
 @group A
 @commands a bot uses soap on placed blocks
 @pass the uncolored block of each family; the flower is unchanged
@@ -1288,6 +1299,7 @@ expect \] W2D flower_kept
 reject (\[cdevtest\] .*(done=0|error=)|Unknown (item|block|block type|entity)|Incorrect argument for command|Unknown or incomplete command|That position is not loaded|No player was found)
 
 ## SQ-W2G-10 | TNT shrapnel hits mobs 8 blocks out and breaks no blocks; a creeper throws none
+@family server/entities/mobs
 @group A
 @commands one TNT and one creeper among NoAI cows, glass and leaves 10 blocks out
 @pass at least one cow hurt by the TNT, glass and leaves whole, no cow hurt by the creeper
@@ -1333,6 +1345,7 @@ reject \] W2T creeper_hit
 reject (\[cdevtest\] .*(done=0|error=)|Unknown (item|block|block type|entity)|Incorrect argument for command|Unknown or incomplete command|That position is not loaded|No player was found)
 
 ## SQ-W2G-11 | Monster box: it spawns its wave and stays
+@family server/player/mobs
 @group A
 @commands a survival bot walks up to a monster box
 @pass mobs around it, the box block still there 15 s later
@@ -1410,6 +1423,7 @@ expect salt:salt_block\*1
 reject (\[cdevtest\] .*(done=0|error=)|Unknown (item|block|block type|entity)|Incorrect argument for command|Unknown or incomplete command|That position is not loaded|No player was found)
 
 ## SQ-W2G-13 | Grapevines: two-high stem, lattice bone meal, taiga bush on dirt beside grass
+@family server/player/farming
 @group A
 @commands a bot places a stem, plants and bone-meals a lattice, plants taiga seeds
 @pass 2 stem blocks; the lattice grows a stage; the taiga bush plants
@@ -1483,6 +1497,7 @@ look the bot's x and z are 20 to 25 blocks nearer to 0, 0 than 1000, 1000 and it
 reject (\[cdevtest\] .*(done=0|error=)|Unknown (item|block|block type|entity)|Incorrect argument for command|Unknown or incomplete command|That position is not loaded|No player was found)
 
 ## SQ-W2G-15 | Snow pathing: a cow sunk in 6 snow layers walks out through the snow to its target
+@family server/player/mobs
 @group A
 @commands a cow in a 5 x 5 field of 6 layers, lured by a bot with wheat 6 blocks away
 @pass the cow leaves the field within 20 s; the over-the-top path outside and the off switch are not checked

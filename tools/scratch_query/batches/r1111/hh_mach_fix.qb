@@ -2,6 +2,8 @@
 pace 1
 
 ## SQ-HH-209 | jug full of water refuses lava (rerun, lava on a fresh block)
+@family server/player/farming
+@feature hearth_and_harvest
 > forceload add 0 256 319 319
 > pbot spawn hb1 8 -60 290 minecraft:overworld survival
 sleep 3
@@ -19,6 +21,8 @@ sleep 3
 look second useitem FAIL; Amount 1000; lava Test passed
 
 ## SQ-HH-210 | jug caps at 8000 (rerun, 8 fills written out)
+@family server/player/farming
+@feature hearth_and_harvest
 > clear hb1
 > tp hb1 40.5 -59 300.5 0 90
 > pbot hold hb1 hearthandharvest:jug
@@ -46,6 +50,8 @@ look second useitem FAIL; Amount 1000; lava Test passed
 look : 8000 after the 8th; 9th useitem FAIL; still 8000; water Test passed
 
 ## SQ-HH-212 | sneak-use picks up a placed 1000 mB jug (rerun, setup written out)
+@family server/player/farming
+@feature hearth_and_harvest
 > clear hb1
 > setblock 64 -60 296 minecraft:water
 > tp hb1 64.5 -59 296.5 0 90
@@ -64,6 +70,8 @@ look : 8000 after the 8th; 9th useitem FAIL; still 8000; water Test passed
 look use SUCCESS or CONSUME; Inventory has hearthandharvest:jug with HHJugFluid Amount 1000; block gone
 
 ## SQ-HH-223 | trough takes any food of an animal (rerun with neapolitan:banana)
+@family server/player/food
+@feature hearth_and_harvest
 > clear hb1
 > setblock 80 -60 296 hearthandharvest:trough
 > pbot hold hb1 minecraft:wheat
@@ -84,6 +92,8 @@ look use SUCCESS or CONSUME; Inventory has hearthandharvest:jug with HHJugFluid 
 look each trough holds its own item at 1b
 
 ## SQ-HH-233 | trough extract, sneak extract, drops (rerun, hand emptied before the sneak use)
+@family server/player/farming
+@feature hearth_and_harvest
 > clear hb1
 > setblock 112 -60 296 hearthandharvest:trough
 > pbot hold hb1 minecraft:wheat 8
@@ -103,6 +113,8 @@ look each trough holds its own item at 1b
 look after single extract 7b; after sneak extract no id in Items; drop 8b
 
 ## SQ-HH-237 | sprinkler wets y+1, leaves y+2 and y-2 (rerun, y-2 farmland not under the floor layer)
+@family server/blocks/farming
+@feature hearth_and_harvest
 > setblock 208 -60 296 hearthandharvest:sprinkler
 > zhh2 fill 208 -60 296 minecraft:water 2000
 > setblock 210 -59 296 minecraft:farmland[moisture=0]
@@ -116,6 +128,8 @@ sleep 12
 look three Test passed
 
 ## SQ-HH-246 | 25 sprinklers keep TPS (rerun, grid written out)
+@family server/blocks/farming
+@feature hearth_and_harvest
 > fill 174 -61 262 190 -61 278 minecraft:farmland[moisture=0]
 > setblock 176 -60 264 hearthandharvest:sprinkler
 > zhh2 fill 176 -60 264 minecraft:water 5000
@@ -172,6 +186,8 @@ sleep 60
 look Mean TPS 19.5 to 20.0
 
 ## SQ-HH-252 | sneak pick-up keeps contents (rerun, egg put in slot 4 first)
+@family server/player/farming
+@feature hearth_and_harvest
 > clear hb1
 > setblock 48 -60 296 hearthandharvest:crate[type=bottom,facing=north]
 > pbot hold hb1 minecraft:egg
@@ -185,6 +201,8 @@ look Mean TPS 19.5 to 20.0
 look Test passed; Inventory has a crate with BlockEntityTag holding the egg
 
 ## SQ-HH-313 | clover patches place both colours (rerun, 3 placements)
+@family server/blocks/farming
+@feature hearth_and_harvest
 > place feature creativeworldgen:wild_flowers/clover_patches_rare/r48 4160 -60 120
 > place feature creativeworldgen:wild_flowers/clover_patches_rare/r48 4184 -60 120
 > place feature creativeworldgen:wild_flowers/clover_patches_rare/r48 4160 -60 144

@@ -4,6 +4,8 @@
 
 @@section 1
 @@title Loading screen tips, 2026-11-06 ([loading_tips.md](../loading_tips.md) LTP-01 to LTP-06)
+@@family client/screens/interface
+@@feature loading_tips
 @@date 2026-11-06
 @@jars creativecommon
 @@sources feature_writeup/loading_tips.md
@@ -134,6 +136,8 @@ reject Loading tips: skipped
 
 @@section 3
 @@title CQ-LTP version filter in Creative Common's jar, 2026-11-24 ([loading_tips.md](../loading_tips.md) 2, 3; [publish_readiness.md](../publish_readiness.md) PR-CC-13; TODO `creative-common-publish #15`)
+@@family client/screens/interface
+@@feature loading_tips publish_readiness
 @@date 2026-11-24
 @@jars creativecommon
 @@sources feature_writeup/loading_tips.md development/creativeCommon/src/main/resources/resourcepacks/loading_tips/assets/loading_tips/loading_tips/version_filter.json kubejs/assets/creativetips/loading_tips/tips.json

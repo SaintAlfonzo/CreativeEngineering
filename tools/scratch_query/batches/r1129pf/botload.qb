@@ -1,5 +1,7 @@
 @@section 1
 @@title r1129pf dedicated server shallow and deep capture under bot load (normal world, group B)
+@@family server/perf
+@@feature perf
 @@date 2026-11-29
 @@table
 ## PF-SRV-LOAD | Four bots walking out from spawn: normal-level dump, then a deep window and its dump

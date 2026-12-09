@@ -12,6 +12,7 @@
 pace 1
 
 ## P4-setup | gamerules, forceloads, bots (not a test row)
+@family server/setup
 bootexpect Done \(
 > gamerule doMobSpawning false
 > gamerule doDaylightCycle false
@@ -35,6 +36,8 @@ reject \[zc4\] cmd \w+ missing
 look `[zhh5] hand id=minecraft:air`; no probe load error in the boot log
 
 ## SQ-SPD-01 | pouch x30 wheat facing air (east) over a 5x5 farmland layer: 24 or 25 wheat, itemCount 5 or 6
+@family server/blocks/farming
+@feature crops
 > fill 705 -60 495 715 -58 505 minecraft:air
 > fill 709 -61 498 713 -61 502 minecraft:farmland
 > setblock 710 -60 500 minecraft:dispenser[facing=east]
@@ -47,6 +50,8 @@ reject Exception
 look row text: 25 wheat and itemCount 5. The dispenser itself stands in the 5x5 (centre 711, x 709..713), so the code can plant 24 at most here: 24 + itemCount 6 = code matches plan_bugfix_1114 1 (row text fault); pouch in slot 0
 
 ## SQ-SPD-02 | front block is farmland: wheat on top of the 5x5 at -60 (dispenser takes one cell)
+@family server/blocks/farming
+@feature crops
 > fill 705 -60 505 715 -58 515 minecraft:air
 > fill 709 -60 508 713 -60 512 minecraft:farmland
 > setblock 710 -60 510 minecraft:dispenser[facing=east]
@@ -60,6 +65,8 @@ reject Exception
 look wheat at -59 (24: the dispenser cell is not soil), none at -60; itemCount 6
 
 ## SQ-SPD-03 | pouch x4: 4 wheat; the emptied pouch loses storedItem/itemCount and stays in slot 0
+@family server/blocks/farming
+@feature crops
 > fill 705 -60 515 715 -58 525 minecraft:air
 > fill 709 -61 518 713 -61 522 minecraft:farmland
 > setblock 710 -60 520 minecraft:dispenser[facing=east]
@@ -73,6 +80,8 @@ reject Exception
 look Items holds quark:seed_pouch in Slot 0 with no storedItem / itemCount
 
 ## SQ-SPD-04 | over stone: nothing planted, itemCount 30, pouch kept
+@family server/blocks/farming
+@feature crops
 > fill 705 -60 525 715 -58 535 minecraft:air
 > fill 709 -61 528 713 -61 532 minecraft:stone
 > setblock 710 -60 530 minecraft:dispenser[facing=east]
@@ -87,6 +96,8 @@ reject Exception
 look pouch in slot 0 (fail click level event not readable on a server)
 
 ## SQ-SPD-05 | empty pouch: nothing, pouch kept
+@family server/blocks/farming
+@feature crops
 > fill 705 -60 535 715 -58 545 minecraft:air
 > fill 709 -61 538 713 -61 542 minecraft:farmland
 > setblock 710 -60 540 minecraft:dispenser[facing=east]
@@ -100,6 +111,8 @@ expect has the following block data: \[\{Slot: 0b, id: "quark:seed_pouch"
 reject Exception
 
 ## SQ-SPD-06 | bundle seeds x3 then dirt: 1 wheat on the centre, Items[0].Count 2, dirt kept, bundle in slot 0
+@family server/blocks/farming
+@feature crops
 > fill 705 -60 545 715 -58 555 minecraft:air
 > fill 709 -61 548 713 -61 552 minecraft:farmland
 > setblock 710 -60 550 minecraft:dispenser[facing=east]
@@ -115,6 +128,8 @@ expect has the following block data: \[\{Slot: 0b, id: "minecraft:bundle", Count
 reject Exception
 
 ## SQ-SPD-07 | bundle dirt first: nothing planted, NBT unchanged
+@family server/blocks/farming
+@feature crops
 > fill 705 -60 555 715 -58 565 minecraft:air
 > fill 709 -61 558 713 -61 562 minecraft:farmland
 > setblock 710 -60 560 minecraft:dispenser[facing=east]
@@ -128,6 +143,8 @@ expect has the following block data: \[\{Slot: 0b, id: "minecraft:bundle", Count
 reject Exception
 
 ## SQ-SPD-08 | Nether roof: pouch of nether wart x10 over 5x5 soul sand: 10 wart, pouch emptied and kept
+@family server/nether/blocks
+@feature crops
 > zq itemtag quark:seed_pouch_holdable
 > execute in minecraft:the_nether run fill 705 128 495 715 131 505 minecraft:air
 > execute in minecraft:the_nether run fill 709 128 498 713 128 502 minecraft:soul_sand
@@ -142,6 +159,8 @@ reject Exception
 look pouch in slot 0 with no storedItem / itemCount; nether_wart in quark:seed_pouch_holdable
 
 ## SQ-HH-1574 | rerun: pouch x20 facing down: 20 wheat in the 5x5 under it, emptied pouch kept, no crash
+@family server/blocks/farming
+@feature hearth_and_harvest
 > fill 530 -61 549 534 -61 553 minecraft:farmland
 > fill 530 -60 549 534 -57 553 minecraft:air
 > setblock 532 -58 551 minecraft:dispenser[facing=down]
@@ -155,6 +174,8 @@ reject Exception
 look pouch in slot 0, itemCount 0 or no count tag (SPD-03 rule)
 
 ## SQ-HH-1575 | rerun: pouch holding cobblestone, then an empty one: no plants, itemCount unchanged, pouch kept
+@family server/blocks/farming
+@feature hearth_and_harvest
 > fill 538 -61 549 542 -61 553 minecraft:farmland
 > fill 538 -60 549 542 -57 553 minecraft:air
 > setblock 540 -58 551 minecraft:dispenser[facing=down]
@@ -176,6 +197,8 @@ expect has the following block data: .*cobblestone.*itemCount: 20
 reject Exception
 
 ## SQ-HH-309 | rerun: all 8 mums in each listed tag and in minecraft:small_flowers (item and block)
+@family server/blocks/farming
+@feature hearth_and_harvest
 > zq blocktag minecraft:small_flowers
 > zq itemtag minecraft:small_flowers
 > zq blocktag flowerpatch:bonemeal_able_flowers
@@ -194,12 +217,16 @@ expect itemtag another_furniture:planter_box_placeables \(\d+\): (?=.* hearthand
 expect itemtag creativecompat:flower_box_plants \(\d+\): (?=.* hearthandharvest:white_mum\b)(?=.* hearthandharvest:red_mum\b)(?=.* hearthandharvest:orange_mum\b)(?=.* hearthandharvest:yellow_mum\b)(?=.* hearthandharvest:light_blue_mum\b)(?=.* hearthandharvest:blue_mum\b)(?=.* hearthandharvest:purple_mum\b)(?=.* hearthandharvest:pink_mum\b)
 
 ## SQ-HH-1593 | rerun: only creativedelight:shapeless/sugar_from_syrup (4 sugar); no rusticdelight:sugar_from_syrup
+@family server/blocks/food
+@feature hearth_and_harvest
 > zq rdetail sugar_from_syrup
 expect creativedelight:shapeless/sugar_from_syrup
 reject rusticdelight:sugar_from_syrup
 look the recipe gives 4 sugar
 
 ## SQ-HH-1505 | rerun: shod horse takes no cactus or berry damage; unshod control does; ForgeData shod key read
+@family server/player/farming
+@feature hearth_and_harvest
 > summon minecraft:horse 480 -60 476 {Tame:1b,NoAI:1b,Tags:["r4h1"]}
 > summon minecraft:horse 484 -60 476 {Tame:1b,NoAI:1b,Tags:["r4h2"]}
 > pbot hold G hearthandharvest:horseshoe 1
@@ -217,6 +244,8 @@ expect has the following entity data: \{.*hearthandharvest:horseshoe
 look r4h1 shod=true, accepted=false both times, health unchanged; r4h2 accepted=true, health down 1; ForgeData holds hearthandharvest:horseshoe
 
 ## SQ-HH-1507 | rerun: sneak take-off with empty hand, then shears, then a horseshoe on a reshod horse: shoe to the bot each time, ForgeData loses the key
+@family server/player/mobs
+@feature hearth_and_harvest
 > summon minecraft:horse 488 -60 476 {Tame:1b,NoAI:1b,Tags:["r4h3"]}
 > clear G
 > pbot hold G hearthandharvest:horseshoe 1
@@ -255,6 +284,8 @@ reject error TypeError
 look per step: shod=true after each shoeing; after each sneak use (empty hand, shears, horseshoe) shod=false, offer +1 (1, 1, 2), ForgeData without hearthandharvest:horseshoe; screen not checkable on a server
 
 ## SQ-HH-1534 | rerun alone: sneak-use with a Tilling III hoe tills 25, damage 25 (sneak state printed)
+@family server/player/farming
+@feature hearth_and_harvest
 > gamerule randomTickSpeed 0
 > fill 560 -61 536 568 -61 544 minecraft:grass_block
 > fill 560 -60 536 568 -60 544 minecraft:air
@@ -271,6 +302,8 @@ sleep 1
 look farmland count 25; damage=25. Note: the Tilling enchantment was dropped for HoeHarvestArea (hearth_and_harvest.md D21); an "Unknown enchantment" or count 1 means the row predates that
 
 ## SQ-SLK-02 | rest heights on the licked and waxed stages
+@family server/entities/food
+@feature salt
 > fill 798 -60 498 816 -55 502 minecraft:air
 > setblock 800 -60 500 hearthandharvest:lightly_licked_salt_block
 > setblock 802 -60 500 hearthandharvest:well_licked_salt_block
@@ -302,6 +335,8 @@ count has the following entity data: -59\.0d == 1
 look order: lightly -59.25, well -59.5, heavily -59.75, waxed the same, waxed_salt_block -59.0
 
 ## SQ-SLK-03 | salt layers refill licked stages
+@family server/blocks/food
+@feature salt
 > fill 798 -60 508 816 -55 512 minecraft:air
 > setblock 800 -60 510 hearthandharvest:heavily_licked_salt_block
 > setblock 802 -60 510 hearthandharvest:heavily_licked_salt_block
@@ -328,6 +363,8 @@ sleep 1
 look 800: well_licked, air above; 802: salt:salt_block, air; 804: salt:salt_block with layers=3 on top; 806: layer stays; 808: waxed_well_licked, air; items total=0
 
 ## SQ-SLK-04 | salt dust and salt layer item restore one stage per click; dispenser restores one stage and keeps the rest
+@family server/player/food
+@feature salt
 > fill 798 -60 518 816 -55 524 minecraft:air
 > setblock 800 -60 520 hearthandharvest:well_licked_salt_block
 > pbot spawn slk 800.5 -60 522.5 minecraft:overworld survival
@@ -358,6 +395,8 @@ sleep 2
 look click 1 (dust): well -> lightly, dust 4 -> 3; click 2 (layer item): lightly -> salt:salt_block; dispenser: heavily -> well, Items dust Count 3b, no item entity
 
 ## SQ-HH-434 | rerun: handFeeding off: 5 wild crows, corn x16 kept, no crow InLove > 0
+@family server/player/mobs
+@feature hearth_and_harvest
 > forceload add 13980 0 13996 16
 sleep 3
 > pbot spawn b434 13988 -60 15 minecraft:overworld survival
@@ -378,6 +417,8 @@ count has the following entity data: 0$ == 5
 reject has the following entity data: [1-9]
 
 ## SQ-HH-440 | rerun: two tame crows fed corn go in love and breed (a baby within 40 s)
+@family server/player/mobs
+@feature hearth_and_harvest
 > forceload add 14327 -13 14353 13
 sleep 3
 > fill 14327 -61 -13 14353 -47 13 minecraft:glass hollow
@@ -401,6 +442,8 @@ expect \[zhh3\] tally crows=3
 look tally crows=3 = a baby (AI breeding)
 
 ## SQ-HH-440b | cornBreeding off: wheat seeds breed tame crows; a hurt tame crow fed a seed heals 2 and does not go in love
+@family server/player/farming
+@feature hearth_and_harvest
 > forceload add 14427 -13 14453 13
 sleep 3
 > fill 14427 -61 -13 14453 -47 13 minecraft:glass hollow
@@ -435,6 +478,8 @@ expect \[zhh3\] cfg crow\.cornBreeding = true
 look first InLove pair both > 0; hurt crow Health 2.0 -> 4.0 and InLove 0
 
 ## SQ-HH-482 | rerun: cow at 21 is pulled back inside 20 and licks; cow at 24 is not seen
+@family server/entities/mobs
+@feature hearth_and_harvest
 > forceload add 21290 3994 21350 4006
 sleep 3
 > kill @e[type=!player,x=21290,y=-62,z=3994,dx=60,dy=8,dz=12]
@@ -463,6 +508,8 @@ expect \[zhh3\] watch s done samples=\d+ count=[1-9]
 look the salt block is a licked stage (stage chance 1.0 in this boot) = a lick; watch s count>0 = a cow came within 3 of the salt
 
 ## SQ-SLK-01 | cow at 18 blocks reaches the salt within about 300 ticks of a lick time (lick interval 200 here)
+@family server/entities/food
+@feature salt
 > forceload add 21490 3994 21550 4006
 sleep 3
 > kill @e[type=!player,x=21490,y=-62,z=3994,dx=60,dy=8,dz=12]
@@ -485,6 +532,8 @@ expect \[zhh3\] seen w1 StayNearSaltGoal yes
 look w1 minD near 1 (reached the salt within 500 ticks = within 300 of a lick time at interval 200); salt block a licked stage
 
 ## SQ-FDI-03 | rerun: vanilla cake bitten 3 times (Supplementaries directional cakes on): every bite counts cake_slice in both books
+@family server/player/food
+@feature food_dictionary
 > forceload add 40590 39990 40620 40020
 sleep 3
 > fill 40595 -60 39995 40615 -55 40015 minecraft:air
@@ -519,6 +568,8 @@ waitlog \[zc4\] done 20
 look before: carrotHas=false; after bite 1 carrotHas=true applepieHas=true; applepieEntries +1 per bite (3 total); state supplementaries:directional_cake after bite 1 (bites 1, 2, 3); minecraft:cake applepieHas=false
 
 ## SQ-FDI-03b | double cake (a cake used on a cake): each bite counts cake_slice
+@family server/player/food
+@feature food_dictionary
 > setblock 40606 -60 40000 minecraft:cake
 > pbot spawn fd5 40606.5 -60 40002.5 minecraft:overworld survival
 sleep 3
@@ -548,6 +599,8 @@ waitlog \[zc4\] done 20
 look state supplementaries:double_cake after the cake use; each bite: applepieEntries +1, cake_slice carrotHas/applepieHas true after bite 1; minecraft:cake false
 
 ## SQ-BBQW-02s | rerun: stick on a warped basin holding one beef: stick stays in the main hand, basin unchanged
+@family server/player/food
+@feature barbeques_delight
 > fill 296 -60 356 316 -56 376 minecraft:air
 > pbot spawn c2b 303.5 -60 366.5 minecraft:overworld survival
 sleep 3
@@ -563,6 +616,8 @@ expect \[zp\] inv c2b: .*minecraft:stick
 look useat line: main hand still minecraft:stick x1; basin inv 0:1 minecraft:beef
 
 ## SQ-BBQW-02 | skewering on a warped basin still works (2 beef, stick, cabbage in the off hand)
+@family server/player/food
+@feature barbeques_delight
 > clear c2b
 > setblock 302 -60 370 barbequesdelight:warped_basin[facing=north]{Items:{Items:[{Slot:0,id:"minecraft:beef",Count:2b}]}}
 > zc2 inv 302 -60 370
@@ -577,6 +632,8 @@ expect \[zp\] inv c2b: .*barbequesdelight:raw_beef_skewer
 > clear c2b
 
 ## SQ-CBW-03 | rerun: a pumpkin pie goes on a birch board sitting on a CfB counter; no pie block placed
+@family server/player/food
+@feature kitchen
 > setblock 304 -60 360 cookingforblockheads:counter[facing=north]
 > setblock 306 -60 360 cookingforblockheads:counter[facing=north]
 > setblock 304 -59 360 farmersdelight:birch_cutting_board[facing=north]
@@ -596,6 +653,8 @@ look board inv holds minecraft:pumpkin_pie; state at 304 -58 360 air; the bot no
 > pbot remove G
 
 ## SQ-SPD-08x | follow-up: nether wart pouch over soul sand in the overworld (control) and inside the Nether below the roof
+@family server/nether/blocks
+@feature crops
 > fill 705 -60 565 715 -58 575 minecraft:air
 > fill 709 -61 568 713 -61 572 minecraft:soul_sand
 > setblock 710 -60 570 minecraft:dispenser[facing=east]

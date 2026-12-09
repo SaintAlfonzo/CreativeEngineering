@@ -4,6 +4,8 @@
 
 @@section 1
 @@title SQ-DCM / SQ-CBS / SQ-CDFO Creative Brewing publish prep, Step 1 (dicts to Common, guards, fold-in, namespace, names), 2026-11-04 ([plan_cb_publish.md](../plan_cb_publish.md) 8)
+@@family server/worldgen/features
+@@feature creative_brewing
 @@date 2026-11-04
 @@jars creativebrewing creativecommon creativedelight
 @@sources feature_writeup/old_plans_need_execute/plan_cb_publish.md
@@ -17,6 +19,8 @@
 @@text
 @@table
 ## SQ-DCM-01 | startup packs in order start with creativecommon, all Common files loaded, no ReferenceError
+@family server/load/gameplay
+@feature melting
 @group A
 @commands Boot the full pack: `grep -nE "jar-startup\] startup script packs in order\|ReferenceError\|is not defined" logs/kubejs/startup.log \| head`
 @pass packs in order start with `creativecommon`; `creativecommon: 18 of 18 files loaded`; no `ReferenceError` / `is not defined`
@@ -29,6 +33,8 @@ shell test "$(grep -cE "ReferenceError|is not defined" logs/kubejs/startup.log)"
 # row text said "18 of 18": Common has 22 files since the 2026-11-07 to 2026-11-12 builds; the check is N of N
 
 ## SQ-DCM-02 | rerun after /reload: no new KubeJS errors, recipe count vs the pack dump, [absent mods] names none of the 5 G5 mods
+@family server/jarsets/gameplay
+@feature melting
 @group A
 @commands Same boot: `/reload`; `grep -cE "error\|Error" logs/kubejs/server.log`; `/dumpall`, compare the recipe count with the last pre-migration dump; `grep "absent mods" logs/kubejs/server.log`
 @pass no new errors; recipe count equal; no `[absent mods]` line names a data namespace of a present mod (the 5 G5 namespaces and, since 2026-11-30, `slpash_milk`, Splash Milk's recipe namespace; all aliased in Common `func/has.js` `_modOf`); lines for mods really absent from the scratch set are fine
@@ -56,6 +62,8 @@ look 0 KubeJS errors after /reload; recipe count equal to the pack dump (or a li
 @superseded one-off migration of a save from before 2026-11-04; no jar set can build one any more
 
 ## CQ-DCM-01
+@family client/tooltips/gameplay
+@feature melting
 @group client
 @commands Full pack client: hover a white wool and an Immersive Petroleum asphalt block; open JEI fluid list
 @pass pack tooltips show (wool test lines, asphalt flavor text stripped); `create:potion` in the JEI fluid list; JEI order unchanged
@@ -142,6 +150,7 @@ shell grep -hiE "cookingforblockheads" logs/latest.log | grep -iE "creativedelig
 look rack item registered (a CfB compartment class; r1126q: a plain BlockItem is the registered class and counts), nest item absent or inert, no mixin or class error at boot; the gate lines printed by the last shell step (none is fine: mixin applications are not logged at INFO)
 
 ## CQ-CDFO-01
+@family client/tooltips/food
 @group client
 @commands Rack textures, raised oven and fridge-top fill, duck egg models; mod list
 @pass render as before; the two member mods no longer listed

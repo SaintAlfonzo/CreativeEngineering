@@ -6,6 +6,8 @@
 pace 2
 
 ## SQ-LBS-05a | old save half: Creative Labels 1.0.0 places notes and labels (sB_1)
+@family server/jarsets/gameplay
+@feature sticky_notes
 bootexpect Done \(
 shell ls mods | grep -i creativeLabels; ls kubejs/server_scripts | grep -E "zz_(cl|zlbs)_probe"
 shell ls mods | grep -q "creativeLabels-1.0.0.jar" && ! ls mods | grep -q "creativeLabels-1.0.1"

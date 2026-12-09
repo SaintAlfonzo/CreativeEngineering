@@ -4,6 +4,8 @@
 
 @@section 1
 @@title SQ-NSM Namespace moves for the other jars, 2026-11-10 ([namespace_move.md](../namespace_move.md) section 5, TODO `creativesplit/ids #25`)
+@@family server/jarsets/pack
+@@feature namespace_move
 @@date 2026-11-10
 @@jars creativebrewing creativecommon creativedelight creativedevtools creativeengineering creativemagic
 @@sources feature_writeup/namespace_move.md
@@ -132,6 +134,7 @@ reject \[cdevtest\] verb=\S+ done=0
 look skin results carry the skin id (creativedelight skin tag) and keep the box; model and render are CQ (client); lunchbox contents across the move are the 1.2.02 upgrade section's
 
 ## SQ-NSM-06 | recipe dump: no air, no moved id left
+@family server/worldgen/features
 @phase worldgen
 @group New world
 @commands `/cdevdumprecipes` (or `/dumpall`), then grep `kubejs/exported/recipes` for `minecraft:air` and for `creativeengineering:` ids that moved
@@ -168,6 +171,7 @@ expect \[nsmprobe\] login nsmH dim creativeworldgen:hub
 reject \[nsmprobe\] login nsm[YH] dim minecraft:overworld
 look 11 dimension-move lines; ls shows only creativeworldgen; nsmY's respawn (login line) is the bed in yellowstone; structure starts: RECORD not covered (fixture has none)
 ## SQ-NSM-08 | the 11 creativeworldgen dimensions open; structures locate under creativeworldgen
+@family server/worldgen/structures
 @phase worldgen
 @group New world
 @commands Create a world on the new jars (live `config/creativeworldgen-common.toml` already rewritten); `/execute in creativeworldgen:<dim> run tp @s ~ 200 ~` for each of the 11 dimensions; `/locate structure creativeworldgen:sky_island`, `#creativeworldgen:meta/<any>`, a `creativeworldgen:group/settlements` member; `/cwglocate census`; `/dumptags` and grep `kubejs/exported` for Worldgen or Calendar tags still under `creativeengineering:`; create a world with the Flower Test preset
@@ -302,6 +306,7 @@ reject \[cdevtest\] verb=\S+ done=0
 > setblock 20 -60 12 minecraft:air
 reject (Unknown (block|block type|entity)|Incorrect argument for command|Unknown or incomplete command|That position is not loaded)
 ## CQ-NSM-01
+@family client/world/pack
 @group Client
 @commands New world: JEI search `@creativeequipment`, `@creativemagic`, `@creativecompat`; hover each moved item; WTHIT on the box, Dark Fire, pot and a sticky note; the shield and canned golem colours
 @pass Every moved item has its name, model and texture (no purple-black, no raw lang key) and lists under its new mod; tier shields render their pattern base; canned golems show their dye color

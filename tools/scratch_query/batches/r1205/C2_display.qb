@@ -4,6 +4,8 @@
 
 @@section 1
 @@title C2 Display Delight plate interactions, server (r1205w)
+@@family server/player/food
+@@feature display_delight
 @@date 2026-12-04
 @@reviewed 2026-12-04
 @@jars creativecommon creativedelight creativedevtools
@@ -49,6 +51,8 @@ reject (Unknown (item|block|block type|entity)|Incorrect argument for command|no
 
 @@section 2
 @@title C2 Display Delight particles, names and icons, client (r1205w)
+@@family client/jei/food
+@@feature display_delight
 @@date 2026-12-04
 @@reviewed 2026-12-04
 @@jars creativecommon creativedelight creativedevtools

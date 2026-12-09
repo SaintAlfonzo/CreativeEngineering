@@ -6,6 +6,8 @@
 
 @@section 1
 @@title r1206cs snow client rows: drip sides, WTHIT lines, snow block look and sink, head in snow, warm clothing
+@@family server/blocks/gameplay
+@@feature blockrunner snow_real_magic
 @@date 2026-12-06
 @@reviewed 2026-12-06
 @@jars creativeelements creativecompat creativedevtools
@@ -221,6 +223,7 @@ look BR-103: 0.25x on the powder snow line
 do {"macro": "clean_shot_end"}
 
 ## BR-105c | Walking onto snow blocks sinks the view and feet 2 px like wool; an item lies on top
+@family server/entities/gameplay
 @group client
 @commands a grass strip, then snow blocks, then wool; survival first-person shots standing on each; an apple dropped on the snow block
 @pass LOOK: the view on the snow block sits 2 px lower than on grass, the same as on wool; READ player_pos y equal (the block stays solid); the apple lies on the snow block's top
@@ -257,6 +260,7 @@ look BR-105: the horizon in view_on_snow_block matches view_on_wool and sits low
 do {"macro": "clean_shot_end"}
 
 ## BR-106c | Warm clothing: a gold "Warm clothing" tooltip line and a JEI information page
+@family server/load/gameplay
 @group client
 @commands tooltip_text on leather boots, a Wardrobe fox hat, an Immersive Armors robe (expect the line), an iron helmet and a straw hat (reject it); JEI recipes view of leather boots, shot
 @pass the three warm items have a `Warm clothing` line, the iron helmet and straw hat none; LOOK: the line is gold; the JEI page lists the tagged items
@@ -281,6 +285,8 @@ do {"macro": "clean_shot_end"}
 
 @@section 2
 @@title r1206cs snow on a dedicated server: walk sync (pair run)
+@@family server/blocks/gameplay
+@@feature snow_real_magic
 @@date 2026-12-06
 @@reviewed 2026-12-06
 @@jars creativeelements creativecompat

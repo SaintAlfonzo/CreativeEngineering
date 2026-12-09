@@ -4,6 +4,8 @@
 
 @@section 1
 @@title S1 shipping bin credit and hopper output (r1205)
+@@family server/blocks/farming
+@@feature farming_for_blockheads
 @@date 2026-12-04
 @@reviewed 2026-12-04
 @@jars creativedelight creativecommon

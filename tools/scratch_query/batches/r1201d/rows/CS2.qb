@@ -4,6 +4,8 @@
 
 @@section 1
 @@title SQ-CS2 Creative Split wave 2: CD and CB rename, swap lists, prep, 2026-11-01 ([creative_split.md](../creative_split.md) 7.7, TODO `creativesplit/prep #3`, `creativedelight/swappers #1`)
+@@family server/load/food
+@@feature creative_split
 @@date 2026-11-01
 @@sources feature_writeup/creative_split.md development/creativeCommon/src/main/resources/kubejs_startup/creativecommon/func/neoCraftHelper.js development/creativeCommon/src/main/resources/creativecommon.mixins.json
 @@code development/creativeCommon/src/main/java/com/SaintAlfonzo/creativecommon/swap development/creativeCommon/src/main/java/com/SaintAlfonzo/creativecommon/compat/kubejs development/creativeCommon/src/main/java/com/SaintAlfonzo/creativecommon/mixin/IwServerLevelTickMixin.java development/creativeCommon/src/main/java/com/SaintAlfonzo/creativecommon/perf/IwGrowthFast.java development/creativeCommon/src/main/java/com/SaintAlfonzo/creativecommon/perf/CommonMixinPlugin.java development/creativeCommon/src/main/resources/META-INF/mods.toml development/creativeCommon/src/main/resources/creativecommon.mixins.json development/creativeCommon/src/main/resources/kubejs_startup/creativecommon/func/neoCraftHelper.js#cfg,IngredientActions development/creativeDelight/src/main/resources/data/creativedelight/swaps development/creativeDelight/src/main/java/com/SaintAlfonzo/creativedelight/treatedstick development/creativeDelight/src/main/java/com/SaintAlfonzo/creativedelight/compat/KubeJSCanAction.java development/creativeDelight/src/main/java/com/SaintAlfonzo/creativedelight/CDConfig.java development/creativeDelight/src/main/resources/kubejs_startup/creativedelight/cd_core.js development/creativeBrewing/src/main/resources/kubejs_startup/creativebrewing/cb_core.js kubejs/data/creativedelight/kubejs/_core kubejs/data/creativebrewing/kubejs/_core development/creativeCalendar/src/main/resources/kubejs_startup/creativecalendar kubejs/data/creativecalendar/kubejs/core development/creativeEngineering/src/main/resources/creativeengineering.mixins.json
@@ -111,6 +113,7 @@ shell ls config/ | grep -i creative; grep -n "placeableTooltips" config/creative
 look creativedelight file has placeableTooltips = false; underscore files gone; CB marker comment kept or not (Forge may rewrite)
 
 ## SQ-CS2-06 | script packs, no old namespace
+@family server/load/farming
 @group A
 @commands Same boot: `grep -E "startup script packs in order\|\[creativedelight\]\|\[creativebrewing\]" logs/kubejs/startup.log logs/kubejs/server.log`; `/recipescan` (Devtools)
 @pass Packs `creativecalendar`, `creativedelight`, `creativebrewing` load; CD and CB core lines present; no `creative_delight` anywhere in either log; no recipe names an unknown `creative_delight:` id; wild crop features place (no `Unknown feature creative_delight:wild/...` in latest.log)

@@ -5,6 +5,8 @@
 
 @@section 1
 @@title C3 WTHIT contents, hive, state and campfire lines (r1205)
+@@family client/tooltips/interface
+@@feature wthit_lines
 @@date 2026-12-04
 @@reviewed 2026-12-04
 @@jars creativecompat creativedelight creativebrewing
@@ -318,7 +320,60 @@ do {"macro": "clean_shot_end"}
 @pass "Fermenting: Beer n%" with n rising between two shots; by the lava a red "Beer: Must Be ..." line naming the recipe book's requirement (LOOK)
 @fails Brewin's keg plugin; the requirement text comes from the recipe's temperature field
 @from WL-29
-@draft the keg screen's slot numbers and the beer recipe inputs (`/cdevtest uses minecraft:wheat`, `rdetail`) are not read yet; the first runner opens the keg with `use`, reads `widgets` and `slot_item`, and writes the click_slot steps here
+# Keg menu slots (KegMenu.java): 0-3 ingredients, 4 container, 5 result, 6 fluid in, 7 fluid out, 8-34 player main,
+# 35-43 hotbar, 44 leftovers. Pack beer (alcohol.js): wheat, dandelion, brown mushroom on 1000 mB water.
+do {"macro": "clean_shot"}
+> forceload add 70192 0 70207 15
+sleep 2
+> fill 70192 100 0 70207 100 15 minecraft:stone
+> fill 70192 101 0 70207 106 15 minecraft:air
+> cdevtest rdetail creativebrewing:fermenting/beer_from_water
+> setblock 70196 101 4 brewinandchewin:keg
+> clear @s
+> item replace entity @s hotbar.0 with minecraft:wheat
+> item replace entity @s hotbar.1 with minecraft:dandelion
+> item replace entity @s hotbar.2 with minecraft:brown_mushroom
+> item replace entity @s hotbar.3 with minecraft:water_bucket
+do {"slot": 8}
+do {"look": {"from": "70196 103 7", "at": "70196 101 4"}}
+do {"wait": "chunks"}
+do {"wait": 20}
+do {"target": true, "expect": "brewinandchewin:keg"}
+do {"use": "block"}
+do {"wait": 10}
+do {"screen_info": true}
+do {"click_slot": 35}
+do {"click_slot": 0}
+do {"click_slot": 36}
+do {"click_slot": 1}
+do {"click_slot": 37}
+do {"click_slot": 2}
+do {"click_slot": 38}
+do {"click_slot": 6}
+do {"wait": 20}
+do {"slot_item": 0, "expect": "slot_item 0 minecraft:wheat x1"}
+do {"slot_item": 1, "expect": "slot_item 1 minecraft:dandelion x1"}
+do {"slot_item": 2, "expect": "slot_item 2 minecraft:brown_mushroom x1"}
+do [{"slot_item": 6}, {"slot_item": 7}]
+do {"screen": "close"}
+> cdevtest tank 70196 101 4
+expect verb=tank .*minecraft:water\*1000
+do {"wait": 40}
+shot fermenting_1
+do {"wait": 200}
+shot fermenting_2
+> cdevtest be 70196 101 4
+expect verb=be be=brewinandchewin:keg .*FermentTime:[1-9]
+# wrong temperature: two lava sources within 2 blocks
+> setblock 70198 101 4 minecraft:lava
+> setblock 70194 101 4 minecraft:lava
+do {"wait": 60}
+shot too_hot
+look WL-29: fermenting_1 and fermenting_2 read "Fermenting: Beer n%" with n higher in the second; too_hot has a red "Beer: Must Be ..." line naming the temperature the recipe book shows (the rdetail line above has the recipe)
+> fill 70192 100 0 70207 106 15 minecraft:air
+> forceload remove 70192 0 70207 15
+> clear @s
+do {"macro": "clean_shot_end"}
 
 ## CQ-WL-18 | Sheetmetal tank: one fluid bar on every part, ports once each (WL-27)
 @group client
@@ -326,7 +381,48 @@ do {"macro": "clean_shot_end"}
 @pass the same fluid bar on every part, each port showing it once (LOOK)
 @fails `WthitSheetmetalTank` (master tank lookup); a part with no bar: `master()` null on that block
 @from WL-27
-@draft the formed structure's block list and the hammer use on its trigger block are not checked against IE 1.19.2 yet; the first runner builds it once (`/cdevtest use X Y Z held=immersiveengineering:hammer`, read `be` for the master) and writes the setblock list here
+# Block list from IE 9.2.4's structures/multiblocks/sheetmetal_tank.nbt (3 x 5 x 3, origin 70226 101 4): treated fences
+# at the 4 bottom corners, sheetmetal under the center (master, the bottom port), a hollow 3 x 3 sheetmetal ring for 3
+# layers and a full top layer (its center is the top port). Trigger (1,1,2) = 70227 102 6, hammered on its south face.
+do {"macro": "clean_shot"}
+> forceload add 70224 0 70239 15
+sleep 2
+> fill 70224 100 0 70239 100 15 minecraft:stone
+> fill 70224 101 0 70239 108 15 minecraft:air
+> setblock 70226 101 4 immersiveengineering:treated_fence
+> setblock 70228 101 4 immersiveengineering:treated_fence
+> setblock 70226 101 6 immersiveengineering:treated_fence
+> setblock 70228 101 6 immersiveengineering:treated_fence
+> setblock 70227 101 5 immersiveengineering:sheetmetal_iron
+> fill 70226 102 4 70228 105 6 immersiveengineering:sheetmetal_iron
+> fill 70227 102 5 70227 104 5 minecraft:air
+> cdevtest use 70227 102 6 held=immersiveengineering:hammer face=south stand=70227,101,8
+> cdevtest state 70227 102 6
+expect verb=state pos=70227,102,6 state="immersiveengineering:sheetmetal_tank
+> cdevtest use 70227 103 6 held=minecraft:water_bucket face=south stand=70227,101,8
+> cdevtest use 70227 103 6 held=minecraft:water_bucket face=south stand=70227,101,8
+> cdevtest use 70227 103 6 held=minecraft:water_bucket face=south stand=70227,101,8
+> cdevtest tank 70227 101 5
+expect verb=tank .*minecraft:water\*[1-9]
+do {"look": {"from": "70227 103.5 9", "at": "70227 103 6"}}
+do {"wait": "chunks"}
+do {"wait": 20}
+do {"target": true, "expect": "immersiveengineering:sheetmetal_tank"}
+shot wall
+do {"look": {"from": "70227 108 8", "at": "70227 105 5"}}
+do {"wait": 20}
+shot top_port
+do {"look": {"from": "70229 107 7", "at": "70228 105 4"}}
+do {"wait": 20}
+shot top_corner
+do {"look": {"from": "70227 101.5 9", "at": "70227 101 5"}}
+do {"wait": 20}
+do {"target": true, "expect": "immersiveengineering:sheetmetal_tank at 70227 101 5"}
+shot bottom_port
+look WL-27: wall, top_port, top_corner and bottom_port show the same water bar (same amount); each port shows it once, no second bar
+> fill 70224 100 0 70239 108 15 minecraft:air
+> forceload remove 70224 0 70239 15
+do {"macro": "clean_shot_end"}
 
 ## CQ-WL-19 | ME Kitchen Station Device Offline / Online lines (WL-28)
 @group client
@@ -334,4 +430,35 @@ do {"macro": "clean_shot_end"}
 @pass alone: red "Device Offline"; tied: green "Device Online" and "Connected to ME Security Terminal at x, y, z" naming the station's position (LOOK)
 @fails `WthitKitchenStation` (`getSecurityStationPos`); offline on a grid: the station is tied by its own link step, not by the cable
 @from WL-28
-@draft how a kitchen station is tied to a security station (link item, menu or adjacency) is not in the writeup; the first runner reads Applied Cooking's menu and writes the steps here
+# Applied Cooking 2.0.3 (KitchenStationBlockEntity): the station holds a `gridKey`, the AE2 security key, which the
+# block item carries in its NBT (`gridKey`, written when the item is linked in a security station's link slot) and
+# gives the block on placement; online = Locatables.securityStations() finds that key. The row reads the key from the
+# station's `securityKey` and places a kitchen station carrying it, in place of the link-slot step.
+do {"macro": "clean_shot"}
+> forceload add 70256 0 70271 15
+sleep 2
+> fill 70256 100 0 70271 100 15 minecraft:stone
+> fill 70256 101 0 70271 106 15 minecraft:air
+> setblock 70260 101 4 appliedcooking:kitchen_station
+> setblock 70266 101 4 ae2:creative_energy_cell
+> setblock 70267 101 4 ae2:security_station
+sleep 3
+> cdevtest be 70267 101 4
+capture SK securityKey:(-?\d+)L
+> cdevtest use 70263 100 4 held=appliedcooking:kitchen_station{gridKey:{SK}L} face=up stand=70263,101,6
+> cdevtest state 70263 101 4
+expect verb=state pos=70263,101,4 state="appliedcooking:kitchen_station
+> cdevtest be 70263 101 4
+do {"look": {"from": "70260 103 7", "at": "70260 101 4"}}
+do {"wait": "chunks"}
+do {"wait": 20}
+do {"target": true, "expect": "appliedcooking:kitchen_station"}
+shot station_alone
+do {"look": {"from": "70263 103 7", "at": "70263 101 4"}}
+do {"wait": 20}
+do {"target": true, "expect": "appliedcooking:kitchen_station"}
+shot station_linked
+look WL-28: station_alone has a red "Device Offline"; station_linked a green "Device Online" and "Connected to ME Security Terminal at 70267, 101, 4"
+> fill 70256 100 0 70271 106 15 minecraft:air
+> forceload remove 70256 0 70271 15
+do {"macro": "clean_shot_end"}

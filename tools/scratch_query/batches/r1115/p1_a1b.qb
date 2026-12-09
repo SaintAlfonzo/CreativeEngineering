@@ -5,6 +5,8 @@
 pace 1
 
 ## SQ-GAP-04b | follow-up: recipes by result for powered rail, golden apple, golden carrot; nuggets and block recipe inputs; item storage tag
+@family server/blocks/food
+@feature creative_common
 > zq itemtag forge:storage_blocks/gold
 > zq makes minecraft:powered_rail
 waitlog \[zq\] makes minecraft:powered_rail: \d+ 30

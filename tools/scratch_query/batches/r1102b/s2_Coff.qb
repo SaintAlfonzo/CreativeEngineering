@@ -6,6 +6,8 @@
 pace 2
 
 ## SQ-WCD-04 | wildCrops = false: nothing applied, Farmer's wild cabbages back on beaches
+@family server/worldgen/features
+@feature crops
 bootexpect Done \(
 bootexpect \[wild-crops\] off in creativedelight-common.toml \[worldgen\] wildCrops
 bootreject \[wild-crops\] \d+ crop modifiers added
@@ -20,6 +22,8 @@ expect \[zq\] count farmersdelight:wild_cabbages: [1-9]
 look a 0 on a small beach strip: retry another beach before calling it a fail (Farmer's own modifier puts wild cabbages on beaches)
 
 ## SQ-CDQ-02 | [qol] remainderBuffer = false: the pot throws the milk bottle's glass bottle
+@family server/entities/farming
+@feature creative_delight
 > execute unless entity @e[type=minecraft:marker,tag=s2chome] run summon minecraft:marker ~ 201 ~ {Tags:["s2chome"]}
 sleep 2
 > data get entity @e[type=minecraft:marker,tag=s2chome,limit=1] Pos
@@ -40,6 +44,8 @@ expect item:minecraft:glass_bottle
 look the glass bottle came out as an item entity beside the pot (thrown); the oven half (keeps its leftover, gate CD [cooking] remainderBuffer) is not run: no oven milk-bottle recipe is pinned down for a scripted bake
 
 ## SQ-CDQ-05b | [qol] compost = false: the 101 rows fall back to a rule or drop out
+@family server/data/farming
+@feature creative_delight
 > dumpcompost
 sleep 5
 shell python3 -I -c "import json,collections;on=json.load(open('../cdq05_on.json'))['now'];off=json.load(open('kubejs/exported/compost/compost.json'))['now'];ns=('farmersdelight','fungidelight','veggiesdelight','vintagedelight');k=[x for x,v in on.items() if x.split(':')[0] in ns and v.get('source')=='value'];c=collections.Counter((off.get(x) or {}).get('source','absent') for x in k);print(len(k),'on-value rows; off:',dict(c))"
@@ -47,6 +53,8 @@ shell python3 -I -c "import json,sys;on=json.load(open('../cdq05_on.json'))['now
 look rows/SQ-CDQ-05b.shell.txt: none of the on-value rows keeps source value (rule or absent)
 
 ## SQ-CDQ-06b | manualOnlyRoutes = false: the mods' grid recipes are back
+@family server/blocks/food
+@feature creative_delight
 > zq recipes _manual_only
 > zq recipes veggiesdelight:broccoli_salad
 > zq recipes vintagedelight:pb_j

@@ -3,6 +3,8 @@
 
 @@section 1
 @@title CQ-ROLL Roll Delight client checks: JEI, chopstick tooltips, chopstick eating and Spice of Life ([roll_delight.md](../../../../feature_writeup/roll_delight.md) 8)
+@@family client/jei/food
+@@feature roll_delight
 @@date 2026-12-04
 @@reviewed 2026-12-04
 @@jars creativedelight

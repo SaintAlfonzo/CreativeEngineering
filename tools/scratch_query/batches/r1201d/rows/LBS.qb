@@ -4,6 +4,8 @@
 
 @@section 1
 @@title SQ-LBS Creative Labels: labels by surface, centered notes, 2026-11-02 ([sticky_notes.md](../sticky_notes.md) 3.3a, in-game SN-56 to SN-60)
+@@family server/blocks/gameplay
+@@feature sticky_notes
 @@date 2026-11-02
 @@jars creativelabels
 @@sources feature_writeup/sticky_notes.md
@@ -13,6 +15,7 @@
 @@text
 @@table
 ## SQ-LBS-00 | Creative Labels 1.0.1: centre_note tag loads, no creative_labels error
+@family server/load/gameplay
 @group A
 @commands boot
 @pass `latest.log` has no `Couldn't load tag creativelabels:paper/centre_note` and no `creativelabels` error (mod id `creativelabels` since 2026-11-10)

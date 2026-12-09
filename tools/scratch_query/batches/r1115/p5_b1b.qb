@@ -4,12 +4,16 @@
 pace 1
 
 ## SQ-HH-304-tags | biome tags of the two counted features
+@family server/blocks/worldgen
+@feature hearth_and_harvest
 > zq biometag creativedelight:wild_crops/wild_hops
 > zq biometag creativedelight:wild_crops/wild_carrots
 waitlog \[zq\] biometag creativedelight:wild_crops/wild_carrots 30
 look is minecraft:forest in each tag
 
 ## SQ-HH-304-site1b | site 1 (P from p5_b1.qb vars) with an aligned-safe box
+@family server/blocks/farming
+@feature hearth_and_harvest
 > forceload remove all
 > forceload add {P1-120} {P3-120} {P1+119} {P3+119}
 sleep 120
@@ -19,6 +23,8 @@ reject Too many chunks
 look hops_vine count; columns skipped 0
 
 ## SQ-HH-304-site3 | a third forest (more chunks for the 1-in-96 rate)
+@family server/worldgen/features
+@feature hearth_and_harvest
 > forceload remove all
 > execute positioned -3000 70 3000 run locate biome minecraft:forest
 waitlog (is at \[|Could not find) 300

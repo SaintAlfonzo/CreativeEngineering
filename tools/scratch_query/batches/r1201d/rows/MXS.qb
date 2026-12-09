@@ -4,6 +4,8 @@
 
 @@section 1
 @@title SQ-MXS / SQ-VTD7 Vintage Mixed Seeds and dump-driven steps, 2026-11-01 ([vintage_delight.md](../vintage_delight.md) 2.3a and 4.0a note, TODO `creativedelight/members #32`, `ports/vintageport #2`)
+@@family server/data/food
+@@feature vintage_delight
 @@date 2026-11-01
 @@jars creativedelight
 @@sources feature_writeup/vintage_delight.md
@@ -37,6 +39,7 @@ expect verb=tag kind=item tag=forge:seeds .*.*vintagedelight:mixed_seeds
 reject verb=\S+ .*done=0
 
 ## SQ-MXS-02 | mixed seeds plant mixed crops on farmland, not on grass or stone
+@family server/player/food
 @group A
 @commands (RERUN: nested jar 2026-11-02, run plan in SQ-CDJ5) Lay 20 farmland with water; give the bot 20 `vintagedelight:mixed_seeds` in survival; it uses one on each farmland; read each block id; then use one on grass and on stone
 @pass 20 crops planted, the stack empty, at least four of the five kinds (wheat, beetroots, cabbages, melon stem, pumpkin stem); grass and stone: nothing planted, seed kept (VTD-46)
@@ -89,6 +92,7 @@ expect has the following entity data: \{.*id: "vintagedelight:mixed_seeds"
 look the verb=count ids= map: 20 crops, at least four of wheat, beetroots, farmersdelight cabbages, melon_stem, pumpkin_stem
 
 ## SQ-MXS-03 | mixed seeds from village chests and from grass (not with shears)
+@family server/player/food
 @group A
 @commands (RERUN: nested jar 2026-11-02, run plan in SQ-CDJ5) `/loot give @p loot minecraft:chests/village/village_plains_house` 40 times and count Mixed Seeds; bot breaks 300 `minecraft:grass` with an empty hand, then 100 with shears; `grep CE/vintage_mixed_seeds_grass logs/latest.log` if LootJS logging is on
 @pass some Mixed Seeds from the chest rolls (share 0.04, 1-4); about 6 from the 300 grass (2 %); none with shears (VTD-79)
@@ -171,6 +175,7 @@ expect verb=tag kind=block tag=blockrunner:surface/confectionery n=\d+ ids=.*vin
 reject verb=\S+ .*done=0
 
 ## CQ-MXS-04
+@family client/world/food
 @group client
 @commands Mixed Seeds icon, name, tooltip "Plants a random crop", JEI info page; JEI shows it in `#forge:seeds` uses
 @pass as listed

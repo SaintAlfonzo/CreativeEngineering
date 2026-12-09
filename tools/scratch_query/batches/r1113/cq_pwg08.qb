@@ -4,6 +4,8 @@
 pace 2
 
 ## CQ-PWG-08a | wires and P2 blocks render at the test loops; no client errors
+@family client/world/tech
+@feature power_grid
 > time set noon
 > weather clear
 > tp @s 1004 -57 994 0 25
@@ -19,6 +21,8 @@ reject (Mixin apply failed|InvalidInjectionException|Error receiving packet|Bad 
 look wires render (hanging sag between terminals), gauges/source/resistor models have no missing textures
 
 ## CQ-PWG-08b | creative inventory: Power Grid tab
+@family client/world/tech
+@feature power_grid
 key e
 sleep 2
 shot creative_inv

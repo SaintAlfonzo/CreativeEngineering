@@ -4,6 +4,8 @@
 
 @@section 1
 @@title Pack perf events, 2026-10-26 (TODO `server #9`, perf.md 3.6)
+@@family server/perf
+@@feature perf
 @@date 2026-10-26
 @@jars creativecommon creativeworldgen
 @@code development/creativeCommon/src/main/java/com/SaintAlfonzo/creativecommon/perf development/creativeCommon/src/main/java/com/SaintAlfonzo/creativecommon/mixin development/creativeCommon/src/main/java/com/SaintAlfonzo/creativecommon/CreativeCommon.java#erf development/creativeDevtools/src/main/java/com/SaintAlfonzo/creativedevtools/perf development/creativeDevtools/src/main/java/com/SaintAlfonzo/creativedevtools/compat tools/perf/perf_report.py tools/perf/PerfParse.java development/creativeCommon/src/main/resources/META-INF/mods.toml development/creativeCommon/src/main/resources/creativecommon.mixins.json
@@ -107,6 +109,7 @@ look rows/SQ-PF-03.shell.txt: chunk waits over 1 ms with a caller and phase; tot
 @superseded A/B job run by tools/scratch_query/batches/r1129pf/ab_worldgen.sh; same cost checks in PF-29 and PF-40, both passed 2026-11-29
 
 ## SQ-PF-05 | /reload twice keeps the wrapped KubeJS handler count
+@family server/setup
 @group A
 @commands `/reload` twice, `/cdevperf status` (PF-18)
 @pass Wrapped-handler count unchanged; no KubeJS errors
@@ -135,6 +138,8 @@ reject /ERROR\] \[KubeJS Server
 
 @@section 2
 @@title World load and server tick fixes, 2026-11-29 ([plan_load_tick_perf.md](../plan_load_tick_perf.md) section 4, [perf.md](../perf.md) 20, TODO `performance-and-server #9` to `#11`)
+@@family server/perf
+@@feature perf
 @@date 2026-11-29
 @@jars creativecompat
 @@sources config/railways-common.toml kubejs/data/eugene/functions development/creativeCompat/src/main/java/com/SaintAlfonzo/creativecompat/mixin/VillagerSleepCacheMixin.java
@@ -388,6 +393,8 @@ expect Found no elements matching SleepingX
 
 @@section 5
 @@title Server tick hooks, normal and deep level, 2026-11-29 ([plan_load_tick_perf.md](../plan_load_tick_perf.md) 3b T2, [perf.md](../perf.md) 3.8, TODO `performance-and-server #15`)
+@@family server/perf
+@@feature perf
 @@date 2026-11-29
 @@jars creativecommon creativedevtools
 @@sources development/creativeCommon/src/main/java/com/SaintAlfonzo/creativecommon/perf development/creativeCommon/src/main/resources/creativecommon.mixins.json development/creativeDevtools/src/main/java/com/SaintAlfonzo/creativedevtools/perf/PerfCommand.java server/perf/ce-server.jfc server/perf/ce-deep.jfc tools/perf/report_md.py
@@ -466,6 +473,8 @@ look rows/SQ-PF-15.shell.txt: the deep window and cost in Run conditions, the De
 
 @@section 6
 @@title Loading events, 2026-11-29 ([plan_load_tick_perf.md](../plan_load_tick_perf.md) 3b T5, [perf.md](../perf.md) 3.9, TODO `performance-and-server #18`)
+@@family server/perf
+@@feature perf
 @@date 2026-11-29
 @@jars creativecommon creativedevtools
 @@sources development/creativeCommon/src/main/java/com/SaintAlfonzo/creativecommon/perf/PerfLoad.java development/creativeCommon/src/main/java/com/SaintAlfonzo/creativecommon/perf/PerfLoadEvents.java development/creativeCommon/src/main/java/com/SaintAlfonzo/creativecommon/perf/PerfLoadStages.java development/creativeCommon/src/main/java/com/SaintAlfonzo/creativecommon/client/PerfLoadClient.java development/creativeCommon/src/main/resources/creativecommon.mixins.json server/perf/ce-server.jfc tools/perf/report_md.py tools/perf/sp.sh
@@ -500,6 +509,8 @@ look rows/SQ-PF-17.shell.txt: the measured stage table, reload listeners, script
 
 @@section 7
 @@title Client frames, 2026-11-29 ([plan_load_tick_perf.md](../plan_load_tick_perf.md) 3b T4, [perf.md](../perf.md) 3.11, TODO `performance-and-server #17`)
+@@family client/input/pack
+@@feature perf
 @@date 2026-11-29
 @@jars creativecommon creativedevtools
 @@sources development/creativeCommon/src/main/java/com/SaintAlfonzo/creativecommon/perf/PerfFrames.java development/creativeCommon/src/main/java/com/SaintAlfonzo/creativecommon/perf/PerfFrameEvents.java development/creativeCommon/src/main/java/com/SaintAlfonzo/creativecommon/perf/PerfMixinScan.java development/creativeCommon/src/main/java/com/SaintAlfonzo/creativecommon/perf/PerfListeners.java development/creativeCommon/src/main/java/com/SaintAlfonzo/creativecommon/client/PerfFramesClient.java development/creativeCommon/src/main/resources/creativecommon.mixins.json server/perf/ce-server.jfc server/perf/ce-deep.jfc tools/perf/report_md.py
@@ -538,6 +549,8 @@ look rows/CQ-PF-07.shell.txt: the deep window in Run conditions and the Deep lev
 
 @@section 8
 @@title World generation and lighting hooks, 2026-11-29 ([plan_load_tick_perf.md](../plan_load_tick_perf.md) 3b T3, [perf.md](../perf.md) 3.10, TODO `performance-and-server #16`)
+@@family server/perf
+@@feature perf
 @@date 2026-11-29
 @@jars creativecommon creativedevtools
 @@phase worldgen

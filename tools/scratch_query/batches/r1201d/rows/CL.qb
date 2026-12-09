@@ -4,6 +4,8 @@
 
 @@section 1
 @@title Changelog bubble hides on hover, 2026-10-27 ([changelog.md](../changelog.md) CL-13)
+@@family server/data/interface
+@@feature changelog
 @@date 2026-10-27
 @@jars creativecommon creativedelight creativeworldgen
 @@sources feature_writeup/changelog.md

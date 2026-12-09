@@ -5,6 +5,8 @@
 pace 2
 
 ## SQ-FDI-02b | pumpkin pie: does eating it feed the player, and does either book record it (bread as control)
+@family server/blocks/food
+@feature food_dictionary
 > gamerule naturalRegeneration false
 > pbot spawn fdq 40600.5 -60 40012.5 minecraft:overworld survival
 sleep 3

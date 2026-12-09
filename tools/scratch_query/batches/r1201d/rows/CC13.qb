@@ -4,6 +4,8 @@
 
 @@section 1
 @@title SQ-CC13 Creative Common 1.3.0 publish run, 2026-11-22 ([creative_engineering.md](../creative_engineering.md) 7.6, [plan_cc_publish_1_3.md](../plan_cc_publish_1_3.md) P7, TODO `creative-common-publish #8`)
+@@family client/tooltips/tech
+@@feature creative_engineering
 @@date 2026-11-22
 @@jars creativecommon
 @@sources feature_writeup/plans_archive/plan_cc_publish_1_3.md feature_writeup/creative_engineering.md
@@ -59,6 +61,7 @@
 @superseded rerun list of the 1.3.0 gate: the SQ-MELT and SQ-SALT rows, SQ-EFX-15 to -17, SQ-CM-37 to -41 are their own rows
 
 ## CQ-CC13-01 | config watcher: edit a Common config file while the game runs, the change loads without a restart
+@family client/screens/tech
 @group client
 @commands Full pack client in a world: open `config/creativecommon-common.toml`, change a value with a visible effect (for example an `[effects] levelCaps` entry or `[melting] meltTickInterval`), save; read `logs/latest.log`
 @pass log shows the watcher noticing the file and the Forge reload path running once after the 1 s debounce; the new value is in effect without a restart; saving unchanged content does not reload
@@ -155,6 +158,7 @@ do {"screen": "close"}
 # r1130pub owner review (2026-11-30): the HUD never shows effect numerals, so the hud shot is context only
 look hud: context only (icons, no numerals anywhere); inventory_effects: Nausea without a level numeral, Speed shows III; inventory_effect_hover_0 / _1: the hovered icon's tooltip (compact column) or the wide list, Nausea without a numeral, Speed III; potion_tooltip: "Nausea (1:00)" with no numeral; wine and JEI page not captured here (a JEED effect page has no driver screen; owner playtest)
 ## CQ-CC13-04 | wooden composters look right in the world (side texture palette)
+@family client/world/tech
 @group client
 @commands Full pack client: place the 12 wood composters empty, filling and ready in daylight next to their planks (also covered by CQ-CM-42)
 @pass the compost gaps take each plank's darkest shades; no missing texture; owner approves, then the `sources.csv` composter rows go from `confirm` to `ok`
@@ -267,6 +271,8 @@ do {"macro": "clean_shot_end"}
 
 @@section 2
 @@title SQ-CC13 publish fixes on the 1.3.0 jar, 2026-11-22 ([publish_readiness.md](../publish_readiness.md) PR-CC-01, -02, -04, -05, -08, -10, ruling P7; TODO `creative-common-publish #10` to `#15`, `food-tuning #47`)
+@@family server/player/food
+@@feature creative_common publish_readiness
 @@date 2026-11-22
 @@jars creativecommon
 @@sources feature_writeup/publish_readiness.md feature_writeup/project_pages/creative_common.md
@@ -274,6 +280,7 @@ do {"macro": "clean_shot_end"}
 @@owns development/creativeCommon/src/main/java/com/SaintAlfonzo/creativecommon/CommonConfig.java development/creativeCommon/src/main/java/com/SaintAlfonzo/creativecommon/CreativeCommon.java development/creativeDelight/src/main/java/com/SaintAlfonzo/creativedelight/CDConfig.java
 @@table
 ## SQ-CC13-07 | Common alone: vanilla defaults (recipe unlocks on, no effect swaps, empty removed list, no composters)
+@family server/worldgen/features
 @group B (Common only)
 @commands `cc_only alone`, fresh config; `/recipe give @s minecraft:stick`; read the written `config/creativecommon-common.toml`; grep latest.log for `[jeiRemove]` and `[itemMerges]`; `/give @s creativecommon:spruce_composter`
 @pass the recipe is given (`Unlocked 1 recipes`); the toml has `[recipe_book] unlocks = true`, `remap = []`, `categoryOverrides = []` and no `[bees]` or `[wandering_trader]`; no `[jeiRemove]` pack line; `creativecommon:spruce_composter` is an unknown item (the composters, `[bees]` and `[wandering_trader]` left Common in the wave 2 carve, 2026-11-24; Delight's composters: SQ-CM-43)
@@ -354,6 +361,7 @@ expect verb=reg kind=effect .*creativecommon:wither_immunity
 reject \[cdevtest\] .*done=0
 > execute as @e[tag=qp] run kill @s
 ## SQ-CC13-10 | own config watcher: only stamped jars are taken over from Forge
+@family server/load/food
 @group A (full pack)
 @commands boot; grep latest.log for the config watcher start line; edit `config/creativecompat-common.toml` and a third-party config (`config/quark-common.toml`) while running
 @pass the Creative config reloads once after about 1 s (Common's watcher); the third-party file follows Forge's own watcher; no `config watcher could not start`

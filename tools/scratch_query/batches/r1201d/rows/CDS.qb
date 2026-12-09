@@ -4,6 +4,8 @@
 
 @@section 1
 @@title SQ-CDS Creative Delight script moves (wave 4), 2026-11-01 ([creative_split.md](../creative_split.md) 7.6, TODO `creativesplit/cdcb #7`)
+@@family server/data/farming
+@@feature creative_split
 @@date 2026-11-01
 @@reviewed 2026-11-26
 @@sources feature_writeup/creative_split.md
@@ -16,6 +18,7 @@
 @@text
 @@table
 ## SQ-CDS-01 | sample syringe
+@family server/player/mobs
 @group A
 @commands `grep -E "sample_syringe|Error" logs/kubejs/startup.log | head`; `/give <bot> creativedelight:cow_sample_syringe` and `creativedelight:sample_syringe`; `/cdevtest item`; sampling a cow is the Delight syringe rows' check
 @pass Both syringe items exist (the scripts moved to Creative Delight, `sample_syringe.js` and `sample_syringe_items.js`); no startup error naming sample_syringe

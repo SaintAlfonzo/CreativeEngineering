@@ -4,6 +4,8 @@
 
 @@section 1
 @@title Gap fill, 2026-10-30: changelog bullets that had no row (oldest to newest)
+@@family server/data/tech
+@@feature recipes_wood
 @@date 2026-10-30
 @@jars creativebrewing creativecommon creativedelight creativeengineering
 @@code kubejs/data/creativeengineering/kubejs/wood kubejs/data/creativeengineering/kubejs/engineering/dreams_desires.js kubejs/data/creativeengineering/kubejs/tags kubejs/data/creativecommon/kubejs/tags/smokable_tags.js kubejs/data/creativedelight/kubejs/create/seed_milling.js kubejs/data/creativedelight/kubejs/create/tags.js kubejs/data/creativedelight/kubejs/immersiveengineering kubejs/data/creativedelight/kubejs/vintagedelight/recipes.js kubejs/data/creativedelight/kubejs/creativedelight/compost_tags.js kubejs/data/creativedelight/kubejs/creativedelight/crop_tags.js kubejs/data/creativedelight/kubejs/creativedelight/tags.js development/creativeCommon/src/main/resources/kubejs_startup/creativecommon/func/neoCraftHelper.js development/creativeCommon/src/main/resources/kubejs_startup/creativecommon/func/tag_helper.js development/creativeCommon/src/main/resources/kubejs_startup/creativecommon/_lib
@@ -13,6 +15,8 @@
 @@text
 @@table
 ## SQ-SPC-01 | seeds tag
+@family server/data/farming
+@feature
 @group A
 @commands boot; tag probe (`Ingredient.of('#forge:seeds').getStacks()` or `/dumptags`)
 @pass `#forge:seeds` contains tobacco, hamimelon and lemon seeds; no Botania mana seed or Mungal spore in it
@@ -27,6 +31,8 @@ reject verb=tag kind=item tag=forge:seeds .*(botania:[a-z_]*mana[a-z_]*seed|mung
 reject \[cdevtest\] verb=\S+ done=0
 
 ## SQ-SPC-02 | seed pouch tag
+@family server/data/farming
+@feature
 @group A
 @commands same probe, `#quark:seed_pouch_holdable` (the pouch tag that nests `#forge:seeds`)
 @pass the three seeds are members
@@ -105,6 +111,7 @@ reject \[cdevtest\] verb=\S+ done=0
 look the bark tag holds every species (oak to azalea, crimson and warped scales, Upgrade Aquatic driftwood bark)
 
 ## SQ-DD-08 | painted asphalt
+@feature recipes_engineering
 @group A
 @commands boot; recipe dump for `create_dd:*_asphalt_block` outputs
 @pass 16 shaped recipes `creativeengineering:*_painted_asphalt` (8 out, `#create_dd:asphalt_blocks` or Immersive Petroleum asphalt around a dye), none of the 16 `create_dd:crafting/decor/*_asphalt_block`; 1 recipe `asphalt_from_painted_asphalt_soap` (8 Immersive Petroleum asphalt out)
@@ -119,6 +126,8 @@ reject verb=recipes id=create_dd:crafting/decor/[a-z_]*_asphalt_block
 reject \[cdevtest\] verb=\S+ done=0
 
 ## SQ-CP-01 | seed milling to bone meal
+@family server/data/food
+@feature can_parity
 @group A
 @commands boot; tag probe `#creativedelight:millable_seeds`; recipe dump for `create:milling` outputs of `minecraft:bone_meal`
 @pass tag holds the vanilla and modded seeds, not `farmersdelight:rice` nor corn kernels; one milling recipe `creativedelight:createmilling/seeds_bone_meal`, chance 0.15
@@ -132,6 +141,8 @@ reject verb=tag kind=item tag=creativedelight:millable_seeds .*(farmersdelight:r
 reject \[cdevtest\] verb=\S+ done=0
 
 ## CQ-SPC-01 | seeds go into a seed pouch
+@family client/world/farming
+@feature
 @group client
 @commands put tobacco, hamimelon and lemon seeds into a Quark seed pouch
 @pass each is accepted (`farming/crops #13` test)
@@ -144,6 +155,7 @@ reject \[cdevtest\] verb=\S+ done=0
 look hand: drop each stack onto the pouch in the inventory: all three accepted (seed ids from the SQ-SPC-01 tag dump if one is unknown)
 
 ## CQ-RW-23 | smoked wood in the smoker, Create fan, spout and Bottling Machine (RW-23 to RW-26)
+@family client/world/tech
 @group client
 @commands RW-23 to RW-26 in [../recipes_wood.md](../recipes_wood.md): smoker and Create fan with a Smoking Sail on oak, spruce, azalea, crimson; spout and IE Bottling Machine fills; JEI shows smoked planks only in the 100 mB recipes
 @pass all 13 shapes smoke; creosote costs match; 100 mB with plain oak planks does not work

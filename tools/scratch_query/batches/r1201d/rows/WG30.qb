@@ -4,6 +4,8 @@
 
 @@section 1
 @@title SQ-WG30 worldgen batch 2026-10-30
+@@family server/worldgen/features
+@@feature creative_worldgen
 @@code development/creativeWorldgen/src/main/java/com/SaintAlfonzo/creativeworldgen/worldgen development/creativeWorldgen/src/main/java/com/SaintAlfonzo/creativeworldgen/mixin development/creativeWorldgen/src/main/java/com/SaintAlfonzo/creativeworldgen/CWGConfig.java development/creativeWorldgen/src/main/resources/creativeworldgen.mixins.json kubejs/data/creativeworldgen/kubejs/worldgen kubejs/generation_scripts/worldgen tools/gen_structure_groups.py tools/gen_nether_swaps.py
 @@owns development/creativeWorldgen/src/main/java/com/SaintAlfonzo/creativeworldgen/CWGConfig.java development/creativeWorldgen/src/main/resources/creativeworldgen.mixins.json
 @@phase worldgen
@@ -75,6 +77,7 @@ expect \[earth-fill\].*minecraft:village_(plains|savanna).*limit -1
 reject \[earth-fill\].*minecraft:village_plains.*CANCELLED
 look ruins cancel at any earth over water or air past the beard (r1030: none of the 31 ruins had any, so the cancel path stays unexercised unless one does); exempt ids log nothing. Preset: `overrides = ["minecraft:village_plains=-1,-1,-1", "philipsruins:ancient_ruins=0,0,0"]`, `log = "ALL"`
 ## SQ-WG30-A04 **PASS 2026-10-30**: no mixin or `DistantClip` error; Nether chunk at 24 24 and 8 24: lava 31..24; End chunks at 1208 8 / 1224 24 have no floor at y 47
+@family server/nether/worldgen
 @group B-nether
 @commands boot with `[worldgen.distant] clip` true; forceload a Nether chunk and an End chunk (`execute in ... run forceload add`)
 @pass no mixin apply error for the three `*DistantClip*` mixins, no exception from `DistantClip`; Nether chunk has its lava sea at y 31 (real chunks are never clipped)
@@ -207,11 +210,34 @@ bootreject (?i)\[structure-tuning\].*ERROR
 shell grep -aE '\[structure-tuning\]' logs/latest.log | cut -c1-260 | head -10; grep -nE '^\| `(towns_and_towers:pillager_outpost_swamp|villager_flower_house:flower_house|eugene:witch_wagon|takesapillage:pillager_camp|takesapillage:bastille|campsite_structures:(armorer|fisher)_campsite|small_cat_statues:cat_1|old_illager_statue:old_illager_statue)` \|' kubejs/generation_scripts/worldgen/structure_tag_report.md | cut -c1-120; echo "test-overrides sections: $(grep -c '^## Test overrides' kubejs/generation_scripts/worldgen/structure_tag_report.md)"; true
 look structure_tag_report.md: stripped members at weight 100 (swamp outpost, flower house), Campsite camps 60 (fisher 15), witch wagon 200, cats 19, statues 26, bastille 34, camp 87; no `## Test overrides` section (ST-217); the shell prints one row per id and `test-overrides sections: 0`
 ## SQ-WG30-C02 **PARTIAL 2026-10-30**: census done (100,616 slot chunks, 2,749 starts, 316 s, 5 false negatives: old refinery x4 and a mineshaft, reason biome); at density 1 the counts are too small to judge evenness (settlements 6 starts in 17 slots); counts in structure_tuning.md 3.27
+@family server/worldgen/structures
 @group B
 @commands same world: Chunky square r 1000 at 2144 -2592, then `/cwglocate census 96 2144 -2592`
 @pass per group, members that share a biome and have equal frequencies start in about equal numbers (x0.7 to x1.4), e.g. the T&T villages with frequency 1.0 in plains; write the per-member counts into structure_tuning.md 3.27 for TODO #2 (ST-218)
 @fails uneven: check `biome_frequency` and the frequencies (kept on purpose); not a failure of the strip itself
 # 2026-12-05 owner (DF13): census radius 1000 blocks (was 400: 6 settlement starts, too few to judge)
+@reviewed 2026-12-08
+# 2026-12-08 steps written: a fresh switch-off world at density 1 (C03 turns the switch on after it), Chunky r 1000
+# blocks as the DF13 edit says, then the census at radius 96 chunks as written; the census builds structure starts
+# itself (LocateCensus), so its counts do not depend on the pregen
+pace 1
+edit python3 "$INST/tools/scratch_query/qrun.py" toml config/creativeworldgen-common.toml worldgen.debug testOverrides false && sed -i 's/^level-name=.*/level-name=wg30c02/' server.properties
+restart 900
+bootreject TEST OVERRIDES ACTIVE
+> chunky cancel
+> chunky world minecraft:overworld
+> chunky shape square
+> chunky center 2144 -2592
+> chunky radius 1000
+> chunky start
+waitlog Task finished for minecraft:overworld 7200
+> cwglocate census 96 2144 -2592
+waitlog \[cwglocate\] census: \d+ slot chunks in \d+ regions
+waitlog \[cwglocate\] census done 5400
+reject census done \(stopped\)
+shell python3 -I -c "import json; g=json.load(open('kubejs/generation_scripts/worldgen/structure_groups.json'))['groups']; d=json.load(open('kubejs/exported/worldgen/locate_census.json')); b={r['structure']: r for r in d['structures']}; [print('WG30C02', grp, sid, 'freq', m.get('frequency'), 'slots', b.get(sid, {}).get('slots'), 'built', b.get(sid, {}).get('built')) for grp, gd in g.items() if isinstance(gd, dict) for sid, m in gd.get('structures', {}).items()]"
+look ST-218: per group, members with the same biome and frequency built in about equal numbers (x0.7 to x1.4; the WG30C02 lines, e.g. the T&T villages at frequency 1.0 in plains); copy the per-member counts into structure_tuning.md 3.27
+reject (\[cdevtest\] .*(done=0|error=)|Unknown or incomplete command|Incorrect argument for command)
 ## SQ-WG30-C03 **PASS 2026-10-30**: one `TEST OVERRIDES ACTIVE` line with 33 changes, summary `TEST OVERRIDES (33)`, report `## Test overrides`, no REFUSED
 @group B
 @commands stop; scratch toml `[worldgen.debug] testOverrides = true`; new world; boot; `grep 'TEST OVERRIDES' latest.log`
@@ -385,4 +411,4 @@ reject (\[cdevtest\] .*(done=0|error=)|Unknown (item|block|block type|entity)|In
 @commands Chunky r 400 around a jungle coast with deep ocean (`/locate biome minecraft:jungle` from an ocean spawn, or any lush-caves-under-ocean area); then `/locate structure subterrestrial:jungle_cabin` and `terralith:underground/witch_hut` from the ocean side, tp to 3 finds each; stop the server
 @pass no cabin or Terralith cave structure has an open hole in the seabed above it or water inside; stop line `[seabed-clearance] dropped N starts: {...}` with N above 0 for a sea-heavy square, ids only from the tag; finds under land look as before
 @fails flooded start still present: compare its box top with the floor there (8-block clearance too small for a `beard_box` piece: raise `CLEARANCE`); N 0 in an ocean square: tag not bound (D01)
-@draft 2026-12-04: the r1030 FAIL (kept cabins and witch huts under the ocean flood from cave water below an intact seabed) has no owner ruling: TODO structures/terrain #7 records only the ocean-cabin ruling (C2) and SeabedClearance checks the seabed distance, not aquifer water; steps follow the ruling (flooding accepted, or a clearance fix)
+@superseded retired by the owner ruling: flooded cabins and cave structures under oceans are accepted, only a seabed hole is a defect (plan_dated_fixes.md 2.1; C2 in plan_worldgen_edit.md); the seabed check is SQ-WG30-D01

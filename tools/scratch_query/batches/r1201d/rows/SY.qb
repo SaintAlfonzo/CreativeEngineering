@@ -4,6 +4,8 @@
 
 @@section 1
 @@title SQ-SY wave 2, 2026-11-14 ([crop_yields.md](../crop_yields.md) sections 2.5, 3, 4; TODO `farming/crops #53` to `#57`, `largecontent/mod-additions #35`)
+@@family server/blocks/farming
+@@feature crop_yields
 @@date 2026-11-14
 @@jars creativedelight
 @@sources feature_writeup/crop_yields.md
@@ -18,6 +20,7 @@
 @@text
 @@table
 ## SQ-SY-14 | boot lines: Fortune strip on 70+ tables, 36 crops, nether soils, no "no base", PickSoilYieldMixin applied
+@family server/load/farming
 @group A
 @commands Boot. `grep "\[soil-yield\]" logs/latest.log`
 @pass `Fortune stripped: N terms on M crop tables` with M at least 70; `35 crops (...)` naming `sweet_berry`, `lemon`, `nether_wart`, `crimson_fungus_colony`; soils list `rich soul soil +33%, fertile soul soil +66%`; no `no base in soil_yield.json`; no mixin apply error for `PickSoilYieldMixin` (a failed `require = 1` stops the boot)
@@ -86,6 +89,7 @@ reject \[syt\] error|does not have property|Invalid value|Unknown block
 look the none and the Fortune III lines agree within 0.15: wheat 1.00 / 1.33 / 1.66 (seeds about 2.71), carrots 3.71 / 4.87 / 6.02, sweet potato 2.71 / 3.54 / 4.36
 
 ## SQ-SY-16 | Fortune III picks equal the no-tool picks
+@family server/player/farming
 @group A
 @commands Own picks over farmland / Fertile Soil: ripe `vintagedelight:cucumber_crop[age=7]`, `vintagedelight:ghost_pepper_crop[age=7]` (over Soul Soil / Nulch), `veggiesdelight:zucchini_crop[age=7]`: `/syt pick X Y Z 400 none`. Tomato: Fertile Soil, `farmersdelight:tomatoes[age=3]` bottom vine, a rope above with `farmersdelight:tomatoes[age=3,ropelogged=true]`; pick the rope vine; then with a Fortune III hoe
 @pass Cucumber 1.50 / 2.49, zucchini 1.50 / 2.49, ghost pepper 1.00 / 1.66, rope vine tomato 2.49 (rotten tomato about 0.05, not raised); the plant goes back to stage 5 (cucumber, ghost pepper) or 0 (vine); Fortune changes nothing
@@ -302,6 +306,8 @@ reject \[syt\] error|does not have property|Invalid value|Unknown block
 look pearls 1.50 / 2.00
 
 ## SQ-SY-21 | (rerun) pots filled with /syt potset: required 8000 Fertile, 8727 Rich Farmland, 9600 dirt; growth counts up
+@family server/player/farming
+@feature botany_pots crop_yields
 @group A
 @commands Botany pots filled with soil and wheat seeds by `/syt potset` (Fertile Soil, Rich Soil Farmland, dirt, Rich Soil); `/syt pot` each, `/cdevtest tickwarp 400`, `/syt pot` again
 @pass `3 soils set (Rich x1.1, Fertile x1.2)`; wheat needs about 8000 ticks on Fertile Soil (9600 / 1.2), 8727 on Rich Soil Farmland and Rich Soil (9600 / 1.1), 9600 on dirt; growth rises by about the ticks that passed
@@ -342,6 +348,7 @@ count \[syt\] pot 1006 -60 1024: .*required 872[678] == 2
 count \[syt\] pot 100[0246] -60 1024: growth ([4-9]\d\d|1\d\d\d) == 4
 
 ## CQ-SY-22
+@family client/world/farming
 @group client
 @commands Hover Rich Soil, Rich Soil Farmland, Fertile Soil
 @pass "Growth speed in Botany Pots +10%" (Fertile: +20%) and "Does not change yield" under each

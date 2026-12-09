@@ -1,11 +1,15 @@
 @@section 1
 @@title bundle A1 (run batch, not queue rows): AV.qb BBQ2.qb CDNS.qb CMP.qb DRK.qb FF.qb GSH.qb IP.qb JFP.qb MELT.qb MJ.qb OR1120.qb PL.qb PS15.qb PTH.qb RFX.qb TP.qb
+@@family server/blocks/gameplay
+@@feature melting
 @@date 2026-11-21
 @@phase server
 @@text Run-only copy of plan rows that share one group A boot (qbundle.py); the queue rows stay in rows/*.qb.
 @@table
 
 ## SQ-CDNS-11 | Display Delight dish placement on the new namespace (sneak-use by a bot); food types resolve
+@family server/player/pack
+@feature namespace_move
 @group A
 @commands FULL BUILD. Static part: same batch, row SQ-CDNS-11a; pouring goes with CQ-CDNS-01. Supplementaries soft fluids (pour jars and cans), Display Delight dish placement, food-type tooltips through the probe
 @pass Jars and cans pour; dishes place; food types resolve
@@ -45,6 +49,8 @@ look supplementaries jar and can pouring stay with CQ-CDNS-01 (client)
 reject verb=\S+ .*done=0
 
 ## SQ-CDNS-10 | 
+@family server/blocks/pack
+@feature namespace_move
 @group A
 @commands FULL BUILD. Static part: `tools/scratch_query/batches/r1110/cdns_10_11.qb`. Hand crafting goes with CQ-CDNS-01. Oven baking, seasoning, lunchbox recipes, a KubeJS recipe with `can_serving`, fishing net loot with `biome_tag`, block loot of each moved block, tag-driven recipes (`food_type`, `bakeware`, `cans/servings`); `/kubejs dump_recipes`
 @pass All load and work; no `minecraft:air` input or output in Creative Delight recipes
@@ -125,6 +131,8 @@ reject verb=\S+ .*done=0
 look block loot: each moved block drops itself (or its dish item); fishing net tables rolled (Dropped lines); the six tags are non-empty under their new namespaces
 
 ## SQ-CDNS-02 | old-id wooden bucket written into a chest reads back as creativedelight:wooden_bucket after a save and chunk reload
+@family server/jarsets/pack
+@feature namespace_move
 @group A (no old save)
 @commands `setblock` a chest with `{Items:[{Slot:0b,id:"creativeengineering:wooden_bucket",Count:1b}]}`; `/data get block` after `/save-all flush` and a chunk reload
 @pass Reads back `creativedelight:wooden_bucket`. Typed commands (`/give` with the old id) are out of scope: they answer Unknown item (plan 3.1)
@@ -151,6 +159,8 @@ reject has the following block data: .*creativeengineering:wooden_bucket
 reject (Unknown (block|block type|entity)|Incorrect argument for command|Unknown or incomplete command|That position is not loaded)
 
 ## SQ-PRT-02 | Dark Fire: IP portal entity pair in a valid frame (Overworld and Nether), frame stays obsidian, L frame does not light
+@family server/nether/player
+@feature nether_portal
 @group A
 @commands #18 Dark Fire in a valid 4x5 frame (Overworld), then in an L-shaped frame, then in the Nether; `/data get entity @e[type=imm_ptl_core:nether_portal_new,limit=2,sort=nearest]`; walk `qa` through
 @pass an IP Nether portal entity pair, no vanilla portal blocks; frame stays obsidian; the Nether side gets a generated frame with no crying obsidian; the L shape does not light; `qa` arrives in the Nether without a load screen (client: CQ-PRT-01)
@@ -197,6 +207,7 @@ sleep 5
 look first execute: Test passed, count 2 or 1 (the Overworld side of the pair); second (L frame): Test failed; Nether side exists (Test passed); the Nether-lit frame: Test passed. Frame stays obsidian. Walking through is client row CQ-PRT-01. If the Nether frame in a generated Nether lands in lava or rock the fill clears it; a fail there with the Overworld half passing points at the Nether build, look at the state lines first
 
 ## SQ-PRT-04 | gun portals go on logout and on dimension change; a new shot places a fresh pair
+@feature nether_portal
 @group A
 @commands #24 `qa` places both gun portals; `qa` logs out (kick); log in, shoot a new pair, change dimension (`/execute in minecraft:the_nether run tp qa 0 100 0`); back, shoot a pair, die in another dimension and respawn
 @pass portals gone at once on logout and on dimension change; after each a new shot places a fresh pair; after the respawn case they go within one heartbeat (10 s)
@@ -248,6 +259,8 @@ waitlog \[c3\] portals: \d+ 20
 look `portals:` sequence 4, 2 (after logout), 4, 2 (after the Nether tp), 4 (pg's pair from SQ-PG-01a is the steady 2). The death-and-respawn case is not driven (perfBot respawn untested): leave for a client or a later row
 
 ## SQ-PRT-01 | obsidian frames lit by flint, fire charge, lightning, sneak flint, small frame: no portal, crying obsidian + soul fire
+@family server/player/gameplay
+@feature nether_portal
 @group A
 @commands #17 build a 4x5 obsidian frame in the Overworld; light it with flint and steel (bot `qa`), a fire charge from a dispenser, and lightning (`/summon lightning_bolt` on top of a lit-fire frame); a fresh frame each time; also crouch + flint and steel on the obsidian; flint and steel on the smallest frame Smaller Nether Portals takes (2x3 inside)
 @pass no portal (no `imm_ptl_core:nether_portal_new` entity, no `minecraft:nether_portal` blocks); frame turns to crying obsidian, soul fire in it; `PortalSpawnEvent fired` in the log for each, the full-size frames with `state=Block{minecraft:fire}` (not `nether_portal`: that is Smaller Nether Portals' late event); the small frame also turns to crying obsidian, its portal blocks gone
@@ -315,6 +328,7 @@ count \[cdevtest\] verb=state pos=12[0-4][01],-(60|58),1000 state=minecraft:cryi
 look all ten edge-middle reads crying obsidian (corners stay obsidian: the converter takes only frame blocks beside the interior); soul fire inside each; small frame 1240 too (row: its portal blocks gone)
 
 ## SQ-PRT-05 | despawn at distance: stays at 120, gone within a beat at 140; 2 s beat; despawnDistance 0 never; offline owner at load (boot 2)
+@feature nether_portal
 @group A
 @commands #24 `qa` places a pair, walks (`/tp`) 120 then 140 blocks away, waits 12 s each; set `[portalgun] heartbeatSeconds` 2 and repeat; set `despawnDistance` 0 and repeat at 300 blocks; place a pair, stop the server with `qa` online, start it with `qa` offline (spawn-chunk portals)
 @pass stay at 120; gone within 10 s at 140 (not before the beat); within 2 s with the shorter beat; never with 0; the saved portals of the absent owner go on their first beat
@@ -374,6 +388,8 @@ sleep 2
 look portals: 4 at the start (qa + pg), 4 after 12 s at 120 blocks, 2 after 12 s at 140; with the 2 s beat 4 then 2 within 4 s; with despawnDistance 0, 4 after 12 s at 300 blocks; last line: qa's spawn-chunk pair (x 0, z 10) plus pg's pair. qa stays online to the stop; c3_a2.qb checks the offline-owner half. If the toml edits are not picked up live (Forge watcher), the 2 s and 0 cases read like the 10 s / 128 case: note it, not a mod FAIL
 
 ## SQ-PRT-03 | flint and steel on a 3x3 wall of each mirror-glass block and pane: a breakable mirror on each; breaking a block removes it
+@family server/player/gameplay
+@feature nether_portal
 @group A
 @commands #23 build a 3x3 wall of each `#creativecompat:mirror_glass` block and of each `_panes` member (`/tag`-free: one wall per id); flint and steel on each (sneaking for frosty glass)
 @pass an `imm_ptl_core:breakable_mirror` entity on each wall; breaking one block of a wall removes its mirror
@@ -507,6 +523,8 @@ expect Test passed, count: 51\b
 look 52 walls (29 #creativecompat:mirror_glass, 23 _panes, x 1200 to 1455 at z 1075, frosty glass and pane used sneaking); a count under 52: find which wall has none with `execute positioned <x+1> -59 1075 if entity @e[type=imm_ptl_core:breakable_mirror,distance=..3]`; flint and steel has 64 uses (52 needed)
 
 ## SQ-MJ-03 | 12 bowls of a pack soup fill a jar (1 space each), a 13th is refused; a bowl takes one back; Farmer's Delight pumpkin soup (KubeJS override) the same
+@family server/player/food
+@feature mixed_jars
 @group A
 @commands bot online; `supplementaries:jar`; `/cdevtest use` it 13 times with `corn_delight:corn_soup`, then once with `minecraft:bowl`; `/data get block` the jar; a second jar with 12 + 1 `farmersdelight:pumpkin_soup`
 @pass each of the first 12 clicks leaves an empty bowl in the hand, the 13th leaves the soup; the bowl click gives `corn_delight:corn_soup*1`; the jar NBT `FluidHolder` count 11 after it (12 before); pumpkin soup the same
@@ -544,6 +562,8 @@ reject \[cdevtest\] .*done=0
 look the three FluidHolder lines: corn soup count 12, then 11 after the bowl; pumpkin soup count 12 (field name `count` or `Count`, Moonlight 1.19.2)
 
 ## SQ-MJ-04 | a pump moves nut milk from a Create tank into a jar
+@family server/blocks/food
+@feature mixed_jars
 @group A
 @commands bot online; the SQ-JFP-01b layout at x 5300 (tank of 4000 mB `creativedelight:nut_milk`, pump, one pipe, jar), creative motor 64 RPM; pump east 40 s, then west 40 s; `/data get block` the jar and the tank after each
 @pass after one direction the jar `FluidHolder` holds nut milk (Vintage Delight's nut milk soft fluid, `equivalent_fluids` names `creativedelight:nut_milk`) and the tank is below 4000 mB
@@ -583,6 +603,8 @@ reject (Unknown (item|block|block type|entity)|does not (have|accept)|Incorrect 
 look one phase ends with the jar FluidHolder nut milk (count up to 12) and the tank below 4000 mB; compare with SQ-JFP-01b on the same boot
 
 ## SQ-FF-07 | fruit cuts and whole-from-slices
+@family server/data/food
+@feature food_families
 @group A
 @commands `cdevtest makes` for each slice and whole; `cdevtest food`-free; rdetail of each `_from_whole` and `_from_slices`
 @pass knife: melon 8, pumpkin 8, hamimelon 8, lemon 5 + seeds, orange 5, pineapple 6 + sapling + 50% sapling, mini cantaloupe 4; Create saw the same for hamimelon, lemon, orange, pineapple (no 8-slice pineapple saw); whole from slices, shapeless only: melon 9, pumpkin 9, hamimelon 9, lemon 6, orange 6, pineapple 9, cantaloupe 4; no `minecraft:melon` 3x3, `farmersdelight:pumpkin_from_slices` or 2x2 cantaloupe; a pumpkin broken with a knife drops 8 slices
@@ -612,6 +634,8 @@ look each _from_whole and _from_slices line against the pass column counts
 reject verb=\S+ .*done=0
 
 ## SQ-AV-01 | /recipe give learns nothing; the book stays empty
+@family server/load/gameplay
+@feature advancements
 @group A
 @commands Fake player: `/recipe give rbk1 *`, then `/recipe give rbk1 minecraft:stick`, then `/recipe take rbk1 *`
 @pass both gives answer "No new recipes were learned"; the take answers "No recipes could be forgotten" (nothing was added); boot log has no mixin error naming NoRecipeUnlockMixin
@@ -637,6 +661,8 @@ bootreject NoRecipeUnlockMixin.*(InvalidInjectionException|could not find|failed
 reject (Unknown (item|block|block type|entity)|does not (have|accept)|Incorrect argument for command|Unknown or incomplete command|That position is not loaded|No player was found|no such bot|no such item|Invalid (block state|tag)|\[(zq|s5)\] (error|no player)|\[cdevtest\] .*(done=0|error=))
 
 ## SQ-RFX-31 | float tag members: the wild plants and Botania special flowers float, bees and hummingbirds lose them
+@family server/data/farming
+@feature creative_compat
 @group A
 @commands `/cdevtest tag item creativecompat:physics/floats`, `/cdevtest tag item minecraft:flowers`
 @pass the floats tag lists wild plants (for example `wild_onions` ids of the Delight crops), `botania` special flower ids (with Botania), `immersive_weathering:flower_crown` and the azalea leaf and flower piles; `minecraft:flowers` lists none of the `wild_` items, no Botania special flower, no flower crown
@@ -653,6 +679,8 @@ shell ! grep -nE "(ERROR|Error).*flower_tags" logs/kubejs/server.log
 look the floats tag member list (wild plants, special flowers, crown, piles) and the flowers list without them
 
 ## SQ-RFX-32 | loot tag probe: the chalk tag holds the chalks and the box, under creativeloot
+@family server/data/food
+@feature creative_compat
 @group A
 @commands `/cdevtest tag item creativeloot:loot/chalk`, `/cdevtest tag item creativeloot:loot/golden_food`, `/cdevtest tag item creativeworldgen:loot/chalk`
 @pass the chalk tag lists every chalk stick and the chalk box, the golden food tag lists the golden apple, golden carrot and Golden Food's plain golden foods; the `creativeworldgen:loot/chalk` probe shows an empty or missing tag
@@ -669,6 +697,8 @@ reject verb=tag kind=item tag=creativeworldgen:loot/chalk n=[1-9]\d*
 look the two creativeloot lists are full and the worldgen id has no members
 
 ## SQ-RFX-30 | tags: floats, planter box, flower box, flower and loot tags equal the baseline after the move
+@family server/data/farming
+@feature creative_compat
 @group A
 @commands `/dumpall`; `python3 $INST/tools/dump_diff.py tags $INST/kubejs/exported/baseline_rules_p3a_2026-11-17 kubejs/exported --rename creativeworldgen:loot/=creativeloot:loot/` (or against the dump of the commit c65c5871 jars)
 @pass `TAGS_SAME` for `creativecompat:physics/floats`, `creativecompat:flower_box_plants`, `another_furniture:planter_box_placeables`, `minecraft:flowers`, `minecraft:small_flowers`, `minecraft:tall_flowers`, `creativeloot:loot/chalk` and `creativeloot:loot/golden_food`; any other tag line is explained in the run doc
@@ -688,6 +718,8 @@ shell B="$INST/kubejs/exported/baseline_rules_p3a_2026-11-17"; d() { python3 "$I
 look only the lines of the pack-dump comparison (< pack dump only, > scratch server only) need an explanation; a few from jars built after 2026-11-19 are expected
 
 ## SQ-DRK-08 | sea pickle tea and skewers still read #creativedelight:sea_pickles
+@family server/data/food
+@feature creative_delight_drinks
 @group A
 @commands `/cdevtest tag item creativedelight:sea_pickles`; `/cdevtest uses minecraft:sea_pickle`; `/cdevtest rdetail creativedelight:createmixing/sea_pickle_tea_on_sea_grape`
 @pass the tag holds the sea pickle (and Oceanic's sea pickle slices when that member is on); `uses` lists the sea pickle tea Kettle, mixing and pot recipes; rdetail shows the tag as the pickle ingredient
@@ -708,6 +740,8 @@ reject (Unknown (item|block|block type|entity)|does not (have|accept)|Incorrect 
 look rdetail: the pickle ingredient is #creativedelight:sea_pickles (three of them), not #forge:sea_pickles
 
 ## SQ-CMP-38 | With Snow! Real Magic loaded its fall handles snow; salt layers keep the pack's fall
+@family server/blocks/pack
+@feature creative_compat publish_readiness
 @group A
 @commands Boot 1 (full pack, Snow! Real Magic 6.5.4 in it); two stone pillars at y 115 to 116 with a snow 3 and a salt 3 on top; remove the upper stones; read the landed blocks and the log
 @pass log line `Snow! Real Magic loaded: snow falls by its snowGravity` once; the snow lands as `minecraft:snow` at y 116; the salt lands as `vintagedelight:salt[layers=3]` at y 116 (never snow); no `creativecompat:falling_layer` entity for the snow
@@ -783,6 +817,8 @@ reject (Unknown (item|block|block type|entity)|Incorrect argument for command|Un
 look the layer stack: 8 -> 4 after the first fire (saltMeltSnowLayers 4, melting.md section 1; the 2026-11-17 text said 3) -> air after the second; the snow block -> snow[layers=4]; blue ice unchanged (not saltable: the dispenser drops the dust, salt.md B2; the dust count in its inventory and any dropped item are only recorded); dust 8 -> 6 in the snow dispenser
 
 ## SQ-PL-01 | tableware in the coaster tags
+@family server/load/food
+@feature placeable_food
 @group A
 @commands Boot; `/dumptags item`; check `brewinandchewin:placeable_on_coaster` and `creativedelight:placeable_on_coaster` hold `handcrafted:wood_cup`, `fantasyfurniture:decorations/tankards_milk`, `supplementaries:goblet`; `[placeable]` line in the server log
 @pass all three in both tags; `[placeable] ... placeable_on_coaster=365` (2026-11-22 catalog, less items of absent mods) and no `not item ids` warning
@@ -797,6 +833,8 @@ shell grep -h "\[placeable\]" logs/kubejs/server.log | tail -3; true
 look both tags list all three items; the [placeable] counts line has placeable_on_coaster near 365 and no warning
 
 ## SQ-CMP-44 | full pack: the moved tier tags hold what they held before the move
+@family server/data/pack
+@feature creative_compat
 @group A
 @commands Boot 1; read all 28 surface tiers and `creativecompat:vein_undo_denied`; compare each count with the last dump (`kubejs/exported/tags/block_tags.json`, taken before the move)
 @pass every tier and the deny tag have the dump's member count, or a difference that a later pack change explains (name it); `t.overlaps` logs no new `BlockRunner tier` overlap; no KubeJS script error
@@ -842,6 +880,8 @@ shell grep -c "BlockRunner tier" logs/kubejs/server.log; true
 look each `verb=tag ... n=` count against the dump count printed by the shell step (same tag name); the overlap count as in the last full-pack run (0 expected)
 
 ## SQ-PTH-06b | items and orbs into a lone web and a cube top; held 30 s; one web broken (fall the same tick); the rest kept for the restart
+@family server/entities/gameplay
+@feature blockrunner
 @group A
 @commands As SQ-PTH-06r/-07r: items and orbs into a lone web and the cube; wait 30 s; break the web; also restart with items held
 @pass held items and orbs stay put (NoGravity, same position over 30 s), age and despawn as before; web broken: they fall the same tick; after a restart still held
@@ -882,6 +922,7 @@ look i6a and i6c: same positions and ng=true at both reads 30 s apart; i6b: y dr
 reject \[cdevtest\] verb=\S+ .*error=
 
 ## SQ-GSH-09 | mid-tier chest tables roll glass shards, mostly dirty or clear
+@feature glass_shards
 @group A
 @commands `/loot spawn` minecraft:chests/simple_dungeon 40 times at a cleared spot, then `/cdevtest items` there
 @pass `quark:dirty_shard` or `quark:clear_shard` among the items (about 12 of 40 rolls carry 1 to 3 shards); colored shards, if any, fewer than dirty plus clear; `/loottuning` lists the `glass shards` pool add for 12 tables
@@ -903,6 +944,8 @@ reject (Unknown (item|block|block type|entity)|Incorrect argument for command|Un
 look dirty plus clear shards outnumber the colored ones
 
 ## SQ-BBQ2-08 | shulkers drop one mollusk with a knife; End's meat recipes and cans take the mollusk
+@family server/player/food
+@feature item_merges
 @group A
 @commands 30 knife kills of a shulker through `loot spawn` by a knife bot; then recipe dumps: End's meat-to-slice cut gone, Ender's cut kept, the stuffed shulker (pot and heatless), Canned Shulker Flesh, End's roasted shulker meat
 @pass the dropped items are only `endersdelight:shulker_mollusk` (30, one per roll) and shulker shells, no `ends_delight:shulker_meat`; `ends_delight:food/shulker_meat_slice` not found; `endersdelight:cutting/shulker_filet` mollusk -> 2 filets; both stuffed shulker recipes, the canned shulker recipes and the roasted shulker meat smelting take the mollusk (or filet), none names End's meat
@@ -944,6 +987,8 @@ look eat Canned Shulker Flesh about 6 times: Nausea every time, Levitation II on
 > pbot remove q8k
 
 ## SQ-JFP-01c | control: the same pump layout moves water from tank to tank (no jar)
+@family server/entities/food
+@feature mixed_jars
 @group A
 @commands As SQ-JFP-01b one row south (z+6), with a second, empty Create fluid tank in place of the jar
 @pass after one direction the far tank holds water and the near one is below 4000 mB
@@ -984,6 +1029,7 @@ reject (Unknown (item|block|block type|entity)|does not (have|accept)|Incorrect 
 look one phase ends with the far tank holding water; if neither does, the layout is at fault
 
 ## SQ-MELT-17 | frozen decor (E1): snowy stone blocks melt into the plain block, same shape and facing
+@family server/player/gameplay
 @group A
 @commands A torch 2 from each, lit room: `immersive_weathering:snowy_stone_stairs[facing=east,half=top]`, `immersive_weathering:snowy_cobblestone_slab[type=top]`, `immersive_weathering:snowy_stone_brick_wall` between two stone brick walls, `immersive_weathering:snowy_stone_vertical_slab` (any type but the default), `immersive_weathering:snowy_chiseled_stone_bricks`. Probe each with `cdevtest state` every 20 s for 3 minutes
 @pass `minecraft:stone_stairs[facing=east,half=top]`, `minecraft:cobblestone_slab[type=top]`, `minecraft:stone_brick_wall` keeping its side connections, `quark:stone_vertical_slab` with the same type, `minecraft:chiseled_stone_bricks`; none becomes air or a full block
@@ -1039,6 +1085,7 @@ reject \[cdevtest\] verb=(\S+ done=0|pbot\.\S+ .*error=)
 > pbot remove m17
 
 ## SQ-MELT-12 | Nether (G11): packed ice, cryosol, ice and snow melt on their own with no source; blue ice and permafrost only beside lava
+@family server/nether/player
 @group A
 @commands In the Nether on netherrack, far from lava (16+ blocks, no lava above or below): `setblock` `minecraft:packed_ice`, `immersive_weathering:cryosol`, `minecraft:ice`, `minecraft:blue_ice`, `immersive_weathering:permafrost`; a second `minecraft:blue_ice` with a lava source touching it. Probe every 20 s for 5 minutes
 @pass ice -> air within about 1 minute (melt tick every 15 to 25 ticks, chance 0.4); packed ice -> ice -> air, cryosol -> dirt, each step within about 1 minute (chance 0.4 per tick, the slow tier too, owner 2026-11-17); the lone blue ice and permafrost unchanged; the blue ice touching lava -> packed ice (then melts on as packed ice)
@@ -1088,6 +1135,7 @@ reject \[cdevtest\] verb=(\S+ done=0|pbot\.\S+ .*error=)
 > pbot remove m12
 
 ## SQ-MELT-14 | the End (G11): every source melts only touching blocks
+@family server/end/player
 @group A
 @commands In the End on end stone (forceload): `minecraft:ice` with a torch 2 away (lit), the same with a torch touching; `minecraft:snow[layers=8]` with magma 2 away and another with magma touching; `minecraft:ice` with a `salt:salt_block` touching; `minecraft:packed_ice` with lava 2 away and another with lava touching. Probe every 20 s for 5 minutes
 @pass the ice with the torch at 2 and the snow with magma at 2 unchanged; the torch-touching ice -> water; the magma-touching snow gone at once on placement; the salted ice -> water; packed ice with lava at 2 unchanged, touching -> ice
@@ -1155,6 +1203,7 @@ reject \[cdevtest\] verb=(\S+ done=0|pbot\.\S+ .*error=)
 > pbot remove m14
 
 ## SQ-MELT-18 | frozen decor (E1): frosty glass, pane, grass, fern, frost, thin ice, icicle
+@family server/player/gameplay
 @group A
 @commands A torch 2 from each: `immersive_weathering:frosty_glass`, `immersive_weathering:frosty_glass_pane` between two glass blocks, `immersive_weathering:frosty_grass` and `frosty_fern` on grass blocks, `immersive_weathering:frost` on a stone wall face, `immersive_weathering:thin_ice` on water, `immersive_weathering:icicle` hanging from stone. In the Nether: `immersive_weathering:thin_ice` on netherrack, no source. Probe every 20 s for 4 minutes
 @pass `minecraft:glass`, `minecraft:glass_pane` (connected east and west), `minecraft:grass`, `minecraft:fern`, frost -> air, thin ice -> `minecraft:water[level=0]`, icicle -> air; Nether thin ice -> air
@@ -1234,6 +1283,7 @@ reject \[cdevtest\] verb=(\S+ done=0|pbot\.\S+ .*error=)
 > pbot remove m18n
 
 ## SQ-MELT-16 | magma-like blocks (G11): Molten Nether Bricks melt snow like magma
+@family server/nether/player
 @group A
 @commands Boot log: `[melting] random ticks on for N extra blocks` (10 with Immersive Weathering and Architect's Palette) and `[melting] tags:` (magma 2). `architects_palette:molten_nether_bricks` on stone; `minecraft:snow[layers=4]` placed 2 away; `minecraft:snow[layers=8]` 3 away; `minecraft:packed_ice` 2 away. Probe every 20 s for 5 minutes
 @pass the snow at 2 is air at once; the snow at 3 loses layers one at a time; the packed ice -> ice within about 10 minutes (slow chance, slowMagmaRange 2); the source-driven fire line of the boot log names the bricks (light 3)
@@ -1279,6 +1329,7 @@ reject \[cdevtest\] verb=(\S+ done=0|pbot\.\S+ .*error=)
 > pbot remove m16
 
 ## SQ-MELT-15 | no ordinary fire in the End (G11): flint and steel, fire charge, setblock, lava spread refused; soul fire allowed; old fire goes out
+@family server/end/jarsets
 @group A
 @commands In the End (forceload), a survival bot or `execute as` a player: flint and steel on end stone; a fire charge from a dispenser at end stone; `setblock ~ ~1 ~ minecraft:fire` on netherrack placed there; a lava source beside planks for 5 minutes at `randomTickSpeed 100`; `setblock` `minecraft:soul_fire` on soul sand. Then `[melting] endNoFire = false` (restart), `setblock minecraft:fire` on netherrack, `endNoFire = true` again (restart), probe that block for 30 s. Overworld control: flint and steel on netherrack
 @pass End: no `minecraft:fire` block ever appears (`execute if block` false after each), the planks never burn; soul fire stays; the old fire is air within 2 s of the restart's first tick; Overworld fire lights; no ERR naming `EndFireMixin` and no mixin apply failure in latest.log
@@ -1351,6 +1402,7 @@ reject \[cdevtest\] verb=(\S+ done=0|pbot\.\S+ .*error=)
 > execute in minecraft:the_end run fill 0 100 0 63 106 47 minecraft:air
 
 ## SQ-MELT-23 | melting still works under the new tag namespace
+@family server/player/gameplay
 @group A
 @commands block tag dumps `/cdevtest tag block creativecompat:melting/salt`, `/fire`, `/saltable`, `/meltable` and the biome tag `/cdevtest tag biome creativecompat:melting/hot` (a biome tag, not a block tag); salt block beside ice and snow with `gamerule randomTickSpeed 3`; grep latest.log for `[melting] tags:`
 @pass the block tag dumps are non-empty with the same counts as before the move (compare SQ-MELT-09 / -16), the biome tag non-empty; `[melting] tags:` line present; ice and snow beside salt melt; `/cdevtest tag block creativecommon:melting/salt` is empty or absent; `creativecommon.tooltip.saltable` key unused
@@ -1421,6 +1473,7 @@ expect SQ-MELT-23-molten_ice3_water$
 look tag counts match the pre-move dump (salt 40, fire 123, saltable 44, meltable 35); the old creativecommon tags are empty; salt and Molten Nether Bricks melt as SQ-MELT-01 / -02 (the bootexpect counts may move when a mod adds members: compare with the r1124 boot line)
 
 ## SQ-MELT-21 | carry-over, merge: old Common [melting] copied into an existing Compat toml without [melting]
+@family server/jarsets/gameplay
 @group A (full pack, fixture tomls)
 @commands before boot put `old_creativecommon-common.toml` (saltRange 2, endNoFire false) as `config/creativecommon-common.toml` and `compat_without_melting.toml` as `config/creativecompat-common.toml`; boot; read both files and the log
 @pass `config/creativecompat-common.toml` `[melting]` has saltRange = 2 and endNoFire = false; `config/creativecommon-common.toml` has no `[melting]` after the boot; latest.log has `[swaps] config sections [melting] merged`; no WARN naming `[melting]`; no `Missing`, `missing registry` or `unknown` line naming `creativecommon:glass_shards` or `creativecommon:melting`
@@ -1446,6 +1499,7 @@ shell cp config/creativecompat-common.toml config/creativecompat-common.toml.mel
 look merged line names [melting]; the Compat [melting] keys printed show saltRange = 2, endNoFire = false (the carried files are kept as *.melt21)
 
 ## SQ-MELT-22 | carry-over, new file: no Compat toml, Common's [melting] carried whole
+@family server/jarsets/gameplay
 @group A (full pack, fixture tomls)
 @commands as SQ-MELT-21 but only `old_creativecommon-common.toml` is put in `config/` (no `creativecompat-common.toml`)
 @pass Compat's new toml has `[melting]` with saltRange = 2 and endNoFire = false; Common's file has no `[melting]`; latest.log has `[swaps] config sections [melting] carried over`; no `Missing` / `missing registry` line naming `creativecommon:glass_shards`
@@ -1470,6 +1524,7 @@ shell cp config/creativecompat-common.toml config/creativecompat-common.toml.mel
 look carried-over line names [melting]; COMPAT-TOML-CREATED; the printed Compat [melting] keys show saltRange = 2, endNoFire = false
 
 ## SQ-MELT-24 | End refuses fire with Compat's EndFireMixin (enable key `[mixins] endFire`) and `[melting] endNoFire`
+@family server/end/jarsets
 @group A
 @commands in the End place a torch-lit fire block (`setblock ~ ~ ~ minecraft:fire`) and flint-and-steel it with a bot; then `qrun.py toml config/creativecompat-common.toml melting endNoFire false` and repeat
 @pass endNoFire true: no fire in the End and no sound; false: fire is placed; latest.log has no `EndFireMixin` apply error
@@ -1520,6 +1575,8 @@ restart
 look endNoFire true: setblock refused, flint and steel placed nothing, soul fire kept; false: both fires placed; sound by hand only (not judged here)
 
 ## SQ-RFX-33 | boot on the P4 jars: recipe, tag and can food dumps unchanged, no dict error
+@family server/data/food
+@feature creative_compat
 @group A
 @commands Boot on the P4 Common, Compat and Delight jars; `/dumpall`; `python3 $INST/tools/dump_diff.py recipes|tags|food $INST/kubejs/exported kubejs/exported`
 @pass no `[block_dict] Missing/invalid` line naming a new pass-through key, no `ReferenceError`, `is not defined` or `Cannot read property` from `neoCraftHelper.js`, `create_salting.js`, `passthrough_tags.js` or a `can_types.js`; `[salt] Create salting: N mixes added, M ... removed` as before; `[cans] registered N generated cans` with no `could not register`; recipe count and ids the same as the pack dump (the Create salting mixes and the Barbeque's skewering and Farmer's Delight axe salvaging recipes among them); every `creativecompat:passthrough*` block tag the same (Power Grid and Snow! Real Magic! entries aside); every `canned_` food keeps its nutrition, saturation, remainder and effects (effects capped at level I aside)
@@ -1541,6 +1598,7 @@ shell ! python3 "$INST/tools/dump_diff.py" tags "$INST/kubejs/exported" kubejs/e
 look the recipe and tag diffs: RECIPES_SAME and TAGS_SAME, or every line explained by a jar built after the pack dump (none from this change). Expected from later commits in the installed jars: the 12 wood composters moved `creativecommon:<wood>_composter` -> `creativedelight:<wood>_composter` (plan_wave2_publish.md W2-9) and `creativecompat:weathered_cardboard_box` -> `creativeengineering:weathered_cardboard_box`; their recipe and tag lines are not this change
 
 ## SQ-TP-30 | changed config numbers (server half; ConfigSyncPacket to a client is CQ)
+@feature immersive_portals
 @group A
 @commands whole mod: run the phase rows that use `tempad-common.toml` numbers with changed values (`qrun.py toml` in `tempad-common.toml`: `[timedoor] cost_per_door=10`, `[timedoor] time_in_world=100`, `[tempad] capacity=2000`); restart
 @pass door cost, door life (5 s) and Tempad capacity follow the toml; the client shows the same values (ConfigSyncPacket)
@@ -1569,6 +1627,8 @@ waitlog \[ztp\] doors total 20
 expect \[ztp\] doors total 0
 
 ## SQ-TP-27 | 
+@family server/data/gameplay
+@feature immersive_portals
 @group A
 @commands whole mod: `/cdevtest rdetail tempad:` (every `tempad:` recipe); `/give` every `tempad:` item; check the creative tab; `allow_location_saving=false`, restart, open New Location
 @pass every recipe loads, none with a missing tag; every item has a name (no `item.tempad.` key in a hover on the client, CQ-TP-15); with saving off the New Location app is gone from the app bar (and its hotkey opens nothing)
@@ -1629,6 +1689,7 @@ reject \[ztp\] (error|unknown subcommand)
 look shell: 0 recipe parse errors; reg n= equals the 21 given items plus any block-only ids; a give count under 21 names a missing item; if apps still lists tempad:new_location the watcher missed the write: set allow_location_saving = false before a boot (r1107tp a4)
 
 ## SQ-TP-22 | 
+@feature immersive_portals
 @group A
 @commands fixes 2 and 2b: `qrun.py toml` `tempad-common.toml` `allow_intradimensional_travel=false`, restart, Teleport to a same-dimension location; set it back, add a scratch datapack tag `data/tempad/tags/dimension_type/intradimensional_travel_not_supported.json` with `minecraft:overworld`, `/reload`, try again; set `allow_interdimensional_travel=false`, try a Nether location; give the scratch tag file to `leaving_not_supported` and then `entering_not_supported` and try the Nether location each time
 @pass no door opens in any of the five cases, chronons unchanged; latest.log has no exception; the message text is checked in CQ-TP-12
@@ -1698,6 +1759,7 @@ reject (?i)exception.*tempad
 look if the first two cases open a door (message none), the config watcher missed the in-place write: rerun them with the toml set before a boot (r1107tp a4 / a5)
 
 ## SQ-TP-28 | 
+@feature immersive_portals
 @group A
 @commands whole mod: Chronon Cell, Battery and Creative Chronometer: carry a generator with an empty cell, then the charged cell (and a battery) with an empty Tempad; carry the Creative Chronometer and open 5 doors; add `tempad:tempad` to a scratch `tempad:auto_charge_blacklist` tag, `/reload`, carry it with a charged cell
 @pass the cell fills from the generator, then the Tempad fills from the cell / battery (cell drains); Creative Chronometer doors cost nothing and the bar shows infinite; the blacklisted Tempad stays empty
@@ -1774,6 +1836,8 @@ reject verb=\S+ .*done=0
 look chr reads in order: cell 0 then rising with the generator; Tempad rose from the cell and battery (cell and battery drained); the 5 creative-chronometer doors opened with chronons 0 -> 0 (no cost); last read: blacklisted Tempad stays 0 while the cell keeps 2000
 
 ## SQ-GR-45 | echo, felsic ingot, dragon and air brake assemblies read the config; an edit applies after /reload
+@family server/data/gear
+@feature gear_tuning
 @group A
 @commands boot; grep the server log for `[NCH.cfg]`; edit `[crafting.dragon_helmet] loops` to 3 and `[crafting.echo_sword] lavaMb` to 500; `/reload`; rdetail both; put the values back
 @pass at boot no `[NCH.cfg] no ...` warning naming `ECHO_`, `DRAGON_`, `FELSIC_INGOT` or `AIR_BRAKE` and no `overridden` line for them; after the edit two `overridden` lines (`CRAFTING.DRAGON_HELMET.loops ... 2 -> 3`, `CRAFTING.ECHO_SWORD.lavaMb ... 250 -> 500`); JEI shows 3 loops for the dragon helmet and 500 mB lava for the echo sword

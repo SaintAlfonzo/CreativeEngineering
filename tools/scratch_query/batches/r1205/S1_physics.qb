@@ -4,6 +4,8 @@
 
 @@section 1
 @@title S1 item physics (r1205)
+@@family server/entities/gameplay
+@@feature item_physics
 @@date 2026-12-04
 @@reviewed 2026-12-04
 @@jars creativecompat
@@ -142,6 +144,7 @@ sleep 20
 > kill @e[type=minecraft:item,x=11639,y=-64,z=11023,dx=20,dy=8,dz=4]
 
 ## SQ-IP-26 | Item physics: burning TNT items hurt a player on Peaceful
+@family server/player/gameplay
 @group A
 @commands `difficulty peaceful`; a vulnerable bot 2 blocks from the lava; a TNT item dropped into the lava
 @pass IP-11: the bot's health is below 20 after the blast

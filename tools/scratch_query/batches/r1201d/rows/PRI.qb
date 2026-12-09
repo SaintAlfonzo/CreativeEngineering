@@ -4,6 +4,8 @@
 
 @@section 1
 @@title Priority run: everything since the 1.1.05 snapshot (updated 2026-10-31, run this BEFORE the rest of the queue)
+@@family client/tooltips/farming
+@@feature creative_common
 @@code kubejs/data/creativedelight/kubejs development/creativeDelight/src/main/resources/kubejs_startup/creativedelight development/creativeDelight/src/main/resources/assets/creativedelight kubejs/startup_scripts/removed kubejs/server_scripts development/creativeEngineering/src/main/resources/kubejs_startup/creativeengineering/items/misc_items.js development/creativeCompat/src/main/java/com/SaintAlfonzo/creativecompat/compat/WthitPotContents.java development/creativeCompat/src/main/java/com/SaintAlfonzo/creativecompat/compat/WthitSilkTouch.java development/creativeCompat/src/main/java/com/SaintAlfonzo/creativecompat/compat/PottableTooltip.java development/creativeCompat/src/main/java/com/SaintAlfonzo/creativecompat/compat/BotanistPot.java development/creativeCompat/src/main/java/com/SaintAlfonzo/creativecompat/compat/BotanistPotClient.java development/creativeCompat/src/main/resources/waila_plugins.json kubejs/generation_scripts/wthit/silk_touch_blocks.json kubejs/data/creativecommon/kubejs/tags/wthittags.js development/creativeBrewing/src/main/resources/META-INF/mods.toml development/creativeBrewing/members/vinery/src/main/resources/META-INF/mods.toml development/creativeBrewing/members/brewin/src/main/resources/META-INF/mods.toml development/creativeCommon/src/main/java/com/SaintAlfonzo/creativecommon/util/ModDisplayNames.java kubejs/client_scripts kubejs/generation_scripts/names
 @@phase priority
 @@date 2026-10-31
@@ -37,6 +39,7 @@
 @@text
 @@table
 ## SQ-PRI-01 | Brewin' tags moved to CD; emptied pack scripts silent
+@family server/data/food
 @group A
 @commands (r1101 PASS; no 'Supreme Pizza' item exists, use `brewinandchewin:pizza`; the two emptied scripts are comment-only stubs, not empty files) `/dumptags`; grep latest.log for `brewinandchewin/tags.js`, `Error occurred while handling event`; `kubejs/server_scripts/tags/cookingtags.js` and `cooking/cooking.js` are now empty files
 @pass `#brewinandchewin:cooked_horror_lasagna_meats` holds beef, mutton, beef patty, cooked mutton chops; the soup-veggie cooked tag holds kimchi; the pizza topping tag holds the bell peppers; no tag or recipe error from the two emptied scripts; Supreme Pizza, Ham and Cheese Sandwich, Scarlet Pierogi recipes still load (recipe dump)
@@ -61,6 +64,7 @@ look lasagna meats = beef, mutton, beef patty, cooked mutton chops; kimchi in th
 reject verb=\S+ .*done=0
 
 ## SQ-PRI-02 | Floral Enchantment large pots: recipe gone, block kept
+@family server/blocks/food
 @group A
 @commands recipe dump and `/give @s floralench:` large pot ids (31)
 @pass the Floral Enchantment large pot recipe is gone; the 31 large pots are not in JEI or the creative tabs; a pot placed with `/setblock` still renders and keeps its plant
@@ -75,6 +79,7 @@ look no floral large pot recipe; the setblock works or names the real id (`flora
 reject verb=\S+ .*done=0
 
 ## SQ-PRI-03 | JRFTL gone
+@family server/data/food
 @group A
 @commands boot; `ls mods config \| grep -i jrftl`; grep latest.log for `jrftl`
 @pass no JRFTL jar and no `jrftl-common.toml`; no log line naming jrftl; rotten flesh in a Create or IE recipe is unchanged (prepared flesh route, SQ-JRFTL-01)
@@ -133,6 +138,7 @@ shot grass_silk
 look glass, ice, iron ore: green "Silk Touch Required: True"; grass: yellow "Drops Differently"; dirt, oak log: no line; no book icon; silk pickaxe rows per WL-37
 
 ## CQ-PRI-02 | powdered sugar block texture
+@family client/world/pack
 @group client
 @commands look at the Powdered Sugar block (`creativeengineering:powdered_sugar_block`); JEI
 @pass the new texture, no missing texture, edge tiling seamless

@@ -4,6 +4,8 @@
 
 @@section 1
 @@title SQ-CBP Creative Brewing polish: absent-mods fixes, effects into Common, gear rows into Equipment, 2026-11-06 ([plan_cb_polish.md](../plan_cb_polish.md) 1 to 3, TODO `creativebrewing/publish #11` to `#19`)
+@@family server/worldgen/features
+@@feature creative_brewing
 @@date 2026-11-06
 @@jars creativebrewing creativecommon creativedelight creativeequipment
 @@sources feature_writeup/plans_archive/plan_cb_polish.md
@@ -61,6 +63,7 @@ shell grep -h "absent mods.*\(Item.of\|Fluid.of\)" logs/kubejs/server.log | head
 reject verb=\S+ .*done=0
 
 ## SQ-CBP-04 | chain + Immersive Weathering: compost skips absent compat folders
+@family server/worldgen/weather
 @group B (chain + Immersive Weathering)
 @commands as SQ-CBO-34
 @pass no `[compost] values for items that do not exist` naming `immersive_weathering:<mod>/...`; a `[compost] skipped N values for items of absent mods` line
@@ -73,6 +76,7 @@ shell grep -h "\[compost\]" logs/kubejs/startup.log logs/kubejs/server.log | cut
 shell grep -h "\[compost\] skipped [0-9]* values for items of absent mods" logs/kubejs/startup.log logs/kubejs/server.log
 
 ## SQ-CBP-05 | full pack: absent-mods once per load, no prune of full-pack recipes, removed 1328
+@family server/jarsets/food
 @group A (full pack)
 @commands boot; `grep -h "absent mods\|\[NCH\] removed\|Empty array" logs/kubejs/*.log logs/latest.log`; `/dumpall`, recipe count; SQ-CBC-04
 @pass `[absent mods]` printed once per load; no `[NCH] removed` line (or only recipes whose tag is empty in the full pack too); removed recipes 1328 as before
@@ -126,6 +130,7 @@ look Items: potions show creativebrewing:/kubejs: Potion strings or remapped one
 reject verb=\S+ .*done=0
 
 ## SQ-CBP-07 | config carry-over: effects and magic_resistance into Common, copper_poisoning into Equipment
+@family server/jarsets/food
 @group A (full pack, config)
 @commands boot with the current `config/`; diff `config/creativecommon-common.toml`, `config/creativeequipment-common.toml`, `config/creativebrewing-common.toml` against `configs_edited/root_config/`
 @pass End state only: `[effects]` and `[magic_resistance]` in the Common file with the edited values; `[copper_poisoning]` in the Equipment file; CB's file keeps `[members]`, `[alcohol]` only. The carry-over itself (its `[swaps] config sections ... merged` line) is not testable here: the scratch server copies the already-migrated `config/`, and the migration shipped in 1.2.00 and has run on both machines (owner, 2026-11-18, the ruling that superseded SQ-CAL-09 and SQ-CBJ4-02)
@@ -218,6 +223,7 @@ shell if grep -qE "\[creativeequipment\] mod data packs on: \[[^]]*felsic_gear" 
 reject verb=\S+ .*done=0
 look shell: transition items (37); pack line on: [felsic_gear] (p6f) or off (mod not loaded): [felsic_gear] (p6); [absent mods] counts sophisticatedbackpacks (2 rows)
 ## SQ-CBP-11 | transitions in Equipment (37); felsic_gear pack on; no incomplete or duplicate error; felsic ore in End highlands; block drops 1-2 scrap
+@family server/end/worldgen
 @phase worldgen
 @group B (full pack, fresh world, seed 8675309)
 @commands full pack with Engineering + Equipment + Common of 18:35: `grep -h "transition items\|end gear transition\|mod data packs" logs/kubejs/startup.log logs/latest.log`; `> datapack list`; `> zq bytype create:sequenced_assembly`; `> execute in minecraft:the_end run locate biome minecraft:end_highlands`, tp there, `> zq census felsic_gear:felsic_block` (or `fill`-scan probe) over a few chunks; break a felsic block with a netherite pickaxe (fake player)
@@ -257,6 +263,7 @@ look Equipment 37 transitions, Engineering count lower; felsic_gear pack enabled
 reject verb=\S+ .*done=0
 
 ## CQ-CBP-02
+@family client/world/food
 @group client (full pack)
 @commands JEI: Felsic Scrap, echo pickaxe / axe / shovel / hoe, air brake; hold each tier shield (copper to dragon) and block; a felsic and a dragon sequenced assembly page
 @pass sprites show (echo tools animated as before); shields render their tier pattern in hand and on block (entity textures now in the Equipment jar); incomplete items show gray sprites
@@ -285,6 +292,7 @@ do {"walk": 10, "keys": "use"}
 shot block_pose
 look sprites show (echo tools animated as before); shields render their tier pattern in the hotbar and the block pose; the felsic and dragon sequenced assembly pages (incomplete items grey) by JEI by hand
 ## CQ-CBP-01
+@family client/world/farming
 @group client (full pack)
 @commands JEI: Night Vision and Phantom Bane effect pages (JEED), netherite and dragon armor tooltips, Magic Resistance potion tooltip mod name; drink a Brewin' drink (Intoxication HUD icon); hover a Vinery wine
 @pass echo armor listed as a provider; set bonus lines as before; potions say Creative Common; HUD icon shows; compound effect lines ("Compound of: ...") as before

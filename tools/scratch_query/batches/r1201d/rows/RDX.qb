@@ -4,6 +4,8 @@
 
 @@section 1
 @@title SQ-RDX Rustic member items, 2026-11-01 ([rustic_delight.md](../rustic_delight.md) 5.10; TODO `creativedelight/members #11 #15 #16 #20 #25 #26`, `framework #12`)
+@@family server/data/food
+@@feature rustic_delight
 @@date 2026-11-01
 @@jars creativedelight
 @@sources feature_writeup/rustic_delight.md
@@ -17,6 +19,7 @@
 @@text
 @@table
 ## SQ-RDX-01 | Rustic member (baked): no recipe or NCH error
+@family server/load/food
 @group A
 @commands (RERUN: nested jar 2026-11-02, run plan in SQ-CDJ5) Boot; `grep -n "rusticdelight\|Rustic Delight upstream" logs/latest.log \| grep -i "error\|exception\|data:" \| head`; `grep -n "rusticdelight\|pizza\|golden_coffee" logs/kubejs/server.log \| grep -i "error\|warn" \| head`
 @pass "Rustic Delight upstream data: N files" line; no recipe parse error; no `incomplete(...) not registered`; no NCH warning

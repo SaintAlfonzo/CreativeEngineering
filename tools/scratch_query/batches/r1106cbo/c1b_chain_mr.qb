@@ -1,5 +1,7 @@
 # r1106cbo boot 1 restart: copper_poisoning off, magic_resistance reductionPerLevel 0.5 (SQ-CBO-05)
 ## SQ-CBO-05 | config read: Magic Resistance 0.5 per level
+@family server/entities/pack
+@feature creative_brewing
 bootreject Incorrect key|correcting
 > forceload add 0 0
 sleep 2

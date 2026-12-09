@@ -4,6 +4,8 @@
 
 @@section 1
 @@title S1 Nether portal (r1205)
+@@family server/nether/player
+@@feature nether_portal
 @@date 2026-12-04
 @@reviewed 2026-12-04
 @@jars creativemagic creativecommon
@@ -87,6 +89,7 @@ expect verb=count block=imm_ptl_core:nether_portal_block n=0\b
 reject (\[cdevtest\] .*(done=0|error=)|Unknown or incomplete command|Incorrect argument for command)
 
 ## SQ-NP-03 | Nether portal: Flint and Terrasteel on a frame in the End (finding F2)
+@family server/end/player
 @group A
 @commands an obsidian frame on a platform in the End, lit with Flint and Terrasteel by a bot standing there
 @pass NP-11 is an observation for the owner: LOOK whether portal blocks form (count) and, if they do, where a walk through leads (the bot's dimension after it)
@@ -118,6 +121,7 @@ look NP-11: portal blocks counted above (0 or 6), and the bot's dimension after 
 > execute in minecraft:the_end run forceload remove 300 300 331 331
 
 ## SQ-NP-04 | Nether portal: a portal that stood before the feature still carries a player
+@family server/blocks/gameplay
 @group A
 @commands an obsidian frame filled with `minecraft:nether_portal` blocks by `fill` (as an old world holds them, no ignition), a bot inside for 200 ticks
 @pass NP-12: the bot's dimension reads the_nether

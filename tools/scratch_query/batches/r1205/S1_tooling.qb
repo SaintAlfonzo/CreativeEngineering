@@ -3,6 +3,8 @@
 
 @@section 1
 @@title S1 pack tooling (r1205)
+@@family server/load/pack
+@@feature pack_tooling
 @@date 2026-12-04
 @@reviewed 2026-12-04
 @@jars creativecommon creativedevtools
@@ -35,6 +37,7 @@ shell ! grep -E '\[s1nch\]' logs/kubejs/server.log
 expect \] S1TL TL02DONE$
 
 ## SQ-TL-12 | /dumpall: every dump done, exports written
+@family server/data/pack
 @group A
 @commands `/dumpall`; list `kubejs/exported/` files newer than the command
 @pass TL-07: `[dumpall] all N dumps done` (22 on 2026-11-26; the writeup says 22) with no `failed`; at least 20 files under kubejs/exported/ written by it

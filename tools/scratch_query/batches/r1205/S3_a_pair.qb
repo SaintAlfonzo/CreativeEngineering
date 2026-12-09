@@ -4,6 +4,8 @@
 
 @@section 1
 @@title S3a camera bag slot count from the server (r1205w)
+@@family client/world/gear
+@@feature camera_bags
 @@date 2026-12-04
 @@reviewed 2026-12-04
 @@jars creativeequipment creativedevtools

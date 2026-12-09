@@ -4,6 +4,8 @@
 
 @@section 1
 @@title SQ-CDJ7 Creative Delight member open rows, 2026-11-03 (CD and Creative Brewing jars installed 2026-11-03 00:08)
+@@family server/data/food
+@@feature salt
 @@date 2026-11-03
 @@jars creativecommon creativedelight
 @@code config/creativedelight-common.toml#maxFlavors,grilled development/creativeCommon/src/main/java/com/SaintAlfonzo/creativecommon/swap development/creativeCommon/src/main/java/com/SaintAlfonzo/creativecommon/trader/client development/creativeCompat/src/main/java/com/SaintAlfonzo/creativecompat/melting development/creativeDelight/members/barbeques/src/main development/creativeDelight/members/delightful development/creativeDelight/members/golden development/creativeDelight/members/oceanic/src/main development/creativeDelight/members/oceans development/creativeDelight/members/rustic/src/main development/creativeDelight/members/salt development/creativeDelight/members/vintage development/creativeDelight/src/main/java/com/SaintAlfonzo/creativedelight/CDConfig.java development/creativeDelight/src/main/java/com/SaintAlfonzo/creativedelight/campfire development/creativeDelight/src/main/java/com/SaintAlfonzo/creativedelight/client development/creativeDelight/src/main/java/com/SaintAlfonzo/creativedelight/compat development/creativeDelight/src/main/java/com/SaintAlfonzo/creativedelight/cooking development/creativeDelight/src/main/java/com/SaintAlfonzo/creativedelight/food development/creativeDelight/src/main/java/com/SaintAlfonzo/creativedelight/salt development/creativeDelight/src/main/resources/data/creativedelight/swaps development/creativeDelight/src/main/resources/kubejs_startup development/creativeDelight/src/main/resources/packs/incubation kubejs/data/creativedelight/kubejs/_worldgen kubejs/data/creativedelight/kubejs/alexsmobs kubejs/data/creativedelight/kubejs/barbequesdelight kubejs/data/creativedelight/kubejs/brewinandchewin kubejs/data/creativedelight/kubejs/create kubejs/data/creativedelight/kubejs/creativedelight kubejs/data/creativedelight/kubejs/delightful kubejs/data/creativedelight/kubejs/farmersdelight kubejs/data/creativedelight/kubejs/goldenfood kubejs/data/creativedelight/kubejs/incubation kubejs/data/creativedelight/kubejs/minecraft kubejs/data/creativedelight/kubejs/moredelight kubejs/data/creativedelight/kubejs/oceanic_delight kubejs/data/creativedelight/kubejs/rusticdelight kubejs/data/creativedelight/kubejs/salt kubejs/data/creativedelight/kubejs/supplementaries kubejs/data/creativedelight/kubejs/untitledduckmod kubejs/data/creativedelight/kubejs/vintagedelight kubejs/data/creativedelight/loot_tables kubejs/data/creativedelight/worldgen kubejs/generation_scripts/food/comfort_nourishment.json kubejs/server_scripts/tags/blocktags.js
@@ -15,6 +17,8 @@
 @@text
 @@table
 ## SQ-BBQF-01 | six BBQ flavors and grilled defined
+@family server/load/food
+@feature barbeques_delight
 @group A
 @commands Boot, grep `[flavor]` in logs/latest.log
 @pass `[flavor] defined` lines for the 6 BBQ flavors and `barbequesdelight:grilled`; no `bad definition`
@@ -32,6 +36,7 @@ shell ! grep -hE "\[flavor\].*bad definition" logs/latest.log
 look defined lines for the 6 BBQ flavors (barbeque, buffalo, chili, cumin, honey_mustard, pepper) and barbequesdelight:grilled
 
 ## SQ-BBQF-02 | BBQ flavor crafts and cooking routes
+@feature barbeques_delight
 @group A
 @commands Recipe dump / `cdevtest recipes`
 @pass 6 `creativedelight:shapeless/flavor/<key>` crafts for the BBQ flavors; 10 each of `grilled_*_skewer` `_from_smelting`, `_from_smoking`, `_from_campfire`, `_from_cooked_manual_only`
@@ -55,6 +60,7 @@ count verb=recipes id=creativedelight:[a-z_]+/grilled_[a-z_]+_skewer_from_cooked
 reject (Unknown or incomplete command|\[cdevtest\] verb=recipes .*done=0)
 
 ## SQ-BBQF-03 | flavorable tags: cumin takes raw and cooked skewers, honey mustard no raw skewer
+@feature barbeques_delight
 @group A
 @commands Tag check
 @pass `#barbequesdelight:flavorable/cumin` holds raw and cooked skewers; `flavorable/honey_mustard` holds no raw skewer
@@ -73,6 +79,8 @@ reject verb=tag kind=item tag=barbequesdelight:flavorable/honey_mustard .*barbeq
 reject (Unknown or incomplete command|\[cdevtest\] verb=tag .*done=0)
 
 ## SQ-BBQF-04 | level-1 butchers sell the six seasonings (12 emeralds, 64 powders / 16 sauces, maxUses 4, 4 XP)
+@family server/entities/food
+@feature barbeques_delight
 @group A
 @commands Summon level-1 butchers (vanilla and MCA), read offers
 @pass The six seasonings at 12 emeralds for 64 powders or 16 sauces, maxUses 4, 4 XP
@@ -103,6 +111,8 @@ look each seasoning offer: 12 emerald -> 64 (powder) or 16 (sauce), maxUses 4, x
 reject (Unknown (item|block|block type|entity)|Incorrect argument for command|Unknown or incomplete command)
 
 ## SQ-BBQF-05 | Creative Delight [food] flavor keys
+@family server/load/food
+@feature barbeques_delight
 @group A
 @commands `config/creativedelight-common.toml`
 @pass `[food] maxFlavors = 2`, `grilledCountsTowardMax = false`, `grilledFlavorSlots = 2`
@@ -117,6 +127,8 @@ shell awk '/^\[food\]/{s=1;next} /^\[/{s=0} s' config/creativedelight-common.tom
 shell awk '/^\[food\]/{s=1;next} /^\[/{s=0} s' config/creativedelight-common.toml | grep -qE "grilledFlavorSlots = 2"
 
 ## SQ-BBQF-06 | Grill adds the grilled flavor to a flavored skewer
+@family server/entities/food
+@feature barbeques_delight
 @group A
 @commands Heated Grill, `/data merge` a raw beef skewer with `{Flavors:["barbequesdelight:cumin"]}`, Flipped true, Time near Duration
 @pass Output has Flavors [cumin, grilled]
@@ -144,6 +156,8 @@ look Flavors [cumin, grilled] on the grilled skewer (read before Time reaches 2 
 reject (Unknown (item|block|block type|entity)|Incorrect argument for command|Unknown or incomplete command|Invalid (block state|tag)|That position is not loaded)
 
 ## SQ-BBQF-07 | raw skewer through a fueled furnace by hopper: plain Beef Skewer
+@family server/entities/food
+@feature barbeques_delight
 @group A
 @commands Raw beef skewer into a fuelled furnace by hopper
 @pass Beef Skewer, no Flavors tag
@@ -169,6 +183,8 @@ reject (Seasonings|Flavors)
 reject (Unknown (item|block|block type|entity)|Incorrect argument for command|Unknown or incomplete command|Invalid (block state|tag)|That position is not loaded)
 
 ## SQ-VTDA-10 | wild ghost peppers: only the crimson nylium one survives a neighbor update
+@family server/worldgen/features
+@feature vintage_delight
 @group B
 @commands Terralith world: `/setblock` wild ghost peppers on grass, moss, mycelium, crimson nylium; update a neighbour
 @pass Only the nylium one survives
@@ -208,6 +224,7 @@ reject SA4 pepper (grass|moss|mycelium) survived
 reject (Unknown (item|block|block type|entity)|Incorrect argument for command|Unknown or incomplete command|Invalid (block state|tag)|That position is not loaded)
 
 ## SQ-VTDA-11 | one kimchi, one nut butter: no recipe makes or takes the removed items; the new ones exist
+@feature vintage_delight
 @group A
 @commands Recipe dump
 @pass No recipe makes or takes Brewin' kimchi, nut butter, nut dough or the nut mash bottle; six pickling `kimchi_from_*` (plus upstream's fermenting one), `nut_mash_jar`, `quiche_{meat,fungus,greens}`, `zucchini_quiche` exist
@@ -252,6 +269,8 @@ expect verb=recipes text=zucchini_quiche n=[1-9]
 reject (Unknown or incomplete command|\[cdevtest\] .*done=0)
 
 ## SQ-VTDA-12 | nut butter bottle and Delightful sandwich become Nut Mash and pb_j on relog
+@family server/player/food
+@feature vintage_delight
 @group A
 @commands Give a nut butter bottle and a Delightful sandwich, relog
 @pass They become Nut Mash and `pb_j`; log shows the merge count (43 per the Vintage agent; recount with the potato salad pairs) and no `merged twice`
@@ -289,6 +308,7 @@ look the merge count line ([swaps] N item merge(s) live; 43 before the potato sa
 reject (Unknown (item|block|block type|entity)|Incorrect argument for command|Unknown or incomplete command|No player was found|no such bot|no such item|\[cdevtest\] .*done=0)
 
 ## SQ-VTDA-13 | quiches: oven with a pie tin only, no grid recipe (recipe half; the physical oven bake: sA_skip.md)
+@feature vintage_delight
 @group A
 @commands Oven with a pie tin and each quiche set
 @pass Bakes; no grid recipe
@@ -304,6 +324,8 @@ look each quiche set (quiche_meat, _fungus, _greens, zucchini_quiche, brewinandc
 reject (Unknown or incomplete command|\[cdevtest\] .*done=0)
 
 ## SQ-CDM2-01 | sea grape plant mineable with a hoe
+@family server/data/farming
+@feature creative_delight
 @group A
 @commands Block tag check on `oceanic_delight:sea_grape_plant`
 @pass In `#minecraft:mineable/hoe`
@@ -317,6 +339,8 @@ expect verb=tag kind=block tag=minecraft:mineable/hoe .*oceanic_delight:sea_grap
 reject (Unknown or incomplete command|\[cdevtest\] .*done=0)
 
 ## SQ-CDM2-02 | warm ocean: sea grape patches from the wild crops config, no [wild-crops] errors
+@family server/worldgen/biomes
+@feature creative_delight
 @phase worldgen
 @group B
 @commands Fresh world, warm ocean, scan 64 chunks
@@ -352,6 +376,8 @@ expect verb=tag kind=biome tag=creativedelight:wild_crops/sea_grape n=3\b
 reject (Unknown or incomplete command|\[cdevtest\] .*done=0)
 
 ## SQ-CDM2-03 | Globular Rice and Bowl of Paella: Nourishment and Comfort 4:00
+@family server/player/food
+@feature creative_delight
 @group A
 @commands Eat Globular Rice and Bowl of Paella; grep log
 @pass Globular Rice Nourishment 4:00, Bowl of Paella Comfort 4:00 (one effect each); log `N ruled foods set` with N = the `set` entries of `generation_scripts/food/comfort_nourishment.json` (329 on 2026-11-21)
@@ -392,6 +418,8 @@ shell n=$(python3 -I -c "import json,sys; print(len(json.load(open(sys.argv[1]))
 reject (Unknown (item|block|block type|entity)|Incorrect argument for command|Unknown or incomplete command|No player was found|no such bot|no such item|\[cdevtest\] .*done=0|verb=pbot\.\S+ .*error=)
 
 ## SQ-CDM2-04 | one Potato Salad: Rustic's recipes only; More Delight's becomes Rustic's
+@family server/player/food
+@feature creative_delight
 @group A
 @commands Recipes for `rusticdelight:potato_salad`; give `moredelight:potato_salad`
 @pass Pot, `_manual_only` and egg-solution mixing only; the given one becomes Rustic's
@@ -429,6 +457,7 @@ look rusticdelight:potato_salad makers: the Cooking Pot recipe, its _manual_only
 reject (Unknown (item|block|block type|entity)|Incorrect argument for command|Unknown or incomplete command|No player was found|no such bot|no such item|\[cdevtest\] .*done=0)
 
 ## SQ-GLD2-01 | golden food grid recipes: food + 8 gold nuggets; golden apple 8 ingots
+@feature food_families
 @group A
 @commands Grid recipes
 @pass Golden beef = cooked beef + 8 nuggets; the golden cake too; golden apple still 8 ingots
@@ -446,6 +475,7 @@ look golden beef = cooked beef + 8 gold nuggets; golden cake also nuggets; golde
 reject (Unknown or incomplete command|\[cdevtest\] .*done=0)
 
 ## SQ-GLD2-02 | gilded carrot and apple: 8 loops of gold ingot + 125 mB + press
+@feature food_families
 @group A
 @commands JEI / recipe dump for the gilded carrot and apple
 @pass 8 loops of gold ingot + 125 mB + press
@@ -468,6 +498,7 @@ look loops 8 and 125 mB are not in the rdetail lines: JEI page in game (CQ-GLD2-
 reject (Unknown or incomplete command|\[cdevtest\] verb=rdetail .*done=0)
 
 ## SQ-GLD2-03 | golden values: golden and gilded beef hunger
+@feature food_families
 @group A
 @commands Log + `/dumpfood`
 @pass `[golden values] N golden and gilded foods queued` line present (count per golden_food.md after the honey and milk removal; 39 in code, docs say 41); golden beef 16 hunger at the input modifier, gilded beef 20
@@ -507,6 +538,7 @@ reject verb=tag kind=item tag=salt:can_be_salted .*farmersdelight:tomato_sauce(,
 reject (Unknown or incomplete command|\[cdevtest\] .*done=0)
 
 ## SQ-SALT2-02 | heated water cauldrons at 3, 2, 1 levels evaporate; harvests give 8, 5, 3 salt dust
+@family server/player/food
 @group A
 @commands Heated water cauldrons (campfire under) at 3, 2 and 1 levels, `randomTickSpeed 1000`, harvest each salt cauldron
 @pass 8, 5 and 3 salt dust
@@ -576,6 +608,7 @@ look the mixing is heated (JEI or salt.js; rdetail does not print heat) and keep
 reject (Unknown or incomplete command|\[cdevtest\] verb=rdetail .*done=0)
 
 ## SQ-SALT2-04 | raw rock salt block in natural_rough, not soft; Salt Block in soft
+@family server/load/food
 @group A
 @commands Block tags of `salt:raw_rock_salt_block`, `salt:salt_block`
 @pass Raw rock salt block in `blockrunner:surface/natural_rough`, not `soft`; Salt Block in `soft`
@@ -592,6 +625,7 @@ expect verb=tagsof id=salt:salt_block .*block_tags=\S*blockrunner:surface/soft\b
 reject (Unknown or incomplete command|\[cdevtest\] verb=tagsof .*done=0)
 
 ## SQ-SALT2-05 | Create salting log line; calamari roll mix present; three create__the_salt mixes absent, baconandeggs present
+@family server/jarsets/food
 @group A
 @commands Log + recipe check after restart
 @pass `[salt] Create salting: N mixes added, M ... removed` (N > 100, M > 0); a mix for `rusticdelight:calamari_roll` exists; `create__the_salt:` bone broth, cooked rice and tomato sauce mixes absent; `create__the_salt:baconandeggs` present
@@ -608,6 +642,7 @@ reject create__the_salt:[a-z_]*(bone_broth|cooked_rice|tomato_sauce)[a-z_]* ->
 look the makes list has a mixing id (create__the_salt: or the CD salting namespace) making rusticdelight:calamari_roll; the shell line shows N > 100 added and M > 0 removed
 
 ## SQ-SALT2-06 | overworld ice -> water source, snow -> air (no double melt: salt member melt off); Nether ice and snow -> air
+@family server/nether/blocks
 @group A
 @commands Rewritten 2026-11-14 for Creative Common's melting system (superseded the salt member's block melt): Salt Block beside ice and snow, `randomTickSpeed 1000`, in the overworld and in the Nether (ice placed there); the overworld case also proves no double melt (the salt member's `SaltBlockMeltingEnabled` off). Overworld ice and snow sit at two separate salt blocks 16 apart (r1130w2, 2026-11-30): the melted ice's water dissolves the salt beside it (35 % per tick, [item_merges.md](../item_merges.md) salt), so the kept-salt check is on the snow's dry salt block
 @pass Overworld: ice -> water source, snow -> air and its salt block kept (a melt never uses up a salt block; the ice's salt block may dissolve in the new water); Nether: both -> air; latest.log `[melting] tags:` with salt > 0
@@ -652,6 +687,7 @@ look SaltBlockMeltingEnabled = false (the salt member's own block melt off, so t
 > pbot remove s6n
 
 ## SQ-SALT2-07 | butchers: 12 emeralds -> 64 salt dust, 4 uses; never a salt:salt trade
+@family server/entities/food
 @group A
 @commands Trade dump or a new butcher's level 1 offers
 @pass 12 emeralds -> 64 salt dust, 4 uses; no `salt:salt` trade at any level
@@ -678,6 +714,7 @@ reject \[sa\] (error|offers c1salt: no merchant)
 look every salt-dust offer reads 12 emerald -> 64 salt dust, maxUses 4; none at 0 is not a FAIL if few butchers rolled it (summon more)
 
 ## SQ-SALT2-08 | an edited salt-common.toml is carried into creativedelight-common.toml once, renamed .moved, not recreated
+@family server/jarsets/food
 @group A
 @commands Restart with an edited `config/salt-common.toml` (`EvaporationChance = 0.5`) and no `[salt]` in `creativedelight-common.toml`
 @pass Log `config/salt-common.toml carried into config/creativedelight-common.toml (19 values)`; file renamed `.moved`; `[salt]` holds 0.5; no `salt-common.toml` recreated; a salted food listed in `SaltingFoodValues` gets that value (AppleSkin); `/reload` after editing `[salt]` applies
@@ -700,6 +737,8 @@ shell cp config/creativedelight-common.toml config/creativedelight-common.toml.c
 look carried line says 19 values; ls shows salt-client.toml and salt-common.toml.moved only, then SALT2-08-FILES-OK; [salt.Evaporation] EvaporationChance = 0.5 (the carried file is kept as creativedelight-common.toml.carried)
 
 ## SQ-NEST-01 | placed nest features: duck, goose, emu nests with eggs and birds
+@family server/worldgen/features
+@feature nests
 @phase worldgen
 @group A
 @commands `/place feature creativedelight:nest_duck` (and `nest_goose`, `nest_emu`) on grass
@@ -745,6 +784,8 @@ edit sed -i 's/^spawn-animals=.*/spawn-animals=false/' server.properties
 restart
 
 ## SQ-NEST-02 | swamp, river, savanna: nests here and there, no worldgen or biome-tag errors
+@family server/worldgen/biomes
+@feature nests
 @phase worldgen
 @group B
 @commands Fresh world: swamp, river, savanna
@@ -787,6 +828,8 @@ look RECORD the nests per biome ("here and there": a few per 256 chunks)
 reject (Unknown or incomplete command|\[cdevtest\] .*done=0)
 
 ## SQ-RD-22 (rerun)
+@family server/player/food
+@feature rustic_delight
 @group A
 @commands Eat Calamari Soup
 @pass Comfort 4:00, no Nourishment (the rule, not a generator gap)
@@ -815,6 +858,8 @@ expect verb=player name=sard effects=\S*farmersdelight:comfort:0:4[78]\d\d\b
 reject verb=player name=sard effects=\S*farmersdelight:nourishment
 reject (Unknown (item|block|block type|entity)|Incorrect argument for command|Unknown or incomplete command|No player was found|no such bot|no such item|\[cdevtest\] .*done=0|verb=pbot\.\S+ .*error=)
 ## SQ-CDF-08 (rerun)
+@family server/data/farming
+@feature creative_delight
 @group A
 @commands After `/dumpcompost`: `python3 tools/gen_compost_values.py --check`
 @pass Exits 0
@@ -827,6 +872,8 @@ sleep 5
 # r1120fix (2026-11-20): the shell exit code is the check (its echo lands in the shell output, not the server log)
 shell test -s kubejs/exported/compost/compost.json && python3 "$INST/tools/gen_compost_values.py" --dump kubejs/exported/compost/compost.json --check && echo "compost check exit 0"
 ## SQ-VP-06 (rerun)
+@family server/player/food
+@feature vintage_delight
 @group A
 @commands As SQ-VP-06; then fill a Supplementaries jar with pepper jam and one with relish, try a glass bottle on each, then an empty mason jar
 @pass SQ-VP-06 pass text; mason jars only (dishes/jams #1, owner 2026-11-03; [vintage_delight.md](../vintage_delight.md) 2.3): the glass bottle stays empty and the jar keeps its jam; the empty mason jar comes back as `pepper_jam_jar` / `relish_jar` (the member soft fluids, not the stale pack copies, are served)

@@ -4,6 +4,8 @@
 
 @@section 1
 @@title SQ-FTH Creative Flesh gate (D1), 2026-11-29 ([creative_flesh.md](../creative_flesh.md) section 4, [plan_creative_flesh.md](../plan_creative_flesh.md) 12 and 14, TODO `mod-integration #47`)
+@@family server/nether/worldgen
+@@feature creative_flesh visceral_heap
 @@phase worldgen
 @@date 2026-11-29
 @@reviewed 2026-11-30
@@ -36,6 +38,7 @@ reject \[cdevtest\] verb=\S+ done=0
 look RECORD: locate distance; the solver line for the Nether (a fresh solve is expected on this boot)
 
 ## CQ-FTH-55 | client boot with Creative Flesh, Flesh That Hates and Biomancy
+@family client/load/mobs
 @group client
 @commands Launch the client with the full pack to the main menu, open a world; grep the client log
 @pass Main menu and world reached; no missing-dependency screen; no mixin or GeckoLib errors naming `biomancy`, `flesh_that_hates` or `creativeflesh`
@@ -74,6 +77,7 @@ reject biomesoplenty:visceral_heap is at
 look the ERROR grep printed nothing; a Murmur still drops Elastic Tendon (upstream, D3 changes it only with Creative Flesh)
 
 ## CQ-FTH-54 | client without Creative Flesh: Heap items hidden in JEI and the creative tabs
+@family client/jei/mobs
 @group client
 @commands Client with the Creative Flesh jar removed from `mods/` (BOP, Flesh That Hates, Biomancy stay), creative world; JEI search `@biomesoplenty`, `flesh`, `blood`; creative search tab `flesh`; scroll the Biomes O' Plenty tab if it is listed; `/give @s biomesoplenty:flesh` and hover it; then put the jar back and repeat the JEI search
 @pass Without the jar: JEI shows no Flesh, Porous Flesh, Flesh Tendons, Flesh Tendons Strand, Pus Bubble, Hair, Eyebulb, Blood or Bucket of Blood; the creative search and every creative tab show none of them (the BOP tab, if listed, is empty); the given Flesh exists and places (still registered) with the removed-item tooltip. With the jar: all 9 are back in JEI and the creative search
@@ -84,6 +88,8 @@ look RECORD: whether the BOP creative tab is listed and its icon without Creativ
 
 @@section 2
 @@title SQ-FTH Creative Flesh missing dependencies, 2026-11-29 ([creative_flesh.md](../creative_flesh.md) section 4, TODO `mod-integration #47`)
+@@family server/jarsets/mobs
+@@feature creative_flesh
 @@date 2026-11-29
 @@jars creativeflesh
 @@sources feature_writeup/creative_flesh.md feature_writeup/old_plans_need_execute/plan_creative_flesh.md
@@ -108,6 +114,8 @@ bootreject Done \(
 
 @@section 3
 @@title SQ-FTH Flesh That Hates removals, names and no griefing (D2), 2026-11-29 ([creative_flesh.md](../creative_flesh.md) sections 4 to 7, [plan_flesh_that_hates.md](../plan_flesh_that_hates.md) 3.1 to 3.4, TODO `mod-integration #38`)
+@@family server/entities/mobs
+@@feature creative_flesh flesh_that_hates
 @@date 2026-11-29
 @@jars creativeflesh
 @@sources feature_writeup/creative_flesh.md feature_writeup/old_plans_need_execute/plan_flesh_that_hates.md feature_writeup/old_plans_need_execute/plan_creative_flesh.md feature_writeup/flesh_that_hates.md
@@ -119,6 +127,7 @@ bootreject Done \(
 @@table
 
 ## SQ-FTH-32 | removed content: registry, tags, recipes, boot log
+@family server/data/mobs
 @group A
 @commands `cdevtest reg block/item/entity/effect/potion ^flesh_that_hates:`; `cdevtest tag block minecraft:logs`; `cdevtest tag entity flesh_that_hates:flesh_mob`; `cdevtest rdetail flesh_that_hates:`; boot log
 @pass blocks 0, items 14, entities 12, effects 1 (`shake`), potions 0; `minecraft:logs` still loads (n 10 or more); `flesh_mob` holds the 12 kept mobs; 3 recipes (Flesh Slice cooking); the allowlist lines `kept 0 of 39` (block), `14 of 55` (item), `12 of 14` (entity), `1 of 3` (effect), `0 of 1` (potion); no stack trace through `net.mcreator.fleshthathates`, no "Couldn't load tag" for a vanilla tag FTH adds to
@@ -216,6 +225,7 @@ reject flesh_that_hates:big_scp_6106:\d
 expect verb=state .*minecraft:grass_block
 
 ## SQ-FTH-33 | flesh mob melee death message
+@family server/player/mobs
 @group A
 @commands `pbot spawn fth33 5220 -60 5220 minecraft:overworld survival`; `pbot vulnerable fth33 on`; `summon flesh_that_hates:scp_6108 5221 -60 5220`; wait for the death; `pbot remove fth33`
 @pass the death line reads "fth33 was torn apart by a ..." (or the raw key `death.attack.creativeflesh.flesh_mob`). NuMa Revive downs the bot for 30 s first. The server prints the upstream mob name ("SCP-610-8 (Herpad)"); the renamed one is a client check (CQ-FTH-32)
@@ -266,6 +276,7 @@ expect by_type=.*flesh_that_hates:scp_6101:400\b
 look RECORD: the four counts
 
 ## CQ-FTH-32 | client: names, JEI and renders
+@family client/jei/mobs
 @group client
 @commands Full pack, creative world; JEI search `@flesh that hates` (mod filter) and `flesh`; spawn one of each egg; F3+H off; let a Herpad kill the player once
 @pass JEI lists only Flesh Slice, Cooked Flesh Slice and 12 spawn eggs from Flesh That Hates (no blocks, no Flesh Detector, no Flesh Infection potions or arrows); names as plan_flesh_that_hates.md 3.1 (Flesh Pillager, Flesh Humanoid, ... Stretcher; eggs "<name> Spawn Egg"); no "SCP", "610" or "Infected" in any name, tooltip, subtitle or the chat death line "<player> was torn apart by a Herpad"; every mob renders (no missing renderer crash)
@@ -275,6 +286,8 @@ look JEI and names as in Pass; subtitles on (Options, Music and Sounds, Show Sub
 
 @@section 4
 @@title SQ-FTH Creative Flesh items and Biomancy merges (D3), 2026-11-29 ([creative_flesh.md](../creative_flesh.md) section 7, [plan_creative_flesh.md](../plan_creative_flesh.md) 4, 6, 8 and 14, TODO `mod-integration #48`, `#49`, `#52` to `#56`)
+@@family server/data/mobs
+@@feature creative_flesh
 @@date 2026-11-29
 @@jars creativeflesh creativecommon creativedelight
 @@sources feature_writeup/creative_flesh.md feature_writeup/old_plans_need_execute/plan_creative_flesh.md feature_writeup/flesh_that_hates/decomposer_yields.csv
@@ -317,6 +330,7 @@ expect verb=rdetail text=flesh_that_hates:flesh_ n=3\b
 expect verb=rdetail id=flesh_that_hates:flesh_smelt serializer=\S+ result=flesh_that_hates:cooked_flesh\*1
 
 ## SQ-FTH-58 | tendon swap: Murmur drops Elastic Fibers, whip from Flesh Tendons and any claw
+@family server/entities/mobs
 @group A
 @commands `cdevtest recipes alexsmobs:tendon_whip`; `cdevtest rdetail creativeflesh:shaped/tendon_whip`; `cdevtest kill 5320 -60 5320 alexsmobs:murmur n=20 held=minecraft:iron_sword`
 @pass the upstream whip recipe is gone; the pack's takes Flesh Tendons and `#biomancy:claws` (Sharp Claw, Dropbear Claw) and a stick; 20 Murmurs drop 60 to 120 Elastic Fibers and no Elastic Tendon
@@ -403,6 +417,7 @@ expect verb=makes item=biomancy:mob_sinew n=0\b
 look RECORD: the two tagsof lines (no item tags)
 
 ## CQ-FTH-56 | client: hidden items, recolors, Decomposer yields in JEI, Cradle tribute
+@family client/jei/mobs
 @group client
 @commands Full pack, creative world; JEI search `flesh bits`, `sinew`, `elastic tendon`; the Biomancy and Alex's Mobs creative tabs and the search tab; hold Flesh Slice, Living Flesh, Elastic Fibers, Tendon Whip; JEI uses of Beef, Cod, Zombie Head, Ghast Tear, Spider Eye, Withered Bone in the Decomposer; give a Primordial Cradle a Flesh Slice
 @pass Flesh Bits, Sinew and Elastic Tendon are in no creative tab, the search tab or JEI; Flesh Slice, Living Flesh (eye still light) and Elastic Fibers show the plan 4.1 recolors, the Tendon Whip a red tendon loop with the upstream handle and claw (active texture unchanged); Decomposer yields as `decomposer_yields.csv` (beef 1 Flesh Slice, cod 1 to 2 Bone Fragments, zombie head Exotic Dust 1 to 3 and Bone Fragments 4 to 8, ghast tear Volatile Fluid 1 to 2, spider eye Toxin Extract 1 to 3, Withered Bone Bone Fragments 3 to 6 and Withering Ooze 3 to 5); the Cradle accepts the slice (tribute as Flesh Bits)
@@ -412,6 +427,8 @@ look JEI, tabs and textures as in Pass; Cradle tribute message
 
 @@section 5
 @@title SQ-FTH Harvesting (D4), 2026-11-29 ([creative_flesh.md](../creative_flesh.md) section 8, [plan_creative_flesh.md](../plan_creative_flesh.md) 7 and 14, TODO `mod-integration #51`, `#53`)
+@@family server/entities/mobs
+@@feature creative_flesh
 @@date 2026-11-29
 @@jars creativeflesh
 @@sources feature_writeup/creative_flesh.md feature_writeup/old_plans_need_execute/plan_creative_flesh.md feature_writeup/flesh_that_hates/harvest_matrix.csv
@@ -512,6 +529,7 @@ expect verb=kill drops=\S*biomancy:(elastic_fibers|tough_fibers|mob_marrow|bone_
 look RECORD: the drops line; about a third of the SQ-FTH-64 counts
 
 ## CQ-FTH-63 | client: Harvesting enchantment, effect and sickle names; enchanting table; Silk Touch; pickaxe refused
+@family client/tooltips/mobs
 @group client
 @commands Full pack, creative world; `/give @s minecraft:enchanted_book{StoredEnchantments:[{id:'biomancy:despoil',lvl:3s}]}`; `/enchant @s biomancy:despoil 3` holding a diamond sword, an iron axe, a Farmer's Delight knife, then a diamond pickaxe; `/effect give @s biomancy:despoil 60 2`; hover a Harvesting Sickle (`biomancy:despoil_sickle`); JEI effect info (Just Enough Effect Descriptions) for the effect; enchant 20 diamond swords at a level 30 table and note how often Harvesting shows; try to combine a Harvesting book with a Silk Touch item in an anvil
 @pass Book, enchantment and effect read "Harvesting" (Enchantment Descriptions text names extra parts); the sickle reads "Harvesting Sickle" with the new tooltip; `/enchant` works on the sword, axe and knife and refuses the pickaxe; JEED shows the description, not "No description available"; Harvesting shows at the table now and then (Uncommon); the anvil refuses Silk Touch with it; Harvesting appears in loot chests and librarian trades over time (record when seen)
@@ -521,6 +539,8 @@ look names, tooltip, /enchant results, JEED text, table and anvil behavior as in
 
 @@section 6
 @@title SQ-FTH Flesh mob type, fire, hazard AI, flesh mob loot, Entrails (D5), 2026-11-29 ([creative_flesh.md](../creative_flesh.md) sections 9 and 10, [plan_creative_flesh.md](../plan_creative_flesh.md) 5 and 12, [plan_flesh_that_hates.md](../plan_flesh_that_hates.md) 3.2 and 3.7, TODO `mod-integration #39`)
+@@family server/entities/mobs
+@@feature creative_flesh
 @@date 2026-11-29
 @@jars creativeflesh creativeworldgen creativecompat creativecommon
 @@sources feature_writeup/creative_flesh.md feature_writeup/old_plans_need_execute/plan_creative_flesh.md feature_writeup/old_plans_need_execute/plan_flesh_that_hates.md feature_writeup/flesh_that_hates/flesh_loot.csv
@@ -532,6 +552,7 @@ look names, tooltip, /enchant results, JEED text, table and anvil behavior as in
 @@table
 
 ## SQ-FTH-27 | flesh mob type: tag, Smite applies to all 12 kept mobs
+@family server/data/mobs
 @group A
 @commands `cdevtest tag entity creativeflesh:flesh_mobs`; boot log for mixin errors
 @pass the tag lists the 12 kept ids (no `scp_6104`, no `scp_610_spawner`); no mixin apply error for `FthMobTypeMixin` (one inject per entity class); the type itself is read by SQ-FTH-29 (Smite) and SQ-FTH-30 (fire)
@@ -570,6 +591,7 @@ expect verb=entities .*flesh_that_hates:scp_6109
 look health per read: 20, then lower (Harming), higher (Healing), lower (Poison), higher (Regeneration)
 
 ## SQ-FTH-29 | Smite V adds 12.5 against a flesh mob
+@family server/player/mobs
 @group A
 @commands `pbot spawn f29 5620 -60 5610 minecraft:overworld creative`; two NoAI Scuttlers (30 health); `item replace entity f29 weapon.mainhand with minecraft:iron_sword{Enchantments:[...smite 5]}`, `pbot attack f29` the first; plain `minecraft:iron_sword` on the second; `cdevtest entities` both
 @pass the Smite V hit takes 12.5 more health than the plain hit (plain iron sword 6: health 24 vs 11.5; a critical or sweep changes both alike)
@@ -616,6 +638,7 @@ reject (?i)explosion.*big_scp_6106
 look Herpad health about 35 (50 - 3 x 5); RECORD the exact value
 
 ## SQ-FTH-31 | hazard AI: a Pincher does not cross a lava strip to a player
+@family server/player/mobs
 @group A
 @commands `fill 5680 -61 5600 5680 -61 5620 minecraft:lava`; `pbot spawn f31 5684 -60 5610 minecraft:overworld survival`, vulnerable on; `summon flesh_that_hates:scp_6103 5676 -60 5610`; wait 30 s; `cdevtest entities 5676 -60 5610 12 type=flesh_that_hates:scp_6103`
 @pass the Pincher is alive with full health (15) on its own side of the strip (x below 5680) or walked around the strip's end; it never stood in lava (no fire damage)
@@ -669,6 +692,7 @@ reject verb=kill drops=\S*(biomesoplenty:(flesh|porous_flesh)|architects_palette
 look RECORD: the 15 drops lines in order (12 mobs plain, Herpad and Pincher with Looting III, Herpad with Harvesting III); Herpad Flesh Slice totals about 160 / 280 / 280
 
 ## SQ-FTH-50 | Entrails properties: tags, walk tier, wall slide, carver, no axe, Item Physic family, recipes
+@family server/player/mobs
 @group A
 @commands `cdevtest tagsof architects_palette:entrails` and `entrails_slab`; `cdevtest break 5790 -60 5615` of a placed Entrails with `held=none`; `cdevtest recipes entrails`
 @pass Entrails in `#creativecompat:blockrunner/very_sticky` (not spongy), `#creativecompat:wall_slide`, `#minecraft:nether_carver_replaceables`, not `#minecraft:mineable/axe`; the item in `#creativecompat:physics/family/organic`; the slab the same apart from the carver tag; a bare-hand break drops the block
@@ -688,6 +712,7 @@ reject verb=tagsof id=architects_palette:entrails .*(minecraft:mineable/axe|spon
 expect verb=break .*drops=\S*architects_palette:entrails
 
 ## SQ-FTH-53 | Entrails recipes: cultivation, blood; Porous Flesh cultivation unchanged
+@family server/data/mobs
 @group A
 @commands `cdevtest rdetail creativeworldgen:createmixing/visceral_heap/entrails_cultivation`, `.../entrails_blood`, `.../porous_flesh_cultivation`
 @pass Entrails cultivation: Porous Flesh, Flesh Tendons, 250 mB blood -> 2 Entrails, no heat; Entrails blood: Entrails -> 100 mB blood, heated; Porous Flesh cultivation still 2 Flesh Tendons, Flesh, 250 mB blood -> Porous Flesh (no Entrails)
@@ -703,6 +728,7 @@ expect verb=rdetail id=\S*porous_flesh_cultivation .*result=biomesoplenty:porous
 look RECORD the three rdetail lines (ingredients, fluid amounts, heat)
 
 ## SQ-FTH-51 | Entrails veins and globs in the Heap
+@family server/nether/worldgen
 @group B-nether, fresh world
 @commands Locate the Heap, forceload a 48 x 48 area around it (as SQ-VH-06), `cdevtest count` of `architects_palette:entrails` over y 1 to 63 and 64 to 126 (the verb caps a box at 262144 blocks; sum the halves) and of the Heap's flesh
 @pass Entrails present (vein lines on floors and ceilings, wall lines, globs inside flesh): about 3 % of the floor and ceiling surface (record); globs never touch air (look in CQ-FTH-50)
@@ -723,6 +749,7 @@ expect verb=count block=architects_palette:entrails n=[1-9]\d*
 look RECORD the Entrails and flesh counts (sum of the two halves each); Entrails / flesh near a few percent
 
 ## CQ-FTH-50 | client: Entrails feel, sounds, drip, map color; veins and globs in the Heap; Smite text
+@family client/screens/mobs
 @group client
 @commands Full pack, creative world. Place Entrails, its slab, stairs and vertical slab beside Porous Flesh; break each by hand in survival; walk, jump and wall-slide on both; look under an Entrails block over air; hold a map over them; hover a Smite book with Enchantment Descriptions (shift); fly 500 blocks through a Visceral Heap in spectator
 @pass Entrails break as fast as Porous Flesh by hand and sound like it; same walk slowdown and low jump; wall slide works; blood (not water) drips from the underside; the map color matches Porous Flesh; Smite's description ends "and flesh mobs."; in the Heap thin long Entrails lines on floors, ceilings and cave walls and Entrails globs inside flesh, none exposed to air
@@ -732,6 +759,8 @@ look feel, sound, drip, map color, Smite text and the Heap veins and globs as in
 
 @@section 7
 @@title SQ-FTH Conversions in the Heap (D6), 2026-11-29 ([creative_flesh.md](../creative_flesh.md) section 11, [plan_flesh_that_hates.md](../plan_flesh_that_hates.md) 4, R1, R3, R9, R10, TODO `mod-integration #40`)
+@@family server/nether/worldgen
+@@feature creative_flesh
 @@date 2026-11-29
 @@jars creativeflesh
 @@sources feature_writeup/creative_flesh.md feature_writeup/old_plans_need_execute/plan_flesh_that_hates.md
@@ -807,6 +836,7 @@ expect verb=entities type=flesh_that_hates:scp_6101 .*name=f35w
 expect verb=entities type=flesh_that_hates:infected_pillager .*name=f35p
 
 ## CQ-FTH-35 | client: conversion shake, red cloud, falling flesh chunks, squelch
+@family client/world/mobs
 @group client
 @commands Full pack, creative world; in a Visceral Heap stand a villager and a pillager on Flesh (a 1-wide hole), watch 12 s; then let a Pincher kill a villager with 1 health on netherrack in the Heap
 @pass Both shake like a curing zombie villager from the first second; the shake stops if the block under one is broken; at the conversion a red dust cloud fills the old hitbox, large flesh chunks fall to the ground, a flesh squelch plays; the Flesh Humanoid has one of the 4 models (not invisible) and faces the old mob's way; the death conversion shows the same cloud
@@ -911,6 +941,8 @@ look the death message names the Pincher; the Flesh Humanoid and the corpse at t
 
 @@section 8
 @@title SQ-FTH Incubators and lifeforce (D7), 2026-11-29 ([creative_flesh.md](../creative_flesh.md) section 12, [plan_flesh_that_hates.md](../plan_flesh_that_hates.md) 5, R5 to R7, A3, A4, TODO `mod-integration #41`)
+@@family server/nether/entities
+@@feature creative_flesh
 @@date 2026-11-29
 @@reviewed 2026-11-30
 @@jars creativeflesh
@@ -923,6 +955,7 @@ look the death message names the Pincher; the Flesh Humanoid and the corpse at t
 @@table
 
 ## SQ-FTH-39 | claims and subs: one main, 5 counted subs, 1 uncounted, capacity 700; a neighbor main takes only free chunks
+@family server/nether/worldgen
 @group B-nether, fresh world
 @commands Locate the Heap; a flesh floor at y 63 around the spot and 32 blocks east; a Small Incubator at the spot, 6 more within 2 blocks of it, one 32 blocks east (2 chunks over); set the main's LF to 123 (for SQ-FTH-40); `cflesh incubators` in the Nether
 @pass 8 incubators; the first is `role=main` with `subs=6 counted=5 capacity=700 cap=14 claim=9` (R63); 6 lines `role=sub` naming it as main; the eastern one is `role=main` with `claim=6` (its square overlaps the first claim by 3 chunks); the main's `lf=123`
@@ -960,6 +993,7 @@ expect cflesh incubator id=\S+ size=small role=main .*subs=0 counted=0 .*claim=6
 look 6 `role=sub` lines with the same `main=` id, the first main's id; the eastern main 2 chunks from the first
 
 ## SQ-FTH-40 | persistence: claims, tanks and subs over a restart
+@family server/nether/worldgen
 @group B-nether, fresh world
 @boot 2
 @commands Boot 2 of the SQ-FTH-39 world (its chunks no longer forceloaded); `cflesh incubators` in the Nether without loading the chunks, then forceload them and list again
@@ -1150,6 +1184,7 @@ reject has the following entity data: \[-?\d+\.\d+d, (19\d|200|20[4-9])\.\d+d, -
 look the 4 `Pos` reads: each differs from the one before by at most 1 block in x, y and z combined length; if the chunks did not unload in 15 s (same Pos every time, no nudge), note it
 
 ## CQ-FTH-46 | client: incubator particles, emerging spawns, the main's ring
+@family client/world/mobs
 @group client
 @commands Full pack, creative world; on a flesh floor in the open: a Small Incubator, then 2 more beside it (subs); 40 blocks away another Small Incubator with 5 subs, `cflesh incubator spent 2000` and `cflesh incubator lf 700` there (promotes a Big Incubator); `cflesh incubator lf 200` at the first; survival mode, watch 2 minutes from 10 blocks
 @pass Every incubator pulses red dust at its sac about every 2 s (a beat and a weaker second beat) and now and then a blood drip falls under it; the Big Incubator floats with its legs hanging, drips blood steadily and drops falling flesh chunks; only the two mains (the first small one, the Big Incubator) have a slow dark-red ring circling at mid height; spawned mobs rise out of the flesh floor or walls over about a second with flesh block particles, a red cloud and a squelch, and do not take damage meanwhile

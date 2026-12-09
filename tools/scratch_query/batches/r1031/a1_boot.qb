@@ -4,6 +4,8 @@
 pace 1
 
 ## SQ-R31-BOOT | boot clean of CE / CD mixin and registry errors
+@family server/setup
+@feature creative_engineering
 bootexpect Done \(
 bootreject (Mixin apply failed|InvalidInjectionException|Critical injection failure).*(creativeengineering|creativedelight|creativedelight)
 bootreject Registry Object not present
@@ -11,89 +13,135 @@ bootreject Unknown (item|block) '(creativeengineering|creativedelight|hearthandh
 look kubejs log: kubejs/server.log errors are listed by the next row; judge new ones against the 10-28 run
 
 ## SQ-R31-KJS | KubeJS server scripts load without new errors
+@family server/jarsets/tech
+@feature creative_engineering
 kjsreject Error occurred while handling event
 kjsreject \[NCH\].*(error|Error|failed)
 look kubejs log copy is in RES/rows only when lines appear here; compare with perf/sessions/q1028 boot logs for old noise
 
 ## SQ-LB-01b | lunchbox: Seagull mixins apply, item registered
+@family server/load/gear
+@feature lunchboxes
 bootreject (InvalidInjectionException|Mixin apply failed).*Seagull
 bootreject Unknown item 'solapplepie:netherite_lunchbox'
 
 ## SQ-LB-02 | lunchbox recipes parse
+@family server/load/gear
+@feature lunchboxes
 bootreject Parsing error loading recipe creativedelight:.*lunchbox
 kjsreject (lunchboxes\.js|lunchbox).*(Error|error)
 
 ## SQ-STL-01 | stepstool mixins and scripts
+@family server/load/gameplay
+@feature stepstool
 bootreject (Mixin apply failed|InvalidInjectionException).*(EntityStepstoolCollisionMixin|ServerGamePacketListenerStepstoolMixin)
 kjsreject (stepstools\.js|stepstool\.js|curiostags\.js).*(Error|error)
 
 ## SQ-SVA-01 | Sky Village addon templates and pools load
+@family server/load/worldgen
+@feature sky_village_addons
 bootreject (?i)skyvillages.*(error|unknown|failed)
 bootreject (?i)(error|failed).*skyvillages
 
 ## SQ-TER-01 | terrain adaptation batch 4 load line
+@family server/load/worldgen
+@feature creative_worldgen
 bootexpect \[terrain-adaptation\] world load
 bootreject \[terrain-adaptation\].*ignored
 look the world-load line: trimmed up by 4, "1 air-trimmed", sunk starts up by 1 against the 10-30 run (ST-303)
 
 ## SQ-MG-17 | monkey merge mixins
+@family server/load/food
+@feature item_merges
 bootreject (Mixin apply failed|InvalidInjectionException).*(GorillaForageBananaMixin|SugarGliderForageBananaMixin)
 
 ## SQ-AC-01 | armor cap mixin
+@family server/load/gear
+@feature gear_tuning
 bootreject (Mixin apply failed|InvalidInjectionException).*ArmorCapMixin
 
 ## SQ-CS-01 | crop season hook
+@family server/load/farming
+@feature crops
 bootreject (Mixin apply failed|InvalidInjectionException).*CropSeasonGrowHookMixin
 bootreject \[crop-seasons\].*(ERROR|error|Error)
 
 ## SQ-WC-01 | watering can registers under hearthandharvest
+@family server/load/farming
+@feature hearth_and_harvest
 bootreject (?i)watering_can.*(error|exception)
 look at most the Forge "Potentially Dangerous alternative prefix" warning for hearthandharvest:watering_can
 
 ## SQ-MB-01 | monster box mixins and reward table
+@family server/load/mobs
+@feature mooblooms
 bootreject (Mixin apply failed|InvalidInjectionException).*(MonsterBoxBlockEntityMixin|CreateBreakerMonsterBoxMixin)
 bootreject (?i)monster.?box.*(missing|not found)
 
 ## SQ-VS-01 | vine shearing mixin, flower vine models
+@family server/load/farming
+@feature vine_shearing
 bootreject (Mixin apply failed|InvalidInjectionException).*VineBlockShearMixin
 bootreject (?i)(missing|exception).*(floralench:[a-z_]*vine|botania:solid_vine)
 
 ## SQ-SG-01 | sheared grass blocks
+@family server/load/interface
+@feature wthit_lines
 bootreject (?i)(LushGrassBlock|SpreadableGrassSlabBlock|WthitSheared).*(error|exception)
 bootreject (?i)(missing|exception).*(vintagedelight:lush_grass_block|vinery:grass_slab)
 
 ## SQ-PF16-01 | whistle goal skip and underground bees mixins
+@family server/perf
+@feature perf
 bootreject (?i)(NeaWhistleGoalSkip|MobBeeIdle).*(error|fail)
 
 ## SQ-MCL-01 | mob cap level mixins
+@family server/perf
+@feature perf
 bootreject (?i)(MobCapLevelTickMixin|MobCapMixin|MobCapSpawnAreaMixin).*(error|fail)
 
 ## SQ-VG-00 | villager gate mixins
+@family server/load/mobs
+@feature mob_block_tweaks
 bootreject (Mixin apply failed|InvalidInjectionException|Redirect).*(McaVillagerPathGatesMixin|WalkNodeEvaluatorVillagerGateMixin)
 
 ## SQ-VL-00b | villager ladder mixins
+@family server/load/mobs
+@feature mob_block_tweaks
 bootreject (Mixin apply failed|InvalidInjectionException).*(McaVillagerPathLadders|GroundPathNavigationClimb|MoveControlVillagerLadder)
 
 ## SQ-SB-01b | spawn boxes and spawner filter load
+@family server/load/gameplay
+@feature storage_audit
 bootexpect \[spawn-boxes\].*15 box\(es\)
 bootreject \[spawn-boxes\].*(no pool|no entity type|is in box)
 
 ## SQ-POT-06b | botanist workbench mixins
+@family server/load/farming
+@feature flower_pots
 bootreject (?i)(BotanistWorkbenchPotMixin|StructureTemplateBotanistPotMixin).*(warn|error|fail)
 
 ## SQ-KT-21b | coaster placeable count
+@family server/load/food
+@feature kitchen
 bootexpect \[placeable\].*placeable_on_coaster=
 bootreject \[placeable\].*not item ids
 look the placeable_on_coaster count is the new one (302 foods and drinks, kitchen.md 2.3)
 
 ## SQ-IWF-01 | Immersive Weathering fast tick handler
+@family server/perf
+@feature perf
 bootexpect \[perf\] Immersive Weathering.*callTick
 bootreject (?i)(IwBlockGrowth|IwServerLevel).*(error|fail|not found|unknown signature)
 
 ## SQ-UC-01 | Upgrade Aquatic coral growths parse
+@family server/load/gameplay
+@feature fixes_compat
 bootexpect Loaded \d+ block growths
 bootreject (?i)(failed|error).*(ua_[a-z_]*coral|upgrade_aquatic:)
 look the "Loaded N block growths" count is 11 higher than a pre-10-28 boot (perf/sessions/q1028 boots)
 
 ## SQ-EN-21b | rose quartz sanding: no exclusive-results warning
+@family server/load/tech
+@feature engineering
 bootreject (?i)exclusive-results

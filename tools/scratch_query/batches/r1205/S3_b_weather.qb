@@ -10,6 +10,8 @@
 
 @@section 1
 @@title S3b weather by biome and sub-season, server halves (r1205w)
+@@family server/worldgen/weather
+@@feature weather
 @@date 2026-12-04
 @@reviewed 2026-12-04
 @@jars creativecalendar creativedelight creativecommon creativedevtools

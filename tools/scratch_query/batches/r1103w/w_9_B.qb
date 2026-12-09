@@ -4,6 +4,8 @@
 pace 2
 
 ## SQ-FTW-02 | ftw_on: item entities after the spawn chunks ticked 120 s
+@family server/perf
+@feature perf
 bootexpect Done \(
 sleep 120
 > save-all flush
@@ -12,6 +14,8 @@ shell mkdir -p $INST/perf/runs/r1103w/w; rm -rf ../ftw_on_snap; mkdir ../ftw_on_
 look item entities near 0 (moss carpet, seeds, azalea, glow berries, torches, cocoa, Miner's plants each under 10; sugar cane / cactus / bamboo expected leftovers); the ftw_off half is w_10_B.qb; baseline 672 items (perf.md 10.2 #5)
 
 ## W-F1-GEN | Chunky r 400 at 4000 4000 (as wgp_new before its census)
+@family server/worldgen/structures
+@feature creative_worldgen
 > chunky world minecraft:overworld
 > chunky shape square
 > chunky center 4000 4000
@@ -20,6 +24,8 @@ look item entities near 0 (moss carpet, seeds, azalea, glow berries, torches, co
 waitlog Task finished 5400
 
 ## SQ-TIE-01 | census 96 at 4000 4000: falseNegatives 0, built equal to wgp_new, no reflection error
+@family server/worldgen/structures
+@feature locate
 > celocate census 96 4000 4000
 waitlog \[celocate\] census done 2400
 shell mkdir -p $INST/perf/runs/r1103w/w && cp kubejs/exported/worldgen/locate_census.json $INST/perf/runs/r1103w/w/f1_census_tie.json && echo copied f1_census_tie

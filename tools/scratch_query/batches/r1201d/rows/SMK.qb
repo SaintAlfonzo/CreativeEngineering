@@ -4,6 +4,8 @@
 
 @@section 1
 @@title SQ-SMK Creative Common smoke rows, 2026-11-16 ([plan_process_overhaul.md](../plan_process_overhaul.md) P2.2)
+@@family server/jarsets/pack
+@@feature creative_devtools
 @@date 2026-11-16
 @@reviewed 2026-11-20
 @@sources development/creativeCommon
@@ -32,6 +34,7 @@ restart
 shell L=$(ls -t logs/qrun_boot*.log | head -1); grep -E "\[swaps\] load report: every listed id resolved" "$L" | head -1; grep -q "\[swaps\] load report: every listed id resolved" "$L"; ! grep -q "\[swaps\] unresolved" "$L"
 
 ## SQ-SMK-02 | Common script pack: helpers and dicts load from the jar
+@family server/load/pack
 @group A
 @commands Same boot: grep `logs/latest.log` for the `[jar-startup]` lines and the tag helper's summary
 @pass `[jar-startup] creativecommon: N of N files loaded from its jar` (both numbers equal); the pack order line starts with `creativecommon`; `neoCraftHelper.js` loaded; the tag helper reports `[minecraft:item] Found N tags, added N objects`
@@ -42,6 +45,7 @@ bootexpect Loaded script creativecommon:creativecommon/func/neoCraftHelper\.js
 bootexpect \[minecraft:item\] Found [1-9]\d* tags, added [1-9]\d* objects
 
 ## SQ-SMK-03 | Common registers Magic Resistance and its potions
+@family server/data/pack
 @group A
 @commands `/cdevtest reg effect ^creativecommon:magic_resistance$`; `/cdevtest reg potion ^creativecommon: max=1`; `/cdevtest potion creativecommon:strong_resistance`; `/cdevtest potion creativecommon:long_magic_resistance`
 @pass the effect is registered (`n=1`); 30 or more `creativecommon` potions (33 on 2026-11-15); both potions `registered=true`
@@ -56,6 +60,7 @@ expect verb=potion potion=creativecommon:strong_resistance registered=true
 expect verb=potion potion=creativecommon:long_magic_resistance registered=true
 
 ## SQ-SMK-04 | /ccswap items rewrites a merged stack in a chest
+@family server/blocks/pack
 @group A
 @commands `forceload add 9000 9000 9100 9100`; chest at 9000 -60 9010 with `alexsmobs:banana` x3 in slot 0; `/ccswap items`; `/cdevtest inv 9000 -60 9010`
 @pass `[swaps] /ccswap items: N stack(s) rewritten` with N at least 1; slot 0 holds `neapolitan:banana*3`
@@ -73,6 +78,8 @@ reject Unknown or incomplete command
 
 @@section 2
 @@title SQ-SMK Creative Engineering smoke rows, 2026-11-16 ([plan_process_overhaul.md](../plan_process_overhaul.md) P2.2)
+@@family server/data/pack
+@@feature creative_devtools
 @@date 2026-11-16
 @@reviewed 2026-11-20
 @@sources development/creativeEngineering
@@ -83,6 +90,7 @@ reject Unknown or incomplete command
 @@text
 @@table
 ## SQ-SMK-05 | Engineering boots: loaded line, script pack, mixins, no error naming it
+@family server/load/pack
 @group A
 @commands Boot; grep `logs/latest.log` for `[creativeengineering]` and `[jar-startup] creativeengineering`; count `from creativeengineering.mixins.json` in `logs/debug.log`
 @pass `[creativeengineering] loaded`; `core finished`; `N of N files loaded from its jar`; jar found with `{creativeengineering}`; at least one mixin applied; no ERROR line or mixin failure naming `creativeengineering`
@@ -121,6 +129,7 @@ expect verb=bytype serializer=creativeengineering:dragon_breathing n=([1-9]\d+)\
 expect verb=makes item=creativeengineering:iron_wire n=[1-9]\d*\b
 
 ## SQ-SMK-08 | an Engineering plate block places and drops itself
+@family server/player/pack
 @group A
 @commands `forceload add 9000 9000 9100 9100`; `/cdevtest place 9006 -60 9010 creativeengineering:steel_plate_block`; `/cdevtest state`; `/cdevtest break 9006 -60 9010 held=minecraft:iron_pickaxe`
 @pass placed, state `creativeengineering:steel_plate_block`; broken with the pickaxe, drops one `creativeengineering:steel_plate_block`
@@ -138,6 +147,8 @@ expect verb=break .*drops=creativeengineering:steel_plate_block:1
 
 @@section 3
 @@title SQ-SMK Creative Equipment smoke rows, 2026-11-16 ([plan_process_overhaul.md](../plan_process_overhaul.md) P2.2)
+@@family server/data/pack
+@@feature creative_devtools
 @@date 2026-11-16
 @@reviewed 2026-11-20
 @@sources development/creativeEquipment
@@ -148,6 +159,7 @@ expect verb=break .*drops=creativeengineering:steel_plate_block:1
 @@text
 @@table
 ## SQ-SMK-09 | Equipment boots: loaded line, script pack, data packs, mixins
+@family server/load/pack
 @group A
 @commands Boot; grep `logs/latest.log` for `[creativeequipment]` and `[jar-startup] creativeequipment`; count `from creativeequipment.mixins.json` in `logs/debug.log`
 @pass `[creativeequipment] loaded (config/creativeequipment-common.toml)`; `core finished`; `mod data packs on:`; `N of N files loaded from its jar`; jar found; at least one mixin applied; no ERROR line or mixin failure naming `creativeequipment`
@@ -193,6 +205,8 @@ expect verb=tag kind=item tag=creativeequipment:stepstools n=16\b
 
 @@section 4
 @@title SQ-SMK Creative Magic smoke rows, 2026-11-16 ([plan_process_overhaul.md](../plan_process_overhaul.md) P2.2)
+@@family server/load/pack
+@@feature creative_devtools
 @@date 2026-11-16
 @@reviewed 2026-11-20
 @@sources development/creativeMagic
@@ -218,6 +232,7 @@ shell grep -q "Found valid mod file creativemagic-[^ ]*\.jar with .creativemagic
 shell echo "mixins $(grep -c 'from creativemagic.mixins.json' logs/debug.log)"; test "$(grep -c 'from creativemagic.mixins.json' logs/debug.log)" -gt 0
 
 ## SQ-SMK-13 | Magic item, block and recipes registered
+@family server/data/pack
 @group A
 @commands `/cdevtest reg item ^creativemagic: max=1`; `/cdevtest reg block ^creativemagic:dark_fire$`; `/cdevtest recipes creativemagic: max=1`; `/cdevtest makes creativemagic:flint_and_terrasteel`
 @pass at least one item; the Dark Fire block (`n=1`); 7 or more `creativemagic` recipes (9 on 2026-11-15); a recipe makes Flint and Terrasteel
@@ -232,6 +247,7 @@ expect verb=recipes text=creativemagic: n=([7-9]|[1-9]\d+)\b
 expect verb=makes item=creativemagic:flint_and_terrasteel n=[1-9]\d*\b
 
 ## SQ-SMK-14 | Flint and Terrasteel lights Dark Fire
+@family server/player/pack
 @group A
 @commands `forceload add 9000 9000 9100 9100`; `setblock 9018 -61 9010 minecraft:stone`; `/cdevtest use 9018 -61 9010 held=creativemagic:flint_and_terrasteel face=up`; `/cdevtest state 9018 -60 9010`
 @pass the use succeeds; the block above the stone is `creativemagic:dark_fire`
@@ -248,6 +264,8 @@ expect verb=state pos=9018,-60,9010 state="?creativemagic:dark_fire
 
 @@section 5
 @@title SQ-SMK Creative Labels smoke rows, 2026-11-16 ([plan_process_overhaul.md](../plan_process_overhaul.md) P2.2)
+@@family server/load/pack
+@@feature creative_devtools
 @@date 2026-11-16
 @@reviewed 2026-11-20
 @@sources development/creativeLabels
@@ -270,6 +288,7 @@ shell grep -q "Found valid mod file creativeLabels-[^ ]*\.jar with .creativelabe
 shell echo "mixins $(grep -c 'from creativelabels.mixins.json' logs/debug.log)"; test "$(grep -c 'from creativelabels.mixins.json' logs/debug.log)" -gt 0
 
 ## SQ-SMK-16 | Labels items, paper block and recipes
+@family server/data/pack
 @group A
 @commands `/cdevtest reg item ^creativelabels:`; `/cdevtest reg block ^creativelabels:face_paper$`; `/cdevtest makes creativelabels:sticky_note`; `/cdevtest makes creativelabels:label`
 @pass three items (`sticky_note`, `label`, `eraser`); the `face_paper` block; a recipe makes 2 sticky notes and one makes 16 labels
@@ -285,6 +304,7 @@ expect verb=makes id=\S+ result=creativelabels:sticky_note\*2
 expect verb=makes id=\S+ result=creativelabels:label\*16
 
 ## SQ-SMK-17 | a sticky note places as face paper
+@family server/player/pack
 @group A
 @commands `forceload add 9000 9000 9100 9100`; `setblock 9024 -61 9010 minecraft:stone`; `/cdevtest use 9024 -61 9010 held=creativelabels:sticky_note face=up`; `/cdevtest state 9024 -60 9010`
 @pass the use returns CONSUME; the cell above is `creativelabels:face_paper` with block entity `creativelabels:face_paper`
@@ -301,6 +321,8 @@ expect verb=state pos=9024,-60,9010 state="?creativelabels:face_paper.* be=creat
 
 @@section 6
 @@title SQ-SMK Creative Compat smoke rows, 2026-11-16 ([plan_process_overhaul.md](../plan_process_overhaul.md) P2.2)
+@@family server/load/pack
+@@feature creative_devtools
 @@date 2026-11-16
 @@reviewed 2026-11-20
 @@sources development/creativeCompat
@@ -338,6 +360,7 @@ reject not loaded yet
 reject /ERROR\].*\bcreativecompat\b
 
 ## SQ-SMK-20 | Compat tags and the weathered cardboard box (an Engineering id since 2026-11-24)
+@family server/blocks/pack
 @group A
 @commands `forceload add 9000 9000 9100 9100`; `/cdevtest tag item creativecompat:burn/to_ash`; `/cdevtest place 9030 -60 9010 creativeengineering:weathered_cardboard_box`; `/cdevtest state 9030 -60 9010`
 @pass the burn tag holds 400 or more items (535 on 2026-11-15); the box places and reads back as `creativeengineering:weathered_cardboard_box`
@@ -355,6 +378,8 @@ expect verb=state pos=9030,-60,9010 state="?creativeengineering:weathered_cardbo
 
 @@section 7
 @@title SQ-SMK Creative Calendar smoke rows, 2026-11-16 ([plan_process_overhaul.md](../plan_process_overhaul.md) P2.2)
+@@family server/load/pack
+@@feature creative_devtools
 @@date 2026-11-16
 @@reviewed 2026-11-20
 @@sources development/creativeCalendar
@@ -392,6 +417,7 @@ reject Unknown or incomplete command
 reject \[time\] is off
 
 ## SQ-SMK-23 | season biome tags are filled
+@family server/data/pack
 @group A
 @commands `/cdevtest tag biome creativecalendar:seasons/arid`; `/cdevtest tag biome creativecalendar:seasons/frozen`
 @pass the arid tag holds `minecraft:desert`; the frozen tag is not empty
@@ -404,6 +430,8 @@ expect verb=tag kind=biome tag=creativecalendar:seasons/frozen n=[1-9]
 
 @@section 8
 @@title SQ-SMK Creative Devtools smoke rows, 2026-11-16 ([plan_process_overhaul.md](../plan_process_overhaul.md) P2.2)
+@@family server/load/pack
+@@feature creative_devtools
 @@date 2026-11-16
 @@reviewed 2026-11-20
 @@sources development/creativeDevtools
@@ -427,6 +455,7 @@ bootreject (Mixin apply.*failed|InvalidMixinException|InvalidInjectionException|
 shell grep -q "Found valid mod file creativedevtools-[^ ]*\.jar with .creativedevtools." logs/debug.log
 
 ## SQ-SMK-25 | /cdevtest place, state, be and inv on a chest
+@family server/blocks/pack
 @group A
 @commands `forceload add 9000 9000 9100 9100`; `/cdevtest place 9042 -60 9010 minecraft:chest[facing=north]`; `/cdevtest state`; `/cdevtest be`; apple x5 in slot 0; `/cdevtest inv`
 @pass `placed=true` with the chest state; state line with `be=minecraft:chest`; be NBT with the chest id; inv slot 0 `minecraft:apple*5`; every call ends `done=1`
@@ -446,6 +475,7 @@ count verb=(place|state|be|inv) done=1 >= 4
 reject verb=\S+ .*done=0
 
 ## SQ-SMK-26 | /cdevtest tickwarp runs 200 ticks
+@family server/blocks/pack
 @group A
 @commands `/cdevtest tickwarp 200`; `/cdevtest tickwarp status`
 @pass `started=200`; `end=done ticks=200 asked=200`; status `running=false`
@@ -486,6 +516,8 @@ reject Unknown or incomplete command
 
 @@section 9
 @@title SQ-SMK Creative Worldgen smoke rows, 2026-11-16 ([plan_process_overhaul.md](../plan_process_overhaul.md) P2.2)
+@@family server/load/pack
+@@feature creative_devtools
 @@date 2026-11-16
 @@reviewed 2026-11-20
 @@sources development/creativeWorldgen
@@ -526,6 +558,7 @@ expect \[spawn-boxes\] monster at 9048 -60 9010:
 reject Unknown or incomplete command
 
 ## SQ-SMK-31 | a Moobloom summons
+@family server/entities/pack
 @group A
 @commands `/cdevtest reg entity ^moremooblooms:moobloom$`; `summon moremooblooms:moobloom 9048 -60 9030 {NoAI:1b}`; `/cdevtest entities 9048 -60 9030 3 type=moremooblooms:moobloom`; kill it
 @pass the entity type is registered (`n=1`); one Moobloom found
@@ -542,6 +575,7 @@ expect verb=reg kind=entity regex=\S+ n=1\b
 expect verb=entities n=1\b
 
 ## SQ-SMK-32 | Worldgen recipes and the kept biome
+@family server/data/pack
 @group A
 @commands `/cdevtest recipes creativeworldgen: max=1`; `/cdevtest reg biome ^biomesoplenty:visceral_heap$`
 @pass 10 or more `creativeworldgen` recipes (13 on 2026-11-15); the Visceral Heap biome registered
@@ -554,6 +588,8 @@ expect verb=reg kind=biome regex=\S+ n=1\b
 
 @@section 10
 @@title SQ-SMK Creative Delight smoke rows, 2026-11-16 ([plan_process_overhaul.md](../plan_process_overhaul.md) P2.2)
+@@family server/data/pack
+@@feature creative_devtools
 @@date 2026-11-16
 @@reviewed 2026-11-20
 @@sources development/creativeDelight
@@ -564,6 +600,7 @@ expect verb=reg kind=biome regex=\S+ n=1\b
 @@text
 @@table
 ## SQ-SMK-33 | Delight boots: members, script pack, server scripts, mixins
+@family server/load/pack
 @group A
 @commands Boot; grep `logs/latest.log` for `[creativedelight]`; count `from creativedelight.mixins.json` and `from farmersdelight.ce.mixins.json` in `logs/debug.log`
 @pass `[creativedelight] members: [farmersdelight, ...]` with no `NOT loaded`; `N of M files loaded from its jar` (a file whose member mod is absent is skipped); `server scripts ready, members on:`; `village farm crops added to N pool elements`; jar found; mixins applied from both configs; no member loaded from another jar; no ERROR line or mixin failure naming `creativedelight`
@@ -599,6 +636,7 @@ expect verb=bytype serializer=creativedelight:baking n=([89]\d|[1-9]\d{2,})\b
 expect verb=makes item=creativedelight:cheese_toast n=[1-9]\d*\b
 
 ## SQ-SMK-35 | the cooking pot and a fruit basket place as blocks
+@family server/blocks/pack
 @group A
 @commands `forceload add 9000 9000 9100 9100`; `/cdevtest place 9054 -60 9010 farmersdelight:cooking_pot`; `/cdevtest state`; `/cdevtest inv`; `/cdevtest place 9054 -60 9012 creativedelight:acacia_fruit_basket`; `/cdevtest state`
 @pass the pot places with block entity `farmersdelight:cooking_pot` and an item handler with slots; the basket places as `creativedelight:acacia_fruit_basket`
@@ -632,6 +670,8 @@ expect verb=food item=farmersdelight:tomato_sauce\*1 food=true nutrition=[1-9]
 
 @@section 11
 @@title SQ-SMK Creative Brewing smoke rows, 2026-11-16 ([plan_process_overhaul.md](../plan_process_overhaul.md) P2.2)
+@@family server/data/pack
+@@feature creative_devtools
 @@date 2026-11-16
 @@reviewed 2026-11-26
 @@sources development/creativeBrewing
@@ -643,6 +683,7 @@ expect verb=food item=farmersdelight:tomato_sauce\*1 food=true nutrition=[1-9]
 @@text
 @@table
 ## SQ-SMK-37 | Brewing boots: members, script pack, fluid brewing, mixins
+@family server/load/pack
 @group A
 @commands Boot; grep `logs/latest.log` for `[creativebrewing]` and the fluid brewing lines; count `from creativebrewing.mixins.json`, `from vinery.mixins.json`, `from brewinandchewin.mixins.json` in `logs/debug.log`
 @pass `[creativebrewing] members: [vinery, brewinandchewin]`; `N of N files loaded from its jar`; `server scripts ready, members on: vinery, brewinandchewin`; `registered N dragon-breath fluid-brewing recipes`; `Lingerification: registered refinery list generator`; `potion bucket dispense handler installed`; jar found; mixins from all three configs; no ERROR line or mixin failure naming `creativebrewing`
@@ -684,6 +725,7 @@ expect verb=bytype serializer=brewinandchewin:fermenting n=([2-9]\d|\d{3,})\b
 expect verb=bytype serializer=vinery:wine_fermentation n=(2[5-9]|[3-9]\d|\d{3,})\b
 
 ## SQ-SMK-40 | the keg places; wine, beer and the potion bucket read back
+@family server/blocks/pack
 @group A
 @commands `forceload add 9000 9000 9100 9100`; `/cdevtest place 9060 -60 9010 brewinandchewin:keg`; `/cdevtest state`; `/cdevtest food vinery:red_wine`; `/cdevtest food brewinandchewin:beer`; `/cdevtest item creativebrewing:potion_bucket`
 @pass the keg places with a `brewinandchewin` block entity; both drinks are food; the potion bucket is registered
@@ -704,6 +746,8 @@ expect verb=item item=creativebrewing:potion_bucket class=
 
 @@section 12
 @@title SQ-SMK Exposure Backport smoke rows, 2026-11-16 ([plan_process_overhaul.md](../plan_process_overhaul.md) P2.2)
+@@family server/load/pack
+@@feature creative_devtools
 @@date 2026-11-16
 @@reviewed 2026-11-20
 @@sources development/exposureBackport
@@ -727,6 +771,7 @@ shell grep -q "Found valid mod file exposureBackport-[^ ]*\.jar with .exposure,e
 shell echo "mixins $(grep -c 'from exposure-common.mixins.json' logs/debug.log)"; test "$(grep -c 'from exposure-common.mixins.json' logs/debug.log)" -gt 0
 
 ## SQ-SMK-42 | Exposure items and recipes
+@family server/data/pack
 @group A
 @commands `/cdevtest reg item ^exposure: max=1`; `/cdevtest makes exposure:camera`; `/cdevtest bytype exposure:film_developing max=1`; `/cdevtest item exposure:camera`
 @pass 15 or more items (19 on 2026-11-15); a recipe makes the camera; two film developing recipes; the camera has a stack size of 1
@@ -741,6 +786,7 @@ expect verb=bytype serializer=exposure:film_developing n=2\b
 expect verb=item item=exposure:camera class=\S+ max_damage=\d+ max_stack=1\b
 
 ## SQ-SMK-43 | the lightroom places with its inventory
+@family server/blocks/pack
 @group A
 @commands `forceload add 9000 9000 9100 9100`; `/cdevtest place 9066 -60 9010 exposure:lightroom`; `/cdevtest state`; `/cdevtest inv`
 @pass placed with block entity `exposure:lightroom`; an inventory with slots
@@ -757,6 +803,8 @@ expect verb=inv via=\S+ slots=[1-9]\d*
 
 @@section 13
 @@title SQ-SMK Backported Power Grid smoke rows, 2026-11-16 ([plan_process_overhaul.md](../plan_process_overhaul.md) P2.2)
+@@family server/load/pack
+@@feature creative_devtools
 @@date 2026-11-16
 @@reviewed 2026-11-20
 @@sources development/backportedPowerGrid
@@ -785,6 +833,7 @@ shell grep -q "Found valid mod file backportedPowerGrid-[^ ]*\.jar with .powergr
 shell echo "mixins $(grep -c 'from powergrid.mixins.json' logs/debug.log)"; test "$(grep -c 'from powergrid.mixins.json' logs/debug.log)" -gt 0
 
 ## SQ-SMK-45 | Power Grid registries and recipes
+@family server/data/pack
 @group A
 @commands `/cdevtest reg item ^powergrid: max=1`; `/cdevtest reg block ^powergrid: max=1`; `/cdevtest recipes powergrid: max=1`; `/cdevtest makes powergrid:wire_cutter`
 @pass 100 or more items (119 on 2026-11-15), 60 or more blocks (71), 90 or more `powergrid` recipes (115); a recipe makes the wire cutter
@@ -811,6 +860,7 @@ reject An unexpected error occurred
 reject Unknown or incomplete command
 
 ## SQ-SMK-47 | a battery places with its block entity
+@family server/blocks/pack
 @group A
 @commands `forceload add 9000 9000 9100 9100`; `/cdevtest place 9072 -60 9010 powergrid:battery`; `/cdevtest state 9072 -60 9010`
 @pass placed as `powergrid:battery` with a `powergrid` block entity
@@ -826,6 +876,8 @@ reject /ERROR\].*\b(powergrid|patryk3211)\b
 
 @@section 14
 @@title SQ-SMK Backported Tempad smoke rows, 2026-11-16 ([plan_process_overhaul.md](../plan_process_overhaul.md) P2.2)
+@@family server/load/pack
+@@feature creative_devtools
 @@date 2026-11-16
 @@reviewed 2026-11-20
 @@sources development/backportedTempad
@@ -847,6 +899,7 @@ bootreject (Mixin apply.*failed|InvalidMixinException|InvalidInjectionException|
 shell grep -q "Found valid mod file backportedTempad-[^ ]*\.jar with .tempad." logs/debug.log
 
 ## SQ-SMK-49 | Tempad items and recipes
+@family server/data/pack
 @group A
 @commands `/cdevtest reg item ^tempad: max=1`; `/cdevtest makes tempad:tempad`; `/cdevtest bytype tempad:upgrade max=1`
 @pass 18 or more items (21 on 2026-11-15); a recipe makes the Tempad; two upgrade recipes
@@ -859,6 +912,7 @@ expect verb=makes item=tempad:tempad n=[1-9]\d*\b
 expect verb=bytype serializer=tempad:upgrade n=2\b
 
 ## SQ-SMK-50 | a metronome places
+@family server/blocks/pack
 @group A
 @commands `forceload add 9000 9000 9100 9100`; `/cdevtest place 9078 -60 9010 tempad:metronome`; `/cdevtest state 9078 -60 9010`
 @pass placed and read back as `tempad:metronome`
@@ -873,6 +927,8 @@ expect verb=state pos=9078,-60,9010 state="?tempad:metronome
 
 @@section 15
 @@title SQ-SMK Storage Delight repack smoke rows, 2026-11-16 ([plan_process_overhaul.md](../plan_process_overhaul.md) P2.2)
+@@family server/load/pack
+@@feature creative_devtools
 @@date 2026-11-16
 @@reviewed 2026-11-20
 @@sources development/repackedStorage
@@ -894,6 +950,7 @@ bootreject DuplicateModsFound|Found duplicate mods
 shell grep -q "Found valid mod file repackedStorage-[^ ]*\.jar with .storagedelight." logs/debug.log
 
 ## SQ-SMK-52 | Storage Delight items and recipes, added sets included
+@family server/data/pack
 @group A
 @commands `/cdevtest reg item ^storagedelight: max=1`; `/cdevtest recipes storagedelight: max=1`; `/cdevtest makes storagedelight:acacia_drawer`; `/cdevtest reg block ^storagedelight:bamboo_drawer$`
 @pass 130 or more items (140 on 2026-11-15); 130 or more recipes (140); a recipe makes the acacia drawer; the added bamboo drawer is registered
@@ -908,6 +965,7 @@ expect verb=makes item=storagedelight:acacia_drawer n=[1-9]\d*\b
 expect verb=reg kind=block regex=\S+ n=1\b
 
 ## SQ-SMK-53 | a drawer places and holds items
+@family server/blocks/pack
 @group A
 @commands `forceload add 9000 9000 9100 9100`; `/cdevtest place 9084 -60 9010 storagedelight:acacia_drawer`; apple x3 in slot 0; `/cdevtest inv 9084 -60 9010`
 @pass placed with a `storagedelight` block entity; slot 0 holds `minecraft:apple*3`
@@ -925,6 +983,8 @@ expect verb=inv slot=0 item=minecraft:apple\*3
 
 @@section 16
 @@title SQ-SMK Spice of Life: Raspberry Pie smoke rows, 2026-11-16 ([plan_process_overhaul.md](../plan_process_overhaul.md) P2.2)
+@@family server/load/pack
+@@feature creative_devtools
 @@date 2026-11-16
 @@reviewed 2026-11-20
 @@sources development/solRaspberryPie
@@ -961,6 +1021,7 @@ expect No player has paused diet bonuses|\d+ paused: |solraspberrypie\.cmd\.(non
 reject Unknown or incomplete command
 
 ## SQ-SMK-56 | Raspberry Pie items and recipes
+@family server/data/pack
 @group A
 @commands `/cdevtest reg item ^solraspberrypie:`; `/cdevtest makes solraspberrypie:liquid_diet_log`; `/cdevtest bytype solraspberrypie:diet_book max=1`
 @pass three items (`diet_adjustment`, `diet_marker`, `liquid_diet_log`); a recipe makes the liquid diet log; one diet book recipe

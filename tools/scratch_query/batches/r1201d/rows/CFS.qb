@@ -4,6 +4,8 @@
 
 @@section 1
 @@title SQ-CFS Cooking for Blockheads oven as a stove, 2026-11-03 ([kitchen.md](../kitchen.md) 2.10, TODO `cooking/kitchen #28`)
+@@family server/blocks/food
+@@feature kitchen
 @@date 2026-11-03
 @@jars creativecommon creativedelight
 @@sources feature_writeup/kitchen.md
@@ -70,6 +72,7 @@ reject \[cdevtest\] .*done=0
 look (1) the rdetail line gives tomato_sauce's inputs; if they are not 2 tomatoes the pot never starts: BATCH-FAULT, rerun with those inputs. (2) first pot be line (unlit, 200 ticks): CookTime 0. (3) after BurnTime 400 the oven reads lit=true; 240 ticks later the pot's CookTime > 0 or the sauce is in slot 6/8. (4) after the burn ran out (481 ticks after the merge) lit=false and the two last pot be lines 80 ticks apart show the same CookTime (no progress). (5) last oven inv still holds slot 0 potato x3 (checked). data get line: note the fuel slot index (ItemHandler) for the CQ / a rerun with real fuel
 
 ## SQ-CFS-03 | skillet cooks only while the oven under it is lit; a Brewin' keg's temperature rises while lit
+@family server/player/food
 @group A
 @commands same with `farmersdelight:skillet` (block) and a Brewin' keg on a burning oven
 @pass skillet cooks only while lit; keg temperature rises while lit

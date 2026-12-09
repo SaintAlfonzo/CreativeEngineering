@@ -4,6 +4,8 @@
 
 @@section 1
 @@title SQ-FLR Flesh recipes and Create result pools, 2026-11-10 ([plan_flesh_recipes.md](../plan_flesh_recipes.md) 7, [visceral_heap.md](../visceral_heap.md) 5, [engineering.md](../engineering.md) EN-22 to EN-24, TODO `worldgen/biomes #11`)
+@@family server/blocks/tech
+@@feature engineering visceral_heap
 @@date 2026-11-10
 @@jars creativeworldgen
 @@sources feature_writeup/old_plans_need_execute/plan_flesh_recipes.md feature_writeup/visceral_heap.md feature_writeup/engineering.md
@@ -14,6 +16,7 @@
 @@text
 @@table
 ## SQ-FLR-01 | flesh recipes and result pools load
+@family server/load/tech
 @group A
 @commands Boot; `grep -nE "result-pools\|has more outputs\|visceral_heap\|\[NCH\].*(flesh\|pus_bubble\|hair\|eyebulb\|blood\|plantoil)\|Mixing (CrushingOutputCap\|ProcessingInventory\|JeiCrushingPools\|JeiMillingPools)" logs/latest.log`
 @pass the `creativeworldgen:create*/visceral_heap/*` recipes load: 4 crushing, 4 milling, 7 mixing (3 blood and 2 cultivation, plus the 2 Entrails ones with Architects' Palette); no `[result-pools]` error, no Create "more outputs" warning, no NCH warning except the one-time `#forge:plantoil` tag note
@@ -126,6 +129,7 @@ reject \[cdevtest\] verb=inv slot=\d+ item=biomesoplenty:flesh\*
 look the chest pools line: meat=20 exactly, flesh used up (millstone `verb=inv` lines show no flesh); bone near 15, eye near 5, misc near 5; the hopper itself may still hold up to 5 stacks (`cdevtest inv 40200 -60 40000` by hand if meat is 15-19)
 
 ## SQ-FLR-04 | Crushing wheels: 100 pus bubbles about 25 slimeballs, 100 hair about 50 string, nothing else
+@family server/entities/tech
 @group A
 @commands Crushing wheels: 100 pus bubbles, 100 hair
 @pass about 25 slimeballs, about 50 string, nothing else
@@ -266,6 +270,7 @@ reject \[zc4\] (fill|put) .* (filled|inserted)=0$
 look heated: flesh 250 mB blood (+ a bone 1 in 4), porous 500 mB, tendons 250 mB, the `verb=inv` lines show the input used up; the first fuel line (coal block) should already say kindled
 
 ## SQ-FLR-06 | processing inventories keep their items and Size 32 after a restart
+@family server/jarsets/tech
 @group A
 @commands Place a crushing wheel and a saw holding items, save, restart on the same world
 @pass items still there; `/data get block <controller>` shows `Size: 32`

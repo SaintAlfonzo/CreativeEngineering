@@ -4,6 +4,8 @@
 
 @@section 1
 @@title SQ-CSI Curios slots by IMC, 2026-11-01 ([curios_slots.md](../curios_slots.md) 0)
+@@family server/data/gear
+@@feature curios_slots
 @@date 2026-11-01
 @@jars creativecompat creativeequipment
 @@sources feature_writeup/curios_slots.md
@@ -37,6 +39,7 @@ reject Incorrect argument for command|Unknown or incomplete command|No entity wa
 look rows/SQ-CSI-01.log: the three new slots listed alongside head, back and the rest; the bot's ForgeCaps list hands, face and feet
 
 ## SQ-CSI-02
+@family server/jarsets/gear
 @group A
 @commands `/curios list <bot>` on a bot that joined an existing world
 @pass the bot has 1 slot each of hands, face, feet

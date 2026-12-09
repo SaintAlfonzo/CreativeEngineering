@@ -4,12 +4,15 @@
 
 @@section 1
 @@title S2 Vinery port, server (r1205w)
+@@family server/player/food
+@@feature alcohol_part_b
 @@date 2026-12-04
 @@jars creativebrewing creativecommon creativedevtools
 @@prep difficulty=normal spawn-monsters=true spawn-animals=true spawn-npcs=true
 @@prep toml loadingprotection-common.toml '"Loading Protection Configuration"' protectionDuration 1
 
 ## SQ-VB-42 | Cask: juice fills the gauge, one juice type at a time, Solaris without a bottle, two red wines stack
+@family server/jarsets/food
 @group A
 @commands casks placed by `setblock` with their slots filled by NBT; `/vinery barrel finish` skips the 6000-tick wait; `execute if block ...{NBT}` marks read gauge and slots
 @pass VB-01 mark V01 (FluidLevel 100, slot 4 = 4 wine bottles, slot 0 empty); VB-02 V02 (white juice stays in slot 0, FluidLevel 25, JuiceType red_general); VB-04 V04 (slot 5 one solaris_wine, FluidLevel 85, no bottle in the cask); VB-05 V05 (slot 5 two red_wine in one stack after two finishes, FluidLevel 80)
@@ -54,6 +57,7 @@ reject command\.vinery\.barrel\.(idle|not_barrel)
 reject (\[cdevtest\] .*(done=0|error=)|Unknown (item|block|block type|entity)|Incorrect argument for command|Unknown or incomplete command|That position is not loaded|No player was found)
 
 ## SQ-VB-43 | Cask: 10 red units, sugar and a wine bottle make red wine after 6000 ticks
+@family server/blocks/food
 @group A
 @commands a cask with 100 red units, sugar and a bottle; `/cdevtest tickwarp` 5900 then 200 more ticks
 @pass VB-03: mark V03EARLY (slot 5 still empty after 5900 ticks) and V03 (slot 5 one red_wine, FluidLevel 90, the bottle and the sugar used up)
@@ -84,6 +88,7 @@ expect \] VBB V03\s*$
 reject (\[cdevtest\] .*(done=0|error=)|Unknown (item|block|block type|entity)|Incorrect argument for command|Unknown or incomplete command|That position is not loaded|No player was found)
 
 ## SQ-VB-44 | Cask hoppers: juice from the top, sugar from the side, wine out below; nothing jams
+@family server/blocks/food
 @group A
 @commands hopper above the cask with 4 red juices, hopper on its west side (facing east) with 2 sugar, hopper below; `/vinery barrel finish` twice
 @pass VB-07: V07IN (the top and side hoppers are empty, cask FluidLevel 100 and 4 bottles in slot 4); V07OUT (two red_wine in the bottom hopper, cask FluidLevel 80, slot 5 empty)
@@ -279,6 +284,7 @@ expect verb=items items=\S*vinery:jungle_grapes_red:\d+
 reject (\[cdevtest\] .*(done=0|error=)|Unknown (item|block|block type|entity)|Incorrect argument for command|Unknown or incomplete command|That position is not loaded|No player was found)
 
 ## SQ-VB-49 | Taiga grape bush grows only with podzol, coarse dirt or grass within 4 blocks
+@family server/blocks/food
 @group A
 @commands the top grass layer of the cell replaced by stone; one taiga bush with no soil near it, one with podzol 3 blocks away; `/cdevtest randomtick` 60 on each
 @pass VB-15: the bare bush stays `age=0`; the control bush reaches age 1 or more
@@ -308,6 +314,7 @@ expect verb=state pos=52244,-60,52020 state="vinery:taiga_grape_bush_red\[age=[1
 reject (\[cdevtest\] .*(done=0|error=)|Unknown (item|block|block type|entity)|Incorrect argument for command|Unknown or incomplete command|That position is not loaded|No player was found)
 
 ## SQ-VB-50 | Foxes eat ripe grapes from a grape bush
+@family server/entities/food
 @group A
 @commands night; three glass pens, each with a ripe `vinery:red_grape_bush[age=3]` and an adult fox; `/cdevtest tickwarp` 2400; read the foxes' hands and the bushes
 @pass VB-16: at least one fox holds `vinery:red_grape` (entities line) or a bush is back below age 3
@@ -813,6 +820,7 @@ count verb=use main=vinery:lilitu_wine\*2 off= == 1
 reject (\[cdevtest\] .*(done=0|error=)|Unknown (item|block|block type|entity)|Incorrect argument for command|Unknown or incomplete command|That position is not loaded|No player was found)
 
 ## SQ-VB-60 | The pack's grape-bush configured features are in use: a red grape bush patch also lands on humus
+@family server/blocks/food
 @group A
 @commands the cell's top layer turned to `immersive_weathering:humus`; `/place feature vinery:red_grape_bush` at its middle; `/cdevtest count` red grape bushes
 @pass VB-44: at least one `vinery:red_grape_bush` on humus (the pack's override adds #creativeworldgen:worldgen/grass_like_soils; upstream 1.5.5 places on grass only, so 0)
@@ -839,6 +847,7 @@ expect verb=count block=vinery:red_grape_bush n=[1-9]\d*\b
 reject (\[cdevtest\] .*(done=0|error=)|Unknown (item|block|block type|entity)|Incorrect argument for command|Unknown or incomplete command|That position is not loaded|No player was found)
 
 ## SQ-VB-61 | Dedicated server boots with the Vinery port: vinery and foundation registered, upstream data read, no own errors
+@family server/data/food
 @group A
 @commands read the boot log; `/cdevtest reg` for `^foundation:` entities and `^vinery:` items
 @pass VB-45 (server half): `[vinery-upstream] N data files from the upstream jars`; foundation entity ids registered; over 100 vinery items; no ERROR line from `net.satisfy` classes or `[vinery-upstream]`. The client half stays with the client run

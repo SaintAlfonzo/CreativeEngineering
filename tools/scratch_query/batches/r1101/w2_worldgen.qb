@@ -6,6 +6,7 @@
 pace 2
 
 ## SQ-W11-BOOT | boot clean, bot joins
+@family server/setup
 bootexpect Done \(
 bootreject (Mixin apply failed|InvalidInjectionException|Critical injection failure).*(creativeengineering|creativedelight|creativebrewing)
 > gamerule sendCommandFeedback true
@@ -14,6 +15,8 @@ bootreject (Mixin apply failed|InvalidInjectionException|Critical injection fail
 expect ceperfbot ok
 
 ## SQ-TER-01b | ancient crypt sunk without warning; places on its own projection
+@family server/worldgen/structures
+@feature creative_worldgen
 bootexpect \[terrain-adaptation\] world load
 bootreject ancient_crypt.*ignored
 > locate structure philipsruins:ancient_crypt
@@ -24,6 +27,8 @@ sleep 25
 look load line: 7 sunk starts, no crypt warning; the crypt position goes to the client tour (sunk, not floating)
 
 ## SQ-HR-05 | wild raspberry patches in forest
+@family server/worldgen/features
+@feature hearth_and_harvest
 bootexpect \[wild-crops\].*raspberry
 > locate biome minecraft:forest
 waitlog nearest minecraft:forest is at 300
@@ -37,6 +42,8 @@ sleep 30
 look the [wild-crops] line lists rule raspberry (26 biomes); bushes counted in the forest square (> 0), ripe (age 3) ones among them; record the count
 
 ## SQ-EN-01 | librarians: no Nock Enough Arrows enchantments in trades
+@family server/entities/tech
+@feature engineering
 > forceload add -16 -16 16 16
 > setblock 2 100 2 minecraft:lectern
 > summon minecraft:villager 2 101 3 {VillagerData:{profession:"minecraft:librarian",level:1,type:"minecraft:plains"},NoAI:1b,Tags:["en1"]}
@@ -51,6 +58,8 @@ shell ! grep -rqE "nock_enough_arrows:(stockpile|recovery|cycle)" kubejs/exporte
 look librarians offer enchanted books; Offers reset at a level change may need a trade-up; record what the level-5 librarian offered
 
 ## SQ-EN-02 | Lightman's Currency cashiers: no NEA enchantments
+@family server/entities/tech
+@feature engineering
 > summon lightmanscurrency:cashier 6 101 3 {Tags:["en2"]}
 sleep 2
 > execute as @e[tag=en2] run data get entity @s
@@ -58,6 +67,8 @@ reject nock_enough_arrows:(stockpile|recovery|cycle)
 look cashiers still offer enchanted books; the cashier trader type may not use villager offers: record what data shows
 
 ## SQ-MRD-03 | cheese toast, sliced potato tags
+@family server/blocks/food
+@feature more_delight
 > zq rdetail cheese_toast
 > zq itemtag forge:sliced_potato
 > zq itemtag forge:sliced_potatoes
@@ -66,6 +77,8 @@ expect itemtag forge:sliced_potatoes .*rusticdelight
 look cheese toast shapeless (toast + flaxen cheese wedge); both slice tags hold Rustic's slices; More Delight potato recipes show a slice item
 
 ## SQ-META31-04b | meteorite desert pyramid never placed short
+@family server/worldgen/features
+@feature structure_tuning
 > locate structure creativeengineering:meta/meteorite_desert_pyramid
 waitlog nearest creativeengineering:meta/meteorite_desert_pyramid is at|type "?creativeengineering:meta/meteorite_desert_pyramid|creativeengineering:meta/meteorite_desert_pyramid.*timed out 330
 > execute positioned 6000 70 -6000 run locate structure creativeengineering:meta/meteorite_desert_pyramid
@@ -76,6 +89,8 @@ bootreject meteorite_desert_pyramid.*0/1.*desert_pyramid
 look every placed line 1/1 minecraft:desert_pyramid plus a meteorite; short ones "not placed, core part" or "no satellite fitted"
 
 ## SQ-SB-04 | tower siege meta: both spots spawn the large-tower mix; lone T&T tower its own mix
+@family server/worldgen/structures
+@feature storage_audit
 > locate structure creativeengineering:meta/pillager_tower_siege
 waitlog nearest creativeengineering:meta/pillager_tower_siege is at|type "?creativeengineering:meta/pillager_tower_siege|creativeengineering:meta/pillager_tower_siege.*timed out 330
 capture TS is at \[(-?\d+), (~|-?\d+), (-?\d+)\]
@@ -95,6 +110,8 @@ sleep 240
 look meta: evokers and illusioners present, no zombie; T&T tower: pillagers and vindicators, no evoker (ST-323)
 
 ## SQ-SB-05 | pillager camp + ruin meta: camp illagers, ruin its own mobs
+@family server/worldgen/structures
+@feature storage_audit
 > locate structure creativeengineering:meta/pillager_camp_ruin
 waitlog nearest creativeengineering:meta/pillager_camp_ruin is at|type "?creativeengineering:meta/pillager_camp_ruin|creativeengineering:meta/pillager_camp_ruin.*timed out 330
 capture PR is at \[(-?\d+), (~|-?\d+), (-?\d+)\]
@@ -104,6 +121,8 @@ sleep 240
 look camp: pillagers, vindicators, witches, evokers; the ruin part (offset from the meta log): its Philip's Ruins mobs, no illagers (ST-324)
 
 ## SQ-SB-06 | box evokers drop no totem
+@family server/worldgen/features
+@feature storage_audit
 > locate structure towns_and_towers:pillager_outpost_badlands
 waitlog nearest towns_and_towers:pillager_outpost_badlands is at|type "?towns_and_towers:pillager_outpost_badlands|towns_and_towers:pillager_outpost_badlands.*timed out 330
 capture BF is at \[(-?\d+), (~|-?\d+), (-?\d+)\]
@@ -117,6 +136,8 @@ expect Test failed|No entity was found
 look ForgeData shows the spawn-box mark; the totem check fails. Mansion half (generated evoker drops a totem) is a client check
 
 ## SQ-SB-07 | pillager ship crews: boat mix; villager ships none
+@family server/worldgen/structures
+@feature storage_audit
 > locate structure unwrecked_ships:ship
 waitlog nearest unwrecked_ships:ship is at|type "?unwrecked_ships:ship|unwrecked_ships:ship.*timed out 330
 capture US is at \[(-?\d+), (~|-?\d+), (-?\d+)\]
@@ -126,6 +147,8 @@ sleep 240
 look pillager-crew ship: pillagers, vindicators, evokers, witches; villager-crew ship: no illagers (ST-326)
 
 ## SQ-SB-08 | witch wagon and swamp hut: witches only inside
+@family server/worldgen/features
+@feature storage_audit
 > locate structure eugene:witch_wagon
 waitlog nearest eugene:witch_wagon is at|type "?eugene:witch_wagon|eugene:witch_wagon.*timed out 330
 capture WW is at \[(-?\d+), (~|-?\d+), (-?\d+)\]
@@ -141,9 +164,13 @@ sleep 240
 look witches only inside each; swamp hut cats still spawn (ST-327)
 
 ## SQ-SB-01e | boxed structure count after the spawn rows
+@family server/load/gameplay
+@feature storage_audit
 bootexpect \[spawn-boxes\].*structure\(s\) boxed
 
 ## SQ-WG30-C02b | census false negatives carry a diagnosis (long: Chunky r 400 + census r 96)
+@family server/worldgen/structures
+@feature creative_worldgen
 > tp qa 2144 200 -2592
 > chunky center 2144 -2592
 > chunky radius 400

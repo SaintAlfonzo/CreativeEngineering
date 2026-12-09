@@ -4,6 +4,8 @@
 
 @@section 1
 @@title SQ-CWG Creative Worldgen carve, 2026-11-02 ([creative_worldgen.md](../creative_worldgen.md) 5, TODO `creativesplit/worldgen #8`)
+@@family server/worldgen/features
+@@feature creative_worldgen
 @@code development/creativeWorldgen/build.gradle development/creativeWorldgen/members/babymobs development/creativeWorldgen/src/main/java/com/SaintAlfonzo/creativeworldgen/CreativeWorldgen.java development/creativeWorldgen/src/main/java/com/SaintAlfonzo/creativeworldgen/WorldgenMixinPlugin.java development/creativeWorldgen/src/main/java/com/SaintAlfonzo/creativeworldgen/compat/ModDataPacks.java development/creativeWorldgen/src/main/java/com/SaintAlfonzo/creativeworldgen/mixin development/creativeWorldgen/src/main/java/com/SaintAlfonzo/creativeworldgen/worldgen/donor development/creativeWorldgen/src/main/resources/META-INF/mods.toml development/creativeWorldgen/src/main/resources/creativeworldgen.mixins.json development/creativeWorldgen/src/main/resources/data/creativeworldgen/swaps development/creativeWorldgen/src/main/resources/kubejs_startup/creativeworldgen kubejs/data/creativeworldgen/kubejs/mobs kubejs/data/creativeworldgen/kubejs/tags kubejs/data/creativeworldgen/kubejs/worldgen kubejs/generation_scripts/worldgen tools/build_deploy.py
 @@owns development/creativeWorldgen/src/main/java/com/SaintAlfonzo/creativeworldgen/WorldgenMixinPlugin.java development/creativeWorldgen/src/main/resources/META-INF/mods.toml development/creativeWorldgen/src/main/resources/creativeworldgen.mixins.json development/creativeWorldgen/src/main/java/com/SaintAlfonzo/creativeworldgen/CWGConfig.java
 @@phase worldgen
@@ -103,6 +105,7 @@ expect Loot tuning: active
 look the "N rules" number equals SQ-CWG-04's /loottuning in sA_2.qb (rows/SQ-CWG-04.log)
 
 ## SQ-CWG-06 | fresh world: locates resolve, /celocate status, a punch meta structure places, earth fill logs, dimensions
+@family server/worldgen/structures
 @group A
 @commands Fresh world: `/locate structure` three pack structures, `/cwglocate status`; `/place structure creativeworldgen:meta/meteorite_desert_pyramid` (a meta structure with a punch part); grep latest.log for `meteorite_desert_pyramid` and `unknown field`; `/tp` to a village and read the earth fill log lines
 @pass Locates resolve; no `[meta-structures] ... unknown field "punch"` or `not a loaded structure` line; the meta structure places its punch shaft; earth fill and ground match log as before; custom dimensions load (`/execute in` each)
@@ -156,6 +159,7 @@ look pillager camp ruin meta located (or "Could not find" within 900 s = note); 
 reject (Unknown (item|block|block type|entity)|Incorrect argument for command|Unknown or incomplete command|Unknown dimension|Invalid (block state|tag))
 
 ## SQ-CWG-07 | no wild-crops-off warning; earth fill, ground match, soils and bubble-column tags filled
+@family server/worldgen/structures
 @group A
 @commands Same world: `grep -E "wild crops off\|biomeRules" logs/kubejs/server.log`; `/dumptags` for `#creativeworldgen:earth_fill/*`, `ground_match/*`, `worldgen/grass_like_soils`, entity `bubble_column_immune`
 @pass No "wild crops off" warning (CD reads `global.biomeRules` at event time); every tag filled
@@ -172,6 +176,7 @@ shell python3 -c "import json;b=json.load(open('kubejs/exported/tags/block_tags.
 look every listed tag has members; the bubble_column_immune entity tag present
 
 ## SQ-CWG-08a | (boot 1 of SQ-CWG-08) a placed village, a mooshroom pair in a pen, two cows; saved
+@family server/worldgen/structures
 @group A
 @commands Home marker and capture SAH; mooshroom pen (brown, red), two NoAI cows, `place structure minecraft:village_plains` at SAH x+160; bell and bed clone counts; `save-all flush`
 @pass both mooshrooms present; the village placed; clone counts recorded for SQ-CWG-08 (boot 2)
@@ -217,6 +222,7 @@ look village placed; bell / bed clone counts noted for SQ-CWG-08; the forceload 
 reject (Unknown (item|block|block type|entity)|does not (have|accept)|Incorrect argument for command|Unknown or incomplete command|That position is not loaded|No player was found|no such bot|no such item|Invalid (block state|tag))
 
 ## SQ-CWG-09 | Forgiving Void in the End, End illager divers, Farmer's donor pack order
+@family server/end/worldgen
 @group A
 @commands Same boot: fall into the void in the End; summon an End illager; `grep -E "Farmer's Structures donor\|FarmersDonor\|farmers-donor" logs/latest.log`
 @pass Forgiving Void pulls the player back; End illager in diving gear, upgrade_aquatic flares refused; the donor line reads `[farmers-donor] N files from Farmer's Structures 1.0.6`

@@ -4,6 +4,8 @@
 
 @@section 1
 @@title SQ-PROC Build stamps boot line, 2026-11-16 ([plan_process_overhaul.md](../plan_process_overhaul.md) P1.2; TODO `tooling/process #2`)
+@@family server/load/pack
+@@feature deploy
 @@date 2026-11-16
 @@sources feature_writeup/old_plans_need_execute/plan_process_overhaul.md
 @@code development/creativeCommon/src/main/java/com/SaintAlfonzo/creativecommon/util/BuildStamps.java development/creativeCommon/src/main/java/com/SaintAlfonzo/creativecommon/CreativeCommon.java#BuildStamps tools/jarstamp.py
@@ -29,6 +31,8 @@ look the shell line: every stamped own jar of srv/mods has its stamp in the buil
 
 @@section 2
 @@title SQ-PROC Tiered scratch queue, live checks, 2026-11-16 ([plan_process_overhaul.md](../plan_process_overhaul.md) P2.1 to P2.4; TODO `tooling/process #5`)
+@@family server/load/pack
+@@feature deploy
 @@date 2026-11-16
 @@sources tools/scratch_query/qpin.py tools/scratch_query/qdrive.py tools/scratch_query/prep_srv.sh
 @@code tools/scratch_query/qpin.py tools/scratch_query/qdrive.py tools/scratch_query/prep_srv.sh tools/scratch_query/qrun.py tools/jarstamp.py development/creativeCommon/src/main/java/com/SaintAlfonzo/creativecommon/util/BuildStamps.java
@@ -76,6 +80,8 @@ look after the run: RES/verdicts/SQ-PROC-12.json has stamps equal to OUT/pinned.
 
 @@section 3
 @@title SQ-PROC Release gate (T3), 2026-11-16 ([plan_process_overhaul.md](../plan_process_overhaul.md) P2.2; [deploy.md](../deploy.md))
+@@family server/load/pack
+@@feature deploy
 @@date 2026-11-16
 @@sources tools/build_deploy.py tools/scratch_query/prep_srv.sh
 @@code tools/build_deploy.py tools/scratch_query/prep_srv.sh tools/jarstamp.py

@@ -12,6 +12,7 @@
 pace 2
 
 ## S5A-00 | setup: home marker, clock, weather, far site forceload (not a queue row)
+@family server/setup
 bootexpect Done \(
 > execute unless entity @e[type=minecraft:marker,tag=s5home] run summon minecraft:marker ~ ~ ~ {Tags:["s5home"]}
 sleep 2
@@ -30,6 +31,8 @@ expect S5A setup done
 reject (Unknown (item|block|block type|entity)|does not (have|accept)|Incorrect argument for command|Unknown or incomplete command|That position is not loaded|No player was found|no such bot|no such item|Invalid (block state|tag)|\[(zq|s5)\] (error|no player))
 
 ## SQ-CDJ-12 | CD jar nests 20 members, rebuilt port members (I8)
+@family server/load/food
+@feature display_delight
 bootexpect \[creativedelight\] members: \[([a-z_]+, ){19}[a-z_]+\]$
 bootreject NOT loaded|not nested|not from the Creative Delight jar
 shell unzip -l mods/creativedelight-1.0.0.jar | grep -oE 'jarjar/backported[A-Za-z]+-[^ ]+\.jar'
@@ -43,6 +46,8 @@ shell echo "error/exception lines in latest.log: $(grep -ciE 'error|exception' l
 look error count in rows/SQ-CDJ-12.shell.txt not above the r1102 Boot 1 count (perf/runs/r1102/b1/srvlogs); nested member versions listed there
 
 ## SQ-MDP-18 | spider knife kills, burning: cooked arthropod only (I7)
+@family server/player/food
+@feature display_delight
 > kill @e[type=minecraft:item]
 > summon minecraft:spider {S5H1+20} {S5H2} {S5H3+20} {NoAI:1b,Invulnerable:1b,PersistenceRequired:1b,Fire:30000s,Tags:["s5spf"]}
 > summon minecraft:spider {S5H1+20} {S5H2} {S5H3+26} {NoAI:1b,Invulnerable:1b,PersistenceRequired:1b,Tags:["s5sp"]}
@@ -62,6 +67,8 @@ look 100 rolls (row: 20); cooked arthropod only, never raw
 reject (Unknown (item|block|block type|entity)|does not (have|accept)|Incorrect argument for command|Unknown or incomplete command|That position is not loaded|No player was found|no such bot|no such item|Invalid (block state|tag)|\[(zq|s5)\] (error|no player))
 
 ## SQ-MDP-18b | spider knife kills, not burning: raw arthropod 1-3
+@family server/data/food
+@feature display_delight
 > kill @e[type=minecraft:item]
 pace 0.05
 repeat 100
@@ -77,6 +84,8 @@ look raw arthropod total 100..300 over 100 rolls (1 to 3 each)
 reject (Unknown (item|block|block type|entity)|does not (have|accept)|Incorrect argument for command|Unknown or incomplete command|That position is not loaded|No player was found|no such bot|no such item|Invalid (block state|tag)|\[(zq|s5)\] (error|no player))
 
 ## SQ-VTD8-02 | Pickling Jar slot assignment (b) and full leftover slot with stallWhenFull = false (c), buffer on
+@family server/blocks/food
+@feature display_delight
 shell awk '/^[[:space:]]*\[/{s=$0} s ~ /\[vintage\.pickling_jar\]/' config/creativedelight-common.toml
 shell awk '/^[[:space:]]*\[/{s=$0} s ~ /^[[:space:]]*\[vintage\.pickling_jar\][[:space:]]*$/ && /^[[:space:]]*stallWhenFull[[:space:]]*=[[:space:]]*false/{f=1} END{exit !f}' config/creativedelight-common.toml
 shell awk '/^[[:space:]]*\[/{s=$0} s ~ /^[[:space:]]*\[vintage\.pickling_jar\][[:space:]]*$/ && /^[[:space:]]*remainderBuffer[[:space:]]*=[[:space:]]*true/{f=1} END{exit !f}' config/creativedelight-common.toml
@@ -110,6 +119,8 @@ reject (Unknown (item|block|block type|entity)|does not (have|accept)|Incorrect 
 look (c) from the per-second readings: slot 9 stays 16; a glass bottle entity appears about 1 s (20 ticks) after each slot 7 step, never in the same second; 3 bottles in total at the end, none doubled. The rdetail line shows the 4 cloves + 1 honey recipe
 
 ## SQ-JFP-01 | pump water from a Create tank into a Supplementaries jar (both pump directions tried)
+@family server/blocks/food
+@feature mixed_jars
 # layout at x+400 (forceloaded): tank T, pump P (small cog, axis x), jar J along +x; cogwheel above P, creative motor
 # above T facing east drives it. Create's flow direction depends on facing and rotation sign, so each phase is run
 # with the pump facing east and then west; one of them fills the jar (JFP-01), the next drains it back (JFP-02).
@@ -131,6 +142,8 @@ reject (Unknown (item|block|block type|entity)|does not (have|accept)|Incorrect 
 look phase 1 or phase 2 (next row) ends with the jar FluidHolder water, count 12, and the tank down to 1000 mB; no Error occurred line
 
 ## SQ-JFP-02 | reverse the pump: the jar drains back into the tank
+@family server/blocks/food
+@feature mixed_jars
 > setblock {S5H1+401} {S5H2} {S5H3} create:mechanical_pump[facing=west]
 sleep 30
 > say JFP phase 2 pump west
@@ -145,6 +158,8 @@ shell ! grep -n 'Error occurred' logs/latest.log | grep -iE 'jar|fluid|supplemen
 look across phases 1-3: one direction fills the jar to water 12 from the tank, the other empties the jar and the tank gets the water back (row: tank 3000 mB from an empty far-side tank; here the same tank holds 4000 again); after a drain the jar FluidHolder is empty and ForgeCaps has no PendingMb
 
 ## SQ-JFP-03 | motor stopped mid-fill: PendingMb kept over a chunk unload and reload
+@family server/blocks/food
+@feature mixed_jars
 > setblock {S5H1+400} {S5H2+1} {S5H3} minecraft:air
 > setblock {S5H1+400} {S5H2} {S5H3} create:fluid_tank
 sleep 2
@@ -187,6 +202,8 @@ reject (Unknown (item|block|block type|entity)|does not (have|accept)|Incorrect 
 look the filling-direction jar shows ForgeCaps creativeengineering:jar_fluid_pipes PendingMb 1-249 before the unload and the same value after it (the other jar pulled nothing)
 
 ## SQ-JFP-04 | potion fluid keeps its NBT into the jar
+@family server/blocks/food
+@feature mixed_jars
 > setblock {S5H1+400} {S5H2} {S5H3} minecraft:air
 > setblock {S5H1+400} {S5H2} {S5H3} create:fluid_tank
 sleep 2
@@ -209,6 +226,8 @@ reject (Unknown (item|block|block type|entity)|does not (have|accept)|Incorrect 
 look in the filling phase the jar FluidHolder is minecraft:potion (soft fluid) with Potion swiftness, the tank TankContent keeps Potion swiftness / Bottle REGULAR
 
 ## SQ-JFP-05 | jar holding cookies is not filled by a pump
+@family server/blocks/food
+@feature mixed_jars
 > setblock {S5H1+400} {S5H2} {S5H3} minecraft:air
 > setblock {S5H1+400} {S5H2} {S5H3} create:fluid_tank
 sleep 2
@@ -233,6 +252,8 @@ reject (Unknown (item|block|block type|entity)|does not (have|accept)|Incorrect 
 look the jar holds the 3 cookies in every reading and no water (FluidHolder empty or absent); tank stays 4000
 
 ## SQ-RB-21 | Copper Pot recycles a bowl-food ingredient's bowl into the container (1 meal)
+@family server/blocks/food
+@feature remainder_buffer
 > s5 potrecipe
 waitlog \[s5\] potrecipe: \d+ found 30
 capture S5PA \[s5\] potnbt1 \S+ (\{.*\})$
@@ -253,6 +274,8 @@ reject (Unknown (item|block|block type|entity)|does not (have|accept)|Incorrect 
 look the probe's recipe (potrecipe line) takes a bowl food; slot 6 holds the plated meal; no recipe found = row N/A, not a FAIL
 
 ## SQ-RB-21b | Copper Pot, 3 meals' inputs and 1 bowl in slot 5: no bowl lost
+@family server/blocks/food
+@feature remainder_buffer
 > kill @e[type=minecraft:item]
 > setblock {S5H1+50} {S5H2} {S5H3+22} minecraft:campfire[lit=true]
 > setblock {S5H1+50} {S5H2+1} {S5H3+22} miners_delight:copper_pot
@@ -270,6 +293,8 @@ reject (Unknown (item|block|block type|entity)|does not (have|accept)|Incorrect 
 look over the readings slot 5 never holds more bowls than meals still waiting, extra bowls sit in slot 7, and at the end bowls before (1 + 3 recycled) = slot 5 + slot 7 + plated meals
 
 ## SQ-RB-22 | Pickling Jar recycles a container ingredient's leftover into the container slot
+@family server/blocks/food
+@feature remainder_buffer
 > s5 jarrecipe
 waitlog \[s5\] jarrecipe: \d+ found 30
 capture S5JA \[s5\] jarnbt3 \S+ (\{.*\})$
@@ -288,6 +313,8 @@ reject (Unknown (item|block|block type|entity)|does not (have|accept)|Incorrect 
 look the jarrecipe line names a recipe whose ingredient leaves its container; slot 9 empty or holding only extra leftovers. 'jarrecipe: 0 found' (capture FAIL) = no such recipe in the pack: row N/A
 
 ## SQ-DRK-01 | drink scripts load clean; 14 items and 17 fluids registered
+@family server/data/food
+@feature creative_delight_drinks
 shell ! grep -iE '(error|exception).*(drinks|drink_tags|kettle|fluids)\.js' logs/kubejs/startup.log logs/kubejs/server.log
 shell ! (grep -n 'Error occurred while handling event' logs/latest.log | grep -qiE 'drink|kettle|tea|juice')
 kjsreject \[NCH\].*(?i:tea|juice|coffee|latte|nectar)
@@ -331,6 +358,8 @@ reject (Unknown (item|block|block type|entity)|does not (have|accept)|Incorrect 
 look the pickerelweed and sea grape fluids may be another mod's (abnormals_delight / oceanic_delight) when the fluid dict maps them there; 14 + 3 non-empty tags
 
 ## SQ-DRK-02 | juice recipes: pot and Kettle rule, upstream recipes removed
+@family server/blocks/food
+@feature creative_delight_drinks
 pace 0.3
 > zq recipes creativedelight:farmersdelightcooking/bayberry_juice_manual_only
 expect \[zq\] creativedelight:farmersdelightcooking/bayberry_juice_manual_only -> 
@@ -443,6 +472,8 @@ reject (Unknown (item|block|block type|entity)|does not (have|accept)|Incorrect 
 look stale row text: the 'old ... {carrot,dandelion,chorus}_juice_manual_only gone' ids are the same ids the new rule makes, so only turnip_water_juice_manual_only and pickerelweed_juice are checked absent; rdetail: 4 fruit + 1 sugar-like in a glass bottle, dandelion 2 leaves + 2 sugar cane
 
 ## SQ-DRK-03 | tea recipes: Kettle on the juice fluid, heated mixing
+@family server/blocks/food
+@feature creative_delight_drinks
 pace 0.3
 > zq recipes creativedelight:farmersrespitebrewing/kiwi_tea
 expect \[zq\] creativedelight:farmersrespitebrewing/kiwi_tea -> 
@@ -534,6 +565,8 @@ reject (Unknown (item|block|block type|entity)|does not (have|accept)|Incorrect 
 look rdetail: mixing = juice 250 mB + 2 tea leaves + extra + sugar-like; chorus Kettle on chorus juice with an ender eye
 
 ## SQ-DRK-04 | spout fills a bottle from each new fluid; drain takes a Kiwi Tea back
+@family server/load/food
+@feature creative_delight_drinks
 > s5 spout creativeengineering:kiwi_tea 250 minecraft:glass_bottle
 expect \[s5\] spout creativeengineering:kiwi_tea 250 mB into minecraft:glass_bottle: can true, needs 250 mB, gives creativeengineering:kiwi_tea x1
 > s5 spout creativeengineering:lychee_juice 250 minecraft:glass_bottle
@@ -548,6 +581,8 @@ reject (Unknown (item|block|block type|entity)|does not (have|accept)|Incorrect 
 look the same createBottle pair runs a real spout and drain (FillingBySpout / GenericItemEmptying are what the blocks call); a physical spout check stays with the client block if wanted
 
 ## SQ-DRK-05 | coffee: roasted beans only, flavour tags, Kettle from the coffee tank, heated mixers
+@family server/blocks/food
+@feature creative_delight_drinks
 > zq rdetail rusticdelight:coffee
 waitlog \[zq\] rdetail matching 30
 > zq rdetail rusticdelight:chocolate_coffee
@@ -595,6 +630,8 @@ reject (Unknown (item|block|block type|entity)|does not (have|accept)|Incorrect 
 look rdetail: chocolate coffee takes coffee_chocolate tag items (not just cocoa beans), pumpkin coffee coffee_pumpkin tag items
 
 ## SQ-DRK-06 | drink tags; the 14 items stack to 32, give 1 hunger and return a glass bottle
+@family server/blocks/food
+@feature creative_delight_drinks
 > zq itemtag creativeengineering:azalea_flowers
 sleep 1
 > zq itemtag creativeengineering:pink_flowers
@@ -666,6 +703,8 @@ reject (Unknown (item|block|block type|entity)|does not (have|accept)|Incorrect 
 look the eat lines: glass bottle count goes up by one each time (the eaten handler gives it)
 
 ## SQ-FCB-00 | food and cooking batch scripts load clean; merges; new items exist
+@family server/data/food
+@feature kitchen
 shell ! grep -iE '(error|exception).*(patties|stone_cutting_boards|jams|item_merges|hostile_items|miners_items)\.js' logs/kubejs/startup.log logs/kubejs/server.log
 shell ! (grep -n 'Error occurred while handling event' logs/latest.log | grep -qiE 'patt|cutting_board|jam|merge|hostile|miners')
 kjsreject \[NCH\].*(?i:taco|patty|cabbage|jam|vinegar|cornbread|cesar|kelp|cutting_board)
@@ -681,6 +720,8 @@ reject (Unknown (item|block|block type|entity)|does not (have|accept)|Incorrect 
 look the creativedelight merge count line (rows/SQ-FCB-00.shell.txt) is 6 pairs above the r1102 count (2 shulker, 1 Caesar, 3 CfB)
 
 ## SQ-FCB-01 | recipe set: new recipes present, removed upstream recipes gone
+@family server/blocks/food
+@feature kitchen
 pace 0.3
 > zq recipes cabbage_leaves
 expect \[zq\] creativedelight:[a-z_]+/cabbage_leaves -> 
@@ -762,6 +803,8 @@ reject (Unknown (item|block|block type|entity)|does not (have|accept)|Incorrect 
 look rdetail inputs (taco onion or roasted bell pepper; stuffing baked potato or sweet potato; vinegar jam jars + 3 organic mash; Caesar cabbage, tomato, cheese, bread, bowl; wrap on a tortilla); recipescan lists no recipe outputting a removed item; kelp cod xp 0.35 is not printed by zq (data only)
 
 ## SQ-FCB-02 | beef patty slots take #creativeengineering:patty
+@family server/blocks/food
+@feature kitchen
 > zq uses farmersdelight:beef_patty
 waitlog \[zq\] uses farmersdelight:beef_patty: 60
 > zq itemtag creativeengineering:patty
@@ -782,6 +825,8 @@ reject (Unknown (item|block|block type|entity)|does not (have|accept)|Incorrect 
 look the 'alone' recipes of beef_patty are only ones that output a beef patty (Create Salt beefpatty, the cooking trio); hamburger, pasta with meatballs, stuffed burrito inputs show the patty tag items
 
 ## SQ-FCB-03 | sugar, jam and cutting board tags
+@family server/blocks/food
+@feature kitchen
 > zq itemtag forge:sugar
 sleep 1
 > zq itemtag creativeengineering:sweeteners
@@ -803,6 +848,8 @@ count \[zq\] blocktag (minecraft:mineable/pickaxe|creativeengineering:counter_to
 reject (Unknown (item|block|block type|entity)|does not (have|accept)|Incorrect argument for command|Unknown or incomplete command|That position is not loaded|No player was found|no such bot|no such item|Invalid (block state|tag)|\[(zq|s5)\] (error|no player))
 
 ## SQ-FCB-04 | squid knife: exactly one Miner's squid
+@family server/player/food
+@feature kitchen
 > kill @e[type=minecraft:item]
 > pbot spawn s5bh {S5H1+18} {S5H2} {S5H3+34} minecraft:overworld survival
 > pbot hold s5knf farmersdelight:iron_knife
@@ -823,6 +870,8 @@ look total miners_delight:squid items = 50 (one per roll; stacks may merge)
 reject (Unknown (item|block|block type|entity)|does not (have|accept)|Incorrect argument for command|Unknown or incomplete command|That position is not loaded|No player was found|no such bot|no such item|Invalid (block state|tag)|\[(zq|s5)\] (error|no player))
 
 ## SQ-FCB-04b | squid bare hand: exactly one Miner's squid
+@family server/entities/food
+@feature kitchen
 > kill @e[type=minecraft:item]
 > summon minecraft:squid {S5H1+20} {S5H2} {S5H3+38} {NoAI:1b,Invulnerable:1b,PersistenceRequired:1b,Tags:["s5f41"]}
 sleep 1
@@ -841,6 +890,8 @@ look total miners_delight:squid items = 50 (one per roll; stacks may merge)
 reject (Unknown (item|block|block type|entity)|does not (have|accept)|Incorrect argument for command|Unknown or incomplete command|That position is not loaded|No player was found|no such bot|no such item|Invalid (block state|tag)|\[(zq|s5)\] (error|no player))
 
 ## SQ-FCB-04c | glow squid knife: exactly one Miner's glow squid
+@family server/entities/food
+@feature kitchen
 > kill @e[type=minecraft:item]
 > summon minecraft:glow_squid {S5H1+20} {S5H2} {S5H3+40} {NoAI:1b,Invulnerable:1b,PersistenceRequired:1b,Tags:["s5f42"]}
 sleep 1
@@ -859,6 +910,8 @@ look total miners_delight:glow_squid items = 50 (one per roll; stacks may merge)
 reject (Unknown (item|block|block type|entity)|does not (have|accept)|Incorrect argument for command|Unknown or incomplete command|That position is not loaded|No player was found|no such bot|no such item|Invalid (block state|tag)|\[(zq|s5)\] (error|no player))
 
 ## SQ-FCB-04d | glow squid bare hand: exactly one Miner's glow squid
+@family server/entities/food
+@feature kitchen
 > kill @e[type=minecraft:item]
 > summon minecraft:glow_squid {S5H1+20} {S5H2} {S5H3+42} {NoAI:1b,Invulnerable:1b,PersistenceRequired:1b,Tags:["s5f43"]}
 sleep 1
@@ -877,6 +930,8 @@ look total miners_delight:glow_squid items = 50 (one per roll; stacks may merge)
 reject (Unknown (item|block|block type|entity)|does not (have|accept)|Incorrect argument for command|Unknown or incomplete command|That position is not loaded|No player was found|no such bot|no such item|Invalid (block state|tag)|\[(zq|s5)\] (error|no player))
 
 ## SQ-FCB-04e | shulker knife: one shulker meat, never the mollusk
+@family server/entities/food
+@feature kitchen
 > kill @e[type=minecraft:item]
 > summon minecraft:shulker {S5H1+20} {S5H2} {S5H3+44} {NoAI:1b,Invulnerable:1b,PersistenceRequired:1b,Tags:["s5f44"]}
 sleep 1
@@ -896,6 +951,8 @@ look total shulker meat <= 50 (one per roll, never 2), shells from the shell rol
 reject (Unknown (item|block|block type|entity)|does not (have|accept)|Incorrect argument for command|Unknown or incomplete command|That position is not loaded|No player was found|no such bot|no such item|Invalid (block state|tag)|\[(zq|s5)\] (error|no player))
 
 ## SQ-FCB-05 | merged items turn into their survivors in a player's inventory
+@family server/data/food
+@feature kitchen
 > pbot spawn s5m {S5H1+18} {S5H2} {S5H3+46} minecraft:overworld survival
 sleep 1
 > give s5m endersdelight:shulker_mollusk 2
@@ -911,6 +968,8 @@ reject s5m has the following entity data: .*"(endersdelight:shulker_mollusk|ende
 reject (Unknown (item|block|block type|entity)|does not (have|accept)|Incorrect argument for command|Unknown or incomplete command|That position is not loaded|No player was found|no such bot|no such item|Invalid (block state|tag)|\[(zq|s5)\] (error|no player))
 
 ## SQ-FCB-06 | Copper Pot plates a Farmer's Delight beef stew in a bowl, not a cup
+@family server/blocks/food
+@feature kitchen
 > zq rdetail farmersdelight:cooking/beef_stew
 waitlog \[zq\] rdetail matching 30
 > setblock {S5H1+58} {S5H2} {S5H3+20} minecraft:campfire[lit=true]
@@ -924,6 +983,8 @@ reject (Unknown (item|block|block type|entity)|does not (have|accept)|Incorrect 
 look the rdetail inputs match beef + carrot + potato (else BATCH-FAULT: adjust the merge)
 
 ## SQ-FCB-08 | cookware: sneak right-click picks up, sneak left-click toggles the handle, spawn protection
+@family server/player/food
+@feature kitchen
 > zq blocktag creativedelight:cookware_pickup
 waitlog \[zq\] blocktag 30
 expect \[zq\] blocktag creativedelight:cookware_pickup \(4\): (?=.*farmersdelight:cooking_pot)(?=.*miners_delight:copper_pot)(?=.*farmersrespite:kettle)(?=.*farmersdelight:skillet)
@@ -1015,6 +1076,8 @@ reject (Unknown (item|block|block type|entity)|does not (have|accept)|Incorrect 
 look each SelectedItem line after a pickup shows the block's item (pot items carry the meal in BlockEntityTag); the carrot dropped as an item each time; the left-click halves are Forge LeftClickBlock posted by /s5 lclick (no block break path): a real client left-click stays CQ-FCB-04
 
 ## SQ-PSD-01 | empty-hand right-click on ripe hemp takes the top, keeps the bottom
+@family server/player/farming
+@feature crops
 > kill @e[type=minecraft:item]
 > pbot spawn s5hp {S5H1+18} {S5H2} {S5H3+50} minecraft:overworld survival
 > pbot hold s5hp minecraft:air
@@ -1046,6 +1109,8 @@ reject (Unknown (item|block|block type|entity)|does not (have|accept)|Incorrect 
 look no hemp fiber from the bottom2 click (the zcount above was before it; any later fiber shows in PSD-02's first zcount)
 
 ## SQ-PSD-02 | iron hoe on a 3x3 ripe hemp field harvests all 9 tops, 1 durability; a stick does nothing
+@family server/player/farming
+@feature crops
 > fill {S5H1+24} {S5H2-1} {S5H3+50} {S5H1+26} {S5H2-1} {S5H3+52} minecraft:farmland
 > fill {S5H1+24} {S5H2} {S5H3+50} {S5H1+26} {S5H2} {S5H3+52} immersiveengineering:hemp[growth=bottom4]
 > fill {S5H1+24} {S5H2+1} {S5H3+50} {S5H1+26} {S5H2+1} {S5H3+52} immersiveengineering:hemp[growth=top0]
@@ -1076,6 +1141,8 @@ reject (Unknown (item|block|block type|entity)|does not (have|accept)|Incorrect 
 look the first top count is 0 (all 9 tops gone) and bottoms 9; after the stick the 9 tops stay
 
 ## SQ-PSD-03 | river tree leaves do not decay (Separated Leaves rule)
+@family server/blocks/farming
+@feature crops
 > pbot spawn s5lf {S5H1+60} {S5H2} {S5H3+104} minecraft:overworld survival
 > place feature upgrade_aquatic:river_tree {S5H1+40} {S5H2} {S5H3+110}
 > place feature upgrade_aquatic:river_tree {S5H1+48} {S5H2} {S5H3+110}
@@ -1098,6 +1165,8 @@ reject (Unknown (item|block|block type|entity)|does not (have|accept)|Incorrect 
 look 120 s at randomTickSpeed 20 (= 16 x the row's 2400 ticks at 3); counts in rows/SQ-PSD-03.shell.txt
 
 ## SQ-PSD-04 | azalea trees have oak trunks; a given azalea log becomes an oak log
+@family server/blocks/farming
+@feature crops
 > place feature minecraft:azalea_tree {S5H1+100} {S5H2} {S5H3+110}
 > place feature minecraft:azalea_tree {S5H1+108} {S5H2} {S5H3+110}
 > place feature minecraft:azalea_tree {S5H1+116} {S5H2} {S5H3+110}
@@ -1122,12 +1191,16 @@ reject Failed to place
 reject (Unknown (item|block|block type|entity)|does not (have|accept)|Incorrect argument for command|Unknown or incomplete command|That position is not loaded|No player was found|no such bot|no such item|Invalid (block state|tag)|\[(zq|s5)\] (error|no player))
 
 ## SQ-PSD-05 | no recipe outputs a Quark azalea wood item
+@family server/blocks/farming
+@feature crops
 > zq makes azalea
 waitlog \[zq\] makes azalea: 60
 reject \[zq\] (?!creativedevtools:)\S+ -> \d+ (quark:azalea_(?!hedge)|everycomp:\S*/quark/azalea_|lightmanscurrency:\S*quark_azalea|cookingforblockheads:azalea_)
 reject (Unknown (item|block|block type|entity)|does not (have|accept)|Incorrect argument for command|Unknown or incomplete command|That position is not loaded|No player was found|no such bot|no such item|Invalid (block state|tag)|\[(zq|s5)\] (error|no player))
 
 ## SQ-PSM-01 | spawn-box probe command and the two mixins
+@family server/load/mobs
+@feature mob_spawns
 bootreject (?i)(StructureStartMetaMonumentMixin|AmGiantSquidAvoidWhalesMixin).*(error|fail|failsoft|could not)
 shell grep -cE 'StructureStartMetaMonumentMixin|AmGiantSquidAvoidWhalesMixin' logs/debug.log; true
 > cespawnbox
@@ -1139,6 +1212,8 @@ expect \[spawn-boxes\] no mob category nonsense
 reject (Unknown (item|block|block type|entity)|does not (have|accept)|Incorrect argument for command|Unknown or incomplete command|That position is not loaded|No player was found|no such bot|no such item|Invalid (block state|tag)|\[(zq|s5)\] (error|no player))
 
 ## SQ-PSF-01 | crop pass mixins; attached stem side property
+@family server/blocks/farming
+@feature crops
 bootreject (?i)(AttachedStemExtraFruitMixin|MulchBlockCropGrowthMixin|QuarkHoeAreaHarvestMixin|StemSides).*(error|fail|could not)
 bootreject \[stem_fruit\] could not reset
 shell ! (grep -n 'Error occurred while handling event' logs/latest.log | grep -qiE 'stem|mulch|hoe')
@@ -1148,6 +1223,8 @@ expect Changed the block
 reject (Unknown (item|block|block type|entity)|does not (have|accept)|Incorrect argument for command|Unknown or incomplete command|That position is not loaded|No player was found|no such bot|no such item|Invalid (block state|tag)|\[(zq|s5)\] (error|no player))
 
 ## SQ-PSF-02 | iron hoe on the middle bottom vine resets 3 tomato columns, climbing, nothing broken
+@family server/player/farming
+@feature crops
 > kill @e[type=minecraft:item]
 > setblock {S5H1+20} {S5H2-1} {S5H3+60} minecraft:farmland
 > setblock {S5H1+20} {S5H2} {S5H3+60} farmersdelight:tomatoes[age=3]
@@ -1187,6 +1264,8 @@ reject (Unknown (item|block|block type|entity)|does not (have|accept)|Incorrect 
 look tomatoes 9..18 in total (1 to 2 per vine)
 
 ## SQ-PSF-03 | iron hoe climbs 8 levels of a 9-high roped tomato column
+@family server/player/farming
+@feature crops
 > kill @e[type=minecraft:item]
 > setblock {S5H1+26} {S5H2-1} {S5H3+60} minecraft:farmland
 > setblock {S5H1+26} {S5H2} {S5H3+60} farmersdelight:tomatoes[age=3]
@@ -1214,6 +1293,8 @@ expect PSF03 level 9 still ripe
 reject (Unknown (item|block|block type|entity)|does not (have|accept)|Incorrect argument for command|Unknown or incomplete command|That position is not loaded|No player was found|no such bot|no such item|Invalid (block state|tag)|\[(zq|s5)\] (error|no player))
 
 ## SQ-PSF-04 | empty hand and wooden hoe pick one ripe rope tomato vine only
+@family server/player/farming
+@feature crops
 > kill @e[type=minecraft:item]
 > setblock {S5H1+30} {S5H2-1} {S5H3+60} minecraft:farmland
 > setblock {S5H1+30} {S5H2} {S5H3+60} farmersdelight:tomatoes[age=0]
@@ -1242,6 +1323,8 @@ count \[zcount\] entities .*item:farmersdelight:tomato x >= 2
 reject (Unknown (item|block|block type|entity)|does not (have|accept)|Incorrect argument for command|Unknown or incomplete command|That position is not loaded|No player was found|no such bot|no such item|Invalid (block state|tag)|\[(zq|s5)\] (error|no player))
 
 ## SQ-PSF-08a | start: melon stems on mulch and on farmland, fertileSoilBoost = false (read in SQ-PSF-08)
+@family server/blocks/farming
+@feature crops
 # stone on all four sides of each stem: no fruit can grow, so the stem stays melon_stem and its age is readable
 shell grep -n 'fertileSoilBoost' config/creativedelight-common.toml
 > fill {S5H1+43} {S5H2-1} {S5H3+65} {S5H1+45} {S5H2} {S5H3+67} minecraft:stone
@@ -1256,6 +1339,8 @@ shell date +%s > ../s5f8_t0
 reject (Unknown (item|block|block type|entity)|does not (have|accept)|Incorrect argument for command|Unknown or incomplete command|That position is not loaded|No player was found|no such bot|no such item|Invalid (block state|tag)|\[(zq|s5)\] (error|no player))
 
 ## SQ-PSU-01 | pre-scratch UI/gear/item mixins
+@family server/load/interface
+@feature tooltips
 bootreject (?i)(PhantomSpawnerBaneSkipMixin|MulberryJamMasonJarMixin|SimpleHatsFaceSlotMixin).*(error|fail|could not)
 shell grep -cE 'PhantomSpawnerBaneSkipMixin|MulberryJamMasonJarMixin' logs/debug.log; true
 shell ! (grep -n 'Error occurred while handling event' logs/latest.log | grep -qiE 'phantom|mulberry|hats|potion_bucket')
@@ -1263,6 +1348,8 @@ reject (Unknown (item|block|block type|entity)|does not (have|accept)|Incorrect 
 look the debug.log count shows the two server mixins (Simple Hats is client only)
 
 ## SQ-PSU-02 | curios face / mouth and trimmable armor tags
+@family server/blocks/interface
+@feature tooltips
 > zq itemtag curios:face
 sleep 1
 > zq itemtag curios:mouth
@@ -1276,6 +1363,8 @@ reject \[zq\] itemtag creativeengineering:trimmable_armor .*immersive_armors:
 reject (Unknown (item|block|block type|entity)|does not (have|accept)|Incorrect argument for command|Unknown or incomplete command|That position is not loaded|No player was found|no such bot|no such item|Invalid (block state|tag)|\[(zq|s5)\] (error|no player))
 
 ## SQ-PSU-03 | Armor Trims applies to an iron chestplate, not to an Immersive Armors heavy chestplate
+@family server/load/interface
+@feature tooltips
 > s5 trim minecraft:iron_chestplate
 sleep 1
 > s5 trim immersive_armors:heavy_chestplate
@@ -1286,6 +1375,8 @@ reject (Unknown (item|block|block type|entity)|does not (have|accept)|Incorrect 
 look the probe calls TrimmableItem.applyTrim directly (the smithing and JEI paths call the same); giving a bot the items adds nothing
 
 ## SQ-PSU-06 | jams are potted into empty mason jars; mulberry jam; merge count
+@family server/blocks/interface
+@feature tooltips
 > zq itemtag fruitsdelight:jelly
 sleep 1
 > s5 containers jelly
@@ -1303,6 +1394,8 @@ reject (Unknown (item|block|block type|entity)|does not (have|accept)|Incorrect 
 look the creativedelight merge count line is 8 above the r1102 count; no already-merged warning
 
 ## SQ-PSU-07 | Vintage jar and honey recipes
+@family server/blocks/interface
+@feature tooltips
 pace 0.3
 > zq recipes vintagedelight:jam/vinegar_jar
 > zq recipes vintagedelight:jam/apple_sauce_jar
@@ -1319,6 +1412,8 @@ expect \[s5\] selfloop vintagedelight:vinegar_jar: 0\b
 reject (Unknown (item|block|block type|entity)|does not (have|accept)|Incorrect argument for command|Unknown or incomplete command|That position is not loaded|No player was found|no such bot|no such item|Invalid (block state|tag)|\[(zq|s5)\] (error|no player))
 
 ## SQ-PSU-08 | old Vintage bottles and jars turn into the survivors in a player's inventory
+@family server/data/interface
+@feature tooltips
 > pbot spawn s5mg {S5H1+18} {S5H2} {S5H3+54} minecraft:overworld survival
 sleep 1
 > give s5mg vintagedelight:vinegar_bottle 2
@@ -1333,6 +1428,8 @@ reject (Unknown (item|block|block type|entity)|does not (have|accept)|Incorrect 
 look stale row text: 'old-world load: chest ... reopen' - merges swap stacks in a player's inventory (PlayerEvents.inventoryChanged), not in chests; a chest in an old world keeps the old ids until a player takes them, so the inventory path is what is checked
 
 ## SQ-PSU-09 | jelly remainder is the empty mason jar; vinegar jar keeps Vintage's food values
+@family server/blocks/interface
+@feature tooltips
 > s5 remainder fruitsdelight:blueberry_jelly
 sleep 1
 > zq food vintagedelight:vinegar_jar
@@ -1342,6 +1439,8 @@ expect \[zq\] food vintagedelight:vinegar_jar: nutrition 3, modifier 0\.2\d*, ef
 reject (Unknown (item|block|block type|entity)|does not (have|accept)|Incorrect argument for command|Unknown or incomplete command|That position is not loaded|No player was found|no such bot|no such item|Invalid (block state|tag)|\[(zq|s5)\] (error|no player))
 
 ## SQ-PSU-05 | a bot-placed dispenser fires a harming potion bucket; the kill is credited to the bot
+@family server/player/interface
+@feature tooltips
 > kill @e[type=minecraft:item]
 > pbot spawn s5dp {S5H1+80} {S5H2} {S5H3+50} minecraft:overworld survival
 sleep 1
@@ -1367,6 +1466,8 @@ reject (Unknown (item|block|block type|entity)|does not (have|accept)|Incorrect 
 look the dispenser faces the bot (south) with the pig between; a second pig behind it in case the facing differs
 
 ## SQ-PSF-08 | read: mulch stem not far ahead of the farmland stem with fertileSoilBoost = false
+@family server/blocks/farming
+@feature crops
 shell t0=$(cat ../s5f8_t0); while [ $(( $(date +%s) - t0 )) -lt 600 ]; do sleep 5; done; echo waited
 > zq ages {S5H1+44} {S5H2} {S5H3+66} {S5H1+44} {S5H2} {S5H3+66} minecraft:melon_stem
 sleep 3
@@ -1380,10 +1481,13 @@ reject (Unknown (item|block|block type|entity)|does not (have|accept)|Incorrect 
 look ages after 10+ min at randomTickSpeed 3 in rows/SQ-PSF-08.shell.txt
 
 ## S5A-PSF-bot | bot for the stem rows (random ticks need a player near)
+@family server/load/pack
 > pbot spawn s5st {S5H1+34} {S5H2} {S5H3+72} minecraft:overworld survival
 reject (Unknown (item|block|block type|entity)|does not (have|accept)|Incorrect argument for command|Unknown or incomplete command|That position is not loaded|No player was found|no such bot|no such item|Invalid (block state|tag)|\[(zq|s5)\] (error|no player))
 
 ## SQ-PSF-05 | melon stem grows 3 fruit, side bits set
+@family server/blocks/farming
+@feature crops
 > fill {S5H1+29} {S5H2-1} {S5H3+75} {S5H1+31} {S5H2-1} {S5H3+77} minecraft:farmland
 > fill {S5H1+29} {S5H2} {S5H3+75} {S5H1+31} {S5H2+2} {S5H3+77} minecraft:air
 > setblock {S5H1+29} {S5H2-1} {S5H3+76} minecraft:stone
@@ -1414,6 +1518,8 @@ reject (Unknown (item|block|block type|entity)|does not (have|accept)|Incorrect 
 look the faced side's bit is false (the facing line names the one fruit side without a 'bit ... true' line)
 
 ## SQ-PSF-06 | hand-placed melon is never re-pointed at; stem resets when the grown fruit are gone
+@family server/blocks/farming
+@feature crops
 > setblock {S5H1+29} {S5H2} {S5H3+76} minecraft:melon
 > execute if block {S5H1+30} {S5H2} {S5H3+76} minecraft:attached_melon_stem[facing=north] run setblock {S5H1+30} {S5H2} {S5H3+75} minecraft:air
 > execute if block {S5H1+30} {S5H2} {S5H3+76} minecraft:attached_melon_stem[facing=south] run setblock {S5H1+30} {S5H2} {S5H3+77} minecraft:air
@@ -1443,6 +1549,8 @@ reject (Unknown (item|block|block type|entity)|does not (have|accept)|Incorrect 
 look after the faced melon went, facing points at one of the two grown sides, that side's bit is false and the third grown side keeps its bit (exactly one bit line); the hand-placed west melon never gets a bit or the facing
 
 ## SQ-PSF-07 | pumpkin stem, same as PSF-05
+@family server/blocks/farming
+@feature crops
 > fill {S5H1+35} {S5H2-1} {S5H3+75} {S5H1+37} {S5H2-1} {S5H3+77} minecraft:farmland
 > fill {S5H1+35} {S5H2} {S5H3+75} {S5H1+37} {S5H2+2} {S5H3+77} minecraft:air
 > setblock {S5H1+35} {S5H2-1} {S5H3+76} minecraft:stone
@@ -1473,6 +1581,8 @@ reject (Unknown (item|block|block type|entity)|does not (have|accept)|Incorrect 
 look the faced side's bit is false (the facing line names the one fruit side without a 'bit ... true' line)
 
 ## SQ-PSF-07b | cantaloupe stem, same as PSF-05
+@family server/blocks/farming
+@feature crops
 > fill {S5H1+41} {S5H2-1} {S5H3+75} {S5H1+43} {S5H2-1} {S5H3+77} minecraft:farmland
 > fill {S5H1+41} {S5H2} {S5H3+75} {S5H1+43} {S5H2+2} {S5H3+77} minecraft:air
 > setblock {S5H1+41} {S5H2-1} {S5H3+76} minecraft:stone
@@ -1504,6 +1614,8 @@ look the faced side's bit is false (the facing line names the one fruit side wit
 > pbot remove s5st
 
 ## SQ-PST-01 | grass season mixins applied; no unknown grass type
+@family server/load/farming
+@feature crops
 shell grep -E 'GrassSpreadSeasonMixin|IWGrowthSeasonMixin' logs/debug.log | head -4
 shell grep -qE 'GrassSpreadSeasonMixin' logs/debug.log && grep -qE 'IWGrowthSeasonMixin' logs/debug.log
 bootreject (?i)mixin.*(GrassSpread|IWGrowthSeason).*(error|fail)
@@ -1511,6 +1623,8 @@ kjsreject \[crop-seasons\].*unknown type grass
 reject (Unknown (item|block|block type|entity)|does not (have|accept)|Incorrect argument for command|Unknown or incomplete command|That position is not loaded|No player was found|no such bot|no such item|Invalid (block state|tag)|\[(zq|s5)\] (error|no player))
 
 ## SQ-PST-06 | modded grass season mixin applied into four classes
+@family server/load/farming
+@feature crops
 shell grep -E 'ModdedGrassSpreadSeasonMixin' logs/debug.log | head -6
 shell grep -qE 'ModdedGrassSpreadSeasonMixin' logs/debug.log
 bootreject (?i)mixin.*ModdedGrassSpread.*(error|fail)
@@ -1518,6 +1632,8 @@ reject (Unknown (item|block|block type|entity)|does not (have|accept)|Incorrect 
 look the debug lines name IW ModGrassBlock, Botania BotaniaGrassBlock, Vinery SpreadableGrassSlabBlock, Vintage LushGrassBlock
 
 ## SQ-PST-02 | grass block in #crop_seasons/grass; dirt and mycelium not
+@family server/blocks/farming
+@feature crops
 > setblock {S5H1+20} {S5H2-1} {S5H3+90} minecraft:grass_block
 > setblock {S5H1+21} {S5H2-1} {S5H3+90} minecraft:dirt
 > setblock {S5H1+22} {S5H2-1} {S5H3+90} minecraft:mycelium
@@ -1530,6 +1646,8 @@ expect PST02 mycelium not in tag
 reject (Unknown (item|block|block type|entity)|does not (have|accept)|Incorrect argument for command|Unknown or incomplete command|That position is not loaded|No player was found|no such bot|no such item|Invalid (block state|tag)|\[(zq|s5)\] (error|no player))
 
 ## SQ-PST-07 | modded grasses in the grass season tag
+@family server/blocks/farming
+@feature crops
 > setblock {S5H1+20} {S5H2-1} {S5H3+92} immersive_weathering:rooted_grass_block
 > execute if block {S5H1+20} {S5H2-1} {S5H3+92} #creativeengineering:crop_seasons/grass run say PST07 immersive_weathering:rooted_grass_block in tag
 > setblock {S5H1+21} {S5H2-1} {S5H3+92} vinery:grass_slab
@@ -1547,6 +1665,8 @@ count PST07 \S+ not in tag == 2
 reject (Unknown (item|block|block type|entity)|does not (have|accept)|Incorrect argument for command|Unknown or incomplete command|That position is not loaded|No player was found|no such bot|no such item|Invalid (block state|tag)|\[(zq|s5)\] (error|no player))
 
 ## SQ-PST-03 | vanilla grass spreads about 75 % as fast in winter; covered grass still dies
+@family server/blocks/farming
+@feature crops
 > pbot spawn s5pd {S5H1+38} {S5H2} {S5H3+58} minecraft:overworld survival
 sleep 2
 > fill {S5H1+37} {S5H2-1} {S5H3+57} {S5H1+74} {S5H2-1} {S5H3+94} minecraft:stone
@@ -1581,6 +1701,8 @@ reject (Unknown (item|block|block type|entity)|does not (have|accept)|Incorrect 
 look the counts (rows/SQ-PST-03.shell.txt): winter mean 60-90 % of spring; a spring mean near the whole pad (1024) means saturation: rerun with 5 s waits
 
 ## SQ-PST-08 | Botania vivid grass slower in winter
+@family server/blocks/farming
+@feature crops
 > fill {S5H1+37} {S5H2-1} {S5H3+57} {S5H1+74} {S5H2-1} {S5H3+94} minecraft:stone
 > fill {S5H1+37} {S5H2} {S5H3+57} {S5H1+74} {S5H2+3} {S5H3+94} minecraft:air
 > fill {S5H1+39} {S5H2-1} {S5H3+59} {S5H1+72} {S5H2-1} {S5H3+92} botania:vivid_grass
@@ -1607,6 +1729,8 @@ shell python3 $INST/tools/scratch_query/s5_ratio.py logs/latest.log PST08
 reject (Unknown (item|block|block type|entity)|does not (have|accept)|Incorrect argument for command|Unknown or incomplete command|That position is not loaded|No player was found|no such bot|no such item|Invalid (block state|tag)|\[(zq|s5)\] (error|no player))
 
 ## SQ-PST-09 | Vinery grass slab slower in winter; covered slab dies
+@family server/blocks/farming
+@feature crops
 > fill {S5H1+37} {S5H2-1} {S5H3+57} {S5H1+74} {S5H2-1} {S5H3+94} minecraft:stone
 > fill {S5H1+37} {S5H2} {S5H3+57} {S5H1+74} {S5H2+3} {S5H3+94} minecraft:air
 > fill {S5H1+39} {S5H2-1} {S5H3+59} {S5H1+72} {S5H2-1} {S5H3+92} vinery:grass_slab
@@ -1638,6 +1762,8 @@ expect PST09 covered slab turned to dirt slab in winter
 reject (Unknown (item|block|block type|entity)|does not (have|accept)|Incorrect argument for command|Unknown or incomplete command|That position is not loaded|No player was found|no such bot|no such item|Invalid (block state|tag)|\[(zq|s5)\] (error|no player))
 
 ## SQ-PST-10 | Vintage lush grass slower in winter
+@family server/blocks/farming
+@feature crops
 > fill {S5H1+37} {S5H2-1} {S5H3+57} {S5H1+74} {S5H2-1} {S5H3+94} minecraft:stone
 > fill {S5H1+37} {S5H2} {S5H3+57} {S5H1+74} {S5H2+3} {S5H3+94} minecraft:air
 > fill {S5H1+39} {S5H2-1} {S5H3+59} {S5H1+72} {S5H2-1} {S5H3+92} vintagedelight:lush_grass_block
@@ -1664,6 +1790,8 @@ shell python3 $INST/tools/scratch_query/s5_ratio.py logs/latest.log PST10
 reject (Unknown (item|block|block type|entity)|does not (have|accept)|Incorrect argument for command|Unknown or incomplete command|That position is not loaded|No player was found|no such bot|no such item|Invalid (block state|tag)|\[(zq|s5)\] (error|no player))
 
 ## SQ-PST-11 | IW rooted grass (rooted dirt pad) slower in winter
+@family server/blocks/farming
+@feature crops
 > fill {S5H1+37} {S5H2-1} {S5H3+57} {S5H1+74} {S5H2-1} {S5H3+94} minecraft:stone
 > fill {S5H1+37} {S5H2} {S5H3+57} {S5H1+74} {S5H2+3} {S5H3+94} minecraft:air
 > fill {S5H1+39} {S5H2-1} {S5H3+59} {S5H1+72} {S5H2-1} {S5H3+92} minecraft:grass_block
@@ -1689,6 +1817,8 @@ end
 shell python3 $INST/tools/scratch_query/s5_ratio.py logs/latest.log PST11a
 
 ## SQ-PST-11b | grass over a mycelium pad (IW grass_over_mycelium) slower in winter
+@family server/blocks/farming
+@feature crops
 > fill {S5H1+37} {S5H2-1} {S5H3+57} {S5H1+74} {S5H2-1} {S5H3+94} minecraft:stone
 > fill {S5H1+37} {S5H2} {S5H3+57} {S5H1+74} {S5H2+3} {S5H3+94} minecraft:air
 > fill {S5H1+39} {S5H2-1} {S5H3+59} {S5H1+72} {S5H2-1} {S5H3+92} minecraft:grass_block
@@ -1718,6 +1848,8 @@ reject (Unknown (item|block|block type|entity)|does not (have|accept)|Incorrect 
 look season left at mid_spring for the rest of the boot (SQ-PST rows end here)
 
 ## SQ-PSF-09 | watering can drains 1000 mB from a Just a Well tank
+@family server/player/farming
+@feature crops
 > setblock {S5H1+52} {S5H2} {S5H3+40} well:well[axis=x,half=lower]
 > setblock {S5H1+52} {S5H2+1} {S5H3+40} well:well[axis=x,half=upper]
 sleep 2
@@ -1737,6 +1869,8 @@ reject (Unknown (item|block|block type|entity)|does not (have|accept)|Incorrect 
 look the first data get shows the well's real tank keys; if they are not Tank/FluidName/Amount the merge did nothing (BATCH-FAULT, fix the merge)
 
 ## SQ-PSU-04 | Phantom Bane on the first player skips only that player
+@family server/player/interface
+@feature tooltips
 > pbot remove-all
 sleep 2
 > time set 18000
@@ -1762,6 +1896,8 @@ reject (Unknown (item|block|block type|entity)|does not (have|accept)|Incorrect 
 look time-since-rest set to 1200000 ticks (row: 5 days) so a pass is near-certain; phantoms near bot 2 from the first or second pass
 
 ## SQ-FCB-07 | granite cutting board: block entity, cuts, drops itself, keeps its item over /reload and a chunk reload
+@family server/player/food
+@feature kitchen
 > setblock {S5H1+400} {S5H2} {S5H3+10} farmersdelight:granite_cutting_board
 sleep 1
 > data get block {S5H1+400} {S5H2} {S5H3+10}

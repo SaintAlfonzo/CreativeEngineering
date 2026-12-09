@@ -5,6 +5,8 @@
 
 @@section 1
 @@title C2 Vintage Delight client checks (r1205)
+@@family client/world/food
+@@feature vintage_delight
 @@date 2026-12-04
 @@reviewed 2026-12-04
 @@jars creativedelight creativecompat creativedevtools
@@ -13,6 +15,7 @@
 @@table
 
 ## CQ-VTD-01 | WTHIT growth line on every Vintage crop (VTD-05)
+@family client/tooltips/food
 @group client
 @commands oat, peanut and cucumber crops at a middle age on farmland, a ghost pepper crop on soul soil; look at each, shot
 @pass LOOK: each shows WTHIT's growth line (Growth: n %), none shows a raw key
@@ -103,6 +106,7 @@ look salt_stage, salt_hand and salt_jei show the thin layer item
 do {"macro": "clean_shot_end"}
 
 ## CQ-VTD-04 | JEI information pages: Organic Mash text, Salt Layer, Cheese Mold, mason jars (VTD-82, VTD-13)
+@family client/jei/food
 @group client
 @commands JEI recipes view of Organic Mash, Salt Layer, Cheese Mold, an empty mason jar and a filled jar; shot each information page
 @pass LOOK: Organic Mash reads "Fermented organic mash, used as an enhanced fertilizer or to make compost."; Salt Layer, Cheese Mold (VTD-13: it explains curds -> wheel) and both jars have an information page
@@ -129,6 +133,7 @@ look each shot has an Information page with the text the pass names (a recipe pa
 do {"macro": "clean_shot_end"}
 
 ## CQ-VTD-05 | Salted Cod and Salted Salmon out of JEI and recipes; Surstromming and canned salmon stay (VTD-65)
+@family client/jei/food
 @group client
 @commands `/cdevtest makes` for Salted Cod, Salted Salmon, Surstromming, Canned Fish and Canned Cooked Salmon; JEI search "Salted"
 @pass no recipe makes `vintagedelight:salted_cod` or `salted_salmon`; Surstromming has a fermenting (pickling jar) recipe; Canned Fish and Canned Cooked Salmon have recipes from cooked cod / salmon; JEI "Salted" lists no Vintage salted fish (The Salt's salted cooked fish may show)
@@ -188,6 +193,8 @@ look rdetail lines (run `cdevtest rdetail ID` on each id the makes lines print):
 
 @@section 2
 @@title C2 Vinery, Creative Loot and Yuushya client checks (r1205)
+@@family client/world/food
+@@feature vinery wandering_trader yuushya_modelling
 @@date 2026-12-04
 @@reviewed 2026-12-04
 @@jars creativebrewing creativeloot creativedevtools
@@ -218,6 +225,7 @@ look the two READ tooltip_text held blocks: potency / effect level one higher in
 > clear @s
 
 ## CQ-WT-05 | Wandering Trader section in the config screen (WT-01)
+@family client/screens/food
 @group client
 @commands the client's `config/creativeloot-common.toml` `[wandering_trader]` keys; Mods list -> Creative Loot -> Config (Create's config screen), shot of the section
 @pass the file has `enabled`, `traderIntervalTicks = 96000`, `commonTrades = 25`, `rareTrades = 5`, `winemakerEnabled`, `winemakerIntervalTicks = 96000`; LOOK: the screen shows a Wandering Trader section with those six keys

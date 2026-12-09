@@ -4,6 +4,8 @@
 
 @@section 1
 @@title SQ-ENGM Creative Engineering content moved to its sibling jars, 2026-11-06 ([plan_cb_polish.md](../plan_cb_polish.md) 9, TODO `creativeengineering/carve #1`)
+@@family server/worldgen/features
+@@feature creative_engineering
 @@date 2026-11-06
 @@jars creativebrewing creativecommon creativedelight
 @@sources feature_writeup/plans_archive/plan_cb_polish.md
@@ -158,6 +160,7 @@ shell diff <(git -C "$INST" show 85104427:config/creativeengineering-common.toml
 look no diff lines (or only keys added since 2026-11-06) between the old Engineering [surface] values and Compat's; the Ore Excavation undo / auto-pickup half needs the client excavation key (not driven by perfBot): left for CQ-ENGM-01
 
 ## SQ-ENGM-05 | chain boot as r1106cbp p1: CD transition items, failed recipes under 50, no new Compat / Delight script error
+@family server/jarsets/tech
 @group A (chain, CEPortTesting)
 @commands `@modset port_chain chain` with the eight builds copied into CEPortTesting (was `port_chain.sh` chain and `run_boots.sh '^p1$'`); boot
 @pass as r1106cbp p1; the `[creativedelight] transition items (N)` line prints a count (117 on the 2026-11-23 chain boot); failed recipes under 50; no new errors from Compat / Delight scripts

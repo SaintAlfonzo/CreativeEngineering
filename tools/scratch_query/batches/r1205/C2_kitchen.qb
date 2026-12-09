@@ -4,6 +4,8 @@
 
 @@section 1
 @@title SQ-KT kitchen blocks on a server: sink, corner and basket contents across a restart, mortar and slime recipes (r1205 row writer C2)
+@@family server/jarsets/food
+@@feature kitchen
 @@date 2026-12-04
 @@jars creativedelight creativedevtools
 @@sources feature_writeup/kitchen.md
@@ -40,6 +42,7 @@ reject verb=\S+ .*done=0
 > forceload remove 4288 4000 4319 4031
 
 ## SQ-KT-31 | mortar crafts and the dough-block slime mix exist; racks and baskets break fast with an axe and drop themselves (KT-08, KT-18, KT-22 and KT-25 break halves)
+@family server/player/food
 @group A
 @commands `/cdevtest uses creativedelight:mortar_and_pestle`; `makes create:wheat_flour`; `makes minecraft:slime_block`; `reg block` for the wood racks and baskets; `/cdevtest break` an oak spice rack, crimson tool rack and oak fruit basket with an iron axe
 @pass KT-08: the mortar has grinding crafts (uses n >= 1) and one makes wheat flour; KT-18: a `create:mixing` recipe makes a slime block (heated, dough block + green dye: LOOK rdetail); KT-22 / KT-25: 20 spice racks, 20 tool racks and 20 fruit baskets registered; each break drops the block itself
@@ -75,6 +78,8 @@ look the reg counts: spice racks and tool racks 21 each (20 woods plus CfB's own
 
 @@section 2
 @@title CQ-KT kitchen by hand: coaster models, fridge, corner GUI, wood racks and baskets, JEI pages (r1205 row writer C2)
+@@family client/jei/food
+@@feature kitchen
 @@date 2026-12-04
 @@jars creativedelight creativebrewing creativedevtools
 @@sources feature_writeup/kitchen.md

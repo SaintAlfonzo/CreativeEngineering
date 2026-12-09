@@ -5,6 +5,8 @@
 
 @@section 1
 @@title SQ-FL wild flowers: load lines, meadow, switch off (r1205 row writer C2)
+@@family server/worldgen/features
+@@feature flowers
 @@phase worldgen
 @@date 2026-12-04
 @@jars creativeworldgen creativecommon

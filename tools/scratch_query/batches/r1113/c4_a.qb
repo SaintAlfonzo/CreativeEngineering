@@ -31,6 +31,8 @@
 pace 2
 
 ## SQ-FDI-01 | Carrot Edition loads, no parse error, Food Dictionary item
+@family server/blocks/food
+@feature food_dictionary
 bootexpect Done \(
 bootreject (?i)Failed to parse.*solcarrot|solcarrot.*(exception|could not)
 shell grep -nE "solcarrot|Failed to parse" logs/latest.log | cut -c1-250 | head -20; ls mods | grep -i carrot
@@ -40,12 +42,16 @@ expect \[zq\] item solcarrot:food_book: class
 look item name "Food Dictionary" is a lang check (client); here: the item exists and the mod loaded without errors
 
 ## SQ-RDX-01 | Rustic member (baked): no recipe or NCH error
+@family server/load/food
+@feature rustic_delight
 bootreject (?i)rusticdelight.*(parse error|exception)
 bootreject incomplete\(.*\) not registered
 kjsreject (?i)(rusticdelight|pizza|golden_coffee).*(error|warn)
 kjsreject (?i)\[NCH\].*warn
 
 ## SQ-GAP-09 | command renames: new names registered, old names gone
+@family server/blocks/pack
+@feature creative_common
 > zc4 cmd ccswap,ccaltime,cwglocate,cwgspawnbox,ceswap,cetime,celocate,cespawnbox
 waitlog \[zc4\] done 20
 expect \[zc4\] cmd ccswap registered
@@ -57,18 +63,26 @@ count \[zc4\] cmd (ceswap|cetime|celocate|cespawnbox) missing == 4
 look ccaltime date prints the date as SQ-TD-01 describes
 
 ## SQ-GAP-06 | renames that need no client (lang sources)
+@family server/load/pack
+@feature creative_common
 shell cd $INST && grep -rn "Empty Terrarium\|Large Flower Box\|Smooth Tinted Glass" kubejs/assets development/*/src/main/resources 2>/dev/null | cut -c1-220 | head -20; grep -rn '"Gelatin"' kubejs/assets development/*/src/main/resources 2>/dev/null | cut -c1-200 | head -5
 look block.redeco.jar = Empty Terrarium; Supplementaries flower box = Large Flower Box; tinted framed glass = Smooth Tinted Glass (three variants); refined gelatin keeps its id with the name Gelatin (shell output)
 
 ## SQ-GAP-08 | Vinery JEI description lines at most 220 characters
+@family server/load/farming
+@feature creative_common
 shell cd $INST && grep -rn "where\.\|wine_aging\|support.taiga" development/creativeBrewing/members/vinery/src/main/resources/assets/*/lang/en_us.json | awk 'length>0' | awk '{ if (length($0) > 220) print "LONG", $0 }' | cut -c1-200; echo "long lines: $(grep -rn 'where\.\|wine_aging\|support.taiga' development/creativeBrewing/members/vinery/src/main/resources/assets/*/lang/en_us.json | awk 'length($0) > 220' | wc -l)"
 look "long lines: 0"; the Grape Planting box sizing is still open (CQ-GAP-02)
 
 ## SQ-GAP-02 | Moobloom rules idempotent, checker clean (offline)
+@family server/load/pack
+@feature creative_common
 shell cd $INST && python3 tools/gen_moobloom_rules.py --check; echo "gen exit=$?"; python3 tools/check_moobloom_data.py 2>&1 | tail -8; echo "check exit=$?"
 look gen --check prints no change and exit 0 (37 rules); checker prints no errors
 
 ## SQ-GAP-01 | jams: one jar per Cooking Pot jam, 400-tick Fruits Delight jams, jars stack to 64
+@family server/blocks/farming
+@feature creative_common
 > zq rdetail jam_jar
 waitlog \[zq\] done 30
 count \[zq\] \S+ \{farmersdelight:cooking\} -> 1 vintagedelight:\S*jam_jar >= 9
@@ -81,6 +95,8 @@ expect \[zq\] item vintagedelight:cherry_jam_jar: .*max stack 64
 look every fruitsdelight jam in the zc4 cook lines has time=400 (if none is listed, Fruits Delight jams are not Cooking Pot recipes in this build: record which serializer makes them)
 
 ## SQ-GAP-04 | rose gold in the gold tags; gold-input recipes take the tag; gold ingot, apple, tools, armor stay literal
+@family server/blocks/food
+@feature creative_common
 > zq itemtag forge:plates/gold
 > zq itemtag forge:wires/gold
 > zq blocktag forge:storage_blocks/gold
@@ -99,6 +115,8 @@ reject \[zq\] minecraft:golden_(apple|pickaxe|chestplate) \{.*rose_gold
 look clock, powered rail, mechanical crafter: the gold ingredient lists rose gold (or "/+N" for a tag); golden apple, pickaxe, chestplate list only minecraft:gold_ingot; no gold_ingot recipe takes rose gold
 
 ## SQ-GAP-05 | golden egg: falls, sinks in water like an ordinary item, in no floating tag
+@family server/entities/pack
+@feature creative_common
 > forceload add 40290 39990 40330 40010
 sleep 3
 > fill 40300 -63 40000 40300 -61 40002 minecraft:water
@@ -124,6 +142,8 @@ sleep 4
 look after 10 ticks both golden eggs are below y -55 (falling); after 4 s the water egg sits at the same depth as the plain egg (y -63 to -61), the ground egg at -60.0, the lava egg burns or floats per the lava rule; it is in no floating tag
 
 ## SQ-GAP-07 | planting rules: pineapple and tea on farmland, rich soil farmland, fertile soil; grape seeds off farmland
+@family server/player/farming
+@feature creative_common
 > forceload add 40390 39990 40420 40020
 sleep 3
 # three rows (pineapple z 40000, tea z 40004, grape z 40008); soils x 40400..40408; water under z-1 keeps farmland wet
@@ -226,6 +246,8 @@ expect G7 grape dirt
 look record the unlisted cells (pineapple on grass and dirt, tea on sand and grass, grape on stone) for the writeup
 
 ## SQ-BREED-02 | flower and breeding tags (server half; JEI pages are client)
+@family server/blocks/mobs
+@feature breeding_audit
 > zq itemtag minecraft:flowers
 > zq blocktag minecraft:flowers
 > zq itemtag blueprint:pig_food
@@ -247,6 +269,8 @@ reject \[zq\] itemtag alexmobs:bison_breedables \([1-9]
 look block flowers: no wild_ id other than wild_onions, wild_carrots, wild_potatoes; no botania:special_flowers member in the item flowers line (compare the two lines); JEI breeding pages and the "6 extra breeding page(s)" line are client (CQ)
 
 ## SQ-BREED-03 | breeding foods; a bee pollinates a wild carrot (moved to group A: no natural flowers on superflat)
+@family server/entities/mobs
+@feature breeding_audit
 > zc4 isfood minecraft:pig minecraft:carrot
 > zc4 isfood minecraft:cat minecraft:cod
 > zc4 isfood minecraft:ocelot minecraft:cod
@@ -276,6 +300,8 @@ expect \[zc4\] bee .* flower=40706,-60,40000
 look pig, cat, ocelot accept their food; the bee refuses the wild carrot item and takes the poppy; a bee recorded the wild carrot block as its flower (wild rice is not a flower block: blocktag line of SQ-BREED-02; no live rice check)
 
 ## SQ-NSM-01 | seasonings after the move (static half; crafting, overlay, eat bonus and JEI page are client)
+@family server/blocks/pack
+@feature namespace_move
 > zq bytype creativedelight:seasoning
 > zq itemtag creativedelight:seasonable/pepper
 > zq itemtag creativedelight:seasonable/chili
@@ -288,6 +314,8 @@ expect itemtag creativedelight:seasonable/cheese \([1-9]
 reject seasonable.*creativeengineering:
 
 ## SQ-CDNS-11 | Display Delight dish placement on the new namespace (sneak-use by a bot); food types resolve
+@family server/player/pack
+@feature namespace_move
 > forceload add 40490 39990 40510 40010
 sleep 3
 > fill 40495 -60 39995 40505 -55 40005 minecraft:air
@@ -310,6 +338,8 @@ expect item tags of creativedelight:canned_corn: .*creativedelight:food_type/
 look supplementaries jar and can pouring stay with CQ-CDNS-01 (client)
 
 ## SQ-HCS-07 | nest loot: rolled on first touch, once; breaking drops the rolled items; roof table items
+@family server/player/farming
+@feature hearth_and_harvest
 > forceload add 39990 39990 40040 40020
 sleep 3
 > kill @e[type=hearthandharvest:crow]
@@ -368,6 +398,8 @@ sleep 2
 look the hand-touched village nests gave their items to n7 (inv lines: seeds, bread, book, lead, nuggets, shiny items), LootTable gone after the first touch, the extra use added nothing; the broken village nest dropped its rolled items plus the nest; the tree-table nest at 40030 dropped its roll or only the nest (about half are empty); the feature nest (zhh3 nests line) is on leaves
 
 ## SQ-HCS-12 | tame crow on the shoulder hops off to fetch a dropped and a thrown item, then perches again
+@family server/entities/farming
+@feature hearth_and_harvest
 > forceload add 40087 39987 40113 40013
 sleep 3
 > kill @e[type=!player,x=40087,y=-62,z=39987,dx=26,dy=17,dz=26]
@@ -399,6 +431,8 @@ waitlog \[zhh3\] invcount c12 minecraft:gold_nugget 2 30
 look the second tally shows shoulder=1 again (perched back after the first fetch); no NoSuchMethod / m_36362_ error in the log
 
 ## SQ-FLR-03 | Millstone: 20 flesh give exactly 20 meat items
+@family server/blocks/mobs
+@feature visceral_heap
 > forceload add 40190 39990 40270 40010
 sleep 3
 > fill 40195 -60 39995 40265 -50 40005 minecraft:air
@@ -417,6 +451,8 @@ reject \[zc4\] inv 40200 -59 40000 total=\d+ .*biomesoplenty:flesh x
 look the last pools line: meat=20 exactly, flesh used up; bone near 15, eye near 5, misc near 5
 
 ## SQ-FLR-02b | crushing wheel rig: controller forms (setup for SQ-FLR-04; the 200-flesh counts are SQ-FLR-02, not in this chunk)
+@family server/blocks/mobs
+@feature visceral_heap
 > setblock 40220 -58 40000 create:crushing_wheel[axis=z]
 > setblock 40222 -58 40000 create:crushing_wheel[axis=z]
 > setblock 40220 -58 39999 create:creative_motor[facing=south]{ScrollValue:128}
@@ -434,6 +470,8 @@ expect FLR crusher controller ok
 > data get block 40222 -58 40000 Speed
 
 ## SQ-FLR-04 | Crushing wheels: 100 pus bubbles about 25 slimeballs, 100 hair about 50 string, nothing else
+@family server/entities/mobs
+@feature visceral_heap
 > kill @e[type=minecraft:item,x=40215,y=-64,z=39995,dx=12,dy=12,dz=10]
 > summon minecraft:item 40221.5 -56.5 40000.5 {Item:{id:"biomesoplenty:pus_bubble",Count:64b}}
 sleep 25
@@ -453,6 +491,8 @@ reject \[zc4\] pools .*other=[1-9].*(pus_bubble|hair) x
 look first pools line ~25 slime only, second ~50 string only; any pus_bubble / hair left in "others" means the wheels did not take the stack (rerun with longer sleeps)
 
 ## SQ-FLR-05 | Mixer and basin: blood renders (heated), flesh cultivation with each plant oil, porous cultivation
+@family server/blocks/mobs
+@feature visceral_heap
 # heated rig: burner 40240 -60, basin -59, mixer -57, motor -56 (facing down); unheated rig at x 40250 one lower
 > setblock 40240 -60 40000 create:blaze_burner
 > setblock 40240 -59 40000 create:basin
@@ -522,6 +562,8 @@ reject \[zc4\] (fill|put) .* (filled|inserted)=0$
 look heated: flesh 250 mB blood (+ a bone 1 in 4), porous 500 mB, tendons 250 mB; each oil leaves 2 porous + 3 flesh and an empty tank; a fill line with filled=0 means that oil is not in #forge:plantoil (the row's failure note)
 
 ## SQ-RD-08 | squid half: Calamari from a squid killed by a player (loot as the bot)
+@family server/entities/food
+@feature rustic_delight
 > forceload add 40790 39990 40920 40100
 sleep 3
 > summon minecraft:squid 40860 -60 40008 {NoAI:1b,PersistenceRequired:1b,Tags:["rd8sq"]}
@@ -543,6 +585,8 @@ expect item:rusticdelight:calamari
 look 1-2 Calamari per kill (10 kills): about 10 to 20 in the merged zcount stacks, ink sacs beside them
 
 ## SQ-RD-11 | farmer and fisherman novice trades
+@family server/blocks/food
+@feature rustic_delight
 > ztrades farmer 1 10
 > ztrades fisherman 1 20
 expect \[ztrades\] farmer L1 .*rusticdelight:cotton_boll
@@ -551,6 +595,8 @@ expect \[ztrades\] farmer L1 .*rusticdelight:coffee_beans
 expect \[ztrades\] fisherman L1 .*rusticdelight:calamari
 
 ## SQ-RD-24 | /place feature: giant pepper patch on grass only; wild patches (configured feature ids)
+@family server/blocks/food
+@feature rustic_delight
 > fill 40800 -60 40060 40830 -54 40090 minecraft:air
 > fill 40800 -61 40060 40830 -61 40090 minecraft:grass_block
 > fill 40800 -61 40060 40804 -61 40090 minecraft:dirt
@@ -590,6 +636,8 @@ reject \[zcount\] blocks .*rusticdelight:wild_(pale|dark)_bell_peppers
 reject Failed to place feature|Unknown|ERROR
 
 ## SQ-RDX-12b | knife on Glowing Calamari: 2 slices and a bone meal (board at 40850 40100)
+@family server/player/food
+@feature rustic_delight
 > setblock 40850 -60 40100 farmersdelight:cutting_board
 > pbot spawn rdx12 40850 -60 40104 minecraft:overworld survival
 sleep 2
@@ -609,6 +657,8 @@ expect item:creativedelight:glowing_calamari_slice|Found 2 matching item
 look 2 Glowing Calamari Slices and 1 Bone Meal (zcount items plus the bot's "Found N")
 
 ## SQ-RD-22 | fried foods read #rusticdelight:cooking_oil; Calamari Soup
+@family server/blocks/food
+@feature rustic_delight
 > zq rdetail fried_dough
 > zq rdetail fried_dumplings
 > zq rdetail fried_fish
@@ -622,6 +672,8 @@ reject cooking_oil \{farmersdelight:cooking\}
 look Calamari Soup food line: Comfort 4:00 and no Nourishment is the current rule (queue rerun row of SQ-RD-22, TODO creativedelight/members #43); last result was FAIL, same result is not a regression
 
 ## SQ-RDX-03 | Rustic pancakes recipes
+@family server/blocks/food
+@feature rustic_delight
 > zq rdetail pancakes_from_pancake
 > zq rdetail pancake_from_pancakes
 > zq rdetail cutting/pancakes
@@ -631,6 +683,8 @@ expect \[zq\] rusticdelight:pancake_from_pancakes \{.*-> 6 (supplementaries:)?pa
 expect \[zq\] rusticdelight:cutting/pancakes \{.*-> 6 (supplementaries:)?pancake\b
 
 ## SQ-RDX-03b | Pancakes plate serves Supplementaries pancakes
+@family server/player/food
+@feature rustic_delight
 > setblock 40838 -60 40100 rusticdelight:pancakes
 > pbot spawn rdx3 40838 -60 40103 minecraft:overworld survival
 repeat 2
@@ -645,6 +699,8 @@ expect \[zact\] break 40838 -60 40100 rusticdelight:pancakes held none: true, .*
 > pbot remove rdx3
 
 ## SQ-RDX-06 | Maple Glazed Bacon and Maple Cookie
+@family server/blocks/food
+@feature rustic_delight
 > zq makes maple_glazed_bacon
 > zq makes maple_cookie
 > zq rdetail maple_glazed_bacon
@@ -654,6 +710,8 @@ count \[zq\] \S+ -> \d+ abnormals_delight:maple_glazed_bacon$ == 1
 look bacon: cooked bacon + syrup + honey bottle; cookie: one Oven recipe, cookie dough + syrup + honey bottle -> 12, no 2-syrup recipe
 
 ## SQ-RDX-07 | Supreme Pizza recipes and roasted slice tag
+@family server/blocks/food
+@feature rustic_delight
 > zq makes brewinandchewin:pizza
 > zq rdetail pizza_manual_only
 > zq itemtag creativedelight:roasted_bell_pepper_slice
@@ -664,6 +722,8 @@ expect itemtag creativedelight:roasted_bell_pepper_slice \(9\)
 look cooked cod not in the pizza meat slot (no pizza id in the minecraft:cooked_cod uses list, or only the fish slot)
 
 ## SQ-RDX-08 | Glowing Calamari Crate recipes and tags
+@family server/blocks/food
+@feature rustic_delight
 > zq makes rusticdelight:glowing_calamari_crate
 > zq uses rusticdelight:glowing_calamari_crate
 > zq blocktag forge:storage_blocks/glowing_calamari
@@ -675,6 +735,8 @@ expect blocktag forge:storage_blocks/glowing_calamari \(\d+\): .*rusticdelight:g
 expect blocktag minecraft:mineable/axe \(\d+\): .*rusticdelight:glowing_calamari_crate
 
 ## SQ-RDX-08b | Glowing Calamari Crate places and drops itself
+@family server/blocks/food
+@feature rustic_delight
 > setblock 40844 -60 40100 rusticdelight:glowing_calamari_crate
 > zact break 40844 -60 40100 none
 > setblock 40844 -60 40100 rusticdelight:glowing_calamari_crate
@@ -682,6 +744,8 @@ expect blocktag minecraft:mineable/axe \(\d+\): .*rusticdelight:glowing_calamari
 count \[zact\] break 40844 -60 40100 rusticdelight:glowing_calamari_crate held \S+: true, .*drops rusticdelight:glowing_calamari_crate x1$ == 2
 
 ## SQ-RDX-09 | Rustic roll assemblies
+@family server/blocks/food
+@feature rustic_delight
 > zq recipes bell_pepper_roll
 > zq recipes cherry_blossom_roll
 > zq recipes calamari_roll
@@ -691,6 +755,8 @@ count \[zq\] \S*(bell_pepper_roll|cherry_blossom_roll|calamari_roll|glowing_cala
 expect \[zq\] \S*rice_roll_royale\S*sequenced_assembly\S* ->
 
 ## SQ-RDX-10 | heatless Rustic soups and braised beef
+@family server/blocks/food
+@feature rustic_delight
 > zq rdetail bell_pepper_soup_cooked_manual_only
 > zq rdetail calamari_soup_cooked_manual_only
 > zq rdetail coffee_braised_beef_cooked_manual_only
@@ -702,6 +768,8 @@ expect \[zq\] creativedelight:shapeless/coffee_braised_beef_cooked_manual_only \
 reject (alone|shared) \S*(createmixing|mixing)/\S*calamari_soup
 
 ## SQ-RDX-11 | Golden Coffee Beans routes
+@family server/blocks/food
+@feature rustic_delight
 > zq makes rusticdelight:golden_coffee_beans
 > zq rdetail golden_coffee_beans
 waitlog \[zq\] done 30
@@ -710,6 +778,8 @@ expect \{create:mixing\} -> \S* ?\S*golden_coffee_beans
 expect \{immersiveengineering:arc_furnace\}
 
 ## SQ-RDX-12 | one cutting recipe for Glowing Calamari
+@family server/blocks/food
+@feature rustic_delight
 > zq makes creativedelight:glowing_calamari_slice
 > zq rdetail glowing_calamari_slice_from_glowing_calamari
 waitlog \[zq\] done 30
@@ -718,6 +788,8 @@ expect \[zq\] creativedelight:farmersdelightcutting/glowing_calamari_slice_from_
 reject \[zq\] \S*fdcutting\S*glowing_calamari
 
 ## SQ-RDX-14 | Vintage pizzas unchanged
+@family server/blocks/food
+@feature rustic_delight
 > zq rdetail vintagedelight:cheese_pizza
 > zq rdetail vintagedelight:meat_pizza
 > zq item kubejs:incomplete_pizza
@@ -726,6 +798,8 @@ expect item kubejs:incomplete_pizza: class
 look both Vintage pizza grids still dough, sauce, dough
 
 ## SQ-RDX-04 | coffees: only Caffeinated, 900 ticks, amplifier 0 (food properties)
+@family server/blocks/food
+@feature rustic_delight
 > zq food rusticdelight:syrup_coffee
 > zq food rusticdelight:pumpkin_coffee
 > zq food rusticdelight:cherry_blossom_coffee
@@ -736,6 +810,8 @@ expect \[zq\] food rusticdelight:cherry_blossom_coffee: .*effects \[farmersrespi
 reject \[zq\] food rusticdelight:[a-z_]*coffee: .*minecraft:(speed|haste)
 
 ## SQ-RDX-05 | coffee recipes merged
+@family server/blocks/food
+@feature rustic_delight
 > zq recipes farmersrespite:brewing/coffee
 > zq recipes create_central_kitchen:mixing/coffee
 > zq rdetail creativedelight:farmersrespitebrewing/gamblers_tea
@@ -746,6 +822,8 @@ expect \[zq\] creativedelight:farmersrespitebrewing/gamblers_tea \{.*<- .*coffee
 expect \[zq\] creativedelight:farmersrespitebrewing/gamblers_tea \{.*<- .*minecraft:glow_berries
 
 ## SQ-FDI-02 | 20 different foods: no Carrot hearts (max health stays 20)
+@family server/blocks/food
+@feature food_dictionary
 > pbot spawn fdi 40600.5 -60 40010.5 minecraft:overworld survival
 sleep 2
 > clear fdi
@@ -781,6 +859,8 @@ expect Value of attribute .* is 20\.0
 look the first sol line shows carrot=0; the Diet Tracker side (applepie=) counted the 20 foods too
 
 ## SQ-FDI-03 | placed pie and cake bites unlock their slice in both books; the knife cut unlocks nothing
+@family server/player/food
+@feature food_dictionary
 > forceload add 40590 39990 40620 40020
 sleep 3
 > fill 40595 -60 39995 40615 -55 40015 minecraft:air
@@ -824,10 +904,14 @@ count \[zc4\] sol fdi .*carrotHas=true applepie=.*applepieHas=true >= 3
 look per bite the slice item turns carrotHas=true and applepieHas=true (apple pie slice, cake slice, vanilla cake slice); after the vanilla cake bite the Diet Tracker has minecraft:cake once (applepieEntries rose by 1 for the cake bite, not 2); the candle cake bite counts as the cake; the cheesecake slice is false after the knife cut and true only after zc4 eat. The Food Dictionary screen (FDI-06) is client.
 
 ## SQ-FDI-05 | lunchbox blacklist in the new world's server configs (static half)
+@family server/load/food
+@feature food_dictionary
 shell for f in r1113c4a/serverconfig/solcarrot-server.toml r1113c4a/serverconfig/solapplepie-server.toml; do echo "== $f"; grep -n "blacklist" "$f" | cut -c1-300; done
 look both files list solapplepie:lunchbox, lunchbag, golden_lunchbox and creativedelight:netherite_lunchbox; book listing and the lunchbox tooltip are client (CQ)
 
 ## SQ-RDB-02 | /dumpall: Rustic recipes, tags, loot and items equal the 11-10 baseline (kubejs/exported copied in by prep)
+@family server/data/food
+@feature rustic_delight
 shell rm -rf rdb_base && cp -r kubejs/exported rdb_base && echo "baseline copied: $(grep -c '^rusticdelight:' rdb_base/recipes/all.csv) rusticdelight recipes"
 > dumpall
 waitlog \[dumpall\] (all \d+ dumps done|\d+/\d+ (dumps )?ok) 900

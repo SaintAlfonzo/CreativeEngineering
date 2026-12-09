@@ -8,6 +8,8 @@
 pace 2
 
 ## SQ-RD-03a | old world: Rustic 1.3.0 and Delightful 3.4.1 standalone, blocks placed
+@family server/jarsets/food
+@feature rustic_delight
 bootexpect Done \(
 bootexpect member rusticdelight is loaded from rusticdelight-forge-1\.19\.2-1\.3\.0\.jar
 bootexpect member delightful is loaded from Delightful-1\.19\.2-3\.4\.1\.jar
@@ -48,6 +50,8 @@ expect RD03a potted coffee
 expect RD03a pepper crop age 4
 
 ## SQ-DF-07a | old world: Delightful 3.4.1 blocks placed
+@family server/jarsets/food
+@feature delightful
 > setblock {H1+2} {H2} {H3+3} delightful:salmonberry_bush[age=2]
 > setblock {H1+4} {H2} {H3+3} delightful:cantaloupe
 > setblock {H1+6} {H2} {H3+3} delightful:basalt_cabinet
@@ -61,6 +65,8 @@ reject Could not set the block|Unknown block|Invalid block state|Unknown block p
 expect has the following block data: .*Items: \[\{.*minecraft:apple
 
 ## SQ-RSP-14a | old world: a Kettle saved at water_level=3
+@family server/jarsets/food
+@feature farmers_respite
 > setblock {H1+2} {H2} {H3+6} minecraft:campfire[lit=true]
 > setblock {H1+2} {H2+1} {H3+6} farmersrespite:kettle[water_level=3]
 > execute if block {H1+2} {H2+1} {H3+6} farmersrespite:kettle[water_level=3] run say RSP14a kettle 3

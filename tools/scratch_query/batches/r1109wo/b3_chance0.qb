@@ -1,6 +1,8 @@
 # r1109wo boot A3: chancePercent 0, trustThreshold 0.
 pace 1
 ## SQ-WO-31 | chance 0 never gifts
+@family server/player/mobs
+@feature wise_oak
 > forceload add 270 290 900 320
 sleep 8
 > pbot spawn G 280 -60 280 minecraft:overworld survival

@@ -3,6 +3,8 @@
 pace 2
 
 ## SQ-PWG-20 | after the restart: same reads, wire counts, no load errors
+@family server/blocks/tech
+@feature power_grid
 > forceload add 990 990 1060 1090
 sleep 6
 > zpwgg read 1000 -60 1000
@@ -17,6 +19,8 @@ bootreject (Failed to|Exception).*(powergrid|TransmissionLine)
 look compare with SQ-PWG-20a.log: same V, I (1 %), R and wire counts
 
 ## SQ-PWG-18b | chance 0: destroying the overheated gauge at Z 1040 drops nothing
+@family server/blocks/tech
+@feature power_grid
 > zpwgg overheated 1003 -60 1040 1
 waitlog \[zpwgg\] overheated \d+ 30
 expect \[zpwgg\] overheated at 1003 -60 1040
@@ -27,6 +31,8 @@ waitlog \[zpwgg\] items \d+ 30
 expect \[zpwgg\] items 0
 
 ## SQ-PWG-15 | cut the 10 ohm loop: I=0, 4 wires
+@family server/blocks/tech
+@feature power_grid
 > zpwgg cut 1000 -60 1000
 waitlog \[zpwgg\] done 30
 sleep 2
@@ -39,12 +45,16 @@ reject (Exception|/ERROR\])
 look read I=0 (abs below 1e-6)
 
 ## SQ-PWG-13b | performance get after networks have solved (pwg2a's call came before any loop existed)
+@family server/load/tech
+@feature power_grid
 > powergrid performance get NetSolve
 sleep 3
 expect Last measurement
 reject An unexpected error occurred
 
 ## SQ-PWG-21b | chunk state check: is the resistor chunk really unloaded after forceload remove (zq chunk)
+@family server/blocks/tech
+@feature power_grid
 > zpwgg read 1000 -60 1070 20
 waitlog \[zpwgg\] read 30
 > forceload remove 1018 1070 1040 1080

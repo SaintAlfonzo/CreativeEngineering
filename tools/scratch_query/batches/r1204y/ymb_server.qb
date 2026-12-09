@@ -3,11 +3,14 @@
 
 @@section 1
 @@title Yuushya Modelling backport, server rows
+@@family server/jarsets/food
+@@feature vinery
 @@date 2026-12-04
 @@jars backportedyuushyamodelling
 @@prep difficulty=normal spawn-monsters=false spawn-animals=false spawn-npcs=false
 
 ## YMB-13 | Dedicated server boots with the fork, no client class loads
+@family server/load/food
 @group A
 @commands Boot log of the dedicated server
 @pass Fork loaded; no class of the fork loads for the wrong side; no Yuushya error
@@ -55,6 +58,7 @@ expect ymb block kept
 > kill @e[type=minecraft:armor_stand]
 
 ## YMB-08 | Full-block flag on a dedicated server (B3): suffocation follows full_block
+@family server/entities/food
 @group A
 @commands Two Item Blocks with Block collision, full_block on and off, a spider inside each
 @pass The spider in the full_block one loses health; the other keeps 10

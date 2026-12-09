@@ -8,6 +8,7 @@
 pace 2
 
 ## S5B-00 | setup: home marker, clock (not a queue row)
+@family server/setup
 bootexpect Done \(
 > execute unless entity @e[type=minecraft:marker,tag=s5bhome] run summon minecraft:marker ~ ~ ~ {Tags:["s5bhome"]}
 sleep 2
@@ -21,6 +22,8 @@ shell df -h / | tail -1
 reject (Unknown (item|block|block type|entity)|does not (have|accept)|Incorrect argument for command|Unknown or incomplete command|That position is not loaded|No player was found|no such bot|no such item|Invalid (block state|tag)|\[(zq|s5)\] (error|no player))
 
 ## SQ-PSD-06 | village farms (minecraft:village_savanna, dry 1 of 3): cotton possible, never peppers or coffee
+@family server/worldgen/structures
+@feature crops
 > locate structure minecraft:village_savanna
 waitlog (The nearest minecraft:village_savanna is at|Could not find) 600
 capture S5V1 The nearest minecraft:village_savanna is at \[(-?\d+), (~|-?\d+), (-?\d+)\]
@@ -41,6 +44,8 @@ reject (Unknown (item|block|block type|entity)|does not (have|accept)|Incorrect 
 look across SQ-PSD-06, -06b, -06c: cotton above 0 in at least one dry village (35 % of fields replaced, 50/50 split: a village can have none); wild crop patches near a village also count
 
 ## SQ-PSD-06b | village farms (minecraft:village_desert, dry 2 of 3): cotton possible, never peppers or coffee
+@family server/worldgen/structures
+@feature crops
 > locate structure minecraft:village_desert
 waitlog (The nearest minecraft:village_desert is at|Could not find) 600
 capture S5V2 The nearest minecraft:village_desert is at \[(-?\d+), (~|-?\d+), (-?\d+)\]
@@ -61,6 +66,8 @@ reject (Unknown (item|block|block type|entity)|does not (have|accept)|Incorrect 
 look across SQ-PSD-06, -06b, -06c: cotton above 0 in at least one dry village (35 % of fields replaced, 50/50 split: a village can have none); wild crop patches near a village also count
 
 ## SQ-PSD-06c | village farms (minecraft:village_savanna, dry 3 of 3): cotton possible, never peppers or coffee
+@family server/worldgen/structures
+@feature crops
 > execute positioned {S5B1+4000} 70 {S5B3+4000} run locate structure minecraft:village_savanna
 waitlog (The nearest minecraft:village_savanna is at|Could not find) 600
 capture S5V3 The nearest minecraft:village_savanna is at \[(-?\d+), (~|-?\d+), (-?\d+)\]
@@ -81,6 +88,8 @@ reject (Unknown (item|block|block type|entity)|does not (have|accept)|Incorrect 
 look across SQ-PSD-06, -06b, -06c: cotton above 0 in at least one dry village (35 % of fields replaced, 50/50 split: a village can have none); wild crop patches near a village also count
 
 ## SQ-PSD-06d | village farms (towns_and_towers:village_jungle, jungle 1 of 3): peppers and coffee possible, never cotton
+@family server/worldgen/structures
+@feature crops
 > locate structure towns_and_towers:village_jungle
 waitlog (The nearest towns_and_towers:village_jungle is at|Could not find) 900
 capture S5V4 The nearest towns_and_towers:village_jungle is at \[(-?\d+), (~|-?\d+), (-?\d+)\]
@@ -101,6 +110,8 @@ reject (Unknown (item|block|block type|entity)|does not (have|accept)|Incorrect 
 look across SQ-PSD-06d, -06e, -06f: peppers or coffee above 0 in at least one jungle village
 
 ## SQ-PSD-06e | village farms (towns_and_towers:village_sparse_jungle, jungle 2 of 3): peppers and coffee possible, never cotton
+@family server/worldgen/structures
+@feature crops
 > locate structure towns_and_towers:village_sparse_jungle
 waitlog (The nearest towns_and_towers:village_sparse_jungle is at|Could not find) 900
 capture S5V5 The nearest towns_and_towers:village_sparse_jungle is at \[(-?\d+), (~|-?\d+), (-?\d+)\]
@@ -121,6 +132,8 @@ reject (Unknown (item|block|block type|entity)|does not (have|accept)|Incorrect 
 look across SQ-PSD-06d, -06e, -06f: peppers or coffee above 0 in at least one jungle village
 
 ## SQ-PSD-06f | village farms (towns_and_towers:village_jungle, jungle 3 of 3): peppers and coffee possible, never cotton
+@family server/worldgen/structures
+@feature crops
 > execute positioned {S5B1-4000} 70 {S5B3+4000} run locate structure towns_and_towers:village_jungle
 waitlog (The nearest towns_and_towers:village_jungle is at|Could not find) 900
 capture S5V6 The nearest towns_and_towers:village_jungle is at \[(-?\d+), (~|-?\d+), (-?\d+)\]
@@ -141,6 +154,8 @@ reject (Unknown (item|block|block type|entity)|does not (have|accept)|Incorrect 
 look across SQ-PSD-06d, -06e, -06f: peppers or coffee above 0 in at least one jungle village
 
 ## SQ-PSD-07 | raspberry bushes in snowy taiga and grove
+@family server/worldgen/weather
+@feature crops
 > zq biometag creativedelight:wild_crops/raspberry
 waitlog \[zq\] biometag 30
 expect \[zq\] biometag creativedelight:wild_crops/raspberry \(\d+\): (?=.*minecraft:snowy_taiga)(?=.*minecraft:grove)
@@ -167,6 +182,8 @@ reject (Unknown (item|block|block type|entity)|does not (have|accept)|Incorrect 
 look a 0 in one biome is not a fail by itself if the biome tag holds it (the row's fallback: /place feature creativedelight:wild/raspberry_bush there)
 
 ## SQ-PSM-08 | giant squid flees a whale at 12 blocks, not at 30
+@family server/worldgen/features
+@feature mob_spawns
 > locate biome minecraft:deep_ocean
 waitlog (The nearest minecraft:deep_ocean is at|Could not find) 600
 capture S5O The nearest minecraft:deep_ocean is at \[(-?\d+), (~|-?\d+), (-?\d+)\]
@@ -197,6 +214,8 @@ reject (Unknown (item|block|block type|entity)|does not (have|accept)|Incorrect 
 look rows/SQ-PSM-08.shell.txt: at 30 the squid's movement is ordinary wandering; after the 12-block tp it moves away and stops past about 24
 
 ## SQ-PSM-09 | natural squid, glow squid and dolphin babies, 2-6 %
+@family server/blocks/mobs
+@feature mob_spawns
 > setblock {S5O1} 64 {S5O3} minecraft:glass
 > pbot spawn s5sq {S5O1} 65 {S5O3} minecraft:overworld survival
 sleep 5
@@ -230,6 +249,8 @@ reject (Unknown (item|block|block type|entity)|does not (have|accept)|Incorrect 
 look counts (#type has N): with 60+ of a type, babies about 2-5 % squid and glow squid, 2-6 % dolphins; few squid: record the mobcap line (water_creature cap held by Alex's Mobs?)
 
 ## SQ-PSM-03 | lone birch pillager tower: box probe and illager spawns inside
+@family server/worldgen/features
+@feature mob_spawns
 > locate structure mysticrift_pillagers_towers_aris:birch_pillager_tower
 waitlog (The nearest mysticrift_pillagers_towers_aris:birch_pillager_tower is at|Could not find) 900
 capture S5BT The nearest mysticrift_pillagers_towers_aris:birch_pillager_tower is at \[(-?\d+), (~|-?\d+), (-?\d+)\]
@@ -276,6 +297,8 @@ reject (Unknown (item|block|block type|entity)|does not (have|accept)|Incorrect 
 look biome monsters (zombie/skeleton/creeper Pos lines) only outside the tower walls; mobcap shows the monster cap 70 at level 0; the tower base y is the ground 30 blocks east of the locate point
 
 ## SQ-PSM-05 | spawn boxes: pillager ship, villager ship, witch wagon, swamp hut, Terralith witch hut
+@family server/worldgen/structures
+@feature mob_spawns
 > locate structure unwrecked_ships:ship
 waitlog (The nearest unwrecked_ships:ship is at|Could not find) 900
 capture S5SH The nearest unwrecked_ships:ship is at \[(-?\d+), (~|-?\d+), (-?\d+)\]
@@ -345,6 +368,8 @@ reject (Unknown (item|block|block type|entity)|does not (have|accept)|Incorrect 
 look the ship line: box unwrecked_pillager_ships (boat pool) for a pillager-crew ship, no box for a villager-crew one (the row wants one of each: repeat the ship locate from another origin if this one is a villager ship); wagon and swamp hut witch_huts_full; Terralith hut witch_huts at the y it sits
 
 ## SQ-PSM-04 | meta pillager camp + ruin: camp part boxed, ruin part never an illager pool
+@family server/worldgen/structures
+@feature mob_spawns
 > locate structure creativeengineering:meta/pillager_camp_ruin
 waitlog (The nearest creativeengineering:meta/pillager_camp_ruin is at|Could not find) 1500
 capture S5CR The nearest creativeengineering:meta/pillager_camp_ruin is at \[(-?\d+), (~|-?\d+), (-?\d+)\]
@@ -430,6 +455,8 @@ reject (Unknown (item|block|block type|entity)|does not (have|accept)|Incorrect 
 look the 3x3 probe grid: the camp part reads box meta_camps with the camp_meta pool; the ruin part spawn_overrides or 'no box -> vanilla' with its own list
 
 ## SQ-PSM-02 | meta pillager tower siege: every part gets the meta_tower_siege box
+@family server/worldgen/structures
+@feature mob_spawns
 > locate structure creativeengineering:meta/pillager_tower_siege
 waitlog (The nearest creativeengineering:meta/pillager_tower_siege is at|Could not find) 1800
 capture S5TS The nearest creativeengineering:meta/pillager_tower_siege is at \[(-?\d+), (~|-?\d+), (-?\d+)\]
@@ -642,6 +669,8 @@ reject (Unknown (item|block|block type|entity)|does not (have|accept)|Incorrect 
 look the [meta-structures] line (rows/SQ-PSM-02.shell.txt) gives the part chunks: the grid points inside a tower, a camp and a weapon each print the meta_tower_siege line with their part box; 'no box' only between parts
 
 ## SQ-PSM-06a | locate the struck monument and a lone monument without loading them; save and stop
+@family server/worldgen/structures
+@feature mob_spawns
 > locate structure creativeengineering:meta/struck_monument
 waitlog (The nearest creativeengineering:meta/struck_monument is at|Could not find) 1800
 capture S5SM The nearest creativeengineering:meta/struck_monument is at \[(-?\d+), (~|-?\d+), (-?\d+)\]

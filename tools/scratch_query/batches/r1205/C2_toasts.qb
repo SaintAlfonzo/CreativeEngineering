@@ -4,6 +4,8 @@
 
 @@section 1
 @@title CQ-TO toast filter on a client: the config section, Exposure hints, other toasts still show ([toasts.md](../../../../feature_writeup/toasts.md) 7)
+@@family client/screens/interface
+@@feature toasts
 @@date 2026-12-04
 @@reviewed 2026-12-04
 @@jars creativecompat

@@ -4,6 +4,8 @@
 
 @@section 1
 @@title SQ-CC12 Creative Common 1.2.0 publish re-check, 2026-11-13 ([creative_engineering.md](../creative_engineering.md) 7.5, TODO `creativecommon/publish #1`)
+@@family server/worldgen/features
+@@feature creative_engineering
 @@date 2026-11-13
 @@jars creativecommon creativeengineering
 @@sources feature_writeup/creative_engineering.md
@@ -54,6 +56,7 @@ shell ls mods; test -f config/creativecommon-common.toml && echo "config written
 look config written; 0 KubeJS errors (server and startup), none from plantabletags.js or smokable_tags.js
 
 ## SQ-CC12-03 | full pack on Common 1.2.0: no mixin or class error, startup files loaded, swap aliases installed
+@family server/load/tech
 @group A (full pack)
 @commands SQ-CC-02 on the full pack with the current Common jar (1.3.0 on 2026-11-30; was the 1.2.0 jar in place of `mods/creativecommon-1.1.0.jar`, scratch copy, never the instance's `mods/`)
 @pass as SQ-CC-02; `[swaps] N permanent alias(es)` with N > 0; no `[swaps] unresolved`

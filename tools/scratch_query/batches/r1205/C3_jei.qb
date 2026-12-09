@@ -5,6 +5,8 @@
 
 @@section 1
 @@title C3 JEI world tabs, coverage pages and the order report (r1205)
+@@family client/jei/interface
+@@feature jei_coverage jei_ordering jei_world_tabs
 @@date 2026-12-04
 @@reviewed 2026-12-04
 @@jars creativecommon creativecompat creativedevtools

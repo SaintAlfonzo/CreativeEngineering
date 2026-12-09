@@ -4,6 +4,8 @@
 
 @@section 1
 @@title S2 goose golden egg at chance 1 (r1205)
+@@family server/entities/farming
+@@feature nests vintage_delight
 @@date 2026-12-04
 @@jars creativedelight
 @@sources feature_writeup/nests.md feature_writeup/vintage_delight.md

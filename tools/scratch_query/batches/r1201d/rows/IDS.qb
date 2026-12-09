@@ -4,6 +4,8 @@
 
 @@section 1
 @@title SQ-IDS / CQ-IDS ids that named the wrong owner jar, and `ce` names outside Engineering, 2026-11-07 ([plan_owner_ids.md](../plan_owner_ids.md) 6, TODO `creativesplit/ids #23`)
+@@family client/tooltips/pack
+@@feature namespace_move
 @@date 2026-11-07
 @@jars creativebrewing creativecommon creativedelight creativedevtools creativeengineering creativemagic
 @@sources feature_writeup/old_plans_need_execute/plan_owner_ids.md
@@ -21,6 +23,7 @@
 @@text
 @@table
 ## SQ-IDS-01 | owner-id lint 0 flagged; no duplicate WTHIT plugin or JEI uid line
+@family server/worldgen/features
 @group B (full pack)
 @commands `python3 tools/id_owner_lint.py`; prep_srv with the nine builds; boot; `grep -iE "duplicate (plugin\|uid)\|Duplicate plugin\|already registered" logs/latest.log`; `grep -c "creativecommon:\|creativeengineering:" config/waila/plugin_toggle.json5` (client config, after CQ-IDS-01)
 @pass lint prints `0 flagged`; boot reaches Done; no duplicate WTHIT plugin or JEI uid line; plugin_toggle holds no `creativecommon:` / `creativeengineering:` rows
@@ -33,6 +36,7 @@ bootreject [Dd]uplicate (plugin|uid)|^(?!.*BaseClassRegistrationImpl).*already r
 look plugin_toggle.json5 half (client config) is CQ-IDS-01's
 
 ## SQ-IDS-02 | new commands answer, old names unknown
+@family server/worldgen/features
 @phase worldgen
 @group B (same boot)
 @commands `/ccswap items`, `/ccaltime`, `/cwglocate batch minecraft:village_plains`, `/cwgspawnbox`, `/cdevgen status`, `/cdevgen run food_dict`, `/cdevplace preview structures minecraft:*`, `/cdevperf`, `/cdevdumpnames`; then each old name (`/ceswap`, `/cetime`, `/celocate`, `/cespawnbox`, `/cegen`, `/ceplace`, `/ceperf`, `/cedumpnames`); perf suite smoke (`tools/perf/suite/perf_suite.py`, 1 bot, 1 minute)

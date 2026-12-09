@@ -11,6 +11,8 @@
 pace 1
 
 ## SQ-DEP-02 | CD and its deps boot without Creative Brewing; no Brewin' class or mixin error from CD
+@family server/jarsets/food
+@feature creative_split
 bootreject CoasterBlockEntityRenderer|CoasterRendererOffset.*(rror|ail)
 bootreject (?i)brewinandchewin.*(NoClassDefFoundError|ClassNotFoundException)
 shell grep -nE "Missing or unsupported mandatory|requires|Done \(" logs/latest.log | head -8 | cut -c1-260; grep -nE "NoClassDefFoundError|ClassNotFoundException" logs/latest.log | grep -iE "brewin|vinery|creativebrewing" | head -5 | cut -c1-260; grep -ciE "error" logs/kubejs/server.log 2>/dev/null; grep -iE "error" logs/kubejs/server.log 2>/dev/null | head -5 | cut -c1-240

@@ -5,6 +5,8 @@
 pace 2
 
 ## SQ-CDJ-11 | old world: pre-nest jars load and their blocks are placed
+@family server/jarsets/food
+@feature display_delight
 bootexpect Done \(
 bootexpect \[creativedelight\] members:
 count is loaded from backported.*not from the Creative Delight jar >= 0

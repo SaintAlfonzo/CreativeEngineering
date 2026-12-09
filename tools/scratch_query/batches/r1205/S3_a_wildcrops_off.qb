@@ -6,6 +6,8 @@
 
 @@section 1
 @@title S3a wild crops with the pack placement off (r1205w)
+@@family server/worldgen/features
+@@feature crops
 @@date 2026-12-04
 @@reviewed 2026-12-04
 @@phase worldgen

@@ -4,6 +4,8 @@
 
 @@section 1
 @@title S2 G5 merges, jars, cans, Large Meals, potions (r1205)
+@@family server/player/food
+@@feature can_parity item_merges large_meals mixed_jars potions
 @@date 2026-12-04
 @@reviewed 2026-12-04
 @@jars creativecommon creativedelight creativecompat creativebrewing creativedevtools
@@ -131,6 +133,7 @@ reject verb=(loot|break) .*drops=\S*farmersrespite:coffee_berries
 reject (\[cdevtest\] .*(done=0|error=)|Unknown (item|block|block type|entity)|Incorrect argument for command|Unknown or incomplete command|That position is not loaded|No player was found|No entity was found)
 
 ## SQ-MG-54 | Salt family melts touching ice and snow; Salt Block by water dissolves and grows nothing; rain, torch and rock salt keep
+@family server/blocks/food
 @group A
 @commands cells in 1-deep holes (y -61) so melt water stays put; `/cdevtest randomtick` on the salt cell only (60 ticks, `nofluids`); rain cells after `weather rain`; `/cdevtest makes vintagedelight:salt_bucket`
 @pass MG-36: ice beside salt bricks, a salt brick stair, a Vintage salt lamp, a Salt Layer and a raw rock salt block is gone, and a snow block beside salt bricks; MG-35: an Evaporator beside water grows a Salt Layer, a Salt Block beside water grows nothing above and is gone; MG-37: a Salt Layer and a Salt Block in rain and a torch-lit Salt Layer stay, raw rock salt beside water and in rain stays; MG-33: no recipe makes a salt bucket
@@ -221,6 +224,7 @@ reject (\[cdevtest\] verb=(?!makes)\S+ .*(done=0|error=)|Unknown (item|block|blo
 look MG-33 cauldron half (water cauldron over a fire -> salt dust) runs in SQ-SALT2-02; MG-37 layer-beside-water in SQ-SLT-03 (water floods a layer, so this row does not place one)
 
 ## SQ-MG-57 | Vintage beach salt patch lays Salt Layers on raw rock salt, which stays beside water
+@family server/blocks/food
 @group A
 @commands a 15 x 15 sand pad with a water strip on one side; `/place feature vintagedelight:patch_salt` at its center; `/cdevtest count` the patch blocks; random ticks on the pad (60, `nofluids`); count again
 @pass MG-34: Salt Layers (`vintagedelight:salt`) and raw rock salt blocks placed, no Salt Block (`salt:salt_block`, `vintagedelight:salt_block`); the raw rock salt count is the same after the random ticks
@@ -257,6 +261,7 @@ reject (\[cdevtest\] .*(done=0|error=)|Unknown (item|block|block type|entity|fea
 look "Failed to place feature" or 0 layers: the patch needs sand under air at its tries; rerun the place once at another pad spot before calling it a FAIL
 
 ## SQ-MG-55 | Cider tiers: heated Create mixer and IE Mixer recipes, IE base cider, Bottling Machine per tier
+@family server/data/food
 @group A
 @commands `/cdevtest rdetail` of the Create and IE cider recipes, `makes` of the three cider bottles
 @pass MG-18: `createmixing/long_apple_cider` takes 1000 mB cider + a milk bottle (FD or goat) and gives 1000 mB long cider, `strong_apple_cider` a honey bottle; MG-19: `iemixer/apple_cider` (250 mB water + 2 apples + sweetener), `iemixer/long_apple_cider` and `strong_apple_cider` (1500 mB, 6400 RF/t) exist; each cider bottle has an IE Bottling Machine recipe
@@ -577,6 +582,7 @@ reject (\[cdevtest\] .*(done=0|error=)|Unknown (item|block|block type|entity)|In
 look jar A FluidHolder empty (count 0 or no fluid); tank B empty; tank A empty and jar A full: the pump faces the wrong way for this Create version (SQ-JFP-01b notes which facing fills), swap both pumps to facing=east and rerun
 
 ## SQ-CP-05 | Can recipes: Canned Cactus Flesh, the five raw Veggies Delight cans with their salt and vinegar versions, Vintage cans
+@family server/data/food
 @group A
 @commands `/cdevtest rdetail` of each can recipe, `/cdevtest reg item` of the Vintage cans
 @pass CP-03: cactus flesh 4 (plain), 3 + salt or bone broth, 3 + vinegar; CP-27: broccoli, sweet potato, turnip 5 / 3 + additive, cauliflower 2 / 1 + additive, zucchini 3 / 2 + additive; CP-31: 19 Vintage cans registered (the writeup says 16: the can list grew), kimchi fills Canned Kimchi (6, 5 + salt), pickle fills Canned Pickled Pickles
@@ -871,6 +877,7 @@ reject (\[cdevtest\] .*(done=0|error=)|Unknown (item|block|block type|entity)|In
 look a dish that places but drops nothing on a break: Display Delight may hand it back on an empty-hand use instead; try `pbot use` with an empty hand before calling it a FAIL
 
 ## SQ-PO-03 | Lingerification of splash Resistance on the IE Refinery; Create lava vision mixing
+@family server/data/food
 @group A
 @commands the `zsa` probe (`tools/scratch_query/cc_seqasm_probe.js`): `/zsa refine creativecommon:resistance` and the swiftness control; `/cdevtest rdetail` of the Create lava vision mixing
 @pass PO-17 (splash half): the refinery finds `creativebrewing:lingerification/creativecommon_resistance_from_splash` and its output is `create:potion` {Bottle:"LINGERING",Potion:"creativecommon:resistance"}; the boot logs the generated list; PO-16 (Create half): `creativebrewing:createmixing/lava_vision_mixing` takes a bone serpent tooth and 1000 mB lava and gives 1000 mB `create:potion`
@@ -927,6 +934,7 @@ reject (\[cdevtest\] .*(done=0|error=)|Unknown (item|block|block type|entity)|In
 look 3 glass bottles: in the drain's HeldItem (Count: 3b) or among the items line; a `TEMP diagnostic` INFO line from the mixin is expected (F4) until it is deleted
 
 ## SQ-PO-05 | IE Mixer on create:potion: regular, splash parity, container conversions, thick base, lava vision
+@family server/blocks/food
 @group A
 @commands a probe lookup of IE `MixerRecipe.findRecipe(level, FluidStack, items)` like `/zsa bottle` and `/zsa refine` (cc_seqasm_probe.js) for each case; the Create half of PO-16 runs in SQ-PO-03
 @pass PO-12: 1500 mB awkward + iron block -> 1500 mB Resistance; PO-13: splash Resistance + redstone -> long splash Resistance; PO-14: regular + gunpowder -> splash, 1000 mB splash + dragon's breath item -> 1000 mB lingering; PO-15: thick + golden apple -> Health Boost; PO-16: 1500 mB lava + bone serpent tooth -> Lava Vision, Create 1000 mB lava + tooth heated -> Lava Vision
@@ -935,5 +943,5 @@ look 3 glass bottles: in the drain's HeldItem (Count: 3b) or among the items lin
 @jars creativecommon creativebrewing
 @reviewed 2026-12-04
 @from PO-12 PO-13 PO-14 PO-15 PO-16
-@draft IE's generated mixer potion recipes live in IE's own cached list, not the recipe manager (`/cdevtest rdetail` cannot see them) and the Mixer multiblock cannot be built by command; needs a `/zsa mix POTION BOTTLE ITEM AMOUNT` verb in tools/scratch_query/cc_seqasm_probe.js (IE MixerRecipe.findRecipe), which this row writer may not add
+@draft needs verb: `/zsa mix FLUID AMOUNT ITEM` (IE MixerRecipe.findRecipe on the generated potion list, which the recipe manager and `/cdevtest rdetail` do not see) in tools/scratch_query/cc_seqasm_probe.js; a formed Mixer (place template + hammer) could replace it but needs power and fluid steps no row has yet
 

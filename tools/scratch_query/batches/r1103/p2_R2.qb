@@ -13,6 +13,7 @@ pace 2
 
 
 ## S5R2-00 | setup (copy of S5RA-00): home marker, clock, weather, no mob spawning, far site forceload (not a queue row)
+@family server/entities/mobs
 bootexpect Done \(
 > execute unless entity @e[type=minecraft:marker,tag=s5home] run summon minecraft:marker ~ ~ ~ {Tags:["s5home"]}
 sleep 2
@@ -34,6 +35,8 @@ expect S5R2 setup done
 reject (Unknown (item|block|block type|entity)|does not (have|accept)|Incorrect argument for command|Unknown or incomplete command|That position is not loaded|No player was found|no such bot|no such item|Invalid (block state|tag)|\[(zq|s5)\] (error|no player))
 
 ## SQ-PSF-08a | start (r1103 p2_R2: air over the farmland before it is set, soil read back): melon stems on mulch and on farmland, fertileSoilBoost = false (read in SQ-PSF-08)
+@family server/blocks/farming
+@feature crops
 # stone on all four sides of each stem: no fruit can grow, so the stem stays melon_stem and its age is readable
 shell grep -n 'fertileSoilBoost' config/creativedelight-common.toml
 > kill @e[type=alexsmobs:crow]
@@ -79,6 +82,8 @@ reject S5SOIL farmland turned to dirt
 reject (Unknown (item|block|block type|entity)|does not (have|accept)|Incorrect argument for command|Unknown or incomplete command|That position is not loaded|No player was found|no such bot|no such item|Invalid (block state|tag)|\[(zq|s5)\] (error|no player))
 
 ## SQ-RB-21b | Copper Pot, 3 meals' inputs and 1 bowl in slot 5: no bowl lost (pure bowl-food recipe)
+@family server/blocks/food
+@feature remainder_buffer
 # r1103 p2: the probe's last pick (rusticdelight:cooking/fried_chicken) also leaves a glass bottle (cooking oil); with
 # a bowl in slot 5 that pot never started (CopperPotBlockEntity.leftoversFit: bowl and bottle both need slot 7), judged
 # FAIL. This rerun uses kangaroo pasta (tomato sauce leaves a bowl, nothing else), NBT from the p2 potnbt3 line.
@@ -99,6 +104,8 @@ reject \[zcount\] entities .*item:minecraft:bowl
 look over the readings CookTimeTotal is above 0 (the pot runs); slot 5 never holds more bowls than meals still waiting, extra bowls in slot 7; at the end bowls before (1 + 3 recycled) = slot 5 + slot 7 + plated meals
 
 ## SQ-DRK-04 | spout fills a bottle from Kiwi Tea (diagnostic: recipe presence)
+@family server/blocks/food
+@feature creative_delight_drinks
 # r1103 p2: every spout line read "needs -1 mB, gives nothing" (no filling recipe matched) while the drain worked;
 # NCH createBottle makes the filling and emptying pair together. List both recipes and retry the spout.
 > zq recipes kiwi_tea
@@ -111,6 +118,8 @@ expect \[s5\] spout creativeengineering:kiwi_tea 250 mB into minecraft:glass_bot
 look the water spout line is the probe control (vanilla potion fill); if it also reads -1, the probe is wrong, not the pack
 
 ## SQ-PSF-02 | iron hoe (r1103 p2_R2: bot 5 blocks off and its inventory counted; 7 tomatoes for 9 vines in p2, bot 2 blocks away) on the middle bottom vine resets 3 tomato columns, climbing, nothing broken
+@family server/player/farming
+@feature crops
 > kill @e[type=minecraft:item]
 > kill @e[type=alexsmobs:crow]
 > kill @e[type=minecraft:slime]
@@ -157,6 +166,8 @@ reject (Unknown (item|block|block type|entity)|does not (have|accept)|Incorrect 
 look tomatoes 9..18 in total (1 to 2 per vine)
 
 ## SQ-FCB-07c | granite cutting board cuts with a knife (cut half of SQ-FCB-07: the pack has no carrot cutting recipe)
+@family server/player/food
+@feature kitchen
 > setblock {S5H1+404} {S5H2} {S5H3+10} farmersdelight:granite_cutting_board
 > kill @e[type=minecraft:item]
 > pbot spawn s5cc {S5H1+404} {S5H2} {S5H3+14} minecraft:overworld survival
@@ -176,10 +187,13 @@ expect \[zcount\] entities .*item:farmersdelight:salmon_slice x
 look 6 salmon slices and a bone meal (SQ-CDFW-07's yield), board empty afterwards
 
 ## S5RA-PSF-bot | bot for the stem rows (random ticks need a player near)
+@family server/load/pack
 > pbot spawn s5st {S5H1+34} {S5H2} {S5H3+72} minecraft:overworld survival
 reject (Unknown (item|block|block type|entity)|does not (have|accept)|Incorrect argument for command|Unknown or incomplete command|That position is not loaded|No player was found|no such bot|no such item|Invalid (block state|tag)|\[(zq|s5)\] (error|no player))
 
 ## SQ-PSF-08 | read: mulch stem not far ahead of the farmland stem with fertileSoilBoost = false
+@family server/load/farming
+@feature crops
 # one say line per stem and age (labels mulch / farmland): the capture never reuses the other stem's line
 > kill @e[type=alexsmobs:crow]
 > kill @e[type=minecraft:slime]
@@ -243,6 +257,8 @@ reject (Unknown (item|block|block type|entity)|does not (have|accept)|Incorrect 
 look per-minute ages (rows/SQ-PSF-08.log, S5F8 lines; elapsed times in the shell file) and the final pair: mulch not more than 2 stages ahead at randomTickSpeed 3
 
 ## SQ-PSF-08b | (boot 2, fertileSoilBoost true; r1103 p2_R2 farmland fix) fertileSoilBoost = true: the mulch stem races ahead
+@family server/blocks/farming
+@feature crops
 # fresh stems east of the SQ-PSF-08 pair; read every minute for 6 min, verdict on the 4 min and the last reading
 > kill @e[type=alexsmobs:crow]
 > kill @e[type=minecraft:slime]

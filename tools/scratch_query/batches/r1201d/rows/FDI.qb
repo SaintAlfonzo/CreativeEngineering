@@ -4,6 +4,8 @@
 
 @@section 1
 @@title SQ-FDI Food Dictionary and Diet Tracker, 2026-11-10 ([food_dictionary.md](../food_dictionary.md); TODO `food/types-and-tuning #16`)
+@@family server/player/food
+@@feature food_dictionary
 @@date 2026-11-10
 @@jars creativecommon creativedelight
 @@sources feature_writeup/food_dictionary.md
@@ -12,6 +14,7 @@
 @@text
 @@table
 ## SQ-FDI-01 | Carrot Edition loads, no parse error, Food Dictionary item
+@family server/data/food
 @group A
 @commands After the jar is in `mods/`: boot; `grep -n "solcarrot\|Failed to parse" logs/latest.log`; `/give @s solcarrot:food_book`
 @pass mod loads, no parse errors; item named Food Dictionary
@@ -28,6 +31,7 @@ expect \[cdevtest\] verb=item item=solcarrot:food_book class=
 look item name "Food Dictionary" is a lang check (client); here: the item exists and the mod loaded without errors
 
 ## SQ-FDI-02 | which of the 20 foods fdj ate (c4_ar) did not count (carrot=19 applepie=19)
+@family server/blocks/food
 @group A
 @commands Eat 20 different foods, `/attribute @s minecraft:generic.max_health get`
 @pass 20.0 (no Carrot hearts)
@@ -194,6 +198,7 @@ reject \[zp9\] error|\[zc4\] .*error|\[cdevtest\] .*(done=0|error=)
 look per box: the food line carrotHas=true applepieHas=true, the lunchbox line applepieHas=false (Carrot's raw list records the lunchbox, carrotHas=true, hidden by its blacklist: food_dictionary.md P2); carrot and applepie counts +1 per new food; applepieEntries +1 per bite (also the repeated cooked chicken bite)
 
 ## SQ-FDI-05 | lunchbox blacklist in the new world's server configs (static half)
+@family server/load/food
 @group A
 @commands Blacklist is set in `defaultconfigs/` (new worlds) and the three worlds' Apple Pie copies; check `saves/<world>/serverconfig/solcarrot-server.toml` has it too. Put each food kind into a lunchbox; open both books; hover a lunchbox (FDI-08, FDI-10)
 @pass no lunchbox listed in the Food Dictionary; lunchbox still accepts foods; lunchbox tooltip says it does not contribute to food diversity

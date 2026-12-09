@@ -4,6 +4,8 @@
 
 @@section 1
 @@title SQ-ST terrain adaptation switches: skirtBump, terrainAdaptation off, templateTrim off ([structure_tuning.md](../../../../feature_writeup/structure_tuning.md) terrain adaptation tests)
+@@family server/worldgen/structures
+@@feature structure_tuning
 @@date 2026-12-04
 @@reviewed 2026-12-04
 @@jars creativeworldgen

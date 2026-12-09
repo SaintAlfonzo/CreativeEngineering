@@ -3,6 +3,8 @@
 pace 2
 
 ## SQ-RD-26x | jungle half: wild bell peppers and wild coffee in two other jungles
+@family server/worldgen/features
+@feature rustic_delight
 > execute positioned -2500 70 -2500 run locate biome minecraft:jungle
 waitlog The nearest minecraft:jungle 600
 capture JH The nearest minecraft:jungle is at \[(-?\d+), (~|-?\d+), (-?\d+)\]

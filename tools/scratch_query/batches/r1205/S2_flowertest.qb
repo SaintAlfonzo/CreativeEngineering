@@ -3,6 +3,8 @@
 
 @@section 1
 @@title S2 Flower Test world (r1205)
+@@family server/load/pack
+@@feature creative_devtools
 @@date 2026-12-04
 @@jars creativedevtools
 @@reviewed 2026-12-04

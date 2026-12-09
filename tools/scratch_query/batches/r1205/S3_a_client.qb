@@ -4,6 +4,8 @@
 
 @@section 1
 @@title S3a camera bags and growth lines, client (r1205w)
+@@family client/world/gear
+@@feature camera_bags
 @@date 2026-12-04
 @@reviewed 2026-12-04
 @@jars creativeequipment creativedelight creativecommon creativedevtools
@@ -110,6 +112,8 @@ do {"screen": "close"}
 do {"macro": "clean_shot_end"}
 
 ## CQ-CR-01 | WTHIT growth lines on strawberry, salmonberry, mint, blueberry, cranberry and lemon
+@family client/tooltips/farming
+@feature crops
 @group client
 @commands strawberry bushes at age 3 and 6; salmonberry at 2, 3, 4; mint, blueberry, cranberry at 2 and 4; a two-high lemon at 2 and 4 (both halves); random ticks off; a WTHIT shot of each
 @pass CR-61: LOOK strawberry 3 "Growth: 50%", 6 "Mature"; salmonberry 2 "50%", 3 "75% (Harvestable)", 4 "Mature"; mint, blueberry, cranberry and lemon (upper and lower half) a percentage at 2 and "Mature" at 4
@@ -175,6 +179,8 @@ look each shot's WTHIT panel: strawberry_3 "Growth: 50%", strawberry_6 "Mature";
 do {"macro": "clean_shot_end"}
 
 ## CQ-CR-02 | WTHIT growth lines on fruit leaves: natural apple leaves flowering 50%, fruiting Mature, placed none; durian 0 to Mature
+@family client/tooltips/farming
+@feature crops
 @group client
 @commands Fruits Delight apple leaves (`persistent=false`, next to a log) flowering and fruiting, the same flowering with `persistent=true`; durian leaves none, flowers, small, fruits; random ticks off; a WTHIT shot of each
 @pass CR-63: LOOK apple flowering "Growth: 50%", fruiting "Mature", the persistent one no Growth line; durian 0%, 33%, 67%, "Mature"

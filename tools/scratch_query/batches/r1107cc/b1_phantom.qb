@@ -6,6 +6,8 @@
 pace 2
 
 ## SQ-CC-10b | Better Beacons Phantom Bane on the first player skips only that player (SQ-PSU-04 rerun on the Common 18:02 build)
+@family server/player/tech
+@feature creative_engineering
 # spawning on for this row only; hard raises the local-difficulty roll per pass (the row names no difficulty)
 > pbot remove-all
 sleep 2

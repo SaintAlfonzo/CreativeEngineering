@@ -3,11 +3,14 @@
 pace 1
 
 ## P3-SETUP2 | gamerules, forceload (not a row)
+@family server/setup
 > gamerule randomTickSpeed 0
 > forceload add 280 280 380 420
 sleep 2
 
 ## SQ-PS15-02b | SaltItemMeltingEnabled = false: dispenser with salt dust facing ice
+@family server/blocks/gameplay
+@feature melting
 > setblock 340 -61 310 minecraft:ice
 > setblock 340 -60 310 minecraft:dispenser[facing=down]
 > data merge block 340 -60 310 {Items:[{Slot:0b,id:"vintagedelight:salt_dust",Count:4b}]}
@@ -29,6 +32,8 @@ expect \[cdevtest\] verb=state pos=345,-61,310 state="?minecraft:ice
 look switch off: both ices kept, dust dropped as an item (dispenser 3 left, items vintagedelight:salt_dust) or kept in the dispenser (record which)
 
 ## SQ-PS15-03b | SaltLayerVanishChance 0.0: 20 ice under a 1-layer salt layer (L1), beside a Salt Block (L2), beside a 1-layer salt layer (L3)
+@family server/blocks/gameplay
+@feature melting
 pace 0.2
 > fill 298 -61 328 362 -58 340 minecraft:grass_block replace minecraft:water
 > fill 298 -60 328 362 -58 340 minecraft:air

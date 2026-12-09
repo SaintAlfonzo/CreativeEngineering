@@ -5,11 +5,14 @@
 
 @@section 1
 @@title C1 compat fixes, merges, sticks, oxidation, cats, client and server (r1205w)
+@@family client/jei/gameplay
+@@feature fixes_compat
 @@date 2026-12-04
 @@reviewed 2026-12-04
 @@jars creativecommon creativecompat creativeengineering creativedelight creativedevtools
 
 ## CQ-FX-01 | Banner patterns on beds and elytra; armor bar icons and overflow; moss tint
+@family client/input/gameplay
 @group client
 @commands a bed with a Botania and an IE banner pattern and a creeper one; a Customizable Elytra with a Buzzier Bees banner; wear terrasteel armor; wear the full dragon set; moss in the inventory, JEI and in hand; `[moss] biomeTint = false`, F3+T; `tintStrength = 0.5`
 @pass FX-03: the patterns show on the bed, the creeper still right; FX-04: the pattern on the wings; FX-09: colored terrasteel icons; FX-10: a second row above the first, `compact = true` tucks it; FX-44: moss vanilla green in inventory, JEI and hand, tint off -> vanilla everywhere, 0.5 shifts half as far; FX-45: no z-fighting, no missing texture, carpet sides 1 px
@@ -93,9 +96,57 @@ look `edible` READ n is 0 (or only items named edible), `$edible` n above 0; the
 @code development/creativeMagic/src/main
 @jars creativemagic creativecommon creativedevtools
 @from FX-21 FX-22 FX-23
-@draft the Trinket Case id and its screen class are not in a past client READ; a first run reads `cdevtest reg item trinket` and opens it once with screen_info and widgets, then writes click_slot / press steps
+@reviewed 2026-12-08
+# Trinket Case = botania:bauble_box, screen BaubleBoxGui. Menu slots (BaubleBoxContainer, Botania 440.2): 0-23 case,
+# 24-50 main inventory (player slots 9-35), 51-59 hotbar (the open case's own slot is a SlotLocked)
+do {"macro": "clean_shot"}
+> clear @s
+> item replace entity @s hotbar.0 with botania:bauble_box
+> item replace entity @s inventory.0 with minecraft:cobblestone 16
+> item replace entity @s inventory.1 with minecraft:iron_sword
+> item replace entity @s inventory.2 with minecraft:bread 8
+> item replace entity @s inventory.3 with minecraft:shulker_box
+> item replace entity @s inventory.4 with botania:bauble_box
+> item replace entity @s inventory.5 with botania:cloud_pendant
+do {"slot": 0}
+do {"use": "item"}
+do {"wait": 10}
+do {"assert_screen": "BaubleBoxGui"}
+do {"click_slot": 24}
+do {"click_slot": 0}
+do {"click_slot": 25, "shift": true}
+do {"click_slot": 26, "shift": true}
+do {"click_slot": 27, "shift": true}
+do {"click_slot": 28, "shift": true}
+do {"wait": 5}
+do {"slot_item": 0, "expect": "minecraft:cobblestone x16"}
+do {"slot_item": 1, "expect": "minecraft:iron_sword x1"}
+do {"slot_item": 2, "expect": "minecraft:bread x8"}
+do {"slot_item": 3, "expect": "minecraft:shulker_box x1"}
+do {"slot_item": 4, "expect": "botania:bauble_box x1"}
+do {"hover": {"slot": 10}}
+do {"press": "1"}
+do {"hover": "off"}
+do {"wait": 5}
+do {"slot_item": 10, "expect": "empty"}
+do {"slot_item": 51, "expect": "botania:bauble_box x1"}
+do {"widgets": true}
+shot case_filled_quark_buttons
+do {"press": "escape"}
+do {"wait": 5}
+do {"slot": 0}
+do {"use": "item"}
+do {"wait": 10}
+do {"assert_screen": "BaubleBoxGui"}
+do {"slot_item": 0, "expect": "minecraft:cobblestone x16"}
+do {"slot_item": 4, "expect": "botania:bauble_box x1"}
+do {"press": "escape"}
+> clear @s
+do {"macro": "clean_shot_end"}
+look case_filled_quark_buttons: Quark's sort button and search bar beside the case grid (READ widgets lists them); sort, the sort keybind, search dimming, deposit / restock (FX-22), a stack clicked onto the case item in the inventory (FX-21) and the trinket quick-equip with cobblestone refused (FX-23) by hand
 
 ## CQ-FX-04 | Polymorph in the backpack crafting upgrade, IE Engineer's Crafting Table and Pretty Pipes Crafting Terminal
+@family client/world/gameplay
 @group client
 @commands a backpack with a crafting upgrade, a conflicting recipe in its grid; the Polymorph button; close the tab, reopen; two upgrades; the IE Engineer's Crafting Table and a Crafting Terminal on a pipe network the same; normal recipes with a remainder; JEI transfer
 @pass FX-35 to FX-42: the button right of the result, picking the other output changes the result and shift-click crafts it, the button follows the tab, reopen restores the list, each upgrade its own list, no regressions (remainders, vanilla table button, JEI transfer, ghost items and Request button)
@@ -103,9 +154,54 @@ look `edible` READ n is 0 (or only items named edible), `$edible` n above 0; the
 @sources feature_writeup/fixes_compat.md
 @code development/creativeCompat/src/main
 @from FX-35 FX-36 FX-37 FX-38 FX-39 FX-40 FX-42
-@draft the conflicting recipe pair, the Polymorph widget label and the backpack upgrade NBT are not in a past READ; a first run opens each screen once with `widgets` and writes the click steps (the IE table needs no network; the terminal needs a pipe network built with setblock)
+@reviewed 2026-12-08
+# conflicting pair: 7 spruce slabs in the composter shape -> creativedelight:spruce_composter or minecraft:composter
+# (composting.md CM-10, r1208 client_tail.qb CM-10). IE Engineer's Crafting Table menu (IE 9.2.4 CraftingTableMenu):
+# 0 result, 1-9 grid, 10-27 storage, 28-54 main inventory, 55-63 hotbar
+do {"macro": "clean_shot"}
+> forceload add 12096 12384 12111 12399
+> fill 12096 100 12384 12111 100 12399 minecraft:stone
+> fill 12096 101 12384 12111 106 12399 minecraft:air
+> setblock 12100 101 12392 immersiveengineering:craftingtable
+> clear @s
+> item replace entity @s hotbar.0 with minecraft:spruce_slab 7
+> item replace entity @s hotbar.1 with minecraft:oak_planks 2
+do {"look": {"from": "12100.5 101 12390.5", "at": "12100.5 101.5 12392.5"}}
+do {"fly": false}
+do {"wait": 5}
+do {"use": "block"}
+do {"wait": 10}
+do {"screen_info": true}
+do {"click_slot": 55}
+do {"click_slot": 1, "button": 1}
+do {"click_slot": 3, "button": 1}
+do {"click_slot": 4, "button": 1}
+do {"click_slot": 6, "button": 1}
+do {"click_slot": 7, "button": 1}
+do {"click_slot": 8, "button": 1}
+do {"click_slot": 9, "button": 1}
+do {"wait": 10}
+do {"slot_item": 0, "expect": "composter"}
+do {"widgets": true}
+shot ie_table_polymorph
+do {"click_slot": 0, "shift": true}
+do {"wait": 5}
+do {"slot_item": 1, "expect": "empty"}
+do {"click_slot": 56}
+do {"click_slot": 2, "button": 1}
+do {"click_slot": 5, "button": 1}
+do {"wait": 5}
+do {"slot_item": 0, "expect": "minecraft:stick x4"}
+do {"widgets": true}
+shot ie_table_plain_recipe
+do {"press": "escape"}
+> clear @s
+> fill 12096 101 12384 12111 106 12399 minecraft:air
+do {"macro": "clean_shot_end"}
+look ie_table_polymorph: the Polymorph button right of the result with Spruce Composter and Composter (pick the other by hand: the result changes and shift-click crafts it, FX-39); ie_table_plain_recipe: no Polymorph button for an unambiguous recipe (FX-42). The backpack crafting upgrade (FX-35 to FX-38: needs a backpack with the upgrade installed by hand) and the Pretty Pipes Crafting Terminal on a pipe network (FX-40) by hand
 
 ## CQ-FX-05 | Axes, IE recycling, OreExcavation undo, Upgrade Aquatic coral, cosmetic armor
+@family client/world/gameplay
 @group client
 @commands iron axe on an oak log with WTHIT; recycle an iron rod in the arc furnace (JEI); `/undo_excavation` after an excavation; acan coral growth in a warm ocean
 @pass FX-08: fast, WTHIT shows the axe; FX-20: iron, never air; FX-30: blocks come back, drops leave, "Excavation undone"; FX-48: acan fans and coral grow until 6 surround it, prismarine coral in cold ocean, dead / elder grow nothing, the Weathering and Growth tab has a UA row
@@ -132,6 +228,8 @@ do {"macro": "clean_shot_end"}
 look the arc furnace recycling row of the iron rod gives iron (no air / empty output); WTHIT shows an axe as the tool; the undo (FX-30, after a hand excavation) and the coral (FX-48, warm ocean world, server half in its SQ row) by hand
 
 ## CQ-MG-51 | Item merges and swaps in JEI and tooltips: cider, pebble dirt, froststone, salt, cantaloupe, fish and chips, purged items
+@family client/jei/food
+@feature item_merges
 @group client
 @commands tooltips of Vinery cider, apple juice, the three cider items; JEI: the cider fluids, green tea fluid, Pebble / Rocky Dirt, froststone, salt, Evaporator, Salt Layer, hamimelon / cantaloupe, cantaloupe slice uses, fish and chips; purged items (banana, coffee berries, diced potatoes, Caesar salad)
 @pass MG-13: "Hard Cider", tooltip "Apple Wine and Hard Cider"; MG-16 / MG-17: all "Apple Cider" with "Absorption (1:00)", "(1:30)", "Absorption II (0:30)" in blue; MG-20: green tea fluid effect line; MG-14: Pebble Dirt and Rocky Dirt recipes as listed, one Rocky Dirt; MG-21: froststone 10 from 2 packed ice + 2 stone, no "Permafrost"; MG-29 / MG-30 / MG-38: one salt item, one Salt Block, no Salt Bucket, 9 dust <-> block, Evaporator page and rows as listed; MG-39 / MG-43: Cantaloupe set, no Hamimelon Slice or second popsicle, slice accepted by all its uses; MG-48: one Fish and Chips, `/give` Cod 'n' Chips turns into it, eating returns a bowl; SWP-02: purged items hidden
@@ -165,24 +263,181 @@ do {"slot_item": 36}
 look the search READ lines: hamimelon finds only the Cantaloupe set (no Hamimelon Slice), one salt item and one Salt Block, one Rocky Dirt; cider tooltips per MG-13, -16, -17 (READ lines); the given Cod 'n' Chips reads as Fish and Chips in slot 36; fluid tooltips (MG-16, -20) and the purged items (SWP-02) by hand
 
 ## SQ-MG-65 | Banana peel, wild cantaloupes, swap rewrite on rejoin and the command switch (server half)
+@family server/blocks/food
+@feature item_merges
 @group A
 @commands a bot eats a Neapolitan banana; `/place feature creativedelight:wild/mini_cantaloupe`; a bot with a purged item logs out, `onPlayerDataLoad=false`, rejoins twice; `onCommand=false`, `/ccswap items`
 @pass MG-03: a banana peel in the inventory; MG-44: both on sand, red sand or terracotta, stem named Cantaloupe Stem (WTHIT: client); SWP-06: rewritten once (`onceWhenUpdated`), the second rejoin logs nothing; SWP-08: refused with the config key named
 @sources feature_writeup/item_merges.md
 @code development/creativeCommon/src/main development/creativeDelight/src/main
 @from MG-03 MG-44 SWP-06 SWP-08
-@draft bot rejoin (`pbot remove` + `pbot spawn` with the same name keeps its data?) and the swap config section path are not in a past reply; a first run checks `pbot` data persistence and the `[swaps]` keys in creativecommon-common.toml
+@reviewed 2026-12-08
+# swap toggles: config/creativecommon-swaps.toml [swappers] (SwapConfig.java); SWP-06 / SWP-08 steps from
+# r1201d/rows/GLD.qb SQ-SWP-06 / -08 (passed r1103): a bot removed and spawned again under the same name keeps its data
+pace 0.5
+> gamerule doMobSpawning false
+> forceload add 12064 12448 12079 12463
+sleep 2
+> fill 12064 -61 12448 12079 -61 12463 minecraft:stone
+> fill 12064 -60 12448 12079 -55 12463 minecraft:air
+# MG-03: a Neapolitan banana eaten leaves a peel
+> pbot spawn mg65 12066.5 -60 12450.5 minecraft:overworld survival
+sleep 3
+> clear mg65
+> pbot pickup mg65 off
+> pbot hunger mg65 10 0
+> pbot inv mg65 set 0 neapolitan:banana 1
+> pbot inv mg65 select 0
+> pbot eat mg65 main
+waitlog verb=pbot\.useitem bot=mg65 end=(finish|released) 30
+> pbot inv mg65 get
+expect verb=pbot\.inv bot=mg65 slot=\d+ item=\S*banana_peel
+# MG-44: both wild patches on sand / red sand / terracotta
+> fill 12068 -61 12456 12078 -61 12462 minecraft:sand
+> fill 12068 -61 12449 12078 -61 12454 minecraft:red_sand
+> place feature creativedelight:wild/mini_cantaloupe 12073 -60 12459
+> place feature creativedelight:wild/hamimelon 12073 -60 12451
+sleep 2
+> cdevtest count 12066 -60 12448 12079 -56 12463 delightful:cantaloupe
+> cdevtest count 12066 -60 12448 12079 -56 12463 fruitsdelight:hamimelon
+expect verb=count block=delightful:cantaloupe n=[1-9]\d* on=minecraft:sand
+expect verb=count block=fruitsdelight:hamimelon n=[1-9]\d* on=minecraft:red_sand
+# SWP-06: onPlayerDataLoad off -> a stamped player keeps the old stack; on -> rewritten once
+edit python3 "$INST/tools/scratch_query/qrun.py" toml config/creativecommon-swaps.toml swappers onPlayerDataLoad false
+restart
+> forceload add 12064 12448 12079 12463
+sleep 3
+> pbot spawn mg65 12066.5 -60 12450.5 minecraft:overworld survival
+sleep 3
+> item replace entity mg65 enderchest.0 with alexsmobs:banana 4
+> data get entity mg65 EnderItems
+expect has the following entity data: .*"alexsmobs:banana"
+> pbot remove mg65
+sleep 3
+> pbot spawn mg65 12066.5 -60 12450.5 minecraft:overworld survival
+sleep 3
+> data get entity mg65 EnderItems
+> pbot remove mg65
+sleep 3
+edit python3 "$INST/tools/scratch_query/qrun.py" toml config/creativecommon-swaps.toml swappers onPlayerDataLoad true
+restart
+> forceload add 12064 12448 12079 12463
+sleep 3
+> pbot spawn mg65 12066.5 -60 12450.5 minecraft:overworld survival
+sleep 3
+> data get entity mg65 EnderItems
+expect \[swaps\] player login: 1 merged stack\(s\) rewritten
+expect has the following entity data: .*"neapolitan:banana"
+> pbot remove mg65
+sleep 3
+> pbot spawn mg65 12066.5 -60 12450.5 minecraft:overworld survival
+sleep 3
+count \[swaps\] player login: == 1
+# SWP-08: onCommand off -> /ccswap items refused, the chest keeps its old stack
+> setblock 12070 -60 12452 minecraft:chest
+> data merge block 12070 -60 12452 {Items:[{Slot:0b,id:"alexsmobs:banana",Count:2b}]}
+shell python3 "$INST/tools/scratch_query/qrun.py" toml config/creativecommon-swaps.toml swappers onCommand false
+waitlog \[creativecommon\] creativecommon-swaps\.toml reloaded 40
+> ccswap items
+sleep 2
+> data get block 12070 -60 12452 Items
+expect onCommand
+expect 12070, -60, 12452 has the following block data: .*alexsmobs:banana
+shell python3 "$INST/tools/scratch_query/qrun.py" toml config/creativecommon-swaps.toml swappers onCommand true
+waitlog \[creativecommon\] creativecommon-swaps\.toml reloaded 40
+> pbot remove mg65
+> fill 12064 -61 12448 12079 -55 12463 minecraft:air
+look MG-03: the peel id in the pbot.inv line (any `banana_peel`); MG-44: the count lines' `on=` list only sand / red sand; SWP-06: the first join with the toggle off left alexsmobs:banana in EnderItems with no rewrite line; the WTHIT stem name (MG-44, Cantaloupe Stem) is client-side, by hand
+reject ^(?!.*create:milling/compat/)(Unknown (item|block|block type|entity)|Incorrect argument for command|Unknown or incomplete command|No player was found|no such bot)
 
 ## SQ-TSK-41 | Treated sticks: place on three axes, cross, break, waterlog; containers open; tomato vine on a stick
+@family server/blocks/farming
+@feature treated_sticks
 @group A
 @commands fake-player places treated sticks on a floor, wall and ceiling; uses a placed stick's side with another; breaks; places one in water; uses a chest, crafting table and lever with a stick; tomato vine on farmland used with a stick, bone meal with two sticks above
 @pass TSK-01: vertical and both horizontals, crossing sticks added per axis, one stick per axis when broken, waterlogged in water; TSK-02: the chest opens, the lever toggles, no stick placed; TSK-03: the vine shows a stick and keeps its age, climbs at most three high, a ripe upper vine gives tomatoes and resets, breaking an upper vine leaves the stick
 @sources feature_writeup/treated_sticks.md
 @code development/creativeCommon/src/main development/creativeDelight/src/main
 @from TSK-01 TSK-02 TSK-03
-@draft the treated stick block id and its axis properties are not in the 2026-10 registry dump; a first run reads `cdevtest reg block treated_stick` and the state after one `cdevtest use`, then writes the axis checks
+@reviewed 2026-12-08
+# block creativedelight:treated_stick[axis_x,axis_y,axis_z,waterlogged] (TreatedStickBlock.java), placed by
+# immersiveengineering:stick_treated; vines creativedelight:treated_stick_tomatoes; age 1 vines (a max-age FD vine does
+# not random tick, r1201d TSK.qb SQ-TSK-02)
+pace 0.3
+> gamerule randomTickSpeed 0
+> gamerule doMobSpawning false
+> time set noon
+> forceload add 12096 12448 12111 12463
+sleep 2
+> fill 12096 -61 12448 12111 -61 12463 minecraft:stone
+> fill 12096 -60 12448 12111 -54 12463 minecraft:air
+# TSK-01 floor, wall (two axes), ceiling
+> cdevtest use 12098 -61 12450 held=immersiveengineering:stick_treated face=up
+> setblock 12102 -60 12450 minecraft:stone
+> cdevtest use 12102 -60 12450 held=immersiveengineering:stick_treated face=east
+> cdevtest use 12102 -60 12450 held=immersiveengineering:stick_treated face=north
+> setblock 12106 -57 12450 minecraft:stone
+> cdevtest use 12106 -57 12450 held=immersiveengineering:stick_treated face=down
+> cdevtest state 12098 -60 12450
+> cdevtest state 12103 -60 12450
+> cdevtest state 12102 -60 12449
+> cdevtest state 12106 -58 12450
+expect verb=state pos=12098,-60,12450 state="creativedelight:treated_stick\[axis_x=false,axis_y=true,axis_z=false,waterlogged=false\]"
+expect verb=state pos=12103,-60,12450 state="creativedelight:treated_stick\[axis_x=true,axis_y=false,axis_z=false,waterlogged=false\]"
+expect verb=state pos=12102,-60,12449 state="creativedelight:treated_stick\[axis_x=false,axis_y=false,axis_z=true,waterlogged=false\]"
+expect verb=state pos=12106,-58,12450 state="creativedelight:treated_stick\[axis_x=false,axis_y=true,axis_z=false,waterlogged=false\]"
+# crossing sticks on the floor stick, then break: one stick per axis
+> cdevtest use 12098 -60 12450 held=immersiveengineering:stick_treated face=north
+> cdevtest use 12098 -60 12450 held=immersiveengineering:stick_treated face=east
+> cdevtest state 12098 -60 12450
+expect verb=state pos=12098,-60,12450 state="creativedelight:treated_stick\[axis_x=true,axis_y=true,axis_z=true,waterlogged=false\]"
+> cdevtest break 12098 -60 12450
+expect verb=break drops=immersiveengineering:stick_treated:3\b
+# in water: waterlogged
+> setblock 12108 -60 12452 minecraft:water
+> cdevtest use 12108 -61 12452 held=immersiveengineering:stick_treated face=up
+> cdevtest state 12108 -60 12452
+expect verb=state pos=12108,-60,12452 state="creativedelight:treated_stick\[axis_x=false,axis_y=true,axis_z=false,waterlogged=true\]"
+# TSK-02: chest, crafting table and lever take the click, no stick placed
+> setblock 12098 -60 12454 minecraft:chest
+> setblock 12100 -60 12454 minecraft:crafting_table
+> setblock 12102 -60 12454 minecraft:lever[face=floor,facing=north,powered=false]
+> cdevtest use 12098 -60 12454 held=immersiveengineering:stick_treated face=up
+> cdevtest use 12100 -60 12454 held=immersiveengineering:stick_treated face=up
+> cdevtest use 12102 -60 12454 held=immersiveengineering:stick_treated face=up
+> cdevtest count 12097 -60 12453 12103 -58 12455 creativedelight:treated_stick
+expect verb=count block=creativedelight:treated_stick n=0\b
+expect verb=use main=immersiveengineering:stick_treated\*1 off=empty state="minecraft:lever\[face=floor,facing=north,powered=true\]"
+# TSK-03: a young vine takes a stick and keeps its age; two sticks above, it climbs; ripe upper pick; break leaves the stick
+> setblock 12098 -61 12458 minecraft:farmland[moisture=7]
+> setblock 12097 -61 12458 minecraft:water
+> setblock 12098 -60 12458 farmersdelight:tomatoes[age=1]
+> cdevtest use 12098 -60 12458 held=immersiveengineering:stick_treated face=north
+> cdevtest state 12098 -60 12458
+expect verb=state pos=12098,-60,12458 state="creativedelight:treated_stick_tomatoes\[(?=.*age=1\b)
+> setblock 12098 -59 12458 creativedelight:treated_stick
+> setblock 12098 -58 12458 creativedelight:treated_stick
+> setblock 12098 -57 12458 creativedelight:treated_stick
+> cdevtest randomtick 12098 -60 12458 12098 -56 12458 300
+expect verb=randomtick .*changed=[1-9]
+> cdevtest count 12098 -60 12458 12098 -55 12458 creativedelight:treated_stick_tomatoes
+expect verb=count block=creativedelight:treated_stick_tomatoes n=3\b
+> setblock 12098 -58 12458 creativedelight:treated_stick_tomatoes[age=3]
+> cdevtest use 12098 -58 12458 face=north stand=12098,-60,12456
+> cdevtest state 12098 -58 12458
+expect verb=state pos=12098,-58,12458 state="creativedelight:treated_stick_tomatoes\[(?=.*age=0\b)
+> cdevtest items 12098 -58 12458 4
+expect verb=items items=\S*farmersdelight:tomato:
+> cdevtest break 12098 -58 12458
+expect verb=break who=fake broken=true before="creativedelight:treated_stick_tomatoes\[\S* after="creativedelight:treated_stick\[
+> gamerule randomTickSpeed 3
+> fill 12096 -61 12448 12111 -54 12463 minecraft:air
+look TSK-01 pick-block (a Treated Stick in the hand) is client-side, by hand; the randomtick count reads 3 vines at most (the 4th block a plain stick); the break drops in the last break line are FD's vine loot
+reject (\[cdevtest\] .*(done=0|error=)|Unknown (item|block|block type|entity)|Incorrect argument for command|Unknown or incomplete command|That position is not loaded|No player was found)
 
 ## CQ-RP-01 | Recipe progression: vanadium hidden, dead coiling removal, IE sawmill recycling
+@family client/world/tech
+@feature recipe_progression
 @group client
 @commands JEI search `vanadium`; `/give` a Vintage Improvements vanadium ingot; JEI vanadium and shadow steel coiling; JEI IE sawmill with oak slabs
 @pass RP-02: nothing in JEI, red "REMOVED ITEM" tooltip; RP-04: no coiling recipes for vanadium or shadow steel; RP-06: note the sawmill output for oak slabs (expect 2 sticks + sawdust; stairs 3, doors 4)
@@ -199,6 +454,8 @@ do {"screen": "close"}
 look no vanadium in JEI and the REMOVED ITEM line; oak_slab_uses: page to the IE sawmill row and note its output (2 sticks + sawdust expected); coiling (RP-04) by hand on the Vintage coiling category
 
 ## CQ-OXD-05 | Oxidation in JEI, look-at line, quad cache memory
+@family client/jei/tech
+@feature creative_oxidation
 @group client
 @commands JEI Waxing and Scraping, Lightning Conversion, Soap Washing; Oxidized Copper tab; WTHIT on each copper casing stage and a waxed one; 5 minutes over a 32 x 32 casing and tank build with F3 memory
 @pass OXD-14: staged rows, 7 variants per block, plain items in place, variants in Oxidized Copper; OXD-16: "Oxidation: Exposed", Weathered, Oxidized, Waxed, Waxed Exposed, a plain casing no line; OXD-09: heap settles
@@ -214,6 +471,8 @@ do {"jei_search": "exposed copper casing"}
 look staged rows on the Waxing and Scraping, Lightning and Soap pages (copper_casing_uses); the variant ids from the jei_search first= list, then WTHIT per stage by hand (place each id); OXD-09 memory over 5 minutes is an owner look (F3) or a perf bench
 
 ## CQ-CIC-01 | Cozy cats: Ancient Cod info page and search, no Gender line, no DI message, Carry Cats
+@family client/jei/mobs
+@feature cozy_cats
 @group client
 @commands JEI on Raw Ancient Cod; `/give` Ancient Cod; JEI search "ancient"; Training String stats and Cat Collar tooltip; empty-hand click a tamed Cozy cat and a tamed wolf; pick up a Cozy cat with Carry Cats
 @pass CIC-19: an info page with taming and sources; CIC-28: Ancient Cod turns into Cod, nothing in JEI for "ancient" cod; CIC-26: no Gender line; CIC-10 / CIC-30: the cat sits or stands, no Domestication Innovation "following / wandering / staying" message, the wolf cycles DI modes; CIC-12: the cat rides the shoulder with its texture, the same cat after
@@ -221,18 +480,120 @@ look staged rows on the Waxing and Scraping, Lightning and Soap pages (copper_ca
 @sources feature_writeup/cozy_cats.md
 @code development/creativeCompat/src/main
 @from CIC-10 CIC-12 CIC-19 CIC-26 CIC-28 CIC-30
-@draft the Cozy cat entity id, the ancient cod ids and the DI chat message are not in a past reply; a first run reads `cdevtest reg entity cat` and `cdevtest reg item ancient`, summons a tamed cat (`{Owner:...}` from `cdevtest player`), then writes jei_search, tooltip_text and `do {"use": "entity"}` steps
+@reviewed 2026-12-08
+# ids: cozys-improved-cats:ancient_cod (merged into minecraft:cod, data/creativedelight/swaps/merges_cozys_improved_cats.json),
+# cozys-improved-cats:cat_collar, entity cozys-improved-cats:improved_cat. The capture driver has no entity right-click
+# step, so the cat and wolf clicks (CIC-10 / -30) and Carry Cats (CIC-12) stay by hand
+do {"wait": "jei"}
+do {"jei_search": "ancient cod", "expect": "n 0"}
+do {"jei_search": "ancient salmon", "expect": "n 0"}
+do {"jei_search": ""}
+do {"tooltip_text": "cozys-improved-cats:cat_collar", "reject": "Gender"}
+do {"tooltip_text": "cozys-improved-cats:training_string", "reject": "Gender"}
+do {"macro": "clean_shot"}
+> forceload add 12128 12384 12143 12399
+> fill 12128 100 12384 12143 100 12399 minecraft:stone
+> fill 12128 101 12384 12143 106 12399 minecraft:air
+> clear @s
+> give @s cozys-improved-cats:ancient_cod 3
+do {"wait": 20}
+do {"slot_item": 0}
+> setblock 12132 101 12392 minecraft:chest{Items:[{Slot:0b,id:"cozys-improved-cats:ancient_cod",Count:5b}]}
+do {"look": {"from": "12132.5 101 12390.5", "at": "12132.5 101.5 12392.5"}}
+do {"use": "block"}
+do {"wait": 10}
+do {"slot_item": 0, "expect": "minecraft:cod x5"}
+do {"press": "escape"}
+> summon cozys-improved-cats:improved_cat 12136.5 101 12392.5 {PersistenceRequired:1b,NoAI:1b}
+do {"look": {"from": "12136.5 102.6 12389.5", "at": "12136.5 101.3 12392.5"}}
+do {"wait": 20}
+shot cozy_cat_wthit
+> kill @e[type=cozys-improved-cats:improved_cat,x=12128,y=95,z=12384,dx=16,dy=16,dz=16]
+> clear @s
+> fill 12128 101 12384 12143 106 12399 minecraft:air
+do {"macro": "clean_shot_end"}
+look CIC-28: the chest's ancient cod reads as Cod (slot_item expect) and the given stack's slot_item 0 line (cod, or ancient cod until a merge trigger runs: note which); no ancient fish in JEI; CIC-26: no Gender line in the collar and string READ lines (the stats chat needs the string used on a cat, by hand). CIC-19 (info page on Raw Ancient Cod) is moot since the merge (cozy_cats.md 10.6). CIC-10 / -30 (empty-hand click on a tamed cat and a wolf, no DI message) and CIC-12 (Carry Cats) by hand
 
 ## SQ-CIC-41 | Cozy cats in the world: village cats, old tamed cat, texture kept, End cat and endermen (server half)
+@family server/end/worldgen
+@feature cozy_cats
 @group B
 @commands a village in group B: `cdevtest entities` for cats; a vanilla tamed cat summoned with a More Mob Variants texture before conversion; an End cat following a bot near an enderman
 @pass CIC-02: every village cat is a Cozy cat; CIC-03 / CIC-04: a tamed vanilla cat keeps owner, name, collar color, variant, texture and sitting; CIC-22: the enderman stays calm
 @sources feature_writeup/cozy_cats.md
 @code development/creativeCompat/src/main
 @from CIC-02 CIC-03 CIC-04 CIC-22
-@draft conversion happens on load or spawn (cozy_cats.md); the trigger and the entity ids are not in a past reply: a first run summons `minecraft:cat` with NBT and reads `cdevtest entities ... nbt` after a chunk reload, then writes the checks
+@reviewed 2026-12-08
+@target minecraft:village_plains structure
+# Cozy's entity cozys-improved-cats:improved_cat replaces vanilla cats when a player starts tracking them (cozy_cats.md
+# section 3). The tamed cat is summoned in a forceloaded area no player sees (read 1), then a bot walks in (read 2)
+pace 0.5
+> gamerule doDaylightCycle false
+> time set noon
+> weather clear 1000000
+# CIC-02: cats the village spawner makes near a bot are Cozy cats
+> forceload add {TX-48} {TZ-48} {TX+47} {TZ+47}
+sleep 5
+> pbot spawn cic41v {TX}.5 200 {TZ}.5 minecraft:overworld creative
+sleep 3
+> spreadplayers {TX} {TZ} 0 1 false cic41v
+sleep 3
+> cdevtest tickwarp 6000
+waitlog verb=tickwarp end=done 600
+> cdevtest entities {TX} 80 {TZ} 64 type=cozys-improved-cats:improved_cat
+> execute positioned {TX} 80 {TZ} unless entity @e[type=minecraft:cat,distance=..64] run say CIC41 NO_VANILLA_CAT
+expect \] CIC41 NO_VANILLA_CAT\s*$
+> pbot remove cic41v
+# CIC-03 / CIC-04: a tamed vanilla cat (owner, name, collar, variant, sitting) before and after conversion
+> forceload add 12128 12448 12143 12463
+sleep 3
+> fill 12128 149 12448 12143 149 12463 minecraft:stone
+> fill 12128 150 12448 12143 154 12463 minecraft:air
+> pbot spawn cic41o 12000.5 200 12000.5 minecraft:overworld creative
+sleep 3
+> data get entity cic41o UUID
+capture OW cic41o has the following entity data: \[I; (-?\d+), (-?\d+), (-?\d+), (-?\d+)\]
+> summon minecraft:cat 12136.5 150 12456.5 {Owner:[I;{OW1},{OW2},{OW3},{OW4}],CustomName:'"Cic41 Tom"',CollarColor:14b,variant:"minecraft:calico",Sitting:1b,PersistenceRequired:1b,Tags:["cic41c"]}
+sleep 2
+> cdevtest entities 12136 150 12456 4 nbt
+> tp cic41o 12134.5 150 12452.5
+sleep 5
+> cdevtest entities 12136 150 12456 4 nbt
+expect verb=entities type=cozys-improved-cats:improved_cat .*Cic41 Tom
+expect verb=entities type=cozys-improved-cats:improved_cat .*CollarColor:14b
+expect verb=entities type=cozys-improved-cats:improved_cat .*Sitting:1b
+expect verb=entities type=cozys-improved-cats:improved_cat .*Owner:\[I;-?\d+,-?\d+,-?\d+,-?\d+\]
+> pbot remove cic41o
+> kill @e[tag=cic41c]
+# CIC-22: an End cat follows a bot that looks at an enderman: the enderman stays calm
+> execute in minecraft:the_end run forceload add 400 400 415 415
+sleep 3
+> execute in minecraft:the_end run fill 400 99 400 415 99 415 minecraft:end_stone
+> execute in minecraft:the_end run fill 400 100 400 415 104 415 minecraft:air
+> pbot spawn cic41e 402.5 100 408.5 minecraft:the_end survival
+sleep 3
+> pbot vulnerable cic41e on
+> data get entity cic41e UUID
+capture OE cic41e has the following entity data: \[I; (-?\d+), (-?\d+), (-?\d+), (-?\d+)\]
+> execute in minecraft:the_end run summon minecraft:cat 403.5 100 410.5 {Owner:[I;{OE1},{OE2},{OE3},{OE4}],PersistenceRequired:1b,Tags:["cic41e"]}
+> execute in minecraft:the_end run summon minecraft:enderman 410.5 100 408.5 {PersistenceRequired:1b,Tags:["cic41m"]}
+sleep 3
+> pbot lookat cic41e 410.5 102.6 408.5
+sleep 6
+> pbot lookat cic41e 410.5 102.6 408.5
+sleep 6
+> execute in minecraft:the_end run cdevtest entities 406 100 408 10 nbt
+> execute in minecraft:the_end run cdevtest player cic41e
+> pbot remove cic41e
+> execute in minecraft:the_end run kill @e[tag=cic41e]
+> execute in minecraft:the_end run kill @e[tag=cic41m]
+> execute in minecraft:the_end run forceload remove 400 400 415 415
+look CIC-02: the improved_cat entities line near the village (n 1 or more after 6000 warped ticks; 0 means the spawner made none: note, not a fail) and no vanilla cat; CIC-03 / -04: the first nbt read (vanilla or already converted) against the second (Cozy): the same variant and any More Mob Variants texture key; CIC-22: the cat in the End reads as Cozy with its End origin in its NBT, the enderman's NBT has no AngryAt and cic41e's health stays 20 (an End cat from natural spawn is the real case: if the summoned cat has no End origin, mark CIC-22 by hand)
+reject (\[cdevtest\] .*(done=0|error=)|Unknown (item|block|block type|entity)|Incorrect argument for command|Unknown or incomplete command|That position is not loaded|No player was found|no such bot)
 
 ## SQ-LT-41 | Loot catalog remove: bread never in village chests after /reload
+@family server/load/loot
+@feature loot
 @group A
 @commands set `"remove": true` on `minecraft:bread` in the server's loot_config.json, `/reload`, roll a plains house chest 20 times, then put it back
 @pass LT-07: the log reports the rules and tables after reload; no bread in 20 rolls, chests not emptier (empty rolls about as before)
@@ -252,6 +613,8 @@ sleep 10
 look the second lootroll items line has no minecraft:bread and its empty count is close to the first's; the reload's catalog log line (rules and tables) in latest.log; if the server folder holds the catalog elsewhere (inside a jar) the shell edit fails: then a first run finds the path with `find . -name loot_config.json`
 
 ## SQ-FP-41 | Death Knell messages on a dedicated server (server half of FP-01)
+@family server/player/pack
+@feature feature_porting
 @group A
 @commands a vulnerable bot killed by a zombie and by a fall a few times
 @pass FP-01: the death messages are Death Knell's flavor texts ("was bonked by", "fell victim to gravity" and the like), no raw `message.deathknell.*` key in latest.log; the client half (a real client sees no raw keys) by hand

@@ -3,6 +3,8 @@
 pace 1
 
 ## SQ-SLK-01b | cow at 18 blocks: reaches the salt and licks it (lick interval 200, stage chance 1.0 in this boot)
+@family server/entities/food
+@feature salt
 > forceload add 21690 3994 21750 4006
 sleep 3
 > kill @e[type=!player,x=21690,y=-62,z=3994,dx=60,dy=8,dz=12]

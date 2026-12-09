@@ -4,6 +4,8 @@
 
 @@section 1
 @@title CQ-JC JEI coverage by hand: cycling pages, grouped tabs (tipped arrows, potion buckets, cans), page switches, fluid scale (r1205 row writer C2)
+@@family client/jei/interface
+@@feature jei_coverage
 @@date 2026-12-04
 @@jars creativecompat creativedelight creativebrewing creativedevtools
 @@sources feature_writeup/jei_coverage.md

@@ -4,6 +4,8 @@
 
 @@section 1
 @@title SQ-AR repeated blueprint inputs, 2026-11-16 ([plan_small_fixes_1116.md](../plan_small_fixes_1116.md) P1; [archery.md](../archery.md) AR-19; TODO `tooling/conventions #7`)
+@@family server/data/gear
+@@feature archery
 @@date 2026-11-16
 @@jars creativecommon creativeequipment creativeengineering
 @@sources feature_writeup/archery.md development/creativeCommon/src/main/resources/kubejs_startup/creativecommon/func/neoCraftHelper.js

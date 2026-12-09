@@ -4,6 +4,8 @@
 
 @@section 1
 @@title S4 food, skewers, campfire, lunchbox, cats (r1205)
+@@family server/player/food
+@@feature barbeques_delight
 @@date 2026-12-04
 @@reviewed 2026-12-04
 @@jars creativedelight creativecompat creativedevtools
@@ -11,6 +13,7 @@
 @@prep toml loadingprotection-common.toml '"Loading Protection Configuration"' protectionDuration 1
 
 ## SQ-ABD-06 | Perch and Pike Slices give 0.35 xp each in a furnace; the smoker read for comparison
+@feature abnormals_delight
 @group A
 @commands 20 Perch Slices and 20 Pike Slices smelted in two furnaces, 20 Perch Slices in a smoker; each block broken (its stored recipe xp pops as orbs)
 @pass each furnace breaks with 20 cooked slices and `xp=7` (20 x 0.35); the smoker's xp is read for the LOOK
@@ -222,6 +225,8 @@ reject name=bq11 effects=.*minecraft:strength:0:(1[0-9]|[0-9])\d\d\b
 reject (\[cdevtest\] .*(done=0|error=)|Unknown (item|block|block type|entity)|Incorrect argument for command|Unknown or incomplete command|That position is not loaded)
 
 ## SQ-FP-01 | Campfire comfort: Comfort near a lit campfire, gone after leaving; none by an unlit one; Regeneration when useComfort is off
+@family server/blocks/pack
+@feature feature_porting
 @group A
 @commands bots 2 blocks from a lit and an unlit campfire; the first walks 15 blocks off; then `[campfire] useComfort = false` and a third bot by the lit fire
 @pass Comfort on the bot by the lit campfire within 3 s, gone 8 s after it moved away; none on the unlit one; Regeneration (no Comfort) with useComfort false
@@ -269,6 +274,8 @@ shell python3 "$INST/tools/scratch_query/qrun.py" toml config/creativedelight-co
 reject (\[cdevtest\] .*(done=0|error=)|Unknown (item|block|block type|entity)|Incorrect argument for command|Unknown or incomplete command|That position is not loaded)
 
 ## SQ-LB-03 | A Netherite Lunchbox floats on lava; an Iron Lunchbox burns
+@family server/entities/gear
+@feature lunchboxes
 @group A
 @commands both lunchboxes dropped onto a lava pool, read 10 s later
 @pass the Netherite Lunchbox item still exists (above the lava), the Iron one is gone
@@ -296,6 +303,8 @@ look the item line's y is at or above the lava surface (-61 + 8/9), not sunk
 reject (\[cdevtest\] .*(done=0|error=)|Unknown (item|block|block type|entity)|Incorrect argument for command|Unknown or incomplete command|That position is not loaded)
 
 ## SQ-CIC-01 | Cozy cats: a pack raw fish is cat food; Cat Bed and Food Bowl drop themselves to the right tool
+@family server/player/mobs
+@feature cozy_cats
 @group A
 @commands the first id of `creativedelight:food_type/raw/fish` fed 12 times to a wild Cozy cat; Cat Bed broken with an axe, Cat Food Bowl with a pickaxe; tags of both
 @pass the fish is in `cozys-improved-cats:cat_food`; the cat gets an owner; each block drops itself; both carry a BlockRunner surface tag

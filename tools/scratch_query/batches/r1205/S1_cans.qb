@@ -3,6 +3,8 @@
 
 @@section 1
 @@title S1 cans and the canned golem (r1205)
+@@family server/player/food
+@@feature cans
 @@date 2026-12-04
 @@reviewed 2026-12-04
 @@jars creativedelight creativedevtools
@@ -123,6 +125,7 @@ expect has the following entity data: 13b$
 reject (\[cdevtest\] .*(done=0|error=)|Unknown or incomplete command|Incorrect argument for command|No entity was found)
 
 ## SQ-CN-11 | Canned golem: a golem saved with the old `Color` NBT keeps its colour across a restart
+@family server/jarsets/food
 @group A
 @commands summon a golem with `Color:4b` (yellow, as the pre-repack mixin saved it), `save-all`, `restart`, read `Color`
 @pass CN-08: `Color` reads 4b after the restart and the golem is still there

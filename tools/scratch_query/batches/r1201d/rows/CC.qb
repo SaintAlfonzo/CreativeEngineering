@@ -4,6 +4,8 @@
 
 @@section 1
 @@title SQ-CC Creative Common 1.1.0 full check: the 2026-11-07 18:02 build and every Common feature since the split, 2026-11-07 ([creative_split.md](../creative_split.md) 7.19, [creative_engineering.md](../creative_engineering.md) 7.1 and 7.2, [loading_tips.md](../loading_tips.md), [effects.md](../effects.md))
+@@family server/load/tech
+@@feature creative_engineering creative_split effects loading_tips
 @@date 2026-11-07
 @@jars creativecommon creativeengineering
 @@sources feature_writeup/creative_split.md feature_writeup/creative_engineering.md feature_writeup/loading_tips.md feature_writeup/effects.md
@@ -24,6 +26,7 @@
 @@text
 @@table
 ## SQ-CC-01
+@family server/load/food
 @group build check (no boot)
 @commands `unzip -l development/creativeCommon/build/libs/creativecommon-1.1.0.jar \| grep -E "DrinkFluidEffects\|FluidTagInputMixin\|SequencedAssemblyRecipeMixin\|CreateTeaPipeIconMixin\|FruitsDelightEffectFuncMixin\|resourcepacks/creative_tips\|data/create/tags"`; `unzip -p <jar> creativecommon.mixins.json \| grep -c Mixin`; `unzip -p <jar> META-INF/mods.toml \| grep -E "modId\|version="`
 @pass the first command prints nothing; every mixin named in the json has a class in the jar; `mods.toml` lists no `create`, `immersiveengineering`, `fruitsdelight` dependency and does list `immersive_portals` and `heartstone` (optional, `ordering="NONE"`: the Heartstone-before-IP order is set in `CommonMixinPlugin`)
@@ -47,6 +50,7 @@ shell grep -n "creativecommon: .* files loaded" logs/kubejs/startup.log | head -
 shell grep -qE "creativecommon: .* files loaded" logs/kubejs/startup.log
 shell test "$(grep -c "ERROR" logs/kubejs/startup.log)" = 0 && echo "0 startup errors"
 ## SQ-CC-03
+@family server/worldgen/features
 @group B (Common + Compat + Calendar only, fresh folder, empty `kubejs/`)
 @commands `@modset cpp_chain compat` (Common + Compat + Calendar + Serene Seasons, config empty, probe-only kubejs); boot, `/reload`, stop
 @pass boots and stops clean with Create, IE, Fruits Delight, Immersive Portals, Heartstone all absent; no class error, no script error under `logs/kubejs/`; the config is written
@@ -62,6 +66,7 @@ shell test -s config/creativecommon-common.toml && echo "config written"
 shell test "$(cat logs/kubejs/*.log | grep -c "ERROR")" = 0 && echo "no script error"
 look the ls count above is 0 (Create, IE, Fruits Delight, Immersive Portals, Heartstone absent); the stop after the row ends clean (no exception in the log tail)
 ## SQ-CC-04
+@family server/worldgen/features
 @group B (same folder, config just generated)
 @commands `grep -nE "^\s*(overrides\|removed\|gravityLimitDimensions\|enabled\|disabled) =" config/creativecommon-common.toml`; `grep -n -A3 "mod_names\|\[effects\]" config/creativecommon-common.toml \| cut -c1-100`
 @pass `[mod_names] overrides = []`; `[effects] removed = []`; `[advancements] enabled = true`; `[creative_menu] disabled = false`; `[perf] gravityLimitDimensions = true`; no per-mod name lines left
@@ -94,6 +99,7 @@ expect verb=player name=cc05 effects=\S*minecraft:speed:0:
 reject verb=player name=cc05 effects=\S*alexsmobs:fear
 reject (Unknown or incomplete command|Incorrect argument for command|No player was found|\[cdevtest\] .*done=0|verb=pbot\.\S+ .*error=)
 ## SQ-CC-06
+@family server/data/food
 @group A (full pack)
 @commands copy `tools/scratch_query/cc_dict_probe.js` to `srv/kubejs/server_scripts/zz_cc_dict_probe.js` before the boot; `kjsexpect \[ccdict\] done`; `/zq itemtag creativecommon:bark`, `creativecommon:metal_dusts`; `shell grep "\[ccdict\]" logs/kubejs/server.log`
 @pass `any_bark` = `#creativecommon:bark`, `t_metal_dusts` = `#creativecommon:metal_dusts`; the Create Framed and SecurityCraft keys print their ids when those mods are installed and a skip value (not an exception) when not; mirror glass tags print `#creativecompat:mirror_glass` and `..._panes`
@@ -113,6 +119,7 @@ expect verb=tag kind=item tag=creativecommon:metal_dusts n=[1-9]
 reject \[cdevtest\] .*done=0
 look the Create Framed and SecurityCraft key lines print ids (mods installed) or a skip value, never an exception
 ## SQ-CC-07
+@family server/data/food
 @group A (full pack)
 @commands `/zq itemtag create:scrap_wood_small` (and `scrap_copper_blocks`); `grep -iE "scrap_(wood\|copper)" logs/latest.log logs/kubejs/server.log \| grep -iE "error\|missing"`
 @pass with Create Recycling installed the tags still hold their entries from the pack's own scripts; no error naming a `create:scrap_*` tag (reruns SQ-CPP-05 with the full pack)
@@ -126,6 +133,7 @@ shell grep -iE "scrap_(wood|copper)" logs/latest.log logs/kubejs/server.log | gr
 shell test "$(grep -iE "scrap_(wood|copper)" logs/latest.log logs/kubejs/server.log | grep -ciE "error|missing")" = 0
 reject \[cdevtest\] .*done=0
 ## SQ-CC-08
+@family server/load/worldgen
 @group A (full pack)
 @commands Immersive Portals: `grep -E "ChunkMapMixin\|Heartstone\|serene" logs/latest.log \| head`; create a world, `/execute in minecraft:the_nether run tp <bot> 0 100 0`, back; the Heartstone client ordering is CQ-CC-01
 @pass no crash; no `Mixin apply failed`; Serene Seasons and Immersive Portals coexist (old SQ-SPFX-01 on this build)
@@ -150,6 +158,7 @@ expect verb=player name=cc08 dim=minecraft:overworld
 reject (?i)Exception.*(immersive_portals|qouteall|sereneseasons)
 reject (Unknown or incomplete command|Incorrect argument for command|No player was found|\[cdevtest\] .*done=0|verb=pbot\.\S+ .*error=)
 ## SQ-CC-09
+@family server/worldgen/features
 @group B (world saved on the 2026-11-06 builds, as SQ-CIF-02)
 @commands before the swap: a chest holding a `creativecommon:long_reach` potion; after: `/zsa potionat <chest>` (`cc_seqasm_probe.js`); `/ccswap items` rewrites item merges only, so the NBT keeps the old string by design (`PotionByNameRemapMixin` maps it on every read)
 @pass the stack reads `creativebrewing:long_reach` with Better Beacons Long Reach; no exception
@@ -169,6 +178,7 @@ reject (?i)\[zsa\].*error
 reject (?i)exception.*potion
 > setblock 2400 -59 2412 minecraft:air
 ## SQ-CC-10
+@family server/entities/mobs
 @group A (full pack)
 @commands Four MCA villagers (NoAI): `/effect give` Magic Resistance to two, Poison II to one pair and Wither II to the other; compare the health lost with and without after 160 ticks
 @pass poison and wither ticks shortened under Magic Resistance, damage reduced (old SQ-EFX-02/-03)
@@ -232,6 +242,7 @@ reject (Unknown or incomplete command|Incorrect argument for command|No player w
 @superseded covered by SQ-TSY-01 (trade sync to a joined client)
 
 ## SQ-CC-13
+@family server/load/food
 @group A (full pack)
 @commands `/jfr`-less: start a JFR recording with `jcmd <pid> JFR.start settings=profile`, play 60 s, `JFR.dump`; `jfr summary <file> \| grep -E "creativecommon\|Ce[A-Z]"`
 @pass Common's server tick, dimension tick, chunk wait and KubeJS handler events appear in the dump; none without a recording
@@ -246,6 +257,7 @@ shell pid=$(for p in $(pgrep -x java); do [ "$(readlink /proc/$p/cwd)" = "$PWD" 
 shell jfr summary cc13.jfr | grep -qE "creativecommon|Ce[A-Z]" && echo "Common events in the recording"
 look the summary names Common's server tick, dimension tick, chunk wait and KubeJS handler events
 ## SQ-CC-14
+@family server/entities/food
 @group A (full pack, pack config)
 @commands `grep -n -A6 "wandering_trader\|creative_menu\|advancements" config/creativecommon-common.toml`; `/advancement grant @p only minecraft:story/root`; `/summon minecraft:wandering_trader`; `/data get entity @e[type=wandering_trader,limit=1] Offers.Recipes`
 @pass pack values still apply (advancements off: grant finds no advancement; trader offers count matches config) (old SQ-CMV-04 on the pack config)
@@ -278,6 +290,7 @@ shell grep -iE "gravity" logs/latest.log | head -5 | cut -c1-200; true
 shell grep -A6 "^\[perf\]" config/creativecommon-common.toml | grep -qE "^\s*gravityLimitDimensions = true" && echo "gravityLimitDimensions on"
 look no mixin error naming gravity; the per-entity Create Gravity logic on overworld entities is judged by SQ-CGE-08 (the End only; overworld vanilla)
 ## SQ-CC-16
+@family server/load/mobs
 @group A (full pack)
 @commands `grep -E "Done \(" logs/latest.log` (WorldEdit state table skipped); `/tp <bot> 50000 100 50000` and time to arrive, `grep -c "Preparing spawn\|Generating" logs/latest.log` before and after; shoot a Nock Enough Arrows whistle arrow
 @pass start time as the last run (no multi-second WorldEdit stall); no forced chunk generation from the Quark teleport; no lag from the whistle search

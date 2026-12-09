@@ -4,6 +4,8 @@
 pace 1
 
 ## SQ-MELT-P1b-glacier | perf: 64 x 64 x 16 packed ice box (ice, snow layer on top), randomTickSpeed 3, 10 min
+@family server/blocks/gameplay
+@feature melting
 > gamerule randomTickSpeed 3
 > forceload add 2288 1984 2367 2079
 sleep 5
@@ -22,6 +24,8 @@ waitlog \[zq\] count minecraft:water: \d+ 60
 look Overworld mean tick time per sample (forge tps), against the control row; water count (Serene Seasons open-air melt expected, as P1)
 
 ## SQ-MELT-P1b-control | perf: the same box as stone, 10 min
+@family server/blocks/gameplay
+@feature melting
 > fill 2300 -61 2000 2363 -54 2063 minecraft:stone
 > fill 2300 -53 2000 2363 -46 2063 minecraft:stone
 sleep 60
@@ -32,6 +36,8 @@ end
 look Overworld mean tick time against the glacier row (difference under 0.5 ms); JFR: Melting share and no ConfigValue frames under Melting.onRandomTick
 
 ## SQ-MELT-P1b-cfg | [melting] enabled false in the srv toml mid-run stops fire melt (reload refresh); true again melts
+@family server/blocks/gameplay
+@feature melting
 > forceload add 2448 2096 2495 2143
 sleep 3
 > pbot spawn m5c 2470 -60 2100 minecraft:overworld survival

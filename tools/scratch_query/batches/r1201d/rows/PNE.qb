@@ -4,6 +4,8 @@
 
 @@section 1
 @@title CQ-PNE Nether Distant Horizons, season color answers, log filter, 2026-11-07 ([perf.md](../perf.md) section 19; Compat + Calendar built, not installed)
+@@family client/load/pack
+@@feature perf
 @@date 2026-11-07
 @@jars creativecommon creativeworldgen
 @@sources feature_writeup/perf.md

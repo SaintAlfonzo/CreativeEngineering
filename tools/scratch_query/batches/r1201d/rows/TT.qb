@@ -4,6 +4,8 @@
 
 @@section 1
 @@title CQ-TT American spelling in own lang text, 2026-11-17 ([tooltips.md](../tooltips.md); [plan_rules_fixes.md](../plan_rules_fixes.md) section 15b, TODO `conventions #32`)
+@@family client/tooltips/interface
+@@feature tooltips
 @@date 2026-11-17
 @@reviewed 2026-11-17
 @@jars creativelabels creativedelight creativecompat
@@ -40,6 +42,8 @@ shell unzip -p mods/creativecompat-*.jar assets/creativecompat/lang/en_us.json |
 
 @@section 2
 @@title CQ-TT Palette test item switch, 2026-11-17 ([tooltips.md](../tooltips.md) TT-45; [plan_rules_fixes.md](../plan_rules_fixes.md) section 9, V-45, TODO `conventions #20`)
+@@family client/tooltips/interface
+@@feature tooltips
 @@date 2026-11-17
 @@reviewed 2026-11-17
 @@jars creativecommon
@@ -76,6 +80,8 @@ kjsreject \[NCH\.cfg\] no creativecommon:TOOLTIPS
 
 @@section 3
 @@title CQ-TT One mod name line per item tooltip, 2026-11-29 ([tooltips.md](../tooltips.md) 3; TODO `tooltips #21`)
+@@family client/tooltips/interface
+@@feature tooltips
 @@date 2026-11-29
 @@reviewed 2026-11-29
 @@jars creativecompat

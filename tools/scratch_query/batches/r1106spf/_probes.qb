@@ -3,12 +3,16 @@
 pace 1
 
 ## SQ-SPF-01@S@ | Common: NCH recipes, andesite alloy, copper ingot tag
+@family server/blocks/food
+@feature creative_split
 > zq recipes creativecommon:
 > zq makes create:andesite_alloy
 > zq itemtag forge:ingots/copper
 look per-jar namespaces present; andesite alloy recipes same as base
 
 ## SQ-SPF-04@S@ | Common: potions registered, brewing ingredients
+@family server/blocks/food
+@feature creative_split
 > zq potion creativecommon:long_reach
 > zq potion creativecommon:phantom_bane
 > zq potion creativecommon:magic_resistance
@@ -17,6 +21,8 @@ look per-jar namespaces present; andesite alloy recipes same as base
 look every creativecommon: potion registered (new jars); brewing lines as base
 
 ## SQ-SPF-61@S@ | Engineering items: recipes making each item family
+@family server/blocks/food
+@feature creative_split
 > zq makes component_copper
 > zq makes component_netherite
 > zq makes coil_electrum
@@ -29,6 +35,8 @@ look every creativecommon: potion registered (new jars); brewing lines as base
 look every family has recipes, counts as base
 
 ## SQ-SPF-80@S@ | Delight: cooking and cutting counts, five dishes
+@family server/blocks/food
+@feature creative_split
 > zq bytype farmersdelight:cooking
 > zq bytype farmersdelight:cutting
 > zq food veggiesdelight:cauliflower_soup
@@ -39,6 +47,8 @@ look every family has recipes, counts as base
 look counts and food values identical to base
 
 ## SQ-SPF-82@S@ | Delight moved in: torch and seeds recipes, millable seeds tag
+@family server/blocks/farming
+@feature creative_split
 > zq recipes torch_crafting_animal_fat
 > zq recipes seeds_bone_meal
 > zq itemtag creativeengineering:millable_seeds
@@ -46,16 +56,22 @@ look counts and food values identical to base
 look present under creativedelight: on the new jars; tags same as base
 
 ## SQ-SPF-90@S@ | Brewing: Vinery fermentation count
+@family server/blocks/farming
+@feature creative_split
 > zq bytype vinery:wine_fermentation
 > zq bytype vinery:apple_fermenting
 look count identical to base
 
 ## SQ-SPF-91@S@ | Brewing: Brewin' fermenting count
+@family server/blocks/food
+@feature creative_split
 > zq bytype brewinandchewin:fermenting
 > zq bytype brewinandchewin:keg_pouring
 look count identical to base
 
 ## SQ-SPF-62@S@ | Engineering: IE recipe count
+@family server/blocks/food
+@feature creative_split
 > zq bytype immersiveengineering:sawmill
 > zq bytype immersiveengineering:crusher
 > zq bytype immersiveengineering:metal_press
@@ -63,6 +79,8 @@ look count identical to base
 look counts identical to base
 
 ## SQ-SPF-41@S@ | Magic: experience fluid tag and bridge line
+@family server/load/pack
+@feature creative_split
 shell grep -iE "FluidBridge|liquid ?xp|liquid experience" logs/latest.log | head -5
 > forge tags minecraft:fluid get forge:experience
 look new jars: bridge line logged by creativemagic, one fluid in the tag

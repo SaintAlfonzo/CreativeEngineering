@@ -6,6 +6,8 @@
 pace 1
 
 ## SQ-PWG-21 | rerun at Z 2200 (no P11A forceload there): H9: 40-block loop across chunks 62 to 65; unload the resistor's chunk; reload it
+@family server/blocks/tech
+@feature power_grid
 # r1114: SQ-PWG-P11A forceloads 990 990 1060 1090, which kept chunk 65 loaded; the rerun (pwgr1r.qb) moves the loop to Z 2200
 > forceload add 1000 2200 1050 2205
 sleep 4
@@ -39,6 +41,8 @@ look first and last read within 1 %; record chunk 63 blockTicking
 
 # from r1113/pwg2a.qb
 ## SQ-PWG-23 | P2 item ids exist
+@family server/blocks/tech
+@feature power_grid
 > zpwg ns powergrid all
 waitlog \[zpwg\] done 30
 expect \[zpwg\] ns powergrid item: .*powergrid:copper_cord
@@ -51,6 +55,8 @@ shell echo "recipe errors naming powergrid: $(grep -iE 'Error parsing recipe|Par
 # from r1113/pwg3.qb
 
 ## SQ-PWG-54 | rerun at X 1340 (pwgr1: p6 entityLine getUUID not found, fixed): rerun at X 1300 (pwg12 built it at X 1100): PWG-23 solar panel at noon, 4-panel series multiblock at 30 ohm, biome overrides (fix B10), night, solar panel bearing (lastException, contraptions all after assemble and 100 ticks later)
+@family server/blocks/tech
+@feature power_grid
 > forceload add 1330 1490 1365 1525
 sleep 4
 > time set 6000
@@ -141,6 +147,8 @@ look panel A noon terminals about 18 to 21 V across 7 ohm (pwg10 60 W), sky 15; 
 # r1114 phase 5: the P9c chain again, moved to X +200 (1335 to 1400, Z 1855 to 1915): pwgr1 had no SQ-PWG-76 (the plan
 # dropped it as a boot row), so the chain source board at 1140 -60 1858 was never built and -78 to -82 cascaded.
 ## SQ-PWG-76 | chain rerun at X +200: setup again (passed in pwg17): P9c forceload, zpwg9c check, chain source board for SQ-PWG-78 to -82
+@family server/jarsets/tech
+@feature power_grid
 > forceload add 1335 1855 1400 1915
 sleep 8
 > zpwg9c check
@@ -171,10 +179,14 @@ reject ^(?!.*RuntimeDistCleaner).*(Exception|/ERROR\]).*(powergrid|patryk)
 look the "recipes P9d (absent)" label is P9c's, all three =true since -16; shell: no mixin error line
 
 ## SQ-PWG-SETUP15 | chain rerun at X +200: P9c area (forceloaded in SQ-PWG-76): clear its generated animals (not a row)
+@family server/jarsets/tech
+@feature power_grid
 > kill @e[type=!minecraft:player,x=1335,y=-64,z=1855,dx=65,dy=40,dz=60]
 sleep 2
 
 ## SQ-PWG-78 | chain rerun at X +200: survival chain 1 (passed in pwg16 and pwg17; run again: the chain below takes its schematic): deployer copies the held design onto a blank on a depot
+@family server/jarsets/tech
+@feature power_grid
 > zpwg9c depot 1342 -60 1866 create:empty_schematic 1
 waitlog \[zpwg9c\] done 20
 > zpwg9c deployer 1342 -58 1866 none
@@ -195,6 +207,8 @@ reject \[zpwg\w*\] (error|unknown subcommand)
 reject ^(?!.*RuntimeDistCleaner).*(Exception|/ERROR\]).*(powergrid|patryk)
 
 ## SQ-PWG-79 | chain rerun at X +200: again (passed in pwg17; makes the unetched circuit SQ-PWG-80 etches): survival chain 2, unetched circuit sequenced assembly (deployers with the IE copper plate, press; RecipeApplierMixin keeps the design)
+@family server/jarsets/tech
+@feature power_grid
 > zpwg9c line 1342 -60 1874 unetched
 waitlog \[zpwg9c\] done 20
 sleep 1
@@ -232,6 +246,8 @@ reject ^(?!.*RuntimeDistCleaner).*(Exception|/ERROR\]).*(powergrid|patryk)
 look loop 1 progress about 0.5; stuck at one step: the deployer at that step kept its stack (show); a different item on the end depot: a pack recipe clash on create:dough (record)
 
 ## SQ-PWG-80 | chain rerun at X +200: rerun 2: survival chain 3, acid by mixing (redstone and blaze powder in before the water) and etching in a heated basin
+@family server/jarsets/tech
+@feature power_grid
 > zpwg9c basin 1342 -60 1890
 waitlog \[zpwg9c\] done 20
 > zpwg9c put 1342 -60 1890 minecraft:redstone 1
@@ -267,6 +283,8 @@ reject ^(?!.*RuntimeDistCleaner).*(Exception|/ERROR\]).*(powergrid|patryk)
 look pack clash: creativedelight water_salt (heated, 1000 mB water -> 2 salt, fluid only) took the water in r1114 when the water went in first; salt dust in the basin again: record; speeds of mixer (1142 -58), cog (1143 -58) and motor (1143 -57): all non-zero means the cog route works; mixer 0 with the cog turning: record (Create, not Power Grid); no acid with the mixer running: another mixing recipe took the inputs (record the output); incomplete circuit without Schematic: BasinRecipeMixin
 
 ## SQ-PWG-81 | chain rerun at X +200: rerun: survival chain 4, the arm (driven by a cogwheel east of it, motor on the cog) inserts parts into the incomplete circuit on a depot (ArmInteractionPointMixin)
+@family server/jarsets/tech
+@feature power_grid
 > zpwg9c depot 1346 -60 1898
 waitlog \[zpwg9c\] done 20
 > zpwg9c take 1346 -60 1890 1346 -60 1898
@@ -303,6 +321,8 @@ reject ^(?!.*RuntimeDistCleaner).*(Exception|/ERROR\]).*(powergrid|patryk)
 look still incomplete: the Assembly inserted=k/3 and missing= of the last depot show; cog and arm speeds (the last two shows); the arm holds nothing at the end
 
 ## SQ-PWG-82 | chain rerun at X +200: rerun 2: arm on a belt: B25 (a depot output first, then the belt), the ArmBlockEntityMixin lock, parts given only after the circuit is locked; the circuit finishes on the belt
+@family server/jarsets/tech
+@feature power_grid
 > zpwg9c line 1342 -60 1906 plain
 waitlog \[zpwg9c\] done 20
 sleep 1

@@ -1,5 +1,7 @@
 pace 1
 ## DBG-4 | thrown fork at squid: hit or miss, with a pig as control from the same spot
+@family server/player/mobs
+@feature hearth_and_harvest
 > forceload add 6400 6100
 > pbot spawn bot1 6400 -60 6100 minecraft:overworld survival
 > clear bot1

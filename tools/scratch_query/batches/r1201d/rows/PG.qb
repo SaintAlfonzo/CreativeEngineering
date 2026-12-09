@@ -4,6 +4,8 @@
 
 @@section 1
 @@title SQ-PG Portal Gun fixes and dyeing, 2026-11-07 ([plan_portal_gun.md](../plan_portal_gun.md), TODO `gameplay/tnt-and-portal #13..#16`)
+@@family server/blocks/gameplay
+@@feature immersive_portals
 @@date 2026-11-07
 @@jars creativecompat creativedelight powergrid tempad
 @@sources feature_writeup/old_plans_need_execute/plan_portal_gun.md
@@ -52,6 +54,7 @@ reject \[c3\] error
 look no ExitLift class/mixin in the jar or log; the flag values are portalgun's own (no recompute by colour/geometry); old-save half needs a fixture world (none kept)
 
 ## SQ-PG-01b | after a restart the saved gun portals keep their flag
+@family server/jarsets/gameplay
 @group A
 @commands a bot shoots a wall pair, then moves the second portal to the floor; `/zc3 portals` before and after a server restart. The client half (walking through, `Adjusting Client Player Position` lines) is a hand check
 @pass no gun portal is left after the restart (they dissolve on the logout); the returning owner fires a fresh pair with the same `adjustPositionAfterTeleport` values as before
@@ -113,6 +116,7 @@ reject \[c3\] error
 @superseded hand check in feature_writeup/testing/user_checks.md
 
 ## SQ-PG-02 | Portal Gun dye recipe: columns, mixing, kept NBT, no output for the bad grids
+@family server/player/gameplay
 @group A
 @commands #16 recipe: give `qa` a gun and dyes; craft in a crafting table (or `/ztp`-style grid fill) with: blue dye left of the gun; red dye right; lime dye under it; red and yellow both left; on a gun with a custom blue colour, white dye left; a gun renamed and damaged by `/data`; two guns + a dye; gun + dye + stick; gun alone
 @pass `CustomPortalColors.blue` set; `.orange` set; both set; the average (orange-ish), not either dye; a mix with the old color, not pure white; name and other NBT kept; no output for the last three

@@ -3,6 +3,8 @@
 # capture world (void, platforms near y 100). Rows take their own area: x 3000 + 64 n, z 3000.
 @@section 1
 @@title CQ-AL / CQ-VB Brewin' and Vinery ports, client checks, 2026-12-04 ([alcohol.md](../../../../feature_writeup/alcohol.md) 7, 8, 10, 11, 12)
+@@family client/tooltips/food
+@@feature alcohol
 @@date 2026-12-04
 @@reviewed 2026-12-04
 @@jars creativebrewing creativedelight creativecompat creativedevtools
@@ -49,6 +51,7 @@ do {"tooltip_text": "minecraft:stone", "reject": "Placeable on a coaster"}
 look AL-51: Heating Cask READ lines carry the keg source line plus the stove and steam lines; Ice Crate the keg source line. AL-50: the keg-with-beer Tipsy / Intoxication durations equal the beer tankard's. AL-88: the Aegis Wine lines run its own effect, then Intoxication, then Nausea. AL-52 expects Vinery wine NOT placeable since alcohol.md 12 (AL-93); the older AL-52 text says a Vinery wine is placeable: AL-93 wins
 
 ## CQ-AL-02 | keg GUI, recipe book, JEI Fermenting and Cheese pages: slot icon, no missing texture, fluid tank effects
+@family client/jei/food
 @group client
 @commands place an empty keg and a keg with 1000 mB beer; open the empty keg (shot), its recipe book (shot); open the beer keg, hover the tank; JEI recipes of beer and of the flaxen cheese wheel (shots)
 @pass AL-78: the empty keg's container slot shows the gray tankard outline. AL-55: no black and purple in the keg GUI, its recipe book or the JEI pages. AL-38: the Fermenting page shows ferment and pour; a Cheese aging page exists. AL-50 (GUI half): the tank tooltip of the beer keg lists the same effect lines as the beer item. AL-49: the beer page's result tank tooltip has Tipsy and Intoxication with the beer tankard's durations; the cheese page none. AL-43 (look half): the recipe book ghost shows the water gauge and the Normal bar
@@ -94,6 +97,7 @@ look AL-43: recipe book shot shows the keg recipes; AL-50: the tank tooltip (hov
 do {"macro": "clean_shot_end"}
 
 ## CQ-AL-03 | keg: pour beer into tankards in the GUI; a broken keg keeps its tank and places back with it
+@family client/screens/food
 @group client
 @commands keg with 1000 mB beer: 4 tankards into the container slot (click_slot), read the output slot and the tank; keg with 500 mB beer broken by `/cdevtest break ... keep`, the dropped item picked up, its tooltip read, placed back, tank read
 @pass AL-02: output slot `brewinandchewin:beer x4`, the tank empty (`/cdevtest tank` amount 0 or no fluid). AL-13: the dropped keg item carries `FluidTank` 500 mB beer (data get), its tooltip lists the beer's Tipsy line; placed again, `/cdevtest tank` shows 500 mB beer
@@ -139,6 +143,7 @@ look AL-02: shot keg_poured shows 4 beers in the output and an empty gauge
 do {"macro": "clean_shot_end"}
 
 ## CQ-AL-04 | keg JEI [+]: fill one set, shift-fill, empty first, error messages
+@family client/jei/food
 @group client
 @commands empty keg at Normal temperature; wheat, wheat seeds, brown mushrooms and water buckets in the inventory; open the keg, JEI beer recipe, click [+] (READ widgets first: the button's label), read the keg's slots and tank; shift-click [+]; beer keg + milk recipe with and without tankards; a keg between lava (hot) for the wrong-temperature message; no containers; a full inventory
 @pass AL-67: one click puts one set into the grid, the tank holds exactly one recipe's water, the empty buckets are back in the inventory. AL-68: shift fills as many sets as items and fluid allow, the tank a whole multiple. AL-44: the [+] moves items into the four slots, the fluid slot does not block it. AL-69: with beer in the tank and tankards in the inventory, a milk recipe's [+] pours the beer into tankards first, then fills milk; with no tankards the button reads "Can't Empty Keg" and nothing moves. AL-70: wrong temperature "Incorrect Temperature"; no fluid containers: the fluid slot red; a full inventory: "inventory full"
@@ -356,6 +361,7 @@ look AL-95: the wine stands on the coaster (flat item) before the click; the cle
 do {"macro": "clean_shot_end"}
 
 ## CQ-VB-42 | Vinery banner recipe in JEI; grapevine stem and lattice WTHIT lines
+@family client/jei/food
 @group client
 @commands `/cdevtest rdetail vinery_standard`; JEI recipes of the Vinery banner (shot); grapevine stems on grass: red age 0 with leaves pending, red age 2, white age 4, an empty lattice (WTHIT shots)
 @pass VB-64: the recipe is a banner over a nether star ringed by the seven wines (the rdetail line lists the nether star among the ingredients); JEI shows it. VB-65: WTHIT "Grapevine leaves still to grow" on the fresh stem, "Growing: <grape>" plus a growth line on the age 2 stem, "Ripe: ready to pick" at age 4, "Nothing planted" on the empty lattice

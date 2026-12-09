@@ -9,6 +9,8 @@
 pace 2
 
 ## SQ-VTD4-05o | old world: Vintage -03, Vinery -06, Brewin' -04 load top-level; blocks placed
+@family server/jarsets/food
+@feature vintage_delight
 bootexpect Done \(
 shell grep -oE "member [a-z_]+ is loaded from [^ ,]+" logs/latest.log | sort -u; ls mods | grep -i backported
 > execute unless entity @e[type=minecraft:marker,tag=s1home] run summon minecraft:marker ~ ~ ~ {Tags:["s1home"]}

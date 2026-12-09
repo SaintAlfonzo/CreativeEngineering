@@ -3,6 +3,8 @@
 
 @@section 1
 @@title S1 server halves of interface tests (r1205)
+@@family server/load/interface
+@@feature jei_world_tabs
 @@date 2026-12-04
 @@reviewed 2026-12-04
 @@jars creativedevtools creativecompat creativecommon
@@ -34,6 +36,7 @@ look JW-08: the printed cut iron scrape pairs: no axe pair turns weathered cut i
 reject (\[cdevtest\] .*(done=0|error=)|Unknown or incomplete command|Incorrect argument for command)
 
 ## SQ-TO-01 | Toast filter: a dedicated server loads no ToastFilterMixin
+@feature toasts
 @group A
 @commands boot; read the boot log
 @pass TO-07 server half: `Done (`; no line names `ToastFilterMixin` (a client-only mixin in creativecompat.mixins.json)
@@ -48,6 +51,7 @@ bootreject ToastFilterMixin
 expect \] S1TO TO07$
 
 ## SQ-CL-01 | Changelog: a dedicated server boots with Creative Common and loads no changelog client class
+@feature changelog
 @group A
 @commands boot; read the boot log and `config/creativecommon-common.toml`
 @pass CL-11: `Done (`; no `invalid dist` or class-load error naming `creativecommon.changelog`; the `[changelog]` section is in the common toml

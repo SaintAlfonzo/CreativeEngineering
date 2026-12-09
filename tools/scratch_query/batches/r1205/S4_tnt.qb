@@ -4,6 +4,8 @@
 
 @@section 1
 @@title S4 TNT shrapnel burst and config (r1205)
+@@family server/player/gameplay
+@@feature tnt_shrapnel
 @@date 2026-12-04
 @@reviewed 2026-12-04
 @@jars creativecompat creativedevtools
@@ -38,6 +40,7 @@ look the shrapnel entity lines spread around a full circle; every piece within 1
 reject (\[cdevtest\] .*(done=0|error=)|Unknown (item|block|block type|entity)|Incorrect argument for command|Unknown or incomplete command|That position is not loaded)
 
 ## SQ-TN-14 | Config: count 64, maxDistance 30, item flint gives a denser, longer flint burst; enabled false gives none
+@family server/entities/gameplay
 @group A
 @commands `[shrapnel] count = 64`, `maxDistance = 30`, `item = "minecraft:flint"`, `/cdevreload compat`, a primed TNT; then `enabled = false`, reload, another; all set back
 @pass first burst: 64 pieces, some farther than 13 blocks, the item in their NBT is flint; second: no pieces

@@ -4,6 +4,8 @@
 
 @@section 1
 @@title Monkey merge, 2026-10-30 ([item_merges.md](../item_merges.md) 2.1, TODO `merges/mobs #1`)
+@@family server/worldgen/features
+@@feature item_merges
 @@date 2026-10-30
 @@jars creativecommon creativedelight
 @@sources feature_writeup/item_merges.md
@@ -14,6 +16,7 @@
 @@text
 @@table
 ## SQ-MG-17 | monkey merge mixins
+@family server/load/food
 @group server
 @commands Boot; grep latest.log for `GorillaForageBananaMixin`, `SugarGliderForageBananaMixin`, `Mixin apply`, `[creativedelight]`
 @pass No mixin apply error; the alexsmobs compartment is on
@@ -130,6 +133,7 @@ look 120 tamed gliders before the warp and most still there after (checked); at 
 sleep 3
 
 ## SQ-MG-20
+@family server/data/food
 @group A (the JEI search is an owner look)
 @commands Server half: `/cdevtest tagsof neapolitan:chimpanzee_spawn_egg` and `..._head` (a removed item has no item tags), `/cdevtest item neapolitan:chimpanzee_banner_pattern` (still registered). Client half: JEI, search chimpanzee
 @pass spawn egg and head have no item tags (on the removed list, `removed_items.js`), the banner pattern exists; JEI shows the banner pattern only (client look)

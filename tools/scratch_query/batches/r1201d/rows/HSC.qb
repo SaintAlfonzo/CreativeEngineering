@@ -4,6 +4,8 @@
 
 @@section 1
 @@title SQ-HSC crow and salt lick answers, 2026-11-07 ([plan_hearth_crow_salt.md](../plan_hearth_crow_salt.md) section 10, HNH-87 to HNH-91; queued only, nothing built)
+@@family server/worldgen/biomes
+@@feature salt
 @@date 2026-11-07
 @@jars creativedelight
 @@sources feature_writeup/old_plans_need_execute/plan_hearth_crow_salt.md

@@ -4,6 +4,8 @@
 
 @@section 1
 @@title S1 shields (r1205)
+@@family server/player/gear
+@@feature shields
 @@date 2026-12-04
 @@reviewed 2026-12-04
 @@jars creativeequipment creativecommon creativedevtools
@@ -142,6 +144,7 @@ sleep 20
 reject (\[cdevtest\] .*(done=0|error=)|Unknown or incomplete command|Incorrect argument for command)
 
 ## SQ-SH-03 | Shields: tier repair in an anvil
+@family server/data/gear
 @group A
 @commands `/sa anvil` with a damaged diamond shield + diamond, a damaged dragon shield + dragon scale, and a damaged diamond shield + iron ingot
 @pass SH-22: the first two give a repaired shield of the same tier, the third gives nothing
@@ -232,6 +235,7 @@ shell cp s1_sh30.bak config/creativecommon-common.toml && rm -f s1_sh30.bak
 reject (\[cdevtest\] .*(done=0|error=)|Unknown or incomplete command|Incorrect argument for command)
 
 ## SQ-SH-05 | Shields: echo, felsic and dragon shield assemblies keep the name and enchantments
+@family server/blocks/gear
 @group A
 @commands `/zsa` on the echo, felsic and dragon shield sequenced assemblies (an Unbreaking III input named "Probe Gear")
 @pass SH-27: each `[zsa] result` line reads `enchantments=true name=true`; the banner half (expected lost, F5) needs a bannered input the probe does not build: LOOK note

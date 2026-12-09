@@ -1,11 +1,14 @@
 @@section 1
 @@title bundle A1 (run batch, not queue rows): BBQ.qb BBQ2.qb BBQF.qb CEN.qb CMP.qb CUP.qb FF.qb GLD.qb LBS.qb LGM.qb PS15B.qb RB.qb RE.qb RFX.qb ROLL.qb TP.qb
+@@family server/data/food
+@@feature creative_compat
 @@date 2026-11-21
 @@phase server
 @@text Run-only copy of plan rows that share one group A boot (qbundle.py); the queue rows stay in rows/*.qb.
 @@table
 
 ## SQ-BBQ-03 | Barbeque's item and block tags
+@feature barbeques_delight
 @group A
 @commands `/dumptags` item and block: `barbequesdelight:raw_skewers`, `grilled_skewers`; block `creativecommon:campfire/rain_douses`, `blockrunner:surface/metal`, `blockrunner:surface/wood`, `minecraft:mineable/pickaxe`, `mineable/axe`; `creativedelight:food_type/handheld`, `/meal`, `/hazard`
 @pass 18 raw (10 Barbeque's Delight + 8 pack raws) + 10 grilled skewers; rain_douses holds `minecraft:campfire` and `barbequesdelight:grill`; metal holds the grill, wood the basin and tray; mineable as upstream; the 10 cooked skewers, wrap and sandwich in handheld, bibimbap in no food type (dropped, plan_wood_bucket_batch_1121.md R18), burnt skewer in hazard; raw skewers in no food type; `BlockRunner tier overlaps` 0
@@ -43,6 +46,7 @@ look the 10 grilled skewers in handheld; the grill / basin / tray mineable tags 
 reject \[cdevtest\] verb=\S+ .*error=
 
 ## SQ-ROLL-12 | golden roll slice only from cutting; no gild / enchant recipe; no roll can
+@feature roll_delight
 @group A
 @commands Recipe dump filtered on `golden_roll_slice` and on `canned_` + `roll_delight:`
 @pass slice only as a cutting result; no gild or enchant recipe; no roll can (ROLL-26, -27)
@@ -62,6 +66,8 @@ look golden_roll_slice made only by creativedelight:farmersdelightcutting/golden
 reject \[cdevtest\] verb=\S+ .*error=
 
 ## SQ-CDM2-03 | Globular Rice and Bowl of Paella: Nourishment and Comfort 4:00
+@family server/player/food
+@feature creative_delight
 @group A
 @commands Eat Globular Rice and Bowl of Paella; grep log
 @pass Globular Rice Nourishment 4:00, Bowl of Paella Comfort 4:00 (one effect each); log `N ruled foods set` with N = the `set` entries of `generation_scripts/food/comfort_nourishment.json` (329 on 2026-11-21)
@@ -102,6 +108,8 @@ shell n=$(python3 -I -c "import json,sys; print(len(json.load(open(sys.argv[1]))
 reject (Unknown (item|block|block type|entity)|Incorrect argument for command|Unknown or incomplete command|No player was found|no such bot|no such item|\[cdevtest\] .*done=0|verb=pbot\.\S+ .*error=)
 
 ## SQ-VTDA-12 | nut butter bottle and Delightful sandwich become Nut Mash and pb_j on relog
+@family server/player/food
+@feature vintage_delight
 @group A
 @commands Give a nut butter bottle and a Delightful sandwich, relog
 @pass They become Nut Mash and `pb_j`; log shows the merge count (43 per the Vintage agent; recount with the potato salad pairs) and no `merged twice`
@@ -139,6 +147,8 @@ look the merge count line ([swaps] N item merge(s) live; 43 before the potato sa
 reject (Unknown (item|block|block type|entity)|Incorrect argument for command|Unknown or incomplete command|No player was found|no such bot|no such item|\[cdevtest\] .*done=0)
 
 ## SQ-CEN-05 | 
+@family server/entities/tech
+@feature creative_engineering creative_split
 @group A
 @commands Same save: `/data get block` the chest; `/summon minecraft:tnt ~ ~ ~ {Fuse:1}` near the bot, then count `creativecompat:shrapnel` entities over 5 ticks
 @pass Wooden water bucket, sawblade and sawdust keep their ids and NBT; shrapnel pieces per TNT = `[shrapnel] count` in `creativecompat-common.toml` (24 in the pack config; 12 when the save prep set it)
@@ -165,6 +175,7 @@ reject \[cdevtest\] .*(done=0|error=)
 look the carried chest (boot 1 save): `cdevtest inv X Y Z` at its position shows the wooden water bucket, sawblade and sawdust with their ids and NBT kept (position from the save prep)
 
 ## SQ-CMP-13 | Nether: skeleton after 1 day, wither skeleton after 2; End: never
+@family server/nether/jarsets
 @group A
 @commands Shortened Nether times (`netherSkeletonTime = 200`, `netherWitherTime = 1000`: wither 1000 ticks after the skeleton) and a restart; advance the clock 1200 ticks; in the Nether a corpse holding stone (`c13a`) with `DeathTime` 300 ticks ago, a second (`c13b`) with `DeathTime:1L`; in the End a third (`c13c`) with `DeathTime:1L`; forceload each spot; wait 3 s; read each `Stage`
 @pass c13a 1b, c13b 2b, c13c 0b
@@ -206,6 +217,7 @@ look c13a must read 1b (its death {GT}-300 lies between the skeleton at 200 and 
 reject (Unknown or incomplete command|Incorrect argument for command|No entity was found|\[cdevtest\] verb=tickwarp .*done=0)
 
 ## SQ-FF-04 | cheesy dishes' food values went up
+@feature food_families
 @group A
 @commands `cdevtest food` for each dish
 @pass broccoli soup 13 / 0.7, pasta with broccoli 15 / 0.8, stuffed potato 13 / 0.7, truffle pasta 15 / 0.8, both creamy pastas 15 / 0.8, nachos 13 / 1.0, lasagna slice 15 / 0.75, fiery fondue 15 / 0.75
@@ -237,6 +249,7 @@ expect verb=food item=brewinandchewin:fiery_fondue\S* food=true nutrition=15 mod
 reject verb=\S+ .*done=0
 
 ## SQ-PCK-02 | pancake food type and family tags (runtime tags by /zq; the /dumptags file is written for the record)
+@feature food_families
 @group A
 @commands `/dumptags item`; in `kubejs/exported/tags/item_tags.json` read `creativedelight:food_type/sweet/pancake`, `creativedelight:food_type/sweet`, `creativedelight:food_family/dessert/pancake`, `creativedelight:food_family/dessert/pastry`, `creativedelight:food_family/baked/misc`
 @pass `food_type/sweet/pancake` and `food_family/dessert/pancake` each hold exactly `veggiesdelight:sweet_potato_pancakes` and `rusticdelight:{honey,chocolate,cherry_blossom,vegetable,pumpkin,coffee}_pancake` (7); all 7 also in `food_type/sweet`; `veggiesdelight:sweet_potato_pancakes` not in `food_family/dessert/pastry`; `hearthandharvest:waffle` is in `food_type/baked` and `food_family/baked/misc`, not in `food_family/dessert/pastry` and in neither pancake tag (misc baked like Adzuki Bun, owner 2026-11-20, food_families.md 4.9)
@@ -267,6 +280,8 @@ look the 7: veggiesdelight:sweet_potato_pancakes and rusticdelight:{honey,chocol
 reject (Unknown (item|block|block type|entity)|Incorrect argument for command|Unknown or incomplete command|No player was found|Invalid (block state|tag)|\[sa\] (error|no player)|\[cdevtest\] verb=\S+ .*error=)
 
 ## SQ-LBS-04 | host set to air: label and written note drop, cell air (zlbs refit, after -01 and -03)
+@family server/blocks/gameplay
+@feature sticky_notes
 @group A
 @commands `/zlbs refit` after -01 and -03 (hosts set to air with `setBlockAndUpdate`, flag 3); first line is a control: a wall torch on a stone host that goes to air; last line (10 ticks later) a piston pushing a noted stone host. By hand once: a labelled stone broken in survival
 @pass control: a torch drops; every host: the label (blank) and the note (with its Text) drop as item entities at the cell, the cell is air (20 of 20); piston line PASS (note dropped with Text, cell air); survival break drops the label
@@ -291,6 +306,8 @@ reject \[zlbs\] FAIL
 look the label drops are blank (no NBT), the note drops carry their Text
 
 ## SQ-LGM-08 | Roasted Rack feast from the pot, both ways; grid craft manual_only (pots 205, 208)
+@family server/blocks/food
+@feature large_meals
 @group A
 @commands Roasted Rack feast: pot with raw rack + 2 cooked rice + 2 carrots + baked potato + bowl; then cooked rack + cooked rice + 2 carrots + 2 baked potatoes + bowl (the recipes in largemeals recipes.js); hand grid craft
 @pass each gives the feast (LGM-17); grid craft listed `_manual_only`
@@ -319,6 +336,8 @@ expect verb=recipes id=creativedelight:\S*roasted_mutton_rack\S*_manual_only res
 reject \[cdevtest\] verb=\S+ .*error=
 
 ## SQ-PS15B-13 | layers fall and stack: snow 3 onto 2 -> 5, snow 3 onto 7 -> snow block + 2 above, salt 2 onto 7 -> salt block (9 layers = 1 block), bamboo 3 onto 3 -> full 6, sawdust onto air -> lands, snow into water -> snowballs
+@family server/blocks/pack
+@feature creative_devtools
 @group A
 @commands Each pile sits on a stone block 4 above the ground (or over a water pool); the stone is removed and the pile falls onto the ground pile below
 @pass the merged states as in the title (one `say` line each); the water case leaves 3 snowballs as an item entity and no snow
@@ -364,6 +383,8 @@ expect ps15b13 water drop 3 snowballs
 > fill 1299 -61 1299 1316 -61 1301 minecraft:grass_block
 
 ## SQ-PS15B-26 | in-place and rename saves of an own toml apply about 1 s later without a command, one reload each
+@family server/jarsets/pack
+@feature creative_devtools
 @group A
 @commands Boot line `config watcher on`; Compat `[debug.passthrough] timing` true by an in-place save (truncate + write, count 2: Forge missed it), then false by `sed -i` (rename); one appended blank line to Common's toml (a single write: Forge's own watcher would also have fired)
 @pass boot: `[creativecommon] config watcher on: N own config file(s)`; each save gives exactly one `[creativecommon] <file> reloaded` line within 3 s; `[passthrough-timing]` lines start after the first save and stop after the second; one line (not two) for Common's append
@@ -396,6 +417,8 @@ reject reload failed
 look `[passthrough-timing]` lines appear during the 400-tick warp and none after the `ps15b26 after rename save` line; the two counts above were taken before the restore
 
 ## SQ-RB-21 | Copper Pot recycles a bowl-food ingredient's bowl into the container (1 meal)
+@family server/entities/food
+@feature remainder_buffer
 @group A
 @commands `/setblock` a lit campfire and `miners_delight:copper_pot` on it; `/data merge block` the pot's slots 0-3 with a bowl-served FD cooking recipe that takes a bowl-food ingredient (probe the recipe manager for a `farmersdelight:cooking` recipe whose ingredient has a bowl remainder and whose container is a bowl), container slot (5) empty; wait for one cook; `/data get block`. Repeat with 3 meals' inputs and 1 bowl in slot 5
 @pass First case: slot 6 holds the plated meal, slots 5 and 7 empty, no item entity near the pot. Second (rule of 2026-11-03, remainder_buffer.md 3.8): recycled bowls stack in slot 5 up to 64, slot 7 holds only non-bowl leftovers; every bowl accounted for (bowls before = slot 5 + slot 7 + meals plated)
@@ -435,6 +458,8 @@ look the probe's recipe (potrecipe line) takes a bowl food; slot 6 holds the pla
 look tick warp {S5PC}+300 ticks replaces the old real-time wait (cook time + 15 s)
 
 ## SQ-RE-31 | pressure chamber: 8 coal blocks per diamond (was 9), 4 per diamond shard
+@family server/data/tech
+@feature recipes_engineering
 @group A
 @commands `/cdevtest makes minecraft:diamond`; `/cdevtest bytype pneumaticcraft:pressure_chamber max=400`
 @pass a `pneumaticcraft:pressure_chamber` recipe makes `minecraft:diamond*1` from 8 coal blocks (the ingredient shows `minecraft:coal_block`; the count is in `part=fields` or the JSON); the shard recipe from 4 is unchanged
@@ -450,6 +475,7 @@ expect verb=bytype id=creativeengineering:pcpressurechamber/4_coal_block_to_diam
 look the coal block count of the diamond recipe is 8 (rdetail the id from the makes line; part=fields or the dumped JSON)
 
 ## SQ-RFX-09 | food values: the absolute rows give the same foods
+@family server/load/food
 @group A
 @commands After SQ-RFX-08's `/dumpall`: `python3 $INST/tools/dump_diff.py food $INST/kubejs/exported/baseline_rules_p3b_2026-11-17 kubejs/exported`
 @pass `FOOD_SAME`: Delightful's 17 foods (3.8.1 hunger and saturation), the Bellini Cocktail (one Heal Aura 10 s) and Ghost Charcoal (0 hunger, always edible, Wither 5 s, Fire Resistance 3 min) as before
@@ -489,6 +515,8 @@ shell B="$INST/kubejs/exported/baseline_rules_p3a_2026-11-17"; d() { python3 "$I
 look only the lines of the pack-dump comparison (< pack dump only, > scratch server only) need an explanation; a few from jars built after 2026-11-19 are expected
 
 ## SQ-ROLL-03 | chopsticks lengthen the off-hand food's effects 1.5x (Glowing Calamari Roll; bot at 150)
+@family server/player/food
+@feature roll_delight
 @group A
 @commands Bot: hunger 19 (`pbot hunger <bot> 19`), main hand `roll_delight:chopsticks`, off hand `farmersdelight:cooked_rice`, use until eaten; `/data get entity @p foodLevel`; `/data get entity @p ActiveEffects`; `/data get entity @p SelectedItem`
 @pass hunger 20 (capped), no Comfort (cooked rice has none; use a Comfort food to check the 1.5x duration), chopsticks Damage 1 (ROLL-07)
@@ -529,6 +557,8 @@ look each ActiveEffects Duration is 1.5x the roll's own (effects= of the verb=fo
 reject \[cdevtest\] verb=\S+ done=0
 
 ## SQ-TP-41 | the Tempad macro (item use path) opens a door and starts the 40-tick cooldown; a second use during it opens nothing
+@family server/blocks/gameplay
+@feature immersive_portals
 @group A
 @commands Bot with a Tempad and 6000 chronons saves a location, pins it, sets the pinned-location macro; `/ztp macro` twice at once, then again after 45 ticks
 @pass first macro: a door to the pinned location, `[ztp] cd true`; second macro at once: still one door; after the cooldown: a second door (API opens through `/ztp open` also start the cooldown, owner ruling 2026-11-18, SQ-TP-04)
@@ -577,6 +607,8 @@ reject verb=\S+ .*done=0
 look the macro reply lines; the pinned id in the settings reply
 
 ## SQ-CUP-04 | milk tags without the cup; a Supplementaries jar takes Cave Soup and gives the bowl back (x 140; /reload first)
+@family server/jarsets/food
+@feature miners_delight
 @group A
 @commands tag probe `#forge:milk`, `#forge:milk/milk`; `/data get` a Supplementaries jar filled with Cave Soup via fake player
 @pass neither tag names `miners_delight:milk_cup` (tags load without error); the jar fills from a bowl of Cave Soup and gives the bowl back

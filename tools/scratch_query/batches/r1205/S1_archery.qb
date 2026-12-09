@@ -3,6 +3,8 @@
 
 @@section 1
 @@title S1 archery enchantments (r1205)
+@@family server/entities/gear
+@@feature archery
 @@date 2026-12-04
 @@reviewed 2026-12-04
 @@jars creativemagic

@@ -6,6 +6,8 @@
 pace 1
 
 ## SQ-PWG-24 | P3 jar loads: registries, wire types, no mixin / data / recipe / client-class errors
+@family server/data/tech
+@feature power_grid
 bootexpect Power grid starting, prepare to be electrocuted \(1\.19\.2 port, phase 3\)
 bootexpect Loaded 5 wire types
 bootreject (WARN|ERROR).*(Mixin apply failed|Mixin.*powergrid.*(error|failed)|InvalidInjectionException|InvalidMixinException|powergrid\.mixins\.json)
@@ -31,6 +33,8 @@ expect \[zpwg\] ns powergrid fluid: 0\b
 sleep 1
 
 ## SQ-PWG-13 | powergrid command; performance get before any solve says no measurement yet; reload re-reads wire types
+@family server/load/tech
+@feature power_grid
 > powergrid debug problems
 > powergrid performance get NetSolve
 sleep 2
@@ -44,6 +48,8 @@ shell echo "wiretypes $(grep -c 'Loaded 5 wire types' logs/latest.log)"
 reject \[(Server thread|Worker-Main-\d+)/ERROR\].*(powergrid|patryk)
 
 ## SQ-PWG-21 | H9: 40-block loop across chunks 62 to 65; unload the resistor's chunk; reload it
+@family server/blocks/tech
+@feature power_grid
 > forceload add 1000 1070 1050 1075
 sleep 4
 > zpwgg loop 1000 -60 1070 12 36 powergrid:wire 40
@@ -75,10 +81,14 @@ reject (Exception|/ERROR\])
 look first and last read within 1 %; record chunk 63 blockTicking
 
 ## SQ-PWG-SETUP2 | forceload the P2 loop area Z 1000 to 1030 (not a row)
+@family server/setup
+@feature power_grid
 > forceload add 990 990 1060 1030
 sleep 4
 
 ## SQ-PWG-14r | 10 ohm loop for SQ-PWG-15 (rerun of SQ-PWG-14 on -04)
+@family server/blocks/tech
+@feature power_grid
 > zpwgg loop 1000 -60 1000 12 36
 waitlog \[zpwgg\] done 20
 sleep 2
@@ -87,6 +97,8 @@ waitlog \[zpwgg\] done 20
 expect \[zpwgg\] read V=12(\.0)? I=1\.(19|2)\S* .*wires=5
 
 ## SQ-PWG-15 | cut the gauge-to-resistor wire: cut 1, I=0, wires=4
+@family server/blocks/tech
+@feature power_grid
 > zpwgg cut 1000 -60 1000
 waitlog \[zpwgg\] done 20
 sleep 1
@@ -97,6 +109,8 @@ expect \[zpwgg\] read V=12(\.0)? I=(0|-?\d(\.\d+)?E-\d+)\S* .*wires=4
 reject (Exception|/ERROR\])
 
 ## SQ-PWG-16 | 24-block wire R=0.018; drop within 1 % of I x (Rwires + Rgauge)
+@family server/blocks/tech
+@feature power_grid
 > zpwgg loop 1000 -60 1010 12 27 powergrid:wire 24
 waitlog \[zpwgg\] done 20
 sleep 2
@@ -108,6 +122,8 @@ expect R=0\.01799|R=0\.018\b
 look read: drop within 1 % of I x (Rwires + Rgauge)
 
 ## SQ-PWG-17 | overheat loop without a gauge: about 120 A, a wire overheats and is removed, drops nothing
+@family server/jarsets/tech
+@feature power_grid
 > zpwgg overheat 1000 -60 1020
 waitlog \[zpwgg\] done 20
 > zpwgg ohm 1003 -60 1020
@@ -128,11 +144,15 @@ reject (Exception|/ERROR\])
 look first ohm about 120 A; wire count drops after overheated=true; last ohm I=0 or lower
 
 ## SQ-PWG-SETUP3 | forceload the P3 area (not a row)
+@family server/setup
+@feature power_grid
 > forceload add 1090 990 1130 1135
 > gamerule doFireTick false
 sleep 5
 
 ## SQ-PWG-25 | P3 recipes and config keys
+@family server/blocks/tech
+@feature power_grid
 > zpwg3 recipes powergrid
 waitlog \[zpwg3\] done 20
 shell s=pwg3/serverconfig/powergrid-server.toml; grep -n -B2 -A1 -E 'lightningMagnetizationChance|forgeEnergyPerWatt|forgeEnergyPerVolt|feInverterBufferSize|groundingMinimumBlocks|acidBatteryCapacity|transformerMutualInductanceMultiplier' $s; grep -n -A1 -E 'hv_switch|hv_breaker' $s
@@ -146,6 +166,8 @@ reject recipe powergrid:sequenced_assembly/battery
 look recipes list also has copper_coil, resistive_coil, grounding_rod, device_connector, hv_switch, potato_battery; shell: chance 0.05 with andesite alloy comment, 10.0, 2.0, 20000, 10, 120.0, hv_switch = 2.0, hv_breaker = 2.0
 
 ## SQ-PWG-26 | small transformer 10:100, 10 V primary, 100 ohm load; then AC
+@family server/blocks/tech
+@feature power_grid
 > zpwg3 src 1100 -60 1000 10
 waitlog \[zpwg3\] done 20
 > zpwg3 place 1103 -60 1000 powergrid:current_gauge
@@ -199,6 +221,8 @@ reject /ERROR\]
 look secondary V (gauge 1112 1002) within 10 % of 100; secondary I (1109) within 10 % of 1 A; primary I (1103) within 15 % of 10 x secondary; AC reads change sign
 
 ## SQ-PWG-27 | FE inverter: fill 20000 FE, measure N6 (FE per tick per watt) three times
+@family server/blocks/tech
+@feature power_grid
 > zpwg3 place 1103 -60 1020 powergrid:fe_inverter facing=down
 waitlog \[zpwg3\] done 20
 > zpwg3 place 1106 -60 1020 powergrid:current_gauge
@@ -237,6 +261,8 @@ reject /ERROR\]
 look compute N6 per window from fe stored / t and gauge I x V
 
 ## SQ-PWG-28 | power resistor 1 ohm at 40 V (1.6 kW vs 1 kW) overheats into an Overheated Component
+@family server/blocks/tech
+@feature power_grid
 > zpwg3 src 1100 -60 1040 40
 waitlog \[zpwg3\] done 20
 > zpwg3 place 1104 -60 1040 powergrid:power_resistor facing=down
@@ -262,6 +288,8 @@ reject /ERROR\]
 look thermal T rises; source terminals equal afterwards
 
 ## SQ-PWG-29 | fan cooling: bare power resistor overheats, fan-cooled one stays lower
+@family server/blocks/tech
+@feature power_grid
 > zpwg3 place 1102 -60 1060 create:encased_fan facing=east
 waitlog \[zpwg3\] done 20
 > zpwg3 place 1101 -60 1060 create:creative_motor facing=east
@@ -307,6 +335,8 @@ reject /ERROR\]
 look cooled T below bare T at the same tick; fan running (be 1102)
 
 ## SQ-PWG-33 | lightning magnetizes andesite alloy (not iron); electromagnet magnetizes when powered
+@family server/entities/tech
+@feature power_grid
 > zpwg3 drop 1100 -60 1100 create:andesite_alloy 64
 waitlog \[zpwg3\] done 20
 > zpwg3 drop 1100 -60 1104 minecraft:iron_ingot 64
@@ -351,6 +381,8 @@ reject /ERROR\]
 look lightning: magnets > 0 and magnets + alloy = 64; iron gives 0 magnets; electromagnet: 0 magnets unpowered, field > 0.25 and 1 magnet powered
 
 ## SQ-PWG-30 | fuse holder: 5 A blows at 12 A; 20 A with reset passes
+@family server/blocks/tech
+@feature power_grid
 > zpwg3 place 1103 -60 1070 powergrid:fuse_holder facing=down
 waitlog \[zpwg3\] done 20
 > zpwg3 fuse 1103 -60 1070 5
@@ -391,6 +423,8 @@ reject /ERROR\]
 look first: fuse state blown, gauge 0; after 20 A + reset: closed, gauge within 5 % of 12/(1+Rwires)
 
 ## SQ-PWG-31 | battery discharges into 1 ohm through an energy meter; then charges at 14 V
+@family server/blocks/tech
+@feature power_grid
 > zpwg3 place 1103 -60 1080 powergrid:battery
 waitlog \[zpwg3\] done 20
 > zpwg3 be 1103 -60 1080
@@ -453,6 +487,8 @@ reject /ERROR\]
 look battery starts energy 388800 J percent 90, OCV near 12.58 V; discharge loss ~ I x V x 20 s (10 %), meter rises same; charge raises energy
 
 ## SQ-PWG-32 | device connector into an IE LV capacitor: FE rises
+@family server/blocks/tech
+@feature power_grid
 > zpwg3 place 1106 -60 1090 immersiveengineering:capacitor_lv
 waitlog \[zpwg3\] done 20
 > zpwg3 be 1106 -60 1090
@@ -476,6 +512,8 @@ reject /ERROR\]
 look connector stays placed (be 1105 not air); capacitor FE rises between the feget reads; record FE/tick and connector current
 
 ## SQ-PWG-34 | grounding rods: test rod on dirt vs reference in copper; then copper under the test rod
+@family server/blocks/tech
+@feature power_grid
 > fill 1118 -63 1126 1122 -61 1130 minecraft:copper_block
 > zpwg3 place 1120 -60 1128 powergrid:grounding_rod
 waitlog \[zpwg3\] done 20

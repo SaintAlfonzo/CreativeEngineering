@@ -4,6 +4,8 @@
 
 @@section 1
 @@title Terrain batch 4, beard footprint, geode floor (structures/terrain #1, #2, #6), 2026-10-30
+@@family server/worldgen/structures
+@@feature creative_worldgen
 @@phase worldgen
 @@date 2026-10-30
 @@jars creativeworldgen
@@ -159,6 +161,8 @@ look both tags hold the ported structures; the absent-mods lines name only real 
 
 @@section 2
 @@title Terrain beard footprint calibration (structures/terrain), 2026-10-30
+@@family server/worldgen/structures
+@@feature creative_worldgen
 @@phase worldgen
 @@date 2026-10-30
 @@jars creativeworldgen

@@ -4,6 +4,8 @@
 
 @@section 1
 @@title More Delight 26.05.20 (mod-additions #25)
+@@family server/worldgen/features
+@@feature more_delight
 @@jars creativedelight
 @@code kubejs/data/creativedelight/kubejs/moredelight development/creativeDelight/src/main/resources/kubejs_startup/moredelight development/creativeDelight/src/main/resources/packs/mods/moredelight development/creativeDelight/src/main/resources/data/creativedelight/swaps/merges_moredelight.json kubejs/data/creativedelight/kubejs/creativedelight/tags.js kubejs/data/creativedelight/kubejs/creativedelight/food_types.js development/creativeDelight/src/main/resources/kubejs_startup/creativedelight/cd_food.js development/creativeDelight/src/main/resources/kubejs_startup/creativedelight/food_value_copies.js development/creativeCommon/src/main/resources/kubejs_startup/creativecommon/_lib development/creativeCommon/src/main/resources/kubejs_startup/creativecommon/func/tag_helper.js development/creativeCommon/src/main/resources/kubejs_startup/creativecommon/func/neoCraftHelper.js development/creativeCommon/src/main/resources/kubejs_startup/creativecommon/effects/tool_effects.js development/creativeEquipment/src/main/resources/kubejs_startup/creativeequipment/func/tune_tools.js development/creativeEquipment/src/main/resources/kubejs_startup/creativeequipment/func/_tune_base.js development/creativeEquipment/src/main/resources/kubejs_startup/creativeequipment/ceq_core.js
 @@prep B: difficulty=normal spawn-monsters=true spawn-animals=true
@@ -12,6 +14,7 @@
 @@text
 @@table
 ## SQ-MRD-01 | More Delight knives in the gear dump (queue group B: no terrain needed)
+@family server/worldgen/weather
 @group B
 @commands `/dumpgear` knives; survival: mine a cobweb and a hay bale with each knife, `/data get entity @s SelectedItem` for damage
 @pass Wooden Knife 1.5 / 2.0, mining speed 2, level 0; Stone Knife 2.5 / 2.0, speed 4, level 1 (the dump's speed column is the tier speed, now set with the dig speed); the stone knife cuts visibly faster than the wooden one and slower than a flint knife on hay

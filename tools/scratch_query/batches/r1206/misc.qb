@@ -4,6 +4,8 @@
 
 @@section 1
 @@title r1206 serious fixes, superflat
+@@family server/data/pack
+@@feature plan131_bug_rows
 @@phase server
 @@date 2026-12-06
 @@reviewed 2026-12-06
@@ -31,6 +33,7 @@ reject Can't keep up! Is the server overloaded\? Running ([6-9]\d{4}|\d{6,})ms
 look server-stability #5: time from the dumpall line to the TL13 say line (the conversion still runs on the tick; the writes should not)
 
 ## SQ-PF-43 | Swap scan leaves unrolled loot alone: /ccswap items keeps a chest's and a chest minecart's LootTable
+@family server/perf
 @group A
 @commands a chest and a chest minecart with a LootTable and no items, plus a plain chest with a stone stack; `/ccswap items`; read LootTable after
 @pass both LootTable tags still there after the scan; the plain chest keeps its stone (scan ran: `[swaps] /ccswap items:` line)
@@ -62,6 +65,7 @@ reject (Unknown (item|block|entity)|Incorrect argument for command|Unknown or in
 look PF-43 profile part (ItemMerges#onServerTick under 2 ms a tick under bot load) is not driven here
 
 ## SQ-DSP-01 | A dispenser with flint and steel lights a fire in front of it again (Tinted Campfires fallback)
+@family server/blocks/pack
 @group A
 @commands a dispenser facing north with flint and steel, netherrack in front one block down, a redstone block beside it
 @pass fire at the block in front; the flint and steel stays in the dispenser with 1 damage; no flint and steel item thrown out
@@ -90,6 +94,8 @@ reject (Unknown (item|block|entity)|Incorrect argument for command|Unknown or in
 
 @@section 2
 @@title r1206 boot ERROR lines on a fresh normal world (pack/server #37)
+@@family server/perf
+@@feature plan131_bug_rows
 @@phase worldgen
 @@date 2026-12-06
 @@reviewed 2026-12-06

@@ -9,6 +9,8 @@
 pace 1
 
 ## SQ-VH-06 | Heap floor and ceiling flesh per surface inside the Heap biome only; bedrock at 0 and 127
+@family server/worldgen/biomes
+@feature visceral_heap
 > execute in minecraft:the_nether run locate biome biomesoplenty:visceral_heap
 waitlog (is at \[|Could not find) 120
 capture H is at \[(-?\d+), (~|-?\d+), (-?\d+)\]
@@ -26,6 +28,8 @@ reject \[zqh\] error
 look locate at -10 108 -2 (same seed); both bedrock Test passed; Heap floor and ceiling lines: flesh the top id of both, flesh (plus porous_flesh) at least 80 % of the Heap surfaces, the rest named; "on bedrock" floor count noted with the band line (judge against the band line: where on the floor the flesh sits on bedrock); "0 columns" = Heap not on any surface in the box: widen the box or move the centre. The crimson_forest line is a control (nylium expected on floors; if 0 surfaces, ignore)
 
 ## SQ-OB-04 | fruit pies and a Rustic cheesecake take 3 fruit; filling cans unchanged (one narrow query per pie)
+@family server/blocks/food
+@feature raspberry_pie
 > zq rdetail creativedelight:baking/apple_pie
 > zq rdetail creativedelight:baking/pumpkin_pie
 > zq rdetail creativedelight:baking/sweet_berry_cheesecake
@@ -40,6 +44,8 @@ expect baking/syrup_cheesecake \{\S+\} -> 1 syrup_cheesecake <- farmersdelight:p
 look each pie and the cheesecake: crust + 3 of its fruit + 2 sweet (pumpkin_pie: 3 pumpkin slices, grape: 3 grapes, syrup cheesecake: 3 syrup); the _from_filling recipes are crust + can; the three canned_*_pie_filling_pot recipes keep 3 fruit + 2 sweet + empty can (unchanged)
 
 ## SQ-OB-09 | no killer rabbit babies (25 pairs spaced 6 apart, cramming off, births counted by tag)
+@family server/entities/food
+@feature raspberry_pie
 shell grep chanceBabyRabbitIsKiller config/breedablekillerrabbit.json5; true
 > gamerule maxEntityCramming 0
 > gamerule doMobSpawning false

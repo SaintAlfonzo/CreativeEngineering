@@ -4,6 +4,8 @@
 
 @@section 1
 @@title Admin date commands, 2026-10-30 ([time.md](../time.md) 3.11, TI-32 to TI-37)
+@@family server/load/gameplay
+@@feature time
 @@date 2026-10-30
 @@jars creativecalendar
 @@sources feature_writeup/time.md
@@ -91,6 +93,7 @@ reject (?i)WARN.*(VintageClock|wine)
 shell test "$(grep -c "\[time\] /ccaltime date" logs/latest.log)" -ge 8
 
 ## CQ-TD-06 | calendar on the client after a date set
+@family client/world/gameplay
 @group client
 @commands after SQ-TD-03 on a client: SeasonHUD line, calendar tooltip, Xaero time line
 @pass "Autumn, Day 13/24 7:30 pm" (the pack HUD has `enable_show_sub_season = false`; corrected 2026-11-02), calendar Year 3, Xaero "Day 253, 19:30"; the world re-tints once

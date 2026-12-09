@@ -13,6 +13,8 @@
 pace 1
 
 ## SQ-ENGM-05 | chain boot as r1106cbp p1: CD transition items, failed recipes under 50, no new Compat / Delight script error
+@family server/jarsets/tech
+@feature creative_engineering
 bootexpect Done \(
 shell grep -h "transition items" logs/kubejs/startup.log | cut -c1-200
 shell grep -qE "\[creativedelight\] transition items \([0-9]+\)" logs/kubejs/startup.log
@@ -24,6 +26,8 @@ bootreject Missing or unsupported mandatory
 look CD transition count (89 in the full pack); r1106cbp p1 is the reference (scratch_run_2026-11-06.md 5); a script error naming a moved file = its `// requires:` guard is missing
 
 ## SQ-CDFO-02 | no Cooking for Blockheads, Balm or Incubation: no class load error, no recipe / tag / loot error naming them
+@family server/blocks/food
+@feature creative_brewing
 bootreject (NoClassDefFoundError|ClassNotFoundException).*(cookingforblockheads|blay09|incubation|balm)
 bootreject (Couldn't parse|Unknown item|Unknown tag|Can't find|Failed to load).*(cookingforblockheads|incubation|_nest\b)
 shell grep -ciE "cookingforblockheads|incubation" logs/latest.log
@@ -33,10 +37,14 @@ waitlog \[zq\] item creativedelight:duck_nest 20
 look both compartment items absent or inert (class AirItem, or registered but no error); the grep count is for the record (a WARN that says a compartment is off is fine)
 
 ## SQ-FCK-02b | fresh config dir: [dandelion_maturing] richSoilTicks = 10, fertileSoilTicks = 5 (jar defaults)
+@family server/load/farming
+@feature bee_nests
 shell grep -A6 "dandelion_maturing" config/creativedelight-common.toml | grep -E "richSoilTicks|fertileSoilTicks"
 shell grep -qE "^\s*richSoilTicks = 10" config/creativedelight-common.toml && grep -qE "^\s*fertileSoilTicks = 5" config/creativedelight-common.toml
 
 ## SQ-MIN-01 | season-types, crop-seasons, food families read; arid tag has desert biomes
+@family server/blocks/farming
+@feature creative_delight
 kjsreject (season-types|crop-seasons|food families).*(could not read|not found)
 shell grep -hE "season-types|crop-seasons|food families" logs/kubejs/server.log logs/kubejs/startup.log | cut -c1-200 | head -6
 > zq biometag creativecalendar:seasons/arid
@@ -45,9 +53,13 @@ expect biometag creativecalendar:seasons/arid \([1-9]\d*\):.*minecraft:desert
 look tag id is creativecalendar:seasons/arid (row: creativeengineering:seasons/arid, before the 11-09 namespace move)
 
 ## SQ-MIN-03 | no constructor, errored recipe, incomplete, ReferenceError or loot parse error
+@family server/load/food
+@feature creative_delight
 bootreject Constructor for|errored recipe|incomplete failed|ReferenceError|Couldn't parse loot table
 shell grep -hcE "ReferenceError|errored recipe" logs/kubejs/startup.log logs/kubejs/server.log
 
 ## SQ-MIN-06 | absent mods skip quietly: no DetailArmorBarCompat, Display Delight dish, chopstick lines
+@family server/jarsets/farming
+@feature creative_delight
 bootreject DetailArmorBarCompat|Display Delight dish|chopstick foods not registered
 kjsreject DetailArmorBarCompat|Display Delight dish|chopstick foods not registered

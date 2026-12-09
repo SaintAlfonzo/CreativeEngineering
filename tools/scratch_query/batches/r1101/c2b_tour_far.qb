@@ -1,5 +1,6 @@
 pace 2
 ## CQ-WGLOOK-W2b | far W2 spots, longer render wait
+@family client/world/pack
 > tp @s -5958 120 -1880 180 35
 sleep 45
 shot meteor_pyramid

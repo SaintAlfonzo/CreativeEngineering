@@ -1,6 +1,8 @@
 # r1109wo boot A4: saplings [oak, nope:bad] x3, leaves [totem] x3, fruit lists empty, chance 100, threshold 0.
 pace 0.5
 ## SQ-WO-32 | bad id skipped once, empty lists out of the draw, oversize count split
+@family server/player/mobs
+@feature wise_oak
 > forceload add 270 290 900 320
 sleep 8
 > pbot spawn G 280 -60 280 minecraft:overworld survival

@@ -3,6 +3,8 @@
 
 @@section 1
 @@title CQ-NM names in JEI, tooltips and WTHIT, 2026-12-04 ([names.md](../../../../feature_writeup/names.md))
+@@family client/jei/interface
+@@feature names
 @@date 2026-12-04
 @@reviewed 2026-12-04
 @@jars creativecommon creativedelight

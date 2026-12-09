@@ -4,6 +4,8 @@
 
 @@section 1
 @@title CQ-SINK Visual sinking: no bump between sunken blocks, even depth, items on top, 2026-11-10 ([blockrunner.md](../blockrunner.md) 3.4, TODO `gameplay/blockrunner #7`)
+@@family client/world/gameplay
+@@feature blockrunner
 @@date 2026-11-10
 @@jars creativecompat creativedevtools
 @@sources feature_writeup/blockrunner.md
@@ -65,6 +67,8 @@ do {"macro": "clean_shot_end"}
 
 @@section 2
 @@title CQ-SINK Layer blocks stand, sink and slow the same at every layer count, 2026-11-18 ([blockrunner.md](../blockrunner.md) 3.11, TODO `gameplay/blockrunner #13`)
+@@family client/input/gameplay
+@@feature blockrunner
 @@date 2026-11-18
 @@jars creativecompat creativedelight
 @@sources feature_writeup/blockrunner.md

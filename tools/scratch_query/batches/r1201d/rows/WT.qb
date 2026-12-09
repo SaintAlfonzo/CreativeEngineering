@@ -4,6 +4,8 @@
 
 @@section 1
 @@title SQ-WT Wares agreements at weight 8, 2026-11-20 ([wandering_trader.md](../wandering_trader.md) 2.2, 4.1, TODO `loot/trader #2`)
+@@family server/load/loot
+@@feature wandering_trader
 @@date 2026-11-20
 @@jars creativecommon
 @@sources kubejs/server_scripts/economy/wandering_trades.js feature_writeup/wandering_trader.md
@@ -25,6 +27,8 @@ look the shell line: agreements 16 in pool_1, 0 in pool_2
 
 @@section 2
 @@title SQ-WT wave 2 carve: Wandering Trader spawn and offers moved to Creative Loot, config carry-over, 2026-11-24 ([wandering_trader.md](../wandering_trader.md); [plan_wave2_publish.md](../plan_wave2_publish.md) W2-2, W2-8; TODO `creative-common-publish #19`)
+@@family server/jarsets/loot
+@@feature wandering_trader
 @@date 2026-11-24
 @@jars creativecommon creativeloot
 @@sources feature_writeup/wandering_trader.md development/creativeLoot/src/main/java/com/SaintAlfonzo/creativeloot/CreativeLoot.java development/creativeLoot/src/main/java/com/SaintAlfonzo/creativeloot/LootConfig.java development/creativeLoot/src/main/java/com/SaintAlfonzo/creativeloot/trader/WanderingTraderTweaks.java

@@ -4,6 +4,8 @@
 
 @@section 1
 @@title Food family recipe helpers (food_families.md 4.5)
+@@family server/worldgen/features
+@@feature food_families
 @@jars creativecommon creativedelight
 @@code development/creativeDelight/src/main/resources/kubejs_startup kubejs/data/creativedelight/kubejs development/creativeCommon/src/main/resources/kubejs_startup/creativecommon kubejs/data/creativecommon/kubejs/_lib
 @@prep spawn-animals=true
@@ -42,6 +44,7 @@ look muffin lines: oven creativedelight:baking/ recipes only, no farmersdelightc
 reject \[cdevtest\] verb=\S+ .*error=
 
 ## SQ-FFH-03 | zucchini quiche sequenced assembly parses
+@family server/data/food
 @group A
 @commands Added 2026-10-30. After the `CD.food` `assemble` fix (an array step became a filling step with fluid `minecraft:empty`, creative_delight.md 30): boot, grep `logs/kubejs/server.log`, `/dumpall` recipe dump
 @pass No `Error parsing recipe creativedelight:createsequencedassembly/zucchini_quiche_sequenced_assembly`; that id is in the recipe dump: pie crust base, 3 roasted zucchini deploys, one cooked-meat deploy (any of 5), 250 mB milk fill

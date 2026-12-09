@@ -1,11 +1,15 @@
 @@section 1
 @@title bundle A3 (run batch, not queue rows): LBS.qb LGM.qb LOOT.qb MT.qb MXS.qb NSM.qb PB.qb PF.qb POT.qb PS15B.qb RB.qb RE.qb RFX.qb ROLL.qb RP.qb SALT.qb
+@@family server/player/food
+@@feature creative_compat
 @@date 2026-11-21
 @@phase server
 @@text Run-only copy of plan rows that share one group A boot (qbundle.py); the queue rows stay in rows/*.qb.
 @@table
 
 ## SQ-LBS-04 | host set to air: label and written note drop, cell air (zlbs refit, after -01 and -03)
+@family server/blocks/gameplay
+@feature sticky_notes
 @group A
 @commands `/zlbs refit` after -01 and -03 (hosts set to air with `setBlockAndUpdate`, flag 3); first line is a control: a wall torch on a stone host that goes to air; last line (10 ticks later) a piston pushing a noted stone host. By hand once: a labelled stone broken in survival
 @pass control: a torch drops; every host: the label (blank) and the note (with its Text) drop as item entities at the cell, the cell is air (20 of 20); piston line PASS (note dropped with Text, cell air); survival break drops the label
@@ -25,6 +29,8 @@ reject \[zlbs\] FAIL
 look the label drops are blank (no NBT), the note drops carry their Text
 
 ## SQ-LGM-03 | Potato Soup: with a bowl it comes out, without one the pot keeps it (pots 180, 183)
+@family server/jarsets/food
+@feature large_meals
 @group A
 @commands Place a Cooking Pot over a campfire, insert 2 potato, onion, milk bucket, bowl; wait 200 ticks
 @pass Potato Soup out, bowl consumed; without a bowl the pot holds the meal (LGM-03)
@@ -51,6 +57,8 @@ expect Slot: 6b?, id: "largemeals:potato_soup"
 reject Slot: 7b?, id: "minecraft:bowl"
 
 ## SQ-LGM-05 | knife kills drop racks of mutton (sheep at 190)
+@family server/entities/food
+@feature large_meals
 @group A
 @commands Summon 20 sheep, bot kills each with a knife in the main hand; again burning; again with a stone sword
 @pass about half drop a Raw Rack of Mutton; burning ones the Cooked Rack; none with the sword (LGM-05, 06)
@@ -75,6 +83,7 @@ look drops lines in order knife, knife burning, sword: about half of each knife 
 reject \[cdevtest\] verb=\S+ .*error=
 
 ## SQ-LGM-07 | Omurice feast: 4 bowls then the plate; full and part-eaten drops (block at 200)
+@feature large_meals
 @group A
 @commands `/setblock ~ ~ ~ largemeals:omurice_block`, bot right-clicks with bowls 5 times; break a full and a `[servings=2]` one
 @pass 4 Bowl of Omurice, then the plate leftover; full drops the feast item, part-eaten a bowl (LGM-09, 10)
@@ -107,6 +116,8 @@ look after the 4th bowl the block is the plate leftover (5th use); the setblock 
 reject \[cdevtest\] verb=\S+ .*error=
 
 ## SQ-LGM-08 | Roasted Rack feast from the pot, both ways; grid craft manual_only (pots 205, 208)
+@family server/blocks/food
+@feature large_meals
 @group A
 @commands Roasted Rack feast: pot with raw rack + 2 cooked rice + carrot + baked potato + bowl; then cooked rack + 2 rice + carrot + 2 baked potato + bowl; hand grid craft
 @pass each gives the feast (LGM-17); grid craft listed `_manual_only`
@@ -135,6 +146,8 @@ expect verb=recipes id=creativedelight:\S*roasted_mutton_rack\S*_manual_only res
 reject \[cdevtest\] verb=\S+ .*error=
 
 ## SQ-LOOT-01 | boot: loot engine banner once, tuning line equals the pre-split one
+@family server/load/loot
+@feature creative_loot
 @group A
 @commands Boot on the installed jars; read startup.log, the KubeJS server log and latest.log
 @pass `[creativeloot] core finished` once in startup.log; `[creativeloot] loaded` in latest.log; `global.LOOT ready`; the `[loot-tuning] N rules -> rewrote M tables (...)` line equals the baseline log's line; no `global.LOOT missing`, no `could not read`, no `queued loot rules failed`, no mixin error on LootModifierManagerMixin
@@ -153,6 +166,8 @@ kjsreject global\.LOOT missing|\[loot-tuning\] (could not read|disabled: missing
 shell a=$(grep -o '\[loot-tuning\] [0-9]* rules -> rewrote .*' logs/kubejs/server.log | tail -1); b=$(grep -o '\[loot-tuning\] [0-9]* rules -> rewrote .*' "$INST/kubejs/exported/baseline_loot_split_2026-11-17/server_2026-11-16.log" | tail -1 | sed 's/5 rules -> rewrote 184 tables (40 entries removed, 109 pools/6 rules -> rewrote 186 tables (42 entries removed, 111 pools/'); echo "now:  $a"; echo "want: $b"; [ "$a" = "$b" ]
 
 ## SQ-MT-02 | Quark nerfs in play: a killed sheep drops no wool; an iron golem still drops iron; a creeper breaks blocks
+@family server/entities/mobs
+@feature mob_block_tweaks
 @group A
 @commands `forceload add 760 700 800 740`; `/cdevtest kill 760 -60 700 minecraft:sheep n=10`; `/cdevtest kill 770 -60 700 minecraft:iron_golem n=3`; a 5 x 5 stone pad at 780 -61 700, `summon minecraft:creeper 780 -60 700 {Fuse:0s,ignited:1b}`, wait 2 s, `/cdevtest count 778 -61 698 782 -61 702 minecraft:stone`
 @pass sheep drops have mutton and no wool; golem drops have iron ingots; the stone pad has fewer than 25 stone left (the creeper is no longer in `Non Griefing Entities`)
@@ -178,6 +193,8 @@ reject verb=count .*n=25\b
 look sheep: mutton, no wool; golems: iron ingots; stone count below 25
 
 ## SQ-VTD7-02 | BlockRunner surface tags for Vintage and salt blocks
+@family server/data/food
+@feature vintage_delight
 @group A
 @commands `/dumptags` (block): `blockrunner:surface/wood` has `vintagedelight:peanut_crate`; `blockrunner:surface/soft` (0.88x) has `oat_bale`, `oat_bag`, `minecraft:hay_block`, `salt:salt_block`, `vintagedelight:salt_block` (owner decision 2026-11-02, kept 2026-11-03); `salt:raw_rock_salt_block` is in `natural_rough`, not `soft`; `constructed_brick` has `vintagedelight:salt_bricks`; `constructed_smooth` has `smooth_salt_block`; `confectionery` has `cheese_pizza`; log line `BlockRunner tier overlaps` reports 0
 @pass all present, 0 overlaps
@@ -207,6 +224,8 @@ expect verb=tag kind=block tag=blockrunner:surface/confectionery n=\d+ ids=.*vin
 reject verb=\S+ .*done=0
 
 ## SQ-NSM-01 | seasonings after the move (static half; crafting, overlay, eat bonus and JEI page are client)
+@family server/jarsets/pack
+@feature namespace_move
 @group A (no old save)
 @commands Season a food with each of the 5 seasonings (crafting), hover, eat; JEI Seasoning page (client); the server half reads the seasoning recipes and the seasonable tags
 @pass Tooltip lines, the overlay on the icon, the eat bonus and the JEI page all work; `/data get entity @s SelectedItem` shows `creativedelight:<seasoning>` in `Seasonings`; the server half: seasoning recipes and the pepper, chili and cheese seasonable tags are non-empty. An old seasoned stack losing its lines is an accepted loss (no row)
@@ -231,6 +250,8 @@ reject \[cdevtest\] verb=\S+ done=0
 reject flavorable.*creativeengineering:
 
 ## SQ-PFS-03 | 
+@family server/perf
+@feature perf_suite
 @group A
 @commands `pbot path bot1 <x+500> 200 <z> 1.5`; after 20 s grep `perf/bot/ticks-*.csv` for `path_done:bot1`; status lines' chunk column; `pbot census t`
 @pass `path_done` after about 334 ticks; loaded chunks follow; `perf/bot/census-t.json` written
@@ -256,6 +277,8 @@ reject \[cdevtest\] .*done=0
 look the status lines' chunk column follows the bot (perf/bot/ticks-*.csv); path_done near tick 334 of the path
 
 ## SQ-PF-01 | 
+@family server/perf
+@feature perf
 @group A
 @commands Boot; `/cdevperf status` (PF-14)
 @pass Recording `ce` running; all 10 events recorded; hooks: all run except possibly chunk wait; KubeJS handlers wrapped > 0; no mixin warning for the 9 perf mixins
@@ -278,6 +301,8 @@ expect (?<!not )recorded: \S
 look the recorded list holds all 10 events (no "not recorded:" line); a hooks line naming only the chunk wait is fine
 
 ## SQ-PF-02 | /cdevperf dump and the perf report
+@family server/perf
+@feature perf
 @group A
 @commands After 2 min, `/cdevperf dump smoke`; copy the file here, `python3 tools/perf/perf_report.py <file>` (PF-15)
 @pass Chat says saved; the report's "Measured by the pack's hooks" has ticks, a row per dimension, handlers as `server_scripts:<file>:<line>`, entity and block entity types
@@ -303,6 +328,8 @@ shell python3 -I $INST/tools/perf/perf_report.py {PFF} > ../pf02_report.txt 2>&1
 look rows/SQ-PF-02.shell.txt: ticks, a row per dimension, handlers as <script pack>:<file>:<line> (jar scripts since the carve), entity and block entity types (the pig, the hopper)
 
 ## SQ-POT-02 | 
+@family server/load/farming
+@feature flower_pots
 @group A
 @commands `forceload add 290 290 350 310`, wait 5 s, `/pottest all`, wait for `PP-DONE`
 @pass `PASS PP-01` (vanilla pot = map), `PASS PP-02` for the framed and hanging pots; `PP-SUM` lines give per-holder counts close to [flower_pots.md](../flower_pots.md) 1
@@ -322,6 +349,8 @@ shell grep -aE '\[pottest\] .*PP-SUM' logs/latest.log | cut -c1-200 | head -30
 look PP-SUM per-holder counts close to flower_pots.md section 1 (probe copied fresh from tools/flower_pot_test/pot_probe.js)
 
 ## SQ-POT-03 | /pottest all: no PP-03 exception on any holder (F1 struck: the Another Furniture planter box passes too)
+@family server/load/farming
+@feature flower_pots
 @group same run (probe copied fresh from `tools/flower_pot_test/pot_probe.js`)
 @commands grep `PP-03`; for any FAIL read the `stack` field of that row in `kubejs/exported/blocks/pot_probe.json`
 @pass `PASS PP-03` for every holder, 0 `minecraft:hanging_roots` exceptions (Immersive Weathering wall roots no longer get `facing=up`: hanging roots against the top of a holder do nothing); planter box and fungi caps pass (F1 struck)
@@ -341,6 +370,8 @@ count \[pottest\] PASS PP-03: >= 12
 reject (?i)\[pottest\] .*ClassCastException
 
 ## SQ-POT-04 | accepted plants come back when the holder breaks
+@family server/load/farming
+@feature flower_pots
 @group same run
 @commands grep `PP-04`
 @pass `PASS PP-04` for every `pot` holder: an accepted plant comes back when the holder breaks; `beautify:hanging_pot` rows carry `toggle: true` (the second click takes the plant back, the probe replants once) and drop the pot plus the plant
@@ -360,6 +391,8 @@ reject \[pottest\] FAIL PP-04: floralench:large_pot .*\[(?!1x floralench:large_\
 count \[pottest\] PASS PP-04: >= 1
 
 ## SQ-POT-04v | hand check: vanilla flower pot with Gossypium and IE hemp seed gives the plant back on a survival break
+@family server/player/farming
+@feature flower_pots
 @group A
 @commands Survival: place a flower pot, plant `miners_delight:gossypium`, break it by hand; same with `immersiveengineering:seed` (makes `immersiveengineering:potted_hemp`); also one explosion (`/summon tnt`) next to a third potted one
 @pass Each break drops `minecraft:flower_pot` plus the plant (gossypium, or the IE hemp seed); the explosion drops what survives it, not air
@@ -391,6 +424,8 @@ reject \[cdevtest\] .*(done=0|error=)
 look the two `verb=state` lines: does each pot hold the plant (a potted_* id) or stay minecraft:flower_pot (refused, then nothing to lose)? A held plant must come back in the `verb=break drops=` line (flower_pot:1 plus the plant); flower_pot:1 alone on a filled pot = item loss. The explosion half of the row text is not automated
 
 ## SQ-POT-05 | 
+@family server/load/farming
+@feature flower_pots
 @group same run
 @commands `python3 tools/flower_pot_audit.py` after copying both files back
 @pass Planter column: wheat seeds, cactus, sugar cane, nether wart, oak sapling, red mushroom `Y` (survive on the planter); silt pot column = the `FlowerBlock` plants; "Probe against prediction" lists only explainable rows (Supplementaries special models, Floral doubles)
@@ -403,6 +438,8 @@ shell cp kubejs/exported/blocks/flower_pots.json kubejs/exported/blocks/pot_prob
 look planter column: wheat seeds, cactus, sugar cane, nether wart, oak sapling, red mushroom Y; silt pot column = the FlowerBlock plants; Probe against prediction lists only explainable rows (Supplementaries special models, Floral doubles). The copy overwrites the instance dumps on purpose (the audit reads them there)
 
 ## SQ-PS15B-13 | layers fall and stack: snow 3 onto 2 -> 5, snow 3 onto 7 -> snow block + 2 above, salt 2 onto 7 -> salt block (9 layers = 1 block), bamboo 3 onto 3 -> full 6, sawdust onto air -> lands, snow into water -> snowballs
+@family server/blocks/pack
+@feature creative_devtools
 @group A
 @commands Each pile sits on a stone block 4 above the ground (or over a water pool); the stone is removed and the pile falls onto the ground pile below
 @pass the merged states as in the title (one `say` line each); the water case leaves 3 snowballs as an item entity and no snow
@@ -448,6 +485,8 @@ expect ps15b13 water drop 3 snowballs
 > fill 1299 -61 1299 1316 -61 1301 minecraft:grass_block
 
 ## SQ-PS15B-26 | in-place and rename saves of an own toml apply about 1 s later without a command, one reload each
+@family server/jarsets/pack
+@feature creative_devtools
 @group A
 @commands Boot line `config watcher on`; Compat `[debug.passthrough] timing` true by an in-place save (truncate + write, count 2: Forge missed it), then false by `sed -i` (rename); one appended blank line to Common's toml (a single write: Forge's own watcher would also have fired)
 @pass boot: `[creativecommon] config watcher on: N own config file(s)`; each save gives exactly one `[creativecommon] <file> reloaded` line within 3 s; `[passthrough-timing]` lines start after the first save and stop after the second; one line (not two) for Common's append
@@ -480,6 +519,8 @@ reject reload failed
 look `[passthrough-timing]` lines appear during the 400-tick warp and none after the `ps15b26 after rename save` line; the two counts above were taken before the restore
 
 ## SQ-RB-21 | Copper Pot recycles a bowl-food ingredient's bowl into the container (1 meal)
+@family server/entities/food
+@feature remainder_buffer
 @group A
 @commands `/setblock` a lit campfire and `miners_delight:copper_pot` on it; `/data merge block` the pot's slots 0-3 with a bowl-served FD cooking recipe that takes a bowl-food ingredient (probe the recipe manager for a `farmersdelight:cooking` recipe whose ingredient has a bowl remainder and whose container is a bowl), container slot (5) empty; wait for one cook; `/data get block`. Repeat with 3 meals' inputs and 1 bowl in slot 5
 @pass First case: slot 6 holds the plated meal, slots 5 and 7 empty, no item entity near the pot. Second (rule of 2026-11-03, remainder_buffer.md 3.8): recycled bowls stack in slot 5 up to 64, slot 7 holds only non-bowl leftovers; every bowl accounted for (bowls before = slot 5 + slot 7 + meals plated)
@@ -519,6 +560,8 @@ look the probe's recipe (potrecipe line) takes a bowl food; slot 6 holds the pla
 look tick warp {S5PC}+300 ticks replaces the old real-time wait (cook time + 15 s)
 
 ## SQ-RE-31 | pressure chamber: 8 coal blocks per diamond (was 9), 4 per diamond shard
+@family server/data/tech
+@feature recipes_engineering
 @group A
 @commands `/cdevtest makes minecraft:diamond`; `/cdevtest bytype pneumaticcraft:pressure_chamber max=400`
 @pass a `pneumaticcraft:pressure_chamber` recipe makes `minecraft:diamond*1` from 8 coal blocks (the ingredient shows `minecraft:coal_block`; the count is in `part=fields` or the JSON); the shard recipe from 4 is unchanged
@@ -534,6 +577,7 @@ expect verb=bytype id=creativeengineering:pcpressurechamber/4_coal_block_to_diam
 look the coal block count of the diamond recipe is 8 (rdetail the id from the makes line; part=fields or the dumped JSON)
 
 ## SQ-RFX-02 | recipe ids: count unchanged, moves exactly the Compat, Magic and Labels sets
+@family server/data/food
 @group A
 @commands `/dumpall`; `python3 $INST/tools/dump_diff.py recipes $INST/kubejs/exported/baseline_rules_p3a_2026-11-17 kubejs/exported --move creativeengineering=creativecompat --move creativeengineering=creativemagic --move creativeengineering=creativelabels`
 @pass `RECIPES_SAME` (same count, no unexplained id); `moved creativeengineering -> creativecompat` about 380 (feature ports 377, misc mods, flower pots, the Fertile Soil pot soil), `-> creativemagic: 14` (dragon breathing), `-> creativelabels: 7` (3 shaped, 4 note specials); Equipment, Devtools, Worldgen, Loot and Engineering ids unchanged (they were already bound by their `recipes(...)` wrappers)
@@ -552,6 +596,7 @@ shell B="$INST/kubejs/exported/baseline_rules_p3a_2026-11-17"; d() { python3 "$I
 look only the lines of the pack-dump comparison (< pack dump only, > scratch server only) need an explanation; a few from jars built after 2026-11-19 are expected
 
 ## SQ-RFX-30 | tags: floats, planter box, flower box, flower and loot tags equal the baseline after the move
+@family server/data/farming
 @group A
 @commands `/dumpall`; `python3 $INST/tools/dump_diff.py tags $INST/kubejs/exported/baseline_rules_p3a_2026-11-17 kubejs/exported --rename creativeworldgen:loot/=creativeloot:loot/` (or against the dump of the commit c65c5871 jars)
 @pass `TAGS_SAME` for `creativecompat:physics/floats`, `creativecompat:flower_box_plants`, `another_furniture:planter_box_placeables`, `minecraft:flowers`, `minecraft:small_flowers`, `minecraft:tall_flowers`, `creativeloot:loot/chalk` and `creativeloot:loot/golden_food`; any other tag line is explained in the run doc
@@ -570,6 +615,7 @@ shell B="$INST/kubejs/exported/baseline_rules_p3a_2026-11-17"; d() { python3 "$I
 look only the lines of the pack-dump comparison (< pack dump only, > scratch server only) need an explanation; a few from jars built after 2026-11-19 are expected
 
 ## SQ-RFX-31 | float tag members: the wild plants and Botania special flowers float, bees and hummingbirds lose them
+@family server/data/farming
 @group A
 @commands `/cdevtest tag item creativecompat:physics/floats`, `/cdevtest tag item minecraft:flowers`
 @pass the floats tag lists wild plants (for example `wild_onions` ids of the Delight crops), `botania` special flower ids (with Botania), `immersive_weathering:flower_crown` and the azalea leaf and flower piles; `minecraft:flowers` lists none of the `wild_` items, no Botania special flower, no flower crown
@@ -585,6 +631,7 @@ shell ! grep -nE "(ERROR|Error).*flower_tags" logs/kubejs/server.log
 look the floats tag member list (wild plants, special flowers, crown, piles) and the flowers list without them
 
 ## SQ-RFX-32 | loot tag probe: the chalk tag holds the chalks and the box, under creativeloot
+@family server/data/food
 @group A
 @commands `/cdevtest tag item creativeloot:loot/chalk`, `/cdevtest tag item creativeloot:loot/golden_food`, `/cdevtest tag item creativeworldgen:loot/chalk`
 @pass the chalk tag lists every chalk stick and the chalk box, the golden food tag lists the golden apple, golden carrot and Golden Food's plain golden foods; the `creativeworldgen:loot/chalk` probe shows an empty or missing tag
@@ -600,6 +647,7 @@ reject verb=tag kind=item tag=creativeworldgen:loot/chalk n=[1-9]\d*
 look the two creativeloot lists are full and the worldgen id has no members
 
 ## SQ-RFX-09 | food values: the absolute rows give the same foods
+@family server/load/food
 @group A
 @commands After SQ-RFX-08's `/dumpall`: `python3 $INST/tools/dump_diff.py food $INST/kubejs/exported/baseline_rules_p3b_2026-11-17 kubejs/exported`
 @pass `FOOD_SAME`: Delightful's 17 foods (3.8.1 hunger and saturation), the Bellini Cocktail (one Heal Aura 10 s) and Ghost Charcoal (0 hunger, always edible, Wither 5 s, Fire Resistance 3 min) as before
@@ -613,6 +661,7 @@ look the two creativeloot lists are full and the worldgen id has no members
 shell python3 "$INST/tools/dump_diff.py" food "$INST/kubejs/exported/baseline_rules_p3b_2026-11-17" kubejs/exported > rfx09_food.txt; tail -25 rfx09_food.txt; ! grep -E '^(CHANGED|ONLY_BASE|ONLY_NEW) (delightful:[a-z_]+|fruitsdelight:bellini_cocktail|vintagedelight:ghost_charcoal)\b' rfx09_food.txt | grep -vE '^CHANGED [^ ]+: (name|tags)(, (name|tags))*$'
 
 ## SQ-RFX-13 | Engineer's Delight wheat flour merges into Create's
+@family server/data/farming
 @group A
 @commands Fake player holding 5 `tmted:wheat_flour`; wait a second; read the player's inventory
 @pass the stack becomes 5 `create:wheat_flour`; `tmted:wheat_flour` stays hidden in JEI (removed items); recipes that took or made it take or make Create's flour (SQ-RFX-08 grep 0)
@@ -632,6 +681,7 @@ expect create:wheat_flour
 reject (Unknown (item|block|block type|entity)|does not (have|accept)|Incorrect argument for command|Unknown or incomplete command|That position is not loaded|No player was found|no such bot|no such item|Invalid (block state|tag)|\[(zq|s5)\] (error|no player)|\[cdevtest\] .*(done=0|error=))
 
 ## SQ-RFX-19 | recipes, tags and foods unchanged after the Brewing swap and the Compat JEI tag move
+@family server/data/food
 @group A
 @commands `/dumpall`; `dump_diff.py recipes`, `tags` (as SQ-RFX-08, -11) and `food` (as SQ-RFX-09) against the baselines
 @pass `RECIPES_SAME` with the P3a moves only; `TAGS_SAME` apart from the P3a renames (the `creativecompat:jei/*` tags are filled from Compat's pack now, same members); `FOOD_SAME` (the 44 alcoholic drinks through absolute rows: hunger 1, saturation 0, always edible, Intoxication hidden, Nausea unless Tipsy)
@@ -657,6 +707,7 @@ shell B="$INST/kubejs/exported/baseline_rules_p3a_2026-11-17"; d() { python3 "$I
 look only the lines of the pack-dump comparison (< pack dump only, > scratch server only) need an explanation; a few from jars built after 2026-11-19 are expected
 
 ## SQ-RFX-24 | /ccaltime date backward moves the vintage clock (Vinery registers with Calendar)
+@family server/load/farming
 @group A
 @commands `[time.wine] clock = SUN`; `/wine time`; `/ccaltime date add 10 days`; `/ccaltime date set 1 early_spring 1 6:00 am`; `/wine time`
 @pass the date command's output ends with `wine clock moved back` (not `no wine clock registered`); the second `/wine time` shows the clock moved back by the same days
@@ -674,6 +725,7 @@ look the two `/wine time` lines: the second clock value smaller by the move
 reject (Unknown (item|block|block type|entity)|does not (have|accept)|Incorrect argument for command|Unknown or incomplete command|no wine clock registered|Unknown unit)
 
 ## SQ-RFX-27 | old ids in NBT on a fresh world resolve through the aliases (mooblooms, camera bags)
+@family server/blocks/food
 @group A
 @commands Fresh world, new jars: `> setblock 20 -61 0 chest{Items:[{Slot:0b,id:"more_mooblooms:moobloom_spawn_egg",Count:1b},{Slot:1b,id:"creativeengineering:leather_camera_bag",Count:1b},{Slot:2b,id:"creativeengineering:iron_camera_bag",Count:1b},{Slot:3b,id:"creativeengineering:netherite_camera_bag",Count:1b},{Slot:4b,id:"exposure_extras:camera_bag",Count:1b}]}`; `> data get block 20 -61 0 Items`; `> setblock 22 -61 0 spawner{SpawnData:{entity:{id:"more_mooblooms:moobloom"}}}`; `> data get block 22 -61 0 SpawnData`
 @pass the chest lists `moremooblooms:moobloom_spawn_egg`, `exposureextras:leather_camera_bag`, `exposureextras:iron_camera_bag`, `exposureextras:netherite_camera_bag`, and in slot 4 a second `exposureextras:leather_camera_bag` from the old plain `exposure_extras:camera_bag` (owner R2 2026-11-21) (5 stacks, none `minecraft:air`); the spawner keeps a moobloom; boot log: `[swaps] N permanent alias(es) in the active registries` (N counts these 6 ids among the rest)
@@ -694,6 +746,7 @@ expect moremooblooms:moobloom
 reject (Unknown (item|block|block type|entity)|Incorrect argument for command|Unknown or incomplete command|\[swaps\] unresolved exposure_extras:camera_bag)
 
 ## SQ-ROLL-03 | chopsticks lengthen the off-hand food's effects 1.5x (Glowing Calamari Roll; bot at 150)
+@feature roll_delight
 @group A
 @commands Bot: hunger 19 (`pbot hunger <bot> 19`), main hand `roll_delight:chopsticks`, off hand `farmersdelight:cooked_rice`, use until eaten; `/data get entity @p foodLevel`; `/data get entity @p ActiveEffects`; `/data get entity @p SelectedItem`
 @pass hunger 20 (capped), no Comfort (cooked rice has none; use a Comfort food to check the 1.5x duration), chopsticks Damage 1 (ROLL-07)
@@ -730,6 +783,7 @@ look each ActiveEffects Duration is 1.5x the roll's own (effects= of the verb=fo
 reject \[cdevtest\] verb=\S+ done=0
 
 ## SQ-ROLL-05 | Legendary Roll Medley servings by empty hand, dirt, chopsticks (medley at 155)
+@feature roll_delight
 @group A
 @commands `/setblock ~ ~ ~ roll_delight:legendary_roll_medley`; bot right-clicks with an empty hand 9 times, counting items; again with a held dirt block; then with chopsticks at hunger 10
 @pass 3 mushroom slices, 3 Salmon Maki, 2 Tobiko in that order, then the plate stays (servings 0) and the 9th click breaks it for a bowl; held dirt places against it; chopsticks eat one serving in place, 1 damage (ROLL-10, ROLL-14, ROLL-18)
@@ -775,6 +829,7 @@ reject \[cdevtest\] .*done=0
 look the nine SelectedItem lines: 3 mushroom slices, 3 Salmon Maki, 2 Tobiko, then nothing (plate at servings 0), the 9th click breaks it (the bowl in the verb=items line); chopsticks: food above 10 in the verb=player line, the medley state one serving lower, SelectedItem Damage 1
 
 ## SQ-ROLL-06 | Mythical Roll Medley drops its servings and a bowl (medley at 160)
+@feature roll_delight
 @group A
 @commands `/setblock ~ ~ ~ roll_delight:mythical_roll_medley[servings=5]`, break it in survival
 @pass drops the 5 servings still on the plate (2 Nether Rolls, 3 Golden Roll Slices) and 1 bowl; at `[servings=8]` the medley itself (ROLL-11)
@@ -798,6 +853,7 @@ look the drops= line with the bowl (servings=5): 2 Nether Rolls and 3 Golden Rol
 reject \[cdevtest\] verb=\S+ done=0
 
 ## SQ-ROLL-07 | Wrapped Chopsticks block: add 3, take 4, break at 3 (block at 165)
+@feature roll_delight
 @group A
 @commands `/setblock ~ ~ ~ roll_delight:wrapped_chopsticks`; bot uses wrapped chopsticks on it 3 times, then empty hand 4 times; place again with `[chopsticks=3]` and break
 @pass 4 pairs, then 4 plain Chopsticks back and the block gone; breaking at 3 drops 3 Wrapped Chopsticks (ROLL-12)
@@ -833,6 +889,7 @@ expect \[cdevtest\] verb=break drops=roll_delight:wrapped_chopsticks:3
 reject \[cdevtest\] verb=\S+ done=0
 
 ## SQ-ROLL-08 | frogspawn: shears drop it, a hand does not (on water at 170)
+@feature roll_delight
 @group A
 @commands `/setblock ~ ~ ~ minecraft:frogspawn` on water; break with shears in survival; again by hand
 @pass shears: 1 frogspawn item; hand: nothing (ROLL-05)
@@ -856,6 +913,8 @@ expect \[cdevtest\] verb=break drops=- stacks=0
 reject \[cdevtest\] verb=\S+ done=0
 
 ## SQ-RPI-02 | ladder.json seeded from defaultconfigs
+@family server/load/food
+@feature raspberry_pie
 @group A
 @commands Same boot: `ls saves/<world>/serverconfig/solraspberrypie/ladder.json`; `diff` it with `defaultconfigs/solraspberrypie/ladder.json`
 @pass file exists, identical (seeded from defaultconfigs)
@@ -869,6 +928,8 @@ bootexpect Seeded .*ladder\.json from .*defaultconfigs
 shell L=$(sed -n 's/^level-name=//p' server.properties); ls -l "$L"/serverconfig/solraspberrypie/ladder.json && diff "$L"/serverconfig/solraspberrypie/ladder.json defaultconfigs/solraspberrypie/ladder.json && echo IDENTICAL
 
 ## SQ-RPI-06 | Raspberry Pie recipes loaded (CD half waits for a Creative Delight rebuild)
+@family server/data/food
+@feature raspberry_pie
 @group A
 @commands `/kubejs` probe or JEI dump: recipes of type `solraspberrypie:diet_book` and `solraspberrypie:liquid_diet_log` loaded; `/zq recipes food_book` (`diet_log.js` loads from the pack's `kubejs/data/creativedelight/kubejs/`, no rebuild needed)
 @pass both Raspberry Pie recipes load; Apple Pie's `solapplepie:food_book` recipe is removed (0 matches), no NCH remove error
@@ -894,6 +955,7 @@ shell grep -n "solapplepie:food_book" logs/kubejs/server.log | head; grep -cE "N
 look record whether a `verb=recipes id=solapplepie:food_book` line is still present (expected until the CD rebuild; the recipes food_book call lists it)
 
 ## SQ-RPI-07 | /solrp reset clears the Apple Pie food list and the Raspberry Pie diet cap
+@feature raspberry_pie
 @group A
 @commands Fresh world, bot `<name>`: `/solrp reset <name>`; `/data get entity <name> ForgeCaps` (#30)
 @pass "Reset the diet of 1 players"; the bot gets "Your diet was reset"; Apple Pie's food list has `foodsEaten` 0, an empty `foodList` and an empty `solrp_gateFoods`; Raspberry Pie's `diet` cap has `maxDiversity` 0 and empty `slots` and `drinks`
@@ -935,6 +997,8 @@ reject \[cdevtest\] verb=pbot\.\S+ bot=rp7 error=
 look ForgeCaps after the reset: Apple Pie food list foodsEaten 0, foodList [] and solrp_gateFoods []; solraspberrypie:diet maxDiversity 0, slots [], drinks []; zc4 sol counts 0 after (3 before)
 
 ## SQ-SALT-08 | rain dissolving off: nothing dissolves in rain, water still dissolves
+@family server/load/food
+@feature item_merges
 @group A
 @commands `config/creativedelight-common.toml` `[salt.Dissolving] SaltDissolvingInRain = false` (and the `configs_edited/root_config/` copy; salt-common.toml was carried there, salt.md 6 S10): `/weather rain`, `randomTickSpeed 300`, a Salt Block, a Salt Layer, salt ore and a Vintage salt brick in open sky (not a snowing biome) for 2 min; then beside a water source
 @pass Existing test: None dissolve in rain; the layer and the Salt Block beside water still dissolve

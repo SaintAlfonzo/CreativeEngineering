@@ -4,6 +4,8 @@
 
 @@section 1
 @@title SQ-FCK farming and cooking batch, 2026-11-07 ([plan_farming_cooking_batch.md](../plan_farming_cooking_batch.md); jars to build and install first: Common, Engineering, Delight, Compat, Brewing, Worldgen; none installed)
+@@family server/player/farming
+@@feature bee_nests
 @@date 2026-11-07
 @@jars creativecommon creativedelight creativeworldgen powergrid
 @@sources feature_writeup/old_plans_need_execute/plan_farming_cooking_batch.md
@@ -56,6 +58,7 @@ reject \[cdevtest\] .*done=0
 look the blacklist tag the row means may be the item or the block tag (both printed)
 
 ## SQ-FCK-02 | pack config: [dandelion_maturing] richSoilTicks = 10, fertileSoilTicks = 5 (fresh-config half: c3_ch1.qb)
+@family server/load/farming
 @group A
 @commands `grep -A6 "dandelion_maturing" config/creativedelight-common.toml` on a fresh config dir and on the pack config
 @pass `richSoilTicks = 10`, `fertileSoilTicks = 5`
@@ -66,6 +69,7 @@ shell grep -A6 "dandelion_maturing" config/creativedelight-common.toml | grep -E
 shell grep -qE "^\s*richSoilTicks = 10" config/creativedelight-common.toml && grep -qE "^\s*fertileSoilTicks = 5" config/creativedelight-common.toml
 
 ## SQ-FCK-03 | copper pot on a lit campfire cooks bone broth from bone + glow lichen
+@family server/blocks/farming
 @group A
 @commands Copper pot on a lit campfire; `/data merge block` slot 0 `minecraft:bone`, slot 1 `minecraft:glow_lichen`, container slot `minecraft:bowl`; wait 15 s
 @pass bone broth x2 in the output (the recipe has 2 ingredients, under the pot's 4)
@@ -82,6 +86,7 @@ expect farmersdelight:bone_broth
 look the second data get shows bone broth in the meal or output slot (row says x2: one bone and one lichen make one cook; judge the count against the recipe yield). If the first data get shows the items under another key than Inventory.Items, the merge missed: BATCH-FAULT
 
 ## SQ-FCK-04 | canned oatmeal: two recipes (6 oatmeal; 3 oatmeal + sugar), none with salt or bone broth
+@family server/data/farming
 @group A
 @commands Recipe probe for output `creativeengineering:canned_oatmeal`
 @pass two recipes: 6 oatmeal; 3 oatmeal + 1 sugar (`_sugar`); none with salt or bone broth (CN-12)
@@ -98,6 +103,7 @@ reject \[cdevtest\] .*done=0
 look two crafting recipes (plain and `_sugar`): 6 oatmeal; 3 oatmeal + sugar
 
 ## SQ-FCK-05 | peanut crop age 7: magic peanut about 10 in 20000 rolls, never over 30
+@family server/blocks/farming
 @group A
 @commands Loot probe `vintagedelight:blocks/peanut_crop` with `age=7`, 20000 rolls
 @pass magic peanut about 10 times (0.05 %), never more than 30
@@ -114,6 +120,7 @@ reject verb=loot .*done=0
 look magic peanut about 10 (0.05 %)
 
 ## SQ-FCK-06 | 3 rich soil -> 1 mulch block, id fertile_soil_from_rich_soil_manual_only
+@family server/data/farming
 @group A
 @commands Recipe probe for output `immersive_weathering:mulch_block`
 @pass a shapeless 3 `farmersdelight:rich_soil` -> 1, id `..._fertile_soil_from_rich_soil_manual_only` (RW-31)
@@ -129,6 +136,7 @@ expect verb=rdetail id=\S*fertile_soil_from_rich_soil_manual_only serializer=min
 reject \[cdevtest\] .*done=0
 
 ## SQ-FCK-07 | glow lichen in a 9x9-chunk plains box about 3x the control boot (c3_b2.qb, SQ-FCK-07c); no lichen codec error
+@family server/worldgen/features
 @phase worldgen
 @group B (fresh world)
 @commands Fresh world, pregen a 9x9 chunk area around 0,0 in a plains / forest seed; count `minecraft:glow_lichen` blocks (`tools/farm_worldgen_probe.js` block census or WorldEdit `//count`); same on a control boot with the two `kubejs/data/minecraft/worldgen/*/glow_lichen.json` files moved out
@@ -161,6 +169,7 @@ shell python3 -I -c "import json,sys; t=lambda p:sum(json.load(open(p+v+'.json')
 look RECORD the ratio line: documented about 3x or more (FL-15)
 
 ## SQ-FCK-08 | hamimelon and Mini Cantaloupe in desert and badlands about 2.5x the control (c3_b2.qb, SQ-FCK-08c); rules list the _common features
+@family server/worldgen/features
 @phase worldgen
 @group B (fresh world)
 @commands Pregen 25x25 chunks in `minecraft:desert` and `minecraft:badlands` (two seeds); count `fruitsdelight:hamimelon` and the Mini Cantaloupe block; control with the two `_common` placed features removed from wild_crops.json
@@ -207,6 +216,7 @@ shell python3 -I -c "import json,sys; t=lambda p:sum(json.load(open(p+v+'.json')
 look RECORD the ratio line: documented about 2.5x (CR-111); the counts are small (a patch is several blocks), so the shell only asks for 1.7
 
 ## SQ-FCK-09 | each of the 21 A12 feast cans has one recipe: its feast block item plus an empty can
+@family server/data/farming
 @group A
 @commands Recipe probe for each of the 21 new feast cans (`canned_pizza` ... `canned_stuffed_bell_peppers`); `[cans] registered N generated cans` in the startup log
 @pass each of the 19 feast cans has one recipe: its feast block item + an empty can (the legendary and mythical roll medley cans were removed, 21 -> 19); `[cans] registered N generated cans` prints N (301 in r1126q; the 2026-11-12 baseline of 307 predates the 2026-11-22 removals and is not asserted) (CN-10)
@@ -345,6 +355,7 @@ expect verb=items items=(\S*,)?minecraft:honeycomb:6\b
 reject \[cdevtest\] .*done=0
 
 ## SQ-FCK-13 | dispenser shears a full nest: 6 honeycomb, then 3 with the multiplier at 1 (read live)
+@family server/blocks/farming
 @group A
 @commands Dispenser with shears facing `bee_nest[honey_level=5]`, pulse; set the key to 1, refill, pulse
 @pass 6 honeycombs, then 3
@@ -565,6 +576,7 @@ reject \[cdevtest\] .*done=0
 look the count box is the top layer only (y -59): n=0 means no top halves left; tag is creativedelight:crops/harvest_from_bottom since 2026-11-09
 
 ## SQ-FCK-19 | Supplementaries Doormat: one recipe, two straw in a row
+@family server/data/farming
 @group A
 @commands `cdevtest makes supplementaries:doormat`; `cdevtest rdetail doormat_from_straw`
 @pass one recipe makes the doormat, `creativecompat:shaped/doormat_from_straw` (or the id NCH gives), ingredients 2 `farmersdelight:straw` (owner, 2026-11-17)
@@ -580,6 +592,7 @@ expect verb=rdetail id=\S*doormat_from_straw serializer=\S+ result=supplementari
 reject \[cdevtest\] .*done=0
 
 ## SQ-FCK-20 | idle random ticks: grown or finished states claim no random ticks; their growing states still do
+@family server/blocks/farming
 @group A
 @commands Row z 1200 (stopped): tomato vines age 3 (FD, Supplementaries rope and stick, treated stick), rice age 3 with panicles above, the six colonies age 3, hemp `growth=top0`, strawberry bush age 6, adzuki age 6, waxed stone lantern, fully mossed deepslate lantern, poppy and wither rose bushes; row z 1203 (growing): tomato age 2, rice without panicles, brown colony age 2, hemp `bottom4`, strawberry age 5, adzuki age 5, bare stone lantern; `cdevtest randomtick` once over each row; grep latest.log `[perf] idle random ticks`
 @pass stopped row `block_ticks=0`, growing row `block_ticks=7`; one `[perf] idle random ticks: 35 rules on 33 blocks` line (34 on 32 plus Delight's own `1 rules ... creativedelight=1` line once the treated-stick rule is Delight's), no `idleRandomTickRules: skipped` (random_tick_audit.md rows 1-7, 9, 11, 12)
@@ -700,6 +713,8 @@ look a climb is 30% per try: 10 tries miss about 3 runs in 100; a rope still the
 @superseded perf suite scenario C04 (perf_suite.md), not a scratch row
 
 ## SQ-AZW-01 | rerun: azalea trees grow quark:azalea_log; logs stay azalea; 4 woods merged into oak; no item_dict Missing (sunflower_stem)
+@family server/worldgen/features
+@feature melting
 @phase worldgen
 @group A
 @commands `/place feature minecraft:azalea_tree` x3; bone meal a `minecraft:azalea` on moss; `/give @p quark:azalea_log 4`; grep latest.log `[removedWoods]`
@@ -739,6 +754,8 @@ expect verb=pbot.inv bot=m3 slot=\d+ item=quark:azalea_log\*4
 reject \[cdevtest\] .*done=0
 
 ## SQ-AZW-02 | each azalea output has a recipe; Azalea Spice Rack places and drops itself
+@family server/player/gameplay
+@feature melting
 @group A
 @commands Recipe probe outputs `quark:azalea_planks`, `quark:vertical_azalea_planks`, `everycomp:bd/quark/azalea_picture_frame`, `creativedelight:azalea_spice_rack`, `_tool_rack`, `_fruit_basket`, `railways:track_quark_azalea`; give, place and break an Azalea Spice Rack
 @pass each has a recipe; the rack places and drops itself
@@ -771,6 +788,8 @@ reject \[cdevtest\] .*done=0
 look if the rack does not place on a wall face, retry is a batch fault (rack wants a floor or counter): judge from `use` result
 
 ## SQ-AZW-03 | azalea log on the cutting board strips to the stripped log plus Immersive Weathering azalea bark
+@family server/data/gameplay
+@feature melting
 @group A
 @commands Give an oak log then an azalea log; strip an azalea log on the Cutting Board with an axe
 @pass no swap either way; stripping gives Immersive Weathering azalea bark (RW-29)
@@ -786,6 +805,8 @@ reject verb=rdetail .*done=0
 look the line for the quark:azalea_log input (not the hollow log) lists the stripped log and the bark (chance 0.5)
 
 ## SQ-MG-22 | coffee bush on basalt breaks on its first random tick, wheat untouched, no Wither Roots
+@family server/blocks/food
+@feature item_merges
 @group A
 @commands Grep latest.log for `CoffeeBushRemovedMixin`; `/setblock` `farmersrespite:coffee_bush` on basalt with wheat 1 block away; `randomTickSpeed 300`, wait 10 s
 @pass no mixin error; the bush is gone, Rustic Delight coffee items (or nothing for a young bush) on the ground, the wheat untouched, no Wither Roots (MG-49)
@@ -815,6 +836,8 @@ reject \[cdevtest\] .*done=0
 look the randomtick box is the bush only (the wheat stays age 3); items: Rustic Delight coffee items or none
 
 ## SQ-MG-23 | 2 pack merges; Twigs azalea flowers turn into IW flowers; no recipe makes Twigs' item
+@family server/player/food
+@feature item_merges
 @group A
 @commands Grep logs for `[itemMerges] 4 pack merges registered`, `IwAzaleaFlowersPlaceMixin`; recipe probe output `immersive_weathering:azalea_flowers` and any `twigs:azalea_flowers`; give 3 `twigs:azalea_flowers`
 @pass 4 pack merges (rocky dirt, azalea flowers, two Little Logistics components); no mixin error; Twigs' flowering-azalea recipes make IW flowers; no recipe makes Twigs' item; the stack becomes 3 IW flowers
@@ -844,6 +867,8 @@ reject \[cdevtest\] .*done=0
 look the IW-flowers makes list holds Twigs' flowering-azalea recipes
 
 ## SQ-MG-24 | flax items unused and unmade; rope only from 3 string, sack only wheat + string; no flax seeds in two chest tables
+@family server/blocks/food
+@feature item_merges
 @group A
 @commands Recipe probe naming `supplementaries:flax`, `flax_seeds`, `flax_block`; outputs `supplementaries:rope`, `sack`; loot probe `chests/pillager_outpost` and `underground_bunkers:chests/underground_bunker/underground_bunker_treasure`, 20 rolls each
 @pass no recipe uses or makes the flax items; rope only from 3 string, sack only wheat + string; no flax seeds in either table (MG-51)
@@ -883,6 +908,8 @@ reject \[cdevtest\] .*done=0
 look sack: one recipe, wheat + string (rdetail ingredients line). If the bunker table id is unknown (`loot spawn` error), only the outpost half counts
 
 ## SQ-BOT-01 | [botany_pots] growthTicks scaled line, no scaleRecipeInt missing
+@family server/load/farming
+@feature botany_pots
 @group A
 @commands Boot after the Common rebuild; `grep "\[botany_pots\]" logs/kubejs/server.log`
 @pass "growthTicks scaled on ~212 pot crops (49 flowers x2, the rest x8); pot fertilizers removed" (2026-11-23; the crop total grows with added mods, the flower count stays 49); no "scaleRecipeInt missing"
@@ -896,6 +923,8 @@ shell grep -h "\[botany_pots\]" logs/kubejs/server.log | cut -c1-200
 look count near 212 with 49 flowers (175 crops on 2026-11-12, 212 on 2026-11-23: added mods)
 
 ## SQ-BOT-02 | pot crop growthTicks wheat 9600, poppy 2400, wild tomatoes 9600
+@family server/blocks/farming
+@feature botany_pots
 @group A
 @commands Recipe JSON of `botanypots:minecraft/crop/wheat`, `.../crop/poppy`, `botanypots:farmersdelight/crop/wild_tomatoes`
 @pass growthTicks 9600, 2400, 9600
@@ -911,6 +940,7 @@ expect pot botanypots:minecraft/crop/poppy: growthTicks 2400\b
 expect pot botanypots:farmersdelight/crop/wild_tomatoes: growthTicks 9600\b
 
 ## SQ-BOT-03 | bone meal on a growing pot is not taken and does not speed growth (pot fertilizer recipe gone)
+@feature botany_pots
 @group A
 @commands `botanypots:minecraft/fertilizer/bonemeal` absent; fake player uses bone meal on a pot with dirt and wheat seeds
 @pass recipe gone; growth unchanged, bone meal not used
@@ -938,6 +968,8 @@ look both block reads hold dirt and wheat seeds with GrowthTime >= 0; the second
 reject \[cdevtest\] verb=\S+ .*error=
 
 ## SQ-BOT-04 | fruitsdelight:botanypots/lemon: every display phase half=lower, growthTicks 9600
+@family server/blocks/farming
+@feature botany_pots
 @group A
 @commands Recipe JSON of `fruitsdelight:botanypots/lemon`
 @pass every display phase `half: lower`; growthTicks 9600
@@ -955,6 +987,8 @@ shell python3 -I -c "import json,sys;d=json.load(open('kubejs/data/fruitsdelight
 look the shell line lists only half=lower phases
 
 ## SQ-BOT-05 | Botany Pots recipe values reach the loaded recipes: wheat growthTicks 9600, Rich Soil Farmland 1.1
+@family server/data/farming
+@feature botany_pots
 @group A
 @commands `/cdevtest rdetail` on the wheat crop and the two Rich Soil pot soils (r1118 F12: the json edits were dropped, values at the mod's defaults)
 @pass wheat `getGrowthTicks=9600` (1200 x8); `botanypots:farmersdelight/soil/rich_soil` and `rich_soil_farmland` `getGrowthModifier=1.1`; the Fertile Soil soil `getGrowthModifier=1.2`
@@ -973,6 +1007,8 @@ reject \[cdevtest\] .*done=0
 look the numbers lines; record the Fertile Soil soil id
 
 ## SQ-BOT-06 | the 39 generated pot crops load, scaled x8 (colonies x8 of 1400), and the two dimension tags hold their seeds
+@family server/data/farming
+@feature botany_pots
 @group A
 @commands `/cdevtest recipes creativecompat:botanypots/crop/`; `/cdevtest rdetail` on broccoli seeds and the inky cap colony; `/cdevtest tag item` on both dimension tags; `/cdevtest makes` on two seeds
 @pass 39 recipes (Mixed Seeds and glow berry pips have none since 2026-11-22, crops #59); broccoli `getGrowthTicks=9600`, inky cap colony 11200; both tags list their seeds (nether: nether wart, propelplant, crimson and warped colonies, crimson and warped fungus and roots; end: chorus fruit, chorusflame, chorus succulent, ender seeds); log has no recipe parse error for `creativecompat:botanypots`
@@ -995,6 +1031,8 @@ shell grep -c "creativecompat:botanypots" logs/latest.log; true
 look the shell count is 0 (no parse or condition error names a generated crop)
 
 ## SQ-BOT-07 | Nether and End pot crops grow only in their dimension (BotanyPotDimensionMixin)
+@family server/nether/worldgen
+@feature botany_pots
 @group B
 @commands Wheat, nether wart and chorus pots in the Overworld, the Nether and the End; read `GrowthTime` after 10 s
 @pass wheat grows in all three, nether wart only in the Nether, chorus fruit only in the End
@@ -1062,6 +1100,8 @@ bootreject Mixin apply.*BotanyPotDimensionMixin.*failed
 @reviewed 2026-11-21
 
 ## SQ-BOT-08 | not pottable: glow berries, hanging roots, vines, Mixed Seeds; propelplant cane back at 0.05
+@family server/data/farming
+@feature botany_pots
 @group A
 @commands recipe probes on the five removed Botany Pots crops and the two dropped generated ones; rdetail of the propelplant pot crop
 @pass `botanypots:minecraft/crop/glow_berry_bush`, `hanging_roots`, `vines`, `twisting_vines`, `weeping_vines` are gone, and no `creativecompat:botanypots/crop/mixed_seeds` or `glow_berry_pips`; `creativecompat:botanypots/crop/propelplant_cane` drops propelpearl at 1.0 (1-2) and the cane at 0.05
@@ -1089,6 +1129,8 @@ shell python3 -I -c "import json,sys; d=json.load(open('kubejs/data/creativecomp
 look the propelplant rdetail lists the growth ticks only (no drops: Botany Pots recipes print result=empty); the shell line above shows propelpearl at 1.0 and the cane at 0.05 in the generated file
 
 ## SQ-FCB-09 | survival break of cooking pot, copper pot, kettle keeps the contents in the item; leftover bottle drops loose (break half)
+@family server/player/food
+@feature kitchen
 @group A
 @commands Fake player in survival: `/setblock` a `farmersdelight:cooking_pot` with an ingredient in slot 0, bowls in slot 7, a meal in slot 6 (the item keeps it in slot 8), a glass bottle in its remainder buffer; break it; repeat for `miners_delight:copper_pot` (bottle in slot 7) and `farmersrespite:kettle` (tank fluid, item in slot 0); then the sneak right-click pickup on each; place each item; break one in creative
 @pass the item has `BlockEntityTag.Inventory` with every kept slot (pot 0-8, copper 0-6, kettle 0-4 plus `CETankLevel`); only the bottle drops; placing restores every slot and the tank; the creative break drops loose; `[qol] cookwareKeepContents = false` restores upstream drops and the #27 pickup (KT-26)
@@ -1123,6 +1165,8 @@ reject \[cdevtest\] .*done=0
 look cooking pot item keeps slot 0 (carrot), slot 7 (bowls) and slot 8 (soup); copper pot item keeps bone and lichen, the glass bottle (slot 7) drops loose beside it; kettle item keeps the leaves. Place-back, sneak pickup, creative break and the remainder-buffer bottle stay
 
 ## SQ-FCB-10 | removing the wall drops the hung skillet (wall-removal case only)
+@family server/player/food
+@feature kitchen
 @group A
 @commands Fake player sneaking with an enchanted, renamed `farmersdelight:skillet` uses the north face of stone with air above; again with stone above; break the hung one; set the wall to air
 @pass air above: `farmersdelight:hanging_skillet[facing=north]` holding the skillet; stone above: a standing skillet; breaking drops the same enchanted renamed skillet; removing the wall drops it; no block-entity warning (KT-27)
@@ -1208,6 +1252,8 @@ reject \[cdevtest\] .*done=0
 @superseded hand check in feature_writeup/testing/user_checks.md
 
 ## SQ-T1-01 | no event errors; Gelatin and Empty Terrarium ids exist (names are a client check)
+@family server/data/food
+@feature
 @group A
 @commands Boot; grep latest.log `Error occurred while handling event`; give `hostiledelight:refinedgelatin` and `redeco:jar`; read names in lang dump
 @pass no event errors; item shows Gelatin, block shows Empty Terrarium
@@ -1225,6 +1271,8 @@ reject \[cdevtest\] .*done=0
 look names half (Gelatin, Empty Terrarium) needs the client lang dump: leave for a client run; this row only checks event errors and the ids
 
 ## SQ-T1-02
+@family server/data/food
+@feature
 @group A
 @commands Tag probe `forge:rotten_meat`; `creativeengineering:food_type/raw/meat`, `.../cooked/meat`, `.../hazard`
 @pass rotten_meat = rotten flesh, rottenham, cookedrottenham; both hams in hazard only
@@ -1244,6 +1292,8 @@ reject verb=tag kind=item tag=creativedelight:food_type/(raw|cooked)/meat .*host
 reject \[cdevtest\] .*done=0
 
 ## SQ-T1-03 | create:cutting/diced_potatoes gone; no barrier input on any More Delight dish
+@family server/data/food
+@feature
 @group A
 @commands Recipe probe: `create:cutting/diced_potatoes` absent; every recipe with input `#forge:sliced_potatoes` and a barrier-input scan over `moredelight:*` dishes
 @pass recipe absent; no barrier ingredient on any dish
@@ -1263,6 +1313,8 @@ reject \[cdevtest\] .*done=0
 look `#forge:sliced_potatoes` = Creative Delight sliced sweet potato and Rustic potato slices; the uses list holds the dishes that took the merged diced potatoes
 
 ## SQ-T1-04 | tag probe and recipe probes: gold components and golden pickaxe/apple take the gold tag; gold block and bars literal
+@family server/data/food
+@feature
 @group A
 @commands Tag probe `forge:plates/gold`, `forge:wires/gold`; recipe probes for `minecraft:clock`, `minecraft:powered_rail`, `creativeengineering:mechanical_crafter`, a component_gold craft; and for `minecraft:gold_block`, `gold_bars`, `golden_pickaxe`, `golden_apple`
 @pass first group accepts `#forge:ingots/gold` etc. (rose gold fits); gold block and gold bars still the literal gold item; golden pickaxe and golden apple take the gold tag (rewritten 2026-11-14, plan_bugfix_1114.md 4.2: golden tools, armor and food take rose gold)
@@ -1289,6 +1341,7 @@ reject \[cdevtest\] .*done=0
 look uses lines name recipe ids (the old probe printed results): a recipe whose id differs from its result shows under its own id; component_gold craft takes the plate or wire tag; gold block and gold bars not in the rose gold uses
 
 ## SQ-FCK-23 | idle random ticks: a ripe grapevine stem and lattice claim no random ticks; unripe ones still do
+@family server/blocks/farming
 @group A
 @commands Row z 1240 (stopped): `vinery:grapevine_stem[age=4,grape=savanna_red]`, `vinery:grapevine_lattice[age=4,grape=jungle_red,facing=north]`; row z 1243 (growing): stem age 3 savanna_red, lattice age 3 jungle_red, lattice age 4 `grape=none` (the hops restore case); stone on both sides of each lattice; `cdevtest randomtick` once over each row
 @pass stopped row `block_ticks=0`, growing row `block_ticks=3`; the grape=none lattice now holds `grape=hops` (random_tick_audit.md row 10)
@@ -1319,6 +1372,8 @@ look the two randomtick lines come in command order: the first (stopped row) mus
 
 @@section 2
 @@title SQ-FCK wave 2 carve: [bees] honeycombMultiplier moved to Creative Delight, config carry-over, 2026-11-24 ([bee_nests.md](../bee_nests.md); [plan_wave2_publish.md](../plan_wave2_publish.md) W2-8; TODO `creative-common-publish #18`)
+@@family server/jarsets/farming
+@@feature bee_nests
 @@date 2026-11-24
 @@jars creativecommon creativedelight
 @@sources feature_writeup/bee_nests.md development/creativeDelight/src/main/java/com/SaintAlfonzo/creativedelight/CreativeDelight.java development/creativeDelight/src/main/java/com/SaintAlfonzo/creativedelight/mixin/minecraft/BeehiveHoneycombMixin.java

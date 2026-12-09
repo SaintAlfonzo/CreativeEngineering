@@ -5,6 +5,8 @@
 pace 1
 
 ## SQ-CDFO-03c | Incubation present without Alex's Mobs and Untitled Duck Mod: boots; only the present half's content loads
+@family server/jarsets/gear
+@feature creative_brewing
 bootexpect Done \(
 bootreject (NoClassDefFoundError|ClassNotFoundException).*(alexsmobs|untitledduckmod|cookingforblockheads|blay09)
 bootreject (Couldn't parse|Unknown item|Unknown tag|Failed to load).*(alexsmobs|untitledduckmod|cookingforblockheads)

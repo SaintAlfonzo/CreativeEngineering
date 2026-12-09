@@ -4,6 +4,8 @@
 
 @@section 1
 @@title SQ-CDW Creative Delight worldgen gated on its mods, 2026-11-06 ([creative_delight.md](../creative_delight.md) 24.4, TODO `creativedelight/framework #13`)
+@@family server/worldgen/features
+@@feature creative_delight
 @@code development/creativeDelight/src/main/java/com/SaintAlfonzo/creativedelight/compat development/creativeDelight/src/main/java/com/SaintAlfonzo/creativedelight/loot development/creativeDelight/src/main/java/com/SaintAlfonzo/creativedelight/crops development/creativeDelight/src/main/java/com/SaintAlfonzo/creativedelight/CreativeDelight.java development/creativeDelight/src/main/resources/kubejs_startup development/creativeDelight/src/main/resources/data development/creativeDelight/src/main/resources/packs kubejs/data/creativedelight development/creativeDelight/src/main/resources/META-INF/mods.toml development/creativeDelight/src/main/resources/creativedelight.mixins.json kubejs/data/creativeworldgen/kubejs/worldgen/_biome_rules.js development/creativeBrewing/src/main/java/com/SaintAlfonzo/creativebrewing/fluidbrewing/DragonBreathBrewing.java development/creativeCalendar/src/main/java/com/SaintAlfonzo/creativecalendar/seasons kubejs/data/creativecalendar/kubejs development/creativeEquipment/src/main/java/com/SaintAlfonzo/creativeequipment/compat/DetailArmorBarCompat.java development/creativeDelight/members/oceanic/src development/creativeCommon/src/main/resources/kubejs_startup/creativecommon kubejs/generation_scripts/worldgen/season_types.json kubejs/generation_scripts/worldgen/crop_seasons.json
 @@owns development/creativeDelight/src/main/java/com/SaintAlfonzo/creativedelight/CreativeDelight.java development/creativeDelight/src/main/java/com/SaintAlfonzo/creativedelight/compat/CDMixinPlugin.java development/creativeDelight/src/main/resources/META-INF/mods.toml development/creativeDelight/src/main/resources/creativedelight.mixins.json
 @@phase worldgen
@@ -86,6 +88,7 @@ shell grep -h "\[wild-crops\] mod not loaded, skipped" logs/kubejs/server.log | 
 look 17 "<rule>: needs fruitsdelight" lines, none naming a fruitsdelight: feature; no apple skip line
 
 ## SQ-CDW-04 | client without myrtrees: a new world opens, no datapack error
+@family client/world/food
 @group client
 @commands Client started with `run_captures.py serve --drop "myrtrees-*.jar"`: it creates and opens a new single-player world
 @pass no "Failed to validate datapack"; the world opens; the packs line lists myrtrees under off
@@ -109,6 +112,7 @@ do {"player_pos": true, "expect": "dim minecraft:overworld"}
 @@text
 @@table
 ## SQ-MIN-01 | season-types, crop-seasons, food families read; arid tag has desert biomes
+@family server/worldgen/weather
 @group B
 @commands boot; grep `logs/kubejs/server.log` for `season-types`, `crop-seasons`, `food families`; `/kubejs list_tag minecraft:worldgen/biome creativeengineering:seasons/arid` (or JEI tag view)
 @pass no `could not read` / `not found` line; the arid tag has desert biomes
@@ -160,6 +164,7 @@ bootexpect \[CE\] registered [1-9]\d* dragon-breath fluid-brewing recipes
 bootreject \[CE\] create_central_kitchen:dragon_breath not found
 look the boot line names the count (138 in r1126q); without the Create Central Kitchen jar the warning "dragon's breath fluid brewing disabled" shows instead and the recipes do not exist
 ## SQ-MIN-05 | no missing texture or model of an own jar in the client log
+@family client/load/food
 @group client
 @commands Full pack client in a world; read `latest.log` from launch
 @pass no `Using missing texture` and no model error naming one of our namespaces (the looks are CQ-CDTX-01 in user_checks.md)
@@ -179,6 +184,7 @@ bootreject DetailArmorBarCompat|Display Delight dish|chopstick foods not registe
 kjsreject DetailArmorBarCompat|Display Delight dish|chopstick foods not registered
 
 ## SQ-MIN-07 | fishing-net loot in a river and an ocean: biome-tagged entries (condition registered by Delight, no duplicate-id crash)
+@family server/worldgen/biomes
 @group B
 @commands full pack: fish with an Oceanic Delight fishing net in a river and an ocean
 @pass biome-tagged loot as before (condition now registered by Creative Delight, not Worldgen)

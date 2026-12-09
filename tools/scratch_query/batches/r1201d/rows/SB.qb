@@ -4,6 +4,8 @@
 
 @@section 1
 @@title SQ-SB pillager spawners out, spawn boxes on pillager and witch structures, 2026-10-30
+@@family server/worldgen/structures
+@@feature storage_audit
 @@phase worldgen
 @@date 2026-10-30
 @@jars creativedelight creativeworldgen
@@ -717,6 +719,7 @@ reject \[cdevtest\] verb=\S+ .*error=
 
 @@text
 ## SQ-DM-01 | dandelions mature on Rich Soil and Fertile Soil, not on grass
+@feature veggies_delight
 @group D
 @commands plant a dandelion on Rich Soil, one on Fertile Soil, one on grass; `/gamerule randomTickSpeed 300`; wait 1 min
 @pass rich and fertile dandelions become Mature Dandelions, the grass one does not
@@ -746,6 +749,7 @@ count Test passed == 3
 reject Test failed
 
 ## SQ-DM-02 | richSoilTicks 0: a Rich Soil dandelion stays plain
+@feature veggies_delight
 @group D
 @commands set `richSoilTicks = 0` in the toml, reload world; repeat SQ-DM-01 on Rich Soil
 @pass Rich Soil dandelion stays plain

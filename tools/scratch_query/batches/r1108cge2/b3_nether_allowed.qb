@@ -4,6 +4,8 @@
 pace 2
 
 ## SQ-CGE-09b | with the Nether allowed, its listed biome lowers gravity for every type and for mobs
+@family server/nether/blocks
+@feature creative_engineering
 # clear from x -3: the boat is 1.375 wide, at x 0 it overlaps column -1 and wedges in the netherrack (drop 0.000)
 > execute in minecraft:the_nether run forceload add -3 -3 9 21
 > execute in minecraft:the_nether run fill -3 80 -3 9 124 21 minecraft:air

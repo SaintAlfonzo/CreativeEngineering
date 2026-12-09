@@ -3,11 +3,15 @@
 pace 2
 
 ## SQ-WGE-06c | edited duplicate keeps 7 with no warning (original unchanged)
+@family server/load/worldgen
+@feature creative_worldgen
 bootexpect Done \(
 bootreject piece order changed
 shell python3 -c "import json;e=json.load(open('kubejs/generation_scripts/worldgen/pool_config.json'))['pools']['betterfortresses:bridge']['elements']['betterfortresses:bridge/bridge_pillar #2'];print(e);exit(0 if e['current']==7 else 1)"; r=$?; ! grep -q 'bridge_pillar #2' kubejs/generation_scripts/worldgen/pool_tag_report.md || grep -n 'bridge_pillar #2' kubejs/generation_scripts/worldgen/pool_tag_report.md | grep -v 'piece order changed'; exit $r
 
 ## SQ-FTW-06 | windowTicks 0: the torch item drops (no window)
+@family server/perf
+@feature perf
 shell grep -nE '^\s*windowTicks = 0' config/creativeengineering-common.toml
 > pbot spawn ftw 0 -60 0 minecraft:overworld creative
 sleep 3

@@ -3,10 +3,14 @@
 pace 2
 
 ## SQ-EFB-16-boot | earth fill off, timeout 5 in the toml
+@family server/load/worldgen
+@feature structure_tuning
 bootexpect Done \(
 shell grep -qE '^\s*earthFill = false' config/creativeengineering-common.toml && grep -qE '^\s*searchTimeoutSeconds = 5' config/creativeengineering-common.toml && echo 'earthFill false, timeout 5'
 
 ## SQ-WGE-02c | mansion search ends after 5 s with its counters; tick under 100 ms; thread free
+@family server/worldgen/features
+@feature creative_worldgen
 > locate structure minecraft:mansion
 sleep 3
 > forge tps
@@ -18,6 +22,7 @@ waitlog (nearest creativeengineering:meta/fortified_ruins.* is at|fortified_ruin
 look the Overall tick line under 100 ms during the search; the timeout line carries its counters; fortified ruins answered or timed out the same way
 
 ## W3-GEN-RV | river square r 300 again
+@family server/worldgen/features
 > chunky shape square
 > chunky world minecraft:overworld
 > chunky center {RV1} {RV3}
@@ -26,6 +31,8 @@ look the Overall tick line under 100 ms during the search; the timeout line carr
 waitlog Task finished 5400
 
 ## SQ-EFB-16 | switch off: the probe finds floating or flooded starts the first world cancelled
+@family server/blocks/worldgen
+@feature structure_tuning
 > forceload add {RV1-300} {RV3-300} {RV1-88} {RV3-88}
 sleep 10
 > zq under {RV1-208} {RV3-208} 6 -

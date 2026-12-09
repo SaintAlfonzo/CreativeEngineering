@@ -6,6 +6,8 @@
 
 @@section 1
 @@title S3b locate switches, batch stop and tick stalls (r1205w)
+@@family server/worldgen/structures
+@@feature locate
 @@date 2026-12-04
 @@reviewed 2026-12-04
 @@jars creativeworldgen creativecommon creativedevtools
@@ -102,6 +104,8 @@ reject (\[cdevtest\] .*(done=0|error=)|Unknown or incomplete command|Incorrect a
 
 @@section 2
 @@title S3b locate batch with folding off (r1205w)
+@@family server/worldgen/structures
+@@feature locate
 @@date 2026-12-04
 @@reviewed 2026-12-04
 @@phase long
@@ -133,6 +137,8 @@ reject (\[cdevtest\] .*(done=0|error=)|Unknown or incomplete command|Incorrect a
 
 @@section 3
 @@title S3b locate census with stages A and B (r1205w)
+@@family server/worldgen/structures
+@@feature locate
 @@date 2026-12-04
 @@reviewed 2026-12-04
 @@phase long

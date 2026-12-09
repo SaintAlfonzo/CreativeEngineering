@@ -4,6 +4,8 @@
 
 @@section 1
 @@title SQ-TSY Trade sync, split-jar lang, Barbeque's Delight icons, 2026-11-03 ([trade_sync.md](../trade_sync.md), [barbeques_delight.md](../barbeques_delight.md) 4.6)
+@@family client/tooltips/food
+@@feature barbeques_delight trade_sync
 @@date 2026-11-03
 @@jars creativecommon
 @@sources feature_writeup/trade_sync.md feature_writeup/barbeques_delight.md

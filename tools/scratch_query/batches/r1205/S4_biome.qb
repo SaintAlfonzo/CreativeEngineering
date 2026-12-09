@@ -5,6 +5,8 @@
 
 @@section 1
 @@title S4 biome tuning (r1205)
+@@family server/worldgen/biomes
+@@feature biome_tuning
 @@phase worldgen
 @@date 2026-12-04
 @@reviewed 2026-12-04
@@ -97,6 +99,7 @@ waitlog \[biome-tuning\] (override minecraft:overworld|inputs unchanged) 300
 reject Unknown or incomplete command|Incorrect argument for command
 
 ## SQ-WG-04 | /dumpclimate 500 and /dumpclimatecaves 500 rewrite the samples; the Nether and End skip the caves; biome_config names both files
+@family server/nether/worldgen
 @group B
 @commands a stamp file, `/dumpclimate 500`, `/dumpclimatecaves 500`, `/reload`; files newer than the stamp listed
 @pass three `<dim>.json.gz` newer than the stamp (`dumpclimate done in` a few seconds); `minecraft__overworld.caves.json.gz` newer; `[dumpclimatecaves] skipping` for the Nether and the End; after the reload `samples.file` names both overworld files

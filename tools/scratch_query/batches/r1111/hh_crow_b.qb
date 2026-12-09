@@ -1,6 +1,8 @@
 pace 1
 
 ## SQ-HH-464 | `expect \[zhh3\] nests generated=[1-9]`; `expect \[zhh3\] nest at .* g
+@family server/worldgen/features
+@feature hearth_and_harvest
 > locate biome minecraft:plains
 waitlog nearest minecraft:plains is at 180
 capture P is at \[(-?\d+), (~|-?\d+), (-?\d+)\]

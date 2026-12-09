@@ -3,12 +3,15 @@
 # run_captures.py serve, single-player capture world (void, platforms near y 100); each row its own area x 4000 + 64 n.
 @@section 1
 @@title CQ-AV / CQ-AE / CQ-CB / CQ-CP / CQ-CM / CQ-CAL client checks, 2026-12-04
+@@family client/screens/gameplay
+@@feature can_parity
 @@date 2026-12-04
 @@reviewed 2026-12-04
 @@jars creativecommon creativedelight creativeequipment creativecalendar creativedevtools exposure
 @@table
 
 ## CQ-AV-07 | advancement screen empty; crafting-table, log and Nether advancements give no toast or chat line
+@feature advancements
 @group client
 @commands open the advancement screen (key.advancements), read and shot; give a crafting table and an oak log, go to the Nether and back (shots right after each)
 @pass AV-01: the screen opens with no tabs and no advancements. AV-02: no toast in any shot; latest.log has no "has made the advancement" / "has reached the goal" / "has completed the challenge" line
@@ -46,6 +49,7 @@ look AV-01: the screen shows no tabs and no advancements; AV-02: no toast at the
 do {"macro": "clean_shot_end"}
 
 ## CQ-AV-08 | [advancements] enabled = true, /reload fills the screen; false again empties it
+@feature advancements
 @group client
 @commands `enabled = true` in creativecommon-common.toml, `/reload`, open the advancement screen (shot); `enabled = false`, `/reload`, open again (shot)
 @pass AV-04: with true the screen has tabs and advancements (progress from before the switch is gone, 3.1); with false empty again
@@ -76,6 +80,8 @@ look AV-04: advancements_on shows tabs and advancements, advancements_off none
 do {"macro": "clean_shot_end"}
 
 ## CQ-AE-06 | armor set and echo tooltips: one "With full set on" block, infinite lines; echo tool on-hit lines
+@family client/tooltips/effects
+@feature armor_effects
 @group client
 @commands tooltip_text reads of the four netherite pieces, iron chestplate, upgraded dragon chestplate, the four echo armor pieces, echo pickaxe / axe / shovel / hoe
 @pass AE-01: every netherite piece has "With full set on:", Fire Resistance, Lava Vision, Knockback Resistance, each "(infinite)". AE-04 / AE-07 (tooltip half): the iron chestplate and the winged dragon chestplate show the block once. AE-09: echo pieces show "Night Vision (infinite)" and "Phantom Bane (infinite)", nothing about Resistance or Strength, one "With full set on" block. AE-13 (tooltip half): echo tools "On hit, inflicts to target:", Weakness and Darkness lines with "(5 sec.)"
@@ -104,6 +110,8 @@ do {"tooltip_text": "creativeequipment:echo_shovel", "expect": "On hit, inflicts
 do {"tooltip_text": "creativeequipment:echo_hoe", "expect": "On hit, inflicts to target"}
 
 ## CQ-CB-04 | camera bag: slot lock (click, number key, F, off hand), shift-click in and out, flashes accepted
+@family client/input/gear
+@feature camera_bags
 @group client
 @commands leather bag in hotbar 0, a camera, a redstone lamp and an IE light bulb in the inventory; open the bag (use), click its slot, number key 1 on another slot, F; shift-click the camera in and out; click the lamp and the bulb into bag slots; again with the bag in the off hand
 @pass CB-05: the bag stays in hotbar 0 after the click, the number key and F (slot_item 32 reads the bag each time); from the off hand the bag stays there (held reads off = bag). CB-06: shift-click moves the camera into bag slot 0, a second shift-click back into the inventory. CB-11: the lamp and the bulb sit in bag slots 1 and 2
@@ -159,6 +167,8 @@ do {"held": true, "expect": "off exposureextras:leather_camera_bag"}
 > clear @s
 
 ## CQ-CB-05 | camera bag tooltip: 7 stacks -> 5 lines and "and 2 more"
+@family client/tooltips/gear
+@feature camera_bags
 @group client
 @commands tooltip_text of a netherite bag whose `CameraBag.Items` NBT holds 7 different camera items
 @pass CB-07: five item lines, then "and 2 more"
@@ -171,6 +181,7 @@ do {"tooltip_text": "exposureextras:netherite_camera_bag", "nbt": "{CameraBag:{I
 look CB-07: the READ lines show five item lines before "and 2 more..."
 
 ## CQ-CP-05 | can JEI: removed cans absent, white strawberry and strawberry cans, can sprites
+@family client/jei/food
 @group client
 @commands JEI searches of the ten removed can names; `/cdevtest uses alexsmobs:banana`; JEI recipes of White Strawberries and Strawberries (shots); JEI search "Canned" (shots, scrolled)
 @pass CP-07: each removed name gives n 0; banana has no canning recipe. CP-02: White Strawberries -> Canned White Strawberries (3 berries, or 2 + sugar or honey); plain Strawberries -> Canned Strawberries only. CP-06 / CP-08: every can shows a sprite, no purple and black; raw beef / mutton / pork / cod / salmon and cranberry cans their own; raw chicken and rabbit the raw beef can; cactus flesh the carrot can; white strawberries and the new fruit cans the apple can; raw pike the raw salmon can
@@ -210,6 +221,7 @@ look CP-02: the white strawberry uses include Canned White Strawberries (3 berri
 do {"macro": "clean_shot_end"}
 
 ## CQ-CP-06 | eating one serving: Canned White Strawberries 2/3, Canned Cactus Flesh 1/2
+@family client/world/food
 @group client
 @commands survival, hungry (Hunger 255 for 3 s), eat one bite of each can, read the slots (NBT) and shot the hotbar
 @pass CP-04: the white strawberry can's bar shows 2/3 servings left, the cactus flesh can 1/2 (slot NBT and the bar in the shot)
@@ -244,6 +256,7 @@ look CP-04: slot 0's bar at 2/3, slot 1's at 1/2 (READ slot_item NBT holds the s
 > forceload remove 4064 4000 4095 4031
 
 ## CQ-CP-07 | vinegar jar as a can additive
+@family client/world/food
 @group client
 @commands `/cdevtest uses vintagedelight:vinegar_jar`; JEI uses of the Vinegar Jar (shot)
 @pass CP-30: `_vinegar` can recipes for Canned Carrot, Canned Apple, Canned Raw Beef, Canned Raw Cod and Canned Mixed Salad take the jar (uses lines and the JEI page)
@@ -266,6 +279,8 @@ do {"screen": "close"}
 do {"macro": "clean_shot_end"}
 
 ## CQ-CM-44 | composter fill on a dedicated server: the client shows the server's level
+@family client/world/farming
+@feature composting
 @group client
 @commands run with `qrun.py pair` (the run's own dedicated server plus this client); place a composter, use a modded crop on it ten times, shot; read the server's state
 @pass CM-08: the composter's drawn fill level in the shot equals the server's `level` from `/cdevtest state` (no desync)
@@ -296,6 +311,8 @@ look CM-08: the fill drawn in the composter (shot) matches the server's `level=`
 do {"macro": "clean_shot_end"}
 
 ## CQ-CM-45 | Organic Compost recipes: the dirt slot cycles all eight dirts
+@family client/world/farming
+@feature composting
 @group client
 @commands JEI recipes of Organic Compost, three shots 1 s apart per page; `/cdevtest makes farmersdelight:organic_compost`
 @pass CM-09: the dirt slot of the two crafting and two mixing recipes cycles dirt, coarse dirt, rooted dirt, podzol, moss block, mud, humus and silt (podzol crafting is SQ-CP-04)
@@ -318,6 +335,8 @@ look CM-09: across the three shots the dirt slot shows different dirts from the 
 do {"macro": "clean_shot_end"}
 
 ## CQ-CAL-12 | Creative Calendar in the mod list; Delight and Brewing name it as a dependency
+@family client/tooltips/gameplay
+@feature creative_calendar
 @group client
 @commands pause menu -> Mods, search "Calendar" (shot); `unzip -p` the Delight and Brewing jars' mods.toml for a creativecalendar dependency
 @pass CAL-01: "Creative Calendar" listed; both mods.toml files have a `[[dependencies.*]]` with `modId="creativecalendar"`

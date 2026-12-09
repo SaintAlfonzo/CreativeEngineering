@@ -14,6 +14,8 @@
 pace 1
 
 ## SQ-HH-209 | jug full of water refuses lava (lava on a clean block 32 away from the water spot)
+@family server/player/farming
+@feature hearth_and_harvest
 > forceload add 0 0 319 127
 > gamerule randomTickSpeed 0
 > gamerule doMobSpawning false
@@ -37,6 +39,8 @@ reject Test failed
 look first useitem CONSUME and Amount 1000; second useitem FAIL or PASS without a fill; Amount still 1000; lava Test passed
 
 ## SQ-HH-223 | trough takes any animal food, modded animal food = alexsmobs:lobster_tail (Seal, Platypus isFood)
+@family server/player/food
+@feature hearth_and_harvest
 # alexsmobs:banana is merged out and neapolitan:banana is not an isFood of any sampled animal (r1111). Seal and
 # Platypus isFood compare the item to LOBSTER_TAIL directly (breeding_audit.json); acacia_blossom (Elephant, isFood
 # also reads isTame) is a second, informational modded food.
@@ -77,6 +81,8 @@ reject Exception|Error occurred
 look 88 (acacia_blossom) recorded only: held 1b or empty; note which in the verdict (row text: replace alexsmobs:banana by alexsmobs:lobster_tail)
 
 ## SQ-HH-233 | trough extract, sneak extract, drops (drop read filtered to wheat items)
+@family server/player/farming
+@feature hearth_and_harvest
 > weather clear 999999
 sleep 20
 > setblock 80 -60 112 minecraft:air
@@ -105,6 +111,8 @@ sleep 1
 look after single extract Count 7b; after sneak extract Items [] (no id); refill Count 8b; wheat item entity Count 8b (one line, or lines summing to 8); the trough drop Test passed
 
 ## SQ-HH-266 | basin bucket branch, rerun with water (juices have no bucket, so the row's juice cannot reach it)
+@family server/player/food
+@feature hearth_and_harvest
 > clear hb1
 > tp hb1 178.5 -59 206.5 0 60
 > setblock 176 -60 208 hearthandharvest:stomping_basin[facing=north]
@@ -118,6 +126,7 @@ look after single extract Count 7b; after sneak extract Items [] (no id); refill
 look fill accepted 1000; hand minecraft:water_bucket; tank empty 0 / 8000; basin slots empty (the bucket not swallowed). If fill accepts 0 (tank refuses water) the bucket branch has no in-pack fluid to test: record, owner question (r1111: an empty bucket on a juice basin is inserted as an item)
 
 ## SETUP-HH-274 | build the SQ-HH-267 group at 208 208 for the restart check in hh_mach_a2.qb
+@family server/player/pack
 > clear hb1
 > tp hb1 206.5 -59 206.5 0 60
 > pbot hold hb1 hearthandharvest:stomping_basin 4
@@ -131,6 +140,8 @@ expect basin 208 -60 208: role controller
 look role controller, FluidCapacity 32000 before the restart
 
 ## SQ-HH-319 | salt cave origin pulled into saltCaveMinY..MaxY (0..0), stone box and forceload
+@family server/blocks/farming
+@feature hearth_and_harvest
 shell grep -E "saltCaves|saltCaveRarity|saltCaveMinY|saltCaveMaxY" config/hearthandharvest-common.toml
 > forceload add 4528 80 4560 112
 sleep 5

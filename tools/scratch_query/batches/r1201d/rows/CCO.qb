@@ -4,6 +4,8 @@
 
 @@section 1
 @@title SQ-CCO Creative Common with its optional mods only: every Common tweak of a third-party mod, no Compat, no Calendar, no other Creative jar, 2026-11-07 ([creative_engineering.md](../creative_engineering.md) 7.1, `CommonMixinPlugin` NEEDS_MOD / MOD_RANGE)
+@@family server/jarsets/tech
+@@feature creative_engineering
 @@date 2026-11-07
 @@jars creativecommon creativeengineering
 @@sources feature_writeup/creative_engineering.md
@@ -130,6 +132,7 @@ reject (?i)/ERROR\].*(trim)
 shell grep -iE "armor_?trims|ArmorTrimsItemCache" logs/latest.log | grep -viE "loading|found mod|Mixing|\.mixins\.json" | head -5
 
 ## SQ-CCO-07 | Quark Spiral Spires teleport hook skipped outside the End: /tp into new terrain is quick
+@family server/end/jarsets
 @group -
 @commands Quark: `/tp <bot> 50000 100 50000` (or a Spiral Spires biome position if the set has Spiral Spires), time it; `grep -c "Preparing spawn\|Generating" logs/latest.log` before and after
 @pass arrives without the long forced generation stall; no `QuarkSpiralSpiresTeleportMixin` error (old SQ-CC-16 on this set)
@@ -146,6 +149,7 @@ look seconds between the CCO07 start and arrived lines (vanilla /tp does not wai
 > tp s5pb1 0 70 0
 
 ## SQ-CCO-08 | Create Gravity per-entity logic runs in the End only (gravityLimitDimensions = true)
+@family server/end/jarsets
 @reviewed 2026-11-28
 @absent forge:entity_gravity (Forge attribute; the registry dump does not list attributes)
 @group -
@@ -254,6 +258,7 @@ reject CCO10 phantom near bot 1
 reject (No player was found|no such bot|Unknown or incomplete command)
 
 ## SQ-CCO-11 | Immersive Portals + Serene Seasons + Heartstone on a server: conform line once, Nether trip
+@family server/nether/jarsets
 @group -
 @commands Immersive Portals + Serene Seasons + Heartstone: `grep -E "overwrites conform\|Static binding violation\|Heartstone LevelRendererMixin priority" logs/latest.log`; `/execute in minecraft:the_nether run tp <bot> 0 100 0` and back; world join with a bot
 @pass the conform line and the Heartstone priority line each appear once; no `cannot reduce visibility`; the Nether trip and the return do not crash
@@ -278,6 +283,7 @@ look conform count 1, Static binding violation count 1 (designed, MixinChunkMap_
 @superseded split into SQ-CCO-12a to -12f, one row per cco_sets variant (r1118 R4 B1, 2026-11-18): each set is its own step and world
 
 ## SQ-CCO-12a | without_we: boots, reloads and stops clean; absent mods' mixins skipped, effects still work
+@family server/worldgen/features
 @group B (cco_sets without_we: cc_only full without we)
 @commands boot; `grep -E "Mixin apply failed\|InvalidMixinException\|ClassNotFoundException\|NoClassDefFoundError\|outside the tested range" logs/latest.log`; `grep -c ERROR logs/kubejs/startup.log`; `/reload`; `/effect give <bot> creativecommon:magic_resistance 30 0`
 @pass each boots, reloads and stops clean; the skipped mod's mixins are not applied and not an error; only `without=beacons` logs `[CE potions] better_beacons not present - skipping` (if that row is guarded by it) and Phantom Bane is absent; the rest still work
@@ -306,6 +312,7 @@ expect Applied effect Magic Resistance to s5pb1
 look KubeJS startup ERROR count 0 (or only absent-mod notes); [CE potions] skip line only when Better Beacons is out (and Phantom Bane give then fails as an unknown effect); Common mixins listed target only mods in the set
 
 ## SQ-CCO-12b | without_iw: boots, reloads and stops clean; absent mods' mixins skipped, effects still work
+@family server/worldgen/features
 @group B (cco_sets without_iw: cc_only full without iw)
 @commands boot; `grep -E "Mixin apply failed\|InvalidMixinException\|ClassNotFoundException\|NoClassDefFoundError\|outside the tested range" logs/latest.log`; `grep -c ERROR logs/kubejs/startup.log`; `/reload`; `/effect give <bot> creativecommon:magic_resistance 30 0`
 @pass each boots, reloads and stops clean; the skipped mod's mixins are not applied and not an error; only `without=beacons` logs `[CE potions] better_beacons not present - skipping` (if that row is guarded by it) and Phantom Bane is absent; the rest still work
@@ -334,6 +341,7 @@ expect Applied effect Magic Resistance to s5pb1
 look KubeJS startup ERROR count 0 (or only absent-mod notes); [CE potions] skip line only when Better Beacons is out (and Phantom Bane give then fails as an unknown effect); Common mixins listed target only mods in the set
 
 ## SQ-CCO-12c | without_quark_gravity_nea: boots, reloads and stops clean; absent mods' mixins skipped, effects still work
+@family server/worldgen/features
 @group B (cco_sets without_quark_gravity_nea: cc_only full without quark, gravity, nea)
 @commands boot; `grep -E "Mixin apply failed\|InvalidMixinException\|ClassNotFoundException\|NoClassDefFoundError\|outside the tested range" logs/latest.log`; `grep -c ERROR logs/kubejs/startup.log`; `/reload`; `/effect give <bot> creativecommon:magic_resistance 30 0`
 @pass each boots, reloads and stops clean; the skipped mod's mixins are not applied and not an error; only `without=beacons` logs `[CE potions] better_beacons not present - skipping` (if that row is guarded by it) and Phantom Bane is absent; the rest still work
@@ -362,6 +370,7 @@ expect Applied effect Magic Resistance to s5pb1
 look KubeJS startup ERROR count 0 (or only absent-mod notes); [CE potions] skip line only when Better Beacons is out (and Phantom Bane give then fails as an unknown effect); Common mixins listed target only mods in the set
 
 ## SQ-CCO-12d | without_beacons: boots, reloads and stops clean; absent mods' mixins skipped, effects still work
+@family server/worldgen/features
 @group B (cco_sets without_beacons: cc_only full without beacons)
 @commands boot; `grep -E "Mixin apply failed\|InvalidMixinException\|ClassNotFoundException\|NoClassDefFoundError\|outside the tested range" logs/latest.log`; `grep -c ERROR logs/kubejs/startup.log`; `/reload`; `/effect give <bot> creativecommon:magic_resistance 30 0`
 @pass each boots, reloads and stops clean; the skipped mod's mixins are not applied and not an error; only `without=beacons` logs `[CE potions] better_beacons not present - skipping` (if that row is guarded by it) and Phantom Bane is absent; the rest still work
@@ -390,6 +399,7 @@ expect Applied effect Magic Resistance to s5pb1
 look KubeJS startup ERROR count 0 (or only absent-mod notes); [CE potions] skip line only when Better Beacons is out (and Phantom Bane give then fails as an unknown effect); Common mixins listed target only mods in the set
 
 ## SQ-CCO-12e | without_portals_heartstone_seasons: boots, reloads and stops clean; absent mods' mixins skipped, effects still work
+@family server/worldgen/weather
 @group B (cco_sets without_portals_heartstone_seasons: cc_only full without portals, heartstone, seasons)
 @commands boot; `grep -E "Mixin apply failed\|InvalidMixinException\|ClassNotFoundException\|NoClassDefFoundError\|outside the tested range" logs/latest.log`; `grep -c ERROR logs/kubejs/startup.log`; `/reload`; `/effect give <bot> creativecommon:magic_resistance 30 0`
 @pass each boots, reloads and stops clean; the skipped mod's mixins are not applied and not an error; only `without=beacons` logs `[CE potions] better_beacons not present - skipping` (if that row is guarded by it) and Phantom Bane is absent; the rest still work
@@ -418,6 +428,7 @@ expect Applied effect Magic Resistance to s5pb1
 look KubeJS startup ERROR count 0 (or only absent-mod notes); [CE potions] skip line only when Better Beacons is out (and Phantom Bane give then fails as an unknown effect); Common mixins listed target only mods in the set
 
 ## SQ-CCO-12f | without_trims: boots, reloads and stops clean; absent mods' mixins skipped, effects still work
+@family server/worldgen/features
 @group B (cco_sets without_trims: cc_only full without trims)
 @commands boot; `grep -E "Mixin apply failed\|InvalidMixinException\|ClassNotFoundException\|NoClassDefFoundError\|outside the tested range" logs/latest.log`; `grep -c ERROR logs/kubejs/startup.log`; `/reload`; `/effect give <bot> creativecommon:magic_resistance 30 0`
 @pass each boots, reloads and stops clean; the skipped mod's mixins are not applied and not an error; only `without=beacons` logs `[CE potions] better_beacons not present - skipping` (if that row is guarded by it) and Phantom Bane is absent; the rest still work

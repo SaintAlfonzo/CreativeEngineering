@@ -11,6 +11,8 @@
 pace 2
 
 ## SQ-CF-02 | Spice of Life world config from defaultconfigs: movement speed attribute (A, new level)
+@family server/load/food
+@feature raspberry_pie
 bootexpect Done \(
 shell L=$(grep -m1 '^level-name=' server.properties | cut -d= -f2); f="$L/serverconfig/solapplepie-server.toml"; ls -l defaultconfigs/solapplepie-server.toml "$f"; grep -oE "generic\.(movement_)?speed,[0-9.]+" "$f"; grep -nE "minFoodsToActivate|resetOnDeath|queueSize" "$f"; grep -niE "solapplepie" logs/latest.log | grep -iE "warn|error" | head; grep -q "generic.movement_speed,0.01" "$f" && ! grep -q "generic.speed,2" "$f"
 bootreject (?i)solapplepie.*(attribute|unknown).*(warn|error|invalid)
@@ -26,6 +28,8 @@ sleep 30
 look rows/SQ-CF-02.shell.txt: generic.movement_speed,0.01 and no generic.speed,2; minFoodsToActivate 10, resetOnDeath true, queueSize 256; no attribute warning (the 4 known largemeals complexity warnings are fine)
 
 ## SQ-CUP-01 | Miner's Delight without the copper cup family: data loads, no cup id anywhere
+@family server/jarsets/food
+@feature miners_delight
 bootexpect Miner's Delight upstream data: \d+ files
 bootreject Cup conversions
 bootreject (?i)\bminers_delight:(copper|water|milk|powder_snow|beef_stew|onion_soup|[a-z_]+)_cup\b
@@ -35,12 +39,16 @@ shell n=$(grep -oE "Miner's Delight upstream data: [0-9]+" logs/latest.log | gre
 look rows/SQ-CUP-01.shell.txt: no Unknown item line from the dicts, stack_sizes or comfort_nourishment; any handler error line is unrelated to cups
 
 ## SQ-FO-01 | food types line, no food_types warning, no new item_dict Missing for a food key
+@family server/load/food
+@feature food
 bootexpect \[food types\] \d+ foods in 31 types, \d+ canned sources
 bootreject \[food types\].*(no item_dict key|is in both)
 shell grep -hoE "\[food types\] [0-9]+ foods in [0-9]+ types, [0-9]+ canned sources" logs/latest.log | head -3; grep -n "\[item_dict\] Missing" logs/kubejs/startup.log | grep -vE "catfish_slice|jei_bucket_|tmted_|rs_" | head; true
 look N about 1016 or more and M about 252 in the [food types] line; any item_dict Missing line printed is not a food key
 
 ## SQ-FO-05 | egg stacks 64, stack sizes applied
+@family server/blocks/food
+@feature food
 bootexpect \[stack_sizes\] set \d+ stack sizes
 bootreject no item_dict key
 > zq item minecraft:egg
@@ -53,11 +61,15 @@ reject (Unknown (item|block|entity)|Unknown or incomplete command|Incorrect argu
 look the stack_sizes count is about 1341
 
 ## SQ-LBS-00 | Creative Labels 1.0.1: centre_note tag loads, no creative_labels error
+@family server/load/gameplay
+@feature sticky_notes
 bootreject Couldn't load tag creative_labels:paper/centre_note
 bootreject (?i)(ERROR|Exception).*creative_labels
 shell ls mods | grep -i creativeLabels; ls mods | grep -q "creativeLabels-1.0.1"
 
 ## SQ-LBS-05 | old save from 1.0.0 (sB_1) on 1.0.1: notes and labels kept, no OffX / OffY / Size keys
+@family server/jarsets/gameplay
+@feature sticky_notes
 > zlbs dump -4 -4 170 14
 waitlog \[zlbs\] DONE dump 60
 expect \[zlbs\] INFO dump \S+ \S+ \S+ \S+: [1-9]\d* face_paper block entities
@@ -66,6 +78,8 @@ shell pre=$(for f in $(ls logs/*.log.gz | grep -v debug); do zcat "$f"; done | g
 look rows/SQ-LBS-05.shell.txt: SAME, or only differences that keep every note and label with the same spots (and no OffX / OffY / Size key); the pre lines come from sB_1's rotated log
 
 ## SQ-LBS-01 | labels by surface: face Place per host (zlbs labels)
+@family server/blocks/gameplay
+@feature sticky_notes
 > zlbs labels
 waitlog \[zlbs\] DONE labels 60
 count \[zlbs\] PASS labels == 12
@@ -73,18 +87,24 @@ reject \[zlbs\] FAIL
 look on a FAIL, the line's place (inset/offX/offY/size) against the wanted value; "labels left" 3 = one label used
 
 ## SQ-LBS-02 | labels refused on doors, trapdoors, slabs, stairs, cauldron top, pressure plate, poppy (zlbs refused)
+@family server/blocks/gameplay
+@feature sticky_notes
 > zlbs refused
 waitlog \[zlbs\] DONE refused 60
 count \[zlbs\] PASS refused == 9
 reject \[zlbs\] FAIL
 
 ## SQ-LBS-03 | centre notes: spot C at the host's offY, second note and top note refused (zlbs centre)
+@family server/blocks/gameplay
+@feature sticky_notes
 > zlbs centre
 waitlog \[zlbs\] DONE centre 60
 count \[zlbs\] PASS centre == 24
 reject \[zlbs\] FAIL
 
 ## SQ-LBS-04 | host set to air: label and written note drop, cell air (zlbs refit, after -01 and -03)
+@family server/blocks/gameplay
+@feature sticky_notes
 > zlbs refit
 waitlog \[zlbs\] DONE refit 60
 count \[zlbs\] PASS refit == 20
@@ -92,6 +112,8 @@ reject \[zlbs\] FAIL
 look the label drops are blank (no NBT), the note drops carry their Text
 
 ## SQ-CNP-01 | can grid guard: crafting recipes taking a can are _manual_only, no automation recipe takes one
+@family server/blocks/food
+@feature cans
 > zsb cans
 waitlog \[zsb\] cans: \d+ recipes take a pack can 180
 expect \[zsb\] cans: [1-9]\d* recipes take a pack can, 0 violations
@@ -99,6 +121,8 @@ reject \[zsb\] (error|unknown)
 look the "cans by serializer" line; any create:mixing / mechanical_crafting / IE / AE2 line printed is a canning route (result is a can)
 
 ## SQ-CNS-03 | Comfort / Nourishment on cans match their dishes
+@family server/blocks/food
+@feature raspberry_pie
 > zq food farmersdelight:noodle_soup
 > zq food creativeengineering:canned_noodle_soup
 > zq food creativeengineering:canned_bone_broth
@@ -112,6 +136,8 @@ reject (Unknown (item|block|entity)|Unknown or incomplete command|Incorrect argu
 look the canned noodle soup's nourishment ticks equal the noodle soup's; the canned beef stew's comfort ticks equal the beef stew's
 
 ## SQ-DRK-07 | Bayberry Juice: drink type, stack 32, canned, no soft fluid or recipe error
+@family server/blocks/food
+@feature creative_delight_drinks
 > zq tagsof fruitsdelight:bayberry_soup
 > zq item fruitsdelight:bayberry_soup
 > zq tagsof creativeengineering:canned_bayberry_soup
@@ -127,11 +153,15 @@ reject (Unknown (item|block|entity)|Unknown or incomplete command|Incorrect argu
 look the canned_bayberry recipe lines include the canning recipe
 
 ## SQ-MRD-04 | More Delight carrot soup keeps Comfort
+@family server/blocks/food
+@feature more_delight
 > zq food moredelight:carrot_soup
 waitlog \[zq\] food moredelight:carrot_soup: 30
 expect \[zq\] food moredelight:carrot_soup: .*farmersdelight:comfort
 
 ## SQ-FFB-02 | sponge cake: one baking recipe, nothing else makes it, no can takes it
+@family server/blocks/food
+@feature food_families
 > zq makes oceanic_delight:sponge_cake
 > zq rdetail sponge_cake
 > zq uses oceanic_delight:sponge_cake
@@ -144,6 +174,8 @@ reject (Unknown (item|block|entity)|Unknown or incomplete command|Incorrect argu
 look the rdetail line: pie crust, minecraft:sponge, minecraft:prismarine_shard, 2 sweeteners, pie tin (tool)
 
 ## SQ-FFB-03 | honey cake: oven (cake pan) and the _manual_only hand recipe, no 2-bottle or Crafts & Additions recipe
+@family server/blocks/food
+@feature food_families
 > zq makes createaddition:honey_cake
 > zq rdetail honey_cake
 waitlog \[zq\] rdetail matching honey_cake: 30
@@ -152,6 +184,8 @@ reject \[zq\] createaddition:\S+ -> \d+ createaddition:honey_cake
 look the oven recipe: cake base, frosting, 1 honey bottle, 1 honeycomb (cake pan); hand recipe: baked cake base, frosting, honey bottle, honeycomb; no recipe with 2 honey bottles
 
 ## SQ-FFB-04 | bread tags without the four foreign breads
+@family server/jarsets/food
+@feature food_families
 > zq itemtag forge:bread
 > zq itemtag creativeengineering:food_family/bread
 waitlog \[zq\] itemtag creativeengineering:food_family/bread 30
@@ -160,6 +194,8 @@ expect \[zq\] itemtag forge:bread \([1-9]
 look forge:bread holds garlic, banana and cantaloupe bread, the bread slice and toast
 
 ## SQ-FO-02 | nested food_type tags, canned_source
+@family server/blocks/food
+@feature food
 > zq tagsof farmersdelight:bacon
 > zq tagsof minecraft:cooked_porkchop
 > zq tagsof minecraft:carrot
@@ -173,6 +209,8 @@ expect \[zq\] item tags of neapolitan:strawberries: .*\bcreativeengineering:food
 expect \[zq\] itemtag creativeengineering:food_type/meal/feast \([1-9]
 
 ## SQ-FO-03 | empty can recipes: the four makers, the canned_goods removals
+@family server/blocks/food
+@feature food
 > zq makes canned_goods:empty_can
 > zq recipes canned_goods:
 > zq uses canned_goods:empty_can
@@ -181,6 +219,8 @@ reject \[zq\] canned_goods:(recipe_canned_|hot_hot_hotpot_recipe|ironintocan|iro
 look makers: stonecutting 4 from an iron ingot, shaped 12 from 2 #forge:plates/iron, deploying 12, IE blueprint components 32 from 4 plates; Soda and Reef-Cola still made; no smelting / blasting recipe among the empty-can uses
 
 ## SQ-FO-04 | fried egg, cooking oil, fried chicken recipes
+@family server/blocks/food
+@feature food
 > zq makes farmersdelight:fried_egg
 > zq rdetail fried_egg
 > zq recipes incubation:fried_egg
@@ -195,6 +235,8 @@ kjsreject \[NCH\].*cooking_oil
 look fried egg from minecraft:egg: smelting 200 t, smoking 100 t, campfire 600 t; one FD cooking _manual_only (3 + 3 seeds -> 2 rusticdelight:cooking_oil) and one heated mixing (3 seeds + glass bottle -> 1); the Slice & Dice fried chicken mixing still listed
 
 ## SQ-JSL-01 | jams and jellies take slices; the old _from_slices recipes are gone
+@family server/blocks/food
+@feature creative_delight
 > zq rdetail farmersdelight:cooking/orange_jelly
 > zq rdetail farmersdelight:cooking/lemon_jelly
 > zq rdetail fruitsdelight:mixing/flowing_orange_jam
@@ -206,12 +248,16 @@ count \[zq\] rdetail matching \S+: [1-9]\d*$ == 4
 look each whole-fruit slot lists the fruit (#forge:fruits/orange / lemon) and the slice; the lemon recipes keep a separate Lemon Slice slot; the pot recipes' container is vintagedelight:empty_mason_jar (rdetail+ fields)
 
 ## SQ-PS-06 | powdered sugar crushing and milling: second result at 0.5
+@family server/blocks/food
+@feature food
 > zq rdetail sugar_powdered_sugar
 waitlog \[zq\] rdetail matching sugar_powdered_sugar: 30
 expect rdetail\+ creativedelight:createcrushing/sugar_powdered_sugar results: 1 creativeengineering:powdered_sugar @1(\.0)?, 1 creativeengineering:powdered_sugar @0\.5
 expect rdetail\+ creativedelight:createmilling/sugar_powdered_sugar results: 1 creativeengineering:powdered_sugar @1(\.0)?, 1 creativeengineering:powdered_sugar @0\.5
 
 ## SQ-RCO-01 | no vanilla smoker recipe; Quark and Nether's Delight smokers only
+@family server/nether/blocks
+@feature recipes_cooking
 > zq recipes minecraft:smoker
 > zq makes minecraft:smoker
 waitlog \[zq\] makes minecraft:smoker: 30
@@ -222,6 +268,8 @@ reject \[zq\] (?!quark:building/crafting/furnaces/(deepslate|blackstone)_smoker 
 look the third maker is Nether's Delight's nether brick smoker
 
 ## SQ-RCO-02 | cake makers: the two _manual_only, oven, 7-slice reassembly only
+@family server/blocks/food
+@feature recipes_cooking
 > zq makes minecraft:cake
 waitlog \[zq\] makes minecraft:cake: 30
 expect \[zq\] creativedelight:shapeless/cake_manual_only -> 1 minecraft:cake
@@ -231,6 +279,8 @@ reject \[zq\] (minecraft:cake|farmersdelight:cake_from_milk_bottle|neapolitan:\S
 look the remaining maker is the 7-slice reassembly; nothing else
 
 ## SQ-VNG-01 | vinegar can recipes use the jar, not the merged-away bottle
+@family server/blocks/food
+@feature mixed_jars
 > zq uses vintagedelight:vinegar_jar
 > zq uses vintagedelight:vinegar_bottle
 > zq makes creativeengineering:canned_apple
@@ -242,6 +292,8 @@ kjsreject \[NCH\].*vinegar
 look the jar's uses list the raw veggie, fruit, meat, fish and salad _vinegar can recipes
 
 ## SQ-VNG-02 | vinegar jar returns the empty mason jar in a can craft
+@family server/blocks/food
+@feature mixed_jars
 > zsb remitem vintagedelight:vinegar_jar
 > zsb rem {VNGID}
 waitlog \[zsb\] rem slot 30
@@ -250,6 +302,8 @@ expect \[zsb\] rem slot \d+: .*vintagedelight:vinegar_jar => vintagedelight:empt
 reject \[zsb\] (error|unknown|rem \S+: no such recipe)
 
 ## SQ-CUP-02 | no cup items: 50 miners_delight items, every cup /give unknown, cactus soup kept
+@family server/data/food
+@feature miners_delight
 > zsb ns miners_delight
 > give @p miners_delight:copper_cup
 > give @p miners_delight:water_cup
@@ -265,6 +319,8 @@ count Unknown item >= 7
 expect \[zq\] item delightful:cactus_soup: class (?!AirItem)
 
 ## SQ-CUP-03 | Copper Pot: recipe keyed on the water bucket; soups served in bowls (x 110..122)
+@family server/blocks/food
+@feature miners_delight
 > zq rdetail miners_delight:copper_pot
 > zsb potnbt miners_delight:cave_soup
 > zsb potnbt miners_delight:bat_soup
@@ -306,6 +362,8 @@ reject (Unknown (item|block|entity)|Unknown or incomplete command|Incorrect argu
 look the copper_pot rdetail line: the centre ingredient is only minecraft:water_bucket; each pot: the soup served (output slot) in its bowl with the recipe's count, container minecraft:bowl (potrecipe lines)
 
 ## SQ-JSL-02 | Cooking Pot with an Empty Mason Jar: orange jam from slices, then lemon jam (x 130, 134)
+@family server/blocks/farming
+@feature creative_delight
 > zsb potnbt fruitsdelight:orange_jelly
 > zsb potnbt fruitsdelight:lemon_jelly
 waitlog \[zsb\] potnbt fruitsdelight:lemon_jelly 30
@@ -326,6 +384,8 @@ reject (Unknown (item|block|entity)|Unknown or incomplete command|Incorrect argu
 look slot 8 holds the jam (Orange Jam / Lemon Jam = orange_jelly / lemon_jelly) and the mason jar was used; on a FAIL check whether slot 6 holds the meal (no container taken) or the inputs stayed (no recipe matched)
 
 ## SQ-CN-04b | corn knife harvest by a player: corncobs from age 7 with a knife only (x 100..106)
+@family server/player/food
+@feature cans
 > setblock 100 -61 500 minecraft:farmland
 > setblock 100 -60 500 corn_delight:corn_crop[age=7,upper=false]
 > setblock 100 -59 500 corn_delight:corn_crop[age=7,upper=true]
@@ -369,6 +429,8 @@ reject (Unknown (item|block|entity)|Unknown or incomplete command|Incorrect argu
 look the three [zsb] items lines in order: knife on age 7 (about 10 corncobs of 40), empty hand (0), knife on age 3 (0); if the first is 0 too, LootJS matchMainHand sees no player (the row's fail note: check by hand in the client)
 
 ## SQ-SGF-01 | Spout Gun water shots wet farmland, wheat kept (x 148..152)
+@family server/entities/farming
+@feature hearth_and_harvest
 > fill 150 -61 499 152 -61 501 minecraft:farmland[moisture=0]
 > setblock 151 -60 500 minecraft:wheat[age=2]
 > summon create_things_and_misc:projectile_spout_gun_water 150.5 -57 499.5 {Motion:[0.0d,-1.5d,0.0d]}
@@ -383,6 +445,8 @@ reject (Unknown (item|block|entity)|Unknown or incomplete command|Incorrect argu
 look a summoned shot with no owner may not move (row fail note): then fire the water Spout Gun from a bot by hand
 
 ## SQ-SGF-02 | lava and honey Spout Gun shots never wet farmland (x 156..160)
+@family server/entities/farming
+@feature hearth_and_harvest
 > fill 156 -61 499 160 -61 501 minecraft:farmland[moisture=0]
 > summon create_things_and_misc:projectile_spout_gun_lava 157.5 -57 499.5 {Motion:[0.0d,-1.5d,0.0d]}
 > summon create_things_and_misc:projectile_spout_gun_honey 159.5 -57 500.5 {Motion:[0.0d,-1.5d,0.0d]}
@@ -394,6 +458,8 @@ reject (Unknown (item|block|entity)|Unknown or incomplete command|Incorrect argu
 look valid only if SQ-SGF-01 wet its farmland (same summon path)
 
 ## SQ-STD-03 | Storage Delight fuel: bamboo drawer and oak cabinet burn, warped cabinet does not (x 166..170)
+@family server/blocks/food
+@feature storage_delight
 > setblock 166 -60 500 minecraft:furnace
 > setblock 168 -60 500 minecraft:furnace
 > setblock 170 -60 500 minecraft:furnace
@@ -414,6 +480,8 @@ reject 166, -60, 500 has the following block data: \[.*Slot: 1b
 reject (Unknown (item|block|entity)|Unknown or incomplete command|Incorrect argument for command|That position is not loaded)
 
 ## SQ-WCT-06 | netherite and dragon watering cans survive lava, golden burns (x 176)
+@family server/entities/farming
+@feature hearth_and_harvest
 > setblock 176 -61 500 minecraft:lava
 > summon item 176.5 -60 500.5 {Item:{id:"hearthandharvest:netherite_watering_can",Count:1b},Tags:["wct6n"]}
 > summon item 176.5 -60 500.5 {Item:{id:"hearthandharvest:dragon_watering_can",Count:1b},Tags:["wct6d"]}
@@ -431,6 +499,8 @@ reject (Unknown (item|block|entity)|Unknown or incomplete command|Incorrect argu
 look the failed test is the golden can's (third execute)
 
 ## SQ-WCT-07 | watering can skips tree growers and fungi, keeps its levels; area use leaves a sapling alone (x 184..197)
+@family server/player/farming
+@feature hearth_and_harvest
 > setblock 184 -61 500 minecraft:dirt
 > setblock 184 -60 500 minecraft:oak_sapling
 > setblock 186 -61 500 minecraft:dirt
@@ -470,6 +540,8 @@ reject (Unknown (item|block|entity)|Unknown or incomplete command|Incorrect argu
 look the first SelectedItem line (after the five clicks) keeps 16 / 16; the wheat grew (unless ... age=0 passed) and the sapling beside it stayed stage 0
 
 ## SQ-WCT-08 | watering can puts out a campfire (water 5 -> 4); an empty can does not (x 204, 208)
+@family server/blocks/farming
+@feature hearth_and_harvest
 > setblock 204 -60 500 minecraft:campfire[lit=true]
 > setblock 208 -60 500 minecraft:campfire[lit=true]
 > pbot spawn wct8 204.5 -60 502.5 minecraft:overworld survival
@@ -489,6 +561,8 @@ reject (Unknown (item|block|entity)|Unknown or incomplete command|Incorrect argu
 look the two "[zq] useitem wct8" results: the first SUCCESS / CONSUME, the second PASS
 
 ## SQ-VTD9-01 | Magic Peanut trees grow without the golden egg (lane x 0..200 z 1000..1060)
+@family server/jarsets/food
+@feature vintage_delight
 > forceload add 0 1000 200 1060
 sleep 30
 > pbot spawn vtd9 100.5 -60 1020.5 minecraft:overworld survival
@@ -547,6 +621,8 @@ reject (Unknown (item|block|block type|entity)|Unknown or incomplete command|Inc
 look the 15 egg fills come first (all "No blocks were filled" = no golden egg); the 15 vine fills each remove blocks; a sapling that did not grow shows as a "No blocks" among the vine fills (count 16+)
 
 ## SQ-CUP-04 | milk tags without the cup; a Supplementaries jar takes Cave Soup and gives the bowl back (x 140; /reload first)
+@family server/jarsets/food
+@feature miners_delight
 # /reload fills Moonlight's soft-fluid item map (empty on a dedicated server until a player joins or a reload);
 # it truncates logs/kubejs/server.log, so this row is last
 > reload

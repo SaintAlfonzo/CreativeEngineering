@@ -4,6 +4,8 @@
 
 @@section 1
 @@title Small changes batch, 2026-10-31 (watering can, spout gun, nightstands, sky village herbs, oats, treated sticks, seasoning names, JEI berries, dandelion odds)
+@@family server/blocks/farming
+@@feature treated_sticks
 @@date 2026-10-31
 @@jars creativecompat creativedelight
 @@code development/creativeCompat/src/main/java/com/SaintAlfonzo/creativecompat/compat/NightstandStorage.java development/creativeCompat/src/main/java/com/SaintAlfonzo/creativecompat/compat/SpoutGunFarmland.java development/creativeCompat/src/main/java/com/SaintAlfonzo/creativecompat/compat/CompatMixinPlugin.java development/creativeCompat/src/main/java/com/SaintAlfonzo/creativecompat/CreativeCompat.java development/creativeCompat/src/main/java/com/SaintAlfonzo/creativecompat/CompatConfig.java development/creativeCompat/src/main/java/com/SaintAlfonzo/creativecompat/mixin/HandcraftedNightstandStorageMixin.java development/creativeCompat/src/main/java/com/SaintAlfonzo/creativecompat/mixin/HandcraftedNightstandUseMixin.java development/creativeCompat/src/main/java/com/SaintAlfonzo/creativecompat/mixin/HandcraftedItemHoldingSaveMixin.java development/creativeCompat/src/main/resources/creativecompat.mixins.json development/creativeDelight/src/main/java/com/SaintAlfonzo/creativedelight/treatedstick development/creativeDelight/src/main/java/com/SaintAlfonzo/creativedelight/crops development/creativeDelight/src/main/java/com/SaintAlfonzo/creativedelight/mixin development/creativeDelight/src/main/java/com/SaintAlfonzo/creativedelight/compat/CompatRegistrations.java development/creativeDelight/src/main/java/com/SaintAlfonzo/creativedelight/CDConfig.java development/creativeDelight/src/main/java/com/SaintAlfonzo/creativedelight/CreativeDelight.java development/creativeDelight/src/main/resources/creativedelight.mixins.json development/creativeDelight/src/main/resources/data/minecraft/tags/blocks/mineable/axe.json development/creativeDelight/src/main/resources/assets development/creativeCommon/src/main/java/com/SaintAlfonzo/creativecommon/mixin/KubeJSClientResourceScriptsMixin.java development/creativeDelight/members/hearth/src/main/java/com/SaintAlfonzo/creativedelight/hearth/item development/creativeDelight/members/vintage/src/main/java/net/ribs/vintagedelight/block development/creativeDelight/members/vintage/src/main/resources/assets development/creativeDelight/members/veggies/src/main/java/net/mehdinoui/veggiesdelight/common/block/DandelionBlock.java kubejs/data/skyvillages kubejs/data/creativedelight/kubejs/farmersdelight/tags.js kubejs/assets/creativedelight/kubejs development/creativeDelight/src/main/resources/kubejs_startup/creativedelight development/creativeDelight/src/main/resources/kubejs_startup/hearthandharvest development/creativeDelight/src/main/resources/kubejs_startup/vintagedelight development/creativeCommon/src/main/resources/kubejs_startup/creativecommon kubejs/data/creativecommon/kubejs/_lib
@@ -15,6 +17,7 @@
 @@text
 @@table
 ## SQ-SB31-01 | small changes batch mixins load; treated stick places
+@feature
 @group A
 @commands boot
 @pass `Done (`; no mixin or event errors naming `SpoutGunFarmland`, `HandcraftedNightstand*`, `HandcraftedItemHoldingSaveMixin`, `TreatedStickPlaceMixin`, `TomatoClimbTreatedStickMixin`, `SuppTomatoClimbTreatedStickMixin`, `BlockItemOwnStackFillMixin`; `/setblock ~ ~ ~ creativedelight:treated_stick` works
@@ -26,6 +29,8 @@ bootreject (Mixin apply failed|InvalidInjectionException).*(SpoutGunFarmland|Han
 expect Test passed
 
 ## SQ-NS-01 | nightstand storage is player access only: hoppers above and below move nothing
+@family server/blocks/gameplay
+@feature furniture_storage
 @group A
 @commands `/setblock` an oak and an Every Compat nightstand; put one sugar in each with `/data merge block` (players open it like a chest); a hopper above each holding one sugar, an empty hopper below each; wait; `/data get block` all six
 @pass each nightstand's `CENightstandItems` holds only the merged sugar (Count 1); both hoppers above still hold their sugar; both hoppers below are empty
@@ -54,6 +59,8 @@ count -61, 10 has the following block data: \[\]$ == 2
 look both nightstands hold one sugar, both top hoppers keep theirs, both bottom hoppers are empty
 
 ## SQ-SVA-05 | brewery sky houses carry hanging herbs
+@family server/worldgen/structures
+@feature sky_village_addons
 @phase worldgen
 @group A
 @commands `/place template skyvillages:letsdo_brewery/sky_village_letsdo_brewery_0` and `_1`
@@ -117,6 +124,8 @@ sleep 2
 look vine reverted to treated_stick and dropped FD tomato loot; each axe loot = 1 treated stick (3 total)
 
 ## SQ-DM-03 | dandelion maturing: fertile soil about twice as fast as rich soil
+@family server/blocks/food
+@feature veggies_delight
 @group A
 @commands Dandelions on Rich Soil and Fertile Soil, `/gamerule randomTickSpeed 300`
 @pass Fertile Soil matures about twice as fast as Rich Soil (`fertileSoilTicks = 10`, `richSoilTicks = 20`)
@@ -148,6 +157,8 @@ look count lines alternate rich (z 30), fertile (z 32): fertile matures about tw
 # removed duplicate copy (dedupe 2026-11-17, SB.qb, SQ-DM-03): look counts: fertile row (z 32, second and fourth count) about twice the rich row (z 30); 4 random ticks per block per round (about 30 s at randomTickSpeed 30)
 
 ## CQ-WC-06 | bone-meal can on a sweet berry bush
+@family client/jei/farming
+@feature hearth_and_harvest
 @group A
 @commands Bot clicks a young sweet berry bush three times with a watering can loaded with bone meal
 @pass the bush grows (HNH-45; the particles are not checked)
@@ -194,6 +205,8 @@ reject (\[cdevtest\] .*(done=0|error=)|Unknown (item|block|block type|entity)|In
 @superseded hand check in feature_writeup/testing/user_checks.md
 
 ## CQ-OAT-01 | oats at every stage
+@family client/jei/farming
+@feature crops
 @group client
 @commands VTD-78
 @pass oats bushy at every stage; ripe oats two tall in three shapes
@@ -214,6 +227,7 @@ shot oats
 look bushy at every stage; ripe two tall (VTD-78); an "Unknown block" or bad property = id or age range differs (record)
 
 ## CQ-TSK-01 | treated sticks and tomato vines look
+@family client/jei/farming
 @group client
 @commands TSK-01 to TSK-05
 @pass as written in treated_sticks.md
@@ -232,6 +246,8 @@ shot treated_sticks
 look textures present (treated_sticks.md TSK-01 to TSK-05)
 
 ## CQ-CSR-01 | client scripts from the CD jar load once
+@family client/jei/food
+@feature creative_delight
 @group client
 @commands restart, no F3+T; FO-59, PL-01
 @pass `logs/kubejs/client.log` lists every `creativedelight:kubejs/...` client script once with no new errors; garlic-seasoned popcorn shows "Garlic: Speed (0:10)"

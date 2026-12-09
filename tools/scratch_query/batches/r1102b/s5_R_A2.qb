@@ -4,6 +4,7 @@
 pace 2
 
 ## S5RA2-00 | setup: home marker, clock, no mob spawning (not a queue row)
+@family server/setup
 bootexpect Done \(
 > data get entity @e[type=minecraft:marker,tag=s5home,limit=1] Pos
 capture S5H entity data: \[(-?\d+)\.\d+d, (-?\d+)\.\d+d, (-?\d+)\.\d+d\]
@@ -19,6 +20,8 @@ reject (Unknown (item|block|block type|entity)|does not (have|accept)|Incorrect 
 reject Enum constant must be one of
 
 ## SQ-PSF-08b | fertileSoilBoost = true: the mulch stem races ahead
+@family server/blocks/farming
+@feature crops
 # fresh stems east of the SQ-PSF-08 pair; read every minute for 6 min, verdict on the 4 min and the last reading
 > kill @e[type=alexsmobs:crow]
 > kill @e[type=minecraft:slime]
@@ -117,6 +120,8 @@ reject (Unknown (item|block|block type|entity)|does not (have|accept)|Incorrect 
 look per-minute S5G lines: the row wants the mulch stem at 7 within a few minutes (4 min reading) and the farmland stem far behind; the check uses the 6 min pair
 
 ## SQ-FCB-08b | cookwarePickup = false: sneak right-click toggles the handle again, no pickup
+@family server/player/food
+@feature kitchen
 > pbot spawn s5ck2 {S5H1+60} {S5H2} {S5H3+36} minecraft:overworld survival
 > pbot hold s5ck2 minecraft:air
 # empty offhand: vanilla skips a block use for a sneaking player holding anything (starter-kit shield)
@@ -136,6 +141,8 @@ reject FCB08b pot picked up
 reject (Unknown (item|block|block type|entity)|does not (have|accept)|Incorrect argument for command|Unknown or incomplete command|That position is not loaded|No player was found|no such bot|no such item|Invalid (block state|tag)|\[(zq|s5)\] (error|no player))
 
 ## SQ-VTD8-02b | remainderBuffer = false: 3 batches eject exactly 3 bottles after the delay, none in slot 9
+@family server/blocks/food
+@feature display_delight
 shell awk '/^[[:space:]]*\[/{s=$0} s ~ /^[[:space:]]*\[vintage\.pickling_jar\][[:space:]]*$/ && /^[[:space:]]*remainderBuffer[[:space:]]*=[[:space:]]*false/{f=1} END{exit !f}' config/creativedelight-common.toml
 > kill @e[type=minecraft:item]
 > setblock {S5H1+30} {S5H2} {S5H3+28} vintagedelight:fermenting_jar

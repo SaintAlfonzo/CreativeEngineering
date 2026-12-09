@@ -5,6 +5,8 @@
 
 @@section 1
 @@title C3 stepstool keys, Double Jump, vanilla elytra takeoff (r1205)
+@@family client/input/effects
+@@feature effects gear_tuning stepstool
 @@date 2026-12-04
 @@reviewed 2026-12-04
 @@jars creativeequipment creativebrewing creativecommon
@@ -149,7 +151,7 @@ do {"target": true, "expect": "target block minecraft:stone at \\S+ 108 "}
 @pass the key steps up (y 102); Sprint + Jump makes a normal jump and lands at 101
 @fails `StepstoolClient` reads `sprintJump` once at load, or the key mapping not consulted
 @from STL-14
-@draft the driver's walk step holds only the vanilla movement keys (forward ... attack) and `press` taps a key once, so a hold of the mod's own key mapping has no step yet; the first runner either adds a `keys` name for any mapping to `Moves.java` (devtools change, owner call) or runs it by hand
+@draft needs verb: a held key for a mod key mapping (`walk` keys name only forward ... attack in Moves.java; `press` taps once) and a client relaunch after the options.txt bind and `sprintJump = false`
 
 ## CQ-EF-05 | Clark Wine: Jump Boost I height and one mid-air jump; with Jump Boost II on top, the Jump Boost II height and still the mid-air jump (EF-10, EF-31)
 @group client

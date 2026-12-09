@@ -4,6 +4,8 @@
 
 @@section 1
 @@title SQ-WC watering can, 2026-10-30 ([hearth_and_harvest.md](../hearth_and_harvest.md) 4.0, HNH-25 to HNH-33)
+@@family server/player/farming
+@@feature hearth_and_harvest
 @@date 2026-10-30
 @@jars creativedelight
 @@sources feature_writeup/hearth_and_harvest.md
@@ -14,6 +16,7 @@
 @@text
 @@table
 ## SQ-WC-01 | watering can registers under hearthandharvest
+@family server/load/farming
 @group A
 @commands Boot; grep latest.log for `hearthandharvest`, `watering_can`, `Potentially Dangerous alternative prefix`
 @pass at most the Forge alternative-prefix warning for `hearthandharvest:watering_can`; no error; recipe `creativeengineering:...watering_can` loaded (`/kubejs` recipe dump or JEI)
@@ -23,6 +26,7 @@ bootreject (?i)watering_can.*(error|exception)
 look at most the Forge "Potentially Dangerous alternative prefix" warning for hearthandharvest:watering_can
 
 ## SQ-WC-02 | bonemeal substitutes tag
+@family server/data/farming
 @group A
 @commands `/execute if items` is 1.20; instead `/give <bot> minecraft:bone_meal 64` and check the tag: `/kubejs hand` not usable on a bot, so grep the tag dump (`/dumptags`) for `hearthandharvest:bonemeal_substitutes`
 @pass the tag holds `minecraft:bone_meal`
@@ -61,6 +65,7 @@ reject \[cdevtest\] .*done=0
 > item replace entity qa weapon.offhand with minecraft:air
 
 ## CQ-WC-04 | watering can by hand (HNH-26, HNH-28, HNH-29)
+@family client/world/farming
 @group client
 @commands HNH-26, HNH-28, HNH-29 by hand: fill at water, charged use on a 3x3 of young wheat, campfire
 @pass one use = water -1, fertilizer -1 (not -2), 3x3 grows; campfire unlit

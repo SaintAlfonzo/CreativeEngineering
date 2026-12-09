@@ -10,6 +10,8 @@
 
 @@section 1
 @@title r1206cs snow drifts with debugGlass (CWG-12)
+@@family server/worldgen/weather
+@@feature creative_worldgen
 @@phase worldgen
 @@date 2026-12-06
 @@reviewed 2026-12-06
@@ -81,6 +83,8 @@ look CWG-12: in rows/CWG-12.shell.txt, each snowy dimension's `chunks with a dri
 
 @@section 2
 @@title r1206cs snow drifts in play form: snowfields, buried balls, plants, frozen corpses (CWG-13 to CWG-16, LOOT-14)
+@@family server/worldgen/weather
+@@feature creative_compat creative_loot creative_worldgen
 @@phase worldgen
 @@date 2026-12-06
 @@reviewed 2026-12-06
@@ -192,6 +196,8 @@ look CWG-16 and LOOT-14: the last corpse NBT line has no creativeloot:corpse_loo
 
 @@section 3
 @@title r1206cs frozen corpses rising and the cold equipment table, superflat (CMP-54, LOOT-14)
+@@family server/entities/gear
+@@feature creative_compat creative_loot
 @@phase server
 @@date 2026-12-06
 @@reviewed 2026-12-06
@@ -242,6 +248,7 @@ look CMP-54: the risen stray stays bare after a restart or rejoin (owner, not dr
 reject Unknown or incomplete command|Incorrect argument|Unable to summon entity
 
 ## LOOT-14 | Cold equipment table: one warm piece and 1 to 3 cold supplies a roll
+@family server/load/farming
 @group A
 @commands `/cdevtest lootroll creativeloot:chests/cold_equipment 200` and `creativeloot:corpse/frozen 200`
 @pass LOOT-14 table part: no empty roll; leather boots among the items; snowball, torch, coal, leather, rabbit hide, cooked rabbit, sweet berries or packed ice among them; the corpse table rolls the same items

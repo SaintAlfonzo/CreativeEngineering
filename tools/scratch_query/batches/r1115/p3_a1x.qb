@@ -3,6 +3,8 @@
 pace 2
 
 ## SQ-MELT-08x | salt_dust click and salt dispensers against blue ice
+@family server/player/gameplay
+@feature melting
 > setblock 2048 -61 2076 minecraft:blue_ice
 > zmelt w x08_click overworld 2048 -61 2076
 > clear m3
@@ -30,6 +32,7 @@ waitlog \[zmelt\] show done 20
 look which path steps blue ice: salt_dust click, salt:salt dispenser, salt_dust dispenser (one tier per fire)
 
 ## P3-X1 | glowstone cage lantern: light per state (melting warning names it at light 3)
+@family server/blocks/pack
 > setblock 2100 -60 2141 architects_palette:glowstone_cage_lantern[lit=true,facing=down]
 > zmelt light overworld 2100 -60 2141
 > zmelt light overworld 2101 -60 2141

@@ -4,6 +4,8 @@
 
 @@section 1
 @@title SQ-CMG / SQ-CEQ Creative Magic and Creative Equipment carves, 2026-11-04 ([creative_magic.md](../creative_magic.md) 4, [creative_equipment.md](../creative_equipment.md) 4, TODO `creativesplit/magic #12`, `creativesplit/equipment #9`)
+@@family server/load/gear
+@@feature creative_equipment creative_magic
 @@date 2026-11-04
 @@jars creativebrewing creativecommon creativedelight creativedevtools creativeengineering creativeequipment creativemagic
 @@sources feature_writeup/creative_magic.md feature_writeup/creative_equipment.md
@@ -60,6 +62,7 @@ kjsreject global\.(CMG|CEQ) missing|section in any registered config
 look packs line lists creativemagic and creativeequipment after the pack folder; no script error lines for either
 
 ## SQ-CMG-04
+@family server/player/gear
 @group A
 @commands Same save: `/data get block` the portal frame; light a new obsidian frame with `minecraft:flint_and_steel` and with `creativeengineering:flint_and_terrasteel` (`/give`); `/recipe` or the recipe dump for `creativemagic:` ids
 @pass Ordinary flame fails and the frame turns to crying obsidian; Dark Fire opens the portal; existing portal blocks still there; Flint and Terrasteel, Ender Storage, CEI machine and sculk recipes exist under `creativemagic:`
@@ -108,6 +111,7 @@ expect \[tcprobe\] done: 0 fail
 look one fluid (Create liquid experience); no Cycle, Stockpile, Recovery: checked in the enchanting dumps (compare.py)
 
 ## SQ-CEQ-01
+@family server/data/gear
 @group A
 @commands Same save: `/data get` the chest with the skinned backpack and the player inventory (tier shield, stepstool in the Curios feet slot); `/give` each tier shield; `/dumptags` item `creativeengineering:stepstools`, `curios:feet`, `creativeengineering:dragon_gear`, `creativeengineering:elytra_chestplates`, `creativeengineering:bonemeal_charms`
 @pass `creativeequipment:copper_shield` .. `dragon_shield` exist; tag sizes equal the baseline of the 2026-11-23 boot (r1123cd): stepstools 16, dragon_gear 17, elytra_chestplates 1, bonemeal_charms 1 (the r1106 boot 1 lists are not kept). Dropped 2026-11-23, no steps and no old-save build: the NBT half (skinned backpack chest and player inventory of the old save read with `/data get`)
@@ -130,6 +134,7 @@ expect verb=tag kind=item tag=creativeequipment:bonemeal_charms n=1\b
 reject verb=\S+ .*done=0
 look tag sizes 16 / 17 / 1 / 1 as printed; a larger count after a gear addition means update the baseline (2026-11-23)
 ## SQ-CEQ-02 | bone meal charm refund (dragon hoe in the off hand); bottled air underwater (shield block and air brake glide: client)
+@family server/player/gear
 @group A
 @commands Bot player: block a zombie hit with an iron shield and a copper shield; hold the air brake while gliding (`/effect` levitation off, elytra on); bone meal with the dragon hoe in the off hand (100 tries); glass bottle in water with the bot underwater at low air
 @pass Shield wear and reduction as the [shields] values say (SQ-SH rows); air brake slows the glide; bone meal refunds at about `bonemeal_charm.chance`; Bottled Air refills air
@@ -174,6 +179,7 @@ reject verb=\S+ .*done=0
 @superseded hand check in feature_writeup/testing/user_checks.md (CQ-SPF-02, Step Up key)
 
 ## SQ-CEQ-04 | Equipment recipes under creativeequipment:, felsic assembly reads its potion mB from the Equipment toml
+@family server/data/gear
 @group A
 @commands Recipe dump: `grep -c "creativeequipment:" ` in the recipe list; check felsic assembly, End gear, shield, stepstool, archery, bullets, camera bag, backpack skin recipes
 @pass All present under `creativeequipment:` ids; felsic assembly reads its potion mB from `creativeequipment-common.toml`: the helmet's two filling steps print `fluids=in:...@500mB` and the sword's `@250mB` (the toml's `[crafting.felsic_helmet]` / `[crafting.felsic_sword]` `reachPotionMb` and `potionMb`, same as `configs_edited/root_config/` on 2026-11-30)
@@ -199,6 +205,7 @@ look count about 167 (r1106 SPF-50); end gear, shields, stepstools, archery, bul
 reject verb=\S+ .*done=0
 
 ## SQ-CEQ-05 | needs_copper_tool tier tags; one harvest.js run; a copper pickaxe mines a copper-tier block
+@family server/player/gear
 @group A
 @commands `/dumptags` block `creativeengineering:needs_copper_tool`, `minecraft:needs_iron_tool` on `creativeengineering:plate_block_iron` and the copper dust pile (the old SQ-CDS-04 check, now Equipment's `harvest.js`); mine an iron plate block with a copper pickaxe (Everything Copper)
 @pass One tier and one tool per listed block, as before; `harvest.js` runs once (one `[tags]` log line, not two); copper pickaxe uses the copper tier
@@ -230,6 +237,7 @@ reject verb=\S+ .*done=0
 @superseded covered by SQ-TSY-01: a real client joins the full-pack dedicated server, a readerIndex kick fails the join
 
 ## SQ-CEQ-07
+@family server/blocks/gear
 @group A
 @commands Dragon gear worn by the bot at reduced durability, wait 220 ticks
 @pass Durability up by `[dragon_gear.autorepair] amountPerInterval`
@@ -248,6 +256,7 @@ expect c7 has the following entity data: (150|100)$
 reject verb=\S+ .*done=0
 look with amountPerInterval 50 and intervalTicks 200 the helmet goes 200 -> 150 (one pulse in 220 ticks; a second pulse gives 100: fine if the pulse timer started earlier)
 ## SQ-CEQ-08 | tune_tools / tune_armor attributes on echo, felsic, dragon gear and a wooden knife
+@family server/data/gear
 @group A
 @commands `tune_tools` / `tune_armor`: `/data get` attributes of an echo sword, felsic pickaxe, the Dragon Loot armor (helmet, chestplate, upgraded chestplate, leggings, boots) and a wooden knife (More Delight)
 @pass Values as the boilerplate in `func/tune_tools.js` / `tune_armor.js`; dragon armor reads helmet 9, chestplate 12, upgraded chestplate 12, leggings 11, boots 8 (40 points, the Dragon Loot config `dragon_armor_protection_*`, tune_armor.js mirrors it, gear-tuning #2; was 8/13/11/8); echo pickaxe, axe, shovel, hoe and Felsic Scrap exist
@@ -275,6 +284,7 @@ reject verb=\S+ .*done=0
 look the verb=attrs slot/attribute/amount lines: attack damage / speed / armor values against func/tune_tools.js and func/tune_armor.js (development/creativeEquipment/src/main/resources/kubejs_startup/creativeequipment/func/); dragon armor 9 + 12 + 12 + 11 + 8 (40 points counting one chestplate: 9 + 12 + 11 + 8); toughness 4.5 and knockback 0.3 on each piece
 
 ## CQ-CEQ-01
+@family client/world/gear
 @group client
 @commands Client: hold each tier shield and block; wear a skinned backpack (with `allowEquip` on) and place it; stepstool Step Up key in Controls; Iron Shield name; felsic, dragon and stepstool tooltips; Flint and Terrasteel and Dark Fire names and textures; enchanted book with Cycle shows the red line
 @pass LOOK: shields render with their base textures and block pose; backpack shows the skin block; key listed as "Step Up (Stepstool)"; names and tooltips as before; Dark Fire animated as before
@@ -296,6 +306,7 @@ shot shield_block
 look shield renders and blocks; tooltips as before; the skinned backpack, the Step Up (Stepstool) key in Controls, Dark Fire animation and the Cycle red line by hand
 
 ## CQ-CEQ-02 | backpack skins render in hand, worn and placed after their mixins moved to the client list
+@family client/world/gear
 @group client
 @commands Client: give a Sophisticated backpack with `{CESkin:"minecraft:oak_log"}`; look at it in the hotbar and in hand; wear it (back slot or chestplate with `allowEquip`) and look in third person; place it and look at the block
 @pass LOOK: the backpack shows the oak log skin in the hotbar, in hand, on the player's back and placed; no missing-texture checker; latest.log has no mixin error naming BackpackSkin

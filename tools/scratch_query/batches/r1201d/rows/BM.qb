@@ -4,6 +4,8 @@
 
 @@section 1
 @@title Baby Mobs milestone 2: 26.1 remodels, 2026-11-01 ([baby_mobs.md](../baby_mobs.md) 3a and 7, TODO `ports/babymobport #1`)
+@@family server/load/mobs
+@@feature baby_mobs
 @@date 2026-11-01
 @@jars creativeworldgen
 @@sources feature_writeup/baby_mobs.md
@@ -42,6 +44,7 @@ sleep 30
 look rows/SQ-BM-01.shell.txt: the client mixins (mixin/client/*) are not named as applied; no crash or mixin error naming a client class
 
 ## SQ-BM-02 | baby animals and a baby zombie keep their age (x 145); villager by #zq:villagers (MCA), cat rechecked
+@family server/entities/mobs
 @group A
 @commands `/summon minecraft:cow ~ ~ ~ {Age:-24000}` and the same for pig, sheep, chicken, wolf, `cozys-improved-cats:improved_cat` (Cozy's Improved Cats replaces the cat), horse, villager, zombie (`IsBaby:1`); `/data get entity @e[type=cow,limit=1,sort=nearest] Age`
 @pass each summons and keeps its age or baby flag; server does not crash or log a mixin error on any of them

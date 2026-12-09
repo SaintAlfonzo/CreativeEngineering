@@ -4,6 +4,8 @@
 
 @@section 1
 @@title Jar fluid pipes, 2026-11-02 ([mixed_jars.md](../mixed_jars.md) 10, TODO `items/jars #7`)
+@@family server/entities/food
+@@feature mixed_jars
 @@date 2026-11-02
 @@jars creativecompat creativedelight
 @@sources feature_writeup/mixed_jars.md
@@ -58,6 +60,7 @@ reject (Unknown (item|block|block type|entity)|does not (have|accept)|Incorrect 
 look phase 1 or phase 2 (next row) ends with the jar FluidHolder water, count 12, and the tank down to 1000 mB; no Error occurred line
 
 ## SQ-JFP-02 | reverse the pump: the jar drains back into the tank
+@family server/blocks/food
 @group same
 @commands Reverse the pump; empty tank on the far side
 @pass Tank 3000 mB water, jar `FluidHolder` empty, `ForgeCaps` has no PendingMb

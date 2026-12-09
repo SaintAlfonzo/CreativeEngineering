@@ -5,6 +5,8 @@
 
 @@section 1
 @@title C1 notes, trash slot, JEI, capture driver and tooling, client (r1205w)
+@@family client/jei/gameplay
+@@feature sticky_notes
 @@date 2026-12-04
 @@reviewed 2026-12-04
 @@jars creativecommon creativelabels creativedevtools
@@ -101,9 +103,65 @@ look note_uses shows the plain note, four specials and the dye examples; after w
 @sources feature_writeup/sticky_notes.md
 @code development/creativeLabels/src/main
 @from SN-39 SN-46 SN-48 SN-50 SN-51
-@draft a labeled block needs a label item applied by hand (no `/give` NBT form in a past reply); SN-51 needs a JFR recording (owner tool); a first run reads a labeled chest's be NBT (`cdevtest be`) and writes setblock-with-NBT steps from it
+@reviewed 2026-12-08
+# a label goes on a host face as a creativelabels:face_paper block in the cell in front of it
+# (FacePaperInteractions.placeFromContext: cell = clicked.relative(face)); chests need sneak; sneak + right-click on
+# the paper with an item sets the picture (a copy). Distances: creativelabels-client.toml [labels] pictureDistance 16,
+# textDistance 6 (CLConfig.java), read on Forge's config file watcher. Cell x 12096 z 12320. SN-48 (a labeled bowl
+# stacking with fresh bowls) and SN-51 (a JFR recording) are by hand
+do {"macro": "clean_shot"}
+> forceload add 12096 12320 12111 12335
+> fill 12096 100 12290 12111 100 12335 minecraft:stone
+> fill 12096 101 12290 12111 106 12335 minecraft:air
+> setblock 12100 101 12324 minecraft:chest[facing=north]
+> setblock 12103 101 12324 minecraft:barrel[facing=north]
+> setblock 12106 101 12324 minecraft:barrel[facing=north]
+do {"wait": "chunks"}
+> cdevtest use 12100 101 12324 held=creativelabels:label face=north sneak
+> cdevtest use 12103 101 12324 held=creativelabels:label face=north sneak
+> cdevtest use 12106 101 12324 held=creativelabels:label face=north sneak
+> cdevtest state 12100 101 12323
+expect verb=state pos=12100,101,12323 state="creativelabels:face_paper
+> cdevtest use 12100 101 12323 held=minecraft:chest face=north hit=0.5,0.5,0.97 sneak
+> cdevtest use 12103 101 12323 held=minecraft:shield face=north hit=0.5,0.5,0.97 sneak
+> cdevtest use 12106 101 12323 held=create:cogwheel face=north hit=0.5,0.5,0.97 sneak
+> cdevtest use 12100 101 12323 held=minecraft:feather face=north hit=0.5,0.5,0.97
+> cdevtest use 12103 101 12323 held=minecraft:feather face=north hit=0.5,0.5,0.97
+> cdevtest use 12106 101 12323 held=minecraft:feather face=north hit=0.5,0.5,0.97
+> cdevtest be 12100 101 12323
+> cdevtest be 12106 101 12323
+# SN-39: icons drawn like the inventory icons
+do {"look": {"from": "12103 102 12320", "at": "12103 101.5 12324"}}
+do {"wait": 10}
+shot sn39_pictures_near
+# SN-46: names gone past 6 blocks, pictures past 16
+do {"look": {"from": "12103 102 12316", "at": "12103 101.5 12324"}}
+shot sn46_at8
+do {"look": {"from": "12103 102 12304", "at": "12103 101.5 12324"}}
+shot sn46_at20
+shell python3 "$INST/tools/scratch_query/qrun.py" toml config/creativelabels-client.toml labels pictureDistance 32.0
+shell python3 "$INST/tools/scratch_query/qrun.py" toml config/creativelabels-client.toml labels textDistance 12.0
+sleep 5
+do {"look": {"from": "12103 102 12316", "at": "12103 101.5 12324"}}
+shot sn46_at8_text12
+do {"look": {"from": "12103 102 12304", "at": "12103 101.5 12324"}}
+shot sn46_at20_pic32
+shell python3 "$INST/tools/scratch_query/qrun.py" toml config/creativelabels-client.toml labels pictureDistance 16.0
+shell python3 "$INST/tools/scratch_query/qrun.py" toml config/creativelabels-client.toml labels textDistance 6.0
+sleep 5
+# SN-50: notes and labels right after a resource reload
+do {"look": {"from": "12103 102 12320", "at": "12103 101.5 12324"}}
+do {"reload": true}
+do {"wait": "resources"}
+do {"wait": 10}
+shot sn50_after_reload
+> fill 12096 101 12290 12111 106 12335 minecraft:air
+> kill @e[type=item,x=12096,y=95,z=12290,dx=16,dy=12,dz=46]
+do {"macro": "clean_shot_end"}
+look SN-39: chest, shield and cogwheel pictures in sn39 drawn like their inventory icons, names under them; SN-46: sn46_at8 pictures without names, sn46_at20 paper only; with the toml raised, sn46_at8_text12 shows names and sn46_at20_pic32 pictures; SN-50: sn50_after_reload identical to sn39
 
 ## CQ-TS-01 | Trash slot: survival inventory, workstations, chests, off by default, toggle, creative, undo, GUI scale
+@feature trashslot
 @group client
 @jars creativecompat creativecommon creativedevtools
 @commands survival inventory; furnace, blast furnace, smoker, anvil, smithing table, grindstone, stonecutter, loom, cartography table, enchanting table, brewing stand, crafting table, chest, double chest, barrel, shulker box, hopper, a modded machine; `T` on the furnace, reopen, relog; creative screen drop, right-click, Delete key; survival drop and undo; GUI scale 4 with a netherite backpack
@@ -156,6 +214,8 @@ do {"screen": "close"}
 look the trash slot under the bottom-right corner in the inventory, on the furnace, anvil and barrel, none on the shulker box; the other workstations, `T` toggling and relog (TS-05), creative drop / right-click / Delete (TS-08 to -10), undo (TS-11), GUI scale (TS-12), backpack drag (TS-07) and the migration (TS-13) by hand: the trash slot's widget is not a Screen child, so click_widget cannot reach it
 
 ## CQ-JO-03 | JEI ordering: first page, mod order inside a leaf, untagged last, new leaf, reload, effect tags, rods and backpacks
+@family client/jei/interface
+@feature jei_ordering
 @group client
 @jars creativecompat creativecommon creativedevtools
 @commands open JEI with the ordering on; page 1; a leaf on mod order; an untagged item; `jei_order_catalog.md`
@@ -175,6 +235,8 @@ shell grep -nE "conflict|unknown id" feature_writeup/jei_order_catalog.md | head
 look the empty-search READ first= list starts with tools in tier order (wooden, stone, copper, iron ...); fishing rods in the listed order then backpacks; the catalog shell output names no conflict or unknown id; JO-03, -04, -09, -10, -11 by hand (a new leaf tag and a reload need edits)
 
 ## CQ-JW-01 | JEI world tabs: weathering, lava, concrete, salt, dyeing, soap, jars, mobs, burning, budding, moobloom, grapes, stripping, text
+@family client/jei/interface
+@feature jei_world_tabs
 @group client
 @commands JEI uses / recipes as each JW test lists (Brain Coral Block, Oak Leaves, Lava Bucket, IE Concrete, Salt Block, Red Dye, Soap, Honey Bottle, Cookie, Faucet, a Healing potion, Dandelion, Red Grape Seeds, Oak Log, cheese wheel)
 @pass JW-03, JW-05, JW-06, JW-09, JW-10, JW-12, JW-13, JW-14, JW-15, JW-16, JW-18, JW-19, JW-20, JW-21, JW-22, JW-24, JW-25, JW-26 as written; JW-17: on a dedicated server the tabs show the same rows as single player in jei_world_tabs.md (shares, rows, no Barrier icons, notes within three lines, titles and texts)
@@ -210,6 +272,8 @@ do {"screen": "close"}
 look each shot against its JW test text (first page of each tab; page through by hand for the rows on later pages: concrete, soap, faucet, sample syringe, bottling, transformations, burning, campfire, budding, knife drops, grass drops, text checks); the jei_world rows line gives JW-21's join count (compare with an earlier run); JW-17 (dedicated server join) is a `qrun.py pair` follow-up
 
 ## CQ-CC-07 | Capture driver: crops, tooltip frame, shift lines, JEI gui crop and frames, GUI crop and hover, anvil widgets, no other windows
+@family client/jei/interface
+@feature client_capture
 @group client
 @commands one capture of each kind: a world shot with hotbar crop, a `tooltip` with `auto`, a `shift` tooltip of glycerol, `jei_recipes` with `gui` and `frames`, a pickling jar GUI with `hover` on a slot, anvil with `click_slot`, `type_into` and the result slot
 @pass CC-03: the moss shot shows moss and grass at the crosshair, no chat, hand or toast, the hotbar crop is the hotbar only; CC-04: the whole Legendary Tooltips frame inside the crop, no margin over `pad`; CC-05: "Tastes sweet!" once on the shift capture; CC-06: the JEI page cropped, frames cycle ingredients; CC-07: `use` opens the pickling jar, `gui` crop, `hover` shows the slot tooltip; CC-11: other windows over the game never show; CC-15: paper shift-moved in, the name typed, the result slot reads "Capture"
@@ -243,6 +307,8 @@ do {"macro": "clean_shot_end"}
 look CC-15 by the READ lines (paper in slot 0, result named "Capture"); glycerol shift READ shows "Tastes sweet!" once; the crop kinds of CC-03, -04, -06, -07 and CC-11 need capture specs (`tools/client_capture/specs`), not qrun shots: run the existing spec set (run_captures.py) and look at the crops
 
 ## CQ-TL-01 | Pack tooling: recipe ids, removed items, CEConfig live edit and string field, startup generators
+@family client/jei/pack
+@feature pack_tooling
 @group client
 @commands JEI on a pack recipe with advanced tooltips; `/give` a NAND gate; Create's config screen `[dragon_gear.autorepair] intervalTicks` and `[crafting.felsic_sword] potion`; `[debug.generators] runAtStartup = true` and restart
 @pass TL-03: the recipe id reads `creativeengineering:<type>/<suffix>`; TL-04: a removed item is hidden from JEI, red "REMOVED ITEM" line, no tags (F3+H); TL-05: the toml changes on disk without a restart; TL-06 / FX-11: the felsic potion field is an editable text field, not "Impl missing"; TL-13: the log shows the core generators during load
@@ -257,6 +323,8 @@ do {"jei_search": "nand gate", "expect": "n 0"}
 look the REMOVED ITEM line; the advanced READ lines list no `#` tag lines; the recipe id hover (TL-03) and the Create config screen edits (TL-05, TL-06) by hand: the config screen's text field is a nested widget (READ widgets once, then a type_into step can follow); TL-13 needs a client restart with the toml edit
 
 ## CQ-CDV-01 | Creative Devtools commands and scripts
+@family client/jei/pack
+@feature creative_devtools
 @group client
 @commands `/cdevgen list`, `/cdevperf status`, `/cdevplace status`, `/recipescan`, `/dumpworldjei`, `/dumpspawns`, `/flowerworld` (tab completion), `/dumpall`; server.log script lines; JEI `creativedevtools:` recipes
 @pass CDV-02: every command exists and runs, `/dumpall` reports every dump ok; CDV-03: `[creativedevtools] server scripts ready`, no `writeExportJson` / `guardThrowable` ReferenceError, the test recipes in JEI under `creativedevtools:`

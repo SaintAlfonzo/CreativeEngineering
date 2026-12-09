@@ -3,6 +3,8 @@
 
 @@section 1
 @@title W1 upgrade: Ender's Additions config, switch, blocks and items (r1203)
+@@family server/jarsets/farming
+@@feature creative_compat
 @@date 2026-12-03
 @@jars creativecommon creativedelight
 @@tier T3
@@ -38,6 +40,7 @@ expect RFX34a plant2
 waitlog Saved the game 60
 
 ## SQ-RFX-34 | boot 2 (current jars): blocks, items, config value and member switch carried over
+@family server/jarsets/food
 @group A
 @commands Same world on the current pack; log, both tomls, blocks and chest
 @pass both plants and the chest items in place; `endersadditions-common.toml` has chorusflameGrowthSlow 0.05 and the old file is gone; the config carry line in the log; no missing-id line naming `endersdelight:`

@@ -6,6 +6,8 @@
 
 @@section 1
 @@title S1 loot tuning (r1205)
+@@family server/load/loot
+@@feature loot
 @@date 2026-12-04
 @@reviewed 2026-12-04
 @@jars creativeloot creativedevtools

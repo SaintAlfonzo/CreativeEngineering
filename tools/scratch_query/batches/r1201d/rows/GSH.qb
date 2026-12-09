@@ -4,6 +4,8 @@
 
 @@section 1
 @@title SQ-GSH Every glass block and pane breaks into shards, 2026-11-21 ([glass_shards.md](../glass_shards.md) 7, GSH-01 to GSH-07; [plan_wood_bucket_batch_1121.md](../plan_wood_bucket_batch_1121.md) R3, R19, D1; TODO `gameplay/misc #22`)
+@@family server/blocks/gameplay
+@@feature glass_shards
 @@date 2026-11-21
 @@reviewed 2026-11-24
 @@jars creativecompat creativeloot
@@ -15,6 +17,7 @@
 @@text
 @@table
 ## SQ-GSH-01 | GlmMerge reads the glass_shards fragment entry
+@family server/load/gameplay
 @group A
 @commands boot; grep latest.log for `[GlmMerge]`
 @pass the `[GlmMerge] N entries (lists: ..., fragments: ...)` line is there with no `could not read`; no `skipped:` line names `creativecompat:glass_shards`
@@ -40,6 +43,7 @@ reject verb=loot .*rolls=20 drops=\S*createframed:red_stained_framed_glass_pane
 reject \[cdevtest\] .*done=0
 
 ## SQ-GSH-03 | modded block without a color: Create framed glass and Botania mana glass give 1 to 3 clear shards
+@family server/jarsets/gameplay
 @group A
 @commands `create:framed_glass`, `botania:mana_glass`; `/cdevtest loot` each, rolls 20
 @pass clear shards 20 to 60 each, unless that block's own table already drops the block (then the block and no shards: writeup 2 rule 3, note which)
@@ -122,6 +126,8 @@ reject \[cdevtest\] .*done=0
 
 @@section 2
 @@title SQ-GSH Glass shards load without Creative Loot; shards in mid-tier chests, 2026-11-22 ([glass_shards.md](../glass_shards.md) 7, GSH-08, GSH-09; [publish_readiness.md](../publish_readiness.md) PR-CC-03, ruling P1; TODO `creative-common-publish #12`)
+@@family server/worldgen/features
+@@feature glass_shards publish_readiness
 @@date 2026-11-22
 @@jars creativecompat creativeloot
 @@sources development/creativeCompat/src/main/resources/data/forge/loot_modifiers/global_loot_modifiers.json kubejs/data/creativeloot/kubejs/loot/07_rules.js
@@ -158,6 +164,7 @@ reject \[cdevtest\] .*done=0
 look first shell line lists Compat and Quark, no Creative Loot; blue shards 20 to 40; dirty shards 20 to 60 from tinted glass, 20 to 40 from the tinted pane; no GlmMerge line
 
 ## SQ-GSH-09 | mid-tier chest tables roll glass shards, mostly dirty or clear
+@family server/blocks/gameplay
 @group A
 @commands `/loot spawn` minecraft:chests/simple_dungeon 160 times at a cleared spot, then `/cdevtest items` there
 @pass `quark:dirty_shard` or `quark:clear_shard` among the items (about 48 of 160 rolls carry 1 to 3 shards); colored shards, if any, fewer than dirty plus clear; `/loottuning` lists the `glass shards` pool add for 12 tables
@@ -179,6 +186,8 @@ look dirty plus clear shards outnumber the colored ones
 
 @@section 3
 @@title SQ-GSH glass shards moved to Creative Compat: serializer id, Forge list, old-save safety, 2026-11-24 ([glass_shards.md](../glass_shards.md) 7; TODO `creative-common-publish #12`, `#17`)
+@@family server/worldgen/features
+@@feature glass_shards
 @@date 2026-11-24
 @@jars creativecompat creativecommon creativeloot
 @@sources feature_writeup/glass_shards.md development/creativeCompat/src/main/resources/data/forge/loot_modifiers/global_loot_modifiers.json development/creativeCompat/src/main/resources/data/creativecompat/glm_entries.json

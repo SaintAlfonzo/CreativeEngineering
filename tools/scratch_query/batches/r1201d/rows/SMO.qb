@@ -4,6 +4,8 @@
 
 @@section 1
 @@title Smoothies, 2026-11-23 ([smoothies.md](../../smoothies.md) section 2, TODO `sweets #8`)
+@@family server/player/food
+@@feature smoothies
 @@date 2026-11-23
 @@jars creativecommon creativedelight
 @@sources feature_writeup/smoothies.md development/creativeDelight/src/main/resources/kubejs_startup/creativedelight/smoothies.js kubejs/data/creativedelight/kubejs/creativedelight/smoothies.js kubejs/data/creativedelight/kubejs/creativedelight/smoothie_tags.js
@@ -13,6 +15,7 @@
 @@text
 @@table
 ## SQ-SMO-01 | 16 smoothies registered at 32 per stack, tags, recipes and fluid routes
+@family server/data/food
 @group A
 @commands `cdevtest item` three smoothies; `cdevtest tag item` the smoothie, honey sound, berry, cherry, drink type and Diet Log exclusion tags; `cdevtest recipes` the smoothie grid, mixing and filling ids
 @pass Items exist with max_stack=32; `#creativedelight:smoothies` and `#creativedelight:honey_drink_sound` 16 each; `#creativedelight:food_type/drink` and `#solraspberrypie:diet_log_excluded` hold the smoothies; `#forge:fruits/cherry` holds `vinery:cherry`; `#creativedelight:berries/red` 6, `/blue_or_purple` 3; 16 grid recipes, 15 mixing and 15 filling recipes (no Mixed Berry fluid)
@@ -132,6 +135,8 @@ look the two `cdevtest player smo4` lines: the position changed (a superflat flo
 
 @@section 2
 @@title Brain freeze, 2026-11-23 ([smoothies.md](../../smoothies.md) section 3, TODO `sweets #9`)
+@@family server/data/food
+@@feature smoothies
 @@date 2026-11-23
 @@jars creativecommon creativedelight
 @@sources feature_writeup/smoothies.md development/creativeCommon/src/main/java/com/SaintAlfonzo/creativecommon/effect/BrainFreeze.java development/creativeCommon/src/main/java/com/SaintAlfonzo/creativecommon/effect/BrainFreezeRoll.java kubejs/data/creativedelight/kubejs/creativedelight/smoothie_tags.js
@@ -166,6 +171,7 @@ expect Applied effect Brain Freeze
 > effect clear smo6
 > pbot remove smo6
 ## SQ-SMO-07 | Two cold foods in a row: brain freeze 5 s, frozen ticks held at full, count reset
+@family server/player/food
 @group A
 @commands With chanceStep 1.0: bot drinks a smoothie (no roll), `cdevtest player`; eats ice cubes within the minute, `cdevtest player`, `data get entity` the bot `TicksFrozen`; waits 7 s, `TicksFrozen` again
 @pass After the first: no brain freeze; after the second: `creativecommon:brain_freeze` about 100 ticks and TicksFrozen at least 140; 7 s later the effect is gone and TicksFrozen below 140 (thawing)

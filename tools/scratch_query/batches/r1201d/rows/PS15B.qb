@@ -4,6 +4,8 @@
 
 @@section 1
 @@title SQ-PS15B / CQ-PS15B Pass-through rework, 2026-11-15 ([plan_post_scratch_1115b.md](../plan_post_scratch_1115b.md) A to E; [plan_passthrough.md](../plan_passthrough.md) 1, 2.1, 4, 5.1; TODO `tooling/scratch-1115-follow-ups-2`)
+@@family server/player/pack
+@@feature creative_devtools
 @@date 2026-11-15
 @@jars creativecompat creativedevtools
 @@sources feature_writeup/old_plans_need_execute/plan_post_scratch_1115b.md feature_writeup/plans_archive/plan_passthrough.md
@@ -17,6 +19,7 @@
 @@text
 @@table
 ## SQ-PS15B-01 | 20-block drops (100 hp zombies, base speed 0): plain, lone web ground, lone web 5 up, 3 stacked, 3-face web, ripe berry bush; per-tick fall watch
+@family server/entities/pack
 @reviewed 2026-11-26
 @group A
 @commands SQ-PTH-03 rerun, same drop heights (100 hp zombies, 20-block drops, per-tick fallDistance watch): plain, lone web at ground level, lone web 5 up, 3 stacked webs, a web with webs on 3 of its 6 faces (2 sides and below), a ripe sweet berry bush
@@ -277,6 +280,7 @@ look z04x -0.65 (0.35); z04c y stays about -59 (hangs); z04o falls slowly to the
 > time set noon
 
 ## SQ-PS15B-05 | timing on: cows penned in a ripe 7x7 field 60 s, counts= near 0 after the first window; right-click harvest and replant do not raise it; young crops not slowed
+@family server/jarsets/pack
 @group A
 @commands Ripe wheat field with `[debug.passthrough] timing = true`: cows penned in it 60 s; then right-click harvest (and a Create harvester pass) over the field while they stay
 @pass after the first window the `counts=` field stays near 0 (baked); harvest and replant do not raise it; the slowdown follows the growth (young crops not slowed)
@@ -353,6 +357,7 @@ look z06: -0.500, after the break -0.250 at once, after the planting -0.500 at o
 > time set noon
 
 ## SQ-PS15B-07 | one ripe wheat with 3 age-0 wheat on its sides: ripe dense 0.50x, seedling none
+@family server/entities/pack
 @group A
 @commands One ripe wheat with 3 freshly planted wheat (age 0) on its sides; bot stands in the ripe one, then in a seedling
 @pass ripe: 0.50 (dense); seedling: no slowdown
@@ -447,6 +452,7 @@ shell grep -c 'neighbours = "SIDES"' config/creativecompat-common.toml; grep -c 
 look shell: SIDES >= 1, FACES >= 1, RING/CUBE 0, denseFrom 3 in every table, surroundedAt 6 in every table, layers 1, leaf_pile 0 (second boot: SQ-PS15B-09b)
 
 ## SQ-PS15B-10 | layer tier (G7.4, 2.1a): snow 1-7 walk-through 1.0 to 0.514 (0.40 at 8, entered from deep snow only: SQ-PS15B-28), 8 stays a layer; leaf pile to 0.6 at 8; bamboo leaves and full bamboo leaves on one 8-layer scale to 0.6 at 8; sand, ashes, fodder, sawdust never
+@family server/entities/pack
 @group A
 @commands Layered blocks with a zombie (speed 0) in each height (setblock with `layers=`): snow 1 to 8, IW oak leaf pile 1 to 8, Twigs bamboo leaves 1 to 4, `creativecompat:bamboo_leaves_full` 5 to 8, IW sand layer, Supplementaries ash and fodder 1 to 8, IE sawdust 1 to 9; zombie y; then a random-tick burst on a lone 8-layer snow
 @pass snow modifier none, -0.086, -0.171, -0.257, -0.343, -0.429, -0.514 for 1 to 7 (2026-11-30 respread to 0.40 at 8, plan_passthrough.md 2.1a), the zombie stands at y -60 (inside, no collision), 8 none (dropped from above it lands on top: solid from above); leaf pile none at 1, -0.057 ... -0.4 at 8; bamboo (Twigs 1 to 4, then full 5 to 8) as the leaf pile: none at 1, -0.057, -0.114, -0.171, then -0.229, -0.286, -0.343, -0.4 (one rising scale, no step back at 5); sand, ash, fodder, sawdust: none at every height (not walk-through); the 8-layer snow stays a layer (R5)
@@ -773,6 +779,7 @@ reject verb=pbot\.\S+ .*error=
 look attrs: bare feet only a1386f64 at -0.343 (no 23237052 Block speed boost) and Pos[1] -60.0; boots: no a1386f64, BlockRunner snow modifier, Pos[1] -59.375; sneaking: a1386f64 back and Pos[1] -60.0 (the second `[zpth] pass P` line: fresh any=true, walk below 1; if fresh is true and stored is not, the hook did not run that tick); sand 3 and 5: BlockRunner only (dust), no a1386f64.
 
 ## SQ-PS15B-12
+@family server/entities/pack
 @group A
 @commands Reload test per switch (needs `/cdevreload compat`): save each with `sed -i` (rename, missed by the watcher), then run the command: `[debug.passthrough] timing` true / false, cobweb `denseWalk` 0.2, `breakStallTicks` 0, cobweb `surroundedAt` 3, layers `snowMaxSlow` 0.3, layers `minLayers` 4; also one save written in place (single write) without the command
 @pass each value applies after the command (timing lines start / stop, speeds change, the client gets the re-sent table: no rubber band); the in-place save applies within a few seconds without the command
@@ -847,6 +854,8 @@ reject verb=pbot\.\S+ .*error=
 reject \[cdevtest\] .*done=0
 look z12x mod after denseWalk 0.2 (second zpth mod line) is lower than before (first line, about -0.65); z12s y stays about -59.6 in the watch (surroundedAt 3: the 3-face web holds it); P12 snow-3 modifier amount changes after snowMaxSlow 0.3 (-0.2 -> -0.233) and is gone after minLayers 4; `[passthrough-timing]` lines stop during the 400-tick warp after timing false and come back within a few seconds of the in-place save (no command); breakStallTicks 0 has no readback here (projectile rows SQ-PS15B-02 cover it)
 ## SQ-PTH-25c | /cdevbench passthrough, run 1: 12 cases
+@family server/player/gameplay
+@feature blockrunner
 @group A
 @commands As SQ-PTH-25 with this build: `/cdevbench passthrough` twice
 @pass `tick_field` and `tick_web_cube` under 1000 ns median; record all 12 cases in blockrunner.md 3.10 and perf_suite.md 12
@@ -872,6 +881,7 @@ shell python3 -c "import json;d=json.load(open('kubejs/exported/perf/passthrough
 @superseded perf suite job (suite P, PT01 and PT04), not a test row
 
 ## CQ-PS15B-01
+@family client/world/pack
 @group client
 @commands WTHIT on: the SQ-PS15B-03 field (an inner cell, the corner), the -04 web cube (a corner web from outside, the center from inside), a 3-layer and a 6-layer snow pile; every target from 2 to 3 blocks on a stone platform
 @pass field inner cell `Neighbors: 4 of 4`, corner `Neighbors: 2 of 4`; web cube corner `Neighbors: 3 of 6` (no `stopped`), center `Neighbors: 6 of 6` with `Fall Through: stopped`; 3 layers: `Walk Through: 0.83x (3 of 8 layers)` (2026-11-30 respread); 6 layers: the Run Speed line, no Walk Through
@@ -921,6 +931,8 @@ do {"macro": "clean_shot_end"}
 
 @@section 2
 @@title SQ-PS15B-13 to -22 / CQ-PS15B-03 Layers fall and stack, bamboo leaves, jump and fall in layers, leaf thorns and overlay, Devtools without Compat, 2026-11-17 ([plan_post_scratch_1115.md](../plan_post_scratch_1115.md) G7.5, G7.9, G7.13, G7.14; [plan_post_scratch_1115b.md](../plan_post_scratch_1115b.md) E, F; TODO `tooling/scratch-1115-follow-ups #23`, `-2 #7`, `#11`, `#16`)
+@@family server/jarsets/pack
+@@feature creative_devtools
 @@date 2026-11-17
 @@jars creativecompat creativedevtools
 @@sources feature_writeup/old_plans_need_execute/plan_post_scratch_1115.md feature_writeup/old_plans_need_execute/plan_post_scratch_1115b.md feature_writeup/plans_archive/plan_passthrough.md
@@ -1020,6 +1032,7 @@ expect \] PS14 on_fodder_landed\s*$
 reject (\[cdevtest\] .*(done=0|error=)|Unknown (item|block|block type|entity)|Incorrect argument for command|Unknown or incomplete command|That position is not loaded|No player was found)
 
 ## SQ-PS15B-15 | Bamboo leaves stack to 8 by hand, drop all 8, and fall from grown bamboo up to 4 layers
+@family server/player/pack
 @group A
 @commands Bot adds 4 bamboo leaves to a pile of 4, the pile is broken; a grown bamboo stalk with `bambooLeafChance` 1.0, 10 s of fast random ticks, glass on one side
 @pass full pile of 8, 8 bamboo leaves dropped; leaves on the 3 open sides, 4 layers high, none on the glass side
@@ -1060,6 +1073,7 @@ shell python3 $INST/tools/scratch_query/qrun.py toml config/creativecompat-commo
 reject (\[cdevtest\] .*error=|Unknown (item|block|block type|entity)|Incorrect argument for command|Unknown or incomplete command|That position is not loaded|No player was found)
 
 ## SQ-PS15B-16 | Jump height and fall speed inside snow layers and leaf piles
+@family server/player/pack
 @group A
 @commands Bot jumps on plain ground, in snow 5 and 6 and leaf pile 5, falls into snow 7 and a full leaf pile, then jumps in snow 7 with `snowJumpLayers` 8; heights read per tick
 @pass jump: plain and snow 5 about 1.25 blocks, snow 6 about 0.63, leaf pile 5 about 1.05, snow 7 with the key at 8 about 1.25; falling inside at most 0.12 (snow) and 0.24 (leaves) per tick
@@ -1142,6 +1156,7 @@ reject (\[cdevtest\] .*(done=0|error=)|Unknown (item|block|block type|entity)|In
 @superseded runnable row SQ-PS15B-17 in batches/r1203/w1_gameplay.qb (2026-12-03)
 
 ## SQ-PS15B-18 | Zombies walk through a leaf pile of 5 and stop before one of 6
+@family server/player/pack
 @group A
 @commands Zombie and a survival bot at the ends of a 1-wide glass corridor with an oak leaf pile in the middle, 20 s each
 @pass pile 5: the zombie is past the pile; pile 6: it stays on its side
@@ -1234,6 +1249,7 @@ expect \[cdevtest\] verb=help
 reject \[cdevtest\] verb=help .*done=0
 
 ## SQ-PS15B-21 | /cdevbench passthrough, 14 cases: first in its cells on saved counts, recount cases unbudgeted
+@family server/player/pack
 @reviewed 2026-11-20
 @group A
 @commands As SQ-PTH-25c with this Devtools build: `/cdevbench passthrough` twice
@@ -1269,6 +1285,8 @@ look tick_field and tick_web_cube medians under 1000; the two _recount rows pres
 
 @@section 3
 @@title SQ-PS15B-23 to -25 Mobs in snow layers and the thorn speed rule, 2026-11-17 ([plan_post_scratch_1115.md](../plan_post_scratch_1115.md) G11; [plan_passthrough.md](../plan_passthrough.md) 2.1; TODO `tooling/scratch-1115-follow-ups #23`)
+@@family server/jarsets/pack
+@@feature creative_devtools
 @@date 2026-11-17
 @@jars creativecompat
 @@sources feature_writeup/old_plans_need_execute/plan_post_scratch_1115.md feature_writeup/plans_archive/plan_passthrough.md
@@ -1386,6 +1404,8 @@ restart
 
 @@section 4
 @@title SQ-PS15B-26, -27 / CQ-PS15B-04 Own config watcher (Creative Common), 2026-11-17 ([plan_post_scratch_1115.md](../plan_post_scratch_1115.md) G11; [plan_post_scratch_1115b.md](../plan_post_scratch_1115b.md) E3; TODO `tooling/scratch-1115-follow-ups-2 #10`)
+@@family server/jarsets/pack
+@@feature creative_devtools
 @@date 2026-11-17
 @@jars creativecommon creativecompat
 @@sources feature_writeup/old_plans_need_execute/plan_post_scratch_1115.md feature_writeup/old_plans_need_execute/plan_post_scratch_1115b.md feature_writeup/creative_devtools.md
@@ -1428,6 +1448,7 @@ reject reload failed
 look `[passthrough-timing]` lines appear during the 400-tick warp and none after the `ps15b26 after rename save` line; the two counts above were taken before the restore
 
 ## SQ-PS15B-27 | loop guard: a touch reloads nothing, a corrected value reloads once (no loop); third-party tomls not touched by Common
+@family server/load/pack
 @group A
 @commands `touch` Compat's toml; then a wrong value `timing = "maybe"` saved in place (Forge-style correction: backup, fix to the default, save); then one appended blank line to a third-party toml (JEI's or Quark's, whichever exists in config/)
 @pass touch: no reload line within 4 s; bad value: exactly one `[creativecommon] creativecompat-common.toml reloaded (1 value(s) corrected)` line and no second line within 5 s (the correction save is not reloaded again), the file reads `timing = false` and a `.bak` copy exists; third-party save: no `[creativecommon]` line for that file
@@ -1453,6 +1474,7 @@ sleep 4
 look no reload line between the touch and `ps15b27 touch done`; the grep printed 1; a `creativecompat-common-*.bak` file was written by the correction (delete it after the run)
 
 ## CQ-PS15B-04 | client: an own toml saved by rename while the client runs applies without a command
+@family client/tooltips/pack
 @group client
 @commands Client running (singleplayer): `sed -i` sets `[changelog] pauseButton = false` in `config/creativecommon-common.toml`; open the pause menu after 3 s; restore and reopen
 @pass the client log has one `[creativecommon] creativecommon-common.toml reloaded`; the pause menu has no changelog book button after the save and has it again after the restore
@@ -1510,6 +1532,8 @@ do {"macro": "clean_shot_end"}
 
 @@section 6
 @@title SQ-PS15B-28 Full snow layer: entered only from deep snow, stood on from above, 2026-11-30 ([plan_passthrough.md](../plan_passthrough.md) 2.1a, owner 2026-11-30; TODO `creative-compat-publish #31`)
+@@family server/player/pack
+@@feature creative_devtools
 @@date 2026-11-30
 @@jars creativecompat creativedevtools
 @@sources feature_writeup/plans_archive/plan_passthrough.md

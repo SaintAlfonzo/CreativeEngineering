@@ -4,6 +4,8 @@
 
 @@section 1
 @@title SQ-MELT Melting system: salt, fire and lava melt ice and snow, 2026-11-14 ([melting.md](../melting.md) 7, [plan_bugfix_1114.md](../plan_bugfix_1114.md) 3.8, 5.1, 7.1; TODO `creativedelight/members #56`)
+@@family server/player/gameplay
+@@feature melting
 @@date 2026-11-14
 @@jars creativebrewing creativecommon creativecompat creativedelight powergrid
 @@sources feature_writeup/melting.md feature_writeup/old_plans_need_execute/plan_bugfix_1114.md
@@ -297,6 +299,7 @@ reject \[cdevtest\] .*done=0
 look rows/SQ-MELT-04.shell.txt: blue0 sequence is blue ice alone (no step in 6000 ticks); the cdevtest state lines: blue1 to blue3 blue ice, plain ice beside salt water
 
 ## SQ-MELT-05 | Nether: ice beside a Salt Block -> air, never water
+@family server/nether/player
 @group B-nether
 @commands In the Nether (forceloaded): `ice` beside a Salt Block, a control ice without salt; wait 120 s at randomTickSpeed 1000
 @pass ice -> air (never water)
@@ -328,6 +331,7 @@ look ice beside the salt went to air (never water: a water source would stay); t
 reject \[cdevtest\] .*done=0
 
 ## SQ-MELT-06 | part 1 (switch off): torch, soul torch, lantern, sconce, copper lantern, glowstone melt at 3, not 4; sea lantern, redstone torch, jelly torch, unlit brazier nothing
+@family server/jarsets/gameplay
 @group A
 @commands Ice at distance 3 and at distance 4 from each of: `torch`, `soul_torch`, `lantern`, `supplementaries:sconce`, `everythingcopper:copper_lantern`, `glowstone`; ice touching each of `sea_lantern`, `redstone_torch`, `upgrade_aquatic:blue_jelly_torch`; ice 1 from `decorative_blocks:brazier[lit=false]`; wait 90 s. Then `qrun.py toml creativecompat-common.toml melting vanillaLightMelting true`, restart, ice touching a sea lantern again, wait 90 s
 @pass distance 3 melted, 4 not, for all six; sea lantern, redstone torch, jelly torch and unlit brazier ice unchanged; with the switch on the sea-lantern ice melts
@@ -590,6 +594,7 @@ look the use replies; the verb=pbot.inv lines show the salt left (one step per c
 reject \[cdevtest\] verb=pbot\.\S+ bot=\S+ error=
 
 ## SQ-MELT-09 | Common + Compat: fire and lava melt as in -02 / -03; [melting] tags salt 0; no melting error or warning
+@family server/jarsets/gameplay
 @group A
 @reviewed 2026-11-23
 @commands Boot the Common + Compat set (no Creative Delight, so no Salt or Vintage); fire and lava cases of -02 and -03 (one pair each); grep latest.log for `melting`
@@ -651,6 +656,7 @@ shell grep -hiE "melting" logs/latest.log | grep -iE "error|warn|exception" | he
 look fire and lava pairs as in -02 / -03; tags line salt 0; no melting error after /reload either
 
 ## SQ-MELT-10 | boot log: [melting] tags fire >= 100, source-driven magma block and molten nether bricks, no low-light warning; fire tag ids
+@family server/data/gameplay
 @group A
 @commands Boot log check, no world steps: grep latest.log for `[melting]`; `/dumpall`, then check every id of the 3.8 table against `kubejs/exported/tags/block_tags.json` `creativecompat:melting/fire`
 @pass `[melting] tags:` fire count >= 100; every 3.8 table id in the dumped tag with the whole pack (vanilla + the 3.8 table); the source-driven list holds `minecraft:magma_block` and molten nether bricks (both light 3; molten bricks join magma, melting.md 2026-11-17); no `fire tag blocks with light below 4 that do not random tick` warning (if present, each named block is a finding: owner decides source-driven or drop it)
@@ -673,6 +679,7 @@ look fire count >= 100 in the [melting] tags line; source-driven list = magma_bl
 reject \[cdevtest\] verb=\S+ done=0
 
 ## SQ-MELT-P1
+@family server/blocks/gameplay
 @group A
 @commands Perf suite, `randomTickSpeed 3`: two boxes 64 x 64 x 16, one solid `packed_ice` with an ice course, a snow block course and snow layers on top (dark), one stone (control); 10 min each with `perf_session.sh mark SQ-MELT-P1`; JFR on
 @pass MSPT difference under 0.5 ms; `Melting.onRandomTick` under 1 % of server tick time in JFR
@@ -716,6 +723,7 @@ capture MS Overall: Mean tick time: ([\d.]+) ms
 reject \[cdevtest\] .*done=0
 look glacier window mean tick {MG} ms minus stone window {MS} ms under 0.5; JFR of the glacier window: `Melting.onRandomTick` under 1 % of server tick time
 ## SQ-SALT2-06b | Nether: snow layer and snow block placed by a survival bot, setblock powder snow, dispenser of snow blocks: air at once
+@family server/nether/player
 @group B-nether
 @commands In the Nether: place `minecraft:snow` (layer) and a `snow_block` by hand (survival player bot), `setblock` a `powder_snow`, and fire a dispenser holding snow blocks
 @pass all four positions are air right after placing (next probe tick), with the fizz particles; the items are used up
@@ -776,6 +784,7 @@ reject \[cdevtest\] verb=pbot\.\S+ bot=\S+ error=
 @jars creativebrewing creativecommon creativedelight
 @superseded SQ-DCM-02 in DCM.qb (its steps carry this rerun's check: no absent-mods line names the five G5 mods)
 ## SQ-MELT-09b | Common + Compat: fire and lava melt as in -02 / -03; [melting] tags salt 0; no melting error or warning
+@family server/jarsets/gameplay
 @group A
 @reviewed 2026-11-23
 @commands Rerun of the SQ-MELT-09 boot (Common + Compat set, no Rare Ice) with creativecommon-1.2.0.jar built 2026-11-15 02:27 (fix-1, r1115: `RareIceLightMeltMixin` gated on `rare_ice` in `CommonMixinPlugin.NEEDS_MOD`); grep latest.log for `RareIce` and `melting`
@@ -837,6 +846,7 @@ shell grep -hiE "melting" logs/latest.log | grep -iE "error|warn|exception" | he
 look no Rare Ice line in the log (bootreject); fire and lava pairs as in -02 / -03; tags line salt 0; no melting error after /reload either
 
 ## SQ-MELT-P1b
+@family server/blocks/gameplay
 @group A
 @commands Rerun of SQ-MELT-P1 (same boxes, `randomTickSpeed 3`, 10 min each, JFR on, `perf_session.sh mark SQ-MELT-P1b`) with creativecommon-1.2.0.jar built 2026-11-15 02:27 (fix-1, r1115: [melting] config values cached in `Melting.cfg`, refreshed on ModConfigEvent)
 @pass SQ-MELT-P1 pass text; no `ForgeConfigSpec$ConfigValue.get` / `ConfigValue.get` frames under `Melting.onRandomTick` in the JFR samples; editing `[melting] enabled` in the toml mid-run still stops melting (reload refresh)
@@ -892,6 +902,8 @@ look glacier {MG2} ms minus stone {MS2} ms under 0.5; JFR glacier window: no `Fo
 
 @@section 2
 @@title SQ-MELT perf: melt tick method against the G7.1 alternatives, 2026-11-17 ([plan_post_scratch_1115.md](../plan_post_scratch_1115.md) G7.1, G8; [melting.md](../melting.md) 2)
+@@family server/blocks/gameplay
+@@feature melting
 @@date 2026-11-17
 @@jars creativecompat
 @@sources feature_writeup/melting.md feature_writeup/old_plans_need_execute/plan_post_scratch_1115.md
@@ -900,15 +912,149 @@ look glacier {MG2} ms minus stone {MS2} ms under 0.5; JFR glacier window: no `Fo
 @@text
 @@table
 ## SQ-MELT-P2 | melt tick method (G8) against (a) extra rolls and (b) extra random ticks: ms per tick and melts per minute
+@family server/perf
 @group perf
 @commands Two fixtures, each forceloaded with 4 perfBot players: a snowy taiga area (snow layers on the ground, spruce) and a frozen ocean area (ice sheet), each with a 16x16 field of magma blocks and a 16x16 field of lanterns placed into the snow and ice. Four 10-minute windows per fixture, fresh copy of the fixture each time: (G8) defaults (`meltTickInterval 200`); (control) `meltTickInterval 0` (random ticks only, the 2026-11-14 method); (a) `meltTickInterval 0`, `meltChance 1.0`, `snowLayerMeltChance 1.0` (stands in for 5 rolls per random tick); (b) `meltTickInterval 0` with `gamerule randomTickSpeed 15` (stands in for 5x random ticks to meltable sections; over-counts, every block ticks more). Record `forge tps` mean tick time, JFR share of `Melting.*`, and melts per minute (count of target blocks changed: `cdevtest count` of snow, ice and water at the start and end of each window)
 @pass G8 within 0.5 ms per tick of the control and below (b); melts per minute of G8 at least 3x the control; JFR `Melting.onScheduledTick` plus `Melting.onRandomTick` under 2 percent of server samples; no `LevelTicks` growth beyond the targets in reach (scheduled tick count steady)
 @fails G8 costs more than (b): raise `meltTickInterval` default or cap scheduling per source tick; report numbers to the owner either way (the G7.1 report)
-@owner true
-@draft 2026-12-04: methods (a) extra rolls and (b) extra random ticks exist only as G7.1 proposals (plan_post_scratch_1115.md); no config key or build gives either, so two of the four windows cannot run; the G8-vs-control half (meltTickInterval 100 vs 0) is writable but the pass compares G8 with (b); write the steps when (a) and (b) get a scratch build or the owner narrows the row to G8 vs control
+@reviewed 2026-12-08
+@target minecraft:snowy_taiga biome
+# 2026-12-08 steps written: (a) and (b) are the config stand-ins the @commands name (the melt keys now live in
+# creativeelements-common.toml [melting]: meltTickInterval 100, meltChance 0.4, snowLayerMeltChance 0.8 by default;
+# Creative Common's watcher reloads the file on save). Both fixtures run together in each window (four 10-minute
+# windows, not eight); each window restores both from a clone saved before the first one (y range of the taiga box from
+# the surface there; the frozen ocean box is y 50 to 66). Open a perf session with JFR first (as SQ-MELT-P1b)
+pace 1
+> gamerule doDaylightCycle false
+> gamerule doWeatherCycle false
+> weather clear
+> time set noon
+> season set mid_winter
+> execute positioned 0 70 0 run locate biome minecraft:frozen_ocean
+capture F is at \[(-?\d+), (~|-?\d+), (-?\d+)\]
+> forceload add {TX-16} {TZ-16} {TX+47} {TZ+79}
+> forceload add {F1-16} {F3-16} {F1+47} {F3+79}
+sleep 20
+> execute positioned {TX+8} 0 {TZ+8} positioned over motion_blocking_no_leaves run summon minecraft:marker ~ ~ ~ {Tags:["meltp2y"]}
+> data get entity @e[tag=meltp2y,limit=1] Pos[1]
+capture SY has the following entity data: (-?\d+)\.\d+d
+> kill @e[tag=meltp2y]
+> clone {TX-8} {SY-6} {TZ-8} {TX+39} {SY+10} {TZ+23} {TX-8} {SY-6} {TZ+40}
+> clone {F1-8} 50 {F3-8} {F1+39} 66 {F3+23} {F1-8} 50 {F3+40}
+> pbot spawn mp1 {TX+4}.5 {SY+2} {TZ+20}.5 minecraft:overworld creative
+> pbot spawn mp2 {TX+28}.5 {SY+2} {TZ+20}.5 minecraft:overworld creative
+> pbot spawn mp3 {TX+4}.5 {SY+2} {TZ-4}.5 minecraft:overworld creative
+> pbot spawn mp4 {TX+28}.5 {SY+2} {TZ-4}.5 minecraft:overworld creative
+> pbot spawn mp5 {F1+4}.5 70 {F3+20}.5 minecraft:overworld creative
+> pbot spawn mp6 {F1+28}.5 70 {F3+20}.5 minecraft:overworld creative
+> pbot spawn mp7 {F1+4}.5 70 {F3-4}.5 minecraft:overworld creative
+> pbot spawn mp8 {F1+28}.5 70 {F3-4}.5 minecraft:overworld creative
+sleep 5
+# window G8
+> clone {TX-8} {SY-6} {TZ+40} {TX+39} {SY+10} {TZ+71} {TX-8} {SY-6} {TZ-8}
+> clone {F1-8} 50 {F3+40} {F1+39} 66 {F3+71} {F1-8} 50 {F3-8}
+> fill {TX} {SY-6} {TZ} {TX+15} {SY+10} {TZ+15} minecraft:magma_block replace minecraft:snow
+> fill {TX+16} {SY-6} {TZ} {TX+31} {SY+10} {TZ+15} minecraft:lantern replace minecraft:snow
+> fill {F1} 50 {F3} {F1+15} 66 {F3+15} minecraft:magma_block replace minecraft:ice
+> fill {F1+16} 50 {F3} {F1+31} 66 {F3+15} minecraft:lantern replace minecraft:ice
+shell python3 "$INST/tools/scratch_query/qrun.py" toml config/creativeelements-common.toml melting meltTickInterval 100 && python3 "$INST/tools/scratch_query/qrun.py" toml config/creativeelements-common.toml melting meltChance 0.4 && python3 "$INST/tools/scratch_query/qrun.py" toml config/creativeelements-common.toml melting snowLayerMeltChance 0.8
+waitlog \[creativecommon\] creativeelements-common\.toml reloaded 40
+> gamerule randomTickSpeed 3
+> say MELTP2 G8 start
+> cdevtest count {TX-8} {SY-6} {TZ-8} {TX+39} {SY+10} {TZ+23} minecraft:snow
+> cdevtest count {F1-8} 50 {F3-8} {F1+39} 66 {F3+23} minecraft:ice
+shell bash $INST/tools/perf/session/perf_session.sh mark "SQ-MELT-P2 G8" || true
+> forge tps
+sleep 600
+> forge tps
+capture TG8 Overall: Mean tick time: ([\d.]+) ms
+> say MELTP2 G8 end
+> cdevtest count {TX-8} {SY-6} {TZ-8} {TX+39} {SY+10} {TZ+23} minecraft:snow
+> cdevtest count {F1-8} 50 {F3-8} {F1+39} 66 {F3+23} minecraft:ice
+# window CTL
+> clone {TX-8} {SY-6} {TZ+40} {TX+39} {SY+10} {TZ+71} {TX-8} {SY-6} {TZ-8}
+> clone {F1-8} 50 {F3+40} {F1+39} 66 {F3+71} {F1-8} 50 {F3-8}
+> fill {TX} {SY-6} {TZ} {TX+15} {SY+10} {TZ+15} minecraft:magma_block replace minecraft:snow
+> fill {TX+16} {SY-6} {TZ} {TX+31} {SY+10} {TZ+15} minecraft:lantern replace minecraft:snow
+> fill {F1} 50 {F3} {F1+15} 66 {F3+15} minecraft:magma_block replace minecraft:ice
+> fill {F1+16} 50 {F3} {F1+31} 66 {F3+15} minecraft:lantern replace minecraft:ice
+shell python3 "$INST/tools/scratch_query/qrun.py" toml config/creativeelements-common.toml melting meltTickInterval 0 && python3 "$INST/tools/scratch_query/qrun.py" toml config/creativeelements-common.toml melting meltChance 0.4 && python3 "$INST/tools/scratch_query/qrun.py" toml config/creativeelements-common.toml melting snowLayerMeltChance 0.8
+waitlog \[creativecommon\] creativeelements-common\.toml reloaded 40
+> gamerule randomTickSpeed 3
+> say MELTP2 CTL start
+> cdevtest count {TX-8} {SY-6} {TZ-8} {TX+39} {SY+10} {TZ+23} minecraft:snow
+> cdevtest count {F1-8} 50 {F3-8} {F1+39} 66 {F3+23} minecraft:ice
+shell bash $INST/tools/perf/session/perf_session.sh mark "SQ-MELT-P2 CTL" || true
+> forge tps
+sleep 600
+> forge tps
+capture TCTL Overall: Mean tick time: ([\d.]+) ms
+> say MELTP2 CTL end
+> cdevtest count {TX-8} {SY-6} {TZ-8} {TX+39} {SY+10} {TZ+23} minecraft:snow
+> cdevtest count {F1-8} 50 {F3-8} {F1+39} 66 {F3+23} minecraft:ice
+# window A
+> clone {TX-8} {SY-6} {TZ+40} {TX+39} {SY+10} {TZ+71} {TX-8} {SY-6} {TZ-8}
+> clone {F1-8} 50 {F3+40} {F1+39} 66 {F3+71} {F1-8} 50 {F3-8}
+> fill {TX} {SY-6} {TZ} {TX+15} {SY+10} {TZ+15} minecraft:magma_block replace minecraft:snow
+> fill {TX+16} {SY-6} {TZ} {TX+31} {SY+10} {TZ+15} minecraft:lantern replace minecraft:snow
+> fill {F1} 50 {F3} {F1+15} 66 {F3+15} minecraft:magma_block replace minecraft:ice
+> fill {F1+16} 50 {F3} {F1+31} 66 {F3+15} minecraft:lantern replace minecraft:ice
+shell python3 "$INST/tools/scratch_query/qrun.py" toml config/creativeelements-common.toml melting meltTickInterval 0 && python3 "$INST/tools/scratch_query/qrun.py" toml config/creativeelements-common.toml melting meltChance 1.0 && python3 "$INST/tools/scratch_query/qrun.py" toml config/creativeelements-common.toml melting snowLayerMeltChance 1.0
+waitlog \[creativecommon\] creativeelements-common\.toml reloaded 40
+> gamerule randomTickSpeed 3
+> say MELTP2 A start
+> cdevtest count {TX-8} {SY-6} {TZ-8} {TX+39} {SY+10} {TZ+23} minecraft:snow
+> cdevtest count {F1-8} 50 {F3-8} {F1+39} 66 {F3+23} minecraft:ice
+shell bash $INST/tools/perf/session/perf_session.sh mark "SQ-MELT-P2 A" || true
+> forge tps
+sleep 600
+> forge tps
+capture TA Overall: Mean tick time: ([\d.]+) ms
+> say MELTP2 A end
+> cdevtest count {TX-8} {SY-6} {TZ-8} {TX+39} {SY+10} {TZ+23} minecraft:snow
+> cdevtest count {F1-8} 50 {F3-8} {F1+39} 66 {F3+23} minecraft:ice
+# window B
+> clone {TX-8} {SY-6} {TZ+40} {TX+39} {SY+10} {TZ+71} {TX-8} {SY-6} {TZ-8}
+> clone {F1-8} 50 {F3+40} {F1+39} 66 {F3+71} {F1-8} 50 {F3-8}
+> fill {TX} {SY-6} {TZ} {TX+15} {SY+10} {TZ+15} minecraft:magma_block replace minecraft:snow
+> fill {TX+16} {SY-6} {TZ} {TX+31} {SY+10} {TZ+15} minecraft:lantern replace minecraft:snow
+> fill {F1} 50 {F3} {F1+15} 66 {F3+15} minecraft:magma_block replace minecraft:ice
+> fill {F1+16} 50 {F3} {F1+31} 66 {F3+15} minecraft:lantern replace minecraft:ice
+shell python3 "$INST/tools/scratch_query/qrun.py" toml config/creativeelements-common.toml melting meltTickInterval 0 && python3 "$INST/tools/scratch_query/qrun.py" toml config/creativeelements-common.toml melting meltChance 0.4 && python3 "$INST/tools/scratch_query/qrun.py" toml config/creativeelements-common.toml melting snowLayerMeltChance 0.8
+waitlog \[creativecommon\] creativeelements-common\.toml reloaded 40
+> gamerule randomTickSpeed 15
+> say MELTP2 B start
+> cdevtest count {TX-8} {SY-6} {TZ-8} {TX+39} {SY+10} {TZ+23} minecraft:snow
+> cdevtest count {F1-8} 50 {F3-8} {F1+39} 66 {F3+23} minecraft:ice
+shell bash $INST/tools/perf/session/perf_session.sh mark "SQ-MELT-P2 B" || true
+> forge tps
+sleep 600
+> forge tps
+capture TB Overall: Mean tick time: ([\d.]+) ms
+> say MELTP2 B end
+> cdevtest count {TX-8} {SY-6} {TZ-8} {TX+39} {SY+10} {TZ+23} minecraft:snow
+> cdevtest count {F1-8} 50 {F3-8} {F1+39} 66 {F3+23} minecraft:ice
+shell python3 "$INST/tools/scratch_query/qrun.py" toml config/creativeelements-common.toml melting meltTickInterval 100 && python3 "$INST/tools/scratch_query/qrun.py" toml config/creativeelements-common.toml melting meltChance 0.4 && python3 "$INST/tools/scratch_query/qrun.py" toml config/creativeelements-common.toml melting snowLayerMeltChance 0.8
+> gamerule randomTickSpeed 3
+count verb=count .*\bn=[1-9] >= 8
+shell python3 -I -c "import sys; t={k: float(v) for k, v in (('G8','{TG8}'),('CTL','{TCTL}'),('A','{TA}'),('B','{TB}'))}; print('MELTP2 mean tick ms', t); sys.exit(0 if t['G8'] <= t['CTL'] + 0.5 and t['G8'] < t['B'] else 1)"
+look SQ-MELT-P2: per window, snow and ice lost (count at start minus end, from the MELTP2 start / end blocks) per minute: G8 at least 3x the control; the JFR samples per window (perf session marks): `Melting.onScheduledTick` plus `Melting.onRandomTick` under 2 percent; scheduled tick count steady. Report the four windows' numbers to the owner (G7.1)
+> pbot remove mp1
+> pbot remove mp2
+> pbot remove mp3
+> pbot remove mp4
+> pbot remove mp5
+> pbot remove mp6
+> pbot remove mp7
+> pbot remove mp8
+> forceload remove {TX-16} {TZ-16} {TX+47} {TZ+79}
+> forceload remove {F1-16} {F3-16} {F1+47} {F3+79}
+reject (\[cdevtest\] .*(done=0|error=)|Unknown or incomplete command|Incorrect argument for command|That position is not loaded|No entity was found)
 
 @@section 3
 @@title SQ-MELT / CQ-MELT G11 and E1: slow tier from lava and magma, hot places, the End, no fire in the End, frozen decor, 2026-11-17 ([plan_post_scratch_1115.md](../plan_post_scratch_1115.md) G11, G12, E1; [melting.md](../melting.md) 1, 3; TODO `tooling/scratch-1115-follow-ups #20`, `#22`, `#9`)
+@@family server/player/gameplay
+@@feature melting
 @@date 2026-11-17
 @@jars creativecompat
 @@sources feature_writeup/melting.md feature_writeup/old_plans_need_execute/plan_post_scratch_1115.md development/creativeCompat/src/main/java/com/SaintAlfonzo/creativecompat/melting/Melting.java kubejs/data/creativecompat/kubejs/tags/melting_tags.js
@@ -1061,6 +1207,7 @@ reject \[cdevtest\] verb=(\S+ done=0|pbot\.\S+ .*error=)
 > pbot remove m11
 
 ## SQ-MELT-12 | Nether (G11): packed ice, cryosol, ice and snow melt on their own with no source; blue ice and permafrost only beside lava
+@family server/nether/player
 @group A
 @commands In the Nether on netherrack, far from lava (16+ blocks, no lava above or below): `setblock` `minecraft:packed_ice`, `immersive_weathering:cryosol`, `minecraft:ice`, `minecraft:blue_ice`, `immersive_weathering:permafrost`; a second `minecraft:blue_ice` with a lava source touching it. Probe every 20 s for 5 minutes
 @pass ice -> air within about 1 minute (melt tick every 15 to 25 ticks, chance 0.4); packed ice -> ice -> air, cryosol -> dirt, each step within about 1 minute (chance 0.4 per tick, the slow tier too, owner 2026-11-17); the lone blue ice and permafrost unchanged; the blue ice touching lava -> packed ice (then melts on as packed ice)
@@ -1107,6 +1254,7 @@ reject \[cdevtest\] verb=(\S+ done=0|pbot\.\S+ .*error=)
 > pbot remove m12
 
 ## SQ-MELT-13 | arid, dry and tropical biomes (G11; dry added 2026-11-17): ice and snow melt with no source; packed ice and snow on blue ice stay
+@family server/worldgen/weather
 @group B
 @commands Group B seed: a platform at y 160 over a desert, savanna, jungle and plains spot; on each ice, 8 snow layers, a snow block, packed ice, and 8 snow layers on blue ice, no light source; 4800 ticks warped
 @pass desert, savanna, jungle: ice is water, the snow layers and the snow block are gone, packed ice unchanged, the snow on blue ice keeps 8 layers; plains: nothing changed
@@ -1233,6 +1381,7 @@ reject (\[cdevtest\] .*(done=0|error=)|That position is not loaded)
 > forceload remove -420 412 -412 420
 
 ## SQ-MELT-14 | the End (G11): every source melts only touching blocks
+@family server/end/player
 @group A
 @commands In the End on end stone (forceload): `minecraft:ice` with a torch 2 away (lit), the same with a torch touching; `minecraft:snow[layers=8]` with magma 2 away and another with magma touching; `minecraft:ice` with a `salt:salt_block` touching; `minecraft:packed_ice` with lava 2 away and another with lava touching. Probe every 20 s for 5 minutes
 @pass the ice with the torch at 2 and the snow with magma at 2 unchanged; the torch-touching ice -> water; the magma-touching snow gone at once on placement; the salted ice -> water; packed ice with lava at 2 unchanged, touching -> ice
@@ -1297,6 +1446,7 @@ reject \[cdevtest\] verb=(\S+ done=0|pbot\.\S+ .*error=)
 > pbot remove m14
 
 ## SQ-MELT-15 | no ordinary fire in the End (G11): flint and steel, fire charge, setblock, lava spread refused; soul fire allowed; old fire goes out
+@family server/end/jarsets
 @group A
 @commands In the End (forceload), a survival bot or `execute as` a player: flint and steel on end stone; a fire charge from a dispenser at end stone; `setblock ~ ~1 ~ minecraft:fire` on netherrack placed there; a lava source beside planks for 5 minutes at `randomTickSpeed 100`; `setblock` `minecraft:soul_fire` on soul sand. Then `[melting] endNoFire = false` (restart), `setblock minecraft:fire` on netherrack, `endNoFire = true` again (restart), probe that block for 30 s. Overworld control: flint and steel on netherrack
 @pass End: no `minecraft:fire` block ever appears (`execute if block` false after each), the planks never burn; soul fire stays; the old fire is air within 2 s of the restart's first tick; Overworld fire lights; no ERR naming `EndFireMixin` and no mixin apply failure in latest.log
@@ -1366,6 +1516,7 @@ reject \[cdevtest\] verb=(\S+ done=0|pbot\.\S+ .*error=)
 > execute in minecraft:the_end run fill 0 100 0 63 106 47 minecraft:air
 
 ## SQ-MELT-16 | magma-like blocks (G11): Molten Nether Bricks melt snow like magma
+@family server/nether/player
 @group A
 @commands Boot log: `[melting] random ticks on for N extra blocks` (10 with Immersive Weathering and Architect's Palette) and `[melting] tags:` (magma 2). `architects_palette:molten_nether_bricks` on stone; `minecraft:snow[layers=4]` placed 2 away; `minecraft:snow[layers=8]` 3 away; `minecraft:packed_ice` 2 away. Probe every 20 s for 5 minutes
 @pass the snow at 2 is air at once; the snow at 3 loses layers one at a time; the packed ice -> ice within about 10 minutes (slow chance, slowMagmaRange 2); the source-driven fire line of the boot log names the bricks (light 3)
@@ -1536,6 +1687,7 @@ reject \[cdevtest\] verb=(\S+ done=0|pbot\.\S+ .*error=)
 > pbot remove m18n
 
 ## SQ-MELT-19 | frozen decor (E1): snow bricks melt at a quarter of snow's pace and vanish in the Nether; coarse snow melts into gravel
+@family server/nether/player
 @group A
 @commands 16 `immersive_weathering:snow_bricks` and 16 `minecraft:snow_block` in two rows, each block with its own torch 2 away; 4 `architects_palette:coarse_snow` with torches 2 away. A 60-tick burst at randomTickSpeed 410 (about 6 random ticks per block, each rolling the melt; no scheduled melt tick is due before 75 ticks), then count the remaining snow bricks and snow blocks; then the long warp for the end state. In the Nether: place a snow brick slab and a coarse snow block by `setblock`
 @pass after the burst at least 4 of 16 snow bricks and at most 5 of 16 snow blocks left (melting.md: blocks roll `meltChance` 0.4, bricks 0.4 x `sluggishMeltFactor` 0.25 = 0.1; with 6 rolls a block stays with chance e^-2.4 = 0.09, a brick e^-0.6 = 0.55, so the check passes about 99.4 % of the time and passes about 5 % if `sluggish` is empty); snow bricks -> air; coarse snow -> `minecraft:gravel`; Nether snow brick slab air at once (fizz), Nether coarse snow -> gravel within about 1 minute
@@ -1826,6 +1978,8 @@ reject \[cdevtest\] verb=(\S+ done=0|pbot\.\S+ .*error=)
 
 @@section 4
 @@title SQ-MELT / CQ-MELT wave 2 carve: melting moved to Creative Compat, config and tag carry-over, 2026-11-24 ([melting.md](../melting.md) 4; [plan_wave2_publish.md](../plan_wave2_publish.md) W2-8; TODO `creative-common-publish #17`)
+@@family server/jarsets/gameplay
+@@feature melting
 @@date 2026-11-24
 @@jars creativecommon creativecompat creativedelight
 @@sources feature_writeup/melting.md feature_writeup/old_plans_need_execute/plan_wave2_publish.md development/creativeCompat/src/main/java/com/SaintAlfonzo/creativecompat/melting/Melting.java development/creativeCompat/src/main/java/com/SaintAlfonzo/creativecompat/MovedKeys.java kubejs/data/creativecompat/kubejs/tags/melting_tags.js
@@ -1946,6 +2100,7 @@ expect SQ-MELT-23-molten_ice3_water$
 > forceload remove 2400 2000 2431 2031
 look tag counts match the pre-move dump (salt 40, fire 123, saltable 44, meltable 35); the old creativecommon tags are empty; salt and Molten Nether Bricks melt as SQ-MELT-01 / -02 (the bootexpect counts may move when a mod adds members: compare with the r1124 boot line)
 ## SQ-MELT-24 | End refuses fire with Compat's EndFireMixin (enable key `[mixins] endFire`) and `[melting] endNoFire`
+@family server/end/jarsets
 @group A
 @commands in the End place a torch-lit fire block (`setblock ~ ~ ~ minecraft:fire`) and flint-and-steel it with a bot; then `qrun.py toml config/creativecompat-common.toml melting endNoFire false` and repeat
 @pass endNoFire true: no fire in the End and no sound; false: fire is placed; latest.log has no `EndFireMixin` apply error
@@ -1995,6 +2150,7 @@ edit python3 "$INST/tools/scratch_query/qrun.py" toml config/creativecompat-comm
 restart
 look endNoFire true: setblock refused, flint and steel placed nothing, soul fire kept; false: both fires placed; sound by hand only (not judged here)
 ## CQ-MELT-02 | Saltable tooltip under the Compat lang key
+@family client/tooltips/gameplay
 @group client
 @commands hover salt blocks and ice items with Compat installed
 @pass the gray "Saltable" line shows on saltable items (text, not the raw key `creativecompat.tooltip.saltable`)

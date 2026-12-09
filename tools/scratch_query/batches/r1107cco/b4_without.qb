@@ -6,6 +6,8 @@
 pace 2
 
 ## SQ-CCO-12 | boots, reloads and stops clean with this set; absent mods' mixins skipped, effects still work
+@family server/jarsets/tech
+@feature creative_engineering
 bootreject Mixin apply failed|InvalidMixinException|outside the tested range|^(?!.*Error loading class).*(ClassNotFoundException|NoClassDefFoundError)
 bootreject (?i)creativecommon.*(exception|error)
 shell grep -E "creativecommon: .* files loaded" logs/kubejs/startup.log; grep -c "ERROR" logs/kubejs/startup.log || true

@@ -5,6 +5,8 @@
 
 @@section 1
 @@title C1 food content, client (r1205w)
+@@family client/tooltips/food
+@@feature barbeques_delight
 @@date 2026-12-04
 @@reviewed 2026-12-04
 @@jars creativecommon creativedelight creativedevtools
@@ -46,6 +48,7 @@ do {"macro": "clean_shot_end"}
 look WTHIT in grill_start shows one countdown per slot; "Ready to Flip" at half time in a later shot; the last be lines hold barbequesdelight:burnt_skewer and the two final be reads are identical (no further change). Note the grill time from the first be line and adjust the waits if half time falls outside the shots
 
 ## CQ-BBQ-02 | JEI: Skewering and Grilling pages, off-hand icon, Grilled line, compost rows, shulker mollusk
+@family client/jei/food
 @group client
 @commands JEI recipes of a raw beef skewer (Skewering), a grilled beef skewer (Grilling), the kebab sandwich; uses of the shulker mollusk; uses of a raw skewer (composting)
 @pass BBQ-14: Skewering and Grilling pages with times "each side", no family mirror recipes; BBQ-32: the off-hand shield icon left of the lower input slot, slots on their frames; BBQ-33: the Grilling result and a Kebab Sandwich of two different cooked skewers with the Grilled line; BBQ-40: mollusk uses list 2 filets, End Skewer and its heatless craft, stuffed shulker on End's meat; BBQ-16: raw skewer 25-50 %, cooked, sandwich, bibimbap compost chances, seasoning and tray not compostable
@@ -76,9 +79,52 @@ look Skewering page: off-hand shield icon left of the lower input, slots on fram
 @sources feature_writeup/barbeques_delight.md
 @code development/creativeDelight/members/barbeques
 @from BBQ-02 BBQ-21 BBQ-22 BBQ-31
-@draft the seasoning NBT key is not in any past reply: a first run crafts one by hand (or `cdevtest rdetail chili`), reads the item with `/data get entity @s SelectedItem`, then writes the tooltip_text checks with that NBT; the basin rows need its slot layout from `cdevtest inv` on a placed basin
+@reviewed 2026-12-08
+# seasoning NBT: Flavors:["barbequesdelight:chili", ...] (PackFlavors.java; r1203 w2_food_play.qb). Crafts in the
+# survival inventory grid (InventoryMenu: 0 result, 1-4 grid, 9-35 main, 36-44 hotbar). The basin halves (BBQ-02,
+# BBQ-31) are server checks in SQ-BBQ-54
+do {"wait": "jei"}
+do {"tooltip_text": "barbequesdelight:grilled_beef_skewer", "nbt": "{Flavors:[\"barbequesdelight:chili\"]}", "expect": " 0: .*Chili"}
+do {"tooltip_text": "barbequesdelight:grilled_beef_skewer", "nbt": "{Flavors:[\"barbequesdelight:chili\"]}"}
+> clear @s
+> gamemode survival
+> item replace entity @s hotbar.0 with barbequesdelight:grilled_beef_skewer
+> item replace entity @s hotbar.1 with barbequesdelight:chili_powder 2
+> item replace entity @s hotbar.2 with barbequesdelight:raw_beef_skewer
+> item replace entity @s hotbar.3 with barbequesdelight:honey_mustard_sauce
+> item replace entity @s hotbar.4 with barbequesdelight:grilled_beef_skewer
+do {"screen": "inventory"}
+do {"wait": 5}
+do {"assert_screen": "InventoryScreen"}
+do {"click_slot": 36}
+do {"click_slot": 1}
+do {"click_slot": 37}
+do {"click_slot": 2}
+do {"wait": 5}
+do {"slot_item": 0, "expect": "barbequesdelight:grilled_beef_skewer x1 nbt .*barbequesdelight:chili"}
+do {"click_slot": 0, "shift": true}
+do {"wait": 5}
+do {"slot_item": 2, "expect": "barbequesdelight:chili_powder x1"}
+do {"click_slot": 2, "shift": true}
+do {"click_slot": 38}
+do {"click_slot": 1}
+do {"click_slot": 39}
+do {"click_slot": 2}
+do {"wait": 5}
+do {"slot_item": 0, "expect": "empty"}
+do {"click_slot": 1, "shift": true}
+do {"click_slot": 40}
+do {"click_slot": 1}
+do {"wait": 5}
+do {"slot_item": 0}
+shot sauce_on_cooked
+do {"press": "escape"}
+> gamemode creative
+> clear @s
+look BBQ-22: the chili READ lines (name with the Chili prefix, a "Chili: edible when full, 1 heart of burn damage" line); the first craft took one powder (slot 2 left with 1), the sauce on a raw skewer gave no result, the sauce on a cooked skewer gives a result (slot_item 0 line, honey mustard in its Flavors). BBQ-21 (a seasoned raw skewer grilled keeps its seasoning) needs a grill on a lit stove: by hand or the server grill rows; the basin clicks (BBQ-02, BBQ-31) are SQ-BBQ-54
 
 ## SQ-BBQ-54 | Basin skewering with a bot: stick in main hand, cabbage in off hand (server half of BBQ-02, BBQ-31)
+@family server/blocks/food
 @group A
 @commands a pbot bot holds a stick (main) and 2 cabbage (off); a basin with 2 beef; the bot uses the basin; then sneak use
 @pass BBQ-02: a Raw Beef Skewer, 2 beef, 2 cabbage and 1 stick used; BBQ-31: sneak use takes one item, hands unchanged
@@ -86,9 +132,63 @@ look Skewering page: off-hand shield icon left of the lower input, slots on fram
 @sources feature_writeup/barbeques_delight.md
 @code development/creativeDelight/members/barbeques
 @from BBQ-02 BBQ-31
-@draft how the beef goes into the basin's slot (click with beef in hand, or an item handler) is not in a past reply: a first run reads `cdevtest inv` on a basin after `pbot use` with beef held, then writes the skewer steps
+@reviewed 2026-12-08
+# basin (BasinBlock / BasinBlockEntity): 2 slots, a click with an item inserts it into the slot under the hit point
+# (facing north: hit x 0.75 -> slot 0, x 0.25 -> slot 1; box height 4/16, so hit y 0.2); a click with a stick in the
+# main hand and the side item in the off hand skewers (specialClick); the skewer goes to the inventory. Sneak with
+# items in hand takes one item (onSneakGrab)
+pace 0.5
+> gamerule doMobSpawning false
+> forceload add 12000 12512 12015 12527
+sleep 2
+> fill 12000 -61 12512 12015 -61 12527 minecraft:stone
+> fill 12000 -60 12512 12015 -55 12527 minecraft:air
+> setblock 12004 -60 12516 barbequesdelight:basin[facing=north]
+> pbot spawn bbq54 12004.5 -60 12518.5 minecraft:overworld survival
+sleep 3
+> clear bbq54
+> pbot pickup bbq54 off
+> pbot lookat bbq54 12004.25 -59.8 12516.5
+# BBQ-02: beef into slot 0
+> pbot inv bbq54 set 0 minecraft:beef 2
+> pbot inv bbq54 select 0
+> cdevtest use 12004 -60 12516 as=bbq54 face=up hit=0.75,0.2,0.5
+> cdevtest inv 12004 -60 12516
+expect verb=inv slot=0 item="?minecraft:beef\*
+> pbot inv bbq54 set 0 minecraft:stick 1
+> pbot inv bbq54 set 40 farmersdelight:cabbage 2
+> pbot inv bbq54 select 0
+> cdevtest use 12004 -60 12516 as=bbq54 face=up hit=0.75,0.2,0.5
+expect verb=use who=bbq54 hand=main action=block result=(SUCCESS|CONSUME)
+> pbot inv bbq54 get
+expect verb=pbot\.inv bot=bbq54 slot=\d+ item=barbequesdelight:raw_beef_skewer\*1
+> cdevtest inv 12004 -60 12516
+# BBQ-31: sneak use with items in both hands takes one item from the basin, hands unchanged
+> clear bbq54
+> pbot inv bbq54 set 0 minecraft:stick 3
+> pbot inv bbq54 set 40 farmersdelight:cabbage 5
+> pbot inv bbq54 select 0
+> setblock 12004 -60 12516 minecraft:air
+> setblock 12004 -60 12516 barbequesdelight:basin[facing=north]
+> pbot inv bbq54 set 1 minecraft:beef 2
+> pbot inv bbq54 select 1
+> cdevtest use 12004 -60 12516 as=bbq54 face=up hit=0.25,0.2,0.5
+> pbot inv bbq54 select 0
+> pbot sneak bbq54 on
+> cdevtest use 12004 -60 12516 as=bbq54 face=up hit=0.25,0.2,0.5
+expect verb=use main=minecraft:stick\*3 off=farmersdelight:cabbage\*5
+> pbot sneak bbq54 off
+> pbot inv bbq54 get
+expect verb=pbot\.inv bot=bbq54 slot=\d+ item=minecraft:beef\*
+> cdevtest inv 12004 -60 12516
+> pbot remove bbq54
+> setblock 12004 -60 12516 minecraft:air
+> forceload remove 12000 12512 12015 12527
+look BBQ-02: the basin read after the skewer has less beef in slot 0 than before, and the pbot.inv line shows one stick fewer and cabbage used as the skewering recipe names; BBQ-31: the last basin read has one beef fewer in slot 1 than went in
 
 ## CQ-FF-07 | Food families in JEI: duck line, removed meats, helper parity, CD.food callers, cookies, pies, quiche
+@family client/jei/food
+@feature food_families
 @group client
 @commands JEI searches and recipe pages for the listed foods
 @pass FF-03: raw duck on a board -> 2 Raw Duck Fillets, a fillet in furnace / smoker / campfire -> Cooked Duck Fillet, Duck Noodles from the Cooking Pot; FF-05: "venison", "chevon" nothing (or REMOVED), Diced Potatoes with Egg and Tomato crafts from 2 baked potatoes, a cooked egg, tomato sauce and an onion; FF-09 / FF-10: no `Error occurred while handling event` or `cd_food.js` error; Apple Pie, Carrot Cake, Cookie (12), Blueberry Muffin (Pot 2 from any dough, oven 4 on paper), Lemon Tart (2), Salmon on a board (6 slices + bone meal), Catfish (6), Culture of Beef (4 raw beef), Culture of Cod (8 slices, no bone meal), Maple / Syrup Cookie oven only (12), Syrup Cheesecake (4 slices back), Glowing Calamari -> Rustic's Cooked Calamari; FF-11: Bat, Chorus, Maple, seven Hostile cookies and the Gingerbread Man one oven recipe each, no crafting / furnace / press, Gingerbread keeps furnace / smoker; FF-12: Rotten, Green, Chorus Flower Pie oven only, Sweet Potato Cupcake oven (4) and pot (2); FF-13: Sponge Pie, Chorus Fruit Pie, Honey Cake recipes as listed, nothing else; FF-14: Zucchini Quiche sequenced assembly on a crust, gray incomplete sprite
@@ -121,6 +221,8 @@ do {"jei_search": "syrup cheesecake"}
 look the shell count is 0; venison / chevon searches list nothing or only REMOVED entries; pages as in the pass text (shots for duck, quiche, cookie; the rest by R on each jei_search hit, one shot per family by hand when the search lists the item)
 
 ## CQ-FF-08 | Placed dishes: egg dishes, sweet potato pancakes, coaster models
+@family client/world/food
+@feature food_families
 @group client
 @commands sneak-right-click a block top with Shakshouka, an Omelet, a Shulker Omelette, Sweet Potato Pancakes; empty-hand take back; break; coaster with an apple, a carrot, raw beef, a shrimp
 @pass FF-07 / FF-16: each places as a dish facing the player, empty hand takes it back, breaking drops the food (no bowl dupe), WTHIT "Placed ..."; FF-06: apple, carrot, raw beef go on the coaster with "Placeable on a coaster"; a shrimp is refused and has no coaster line
@@ -168,6 +270,7 @@ do {"macro": "clean_shot_end"}
 look three dishes placed facing the player (states not air), WTHIT "Placed ..." by hand; the coaster be holds the apple; the Omelet (More Delight), empty-hand take back and a shrimp refused by hand
 
 ## CQ-PL-04 | Placeable tooltip lines on Display Delight, own-block and jam foods; plates; tableware on a coaster
+@feature placeable_food
 @group client
 @commands tooltips of Beef Stew, Hamburger, Cake Slice, Stuffed Potato, Cake, Apple Pie, Pizza, Cherry Wine, Apple Jam, a Handcrafted plate, the Food Plate, Carrot, Sweet Berries, Wood Cup, the four pies; place Beef Stew sneaking; plate a Hamburger and a Cake Slice; tableware on a coaster
 @pass PL-02: Beef Stew "Placeable (while sneaking)", no "Can be placed while sneaking"; PL-03: Hamburger "Placeable on plate" only; PL-04: Cake Slice "Placeable on small plate"; PL-05: Stuffed Potato both; PL-06: Cake, Apple Pie, Pizza "Placeable", Cherry Wine "(while sneaking)"; PL-07: Apple Jam "(while sneaking)", no Fruits Delight "Shift right click to place down"; PL-08: plates have no placeable line, Carrot and Sweet Berries only "Placeable on a coaster"; PL-10: Wood Cup "Placeable on a coaster", four tableware items on a coaster as small models; PL-11: one "Placeable" line right under the name on each pie, Delightful's own gray italic one with `[qol] placeableTooltips` off
@@ -196,6 +299,8 @@ do {"jei_search": "chocolate pie"}
 look Apple Jam, Pizza, Chocolate and Sweet Berry Pie: hover the jei_search hits by hand for the same lines; the plating and coaster tableware (PL-03, PL-04, PL-10) placed by hand; `[qol] placeableTooltips` off for PL-11 by hand
 
 ## CQ-MND-04 | Miner's Delight: tab items, copper pot cooking with leftover slot, cups, dedicated-server cup table
+@family client/world/food
+@feature miners_delight
 @group client
 @commands creative tab count; JEI copper pot recipes (cave soup, takoyaki); place a copper pot on a heat source, cook with a milk bucket recipe; empty cup on water, a cow, a fish; cup stacks and powder snow cups
 @pass MND-02: 69 items, each with a name and texture; MND-10: the pot cooks cave soup (1.1.2) and takoyaki (1.4.5), meal slot and container rules, recipe book and JEI [+] fill it; MND-18: the empty bucket lands in the leftover slot right of the output, not takeable by hand, shift-click and hopper take it, a full leftover slot stops the meal, `remainderBuffer = false` throws it as before; MND-16: water source = water cup, cow / goat = milk cup, fish / axolotl nothing; water cup pours a source, powder snow cup places powder snow; MND-17: cups stack to 64 (soup cups 32), a stack of 5 powder snow cups places one and returns an empty cup; copper cup craft 3 ingots; MND-15: on a dedicated server the pot's recipe book ghost and JEI show cup results with a Copper Cup container
@@ -228,6 +333,8 @@ do {"macro": "clean_shot_end"}
 look the reg line counts the registered miners_delight items (69 in the creative tab: the tab itself by hand); cave soup page shows a cup result and the Copper Cup container; copper_pot_gui shows the leftover slot right of the output. Cooking with a milk bucket, the leftover slot rules, the cup interactions (MND-16, MND-17) and the dedicated-server half (MND-15, `qrun.py pair`) by hand or in a follow-up row from this run's be lines
 
 ## SQ-MND-59 | Empty copper cup on water, cow, fish; powder snow cup stack places one (server half of MND-16, MND-17)
+@family server/blocks/food
+@feature miners_delight
 @group A
 @commands a bot holds empty copper cups and uses a water source, a cow, a cod; a stack of 5 powder snow cups placed
 @pass MND-16: water cup from water, milk cup from a cow, nothing from a fish (fish stays, cup stays); MND-17: one powder snow placed, 4 cups stay, an empty cup returned; cups stack to 64
@@ -235,9 +342,11 @@ look the reg line counts the registered miners_delight items (69 in the creative
 @sources feature_writeup/miners_delight.md
 @code development/creativeDelight/members/miners
 @from MND-16 MND-17
-@draft the cup item ids are not in the 2026-10 registry dump (`kubejs/exported/items_by_mod`): a first run reads them with `cdevtest reg item ^miners_delight:.*cup` and writes `pbot interact` / `pbot use` steps from the replies
+@draft needs owner: false premise, the copper cup family (copper, water, milk, powder snow cups) is not registered since TODO dishes/meals #53 (MinersTranslator.REMOVED); drop MND-16 / MND-17 or turn the row into a `cdevtest reg item` absence check
 
 ## SQ-MND-60 | Wild cave carrots by height; dropped ids gone (MND-32, MND-41)
+@family server/worldgen/features
+@feature miners_delight
 @group B
 @commands fresh world group B, forceload a 64 x 64 area, count `miners_delight:wild_cave_carrots` per Y band with `cdevtest count`; `cdevtest reg item` for the dropped ids
 @pass MND-32: many around Y 0, fewer at Y 25 to 48 and Y -64 to -25, none above Y 48 or on the surface; no `miners_delight:cave_carrots` error in latest.log; MND-41: the dropped ids are not registered and no log line names them
@@ -245,9 +354,32 @@ look the reg line counts the registered miners_delight items (69 in the creative
 @sources feature_writeup/miners_delight.md
 @code development/creativeDelight/members/miners development/creativeWorldgen
 @from MND-32 MND-41
-@draft the block id of the wild cave carrot and the drop list of MND-41 are not in a past reply; write count bands from a first `cdevtest reg block ^miners_delight:` reply
+@reviewed 2026-12-08
+# block id miners_delight:wild_cave_carrots (MDBlocks.java); census method from r1102 b5_groupB.qb SQ-MD-01 (passed:
+# 4412 patches, max Y 45). The MND-41 drop list is not decided yet (plan decision D4, after MND-40): the row checks
+# only that the copper cup family named by MinersTranslator.REMOVED is gone, the rest of MND-41 is in the look
+bootexpect Done \(
+bootreject (?i)\b(error|exception)\b.*cave_carrots
+> execute unless entity @e[type=minecraft:marker,tag=mnd60home] run summon minecraft:marker ~ ~ ~ {Tags:["mnd60home"]}
+sleep 2
+> data get entity @e[type=minecraft:marker,tag=mnd60home,limit=1] Pos
+capture S entity data: \[(-?\d+)\.\d+d, (-?\d+)\.\d+d, (-?\d+)\.\d+d\]
+> chunky world minecraft:overworld
+> chunky center {S1} {S3}
+> chunky radius 400
+> chunky start
+waitlog Task finished 3600
+> save-all flush
+waitlog Saved the game 300
+shell python3 -I $INST/tools/scratch_query/region_blocks.py blocks @ 'miners_delight:wild_cave_carrots$' --box {S1-400} {S3-400} {S1+400} {S3+400} --fail-above 48 --fail-depth-below 13 --json ../mnd60.json
+> cdevtest reg block ^miners_delight:wild_cave_carrots$
+expect verb=reg kind=block regex=\S+ n=1
+> cdevtest reg item ^miners_delight:(copper|water|milk|powder_snow|hot_cocoa)_cup$
+expect verb=reg kind=item regex=\S+ n=0
+look rows/SQ-MND-60.shell.txt (MND-32): Y bands -24..23 about twice 24..47 and -64..-25, all non-zero, none above 48 and none within 13 blocks of the surface; MND-41: owner item, the drop list is decided in MND-40 (D4), then add one `cdevtest reg item` n=0 line per dropped id
 
 ## CQ-VD-01 | Veggies Delight: harvest, growth %, merges, placed foods, names
+@feature veggies_delight
 @group client
 @commands right-click a ripe VD crop, a hoe over a patch; WTHIT on each VD crop; JEI searches fish and chips, mashed, stuffed bell peppers; VD placed pies, cake, tray, lasagna; a ripe zucchini
 @pass VD-02: harvests and replants, hoe over its area; VD-03: WTHIT growth % on every VD crop; VD-15 / VD-47 / VD-49: one Fish and Chips (VD's, pot frying route and Fries + cooked fish + bowl), no VD egg pot recipes; Mashed Potatoes and Mashed Sweet Potatoes both; only Rustic's stuffed bell peppers, no VD feast / serving; VD-17: placed foods show the placeable tooltip and serve; VD-25: a ripe zucchini gives 1 or 2 zucchinis and drops back 3 ages; VD-40: names follow the pack rules (Caesar Salad, Zucchini Seeds), every VD item has a recipe or a use
@@ -267,6 +399,8 @@ do {"screen": "close"}
 look one Fish and Chips with the pot frying route and the Fries route; Mashed Potatoes and Mashed Sweet Potatoes both listed; stuffed bell pepper search lists Rustic's only. Crop harvest, WTHIT growth % and the zucchini drop (VD-02, VD-03, VD-25) are server-checkable: see the crop rows; the placed foods by hand
 
 ## CQ-RC-01 | Cooking recipes: Feast Plating tab, garlic cloves, cat food, jams, FD ids, beignet, jam cauldrons
+@family client/world/food
+@feature recipes_cooking
 @group client
 @commands JEI: the Feast Plating tab, uses of a bowl, recipes of roast chicken; garlic and garlic clove pages; cat food; orange and lemon jam; grilled salmon, bacon and eggs, salmon roll, cod roll with advanced tooltips; search beignet; egg fried rice; the cauldron pages
 @pass RC-65: Feast Plating lists the 10 feasts (pizza and stuffed hoglin 2 pages) plus KubeJS Delight feasts, `[jei] Feast Plating: N page(s)` in the log; RC-191: garlic -> 2 cloves craft, 5 on a board and S&D, 5 in a mixer, 6 cloves -> garlic, no 3-clove recipe; RC-190: two cat food recipes, dog food sprite named Cat Food; RC-79: orange and lemon jam slots cycle fruit / slice, no 4- / 5-slice recipe; RC-80: one shapeless `farmersdelight:` recipe each plus the assembly; crab bars `creativeengineering:shapeless/crab_bars_manual_only`; RC-81: beignet nothing, Egg Fried Rice; RC-182: JEI cauldron pages show the jam cauldrons and Apple Jam into an Empty Mason Jar
@@ -293,6 +427,8 @@ do {"tooltip_text": "creativedelight:cat_food", "expect": "0: Cat Food"}
 look the Feast Plating log line; bowl_uses reaches the Feast Plating tab; garlic pages: 2 cloves (craft), 5 (board, S&D, mixer), 6 -> garlic, no 3-clove; two cat food recipes; jam pages and FD recipe ids (advanced tooltips) by R on the search hits; the cauldron play-through of RC-182 and cat food on a tamed cat (RC-190) by hand
 
 ## CQ-RSP-02 | Kettle: fill and empty boxes, right-click fluids, GUI bar, item and WTHIT tank lines, JEI page
+@family client/jei/food
+@feature farmers_respite
 @group client
 @commands place a kettle on a heat source; open it; pour 4 Black Tea in; glass bottles in the empty box; shift-click; right-click with water bottle, glass bottle, empty bucket; hover the bar; break and place back; WTHIT; JEI Kettle page
 @pass RSP-04: teas pour in one by one, 4 empties in the empty box, glass bottles flip the direction and fill from the tank, shift-click a tea goes to the fill box, stone refused; RSP-08: water bottle +1, glass bottle takes one, empty bucket takes a full tank; RSP-09: four steps in the fluid's color, tooltip "Black Tea: 2 / 4" and mB; RSP-10: item tooltip "Tank: Water, 3 / 4", placed back level 3; RSP-11: WTHIT "Tank: Black Tea 2 / 4"; RSP-12: the JEI page shows the base fluid, Rustic coffees and five Fruits Delight teas listed
@@ -334,6 +470,8 @@ do {"macro": "clean_shot_end"}
 look tank after 3 water bottles reads 3 / 4 steps of water (mB), after the glass bottle one less; WTHIT tank line in kettle_wthit; the bar tooltip in kettle_gui_bar (hover position may need moving); the kettle item tooltip "Tank: Water, 2 / 4" style line (break kept the tank); kettle_jei lists Rustic coffees and Fruits Delight teas. Black Tea pours, empty box flip, empty bucket (RSP-04, RSP-08 rest) by hand
 
 ## CQ-FGD-01 | Fungi Delight: pot meals and grid meals, colony info page, suspicious stews, truffle pie, trades and sounds
+@family client/world/food
+@feature fungi_delight
 @group client
 @commands JEI recipes of the fungi meals; info page of a mushroom on rich soil; the 3 suspicious stews eaten; truffle pie recipe; a farmer level 3 and wandering trader trades
 @pass FGD-20: 7 pot meals, 3 grid meals, each cooks; FGD-31: the info page says a mushroom on rich soil becomes the colony and lists the four mushrooms; FGD-34: each suspicious stew gives its named effect, also after a restart with a changed mod list; FGD-38: truffle pie in JEI and obtainable; FGD-39: trades appear, pig and wolf sounds play
@@ -351,6 +489,7 @@ do {"screen": "close"}
 look the jei_search "@fungi" list: open each meal by hand (7 pot, 3 grid); the colony info page; eating the stews (FGD-34) gives the named effect (`effects` read by hand); trades and sounds (FGD-39) need villagers: server half `cdevtest trades` in a server row
 
 ## CQ-LGM-12 | Large Meals: Feast Plating pages, curry names, placed rice pudding, complexity foods, knife drop row
+@feature large_meals
 @group client
 @commands JEI Feast Plating tab; tooltips of both curries; place a Rice Pudding (Display Delight); eat the 18 foods; JEI Knife and Machete Drops for a sheep
 @pass LGM-11: three Large Meals pages in Feast Plating; LGM-12: "Chicken Curry" (Large Meals) and "End Chicken Curry" (Ender's); LGM-14: the placed rice pudding shows and picks back up; LGM-16: no `Item is not food` warning, the SoL food list shows each once, feast servings count from block and hand; LGM-19: the sheep's rack drop in the Knife and Machete Drops tab
@@ -370,6 +509,8 @@ shell grep -c "Item is not food" logs/latest.log; true
 look three Large Meals pages in the Feast Plating tab; the sheep's rack drop in Knife and Machete Drops (page through by hand if the spawn egg shows other tabs first); the shell count stays 0 after the foods are eaten by hand; placing the rice pudding and the SoL list by hand
 
 ## CQ-RB-01 | Remainder buffer: slot frames on pot, kettle, oven; oven leftover stays; recycle flash; pickling jar recycle; dedicated server
+@family client/world/food
+@feature remainder_buffer
 @group client
 @commands open an FD cooking pot, a kettle, an oven: slot frames right of the output; bake blueberry muffins with a milk bottle, GUI open; FD pot meal with the plating slot empty; pickling jar with one container for 3 batches; repeat on a dedicated server
 @pass RB-07: two slot frames right of the output, nothing placeable, shift-click to the inventory, recipe books still shift the GUI; RB-12: the bottle stays in the leftover slot after taking the muffins and after reopening; RB-14: the bowl shows in the plating slot for half a second then the meal is plated; RB-16: all 3 batches run, the container slot ends with 1, nothing thrown; RB-11: the same on a dedicated server (slots sync)

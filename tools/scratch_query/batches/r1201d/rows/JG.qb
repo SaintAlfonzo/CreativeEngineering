@@ -4,6 +4,8 @@
 
 @@section 1
 @@title SQ-JG / CQ-JG Creative Compat JEI gate, JEI order skip and cycling page split, 2026-11-08 ([creative_engineering.md](../creative_engineering.md) 7.4, TODO `creativecommon/publish #3`)
+@@family client/jei/tech
+@@feature creative_engineering
 @@date 2026-11-08
 @@sources feature_writeup/creative_engineering.md
 @@code development/creativeCompat/src/main/java/com/SaintAlfonzo/creativecompat/compat/jei development/creativeCompat/src/main/java/com/SaintAlfonzo/creativecompat/compat/CompatMixinPlugin.java development/creativeCompat/src/main/java/com/SaintAlfonzo/creativecompat/portalgun/PortalGunDyeJEI.java development/creativeCompat/src/main/resources/kubejs_startup/creativecompat/func/jei_order.js kubejs/assets/creativecompat/kubejs/jei_order.js kubejs/data/creativecompat/kubejs/tags/jei_order_tags.js development/creativeCompat/src/main/resources/META-INF/mods.toml development/creativeCompat/src/main/resources/creativecompat.mixins.json

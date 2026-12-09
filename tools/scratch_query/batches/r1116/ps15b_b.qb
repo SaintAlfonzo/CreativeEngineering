@@ -2,6 +2,7 @@
 pace 1
 
 ## P2b-setup | forceload, bot P (not a test row)
+@family server/setup
 bootexpect Done \(
 > forceload add 992 976 1231 1215
 sleep 6
@@ -9,10 +10,14 @@ sleep 6
 sleep 3
 
 ## SQ-PS15B-09b | second boot: no migration line
+@family server/load/pack
+@feature creative_devtools
 bootreject pass-through tables moved to the 2026-11-15 model
 shell grep -n 'breakStallTicks = ' config/creativecompat-common.toml
 
 ## SQ-PTH-06c | after the restart: items and orbs of SQ-PTH-06b still held (i6a lone web, i6c cube top)
+@family server/blocks/gameplay
+@feature blockrunner
 > zpth mod i6a
 > zpth mod i6c
 sleep 10
@@ -21,6 +26,8 @@ sleep 10
 look same positions as before the save, ng=true, still for 10 s
 
 ## SQ-PS15B-08b | after the restart: border mods and crossings as before
+@family server/player/pack
+@feature creative_devtools
 > zpth mod z08wl
 > zpth mod z08wr
 > zpth mod z08cl
@@ -47,6 +54,8 @@ reject moved wrongly
 look same as boot 1
 
 ## SQ-PS15B-02b | breakStallTicks 0 (restart): the 995.5 snowball hangs in the edge cell (no break)
+@family server/data/pack
+@feature creative_devtools
 > zpth watchnew minecraft:snowball s02b 300 5 1091.5 -56 999 7
 > item replace entity P weapon.mainhand with minecraft:snowball
 > tp P 1091.5 -57 995.5 0 0
@@ -57,6 +66,8 @@ expect \[zpth\] count s02b n=1
 look s02b stops in the edge cell (z about 1000.7) and stays (no gone line)
 
 ## SQ-PS15B-02c | boot 1 batch fault rerun: snowball from z 996.2 (the boot 1 watch ended first); breaks at the centre (surrounded), stall setting not involved
+@family server/data/pack
+@feature creative_devtools
 > zpth watchnew minecraft:snowball s02c 200 1 1091.5 -56 999 7
 > item replace entity P weapon.mainhand with minecraft:snowball
 > tp P 1091.5 -57 996.2 0 0
@@ -67,6 +78,8 @@ expect \[zpth\] count s02c n=0
 look s02c gone at the cube centre (z about 1001.5)
 
 ## SQ-PS15B-04r | per-tick: bot in the cube C centre: hang 20 ticks, jump 30 ticks, back to the centre, sneak 30 ticks
+@family server/player/pack
+@feature creative_devtools
 > tag P add P
 > tp P 1031.5 -59 1180.5
 sleep 3
@@ -91,6 +104,8 @@ pace 1
 look hang: y steady; jump: climb rate per tick (about 0.07 b/t); sneak: sink rate per tick (about 0.05 b/t)
 
 ## SQ-PS15B-01r | lone ground web, drops from -40, -40.3, -40.6, -41, -45 (landing tick alignment), plain control from -40
+@family server/entities/pack
+@feature creative_devtools
 > fill 1004 -60 1070 1024 -60 1070 minecraft:cobweb
 > fill 1005 -60 1070 1007 -60 1070 minecraft:air
 > fill 1009 -60 1070 1011 -60 1070 minecraft:air
@@ -118,6 +133,8 @@ sleep 8
 look damage per drop height into a lone ground web vs plain (x 1000); does any land with fall x0.85
 
 ## SQ-PS15B-10r | Supplementaries ash 2 and 5 reread (zombies were mid-air at the boot 1 read); fresh snow 6 / 7 / 8 (boot 1 snow 6 and 8 cells turned to air before -12h)
+@family server/entities/pack
+@feature creative_devtools
 > zpth mod z10ash2
 > zpth mod z10ash5
 > cdevtest state 1118 -60 1100
@@ -138,6 +155,8 @@ expect \[zpth\] mod z10ash2 minecraft:zombie mod=-0\.125
 expect \[zpth\] mod z10ash5 minecraft:zombie mod=-0\.500 
 
 ## SQ-PS15B-12h2 | layerMaxSlow 0.3 + solidBelowFull 0 by rename + reload on the fresh snow 6 / 7 / 8
+@family server/blocks/pack
+@feature creative_devtools
 shell sed -i 's/layerMaxSlow = 0.5/layerMaxSlow = 0.3/' config/creativecompat-common.toml && grep -n 'layerMaxSlow = ' config/creativecompat-common.toml
 shell sed -i 's/solidBelowFull = 2/solidBelowFull = 0/' config/creativecompat-common.toml && grep -n 'solidBelowFull = ' config/creativecompat-common.toml
 > cdevreload compat
@@ -158,6 +177,8 @@ sleep 2
 look restored: 6, 7, 8 none
 
 ## SQ-PS15B-12e2 | in-place single write, same length (os.write, one syscall): cobweb denseWalk 0.20 (rename + reload) -> 0.35 in place, no command; reads at 3, 10, 30 s
+@family server/blocks/pack
+@feature creative_devtools
 shell sed -i 's/denseWalk = 0.35/denseWalk = 0.20/' config/creativecompat-common.toml && grep -n 'denseWalk = ' config/creativecompat-common.toml
 > cdevreload compat
 sleep 2

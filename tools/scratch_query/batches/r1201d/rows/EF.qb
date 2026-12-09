@@ -4,6 +4,8 @@
 
 @@section 1
 @@title SQ-EF earth fill build plan, 2026-10-30
+@@family server/worldgen/structures
+@@feature effects
 @@phase worldgen
 @@date 2026-10-30
 @@jars creativeworldgen
@@ -228,6 +230,8 @@ look every "too wet" line has water >= 9 (python over RES/rows/SQ-EF-02.log + th
 
 @@section 2
 @@title SQ-EF earth fill per-structure overrides, 2026-10-30
+@@family server/worldgen/structures
+@@feature effects
 @@phase worldgen
 @@date 2026-10-30
 @@jars creativeworldgen

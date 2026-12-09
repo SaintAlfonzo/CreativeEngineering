@@ -5,6 +5,8 @@
 
 @@section 1
 @@title C1 effects, time, weather, paintings, Flesh That Hates, shrapnel (r1205w)
+@@family client/tooltips/effects
+@@feature effects
 @@date 2026-12-04
 @@reviewed 2026-12-04
 @@jars creativecommon creativecalendar creativebrewing creativedelight creativedevtools
@@ -43,6 +45,7 @@ do {"jei_search": "Caffeinated"}
 look effect_names_inventory shows both effect names (no `effect.` key); the searches for removed effects list nothing; the jeiRemove count is 0; JEED pages (R on each search hit's effect) read as the pass text: Long Reach, Comfort, Absorption, Teleport, Travel Fatigue, Caffeinated, Dolphin's Grace, Shocked, Horse Boost by hand with one shot each
 
 ## CQ-EF-02 | Effect providers: Regeneration bundles and carriers, Slow Falling sources, potion fluids
+@family client/input/effects
 @group client
 @commands JEI: Regeneration effect page (uses), Slow Falling page, the fluid list "Potion of Long Reach" / "Magic Resistance" / "Intimidation"
 @pass EF-21 / EF-16: Regeneration page shows the three potion bundles full (3 bottles, potion color), the potion bucket (three kinds), the IE potion bullet and PneumaticCraft gun ammo filled with Regeneration; EF-20: Slow Falling lists Red Wine and the potions, no Cherry Cream Soda; EF-13: the three pack potions exist as `create:potion` fluid stacks
@@ -85,6 +88,7 @@ do {"tooltip_text": "dragonloot:dragon_shovel", "expect": "Sensory Perception"}
 look coffee lists Phantom Bane above the speed lines (READ order); the Stimulation bar and an aged Cristel Wine by hand; colors (Rest blue, Sensory Perception / Scared Still red) and the live config edit of EF-18 by hand with a tooltip shot
 
 ## CQ-EF-04 | Effect icons on the HUD: Intoxication, food effects, no particles; dragon set Fire Resistance hidden
+@family client/screens/effects
 @group client
 @commands drink a Beer; eat Cocoa Fudge and a Baklava slice; drink Builder's Tea; wear the dragon set
 @pass EF-22: the Intoxication icon on the HUD and in the inventory; EF-23: Speed and Haste icons, no particles; Builder's Tea, a Farmer's Respite tea, Canned Pufferfish and an Immersive Weathering food show icons; the dragon set's Fire Resistance stays without an icon
@@ -113,15 +117,130 @@ shot hud_food_effects
 look hud_beer has the Intoxication icon top right; hud_food_effects shows Speed, Haste and the tea's icon with no particles around the player (third person by hand); the dragon set and the pipe spill by hand (SQ-EFX-13, -18 checked the server half)
 
 ## SQ-EF-52 | Comfort, Soul Cross, Chorus Wine teleport, oxidized copper poison (server half)
+@family server/player/effects
 @group A
 @commands bot with Comfort and empty saturation; Soul Cross kills a cow and an iron golem; Chorus Wine drunk five times on a flat field; four oxidized copper pieces worn for 20 minutes (tickwarp)
 @pass EF-03: half a heart every 4 s, Slowness stays; EF-04: heal 0.5 HP on the cow, 5 on the golem; EF-09: random directions within 8 blocks; EF-30: poisoned at least once
 @sources feature_writeup/effects.md
 @code development/creativeCommon/src/main
 @from EF-03 EF-04 EF-09 EF-30
-@draft the Comfort and Soul Cross effect ids and the copper armor ids are not in a past reply; a first run reads `cdevtest reg effect` and `pbot` health lines (`cdevtest player`) and writes the checks
+@reviewed 2026-12-08
+# ids: farmersdelight:comfort, botania:soul_cross, vinery:chorus_wine (its vinery:teleport effect),
+# everythingcopper:copper_* armor with {state:"oxidized"}; the copper roll gives minecraft:poison
+# (CopperPoisoningHandler, intervalSeconds apart). naturalRegeneration off, so health only moves by the effect under test
+pace 0.5
+> gamerule doMobSpawning false
+> gamerule naturalRegeneration false
+> forceload add 12000 12640 12047 12687
+sleep 2
+> fill 12000 -61 12640 12047 -61 12687 minecraft:stone
+> fill 12000 -60 12640 12047 -55 12687 minecraft:air
+> pbot spawn ef52 12023.5 -60 12663.5 minecraft:overworld survival
+sleep 3
+> clear ef52
+> pbot pickup ef52 off
+> pbot vulnerable ef52 on
+# EF-03: Comfort with empty saturation heals half a heart every 4 s; Slowness stays
+> pbot hunger ef52 10 0
+> effect give ef52 minecraft:instant_damage 1 0
+sleep 1
+> effect give ef52 farmersdelight:comfort 60 0
+> effect give ef52 minecraft:slowness 60 0
+> cdevtest player ef52
+sleep 8
+> cdevtest player ef52
+expect verb=player name=ef52 .*effects=(?=\S*farmersdelight:comfort)(?=\S*minecraft:slowness)
+> effect clear ef52
+# EF-04: Soul Cross heals on a kill: 0.5 on a cow, 5 on an iron golem
+> effect give ef52 minecraft:instant_damage 1 1
+sleep 1
+> effect give ef52 botania:soul_cross 120 0
+> cdevtest player ef52
+> cdevtest kill 12030 -60 12650 minecraft:cow as=ef52 held=minecraft:iron_sword
+> cdevtest player ef52
+> cdevtest kill 12030 -60 12650 minecraft:iron_golem as=ef52 held=minecraft:iron_sword
+> cdevtest player ef52
+count verb=kill .*type=minecraft:(cow|iron_golem) >= 2
+> effect clear ef52
+> kill @e[type=item,x=12000,y=-62,z=12640,dx=48,dy=10,dz=48]
+# EF-09: Chorus Wine teleports within 8 blocks, random directions
+> pbot hunger ef52 10 0
+> pbot inv ef52 set 0 vinery:chorus_wine 5
+> pbot inv ef52 select 0
+> tp ef52 12023.5 -60 12663.5
+> pbot eat ef52 main
+waitlog verb=pbot\.useitem bot=ef52 end=(finish|released) 30
+sleep 3
+> cdevtest player ef52
+> tp ef52 12023.5 -60 12663.5
+> pbot eat ef52 main
+waitlog verb=pbot\.useitem bot=ef52 end=(finish|released) 30
+sleep 3
+> cdevtest player ef52
+> tp ef52 12023.5 -60 12663.5
+> pbot eat ef52 main
+waitlog verb=pbot\.useitem bot=ef52 end=(finish|released) 30
+sleep 3
+> cdevtest player ef52
+> tp ef52 12023.5 -60 12663.5
+> pbot eat ef52 main
+waitlog verb=pbot\.useitem bot=ef52 end=(finish|released) 30
+sleep 3
+> cdevtest player ef52
+> tp ef52 12023.5 -60 12663.5
+> pbot eat ef52 main
+waitlog verb=pbot\.useitem bot=ef52 end=(finish|released) 30
+sleep 3
+> cdevtest player ef52
+> effect clear ef52
+# EF-30: four oxidized copper pieces worn 20 minutes poison at least once
+> tp ef52 12023.5 -60 12663.5
+> pbot hunger ef52 20 20
+> item replace entity ef52 armor.head with everythingcopper:copper_helmet{state:"oxidized"}
+> item replace entity ef52 armor.chest with everythingcopper:copper_chestplate{state:"oxidized"}
+> item replace entity ef52 armor.legs with everythingcopper:copper_leggings{state:"oxidized"}
+> item replace entity ef52 armor.feet with everythingcopper:copper_boots{state:"oxidized"}
+> effect give ef52 minecraft:instant_health 1 5
+> cdevtest player ef52
+> cdevtest tickwarp 2400
+waitlog verb=tickwarp end=done 600
+> cdevtest player ef52
+> cdevtest tickwarp 2400
+waitlog verb=tickwarp end=done 600
+> cdevtest player ef52
+> cdevtest tickwarp 2400
+waitlog verb=tickwarp end=done 600
+> cdevtest player ef52
+> cdevtest tickwarp 2400
+waitlog verb=tickwarp end=done 600
+> cdevtest player ef52
+> cdevtest tickwarp 2400
+waitlog verb=tickwarp end=done 600
+> cdevtest player ef52
+> cdevtest tickwarp 2400
+waitlog verb=tickwarp end=done 600
+> cdevtest player ef52
+> cdevtest tickwarp 2400
+waitlog verb=tickwarp end=done 600
+> cdevtest player ef52
+> cdevtest tickwarp 2400
+waitlog verb=tickwarp end=done 600
+> cdevtest player ef52
+> cdevtest tickwarp 2400
+waitlog verb=tickwarp end=done 600
+> cdevtest player ef52
+> cdevtest tickwarp 2400
+waitlog verb=tickwarp end=done 600
+> cdevtest player ef52
+count verb=player name=ef52 .*effects=\S*minecraft:poison >= 1
+> pbot remove ef52
+> gamerule naturalRegeneration true
+> forceload remove 12000 12640 12047 12687
+look EF-03: the second player line under Comfort has health 1.0 to 2.0 higher than the first (half a heart per 4 s over 8 s); EF-04: health +0.5 after the cow, +5 after the golem (the Soul Cross lines); EF-09: the five positions after the drinks are each within 8 blocks of 12023.5 -60 12663.5 and point different ways; EF-30: the count line, or the last health below the first of that block (a poison between reads)
 
 ## CQ-TI-01 | Calendar and wine clock: tooltips, month = sub-season, level every 3 months, cellar x2.0, presets, date reset
+@family client/tooltips/gameplay
+@feature time
 @group client
 @commands hover the Serene Seasons calendar; a fresh wine; `/wine clock add 1 day`, `add 8 day`, `add 24 day`; `/ccaltime`; `/ccaltime date add 40 day`, `/ccaltime date reset`, `/ccaltime date`; `/ccaltime date next day`; a wine in a dark rack and one under sky
 @pass TI-15 / TI-22: calendar shows day, sub-season, year, time of day, real time to the next sub-season, matching `/ccaltime`, no Vinery calendar; TI-11 / TI-18: one day older, 8 days -> one month older and one sub-season on, JEI Wine Aging 8 h per month; TI-19: 24 days -> level 1, months not years; TI-12 / TI-20: x2.0 in the dark (WTHIT, tooltip, `/wine info`); TI-32: reset -> "Year 1, Early Spring, day 1 of 8, 7:42 am (world day 1)", daytime 0; TI-36: `next day` moves SeasonHUD by exactly 1
@@ -153,6 +272,8 @@ shot seasonhud_after_next_day
 look the calendar tooltip READ against the first `/ccaltime` reply; the wine tooltip age after +8 days one month more, after +24 days level 1 (READ lines); `next day` moves the date by one day (SeasonHUD in the shot reads day 2); the cellar x2.0 (TI-12, TI-20) needs a dark rack: by hand or a follow-up row with racks under stone
 
 ## CQ-TI-02 | Day speed, HUD totals, presets and server sync
+@family client/screens/gameplay
+@feature time
 @group client
 @commands `dayMinutes = 22.5` in Create's Configs screen; `enable_show_day = SHOW_WITH_TOTAL_DAYS`; preset SERVER then `daysPerSubSeason` 10 and back; dedicated server with `daysPerSubSeason = 5`
 @pass TI-03: the sun moves twice as fast at once, `/ccaltime` daySpeed 0.544; TI-08: "Day x/24" in temperate, arid / frozen through the 96-day year; TI-28: fresh config SINGLEPLAYER, monthsPerLevel 1, SERVER -> 3 and `/wine time` 3 months per level, 10 days -> CUSTOM, 8 -> SERVER; TI-14: a fresh client on the server shows "Day x/15"
@@ -160,9 +281,46 @@ look the calendar tooltip READ against the first `/ccaltime` reply; the wine too
 @sources feature_writeup/time.md
 @code development/creativeCalendar/src/main
 @from TI-03 TI-08 TI-14 TI-28
-@draft the config screen edits go through Create's Configs UI (widget labels not in a past READ widgets reply); a toml edit plus `/cdevreload` or the own config watcher can stand in: a first run reads `config/creativecalendar-common.toml` keys in the client dir; TI-14 needs `qrun.py pair`
+@reviewed 2026-12-08
+# the Configs screen writes creativecalendar-common.toml; a file edit takes the same path (Forge's watcher ->
+# ModConfigEvent.Reloading -> TimePresets.reconcile + TimePush.push, TimePush.java), logging "[time] <key> <old> -> <new>"
+# and "[time] preset X -> Y". Keys: [time] preset, [time.day] dayMinutes, [time.seasons] daysPerSubSeason,
+# [time.wine] monthsPerLevel. SeasonHUD: seasonhud-client.toml [SeasonHUD.Season] enable_show_day. TI-14 (a fresh
+# client on a dedicated server with daysPerSubSeason 5) needs `qrun.py pair`: by hand
+shell grep -E '^\s*(preset|monthsPerLevel|daysPerSubSeason|dayMinutes)\s*=' config/creativecalendar-common.toml
+# TI-28: fresh config is SINGLEPLAYER, monthsPerLevel 1; SERVER -> 3; 10 days -> CUSTOM; 8 -> SERVER
+shell python3 "$INST/tools/scratch_query/qrun.py" toml config/creativecalendar-common.toml time preset '"SERVER"'
+waitlog \[time\] monthsPerLevel 1 -> 3 40
+> wine time
+shell python3 "$INST/tools/scratch_query/qrun.py" toml config/creativecalendar-common.toml time.seasons daysPerSubSeason 10
+waitlog \[time\] preset SERVER -> CUSTOM 40
+shell python3 "$INST/tools/scratch_query/qrun.py" toml config/creativecalendar-common.toml time.seasons daysPerSubSeason 8
+waitlog \[time\] preset CUSTOM -> SERVER 40
+shell python3 "$INST/tools/scratch_query/qrun.py" toml config/creativecalendar-common.toml time preset '"SINGLEPLAYER"'
+waitlog \[time\] monthsPerLevel 3 -> 1 40
+# TI-03: dayMinutes 22.5 doubles the day speed at once
+> ccaltime
+shell python3 "$INST/tools/scratch_query/qrun.py" toml config/creativecalendar-common.toml time.day dayMinutes 22.5
+waitlog \[time\] .*dayMinutes|\[time\] preset SINGLEPLAYER -> CUSTOM 40
+> ccaltime
+expect daySpeed.*0\.544
+do {"look": {"yaw": 0, "pitch": -60}}
+shot ti03_sky_a
+do {"wait": 200}
+shot ti03_sky_b
+shell python3 "$INST/tools/scratch_query/qrun.py" toml config/creativecalendar-common.toml time.day dayMinutes 45.0
+shell python3 "$INST/tools/scratch_query/qrun.py" toml config/creativecalendar-common.toml time preset '"SINGLEPLAYER"'
+sleep 5
+# TI-08: the HUD shows "Day x/24" with the totals option (the pack's seasonhud-client.toml already sets
+# enable_show_day = "SHOW_WITH_TOTAL_DAYS", checked by the shell line)
+shell grep -E '^\s*enable_show_day\s*=' config/seasonhud-client.toml
+do {"look": {"yaw": 0, "pitch": 0}}
+shot ti08_hud_total_days
+look TI-28: the first shell line shows preset SINGLEPLAYER and monthsPerLevel 1, the /wine time reply says 3 months per level; TI-03: the second /ccaltime has daySpeed 0.544, the sun moved about twice as far between the two sky shots as at 45 minutes; TI-08: "Day x/24" in the HUD shot (temperate; arid and frozen by hand)
 
 ## CQ-WE-01 | Season HUD and precipitation by biome (desert, snowy plains, rivers, highlands, skylands)
+@family client/screens/gameplay
+@feature weather
 @group client
 @commands SeasonHUD and rain in a desert, snowy plains, a desert river, a jungle river, arid highlands, painted mountains, temperate highlands, skylands summer / winter / spring / autumn, taiga, windswept hills, at the listed sub-seasons
 @pass WE-02 / WE-12 / WE-13 / WE-14 / WE-18 / WE-19 / WE-20 / WE-24 / WE-26 / WE-32 / WE-33 / WE-34 / WE-35 as written in weather.md
@@ -170,9 +328,11 @@ look the calendar tooltip READ against the first `/ccaltime` reply; the wine too
 @sources feature_writeup/weather.md
 @code development/creativeCalendar/src/main
 @from WE-02 WE-12 WE-13 WE-14 WE-18 WE-19 WE-20 WE-24 WE-26 WE-32 WE-33 WE-34 WE-35
-@draft every check is bound to a biome: one client spec group per biome (client_capture.md 2.5, no /fillbiome in 1.19.2) or a normal-world client with `/locate biome` and `tp`; the server half (`cdevtest season BIOME`) is SQ rows' work
+@draft needs owner: every check is in a real biome (desert, snowy plains, rivers, highlands, skylands, taiga) and the C1 client world is a one-biome void world with no /fillbiome in 1.19.2; it needs a normal-world client spec per biome group (client_capture.md 2.5), the owner's call, or a hand pass
 
 ## CQ-WE-02 | Plains rain: height and snow band, Cool Rain sounds, DH clouds, season switch off
+@family client/world/gameplay
+@feature weather
 @group client
 @commands plains, `weather rain`, `/season set mid_summer`, fly up from the ground to y 400; F3 particle count; Cool Rain sounds; vanilla clouds on; `[seasons] enabled = false` and rejoin
 @pass WE-30: rain up to y 319, snow y 320 to about 360, nothing above, `P:` at or below the ground count; WE-25: in plains mid_summer Cool Rain's per-block sounds play; WE-36: DH clouds at y 350, nothing at y 520, rain reaches the cloud layer, vanilla clouds at the same height; WE-17: with seasons off deserts rain in Mid Wet (desert half by hand)
@@ -202,6 +362,8 @@ do {"look": {"from": "12004 102 12260", "yaw": 0, "pitch": 0}}
 look rain at the ground and y 300, snow at y 340, DH cloud layer near y 350, no precipitation at y 380; F3 `P:` count, Cool Rain sounds, vanilla clouds and the seasons-off desert (WE-17, -25) by hand
 
 ## CQ-PA-03 | Immersive Paintings: Datapacks page, search, 2 x 2 placement, authors
+@family client/jei/gameplay
+@feature immersive_paintings
 @group client
 @commands place an Immersive Painting on a wall; Datapacks page; search `rebirth` and a painting name; pick a 2 x 2 pack painting; hover a vanilla painting, Earth, a DarkPaintings one
 @pass PA-01: the Datapacks page lists the pack's 475 paintings next to Immersive's 32 px ones; PA-02: `rebirth` shows only Rebirth Paintings, a name finds its painting; PA-04: placed at 2 x 2, sharp like the vanilla variant; PA-06: "By Kristoffer Zetterstrand", Earth "By Mojang", a DarkPaintings painting its artist
@@ -232,6 +394,8 @@ do {"macro": "clean_shot_end"}
 look the screen opens; the page with the pack's paintings (switch to the Datapacks page by its widget label from the READ widgets line by hand if it is not the default); the rebirth search lists only Rebirth Paintings; a 2 x 2 placement and author hovers (PA-04, PA-06) by hand
 
 ## CQ-FTH-64 | Flesh That Hates: infection HUD, SCP mobs render, Biomancy boot, blobs and hidden items
+@family client/screens/mobs
+@feature flesh_that_hates
 @group client
 @commands eat raw Flesh until infected; `/effect give` stage 4; milk; summon Herpad, Scuttler, Cradle; JEI search for the hidden items
 @pass FTH-12: HUD icon, damage ticks, overlay at higher stages, milk cures; FTH-16: SCP mobs render and animate, hits on the upper body land, sounds; FTH-26: blobs with tumors and sizes, cradle animates, blooms four stages, membranes tint; hidden items absent from JEI; FTH-17: with Biomancy, BOP and FTH no mixin errors, `primalEnergySupplyOfCradle = NONE`, trades off
@@ -240,13 +404,185 @@ look the screen opens; the page with the pack's paintings (switch to the Datapac
 @code development/creativeFlesh/src/main
 @jars creativeflesh creativecommon creativedevtools
 @from FTH-12 FTH-16 FTH-17 FTH-26
-@draft entity and effect ids of the port are not in the 2026-10 registry dump; FTH-17 needs a Biomancy jar (check it is in `mods/`, else skip it); a first run reads `cdevtest reg entity ^flesh_that_hates:` and `cdevtest reg effect ^flesh_that_hates:` and writes summon / effect steps with one shot per mob
+@absent flesh_that_hates:flesh_infection
+@reviewed 2026-12-08
+# @absent: the effect is in the FTH jar's lang and textures but not in kubejs/exported/mob_effects.json (dump older
+# than the port, or the dump missed it); the first effects READ settles it
+# ids (port registry): effect flesh_that_hates:flesh_infection (amplifier 0-3 = stages 1-4), raw flesh
+# flesh_that_hates:flesh (70 % infection), mobs flesh_that_hates:scp_6108 (Herpad), scp_6109 (Scuttler), scp_61010
+# (Cradle), scp_6101 (Flesh Humanoid); Biomancy (in mods/): biomancy:flesh_blob, hungry_flesh_blob,
+# primordial_flesh_blob, legacy_flesh_blob, primordial_hungry_flesh_blob, blocks primordial_cradle, primal_bloom.
+# Eating is a held use key in survival (`walk` with keys "use"). Cell x 12064 z 12256
+do {"wait": "jei"}
+do {"macro": "clean_shot"}
+> forceload add 12064 12256 12079 12271
+> fill 12064 100 12256 12079 100 12271 minecraft:stone
+> fill 12064 101 12256 12079 108 12271 minecraft:air
+> tp @s 12071.5 101 12258.5 0 10
+do {"wait": "chunks"}
+# FTH-12: raw Flesh until infected, stage 4 overlay, milk cures
+> clear @s
+> effect clear @s
+> gamemode survival
+> effect give @s minecraft:hunger 5 255 true
+sleep 6
+> item replace entity @s hotbar.0 with flesh_that_hates:flesh 8
+do {"slot": 0}
+do {"walk": 40, "keys": "use"}
+do {"effects": true}
+do {"walk": 40, "keys": "use"}
+do {"effects": true}
+do {"walk": 40, "keys": "use"}
+do {"effects": true}
+do {"walk": 40, "keys": "use"}
+do {"effects": true}
+> effect give @s flesh_that_hates:flesh_infection 600 0
+shot fth12_stage1_hud
+> effect give @s flesh_that_hates:flesh_infection 600 3
+do {"wait": 60}
+do {"effects": true}
+shot fth12_stage4_overlay
+> item replace entity @s hotbar.1 with minecraft:milk_bucket
+do {"slot": 1}
+do {"walk": 40, "keys": "use"}
+do {"effects": true}
+shot fth12_after_milk
+> gamemode creative
+> effect clear @s
+> clear @s
+# FTH-16: SCP mobs render and animate (NoAI off so the walk cycles run, in a stone pen)
+> fill 12064 101 12264 12079 103 12271 minecraft:glass hollow
+> fill 12065 101 12265 12078 103 12270 minecraft:air
+> summon flesh_that_hates:scp_6108 12067 101 12267 {PersistenceRequired:1b}
+> summon flesh_that_hates:scp_6109 12071 101 12267 {PersistenceRequired:1b}
+> summon flesh_that_hates:scp_61010 12075 101 12267 {PersistenceRequired:1b}
+> effect give @s minecraft:resistance 600 4 true
+do {"look": {"from": "12071.5 103 12260", "at": "12071 101.5 12267"}}
+do {"wait": 40}
+shot fth16_mobs_a
+do {"wait": 20}
+shot fth16_mobs_b
+> cdevtest entities 12064 100 12264 12079 104 12271
+> kill @e[type=!minecraft:player,x=12064,y=98,z=12256,dx=16,dy=12,dz=16]
+> fill 12064 101 12256 12079 108 12271 minecraft:air
+# FTH-26: Biomancy blobs, cradle, bloom stages
+> summon biomancy:flesh_blob 12066 101 12266 {NoAI:1b,PersistenceRequired:1b}
+> summon biomancy:hungry_flesh_blob 12068 101 12266 {NoAI:1b,PersistenceRequired:1b}
+> summon biomancy:primordial_flesh_blob 12070 101 12266 {NoAI:1b,PersistenceRequired:1b}
+> summon biomancy:legacy_flesh_blob 12072 101 12266 {NoAI:1b,PersistenceRequired:1b}
+> summon biomancy:primordial_hungry_flesh_blob 12074 101 12266 {NoAI:1b,PersistenceRequired:1b}
+> setblock 12077 101 12266 biomancy:primordial_cradle
+> setblock 12066 101 12269 minecraft:moss_block
+> setblock 12068 101 12269 minecraft:moss_block
+> setblock 12070 101 12269 minecraft:moss_block
+> setblock 12072 101 12269 minecraft:moss_block
+> setblock 12066 102 12269 biomancy:primal_bloom[age=0]
+> setblock 12068 102 12269 biomancy:primal_bloom[age=2]
+> setblock 12070 102 12269 biomancy:primal_bloom[age=4]
+> setblock 12072 102 12269 biomancy:primal_bloom[age=7]
+> cdevtest state 12072 102 12269
+do {"look": {"from": "12071.5 103.5 12261", "at": "12071 101.5 12267"}}
+do {"wait": 20}
+shot fth26_blobs_cradle_blooms
+> kill @e[type=!minecraft:player,x=12064,y=98,z=12256,dx=16,dy=12,dz=16]
+> fill 12064 101 12256 12079 108 12271 minecraft:air
+# hidden items: the 13 spawn eggs and the [WIP] / [PH] / [Dev Tool] items
+do {"jei_search": "@flesh spawn egg"}
+do {"jei_search": "[WIP]"}
+do {"jei_search": "[Dev Tool]"}
+do {"jei_search": ""}
+# FTH-17: Biomancy boot without mixin errors, the cradle energy setting
+shell grep -ciE "mixin.*(biomancy|flesh_that_hates|creativeflesh|biomesoplenty).*(error|fail)|(error|fail).*mixin.*(biomancy|flesh_that_hates|creativeflesh)" logs/latest.log; true
+shell grep -rhE "primalEnergySupplyOfCradle|doBioForgeRecipeProgression" config saves/*/serverconfig 2>/dev/null | sort -u
+do {"macro": "clean_shot_end"}
+look FTH-12: an effects READ shows flesh_infection after one of the four eats (70 % each), the stage 1 HUD icon, the stage 4 overlay, no flesh_infection after the milk; FTH-16: the three mobs drawn and in different poses between the two shots, the entities line lists all three; FTH-26: five blobs with their tumors and sizes, the cradle, four bloom stages; jei_search READ lines n 0 for the egg and tag searches; FTH-17: the mixin grep count 0 and primalEnergySupplyOfCradle = "NONE". Upper-body hits, sounds and membrane tints by hand
 
 ## SQ-TN-41 | Shrapnel against a raised iron shield; TNT item in a campfire
+@family server/blocks/gameplay
+@feature tnt_shrapnel
 @group A
 @commands bot with an iron shield raised facing a TNT; a TNT item thrown into a lit campfire next to a bot
 @pass TN-04: shrapnel blocked with the shield sound, 60 % of each hit gets through (iron physical 40 %); TN-13: the item blast hurts about half as much, same push
 @sources feature_writeup/tnt_shrapnel.md
 @code development/creativeCommon/src/main
 @from TN-04 TN-13
-@draft shield raise for a bot (`pbot useitem off TICKS`) and the damage log line of shrapnel are not in a past reply for this feature; model on the SQ-TN rows (grep `verb=pbot.useitem` in perf/runs) once read
+@reviewed 2026-12-08
+# shrapnel dials: config/creativeelements-common.toml [shrapnel] count (24), maxDistance (12), damage (3),
+# itemBlastDamageFactor (0.5) (ElementsConfig.java); the iron shield is minecraft:shield (physical 40 %, shields.md).
+# Raise: off-hand shield + `pbot useitem NAME off 400` (r1204 w3_play.qb SQ-W3G-07). TN-04 runs with count 256 so
+# both bots 10 blocks out (outside the blast, inside the shrapnel reach) take hits; TN-13 with count 0 so only the
+# blast hurts: a TNT item burnt on a lit campfire against a primed TNT, each 5 blocks from a bot
+pace 0.5
+edit python3 "$INST/tools/scratch_query/qrun.py" toml config/creativeelements-common.toml shrapnel count 256
+restart
+> gamerule doMobSpawning false
+> forceload add 12064 12640 12111 12687
+sleep 2
+> fill 12064 -61 12640 12111 -61 12687 minecraft:stone
+> fill 12064 -60 12640 12111 -50 12687 minecraft:air
+# TN-04: shielded bot east of the TNT facing it, bare bot west, both 10 blocks out
+> pbot spawn tn41a 12097.5 -60 12663.5 minecraft:overworld survival
+> pbot spawn tn41b 12077.5 -60 12663.5 minecraft:overworld survival
+sleep 3
+> clear tn41a
+> clear tn41b
+> pbot pickup tn41a off
+> pbot pickup tn41b off
+> pbot vulnerable tn41a on
+> pbot vulnerable tn41b on
+> effect give tn41a minecraft:health_boost 120 9 true
+> effect give tn41b minecraft:health_boost 120 9 true
+> effect give tn41a minecraft:instant_health 1 10 true
+> effect give tn41b minecraft:instant_health 1 10 true
+> pbot inv tn41a set 40 minecraft:shield 1
+> pbot lookat tn41a 12087.5 -59 12663.5
+> pbot lookat tn41b 12087.5 -59 12663.5
+> pbot useitem tn41a off 400
+sleep 1
+> cdevtest player tn41a
+> cdevtest player tn41b
+> summon minecraft:tnt 12087.5 -60 12663.5 {Fuse:20}
+sleep 4
+> cdevtest player tn41a
+> cdevtest player tn41b
+> summon minecraft:tnt 12087.5 -60 12663.5 {Fuse:20}
+sleep 4
+> cdevtest player tn41a
+> cdevtest player tn41b
+> data get entity tn41a Inventory[{Slot:-106b}].tag.Damage
+> pbot remove tn41a
+> pbot remove tn41b
+edit python3 "$INST/tools/scratch_query/qrun.py" toml config/creativeelements-common.toml shrapnel count 0
+restart
+> forceload add 12064 12640 12111 12687
+sleep 2
+> fill 12064 -60 12640 12111 -50 12687 minecraft:air
+# TN-13: a TNT item burnt on a lit campfire against a primed TNT, each 5 blocks west of its bot
+> setblock 12075 -60 12650 minecraft:campfire[lit=true]
+> pbot spawn tn41c 12080.5 -60 12650.5 minecraft:overworld survival
+> pbot spawn tn41d 12080.5 -60 12676.5 minecraft:overworld survival
+sleep 3
+> clear tn41c
+> clear tn41d
+> pbot pickup tn41c off
+> pbot pickup tn41d off
+> pbot vulnerable tn41c on
+> pbot vulnerable tn41d on
+> effect give tn41c minecraft:health_boost 120 9 true
+> effect give tn41d minecraft:health_boost 120 9 true
+> effect give tn41c minecraft:instant_health 1 10 true
+> effect give tn41d minecraft:instant_health 1 10 true
+sleep 1
+> cdevtest player tn41c
+> cdevtest player tn41d
+> summon minecraft:item 12075.5 -59.9 12650.5 {Item:{id:"minecraft:tnt",Count:1b},PickupDelay:32767}
+> summon minecraft:tnt 12075.5 -60 12676.5 {Fuse:1}
+sleep 8
+> cdevtest player tn41c
+> cdevtest player tn41d
+count verb=player name=tn41[cd] >= 4
+> pbot remove tn41c
+> pbot remove tn41d
+edit python3 "$INST/tools/scratch_query/qrun.py" toml config/creativeelements-common.toml shrapnel count 24
+restart
+look TN-04: tn41a (shield raised) loses less health than tn41b over the two bursts, each of its hits about 60 % of a bare hit (damage 3 -> 1.8), and the shield Damage line is set; TN-13: tn41c (item blast) loses about half the health tn41d (primed TNT) loses, and both are pushed about as far east (x after the blast against 12080.5)

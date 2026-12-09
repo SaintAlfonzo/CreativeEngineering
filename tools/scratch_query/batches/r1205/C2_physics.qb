@@ -3,6 +3,8 @@
 
 @@section 1
 @@title CQ-IP item physics look: seeds and planks in a current, a crimson sign on lava (r1205 row writer C2)
+@@family client/world/gameplay
+@@feature item_physics
 @@date 2026-12-04
 @@jars creativecompat
 @@sources feature_writeup/item_physics.md

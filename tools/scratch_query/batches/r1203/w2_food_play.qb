@@ -4,12 +4,14 @@
 
 @@section 1
 @@title W2 food stations, crops, blocks, effects (r1203)
+@@family server/player/food
 @@date 2026-12-03
 @@jars creativecommon creativedelight creativedevtools
 @@prep difficulty=normal spawn-monsters=false spawn-animals=false spawn-npcs=false
 @@prep toml loadingprotection-common.toml '"Loading Protection Configuration"' protectionDuration 1
 
 ## SQ-W2FP-01 | Vintage and Veggies crops plant on Farmland, Rich Farmland and Fertile Soil
+@family server/player/farming
 @group A
 @commands A fake player uses each seed on each soil
 @pass every crop block stands on every soil (VTD-01, VD-01: planting half)
@@ -98,6 +100,7 @@ expect \] W2P01 zucchini_crop on fertile$
 reject (\[cdevtest\] .*(done=0|error=)|Unknown (item|block|block type|entity)|Incorrect argument for command|Unknown or incomplete command|That position is not loaded|No player was found|no such bot|no such item)
 
 ## SQ-W2FP-02 | Ripe crop drops and block drops of the Vintage, Veggies, Fungi and Hostile members
+@family server/blocks/farming
 @group A
 @commands `/cdevtest loot` on each ripe crop and block
 @pass produce (and seeds where the writeup lists them); straw with a knife; blocks drop themselves; pizzas 8 slices, 2 per bite
@@ -197,6 +200,7 @@ expect verb=loot state="?hostiledelight:candiedslimeblock\b\S* tool=empty .*drop
 reject (\[cdevtest\] .*(done=0|error=)|Unknown (item|block|block type|entity)|Incorrect argument for command|Unknown or incomplete command|That position is not loaded|No player was found|no such bot|no such item)
 
 ## SQ-W2FP-03 | Cucumber, ghost pepper and zucchini: own pick by hand and hoe, the iron hoe area picks each once
+@family server/player/farming
 @group A
 @commands Survival bot clicks ripe crops with an empty hand, a wooden hoe and an iron hoe (3x3)
 @pass 1 to 2 cucumbers or zucchini, 1 pepper, no seeds, back to age 5 (zucchini 4); area: 7 ripe plants give 7 to 14 zucchini, the unripe one stays, wheat replants
@@ -257,6 +261,7 @@ expect verb=items items=(\S*,)?veggiesdelight:zucchini:([7-9]|1[0-4])\b
 reject (\[cdevtest\] .*(done=0|error=)|Unknown (item|block|block type|entity)|Incorrect argument for command|Unknown or incomplete command|That position is not loaded|No player was found|no such bot|no such item)
 
 ## SQ-W2FP-04 | Lush Grass, Evaporator, salt layers, ghost pepper soil
+@family server/player/farming
 @group A
 @commands Fake player uses bone meal, a hoe, salt dust and seeds; random ticks on an Evaporator; bot stands in a salt patch
 @pass each `say` mark appears; the bot in the patch stays at its height
@@ -460,6 +465,7 @@ expect verb=player name=w2wb .* health=20\b
 reject (\[cdevtest\] .*(done=0|error=)|Unknown (item|block|block type|entity)|Incorrect argument for command|Unknown or incomplete command|That position is not loaded|No player was found|no such bot|no such item)
 
 ## SQ-W2FP-07 | Oven heat sources, and a cookie bake
+@family server/blocks/food
 @group A
 @commands An Oven over each block of the OV-04 list; block state `lit`; 12 cookies after the bake
 @pass lit over fire, lit campfire, magma, lava and a fueled blaze burner; not over an unlit campfire, an empty burner, a stove or another Oven
@@ -526,6 +532,7 @@ expect \] W2P07 oven on oven not lit$
 reject (\[cdevtest\] .*(done=0|error=)|Unknown (item|block|block type|entity)|Incorrect argument for command|Unknown or incomplete command|That position is not loaded|No player was found|no such bot|no such item)
 
 ## SQ-W2FP-08 | Oven and pots: leftovers, opened cans, hopper feed, pot on top, heat damage, drops
+@family server/player/farming
 @group A
 @commands Ovens and pots with preset contents over lit and unlit campfires, 900 ticks
 @pass muffin leaves a glass bottle; the opened can bakes nothing; the hopper-fed bake works; pots cook only over a lit Oven; a lit Oven burns a standing player but not a sneaking one; breaking drops Oven and contents
@@ -704,6 +711,7 @@ reject verb=kill .*hostiledelight:guardianfillet
 reject (\[cdevtest\] .*(done=0|error=)|Unknown (item|block|block type|entity)|Incorrect argument for command|Unknown or incomplete command|That position is not loaded|No player was found|no such bot|no such item)
 
 ## SQ-W2FP-13 | Vintage crops in village house, ruined portal and bastion hoglin stable loot
+@family server/data/farming
 @group A
 @commands 150 rolls of each table, drops summed per table
 @pass each of the three tables gives a Vintage crop (VTD-74; `/loottuning` prints only a pack count)
@@ -758,6 +766,7 @@ expect verb=use main=vintagedelight:honey_jar\*1
 reject (\[cdevtest\] .*(done=0|error=)|Unknown (item|block|block type|entity)|Incorrect argument for command|Unknown or incomplete command|That position is not loaded|No player was found|no such bot|no such item)
 
 ## SQ-W2FP-12 | Cooking Pot leftovers: bucket slot, stall, kept over a restart
+@family server/jarsets/farming
 @group A
 @commands Pots with a milk-bucket recipe, one with both leftover slots taken; then a server restart
 @pass the bucket sits in a leftover slot; the blocked pot does not serve its meal; the bucket is still there after the restart

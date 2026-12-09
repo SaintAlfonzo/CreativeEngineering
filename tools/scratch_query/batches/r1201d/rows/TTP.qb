@@ -4,6 +4,8 @@
 
 @@section 1
 @@title CQ-TTP Tall tooltips, Curios slot line, PneumaticCraft text, 2026-11-02 ([tooltips.md](../tooltips.md) 3 and 7; TODO `ui/tooltips #5`, `#8`, `#9`)
+@@family client/tooltips/interface
+@@feature tooltips
 @@date 2026-11-02
 @@sources feature_writeup/tooltips.md
 @@code development/creativeEquipment/src/main/java/com/SaintAlfonzo/creativeequipment/compat/CuriosSlotTooltip.java development/creativeEquipment/src/main/java/com/SaintAlfonzo/creativeequipment/CEQConfig.java#CuriosSlot development/creativeEquipment/src/main/java/com/SaintAlfonzo/creativeequipment/CreativeEquipment.java#CuriosSlotTooltip kubejs/startup_scripts/changes/pnc_tooltips.js kubejs/server_scripts/tags/curiostags.js kubejs/data/creativecompat/kubejs/tags/curiostags.js

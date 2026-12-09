@@ -4,6 +4,8 @@
 
 @@section 1
 @@title SQ-CUP Copper cup family removed, 2026-11-02 ([miners_delight.md](../miners_delight.md) "Copper cup family removed"; TODO `dishes/meals #53`)
+@@family server/jarsets/food
+@@feature miners_delight
 @@date 2026-11-02
 @@jars creativedelight creativeworldgen
 @@sources feature_writeup/miners_delight.md
@@ -28,6 +30,7 @@ shell n=$(grep -oE "Miner's Delight upstream data: [0-9]+" logs/latest.log | gre
 look rows/SQ-CUP-01.shell.txt: no Unknown item line from the dicts, stack_sizes or comfort_nourishment; any handler error line is unrelated to cups
 
 ## SQ-CUP-02 | no cup items: 51 miners_delight items, every cup /give unknown, cactus soup kept
+@family server/data/food
 @group A
 @commands probe: count registry items in namespace `miners_delight`; `/give @p miners_delight:copper_cup`, `water_cup`, `milk_cup`, `powder_snow_cup`, `beef_stew_cup`, `onion_soup_cup`, `delightful:cactus_soup_cup`
 @pass 51 `miners_delight` items (50 at the cup removal plus one non-cup item added since; registry dump 2026-11-19 and r1120nv live count); every `/give` fails with unknown item; `delightful:cactus_soup` still exists
@@ -55,6 +58,7 @@ expect verb=item item=delightful:cactus_soup class=(?!\S*AirItem)
 reject verb=\S+ .*done=0
 
 ## SQ-CUP-03 | Copper Pot: recipe keyed on the water bucket; soups served in bowls (x 110..122)
+@family server/blocks/food
 @group A
 @commands recipe probe for `miners_delight:copper_pot`; `/setblock` a lit campfire and a copper pot; `/data merge block` the inputs of Cave Soup, Bat Soup, a Farmer's Delight beef stew and Delightful Cactus Soup in turn; wait; `/data get block`
 @pass the Copper Pot recipe exists, its center key is only `minecraft:water_bucket`; each soup comes out as its bowl item (count as the recipe) with container `minecraft:bowl`

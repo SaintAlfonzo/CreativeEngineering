@@ -4,6 +4,8 @@
 
 @@section 1
 @@title CQ-POT flower pot tweaks by hand: framed pot, Large Flower Box, botanist workbench, WTHIT "Contains", Vinery box and pot (r1205 row writer C2)
+@@family client/tooltips/farming
+@@feature flower_pots
 @@date 2026-12-04
 @@jars creativecompat creativebrewing creativedevtools
 @@sources feature_writeup/flower_pots.md

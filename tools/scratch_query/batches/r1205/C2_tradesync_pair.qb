@@ -4,6 +4,8 @@
 
 @@section 1
 @@title CQ-TSY JER villager pages on a client joined to a dedicated server ([trade_sync.md](../../../../feature_writeup/trade_sync.md) 4)
+@@family client/load/loot
+@@feature trade_sync
 @@date 2026-12-04
 @@reviewed 2026-12-04
 @@jars creativecommon

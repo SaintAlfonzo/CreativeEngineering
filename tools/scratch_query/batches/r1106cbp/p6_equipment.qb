@@ -1,5 +1,7 @@
 # r1106cbp: Equipment without Calendar, Creative Delight, Creative Brewing, group A (SQ-CBP-08)
 ## SQ-CBP-08 | Equipment without CB: no leaks, echo rows, felsic recipes with creativecommon:magic_resistance
+@family server/jarsets/food
+@feature creative_brewing
 bootreject Missing or unsupported mandatory|Mixin apply failed|InvalidMixinException|Encountered an unexpected exception
 bootexpect \[creativeequipment\] loaded
 shell ! grep -nE "ReferenceError|TypeError|EvaluatorException|is not defined|global\.CB" logs/kubejs/startup.log logs/kubejs/server.log

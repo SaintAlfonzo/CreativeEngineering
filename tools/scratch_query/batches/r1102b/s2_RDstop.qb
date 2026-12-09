@@ -5,6 +5,8 @@
 pace 2
 
 ## SQ-RD-02 | Rustic member stops startup naming the missing donor jar
+@family server/load/food
+@feature rustic_delight
 bootexpect Rustic Delight \(Creative Delight\) reads its textures, models and recipes from the original Rustic Delight jar, which must be in the folder 'rustic_upstream' of the game directory
 bootexpect missing: .*rustic_upstream/rusticdelight-forge-1\.20\.1-1\.7\.0\.jar
 bootexpect https://cdn\.modrinth\.com/data/foa4fGIH/versions/z29Gd3ec/rusticdelight-forge-1\.20\.1-1\.7\.0\.jar \(Modrinth

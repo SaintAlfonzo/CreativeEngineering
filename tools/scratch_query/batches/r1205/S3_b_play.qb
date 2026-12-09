@@ -6,6 +6,8 @@
 
 @@section 1
 @@title S3b food, dishes, dyeing, kitchen, rolls, Dragon Breathing (r1205w)
+@@family server/player/food
+@@feature food
 @@date 2026-12-04
 @@reviewed 2026-12-04
 @@jars creativecommon creativedelight creativeengineering creativecompat creativemagic creativeworldgen creativedevtools
@@ -13,6 +15,7 @@
 @@prep toml loadingprotection-common.toml '"Loading Protection Configuration"' protectionDuration 1
 
 ## SQ-FO-22 | Can servings load line and the servings tags on Canned Beef
+@family server/load/food
 @group A
 @commands boot `server.log` read for the `[can servings]` line; `/cdevtest tagsof canned_goods:canned_beef`
 @pass FO-14: `[can servings] N cans: ...` with N near 247 and no `[can servings]` warning; Canned Beef has `creativedelight:cans/servings/3`, `creativedelight:cans/servings` and `creativedelight:cans`
@@ -217,6 +220,7 @@ look each `verb=player name=fo26` line's food and sat against the plain one befo
 reject (\[cdevtest\] .*(done=0|error=)|Unknown (item|block|block type|entity)|Incorrect argument for command|Unknown or incomplete command|That position is not loaded|No player was found)
 
 ## SQ-DDP-09 | Placed Beef Stew: silk touch drops the placed item; a leg on a fence and a slab, none on a Kitchen Counter
+@feature display_delight
 @group A
 @commands a placed Beef Stew broken with a silk touch pickaxe; stews set over air, then a fence, a bottom slab and a Cooking for Blockheads counter set under each (the neighbor update sets `support`)
 @pass DDP-06: the silk touch break drops `displaydelight:beef_stew` (the Placed Beef Stew item); DDP-08: `support=true` on the fence and the slab, `support=false` on the counter
@@ -248,6 +252,8 @@ expect verb=state pos=16144,-59,16004 state="?displaydelight:beef_stew\[[^\]]*su
 reject (\[cdevtest\] .*(done=0|error=)|Unknown (item|block|block type|entity)|Incorrect argument for command|Unknown or incomplete command|That position is not loaded|No player was found)
 
 ## SQ-DY-02 | Soap on a written, dyed canvas sign: record what it wipes
+@family server/player/gameplay
+@feature dyeing
 @group A
 @commands a red canvas sign with text set in its NBT; a bot uses soap on it; block and block entity read
 @pass DY-04 is a record: LOOK which of the three happened (text wiped, sign turned plain `farmersdelight:canvas_sign`, or both); the row passes when the use is handled (`result=` not PASS) and the result is written in the run doc
@@ -276,6 +282,8 @@ look the state line (still `red_canvas_sign` or plain `canvas_sign`) and the be 
 reject (\[cdevtest\] .*(done=0|error=)|Unknown (item|block|block type|entity)|Incorrect argument for command|Unknown or incomplete command|That position is not loaded|No player was found)
 
 ## SQ-DY-03 | Dyeing a filled shulker box, sack, present and vending machine in the world keeps the contents; soap brings each back
+@family server/player/gameplay
+@feature dyeing
 @group A
 @commands each block placed with an apple in slot 0; a bot uses red dye on it (block and contents read), then soap (read again); then each broken by `/cdevtest break` and the drops counted
 @pass DY-07: after the dye the block id is the red variant (shulker box, present, vending machine; the sack's color) and slot 0 still holds the apple; after soap the plain id; the break drops one block item and no loose apple next to it (contents stay in the item); LOOK the vending machine (owner-only blocks may refuse the bot)
@@ -342,6 +350,8 @@ look the sack's dyed state (its id or a color property) in the state lines befor
 reject (\[cdevtest\] .*(done=0|error=)|Unknown (item|block|block type|entity)|Incorrect argument for command|Unknown or incomplete command|That position is not loaded|No player was found)
 
 ## SQ-KT-32 | Bamboo bowl recipe; mortar from a lever over 3 polished granite; Old Guns' pestle takes no wheat
+@family server/data/food
+@feature kitchen
 @group A
 @commands `/cdevtest makes minecraft:bowl` and the bamboo recipe's `rdetail`; `makes creativedelight:mortar_and_pestle` and its `rdetail`; `uses oldguns:mortar_and_pestle`
 @pass KT-07: a bowl recipe with `bamboo` in its id gives `minecraft:bowl*1` from 3 bamboo; KT-13: a mortar recipe takes `minecraft:lever` and `minecraft:polished_granite`; LOOK no `uses` line for Old Guns' pestle is a wheat recipe (the name "Powder Pestle" and the texture are the client's: user_checks)
@@ -366,6 +376,7 @@ look the `uses oldguns:mortar_and_pestle` lines: none is a wheat (flour) recipe;
 reject (\[cdevtest\] .*(done=0|error=)|Unknown (item|block|block type|entity)|Incorrect argument for command|Unknown or incomplete command|That position is not loaded|No player was found)
 
 ## SQ-KT-33 | Kitchen Corner drops its contents when broken
+@feature kitchen
 @group A
 @commands a `cookingforblockheads:corner` with 5 apples and 3 bread put in its slots; broken by `/cdevtest break`
 @pass KT-11: the break line lists the corner and `minecraft:apple:5` and `minecraft:bread:3`
@@ -390,6 +401,8 @@ expect verb=break drops=\S*minecraft:bread:3\b
 reject (\[cdevtest\] .*(done=0|error=)|Unknown (item|block|block type|entity)|Incorrect argument for command|Unknown or incomplete command|That position is not loaded|No player was found)
 
 ## SQ-ROLL-13 | Roll slices on the cutting board (3 each, values) and Tobiko from frogspawn and 3 rice roll slices
+@family server/data/food
+@feature roll_delight
 @group A
 @commands `/cdevtest makes` on the rice, mushroom and amazing salmon (Salmon Maki) roll slices and the tobiko roll; `rdetail` of the tobiko recipe; `/cdevtest food` on the three slices
 @pass ROLL-03: each slice has a `farmersdelight:cutting` recipe giving 3; slice values 5 / 0.3 (rice), 8 / 0.6 (mushroom), 9 / 0.6 (salmon maki) per 3.1.1; ROLL-04: the tobiko recipe gives 3 from `minecraft:frogspawn` and rice roll slices
@@ -420,6 +433,7 @@ expect verb=rdetail id=\S+ serializer=\S+ result=roll_delight:tobiko_roll\*3 ing
 reject (\[cdevtest\] .*(done=0|error=)|Unknown (item|block|block type|entity)|Incorrect argument for command|Unknown or incomplete command|That position is not loaded|No player was found)
 
 ## SQ-ROLL-14 | Chopsticks: 10 rice roll slices in a row from hunger 10, saturation never above hunger
+@feature roll_delight
 @group A
 @commands a survival bot at hunger 10, chopsticks in the main hand, a rice roll slice in the off hand; 10 times `/cdevtest useair as=BOT hand=both`, then food and saturation read and echoed
 @pass ROLL-09: 10 handled uses; every `verb=player` read has sat at or below food; LOOK Spice of Life counts the slice (the bot's food list, by hand)
@@ -452,6 +466,8 @@ look the 10 `verb=player name=rl14` lines: food rises to 20 and sat never above 
 reject (\[cdevtest\] .*(done=0|error=)|Unknown (item|block|block type|entity)|Incorrect argument for command|Unknown or incomplete command|That position is not loaded|No player was found)
 
 ## SQ-EN-26 | Sawmill: oak planks with the plain blade give oak slabs and sawdust
+@family server/data/tech
+@feature engineering
 @group A
 @commands `/cdevtest makes minecraft:oak_slab` and the sawmill recipe's `rdetail`
 @pass EN-01: an `immersiveengineering:sawmill` recipe from oak planks gives oak slabs with a sawdust secondary, no `blade` (plain blade default)
@@ -470,6 +486,8 @@ look the rdetail `part=` lines name a sawdust secondary and no blade field (or b
 reject (\[cdevtest\] .*(done=0|error=)|Unknown (item|block|block type|entity)|Incorrect argument for command|Unknown or incomplete command|That position is not loaded|No player was found)
 
 ## SQ-EN-27 | Dragon Breathing in the world: thick potion to dragon's breath, sideways head does nothing, works over water, 4 damage through armor
+@family server/entities/tech
+@feature engineering
 @group A
 @commands three lanes, each a creative motor, an encased fan blowing east and a dragon head: lane A head facing away from the fan (thick potion and cobblestone dropped in the stream; then a zombie in full diamond armor stands in it), lane B head turned sideways (cobblestone), lane C head facing away with a water source in the stream (cobblestone); 400 ticks warped each, items and the zombie's health read
 @pass EN-08: lane A has `minecraft:dragon_breath` and end stone; EN-09: lane B keeps cobblestone, no end stone; EN-10: lane C turns cobblestone to end stone (Dragon Breathing beats washing); EN-11: the zombie's health falls in steps of about 4 despite its armor (LOOK the health read)
@@ -533,6 +551,8 @@ look the second Health read is about 4 (or a multiple) below the first, armor no
 reject (\[cdevtest\] .*(done=0|error=)|Unknown (item|block|block type|entity)|Incorrect argument for command|Unknown or incomplete command|That position is not loaded|No player was found)
 
 ## SQ-DP-01 | /dumpclimate writes the climate samples; /reload solves the biome layout with them
+@family server/load/pack
+@feature deploy
 @group A
 @commands `/dumpclimate` (about 4.5 min), the files listed with their sizes, `/reload`
 @pass DP-07: a `dumpclimate done in` reply and one `[dumpclimate] <dim>: N points, M live biomes -> ...json.gz` line per multi_noise dimension; the shell lists `climate/*.json.gz` files (about 0.2 MB total); after `/reload` no `need a climate sample` line
@@ -554,6 +574,8 @@ look the `du` total about 0.2 MB
 reject (\[cdevtest\] .*(done=0|error=)|Unknown (item|block|block type|entity)|Incorrect argument for command|Unknown or incomplete command|That position is not loaded|No player was found)
 
 ## SQ-POT-11 | Flower box takes a mystical flower, a sapling and a sunflower; empty hand takes one back
+@family server/player/farming
+@feature flower_pots
 @group A
 @commands a `supplementaries:flower_box` at 16324 -60 16004; `/cdevtest use` with a Botania white mystical flower, an oak sapling and a sunflower; `be` read; an empty-hand use; `be` again
 @pass POT-03 server half: the box block entity holds the three plants after the uses, and one fewer after the empty-hand use; LOOK the sunflower drawn with both halves is a client check (user_checks)
@@ -580,6 +602,8 @@ look the second `be` line lists two of the three plants (one taken back by the e
 reject (\[cdevtest\] .*(done=0|error=)|Unknown (item|block|block type|entity)|Incorrect argument for command|Unknown or incomplete command|That position is not loaded|No player was found)
 
 ## SQ-POT-12 | Beautify hanging pot and Floral Enchantment's large pot take a rose bush and refuse a modded flower; Vinery pot and box
+@family server/player/farming
+@feature flower_pots
 @group A
 @commands a `beautify:hanging_pot` under a stone ceiling, a `floralench:large_pot`, a `vinery:flower_pot` and a `vinery:flower_box`; `/cdevtest use` a rose bush, then a Botania mystical flower on the first two; Botania double flower, then wild rice on the Vinery pot (a fresh one each); a poppy and a dandelion on the Vinery box; each block and block entity read
 @pass POT-05: the rose bush goes into the Beautify pot and the large pot (state or block entity names `rose_bush`), the mystical flower is refused by both (no `mystical_flower` in their reads); POT-06: the Vinery pot takes the Botania double flower and wild rice, the box holds both small flowers; LOOK the client draws both (user_checks)
@@ -629,6 +653,8 @@ look the rose bush in the Beautify pot at 16356 and the large pot at 16360 (stat
 reject (\[cdevtest\] .*(done=0|error=)|Unknown (item|block|block type|entity)|Incorrect argument for command|Unknown or incomplete command|That position is not loaded|No player was found)
 
 ## SQ-POT-13 | Oak planter box takes the twelve plants and a sunflower, refuses both azaleas; Vinery flower box takes a sunflower
+@family server/player/farming
+@feature flower_pots
 @group A
 @commands one `another_furniture:oak_planter_box` per plant along x 16388..16416 (a 48 x 32 area, the last cell of the file); `/cdevtest use` each with its plant; azalea and flowering azalea on two more; a `vinery:flower_box` with a sunflower; every `use` reply and block entity read
 @pass POT-11 server half: every listed plant leaves the hand (`main=empty` or the box block entity names it); azalea and flowering azalea stay in the hand; POT-17: the planter and the Vinery box take the sunflower; LOOK the plants drawn like the Large Flower Box (no seedling, no missing model, lilac whole, grass green) is a client check (user_checks)
@@ -695,6 +721,8 @@ expect verb=be be=vinery:flower_box nbt=".*minecraft:sunflower
 reject (\[cdevtest\] .*(done=0|error=)|Unknown (item|block|block type|entity)|Incorrect argument for command|Unknown or incomplete command|That position is not loaded|No player was found)
 
 ## SQ-FL-04 | Bone meal on plains grass grows flowers, sometimes a Flower Patch
+@family server/player/farming
+@feature flowers
 @group A
 @commands a 9 x 9 grass patch in the superflat (plains) biome; a bot bone-meals its center 6 times; the plants above it read by a `fill ... replace` count, then the area shot by the owner if wanted
 @pass FL-14: the bone meal uses are handled; the `#minecraft:small_flowers` replace count is at least 1; LOOK whether a `flowerpatch:*_patch` block grew (sometimes, not every run): the `cdevtest state` lines over the patch row name any

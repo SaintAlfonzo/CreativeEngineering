@@ -2,11 +2,15 @@
 pace 2
 
 ## SQ-SCAT-07 | preview counts while the build runs
+@family server/load/worldgen
+@feature structure_tuning
 > cdevplace catalogue preview
 sleep 5
 look preview counts line (pieces, whole, unmapped, skipped biome markers, entity pieces, replaced, placed whole); compare with the report counts after SQ-SCAT-08
 
 ## SQ-SCAT-06 | first boot: plan logged, gamerules, spawn
+@family server/data/worldgen
+@feature structure_tuning
 bootexpect \[catalogue\] new Structure Catalogue world
 bootexpect \[catalogue\] plan:
 > gamerule doMobSpawning
@@ -17,6 +21,8 @@ shell grep -E "^(level-type|level-name)" server.properties
 look gamerules false; build started; spawn checked from level.dat after the stop (0 65 0)
 
 ## SQ-SCAT-08 | build finishes; record time, refusals, heap
+@family server/load/worldgen
+@feature structure_tuning
 > cdevplace catalogue status
 waitlog Structure Catalogue built 14400
 > cdevplace catalogue status

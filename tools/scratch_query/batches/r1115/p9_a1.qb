@@ -6,6 +6,8 @@
 pace 1
 
 ## SQ-RP-07 | /solrp reset clears the Apple Pie food list and the Raspberry Pie diet cap
+@family server/data/tech
+@feature recipe_progression
 > forceload add 0 990 40 1010
 > pbot spawn rp7 10 -60 1000 minecraft:overworld survival
 sleep 3
@@ -26,6 +28,8 @@ sleep 1
 look ForgeCaps after the reset: Apple Pie food list foodsEaten 0, foodList [] and solrp_gateFoods []; solraspberrypie:diet maxDiversity 0, slots [], drinks []; zc4 sol counts 0 after (3 before)
 
 ## SQ-OB-07 | biscuits and gravy and glazed carrots pot recipes
+@family server/blocks/food
+@feature raspberry_pie
 > zq makes hearthandharvest:biscuits_and_gravy
 waitlog \[zq\] done 20
 > zq rdetail biscuits_and_gravy
@@ -39,6 +43,8 @@ waitlog \[zq\] done 20
 look no shapeless (crafting_shapeless) biscuits recipe; one cooking pot recipe: any dough, raw sausage, salt, milk (bowl); glazed carrots pot recipe accepts cave carrot
 
 ## SQ-OB-08 | Street Corn: Fire Resistance 30 s plus Nourishment and Haste
+@family server/data/food
+@feature raspberry_pie
 > pbot spawn ob8 14 -60 1000 minecraft:overworld survival
 sleep 3
 > effect clear ob8
@@ -53,6 +59,8 @@ expect minecraft:fire_resistance|fire_resistance
 look ActiveEffects: fire resistance 600 ticks plus Nourishment and Haste (zq food line lists the same)
 
 ## SQ-OB-10 | wooden buckets exist; one tree tapper recipe accepts either bucket; bucket from planks
+@family server/data/food
+@feature raspberry_pie
 > zq items creativedelight:wooden_
 waitlog \[zq\] done 20
 > give ob8 creativedelight:wooden_bucket
@@ -74,6 +82,8 @@ shell grep -cE "ERROR.*creativedelight|creativedelight.*Exception" logs/latest.l
 look one tree tapper recipe, B slot accepts minecraft:bucket and creativedelight:wooden_bucket; a wooden bucket recipe from planks
 
 ## SQ-FDI-04 | eat out of each lunchbox tier: the food is tasted in both books, the lunchbox is not; one queue entry per bite
+@family server/blocks/food
+@feature food_dictionary
 > pbot spawn fd4 18 -60 1000 minecraft:overworld survival
 sleep 3
 > clear fd4
@@ -127,6 +137,8 @@ reject \[zp9\] error|\[zc4\] .*error
 look per box: the food line carrotHas=true applepieHas=true, the lunchbox line carrotHas=false applepieHas=false; carrot and applepie counts +1 per new food; applepieEntries +1 per bite (also the repeated pumpkin pie bite)
 
 ## SQ-FLR-02 | crushing wheels fed by a hopper: 200 flesh, then 200 porous flesh, outputs by pool
+@family server/blocks/mobs
+@feature visceral_heap
 > forceload add 40190 39990 40270 40010
 > execute unless block 40220 -58 40000 create:crushing_wheel run setblock 40220 -58 40000 create:crushing_wheel[axis=z]
 > execute unless block 40222 -58 40000 create:crushing_wheel run setblock 40222 -58 40000 create:crushing_wheel[axis=z]
@@ -173,6 +185,8 @@ waitlog \[zc4\] pools 20
 look first pools line (flesh): meat=200 exactly, bone near 150, eye near 50, misc near 50, other 0; second (porous): meat 275 to 325, eye=200 exactly, misc near 100, bone=0. Hopper and controller empty before each count (inv lines total=0)
 
 ## SQ-BREED-01 | breeding dump: Animal.isFood x every item, flower blocks and the F-B7 candidates by class
+@family server/blocks/mobs
+@feature breeding_audit
 > zp9 breed
 waitlog \[zp9\] breed done 900
 shell ls -l kubejs/exported/breeding_dump.json; python3 -c "import json;d=json.load(open('kubejs/exported/breeding_dump.json'));print('animals',len(d['animals']),'flowers',len(d['flowers']),'cands',len(d['candidates']))"

@@ -4,6 +4,8 @@
 
 @@section 1
 @@title SQ-DRK Drink rules: juice, tea, latte, coffee, 2026-11-02 ([creative_delight_drinks.md](../creative_delight_drinks.md) 8; TODO `food/drinks #15`, folds `food/drinks #8`, `#10`, `merges/drinks #1`, `flowers #5`)
+@@family server/data/food
+@@feature creative_delight_drinks
 @@date 2026-11-02
 @@jars creativedelight
 @@sources feature_writeup/creative_delight_drinks.md
@@ -13,6 +15,7 @@
 @@text
 @@table
 ## SQ-DRK-01 | drink scripts load clean; 14 items and 17 fluids registered
+@family server/entities/food
 @group A
 @commands Boot; `grep -nE "Error occurred while handling event\|drinks.js\|drink_tags.js\|kettle.js" logs/latest.log logs/kubejs/startup.log logs/kubejs/server.log \| head -30`; `grep -n "\[NCH\]" logs/kubejs/server.log \| grep -iE "tea\|juice\|coffee\|latte\|nectar" \| head`
 @pass No error; no NCH warning naming a drink; no duplicate recipe id; startup registers the 14 items and 17 fluids (`/give @p creativeengineering:kiwi_tea`, `creativeengineering:peach_juice` work)
@@ -374,6 +377,8 @@ look first run (perf/runs/r1102b/s5/rows/SQ-DRK-06.log): azalea/pink/lavender/co
 
 @@section 2
 @@title CQ-DRK Drink rules client half, 2026-11-02 (same section)
+@@family client/world/food
+@@feature creative_delight_drinks
 @@date 2026-11-02
 @@jars creativedelight
 @@code development/creativeDelight/src/main/resources/kubejs_startup/creativedelight/drinks.js development/creativeDelight/src/main/resources/kubejs_startup/creativedelight/fluids.js kubejs/data/creativedelight/kubejs/creativedelight/drinks.js development/creativeDelight/src/main/resources/assets/creativedelight kubejs/assets/creativedelight/kubejs/creativedelight development/creativeCommon/src/main/resources/kubejs_startup/creativecommon/_lib/fluid_dict.js
@@ -433,6 +438,8 @@ look the inventory shot: 14 sprites (mug teas, bottle juices), none purple-black
 
 @@section 3
 @@title SQ-DRK Sea pickle tag key unified, 2026-11-17 ([creative_delight_drinks.md](../creative_delight_drinks.md); [plan_rules_fixes.md](../plan_rules_fixes.md) section 4, V-23, TODO `conventions #14`)
+@@family server/data/food
+@@feature creative_delight_drinks
 @@date 2026-11-17
 @@reviewed 2026-11-17
 @@jars creativecommon creativedelight
@@ -460,6 +467,8 @@ look rdetail: the pickle ingredient is #creativedelight:sea_pickles (three of th
 
 @@section 4
 @@title SQ-DRK Lemonade, Blue Lemonade, Pink Lemonade, 2026-11-21 ([creative_delight_drinks.md](../creative_delight_drinks.md) 9; [plan_wood_bucket_batch_1121.md](../plan_wood_bucket_batch_1121.md) R7, R13, R22, D5; TODO `food/drinks #1`)
+@@family server/player/food
+@@feature creative_delight_drinks
 @@date 2026-11-21
 @@jars creativecommon creativedelight
 @@sources feature_writeup/creative_delight_drinks.md kubejs/data/creativedelight/kubejs/creativedelight/drinks.js development/creativeDelight/src/main/resources/kubejs_startup/creativedelight/drinks.js
@@ -469,6 +478,7 @@ look rdetail: the pickle ingredient is #creativedelight:sea_pickles (three of th
 @@text
 @@table
 ## SQ-DRK-09 | lemonade recipes: unheated mixer, Kettle on water and on lemonade, bottle pairs, two lemons stay lemon juice
+@family server/data/food
 @group A
 @commands `/cdevtest rdetail` on `creativedelight:createmixing/lemonade`, `blue_lemonade`, `pink_lemonade`; `farmersrespitebrewing/lemonade`, `blue_lemonade`, `pink_lemonade`; `createfilling/` and `createemptying/` of each; `/cdevtest makes fruitsdelight:lemon_juice`
 @pass three `create:mixing` recipes (lemonade from 250 mB lemon juice + 250 mB water + a sweetener -> 500 mB, no heat; blue and pink from 500 mB lemonade + 2 blueberries / 2 strawberries -> 500 mB); three `farmersrespite:brewing` recipes giving the bottle (lemonade on water with a lemon and a sweetener; blue and pink on lemonade with one berry); filling and emptying for each; a Kettle lemon juice recipe still exists
@@ -574,6 +584,8 @@ reject \[cdevtest\] .*done=0
 
 @@section 5
 @@title CQ-DRK Lemonade client half, 2026-11-21 (same section; TODO `food/drinks #1`)
+@@family client/tooltips/food
+@@feature creative_delight_drinks
 @@date 2026-11-21
 @@jars creativecommon creativedelight
 @@sources feature_writeup/creative_delight_drinks.md development/creativeDelight/src/main/resources/assets/creativedelight

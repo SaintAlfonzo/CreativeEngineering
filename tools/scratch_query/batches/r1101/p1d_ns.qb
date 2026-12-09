@@ -1,5 +1,7 @@
 pace 1
 ## SQ-NS-01d | nightstand items survive the restart and drop on break
+@family server/blocks/gameplay
+@feature furniture_storage
 > pbot spawn qa 0 -60 0
 > data get block 40 -60 10
 > data get block 42 -60 10

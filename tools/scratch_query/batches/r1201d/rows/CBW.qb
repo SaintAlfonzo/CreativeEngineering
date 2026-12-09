@@ -4,6 +4,8 @@
 
 @@section 1
 @@title SQ-CBW Wood cutting boards, 2026-11-04 ([kitchen.md](../kitchen.md) 2.11, TODO `cooking/kitchen #38`; Creative Delight jar installed 2026-11-04)
+@@family server/data/food
+@@feature kitchen
 @@date 2026-11-04
 @@jars creativecommon creativedelight
 @@sources feature_writeup/kitchen.md
@@ -37,6 +39,7 @@ look oak board = 2 sticks + 4 oak planks (each wood's own planks); shaped/cuttin
 reject verb=\S+ .*done=0
 
 ## SQ-CBW-02 | oak and crimson boards cut raw beef with a knife, drop themselves with or without an axe
+@family server/jarsets/food
 @group A
 @commands Place `farmersdelight:oak_cutting_board` and `crimson_cutting_board`; `/data get block`; fake player right-clicks a carrot then a knife; break each with and without an axe; reload the chunk
 @pass Each has a `farmersdelight:cutting_board` block entity, cuts the carrot, drops itself both ways, keeps its item over the reload
@@ -75,6 +78,7 @@ look the beef left both boards after the knife use (filled=0), the kill line rem
 > clear c2b
 
 ## SQ-CBW-03 | rerun: a pumpkin pie goes on a birch board sitting on a CfB counter; no pie block placed
+@family server/player/food
 @group A
 @commands `/setblock` a CfB counter, a `birch_cutting_board` and a `granite_cutting_board` on two counters; fake player places a vanilla pumpkin pie on the birch board
 @pass Pie not placed on the board (it stays in hand or goes on top as FD's board allows); no error in the log

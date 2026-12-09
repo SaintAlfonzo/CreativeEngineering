@@ -3,6 +3,8 @@
 pace 2
 
 ## CQ-PWG-10-tour-on | screenshots of the built P3/P4/P6 areas, Flywheel backend on
+@family client/screens/tech
+@feature power_grid
 > gamemode creative
 > time set noon
 > weather clear
@@ -51,6 +53,8 @@ reject (Mixin apply failed|InvalidInjectionException|Error receiving packet|Bad 
 look every P3/P4/P6 block has a model (no purple/black), shafts and rotors drawn once, wires render; compare on vs off
 
 ## CQ-PWG-10-tour-off | screenshots of the built P3/P4/P6 areas, Flywheel backend off
+@family client/screens/tech
+@feature power_grid
 > flywheel backend off
 sleep 2
 > tp @s 1100 -55 1004 -45 30

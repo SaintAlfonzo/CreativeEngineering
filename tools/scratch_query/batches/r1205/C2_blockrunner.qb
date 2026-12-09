@@ -8,6 +8,8 @@
 
 @@section 1
 @@title C2 BlockRunner surfaces: camo speed, sinking, WTHIT Run Speed, wall slide, pass-through, layers (r1205w)
+@@family client/tooltips/gameplay
+@@feature blockrunner
 @@date 2026-12-04
 @@reviewed 2026-12-04
 @@jars creativecompat creativecommon creativedevtools

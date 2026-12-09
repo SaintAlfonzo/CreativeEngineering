@@ -11,6 +11,8 @@
 
 @@section 1
 @@title r1206cs Frostbitten Backport, superflat (FBB-01 to FBB-12)
+@@family server/player/mobs
+@@feature frostbitten_backport
 @@phase server
 @@date 2026-12-06
 @@reviewed 2026-12-06
@@ -21,6 +23,7 @@
 @@table world
 
 ## FBB-01 | Frostbitten: 24 health, stands on powder snow where a zombie sinks, burns in daylight
+@family server/entities/mobs
 @group A
 @commands night: a Frostbitten and a zombie (movement speed 0) summoned on 2-deep powder snow pads, tickwarp 100, entity reads; noon: a Frostbitten on stone, tickwarp 200, NBT read
 @pass FBB-01 server part: Frostbitten `health=24 max=24` at y -58 (on top of the snow); the zombie sank to y -60; at noon the Frostbitten has `Fire` above 0 and health under 24
@@ -65,6 +68,7 @@ expect verb=entities type=frostbittenbackport:frostbitten .*Fire:[1-9]\d*s
 reject Unknown or incomplete command|Incorrect argument|Unable to summon entity
 
 ## FBB-02 | Frostbitten throws ice balls at range (3 damage) and keeps its ball; melee gives Freezing
+@family server/entities/mobs
 @group A
 @commands night; a Frostbitten holding an ice ball 10 blocks from a NoAI MCA villager (both fixed in place), tickwarp 200, golem health and the Frostbitten's hand; a second Frostbitten without a ball 0.6 blocks (inside melee reach, its speed is 0) from another NoAI MCA villager, tickwarp 100, its NBT
 @pass FBB-02: the far villager lost health (hit by ice balls) and the Frostbitten still holds `frostbittenbackport:ice_ball`; the near villager has `TicksFrozen` above 0 (Freezing from the hit) and lost health
@@ -199,6 +203,7 @@ reject verb=items items=\S*frostbittenbackport:ice_ball
 reject Unknown or incomplete command|Incorrect argument|Unable to summon entity
 
 ## FBB-05 | Powder snow conversions: zombie -> Frostbitten, husk and drowned -> zombie, skeleton -> stray; leather boots stop it; leaving resets it
+@family server/entities/mobs
 @group A
 @commands night; seven mobs (movement speed 0) in 1x1 powder snow pits 2 deep: zombie, husk, drowned, skeleton, zombie and skeleton in leather boots, a zombie that is moved out after 200 ticks and back; tickwarp 200, move, tickwarp 300, reads; tickwarp 200, read the moved one
 @pass FBB-05: after 510 ticks the pits hold a Frostbitten, a zombie (was husk), a zombie (was drowned), a stray; the booted zombie and skeleton are unchanged; the moved zombie has no `frostbittenbackport:freeze` data right after leaving, is still a zombie 310 ticks after its return and a Frostbitten 200 ticks later
@@ -371,6 +376,7 @@ expect verb=loot state="frostbittenbackport:packed_ice_brick_wall\[[^]]*\]" tool
 reject Unknown or incomplete command|Incorrect argument
 
 ## FBB-08 | Pack recipes: one square recipe each; Immersive Weathering and Architects Palette sets from the 26.4 bricks in the stonecutter
+@family server/data/mobs
 @group A
 @commands `/cdevtest makes` for Immersive Weathering's snow brick set and Architects Palette's polished packed ice set; `uses` of the 26.4 bricks
 @pass FBB-08: no crafting recipe left with id immersive_weathering:snow_bricks or architects_palette:polished_packed_ice; snow bricks (IW) and polished packed ice come from the stonecutter; 26.4 snow bricks have at least 5 stonecutting uses, 26.4 packed ice bricks at least 11 (own 4 + Architects Palette 7)
@@ -603,6 +609,7 @@ look FBB-11: the tip zombie (z 16004.5) is well below the stone one (z 16012.5) 
 reject Unknown or incomplete command|Incorrect argument|Unable to summon entity
 
 ## FBB-12 | Brittle ice: a mob or player standing on it cracks it to nothing and cracks its neighbors; strays and Frostbitten do not; Silk Touch drops it
+@family server/entities/mobs
 @group A
 @commands night; a 3x3 brittle ice floor with a fixed zombie on the middle; single brittle ice pads under a fixed stray, a fixed Frostbitten and a bot; tickwarp 200; state reads; `/cdevtest loot` with and without Silk Touch
 @pass FBB-12 server part: the middle block under the zombie is air; its side neighbors are air or `age` 1 to 3; the stray's and the Frostbitten's pads still `age=0`; the bot's pad is cracked or gone; only the Silk Touch roll drops frostbittenbackport:brittle_ice
@@ -656,6 +663,8 @@ reject Unknown or incomplete command|Incorrect argument|Unable to summon entity
 
 @@section 2
 @@title r1206cs Frostbitten Backport, fresh worldgen in fixed-biome scratch dimensions (FBB-06 spawns, FBB-13, FBB-14)
+@@family server/worldgen/weather
+@@feature frostbitten_backport
 @@phase worldgen
 @@date 2026-12-06
 @@reviewed 2026-12-06
@@ -792,6 +801,7 @@ look FBB-13: by_y_band of the thin ice in the shell output sits at cave floors; 
 > execute in zztest:ice_caves run forceload remove 1632 1432 1767 1567
 
 ## FBB-14 | Icy biome icicles: both icicle types in Immersive Weathering's icy biomes; /locate finds no 26.4 ice caves
+@family server/worldgen/structures
 @group B
 @commands Chunky radius 160 in zztest:snowy_slopes and zztest:frozen_peaks; save; offline census of frostbittenbackport:icicle and immersive_weathering:icicle; `/locate biome frostbittenbackport:ice_caves` in the overworld
 @pass FBB-14: both icicle ids over 0 across the two dimensions; locate answers that it could not find frostbittenbackport:ice_caves

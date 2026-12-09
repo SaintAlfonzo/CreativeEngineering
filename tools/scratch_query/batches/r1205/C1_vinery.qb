@@ -4,6 +4,8 @@
 
 @@section 1
 @@title C1 Vinery port and Creative Brewing, client (r1205w)
+@@family client/tooltips/food
+@@feature alcohol_part_b
 @@date 2026-12-04
 @@reviewed 2026-12-04
 @@jars creativebrewing creativecommon creativedevtools
@@ -11,6 +13,7 @@
 @@code development/creativeBrewing/members/vinery/src/main development/creativeBrewing/src/main
 
 ## CQ-VB-43 | Grapevine pot: 12 grapes, a 13th refused, 4 stomps -> 4 red juice; sneak empty hand empties the juice
+@family client/input/food
 @group client
 @commands place a grapevine pot, click it with 13 red grapes, jump on it 4 times, fill 4 bottles; refill and sneak-click with an empty hand
 @pass VB-10: the pot takes 12 grapes (storage.12, one grape left in hand), 4 stomps -> 4 red grape juice bottles from 4 glass bottles, pot empty after; the JEI Grape Stomping page says 12 grapes / 4 stomps (shot); VB-06: sneak + empty hand on a pot with juice -> juice level 0 (splash sound by hand)
@@ -56,6 +59,7 @@ do {"macro": "clean_shot_end"}
 look jei_grape_stomping shows 12 grapes and 4 stomps; pot_full shows the full pot
 
 ## CQ-VB-44 | JEI: five Vinery pages from the port in order after Brewin's, none of Common's; juice slot, full-bar hover, transfer
+@family client/jei/food
 @group client
 @commands JEI: recipes of red wine (Cask page), uses of red grape juice, recipes of apple mash, a wine's aging page; [+] on a Cask page with and without juice bottles; hover the gauge top on the page
 @pass VB-28: cask, press mashing, press fermenting, grape stomping, wine aging tabs, after Brewin's, no `creativeengineering:vinery_*` category; VB-48: the Cask page shows the juice bottle with its count in the juice slot and uses of red grape juice list the red wines; VB-49: hovering the empty top of the gauge on the page gives the juice tooltip; VB-61: with the items in the inventory [+] fills juice slot 0, ingredients 1-3, bottle 4; without juice the [+] is red; VB-60: Wine Aging page text stays inside the gray page, dark, no shadow
@@ -183,6 +187,7 @@ shell grep -cE "tooltip.*(rror|xception)" logs/latest.log; true
 look the READ tooltip_text lines of the block items each carry a gray description line (Chorus Wine light purple by hand); `/wine info` and `/wine time` replies say months; the JEI Wine Aging page, WTHIT and the config screen by hand (months)
 
 ## CQ-VB-48 | Apple press slots and honey bottle; apple wine stacks; Praetorian in racks
+@family client/world/food
 @group client
 @commands open the apple press: click apple mash, honeycomb, wine and glass bottles into each slot; shift-click mash; a hopper with glass bottles above slot 2; place apple wine, click with two more; put Praetorian Wine into a 4x rack, the wine box, the single rack and a 9x rack
 @pass VB-50: slot 1 takes apple mash and honeycomb only, slot 2 wine and glass bottles only; shift-click puts mash in slot 1; honeycomb + glass bottle -> honey bottle, the JEI press page shows the glass bottle; VB-58: 3 apple wines in one block, fits a small rack; VB-59: Praetorian goes into the 4x rack, the box and the single rack, the 9x rack refuses it; two stack in one placed block; looks as its own model in the 4x rack and box, like Stal Wine standing in the single rack
@@ -281,22 +286,77 @@ do {"macro": "clean_shot_end"}
 look the state lines: planted after the first use, older after grow, back to a lower age after the empty-hand use; WTHIT stem and Growth % lines in the shots; the lootroll items list may hold a bag, never a crate
 
 ## CQ-VB-50 | Wine aging: warm slows, cellar rate, old stored wine
+@family client/input/food
 @group client
 @commands a fresh red wine racked next to a lit furnace in daylight, one unracked; compare the tooltip's next-level estimate; `/wine info` over time
 @pass VB-80: the racked wine's next-level estimate is 4/3 of the unracked one's; `/wine info` age only goes up; VB-79 (old save only): a wine racked before 10.13 keeps "cellar x2.5" until taken out
 @fails the port's storage rate (10.13 cellar / warm rules) and the stored-rate NBT
 @from VB-79 VB-80
-@draft the tooltip of a wine inside a rack is read through the rack (be NBT), not through tooltip_text; write it from a first run's be line; VB-79 needs a save from before 2026-10-20 (no fixture kept)
+@reviewed 2026-12-08
+# storage NBT from r1205 S2_vinery_b.qb SQ-VB-57 (rack use hit=0.25,0.75,1.0 on the front, `cdevtest be` shows
+# storageKind / storageRate). Warm = Brewin's keg climate (BnCHeatSources: lit furnaces count) -> WARM bit 4 and
+# Creative Calendar [time.wine.boosts] warmMultiplier 0.75 -> storageRate:75; a sunny rack without heat is 100, so the
+# warm wine needs 100/75 = 4/3 the time. Cell x 12160 z 12000. VB-79 needs a save from before 2026-10-20: by hand
+do {"macro": "clean_shot"}
+> forceload add 12160 12000 12175 12015
+> fill 12160 100 12000 12175 100 12015 minecraft:stone
+> fill 12160 101 12000 12175 106 12015 minecraft:air
+> time set noon
+> setblock 12164 101 12004 vinery:oak_wine_rack_small[facing=south]
+> setblock 12163 101 12004 minecraft:furnace[facing=south,lit=true]
+> setblock 12165 101 12004 minecraft:furnace[facing=south,lit=true]
+> setblock 12164 102 12004 minecraft:furnace[facing=south,lit=true]
+> setblock 12172 101 12004 vinery:oak_wine_rack_small[facing=south]
+do {"wait": "chunks"}
+> cdevtest use 12164 101 12004 held=vinery:red_wine face=south hit=0.25,0.75,1.0 hand=main
+> cdevtest use 12172 101 12004 held=vinery:red_wine face=south hit=0.25,0.75,1.0 hand=main
+> cdevtest be 12164 101 12004
+> cdevtest be 12172 101 12004
+expect verb=be (?=.*storageRate:75\b).*x:12164,y:101,z:12004\b
+expect verb=be (?=.*storageKind:0\b)(?=.*storageRate:100\b).*x:12172,y:101,z:12004\b
+> wine storage 12164 101 12004
+> wine storage 12172 101 12004
+> clear @s
+> give @s vinery:red_wine 1
+do {"slot": 0}
+> wine info
+do {"tooltip_text": "held"}
+> time add 24000
+do {"wait": 20}
+> wine info
+> wine storage 12164 101 12004
+> wine storage 12172 101 12004
+do {"look": {"from": "12168 103 12010", "at": "12168 101 12004"}}
+shot vb50_racks
+> fill 12160 101 12000 12175 106 12015 minecraft:air
+> clear @s
+do {"macro": "clean_shot_end"}
+look VB-80: the warm rack's /wine storage next-level estimate is 4/3 of the sunny rack's (and of the held wine's tooltip estimate); the second /wine info shows an age not lower than the first
 
 ## CQ-VB-51 | Wine texture dump command
+@family client/world/food
 @group client
 @commands `/dumpwinetextures` (client command), then list `kubejs/exported/wine_textures/` in the client game dir
 @pass VB-90: chat says how many were written; `upstream/block/wine/` holds every wine's textures (Praetorian's too), `generated/block/wine_box/` 8 PNGs (Magnetic's inverted), `index.tsv` one line per wine
 @fails VineryClientEvents dumpwinetextures
 @from VB-90
-@draft /dumpwinetextures is registered on the client dispatcher only, so the driver's `cmd` (integrated server dispatcher) cannot run it; needs a chat-typed command step or a cdevcapture `client_cmd` step
+@reviewed 2026-12-08
+# /dumpwinetextures is a client command (VineryClientEvents, RegisterClientCommandsEvent): typed into the chat screen,
+# not run through `>`; writes GAME/kubejs/exported/wine_textures and says "<n> wine textures written to <dir>"
+do {"wait": "jei"}
+shell rm -rf kubejs/exported/wine_textures
+do {"press": "key.chat"}
+do {"wait": 10}
+do {"assert_screen": "ChatScreen"}
+do {"type_into": null, "text": "/dumpwinetextures", "enter": true}
+do {"wait": 40}
+do {"screen": "close"}
+waitlog \[CHAT\] \d+ wine textures written to 30
+shell cd kubejs/exported/wine_textures && ls upstream/block/wine | wc -l && ls generated/block/wine_box | wc -l && wc -l < index.tsv && ls upstream/block/wine | grep -ci praetorian; true
+look VB-90: the chat count; upstream/block/wine non-empty and holding Praetorian's textures (last count >= 1), generated/block/wine_box 8 PNGs (Magnetic's inverted: open one by hand), index.tsv one line per wine
 
 ## CQ-VB-52 | Missing art sweep and JEED providers
+@family client/world/food
 @group client
 @commands grep the client's latest.log for missing models / textures under `vinery:` and `foundation:`; JEI: a wine's effect page lists the wine; edit `[wine] effects`, `/reload`, look again
 @pass VB-42: only the 21 known upstream dangling references (4.8); VB-53 / VB-63: the effect page lists the wine as a provider, after the config edit and `/reload` it moves (the old effect no longer lists it)
@@ -310,12 +370,20 @@ do {"screen": "close"}
 look the shell count against 21 (4.8 list); the red wine's effect page (JEED) names Red Wine as a provider. VB-53 second half by hand: edit `[wine] effects` in the Brewing toml, `/reload`, the provider moves
 
 ## SQ-VB-41 | Upstream donor jar check: a missing or swapped `letsdo-vinery-fabric-1.5.5.jar` stops the boot with its name
+@family server/jarsets/food
 @group A
 @commands boot 1 with `vinery_upstream/letsdo-vinery-fabric-1.5.5.jar` removed from the server folder; boot 2 with it replaced by another jar of the same name
 @pass VB-41: both boots stop with the file name and the download page in the log; a client does the same (by hand)
 @fails UpstreamJars (hash and presence check)
 @from VB-41
-@draft the scratch server folder copy of `vinery_upstream/` is not known from a past run (prep_srv.sh may not copy it); a first runner checks the folder and writes `@@prep rm` / `bootexpect` steps
+@modset nodevtools noupstream=vinery_upstream
+@reviewed 2026-12-08
+# the missing-folder boot, as r1106cba b4.qb SQ-CBA-13 (passed); the message is DonorJars' "missing: <path> / get it
+# from <page>". The swapped-jar half ("wrong file: <path> (sha1 ..., expected ...)") needs a copied-in look-alike jar,
+# which the modset spec has no word for: by hand, with a client boot (VB-41 client half)
+bootreject Done \(
+bootexpect missing: .*vinery_upstream/letsdo-vinery-fabric
+bootexpect get it from
 
 ## CQ-CBR-01 | Mod list and mod name lines say Creative Brewing; Creative Brewing ids for buckets and potions
 @group client

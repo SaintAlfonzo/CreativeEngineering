@@ -1,5 +1,7 @@
 @@section 1
 @@title r1129pf client frames: normal-level play steps, then a deep window (CQ-PF-06, CQ-PF-07) on the Workspace copy
+@@family client/world/pack
+@@feature perf
 @@date 2026-11-29
 @@table
 ## CQ-PF-06 | Normal level: stand, turn, inventory, F3-free view for the frame tables
@@ -14,6 +16,7 @@ do {"wait": 180}
 do {"screen": "close"}
 look report judged by the runner
 ## CQ-PF-07 | Deep window: `/cdevperf deep 60` while walking past the base
+@family client/input/pack
 @group client SP
 @commands `/cdevperf deep 60`, walk forward 20 s and back 20 s, turn, 75 s in all; the exit dump holds the window
 @pass the command answers "deep level on for 60 s"

@@ -4,6 +4,8 @@
 
 @@section 1
 @@title SQ-OXD Creative Oxidation P1-P2: core port, state properties, random ticks, 2026-11-25 ([plan_creative_oxidation.md](../plan_creative_oxidation.md) sections 4 and 5, [create_oxidized.md](../create_oxidized.md) OXD-01, OXD-08, OXD-11, OXD-12; TODO `mod-integration #28`)
+@@family server/blocks/tech
+@@feature create_oxidized
 @@date 2026-11-25
 @@jars creativeengineering
 @@sources development/creativeEngineering/members/creativeoxidation/src
@@ -80,6 +82,7 @@ look a block that random ticks on its own and carries the properties: none among
 @superseded hand check in feature_writeup/testing/user_checks.md
 
 ## SQ-OXD-15 | a client joined to the server sees staged pipes and casings and stays connected (OXD-12)
+@family client/load/tech
 @group A
 @commands `qrun.py pair`: staged pipe and casing placed by the server in front of the joined client; the pipe ages while it looks
 @pass no disconnect for a block state mismatch; the client shows the pipe; F3 shows the two properties on the client
@@ -112,6 +115,8 @@ srv> forceload remove 0 64 31 95
 
 @@section 2
 @@title SQ-OXD Creative Oxidation P3-P4: staged items, drops, placing, names, waxing, scraping, lightning, soap, 2026-11-25 ([plan_creative_oxidation.md](../plan_creative_oxidation.md) sections 4 and 5, [create_oxidized.md](../create_oxidized.md) OXD-02 to OXD-06; TODO `mod-integration #31`)
+@@family server/player/tech
+@@feature create_oxidized
 @@date 2026-11-25
 @@jars creativeengineering
 @@sources development/creativeEngineering/members/creativeoxidation/src
@@ -166,6 +171,7 @@ waitlog oxd03-wool-scraped 10
 > cdevtest use 8 100 104 held=minecraft:iron_axe
 expect verb=use .*main=minecraft:iron_axe\*1(\{Damage:0\})? off=empty state=\"?create:fluid_pipe\[creativeoxidation_stage=unaffected,creativeoxidation_waxed=false
 ## SQ-OXD-04 | lightning on a rod over oxidized pipes (OXD-04)
+@family server/entities/tech
 @group A
 @commands A row of 5 oxidized Fluid Pipes, a lightning rod on the middle one, a waxed oxidized pipe under a second rod; `summon minecraft:lightning_bolt` on each rod; `doFireTick` false
 @pass the pipe under the first rod is `unaffected` (the random walks may clean its neighbors a stage or more); the waxed pipe under the second rod stays `oxidized,waxed=true`
@@ -197,6 +203,7 @@ expect verb=use who=fake hand=main action=block result=(SUCCESS|CONSUME)
 > execute if block 0 100 124 create:fluid_tank[creativeoxidation_stage=unaffected,creativeoxidation_waxed=false] run say oxd05-washed
 waitlog oxd05-washed 10
 ## SQ-OXD-06 | break keeps the stage (keepStageOnBreak on and off); place restores; door halves; coin stack (OXD-05, OXD-06)
+@family server/jarsets/tech
 @group A
 @reviewed 2026-11-28
 @commands Break a weathered waxed Fluid Pipe with an iron pickaxe, read the dropped item's NBT; place a staged pipe, Copper Door and coin stack from NBT stacks; then `keepStageOnBreak` false, restart, break a weathered pipe
@@ -277,6 +284,8 @@ expect verb=uses item=create:fluid_pipe
 
 @@section 3
 @@title SQ-OXD Creative Oxidation P6-P7: staged art, aging recipes by spout and fan, old jar removed, iron rusting, 2026-11-25 ([plan_creative_oxidation.md](../plan_creative_oxidation.md) sections 4 and 5, [create_oxidized.md](../create_oxidized.md) OXD-07; TODO `mod-integration #33`, `mod-integration #34`)
+@@family server/entities/tech
+@@feature create_oxidized
 @@date 2026-11-25
 @@jars creativeengineering creativecommon
 @@sources development/creativeEngineering/members/creativeoxidation/src kubejs/data/creativeengineering/kubejs/creativeoxidation/aging.js development/creativeCommon/src/main/resources/kubejs_startup/creativecommon/func/neoCraftHelper.js
@@ -385,6 +394,7 @@ reject has the following entity data: \{.*id: "dustrial_decor:rusty_iron_door"
 expect verb=makes id=\S+ result=dustrial_decor:rusty_iron_door
 look Spout over a Depot fed water: Cut Iron comes out Exposed Cut Iron and an Exposed Iron Door a Weathered Iron Door, 250 mB each
 ## CQ-OXD-01 | staged textures and partial models render (OXD-07), Design n' Decor blocks included
+@family client/world/tech
 @group client
 @commands Each of the 34 targets at the four stages on a floor, four shots; boot log
 @pass every staged block shows the matching copper tint on all its copper faces; no purple-black; no missing texture warning naming `creativeoxidation`

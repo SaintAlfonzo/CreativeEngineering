@@ -4,6 +4,8 @@
 
 @@section 1
 @@title C2 tooltips: removed lines, grape lines, underline, meal slot food bar, pattern log (r1205)
+@@family client/tooltips/interface
+@@feature tooltips
 @@date 2026-12-04
 @@reviewed 2026-12-04
 @@jars creativecommon creativecompat creativebrewing creativedelight
@@ -127,11 +129,12 @@ kjsreject \[addTooltipPattern\] .* -> 0 matches
 shell grep -c "\[addTooltipPattern\]" logs/kubejs/client.log; grep "\[addTooltipPattern\].* -> 0 matches" logs/kubejs/client.log | head -20
 
 ## CQ-TT-13 | AppleSkin food bar in JEI recipe slots and the keg tank (TT-17, TT-23)
+@family client/jei/interface
 @group client
 @commands JEI recipes of bread: hover the output slot and the crafting table catalyst; JEI Fermenting page of beer: hover the result tank and the tankard inside it; shot each
 @pass LOOK: the bread output slot shows AppleSkin's bar; recipe slots show tooltip images (bundles) like the item list; the keg tank shows fluid text and the drink's food bar
 @fails `JeiRecipeLayoutTooltipMixin` / `JeiRecipesGuiTooltipMixin` (Common) not applied; keg: the Brewin' port's JEI tank tooltip
-@draft the JEI recipe screen has no container slots: the runner finds the GUI coordinates of the output slot, the catalyst and the keg tank (`hover` with `anchor: gui`) on the first run and writes them here
+@draft needs verb: a hover on a JEI recipe slot, catalyst or tank by role (JEI's RecipesGui is not a container screen, so `hover` slot and anchor gui refuse it, and its layout offsets are not read anywhere)
 do {"screen": "jei_recipes:minecraft:bread"}
 do {"wait": 10}
 shot bread_page
@@ -141,7 +144,7 @@ shot bread_page
 @commands a Lightman's trader selling cooked beef (hover the trade button); a Cooking Guide set to a cooking pot meal (hover its result); a keg of beer (hover the tank, and the recipe book's tank preview); a Vinery station recipe book (hover a wine result); trash a cooked steak (hover the trash slot); bread stored in a Pretty Pipes network (hover it in the item terminal)
 @pass LOOK: AppleSkin's food bar on each; the terminal shows the stored count on the first line; the keg tank shows fluid lines plus the tankard's bar
 @fails the matching mixin of Creative Common (section 3 list in tooltips.md: `LCEasyScreenHelperMixin`, `compat/MealSlotTooltip`, the Brewin' and Vinery ports)
-@draft each screen needs a fixture (trader with stock, guide set to a recipe, filled keg, pipe network with a terminal) and its slot coordinates; the first runner builds them with setblock NBT and writes the hover steps
+@draft six fixtures with no known NBT or build steps (Lightman's trader stock, a Cooking Guide set to a meal, a Pretty Pipes network and terminal, the Vinery book page) and four hover targets that are GUI areas, not slots (keg tank, recipe-book tank, Vinery result, TrashSlot); split per screen before writing
 @code development/creativeCommon/src/main/java/com/SaintAlfonzo/creativecommon/compat development/creativeCommon/src/main/java/com/SaintAlfonzo/creativecommon/mixin
 
 ## CQ-TT-15 | AppleSkin food bar in FTB Quests, Wares, Patchouli and AE2 (TT-27, TT-28, TT-29, TT-30)
@@ -149,5 +152,5 @@ shot bread_page
 @commands FTB Quests: an item task (no custom title) for a food, a food item reward, a food item linked in a quest description, and a quest button; Wares: a delivery agreement requesting food; any Patchouli page showing a food; AE2: a crafting job for bread (crafting plan, CPU status table) and bread in a processing pattern input
 @pass LOOK: food bar on each item; the quest button keeps FTB's plain tooltip; Patchouli keeps "(Shift for recipe)"; AE2 pattern slot keeps the amount lines
 @fails `FtbTooltipStacks`, `AeTooltipStacks` or the Patchouli / Wares mixin of Creative Common
-@draft needs a quest with food tasks, an agreement item, an AE2 network with a crafting CPU; the first runner writes the fixtures and the hover steps
+@draft needs fixtures with no known form (an FTB quest file with a food task, reward and description link, a Wares agreement item's NBT, an AE2 crafting CPU and job) and hover targets that are FTB and AE2 widgets, not slots; split per screen before writing
 @code development/creativeCommon/src/main/java/com/SaintAlfonzo/creativecommon/compat development/creativeCommon/src/main/java/com/SaintAlfonzo/creativecommon/mixin

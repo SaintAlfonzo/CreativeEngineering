@@ -4,6 +4,8 @@
 pace 2
 
 ## SQ-CC12-01 | Common 1.2.0 with its optional mods only: no mixin or class error, swap summary with capability keys
+@family server/load/tech
+@feature creative_engineering
 bootreject Mixin apply failed|InvalidMixinException|outside the tested range|^(?!.*Error loading class).*(ClassNotFoundException|NoClassDefFoundError)
 bootreject creativecompat|creativecalendar|creativeengineering|creativeequipment|creativemagic|creativedelight|creativebrewing
 bootreject (?i)(ChatOpen|SwapReport|SwapCapabilityKeys).*(error|exception|fail)

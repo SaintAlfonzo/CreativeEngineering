@@ -1,9 +1,11 @@
-# Scratch run r1205 (row writer S4, 2026-12-04): never-run writeup tests that need a verb, fixture or reader the
-# test tools do not have yet. Draft rows: the reason is on each row; the first runner that has the missing piece
-# writes the steps here once. perf/runs/r1205w/S4_map.csv maps test ids to rows.
+# Scratch run r1205 (row writer S4, 2026-12-04): never-run writeup tests that needed a verb, fixture or reader the
+# test tools did not have. Steps written 2026-12-08 (plan_test_families.md step 5) where the tools now reach; the
+# rest stay @draft with the missing piece named. perf/runs/r1205w/S4_map.csv maps test ids to rows.
 
 @@section 1
 @@title S4 drafts: pet beds and collars, villager paths, fishing, map trades, XP pump, food book, wine age (r1205)
+@@family server/entities/mobs
+@@feature cozy_cats
 @@date 2026-12-04
 @@reviewed 2026-12-04
 @@jars creativecompat creativedelight creativecalendar creativedevtools
@@ -18,7 +20,125 @@
 @sources feature_writeup/cozy_cats.md
 @code development/creativeCompat/src/main/java/com/SaintAlfonzo/creativecompat/cats
 @from CIC-06 CIC-07 CIC-08 CIC-09 CIC-11
-@draft no verb binds a pet to a DI pet bed (`cdevtest sleep` puts a mob in a vanilla bed; the DI bed link is the pet's own NBT, written by a player's right click with the pet sitting) and none reads DI's dawn respawn queue; write the steps once `pbot interact` on the bed with the pet selected is shown to link it (one live call, r1103w rule)
+@reviewed 2026-12-08
+# 2026-12-08 steps written (plan_test_families.md step 5): the DI bed link is DI's CitadelData on the pet
+# (HasPetBed, PetBedX/Y/Z, PetBedDimension; TameableUtils), set by /summon; DI respawns a bed's requests when
+# dayTime % 24000 == 1 (PetBedBlockEntity.tick); the owner UUID is the bot's, read with /data get
+pace 1
+> gamerule doDaylightCycle true
+> weather clear
+> time set 6000
+> forceload add 52000 52000 52047 52031
+sleep 3
+> pbot spawn ci2 52004.5 -60 52004.5 minecraft:overworld survival
+> pbot spawn ci2k 52004.5 -60 52020.5 minecraft:overworld survival
+sleep 3
+> clear ci2
+> clear ci2k
+> pbot pickup ci2 off
+> pbot pickup ci2k off
+> data get entity ci2 UUID
+capture U has the following entity data: \[I; (-?\d+), (-?\d+), (-?\d+), (-?\d+)\]
+> item replace entity ci2k weapon.mainhand with minecraft:netherite_sword 1
+> setblock 52010 -60 52010 domesticationinnovation:pet_bed_white
+> setblock 52030 -60 52010 domesticationinnovation:pet_bed_white
+> summon cozys-improved-cats:improved_cat 52010.5 -60 52014.5 {Tags:["ci2cat"],Owner:[I;{U1},{U2},{U3},{U4}],CitadelData:{HasPetBed:1b,PetBedX:52010,PetBedY:-60,PetBedZ:52010,PetBedDimension:"minecraft:overworld"}}
+> summon minecraft:wolf 52030.5 -60 52014.5 {Tags:["ci2wolf"],Owner:[I;{U1},{U2},{U3},{U4}],CitadelData:{HasPetBed:1b,PetBedX:52030,PetBedY:-60,PetBedZ:52010,PetBedDimension:"minecraft:overworld"}}
+sleep 2
+> say CIC02 before
+> cdevtest entities 52020 -60 52012 14 nbt
+expect verb=entities type=cozys-improved-cats:improved_cat .*HasPetBed:1b
+expect verb=entities type=minecraft:wolf .*HasPetBed:1b
+capture CM verb=entities type=cozys-improved-cats:improved_cat uuid=\S+ x=\S+ y=\S+ z=\S+ health=\S+ max=(\S+)
+# CIC-06 / CIC-07: both pets killed by a second bot's hits (a player kill, not /kill)
+repeat 6
+> pbot attack ci2k @e[tag=ci2cat,limit=1]
+> pbot attack ci2k @e[tag=ci2wolf,limit=1]
+sleep 1
+end
+sleep 2
+> say CIC02 killed
+> cdevtest entities 52020 -60 52012 14
+> cdevtest items 52010 -60 52014 6 keep
+expect verb=items items=\S*cozys-improved-cats:cat_collar:1
+# dawn: DI respawns at dayTime % 24000 == 1
+> time set 23980
+sleep 5
+> say CIC02 dawn
+> cdevtest entities 52030 -60 52010 4 type=minecraft:wolf
+capture DW verb=entities n=(\d+)
+> cdevtest entities 52010 -60 52010 4 type=cozys-improved-cats:improved_cat
+capture DC verb=entities n=(\d+)
+shell python3 -I -c "import sys; print('CIC06/07 wolf at its bed', '{DW}', 'cat at its DI bed', '{DC}'); sys.exit(0 if '{DW}'=='1' and '{DC}'=='0' else 1)"
+# CIC-08: the owner picks the collar up and uses it on the ground
+> tp ci2 52010.5 -60 52014.5
+> pbot pickup ci2 on
+sleep 3
+> pbot pickup ci2 off
+> pbot inv ci2 get
+expect verb=pbot\.inv bot=ci2 slot=0 item=cozys-improved-cats:cat_collar
+> pbot inv ci2 select 0
+> pbot use ci2 52010 -61 52016
+sleep 2
+> say CIC02 collar used
+> cdevtest entities 52010 -60 52014 8 type=cozys-improved-cats:improved_cat
+capture CR verb=entities type=cozys-improved-cats:improved_cat uuid=\S+ x=\S+ y=\S+ z=\S+ health=\S+ max=(\S+)
+shell python3 -I -c "import sys; print('CIC08 max before', '{CM}', 'after the collar', '{CR}'); sys.exit(0 if float('{CM}')==float('{CR}') else 1)"
+# CIC-11: a DI Extra Health collar tag on the revived cat, max health above the Cozy stat; tag kept after revival
+> pbot inv ci2 set 0 domesticationinnovation:collar_tag{Enchantments:[{id:"domesticationinnovation:health_boost",lvl:3s}]} 1
+> pbot interact ci2 @e[type=cozys-improved-cats:improved_cat,limit=1,sort=nearest,x=52010,y=-60,z=52014]
+sleep 2
+> say CIC02 extra health
+> cdevtest entities 52010 -60 52014 8 type=cozys-improved-cats:improved_cat nbt
+capture CH verb=entities type=cozys-improved-cats:improved_cat uuid=\S+ x=\S+ y=\S+ z=\S+ health=\S+ max=(\S+)
+expect verb=entities type=cozys-improved-cats:improved_cat .*health_boost
+shell python3 -I -c "import sys; a,b=float('{CM}'),float('{CH}'); print('CIC11 max before', a, 'with tag', b); sys.exit(0 if b>a else 1)"
+repeat 8
+> pbot attack ci2k @e[type=cozys-improved-cats:improved_cat,limit=1,sort=nearest,x=52010,y=-60,z=52014]
+sleep 1
+end
+> tp ci2 52010.5 -60 52014.5
+> pbot pickup ci2 on
+sleep 3
+> pbot pickup ci2 off
+> pbot inv ci2 get
+> pbot inv ci2 select 0
+> pbot use ci2 52010 -61 52016
+sleep 2
+> say CIC02 extra health revived
+> cdevtest entities 52010 -60 52014 8 type=cozys-improved-cats:improved_cat nbt
+count verb=entities type=cozys-improved-cats:improved_cat .*health_boost >= 2
+# CIC-09: a Cat Bed linked with the Training String (link route read here), the collar burnt in lava
+> setblock 52016 -60 52020 cozys-improved-cats:cat_bed
+> pbot inv ci2 set 0 cozys-improved-cats:training_string 1
+> pbot inv ci2 select 0
+> pbot interact ci2 @e[type=cozys-improved-cats:improved_cat,limit=1,sort=nearest,x=52010,y=-60,z=52014]
+> pbot use ci2 52016 -60 52020
+sleep 1
+> say CIC02 bed link
+> cdevtest be 52016 -60 52020
+> cdevtest entities 52010 -60 52014 8 type=cozys-improved-cats:improved_cat nbt
+shell grep -n 'bedRevivalEnabled' config/cozys_improved_cats-common.toml
+repeat 8
+> pbot attack ci2k @e[type=cozys-improved-cats:improved_cat,limit=1,sort=nearest,x=52010,y=-60,z=52014]
+sleep 1
+end
+sleep 1
+> cdevtest items 52010 -60 52014 8 keep
+> fill 52004 -60 52008 52016 -60 52018 minecraft:lava replace minecraft:air
+sleep 5
+> fill 52004 -60 52008 52016 -60 52018 minecraft:air replace minecraft:lava
+> say CIC02 lava
+> cdevtest entities 52016 -60 52020 4 type=cozys-improved-cats:improved_cat
+capture LV verb=entities n=(\d+)
+shell python3 -I -c "import sys; print('CIC09 cats at the Cat Bed after the lava', '{LV}'); sys.exit(0 if int('{LV}')>=1 else 1)"
+look CIC-09: the "bed link" lines show the Cat Bed tied to the cat (bed BE or cat NBT names the other); the cat stands at the Cat Bed after the lava; CIC-08: the "collar used" cat keeps its stats (max equal, level and genetics in the NBT as before)
+> pbot remove ci2
+> pbot remove ci2k
+> kill @e[type=cozys-improved-cats:improved_cat,x=52000,y=-64,z=52000,dx=48,dy=20,dz=32]
+> kill @e[type=minecraft:wolf,x=52000,y=-64,z=52000,dx=48,dy=20,dz=32]
+> forceload remove 52000 52000 52047 52031
+reject (\[cdevtest\] .*(done=0|error=)|Unknown or incomplete command|Incorrect argument for command|That position is not loaded|No player was found|Unknown (item|block|entity))
 
 ## SQ-CIC-03 | Cozy cats: Cat Loaf pose works with a Cozy cat
 @group A
@@ -28,9 +148,36 @@
 @sources feature_writeup/cozy_cats.md
 @code development/creativeCompat/src/main/java/com/SaintAlfonzo/creativecompat/cats
 @from CIC-13
-@draft the loaf pose is a client render state (no server field to read); a server row can only show no mixin error at boot (SQ-CAT-01 does); the look is a client check
+@reviewed 2026-12-08
+@odds 0.5 8
+# 2026-12-08 steps written: Cat Loaf keeps its pose server side (CatMixin: synched LOAFING, saved as IsLoafing);
+# each sit has loafChance 50 (config/cat_loaf.json); empty-hand right clicks by the owner cycle Cozy's modes, sitting
+# the cat on some of them (read here: Sitting:1b)
+pace 1
+> forceload add 52100 52000 52131 52031
+sleep 3
+> pbot spawn ci3 52104.5 -60 52004.5 minecraft:overworld survival
+sleep 3
+> clear ci3
+> data get entity ci3 UUID
+capture U has the following entity data: \[I; (-?\d+), (-?\d+), (-?\d+), (-?\d+)\]
+> summon cozys-improved-cats:improved_cat 52106.5 -60 52004.5 {Tags:["ci3cat"],Owner:[I;{U1},{U2},{U3},{U4}]}
+sleep 2
+repeat 16
+> pbot interact ci3 @e[tag=ci3cat,limit=1]
+sleep 1
+> cdevtest entities 52106 -60 52004 6 type=cozys-improved-cats:improved_cat nbt
+end
+count verb=entities type=cozys-improved-cats:improved_cat .*Sitting:1b >= 4
+count verb=entities type=cozys-improved-cats:improved_cat .*IsLoafing:1b >= 1
+bootreject (?i)mixin.*catloaf.*(fail|error)
+> pbot remove ci3
+> kill @e[tag=ci3cat]
+> forceload remove 52100 52000 52131 52031
+reject (\[cdevtest\] .*(done=0|error=)|Unknown or incomplete command|Incorrect argument for command|That position is not loaded|No player was found|Unknown (item|block|entity))
 
 ## SQ-CIC-04 | Nether and End cats appear (rare) in a crimson forest and the End highlands
+@family server/nether/entities
 @group B
 @commands `cdevtest natspawn` CREATURE in a crimson forest chunk and an End highlands chunk, a bot standing 30 blocks off, calls 20000
 @pass at least one Cozy Nether cat in the crimson forest and one End cat in the highlands
@@ -38,9 +185,39 @@
 @sources feature_writeup/cozy_cats.md
 @code config/cozys_improved_cats-common.toml
 @from CIC-21
-@draft needs `@target` positions for minecraft:crimson_forest (Nether) and minecraft:end_highlands in the test seed (qtarget.py has no Nether or End biome targets yet) and the Cozy entity ids of the two dimension cats (not in the writeup)
+@reviewed 2026-12-08
+@target minecraft:crimson_forest biome minecraft:the_nether
+# 2026-12-08 steps written: both dimension cats are cozys-improved-cats:improved_cat (one entity; the jar's
+# nether.png / end.png are variants), weight 1 in the crimson forest and End highlands creature lists
+# (kubejs/exported/spawns.json); the End highlands spot comes from /locate (targets file: 704 576 in seed 8675309)
+pace 1
+> execute in minecraft:the_nether run forceload add {TX-16} {TZ-16} {TX+47} {TZ+16}
+sleep 8
+> execute in minecraft:the_nether run fill {TX+29} 100 {TZ-1} {TX+31} 103 {TZ+1} minecraft:air
+> execute in minecraft:the_nether run setblock {TX+30} 99 {TZ} minecraft:obsidian
+> pbot spawn ci4n {TX+30}.5 100 {TZ}.5 minecraft:the_nether survival
+sleep 3
+> cdevtest natspawn {TX} {TZ} creature calls=20000 dim=minecraft:the_nether
+waitlog verb=natspawn calls=20000 mobs=\d+ chunk=\S+ category=creature biome=minecraft:crimson_forest 900
+> pbot remove ci4n
+> execute in minecraft:the_end positioned 0 70 0 run locate biome minecraft:end_highlands
+capture E is at \[(-?\d+), (~|-?\d+), (-?\d+)\]
+> execute in minecraft:the_end run forceload add {E1-16} {E3-16} {E1+47} {E3+16}
+sleep 8
+> execute in minecraft:the_end run fill {E1+29} 90 {E3-1} {E1+31} 93 {E3+1} minecraft:air
+> execute in minecraft:the_end run setblock {E1+30} 89 {E3} minecraft:obsidian
+> pbot spawn ci4e {E1+30}.5 90 {E3}.5 minecraft:the_end survival
+sleep 3
+> cdevtest natspawn {E1} {E3} creature calls=20000 dim=minecraft:the_end
+waitlog verb=natspawn calls=20000 mobs=\d+ chunk=\S+ category=creature biome=minecraft:end_highlands 900
+count verb=natspawn type=cozys-improved-cats:improved_cat n=[1-9] == 2
+> pbot remove ci4e
+> execute in minecraft:the_nether run forceload remove {TX-16} {TZ-16} {TX+47} {TZ+16}
+> execute in minecraft:the_end run forceload remove {E1-16} {E3-16} {E1+47} {E3+16}
+reject (\[cdevtest\] .*(done=0|error=)|Unknown or incomplete command|Incorrect argument for command|That position is not loaded|No player was found|Unknown (item|block|entity))
 
 ## SQ-MT-15 | Villager paths: gates are walls, tall wooden doors open, tall iron doors do not, short doors only for babies
+@feature mob_block_tweaks
 @group A
 @commands MCA villagers with a bed or job site behind a fence gate (closed, then open), a Gates metal gate, a Dramatic Doors tall oak door and tall iron door, a short oak door (baby and adult), a vanilla oak door; positions watched until the target is reached or 60 s pass
 @pass gate: never walks into it (open or closed), a cow walks out of the open gate; tall oak: opens, walks in, closes; tall iron: no path; short door: baby uses it, adult not stuck; vanilla door as before
@@ -48,9 +225,10 @@
 @sources feature_writeup/mob_block_tweaks.md
 @code development/creativeCompat/src/main/java/com/SaintAlfonzo/creativecompat/mobs
 @from MT-41 MT-42 MT-43
-@draft no verb gives an MCA villager a walk target (its brain picks bed and job site from POI claims, which a fresh villager gets only after a scan); a `pbot`-style `moveto` for mobs or a probe that sets the walk target memory is needed before the row can be judged by positions
+@draft needs verb: a mob walk-target verb (a `cdevtest moveto SEL X Y Z` for mobs, or one that sets an MCA villager's walk-target memory); `pbot moveto` moves only bots, `chore` and `sleep` do not path through a gate
 
 ## SQ-MT-16 | Villager paths: up and down a ladder (vanilla, Quark spruce, Create andesite), not up vines, scaffolding or a short ladder
+@feature mob_block_tweaks
 @group A
 @commands a 6-block wall with a ladder, a platform with the target on top; villager below, then the reverse; a 1 x 1 shaft; vine and scaffolding walls; a ladder one block short
 @pass climbs up and slides down without fall damage on full ladders (all three kinds) and the shaft; no path up vines, scaffolding or the short ladder
@@ -58,9 +236,11 @@
 @sources feature_writeup/mob_block_tweaks.md
 @code development/creativeCompat/src/main/java/com/SaintAlfonzo/creativecompat/mobs
 @from MT-44 MT-45 MT-46
-@draft same blocker as SQ-MT-15: no way to give an MCA villager a walk target from the console
+@draft needs verb: the same mob walk-target verb as SQ-MT-15, to send an MCA villager up and down the ladders
 
 ## SQ-FP-03 | Book Fishing: 500 catches with and without Luck III land near the ladder in section 1
+@family server/player/loot
+@feature feature_porting
 @group A
 @commands a bot with a fishing rod (plain, then Luck of the Sea III) fishing 500 times into open water; enchanted books counted per tier
 @pass book rates near the feature_porting.md 1.x ladder for each Luck level
@@ -68,9 +248,11 @@
 @sources feature_writeup/feature_porting.md
 @code kubejs/server_scripts
 @from FP-02
-@draft 500 real catches need a bot that casts and reels on bites (no verb); `cdevtest lootroll minecraft:gameplay/fishing N` has no luck option and skips the hook's player context, so it cannot show the Luck III rates
+@draft needs verb: a fishing roll with luck and a player in the context (`lootroll` sets only origin; no bot verb casts and reels on a bite)
 
 ## SQ-FX-02 | Lightman's Currency cashier map trade: a "Working..." map, then a real map, no freeze
+@family server/player/gameplay
+@feature fixes_compat
 @group B
 @commands an LC cashier levelled to its map trade in unexplored land; the trade taken by a bot; tick time watched
 @pass the first result is a "Working..." placeholder map that becomes a real explorer map; no tick over 1 s
@@ -78,9 +260,11 @@
 @sources feature_writeup/fixes_compat.md
 @code development/creativeCompat/src/main/java
 @from FX-16
-@draft no verb takes a villager trade as a player (`cdevtest trades` only lists offers); needs a `pbot trade NAME SEL INDEX` verb or a merchant-menu probe
+@draft needs verb: a bot that takes a villager trade (`pbot trade NAME SEL INDEX` or merchant-menu clicks); `trades` only lists offers
 
 ## SQ-FX-03 | Sophisticated Backpacks XP pump to a Create tank: Create's liquid experience at 1 mB per point
+@family server/player/tech
+@feature fixes_compat
 @group A
 @commands a backpack with an XP pump upgrade on a bot with XP, the pump set to fill; its tank drained into a Create fluid tank
 @pass the tank holds `create_enchantment_industry:experience` (or the pack's XP fluid) equal to the points pumped
@@ -88,9 +272,11 @@
 @sources feature_writeup/fixes_compat.md
 @code development/creativeCompat/src/main/java
 @from FX-19
-@draft the pump runs from the backpack's menu settings (no verb sets upgrade tabs); write once a backpack NBT with the pump preset to "fill" is known from a client export
+@draft needs verb: one that sets a Sophisticated Backpacks upgrade tab (the XP pump's fill mode lives in the backpack's stored contents, not the item tag, and only its menu changes it)
 
 ## SQ-LB-04 | Eating from a Netherite Lunchbox counts the food, never the box; flavors apply; bowls come back
+@family server/player/food
+@feature lunchboxes
 @group A
 @commands a bot with a Netherite Lunchbox holding three foods never eaten (one seasoned, one bowl food) eats three times
 @pass the Spice of Life food list gains those three foods, no lunchbox; diversity rises each time; the seasoning bonus applies; the bowl lands in the inventory
@@ -98,9 +284,68 @@
 @sources feature_writeup/lunchboxes.md
 @code development/creativeDelight/src/main/java
 @from LB-14
-@draft no verb reads a player's Spice of Life food list or diversity (`/solrp` prints to the player only); needs a `cdevtest` read of the SoL capability before the row can be judged
+@reviewed 2026-12-08
+@absent barbequesdelight:chili (a flavor key in the skewer's Flavors list, not an item)
+# 2026-12-08 steps written: the box's food lives in its item capability (ForgeCaps.Parent, an item handler: Items,
+# Size), so the box is summoned as an item entity with that tag and picked up; the food list is Apple Pie's
+# ForgeCaps."solapplepie:food".foodsEaten, diversity from `/solrp diversity get` (console reply)
+pace 1
+> forceload add 52200 52000 52231 52031
+sleep 3
+> pbot spawn lb4 52204.5 -60 52004.5 minecraft:overworld survival
+sleep 3
+> clear lb4
+> effect clear lb4
+> pbot pickup lb4 on
+> solrp reset lb4
+> summon minecraft:item 52204.5 -60 52004.5 {Item:{id:"creativedelight:netherite_lunchbox",Count:1b,ForgeCaps:{Parent:{Size:18,Items:[{Slot:0,id:"minecraft:baked_potato",Count:1b},{Slot:1,id:"barbequesdelight:grilled_beef_skewer",Count:1b,tag:{Flavors:["barbequesdelight:chili"]}},{Slot:2,id:"minecraft:mushroom_stew",Count:1b}]}}}}
+sleep 3
+> pbot pickup lb4 off
+> pbot inv lb4 select 0
+> pbot inv lb4 get
+expect verb=pbot\.inv bot=lb4 slot=0 item=creativedelight:netherite_lunchbox
+> data get entity lb4 Inventory[0].ForgeCaps
+expect lb4 has the following entity data: .*minecraft:baked_potato.*barbequesdelight:grilled_beef_skewer.*minecraft:mushroom_stew
+> solrp diversity get lb4
+capture D0 lb4: food diversity ([0-9.]+), highest
+> pbot hunger lb4 4 0
+> pbot eat lb4 main
+waitlog verb=pbot\.useitem bot=lb4 end=(finish|released) 30
+> solrp diversity get lb4
+capture D1 lb4: food diversity ([0-9.]+), highest
+> say LB04 bite 1
+> cdevtest player lb4
+> pbot hunger lb4 4 0
+> pbot eat lb4 main
+waitlog verb=pbot\.useitem bot=lb4 end=(finish|released) 30
+> solrp diversity get lb4
+capture D2 lb4: food diversity ([0-9.]+), highest
+> say LB04 bite 2
+> cdevtest player lb4
+> pbot hunger lb4 4 0
+> pbot eat lb4 main
+waitlog verb=pbot\.useitem bot=lb4 end=(finish|released) 30
+> solrp diversity get lb4
+capture D3 lb4: food diversity ([0-9.]+), highest
+> say LB04 bite 3
+> cdevtest player lb4
+count verb=pbot\.useitem bot=lb4 end=finish >= 3
+shell python3 -I -c "import sys; d=[float(x) for x in ('{D0}','{D1}','{D2}','{D3}')]; print('LB04 diversity', d); sys.exit(0 if d[0]<d[1]<d[2]<d[3] else 1)"
+> data get entity lb4 ForgeCaps."solapplepie:food".foodsEaten
+expect lb4 has the following entity data: .*minecraft:baked_potato
+expect lb4 has the following entity data: .*barbequesdelight:grilled_beef_skewer
+expect lb4 has the following entity data: .*minecraft:mushroom_stew
+reject lb4 has the following entity data: .*netherite_lunchbox
+> pbot inv lb4 get
+expect verb=pbot\.inv bot=lb4 slot=\d+ item=minecraft:bowl
+look LB-14 flavor: the `cdevtest player lb4` line after the skewer bite (the bite whose foodsEaten gains the skewer) shows the chili flavor's effect, as the plain-hand chili skewer does in S4_food.qb SQ-BQ rows
+> pbot remove lb4
+> forceload remove 52200 52000 52231 52031
+reject (\[cdevtest\] .*(done=0|error=)|Unknown or incomplete command|Incorrect argument for command|That position is not loaded|No player was found|Unknown (item|block|entity))
 
 ## SQ-TI-07 | Sleep ages wine by the same fraction of a day as the day count
+@family server/player/gameplay
+@feature time
 @group A
 @commands a bot holding a fresh wine; `/wine info`; the bot sleeps through the night (`cdevtest sleep`); `/wine info` again; `/ccaltime date` before and after
 @pass the wine's age grows by the same fraction of a day as the world day count
@@ -108,4 +353,36 @@
 @sources feature_writeup/time.md
 @code development/creativeCalendar/src/main/java/com/SaintAlfonzo/creativecalendar/time
 @from TI-17
-@draft `/wine info` reads the caller's held item and answers that player only, so a bot's reading is not in the log; needs `/wine info` to take a target or a log line, or a `cdevtest nbt` read of the wine's age tag (key not in the writeup)
+@reviewed 2026-12-08
+# 2026-12-08 steps written: `/wine info` reads the source's player, so `execute as BOT run wine info` reads the
+# bot's held wine and the reply goes to the console (logged); `/wine fresh hand BOT` starts its clock at 0
+pace 1
+> gamerule doDaylightCycle true
+> weather clear
+> forceload add 52300 52000 52331 52031
+sleep 3
+> setblock 52306 -60 52006 minecraft:red_bed[part=foot,facing=south]
+> setblock 52306 -60 52007 minecraft:red_bed[part=head,facing=south]
+> pbot spawn ti7 52304.5 -60 52004.5 minecraft:overworld survival
+sleep 3
+> clear ti7
+> item replace entity ti7 weapon.mainhand with vinery:red_wine 1
+> wine fresh hand ti7
+> time set 13000
+sleep 2
+> say TI07 before
+> ccaltime date
+> execute as ti7 run wine info
+expect Age: \d+ months, \d+ days
+> cdevtest sleep @a[name=ti7,limit=1] 52306 -60 52006
+expect verb=sleep type=minecraft:player \S+ sleeping=true refused=no
+sleep 12
+> cdevtest wake @a[name=ti7,limit=1]
+> say TI07 after
+> ccaltime date
+> execute as ti7 run wine info
+count Age: \d+ months, \d+ days >= 2
+look TI-17: between the "TI07 before" and "TI07 after" blocks the wine's age and its next-level time move by the same fraction of a day as the calendar date (a night skip from 13000 is about 0.46 of a day)
+> pbot remove ti7
+> forceload remove 52300 52000 52331 52031
+reject (\[cdevtest\] .*(done=0|error=)|Unknown or incomplete command|Incorrect argument for command|That position is not loaded|No player was found|Unknown (item|block|entity))

@@ -5,6 +5,8 @@
 pace 1
 
 ## SQ-SPF-B0 | baseline boot, bot, fixture
+@family server/player/pack
+@feature creative_split
 bootexpect Done \(
 > gamerule doDaylightCycle false
 > difficulty peaceful
@@ -43,10 +45,14 @@ expect creativeengineering:copper_shield
 look note and label blocks/entities placed on the chest face and on the floor (data shows a sticky note or label); if the bot use did nothing, note it (labels then only checked in CQ-SPF-02)
 
 ## SQ-SPF-22-base | wine clock before the restart
+@family server/load/food
+@feature creative_split
 > wine time
 look wine clock value (compared with boot 1 after /time add 48000)
 
 ## SQ-SPF-DUMP-base | /dumpall baseline
+@family server/data/pack
+@feature creative_split
 > dumpall
 waitlog \[dumpall\] all \d+ dumps done 900
 > save-all flush

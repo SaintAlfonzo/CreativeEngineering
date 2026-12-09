@@ -10,6 +10,7 @@
 pace 1
 
 ## SQ-C3B-setup | gamerules, spawn platform, bot (not a test row)
+@family server/setup
 > gamerule doDaylightCycle false
 > gamerule doMobSpawning false
 > time set noon
@@ -23,6 +24,8 @@ sleep 3
 expect bstate 0 199 0 Block\{minecraft:stone\}
 
 ## SQ-ENGM-01 | Done; no mixin or moved-class error; Worldgen and Equipment mod data packs lines
+@family server/load/tech
+@feature creative_engineering
 bootexpect Done \(
 bootreject Mixin apply failed|InvalidMixinException
 bootreject ClassNotFoundException.*com\.SaintAlfonzo
@@ -35,6 +38,8 @@ shell for m in creativecompat creativemagic creativeengineering; do echo "$m $(g
 look Worldgen's line also has biomesoplenty now (its pack folder exists since the row was written); the mixin count is for the record
 
 ## SQ-CDW-02 | all mods present: wild crop packs line off none, no skip line; rubber trees near a jungle
+@family server/worldgen/features
+@feature creative_delight
 bootexpect \[creativedelight\] wild crop worldgen packs on: \[.*\]; off \(mod not loaded\): none
 kjsreject \[wild-crops\].*mod not loaded, skipped
 shell grep -h "wild crop worldgen packs" logs/latest.log | cut -c1-300
@@ -52,6 +57,8 @@ expect \[zq\] count myrtrees:rubberwood_log: [1-9]
 look packs line lists delightful, enders_additions, ends_delight, farmersdelight, fruitsdelight, fungidelight, hearthandharvest, myrtrees, oceanic_delight (a newer jar may add packs); rubberwood logs in about 1 chunk in 4 of the 10x10 box (log count / about 5 logs a tree).
 
 ## SQ-CBP-11 | transitions moved to Equipment (37); felsic_gear pack on; no incomplete or duplicate error; felsic ore in End highlands; block drops 2-4 scrap
+@family server/end/worldgen
+@feature creative_brewing
 shell grep -hE "transition items|end gear transition|mod data packs" logs/kubejs/startup.log logs/latest.log | cut -c1-200
 shell grep -qE "\[creativeequipment\] end gear transition items \(37\)" logs/kubejs/startup.log
 bootreject incomplete\('[^']*'\) not registered
@@ -78,6 +85,8 @@ expect \[zact\] break.*creativeequipment:felsic_scrap x[1-2]\b
 look Engineering's own transition count is 67 in the 11-12 pack log (37 lower than before the move); Equipment 37; data pack list shows the felsic_gear pack enabled; felsic scrap id is creativeequipment:felsic_scrap. If the ore is a different block than felsic_gear:felsic_block, count 0 is a batch fault: read the pack's placed feature
 
 ## SQ-IDS-01 | owner-id lint 0 flagged; no duplicate WTHIT plugin or JEI uid line
+@family server/load/pack
+@feature namespace_move
 shell cd "$INST" && python3 tools/id_owner_lint.py | tail -1
 shell cd "$INST" && python3 tools/id_owner_lint.py | tail -1 | grep -q "^0 flagged"
 # r1114: "already registered" alone matched AE2's INFO "Not registering BaseClass ... is already registered" (igtooltip)
@@ -85,6 +94,8 @@ bootreject [Dd]uplicate (plugin|uid)|^(?!.*BaseClassRegistrationImpl).*already r
 look plugin_toggle.json5 half (client config) is CQ-IDS-01's
 
 ## SQ-ENGM-02 | creativeworldgen packs listed; sky island locatable; driftwood, morels, cave carrots present near spawn
+@family server/worldgen/features
+@feature creative_engineering
 > datapack list
 waitlog data packs? enabled 30
 expect creativeworldgen
@@ -106,6 +117,8 @@ waitlog \[zq\] count miners_delight:wild_cave_carrots: \d+ 300
 look sky island located (ids are creativeworldgen: since the Worldgen carve; the row's creativeengineering: ids are gone); the waystone ruin is a meta structure (its part is the only registered structure: a "Could not find" is not a FAIL, use /cdevplace later); Scarlet Mountains is an Overworld Terralith biome (the row's Nether execute is wrong); the counts near spawn (mostly ocean) are for the record against SQ-WGE / SQ-CDW census numbers: driftwood > 0 expected on this ocean spawn
 
 ## SQ-ENGM-03 | TNT shrapnel spawns (Compat); torch and seed milling recipes under creativedelight:; tags filled; wooden bucket recipe
+@family server/entities/tech
+@feature creative_engineering
 > setblock 0 210 0 minecraft:stone
 pace 0
 > summon minecraft:tnt 0 211 0 {Fuse:1}
@@ -130,11 +143,15 @@ waitlog \[zq\] makes creativedelight:wooden_bucket: [1-9] 30
 look ids moved since the row: shrapnel is creativecompat:shrapnel, the seeds tag creativedelight:millable_seeds (row: creativeengineering:), the wooden bucket creativedelight:wooden_bucket; millable_seeds count equals the pack dump's (11-10). If no shrapnel is killed, the 0.4 s window may have been too long (shrapnel lifetime): rerun with `sleep 0.1` before judging
 
 ## SQ-ENGM-04 | [surface] [shrapnel] values in Compat's file as in the old Engineering file (excavation half: client)
+@family server/load/tech
+@feature creative_engineering
 shell grep -nE "^\[(surface|shrapnel|vein_undo)\]" config/creativecompat-common.toml
 shell diff <(git -C "$INST" show 85104427:config/creativeengineering-common.toml | sed -n '/^\[surface\]/,/^\[vein_undo\]/p' | grep -E "^\s*[A-Za-z_]+ =" | sed 's/^\s*//') <(sed -n '/^\[surface\]/,/^\[vein_undo\]/p' config/creativecompat-common.toml | grep -E "^\s*[A-Za-z_]+ =" | sed 's/^\s*//') | head -20; echo "diff exit ${PIPESTATUS[0]}"
 look no diff lines (or only keys added since 11-06) between the old Engineering [surface] values and Compat's; the Ore Excavation undo / auto-pickup half needs the client excavation key (not driven by perfBot): left for CQ-ENGM-01
 
 ## SQ-IDS-02 | new commands answer, old names unknown
+@family server/worldgen/features
+@feature namespace_move
 > ccswap items
 > ccaltime
 # r1114: the filter is a StringArgumentType.string(): a namespaced id must be quoted
@@ -158,6 +175,8 @@ count Unknown or incomplete command == 8
 look each new command printed usage or a result (no "Unknown or incomplete command" before the old names); exactly 8 unknowns = the 8 old names. /cdevgen run food_dict and the perf suite smoke are left out (srv/ has no tools/)
 
 ## SQ-CIF-02 | Better Beacons potions under creativebrewing: mixes exist; drinking phantom_bane gives Better Beacons Phantom Bane
+@family server/data/food
+@feature creative_split
 > zq potion creativebrewing:long_long_reach
 waitlog \[zq\] potion creativebrewing:long_long_reach registered: 30
 expect potion creativebrewing:long_long_reach registered: true
@@ -174,6 +193,8 @@ expect effects cb: .*better_beacons:phantom_bane
 look old-world half (a chest with creativecommon:long_reach potions from an 11-06 save) not run: no 11-06 build kept to make the save
 
 ## SQ-CIF-03 | Farmer's Respite coffee: Caffeinated plus a hidden Phantom Bane of the same length; rest stat not -24000; reset to 0 when it ends
+@family server/data/pack
+@feature creative_split
 > effect clear cb
 > zc3 rest cb
 > clear cb
@@ -194,6 +215,8 @@ reject rest cb: -2\d{4}
 look Caffeinated and Phantom Bane durations equal; the rest stat after the drink is not near -24000; after Phantom Bane ends the stat reads near 0 (a few seconds of ticks, under about 200). If the coffee item id differs (farmersrespite:coffee is the cup), the eat line says so
 
 ## SQ-MIN-07 | fishing-net loot in a river and an ocean: biome-tagged entries (condition registered by Delight, no duplicate-id crash)
+@family server/worldgen/biomes
+@feature creative_delight
 bootreject Duplicate.*biome_tag|already registered.*biome_tag
 > locate biome minecraft:river
 waitlog nearest minecraft:river is at|Could not find 300
@@ -219,6 +242,8 @@ reject Couldn't parse loot table|Unknown loot table|biome_tag.*(not registered|U
 look the `loot spawn` reply lines ("Dropped N items" or the item list) differ between river and ocean per the table's biome_tag conditions (read the table creativedelight:gameplay/fishing_net/kelp.json for which tag gates which entry); in-game net fishing itself is a client check. Also check sea_grass if kelp has no biome entries
 
 ## SQ-FCK-07 | glow lichen in a 9x9-chunk plains box about 3x the control boot (c3_b2.qb, SQ-FCK-07c); no lichen codec error
+@family server/worldgen/features
+@feature bee_nests
 bootreject glow_lichen.*([Cc]odec|[Ee]rror|Failed)|Failed to parse.*glow_lichen
 > locate biome minecraft:plains
 waitlog nearest minecraft:plains is at|Could not find 300
@@ -231,6 +256,8 @@ waitlog \[zq\] count minecraft:glow_lichen: \d+ 900
 look count here vs SQ-FCK-07c (same seed and box): about 3x or more. The plains spot is the same in both boots (same seed); note both counts
 
 ## SQ-FCK-08 | hamimelon and Mini Cantaloupe in desert and badlands about 2.5x the control (c3_b2.qb, SQ-FCK-08c); rules list the _common features
+@family server/worldgen/features
+@feature bee_nests
 # r1114: no log line names the features; read the rules file the server loaded
 shell grep -oE "(hamimelon|mini_cantaloupe)_common" kubejs/data/creativedelight/kubejs/_worldgen/wild_crops.json | sort | uniq -c
 > locate biome minecraft:desert
@@ -246,6 +273,8 @@ waitlog \[zq\] count delightful:cantaloupe: \d+ 900
 look desert counts (15x15 chunks: the row's 25x25 is over the 256-chunk forceload cap; the same box in both boots)
 
 ## SQ-HSC-89 | salt caves in the set biomes: raw rock salt shell (desert box of SQ-FCK-08)
+@family server/blocks/food
+@feature salt
 > zq count {DS1-112} -45 {DS3-112} {DS1+111} 40 {DS3+111} salt:raw_rock_salt_block
 waitlog \[zq\] count salt:raw_rock_salt_block: \d+ 900
 > zq count {DS1-112} -45 {DS3-112} {DS1+111} 40 {DS3+111} minecraft:cave_air
@@ -255,6 +284,8 @@ expect \[zq\] count salt:raw_rock_salt_block: [1-9]
 look the box is desert (in #hearthandharvest:has_salt_caves); rarity 24 gives about 9 attempts in 225 chunks; raw rock salt > 0 with cave air: caves generated; "dissolving shell" (water eating the salt) needs a look in game: for the further eval, record the counts. Row group was A; caves need a normal world, so it runs here
 
 ## SQ-FCK-08b | badlands half of SQ-FCK-08
+@family server/worldgen/features
+@feature bee_nests
 > locate biome minecraft:badlands
 waitlog nearest minecraft:badlands is at|Could not find 300
 capture BD minecraft:badlands is at \[(-?\d+), (~|-?\d+), (-?\d+)\]

@@ -3,6 +3,8 @@
 
 @@section 1
 @@title SQ-MT leaf decay tick cost, 2026-12-04 ([mob_block_tweaks.md](../../../../feature_writeup/mob_block_tweaks.md))
+@@family server/blocks/mobs
+@@feature mob_block_tweaks
 @@date 2026-12-04
 @@reviewed 2026-12-04
 @@jars creativeworldgen
@@ -46,6 +48,8 @@ reject (\[cdevtest\] .*(done=0|error=)|Unknown (item|block|block type|entity|fea
 
 @@section 2
 @@title CQ-MT named animals and the MCA comb eyes on a client, 2026-12-04 ([mob_block_tweaks.md](../../../../feature_writeup/mob_block_tweaks.md))
+@@family client/tooltips/mobs
+@@feature mob_block_tweaks
 @@date 2026-12-04
 @@reviewed 2026-12-04
 @@jars creativeworldgen creativecompat
@@ -123,6 +127,7 @@ shell python3 "$INST/tools/scratch_query/qrun.py" toml config/creativeworldgen-c
 do {"macro": "clean_shot_end"}
 
 ## CQ-MT-03 | MCA comb: eye color and shape buttons on the hairstyle page, Done saves and uses 1, Escape saves nothing (MT-40)
+@family client/world/mobs
 @group client
 @commands hold `mca:comb`, use it in the air; read the editor's widgets; `>` twice, shape toggle, shot, Done; comb damage read; open again, `>`, Escape, damage read again; villager and heterochromia parts by hand
 @pass MT-40: widgets list `<`, `Brown Eyes`, `>`, `Eye Shape 1`; after two `>` the label is another color and after the toggle `Eye Shape 2`; comb Damage 1 after Done, still 1 after Escape; LOOK: hair previews show the changed eyes; by hand: a combed MCA villager's eyes change in the world and after a relog, a heterochromia villager keeps its two-color art, hairstyle plus eyes = 2 uses

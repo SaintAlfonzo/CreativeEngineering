@@ -4,6 +4,8 @@
 pace 1
 
 ## SQ-VH-06cw | warped forest interior flesh: positions, zoomed biome, distance to the nearest Heap cell
+@family server/blocks/mobs
+@feature visceral_heap
 shell cp $INST/tools/scratch_query/zq_heapcol.js kubejs/server_scripts/zz_zq_heapcol.js
 > reload
 sleep 30
@@ -15,6 +17,8 @@ waitlog \[zqh\] done 300
 look where lines: flesh in warped interior cells next to the Heap (feature spill) or far from it (rule leak)
 
 ## SQ-HH-328u | corn maze start judged by zq under (radius 4, no filter)
+@family server/blocks/farming
+@feature hearth_and_harvest
 > forceload add 769 3214 848 3293
 sleep 20
 > zq under 801 3246 4

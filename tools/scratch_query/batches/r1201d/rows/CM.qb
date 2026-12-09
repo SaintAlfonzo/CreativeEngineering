@@ -4,6 +4,8 @@
 
 @@section 1
 @@title Easy-fix batch, 2026-10-28 ([item_merges.md](../item_merges.md) 2.10, TODO rows named per entry)
+@@family server/data/food
+@@feature item_merges
 @@date 2026-10-28
 @@jars creativecommon creativedelight
 @@sources feature_writeup/item_merges.md
@@ -53,6 +55,7 @@ expect verb=makes item=fruitsdelight:hamimelon_popsicle n=0\b
 reject verb=\S+ .*done=0
 look makes fruitsdelight:hamimelon_seeds lists a recipe; the uses lines of the slice include that seeds recipe; Delightful's two popsicle recipes are in the popsicle list
 ## SQ-CM-03
+@family server/load/food
 @group same
 @commands `#creativeengineering:exotic_fruit` holds `delightful:cantaloupe_slice`; `#forge:seeds` holds `fruitsdelight:hamimelon_seeds`; `#forge:pasta` holds `veggiesdelight:potato_noodle`
 @pass Existing test: MG-43
@@ -134,6 +137,7 @@ expect verb=potion potion=creativebrewing:phantom_bane ingredient=minecraft:glow
 bootreject \[(CE|creativecommon) potions\].*(error|Error)
 reject verb=\S+ .*done=0
 ## SQ-CM-08
+@family server/worldgen/features
 @phase worldgen
 @group new world
 @commands Echo set on a player (or fake player): Night Vision and Phantom Bane amplifier 0
@@ -168,6 +172,7 @@ reject tactical_fishing:fishing_creativeengineering_powdered_sugar_bucket
 reject verb=\S+ .*done=0
 
 ## SQ-CM-09
+@family server/worldgen/features
 @phase worldgen
 @group B (new world)
 @commands `/place feature creativedelight:wild/mini_cantaloupe` in a desert 10 times: Mini Cantaloupe blocks on sand / red sand / terracotta; biome tag `creativedelight:wild_crops/cantaloupe` lists deserts and badlands, no savanna
@@ -199,6 +204,8 @@ look the reg line names the Mini Cantaloupe block; if it is not fruitsdelight:ha
 
 @@section 2
 @@title Food batch: powdered sugar, batter, meals, coasters, 2026-10-29 ([food.md](../food.md) 3.13, 3.15; [briefs/dishes_meals.md](../briefs/dishes_meals.md); [kitchen.md](../kitchen.md) 2.3)
+@@family server/data/food
+@@feature dishes_meals food kitchen
 @@date 2026-10-29
 @@jars creativecommon creativedelight
 @@sources feature_writeup/food.md feature_writeup/briefs/dishes_meals.md feature_writeup/kitchen.md
@@ -303,6 +310,7 @@ expect verb=makes item=neapolitan:strawberry_banana_smoothie n=0
 reject verb=\S+ .*done=0
 
 ## SQ-KT-21 | coaster accepts modeled drinks and food, refuses others (fake player)
+@family server/player/food
 @group A
 @commands boot with current kubejs
 @pass latest.log has `[placeable] ... placeable_on_coaster=` with the new count and no `not item ids` warning; a Coaster accepts `vinery:red_wine`, `farmersdelight:hamburger`, `farmersrespite:long_black_tea`, refuses `fruitsdelight:apple_jelly`, `goldenfood:golden_cookie`
@@ -384,6 +392,8 @@ reject verb=\S+ .*done=0
 
 @@section 3
 @@title CD members 22 to 24, 2026-10-29 ([creative_delight.md](../creative_delight.md) 31)
+@@family server/data/food
+@@feature creative_delight
 @@date 2026-10-29
 @@jars creativecommon creativedelight
 @@sources feature_writeup/creative_delight.md
@@ -466,6 +476,7 @@ look client half (JEI item list in wood order) stays open: CQ row / client run
 reject verb=\S+ .*done=0
 
 ## SQ-CM-34
+@family server/load/food
 @group A
 @commands after the repackedStorage install; mod list
 @pass Storage Delight shows as "Storage Delight (Creative Delight)"
@@ -499,6 +510,7 @@ look both tags hold raw calamari; takoyaki (miners_delight) takes calamari in bo
 reject verb=\S+ .*done=0
 
 ## SQ-CM-36
+@family server/player/food
 @group A
 @commands same boot; recipe probe, `/fgdtest all`, then a client
 @pass `create_central_kitchen:truffle_pie` is an item (Truffle Pie, chocolate pie sprite) that places CCK's truffle pie block; `creativedelight:baking/truffle_pie` exists and takes `fungidelight:truffle`; the placed pie gives truffle pie slices; `/fgdtest` oven truffle pie PASS; no `[NCH] ceBaking ... truffle_pie` error and no `truffle_pie` in the item_dict missing-id list
@@ -522,6 +534,8 @@ look the /fgdtest oven truffle pie line is PASS; Truffle Pie name and the chocol
 
 @@section 4
 @@title SQ-CM Composters in 12 more woods, 2026-11-21 ([composting.md](../composting.md) 3, CM-10 to CM-15; [plan_wood_bucket_batch_1121.md](../plan_wood_bucket_batch_1121.md) R8, R17, R20; TODO `farming/composting #3`)
+@@family server/blocks/farming
+@@feature composting
 @@date 2026-11-21
 @@reviewed 2026-11-24
 @@jars creativecommon creativecompat creativedelight
@@ -532,6 +546,7 @@ look the /fgdtest oven truffle pie line is PASS; Truffle Pie name and the chocol
 @@text
 @@table
 ## SQ-CM-37 | recipes: 7 slabs -> that wood's composter; vanilla's slab recipe kept; each wood composter -> vanilla composter; tags
+@family server/data/farming
 @group A
 @commands `/cdevtest makes` each `creativedelight:<wood>_composter` and `minecraft:composter`; `/cdevtest tag item creativedelight:composters`; `/cdevtest tag block minecraft:mineable/axe`
 @pass each wood composter has one shaped recipe; `minecraft:composter` is made by vanilla's `minecraft:composter` recipe and by 12 shapeless recipes (one per wood composter); the composters tag has 13 (vanilla + 12); the 12 are axe-mineable
@@ -576,6 +591,7 @@ reject \[cdevtest\] .*done=0
 look the shaped lines take 7 slabs of that wood in the composter shape (rdetail one, e.g. the spruce id); the 12 shapeless ones take one wood composter each
 
 ## SQ-CM-38 | a Warped Composter uses the shared table: pies always, seeds sometimes, level 7 turns ready, bone meal out
+@family server/player/farming
 @group A
 @commands \`creativedelight:warped_composter\`: \`/cdevtest use\` 7 times with a pumpkin pie, \`/cdevtest tickwarp 40\`, \`/cdevtest state\`, \`/cdevtest use\` empty-handed, \`/cdevtest items\`; a second one: 30 clicks with wheat seeds; a vanilla composter the same 30 seeds; a pumpkin pie used sneaking on top of a stone places the Farmer's Delight pie
 @pass the 7 pies give level 7 (one level each), after the tick level 8; the empty-hand click gives 1 bone meal and level 0; the seeded warped and vanilla composters both end above level 0 and below 8 (about 3 in 10 succeed); the sneaking pie use places \`farmersdelight:pumpkin_pie\` on the stone
@@ -706,6 +722,8 @@ reject \[cdevtest\] .*done=0
 
 @@section 5
 @@title CQ-CM Composters client half, 2026-11-21 (same section; [composting.md](../composting.md) CM-10, CM-14)
+@@family client/tooltips/farming
+@@feature composting
 @@date 2026-11-21
 @@reviewed 2026-11-24
 @@jars creativecommon creativecompat creativedelight
@@ -780,6 +798,8 @@ look shots: 12 distinct woods next to vanilla's, fill at level 4 and the ready t
 
 @@section 6
 @@title SQ-CM wave 2 carve: composters moved to Creative Delight, old ids swapped, 2026-11-24 ([composting.md](../composting.md) 3; [plan_wave2_publish.md](../plan_wave2_publish.md) W2-9; TODO `creative-common-publish #18`)
+@@family server/jarsets/farming
+@@feature composting
 @@date 2026-11-24
 @@jars creativecommon creativecompat creativedelight
 @@sources feature_writeup/composting.md development/creativeDelight/src/main/java/com/SaintAlfonzo/creativedelight/farm/composter development/creativeDelight/src/main/resources/data/creativedelight/swaps/common_composters.json kubejs/data/creativedelight/kubejs/creativedelight/composters.js
@@ -826,6 +846,8 @@ look recipe from 7 spruce slabs (rdetail line); composters tag 13, the Common ta
 
 @@section 7
 @@title SQ-CM old-id composter save: Common 1.2.0 writes it, the full pack reads it, 2026-11-24 ([composting.md](../composting.md) 3; [plan_wave2_publish.md](../plan_wave2_publish.md) W2-9; TODO `creative-common-publish #18`)
+@@family server/worldgen/features
+@@feature composting
 @@date 2026-11-24
 @@jars creativecommon creativecompat creativedelight
 @@sources feature_writeup/composting.md development/creativeDelight/src/main/resources/data/creativedelight/swaps/common_composters.json

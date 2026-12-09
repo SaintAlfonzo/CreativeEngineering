@@ -3,6 +3,8 @@
 
 @@section 1
 @@title SQ-SH shields on a server: live durability, a shield breaking, barbed pane ticks ([shields.md](../../../../feature_writeup/shields.md) 7)
+@@family server/player/gear
+@@feature shields
 @@date 2026-12-04
 @@reviewed 2026-12-04
 @@jars creativeequipment
@@ -13,6 +15,7 @@
 @@table
 
 ## SQ-SH-07 | `[shields.copper] durability` changed while the server runs: the copper shield's max durability follows without a restart (SH-20)
+@family server/jarsets/gear
 @group A
 @commands `/cdevtest item creativeequipment:copper_shield`; set `[shields.copper] durability = 50` in the toml (own config watcher); read again; put the old value back and read again
 @pass max_damage 242 (or the config's value) first, 50 after the edit, the old value after the restore; no restart. The config screen half (client) uses the same `ShieldConfig.durability`; it is a hand check

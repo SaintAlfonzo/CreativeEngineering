@@ -6,6 +6,8 @@
 
 @@section 1
 @@title SQ-SNP Sneak pickup of Supplementaries sacks, 2026-11-21 ([storage_audit.md](../storage_audit.md) 7, SB-10 to SB-14; [plan_wood_bucket_batch_1121.md](../plan_wood_bucket_batch_1121.md) P2 item 2, D6; TODO `items/storage-and-item-loss #12`)
+@@family server/player/gameplay
+@@feature storage_audit
 @@date 2026-11-21
 @@reviewed 2026-11-24
 @@jars creativecompat
@@ -176,6 +178,8 @@ reject \[cdevtest\] .*done=0
 
 @@section 3
 @@title SQ-SNP sack sneak pick-up moved to Creative Compat, 2026-11-24 ([storage_audit.md](../storage_audit.md) 7; TODO `creative-common-publish #17`)
+@@family server/worldgen/features
+@@feature storage_audit
 @@date 2026-11-24
 @@jars creativecompat
 @@sources feature_writeup/storage_audit.md development/creativeCompat/src/main/java/com/SaintAlfonzo/creativecompat/storage/SneakPickup.java

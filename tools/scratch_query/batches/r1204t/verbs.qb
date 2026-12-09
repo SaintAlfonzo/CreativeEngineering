@@ -1,6 +1,8 @@
 # Live check of the Creative Devtools and perfBot verbs of generators-and-tests #33, #37, #38, #51 (plan_scratch_testing step 3)
 
 ## SQ-TX-40 | sleep, wake and trades on a Minecraft Comes Alive villager
+@family server/worldgen/structures
+@feature creative_devtools
 @group B
 @pass the villager sleeps in the bed, has "slept recently", wakes, lists its trades
 > forceload add 0 0
@@ -22,6 +24,8 @@ expect verb=wake .*was=true sleeping=false
 expect verb=trades .*offers=[1-9]
 
 ## SQ-TX-41 | a farming chore for a Minecraft Comes Alive villager
+@family server/worldgen/structures
+@feature creative_devtools
 @group B
 @pass the chore is taken and dropped
 > forceload add 0 0
@@ -34,6 +38,8 @@ expect verb=chore .*chore=HARVEST
 expect verb=chore .*chore=NONE
 
 ## SQ-TX-42 | lootroll and waituntil
+@family server/worldgen/features
+@feature creative_devtools
 @group B
 @pass counts by item; the wait ends ok when the block comes and timeout when it does not
 > forceload add 0 0
@@ -47,6 +53,8 @@ expect verb=lootroll .*rolls=200 .*items=
 expect verb=waituntil end=ok
 
 ## SQ-TX-43 | bot answers teleports and empties a bucket against a block
+@family server/worldgen/features
+@feature creative_devtools
 @group B
 @pass the bot's position updates after a teleport, the bucket places water
 > forceload add 0 0

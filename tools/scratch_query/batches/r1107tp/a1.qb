@@ -4,6 +4,8 @@
 pace 1
 
 ## SQ-TP-01a | boot with the donor present
+@family server/load/gameplay
+@feature immersive_portals
 bootexpect Done \(
 shell grep -hiE "tempad" logs/latest.log | grep -iE "error|exception|fail|warn" | head -20; echo "errlines=$(grep -hiE 'tempad' logs/latest.log | grep -ciE 'error|exception|fail')"
 > datapack list
@@ -12,6 +14,8 @@ expect tempad_upstream
 look no tempad error lines; tempad_upstream_data in the datapack list
 
 ## SQ-TP-02 | phase 1 recipes, forge tags, new-location upgrade absent
+@family server/jarsets/gameplay
+@feature immersive_portals
 > zq rdetail tempad:
 waitlog \[zq\] done 60
 expect tempad:tempad
@@ -25,6 +29,8 @@ shell grep -hE "\[zq\]" logs/latest.log | grep -E "tempad:(tempad|chronon_cell|c
 look inputs use forge: tags (ender pearls, quartz, tinted glass) or items; no c: tags
 
 ## SQ-TP-10 | phase 2 recipes and items
+@family server/load/gameplay
+@feature immersive_portals
 expect tempad:card_cheap
 expect tempad:card_expensive
 expect tempad:location_card_clean
@@ -36,6 +42,8 @@ shell grep -hE "Error|Couldn't|Unknown|Parsing error" logs/latest.log | grep -iE
 look card wallet with forge:leather; no tempad recipe/tag errors
 
 ## SQ-TP-18a | phase 4 compat boot (Curios, FTB Teams, WTHIT present), recipes
+@family server/load/gameplay
+@feature immersive_portals
 bootreject (ClassNotFound|NoClassDefFound).*tempad
 expect tempad:knowledge_projector
 expect tempad:knowledge_repository_upgrade
@@ -44,6 +52,8 @@ shell grep -hE "tempad" logs/debug.log | grep -iE "curios" | head -10
 look debug log drops data/tempad/curios but keeps data/curios/tags
 
 ## SQ-TP-27a | every recipe, every item registered and giveable
+@family server/data/gameplay
+@feature immersive_portals
 > pbot spawn qa 0 -60 0 minecraft:overworld creative
 sleep 3
 > give qa tempad:location_card

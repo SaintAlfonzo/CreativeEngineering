@@ -4,6 +4,8 @@
 
 @@section 1
 @@title SQ-BRA BlockRunner audit, 2026-11-10 ([blockrunner.md](../blockrunner.md) sections 2, 6, 7; TODO `gameplay/blockrunner #2`, `#5`)
+@@family server/load/gameplay
+@@feature blockrunner
 @@date 2026-11-10
 @@jars creativecompat creativedevtools
 @@sources feature_writeup/blockrunner.md
@@ -45,6 +47,7 @@ shell python3 $INST/tools/blockrunner_scan.py --audit kubejs/exported/surface_au
 look untiered list empty (exit=0)
 
 ## SQ-BRA-04 | tier tag members
+@family server/data/gameplay
 @group A
 @commands Tag probes: `/execute if block` or block tag dump for `framedblocks:framed_cube` and `copycats:copycat_block` in `#blockrunner:surface/camouflage`; `create_confectionery:chocolate_bricks` in `confectionery`; `metalfences:*` in `metal`; `create:mechanical_press` in `machinery`; `handcrafted:oak_counter_1` in `furniture`; `vintagedelight:strawberry_jam_block` in `very_sticky`; `upgrade_aquatic:coralstone` in `natural_smooth`
 @pass each in that tier
@@ -81,6 +84,7 @@ expect \[cdevtest\] verb=tag kind=block tag=blockrunner:surface/camouflage n=([3
 reject \[cdevtest\] .*(done=0|error=)
 
 ## SQ-BRA-05 | speed modifiers, set 1
+@family server/blocks/gameplay
 @group A
 @commands `/attribute @s minecraft:generic.movement_speed modifier value get 23237052-61ad-11eb-ae93-0242ac130002` standing on a Neapolitan chocolate brick, an Upgrade Aquatic kelpy stone brick, a Vintage jam block, a crafting table (BR-63) The bot stands on a full block from the start (spawned on its surface, y -60): a bot that lands on one is never re-read (no client move packet).
 @pass -0.015, +0.025, -0.055, no modifier
@@ -138,6 +142,8 @@ expect Attribute Speed for entity br918 has no modifier
 
 @@section 2
 @@title SQ-BRA part 2 and CQ-NCR, gap sweep 2026-11-11 (unreleased changelog against the queue; [blockrunner.md](../blockrunner.md) BR-63, BR-65, BR-66; TODO `gameplay/blockrunner #2`, `#5`)
+@@family server/blocks/gameplay
+@@feature blockrunner
 @@date 2026-11-11
 @@jars creativecompat creativedevtools
 @@sources feature_writeup/blockrunner.md

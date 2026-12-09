@@ -4,6 +4,8 @@
 
 @@section 1
 @@title Census biome ties, 2026-10-27 ([locate.md](../locate.md) 3.6, TODO `structures/testing #4`)
+@@family server/worldgen/structures
+@@feature locate
 @@phase worldgen
 @@date 2026-10-27
 @@jars creativecompat creativeworldgen tempad
@@ -96,6 +98,8 @@ look audit header "dump yes", unclassified below 650, minecraft:netherite_scrap 
 
 @@section 3
 @@title SQ-IP Item physics families and surface floating, 2026-11-25 ([item_physics.md](../item_physics.md) 9.7, 10.5, TODO `items/item-physics #2`, `#6`)
+@@family server/entities/gameplay
+@@feature item_physics
 @@date 2026-11-25
 @@jars creativecompat
 @@sources feature_writeup/item_physics.md development/creativeCompat/src/main/java/com/SaintAlfonzo/creativecompat/itemphysic/ItemSurfaceFloat.java kubejs/data/creativecompat/kubejs/tags/item_physics_tags.js tools/item_physics_audit.py
@@ -108,6 +112,7 @@ look audit header "dump yes", unclassified below 650, minecraft:netherite_scrap 
 @@text
 @@table world
 ## SQ-IP-17 | family tags load: every family tag non-empty, floats / skims / lavaproof / lava_sinks filled
+@family server/load/gameplay
 @group A
 @commands `/dumptags item`; on the host count `creativecompat:physics/family/*`, `physics/floats`, `physics/skims`, `physics/lavaproof`, `physics/lava_sinks` in `kubejs/exported/tags/item_tags.json`
 @pass 24 family tags present (wood and metal over 4,000 each); `physics/skims` over 1,500; `physics/floats` over 7,000; `physics/lava_sinks` over 2,000; no `item_physics_tags` error in latest.log
@@ -207,6 +212,7 @@ expect IP20 planks in the snow
 look planks about -59.875 (Snow! Real Magic collision; -59.75 without it)
 
 ## SQ-IP-21 | fire: firework rocket pops without block damage, ice burns, iron ingot survives a campfire
+@family server/jarsets/gameplay
 @group A
 @commands campfire at 360 -60 300 on stone; summon `firework_rocket`, `ice`, `iron_ingot` items onto it; wait 5 s
 @pass rocket gone with a small explosion, campfire and stone still there; ice gone (R2 burns); iron ingot alive
@@ -236,6 +242,8 @@ look explosion particles; no crater
 
 @@section 2
 @@title SQ-IP Immersive Portals changes: Nether portal failure, Dark Fire, fog, opaque gun portals, despawn, mirrors, 2026-11-07 ([plan_portal_changes.md](../plan_portal_changes.md) 6, TODO `gameplay/tnt-and-portal #17..#24`)
+@@family server/player/gameplay
+@@feature nether_portal
 @@date 2026-11-07
 @@jars creativecompat tempad
 @@sources feature_writeup/old_plans_need_execute/plan_portal_changes.md
@@ -317,6 +325,7 @@ count \[cdevtest\] verb=state pos=12[0-4][01],-(60|58),1000 state=minecraft:cryi
 look all ten edge-middle reads crying obsidian (corners stay obsidian: the converter takes only frame blocks beside the interior); soul fire inside each; small frame 1240 too (row: its portal blocks gone)
 
 ## SQ-PRT-02 | Dark Fire: IP portal entity pair in a valid frame (Overworld and Nether), frame stays obsidian, L frame does not light
+@family server/nether/player
 @group A
 @commands #18 Dark Fire in a valid 4x5 frame (Overworld), then in an L-shaped frame, then in the Nether; `/data get entity @e[type=imm_ptl_core:nether_portal_new,limit=2,sort=nearest]`; walk `qa` through
 @pass an IP Nether portal entity pair, no vanilla portal blocks; frame stays obsidian; the Nether side gets a generated frame with no crying obsidian; the L shape does not light; `qa` arrives in the Nether without a load screen (client: CQ-PRT-01)
@@ -490,6 +499,7 @@ expect Test passed, count: 51\b
 look 52 walls (29 #creativecompat:mirror_glass, 23 _panes, x 1200 to 1455 at z 1075, frosty glass and pane used sneaking); a count under 52: find which wall has none with `execute positioned <x+1> -59 1075 if entity @e[type=imm_ptl_core:breakable_mirror,distance=..3]`; flint and steel has 64 uses (52 needed)
 
 ## SQ-PRT-04 | gun portals go on logout and on dimension change; a new shot places a fresh pair
+@family server/blocks/gameplay
 @group A
 @commands #24 `qa` places both gun portals; `qa` logs out (kick); log in, shoot a new pair, change dimension (`/execute in minecraft:the_nether run tp qa 0 100 0`); back, shoot a pair, die in another dimension and respawn
 @pass portals gone at once on logout and on dimension change; after each a new shot places a fresh pair; after the respawn case they go within one heartbeat (10 s)

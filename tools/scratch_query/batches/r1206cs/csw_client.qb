@@ -9,6 +9,8 @@
 
 @@section 1
 @@title csw client: tooltips, JEI, HUD, visuals (r1206cs)
+@@family client/world/gameplay
+@@feature cold_sweat
 @@phase client
 @@date 2026-12-06
 @@reviewed 2026-12-06
@@ -95,6 +97,7 @@ do {"tooltip_text": "minecraft:beetroot_soup", "allow_fail": true}
 look CSW-42b: the READ lines of the stews show "Warming food" when they are in #creativeelements:food/warm (cdevtest tag in CSW-42 lists the tag)
 
 ## CQ-CSW-13 | Ice Resistance forms in JEI: potion, splash, lingering, tipped arrow (and potion bucket)
+@family client/jei/gameplay
 @group client
 @commands JEI search "Ice Resistance"
 @pass at least four results (potion, splash, lingering, tipped arrow); LOOK: durations 3:00 and 6:00 in the shot, a potion bucket form
@@ -109,6 +112,7 @@ do {"jei_search": "", "allow_fail": true}
 look CQ-CSW-13: jei_ice_resistance lists the forms; hover durations 3:00 and 6:00
 
 ## CQ-CSW-17 | Unit option: unit in creativeelements-client.toml takes each value and saves
+@family client/jei/gameplay
 @group client
 @commands for CELSIUS, FAHRENHEIT, KELVIN, RAW, PLUS_MINUS: `qrun.py toml config/creativeelements-client.toml temperature unit VALUE`, wait 3 s, read the file back
 @pass the file keeps each value (no correction back to the default); `[creativecommon] creativeelements-client.toml reloaded` in the client log when Common watches the file. LOOK: the HUD hover numbers use the unit (CSW-32b)
@@ -118,6 +122,7 @@ shell for u in CELSIUS FAHRENHEIT KELVIN RAW PLUS_MINUS; do python3 "$INST/tools
 look CQ-CSW-17: shell.txt shows each value kept (last PLUS_MINUS, the default)
 
 ## CQ-CSW-25 | Level effect hover: each of the six level effects in the inventory shows its JEED text
+@family client/jei/gameplay
 @group client
 @commands survival; for each level `effect give @s creativeelements:<level> 60 0`, effects read at once, inventory shot
 @pass each effect is read right after the give (it may be taken off within a second: a comfortable body sets no level effect; doc vs code, see csw.qb CSW-25); LOOK: the hover lists the level's penalties, the milder levels' ones and the trade-off (owner)
@@ -331,6 +336,7 @@ do {"macro": "clean_shot_end"}
 look CSW-34: frost_in_snow overlay at the depth's stage; frost_out_5s still there; frost_out_20s gone (owner; skins and armor variants by hand)
 
 ## CQ-CSW-50 | Heat-treated glass: sparkle in a dark room, looks like clear glass, JEI recipe
+@family client/jei/gameplay
 @group client
 @commands place creativeelements:heat_treated_glass in a closed dark room, shots; JEI recipe screen
 @pass LOOK: a white wax-off sparkle now and then outside its faces; clear-glass look; JEI shows 8 glass + 1 diamond grit
@@ -380,6 +386,7 @@ do {"macro": "clean_shot_end"}
 look CSW-51: soul_fire_row: the soul fire points down, the rest normal (owner)
 
 ## CQ-CSW-52 | Dirty glass and shatter, seen: panes stay joined; shatter sound
+@family client/jei/gameplay
 @group client
 @commands a glass block, a stained glass block and a 3-pane row with fire beside each; a glass wall with lava 2 blocks off; shots
 @pass LOOK: dirty glass and a dirty pane still joined to its neighbors; the wall breaks with the glass sound into shards (states are checked in csw.qb CSW-52)
@@ -443,8 +450,60 @@ do {"macro": "clean_shot_end"}
 look CSW-53b: the five WTHIT shots read as the pass says (owner)
 
 ## CSW-05 | Sewing Table: sew goat fur onto an iron chestplate -> insulation tooltip; survives a netherite smithing upgrade
+@family client/screens/gear
 @group client
 @commands Sewing Table GUI: iron chestplate plus goat fur; tooltip; smithing to netherite
 @pass insulation tooltip on the chestplate, kept after the upgrade
 @fails Cold Sweat sewing (insulation NBT), the smithing carry
-@draft the Sewing Table is a menu craft whose slot layout and result slot are not known to the capture driver (no widget or slot map yet); owner in game, or a later runner maps its slots with `widgets` / `slot_item` first
+@reviewed 2026-12-08
+# 2026-12-08 steps written: SewingContainer slots 0 armor, 1 insulation, 2 result, then the player's main 3 to 29 and
+# hotbar 30 to 38; Armor Trims' smithing table: 0 template, 1 base, 2 material, 3 result, hotbar 31 to 39
+# (C3_crafting.qb CQ-LB-05). The insulation tag name is read from the result's nbt, then looked for after smithing
+do {"macro": "clean_shot"}
+do {"cmd": "execute in minecraft:overworld run tp @s 503 100 3", "allow_fail": true}
+do {"wait": 40}
+do {"cmd": "execute in minecraft:overworld run fill 500 99 0 512 99 6 minecraft:stone", "allow_fail": true}
+do {"cmd": "execute in minecraft:overworld run fill 500 100 0 512 104 6 minecraft:air", "allow_fail": true}
+do {"cmd": "execute in minecraft:overworld run setblock 502 100 3 cold_sweat:sewing_table", "allow_fail": true}
+do {"cmd": "execute in minecraft:overworld run setblock 508 100 3 minecraft:smithing_table", "allow_fail": true}
+> clear @s
+> item replace entity @s hotbar.0 with minecraft:iron_chestplate 1
+> item replace entity @s hotbar.1 with cold_sweat:goat_fur 1
+> item replace entity @s hotbar.2 with armor_trims:netherite_upgrade_smithing_template 1
+> item replace entity @s hotbar.3 with minecraft:netherite_ingot 1
+do {"look": {"from": "502.5 101.6 5.5", "at": [502.5, 100.5, 3.5]}}
+do [{"slot": 8}, {"use": "block"}, {"wait": 10}]
+do {"screen_info": true}
+do {"slot_item": 30, "expect": "minecraft:iron_chestplate"}
+do {"click_slot": 30}
+do {"click_slot": 0}
+do {"click_slot": 31}
+do {"click_slot": 1}
+do {"wait": 5}
+do {"slot_item": 0}
+do {"slot_item": 1}
+do {"slot_item": 2, "expect": "minecraft:iron_chestplate .*nbt"}
+shot sewing
+do {"click_slot": 2, "shift": true}
+do {"wait": 5}
+do {"screen": "close"}
+do {"held": true, "expect": "main minecraft:iron_chestplate"}
+do {"tooltip_text": "held"}
+shot sewn_tooltip
+do {"look": {"from": "508.5 101.6 5.5", "at": [508.5, 100.5, 3.5]}}
+do [{"use": "block"}, {"wait": 10}]
+do {"click_slot": 33, "shift": true}
+do {"click_slot": 39, "shift": true}
+do {"click_slot": 34, "shift": true}
+do {"wait": 5}
+do {"slot_item": 3, "expect": "minecraft:netherite_chestplate .*nbt"}
+do {"click_slot": 3, "shift": true}
+do {"wait": 5}
+do {"screen": "close"}
+do {"held": true, "expect": "main minecraft:netherite_chestplate"}
+do {"tooltip_text": "held"}
+shot upgraded_tooltip
+do {"macro": "clean_shot_end"}
+> clear @s
+> fill 500 99 0 512 104 6 minecraft:air
+look CSW-05: the sewing result's nbt (READ slot_item 2) carries the insulation tag and the same tag is in the netherite result (READ slot_item 3); both tooltips (READ tooltip_text, shots) show the insulation line

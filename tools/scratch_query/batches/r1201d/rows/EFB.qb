@@ -4,6 +4,8 @@
 
 @@section 1
 @@title SQ-EFB Earth fill on the placed blocks: water, air and earth replaced, 2026-11-02 ([structure_tuning.md](../structure_tuning.md) 3.8, 3.13, 3.28 to 3.30, 7.3.1, 7.5; TODO `structures/earthfill`, `structures/terrain #2`)
+@@family server/worldgen/structures
+@@feature structure_tuning
 @@phase worldgen
 @@date 2026-11-02
 @@jars creativeworldgen

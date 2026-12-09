@@ -3,6 +3,8 @@
 
 @@section 1
 @@title SQ-PO / CQ-PO Burrowing brews, Automatic Brewing and IE potion pages, 2026-12-04 ([potions.md](../../../../feature_writeup/potions.md) 7)
+@@family server/load/effects
+@@feature potions
 @@date 2026-12-04
 @@reviewed 2026-12-04
 @@jars creativebrewing creativecommon creativedelight
@@ -29,6 +31,7 @@ look the shell lines: `Automatic Brewing: rebuilt N recipes` with N > 0 and the 
 reject \[cdevtest\] .*(done=0|error=)
 
 ## CQ-PO-01 | JEI potion pages: Automatic Brewing with pack potions and no duplicates, dragon's breath fluid, IE potion pages, fluid tooltips, fluid list, bundles; JEED Burrowing (PO-08, PO-09, PO-11, PO-19, PO-20, PO-21, PO-23, PO-27 JEED half)
+@family client/jei/effects
 @group client
 @commands JEI: uses of an iron block and of the dragon's breath fluid (Automatic Brewing), recipes of a long lava vision potion; categories Automated Potion Mixing, Lingerification, Bottling Machine, IE Mixer, IE Refinery; hover their fluid slots; search `Potion of` and `@create`; Spout and Item Drain pages of a potion bundle; JEED search Burrowing and Weak Stomach
 @pass PO-21: `jei_search "Potion of"` lists `create:potion` stacks and no `flowing_` id; LOOK PO-08: awkward + iron block -> Resistance on the Automatic Brewing page; PO-09: one recipe per bottle type for long lava vision; PO-11: splash Swiftness + dragon's breath fluid -> lingering on Automatic Brewing (heated); PO-19: "Automated Potion Mixing" with the IE Mixer as catalyst, "Lingerification" with the Refinery, no potion recipes on IE's own Mixer and Refinery pages; PO-20: fluid slot tooltips name the potion and its effect ("Resistance (3:00)"); PO-23: no Spout recipe filling a potion bundle, the Item Drain page shows 750 mB for a full bundle; PO-27: JEED shows the Burrowing and Weak Stomach descriptions; the in-world mixer brews of PO-08 and PO-11 by hand

@@ -2,6 +2,8 @@
 pace 1
 
 ## SQ-WO-10r | timer and trust survive the restart (compare the value with SQ-WO-10)
+@family server/data/mobs
+@feature wise_oak
 > forceload add 270 290 900 320
 sleep 8
 > pbot spawn G 280 -60 280 minecraft:overworld survival

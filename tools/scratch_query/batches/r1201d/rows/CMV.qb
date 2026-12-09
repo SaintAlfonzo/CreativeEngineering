@@ -4,6 +4,8 @@
 
 @@section 1
 @@title SQ-CMV Creative Common mixin version gates and manifest, 2026-11-05 ([creative_engineering.md](../creative_engineering.md) 7.1, TODO `creativecommon/publish #1`)
+@@family server/worldgen/features
+@@feature creative_engineering
 @@date 2026-11-05
 @@jars creativecommon creativeengineering
 @@sources feature_writeup/creative_engineering.md
@@ -15,6 +17,7 @@
 @@text
 @@table
 ## SQ-CMV-01 | no tested-range WARN, no Common mixin apply error, all Common startup files loaded
+@family server/load/tech
 @group A
 @commands Boot the full pack: `grep -nE "outside the tested range\|Mixin apply.*creativecommon\|creativecommon.mixins.json.*(fail\|error)" logs/latest.log \| head`; `grep -n "creativecommon: .* files loaded" logs/kubejs/startup.log`
 @pass no line from the first grep; the startup line shows all Common files loaded
@@ -74,6 +77,8 @@ look shell.txt: advancements enabled = true, creative_menu disabled = false, no 
 
 @@section 2
 @@title SQ-CMV Creative Common mixin version gate above the tested range: Common alone plus Armor Trims reporting 1.4.0, 2026-11-19 ([creative_engineering.md](../creative_engineering.md) 7.1; moved out of section 1 by plan_rowfix_r1118 R4)
+@@family server/worldgen/features
+@@feature creative_engineering
 @@date 2026-11-05
 @@jars creativecommon
 @@sources feature_writeup/creative_engineering.md feature_writeup/plans_archive/plan_rowfix_r1118.md

@@ -3,6 +3,8 @@
 # Group A full pack superflat, as r1128gr s02 (MELT section 3). Run: qrun.py run OUT THIS RES.
 
 ## PRB-SALTPK-01 | packed ice and cryosol beside salt: state after randomtick and after tickwarp 600 steps to 6000
+@family server/blocks/pack
+@feature thirdparty_fixes
 @group A
 > forceload add 2240 2205 2280 2225
 > gamerule doFireTick false

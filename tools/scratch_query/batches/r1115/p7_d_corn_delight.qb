@@ -4,6 +4,7 @@
 pace 1
 
 ## P7-setup | gamerules, forceload, probe check (not a test row)
+@family server/setup
 bootexpect Done \(
 > gamerule doMobSpawning false
 > gamerule doDaylightCycle false
@@ -17,6 +18,8 @@ waitlog \[c3\] done 20
 waitlog \[zhh2\] done 20
 
 ## SQ-DEP-09b-corn_delight | corn_delight removed: Done, no ERR line naming it, its creativedelight:mods pack not listed, loot still gives items
+@family server/blocks/pack
+@feature creative_split
 bootreject Missing or unsupported mandatory
 shell echo "removed jars left in mods: $(ls mods | grep -cE '^(corn_delight-)')"
 shell test "$(ls mods | grep -cE '^(corn_delight-)')" = 0
@@ -32,6 +35,8 @@ shell grep -nE "Unknown loot table called" logs/latest.log | cut -c1-260 | head 
 look no ERR line naming corn_delight (Unknown loot table WARNs for <ns>:mod_items/corn_delight/... are fine); the pack is not listed
 
 ## SQ-CDW-01-corn_delight | (rerun 5.2) corn_delight removed, new level: no datapack error, level created, wild crop packs line
+@family server/load/farming
+@feature creative_delight
 bootexpect Done \(
 bootreject ^(?!.*json id corn_delight:).*(Failed to validate datapack|Unknown registry key|Errors in currently selected datapacks)
 shell grep -h "wild crop worldgen packs" logs/latest.log | cut -c1-300

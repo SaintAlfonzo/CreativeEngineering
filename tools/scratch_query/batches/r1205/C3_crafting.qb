@@ -7,6 +7,8 @@
 
 @@section 1
 @@title C3 crafting grids, smithing and inventory clicks (r1205)
+@@family client/world/food
+@@feature alcohol_part_b backpack_skins food_dictionary gear_tuning lunchboxes shields storage_audit
 @@date 2026-12-04
 @@reviewed 2026-12-04
 @@jars creativecommon creativeequipment creativedelight creativebrewing
@@ -15,6 +17,7 @@
 @@table
 
 ## CQ-LB-04 | Copper Lunchbox from 6 copper and an empty Bundle; a full Bundle refused; Iron upgrade keeps food, slots and name (LB-03, LB-04)
+@family client/tooltips/food
 @group client
 @commands crafting table; copper ingots in the ` A / ABA / AAA` shape with an empty Bundle in the middle, read the result; same with a Bundle holding a stone; then a renamed Copper Lunchbox holding 3 foods in slots 0, 2, 4 in the middle of 6 iron ingots, read the result
 @pass LB-03: result `solapplepie:lunchbox` with the empty Bundle; empty result with the full Bundle; LB-04: result `solapplepie:golden_lunchbox` whose NBT holds the same 3 foods in the same slots and the name `Picnic`
@@ -188,6 +191,7 @@ look skinned: a basket-look backpack in the result; skin_cleared: a plain backpa
 do {"macro": "clean_shot_end"}
 
 ## CQ-GR-49 | Elytra duplication in the crafting grid: plain elytra out, the enchanted one stays, the scale is used; a third item breaks it (GR-22)
+@family client/input/food
 @group client
 @commands crafting table: a part-damaged Unbreaking III elytra in grid slot 1 and a dragon scale in slot 2; read the result, take it, read the grid; then elytra + scale + a stick: read the result
 @pass result `minecraft:elytra` with no Enchantments and no Damage; after taking it slot 1 still holds the enchanted damaged elytra and slot 2 is empty; with the stick the result is empty
@@ -390,6 +394,7 @@ do {"screen": "close"}
 > clear @s
 
 ## CQ-VB-53 | Rack and Wine Box capacity lines, the Wine Box sneak line, the aging hint after them (VB-85)
+@family client/input/food
 @group client
 @commands tooltip reads of the oak 9x, 4x and single racks and the Wine Box
 @pass "Holds 9 wines (small only)", "Holds 4 wines (small or medium)", "Holds 1 wine (any size)", Wine Box "Holds 1 wine (small or medium)" and "Sneak right-click to open or close, with or without an item in hand"; each still has the aging hint line after the capacity line

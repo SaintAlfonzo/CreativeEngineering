@@ -7,6 +7,8 @@
 pace 2
 
 ## SQ-R31-BOT | fake player joins and reports
+@family server/player/tech
+@feature creative_engineering
 > gamerule sendCommandFeedback true
 > time set noon
 > pbot spawn qa 0 -60 0
@@ -15,12 +17,16 @@ expect ceperfbot ok
 reject (?i)exception
 
 ## SQ-LB-01 | netherite lunchbox resolves as an item entity
+@family server/entities/gear
+@feature lunchboxes
 > summon item 2 -55 2 {Item:{id:"solapplepie:netherite_lunchbox",Count:1b},NoGravity:1b}
 > execute if entity @e[type=item,nbt={Item:{id:"solapplepie:netherite_lunchbox"}}]
 expect Test passed
 > kill @e[type=item]
 
 ## SQ-WT-01 | WTHIT silk touch tag
+@family server/blocks/loot
+@feature wandering_trader
 > setblock 0 -50 0 minecraft:glass
 > execute if block 0 -50 0 #creativecommon:wthit/needs_silk_touch
 > setblock 0 -50 0 minecraft:iron_ore
@@ -35,12 +41,16 @@ count Test failed == 2
 reject \[wthit-silk-touch\].*(?i)error
 
 ## SQ-VL-00 | ladder in the villager ladder tag
+@family server/blocks/mobs
+@feature mob_block_tweaks
 > setblock 2 -50 0 minecraft:ladder
 > execute if block 2 -50 0 #creativeengineering:villager_ladders
 > setblock 2 -50 0 minecraft:air
 expect Test passed
 
 ## SQ-CS-02 | crop season type tags (each block passes its own type only)
+@family server/blocks/farming
+@feature crops
 > setblock 30 -61 30 minecraft:farmland
 > setblock 30 -60 30 minecraft:wheat
 > setblock 32 -61 30 minecraft:farmland
@@ -68,6 +78,8 @@ count Test passed == 4
 look order of the 16 answers in RES/rows/SQ-CS-02.log: pass on 1 (wheat temperate), 6 (tobacco warm_dry), 11 (melon stem warm_wet), 16 (cave vines cave); "Unknown block" for tobacco = id changed
 
 ## SQ-CS-08 | greenhouse glass tag
+@family server/blocks/farming
+@feature crops
 > setblock 30 -55 34 minecraft:glass_pane
 > execute if block 30 -55 34 #sereneseasons:greenhouse_glass
 > setblock 30 -55 34 immersiveengineering:insulating_glass
@@ -83,12 +95,16 @@ count Test passed == 4
 count Test failed == 1
 
 ## SQ-VS-04 | flower vine default state is fertile
+@family server/blocks/farming
+@feature vine_shearing
 > fill 10 -60 10 18 -53 10 minecraft:stone
 > setblock 18 -58 9 floralench:poppy_vine
 > execute if block 18 -58 9 floralench:poppy_vine[fertile=true]
 expect Test passed
 
 ## SQ-VS-05 | fake player shears a flower vine (VS-01 server half)
+@family server/player/farming
+@feature vine_shearing
 > setblock 12 -53 9 floralench:poppy_vine[south=true]
 > setblock 12 -54 9 floralench:poppy_vine[south=true]
 > setblock 12 -55 9 floralench:poppy_vine[south=true]
@@ -103,12 +119,16 @@ count Test passed == 2
 expect Damage: 1
 
 ## SQ-VS-08 | second shear does nothing (VS-03 server half)
+@family server/player/farming
+@feature vine_shearing
 > pbot use qa 12 -54 9 north
 > data get entity qa SelectedItem
 expect use PASS
 expect Damage: 1
 
 ## SQ-VS-06 | fake player caps weeping, twisting and kelp tips (VS-05, VS-06 server half)
+@family server/player/farming
+@feature vine_shearing
 > fill 20 -50 10 30 -50 10 minecraft:stone
 > setblock 22 -51 10 minecraft:weeping_vines[age=0]
 > setblock 28 -60 12 minecraft:twisting_vines[age=0]
@@ -126,6 +146,8 @@ expect Damage: 1
 count Test passed == 3
 
 ## SQ-VS-07 | cave vine with berries is picked, then capped (VS-07 server half)
+@family server/player/farming
+@feature vine_shearing
 > setblock 24 -51 10 minecraft:cave_vines[age=0,berries=true]
 > tp qa 24 -60 12
 > pbot use qa 24 -51 10 down
@@ -137,6 +159,8 @@ count Test passed == 2
 look order: pass, fail, pass (picked first, capped on the second use)
 
 ## SQ-VS-02 | sheared flower vine stays put, unsheared spreads (60 s at randomTickSpeed 300; also runs SQ-VS-03)
+@family server/blocks/farming
+@feature vine_shearing
 > setblock 10 -53 9 floralench:poppy_vine[south=true,fertile=false]
 > setblock 16 -53 9 floralench:poppy_vine[south=true]
 > setblock 20 -51 10 minecraft:weeping_vines[age=25]
@@ -154,6 +178,8 @@ count Test passed >= 4
 look the last answer (unsheared grew down) may fail if it spread sideways instead: zq count 13 -60 9 19 -53 9 floralench:poppy_vine in the next row decides
 
 ## SQ-VS-03 | weeping vine age 25 does not grow, age 0 does
+@family server/blocks/farming
+@feature vine_shearing
 > zq count 13 -60 9 19 -53 9 floralench:poppy_vine
 > execute if block 20 -52 10 minecraft:air
 > execute if block 26 -52 10 minecraft:weeping_vines_plant
@@ -161,6 +187,8 @@ count Test passed == 2
 look zq count of the unsheared vine area above 1 (VS-02 unsheared spread)
 
 ## SQ-DM-01 | dandelions mature on Rich Soil and Fertile Soil, not on grass
+@family server/blocks/food
+@feature veggies_delight
 > setblock -10 -61 10 farmersdelight:rich_soil
 > setblock -10 -60 10 minecraft:dandelion
 > setblock -13 -61 10 immersive_weathering:mulch_block
@@ -177,6 +205,8 @@ count Test passed == 2
 count Test failed == 1
 
 ## SQ-DM-03 | shears and knife on a Mature Dandelion (fake player, 20 uses each)
+@family server/player/food
+@feature veggies_delight
 > clear qa
 > tp qa -21 -60 10
 > pbot hold qa minecraft:shears
@@ -204,6 +234,8 @@ expect Damage: 20
 look leaves found 40 to 60 (2-3 each), dandelions about 10 (half the time); items the bot did not pick up lie at -20 -60 10
 
 ## SQ-WC-03 | watering can loads bone meal from the off hand
+@family server/blocks/farming
+@feature hearth_and_harvest
 > setblock -20 -61 -10 minecraft:farmland
 > setblock -20 -60 -10 minecraft:wheat[age=0]
 > tp qa -20 -60 -12
@@ -221,6 +253,8 @@ expect entity data: 61b
 look queue expects BonemealLevel:3, FertilizerItem minecraft:bone_meal, 61 bone meal left; record what a charged use spent
 
 ## SQ-WC-05 | watering can soaks a 3x3 of farmland and mulch
+@family server/player/farming
+@feature hearth_and_harvest
 # no random ticks: dry farmland loses moisture 7 -> 6 within seconds (vanilla), which broke the 9-count
 > gamerule randomTickSpeed 0
 > fill -26 -61 -11 -24 -61 -9 minecraft:farmland[moisture=0]
@@ -245,6 +279,8 @@ count Successfully filled 9 block == 6
 look the second use (wheat over stone, nothing to soak) leaves the can at 15; an "Unknown property moisture" error = mulch property name differs
 
 ## SQ-AC-02 | full dragon set = 36 armor
+@family server/data/gear
+@feature gear_tuning
 > item replace entity qa armor.head with dragonloot:dragon_helmet
 > item replace entity qa armor.chest with dragonloot:dragon_chestplate
 > item replace entity qa armor.legs with dragonloot:dragon_leggings
@@ -254,6 +290,8 @@ sleep 2
 expect for entity qa is 36
 
 ## SQ-AC-03 | armor capped at 50
+@family server/load/gear
+@feature gear_tuning
 > attribute qa minecraft:generic.armor base set 100
 sleep 1
 > attribute qa minecraft:generic.armor get
@@ -262,6 +300,7 @@ sleep 1
 expect for entity qa is 50
 
 ## SQ-GF31-03 | Sputter cannot be built (new row)
+@family server/blocks/pack
 > setblock 45 -60 0 minecraft:barrel
 > tp qa 45 -60 2
 # a bot use on a barrel opens it (no sneak): setblock runs the same CarvedPumpkinBlock.onPlace pattern check
@@ -275,6 +314,8 @@ reject (?i)unknown entity|invalid
 look "Test failed" must come from the sputter check and "Test passed" from the pumpkin check
 
 ## SQ-KT-21 | coaster accepts modelled drinks and food, refuses others (fake player)
+@family server/player/food
+@feature kitchen
 > setblock 5 -60 -5 brewinandchewin:coaster
 > setblock 7 -60 -5 brewinandchewin:coaster
 > setblock 9 -60 -5 brewinandchewin:coaster
@@ -299,6 +340,8 @@ look "Test failed" must come from the sputter check and "Test passed" from the p
 look the first three coasters hold their item in the block entity data, the last two hold nothing (pbot use lines: SUCCESS / CONSUME vs PASS / FAIL)
 
 ## SQ-POT-06 | botanist house workbench holds a flower
+@family server/blocks/farming
+@feature flower_pots
 > forceload add 60 -100 140 -60
 sleep 5
 > place structure beautify:botanist_house_plains 70 -60 -80
@@ -310,6 +353,8 @@ reject Plant
 look find the benches (zq count prints how many); /data get block on each: Plant "minecraft:<flower>", never a wither rose; run 2-3 more placements for different flowers
 
 ## SQ-SVA-02 | the 17 Sky Village addon templates place
+@family server/blocks/worldgen
+@feature sky_village_addons
 > forceload add 100 100 400 220
 sleep 8
 > place template skyvillages:farmersdelight/sky_village_farmersdelight_farm_0 100 -40 100
@@ -337,6 +382,8 @@ look keg and wine press counts above 0; /data get block on one keg, press, shelf
 > forceload remove all
 
 ## SQ-MB-02 | monster box stays and records its wave (Normal difficulty, bot next to it)
+@family server/blocks/mobs
+@feature mooblooms
 > difficulty normal
 > setblock 20 -60 -20 quark:monster_box
 > tp qa 18 -60 -20
@@ -349,6 +396,8 @@ expect creativeengineering:wave
 look the wave list holds 5 to 8 UUIDs
 
 ## SQ-MB-03 | wave dead -> one reward stack, rest phase
+@family server/data/mobs
+@feature mooblooms
 # scratch-only: no mob drops, so the item count is the reward alone; bot leaves at once so the 200-tick cooldown
 # does not re-arm the box with the bot beside it (SQ-MB-04 needs phase 0 first) and the bot cannot pick up the reward
 > kill @e[type=minecraft:item]
@@ -365,6 +414,8 @@ expect Test passed, count: 1
 look until = game time + 72000 normally; this boot has cooldownTicks 200, so until = game time + 200
 
 ## SQ-MB-04 | cooldown ends, a new wave starts (cooldownTicks 200)
+@family server/data/mobs
+@feature mooblooms
 > tp qa 0 -60 0
 > kill @e[type=item]
 sleep 12
@@ -377,12 +428,16 @@ expect creativeengineering:phase": 1b
 > execute positioned 20 -60 -20 run kill @e[type=!minecraft:player,distance=..24]
 
 ## SQ-MB-05 | monster box mining tags
+@family server/load/mobs
+@feature mooblooms
 > execute if block 20 -60 -20 #minecraft:mineable/pickaxe
 > execute if block 20 -60 -20 #minecraft:needs_diamond_tool
 count Test passed == 2
 look hardness 25 per the changelog (queue row says 50): check with WTHIT in the client block (CQ-MB-08)
 
 ## SQ-MB-06 | Create drill cannot break it
+@family server/blocks/mobs
+@feature mooblooms
 > setblock 22 -60 -20 create:creative_motor[facing=west]
 > setblock 21 -60 -20 create:mechanical_drill[facing=west]
 sleep 30
@@ -392,6 +447,8 @@ look if the drill did not turn (motor facing wrong), set facing=east on the moto
 > fill 21 -60 -20 22 -60 -20 minecraft:air
 
 ## SQ-SG-02 | sheared grass does not spread (also sets up SQ-SG-03; 60 s at randomTickSpeed 300)
+@family server/blocks/interface
+@feature wthit_lines
 > fill -42 -57 20 -12 -57 36 minecraft:stone
 > fill -40 -56 30 -36 -56 34 minecraft:dirt
 > setblock -38 -56 32 minecraft:grass_block[fertile=false]
@@ -417,6 +474,8 @@ expect Successfully filled 24 block
 look the second fill (unsheared patch) reports fewer than 24
 
 ## SQ-SG-03 | sheared lush grass and grass slab do not spread
+@family server/blocks/interface
+@feature wthit_lines
 > fill -24 -56 30 -20 -56 34 minecraft:coarse_dirt replace farmersdelight:rich_soil
 > fill -18 -56 30 -14 -56 34 minecraft:coarse_dirt replace farmersdelight:rich_soil
 > fill -40 -56 22 -36 -56 26 minecraft:coarse_dirt replace vinery:dirt_slab
@@ -425,6 +484,8 @@ count Successfully filled 24 block == 2
 look order: sheared rich soil 24, unsheared fewer, sheared slab 24, unsheared fewer
 
 ## SQ-VG-01 | villager never leaves a fenced ring through a gate (closed, then open)
+@family server/entities/mobs
+@feature mob_block_tweaks
 # Peaceful (villager AI unchanged): the monster box waves of SQ-MB left zombies that killed the villager
 > difficulty peaceful
 > kill @e[type=!minecraft:player,type=!minecraft:item,distance=..300]
@@ -445,6 +506,8 @@ sleep 60
 count Test passed == 2
 
 ## SQ-VG-02 | villager walks through a closed Dramatic Doors tall oak door to its bed
+@family server/entities/mobs
+@feature mob_block_tweaks
 > fill 60 -60 -52 64 -57 -48 minecraft:stone hollow
 > fill 61 -60 -51 63 -58 -49 minecraft:air
 > setblock 62 -60 -52 minecraft:air
@@ -472,6 +535,8 @@ expect Test passed
 look the villager ends inside and the door state went open then closed; a tall door placed by setblock may need its upper parts (place it by hand in the client block if the first sample shows a broken door)
 
 ## SQ-VG-03 | tall iron door keeps it out
+@family server/entities/mobs
+@feature mob_block_tweaks
 > setblock 62 -60 -52 dramaticdoors:tall_iron_door[facing=south,third=lower,open=false]
 > setblock 62 -59 -52 dramaticdoors:tall_iron_door[facing=south,third=middle,open=false]
 > setblock 62 -58 -52 dramaticdoors:tall_iron_door[facing=south,third=upper,open=false]
@@ -483,6 +548,8 @@ sleep 60
 expect Test failed
 
 ## SQ-VL-01 | villager climbs a ladder to a bed on a platform
+@family server/entities/mobs
+@feature mob_block_tweaks
 # clear the SQ-VG beds and villagers first (they pulled the villager away on 10-31); tag the test villager
 > difficulty peaceful
 > kill @e[type=#zq:villagers]
@@ -504,6 +571,8 @@ end
 look Y rises along x 71 to -53 and the villager reaches the bed (last Pos y about -53)
 
 ## SQ-VL-02 | villager climbs down in the morning, no fall damage
+@family server/data/mobs
+@feature mob_block_tweaks
 > time set 1000
 repeat 20
 sleep 2
@@ -513,6 +582,8 @@ reject (?i)fell from a high place|hit the ground too hard
 look Y falls step by step in the ladder column, then it walks off at the bottom
 
 ## SQ-CS-06 | crop_seasons.json edit + /reload moves wheat (run last: /reload truncates the KubeJS log)
+@family server/load/farming
+@feature crops
 shell python3 -c "import json;p='kubejs/generation_scripts/worldgen/crop_seasons.json';d=json.load(open(p));b=d['blocks'];b['temperate'].remove('minecraft:wheat');b['cold'].append('minecraft:wheat');json.dump(d,open(p,'w'),indent=2)"
 > reload
 sleep 20

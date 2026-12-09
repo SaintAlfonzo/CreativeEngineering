@@ -3,6 +3,8 @@
 
 @@section 1
 @@title CQ-SH shields on a client: names, looks, tooltips, smithing NBT, JEI template pages ([shields.md](../../../../feature_writeup/shields.md) 7)
+@@family client/jei/gear
+@@feature shields
 @@date 2026-12-04
 @@reviewed 2026-12-04
 @@jars creativeequipment creativecompat

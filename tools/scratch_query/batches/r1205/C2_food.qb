@@ -4,6 +4,8 @@
 
 @@section 1
 @@title SQ-FO food in the world: eggs cooked in a smoker and on a campfire, powdered sugar recipes (r1205 row writer C2)
+@@family server/player/food
+@@feature food
 @@date 2026-12-04
 @@jars creativedelight creativecommon creativedevtools
 @@sources feature_writeup/food.md
@@ -38,6 +40,7 @@ reject verb=\S+ .*done=0
 > forceload remove 4192 4000 4223 4031
 
 ## SQ-FO-21 | powdered sugar: crushing, milling and mortar recipes, `#forge:sugar`, bucket recipes, no Tactical Fishing catch (FO-50, FO-51 server half)
+@family server/data/food
 @group A
 @commands `/cdevtest makes creativedelight:powdered_sugar`, `makes creativedelight:powdered_sugar_bucket`, `uses creativedelight:powdered_sugar_bucket`, `tagsof creativedelight:powdered_sugar`, `makes creativedelight:frosting`
 @pass FO-50: a `create:crushing` and a `create:milling` recipe from sugar (1 plus a 50% second, rdetail), a crafting recipe 3 sugar + mortar -> 4; `forge:sugar` in tagsof; frosting takes `#forge:sugar`. FO-51: a vacuumizing recipe (bucket + 4 sugar) makes the bucket and no 3-sugar one; bucket alone -> 8 powdered sugar (bucket stays), bucket + 8 powdered sugar -> bucket; no `tactical_fishing` use of the bucket
@@ -62,6 +65,8 @@ look rdetail: crushing and milling give 1 powdered sugar plus a 50% second; the 
 
 @@section 2
 @@title CQ-FO food by hand: can servings tooltip and config, flavor names at game start, JEI views, powdered sugar block; CQ-FDI books (r1205 row writer C2)
+@@family client/jei/food
+@@feature food food_dictionary
 @@date 2026-12-04
 @@jars creativedelight creativecommon creativecompat creativedevtools
 @@sources feature_writeup/food.md feature_writeup/food_dictionary.md

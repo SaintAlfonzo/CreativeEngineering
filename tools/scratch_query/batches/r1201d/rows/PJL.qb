@@ -4,6 +4,8 @@
 
 @@section 1
 @@title SQ-PJL pack jam line, 2026-11-03 ([recipes_cooking.md](../recipes_cooking.md) RC-180 to RC-185, TODO `dishes/jams #8`, `#1`)
+@@family server/data/food
+@@feature recipes_cooking
 @@date 2026-11-03
 @@jars creativedelight
 @@sources feature_writeup/recipes_cooking.md
@@ -40,6 +42,7 @@ look shell output: no vintagedelight error / missing line (models are client-sid
 reject \[cdevtest\] verb=\S+ done=0
 
 ## SQ-PJL-02 | pack jam jars cooked in the pot; no Upgrade Aquatic mulberry jam recipes; given UA jam items become Vintage's
+@family server/player/food
 @group A
 @commands Recipe dump; give `upgrade_aquatic:mulberry_jam_bottle` and `mulberry_jam_block`, relog
 @pass `creativedelight:fdcooking/{ancient_fruit,banana,mulberry,strawberry}_jam_jar`; no `upgrade_aquatic:mulberry_jam_*` or Central Kitchen bottle / mixing ids; given items become `vintagedelight:mulberry_jam_jar` / `mulberry_jam_block`

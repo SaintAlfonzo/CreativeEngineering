@@ -4,6 +4,8 @@
 
 @@section 1
 @@title SQ-CDJ4 Creative Delight carve: kitchen and food Java, members, 2026-11-01 ([creative_delight.md](../creative_delight.md) 34, TODO `creativesplit/cdcb #7`)
+@@family server/player/food
+@@feature creative_delight
 @@date 2026-11-01
 @@jars creativecommon creativedelight
 @@sources feature_writeup/creative_delight.md
@@ -22,6 +24,7 @@
 @@text
 @@table
 ## SQ-CDJ4-01 | CD mixins
+@family server/load/food
 @group A
 @commands `grep -E "creativedelight.mixins.json\|Mixin apply.*creativedelight\|\[creativedelight\]" logs/latest.log`; `grep -c "from creativedelight.mixins.json" logs/debug.log`
 @pass No mixin apply error; the 22 moved common mixins apply on a server (compartments `minecraft`, `quark`, `alexsmobs`, `immersive_weathering`, `farmersdelight`, `canned_goods`, `the_dirty_stuff`, `salt` with their mods loaded); none from `creativeengineering.mixins.json` for these names
@@ -77,6 +80,7 @@ expect has the following block data
 shell grep -iE "missing.*(oven|powdered_sugar_block|placed_)|Registry Object not present" logs/latest.log | head -3
 
 ## SQ-CDJ4-05 | NCH.cfg finds CDConfig
+@family server/load/farming
 @group A
 @commands Same boot: `grep -E "NCH.cfg\] (no .*COOKING\|no .*CROP_DROPS\|creativedelight:)" logs/kubejs/server.log \| head`; `grep "creativedelight config class" logs/kubejs/server.log`
 @pass No "no COOKING section" / "no CROP_DROPS section" warning; overridden values name `creativedelight:`
@@ -89,6 +93,7 @@ kjsreject no COOKING section|no CROP_DROPS section
 look no missing-section WARN; overrides name creativedelight:
 
 ## SQ-CDJ4-06 | soil yield and crop drops after /reload (last: /reload truncates server.log)
+@family server/load/farming
 @group A
 @commands Same boot: `/reload`, `grep -iE "soil_yield\|crop_drops" logs/kubejs/server.log \| head`
 @pass Soil yield and bell pepper tables built as before, no "no switch in CDConfig" warnings
@@ -124,6 +129,7 @@ look lunchbox recipes present (zq lists them), no unknown serializer
 reject verb=\S+ .*done=0
 
 ## SQ-CDJ4-08 | nested member content
+@family server/player/farming
 @group A
 @commands Same boot: `/give @p incubation_additions:emu_nest` (the baby squid half is SQ-CDJ4-08b)
 @pass nest item exists (Incubation Additions content, now CD compartments)
@@ -142,6 +148,7 @@ expect Gave 1\s+\[.*\] to qa
 > clear qa creativedelight:emu_nest
 
 ## SQ-CDJ4-08b | baby squid keeps its age (spawn-animals=true; water at 130)
+@family server/entities/mobs
 @group A
 @commands Scratch server with `spawn-animals=true` (prep_srv.sh `spawn-animals=true`): `/summon minecraft:squid ~ ~ ~ {Age:-24000,PersistenceRequired:1b}` in water, `/data get entity @e[type=squid,limit=1,sort=nearest] Age`
 @pass Age stays negative (Baby Mobs, nested in the Creative Worldgen jar); with `spawn-animals=false` vanilla discards the squid on its next tick
@@ -169,6 +176,7 @@ reject No entity was found
 @@text lunchbox, a dyed canned golem keeps its color, a cob pipe renders on the head.
 @@text
 ## SQ-LEM-01 | ripe lemon tree: pick 10 times, break 10 times (tree at 135)
+@family server/player/farming
 @group A
 @commands boot; harvest a ripe lemon tree (age 4, lower half), by right-click pick and by breaking, 10 times each; grep `latest.log` for `LemonTreePickYieldMixin`
 @pass each pick gives 2 to 5 lemons (rerun after the 2026-11-02 mixin; r1102b gave 1 to 2) and resets the tree to age 2; each break 2 to 5 (more with Fortune); no mixin apply error
@@ -203,6 +211,7 @@ reject verb=\S+ .*done=0
 look pick: the verb=items fruitsdelight:lemon count plus the bot's "Found N" = 20 to 50 over 10 picks
 
 ## SQ-LEM-02 | lemon cutting yields 5 slices and seeds
+@family server/data/farming
 @group A
 @commands recipe probe (RecipeManager id dump) or JEI: `creativedelight:farmersdelightcutting/lemon_slice_from_whole` (knife) and `creativedelight:createsaw/lemon_slice_from_whole` (saw)
 @pass knife gives 5 Lemon Slices and 1 Lemon Seeds (plan_food_batch_1119.md A6, 2026-11-19; was 8); the saw recipe present; `fruitsdelight:lemon_cutting` and `fruitsdelight:cutting/lemon_slice` absent
@@ -220,6 +229,7 @@ look knife recipe also gives 1 Lemon Seeds (second result: the part=results line
 reject verb=\S+ .*done=0
 
 ## SQ-JSL-01 | jams and jellies take slices; the old _from_slices recipes are gone
+@family server/data/food
 @group A
 @commands recipe probe: `farmersdelight:cooking/orange_jelly`, `farmersdelight:cooking/lemon_jelly`, `fruitsdelight:mixing/flowing_orange_jam`, `fruitsdelight:mixing/flowing_lemon_jam` ingredient lists
 @pass each whole-fruit slot is `#forge:fruits/orange` or Orange Slice (lemon: `#forge:fruits/lemon` or Lemon Slice); the lemon recipes keep their separate Lemon Slice slot; pot container `vintagedelight:empty_mason_jar`; `creative_delight:farmersdelightcooking/{orange,lemon}_jam_from_slices`, `creative_delight:createmixing/{orange,lemon}_jam_from_slices` and their `sliceanddice:cooking/creative_delight/...` copies absent
@@ -240,6 +250,7 @@ look each whole-fruit slot lists the fruit (#forge:fruits/orange / lemon) and th
 reject verb=\S+ .*done=0
 
 ## SQ-JSL-02 | Cooking Pot with an Empty Mason Jar: orange jam from slices, then lemon jam (x 130, 134)
+@family server/blocks/farming
 @group A
 @commands Cooking Pot (heated, Empty Mason Jar in the container slot): 2 Orange Slices + Sugar + Lemon Slice; then 3 Lemon Slices + Sugar
 @pass Orange Jam, then Lemon Jam, each in the mason jar

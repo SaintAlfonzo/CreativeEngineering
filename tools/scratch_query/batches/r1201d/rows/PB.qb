@@ -4,6 +4,8 @@
 
 @@section 1
 @@title Perf suite and bot players, 2026-10-28 ([perf_suite.md](../perf_suite.md), TODO `server #28`)
+@@family server/perf
+@@feature perf_suite
 @@date 2026-10-28
 @@jars creativedevtools
 @@sources feature_writeup/perf_suite.md

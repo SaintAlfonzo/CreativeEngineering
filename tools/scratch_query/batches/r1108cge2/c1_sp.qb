@@ -5,6 +5,8 @@
 pace 2
 
 ## CQ-CGE-02a | client boot clean, no mixin error, world joined
+@family client/load/tech
+@feature creative_engineering
 bootexpect Sound engine started|FIRST_CLIENT_TICK
 bootreject Mixin apply failed|InvalidMixinException|InjectionError|InvalidInjectionException
 bootreject (?i)(LowGravity|CreateGravity)\w*Mixin.*(error|fail|warn)
@@ -14,6 +16,8 @@ bootreject (?i)(LowGravity|CreateGravity)\w*Mixin.*(error|fail|warn)
 shot joined
 
 ## CQ-CGE-02 | End: every fixed-pull type falls slowly and smoothly (client prediction matches the server)
+@family client/input/tech
+@feature creative_engineering
 # datapack tools/scratch_query/datapack/cge2_drop in the world: one function summons everything in one tick (typed one
 # by one they spread over 35 s); the camera stands on glass (a creative player not flying falls to the ground).
 # No /reload in this row: the commands typed during its hitch were lost (cge2_run.sh installs the datapack before launch).
@@ -35,10 +39,14 @@ shot end_t6
 look shots: the seven objects descend slowly together (about 1 block in the first second, about 5 by 3 s at most), no jumps back up between shots; owner: watch it live once for stutter or rubber-banding (none expected)
 
 ## CQ-CGE-02b | client lookup ran: the client parsed Create Gravity's list (single player)
+@family client/world/tech
+@feature creative_engineering
 bootexpect \[low gravity\] client biome list: 1 of 1 entries \[#minecraft:is_end;;\]
 look the line appears once (it is logged on each (re)parse)
 
 ## CQ-CGE-02c | overworld: the same objects fall at vanilla speed
+@family client/input/tech
+@feature creative_engineering
 > execute in minecraft:overworld run tp @s 14 -30 9
 sleep 8
 > execute in minecraft:overworld run fill 12 -41 7 16 -41 11 minecraft:glass
@@ -51,6 +59,8 @@ shot over_t1
 look shots: vanilla fall (most of the 30 blocks in under 2 s)
 
 ## CQ-CGE-04 | End oxygen with a real player: damage without a backtank, none with one
+@family client/world/tech
+@feature creative_engineering
 # Create Gravity drains air slowly (about 1 a second measured), damage starts when it reaches -10. No dragon on the long wait.
 # Arrive in creative and let the End chunks load before the platform: the fill fails on unloaded chunks and survival then falls.
 > gamemode creative
@@ -69,6 +79,8 @@ shot oxygen_no_tank
 look the waitlog line appeared (out_of_oxygen damage or death "ran out of air")
 
 ## CQ-CGE-04b | End oxygen with a backtank: no damage past the time the air would have run out
+@family client/world/tech
+@feature creative_engineering
 > gamemode creative
 > execute in minecraft:the_end run tp @s 32 76 0
 sleep 3

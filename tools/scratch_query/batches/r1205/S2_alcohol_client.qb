@@ -5,6 +5,8 @@
 
 @@section 1
 @@title S2 alcohol client rows: Tipsy camera, signs, /msg scramble (r1205)
+@@family client/world/food
+@@feature alcohol
 @@date 2026-12-04
 @@reviewed 2026-12-04
 @@jars creativebrewing creativecommon creativedevtools

@@ -17,6 +17,7 @@
 pace 1
 
 ## SQ-C3R-setup | area, gamerules, bot qa (boot r1; not a test row)
+@family server/setup
 > forceload add 1000 1000 1480 1080
 > gamerule doMobSpawning false
 > gamerule randomTickSpeed 0
@@ -30,6 +31,8 @@ shell grep -E "honeycombMultiplier|heartbeatSeconds|despawnDistance" config/crea
 look shell shows honeycombMultiplier = 1, heartbeatSeconds = 2, despawnDistance = 128; portals: 0 (none survived boot 2)
 
 ## SQ-FCK-13r | dispenser shears a full nest with honeycombMultiplier 1 (set before the boot): 3 honeycomb
+@family server/blocks/farming
+@feature bee_nests
 # r1114: the fix_c3a1 dispenser was still there and setblock said "Could not set the block" (no shears): air first
 > fill 1050 -60 1080 1051 -60 1081 minecraft:air
 > kill @e[type=item,x=1048,y=-62,z=1078,dx=5,dy=4,dz=5]
@@ -44,6 +47,8 @@ expect \[c3\] items 1051 -60 1080: .*minecraft:honeycomb x3\b
 look x3 (the x6 half passed in fix_c3a1 with the pack value 2); x6 here = the multiplier is not applied (FAIL)
 
 ## SQ-IP-05r1 | 2 s heartbeat (set before the boot): a pair goes within 4 s once the owner is 140 blocks off
+@family server/blocks/gameplay
+@feature item_physics
 > tp qa 1350 -60 1030 0 0
 sleep 2
 > execute as qa at @s run tp @s ~ ~ ~ -20 0
@@ -63,6 +68,7 @@ expect \[c3\] portals: 0\b
 look 2 then 0 within 4 s (with the 10 s beat fix_c3a1 still read 4 after 4 s)
 
 ## SQ-C3R-setup2 | boot r2: bot qa again (not a test row)
+@family server/setup
 > forceload add 1000 1000 1480 1080
 > pbot spawn qa 1350 -60 1030 minecraft:overworld survival
 sleep 5
@@ -70,6 +76,8 @@ shell grep -E "heartbeatSeconds|despawnDistance" config/creativecompat-common.to
 look heartbeatSeconds = 2, despawnDistance = 0
 
 ## SQ-IP-05r2 | despawnDistance 0 (set before the boot): the pair stays with the owner 300 blocks off
+@family server/blocks/gameplay
+@feature item_physics
 > execute as qa at @s run tp @s ~ ~ ~ -20 0
 > zc3 shoot qa blue
 sleep 2

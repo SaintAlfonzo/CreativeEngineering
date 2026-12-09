@@ -4,6 +4,8 @@
 
 @@section 1
 @@title Armor cap 50 (gear/tuning #2), 2026-10-30 ([gear_tuning.md](../gear_tuning.md) F13)
+@@family server/player/gear
+@@feature gear_tuning
 @@date 2026-10-30
 @@jars creativeequipment
 @@sources feature_writeup/gear_tuning.md
@@ -14,6 +16,7 @@
 @@text
 @@table
 ## SQ-AC-01 | armor cap mixin
+@family server/load/gear
 @group server
 @commands Boot; grep latest.log for `ArmorCapMixin`, `Mixin apply`
 @pass No mixin apply error
@@ -62,6 +65,7 @@ sleep 1
 expect for entity qa is 50
 
 ## SQ-AC-04
+@family client/world/gear
 @group client
 @client true
 @commands Wear the full dragon set

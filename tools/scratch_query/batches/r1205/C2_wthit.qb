@@ -5,11 +5,13 @@
 
 @@section 1
 @@title C2 WTHIT lines and icons (r1205)
+@@family client/tooltips/interface
+@@feature wthit_lines
 @@date 2026-12-04
 @@reviewed 2026-12-04
 @@jars creativecompat creativedelight creativecalendar creativebrewing creativeengineering
 @@sources feature_writeup/wthit_lines.md
-@@code development/creativeCompat/src/main/java/com/SaintAlfonzo/creativecompat/compat development/creativeCompat/src/main/java/com/SaintAlfonzo/creativecompat/surface/WthitRunSpeed.java development/creativeCompat/src/main/resources/waila_plugins.json development/creativeCompat/src/main/resources/assets/creativecompat/lang/en_us.json development/creativeCompat/src/main/java/com/SaintAlfonzo/creativecompat/CompatConfig.java
+@@code development/creativeCompat/src/main/java/com/SaintAlfonzo/creativecompat/compat development/creativeElements/src/main/java/com/SaintAlfonzo/creativeelements/surface/WthitRunSpeed.java development/creativeCompat/src/main/resources/waila_plugins.json development/creativeCompat/src/main/resources/assets/creativecompat/lang/en_us.json development/creativeCompat/src/main/java/com/SaintAlfonzo/creativecompat/CompatConfig.java
 @@table
 
 ## CQ-WL-01 | WTHIT plugins load and the plugin list reads their names (WL-01, WL-02)
@@ -55,7 +57,7 @@ do {"macro": "clean_shot_end"}
 @commands WTHIT Plugin Toggles: switch off `creativecompat:holder_contents`, `hive`, `state_lines`, `campfire`, `brewinandchewin:keg` one at a time and look at a jar of honey, a beehive with bees, a cake with slices eaten, a lit campfire and a keg; turn each back on
 @pass LOOK: the plugin's lines are gone while it is off and back once it is on again
 @fails the plugin registers its lines outside WTHIT's toggle (a provider added in another plugin's entrypoint)
-@draft a toggle is a list entry of PluginToggleScreen (not a widget the driver clicks) and WTHIT asks to confirm a config reset; the first runner finds the entry coordinates or edits `config/waila/plugin_toggle.json5` with a client relaunch, and writes the steps here
+@draft needs verb: a client relaunch inside a batch (to apply an edited `config/waila/plugin_toggle.json5`) or a click on a PluginToggleScreen list entry by its label (the toggle is not a labeled widget)
 
 ## CQ-WL-03 | Block model icons: Display Delight plates, other mods untouched, model icons outside Display Delight, exclude list (WL-04, WL-05, WL-06, WL-07, WL-08)
 @group client
@@ -127,7 +129,48 @@ do {"macro": "clean_shot_end"}
 @commands a D&D furnace engine driving a powered flywheel (running); a Supplementaries skull pile of a skeleton and a wither skeleton skull; a skull with candles; look at each part, shot
 @pass LOOK: the running flywheel shows Create's flywheel as the icon (`iconItems` `create_dd:powered_flywheel=create:flywheel`); the skull pile icon is the skull looked at, the other half the other skull; the candle skull shows the skull
 @fails `WthitBlockModelIcon` iconItems lookup, or Forge's hit-aware getCloneItemStack not tried first
-@draft the powered flywheel only exists while a furnace engine runs (fuel, a Create shaft); the skull pile is made by a player placing one skull on another (its block entity holds both); the first runner builds both by `use` steps and writes them here
+# The icon lookup is by block id (iconItems), so a placed create_dd:powered_flywheel is enough for WL-09; the row reads
+# its state after 2 s in case D&D turns an engine-less one back into a plain flywheel. Skull pile and candle skull are
+# made by a fake-player use (Supplementaries' place-on-skull path) and read back by state.
+do {"macro": "clean_shot"}
+> forceload add 6696 0 6711 15
+sleep 2
+> fill 6696 100 0 6711 100 15 minecraft:stone
+> fill 6696 101 0 6711 106 15 minecraft:air
+> setblock 6698 101 4 create_dd:powered_flywheel
+> setblock 6702 101 4 minecraft:skeleton_skull
+> cdevtest use 6702 101 4 held=minecraft:wither_skeleton_skull face=up stand=6702,101,6
+> setblock 6706 101 4 minecraft:skeleton_skull
+> cdevtest use 6706 101 4 held=minecraft:candle face=up stand=6706,101,6
+sleep 2
+> cdevtest state 6698 101 4
+expect verb=state pos=6698,101,4 state="create_dd:powered_flywheel
+> cdevtest state 6702 101 4
+expect verb=state pos=6702,101,4 state="supplementaries:skull_pile
+> cdevtest be 6702 101 4
+> cdevtest state 6706 101 4
+expect verb=state pos=6706,101,4 state="supplementaries:skull_candle
+do {"look": {"from": "6698 103 7", "at": "6698 101 4"}}
+do {"wait": "chunks"}
+do {"wait": 20}
+do {"target": true, "expect": "create_dd:powered_flywheel"}
+shot powered_flywheel
+do {"look": {"from": "6702 102 7", "at": "6702 100.75 4"}}
+do {"wait": 20}
+do {"target": true, "expect": "supplementaries:skull_pile"}
+shot skull_pile_lower
+do {"look": {"from": "6702 102 7", "at": "6702 101.25 4"}}
+do {"wait": 20}
+do {"target": true, "expect": "supplementaries:skull_pile"}
+shot skull_pile_upper
+do {"look": {"from": "6706 103 7", "at": "6706 101 4"}}
+do {"wait": 20}
+do {"target": true, "expect": "supplementaries:skull_candle"}
+shot skull_candle
+look WL-09: powered_flywheel shows Create's flywheel as the icon; WL-10: skull_pile_lower and skull_pile_upper show the skull looked at (skeleton below, wither skeleton above, or as the be NBT orders them); skull_candle shows the skull, not a candle
+> fill 6696 100 0 6711 106 15 minecraft:air
+> forceload remove 6696 0 6711 15
+do {"macro": "clean_shot_end"}
 
 ## CQ-WL-05 | Jar potion effects line follows holderPotionEffects (WL-14)
 @group client
@@ -290,4 +333,30 @@ do {"macro": "clean_shot_end"}
 @commands client joined to the run's own dedicated server (`qrun.py pair`); the console deops the player, the player looks at a barrier; the console ops again, look again
 @pass LOOK: deopped, the barrier shows the block behind it (or nothing); opped again, "Barrier" without a relog
 @fails the op state not re-read by `WthitOperatorBlocks` (cached at login)
-@draft needs a paired server and client (`qrun.py pair`) so the console can run `/deop` and `/op`; the first paired runner writes the steps
+# Pair mode only (`qrun.py pair OUT GAME BATCH RES --rows CQ-WL-10`): `srv>` runs on the server console, `do` on the
+# client; the client's own commands are chat commands, so the player is opped first and moved before the deop.
+srv> op @a
+srv> forceload add 6712 0 6727 15
+sleep 2
+srv> fill 6712 100 0 6727 100 15 minecraft:stone
+srv> fill 6712 101 0 6727 106 15 minecraft:air
+srv> setblock 6716 101 4 minecraft:barrier
+srv> setblock 6716 101 3 minecraft:oak_planks
+srv> setblock 6716 102 3 minecraft:oak_planks
+do {"look": {"from": "6716 102.62 7", "at": "6716 101 4"}}
+do {"wait": "chunks"}
+do {"wait": 20}
+do {"target": true, "expect": "minecraft:barrier"}
+shot opped
+srv> deop @a
+srv:expect Made \S+ no longer a server operator
+do {"wait": 40}
+do {"target": true}
+shot deopped
+srv> op @a
+srv:expect Made \S+ a server operator
+do {"wait": 40}
+shot opped_again
+look WL-42: opped shows "Barrier"; deopped shows the oak planks behind it or nothing; opped_again shows "Barrier" again without a relog
+srv> fill 6712 100 0 6727 106 15 minecraft:air
+srv> forceload remove 6712 0 6727 15

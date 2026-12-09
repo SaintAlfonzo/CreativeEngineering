@@ -4,6 +4,8 @@
 
 @@section 1
 @@title SQ-RC arc gilding, jars and bottles, banana bunch, 2026-11-16 ([plan_small_fixes_1116.md](../plan_small_fixes_1116.md) P2; [recipes_cooking.md](../recipes_cooking.md) 2.6, RC-186 to RC-188; TODO `food/types-and-tuning #27`, `items/jars #12`, `dishes/ingredients #18`)
+@@family server/data/food
+@@feature recipes_cooking
 @@date 2026-11-16
 @@reviewed 2026-11-20
 @@jars creativecommon creativedelight
