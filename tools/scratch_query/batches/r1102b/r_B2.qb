@@ -4,6 +4,8 @@
 pace 2
 
 ## SQ-WCD-04 | wildCrops = false: nothing applied, Farmer's wild cabbages back on beaches (beach away from spawn)
+@family server/worldgen/features
+@feature crops
 bootexpect Done \(
 bootexpect \[wild-crops\] off in creativedelight-common.toml \[worldgen\] wildCrops
 bootreject \[wild-crops\] \d+ crop modifiers added

@@ -9,6 +9,8 @@
 pace 1
 
 ## SQ-CFR-03 | [campfire] carried from Compat's file into a new CD file, then the CD carve tables merged from the old file
+@family server/load/pack
+@feature creative_split
 bootexpect \[swaps\] config sections \[campfire\] carried over from creativecompat-common.toml to creativedelight-common.toml
 bootexpect \[swaps\] config sections \[crop_growth, dandelion_maturing, crop_drops, stem_fruit, canning, cooking, perf\] merged from creativeengineering-common.toml into creativedelight-common.toml
 bootreject could not (carry|merge) config sections

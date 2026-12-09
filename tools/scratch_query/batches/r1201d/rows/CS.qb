@@ -4,6 +4,8 @@
 
 @@section 1
 @@title SQ-CS crop seasons, 2026-10-30 ([crops.md](../crops.md) §2.12.1, TODO `farming/crops #5`, CR-89 to CR-97)
+@@family server/player/farming
+@@feature crops
 @@date 2026-10-30
 @@jars creativecalendar creativedelight
 @@sources feature_writeup/crops.md
@@ -15,6 +17,7 @@
 @@text
 @@table
 ## SQ-CS-01 | crop season hook
+@family server/load/farming
 @group server
 @commands Boot; grep latest.log for `CropSeasonGrowHookMixin`, `Mixin apply`, `[crop-seasons]`
 @pass No mixin apply error; no `[crop-seasons]` error line (an info line about unregistered ids is fine)
@@ -24,6 +27,7 @@ bootreject (Mixin apply failed|InvalidInjectionException).*CropSeasonGrowHookMix
 bootreject \[crop-seasons\].*(ERROR|error|Error)
 
 ## SQ-CS-02 | crop season type tags (each block passes its own type only)
+@family server/blocks/farming
 @group server
 @commands `/execute if block` on placed `minecraft:wheat`, `the_dirty_stuff:tobacco_seeds`, `minecraft:attached_melon_stem`, `minecraft:cave_vines` against `#creativecalendar:crop_seasons/temperate`, `warm_dry`, `warm_wet`, `cave`
 @pass each passes for its own type only
@@ -241,6 +245,7 @@ look every "Test failed" = grew past age 0; an "Unknown block" or property error
 > forceload remove all
 
 ## SQ-CS-06 | crop_seasons.json edit + /reload moves wheat (run last: /reload truncates the KubeJS log)
+@family server/load/farming
 @group server
 @commands Edit crop_seasons.json (wheat to cold), `/reload`, repeat SQ-CS-02 for wheat
 @pass wheat now in `cold`, not `temperate`; put it back
@@ -258,6 +263,7 @@ expect Test failed
 look the shell step restored the instance file in srv; /reload again before any later season row
 
 ## SQ-CS-08 | greenhouse glass tag
+@family server/blocks/farming
 @group server
 @commands `/execute if block` on placed `minecraft:glass_pane`, `immersiveengineering:insulating_glass`, `securitycraft:reinforced_red_stained_glass_pane`, `create:framed_glass_door`, `storagedelight:oak_cabinet_with_glass_doors` against `#sereneseasons:greenhouse_glass`
 @pass all but the cabinet pass
@@ -278,6 +284,7 @@ count Test passed == 4
 count Test failed == 1
 
 ## SQ-CS-09 | Fruits Delight apple sapling merges into Vinery's; no Fruits Delight apple trees
+@family server/worldgen/weather
 @phase worldgen
 @group B (new world)
 @commands `/give @s fruitsdelight:apple_sapling`; new world, `/locate biome minecraft:flower_forest`, fly over 10 chunks; grep latest.log `[itemMerges]`
@@ -306,6 +313,7 @@ bootexpect \[itemMerges\]
 look the inventory shows the Vinery apple sapling id; the leaves count is 0 with skipped_columns well below 9409 (the box was loaded); the [itemMerges] boot line count includes the creativedelight pairs
 
 ## CQ-CS-07 | crop season tooltips and WTHIT lines (CR-89, CR-90)
+@family client/tooltips/farming
 @group client
 @commands CR-89, CR-90 tooltips and WTHIT lines on the same world
 @pass lines as in CR-89 / CR-90

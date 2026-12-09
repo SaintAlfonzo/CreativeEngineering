@@ -4,6 +4,8 @@
 
 @@section 1
 @@title r1206 client checks
+@@family client/input/effects
+@@feature electrified_blocks item_physics
 @@phase client
 @@date 2026-12-06
 @@reviewed 2026-12-06
@@ -39,6 +41,7 @@ do {"walk": 40, "keys": "forward", "after": 5, "expect": "READ walk ticks \\d+ d
 look ELB-01 owner: the zoom grows from I (shocked_one) to III (shocked_three); II also locks looking and the hotbar, III item use (by hand)
 
 ## CQ-ELB-16 | Faraday Gloves worn in the Curios hands slot show on the arms; the Faraday chestplate draws gloves too
+@family client/world/effects
 @group client
 @commands `curios replace hands 0 @s with creativeequipment:faraday_glove`, empty main hand, first person shot; then the IE Faraday chestplate on, gloves off, shot
 @pass ELB-16 / ELB-17: gloves on both arms (owner shots); the curio is in the slot (READ)
@@ -66,6 +69,7 @@ do {"macro": "clean_shot_end"}
 look ELB-16 owner: gloves on the arm in first person (glove_first_person, chestplate_first_person); the inventory doll shows them in third person (chestplate_inventory)
 
 ## CQ-IP-46 | D&D gilded rose tools and excavation drill are not in JEI; Lava Swimmer named in JEI
+@family client/jei/effects
 @group client
 @commands JEI searches "gilded rose", "excavation drill", "Lava Swimmer"; tooltip of a Lava Swimmer potion
 @pass IP-46: both searches n 0; IP-47: "Lava Swimmer" finds at least one entry; LOOK: the potion, splash, lingering and arrow tooltips and the effect description (owner)

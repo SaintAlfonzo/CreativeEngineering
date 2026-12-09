@@ -3,6 +3,8 @@
 pace 1
 
 ## SQ-HOP-06c | carrot tag, and typical crops counted over site 3
+@family server/blocks/farming
+@feature hearth_and_harvest
 > zq biometag creativedelight:wild_crops/carrot
 > zq biometag creativedelight:wild_crops/adzuki
 waitlog \[zq\] biometag creativedelight:wild_crops/adzuki 30
@@ -11,6 +13,8 @@ waitlog \[zhh2\] countset columns skipped 900
 look is minecraft:forest in the carrot tag; carrots and adzuki "in K chunks" against hops_vine
 
 ## SQ-HOP-06p | the feature itself: /place feature creativedelight:wild/wild_hops at 25 points (16 apart) of site 2's forest (oak and birch, ground about y 70)
+@family server/blocks/farming
+@feature hearth_and_harvest
 > forceload remove all
 > forceload add {Q1-48} {Q3-48} {Q1+47} {Q3+47}
 sleep 30

@@ -4,6 +4,8 @@
 
 @@section 1
 @@title S3a gameplay: advancements, armor effects, camera bags, oxidation, crops (r1205w)
+@@family server/blocks/farming
+@@feature crops
 @@date 2026-12-04
 @@reviewed 2026-12-04
 @@jars creativecommon creativeequipment creativeengineering creativedelight creativedevtools
@@ -12,6 +14,8 @@
 @@prep copy tools/scratch_query/c3_probe.js kubejs/server_scripts/zz_c3_probe.js
 
 ## SQ-AV-05 | Advancements: /advancement grant of a vanilla advancement is refused as unknown
+@family server/load/gameplay
+@feature advancements
 @group A
 @commands a bot; `/advancement grant <bot> only minecraft:story/root`
 @pass AV-03: the reply is "Unknown advancement: minecraft:story/root"; nothing granted
@@ -33,6 +37,8 @@ reject Granted the advancement
 reject (\[cdevtest\] .*(done=0|error=)|Unknown (item|block|block type|entity)|Incorrect argument for command|Unknown or incomplete command|That position is not loaded|No player was found)
 
 ## SQ-AE-01 | Armor effects: mountEffectIntervalTicks 20 puts newly equipped horse armor to work within 1 s
+@family server/entities/effects
+@feature armor_effects
 @group A
 @commands config `[perf] mountEffectIntervalTicks = 20` (own config watcher), a tamed horse gets dragon horse armor, ActiveEffects read 1.2 s later; the value goes back to 100
 @pass AE-12: Regeneration, Health Boost and Resistance on the horse 1.2 s after the armor goes on; the config reload lines for 20 and 100
@@ -68,6 +74,8 @@ waitlog \[creativecommon\] creativecommon-common\.toml reloaded 20
 reject (\[cdevtest\] .*(done=0|error=)|Unknown (item|block|block type|entity)|Incorrect argument for command|Unknown or incomplete command|That position is not loaded|No player was found)
 
 ## SQ-AE-02 | Magic Resistance I cuts a Botania relic's wrong-player damage from 2 to 1.6
+@family server/player/effects
+@feature armor_effects
 @group A
 @commands two bots at 20 health hold an Infinite Fruit soulbound to another UUID for 0.3 s (one hit, inside the hurt cooldown); one has Magic Resistance I
 @pass AE-30: the bot with Magic Resistance reads 18.4 health, the control 18.0
@@ -111,6 +119,8 @@ expect ae2c has the following entity data: 18\.0f
 reject (\[cdevtest\] .*(done=0|error=)|Unknown (item|block|block type|entity)|Incorrect argument for command|Unknown or incomplete command|That position is not loaded|No player was found)
 
 ## SQ-CB-01 | Camera bags: blue dye in the grid colors a leather bag; a water cauldron washes it
+@family server/player/gear
+@feature camera_bags
 @group A
 @commands `zc3 craft` a leather bag with blue dye on a bot's crafting grid; the fake player uses a dyed bag on a full water cauldron
 @pass CB-08 (grid and wash half): the craft gives a leather bag with `display:{color:...}`; after the wash the held bag has no tag and the cauldron is at level 2
@@ -138,6 +148,8 @@ expect \] S3A CB1WASHED\s*$
 reject (\[cdevtest\] .*(done=0|error=)|Unknown (item|block|block type|entity)|Incorrect argument for command|Unknown or incomplete command|That position is not loaded|No player was found)
 
 ## SQ-CB-02 | Camera bags: a leather bag burnt in lava spills its contents; a netherite bag survives lava
+@family server/entities/gear
+@feature camera_bags
 @group A
 @commands item entities in two lava pools: a leather bag holding a camera and a film roll, a netherite bag holding a camera
 @pass CB-09: camera and film item entities appear when the leather bag burns, and are gone (burnt) a few seconds later; CB-04 (lava half): the netherite bag is still there after 6 s
@@ -172,6 +184,8 @@ look CB-09 "and burn": S3A CB2CONTENTSBURNT means the spilled camera burnt too (
 reject (\[cdevtest\] .*(done=0|error=)|Unknown (item|block|block type|entity)|Incorrect argument for command|Unknown or incomplete command|That position is not loaded|No player was found)
 
 ## SQ-OXD-17 | Oxidation: wrenching to glass and back, encasing and un-encasing a pipe, and a tank turned boiler keep stage and wax
+@family server/player/tech
+@feature creative_oxidation
 @group A
 @commands the fake player wrenches a weathered Fluid Pipe to glass and back, encases it with a casing, wrenches the casing off; same with a waxed exposed pipe; a Steam Engine goes on a weathered Fluid Tank
 @pass OXD-10: every step keeps `creativeoxidation_stage` (and `creativeoxidation_waxed=true` on the waxed pipe); the tank stays weathered with the engine on it
@@ -289,6 +303,7 @@ look the first ages line (soaked) has a higher mean than the second (dry); equal
 reject (\[cdevtest\] .*(done=0|error=)|Unknown (item|block|block type|entity)|Incorrect argument for command|Unknown or incomplete command|That position is not loaded|No player was found)
 
 ## SQ-CR-03 | Crops: a pineapple sapling plants on sand and coarse dirt, not on grass or farmland
+@family server/player/farming
 @group A
 @commands the fake player uses a Pineapple Sapling on the top face of sand, coarse dirt, a grass block and farmland
 @pass CR-36: a plant stands above sand and coarse dirt; the space above grass and farmland stays air
@@ -322,6 +337,8 @@ expect \] S3A CR03FARMREFUSED\s*$
 reject (\[cdevtest\] .*(done=0|error=)|Unknown (item|block|block type|entity)|Incorrect argument for command|Unknown or incomplete command|That position is not loaded|No player was found)
 
 ## SQ-AV-06 | Advancements: a dedicated-server join logs "left out" once per data load and drops the saved progress
+@family server/jarsets/gameplay
+@feature advancements
 @group A
 @commands a bot joins and leaves (its advancement file is written); its file gets a `minecraft:story/root` entry while the server is down; restart, the bot joins again
 @pass AV-05: the new boot logs `[advancements] N advancements left out` exactly once; the join logs "Ignored advancement 'minecraft:story/root'"; no ERROR naming advancements

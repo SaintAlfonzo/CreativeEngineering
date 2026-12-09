@@ -4,6 +4,8 @@
 
 @@section 1
 @@title SQ-CGE Creative Common 1.1.0 of 2026-11-08 00:01: low gravity for falling blocks, items and TNT, and the re-check list for the publish ([creative_engineering.md](../creative_engineering.md) 7.1, TODO `creativecommon/publish #3`)
+@@family server/end/jarsets
+@@feature creative_engineering
 @@date 2026-11-08
 @@jars creativecommon creativeengineering
 @@sources feature_writeup/creative_engineering.md
@@ -16,6 +18,7 @@
 @@text
 @@table
 ## SQ-CGE-01 | boots, no mixin error naming the Create Gravity mixins
+@family server/load/tech
 @group A (full pack, new Common)
 @commands boot; `grep -nE "Mixin apply failed\|InvalidMixinException\|CreateGravity\|outside the tested range" logs/latest.log \| head`
 @pass no mixin error or WARN naming `CreateGravityEntitiesMixin` or `CreateGravityDimensionMixin`; boots
@@ -28,6 +31,7 @@ bootexpect Done \(
 look Done line present; no WARN/ERROR naming either Create Gravity mixin
 
 ## SQ-CGE-02
+@family server/blocks/tech
 @group A (same boot)
 @commands falling block: `summon falling_block 0 120 0 {BlockState:{Name:"minecraft:sand"},Time:1}` in the End and in the overworld (plains, flat); read `Pos[1]` at 20 and 40 ticks
 @pass End drop is under 40 percent of the overworld drop at both reads (expected about 20 percent); overworld drop equals vanilla with drag (24.57 blocks at 40 ticks)
@@ -46,6 +50,7 @@ reject \[zgv\] error
 shell python3 "$INST/tools/scratch_query/cge_judge.py" logs/latest.log the_end overworld low
 look shell.txt: falling_block (and the item and TNT of SQ-CGE-03) at about 0.2 of the overworld drop at t=20 and t=40; overworld drop 24.57 blocks at t=40 (End 4.914, ratio 0.200)
 ## SQ-CGE-03 | item and TNT in the End (covered by the drop lines of 02b / 02c: type=item.minecraft.stone, entity.minecraft.tnt)
+@family server/end/load
 @group A (same boot)
 @commands dropped item `summon item 0 120 0 {Item:{id:"minecraft:stone",Count:1b},Age:0}` and lit TNT `summon tnt 0 120 0 {Fuse:200}`, End vs overworld, as SQ-CGE-02
 @pass both drop under 40 percent of the overworld drop in the End; overworld unchanged
@@ -55,6 +60,7 @@ look shell.txt: falling_block (and the item and TNT of SQ-CGE-03) at about 0.2 o
 look judged from SQ-CGE-02c lines of the item and TNT types
 
 ## SQ-CGE-04 | resting entities in the End: no upward drift, landed block becomes a block
+@family server/end/blocks
 @group A (same boot)
 @commands resting entities: an item on obsidian at 0 60 0 in the End and a falling block landing on it (`Time:1` from y 80), 200 ticks
 @pass the item stays at its Y (no upward drift); the landed block becomes a block or drops as an item and does not float; no entity left hovering above the floor
@@ -141,6 +147,8 @@ look End drops about 20 percent of the overworld's (4.9 vs 24.6 at t=40)
 
 @@section 2
 @@title SQ-CGE part 2: low gravity for every falling entity without motion packets, dimension limit, End oxygen, script phase, physics tags, 2026-11-08 ([creative_engineering.md](../creative_engineering.md) 7.4, TODO `creativecommon/publish #3`)
+@@family client/world/tech
+@@feature creative_engineering
 @@date 2026-11-08
 @@jars creativecommon creativeengineering
 @@sources feature_writeup/creative_engineering.md
@@ -160,6 +168,7 @@ look End drops about 20 percent of the overworld's (4.9 vs 24.6 at t=40)
 @@text
 @@table
 ## SQ-CGE-07 | boots; every LowGravity mixin applied; startup order with the helper phase
+@family server/load/tech
 @group A b1 (A, full pack)
 @commands boot; batch `b1_full.qb`
 @pass no mixin / injection error; startup order `creativecommon, creativecompat_helpers, startup_scripts, ... creativecompat`; `creativecompat: 1 helper file(s) run before startup_scripts`; `[jeiOrder] defined`; 0 startup errors
@@ -175,6 +184,7 @@ shell test "$(grep -c '\[ERROR\]' logs/kubejs/startup.log)" = 0 && echo "0 start
 look shell.txt holds the four ok lines (each shell step exits 1 when its check fails)
 
 ## SQ-CGE-08 | every fixed-pull type falls at 20 percent of vanilla in the End, overworld vanilla, no /reload
+@family server/end/blocks
 @group A b1, no /reload
 @commands `/zgv dropall the_end 0 120 0`, `/zgv dropall overworld 0 120 0`; judge `low`
 @pass 9 entities each; every type about 0.2
@@ -195,6 +205,7 @@ shell python3 "$INST/tools/scratch_query/cge_judge.py" logs/latest.log the_end o
 look shell.txt: 9 types ok (falling_block, item, tnt, experience_orb, arrow, snowball, boat, minecart, llama_spit), ratio about 0.2
 
 ## SQ-CGE-13 | boats in water float at vanilla height in the End (buoyancy untouched)
+@family server/end/entities
 @group A b1
 @commands boats on two glass water tubs at the same height, End and overworld
 @pass boat heights within 0.05 blocks (buoyancy untouched in water)
@@ -218,6 +229,7 @@ shell python3 -c "import re,sys;v=[int(m) for m in re.findall(r'Pos\[1\] on Boat
 look shell.txt: the two boat heights (End, overworld) within 0.05 blocks, both at the water surface (about 65.9)
 
 ## SQ-CGE-10 | End oxygen: air runs out without a backtank; a Create Goggles backtank supplies air; tag sizes
+@family server/end/jarsets
 @group A b1
 @commands survival bot in the End (chest slot cleared), `Air` at 2 s and 12 s later
 @pass Air 300, then 288, 292 or 296 (Create Gravity removes 4 air about every 4 s; bots are invulnerable: damage is CQ-CGE-04)
@@ -237,6 +249,7 @@ expect cge10 has the following entity data: (288|292|296)s
 look Air 300 at first, then 4 lower per 5 s (296 or 292 after 12 s) without a backtank
 
 ## SQ-CGE-10b | a Create Goggles backtank supplies air in the End; every backtank and goggle helmet is in Create Gravity's tags
+@family server/end/data
 @group A b1
 @commands same bot with a Create Goggles leather backtank `{Air:900}`; tag counts
 @pass Air back above 0, the backtank's Air NBT 880-899 after 6 s; `create_gravity:backtanks` 7, `diving_helmets` 4
@@ -257,6 +270,7 @@ expect verb=tag kind=item tag=create_gravity:diving_helmets n=4\b
 look with the leather backtank Air climbs back (2-3 digits, positive) and the backtank's Air NBT falls from 900 by about 1 a second
 
 ## SQ-CGE-11 | no oxygen loss and vanilla gravity in the overworld
+@family server/data/tech
 @group A b1
 @commands survival bot in the overworld
 @pass Air 300, gravity 0.08
@@ -272,6 +286,7 @@ expect cge11 has the following entity data: 300s
 expect Entity Gravity for entity cge11 is 0\.08
 
 ## SQ-CGE-12 | physics tags renamed to creativecompat:, item physics still floats and sinks
+@family server/entities/tech
 @group A b1
 @commands `/zq itemtag creativecompat:physics/*`, `burn/to_ash`, the four old `creativeengineering:physics/*` tags; acacia log and redstone items in the overworld tub
 @pass floats 3+ digits, sinks non-empty, all four old tags empty; startup line names `creativecompat:physics/floats`; log at the surface (>= 64.5), redstone on the floor (<= 61.5)
@@ -301,6 +316,7 @@ shell python3 -c "import re,sys;v=[int(m) for m in re.findall(r'Pos\[1\] on (?:A
 look shell.txt: log near the surface (>= 64.5), redstone on the floor (<= 61.5)
 
 ## SQ-CGE-14 | factor -1 holds every type still in the End
+@family server/end/jarsets
 @group A b2 (End -1)
 @commands dropall End and overworld; judge `zero`
 @pass every type in the End drops under 0.01 blocks in 40 ticks
@@ -318,6 +334,7 @@ waitlog \[zgv\] drop done dim=minecraft:overworld 20
 shell python3 "$INST/tools/scratch_query/cge_judge.py" logs/latest.log the_end overworld zero
 
 ## SQ-CGE-09a | dimension limit: a gravity biome in the Nether is ignored while the Nether is not in gravityDimensions
+@family server/nether/jarsets
 @group A b2 (Nether listed, limit = End)
 @commands clear a Nether column, `/zgv cfg the_nether`, dropall; judge `same`; Nether villager gravity
 @pass cfg factor -0.8 printed, yet every Nether drop = overworld; villager 0.08
@@ -342,6 +359,7 @@ expect Entity Gravity for entity .* is 0\.08
 look Nether drops = overworld (vanilla) and the Nether villager 0.08, although the Nether biome is listed
 
 ## SQ-CGE-09b | with the Nether allowed, its listed biome lowers gravity for every type and for mobs
+@family server/nether/jarsets
 @group A b3 (limit End + Nether)
 @commands dropall Nether and overworld; judge `low`; the same villager
 @pass about 0.2 for every type; villager 0.016
@@ -385,6 +403,7 @@ expect verb=tag kind=item tag=create_gravity:backtanks n=2\b
 look order line without a _helpers pack; 9 types at about 0.2; backtanks = Create's two (Compat absent)
 
 ## SQ-CGE-16 | ItemPhysic without Create Gravity: boots, ticks items without an error, vanilla fall everywhere
+@family server/jarsets/tech
 @group A b5 (`@modset cc_only full -@gravity` + ItemPhysic, CreativeCore; was `cc_only_srv.sh without=gravity`)
 @commands boot; dropall End (y 140) and overworld (y 200); judge `same`
 @pass boots, no `LowGravity` or `NoClassDefFoundError` line, all 9 types at vanilla speed in both dimensions
@@ -404,6 +423,7 @@ shell python3 "$INST/tools/scratch_query/cge_judge.py" logs/latest.log the_end o
 look every type the same in the End and the overworld (no Create Gravity, so no low gravity at all), no error line naming LowGravity
 
 ## CQ-CGE-02a | client boot clean, no mixin error, world joined
+@family client/load/tech
 @group client, single player CGE2
 @commands `c1_sp.qb`
 @pass client boot clean, no mixin error
@@ -418,6 +438,7 @@ bootreject (?i)(LowGravity|CreateGravity)\w*Mixin.*(error|fail|warn)
 shot joined
 
 ## CQ-CGE-02 | End: every fixed-pull type falls slowly and smoothly (client prediction matches the server)
+@family client/input/tech
 @group client
 @commands camera on glass at y 112 in the End; `/function cge2:drop_end` (datapack `tools/scratch_query/datapack/cge2_drop`) drops seven objects at y 118 in one tick; shots at 0, 1, 3, 6 s
 @pass LOOK: they descend slowly together, no jumps back up; owner: watch once live for stutter
@@ -529,6 +550,8 @@ look with the backtank Health stays 20 past the 290 s no-tank run-out, and the b
 
 @@section 3
 @@title SQ-CGE low gravity moved to Creative Compat, 2026-11-24 ([creative_engineering.md](../creative_engineering.md) 7; TODO `creative-common-publish #17`)
+@@family server/jarsets/gear
+@@feature creative_compat creative_engineering
 @@date 2026-11-24
 @@jars creativecommon creativecompat
 @@sources feature_writeup/creative_engineering.md feature_writeup/creative_compat.md development/creativeCompat/src/main/java/com/SaintAlfonzo/creativecompat/gravity/LowGravity.java
@@ -592,6 +615,7 @@ count Entity Gravity for entity .* is 0\.08\b >= 2
 shell cp config/creativecommon-common.toml.cge17bak config/creativecommon-common.toml
 look shell.txt: every type the same in the End and the overworld (no Compat, no item/block low gravity); zombie and bot 0.01599 in the End with the End listed, 0.08 with only the overworld listed
 ## SQ-CGE-18 | Compat with Create Gravity: a dropped item falls slowly in the End; dedicated server starts
+@family server/end/jarsets
 @group A (full pack)
 @commands as SQ-CGE-02 (dropall End and overworld) and the SQ-CGE boot on a dedicated server
 @pass End items about 0.2 of vanilla speed, overworld vanilla; the dedicated server reaches `Done (` with no `CreateGravityServerStartMixin` error; `gravityDimensions` still gates it (set to overworld only: End items fall at vanilla speed)

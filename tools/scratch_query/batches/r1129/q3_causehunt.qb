@@ -4,6 +4,8 @@
 
 @@section 1
 @@title PRB End House census, 2026-11-29 (TODO `locate #7`, plan_scratch_fixes_r1126q.md C5)
+@@family server/end/worldgen
+@@feature thirdparty_fixes
 @@date 2026-11-29
 @@jars creativeworldgen creativedelight
 @@sources feature_writeup/plan_scratch_fixes_r1126q.md
@@ -35,6 +37,8 @@ look end_city found = the End makes structures and the census reads are wrong in
 
 @@section 2
 @@title PRB SQ-TPF-10 fire split, 2026-11-29 (TODO `largecontent/mod-additions #80`)
+@@family server/entities/pack
+@@feature thirdparty_fixes
 @@date 2026-11-29
 @@jars creativecommon
 @@sources feature_writeup/thirdparty_fixes.md
@@ -85,6 +89,7 @@ expect verb=entities .*done=1
 look fire on vs fire off: items after 1 s and 5 s in each half; fire blocks placed; cows dead in both
 
 ## PRB-JFP-01 | jar fluid capability as Create sees it: tank verb on the jar per face, pipe state, after SQ-JFP-01b's layout
+@family server/blocks/pack
 @group A
 @commands SQ-JFP-01b layout at 410..413 -60 30 (own cells); `cdevtest tank` on the jar (west, null), `cdevtest state` on the pipe and pump, 40 s of pumping, then the jar and tank again
 @pass reads only: the jar answers a fluid tank (capacity 3000 for 12 bottles) on the west face; the pipe keeps east=true
@@ -117,6 +122,7 @@ expect verb=tank .*done=1
 look the jar's tank line on face west (present or not, capacity); pipe state east=true; whether the jar filled after 40 s; the pipe BE's connection data
 
 ## PRB-POT-01 | potted plant drops: vanilla control beside the gossypium (SQ-MND-18 lost the pot 3 runs running)
+@family server/player/pack
 @group A
 @commands setblock destroy and a fake-player break on potted_dandelion and potted_gossypium; `cdevtest loot` (the loot table alone) on both
 @pass reads only: which breaks drop minecraft:flower_pot
@@ -146,6 +152,8 @@ look loot lines: flower_pot in both tables or not; destroy and break drops per p
 
 @@section 3
 @@title PRB mushroom fields locate from far origins, 2026-11-29 (TODO `pack/server #19` C7 read; SQ-BLC-01, SQ-FGD-15 found none from 0 0)
+@@family server/worldgen/structures
+@@feature thirdparty_fixes
 @@date 2026-11-29
 @@jars creativeworldgen creativecommon
 @@sources feature_writeup/plan_scratch_fixes_r1126q.md

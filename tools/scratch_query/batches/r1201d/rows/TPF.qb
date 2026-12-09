@@ -4,6 +4,8 @@
 
 @@section 1
 @@title SQ-TPF Third-party bug fixes: Packet Fixer and Debugify Reforged, 2026-11-13 ([thirdparty_fixes.md](../thirdparty_fixes.md) sections 2 and 7, TODO `largecontent/mod-additions #80`)
+@@family server/entities/pack
+@@feature thirdparty_fixes
 @@date 2026-11-13
 @@jars creativecommon
 @@sources feature_writeup/thirdparty_fixes.md
@@ -24,6 +26,7 @@
 @@text
 @@table
 ## SQ-TPF-00 | setup and boot: both jars load, no mixin errors from them
+@family server/setup
 @group A
 @commands `s1_base.qb` / `s1_fix.qb` row SQ-TPF-00: boot with both jars, gamerules, forceload; prints both configs. Rerun 2026-11-14 with the shipped `config/debugify.json` (9 fixes on; plan_bugfix_1114.md 2): also `grep "Enabled [0-9]*/" logs/latest.log`
 @pass `Enabled N/..` with N the server-side count of the 9 shipped fixes; no `Mixin apply failed`, `InvalidInjectionException`, `MixinTransformerError`; log names debugify and packetfixer; `config/packetfixer.properties` generated (record its defaults for SQ-TPF-30)
@@ -43,6 +46,7 @@ shell cat config/packetfixer.properties config/debugify.json | tr '\n' ' ' | hea
 shell grep -ciE "debugify|packetfixer" logs/latest.log; true
 
 ## SQ-TPF-01 | shipped debugify.json: boot Done, no MC-121706 crash, 9 fixes applied; file unchanged by the boot
+@family server/load/pack
 @group A
 @commands Rewritten 2026-11-14 (plan_bugfix_1114.md 2): the SHIPPED file. Copy the instance `config/debugify.json` into the scratch `config/` unchanged (no `tpf_debugify_cfg.py` call); `sha1sum` it; boot; `grep -E "Enabled [0-9]+/|Mixin apply failed|mc121706" logs/latest.log`; after `stop`, `diff` the scratch file against `configs_edited/root_config/debugify.json`; then `s1_fix.qb`
 @pass boot reaches `Done (`; no MC-121706 (`BowAttackGoalMixin`) crash; the 9 shipped fixes applied (MC-84873, -200418, -214147, -232869, -223153, -121903, -72151, -206922, -237493; record Debugify's "Enabled N/M" line, N = the server-side count of those 9); diff empty, or only formatting (then copy the rewritten form to `config/` and `configs_edited/`); SQ-TPF-11 to -17 fix verdicts as in r1114
@@ -183,6 +187,7 @@ expect Test passed, count: 1[0-9][0-9]
 expect Test failed
 
 ## SQ-TPF-16 | MC-223153 Block of Raw Copper uses the copper sound type (fixed) or stone (bug)
+@family server/blocks/pack
 @group A
 @commands batch row (MC-223153): `/ztpf sound`
 @pass base: `sound=stone`; fix: `sound=copper`
@@ -237,6 +242,7 @@ look base (MC-2025 off): any "p2025-out" = bug reproduced, none = not reproduced
 expect Found no elements matching AABB|No entity was found
 
 ## SQ-TPF-19 | MC-224729 partially generated chunks are saved at shutdown (fixed) or lost (bug)
+@family server/worldgen/features
 @group B (two fresh levels)
 @commands P3b. Level 1 all off, level 2 `@s1`: `forceload add 3000 3000`, `sleep 40`, then `stop` (no `save-all` before it); after the JVM is gone `python3 tools/scratch_query/tpf_chunkstatus.py OUT/srv/<level>/region 177 177 197 197`
 @pass base: `proto=0` (partial chunks lost at shutdown); fix: `proto` above 0
@@ -325,6 +331,7 @@ expect (?i)is marked for force loading
 @superseded hand check in feature_writeup/testing/user_checks.md
 
 ## CQ-TPF-41
+@family client/world/pack
 @group A
 @commands MC-93018, MC-231743, MC-155509 with the shipped `debugify.json` (fixes off), then with `@s1 @c1` after a restart: a bot feeds a wild wolf beef, pots a sapling, stands at a dying puffed pufferfish; the shipped file is put back
 @pass fixes off: the wolf gets hearts, the pot is not counted, the fish hurts; fixes on: no hearts, pot counted, no damage
@@ -511,17 +518,19 @@ expect TPF41 fix fish harmless
 @superseded hand check in feature_writeup/testing/user_checks.md
 
 ## CQ-TPF-60
+@family client/world/pack
 @group client SP
 @commands MC-122477 baseline: scratch Common jar with `ChatOpenArmMixin` and `ChatOpenCharDropMixin` removed from its mixins json, Debugify MC-122477 off. 50 times: xdotool `/` then Escape (0.3 s apart); 50 times `t`; read the box after each open (shot or `ChatScreen` log line from a scratch client script)
 @pass records the doubled-key rate with both fixes off; also log the gap between key and character if a client script can
 @fails rate 0: xdotool does not reproduce it on this machine; the comparison falls back to the owner's hand test (CQ-CHK-01 method) and to CQ-TPF-64 side effects
-@draft 2026-12-04: needs (1) a scratch Creative Common jar with ChatOpenArmMixin and ChatOpenCharDropMixin taken out of creativecommon.mixins.json, put in the client mods/ before boot (qrun has no client pre-boot step that swaps a jar; a row writer may not build one), (2) the client boot with its own debugify.json (tools/scratch_query/tpf_debugify_cfg.py, also pre-boot), and (3) a reader of the chat box text after each open (no probe logs it; shots only); write the steps once qrun client prep can swap a jar and a config
+@draft needs jar: a scratch Creative Common built with ChatOpenArmMixin and ChatOpenCharDropMixin taken out of creativecommon.mixins.json (no config switch turns them off), put in the client mods/ with the run's own debugify.json before boot
 ## CQ-TPF-61
+@family client/world/pack
 @group client SP
 @commands as CQ-TPF-60 with Debugify MC-122477 on, ours removed
 @pass doubled rate 0
 @fails rate above 0: Debugify misses the late-poll case (thirdparty_fixes.md 4.1)
-@draft 2026-12-04: needs (1) a scratch Creative Common jar with ChatOpenArmMixin and ChatOpenCharDropMixin taken out of creativecommon.mixins.json, put in the client mods/ before boot (qrun has no client pre-boot step that swaps a jar; a row writer may not build one), (2) the client boot with its own debugify.json (tools/scratch_query/tpf_debugify_cfg.py, also pre-boot), and (3) a reader of the chat box text after each open (no probe logs it; shots only); write the steps once qrun client prep can swap a jar and a config
+@draft needs jar: a scratch Creative Common built with ChatOpenArmMixin and ChatOpenCharDropMixin taken out of creativecommon.mixins.json (no config switch turns them off), put in the client mods/ with the run's own debugify.json before boot
 ## CQ-TPF-62
 @group client SP
 @commands as CQ-TPF-60 with ours (the normal Common jar), Debugify off

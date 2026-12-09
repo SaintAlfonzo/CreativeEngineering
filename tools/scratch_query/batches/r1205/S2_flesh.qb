@@ -5,6 +5,8 @@
 
 @@section 1
 @@title S2 Flesh That Hates leftovers (r1205)
+@@family server/data/mobs
+@@feature creative_flesh flesh_that_hates
 @@date 2026-12-04
 @@reviewed 2026-12-04
 @@jars creativeflesh
@@ -42,6 +44,7 @@ reject verb=natspawn type=flesh_that_hates:
 reject (\[cdevtest\] .*(done=0|error=)|Unknown (item|block|block type|entity)|Incorrect argument for command|Unknown or incomplete command|That position is not loaded|No player was found)
 
 ## SQ-FTH-66 | 30 Flesh Humanoids killed by non-player damage outside the Heap hatch no Small Incubator and convert nothing
+@family server/entities/mobs
 @group A
 @commands 30 NoAI Flesh Humanoids (`scp_6101`, upstream SCP-610-1) in a barrier pen in the Overworld; `kill` them (generic damage, no player); `cdevtest tickwarp 400`; `cdevtest entities` over the pen
 @pass `Killed 30 entities`; afterwards no `small_scp_6106` and no flesh mob at all in the pen (FTH-11; incubator hatching S7 gone, plan_flesh_that_hates.md 8)

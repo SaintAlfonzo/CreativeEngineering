@@ -3,11 +3,15 @@
 pace 2
 
 ## SQ-CAL-02b | second boot: no moved-keys WARN
+@family server/load/gameplay
+@feature creative_calendar
 bootexpect \[creativecalendar\] time, seasons and crop seasons loaded
 bootreject still has keys that moved to config/creativecalendar-common.toml
 shell grep -nE "^\[(seasons|time|crop_seasons)\]" config/creativeengineering-common.toml || echo "CE has no calendar sections"
 
 ## SQ-CDV-04b | LevelRandom probe on
+@family server/load/pack
+@feature creative_devtools
 bootexpect Done \(
 shell grep -c "LevelRandomProbe" logs/latest.log; grep "LevelRandomProbe" logs/latest.log | grep -v "off-thread" | head -5
 look only [LevelRandomProbe] off-thread WARN lines (or none)

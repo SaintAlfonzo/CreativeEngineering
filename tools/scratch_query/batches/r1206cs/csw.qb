@@ -18,6 +18,8 @@
 
 @@section 1
 @@title csw A: readout, weather, time, height snow, wetness, body effects on the superflat (r1206cs)
+@@family server/blocks/gameplay
+@@feature cold_sweat
 @@phase server
 @@date 2026-12-06
 @@reviewed 2026-12-06
@@ -29,6 +31,7 @@
 @@table world
 
 ## CSW-01 | Load: no Cold Sweat errors or parse failures at boot; config/coldsweat matches configs_edited
+@family server/load/gameplay
 @group A
 @commands boot log; `cmp` of config/coldsweat/{main,item,world,client}.toml against configs_edited/root_config/config/coldsweat/
 @pass no ERROR line naming cold_sweat / ColdSweat, no `Failed to parse` naming cold_sweat or creativeelements; `[cdevreload] elements:` answers; LOOK: shell.txt shows `missing=0` for every file (Cold Sweat rewrites its files on load, so csw01_cmp.py compares the pack's keys by value, not bytes)
@@ -341,6 +344,7 @@ look CSW-13: gunpowder / dragon breath lines give splash / lingering (or none: v
 reject Unknown or incomplete command|Incorrect argument for command|Unknown effect|That position is not loaded
 
 ## CSW-25 | Level effects: attribute changes of the six levels; milk-proof; on a survival player a given effect sticks, in creative it goes
+@family server/entities/gameplay
 @group A
 @commands six NoAI husks (named c25fr, c25co, c25ch, c25wa, c25ho, c25bu) get `creativeelements:<level>` for 600 s; `attribute ... modifier value get` of the four LevelEffect UUIDs (5101 slow, 5102 fast, 5103 attack speed, 5104 attack damage); `data get` ActiveEffects; a survival bot gets `creativeelements:cold`, read 3 s later; gamemode creative, read 3 s later
 @pass freezing and cold: slow -0.15, attack speed -0.2; chilly: no slow; warm: fast 0.05; hot: slow -0.15, fast 0.1, attack damage -0.15; burning: fast 0.6, attack damage -0.15; no milk bucket in the level effects' CurativeItems; the survival bot still has `creativeelements:cold` after 3 s (doc), the creative bot has none. LOOK: JEED hover text, jump, mining, bow, sprint (CQ-CSW-25)
@@ -412,6 +416,7 @@ count name=c25 effects=\S*creativeelements:cold:0: == 1
 reject Unknown or incomplete command|Incorrect argument for command|Unknown effect|That position is not loaded
 
 ## CSW-26 | Trade-off: speed at warm, hot, burning; damage taken at chilly, cold, freezing 5%, 10%, 60% less
+@family server/player/gameplay
 @group A
 @commands NoAI husks with warm, hot, burning: movement_speed FAST modifier; four husks (none, chilly, cold, freezing) hit once each by bot c26 with an iron sword (charged); health after
 @pass FAST 0.05 / 0.1 / 0.6 (Speed III at burning); health lost by the chilly, cold, freezing husks about 0.95, 0.90, 0.40 of the plain husk's loss (LOOK on the four health lines); frost damage not reduced: CSW-28
@@ -469,6 +474,7 @@ look CSW-26: the four Health lines (plain, chilly, cold, freezing): losses in th
 reject Unknown or incomplete command|Incorrect argument for command|Unknown effect|That position is not loaded
 
 ## CSW-27 | Hunger: two minutes at chilly costs food while standing still
+@family server/player/gameplay
 @group A
 @commands winter, noon (32.5 chilly), natural regeneration off; bot c27 at food 20 saturation 0 on the platform, body drifts to chilly, `tickwarp 2400`; `cdevtest player c27`
 @pass Body chilly; food below 20 (0.05 exhaustion a second for 120 s = 6, at least one food point); LOOK: warm sprint-jumping cost (not driven: bots do not sprint-jump)
@@ -796,6 +802,7 @@ look CSW-50: rdetail shows 8 glass and 1 diamond grit (the grit's id is the pack
 reject Unknown or incomplete command|Incorrect argument for command|That position is not loaded
 
 ## CSW-41 | Waterskin and soul sprout: a hot skin warms the pack's body at once, a cold one cools; soul sprout gives Chilled
+@family server/player/gameplay
 @group A
 @commands spring noon (comfortable); bot c41 drinks `cold_sweat:filled_waterskin{Temperature:50d}`, Body before and after; bot c41b drinks one with Temperature -50; bot c41c eats `cold_sweat:soul_sprout`
 @pass c41 Body above 50 right after drinking; c41b below 50; c41c has `creativeelements:chilled` (about 1200 ticks); an empty `cold_sweat:waterskin` back in the drinkers' hands. LOOK: pour over the head (wet at its temperature), Cold Sweat's own body readout stays 0 (client, CQ-CSW-32b)
@@ -849,6 +856,7 @@ expect name=c41c effects=\S*creativeelements:chilled:0:
 reject Unknown or incomplete command|Incorrect argument for command|That position is not loaded
 
 ## CSW-42 | Food: warming food gives Warmed and lifts a cold body one level; cooling food Chilled; spicy food Spicy
+@family server/player/gameplay
 @group A
 @commands winter midnight (17.5 cold), bot c42 cold, eats the first item of `#creativeelements:food/warm`; summer noon bot c42b eats the first of `food/cold`; bot c42c eats the first of `food/spicy`; effects and Body after
 @pass c42 gets `creativeelements:warmed` (about 3600 ticks) and its level effect moves from cold to chilly while Body stays cold; c42b gets `creativeelements:chilled`; c42c gets `creativeelements:spicy`. LOOK: spicy at burning (damage every second) and hot penalties gone (not driven here), tooltips and JEI (CQ-CSW-42b)
@@ -926,6 +934,7 @@ waitlog \[cdevreload\] elements: 30
 reject Unknown or incomplete command|Incorrect argument for command|That position is not loaded
 
 ## CSW-48 | Waterskins in the hotbar: a hot skin in the hotbar warms a cold bot's surroundings a little
+@family server/player/gameplay
 @group A
 @commands winter midnight (17.5); bots c48 (hot skin Temperature 50 in hotbar slot 3) and c48b (empty hand) side by side; surroundings after 3 s
 @pass c48 surroundings above c48b's, by a few points (LOOK on the two values). Not driven: filling in a desert or snowy river, cauldron mixing, the Nether cold skin floor (no verb fills a skin from a fluid or a cauldron; owner check in game)
@@ -1009,6 +1018,7 @@ waitlog \[cdevreload\] elements: 30
 reject Unknown or incomplete command|Incorrect argument for command|Unknown block|That position is not loaded
 
 ## CSW-40 | Hearth in the pack: fueled Hearth moves the drift target toward comfortable; no potion goes in; clay and clay balls are no fuel; Icebox in heat cools
+@family server/player/gameplay
 @group A
 @commands winter midnight (17.5 cold): fueled Hearth room (as CSW-04), bot c40 inside, target_temperature after 30 s against the bare world value; `cdevtest use` of the Hearth with a water potion and with clay balls as the bot, BE after; summer noon (67.5 warm): an `cold_sweat:icebox` with snowballs in a closed room, bot c40b inside, target_temperature
 @pass c40 target above 17.5 toward 50 and never past it; potion and clay ball stay in the bot's hand (no fuel added, no potion in the BE); c40b target below 67.5. Tooltip "Fuel: Hearth 55 heat, Boiler 55": CQ-CSW-40b
@@ -1075,6 +1085,8 @@ reject Unknown or incomplete command|Incorrect argument for command|Unknown bloc
 
 @@section 2
 @@title csw B with grace on: new-player grace on frozen peaks (r1206cs)
+@@family server/worldgen/features
+@@feature cold_sweat
 @@phase worldgen
 @@date 2026-12-06
 @@reviewed 2026-12-06
@@ -1133,6 +1145,8 @@ reject Unknown or incomplete command|Incorrect argument for command|That positio
 
 @@section 3
 @@title csw A with animals: goat fur, hoglin hide (r1206cs)
+@@family server/player/gameplay
+@@feature cold_sweat
 @@phase server
 @@date 2026-12-06
 @@reviewed 2026-12-06
@@ -1185,6 +1199,7 @@ look CSW-10: the kill drops line and the two items lines carry the D6 counts
 reject Unknown or incomplete command|Incorrect argument for command|That position is not loaded
 
 ## CSW-12 | Hoglin hide: hoglins drop nethersdelight:hoglin_hide, no leather and no Cold Sweat hide; bartering gives none; hoglin armor crafts from it
+@family server/entities/gameplay
 @group A
 @commands `cdevtest kill` 10 hoglins; `cdevtest lootroll minecraft:gameplay/piglin_bartering 2000`; `cdevtest makes` of the four hoglin armor pieces
 @pass kill drops carry `nethersdelight:hoglin_hide` and no `minecraft:leather` or `cold_sweat:hoglin_hide`; bartering rolls have no `cold_sweat:hoglin_hide`; four armor recipes
@@ -1212,6 +1227,8 @@ reject Unknown or incomplete command|Incorrect argument for command|That positio
 
 @@section 4
 @@title csw B normal world and Nether, no particular overworld biome (r1206cs)
+@@family server/nether/player
+@@feature cold_sweat
 @@phase server
 @@date 2026-12-06
 @@reviewed 2026-12-06
@@ -1223,6 +1240,7 @@ reject Unknown or incomplete command|Incorrect argument for command|That positio
 @@table world
 
 ## CSW-18 | Dimensions: Nether 82.5 hot, visceral heap 67.5 warm, End 17.5 cold; no climate, time or weather share
+@family server/nether/load
 @group B-nether
 @commands `execute in` each dimension: forceload, `/elementstemp X Y Z`; visceral heap from the seed's target list
 @pass `World 82.5 hot ...: nether`, `World 67.5 warm ...: nether (warm biome)`, `World 17.5 cold ...: end`; no climate line (base / weather / time) after any of them
@@ -1325,6 +1343,7 @@ reject name=c39 .*\bhealth=1?\d(\.\d+)? max
 reject Unknown or incomplete command|Incorrect argument for command|That position is not loaded
 
 ## CSW-38 | Insulation and hoglin armor: hoglin armor cools the drift target in the Nether
+@family server/nether/blocks
 @group B-nether
 @commands Nether room at 64 100 0; bots c38 (bare) and c38b (full cold_sweat hoglin armor); tickwarp 200; target_temperature of both. Sewing goat fur into an iron chestplate (0.6 a point, never past comfortable) is not driven (Sewing Table menu; owner check, see CSW-05)
 @pass c38b target below c38's (LOOK on the two values)
@@ -1359,6 +1378,7 @@ look CSW-38: c38b value below c38's (about 82.5)
 reject Unknown or incomplete command|Incorrect argument for command|That position is not loaded
 
 ## CSW-16 | Soul stalk and lamp: soul stalk grows with glowstone dust; a soul sprout cools (Chilled)
+@family server/nether/worldgen
 @group B-nether
 @commands Nether room at 96 100 0: `cold_sweat:soul_stalk` on soul sand, `cdevtest use` with glowstone dust, state before and after; bot c16 eats a soul sprout (body drift in the Nether); Soulspring Lamp: not driven (its fuel and held cooling need a client hold; owner)
 @pass the soul stalk state changes (grows) after the glowstone use; c16 has `creativeelements:chilled`. LOOK: natural soul stalk in a soul sand valley (`cdevtest count` around the located valley)
@@ -1398,6 +1418,7 @@ look CSW-16: the second state reads of 100 100 4 / 100 101 4 show growth (age or
 reject Unknown or incomplete command|Incorrect argument for command|That position is not loaded
 
 ## CSW-23 | Surface heights: a new chunk's surface y is near the ground (not tree tops) and stays the same after a restart
+@family server/worldgen/biomes
 @group B
 @commands forceload a far chunk (30000 30000), `/elementstemp 30008 200 30008`; `cdevtest state` at the reported y and 1 above; restart; forceload again, read again
 @pass a `surface y<N>` value; the same N after the restart. LOOK: N within a few blocks of the ground there (not leaves). A chunk generated before the jar (value on first read, kept): not driven (needs a pre-jar save)
@@ -1424,6 +1445,8 @@ reject Unknown or incomplete command|Incorrect argument for command|That positio
 
 @@section 5
 @@title csw B, particular biomes: body, seasons, underground, acclimation, freezing water (r1206cs)
+@@family server/worldgen/weather
+@@feature cold_sweat weather
 @@phase worldgen
 @@date 2026-12-06
 @@reviewed 2026-12-06
@@ -1922,6 +1945,7 @@ look CSW-43: first value about +10 toward heat (sign per Acclimation.java), seco
 reject Unknown or incomplete command|Incorrect argument for command|That position is not loaded
 
 ## CSW-46 | Water and wetness: river water in spring is chilly and soaks; dries in the sun in about 3 minutes; rain up to half; a full diving set stays dry; the End never dries
+@family server/end/worldgen
 @group B fresh normal world (river)
 @commands river target, mid spring noon: a stone basin with water on a pad at y 120; bot c46 in the water 5 s, surroundings and wetness; out on the pad, tickwarp 3600, wetness; `weather rain` 30 s, wetness; bot c46d in the water with a Create copper diving helmet, backtank and boots; bot c46 soaked again and taken to an End platform, tickwarp 3600, wetness
 @pass in water surroundings chilly (25 to 40) and wetness 1.0; after 3600 ticks in the sun 0; in rain above 0 and at most 0.5; c46d wetness 0; in the End wetness still 1.0. LOOK: campfire under the water warms it, sponge dries (wet sponge), the Nether dries twice as fast (not driven)
@@ -2141,6 +2165,8 @@ reject Unknown or incomplete command|Incorrect argument for command|That positio
 
 @@section 6
 @@title csw B, particular biomes, with animals and villagers: mob temperature (r1206cs)
+@@family server/worldgen/structures
+@@feature cold_sweat
 @@phase worldgen
 @@date 2026-12-06
 @@reviewed 2026-12-06
@@ -2358,6 +2384,7 @@ look CSW-57: first entities line set: a stray and a Frostbitten (the zombie conv
 reject Unknown or incomplete command|Incorrect argument for command|That position is not loaded
 
 ## CSW-58 | Nether mobs in the cold: blaze very slow and weak and hurt; piglin very slow and weak; both fine in the Nether
+@family server/nether/worldgen
 @group B fresh normal world (snowy plains)
 @commands snowy plains target, mid winter midnight; a blaze and a zombification-immune piglin on a pad at y 140 (movement speed 0, NoGravity blaze); tickwarp 200 ActiveEffects; tickwarp 600 blaze Health; the same two in a Nether room at 0 100 0, ActiveEffects. Flesh mob (Creative Flesh): not driven
 @pass snow: blaze and piglin have `minecraft:slowness` and `minecraft:weakness`; blaze Health below 20; Nether: no slowness on either
@@ -2567,6 +2594,8 @@ reject Unknown or incomplete command|Incorrect argument for command|That positio
 
 @@section 7
 @@title csw rows not scripted (r1206cs)
+@@family server/blocks/gameplay
+@@feature cold_sweat
 @@phase server
 @@date 2026-12-06
 @@reviewed 2026-12-06
@@ -2575,22 +2604,101 @@ reject Unknown or incomplete command|Incorrect argument for command|That positio
 @@table world
 
 ## CSW-14 | Waterskin: fill, heat on a campfire and in a Boiler, cool in an Icebox, drink in the cold and the heat
+@family server/player/gameplay
 @group A
 @commands fill a waterskin, heat on a campfire and in a Boiler, cool in an Icebox, drink
 @pass body temperature moves the matching way; empty waterskin returned
 @fails Cold Sweat waterskin heating, WaterskinBridge
-@draft Cold Sweat's campfire, Boiler and Icebox waterskin heating has no verified server route (no verb fills or heats a skin from a block); drinking a hot or cold skin is CSW-41; owner check in game
+@reviewed 2026-12-08
+@absent cold_sweat:boiler cold_sweat:icebox (registered after the last /dumpall: Cold Sweat came later; both are in the jar's blockstates)
+# 2026-12-08 steps written: a filled skin's heat is its Temperature tag (CSW-41); Boiler and Icebox menus are slot 0
+# fuel, 1 to 9 skins (BoilerContainer); the campfire heats through Cold Sweat's campfire_cooking recipe (1200 ticks);
+# body read with /elementstemp as the bot (CSW-41 reply). Fuels coal and ice are this row's guess, read back by `be`
+pace 0.5
+> forceload add 17760 16000 17775 16015
+> gamerule doDaylightCycle false
+> gamerule doWeatherCycle false
+> weather clear
+> season set MID_SPRING
+> time set noon
+> fill 17760 62 16000 17775 62 16015 minecraft:stone
+> fill 17760 63 16000 17775 70 16015 minecraft:air
+> setblock 17762 62 16002 minecraft:water
+> pbot spawn c14 17762.5 63 16004.5 minecraft:overworld survival
+> pbot spawn c14b 17772.5 63 16012.5 minecraft:overworld survival
+sleep 4
+> clear c14
+> clear c14b
+> effect clear c14
+> effect clear c14b
+# fill from water
+> pbot inv c14 set 0 cold_sweat:waterskin 1
+> pbot inv c14 select 0
+> pbot lookat c14 17762 62 16002
+> pbot use c14 17762 62 16002
+sleep 1
+> pbot inv c14 get
+expect verb=pbot\.inv bot=c14 slot=0 item=cold_sweat:filled_waterskin
+# campfire, Boiler, Icebox
+> setblock 17766 63 16002 minecraft:campfire[lit=true]
+> setblock 17770 63 16002 cold_sweat:boiler
+> setblock 17770 63 16008 cold_sweat:icebox
+> cdevtest use 17766 63 16002 held=cold_sweat:filled_waterskin{Temperature:0d}
+> item replace block 17770 63 16002 container.0 with minecraft:coal 8
+> item replace block 17770 63 16002 container.1 with cold_sweat:filled_waterskin{Temperature:0d} 1
+> item replace block 17770 63 16008 container.0 with minecraft:ice 8
+> item replace block 17770 63 16008 container.1 with cold_sweat:filled_waterskin{Temperature:0d} 1
+> cdevtest be 17766 63 16002
+> cdevtest be 17770 63 16002
+> cdevtest be 17770 63 16008
+> cdevtest tickwarp 1300
+waitlog verb=tickwarp end=done ticks=1300 300
+> say CSW14 heated
+> cdevtest entities 17766 63 16002 3 type=minecraft:item nbt
+capture TC verb=entities type=minecraft:item .*Temperature:(-?[0-9.]+)d
+> cdevtest be 17770 63 16002
+> cdevtest inv 17770 63 16002
+capture TB slot=1 item=cold_sweat:filled_waterskin\S*Temperature:(-?[0-9.]+)d
+> cdevtest inv 17770 63 16008
+capture TI slot=1 item=cold_sweat:filled_waterskin\S*Temperature:(-?[0-9.]+)d
+shell python3 -I -c "import sys; c,b,i=float('{TC}'),float('{TB}'),float('{TI}'); print('CSW14 campfire', c, 'boiler', b, 'icebox', i); sys.exit(0 if c>0 and b>0 and i<0 else 1)"
+# drink: the Boiler skin warms c14, the Icebox skin cools c14b
+> execute as c14 run elementstemp
+capture B0 Body (-?[0-9.]+) \w+ \|
+> execute as c14b run elementstemp
+capture C0 Body (-?[0-9.]+) \w+ \|
+> item replace entity c14 weapon.mainhand from block 17770 63 16002 container.1
+> item replace entity c14b weapon.mainhand from block 17770 63 16008 container.1
+> pbot useitem c14 main 40
+> pbot useitem c14b main 40
+waitlog verb=pbot\.useitem bot=c14 end=\S+ 30
+waitlog verb=pbot\.useitem bot=c14b end=\S+ 30
+> execute as c14 run elementstemp
+capture B1 Body (-?[0-9.]+) \w+ \|
+> execute as c14b run elementstemp
+capture C1 Body (-?[0-9.]+) \w+ \|
+expect verb=pbot\.useitem bot=c14 end=finish item=cold_sweat:filled_waterskin result=cold_sweat:waterskin
+expect verb=pbot\.useitem bot=c14b end=finish item=cold_sweat:filled_waterskin result=cold_sweat:waterskin
+shell python3 -I -c "import sys; w=(float('{B0}'),float('{B1}')); c=(float('{C0}'),float('{C1}')); print('CSW14 warm drink', w, 'cold drink', c); sys.exit(0 if w[1]>w[0] and c[1]<c[0] else 1)"
+> pbot remove c14
+> pbot remove c14b
+> fill 17760 62 16000 17775 70 16015 minecraft:air
+> forceload remove 17760 16000 17775 16015
+reject Unknown or incomplete command|Incorrect argument for command|That position is not loaded
+reject \[cdevtest\] .*(done=0|error=)
 
 ## CSW-37 | Cosmetic slots: leather in the Cosmetic Armor slots counts as worn leather; iron worn with leather cosmetic -> iron counts
+@family server/player/gear
 @group A
 @commands leather in the Cosmetic Armor Reworked slots, empty armor slots; drift target in the cold
 @pass the same +15 in the cold as worn leather; iron worn plus leather cosmetic -> iron
 @fails Clothing.worn cosmetic slots
-@draft no command or verb sets a Cosmetic Armor Reworked slot (its capability); needs a client inventory click route (CQ) or a probe
+@draft needs verb: one that fills a Cosmetic Armor Reworked slot (its inventory is player capability data; /data cannot write a player and /item has no cosmetic slot)
 
 ## CSW-53 | Keg on the new scale: comfortable, beside a lit campfire, in a snowy biome; keg speed 75% to 125%; a cold beer ferments only in the cold
+@family server/blocks/food
 @group B
 @commands a keg in a comfortable room, beside a lit campfire, in a snowy biome
 @pass WTHIT temperature and keg speed (CQ-CSW-53b); a beer needing cold ferments only in the cold
 @fails Brewin' keg temperature hook (temperature #15)
-@draft the keg's temperature and speed have no server reader (its BE NBT fields are not known; a live `cdevtest be` of a keg is needed first); the WTHIT half is CQ-CSW-53b
+@draft needs verb: a server reader of the keg's temperature and speed (KegBlockEntity saves Temperature and PackHeat only in the client update tag; `cdevtest be` prints the saved NBT, which has neither); the WTHIT half is CQ-CSW-53b

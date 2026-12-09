@@ -1,4 +1,6 @@
 ## SQ-VH-06cw2 | warped forest interior flesh: positions, zoomed biome, distance to the nearest Heap cell
+@family server/blocks/mobs
+@feature visceral_heap
 shell cp $INST/tools/scratch_query/zq_heapcol.js kubejs/server_scripts/zz_zq_heapcol.js
 > reload
 sleep 30

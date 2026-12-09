@@ -3,6 +3,8 @@
 pace 2
 
 ## SQ-CAL-01 | calendar loads, first-boot moved-keys WARN, mixins
+@family server/load/gameplay
+@feature creative_calendar
 bootexpect \[creativecalendar\] time, seasons and crop seasons loaded
 bootexpect still has keys that moved to config/creativecalendar-common.toml
 bootreject creativecalendar\.mixins\.json.*(Error|error|failed)
@@ -10,16 +12,22 @@ shell grep -c "from creativecalendar.mixins.json" logs/debug.log; grep -o "Mixin
 look debug.log mixes 10 common mixins (CropSeasonGrowHook only with IE / Dirty Stuff / Nether's Delight)
 
 ## SQ-CAL-02 | config split (first half; restart half in cs1b)
+@family server/load/gameplay
+@feature creative_calendar
 shell grep -nE "^\s*\[" config/creativecalendar-common.toml; grep -n "seasonsMeltIntervalTicks\|cropSeasons\|cropOutOfSeason" config/creativecalendar-common.toml; echo CE:; grep -nE "^\[(seasons|time|crop_seasons)\]" config/creativeengineering-common.toml || echo "CE has no calendar sections"
 look calendar file has [seasons], [crop_seasons], [time.*], [perf] seasonsMeltIntervalTicks = 4, [wthit]; CE file lost them
 
 ## SQ-CAL-03 | script pack order and calendar scripts
+@family server/load/gameplay
+@feature creative_calendar
 shell grep -E "startup script packs in order|creativecalendar\]|global.CAL missing" logs/kubejs/startup.log logs/kubejs/server.log
 kjsexpect \[creativecalendar\] server scripts ready, features on: seasons, crop_seasons, time
 kjsreject global\.CAL missing
 look pack order lists creativecalendar before creativedelight and creativebrewing; core finished line present
 
 ## SQ-CDV-01 | devtools loads
+@family server/load/pack
+@feature creative_devtools
 bootexpect \[creativedevtools\] loaded, members: \[ceperfbot, cecapture\]
 bootreject \[creativedevtools\].*NOT loaded
 bootreject NoClassDefFoundError.*(BlockStateLookupHook|LevelRandomHook)
@@ -28,6 +36,8 @@ shell grep -E "\[creativedevtools\]" logs/kubejs/startup.log; grep -E "ERROR.*cr
 look startup core finished; toml has [debug.*], [worldgen.mass_place], [features]; CE toml lost [debug] and [worldgen.mass_place]
 
 ## SQ-CAL-04 | /cetime commands
+@family server/load/gameplay
+@feature creative_calendar
 bootexpect \[time\] Better Days from \[time\]
 > cetime
 > cetime push
@@ -37,6 +47,8 @@ expect 45
 look /cetime shows day 45 + night 15 min, 8 days per sub-season, preset SINGLEPLAYER; push and date answer in SQ-TD-01 format
 
 ## SQ-CAL-05 | season clock follows the sun
+@family server/load/gameplay
+@feature creative_calendar
 > cetime date
 > time add 24000
 sleep 3
@@ -46,6 +58,8 @@ reject Unknown command
 look day +1 in both cetime lines, /season agrees
 
 ## SQ-CAL-06 | season and crop season tags
+@family server/worldgen/weather
+@feature creative_calendar
 > locate biome #creativeengineering:seasons/arid
 waitlog (Located|Could not find) 180
 expect (desert|badlands)
@@ -60,6 +74,8 @@ expect CALTAG temperate
 expect CALTAG glass
 
 ## SQ-CAL-07 | wine clock moves with the calendar
+@family server/load/gameplay
+@feature creative_calendar
 > wine time
 > cetime date add 1 month
 > wine time
@@ -68,6 +84,8 @@ reject WineTime|NoClassDefFound
 look wine clock moves 8 days with the month
 
 ## SQ-CDV-02 | devtools commands answer
+@family server/load/pack
+@feature creative_devtools
 > cegen list
 > ceperf status
 > ceplace status
@@ -82,12 +100,16 @@ shell ls -la kubejs/exported/spawns.json; grep -rn "flowerworld" kubejs/server_s
 look every command answered; /recipescan summary line; spawns.json written now; /flowerworld registered (not run)
 
 ## SQ-CDV-04 | devtools test recipes under the creativedevtools namespace (probe half in cs1b)
+@family server/load/pack
+@feature creative_devtools
 > dumprecipes create
 sleep 20
 shell grep -rho "creativedevtools:[^\"]*" kubejs/exported/recipes/ | sort -u | head -30
 look one *_mech_crafting per metal and wood, netherite, one sequenced assembly, all creativedevtools:
 
 ## SQ-CDV-03 | /dumpall (about 5 min)
+@family server/data/pack
+@feature creative_devtools
 > dumpall
 waitlog \[dumpall\] all \d+ dumps done 900
 expect \[dumpall\] all 25 dumps done

@@ -4,6 +4,8 @@
 
 @@section 1
 @@title Bug batch, 2026-11-01 (TODO rows in each ID's Depends column)
+@@family server/worldgen/features
+@@feature food
 @@date 2026-11-01
 @@jars creativedelight creativeengineering creativeworldgen
 @@code development/creativeCommon/src/main/resources/kubejs_startup/creativecommon/func/neoCraftHelper.js#smelting,reachMb,reachPotionMb kubejs/data/creativeequipment/kubejs/equipment/end_gear.js development/creativeEquipment/src/main/java/com/SaintAlfonzo/creativeequipment/CEQConfig.java#each kubejs/data/creativeengineering/kubejs kubejs/server_scripts/wood kubejs/data/creativecommon/kubejs/tags/smokable_tags.js kubejs/data/creativemagic/kubejs/magic/enchants.js development/creativeWorldgen/src/main/java/com/SaintAlfonzo/creativeworldgen/worldgen/LocateCensus.java development/creativeWorldgen/src/main/java/com/SaintAlfonzo/creativeworldgen/worldgen/LocateCommand.java development/creativeWorldgen/src/main/java/com/SaintAlfonzo/creativeworldgen/worldgen/LocatePrediction.java kubejs/data/creativedelight/kubejs development/creativeDelight/src/main/resources/kubejs_startup kubejs/server_scripts/economy
@@ -14,6 +16,8 @@
 @@text
 @@table
 ## SQ-NCH-01 | NCH numeric defaults: no empty-stack error, sawdust smelts in 10 s
+@family server/blocks/pack
+@feature pack_tooling
 @group A
 @commands After boot grep `logs/latest.log` and `logs/kubejs/server.log` for `Can't modify the empty stack`; sawdust in a furnace with fuel; JEI Smelting page for sawdust
 @pass no hits; ash after 10 s; JEI shows 10 s, not 0
@@ -33,6 +37,8 @@ look sawdust smelting recipe cookingtime 200; the furnace output slot (Slot 2b) 
 reject verb=\S+ .*done=0
 
 ## SQ-GT-31 | felsic helmet reach potion mB from config
+@family server/data/gear
+@feature gear_tuning
 @group A
 @commands grep the log for `[NCH.cfg] no CEConfig.CRAFTING.FELSIC_`; set `[crafting.felsic_helmet] reachPotionMb = 100`, `/reload`; revert after
 @pass no missing-key lines; log shows `CRAFTING.FELSIC_HELMET.reachMb overridden: default 500 -> 100`; recipe has a 100 mB Long Reach fill and a 500 mB Magic Resistance fill
@@ -51,6 +57,8 @@ look recipe shows a 100 mB Long Reach fill and a 500 mB Magic Resistance fill; i
 reject verb=\S+ .*done=0
 
 ## SQ-RE-16 | amethyst shard crushing
+@family server/data/tech
+@feature recipes_engineering
 @group A
 @commands JEI uses of an amethyst shard (RE-16)
 @pass millstone and crushing wheels: one recipe each, 75 % amethyst dust; IE crusher: amethyst dust + 25 % amethyst dust; no glowstone from shards
@@ -62,6 +70,8 @@ look millstone and crushing wheels: one recipe each, 75 % amethyst dust; IE crus
 reject verb=\S+ .*done=0
 
 ## SQ-RW-23b | smoked planks: all smoking recipes with inputs (decides SQ-RW-23; zq recipes stopped at 80 lines)
+@family server/data/tech
+@feature recipes_wood
 @group A
 @commands recipe dump for `smoking` outputs of `create_dd:smoked_*`; `/dumptags`
 @pass 13 smoking recipes, cook time 200; each `creativecommon:smokable/*` tag holds exactly the 7 `minecraft:` overworld woods (mangrove included); no `botania:*`, driftwood, `quark:*`, crimson or warped
@@ -73,6 +83,7 @@ look 13 recipes, one per smoked shape; inputs oak / spruce, no botania and no dr
 reject verb=\S+ .*done=0
 
 ## SQ-ENC-01 | librarians: no Nock Enough Arrows enchantments in trades
+@feature potions_enchanting
 @group B
 @commands `/dumptrades`; summon a librarian with a lectern, step `VillagerData.level` 1 to 5 (reset offers each level)
 @pass no offer or dump entry holds `nock_enough_arrows:stockpile`, `:recovery` or `:cycle`
@@ -94,6 +105,7 @@ shell ! grep -rqE "nock_enough_arrows:(stockpile|recovery|cycle)" kubejs/exporte
 look Offers reset at a level change may need a trade-up; record what the level-5 librarian offered
 
 ## SQ-ENC-02 | Lightman's Currency cashiers: no NEA enchantments
+@feature potions_enchanting
 @group B
 @commands `/dumptrades` on the server; read the `lightmanscurrency:cashier` profession in the server's `kubejs/exported/villager_trades.json`
 @pass the cashier profession is in the dump and none of its trades names `nock_enough_arrows:stockpile`, `recovery` or `cycle`
@@ -108,6 +120,7 @@ shell python3 -c "import json,re,sys;d=json.load(open('kubejs/exported/villager_
 look the shell line: cashier in dump True, NEA hits 0; whether cashiers offer enchanted books at all is in the same dump
 
 ## SQ-META31-04b | meteorite desert pyramid never placed short
+@feature structure_tuning
 @phase worldgen
 @group B (fresh normal world with structures: the meta's anchor is a desert pyramid)
 @commands `[worldgen.meta_structures] log` on (restart), then `/locate structure creativeworldgen:meta/meteorite_desert_pyramid` from three spots; read the `[meta-structures] ... meteorite_desert_pyramid` lines in latest.log
@@ -134,6 +147,8 @@ reject meteorite_desert_pyramid at chunk \[[^]]*\]: (?!not placed).*\b0/1 \[mine
 bootreject meteorite_desert_pyramid.*0/1.*desert_pyramid
 look the meteorite_desert_pyramid lines: every placed line 1/1 [minecraft:desert_pyramid] plus a meteorite part; short ones "not placed, core part" or "no satellite fitted"
 ## SQ-WG30-C02b | census false negatives carry a diagnosis (long: Chunky r 400 + census r 96)
+@family server/worldgen/structures
+@feature creative_worldgen
 @phase long
 @group C
 @commands new world, Chunky square, `/cwglocate census 96 <x> <z>`; read `falseNegativeAt` in `kubejs/exported/worldgen/locate_census.json`
@@ -158,6 +173,8 @@ shell python3 -c "import json,sys; d=json.load(open('kubejs/exported/worldgen/lo
 look every biome false negative has a diagnosis string (regenerated point, biome, nearest-distance entries, start-piece center); copy the census json into RES and quote each string in the run doc
 
 ## SQ-TER-01b | ancient crypt sunk without warning; places on its own projection
+@family server/worldgen/structures
+@feature creative_worldgen
 @phase worldgen
 @group B (fresh normal world with structures: the crypt is located in generated terrain)
 @commands boot a fresh normal world, grep `latest.log` for the terrain adaptation world load line; `/locate structure philipsruins:ancient_crypt` in new chunks, tp a bot there for the client tour
@@ -181,6 +198,7 @@ sleep 25
 look load line: 7 sunk starts, no crypt warning; the crypt position goes to the client tour (sunk, not floating)
 
 ## SQ-SSP-01 | cutting board: potato and sweet potato give 3 slices each (board at 125; the slicer half: s3_skip.md)
+@family server/player/food
 @group A
 @commands knife on a cutting board with a potato, then a sweet potato; Slice & Dice slicer with a knife over a depot, 1 potato then 1 sweet potato
 @pass board and slicer each give 3 Potato Slices and 3 Sliced Sweet Potatoes; no recipe error for `creativedelight:farmersdelightcutting/potato_slices` or `.../sliced_sweet_potato`
@@ -216,6 +234,7 @@ look 3 Potato Slices, then 3 Sliced Sweet Potatoes: the verb=items count of each
 reject verb=\S+ .*done=0
 
 ## SQ-SSP-02 | Sliced Sweet Potato tags
+@family server/load/food
 @group A
 @commands `/dumptags`, grep `kubejs/exported/tags/item_tags_by_item.json` for `creativedelight:sliced_sweet_potato`
 @pass lists `forge:sliced_potato`, `forge:sliced_potatoes`, `forge:vegetables/sweet_potato`, `forge:vegetables/potato`, `forge:vegetables`, `creativedelight:food_type/raw/veggie/sliced`
@@ -232,6 +251,7 @@ expect verb=tagsof id=creativedelight:sliced_sweet_potato .*item_tags=.*\bcreati
 reject verb=\S+ .*done=0
 
 ## SQ-SSP-03 | Sliced Sweet Potato food and compost (JEI half: client)
+@family server/data/food
 @group A
 @commands `/dumpfood`, `/dumpcompost`; client: JEI on the item
 @pass nutrition 1, modifier 0.3, compost 0.5; JEI shows the potato slices sprite, "Sliced Sweet Potato", uses in fries, More Delight potato dishes and Canned Sweet Potato

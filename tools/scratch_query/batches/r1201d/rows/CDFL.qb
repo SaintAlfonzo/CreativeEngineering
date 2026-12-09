@@ -4,6 +4,8 @@
 
 @@section 1
 @@title SQ-CDFL Creative Delight food fluids renamed to creativedelight:, startup folder renamed, 2026-11-06 ([creative_delight.md](../creative_delight.md) 40.4, [plan_cb_polish.md](../plan_cb_polish.md) 4, TODO `creativebrewing/publish #20`)
+@@family server/jarsets/farming
+@@feature creative_delight
 @@date 2026-11-06
 @@jars creativecommon creativedelight
 @@sources feature_writeup/creative_delight.md feature_writeup/plans_archive/plan_cb_polish.md
@@ -47,6 +49,7 @@ shell grep -h "\[food values\] [0-9]* effect swaps" logs/kubejs/*.log logs/lates
 shell ! grep -nE "ReferenceError|TypeError|EvaluatorException|is not defined" logs/kubejs/startup.log logs/kubejs/server.log | grep -vF "[loot-tuning] ban"
 
 ## SQ-CDFL-02 | CD alone: filling, emptying, kettle, mixing name creativedelight: fluids
+@family server/jarsets/food
 @group A (CD alone)
 @commands same boot: `> zq bytype create:filling`, `> zq bytype create:emptying`, `> zq recipes farmersrespite:brewing` and grep the output for `creativedelight:`; `> zq bytype create:mixing` grep `egg_solution`, `frosting`
 @pass filling / emptying pairs name `creativedelight:` fluids (carrot juice, coffees, teas); Kettle recipes with pack teas present (counts as SQ-CBA-09 cooking set); egg solution and frosting mixing recipes present; `kjsreject failed and was skipped` count not above SQ-CBC-03
@@ -83,6 +86,7 @@ expect FluidName: "creativedelight:egg_solution"
 expect Amount: 4000
 
 ## SQ-CDFL-04 | soft fluid equivalent of the renamed carrot juice (static + log; jar fill is a client step)
+@family server/load/food
 @group A (full pack jars)
 @commands same boot as -03, second world or the same: `> setblock 6 -61 0 supplementaries:jar`; fill it from a Veggies' Delight carrot juice bottle in game (or `/zq useitem`), then pipe it out: emptying basin fed by `creativedelight:carrot_juice` from a tank into the jar with a Create spout or hand bucket where possible
 @pass the jar takes the carrot juice soft fluid; Moonlight maps the Forge fluid `creativedelight:carrot_juice` to the `creativeengineering:carrot_juice` soft fluid (`equivalent_fluids`); no WARN naming `equivalent_fluids`
@@ -92,6 +96,7 @@ shell for f in carrot_juice dandelion_juice turnip_water; do unzip -p mods/creat
 shell ! grep -E "WARN.*equivalent_fluids" logs/latest.log
 
 ## CQ-CDFL-01
+@family client/tooltips/food
 @group client (full pack jars)
 @commands JEI: search `Carrot Juice`, `Egg Solution`, `Milk Coffee`, `Kiwi Tea` and open the fluid pages (U); hover the fluid in a Create tank
 @pass fluid names show (`Carrot Juice`, not `fluid.creativedelight.carrot_juice`); the bottle effect lines (Common `DrinkFluidEffects`) still show on each fluid; fluid colors as before

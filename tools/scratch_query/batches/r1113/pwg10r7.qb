@@ -4,11 +4,15 @@
 pace 2
 
 ## SQ-PWG-R7 | reload with the fixed P7 probe (not a row)
+@family server/load/tech
+@feature power_grid
 shell cp $INST/tools/scratch_query/pwg_p7_probe.js kubejs/server_scripts/zz_pwg_p7_probe.js; cp $INST/tools/scratch_query/pwg_p8_probe.js kubejs/server_scripts/zz_pwg_p8_probe.js
 > reload
 sleep 40
 
 ## SQ-PWG-62 | -10 loads (phase 8): registries, 66 recipes, P8 blocks, items, block entities, menu, CRT encasing, CC bridge, module keys, ponder structures 55 + 5
+@family server/blocks/tech
+@feature power_grid
 bootexpect Power grid starting, prepare to be electrocuted \(1\.19\.2 port, phase 8\)
 bootexpect Done \(
 bootreject InvalidInjectionException|InjectionError|Critical injection failure|Mixin apply failed
@@ -77,6 +81,8 @@ reject ^(?!.*RuntimeDistCleaner).*(Exception|/ERROR\]).*(powergrid|patryk)
 look shell output 1: mixin lines name no failure; shell output 2: no CC error or exception line (a CCBridge / provider registration line is fine); zpwg5 summary: the same clean/quirk split as SQ-PWG-47 on -08 (record)
 
 ## SQ-PWG-SETUP10P8 | unload the ponder area; clear the animals generated in the new P8 chunks (not a row)
+@family server/load/tech
+@feature power_grid
 > forceload remove 1290 1290 1970 1320
 > gamerule doMobSpawning false
 > gamerule doFireTick false
@@ -85,6 +91,8 @@ look shell output 1: mixin lines name no failure; shell output 2: no CC error or
 sleep 2
 
 ## SQ-PWG-63 | PWG-38 modular display: insert, flip coils, module type, dye and wrench on the slot centre, value box, removal, burnout, drops
+@family server/blocks/tech
+@feature power_grid
 > zpwg3 place 1100 -60 1600 powergrid:modular_display facing=north
 > zpwg8 fp 1100 -60 1598
 > zpwg8 hold powergrid:display_module 4
@@ -161,6 +169,8 @@ reject ^(?!.*RuntimeDistCleaner).*(Exception|/ERROR\]).*(powergrid|patryk)
 look value box use (empty hand, not sneaking, slot centre): nothing in the md lines after it changes (record its result=); burnout: the 1606 md reads after about 2 and 10 ticks show temp rising past 125, then slot 0 empty and temp=22; insert / pulse: 20 V over the 25 ohm coil = 0.8 A, 16 W; md option= and lastHitSlot after mdtype (record)
 
 ## SQ-PWG-65 | PWG-39 plotter (buffer by RPM, samples, 16 RPM floor, dye), punch card reader (angle, bits, comparator, side insert, hopper), alarm bell, B15 card dropped
+@family server/blocks/tech
+@feature power_grid
 > zpwg3 place 1098 -60 1630 create:creative_motor facing=east
 > zpwg3 place 1099 -60 1630 create:shaft axis=x
 > zpwg3 place 1100 -60 1630 powergrid:plotter facing=north
@@ -251,6 +261,8 @@ reject ^(?!.*RuntimeDistCleaner).*(Exception|/ERROR\]).*(powergrid|patryk)
 look plotter: head moves between the 64 RPM calls, samples about 0.5 at +10 V, about -0.5 at -10 V, 1 at 30 V; at 8 RPM head unchanged between the two calls; reader polls: angle rising about 1 per 16 ticks (stays 0: motor sign wrong for this facing, record), comparator and redstone = floor(angle), reader terminals T1 near T0 on even columns only, bell volume 1 on even columns and 0 on odd; side insert: angle 16 at once and falling; hopper: the last reader read before B15 shows card=powergrid:punch_card with angle near 0 (the read after the extract shows card=none)
 
 ## SQ-PWG-64 | PWG-38 CRT electron gun (anode current by grid and heater), encasing with andesite and brass, dye, sneak-wrench back
+@family server/blocks/tech
+@feature power_grid
 > zpwg3 place 1100 -60 1615 powergrid:crt facing=north
 > zpwg3 src 1103 -60 1615 12
 > zpwg3 w 1103 -60 1615 0 1100 -60 1615 1
@@ -313,6 +325,8 @@ reject ^(?!.*RuntimeDistCleaner).*(Exception|/ERROR\]).*(powergrid|patryk)
 look the five [zpwg3] gauge values in order (anode current): about 0.1 (grid 0, heater 12 V), about 0.05 (grid -5), about 0 (grid -10), about 0 (grid 0, heater 8 V), about 0.117 (heater 13 V); crt terminals T1 - T0 = the heater voltage, T3 - T0 about 1000 minus the gauge drop; sneak wrench: does the casing come back (drops line or the fake player's hand; upstream sets the block only: record)
 
 ## SQ-PWG-66 | PWG-40 CC: Tweaked peripherals (probe side and a real computer, B17 main-thread setValue), display link to a display board
+@family server/blocks/tech
+@feature power_grid
 > zpwg3 place 1100 -60 1660 powergrid:voltage_gauge facing=north
 > zpwg3 src 1100 -60 1657 12
 > zpwg3 w 1100 -60 1657 0 1100 -60 1660 0
@@ -358,6 +372,8 @@ reject \[zpwg\w*\] (error|unknown subcommand)
 reject ^(?!.*RuntimeDistCleaner).*(Exception|/ERROR\]).*(powergrid|patryk)
 look periph maxRange / rangePercentage = 12 / range; current gauge current= the SQ-PWG-64 gauge value; converter terminal voltage in the be reads follows override 7 then clear (record both), and the be after the computer start shows the 7 override's voltage; shell 1: startup.lua present; shell 2 (computer file): start, three "sample N peripherals=2" blocks each with a powergrid_voltage_gauge line (voltage= about 12) and a powergrid_redstone_converter line, "<side> setValue(7) ok=true" and "<side> clearValue ok=true" (record the side names), end, no error text; dlink lines: activeTarget not none (none: the board is not its own controller yet, rerun dlink after a wait); board nbt text contains the gauge value with its unit (about 12 V, then about -5 V in polarized mode 2); no file: computer did not start (On:1b, computercraft/computer/7/), rerun by hand in CQ-PWG-21
 ## SQ-PWG-SETUP9 | clear the animals generated in the forceloaded chunks; no natural spawning, no fire spread (not a row)
+@family server/load/tech
+@feature power_grid
 > gamerule doMobSpawning false
 > gamerule doFireTick false
 > weather clear
@@ -365,6 +381,8 @@ look periph maxRange / rangePercentage = 12 / range; current gauge current= the 
 sleep 2
 
 ## SQ-PWG-58 | PWG-35 drill (speed climb, mining flag via DrillBreakActionMixin, wear without power) and saw (tree felling when sneaking)
+@family server/jarsets/tech
+@feature power_grid
 > fill 1100 -60 1550 1106 -60 1550 minecraft:stone
 > setblock 1100 -60 1552 minecraft:obsidian
 > setblock 1101 -60 1552 minecraft:dirt
@@ -434,6 +452,8 @@ reject ^(?!.*RuntimeDistCleaner).*(Exception|/ERROR\]).*(powergrid|patryk)
 look digSpeed / digSpeedNow climb 6, 8.5, 11, 13.5, 16 and stay 16; charge -25 per drill block (dirt, planks, obsidian too?); saw: first log -100, not sneaking only that log goes; sneaking: whole tree falls (several oak_log drops, leaf drops), -100 more; a /5 digSpeed means the fake player is not on ground
 
 ## SQ-PWG-60 | PWG-36 Electro-Zapper: projectile, 8 damage, chain share above 0.6 power, 0.6 and empty (0.5 floor, wear)
+@family server/jarsets/tech
+@feature power_grid
 > summon minecraft:villager 1100 -60 1575 {NoAI:1b}
 > zpwg7 fp 1100 -60 1568
 > zpwg7 hold powergrid:electrozapper
@@ -476,6 +496,8 @@ reject \[zpwg7\] (error|unknown subcommand)
 look motion length about 4 on each projectile line; each hp right after a zap: projectile gone (not a Living, check none listed); villager max health 20 (MCA villagers may differ: record); an error line after "projectiles ... -> 1" is the fake player's missing connection: record it, not a port fail; no damage at all: Loading Protection (protectionDuration 1 set?)
 
 ## SQ-PWG-59 | PWG-36 Electro-Baton: modifiers, stun by output (10 / 8 / none), 250 FE per hit, wear only when empty, golem not stunned
+@family server/entities/tech
+@feature power_grid
 > summon minecraft:villager 1100 -60 1562 {NoAI:1b}
 > summon minecraft:iron_golem 1104 -60 1562 {NoAI:1b}
 > zpwg7 fp 1100 -60 1560
@@ -509,6 +531,8 @@ reject ^(?!.*RuntimeDistCleaner).*(Exception|/ERROR\]).*(powergrid|patryk)
 look slowness at 2000 (output 0.25) and 0 is none (effect clear ran after the 20000 and 8000 hits); villager type and max health: record (MCA may differ); no slowness at full charge: BatteryUtils.drawEnergy or the max health
 
 ## SQ-PWG-56 | PWG-34 portable battery block: place (charge and Capacity carried), charge at 40 V to max, comparator, drop keeps Charge
+@family server/blocks/tech
+@feature power_grid
 > zpwg7 fp 1100 -60 1527
 > zpwg7 holdbat 0
 > zpwg7 place 1100 -60 1530
@@ -549,6 +573,8 @@ reject ^(?!.*RuntimeDistCleaner).*(Exception|/ERROR\]).*(powergrid|patryk)
 look waits overlap: the first block's mid read is about 9 s (~180 ticks) after wiring, its last about 18 s; the Capacity block's second read about 8 s after wiring; record the mid charge and convert to FE per tick (row: about 80 at 40 V); no overheat; comparator = charge / max x 15
 
 ## SQ-PWG-57 | PWG-34 worn battery: output fraction (0.25 floor, 0 below one use), Capacity max, worn tick moves FE to the held item
+@family server/blocks/tech
+@feature power_grid
 > zpwg7 fp 1100 -60 1540
 > zpwg7 wear 20000
 > zpwg7 bat
@@ -585,6 +611,8 @@ reject ^(?!.*RuntimeDistCleaner).*(Exception|/ERROR\]).*(powergrid|patryk)
 look record the feitems list and the chosen {FE}; record FE gained and charge lost per tick (row: equal; one tick moves at most what the item accepts); capture FAIL = no empty FE item in the pack: then the worn tick is CQ-PWG-18 only
 
 ## SQ-PWG-61 | PWG-37 wire cutters shear a sheep (SheepMixin): string not wool, 1 damage; second try CONSUME; saw does not cut; no advancement
+@family server/entities/tech
+@feature power_grid
 > summon minecraft:sheep 1100 -60 1585 {NoAI:1b}
 > zpwg7 fp 1100 -60 1583
 > zpwg7 hold powergrid:wire_cutter

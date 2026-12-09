@@ -1,6 +1,8 @@
 # r1115 phase 9, boot A1b: SQ-WO-31 (r1109wo b3_chance0.qb; srv toml chancePercent 0, trustThreshold 0)
 pace 1
 ## SQ-WO-31 | chance 0 never gifts
+@family server/player/mobs
+@feature wise_oak
 > forceload add 270 290 900 320
 sleep 8
 > pbot spawn G 280 -60 280 minecraft:overworld survival

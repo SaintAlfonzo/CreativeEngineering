@@ -3,6 +3,8 @@
 
 @@section 1
 @@title W1 gameplay: stations, effects, mobs, loot (r1203)
+@@family server/player/food
+@@feature raspberry_pie
 @@date 2026-12-03
 @@jars creativecommon creativecompat creativedelight creativebrewing
 @@prep difficulty=normal spawn-monsters=true spawn-animals=true spawn-npcs=true
@@ -10,6 +12,8 @@
 @@prep toml loadingprotection-common.toml '"Loading Protection Configuration"' protectionDuration 1
 
 ## SQ-AV-02 | Oven: a broken Oven pops the XP of its bakes, no recipe is learned
+@family server/player/gameplay
+@feature advancements
 @group A
 @commands Oven whose NBT records 100 apple pie bakes (0.1 XP each); bot breaks it; `recipe take` (conventions #27)
 @pass XP orbs at the Oven; `recipe take` finds nothing to forget
@@ -34,6 +38,8 @@ expect No recipes could be forgotten
 reject (\[cdevtest\] .*(done=0|error=)|Unknown (item|block|block type|entity)|Incorrect argument for command|Unknown or incomplete command|That position is not loaded|No player was found)
 
 ## SQ-AV-03 | Copper Pot: a broken pot pops the XP of its meals, no recipe is learned
+@family server/player/gameplay
+@feature advancements
 @group A
 @commands Copper Pot whose NBT records 20 beef stews (1 XP each); bot breaks it (conventions #27)
 @pass XP orbs at the pot; nothing to forget
@@ -58,6 +64,8 @@ expect No recipes could be forgotten
 reject (\[cdevtest\] .*(done=0|error=)|Unknown (item|block|block type|entity)|Incorrect argument for command|Unknown or incomplete command|That position is not loaded|No player was found)
 
 ## SQ-AV-04 | Keg: a drink taken with a tankard pops XP, a broken Keg too, no recipe is learned
+@family server/player/gameplay
+@feature advancements
 @group A
 @commands Keg with 1000 mB beer and 20 recorded ferments (1 XP each): bot clicks it with a Tankard; a second Keg is broken (conventions #27)
 @pass XP at the player after the click; XP at the second Keg; nothing to forget
@@ -86,6 +94,8 @@ expect No recipes could be forgotten
 reject (\[cdevtest\] .*(done=0|error=)|Unknown (item|block|block type|entity)|Incorrect argument for command|Unknown or incomplete command|That position is not loaded|No player was found)
 
 ## SQ-RFX-20 | Keg beside heat is warm, beside packed ice cold, else neutral (read through what ferments)
+@family server/blocks/food
+@feature creative_compat
 @group A
 @commands No verb reads the temperature: Jerky needs a warm Keg, Glittering Grenadine a cold one. Four Kegs 8 apart: Jerky beside a lit campfire and alone, Grenadine beside packed ice and alone (conventions #22)
 @pass FermentTime above 0 only beside the campfire and beside the ice
@@ -116,6 +126,8 @@ expect 430, -60, 448 has the following block data: 0$
 reject (\[cdevtest\] .*(done=0|error=)|Unknown (item|block|block type|entity)|Incorrect argument for command|Unknown or incomplete command|That position is not loaded|No player was found)
 
 ## SQ-OM-01 | Keg remainder buffer: a honey bottle leaves its glass bottle in the leftover slot
+@family server/blocks/food
+@feature remainder_buffer
 @group A
 @commands Pale Jane (honey bottle) ferments beside a lit campfire, 5000 ticks (AL-79, remainder_buffer.md 3.6; alcohol/brewinport #6)
 @pass slot 8 holds a glass bottle, no item on the ground
@@ -142,6 +154,7 @@ expect verb=items items=- stacks=0
 reject (\[cdevtest\] .*(done=0|error=)|Unknown (item|block|block type|entity)|Incorrect argument for command|Unknown or incomplete command|That position is not loaded|No player was found)
 
 ## SQ-FO-18 | Whale Oil Lamp: block entity, config section, loot keeps the oil
+@feature food
 @group A
 @commands Registry, config and loot JSON; then a lamp with 600 mB oil is broken (dairy-fats-and-batter #3)
 @pass block entity type exists; config: tankMb 1000, burnTicks 24, burnMb 1, bottleMb 250, bucketMb 1000; the dropped lamp carries Oil 600
@@ -162,6 +175,8 @@ expect BlockEntityTag: \{[^}]*Oil: 600
 reject (\[cdevtest\] .*(done=0|error=)|Unknown (item|block|block type|entity)|Incorrect argument for command|Unknown or incomplete command|That position is not loaded|No player was found)
 
 ## SQ-BOT-07 | Nether and End pot crops grow only in their dimension
+@family server/nether/blocks
+@feature botany_pots
 @group A
 @commands Botany pots with wheat on dirt, nether wart on soul sand, chorus fruit on end stone in the Overworld, the Nether and the End; growth after 400 ticks (farming/crops #36, R11)
 @pass Overworld: wheat only grows; Nether: wart grows, chorus not; End: chorus grows, wart not
@@ -306,6 +321,7 @@ reject verb=player name=st10 effects=\S*(slippery|slipping)
 reject (\[cdevtest\] .*(done=0|error=)|Unknown (item|block|block type|entity)|Incorrect argument for command|Unknown or incomplete command|That position is not loaded|No player was found)
 
 ## SQ-RPI-101 | Emptiness carries Patrol Nullifier and Phantom Bane, and takes them along when removed
+@family server/load/food
 @group A
 @commands Give a bot Emptiness, read its effects, clear Emptiness, read again (food-tuning #57)
 @pass both parts present with Emptiness, gone after it
@@ -330,6 +346,7 @@ expect verb=player name=em11 effects=-
 reject (\[cdevtest\] .*(done=0|error=)|Unknown (item|block|block type|entity)|Incorrect argument for command|Unknown or incomplete command|That position is not loaded|No player was found)
 
 ## SQ-RPI-102 | Prickly I spares tamed animals only, Prickly II passive mobs too
+@family server/entities/food
 @group A
 @commands Bot standing in a cow, a tamed wolf and a husk (all NoAI) with Prickly I, then II beside a fresh set (food-tuning #53)
 @pass I: cow and husk hurt, wolf not; II: only the husk hurt
@@ -398,6 +415,8 @@ look first Pos at the lava surface, second at the pool floor
 reject (\[cdevtest\] .*(done=0|error=)|Unknown (item|block|block type|entity)|Incorrect argument for command|Unknown or incomplete command|That position is not loaded|No player was found)
 
 ## SQ-MT-07 | Boats slide 0.98 / 0.96 / 0.94 on blue ice, packed ice and ice
+@family server/entities/mobs
+@feature mob_block_tweaks
 @group A
 @commands One empty boat per ice lane pushed at 0.8 blocks per tick; distance after it stops (gameplay/blockrunner #12, ruling R3)
 @pass about 39 blocks on blue ice, 19 on packed ice, 12.5 on ice (0.8 x f / (1 - f)); vanilla would be 72, 39 and 39
@@ -424,6 +443,8 @@ expect entity data: \[301[3-6]\.\d+d, \S+, 3020\.
 reject (\[cdevtest\] .*(done=0|error=)|Unknown (item|block|block type|entity)|Incorrect argument for command|Unknown or incomplete command|That position is not loaded|No player was found)
 
 ## SQ-MT-03 | Golem cooldown: 5 villager-golem deaths block that village; player golems do not
+@family server/entities/mobs
+@feature mob_block_tweaks
 @group A
 @commands Bell 1: 5 golems (PlayerCreated 0) die; bell 2, 300 blocks off: 5 with PlayerCreated 1. Three villagers that slept panic at a husk by each bell; 1200 ticks; then past the cooldown (set to 2400 for the test) with a fresh set at bell 1 (mobs/tweaks #25, #27, ruling R2)
 @pass bell 1: no golem, bell 2: one or more; after the cooldown bell 1 gets one; `creativecompat_golem_cooldown.dat` exists after the save
@@ -518,6 +539,8 @@ reject GOLEM site1_early
 reject (\[cdevtest\] .*(done=0|error=)|MinecraftServer/\]: (Unknown (item|block|block type|entity)|Incorrect argument for command|Unknown or incomplete command|That position is not loaded))
 
 ## SQ-TN-11 | a TNT minecart burst no longer breaks nearby minecarts and armor stands; mobs still take hits
+@family server/entities/gameplay
+@feature tnt_shrapnel
 @group A
 @commands Ring of 8 minecarts and 8 armor stands 10 blocks, 24 NoAI zombies 11 blocks from a TNT minecart at X 2000 (outside the blast, inside the 12-block shrapnel reach); two carts explode one after the other (`TNTFuse:1`); count the survivors
 @pass 8 minecarts and 8 armor stands left; a zombie below 20 health (hit); no `creativecompat:shrapnel` left after 2 s
@@ -592,6 +615,8 @@ reject TN11 shrapnel left
 > kill @e[x=1984,y=-64,z=-16,dx=32,dy=20,dz=32,type=!minecraft:player]
 
 ## SQ-TN-12 | chain cap: five TNT going off in one tick fly at most 32 shrapnel pieces
+@family server/jarsets/gameplay
+@feature tnt_shrapnel
 @group A
 @commands Five primed TNT summoned in one tick 20 blocks up at X 2100 (open air, so no piece stops on a block at once); count `creativecompat:shrapnel` while the pieces fly
 @pass every count reads 32 or fewer; at least one count above 24 (more than one burst fired, so the cap was what held it)
@@ -624,6 +649,8 @@ count Test passed, count: (2[5-9]|3[0-2])$ >= 1
 > kill @e[x=2064,y=-64,z=-48,dx=80,dy=60,dz=96,type=!minecraft:player]
 
 ## SQ-PS15B-17 | Leaf thorns: a full pile pricks a walker, piles of 6 only a sprinter, 5 nobody, full armor nobody
+@family server/player/pack
+@feature creative_devtools
 @group A
 @commands Bot walks or sprints a 22-block oak leaf pile lane 6 times per case; health full or not after it (scratch-1115-follow-ups #23)
 @pass hurt: 8 layers walking, 6 layers sprinting; unhurt: 8 layers with 4 armor pieces, 6 layers walking, 5 layers sprinting
@@ -711,6 +738,8 @@ expect TH s5_unhurt
 reject (\[cdevtest\] .*(done=0|error=)|Unknown (item|block|block type|entity)|Incorrect argument for command|Unknown or incomplete command|That position is not loaded|No player was found)
 
 ## SQ-PS15B-24 | A sunk cow climbs out of 7 snow layers onto a 1-block step and onto a snow block
+@family server/player/pack
+@feature creative_devtools
 @group A
 @commands Cows in glass trenches of 7 snow layers with a stone step or a snow block at the end, lured by a bot with wheat on the far side; then `snowMobClimb = false` (scratch-1115-follow-ups #23)
 @pass on: both cows stand at y -59 or above within 15 s; off: they stay in the trench
@@ -764,6 +793,8 @@ look the Pos lines: on cows end past x 3244, the off cow stays west of it
 reject (\[cdevtest\] .*(done=0|error=)|Unknown (item|block|block type|entity)|Incorrect argument for command|Unknown or incomplete command|That position is not loaded|No player was found)
 
 ## SQ-SRM-14 | A salt block melts 1, 2 or 3 snow layers per melt (55 / 35 / 10)
+@family server/blocks/gameplay
+@feature snow_real_magic
 @group A
 @commands 256 piles of 8 snow layers, each touching a salt block, random ticks off; layers counted after the first melt tick (meltTickInterval 100) (mod-integration #24, SRM-29)
 @pass among the melted piles about 55% at 7, 35% at 6, 10% at 5, none lower
@@ -804,6 +835,8 @@ look the histogram without the 8 column: 7 about 55%, 6 about 35%, 5 about 10% (
 reject (\[cdevtest\] .*(done=0|error=)|Unknown (item|block|block type|entity)|Incorrect argument for command|Unknown or incomplete command|That position is not loaded|No player was found)
 
 ## SQ-SRM-06 | Spring: Serene Seasons melts ice and a snowy poppy; a sea lantern does not melt snow in winter
+@family server/blocks/gameplay
+@feature snow_real_magic
 @group A
 @commands Season mid spring, open ice and a snowy poppy, 60 s at randomTickSpeed 1000; season mid winter, a snowy poppy beside a sea lantern (mod-integration #19, SRM-12)
 @pass spring: poppy and water; winter: the snow stays
@@ -841,6 +874,8 @@ expect SRM06 winter_snow
 reject (\[cdevtest\] .*(done=0|error=)|Unknown (item|block|block type|entity)|Incorrect argument for command|Unknown or incomplete command|That position is not loaded|No player was found)
 
 ## SQ-SRM-15 | Snow! Real Magic snow is a walk-through, falling and replaceable layer
+@family server/data/gameplay
+@feature snow_real_magic
 @group A
 @commands Block tag reads (mod-integration #16, snow_real_magic.md step 5)
 @pass `snowrealmagic:snow` in all three tags
@@ -855,6 +890,8 @@ count verb=tag kind=block tag=creativecompat:(passthrough|falling|replaceable)_l
 reject (\[cdevtest\] .*(done=0|error=)|Unknown (item|block|block type|entity)|Incorrect argument for command|Unknown or incomplete command|That position is not loaded|No player was found)
 
 ## SQ-RFX-17 | Global loot modifiers of the members still fire
+@family server/blocks/farming
+@feature creative_compat
 @group A
 @commands cdevtest loot on the feast blocks, oat and cherry leaves; 40 simple dungeon chests (conventions #15)
 @pass carrot cake and pizza slices, straw from ripe oat with a knife, cherries from cherry leaves (2%), Exposure photographs and Exposure Expanded filters in dungeon chests
@@ -887,6 +924,8 @@ expect verb=items items=\S*exposure_expanded:antialias_filter
 reject (\[cdevtest\] .*(done=0|error=)|Unknown (item|block|block type|entity)|Incorrect argument for command|Unknown or incomplete command|That position is not loaded|No player was found)
 
 ## AR-19 | IE blueprints list a repeated input once, with a count
+@family server/data/gear
+@feature archery
 @group A
 @commands rdetail of the spectral arrow, split arrow, observer and note block blueprints (tooling/conventions #7)
 @pass no blueprint names the same input twice; spectral and split arrows give 2
@@ -904,6 +943,8 @@ reject verb=rdetail id=\S*blueprint/\S* .*ingredients=(\S*,)?(\d+x)?([^,\s]+),(\
 reject (\[cdevtest\] .*(done=0|error=)|Unknown (item|block|block type|entity)|Incorrect argument for command|Unknown or incomplete command|That position is not loaded|No player was found)
 
 ## YMB-10 | Yuushya: 52 recipes load, the Entity Block and the Item Block drop themselves
+@family server/blocks/food
+@feature vinery
 @group A
 @commands Recipe count and block loot (mod-integration #29)
 @pass 52 recipes; both blocks drop themselves; no Yuushya load error
@@ -925,6 +966,8 @@ bootreject (Parsing error loading recipe|Couldn't parse loot table) yuushya:
 reject (\[cdevtest\] .*(done=0|error=)|Unknown (item|block|block type|entity)|Incorrect argument for command|Unknown or incomplete command|That position is not loaded|No player was found)
 
 ## SQ-LOOT-05 | The loot tuning tables load from the jar when the pack-folder copies are gone
+@family server/jarsets/loot
+@feature creative_loot
 @group A
 @commands Move loot_config.json and loot_index.json out of the scratch kubejs folder, restart, read the KubeJS log; put them back (conventions #16)
 @pass the `[loot-tuning]` line shows 6 or more rules and 180 or more tables, as SQ-LOOT-01
@@ -941,6 +984,8 @@ shell mv w1_loot05/*.json kubejs/data/creativeloot/kubejs/loot/
 reject (\[cdevtest\] .*(done=0|error=)|Unknown (item|block|block type|entity)|Incorrect argument for command|Unknown or incomplete command|That position is not loaded|No player was found)
 
 ## SQ-DEP-09b | Boot without Upgrade Aquatic and Alex's Abnormalities: datapacks load
+@family server/jarsets/food
+@feature creative_split
 @group A
 @commands Remove both jars, restart, read the log (creativesplit/deps #28; the other nine drop-one boots of the old row are not part of that TODO row)
 @pass the server boots; no `Failed to load datapacks`, no unknown registry key of upgrade_aquatic

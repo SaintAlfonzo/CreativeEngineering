@@ -1,5 +1,7 @@
 @@section 1
 @@title bundle B1 (run batch, not queue rows): OB.qb
+@@family server/worldgen/features
+@@feature raspberry_pie
 @@date 2026-11-21
 @@phase server
 @@text Run-only copy of plan rows that share one group B boot (qbundle.py); the queue rows stay in rows/*.qb.

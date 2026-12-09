@@ -4,6 +4,8 @@
 
 @@section 1
 @@title S2 nests: laying, hoppers, fire and compost (r1205)
+@@family server/entities/farming
+@@feature nests
 @@date 2026-12-04
 @@jars creativedelight
 @@sources feature_writeup/nests.md
@@ -119,6 +121,7 @@ reject (Exception|/ERROR\]).*(LayEggInNest|incubation\.)
 reject (\[cdevtest\] .*(done=0|error=)|Unknown (item|block|block type|entity)|Incorrect argument for command|Unknown or incomplete command|That position is not loaded|No player was found)
 
 ## SQ-NE-05 | Hopper under a filled nest pulls the eggs one at a time
+@family server/blocks/farming
 @group A
 @commands a hopper in the ground under `creativedelight:duck_egg_nest[eggs=3]`; `/cdevtest watch` the nest every tick; read the hopper
 @pass the watch shows eggs 3 -> 2 -> 1 -> empty `creativedelight:duck_nest`; the hopper holds 3 duck eggs (NE-07)
@@ -144,6 +147,7 @@ expect verb=inv slot=0 item=untitledduckmod:duck_egg\*3\b
 reject (\[cdevtest\] .*(done=0|error=)|Unknown (item|block|block type|entity)|Incorrect argument for command|Unknown or incomplete command|That position is not loaded|No player was found)
 
 ## SQ-NE-06 | Nests compost at 65 % and catch fire
+@family server/player/farming
 @group A
 @commands one duck nest into each of 30 empty composters (`/cdevtest use`), `/cdevtest ages` of the composter levels; then fire on netherrack beside two duck and two goose nests on a stone floor, `/cdevtest tickwarp 2400`
 @pass composter level mean 0.40 to 0.90 (65 % expected, about 19 of 30); no duck or goose nest left beside the fire (NE-09)

@@ -4,6 +4,8 @@
 pace 1
 
 ## SQ-MELT-09b-rareice3 | rare-ice:rare_ice holding a diamond, roofed, sea lantern beside: kept at false
+@family server/blocks/gameplay
+@feature melting
 > forceload add 2400 2400 2431 2431
 > fill 2420 -61 2420 2428 -58 2424 minecraft:stone
 > setblock 2422 -60 2422 rare-ice:rare_ice{Items:[{id:"minecraft:diamond",Count:1b}],ItemLocations:[{x:0.5d,y:0.5d,z:0.5d,yaw:0.0d,pitch:0.0d}]}

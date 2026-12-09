@@ -5,6 +5,8 @@
 
 @@section 1
 @@title S3b tooltips, popcorn crafting, kitchen, mooblooms, client (r1205w)
+@@family client/tooltips/interface
+@@feature tooltips
 @@date 2026-12-04
 @@reviewed 2026-12-04
 @@jars creativecompat creativedelight creativeengineering creativeworldgen creativecommon creativedevtools
@@ -58,21 +60,52 @@ do {"macro": "clean_shot_end"}
 @sources feature_writeup/tooltips.md
 @reviewed 2026-12-04
 @from TT-13
-@draft the Schematic and Quill save needs two corner clicks and a name screen, and the cannon a loaded schematic; steps not written (no driver run of the schematic GUI yet); a hand check until then
+@draft needs verb: a Create schematic deploy and load step (the Schematic tool places the outline by in-world scroll and mouse input, and the table upload and cannon start are GUI flows no driver step covers); the save half could run with use-key walks and type_into
 
-## CQ-TT-18 | Kettle and Oven: food bar under the "Served on" line (draft)
+## CQ-TT-18 | Kettle and Oven: food bar under the "Served on" line
+@family client/tooltips/food
 @group client
 @commands a Farmer's Respite kettle with tea in its finished slot and an Oven with a finished dish; the finished slot hovered in each screen
 @pass TT-20: the food bar tooltip sits under the "Served on" line in both (LOOK shots)
 @fails the "Served on" tooltip hook for container output slots
 @jars creativecompat creativedelight
-@code kubejs/assets/creativecompat/kubejs/tooltips.js
+@code kubejs/assets/creativecompat/kubejs/tooltips.js development/creativeDelight/src/main/java/com/SaintAlfonzo/creativedelight/mixin/farmersrespite/KettleMealTooltipMixin.java development/creativeDelight/src/main/java/com/SaintAlfonzo/creativedelight/compat/MealSlotTooltip.java
 @sources feature_writeup/tooltips.md
 @reviewed 2026-12-04
 @from TT-20
-@draft TT-20 says "same" as TT-19; filling a finished slot needs a real brew (no `item replace` for a kettle output seen yet) and the oven meant (Creative Delight, Cooking for Blockheads or Handcrafted) is not named
+# Kettle half only. The finished-meal slot is handler slot 2 (KettleMenu: 0-1 ingredients, 2 meal, 3 container, 4
+# result), filled by the block entity's Inventory NBT; with no container in slot 3 the tea stays there. Oven half: the
+# writeup names no oven and Creative Delight has meal-slot mixins only for the cooking pot, the kettle and the Central
+# Kitchen guides, so the owner names the oven before a step is written.
+do {"macro": "clean_shot"}
+> clear @s
+> forceload add 17064 17000 17079 17015
+> fill 17064 100 17000 17079 100 17015 minecraft:stone
+> fill 17064 101 17000 17079 105 17015 minecraft:air
+> setblock 17068 101 17004 farmersrespite:kettle{Inventory:{Items:[{Slot:2b,id:"farmersrespite:green_tea",Count:1b}]}}
+> cdevtest be 17068 101 17004
+expect verb=be be=farmersrespite:kettle .*farmersrespite:green_tea
+do {"slot": 8}
+do {"look": {"from": "17068 103 17007", "at": "17068 101 17004"}}
+do {"wait": "chunks"}
+do {"wait": 10}
+do {"target": true, "expect": "farmersrespite:kettle"}
+do {"use": "block"}
+do {"wait": 20}
+do {"screen_info": true}
+do {"slot_item": 2, "expect": "slot_item 2 farmersrespite:green_tea"}
+do {"hover": {"slot": 2}}
+do {"wait": 5}
+shot tt18_kettle_meal_slot
+do {"press": "escape"}
+look TT-20 (kettle): tt18_kettle_meal_slot shows Green Tea, a "Served on" line, and AppleSkin's food bar under that line; the Oven half waits for the owner to name the oven
+> fill 17064 100 17000 17079 105 17015 minecraft:air
+> forceload remove 17064 17000 17079 17015
+do {"macro": "clean_shot_end"}
 
 ## CQ-FO-71 | Popcorn flavor combine rules and stacking in the inventory crafting grid
+@family client/tooltips/food
+@feature food
 @group client
 @commands survival; popcorn with flavors put in the main inventory; each pair placed in the 2 x 2 grid (slots 1 and 2), the result slot read; the two garlic + onion results crafted and put together
 @pass FO-46: garlic popcorn + onion and onion popcorn + garlic both give popcorn with both flavors; garlic popcorn + garlic, cheese popcorn + onion, cheese popcorn + garlic and onion popcorn + cheese give an empty result slot; FO-48: the two garlic + onion popcorns land in one slot (count 2), a plain popcorn does not join them; no `Seasonings` error in latest.log
@@ -167,6 +200,8 @@ look the second `slot_item 27` read is plain popcorn x1 (the click swapped, no m
 do {"macro": "clean_shot_end"}
 
 ## CQ-KT-35 | A Cooking Table joined to a Kitchen Corner through counters lists recipes from the corner's contents
+@family client/tooltips/food
+@feature kitchen
 @group client
 @commands a row cooking table -> counter -> counter -> corner on a stone platform; the corner holds wheat (3) only, no counter holds anything, the player's inventory is empty; the cooking table opened; the screen read and shot
 @pass KT-12: bread (and the other wheat recipes) shows as craftable in the Cooking Table list (LOOK the shot; `screen_info` names the cooking table screen)
@@ -198,6 +233,8 @@ look `kt35_cooking_table` lists bread (wheat x3 from the corner) as craftable, n
 do {"macro": "clean_shot_end"}
 
 ## CQ-MB-13 | Moobloom flowers sit on the back and head and follow the head; a moobloom grazes like a sheep
+@family client/tooltips/mobs
+@feature mooblooms
 @group client
 @commands a still moobloom (NoAI) on grass shot from the side and from the front with its head turned; then a free moobloom on a grass field watched for 60 s with shots every 5 s
 @pass MB-20: three flowers, two on the back (front and rear) and one on the head; the head flower turns with the head; MB-69: in some shot the free moobloom has its head lowered to the grass (the sheep's eat pose) and a grass block below turned to dirt
@@ -234,7 +271,9 @@ look MB-20: three flowers on the back (front, rear) and head in `mb13_side` and 
 > forceload remove 17032 17000 17063 17031
 do {"macro": "clean_shot_end"}
 
-## CQ-EN-28 | Sawmill with a door-profile blade: the item drawn on the saw is the door path's (draft)
+## CQ-EN-28 | Sawmill with a door-profile blade: the item drawn on the saw is the door path's
+@family client/world/tech
+@feature engineering
 @group client
 @commands a formed IE sawmill with a Precision Sawblade programmed with a door blueprint; oak planks fed; the saw watched
 @pass EN-05: the item drawn on the saw is the door path's intermediate, and the output is an oak door (LOOK shots)
@@ -244,9 +283,48 @@ do {"macro": "clean_shot_end"}
 @sources feature_writeup/engineering.md
 @reviewed 2026-12-04
 @from EN-05
-@draft a formed sawmill needs the multiblock built and the Engineer's Hammer used on it, and the blade programmed at a blueprint table; no driver steps for multiblock forming yet
+# IE 9.2.4 sawmill (SawmillMultiblock, structures/multiblocks/sawmill.nbt, 5 x 3 x 3): placed unrotated with
+# /place template at origin 17098 101 17004, trigger (2,0,2) = 17100 101 17006 hammered on its south face; master
+# (2,1,1) = 17100 102 17005; energy in at (2,1,0) from above (getEnergyPos), so a creative energy block sits on
+# 17100 103 17004; the input conveyor is (0,1,1) = 17098 102 17005, output past x 17102. The blade is given already
+# programmed ({Profile:"door"}, engineering.md 2), not made at the workbench.
+do {"macro": "clean_shot"}
+> clear @s
+> forceload add 17096 17000 17111 17015
+> fill 17096 100 17000 17111 100 17015 minecraft:stone
+> fill 17096 101 17000 17111 106 17015 minecraft:air
+> place template immersiveengineering:multiblocks/sawmill 17098 101 17004
+> cdevtest state 17100 101 17006
+expect verb=state pos=17100,101,17006 state="immersiveengineering:sheetmetal_iron
+> cdevtest use 17100 101 17006 held=immersiveengineering:hammer face=south stand=17100,101,17008
+> cdevtest state 17100 102 17005
+expect verb=state pos=17100,102,17005 state="immersiveengineering:sawmill
+> setblock 17100 103 17004 createaddition:creative_energy
+> cdevtest use 17100 102 17005 held=creativeengineering:precision_sawblade{Profile:'door'} face=up stand=17100,101,17008
+> cdevtest be 17100 102 17005
+expect verb=be be=immersiveengineering:sawmill .*precision_sawblade
+do {"look": {"from": "17100 105 17009", "at": "17100 102 17005"}}
+do {"wait": "chunks"}
+do {"wait": 20}
+> summon item 17098.5 102.3 17005.5 {Item:{id:"minecraft:oak_planks",Count:4b},PickupDelay:32767s}
+do {"wait": 30}
+shot en28_saw_1
+do {"wait": 30}
+shot en28_saw_2
+do {"wait": 30}
+shot en28_saw_3
+do {"wait": 200}
+> cdevtest items 17104 102 17005 3 keep
+expect verb=items items=\S*minecraft:oak_door
+look EN-05: en28_saw_1 to _3 show the door path's item on the saw (not plain planks or a slab or stairs); the items line above has the oak door output
+> kill @e[type=item,x=17096,y=100,z=17000,dx=16,dy=8,dz=16]
+> fill 17096 100 17000 17111 106 17015 minecraft:air
+> forceload remove 17096 17000 17111 17015
+do {"macro": "clean_shot_end"}
 
 ## CQ-WE-03 | Badlands grass and savanna-badlands trees keep one color through the seasons; plains change (draft)
+@family client/tooltips/gameplay
+@feature weather
 @group client
 @commands at a badlands / plains border, shots of the same view after `/season set EARLY_SPRING`, `MID_SUMMER`, `EARLY_AUTUMN`, `MID_WINTER`
 @pass WE-15: the badlands grass and the savanna-badlands trees look the same in all four shots; the plains grass changes (LOOK)
@@ -256,4 +334,4 @@ do {"macro": "clean_shot_end"}
 @sources feature_writeup/weather.md
 @reviewed 2026-12-04
 @from WE-15
-@draft the void capture world has no badlands next to plains; needs a seeded default world and a locate of the border; a hand check until a worldgen client section exists
+@draft not runnable in this batch's void capture world (one biome; 1.19.2 has no /fillbiome): it needs a normal-world client (a C2_structures.qb style section, seed 8675309) where `locate biome minecraft:badlands` finds a plains border; move it there

@@ -4,6 +4,8 @@
 
 @@section 1
 @@title First-tick water drops no items, 2026-10-27 ([perf.md](../perf.md) 10.6, TODO `perf #14`)
+@@family server/perf
+@@feature perf
 @@phase worldgen
 @@date 2026-10-27
 @@jars creativecommon creativeworldgen

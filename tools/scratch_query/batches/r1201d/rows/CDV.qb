@@ -4,6 +4,8 @@
 
 @@section 1
 @@title SQ-CDV Creative Devtools carve, 2026-11-01 ([creative_devtools.md](../creative_devtools.md) 4, TODO `creativesplit/devtools #4`)
+@@family server/load/pack
+@@feature creative_devtools
 @@date 2026-11-01
 @@jars creativecommon creativedevtools
 @@sources feature_writeup/creative_devtools.md
@@ -54,6 +56,7 @@ shell ls -la kubejs/exported/spawns.json; grep -rn "flowerworld" kubejs/server_s
 look every command answered; /recipescan summary line; spawns.json written now; /flowerworld registered (not run)
 
 ## SQ-CDV-03 | /dumpall (about 5 min)
+@family server/data/pack
 @group A
 @commands `/dumpall` (about 5 min, includes dumpclimate); then `grep -E "ReferenceError\|guardThrowable\|writeExportJson" logs/kubejs/server.log`
 @pass `[dumpall] all 22 dumps done` (plain `/dumpall`; `full` adds the 6 worldgen dumps); no ReferenceError: the Devtools wrappers reach `global.guardThrowable` / `global.writeExportJson` from the pack's `_lib`
@@ -88,6 +91,8 @@ look one *_mech_crafting per metal and wood, netherite, one sequenced assembly, 
 
 @@section 2
 @@title SQ-CDV crop harvest audit, 2026-11-22 ([crops.md](../crops.md) 6, TODO `farming/crops #3`)
+@@family server/load/farming
+@@feature crops
 @@date 2026-11-22
 @@jars creativecommon creativedevtools
 @@sources kubejs/data/creativedevtools/kubejs/dump/dump_crop_harvest.js development/creativeDevtools/src/main/java/com/SaintAlfonzo/creativedevtools/dump/CropHarvestProbe.java tools/crop_harvest_coverage.py

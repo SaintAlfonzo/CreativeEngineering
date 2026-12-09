@@ -2,6 +2,8 @@
 pace 1
 
 ## SQ-HH-1324 | log matches `Amount: (19|20|21)0\b` (40 s at chance 1.0 is 200 mB, 10
+@family server/blocks/farming
+@feature hearth_and_harvest
 # setup/shell: qrun.py toml config/hearthandharvest-common.toml farming tapperChance 1.0
 # setup/shell: qrun.py toml config/hearthandharvest-common.toml animals bottleMilking false
 # setup/shell: qrun.py toml config/hearthandharvest-common.toml animals chickenPlucking false
@@ -20,6 +22,8 @@ expect Amount: (19|20|21)0\b
 look log matches `Amount: (19|20|21)0\b` (40 s at chance 1.0 is 200 mB, 10 mB per 2 s; a bucket at 50 % is therefore about 6.7 min, HNH-69). Run after every other SQ-HH-1xx row; rows after this one depend on the same restart
 
 ## SQ-HH-1325 | log matches `interact bot1 cf1: \w+, hand minecraft:glass_bottle x1`;
+@family server/player/farming
+@feature hearth_and_harvest
 > forceload add 3096 3480
 > pbot spawn bot1 3096 -60 3480 minecraft:overworld survival
 > effect clear bot1
@@ -38,6 +42,8 @@ expect interact bot1 cf1: \w+, hand minecraft:glass_bottle x1
 expect drops .*: none
 
 ## SQ-HH-1326 | log matches `drops .*: none`; log matches `litter minecraft:pig x100:
+@family server/player/mobs
+@feature hearth_and_harvest
 > forceload add 3144 3480
 > pbot spawn bot1 3144 -60 3480 minecraft:overworld survival
 > effect clear bot1
@@ -55,6 +61,8 @@ expect drops .*: none
 expect litter minecraft:pig x100: babies 100, extra 0$
 
 ## SQ-HH-1327 | log matches `drops .*hearthandharvest:raspberry_pie_slice x1`; log mat
+@family server/player/farming
+@feature hearth_and_harvest
 > forceload add 3192 3480
 > pbot spawn bot1 3192 -60 3480 minecraft:overworld survival
 > effect clear bot1
@@ -70,6 +78,8 @@ expect drops .*hearthandharvest:raspberry_pie_slice x1
 expect Test passed
 
 ## SQ-HH-1328 | log matches `ids sound hearthandharvest:entities\.fart true`; shell ou
+@family server/blocks/farming
+@feature hearth_and_harvest
 > zhh1 ids
 shell python3 -c "import json;d=json.load(open('$INST/development/creativeDelight/members/hearth/src/main/resources/assets/hearthandharvest/sounds.json'));print('subtitle' in d['entities.fart'], d['entities.fart']['sounds'])"
 expect ids sound hearthandharvest:entities\.fart true

@@ -4,6 +4,8 @@
 
 @@section 1
 @@title S2 Vinery winemaker set, server (r1205w)
+@@family server/player/food
+@@feature alcohol_part_b
 @@date 2026-12-04
 @@jars creativebrewing creativeequipment creativecommon creativedevtools
 @@prep difficulty=normal
@@ -91,6 +93,7 @@ look the four Damage values of vwa are equal (ALL_PIECES hits every piece at onc
 reject (\[cdevtest\] .*(done=0|error=)|Unknown (item|block|block type|entity)|Incorrect argument for command|Unknown or incomplete command|That position is not loaded|No player was found)
 
 ## SQ-VB-63 | Winemaker set settings: damageMode NONE never damages; ONE_PIECE with damageAmount 3 damages one piece by 3 per use
+@family server/jarsets/food
 @group A
 @commands restart with `[winemaker_set] damageMode = "NONE"`, 50 bone meal uses by a bot in the full set; restart with `ONE_PIECE`, `damageAmount 3`, `damageChance 1.0`, one use by a fresh bot; restart back to the pack values (ALL_PIECES, 1, 0.3)
 @pass VB-40: NONE: 50 kept uses and all 4 pieces `{Damage:0}`; ONE_PIECE: exactly one of the 4 pieces at `{Damage:3}`, the other 3 at `{Damage:0}`

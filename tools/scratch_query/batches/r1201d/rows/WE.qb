@@ -4,6 +4,8 @@
 
 @@section 1
 @@title WorldEdit lazy state ids, 2026-10-27
+@@family server/load/gameplay
+@@feature weather
 @@date 2026-10-27
 @@jars creativecommon creativeworldgen
 @@code development/creativeCommon/src/main/java/com/SaintAlfonzo/creativecommon/mixin/WorldEditBlockStateIdAccessMixin.java development/creativeCommon/src/main/java/com/SaintAlfonzo/creativecommon/mixin/WorldEditSkipStateIdInitMixin.java development/creativeCommon/src/main/java/com/SaintAlfonzo/creativecommon/util/BlockStateIdOverflow.java development/creativeCommon/src/main/java/com/SaintAlfonzo/creativecommon/util/BlockStateLookupHook.java development/creativeCommon/src/main/resources/META-INF/mods.toml development/creativeCommon/src/main/resources/creativecommon.mixins.json development/creativeCommon/src/main/java/com/SaintAlfonzo/creativecommon/perf/CommonMixinPlugin.java development/creativeCommon/src/main/java/com/SaintAlfonzo/creativecommon/CommonConfig.java
@@ -25,6 +27,7 @@ bootexpect Done \(
 shell grep -nE "WorldEdit|BlockStateIdAccess" logs/latest.log | head -8 | cut -c1-200; echo; grep -nE "FTB Quests|Done \(" logs/latest.log | head -4 | cut -c1-160
 look the gap between the FTB Quests load line and Done is about 13 s shorter than perf.md 11.1's 44 s
 ## SQ-WE-02
+@family client/world/gameplay
 @group A
 @client true
 @commands `//pos1 0 -60 0`, `//pos2 15 -50 15`, `//set oak_stairs[facing=east,half=top]`, then `//replace oak_stairs[facing=east,half=top] stone`, `//set air`

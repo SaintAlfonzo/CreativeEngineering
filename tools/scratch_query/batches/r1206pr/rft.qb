@@ -7,6 +7,8 @@ pace 1
 
 @@section 1
 @@title r1206pr Room for Two fork
+@@family server/player/mobs
+@@feature room_for_two
 @@phase server
 @@date 2026-12-06
 @@reviewed 2026-12-07
@@ -14,6 +16,7 @@ pace 1
 @@prep run echo -Droomfortwo.debugSleep=true >> user_jvm_args.txt
 
 ## SQ-RFT-01 | fork jar replaces Room for Two; boots without mixin errors
+@family server/jarsets/mobs
 @group A
 @commands boot; `shell` jar listing
 @pass RFT-01: the fork jar is in mods/, the upstream roomfortwo-forge jar is not; no mixin error naming roomfortwo or its classes; RoomForTwo initialized (log line spelled as upstream)
@@ -26,6 +29,7 @@ bootreject (?i)MCA family tree not readable
 look RFT-01: shell lists only roomForTwo-0.2.0-ce-19.2-01.jar and count 0 for roomfortwo-forge
 
 ## SQ-RFT-02 | sleeping MCA villager, first sleeper in a bed: a bot's pick hits it on its drawn side and a click wakes it
+@family server/entities/mobs
 @group A
 @needs SQ-RFT-01
 @commands 9 beds, an NoAI MCA villager forced asleep in each (cdevtest sleep); `zrft pickall bot1 rft2`
@@ -88,6 +92,7 @@ reject (\[zrft\] (error|unknown verb)|Unknown or incomplete command|Incorrect ar
 look RFT-02: slots in the pick lines (0 right/first side, 1 second, -2 face-up) and box vs aim per sleeper
 
 ## SQ-RFT-03 | second sleeper in a bed (married villagers): each one's pick lands on its own drawn side and a click wakes it
+@family server/entities/mobs
 @group A
 @needs SQ-RFT-02
 @commands 3 beds, two NoAI MCA villagers married (zrft marry) forced asleep in each; `zrft pickall rbot3 rft3`
@@ -197,6 +202,7 @@ look RFT-05: bot and villager of each bed on different slots
 > zrft wake rbot5g
 
 ## SQ-RFT-06 | a married villager couple shares one of their two beds a night, about 20 % of nights apart
+@family server/entities/mobs
 @group A
 @needs SQ-RFT-02
 @commands two AI MCA villagers married, own beds 6 apart in a pen (zrft sethome); 30 nights: time to night, tickwarp 1600, `zrft couple`, time to morning, tickwarp 200; `zrft couplesum`

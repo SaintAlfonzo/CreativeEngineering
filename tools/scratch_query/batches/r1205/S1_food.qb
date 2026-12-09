@@ -3,6 +3,8 @@
 
 @@section 1
 @@title S1 food odds and ends (r1205)
+@@family server/player/food
+@@feature corn_delight
 @@date 2026-12-04
 @@reviewed 2026-12-04
 @@jars creativedelight creativedevtools
@@ -72,6 +74,7 @@ expect Found 1 matching items? on player cp1
 reject (\[cdevtest\] .*(done=0|error=)|Unknown or incomplete command|Incorrect argument for command)
 
 ## SQ-CORN-09 | Corn: a villager picks corn up from the ground; two villagers with corn and beds breed
+@family server/entities/food
 @group A
 @commands two adult Minecraft Comes Alive villagers in a closed pen with 3 beds, 16 corn dropped beside them, 3 in-game days by `tickwarp`
 @pass CORN-09: corn leaves the ground and shows in a villager's inventory; at least 3 villagers in the pen at the end (a baby)
@@ -114,6 +117,8 @@ expect verb=entities n=([3-9]|\d{2,}) by_type=
 reject (\[cdevtest\] .*(done=0|error=)|Unknown or incomplete command|Incorrect argument for command)
 
 ## SQ-HTD-05 | Ghasts: 10 kills without looting drop tears 0-1, gunpowder 0-2, tentacles 0-2 each
+@family server/jarsets/food
+@feature hostile_delight
 @group A
 @commands `/cdevtest kill` 10 ghasts with an empty hand, drops summed
 @pass HTD-04: 1 to 20 Ghast Tentacles, at most 10 tears, at most 20 gunpowder, no other Hostile item
@@ -135,6 +140,8 @@ reject verb=kill drops=\S*hostiledelight:(?!ghasttentacle:)
 reject (\[cdevtest\] .*(done=0|error=)|Unknown or incomplete command|Incorrect argument for command)
 
 ## SQ-PB-01 | Potions: a lingering potion leaves a glass bottle in the crafting grid
+@family server/data/effects
+@feature potion_buckets
 @group A
 @commands `/zsb remitem` on the lingering, splash and plain potion (crafting remainder); `/cdevtest makes minecraft:tipped_arrow`
 @pass PB-17: each potion's remainder is `minecraft:glass_bottle`; the tipped arrow special recipe exists (vanilla `getRemainingItems` returns the item remainder, so the bottle stays in the grid)
@@ -155,6 +162,7 @@ expect verb=reg kind=recipe_serializer regex=tipped_arrow n=[1-9]
 reject (\[cdevtest\] .*(done=0|error=)|Unknown or incomplete command|Incorrect argument for command)
 
 ## SQ-FDI-06 | Diet Tracker: seven different foods still give the diet benefit
+@feature food_dictionary
 @group A
 @commands a fresh bot eats 7 different foods; `/cdevtest player`
 @pass FDI-05: the bot carries the Raspberry Pie diet effect after 7 foods (flat Speed at 7 in the default ladder, raspberry_pie.md 9.3), none before the first food

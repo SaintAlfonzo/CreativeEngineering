@@ -4,6 +4,8 @@
 
 @@section 1
 @@title SQ-CIF Creative Common interface carve: JEI, WTHIT, tooltips to Compat; armor bar to Equipment; Caffeinated to Delight; Better Beacons potions to Brewing, 2026-11-07 ([creative_split.md](../creative_split.md) 7.19)
+@@family server/worldgen/features
+@@feature creative_split
 @@date 2026-11-07
 @@jars creativebrewing creativecommon creativedelight creativedevtools creativeengineering creativemagic
 @@sources feature_writeup/creative_split.md
@@ -105,6 +107,7 @@ reject \[cdevtest\] .*(done=0|error=)
 look Caffeinated and Phantom Bane durations equal (third field of each in the first `verb=player` effects list); the rest stat after the drink is not near -24000; after Phantom Bane ends the stat reads near 0 (a few seconds of ticks, under about 200). If the coffee item id differs (farmersrespite:coffee is the cup), the `verb=pbot.eat` line says so (`result=` and `using=`)
 
 ## SQ-CIF-04 | Common + Compat boot: no Compat class missing in Common
+@family server/jarsets/gear
 @group A (chain, CEPortTesting)
 @commands Common + Compat + Calendar + Serene Seasons (`@modset cpp_chain compat`); boot. The Common + Compat + Equipment half is SQ-CIF-04b
 @pass boots; no Compat class missing in Common, no Equipment class asked for by Compat
@@ -119,6 +122,7 @@ shell ls mods
 look mods list: Common, Compat, Calendar, Serene Seasons, Devtools, the KubeJS stack, perfBot only
 
 ## SQ-CIF-04b | Common + Compat + Equipment boot: no Equipment class missing in Common or Compat
+@family server/jarsets/gear
 @group A (chain)
 @commands Common + Compat + Equipment (+ Calendar, Serene Seasons, the KubeJS stack, perfBot, Devtools; `@modset cif_equipment`, config empty, probe-only kubejs); boot
 @pass boots; no class missing in Common or Compat that Equipment asks for, no mixin error

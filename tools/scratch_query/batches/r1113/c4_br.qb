@@ -9,6 +9,8 @@
 pace 2
 
 ## SQ-RD-10r | savanna village farms carry Rustic crops (village at 272 -1312 from c4_b)
+@family server/worldgen/structures
+@feature rustic_delight
 bootexpect \[creativedelight\] village farm crops added to \d+
 shell grep -m2 -E "village farm crops added" logs/latest.log | cut -c1-260
 > chunky world minecraft:overworld
@@ -24,6 +26,8 @@ shell python3 $INST/tools/scratch_query/region_blocks.py blocks r1113c4b 'minecr
 look some savanna farm crops are Rustic cotton (counts in the shell output)
 
 ## SQ-NSM-08r | meta structure locate (structure id) and /cwglocate census
+@family server/worldgen/structures
+@feature namespace_move
 > locate structure creativeworldgen:meta/waystone_ruins
 waitlog (?:The nearest creativeworldgen:meta/waystone_ruins is at|Could not find|There is no structure) 650
 > cwglocate census 32
@@ -33,6 +37,8 @@ expect The nearest creativeworldgen:meta/waystone_ruins is at
 look waystone ruin meta locates; census lists the groups
 
 ## SQ-HH-328r | corn maze locate from spawn with a 600 s search deadline
+@family server/worldgen/structures
+@feature hearth_and_harvest
 > locate structure hearthandharvest:corn_maze
 waitlog (?:The nearest hearthandharvest:corn_maze is at|Could not find) 650
 capture M The nearest hearthandharvest:corn_maze is at \[(-?\d+), (~|-?\d+), (-?\d+)\]

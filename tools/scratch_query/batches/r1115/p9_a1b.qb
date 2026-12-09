@@ -3,6 +3,8 @@
 pace 1
 
 ## SQ-RP-08 | Apple Pie benefits left in its config: warning at boot, no max-health bonus applied
+@family server/data/tech
+@feature recipe_progression
 bootexpect Apple Pie still has its own benefits configured
 shell grep -nE "thresholds|benefitsUnparsed|minFoodsToActivate" p9a/serverconfig/solapplepie-server.toml | grep -v "#"
 > forceload add 0 990 40 1010

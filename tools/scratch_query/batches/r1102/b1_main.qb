@@ -16,6 +16,8 @@
 pace 2
 
 ## SQ-CDJ-09 | CD jar nests 20 members; five port items exist
+@family server/data/food
+@feature display_delight
 bootexpect Done \(
 bootexpect \[creativedelight\] members: \[([a-z_]+, ){19}[a-z_]+\]$
 bootreject NOT loaded|not from the Creative Delight jar|not nested
@@ -40,6 +42,8 @@ reject Unknown item|No player was found
 look item counts per namespace (displaydelight 212, fungidelight 32, miners_delight 69, veggiesdelight 89, vintagedelight 134 or more) are SQ-CDJ-09b after /dumpall; error count in rows/SQ-CDJ-09.shell.txt against the last r1101 boot
 
 ## SQ-CDJ-05 | Boot 0 blocks still there with their states and contents
+@family server/data/food
+@feature display_delight
 bootreject Failed to set block association
 bootreject (?i)(missing registry|unidentified mapping|registry .* missing)
 bootreject (?i)mixin apply failed.*(vintagedelight|fungidelight|minersdelight|displaydelight|veggiesdelight)
@@ -73,6 +77,8 @@ shell python3 -I $INST/tools/scratch_query/region_ids.py cdj5/region '(displayde
 look the jar, pot and basket block data lines still hold the Boot 0 contents (or their cooked results); the region diff in rows/SQ-CDJ-05.shell.txt shows no block id lost (only jar / pot item ids may change); crops and colony ids as Boot 0 recorded them
 
 ## SQ-DDP-06 | Display config carried into the CD file, takeAll inverted
+@family server/load/food
+@feature display_delight
 shell ls config | grep -iE 'displaydelight|vintagedelight'
 shell test -f config/displaydelight-common.toml.moved && test ! -f config/displaydelight-common.toml
 shell test "$(grep -c 'config/displaydelight-common.toml carried into config/creativedelight-common.toml' logs/latest.log)" = 1
@@ -83,6 +89,8 @@ shell awk '/^[[:space:]]*\[/{s=$0} s ~ /^[[:space:]]*\[display\][[:space:]]*$/ &
 look [display] in rows/SQ-DDP-06.shell.txt holds takeAll = false and the other eight keys
 
 ## SQ-DDP-07 | (Boot 1 half, takeAll = false) bare-hand use of the Boot 0 cookie plate
+@family server/player/food
+@feature display_delight
 # perfBot and /zq cannot sneak: the takeAll half (sneaking bare hand: 1 taken, 2 stay) goes to the client row CQ-DDP-01.
 # This half is the plain bare-hand use, which takes 1 whatever takeAll says (InterationManager.tryTakeItemWithBareHand).
 > kill @e[type=minecraft:item]
@@ -99,6 +107,8 @@ expect id: "minecraft:cookie"
 look sneak half not run here (no sneak in perfBot or /zq): CQ-DDP-01 does it with takeAll = false (Boot 2 world has takeAll = true, so set it back to false in the client copy for that half, or judge it in a Boot 1 copy)
 
 ## SQ-VTD8-01 | Vintage config carried; remainderBuffer = false drops the bottles on the jar
+@family server/blocks/food
+@feature display_delight
 shell ls config | grep -i vintagedelight
 shell test -f config/vintagedelight-common.toml.moved && test ! -f config/vintagedelight-common.toml
 shell test "$(grep -c 'config/vintagedelight-common.toml carried into' logs/latest.log)" = 1
@@ -123,6 +133,8 @@ expect \[zcount\] entities .*item:minecraft:glass_bottle x
 look the rdetail line shows the 4 cloves + honey bottle recipe (else the batch's inputs are wrong: BATCH-FAULT); 3 glass bottles in total lie on the jar
 
 ## SQ-CDFW-10 | tool_dict.js / misc_dict.js load without a thrown check
+@family server/jarsets/food
+@feature creative_delight
 shell grep -nE "tool_dict|misc_dict" logs/kubejs/startup.log | head -5
 shell grep -q "Loaded script startup_scripts:_lib/tool_dict.js" logs/kubejs/startup.log && grep -q "Loaded script startup_scripts:_lib/misc_dict.js" logs/kubejs/startup.log
 shell ! grep -nE "tool_dict|misc_dict" logs/kubejs/startup.log logs/latest.log | grep -iE "error|throw|missing|warn"
@@ -130,6 +142,7 @@ shell ! grep -nE "(tool|misc) dict: [0-9]+ problem" logs/kubejs/startup.log logs
 look key counts (108 tool, 227 misc): KubeJS 1.19.2 has no /kubejs eval and the dicts print no count; judge offline (grep the two files) or leave to a client session with a startup print
 
 ## SQ-FD-01 | food dict loads; veggie_slice_cooked_potato resolves
+@family server/blocks/food
 shell ! grep -nE "food dict: [0-9]+ problem" logs/kubejs/startup.log logs/latest.log
 shell ! grep -niE "(food_grammar|food_dict)\.js.*(error|exception)" logs/kubejs/startup.log
 > zq item rusticdelight:baked_potato_slices
@@ -138,6 +151,8 @@ reject \[zq\] item rusticdelight:baked_potato_slices: class AirItem
 look global.food.veggie_slice_cooked_potato = rusticdelight:baked_potato_slices cannot be read on a server (no eval); the dict check (no "food dict: N problem" line) proves every key resolved, and the target item exists
 
 ## SQ-DDP-01 | Display member boots from the CD jar, no own config file
+@family server/load/food
+@feature display_delight
 bootexpect Done \(
 bootreject (?i)\b(error|exception)\b.*displaydelight
 bootreject Failed to set block association
@@ -147,6 +162,8 @@ bootexpect \[creativedelight\] members: \[.*\bdisplaydelight\b
 shell test ! -f config/displaydelight-common.toml
 
 ## SQ-DDP-02 | display blocks of each source mod drop their food, not the block
+@family server/blocks/food
+@feature display_delight
 > kill @e[type=minecraft:item]
 > setblock {H1} {H2} {H3+10} displaydelight:abd_duck_noodles
 > setblock {H1+2} {H2} {H3+10} displaydelight:edd_dragon_meat_stew
@@ -169,6 +186,8 @@ reject \[zcount\] entities .*item:displaydelight:(abd|edd|erd|fr|md|bnc|nd)_
 look one food per block in the entities line (edd_ / erd_ / fr_ / bnc_ / nd_ to their mods' items), nothing else
 
 ## SQ-DDP-03 | placed shakshouka and omelette drop one food each
+@family server/blocks/food
+@feature display_delight
 > kill @e[type=minecraft:item]
 > setblock {H1} {H2} {H3+12} creativeengineering:placed_shakshouka
 > setblock {H1+4} {H2} {H3+12} creativeengineering:placed_omelette
@@ -182,6 +201,8 @@ waitlog \[zcount\] entities 30
 count \[zcount\] entities item:[a-z_]+:[a-z_]+ x1=1$ == 2
 
 ## SQ-DDP-05 | piston-pushed beef stew breaks and drops
+@family server/blocks/food
+@feature display_delight
 > kill @e[type=minecraft:item]
 > setblock {H1} {H2} {H3+14} minecraft:piston[facing=east]
 > setblock {H1+1} {H2} {H3+14} displaydelight:beef_stew
@@ -194,6 +215,8 @@ reject DDP05 stew still there
 expect \[zcount\] entities .*item:farmersdelight:beef_stew x1
 
 ## SQ-FGD-00 | Fungi member boots: mixins, item_dict, spawn and crop rules
+@family server/load/food
+@feature fungi_delight
 bootreject (?i)(error|fail|warn).*(MushroomCowBreedingMixin|AnimalCanMateMooshroomMixin|HoglinMixin)
 bootreject Unknown (item|tag).*fungidelight
 shell ! grep -A80 "\[item_dict\] Missing/invalid item IDs:" logs/latest.log | grep -m5 "fungidelight"
@@ -204,6 +227,8 @@ shell grep -nE "\[(mob-spawns|mushroom-spawns|wild-crops)\]" logs/latest.log | c
 look rows/SQ-FGD-00.shell.txt: mooshroom_mushroom_fields matched with 0 changes, the 4 Fungi cow rules matched and none idle; mushroom-spawns names 8 rules; wild-crops covers rooted_dirt and truffle_dirt
 
 ## SQ-FGD-01 | /fgdtest all (FGD-01 to -06, -08, -09, -10 logic)
+@family server/load/food
+@feature fungi_delight
 # zz_fgd_probe.js copied in before the boot (README Boot 1); its blocks sit at absolute x 70..160, z 0
 > forceload add 64 -16 176 16
 sleep 10
@@ -214,30 +239,48 @@ count \[fgdtest\] FAIL == 0
 look any FAIL line: truffle pie (fungiport #3) may still fail if SQ-CM-36 is not fixed; the rows SQ-FGD-02 to -10 below are judged from these lines
 
 ## SQ-FGD-02 | tags (from the /fgdtest all lines)
+@family server/load/food
+@feature fungi_delight
 look rows/SQ-FGD-01.log, part tags: all PASS (colonies in the Serene Seasons tags: known wording overreach, fungiport #3)
 
 ## SQ-FGD-03 | compost (from /fgdtest all); after /reload: SQ-FGD-03b
+@family server/load/food
+@feature fungi_delight
 look rows/SQ-FGD-01.log, part compost: all PASS
 
 ## SQ-FGD-04 | mobs (from /fgdtest all)
+@family server/load/food
+@feature fungi_delight
 look rows/SQ-FGD-01.log, part mobs: all PASS
 
 ## SQ-FGD-05 | brewing (from /fgdtest all)
+@family server/load/food
+@feature fungi_delight
 look rows/SQ-FGD-01.log, part brewing: all PASS
 
 ## SQ-FGD-06 | blocks (from /fgdtest all)
+@family server/load/food
+@feature fungi_delight
 look rows/SQ-FGD-01.log, part blocks: all PASS
 
 ## SQ-FGD-08 | cows and lightning (from /fgdtest all, part cows)
+@family server/load/food
+@feature fungi_delight
 look rows/SQ-FGD-01.log, part cows: all PASS
 
 ## SQ-FGD-09 | breeding (from /fgdtest all, part breed; getBreedOffspring, 40 per pair)
+@family server/load/food
+@feature fungi_delight
 look rows/SQ-FGD-01.log, part breed: mixed pairs about half each kind, same-kind pairs their own kind, moobloom no calf
 
 ## SQ-FGD-10 | Weak Stomach (from /fgdtest all, part stomach)
+@family server/load/food
+@feature fungi_delight
 look rows/SQ-FGD-01.log, part stomach: all PASS
 
 ## SQ-FGD-11 | farmer level 3 and wandering trader trades
+@family server/blocks/food
+@feature fungi_delight
 # zz_trades.js copied in before the boot; trades are built on this fresh boot (the "restart" of the row)
 > ztrades farmer 3 20
 > ztrades wandering 0 20
@@ -251,6 +294,8 @@ expect \[ztrades\] wandering L0 .*-> \d+ fungidelight:inky_goo_veil
 look farmer L3 also buys the brown and red mushroom colonies (4 colonies in all) for 1 emerald
 
 ## SQ-MDP-01 | Miner's member boots: upstream data, cup table, CCK hooks
+@family server/load/food
+@feature display_delight
 bootexpect Miner's Delight upstream data: 182 files
 # 16 = 14 upstream rows (1.4.5's 15 less farmersdelight:onion_soup) + the pack's Creamy Onion Soup + Delightful's cactus soup (r1102 judge)
 bootexpect Cup conversions: 16 bowl foods
@@ -259,6 +304,8 @@ bootreject (?i)(scavenging_cooked_|any_of).*(error|unknown|invalid)
 bootreject (?i)(CopperPotBlockEntityMixin|StickyBasketBlockEntityMixin|StickyBasketBlockEntityAccessor).*(not found|fail|error)
 
 ## SQ-MDP-03 | copper pot cave soup serves 2 cups
+@family server/blocks/food
+@feature display_delight
 > setblock {H1} {H2} {H3+28} minecraft:campfire[lit=true]
 > setblock {H1} {H2+1} {H3+28} miners_delight:copper_pot
 > data merge block {H1} {H2+1} {H3+28} {Inventory:{Size:8,Items:[{Slot:0b,id:"miners_delight:cave_carrot",Count:1b},{Slot:1b,id:"minecraft:red_mushroom",Count:1b},{Slot:2b,id:"minecraft:brown_mushroom",Count:1b},{Slot:3b,id:"minecraft:brown_mushroom",Count:1b}]}}
@@ -269,6 +316,8 @@ expect has the following block data: .*Container: \{.*miners_delight:copper_cup
 look the cave_soup_cup stack in slot 4 (meal) has Count 2b
 
 ## SQ-MDP-04a | squid, knife kill: the squid item, no tentacles (dishes/ocean #3)
+@family server/player/food
+@feature display_delight
 > kill @e[type=minecraft:item]
 > summon minecraft:squid {H1+40} {H2} {H3+10} {NoAI:1b,Invulnerable:1b,PersistenceRequired:1b,Tags:["mdpsq"]}
 > pbot spawn knf {H1+38} {H2} {H3+8} minecraft:overworld survival
@@ -288,6 +337,8 @@ expect \[zcount\] entities .*item:miners_delight:squid x
 reject \[zcount\] entities .*item:miners_delight:tentacles x
 
 ## SQ-MDP-04b | squid, bare-hand kill: the squid item every kill, no tentacles (dishes/ocean #3)
+@family server/data/food
+@feature display_delight
 > kill @e[type=minecraft:item]
 pace 0.1
 repeat 20
@@ -304,6 +355,8 @@ reject \[zcount\] entities .*item:miners_delight:tentacles x
 look squid items total 20 over the 20 rolls (one per kill), no ink sac
 
 ## SQ-MDP-05 | Miner's items exist, hot_cocoa_cup removed
+@family server/data/food
+@feature display_delight
 > pbot spawn md5 {H1} {H2} {H3-5} minecraft:overworld survival
 > give md5 miners_delight:hot_cocoa_cup
 > give md5 miners_delight:arthropod
@@ -327,6 +380,8 @@ shell ! grep -niE "unknown item.*miners_delight" logs/kubejs/startup.log logs/ku
 look registry count in namespace miners_delight: SQ-CDJ-09b (items_by_mod after /dumpall; the row says 69 minus hot_cocoa_cup, the 2026-10-24 dump already had 69 without it: record the number)
 
 ## SQ-MDP-06 | copper pot: Miner's soups serve 2 cups, Creamy Onion Soup to onion_soup_cup
+@family server/blocks/food
+@feature display_delight
 > setblock {H1+2} {H2} {H3+28} minecraft:campfire[lit=true]
 > setblock {H1+2} {H2+1} {H3+28} miners_delight:copper_pot
 > data merge block {H1+2} {H2+1} {H3+28} {Inventory:{Size:8,Items:[{Slot:0b,id:"rusticdelight:calamari",Count:1b},{Slot:1b,id:"rusticdelight:calamari",Count:1b},{Slot:2b,id:"create:dough",Count:1b},{Slot:3b,id:"farmersdelight:onion",Count:1b}]}}
@@ -371,6 +426,8 @@ expect \[zq\] uses farmersdelight:onion_soup: 0 alone, 0 with other items
 look cups have Count 2b (bone broth: 2 bowls -> 4 cups?) and Container copper_cup; takoyaki is the 1.4.5 recipe shape (2 x #forge:foods/tentacles, which holds calamari since dishes/ocean #4, dough, onion); FD beef stew serves 2 beef_stew_cup (upstream cup table row; the queue's "one bowl" is stale)
 
 ## SQ-MDP-07 | Miner's foods: values (poison cure not batchable)
+@family server/blocks/food
+@feature display_delight
 > zq food miners_delight:nutritional_bar
 > zq food miners_delight:golden_nutritional_bar
 > zq food miners_delight:crunchy_bar
@@ -382,6 +439,8 @@ count \[zq\] food miners_delight:[a-z_]+: nutrition \d+ == 6
 look values against food_values.js / the food dump; Poison II cured by both bars only and Bat Cookie use duration need a real eat (FakePlayer finishUsingItem probe, none written; perfBot cannot eat): CQ-MND-01 or a later probe
 
 ## SQ-MDP-08a | spider, knife kill: arthropod 1-3, spider leg about 40 %
+@family server/entities/food
+@feature display_delight
 > kill @e[type=minecraft:item]
 > summon minecraft:spider {H1+50} {H2} {H3+10} {NoAI:1b,Invulnerable:1b,PersistenceRequired:1b,Tags:["mdpsp"]}
 > summon minecraft:spider {H1+50} {H2} {H3+20} {NoAI:1b,Invulnerable:1b,PersistenceRequired:1b,Fire:30000s,Tags:["mdpspf"]}
@@ -402,6 +461,8 @@ reject \[zcount\] entities .*item:miners_delight:(cooked_arthropod|baked_spider_
 look arthropod total 300..900 (1-3 each roll), spider_leg about 120, cobweb some
 
 ## SQ-MDP-08b | spider, bare-hand kill: no arthropod
+@family server/data/food
+@feature display_delight
 > kill @e[type=minecraft:item]
 pace 0.05
 repeat 300
@@ -414,6 +475,8 @@ waitlog \[zcount\] entities 30
 reject \[zcount\] entities .*item:miners_delight:arthropod x
 
 ## SQ-MDP-08c | burning spider, knife kill: cooked arthropod and baked leg, no raw
+@family server/data/food
+@feature display_delight
 > kill @e[type=minecraft:item]
 pace 0.05
 repeat 300
@@ -428,6 +491,8 @@ expect \[zcount\] entities .*item:miners_delight:baked_spider_leg x
 reject \[zcount\] entities .*item:miners_delight:(arthropod|spider_leg) x
 
 ## SQ-MDP-08d | cave spider, knife kill: arthropod, no spider leg
+@family server/data/food
+@feature display_delight
 > kill @e[type=minecraft:item]
 pace 0.05
 repeat 300
@@ -441,6 +506,8 @@ expect \[zcount\] entities .*item:miners_delight:arthropod x
 reject \[zcount\] entities .*item:miners_delight:spider_leg x
 
 ## SQ-MDP-08e | cave spider, bare-hand kill: no arthropod
+@family server/data/food
+@feature display_delight
 > kill @e[type=minecraft:item]
 pace 0.05
 repeat 300
@@ -453,6 +520,8 @@ waitlog \[zcount\] entities 30
 reject \[zcount\] entities .*item:miners_delight:arthropod x
 
 ## SQ-MDP-08f | silverfish, knife kill: 1 arthropod always, eggs about 50 %
+@family server/data/food
+@feature display_delight
 > kill @e[type=minecraft:item]
 pace 0.05
 repeat 300
@@ -467,6 +536,8 @@ expect \[zcount\] entities .*item:miners_delight:silverfish_eggs x
 look arthropod total 300, eggs about 150
 
 ## SQ-MDP-08g | silverfish, bare-hand kill: eggs about 5 %, no arthropod
+@family server/data/food
+@feature display_delight
 > kill @e[type=minecraft:item]
 pace 0.05
 repeat 300
@@ -480,6 +551,8 @@ reject \[zcount\] entities .*item:miners_delight:arthropod x
 look eggs total about 15
 
 ## SQ-MDP-08h | bat, knife and bare-hand kills (as SQ-MDP-04 for squids)
+@family server/data/food
+@feature display_delight
 > kill @e[type=minecraft:item]
 pace 0.1
 repeat 50
@@ -501,6 +574,8 @@ waitlog \[zcount\] entities 30
 look first zcount line (knife) vs second (bare): bat_wing drops as the port's GLM says (knife adds or replaces)
 
 ## SQ-MDP-09 | mineshaft chests can hold copper and cave carrots
+@family server/data/food
+@feature display_delight
 > kill @e[type=minecraft:item]
 pace 0.05
 repeat 400
@@ -517,6 +592,8 @@ look a few stacks per 100 rolls of each carrot; vanilla kinds (rails, iron, gold
 > kill @e[type=minecraft:item]
 
 ## SQ-MDP-10 | feasts serve and leave the leftover; sticky basket; copper cup on water
+@family server/player/food
+@feature display_delight
 > kill @e[type=minecraft:item]
 > setblock {H1} {H2} {H3+31} miners_delight:stuffed_squid
 > setblock {H1+3} {H2} {H3+31} miners_delight:fake_meatloaf
@@ -559,6 +636,8 @@ expect id: "miners_delight:water_cup"
 look feasts: 4 servings each into the right container (bowl / plate ids above; a "needs a X" refusal means the container is not a bowl: BATCH-FAULT, rerun with that item), the meatloaf block left as its leftover state in the first zcount line, its break drops only the leftover; sticky basket: apples in the hopper below (the basket collected them; the hopper pulls them within about 1 s, so the basket line may already be empty); copper cup on a cow (milk cup) and on a fish (nothing) need an entity use: CQ-MND-01
 
 ## SQ-MDP-11 | Miner's haste / mining fatigue brews
+@family server/blocks/food
+@feature display_delight
 > zq potion minecraft:awkward miners_delight:copper_carrot
 > zq potion miners_delight:haste minecraft:redstone,minecraft:glowstone_dust,minecraft:fermented_spider_eye
 > zq potion miners_delight:mining_fatigue minecraft:redstone,minecraft:glowstone_dust
@@ -574,6 +653,8 @@ look the output names drop the namespace and long / strong forms may print the b
 > zq recipes miners_delight:haste
 
 ## SQ-MDP-13 | Miner's foods have their recipes
+@family server/blocks/food
+@feature display_delight
 > zq makes miners_delight:arthropod
 > zq makes miners_delight:spider_leg
 > zq makes miners_delight:bat_cookie
@@ -596,6 +677,8 @@ expect \[zq\] makes miners_delight:tentacles_on_a_stick: 0
 look the recipe types (cooking pot, cutting board, smoking, campfire, crafting) in the makes lines; Create mixing / crafting only where cooking.js adds them; no recipe outputs a dropped item (hot_cocoa_cup)
 
 ## SQ-MDP-14 | copper pot leftover slot (Size 8): bucket into slot 7, full slot 7 stalls, hopper empties 6 and 7
+@family server/blocks/food
+@feature display_delight
 # stale row text: "needs port -02 in mods/": the port is nested in the CD jar now (-03); MDConfig still writes its own
 # config/miners_delight-common.toml (not moved into the CD file)
 bootexpect Miner's Delight upstream data: \d+ files
@@ -630,6 +713,8 @@ expect has the following block data: (?=.*id: "minecraft:hopper")(?=.*minecraft:
 look the milk bucket + sugar + 2 cocoa inputs cook quarkdelight:cloud_latte (not hot cocoa; still a bucket leftover, fine); first pot: bucket in slot 7, nothing on the floor; "slot 7 full" pot: milk still in slot 0, no meal; hopper: holds the apples and the bucket, the pot's 6 and 7 empty. Old-style Size:7 inventory kept after a chunk reload: not batched (needs a chunk unload; do by hand: data merge Size:7, forceload remove, wait, data get)
 
 ## SQ-MDP-16 | cave carrot crate pack on the Miner's mineshaft table
+@family server/data/food
+@feature display_delight
 > loottuning
 > kill @e[type=minecraft:item]
 pace 0.05
@@ -645,6 +730,8 @@ look /loottuning lists packs only as a count (no names): the crate showing up in
 > kill @e[type=minecraft:item]
 
 ## SQ-VTD5-01 | cheese wheel and pizzas: 4 slices at bites 0, 2 at bites 2, none from a blast
+@family server/entities/food
+@feature vintage_delight
 > kill @e[type=minecraft:item]
 > setblock {H1} {H2} {H3+18} vintagedelight:cheese_wheel
 > setblock {H1+3} {H2} {H3+18} vintagedelight:cheese_pizza
@@ -674,6 +761,8 @@ reject \[zcount\] entities .*item:vintagedelight:cheese_slice
 look a fifth entities line with grass / dirt only (blast); 4 slices x 3 breaks and 2 at bites 2 in the first four lines
 
 ## SQ-VTD4-06 | Magic Peanut, Smooth Salt Block, Vine Tile drop themselves
+@family server/blocks/food
+@feature vintage_delight
 > kill @e[type=minecraft:item]
 > setblock {H1} {H2} {H3+20} vintagedelight:magic_peanut
 > setblock {H1+3} {H2} {H3+20} vintagedelight:smooth_salt_block
@@ -690,6 +779,8 @@ expect \[zcount\] entities item:vintagedelight:smooth_salt_block x1=1$
 expect \[zcount\] entities item:vintagedelight:vine_tile x1=1$
 
 ## SQ-MXS-01 | mixed seeds: no load error, tags
+@family server/blocks/food
+@feature vintage_delight
 bootreject (?i)mixed_seeds.*(error|unknown)
 kjsreject (?i)mixed_seeds.*(error|unknown)
 kjsreject Error occurred while handling event.*mixed_seeds
@@ -703,6 +794,8 @@ expect \[zq\] itemtag vintagedelight:mixed_seeds_plants .*minecraft:pumpkin_seed
 expect \[zq\] itemtag forge:seeds .*vintagedelight:mixed_seeds
 
 ## SQ-MXS-02 | mixed seeds plant mixed crops on farmland, not on grass or stone
+@family server/player/food
+@feature vintage_delight
 > fill {H1} {H2-1} {H3+22} {H1+19} {H2-1} {H3+22} minecraft:farmland[moisture=7]
 > fill {H1} {H2-1} {H3+23} {H1+19} {H2-1} {H3+23} minecraft:water
 > pbot spawn mx {H1+10} {H2} {H3+25} minecraft:overworld survival
@@ -747,6 +840,8 @@ expect has the following entity data: \{.*id: "vintagedelight:mixed_seeds"
 look the zcount blocks line: 20 crops, at least four of wheat, beetroots, farmersdelight cabbages, melon_stem, pumpkin_stem
 
 ## SQ-MXS-03 | mixed seeds from village chests and from grass (not with shears)
+@family server/player/food
+@feature vintage_delight
 > kill @e[type=minecraft:item]
 pace 0.1
 repeat 40
@@ -780,6 +875,8 @@ look line 1 (chest rolls): some vintagedelight:mixed_seeds (share 0.04, 1-4); li
 > kill @e[type=minecraft:item]
 
 ## SQ-CDM-01 | Veggies / Vintage recipes under creativedelight:, twins gone
+@family server/blocks/food
+@feature creative_delight
 > zq recipes carrot_juice
 > zq recipes dandelion_juice
 > zq recipes turnip_water
@@ -799,6 +896,8 @@ reject \[zq\] vintagedelight:cheese_burger ->
 look each kind once (pot _manual_only, mixing, filling, emptying, bottling, baking, shaped _manual_only, sequenced assembly); no creativeengineering: twin of the same recipe; total recipe count vs the pre-move dump: SQ-CDFW-11's dump-diff
 
 ## SQ-CDM-02 | moved tag scripts still fill the tags
+@family server/blocks/food
+@feature creative_delight
 > zq itemtag forge:crops/oat
 > zq itemtag forge:seeds/ghost_pepper
 > zq itemtag forge:storage_blocks/truffle
@@ -811,6 +910,8 @@ expect \[zq\] itemtag forge:mushrooms/inky_cap .*fungidelight:inky_cap_mushroom_
 expect \[zq\] itemtag forge:dough .*vintagedelight:oat_dough
 
 ## SQ-CDM-03 | Veggies loot packs and table additions
+@family server/data/food
+@feature creative_delight
 > loottuning
 > kill @e[type=minecraft:item]
 pace 0.2
@@ -824,6 +925,8 @@ look /loottuning prints counts only (packed pairs, added items): compare with th
 > kill @e[type=minecraft:item]
 
 ## SQ-CDM-05 | Copper Pot: Brewin' Creamy Onion Soup serves the onion soup cup
+@family server/blocks/farming
+@feature creative_delight
 bootexpect Cup conversions: \d+ bowl foods
 > setblock {H1+12} {H2} {H3+28} minecraft:campfire[lit=true]
 > setblock {H1+12} {H2+1} {H3+28} miners_delight:copper_pot
@@ -834,6 +937,8 @@ expect has the following block data: .*miners_delight:onion_soup_cup
 look Cup conversions 16 = 14 upstream rows + the pack's Creamy Onion Soup + Delightful's cactus soup (SQ-MDP-01)
 
 ## SQ-RDX-01 | Rustic member: upstream data, no recipe or NCH error
+@family server/load/food
+@feature rustic_delight
 bootexpect Rustic Delight upstream data: \d+ files
 bootreject (?i)rusticdelight.*(parse error|exception)
 bootreject incomplete\(.*\) not registered
@@ -841,6 +946,8 @@ kjsreject (?i)(rusticdelight|pizza|golden_coffee).*(error|warn)
 kjsreject (?i)\[NCH\].*warn
 
 ## SQ-RDX-04 | coffees: only Caffeinated, 900 ticks, amplifier 0
+@family server/blocks/food
+@feature rustic_delight
 > zq food rusticdelight:syrup_coffee
 > zq food rusticdelight:pumpkin_coffee
 > zq food rusticdelight:cherry_blossom_coffee
@@ -851,6 +958,8 @@ reject \[zq\] food rusticdelight:[a-z_]*coffee: .*minecraft:(speed|haste)
 look food properties only: an effect the drink adds in code on finish (not in FoodProperties) needs a real drink (client); /data get entity @s ActiveEffects of the row needs a player that drinks
 
 ## SQ-RDX-05 | coffee recipes merged
+@family server/blocks/food
+@feature rustic_delight
 > zq recipes farmersrespite:brewing/coffee
 > zq recipes create_central_kitchen:mixing/coffee
 > zq rdetail creativedelight:farmersrespitebrewing/gamblers_tea
@@ -863,6 +972,8 @@ look JEI: Respite's coffee items hidden / merged as before: client (CQ rows)
 # ---- /reload and /dumpall from here on: no kjsexpect / kjsreject below ----
 
 ## SQ-CDM-00 | /reload: no script error from the moved Veggies / Vintage / Fungi trees (also SQ-MDP-12)
+@family server/setup
+@feature creative_delight
 > reload
 waitlog (Reloaded|reload) 180
 sleep 15
@@ -874,33 +985,47 @@ reject (?i)Error occurred while handling event.*miners_delight
 look any other "Error occurred while handling event" in rows/SQ-CDM-00.log: name the file (not judged here)
 
 ## SQ-MDP-12 | cup table survives /reload (judged from SQ-CDM-00's segment)
+@family server/load/food
+@feature display_delight
 look rows/SQ-CDM-00.log: the reload's "Cup conversions: 16" line (same count = table intact; an expect there) and no error naming miners_delight (a reject there); SQ-CDM-05's pot is already served
 
 ## SQ-FGD-03b | Fungi compost values unchanged after /reload
+@family server/load/food
+@feature fungi_delight
 > fgdtest compost
 waitlog \[fgdtest\] done compost 120
 count \[fgdtest\] FAIL == 0
 
 ## SQ-CDFW-11a | /dumpall after the reload
+@family server/data/food
+@feature creative_delight
 > dumpall
 waitlog \[dumpall\] \d+/\d+ ok in 900
 expect \[dumpall\] \d+/\d+ ok
 look failed dumps in the line (names, food, stacks need a client: expected on a server)
 
 ## SQ-CDJ-09b | item counts per port namespace (after /dumpall)
+@family server/load/food
+@feature display_delight
 shell python3 -I -c "import json,sys;m={'displaydelight':212,'fungidelight':32,'miners_delight':69,'veggiesdelight':89,'vintagedelight':134};n={k:len(json.load(open('kubejs/exported/items_by_mod/%s.json'%k))['items']) for k in m};print(n,'minimum',m);sys.exit(any(n[k]<m[k] for k in m))"
 
 ## SQ-DDP-04 | Display links (after /dumpall, which runs /dumpplaceable)
+@family server/load/food
+@feature display_delight
 bootexpect \[dumpplaceable\] \d+ candidates, \d+ Display Delight links
 shell python3 -I -c "import json,sys;a=json.load(open('kubejs/exported/food/placeable.json'))['displayDelight'];b=json.load(open(sys.argv[1]))['displayDelight'];na=sum(len(v) for v in a.values());nb=sum(len(v) for v in b.values());print({k:len(v) for k,v in a.items()},'scratch',na,'instance (10-30 dump)',nb);sys.exit(na<nb)" $INST/kubejs/exported/food/placeable.json
 look placeable_catalog.py writes pack files and reads only the instance dump, so it is not run here; "Display Delight gaps": run it by hand on a copy (or after the owner copies this dump back) and compare with the 2026-10-24 numbers (about 95 more links)
 
 ## SQ-CDM-04 | Veggies trades (from the /dumpall trades dump)
+@family server/load/food
+@feature creative_delight
 shell grep -o 'veggiesdelight:[a-z_]*' kubejs/exported/villager_trades.json | sort | uniq -c
 shell grep -q 'veggiesdelight:' kubejs/exported/villager_trades.json
 look farmer level 1 holds the six Veggies produce trades; the Wandering Trader common pool holds the seven Veggies items (rows/SQ-CDM-04.shell.txt, and the json by hand)
 
 ## SQ-CDFW-11 | no Veggies recipe, tag or loot id lost in the pilot move (server dump half)
+@family server/load/food
+@feature creative_delight
 # no --ns: the snapshot was taken without one, so a filtered "after" reports every other namespace LOST (r1102: 80857
 # false LOST lines); the Veggies lines are pulled out by the grep below
 shell python3 -I $INST/tools/cd_move_diff.py dump-diff --exported kubejs/exported --verbose > ../cdfw11_diff.txt; echo "exit $?"; tail -2 ../cdfw11_diff.txt; grep "^LOST" ../cdfw11_diff.txt | grep -i veggies

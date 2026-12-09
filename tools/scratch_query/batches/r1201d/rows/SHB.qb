@@ -4,6 +4,8 @@
 
 @@section 1
 @@title SQ-SHB Shipping Bin port (Farming for Blockheads), 2026-11-25 ([farming_for_blockheads.md](../farming_for_blockheads.md) 3.1, 5.1, 8, TODO `mod-integration #7`)
+@@family server/blocks/farming
+@@feature farming_for_blockheads
 @@date 2026-11-25
 @@jars creativedelight creativecommon
 @@sources feature_writeup/farming_for_blockheads.md development/creativeDelight/src/main/java/com/SaintAlfonzo/creativedelight/farm/shippingbin kubejs/data/creativedelight/kubejs/creativedelight/shipping_bin.js
@@ -14,6 +16,7 @@
 @@text bin "under a roof". Payout: 1 emerald per 128 points; values wheat 4, carrot 5 (rows 2.1).
 @@table
 ## SQ-SHB-01 | Boot: donor jar verified, ids, recipes, payout table, axe tag
+@family server/data/farming
 @group A
 @commands Boot; `cdevtest reg item ^farmingforblockheads:`; `cdevtest recipes shipping_bin`; `cdevtest recipes courier_spawn`; `cdevtest tag block minecraft:mineable/axe`
 @pass No "reads its textures" stop; items `shipping_bin` and `courier_spawn`; 12 `farmingforblockheads:shipping_bin` value rows and the two shaped recipes; no loot table error for `farmingforblockheads:gameplay/shipping_bin`; both blocks in the axe tag
@@ -209,6 +212,8 @@ reject (\[cdevtest\] .*(done=0|error=)|Unknown (item|block|block type|entity)|In
 
 @@section 2
 @@title SQ-SHB Rabbit trap (Farming for Blockheads), 2026-11-25 ([farming_for_blockheads.md](../farming_for_blockheads.md) 2.3, 4.2, 5.1 D7, D10 to D12, 8, TODO `mod-integration #10`)
+@@family server/player/farming
+@@feature farming_for_blockheads
 @@date 2026-11-25
 @@jars creativedelight creativecommon
 @@sources feature_writeup/farming_for_blockheads.md development/creativeDelight/src/main/java/com/SaintAlfonzo/creativedelight/farm/rabbittrap kubejs/data/creativedelight/kubejs/creativedelight/rabbit_trap.js tools/rabbit_trap_catches.py
@@ -220,6 +225,7 @@ reject (\[cdevtest\] .*(done=0|error=)|Unknown (item|block|block type|entity)|In
 @@text a bot within 64 blocks makes a trap lure; with no player near, a trap only rolls unattended catches.
 @@table
 ## SQ-SHB-07 | Boot: trap id, recipe, catch tag of 18, axe tag, loot tables and catch tables load
+@family server/data/farming
 @group A
 @commands Boot; `cdevtest reg item ^farmingforblockheads:rabbit`; `cdevtest recipes shaped/rabbit_trap`; `cdevtest tag entity farmingforblockheads:rabbit_trap_capturable`; `cdevtest tag block minecraft:mineable/axe`
 @pass Item `rabbit_trap`; the shaped recipe; the entity tag holds the 18 types of 2.3.1; the trap in the axe tag; no loot table or rabbit trap catch table error
@@ -296,6 +302,7 @@ expect has the following block data: .*id: "untitledduckmod:duck"
 > pbot remove shb9
 
 ## SQ-SHB-10 | Breaking a sprung trap releases the catch and keeps the uses
+@family server/blocks/farming
 @group A
 @commands A trap placed with 3 uses spent holds a chicken (set by data); break it with `setblock ... destroy`
 @pass A chicken next to the spot; the dropped trap item carries `TrapDamage: 3`
@@ -314,6 +321,7 @@ expect Test passed
 expect Test passed
 
 ## SQ-SHB-11 | Unattended catches: biome tables, no catch in an empty biome, passive spacing (SHB-24, SHB-25, SHB-28, D12)
+@family server/worldgen/biomes
 @group B
 @commands Full chance after 1200 ticks; rabbit traps on platforms in plains (a cluster of 5 and one 12 blocks off), desert and deep ocean; 5000 ticks with no player
 @pass exactly one of the 5 close traps holds a catch; the desert trap holds one of its animals; the ocean trap is empty

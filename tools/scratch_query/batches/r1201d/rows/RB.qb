@@ -4,6 +4,8 @@
 
 @@section 1
 @@title SQ-RB2 Copper pot and pickling jar recycle, 2026-11-02 ([remainder_buffer.md](../remainder_buffer.md) 3.7, TODO `food/drinks #17`; in-game RB-15, RB-16)
+@@family server/entities/food
+@@feature remainder_buffer
 @@date 2026-11-02
 @@jars creativecommon creativedelight
 @@sources feature_writeup/remainder_buffer.md

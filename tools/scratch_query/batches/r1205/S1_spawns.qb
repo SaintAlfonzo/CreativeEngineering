@@ -4,6 +4,8 @@
 
 @@section 1
 @@title S1 mob spawn tuning (r1205)
+@@family server/data/mobs
+@@feature mob_spawns
 @@date 2026-12-04
 @@reviewed 2026-12-04
 @@jars creativeworldgen creativedevtools
@@ -25,6 +27,7 @@ expect \[dumpspawns\] \d+ biomes, \d+ mobs -> kubejs/exported/spawns\.json
 reject \[dumpall\] .*\bfail
 
 ## SQ-MS-02 | Mob spawns: a test rule's change record in spawns.json
+@family server/jarsets/mobs
 @group A
 @commands add rule `test_cow_plains` (cow x2 in plains) to the scratch mob_spawns.json, restart, `/dumpspawns`, read spawns.json; rule removed and restart
 @pass MS-09: `tuning.biomes["minecraft:plains"].changes` holds `test_cow_plains: scaled x2.0: 8 -> 16` and `before` lists cow 8 (MS-08's log line `1 biomes changed` style is read too)
@@ -41,6 +44,7 @@ edit mv s1_mob_spawns.bak kubejs/generation_scripts/worldgen/mob_spawns.json
 restart 900
 
 ## SQ-MS-03 | Mob spawns: animals on dirt at night; ducks on a pond, not on dry grass
+@family server/blocks/mobs
 @group A
 @commands three chunks: one of dirt, one a 1-deep pond, one dry grass 16 blocks from the water; midnight; a bot in range; `/cdevtest natspawn ... creature` on each
 @pass MS-16: the dirt chunk spawns animals (mobs at least 1 in 3000 calls, night); MS-20: the pond chunk spawns `untitledduckmod:duck`, the dry grass chunk none

@@ -4,6 +4,8 @@
 
 @@section 1
 @@title SQ-CEN Creative Engineering carve and the creativecommon swap, 2026-11-04 ([creative_engineering.md](../creative_engineering.md) 5, [creative_split.md](../creative_split.md) 7.13, TODO `creativesplit/engineering #10`)
+@@family server/load/food
+@@feature creative_engineering creative_split
 @@date 2026-11-04
 @@jars creativecommon creativeengineering
 @@sources feature_writeup/creative_engineering.md feature_writeup/creative_split.md
@@ -52,6 +54,7 @@ shell ls config | grep -E "^creative"; grep -nE "^\s*count *=" config/creativeco
 look counts: shrapnel count = 12, [surface.wthit] format = "PERCENT", [toasts] tutorial = true in Compat's file; creativecommon-swaps.toml exists. Superseded parts of the row text: [toasts]/[jei] and [shrapnel]/[surface]/[vein_undo] now end in creativecompat-common.toml (moved 2026-11-06 / 2026-11-07), not in Common's or Engineering's file; Engineering 2.0.0 has no config of its own
 
 ## SQ-CEN-03 | startup packs: creativecommon first, then the pack folder, then the jars; no global.CEN missing
+@family server/data/food
 @group A
 @commands Same boot: `grep -E "startup script packs in order\|global.CEN missing\|in any registered config" logs/kubejs/startup.log logs/kubejs/server.log`; registry dump diff (items, blocks) boot 1 vs boot 2
 @pass Packs: `creativecommon` first, then the pack folder, then the jars (`creativeengineering` among them); no `global.CEN missing`, no NCH.cfg section miss; same item and block ids (components, coils, plates, dust piles, misc parts, wood pellets, amethyst dust and lens, every transition item)
@@ -70,6 +73,7 @@ kjsreject global\.CEN missing
 look packs order creativecommon, then the pack folder, then the jars with creativeengineering among them; live item count (the `verb=reg kind=item ... n=` line) equals the exported (2026-11-10) count (the row's boot-1 diff against 1.1.09 is not possible: no 1.1.09 jar left; this compares with the last dump instead)
 
 ## SQ-CEN-04 | sawmill recipe ids unchanged; no purged-wood outputs
+@family server/data/food
 @group A
 @commands Recipe dump diff boot 1 vs boot 2: ids under `creativeengineering:`, count of `creativeengineering:sawmill/` recipes; JEI-free check that no recipe outputs a removed wood item (`global.removedWoods` outputs)
 @pass Same recipe ids and count (moved scripts keep NCH's default namespace); 211 jar sawmill recipes plus the pack's 5; no purged-wood output and no duplicate oak-twin recipes
@@ -85,6 +89,7 @@ shell grep -cE "^creativeengineering:sawmill/" $INST/kubejs/exported/recipes/all
 look 216 = 211 jar + 5 pack (and = the 2026-11-10 dump count from the shell line); removed-wood output check: no `verb=recipes` line outputs a removed wood item (global.removedWoods; max=500 lists them all)
 
 ## SQ-CEN-05
+@family server/entities/tech
 @group A
 @commands `/summon minecraft:tnt ~ ~ ~ {Fuse:1}`, then count `creativecompat:shrapnel` entities over 5 ticks. The chest half (wooden water bucket, sawblade, sawdust carried from the 1.1.09 save) is dropped: it needs the carried save, and old-id carry-over tests are dropped (owner, 2026-11-30; as SQ-CEN-02, superseded 2026-11-18)
 @pass Shrapnel pieces per TNT = `[shrapnel] count` in `creativecompat-common.toml` (24 in the pack config; 12 when the save prep set it)
@@ -145,6 +150,8 @@ look no class-load error for com.SaintAlfonzo.creativecommon.CommonConfig; the i
 
 @@section 2
 @@title SQ-CEN Weathered Cardboard Box back in Creative Engineering, 2026-11-24 ([creative_engineering.md](../creative_engineering.md) 4.2, [plan_wave1_publish.md](../plan_wave1_publish.md) W16, TODO `creative-compat-publish #8`)
+@@family server/blocks/tech
+@@feature creative_engineering
 @@date 2026-11-24
 @@jars creativecommon creativecompat creativeengineering
 @@sources feature_writeup/creative_engineering.md development/creativeEngineering/src/main/resources/kubejs_startup/creativeengineering/items/decor_blocks.js development/creativeEngineering/src/main/resources/data/creativeengineering/swaps/compat_return.json kubejs/data/creativeengineering/kubejs/tags/storageblocktags.js
@@ -214,6 +221,7 @@ reject \[swaps\] .*(the survivor is not registered|had no survivor)
 reject (Unknown (item|block|block type)|Incorrect argument for command|Unknown or incomplete command|No entity was found)
 
 ## CQ-CEN-02 | the box looks as before under Creative Engineering
+@family client/world/tech
 @group client
 @commands Creative client: JEI search `@creativeengineering` for the box; place it, look at all six faces, hold it, check the inventory icon and the WTHIT mod line
 @pass LOOK: listed under Creative Engineering with its name; each face one tile of the sheet (taped top, flap bottom, handles north and south, labels east and west), as in CQ-CMP-09; WTHIT names Creative Engineering

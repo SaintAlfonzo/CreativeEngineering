@@ -4,6 +4,8 @@
 
 @@section 1
 @@title SQ-PTH Pass-through blocks, phase 1 core, 2026-11-14 ([plan_passthrough.md](../plan_passthrough.md) 1, 2, 8; TODO `gameplay/blockrunner #10`)
+@@family server/player/gameplay
+@@feature blockrunner
 @@date 2026-11-14
 @@jars creativecompat creativedevtools
 @@sources feature_writeup/plans_archive/plan_passthrough.md
@@ -19,6 +21,7 @@
 @@text
 @@table
 ## SQ-PTH-01 | boot: no pass-through mixin error; [surface.passthrough] keys and 11 tier tables
+@family server/load/gameplay
 @group A
 @commands Boot; grep latest.log for `InsideBlocksMixin`, `MakeStuckInBlockMixin`, `Mixin apply failed`; read `config/creativecompat-common.toml`
 @pass no mixin error; `[surface.passthrough]` with `enabled`, `arrowLifeTicks`, `arrowLongLifeCap` and 11 tier tables
@@ -111,6 +114,7 @@ look q02m: per tick, the x step while mod=-0.500 (in the lone web) is about half
 > fill 1003 -60 1079 1018 -58 1089 minecraft:air
 
 ## SQ-PTH-03 | fall 20 blocks: plain, lone web, 3 stacked webs, cube (zombies, bots are invulnerable)
+@family server/entities/gameplay
 @group A
 @commands Same datapack; player drops 20 blocks into a lone web over stone, then through 3 stacked webs, then into the cube
 @pass damage about x0.85 and x0.61 of a plain fall; no damage in the cube
@@ -181,6 +185,8 @@ look bP: mod=none in the web cell (z 1100..1101); bQ: mod=-0.500 there; owner fi
 
 @@section 2
 @@title SQ-PTH Pass-through blocks, phase 2 (cobwebs, items, projectiles, arrow despawn), 2026-11-15 ([plan_passthrough.md](../plan_passthrough.md) 4, 5)
+@@family server/player/gameplay
+@@feature blockrunner
 @@date 2026-11-15
 @@jars creativecompat creativedevtools
 @@sources feature_writeup/plans_archive/plan_passthrough.md
@@ -197,6 +203,7 @@ look bP: mod=none in the web cell (z 1100..1101); bQ: mod=-0.500 there; owner fi
 @@text
 @@table
 ## SQ-PTH-05 | boot: no phase 2 mixin error
+@family server/load/gameplay
 @group A
 @commands Boot; grep latest.log for `EntityPassMixin`, `LivingClimbMixin`, `ArrowPassMixin`, `FireworkPassMixin`, `ProjectilePassMixin`, `QuarkPickarangPassMixin`, `QuarkTorchArrowPickupMixin`, `BotaniaChakramPassMixin`, `Mixin apply failed`, `InvalidMixin`
 @pass no mixin error
@@ -209,6 +216,7 @@ bootreject InvalidMixin
 shell grep -nE 'PassMixin|LivingClimbMixin|QuarkTorchArrowPickupMixin' logs/latest.log | head -20
 
 ## SQ-PTH-06 | items stick in a lone web at different heights; the fast one too; NoGravity on
+@family server/entities/gameplay
 @group A
 @commands Lone web 3 blocks up; `/summon item` 20 times above it with random small motion (`Motion:[0.1d,0d,0.05d]` etc.), one with `Motion:[0d,-2d,0d]`; wait 5 s; `/data get entity @e[type=item,limit=1,sort=nearest] Pos` x several and `... NoGravity`
 @pass every item inside the web cell, at different heights; the fast one too; `NoGravity:1b`
@@ -245,6 +253,7 @@ sleep 6
 look every stone and the diamond at y -57..-56 within x 1000..1001 z 1120..1121, ng=true, different heights; dirt (row's 0.1 motions) judged by path
 
 ## SQ-PTH-07 | items of SQ-PTH-06 still held after the restart, CreativeCompatPass in their data; web removed: they fall, NoGravity back to 0b
+@family server/jarsets/gameplay
 @group A
 @commands Continue -06: `/save-all`, restart, read the same items; then `/setblock` the web to air
 @pass after restart still in place with `CreativeCompatPass` in their data; web gone: they fall and `NoGravity` is back to 0b
@@ -565,6 +574,7 @@ look a13: 2 arrows stuck (one pickup 1, one 0); t13: the plain trident in the wa
 reject \[cdevtest\] verb=pbot\.\S+ .*error=
 
 ## SQ-PTH-14 | arrowLongLifeCap 3, test 1: 3 arrows in one chunk now, a 4th after 70 s (row SQ-PTH-14b)
+@family server/entities/gameplay
 @group A
 @commands `qrun.py toml config/creativecompat-common.toml surface.passthrough arrowLongLifeCap 3`; in one chunk shoot 3 arrows into the ground, wait 70 s, shoot a 4th; second test: 3 arrows, a 4th after 10 s
 @pass first test: the oldest vanishes at once on the 4th; second: the oldest vanishes at its first minute, the others stay; `/save-all` + restart keeps the demotion
@@ -590,6 +600,7 @@ sleep 2
 look 3 arrows stuck at x 1140, 1142, 1144
 
 ## SQ-PTH-15 | scratch datapack exempt + snowball, /reload: snowball flies through the cube; minecart under a web is slowed, not stuck
+@family server/entities/gameplay
 @group A
 @commands Datapack entity tag `passthrough/projectile/exempt` = `minecraft:snowball`; `/reload`; throw a snowball through the cube; then a NoGravity minecart pushed through a lone web in the air beside an open-lane control
 @pass snowball flies straight through unslowed; minecart slowed once a tick by the lone web's walk 0.50 (plan 4.1, deviation 2 `slow`): motion halves a tick inside (0.31 -> 0.15 -> 0.07 -> 0.03), it stops at x 1011.90 inside the web, the control rolls past 1015
@@ -659,6 +670,7 @@ bootreject Mixin apply failed
 shell grep -c '^\[leaf_piles\]' config/creativecompat-common.toml || true; awk '/\[surface\.passthrough\.leaf_pile\]/{f=1} f&&/minLayers/{print; exit}' config/creativecompat-common.toml; grep -n 'moved to' logs/latest.log | cut -c1-260
 
 ## SQ-PTH-17 | leaf piles: modifier by height (3 layers -0.114, 4 layers -0.171; oak and Twigs bamboo leaves), Depth Strider none
+@family server/entities/gameplay
 @group A
 @commands Layer tier defaults. Zombies in an oak leaf pile at 3 and 4 layers and in Twigs bamboo leaves at 3 and 4; one zombie with Depth Strider boots in the 4-layer pile; `/attribute @e[type=zombie,limit=1,sort=nearest] minecraft:generic.movement_speed modifier value get a1386f64-4583-4798-9b29-f040c59b8574` each
 @pass 3 layers: modifier -0.114 (walk 0.886) and 4 layers: -0.171 (walk 0.829), for oak piles and Twigs bamboo leaves alike (one 8-layer scale); Depth Strider: no modifier
@@ -693,6 +705,7 @@ expect \[zpth\] mod z17d .* mod=-0\.171
 expect \[zpth\] mod z17e .* mod=none
 
 ## SQ-PTH-18 | IW thorns in 6 and 7 layer spruce piles (moving zombies, no leggings vs leather leggings), modifier -0.55
+@family server/entities/gameplay
 @group A
 @commands IW `leaf_piles_slow = true` (pack value). Bot player without leggings walks back and forth in a 6-layer and a 7-layer spruce leaf pile for 5 s each; then with leather leggings
 @pass IW thorns (0.5 per hit, from 6 layers): damage while moving, about double at 7 layers; the leggings check in IW's pile is for players only, so the zombies in leggings take it too (armor trims about 8 percent); walk modifier by height: -0.286 at 6, -0.343 at 7 (plan_passthrough.md 2.1)
@@ -741,6 +754,8 @@ look z18a hp 20 -> lower (0.5 per hit), z18b about double; z18c/z18d lose slight
 
 @@section 4
 @@title SQ-PTH Pass-through blocks, phase 4 (tags and tools), 2026-11-15 ([plan_passthrough.md](../plan_passthrough.md) 2, 5.1, 8)
+@@family server/entities/gameplay
+@@feature blockrunner
 @@date 2026-11-15
 @@jars creativecompat creativedevtools
 @@sources feature_writeup/plans_archive/plan_passthrough.md
@@ -755,6 +770,7 @@ look z18a hp 20 -> lower (0.5 per hit), z18b about double; z18c/z18d lose slight
 @@text
 @@table
 ## SQ-PTH-19 | tags load: no script error, overlap checks 0, tier sizes
+@family server/load/gameplay
 @group A
 @commands Boot; grep latest.log (server) for `passthrough_tags.js`, `Pass-through tier overlap`, `Projectile group overlap`; `/dumptags block,entity_type`; `/dumpsurface`; then on the instance root `python3 tools/blockrunner_scan.py --audit kubejs/exported/surface_audit.json` and `python3 tools/projectile_scan.py` against the scratch exports
 @pass no script error; `Pass-through tier overlaps checked: ... 0 overlap(s)` and `Projectile group overlaps checked: ... 0 overlap(s)`; no `overlap:` warn line; tier sizes as in the intro (within a few for grass); projectile_scan `no group tag ...: 0`, `ids in two groups` absent
@@ -776,6 +792,7 @@ shell python3 -c "import json;d=json.load(open('kubejs/exported/tags/block_tags.
 look tier sizes vs the intro (bush 8 + 2 new, cobweb 5 + 1 razor wire, grass 119 + Botania)
 
 ## SQ-PTH-20 | one sample per tier tests in its tier tag; left-out blocks in none; growth_any
+@family server/blocks/gameplay
 @group A
 @commands `/setblock` one sample per tier in a row and test each with `/execute if block <pos> #creativecompat:passthrough/<tier>`: wheat (dense_crop), carrots (crop), farmersdelight:wild_rice (wild_crop), vine (vine), tall_grass (tall_plant), sugar_cane (cane), quark:rope (rope), supplementaries:rope_tomatoes (dense_crop; also test `#creativecompat:passthrough/rope`), securitycraft:reinforced_cobweb (cobweb), hearthandharvest:raspberry_bush and vinery:taiga_grape_bush_red (bush), immersive_weathering:oak_leaf_pile (layers: `#creativecompat:passthrough_layers`, the leaf_pile tier since 2026-11-15), grass (grass); none of the eleven for supplementaries:flax, floralench:poppy_bush, upgrade_aquatic:tall_blue_pickerelweed, beautify:rope, farmersrespite:wither_roots; `#creativecompat:passthrough_growth_any` for farmersdelight:tomatoes (pass) and farmersdelight:budding_tomatoes (fail)
 @pass each listed tier test `Test passed`; rope_tomatoes fails the rope test; the five left-out blocks fail every tier; growth_any as stated
@@ -1119,6 +1136,7 @@ reject PTH20-rope_tomatoes-ROPE
 reject Unknown block|Incorrect argument|Unknown or incomplete
 
 ## SQ-PTH-21 | entity tag groups: projectiles, spider, fox
+@family server/data/gameplay
 @group A
 @commands `/cdevtest tag entity <tag>` for `creativecompat:passthrough/projectile/` break, settle, snag, linger, hang, exempt and `creativecompat:passthrough_exempt/` all, cobweb, bush, leaf_layers, layers; find snowball, potion, quark:pickarang, firework_rocket, arrow, nock_enough_arrows:explosive_arrow, immersiveengineering:revolver_shot, botania:mana_burst, blocky_siege:projectile_fire_bomb, spider, fox in the id lists
 @pass snowball break, potion settle, pickarang snag, firework linger, both arrows hang, revolver shot, mana burst and fire bomb exempt and exempt/all; spider in exempt/cobweb; fox in exempt/bush and exempt/leaf_layers, not in exempt/layers (plan_misc_1117 1, 2026-11-18)
@@ -1245,6 +1263,7 @@ expect \[zpth\] mod z22d .* mod=-0\.250
 expect \[zpth\] mod z22e .* mod=-0\.640
 
 ## SQ-PTH-23 | spider exempt in reinforced cobweb and barbed wire (wire still hurts); zombie -0.5; fox none in berry bush; poppy bush no modifier, stuck kept
+@family server/player/gameplay
 @group A
 @commands A spider and a zombie each in a lone reinforced cobweb and a barbed wire (the wire spider rocked in place); a fox in a sweet berry bush; a zombie in a Floral Enchantment poppy bush and one on open ground pushed alike; read the modifier, position and motion
 @pass spider no modifier in both (barbed wire still damages it); zombie -0.5; fox none; poppy bush: no pass-through modifier, the zombie still crawls (vanilla stuck slowdown kept)
@@ -1349,6 +1368,8 @@ look m24a / m24b: x passes 1013 with mot x about 1.5 (ng off: gravity drop allow
 
 @@section 5
 @@title SQ-PTH Pass-through blocks, phase 6 (benchmark, perf suite, timing log), 2026-11-15 ([plan_passthrough.md](../plan_passthrough.md) 7)
+@@family server/player/gameplay
+@@feature blockrunner
 @@date 2026-11-15
 @@jars creativecompat creativedevtools
 @@sources feature_writeup/plans_archive/plan_passthrough.md
@@ -1427,6 +1448,7 @@ shell awk '/^[ \t]*\[surface\.passthrough\]/{f=1;next} f&&/^[ \t]*\[/{ exit } f&
 look file false then true; z26a mod=none while false, -0.500 after true; z26m pushed: stops in the web at x 1010 (vanilla stuck) unlike SQ-PTH-02r; bench json enabled false, tick cases near tick_air
 
 ## SQ-PTH-27 | [debug.passthrough] timing true (set before boot): herd in a 9x9 wheat field plus 20 items in a web; parser; key false stops lines
+@family server/entities/gameplay
 @group A
 @commands `qrun.py toml config/creativecompat-common.toml debug.passthrough timing true` before boot; boot; a zombie herd in a 9x9 wheat field (age 7) and 20 items in webs; 60 s; `python3 tools/perf/passthrough_timing.py srv/logs/latest.log`; then set the key false and save while running, wait 30 s
 @pass `[passthrough-timing] side=server ticks=200 ...` every 10 s; the parser prints a server block with share of tick time, `inside` about the herd plus items per tick, `counts` above 0; no new lines 10 s after the key went false; no `side=client` line on a dedicated server
@@ -1486,6 +1508,8 @@ look parser server block; lines after the key went false: none later than 10 s a
 
 @@section 6
 @@title SQ-PTH Pass-through scratch fixes, 2026-11-15 ([plan_passthrough.md](../plan_passthrough.md) "Scratch fixes 2026-11-15"; TODO `gameplay/blockrunner #10`)
+@@family server/entities/gameplay
+@@feature blockrunner
 @@date 2026-11-15
 @@jars creativecompat creativedevtools
 @@sources feature_writeup/plans_archive/plan_passthrough.md
@@ -1570,6 +1594,8 @@ reject \[cdevtest\] verb=\S+ .*error=
 
 @@section 7
 @@title SQ-PTH Foxes and bees in layered blocks, 2026-11-18 ([plan_misc_1117.md](../plan_misc_1117.md) 1, TODO `ingredients #44`)
+@@family server/entities/gameplay
+@@feature blockrunner
 @@date 2026-11-18
 @@jars creativecommon creativecompat
 @@sources feature_writeup/plans_archive/plan_passthrough.md

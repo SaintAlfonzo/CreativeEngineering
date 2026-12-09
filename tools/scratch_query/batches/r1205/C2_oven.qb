@@ -4,6 +4,8 @@
 
 @@section 1
 @@title SQ-OV oven plating and dough blocks on a scratch server, 2026-12-04 ([oven.md](../../../../feature_writeup/oven.md) 7)
+@@family server/player/food
+@@feature oven
 @@date 2026-12-04
 @@reviewed 2026-12-04
 @@jars creativedelight
@@ -63,6 +65,8 @@ reject (\[cdevtest\] .*(done=0|error=)|Unknown (item|block|block type|entity)|In
 
 @@section 2
 @@title SQ-OV oven ingredient counts on, 2026-12-04 ([oven.md](../../../../feature_writeup/oven.md) 2.6.1, 7)
+@@family server/blocks/food
+@@feature oven
 @@date 2026-12-04
 @@reviewed 2026-12-04
 @@jars creativedelight
@@ -109,6 +113,8 @@ reject (\[cdevtest\] .*(done=0|error=)|Unknown (item|block|block type|entity)|In
 
 @@section 3
 @@title CQ-OV oven looks, GUI, tool slot, JEI, names and dough textures on a client, 2026-12-04 ([oven.md](../../../../feature_writeup/oven.md) 7)
+@@family client/jei/food
+@@feature oven
 @@date 2026-12-04
 @@reviewed 2026-12-04
 @@jars creativedelight

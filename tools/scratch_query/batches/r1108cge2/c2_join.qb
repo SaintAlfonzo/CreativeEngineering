@@ -6,10 +6,14 @@
 pace 2
 
 ## CQ-CGE-03a | joined a dedicated server, no error
+@family client/load/tech
+@feature creative_engineering
 bootreject Mixin apply failed|InvalidMixinException|InjectionError|InvalidInjectionException
 > gamemode creative
 
 ## CQ-CGE-03 | End on a dedicated server: objects fall slowly and smoothly, no snapping (no motion packets)
+@family client/input/tech
+@feature creative_engineering
 # one function summons everything in one tick (datapack tools/scratch_query/datapack/cge2_drop in the b1 world); camera on glass
 > execute in minecraft:the_end run tp @s 14 125 9
 sleep 8
@@ -26,9 +30,13 @@ shot join_end_t3
 look as CQ-CGE-02, on the server: no jump back up about once a second (items, blocks; TNT every half second) that would mean the client predicts vanilla gravity
 
 ## CQ-CGE-03b | the dedicated client parsed the synced Create Gravity list
+@family client/world/tech
+@feature creative_engineering
 bootexpect \[low gravity\] client biome list: 1 of 1 entries \[#minecraft:is_end;;\]
 
 ## CQ-CGE-03c | ridden boat glides down off an End edge (the client moves a steered boat)
+@family client/world/tech
+@feature creative_engineering
 > execute in minecraft:the_end run fill 40 100 -3 46 100 3 minecraft:obsidian
 > execute in minecraft:the_end run summon minecraft:boat 43 101 0
 > execute in minecraft:the_end run tp @s 41 101 0 facing 43 101 0

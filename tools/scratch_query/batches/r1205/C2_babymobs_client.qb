@@ -6,6 +6,8 @@
 # `--config babymobs-common.toml:client:babyModels=false`.
 @@section 1
 @@title CQ-BM Baby Mobs lineups, default config, 2026-12-04 ([baby_mobs.md](../../../../feature_writeup/baby_mobs.md) 7)
+@@family client/screens/mobs
+@@feature baby_mobs
 @@date 2026-12-04
 @@reviewed 2026-12-04
 @@jars creativeworldgen creativedevtools
@@ -294,6 +296,8 @@ do {"macro": "clean_shot_end"}
 
 @@section 2
 @@title CQ-BM Baby Mobs with variantBabies = NEW_MODELS (client served with `--config babymobs-common.toml:client:variantBabies=NEW_MODELS`), 2026-12-04
+@@family client/screens/mobs
+@@feature baby_mobs
 @@date 2026-12-04
 @@reviewed 2026-12-04
 @@jars creativeworldgen creativedevtools
@@ -340,6 +344,8 @@ do {"macro": "clean_shot_end"}
 
 @@section 3
 @@title CQ-BM Baby Mobs off (client served with `--config babymobs-common.toml:client:babyModels=false`), 2026-12-04
+@@family client/screens/mobs
+@@feature baby_mobs
 @@date 2026-12-04
 @@reviewed 2026-12-04
 @@jars creativeworldgen creativedevtools

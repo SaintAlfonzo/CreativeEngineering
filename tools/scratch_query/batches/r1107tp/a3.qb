@@ -4,6 +4,8 @@
 pace 1
 
 ## SQ-TP-06 | require_location_upgrade = true
+@family server/data/gameplay
+@feature immersive_portals
 bootexpect Done \(
 shell grep -E "require_location_upgrade|cost_per_door|time_in_world" config/tempad-common.toml; grep -A2 "^\[tempad\]" config/tempad-common.toml
 > pbot spawn qa 0.5 -60 0.5 minecraft:overworld survival
@@ -26,6 +28,8 @@ expect \[zq\] .*new_location_upgrade
 look upgrade installed by NBT (the crafting of the upgrade into the Tempad is the tempad:upgrade recipe listed here); creative tab is a client check
 
 ## SQ-TP-30 | changed config numbers (server half; ConfigSyncPacket to a client is CQ)
+@family server/blocks/gameplay
+@feature immersive_portals
 > ztp setchr qa 0 6000
 waitlog \[ztp\] setchr 20
 expect \[ztp\] setchr slot 0 tempad:tempad inserted 2000 now 2000

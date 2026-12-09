@@ -4,6 +4,8 @@
 
 @@section 1
 @@title SQ-DEP Split dependency fixes, Common to Delight to Brewing and part 2 (all jars), 2026-11-04 ([creative_split.md](../creative_split.md) 7.15, 7.16)
+@@family server/load/food
+@@feature creative_split
 @@date 2026-11-04
 @@jars creativebrewing creativecommon creativedelight creativedevtools creativeengineering creativemagic
 @@sources feature_writeup/creative_split.md
@@ -25,6 +27,7 @@ bootreject creativedelight\.mixins\.json.*(rror|ailed)
 look no apply error or skip line; Blockheads Additions is a CD compartment since M8 (no blockheads_additions.mixins.json any more), and the coaster mixin is client-side, so on a server only the absence of errors is checked
 
 ## SQ-DEP-03 | Vinery loads after Creative Calendar, no dependency error
+@family server/load/farming
 @group A
 @commands Same full boot: `grep -iE "vinery.*creativecalendar\|creativecalendar.*vinery\|Missing.*creativecalendar" logs/latest.log`
 @pass no dependency error; Vinery loads after Creative Calendar
@@ -50,6 +53,7 @@ shell grep -nE "Missing or unsupported mandatory|NoClassDefFoundError|ClassNotFo
 look no hit naming com.SaintAlfonzo, ce.shared or one of our mixin configs (third-party optional-class lines: note only)
 
 ## SQ-DEP-05 | rain puts out an open-sky campfire on stone, not one on a coal block; the douse tag is present
+@family server/blocks/food
 @group A
 @commands Same boot: `/setblock` a `minecraft:campfire` under open sky and one on a `minecraft:coal_block` beside it, `/weather thunder`, wait 400 ticks, then `/execute if block <pos> minecraft:campfire[lit=false]` for each; `/dumpall`, `grep -c "creativecommon:campfire/rain_douses" kubejs/exported/tags/block_tags.json`
 @pass open-sky campfire out, the one on coal lit; tag present (1)
@@ -109,6 +113,8 @@ look the grep lines (if any) are not the "disabled" warning; Create and IE are i
 
 @@section 2
 @@title SQ-DEP optional-mod guards, 2026-11-14 ([creative_split.md](../creative_split.md) 7.21, [plan_bugfix_1114.md](../plan_bugfix_1114.md) 5.2, TODO `creativesplit/deps #26`)
+@@family server/blocks/food
+@@feature creative_split
 @@date 2026-11-14
 @@jars creativebrewing creativecommon creativedelight creativedevtools creativeengineering creativemagic powergrid
 @@sources feature_writeup/creative_split.md feature_writeup/old_plans_need_execute/plan_bugfix_1114.md
@@ -174,6 +180,7 @@ shell test "$(grep -E "Failed to load datapacks|Couldn't parse loot table|Unknow
 look the 20 corn maze rolls hold Corn Delight items, cider or caramel apples; the destroy line (cdevtest items) also shows the bowl beside 4 pancake (servings=2 = two eaten in Rustic's numbering), 3 lemon_jelly, 1 four_leaf_clover
 
 ## SQ-DEP-09b | six optional mods removed one at a time: boots, no error naming the mod, its pack off
+@family server/jarsets/gear
 @group A
 @commands One restart per jar, only that jar moved out: buzzier_bees, corn_delight, create_factory, fruitsdelight, hostiledelight, moredelight; `/datapack list enabled`; for corn_delight and create_factory 5 rolls of `hearthandharvest:chests/corn_maze`. The jars other mods require (Supplementaries, Upgrade Aquatic, Quark, Immersive Engineering) are left out
 @pass `Done (` on every boot; no datapack, loot, recipe or tag error line naming the removed mod; its `creativedelight:mods/<mod>` pack is not listed; the corn maze rolls still give items
@@ -245,6 +252,7 @@ restart 900
 reject \[cdevtest\] .*(done=0|error=)
 
 ## SQ-DEP-02 (rerun 5.2)
+@family server/jarsets/farming
 @group A
 @commands As SQ-DEP-02 (boot without `creativebrewing-*.jar`), plus `grep -nE "$ERR" logs/latest.log \| grep -iE "brewinandchewin\|vinery"`; `/setblock ~ ~ ~ creativedelight:placed_vegetable_omelet`; `/loot spawn ~ ~ ~ loot hearthandharvest:chests/corn_maze` x5; `grep -nE "vinery:[a-z_]*grape_bush" logs/latest.log`
 @pass `Done (`; no ERR line; the setblock fails (no such block); the chest still gives items (an `Unknown loot table called hearthandharvest:mod_items/vinery/apple_cider` WARN is fine); record any grape bush line for TODO `creativesplit/deps #27` (pack files, not a FAIL)
@@ -297,6 +305,8 @@ reject \[cdevtest\] .*done=0
 
 @@section 3
 @@title SQ-DEP no Creative Brewing: the full pack without creativebrewing-*.jar, 2026-11-04 ([creative_split.md](../creative_split.md); moved out of section 1 on 2026-11-18, plan_rowfix_r1118 R4)
+@@family server/jarsets/farming
+@@feature creative_split
 @@date 2026-11-04
 @@jars creativebrewing creativecommon creativedelight creativedevtools creativeengineering creativemagic
 @@sources feature_writeup/creative_split.md

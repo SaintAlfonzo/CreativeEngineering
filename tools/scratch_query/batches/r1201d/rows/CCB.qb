@@ -4,6 +4,8 @@
 
 @@section 1
 @@title SQ-CCB Common-alone boot fixes, 2026-11-07 20:00 builds of Common, Compat, Brewing ([creative_engineering.md](../creative_engineering.md) 7.3, [jei_ordering.md](../jei_ordering.md))
+@@family client/load/tech
+@@feature creative_engineering jei_ordering
 @@date 2026-11-07
 @@jars creativecommon creativeengineering
 @@sources feature_writeup/creative_engineering.md feature_writeup/jei_ordering.md
@@ -12,6 +14,7 @@
 @@text
 @@table
 ## SQ-CCB-01 | [jeiOrder] defined once; jei tags as before; a node tag lists its members; no creativecommon:jei/ tag
+@family server/data/tech
 @group A (full pack)
 @commands boot, `/reload`; `grep -nE "jeiOrder\|jei_order\|fluid_jei" logs/kubejs/startup.log logs/kubejs/server.log \| head`; `/kubejs tags item creativecompat:jei/equipment/tools/copper` (or any node with members)
 @pass `[jeiOrder] defined N nodes` once; `item: N jei tags` as before; the tag lists its members; no `creativecommon:jei/` tag left

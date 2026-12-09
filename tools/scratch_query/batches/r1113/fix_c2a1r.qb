@@ -8,6 +8,7 @@
 pace 1
 
 ## SQ-C2-00 | setup: gamerules, bot (not a test row)
+@family server/setup
 > forceload add 296 290 360 380
 > gamerule doMobSpawning false
 > gamerule doDaylightCycle false
@@ -22,6 +23,8 @@ waitlog \[zp\] done 20
 reject \[zc2\] error|\[zp\] error
 
 ## SQ-ROLL-11 | golden roll +20, slice +10 hunger; not eaten at full hunger; control eat (bread 5) shows no offset
+@family server/player/food
+@feature roll_delight
 > effect clear c2b
 > zp hunger c2b 0
 > pbot hold c2b minecraft:bread 1
@@ -47,6 +50,8 @@ look bread reads food 5 (if 9 again, the offset is not peaceful regen: find it b
 > clear c2b
 
 ## SQ-BBQ2-05 | kebab wrap, kebab sandwich, bibimbap hunger, no skewer effects (effects cleared before each eat)
+@family server/player/food
+@feature item_merges
 > effect clear c2b
 > zp hunger c2b 2
 > pbot hold c2b barbequesdelight:kebab_wrap 1

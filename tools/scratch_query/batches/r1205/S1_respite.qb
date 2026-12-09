@@ -4,6 +4,8 @@
 
 @@section 1
 @@title S1 Farmer's Respite kettle (r1205)
+@@family server/player/food
+@@feature farmers_respite
 @@date 2026-12-04
 @@reviewed 2026-12-04
 @@jars creativedelight creativedevtools
@@ -99,6 +101,7 @@ expect farmersrespite:long_black_tea
 reject (\[cdevtest\] .*(done=0|error=)|Unknown or incomplete command|Incorrect argument for command)
 
 ## SQ-RSP-18 | Kettle: a glass bottle in an ingredient slot moves to a leftover slot and the brew still plates; 2 leaves take 10 s for one Black Tea
+@family server/blocks/food
 @group A
 @commands water kettles written with bottles in slot 0, and with 2 black tea leaves + a plating bottle; reads at 8 s and 12 s of game time
 @pass RSP-05: no glass bottle left in slot 0, the tea plates from slot 3; RSP-17: `BrewTimeTotal` 200, no tea after 160 ticks, one Black Tea by 240 ticks, `water_level=3`
@@ -168,6 +171,7 @@ expect Found 1 matching items? on player rs4
 reject (\[cdevtest\] .*(done=0|error=)|Unknown or incomplete command|Incorrect argument for command)
 
 ## SQ-RSP-20 | Coffee Cake slice: Caffeinated 30 s and no Speed; Rose Hip Pie slice: Regeneration only
+@family server/data/food
 @group A
 @commands `/cdevtest food` on both slices
 @pass RSP-14: coffee cake slice effects are one caffeinated effect of 600 ticks and no speed; rose hip pie slice effects are regeneration only
@@ -220,6 +224,7 @@ look RSP-15 wording ("wasn't careful while gardening", "... whilst fighting Evok
 reject (\[cdevtest\] .*(done=0|error=)|Unknown or incomplete command|Incorrect argument for command)
 
 ## SQ-RSP-22 | Kettle saved at water level 3 with no tank data loads unchanged and brews
+@family server/jarsets/food
 @group A
 @commands a kettle placed as `water_level=3` with no tank NBT (as a 2.0 world saved it) on a campfire, restart, then 2 black tea leaves and a bottle
 @pass RSP-16: after the restart `water_level=3`; a Black Tea plates within 240 ticks and the level drops to 2
@@ -249,6 +254,7 @@ waitlog \] S1RSP RSP16BREWED$ 20
 reject Unknown or incomplete command|Incorrect argument for command
 
 ## SQ-RSP-23 | Spout and Item Drain: every new drink fluid fills and drains; Water Cup and Copper Cup + 250 mB water
+@family server/data/food
 @group A
 @commands `/cdevtest recipes createfilling` and `createemptying` (ids and results); `rdetail` on the water cup pair
 @pass RSP-07: no `Error parsing recipe creativedelight:createfilling/` or `createemptying/` in the KubeJS log; a filling recipe gives a water cup and an emptying recipe gives a copper cup back; LOOK every new drink fluid of farmers_respite.md K9 has a filling and an emptying line

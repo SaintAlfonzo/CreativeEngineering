@@ -4,6 +4,8 @@
 
 @@section 1
 @@title S1 effects (r1205)
+@@family server/player/effects
+@@feature effects
 @@date 2026-12-04
 @@reviewed 2026-12-04
 @@jars creativecommon creativedelight creativedevtools
@@ -11,6 +13,7 @@
 @@prep difficulty=normal spawn-monsters=true
 
 ## SQ-EF-12 | Knockback Resistance: level I halves knockback, level II makes it none
+@family server/blocks/effects
 @group A
 @commands a bot gets Alex's Mobs Knockback Resistance I, then II; `/attribute ... generic.knockback_resistance get`
 @pass EF-06 (Resilience remapped to Knockback Resistance, effects.md 2.6): 0.5 at level I, 1 at level II, 0 without

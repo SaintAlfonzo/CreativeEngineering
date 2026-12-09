@@ -8,6 +8,8 @@ pace 2
 
 # from r1113/pwg2c.qb
 ## SQ-PWG-22 | clientMirror false: the server runs the loop the same
+@family server/blocks/tech
+@feature power_grid
 > forceload add 990 990 1060 1090
 sleep 6
 > zpwgg loop 1000 -60 1080 12 36
@@ -23,6 +25,8 @@ look the config comment says the switch is read on the server
 
 # from r1113/pwg2c.qb
 ## SQ-PWG-18c | chance 1: destroying the overheated gauge at Z 1030 drops a current gauge
+@family server/blocks/tech
+@feature power_grid
 > zpwgg overheated 1003 -60 1030 1
 waitlog \[zpwgg\] overheated \d+ 30
 expect \[zpwgg\] overheated at 1003 -60 1030

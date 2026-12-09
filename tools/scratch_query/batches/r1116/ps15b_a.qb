@@ -2,6 +2,7 @@
 pace 1
 
 ## P2-setup | gamerules, night, forceload, bot P (not a test row)
+@family server/setup
 bootexpect Done \(
 > gamerule doMobSpawning false
 > gamerule doDaylightCycle false
@@ -23,11 +24,15 @@ expect \[zpth\] player P minecraft:player
 reject Unknown or incomplete command
 
 ## SQ-PS15B-09 | boot 1 on the instance (r1115-model) toml: migration line, new table shape
+@family server/load/pack
+@feature creative_devtools
 bootexpect pass-through tables moved to the 2026-11-15 model
 shell grep -c 'neighbours = "SIDES"' config/creativecompat-common.toml; grep -c 'neighbours = "FACES"' config/creativecompat-common.toml; grep -c 'neighbours = "RING"\|neighbours = "CUBE"' config/creativecompat-common.toml; grep -c 'denseFrom = 3' config/creativecompat-common.toml; grep -c 'surroundedAt = 6' config/creativecompat-common.toml; grep -c 'passthrough.layers\]' config/creativecompat-common.toml; grep -c 'passthrough.leaf_pile\]' config/creativecompat-common.toml; true
 look shell: SIDES >= 1, FACES >= 1, RING/CUBE 0, denseFrom 3 in every table, surroundedAt 6 in every table, layers 1, leaf_pile 0 (second boot: SQ-PS15B-09b)
 
 ## SQ-PS15B-01 | 20-block drops (100 hp zombies, base speed 0): plain, lone web ground, lone web 5 up, 3 stacked, 3-face web, ripe berry bush; per-tick fall watch
+@family server/entities/pack
+@feature creative_devtools
 > setblock 1004 -60 1090 minecraft:cobweb
 > setblock 1008 -55 1090 minecraft:cobweb
 > fill 1012 -60 1090 1012 -58 1090 minecraft:cobweb
@@ -55,6 +60,8 @@ sleep 10
 look hp (100 - hp = damage): plain about 16; lone web about x0.85; 3 stacked about x0.61; 3-face web 0 (fall 0 inside); bush full plain damage (plus thorns); watch: z01u (x 1008) fall about 14.55 -> about 12.4 on entering y -55, never about 1
 
 ## SQ-PS15B-02 | elevated cube: snowball from z 994.5 / 995.5 / 996.2, pearl from 995.5 (breakStallTicks 3)
+@family server/blocks/pack
+@feature creative_devtools
 > fill 1090 -57 1000 1092 -55 1002 minecraft:cobweb
 > fill 1091 -58 994 1091 -58 996 minecraft:stone
 > zpth watchnew minecraft:snowball s02 300 1 1091.5 -56 999 7
@@ -84,6 +91,8 @@ look 995.5 snowball and pearl: slow in the edge cell (z about 1000.7), gone abou
 > tp P 1000.5 -60 990.5
 
 ## SQ-PS15B-03 | 5x5 ripe wheat field: middle row 0.50x, corner 0.75x; 3-wide strip middle row and edge 0.50x; bot standing and walking
+@family server/player/pack
+@feature creative_devtools
 > fill 1000 -61 1150 1004 -61 1154 minecraft:farmland[moisture=7]
 > fill 1000 -60 1150 1004 -60 1154 minecraft:wheat[age=7]
 > fill 1010 -61 1150 1012 -61 1154 minecraft:farmland[moisture=7]
@@ -150,6 +159,8 @@ sleep 9
 look bot walk through the middle row (x 1002) vs open grass (x 1006): speed_bps about half inside the field (plus farmland); P standing mods above
 
 ## SQ-PS15B-04 | webs: cross (3 faces) dense; cube centre surrounded (hangs, bot jump climbs, sneak sinks); cube open above: dense, falls slowly
+@family server/player/pack
+@feature creative_devtools
 > setblock 1000 -60 1180 minecraft:cobweb
 > setblock 999 -60 1180 minecraft:cobweb
 > setblock 1001 -60 1180 minecraft:cobweb
@@ -192,6 +203,8 @@ sleep 3
 look z04x -0.65 (0.35); z04c y stays about -59 (hangs); z04o falls slowly to the bottom (not hanging); P in the cube centre: y steady, jump climbs about 0.07 b/t, sneak sinks about 0.05 b/t
 
 ## SQ-PS15B-07 | one ripe wheat with 3 age-0 wheat on its sides: ripe dense 0.50x, seedling none
+@family server/entities/pack
+@feature creative_devtools
 > fill 1079 -61 1151 1083 -61 1154 minecraft:farmland[moisture=7]
 > setblock 1081 -60 1152 minecraft:wheat[age=7]
 > setblock 1080 -60 1152 minecraft:wheat[age=0]
@@ -206,6 +219,8 @@ expect \[zpth\] mod z07r minecraft:zombie mod=-0\.500
 expect \[zpth\] mod z07s minecraft:zombie mod=(none|-?0\.000) 
 
 ## SQ-PS15B-06 | 5x5 field: edge cell (3 of 4) dense; break its inner neighbour: 2 of 4 at once (0.75); plant it again: dense again with the seedling
+@family server/player/pack
+@feature creative_devtools
 > fill 1060 -61 1150 1064 -61 1154 minecraft:farmland[moisture=7]
 > fill 1060 -60 1150 1064 -60 1154 minecraft:wheat[age=7]
 > summon minecraft:zombie 1060.5 -60 1152.5 {Tags:["z06","pth"],PersistenceRequired:1b,IsBaby:0b,CanPickUpLoot:0b,Attributes:[{Name:"minecraft:generic.movement_speed",Base:0d},{Name:"minecraft:generic.max_health",Base:100d}],Health:100f}
@@ -227,6 +242,8 @@ pace 1
 look z06: -0.500, after the break -0.250 at once, after the planting -0.500 at once; state wheat[age=0]
 
 ## SQ-PS15B-10 | layered blocks 1 to max: 8-layer families 1.0 / 0.875 / 0.75 / 0.625 / 0.5, 6-8 none; bamboo 0.75 at 2, 0.5 at 3, 4 none; sawdust 0.5 at 6, 7-9 none
+@family server/player/pack
+@feature creative_devtools
 pace 0.3
 > setblock 1103 -60 1100 minecraft:snow[layers=1]
 > summon minecraft:zombie 1103.5 -58.5 1100.5 {Tags:["z10snow1","pth"],PersistenceRequired:1b,IsBaby:0b,CanPickUpLoot:0b,Attributes:[{Name:"minecraft:generic.movement_speed",Base:0d},{Name:"minecraft:generic.max_health",Base:100d}],Health:100f}
@@ -461,6 +478,8 @@ sleep 5
 look bot speed_bps: 5-layer snow about half of grass (z 1139), 3-layer about 0.75 of grass; zombie mods as expected
 
 ## SQ-PS15B-11 | bot speed modifiers standing in snow layers 3 to 5, then sand layers 3 to 5
+@family server/player/pack
+@feature creative_devtools
 > pbot moveto-stop P
 > setblock 1100 -60 1145 minecraft:snow[layers=3]
 > tp P 1100.5 -59 1145.5
@@ -492,6 +511,8 @@ sleep 2
 look snow 3-5: only the pass-through modifier (a1386f64-...), no BlockRunner snow modifier; sand 3-5: record both (dust 0.85 open owner question); grass control at the end
 
 ## SQ-PS15B-08 | chunk border x 1007 / 1008: wheat field and web cube straddling it; same mods both sides; bot crosses; no moved wrongly
+@family server/player/pack
+@feature creative_devtools
 > fill 1006 -61 1200 1009 -61 1204 minecraft:farmland[moisture=7]
 > fill 1006 -60 1200 1009 -60 1204 minecraft:wheat[age=7]
 > fill 1007 -60 1209 1009 -58 1211 minecraft:cobweb
@@ -531,6 +552,8 @@ look z08c y about -59 (hangs); bot crossings end reached (or note); left/right m
 > tp P 1000.5 -60 990.5
 
 ## SQ-PTH-06b | items and orbs into a lone web and a cube top; held 30 s; one web broken (fall the same tick); the rest kept for the restart
+@family server/entities/gameplay
+@feature blockrunner
 > setblock 1040 -57 1120 minecraft:cobweb
 > setblock 1044 -57 1120 minecraft:cobweb
 > fill 1047 -59 1119 1049 -57 1121 minecraft:cobweb
@@ -559,6 +582,8 @@ sleep 2
 look i6a and i6c: same positions and ng=true at both reads 30 s apart; i6b: y drops from the first tick after the break, ng=false
 
 ## SQ-PS15B-05 | timing on: cows penned in a ripe 7x7 field 60 s, counts= near 0 after the first window; right-click harvest and replant do not raise it; young crops not slowed
+@family server/player/pack
+@feature creative_devtools
 > fill 1039 -60 1149 1047 -60 1157 minecraft:oak_fence
 > fill 1040 -60 1150 1046 -60 1156 minecraft:air
 > fill 1040 -61 1150 1046 -61 1156 minecraft:farmland[moisture=7]
@@ -588,16 +613,22 @@ sleep 25
 look timing lines: counts= high in the first window after the setup, then near 0 for the 60 s; after the harvest (row z 1153: ages reset) and the replant row (z 1155 age 0) counts stays near 0; cows on age-0 cells mod none (Create harvester pass not run)
 
 ## SQ-PS15B-12a | reload: timing false by rename + /cdevreload compat; lines stop
+@family server/load/pack
+@feature creative_devtools
 shell sed -i 's/timing = true/timing = false/' config/creativecompat-common.toml && grep -n 'timing = ' config/creativecompat-common.toml
 > cdevreload compat
 waitlog \[cdevreload\] compat: 15
 reject \[cdevreload\] compat: .*(not loaded|fail|error)
 
 ## SQ-PS15B-12b | no timing line for 25 s after the reload
+@family server/load/pack
+@feature creative_devtools
 sleep 25
 count \[passthrough-timing\] == 0
 
 ## SQ-PS15B-12c | timing true by rename + reload: lines again
+@family server/load/pack
+@feature creative_devtools
 shell sed -i 's/timing = false/timing = true/' config/creativecompat-common.toml && grep -n 'timing = ' config/creativecompat-common.toml
 > cdevreload compat
 sleep 22
@@ -606,6 +637,8 @@ shell sed -i 's/timing = true/timing = false/' config/creativecompat-common.toml
 > cdevreload compat
 
 ## SQ-PS15B-12d | cobweb denseWalk 0.2 by rename + reload: cross web zombie -0.65 -> -0.80
+@family server/blocks/pack
+@feature creative_devtools
 > zpth mod z04x
 shell sed -i 's/denseWalk = 0.35/denseWalk = 0.2/' config/creativecompat-common.toml && grep -n 'denseWalk = ' config/creativecompat-common.toml
 > cdevreload compat
@@ -614,12 +647,16 @@ sleep 2
 expect \[zpth\] mod z04x minecraft:zombie mod=-0\.800 
 
 ## SQ-PS15B-12e | in-place single write (no command): denseWalk back to 0.35 applies within a few seconds
+@family server/blocks/pack
+@feature creative_devtools
 shell python3 -c "p='config/creativecompat-common.toml';f=open(p,'r+');s=f.read();n=s.replace('denseWalk = 0.2\n','denseWalk = 0.35\n',1);f.seek(0);f.write(n);f.close();print(len(s),len(n))"
 sleep 8
 > zpth mod z04x
 expect \[zpth\] mod z04x minecraft:zombie mod=-0\.650 
 
 ## SQ-PS15B-12f | breakStallTicks 0 by rename + reload: the 995.5 edge-cell snowball hangs; back to 3
+@family server/data/pack
+@feature creative_devtools
 shell sed -i 's/breakStallTicks = 3/breakStallTicks = 0/' config/creativecompat-common.toml && grep -n 'breakStallTicks = ' config/creativecompat-common.toml
 > cdevreload compat
 > zpth watchnew minecraft:snowball s12 200 10 1091.5 -56 999 7
@@ -637,6 +674,8 @@ sleep 4
 look s12 hangs in the edge cell with 0 (n=1 after 8 s); after the switch back to 3 it breaks (second count n=0, gone line)
 
 ## SQ-PS15B-12g | cobweb surroundedAt 3 by rename + reload: a zombie in the open-above cube centre hangs; back to 6
+@family server/entities/pack
+@feature creative_devtools
 shell cp config/creativecompat-common.toml config/zz_edit.tmp && python3 $INST/tools/scratch_query/qrun.py toml config/zz_edit.tmp surface.passthrough.cobweb surroundedAt 3 && mv config/zz_edit.tmp config/creativecompat-common.toml && grep -n 'surroundedAt = ' config/creativecompat-common.toml | head -12
 > cdevreload compat
 pace 0
@@ -649,6 +688,8 @@ shell cp config/creativecompat-common.toml config/zz_edit.tmp && python3 $INST/t
 look z12g y stays about -58.9 (hangs: 5 of 6 now counts as surrounded at 3), where z04o fell
 
 ## SQ-PS15B-12h | layers layerMaxSlow 0.3 then solidBelowFull 0 by rename + reload: snow zombies
+@family server/blocks/pack
+@feature creative_devtools
 > zpth mod z10snow3
 > zpth mod z10snow5
 > zpth mod z10snow6
@@ -675,6 +716,8 @@ expect \[zpth\] mod z10snow5 minecraft:zombie mod=-0\.500
 look with 0.3 and 0: snow 6 about -0.583, 7 -0.700, 8 none; restored: snow 5 -0.5, 6 none
 
 ## SQ-PTH-25c | /cdevbench passthrough, run 1: 12 cases
+@family server/load/gameplay
+@feature blockrunner
 > tp P 1150.5 -60 1150.5
 sleep 2
 > execute as P at P run cdevbench passthrough
@@ -683,6 +726,8 @@ sleep 2
 shell python3 -c "import json;d=json.load(open('kubejs/exported/perf/passthrough_bench.json'));print({k:v for k,v in d.items() if k!='cases'});[print(c['id'],c['median_ns'],c['p99_ns']) for c in d['cases']]"
 
 ## SQ-PTH-25c2 | /cdevbench passthrough, run 2
+@family server/load/gameplay
+@feature blockrunner
 > execute as P at P run cdevbench passthrough
 waitlog \[cdevbench\] passthrough: .* calls per case 300
 sleep 2
@@ -690,6 +735,7 @@ shell python3 -c "import json;d=json.load(open('kubejs/exported/perf/passthrough
 look 12 cases per run; tick_field and tick_web_cube medians < 1000 ns in both runs; record all 12
 
 ## P2-save | save for the restart (not a test row)
+@family server/setup
 > tp P 1000.5 -60 990.5
 > save-all
 waitlog Saved the game 60

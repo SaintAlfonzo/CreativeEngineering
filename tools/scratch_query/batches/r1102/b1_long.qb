@@ -5,6 +5,8 @@
 pace 2
 
 ## SQ-FGD-07a | mobGriefing true: pigs turn podzol and truffle dirt into coarse dirt
+@family server/entities/food
+@feature fungi_delight
 > data get entity @e[type=minecraft:marker,tag=cdj5home,limit=1] Pos
 capture H entity data: \[(-?\d+)\.\d+d, (-?\d+)\.\d+d, (-?\d+)\.\d+d\]
 > kill @e[type=minecraft:item]
@@ -31,6 +33,8 @@ reject (?i)Parameters not allowed|loot.*(error|exception)
 look coarse dirt count (2026-10-26: 19 of 400 in about 4.5 min), truffles / sticks / clay among the entities
 
 ## SQ-FGD-07b | mobGriefing false: no block changes
+@family server/blocks/food
+@feature fungi_delight
 # gamerule first, then let digs already running end (60 ticks; stop() checks mobGriefing), then refill: r1102 had the
 # gamerule 4 s after the refill and one dig finished in that window (1 coarse dirt)
 > gamerule mobGriefing false

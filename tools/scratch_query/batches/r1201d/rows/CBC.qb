@@ -4,6 +4,8 @@
 
 @@section 1
 @@title SQ-CBC Creative Brewing chain, round 3: NCH failures, incomplete items, absent-mods summary, 2026-11-06 ([plan_cb_publish.md](../plan_cb_publish.md) 15, TODO `creativebrewing/publish #9`)
+@@family server/jarsets/food
+@@feature creative_brewing
 @@date 2026-11-06
 @@jars creativebrewing creativecommon creativedelight
 @@sources feature_writeup/old_plans_need_execute/plan_cb_publish.md
@@ -55,6 +57,7 @@ shell grep -h "Added [0-9]* recipes" logs/kubejs/server.log
 shell n=$(grep -oE "[0-9]+ failed" logs/kubejs/server.log | tail -1 | grep -oE "[0-9]+"); echo "failed=${n:-0}"; test "${n:-0}" -lt 50
 
 ## SQ-CBC-04 | full pack: transition items split, removed count, sequenced assembly count
+@family server/worldgen/features
 @group B (full pack)
 @commands boot; `shell grep -h "transition items" logs/kubejs/startup.log`; `shell grep -h "Added [0-9]* recipes" logs/kubejs/server.log`; `shell grep -h "absent mods" logs/kubejs/server.log`; `> zq recipes creativeengineering:createsequencedassembly/` count, compare with `kubejs/exported/recipes`
 @pass CD line 80 and Engineering's own count line (80 fewer than before); removed 1328 as r1106cbb boot 4; sequenced assembly count unchanged; `[absent mods]` prints `none skipped` or only mods truly absent from the pack
@@ -76,6 +79,7 @@ reject \[cdevtest\] verb=\S+ done=0
 look sequenced assembly count against 296 (2026-11-05 dump); [absent mods] never prints (afterRecipes not posted, run notes 14:06)
 
 ## SQ-CBC-05
+@family server/jarsets/farming
 @group A (chain)
 @commands own step (`@modset ... noupstream=vinery_upstream`, was `NOUPSTREAM=vinery_upstream port_chain.sh server OUT cbc05 A chain`); boot; wait for `Stopping\|crash`
 @pass `bootexpect Vinery \(Creative Brewing\)` in the missing-jar message; no `Backport`
@@ -99,6 +103,7 @@ bootreject \b[Cc]ycle\b|[Oo]rdering (cycle|error|constraint)
 shell grep -n "creativebrewing" logs/latest.log | grep -iE "depend|missing|unsupported|cycle" | head
 
 ## CQ-CBC-01
+@family client/world/food
 @group client (full pack)
 @commands JEI: search `incomplete`; open the sequenced assembly page of a cod roll, a large meal (omurice) and an enchanted golden apple
 @pass LOOK: the incomplete items keep their names and tinted sprites; the three assemblies list as before
@@ -118,6 +123,8 @@ look incomplete items keep their names and tinted sprites; cod roll, omurice and
 
 @@section 2
 @@title SQ-CBC-06 Creative Worldgen without Geophilic Reforged, 2026-11-06
+@@family server/worldgen/features
+@@feature creative_brewing
 @@phase worldgen
 @@date 2026-11-06
 @@jars creativeworldgen

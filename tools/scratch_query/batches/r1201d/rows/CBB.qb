@@ -4,6 +4,8 @@
 
 @@section 1
 @@title SQ-CBB Creative Brewing chain, round 2: guard, gate, cooking set, 2026-11-06 ([creative_brewing.md](../creative_brewing.md) 6, TODO `creativedelight/framework #15`, `creativebrewing/publish #4`, `#5`)
+@@family server/jarsets/food
+@@feature creative_brewing
 @@date 2026-11-06
 @@jars creativebrewing creativecommon
 @@sources feature_writeup/creative_brewing.md
@@ -51,6 +53,7 @@ reject verb=recipes id=minecraft:bread result=
 reject \[cdevtest\] .*done=0
 
 ## SQ-CBB-03 | fermenting count, Pale Jane and Steel Toe, bark and metal dust tags in Common
+@family server/jarsets/worldgen
 @group A (chain)
 @commands `> cdevtest bytype brewinandchewin:fermenting`; `> cdevtest recipes creativebrewing:fermenting/pale_jane`; `> cdevtest recipes creativebrewing:fermenting/steel_toe`; `> cdevtest tag item immersive_weathering:bark`; `> cdevtest tag item creativeengineering:bark`; `> cdevtest tag item creativeengineering:metal_dusts`; `bootreject Couldn't load tag\|missing references`
 @pass fermenting 18 or more (kippers are removed from the pack and no longer in the count; minus kombucha and steel toe stout while `metal_dusts` has no chain member); Pale Jane recipe `creativebrewing:fermenting/pale_jane_from_rice_wine` listed on the chain, its bark falling back to `farmersdelight:tree_bark` (`#creativecommon:bark` is empty without Immersive Weathering); the `creativecommon:bark` tag text matches `#immersive_weathering:bark`; `metal_dusts` exists (0 members on the chain unless the owner added one)
@@ -154,6 +157,7 @@ shell grep -h "re-added [0-9]* dragon-breath fluid brews" logs/kubejs/startup.lo
 shell grep -qE "re-added [1-9][0-9]* dragon-breath fluid brews" logs/kubejs/startup.log
 
 ## SQ-CBB-10 | instance with Creative Worldgen: structure gate, datapacks load
+@family server/worldgen/structures
 @group B (instance)
 @commands `@modset port_chain instance` (was `port_chain.sh server OUT cbb10 B instance`, no DROP); boot
 @pass `bootexpect structure gate: [0-9]+ set\(s\) and [0-9]+ structure\(s\) left out.*betterjungletemples`; `bootreject Failed to load datapacks\|Unknown registry key\|Unbound values`; `Done (`
@@ -169,6 +173,7 @@ shell grep -h "structure gate" logs/latest.log logs/kubejs/server.log | head -5
 shell grep -h "meta_structures.*left out" logs/latest.log | head -10
 
 ## SQ-CBB-11 | structure tuning applied without the absent members
+@family server/worldgen/structures
 @group B (instance)
 @commands same boot: `shell grep -h "\[structures\]\|structure tuning\|nothing applied" logs/latest.log \| head`
 @pass no `nothing applied`; the tuning summary line present (groups applied without the absent members)
@@ -181,6 +186,7 @@ bootreject nothing applied
 shell grep -qhE "\[structure-tuning\] [0-9]+ groups" logs/latest.log logs/kubejs/server.log
 
 ## SQ-CBB-12 | full pack: removed count, no gate line, no refused remove
+@family server/worldgen/features
 @group B (full pack)
 @commands full pack (`@modset none`, was `prep_srv.sh OUT cbb12 B`); boot; `shell grep -h "Added [0-9]* recipes" logs/kubejs/server.log`; `bootreject structure gate:`; `shell grep -c "remove refused" logs/kubejs/server.log`
 @pass removed close to 1329 (2026-11-05); no gate line (every structure present in the full pack); 0 `remove refused`

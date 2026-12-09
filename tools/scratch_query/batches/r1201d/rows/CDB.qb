@@ -4,6 +4,8 @@
 
 @@section 1
 @@title Creative Delight food batch, 2026-10-25 (TODO rows in each ID's writeup column)
+@@family server/data/food
+@@feature creative_delight
 @@date 2026-10-25
 @@jars creativecommon creativedelight
 @@code development/creativeDelight/src/main/resources/kubejs_startup kubejs/data/creativedelight/kubejs development/creativeDelight/src/main/resources/data development/creativeDelight/members/miners/src development/creativeDelight/members/oceanic/src development/creativeDelight/members/rustic/src development/creativeDelight/members/veggies/src development/creativeDelight/members/vintage/src development/creativeDelight/src/main/resources/assets/creativedelight/textures development/creativeDelight/src/main/java/com/SaintAlfonzo/creativedelight/loot development/creativeDelight/src/main/java/com/SaintAlfonzo/creativedelight/mixin kubejs/data/supplementaries/moonlight kubejs/data/creativeloot/kubejs/loot kubejs/generation_scripts/food development/creativeCommon/src/main/resources/kubejs_startup/creativecommon/_lib
@@ -13,6 +15,7 @@
 @@text
 @@table
 ## SQ-CDB-01
+@family server/load/food
 @group A
 @commands Boot; `logs/latest.log`
 @pass No startup or server script error for `glow_calamari.js`, `veggies_items.js`, `vintage_items.js`, `minecraft/recipes.js`, `miners_delight/*.js`, `oceansdelight/recipes.js`; `[itemMerges] creativedelight: 49 merges` (the documented baseline, [item_merges.md](../item_merges.md) merge count 2026-11-23, calamari merge included; 52 recipes swapped on r1130w2)
@@ -58,6 +61,7 @@ reject verb=rdetail id=miners_delight:\S*squid\S* serializer=\S+ result=\S*tenta
 reject \[cdevtest\] .*done=0
 look the part=results lines: calamari 1 + 50 %, ink 1 + 50 % 2
 ## SQ-CDB-04
+@family server/entities/food
 @group A
 @commands Summon a squid and a glow squid, kill each with a sword, then with a knife (DA-05, DA-06)
 @pass One squid item / glow squid item each kill; no ink sac, calamari or tentacles
@@ -92,6 +96,7 @@ expect verb=uses id=\S*fried_calamari
 reject \[cdevtest\] .*done=0
 
 ## SQ-CDB-06 | lava bottle into a jar and back (/cbetest jars at 400 400)
+@family server/load/food
 @group A
 @commands Fill a jar with a lava bottle, then empty it
 @pass Lava goes in and comes back out into a glass bottle
@@ -103,6 +108,7 @@ expect \[cbetest\] PASS jars lava bottle goes in
 expect \[cbetest\] PASS jars lava comes back out into a bottle
 
 ## SQ-CDB-07 | milkshakes and Splash Milk's bottle into a jar
+@family server/load/food
 @group A
 @commands Fill a jar with a Neapolitan milkshake and with Splash Milk's milk bottle
 @pass Each goes in; the milk bottle shows milk
@@ -138,6 +144,7 @@ expect No items were found on player cdb8
 look rdetail: Pickling Jar recipe 5 sea pickles + salt -> 5; "Pickled Pickles hidden" is JEI (client)
 
 ## SQ-CDB-09 | pickle soup and braised sea pickle cook (pots at 115 and 118)
+@family server/blocks/food
 @group A
 @commands Cooking pot: pickle soup with pickled onion, cauliflower, broccoli, beetroot, cabbage leaf (VTD-57); braised sea pickle from 2 slices + 2 brown mushrooms (VTD-58)
 @pass Both cook
@@ -178,6 +185,7 @@ expect verb=rdetail id=\S*gnocchi\S* serializer=farmersdelight:cutting result=ve
 reject \[cdevtest\] .*done=0
 look Creamy Gnocchi's ingredients: milk, 2 gnocchi, onion / garlic / pickled onion; names and JEI hiding are client
 ## SQ-CDB-11
+@family server/data/farming
 @group A
 @commands JEI: Bayberry Juice; heatless cacciatore (RC-D2, RC-136)
 @pass The bottle, the fluid and the can read Bayberry Juice; 12 bottles fill a jar (MJ-14); the cacciatore chicken slot reads `minecraft:chicken` / `farmersdelight:chicken_cuts` (raw cuts, no `/+N`)
@@ -204,6 +212,7 @@ expect verb=makes item=creativedelight:canned_pickled_pickles n=[1-9]
 reject \[cdevtest\] .*done=0
 look the makes lines take pickle or pickled sea pickle; the "Canned Pickles" name is client
 ## SQ-CDB-13 | Bowl of Water has no tags (server half; JEI hiding is client)
+@family server/load/food
 @group A
 @commands JEI search Bowl of Water; `/give @s botania:water_bowl`, hover it
 @pass Not in JEI; the item has no tags
@@ -245,6 +254,7 @@ reject \[cdevtest\] .*done=0
 look the oceanic_delight:fish_egg_roll recipe's egg slot lists salmon eggs and ancient fish eggs (/+1), nothing else
 
 ## SQ-CDB-17 | cat food: item, pot and grid recipes, tamed cat feeding
+@family server/jarsets/farming
 @group A
 @commands `/cdevtest rdetail cat_food`; a tamed cat at 3 health and a wild one; bot cf17 uses Cat Food on each
 @pass pot recipe and grid meal exist; the tamed cat heals and gets Speed, Strength and Resistance, the stack shrinks by 1 and a bowl comes back; the wild cat gets no effect

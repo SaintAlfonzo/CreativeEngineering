@@ -4,6 +4,8 @@
 
 @@section 1
 @@title Sheared grass, 2026-10-28 ([wthit_lines.md](../wthit_lines.md) 2.10, TODO `misc #6`)
+@@family server/load/interface
+@@feature wthit_lines
 @@date 2026-10-28
 @@jars creativecompat
 @@sources feature_writeup/wthit_lines.md
@@ -26,6 +28,7 @@ bootreject (?i)(LushGrassBlock|SpreadableGrassSlabBlock|WthitSheared).*(error|ex
 bootreject (?i)(missing|exception).*(vintagedelight:lush_grass_block|vinery:grass_slab)
 
 ## SQ-SG-02 | sheared grass does not spread (also sets up SQ-SG-03; 60 s at randomTickSpeed 300)
+@family server/player/interface
 @group A
 @commands Patches of `minecraft:dirt`; centres `minecraft:grass_block[fertile=false]` and `minecraft:grass_block`
 @pass Sheared patch: 24 dirt left, center still `fertile=false` (`/execute if block ... minecraft:grass_block[fertile=false]`); other patch: fewer than 24
@@ -61,6 +64,7 @@ expect Successfully filled 24 block
 look the second fill (unsheared patch) reports fewer than 24
 
 ## SQ-SG-03 | sheared lush grass and grass slab do not spread
+@family server/blocks/interface
 @group A
 @commands Same with `farmersdelight:rich_soil` + `vintagedelight:lush_grass_block[fertile=false]` / unsheared, and `vinery:dirt_slab` + `vinery:grass_slab[fertile=false]` / unsheared
 @pass Sheared patches: 24 left; unsheared: fewer

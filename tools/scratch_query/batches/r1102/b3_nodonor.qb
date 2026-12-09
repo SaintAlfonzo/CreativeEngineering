@@ -9,6 +9,8 @@
 pace 2
 
 ## SQ-MDP-17 | Miner's member stops startup naming both missing donor jars
+@family server/load/food
+@feature display_delight
 bootexpect Miner's Delight \(Creative Delight\) reads its textures, models and recipes from the original Miner's Delight jar, which must be in the folder 'miners_upstream' of the game directory \(not in mods/\):
 bootexpect missing: .*miners_upstream/miners_delight-1\.20\.1-1\.4\.5-backport\.jar
 bootexpect get it from https://cdn\.modrinth\.com/data/qMxbM4BQ/versions/p0INUam7/miners_delight-1\.20\.1-1\.4\.5-backport\.jar \(Modrinth

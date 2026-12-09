@@ -5,6 +5,7 @@
 pace 2
 
 ## S5A2-00 | setup: home marker, clock (not a queue row)
+@family server/setup
 bootexpect Done \(
 > data get entity @e[type=minecraft:marker,tag=s5home,limit=1] Pos
 capture S5H entity data: \[(-?\d+)\.\d+d, (-?\d+)\.\d+d, (-?\d+)\.\d+d\]
@@ -17,6 +18,8 @@ expect S5A2 setup done
 reject (Unknown (item|block|block type|entity)|does not (have|accept)|Incorrect argument for command|Unknown or incomplete command|That position is not loaded|No player was found|no such bot|no such item|Invalid (block state|tag)|\[(zq|s5)\] (error|no player))
 
 ## SQ-PSF-08b | fertileSoilBoost = true: the mulch stem races ahead
+@family server/blocks/farming
+@feature crops
 > fill {S5H1+43} {S5H2-1} {S5H3+65} {S5H1+45} {S5H2} {S5H3+67} minecraft:stone
 > setblock {S5H1+44} {S5H2-1} {S5H3+66} immersive_weathering:mulch_block[moisture=7]
 > setblock {S5H1+44} {S5H2} {S5H3+66} minecraft:melon_stem[age=0]
@@ -39,6 +42,8 @@ reject (Unknown (item|block|block type|entity)|does not (have|accept)|Incorrect 
 look 4 minutes at randomTickSpeed 3: mulch stem at age 7, farmland stem far behind
 
 ## SQ-FCB-08b | cookwarePickup = false: sneak right-click toggles the handle again, no pickup
+@family server/player/food
+@feature kitchen
 > pbot spawn s5ck2 {S5H1+60} {S5H2} {S5H3+36} minecraft:overworld survival
 > pbot hold s5ck2 minecraft:air
 > s5 sneak s5ck2 on
@@ -54,6 +59,8 @@ reject FCB08b pot picked up
 reject (Unknown (item|block|block type|entity)|does not (have|accept)|Incorrect argument for command|Unknown or incomplete command|That position is not loaded|No player was found|no such bot|no such item|Invalid (block state|tag)|\[(zq|s5)\] (error|no player))
 
 ## SQ-VTD8-02b | remainderBuffer = false: 3 batches eject exactly 3 bottles after the delay, none in slot 9
+@family server/blocks/food
+@feature display_delight
 shell awk '/^[[:space:]]*\[/{s=$0} s ~ /^[[:space:]]*\[vintage\.pickling_jar\][[:space:]]*$/ && /^[[:space:]]*remainderBuffer[[:space:]]*=[[:space:]]*false/{f=1} END{exit !f}' config/creativedelight-common.toml
 > kill @e[type=minecraft:item]
 > setblock {S5H1+30} {S5H2} {S5H3+28} vintagedelight:fermenting_jar
@@ -72,6 +79,8 @@ reject (Unknown (item|block|block type|entity)|does not (have|accept)|Incorrect 
 look exactly 3 glass bottles on the jar at the end (stacks may merge: x3=1 or x1=3), each appearing about 1 s after its batch, none doubled
 
 ## SQ-VTD8-02c | overflowEjectDelayTicks = 0: the bottle is thrown in the same second as the batch
+@family server/blocks/food
+@feature display_delight
 shell python3 $INST/tools/scratch_query/qrun.py toml config/creativedelight-common.toml vintage.pickling_jar overflowEjectDelayTicks 0
 shell grep -n 'overflowEjectDelayTicks' config/creativedelight-common.toml
 sleep 8

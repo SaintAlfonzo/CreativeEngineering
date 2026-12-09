@@ -3,6 +3,7 @@
 pace 2
 
 ## S5RA3-00 | setup: home marker, clock, no mob spawning (not a queue row)
+@family server/setup
 bootexpect Done \(
 > data get entity @e[type=minecraft:marker,tag=s5home,limit=1] Pos
 capture S5H entity data: \[(-?\d+)\.\d+d, (-?\d+)\.\d+d, (-?\d+)\.\d+d\]
@@ -18,6 +19,8 @@ reject (Unknown (item|block|block type|entity)|does not (have|accept)|Incorrect 
 reject Enum constant must be one of
 
 ## SQ-VTD8-02c | overflowEjectDelayTicks = 0: the bottle is thrown in the same second as the batch
+@family server/blocks/food
+@feature display_delight
 shell awk '/^[[:space:]]*\[/{s=$0} s ~ /^[[:space:]]*\[vintage\.pickling_jar\][[:space:]]*$/ && /^[[:space:]]*overflowEjectDelayTicks[[:space:]]*=[[:space:]]*0[[:space:]]*$/{f=1} END{exit !f}' config/creativedelight-common.toml
 > kill @e[type=minecraft:item]
 > setblock {S5H1+30} {S5H2} {S5H3+30} vintagedelight:fermenting_jar

@@ -6,6 +6,8 @@
 pace 2
 
 ## SQ-TPF-00 | setup and boot: both jars load, no mixin errors from them
+@family server/setup
+@feature thirdparty_fixes
 bootreject Mixin apply failed|InvalidMixinException|InvalidInjectionException|MixinTransformerError
 bootexpect (?i)debugify
 bootexpect (?i)packetfixer
@@ -20,6 +22,8 @@ shell cat config/packetfixer.properties config/debugify.json | tr '\n' ' ' | hea
 shell grep -ciE "debugify|packetfixer" logs/latest.log
 
 ## SQ-TPF-10 | MC-206922 lightning kills three cows: their drops survive (fixed) or vanish (bug)
+@family server/entities/pack
+@feature thirdparty_fixes
 # NoAI: a cow that wandered off the strike point survived (r1114)
 > summon minecraft:cow 1300 -60 1000 {Health:1f,NoAI:1b,Tags:["l206922"]}
 > summon minecraft:cow 1310 -60 1000 {Health:1f,NoAI:1b,Tags:["l206922"]}
@@ -35,6 +39,8 @@ expect Test passed$
 expect Test passed, count: [1-9]
 
 ## SQ-TPF-11 | MC-84873 a dead cow with DeathTime 25 is removed (fixed) or stays forever (bug)
+@family server/entities/pack
+@feature thirdparty_fixes
 # @e and @e[tag=] skip dead entities (EntitySelector adds Entity::isAlive): select the dead cow by UUID (r1114)
 > summon minecraft:cow 1400 -60 1000 {DeathTime:25s,Health:0f,UUID:[I;84873,1,2,3]}
 sleep 5
@@ -42,6 +48,8 @@ sleep 5
 expect No entity was found
 
 ## SQ-TPF-12 | MC-200418 a cured baby zombie villager on a chicken: the villager is not left riding (fixed)
+@family server/entities/pack
+@feature thirdparty_fixes
 > fill 1198 -60 998 1202 -56 1002 minecraft:glass hollow
 > summon minecraft:chicken 1200 -59 1000 {Tags:["c200418"],Passengers:[{id:"mca:male_zombie_villager",IsBaby:1b,Age:-24000,ConversionTime:60,PersistenceRequired:1b,ArmorItems:[{},{},{},{id:"minecraft:leather_helmet",Count:1b}]}]}
 sleep 8
@@ -53,6 +61,8 @@ expect Test passed, count: 1
 expect (?i)no elements matching Passengers
 
 ## SQ-TPF-13 | MC-214147 a skeleton in leather armor stays a skeleton in powder snow (fixed) or turns stray (bug)
+@family server/entities/pack
+@feature thirdparty_fixes
 > fill 1099 -60 999 1101 -57 1001 minecraft:glass
 > fill 1100 -59 1000 1100 -58 1000 minecraft:powder_snow
 > summon minecraft:skeleton 1100 -59 1000 {PersistenceRequired:1b,ArmorItems:[{},{},{id:"minecraft:leather_chestplate",Count:1b},{id:"minecraft:leather_helmet",Count:1b}]}
@@ -63,6 +73,8 @@ expect Test failed
 expect Test passed, count: 1
 
 ## SQ-TPF-14 | MC-72151 a snow golem's snowball does not hurt a wolf (fixed: 8.0 health) or takes 0.5 (bug: 7.5)
+@family server/entities/pack
+@feature thirdparty_fixes
 > summon minecraft:snow_golem 1500 -60 1014 {NoAI:1b,UUID:[I;72151,1,2,3]}
 > summon minecraft:wolf 1500 -60 1010 {Health:8f,NoAI:1b,Tags:["w72151"]}
 sleep 1
@@ -72,16 +84,22 @@ sleep 3
 expect entity data: 8\.0f
 
 ## SQ-TPF-16 | MC-223153 Block of Raw Copper uses the copper sound type (fixed) or stone (bug)
+@family server/blocks/pack
+@feature thirdparty_fixes
 > ztpf sound
 expect \[ztpf\] raw_copper_block sound=copper
 
 ## SQ-TPF-17 | MC-121903 a command block minecart saves its LastExecuted cooldown (fixed) or not (bug)
+@family server/entities/pack
+@feature thirdparty_fixes
 > summon minecraft:command_block_minecart 1450 -60 1000 {Tags:["m121903"]}
 sleep 1
 > data get entity @e[tag=m121903,limit=1] LastExecuted
 expect has the following entity data
 
 ## SQ-TPF-15 | MC-232869 adult striders summoned in Peaceful never carry a saddle (fixed; bug: about 1 in 30)
+@family server/entities/pack
+@feature thirdparty_fixes
 > difficulty peaceful
 pace 0
 repeat 150
@@ -97,6 +115,8 @@ expect Test passed, count: 1[0-9][0-9]
 expect Test failed
 
 ## SQ-TPF-18 | MC-2025 25 cows in a fenced pen through 12 chunk unload and reload cycles: none outside (fixed)
+@family server/entities/pack
+@feature thirdparty_fixes
 > forceload add 1990 1990 2010 2010
 sleep 4
 # 25 cows in 25 blocks die of cramming (maxEntityCramming 24) after a reload: the r1114 losses were deaths (beef and

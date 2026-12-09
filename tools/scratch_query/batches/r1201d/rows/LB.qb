@@ -4,6 +4,8 @@
 
 @@section 1
 @@title Lunchboxes, 2026-10-29 ([lunchboxes.md](../lunchboxes.md), TODO `storage-and-item-loss #9`)
+@@family server/entities/gear
+@@feature lunchboxes
 @@date 2026-10-29
 @@jars creativedelight
 @@sources feature_writeup/lunchboxes.md
@@ -26,6 +28,7 @@ expect Test passed
 > kill @e[type=item]
 
 ## SQ-LB-02 | lunchbox recipes parse
+@family server/load/gear
 @group A
 @commands boot; grep `server.log` for `lunchbox` after the recipe load
 @pass no `Error occurred while handling event` or `[NCH]` warning from `solapplepie/lunchboxes.js`; no `Parsing error loading recipe creativedelight:` for the 6 lunchbox recipes (`shaped/...lunchbox...`, `smithing/...`, `smithing/lunchbox_skin`, `lunchbox/lunchbox_dye`, `lunchbox/lunchbox_soap`); `solapplepie:lunchbox` / `golden_lunchbox` recipes removed

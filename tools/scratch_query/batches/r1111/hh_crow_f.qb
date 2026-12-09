@@ -1,6 +1,8 @@
 pace 1
 
 ## SQ-HH-466 | `expect \[zhh3\] cfg stealChance = 1\.0`; `expect \[zhh3\] cfg saltLic
+@family server/data/farming
+@feature hearth_and_harvest
 # setup/shell: python3 tools/scratch_query/qrun.py toml OUT/srv/config/hearthandharvest-common.toml crow stealChance 1.0
 # setup/shell: scratch_server.sh boot OUT
 > forceload add 15840 0 15856 16
@@ -17,6 +19,8 @@ expect \[zhh3\] log hearthandharvest:crow .*carry=true.* main=minecraft:emerald 
 look UNPARSED CMD: ... crow carryTicks 200 ;; ... salt saltPlayerLickChance 1.0 ;; ... salt saltAnimalStageChance 1.0 ;; ... salt saltLickInterval 200 ;; ... salt saltSearchInterval 20
 
 ## SQ-HH-467 | `expect \[zhh3\] block 15968 -60 3 hearthandharvest:lightly_licked_sal
+@family server/player/farming
+@feature hearth_and_harvest
 > forceload add 15960 0 15976 16
 sleep 3
 > pbot spawn b467 15965 -60 3 minecraft:overworld survival
@@ -41,6 +45,8 @@ expect \[zhh3\] block 15968 -60 3 minecraft:air
 expect \[zhh3\] items total=1 (salt:salt|vintagedelight:salt_dust) x1
 
 ## SQ-HH-468 | `expect \[zhh3\] block 16028 -60 3 salt:salt_block`
+@family server/player/farming
+@feature hearth_and_harvest
 > forceload add 16020 0 16036 16
 sleep 3
 > pbot spawn b468 16025 -60 3 minecraft:overworld survival
@@ -55,6 +61,8 @@ sleep 2
 expect \[zhh3\] block 16028 -60 3 salt:salt_block
 
 ## SQ-HH-469 | `expect \[zhh3\] block 16088 -60 3 salt:salt_block`
+@family server/player/farming
+@feature hearth_and_harvest
 > forceload add 16080 0 16096 16
 sleep 3
 > pbot spawn b469 16085 -60 3 minecraft:overworld survival
@@ -69,6 +77,8 @@ sleep 2
 expect \[zhh3\] block 16088 -60 3 salt:salt_block
 
 ## SQ-HH-470 | `expect \[zhh3\] block 16148 -60 3 salt:salt_block`
+@family server/player/farming
+@feature hearth_and_harvest
 > forceload add 16140 0 16156 16
 sleep 3
 > pbot spawn b470 16145 -60 3 minecraft:overworld survival
@@ -85,6 +95,8 @@ expect \[zhh3\] block 16148 -60 3 salt:salt_block
 look UNPARSED CMD: salt.playerLicking
 
 ## SQ-HH-471 | `expect \[zhh3\] block 16208 -60 3 hearthandharvest:waxed_salt_block`;
+@family server/player/farming
+@feature hearth_and_harvest
 > forceload add 16200 0 16216 16
 sleep 3
 > pbot spawn b471 16205 -60 3 minecraft:overworld survival
@@ -112,6 +124,8 @@ expect has the following entity data: 1\b
 look `expect \[zhh3\] block 16208 -60 3 hearthandharvest:waxed_salt_block`; `expect \[zhh3\] invcount b471 minecraft:honeycomb 3`; `expect \[zhh3\] block 16208 -60 3 salt:salt_block`; `count \[zhh3\] block 16208 -60 3 hearthandharvest:waxed_salt_block >= 2` (still waxed after the empty-hand use); `expect has the following entity data: 1\b`
 
 ## SQ-HH-472 | `expect \[zhh3\] block 16268 -60 3 hearthandharvest:waxed_well_licked_
+@family server/player/farming
+@feature hearth_and_harvest
 > forceload add 16260 0 16276 16
 sleep 3
 > pbot spawn b472 16265 -60 3 minecraft:overworld survival
@@ -130,6 +144,8 @@ expect \[zhh3\] block 16268 -60 3 hearthandharvest:waxed_well_licked_salt_block
 expect \[zhh3\] block 16268 -60 3 hearthandharvest:well_licked_salt_block
 
 ## SQ-HH-473 | `expect \[zact\] break .*hearthandharvest:waxed_salt_block x1`; `expec
+@family server/blocks/farming
+@feature hearth_and_harvest
 > forceload add 16320 0 16336 16
 sleep 3
 > setblock 16323 -60 3 hearthandharvest:waxed_salt_block
@@ -141,6 +157,8 @@ expect \[zact\] break .*hearthandharvest:waxed_salt_block x1
 expect \[zact\] break .*hearthandharvest:lightly_licked_salt_block x1
 
 ## SQ-HH-474 | `expect \[zhh3\] block 16388 -60 3 hearthandharvest:well_licked_salt_b
+@family server/player/farming
+@feature hearth_and_harvest
 > forceload add 16380 0 16396 16
 sleep 3
 > pbot spawn b474 16385 -60 3 minecraft:overworld survival
@@ -171,6 +189,8 @@ look UNPARSED CMD: #forge:salt
 look `expect \[zhh3\] block 16388 -60 3 hearthandharvest:well_licked_salt_block`; `expect \[zhh3\] block 16388 -60 3 hearthandharvest:lightly_licked_salt_block`; `count \[zhh3\] block 16388 -60 3 salt:salt_block >= 2` (stage 0 stays and takes none); `expect \[zhh3\] block 16391 -60 3 hearthandharvest:waxed_lightly_licked_salt_block`; `expect \[zhh3\] invcount b474 vintagedelight:salt_dust 0`
 
 ## SQ-HH-475 | `expect \[zhh3\] block 16443 -60 3 hearthandharvest:lightly_licked_sal
+@family server/blocks/farming
+@feature hearth_and_harvest
 > forceload add 16440 0 16456 16
 sleep 3
 > setblock 16443 -60 3 hearthandharvest:well_licked_salt_block
@@ -187,6 +207,8 @@ expect Items.*Count: 1b
 look UNPARSED CMD: salt:salt
 
 ## SQ-HH-476 | `expect \[zhh3\] block 16503 -60 3 hearthandharvest:well_licked_salt_b
+@family server/blocks/farming
+@feature hearth_and_harvest
 > forceload add 16500 0 16516 16
 sleep 3
 > setblock 16503 -60 3 hearthandharvest:heavily_licked_salt_block
@@ -203,6 +225,8 @@ expect Items.*Count: 1b
 look UNPARSED CMD: vintagedelight:salt_dust ;; salt:salt
 
 ## SQ-HH-477 | `expect \[zhh3\] block 16563 -60 3 hearthandharvest:waxed_well_licked_
+@family server/blocks/farming
+@feature hearth_and_harvest
 > forceload add 16560 0 16576 16
 sleep 3
 > setblock 16563 -60 3 hearthandharvest:waxed_well_licked_salt_block
@@ -217,6 +241,8 @@ sleep 1
 expect \[zhh3\] block 16563 -60 3 hearthandharvest:waxed_well_licked_salt_block
 
 ## SQ-HH-478 | `expect \[zhh3\] block 16623 -60 3 salt:salt_block`
+@family server/blocks/farming
+@feature hearth_and_harvest
 > forceload add 16620 0 16636 16
 sleep 3
 > setblock 16623 -60 3 salt:salt_block
@@ -231,6 +257,8 @@ sleep 1
 expect \[zhh3\] block 16623 -60 3 salt:salt_block
 
 ## SQ-HH-479 | `expect \[zhh3\] seen a StayNearSaltGoal yes`; `expect \[zhh3\] assert
+@family server/entities/farming
+@feature hearth_and_harvest
 > forceload add 16674 -6 16686 6
 sleep 3
 > fill 16674 -61 -6 16686 -56 6 minecraft:glass hollow
@@ -254,6 +282,8 @@ expect \[zhh3\] block 16680 -60 0 minecraft:air
 expect \[zhh3\] items total=1 
 
 ## SQ-HH-480 | `expect \[zhh3\] block 16740 -60 0 minecraft:air`
+@family server/entities/farming
+@feature hearth_and_harvest
 > forceload add 16733 -7 16747 7
 sleep 3
 > fill 16733 -61 -7 16747 -56 7 minecraft:glass hollow
@@ -272,6 +302,8 @@ sleep 35
 expect \[zhh3\] block 16740 -60 0 minecraft:air
 
 ## SQ-HH-481 | `expect \[zhh3\] seen a StayNearSaltGoal yes`; `expect \[zhh3\] assert
+@family server/entities/farming
+@feature hearth_and_harvest
 > forceload add 16793 -7 16807 7
 sleep 3
 > fill 16793 -61 -7 16807 -56 7 minecraft:glass hollow
@@ -295,6 +327,8 @@ expect \[zhh3\] assert a minD=.* <= 3\.?0* PASS
 expect \[zhh3\] block 16800 -60 0 salt:salt_block
 
 ## SQ-HH-482 | `expect \[zhh3\] seen a StayNearSaltGoal yes`; `expect \[zhh3\] seen b
+@family server/entities/farming
+@feature hearth_and_harvest
 > forceload add 16830 -6 16890 6
 sleep 3
 > fill 16830 -61 -6 16890 -56 6 minecraft:glass hollow
@@ -317,6 +351,8 @@ expect \[zhh3\] seen b StayNearSaltGoal no
 expect \[zhh3\] assert a lastD=.* <= 20.5\.?0* PASS
 
 ## SQ-HH-483 | `expect \[zhh3\] seen a StayNearSaltGoal no`; `expect \[zhh3\] block 1
+@family server/entities/farming
+@feature hearth_and_harvest
 > forceload add 16913 -7 16927 7
 sleep 3
 > fill 16913 -61 -7 16927 -56 7 minecraft:glass hollow
@@ -335,6 +371,8 @@ expect \[zhh3\] seen a StayNearSaltGoal no
 expect \[zhh3\] block 16920 -60 0 hearthandharvest:waxed_salt_block
 
 ## SQ-HH-484 | `expect \[zhh3\] seen a StayNearSaltGoal no`; `expect \[zhh3\] log min
+@family server/entities/farming
+@feature hearth_and_harvest
 > zhh3 log
 > forceload add 16973 -7 16987 7
 sleep 3
@@ -357,6 +395,8 @@ expect \[zhh3\] log minecraft:cow .*restricted=false
 look UNPARSED CMD: restricted=
 
 ## SQ-HH-485 | `reject \[zhh3\] block 17040 -60 0 salt:salt_block`
+@family server/entities/farming
+@feature hearth_and_harvest
 > forceload add 17033 -7 17047 7
 sleep 3
 > fill 17033 -61 -7 17047 -56 7 minecraft:glass hollow
@@ -373,6 +413,8 @@ sleep 35
 reject \[zhh3\] block 17040 -60 0 salt:salt_block
 
 ## SQ-HH-486 | `expect \[zhh3\] seen a StayNearSaltGoal no`; `expect \[zhh3\] block 1
+@family server/entities/farming
+@feature hearth_and_harvest
 > forceload add 17093 -7 17107 7
 sleep 3
 > fill 17093 -61 -7 17107 -56 7 minecraft:glass hollow
@@ -394,6 +436,8 @@ expect \[zhh3\] block 17100 -60 0 salt:salt_block
 look UNPARSED CMD: salt.animalLicking
 
 ## SQ-HH-487 | `expect \[zhh3\] seen a StayNearSaltGoal no`
+@family server/entities/farming
+@feature hearth_and_harvest
 > forceload add 17154 -6 17166 6
 sleep 3
 > fill 17154 -61 -6 17166 -56 6 minecraft:glass hollow
@@ -411,6 +455,8 @@ waitlog \[zhh3\] watch a done 30
 expect \[zhh3\] seen a StayNearSaltGoal no
 
 ## SQ-HH-488 | `expect \[zhh3\] seen a StayNearSaltGoal no`
+@family server/entities/farming
+@feature hearth_and_harvest
 > forceload add 17214 -6 17226 6
 sleep 3
 > fill 17214 -61 -6 17226 -56 6 minecraft:glass hollow
@@ -427,6 +473,8 @@ waitlog \[zhh3\] watch a done 30
 expect \[zhh3\] seen a StayNearSaltGoal no
 
 ## SQ-HH-489 | `expect \[zhh3\] seen a StayNearSaltGoal no`
+@family server/entities/farming
+@feature hearth_and_harvest
 > forceload add 17274 -6 17286 6
 sleep 3
 > fill 17274 -61 -6 17286 -56 6 minecraft:glass hollow
@@ -443,6 +491,8 @@ waitlog \[zhh3\] watch a done 30
 expect \[zhh3\] seen a StayNearSaltGoal no
 
 ## SQ-HH-490 | `expect \[zhh3\] seen a StayNearSaltGoal no`
+@family server/entities/farming
+@feature hearth_and_harvest
 > forceload add 17334 -6 17346 6
 sleep 3
 > fill 17334 -61 -6 17346 -56 6 minecraft:glass hollow
@@ -459,6 +509,8 @@ waitlog \[zhh3\] watch a done 30
 expect \[zhh3\] seen a StayNearSaltGoal no
 
 ## SQ-HH-491 | `expect \[zhh3\] seen a StayNearSaltGoal no`
+@family server/entities/farming
+@feature hearth_and_harvest
 > forceload add 17394 -6 17406 6
 sleep 3
 > fill 17394 -61 -6 17406 -56 6 minecraft:glass hollow
@@ -475,6 +527,8 @@ waitlog \[zhh3\] watch a done 30
 expect \[zhh3\] seen a StayNearSaltGoal no
 
 ## SQ-HH-492 | `count Mean TPS: (19|20) >= 3`; LOOK: the three `Mean tick time` value
+@family server/blocks/farming
+@feature hearth_and_harvest
 > forge tps
 > forceload add 17396 -64 17524 64
 sleep 3
@@ -498,6 +552,8 @@ count Mean TPS: (19|20) >= 3
 look `count Mean TPS: (19|20) >= 3`; LOOK: the three `Mean tick time` values are within noise of each other (with salt not noticeably above goal-off; with salt removed back to baseline). Group A superflat keeps this comparable.
 
 ## SQ-HH-493 | `expect \[zhh3\] seen a CrowSeekShinyGoal yes`; `expect \[zhh3\] invco
+@family server/entities/mobs
+@feature hearth_and_harvest
 > forceload add 17507 -13 17533 13
 sleep 3
 > fill 17507 -61 -13 17533 -47 13 minecraft:glass hollow
@@ -526,6 +582,8 @@ expect \[zhh3\] log hearthandharvest:crow .*carry=true.* main=minecraft:iron_nug
 expect Slot: 9b.*minecraft:diamond
 
 ## SQ-HH-494 | `expect \[zhh3\] seen a CrowSeekShinyGoal no`; `expect \[zhh3\] inv .*
+@family server/entities/mobs
+@feature hearth_and_harvest
 > forceload add 17567 -13 17593 13
 sleep 3
 > fill 17567 -61 -13 17593 -47 13 minecraft:glass hollow
@@ -551,6 +609,8 @@ expect \[zhh3\] inv .*0:minecraft:diamond x1;.*1:minecraft:gold_ingot x1;.*2:min
 expect \[zhh3\] log hearthandharvest:crow .*carry=false
 
 ## SQ-HH-495 | `expect \[zhh3\] invcount b495 minecraft:iron_nugget 8`
+@family server/entities/farming
+@feature hearth_and_harvest
 > forceload add 17627 -13 17653 13
 sleep 3
 > fill 17627 -61 -13 17653 -47 13 minecraft:glass hollow
@@ -572,6 +632,8 @@ expect \[zhh3\] invcount b495 minecraft:iron_nugget 8
 look UNPARSED CMD: crow.stealShinyItems
 
 ## SQ-HH-496 | `expect \[zhh3\] seen a CrowSeekShinyGoal no`; `expect \[zhh3\] invcou
+@family server/entities/mobs
+@feature hearth_and_harvest
 > forceload add 17687 -13 17713 13
 sleep 3
 > fill 17687 -61 -13 17713 -47 13 minecraft:glass hollow
@@ -597,6 +659,8 @@ expect \[zhh3\] log hearthandharvest:crow .*tame=true.*carry=false
 look UNPARSED CMD: CrowRetrieveItemsGoal
 
 ## SQ-HH-497 | `expect \[zhh3\] seen a CrowSeekShinyGoal no`; `expect \[zhh3\] invcou
+@family server/entities/mobs
+@feature hearth_and_harvest
 > forceload add 17744 -16 17776 16
 sleep 3
 > fill 17759 -61 -1 17761 -57 1 minecraft:glass hollow
@@ -616,6 +680,8 @@ expect \[zhh3\] seen a CrowSeekShinyGoal no
 expect \[zhh3\] invcount b497 minecraft:iron_nugget 8
 
 ## SQ-HH-498 | `expect \[zhh3\] seen a CrowSeekShinyGoal no`; `expect \[zhh3\] invcou
+@family server/entities/mobs
+@feature hearth_and_harvest
 > forceload add 17807 -13 17833 13
 sleep 3
 > fill 17807 -61 -13 17833 -47 13 minecraft:glass hollow
@@ -636,6 +702,8 @@ expect \[zhh3\] seen a CrowSeekShinyGoal no
 expect \[zhh3\] invcount b498 minecraft:iron_nugget 8
 
 ## SQ-HH-499 | `expect \[zhh3\] seen a CrowSeekShinyGoal yes`; `expect \[zhh3\] asser
+@family server/entities/mobs
+@feature hearth_and_harvest
 > forceload add 17855 -25 17905 25
 sleep 3
 > fill 17855 -61 -25 17905 -50 25 minecraft:glass hollow
@@ -661,6 +729,8 @@ expect \[zhh3\] item minecraft:diamond x1 Age=-32768 Invulnerable=true
 expect \[zhh3\] log hearthandharvest:crow .*carry=false/0 .*main=empty
 
 ## SQ-HH-500 | `expect \[zhh3\] seen a CrowSeekShinyGoal yes`; `expect \[zhh3\] asser
+@family server/entities/mobs
+@feature hearth_and_harvest
 > forceload add 17927 -13 17953 13
 sleep 3
 > fill 17927 -61 -13 17953 -47 13 minecraft:glass hollow
@@ -688,6 +758,8 @@ expect \[zhh3\] log hearthandharvest:crow .*carry=false/0 .*main=empty
 look UNPARSED CMD: CrowStash
 
 ## SQ-HH-501 | `expect minecraft:gold_ingot`; `expect has the following block data: 1
+@family server/entities/farming
+@feature hearth_and_harvest
 > forceload add 17987 -13 18013 13
 sleep 3
 > fill 17987 -61 -13 18013 -47 13 minecraft:glass hollow
@@ -709,6 +781,8 @@ expect has the following block data: 1b
 expect \[zhh3\] invcount b501 minecraft:gold_ingot 3
 
 ## SQ-HH-502 | `reject minecraft:gold_ingot`
+@family server/entities/farming
+@feature hearth_and_harvest
 > forceload add 18047 -13 18073 13
 sleep 3
 > fill 18047 -61 -13 18073 -47 13 minecraft:glass hollow

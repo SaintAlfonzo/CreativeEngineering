@@ -1,5 +1,7 @@
 @@section 1
 @@title r1129pf JEI pass: tooltip readback, six tooltip shots (CQ-PF-04), on the Workspace copy
+@@family client/jei/pack
+@@feature perf
 @@date 2026-11-29
 @@table
 ## CQ-PF-04 | Tooltip lines of 1549 items, plain and advanced; six tooltip shots

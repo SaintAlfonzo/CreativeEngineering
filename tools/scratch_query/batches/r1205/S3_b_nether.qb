@@ -6,6 +6,8 @@
 
 @@section 1
 @@title S3b Nether blocks in Overworld generation, real starts (r1205w)
+@@family server/worldgen/features
+@@feature nether_worldgen
 @@date 2026-12-04
 @@reviewed 2026-12-04
 @@phase worldgen
@@ -156,6 +158,7 @@ look basalt or polished basalt above 0 (the box held the bunker's rooms)
 reject (\[cdevtest\] .*(done=0|error=)|Unknown (item|block|block type|entity)|Incorrect argument for command|Unknown or incomplete command|That position is not loaded|No player was found)
 
 ## SQ-NW-05 | Red roof castle: magma where the netherrack was
+@family server/worldgen/structures
 @group B
 @commands castle located from 0 0; box from `under`; 64 x 64 x 64 from the box floor: netherrack, magma
 @pass NW-07: netherrack n=0, magma_block above 0
@@ -270,6 +273,7 @@ look wall_torch above 0 (the base torch); hanging lanterns hang and standing one
 reject (\[cdevtest\] .*(done=0|error=)|Unknown (item|block|block type|entity)|Incorrect argument for command|Unknown or incomplete command|That position is not loaded|No player was found)
 
 ## SQ-NW-09 | Jungle temple: plain wall torches, no soul wall torches
+@family server/worldgen/structures
 @group B
 @commands jungle temple located from 0 0; box from `under`; 64 x 64 x 64 from 16 below the box floor: soul wall torch, wall torch
 @pass NW-14: soul_wall_torch n=0, wall_torch above 0; LOOK torches attached to walls (by hand)
@@ -298,6 +302,7 @@ expect verb=count block=minecraft:wall_torch n=[1-9]
 reject (\[cdevtest\] .*(done=0|error=)|Unknown (item|block|block type|entity)|Incorrect argument for command|Unknown or incomplete command|That position is not loaded|No player was found)
 
 ## SQ-NW-10 | Snowy village: no soul wall torches (Veggies Delight depot house)
+@family server/worldgen/structures
 @group B
 @commands snowy village located from 0 0; box from `under`; 64 x 64 x 64 from 8 below the box floor: soul wall torch, wall torch
 @pass NW-17: soul_wall_torch n=0; LOOK whether a depot house is in the box (`/cdevtest under` lists the pieces only as a count)
@@ -327,6 +332,8 @@ reject (\[cdevtest\] .*(done=0|error=)|Unknown (item|block|block type|entity)|In
 
 @@section 2
 @@title S3b Nether blocks: Large Biomes world (r1205w)
+@@family server/worldgen/biomes
+@@feature nether_worldgen
 @@date 2026-12-04
 @@reviewed 2026-12-04
 @@phase worldgen

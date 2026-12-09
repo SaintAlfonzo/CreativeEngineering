@@ -7,6 +7,7 @@
 pace 1
 
 ## SETUP-A2 | forceload, bots
+@family server/setup
 > forceload add 270 290 900 320
 sleep 8
 > pbot spawn G 280 -60 280 minecraft:overworld survival
@@ -18,6 +19,8 @@ sleep 3
 
 pace 0.5
 ## SQ-WO-14 | twelve talks make it tired; timed sleep, then awake
+@family server/player/mobs
+@feature wise_oak
 > setblock 440 -60 300 mysticaloaktree:wise_oak
 repeat 12
 > pbot use G 440 -60 300 up
@@ -37,6 +40,8 @@ look sleep_until at most game + 100
 
 pace 0.2
 ## SQ-WO-15 | timer ends at night: stays asleep, wakes right after dawn
+@family server/blocks/mobs
+@feature wise_oak
 > time set noon
 > setblock 450 -60 300 mysticaloaktree:wise_oak[state=angry]
 sleep 3
@@ -52,6 +57,8 @@ expect \[zwo\] 450 -60 300 .*state=sleeping
 expect \[zwo\] 450 -60 300 .*state=(none|blinking)
 
 ## SQ-WO-16 | wake a sleeper: trust -20, angry timer, timed sleep, awake
+@family server/player/mobs
+@feature wise_oak
 > time set noon
 > setblock 460 -60 300 mysticaloaktree:wise_oak[state=sleeping]
 > wiseoak trust 460 -60 300 G 30
@@ -73,6 +80,8 @@ count has the following block data == 2
 
 pace 1
 ## SQ-WO-17 | trust floor
+@family server/player/mobs
+@feature wise_oak
 > setblock 470 -60 300 mysticaloaktree:wise_oak[state=sleeping]
 > wiseoak trust 470 -60 300 G 10
 > pbot use G 470 -60 300 up
@@ -82,6 +91,8 @@ expect Trust of G at .*: 0
 
 pace 0.2
 ## SQ-WO-18 | angry tree ignores a talk: no trust, no gift
+@family server/player/mobs
+@feature wise_oak
 > setblock 480 -60 300 mysticaloaktree:wise_oak[state=sleeping]
 > pbot use G 480 -60 300 up
 > wiseoak trust 480 -60 300 G 50
@@ -94,6 +105,8 @@ expect Trust of G at .*: 50
 expect \[zwo\] drops none
 
 ## SQ-WO-19 | a hit blows, then anger with a timer, sleep, awake
+@family server/blocks/mobs
+@feature wise_oak
 > time set noon
 > setblock 490 -60 300 mysticaloaktree:wise_oak
 > wiseoak trust 490 -60 300 G 50
@@ -116,6 +129,8 @@ expect \[zwo\] 490 -60 300 .*state=sleeping
 expect \[zwo\] 490 -60 300 .*state=(none|blinking)
 
 ## SQ-WO-20 | a second hit restarts the blow
+@family server/blocks/mobs
+@feature wise_oak
 > setblock 500 -60 300 mysticaloaktree:wise_oak
 > zwo punch G 500 -60 300
 sleep 1
@@ -129,6 +144,8 @@ expect \[zwo\] 500 -60 300 .*state=(blowing|thicc)
 expect \[zwo\] 500 -60 300 .*state=angry
 
 ## SQ-WO-21 | a hit on a sleeper blows
+@family server/blocks/mobs
+@feature wise_oak
 > time set noon
 > setblock 510 -60 300 mysticaloaktree:wise_oak[state=sleeping]
 > zwo punch G 510 -60 300
@@ -140,6 +157,8 @@ expect \[zwo\] 510 -60 300 .*state=(blowing|thicc)
 expect \[zwo\] 510 -60 300 .*state=angry
 
 ## SQ-WO-22 | angry sleep at night stays asleep past its timer
+@family server/player/mobs
+@feature wise_oak
 > time set midnight
 > setblock 520 -60 300 mysticaloaktree:wise_oak[state=sleeping]
 > pbot use G 520 -60 300 up
@@ -157,6 +176,8 @@ count \[zwo\] 520 -60 300 .*state=sleeping == 2
 expect \[zwo\] 520 -60 300 .*state=(none|blinking)
 
 ## SQ-WO-23 | talk cooldown 54 ticks
+@family server/player/mobs
+@feature wise_oak
 > time set noon
 > setblock 530 -60 300 mysticaloaktree:wise_oak
 > wiseoak trust 530 -60 300 G 50
@@ -173,6 +194,8 @@ expect Trust of G at .*: 60
 
 pace 1
 ## SQ-WO-24 | trust cap
+@family server/player/mobs
+@feature wise_oak
 > setblock 540 -60 300 mysticaloaktree:wise_oak
 > wiseoak trust 540 -60 300 G 100
 > pbot use G 540 -60 300 up
@@ -182,6 +205,8 @@ sleep 1
 expect Trust of G at .*: 100
 
 ## SQ-WO-25 | trust is per player
+@family server/player/mobs
+@feature wise_oak
 > setblock 550 -60 300 mysticaloaktree:wise_oak
 > wiseoak trust 550 -60 300 G 100
 > wiseoak trust 550 -60 300 H 0
@@ -195,6 +220,8 @@ expect Trust of G at .*: 100
 expect \[zwo\] drops none
 
 ## SQ-WO-26 | threshold is on the trust after the talk
+@family server/player/mobs
+@feature wise_oak
 > setblock 560 -60 300 mysticaloaktree:wise_oak
 > wiseoak trust 560 -60 300 G 65
 > pbot use G 560 -60 300 up
@@ -214,6 +241,8 @@ look the drops none line is the first (trust 65)
 
 pace 0.3
 ## SQ-WO-27 | forty rolls: one id per drop, all four lists, right counts
+@family server/player/mobs
+@feature wise_oak
 > setblock 570 -60 300 mysticaloaktree:wise_oak
 repeat 10
 > wiseoak trust 570 -60 300 G 100
@@ -251,6 +280,8 @@ look wo_judge.py gifts on this row log: every drop one id, count matches its lis
 
 pace 0.2
 ## SQ-WO-28 | no gift from a sleeper, an angry tree, during a blow; one gift for a double click
+@family server/player/mobs
+@feature wise_oak
 > setblock 580 -60 300 mysticaloaktree:wise_oak[state=sleeping]
 > wiseoak trust 580 -60 300 G 100
 > pbot use G 580 -60 300 up
@@ -278,6 +309,8 @@ look the one gift is the last drops line, and it is a single id
 
 pace 1
 ## SQ-WO-29 | the gift comes out on the facing side
+@family server/player/mobs
+@feature wise_oak
 > setblock 590 -60 300 mysticaloaktree:wise_oak[facing=north]
 > wiseoak trust 590 -60 300 G 100
 > pbot use G 590 -60 300 up
@@ -295,6 +328,8 @@ count \[zwo\] stacks 1 == 2
 look Pos of the item: Z below 300 for north, Z above 301 for south, not inside the block
 
 ## SQ-WO-30 | silk touch keeps trust and no timers; plain axe drops a log
+@family server/blocks/mobs
+@feature wise_oak
 > setblock 600 -60 300 mysticaloaktree:wise_oak
 > wiseoak trust 600 -60 300 G 80
 > loot spawn 600 -60 300 mine 600 -60 300 minecraft:diamond_axe{Enchantments:[{id:"minecraft:silk_touch",lvl:1}]}

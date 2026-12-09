@@ -4,6 +4,8 @@
 pace 2
 
 ## SQ-CMV-04 | Common's generated config keeps vanilla defaults; advancements load
+@family server/load/tech
+@feature creative_engineering
 shell grep -nE "^\s*(enabled|packOrder|tutorial|advancement|traderIntervalTicks|commonTrades|rareTrades|disabled|gravityLimitDimensions) =" config/creativecommon-common.toml
 > execute in minecraft:the_end run forceload add 0 0
 > pbot spawn cge06 0 75 0 minecraft:the_end survival
@@ -13,6 +15,8 @@ expect Granted the advancement
 look shell.txt: advancements enabled = true, wandering_trader enabled = false with 24000 / 5 / 1, packOrder = false, tutorial and advancement = true, creative_menu disabled = false
 
 ## SQ-CGE-06 | Create Gravity on living entities in the End with Common's dimension gate, no /reload
+@family server/end/entities
+@feature creative_engineering
 > difficulty normal
 > execute in minecraft:the_end run forceload add 0 0
 > pbot spawn cge06 0 75 0 minecraft:the_end survival

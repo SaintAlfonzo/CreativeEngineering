@@ -2,6 +2,8 @@
 
 @@section 1
 @@title W1 normal world: Snow! Real Magic snowfall, ancient corpses (r1203)
+@@family server/worldgen/weather
+@@feature snow_real_magic
 @@date 2026-12-03
 @@phase worldgen
 @@jars creativecompat creativeloot
@@ -82,6 +84,7 @@ expect SRM13 thunder_falling
 reject (\[cdevtest\] .*(done=0|error=)|Unknown (item|block|block type|entity)|Incorrect argument for command|Unknown or incomplete command|That position is not loaded|No player was found)
 
 ## SQ-LOOT-08 | Ancient corpses in fresh chunks: rate and depth
+@feature creative_loot
 @group B
 @commands 1024 fresh chunks (4 forceload boxes); corpse entities counted, positions listed (corpses #2)
 @pass some corpses, at most about 1 per 32 chunks in caves (32); cave ones at y 48 or below, most below 16; no feature error
@@ -105,6 +108,7 @@ look the count (about 32 x the share of chunks with a cave floor, plus ocean one
 reject (\[cdevtest\] .*(done=0|error=)|Unknown (item|block|block type|entity)|Incorrect argument for command|Unknown or incomplete command|That position is not loaded|No player was found)
 
 ## SQ-LOOT-11 | Every ancient corpse holds an item; no ocean corpse floats
+@feature creative_loot
 @group B
 @commands In the SQ-LOOT-08 chunks: corpses with all three item lists empty, with NoGravity, and the items held (corpses #8, #9)
 @pass no empty ancient corpse, none with NoGravity; LOOK: about 64% hold a sword or pickaxe, about 20% an offhand item

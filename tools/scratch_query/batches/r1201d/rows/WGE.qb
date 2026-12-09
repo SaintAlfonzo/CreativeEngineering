@@ -4,6 +4,8 @@
 
 @@section 1
 @@title SQ-WGE Worldgen edit plan, built part, 2026-11-02 ([plan_worldgen_edit.md](../plan_worldgen_edit.md) A1 to A5, B1, B5; TODO `worldgen/biomes #9`, `locate #5`, `earthfill #4`, `rates-and-groups #6 #9 #11 #12`, `seasons #2`)
+@@family server/worldgen/structures
+@@feature creative_worldgen
 @@code development/creativeWorldgen/src/main/java/com/SaintAlfonzo/creativeworldgen development/creativeWorldgen/src/main/resources kubejs/data/creativeworldgen/kubejs development/creativeWorldgen/members/mooblooms/src kubejs/generation_scripts/worldgen config/waystones-common.toml tools/gen_structure_groups.py tools/check_moobloom_data.py tools/changelog_lint.py kubejs/data/philipsruins tools/gen_nether_swaps.py tools/check_worldgen_json.py tools/test_pool_merge
 @@owns development/creativeWorldgen/src/main/java/com/SaintAlfonzo/creativeworldgen/CWGConfig.java
 @@phase worldgen
@@ -352,6 +354,7 @@ count \[cdevtest\] verb=count block=#waystones:waystones n=[1-9] >= 8
 reject (Unknown or incomplete command|Incorrect argument for command|That position is not loaded|\[cdevtest\] .*(done=0|error=))
 look the villages with n=0 (accepted 2026-11-03: 8 of 10); right-click one waystone in a client session for the name screen (registered)
 ## SQ-WGE-05c | Waystones generate in the Nether at the 60-chunk spacing
+@family server/nether/worldgen
 @group B-nether
 @commands 2000 x 2000 blocks of Nether generated, waystone blocks counted offline
 @pass 2 to 40 waystone blocks (about 4 waystones of 1 to 2 blocks), not in lava
@@ -452,6 +455,7 @@ look the first five village layouts (piece lists) of a fresh area match across t
 @fails sounds in the desert: redirect did not apply (`require = 1` should have failed boot); sounds in snow: `precipitationAt` for that biome, check the seasonal rule
 @superseded hand check in feature_writeup/testing/user_checks.md
 ## CQ-WGE-07c | Client without Cool Rain: the game starts and a new world opens
+@family client/world/food
 @group client
 @commands Client started with `run_captures.py serve --drop "coolrain-*.jar"`
 @pass the world opens, no mixin error
@@ -483,6 +487,7 @@ shell cd $INST && python3 tools/check_moobloom_data.py 2>&1 | tail -6
 shell cd $INST && node --check kubejs/data/creativeworldgen/kubejs/mobs/end_divers.js && echo END_DIVERS_PARSES
 look rows/<ID>.shell.txt: 1514 swaps in 117 templates (more is fine when later rules were added; fewer = a rule's `to` id or KEEP property); 0 worldgen problems; `creativeworldgen:meta/waystone_ruins` in `ruins` at weight 1, no new warning; moobloom check OK with 38 spawn rules; END_DIVERS_PARSES
 ## SQ-WGE-09 (A7)
+@family server/nether/worldgen
 @phase long
 @group B, plus the Nether
 @commands ST-294 and ST-295 (already queued with the pre-scratch pass): in the Overworld `/locate structure philipsruins:lost_soul_city`, `lost_soul_dungeon`, `rare_ruin`, `start_nether_ruin`; in the Nether the same four; `/locate structure creativeworldgen:meta/ruin_cluster` in the Overworld
@@ -663,6 +668,7 @@ look the `on` value of each count line (the waystone stands on ground blocks, no
 @superseded runs SQ-PSM-02 and SQ-PSM-03, which stand alone
 
 ## SQ-MOB-N5 | lone villagers: plains creature list has minecraft:villager 1 (1-1); villagers in the plains square
+@feature mob_spawns
 @group B
 @reviewed 2026-11-28
 @commands `/dumpspawns`; explore new plains and meadow chunks by day
@@ -691,6 +697,7 @@ shell python3 -I $INST/tools/scratch_query/region_blocks.py entities @ 'villager
 look villagers in the plains square outside villages (by_biome lines), none in caves; MCA conversion (MS-27, MS-28)
 
 ## SQ-MOB-N6 | allays: moonlight grove creature list, allays in the grove, outposts with a cage, temple box
+@feature mob_spawns
 @group B
 @commands `/locate biome terralith:moonlight_grove`, explore by day; 3 pillager outposts in new chunks; `/locate structure ancient_enchantment_temple:temple`, inside `/cwgspawnbox ~ ~ ~ creature`, wait 5 min
 @pass grove `creature` list has `minecraft:allay` 3 (1-2), allays seen (MS-29, MS-30); an allay cage in at least one of 3 outposts, pool report shows weight 3 (MS-31); probe answers `allay_temples`, allays appear in the temple; no `first wins` warning
@@ -773,6 +780,8 @@ look grove creature list has minecraft:allay 3 (1-2); allays counted in the grov
 > forceload remove {AT1-32} {AT3-32} {AT1+32} {AT3+32}
 
 ## SQ-MOB-N8 | End pillagers wear the copper diving gear, Overworld ones do not
+@family server/end/worldgen
+@feature mob_spawns
 @group B, End
 @commands `/execute in minecraft:the_end run summon minecraft:pillager ~ ~ ~`; `/data get entity @e[type=pillager,limit=1,sort=nearest] ArmorItems`; kill it; same in the Overworld; End tower: `/cwgspawnbox` inside, wait
 @pass End pillager has the copper diving helmet, backtank and boots and drops none; Overworld pillager has none; probe answers `end_tower` and box mobs all wear the gear; the gear is not drawn on the model (known, no armor layer on illagers) (MS-34, MS-35)

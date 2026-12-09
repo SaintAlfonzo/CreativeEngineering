@@ -4,6 +4,8 @@
 
 @@section 1
 @@title Immersive Weathering growth fast path, 2026-10-28 ([perf.md](../perf.md) 15.4, TODO `server #29`)
+@@family server/perf
+@@feature perf
 @@date 2026-10-28
 @@jars creativecommon creativeworldgen
 @@sources feature_writeup/perf.md

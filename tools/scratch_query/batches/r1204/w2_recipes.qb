@@ -3,11 +3,13 @@
 
 @@section 1
 @@title W2 recipes, potions, tags and boot lines (r1204)
+@@family server/data/food
 @@date 2026-12-03
 @@jars creativecommon creativeengineering creativeequipment creativebrewing creativedelight creativedevtools
 @@prep difficulty=peaceful spawn-monsters=false spawn-animals=false spawn-npcs=false
 
 ## SQ-W2D-01 | Boot log: potion mixes, potion buckets and recipe scripts load without errors
+@family server/jarsets/food
 @group A
 @commands boot log lines
 @pass non-zero counts for the potion passes, no `mix skipped`, `FAILED` or `_validateAny` line
@@ -132,6 +134,7 @@ expect verb=rdetail id=immersiveengineering:blueprint/bullet_casull serializer=\
 reject (\[cdevtest\] .*(done=0|error=)|Unknown (item|block|block type|entity)|Incorrect argument for command|Unknown or incomplete command|That position is not loaded|No player was found)
 
 ## SQ-W2D-04 | Brewing: pack potions on awkward, thick and mundane bases with long and strong steps
+@family server/load/food
 @group A
 @commands `/cdevtest potion POTION ITEM`
 @pass every check matches the value of the writeup
@@ -324,6 +327,7 @@ expect verb=rdetail id=creativeengineering:createmixing/1_ingot_electrum_to_1_re
 reject (\[cdevtest\] .*(done=0|error=)|Unknown (item|block|block type|entity)|Incorrect argument for command|Unknown or incomplete command|That position is not loaded|No player was found)
 
 ## SQ-W2D-09 | Wood: bark chances, reattaching bark, creosote sawdust, pellets, soils, soot, torches
+@family server/data/farming
 @group A
 @commands `/cdevtest rdetail` of each recipe the writeup names
 @pass every check matches the value of the writeup
@@ -364,6 +368,7 @@ expect verb=rdetail id=creativedelight:shaped/torch_crafting_animal_fat serializ
 reject (\[cdevtest\] .*(done=0|error=)|Unknown (item|block|block type|entity)|Incorrect argument for command|Unknown or incomplete command|That position is not loaded|No player was found)
 
 ## SQ-W2D-10 | Wire coils, blueprint disassembly, felsic and dragon gear assemblies
+@family server/data/gear
 @group A
 @commands `/cdevtest rdetail` of each recipe the writeup names
 @pass every check matches the value of the writeup
@@ -493,6 +498,8 @@ expect verb=rdetail id=create:sequenced_assembly/hicap_color_film_developing .*p
 reject (\[cdevtest\] .*(done=0|error=)|Unknown (item|block|block type|entity)|Incorrect argument for command|Unknown or incomplete command|That position is not loaded|No player was found)
 
 ## SQ-PO-01 | Build stamps: Creative Common logs the stamp of every own jar at boot
+@family server/load/effects
+@feature potions
 @group A
 @commands boot log line of `BuildStamps`
 @pass one line with version, commit and time per own jar, none unreadable

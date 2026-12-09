@@ -4,6 +4,8 @@
 pace 1
 
 ## SQ-TP-22b2 | allow_interdimensional_travel = false (restart)
+@family server/data/gameplay
+@feature immersive_portals
 bootexpect Done \(
 shell grep -E "^allow_" config/tempad-common.toml; cat kubejs/data/tempad/tags/dimension_type/*.json
 > pbot spawn qa 0.5 -60 0.5 minecraft:overworld survival
@@ -16,6 +18,8 @@ waitlog \[ztp\] open 20
 expect \[ztp\] open .*"Hell Spot".* -> message ".*" key entity\.tempad\.timedoor\.fail\.interdimensional chronons 6000 -> 6000
 
 ## SQ-TP-22c2 | intradimensional_travel_not_supported tag (overworld), allow_intradimensional_travel = true
+@family server/blocks/gameplay
+@feature immersive_portals
 > ztp open qa tempad:default Far East
 waitlog \[ztp\] open .*Far 20
 expect \[ztp\] open .*"Far East".* -> message ".*" key entity\.tempad\.timedoor\.fail\.intradimensional chronons 6000 -> 6000

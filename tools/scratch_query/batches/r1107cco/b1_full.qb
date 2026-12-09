@@ -5,6 +5,8 @@
 pace 2
 
 ## SQ-CCO-01 | no mixin or class error, every optional mod's mixins applied, no other Creative jar loaded
+@family server/load/tech
+@feature creative_engineering
 # 'Error loading class' WARNs are third-party mixin configs probing absent mods (Quark -> Lootr ConfigManager): not ours
 bootreject Mixin apply failed|InvalidMixinException|outside the tested range|^(?!.*Error loading class).*(ClassNotFoundException|NoClassDefFoundError)
 bootreject creativecompat|creativecalendar|creativeengineering|creativeequipment|creativemagic|creativedelight|creativebrewing
@@ -15,6 +17,8 @@ kjsreject (?i)error
 look Done( \(|) line present, the Common startup files loaded line (`creativecommon: N files loaded`) in logs/kubejs/startup.log
 
 ## SQ-CCO-02 | Better Beacons present: its potions registered; effects work with only Common
+@family server/data/tech
+@feature creative_engineering
 > pbot spawn s5pb1 0 70 0 minecraft:overworld creative
 > effect give s5pb1 creativecommon:magic_resistance 30 0
 > data get entity s5pb1 ActiveEffects
@@ -25,6 +29,8 @@ reject (Unknown (item|block|block type|entity|effect)|Incorrect argument for com
 bootreject \[CE potions\] .* not present
 
 ## SQ-CCO-03 | WorldEdit present: the state-id skip does not break world edit
+@family server/blocks/tech
+@feature creative_engineering
 > execute at s5pb1 run fill ~ 69 ~ ~4 69 ~4 minecraft:stone
 > execute at s5pb1 run say CCO03 fill done
 expect CCO03 fill done
@@ -32,6 +38,8 @@ bootreject WorldEditSkipStateId|BlockStateIdAccess
 look //pos1 and //set stone from the console is not possible (needs a player); run //set with the bot or a client when a window is up, else the fill above stands as the check
 
 ## SQ-CCO-04 | Common's default config is written fresh, no pack lists
+@family server/load/tech
+@feature creative_engineering
 shell grep -nE "^\s*(overrides|removed|gravityLimitDimensions|enabled|disabled) =" config/creativecommon-common.toml
 shell test -f config/creativecommon-common.toml && echo CCO04 config present
 look shell.txt: config present and overrides = [], removed = [], gravityLimitDimensions = true, [advancements] enabled = true, [creative_menu] disabled = false (the shell output is not in the server log)

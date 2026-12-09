@@ -2,6 +2,8 @@
 pace 1
 
 ## SQ-MELT-09b-rareice2 | rare-ice:rare_ice roofed beside a sea lantern: kept at vanillaLightMelting false (redirect applies); melts after the srv toml says true (config refresh)
+@family server/blocks/gameplay
+@feature melting
 > forceload add 2400 2400 2431 2431
 > fill 2420 -61 2410 2424 -58 2414 minecraft:stone
 > setblock 2422 -60 2412 rare-ice:rare_ice
@@ -27,6 +29,8 @@ expect MELT09b-rareice-melted-on$
 look kept 60 s at false; melted (watch tick) after the edit to true; toml back to false at the end
 
 ## SQ-HH-1546c2 | netherite + tilling area till, each cell watched from before the use (randomTickSpeed 0: bare tilled end stone reverts on a random tick)
+@family server/player/farming
+@feature hearth_and_harvest
 > gamerule randomTickSpeed 0
 > fill 645 -61 530 647 -61 532 minecraft:end_stone
 > fill 645 -60 530 647 -59 532 minecraft:air

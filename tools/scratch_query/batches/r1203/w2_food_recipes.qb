@@ -4,6 +4,7 @@
 
 @@section 1
 @@title W2 food recipes, tags and values (r1203)
+@@family server/data/food
 @@date 2026-12-03
 @@jars creativecommon creativedelight creativedevtools
 @@prep difficulty=peaceful spawn-monsters=false spawn-animals=false spawn-npcs=false
@@ -191,6 +192,7 @@ expect verb=rdetail id=creativedelight:baking/greenpie serializer=\S+ result=hos
 reject (\[cdevtest\] .*(done=0|error=)|Unknown (item|block|block type|entity)|Incorrect argument for command|Unknown or incomplete command)
 
 ## SQ-W2FR-04 | Vintage Delight recipes: vine tiles, jars, pizzas, brews, hats, peppers
+@family server/data/farming
 @group A
 @commands `/cdevtest rdetail`, `makes`, `reg`
 @pass as the Vintage test list; pizzas follow food_families.md (one shaped recipe, one assembly, no oven recipe)

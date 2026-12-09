@@ -3,6 +3,7 @@
 pace 0.5
 
 ## P3-R0 | setup: forceload the shifted area, bot m3r, build roofed cases, controls; randomTickSpeed 1000 120 s
+@family server/blocks/pack
 > forceload add 2144 1984 2271 2143
 > gamerule randomTickSpeed 3
 sleep 3
@@ -229,6 +230,8 @@ waitlog \[zmelt\] show done 30
 look start states; controls: open ones may melt (Serene Seasons), roofed ones must not
 
 ## SQ-MELT-01r | roofed rerun
+@family server/load/gameplay
+@feature melting
 > execute if block 2151 -61 2000 minecraft:water[level=0] run say SQ-MELT-01r-ice_water
 > execute if block 2149 -61 2000 minecraft:air run say SQ-MELT-01r-snowblock_air
 > execute if block 2150 -61 2001 minecraft:air run say SQ-MELT-01r-powder_air
@@ -241,12 +244,16 @@ expect SQ-MELT-01r-layer_air$
 expect SQ-MELT-01r-salt_kept$
 
 ## SQ-SALT2-06r | roofed rerun
+@family server/load/food
+@feature salt
 > execute if block 2151 -61 2024 minecraft:water[level=0] run say SQ-SALT2-06r-ow_ice_water
 > execute if block 2150 -61 2025 minecraft:air run say SQ-SALT2-06r-ow_snow_air
 expect SQ-SALT2-06r-ow_ice_water$
 expect SQ-SALT2-06r-ow_snow_air$
 
 ## SQ-MELT-02r | roofed rerun
+@family server/load/gameplay
+@feature melting
 > execute if block 2183 -61 2000 minecraft:water run say SQ-MELT-02r-fire_ice3_water
 > execute if block 2176 -61 2000 minecraft:ice run say SQ-MELT-02r-fire_ice4_ice
 > execute if block 2180 -61 2003 minecraft:air run say SQ-MELT-02r-fire_snow3_air
@@ -291,6 +298,8 @@ expect SQ-MELT-02r-magma_snow4_snow$
 expect SQ-MELT-02r-unlit_ice1_ice$
 
 ## SQ-MELT-03r | roofed rerun
+@family server/load/gameplay
+@feature melting
 > execute if block 2214 -61 2000 minecraft:water run say SQ-MELT-03r-src_ice4_water
 > execute if block 2205 -61 2000 minecraft:ice run say SQ-MELT-03r-src_ice5_ice
 > execute if block 2216 -61 2012 minecraft:water run say SQ-MELT-03r-flow_ice4_water
@@ -301,6 +310,8 @@ expect SQ-MELT-03r-flow_ice4_water$
 expect SQ-MELT-03r-cauldron_ice4_water$
 
 ## SQ-MELT-06r | roofed rerun
+@family server/load/gameplay
+@feature melting
 > execute if block 2243 -61 2000 minecraft:water run say SQ-MELT-06r-torch_ice3_water
 > execute if block 2236 -61 2000 minecraft:ice run say SQ-MELT-06r-torch_ice4_ice
 > execute if block 2240 -61 2003 minecraft:air run say SQ-MELT-06r-torch_snow3_air
@@ -359,6 +370,7 @@ expect SQ-MELT-06r-jellytorch_ice1_ice$
 expect SQ-MELT-06r-brazierunlit_ice1_ice$
 
 ## P3-RC | controls: roofed kept; open recorded
+@family server/load/pack
 > execute if block 2210 -61 2090 minecraft:ice run say P3-RC-ice_roof_kept
 > execute if block 2214 -61 2090 minecraft:snow run say P3-RC-snow_roof_kept
 > execute if block 2210 -61 2100 minecraft:ice run say P3-RC-ice_open_kept

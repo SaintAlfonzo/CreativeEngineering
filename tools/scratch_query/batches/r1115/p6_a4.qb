@@ -3,6 +3,8 @@
 pace 1
 
 ## SQ-SY-15c | Fortune control: coal ore and melon rolled with no tool, a Fortune III diamond pickaxe and a Fortune III hoe
+@family server/blocks/farming
+@feature crop_yields
 > setblock 1020 -60 1000 minecraft:coal_ore
 > syt roll 1020 -60 1000 600 none
 > syt roll 1020 -60 1000 600 minecraft:diamond_pickaxe@fortune=3

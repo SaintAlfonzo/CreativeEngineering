@@ -4,6 +4,8 @@
 
 @@section 1
 @@title SQ-HR raspberries, 2026-10-31 ([hearth_and_harvest.md](../hearth_and_harvest.md) 4.1, HNH-03, HNH-04, HNH-34 to HNH-37)
+@@family server/player/farming
+@@feature hearth_and_harvest
 @@date 2026-10-31
 @@jars creativedelight
 @@sources feature_writeup/hearth_and_harvest.md
@@ -15,6 +17,7 @@
 @@text
 @@table
 ## SQ-HR-01 | raspberry member loads
+@family server/data/farming
 @group A
 @commands Boot; grep `latest.log` for `hearthandharvest`, `raspberr`, `Error occurred while handling event`
 @pass member `hearthandharvest` loads; no missing model / texture for `hearthandharvest:raspberry_bush`; no error in `hearthandharvest/*.js`; recipe `creativedelight:...raspberry_pips_from_raspberry` loaded; watering can still registers
@@ -92,6 +95,7 @@ count Test passed == 2
 reject no such bot|No player was found|That position is not loaded
 
 ## SQ-HR-04 | tags; fox eats from the bush
+@family server/entities/farming
 @group A
 @commands `/cdevtest tagsof` raspberry and pips; a fox with an empty mouth in a roofed glass pen with an age 3 bush, its mouth read every 4 s for 100 s (a fox eats what it holds after 30 s)
 @pass tags hold the items; the fox empties the bush to age 1 and holds a raspberry
@@ -123,6 +127,7 @@ expect Test passed
 reject \[cdevtest\] .*done=0|That position is not loaded|No entity was found
 
 ## SQ-HR-05 | wild raspberry patches in forest
+@family server/worldgen/features
 @phase worldgen
 @group B
 @commands New world, seed 8675309; `/cdevtest tag biome creativedelight:wild_crops/raspberry`; 450 chunks at x -560 to -321, z 240 to 719 (339 of them in the rule's biomes: forest, plains, birch taiga, old growth birch), `/cdevtest ages` of the bush over it in 32 boxes of 60x60
@@ -182,6 +187,7 @@ reject verb=ages .*skipped_columns=[1-9]
 reject \[cdevtest\] .*(done=0|error=)
 
 ## CQ-HR-06 | raspberry bush ages and WTHIT growth line
+@family client/tooltips/farming
 @group client
 @commands Look at the bush through its four ages with WTHIT; hover the pips; walk into the bush
 @pass art matches upstream (cutout, no black faces); growth line, "Mature" at age 3; season line on the pips; slowed, no damage

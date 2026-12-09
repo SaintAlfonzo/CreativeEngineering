@@ -6,6 +6,8 @@
 pace 1
 
 ## SQ-MELT-06b | part 2: vanillaLightMelting true: ice touching a sea lantern melts (vanilla light melt back)
+@family server/blocks/gameplay
+@feature melting
 shell grep -nE "vanillaLightMelting" config/creativecommon-common.toml
 bootexpect \[melting\] tags:
 > pbot spawn m3 2060 -60 2060 minecraft:overworld survival

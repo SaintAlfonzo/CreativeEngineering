@@ -3,6 +3,8 @@
 pace 1
 
 ## SQ-HH-328b | corn maze census centred on the locate point (seed 424242, maze at -3408 -639)
+@family server/blocks/farming
+@feature hearth_and_harvest
 > forceload add -3456 -688 -3360 -592
 sleep 20
 > zhh2 countset -3448 50 -679 -3368 110 -599 corn_delight:corn_crop,minecraft:oak_fence,minecraft:chest,lootr:lootr_chest

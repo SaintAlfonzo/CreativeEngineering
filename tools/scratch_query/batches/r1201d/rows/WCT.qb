@@ -4,6 +4,8 @@
 
 @@section 1
 @@title SQ-WCT watering can tiers, 2026-10-31 ([hearth_and_harvest.md](../hearth_and_harvest.md) 4.0, HNH-38 to HNH-44)
+@@family server/player/food
+@@feature hearth_and_harvest
 @@date 2026-10-31
 @@jars creativedelight
 @@sources feature_writeup/hearth_and_harvest.md
@@ -16,6 +18,7 @@
 @@text
 @@table
 ## SQ-WCT-01 | six watering can ids, recipes
+@family server/data/farming
 @group A
 @commands Boot; grep latest.log for `hearthandharvest`, `watering_can`, `Error occurred while handling event`, `duplicate`
 @pass six can ids registered once; recipes `creativedelight:...watering_can` and the five `smithing/..._watering_can` loaded; no error
@@ -37,6 +40,7 @@ count verb=item item=hearthandharvest:([a-z]+_)?watering_can == 6
 reject verb=\S+ .*done=0
 
 ## SQ-WCT-02 | cauldron fills by tier
+@family server/player/farming
 @group A
 @commands `/fill ~ ~ ~ ~ ~ ~ minecraft:water_cauldron[level=3]`; bot holds `hearthandharvest:watering_can`, uses it on the cauldron; `data get entity <bot> SelectedItem`; `/execute if block ~ ~ ~ minecraft:water_cauldron[level=2]`. Repeat with `diamond_watering_can` (level 3 -> 1), `netherite_watering_can` (-> `minecraft:cauldron`), and an empty `diamond_watering_can` on `level=1`, an empty `netherite_watering_can` on `level=2`
 @pass WaterLevel 8, cauldron level 2; diamond WaterLevel 20, level 1; netherite WaterLevel 32, empty cauldron; diamond on level 1: WaterLevel 10, empty cauldron; netherite on level 2: WaterLevel 21, empty cauldron

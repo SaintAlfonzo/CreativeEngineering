@@ -4,6 +4,8 @@
 
 @@section 1
 @@title CQ-LTC Loading tip bar settings moved to a per-client file, 10 s default, 2026-11-08 ([loading_tips.md](../loading_tips.md))
+@@family client/screens/interface
+@@feature loading_tips
 @@date 2026-11-08
 @@sources feature_writeup/loading_tips.md
 @@code development/creativeCommon/src/main/java/com/SaintAlfonzo/creativecommon/loadingtips development/creativeCommon/src/main/java/com/SaintAlfonzo/creativecommon/CommonClientConfig.java#loading,cycle development/creativeCommon/src/main/java/com/SaintAlfonzo/creativecommon/CreativeCommon.java#CommonClientConfig config/creativecommon-client.toml

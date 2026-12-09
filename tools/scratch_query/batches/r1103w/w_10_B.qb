@@ -3,6 +3,8 @@
 pace 2
 
 ## SQ-FTW-02-off | ftw_off: item entities after 120 s, about the eval's 672
+@family server/perf
+@feature perf
 bootexpect Done \(
 shell grep -nE '^\s*firstTickWater = false' config/creativeworldgen-common.toml
 sleep 120

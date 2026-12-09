@@ -6,6 +6,8 @@
 pace 2
 
 ## SQ-PWG-12 | P2 jar loads with the grid base registries, wire types, no mixin or data errors
+@family server/data/tech
+@feature power_grid
 bootexpect Power grid starting, prepare to be electrocuted \(1\.19\.2 port, phase 2\)
 bootexpect Loaded 5 wire types
 bootreject (WARN|ERROR).*(Mixin apply failed|Mixin.*powergrid.*(error|failed)|InvalidInjectionException|InvalidMixinException|powergrid\.mixins\.json)
@@ -30,6 +32,8 @@ expect \[zpwg\] ns powergrid sound_event: [1-9]
 > give @p powergrid:wire
 
 ## SQ-PWG-13 | powergrid command, performance counter, reload re-reads wire types
+@family server/load/tech
+@feature power_grid
 > powergrid debug problems
 > powergrid performance get NetSolve
 sleep 3
@@ -43,11 +47,15 @@ shell echo "wiretypes $(grep -c 'Loaded 5 wire types' logs/latest.log)"
 reject \[(Server thread|Worker-Main-\d+)/ERROR\]
 
 ## SQ-PWG-SETUP | forceload the test area (not a row)
+@family server/setup
+@feature power_grid
 > forceload add 990 990 1060 1090
 > time set noon
 sleep 5
 
 ## SQ-PWG-14 | 12 V into 10 ohm loop reads V, I, Vr; 5 wires
+@family server/blocks/tech
+@feature power_grid
 > zpwgg loop 1000 -60 1000 12 36
 waitlog \[zpwgg\] done 30
 sleep 3
@@ -61,6 +69,8 @@ reject /ERROR\]
 look read line: I within 1 % of 12/(10+Rwires), Vr within 1 % of I x 10
 
 ## SQ-PWG-16 | 1 ohm load on a 24-block copper wire: R=0.018 and drop = I x Rwires
+@family server/blocks/tech
+@feature power_grid
 > zpwgg loop 1000 -60 1010 12 27 powergrid:wire 24
 waitlog \[zpwgg\] done 30
 sleep 3
@@ -72,6 +82,8 @@ sleep 1
 look the 24-block wire line shows R=0.018; read drop (V - Vr) within 1 % of I x Rwires
 
 ## SQ-PWG-18a | Overheated Component: both current gauges overheat and stay blocks (destroy halves in pwg2b / pwg2c; default chance is 0.25)
+@family server/data/tech
+@feature power_grid
 > zpwgg loop 1000 -60 1030 12 18 powergrid:iron_wire
 waitlog \[zpwgg\] done 30
 > zpwgg loop 1000 -60 1040 12 18 powergrid:iron_wire
@@ -89,6 +101,8 @@ expect Unknown item 'powergrid:overheated_component'
 reject (?i)explo
 
 ## SQ-PWG-17 | overheat loop: a wire overheats, burnt wires removed, drop nothing
+@family server/blocks/tech
+@feature power_grid
 > zpwgg overheat 1000 -60 1020
 waitlog \[zpwgg\] done 30
 repeat 10
@@ -105,6 +119,8 @@ reject /ERROR\]
 look the wires count drops after overheated=true; read after shows I=0 or lower, no exception
 
 ## SQ-PWG-21 | loop across two chunks; unload the resistor's chunk, reload it
+@family server/blocks/tech
+@feature power_grid
 > zpwgg loop 1000 -60 1070 12 36 powergrid:wire 20
 waitlog \[zpwgg\] done 30
 sleep 3
@@ -125,6 +141,8 @@ reject (Exception|/ERROR\])
 look three reads: first ~1.19 A; second open-loop or last value (record which); third within 1 % of the first and wires=5
 
 ## SQ-PWG-19 | insulated copper and golden wire loops read like copper
+@family server/blocks/tech
+@feature power_grid
 > zpwgg loop 1000 -60 1050 12 36 powergrid:insulated_copper_wire
 waitlog \[zpwgg\] done 30
 > zpwgg loop 1000 -60 1060 12 36 powergrid:golden_wire
@@ -139,6 +157,8 @@ count \[zpwgg\] read V=12(\.0)? I=1\.(19|2)\S* .*wires=5 == 2
 reject (Exception|/ERROR\])
 
 ## SQ-PWG-23 | P2 item ids exist
+@family server/blocks/tech
+@feature power_grid
 > zpwg ns powergrid
 waitlog \[zpwg\] done 30
 expect \[zpwg\] ns powergrid item: .*powergrid:copper_cord
@@ -149,6 +169,8 @@ expect \[zpwg\] ns powergrid item: .*powergrid:electrical_gizmo
 shell echo "recipe errors naming powergrid: $(grep -iE 'Error parsing recipe|Parsing error loading recipe' logs/latest.log | grep -c powergrid)"
 
 ## SQ-PWG-20a | before the stop: reads of the loops at Z 1000 and 1010
+@family server/blocks/tech
+@feature power_grid
 > zpwgg read 1000 -60 1000
 waitlog \[zpwgg\] done 30
 > zpwgg read 1000 -60 1010 24

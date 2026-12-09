@@ -10,6 +10,8 @@ pace 2
 
 @@section 1
 @@title r1206pr world generation stress with Distant Horizons
+@@family server/perf
+@@feature perf_stress
 @@phase worldgen
 @@date 2026-12-06
 @@reviewed 2026-12-06

@@ -3,6 +3,8 @@
 
 @@section 1
 @@title S2 Devtools, Calendar and Botany Pots (r1205)
+@@family server/data/farming
+@@feature botany_pots
 @@date 2026-12-04
 @@jars creativecommon creativedevtools creativecalendar creativedelight creativebrewing
 @@reviewed 2026-12-04
@@ -24,6 +26,8 @@ shell python3 -I -c "import json,sys; d=json.load(open(sys.argv[1]))['display'];
 reject (\[cdevtest\] .*(done=0|error=)|Unknown or incomplete command|Incorrect argument for command)
 
 ## SQ-CAL-10 | Creative Calendar: season, calendar day and world day kept across a save and restart
+@family server/jarsets/gameplay
+@feature creative_calendar
 @group A
 @commands Daylight cycle off; `/ccaltime date add 1 month`; `/ccaltime date` and `/season get` captured; `save-all flush`; restart; the same two commands must print the captured values
 @pass After the restart `[time] Year Y, SEASON, day D of 8` and `(world day N)` equal the captured ones and `/season get` names the same season and day; wine ages follow the world day (SQ-CAL-07). Client half (SeasonHUD shows the same date) is not covered here
@@ -52,6 +56,8 @@ waitlog Current season is {CALS}, 60
 reject Unknown or incomplete command|Incorrect argument for command
 
 ## SQ-CDV-10 | Devtools debug probes: block-state range file on a dedicated server, LevelRandom probe without errors, both off again
+@family server/jarsets/pack
+@feature creative_devtools
 @group A
 @commands `[debug.block_state_sync] enabled = true` and `[debug.level_random] probe = true` in `config/creativedevtools-common.toml`, restart; read the log and `logs/cdev_block_state_ranges_server.txt`; both back to false, restart
 @pass `[CE block-state sync] wrote .../cdev_block_state_ranges_server.txt` and the file is not empty; no `[LevelRandomProbe]` line other than `off-thread` WARNs and no exception naming it; after the revert both keys read false

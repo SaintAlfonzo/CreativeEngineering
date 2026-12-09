@@ -4,6 +4,8 @@
 
 @@section 1
 @@title SQ-CDJ5 Creative Delight nests the five ports (plan G steps 1 to 3), 2026-11-02 ([plan_creative_delight.md](../plan_creative_delight.md) H; [creative_delight.md](../creative_delight.md) 38.4; [display_delight.md](../display_delight.md) 6 DDP-01, DDP-13; [vintage_delight.md](../vintage_delight.md) 2026-11-02 history; TODO `creativedelight/members #1`, `#35`, `framework #4`, `#6`)
+@@family server/jarsets/food
+@@feature creative_delight display_delight vintage_delight
 @@date 2026-11-02
 @@jars creativecommon creativedelight creativeworldgen
 @@sources feature_writeup/old_plans_need_execute/plan_creative_delight.md feature_writeup/creative_delight.md feature_writeup/display_delight.md feature_writeup/vintage_delight.md
@@ -99,6 +101,7 @@ waitlog Saved the game 120
 look shell: five "is loaded from ... backported" member lines (Display, Fungi, Miner's, Veggies, Vintage); 12 blocks placed at home+offsets (README.txt)
 
 ## SQ-CDJ-09 | CD jar nests 20 members; five port items exist
+@family server/entities/farming
 @reviewed 2026-11-30
 @group A (Boot 1)
 @commands Boot; `grep -nE "\[creativedelight\] members:\|NOT loaded\|not from the Creative Delight jar\|not nested" logs/latest.log`; `grep -ciE "error\|exception" logs/latest.log` against the last r1101 boot; `ls OUT/srv/mods \| grep -i backported` (must be empty); `/give @p` one item each: `veggiesdelight:cauliflower`, `vintagedelight:cheese_slice`, `fungidelight:inky_cap_mushroom`, `miners_delight:cave_carrot`, `displaydelight:abd_duck_noodles`; after `/dumpall` count `OUT/srv/kubejs/exported/items_by_mod/<ns>.json` items
@@ -302,6 +305,7 @@ shell f=$(ls -t crash-reports/*.txt 2>/dev/null | head -1); [ -n "$f" ] && { ech
 look the crash report / log blames only Miner's Delight (Creative Delight) (Suspected Mods: creativedelight or miners_delight), no other mod named as the cause
 
 ## SQ-CDFW-10 | tool_dict.js / misc_dict.js load without a thrown check
+@family server/jarsets/gear
 @group A (Boot 1)
 @commands `grep -nE "tool_dict\|misc_dict" logs/kubejs/startup.log logs/latest.log \| grep -iE "error\|throw\|missing\|warn"`; `/kubejs eval Object.keys(global.tool).length` and `global.misc` (or a startup print)
 @pass no error or warning naming `tool_dict.js` / `misc_dict.js`; tool and misc key counts printed by the shell step from the dict source files (105 tool keys, 227 misc keys on 2026-11-23; plan E1 said 108 tool, 3 keys were dropped since); no `[item_dict]` missing key added by them
@@ -342,6 +346,7 @@ look rows/SQ-CDFW-11.shell.txt: no LOST veggiesdelight: recipe, tag or loot id a
 @@text
 @@table
 ## SQ-CDJ-12 (I8)
+@family server/load/farming
 @group A
 @commands boot; `grep -nE "\[creativedelight\] members:\|NOT loaded\|not nested" logs/latest.log`; `unzip -l mods/creativedelight-1.0.0.jar \| grep jarjar/backported`
 @pass 21 members (the line ends with 20 commas), none `NOT loaded`; nested `backportedVeggies-1.9.2-ce-19.2-`, `backportedVintage-0.1.6-ce-19.2-`, `backportedFungi-1.3-ce-19.2-`, `backportedMiners-1.4.5-ce-19.2-`, `backportedDisplay-1.7.0-ce-19.2-` (any build number: 2026-11-20 had Veggies -05, Vintage -18, Fungi -02, Miner's -06, Display -03); error count not above the r1102 Boot 1
@@ -356,6 +361,7 @@ shell echo "errors: $(grep -c ERROR logs/latest.log)"; true
 look error count not above the r1102 Boot 1 (run doc); a newer nested member build than the pass cell names is fine (note it)
 
 ## SQ-CDJ-05 / SQ-DDP-01 rerun (I1)
+@family server/load/farming
 @group A, any world (the removed-id drop lines need the SQ-CDJ-11 Boot 0 world)
 @commands as SQ-CDJ-05 (patcherMod 13:04 in `OUT/srv/mods/`); `grep -nE "\[swaps\]\|Unidentified\|od_plated_baked_tentacle" logs/latest.log`
 @pass the `[swaps] N list file(s): ... M removed id(s)` summary line is logged (the swap lists have grown since 2026-11-02: 37 files, 26 removed ids on 2026-11-20); no `Unidentified mapping`; on the SQ-CDJ-11 Boot 0 world also `[swaps] minecraft:block: N removed id(s) dropped` and the same for `minecraft:item` (a fresh world drops none: no such line); the rest of SQ-CDJ-05 as before (blocks, contents, region diff empty apart from the one plate)
@@ -368,6 +374,7 @@ shell grep -nE "\[swaps\]|Unidentified|od_plated_baked_tentacle" logs/latest.log
 look on a fresh world no "removed id(s) dropped" line is expected; on the SQ-CDJ-11 Boot 0 world one per minecraft:block and minecraft:item; the rest of SQ-CDJ-05 as before: rerun SQ-CDJ-05's steps on the Boot 0 world
 
 ## SQ-MDP-13 rerun (I3)
+@family server/data/food
 @group A
 @commands as SQ-MDP-13; `/zq makes miners_delight:cave_hamburger`
 @pass count 12 (was 11: Cave Hamburger back); recipe `creativedelight:shapeless/cave_hamburger`: bread tag, crunchy bar or vegan patty, smoked bat wing, two slots of `rusticdelight:calamari` or brown mushroom
@@ -396,6 +403,7 @@ reject \[cdevtest\] verb=\S+ .*error=
 @superseded duplicate of SQ-MDP-16 (RD.qb)
 
 ## SQ-LOOT-FD1 (I5 side effect)
+@family server/data/food
 @group A
 @commands 300 x `/loot spawn ~ ~ ~ loot farmersdelight:chests/fd_village_plains_house` and the same for `fd_shipwreck_supply`; count crates and bags
 @pass some rolls give `farmersdelight:cabbage_crate`, `tomato_crate`, `onion_crate`, `rice_bag` (or the carrot/potato/beetroot crates) where loose ones were; no error naming `farmersdelight:chests` in `logs/kubejs/server.log`
@@ -417,6 +425,7 @@ look crates and bags show where loose crops were in both tables (counts per id i
 reject \[cdevtest\] verb=\S+ .*error=
 
 ## SQ-MDP-18 (I7)
+@family server/entities/food
 @group A
 @commands `/give` the bot a netherite knife; `/summon minecraft:spider` on fire (`/summon minecraft:spider ~ ~ ~ {Fire:200s}`) 20 times and kill each with the knife while burning; 20 more not burning
 @pass burning: `miners_delight:cooked_arthropod` drops, never `miners_delight:arthropod`; not burning: raw arthropod 1 to 3
@@ -435,6 +444,7 @@ look drops lines: the first (burning) has cooked_arthropod and no raw miners_del
 reject \[cdevtest\] verb=\S+ .*error=
 
 ## SQ-VTD8-01 (rewritten, I2)
+@family server/entities/food
 @group A
 @commands CD `[vintage.pickling_jar] remainderBuffer = true`, `stallWhenFull = true` (the defaults); place a jar; `/data merge block` slots 0-3 with 3 garlic cloves each (`Count:3b`; fermented garlic honey is 4 cloves + 1 honey bottle) and slot 4 with 3 honey bottles; tick warp one recipe time (600) at a time; `/data get block` after each
 @pass three batches finish: 3 fermented garlic honey in slot 7; slots 0-3 lose exactly 1 each per batch (3, 2, 1, 0); slot 4 loses 1 honey per batch; 3 glass bottles in slot 9
@@ -523,6 +533,7 @@ look (c) slot 7 holds 3 fermented garlic honey, slot 9 stays 64 glass bottles, e
 edit python3 "$INST/tools/scratch_query/qrun.py" toml config/creativedelight-common.toml vintage.pickling_jar stallWhenFull true
 restart
 ## SQ-VTD8-03 (Vintage -18, strict per slot)
+@family server/blocks/food
 @group A
 @commands place a jar; (a) `/data merge block` slots 0-4 with 1 cucumber each and slot 5 with 1 salt (pickle: 5 cucumbers + salt); (b) slots 0-2 with 2 cucumbers each, slot 3 with 1 salt (6 cucumbers in 3 slots); (c) slots 0-4 with 3 cucumbers each, slot 5 with 3 salt; wait the recipe time + 20 t after each, `/data get block`
 @pass (a) 5 pickles in slot 7, slots 0-5 empty; (b) no batch, progress 0, slots unchanged; (c) three batches, each slot loses exactly 1 per batch (3, 2, 1, 0), 15 pickles

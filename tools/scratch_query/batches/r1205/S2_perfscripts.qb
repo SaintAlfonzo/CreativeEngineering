@@ -6,6 +6,8 @@
 
 @@section 1
 @@title S2 server perf scripts: dump, report, redaction, clean stop (r1205)
+@@family server/perf
+@@feature perf
 @@date 2026-12-04
 @@jars creativecommon
 @@reviewed 2026-12-04

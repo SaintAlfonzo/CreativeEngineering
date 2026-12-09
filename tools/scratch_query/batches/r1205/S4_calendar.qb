@@ -4,6 +4,8 @@
 
 @@section 1
 @@title S4 calendar presets and master switch across boots (r1205)
+@@family server/jarsets/gameplay
+@@feature time
 @@date 2026-12-04
 @@reviewed 2026-12-04
 @@jars creativecalendar creativedevtools
@@ -14,6 +16,7 @@
 @@prep boot=3: toml creativecalendar-common.toml time enabled false
 
 ## SQ-TI-03 | Boot 1: the Serene Seasons server file as the pack pushed it (baseline for SQ-TI-04, -05)
+@family server/load/gameplay
 @group A
 @commands copy the world's `serverconfig/sereneseasons-server.toml` aside
 @pass the file exists and was copied
@@ -47,6 +50,8 @@ look Better Days' own values apply (its toml's day / night lengths in the shell.
 
 @@section 2
 @@title S4 calendar with a 5-minute day (r1205)
+@@family server/blocks/gameplay
+@@feature time
 @@date 2026-12-04
 @@reviewed 2026-12-04
 @@jars creativecalendar creativedevtools

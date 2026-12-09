@@ -15,6 +15,7 @@
 pace 1
 
 ## SQ-RAR-00 | setup: forceload, bots next to each fixture (not a test row)
+@family server/setup
 bootexpect Done \(
 > forceload add 30980 29980 31080 30060
 > forceload add 31100 30080 31140 30120
@@ -31,6 +32,8 @@ sleep 3
 expect cdevperfbot ok
 
 ## SQ-HH-1551b | part 2: with hopsRequireFarmland false, hops on dirt grow (fresh plant, bot H 5 blocks away)
+@family server/blocks/farming
+@feature hearth_and_harvest
 shell grep -nE "hopsRequireFarmland|carryTicks" config/hearthandharvest-common.toml
 > setblock 31072 -61 30050 minecraft:dirt
 > setblock 31072 -60 30051 minecraft:stone
@@ -45,6 +48,8 @@ count Test passed >= 2
 reject Test failed
 
 ## SQ-HH-1555h | hops column stops at height 5: a 7th lattice stays empty (fresh column, bot H 10 blocks away)
+@family server/blocks/farming
+@feature hearth_and_harvest
 > setblock 31074 -61 30054 minecraft:dirt
 > fill 31074 -60 30055 31074 -53 30055 minecraft:stone
 > setblock 31074 -60 30054 hearthandharvest:hops[age=4,facing=north]
@@ -61,6 +66,8 @@ expect Test passed
 look count 6 (hops at -60 to -55), the top lattice at -54 still empty; a count of 1 now (a player is near) means the spread itself does not start
 
 ## SQ-WO-06r | sleeps in a storm by day (no timer), wakes after the storm (polled)
+@family server/blocks/mobs
+@feature wise_oak
 > time set noon
 > setblock 30090 -60 30020 mysticaloaktree:wise_oak
 > weather thunder 600
@@ -81,6 +88,8 @@ expect \[zwo\] 30090 -60 30020 .*state=(none|blinking)
 look the read before the clear: "Found no elements matching" = storm sleep (sleep_until 0), a number = it was a tired sleep that started before the sky darkened; first awake poll after the clear; a later sleeping poll with a sleep_until is a tired roll, not the storm
 
 ## SQ-HH-501d | diagnostic: theft with the default carry (1200 ticks); does the crow reach the nest late (TODO #68)
+@family server/entities/farming
+@feature hearth_and_harvest
 > fill 31107 -61 30087 31133 -47 30113 minecraft:glass hollow
 > fill 31108 -60 30088 31132 -48 30112 minecraft:air
 > kill @e[type=!player,x=31107,y=-62,z=30087,dx=26,dy=17,dz=26]

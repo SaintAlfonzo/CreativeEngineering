@@ -25,6 +25,7 @@
 pace 1
 
 ## SQ-C3F-setup | area, gamerules, bots (not a test row)
+@family server/setup
 > forceload add 1000 1000 1480 1080
 > gamerule doMobSpawning false
 > gamerule doDaylightCycle false
@@ -44,6 +45,8 @@ reject \[c3\] error
 look setup; three bots spawned; the tp-with-rotation line answers without error (aim method for the rows below)
 
 ## SQ-MG-22 | coffee bush on basalt breaks on its first random tick, wheat untouched, no Wither Roots
+@family server/blocks/food
+@feature item_merges
 > fill 1000 -61 1040 1004 -61 1040 minecraft:basalt
 > setblock 1002 -60 1040 farmersrespite:coffee_bush[half=lower]
 > setblock 1002 -59 1040 farmersrespite:coffee_bush[half=upper]
@@ -62,12 +65,16 @@ reject bstate .*wither
 look first bstate pair shows both halves of the bush, the second pair air; items: Rustic Delight coffee items or none
 
 ## SQ-AZW-03 | azalea log on the cutting board strips to the stripped log plus Immersive Weathering azalea bark
+@family server/blocks/gameplay
+@feature melting
 > zq rdetail azalea_log_to
 waitlog \[zq\] rdetail matching azalea_log_to: \d+ 30
 expect rdetail\+ [a-z_]+:[a-z_]+/azalea_log_to\S* results: .*immersive_weathering:quark/azalea_bark
 look the line for the quark:azalea_log input (not the hollow log) lists the stripped log and the bark (chance 0.5)
 
 ## SQ-BOT-03 | bone meal on a growing pot is not taken and does not speed growth (pot fertilizer recipe gone)
+@family server/player/farming
+@feature botany_pots
 > zq recipes botanypots:minecraft/fertilizer/bonemeal
 waitlog \[zq\] recipes matching botanypots:minecraft/fertilizer/bonemeal: 0 30
 > setblock 1060 -60 1060 botanypots:terracotta_botany_pot
@@ -83,6 +90,8 @@ expect block data: .*minecraft:wheat_seeds
 look both block reads hold dirt and wheat seeds with GrowthTime >= 0; the second GrowthTime is the first plus about 3 s of ticks (60), not a jump; if GrowthTime stays -1 the merge did not set the crop: note it (then a client row)
 
 ## SQ-FCK-09 | each of the 21 A12 feast cans has one recipe: its feast block item plus an empty can
+@family server/blocks/farming
+@feature bee_nests
 shell grep -h "\[cans\] registered" logs/kubejs/startup.log | cut -c1-200
 > zq makes creativedelight:canned_pizza
 waitlog \[zq\] makes creativedelight:canned_pizza: \d+ 30
@@ -173,6 +182,8 @@ count -> 1 canned_[a-z_]+ <- canned_goods:empty_can, [a-z_]+:[a-z_]+$ >= 21
 look 21 `makes ...: 1` lines; each rdetail line takes the empty can and one feast block item (Brewin' pizza, stuffed cantaloupe, dragon meat stew, ...); N in the shell line 307 as in the 11-12 pack log
 
 ## SQ-FCK-11 | Just a Well: a watering can fill drains the well, then it refills
+@family server/player/farming
+@feature bee_nests
 > setblock 1030 -60 1080 well:well
 > tp G 1030.5 -60 1078.5 0 30
 sleep 30
@@ -189,6 +200,8 @@ expect has the following entity data: .*WaterLevel
 look Amount falls by 1000 after the use (FillTick not wrapped between the two reads), the second SelectedItem has WaterLevel at the tier capacity, then Amount rises again; WaterLevel set with Amount unchanged = FAIL (farming/crops #30); no WaterLevel and use PASS = the click missed, note it
 
 ## SQ-FCK-13 | dispenser shears a full nest: 6 honeycomb, then 3 with the multiplier at 1 (read live)
+@family server/blocks/farming
+@feature bee_nests
 > setblock 1050 -60 1080 minecraft:dispenser[facing=east]{Items:[{Slot:0b,id:"minecraft:shears",Count:1b}]}
 > setblock 1051 -60 1080 minecraft:bee_nest[honey_level=5,facing=north]
 > setblock 1050 -60 1081 minecraft:redstone_block
@@ -211,6 +224,8 @@ shell sed 's/^\(\s*honeycombMultiplier = \)1/\12/' config/creativecommon-common.
 look the debug.log count is >= 1 (the watcher saw the edit); x6 again with a count >= 1 means the value is not read live (FAIL); count 0 = the edit was still not seen (batch)
 
 ## SQ-FCK-16 | sneaking bucket use: moisture unchanged by the click, water placed above as vanilla
+@family server/player/farming
+@feature bee_nests
 > fill 1028 -61 1032 1028 -61 1032 minecraft:farmland[moisture=0]
 > pbot spawn W 1028.5 -60 1032.5 minecraft:overworld survival
 sleep 2
@@ -228,6 +243,8 @@ expect bstate 1028 -60 1032 Block\{minecraft:water\}
 look `pbot use` PASS, farmland moisture 0 both times, water source above after the item use
 
 ## SQ-FCB-09 | survival break of cooking pot, copper pot, kettle keeps the contents in the item; leftover bottle drops loose (break half)
+@family server/blocks/food
+@feature kitchen
 > setblock 1060 -60 1050 farmersdelight:cooking_pot{Inventory:{Items:[{Slot:0b,id:"minecraft:carrot",Count:1b},{Slot:6b,id:"farmersdelight:vegetable_soup",Count:2b},{Slot:7b,id:"minecraft:bowl",Count:4b}]}}
 > zact break 1060 -60 1050 minecraft:iron_pickaxe keep
 waitlog \[zact\] done 20
@@ -250,6 +267,8 @@ expect has the following entity data: .*BlockEntityTag.*farmersrespite:green_tea
 look cooking pot item keeps slots 0, 6, 7 (carrot, soup, bowls); copper pot item keeps bone and lichen, the glass bottle (slot 7) drops loose beside it; kettle item keeps the leaves. Place-back, sneak pickup, creative break and the remainder-buffer bottle stay for a client run
 
 ## SQ-FCB-10 | removing the wall drops the hung skillet (wall-removal case only)
+@family server/player/food
+@feature kitchen
 > setblock 1074 -60 1031 minecraft:stone
 > fill 1074 -60 1030 1074 -58 1030 minecraft:air
 > item replace entity G weapon.mainhand with farmersdelight:skillet{display:{Name:'{"text":"PanC3"}'},Enchantments:[{id:"minecraft:sharpness",lvl:2s}]}
@@ -267,6 +286,8 @@ reject block entity.*(warn|error)|Skipping BlockEntity
 look the hung skillet goes (bstate air) and the dropped item is the named, enchanted skillet
 
 ## SQ-IP-01 | obsidian frames lit by flint, fire charge, lightning, sneak flint, small frame: no portal, crying obsidian + soul fire
+@family server/player/gameplay
+@feature item_physics
 > fill 1200 -60 1000 1203 -56 1000 minecraft:obsidian
 > fill 1201 -59 1000 1202 -57 1000 minecraft:air
 > fill 1210 -60 1000 1213 -56 1000 minecraft:obsidian
@@ -307,6 +328,8 @@ count bstate 12[0-4][01] -(60|58) 1000 Block\{minecraft:crying_obsidian\} >= 8
 look all ten edge-middle reads crying obsidian (corners stay obsidian: the converter takes only frame blocks beside the interior); soul fire inside each; small frame 1240 too (row: its portal blocks gone)
 
 ## SQ-PG-01a | flag on gun portal pairs: false where the partner is on a wall, true where it is on the floor (boot 1 half)
+@family server/blocks/gameplay
+@feature immersive_portals
 > fill 1290 -60 1040 1310 -50 1040 minecraft:stone
 > clear pg
 > give pg portalgun:portal_gun 1
@@ -330,6 +353,8 @@ waitlog \[c3\] portals: \d+ 20
 look wall-to-floor: the wall portal (partner on the floor) true, the floor portal (partner on a wall) false; normal on the floor portal is (0,1,0). The pair stays: c3_a2.qb reads it after the restart. If `shoot` fails (raytrace from the bot's eye misses), aim pitch/yaw is the batch fault
 
 ## SQ-IP-04 | gun portals go on logout and on dimension change; a new shot places a fresh pair
+@family server/blocks/gameplay
+@feature item_physics
 > fill 1340 -60 1040 1360 -50 1040 minecraft:stone
 > clear qa
 > give qa portalgun:portal_gun 1
@@ -372,6 +397,8 @@ waitlog \[c3\] portals: \d+ 20
 look `portals:` sequence 4, 2 (after logout), 4, 2 (after the Nether tp), 4 (pg's pair from SQ-PG-01a is the steady 2). The death-and-respawn case is not driven (perfBot respawn untested): leave for a client or a later row
 
 ## SQ-IP-05 | despawn at distance: stays at 120, gone within a beat at 140; 2 s beat; despawnDistance 0 never; offline owner at load (boot 2)
+@family server/blocks/gameplay
+@feature item_physics
 > zc3 portals
 > tp qa 1470 -60 1030
 sleep 12

@@ -1,5 +1,7 @@
 @@section 1
 @@title r1129pf id prefilter: which sample ids are registered
+@@family server/perf
+@@feature perf
 @@date 2026-11-29
 @@table
 ## PF-IDS | item replace per sample id

@@ -7,6 +7,8 @@
 
 @@section 1
 @@title r1206cs Frostbitten Backport and snow drift client checks
+@@family client/jei/pack
+@@feature creative_compat creative_worldgen frostbitten_backport
 @@phase client
 @@date 2026-12-06
 @@reviewed 2026-12-06
@@ -16,6 +18,7 @@
 @@table world
 
 ## FBB-01b | Frostbitten names and looks: WTHIT and JEI names, frost layer, baby texture
+@family client/jei/mobs
 @group client
 @client true
 @commands survival at noon then night; summon a Frostbitten (NoAI) and a baby one in front of the player; target read, shots; JEI search "Frostbitten"; tooltip names of the spawn egg, ice ball and sharp icicle
@@ -137,6 +140,7 @@ do {"macro": "clean_shot_end"}
 look FBB-07b owner: blocks_row shows the 26.4 textures; the WTHIT shots name Snow Bricks and Packed Ice Bricks; jei_* shots list the sets; place and break sounds by hand (26.4 packed ice sounds)
 
 ## FBB-10b | Icicle names and icon: WTHIT "Icicle" at length 1 and 2, "Thin Icicle" or "Thick Icicle" from 3; the 26.4-palette item icon
+@family client/tooltips/pack
 @group client
 @client true
 @commands a stone ceiling; set thin (frostbittenbackport:icicle) and thick (immersive_weathering:icicle placed with the item) columns of 1, 2, 3 and 5; target the bottom of each, WTHIT shots; tooltip of the icicle item
@@ -181,6 +185,7 @@ do {"macro": "clean_shot_end"}
 look FBB-10b owner: wthit_thin_1 and _2 read "Icicle", _3 and _5 "Thin Icicle"; thick columns (placed by hand with Immersive Weathering's icicle item, about half come out thick) read "Icicle" then "Thick Icicle"; the item icon colors
 
 ## CQ-FBB-09 | Ice crystal on packed ice chimes now and then; its look on floor, wall and ceiling
+@family client/world/pack
 @group client
 @client true
 @owner true
@@ -206,6 +211,7 @@ do {"macro": "clean_shot_end"}
 look CQ-FBB-09 owner: ice_crystals shows floor, wall and ceiling crystals facing out; listen for the chime by hand
 
 ## CQ-FBB-11 | Thin icicle base: the frosty collar on a long column, none on a short one
+@family client/world/pack
 @group client
 @client true
 @commands thin columns of 4 (one with attached=true at the top, one without) and of 2 under packed ice; shot
@@ -236,6 +242,7 @@ do {"macro": "clean_shot_end"}
 look CQ-FBB-11 owner: icicle_bases shows the collar at the top of the left column only (the block's own updates may recompute it: compare with the server row FBB-11 attached reads)
 
 ## CMP-53 | Frozen corpses: each look lying, frost follows the worn pieces, named "Frozen Corpse"
+@family client/world/food
 @group client
 @client true
 @commands summon frozen corpses: stray look with leather boots and an iron chestplate, Frostbitten look, Frostbitten with frost; shots; take the stray's boots, shot; then its chestplate, shot; target read
@@ -270,10 +277,11 @@ do {"macro": "clean_shot_end"}
 look CMP-53 owner: frozen_corpses shows the three looks lying; the stray shots lose leg frost, then arm frost; WTHIT names "Frozen Corpse" (a data edit may not resync the corpse look: if the frost stays, take the pieces by hand)
 
 ## CQ-CWG-12 | Snow drift shapes by eye (debugGlass), snowfield walk, buried ball cross-section, plants in snow
+@family client/world/worldgen
 @group client
 @client true
 @owner true
-@draft owner playtest: needs a fresh client world made with [worldgen.snow_drifts] debugGlass on (shapes, sizes, rarity, villages, spawn distance), then a second fresh world with it off (walk a snowfield, dig a ball, plants held in snow, cryosol and permafrost by F3); not scriptable by the capture driver beyond flying shots
+# owner playtest: needs a fresh client world made with [worldgen.snow_drifts] debugGlass on (shapes, sizes, rarity, villages, spawn distance), then a second fresh world with it off (walk a snowfield, dig a ball, plants held in snow, cryosol and permafrost by F3); not scriptable by the capture driver beyond flying shots
 @commands set debugGlass true in creativeworldgen-common.toml before the world is made; fly over snowy plains, a snowy taiga or grove, snowy slopes or peaks and the ice marsh; then a world with it off
 @pass CWG-12 to CWG-15 by eye (user_checks.md CWG-12): glass fields, patches, balls and mounds as plan_cold_sweat.md 6.6.1, none in villages or non-ruin structures, none within 128 blocks of spawn; rims 1 to 2 layers; balls flush; plants held in snow
 @fails SnowDriftFeature shapes and rates; the server rows CWG-12 to CWG-15 give the numbers

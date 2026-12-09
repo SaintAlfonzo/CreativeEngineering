@@ -4,6 +4,8 @@
 
 @@section 1
 @@title S1 bee nests (r1205)
+@@family server/worldgen/biomes
+@@feature bee_nests
 @@date 2026-12-04
 @@reviewed 2026-12-04
 @@jars creativeworldgen creativedevtools
@@ -64,6 +66,7 @@ reject (Exception|/ERROR\]).*(BeeNests|bee_nests|TreeFeature|BeehiveDecorator)
 reject Unknown or incomplete command|Incorrect argument for command
 
 ## SQ-BN-02 | Bee nests: grown oak saplings in a boosted plains biome with no flowers never carry a nest
+@family server/blocks/farming
 @group A
 @commands 30 oak saplings on grass, 6 apart, no flowers within 2; `/cdevtest randomtick` until they grow; count bee nests
 @pass BN-08: at least 20 oak trees grew (oak logs counted) and the box holds 0 `minecraft:bee_nest`

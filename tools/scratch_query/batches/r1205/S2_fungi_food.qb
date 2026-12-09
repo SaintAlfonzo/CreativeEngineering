@@ -4,6 +4,8 @@
 
 @@section 1
 @@title S2 Fungi Delight and food families (r1205)
+@@family server/player/food
+@@feature fungi_delight
 @@date 2026-12-04
 @@reviewed 2026-12-04
 @@jars creativecommon creativedelight
@@ -12,6 +14,7 @@
 @@prep difficulty=normal spawn-monsters=true spawn-animals=true spawn-npcs=true
 
 ## SQ-FGD-16 | Fungi Delight registry: 32 items, the blocks, 2 cows, 2 effects, 3 potions; no Fungi error at boot
+@family server/data/food
 @group A
 @commands `cdevtest reg item|block|entity|effect|potion ^fungidelight:`; boot log
 @pass items n=32, blocks n=16 (16 in ModBlocks; the writeup says 17: record which), entities n=2, effects n=2 (burrowing, weak_stomach), potions n=3; no ERROR or FATAL line naming fungidelight (FGD-01)
@@ -169,6 +172,7 @@ expect verb=items items=\S*minecraft:ink_sac:[12]\b
 reject (\[cdevtest\] .*(done=0|error=)|Unknown (item|block|block type|entity)|Incorrect argument for command|Unknown or incomplete command|That position is not loaded|No player was found)
 
 ## SQ-FGD-19 | Truffle dirt drops 1 to 2 truffles, more with Fortune III, itself with Silk Touch
+@family server/blocks/food
 @group A
 @commands `cdevtest loot` of a placed truffle dirt, 100 rolls each with an iron shovel, a Fortune III iron shovel and a Silk Touch iron shovel (the worldgen half of the test, truffle dirt under rooted dirt in dark and cold forests, is FGD-32's census)
 @pass plain 120 to 179 truffles (mean 150); Fortune III 250 to 349 (mean 300); Silk Touch 100 truffle dirt and no truffle (FGD-07)
@@ -236,6 +240,7 @@ expect \] S2F FGD08DIRT\s*$
 reject (\[cdevtest\] .*(done=0|error=)|Unknown (item|block|block type|entity)|Incorrect argument for command|Unknown or incomplete command|That position is not loaded|No player was found)
 
 ## SQ-FGD-21 | Pigs dig podzol: loot or truffles pop, the block turns to coarse dirt; no loot parameter error
+@family server/entities/food
 @group A
 @commands a barrier pen with an 11 x 11 podzol floor and 12 adult pigs; `gamerule mobGriefing true`; `cdevtest tickwarp 16000`; count coarse dirt in the floor; `cdevtest items` over the pen
 @pass coarse dirt n of 1 or more in the podzol floor; item entities in the pen hold at least one of truffle, stick, bone meal, clay ball (the digging table); no "Parameters not allowed" line (FGD-09; the griefing-off case is FGD-33)
@@ -586,6 +591,7 @@ expect verb=pbot\.interact bot=fg25 target=fungidelight:morel_cow hand=main held
 reject (\[cdevtest\] .*(done=0|error=)|Unknown (item|block|block type|entity)|Incorrect argument for command|Unknown or incomplete command|That position is not loaded|No player was found)
 
 ## SQ-FF-33 | Furnace fruit; campfire trio; Cooked Arthropod from the campfire and the smoker
+@feature food_families
 @group A
 @commands furnaces with a pear, a persimmon and durian flesh (coal fuel); a smoker with an arthropod; lit campfires take a ghast tentacle, a rotten ham, a turtle egg and an arthropod from a fake player; `cdevtest tickwarp 800`; read the furnaces' Items and the items each campfire popped
 @pass furnaces hold Baked Pear, Dried Persimmon, Baked Durian in the output slot; the smoker holds Cooked Arthropod; the campfires popped Grilled Ghast, Cooked Rotten Ham, Fried Turtle Egg and Cooked Arthropod (FF-01, FF-02)
@@ -646,6 +652,7 @@ expect verb=items items=\S*miners_delight:cooked_arthropod:1\b
 reject (\[cdevtest\] .*(done=0|error=)|Unknown (item|block|block type|entity)|Incorrect argument for command|Unknown or incomplete command|That position is not loaded)
 
 ## SQ-FF-34 | A sea pickle on a cutting board with a knife gives Prepared Sea Pickle; no ppicklerecp error
+@feature food_families
 @group A
 @commands `cdevtest makes hostiledelight:preparedseapickle`; a fake player puts a sea pickle on a cutting board, then cuts it with an iron knife; `cdevtest items`; boot log
 @pass `makes` lists a `farmersdelight:cutting` recipe for it; the cut pops `hostiledelight:preparedseapickle`; no ERROR line naming `ppicklerecp` (FF-04)
@@ -671,6 +678,7 @@ expect verb=items items=\S*hostiledelight:preparedseapickle:\d+
 reject (\[cdevtest\] .*(done=0|error=)|Unknown (item|block|block type|entity)|Incorrect argument for command|Unknown or incomplete command|That position is not loaded)
 
 ## SQ-FF-35 | A placed egg dish on a Cooking for Blockheads counter sits on it and breaks with it
+@feature food_families
 @group A
 @commands a counter; a sneaking fake player uses Shakshouka on its top; `cdevtest state` of the dish; a survival break of the counter (its drops line takes in drops within 3); read the dish cell
 @pass `creativedelight:placed_shakshouka` stands on the counter (y + 1) with its shape top under 1; after the counter breaks the cell is air and a Shakshouka lies there (FF-08). LOOK (client, CQ): the dish sits on the worktop, not floating

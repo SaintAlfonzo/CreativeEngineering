@@ -4,6 +4,8 @@
 
 @@section 1
 @@title S3a plants on Immersive Weathering soils (r1205w)
+@@family server/worldgen/weather
+@@feature crops
 @@date 2026-12-04
 @@reviewed 2026-12-04
 @@phase worldgen

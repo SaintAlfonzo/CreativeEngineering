@@ -3,6 +3,8 @@
 
 @@section 1
 @@title CQ-STL stepstools on a client: items, Curios feet slot, step up, dimension change ([stepstool.md](../../../../feature_writeup/stepstool.md) tests)
+@@family client/jei/gameplay
+@@feature stepstool
 @@date 2026-12-04
 @@reviewed 2026-12-04
 @@jars creativeequipment
@@ -45,6 +47,7 @@ look jei_stepstools: 16 stools in 16 colors; red_stepstool: the red tall stool m
 do {"macro": "clean_shot_end"}
 
 ## CQ-STL-02 | Step up with Sprint + Jump; stool drawn under the player; a dimension change lands on the ground (STL-05, STL-15 dimension half)
+@family client/input/gameplay
 @group client
 @commands survival on a stone floor, red stepstool in the Curios feet slot; hold Sprint + Jump 12 ticks standing still, release; position; first and third person shots; then a Nether teleport onto a stone pad and back
 @pass STL-05: y rises by 1 (101 -> 102) and stays after the release, no jump arc (LOOK the move lines: no rise above 102.0); stool drawn under the player in both views (LOOK). STL-15: after the Nether teleport and back the player stands on the floor (`ground true`, y 101 in the overworld), no stool drawn (LOOK). The relog half is a hand check (a qrun client cannot log out and back in)

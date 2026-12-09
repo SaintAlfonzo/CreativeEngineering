@@ -3,11 +3,14 @@
 pace 1
 
 ## SQ-R11B-BOOT | restart clean, bot joins
+@family server/setup
 bootexpect Done \(
 > pbot spawn qa 0 -60 0
 expect ceperfbot|spawned|qa
 
 ## SQ-NS-01b | nightstand items survive the restart and drop on break
+@family server/blocks/gameplay
+@feature furniture_storage
 > data get block 40 -60 10
 > data get block 42 -60 10
 count CENightstandItems >= 2
@@ -20,6 +23,8 @@ expect "minecraft:sugar"
 > kill @e[type=item]
 
 ## SQ-KT-24b | spice rack: items kept in the BE and dropped on break
+@family server/blocks/food
+@feature kitchen
 > setblock 40 -60 1 minecraft:oak_planks
 > setblock 40 -60 0 cookingforblockheads:oak_spice_rack[facing=north]
 > data merge block 40 -60 0 {ItemHandler:{Size:9,Items:[{Slot:0,id:"minecraft:sugar",Count:1b}]}}

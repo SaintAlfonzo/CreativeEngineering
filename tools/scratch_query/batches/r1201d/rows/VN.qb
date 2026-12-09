@@ -4,6 +4,8 @@
 
 @@section 1
 @@title SQ-VN jungle grape lattice bone meal, 2026-11-16 ([plan_small_fixes_1116.md](../plan_small_fixes_1116.md) P3 R6; [vinery.md](../vinery.md) 2.5, VN-13, VN-21; TODO `farming/crops #52`)
+@@family server/player/food
+@@feature vinery
 @@date 2026-11-16
 @@jars creativebrewing
 @@sources feature_writeup/vinery.md development/creativeBrewing/members/vinery/src/main/java/net/satisfy/vinery/legacy/block/LegacyLatticeStemBlock.java

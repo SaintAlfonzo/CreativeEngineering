@@ -4,6 +4,8 @@
 
 @@section 1
 @@title Server fixes, 2026-10-26 (TODO `server #3`, `server #6`)
+@@family server/perf
+@@feature perf
 @@date 2026-10-26
 @@jars creativedevtools
 @@code development/creativeCommon/src/main/java/com/SaintAlfonzo/creativecommon/mixin/QuarkSpiralSpiresTeleportMixin.java development/creativeCommon/src/main/java/com/SaintAlfonzo/creativecommon/perf/CommonMixinPlugin.java#SpiralSpires development/creativeCommon/src/main/resources/creativecommon.mixins.json#SpiralSpires

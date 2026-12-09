@@ -1,5 +1,7 @@
 pace 2
 ## CQ-PRI-02b | powdered sugar block texture and WTHIT mod name
+@family client/tooltips/pack
+@feature creative_common
 > tp @s 220 -55 8 180 20
 sleep 2
 > fill 220 -60 0 221 -59 0 creativeengineering:powdered_sugar_block

@@ -4,6 +4,8 @@
 
 @@section 1
 @@title SQ-EFX effect changes, 2026-10-31 ([effects.md](../effects.md) 2.6 to 2.9, [armor_effects.md](../armor_effects.md) 2.2, 2.5, TODO `potions/effects #3, #4, #8, #9, #10, #11`)
+@@family server/player/effects
+@@feature armor_effects effects
 @@date 2026-10-31
 @@jars creativecommon creativeequipment
 @@sources feature_writeup/effects.md feature_writeup/armor_effects.md
@@ -24,6 +26,7 @@
 @@text
 @@table
 ## SQ-EFX-01 | effect mixins apply
+@family server/load/effects
 @group A
 @commands Boot; grep latest.log for the seven mixin names above and `Mixin apply`
 @pass `Done (`; no apply error; `[potions]`/`[CE potions]` line with no `removeByPotion` error
@@ -59,6 +62,7 @@ look the two Health reads are equal (24.0f)
 > effect clear @e[tag=qp,limit=1]
 
 ## SQ-EFX-03 | Poison II at 80 %, Wither I none
+@family server/data/effects
 @group A
 @commands As 02 with `minecraft:poison 10 1` (Poison II), then `minecraft:wither 10 0`
 @pass Poison II: damage taken at 80 %; Wither I: none
@@ -206,6 +210,7 @@ look the first read has Poison (Id 19); its remaining Duration depends on where 
 > clear qe
 
 ## SQ-EFX-09 | Copper Poisoning gives Poison I 8 s, no direct damage
+@family server/data/effects
 @group A
 @commands Bot eats `everythingcopper:copper_nugget` (or `/effect give <bot> everythingcopper:copper_poisoning 1 1`)
 @pass Poison I 8 s; no direct damage
@@ -244,6 +249,7 @@ look a "vinery effect" syntax error = drink a Jellie Wine in the client block in
 > effect clear qe
 
 ## SQ-EFX-11 | Awkward + Crab Shell brews Knockback Resistance; cocoa beans nothing
+@family server/load/effects
 @group A
 @commands Brewing stand: Awkward Potion + Crab Shell
 @pass Potion of Knockback Resistance; Awkward + cocoa beans gives nothing
@@ -256,6 +262,7 @@ expect verb=potion potion=minecraft:awkward ingredient=minecraft:cocoa_beans out
 reject \[cdevtest\] .*done=0
 
 ## SQ-EFX-12
+@family client/world/effects
 @group client
 @commands Capture client: Double Jump I and Jump Boost II at once, one jump, read the first upward step
 @pass the first tick of the jump rises 0.62 (0.42 + 0.2 from Jump Boost II), not 0.52
@@ -315,6 +322,8 @@ reject (verb=pbot\.\S+ .*error=|No player was found|Unknown item)
 
 @@section 2
 @@title SQ-EFX level caps, 2026-11-19 ([effects.md](../effects.md) 2.1 Max lv, 3 Level caps)
+@@family server/player/effects
+@@feature effects
 @@date 2026-11-19
 @@jars creativecommon creativebrewing
 @@sources feature_writeup/effects.md
@@ -326,6 +335,7 @@ reject (verb=pbot\.\S+ .*error=|No player was found|Unknown item)
 @@text
 @@table
 ## SQ-EFX-15 | level-cap mixin applies
+@family server/load/effects
 @group A
 @commands Boot; grep latest.log for `MobEffectInstanceLevelCapMixin` and `Mixin apply`
 @pass `Done (`; no apply error

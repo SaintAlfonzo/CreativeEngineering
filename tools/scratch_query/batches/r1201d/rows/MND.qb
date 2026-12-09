@@ -4,6 +4,8 @@
 
 @@section 1
 @@title SQ-MND Potted gossypium loot table rewritten, 2026-11-20 ([miners_delight.md](../miners_delight.md) 6, TODO `licence/cd #4`)
+@@family server/blocks/food
+@@feature miners_delight
 @@date 2026-11-20
 @@jars creativedelight
 @@sources kubejs/data/miners_delight/loot_tables/blocks/potted_gossypium.json

@@ -4,6 +4,8 @@
 
 @@section 1
 @@title SQ-CFR Campfire and Ender's stove tag in Creative Delight, 2026-11-04 ([creative_split.md](../creative_split.md) 7.9 steps 1 and 3, TODO `creativesplit/cdfinish #11`)
+@@family server/load/pack
+@@feature creative_split
 @@date 2026-11-04
 @@jars creativebrewing creativecommon creativedelight creativedevtools creativeengineering creativemagic
 @@sources feature_writeup/creative_split.md
@@ -67,6 +69,7 @@ shell grep -nE "^\[campfire\]|rainOutTicks *=" config/creativedelight-common.tom
 look CD file [campfire] rainOutTicks = 120
 
 ## SQ-CFR-05 | rain douses an open-sky campfire on stone only
+@family server/blocks/food
 @group A
 @commands Default config. `/weather rain`; `/setblock` stone, a lit `minecraft:campfire` on it under open sky; second lit campfire on `minecraft:coal_block`; a lit `minecraft:soul_campfire` on stone; a lit campfire on stone under a 3-block roof; wait 200 ticks; `/data get block` / block state of each
 @pass Only the open-sky one on stone is `lit=false` (after 160 ticks; fizz sound, food on it stays); coal-block, soul and roofed ones stay `lit=true`; `/weather clear` + relight: stays lit
@@ -106,6 +109,7 @@ count Test passed == 4
 look the grass campfire at 91 -60 -32 (the SQ-SPF-81 fixture's setup) also out: the log has `cfr05 grass campfire out`
 
 ## SQ-CFR-06 | rainDouses = false: open-sky campfire stays lit
+@family server/jarsets/pack
 @group A
 @commands `qrun.py toml` CD `[campfire] rainDouses = false`, reboot; repeat the open-sky campfire of CFR-05
 @pass Stays lit after 400 ticks
@@ -128,6 +132,7 @@ edit python3 "$INST/tools/scratch_query/qrun.py" toml config/creativedelight-com
 restart
 
 ## SQ-CFR-07 | comfort near a campfire (default config)
+@family server/player/pack
 @group A
 @commands Default config. Bot player 2 blocks from a lit campfire, wait 40 ticks, `/data get entity <bot> ActiveEffects`; move the bot 6 blocks away, wait 120 ticks; `qrun.py toml` CD `[campfire] useComfort = false`, reboot, repeat at 2 blocks
 @pass Near: `farmersdelight:comfort` with 3 to 5 s left; far: none after it runs out; `useComfort = false`: `minecraft:regeneration`
@@ -152,6 +157,7 @@ reject No entity was found|No player was found
 look near: comfort 3 to 5 s left; far: none
 
 ## SQ-CFR-08 | damage tags: creativedelight:stoves
+@family server/load/food
 @group A
 @commands Boot; `grep "\[damage-tags\] loaded" logs/latest.log`; `grep -i "creativedelight:stoves" logs/latest.log`; probe (server script, `/reload`): `DamageTags.is(new DamageSource('endersdelight.endstone_stove'), 'creativecommon:fire')` and the same for `creativecommon:burn_tick`
 @pass Loaded line lists `creativedelight:stoves(1)`; no "neither a built-in flag tag nor defined by any pack" WARN for it; with Creative Common 1.1.09 or later both probes are true (with 1.1.08 also true, from the old direct entry)

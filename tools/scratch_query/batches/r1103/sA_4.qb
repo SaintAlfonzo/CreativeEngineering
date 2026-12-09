@@ -8,6 +8,7 @@
 pace 2
 
 ## SA4-00 | setup: home marker, clock, weather, forceload spawn (not a queue row)
+@family server/setup
 bootexpect Done \(
 > execute unless entity @e[type=minecraft:marker,tag=sbhome] run summon minecraft:marker ~ ~ ~ {Tags:["sbhome"]}
 sleep 2
@@ -27,6 +28,8 @@ shell ! ls mods | grep -q "^endersdelight-"
 reject (Unknown (item|block|block type|entity)|does not (have|accept)|Incorrect argument for command|Unknown or incomplete command|That position is not loaded|No player was found|no such bot|no such item|Invalid (block state|tag)|\[(zq|sa|zp)\] (error|no player))
 
 ## SQ-ENM-05b | spice and End soil tags without Ender's Delight 1.2.2
+@family server/end/jarsets
+@feature ends_delight
 > zq itemtag creativeengineering:spices
 > zq blocktag creativedelight:end_plant_soil_slow
 > zq blocktag creativedelight:end_plant_soil_fast
@@ -38,6 +41,8 @@ expect blocktag creativedelight:end_plant_soil_fast .*endercrop:tilled_end_stone
 reject (Unknown or incomplete command|\[zq\] error)
 
 ## SQ-ENM-03 | without Ender's 1.2.2: boot, gives, plants grow on end stone, stew eaten, no script errors, pepper recipes
+@family server/jarsets/food
+@feature ends_delight
 shell grep -nE "Error occurred while handling event|additions\.js|endersdelight" logs/latest.log | grep -iE "error|exception|missing" | head -10 || true
 shell ! grep -hE "(additions\.js|endersdelight/).*(rror|xception)" logs/kubejs/server.log logs/kubejs/startup.log
 > pbot spawn saend {SBH1+8} 202 {SBH3+8} minecraft:overworld survival
@@ -81,6 +86,8 @@ look chorusflame ages above 0 (40 s at randomTickSpeed 100, bot in range), void 
 reject (Unknown (item|block|block type|entity)|Incorrect argument for command|Unknown or incomplete command|No player was found|no such bot|no such item|Invalid (block state|tag)|\[(zq|zp)\] (error|no player))
 
 ## SQ-VTDA-10 | wild ghost peppers: only the crimson nylium one survives a neighbour update
+@family server/blocks/food
+@feature vintage_delight
 > setblock {SBH1+20} 200 {SBH3} minecraft:grass_block
 > setblock {SBH1+22} 200 {SBH3} minecraft:moss_block
 > setblock {SBH1+24} 200 {SBH3} minecraft:mycelium
@@ -105,6 +112,8 @@ reject SA4 pepper (grass|moss|mycelium) survived
 reject (Unknown (item|block|block type|entity)|Incorrect argument for command|Unknown or incomplete command|Invalid (block state|tag))
 
 ## SQ-GLD-14 | fresh world: no Golden Food Enchantment from /enchant, the table or librarians
+@family server/entities/food
+@feature golden_food
 > sa enchreg goldenfood:gf_enchantment
 > sa enchtable minecraft:diamond_sword 30 20
 > sa enchtable minecraft:book 30 20
@@ -128,6 +137,8 @@ look 20 table rolls on a sword and a book and the L1 librarians' book offers nam
 reject (Unknown (item|block|block type|entity)|Incorrect argument for command|Unknown or incomplete command|\[sa\] error)
 
 ## SQ-GLD-09 | village chests: no Golden Food book; Chalk / Botania / CC loot injected once; no reverted tables
+@family server/blocks/food
+@feature golden_food
 > fill {SBH1+36} 199 {SBH3} {SBH1+44} 199 {SBH3+8} minecraft:glass
 > kill @e[type=minecraft:item]
 pace 0.1
@@ -149,6 +160,8 @@ look zcount: chalk / botania / computercraft items appear (one injected pool eac
 reject (Unknown (item|block|block type|entity)|Incorrect argument for command|Unknown or incomplete command)
 
 ## SQ-CWG-07 | no wild-crops-off warning; earth fill, ground match, soils and bubble-column tags filled
+@family server/load/farming
+@feature creative_worldgen
 shell ! grep -hE "wild crops off" logs/kubejs/server.log logs/kubejs/startup.log logs/latest.log
 shell grep -hE "biomeRules" logs/kubejs/server.log | head -5 || true
 > dumptags
@@ -158,6 +171,8 @@ shell python3 -c "import json;b=json.load(open('kubejs/exported/tags/block_tags.
 look every listed tag has members; the bubble_column_immune entity tag present
 
 ## SQ-CWG-06 | fresh world: locates resolve, /celocate status, a punch meta structure places, earth fill logs, dimensions
+@family server/worldgen/structures
+@feature creative_worldgen
 > locate structure minecraft:pillager_outpost
 waitlog The nearest minecraft:pillager_outpost 600
 > locate structure minecraft:village_plains
@@ -193,6 +208,8 @@ look pillager camp ruin meta located (or "Could not find" within 900 s = note); 
 reject (Unknown (item|block|block type|entity)|Incorrect argument for command|Unknown or incomplete command|Unknown dimension|Invalid (block state|tag))
 
 ## SQ-CDM2-02 | warm ocean: sea grape patches from the wild crops config, no [wild-crops] errors
+@family server/worldgen/biomes
+@feature creative_delight
 > zq biometag creativedelight:wild_crops/sea_grape
 > locate biome minecraft:warm_ocean
 waitlog The nearest minecraft:warm_ocean 600
@@ -208,6 +225,8 @@ look biometag lists the 3 oceans; one of the counts above 0 (sea grape patches i
 reject (Unknown (item|block|block type|entity)|Incorrect argument for command|Unknown or incomplete command|\[zq\] error)
 
 ## SQ-NEST-02 | swamp, river, savanna: nests here and there, no worldgen or biome-tag errors
+@family server/worldgen/biomes
+@feature nests
 > locate biome minecraft:swamp
 waitlog The nearest minecraft:swamp 600
 capture SSW The nearest minecraft:swamp is at \[(-?\d+), (~|-?\d+), (-?\d+)\]

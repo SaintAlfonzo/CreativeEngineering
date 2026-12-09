@@ -3,6 +3,8 @@
 
 @@section 1
 @@title CQ-OV oven menu and JEI on a dedicated server, 2026-12-04 ([oven.md](../../../../feature_writeup/oven.md) 7)
+@@family client/jei/food
+@@feature oven
 @@date 2026-12-04
 @@reviewed 2026-12-04
 @@jars creativedelight

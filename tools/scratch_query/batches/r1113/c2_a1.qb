@@ -19,6 +19,7 @@
 pace 1
 
 ## SQ-C2-00 | setup: area, gamerules, bot (not a test row)
+@family server/setup
 > forceload add 296 290 360 380
 > gamerule doMobSpawning false
 > gamerule doDaylightCycle false
@@ -34,6 +35,8 @@ waitlog \[zp\] done 20
 reject \[zc2\] error|\[zp\] error
 
 ## SQ-PJL-01 | pack jam line registered: 10 jam blocks, 10 jello blocks, 10 jellos, 30 cauldrons, 22 fd jam jars, fluids
+@family server/blocks/food
+@feature recipes_cooking
 shell grep -niE "vintagedelight" logs/latest.log | grep -iE "error|exception|missing|unknown" | head -20 | cut -c1-260; true
 > zc2 reg block ^vintagedelight:[a-z_]+_jam_block$
 > zc2 reg block ^vintagedelight:[a-z_]+_jello_block$
@@ -51,6 +54,8 @@ expect \[zc2\] reg block fd_\S+: 22\b
 look shell output: no vintagedelight error / missing line (models are client-side, not checked here); fluid count = 19 sources (38 with flowing ids); "5 new jars" = the jam jars of the pack line beyond Vintage's own (item _jam_jar list: ancient_fruit, banana, mulberry, strawberry and the rest; note the count)
 
 ## SQ-PJL-02 | pack jam jars cooked in the pot; no Upgrade Aquatic mulberry jam recipes; given UA jam items become Vintage's
+@family server/data/food
+@feature recipes_cooking
 > zq recipes farmersdelightcooking/ancient_fruit_jam_jar
 > zq recipes farmersdelightcooking/banana_jam_jar
 > zq recipes farmersdelightcooking/mulberry_jam_jar
@@ -74,6 +79,8 @@ look the mulberry_jam list has no Central Kitchen bottle or mixing id (create_ce
 > clear c2b
 
 ## SQ-PJL-03 | per jam shapeless jam block, jar from block, jello block, jello from block (40)
+@family server/blocks/food
+@feature recipes_cooking
 > zq recipes _jam_jar_from_block
 > zq recipes _jello_from_block
 > zq recipes _jam_block
@@ -85,6 +92,8 @@ count creativedelight:shapeless/[a-z_]+_jam_block -> == 10
 count creativedelight:shapeless/[a-z_]+_jello_block -> == 10
 
 ## SQ-PJL-04 | Create filling / emptying of jam jars and jellos, compacting to blocks, heated mixing
+@family server/blocks/food
+@feature recipes_cooking
 > zq rdetail createfilling/
 > zq recipes createemptying/
 > zq recipes createcompacting/
@@ -98,6 +107,8 @@ count creativedelight:createcompacting/[a-z_]+_jello_block -> >= 10
 look rdetail lists only the first 40 of each prefix (zq limit): if a count is short, read the total line ("rdetail matching ...") and the shown ids; filling jam jars 9 without Central Kitchen, 10 with it (CK is in the pack: mulberry jam fluid exists, 10 expected now); mixing <n>_jam and <n>_jello lines show heated (rdetail+ fields heatRequirement or "heated")
 
 ## SQ-PJL-05 | nut milk jar recipes and tags; jam / jello tags; soft fluid containers capacity 1
+@family server/blocks/food
+@feature recipes_cooking
 > zq recipes nut_milk
 > zq tagsof vintagedelight:nut_milk_jar
 > zq itemtag forge:jams
@@ -111,6 +122,8 @@ expect item tags of vintagedelight:nut_milk_jar: .*forge:milk
 look forge:jams holds the pack's new jam jars (ancient_fruit, banana, mulberry, strawberry ...), fruitsdelight:jello the new jellos; shell: every soft fluid container line is "capacity 1" (no other capacity line)
 
 ## SQ-CFS-01 | CfB oven gets lit=false on a fresh oven and a full-height shape; oven mixins apply
+@family server/blocks/food
+@feature kitchen
 shell grep -nE "CfbOven(Lit|LitSync|Shape|Fuel|Smoking)Mixin|blockheads_additions.mixins|InvalidInjectionException" logs/latest.log | head -12 | cut -c1-260; true
 bootreject CfbOven\w*Mixin.*(rror|ailed|could not)
 > setblock 300 -60 310 cookingforblockheads:oven[facing=north]
@@ -121,6 +134,8 @@ expect \[zc2\] state 300 -60 310: .*maxY=1\.0
 look shell lines: no InvalidInjectionException naming a CfbOven mixin (others in the log are third-party, note them only)
 
 ## SQ-CFS-02 | a CfB oven is an FD heat source only while lit; the pot above cooks only then; oven slots kept through the toggles
+@family server/blocks/food
+@feature kitchen
 > zq blocktag farmersdelight:heat_sources
 > zq rdetail farmersdelight:cooking/tomato_sauce
 > setblock 304 -60 310 cookingforblockheads:oven[facing=north]{ItemHandler:{Items:[{Slot:0,id:"minecraft:potato",Count:3b}]}}
@@ -146,6 +161,8 @@ expect \[zc2\] state 304 -60 310: .*lit=false
 look (1) the rdetail line gives tomato_sauce's inputs; if they are not 2 tomatoes the pot never starts: BATCH-FAULT, rerun with those inputs. (2) first pot inv (unlit, 10 s): CookTime=0. (3) after BurnTime 400 the oven reads lit=true; 12 s later the pot's CookTime > 0 or the sauce is in slot 6/8. (4) after the burn ran out (about 20 s) lit=false and the two last pot reads 4 s apart show the same CookTime (no progress). (5) last oven inv still holds 0:3 minecraft:potato. data get line: note the fuel slot index (ItemHandler) for the CQ / a rerun with real fuel
 
 ## SQ-CFS-02b | real fuel: a hopper with coal into the oven's side lights it again
+@family server/blocks/food
+@feature kitchen
 > setblock 305 -60 310 minecraft:hopper[facing=west]{Items:[{Slot:0b,id:"minecraft:coal",Count:1b}]}
 sleep 3
 > zc2 state 304 -60 310
@@ -154,6 +171,8 @@ sleep 3
 look oven lit=true and the coal in the oven's fuel slot (or burning: BurnTime > 0); if the hopper still holds the coal the side is not the fuel face (try the top: note it, not a FAIL of CFS-02)
 
 ## SQ-CFS-03 | skillet cooks only while the oven under it is lit; a Brewin' keg's temperature rises while lit
+@family server/player/food
+@feature kitchen
 > setblock 308 -60 310 cookingforblockheads:oven[facing=north]
 > setblock 308 -59 310 farmersdelight:skillet[facing=north]
 > setblock 312 -60 310 cookingforblockheads:oven[facing=north]
@@ -175,6 +194,8 @@ sleep 25
 look skillet: the beef placed by the bot ("use" line SUCCESS/CONSUME), cooking progress 0 in the unlit read, rising after BurnTime (cooked beef or progress > 0 after 8 s); keg: temperature tag (numeric list) higher while lit than before; after the burn ran out (33 s) the oven lit=false. If the keg has no temperature field in its NBT, mark not judged (client WTHIT)
 
 ## SQ-STN-01 | each station takes containers only into its container slot and carrots only into ingredient slots, from the top and the side
+@family server/blocks/food
+@feature remainder_buffer
 > zq recipes muffin
 > setblock 300 -60 320 minecraft:campfire[lit=true]
 > setblock 304 -60 320 minecraft:campfire[lit=true]
@@ -214,6 +235,8 @@ reject \[zc2\] error
 look stations (first five inv lines): containers only in pot slot 7, copper pot 5, kettle 3, oven 8, jar 6 (8 each where the slot takes 8; a full container slot leaves the rest in a hopper, note it); carrots only in ingredient slots (pot 0-5, copper pot 0-3, kettle 0-1, oven 0-5, jar 0-5), never in the container slot; the ten hoppers empty. Oven container: the muffin recipes take paper (muffin line: "one paper each"); if the zq muffin lines show another container, judge the oven with that (BATCH-FAULT if paper is wrong). A carrot the kettle or oven refuses in every ingredient slot stays in its hopper: note, judge only the container rule then
 
 ## SQ-STN-02 | outputs then leftovers leave through a hopper below; the container stays; the jar's inputs are not pulled from below or the side
+@family server/blocks/food
+@feature remainder_buffer
 > setblock 300 -59 330 farmersdelight:cooking_pot{Inventory:{Items:[{Slot:0,id:"minecraft:carrot",Count:2b},{Slot:7,id:"minecraft:bowl",Count:2b},{Slot:8,id:"farmersdelight:vegetable_soup",Count:2b}]},ForgeCaps:{"creativedelight:remainder_buffer":{Items:[{Slot:0,id:"minecraft:bucket",Count:1b}]}}}
 > setblock 304 -59 330 miners_delight:copper_pot{Inventory:{Items:[{Slot:0,id:"minecraft:carrot",Count:2b},{Slot:5,id:"minecraft:bowl",Count:2b},{Slot:6,id:"farmersdelight:vegetable_soup",Count:2b},{Slot:7,id:"minecraft:bucket",Count:1b}]}}
 > setblock 312 -59 330 creativedelight:oven[facing=north]{Inventory:{Items:[{Slot:0,id:"minecraft:carrot",Count:2b},{Slot:8,id:"minecraft:paper",Count:2b},{Slot:9,id:"minecraft:bread",Count:2b}]},Remainders:{Items:[{Slot:0,id:"minecraft:bucket",Count:1b}]}}
@@ -244,6 +267,8 @@ reject \[zc2\] error
 look first four inv lines: the merged items are where they were put (pot buffer under "cap creativedelight:remainder_buffer"; if the pot line shows no buffer the ForgeCaps merge did not take: judge the pot on outputs only). After 12 s: each hopper holds the 2 outputs and then the bucket (leftover), the station's container slot still holds its 2 containers and the carrot stays in slot 0; jar cap lines: down and east views offer slots 7 (pickle) and 9 (bucket) for extraction only (extract 0 on slots 0 and 6); up view extract 0 everywhere or no outputs. Kettle: data get line names its inventory key and slot layout; kettle not rigged here (third-party layout unverified): judge it in a rerun with that layout. Create funnel on the jar's side replaced by the east cap view (same item handler the funnel reads)
 
 ## SQ-STN-03 | Pickling Jar progress restarts when the recipe changes; kimchi only after its full time
+@family server/blocks/food
+@feature remainder_buffer
 > zq rdetail vintagedelight:fermenting/pickle
 > zq rdetail kimchi
 > setblock 300 -60 340 vintagedelight:fermenting_jar{inventory:{Items:[{Slot:0,id:"vintagedelight:cucumber",Count:1b},{Slot:1,id:"vintagedelight:cucumber",Count:1b},{Slot:2,id:"vintagedelight:cucumber",Count:1b},{Slot:3,id:"vintagedelight:cucumber",Count:1b},{Slot:4,id:"vintagedelight:cucumber",Count:1b},{Slot:5,id:"salt:salt",Count:1b}]}}
@@ -260,6 +285,8 @@ reject \[zc2\] error
 look (1) the rdetail lines: pickle 5 cucumber + salt 2400; a kimchi recipe with an onion (if only the chili pepper one exists, the swap does not start a recipe: BATCH-FAULT, rerun with forge:chilipepper). (2) read at 70 s: fermenting_jar.progress about 1400. (3) 1 s after the swap: under 40. (4) at about 2000 ticks after the swap: no kimchi in slot 7. (5) at about 2420: 4 kimchi in slot 7 (secondary in 8). The jar must not need a container for these (no container in the recipes)
 
 ## SQ-STN-06 | FD pot plates from the remainder buffer: one bowl, five bowls, a bottle that never moves
+@family server/blocks/food
+@feature remainder_buffer
 > setblock 304 -60 340 minecraft:campfire[lit=true]
 > setblock 304 -59 340 farmersdelight:cooking_pot{Inventory:{Items:[{Slot:6,id:"farmersdelight:vegetable_soup",Count:3b}]},ForgeCaps:{"creativedelight:remainder_buffer":{Items:[{Slot:0,id:"minecraft:bowl",Count:1b}]}}}
 > zc2 watch 304 -59 340 40 2
@@ -276,6 +303,8 @@ reject \[zc2\] (watch )?error
 look three watch series (t=0..40): one bowl: in the buffer about 10 ticks, then slot 7 about 10 ticks, then slot 8 holds 1 soup (meal slot 6 down to 2). Five bowls: 3 reach slot 7, 2 stay in the buffer, 3 soups plated by t=40 or later (note how many). Bottle: never leaves the buffer, soup stays in slot 6. If t=0 shows no "cap creativedelight:remainder_buffer" list, the ForgeCaps NBT did not load: BATCH-FAULT (place the bowl through a real cook in a rerun)
 
 ## SQ-STN-07 | Pickling Jar pulls the recipe's container from slot 9 to slot 6, then progress counts
+@family server/blocks/food
+@feature remainder_buffer
 > zq rdetail overnight_oats
 > setblock 308 -60 340 vintagedelight:fermenting_jar{inventory:{Items:[{Slot:0,id:"vintagedelight:raw_oats",Count:1b},{Slot:1,id:"minecraft:sweet_berries",Count:1b},{Slot:2,id:"minecraft:sweet_berries",Count:1b},{Slot:3,id:"farmersdelight:pumpkin_slice",Count:1b},{Slot:4,id:"minecraft:melon_slice",Count:1b},{Slot:5,id:"minecraft:apple",Count:1b},{Slot:9,id:"minecraft:bowl",Count:1b}]}}
 > zc2 watch 308 -60 340 40 2
@@ -284,6 +313,8 @@ reject \[zc2\] (watch )?error
 look rdetail: overnight_oats fermenting with container bowl and these six inputs (if the pack changed the inputs, BATCH-FAULT: rerun with them). Watch: the bowl moves from slot 9 to slot 6 after about 10 ticks and fermenting_jar.progress then rises
 
 ## SQ-BBQS-01 | skewering inputs are skewering/* tags; kebab sandwich takes grilled_skewers; no item-input warnings
+@family server/blocks/food
+@feature barbeques_delight
 kjsreject (bbqSkewering|bbqCombine).*(warn|WARN|unknown|Unknown)
 shell grep -nE "bbqSkewering|bbqCombine|skewering/" logs/kubejs/server.log | head -10 | cut -c1-240; true
 > zq rdetail creativedelight:skewering/raw_potato_skewer
@@ -299,6 +330,8 @@ expect itemtag creativedelight:skewering/potato \(2\): .*veggiesdelight:sweet_po
 look raw_potato_skewer inputs = the potato tag's items (potato/sweet_potato) and the bacon tag's items; beef = beef tag + cabbage tag items; kebab sandwich (shaped _manual_only and the sequenced assembly; row named shapeless/kebab_sandwich, id now shaped/kebab_sandwich_manual_only) has two inputs listing the grilled skewers. Ingredient count 2 on the potato: rdetail+ fields line if shown, else judge in JEI (CQ-BBQS-01)
 
 ## SQ-BBQS-02 | basin well with 2 sweet potatoes, stick in hand, bacon in off hand: raw potato skewer
+@family server/player/food
+@feature barbeques_delight
 > setblock 300 -60 350 barbequesdelight:basin[facing=north]{Items:{Items:[{Slot:0,id:"veggiesdelight:sweet_potato",Count:2b}]}}
 > zc2 inv 300 -60 350
 > pbot hold c2b minecraft:stick 1
@@ -313,6 +346,8 @@ look first basin inv shows 0:2 veggiesdelight:sweet_potato (else the Items NBT s
 > clear c2b
 
 ## SQ-BBQS-03 | sneaking use with a stick on a well of 4 cabbage takes one cabbage, keeps the stick
+@family server/player/food
+@feature barbeques_delight
 > setblock 302 -60 350 barbequesdelight:basin[facing=north]{Items:{Items:[{Slot:0,id:"farmersdelight:cabbage",Count:4b}]}}
 > pbot hold c2b minecraft:stick 1
 > zp sneak c2b on
@@ -329,6 +364,8 @@ look the useat line: main stays 1 minecraft:stick; one cabbage in the inventory
 > clear c2b
 
 ## SQ-CBW-01 | wood cutting board recipes on the plank tags; board tags
+@family server/blocks/food
+@feature kitchen
 bootreject could not add the stone and wood cutting boards|invalid for block
 > zq recipes _cutting_board
 > zq recipes farmersdelight:cutting_board
@@ -345,6 +382,8 @@ reject itemtag creativedelight:cutting_board_planks \(\d+\): .*minecraft:(oak|bi
 look oak board = 2 sticks + 4 oak planks (each wood's own planks); shaped/cutting_board (spruce board) on #creativedelight:cutting_board_planks, which holds spruce and modded / vertical / polished planks; the 8 wood boards in mineable/axe, counter_toppers and hammer_no_rotate (tags moved from creativeengineering: to creativedelight:). Spruce board's own id is the plain farmersdelight:cutting_board
 
 ## SQ-CBW-02 | oak and crimson boards have FD's board entity, cut a carrot, drop themselves with or without an axe
+@family server/jarsets/food
+@feature kitchen
 > setblock 300 -60 360 farmersdelight:oak_cutting_board[facing=north]
 > setblock 302 -60 360 farmersdelight:crimson_cutting_board[facing=north]
 > zc2 state 300 -60 360
@@ -371,6 +410,8 @@ expect \[zc2\] state 302 -60 360: .*be=farmersdelight:cutting_board
 look each "pbot use" with the knife says SUCCESS/CONSUME and the carrot became FD's cut result (items dropped near the board before the kill line); each of the four zact break lines sums 1 of its own board; chunk reload not done here (forceloaded): covered by the save in the next restart of any boot (note only)
 
 ## SQ-CBW-03 | a pumpkin pie is not placed on a birch board sitting on a CfB counter
+@family server/player/food
+@feature kitchen
 > setblock 304 -60 360 cookingforblockheads:counter[facing=north]
 > setblock 306 -60 360 cookingforblockheads:counter[facing=north]
 > setblock 304 -59 360 farmersdelight:birch_cutting_board[facing=north]
@@ -387,6 +428,8 @@ look the pie stays in hand (zp inv shows minecraft:pumpkin_pie) or sits on the b
 > clear c2b
 
 ## SQ-BBQW-01 | 18 stonecutter recipes for the wood basins and trays; log tags; block tags
+@family server/blocks/food
+@feature barbeques_delight
 bootreject (?i)barbequesdelight.*(error|exception|invalid for block)
 > zq rdetail _from_logs
 > zq itemtag creativedelight:bbq_oak_logs
@@ -399,6 +442,8 @@ reject itemtag creativedelight:bbq_oak_logs \(\d+\): .*minecraft:(spruce|birch|j
 look basins x2 and trays x4 output; each wood's on its own log tag, oak's on #creativedelight:bbq_oak_logs (oak logs and modded logs); the 18 blocks in mineable/axe and blockrunner:surface/wood
 
 ## SQ-BBQW-02 | one basin / tray block entity type on every wood; skewering on a warped basin; drops
+@family server/player/food
+@feature barbeques_delight
 > setblock 300 -60 370 barbequesdelight:basin[facing=north]
 > setblock 302 -60 370 barbequesdelight:warped_basin[facing=north]
 > setblock 304 -60 370 barbequesdelight:tray[facing=north]
@@ -424,6 +469,8 @@ expect \[zc2\] state 306 -60 370: .*be=barbequesdelight:tray
 look beef into well 0 of the warped basin, then the stick use makes a raw beef skewer (zp inv) if beef alone is a skewering recipe; if no beef-only recipe exists (beef needs cabbage, SQ-BBQS-01) the second use PASSes: note it, the BE type lines are the row's main check. Each zact break sums 1 of its own block
 
 ## SQ-BBQW-03 | mixed-wood trays stack (support=true on the upper two); removing the base block drops the whole stack
+@family server/player/food
+@feature barbeques_delight
 > setblock 310 -60 370 minecraft:oak_planks
 > setblock 310 -59 370 barbequesdelight:spruce_tray[facing=north]
 > zp sneak c2b on
@@ -449,16 +496,22 @@ look first three states: spruce support=false (base on the plank), oak and birch
 > clear c2b
 
 ## SQ-CMG-01 | Magic's and Equipment's mixins apply from their own jsons, none from creativeengineering.mixins.json
+@family server/load/gear
+@feature creative_equipment
 bootreject (creativemagic|creativeequipment)\.mixins\.json.*(rror|ailed|could not)
 shell grep -cE "from (mixins\.)?creativemagic\.mixins\.json" logs/debug.log; grep -cE "from (mixins\.)?creativeequipment\.mixins\.json" logs/debug.log; grep -E "creativeengineering\.mixins\.json" logs/debug.log | grep -oE "Mixing \S+" | sort -u | head -30
 look Magic: up to 13 common mixins in its json, Equipment up to 23 (gated ones only with their mod; a mixin with several targets counts more than once); the creativeengineering list holds only Engineering's own mixins (17 common), none of Magic's or Equipment's class names
 
 ## SQ-CMG-03 | Magic and Equipment startup packs load after the pack folder; no global missing, no NCH.cfg section miss
+@family server/load/gear
+@feature creative_equipment
 shell grep -nE "startup script packs in order|creativemagic|creativeequipment|NCH.cfg|global\.(CMG|CEQ) missing|in any registered config" logs/kubejs/startup.log logs/kubejs/server.log | head -30 | cut -c1-260
 kjsreject global\.(CMG|CEQ) missing|section in any registered config
 look packs line lists creativemagic and creativeequipment after the pack folder; no script error lines for either
 
 ## SQ-CEQ-02 | bone meal charm refund (dragon hoe in the off hand); bottled air underwater (shield block and air brake glide: client)
+@family server/player/gear
+@feature creative_equipment
 shell grep -A5 "^\[bonemeal_charm\]" config/creativeequipment-common.toml | grep -vE "^\s*#"; grep -A6 "^\[bottled_air\]" config/creativeequipment-common.toml | grep -vE "^\s*#"
 > setblock 340 -61 320 minecraft:farmland
 > pbot hold c2b minecraft:bone_meal 64
@@ -488,6 +541,8 @@ look the useitem result and what the bottle became (zp inv); air after the use a
 > clear c2b
 
 ## SQ-CEQ-04 | Equipment recipes under creativeequipment:, felsic assembly reads its potion mB from the Equipment toml
+@family server/blocks/gear
+@feature creative_equipment
 > zq recipes creativeequipment:
 > zq rdetail felsic
 > zq recipes stepstool
@@ -499,6 +554,8 @@ expect recipes matching creativeequipment:: \d{3}
 look count about 167 (r1106 SPF-50); felsic assembly (sequenced) has a create:filling step whose fluid amount equals the toml's felsic potion mB; end gear, shields, stepstools, archery, bullets, camera bag, backpack skin recipes present under creativeequipment:
 
 ## SQ-CEQ-05 | needs_copper_tool tier tags; one harvest.js run; a copper pickaxe mines a copper-tier block
+@family server/blocks/gear
+@feature creative_equipment
 > zq tagsof creativeengineering:aluminum_plate_block
 > zq tagsof creativeengineering:copper_dust_pile
 > zq blocktag creativeequipment:needs_copper_tool
@@ -511,6 +568,8 @@ expect blocktag creativeequipment:needs_copper_tool \(14\)
 look aluminum plate block: one tier tag (needs_copper_tool) and one tool tag (mineable/pickaxe); copper dust pile likewise (row's plate_block_iron does not exist: iron dust pile is the iron-tier member now); harvest.js line once; copper pickaxe break sums 1 aluminum_plate_block, wooden pickaxe sums 0
 
 ## SQ-CEQ-08 | tune_tools / tune_armor attributes on echo, felsic, dragon gear and a wooden knife
+@family server/blocks/gear
+@feature creative_equipment
 > zc2 attrs create_deep_dark:echo_sword
 > zc2 attrs creativeequipment:echo_pickaxe
 > zc2 attrs felsic_gear:felsic_pickaxe
@@ -522,6 +581,8 @@ expect reg item \S+: 5\b
 look attack damage / speed / armor values against the boilerplate in Equipment's kubejs_startup func/tune_tools.js and tune_armor.js (development/creativeEquipment/src/main/resources/kubejs_startup/); same as before the carve (r1106 SPF-50 tags equal)
 
 ## SQ-CEN-01 | Common 1.1.0 and Engineering 2.0.0 load; every jar finds creativecommon; mixins apply
+@family server/load/tech
+@feature creative_engineering
 bootreject Missing or unsupported mandatory dependencies
 bootreject (creativecommon|creativeengineering)\.mixins\.json.*(rror|ailed|could not)
 bootreject in both module|split package
@@ -529,6 +590,8 @@ shell grep -oE "creative[a-z]+-[0-9.]+\.jar" logs/latest.log | sort -u | tr '\n'
 look jar list has creativecommon-1.1.0 and creativeengineering-2.0.0 (row said 1.0.0: Common is 1.1.0 since 11-06); mixing counts: Common up to 46 common mixins, Engineering up to 17 (row's 74 / 29 predate later moves out); no apply error
 
 ## SQ-CEN-03 | startup packs: creativecommon first, then the pack folder, then the jars; no global.CEN missing
+@family server/blocks/tech
+@feature creative_engineering
 shell grep -nE "startup script packs in order|global\.CEN missing|in any registered config" logs/kubejs/startup.log logs/kubejs/server.log | head -10 | cut -c1-300
 > zc2 reg item ^creativeengineering:
 > zc2 reg block ^creativeengineering:
@@ -538,6 +601,8 @@ kjsreject global\.CEN missing
 look packs order creativecommon, then the pack folder, then the jars with creativeengineering among them; live item count equals the exported (11-10) count (the row's boot-1 diff against 1.1.09 is not possible: no 1.1.09 jar left; this compares with the last dump instead)
 
 ## SQ-CEN-04 | sawmill recipe ids unchanged; no purged-wood outputs
+@family server/blocks/tech
+@feature creative_engineering
 > zq recipes creativeengineering:sawmill/
 waitlog recipes matching creativeengineering:sawmill/ 30
 expect recipes matching creativeengineering:sawmill/: 216
@@ -545,11 +610,15 @@ shell grep -cE "^creativeengineering:sawmill/" $INST/kubejs/exported/recipes/all
 look 216 = 211 jar + 5 pack (and = the 11-10 dump count from the shell line); removed-wood output check: no shown line outputs a removed wood item (global.removedWoods; judge only the first 80 shown)
 
 ## SQ-CEN-08 | Creative Brewing armor effects read Common's config; mount effects tick
+@family server/load/tech
+@feature creative_engineering
 shell grep -nE "ArmorFx|mountEffectInterval|CommonConfig" logs/kubejs/server.log | head -8 | cut -c1-240; grep -nE "mountEffectIntervalTicks" config/creativecommon-common.toml
 kjsreject NoClassDefFoundError.*CommonConfig|ClassNotFoundException.*CommonConfig
 look no class-load error for com.SaintAlfonzo.creativecommon.CommonConfig; the interval is read (horse with mount armor effect: client / CQ row)
 
 ## SQ-CNS-04 | no Compat / CD / Common mixin failures; Curios hands, face, feet slots registered by Equipment
+@family server/load/food
+@feature raspberry_pie
 bootreject (creativecompat|creativedelight|creativecommon)\.mixins\.json.*(rror|ailed|could not)
 > curios list c2b
 sleep 2
@@ -560,24 +629,34 @@ expect (?i)feet
 look the curios list output names the slot types hands, face and feet (registered by Equipment)
 
 ## SQ-CNS-05 | Common's JFR events (creativecommon.ServerTick, LevelTick) are recorded
+@family server/load/food
+@feature raspberry_pie
 shell for p in $(pgrep -x java); do [ "$(readlink /proc/$p/cwd)" = "$PWD" ] && jcmd $p JFR.dump name=ce filename=$PWD/perf/c2_cns05.jfr 2>&1 | tail -1; done; ls -la perf/c2_cns05.jfr 2>&1 | tail -1
 shell rm -rf perf/c2_cns05_parse; java $INST/tools/perf/PerfParse.java perf/c2_cns05_parse perf/c2_cns05.jfr 2>&1 | tail -3; grep -c '"creativecommon.ServerTick"' perf/c2_cns05_parse/events.jsonl; grep -c '"creativecommon.LevelTick"' perf/c2_cns05_parse/events.jsonl
 look both counts above 0 (event type names as written in events.jsonl; if both 0, grep the file for "creativecommon." to see the real names before calling FAIL). If no JFR (CE_PERF=0 at setup) the dump line says no recording: not judged
 
 ## SQ-DEP-01 | coaster offset mixin (now in creativedelight.mixins.json, gated on Brewin'): no apply error or skip
+@family server/load/food
+@feature creative_split
 shell grep -niE "CoasterRendererOffset|blockheads_additions|creativedelight.mixins.json.*(error|fail|skip)" logs/latest.log logs/debug.log | head -6 | cut -c1-240; true
 bootreject creativedelight\.mixins\.json.*(rror|ailed)
 look no apply error or skip line; Blockheads Additions is a CD compartment since M8 (no blockheads_additions.mixins.json any more), and the coaster mixin is client-side, so on a server only the absence of errors is checked
 
 ## SQ-DEP-03 | Vinery loads after Creative Calendar, no dependency error
+@family server/load/farming
+@feature creative_split
 bootreject (?i)vinery.*creativecalendar.*(missing|requires|error)|Missing.*creativecalendar
 shell grep -niE "vinery.*creativecalendar|creativecalendar.*vinery" logs/latest.log | head -4 | cut -c1-200; true
 
 ## SQ-DEP-04 | no missing dependency or class error naming one of our jars or packages
+@family server/load/food
+@feature creative_split
 shell grep -nE "Missing or unsupported mandatory|NoClassDefFoundError|ClassNotFoundException|was not found .*(creative|baby_mobs|more_mooblooms|exposure)" logs/latest.log | head -12 | cut -c1-260; true
 look no hit naming com.SaintAlfonzo, ce.shared or one of our mixin configs (third-party optional-class lines: note only)
 
 ## SQ-DEP-05 | rain puts out an open-sky campfire on stone, not one on a coal block; the douse tag is present
+@family server/blocks/pack
+@feature creative_split
 > setblock 330 -61 300 minecraft:stone
 > setblock 330 -60 300 minecraft:campfire[lit=true]
 > setblock 332 -61 300 minecraft:coal_block
@@ -594,15 +673,21 @@ expect blocktag creativecommon:campfire/rain_douses \([1-9]
 look the row's /dumpall grep is replaced by the live tag query (same tag)
 
 ## SQ-DEP-07 | no Common mixin error; every gated mixin applies
+@family server/load/pack
+@feature creative_split
 shell grep -nE "creativecommon.mixins.json.*(error|fail|not found)|Mixin apply.*creativecommon" logs/latest.log | head -6 | cut -c1-240; true
 bootreject creativecommon\.mixins\.json.*(rror|ail|not found)
 look the JEI and AE2 tooltip parts are client (CQ rows of those features)
 
 ## SQ-DEP-08 | Storage Delight loads after Farmer's Delight (repackedStorage -02)
+@family server/load/pack
+@feature creative_split
 shell ls mods | grep -i repackedStorage; grep -niE "storagedelight.*(missing|requires|error)" logs/latest.log | head -4 | cut -c1-200; true
 bootreject (?i)storagedelight.*(missing|requires)
 
 ## SQ-LGM-11 | pufferfish broth gives Comfort 1200 and Nausea 100, no poison
+@family server/player/food
+@feature large_meals
 > zp hunger c2b 4
 > pbot hold c2b largemeals:pufferfish_broth 1
 > zp eat c2b
@@ -615,6 +700,8 @@ look Nausea about 100 ticks
 > effect clear c2b
 
 ## SQ-LGM-12 | feast can recipes for omurice, pot pie, mutton rack; no can takes a raw / cooked rack
+@family server/blocks/food
+@feature large_meals
 > zq rdetail canned_omurice
 > zq rdetail canned_mushroom_pot_pie
 > zq rdetail canned_roasted_mutton_rack
@@ -625,14 +712,20 @@ reject (alone|shared) creativedelight:\S*canned_\S*
 look each can recipe takes the placed feast block (or its servings) and an empty can; uncanning (if listed) gives the serving; note: tools/gen_can_types.py AWAIT_DUMP still lists largemeals and roll_delight (the row's pre-run step was not done), so judge the live recipes as they are
 
 ## SQ-LGM-13 | food families of Large Meals dishes (generated catalog)
+@family server/load/food
+@feature large_meals
 shell python3 $INST/tools/scratch_query/c2_famcheck.py families largemeals:mushroom_pot_pie largemeals:mushroom_pot_pie_block largemeals:omurice largemeals:omurice_block largemeals:tomato_egg_soup largemeals:cod_deluxe largemeals:hearty_lunch
 look pot pie block feast/whole, serving feast/serving; omurice feast/*; tomato egg soup soup/soup; cod deluxe and hearty lunch meal/plate (an id printed NONE that is not an item: ignore). Offline check of the 11-10 catalog (file time printed)
 
 ## SQ-LGM-14 | every Large Meals food with an lm_ block is placeable
+@family server/load/food
+@feature large_meals
 shell python3 $INST/tools/scratch_query/c2_famcheck.py lmplaceable
 look "lm blocks 13, not placeable 0"
 
 ## SQ-ROLL-10 | cooked nether wart is an ingredient, not a cooked veggie; its can recipe exists
+@family server/blocks/food
+@feature roll_delight
 > zq itemtag creativedelight:food_type/cooked/veggie
 > zq itemtag creativedelight:food_type/ingredient
 > zq recipes canned_cooked_nether_wart
@@ -642,6 +735,8 @@ reject itemtag creativedelight:food_type/cooked/veggie \(\d+\): .*roll_delight:c
 expect creativedelight:shapeless/canned_cooked_nether_wart ->
 
 ## SQ-ROLL-11 | golden roll +20, slice +10 hunger, no effects; not eaten at full hunger
+@family server/player/food
+@feature roll_delight
 shell grep -nE "golden values" logs/kubejs/startup.log | head -3 | cut -c1-240
 > zq food roll_delight:golden_roll
 > zq food roll_delight:golden_roll_slice
@@ -661,6 +756,8 @@ look eat lines: food 20 then 10 (from 0, row said from 4: same values); useitem 
 > clear c2b
 
 ## SQ-ROLL-12 | golden roll slice only from cutting; no gild / enchant recipe; no roll can
+@family server/blocks/food
+@feature roll_delight
 > zq makes roll_delight:golden_roll_slice
 > zq recipes golden_roll
 > zq recipes canned_
@@ -669,6 +766,8 @@ reject canned_\S*roll\S* ->
 look golden_roll_slice made only by creativedelight:farmersdelightcutting/golden_roll_slice; no recipe id with gild or enchant on golden rolls (canned_ list is long: only the first 80 shown, the reject covers those; the count line is the total)
 
 ## SQ-BBQ2-02 | every route of each pack skewer; Nether and Cave have no heatless craft; End raw and heatless shapeless
+@family server/nether/blocks
+@feature item_merges
 > zq recipes barbecue_stick
 > zq recipes caveskewer
 > zq recipes nether_skewer
@@ -680,6 +779,8 @@ reject creativedelight:\S*(caveskewer|nether_skewer)_from_cooked_manual_only
 look per skewer: raw craft (shaped/raw_*), _from_smelting, _from_smoking, _from_campfire, grilling, _from_cooked_manual_only (not Nether, not Cave), assembly; End: raw and heatless shapeless with 1 result; no upstream craft ids (endersdelight: / hostiledelight: / nethersdelight: / ends_delight: crafting of the cooked skewer)
 
 ## SQ-BBQ2-03 | the ten Barbeque's Delight lines keep their recipe ids
+@family server/blocks/food
+@feature item_merges
 > zq recipes barbequesdelight:
 > zq recipes _skewer
 waitlog recipes matching _skewer 30
@@ -687,12 +788,16 @@ shell grep -oE "\[zq\] [a-z_]+:\S*skewer\S* ->" logs/latest.log | awk '{print $2
 look the comm lines = dump ids not seen live (only the first 80 of each query are printed, so a missing id may just be past the cut: check it with zq recipes <id> by hand). Base is the 11-10 dump (the row's 11-03 dump is gone)
 
 ## SQ-BBQ2-04 | 18 raw skewers in barbequesdelight:raw_skewers (seasoning craft: client)
+@family server/blocks/food
+@feature item_merges
 > zq itemtag barbequesdelight:raw_skewers
 waitlog itemtag barbequesdelight:raw_skewers 20
 expect itemtag barbequesdelight:raw_skewers \(18\)
 look the powder vs sauce craft needs a crafting grid (client part of the row, CQ)
 
 ## SQ-BBQ2-05 | kebab wrap, kebab sandwich, bibimbap routes and hunger, no skewer effects
+@family server/player/food
+@feature item_merges
 > zq recipes kebab_wrap
 > zq recipes kebab_sandwich
 > zq recipes bibimbap
@@ -716,6 +821,8 @@ look wrap and sandwich: shaped + sequenced assembly; bibimbap shapeless _cooked_
 > effect clear c2b
 
 ## SQ-BBQ2-06 | a shulker killed with a knife drops a mollusk; mollusk cuts to 2 filets; stuffed shulker takes ends_delight:shulker_meat
+@family server/blocks/food
+@feature item_merges
 > zact kill 344 -60 300 minecraft:shulker 10 farmersdelight:iron_knife
 > zq rdetail shulker_mollusk
 > zq rdetail stuffed_shulker
@@ -724,10 +831,14 @@ expect endersdelight:shulker_mollusk
 look kill line sums at least one endersdelight:shulker_mollusk over 10 kills; a cutting recipe on the mollusk gives 2 filets; stuffed shulker (endersdelight:cooking/stuffed_shulker and the CD _manual_only) lists ends_delight:shulker_meat
 
 ## SQ-BBQ2-07 | all cooked skewers in family skewer; no skewer can (generated catalog)
+@family server/load/food
+@feature item_merges
 shell python3 $INST/tools/scratch_query/c2_famcheck.py skewers
 look "in family skewer 18" (23 ids end in skewer/stick: the other 5 are upstream or pack extras, check they are the incomplete or non-food ones) and "skewer cans 0"
 
 ## SQ-BBQ2-01 | after /reload no skewer script error; the 8 pack raw skewers exist under their mods
+@family server/blocks/food
+@feature item_merges
 > zc2 reg item ^(farmersdelight:raw_barbecue_stick|hostiledelight:raw_caveskewer|endersdelight:raw_crispy_skewer|ends_delight:raw_end_barbecue_stick|miners_delight:raw_improvised_barbecue_stick|nethersdelight:raw_nether_skewer|oceanic_delight:raw_seafood_skewer|veggiesdelight:raw_turnip_mutton_skewer)$
 > reload
 sleep 25

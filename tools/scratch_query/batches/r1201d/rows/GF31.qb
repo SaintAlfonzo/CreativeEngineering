@@ -4,6 +4,7 @@
 
 @@section 1
 @@title Gap fill, 2026-10-31: changelog bullets that had no row
+@@family client/world/pack
 @@date 2026-10-31
 @@jars creativecommon creativedevtools creativeengineering
 @@code kubejs/data/creativeengineering/kubejs development/creativeEngineering/src/main/resources/kubejs_startup/creativeengineering development/creativeEngineering/src/main/java/com/SaintAlfonzo/creativeengineering/sawmill kubejs/startup_scripts/removed kubejs/server_scripts/wood kubejs/server_scripts/tags/removed_item_tags.js kubejs/server_scripts/other/dead_recipe_removal.js kubejs/server_scripts/other/misc_mods.js kubejs/data/creativecommon/kubejs/_lib/removed_item_tags.js kubejs/data/creativecommon/kubejs/tags/smokable_tags.js development/creativeCalendar/src/main/java/com/SaintAlfonzo/creativecalendar/time development/creativeDevtools/src/main/java/com/SaintAlfonzo/creativedevtools/generators tools/generators.json kubejs/client_scripts kubejs/assets/myrtrees config/nock_enough_arrows-common.toml development/creativeEngineering/src/main/resources/assets
@@ -14,6 +15,7 @@
 @@text
 @@table
 ## SQ-GF31-01 | Sawmill: slabs, stairs, doors to sticks (new row)
+@family server/data/pack
 @group A
 @commands `zq makes minecraft:stick`
 @pass `creativeengineering:sawmill/recycle_wooden_slab` -> 2, `_stairs` -> 3, `_door` -> 4 sticks
@@ -29,6 +31,7 @@ reject \[cdevtest\] verb=\S+ done=0
 look inputs are the wooden slab / stairs / door tags; the sawdust secondary shows in JEI (CQ-GF31-01)
 
 ## SQ-GF31-02 | dispenser vanilla recipe back (new row)
+@family server/data/food
 @group A
 @commands `zq makes minecraft:dispenser`
 @pass `minecraft:dispenser` -> 1 (vanilla craft back)
@@ -40,6 +43,7 @@ expect verb=makes id=minecraft:dispenser result=minecraft:dispenser\*1
 reject \[cdevtest\] verb=\S+ done=0
 
 ## SQ-GF31-03 | Sputter cannot be built (new row)
+@family server/player/pack
 @group A
 @commands bot places a carved pumpkin on a barrel; `execute if entity @e[type=nock_enough_arrows:sputter]`
 @pass test fails, the pumpkin stays
@@ -61,6 +65,7 @@ reject (?i)unknown entity|invalid
 look "Test failed" must come from the sputter check and "Test passed" from the pumpkin check
 
 ## SQ-GF31-04 | fresh world: next year is Year 2 at the first Early Spring (TI-37 server half, new row)
+@family server/worldgen/features
 @phase worldgen
 @group B (fresh world)
 @commands `ccaltime date next year`; `ccaltime date`
@@ -76,6 +81,8 @@ expect Year 2, Early Spring, day 1
 reject Unknown or incomplete command
 
 ## SQ-RW-28 | Dreams & Desires rose, rubber, spirit wood removed (new row, recipes_wood.md 2.6)
+@family server/data/tech
+@feature recipes_wood
 @group A
 @commands `zq makes create_dd:{rose,rubber,spirit}_planks`; `zq tagsof create_dd:rose_log`
 @pass 0 recipes each, no tags; smoked planks keep their recipe
@@ -108,6 +115,7 @@ look smoked planks keep their own recipe (RW-23); the JEI half is RW-28 in the c
 look hand: JEI uses of oak slab / stairs / door in the IE Sawmill: 2 / 3 / 4 sticks plus sawdust
 
 ## CQ-GF31-05 | Explorer's Compass tooltip (new row)
+@family client/tooltips/pack
 @group client
 @commands hover the Explorer's Compass
 @pass "Not craftable" line
@@ -132,6 +140,8 @@ shot rubberwood
 look bark sides textured (no purple-black checker) on the log and the filled log (myrtrees has no rubberwood wood block)
 
 ## SQ-TL-09 | /cegen lists the generators
+@family server/load/pack
+@feature pack_tooling
 @group A
 @commands `/cdevgen` (op, console)
 @pass lists 63 generators from `tools/generators.json` with their groups (`stacks` among them) and the last run; no `[cdevgen]` error in `latest.log`
@@ -147,6 +157,8 @@ reject Unknown or incomplete command
 look the chat line `63 generators in tools/generators.json` and one line per generator with its groups (stacks among them)
 
 ## SQ-JRFTL-01 (r1101 PASS)
+@family server/data/mobs
+@feature creative_flesh
 @group A
 @commands after JRFTL jar is out of mods/: `/give @s jrftl:prepared_flesh`; creosote filling and IE bottling on rotten flesh; smoke it
 @pass item exists with the new texture and name "Prepared Flesh"; recipes work; smoking gives leather; no jrftl errors in latest.log

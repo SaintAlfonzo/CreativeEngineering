@@ -4,6 +4,8 @@
 
 @@section 1
 @@title SQ-EX Exposure Extras camera bag ids through Common's swap list, 2026-11-17 ([exposure.md](../exposure.md) 8, design_rules V-06; TODO `conventions #23`)
+@@family server/jarsets/gameplay
+@@feature exposure
 @@date 2026-11-17
 @@reviewed 2026-11-17
 @@jars exposure creativecommon

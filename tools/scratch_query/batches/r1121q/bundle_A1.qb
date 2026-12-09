@@ -1,11 +1,15 @@
 @@section 1
 @@title bundle A1 (run batch, not queue rows): AV.qb BBQ.qb BBQ2.qb BBQF.qb BBQW.qb CDB.qb CDFW.qb CEN.qb CEQ.qb CFR.qb CFS.qb CMP.qb
+@@family server/data/food
+@@feature barbeques_delight
 @@date 2026-11-21
 @@phase server
 @@text Run-only copy of plan rows that share one group A boot (qbundle.py); the queue rows stay in rows/*.qb.
 @@table
 
 ## SQ-AV-01 | /recipe give learns nothing; the book stays empty
+@family server/load/gameplay
+@feature advancements
 @group A
 @commands Fake player: `/recipe give rbk1 *`, then `/recipe give rbk1 minecraft:stick`, then `/recipe take rbk1 *`
 @pass both gives answer "No new recipes were learned"; the take answers "No recipes could be forgotten" (nothing was added); boot log has no mixin error naming NoRecipeUnlockMixin
@@ -95,6 +99,7 @@ look the 10 grilled skewers in handheld; the grill / basin / tray mineable tags 
 reject \[cdevtest\] verb=\S+ .*error=
 
 ## SQ-BBQ-05 | grill on a campfire: lights, goes out in rain on stone, stays lit on coal (212 stone, 216 coal block)
+@family server/player/food
 @group A
 @commands Bot: place a grill on a placed campfire (`/setblock` campfire then use the grill item on it); `/data get block` / block state; `/setblock ~ ~-1 ~ minecraft:stone`, `/weather rain`, light it with flint and steel, wait 200 ticks; repeat on `minecraft:coal_block`
 @pass state `has_campfire=true,lit=false` on placing; lit by flint and steel (light 15); out in rain after `rainOutTicks` (160) on stone; still lit on the coal block; breaking drops the grill and a campfire
@@ -145,6 +150,7 @@ look if the grill landed one block up (y -59) instead of replacing the campfire,
 reject \[cdevtest\] verb=\S+ .*error=
 
 ## SQ-BBQ-06 | an unflipped skewer burns at 640 ticks, its entry stays still (grill at 220; the flip half needs sneak: s3_skip.md)
+@family server/player/food
 @group A
 @commands Bot: grill on a lit campfire, put `raw_beef_skewer` on a slot (use on the top), wait 160 ticks, sneak-use empty hand, wait 160, take; second skewer left 640 ticks unflipped; `/data get block` on the grill during the burnt state twice, 20 ticks apart
 @pass flip allowed at 160; Cooked Beef Skewer at 320; the unflipped one becomes Burnt Skewer at 640; the burnt entry's Time keeps counting between reads (after the B1 fix) and no block update spam
@@ -175,6 +181,7 @@ expect has the following block data: .*barbequesdelight:burnt_skewer
 look the two last reads (20 ticks apart) are the same burnt entry; no block-update spam lines
 
 ## SQ-BBQ-07 | seasonings: sauce refused on a raw skewer, powder taken, sauce on a cutting board (grill 226, board 229)
+@family server/player/food
 @group A
 @commands Bot: `/give` a `chili_powder` and a `barbeque_sauce`; raw beef skewer on the grill, right-click it with the sauce, then the powder; put a cooked beef skewer on an FD cutting board and right-click it with the sauce; then craft a cooked beef skewer with the chili powder in the grid (shapeless) and grill a raw one seasoned the same way
 @pass right-click seasoning does nothing on the grill or the cutting board (use retired, BBQ-28), seasonings stack to 64; the shapeless craft gives the "Chili Flavored" skewer and the grilled one keeps the prefix
@@ -210,6 +217,8 @@ sleep 3
 look right-click seasoning is retired (BBQ-28): no BBQSeasoning in either grill read; board: the cooked skewer gets no sauce and the sauce stack is unchanged; the shapeless seasoning craft half is not automated
 
 ## SQ-LGM-11 | pufferfish broth gives Comfort 2400 and Nausea 100, no poison
+@family server/player/food
+@feature large_meals
 @group A
 @commands Bot eats `largemeals:pufferfish_broth`; `/data get entity` the bot `ActiveEffects`
 @pass Comfort 2400 ticks (the comfort_nourishment R5 length for a bowl food under 10 hunger, 120 s; comfort_nourishment.md section 9, food dump 2026-11-19; the plan's A4 "Comfort 1 min" was the upstream value before that rule) and Nausea (`minecraft:nausea`) 100 ticks; no poison (LGM-22)
@@ -234,6 +243,8 @@ look Nausea about 100 ticks
 reject \[cdevtest\] verb=\S+ .*error=
 
 ## SQ-BBQ2-02 | every route of each pack skewer; Nether has no heatless craft, Cave has one with Miner's; End raw and heatless shapeless
+@family server/nether/data
+@feature item_merges
 @group A
 @commands Recipe dump for each pack skewer: raw craft, `_from_smelting`, `_from_smoking`, `_from_campfire`, grilling, `_from_cooked_manual_only`, raw assembly
 @pass every route present; Nether has no heatless craft; Cave has its heatless `caveskewer_from_cooked_manual_only` (baked spider leg) with Miner's loaded (owner, 2026-11-17, `dishes/meals #58`, barbeques_delight.md); End raw and heatless shapeless, 1 result; upstream crafts gone (BBQ-35)
@@ -255,6 +266,7 @@ look per skewer: raw craft (shaped/raw_*), _from_smelting, _from_smoking, _from_
 reject \[cdevtest\] verb=\S+ .*error=
 
 ## SQ-ROLL-12 | golden roll slice only from cutting; no gild / enchant recipe; no roll can
+@feature roll_delight
 @group A
 @commands Recipe dump filtered on `golden_roll_slice` and on `canned_` + `roll_delight:`
 @pass slice only as a cutting result; no gild or enchant recipe; no roll can (ROLL-26, -27)
@@ -272,6 +284,7 @@ look golden_roll_slice made only by creativedelight:farmersdelightcutting/golden
 reject \[cdevtest\] verb=\S+ .*error=
 
 ## SQ-BBQF-01 | six BBQ flavors and grilled defined
+@family server/load/food
 @group A
 @commands Boot, grep `[flavor]` in logs/latest.log
 @pass `[flavor] defined` lines for the 6 BBQ flavors and `barbequesdelight:grilled`; no `bad definition`
@@ -333,6 +346,7 @@ reject verb=tag kind=item tag=barbequesdelight:flavorable/honey_mustard .*barbeq
 reject (Unknown or incomplete command|\[cdevtest\] verb=tag .*done=0)
 
 ## SQ-BBQF-04 | level-1 butchers sell the six seasonings (12 emeralds, 64 powders / 16 sauces, maxUses 4, 4 XP)
+@family server/entities/food
 @group A
 @commands Summon level-1 butchers (vanilla and MCA), read offers
 @pass The six seasonings at 12 emeralds for 64 powders or 16 sauces, maxUses 4, 4 XP
@@ -364,6 +378,7 @@ look each seasoning offer: 12 emerald -> 64 (powder) or 16 (sauce), maxUses 4, x
 reject (Unknown (item|block|block type|entity)|Incorrect argument for command|Unknown or incomplete command)
 
 ## SQ-BBQF-05 | Creative Delight [food] flavor keys
+@family server/load/food
 @group A
 @commands `config/creativedelight-common.toml`
 @pass `[food] maxFlavors = 2`, `grilledCountsTowardMax = false`, `grilledFlavorSlots = 2`
@@ -379,6 +394,7 @@ shell awk '/^\[food\]/{s=1;next} /^\[/{s=0} s' config/creativedelight-common.tom
 shell awk '/^\[food\]/{s=1;next} /^\[/{s=0} s' config/creativedelight-common.toml | grep -qE "grilledFlavorSlots = 2"
 
 ## SQ-BBQF-06 | Grill adds the grilled flavor to a flavored skewer
+@family server/entities/food
 @group A
 @commands Heated Grill, `/data merge` a raw beef skewer with `{Flavors:["barbequesdelight:cumin"]}`, Flipped true, Time near Duration
 @pass Output has Flavors [cumin, grilled]
@@ -407,6 +423,7 @@ look Flavors [cumin, grilled] on the grilled skewer (read before Time reaches 2 
 reject (Unknown (item|block|block type|entity)|Incorrect argument for command|Unknown or incomplete command|Invalid (block state|tag)|That position is not loaded)
 
 ## SQ-BBQF-07 | raw skewer through a fueled furnace by hopper: plain Beef Skewer
+@family server/entities/food
 @group A
 @commands Raw beef skewer into a fuelled furnace by hopper
 @pass Beef Skewer, no Flavors tag
@@ -433,6 +450,7 @@ reject (Seasonings|Flavors)
 reject (Unknown (item|block|block type|entity)|Incorrect argument for command|Unknown or incomplete command|Invalid (block state|tag)|That position is not loaded)
 
 ## SQ-VTDA-11 | one kimchi, one nut butter: no recipe makes or takes the removed items; the new ones exist
+@feature vintage_delight
 @group A
 @commands Recipe dump
 @pass No recipe makes or takes Brewin' kimchi, nut butter, nut dough or the nut mash bottle; six pickling `kimchi_from_*` (plus upstream's fermenting one), `nut_mash_jar`, `quiche_{meat,fungus,greens}`, `zucchini_quiche` exist
@@ -475,6 +493,8 @@ expect verb=recipes text=zucchini_quiche n=[1-9]
 reject (Unknown or incomplete command|\[cdevtest\] .*done=0)
 
 ## SQ-VTDA-12 | nut butter bottle and Delightful sandwich become Nut Mash and pb_j on relog
+@family server/player/food
+@feature vintage_delight
 @group A
 @commands Give a nut butter bottle and a Delightful sandwich, relog
 @pass They become Nut Mash and `pb_j`; log shows the merge count (43 per the Vintage agent; recount with the potato salad pairs) and no `merged twice`
@@ -511,6 +531,8 @@ look the merge count line (43 with the potato salad pairs)
 reject (Unknown (item|block|block type|entity)|Incorrect argument for command|Unknown or incomplete command|No player was found|no such bot|no such item|\[cdevtest\] .*done=0)
 
 ## SQ-CDM2-03 | Globular Rice and Bowl of Paella: Nourishment and Comfort 4:00
+@family server/player/food
+@feature creative_delight
 @group A
 @commands Eat Globular Rice and Bowl of Paella; grep log
 @pass Globular Rice Nourishment 4:00, Bowl of Paella Comfort 4:00 (one effect each); log `277 ruled foods set` (8 Miner's cups dropped)
@@ -550,6 +572,8 @@ shell grep -qhE "285 ruled foods set" logs/latest.log logs/kubejs/startup.log lo
 reject (Unknown (item|block|block type|entity)|Incorrect argument for command|Unknown or incomplete command|No player was found|no such bot|no such item|\[cdevtest\] .*done=0|verb=pbot\.\S+ .*error=)
 
 ## SQ-CDM2-04 | one Potato Salad: Rustic's recipes only; More Delight's becomes Rustic's
+@family server/player/food
+@feature creative_delight
 @group A
 @commands Recipes for `rusticdelight:potato_salad`; give `moredelight:potato_salad`
 @pass Pot, `_manual_only` and egg-solution mixing only; the given one becomes Rustic's
@@ -587,6 +611,7 @@ look rusticdelight:potato_salad makers: the Cooking Pot recipe, its _manual_only
 reject (Unknown (item|block|block type|entity)|Incorrect argument for command|Unknown or incomplete command|No player was found|no such bot|no such item|\[cdevtest\] .*done=0)
 
 ## SQ-GLD2-02 | gilded carrot and apple: 8 loops of gold ingot + 125 mB + press
+@feature food_families
 @group A
 @commands JEI / recipe dump for the gilded carrot and apple
 @pass 8 loops of gold ingot + 125 mB + press
@@ -610,6 +635,8 @@ look loops 8 and 125 mB are not in the rdetail lines: JEI page in game (CQ-GLD2-
 reject (Unknown or incomplete command|\[cdevtest\] verb=rdetail .*done=0)
 
 ## SQ-SALT2-02 | heated water cauldrons at 3, 2, 1 levels evaporate; harvests give 8, 5, 3 salt dust
+@family server/player/food
+@feature salt
 @group A
 @commands Heated water cauldrons (campfire under) at 3, 2 and 1 levels, `randomTickSpeed 1000`, harvest each salt cauldron
 @pass 8, 5 and 3 salt dust
@@ -656,6 +683,7 @@ reject (Unknown or incomplete command|\[cdevtest\] .*done=0|verb=pbot\.\S+ .*err
 look "Test failed" on a level = the water did not turn into a salt cauldron of the same level (100 random ticks per block = the old 20 s at randomTickSpeed 1000; rerun with more rounds before judging the loot)
 
 ## SQ-SALT2-03 | rock_salt_water_salt mixing, raw rock salt crushing / milling / hammering, no knife cutting
+@feature salt
 @group A
 @commands Recipe check: the `rock_salt_water_salt` mixing, the `raw_rock_salt_salt` crushing, milling and hammering recipes
 @pass Heated, raw rock salt block + 1000 mB water -> block kept + 2 salt dust; crushing and milling 4 + 1 at 0.5; Engineer's Hammer 4 on the cutting board (`farmersdelightcutting/raw_rock_salt_salt_hammering`) and in the grid (`shapeless/raw_rock_salt_salt_hammering`); the plain hand craft `shapeless/raw_rock_salt_salt` (4, intended, salt.js); no knife cutting recipe
@@ -681,6 +709,8 @@ look the mixing is heated (JEI or salt.js; rdetail does not print heat) and keep
 reject (Unknown or incomplete command|\[cdevtest\] verb=rdetail .*done=0)
 
 ## SQ-SALT2-04 | raw rock salt block in natural_rough, not soft; Salt Block in soft
+@family server/load/food
+@feature salt
 @group A
 @commands Block tags of `salt:raw_rock_salt_block`, `salt:salt_block`
 @pass Raw rock salt block in `blockrunner:surface/natural_rough`, not `soft`; Salt Block in `soft`
@@ -698,6 +728,8 @@ expect verb=tagsof id=salt:salt_block .*block_tags=\S*blockrunner:surface/soft\b
 reject (Unknown or incomplete command|\[cdevtest\] verb=tagsof .*done=0)
 
 ## SQ-SALT2-07 | butchers: 12 emeralds -> 64 salt dust, 4 uses; never a salt:salt trade
+@family server/entities/food
+@feature salt
 @group A
 @commands Trade dump or a new butcher's level 1 offers
 @pass 12 emeralds -> 64 salt dust, 4 uses; no `salt:salt` trade at any level
@@ -725,6 +757,8 @@ reject \[sa\] (error|offers c1salt: no merchant)
 look every salt-dust offer reads 12 emerald -> 64 salt dust, maxUses 4; none at 0 is not a FAIL if few butchers rolled it (summon more)
 
 ## SQ-SALT2-08 | an edited salt-common.toml is carried into creativedelight-common.toml once, renamed .moved, not recreated
+@family server/jarsets/food
+@feature salt
 @group A
 @commands Restart with an edited `config/salt-common.toml` (`EvaporationChance = 0.5`) and no `[salt]` in `creativedelight-common.toml`
 @pass Log `config/salt-common.toml carried into config/creativedelight-common.toml (19 values)`; file renamed `.moved`; `[salt]` holds 0.5; no `salt-common.toml` recreated; a salted food listed in `SaltingFoodValues` gets that value (AppleSkin); `/reload` after editing `[salt]` applies
@@ -748,6 +782,7 @@ shell cp config/creativedelight-common.toml config/creativedelight-common.toml.c
 look carried line says 19 values; ls shows salt-client.toml and salt-common.toml.moved only, then SALT2-08-FILES-OK; [salt.Evaporation] EvaporationChance = 0.5 (the carried file is kept as creativedelight-common.toml.carried)
 
 ## SQ-GLD2-03 | golden values: 46 set, golden and gilded beef hunger
+@feature food_families
 @group A
 @commands Log + `/dumpfood`
 @pass `[golden values] 46`; golden beef 16 hunger at the input modifier, gilded beef 20
@@ -785,6 +820,7 @@ look basins x2 and trays x4 output; each wood's on its own log tag, oak's on #cr
 reject verb=\S+ .*done=0
 
 ## SQ-CDB-10 | 
+@feature creative_delight
 @group A
 @commands JEI: mhadjeb, potato noodle (RC-132, RC-133)
 @pass No mhadjeb or uncooked mhadjeb; Gnocchi and Creamy Gnocchi names; knife on sweet potato dough gives 2 gnocchi; Creamy Gnocchi takes milk, 2 gnocchi, onion / garlic / pickled onion
@@ -802,6 +838,8 @@ reject \[cdevtest\] .*done=0
 look Creamy Gnocchi's ingredients: milk, 2 gnocchi, onion / garlic / pickled onion; names and JEI hiding are client
 
 ## SQ-CDB-11 | 
+@family server/data/farming
+@feature creative_delight
 @group A
 @commands JEI: Bayberry Juice; heatless cacciatore (RC-D2, RC-136)
 @pass The bottle, the fluid and the can read Bayberry Juice; 12 bottles fill a jar (MJ-14); the cacciatore grid recipe cycles cooked chicken cuts
@@ -816,6 +854,8 @@ reject \[cdevtest\] .*done=0
 look the cacciatore grid recipe slot lists several cooked chicken cuts (/+N); the Bayberry Juice names (bottle, fluid, can) and the 12-bottle jar fill are client (MJ-14)
 
 ## SQ-CDFW-01 | CD framework counts at boot
+@family server/load/food
+@feature creative_delight
 @group A
 @commands Boot; `grep -n "\[cans\]\|\[food types\]\|\[placeable\]\|\[can servings\]\|\[mortar\]\|genPut\|genMerge" logs/kubejs/startup.log logs/kubejs/server.log \| head -20`; `grep -n "Error occurred while handling event" logs/latest.log \| head`
 @pass `[cans] registered N generated cans` (307 on r1120lr); `[food types] ... in 32 types` (food_catalog.md); `[placeable]` counts; `[can servings] N cans` (344 on r1120lr 2026-11-20, after the post-2026-11-01 can additions; less any whose mod is absent); `[mortar] 6 of 6 catalog crafts`; no "no ... member scripts loaded" error
@@ -836,6 +876,7 @@ shell grep -hn "\[cans\]\|\[food types\]\|\[placeable\]\|\[can servings\]\|\[mor
 look [can servings] is 344 (2026-11-20) less cans of absent mods (rows/SQ-CDFW-01.shell.txt); a different [cans] count after a later generator run is not a fail by itself
 
 ## SQ-CDFW-06 | cooked family: three recipes each, old mod ids gone
+@feature creative_delight
 @group A
 @commands Same lookup for Grilled Ghast, Cooked Rotten Ham, Fried Turtle Egg, Cooked Arthropod, Cooked Duck Fillet, Cooked Perch / Pike Slice, Roasted Acorn, Farmer's Delight Fried Egg
 @pass three recipes each, `creativedelight:`, 0.35 xp, 200 / 100 / 600; no `hostiledelight:cghast_*`, `cookrothamrecp*`, `fteggrecp*`, `miners_delight:cooked_arthropod`, `abnormals_delight:upgrade_aquatic/cooked_*_slice*`
@@ -862,6 +903,8 @@ reject \[cdevtest\] .*done=0
 look each item: three creativedelight: smelting / smoking / campfirecooking lines (0.35 xp, 200 / 100 / 600 ticks are in the recipe dump only)
 
 ## SQ-CEN-05 | 
+@family server/entities/tech
+@feature creative_engineering creative_split
 @group A
 @commands Same save: `/data get block` the chest; `/summon minecraft:tnt ~ ~ ~ {Fuse:1}` near the bot, then count `creativecompat:shrapnel` entities over 5 ticks
 @pass Wooden water bucket, sawblade and sawdust keep their ids and NBT; shrapnel pieces per TNT = `[shrapnel] count` in `creativecompat-common.toml` (24 in the pack config; 12 when the save prep set it)
@@ -885,6 +928,8 @@ reject \[cdevtest\] .*(done=0|error=)
 look the carried chest (boot 1 save): `cdevtest inv X Y Z` at its position shows the wooden water bucket, sawblade and sawdust with their ids and NBT kept (position from the save prep)
 
 ## SQ-CMG-04 | 
+@family server/player/gear
+@feature creative_equipment creative_magic
 @group A
 @commands Same save: `/data get block` the portal frame; light a new obsidian frame with `minecraft:flint_and_steel` and with `creativeengineering:flint_and_terrasteel` (`/give`); `/recipe` or the recipe dump for `creativemagic:` ids
 @pass Ordinary flame fails and the frame turns to crying obsidian; Dark Fire opens the portal; existing portal blocks still there; Flint and Terrasteel, Ender Storage, CEI machine and sculk recipes exist under `creativemagic:`
@@ -919,6 +964,8 @@ reject verb=\S+ .*done=0
 look the entities line at 371 -59 300 lists an immersive_portals portal entity (by_type); recipes list has Ender Storage, CEI machine and sculk recipes under creativemagic:; portal blocks of the old save (same save as SQ-CMG-01) still standing is checked by the runner where that save's portal was
 
 ## SQ-CEQ-04 | Equipment recipes under creativeequipment:, felsic assembly reads its potion mB from the Equipment toml
+@family server/data/gear
+@feature creative_equipment creative_magic
 @group A
 @commands Recipe dump: `grep -c "creativeequipment:" ` in the recipe list; check felsic assembly, End gear, shield, stepstool, archery, bullets, camera bag, backpack skin recipes
 @pass All present under `creativeequipment:` ids; felsic assembly reads its potion mB from `creativeequipment-common.toml`
@@ -941,6 +988,8 @@ look count about 167 (r1106 SPF-50); felsic assembly (sequenced) has a create:fi
 reject verb=\S+ .*done=0
 
 ## SQ-CFR-07 | comfort near a campfire (default config)
+@family server/player/pack
+@feature creative_split
 @group A
 @commands Default config. Bot player 2 blocks from a lit campfire, wait 40 ticks, `/data get entity <bot> ActiveEffects`; move the bot 6 blocks away, wait 120 ticks; `qrun.py toml` CD `[campfire] useComfort = false`, reboot, repeat at 2 blocks
 @pass Near: `farmersdelight:comfort` with 3 to 5 s left; far: none after it runs out; `useComfort = false`: `minecraft:regeneration`
@@ -968,6 +1017,8 @@ reject No entity was found|No player was found
 look near: comfort 3 to 5 s left; far: none
 
 ## SQ-CFR-05 | rain douses an open-sky campfire on stone only
+@family server/blocks/food
+@feature creative_split
 @group A
 @commands Default config. `/weather rain`; `/setblock` stone, a lit `minecraft:campfire` on it under open sky; second lit campfire on `minecraft:coal_block`; a lit `minecraft:soul_campfire` on stone; a lit campfire on stone under a 3-block roof; wait 200 ticks; `/data get block` / block state of each
 @pass Only the open-sky one on stone is `lit=false` (after 160 ticks; fizz sound, food on it stays); coal-block, soul and roofed ones stay `lit=true`; `/weather clear` + relight: stays lit
@@ -1007,6 +1058,8 @@ count Test passed == 4
 look the fixture campfire (open sky, grass) also out: SQ-SPF-81 thunder half
 
 ## SQ-CFS-02 | a CfB oven is an FD heat source only while lit; the pot above cooks only then; oven slots kept through the toggles
+@family server/blocks/food
+@feature kitchen
 @group A
 @commands tag probe `#farmersdelight:heat_sources`; oven with no fuel, `farmersdelight:cooking_pot` above it with a fast recipe's inputs (`/data merge block`); wait 30 s; then put coal in the oven's fuel slot (`/data get block` first to see the fuel container's NBT key, then `/data merge block`, or a hopper into the fuel side); wait; let the fuel run out
 @pass tag lists `cookingforblockheads:oven`; no cooking while unlit; `lit=true` within a tick of burning, the pot finishes the meal; `lit=false` when the fuel runs out and the pot's progress stops; the oven's items are kept through each toggle (the 3 potatoes end as 3 baked potatoes: the lit oven bakes them)
@@ -1050,6 +1103,8 @@ reject \[cdevtest\] .*done=0
 look (1) the rdetail line gives tomato_sauce's inputs; if they are not 2 tomatoes the pot never starts: BATCH-FAULT, rerun with those inputs. (2) first pot be line (unlit, 200 ticks): CookTime 0. (3) after BurnTime 400 the oven reads lit=true; 240 ticks later the pot's CookTime > 0 or the sauce is in slot 6/8. (4) after the burn ran out (481 ticks after the merge) lit=false and the two last pot be lines 80 ticks apart show the same CookTime (no progress). (5) last oven inv still holds slot 0 potato x3 (checked). data get line: note the fuel slot index (ItemHandler) for the CQ / a rerun with real fuel
 
 ## SQ-CMP-11 | A full corpse turns skeleton 7 days after death, caught up on load
+@family server/jarsets/pack
+@feature creative_compat
 @group A
 @commands Shortened `[corpses] skeletonTime = 200` and a restart (stands in for 7 days); `forceload add 0 0`; advance the clock 300 ticks; `summon corpse:corpse 2 -60 2 {Tags:["c11a"],Death:{PlayerName:"Test",MainInventory:[{Slot:0b,id:"minecraft:stone",Count:1b}]},"creativecompat:corpse":{DeathTime:1L}}` and a second with `Tags:["c11b"]` and no `creativecompat:corpse`; wait 3 s; read each `Stage`
 @pass c11a: `Stage: 1b` (skeleton; its death was more than skeletonTime ticks of game time ago); c11b: `Stage: 0b` with a `DeathTime` near the current game time
@@ -1085,6 +1140,8 @@ shell python3 "$INST/tools/scratch_query/qrun.py" toml config/creativecompat-com
 reject (Unknown or incomplete command|Incorrect argument for command|No entity was found|\[cdevtest\] verb=tickwarp .*done=0)
 
 ## SQ-CMP-13 | Nether: skeleton after 1 day, wither skeleton after 2; End: never
+@family server/nether/jarsets
+@feature creative_compat
 @group A
 @commands Shortened Nether times (`netherSkeletonTime = 200`, `netherWitherTime = 200`: wither 200 ticks after the skeleton) and a restart; advance the clock 600 ticks; in the Nether a corpse holding stone (`c13a`) with `DeathTime` 300 ticks ago, a second (`c13b`) with `DeathTime:1L`; in the End a third (`c13c`) with `DeathTime:1L`; forceload each spot; wait 3 s; read each `Stage`
 @pass c13a 1b, c13b 2b, c13c 0b

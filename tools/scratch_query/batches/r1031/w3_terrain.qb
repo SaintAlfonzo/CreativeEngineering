@@ -5,6 +5,8 @@
 pace 2
 
 ## SQ-TER-02 | ponds and the swamp fisherman house sit on a slope
+@family server/worldgen/structures
+@feature creative_worldgen
 > pbot spawn qa 0 150 0 minecraft:overworld creative
 > execute positioned 2144 70 -2592 run locate biome minecraft:windswept_hills
 waitlog nearest minecraft:windswept_hills is at 300
@@ -18,6 +20,8 @@ reject (?i)failed to place|unknown structure
 look positions {HL1},{HL3} / +60 / -60: no square pad or air notch, water stays in the pond, rim flush with the slope; carp: no 4-block dip or plinth (ST-300)
 
 ## SQ-TER-03 | Terralith spire in an ice biome hillside: no square notch
+@family server/worldgen/biomes
+@feature creative_worldgen
 > execute positioned 2144 70 -2592 run locate biome minecraft:snowy_slopes
 waitlog nearest minecraft:snowy_slopes is at 300
 capture IC is at \[(-?\d+), (~|-?\d+), (-?\d+)\]
@@ -29,6 +33,8 @@ reject (?i)failed to place
 look no 94x98 square cut into the hills round the base, snow on the upper ledges whole (ST-301)
 
 ## SQ-TER-04 | level-three ruins and large-ruins meta on a slope: no grass slab pad
+@family server/blocks/worldgen
+@feature creative_worldgen
 > execute positioned {HL1} 120 {HL3+120} run place structure philipsruins:level_three_ruins
 > execute positioned {HL1+80} 120 {HL3+120} run place structure philipsruins:level_three_ruins
 > execute positioned {HL1} 120 {HL3+240} run place structure creativeengineering:meta/large_ruins
@@ -36,6 +42,8 @@ reject (?i)failed to place
 look no grass slab around the walls; the large-ruins cluster looks the same (ST-302)
 
 ## SQ-TER-06 | ocean geodes covered in the floor block (floorPatch SWAP)
+@family server/worldgen/biomes
+@feature creative_worldgen
 > execute positioned 0 70 0 run locate biome minecraft:deep_ocean
 waitlog nearest minecraft:deep_ocean is at 300
 capture GO is at \[(-?\d+), (~|-?\d+), (-?\d+)\]
@@ -51,6 +59,8 @@ waitlog Task finished 1800
 look zq "count" lines give the blocks and "on:" what they stand on; calcite and smooth basalt seen from the water (first block below water) should be about 0: fly 5 geode spots in the client block for the look (ST-305); prismarine geodes untouched. zq count reads loaded chunks only: run right after Chunky while they are still loaded, else forceload the box first
 
 ## SQ-SVA-03 | sky villages get addon houses
+@family server/worldgen/structures
+@feature sky_village_addons
 > locate structure skyvillages:skyvillage
 waitlog nearest skyvillages:skyvillage is at|type "?skyvillages:skyvillage 330
 capture SVL is at \[(-?\d+), (~|-?\d+), (-?\d+)\]
@@ -67,9 +77,13 @@ sleep 120
 look at least one addon house over the 5 villages (keg / press / FD farmland counts above 0 at one of them; tp + zq count for the other four), bridges and villagers attached (SVA-06)
 
 ## SQ-SVA-04 | addon house chests roll Lootr loot tables
+@family server/load/worldgen
+@feature sky_village_addons
 look in the client block: open the chest in sky_village_farmersdelight_farm_0 and the 3 chests in sky_village_letsdo_brewery_1 (placed by SQ-SVA-02 in the A1 world copy): Lootr chests rolling sky_village_weaponsmith / butcher / shepherd (SVA-07)
 
 ## SQ-TER-06b | floorPatch CUT: geodes cut flush, rim in the floor block (world W3b)
+@family server/worldgen/features
+@feature creative_worldgen
 > execute positioned 0 70 0 run locate biome minecraft:deep_ocean
 waitlog nearest minecraft:deep_ocean is at 300
 capture GC is at \[(-?\d+), (~|-?\d+), (-?\d+)\]

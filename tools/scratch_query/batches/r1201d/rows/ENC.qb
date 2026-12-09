@@ -4,6 +4,8 @@
 
 @@section 1
 @@title SQ-ENC Enchanted books out of villager trades, 2026-11-20 ([brief](../briefs/potions_enchanting.md) enchanting #1, TODO `potions/enchanting #1`)
+@@family server/load/effects
+@@feature potions_enchanting
 @@date 2026-11-20
 @@jars creativecommon
 @@sources kubejs/server_scripts/economy/trades.js config/trades/lightmanscurrency/custom_cashier_trades.json config/trades/lightmanscurrency/custom_banker_trades.json config/quark-common.toml feature_writeup/briefs/potions_enchanting.md
@@ -29,6 +31,7 @@ shell python3 -c "import json,sys;p=json.load(open('kubejs/exported/villager_tra
 look the shell line: hits [] and the librarian keeps its four items
 
 ## SQ-ENC-04 | a fresh librarian at every level offers no book
+@family server/worldgen/structures
 @group B
 @commands summon a librarian with a lectern (NoAI), step `VillagerData.level` 1 to 5 with offers reset; read `Offers`
 @pass no offer at any level has `minecraft:enchanted_book` as its result or cost; at level 5 no `quark:ancient_tome` offer

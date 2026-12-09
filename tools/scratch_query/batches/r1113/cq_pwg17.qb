@@ -14,6 +14,8 @@
 pace 2
 
 ## CQ-PWG-28-tour | P10 blocks built by pwg17.qb: ceiling tiles and attachments, lamps, solar tiles, connector, deploying depots (day)
+@family client/world/tech
+@feature power_grid
 > gamemode creative
 > time set noon
 > weather clear
@@ -38,6 +40,8 @@ reject (Mixin apply failed|InvalidInjectionException|Error receiving packet|Bad 
 look ceiling tiles are thin plates (no purple-black); the attachments show their models (lamp, connector post, junction, solar top); the lit lamp (1100 2020, 120 V) glows; four solar tiles at Z 2040 merged (connected texture); copper plating and string light cord items on the depots
 
 ## CQ-PWG-28-showcase | the SHOW17 plating wall, lit ceiling and string lights, day then night
+@family client/world/tech
+@feature power_grid
 > tp @s 1121 -59 2006 0 10
 sleep 4
 shot plating_wall
@@ -61,6 +65,8 @@ reject (Mixin apply failed|InvalidInjectionException|Error receiving packet|Bad 
 look plating: connected textures across the 3 x 3 wall and onto the full faces of the double slab and stairs; string lights: the patterned cord (Z 2080) has small bulbs red, green, blue repeating, the plain one (Z 2084) warm white, both glowing at night with light on the ground below (lit at 120 V); ceiling lamp glows (additive layer); by hand: F3 on a string_light_block position (block light about 5), pick-block and wrench each attachment, break the lit lamp in survival (tile, factory light and bulb drop, B32)
 
 ## CQ-PWG-28-tab | creative inventory: P10 entries in the Power Grid tab
+@family client/world/tech
+@feature power_grid
 key e
 sleep 2
 shot creative_inv
@@ -69,6 +75,8 @@ key Escape
 sleep 1
 
 ## CQ-PWG-26-acid | acid rendering: a source flowing out over the ground, a still pool, the view from inside (CQ-PWG-26 fluid part)
+@family client/world/tech
+@feature power_grid
 > setblock 1190 -60 1866 powergrid:acid
 > fill 1180 -62 1860 1184 -61 1862 powergrid:acid
 sleep 6
@@ -91,6 +99,8 @@ reject (Mixin apply failed|InvalidInjectionException|Error receiving packet|Bad 
 look still and flowing acid render translucent with the animated textures (no purple-black); inside: plain fog / overlay, no crash; survival inside: hurt (health drops, red flash); bucket icon in the hotbar. By hand: place and pick up the bucket. JEI (not scriptable: the search box needs a click): Circuit Designing and Circuit Assembly tabs (arm animation), incomplete_circuit R / U, unetched_circuit R, battery R, acid fluid R
 
 ## CQ-PWG-24-table | design table: placed in front of the player, unpowered, items given for the hand test; the powered table of SQ-PWG-73
+@family client/world/tech
+@feature power_grid
 > tp @s 1100 -60 2094 180 15
 sleep 2
 > setblock 1100 -60 2091 powergrid:circuit_design_table[facing=south]
@@ -112,6 +122,8 @@ reject (Mixin apply failed|InvalidInjectionException|Error receiving packet|Bad 
 look table model renders (no purple-black); the SQ-PWG-73 table (1100 -60 1810) glows when its cord fed it (130 V at the end of the row: if pwg17 SQ-PWG-73 made the cord). Opening needs a right-click, which this batch cannot do: by hand in survival, right-click the unpowered table (action bar "This device needs power", no screen), then the powered one at 1810 (Circuit Designer screen), and run the editor steps of CQ-PWG-24 (place parts, R, T traces, X, D, S properties, name, save to an Empty Schematic, load, folder screen cq24); screenshots of the three screens by hand
 
 ## CQ-PWG-22-boards | circuit boards and the survival chain results built by pwg17.qb (board rendering)
+@family client/world/tech
+@feature power_grid
 > tp @s 1103 -57 1806 0 45
 sleep 4
 shot sq73_board_1810
@@ -128,6 +140,8 @@ reject (Mixin apply failed|InvalidInjectionException|Error receiving packet|Bad 
 look boards: plate, copper traces and pads (not purple-black), the resistor part at its place; the chain's circuit board item on the SQ-PWG-81 depot and the SQ-PWG-82 end depot; client log `Received 28 component items from the server` (grep the client log by hand). Powered / overheated boards (triode glow, sparks) need `/zpwg9 board` on a server with probes: CQ-PWG-22's server part, by hand
 
 ## CQ-PWG-27-chip | Integrated Circuit in hand (first and third person), a boosted drill in the hotbar
+@family client/world/tech
+@feature power_grid
 > tp @s 1110 -60 1945 0 10
 sleep 2
 > item replace entity @s weapon.mainhand with powergrid:integrated_circuit 4
@@ -147,6 +161,8 @@ reject (Mixin apply failed|InvalidInjectionException|Error receiving packet|Bad 
 look chip renders flat in hand and in the hotbar (no purple-black); third person holds it. By hand (right-click hold, not scriptable): chip use with the drill in the other hand tilts the chip in first person, boosting sound about every 7 ticks, after 1.6 s one chip gone and the drill tooltip "Boosted" (blue italics); swap hands on a fresh drill; zapper + chip; JEI integrated_circuit U (Deploying boost page) and electrical_gizmo R
 
 ## CQ-PWG-29-ceiling_tile | ponder powergrid:ceiling_tile: ceiling_tile
+@family client/world/tech
+@feature power_grid
 > create ponder powergrid:ceiling_tile
 sleep 3
 shot ceiling_tile_a
@@ -158,6 +174,8 @@ reject (Could not find|Failed to read ponder schematic|Exception.*(patryk3211|fo
 look the tile falls in, three texts (decorative block; attachments; "supports a variety of attachments"), the factory light right-click makes the lamp, the four attachments drop in at the end; Ceiling Tile Attachments tag icon at the top left; no missing block
 
 ## CQ-PWG-29-string_light_cord | ponder powergrid:string_light_cord: wire/string_lights, wire/cord
+@family client/world/tech
+@feature power_grid
 > create ponder powergrid:string_light_cord
 sleep 3
 shot string_lights_a
@@ -174,6 +192,8 @@ reject (Could not find|Failed to read ponder schematic|Exception.*(patryk3211|fo
 look string_lights: two cord junctions on girders, the cord appears, lights up warm after the source (120 V), then a red / green / blue cord replaces it and lights; texts match the lang (no raw powergrid.ponder. keys)
 
 ## CQ-PWG-29-tagged | the Ceiling Tile Attachments tag on the factory light, solar panel, wire connector and cord junction scenes
+@family client/world/tech
+@feature power_grid
 > create ponder powergrid:factory_light
 sleep 3
 shot factory_light_a
@@ -203,6 +223,8 @@ reject (Could not find|Failed to read ponder schematic|Exception.*(patryk3211|fo
 look each scene shows the Ceiling Tile Attachments tag icon (ceiling tile) among its tags; index: the tag present; its page (ceiling tile, factory light, wire connector, cord junction, solar panel) needs a click on the tag: by hand
 
 ## CQ-PWG-22-ponder | ponder of the P9a circuit components: resistor, triode, potentiometer, display_module, copper_nugget (via), encased_fan
+@family client/world/tech
+@feature power_grid
 > create ponder powergrid:resistor
 sleep 3
 shot resistor_a

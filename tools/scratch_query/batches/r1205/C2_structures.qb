@@ -9,6 +9,8 @@
 
 @@section 1
 @@title CQ-ST structure tuning visits on a client: load lines, metas, swapped blocks, clear zones, banks ([structure_tuning.md](../../../../feature_writeup/structure_tuning.md))
+@@family client/load/worldgen
+@@feature structure_tuning
 @@date 2026-12-04
 @@reviewed 2026-12-04
 @@jars creativeworldgen creativecommon
@@ -389,6 +391,7 @@ look each under block: the starts listed with their chunk; no pillager outpost /
 reject (Unknown (item|block|block type|entity)|Incorrect argument for command|Unknown or incomplete command|No player was found|\[cdevtest\] .*error=)
 
 ## CQ-ST-10 | Banks uncommon: about 1 plains village in 4 or 5 has a vault (ST-49 village walk)
+@family client/input/worldgen
 @group client
 @commands locate `minecraft:village_plains` from 6 spread positions; visit each; count `monobank:monobank` in a 64 x 64 x 64 box around it
 @pass 1 or 2 of the 6 villages with a bank (monobank count above 0), roughly 1 in 4 or 5 (LOOK; a small sample)
@@ -505,10 +508,10 @@ look compass: the meteorite compass needle points straight ahead (north, toward 
 reject (Unknown (item|block|block type|entity)|Incorrect argument for command|Unknown or incomplete command|No player was found|\[cdevtest\] .*error=)
 
 ## CQ-ST-14 | Rates feel: statues rare, outposts as common, metas add parts only, flying over new land no slower (ST-122, ST-123, ST-139, ST-146)
+@family client/input/worldgen
 @group client
 @owner true
 @commands owner flies over plains, forest and new land in a fresh world
 @pass statues and cats an occasional find, ruins as common as before; plains outposts about as common as before (10% fewer at most) with the odd palisade camp or bastille; fortified villages, houses and camps as common; chunk generation feels no slower
 @fails a rate off: the group weights or meta slot ranks (structure_tag_report.md)
 @from ST-122 ST-123 ST-139 ST-146
-@draft design feel: the owner judges it in a playtest; no automated steps

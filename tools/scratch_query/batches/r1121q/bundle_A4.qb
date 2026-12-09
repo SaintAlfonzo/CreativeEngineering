@@ -1,11 +1,15 @@
 @@section 1
 @@title bundle A4 (run batch, not queue rows): CUP.qb IMS.qb SMK.qb STK.qb STN.qb TP.qb VDF.qb VN.qb
+@@family server/data/food
+@@feature veggies_delight
 @@date 2026-11-21
 @@phase server
 @@text Run-only copy of plan rows that share one group A boot (qbundle.py); the queue rows stay in rows/*.qb.
 @@table
 
 ## SQ-SMK-06 | Engineering items and blocks registered
+@family server/data/pack
+@feature creative_devtools
 @group A
 @commands `/cdevtest reg item ^creativeengineering: max=1`; `/cdevtest reg block ^creativeengineering: max=1`; `/cdevtest item creativeengineering:precision_sawblade`
 @pass 70 or more items (81 on 2026-11-15), 35 or more blocks (40); the sawblade is a `PrecisionSawbladeItem`
@@ -20,6 +24,8 @@ expect verb=reg kind=block regex=\S+ n=(3[5-9]|[4-9]\d|[1-9]\d{2,})\b
 expect verb=item item=creativeengineering:precision_sawblade class=com\.SaintAlfonzo\.creativeengineering\.items\.PrecisionSawbladeItem
 
 ## SQ-SMK-07 | Engineering recipes and the dragon breathing type
+@family server/data/pack
+@feature creative_devtools
 @group A
 @commands `/cdevtest recipes creativeengineering: max=1`; `/cdevtest bytype creativeengineering:dragon_breathing max=1`; `/cdevtest makes creativeengineering:iron_wire`
 @pass 1300 or more `creativeengineering` recipes (1394 in the 2026-11-19 dump; 1804 before the 2026-11-17 namespace binding moved recipes to their owning jars); 10 or more dragon breathing recipes (14); at least one recipe makes iron wire
@@ -34,6 +40,8 @@ expect verb=bytype serializer=creativeengineering:dragon_breathing n=([1-9]\d+)\
 expect verb=makes item=creativeengineering:iron_wire n=[1-9]\d*\b
 
 ## SQ-SMK-09 | Equipment boots: loaded line, script pack, data packs, mixins
+@family server/load/pack
+@feature creative_devtools
 @group A
 @commands Boot; grep `logs/latest.log` for `[creativeequipment]` and `[jar-startup] creativeequipment`; count `from creativeequipment.mixins.json` in `logs/debug.log`
 @pass `[creativeequipment] loaded (config/creativeequipment-common.toml)`; `core finished`; `mod data packs on:`; `N of N files loaded from its jar`; jar found; at least one mixin applied; no ERROR line or mixin failure naming `creativeequipment`
@@ -51,6 +59,8 @@ shell grep -q "Found valid mod file creativeequipment-[^ ]*\.jar with .creativee
 shell echo "mixins $(grep -c 'from creativeequipment.mixins.json' logs/debug.log)"; test "$(grep -c 'from creativeequipment.mixins.json' logs/debug.log)" -gt 0
 
 ## SQ-SMK-11 | Equipment recipes and the stepstool tag
+@family server/data/pack
+@feature creative_devtools
 @group A
 @commands `/cdevtest recipes creativeequipment: max=1`; `/cdevtest makes creativeequipment:copper_shield`; `/cdevtest makes creativeequipment:white_stepstool`; `/cdevtest tag item creativeequipment:stepstools`
 @pass 140 or more `creativeequipment` recipes (167 on 2026-11-15); a recipe for the copper shield and for the white stepstool; the stepstool tag holds 16 items
@@ -67,6 +77,8 @@ expect verb=makes item=creativeequipment:white_stepstool n=[1-9]\d*\b
 expect verb=tag kind=item tag=creativeequipment:stepstools n=16\b
 
 ## SQ-STK-01 | stack sizes applied, no missing dict key
+@family server/load/food
+@feature stack_sizes
 @group A
 @commands Boot; `grep -nE "\[stack_sizes\]\|no item_dict key" logs/latest.log logs/kubejs/startup.log \| head`
 @pass `set 1398 stack sizes` (the entries of `stack_sizes.json`, regenerated 2026-11-06 and 2026-11-11: 515 x 8, 53 x 16, 434 x 32, 396 x 64; was 1341), no `no item_dict key` warning
@@ -81,6 +93,8 @@ bootreject no item_dict key
 kjsreject no item_dict key
 
 ## SQ-STN-04 | kettle brew time 600 from the default config
+@family server/blocks/food
+@feature remainder_buffer
 @group A
 @commands A heated kettle (lit campfire), water tank, one `farmersrespite:black_tea_leaves` in slot 0 and one in slot 1; read `BrewTimeTotal` after 5 ticks. Then `qrun.py toml creativedelight-common.toml cooking.kettleBrewTicks 300`, `/reload`, empty and refill the kettle the same way
 @pass First `BrewTimeTotal` 600 and the tea appears at about 600 ticks; after the change 300. The FD pot and the oven still read their own recipe times (an FD pot recipe's `CookTimeTotal` equals the recipe's `cookingtime`)
@@ -101,6 +115,8 @@ sleep 1
 look BrewTimeTotal 600 (kettleBrewTicks default)
 
 ## SQ-TP-41 | the Tempad macro (item use path) opens a door and starts the 40-tick cooldown; a second use during it opens nothing
+@family server/blocks/gameplay
+@feature immersive_portals
 @group A
 @commands Bot with a Tempad and 6000 chronons saves a location, pins it, sets the pinned-location macro; `/ztp macro` twice at once, then again after 45 ticks
 @pass first macro: a door to the pinned location, `[ztp] cd true`; second macro at once: still one door; after the cooldown: a second door (API opens through `/ztp open` also start the cooldown, owner ruling 2026-11-18, SQ-TP-04)
@@ -147,6 +163,8 @@ reject verb=\S+ .*done=0
 look the macro reply lines; the pinned id in the settings reply
 
 ## SQ-TP-42 | two chronometers charge the Tempad: the first one found charges, the second is ignored (A4)
+@family server/blocks/gameplay
+@feature immersive_portals
 @group A
 @commands Bot `t42` with a Tempad at 0 chronons in hotbar 0 and two chronometers at 0 in hotbar 1 and 2; `cdevtest tickwarp 2400`; `/ztp chr t42`
 @pass the Tempad has chronons after the warp (it was 0 with two chronometers before the fix); the hotbar 2 chronometer still holds 0 (ignored, and `auto_charge_blacklist` keeps it from being charged)
@@ -359,6 +377,8 @@ look CNS-08: canned noodle soup lists Nourishment, canned bone broth none; the g
 reject verb=(?!item )\S+ .*done=0
 
 ## SQ-VN-01 | a single planted lattice takes bone meal at stages 1 and 2; an empty lattice takes none; stage 3 click harvests
+@family server/player/food
+@feature vinery
 @group A
 @commands stone at 640 -60 520 and 641 -60 520, 642 -60 520; place `vinery:grapevine_lattice` on their south faces (y -59, glass under nothing: the lattice at y -59 has air below); plant jungle white seeds in the first two; `/cdevtest use` with `minecraft:bone_meal*4` on the stage 1 lattice, the empty one, and a stage 3 one
 @pass planted stage 1: bone meal used and the lattice at stage 2 or more; empty lattice: bone meal kept (`main=minecraft:bone_meal*4`); stage 3: the click harvests (2 jungle grapes on the ground, back to stage 1, bone meal kept)
@@ -394,6 +414,7 @@ reject \[cdevtest\] .*done=0
 look if the 642 lattice is not at age 3 after the two single bone meals (growth per use differs), the harvest lines do not apply: rerun with a third single bone meal; the state lines give the grape property name for later rows
 
 ## SQ-CUP-02 | no cup items: 51 miners_delight items, every cup /give unknown, cactus soup kept
+@feature miners_delight
 @group A
 @commands probe: count registry items in namespace `miners_delight`; `/give @p miners_delight:copper_cup`, `water_cup`, `milk_cup`, `powder_snow_cup`, `beef_stew_cup`, `onion_soup_cup`, `delightful:cactus_soup_cup`
 @pass 51 `miners_delight` items (50 at the cup removal plus one non-cup item added since; registry dump 2026-11-19 and r1120nv live count); every `/give` fails with unknown item; `delightful:cactus_soup` still exists
@@ -424,6 +445,8 @@ expect verb=item item=delightful:cactus_soup class=(?!\S*AirItem)
 reject verb=\S+ .*done=0
 
 ## SQ-CUP-03 | Copper Pot: recipe keyed on the water bucket; soups served in bowls (x 110..122)
+@family server/blocks/food
+@feature miners_delight
 @group A
 @commands recipe probe for `miners_delight:copper_pot`; `/setblock` a lit campfire and a copper pot; `/data merge block` the inputs of Cave Soup, Bat Soup, a Farmer's Delight beef stew and Delightful Cactus Soup in turn; wait; `/data get block`
 @pass the Copper Pot recipe exists, its center key is only `minecraft:water_bucket`; each soup comes out as its bowl item (count as the recipe) with container `minecraft:bowl`
@@ -477,6 +500,8 @@ reject (Unknown (item|block|entity)|Unknown or incomplete command|Incorrect argu
 look the copper_pot rdetail line: the centre ingredient is only minecraft:water_bucket; each pot: the soup served (output slot) in its bowl with the recipe's count, container minecraft:bowl (potrecipe lines)
 
 ## SQ-CUP-04 | milk tags without the cup; a Supplementaries jar takes Cave Soup and gives the bowl back (x 140; /reload first)
+@family server/jarsets/food
+@feature miners_delight
 @group A
 @commands tag probe `#forge:milk`, `#forge:milk/milk`; `/data get` a Supplementaries jar filled with Cave Soup via fake player
 @pass neither tag names `miners_delight:milk_cup` (tags load without error); the jar fills from a bowl of Cave Soup and gives the bowl back
@@ -514,6 +539,8 @@ look the "pbot use" reply is SUCCESS / CONSUME; the jar's fluid is the cave soup
 reject verb=\S+ .*done=0
 
 ## SQ-IMS-01 | 
+@family server/load/food
+@feature item_merges
 @group A
 @commands Boot; grep latest.log for `[itemMerges]`
 @pass `1 pack merges registered` at startup (woods join after); in the recipe event `pack: 93 merges, N recipes swapped` then `creativedelight: 14 merges, N recipes swapped`, each once; no `already merged`, `already ran`, `chains with` line; no `Error occurred while handling event` from an `item_merges.js`
@@ -532,6 +559,8 @@ bootreject Error occurred while handling event.*item_merges|replaceItems is not 
 look the pack and creativedelight merge counts (93 and 14 in the 2026-10-27 build; later merges raise them) and the pack-merges-registered count against item_merges.md
 
 ## SQ-IMS-03 | 
+@family server/load/food
+@feature item_merges
 @group A
 @commands `/mgcore`; `/fdtest coffee`; `/reload`, then both again
 @pass Same PASS lines as SQ-MG-10 and SQ-CO-01 before the split (banana, milk bottle, chocolate cake, diced potatoes, rocky dirt, coffee recipes and loot); after `/reload` the same, and the two `[itemMerges]` recipe lines once each

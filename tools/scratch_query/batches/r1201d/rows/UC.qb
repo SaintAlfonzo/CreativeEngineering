@@ -4,6 +4,8 @@
 
 @@section 1
 @@title Upgrade Aquatic coral growth, 2026-10-28 ([fixes_compat.md](../fixes_compat.md) 2.31, TODO `gameplay/misc #15`)
+@@family server/worldgen/biomes
+@@feature fixes_compat
 @@date 2026-10-28
 @@jars creativecommon creativecompat creativeequipment creativeworldgen
 @@sources feature_writeup/fixes_compat.md
@@ -15,6 +17,7 @@
 @@text
 @@table
 ## SQ-UC-01 | Upgrade Aquatic coral growths parse
+@family server/worldgen/features
 @group B
 @commands Boot; grep latest.log for `block_growths`, `ua_`, `upgrade_aquatic:`, `Failed to` near IW's load lines
 @pass IW's `Loaded N block growths` count is 11 higher than the boot before; no parse error naming a `ua_` file

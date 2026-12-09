@@ -4,6 +4,8 @@
 
 @@section 1
 @@title SQ-BBQS Barbeque's Delight skewer inputs, basin sneak grab, JEI, 2026-11-04 ([barbeques_delight.md](../barbeques_delight.md) 3.10)
+@@family server/player/food
+@@feature barbeques_delight
 @@date 2026-11-04
 @@jars creativedelight
 @@sources feature_writeup/barbeques_delight.md
@@ -15,6 +17,7 @@
 @@text
 @@table
 ## SQ-BBQS-01 | skewering inputs are skewering/* tags; kebab sandwich takes grilled_skewers; no item-input warnings
+@family server/data/food
 @group A
 @commands Boot; grep `logs/kubejs/server.log` for `bbqSkewering\|bbqCombine\|skewering/` warnings; recipe dump `creativedelight:skewering/raw_potato_skewer`, `raw_beef_skewer`, `creativedelight:shapeless/kebab_sandwich`
 @pass potato ingredient `{"tag":"creativedelight:skewering/potato"}` count 2, side `{"tag":"creativedelight:skewering/bacon"}`; beef `skewering/beef` + `skewering/cabbage`; sandwich has 2 `{"tag":"barbequesdelight:grilled_skewers"}` slots; tag dump `#creativedelight:skewering/potato` = potato, sweet potato

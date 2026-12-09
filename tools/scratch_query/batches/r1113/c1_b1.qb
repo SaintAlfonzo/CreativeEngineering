@@ -9,6 +9,8 @@
 pace 1
 
 ## SQ-PST-12 | grass in a tropical (jungle) column spreads at about half the temperate spring rate, wet and dry season
+@family server/worldgen/weather
+@feature crops
 bootexpect Done \(
 shell grep -n grassOffPenalty config/creativecalendar-common.toml
 > locate biome minecraft:jungle

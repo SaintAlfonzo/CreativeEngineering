@@ -1,5 +1,6 @@
 pace 3
 ## CQ-WGLOOK-W3b | terrain and sky village looks (spectator)
+@family client/world/worldgen
 > gamemode spectator
 sleep 2
 shot mode

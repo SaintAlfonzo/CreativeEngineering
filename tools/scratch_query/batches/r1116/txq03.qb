@@ -2,10 +2,14 @@
 pace 1
 
 ## SQ-TXQ-03 | say then a long sleep; JVM killed during the sleep
+@family server/load/pack
+@feature creative_devtools
 > say a
 sleep 60
 
 ## SQ-TXQ-03b | next row after the relaunch
+@family server/load/pack
+@feature creative_devtools
 > say b
 sleep 2
 expect \[Server\] b

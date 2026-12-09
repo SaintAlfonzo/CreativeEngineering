@@ -1,5 +1,7 @@
 @@section 1
 @@title bundle B1 (run batch, not queue rows): GFB.qb GLD.qb MELT.qb MG.qb TX.qb
+@@family server/worldgen/features
+@@feature creative_devtools
 @@date 2026-11-21
 @@phase server
 @@text Run-only copy of plan rows that share one group B boot (qbundle.py); the queue rows stay in rows/*.qb.
@@ -25,6 +27,8 @@ reject Exception|\tat
 look efb_judge 'under: N starts' matches the verb's starts= and ids; floating hits are real sand/gravel over air
 
 ## SQ-GFB-03 | generated floating sand or gravel holds until a neighbor update, then falls as vanilla
+@family server/perf
+@feature perf
 @group B
 @commands Normal world: `cdevtest floating` around spawn finds generated sand or gravel over air; it is still in place; `setblock` glass beside it; tick warp 60
 @pass the hit is still sand / gravel before the update; after it the block fell: its spot is air, or the air below it is filled (a stack at least as tall as the gap refills both)
@@ -54,6 +58,8 @@ expect SQ-GFB-03-moved$
 reject verb=\S+ .*done=0
 
 ## SQ-GLD-09 | village chests: no Golden Food book; Chalk / Botania / CC loot injected once; no reverted tables
+@family server/worldgen/structures
+@feature golden_food
 @group B
 @commands `/loot spawn ~ ~ ~ loot <table>` 50 times each for `minecraft:chests/village/village_temple`, `village_toolsmith`, `village_weaponsmith`, `village_cartographer` (200 rolls) and 20 times `village_plains_house`; count items by namespace; `grep -iE "village_botania_cc\|reverted\|restored\|goldenfood" logs/latest.log`
 @pass No Golden Food Enchantment book; 0 `botania:` and 0 `computercraft:` stacks in all 200 rolls (owner 2026-11-03: kept out, LootJS `CE/loot/removals/village_botania_cc`); Chalk loot present in the cartographer / plains house rolls; no Chalk doubling
@@ -88,6 +94,8 @@ look cdevtest items lines: chalk / botania / computercraft items appear (one inj
 reject (Unknown (item|block|block type|entity)|Incorrect argument for command|Unknown or incomplete command)
 
 ## SQ-MELT-05 | Nether: ice beside a Salt Block -> air, never water
+@family server/nether/player
+@feature melting
 @group B-nether
 @commands In the Nether (forceloaded): `ice` beside a Salt Block, a control ice without salt; wait 120 s at randomTickSpeed 1000
 @pass ice -> air (never water)
@@ -122,6 +130,7 @@ look ice beside the salt went to air (never water: a water source would stay); t
 reject \[cdevtest\] .*done=0
 
 ## SQ-MG-19 | sugar gliders drop Neapolitan bananas
+@feature item_merges
 @group B (a jungle to locate: the group A superflat has none)
 @commands Summon 6 sugar gliders in a hollow cage of persistent jungle leaves, wait for them to forage; check dropped items with `/data get entity @e[type=item,limit=5,sort=nearest]`
 @pass Neapolitan bananas among the drops, no `alexsmobs:banana`

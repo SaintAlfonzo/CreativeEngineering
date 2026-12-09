@@ -12,6 +12,8 @@
 pace 1
 
 ## SQ-HH-1505s | setup: area, bot, clear old horses and items (not a test row)
+@family server/setup
+@feature hearth_and_harvest
 > forceload add 470 460 620 620
 > gamerule doMobSpawning false
 > gamerule doDaylightCycle false
@@ -26,6 +28,8 @@ sleep 3
 look setup; `[zhh5] hand id=minecraft:air`, no probe error
 
 ## SQ-HH-1505 | zh1 `accepted=false`, health unchanged both times; zh2 `accepted=true`
+@family server/player/farming
+@feature hearth_and_harvest
 > summon minecraft:horse 480 -60 476 {Tame:1b,NoAI:1b,Tags:["r2h1"]}
 > summon minecraft:horse 484 -60 476 {Tame:1b,NoAI:1b,Tags:["r2h2"]}
 > pbot hold G hearthandharvest:horseshoe 1
@@ -41,6 +45,8 @@ reject error TypeError
 look r2h1 (shod, `shod=true` in the horse line) `accepted=false`, health unchanged both times, `attackEventPasses=false`; r2h2 (unshod control) `accepted=true`, health down 1, `attackEventPasses=true`. If r2h1 shows shod=true, attackEventPasses=false but accepted=true: the probe's attack path skips the Forge event (BATCH-FAULT, mod fine); attackEventPasses=true with shod=true: real FAIL (HorseshoeEvents.onAttack)
 
 ## SQ-HH-1506 | on soul sand mods holds `Horseshoe grip`, value about 1.5 (1 / 0.4 - 1
+@family server/player/mobs
+@feature hearth_and_harvest
 > summon minecraft:horse 488 -60 476 {Tame:1b,NoAI:1b,OnGround:1b,Tags:["r2h3"]}
 > pbot hold G hearthandharvest:horseshoe 1
 > zhh5 interact G r2h3
@@ -54,6 +60,8 @@ sleep 2
 look first line `shod=true ground=true`; on soul sand mods holds `Horseshoe grip`, value about 1.5 (1 / 0.4 - 1); on grass it is gone, `Horseshoe=0.25` stays. If ground=false the OnGround tag did not hold on a NoAI horse (BATCH-FAULT again, not a mod FAIL)
 
 ## SQ-HH-1509 | `items` holds `hearthandharvest:horseshoe`:1
+@family server/player/farming
+@feature hearth_and_harvest
 > summon minecraft:horse 492 -60 476 {Tame:1b,NoAI:1b,Tags:["r2h4"]}
 > pbot hold G hearthandharvest:horseshoe 1
 > zhh5 interact G r2h4
@@ -64,6 +72,8 @@ sleep 1
 look `shod=true` before the kill; `items` holds `hearthandharvest:horseshoe`:1 (leather may drop too)
 
 ## SQ-HH-1511 | first "Test passed" (ringer lit the touching lamp), second "Test passe
+@family server/entities/farming
+@feature hearth_and_harvest
 > setblock 496 -60 476 minecraft:oak_fence
 > setblock 497 -60 476 minecraft:redstone_lamp
 sleep 1
@@ -79,6 +89,8 @@ count Test passed >= 2
 look at least one of the three quick lit checks "Test passed" (the lamp is lit 20 ticks after the hit), and the last check "Test passed" (lamp went out)
 
 ## SQ-HH-1516 | `speed` shows all three at once: `Horseshoe=0.25`, the boost modifier,
+@family server/player/mobs
+@feature hearth_and_harvest
 > summon minecraft:horse 480 -60 470 {Tame:1b,NoAI:1b,Tags:["r2h5"]}
 > pbot hold G hearthandharvest:horseshoe 1
 > zhh5 interact G r2h5
@@ -90,6 +102,8 @@ look at least one of the three quick lit checks "Test passed" (the lamp is lit 2
 look `speed` shows all three at once: `Horseshoe=0.25`, the boost modifier, and `effect.minecraft.speed`; `speed` above base x 1.25 x 1.25 (HNH-81)
 
 ## SQ-HH-1522 | `damage=0`
+@family server/player/farming
+@feature hearth_and_harvest
 > setblock 508 -61 500 minecraft:dirt
 > setblock 508 -60 500 minecraft:air
 > pbot hold G hearthandharvest:fertilizer_bag 1
@@ -98,6 +112,8 @@ look `speed` shows all three at once: `Horseshoe=0.25`, the boost modifier, and 
 look `damage=0` (plain dirt is not a bag target); dirt unchanged
 
 ## SQ-HH-1559 | `age=-23600` (ageUp 20 s); `temper=3` (untamed foal)
+@family server/player/farming
+@feature hearth_and_harvest
 > summon minecraft:horse 486 -60 470 {NoAI:1b,Age:-24000,Tags:["r2h6"]}
 > pbot hold G hearthandharvest:hops 1
 > zhh5 interact G r2h6
@@ -106,6 +122,8 @@ look `damage=0` (plain dirt is not a bag target); dirt unchanged
 look `age=-23600` (ageUp 20 s, give or take the ticks between summon and read); `temper=3` (untamed foal); hand empty
 
 ## SQ-HH-1560 | count 1: a full-health tame adult does not eat (J row)
+@family server/player/food
+@feature hearth_and_harvest
 > summon minecraft:horse 492 -60 470 {Tame:1b,NoAI:1b,Health:53f,Attributes:[{Name:"generic.max_health",Base:53d}],Tags:["r2h7"]}
 > pbot hold G hearthandharvest:hops 1
 > zhh5 interact G r2h7
@@ -114,6 +132,8 @@ look hand count 1: a full-health tame adult does not eat (J row)
 
 # Tilling rows: random ticks off so fresh dry farmland cannot revert to dirt before the count (r1111 -1534 counted 24)
 ## SQ-HH-1534 | farmland count 25; `damage=25` (HNH-93)
+@family server/player/farming
+@feature hearth_and_harvest
 > gamerule randomTickSpeed 0
 > fill 560 -61 536 568 -61 544 minecraft:grass_block
 > fill 560 -60 536 568 -60 544 minecraft:air
@@ -127,6 +147,8 @@ look hand count 1: a full-health tame adult does not eat (J row)
 look farmland count 25; `damage=25` (HNH-93)
 
 ## SQ-HH-1535 | count 9 (B9 fixed; modded soil tills through the tool action)
+@family server/player/farming
+@feature hearth_and_harvest
 > fill 576 -61 536 580 -61 544 farmersdelight:rich_soil
 > fill 576 -60 536 580 -60 544 minecraft:air
 > item replace entity G weapon.mainhand with minecraft:iron_hoe{Enchantments:[{id:"hearthandharvest:tilling",lvl:1s}]}
@@ -138,6 +160,8 @@ look farmland count 25; `damage=25` (HNH-93)
 look count 9 (B9 fixed; modded soil tills through the tool action)
 
 ## SQ-HH-1536 | count 9
+@family server/player/farming
+@feature hearth_and_harvest
 > fill 586 -61 536 590 -61 544 minecraft:end_stone
 > fill 586 -60 536 590 -60 544 minecraft:air
 > item replace entity G weapon.mainhand with minecraft:iron_hoe{Enchantments:[{id:"hearthandharvest:tilling",lvl:1s}]}
@@ -149,6 +173,8 @@ look count 9 (B9 fixed; modded soil tills through the tool action)
 look count 9
 
 ## SQ-HH-1537 | "Test passed": an unenchanted hoe does not till end stone (J row)
+@family server/player/farming
+@feature hearth_and_harvest
 > setblock 590 -61 548 minecraft:end_stone
 > setblock 590 -60 548 minecraft:air
 > item replace entity G weapon.mainhand with minecraft:iron_hoe
@@ -160,6 +186,8 @@ look count 9
 look "Test passed": an unenchanted hoe does not till end stone (J row)
 
 ## SQ-HH-1539 | count 2 (each block needs air above)
+@family server/player/farming
+@feature hearth_and_harvest
 > fill 606 -61 536 610 -61 544 minecraft:grass_block
 > fill 606 -60 536 610 -60 544 minecraft:stone
 > setblock 608 -60 540 minecraft:air
@@ -173,6 +201,8 @@ look "Test passed": an unenchanted hoe does not till end stone (J row)
 look count 2 (each block needs air above)
 
 ## SQ-HH-1540 | count 3 (250 max: 2 left plus the breaking one); hand empty; no error
+@family server/player/farming
+@feature hearth_and_harvest
 > fill 616 -61 538 620 -61 542 minecraft:grass_block
 > fill 616 -60 538 620 -60 542 minecraft:air
 > item replace entity G weapon.mainhand with minecraft:iron_hoe{Damage:248,Enchantments:[{id:"hearthandharvest:tilling",lvl:3s}]}
@@ -189,6 +219,8 @@ look count 3 (250 max: 2 left plus the breaking one); hand empty (`minecraft:air
 # Hops rows: wet farmland (water source beside it), stone behind every lattice, autumn, randomTickSpeed 1000 (3000 put
 # the r1111 server 22 s behind). Growth checks poll, since hops never lose age or height once grown.
 ## SQ-HH-1550 | "Test passed" (HNH-76). In winter a Creative Calendar season may stop
+@family server/blocks/farming
+@feature hearth_and_harvest
 > season set MID_AUTUMN
 > setblock 505 -61 520 minecraft:water
 > setblock 506 -61 520 minecraft:farmland[moisture=7]
@@ -205,6 +237,8 @@ count Test passed >= 2
 look a poll "Test passed" (age 4, HNH-76) and the farmland still there at the end. All polls failing with the farmland still there: check the season line (`season set` output) before calling it a FAIL
 
 ## SQ-HH-1553 | "Test passed"; items hops 1; shears `damage=1`
+@family server/player/farming
+@feature hearth_and_harvest
 > setblock 512 -61 520 minecraft:farmland[moisture=7]
 > setblock 511 -60 520 minecraft:stone
 > setblock 512 -60 520 hearthandharvest:hops[age=2,facing=east]
@@ -217,6 +251,8 @@ sleep 1
 look "Test passed" (empty lattice left, held by the stone at 511); items hops 1 and no `vinery:grapevine_lattice`; shears `damage=1`
 
 ## SQ-HH-1555 | count 6 (height 0 to 5); "Test passed": the 7th lattice stays empty
+@family server/blocks/farming
+@feature hearth_and_harvest
 > setblock 517 -61 520 minecraft:water
 > setblock 516 -61 520 minecraft:farmland[moisture=7]
 > fill 516 -60 521 516 -54 521 minecraft:stone
@@ -235,6 +271,8 @@ sleep 2
 look last count 6 (height 0 to 5; earlier polls show it climbing); "Test passed" twice: the 7th lattice stays empty, the farmland still there. A count under 6 that stopped climbing: read the polls (stalled growth, not a timeout) before calling it a FAIL
 
 ## SQ-HH-1556 | "Test passed": spreads sideways along an empty lattice
+@family server/blocks/farming
+@feature hearth_and_harvest
 > setblock 518 -61 520 minecraft:water
 > setblock 519 -61 520 minecraft:farmland[moisture=7]
 > fill 519 -60 521 520 -60 521 minecraft:stone
@@ -250,6 +288,8 @@ count Test passed >= 1
 look at least one poll "Test passed": spreads sideways along an empty lattice (each spread tries a random side, 1 in 4 hits the lattice)
 
 ## SQ-HH-1566 | age now 2, 3 or 4; `/execute unless block 511 -60 530 hearthandharvest
+@family server/player/farming
+@feature hearth_and_harvest
 > setblock 511 -61 530 minecraft:dirt
 > setblock 511 -60 530 hearthandharvest:sunflower_stem[age=0]
 > pbot hold G minecraft:bone_meal 1
@@ -261,6 +301,8 @@ count Test passed >= 2
 look ages line shows one stem at age 2, 3 or 4; both executes "Test passed"
 
 ## SQ-HH-1569 | "Test passed"; hand count unchanged
+@family server/player/farming
+@feature hearth_and_harvest
 > setblock 502 -61 535 minecraft:stone
 > setblock 502 -60 535 minecraft:air
 > pbot hold G hearthandharvest:blueberry_pips 2
@@ -270,6 +312,8 @@ look ages line shows one stem at age 2, 3 or 4; both executes "Test passed"
 look "Test passed"; hand `hearthandharvest:blueberry_pips` count 2 (unchanged)
 
 ## SQ-HH-1585 | potato to Pungent; redstone long, glowstone strong (pack rule, J row);
+@family server/blocks/farming
+@feature hearth_and_harvest
 > zq potion minecraft:awkward minecraft:poisonous_potato
 > zq potion hearthandharvest:pungent minecraft:redstone,minecraft:glowstone_dust,minecraft:fermented_spider_eye
 > zq potion hearthandharvest:tempting minecraft:redstone,minecraft:glowstone_dust
@@ -279,6 +323,8 @@ look "Test passed"; hand `hearthandharvest:blueberry_pips` count 2 (unchanged)
 look outputs are registry ids now: potato to `hearthandharvest:pungent`; redstone `long_pungent`, glowstone `strong_pungent` (pack rule, J row); spider eye Pungent to `tempting`; crow feather to `bad_omen`, vanilla feather nothing (HNH-65); Bad Omen glowstone `strong_bad_omen`, redstone nothing, spider eye `minecraft:luck`; strong to `buzzier_bees:strong_luck` (HNH-18, N23-8)
 
 ## SQ-HH-1603 | `WaterLevel:5`, `BonemealLevel:5`: nothing spent on grown crops over w
+@family server/player/farming
+@feature hearth_and_harvest
 > fill 510 -61 563 514 -61 567 minecraft:farmland[moisture=7]
 > fill 510 -60 563 514 -60 567 minecraft:wheat[age=7]
 > item replace entity G weapon.mainhand with hearthandharvest:golden_watering_can{WaterLevel:5,BonemealLevel:5,FertilizerItem:"minecraft:bone_meal"}
@@ -287,6 +333,8 @@ look outputs are registry ids now: potato to `hearthandharvest:pungent`; redston
 look `WaterLevel:5`, `BonemealLevel:5`: nothing spent on grown crops over wet soil (HNH-28)
 
 ## SQ-HH-1604 | no `FertilizerItem` key left; levels 0 (HNH-30)
+@family server/player/farming
+@feature hearth_and_harvest
 > setblock 520 -61 565 minecraft:farmland[moisture=7]
 > setblock 520 -60 565 minecraft:wheat[age=0]
 > item replace entity G weapon.mainhand with hearthandharvest:watering_can{WaterLevel:1,BonemealLevel:1,FertilizerItem:"minecraft:bone_meal"}
@@ -295,6 +343,8 @@ look `WaterLevel:5`, `BonemealLevel:5`: nothing spent on grown crops over wet so
 look no `FertilizerItem` key left; levels 0 (HNH-30)
 
 ## SQ-HH-1606 | soaked 3x3 and grown; `WaterLevel:4`, `BonemealLevel:4` (1 each, not 2
+@family server/player/farming
+@feature hearth_and_harvest
 > fill 540 -61 563 544 -61 567 minecraft:farmland[moisture=0]
 > fill 540 -60 563 544 -60 567 minecraft:wheat[age=0]
 > item replace entity G weapon.mainhand with hearthandharvest:golden_watering_can{WaterLevel:5,BonemealLevel:5,FertilizerItem:"minecraft:bone_meal"}

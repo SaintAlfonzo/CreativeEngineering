@@ -4,6 +4,8 @@
 
 @@section 1
 @@title SQ-STK Stack size policy gaps, 2026-11-01 ([briefs/food_stack-sizes.md](../briefs/food_stack-sizes.md), TODO `food/stack-sizes #1`)
+@@family server/data/food
+@@feature stack_sizes
 @@date 2026-11-01
 @@sources feature_writeup/briefs/food_stack-sizes.md
 @@code kubejs/startup_scripts/changes/stack_sizes.js kubejs/generation_scripts/stacks/stack_sizes.json tools/gen_stack_sizes.py tools/stack_sizes.py development/creativeCommon/src/main/resources/kubejs_startup/creativecommon/_lib kubejs/data/creativedelight/kubejs/farmersdelight/recipes.js kubejs/data/creativedelight/kubejs/vintagedelight/recipes.js kubejs/data/creativedelight/kubejs/fruitsdelight
@@ -13,6 +15,7 @@
 @@text
 @@table
 ## SQ-STK-01 | stack sizes applied, no missing dict key
+@family server/load/food
 @group A
 @commands Boot; `grep -nE "\[stack_sizes\]\|no item_dict key" logs/latest.log logs/kubejs/startup.log \| head`
 @pass `set 1398 stack sizes` (the entries of `stack_sizes.json`, regenerated 2026-11-06 and 2026-11-11: 515 x 8, 53 x 16, 434 x 32, 396 x 64; was 1341), no `no item_dict key` warning
@@ -84,6 +87,7 @@ look brew_flask and potion against the instance's kubejs/exported/stacks/stack_s
 @superseded tool run on the instance, not a check; the sizes are read by SQ-STK-02 to -04 and -06
 
 ## SQ-STK-06 | Syrup stacks to 64; 3 cucumbers + 2 zucchini + salt pickle; cabbage cutting gives 4 leaves
+@family server/blocks/food
 @group A
 @commands `/kubejs hand` on Rustic Delight Syrup; in the Pickling Jar put 3 cucumbers + 2 zucchini + salt
 @pass Syrup max stack 64; the jar offers 5 Pickles (zucchini accepted in every cucumber slot); cabbage on a board gives 4 leaves

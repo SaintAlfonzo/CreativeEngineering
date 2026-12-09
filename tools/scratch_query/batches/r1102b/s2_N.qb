@@ -7,6 +7,8 @@
 pace 2
 
 ## SQ-FR-05 | Creative Delight loads without Fruits Delight
+@family server/jarsets/food
+@feature fruits_delight
 bootexpect Done \(
 bootreject (?i)mixin apply failed|InvalidInjectionException
 bootreject ClassNotFoundException.*dev\.xkmc\.fruitsdelight|NoClassDefFoundError.*dev/xkmc/fruitsdelight
@@ -17,6 +19,8 @@ shell grep -iE "fruitsdelight" logs/kubejs/server.log logs/kubejs/startup.log | 
 look the kubejs lines show the Fruits Delight scripts skipped by their "// requires: fruitsdelight" header (or no line at all), no error
 
 ## SQ-CDQ-03 | Creative Delight loads without Farmer's Respite; pot buffer still works
+@family server/jarsets/farming
+@feature creative_delight
 bootreject (?i)farmersrespite.*creativedelight\.mixins\.json|creativedelight\.mixins\.json.*farmersrespite
 bootreject /(ERROR|FATAL)\].*ClassNotFoundException.*umpaz\.farmersrespite
 shell ! ls mods | grep -qi farmersrespite
@@ -40,6 +44,8 @@ expect minecraft:glass_bottle
 reject item:minecraft:glass_bottle
 
 ## SQ-WCD-06 | wild crop rules and features from the CD jar (pack folder copy deleted)
+@family server/blocks/farming
+@feature crops
 shell test ! -d kubejs/data/creativedelight
 bootexpect \[wild-crops\] \d+ crop modifiers added, \d+ mod modifiers off, \d+ biome-file patches removed
 bootexpect \[wild-crops\] \d+ crop/biome pairs in \d+ crop tags

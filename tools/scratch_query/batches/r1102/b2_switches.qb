@@ -4,6 +4,8 @@
 pace 2
 
 ## SQ-CDJ-10 | Display switch off: no error, Display blocks still place and drop
+@family server/blocks/food
+@feature display_delight
 bootexpect Done \(
 bootexpect \[creativedelight\] members: \[([a-z_]+, ){19}[a-z_]+\]$
 bootreject Error occurred while handling event
@@ -25,6 +27,8 @@ expect \[zcount\] entities item:farmersdelight:beef_stew x1=1$
 look "break it as the bot" done as a no-tool destroy (same loot context); a bot break would need a dig command perfBot does not have
 
 ## SQ-DDP-07b | (SQ-DDP-07, Boot 2 half, takeAll = true) fresh cookie plate of 3
+@family server/player/food
+@feature display_delight
 # perfBot and /zq cannot sneak: the takeAll half (sneaking bare hand: all 3 taken, the plate stays) is CQ-DDP-01's.
 # Here only the plain bare-hand use, which takes 1 whatever takeAll says. Id SQ-DDP-07b so it does not overwrite the
 # Boot 1 half's result (qrun keeps one result per id in RES).
@@ -40,6 +44,8 @@ expect id: "minecraft:cookie"
 look sneak half (all 3 taken, plate stays) not run: CQ-DDP-01
 
 ## SQ-VTD4-04 | remainderBuffer = true: glass bottle in slot 9, out from below, dropped on break
+@family server/blocks/food
+@feature vintage_delight
 > zq rdetail fermented_garlic
 > kill @e[type=minecraft:item]
 > setblock {H1+6} {H2} {H3+52} vintagedelight:fermenting_jar

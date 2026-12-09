@@ -2,6 +2,8 @@
 # located structures with execute-if (prints count), bot standing at the edge for 240 s; time of day logged.
 pace 2
 ## SQ-SB-05b | camp + ruin meta mobs
+@family server/load/gameplay
+@feature storage_audit
 > time query daytime
 > tp qa -2514 100 544
 sleep 240
@@ -13,6 +15,8 @@ sleep 240
 > execute positioned -2544 70 544 if entity @e[type=#zq:monsters,distance=..96]
 look camp illagers present (pillager / vindicator / witch / evoker counts)
 ## SQ-SB-07b | ship crew
+@family server/load/gameplay
+@feature storage_audit
 > tp qa -588 90 -496
 sleep 240
 > execute positioned -608 63 -496 if entity @e[type=!minecraft:player,distance=..48]
@@ -22,6 +26,8 @@ sleep 240
 > execute positioned -608 63 -496 if entity @e[type=#zq:monsters,distance=..48]
 look pillager-crew ship: illagers; villager-crew: none
 ## SQ-SB-08b | witch wagon and swamp hut
+@family server/load/gameplay
+@feature storage_audit
 > tp qa -283 100 3478
 sleep 240
 > execute positioned -307 70 3478 if entity @e[type=minecraft:witch,distance=..32]

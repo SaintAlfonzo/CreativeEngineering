@@ -4,6 +4,8 @@
 
 @@section 1
 @@title Falling block water splash, 2026-10-28 ([fixes_compat.md](../fixes_compat.md) 2.32, test FX-49)
+@@family client/world/gameplay
+@@feature fixes_compat
 @@date 2026-10-28
 @@sources feature_writeup/fixes_compat.md
 @@code development/creativeCompat/src/main/java/com/SaintAlfonzo/creativecompat/mixin/FallingBlockWaterSplashMixin.java development/creativeCompat/src/main/java/com/SaintAlfonzo/creativecompat/compat/MixinSwitches.java#FallingBlockWaterSplash

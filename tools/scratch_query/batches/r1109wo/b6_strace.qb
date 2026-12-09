@@ -1,6 +1,8 @@
 # r1109wo boot S: default config under strace (wo_run.sh). One talk at high trust added so a lookup would be reached if it ran on the server.
 pace 2
 ## SQ-WO-37 | no connection to the web lookups, server side
+@family server/player/mobs
+@feature wise_oak
 > forceload add 270 290 900 320
 sleep 15
 > pbot spawn G 280 -60 280 minecraft:overworld survival

@@ -5,6 +5,8 @@
 
 @@section 1
 @@title W4 worldgen per biome (r1204)
+@@family server/worldgen/biomes
+@@feature crops
 @@phase worldgen
 @@date 2026-12-04
 @@jars creativecommon creativedelight creativeworldgen moremooblooms
@@ -164,6 +166,7 @@ expect \] W4W MB95plains\s*$
 reject (\[cdevtest\] .*(done=0|error=)|Unknown (item|block|block type|entity)|Incorrect argument for command|Unknown or incomplete command|That position is not loaded|No player was found)
 
 ## SQ-W4W-02 | Cold biomes: sweet berries, potatoes, salmonberries, blueberries, cranberries, taiga and snow flowers, snowed plants
+@family server/worldgen/weather
 @group B
 @commands Chunky radius 200 in the scratch dimensions, offline block counts, `/cdevtest natspawn`
 @pass the crops and flowers of the writeup are there, the excluded ones are not; snowy plains cows stay cows

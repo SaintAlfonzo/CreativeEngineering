@@ -4,6 +4,8 @@
 pace 2
 
 ## SQ-CGE-16 | ItemPhysic without Create Gravity: boots, ticks items without an error, vanilla fall everywhere
+@family server/jarsets/tech
+@feature creative_engineering
 bootreject Mixin apply failed|InvalidMixinException|InjectionError|InvalidInjectionException|NoClassDefFoundError
 bootexpect Done \(
 > execute in minecraft:the_end run forceload add 0 0 6 18

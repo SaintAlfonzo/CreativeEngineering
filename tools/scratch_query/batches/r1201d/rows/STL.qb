@@ -4,6 +4,8 @@
 
 @@section 1
 @@title Stepstools, 2026-10-29 ([stepstool.md](../stepstool.md))
+@@family server/load/gameplay
+@@feature stepstool
 @@date 2026-10-29
 @@jars creativeequipment
 @@sources feature_writeup/stepstool.md
@@ -22,6 +24,7 @@ bootreject (Mixin apply failed|InvalidInjectionException).*(EntityStepstoolColli
 kjsreject (stepstools\.js|stepstool\.js|curiostags\.js).*(Error|error)
 
 ## SQ-STL-02 | stepstool recipes and curios tag
+@family server/data/gameplay
 @group A
 @commands same; recipe + tag probe
 @pass 16 `creativeengineering:shaped/*_stepstool` recipes (seat over `minecraft:oak_fence`); `#creativeengineering:stepstools` has 16, `#curios:feet` resolves to them; `/curios list` shows `feet`

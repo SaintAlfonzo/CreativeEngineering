@@ -4,6 +4,8 @@
 
 @@section 1
 @@title JEI tab tweaks, 2026-10-26 ([plan_jei_tab_tweaks.md](../plan_jei_tab_tweaks.md))
+@@family client/jei/interface
+@@feature jei_world_tabs
 @@date 2026-10-26
 @@sources feature_writeup/old_plans_need_execute/plan_jei_tab_tweaks.md
 @@text

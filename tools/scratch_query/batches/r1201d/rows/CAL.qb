@@ -4,6 +4,8 @@
 
 @@section 1
 @@title SQ-CAL Creative Calendar carve, 2026-11-01 ([creative_calendar.md](../creative_calendar.md) 6, TODO `creativesplit/calendar #6`)
+@@family server/load/gameplay
+@@feature creative_calendar
 @@date 2026-11-01
 @@jars creativebrewing creativecalendar creativedelight
 @@sources feature_writeup/creative_calendar.md
@@ -84,6 +86,7 @@ reject Unknown or incomplete command
 look day +1 in both ccaltime lines, /season agrees
 
 ## SQ-CAL-06 | season and crop season tags
+@family server/worldgen/weather
 @phase worldgen
 @group A
 @commands `/zq biometag creativecalendar:seasons/arid`; place wheat at x y z, `/execute if block x y z #creativecalendar:crop_seasons/temperate run say temperate`; `/execute if block <glass> #sereneseasons:greenhouse_glass run say glass`

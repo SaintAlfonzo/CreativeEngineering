@@ -8,6 +8,8 @@
 pace 2
 
 ## SQ-RD-10 | village farm crops: log line; savanna farms get warm_dry crops (three villages, every group crop counted)
+@family server/worldgen/structures
+@feature rustic_delight
 # village_farms.json: a field is replaced with chance 0.35 by one of 11 warm_dry crops, so cotton alone is about 3% of
 # fields (the queue's "about 25%" is stale). Pass = some warm_dry crop in a savanna village farm.
 bootexpect Done \(
@@ -73,6 +75,8 @@ expect \[zq\] count (farmersdelight:(cabbages|onions|tomatoes)|veggiesdelight:(s
 look per village (VS, VT, VU in order): wheat plus some of the 11 warm_dry crops, each standing on farmland ("on:" list); a village with wheat 0 means the box missed it
 
 ## SQ-RD-10b | plains village farms unchanged by the warm_dry rule: no cotton (plains half of SQ-RD-10)
+@family server/worldgen/structures
+@feature rustic_delight
 > locate structure minecraft:village_plains
 waitlog The nearest minecraft:village_plains 600
 capture VP The nearest minecraft:village_plains is at \[(-?\d+), (~|-?\d+), (-?\d+)\]
@@ -90,11 +94,15 @@ expect \[zq\] count rusticdelight:cotton: 0;
 look plains crops present (the box hit the village); temperate crops (cabbage, onion, tomato...) may replace some fields, cotton never
 
 ## SQ-WCD-07 | savanna village farms: cotton among the warm_dry replacements; the cotton biome tag
+@family server/blocks/farming
+@feature crops
 > zq biometag creativedelight:wild_crops/cotton
 expect biometag creativedelight:wild_crops/cotton \(\d+\): .*minecraft:savanna
 look the three savanna cotton counts are in rows/SQ-RD-10.log; cotton is about 3% of fields, so 0 in three villages is not a fail when SQ-RD-10 shows other warm_dry crops (farm crops are chosen by template group, village_farms.json, not by this tag: the row text is stale)
 
 ## SQ-WCD-02 | jungle: cocoa and melons; beach: wild cabbages on sand (second jungle and beach away from spawn)
+@family server/worldgen/features
+@feature crops
 > zq biometag creativedelight:wild_crops/melon
 > zq biometag creativedelight:wild_crops/cabbage
 expect biometag creativedelight:wild_crops/melon \(\d+\): .*minecraft:jungle
@@ -123,6 +131,8 @@ expect \[zq\] count farmersdelight:wild_cabbages: [1-9]\d*; on: .*minecraft:sand
 look 7 x 7 chunks per biome (jungle near 2500 -2500, beach near 2500 2500); the sand count shows how much beach the box holds: a 0 cabbage count on a few hundred sand blocks is weak evidence, on thousands a fail
 
 ## SQ-RD-26 | Rustic wilds by climate; giant peppers rare, warm dry grassy only; none in the jungle
+@family server/worldgen/features
+@feature rustic_delight
 > zq count {JG1-56} 40 {JG3-56} {JG1+56} 200 {JG3+56} rusticdelight:wild_bell_peppers
 waitlog \[zq\] count rusticdelight:wild_bell_peppers 300
 > zq count {JG1-56} 40 {JG3-56} {JG1+56} 200 {JG3+56} rusticdelight:wild_coffee
@@ -151,6 +161,8 @@ reject biometag creativedelight:wild_crops/giant_bell_pepper \(\d+\): .*jungle
 look jungle box (near 2500 -2500): wild bell peppers and wild coffee, no giant pepper; savanna box (9 x 9 chunks): wild cotton, giant peppers rare (0 or 1 patch is normal); r1102b s2's spawn jungle had wild_bell_peppers 0: a second 0 here with the bell_pepper tag naming jungle biomes is a finding
 
 ## SQ-RD-22 | rerun after gen_comfort_nourishment.py (19:50): Calamari Soup keeps Nourishment (fresh kubejs copy)
+@family server/blocks/food
+@feature rustic_delight
 > zq food rusticdelight:calamari_soup
 > zq food rusticdelight:fried_dough
 expect food rusticdelight:calamari_soup: .*farmersdelight:nourishment amp 0 \d+t

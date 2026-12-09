@@ -3,6 +3,8 @@
 pace 1
 
 ## SQ-MELT-09b-rareice3b | after restart at vanillaLightMelting true: rare ice and vanilla ice beside sea lanterns melt
+@family server/data/gameplay
+@feature melting
 bootexpect Done \(
 shell sed -n "/^\[melting\]/,/^\[/p" config/creativecommon-common.toml | grep -E "^\s*vanillaLightMelting ="
 > forceload add 2400 2400 2431 2431

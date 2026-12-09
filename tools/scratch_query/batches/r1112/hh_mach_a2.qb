@@ -6,6 +6,8 @@
 pace 1
 
 ## SQ-HH-274 | basin group persists across a restart (SETUP-HH-274 built it in boot 1)
+@family server/data/farming
+@feature hearth_and_harvest
 sleep 30
 > pbot spawn hb1 8 -60 8 minecraft:overworld survival
 sleep 4
@@ -18,6 +20,8 @@ expect basin 209 -60 209: role member, controller 208 -60 208
 look MultiblockRole "controller"; FluidCapacity 32000 (restored in load())
 
 ## SQ-HH-320 | salt cave and corn maze refused with their config switches off
+@family server/blocks/farming
+@feature hearth_and_harvest
 shell grep -E "saltCaves|cornMaze" config/hearthandharvest-common.toml
 > forceload add 4592 80 4624 112
 > forceload add 4352 4352 4447 4447

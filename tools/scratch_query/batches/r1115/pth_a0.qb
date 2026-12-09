@@ -7,6 +7,7 @@
 pace 1
 
 ## P11-setup | gamerules, night (zombies), forceloads, bots (not a test row)
+@family server/setup
 bootexpect Done \(
 > gamerule doMobSpawning false
 > gamerule doDaylightCycle false
@@ -34,6 +35,8 @@ sleep 3
 reject Unknown or incomplete command
 
 ## SQ-PTH-01 | boot: no pass-through mixin error; [surface.passthrough] keys and 11 tier tables
+@family server/load/gameplay
+@feature blockrunner
 bootreject Mixin apply failed
 bootreject InvalidMixin
 bootreject (InsideBlocksMixin|MakeStuckInBlockMixin).*(rror|xception|fail)
@@ -41,17 +44,23 @@ shell grep -cE '^\s*\[surface\.passthrough\.[a-z_]+\]' config/creativecompat-com
 look shell: 11 tier tables; enabled, arrowLifeTicks, arrowLongLifeCap under [surface.passthrough]
 
 ## SQ-PTH-05 | boot: no phase 2 mixin error
+@family server/load/gameplay
+@feature blockrunner
 bootreject (EntityPassMixin|LivingClimbMixin|ArrowPassMixin|FireworkPassMixin|ProjectilePassMixin|QuarkPickarangPassMixin|QuarkTorchArrowPickupMixin|BotaniaChakramPassMixin).*(rror|xception|fail)
 bootreject Mixin apply failed
 bootreject InvalidMixin
 shell grep -nE 'PassMixin|LivingClimbMixin|QuarkTorchArrowPickupMixin' logs/latest.log | head -20
 
 ## SQ-PTH-16a | boot 1: live [leaf_piles] slowFromLayers 4 migrated
+@family server/load/gameplay
+@feature blockrunner
 bootexpect \[leaf_piles\] slowFromLayers \(4\) moved to \[surface\.passthrough\.leaf_pile\] minLayers \(4\)
 bootreject LeafPileSlowMixin
 shell grep -c '^\[leaf_piles\]' config/creativecompat-common.toml || true; awk '/\[surface\.passthrough\.leaf_pile\]/{f=1} f&&/minLayers/{print; exit}' config/creativecompat-common.toml
 
 ## SQ-PTH-19 | tags load: no script error, overlap checks 0, tier sizes
+@family server/load/gameplay
+@feature blockrunner
 bootexpect Pass-through tier overlaps checked: .* 0 overlap\(s\)
 bootexpect Projectile group overlaps checked: .* 0 overlap\(s\)
 bootreject overlap:

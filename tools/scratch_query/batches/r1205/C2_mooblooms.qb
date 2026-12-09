@@ -4,6 +4,8 @@
 
 @@section 1
 @@title SQ-MB More Mooblooms save, growth and Sunny strip on a scratch server, 2026-12-04 ([mooblooms.md](../../../../feature_writeup/mooblooms.md) 8)
+@@family server/jarsets/mobs
+@@feature mooblooms
 @@date 2026-12-04
 @@reviewed 2026-12-04
 @@jars creativeworldgen
@@ -90,6 +92,8 @@ look the 11 Variant lines name each variant once; Sheared reads 1b after the res
 
 @@section 2
 @@title CQ-MB More Mooblooms on a client: looks, names, JEI pages, egg restock, 2026-12-04 ([mooblooms.md](../../../../feature_writeup/mooblooms.md) 5, 8)
+@@family client/jei/mobs
+@@feature mooblooms
 @@date 2026-12-04
 @@reviewed 2026-12-04
 @@jars creativeworldgen

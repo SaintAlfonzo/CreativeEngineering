@@ -4,6 +4,8 @@
 
 @@section 1
 @@title Storage Delight additions (storage_delight.md section 5)
+@@family server/worldgen/features
+@@feature storage_delight
 @@jars storagedelight
 @@code development/repackedStorage kubejs/server_scripts/other/storage_delight.js kubejs/data/creativecompat/kubejs/tags/blocktags.js development/creativeCommon/src/main/resources/kubejs_startup/creativecommon/_lib
 @@text
@@ -67,6 +69,8 @@ look the three `pbot use` replies (a menu opened = SUCCESS / CONSUME); the stick
 
 @@section 2
 @@title Half cabinets (storage_delight.md section 6, TODO kitchen #41)
+@@family server/worldgen/features
+@@feature storage_delight
 @@jars storagedelight creativecommon
 @@code development/repackedStorage/src development/repackedStorage/tools development/repackedStorage/build.gradle kubejs/server_scripts/other/storage_delight.js development/creativeCommon/src/main/resources/kubejs_startup/creativecommon/_lib/item_dict.js development/creativeCommon/src/main/resources/kubejs_startup/creativecommon/func/neoCraftHelper.js development/creativeCommon/src/main/resources/kubejs_startup/creativecommon/func/tag_helper.js
 @@text

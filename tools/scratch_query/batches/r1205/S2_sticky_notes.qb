@@ -5,6 +5,8 @@
 
 @@section 1
 @@title S2 Creative Labels sticky notes, server halves (r1205)
+@@family server/load/gameplay
+@@feature sticky_notes
 @@date 2026-12-04
 @@jars creativelabels
 @@sources feature_writeup/sticky_notes.md feature_writeup/testing/creative_labels_scratch_2026-10-21.txt
@@ -84,6 +86,7 @@ reject \[cltest\] FAIL (SN-2[67]|ERR)
 reject (\[cdevtest\] .*(done=0|error=)|Unknown (item|block|block type|entity)|Incorrect argument for command|Unknown or incomplete command|That position is not loaded|No player was found)
 
 ## SQ-SN-06 | Punches, arrows and TNT shrapnel on a papered block pop nothing
+@family server/player/gameplay
 @group A
 @commands three notes on a stone wall's north face (`/cdevtest use` with sticky notes); a bot punches the host; three arrows fly into the papered face; the bot leaves and a TNT goes off 7 blocks north
 @pass the `face_paper` cell still holds its notes (`/cdevtest be`), the host is still stone, no `creativelabels:sticky_note` item near the wall (SN-20)

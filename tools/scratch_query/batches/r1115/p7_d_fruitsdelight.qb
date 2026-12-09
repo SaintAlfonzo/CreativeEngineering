@@ -4,6 +4,7 @@
 pace 1
 
 ## P7-setup | gamerules, forceload, probe check (not a test row)
+@family server/setup
 bootexpect Done \(
 > gamerule doMobSpawning false
 > gamerule doDaylightCycle false
@@ -17,6 +18,8 @@ waitlog \[c3\] done 20
 waitlog \[zhh2\] done 20
 
 ## SQ-DEP-09b-fruitsdelight | fruitsdelight removed: Done, no ERR line naming it, its creativedelight:mods pack not listed, loot still gives items
+@family server/load/pack
+@feature creative_split
 bootreject Missing or unsupported mandatory
 shell echo "removed jars left in mods: $(ls mods | grep -cE '^(fruitsdelight-)')"
 shell test "$(ls mods | grep -cE '^(fruitsdelight-)')" = 0
@@ -29,6 +32,8 @@ shell grep -nE "Unknown loot table called" logs/latest.log | cut -c1-260 | head 
 look no ERR line naming fruitsdelight (Unknown loot table WARNs for <ns>:mod_items/fruitsdelight/... are fine); the pack is not listed
 
 ## SQ-CDW-01-fruitsdelight | (rerun 5.2) fruitsdelight removed, new level: no datapack error, level created, wild crop packs line
+@family server/load/farming
+@feature creative_delight
 bootexpect Done \(
 bootreject ^(?!.*json id corn_delight:).*(Failed to validate datapack|Unknown registry key|Errors in currently selected datapacks)
 shell grep -h "wild crop worldgen packs" logs/latest.log | cut -c1-300
@@ -37,6 +42,8 @@ bootexpect \[creativedelight\] wild crop worldgen packs on: \[.*\]; off \(mod no
 look the level is created (Done); no worldgen dir in srv kubejs/data/creativedelight; packs line lists fruitsdelight under off (corn_delight has no worldgen pack: nothing listed); no ERR line naming fruitsdelight (row above)
 
 ## SQ-CDW-03b | (rerun 5.2) fruitsdelight removed: its 17 rules skip quietly through requires; no skip line names a fruitsdelight feature; apple rule runs
+@family server/load/food
+@feature creative_delight
 shell echo "skip lines $(grep -c '\[wild-crops\] mod not loaded, skipped' logs/kubejs/server.log), needs-fruitsdelight $(grep -c '\[wild-crops\] mod not loaded, skipped .*: needs fruitsdelight' logs/kubejs/server.log), naming a fruitsdelight feature $(grep -c '\[wild-crops\] mod not loaded, skipped .*: fruitsdelight:' logs/kubejs/server.log)"
 shell test "$(grep -c '\[wild-crops\] mod not loaded, skipped .*: fruitsdelight:' logs/kubejs/server.log)" = 0
 shell test "$(grep -c '\[wild-crops\] mod not loaded, skipped .*: needs fruitsdelight' logs/kubejs/server.log)" = 17

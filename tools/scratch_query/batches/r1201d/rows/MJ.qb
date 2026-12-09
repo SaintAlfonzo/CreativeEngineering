@@ -5,6 +5,8 @@
 
 @@section 1
 @@title SQ-MJ Soups take 1 jar space, nut milk into a jar by pipe, 2026-11-21 ([mixed_jars.md](../mixed_jars.md) 9, MJ-20, MJ-21; [plan_wood_bucket_batch_1121.md](../plan_wood_bucket_batch_1121.md) R6, R11; TODO `items/jars #4`, `engineering-recipes #1`)
+@@family server/player/food
+@@feature mixed_jars
 @@date 2026-11-21
 @@jars creativecommon creativedelight
 @@sources feature_writeup/mixed_jars.md tools/gen_soup_soft_fluids.py development/creativeDelight/src/main/resources/data/creativedelight/moonlight/soft_fluids kubejs/data/supplementaries/moonlight/soft_fluids
@@ -48,6 +50,7 @@ reject \[cdevtest\] .*done=0
 look the three FluidHolder lines: corn soup count 12, then 11 after the bowl; pumpkin soup count 12 (field name `count` or `Count`, Moonlight 1.19.2)
 
 ## SQ-MJ-04 | a pump moves nut milk from a Create tank into a jar
+@family server/blocks/food
 @group A
 @commands bot online; the SQ-JFP-01b layout at x 5300 (tank of 4000 mB `creativedelight:nut_milk`, pump, one pipe, jar), creative motor 64 RPM; pump east 40 s, then west 40 s; `/data get block` the jar and the tank after each
 @pass after one direction the jar `FluidHolder` holds nut milk (Vintage Delight's nut milk soft fluid, `equivalent_fluids` names `creativedelight:nut_milk`) and the tank is below 4000 mB

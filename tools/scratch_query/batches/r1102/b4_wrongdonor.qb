@@ -5,6 +5,8 @@
 pace 2
 
 ## SQ-MDP-15 | only the 1.4.5 donor present: startup stops naming the 1.1.2 jar
+@family server/load/food
+@feature display_delight
 bootexpect Miner's Delight \(Creative Delight\) reads its textures, models and recipes from the original Miner's Delight jar, which must be in the folder 'miners_upstream' of the game directory \(not in mods/\):
 bootexpect missing: .*miners_upstream/miners_delight-1\.19\.2-1\.1\.2\.jar
 bootexpect get it from https://mediafilez\.forgecdn\.net/files/4738/272/miners_delight-1\.19\.2-1\.1\.2\.jar \(CurseForge

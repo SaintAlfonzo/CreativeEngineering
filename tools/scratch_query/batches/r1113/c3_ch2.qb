@@ -5,6 +5,8 @@
 pace 1
 
 ## SQ-CDFO-03 | CfB present, Incubation absent: boots; rack half loads, nest half does not
+@family server/jarsets/farming
+@feature creative_brewing
 bootexpect Done \(
 bootreject (NoClassDefFoundError|ClassNotFoundException).*(incubation|cookingforblockheads|blay09)
 bootreject (Couldn't parse|Unknown item|Unknown tag|Failed to load).*(incubation|cookingforblockheads)

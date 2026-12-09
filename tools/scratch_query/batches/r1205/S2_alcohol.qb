@@ -6,6 +6,8 @@
 
 @@section 1
 @@title S2 alcohol server rows (r1205)
+@@family server/player/food
+@@feature alcohol
 @@date 2026-12-04
 @@reviewed 2026-12-04
 @@jars creativebrewing creativecommon creativedelight creativedevtools
@@ -160,6 +162,7 @@ expect 50059, -60, 52012 has the following block data: 0$
 reject (\[cdevtest\] .*(done=0|error=)|Unknown (item|block|block type|entity)|does not (have property|accept)|Incorrect argument for command|Unknown or incomplete command|That position is not loaded|No player was found)
 
 ## SQ-AL-13 | Keg cold: snow block, thin ice, powder snow, permafrost and cryosol each make a keg chilly; a lit furnace beside cancels one
+@family server/blocks/food
 @group A
 @commands Glittering Grenadine (Chilly) kegs beside one cold block each; the same with a lit furnace on the other side; one keg alone; 12 s
 @pass FermentTime above 0 beside each cold block alone; 0 with the furnace added and for the lone keg
@@ -284,6 +287,7 @@ expect verb=items items=- stacks=0
 reject (\[cdevtest\] .*(done=0|error=)|Unknown (item|block|block type|entity)|does not (have property|accept)|Incorrect argument for command|Unknown or incomplete command|That position is not loaded|No player was found)
 
 ## SQ-AL-15 | Keg fluid slot and hoppers: a water bucket and 4 milk bottles empty into the tank, containers below; side hopper feeds buckets and tankards, a hopper below takes drinks and buckets
+@family server/blocks/food
 @group A
 @commands kegs set up with filled containers in the fluid slot (6); kegs with a side hopper (buckets, tankards) and a hopper below; 10 s
 @pass slot 6 water bucket -> 1000 mB water, a bucket in slot 7, slot 5 empty; 4 milk bottles -> 1000 mB milk, 4 glass bottles in slot 7; the side hopper's bucket fills the tank and its tankards sit in slot 4; the hopper below holds the empty bucket; on a beer keg the hopper below holds beers
@@ -334,6 +338,7 @@ expect 50151, -60, 52012 has the following block data: .*id: "brewinandchewin:be
 reject (\[cdevtest\] .*(done=0|error=)|Unknown (item|block|block type|entity)|does not (have property|accept)|Incorrect argument for command|Unknown or incomplete command|That position is not loaded|No player was found)
 
 ## SQ-AL-16 | Keg leftovers: a full leftover slot overflows to slot 7; bottles stall the batch until taken out; stallWhenFull = false ferments and throws the bottle
+@family server/blocks/food
 @group A
 @commands Pale Jane kegs (honey bottle ingredient) beside lit campfires with 64 glass bottles in slot 8: slot 7 empty (last ticks), slot 7 holding a bucket (stall, then slot 8 removed), and the same at `stallWhenFull = false` (live config reload)
 @pass first keg: pale_jane, a glass bottle in slot 7; second: FermentTime 0 while full, above 0 once slot 8 is emptied; third (stallWhenFull false): pale_jane and a glass bottle on the ground; the config is set back to true
@@ -546,6 +551,7 @@ reject verb=food item=farmersdelight:apple_cider.*brewinandchewin:intoxication
 reject (\[cdevtest\] .*(done=0|error=)|Unknown (item|block|block type|entity)|does not (have property|accept)|Incorrect argument for command|Unknown or incomplete command|That position is not loaded|No player was found)
 
 ## SQ-AL-20 | Keg heat from running machines: IE coke oven while it cooks, IE furnace heater while powered and heating, PneumaticCraft air compressor while burning
+@family server/blocks/food
 @group A
 @commands a formed IE coke oven with coal, a powered furnace heater on a burning furnace, an air compressor with fuel; a Jerky keg within 2 blocks of each
 @pass FermentTime above 0 beside each machine while it runs; the idle half is SQ-AL-12
@@ -555,9 +561,55 @@ reject (\[cdevtest\] .*(done=0|error=)|Unknown (item|block|block type|entity)|do
 @sources feature_writeup/alcohol.md
 @reviewed 2026-12-04
 @from AL-74
-@draft the running state comes from the machines' block entities, so a block placed `active=true` / `on=true` is likely reset within a tick; the row needs a formed coke oven (27 coke bricks, hammer), a powered heater and a fuelled compressor, which no row has built yet. First runner: build them, or move the running half to a hand check
+# Real running machines, nothing placed as active. Coke oven: 27 cokebrick (IE 9.2.4 coke_oven.nbt, 3 x 3 x 3), master
+# (1,1,1), trigger (1,1,2) hammered on its south face; coal from a hopper on top. Furnace heater: energy only on its
+# facing side (FurnaceHeaterBlockEntity.getCapability), a Crafts & Additions creative energy block there, a furnace
+# with ore and no fuel on the far side; that keg sits 3 blocks from the furnace so the lit furnace does not count.
+# Compressor: coal from a hopper on top. Each keg is within 2 blocks of its machine (KegBlockEntity.RANGE).
+pace 0.3
+> gamerule naturalRegeneration false
+> gamerule doMobSpawning false
+> gamerule doDaylightCycle false
+> time set noon
+> weather clear 1000000
+> forceload add 50352 52000 50383 52031
+sleep 1
+# coke oven 50354..50356 -60..-58 52004..52006, master 50355 -59 52005
+> fill 50354 -60 52004 50356 -58 52006 immersiveengineering:cokebrick
+> cdevtest use 50355 -59 52006 held=immersiveengineering:hammer face=south stand=50355,-60,52008
+> cdevtest state 50355 -59 52005
+expect verb=state pos=50355,-59,52005 state="immersiveengineering:coke_oven
+> setblock 50355 -57 52005 minecraft:hopper[facing=down]{Items:[{Slot:0b,id:"minecraft:coal",Count:16b}]}
+> setblock 50357 -60 52005 brewinandchewin:keg{Inventory:{Size:9,Items:[{Slot:0,id:"minecraft:beef",Count:4b},{Slot:1,id:"minecraft:beef",Count:4b},{Slot:2,id:"minecraft:beef",Count:4b}]}}
+# furnace heater 50362 -60 52005 facing north: creative energy north of it, furnace south of it
+> setblock 50362 -60 52004 createaddition:creative_energy
+> setblock 50362 -60 52005 immersiveengineering:furnace_heater[active=false,facing=north]
+> setblock 50362 -60 52006 minecraft:furnace[facing=south]{Items:[{Slot:0b,id:"minecraft:iron_ore",Count:64b}]}
+> setblock 50362 -60 52003 brewinandchewin:keg{Inventory:{Size:9,Items:[{Slot:0,id:"minecraft:beef",Count:4b},{Slot:1,id:"minecraft:beef",Count:4b},{Slot:2,id:"minecraft:beef",Count:4b}]}}
+# air compressor 50370 -60 52005, coal hopper on top
+> setblock 50370 -60 52005 pneumaticcraft:air_compressor[on=false,facing=north]
+> setblock 50370 -59 52005 minecraft:hopper[facing=down]{Items:[{Slot:0b,id:"minecraft:coal",Count:16b}]}
+> setblock 50372 -60 52005 brewinandchewin:keg{Inventory:{Size:9,Items:[{Slot:0,id:"minecraft:beef",Count:4b},{Slot:1,id:"minecraft:beef",Count:4b},{Slot:2,id:"minecraft:beef",Count:4b}]}}
+sleep 12
+> cdevtest inv 50355 -59 52005
+> cdevtest state 50355 -59 52005
+expect verb=state pos=50355,-59,52005 state="immersiveengineering:coke_oven\[[^"]*active.true
+> cdevtest energy 50362 -60 52005 face=north
+> cdevtest state 50362 -60 52005
+expect verb=state pos=50362,-60,52005 state="immersiveengineering:furnace_heater\[[^"]*active.true
+> cdevtest state 50370 -60 52005
+expect verb=state pos=50370,-60,52005 state="pneumaticcraft:air_compressor\[[^"]*[,[]on.true
+> data get block 50357 -60 52005 FermentTime
+expect 50357, -60, 52005 has the following block data: [1-9]
+> data get block 50362 -60 52003 FermentTime
+expect 50362, -60, 52003 has the following block data: [1-9]
+> data get block 50372 -60 52005 FermentTime
+expect 50372, -60, 52005 has the following block data: [1-9]
+> fill 50352 -60 52000 50383 -56 52031 minecraft:air
+reject (\[cdevtest\] .*(done=0|error=)|Unknown (item|block|block type|entity)|does not (have property|accept)|Incorrect argument for command|Unknown or incomplete command|That position is not loaded|No player was found)
 
 ## SQ-CBR-01 | Creative Brewing spot check: one keg batch finishes and pours a tankard
+@feature creative_brewing
 @group A
 @commands the last ticks of a beer batch; a tankard on the keg
 @pass the tank holds beer, ingredients down by one; the tankard pours a beer and the tank drops to 750 mB
@@ -587,6 +639,8 @@ expect 50291, -60, 52004 has the following block data: 750$
 reject (\[cdevtest\] .*(done=0|error=)|Unknown (item|block|block type|entity)|does not (have property|accept)|Incorrect argument for command|Unknown or incomplete command|That position is not loaded|No player was found)
 
 ## SQ-CBR-02 | Old world: kegs, coasters, aging barrels, presses and wine racks keep their blocks and contents across a restart
+@family server/jarsets/food
+@feature creative_brewing
 @group A
 @commands a beer keg, a coaster with a tankard, a fermentation barrel, a wine press and a wine rack with a Red Wine; `save-all`, restart, read them back
 @pass every block is still there; the keg holds 1000 mB beer, the coaster a tankard, the rack a Red Wine; no missing-registry or unknown-block line for `vinery`, `foundation` or `brewinandchewin` in the new boot

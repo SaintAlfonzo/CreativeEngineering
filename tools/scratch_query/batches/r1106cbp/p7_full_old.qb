@@ -1,5 +1,6 @@
 # r1106cbp: full pack, installed jars, old ids saved (setup for SQ-CBP-06, SQ-CDFL-03)
 ## SETUP-OLD | old-id items, fluids and effects saved
+@family server/entities/pack
 > forceload add 0 0
 sleep 2
 > fill -2 -61 -2 12 -58 12 minecraft:air

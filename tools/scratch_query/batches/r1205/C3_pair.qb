@@ -6,6 +6,8 @@
 
 @@section 1
 @@title C3 client on a dedicated server: WTHIT server half, sync, keys, stepstool, deforester saw (r1205)
+@@family client/tooltips/food
+@@feature alcohol_part_b blockrunner fixes_compat snow_real_magic stepstool wthit_lines
 @@date 2026-12-04
 @@reviewed 2026-12-04
 @@jars creativecompat creativecommon creativeequipment creativebrewing

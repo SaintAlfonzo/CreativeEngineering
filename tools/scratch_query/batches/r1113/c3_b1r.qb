@@ -6,6 +6,8 @@
 pace 1
 
 ## SQ-CDW-02r | rubber trees in the c3_b1 jungle box (count was 0): is the box jungle, are there rubber trees
+@family server/blocks/farming
+@feature creative_delight
 > forceload add 32 -1600 191 -1441
 sleep 30
 > zq count 32 40 -1600 191 200 -1441 minecraft:jungle_log
@@ -19,6 +21,8 @@ expect \[zq\] count myrtrees:rubberwood_log: [1-9]
 look jungle_log > a few hundred = the box is jungle; then rubberwood_log 0 is a real FAIL (pack feature creativedelight:wild/rubber_tree not attached: kubejs/data/creativedelight/kubejs/_worldgen/wild_crops.json "rubber" rule, creativeworldgen _biome_rules.js). jungle_log about 0 = locate hit a jungle edge: INCONCLUSIVE, needs a box inside the jungle
 
 ## SQ-CBP-11r | felsic_block drop count over 50 rolls (table: uniform 1-2 scrap; its __comment says 2-4)
+@family server/blocks/pack
+@feature creative_brewing
 > setblock 0 200 2 felsic_gear:felsic_block
 > zc3 loot 0 200 2 minecraft:netherite_pickaxe 50
 waitlog \[c3\] done 20
@@ -27,6 +31,8 @@ expect \[c3\] loot .*creativeequipment:felsic_scrap x(6\d|7\d|8\d)\b
 look 50 rolls of uniform 1-2 sum to about 75 (2-4 would be about 150). Only records which range the table gives; whether 1-2 or 2-4 is intended is the owner's call
 
 ## SQ-IDS-02r | /cwglocate batch with the quoted filter answers
+@family server/load/pack
+@feature namespace_move
 > cwglocate batch "minecraft:village_plains"
 sleep 5
 > cwglocate status
@@ -36,6 +42,8 @@ reject Unknown or incomplete command|Expected whitespace
 look batch prints its start (or a result / "already running"), status answers; the async batch is stopped at once
 
 ## SQ-MIN-07r | fishing-net kelp table rolled AT the river and the ocean (c3_b1 rolled at the console origin)
+@family server/data/food
+@feature creative_delight
 > forceload add -400 16
 > forceload add -48 -16
 sleep 10
@@ -57,6 +65,8 @@ reject Couldn't parse loot table|Unknown loot table|biome_tag.*(not registered|U
 look river: some oceanic_delight:salmon_eggs (weight 3 of 28), no shrimp; ocean (minecraft:ocean, in shrimp_ocean): some oceanic_delight:shrimp (4 of 29), no salmon eggs. Neither in 30 rolls each = the biome_tag condition reads false (creativedelight/loot/BiomeTagCondition.java)
 
 ## SQ-FCK-08r | Mini Cantaloupe (delightful:cantaloupe) in the c3_b1 desert and badlands boxes
+@family server/blocks/farming
+@feature bee_nests
 > forceload add -1600 -832 -1377 -609
 sleep 40
 > zq count -1600 40 -832 -1377 140 -609 delightful:cantaloupe

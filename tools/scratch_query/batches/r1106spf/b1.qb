@@ -3,6 +3,8 @@ pace 1
 # r1106spf boot 1, new SQ-SPF rows (gen.sh puts this after the boot-only reruns and the probes).
 
 ## SQ-SPF-00 | boot on the 18:5x builds: jars, mixin and class errors, script errors
+@family server/load/food
+@feature creative_split
 > pbot spawn qa -20 -60 -24 minecraft:overworld survival
 sleep 2
 bootexpect Done \(
@@ -14,6 +16,8 @@ shell ls mods | grep -iE "^creative|exposure" ; grep -ciE "Mixin apply failed|In
 look 11 Creative jars (Common, Compat, Calendar, Devtools, Magic, Equipment, Engineering, Worldgen, Delight, Brewing, Labels) plus Exposure; tag/registry/recipe diff is done offline by compare.py
 
 ## SQ-SPF-03 | Common: advancements dropped, farmer trades
+@family server/entities/pack
+@feature creative_split
 bootexpect Loaded 0 advancements
 > summon minecraft:villager -10 -60 -10 {VillagerData:{profession:"minecraft:farmer",level:5},NoAI:1b}
 sleep 1
@@ -22,6 +26,8 @@ expect Recipes
 look offers present; pack trade ids (CD or Engineering items) among them
 
 ## SQ-SPF-02 | Common: item merge (farmersrespite:coffee_beans -> rusticdelight:roasted_coffee_beans), removed items
+@family server/data/pack
+@feature creative_split
 > clear qa
 > give qa farmersrespite:coffee_beans 3
 sleep 1
@@ -30,6 +36,8 @@ shell grep -iE "item ?merge|swap_merges|\[swaps\]" logs/latest.log | head -8
 look inventory holds rusticdelight:roasted_coffee_beans (or the give failed as unknown item, which also means the id is gone); merge/swaps stamp lines present
 
 ## SQ-SPF-05 | Common engine fixes: 200 block place/break over 4 chunk sections
+@family server/blocks/worldgen
+@feature creative_split
 > fill 40 -60 -60 47 -45 -55 minecraft:stone
 > fill 40 -60 -60 47 -45 -55 minecraft:air
 > fill 48 -60 -60 55 -45 -55 minecraft:sand
@@ -44,11 +52,15 @@ reject (?i)null (block)?state
 bootreject (?i)(FallingBlockHold|ProtoChunkTicksFalling|HolderReferenceUnbound).*(error|fail)
 
 ## SQ-SPF-10 | Compat: moss patch kept, monster box / vine reruns follow
+@family server/load/farming
+@feature creative_split
 > execute if block -39 -61 -39 minecraft:moss_block
 expect Test passed
 look moss tint is client-only (CQ-SPF-01); vine and monster box: SQ-VS / SQ-MB rows of this boot
 
 ## SQ-SPF-11 | Compat item physics: stick in lava, log in fire
+@family server/entities/pack
+@feature creative_split
 > fill 60 -61 -20 62 -61 -18 minecraft:lava
 > fill 60 -61 -14 62 -61 -12 minecraft:stone
 > setblock 61 -60 -13 minecraft:fire
@@ -62,6 +74,8 @@ shell grep -c "itemphysic\|ItemPhysic" logs/latest.log
 look burn transform outputs (charcoal / ash) as base; physics tags filled
 
 ## SQ-SPF-12 | Compat leaf pile slow and surface walk speed
+@family server/player/farming
+@feature creative_split
 > fill 0 -61 -70 25 -61 -70 immersivepetroleum:asphalt
 > fill 0 -61 -74 25 -61 -74 minecraft:grass_block
 > tp qa 0 -60 -70
@@ -79,6 +93,8 @@ shell grep -A6 "^\[surface\]" config/creativecompat-common.toml | head -8
 look x after 2 s on asphalt is greater than on grass by about the [surface] factor (bot path speed uses the movement attribute)
 
 ## SQ-SPF-13 | Compat TNT shrapnel count
+@family server/entities/pack
+@feature creative_split
 > tp qa 70 -60 40
 > fill 68 -61 38 92 -61 62 minecraft:obsidian
 > summon minecraft:tnt 80 -40 50 {Fuse:1}
@@ -89,6 +105,8 @@ shell grep -A6 "^\[shrapnel\]" config/creativecompat-common.toml | grep -E "coun
 look Killed N entities with N = [shrapnel] count (24 default); vein undo (SQ-CEN-07) needs the client's vein mine key: CQ row
 
 ## SQ-SPF-14 | Compat cats and storage: feather on a stick
+@family server/player/mobs
+@feature creative_split
 > summon minecraft:cat -12 -60 -26 {Tame:0b}
 > pbot hold qa domesticationinnovation:feather_on_a_stick
 > zq useitem qa
@@ -98,6 +116,8 @@ shell grep -iE "FeatherAttack|feather" logs/latest.log | tail -3
 look cat reacts (log line or memory); Quark sort is in the Trinket Case probe (SQ-CMG-05 tcprobe sort)
 
 ## SQ-SPF-20 | Calendar time: one day, pushed values
+@family server/load/pack
+@feature creative_split
 > cetime date
 > time add 24000
 > cetime date
@@ -105,12 +125,16 @@ shell grep -A12 "^\[time" config/creativecalendar-common.toml | head -14; grep -
 look date moved one day; Better Days and Serene Seasons values match [time.day] of creativecalendar-common.toml
 
 ## SQ-SPF-22 | Calendar into Brewing: wine clock after 2 days
+@family server/load/food
+@feature creative_split
 > wine time
 > time add 48000
 > wine time
 look clock advanced by 2 days against the base value (SQ-SPF-22-base) plus the boot gap
 
 ## SQ-SPF-21 | Calendar seasons: off-season cucumber vs wheat
+@family server/blocks/farming
+@feature creative_split
 > execute if block -30 -60 -48 #creativeengineering:crop_seasons/warm_wet
 > execute if block -30 -60 -48 #creativeengineering:crop_seasons/warm_dry
 > execute if block -30 -60 -50 #creativeengineering:crop_seasons/temperate
@@ -134,6 +158,8 @@ sleep 30
 look winter means below summer means for the warm crop; both still grow in winter (off is slower, never stopped)
 
 ## SQ-SPF-40 | Magic: portal frame with flint and steel vs Flint and Terrasteel (SQ-CMG-04)
+@family server/player/pack
+@feature creative_split
 > fill 30 -61 70 33 -57 70 minecraft:obsidian
 > fill 31 -60 70 32 -58 70 minecraft:air
 > fill 35 -61 70 38 -57 70 minecraft:obsidian
@@ -154,6 +180,8 @@ sleep 2
 look first frame: crying obsidian, no portal; second: portal open; creativemagic: recipes listed (Flint and Terrasteel, Ender Storage, CEI machine, sculk)
 
 ## SQ-SPF-50 | Equipment: fixture chest after the swap, tier shields, tags (SQ-CEQ-01, -04, -05, -08)
+@family server/data/gear
+@feature creative_split
 > data get block -20 -60 -20 Items
 expect creativeengineering:copper_shield
 expect clothColor
@@ -170,6 +198,8 @@ shell grep -c "\[tags\].*harvest" logs/kubejs/server.log
 look items keep NBT (backpack colours, sawblade Damage 5); tag counts as base (compare with SQ-SPF-50 lines vs b0 dumps); creativeequipment: recipes (felsic assembly, End gear, shield, stepstool, archery, bullets, camera bag, backpack skin)
 
 ## SQ-SPF-50b | Equipment: dragon gear autorepair and tuned attributes (SQ-CEQ-07, -08)
+@family server/data/gear
+@feature creative_split
 > item replace entity qa armor.head with dragonloot:dragon_helmet{Damage:50}
 sleep 12
 > data get entity qa Inventory[{Slot:103b}]
@@ -183,6 +213,8 @@ sleep 12
 look helmet Damage below 50 after 220 ticks by amountPerInterval; item stats as before the carve (compare with base dumps gear/)
 
 ## SQ-SPF-51 | Equipment moved in: wooden water bucket place and pick up, fletching recipes
+@family server/player/food
+@feature creative_split
 > tp qa -10 -60 -40
 > pbot hold qa creativeengineering:wooden_water_bucket
 > pbot use qa -10 -61 -42 up
@@ -199,11 +231,15 @@ sleep 1
 look water placed, empty wooden bucket after; bucket refilled with water (wooden_water_bucket) on the second use; bucket and fletching recipes present
 
 ## SQ-SPF-52 | Equipment stepstools (SQ-STL-01, -02 reruns are in this boot)
+@family server/data/pack
+@feature creative_split
 > item replace entity qa armor.feet with creativeengineering:red_stepstool
 > data get entity qa Inventory[{Slot:100b}]
 look stepstool equipped; step-up packet needs the client (CQ-SPF-02)
 
 ## SQ-SPF-60 | Engineering machines: dragon breathing fan, sawmill routing (SQ-CEN-06)
+@family server/entities/pack
+@feature creative_split
 > zq bytype creativeengineering:dragon_breathing
 > zq bytype immersiveengineering:sawmill
 > setblock 20 -60 90 create:creative_motor[facing=east]
@@ -216,6 +252,8 @@ shell grep -iE "dragon_breathing|DragonBreathing" logs/latest.log | head -5
 look the fan processes the item with the dragon recipe (output differs from glass bottle if a bottle recipe exists; else judge from the bytype list); fan type registered once; sawmill needs a fed multiblock: count only here, operation in CQ-SPF-01 JEI
 
 ## SQ-SPF-80b | Delight: cooking pot finishes a meal
+@family server/blocks/farming
+@feature creative_split
 > setblock -30 -60 -60 minecraft:campfire[lit=true]
 > setblock -30 -59 -60 farmersdelight:cooking_pot
 > data merge block -30 -59 -60 {Inventory:{Items:[{Slot:0b,id:"minecraft:potato",Count:1b},{Slot:1b,id:"minecraft:potato",Count:1b},{Slot:2b,id:"farmersdelight:onion",Count:1b},{Slot:3b,id:"minecraft:milk_bucket",Count:1b},{Slot:7b,id:"minecraft:bowl",Count:1b}]}}
@@ -224,6 +262,8 @@ sleep 25
 expect largemeals:potato_soup
 
 ## SQ-SPF-83 | Delight fluids and compost
+@family server/player/farming
+@feature creative_split
 > forge tags minecraft:fluid get forge:fluid/chorus_juice
 > forge tags minecraft:fluid get forge:fluid/egg_solution
 > setblock -36 -60 -60 minecraft:composter
@@ -238,6 +278,8 @@ end
 look fluid tags list creativedelight: fluids only; composter level against the compost.js value (20 tries: about chance x 20 / 7 levels)
 
 ## SQ-SPF-90b | Brewing: Vinery fermentation barrel and Brewin' keg run
+@family server/blocks/farming
+@feature creative_split
 > setblock -40 -60 -60 vinery:fermentation_barrel
 > setblock -42 -60 -60 brewinandchewin:keg
 > data get block -40 -60 -60
@@ -245,6 +287,8 @@ look fluid tags list creativedelight: fluids only; composter level against the c
 look block entities present with their NBT layout; a full brew needs filled fluid tanks (client or hopper chain): judge counts in SQ-SPF-90 / -91
 
 ## SQ-SPF-91b | Brewing: bot drinks a beer, alcohol effect
+@family server/data/food
+@feature creative_split
 > item replace entity qa weapon.mainhand with brewinandchewin:beer
 > zq useitem qa
 sleep 3
@@ -252,17 +296,23 @@ sleep 3
 look Tipsy (or the pack's alcohol effect) with the alcohol_drinks.js values
 
 ## SQ-SPF-92b | Brewing: dragon's breath guard and lingerification (SQ-DEP-06)
+@family server/load/food
+@feature creative_split
 reject dragon's breath fluid brewing disabled
 shell grep -nE "dragon's breath fluid brewing disabled|Lingerification" logs/latest.log | head
 look no disabled warning
 
 ## SQ-SPF-04b | Common: effect applies and ticks
+@family server/data/pack
+@feature creative_split
 > effect give qa creativecommon:magic_resistance 30
 sleep 2
 > data get entity qa ActiveEffects
 expect creativecommon:magic_resistance|Id: \d+
 
 ## SQ-SPF-100 | Labels: fixture note and label kept, new note places
+@family server/player/pack
+@feature creative_split
 > data get block -20 -60 -19
 > data get block -17 -61 -22
 > execute as @e[type=creative_labels:label] run data get entity @s
@@ -271,10 +321,14 @@ expect creativecommon:magic_resistance|Id: \d+
 look old note and label keep text/colour (same data as boot 0); new note placed
 
 ## SQ-SPF-110 | Config files per jar
+@family server/load/food
+@feature creative_split
 shell for f in config/creative*-common.toml; do echo "$f $(grep -c '^\[' $f)"; done; ls config/creativeengineering-common.toml 2>&1; grep -h '^\[' config/creative*-common.toml | sort | uniq -d
 look one file per jar with config (Common, Compat, Calendar, Devtools, Magic, Equipment, Worldgen, Delight, Brewing); creativeengineering-common.toml absent (or kept from boot 0 but unread); no duplicate table
 
 ## SQ-SPF-80c | Delight: Display Delight ctd_ plated blocks (compare_b0: 44 left counter_toppers, 882 fewer blocks)
+@family server/blocks/food
+@feature creative_split
 > setblock -44 -60 -60 displaydelight:ctd_plated_avocado_toast
 > execute if block -44 -60 -60 displaydelight:ctd_plated_avocado_toast
 > zq blocktag creativeengineering:counter_toppers
@@ -283,23 +337,33 @@ shell grep -iE "displaydelight|ctd_" logs/latest.log | grep -iE "skip|gate|off|n
 look block exists or not; if it is gone, which gate removed it (member off, its mod absent)
 
 ## SQ-GFB-01 | generated falling blocks mixins
+@family server/perf
+@feature perf
 bootreject (?i)(FallingBlockHold|ProtoChunkTicksFalling|HolderReferenceUnbound).*(error|fail)
 bootreject (?i)Mixin.*(error|fail).*(FallingBlock|ProtoChunk)
 
 ## SQ-CFR-01 | campfire rain mixin applies once, from Delight
+@family server/load/pack
+@feature creative_split
 shell grep -c "CampfireRainMixin" logs/debug.log; grep -n "CampfireRainMixin" logs/debug.log | head -3; grep -niE "campfire.*(error|exception)|InvalidInjection" logs/latest.log | head
 bootreject (?i)campfire.*(InvalidInjection|exception)
 look one apply, from creativedelight.mixins.json
 
 ## SQ-CFR-08 | damage tags: creativedelight:stoves
+@family server/load/pack
+@feature creative_split
 bootexpect \[damage-tags\] loaded.*creativedelight:stoves\(1\)
 bootreject neither a built-in flag tag nor defined by any pack.*creativedelight:stoves
 
 ## SQ-STN-05 | station containers list
+@family server/load/food
+@feature remainder_buffer
 bootreject (?i)exception.*StationContainers
 shell grep "\[stations\]" logs/latest.log | head
 
 ## SQ-CMG-05 | Trinket Case probe, experience fluid tag
+@family server/load/gear
+@feature creative_equipment
 > tcprobe
 waitlog \[tcprobe\] done 60
 expect \[tcprobe\] done: 0 fail
@@ -307,6 +371,7 @@ expect \[tcprobe\] done: 0 fail
 look one fluid (Create liquid experience); no Cycle, Stockpile, Recovery: checked in the enchanting dumps (compare.py)
 
 ## SQ-LP-RERUN | leaf piles with the pack's decay (tools/leaf_pile_probe.js; SQ-LP-00 to -06 summary)
+@family server/blocks/farming
 > forceload add 288 288 351 351
 sleep 2
 > zlp tick
@@ -319,6 +384,8 @@ shell grep "\[zlp\]" logs/latest.log | tail -12
 look piles from decay on the scheduled-tick path; the tree run leaves piles; values as mob_block_tweaks.md 2.5
 
 ## SQ-CFR-05 | rain douses an open-sky campfire on stone only
+@family server/blocks/pack
+@feature creative_split
 > fill 90 -61 -40 100 -61 -30 minecraft:stone
 > setblock 90 -60 -40 minecraft:campfire[lit=true]
 > setblock 93 -61 -40 minecraft:coal_block
@@ -338,6 +405,8 @@ count Test passed == 4
 look the fixture campfire (open sky, grass) also out: SQ-SPF-81 thunder half
 
 ## SQ-CFR-07 | comfort near a campfire (default config)
+@family server/blocks/pack
+@feature creative_split
 > setblock 90 -60 -20 minecraft:campfire[lit=true]
 > effect clear qa
 > tp qa 92 -60 -20
@@ -352,6 +421,8 @@ sleep 7
 look near: comfort 3 to 5 s left; far: none
 
 ## SQ-STN-04 | kettle brew time 600 from the default config
+@family server/blocks/food
+@feature remainder_buffer
 > setblock 80 -60 -60 minecraft:campfire[lit=true]
 > setblock 80 -59 -60 farmersrespite:kettle
 > data merge block 80 -59 -60 {Inventory:{Items:[{Slot:0b,id:"farmersrespite:black_tea_leaves",Count:1b},{Slot:1b,id:"farmersrespite:black_tea_leaves",Count:1b}]},FluidTank:{FluidName:"minecraft:water",Amount:1000}}
@@ -360,12 +431,16 @@ sleep 1
 look BrewTimeTotal 600 (kettleBrewTicks default)
 
 ## SQ-SPF-01 | Common: NCH recipes, andesite alloy, copper ingot tag
+@family server/blocks/food
+@feature creative_split
 > zq recipes creativecommon:
 > zq makes create:andesite_alloy
 > zq itemtag forge:ingots/copper
 look per-jar namespaces present; andesite alloy recipes same as base
 
 ## SQ-SPF-04 | Common: potions registered, brewing ingredients
+@family server/blocks/food
+@feature creative_split
 > zq potion creativecommon:long_reach
 > zq potion creativecommon:phantom_bane
 > zq potion creativecommon:magic_resistance
@@ -374,6 +449,8 @@ look per-jar namespaces present; andesite alloy recipes same as base
 look every creativecommon: potion registered (new jars); brewing lines as base
 
 ## SQ-SPF-61 | Engineering items: recipes making each item family
+@family server/blocks/food
+@feature creative_split
 > zq makes component_copper
 > zq makes component_netherite
 > zq makes coil_electrum
@@ -386,6 +463,8 @@ look every creativecommon: potion registered (new jars); brewing lines as base
 look every family has recipes, counts as base
 
 ## SQ-SPF-80 | Delight: cooking and cutting counts, five dishes
+@family server/blocks/food
+@feature creative_split
 > zq bytype farmersdelight:cooking
 > zq bytype farmersdelight:cutting
 > zq food veggiesdelight:cauliflower_soup
@@ -396,6 +475,8 @@ look every family has recipes, counts as base
 look counts and food values identical to base
 
 ## SQ-SPF-82 | Delight moved in: torch and seeds recipes, millable seeds tag
+@family server/blocks/farming
+@feature creative_split
 > zq recipes torch_crafting_animal_fat
 > zq recipes seeds_bone_meal
 > zq itemtag creativeengineering:millable_seeds
@@ -403,16 +484,22 @@ look counts and food values identical to base
 look present under creativedelight: on the new jars; tags same as base
 
 ## SQ-SPF-90 | Brewing: Vinery fermentation count
+@family server/blocks/farming
+@feature creative_split
 > zq bytype vinery:wine_fermentation
 > zq bytype vinery:apple_fermenting
 look count identical to base
 
 ## SQ-SPF-91 | Brewing: Brewin' fermenting count
+@family server/blocks/food
+@feature creative_split
 > zq bytype brewinandchewin:fermenting
 > zq bytype brewinandchewin:keg_pouring
 look count identical to base
 
 ## SQ-SPF-62 | Engineering: IE recipe count
+@family server/blocks/food
+@feature creative_split
 > zq bytype immersiveengineering:sawmill
 > zq bytype immersiveengineering:crusher
 > zq bytype immersiveengineering:metal_press
@@ -420,26 +507,38 @@ look count identical to base
 look counts identical to base
 
 ## SQ-SPF-41 | Magic: experience fluid tag and bridge line
+@family server/load/pack
+@feature creative_split
 shell grep -iE "FluidBridge|liquid ?xp|liquid experience" logs/latest.log | head -5
 > forge tags minecraft:fluid get forge:experience
 look new jars: bridge line logged by creativemagic, one fluid in the tag
 ## SQ-STL-01 | stepstool mixins and scripts
+@family server/load/gameplay
+@feature stepstool
 bootreject (Mixin apply failed|InvalidInjectionException).*(EntityStepstoolCollisionMixin|ServerGamePacketListenerStepstoolMixin)
 kjsreject (stepstools\.js|stepstool\.js|curiostags\.js).*(Error|error)
 
 ## SQ-CS-01 | crop season hook
+@family server/load/farming
+@feature crops
 bootreject (Mixin apply failed|InvalidInjectionException).*CropSeasonGrowHookMixin
 bootreject \[crop-seasons\].*(ERROR|error|Error)
 
 ## SQ-MB-01 | monster box mixins and reward table
+@family server/load/mobs
+@feature mooblooms
 bootreject (Mixin apply failed|InvalidInjectionException).*(MonsterBoxBlockEntityMixin|CreateBreakerMonsterBoxMixin)
 bootreject (?i)monster.?box.*(missing|not found)
 
 ## SQ-VS-01 | vine shearing mixin, flower vine models
+@family server/load/farming
+@feature vine_shearing
 bootreject (Mixin apply failed|InvalidInjectionException).*VineBlockShearMixin
 bootreject (?i)(missing|exception).*(floralench:[a-z_]*vine|botania:solid_vine)
 
 ## SQ-CS-02 | crop season type tags (each block passes its own type only)
+@family server/blocks/farming
+@feature crops
 > setblock 30 -61 30 minecraft:farmland
 > setblock 30 -60 30 minecraft:wheat
 > setblock 32 -61 30 minecraft:farmland
@@ -467,6 +566,8 @@ count Test passed == 4
 look order of the 16 answers in RES/rows/SQ-CS-02.log: pass on 1 (wheat temperate), 6 (tobacco warm_dry), 11 (melon stem warm_wet), 16 (cave vines cave); "Unknown block" for tobacco = id changed
 
 ## SQ-CS-08 | greenhouse glass tag
+@family server/blocks/farming
+@feature crops
 > setblock 30 -55 34 minecraft:glass_pane
 > execute if block 30 -55 34 #sereneseasons:greenhouse_glass
 > setblock 30 -55 34 immersiveengineering:insulating_glass
@@ -482,12 +583,16 @@ count Test passed == 4
 count Test failed == 1
 
 ## SQ-VS-04 | flower vine default state is fertile
+@family server/blocks/farming
+@feature vine_shearing
 > fill 10 -60 10 18 -53 10 minecraft:stone
 > setblock 18 -58 9 floralench:poppy_vine
 > execute if block 18 -58 9 floralench:poppy_vine[fertile=true]
 expect Test passed
 
 ## SQ-VS-05 | fake player shears a flower vine (VS-01 server half)
+@family server/player/farming
+@feature vine_shearing
 > setblock 12 -53 9 floralench:poppy_vine[south=true]
 > setblock 12 -54 9 floralench:poppy_vine[south=true]
 > setblock 12 -55 9 floralench:poppy_vine[south=true]
@@ -502,12 +607,16 @@ count Test passed == 2
 expect Damage: 1
 
 ## SQ-VS-08 | second shear does nothing (VS-03 server half)
+@family server/player/farming
+@feature vine_shearing
 > pbot use qa 12 -54 9 north
 > data get entity qa SelectedItem
 expect use PASS
 expect Damage: 1
 
 ## SQ-VS-06 | fake player caps weeping, twisting and kelp tips (VS-05, VS-06 server half)
+@family server/player/farming
+@feature vine_shearing
 > fill 20 -50 10 30 -50 10 minecraft:stone
 > setblock 22 -51 10 minecraft:weeping_vines[age=0]
 > setblock 28 -60 12 minecraft:twisting_vines[age=0]
@@ -525,6 +634,8 @@ expect Damage: 1
 count Test passed == 3
 
 ## SQ-VS-07 | cave vine with berries is picked, then capped (VS-07 server half)
+@family server/player/farming
+@feature vine_shearing
 > setblock 24 -51 10 minecraft:cave_vines[age=0,berries=true]
 > tp qa 24 -60 12
 > pbot use qa 24 -51 10 down
@@ -536,6 +647,8 @@ count Test passed == 2
 look order: pass, fail, pass (picked first, capped on the second use)
 
 ## SQ-VS-02 | sheared flower vine stays put, unsheared spreads (60 s at randomTickSpeed 300; also runs SQ-VS-03)
+@family server/blocks/farming
+@feature vine_shearing
 > setblock 10 -53 9 floralench:poppy_vine[south=true,fertile=false]
 > setblock 16 -53 9 floralench:poppy_vine[south=true]
 > setblock 20 -51 10 minecraft:weeping_vines[age=25]
@@ -553,6 +666,8 @@ count Test passed >= 4
 look the last answer (unsheared grew down) may fail if it spread sideways instead: zq count 13 -60 9 19 -53 9 floralench:poppy_vine in the next row decides
 
 ## SQ-VS-03 | weeping vine age 25 does not grow, age 0 does
+@family server/blocks/farming
+@feature vine_shearing
 > zq count 13 -60 9 19 -53 9 floralench:poppy_vine
 > execute if block 20 -52 10 minecraft:air
 > execute if block 26 -52 10 minecraft:weeping_vines_plant
@@ -560,6 +675,8 @@ count Test passed == 2
 look zq count of the unsheared vine area above 1 (VS-02 unsheared spread)
 
 ## SQ-MB-02 | monster box stays and records its wave (Normal difficulty, bot next to it)
+@family server/blocks/mobs
+@feature mooblooms
 > difficulty normal
 > setblock 20 -60 -20 quark:monster_box
 > tp qa 18 -60 -20
@@ -572,6 +689,8 @@ expect creativeengineering:wave
 look the wave list holds 5 to 8 UUIDs
 
 ## SQ-MB-03 | wave dead -> one reward stack, rest phase
+@family server/data/mobs
+@feature mooblooms
 # scratch-only: no mob drops, so the item count is the reward alone; bot leaves at once so the 200-tick cooldown
 # does not re-arm the box with the bot beside it (SQ-MB-04 needs phase 0 first) and the bot cannot pick up the reward
 > kill @e[type=minecraft:item]
@@ -588,6 +707,8 @@ expect Test passed, count: 1
 look until = game time + 72000 normally; this boot has cooldownTicks 200, so until = game time + 200
 
 ## SQ-MB-04 | cooldown ends, a new wave starts (cooldownTicks 200)
+@family server/data/mobs
+@feature mooblooms
 > tp qa 0 -60 0
 > kill @e[type=item]
 sleep 12
@@ -600,12 +721,16 @@ expect creativeengineering:phase": 1b
 > execute positioned 20 -60 -20 run kill @e[type=!minecraft:player,distance=..24]
 
 ## SQ-MB-05 | monster box mining tags
+@family server/load/mobs
+@feature mooblooms
 > execute if block 20 -60 -20 #minecraft:mineable/pickaxe
 > execute if block 20 -60 -20 #minecraft:needs_diamond_tool
 count Test passed == 2
 look hardness 25 per the changelog (queue row says 50): check with WTHIT in the client block (CQ-MB-08)
 
 ## SQ-MB-06 | Create drill cannot break it
+@family server/blocks/mobs
+@feature mooblooms
 > setblock 22 -60 -20 create:creative_motor[facing=west]
 > setblock 21 -60 -20 create:mechanical_drill[facing=west]
 sleep 30
@@ -615,6 +740,8 @@ look if the drill did not turn (motor facing wrong), set facing=east on the moto
 > fill 21 -60 -20 22 -60 -20 minecraft:air
 
 ## SQ-STL-02 | stepstool recipes and curios tag
+@family server/blocks/gameplay
+@feature stepstool
 > zq recipes _stepstool
 > zq itemtag creativeengineering:stepstools
 > zq itemtag curios:feet
@@ -625,6 +752,7 @@ expect itemtag curios:feet .*stepstool
 expect (?i)feet
 
 ## SQ-SPC-01 | seeds tag
+@family server/blocks/farming
 > zq itemtag forge:seeds
 expect itemtag forge:seeds .*the_dirty_stuff:tobacco_seeds|itemtag forge:seeds .*tobacco_seeds
 expect itemtag forge:seeds .*hamimelon_seeds
@@ -632,12 +760,15 @@ expect itemtag forge:seeds .*lemon_seeds
 reject itemtag forge:seeds .*(botania:[a-z_]*mana[a-z_]*seed|mungal)
 
 ## SQ-SPC-02 | seed pouch tag
+@family server/blocks/farming
 > zq itemtag quark:seed_pouch_holdable
 expect itemtag quark:seed_pouch_holdable .*tobacco_seeds
 expect itemtag quark:seed_pouch_holdable .*hamimelon_seeds
 expect itemtag quark:seed_pouch_holdable .*lemon_seeds
 
 ## SQ-TD-01 | reset
+@family server/load/gameplay
+@feature time
 > cetime date
 # units are singular (day, month, season, year): `40 days` is refused (TI-32 and the queue wrote days)
 > cetime date add 40 day
@@ -649,6 +780,8 @@ expect The time is [0-9]{1,2}$
 expect (?i)early spring
 
 ## SQ-TD-02 | next / previous / restart
+@family server/load/gameplay
+@feature time
 > cetime date next month
 > cetime date
 > cetime date next month
@@ -668,6 +801,8 @@ expect Early Spring, day 4
 look order of the /cetime date answers: Mid Spring, Late Spring, Early Summer day 1 6:00 am, Early Spring day 1, Early Spring day 4, Early Spring day 1
 
 ## SQ-TD-03 | set an exact date, no double step
+@family server/load/gameplay
+@feature time
 > cetime date set 3 mid_autumn 5 7:30 pm
 > cetime date
 > season
@@ -678,6 +813,8 @@ count Mid Autumn, day 5 >= 2
 expect (?i)mid autumn
 
 ## SQ-TD-04 | wine clock follows
+@family server/load/gameplay
+@feature time
 > wine clock set 0 days
 > cetime date add 1 month
 > wine time
@@ -687,9 +824,13 @@ reject (?i)WARN.*(VintageClock|wine)
 look wine time reads 8 days after the forward step and about 0 after the backward one; the chat line "wine clock moved back" goes to the console too
 
 ## SQ-TD-05 | every /cetime date change is logged
+@family server/load/gameplay
+@feature time
 shell test "$(grep -c "\[time\] /cetime date" logs/latest.log)" -ge 8
 
 ## SQ-CDV-01 | devtools loads
+@family server/load/pack
+@feature creative_devtools
 bootexpect \[creativedevtools\] loaded, members: \[ceperfbot, cecapture\]
 bootreject \[creativedevtools\].*NOT loaded
 bootreject NoClassDefFoundError.*(BlockStateLookupHook|LevelRandomHook)
@@ -698,6 +839,8 @@ shell grep -E "\[creativedevtools\]" logs/kubejs/startup.log; grep -E "ERROR.*cr
 look startup core finished; toml has [debug.*], [worldgen.mass_place], [features]; CE toml lost [debug] and [worldgen.mass_place]
 
 ## SQ-CDV-02 | devtools commands answer
+@family server/load/pack
+@feature creative_devtools
 > cegen list
 > ceperf status
 > ceplace status
@@ -712,12 +855,16 @@ shell ls -la kubejs/exported/spawns.json; grep -rn "flowerworld" kubejs/server_s
 look every command answered; /recipescan summary line; spawns.json written now; /flowerworld registered (not run)
 
 ## SQ-CDV-04 | devtools test recipes under the creativedevtools namespace (probe half in cs1b)
+@family server/load/pack
+@feature creative_devtools
 > dumprecipes create
 sleep 20
 shell grep -rho "creativedevtools:[^\"]*" kubejs/exported/recipes/ | sort -u | head -30
 look one *_mech_crafting per metal and wood, netherite, one sequenced assembly, all creativedevtools:
 
 ## SQ-IP-15 | Allurement curses under ItemPhysic: Ascension item rises, Fleeting pushes a mob
+@family server/entities/gameplay
+@feature item_physics
 > forceload add 16 16 48 48
 sleep 3
 > summon minecraft:item 20 -55 20 {Tags:["ip15a"],PickupDelay:32767,Item:{id:"minecraft:iron_sword",Count:1b,tag:{Enchantments:[{id:"allurement:ascension_curse",lvl:1s}]}}}
@@ -738,6 +885,8 @@ bootreject (?i)(ItemPhysicServerMixin|AllurementItemCurses).*(error|exception|fa
 look golem position against 40.5 / 40.5 (pushed away from the Fleeting item); the drop by a player (Q) is a client check
 
 ## SQ-CDV-03 | /dumpall (about 5 min)
+@family server/data/pack
+@feature creative_devtools
 > dumpall
 waitlog \[dumpall\] (all \d+ dumps done|\d+/\d+ (dumps )?ok) 900
 expect \[dumpall\] (all 25 dumps done|2[45]/25 (dumps )?ok)
@@ -748,6 +897,8 @@ kjsreject guardThrowable.*(not|undefined)|writeExportJson.*(not|undefined)
 sleep 5
 
 ## SQ-CS-06 | crop_seasons.json edit + /reload moves wheat (run last: /reload truncates the KubeJS log)
+@family server/load/farming
+@feature crops
 shell python3 -c "import json;p='kubejs/generation_scripts/worldgen/crop_seasons.json';d=json.load(open(p));b=d['blocks'];b['temperate'].remove('minecraft:wheat');b['cold'].append('minecraft:wheat');json.dump(d,open(p,'w'),indent=2)"
 > reload
 sleep 20

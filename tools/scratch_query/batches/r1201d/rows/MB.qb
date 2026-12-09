@@ -4,6 +4,8 @@
 
 @@section 1
 @@title SQ-MBX monster box vaults, 2026-10-30 ([mob_block_tweaks.md](../mob_block_tweaks.md) 2.9, TODO `mobs/tweaks #5`, MT-34 to MT-37, MT-47 to MT-50)
+@@family server/player/mobs
+@@feature mob_block_tweaks
 @@date 2026-10-30
 @@jars creativecompat creativeworldgen
 @@sources feature_writeup/mob_block_tweaks.md
@@ -20,6 +22,7 @@
 @@text
 @@table
 ## SQ-MBX-01 | monster box mixins and reward table
+@family server/load/mobs
 @group A
 @commands Boot; grep latest.log for `MonsterBoxBlockEntityMixin`, `CreateBreakerMonsterBoxMixin`, `monster box reward`
 @pass no mixin apply error, no missing-table warning
@@ -93,6 +96,7 @@ expect creativeengineering:phase": 1b
 > execute positioned 20 -60 -20 run kill @e[type=!minecraft:player,distance=..24]
 
 ## SQ-MBX-05 | monster box mining tags
+@family server/load/mobs
 @group A
 @commands `/data get block ~2 ~ ~` on a box in phase 2; check the block's destroy speed with `/kubejs` dump or WTHIT (client)
 @pass hardness 50, needs diamond pickaxe
@@ -105,6 +109,7 @@ count Test passed == 2
 look hardness is a client check (CQ-MBX-08, WTHIT). No disagreement: startup `changes/block_properties.js` sets 50 / 1200 and requires a tool (unchanged since 1.1.05, mob_block_tweaks.md 2.9); the 1.1.05 changelog's "(hardness 25, any tool)" is the old Quark value in brackets (changelog.md 3.6)
 
 ## SQ-MBX-06 | Create drill cannot break it
+@family server/blocks/mobs
 @group A
 @commands Powered Create drill facing a box, 30 s
 @pass box still there
@@ -125,6 +130,7 @@ look if the drill did not turn (motor facing wrong), set facing=east on the moto
 > fill 21 -60 -20 22 -60 -20 minecraft:air
 
 ## SQ-MBX-07 | vaultMode off: box breaks after spawning (Quark behavior)
+@family server/jarsets/mobs
 @group A
 @commands `[monster_box] vaultMode = false` in `creativecompat-common.toml` (boot 2), repeat SQ-MBX-02
 @pass box breaks after spawning (Quark behavior)
@@ -143,6 +149,7 @@ expect Test failed
 > execute positioned 20 -60 -24 run kill @e[type=!minecraft:player,distance=..24]
 
 ## CQ-MBX-08 | monster box: standing warning, sneak break, no flames in cooldown (MT-48, MT-49)
+@family client/input/mobs
 @group client
 @commands MT-48, MT-49 by hand: diamond pickaxe standing (warning, box back), sneaking (breaks, no drop); flames gone in cooldown
 @pass as MT-48, MT-49

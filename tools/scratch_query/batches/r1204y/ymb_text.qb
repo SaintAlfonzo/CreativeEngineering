@@ -1,6 +1,8 @@
 # Run r1204y: Yuushya Text Block font spike (plan_yuushya_backport.md section 4, B2), single player, build 03.
 @@section 1
 @@title Yuushya Text Block spike
+@@family client/world/food
+@@feature vinery
 @@date 2026-12-04
 @@table
 

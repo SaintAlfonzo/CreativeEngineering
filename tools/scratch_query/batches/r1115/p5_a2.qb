@@ -4,6 +4,8 @@
 pace 1
 
 ## SQ-HOP-11 | old save: lattices keep age and facing (grape none until a random tick), then grape=hops; swap log line
+@family server/jarsets/farming
+@feature hearth_and_harvest
 bootexpect \[swaps\] minecraft:block: 2 id\(s\) remapped
 > gamerule randomTickSpeed
 > zmelt w hop11_620 overworld 620 -60 521
@@ -30,4 +32,6 @@ expect HOP11-622-grape-hops$
 look watch lines: loaded states (grape none), then grape=hops; 624 loads as endercrop:tilled_end_stone (may revert to end stone during the 5 s of random ticks: Ender Crop behaviour)
 
 ## SQ-HH-1546b | old save: H&H tilled end stone loads as Ender Crop's (checked in SQ-HOP-11 before any random tick)
+@family server/jarsets/farming
+@feature hearth_and_harvest
 look HH1546b-ender-tes line in SQ-HOP-11

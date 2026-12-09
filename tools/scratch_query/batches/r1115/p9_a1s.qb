@@ -3,12 +3,15 @@
 pace 1
 
 ## RELOAD2 | /reload for the zp9 breed fix
+@family server/setup
 > reload
 sleep 45
 > zp9 nothing
 waitlog \[zp9\] unknown subcommand nothing 120
 
 ## SQ-FDI-04y | repeat bite of an eaten food (queue +1, tasted unchanged); pumpkin pie food data
+@family server/blocks/food
+@feature food_dictionary
 > pbot spawn fd7 26 -60 1004 minecraft:overworld survival
 sleep 3
 > clear fd7
@@ -38,6 +41,8 @@ waitlog \[zc4\] sol fd7 20
 look second bread bite: applepieEntries +1, applepie unchanged; pumpkin pie eaten directly registers in both books
 
 ## SQ-BREED-01 | breeding dump: Animal.isFood x every item, flower blocks and the F-B7 candidates by class
+@family server/blocks/mobs
+@feature breeding_audit
 > zp9 breed
 waitlog \[zp9\] breed done 900
 shell ls -l kubejs/exported/breeding_dump.json; python3 -c "import json;d=json.load(open('kubejs/exported/breeding_dump.json'));print('animals',len(d['animals']),'flowers',len(d['flowers']),'cands',len(d['candidates']))"

@@ -4,6 +4,8 @@
 
 @@section 1
 @@title SQ-RFX Rules fixes P3a: namespace binding, dict keys, moved tags and trades, 2026-11-17 ([plan_rules_fixes.md](../plan_rules_fixes.md) sections 6, 7, 12, 12b, 12c; TODO `conventions #17`, `#18`, `#23`, `#24`, `#25`)
+@@family server/load/food
+@@feature creative_compat
 @@date 2026-11-17
 @@reviewed 2026-11-17
 @@jars creativecommon creativecompat creativedevtools creativeengineering creativeequipment creativelabels creativeloot creativemagic creativeworldgen
@@ -26,6 +28,7 @@ kjsreject forPack: invalid|ReferenceError|is not defined|global\.CDV\.buildGrid|
 shell grep -hE '\[itemMerges\] (pack|[0-9]+ pack)' logs/kubejs/server.log logs/kubejs/startup.log | tail -3
 
 ## SQ-RFX-02 | recipes, tags and foods equal the last pack baseline
+@family server/data/food
 @group A
 @commands `/dumpall`; `qbaseline.py diff recipes|tags|food pack .`
 @pass `RECIPES_SAME`, `TAGS_SAME`, `FOOD_SAME`, or every printed line belongs to a change made since the baseline's date (its folder name); `tmted:crusher/wheat_flour` and `tmted:wheat_flour` in no recipe
@@ -46,6 +49,7 @@ look the three diffs end in RECIPES_SAME, TAGS_SAME and FOOD_SAME, or every line
 @superseded SQ-RFX-02 compares the whole recipe, tag and food dumps with the current pack baseline (2026-12-04)
 
 ## SQ-RFX-04 | villager trades through global.trades.villager equal the last pack baseline
+@family server/data/mobs
 @group A
 @commands `/dumpall`; `qbaseline.py diff trades pack .` for the engineers, the delight chef, the cleric, the farmer, the botanist and the butcher
 @pass `TRADES_SAME`, or every changed profession belongs to a change made since the baseline's date; no `global.trades.villager:` warning in the server log
@@ -57,6 +61,7 @@ shell python3 "$INST/tools/scratch_query/qbaseline.py" diff trades pack . dynami
 kjsreject global\.trades\.villager:
 
 ## SQ-RFX-05 | LootJS names: CL/ for Creative Loot, CCM/ for the item merges
+@family server/blocks/food
 @group A
 @commands Uncomment `event.enableLogging()` in the server's `kubejs/data/creativeloot/kubejs/loot/99_debug.js`, `/reload`, roll a village plains house chest 3 times; read latest.log
 @pass `[LootJS]` lines name `CL/tuning`, `CL/removals/village_botania_cc` and `CCM/item_merges/pack`; none name `CE/loot/` or `CE/item_merges/`
@@ -78,6 +83,7 @@ reject CE/(loot|item_merges)/
 look `CL/removals/village_botania_cc` appears when a roll had a Botania or CC:Tweaked stack to remove (it may not in 3 rolls)
 
 ## SQ-RFX-06 | Little Logistics wireless components become the Redstone Link
+@family server/player/food
 @group A
 @commands `/give` a fake player one `littlelogistics:receiver_component` and one `littlelogistics:transmitter_component`; read its inventory; `/cdevtest recipe` the Little Logistics recipes that used them
 @pass The inventory holds 2 `create:redstone_link` and no component (PlayerEvents.inventoryChanged swap, item_merges.md); no recipe input names either component
@@ -105,6 +111,8 @@ look the inventory read lists create:redstone_link with a total count of 2 (one 
 
 @@section 2
 @@title CQ-RFX Rules fixes P3a on a client: names from the registrations, tooltip colors by role, 2026-11-17 ([plan_rules_fixes.md](../plan_rules_fixes.md) 12 V-43, V-44, 12b V-46; TODO `conventions #23`, `#24`)
+@@family client/tooltips/food
+@@feature creative_compat
 @@date 2026-11-17
 @@reviewed 2026-11-17
 @@jars creativecommon creativeengineering creativeequipment creativemagic
@@ -129,6 +137,7 @@ do {"tooltip_text": "creativeengineering:prepared_flesh_block", "expect": "Prepa
 do {"tooltip_text": "creativeequipment:arrow_fletching", "expect": "Arrow Fletching"}
 
 ## CQ-RFX-02 | tooltip colors by role: six tooltips look as before
+@family client/tooltips/farming
 @group client
 @commands Hover each item; screenshot; compare with the before shots (section text)
 @pass Copper Ingot Material Information lines dark gray; Precision Sawblade "Unprogrammed" line dark gray; Canned Food "REMOVED ITEM: DO NOT USE" bold red; Dragon Helmet "When worn:" header and "(infinite)" gray, effect names green or red; Echo Pickaxe "On hit, inflicts to target:" gray; Rich Farmland Botany Pots lines gray
@@ -155,6 +164,8 @@ look each shot matches the before shot line by line in color and weight
 
 @@section 3
 @@title SQ-RFX Rules fixes P3b: Creative Delight and Calendar, 2026-11-17 ([plan_rules_fixes.md](../plan_rules_fixes.md) sections 6, 7, 12, 12b, 12c, 12e, 12f; TODO `conventions #17`, `#18`, `#23`, `#24`, `#25`, `#28`)
+@@family server/jarsets/food
+@@feature creative_compat
 @@date 2026-11-17
 @@reviewed 2026-11-17
 @@jars creativecalendar creativecommon creativedelight creativeengineering
@@ -164,6 +175,7 @@ look each shot matches the before shot line by line in color and weight
 @@text Same content expected except the wheat flour merge (SQ-RFX-13). Baselines: `kubejs/exported/baseline_rules_p3a_2026-11-17/` (recipes, tags, trades) and `kubejs/exported/baseline_rules_p3b_2026-11-17/food/foods.json`, all from the 2026-11-15 `/dumpall`, before P2 to P3b. Needs the P3b jars of 2026-11-17 (`creativecalendar-1.0.0`, `creativecommon-1.2.0`, `creativedelight-1.1.0`, `creativeengineering-2.0.0`). Run SQ-RFX-07 before any `/reload`.
 @@table
 ## SQ-RFX-07 | boot: Delight scripts bound to their pack, registrations through global.reg, no binding error
+@family server/load/food
 @group A
 @commands Boot on the installed jars; read the KubeJS startup and server logs and latest.log
 @pass `[creativedelight] core finished` in the startup log; the only `[reg] ... registered from the ... pack (override` line names `jrftl:prepared_flesh`; `[itemMerges] creativedelight: N merges` one more than the last run (the Engineer's Delight flour); no `forPack: invalid`, `ReferenceError`, `is not defined` or `Cannot find function` from a Delight script; latest.log has no mixin error naming `VintageLushGrassSeasonMixin` (it is gone) and `[salt] N Vintage salt blocks random tick` is present
@@ -223,6 +235,7 @@ restart
 bootexpect \[salt\] [0-9]+ Vintage salt blocks random tick
 
 ## SQ-RFX-13 | Engineer's Delight wheat flour merges into Create's
+@family server/data/farming
 @group A
 @commands Fake player holding 5 `tmted:wheat_flour`; wait a second; read the player's inventory
 @pass the stack becomes 5 `create:wheat_flour`; `tmted:wheat_flour` stays hidden in JEI (removed items); recipes that took or made it take or make Create's flour (SQ-RFX-08 grep 0)
@@ -262,6 +275,7 @@ shell sed -i 's#^\(\s*\)event.enableLogging()#\1// event.enableLogging()#' kubej
 restart
 
 ## SQ-RFX-15 | Barbeque's Delight skewers keep their seasonings through the direct calls
+@family server/player/food
 @group A
 @commands Grill a raw skewer to done on a lit Grill; read the result's NBT; eat it as a fake player with a seasoned skewer
 @pass the cooked skewer carries `Flavors:["barbequesdelight:grilled"]` (seasonings.md: the old `Seasonings` key is not read); no `Creative Delight seasonings not found` warning in latest.log (the reflection is gone); eating applies the seasoning bonuses as before
@@ -307,6 +321,7 @@ reject NoSuchMethodError|NoClassDefFoundError
 look the cooked skewer entry shows Flavors ["barbequesdelight:grilled"] (checked); eating a seasoned skewer applying the bonuses is not automated
 
 ## CQ-RFX-03 | Delight tooltips by role: same look, Fertile Soil's villager line green
+@family client/tooltips/farming
 @group client
 @commands Hover Rich Farmland, Fertile Soil, a placeable food on a plate (Display Delight), Ender Dragon meat (Ends Delight), Rotten Apple (Domestication Innovation), the Seed Pouch (Hearth and Harvest)
 @pass "Farmer villagers work it like Farmland" green on both soils (Fertile Soil was dark blue); "Placeable ..." lines gray and Display Delight's own placement lines gone; "Ender Dragon drop" gray; "Turns a horse into a zombie horse" dark purple; the Seed Pouch lines gray
@@ -323,6 +338,8 @@ look Fertile Soil's villager line green like Rich Farmland's; the rest as before
 
 @@section 4
 @@title SQ-RFX Rules fixes P3c: Creative Brewing, member loot lists, Delight loot through Creative Loot, 2026-11-17 ([plan_rules_fixes.md](../plan_rules_fixes.md) sections 5, 6, 7, 11, 12, 12b, 12d, 12e, 12f; TODO `conventions #15`, `#17`, `#18`, `#22`, `#23`, `#24`, `#26`, `#27`, `#28`)
+@@family server/load/food
+@@feature creative_compat
 @@date 2026-11-17
 @@reviewed 2026-11-17
 @@jars creativebrewing creativecalendar creativecompat creativedelight creativeloot exposure
@@ -359,6 +376,7 @@ shell grep -hE '\[loot-drops\]|\[alcohol\] food values' logs/kubejs/server.log l
 @fails a member's item never drops: its fragment entry is missing or gated (SQ-RFX-16 numbers)
 @superseded runnable row SQ-RFX-17 in batches/r1203/w1_gameplay.qb (2026-12-03)
 ## SQ-RFX-18 | member switch off: that member's fragment is skipped
+@family server/jarsets/food
 @group A
 @commands Separate boot with `config/creativedelight-common.toml` `[members] veggiesdelight = false`; read latest.log; then set it back
 @pass `[GlmMerge] ... fragments: 8 files, 51 entries, 1 gated off`; no error naming `veggiesdelight` loot modifiers
@@ -387,6 +405,7 @@ bootexpect \[GlmMerge\] \d+ entries \(lists: \d+ files, \d+ entries; fragments: 
 @fails temperature stuck: the keg temperature logic lost a helper (`BnCHeatSources`); a `place_temperature_block_near_keg` line: Brewing older than 2026-11-17
 @superseded runnable row SQ-RFX-20 in batches/r1203/w1_gameplay.qb (2026-12-03)
 ## SQ-RFX-21 | Delight loot rules from Creative Loot: knife swaps, corn cob, onions, mixed seeds
+@family server/entities/farming
 @group A
 @commands On a stone pad place pumpkin, `delightful:cantaloupe`, `delightful:mini_melon`, age 7 `corn_delight:corn_crop`; `/loot spawn` each with `mine` and a tool: `farmersdelight:iron_knife`, the same knife with Silk Touch, an empty hand; `/loot spawn ... kill` 200 zombies' worth (`/summon zombie` then `loot ... kill`) with a player killer is not possible from a command, so onions only through `/loot ... loot minecraft:entities/zombie`: no onion (killed_by_player fails without a player)
 @pass knife: 4 pumpkin slices / 4 cantaloupe slices / 4 melon slices and no block item; Silk Touch knife or empty hand: the block itself; corn with a knife about 25 % corncob over 100 tries, none with an empty hand; `/loot ... loot minecraft:entities/zombie` never gives an onion; mixed seeds from grass: SQ-MXS rows
@@ -425,6 +444,7 @@ reject \[cdevtest\] .*done=0
 look the zombie onion line: a player kill (the verb's hit) gives onions at about 2 % (250 kills, mean 5); a loot-table roll without a player (killed_by_player fails) gives none and is not in the batch
 
 ## SQ-RFX-22 | squid chain: a squid drops one squid item and nothing else
+@family server/jarsets/mobs
 @group A
 @commands `/summon minecraft:squid` and `minecraft:glow_squid` in water; `/loot spawn <pos> kill @e[type=minecraft:squid,limit=1]` x20 and the same for the glow squid; count with `/cdevtest items`
 @pass each kill gives exactly one `miners_delight:squid` (glow: `miners_delight:glow_squid`): no ink sac, no calamari, no tentacles (the only-drop rule runs after every loot modifier, as the old LootJS rule)
@@ -448,6 +468,7 @@ reject \[cdevtest\] .*done=0
 @fails other tables changed: a rule matched more than its table; a soil yield or bell pepper pool missing: `L.rewrite` skipped the table (warning in the server log)
 @superseded one-off comparison with the dump from before the loot split (2026-11-17)
 ## SQ-RFX-24 | /ccaltime date backward moves the vintage clock (Vinery registers with Calendar)
+@family server/load/farming
 @group A
 @commands `[time.wine] clock = SUN`; `/wine time`; `/ccaltime date add 10 days`; `/ccaltime date set 1 early_spring 1 6:00 am`; `/wine time`
 @pass the date command's output ends with `wine clock moved back` (not `no wine clock registered`); the second `/wine time` shows the clock moved back by the same days
@@ -479,6 +500,8 @@ reject (Unknown (item|block|block type|entity)|does not (have|accept)|Incorrect 
 
 @@section 6
 @@title SQ-RFX Rules fixes P4 on an old-id save: More Mooblooms, Baby Mobs and Exposure Extras ids, 2026-11-17 ([plan_rules_fixes.md](../plan_rules_fixes.md) 14 and 12 V-06; TODO `conventions #30`, `conventions #23`)
+@@family server/blocks/food
+@@feature creative_compat
 @@date 2026-11-17
 @@reviewed 2026-11-17
 @@jars creativeworldgen creativecommon exposure
@@ -546,6 +569,8 @@ reject (Unknown (item|block|block type|entity)|Incorrect argument for command|Un
 
 @@section 8
 @@title SQ-RFX Rules fixes P5 on a boot: Creative Common text and American spelling in log and config text, 2026-11-17 ([plan_rules_fixes.md](../plan_rules_fixes.md) 13 and 15b; TODO `conventions #29`, `conventions #32`)
+@@family server/load/food
+@@feature creative_compat
 @@date 2026-11-17
 @@reviewed 2026-11-17
 @@jars creativecommon creativecompat creativedelight creativeworldgen creativeequipment creativelabels creativebrewing creativecalendar
@@ -571,6 +596,8 @@ look the config comments read naturally (no "Creative Common Creative Common" or
 
 @@section 9
 @@title SQ-RFX Rules fixes P7 on a boot: dead advancement modifiers gone from More Mooblooms, 2026-11-17 ([plan_rules_fixes.md](../plan_rules_fixes.md) 12b V-02; [mooblooms.md](../mooblooms.md) 4.11)
+@@family server/load/mobs
+@@feature mooblooms
 @@date 2026-11-17
 @@reviewed 2026-11-17
 @@jars creativeworldgen
@@ -592,6 +619,8 @@ look `/datapack list` output: the three packs absent, `buzzier_bees/disable_moob
 
 @@section 10
 @@title SQ-RFX Follow-up F5 and F7: the flower tags' item side in Creative Compat, the loot tags in Creative Loot, 2026-11-17 ([plan_rules_fixes_followup.md](../plan_rules_fixes_followup.md); [creative_compat.md](../creative_compat.md) 5; [breeding_audit.md](../breeding_audit.md))
+@@family server/data/farming
+@@feature breeding_audit creative_compat
 @@date 2026-11-17
 @@reviewed 2026-11-17
 @@jars creativecompat creativecommon creativeloot
@@ -621,6 +650,7 @@ shell ! grep -nE "(ERROR|Error).*flower_tags" logs/kubejs/server.log
 look the floats tag member list (wild plants, special flowers, crown, piles) and the flowers list without them
 
 ## SQ-RFX-32 | loot tag probe: the chalk tag holds the chalks and the box, under creativeloot
+@family server/data/food
 @group A
 @commands `/cdevtest tag item creativeloot:loot/chalk`, `/cdevtest tag item creativeloot:loot/golden_food`, `/cdevtest tag item creativeworldgen:loot/chalk`
 @pass the chalk tag lists every chalk stick and the chalk box, the golden food tag lists the golden apple, golden carrot and Golden Food's plain golden foods; the `creativeworldgen:loot/chalk` probe shows an empty or missing tag
@@ -636,6 +666,8 @@ look the two creativeloot lists are full and the worldgen id has no members
 
 @@section 11
 @@title SQ-RFX Publish readiness P4: DR-C2 literals to dict keys (neoCraftHelper, generated cans, Create salting, pass-through blocks), 2026-11-23 ([plan_ready_now_1123.md](../plan_ready_now_1123.md) 5; [publish_readiness.md](../publish_readiness.md) 9, PR-CP-24; TODO `publish-readiness #6`)
+@@family server/data/pack
+@@feature publish_readiness
 @@date 2026-11-23
 @@reviewed 2026-11-23
 @@jars creativecommon creativecompat creativedelight
@@ -666,6 +698,8 @@ look the recipe and tag diffs: RECIPES_SAME and TAGS_SAME, or every line explain
 
 @@section 12
 @@title SQ-RFX Publish readiness P5: Creative Delight renames (compartment packages without underscores, `enders_additions` -> `endersadditions`), 2026-11-23 ([plan_ready_now_1123.md](../plan_ready_now_1123.md) 6; [publish_readiness.md](../publish_readiness.md) PR-CM-14; [ends_delight.md](../ends_delight.md) 5.9; TODO `publish-readiness #6`)
+@@family server/blocks/food
+@@feature ends_delight publish_readiness
 @@date 2026-11-23
 @@reviewed 2026-11-23
 @@jars creativecommon creativedelight

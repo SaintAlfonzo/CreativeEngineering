@@ -4,6 +4,8 @@
 
 @@section 1
 @@title SQ-BBQ Barbeque's Delight port, 2026-11-01 ([barbeques_delight.md](../barbeques_delight.md) 4, 7; TODO `largecontent/mod-additions #37`)
+@@family server/data/food
+@@feature barbeques_delight
 @@date 2026-11-01
 @@jars creativedelight
 @@sources feature_writeup/barbeques_delight.md
@@ -17,6 +19,7 @@
 @@text
 @@table
 ## SQ-BBQ-01 | Barbeque's Delight member loads, no recipe or compost warning
+@family server/load/food
 @group A
 @commands Boot; `grep -n "barbequesdelight" logs/latest.log \| grep -i "error\|exception\|failed to parse\|missing" \| head`; `grep -n "barbequesdelight\|bbq" logs/kubejs/server.log logs/kubejs/startup.log \| grep -i "warn\|error" \| head`
 @pass mod `barbequesdelight` loads from the CD jar (`creativedelight_members.txt`); no recipe parse errors; no NCH warning for the 26 recipes; no compost warning for the 24 rows
@@ -101,6 +104,7 @@ look the other 18 rows of barbeques_delight.md 3.7 by tier in kubejs/exported/co
 # ---------------------------------------------------------------- block and bot rows (lane z 500)
 
 ## SQ-BBQ-05 | grill on a campfire: lights, goes out in rain on stone, stays lit on coal (212 stone, 216 coal block)
+@family server/player/food
 @group A
 @commands Bot: place a grill on a placed campfire (`/setblock` campfire then use the grill item on it); `/data get block` / block state; `/setblock ~ ~-1 ~ minecraft:stone`, `/weather rain`, light it with flint and steel, wait 200 ticks; repeat on `minecraft:coal_block`
 @pass state `has_campfire=true,lit=false` on placing; lit by flint and steel (light 15); out in rain after `rainOutTicks` (160) on stone; still lit on the coal block; breaking drops the grill and a campfire
@@ -148,6 +152,7 @@ look if the grill landed one block up (y -59) instead of replacing the campfire,
 reject \[cdevtest\] verb=\S+ .*error=
 
 ## SQ-BBQ-06 | an unflipped skewer burns at 640 ticks, its entry stays still (grill at 220; the flip half needs sneak: s3_skip.md)
+@family server/player/food
 @group A
 @commands Bot: grill on a lit campfire, put `raw_beef_skewer` on a slot (use on the top), wait 160 ticks, sneak-use empty hand, wait 160, take; second skewer left 640 ticks unflipped; `/data get block` on the grill during the burnt state twice, 20 ticks apart
 @pass flip allowed at 160; Cooked Beef Skewer at 320; the unflipped one becomes Burnt Skewer at 640; the burnt entry's Time keeps counting between reads (after the B1 fix) and no block update spam
@@ -183,6 +188,7 @@ expect has the following block data: .*barbequesdelight:burnt_skewer
 look the two last reads (20 ticks apart) are the same burnt entry; no block-update spam lines
 
 ## SQ-BBQ-07 | seasonings: sauce refused on a raw skewer, powder taken, sauce on a cutting board (grill 226, board 229)
+@family server/player/food
 @group A
 @commands Bot: `/give` a `chili_powder` and a `barbeque_sauce`; raw beef skewer on the grill, right-click it with the sauce, then the powder; put a cooked beef skewer on an FD cutting board and right-click it with the sauce; then craft a cooked beef skewer with the chili powder in the grid (shapeless) and grill a raw one seasoned the same way
 @pass right-click seasoning does nothing on the grill or the cutting board (use retired, BBQ-28), seasonings stack to 64; the shapeless craft gives the "Chili Flavored" skewer and the grilled one keeps the prefix
@@ -227,6 +233,7 @@ look right-click seasoning is retired (BBQ-28): no BBQSeasoning in either grill 
 @draft no batch holds this row yet
 
 ## SQ-BBQ-09 | raw skewer sequenced assembly: 18 recipes on the stick (blaze rod for the Nether Skewer), 18 incomplete items
+@family server/nether/data
 @group A
 @commands `cdevtest bytype create:sequenced_assembly`; rdetail `raw_beef_skewer_sequenced_assembly`, `raw_lamb_skewer_sequenced_assembly`, `raw_nether_skewer_sequenced_assembly`, `raw_crispy_skewer_sequenced_assembly`; grep startup.log for the transition item count
 @pass 18 `creativedelight:createsequencedassembly/raw_*_sequenced_assembly` recipes (10 Barbeque's Delight lines + 8 pack skewers, `raw_barbecue_stick` and `raw_caveskewer` included); beef deploys beef, cabbage, beef, cabbage; lamb 4 mutton; nether on a blaze rod; result the raw skewer x1; no `incomplete('raw_...') not registered` (barbeques_delight.md 4.5, dishes/meals #57)
@@ -254,6 +261,8 @@ expect verb=rdetail id=creativedelight:createsequencedassembly/raw_crispy_skewer
 
 @@section 2
 @@title Cave Skewer and Cooked Nether Wart dishes, 2026-11-17 ([plan_meals_rolls_bbq.md](../plan_meals_rolls_bbq.md) 5; TODO `dishes/meals #58`, `#59`)
+@@family server/nether/data
+@@feature barbeques_delight
 @@date 2026-11-17
 @@jars creativedelight
 @@sources kubejs/data/creativedelight/kubejs/barbequesdelight/skewers.js kubejs/data/creativedelight/kubejs/nethersdelight/recipes.js
@@ -263,6 +272,7 @@ expect verb=rdetail id=creativedelight:createsequencedassembly/raw_crispy_skewer
 @@text
 @@table
 ## SQ-BBQ-10 | Cave Skewer with Miner's Delight: raw = spider leg + glow berries + rotten flesh; heatless with baked spider leg; Improvised Skewer kept
+@family server/data/food
 @group any
 @commands `cdevtest rdetail creativedelight:shaped/raw_caveskewer`; `cdevtest rdetail creativedelight:shaped/caveskewer_from_cooked_manual_only`; `cdevtest rdetail caveskewer`; `cdevtest rdetail improvised_barbecue_stick`
 @pass raw craft: glow berries, `miners_delight:spider_leg`, rotten flesh, stick -> 1 `hostiledelight:raw_caveskewer` (no spider eye); heatless: glow berries, `miners_delight:baked_spider_leg`, rotten flesh, stick -> 1 `hostiledelight:caveskewer`; grill / furnace / smoker / campfire cook the raw one; Miner's Improvised Barbecue Stick recipes unchanged; `hostiledelight:caveskewerrecp` absent
@@ -322,6 +332,7 @@ expect verb=rdetail id=creativedelight:grilling/nether_skewer
 look the bowl handed back is covered live by SQ-BBQ-13 (a crafting grid needs a client); here only the recipe shape: one Cooked Nether Wart, no bowl ingredient (the bowl is carried into the stew)
 reject \[cdevtest\] .*done=0
 ## SQ-BBQ-13 | Warped Moldy Meat from Cooked Nether Wart gives no bowl back
+@family client/world/food
 @group client
 @commands Capture client, survival: 2 warped roots, 1 hoglin sirloin, 1 Cooked Nether Wart in the inventory grid, shift-click the result; the same with 2 sets
 @pass 1, then 2 Warped Moldy Meat; the grid is empty and no bowl is in the inventory after either craft

@@ -2,6 +2,8 @@
 # boots on one world (BN-09, BN-10 were listed client; both are server checks).
 @@section 1
 @@title SQ-BN bee nests switch off, 2026-12-04 ([bee_nests.md](../../../../feature_writeup/bee_nests.md) 7)
+@@family server/worldgen/weather
+@@feature bee_nests
 @@date 2026-12-04
 @@reviewed 2026-12-04
 @@jars creativeworldgen creativedevtools

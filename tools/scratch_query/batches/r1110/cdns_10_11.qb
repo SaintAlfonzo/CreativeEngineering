@@ -3,6 +3,8 @@
 # Supplementaries pouring need a player: they are checked in CQ-CDNS-01, not here.
 pace 1
 ## SQ-CDNS-10a | recipe types load under creativedelight
+@family server/blocks/pack
+@feature namespace_move
 bootreject (?i)(unknown|invalid) recipe.*creativeengineering:(baking|seasoning|lunchbox_)
 bootreject creativeengineering:(baking|seasoning|lunchbox_\w+|can_serving|biome_tag)
 bootreject replaceItems.*creativeengineering:canned_
@@ -28,10 +30,14 @@ count bytype creativedelight:lunchbox_dye >= 1
 waitlog \[zq\] done 30
 count bytype creativedelight:lunchbox_soap >= 1
 ## SQ-CDNS-10b | baking outputs are not air
+@family server/blocks/pack
+@feature namespace_move
 > zq bytype creativedelight:baking
 waitlog \[zq\] done 30
 reject bytype creativedelight:baking .* -> .*(minecraft:)?air
 ## SQ-CDNS-10c | block loot of every moved block with a loot table
+@family server/blocks/pack
+@feature namespace_move
 > forceload add 0 0
 sleep 2
 > setblock 0 150 0 creativedelight:oven
@@ -64,6 +70,8 @@ sleep 1
 count Dropped >= 13
 reject (?i)unknown (block|item|loot)|Incorrect argument
 ## SQ-CDNS-10d | fishing net loot with biome_tag parses and rolls
+@family server/data/pack
+@feature namespace_move
 bootreject (?i)couldn.t parse .*fishing_net
 bootreject (?i)biome_tag.*(unknown|invalid)
 > loot spawn 0 151 0 loot creativedelight:gameplay/fishing_net/kelp
@@ -71,6 +79,8 @@ bootreject (?i)biome_tag.*(unknown|invalid)
 sleep 1
 count Dropped >= 2
 ## SQ-CDNS-10e | tag-driven content resolves under the new tags
+@family server/blocks/pack
+@feature namespace_move
 > zq itemtag creativedelight:food_type/raw/meat
 waitlog \[zq\] done 30
 > zq itemtag creativedelight:bakeware
@@ -89,6 +99,8 @@ waitlog \[zq\] done 30
 waitlog \[zq\] done 30
 expect creativedelight:cans
 ## SQ-CDNS-11a | soft fluids, dish block, food values
+@family server/blocks/pack
+@feature namespace_move
 bootreject (?i)soft.?fluid.*(error|failed|unknown)
 > setblock 20 150 0 creativedelight:placed_vegetable_omelet
 expect (?i)changed the block

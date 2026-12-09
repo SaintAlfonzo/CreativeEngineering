@@ -4,6 +4,8 @@
 
 @@section 1
 @@title SQ-WO Wise Oak: sleep loop, trust command, gifts, oak biomes, web block, 2026-11-09 ([wise_oak.md](../wise_oak.md) 4 and 8, TODO `mobs/tweaks #19`)
+@@family server/jarsets/mobs
+@@feature wise_oak
 @@date 2026-11-09
 @@jars creativeworldgen
 @@sources feature_writeup/wise_oak.md
@@ -48,6 +50,7 @@
 @@text
 @@table
 ## SQ-WO-01 | boot, web block logged once, config defaults, probe answers
+@family server/load/mobs
 @group A1 (first)
 @commands `bash tools/scratch_query/prep_srv.sh OUT wo A`; `cp tools/scratch_query/wo_probe.js OUT/srv/kubejs/server_scripts/zz_wo_probe.js`; boot; `forceload add 270 290 900 320`; `pbot spawn G 280 -60 280 minecraft:overworld survival`; `pbot spawn H 276 -60 280 minecraft:overworld survival`; `cdevtest state 310 -60 300`; grep the boot log and `OUT/srv/config/creativeworldgen-common.toml` (WO-15)
 @pass `Wise Oak web lookups disabled` count == 1; no `wiseoak` line with `InjectionError` or `failed`; `[wise_oak]` 300, 30, 600; `[wise_oak.gifts]` 5.0, 75, list sizes 17, 14, 14, 30, counts 1, 1, 4, 16; `/cdevtest state` answers
@@ -72,6 +75,7 @@ expect verb=state pos=310,-60,300
 reject \[cdevtest\] .*done=0
 
 ## SQ-WO-02 | trust command reads, writes, selector, per player
+@family server/blocks/mobs
 @group A1
 @commands `setblock 320 -60 300 mysticaloaktree:wise_oak`; `wiseoak trust 320 -60 300 G`; `wiseoak trust 320 -60 300 G 80`; `wiseoak trust 320 -60 300 G`; `wiseoak trust 320 -60 300 @a[name=G] 50`; `wiseoak trust 320 -60 300 G`; `wiseoak trust 320 -60 300 H`; `data get block 320 -60 300 relationship` (WO-18)
 @pass `Trust of G at .*: 0`; `Set trust of G at .* to 80`; `: 80`; `to 50`; `: 50`; H reads `: 0` and no record for H in the NBT; the G record shows trust 50
@@ -95,6 +99,7 @@ expect Trust of H at .*: 0
 look data get line: one record (G) with trust 50, none for H
 
 ## SQ-WO-03 | trust command errors (r1109 fault: an offline server resolves any plain name; use a selector that matches nobody)
+@family server/blocks/mobs
 @group A1
 @commands On air `wiseoak trust 330 -60 300 G 50`; `setblock 330 -60 300 mysticaloaktree:wise_oak`; `wiseoak trust 330 -60 300 G 101`; `wiseoak trust 330 -60 300 G -1`; `wiseoak trust 330 -60 300 Nobody123 50`; `wiseoak trust 99999 -60 99999 G 50`; `setblock 330 -60 300 minecraft:stone`; `wiseoak trust 330 -60 300 G 50` (WO-18)
 @pass `No Wise Oak at that position` twice; value rejected above 100 and below 0; `That player does not exist`; `That position is not loaded`; no exception in the log
@@ -122,6 +127,7 @@ reject Exception
 # row text: the queue's "That player does not exist" is for a name lookup; with the selector it is "No player was found"
 
 ## SQ-WO-04 | stays awake by day at the default random tick speed (r1109 ran at 300: tired-roll suspicion)
+@family server/blocks/mobs
 @group A1
 @commands `time set noon`; `weather clear`; `setblock 340 -60 300 mysticaloaktree:wise_oak`; sleep 120; `cdevtest state 340 -60 300` (WO-01)
 @pass awake (`state=(none\|blinking)`), or a tired sleep, which has a `creativeworldgen_sleep_until`; never asleep by day without a timer
@@ -148,6 +154,7 @@ reject WO04 asleep without a timer
 reject \[cdevtest\] .*done=0
 
 ## SQ-WO-05 | sleeps at night, wakes by day, no timer
+@family server/blocks/mobs
 @group A1
 @commands `setblock 350 -60 300 mysticaloaktree:wise_oak`; `time set midnight`; sleep 120; `cdevtest state 350 -60 300`; `time set noon`; sleep 120; `cdevtest state 350 -60 300`; `data get block 350 -60 300 creativeworldgen_sleep_until` (WO-02)
 @pass asleep without a timer at night; by day awake, or woken and in a new tired sleep (has a timer); never asleep by day without one
@@ -182,6 +189,7 @@ reject WO05 day asleep without a timer
 reject \[cdevtest\] .*done=0
 
 ## SQ-WO-06 | sleeps in a storm by day, wakes after (default tick speed, timer read)
+@family server/blocks/mobs
 @group A1
 @commands `time set noon`; `setblock 360 -60 300 mysticaloaktree:wise_oak`; `weather thunder 600`; sleep 120; `cdevtest state 360 -60 300`; `weather clear`; sleep 120; `cdevtest state 360 -60 300` (WO-02b)
 @pass asleep without a timer in the storm; after it awake, or woken and in a new tired sleep (has a timer)
@@ -218,6 +226,7 @@ reject WO06 clear asleep without a timer
 reject \[cdevtest\] .*done=0
 
 ## SQ-WO-07 | storm ending at night does not wake it
+@family server/blocks/mobs
 @group A1
 @commands `time set midnight`; `setblock 370 -60 300 mysticaloaktree:wise_oak`; `weather thunder 600`; sleep 120; `weather clear`; sleep 120; `cdevtest state 370 -60 300`; `time set noon`; sleep 120; `cdevtest state 370 -60 300` (WO-02b)
 @pass still asleep (no timer) after the storm ends at night; by day awake, or woken and in a new tired sleep (has a timer)
@@ -256,6 +265,7 @@ reject WO07 day asleep without a timer
 reject \[cdevtest\] .*done=0
 
 ## SQ-WO-08 | right-click on a sleeper: angry, 600 tick timer (r1109: tree was awake at the click; state read at each step)
+@family server/player/mobs
 @group A1
 @commands `time set noon`; `weather clear`; `setblock 380 -60 300 mysticaloaktree:wise_oak[state=sleeping]`; `wiseoak trust 380 -60 300 G 50`; `pbot use G 380 -60 300 up`; `cdevtest state 380 -60 300`; `data get block 380 -60 300 creativeworldgen_angry_until` (default timers, WO-05)
 @pass `state=angry`; `angry_until` = game time + 600 (within 5 ticks)
@@ -288,6 +298,7 @@ look angry_until = game + 600 within 5 ticks; if not angry, which state line fir
 reject \[cdevtest\] .*done=0
 
 ## SQ-WO-09 | anger ends in a timed sleep on the game-time basis (tree of SQ-WO-08; meaningful only if -08 read angry)
+@family server/data/mobs
 @group A1
 @commands The tree of SQ-WO-08. `zwo skip 601`; sleep 3; `cdevtest state 380 -60 300`; read `creativeworldgen_sleep_until` of it and game time; `time add 12000`; read the timer; `time set noon`; `zwo skip 12000`; sleep 3; `cdevtest state 380 -60 300` (WO-05, WO-11)
 @pass `state=sleeping`; `sleep_until` = game time + 12000 (within 25 ticks); unchanged by `time add`; awake after the skip
@@ -355,6 +366,7 @@ count has the following block data >= 2
 reject \[cdevtest\] .*done=0
 
 ## SQ-WO-11 | lightning grows an oak sapling into a Wise Oak
+@family server/entities/mobs
 @group A1
 @commands `setblock 700 -60 300 minecraft:oak_sapling`; `summon minecraft:lightning_bolt 700 -60 300`; sleep 3; `fill 692 -60 292 708 -40 308 minecraft:air replace mysticaloaktree:wise_oak` (WO-13)
 @pass `Successfully filled 1 block` (a Wise Oak grew)
@@ -368,6 +380,7 @@ sleep 1
 expect Successfully filled 1 block
 
 ## SQ-WO-12 | no room: sapling restored
+@family server/entities/mobs
 @group A1
 @commands `setblock 730 -60 300 minecraft:oak_sapling`; `fill 726 -59 296 734 -55 304 minecraft:stone`; `summon minecraft:lightning_bolt 730 -60 300`; sleep 3; `execute if block 730 -60 300 minecraft:oak_sapling`; `fill 722 -60 292 738 -40 308 minecraft:air replace mysticaloaktree:wise_oak` (WO-13)
 @pass `Test passed` (sapling restored); `No blocks were filled`
@@ -384,6 +397,7 @@ expect Test passed
 expect No blocks were filled
 
 ## SQ-WO-13 | birch sapling is ignored
+@family server/entities/mobs
 @group A1
 @commands `setblock 760 -60 300 minecraft:birch_sapling`; `summon minecraft:lightning_bolt 760 -60 300`; sleep 3; `execute if block 760 -60 300 minecraft:birch_sapling`; `fill 752 -60 292 768 -40 308 minecraft:air replace mysticaloaktree:wise_oak` (WO-13)
 @pass `Test passed`; `No blocks were filled`
@@ -1012,6 +1026,7 @@ look r1110 and r1111: no config-change line for any file. On 2026-11-13 the owne
 reject \[cdevtest\] .*done=0
 
 ## SQ-WO-35 | biome tag and placement (region census judged after the stop)
+@family server/worldgen/structures
 @phase worldgen
 @group B, fresh world, srv `config/mysticaloaktree-common.toml` `tree_rarity = 1`
 @commands `/locate biome` for `minecraft:plains`, `minecraft:forest`, `minecraft:taiga`, `minecraft:desert`, `minecraft:snowy_plains`, `minecraft:ocean`, `minecraft:river`, `minecraft:dripstone_caves`; forceload 5 x 5 chunks at each; `cdevtest tag biome creativeworldgen:wise_oak_biomes` (`execute if biome` is 1.19.3+); `save-all flush`; stop; `python3 tools/scratch_query/region_blocks.py blocks OUT/srv/wo mysticaloaktree:wise_oak --json OUT/wo_blocks.json` (WO-14)
@@ -1068,6 +1083,7 @@ sleep 20
 look locate positions recorded (tag members are checked above); census by wo_judge.py region after the stop
 
 ## SQ-WO-36 | lightning grows a Wise Oak outside the tag (taiga)
+@family server/worldgen/biomes
 @group B, same world
 @commands At a taiga spot from the row before, on grass with room: `setblock <p> minecraft:oak_sapling`; `summon minecraft:lightning_bolt <p>`; sleep 3; `fill` a 17 x 17 x 20 box `replace mysticaloaktree:wise_oak` (WO-13)
 @pass `Successfully filled 1 block` in a biome outside the tag

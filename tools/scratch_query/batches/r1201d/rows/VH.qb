@@ -4,6 +4,8 @@
 
 @@section 1
 @@title SQ-VH Visceral Heap, 2026-11-09 ([visceral_heap.md](../visceral_heap.md) section 5, TODO `worldgen/biomes #10`)
+@@family server/nether/worldgen
+@@feature visceral_heap
 @@phase worldgen
 @@date 2026-11-09
 @@jars creativeworldgen
@@ -213,6 +215,7 @@ shell grep -ciE "ModdedBiomeSource|blueprint.*error" logs/latest.log; true
 look both locate; grep 0
 
 ## SQ-VH-10
+@family server/worldgen/biomes
 @group A, separate boot
 @commands Add a real TerraBlender 1.19.2 jar to the scratch `mods/`; boot; `grep -iE "terrablender" logs/latest.log \| head`
 @pass RECORD which loads and whether boot fails (plan section 9 question 2)
@@ -263,6 +266,7 @@ reject \[cdevtest\] verb=\S+ done=0
 look boots; biomesoplenty under off; is_nether holds the 5 vanilla biomes only
 
 ## SQ-VH-13 | Broken Bone and Bone Chunk recipes: milling, crushing, IE Crusher, bone pressing
+@family server/worldgen/biomes
 @group A
 @commands `/cdevtest rdetail` on the seven `creativeworldgen:` bone recipes; `/cdevtest uses minecraft:bone`
 @pass createmilling broken bone -> 2 bone meal, bone chunk -> 1; createcrushing the same plus 1 bone meal at 25 %; iecrushing the same with a 25 % secondary; createpressing bone -> broken bone; no other pressing recipe takes a bone
@@ -284,6 +288,7 @@ reject \[cdevtest\] .*done=0
 look the crushing part=results lines carry the 25 % extra bone meal; the iecrushing secondaries line 0.25 bone meal
 
 ## CQ-VH-01
+@family client/world/mobs
 @group client
 @commands Launch to the main menu; same grep as SQ-VH-01 on the client log
 @pass Main menu reached; grep prints nothing
@@ -293,6 +298,7 @@ bootreject Mixin apply.*failed|Couldn't load tag.*biomesoplenty|Failed to load.*
 > say cqvh01
 look main menu was reached and a world loaded (the driver serves); the bootreject covers the SQ-VH-01 grep on the client log
 ## CQ-VH-02
+@family client/world/mobs
 @group client, Heap
 @commands Stand in the Heap: place flesh, porous flesh, pus bubble, eyebulb, hair; pour blood; wait for the music
 @pass LOOK: textured, no purple-black; blood renders and drips; music plays; no missing-sound warnings naming `biomesoplenty`
@@ -322,6 +328,7 @@ look flesh, porous flesh, pus bubble, eyebulb and blood textured (no purple-blac
 @superseded hand check in feature_writeup/testing/user_checks.md
 
 ## CQ-VH-04
+@family client/world/mobs
 @group client, Heap, after a restart with the 2026-11-10 Common jar
 @commands BR-57 in [blockrunner.md](../blockrunner.md): `/attribute @s minecraft:generic.movement_speed modifier value get 23237052-61ad-11eb-ae93-0242ac130002` on flesh and porous flesh; jump on porous flesh; drop onto it from 5 blocks
 @pass flesh -0.04, porous flesh -0.055; jump about half height; no bounce

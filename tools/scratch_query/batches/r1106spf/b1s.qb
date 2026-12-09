@@ -2,6 +2,8 @@
 pace 1
 
 ## SQ-SPF-21 | Calendar seasons: off-season cucumber vs wheat
+@family server/blocks/farming
+@feature creative_split
 > execute if block -30 -60 -48 #creativeengineering:crop_seasons/warm_wet
 > execute if block -30 -60 -48 #creativeengineering:crop_seasons/warm_dry
 > execute if block -30 -60 -50 #creativeengineering:crop_seasons/temperate
@@ -25,6 +27,8 @@ look winter means below summer means for the warm crop; both still grow in winte
 
 
 ## SQ-SPF-60b | dragon fan with cobblestone (b1 used a glass bottle: no recipe)
+@family server/entities/food
+@feature creative_split
 > kill @e[type=minecraft:item,x=24,y=-60,z=90,distance=..5]
 > summon minecraft:item 24 -60 90 {Item:{id:"minecraft:cobblestone",Count:4b},PickupDelay:32767}
 sleep 15
@@ -38,6 +42,8 @@ sleep 15
 look end_stone in either run (catalyst head in the air flow, or below it)
 
 ## SQ-SPF-80d | cooking pot: potato soup (Large Meals recipe used by SQ-LGM-03)
+@family server/blocks/farming
+@feature creative_split
 > setblock -30 -59 -60 minecraft:air
 > setblock -30 -59 -60 farmersdelight:cooking_pot
 > data merge block -30 -59 -60 {Inventory:{Items:[{Slot:0b,id:"minecraft:potato",Count:1b},{Slot:1b,id:"minecraft:potato",Count:1b},{Slot:2b,id:"farmersdelight:onion",Count:1b},{Slot:3b,id:"minecraft:milk_bucket",Count:1b},{Slot:7b,id:"minecraft:bowl",Count:1b}]}}

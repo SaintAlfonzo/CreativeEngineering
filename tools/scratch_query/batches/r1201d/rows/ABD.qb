@@ -4,6 +4,8 @@
 
 @@section 1
 @@title Abnormals Delight plans (abnormals_delight.md section 3)
+@@family server/worldgen/features
+@@feature abnormals_delight
 @@jars creativedelight
 @@code kubejs/data/creativedelight/kubejs/abnormals_delight kubejs/data/creativedelight/kubejs/upgrade_aquatic kubejs/data/creativedelight/kubejs/neapolitan kubejs/data/creativedelight/kubejs/farmersdelight development/creativeDelight/src/main/resources/kubejs_startup/abnormals_delight development/creativeDelight/src/main/resources/kubejs_startup/upgrade_aquatic development/creativeDelight/src/main/resources/kubejs_startup/neapolitan development/creativeDelight/src/main/resources/kubejs_startup/creativedelight kubejs/data/creativedelight/kubejs/_core kubejs/data/creativedelight/kubejs/creativedelight development/creativeCommon/src/main/resources/kubejs_startup/creativecommon kubejs/data/creativecommon/kubejs/_lib
 @@text

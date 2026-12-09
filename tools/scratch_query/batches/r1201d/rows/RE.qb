@@ -4,6 +4,8 @@
 
 @@section 1
 @@title SQ-RE engineering findings F4, F5, F9, 2026-11-16 ([plan_small_fixes_1116.md](../plan_small_fixes_1116.md) P7; [recipes_engineering.md](../recipes_engineering.md) RE-31 to RE-33; TODO `recipes/engineering #3`)
+@@family server/data/tech
+@@feature recipes_engineering
 @@date 2026-11-16
 @@reviewed 2026-11-21
 @@jars creativecommon creativeengineering
@@ -77,6 +79,8 @@ look the ingredient lists (16, 32, 10, 11 entries; 6 vibrating outputs); the bas
 
 @@section 2
 @@title SQ-RE Wooden cauldron, wooden buckets on cauldrons and dispensers, goat and nut milk buckets, 2026-11-21 ([recipes_engineering.md](../recipes_engineering.md) 2.8, RE-40 to RE-44; [plan_wood_bucket_batch_1121.md](../plan_wood_bucket_batch_1121.md) R1, R10, R11, D3, D4, D9; TODO `recipes/engineering #10`, `#8`, `blocks/new #15`, `engineering-recipes #1`)
+@@family server/player/tech
+@@feature recipes_engineering
 @@date 2026-11-21
 @@jars creativecommon creativedelight
 @@sources feature_writeup/recipes_engineering.md development/creativeDelight/src/main/java/com/SaintAlfonzo/creativedelight/farm/bucket kubejs/data/creativedelight/kubejs/creativedelight/recipes.js
@@ -223,6 +227,7 @@ expect verb=use main=creativedelight:wooden_bucket\*1 off=empty state="?minecraf
 reject \[cdevtest\] .*done=0
 
 ## SQ-RE-43 | dispenser: wooden water bucket places and comes back empty, the empty one scoops, other buckets drop as items
+@family server/blocks/tech
 @group A
 @commands dispensers facing east with (a) a wooden water bucket, (b) 3 empty wooden buckets and a water source in front, (c) a wooden milk bucket, (d) an empty wooden bucket and air in front; a redstone block above each fires it; (a) is fired a second time at its own water
 @pass (a) water in front, slot 0 the empty wooden bucket; second fire: front air, slot 0 the wooden water bucket; (b) 2 empty wooden buckets and 1 wooden water bucket inside, front air; (c) and (d) the bucket lies on the ground as an item, the front block unchanged
@@ -322,6 +327,8 @@ reject \[cdevtest\] .*done=0
 
 @@section 3
 @@title SQ-RE Any milk: the forge:milk tag, nut milk fluid, milk buckets as recipe inputs, 2026-11-21 ([creative_delight_drinks.md](../creative_delight_drinks.md) 10; [plan_wood_bucket_batch_1121.md](../plan_wood_bucket_batch_1121.md) R1, R11, D8; TODO `engineering-recipes #1`, `recipes/engineering #8`)
+@@family server/data/food
+@@feature creative_delight_drinks
 @@date 2026-11-21
 @@jars creativecommon creativedelight
 @@sources feature_writeup/creative_delight_drinks.md kubejs/data/creativedelight/kubejs/creativedelight/milk.js kubejs/data/creativedelight/kubejs/creativedelight/drinks.js kubejs/data/creativedelight/kubejs/farmersrespite/kettle.js
@@ -331,6 +338,7 @@ reject \[cdevtest\] .*done=0
 @@text
 @@table
 ## SQ-RE-45 | forge:milk fluid and item tags; nut milk bottle fills and drains at 250 mB (Item Drain live)
+@family server/player/food
 @group A
 @commands `/cdevtest tag fluid forge:milk`; `/cdevtest tag item forge:milk`; `/cdevtest tag item creativedelight:milk_buckets`; `/cdevtest rdetail creativedelight:createfilling/nut_milk` and `createemptying/nut_milk`; an Item Drain given a Nut Milk bottle, `/cdevtest tickwarp 100`, `/cdevtest tank`
 @pass fluid tag lists `minecraft:milk`, `hearthandharvest:goat_milk`, `creativedelight:nut_milk`; item tag `forge:milk` holds the three wooden milk buckets; `creativedelight:milk_buckets` holds `minecraft:milk_bucket` and the wooden milk buckets; filling and emptying recipes exist; the drain tank holds 250 mB nut milk
@@ -401,6 +409,8 @@ look the recipes summary line (n=) is above 0 or says why S&D builds its mixer c
 
 @@section 4
 @@title CQ-RE Wooden cauldron and buckets client half, milk machine runs, 2026-11-21 (same plan; [recipes_engineering.md](../recipes_engineering.md) RE-29, RE-40 to RE-44; [creative_delight_drinks.md](../creative_delight_drinks.md) 10; TODO `textures/art #9`, `blocks/new #15`)
+@@family client/world/food
+@@feature creative_delight_drinks recipes_engineering
 @@date 2026-11-21
 @@jars creativecommon creativedelight
 @@sources feature_writeup/recipes_engineering.md feature_writeup/creative_delight_drinks.md development/creativeDelight/src/main/resources/assets/creativedelight

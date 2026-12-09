@@ -2,6 +2,7 @@
 pace 1
 
 ## P3-DISC | vine crop states, Salt Melt recipe, lunchbox ids, fire tag (not a row)
+@family server/blocks/farming
 > gamerule doMobSpawning false
 > gamerule randomTickSpeed 0
 > gamerule doDaylightCycle false

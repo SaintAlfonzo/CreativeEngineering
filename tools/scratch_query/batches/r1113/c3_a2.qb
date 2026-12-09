@@ -8,6 +8,8 @@
 pace 1
 
 ## SQ-PG-01b | after the restart the saved gun portals keep the flag (read before the first beat)
+@family server/blocks/gameplay
+@feature immersive_portals
 > forceload add 1000 1000 1480 1080
 > zc3 portals
 waitlog \[c3\] portals: \d+ 20
@@ -15,6 +17,8 @@ expect \[c3\] portals: [1-9]
 look the pg pair at x 1290-1310 z 1040 shows the same adjust values as the last SQ-PG-01a read (wall portal true, floor portal false); qa's spawn pair near x 0 z 10 also listed. Old-jar portals: not available (no pre-11-07 Compat jar kept), not judged
 
 ## SQ-IP-05b | portals whose owner is offline at load go on their first beat (heartbeatSeconds 60 for this boot)
+@family server/blocks/gameplay
+@feature item_physics
 sleep 70
 > zc3 portals
 waitlog \[c3\] portals: \d+ 20
@@ -22,6 +26,8 @@ expect \[c3\] portals: 0\b
 look all saved pairs (pg's and qa's spawn-chunk pair) gone after one 60 s beat with both owners offline
 
 ## SQ-PA-03 | extraSources: art for toomanypaintings:afternoon from pa_test.zip; WARN for no_such.zip; still N of N built
+@family server/load/gameplay
+@feature immersive_paintings
 shell grep -n "extraSources" config/creativecompat-common.toml; ls -l pa_test.zip
 bootexpect \[paintings\] art for toomanypaintings:afternoon from pa_test\.zip \(over toomanypaintings
 bootexpect \[paintings\] extraSources no_such\.zip: no such file or folder

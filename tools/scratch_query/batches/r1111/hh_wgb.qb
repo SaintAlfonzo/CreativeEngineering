@@ -1,6 +1,8 @@
 pace 1
 
 ## SQ-HH-304 | sum of the two `countset hearthandharvest:wild_hops` lines at least 1
+@family server/worldgen/features
+@feature hearth_and_harvest
 # setup/shell: prep_srv.sh OUT hhwb B
 > locate biome minecraft:forest
 waitlog (is at \[|Could not find) 300
@@ -17,6 +19,8 @@ sleep 90
 look sum of the two `countset hearthandharvest:wild_hops` lines at least 1 (`countset ... [1-9]` on one of them: rate 1 in 120 chunks, two 256-chunk sites give about 4 patches, HNH-04 hops half, J24). `columns skipped: 0` on each
 
 ## SQ-HH-307 | sum over the 8 colours at least 8 (rate 1/5 per chunk over 64 plains c
+@family server/worldgen/features
+@feature hearth_and_harvest
 > locate biome minecraft:plains
 waitlog (is at \[|Could not find) 300
 capture R is at \[(-?\d+), (~|-?\d+), (-?\d+)\]
@@ -26,6 +30,8 @@ sleep 90
 look sum over the 8 colours at least 8 (rate 1/5 per chunk over 64 plains chunks, about 12 patches; HNH-06 first half)
 
 ## SQ-HH-314 | `four_leaf_clover: [1-9]`, `white_clover: [1-9]`, `pink_clover: [1-9]`
+@family server/worldgen/features
+@feature hearth_and_harvest
 > locate biome minecraft:flower_forest
 waitlog (is at \[|Could not find) 300
 capture F is at \[(-?\d+), (~|-?\d+), (-?\d+)\]
@@ -35,6 +41,8 @@ sleep 90
 look `four_leaf_clover: [1-9]`, `white_clover: [1-9]`, `pink_clover: [1-9]` (rate 1/48 each over 256 chunks, about 5 patches each; J28, J29)
 
 ## SQ-HH-328 | `locate` line: the output names corn maze coordinates (J39 and J40: gr
+@family server/worldgen/structures
+@feature hearth_and_harvest
 > locate structure hearthandharvest:corn_maze
 waitlog (is at \[|Could not find) 300
 > execute positioned 2144 70 -2592 run locate structure hearthandharvest:corn_maze

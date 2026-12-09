@@ -4,6 +4,8 @@
 
 @@section 1
 @@title SQ-STN Cooking stations: one leftover, container-slot and automation rule, 2026-11-03 ([remainder_buffer.md](../remainder_buffer.md) 3.8, TODO `creativedelight/members #37`, `#39`, `cooking/kitchen #29`, `food/drinks #16`; in-game RB-15 to RB-19)
+@@family server/blocks/food
+@@feature remainder_buffer
 @@date 2026-11-03
 @@jars creativecommon creativedelight
 @@sources feature_writeup/remainder_buffer.md
@@ -207,6 +209,7 @@ reject \[cdevtest\] .*(done=0|error=)
 look rdetail: overnight_oats fermenting with container bowl and these six inputs (if the pack changed the inputs, BATCH-FAULT: rerun with them). Watch: the bowl moves from slot 9 to slot 6 after about 10 ticks and fermenting_jar.progress then rises
 
 ## SQ-STN-05 | station containers list
+@family server/load/food
 @group A
 @commands Boot; `grep "\[stations\]" logs/latest.log`
 @pass Zero or more lines `[stations] <station>: also used as an ingredient, allowed in the ingredient slots: ...`; no exception mentioning `StationContainers`. Record the listed items in the run doc (each is a container that still goes in ingredient slots)

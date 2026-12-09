@@ -5,6 +5,8 @@
 pace 2
 
 ## SQ-TPF-19 | MC-224729 partially generated chunks are saved at shutdown (fixed) or lost (bug)
+@family server/load/pack
+@feature thirdparty_fixes
 > forceload add 3000 3000
 sleep 40
 > forceload query 3000 3000
@@ -14,5 +16,7 @@ expect (?i)is marked for force loading
 # variant: stop 8 s after the ticket, while generation is still running; read with
 #   tpf_chunkstatus.py OUT/srv/<level>/region 365 365 385 385
 ## SQ-TPF-19s8 | MC-224729 short wait: stop 8 s after forcing chunk 375,375
+@family server/load/pack
+@feature thirdparty_fixes
 > forceload add 6000 6000
 sleep 8

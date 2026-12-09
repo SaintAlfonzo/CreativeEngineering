@@ -4,6 +4,8 @@
 
 @@section 1
 @@title SQ-QN Quark Mending and elytra nerfs off, 2026-11-14 ([loading_tips_audit.md](../loading_tips_audit.md) 1)
+@@family server/entities/interface
+@@feature loading_tips_audit
 @@date 2026-11-14
 @@jars creativecommon
 @@sources feature_writeup/loading_tips_audit.md
@@ -38,6 +40,7 @@ reject \[cdevtest\] .*(done=0|error=)
 look Mending repairs 2 durability per point (50 points = 100 durability): the second `main=` Damage near 400
 
 ## SQ-QN-02 | Overworld elytra: the start-fall-flying packet path starts and keeps gliding
+@family server/blocks/interface
 @group any
 @commands Server half on a bot via `zqn`; the hand feel is a client check (r1115). Overworld: `/give @s elytra`, wear it, `/tp @s ~ ~60 ~`, jump and press jump again while falling
 @pass you glide

@@ -4,6 +4,8 @@
 
 @@section 1
 @@title Cooking for Blockheads in Creative Delight, 2026-10-31 ([kitchen.md](../kitchen.md) 2.7, 9; TODO `cooking/kitchen #22`)
+@@family server/load/food
+@@feature kitchen
 @@date 2026-10-31
 @@jars creativecommon creativedelight
 @@sources feature_writeup/kitchen.md
@@ -29,6 +31,7 @@ bootreject \[creativedelight/cookingforblockheads\] could not add the wood racks
 shell grep -q "^\s*\[cookingforblockheads\]" config/creativedelight-common.toml
 
 ## SQ-KT-23 | 40 wood racks: recipes, slab tag, mineable
+@family server/data/food
 @group A
 @commands recipe probe (RecipeManager id dump) and `/dumptags`
 @pass 40 `creativedelight:shaped/<wood>_spice_rack` / `_tool_rack` recipes; `cookingforblockheads:spice_rack` and `tool_rack` take `#creativedelight:rack_slabs/other`, which holds no `minecraft:oak_slab` but holds `quark:blossom_planks_slab`; the 40 racks in `#minecraft:mineable/axe`
@@ -48,6 +51,7 @@ expect verb=tag kind=block tag=minecraft:mineable/axe .*ids=\S*spice_rack
 reject \[cdevtest\] verb=\S+ .*error=
 
 ## SQ-KT-24 | oak spice rack block entity keeps and drops items
+@family server/blocks/food
 @reviewed 2026-12-01
 @group A
 @commands `/setblock` an oak wall, `/setblock ~ ~ ~ cookingforblockheads:oak_spice_rack[facing=north]`; `/data get block ~ ~ ~`; put an item in through `/data merge block ~ ~ ~ {ItemHandler:{Items:[{Slot:0,id:"minecraft:sugar",Count:1b}]}}` (`/item replace` refuses it: not a Container); break it with a bot
@@ -70,6 +74,7 @@ expect "minecraft:sugar"
 > kill @e[type=item]
 
 ## SQ-KT-25 | /kttest and /kctest against the moved code
+@family server/player/food
 @group A
 @commands copy `tools/kitchen_probe/cfb_kitchen_probe.js` and `cfb_corner_probe.js`, `/kttest`, `/kctest`
 @pass kt 34 of 34 (2026-11-01; the old KT-15d / KT-17 expectation fails pass since), kc 9 of 9; the oven checks KT-01 and KT-04a/b need the oven's chunk ticking (forceload plus a bot, below)
@@ -93,6 +98,7 @@ look kt 34 of 34, kc 9 of 9; a KT-01 / KT-04 FAIL on this ticking area is a prod
 > forceload remove -16 -16 15 15
 
 ## CQ-KT-22 | Cooking for Blockheads member: fridge box and racks
+@family client/world/food
 @group client
 @commands KT-22, KT-23, KT-24 (KT-06 fridge box: textured and dyed)
 @pass as written in kitchen.md 7
@@ -113,6 +119,8 @@ look fridge textured (no checker), racks in their wood. hand: kitchen.md KT-22 t
 
 @@section 2
 @@title Double fridges, 2026-11-16 ([kitchen.md](../kitchen.md) 2.15; TODO `cooking/kitchen #36`)
+@@family server/load/food
+@@feature kitchen
 @@date 2026-11-16
 @@jars creativedelight
 @@sources feature_writeup/kitchen.md
@@ -132,6 +140,7 @@ bootexpect Done \(
 bootreject (?i)mixin.*(CfbFridgePlaceMixin|CfbFridgeRendererMixin)|(CfbFridgePlaceMixin|CfbFridgeRendererMixin).*(error|fail)
 
 ## CQ-KT-29 | double fridges drawn joined
+@family client/load/food
 @group client
 @commands setblock pairs facing south on a stone floor: a joined 1-tall pair, a joined 2-tall pair, an unjoined pair (same door side); shot
 @pass joined pairs: no gap or gray seal between them, handles meet in the middle, hinges on the outer edges, the 2-tall top boxes meet; the unjoined pair keeps its gap; no checker texture

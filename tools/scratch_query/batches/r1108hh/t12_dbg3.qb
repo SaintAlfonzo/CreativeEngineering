@@ -1,5 +1,7 @@
 pace 1
 ## DBG-5 | sheep ate() vs feeding wheat, then game time skip
+@family server/player/farming
+@feature hearth_and_harvest
 > forceload add 6500 6100
 > pbot spawn bot1 6500 -60 6100 minecraft:overworld survival
 > clear bot1
@@ -17,6 +19,8 @@ sleep 3
 > zhh1 drops 6506 -60 6103 5
 look g1 (ate only) vs g2 (fed): which gives manure
 ## DBG-6 | squid takes an arrow?
+@family server/entities/mobs
+@feature hearth_and_harvest
 > forceload add 6600 6100
 > summon minecraft:squid 6600 -59 6104 {NoAI:1b,PersistenceRequired:1b,Tags:["s3"],Attributes:[{Name:"generic.max_health",Base:300.0d}],Health:300f}
 sleep 1

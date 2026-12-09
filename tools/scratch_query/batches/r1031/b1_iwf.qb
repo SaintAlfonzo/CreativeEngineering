@@ -6,6 +6,8 @@
 pace 2
 
 ## SQ-IWF-02b | fast path off: same growth as B1 (boot B1b)
+@family server/perf
+@feature perf
 bootreject callTick handler.*now calls IwGrowthFast
 > pbot spawn qa {PL1} 161 {PL3-12} minecraft:overworld creative
 sleep 15
@@ -25,6 +27,8 @@ sleep 60
 look grass/tall grass above 0 on the floor and leaf piles above 0 (about 10 expected: 72 leaves x 1000/4096 x 1200 x 0.0005); leaves still about 72 (the log keeps them from decaying, so the piles come from IW's block-tick growth, the fast path, not from decay); compare with SQ-IWF-02 (fast path on)
 
 ## SQ-IWF-04 | block_growths off: no grass, flowers or leaf piles from growths (boot B1c)
+@family server/perf
+@feature perf
 > pbot spawn qa {PL1} 161 {PL3-12} minecraft:overworld creative
 sleep 15
 > fill {PL1-8} 180 {PL3-8} {PL1+8} 180 {PL3+8} minecraft:dirt
@@ -39,6 +43,8 @@ sleep 60
 look grass still spreads (vanilla), but no IW flowers on it and no leaf piles beyond what leaf decay drops (persistent leaves do not decay, so 0)
 
 ## SQ-IWF-04b | block_growths off, corrected block (decides SQ-IWF-04: its old setup grew nothing even with growths on)
+@family server/perf
+@feature perf
 # persistent leaves + log column: no decay drops, so any leaf pile could only come from IW block growth
 > pbot spawn qa {PL1} 161 {PL3-12} minecraft:overworld creative
 sleep 15

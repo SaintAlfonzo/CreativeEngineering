@@ -7,6 +7,8 @@
 
 @@section 1
 @@title shock: Shocked, pylons, insulated blocks, Faraday gear (r1206)
+@@family server/player/effects
+@@feature electrified_blocks shock_faraday
 @@phase server
 @@date 2026-12-06
 @@reviewed 2026-12-06
@@ -170,6 +172,7 @@ expect name=e4e dim=\S+ .*\bhealth=(?!20 )\d
 reject Unknown or incomplete command|Incorrect argument for command|Unknown effect
 
 ## SQ-ELB-05 | Contact: touching a Shocked III zombie gives Shocked II for 2 s
+@family server/entities/effects
 @group A
 @commands a zombie with Shocked III; a bot is teleported into it
 @pass ELB-05: within 1 s the bot has `creativecommon:shocked:1:` with at most 40 ticks left (contactLevel 3 -> 2, contactTicks 2 x 20); the push is not checked (overlap pushes apart anyway)
@@ -202,6 +205,7 @@ expect name=e5 effects=\S*creativecommon:shocked:1:([1-3]?\d|40)\b
 reject Unknown or incomplete command|Incorrect argument for command|Unknown effect
 
 ## SQ-ELB-06 | Random item use while shocked (useItemsWhenShocked)
+@family server/player/effects
 @group A
 @commands `qrun.py toml OUT/srv/config/creativecommon-common.toml shocked useItemsWhenShocked true`, a player with an axe in hand faces a log, `effect give @s creativecommon:shocked 30 2`
 @pass ELB-06: off by default (no random use); on: the log may be stripped, no block broken or placed, an open container only closes
@@ -209,7 +213,7 @@ reject Unknown or incomplete command|Incorrect argument for command|Unknown effe
 @code development/creativeCommon/src/main/java/com/SaintAlfonzo/creativecommon/effect/ShockedUse.java
 @reviewed 2026-12-06
 @from ELB-06
-@draft needs a real client: ShockedUse.tick asks the client over the `creativecommon:shocked_use` channel and acts only on its answer (`CHANNEL.isRemotePresent`), so a perfBot (BotConnection, no channel) never acts; write it as a client row (CQ-ELB) on a run with a client
+@draft needs verb: a perfBot answer on the `creativecommon:shocked_use` channel (ShockedUse acts only on the client's reply, `CHANNEL.isRemotePresent`; BotConnection has no channel), or the test moves to a client row
 
 ## SQ-ELB-12 | Pylons: 8 per pylon, rubber covering, axe drops the rubber, break drops
 @group A
@@ -268,6 +272,7 @@ reject Unknown or incomplete command|Incorrect argument for command
 reject verb=(use|break|state|items|count) .*error=
 
 ## SQ-ELB-13 | Powered pylon rows and taps; Faraday Gloves make mining a live block safe
+@family server/blocks/effects
 @group A
 @commands an LV connector on a pylon top wired to a source (capacitor or creative source), a copper row from the pylon's side to a second connector, a side connector as a tap; a bot with `creativeequipment:faraday_glove` in the Curios hands slot (`curios replace hands 0 BOT with creativeequipment:faraday_glove`) breaks a live row block, then walks into it
 @pass ELB-13: the row is live, the tap delivers energy (`cdevtest energy`); ELB-16 server part: the gloved bot takes no shock while mining, walking into the row shocks
@@ -275,9 +280,10 @@ reject verb=(use|break|state|items|count) .*error=
 @code development/creativeEngineering/src/main/java/com/SaintAlfonzo/creativeengineering/electrified development/creativeEquipment/src/main/java/com/SaintAlfonzo/creativeequipment/faraday
 @reviewed 2026-12-06
 @from ELB-13 ELB-16
-@draft power comes from Immersive Engineering's global wire network (WirePower.visit: GlobalWireNetwork local nets and EnergyTransferHandler sources), which no setblock or block-entity NBT sets up; a first run needs a verified wiring route (a coil `use` from connector to connector with a bot, then `cdevtest energy` on the tap) before these steps can be written
+@draft needs verb: a reader of a powered row (the hammer's "Row electrified" and the live state go to the clicking player and WTHIT only; `cdevtest be` of a connector does not show the Immersive Engineering wire net WirePower reads), so a wiring attempt by `pbot use` with a coil cannot be told from a failed one
 
 ## SQ-ELB-15 | Insulated blocks: six shapes from metal plus rubber, nothing crafts them back, never conductive
+@family server/data/effects
 @group A
 @commands `cdevtest makes`, `rdetail`, `uses` and `tagsof` for each of the six insulated blocks; `cdevtest tag item` for each metal shape tag
 @pass ELB-15 server part: each shape has one shapeless recipe with rubber and a non-empty `creativeengineering:metal_shapes/<shape>` tag; `uses` lists no recipe (alone=0 shared=0); no insulated block is in a `creativeengineering:conductive/` block tag. Models and the cut row: client and power rows
@@ -406,6 +412,7 @@ reject name=f17 effects=\S*creativecommon:shocked
 reject Unknown or incomplete command|Incorrect argument for command|Unknown effect
 
 ## SQ-ELB-18 | Faraday Gloves and armor: tags, recipes, armor 2/6/5/2, smelting to 1 aluminum ingot
+@family server/data/effects
 # r1206 BF-FIX: IE armor results print {Damage:0} after *1 (makes reply); captures allow it
 @group A
 @commands `cdevtest tagsof`, `tag`, `makes`, `rdetail`, `attrs`, `recipes` for the glove and the four armor pieces

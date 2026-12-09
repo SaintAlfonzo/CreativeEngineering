@@ -25,6 +25,8 @@
 pace 1
 
 ## SQ-PWG-55 | -09 loads (phase 7): registries, 61 recipes, P7 glue (movement behaviour, zap source, Capacity, drill mixin), config
+@family server/blocks/tech
+@feature power_grid
 bootexpect Power grid starting, prepare to be electrocuted \(1\.19\.2 port, phase 7\)
 bootreject InvalidInjectionException|InjectionError|Critical injection failure|Mixin apply failed
 bootreject ^(?!.*RuntimeDistCleaner).*(/ERROR\]|@Redirect|conflict).*powergrid\.mixins\.json
@@ -85,6 +87,8 @@ reject ^(?!.*RuntimeDistCleaner).*(Exception|/ERROR\]).*(powergrid|patryk)
 look shell output: mixin lines name no failure, none naming SheepMixin, PlayerDrillMixin or DrillBreakActionMixin; movement behaviour none or another class: record which (PowerGridImpl.commonSetup or a pack mod)
 
 ## SQ-PWG-SETUP9 | clear the animals generated in the forceloaded chunks; no natural spawning, no fire spread (not a row)
+@family server/load/tech
+@feature power_grid
 > gamerule doMobSpawning false
 > gamerule doFireTick false
 > weather clear
@@ -92,6 +96,8 @@ look shell output: mixin lines name no failure, none naming SheepMixin, PlayerDr
 sleep 2
 
 ## SQ-PWG-58 | PWG-35 drill (speed climb, mining flag via DrillBreakActionMixin, wear without power) and saw (tree felling when sneaking)
+@family server/jarsets/tech
+@feature power_grid
 > fill 1100 -60 1550 1106 -60 1550 minecraft:stone
 > setblock 1100 -60 1552 minecraft:obsidian
 > setblock 1101 -60 1552 minecraft:dirt
@@ -161,6 +167,8 @@ reject ^(?!.*RuntimeDistCleaner).*(Exception|/ERROR\]).*(powergrid|patryk)
 look digSpeed / digSpeedNow climb 6, 8.5, 11, 13.5, 16 and stay 16; charge -25 per drill block (dirt, planks, obsidian too?); saw: first log -100, not sneaking only that log goes; sneaking: whole tree falls (several oak_log drops, leaf drops), -100 more; a /5 digSpeed means the fake player is not on ground
 
 ## SQ-PWG-60 | PWG-36 Electro-Zapper: projectile, 8 damage, chain share above 0.6 power, 0.6 and empty (0.5 floor, wear)
+@family server/jarsets/tech
+@feature power_grid
 > summon minecraft:villager 1100 -60 1575 {NoAI:1b}
 > zpwg7 fp 1100 -60 1568
 > zpwg7 hold powergrid:electrozapper
@@ -203,6 +211,8 @@ reject \[zpwg7\] (error|unknown subcommand)
 look motion length about 4 on each projectile line; each hp right after a zap: projectile gone (not a Living, check none listed); villager max health 20 (MCA villagers may differ: record); an error line after "projectiles ... -> 1" is the fake player's missing connection: record it, not a port fail; no damage at all: Loading Protection (protectionDuration 1 set?)
 
 ## SQ-PWG-59 | PWG-36 Electro-Baton: modifiers, stun by output (10 / 8 / none), 250 FE per hit, wear only when empty, golem not stunned
+@family server/entities/tech
+@feature power_grid
 > summon minecraft:villager 1100 -60 1562 {NoAI:1b}
 > summon minecraft:iron_golem 1104 -60 1562 {NoAI:1b}
 > zpwg7 fp 1100 -60 1560
@@ -236,6 +246,8 @@ reject ^(?!.*RuntimeDistCleaner).*(Exception|/ERROR\]).*(powergrid|patryk)
 look slowness at 2000 (output 0.25) and 0 is none (effect clear ran after the 20000 and 8000 hits); villager type and max health: record (MCA may differ); no slowness at full charge: BatteryUtils.drawEnergy or the max health
 
 ## SQ-PWG-56 | PWG-34 portable battery block: place (charge and Capacity carried), charge at 40 V to max, comparator, drop keeps Charge
+@family server/blocks/tech
+@feature power_grid
 > zpwg7 fp 1100 -60 1527
 > zpwg7 holdbat 0
 > zpwg7 place 1100 -60 1530
@@ -276,6 +288,8 @@ reject ^(?!.*RuntimeDistCleaner).*(Exception|/ERROR\]).*(powergrid|patryk)
 look waits overlap: the first block's mid read is about 9 s (~180 ticks) after wiring, its last about 18 s; the Capacity block's second read about 8 s after wiring; record the mid charge and convert to FE per tick (row: about 80 at 40 V); no overheat; comparator = charge / max x 15
 
 ## SQ-PWG-57 | PWG-34 worn battery: output fraction (0.25 floor, 0 below one use), Capacity max, worn tick moves FE to the held item
+@family server/blocks/tech
+@feature power_grid
 > zpwg7 fp 1100 -60 1540
 > zpwg7 wear 20000
 > zpwg7 bat
@@ -312,6 +326,8 @@ reject ^(?!.*RuntimeDistCleaner).*(Exception|/ERROR\]).*(powergrid|patryk)
 look record the feitems list and the chosen {FE}; record FE gained and charge lost per tick (row: equal; one tick moves at most what the item accepts); capture FAIL = no empty FE item in the pack: then the worn tick is CQ-PWG-18 only
 
 ## SQ-PWG-61 | PWG-37 wire cutters shear a sheep (SheepMixin): string not wool, 1 damage; second try CONSUME; saw does not cut; no advancement
+@family server/entities/tech
+@feature power_grid
 > summon minecraft:sheep 1100 -60 1585 {NoAI:1b}
 > zpwg7 fp 1100 -60 1583
 > zpwg7 hold powergrid:wire_cutter

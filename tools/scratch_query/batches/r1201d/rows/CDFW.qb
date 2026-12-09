@@ -4,6 +4,8 @@
 
 @@section 1
 @@title SQ-CDFW CD framework: juice keys, generators into CD, family rows, 2026-11-01 ([creative_delight.md](../creative_delight.md) 35; TODO `creativedelight/framework #4`, `#7`, `#12`)
+@@family server/data/food
+@@feature creative_delight
 @@date 2026-11-01
 @@jars creativecommon creativedelight
 @@sources feature_writeup/creative_delight.md
@@ -14,6 +16,7 @@
 @@text
 @@table
 ## SQ-CDFW-01 | CD framework counts at boot
+@family server/load/food
 @group A
 @commands Boot; `grep -n "\[cans\]\|\[food types\]\|\[placeable\]\|\[can servings\]\|\[mortar\]\|genPut\|genMerge" logs/kubejs/startup.log logs/kubejs/server.log \| head -20`; `grep -n "Error occurred while handling event" logs/latest.log \| head`
 @pass `[cans] registered N generated cans` (301 on r1130w2, 307 on r1120lr); `[food types] ... in 32 types` (food_catalog.md); `[placeable]` counts; `[can servings] 338 cans` (= the 338 keys of the record `kubejs/generation_scripts/food/can_servings.json`, written by `tools/gen_can_types.py`; 344 until the golden and gilded cans were removed 2026-11-23, food/types-and-tuning #26; fewer only if a can's mod is absent); `[mortar] 6 of 6 catalog crafts`; no "no ... member scripts loaded" error
@@ -32,6 +35,7 @@ shell grep -hn "\[cans\]\|\[food types\]\|\[placeable\]\|\[can servings\]\|\[mor
 look a different [cans] count after a later generator run is not a fail by itself (rows/SQ-CDFW-01.shell.txt)
 
 ## SQ-CDFW-02 | food type, canned source and servings tags unchanged
+@family server/load/food
 @group A
 @commands `/dumptags item`; compare `creativedelight:food_type/*`, `creativedelight:canned_source`, `creativedelight:cans/servings/*` sizes (moved from `creativeengineering:`, ids follow the owning mod) with `python3 tools/test_gen_members.py` (46 tags, 2724 entries)
 @pass same members as before the change (sizes equal to the last dump less items of absent mods)
@@ -47,6 +51,7 @@ shell python3 -I $INST/tools/scratch_query/dumpq.py tagdiff $INST/perf/runs/r120
 look sizes equal to the r1201d dump (pack 1.3.0) except documented changes since
 
 ## SQ-CDFW-03 | placeable tags unchanged (tooltips: client)
+@family server/load/farming
 @group A
 @commands `/dumptags item` placeable tags; hover a Farmer's Delight pie and a Vinery wine bottle
 @pass `#creativedelight:placeable` (was `creativeengineering:`), `/sneak`, `_on_plate`, `_on_small_plate`, `_on_coaster` as before; tooltip lines shown
@@ -154,6 +159,7 @@ reject \[cdevtest\] .*done=0
 look the shaped ring accepts rose gold ingots (ring slot /+N); mixer 6, arc 5, assembly 4 loops are in the recipe dump only
 
 ## SQ-CDFW-09 | Farmer's assemblies and heatless rows
+@family server/data/farming
 @group A
 @commands Recipe lookup: Farmer's assemblies (`barbecue_stick_`, `grilled_salmon_`, `bacon_and_eggs_`, `salmon_roll_`, `cod_roll_`, `kelp_roll_`, `rice_roll_medley_block_`, `roasted_mutton_chops_`, `shepherds_pie_block_`, `stuffed_potato_`, `steak_and_potatoes_`, `mutton_wrap_`, `fruit_salad_sequenced_assembly`); heatless `*_cooked_manual_only` of Farmer's, Fruits, Alex's, Abnormals, Delightful
 @pass all present with the old steps and loops (rolls make 3, fruit salad 2); heatless rows unchanged; `logs/kubejs/server.log` no "incomplete(... not registered"

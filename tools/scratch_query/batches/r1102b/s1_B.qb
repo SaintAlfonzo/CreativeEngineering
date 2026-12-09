@@ -6,6 +6,8 @@
 pace 2
 
 ## SQ-FN-03 | fishing net junk about 5 % in both tables, river and ocean
+@family server/worldgen/biomes
+@feature loot
 bootexpect Done \(
 > locate biome minecraft:river
 waitlog (The nearest minecraft:river|Could not find) 300
@@ -62,6 +64,8 @@ reject Unknown loot table|No such loot table
 look each of the 4 zcount lines (river sea grass, river kelp, ocean sea grass, ocean kelp): junk (leather_boots, leather, bone, string, bowl, stick, tripwire_hook, rotten_flesh, upgrade_aquatic:driftwood_log) about 20 of 400 rolls (merged stacks: add the xN counts); river sea grass also shows caviar (oceanic_delight:salmon_eggs, SQ-RM-02 net half)
 
 ## SQ-VP-15 | wild ghost peppers in crimson and warped forests on nylium, nowhere else in the Nether
+@family server/nether/worldgen
+@feature vintage_delight
 bootreject (?i)feature order cycle
 > execute in minecraft:the_nether run locate biome minecraft:crimson_forest
 waitlog (The nearest minecraft:crimson_forest|Could not find) 300
@@ -92,6 +96,8 @@ reject \[zq\] error
 look line 1 (crimson) and 2 (warped): count > 0, standing on crimson_nylium / warped_nylium only; lines 3 (wastes) and 4 (soul sand valley): 0. A box edge may cross into another biome: a few peppers in line 3 / 4 next to a forest are judged by their "on" list
 
 ## SQ-LE-06 | desert temples group live at 32 / 20; temple starts at least 21 chunks apart; priority over the desert mimic
+@family server/worldgen/structures
+@feature potions
 bootreject (?i)structure_groups.*(error|invalid)
 bootexpect \[structure-tuning\] \d+ groups
 > dumpstructuregen

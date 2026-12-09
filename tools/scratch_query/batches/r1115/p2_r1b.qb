@@ -4,6 +4,8 @@
 pace 1
 
 ## SQ-PWG-80bx | -80b follow-up: recipe outputs of create__the_salt and creativedelight water_salt; basin read again
+@family server/blocks/tech
+@feature power_grid
 > zpwg3 recipes create__the_salt
 waitlog \[zpwg3\] recipes \d+ 30
 > zpwg3 recipes creativedelight
@@ -13,6 +15,8 @@ sleep 1
 look recipe ids with rotten_flesh output or water_salt: what took the water
 
 ## SQ-PWG-54 | r1115 at X 1380: rerun at X 1380 (pwgr1: p6 entityLine getUUID not found, fixed): rerun at X 1300 (pwg12 built it at X 1100): PWG-23 solar panel at noon, 4-panel series multiblock at 30 ohm, biome overrides (fix B10), night, solar panel bearing (lastException, contraptions all after assemble and 100 ticks later)
+@family server/blocks/tech
+@feature power_grid
 > forceload add 1370 1490 1405 1525
 sleep 4
 > time set 6000

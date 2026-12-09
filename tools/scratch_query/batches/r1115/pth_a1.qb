@@ -2,12 +2,15 @@
 pace 1
 
 ## P11-reload | probe fix reload (not a test row)
+@family server/setup
 > reload
 sleep 20
 > zpth player P
 expect \[zpth\] player P minecraft:player
 
 ## SQ-PTH-20 | one sample per tier tests in its tier tag; left-out blocks in none; growth_any
+@family server/blocks/gameplay
+@feature blockrunner
 pace 0.25
 > fill 998 -61 1048 1052 -61 1052 minecraft:farmland
 > setblock 1000 -60 1050 minecraft:wheat[age=7]
@@ -341,6 +344,8 @@ reject PTH20-rope_tomatoes-ROPE
 reject Unknown block|Incorrect argument|Unknown or incomplete
 
 ## SQ-PTH-21 | entity tag groups: projectiles, spider, fox
+@family server/entities/gameplay
+@feature blockrunner
 pace 0.3
 > summon minecraft:snowball 1000.5 -50 1060.5 {NoGravity:1b,Tags:["e21_snowball"]}
 > summon minecraft:potion 1002.5 -50 1060.5 {NoGravity:1b,Tags:["e21_potion"]}
@@ -515,6 +520,8 @@ reject MISSING
 > kill @e[tag=e21_fox]
 
 ## SQ-PTH-02 | cobweb tier: lone web -0.5, cube centre -0.65, keeps moving, barbed wire hurts (razor wire added)
+@family server/entities/gameplay
+@feature blockrunner
 > setblock 1000 -60 1070 minecraft:cobweb
 > fill 1004 -60 1069 1006 -58 1071 minecraft:cobweb
 > setblock 1010 -60 1070 immersiveengineering:razor_wire
@@ -545,6 +552,8 @@ expect \[zpth\] mod z02r .* mod=-0\.500
 look z02m crosses x 1010..1011 without stopping (horizontal motion about half, not vanilla 0.25x); z02b / z02w hp below 20
 
 ## SQ-PTH-03 | fall 20 blocks: plain, lone web, 3 stacked webs, cube (zombies, bots are invulnerable)
+@family server/entities/gameplay
+@feature blockrunner
 > setblock 1004 -60 1090 minecraft:cobweb
 > fill 1008 -60 1090 1008 -58 1090 minecraft:cobweb
 > fill 1012 -60 1089 1014 -58 1091 minecraft:cobweb
@@ -561,6 +570,8 @@ expect \[zpth\] mod z03p .* hp=
 look damage (100 - hp): web about 0.85x and stack about 0.61x of plain; cube 0 and the zombie hangs in the centre (y about -59)
 
 ## SQ-PTH-04 | reinforced cobweb: owner bot P walks through unslowed, bot Q at 0.50x
+@family server/player/gameplay
+@feature blockrunner
 > tp P 1000.5 -60 1098.5
 > tp Q 1003.5 -60 1098.5
 > pbot hold P securitycraft:reinforced_cobweb 1
@@ -581,6 +592,8 @@ expect PTH04-placed$
 look bP: mod=none in the web cell (z 1100..1101); bQ: mod=-0.500 there; owner field in the block data = P
 
 ## SQ-PTH-06 | items stick in a lone web at different heights; the fast one too; NoGravity on
+@family server/entities/gameplay
+@feature blockrunner
 > setblock 1000 -57 1120 minecraft:cobweb
 > summon minecraft:item 1000.5 -54 1120.5 {Item:{id:"minecraft:stone",Count:1b},PickupDelay:32767,Motion:[-0.003d,0d,-0.01d],Tags:["i06"]}
 > summon minecraft:item 1000.5 -54 1120.5 {Item:{id:"minecraft:stone",Count:1b},PickupDelay:32767,Motion:[0.03d,0d,0.028d],Tags:["i06"]}
@@ -607,6 +620,8 @@ sleep 6
 look every stone and the diamond at y -57..-56 within x 1000..1001 z 1120..1121, ng=true, different heights; dirt (row's 0.1 motions) judged by path
 
 ## SQ-PTH-08 | XP orbs stop in a lone web, do not home to a bot 4 blocks away, collected on touch
+@family server/player/gameplay
+@feature blockrunner
 > setblock 1000 -60 1130 minecraft:cobweb
 > xp set P 0 points
 > tp P 1004.5 -60 1130.5
@@ -628,6 +643,8 @@ expect count o08 n=0
 look both mod passes: orbs inside x 1000..1001 y -60..-59 z 1130..1131, same positions; P points 0 before, 25 after
 
 ## SQ-PTH-09 | bot falls 3 blocks into a cube: stops; jump climbs about 0.07 b/t, sneak sinks about 0.05; zombie hangs
+@family server/entities/gameplay
+@feature blockrunner
 > fill 1000 -60 1109 1002 -58 1111 minecraft:cobweb
 > fill 1004 -60 1109 1006 -58 1111 minecraft:cobweb
 > zpth watch bP 80 2
@@ -646,6 +663,8 @@ sleep 2
 look bP stops in the cube (y about -59, vy 0); jump: y rises about 0.07 per tick; sneak: falls about 0.05; z09 hangs (y about -59)
 
 ## SQ-PTH-17 | leaf piles: 3 layers none, 4 layers -0.55 (oak and Twigs bamboo leaves), Depth Strider none
+@family server/entities/gameplay
+@feature blockrunner
 > setblock 1000 -60 1140 immersive_weathering:oak_leaf_pile[layers=3]
 > setblock 1004 -60 1140 immersive_weathering:oak_leaf_pile[layers=4]
 > setblock 1008 -60 1140 twigs:bamboo_leaves[layers=3]
@@ -669,6 +688,8 @@ expect \[zpth\] mod z17d .* mod=-0\.550
 expect \[zpth\] mod z17e .* mod=none
 
 ## SQ-PTH-18 | IW thorns in 6 and 7 layer spruce piles (moving zombies, no leggings vs leather leggings), modifier -0.55
+@family server/entities/gameplay
+@feature blockrunner
 shell grep -n 'leaf_piles_slow' config/immersive_weathering*.toml config/immersive_weathering/*.json* 2>/dev/null | head -3
 > setblock 1000 -60 1150 immersive_weathering:spruce_leaf_pile[layers=6]
 > setblock 1004 -60 1150 immersive_weathering:spruce_leaf_pile[layers=7]
@@ -694,6 +715,8 @@ pace 1
 look z18a hp 20 -> lower (0.5 per hit), z18b (1.0 per hit), z18c/z18d 20; all mod=-0.550
 
 ## SQ-PTH-22 | rope tomatoes 3x3 age 0 centre -0.5; budding age 1 none, age 2 -0.25; coffee stem age 0 -0.25; taiga grape bush -0.64
+@family server/entities/gameplay
+@feature blockrunner
 > fill 999 -61 1159 1020 -61 1161 minecraft:farmland
 > fill 1000 -60 1159 1002 -60 1161 supplementaries:rope_tomatoes[age=0]
 > setblock 1006 -60 1160 farmersdelight:budding_tomatoes[age=1]
@@ -722,6 +745,8 @@ expect \[zpth\] mod z22d .* mod=-0\.250
 expect \[zpth\] mod z22e .* mod=-0\.640
 
 ## SQ-PTH-23 | spider exempt in reinforced cobweb and barbed wire (wire still hurts); zombie -0.5; fox none in berry bush; poppy bush no modifier, stuck kept
+@family server/entities/gameplay
+@feature blockrunner
 > setblock 1000 -60 1170 securitycraft:reinforced_cobweb
 > setblock 1004 -60 1170 createaddition:barbed_wire
 > setblock 1008 -60 1170 securitycraft:reinforced_cobweb
@@ -758,6 +783,8 @@ expect \[zpth\] mod z23c .* mod=none
 look s23b hp drops (barbed wire still hurts a spider); z23m slows hard in the poppy bush (vanilla stuck)
 
 ## SQ-PTH-24 | IE revolver shot and Blocky Siege cannon ball pass a cube at full speed; snowball breaks in the centre
+@family server/entities/gameplay
+@feature blockrunner
 > fill 1010 -60 1179 1012 -58 1181 minecraft:cobweb
 > summon immersiveengineering:revolver_shot 1004.5 -58.5 1180.5 {NoGravity:1b,Tags:["m24a"]}
 > zpth watch m24a 45 1
@@ -774,6 +801,8 @@ sleep 2
 look m24a / m24b: x passes 1013 with mot x about 1.5 (ng off: gravity drop allowed); m24c gone near x 1011.5
 
 ## SQ-PTH-08r | orbs fall into a lone web with the bot 12 blocks away, then the bot stands 4 blocks away: held, no homing; touch collects
+@family server/player/gameplay
+@feature blockrunner
 > setblock 1000 -60 1134 minecraft:cobweb
 > tag P remove bP
 > tp P 1012.5 -60 1134.5
@@ -801,6 +830,8 @@ expect count o08 n=0
 look orbs in x 1000..1001 y -60..-59 z 1134..1135 at all three reads, same positions; P 0 points before the walk, 25 total after (level 2 + 9)
 
 ## SQ-PTH-09r | jump from the bottom of the cube: climbs about 0.07 b/t
+@family server/blocks/gameplay
+@feature blockrunner
 > tag P add bP
 > tp P 1001.5 -59.9 1110.5
 > zpth input P none
@@ -812,6 +843,8 @@ sleep 3
 look y rises about 0.07 per tick from -59.9 until the top
 
 ## SQ-PTH-24r | IE revolver shot with its motion in the summon (it discards itself when summoned still)
+@family server/entities/gameplay
+@feature blockrunner
 > fill 1010 -60 1179 1012 -58 1181 minecraft:cobweb
 > zpth watchnew immersiveengineering:revolver_shot m24r 40 1 1009 -58.5 1180.5 8
 > summon immersiveengineering:revolver_shot 1003.5 -58.5 1180.5 {Motion:[1.5d,0d,0d]}
@@ -819,6 +852,8 @@ sleep 3
 look m24r passes x 1010..1013 with mot x about 1.5
 
 ## SQ-PTH-02r | pushed zombies (speed 0) through a lone web, a barbed wire and open grass (control); razor wire zombie with 100 hp
+@family server/entities/gameplay
+@feature blockrunner
 > setblock 1010 -60 1078 minecraft:cobweb
 > setblock 1010 -60 1074 createaddition:barbed_wire
 > setblock 1010 -60 1066 immersiveengineering:razor_wire
@@ -843,6 +878,8 @@ expect \[zpth\] mod z02q .* mod=-0\.500
 look z02x (web) travels about as far as z02n (control): no vanilla stuck stop; z02y hp below 20 (barbed wire hurts while moving)
 
 ## SQ-PTH-03r | per-tick fall watch: 20 blocks into a lone web at ground level, 3 stacked webs, and a lone web 5 blocks up (passed through, then 14 blocks to the ground)
+@family server/entities/gameplay
+@feature blockrunner
 > setblock 1016 -60 1090 minecraft:cobweb
 > fill 1020 -60 1090 1020 -58 1090 minecraft:cobweb
 > setblock 1024 -55 1090 minecraft:cobweb
@@ -856,6 +893,8 @@ sleep 7
 look fall distance when entering the web(s) and damage (100 - hp) against the control z03q
 
 ## SQ-PTH-23r | pushed (speed 0): spider through barbed wire (still hurt), zombie through a poppy bush (vanilla stuck kept) vs open grass
+@family server/entities/gameplay
+@feature blockrunner
 > setblock 1010 -60 1184 createaddition:barbed_wire
 > setblock 1010 -60 1186 floralench:poppy_bush[age=3]
 > summon minecraft:spider 1006.5 -60 1184.5 {Tags:["s23p","pth","p23"],PersistenceRequired:1b,Attributes:[{Name:"minecraft:generic.movement_speed",Base:0d}]}

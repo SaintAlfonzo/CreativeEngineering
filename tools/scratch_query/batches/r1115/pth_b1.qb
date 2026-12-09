@@ -5,6 +5,8 @@
 pace 1
 
 ## SQ-PTH-16 | boot 2: [leaf_piles] slowFromLayers 6 moved to [surface.passthrough.leaf_pile] minLayers 6
+@family server/load/gameplay
+@feature blockrunner
 bootexpect Done \(
 bootexpect \[leaf_piles\] slowFromLayers \(6\) moved to \[surface\.passthrough\.leaf_pile\] minLayers \(6\)
 bootreject LeafPileSlowMixin
@@ -12,6 +14,8 @@ bootreject Mixin apply failed
 shell grep -c '^\[leaf_piles\]' config/creativecompat-common.toml || true; awk '/\[surface\.passthrough\.leaf_pile\]/{f=1} f&&/minLayers/{print; exit}' config/creativecompat-common.toml; grep -n 'moved to' logs/latest.log | cut -c1-260
 
 ## SQ-PTH-14d | after the restart: the demoted arrow (x 1156) vanishes at its first minute, the other three stay
+@family server/data/gameplay
+@feature blockrunner
 > pbot spawn P 1150.5 -60 990.5 minecraft:overworld survival
 sleep 5
 > execute as @e[type=minecraft:arrow,x=1150,y=-62,z=995,dx=16,dy=6,dz=10] run data get entity @s life
@@ -22,6 +26,8 @@ waitlog watch done a14c 60
 look the x 1156.5 arrow gone (gone line) once its life passes 1200; 1158, 1160, 1162 stay
 
 ## SQ-PTH-07 | items of SQ-PTH-06 still held after the restart, CreativeCompatPass in their data; web removed: they fall, NoGravity back to 0b
+@family server/blocks/gameplay
+@feature blockrunner
 > zpth mod i06
 > data get entity @e[tag=i06fast,limit=1]
 > setblock 1000 -57 1120 minecraft:air
@@ -30,10 +36,14 @@ sleep 3
 look before: same positions as SQ-PTH-06, ng=true, data has a CreativeCompatPass key; after: y -60 (ground), ng=false
 
 ## SQ-PTH-12b | the item dropped when the web holding the second pickarang was broken (pth_a2 SQ-PTH-12)
+@family server/data/gameplay
+@feature blockrunner
 > execute as @e[type=minecraft:item,x=1106,y=-62,z=999,dx=5,dy=5,dz=5] run data get entity @s Item
 look one item is quark:pickarang
 
 ## SQ-PTH-10b | explosive arrow from the far side (bot turned by tp; zpth face was broken in pth_a2), then both cells holding the hanging no-pickup arrow broken
+@family server/blocks/gameplay
+@feature blockrunner
 > fill 1080 -60 1000 1082 -58 1002 minecraft:cobweb
 > zpth watchnew nock_enough_arrows:explosive_arrow e10b 400 2 1081.5 -59 1001.5 7
 > clear P
@@ -56,6 +66,8 @@ expect PTH10b-centre-intact$
 look e10b stops in the cube with no blast (webs intact); the no-pickup arrow falls once both cells are gone
 
 ## SQ-PTH-11b | snowballs and a pearl thrown into a rebuilt elevated cube from three distances (entry phase), bot turned by tp
+@family server/blocks/gameplay
+@feature blockrunner
 > kill @e[type=minecraft:snowball]
 > kill @e[type=minecraft:ender_pearl]
 > kill @e[type=minecraft:potion]
@@ -87,6 +99,8 @@ sleep 4
 look per snowball: gone in the centre cell (z 1001..1002) or hung in the edge cell; pearl: P teleported to the cube or not
 
 ## SQ-PTH-15b | scratch kubejs data tag exempt + snowball, /reload: snowball flies through the cube; carts from 2.5 blocks before the web (empty carts lose 4 % a tick on rails), control lane without web
+@family server/jarsets/gameplay
+@feature blockrunner
 > fill 1010 -60 1179 1012 -58 1181 minecraft:cobweb
 shell mkdir -p kubejs/data/creativecompat/tags/entity_types/passthrough/projectile && printf '{"replace":false,"values":["minecraft:snowball"]}' > kubejs/data/creativecompat/tags/entity_types/passthrough/projectile/exempt.json
 > reload
@@ -111,6 +125,8 @@ expect PTH15b-snowball-exempt$
 look m15b passes x 1013 at mot x about 1.4; c15b slowed under the web (x 1011.5..1013) but not stopped dead, compared with c15c
 
 ## SQ-PTH-14e | test 1 again (the pth_a2 run put the 4th arrow after the first three had reached their 3 min life): 3 arrows, a 4th after 72 s
+@family server/entities/gameplay
+@feature blockrunner
 > zpth watchnew minecraft:arrow a14e 3000 100 1175 -59 1000 6
 > summon minecraft:arrow 1172.5 -58 1000.5 {pickup:1b,Motion:[0d,-1d,0d]}
 sleep 1

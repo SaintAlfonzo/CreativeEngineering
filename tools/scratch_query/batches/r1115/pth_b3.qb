@@ -4,11 +4,15 @@
 pace 1
 
 ## SQ-PTH-16b | boot 3: no second move line, minLayers stays 6
+@family server/load/gameplay
+@feature blockrunner
 bootexpect Done \(
 bootreject slowFromLayers \(.*\) moved to
 shell grep -c '^\[leaf_piles\]' config/creativecompat-common.toml || true; awk '/\[surface\.passthrough\.leaf_pile\]/{f=1} f&&/minLayers/{print; exit}' config/creativecompat-common.toml
 
 ## SQ-PTH-07r | items of SQ-PTH-06r after the restart: held, CreativeCompatPass in their data; web removed: they fall
+@family server/blocks/gameplay
+@feature blockrunner
 > pbot spawn P 1010.5 -60 1110.5 minecraft:overworld survival
 sleep 8
 > zpth mod i07
@@ -19,6 +23,8 @@ sleep 3
 look before: same positions as SQ-PTH-06r, ng=true, a CreativeCompatPass key; after: y -60, ng=false
 
 ## SQ-PTH-15c | scratch kubejs data tag exempt + snowball, /reload: snowball flies through the cube; carts from 2.5 blocks before the web (empty carts lose 4 % a tick on rails), control lane without web
+@family server/jarsets/gameplay
+@feature blockrunner
 > forceload add 992 1168 1039 1199
 sleep 5
 > fill 1010 -60 1179 1012 -58 1181 minecraft:cobweb

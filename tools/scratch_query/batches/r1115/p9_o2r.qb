@@ -2,12 +2,15 @@
 pace 1
 
 ## RELOAD | /reload for the zp9 skin fix
+@family server/setup
 > reload
 sleep 45
 > zp9 nothing
 waitlog \[zp9\] unknown subcommand nothing 120
 
 ## SQ-NSM-05 | (rerun of the skin half) netherite lunchbox from the old save takes a skin in the smithing recipe
+@family server/jarsets/pack
+@feature namespace_move
 > zp9 held n5
 waitlog \[zp9\] held n5 20
 > zp9 skin n5 solapplepie:golden_lunchbox

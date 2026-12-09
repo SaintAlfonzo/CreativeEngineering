@@ -5,6 +5,7 @@
 pace 1
 
 ## P6-reload | new probe copy, /reload (not a test row)
+@family server/setup
 shell cp "$INST/tools/soil_yield_probe/sy_probe.js" kubejs/server_scripts/zz_sy_probe.js && echo copied
 > reload
 sleep 40
@@ -21,6 +22,8 @@ sleep 3
 sleep 2
 
 ## SQ-SY-15 | (rerun) sweet potato at its max age; Fortune III rolls equal the no-tool means; melon control shows Fortune applied
+@family server/blocks/farming
+@feature crop_yields
 > setblock 1012 -60 1000 veggiesdelight:sweet_potato_crop[age={SPA}]
 > setblock 1014 -60 1000 veggiesdelight:sweet_potato_crop[age={SPA}]
 > setblock 1016 -60 1000 veggiesdelight:sweet_potato_crop[age={SPA}]
@@ -50,6 +53,8 @@ reject \[syt\] error|does not accept|unexpected error
 look sweet potato 2.71 / 3.54 / 4.36; F3 lines equal the p6_a2 no-tool means; melon F3 above 4.97
 
 ## SQ-SY-16 | (rerun, Fortune half) Fortune III picks equal the no-tool picks
+@family server/blocks/farming
+@feature crop_yields
 > setblock 1002 -60 1004 vintagedelight:cucumber_crop[age=7]
 > setblock 1006 -60 1004 veggiesdelight:zucchini_crop[age=7]
 > setblock 1010 -60 1004 vintagedelight:ghost_pepper_crop[age=7]
@@ -64,6 +69,8 @@ reject \[syt\] error|does not accept|unexpected error
 look cucumber 2.49, zucchini 2.49, ghost pepper 1.66, rope tomato 2.49 on the Fertile soils with F3
 
 ## SQ-SY-17x | lemon break on Fertile Soil came 5.67 at n 400 (row 5.81): 3000 rolls each soil
+@family server/blocks/farming
+@feature crop_yields
 > setblock 1030 -60 1008 fruitsdelight:lemon_tree[age=4,half=lower]
 > setblock 1032 -60 1008 fruitsdelight:lemon_tree[age=4,half=lower]
 > setblock 1034 -60 1008 fruitsdelight:lemon_tree[age=4,half=lower]
@@ -74,6 +81,8 @@ count \[syt\] roll .* n 3000: == 3
 look lemon 3.50 / 4.66 / 5.81
 
 ## SQ-SY-21 | (rerun) pots filled with /syt potset: required 8000 Fertile, 8727 Rich Farmland, 9600 dirt; growth counts up
+@family server/blocks/farming
+@feature crop_yields
 > setblock 1000 -60 1024 botanypots:terracotta_botany_pot
 > setblock 1002 -60 1024 botanypots:terracotta_botany_pot
 > setblock 1004 -60 1024 botanypots:terracotta_botany_pot

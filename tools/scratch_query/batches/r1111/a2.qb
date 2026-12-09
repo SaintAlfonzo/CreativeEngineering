@@ -3,17 +3,23 @@
 # SQ-HCS-05/-06 rerun: boot 1 had spawn-animals=false (summoned crows discarded) and /place used the placed feature id.
 pace 1
 ## SQ-RDB-06 | old rustic_upstream folder beside mods/ is ignored
+@family server/load/food
+@feature rustic_delight
 bootexpect Done \(
 bootreject (?i)(Couldn't parse|Failed to load).*rusticdelight:
 bootreject rustic_upstream_assets
 shell ls -ld rustic_upstream; echo "rustic error lines: $(grep -iE 'rustic' logs/latest.log | grep -ciE "error|exception|couldn't parse|failed to load")"; grep -ciE 'rustic_upstream' logs/latest.log
 ## SQ-FLR-06 | processing inventories keep their items and Size 32 after a restart
+@family server/data/mobs
+@feature visceral_heap
 > forceload add 2300 0 2310 10
 sleep 2
 > data get block 2300 -60 2 Inventory
 > data get block 2304 -60 2 Inventory
 count Size: 32, Items: \[\{Slot: 0, id: "biomesoplenty:flesh", Count: 16b\}\] == 2
 ## SQ-HCS-06 | hand-placed nest makes no crows; summon and egg do
+@family server/player/farming
+@feature hearth_and_harvest
 > forceload add 1300 -40 1400 40
 > kill @e[type=hearthandharvest:crow]
 > setblock 1350 -60 0 hearthandharvest:nest[generated=false]
@@ -34,6 +40,8 @@ sleep 1
 expect Test passed, count: 2
 > pbot remove hcs6
 ## SQ-HCS-05 | generated nest: crows at generation, refill one at a time, cap 3, none with the player 60 away
+@family server/blocks/farming
+@feature hearth_and_harvest
 > kill @e[type=hearthandharvest:crow]
 > forceload add 1500 -40 1600 40
 > place feature minecraft:oak 1550 -60 0

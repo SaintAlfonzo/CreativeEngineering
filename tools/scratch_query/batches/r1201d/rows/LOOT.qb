@@ -4,6 +4,8 @@
 
 @@section 1
 @@title SQ-LOOT Creative Loot split out of Creative Worldgen, 2026-11-17 ([creative_loot.md](../creative_loot.md) 4, LOOT-01 to LOOT-06; [plan_rules_fixes.md](../plan_rules_fixes.md) sections 5 and 5b, TODO `conventions #15`, `#16`)
+@@family server/load/loot
+@@feature creative_loot
 @@date 2026-11-17
 @@reviewed 2026-11-18
 @@jars creativeloot creativeworldgen
@@ -42,6 +44,7 @@ waitlog \[GlmMerge\] \d+ entries 180
 reject \[GlmMerge\] could not read
 look the N of both lines is the same; `added` and the skipped list (if any) recorded in the run doc
 ## SQ-LOOT-03 | /dumpall loot dump diff against the pre-split dump is empty
+@family server/data/loot
 @group A
 @commands `/dumpall`; diff `kubejs/exported/loot_tables/` and `loot_runtime_additions.json` against the baseline folder
 @pass Both diffs empty against the dump the server started with (copied from the instance before `/dumpall`), except the two tables added 2026-11-18 under `creativeloot/corpse/` (cave, ocean: "Only in" lines, plan_corpses.md); the 2026-11-17 split baseline is stale after later loot changes and no longer compared
@@ -57,6 +60,7 @@ shell diff -rq loot_base/loot_tables kubejs/exported/loot_tables | grep -v corps
 shell bad=0; while read -r l; do n=$(sed -nE "s#^Files loot_base/loot_tables/([a-z0-9_.-]+)\.json and .*#\1#p" <<< "$l"); e=$([ -n "$n" ] && find "$INST/kubejs/data/$n/loot_tables" "$INST"/development/*/src/main/resources/data/"$n"/loot_tables -name "*.json" -newer "$INST/kubejs/exported/loot_tables/$n.json" 2>/dev/null | head -3); if [ -n "$e" ]; then echo "edited since the dump: $n" $e; else echo "DIFFERS: $l"; bad=1; fi; done < <(diff -rq loot_base/loot_tables kubejs/exported/loot_tables | grep -v corpse); [ $bad = 0 ] && echo LOOT_TABLES_CHECKED
 shell diff -q loot_base/loot_runtime_additions.json kubejs/exported/loot_runtime_additions.json && echo ADDITIONS_SAME
 ## SQ-LOOT-04 | structure chest tables roll as before: no banned item, tuning active
+@family server/blocks/loot
 @group A
 @commands `/loottuning`; `/loot spawn` a village house and a dungeon table 10 times each at a cleared spot, then `/cdevtest items` there
 @pass `Loot tuning: active`; items rolled; no PneumaticCraft item and no Lightman's Currency coin (both banned); crates (`farmersdelight:*_crate`, `quark:*_sack`) may show where loose food was packed
@@ -108,6 +112,8 @@ look veggie, vintage, rustic and cave carrot crate pairs listed, as SQ-CWG-04 fo
 
 @@section 3
 @@title SQ-LOOT Ancient corpses and Visceral Heap remains, 2026-11-18 ([creative_loot.md](../creative_loot.md) 2c, LOOT-07 to -09, -11; TODO `corpses #2`, `#5`, `#7`, `#8`)
+@@family server/entities/loot
+@@feature creative_loot
 @@date 2026-11-18
 @@jars creativeloot creativecompat
 @@sources feature_writeup/creative_loot.md feature_writeup/old_plans_need_execute/plan_corpses.md
@@ -178,6 +184,8 @@ expect 1b
 
 @@section 4
 @@title SQ-LOOT Lexica Botania out of loot, 2026-11-21 ([loot.md](../loot.md) 10, TODO `loot/tables #18`)
+@@family server/blocks/loot
+@@feature loot
 @@date 2026-11-21
 @@jars creativeloot
 @@sources kubejs/data/creativeloot/kubejs/loot/loot_config.json kubejs/data/creativeloot/kubejs/loot/07_rules.js

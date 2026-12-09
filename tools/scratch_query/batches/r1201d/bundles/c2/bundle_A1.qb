@@ -1,11 +1,14 @@
 @@section 1
 @@title bundle A1 (run batch, not queue rows): AR.qb BBQF.qb CBP.qb FO.qb HOP.qb HT.qb IMS.qb IPO.qb LOOT.qb MELT.qb OXD.qb PF.qb PF16.qb RFX.qb SALT.qb SPF.qb
+@@family server/perf
+@@feature creative_split
 @@date 2026-11-21
 @@phase server
 @@text Run-only copy of plan rows that share one group A boot (qbundle.py); the queue rows stay in rows/*.qb.
 @@table
 
 ## SQ-SPF-10 | Compat: moss patch kept, monster box / vine reruns follow
+@family server/load/farming
 @group A
 @commands Compat, blocks: moss patch `/data get block` around it after `/time add 24000` with `gamerule randomTickSpeed 300`; RERUN SQ-VS-01 onwards (vine shearing) and SQ-MBX-01 to -06 (monster box) reading `[vine_shearing]` / `[monster_box]` in `creativecompat-common.toml`
 @pass moss spreads as the baseline; vine and monster box rows as their pass text
@@ -19,6 +22,7 @@ expect Test passed
 look moss tint is client-only (CQ-SPF-01); vine and monster box: SQ-VS / SQ-MBX rows of this boot
 
 ## SQ-SPF-31 | Devtools absent
+@family server/jarsets/food
 @group A
 @commands Devtools absent: restart boot 1 without `creativedevtools-*.jar`
 @pass boots; `/dumpall` and `/cdevgen` unknown; no ERROR naming `creativedevtools`; removed items still lose their tags
@@ -38,6 +42,7 @@ shell grep -c "creativedevtools" logs/latest.log; ls mods | grep -ci devtools; t
 look removed items still lose their tags (no runtime tag reader in this boot: /cdevtest is Devtools and the KubeJS zq probe is retired; judge from a /kubejs hand on a known removed id in a client, or skip)
 
 ## SQ-SPF-40 | Magic: portal frame with flint and steel vs Flint and Terrasteel (SQ-CMG-04)
+@family server/player/pack
 @group A
 @commands Magic: RERUN SQ-CMG-04 (portal frame, Dark Fire, Flint and Terrasteel) and SQ-CMG-05 (Trinket Case probe, `#forge:experience`, enchanted book trades)
 @pass as those rows
@@ -78,6 +83,7 @@ expect verb=recipes text=creativemagic: n=[1-9]
 reject \[cdevtest\] verb=\S+ .*error=
 
 ## SQ-SPF-50 | Equipment: fixture chest after the swap, tier shields, tags (SQ-CEQ-01, -04, -05, -08)
+@family server/data/gear
 @group A
 @commands Equipment: RERUN SQ-CEQ-01 to -08 on the 18:52 jar (fixture chest from boot 0 is SQ-CEQ-01's save check)
 @pass as those rows
@@ -106,6 +112,7 @@ expect verb=recipes text=creativeequipment: n=[1-9]
 reject \[cdevtest\] verb=\S+ .*error=
 
 ## SQ-SPF-52 | Equipment stepstools (SQ-STL-01, -02 reruns are in this boot)
+@family server/player/food
 @group A
 @commands Equipment, stepstools: RERUN SQ-STL-01 onwards (recipes are `creativeequipment:shaped/*_stepstool` since the carve); the stepstool goes in the Curios `feet` slot, not `armor.feet` (step-up is CQ-SPF-02)
 @pass as those rows
@@ -126,6 +133,7 @@ expect id: "creativeequipment:red_stepstool"
 look stepstool in qa's Curios feet slot (checked); step-up packet needs the client (CQ-SPF-02)
 
 ## SQ-SPF-100 | Labels: fixture note and label kept, new note places
+@family server/player/pack
 @group A
 @commands Labels: fixture sticky note and label after boot 1 (labels are neither block entities nor `creative_labels:label` entities: `/data` cannot read them, judge in CQ-SPF-02); bot places a new note on a chest face and a floor (`/zq useitem bot`)
 @pass old note and label keep text and color; new ones place on the surface rules of SQ-LBS
@@ -142,6 +150,8 @@ look stepstool in qa's Curios feet slot (checked); step-up packet needs the clie
 look old note and label keep text/colour (same data as boot 0); new note placed
 
 ## SQ-HH-1546 (rewritten) | 
+@family server/player/farming
+@feature hearth_and_harvest
 @group A
 @commands `/zhh5 loot endercrop:tilled_end_stone 5 minecraft:diamond_pickaxe`; `/zq blocktag minecraft:mineable/pickaxe` (grep `endercrop:tilled_end_stone`); `/setblock 630 -61 520 endercrop:tilled_end_stone`; `/pbot hold G endercrop:ender_seeds 1`; `/pbot use G 630 -61 520 up`; `/execute if block 630 -60 520 endercrop:ender_crop`
 @pass loot gives end stone; id in the mineable tag; "Test passed"
@@ -170,6 +180,8 @@ expect HH1546-ender-crop$
 reject \[cdevtest\] verb=\S+ done=0
 
 ## SQ-HH-266 (rerun) | 
+@family server/player/farming
+@feature hearth_and_harvest
 @group A
 @commands Plot 176 208 as SQ-HH-266, then on an empty basin: `pbot hold hb1 minecraft:bucket`, use; `pbot hold hb1 minecraft:dirt 4`, use; `/zhh2 basin 176 -60 208`; a hopper above the basin holding dirt and a bucket, wait 2 s, `/zhh2 basin 176 -60 208`
 @pass the fill/empty part as before; basin slots stay empty after the bucket, the dirt and the hopper (bot still holds them, hopper keeps them)
@@ -219,6 +231,8 @@ reject \[cdevtest\] verb=\S+ done=0
 look both basin lines: slots empty (after the hand uses and after 60 ticks of the hopper above)
 
 ## SQ-VTDA-11 | one kimchi, one nut butter: no recipe makes or takes the removed items; the new ones exist
+@family server/data/food
+@feature vintage_delight
 @group A
 @commands Recipe dump
 @pass No recipe makes or takes Brewin' kimchi, nut butter, nut dough or the nut mash bottle; six pickling `kimchi_from_*` (plus upstream's fermenting one), `nut_mash_jar`, `quiche_{meat,fungus,greens}`, `zucchini_quiche` exist
@@ -263,6 +277,8 @@ expect verb=recipes text=zucchini_quiche n=[1-9]
 reject (Unknown or incomplete command|\[cdevtest\] .*done=0)
 
 ## SQ-SALT2-06 | overworld ice -> water source, snow -> air (no double melt: salt member melt off); Nether ice and snow -> air
+@family server/nether/blocks
+@feature salt
 @group A
 @commands Rewritten 2026-11-14 for Creative Common's melting system (superseded the salt member's block melt): Salt Block beside ice and snow, `randomTickSpeed 1000`, in the overworld and in the Nether (ice placed there); the overworld case also proves no double melt (the salt member's `SaltBlockMeltingEnabled` off). Overworld ice and snow sit at two separate salt blocks 16 apart (r1130w2, 2026-11-30): the melted ice's water dissolves the salt beside it (35 % per tick, [item_merges.md](../item_merges.md) salt), so the kept-salt check is on the snow's dry salt block
 @pass Overworld: ice -> water source, snow -> air and its salt block kept (a melt never uses up a salt block; the ice's salt block may dissolve in the new water); Nether: both -> air; latest.log `[melting] tags:` with salt > 0
@@ -308,6 +324,7 @@ look SaltBlockMeltingEnabled = false (the salt member's own block melt off, so t
 > pbot remove s6n
 
 ## SQ-PF-01
+@feature perf
 @group A
 @commands Boot; `/cdevperf status` (PF-14)
 @pass Recording `ce` running; all 10 events recorded; hooks: all run except possibly chunk wait; KubeJS handlers wrapped > 0; no mixin warning for the 9 perf mixins
@@ -340,6 +357,7 @@ expect (?<!not )recorded: \S
 look the recorded list holds all 10 events (no "not recorded:" line); the hooks line may still name the hooks this row does not set up (fluid random tick, chunk tick (weather), natural spawning, command blocks, scheduled ticks, worldgen, chunk wait), never entity tick, random tick or AI goals (checked)
 
 ## SQ-PF-02 | /cdevperf dump and the perf report
+@feature perf
 @group A
 @commands After 2 min, `/cdevperf dump smoke`; copy the file here, `python3 tools/perf/perf_report.py <file>` (PF-15)
 @pass Chat says saved; the report's "Measured by the pack's hooks" has ticks, a row per dimension, handlers as `server_scripts:<file>:<line>`, entity and block entity types
@@ -371,6 +389,8 @@ expect Killed (Pig|1 entities)
 look rows/SQ-PF-02.shell.txt: ticks, a row per dimension, handlers as <script pack>:<file>:<line> (jar scripts since the carve), entity and block entity types (the pig, the hopper)
 
 ## SQ-CBP-07 | config carry-over: effects and magic_resistance into Common, copper_poisoning into Equipment
+@family server/load/food
+@feature creative_brewing
 @group A (full pack, config)
 @commands boot with the current `config/`; diff `config/creativecommon-common.toml`, `config/creativeequipment-common.toml`, `config/creativebrewing-common.toml` against `configs_edited/root_config/`
 @pass End state only: `[effects]` and `[magic_resistance]` in the Common file with the edited values; `[copper_poisoning]` in the Equipment file; CB's file keeps `[members]`, `[alcohol]` only. The carry-over itself (its `[swaps] config sections ... merged` line) is not testable here: the scratch server copies the already-migrated `config/`, and the migration shipped in 1.2.00 and has run on both machines (owner, 2026-11-18, the ruling that superseded SQ-CAL-09 and SQ-CBJ4-02)
@@ -388,6 +408,8 @@ shell ! grep -E "^\[(effects|magic_resistance|copper_poisoning)\]" config/creati
 look diff of the moved sections against configs_edited/root_config/creativebrewing-common.toml (shell.txt of this row is the section list; the diff is in the run notes)
 
 ## SQ-AR-01 | the 9 blueprint recipes with a repeated input list it once, counted (spectral and split arrows, dropper, observer, piston, thunder detector, note block, jukebox)
+@family server/data/gear
+@feature archery
 @group A
 @commands `/cdevtest bytype immersiveengineering:blueprint max=400`; `/cdevtest rdetail spectral_arrow`; `/cdevtest rdetail split_arrow`; `/cdevtest rdetail dropper_by_redstonecomponents`; `/cdevtest rdetail observer_by_redstonecomponents`; `/cdevtest rdetail piston_by_redstonecomponents`; `/cdevtest rdetail noteblock`; `/cdevtest rdetail jukebox`; `/cdevtest rdetail thunder`
 @pass each of the 9 recipes exists under its old id; in its `ingredients=` list no ingredient appears twice (spectral: glowstone dust once beside the arrow; split: the arrow once beside the wire; dropper and observer: the stone tag once; piston: planks once and stone once; note block and jukebox: planks once; thunder detector: the mundane potion once); no NCH warning in `logs/kubejs/server.log`
@@ -411,6 +433,8 @@ kjsreject \[NCH\].*(ieBlueprint|blueprint)
 look in every listed blueprint recipe's ingredients= no item list repeats (counts are not printed; a repeated entry is the old form)
 
 ## SQ-VNG-01 | vinegar can recipes use the jar, not the merged-away bottle
+@family server/data/food
+@feature mixed_jars
 @group A
 @commands `/zq uses vintagedelight:vinegar_jar`; `/zq uses vintagedelight:vinegar_bottle`; `/zq makes creativeengineering:canned_apple`; JEI on the Pickling Jar recipes for leather and the 3 froglights, run one leather batch; `grep -n "\[NCH\]" logs/latest.log \| grep -i vinegar`
 @pass every `creativedelight:shapeless/canned_*_vinegar` recipe (raw veggie, fruit, meat, fish, salad cans) lists `vintagedelight:vinegar_jar`; the 4 pickling recipes (leather, ochre / verdant / pearlescent froglight) take the vinegar jar and list no secondary output; a leather batch leaves one empty mason jar in the jar's leftover slots (no glass bottle); none lists `vinegar_bottle`; no NCH line (plan_scratch_bugfix_1103 1.1)
@@ -431,6 +455,7 @@ look the jar's uses list the raw veggie, fruit, meat, fish and salad _vinegar ca
 reject verb=\S+ .*done=0
 
 ## SQ-IPO-02 | 
+@feature perf
 @group A
 @commands Place a post base; use an iron fence on it 3 times; use a hammer on the post's side to make an arm; place a second post 3 blocks away and join them with a truss (fence on the post side)
 @pass Post grows, arm and truss form as before
@@ -459,6 +484,7 @@ reject \[cdevtest\] .*done=0
 look the 2705 -58 state is the arm; the truss blocks between the posts at y -57 (state lines; ids per the IP jar); post growth: each fence use raised the post by one
 
 ## SQ-HT-02 | 
+@feature perf
 @group same
 @commands Summon a tamed horse, `/item replace entity @e[type=horse,limit=1,sort=nearest] horse.armor with dragonloot:dragon_horse_armor`; wait 11 s; `/data get entity @e[type=horse,limit=1,sort=nearest] ActiveEffects`; same on the player and on a second horse without armor
 @pass Regeneration (Amplifier 0) on the armored horse only; no repair (armor has no durability, branch removed 2026-10-28)
@@ -485,6 +511,8 @@ reject verb=\S+ .*done=0
 look the armoured horse (first data get) has Regeneration (Id 10) amplifier 0; the second horse and the bot have none
 
 ## SQ-RFX-15 | Barbeque's Delight skewers keep their seasonings through the direct calls
+@family server/player/food
+@feature creative_compat
 @group A
 @commands Grill a raw skewer to done on a lit Grill; read the result's NBT; eat it as a fake player with a seasoned skewer
 @pass the cooked skewer carries `Seasonings:["barbequesdelight:grilled"]`; no `Creative Delight seasonings not found` warning in latest.log (the reflection is gone); eating applies the seasoning bonuses as before
@@ -528,6 +556,8 @@ reject NoSuchMethodError|NoClassDefFoundError
 look the cooked skewer entry shows Seasonings ["barbequesdelight:grilled"]; eating a seasoned skewer applying the bonuses is not automated
 
 ## SQ-MELT-01 | salt melts snow block / powder snow / layer to air and stays (cell A); salt melts touching ice to a water source, then dissolves (cell B)
+@family server/player/gameplay
+@feature melting
 @group A
 @commands cell A: `salt:salt_block` with touching `minecraft:snow_block`, `minecraft:powder_snow`, `minecraft:snow[layers=3]` (no ice); cell B, 10 blocks away: `salt:salt_block` with touching `minecraft:ice`; wait 120 s at randomTickSpeed 1000
 @pass cell A: the three -> air, the Salt Block stays; cell B: ice -> `minecraft:water[level=0]`, then the salt dissolves in it (salt in water dissolves since 2026-11-28, creative-compat-publish #29); latest.log `[melting] tags:` line with salt >= 2
@@ -578,6 +608,7 @@ bootexpect \[melting\] tags: \d+ meltable, \d+ slow, ([2-9]|\d\d+) salt
 look [melting] tags salt >= 2 (bootexpect above); cell A three air and the salt kept, cell B ice water (checked); cell B salt: SQ-MELT-01-B-salt_gone expected (dissolved), salt_still_there is a finding to record
 
 ## SQ-PF16-03 | an underground bee hovers while no player is near
+@feature perf
 @group A
 @commands `/tp` to y 20 in a cave; `/summon minecraft:bee ~ ~ ~5`; watch it 20 s; then `/tp @p ~ ~ ~100` for 30 s; `/execute as @e[type=bee,limit=1,sort=nearest] run data get entity @s Pos` twice 10 s apart; come back
 @pass Near: flies about. Away: Pos unchanged between reads (hovers). Back within 32 blocks: flies again
@@ -626,6 +657,8 @@ reject \[cdevtest\] .*(done=0|error=)
 look reads 1-2 differ (qa near), reads 3-4 equal (qa 128 blocks above, same chunk, still entity-ticking), reads 5-6 differ
 
 ## SQ-SALT2-10 | a placed Rock Salt Block is the lick: a cow walks to it and wears it; Salt Dust Block is not licked
+@family server/player/food
+@feature salt
 @group A
 @commands Fenced 9x9 pasture with a survival bot inside and 2 cows; the bot places a Rock Salt Block (`salt:raw_rock_salt_block`) at one end and a Salt Dust Block (`salt:salt_block`) at the other; `time set 1000`, `/cdevtest tickwarp 12000` (10 minutes), state of both blocks
 @pass the placed block reads `hearthandharvest:placed_rock_salt_block` right after placing; after the warp it is `lightly_licked`, `well_licked` or `heavily_licked` (a cow wore it); the Salt Dust Block is still `salt:salt_block`; latest.log has no "Salt lick POI clash" line
@@ -676,6 +709,8 @@ reject \[cdevtest\] .*done=0
 look if the second state of 5204 is still the placed block after 12000 ticks, judge from the cow positions (n=2 expected inside the fence): cows alive and within 8 blocks is a FAIL of the wear, cows gone is a BATCH-FAULT
 
 ## SQ-SALT2-14 | Power Grid acid needs a heated basin and rotten flesh; the in-water variant is gone
+@family server/jarsets/food
+@feature salt
 @group any
 @commands `/cdevtest rdetail creativeengineering:createmixing/powergrid_acid`; `/cdevtest recipes powergrid_acid_in_water`; `/cdevtest recipes powergrid:mixing/acid` (upstream, removed)
 @pass the acid mixing is a Create mixing with redstone, blaze powder, rotten flesh and 250 mB water in, 250 mB `powergrid:acid` out; no `powergrid_acid_in_water` recipe and no upstream `powergrid:mixing/acid` recipe (salt.md 8 Acid, owner 2026-11-17: water first no longer becomes salt, so one heated acid recipe is enough)
@@ -702,6 +737,8 @@ reject \[cdevtest\] verb=rdetail .*done=0
 look rdetail lists rotten flesh, redstone and blaze powder as the item inputs (fields or stepN lines)
 
 ## SQ-LOOT-03 | /dumpall loot dump diff against the pre-split dump is empty
+@family server/data/loot
+@feature creative_loot
 @group A
 @commands `/dumpall`; diff `kubejs/exported/loot_tables/` and `loot_runtime_additions.json` against the baseline folder
 @pass Both diffs empty against the dump the server started with (copied from the instance before `/dumpall`), except the two tables added 2026-11-18 under `creativeloot/corpse/` (cave, ocean: "Only in" lines, plan_corpses.md); the 2026-11-17 split baseline is stale after later loot changes and no longer compared
@@ -718,6 +755,8 @@ shell test "$(diff -rq loot_base/loot_tables kubejs/exported/loot_tables | grep 
 shell diff -q loot_base/loot_runtime_additions.json kubejs/exported/loot_runtime_additions.json && echo ADDITIONS_SAME
 
 ## SQ-OXD-06 | break keeps the stage (keepStageOnBreak on and off); place restores; door halves; coin stack (OXD-05, OXD-06)
+@family server/jarsets/tech
+@feature create_oxidized
 @group A
 @commands Break a weathered waxed Fluid Pipe with an iron pickaxe, read the dropped item's NBT; place a staged pipe, Copper Door and coin stack from NBT stacks; then `keepStageOnBreak` false, restart, break a weathered pipe
 @pass drop NBT `CreativeOxidationStage:"weathered"`, `CreativeOxidationWaxed:1b`; placed pipe `exposed,waxed=true`; both door halves `oxidized`; coin stack block `weathered`; with the option off the drop carries no `CreativeOxidation` key
@@ -764,6 +803,8 @@ edit python3 "$INST/tools/scratch_query/qrun.py" toml config/creativeoxidation-c
 restart
 
 ## SQ-IMS-03 | 
+@family server/load/food
+@feature item_merges
 @group A
 @commands `/mgcore`; `/fdtest coffee`; `/reload`, then both again
 @pass Same PASS lines as SQ-MG-10 and SQ-CO-01 before the split (banana, milk bottle, chocolate cake, diced potatoes, rocky dirt, coffee recipes and loot; the any-food catch-all recipes solraspberrypie:diet_log and biomancy:digesting/nutrient_paste_* are skipped by both probes); after `/reload` the same, and the two `[itemMerges]` recipe lines once each

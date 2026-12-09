@@ -5,6 +5,8 @@
 pace 2
 
 ## SQ-CGE-07 | boots; every LowGravity mixin applied; startup order with the helper phase
+@family server/load/tech
+@feature creative_engineering
 bootreject Mixin apply failed|InvalidMixinException|InjectionError|InvalidInjectionException
 bootreject (?i)(LowGravity|CreateGravity)\w*Mixin.*(error|fail|warn)
 bootexpect Done \(
@@ -15,6 +17,8 @@ shell test "$(grep -c '\[ERROR\]' logs/kubejs/startup.log)" = 0 && echo "0 start
 look shell.txt holds the four ok lines (each shell step exits 1 when its check fails)
 
 ## SQ-CGE-08 | every fixed-pull type falls at 20 percent of vanilla in the End, overworld vanilla, no /reload
+@family server/end/blocks
+@feature creative_engineering
 > execute in minecraft:the_end run forceload add 0 0 6 18
 > forceload add 0 0 6 18
 > zgv cfg the_end 0 70 0
@@ -28,6 +32,8 @@ shell python3 "$INST/tools/scratch_query/cge_judge.py" logs/latest.log the_end o
 look shell.txt: 9 types ok (falling_block, item, tnt, experience_orb, arrow, snowball, boat, minecart, llama_spit), ratio about 0.2
 
 ## SQ-CGE-13 | boats in water float at vanilla height in the End (buoyancy untouched)
+@family server/end/entities
+@feature creative_engineering
 # two glass tubs with water at the same height (y 61..65) in the End and the overworld
 > execute in minecraft:the_end run forceload add 16 16 28 28
 > forceload add 16 16 28 28
@@ -46,6 +52,8 @@ shell python3 -c "import re,sys;v=[int(m) for m in re.findall(r'Pos\[1\] on Boat
 look shell.txt: the two boat heights (End, overworld) within 0.05 blocks, both at the water surface (about 65.9)
 
 ## SQ-CGE-10 | End oxygen: air runs out without a backtank; a Create Goggles backtank supplies air; tag sizes
+@family server/end/jarsets
+@feature creative_engineering
 # bots are invulnerable: the damage half is CQ-CGE-04 (client)
 > execute in minecraft:the_end run forceload add 40 0
 > pbot spawn cge10 40 80 0 minecraft:the_end survival
@@ -60,6 +68,8 @@ expect cge10 has the following entity data: (288|292|296)s
 look Air 300 at first, then 4 lower per 5 s (296 or 292 after 12 s) without a backtank
 
 ## SQ-CGE-10b | a Create Goggles backtank supplies air in the End; every backtank and goggle helmet is in Create Gravity's tags
+@family server/end/data
+@feature creative_engineering
 > item replace entity cge10 armor.chest with creategoggles:leather_backtank{Air:900}
 sleep 6
 > data get entity cge10 Air
@@ -74,6 +84,8 @@ expect itemtag create_gravity:diving_helmets \(4\)
 look with the leather backtank Air climbs back (2-3 digits, positive) and the backtank's Air NBT falls from 900 by about 1 a second
 
 ## SQ-CGE-11 | no oxygen loss and vanilla gravity in the overworld
+@family server/data/tech
+@feature creative_engineering
 > pbot spawn cge11 0 -60 0 minecraft:overworld survival
 sleep 6
 > data get entity cge11 Air
@@ -83,6 +95,8 @@ expect cge11 has the following entity data: 300s
 expect Entity Gravity for entity cge11 is 0\.08
 
 ## SQ-CGE-12 | physics tags renamed to creativecompat:, item physics still floats and sinks
+@family server/entities/tech
+@feature creative_engineering
 > zq itemtag creativecompat:physics/floats
 > zq itemtag creativecompat:physics/sinks
 > zq itemtag creativecompat:physics/fireproof

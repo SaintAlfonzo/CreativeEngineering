@@ -3,6 +3,8 @@
 
 @@section 1
 @@title S2 pack without Creative Devtools (r1205)
+@@family server/data/pack
+@@feature creative_devtools
 @@date 2026-12-04
 @@jars creativecommon
 @@reviewed 2026-12-04

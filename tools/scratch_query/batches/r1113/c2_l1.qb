@@ -20,6 +20,8 @@
 pace 1
 
 ## SQ-CMG-02 | [botania] carried into Magic's new file, the nine Equipment tables into Equipment's, values kept
+@family server/load/gear
+@feature creative_equipment
 bootexpect \[swaps\] config sections \[botania\] carried over from creativeengineering-common.toml to creativemagic-common.toml
 bootexpect \[swaps\] config sections \[dragon_gear, air_brake, stepstool, crafting, armor_enchantability, shields, bonemeal_charm, bottled_air, backpackSkins\] carried over from creativeengineering-common.toml to creativeequipment-common.toml
 bootreject could not (carry|merge) config sections
@@ -27,6 +29,8 @@ shell grep -nE "trinketCaseAnyItem" config/creativemagic-common.toml; grep -nE "
 look trinketCaseAnyItem = false and wearThreshold = 4.5 in the new files (Forge's correction keeps them); Equipment's file also has its later tables ([tooltips], [copper_poisoning], [armor_overflow]) added at their defaults
 
 ## SQ-CEN-02 | Common's tables and the swaps file carried; interface tables reach Compat; values kept
+@family server/load/tech
+@feature creative_engineering
 bootexpect \[swaps\] config sections \[changelog, damage_tags, perf, wandering_trader, advancements, mod_names\] carried over from creativeengineering-common.toml to creativecommon-common.toml
 bootexpect \[swaps\] config creativeengineering-swaps.toml carried over to creativecommon-swaps.toml
 bootexpect \[swaps\] config sections \[leaf_piles, moss, vine_shearing, monster_box, trash_slot\] carried over from creativeengineering-common.toml to creativecompat-common.toml
@@ -36,12 +40,16 @@ shell ls config | grep -E "^creative"; grep -nE "^\s*count *=" config/creativeco
 look counts: shrapnel count = 12, [surface.wthit] format = "PERCENT", [toasts] tutorial = true in Compat's file; creativecommon-swaps.toml exists. Superseded parts of the row text: [toasts]/[jei] and [shrapnel]/[surface]/[vein_undo] now end in creativecompat-common.toml (moved 11-06 / 11-07), not in Common's or Engineering's file; Engineering 2.0.0 has no config of its own
 
 ## SQ-CFR-04 | a pack that skipped 1.2.00: [campfire] merged from the old Creative Common file into the existing CD file
+@family server/load/pack
+@feature creative_split
 bootexpect \[swaps\] config sections \[campfire\] merged from creativeengineering-common.toml into creativedelight-common.toml
 bootreject \[campfire\] carried over from creativecompat-common.toml
 shell grep -nE "^\[campfire\]|rainOutTicks *=" config/creativedelight-common.toml
 look CD file [campfire] rainOutTicks = 120
 
 ## SQ-CEN-05s | 12 shrapnel pieces per TNT after the carry (shrapnel half of SQ-CEN-05; the chest NBT half needs a 1.1.09 save)
+@family server/entities/tech
+@feature creative_engineering
 > forceload add 0 0 31 31
 > gamerule doMobSpawning false
 sleep 20

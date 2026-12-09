@@ -3,6 +3,7 @@
 
 @@section 1
 @@title W4 gameplay (r1204)
+@@family server/player/farming
 @@date 2026-12-04
 @@jars creativecommon creativeequipment creativecompat creativebrewing creativedelight creativecalendar creativeloot moremooblooms
 @@prep difficulty=normal spawn-monsters=true spawn-animals=true spawn-npcs=true
@@ -142,6 +143,7 @@ expect \] W4P CM07\s*$
 reject (\[cdevtest\] .*(done=0|error=)|Unknown (item|block|block type|entity)|Incorrect argument for command|Unknown or incomplete command|That position is not loaded|No player was found)
 
 ## SQ-W4G-02 | Walking speed on 19 blocks
+@family server/blocks/pack
 @group A
 @commands one bot per block, the BlockRunner modifier read with /attribute
 @pass the modifier of each block is the value in the writeup
@@ -284,6 +286,7 @@ bootreject without BlockRunnerSpeedConfigMixin
 reject (\[cdevtest\] .*(done=0|error=)|Unknown (item|block|block type|entity)|Incorrect argument for command|Unknown or incomplete command|That position is not loaded|No player was found)
 
 ## SQ-W4G-03 | Merged items in chests, boxes and drops; milk cauldron into a bottle
+@family server/player/pack
 @group A
 @commands old items in containers, `/ccswap items`, a chest opened by a bot
 @pass the surviving item with the same total, name kept; no item lost
@@ -534,6 +537,7 @@ expect \] W4P MB90B\s*$
 reject (\[cdevtest\] .*(done=0|error=)|Unknown (item|block|block type|entity)|Incorrect argument for command|Unknown or incomplete command|That position is not loaded|No player was found)
 
 ## SQ-W4G-05 | Potion buckets: clouds, air click, off hand, creative, cooldown, dispenser credit
+@family server/player/mobs
 @group A
 @commands a bot uses potion buckets on the ground, in the air and from a dispenser
 @pass a cloud and Speed from a ground click only; creative keeps it; the bot is credited with the pig
@@ -623,6 +627,7 @@ expect \] W4P PB24CREDIT\s*$
 reject (\[cdevtest\] .*(done=0|error=)|Unknown (item|block|block type|entity)|Incorrect argument for command|Unknown or incomplete command|That position is not loaded|No player was found)
 
 ## SQ-W4G-06 | Clock: 45 minute days, 15 minute nights, sun stopped on an empty server
+@family server/player/food
 @group A
 @commands `/cdevtest tickwarp` with a bot online, then 30 s with nobody online
 @pass the sun moves at the stated speeds; with nobody online it stands still while game time runs
@@ -779,6 +784,7 @@ expect \] W4P MT07STAYS\s*$
 reject (\[cdevtest\] .*(done=0|error=)|Unknown (item|block|block type|entity)|Incorrect argument for command|Unknown or incomplete command|That position is not loaded|No player was found)
 
 ## SQ-W4G-08 | Shields: netherite raised blocks lava and magma, diamond does not block magma
+@family server/player/gear
 @group A
 @commands bots with a raised shield in lava and on magma blocks
 @pass no damage behind netherite, the shield wears; damage behind diamond
@@ -850,6 +856,7 @@ expect name=w4z .*health=1\d
 reject (\[cdevtest\] .*(done=0|error=)|Unknown (item|block|block type|entity)|Incorrect argument for command|Unknown or incomplete command|That position is not loaded|No player was found)
 
 ## SQ-W4G-09 | Dropped items float or sink, burn without a crash; a TNT minecart fires shrapnel
+@family server/jarsets/farming
 @group A
 @commands items summoned in water, lava and fire; a TNT minecart on an activator rail
 @pass planks, boat and bone meal at the surface, gunpowder on the ground; shrapnel flies
@@ -925,6 +932,7 @@ expect \] W4P TN05\s*$
 reject (\[cdevtest\] .*(done=0|error=)|Unknown (item|block|block type|entity)|Incorrect argument for command|Unknown or incomplete command|That position is not loaded|No player was found)
 
 ## SQ-W4G-10 | Drops: corncobs, burning sheep, feasts, shipping bin, cake slices
+@family server/player/food
 @group A
 @commands `/cdevtest loot`, `kill`, `break` and `use`
 @pass drops as in the writeup
@@ -982,6 +990,7 @@ expect \] W4P MG10\s*$
 reject (\[cdevtest\] .*(done=0|error=)|Unknown (item|block|block type|entity)|Incorrect argument for command|Unknown or incomplete command|That position is not loaded|No player was found)
 
 ## SQ-W4G-11 | Wandering Trader and Wandering Winemaker: no repeats, nine offers, saved wait
+@family server/player/food
 @group A
 @commands summoned traders, their offers read as data; the saved spawn file
 @pass no item offered twice; nine offers per Winemaker; a wait below 96000
@@ -1045,6 +1054,7 @@ shell python3 -I -c "import gzip,struct,sys,glob,re; w=re.search('level-name=(.*
 reject (\[cdevtest\] .*(done=0|error=)|Unknown (item|block|block type|entity)|Incorrect argument for command|Unknown or incomplete command|That position is not loaded|No player was found)
 
 ## SQ-W4G-12 | Dye and shears on modded blocks (recorded); snow: cobblestone into layers, lamps do not melt it, a torch does
+@family server/player/pack
 @group A
 @commands a bot uses dye, shears and cobblestone on placed blocks; random ticks on snow
 @pass 3 layers are replaced, 4 are not; snow stays beside lamps and melts beside a torch

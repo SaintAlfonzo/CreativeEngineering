@@ -16,6 +16,8 @@
 pace 1
 
 ## SQ-PWG-SETUP9P6 | forceload the P6 area X 1085 to 1125, Z 1385 to 1520 (40 chunks); clear the generated animals (not a row)
+@family server/load/tech
+@feature power_grid
 > forceload add 1085 1385 1125 1520
 sleep 6
 > gamerule doMobSpawning false
@@ -25,6 +27,8 @@ sleep 6
 sleep 2
 
 ## SQ-PWG-48 | PWG-20 heater fan processing (blasting 50 V, smoking 38 V, cold; the fan cools the coil), Dragon Breathing kept, Create fan through a 45 V coil, electric fan + dragon head
+@family server/blocks/tech
+@feature power_grid
 shell grep -n -E 'fanProcessingTime|fanPushDistance' pwg9/serverconfig/create-server.toml | head
 > zpwg3 place 1100 -60 1400 powergrid:electric_fan facing=east
 waitlog \[zpwg3\] done 20
@@ -121,6 +125,8 @@ reject ^(?!.*RuntimeDistCleaner).*(Exception|/ERROR\]).*(powergrid|patryk)
 look fan cooling (upstream-same): the coil cools by 1 + 0.01 x RPM (2.28 at 128 RPM, 1.64 at 64 RPM); heater line T about 460 at 50 V (100 W), about 270 at 38 V (58 W); Z 1410 coil at 45 V about 510 (BLASTING, stream heater_blasting after it); flow=east (if west: rerun with -40 V); first processing time read at most 113, products seen in the radius-12 reads (record ticks to iron ingot / cooked beef / chorus fruit; item reads also show the other lines' items); cold: stream none after the coil; electric fan with a dragon head (Z 1414): record the stream (none expected); shell: fanProcessingTime (default 150)
 
 ## SQ-PWG-49 | PWG-21 basin heater: FD cooking pot heat levels, skillet cooks, basin heated mixing (mixer at 64 RPM, kin reads) and its 0 V control
+@family server/blocks/tech
+@feature power_grid
 > zpwg3 place 1100 -60 1420 powergrid:basin_heater
 waitlog \[zpwg3\] done 20
 > zpwg3 src 1100 -60 1423 0
@@ -210,6 +216,8 @@ reject ^(?!.*RuntimeDistCleaner).*(Exception|/ERROR\]).*(powergrid|patryk)
 look pot thermal T about 400 / 800 / 1250 at 140 / 200 / 250 V (pwg8: 403 / 804 / 1246), light 12 at KINDLED and 15 at SEETHING (light 9 at NONE / FADING is the 200 V heater 3 blocks east); mixer speed 64 on all three kin reads (motor and mixer); basin at 0 V: no second brass (inv stays at the first brass count plus copper and zinc); no brass at 200 V with the mixer turning: BasinRecipe path (BasinRecipeMixin) or the basin's heat read
 
 ## SQ-PWG-50 | PWG-33 electric fan speed by voltage, pushes an item; chute push and pull (ChuteBlockEntityMixin)
+@family server/blocks/tech
+@feature power_grid
 > zpwg3 place 1100 -60 1440 powergrid:electric_fan facing=east
 waitlog \[zpwg3\] done 20
 > zpwg3 src 1100 -60 1442 20
@@ -253,6 +261,8 @@ reject ^(?!.*RuntimeDistCleaner).*(Exception|/ERROR\]).*(powergrid|patryk)
 look flow=east (west: reversed polarity, record), reach grows with speed (pwg8: 7.25 / 11.5 / 20.0); the cobblestone x moves east between the two items reads (or leaves the box east); chute motion order: push powered 0.1 (up), push unpowered -0.2 (gravity, no push), pull 0.1
 
 ## SQ-PWG-51 | PWG-33 electric pump: tank to tank, the pipe placed after the pump starts is picked up (FluidPropagatorMixin)
+@family server/blocks/tech
+@feature power_grid
 > zpwg3 place 1100 -60 1450 create:fluid_tank
 waitlog \[zpwg3\] done 20
 > zpwg3 place 1104 -60 1450 create:fluid_tank
@@ -295,6 +305,8 @@ reject ^(?!.*RuntimeDistCleaner).*(Exception|/ERROR\]).*(powergrid|patryk)
 look pump speed at 120 V vs 240 V (pwg8: 64 / 256); the 1104 tank fills after the last pipe, faster at 240 V, flat at 0 V; no flow at all: pump facing or pipe connections (row's fallbacks, not run here)
 
 ## SQ-PWG-52 | PWG-33 lights: fixture power and own emission by voltage, LV bulb power 1 then burns out at 120 V, factory light power 3 lights 15 down
+@family server/blocks/tech
+@feature power_grid
 > zpwg3 place 1100 -60 1460 powergrid:light_fixture
 waitlog \[zpwg3\] done 20
 > zpwg6 bulb 1100 -60 1460 powergrid:light_bulb
@@ -348,6 +360,8 @@ reject ^(?!.*RuntimeDistCleaner).*(Exception|/ERROR\]).*(powergrid|patryk)
 look fixture T about 1450 at 120 V (power=2, emission 15); 60 V: power and emission (pwg8: power 0, T 635); 0 V: power 0 emission 0 (blockLight may show the LV fixture 3 blocks east: world light, not this fixture); LV bulb power=1 at 12 V (LvLightBulb caps the level at 1, emission 10), burned within 60 ticks at 120 V; factory light state power=3 (bulb level 2 + 1), 15 light blocks (projectDown i = 1 to range - 1, upstream loop), blockLight16 record
 
 ## SQ-PWG-53 | PWG-22 growth lamp: lamp patch ripens before the open patch in summer and in winter (no season gate upstream)
+@family server/blocks/tech
+@feature power_grid
 > fill 1098 -61 1478 1102 -61 1482 minecraft:farmland[moisture=7]
 > setblock 1100 -61 1480 minecraft:water
 > fill 1098 -60 1478 1102 -60 1482 minecraft:wheat
@@ -393,6 +407,8 @@ reject ^(?!.*RuntimeDistCleaner).*(Exception|/ERROR\]).*(powergrid|patryk)
 look reads alternate lamp (Z 1480) / open (Z 1490); summer: lamp mean near 7 well before open; winter: lamp still ripens (record rate vs summer), open slower than summer; PWG-22 "no growth out of season" not met (upstream has no gate); season command output accepted (MID_SUMMER / MID_WINTER)
 
 ## SQ-PWG-54 | PWG-23 solar panel at noon, 4-panel multiblock at 2 ohm, biome overrides (fix B10), night, solar panel bearing (lastException)
+@family server/blocks/tech
+@feature power_grid
 > time set 6000
 > weather clear
 > zpwg3 place 1100 -60 1500 powergrid:solar_panel facing=down

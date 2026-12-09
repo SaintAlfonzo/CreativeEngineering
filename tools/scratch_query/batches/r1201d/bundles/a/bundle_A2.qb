@@ -1,5 +1,7 @@
 @@section 1
 @@title bundle A2 (run batch, not queue rows): SMK.qb
+@@family server/load/pack
+@@feature creative_devtools
 @@date 2026-11-21
 @@phase server
 @@text Run-only copy of plan rows that share one group A boot (qbundle.py); the queue rows stay in rows/*.qb.
@@ -20,6 +22,7 @@ shell grep -q "Found valid mod file creativeLabels-[^ ]*\.jar with .creativelabe
 shell echo "mixins $(grep -c 'from creativelabels.mixins.json' logs/debug.log)"; test "$(grep -c 'from creativelabels.mixins.json' logs/debug.log)" -gt 0
 
 ## SQ-SMK-16 | Labels items, paper block and recipes
+@family server/data/pack
 @group A
 @commands `/cdevtest reg item ^creativelabels:`; `/cdevtest reg block ^creativelabels:face_paper$`; `/cdevtest makes creativelabels:sticky_note`; `/cdevtest makes creativelabels:label`
 @pass three items (`sticky_note`, `label`, `eraser`); the `face_paper` block; a recipe makes 2 sticky notes and one makes 16 labels
@@ -37,6 +40,7 @@ expect verb=makes id=\S+ result=creativelabels:sticky_note\*2
 expect verb=makes id=\S+ result=creativelabels:label\*16
 
 ## SQ-SMK-17 | a sticky note places as face paper
+@family server/player/pack
 @group A
 @commands `forceload add 9000 9000 9100 9100`; `setblock 9024 -61 9010 minecraft:stone`; `/cdevtest use 9024 -61 9010 held=creativelabels:sticky_note face=up`; `/cdevtest state 9024 -60 9010`
 @pass the use returns CONSUME; the cell above is `creativelabels:face_paper` with block entity `creativelabels:face_paper`
@@ -66,6 +70,7 @@ bootreject DuplicateModsFound|Found duplicate mods
 shell grep -q "Found valid mod file repackedStorage-[^ ]*\.jar with .storagedelight." logs/debug.log
 
 ## SQ-SMK-52 | Storage Delight items and recipes, added sets included
+@family server/data/pack
 @group A
 @commands `/cdevtest reg item ^storagedelight: max=1`; `/cdevtest recipes storagedelight: max=1`; `/cdevtest makes storagedelight:acacia_drawer`; `/cdevtest reg block ^storagedelight:bamboo_drawer$`
 @pass 130 or more items (140 on 2026-11-15); 130 or more recipes (140); a recipe makes the acacia drawer; the added bamboo drawer is registered
@@ -82,6 +87,7 @@ expect verb=makes item=storagedelight:acacia_drawer n=[1-9]\d*\b
 expect verb=reg kind=block regex=\S+ n=1\b
 
 ## SQ-SMK-53 | a drawer places and holds items
+@family server/blocks/pack
 @group A
 @commands `forceload add 9000 9000 9100 9100`; `/cdevtest place 9084 -60 9010 storagedelight:acacia_drawer`; apple x3 in slot 0; `/cdevtest inv 9084 -60 9010`
 @pass placed with a `storagedelight` block entity; slot 0 holds `minecraft:apple*3`
@@ -99,6 +105,7 @@ expect verb=state pos=9084,-60,9010 .*be=storagedelight:
 expect verb=inv slot=0 item=minecraft:apple\*3
 
 ## SQ-SMK-01 | Common boots: setup lines, swaps report, mixins, no error naming it
+@family server/jarsets/pack
 @group A
 @commands Boot; grep `logs/latest.log` for the Common setup and `[swaps]` lines; count `from creativecommon.mixins.json` in `logs/debug.log`
 @pass `CreativeCommon setup complete`; `[swaps] load report: every listed id resolved`; `[melting] tags:` and `[damage-tags] loaded` lines; jar found with `{creativecommon}`; at least one mixin applied; no ERROR line or mixin failure naming `creativecommon`
@@ -131,6 +138,7 @@ bootexpect Loaded script creativecommon:creativecommon/func/neoCraftHelper\.js
 bootexpect \[minecraft:item\] Found [1-9]\d* tags, added [1-9]\d* objects
 
 ## SQ-SMK-03 | Common registers Magic Resistance and its potions
+@family server/data/pack
 @group A
 @commands `/cdevtest reg effect ^creativecommon:magic_resistance$`; `/cdevtest reg potion ^creativecommon: max=1`; `/cdevtest potion creativecommon:strong_resistance`; `/cdevtest potion creativecommon:long_magic_resistance`
 @pass the effect is registered (`n=1`); 30 or more `creativecommon` potions (33 on 2026-11-15); both potions `registered=true`
@@ -147,6 +155,7 @@ expect verb=potion potion=creativecommon:strong_resistance registered=true
 expect verb=potion potion=creativecommon:long_magic_resistance registered=true
 
 ## SQ-SMK-04 | /ccswap items rewrites a merged stack in a chest
+@family server/blocks/pack
 @group A
 @commands `forceload add 9000 9000 9100 9100`; chest at 9000 -60 9010 with `alexsmobs:banana` x3 in slot 0; `/ccswap items`; `/cdevtest inv 9000 -60 9010`
 @pass `[swaps] /ccswap items: N stack(s) rewritten` with N at least 1; slot 0 holds `neapolitan:banana*3`

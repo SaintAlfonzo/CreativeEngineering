@@ -3,6 +3,8 @@
 # second. Full-pack capture client, before CQ-CMP-21 and -26. Run: qrun.py client GAME THIS RES.
 
 ## PRB-CMPKILL-01 | /kill PerfEval makes a death and a corpse
+@family server/entities/pack
+@feature thirdparty_fixes
 @group client
 > gamerule keepInventory false
 > gamerule doImmediateRespawn true
@@ -28,6 +30,8 @@ look after the kill: Health drops to 0 or the player respawns (Pos near 0 101 0)
 > kill @e[type=corpse:corpse]
 
 ## PRB-CMPKILL-02 | /kill without armor, then instant damage: which deaths go through
+@family server/jarsets/pack
+@feature thirdparty_fixes
 @group client
 > clear PerfEval
 > gamemode survival PerfEval
@@ -47,6 +51,8 @@ look which of /kill (no armor) and instant damage kill the player (Health 0 or r
 > kill @e[type=corpse:corpse]
 
 ## PRB-CMPKILL-03 | player abilities, effects and a mob kill
+@family server/entities/pack
+@feature thirdparty_fixes
 @group client
 > data get entity PerfEval abilities
 > data get entity PerfEval ActiveEffects

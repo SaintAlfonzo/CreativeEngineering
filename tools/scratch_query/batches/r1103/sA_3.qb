@@ -9,6 +9,7 @@
 pace 2
 
 ## SA3-00 | setup: home marker, forceload (not a queue row)
+@family server/setup
 bootexpect Done \(
 > data get entity @e[type=minecraft:marker,tag=sahome,limit=1] Pos
 capture SAH entity data: \[(-?\d+)\.\d+d, (-?\d+)\.\d+d, (-?\d+)\.\d+d\]
@@ -18,6 +19,8 @@ sleep 30
 expect SA3 setup done
 
 ## SQ-CWG-02b | second boot: no carry-over WARN, files as after the first boot
+@family server/load/worldgen
+@feature creative_worldgen
 shell grep -nE "(WARN|ERROR).*(creativeworldgen-common|creativeengineering-common|carrySections|config sections)" logs/latest.log | head -5 || true
 shell ! grep -qE "WARN.*(creativeworldgen-common|creativeengineering-common|config sections)" logs/latest.log
 shell awk '/^\[named_mobs\]/{s=1;next} /^\[/{s=0} s && /chance/' config/creativeworldgen-common.toml | grep -E "chance = 0\.02"
@@ -26,6 +29,8 @@ bootreject config sections .*carried over
 look nothing carried again (the sections are already in the Worldgen file); no WARN
 
 ## SQ-CWG-05 | loot tuning loads from the jar when the kubejs/data json files are gone
+@family server/load/food
+@feature creative_worldgen
 shell ! ls kubejs/data/creativeworldgen/kubejs/loot/loot_config.json kubejs/data/creativeworldgen/kubejs/loot/loot_index.json 2>/dev/null
 kjsreject \[loot-tuning\] (could not read|disabled: missing)
 kjsexpect \[loot-tuning\] \d+ rules -> rewrote \d+ tables
@@ -35,6 +40,8 @@ expect Loot tuning: active
 look the "N rules" number equals SQ-CWG-04's /loottuning in sA_2.qb (rows/SQ-CWG-04.log)
 
 ## SQ-CNG-04b | the 5b golem after the restart; lightning and death run upstream code
+@family server/entities/food
+@feature cans
 > data get entity @e[type=canned_goods:canned_golem,tag=sacng4,limit=1] Color
 expect has the following entity data: 5b
 > data merge entity @e[type=canned_goods:canned_golem,tag=sacng4,limit=1] {NoAI:0b}
@@ -50,6 +57,8 @@ reject (Exception|Error occurred while handling event)
 look lightning: whatever the upstream procedure does (no exception); death drop as before (zcount items)
 
 ## SQ-SLT-05 | Salt config read from salt-common.toml: DissolvingChance 1.0 dissolves the Salt Layer in 1 tick
+@family server/load/food
+@feature salt
 shell grep -nE "SaltDissolvingChance" config/salt-common.toml
 bootreject salt-common\.toml.*(ParsingException|parse|Failed loading|corrected)
 shell ! awk '/^\[/{print}' config/creativedelight-common.toml | grep -qE "^\[salt\]"
@@ -59,6 +68,8 @@ expect \[salttest\] PASS Salt Layer beside water becomes water.* 1 ticks
 reject (Unknown or incomplete command)
 
 ## SQ-SWP-06 | onPlayerDataLoad off: a player saved before the merge lists is rewritten once on login, then not again
+@family server/data/food
+@feature creative_delight
 > pbot spawn saswp6 {SAH1+5} {SAH2} {SAH3+5} minecraft:overworld survival
 sleep 3
 > data get entity saswp6 EnderItems
@@ -77,6 +88,8 @@ look EnderItems slot 0: 4 neapolitan:banana; one "[swaps] saswp6" line over both
 reject (Unknown (item|block|block type|entity)|Incorrect argument for command|Unknown or incomplete command|No player was found|no such bot)
 
 ## SQ-SWP-08 | onCommand off: /ceswap items refused, nothing rewritten
+@family server/blocks/food
+@feature creative_delight
 > setblock {SAH1+22} {SAH2} {SAH3+54} minecraft:chest
 > data merge block {SAH1+22} {SAH2} {SAH3+54} {Items:[{Slot:0b,id:"alexsmobs:banana",Count:2b}]}
 > ceswap items
@@ -87,6 +100,8 @@ expect alexsmobs:banana
 reject (Unknown (item|block|block type|entity)|Incorrect argument for command|Unknown or incomplete command)
 
 ## SQ-ENM-04 | chorusflameGrowthSlow 0: chorusflame on end stone stays age 0
+@family server/blocks/food
+@feature ends_delight
 > fill {SAH1+30} {SAH2-1} {SAH3+30} {SAH1+38} {SAH2-1} {SAH3+30} minecraft:end_stone
 > setblock {SAH1+30} {SAH2} {SAH3+30} endersdelight:chorus_flame_block[age=0]
 > setblock {SAH1+32} {SAH2} {SAH3+30} endersdelight:chorus_flame_block[age=0]
@@ -104,6 +119,8 @@ look ages histogram all 0 (4 plants, 40 s at randomTickSpeed 300 with a bot in r
 reject (Unknown (item|block|block type|entity)|Incorrect argument for command|Unknown or incomplete command|Invalid (block state|tag)|\[zq\] error)
 
 ## SQ-ENM-04b | members.enders_additions false, /reload: no Void Pepper or 1.1.4 meal recipe from Creative Delight
+@family server/blocks/food
+@feature ends_delight
 > zq uses endersdelight:voidpepper
 > zq recipes creativedelight:endersdelight
 waitlog \[zq\] recipes matching creativedelight:endersdelight: \d+ 30
@@ -120,6 +137,8 @@ look before / after: the uses and recipes lines lose every creativedelight: Void
 reject (Unknown or incomplete command|\[zq\] error)
 
 ## SQ-MDL-01b | after /reload: one [loot-drops] line for this load
+@family server/load/food
+@feature miners_delight
 > say SA3 mdl01b check
 expect SA3 mdl01b check
 shell grep -hE "\[loot-drops\]" logs/kubejs/server.log | head -5

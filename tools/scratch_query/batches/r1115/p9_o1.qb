@@ -6,6 +6,7 @@
 pace 1
 
 ## O1-RUSTIC | place the Rustic blocks and record their states
+@family server/blocks/pack
 > forceload add 192 192 223 223
 sleep 3
 > fill 196 -61 196 222 -61 210 minecraft:grass_block
@@ -40,6 +41,7 @@ sleep 1
 count \[zp9\] bstate .* Block\{rusticdelight: >= 10
 
 ## O1-ITEMS | old ids in a chest and a bot's inventory
+@family server/blocks/pack
 > zq items rusticdelight:pancake
 waitlog \[zq\] done 20
 > zq items rusticdelight:fried_dough

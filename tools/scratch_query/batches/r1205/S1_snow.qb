@@ -5,6 +5,8 @@
 
 @@section 1
 @@title S1 Snow! Real Magic movement, storms, grass and Immersive Weathering (r1205)
+@@family server/player/gameplay
+@@feature snow_real_magic
 @@date 2026-12-04
 @@reviewed 2026-12-04
 @@jars creativecompat creativecalendar
@@ -138,6 +140,7 @@ look SRM-21: the two items lines: each lists the held block and snow; pick block
 reject (\[cdevtest\] .*(done=0|error=)|Unknown or incomplete command|Incorrect argument for command)
 
 ## SQ-SRM-19 | Snow: Calendar's winter grass rule still slows grass spread with Snow! Real Magic in
+@family server/blocks/gameplay
 @group A
 @commands `grassOffPenalty` set to 1.0 (live reload) so a winter tick never spreads; a 9x9 dirt pad with a grass center in MID_WINTER, randomTickSpeed 1000 for 60 s; the same on a fresh pad in MID_SPRING; penalty restored
 @pass SRM-18: winter pad holds only its center grass (Calendar's GrassSpreadSeasonMixin runs before Compat's whole-tick replacement); spring pad 3 or more grass; LOOK Neapolitan and Vinery grass are unchanged (Vinery slab spread is SQ-SRM-05)
@@ -184,6 +187,7 @@ bootreject (?i)mixin.*(neapolitan|vinery).*(SpreadingSnowyDirt|GrassBlock).*(fai
 reject (\[cdevtest\] .*(done=0|error=)|Unknown or incomplete command|Incorrect argument for command)
 
 ## SQ-SRM-20 | Snow: 30 minutes of snowstorm piles snow to 8 layers and no further (no snow block)
+@family server/worldgen/weather
 @group B
 @commands nearest snowy plains, a 25x25 grass platform at y 140 with open sky, MID_WINTER, `/weather thunder`, randomTickSpeed 100, 36000 ticks warped; layers read back
 @pass SRM-11: the layers histogram has 8-layer cells; no `minecraft:snow_block` at y 141 and no snow at y 142 (nothing stacks above an 8-layer cell)
@@ -223,6 +227,7 @@ expect verb=count block=minecraft:snow n=0\b
 reject (\[cdevtest\] .*(done=0|error=)|Unknown or incomplete command|Incorrect argument for command)
 
 ## SQ-SRM-21 | Snow: Immersive Weathering snowy stone stairs stay its block in a storm; a torch melts them to stone stairs
+@family server/worldgen/weather
 @group B
 @commands nearest snowy plains, stone platform at y 140 (40 east of the snowy plains spot), `immersive_weathering:snowy_stone_stairs` amid 3-layer snow, thunder 12000 ticks warped; then clear weather, a torch beside, randomTickSpeed 100, 6000 ticks warped
 @pass SRM-14: after the storm the block is still `immersive_weathering:snowy_stone_stairs` and no `snowrealmagic:stairs` is on the platform; after the torch it is `minecraft:stone_stairs`
@@ -270,6 +275,7 @@ expect verb=state .*state="?minecraft:stone_stairs
 reject (\[cdevtest\] .*(done=0|error=)|Unknown or incomplete command|Incorrect argument for command)
 
 ## SQ-SRM-22 | Snow: Immersive Weathering snowy cobblestone grows at the pack's 0.5 chance, more than at its default 0.1
+@family server/worldgen/weather
 @group B
 @commands nearest snowy plains, a 9x9 cobblestone floor at y 140 (80 east), MID_WINTER, `/weather rain`, randomTickSpeed 3, 6000 ticks warped, snowy cobblestone counted; the scratch copy of `block_growths/block_snowcover.json` set to 0.1, `/reload`, a fresh floor, the same again; file restored
 @pass SRM-32: the 0.5 run has at least 10 snowy cobblestone and more than the 0.1 run (both counts printed)

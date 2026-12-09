@@ -4,6 +4,8 @@
 
 @@section 1
 @@title SQ-GAP Recent features with no scratch row of their own, 2026-11-08 (gap sweep of the player changelog and TODO rows dated 2026-11-05 to 2026-11-08)
+@@family server/load/farming
+@@feature creative_common
 @@date 2026-11-08
 @@jars creativedelight powergrid
 @@code kubejs/data/creativedelight/kubejs development/creativeDelight/src/main/resources/kubejs_startup development/creativeDelight/src/main/resources/data development/creativeDelight/members/vintage/src development/creativeDelight/members/hearth/src development/creativeDelight/src/main/java/com/SaintAlfonzo/creativedelight/crops development/creativeDelight/src/main/java/com/SaintAlfonzo/creativedelight/mixin kubejs/data/bushierflowers kubejs/data/creativeengineering/kubejs development/creativeCompat/src/main/resources/kubejs_startup/creativecompat/item_physics.js kubejs/data/creativecompat/kubejs/tags kubejs/data/creativecompat/tags/items/physics development/creativeBrewing/members/vinery/src tools/gen_moobloom_rules.py tools/check_moobloom_data.py kubejs/generation_scripts/worldgen/moobloom_rules.json development/creativeWorldgen/members/mooblooms/src kubejs/data/creativeworldgen/kubejs/worldgen/wild_flowers.js kubejs/generation_scripts/worldgen/wild_flowers.json kubejs/generation_scripts/names kubejs/client_scripts development/creativeDevtools/src/main/java/com/SaintAlfonzo/creativedevtools development/creativeCalendar/src/main/java/com/SaintAlfonzo/creativecalendar/CreativeCalendar.java development/creativeCalendar/src/main/java/com/SaintAlfonzo/creativecalendar/time development/creativeCommon/src/main/resources/kubejs_startup/creativecommon/_lib
@@ -13,6 +15,7 @@
 @@text
 @@table
 ## SQ-GAP-01 | jams: one jar per Cooking Pot jam, 400-tick Cooking Pot jams, jars stack to 64
+@family server/data/farming
 @group A (full pack)
 @commands jams (TODO `dishes/jams #9`, changelog Jams): `/cdevtest rdetail` on every recipe id that matches `vintagedelight:*jam*` and `fruitsdelight:*jam*` (`/cdevtest recipes` filter, or grep `kubejs/exported/` recipe dump); read output count, cook time
 @pass every Vintage Delight jam jar Cooking Pot recipe (10 on 2026-11-23, incl. `creativedelight:farmersdelightcooking/*`) outputs 1 item and cooks 400 ticks; Fruits Delight jams are `create:mixing` (`fruitsdelight:mixing/flowing_*_jam`), not Cooking Pot recipes; the jam jar items stack to 64 (`/cdevtest item vintagedelight:cherry_jam_jar` or the item dump `maxStackSize`)
@@ -41,6 +44,7 @@ shell cd $INST && python3 tools/gen_moobloom_rules.py --check; echo "gen exit=$?
 look gen --check prints no change and exit 0; checker prints no errors and counts 11 variants, 10 breeding rules, 38 spawn rules
 
 ## SQ-GAP-03 | Bushier Flowers worldgen off: 5 creativeworldgen:off modifiers, zero bushierflowers blocks after pregen
+@family server/worldgen/features
 @phase long
 @group B (fresh world)
 @commands Bushier Flowers off (TODO `flowers #3`): boot; `grep -c "creativeworldgen:off" kubejs/data/bushierflowers/forge/biome_modifier/*.json`; `/forceload add -300 -300 300 300`, pregen, then `python3 tools/scratch_query/region_blocks.py` over the region for namespace `bushierflowers`
@@ -61,6 +65,7 @@ shell python3 $INST/tools/scratch_query/region_blocks.py blocks @ 'bushierflower
 look 5 files each with 1 creativeworldgen:off; region census finds no bushierflowers: block
 
 ## SQ-GAP-04 | rose gold in gold plate/wire/block tags; gold-input recipes and golden apple/pickaxe/chestplate/carrot take the tag; gold ingot and block literal
+@family server/data/food
 @group A
 @commands Rose gold interchange (TODO `recipes/metal #3`, `#7`; rewritten 2026-11-14, plan_bugfix_1114.md 4.2): `/dumptags` item `forge:plates/gold`, `forge:wires/gold`, block `forge:storage_blocks/gold`; `/cdevtest rdetail` on a gold-input recipe (clock, powered rail, mechanical crafter, a component_gold craft); `/cdevtest recipes` that output `minecraft:gold_ingot`, `minecraft:gold_block`, `minecraft:golden_apple`, `minecraft:golden_pickaxe`, `minecraft:golden_chestplate`, `minecraft:golden_carrot`
 @pass rose gold plate and wire in the gold tags; each gold-input recipe takes a gold tag (rose gold works), the golden apple, golden pickaxe, golden chestplate and golden carrot included; gold ingot (from nuggets) and gold block still take literal gold only
@@ -93,6 +98,7 @@ look rdetail ingredients= of clock, rail (gold rods since the pack recipe), craf
 reject \[cdevtest\] verb=\S+ done=0
 
 ## SQ-GAP-05 | golden egg: falls, sinks in water like an ordinary item, in no floating tag
+@family server/entities/pack
 @group A
 @commands Golden egg item gravity (TODO `items/item-physics #5`): `/give @s <golden egg id>` (id: `grep -rhoE "[a-z_]+:golden_egg" kubejs/exported/ \| sort -u`); drop it 5 blocks above water, above lava and above solid ground: `/summon item ~ ~5 ~ {Item:{id:"<id>",Count:1b}}`; read Pos[1] at 10 ticks; `/dumptags` the four item physics tags
 @pass the egg falls (Pos[1] drops about 0.04 per tick squared) and sinks in water like an ordinary item; it is in none of the floating tags (or the owner's wish is recorded as floating)
@@ -134,6 +140,7 @@ shell cd $INST && grep -rn "Empty Terrarium\|Large Flower Box\|Smooth Tinted Gla
 look block.redeco.jar = Empty Terrarium; Supplementaries flower box = Large Flower Box; tinted framed glass = Smooth Tinted Glass (three variants); refined gelatin keeps its id with the name Gelatin: `item.hostiledelight.refinedgelatin = 'Gelatin'` in kubejs/assets/creativedelight/kubejs/hostiledelight/names.js (single quotes; shell output)
 
 ## SQ-GAP-07 | planting rules: pineapple and tea on farmland, rich soil farmland, fertile soil; grape seeds off farmland
+@family server/player/farming
 @group A (survival bot)
 @commands planting rules (changelog Crops): `/setblock` farmland, rich soil farmland and fertile soil with water beside; place pineapple seeds, tea seeds, grape seeds on each, then on sand, grass and stone; `/blockupdate` or wait 5 ticks
 @pass pineapple and tea stay on Farmland, Rich Soil Farmland and Fertile Soil; pineapple also still on sand, red sand, coarse dirt; both break on stone; grape seeds on farmland pop off, on grass or dirt stay
@@ -250,6 +257,7 @@ shell cd $INST && grep -rn "where\.\|wine_aging\|support.taiga" development/crea
 look "long lines: 0"; the Grape Planting box sizing is still open (CQ-GAP-02)
 
 ## SQ-GAP-09 | command renames: new names registered, old names gone
+@family server/blocks/mobs
 @group A
 @commands Command renames (changelog Commands): run `/ccswap`, `/ccaltime date`, `/cwglocate`, `/cwgspawnbox` (new names) and `/ceswap`, `/cetime`, `/celocate`, `/cespawnbox` (old names) once each; `grep -i "unknown or incomplete" logs/latest.log \| tail`
 @pass the four new names run (usage text at worst); the four old names are unknown commands; `/ccaltime date` behaves per SQ-TD-01
@@ -272,6 +280,7 @@ look ccaltime date prints the date as SQ-TD-01 describes
 @fails `dust_piles.js` `.textureAll()`, `plate_blocks.js`, `coil_blocks.js`, names.js
 @superseded hand check in feature_writeup/testing/user_checks.md
 ## CQ-GAP-02
+@family client/world/farming
 @group client
 @commands tooltips (changelog Interface & Tooltips, Botany Pots): hover Botany Pot ("Useful for flowers, not great for crops"), Copper Pot (4 ingredients, cooks some of what a Cooking Pot can), grape seeds that grow on the ground (need a full solid block, not farmland), a seasoning; open the JEI Grape Planting page
 @pass each tooltip reads as written, once, no duplicate line; JEI Grape Planting text fits its box (LOOK, expected tight, see SQ-GAP-08)

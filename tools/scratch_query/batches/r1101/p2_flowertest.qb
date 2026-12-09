@@ -2,6 +2,8 @@
 pace 1
 
 ## SQ-POT-07 | Flower Test world builds its table
+@family server/data/farming
+@feature flower_pots
 bootexpect \[flowerworld\] Flower Test world without a table: building
 bootexpect \[flowerworld\].*DONE
 bootreject Error occurred while handling event.*flower_world

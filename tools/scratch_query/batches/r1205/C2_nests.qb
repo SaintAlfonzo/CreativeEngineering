@@ -3,6 +3,8 @@
 
 @@section 1
 @@title SQ-NE / CQ-NE emu laying, taking and breaking nests; duck and goose looks, 2026-12-04 ([nests.md](../../../../feature_writeup/nests.md) 7)
+@@family server/player/farming
+@@feature nests
 @@date 2026-12-04
 @@reviewed 2026-12-04
 @@jars creativedelight
@@ -46,6 +48,7 @@ reject (\[cdevtest\] .*(done=0|error=)|Unknown (item|block|block type|entity)|In
 > forceload remove 6848 6400 6879 6431
 
 ## CQ-NE-01 | duck, goose and emu egg nests show their own eggs; duck and goose egg sprites in hand and thrown (NE-11, NE-13, NE-03 look)
+@family client/world/farming
 @group client
 @commands platform; a hay, duck, goose and emu nest, each also as its egg-nest state; shot; a duck egg and a goose egg in the hotbar, held shots, one of each thrown
 @pass LOOK NE-11: duck eggs on the duck nest, larger turkey-shaped goose eggs on the goose nest, bases like the hay nest, no checkerboard; NE-03: the emu eggs in the recoloured emu texture; NE-13: the duck egg is the teal sprite, the goose egg pale pink (not Untitled Duck Mod's originals), also as thrown eggs

@@ -6,6 +6,8 @@
 
 @@section 1
 @@title S1 structure tuning, pack config (r1205)
+@@family server/worldgen/structures
+@@feature structure_tuning
 @@date 2026-12-04
 @@reviewed 2026-12-04
 @@jars creativeworldgen
@@ -13,6 +15,7 @@
 @@prep B: run mkdir -p kubejs/data/zztest/dimension && for b in minecraft:river minecraft:beach minecraft:swamp minecraft:ocean; do printf '{"type":"minecraft:overworld","generator":{"type":"minecraft:noise","settings":"minecraft:overworld","biome_source":{"type":"minecraft:fixed","biome":"{'cw': 'development/creativeWorldgen/src/main/java/com/SaintAlfonzo/creativeworldgen', 'rej': 'reject (\\[cdevtest\\] .*(done=0|error=)|Unknown or incomplete command|Incorrect argument for command)'}"}}}' "$b" > "kubejs/data/zztest/dimension/st_${b#*:}.json"; done
 
 ## SQ-ST-03 | Ground match and earth fill load clean; /reload and /dumpstructuregen work; a placed ruin keeps its grass pad
+@family server/blocks/worldgen
 @group A
 @commands boot; the worldgen toml sections; `/reload`; `/dumpstructuregen`; `/place structure philipsruins:ancient_ruins` on the plains superflat
 @pass ST-27: no mixin error naming `StructureTemplateGroundMatchMixin` or `StructureStartGroundMatchMixin`, `[worldgen.ground_match]` in the toml, no `[ground-match]` line after the place (log off); LOOK the grass pad under the ruin; ST-51: no mixin error naming `ChunkGeneratorEarthFillMixin`, `[worldgen.earth_fill]` and `earthFill` in the toml, `/reload` and `/dumpstructuregen` answer
@@ -45,6 +48,7 @@ look ST-27: the ruin at 3000 -60 3000 sits on its grass or dirt pad (no bare sto
 reject (\[cdevtest\] .*(done=0|error=)|Unknown or incomplete command|Incorrect argument for command)
 
 ## SQ-ST-04 | Deadwood group loads: 16 / 5 grid with six metas, no missing placed feature
+@family server/load/worldgen
 @group A
 @commands read `kubejs/generation_scripts/worldgen/structure_tag_report.md` and the boot log
 @pass ST-228: the report has `deadwood` -> `creativeworldgen:group/deadwood` with `spacing 16, separation 5` and `6 of 6 members live`, six `meta/deadwood_*` rows; no `[meta-structures] placed feature ... does not exist` and no Forge `Configuration file ... is not correct` for creativeworldgen in the boot log
@@ -273,6 +277,8 @@ look ST-50 vs ST-195: ST-50 says a river bank has none; ST-195 (later) wants ban
 
 @@section 2
 @@title S1 structure tuning, earth fill and meta structure logs on (r1205)
+@@family server/worldgen/structures
+@@feature structure_tuning
 @@date 2026-12-04
 @@reviewed 2026-12-04
 @@jars creativeworldgen

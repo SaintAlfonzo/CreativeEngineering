@@ -5,6 +5,8 @@
 
 @@section 1
 @@title S4 BlockRunner server halves (r1205)
+@@family server/player/gameplay
+@@feature blockrunner
 @@date 2026-12-04
 @@reviewed 2026-12-04
 @@jars creativecompat creativedevtools
@@ -14,6 +16,7 @@
 @@prep toml loadingprotection-common.toml '"Loading Protection Configuration"' protectionDuration 1
 
 ## SQ-BR-01 | Mobs too: a horse on asphalt gets the BlockRunner speed modifier
+@family server/entities/gameplay
 @group A
 @commands a horse summoned on an asphalt floor; `/attribute ... modifier value get 23237052-61ad-11eb-ae93-0242ac130002`
 @pass a positive modifier value
@@ -91,6 +94,7 @@ shell python3 "$INST/tools/scratch_query/qrun.py" toml config/creativecompat-com
 reject (\[cdevtest\] .*(done=0|error=)|Unknown (item|block|block type|entity)|Incorrect argument for command|Unknown or incomplete command|That position is not loaded)
 
 ## SQ-BR-04 | Sticky switch: with faceUpOnly off a sideways sticky piston slows (-0.035); back on, no modifier
+@family server/blocks/gameplay
 @group A
 @commands a sticky piston facing north as the floor block; `[surface.sticky] faceUpOnly = false`, `/cdevreload compat`, a bot spawned on it; then `true`, reload, a fresh bot
 @pass first bot -0.035; second bot "has no modifier"
@@ -120,6 +124,7 @@ expect Attribute Speed for entity br42b has no modifier
 reject (\[cdevtest\] .*(done=0|error=)|Unknown (item|block|block type|entity)|Incorrect argument for command|Unknown or incomplete command|That position is not loaded)
 
 ## SQ-BR-05 | Audit catches a gap: Upgrade Aquatic beehives dropped from the wood tier show up in --audit
+@family server/load/gameplay
 @group A
 @commands in the scratch server's `blocktags.js`, remove `'upgrade_aquatic:*_beehive', `; `/reload`, `/dumpsurface`, `blockrunner_scan.py --audit`; the line put back and `/reload`
 @pass the audit's untiered list names the two upgrade_aquatic beehives; after the restore and a second dump they are gone from it

@@ -4,6 +4,8 @@
 pace 2
 
 ## SQ-RD-26-SETUP | jungle away from spawn
+@family server/worldgen/features
+@feature rustic_delight
 > execute positioned 2500 70 -2500 run locate biome minecraft:jungle
 waitlog The nearest minecraft:jungle 600
 capture JG The nearest minecraft:jungle is at \[(-?\d+), (~|-?\d+), (-?\d+)\]
@@ -11,6 +13,8 @@ capture JG The nearest minecraft:jungle is at \[(-?\d+), (~|-?\d+), (-?\d+)\]
 sleep 40
 
 ## SQ-RD-26 | Rustic wilds by climate; giant peppers rare, warm dry grassy only; none in the jungle
+@family server/worldgen/features
+@feature rustic_delight
 > zq count {JG1-56} 40 {JG3-56} {JG1+56} 200 {JG3+56} rusticdelight:wild_bell_peppers
 waitlog \[zq\] count rusticdelight:wild_bell_peppers 300
 > zq count {JG1-56} 40 {JG3-56} {JG1+56} 200 {JG3+56} rusticdelight:wild_coffee

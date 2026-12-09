@@ -3,6 +3,8 @@
 pace 1
 
 ## SQ-OB-11 | old creativeengineering wooden buckets load as Creative Delight wooden buckets
+@family server/data/food
+@feature raspberry_pie
 bootexpect \[swaps\].*wooden_bucket
 bootexpect \[swaps\].*wooden_water_bucket
 bootreject \[swaps\] unresolved .*wooden
@@ -19,6 +21,8 @@ expect has the following block data: .*creativedelight:wooden_bucket.*creativede
 expect ob11 has the following entity data: .*creativedelight:wooden_bucket.*creativedelight:wooden_water_bucket|ob11 has the following entity data: .*creativedelight:wooden_water_bucket.*creativedelight:wooden_bucket
 
 ## SQ-RDB-05 | Rustic blocks from the 1.2.02 save keep their states
+@family server/blocks/food
+@feature rustic_delight
 > zp9 bstate 200 -60 200
 > zp9 bstate 202 -60 200
 > zp9 bstate 204 -60 200
@@ -45,6 +49,8 @@ expect \[zp9\] bstate 220 -60 200 Block\{rusticdelight:glowing_calamari_crate\}
 shell echo "missing-registry lines naming rusticdelight: $(grep -ciE '(missing|unidentified|unknown).*rusticdelight' logs/latest.log)"; grep -iE "(missing|unidentified|unknown).*rusticdelight" logs/latest.log | cut -c1-240 | head -8
 
 ## SQ-RDX-13 | removed Rustic pancake and fried dough leave the chest without a crash; the old plate serves Supplementaries pancakes
+@family server/jarsets/food
+@feature rustic_delight
 > data get block 200 -60 205 Items
 > pbot spawn rx13 200 -60 202 minecraft:overworld survival
 sleep 4
@@ -60,6 +66,8 @@ expect rx13 has the following entity data: .*supplementaries:pancake
 look chest has no rusticdelight:pancake / fried_dough (if 1.2.02 held them); the plate gave one supplementaries:pancake and its servings went 4 -> 3
 
 ## SQ-NSM-05 | netherite lunchbox from the old save: contents intact, eat from it, dye and skin recipes match
+@family server/jarsets/pack
+@feature namespace_move
 > data get block 4 -60 0 Items
 > pbot spawn n5 6 -60 2 minecraft:overworld survival
 sleep 4
@@ -83,6 +91,8 @@ expect \[zp9\] skin creativedelight:netherite_lunchbox \+ solapplepie:golden_lun
 look heldeat removed one food (contents count down by one, food level up); dye result has display.color; skin results carry the skin id. Model and render are CQ (client)
 
 ## SQ-VH-11 | old save: does the Heap appear in new Nether chunks
+@family server/nether/worldgen
+@feature visceral_heap
 shell ls DIM-1/region 2>/dev/null | head -3; ls nsmfix/DIM-1/region 2>/dev/null | wc -l
 > execute in minecraft:the_nether positioned 3000 64 3000 run locate biome biomesoplenty:visceral_heap
 waitlog (The nearest biomesoplenty:visceral_heap is at|Could not find a biome of type) 120

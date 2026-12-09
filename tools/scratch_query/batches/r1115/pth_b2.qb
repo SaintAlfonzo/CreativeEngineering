@@ -3,6 +3,8 @@
 pace 1
 
 ## SQ-PTH-06r | 20 items into a lone web 3 blocks up (for SQ-PTH-07r after boot 3)
+@family server/entities/gameplay
+@feature blockrunner
 > setblock 1010 -57 1120 minecraft:cobweb
 > summon minecraft:item 1010.5 -54 1120.5 {Item:{id:"minecraft:stone",Count:1b},PickupDelay:32767,Motion:[0.02d,0d,0.01d],Tags:["i07"]}
 > summon minecraft:item 1010.5 -54 1120.5 {Item:{id:"minecraft:stone",Count:1b},PickupDelay:32767,Motion:[-0.02d,0d,0.02d],Tags:["i07"]}
@@ -14,6 +16,8 @@ sleep 5
 look all five in x 1010..1011 y -57..-56 z 1120..1121, ng=true
 
 ## SQ-PTH-12c | a pickarang held in a lone web; web broken: it drops as an item
+@family server/player/gameplay
+@feature blockrunner
 > setblock 1116 -59 1000 minecraft:cobweb
 > clear P
 > tp P 1116.5 -60 996.5 0 0
@@ -27,5 +31,6 @@ sleep 3
 look an item quark:pickarang (Damage as thrown) near 1116 -60 1000
 
 ## P11-save | save before the stop (not a test row)
+@family server/setup
 > save-all
 waitlog Saved the game 60

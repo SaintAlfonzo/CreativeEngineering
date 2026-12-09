@@ -4,6 +4,8 @@
 
 @@section 1
 @@title C2 Vintage and Vinery play checks on a server (r1205)
+@@family server/player/food
+@@feature vinery vintage_delight
 @@date 2026-12-04
 @@reviewed 2026-12-04
 @@jars creativedelight creativebrewing creativedevtools

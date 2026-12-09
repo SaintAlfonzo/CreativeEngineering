@@ -2,6 +2,8 @@
 pace 1
 
 ## SQ-HH-1102 | log matches `ids kept 106 of 106 missing: none`; log matches `ids drop
+@family server/blocks/farming
+@feature hearth_and_harvest
 > zhh1 ids
 expect ids kept 106 of 106 missing: none
 expect ids dropped checked 203 present: none
@@ -11,6 +13,8 @@ expect ids effects missing: none; entities missing: none
 expect ids sound hearthandharvest:entities\.fart true
 
 ## SQ-HH-1103 | each of the four lines: `Unknown item` (console, no player needed for
+@family server/data/farming
+@feature hearth_and_harvest
 > give @p hearthandharvest:corn
 > give @p hearthandharvest:cherry
 > give @p hearthandharvest:cask
@@ -18,6 +22,8 @@ expect ids sound hearthandharvest:entities\.fart true
 look each of the four lines: `Unknown item` (console, no player needed for the parse error)
 
 ## SQ-HH-1104 | toml lists all 8 keys (defaults `litterChance = 0.3333` / `truffleLitt
+@family server/load/farming
+@feature hearth_and_harvest
 shell grep -E "bottleMilking|chickenPlucking|litters =|litterChance|truffleLitterChance|manureFromFedAnimals|tapperChance|cornHuskHarvestChance" config/hearthandharvest-common.toml
 shell unzip -l mods/creativedelight-*.jar | grep backportedHearth
 shell unzip -l mods/creativedelight-*.jar | grep -c hearthandharvest.ce.mixins
@@ -25,6 +31,8 @@ shell grep -n "SheepAteMixin|hearthandharvest.ce.mixins" logs/latest.log | head
 look toml lists all 8 keys (defaults `litterChance = 0.3333` / `truffleLitterChance = 0.6666` to 4 places, `tapperChance = 0.5`, `cornHuskHarvestChance = 0.25`, the switches `true`); jar has `backportedHearth-1.4.1-ce-19.2-` (the writeup J23 says -03; the build in `mods/` is -04 per J89); mixin json counted once in the nested jar; no line matching `Mixin apply.*SheepAte|failed.*SheepAte`
 
 ## SQ-HH-1105 | log matches `food hearthandharvest:raisins: nutrition 2, modifier 0\.(
+@family server/blocks/farming
+@feature hearth_and_harvest
 > zq food hearthandharvest:raisins
 > zq food hearthandharvest:raisin_cookie
 > zq food hearthandharvest:peanut_butter_cookie
@@ -35,6 +43,8 @@ expect food hearthandharvest:peanut_butter_cookie: nutrition 3, modifier 0\.(?:3
 expect food hearthandharvest:croissant: nutrition 4, modifier 0\.(?:50{3,}\d*|49{3,}\d*|5), effects \[\]
 
 ## SQ-HH-1106 | log matches `food hearthandharvest:raspberry_scone: nutrition 6, modif
+@family server/blocks/farming
+@feature hearth_and_harvest
 > zq food hearthandharvest:raspberry_scone
 > zq food hearthandharvest:cider_donut
 > zq food hearthandharvest:baked_apple
@@ -45,6 +55,8 @@ expect food hearthandharvest:baked_apple: nutrition 4, modifier 0\.(?:30{3,}\d*|
 expect food hearthandharvest:candy_corn: nutrition 4, modifier 0\.(?:350{3,}\d*|349{3,}\d*|35), effects \[\]
 
 ## SQ-HH-1107 | log matches `food hearthandharvest:raspberry_pie_slice: nutrition 3, m
+@family server/blocks/farming
+@feature hearth_and_harvest
 > zq food hearthandharvest:raspberry_pie_slice
 > zq food hearthandharvest:grape_pie_slice
 > zq food hearthandharvest:peanut_butter_pie_slice
@@ -55,6 +67,8 @@ expect food hearthandharvest:peanut_butter_pie_slice: nutrition 3, modifier 0\.(
 expect food hearthandharvest:waffle: nutrition 6, modifier 0\.(?:30{3,}\d*|29{3,}\d*|3), effects \[\]
 
 ## SQ-HH-1108 | log matches `food hearthandharvest:goat_cheese_slice: nutrition 4, mod
+@family server/blocks/farming
+@feature hearth_and_harvest
 > zq food hearthandharvest:goat_cheese_slice
 > zq food hearthandharvest:sunflower_seeds
 > zq food hearthandharvest:raw_sausage
@@ -65,6 +79,8 @@ expect food hearthandharvest:raw_sausage: nutrition 2, modifier 0\.(?:30{3,}\d*|
 expect food hearthandharvest:cooked_sausage: nutrition 3, modifier 0\.(?:50{3,}\d*|49{3,}\d*|5), effects \[\]
 
 ## SQ-HH-1109 | log matches `food hearthandharvest:hot_dog: nutrition 10, modifier 0\.
+@family server/blocks/farming
+@feature hearth_and_harvest
 > zq food hearthandharvest:hot_dog
 > zq food hearthandharvest:charred_marshmallow_stick
 > zq food hearthandharvest:biscuits_and_gravy
@@ -75,6 +91,8 @@ expect food hearthandharvest:biscuits_and_gravy: nutrition 10, modifier 0\.(?:75
 expect food hearthandharvest:hops_salad: nutrition 6, modifier 0\.(?:60{3,}\d*|59{3,}\d*|6), effects \[minecraft:regeneration amp 0 100t x1\]
 
 ## SQ-HH-1110 | log matches `food hearthandharvest:tamale: nutrition 7, modifier 0\.(6
+@family server/blocks/farming
+@feature hearth_and_harvest
 > zq food hearthandharvest:tamale
 > zq food hearthandharvest:street_corn
 > zq food hearthandharvest:trail_mix
@@ -85,6 +103,8 @@ expect food hearthandharvest:trail_mix: nutrition 5, modifier 0\.(?:50{3,}\d*|49
 expect food hearthandharvest:macaroni_and_cheese: nutrition 11, modifier 0\.(?:750{3,}\d*|749{3,}\d*|75), effects \[farmersdelight:nourishment amp 0 1200t x1\]
 
 ## SQ-HH-1111 | log matches `food hearthandharvest:glazed_carrots: nutrition 10, modif
+@family server/blocks/farming
+@feature hearth_and_harvest
 > zq food hearthandharvest:glazed_carrots
 > zq food hearthandharvest:pickled_carrots
 > zq food hearthandharvest:pickled_potatoes
@@ -95,6 +115,8 @@ expect food hearthandharvest:pickled_potatoes: nutrition 4, modifier 0\.(?:50{3,
 expect food hearthandharvest:chocolate_milk_bottle: nutrition 0, modifier 0(\.0)?, effects \[minecraft:speed amp 0 600t x1\]
 
 ## SQ-HH-1112 | log matches `food hearthandharvest:goat_milk_bottle: nutrition 0, modi
+@family server/blocks/farming
+@feature hearth_and_harvest
 > zq food hearthandharvest:goat_milk_bottle
 > zq food hearthandharvest:blueberry_juice
 > zq food hearthandharvest:raspberry_juice
@@ -105,6 +127,8 @@ expect food hearthandharvest:raspberry_juice: nutrition 0, modifier 0(\.0)?, eff
 expect food hearthandharvest:cherry_juice: nutrition 0, modifier 0(\.0)?, effects \[minecraft:haste amp 0 600t x1\]
 
 ## SQ-HH-1113 | log matches `food hearthandharvest:sweet_berry_juice: nutrition 0, mod
+@family server/blocks/farming
+@feature hearth_and_harvest
 > zq food hearthandharvest:sweet_berry_juice
 > zq food hearthandharvest:glow_berry_juice
 > zq food hearthandharvest:root_beer
@@ -113,6 +137,8 @@ expect food hearthandharvest:glow_berry_juice: nutrition 0, modifier 0(\.0)?, ef
 expect food hearthandharvest:root_beer: nutrition 0, modifier 0(\.0)?, effects \[minecraft:night_vision amp 0 600t x1; minecraft:haste amp 0 600t x1\]
 
 ## SQ-HH-1114 | log matches `food hearthandharvest:blueberry_wine: nutrition 1, modifi
+@family server/blocks/farming
+@feature hearth_and_harvest
 > zq food hearthandharvest:blueberry_wine
 > zq food hearthandharvest:raspberry_wine
 > zq food hearthandharvest:sweet_berry_wine
@@ -121,6 +147,8 @@ expect food hearthandharvest:raspberry_wine: nutrition 1, modifier 0(\.0)?, effe
 expect food hearthandharvest:sweet_berry_wine: nutrition 1, modifier 0(\.0)?, effects \[minecraft:instant_health amp 0 1t x1; hearthandharvest:tempting amp 0 3600t x1; brewinandchewin:intoxication amp 0 1800t x1; minecraft:nausea amp 0 100t x1\]
 
 ## SQ-HH-1115 | log matches `food hearthandharvest:glow_berry_wine: nutrition 1, modif
+@family server/blocks/farming
+@feature hearth_and_harvest
 > zq food hearthandharvest:glow_berry_wine
 > zq food hearthandharvest:melon_wine
 > zq food hearthandharvest:lemon_wine
@@ -129,14 +157,20 @@ expect food hearthandharvest:melon_wine: nutrition 1, modifier 0(\.0)?, effects 
 expect food hearthandharvest:lemon_wine: nutrition 1, modifier 0(\.0)?, effects \[minecraft:haste amp 0 1200t x1; minecraft:speed amp 0 1200t x0.5; brewinandchewin:intoxication amp 0 1800t x1; minecraft:nausea amp 0 100t x1\]
 
 ## SQ-HH-1116 | log matches `food hearthandharvest:moonshine: nutrition 1, modifier 0(
+@family server/blocks/farming
+@feature hearth_and_harvest
 > zq food hearthandharvest:moonshine
 expect food hearthandharvest:moonshine: nutrition 1, modifier 0(\.0)?, effects \[minecraft:strength amp 1 1200t x1; minecraft:slowness amp 1 1200t x1; brewinandchewin:intoxication amp 0 1800t x1; minecraft:nausea amp 0 100t x1\]
 
 ## SQ-HH-1117 | output has `food values set on 49 of 49 drinks` (the list length in `a
+@family server/load/food
+@feature hearth_and_harvest
 shell grep -h "alcohol" logs/kubejs/startup.log
 look output has `food values set on 49 of 49 drinks` (the list length in `alcohol_drinks.js`, with the 7 H&H wines); no `has no item_dict key`, no `could not set food`
 
 ## SQ-HH-1118 | log matches `item hearthandharvest:brine_bottle: class Item, max damag
+@family server/blocks/farming
+@feature hearth_and_harvest
 > zq item hearthandharvest:brine_bottle
 > zq item hearthandharvest:goat_milk_bucket
 > zq item hearthandharvest:pickled_carrots
@@ -147,14 +181,20 @@ expect item hearthandharvest:pickled_carrots: class LazyJarFoodItem
 expect item hearthandharvest:waffle: class BlockItem
 
 ## SQ-HH-1119 | log matches `itemtag forge:butter \(\d+\): .*hearthandharvest:butter`
+@family server/blocks/farming
+@feature hearth_and_harvest
 > zq itemtag forge:butter
 expect itemtag forge:butter \(\d+\): .*hearthandharvest:butter
 
 ## SQ-HH-1120 | log matches `itemtag forge:cheese .*hearthandharvest:goat_cheese_slice
+@family server/blocks/farming
+@feature hearth_and_harvest
 > zq itemtag forge:cheese
 expect itemtag forge:cheese .*hearthandharvest:goat_cheese_slice
 
 ## SQ-HH-1121 | log matches `itemtag forge:milk .*hearthandharvest:goat_milk_bucket.*h
+@family server/blocks/farming
+@feature hearth_and_harvest
 > zq itemtag forge:milk
 > zq itemtag forge:milk/milk_bottle
 > zq itemtag creativedelight:cow_milk
@@ -164,34 +204,46 @@ expect itemtag creativedelight:cow_milk .*minecraft:milk_bucket
 look log matches `itemtag forge:milk .*hearthandharvest:goat_milk_bucket.*hearthandharvest:goat_milk_bottle|itemtag forge:milk .*hearthandharvest:goat_milk_bottle.*hearthandharvest:goat_milk_bucket`; log matches `itemtag forge:milk/milk_bottle .*hearthandharvest:goat_milk_bottle`; log matches `itemtag creativedelight:cow_milk .*minecraft:milk_bucket`; `creativedelight:cow_milk` line does not contain `hearthandharvest:goat_milk`
 
 ## SQ-HH-1122 | log matches `itemtag hearthandharvest:cleavers \(5\): .*diamond_cleave
+@family server/blocks/farming
+@feature hearth_and_harvest
 > zq itemtag hearthandharvest:cleavers
 > zq itemtag forge:tools/knives
 expect itemtag hearthandharvest:cleavers \(5\): .*diamond_cleaver
 expect itemtag forge:tools/knives .*hearthandharvest:netherite_cleaver
 
 ## SQ-HH-1123 | log matches `itemtag hearthandharvest:bonemeal_substitutes \(2\): .*he
+@family server/blocks/farming
+@feature hearth_and_harvest
 > zq itemtag hearthandharvest:bonemeal_substitutes
 > zq itemtag forge:feathers
 expect itemtag hearthandharvest:bonemeal_substitutes \(2\): .*hearthandharvest:manure
 expect itemtag forge:feathers .*hearthandharvest:crow_feather
 
 ## SQ-HH-1124 | log matches `blocktag hearthandharvest:tappable \(3\): .*minecraft:spr
+@family server/blocks/farming
+@feature hearth_and_harvest
 > zq blocktag hearthandharvest:tappable
 expect blocktag hearthandharvest:tappable \(3\): .*minecraft:spruce_log.*
 
 ## SQ-HH-1125 | log matches `blocktag hearthandharvest:mineable_with_pitchfork .*minec
+@family server/blocks/farming
+@feature hearth_and_harvest
 > zq blocktag hearthandharvest:mineable_with_pitchfork
 expect blocktag hearthandharvest:mineable_with_pitchfork .*minecraft:hay_block
 expect blocktag hearthandharvest:mineable_with_pitchfork .*hearthandharvest:hay_rug
 expect blocktag hearthandharvest:mineable_with_pitchfork .*hearthandharvest:manure_block
 
 ## SQ-HH-1126 | log matches `blocktag hearthandharvest:pitchfork_grass \(4\): .*minecr
+@family server/blocks/farming
+@feature hearth_and_harvest
 > zq blocktag hearthandharvest:pitchfork_grass
 > zq blocktag hearthandharvest:pitchfork_crops
 expect blocktag hearthandharvest:pitchfork_grass \(4\): .*minecraft:fern
 expect blocktag hearthandharvest:pitchfork_crops \(4\): .*minecraft:wheat.*
 
 ## SQ-HH-1127 | log matches `etag hearthandharvest:can_be_butchered \(5\): .*minecraft
+@family server/blocks/farming
+@feature hearth_and_harvest
 > zhh1 etag hearthandharvest:can_be_butchered
 > zhh1 etag hearthandharvest:does_not_poop
 > zhh1 etag hearthandharvest:pinned_immune
@@ -202,16 +254,22 @@ expect etag hearthandharvest:pinned_immune \(4\): .*minecraft:allay
 expect etag forge:bosses .*minecraft:wither
 
 ## SQ-HH-1128 | log matches `fluidtag forge:milk .*hearthandharvest:goat_milk`
+@family server/blocks/farming
+@feature hearth_and_harvest
 > zhh1 fluidtag forge:milk
 expect fluidtag forge:milk .*hearthandharvest:goat_milk
 
 ## SQ-HH-1129 | log matches `blocktag minecraft:small_flowers .*hearthandharvest:light
+@family server/blocks/farming
+@feature hearth_and_harvest
 > zq blocktag minecraft:small_flowers
 > zq itemtag minecraft:flowers
 expect blocktag minecraft:small_flowers .*hearthandharvest:light_blue_mum
 expect itemtag minecraft:flowers .*hearthandharvest:pink_mum
 
 ## SQ-HH-1130 | log matches `compost hearthandharvest:manure: 0\.85`; log matches `com
+@family server/blocks/farming
+@feature hearth_and_harvest
 > zhh1 compost hearthandharvest:manure
 > zhh1 compost hearthandharvest:hops
 > zhh1 compost hearthandharvest:corn_husk
@@ -228,6 +286,8 @@ expect compost hearthandharvest:manure_bag: 1(\.0)?$
 expect compost hearthandharvest:corn_husk_bundle: 1(\.0)?$
 
 ## SQ-HH-1131 | log matches `burn hearthandharvest:manure: 200`; log matches `burn hea
+@family server/blocks/farming
+@feature hearth_and_harvest
 > zhh1 burn hearthandharvest:manure
 > zhh1 burn hearthandharvest:corn_husk_bundle
 > zhh1 burn hearthandharvest:oak_half_cabinet
@@ -238,27 +298,39 @@ expect burn hearthandharvest:oak_half_cabinet: 300
 expect burn hearthandharvest:crimson_half_cabinet: 0
 
 ## SQ-HH-1132 | log matches `creativedelight:shapeless/butter \{minecraft:crafting_sha
+@family server/blocks/farming
+@feature hearth_and_harvest
 > zq rdetail creativedelight:shapeless/butter
 expect creativedelight:shapeless/butter \{minecraft:crafting_shapeless\} -> 2 butter <- .*salt.*, .*milk
 
 ## SQ-HH-1133 | log matches `creativedelight:shapeless/chocolate_milk_bottle \{minecra
+@family server/blocks/farming
+@feature hearth_and_harvest
 > zq rdetail creativedelight:shapeless/chocolate_milk_bottle
 expect creativedelight:shapeless/chocolate_milk_bottle \{minecraft:crafting_shapeless\} -> 1 chocolate_milk_bottle <- farmersdelight:milk_bottle, minecraft:cocoa_beans, minecraft:sugar
 
 ## SQ-HH-1134 | log matches `creativedelight:shapeless/brine_bottle_from_water_bottle
+@family server/blocks/farming
+@feature hearth_and_harvest
 > zq rdetail creativedelight:shapeless/brine_bottle_from_water_bottle
 expect creativedelight:shapeless/brine_bottle_from_water_bottle \{minecraft:crafting_shapeless\} -> 1 brine_bottle <- .*potion.*, .*salt.*
 
 ## SQ-HH-1135 | log matches `creativedelight:fermenting/unripe_goat_cheese_wheel \{bre
+@family server/blocks/food
+@feature hearth_and_harvest
 > zq rdetail creativedelight:fermenting/unripe_goat_cheese_wheel
 expect creativedelight:fermenting/unripe_goat_cheese_wheel \{brewinandchewin:fermenting\} -> 1 unripe_goat_cheese_wheel <- .*salt.*
 
 ## SQ-HH-1136 | log matches `farmersdelightcutting/goat_cheese_wheel \{farmersdelight:
+@family server/blocks/food
+@feature hearth_and_harvest
 > zq rdetail creativedelight:farmersdelightcutting/goat_cheese_wheel
 expect farmersdelightcutting/goat_cheese_wheel \{farmersdelight:cutting\}
 expect results: 4 hearthandharvest:goat_cheese_slice @1
 
 ## SQ-HH-1137 | log matches `smelting/baked_apple_from_apple \{minecraft:smelting\} ->
+@family server/blocks/farming
+@feature hearth_and_harvest
 > zq rdetail creativedelight:smelting/baked_apple_from_apple
 > zq rdetail creativedelight:smoking/baked_apple_from_apple
 > zq rdetail creativedelight:campfirecooking/baked_apple_from_apple
@@ -267,43 +339,61 @@ expect smoking/baked_apple_from_apple \{minecraft:smoking\}
 expect campfirecooking/baked_apple_from_apple \{minecraft:campfire_cooking\}
 
 ## SQ-HH-1138 | log matches `smelting/raisins_from_red_grape .*-> 1 raisins`; log matc
+@family server/blocks/farming
+@feature hearth_and_harvest
 > zq rdetail creativedelight:smelting/raisins_from_red_grape
 > zq rdetail creativedelight:smelting/raisins_from_white_grape
 expect smelting/raisins_from_red_grape .*-> 1 raisins
 expect smelting/raisins_from_white_grape .*-> 1 raisins
 
 ## SQ-HH-1139 | log matches `farmersdelightcutting/sunflower_seeds \{farmersdelight:cu
+@family server/blocks/farming
+@feature hearth_and_harvest
 > zq rdetail creativedelight:farmersdelightcutting/sunflower_seeds
 expect farmersdelightcutting/sunflower_seeds \{farmersdelight:cutting\}
 expect results: 2 hearthandharvest:sunflower_seeds @1
 
 ## SQ-HH-1140 | log matches `pickling/pickled_carrots \{vintagedelight:fermenting\} ->
+@family server/blocks/farming
+@feature hearth_and_harvest
 > zq rdetail creativedelight:pickling/pickled_carrots
 > zq rdetail creativedelight:pickling/pickled_potatoes
 expect pickling/pickled_carrots \{vintagedelight:fermenting\} -> 1 pickled_carrots <- .*carrot.*, .*salt
 expect pickling/pickled_potatoes \{vintagedelight:fermenting\} -> 1 pickled_potatoes
 
 ## SQ-HH-1141 | log matches `creativedelight:baking/raisin_cookie \{\S+\} -> 12 raisin
+@family server/blocks/food
+@feature hearth_and_harvest
 > zq rdetail creativedelight:baking/raisin_cookie
 expect creativedelight:baking/raisin_cookie \{\S+\} -> 12 raisin_cookie <- creativeengineering:cookie_dough
 
 ## SQ-HH-1142 | log matches `creativedelight:baking/peanut_butter_cookie \{\S+\} -> 12
+@family server/blocks/food
+@feature hearth_and_harvest
 > zq rdetail creativedelight:baking/peanut_butter_cookie
 expect creativedelight:baking/peanut_butter_cookie \{\S+\} -> 12 peanut_butter_cookie <- creativeengineering:cookie_dough
 
 ## SQ-HH-1143 | log matches `creativedelight:baking/raspberry_pie \{\S+\} -> 1 raspber
+@family server/blocks/farming
+@feature hearth_and_harvest
 > zq rdetail creativedelight:baking/raspberry_pie
 expect creativedelight:baking/raspberry_pie \{\S+\} -> 1 raspberry_pie <- farmersdelight:pie_crust
 
 ## SQ-HH-1144 | log matches `creativedelight:baking/peanut_butter_pie \{\S+\} -> 1 pea
+@family server/blocks/farming
+@feature hearth_and_harvest
 > zq rdetail creativedelight:baking/peanut_butter_pie
 expect creativedelight:baking/peanut_butter_pie \{\S+\} -> 1 peanut_butter_pie <- farmersdelight:pie_crust
 
 ## SQ-HH-1145 | log matches `baking/grape_pie \{\S+\} -> 1 grape_pie <- farmersdelight
+@family server/blocks/farming
+@feature hearth_and_harvest
 > zq rdetail creativedelight:baking/grape_pie
 expect baking/grape_pie \{\S+\} -> 1 grape_pie <- farmersdelight:pie_crust, .*grape
 
 ## SQ-HH-1146 | log matches `farmersdelightcutting/raspberry_pie_slice_from_raspberry_
+@family server/blocks/farming
+@feature hearth_and_harvest
 > zq rdetail creativedelight:farmersdelightcutting/raspberry_pie_slice_from_raspberry_pie
 > zq rdetail creativedelight:shapeless/raspberry_pie_from_slices
 expect farmersdelightcutting/raspberry_pie_slice_from_raspberry_pie \{farmersdelight:cutting\}
@@ -311,6 +401,8 @@ expect results: 4 hearthandharvest:raspberry_pie_slice @1
 expect shapeless/raspberry_pie_from_slices \{minecraft:crafting_shapeless\} -> 1 raspberry_pie <- hearthandharvest:raspberry_pie_slice, hearthandharvest:raspberry_pie_slice, hearthandharvest:raspberry_pie_slice, hearthandharvest:raspberry_pie_slice
 
 ## SQ-HH-1147 | log matches `farmersdelightcutting/grape_pie_slice_from_grape_pie \{fa
+@family server/blocks/food
+@feature hearth_and_harvest
 > zq rdetail creativedelight:farmersdelightcutting/grape_pie_slice_from_grape_pie
 > zq rdetail creativedelight:shapeless/grape_pie_from_slices
 expect farmersdelightcutting/grape_pie_slice_from_grape_pie \{farmersdelight:cutting\}
@@ -318,6 +410,8 @@ expect results: 4 hearthandharvest:grape_pie_slice @1
 expect shapeless/grape_pie_from_slices \{minecraft:crafting_shapeless\} -> 1 grape_pie <- hearthandharvest:grape_pie_slice, hearthandharvest:grape_pie_slice, hearthandharvest:grape_pie_slice, hearthandharvest:grape_pie_slice
 
 ## SQ-HH-1148 | log matches `farmersdelightcutting/peanut_butter_pie_slice_from_peanut
+@family server/blocks/food
+@feature hearth_and_harvest
 > zq rdetail creativedelight:farmersdelightcutting/peanut_butter_pie_slice_from_peanut_butter_pie
 > zq rdetail creativedelight:shapeless/peanut_butter_pie_from_slices
 expect farmersdelightcutting/peanut_butter_pie_slice_from_peanut_butter_pie \{farmersdelight:cutting\}
@@ -325,6 +419,8 @@ expect results: 4 hearthandharvest:peanut_butter_pie_slice @1
 expect shapeless/peanut_butter_pie_from_slices \{minecraft:crafting_shapeless\} -> 1 peanut_butter_pie <- hearthandharvest:peanut_butter_pie_slice, hearthandharvest:peanut_butter_pie_slice, hearthandharvest:peanut_butter_pie_slice, hearthandharvest:peanut_butter_pie_slice
 
 ## SQ-HH-1149 | log matches `baking/croissant \{\S+\} -> 1 croissant <- .*dough.*, hea
+@family server/blocks/food
+@feature hearth_and_harvest
 > zq rdetail creativedelight:baking/croissant
 > zq rdetail creativedelight:baking/raspberry_scone
 > zq rdetail creativedelight:baking/cider_donut
@@ -333,180 +429,242 @@ expect baking/raspberry_scone \{\S+\} -> 1 raspberry_scone <- hearthandharvest:b
 expect baking/cider_donut \{\S+\} -> 2 cider_donut <- farmersdelight:apple_cider
 
 ## SQ-HH-1150 | log matches `creativedelight:farmersdelightcooking/candy_corn \{farmer
+@family server/blocks/food
+@feature hearth_and_harvest
 > zq rdetail creativedelight:farmersdelightcooking/candy_corn
 expect creativedelight:farmersdelightcooking/candy_corn \{farmersdelight:cooking\} -> 4 candy_corn <- corn_delight:corn_seeds, minecraft:orange_dye
 
 ## SQ-HH-1151 | log matches `creativedelight:farmersdelightcooking/waffle \{farmersdel
+@family server/blocks/food
+@feature hearth_and_harvest
 > zq rdetail creativedelight:farmersdelightcooking/waffle
 expect creativedelight:farmersdelightcooking/waffle \{farmersdelight:cooking\} -> 1 waffle <- rusticdelight:batter, rusticdelight:syrup
 
 ## SQ-HH-1152 | log matches `creativedelight:farmersdelightcooking/street_corn \{farme
+@family server/blocks/food
+@feature hearth_and_harvest
 > zq rdetail creativedelight:farmersdelightcooking/street_corn
 expect creativedelight:farmersdelightcooking/street_corn \{farmersdelight:cooking\} -> 1 street_corn <- corn_delight:grilled_corn, minecraft:blaze_powder
 
 ## SQ-HH-1153 | log matches `creativedelight:farmersdelightcooking/biscuits_and_gravy
+@family server/blocks/food
+@feature hearth_and_harvest
 > zq rdetail creativedelight:farmersdelightcooking/biscuits_and_gravy
 > zhh1 container creativedelight:farmersdelightcooking/biscuits_and_gravy
 expect creativedelight:farmersdelightcooking/biscuits_and_gravy \{farmersdelight:cooking\} -> 1 biscuits_and_gravy <- hearthandharvest:cooked_sausage
 expect container creativedelight:farmersdelightcooking/biscuits_and_gravy: minecraft:bowl
 
 ## SQ-HH-1154 | log matches `creativedelight:farmersdelightcooking/macaroni_and_cheese
+@family server/blocks/food
+@feature hearth_and_harvest
 > zq rdetail creativedelight:farmersdelightcooking/macaroni_and_cheese
 > zhh1 container creativedelight:farmersdelightcooking/macaroni_and_cheese
 expect creativedelight:farmersdelightcooking/macaroni_and_cheese \{farmersdelight:cooking\} -> 1 macaroni_and_cheese <- farmersdelight:raw_pasta
 expect container creativedelight:farmersdelightcooking/macaroni_and_cheese: minecraft:bowl
 
 ## SQ-HH-1155 | log matches `creativedelight:farmersdelightcooking/glazed_carrots \{fa
+@family server/blocks/food
+@feature hearth_and_harvest
 > zq rdetail creativedelight:farmersdelightcooking/glazed_carrots
 > zhh1 container creativedelight:farmersdelightcooking/glazed_carrots
 expect creativedelight:farmersdelightcooking/glazed_carrots \{farmersdelight:cooking\} -> 1 glazed_carrots <- .*carrot.*, .*carrot.*, rusticdelight:syrup
 expect container creativedelight:farmersdelightcooking/glazed_carrots: minecraft:bowl
 
 ## SQ-HH-1156 | log matches `creativedelight:farmersdelightcooking/tamale \{farmersdel
+@family server/blocks/food
+@feature hearth_and_harvest
 > zq rdetail creativedelight:farmersdelightcooking/tamale
 > zhh1 container creativedelight:farmersdelightcooking/tamale
 expect creativedelight:farmersdelightcooking/tamale \{farmersdelight:cooking\} -> 1 tamale <- .*
 expect container creativedelight:farmersdelightcooking/tamale: hearthandharvest:corn_husk
 
 ## SQ-HH-1157 | log matches `shapeless/biscuits_and_gravy_cooked_manual_only .*-> 1 bi
+@family server/blocks/food
+@feature hearth_and_harvest
 > zq rdetail creativedelight:shapeless/biscuits_and_gravy_cooked_manual_only
 > zq rdetail creativedelight:shapeless/hot_dog
 expect shapeless/biscuits_and_gravy_cooked_manual_only .*-> 1 biscuits_and_gravy <- hearthandharvest:cooked_sausage
 expect shapeless/hot_dog \{minecraft:crafting_shapeless\} -> 1 hot_dog <- hearthandharvest:cooked_sausage, .*bread
 
 ## SQ-HH-1158 | log matches `shapeless/hops_salad_manual_only .*-> 1 hops_salad <- hea
+@family server/blocks/farming
+@feature hearth_and_harvest
 > zq rdetail creativedelight:shapeless/hops_salad_manual_only
 > zq rdetail creativedelight:shapeless/trail_mix
 expect shapeless/hops_salad_manual_only .*-> 1 hops_salad <- hearthandharvest:hops, hearthandharvest:hops, rusticdelight:cooking_oil, .*salt.*, minecraft:bowl
 expect shapeless/trail_mix .*-> 1 trail_mix <- vintagedelight:roasted_peanut, hearthandharvest:raisins, minecraft:cocoa_beans
 
 ## SQ-HH-1159 | log matches `shapeless/paper_from_corn_husks .*-> 3 paper <- hearthand
+@family server/blocks/farming
+@feature hearth_and_harvest
 > zq rdetail creativedelight:shapeless/paper_from_corn_husks
 > zq rdetail creativedelight:shapeless/canvas_from_corn_husks
 expect shapeless/paper_from_corn_husks .*-> 3 paper <- hearthandharvest:corn_husk, hearthandharvest:corn_husk, hearthandharvest:corn_husk
 expect shapeless/canvas_from_corn_husks .*-> 2 canvas <- hearthandharvest:corn_husk
 
 ## SQ-HH-1160 | log matches `shaped/corn_husk_bundle \{minecraft:crafting_shaped\} ->
+@family server/blocks/farming
+@feature hearth_and_harvest
 > zq rdetail creativedelight:shaped/corn_husk_bundle
 > zq rdetail creativedelight:shapeless/corn_husk_bundle_unpack
 expect shaped/corn_husk_bundle \{minecraft:crafting_shaped\} -> 1 corn_husk_bundle
 expect shapeless/corn_husk_bundle_unpack \{minecraft:crafting_shapeless\} -> 9 corn_husk <- hearthandharvest:corn_husk_bundle
 
 ## SQ-HH-1161 | log matches `shaped/hops_bag \{minecraft:crafting_shaped\} -> 1 hops_b
+@family server/blocks/farming
+@feature hearth_and_harvest
 > zq rdetail creativedelight:shaped/hops_bag
 > zq rdetail creativedelight:shapeless/hops_bag_unpack
 expect shaped/hops_bag \{minecraft:crafting_shaped\} -> 1 hops_bag
 expect shapeless/hops_bag_unpack \{minecraft:crafting_shapeless\} -> 9 hops <- hearthandharvest:hops_bag
 
 ## SQ-HH-1162 | log matches `shaped/manure_bag \{minecraft:crafting_shaped\} -> 1 manu
+@family server/blocks/farming
+@feature hearth_and_harvest
 > zq rdetail creativedelight:shaped/manure_bag
 > zq rdetail creativedelight:shapeless/manure_bag_unpack
 expect shaped/manure_bag \{minecraft:crafting_shaped\} -> 1 manure_bag
 expect shapeless/manure_bag_unpack \{minecraft:crafting_shapeless\} -> 9 manure <- hearthandharvest:manure_bag
 
 ## SQ-HH-1163 | log matches `shaped/rope_coil \{minecraft:crafting_shaped\} -> 1 rope_
+@family server/blocks/farming
+@feature hearth_and_harvest
 > zq rdetail creativedelight:shaped/rope_coil
 > zq rdetail creativedelight:shapeless/rope_coil_unpack
 expect shaped/rope_coil \{minecraft:crafting_shaped\} -> 1 rope_coil
 expect shapeless/rope_coil_unpack \{minecraft:crafting_shapeless\} -> 9 rope <- hearthandharvest:rope_coil
 
 ## SQ-HH-1164 | log matches `shaped/spool \{minecraft:crafting_shaped\} -> 1 spool`; l
+@family server/blocks/farming
+@feature hearth_and_harvest
 > zq rdetail creativedelight:shaped/spool
 > zq rdetail creativedelight:shapeless/spool_unpack
 expect shaped/spool \{minecraft:crafting_shaped\} -> 1 spool
 expect shapeless/spool_unpack \{minecraft:crafting_shapeless\} -> 9 string <- hearthandharvest:spool
 
 ## SQ-HH-1165 | log matches `shaped/crimson_fungus_crate \{minecraft:crafting_shaped\}
+@family server/blocks/farming
+@feature hearth_and_harvest
 > zq rdetail creativedelight:shaped/crimson_fungus_crate
 > zq rdetail creativedelight:shapeless/crimson_fungus_crate_unpack
 expect shaped/crimson_fungus_crate \{minecraft:crafting_shaped\} -> 1 crimson_fungus_crate
 expect shapeless/crimson_fungus_crate_unpack \{minecraft:crafting_shapeless\} -> 9 crimson_fungus <- hearthandharvest:crimson_fungus_crate
 
 ## SQ-HH-1166 | log matches `shaped/warped_fungus_crate \{minecraft:crafting_shaped\}
+@family server/blocks/farming
+@feature hearth_and_harvest
 > zq rdetail creativedelight:shaped/warped_fungus_crate
 > zq rdetail creativedelight:shapeless/warped_fungus_crate_unpack
 expect shaped/warped_fungus_crate \{minecraft:crafting_shaped\} -> 1 warped_fungus_crate
 expect shapeless/warped_fungus_crate_unpack \{minecraft:crafting_shapeless\} -> 9 warped_fungus <- hearthandharvest:warped_fungus_crate
 
 ## SQ-HH-1167 | log matches `shaped/glistering_melon_crate \{minecraft:crafting_shaped
+@family server/blocks/farming
+@feature hearth_and_harvest
 > zq rdetail creativedelight:shaped/glistering_melon_crate
 > zq rdetail creativedelight:shapeless/glistering_melon_crate_unpack
 expect shaped/glistering_melon_crate \{minecraft:crafting_shaped\} -> 1 glistering_melon_crate
 expect shapeless/glistering_melon_crate_unpack \{minecraft:crafting_shapeless\} -> 9 glistering_melon_slice <- hearthandharvest:glistering_melon_crate
 
 ## SQ-HH-1168 | log matches `shaped/poisonous_potato_crate \{minecraft:crafting_shaped
+@family server/blocks/farming
+@feature hearth_and_harvest
 > zq rdetail creativedelight:shaped/poisonous_potato_crate
 > zq rdetail creativedelight:shapeless/poisonous_potato_crate_unpack
 expect shaped/poisonous_potato_crate \{minecraft:crafting_shaped\} -> 1 poisonous_potato_crate
 expect shapeless/poisonous_potato_crate_unpack \{minecraft:crafting_shapeless\} -> 9 poisonous_potato <- hearthandharvest:poisonous_potato_crate
 
 ## SQ-HH-1169 | log matches `shaped/rotten_tomato_crate \{minecraft:crafting_shaped\}
+@family server/blocks/farming
+@feature hearth_and_harvest
 > zq rdetail creativedelight:shaped/rotten_tomato_crate
 > zq rdetail creativedelight:shapeless/rotten_tomato_crate_unpack
 expect shaped/rotten_tomato_crate \{minecraft:crafting_shaped\} -> 1 rotten_tomato_crate
 expect shapeless/rotten_tomato_crate_unpack \{minecraft:crafting_shapeless\} -> 9 rotten_tomato <- hearthandharvest:rotten_tomato_crate
 
 ## SQ-HH-1170 | log matches `shapeless/hay_rug \{minecraft:crafting_shapeless\} -> 4 h
+@family server/blocks/farming
+@feature hearth_and_harvest
 > zq rdetail creativedelight:shapeless/hay_rug
 > zq rdetail creativedelight:shapeless/straw_rug
 expect shapeless/hay_rug \{minecraft:crafting_shapeless\} -> 4 hay_rug <- minecraft:hay_block, minecraft:hay_block
 expect shapeless/straw_rug .*-> 4 straw_rug <- farmersdelight:straw_bale, farmersdelight:straw_bale
 
 ## SQ-HH-1171 | log matches `shapeless/oak_cabinet_into_halves .*-> 2 oak_half_cabinet
+@family server/blocks/farming
+@feature hearth_and_harvest
 > zq rdetail creativedelight:shapeless/oak_cabinet_into_halves
 > zq rdetail creativedelight:shapeless/oak_cabinet_from_halves
 expect shapeless/oak_cabinet_into_halves .*-> 2 oak_half_cabinet <- farmersdelight:oak_cabinet, farmersdelight:oak_cabinet
 expect shapeless/oak_cabinet_from_halves .*-> 1 oak_cabinet <- hearthandharvest:oak_half_cabinet, hearthandharvest:oak_half_cabinet
 
 ## SQ-HH-1172 | log matches `shapeless/spruce_cabinet_into_halves .*-> 2 spruce_half_c
+@family server/blocks/farming
+@feature hearth_and_harvest
 > zq rdetail creativedelight:shapeless/spruce_cabinet_into_halves
 > zq rdetail creativedelight:shapeless/spruce_cabinet_from_halves
 expect shapeless/spruce_cabinet_into_halves .*-> 2 spruce_half_cabinet <- farmersdelight:spruce_cabinet, farmersdelight:spruce_cabinet
 expect shapeless/spruce_cabinet_from_halves .*-> 1 spruce_cabinet <- hearthandharvest:spruce_half_cabinet, hearthandharvest:spruce_half_cabinet
 
 ## SQ-HH-1173 | log matches `shapeless/birch_cabinet_into_halves .*-> 2 birch_half_cab
+@family server/blocks/farming
+@feature hearth_and_harvest
 > zq rdetail creativedelight:shapeless/birch_cabinet_into_halves
 > zq rdetail creativedelight:shapeless/birch_cabinet_from_halves
 expect shapeless/birch_cabinet_into_halves .*-> 2 birch_half_cabinet <- farmersdelight:birch_cabinet, farmersdelight:birch_cabinet
 expect shapeless/birch_cabinet_from_halves .*-> 1 birch_cabinet <- hearthandharvest:birch_half_cabinet, hearthandharvest:birch_half_cabinet
 
 ## SQ-HH-1174 | log matches `shapeless/jungle_cabinet_into_halves .*-> 2 jungle_half_c
+@family server/blocks/farming
+@feature hearth_and_harvest
 > zq rdetail creativedelight:shapeless/jungle_cabinet_into_halves
 > zq rdetail creativedelight:shapeless/jungle_cabinet_from_halves
 expect shapeless/jungle_cabinet_into_halves .*-> 2 jungle_half_cabinet <- farmersdelight:jungle_cabinet, farmersdelight:jungle_cabinet
 expect shapeless/jungle_cabinet_from_halves .*-> 1 jungle_cabinet <- hearthandharvest:jungle_half_cabinet, hearthandharvest:jungle_half_cabinet
 
 ## SQ-HH-1175 | log matches `shapeless/acacia_cabinet_into_halves .*-> 2 acacia_half_c
+@family server/blocks/farming
+@feature hearth_and_harvest
 > zq rdetail creativedelight:shapeless/acacia_cabinet_into_halves
 > zq rdetail creativedelight:shapeless/acacia_cabinet_from_halves
 expect shapeless/acacia_cabinet_into_halves .*-> 2 acacia_half_cabinet <- farmersdelight:acacia_cabinet, farmersdelight:acacia_cabinet
 expect shapeless/acacia_cabinet_from_halves .*-> 1 acacia_cabinet <- hearthandharvest:acacia_half_cabinet, hearthandharvest:acacia_half_cabinet
 
 ## SQ-HH-1176 | log matches `shapeless/dark_oak_cabinet_into_halves .*-> 2 dark_oak_ha
+@family server/blocks/farming
+@feature hearth_and_harvest
 > zq rdetail creativedelight:shapeless/dark_oak_cabinet_into_halves
 > zq rdetail creativedelight:shapeless/dark_oak_cabinet_from_halves
 expect shapeless/dark_oak_cabinet_into_halves .*-> 2 dark_oak_half_cabinet <- farmersdelight:dark_oak_cabinet, farmersdelight:dark_oak_cabinet
 expect shapeless/dark_oak_cabinet_from_halves .*-> 1 dark_oak_cabinet <- hearthandharvest:dark_oak_half_cabinet, hearthandharvest:dark_oak_half_cabinet
 
 ## SQ-HH-1177 | log matches `shapeless/mangrove_cabinet_into_halves .*-> 2 mangrove_ha
+@family server/blocks/farming
+@feature hearth_and_harvest
 > zq rdetail creativedelight:shapeless/mangrove_cabinet_into_halves
 > zq rdetail creativedelight:shapeless/mangrove_cabinet_from_halves
 expect shapeless/mangrove_cabinet_into_halves .*-> 2 mangrove_half_cabinet <- farmersdelight:mangrove_cabinet, farmersdelight:mangrove_cabinet
 expect shapeless/mangrove_cabinet_from_halves .*-> 1 mangrove_cabinet <- hearthandharvest:mangrove_half_cabinet, hearthandharvest:mangrove_half_cabinet
 
 ## SQ-HH-1178 | log matches `shapeless/crimson_cabinet_into_halves .*-> 2 crimson_half
+@family server/blocks/farming
+@feature hearth_and_harvest
 > zq rdetail creativedelight:shapeless/crimson_cabinet_into_halves
 > zq rdetail creativedelight:shapeless/crimson_cabinet_from_halves
 expect shapeless/crimson_cabinet_into_halves .*-> 2 crimson_half_cabinet <- farmersdelight:crimson_cabinet, farmersdelight:crimson_cabinet
 expect shapeless/crimson_cabinet_from_halves .*-> 1 crimson_cabinet <- hearthandharvest:crimson_half_cabinet, hearthandharvest:crimson_half_cabinet
 
 ## SQ-HH-1179 | log matches `shapeless/warped_cabinet_into_halves .*-> 2 warped_half_c
+@family server/blocks/farming
+@feature hearth_and_harvest
 > zq rdetail creativedelight:shapeless/warped_cabinet_into_halves
 > zq rdetail creativedelight:shapeless/warped_cabinet_from_halves
 expect shapeless/warped_cabinet_into_halves .*-> 2 warped_half_cabinet <- farmersdelight:warped_cabinet, farmersdelight:warped_cabinet
 expect shapeless/warped_cabinet_from_halves .*-> 1 warped_cabinet <- hearthandharvest:warped_half_cabinet, hearthandharvest:warped_half_cabinet
 
 ## SQ-HH-1180 | log matches `recipes matching cabinet_into_halves: 9`; log matches `ma
+@family server/blocks/food
+@feature hearth_and_harvest
 > zq recipes cabinet_into_halves
 > zq makes hearthandharvest:cherry_half_cabinet
 expect recipes matching cabinet_into_halves: 9
@@ -514,54 +672,72 @@ expect makes hearthandharvest:cherry_half_cabinet: 0
 look log matches `recipes matching cabinet_into_halves: 9`; log matches `makes hearthandharvest:cherry_half_cabinet: 0` (HNH-24 is stale here: no cherry half cabinet exists, cherry, bamboo and palm dropped, N17; "cherry uses Vinery's cabinet" no longer applies)
 
 ## SQ-HH-1181 | log matches `shapeless/white_dye_from_mum .*-> 1 white_dye <- hearthan
+@family server/blocks/farming
+@feature hearth_and_harvest
 > zq rdetail creativedelight:shapeless/white_dye_from_mum
 > zq rdetail creativedelight:farmersdelightcutting/white_mum
 expect shapeless/white_dye_from_mum .*-> 1 white_dye <- hearthandharvest:white_mum
 expect results: 2 minecraft:white_dye @1
 
 ## SQ-HH-1182 | log matches `shapeless/red_dye_from_mum .*-> 1 red_dye <- hearthandhar
+@family server/blocks/farming
+@feature hearth_and_harvest
 > zq rdetail creativedelight:shapeless/red_dye_from_mum
 > zq rdetail creativedelight:farmersdelightcutting/red_mum
 expect shapeless/red_dye_from_mum .*-> 1 red_dye <- hearthandharvest:red_mum
 expect results: 2 minecraft:red_dye @1
 
 ## SQ-HH-1183 | log matches `shapeless/orange_dye_from_mum .*-> 1 orange_dye <- hearth
+@family server/blocks/farming
+@feature hearth_and_harvest
 > zq rdetail creativedelight:shapeless/orange_dye_from_mum
 > zq rdetail creativedelight:farmersdelightcutting/orange_mum
 expect shapeless/orange_dye_from_mum .*-> 1 orange_dye <- hearthandharvest:orange_mum
 expect results: 2 minecraft:orange_dye @1
 
 ## SQ-HH-1184 | log matches `shapeless/yellow_dye_from_mum .*-> 1 yellow_dye <- hearth
+@family server/blocks/farming
+@feature hearth_and_harvest
 > zq rdetail creativedelight:shapeless/yellow_dye_from_mum
 > zq rdetail creativedelight:farmersdelightcutting/yellow_mum
 expect shapeless/yellow_dye_from_mum .*-> 1 yellow_dye <- hearthandharvest:yellow_mum
 expect results: 2 minecraft:yellow_dye @1
 
 ## SQ-HH-1185 | log matches `shapeless/light_blue_dye_from_mum .*-> 1 light_blue_dye <
+@family server/blocks/farming
+@feature hearth_and_harvest
 > zq rdetail creativedelight:shapeless/light_blue_dye_from_mum
 > zq rdetail creativedelight:farmersdelightcutting/light_blue_mum
 expect shapeless/light_blue_dye_from_mum .*-> 1 light_blue_dye <- hearthandharvest:light_blue_mum
 expect results: 2 minecraft:light_blue_dye @1
 
 ## SQ-HH-1186 | log matches `shapeless/blue_dye_from_mum .*-> 1 blue_dye <- hearthandh
+@family server/blocks/farming
+@feature hearth_and_harvest
 > zq rdetail creativedelight:shapeless/blue_dye_from_mum
 > zq rdetail creativedelight:farmersdelightcutting/blue_mum
 expect shapeless/blue_dye_from_mum .*-> 1 blue_dye <- hearthandharvest:blue_mum
 expect results: 2 minecraft:blue_dye @1
 
 ## SQ-HH-1187 | log matches `shapeless/purple_dye_from_mum .*-> 1 purple_dye <- hearth
+@family server/blocks/farming
+@feature hearth_and_harvest
 > zq rdetail creativedelight:shapeless/purple_dye_from_mum
 > zq rdetail creativedelight:farmersdelightcutting/purple_mum
 expect shapeless/purple_dye_from_mum .*-> 1 purple_dye <- hearthandharvest:purple_mum
 expect results: 2 minecraft:purple_dye @1
 
 ## SQ-HH-1188 | log matches `shapeless/pink_dye_from_mum .*-> 1 pink_dye <- hearthandh
+@family server/blocks/farming
+@feature hearth_and_harvest
 > zq rdetail creativedelight:shapeless/pink_dye_from_mum
 > zq rdetail creativedelight:farmersdelightcutting/pink_mum
 expect shapeless/pink_dye_from_mum .*-> 1 pink_dye <- hearthandharvest:pink_mum
 expect results: 2 minecraft:pink_dye @1
 
 ## SQ-HH-1189 | log matches `shaped/flint_cleaver \{minecraft:crafting_shaped\} -> 1 f
+@family server/blocks/gear
+@feature hearth_and_harvest
 > zq rdetail creativedelight:shaped/flint_cleaver
 > zq rdetail creativedelight:shaped/iron_cleaver
 > zq rdetail creativedelight:shaped/golden_cleaver
@@ -574,6 +750,8 @@ expect shaped/diamond_cleaver .*-> 1 diamond_cleaver
 expect smithing/netherite_cleaver .*-> 1 netherite_cleaver
 
 ## SQ-HH-1190 | log matches `shapeless/sausage_from_beef .*-> 3 raw_sausage <- heartha
+@family server/blocks/farming
+@feature hearth_and_harvest
 > zq rdetail creativedelight:shapeless/sausage_from_beef
 > zq rdetail creativedelight:shapeless/sausage_from_porkchop
 > zq rdetail creativedelight:shapeless/sausage_from_mutton
@@ -586,6 +764,8 @@ expect shapeless/sausage_from_chicken .*-> 1 raw_sausage
 expect shapeless/sausage_from_rabbit .*-> 1 raw_sausage
 
 ## SQ-HH-1191 | log matches `smelting/cooked_sausage_from_raw_sausage .*-> 1 cooked_sa
+@family server/blocks/food
+@feature hearth_and_harvest
 > zq rdetail creativedelight:smelting/cooked_sausage_from_raw_sausage
 > zq rdetail creativedelight:smoking/cooked_sausage_from_raw_sausage
 > zq rdetail creativedelight:campfirecooking/cooked_sausage_from_raw_sausage
@@ -594,72 +774,104 @@ expect smoking/cooked_sausage_from_raw_sausage
 expect campfirecooking/cooked_sausage_from_raw_sausage
 
 ## SQ-HH-1192 | log matches `shaped/pitchfork \{minecraft:crafting_shaped\} -> 1 pitch
+@family server/blocks/gear
+@feature hearth_and_harvest
 > zq rdetail creativedelight:shaped/pitchfork
 > zq item hearthandharvest:pitchfork
 expect shaped/pitchfork \{minecraft:crafting_shaped\} -> 1 pitchfork
 expect item hearthandharvest:pitchfork: class PitchforkItem, max damage 250, max stack 1
 
 ## SQ-HH-1193 | log matches `shaped/tree_tapper \{minecraft:crafting_shaped\} -> 1 tre
+@family server/blocks/farming
+@feature hearth_and_harvest
 > zq rdetail creativedelight:shaped/tree_tapper
 expect shaped/tree_tapper \{minecraft:crafting_shaped\} -> 1 tree_tapper
 
 ## SQ-HH-1194 | log matches `creativedelight:apple_fermenting/blueberry_juice \{vinery
+@family server/blocks/farming
+@feature hearth_and_harvest
 > zq rdetail creativedelight:apple_fermenting/blueberry_juice
 expect creativedelight:apple_fermenting/blueberry_juice \{vinery:apple_fermenting\} -> 1 blueberry_juice
 
 ## SQ-HH-1195 | log matches `creativedelight:apple_fermenting/raspberry_juice \{vinery
+@family server/blocks/farming
+@feature hearth_and_harvest
 > zq rdetail creativedelight:apple_fermenting/raspberry_juice
 expect creativedelight:apple_fermenting/raspberry_juice \{vinery:apple_fermenting\} -> 1 raspberry_juice
 
 ## SQ-HH-1196 | log matches `creativedelight:apple_fermenting/cherry_juice \{vinery:ap
+@family server/blocks/farming
+@feature hearth_and_harvest
 > zq rdetail creativedelight:apple_fermenting/cherry_juice
 expect creativedelight:apple_fermenting/cherry_juice \{vinery:apple_fermenting\} -> 1 cherry_juice
 
 ## SQ-HH-1197 | log matches `creativedelight:apple_fermenting/sweet_berry_juice \{vine
+@family server/blocks/farming
+@feature hearth_and_harvest
 > zq rdetail creativedelight:apple_fermenting/sweet_berry_juice
 expect creativedelight:apple_fermenting/sweet_berry_juice \{vinery:apple_fermenting\} -> 1 sweet_berry_juice
 
 ## SQ-HH-1198 | log matches `creativedelight:apple_fermenting/glow_berry_juice \{viner
+@family server/blocks/farming
+@feature hearth_and_harvest
 > zq rdetail creativedelight:apple_fermenting/glow_berry_juice
 expect creativedelight:apple_fermenting/glow_berry_juice \{vinery:apple_fermenting\} -> 1 glow_berry_juice
 
 ## SQ-HH-1199 | log matches `creativedelight:wine_fermentation/blueberry_wine \{vinery
+@family server/blocks/farming
+@feature hearth_and_harvest
 > zq rdetail creativedelight:wine_fermentation/blueberry_wine
 expect creativedelight:wine_fermentation/blueberry_wine \{vinery:wine_fermentation\} -> 1 blueberry_wine
 
 ## SQ-HH-1200 | log matches `creativedelight:wine_fermentation/raspberry_wine \{vinery
+@family server/blocks/farming
+@feature hearth_and_harvest
 > zq rdetail creativedelight:wine_fermentation/raspberry_wine
 expect creativedelight:wine_fermentation/raspberry_wine \{vinery:wine_fermentation\} -> 1 raspberry_wine
 
 ## SQ-HH-1201 | log matches `creativedelight:wine_fermentation/sweet_berry_wine \{vine
+@family server/blocks/farming
+@feature hearth_and_harvest
 > zq rdetail creativedelight:wine_fermentation/sweet_berry_wine
 expect creativedelight:wine_fermentation/sweet_berry_wine \{vinery:wine_fermentation\} -> 1 sweet_berry_wine
 
 ## SQ-HH-1202 | log matches `creativedelight:wine_fermentation/glow_berry_wine \{viner
+@family server/blocks/farming
+@feature hearth_and_harvest
 > zq rdetail creativedelight:wine_fermentation/glow_berry_wine
 expect creativedelight:wine_fermentation/glow_berry_wine \{vinery:wine_fermentation\} -> 1 glow_berry_wine
 
 ## SQ-HH-1203 | log matches `creativedelight:wine_fermentation/melon_wine \{vinery:win
+@family server/blocks/farming
+@feature hearth_and_harvest
 > zq rdetail creativedelight:wine_fermentation/melon_wine
 expect creativedelight:wine_fermentation/melon_wine \{vinery:wine_fermentation\} -> 1 melon_wine
 
 ## SQ-HH-1204 | log matches `creativedelight:wine_fermentation/lemon_wine \{vinery:win
+@family server/blocks/farming
+@feature hearth_and_harvest
 > zq rdetail creativedelight:wine_fermentation/lemon_wine
 expect creativedelight:wine_fermentation/lemon_wine \{vinery:wine_fermentation\} -> 1 lemon_wine
 
 ## SQ-HH-1205 | log matches `fermenting/root_beer \{brewinandchewin:fermenting\} -> 1
+@family server/blocks/food
+@feature hearth_and_harvest
 > zq rdetail creativedelight:fermenting/root_beer
 > zq rdetail creativedelight:fermenting/moonshine
 expect fermenting/root_beer \{brewinandchewin:fermenting\} -> 1 root_beer <- minecraft:hanging_roots, minecraft:hanging_roots, minecraft:sugar
 expect fermenting/moonshine \{brewinandchewin:fermenting\} -> 1 moonshine <- creativeengineering:cornmeal, creativeengineering:cornmeal, minecraft:sugar
 
 ## SQ-HH-1206 | log matches `fermenting/brine_bottle_keg \{brewinandchewin:fermenting\
+@family server/blocks/food
+@feature hearth_and_harvest
 > zq rdetail creativedelight:fermenting/brine_bottle_keg
 > zq rdetail creativedelight:createmixing/brine_mixing
 expect fermenting/brine_bottle_keg \{brewinandchewin:fermenting\} -> 1 brine_bottle <- .*salt
 expect brine_mixing \{create:mixing\}
 
 ## SQ-HH-1207 | log matches `shaped/manure_block .*-> 1 manure_block`; log matches `sh
+@family server/blocks/farming
+@feature hearth_and_harvest
 > zq rdetail creativedelight:shaped/manure_block
 > zq rdetail creativedelight:shapeless/wet_manure_bricks_from_straw
 > zq rdetail creativedelight:shaped/manure_bricks
@@ -668,12 +880,16 @@ expect shapeless/wet_manure_bricks_from_straw .*-> 2 wet_manure_brick <- farmers
 expect shaped/manure_bricks .*-> 1 manure_bricks
 
 ## SQ-HH-1208 | log matches `smelting/manure_brick \{minecraft:smelting\} -> 1 manure_
+@family server/blocks/farming
+@feature hearth_and_harvest
 > zq rdetail creativedelight:smelting/manure_brick
 > zq rdetail creativedelight:smelting/polished_manure
 expect smelting/manure_brick \{minecraft:smelting\} -> 1 manure_brick <- hearthandharvest:wet_manure_brick
 expect smelting/polished_manure \{minecraft:smelting\} -> 1 polished_manure <- hearthandharvest:manure_block
 
 ## SQ-HH-1209 | log matches `shaped/manure_brick_slab .*-> 6 manure_brick_slab <- hear
+@family server/blocks/farming
+@feature hearth_and_harvest
 > zq rdetail creativedelight:shaped/manure_brick_slab
 > zq rdetail creativedelight:shaped/manure_brick_stairs
 > zq rdetail creativedelight:shaped/manure_brick_wall
@@ -682,6 +898,8 @@ expect shaped/manure_brick_stairs .*-> 4 manure_brick_stairs
 expect shaped/manure_brick_wall .*-> 6 manure_brick_wall
 
 ## SQ-HH-1210 | log matches `stonecutting/manure_brick_slab_stonecutting .*-> 2 manure
+@family server/blocks/food
+@feature hearth_and_harvest
 > zq rdetail creativedelight:stonecutting/manure_brick_slab_stonecutting
 > zq rdetail creativedelight:stonecutting/manure_brick_stairs_stonecutting
 > zq rdetail creativedelight:stonecutting/manure_brick_wall_stonecutting
@@ -690,6 +908,8 @@ expect stonecutting/manure_brick_stairs_stonecutting .*-> 1 manure_brick_stairs
 expect stonecutting/manure_brick_wall_stonecutting .*-> 1 manure_brick_wall
 
 ## SQ-HH-1211 | log matches `shaped/polished_manure_slab .*-> 6 polished_manure_slab <
+@family server/blocks/farming
+@feature hearth_and_harvest
 > zq rdetail creativedelight:shaped/polished_manure_slab
 > zq rdetail creativedelight:shaped/polished_manure_stairs
 > zq rdetail creativedelight:shaped/polished_manure_wall
@@ -698,6 +918,8 @@ expect shaped/polished_manure_stairs .*-> 4 polished_manure_stairs
 expect shaped/polished_manure_wall .*-> 6 polished_manure_wall
 
 ## SQ-HH-1212 | log matches `stonecutting/polished_manure_slab_stonecutting .*-> 2 pol
+@family server/blocks/food
+@feature hearth_and_harvest
 > zq rdetail creativedelight:stonecutting/polished_manure_slab_stonecutting
 > zq rdetail creativedelight:stonecutting/polished_manure_stairs_stonecutting
 > zq rdetail creativedelight:stonecutting/polished_manure_wall_stonecutting
@@ -706,10 +928,14 @@ expect stonecutting/polished_manure_stairs_stonecutting .*-> 1 polished_manure_s
 expect stonecutting/polished_manure_wall_stonecutting .*-> 1 polished_manure_wall
 
 ## SQ-HH-1213 | log matches `polished_manure_from_bricks_stonecutting .*-> 1 polished_
+@family server/blocks/food
+@feature hearth_and_harvest
 > zq rdetail creativedelight:stonecutting/polished_manure_from_bricks_stonecutting
 expect polished_manure_from_bricks_stonecutting .*-> 1 polished_manure <- hearthandharvest:manure_bricks
 
 ## SQ-HH-1214 | log matches `rdetail\+ creativedelight:createcrushing/corn_husk_cornme
+@family server/blocks/farming
+@feature hearth_and_harvest
 > zq rdetail creativedelight:createcrushing/corn_husk_cornmeal
 > zq rdetail creativedelight:createmilling/corn_husk_cornmeal
 > zq recipes mortar/corn_husk_cornmeal
@@ -718,6 +944,8 @@ expect rdetail\+ creativedelight:createmilling/corn_husk_cornmeal results: 1 cre
 expect recipes matching mortar/corn_husk_cornmeal: 0
 
 ## SQ-HH-1215 | log matches `farmersdelightcutting/corn_kernels results: 4 corn_deligh
+@family server/blocks/food
+@feature hearth_and_harvest
 > zq rdetail creativedelight:farmersdelightcutting/corn_kernels
 > zq rdetail creativedelight:createcrushing/corn_cornmeal
 > zq rdetail creativedelight:createmilling/corn_cornmeal
@@ -726,11 +954,15 @@ expect createcrushing/corn_cornmeal results:.* 1 hearthandharvest:corn_husk @0\.
 expect createmilling/corn_cornmeal results:.* 1 hearthandharvest:corn_husk @0\.25
 
 ## SQ-HH-1216 | log matches `uses hearthandharvest:manure: \d+ alone`; log has no `bot
+@family server/blocks/farming
+@feature hearth_and_harvest
 > zq uses hearthandharvest:manure
 expect uses hearthandharvest:manure: \d+ alone
 look log matches `uses hearthandharvest:manure: \d+ alone`; log has no `botanypots`; log has no `botany_pots` (N26-4); output names the organic compost and IE cloche fertilizer lines
 
 ## SQ-HH-1217 | log matches `interact bot1 mgoat1: CONSUME, hand hearthandharvest:goat
+@family server/player/farming
+@feature hearth_and_harvest
 > forceload add 3000 3000
 > pbot spawn bot1 3000 -60 3000 minecraft:overworld survival
 > effect clear bot1
@@ -743,6 +975,8 @@ sleep 1
 expect interact bot1 mgoat1: CONSUME, hand hearthandharvest:goat_milk_bottle x1
 
 ## SQ-HH-1218 | log matches `interact bot1 mgoat2: CONSUME, hand hearthandharvest:goat
+@family server/player/farming
+@feature hearth_and_harvest
 > forceload add 3048 3000
 > pbot spawn bot1 3048 -60 3000 minecraft:overworld survival
 > effect clear bot1
@@ -755,6 +989,8 @@ sleep 1
 expect interact bot1 mgoat2: CONSUME, hand hearthandharvest:goat_milk_bucket x1
 
 ## SQ-HH-1219 | log matches `interact bot1 mgoat3: \w+, hand minecraft:glass_bottle x1
+@family server/player/mobs
+@feature hearth_and_harvest
 > forceload add 3096 3000
 > pbot spawn bot1 3096 -60 3000 minecraft:overworld survival
 > effect clear bot1
@@ -767,6 +1003,8 @@ sleep 1
 expect interact bot1 mgoat3: \w+, hand minecraft:glass_bottle x1
 
 ## SQ-HH-1220 | log matches `interact bot1 mcow1: CONSUME, hand farmersdelight:milk_bo
+@family server/player/farming
+@feature hearth_and_harvest
 > forceload add 3144 3000
 > pbot spawn bot1 3144 -60 3000 minecraft:overworld survival
 > effect clear bot1
@@ -779,6 +1017,8 @@ sleep 1
 expect interact bot1 mcow1: CONSUME, hand farmersdelight:milk_bottle x1
 
 ## SQ-HH-1221 | log matches `interact bot1 mcow2: \w+, hand minecraft:glass_bottle x1`
+@family server/player/farming
+@feature hearth_and_harvest
 > forceload add 3192 3000
 > pbot spawn bot1 3192 -60 3000 minecraft:overworld survival
 > effect clear bot1
@@ -791,6 +1031,8 @@ sleep 1
 expect interact bot1 mcow2: \w+, hand minecraft:glass_bottle x1
 
 ## SQ-HH-1222 | log matches `interact bot1 mmoo1: CONSUME, hand farmersdelight:milk_bo
+@family server/player/farming
+@feature hearth_and_harvest
 > forceload add 3240 3000
 > pbot spawn bot1 3240 -60 3000 minecraft:overworld survival
 > effect clear bot1
@@ -803,6 +1045,8 @@ sleep 1
 expect interact bot1 mmoo1: CONSUME, hand farmersdelight:milk_bottle x1
 
 ## SQ-HH-1223 | log matches `interact bot1 mcow3: \w+, hand minecraft:milk_bucket x1`
+@family server/player/farming
+@feature hearth_and_harvest
 > forceload add 3288 3000
 > pbot spawn bot1 3288 -60 3000 minecraft:overworld survival
 > effect clear bot1
@@ -815,6 +1059,8 @@ sleep 1
 expect interact bot1 mcow3: \w+, hand minecraft:milk_bucket x1
 
 ## SQ-HH-1224 | log matches `interact bot1 pl1: CONSUME`; log matches `drops .*minecra
+@family server/entities/farming
+@feature hearth_and_harvest
 > forceload add 3336 3000
 > pbot spawn bot1 3336 -60 3000 minecraft:overworld survival
 > effect clear bot1
@@ -832,6 +1078,8 @@ expect drops .*minecraft:feather x1
 expect has the following entity data: \d+L
 
 ## SQ-HH-1225 | count `drops .*minecraft:feather x1` == 2; count `drops .*: none` == 1
+@family server/entities/farming
+@feature hearth_and_harvest
 > kill @e[tag=pl2]
 sleep 2
 > kill @e[type=minecraft:item]
@@ -858,6 +1106,8 @@ expect interact bot1 pl2: FAIL
 look count `drops .*minecraft:feather x1` == 2; count `drops .*: none` == 1; log matches `interact bot1 pl2: FAIL` (the cooldown read)
 
 ## SQ-HH-1226 | log matches `drops .*minecraft:feather x1`; log matches `bot1 has the
+@family server/player/farming
+@feature hearth_and_harvest
 > forceload add 3432 3000
 > pbot spawn bot1 3432 -60 3000 minecraft:overworld survival
 > effect clear bot1
@@ -877,6 +1127,8 @@ expect bot1 has the following entity data: 1$
 expect has the following entity data: 4\.0f
 
 ## SQ-HH-1227 | log matches `drops .*: none`
+@family server/entities/farming
+@feature hearth_and_harvest
 > forceload add 3000 3048
 > pbot spawn bot1 3000 -60 3048 minecraft:overworld survival
 > effect clear bot1
@@ -891,6 +1143,8 @@ sleep 1
 expect drops .*: none
 
 ## SQ-HH-1228 | log matches `interact bot1 pl5: \w+, hand minecraft:wheat_seeds x7`; l
+@family server/player/farming
+@feature hearth_and_harvest
 > forceload add 3048 3048
 > pbot spawn bot1 3048 -60 3048 minecraft:overworld survival
 > effect clear bot1
@@ -908,6 +1162,8 @@ expect has the following entity data: [1-9]\d\d
 expect drops .*: none
 
 ## SQ-HH-1229 | log matches `pluck 400: feathers 400, damaged (7\d|8\d|9\d|1[0-2]\d|13
+@family server/data/farming
+@feature hearth_and_harvest
 > forceload add 3096 3048
 > pbot spawn bot1 3096 -60 3048 minecraft:overworld survival
 > effect clear bot1
@@ -918,30 +1174,40 @@ sleep 3
 expect pluck 400: feathers 400, damaged (7\d|8\d|9\d|1[0-2]\d|130)
 
 ## SQ-HH-1230 | log matches `litter minecraft:pig x300: babies \d+, extra (7[5-9]|[89]
+@family server/blocks/mobs
+@feature hearth_and_harvest
 > forceload add 3144 3048
 sleep 3
 > zhh1 litter 3144 -60 3048 minecraft:pig 300
 expect litter minecraft:pig x300: babies \d+, extra (7[5-9]|[89]\d|1[01]\d|12[0-5])$
 
 ## SQ-HH-1231 | log matches `litter minecraft:rabbit x300: babies \d+, extra (7[5-9]|[
+@family server/blocks/farming
+@feature hearth_and_harvest
 > forceload add 3192 3048
 sleep 3
 > zhh1 litter 3192 -60 3048 minecraft:rabbit 300
 expect litter minecraft:rabbit x300: babies \d+, extra (7[5-9]|[89]\d|1[01]\d|12[0-5])$
 
 ## SQ-HH-1232 | log matches `litter minecraft:pig x300 truffle: babies \d+, extra (33[
+@family server/blocks/mobs
+@feature hearth_and_harvest
 > forceload add 3240 3048
 sleep 3
 > zhh1 litter 3240 -60 3048 minecraft:pig 300 truffle
 expect litter minecraft:pig x300 truffle: babies \d+, extra (33[5-9]|3[4-9]\d|4[01]\d|42[0-5])$
 
 ## SQ-HH-1233 | log matches `litter minecraft:sheep x100: babies 100, extra 0$`
+@family server/blocks/mobs
+@feature hearth_and_harvest
 > forceload add 3288 3048
 sleep 3
 > zhh1 litter 3288 -60 3048 minecraft:sheep 100
 expect litter minecraft:sheep x100: babies 100, extra 0$
 
 ## SQ-HH-1234 | count `drops .*: none` == 1 (the 580-tick read), count `drops .*hearth
+@family server/player/farming
+@feature hearth_and_harvest
 > kill @e[tag=mn1]
 sleep 2
 > kill @e[type=minecraft:item]
@@ -963,6 +1229,8 @@ sleep 3
 look count `drops .*: none` == 1 (the 580-tick read), count `drops .*hearthandharvest:manure x1` == 1 (the 1210-tick read); log has no `Error occurred while handling event`
 
 ## SQ-HH-1235 | log matches `drops .*: none`
+@family server/player/farming
+@feature hearth_and_harvest
 > kill @e[tag=mn2]
 sleep 2
 > kill @e[type=minecraft:item]
@@ -981,6 +1249,8 @@ sleep 3
 expect drops .*: none
 
 ## SQ-HH-1236 | count `drops .*hearthandharvest:manure x1` == 1; count `drops .*: none
+@family server/player/farming
+@feature hearth_and_harvest
 > kill @e[tag=mn3]
 sleep 2
 > kill @e[type=minecraft:item]
@@ -1004,6 +1274,8 @@ sleep 3
 look count `drops .*hearthandharvest:manure x1` == 1; count `drops .*: none` == 1 (in love still: the third feed is refused)
 
 ## SQ-HH-1237 | log matches `drops .*hearthandharvest:manure x1`
+@family server/entities/farming
+@feature hearth_and_harvest
 > kill @e[tag=mn4]
 > forceload add 3000 3096
 > pbot spawn bot1 3000 -60 3096 minecraft:overworld survival
@@ -1019,6 +1291,8 @@ sleep 3
 expect drops .*hearthandharvest:manure x1
 
 ## SQ-HH-1238 | log matches `drops 3054 -60 3098: none`; log matches `drops 3042 -60 3
+@family server/player/farming
+@feature hearth_and_harvest
 > kill @e[tag=mn6]
 > kill @e[tag=mn7]
 sleep 2
@@ -1043,6 +1317,8 @@ expect drops 3042 -60 3098: none
 look log matches `drops 3054 -60 3098: none`; log matches `drops 3042 -60 3098: none` (named cow, baby cow)
 
 ## SQ-HH-1239 | log matches `drops .*: none`
+@family server/player/farming
+@feature hearth_and_harvest
 > kill @e[tag=mn8]
 sleep 2
 > kill @e[type=minecraft:item]
@@ -1061,6 +1337,8 @@ sleep 3
 expect drops .*: none
 
 ## SQ-HH-1240 | log matches `Test failed`; log matches `bot1 has the following entity
+@family server/player/farming
+@feature hearth_and_harvest
 > forceload add 3144 3096
 > pbot spawn bot1 3144 -60 3096 minecraft:overworld survival
 > effect clear bot1
@@ -1077,6 +1355,8 @@ expect Test failed
 expect bot1 has the following entity data: 3b
 
 ## SQ-HH-1241 | log matches `fx mn9: .*hearthandharvest:pungent 0 \d\d`; log matches `
+@family server/player/farming
+@feature hearth_and_harvest
 > forceload add 3192 3096
 > pbot spawn bot1 3192 -60 3096 minecraft:overworld survival
 > effect clear bot1
@@ -1095,6 +1375,8 @@ expect fx mn9: .*minecraft:poison 0 \d\d
 expect bot1 has the following entity data: 3b
 
 ## SQ-HH-1242 | log matches `Test failed`
+@family server/player/farming
+@feature hearth_and_harvest
 > forceload add 3240 3096
 > pbot spawn bot1 3240 -60 3096 minecraft:overworld survival
 > effect clear bot1
@@ -1110,6 +1392,8 @@ sleep 3
 expect Test failed
 
 ## SQ-HH-1243 | log matches `kill minecraft:cow x20 held hearthandharvest:iron_cleaver
+@family server/blocks/farming
+@feature hearth_and_harvest
 > forceload add 3288 3096
 sleep 3
 > zact kill 3288 -60 3096 minecraft:cow 20 hearthandharvest:iron_cleaver
@@ -1117,6 +1401,8 @@ expect kill minecraft:cow x20 held hearthandharvest:iron_cleaver dead 20: minecr
 look log matches `kill minecraft:cow x20 held hearthandharvest:iron_cleaver dead 20: minecraft:beef x(4[5-9]|[5-8]\d|90)$`; log has no `kill minecraft:cow x20.*leather`
 
 ## SQ-HH-1244 | log matches `kill minecraft:cow x20 held none dead 20: .*minecraft:bee
+@family server/blocks/farming
+@feature hearth_and_harvest
 > forceload add 3336 3096
 sleep 3
 > zact kill 3336 -60 3096 minecraft:cow 20 none
@@ -1124,12 +1410,16 @@ expect kill minecraft:cow x20 held none dead 20: .*minecraft:beef x
 expect kill minecraft:cow x20 held none dead 20: .*minecraft:leather x
 
 ## SQ-HH-1245 | log matches `kill minecraft:pig x20 .* dead 20: (farmersdelight:ham x\
+@family server/blocks/mobs
+@feature hearth_and_harvest
 > forceload add 3384 3096
 sleep 3
 > zact kill 3384 -60 3096 minecraft:pig 20 hearthandharvest:iron_cleaver
 expect kill minecraft:pig x20 .* dead 20: (farmersdelight:ham x\d+, )?minecraft:porkchop x\d+$
 
 ## SQ-HH-1246 | log matches `kill minecraft:sheep x20 .* dead 20: minecraft:mutton x(\
+@family server/blocks/mobs
+@feature hearth_and_harvest
 > forceload add 3432 3096
 sleep 3
 > zact kill 3432 -60 3096 minecraft:sheep 20 hearthandharvest:iron_cleaver
@@ -1137,6 +1427,8 @@ expect kill minecraft:sheep x20 .* dead 20: minecraft:mutton x(\d+)$
 look log matches `kill minecraft:sheep x20 .* dead 20: minecraft:mutton x(\d+)$`; log has no `kill minecraft:sheep x20.*wool`
 
 ## SQ-HH-1247 | log matches `kill minecraft:chicken x20 .* dead 20: minecraft:chicken
+@family server/blocks/mobs
+@feature hearth_and_harvest
 > forceload add 3000 3144
 sleep 3
 > zact kill 3000 -60 3144 minecraft:chicken 20 hearthandharvest:iron_cleaver
@@ -1144,6 +1436,8 @@ expect kill minecraft:chicken x20 .* dead 20: minecraft:chicken x(\d+)$
 look log matches `kill minecraft:chicken x20 .* dead 20: minecraft:chicken x(\d+)$`; log has no `kill minecraft:chicken x20.*feather`
 
 ## SQ-HH-1248 | log matches `kill minecraft:rabbit x20 .* dead 20: minecraft:rabbit x(
+@family server/blocks/farming
+@feature hearth_and_harvest
 > forceload add 3048 3144
 sleep 3
 > zact kill 3048 -60 3144 minecraft:rabbit 20 hearthandharvest:iron_cleaver
@@ -1151,12 +1445,16 @@ expect kill minecraft:rabbit x20 .* dead 20: minecraft:rabbit x(\d+)$
 look log matches `kill minecraft:rabbit x20 .* dead 20: minecraft:rabbit x(\d+)$`; log has no `kill minecraft:rabbit x20.*rabbit_(hide|foot)`
 
 ## SQ-HH-1249 | log matches `kill minecraft:zombie x20 .* dead 20: .*minecraft:rotten_
+@family server/blocks/mobs
+@feature hearth_and_harvest
 > forceload add 3096 3144
 sleep 3
 > zact kill 3096 -60 3144 minecraft:zombie 20 hearthandharvest:iron_cleaver
 expect kill minecraft:zombie x20 .* dead 20: .*minecraft:rotten_flesh x
 
 ## SQ-HH-1250 | log matches `throw bot1 charge 20: hearthandharvest:iron_cleaver`; log
+@family server/player/farming
+@feature hearth_and_harvest
 > forceload add 3144 3144
 > pbot spawn bot1 3144 -60 3144 minecraft:overworld survival
 > effect clear bot1
@@ -1176,6 +1474,8 @@ expect Test passed
 look log matches `throw bot1 charge 20: hearthandharvest:iron_cleaver`; log matches `drops .*minecraft:beef x`; log matches `Test passed`; drops line has no `minecraft:leather`
 
 ## SQ-HH-1251 | log matches `Test failed`; log matches `hearthandharvest:iron_cleaver`
+@family server/blocks/farming
+@feature hearth_and_harvest
 > forceload add 3192 3144
 > pbot spawn bot1 3192 -60 3144 minecraft:overworld survival
 > effect clear bot1
@@ -1193,6 +1493,8 @@ expect Test failed
 expect hearthandharvest:iron_cleaver
 
 ## SQ-HH-1252 | log matches `drops .*corn_delight:corn_seeds x4`
+@family server/player/farming
+@feature hearth_and_harvest
 > forceload add 3240 3144
 > pbot spawn bot1 3240 -60 3144 minecraft:overworld survival
 > effect clear bot1
@@ -1211,6 +1513,8 @@ sleep 1
 expect drops .*corn_delight:corn_seeds x4
 
 ## SQ-HH-1253 | log matches `mods hearthandharvest:iron_cleaver: .*minecraft:generic\.
+@family server/blocks/farming
+@feature hearth_and_harvest
 > zhh1 mods hearthandharvest:iron_cleaver
 > zhh1 mods hearthandharvest:diamond_cleaver
 expect mods hearthandharvest:iron_cleaver: .*minecraft:generic\.attack_damage ADDITION 4(\.0)?(; |$)
@@ -1218,6 +1522,8 @@ expect mods hearthandharvest:iron_cleaver: .*minecraft:generic\.attack_speed ADD
 expect mods hearthandharvest:diamond_cleaver: .*minecraft:generic\.attack_damage ADDITION 5(\.0)?(; |$)
 
 ## SQ-HH-1254 | log matches `ench hearthandharvest:iron_cleaver minecraft:loyalty: tru
+@family server/blocks/farming
+@feature hearth_and_harvest
 > zhh1 ench hearthandharvest:iron_cleaver minecraft:loyalty
 > zhh1 ench hearthandharvest:iron_cleaver farmersdelight:backstabbing
 > zhh1 ench hearthandharvest:pitchfork minecraft:loyalty
@@ -1226,12 +1532,16 @@ expect ench hearthandharvest:iron_cleaver farmersdelight:backstabbing: false
 expect ench hearthandharvest:pitchfork minecraft:loyalty: true
 
 ## SQ-HH-1255 | log matches `remain hearthandharvest:iron_cleaver damage 5: hearthandh
+@family server/blocks/farming
+@feature hearth_and_harvest
 > zhh1 remain hearthandharvest:iron_cleaver 5
 > zhh1 remain hearthandharvest:iron_cleaver 249
 expect remain hearthandharvest:iron_cleaver damage 5: hearthandharvest:iron_cleaver damage 6
 expect remain hearthandharvest:iron_cleaver damage 249: empty
 
 ## SQ-HH-1256 | log matches `item hearthandharvest:flint_cleaver: class CleaverItem, m
+@family server/blocks/farming
+@feature hearth_and_harvest
 > zq item hearthandharvest:flint_cleaver
 > zq item hearthandharvest:iron_cleaver
 > zq item hearthandharvest:golden_cleaver
@@ -1244,6 +1554,8 @@ expect item hearthandharvest:diamond_cleaver: class CleaverItem, max damage 1561
 expect item hearthandharvest:netherite_cleaver: class CleaverItem, max damage 2031
 
 ## SQ-HH-1257 | log matches `fx pfz1: hearthandharvest:pinned 0 (1\d\d|[6-9]\d)$`; log
+@family server/player/farming
+@feature hearth_and_harvest
 > forceload add 3288 3144
 > pbot spawn bot1 3288 -60 3144 minecraft:overworld survival
 > effect clear bot1
@@ -1268,6 +1580,8 @@ expect fx pfz3: hearthandharvest:pinned 0 \d+
 expect fx pfz4: none
 
 ## SQ-HH-1258 | log matches `melee bot1 pfm1: target health 1?\d`; log matches `fx pfm
+@family server/player/farming
+@feature hearth_and_harvest
 > forceload add 3336 3144
 > pbot spawn bot1 3336 -60 3144 minecraft:overworld survival
 > effect clear bot1
@@ -1285,6 +1599,8 @@ expect fx pfm1: none
 expect bot1 has the following entity data: 1$
 
 ## SQ-HH-1259 | log matches `vuln bot2: damageable true`; log matches `fx bot2: hearth
+@family server/player/farming
+@feature hearth_and_harvest
 pace 0.2
 > forceload add 3384 3144
 > pbot spawn bot1 3384 -60 3144 minecraft:overworld survival
@@ -1307,6 +1623,8 @@ look log matches `vuln bot2: damageable true`; log matches `fx bot2: hearthandha
 pace 1
 
 ## SQ-HH-1260 | log matches `fx pfb1: none`; log matches `has the following entity dat
+@family server/player/farming
+@feature hearth_and_harvest
 > forceload add 3432 3144
 > pbot spawn bot1 3432 -60 3144 minecraft:overworld survival
 > effect clear bot1
@@ -1324,6 +1642,8 @@ expect fx pfb1: none
 expect has the following entity data: (29\d|2[0-8]\d)\.\d+f
 
 ## SQ-HH-1261 | log matches `fx pfb2: none`; log matches `has the following entity dat
+@family server/player/farming
+@feature hearth_and_harvest
 > forceload add 3000 3192
 > pbot spawn bot1 3000 -60 3192 minecraft:overworld survival
 > effect clear bot1
@@ -1341,6 +1661,8 @@ expect fx pfb2: none
 expect has the following entity data: (29\d|2[0-8]\d)\.\d+f
 
 ## SQ-HH-1262 | log matches `fx pfb3: none`; log matches `has the following entity dat
+@family server/player/farming
+@feature hearth_and_harvest
 > forceload add 3048 3192
 > pbot spawn bot1 3048 -60 3192 minecraft:overworld survival
 > effect clear bot1
@@ -1358,6 +1680,8 @@ expect fx pfb3: none
 expect has the following entity data: (29\d|2[0-8]\d)\.\d+f
 
 ## SQ-HH-1263 | log matches `fx pfb4: none`; log matches `has the following entity dat
+@family server/player/farming
+@feature hearth_and_harvest
 > forceload add 3096 3192
 > pbot spawn bot1 3096 -60 3192 minecraft:overworld survival
 > effect clear bot1
@@ -1375,6 +1699,8 @@ expect fx pfb4: none
 expect has the following entity data: (29\d|2[0-8]\d)\.\d+f
 
 ## SQ-HH-1264 | log matches `fx pfb5: none`; log matches `has the following entity dat
+@family server/player/farming
+@feature hearth_and_harvest
 > forceload add 3144 3192
 > pbot spawn bot1 3144 -60 3192 minecraft:overworld survival
 > effect clear bot1
@@ -1392,6 +1718,8 @@ expect fx pfb5: none
 expect has the following entity data: (29\d|2[0-8]\d)\.\d+f
 
 ## SQ-HH-1265 | log matches `fx pfb6: none`; log matches `has the following entity dat
+@family server/player/farming
+@feature hearth_and_harvest
 > forceload add 3192 3192
 > pbot spawn bot1 3192 -60 3192 minecraft:overworld survival
 > effect clear bot1
@@ -1409,6 +1737,8 @@ expect fx pfb6: none
 expect has the following entity data: (29\d|2[0-8]\d)\.\d+f
 
 ## SQ-HH-1266 | log matches `fx pfb7: none`; log matches `has the following entity dat
+@family server/player/farming
+@feature hearth_and_harvest
 > forceload add 3240 3192
 > pbot spawn bot1 3240 -60 3192 minecraft:overworld survival
 > effect clear bot1
@@ -1426,6 +1756,8 @@ expect fx pfb7: none
 expect has the following entity data: (29\d|2[0-8]\d)\.\d+f
 
 ## SQ-HH-1267 | log matches `fx pfb8: none`; log matches `has the following entity dat
+@family server/player/farming
+@feature hearth_and_harvest
 > forceload add 3288 3192
 > pbot spawn bot1 3288 -60 3192 minecraft:overworld survival
 > effect clear bot1
@@ -1443,6 +1775,8 @@ expect fx pfb8: none
 expect has the following entity data: (29\d|2[0-8]\d)\.\d+f
 
 ## SQ-HH-1268 | log matches `fx pfb9: none`; log matches `has the following entity dat
+@family server/player/farming
+@feature hearth_and_harvest
 > forceload add 3336 3192
 > pbot spawn bot1 3336 -60 3192 minecraft:overworld survival
 > effect clear bot1
@@ -1460,6 +1794,8 @@ expect fx pfb9: none
 expect has the following entity data: (29\d|2[0-8]\d)\.\d+f
 
 ## SQ-HH-1269 | log matches `loot Block\{minecraft:grass\}.*tool hearthandharvest:pitc
+@family server/blocks/farming
+@feature hearth_and_harvest
 > forceload add 3384 3192
 > pbot spawn bot1 3384 -60 3192 minecraft:overworld survival
 > effect clear bot1
@@ -1473,6 +1809,8 @@ expect loot Block\{minecraft:grass\}.*tool hearthandharvest:pitchfork rolls 200:
 expect loot Block\{minecraft:grass\}.*tool none rolls 200: (?!.*straw).*
 
 ## SQ-HH-1270 | log matches `age=7.*tool hearthandharvest:pitchfork rolls 100: .*farme
+@family server/blocks/farming
+@feature hearth_and_harvest
 > forceload add 3432 3192
 > pbot spawn bot1 3432 -60 3192 minecraft:overworld survival
 > effect clear bot1
@@ -1489,6 +1827,8 @@ expect age=7.*: .*minecraft:wheat_seeds x
 expect age=3.*tool hearthandharvest:pitchfork rolls 100: (?!.*straw).*
 
 ## SQ-HH-1271 | log matches `age=3.*: .*farmersdelight:straw x`; log matches `age=0.*:
+@family server/blocks/farming
+@feature hearth_and_harvest
 > forceload add 3000 3240
 > pbot spawn bot1 3000 -60 3240 minecraft:overworld survival
 > effect clear bot1
@@ -1502,6 +1842,8 @@ expect age=3.*: .*farmersdelight:straw x
 expect age=0.*: (?!.*straw).*
 
 ## SQ-HH-1272 | log matches `oat_crop.*: .*farmersdelight:straw x`
+@family server/blocks/farming
+@feature hearth_and_harvest
 > forceload add 3048 3240
 > pbot spawn bot1 3048 -60 3240 minecraft:overworld survival
 > effect clear bot1
@@ -1512,6 +1854,8 @@ sleep 3
 expect oat_crop.*: .*farmersdelight:straw x
 
 ## SQ-HH-1273 | log matches `growth=bottom0.*: (?!.*straw).*`; log matches `growth=bot
+@family server/blocks/farming
+@feature hearth_and_harvest
 > forceload add 3096 3240
 > pbot spawn bot1 3096 -60 3240 minecraft:overworld survival
 > effect clear bot1
@@ -1526,6 +1870,8 @@ expect growth=bottom4.*: .*farmersdelight:straw x
 look log matches `growth=bottom0.*: (?!.*straw).*`; log matches `growth=bottom4.*: .*farmersdelight:straw x` **Expected FAIL today (bug reported):** hemp has a `growth` property, not `age`, so `PitchforkStraw.isMature` returns true on every stage and young hemp yields straw
 
 ## SQ-HH-1274 | log matches `break .* minecraft:grass held hearthandharvest:pitchfork:
+@family server/blocks/farming
+@feature hearth_and_harvest
 > forceload add 3144 3240
 sleep 3
 > setblock 3144 -61 3240 minecraft:grass_block
@@ -1534,6 +1880,8 @@ sleep 3
 expect break .* minecraft:grass held hearthandharvest:pitchfork: true, now minecraft:air, tool damage 0, drops farmersdelight:straw x[234]$
 
 ## SQ-HH-1275 | log matches `dspeed .*hay_block.*: 3\.40\d*[eE]\+?38`; log matches `ds
+@family server/blocks/farming
+@feature hearth_and_harvest
 > forceload add 3192 3240
 > pbot spawn bot1 3192 -60 3240 minecraft:overworld survival
 > effect clear bot1
@@ -1550,6 +1898,8 @@ expect dspeed .*hay_rug.*: 3\.40\d*[eE]\+?38
 expect dspeed .*stone.*: 1(\.0)?$
 
 ## SQ-HH-1276 | log matches `has the following block data: \{Amount: (\d0|1[0-3]0)\b.*
+@family server/blocks/farming
+@feature hearth_and_harvest
 > forceload add 3240 3240
 > pbot spawn bot1 3240 -60 3240 minecraft:overworld survival
 > effect clear bot1
@@ -1562,6 +1912,8 @@ sleep 25
 expect has the following block data: (?=.*Amount: (\d0|1[0-3]0)\b)(?=.*hearthandharvest:sap)
 
 ## SQ-HH-1277 | log matches `has the following block data: \{Amount: (\d0|1[0-3]0)\b.*
+@family server/blocks/farming
+@feature hearth_and_harvest
 > forceload add 3288 3240
 > pbot spawn bot1 3288 -60 3240 minecraft:overworld survival
 > effect clear bot1
@@ -1574,6 +1926,8 @@ sleep 25
 expect has the following block data: (?=.*Amount: (\d0|1[0-3]0)\b)(?=.*hearthandharvest:sap)
 
 ## SQ-HH-1278 | log matches `has the following block data: \{Amount: (\d0|1[0-3]0)\b.*
+@family server/blocks/farming
+@feature hearth_and_harvest
 > forceload add 3336 3240
 > pbot spawn bot1 3336 -60 3240 minecraft:overworld survival
 > effect clear bot1
@@ -1586,6 +1940,8 @@ sleep 25
 expect has the following block data: (?=.*Amount: (\d0|1[0-3]0)\b)(?=.*hearthandharvest:sap)
 
 ## SQ-HH-1279 | log matches `has the following block data: \{(Amount: 0\b|.*minecraft:
+@family server/blocks/farming
+@feature hearth_and_harvest
 > forceload add 3384 3240
 > pbot spawn bot1 3384 -60 3240 minecraft:overworld survival
 > effect clear bot1
@@ -1598,6 +1954,8 @@ sleep 25
 expect has the following block data: \{(Amount: 0\b|.*minecraft:empty|.*Empty)
 
 ## SQ-HH-1280 | log matches `has the following entity data: \{Count: 1b, id: "hearthan
+@family server/player/farming
+@feature hearth_and_harvest
 > forceload add 3432 3240
 > pbot spawn bot1 3432 -60 3240 minecraft:overworld survival
 > effect clear bot1
@@ -1615,6 +1973,8 @@ expect has the following entity data: \{(Count: 1b, id: "hearthandharvest:sap_bu
 expect has the following block data: \{(Amount: 0\b|.*minecraft:empty|.*Empty)
 
 ## SQ-HH-1281 | log matches `has the following entity data: \{Count: 1b, id: "minecraf
+@family server/player/farming
+@feature hearth_and_harvest
 > forceload add 3000 3288
 > pbot spawn bot1 3000 -60 3288 minecraft:overworld survival
 > effect clear bot1
@@ -1630,6 +1990,8 @@ sleep 1
 expect has the following entity data: \{(Count: 1b, id: "minecraft:bucket"|id: "minecraft:bucket", Count: 1b)\}
 
 ## SQ-HH-1282 | log matches `has the following block data: (8|9)$`
+@family server/blocks/farming
+@feature hearth_and_harvest
 > forceload add 3048 3288
 > pbot spawn bot1 3048 -60 3288 minecraft:overworld survival
 > effect clear bot1
@@ -1644,6 +2006,8 @@ sleep 16
 expect has the following block data: (8|9)$
 
 ## SQ-HH-1283 | console error `Block hearthandharvest:tree_tapper does not have proper
+@family server/blocks/farming
+@feature hearth_and_harvest
 > forceload add 3096 3288
 > pbot spawn bot1 3096 -60 3288 minecraft:overworld survival
 > effect clear bot1
@@ -1654,6 +2018,8 @@ sleep 3
 look console error `Block hearthandharvest:tree_tapper does not have property 'waterlogged'` (or `doesn't have`); log has no successful Changed line for it
 
 ## SQ-HH-1284 | log matches `Test passed`; log matches `has the following entity data:
+@family server/player/farming
+@feature hearth_and_harvest
 > forceload add 3144 3288
 > pbot spawn bot1 3144 -60 3288 minecraft:overworld survival
 > effect clear bot1
@@ -1669,6 +2035,8 @@ expect Test passed
 expect has the following entity data: \{(Count: 1b, id: "minecraft:bucket"|id: "minecraft:bucket", Count: 1b)\}
 
 ## SQ-HH-1285 | three lines in order: `Test passed` (no fire, no progress), `Test pass
+@family server/blocks/farming
+@feature hearth_and_harvest
 > setblock 3192 -61 3290 minecraft:air
 > setblock 3192 -60 3290 minecraft:air
 > setblock 3192 -61 3290 minecraft:air
@@ -1696,6 +2064,8 @@ sleep 2
 look three lines in order: `Test passed` (no fire, no progress), `Test passed` (lit, sap_level=2), `Test passed` (sap_level=1); count of `Test passed` == 3
 
 ## SQ-HH-1286 | log matches `Test passed`
+@family server/blocks/farming
+@feature hearth_and_harvest
 > setblock 3240 -60 3290 minecraft:air
 > forceload add 3240 3288
 > pbot spawn bot1 3240 -60 3288 minecraft:overworld survival
@@ -1711,6 +2081,8 @@ sleep 2
 expect Test passed
 
 ## SQ-HH-1287 | log matches `rusticdelight:syrup`; log matches `Test passed`
+@family server/player/food
+@feature hearth_and_harvest
 > forceload add 3288 3288
 > pbot spawn bot1 3288 -60 3288 minecraft:overworld survival
 > effect clear bot1
@@ -1726,6 +2098,8 @@ expect rusticdelight:syrup
 expect Test passed
 
 ## SQ-HH-1288 | log matches `has the following entity data: \{Count: 1b, id: "minecraf
+@family server/player/farming
+@feature hearth_and_harvest
 > forceload add 3336 3288
 > pbot spawn bot1 3336 -60 3288 minecraft:overworld survival
 > effect clear bot1
@@ -1741,6 +2115,8 @@ expect has the following entity data: \{(Count: 1b, id: "minecraft:glass_bottle"
 expect Test passed
 
 ## SQ-HH-1289 | log matches `has the following entity data: 1\d\.\d+f`
+@family server/entities/farming
+@feature hearth_and_harvest
 > forceload add 3384 3288
 > pbot spawn bot1 3384 -60 3288 minecraft:overworld survival
 > effect clear bot1
@@ -1754,6 +2130,8 @@ sleep 3
 expect has the following entity data: 1\d\.\d+f
 
 ## SQ-HH-1290 | log matches `has the following entity data: 20\.0f`
+@family server/entities/farming
+@feature hearth_and_harvest
 > forceload add 3432 3288
 > pbot spawn bot1 3432 -60 3288 minecraft:overworld survival
 > effect clear bot1
@@ -1767,6 +2145,8 @@ sleep 3
 expect has the following entity data: 20\.0f
 
 ## SQ-HH-1291 | log matches `has the following entity data: 1[01]\.0f`
+@family server/entities/farming
+@feature hearth_and_harvest
 > forceload add 3000 3336
 > pbot spawn bot1 3000 -60 3336 minecraft:overworld survival
 > effect clear bot1
@@ -1780,6 +2160,8 @@ sleep 3
 expect has the following entity data: 1[01]\.0f
 
 ## SQ-HH-1292 | log matches `has the following entity data: [1-7]\.\d+f`
+@family server/entities/farming
+@feature hearth_and_harvest
 pace 0.2
 > kill @e[tag=ep4]
 > forceload add 3048 3336
@@ -1796,6 +2178,8 @@ expect has the following entity data: [1-7]\.\d+f
 pace 1
 
 ## SQ-HH-1293 | log matches `Unable to apply this effect`; log matches `fx bot1: heart
+@family server/blocks/farming
+@feature hearth_and_harvest
 > forceload add 3096 3336
 > pbot spawn bot1 3096 -60 3336 minecraft:overworld survival
 > effect clear bot1
@@ -1808,6 +2192,8 @@ expect Unable to apply this effect
 expect fx bot1: hearthandharvest:clarity 0 \d+$
 
 ## SQ-HH-1294 | log matches `Unable to apply this effect`; log matches `fx bot1: heart
+@family server/blocks/farming
+@feature hearth_and_harvest
 > forceload add 3144 3336
 > pbot spawn bot1 3144 -60 3336 minecraft:overworld survival
 > effect clear bot1
@@ -1820,6 +2206,8 @@ expect Unable to apply this effect
 expect fx bot1: hearthandharvest:clarity 0 \d+$
 
 ## SQ-HH-1295 | log matches `fx bot1: .*minecraft:speed 0`; fx bot1 line has `hearthan
+@family server/blocks/farming
+@feature hearth_and_harvest
 > forceload add 3192 3336
 > pbot spawn bot1 3192 -60 3336 minecraft:overworld survival
 > effect clear bot1
@@ -1834,6 +2222,8 @@ expect fx bot1: .*minecraft:speed 0
 look log matches `fx bot1: .*minecraft:speed 0`; fx bot1 line has `hearthandharvest:clarity 0` and neither `minecraft:blindness` nor `minecraft:darkness`
 
 ## SQ-HH-1296 | log matches `finish bot1 hearthandharvest:glow_berry_wine`; log matche
+@family server/player/farming
+@feature hearth_and_harvest
 > forceload add 3240 3336
 > pbot spawn bot1 3240 -60 3336 minecraft:overworld survival
 > effect clear bot1
@@ -1848,6 +2238,8 @@ expect fx bot1: .*hearthandharvest:clarity 0 1[01]\d\d
 look log matches `finish bot1 hearthandharvest:glow_berry_wine`; log matches `fx bot1: .*hearthandharvest:clarity 0 1[01]\d\d`; fx bot1 line has `brewinandchewin:intoxication` and no `minecraft:blindness` (Night Vision 50 %, Clarity 1200 t)
 
 ## SQ-HH-1297 | log matches `is 0\.0\s*$`; log matches `jump bot1: vy 0\.000`; log mat
+@family server/blocks/farming
+@feature hearth_and_harvest
 > forceload add 3288 3336
 > pbot spawn bot1 3288 -60 3336 minecraft:overworld survival
 > effect clear bot1
@@ -1866,6 +2258,8 @@ expect is 0\.1
 expect jump bot1: vy 0\.420
 
 ## SQ-HH-1298 | log matches `goals epg1: 1`; log matches `dist epg1 bot1: (?:[6-9]|1\d
+@family server/entities/farming
+@feature hearth_and_harvest
 > kill @e[tag=epg1]
 > forceload add 3336 3336
 > pbot spawn bot1 3336 -60 3336 minecraft:overworld survival
@@ -1882,6 +2276,8 @@ expect goals epg1: 1
 expect dist epg1 bot1: (?:[6-9]|1\d|2\d)\.\d\d
 
 ## SQ-HH-1299 | log matches `goals epg2: 0`; log matches `goals epg3: 0`; log matches
+@family server/entities/farming
+@feature hearth_and_harvest
 > forceload add 3384 3336
 > pbot spawn bot1 3384 -60 3336 minecraft:overworld survival
 > effect clear bot1
@@ -1901,6 +2297,8 @@ expect goals epg3: 0
 expect goals epg4: 0
 
 ## SQ-HH-1300 | log matches `goals etp1: 1`; log matches `dist etp1 bot1: [0-3]\.\d\d`
+@family server/entities/farming
+@feature hearth_and_harvest
 > kill @e[tag=etp1]
 > forceload add 3432 3336
 > pbot spawn bot1 3432 -60 3336 minecraft:overworld survival
@@ -1917,6 +2315,8 @@ expect goals etp1: 1
 expect dist etp1 bot1: [0-3]\.\d\d
 
 ## SQ-HH-1301 | `goals erad1: 0` (10 blocks, level 0 radius 8); `goals erad2: 1` (leve
+@family server/entities/farming
+@feature hearth_and_harvest
 > forceload add 3000 3384
 > pbot spawn bot1 3000 -60 3384 minecraft:overworld survival
 > effect clear bot1
@@ -1934,6 +2334,8 @@ sleep 3
 look `goals erad1: 0` (10 blocks, level 0 radius 8); `goals erad2: 1` (level 1 radius 12)
 
 ## SQ-HH-1302 | log matches `loot .*corn_crop.*age=7.*rolls 4000: .*hearthandharvest:c
+@family server/blocks/farming
+@feature hearth_and_harvest
 > forceload add 3048 3384
 > pbot spawn bot1 3048 -60 3384 minecraft:overworld survival
 > effect clear bot1
@@ -1945,6 +2347,8 @@ sleep 3
 expect loot .*corn_crop.*age=7.*rolls 4000: .*hearthandharvest:corn_husk x(9[0-9]\d|1[01]\d\d)
 
 ## SQ-HH-1303 | log matches `loot .*corn_crop.*rolls 1000: (?!.*corn_husk).*`
+@family server/blocks/farming
+@feature hearth_and_harvest
 > forceload add 3096 3384
 > pbot spawn bot1 3096 -60 3384 minecraft:overworld survival
 > effect clear bot1
@@ -1956,6 +2360,8 @@ sleep 3
 expect loot .*corn_crop.*rolls 1000: (?!.*corn_husk).*
 
 ## SQ-HH-1304 | log matches `kill alexsmobs:crow x200 held none dead 200: .*hearthandh
+@family server/blocks/mobs
+@feature hearth_and_harvest
 > forceload add 3144 3384
 sleep 3
 > zact kill 3144 -60 3384 alexsmobs:crow 200 none
@@ -1963,6 +2369,8 @@ expect kill alexsmobs:crow x200 held none dead 200: .*hearthandharvest:crow_feat
 look log matches `kill alexsmobs:crow x200 held none dead 200: .*hearthandharvest:crow_feather x\d{2,}`; log has no `kill alexsmobs:crow.*minecraft:feather`
 
 ## SQ-HH-1305 | log matches `useitem bot1 PASS`; log matches `has the following entity
+@family server/player/farming
+@feature hearth_and_harvest
 > forceload add 3192 3384
 > pbot spawn bot1 3192 -60 3384 minecraft:overworld survival
 > effect clear bot1
@@ -1978,6 +2386,8 @@ expect has the following entity data: \{(Count: 1b, id: "hearthandharvest:sap_bu
 expect Test passed
 
 ## SQ-HH-1306 | log matches `useitem bot1 PASS`; log matches `has the following entity
+@family server/player/farming
+@feature hearth_and_harvest
 > forceload add 3240 3384
 > pbot spawn bot1 3240 -60 3384 minecraft:overworld survival
 > effect clear bot1
@@ -1990,6 +2400,8 @@ expect useitem bot1 PASS
 expect has the following entity data: \{(Count: 1b, id: "hearthandharvest:brine_bucket"|id: "hearthandharvest:brine_bucket", Count: 1b)\}
 
 ## SQ-HH-1307 | log matches `has the following block data: \{Amount: 1000\b.*hearthand
+@family server/player/farming
+@feature hearth_and_harvest
 > forceload add 3288 3384
 > pbot spawn bot1 3288 -60 3384 minecraft:overworld survival
 > effect clear bot1
@@ -2005,6 +2417,8 @@ expect has the following block data: (?=.*Amount: 1000\b)(?=.*hearthandharvest:s
 expect has the following entity data: \{(Count: 1b, id: "minecraft:bucket"|id: "minecraft:bucket", Count: 1b)\}
 
 ## SQ-HH-1308 | log matches `finish bot1 hearthandharvest:goat_milk_bucket -> minecraf
+@family server/player/farming
+@feature hearth_and_harvest
 > forceload add 3336 3384
 > pbot spawn bot1 3336 -60 3384 minecraft:overworld survival
 > effect clear bot1
@@ -2019,6 +2433,8 @@ expect finish bot1 hearthandharvest:goat_milk_bucket -> minecraft:bucket x1
 expect fx bot1: none
 
 ## SQ-HH-1309 | log matches `drops .*hearthandharvest:goat_cheese_slice x4`; `Test pas
+@family server/player/farming
+@feature hearth_and_harvest
 > forceload add 3384 3384
 > pbot spawn bot1 3384 -60 3384 minecraft:overworld survival
 > effect clear bot1
@@ -2041,6 +2457,8 @@ expect drops .*hearthandharvest:goat_cheese_slice x4
 look log matches `drops .*hearthandharvest:goat_cheese_slice x4`; `Test passed` twice (servings=0, then air)
 
 ## SQ-HH-1310 | log matches `Test passed`
+@family server/player/farming
+@feature hearth_and_harvest
 > forceload add 3432 3384
 > pbot spawn bot1 3432 -60 3384 minecraft:overworld survival
 > effect clear bot1
@@ -2053,6 +2471,8 @@ sleep 3
 expect Test passed
 
 ## SQ-HH-1311 | log matches `Test passed`
+@family server/blocks/farming
+@feature hearth_and_harvest
 > forceload add 3000 3432
 > pbot spawn bot1 3000 -60 3432 minecraft:overworld survival
 > effect clear bot1
@@ -2066,6 +2486,8 @@ sleep 5
 expect Test passed
 
 ## SQ-HH-1312 | log matches `has the following entity data: \{Count: 1b, id: "minecraf
+@family server/player/farming
+@feature hearth_and_harvest
 > forceload add 3048 3432
 > pbot spawn bot1 3048 -60 3432 minecraft:overworld survival
 > effect clear bot1
@@ -2084,6 +2506,8 @@ expect has the following entity data: \{(Count: 1b, id: "minecraft:glass_bottle"
 look log matches `has the following entity data: \{Count: 1b, id: "minecraft:glass_bottle"\}`; count `Test passed` == 2 (count=2, then syrup=true); the bottle is the syrup's remainder
 
 ## SQ-HH-1313 | first `foodLevel` line F (at most 12); second line F + 8 (waffle 6 + s
+@family server/player/food
+@feature hearth_and_harvest
 > forceload add 3096 3432
 > pbot spawn bot1 3096 -60 3432 minecraft:overworld survival
 > effect clear bot1
@@ -2102,6 +2526,8 @@ sleep 1
 look first `foodLevel` line F (at most 12); second line F + 8 (waffle 6 + syrup bonus 2); `Test passed`. Batch: `capture F ...`, then the second line must equal `{F+8}`
 
 ## SQ-HH-1314 | log matches `has the following block data: \[\{Count: 5b, Slot: 0b, id
+@family server/blocks/farming
+@feature hearth_and_harvest
 > forceload add 3144 3432
 > pbot spawn bot1 3144 -60 3432 minecraft:overworld survival
 > effect clear bot1
@@ -2119,6 +2545,8 @@ expect drops .*minecraft:apple x5
 look log matches `has the following block data: \[\{Count: 5b, Slot: 0b, id: "minecraft:apple"\}\]`; log matches `drops .*hearthandharvest:oak_half_cabinet x1`; log matches `drops .*minecraft:apple x5`; log has no `invalid for ticking`; log has no `Block entity .*@ .*state .*invalid`
 
 ## SQ-HH-1315 | log matches `Test passed`
+@family server/player/farming
+@feature hearth_and_harvest
 > forceload add 3192 3432
 > pbot spawn bot1 3192 -60 3432 minecraft:overworld survival
 > effect clear bot1
@@ -2131,6 +2559,8 @@ sleep 3
 expect Test passed
 
 ## SQ-HH-1316 | log matches `break .*drops hearthandharvest:hay_rug\ x1`
+@family server/blocks/farming
+@feature hearth_and_harvest
 > forceload add 3240 3432
 sleep 3
 > setblock 3240 -60 3432 hearthandharvest:hay_rug
@@ -2138,6 +2568,8 @@ sleep 3
 expect break .*drops hearthandharvest:hay_rug\ x1
 
 ## SQ-HH-1317 | log matches `break .*drops hearthandharvest:crimson_fungus_crate\ x1`
+@family server/blocks/farming
+@feature hearth_and_harvest
 > forceload add 3288 3432
 sleep 3
 > setblock 3288 -60 3432 hearthandharvest:crimson_fungus_crate
@@ -2145,6 +2577,8 @@ sleep 3
 expect break .*drops hearthandharvest:crimson_fungus_crate\ x1
 
 ## SQ-HH-1318 | log matches `break .*drops hearthandharvest:hops_bag\ x1`
+@family server/blocks/farming
+@feature hearth_and_harvest
 > forceload add 3336 3432
 sleep 3
 > setblock 3336 -60 3432 hearthandharvest:hops_bag
@@ -2152,6 +2586,8 @@ sleep 3
 expect break .*drops hearthandharvest:hops_bag\ x1
 
 ## SQ-HH-1319 | log matches `break .*drops hearthandharvest:manure_block\ x1`
+@family server/blocks/farming
+@feature hearth_and_harvest
 > forceload add 3384 3432
 sleep 3
 > setblock 3384 -60 3432 hearthandharvest:manure_block
@@ -2159,6 +2595,8 @@ sleep 3
 expect break .*drops hearthandharvest:manure_block\ x1
 
 ## SQ-HH-1320 | log matches `break .*drops hearthandharvest:polished_manure_slab\ x1`
+@family server/blocks/farming
+@feature hearth_and_harvest
 > forceload add 3432 3432
 sleep 3
 > setblock 3432 -60 3432 hearthandharvest:polished_manure_slab[type=bottom]
@@ -2166,6 +2604,8 @@ sleep 3
 expect break .*drops hearthandharvest:polished_manure_slab\ x1
 
 ## SQ-HH-1321 | log matches `break .*drops hearthandharvest:polished_manure_wall\ x1`
+@family server/blocks/farming
+@feature hearth_and_harvest
 > forceload add 3000 3480
 sleep 3
 > setblock 3000 -60 3480 hearthandharvest:polished_manure_wall
@@ -2173,6 +2613,8 @@ sleep 3
 expect break .*drops hearthandharvest:polished_manure_wall\ x1
 
 ## SQ-HH-1322 | log matches `item vintagedelight:raspberry_jam_jar: class`; log matche
+@family server/blocks/farming
+@feature hearth_and_harvest
 > zq item vintagedelight:raspberry_jam_jar
 > zq item vintagedelight:cherry_jam_jar
 > zq item vintagedelight:red_grape_jam_jar
@@ -2184,6 +2626,8 @@ expect item vintagedelight:green_grape_jam_jar: class
 look log matches `item vintagedelight:raspberry_jam_jar: class`; log matches `item vintagedelight:cherry_jam_jar: class`; log matches `item vintagedelight:red_grape_jam_jar: class`; log matches `item vintagedelight:green_grape_jam_jar: class`; the `zhh1 ids` dropped check covers `hearthandharvest:raspberry_jam`, `cherry_jam`, `grape_jam` (HNH-09 is otherwise true as written: the jam family is Vintage's mason jars, built in `dishes/jams #4`, `#7`)
 
 ## SQ-HH-1323 | log matches `bytype salt:salting`; shell output `0` (no H&H Salted ass
+@family server/blocks/farming
+@feature hearth_and_harvest
 > zq bytype salt:salting
 > zq recipes salting
 shell unzip -p mods/creativedelight-*.jar META-INF/jarjar/backportedHearth-*.jar | python3 -c "import sys,io,zipfile; z=zipfile.ZipFile(io.BytesIO(sys.stdin.buffer.read())); print(sum('alted' in n for n in z.namelist())+(b'alted' in z.read('assets/hearthandharvest/lang/en_us.json')))"

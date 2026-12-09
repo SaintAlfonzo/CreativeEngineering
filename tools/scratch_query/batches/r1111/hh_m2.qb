@@ -1,6 +1,8 @@
 pace 1
 
 ## SQ-HH-274 | `basin` line shows `role controller`; `data get` `"controller"`; the g
+@family server/data/farming
+@feature hearth_and_harvest
 # setup/shell: qrun.py toml OUT/srv/config/hearthandharvest-common.toml machines troughBreedingCap 2
 # setup/shell: qrun.py toml OUT/srv/config/hearthandharvest-common.toml machines stompingBasinSlotLimit 128
 # setup/shell: qrun.py toml OUT/srv/config/hearthandharvest-common.toml machines sprinklerRescanTicks 20
@@ -14,12 +16,16 @@ sleep 30
 look `basin` line shows `role controller`; `data get` `"controller"`; the group persisted across a restart (`FluidCapacity 32000` restored in `load()`)
 
 ## SQ-HH-275 | `remainder empty`; slot holds `100 minecraft:sweet_berries` (config `s
+@family server/blocks/farming
+@feature hearth_and_harvest
 > setblock 144 -60 240 hearthandharvest:stomping_basin[facing=north]
 > zhh2 insert 144 -60 240 minecraft:sweet_berries 100
 > zhh2 basin 144 -60 240
 look `remainder empty`; slot holds `100 minecraft:sweet_berries` (config `stompingBasinSlotLimit 128` past the default 64, J51)
 
 ## SQ-HH-276 | `Test passed` within 8 s (first rescan still up to 127 ticks; config `
+@family server/blocks/farming
+@feature hearth_and_harvest
 > setblock 176 -60 240 hearthandharvest:sprinkler
 > zhh2 fill 176 -60 240 minecraft:water 1000
 > setblock 179 -61 240 minecraft:farmland[moisture=0]
@@ -28,6 +34,8 @@ sleep 8
 look `Test passed` within 8 s (first rescan still up to 127 ticks; config `sprinklerRescanTicks 20`: one rescan a second, J47; the default row SQ-HH-236 needs up to 9 s)
 
 ## SQ-HH-277 | `Test failed` (none in love: two animals already reach the config cap
+@family server/player/farming
+@feature hearth_and_harvest
 > setblock 208 -60 240 hearthandharvest:trough
 > summon minecraft:cow 209 -60 240 {NoAI:1b}
 > summon minecraft:cow 207 -60 240 {NoAI:1b}
@@ -38,6 +46,8 @@ sleep 5
 look `Test failed` (none in love: two animals already reach the config cap of 2)
 
 ## SQ-HH-318 | `[Pp]laced feature`; `raw_rock_salt_block` above 200, about 70 % of th
+@family server/blocks/farming
+@feature hearth_and_harvest
 > fill 4464 -16 80 4496 0 112 minecraft:stone
 > fill 4464 1 80 4496 16 112 minecraft:stone
 > place feature hearthandharvest:salt_cave 4480 0 96
@@ -46,6 +56,8 @@ look UNPARSED CMD: saltCaveRarity 1 ;; saltCaveMinY 0 ;; saltCaveMaxY 0
 look `[Pp]laced feature`; `raw_rock_salt_block` above 200, about 70 % of the shell total: raw rock over calcite+tuff at least 1.8 (`raw_rock / (calcite+tuff)`; J36 70/30); `cave_air` above 1000; calcite and tuff each above 20; at least one of the four bud or cluster ids above 0 (J37); water count is logged only (pools are rare at 1.2 %, 0 is allowed, J36 pool rim is LOOK-free)
 
 ## SQ-HH-319 | `[Pp]laced feature`; `cave_air` above 1000 (origin pulled into saltCav
+@family server/blocks/farming
+@feature hearth_and_harvest
 > place feature hearthandharvest:salt_cave 4544 40 96
 > zhh2 countset 4528 -16 80 4560 16 112 minecraft:cave_air
 look `[Pp]laced feature`; `cave_air` above 1000 (origin pulled into saltCaveMinY..MaxY = 0..0; J33 config range, HHConfig `[worldgen]`)

@@ -13,6 +13,8 @@
 pace 1
 
 ## SQ-PWG-35 | P4 jar loads: registries, wire types, stress provider, display source, redstone converter, damage source
+@family server/data/tech
+@feature power_grid
 bootexpect Done \(
 bootexpect Power grid starting, prepare to be electrocuted \(1\.19\.2 port, phase 4\)
 bootexpect Loaded 5 wire types
@@ -54,12 +56,16 @@ reject \[zpwg\w*\] error
 reject ^(?!.*RuntimeDistCleaner).*(Exception|/ERROR\]).*(powergrid|patryk)
 
 ## SQ-PWG-SETUP5 | forceload the P3 and P4 area X 1090 to 1130, Z 990 to 1260 (54 chunks); no fire spread (not a row)
+@family server/load/tech
+@feature power_grid
 > forceload add 1090 990 1130 1260
 > gamerule doFireTick false
 sleep 5
 
 
 ## SQ-PWG-26 | small transformer 10:100, 10 V primary, 100 ohm load; then AC
+@family server/blocks/tech
+@feature power_grid
 > zpwg3 src 1100 -60 1000 10
 waitlog \[zpwg3\] done 20
 > zpwg3 place 1103 -60 1000 powergrid:current_gauge
@@ -113,6 +119,8 @@ reject ^(?!.*RuntimeDistCleaner).*(Exception|/ERROR\]).*(powergrid|patryk)
 look secondary V (gauge 1112 1002) within 10 % of 100; secondary I (1109) within 10 % of 1 A; primary I (1103) within 15 % of 10 x secondary; AC reads change sign
 
 ## SQ-PWG-27 | FE inverter: fill 20000 FE, measure N6 (FE per tick per watt) three times
+@family server/blocks/tech
+@feature power_grid
 > zpwg3 place 1103 -60 1020 powergrid:fe_inverter facing=down
 waitlog \[zpwg3\] done 20
 > zpwg3 place 1106 -60 1020 powergrid:current_gauge
@@ -151,6 +159,8 @@ reject ^(?!.*RuntimeDistCleaner).*(Exception|/ERROR\]).*(powergrid|patryk)
 look compute N6 per window from fe stored / t and gauge I x V
 
 ## SQ-PWG-28 | power resistor 1 ohm at 40 V (1.6 kW vs 1 kW) overheats into an Overheated Component
+@family server/blocks/tech
+@feature power_grid
 > zpwg3 src 1100 -60 1040 40
 waitlog \[zpwg3\] done 20
 > zpwg3 place 1104 -60 1040 powergrid:power_resistor facing=down
@@ -176,6 +186,8 @@ reject ^(?!.*RuntimeDistCleaner).*(Exception|/ERROR\]).*(powergrid|patryk)
 look thermal T rises; source terminals equal afterwards
 
 ## SQ-PWG-29 | fan cooling: bare power resistor overheats, fan-cooled one stays lower
+@family server/blocks/tech
+@feature power_grid
 > zpwg3 place 1102 -60 1060 create:encased_fan facing=east
 waitlog \[zpwg3\] done 20
 > zpwg3 place 1101 -60 1060 create:creative_motor facing=east
@@ -221,6 +233,8 @@ reject ^(?!.*RuntimeDistCleaner).*(Exception|/ERROR\]).*(powergrid|patryk)
 look cooled T below bare T at the same tick; fan running (be 1102)
 
 ## SQ-PWG-33 | lightning magnetizes andesite alloy (not iron); electromagnet magnetizes when powered
+@family server/entities/tech
+@feature power_grid
 > zpwg3 drop 1100 -60 1100 create:andesite_alloy 64
 waitlog \[zpwg3\] done 20
 > zpwg3 drop 1100 -60 1104 minecraft:iron_ingot 64
@@ -265,6 +279,8 @@ reject ^(?!.*RuntimeDistCleaner).*(Exception|/ERROR\]).*(powergrid|patryk)
 look lightning: magnets > 0 and magnets + alloy = 64; iron gives 0 magnets; electromagnet: 0 magnets unpowered, field > 0.25 and 1 magnet powered
 
 ## SQ-PWG-30 | fuse holder: 5 A blows at 12 A; 20 A with reset passes
+@family server/blocks/tech
+@feature power_grid
 > zpwg3 place 1103 -60 1070 powergrid:fuse_holder facing=down
 waitlog \[zpwg3\] done 20
 > zpwg3 fuse 1103 -60 1070 5
@@ -305,6 +321,8 @@ reject ^(?!.*RuntimeDistCleaner).*(Exception|/ERROR\]).*(powergrid|patryk)
 look first: fuse state blown, gauge 0; after 20 A + reset: closed, gauge within 5 % of 12/(1+Rwires)
 
 ## SQ-PWG-31 | battery discharges into 1 ohm through an energy meter; then charges at 14 V
+@family server/blocks/tech
+@feature power_grid
 > zpwg3 place 1103 -60 1080 powergrid:battery
 waitlog \[zpwg3\] done 20
 > zpwg3 be 1103 -60 1080
@@ -367,6 +385,8 @@ reject ^(?!.*RuntimeDistCleaner).*(Exception|/ERROR\]).*(powergrid|patryk)
 look battery starts energy 388800 J percent 90, OCV near 12.58 V; discharge loss ~ I x V x 20 s (10 %), meter rises same; charge raises energy
 
 ## SQ-PWG-32 | device connector into an IE LV capacitor: FE rises
+@family server/blocks/tech
+@feature power_grid
 > zpwg3 place 1106 -60 1090 immersiveengineering:capacitor_lv
 waitlog \[zpwg3\] done 20
 > zpwg3 be 1106 -60 1090
@@ -390,6 +410,8 @@ reject ^(?!.*RuntimeDistCleaner).*(Exception|/ERROR\]).*(powergrid|patryk)
 look connector stays placed (be 1105 not air); capacitor FE rises between the feget reads; record FE/tick and connector current
 
 ## SQ-PWG-34 | grounding rods: test rod on dirt vs reference in copper; then copper under the test rod
+@family server/blocks/tech
+@feature power_grid
 > fill 1118 -63 1126 1122 -61 1130 minecraft:copper_block
 > zpwg3 place 1120 -60 1128 powergrid:grounding_rod
 waitlog \[zpwg3\] done 20
@@ -420,6 +442,8 @@ reject ^(?!.*RuntimeDistCleaner).*(Exception|/ERROR\]).*(powergrid|patryk)
 look first current ~10/5001 A; after the copper fill current rises and test rod R (T0 V / I) falls; record both
 
 ## SQ-PWG-36 | P4 recipes (47) and config keys (generator, motor, stress values)
+@family server/blocks/tech
+@feature power_grid
 pace 1
 > zpwg3 recipes powergrid
 waitlog \[zpwg3\] done 20
@@ -452,6 +476,8 @@ reject \[zpwg\w*\] error
 look shell output: config lines as listed (exit 0 = all 20 key = value pairs present)
 
 ## SQ-PWG-37 | PWG-06 electric motor speed at 120, 182, 258 V; AC flicker with a press on the shaft
+@family server/blocks/tech
+@feature power_grid
 > zpwg3 src 1100 -60 1150 120
 waitlog \[zpwg3\] done 20
 > zpwg3 place 1103 -60 1150 powergrid:current_gauge
@@ -495,6 +521,8 @@ reject ^(?!.*RuntimeDistCleaner).*(Exception|/ERROR\]).*(powergrid|patryk)
 look generated= vs 0.003835 x Vm^2 (about 55 / 127 / 255 at 120 / 182 / 258 V); capacitySU = 64 x speed; current gauge about Vm / 512 (0.23 / 0.36 / 0.50 A within 10 %); AC reads: speed follows the source and changes sign; press and shaft still placed
 
 ## SQ-PWG-37cs | PWG-06 constant speed motor at 258, 100, 10 V (part of SQ-PWG-37)
+@family server/blocks/tech
+@feature power_grid
 > zpwg3 src 1100 -60 1155 258
 waitlog \[zpwg3\] done 20
 > zpwg3 place 1106 -60 1155 powergrid:constant_speed_motor facing=east
@@ -516,6 +544,8 @@ reject ^(?!.*RuntimeDistCleaner).*(Exception|/ERROR\]).*(powergrid|patryk)
 look capacityAdded about 255 at 258 V (network capacitySU about 16320), about 37 at 100 V (2368 SU); speed=0 at 10 V
 
 ## SQ-PWG-38 | PWG-07 part A: motor at 258 V driving 0, 4 and 9 presses
+@family server/blocks/tech
+@feature power_grid
 > zpwg3 src 1100 -60 1160 258
 waitlog \[zpwg3\] done 20
 > zpwg3 place 1103 -60 1160 powergrid:current_gauge
@@ -557,6 +587,8 @@ reject ^(?!.*RuntimeDistCleaner).*(Exception|/ERROR\]).*(powergrid|patryk)
 look record RPM, SU, V, A per step: 0 presses about 0.50 A at 258 V; 4 presses stressSU = 4 x k x 255 (8160 at k = 8), current = Vm / (25.6 / (4k / 64)) (about 5.0 A, 10 %); 9 presses overstressed, current about Vm / 25.6 (about 10 A)
 
 ## SQ-PWG-38B | PWG-08 part B: generator line fed by a creative motor at 64, 128, 256 RPM, 30 V excitation, 10 ohm load
+@family server/blocks/tech
+@feature power_grid
 > zpwg3 place 1100 -58 1180 create:creative_motor facing=east
 waitlog \[zpwg3\] done 20
 > zpwg3 place 1101 -58 1180 powergrid:generator_clutch facing=west
@@ -617,6 +649,8 @@ reject ^(?!.*RuntimeDistCleaner).*(Exception|/ERROR\]).*(powergrid|patryk)
 look winding I about 1.0 A, field = f(I) (6.60 at 1.0 A, 5 %); rotor induction field = winding field / 2; rotor rpm within 5 % of clutch speed; commutator V 0.6 to 1.0 of 2 x field x RPM x pi / 30 (about 44 / 88 / 177 V at 1 A); gauge A = gauge V / 10 (5 %); V(128)/V(64) and V(256)/V(128) 1.7 to 2.3; record RPM, SU, V, A, rotor power vs V x A per speed
 
 ## SQ-PWG-39 | PWG-10 generator load on the -38 B line at 256 RPM: 1 ohm, redstone 15 decouples, back to 10 ohm
+@family server/blocks/tech
+@feature power_grid
 > zpwg3 res 1110 -60 1180 27
 waitlog \[zpwg3\] done 20
 sleep 3
@@ -648,6 +682,8 @@ reject ^(?!.*RuntimeDistCleaner).*(Exception|/ERROR\]).*(powergrid|patryk)
 look 1 ohm: current up (about EMF / 4, under 80 A), rotor rpm under 256 (record gap), clutch load toward 1 and redstoneOut up, stressSU stays 26624; redstone: clutch impact 0, stressSU 0, rotor rpm and commutator V fall; last reads: rotor within 5 % of 256, V back to the SQ-PWG-38B 256 RPM value
 
 ## SQ-PWG-40 | spinning_rotor: large induction rotor at 256 RPM kills a husk in a glass pocket, control husk unhurt
+@family server/entities/tech
+@feature power_grid
 # peaceful (scratch default) discards a summoned husk at once: easy for this row only
 > difficulty easy
 > zpwg3 place 1100 -60 1200 create:creative_motor facing=east
@@ -677,6 +713,8 @@ reject ^(?!.*RuntimeDistCleaner).*(Exception|/ERROR\]).*(powergrid|patryk)
 look rotor rpm near 256; rotortest health falls (about 4.7 a hit); rotorcontrol keeps 20
 
 ## SQ-PWG-41 | clutch motor mode on the -38 B line: 60 V on the commutator turns the rotor and a press; back to generator
+@family server/blocks/tech
+@feature power_grid
 > setblock 1100 -58 1180 minecraft:air
 > zpwg3 place 1100 -58 1180 create:shaft axis=x
 waitlog \[zpwg3\] done 20
@@ -708,6 +746,8 @@ reject ^(?!.*RuntimeDistCleaner).*(Exception|/ERROR\]).*(powergrid|patryk)
 look motor mode: rotor rpm settles (about 87 at 1 A field; record), clutch generated = rotor RPM (integer) = press speed, capacitySU = 104 x RPM, stressSU = k x RPM, current gauge non-zero; generator mode: clutch generated=0, press speed 0
 
 ## SQ-PWG-42 | PWG-09 self-excited generator at Z 1210: field loop from the commutator through 100 ohm, 128 then 256 RPM
+@family server/blocks/tech
+@feature power_grid
 > zpwg3 place 1100 -58 1210 create:creative_motor facing=east
 waitlog \[zpwg3\] done 20
 > zpwg3 place 1101 -58 1210 powergrid:generator_clutch facing=west
@@ -740,6 +780,8 @@ reject ^(?!.*RuntimeDistCleaner).*(Exception|/ERROR\]).*(powergrid|patryk)
 look 128 RPM: winding I near 0 (residual); 256 RPM: winding I settles near 2 A and commutator V near 250 V, or stays at residual (then SQ-PWG-42s decides); winding thermal well under overheat
 
 ## SQ-PWG-42s | SQ-PWG-42 with the two commutator wires swapped (other polarity; always run, records both)
+@family server/blocks/tech
+@feature power_grid
 # the commutator is replaced to drop its two wires (the rotor assembly re-forms), then rewired T1 -> field, resistor -> T0
 > setblock 1104 -58 1210 minecraft:air
 > zpwg3 place 1104 -58 1210 powergrid:generator_commutator facing=east
@@ -755,6 +797,8 @@ reject ^(?!.*RuntimeDistCleaner).*(Exception|/ERROR\]).*(powergrid|patryk)
 look 256 RPM, swapped polarity: winding I and commutator V; exactly one of SQ-PWG-42 / -42s should build (I near 2 A, V near 250 V); record which
 
 ## SQ-PWG-43 | rheostat (DC 10 V), variac (AC 100 V, 100 ohm load), servo step and fix B9
+@family server/blocks/tech
+@feature power_grid
 > zpwg3 place 1103 -60 1230 powergrid:rheostat facing=north
 waitlog \[zpwg3\] done 20
 > zpwg3 place 1103 -59 1230 create:creative_motor facing=down
@@ -861,6 +905,8 @@ reject ^(?!.*RuntimeDistCleaner).*(Exception|/ERROR\]).*(powergrid|patryk)
 look rheostat: arm 0.2..0.9 after the turn that moved it, holds after the motor stops, gauge / 10 = ratio (0.02); variac: gauge peak about ratio x 100 V (10 %) before and after; servo: generated about +-32 within 10 ticks of the 2.5 V step, 0 after about 25 ticks, gauge then about 1.9 A; B9: unpowered generated=0, powered again moves within 10 ticks, then idle current
 
 ## SQ-PWG-44pre | restore the -38 B line after -41: creative motor 256 RPM, 10 ohm load with its gauge (not a row)
+@family server/blocks/tech
+@feature power_grid
 > setblock 1099 -58 1180 minecraft:air
 > setblock 1100 -58 1180 minecraft:air
 > zpwg3 place 1100 -58 1180 create:creative_motor facing=east
@@ -884,6 +930,8 @@ reject \[zpwg\w*\] error
 look rotor near 256 and gauge near the SQ-PWG-38B 256 RPM value before SQ-PWG-44
 
 ## SQ-PWG-44 | PWG-11 carbon pile regulator on the -38 B line at 256 RPM: 100 vs 10 ohm load without and with it
+@family server/jarsets/tech
+@feature power_grid
 > zpwg3 res 1110 -60 1180 45
 waitlog \[zpwg3\] done 20
 sleep 3

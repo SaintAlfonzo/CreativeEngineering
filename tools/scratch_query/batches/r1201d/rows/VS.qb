@@ -4,6 +4,8 @@
 
 @@section 1
 @@title Vine shearing, 2026-10-31 ([vine_shearing.md](../vine_shearing.md), TODO `potions/enchanting #5`)
+@@family server/load/farming
+@@feature vine_shearing
 @@date 2026-10-31
 @@jars creativecompat creativeengineering
 @@sources feature_writeup/vine_shearing.md
@@ -25,6 +27,7 @@ bootreject (Mixin apply failed|InvalidInjectionException).*VineBlockShearMixin
 bootreject (?i)(missing|exception).*(floralench:[a-z_]*vine|botania:solid_vine)
 
 ## SQ-VS-02 | sheared flower vine stays put, unsheared spreads (90 random ticks, was 60 s at randomTickSpeed 300; also runs SQ-VS-03)
+@family server/player/farming
 @group A
 @commands Stone wall 8 high; `/setblock` at the top on its face `floralench:poppy_vine[north=true,fertile=false]` and 6 blocks along `floralench:poppy_vine[north=true]`
 @pass Sheared: still one block (`/execute if block ... floralench:poppy_vine[fertile=false]`); unsheared: has grown down or sideways
@@ -69,6 +72,7 @@ expect verb=count block=floralench:poppy_vine n=([2-9]|\d{2,})\b
 reject \[cdevtest\] verb=\S+ done=0
 
 ## SQ-VS-04 | flower vine default state is fertile
+@family server/blocks/farming
 @group A
 @commands `/setblock ~ ~ ~ floralench:poppy_vine` (no properties)
 @pass Placed state has `fertile=true` (`/execute if block ... [fertile=true]`)

@@ -4,6 +4,8 @@
 
 @@section 1
 @@title SQ-CDNS Creative Delight namespace move, 2026-11-10 ([plan_cd_namespace.md](../plan_cd_namespace.md) section 5, TODO `creativesplit/ids #24`)
+@@family server/worldgen/features
+@@feature namespace_move
 @@date 2026-11-10
 @@jars creativebrewing creativecommon creativedelight creativedevtools creativeengineering creativemagic
 @@sources feature_writeup/old_plans_need_execute/plan_cd_namespace.md
@@ -20,6 +22,7 @@
 @draft runs through tools/scratch_query/cdns_step2_run.sh / cdns_full_run.sh: fixture copies, a stop between boots and the offline scan and compare (cdns_probe.py) decide it; multi-boot scripts, not one qrun boot
 @superseded by SQ-UPG-14 and SQ-UPG-15 (1.2.02 upgrade section; replaces the cdns_step2 jar fixture) (owner ruling 1, 2026-11-18)
 ## SQ-CDNS-02 | old-id wooden bucket written into a chest reads back as creativedelight:wooden_bucket after a save and chunk reload
+@family server/jarsets/pack
 @group A (no old save)
 @commands `setblock` a chest with `{Items:[{Slot:0b,id:"creativeengineering:wooden_bucket",Count:1b}]}`; `/data get block` after `/save-all flush` and a chunk reload
 @pass Reads back `creativedelight:wooden_bucket`. Typed commands (`/give` with the old id) are out of scope: they answer Unknown item (plan 3.1)
@@ -117,6 +120,7 @@ look shell: none still under creativeengineering; the creativedelight count near
 @draft runs through tools/scratch_query/cdns_step2_run.sh / cdns_full_run.sh: fixture copies, a stop between boots and the offline scan and compare (cdns_probe.py) decide it; multi-boot scripts, not one qrun boot
 @superseded by SQ-UPG-15 (1.2.02 upgrade section; replaces the cdns_full jar fixture) (owner ruling 1, 2026-11-18)
 ## SQ-CDNS-10
+@family server/blocks/pack
 @group A
 @commands FULL BUILD. Static part: `tools/scratch_query/batches/r1110/cdns_10_11.qb`. Hand crafting goes with CQ-CDNS-01. Oven baking, seasoning, lunchbox recipes, a KubeJS recipe with `can_serving`, fishing net loot with `biome_tag`, block loot of each moved block, tag-driven recipes (`food_type`, `bakeware`, `cans/servings`); `/kubejs dump_recipes`
 @pass All load and work; no `minecraft:air` input or output in Creative Delight recipes
@@ -193,6 +197,7 @@ count verb=tag kind=item tag=\S+ n=[1-9] == 6
 reject verb=\S+ .*done=0
 look block loot: each moved block drops itself (or its dish item); fishing net tables rolled (Dropped lines); the six tags are non-empty under their new namespaces
 ## SQ-CDNS-11 | Display Delight dish placement on the new namespace (sneak-use by a bot); food types resolve
+@family server/player/pack
 @group A
 @commands FULL BUILD. Static part: same batch, row SQ-CDNS-11a; pouring goes with CQ-CDNS-01. Supplementaries soft fluids (pour jars and cans), Display Delight dish placement, food-type tooltips through the probe
 @pass Jars and cans pour; dishes place; food types resolve

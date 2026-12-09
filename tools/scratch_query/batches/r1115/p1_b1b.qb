@@ -6,6 +6,8 @@
 pace 1
 
 ## SQ-VH-06r | Heap and the adjacent warped forest: interior tallies (no border cells)
+@family server/blocks/mobs
+@feature visceral_heap
 shell cp $INST/tools/scratch_query/zq_heapcol.js kubejs/server_scripts/zz_zq_heapcol.js
 > reload
 sleep 30
@@ -21,6 +23,8 @@ reject \[zqh\] error
 look Heap interior netherrack 0 (border cells only = surface rule zoom, not a rule fault); warped interior flesh 0
 
 ## SQ-HH-328c | candidates of the seed 8675309 corn maze search (no [locate] line: 7 or fewer misses under logMissesAtLeast 8)
+@family server/load/farming
+@feature hearth_and_harvest
 > cwglocate stats
 sleep 3
 shell f=kubejs/exported/worldgen/locate_stats.json; ls -l "$f"; python3 -c "import json,sys; d=json.load(open(sys.argv[1])); [print(r) for r in d['searches'] if 'corn_maze' in str(r.get('structure'))]" "$f"

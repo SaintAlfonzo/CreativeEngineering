@@ -2,6 +2,8 @@
 pace 2
 
 ## SQ-RP-01 | boot: ladder loaded, no mixin errors, no Apple Pie warnings
+@family server/load/tech
+@feature recipe_progression
 bootexpect Diet ladder: 38 rungs, 5 slots, 14 pool effects
 bootreject InvalidInjectionException|Mixin apply.*solraspberrypie.*failed|MixinApplyError
 bootreject Apple Pie still has its own benefits
@@ -9,10 +11,14 @@ bootreject Apple Pie resetOnDeath is true
 shell grep -nE "solraspberrypie|Raspberry Pie" logs/latest.log | cut -c1-300 | head -40
 
 ## SQ-RP-02 | ladder.json seeded from defaultconfigs
+@family server/load/tech
+@feature recipe_progression
 bootexpect Seeded .*ladder\.json from .*defaultconfigs
 shell ls -l rp/serverconfig/solraspberrypie/ladder.json && diff rp/serverconfig/solraspberrypie/ladder.json defaultconfigs/solraspberrypie/ladder.json && echo IDENTICAL
 
 ## SQ-RP-06 | Raspberry Pie recipes loaded (CD half waits for a Creative Delight rebuild)
+@family server/blocks/tech
+@feature recipe_progression
 > zq bytype solraspberrypie:diet_book
 waitlog \[zq\] done 30
 > zq recipes diet_log
@@ -23,6 +29,8 @@ shell grep -n "solapplepie:food_book" logs/kubejs/server.log | head; grep -cE "N
 look both Raspberry Pie recipes listed; record whether solapplepie:food_book is still present (expected until the CD rebuild)
 
 ## SQ-RP-05 | pause / resume commands
+@family server/load/tech
+@feature recipe_progression
 > pbot spawn rpb 0 -60 0 minecraft:overworld survival
 sleep 3
 > solrp pause list

@@ -23,6 +23,7 @@
 pace 1
 
 ## C1F-00 | setup: forceload, clock, bots (not a queue row)
+@family server/setup
 bootexpect Done \(
 > forceload add 990 990 1100 1100
 > execute in minecraft:the_nether run forceload add 0 0 15 15
@@ -41,6 +42,8 @@ expect ceperfbot|spawned|c1rt
 reject (Unknown (item|block|block type|entity)|Incorrect argument for command|Unknown or incomplete command)
 
 ## SQ-SALT2-08 | an edited salt-common.toml is carried into creativedelight-common.toml once, renamed .moved, not recreated
+@family server/load/food
+@feature salt
 bootexpect \[creativedelight\] config/salt-common.toml carried into config/creativedelight-common.toml \(19 values\)
 bootreject could not carry|could not rename
 shell grep -h "salt-common.toml carried" logs/latest.log | cut -c1-300
@@ -49,6 +52,8 @@ shell awk '/^[[:space:]]*\[/{s=$0} s ~ /^[[:space:]]*\[salt\.Evaporation\][[:spa
 look carried line says 19 values; ls shows salt-client.toml and salt-common.toml.moved only, then SALT2-08-FILES-OK; [salt.Evaporation] EvaporationChance = 0.5
 
 ## SQ-SALT2-06 | Salt Block melts ice to a water source and snow to air in the overworld; both to air in the Nether
+@family server/nether/blocks
+@feature salt
 # Same sites as c1_a1.qb; afterwards each site and its salt block report their final block by name (say lines).
 > setblock 1080 -59 1040 minecraft:stone
 > setblock 1079 -60 1040 minecraft:stone

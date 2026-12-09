@@ -4,6 +4,8 @@
 
 @@section 1
 @@title Texture fixes, 2026-10-27 (unreleased.md: Farming & Nature, Food & Cooking, Mobs & Animals)
+@@family client/world/pack
+@@feature creative_devtools
 @@date 2026-10-27
 @@jars creativecommon creativedelight creativedevtools
 @@code development/creativeDelight/members/rustic/src/main/resources/assets development/creativeDelight/members/farmers/src/main/resources/assets development/creativeDelight/src/main/java/com/SaintAlfonzo/creativedelight/compat/cookingforblockheads/client/FridgeTopFill.java development/creativeDelight/src/main/resources/assets kubejs/assets/farmersdelight
@@ -75,6 +77,8 @@ look the white box on top has a texture and fills the block (CfB's own fridge_to
 
 @@section 2
 @@title SQ-TX Scratch testing tools, item 3: /cdevtest, tick warp, bot verbs, 2026-11-15 ([creative_devtools.md](../creative_devtools.md) "/cdevtest and the perfBot test verbs", CDV-07; [plan_scratch_testing_expansion.md](../plan_scratch_testing_expansion.md) item 3, TX-20 to TX-22)
+@@family server/blocks/pack
+@@feature creative_devtools
 @@date 2026-11-15
 @@jars creativecommon creativedelight creativedevtools
 @@sources feature_writeup/creative_devtools.md feature_writeup/old_plans_need_execute/plan_scratch_testing_expansion.md
@@ -89,6 +93,7 @@ look the white box on top has a texture and fills the block (CfB's own fridge_to
 @@text
 @@table
 ## SQ-TX-01 | help, unknown verb, unloaded pos, missing arg
+@family server/load/pack
 @group A
 @commands `cdevtest help`; `cdevtest bogus`; `cdevtest state 0 -60 4000`; `cdevtest count 1 2 3`
 @pass `verb=help verbs=` lists state ... tickwarp ... states; `verb=bogus error="unknown verb ...` `done=0`; `error="unloaded 0,-60,4000 ...` `done=0`; `error="missing to x"` `done=0`; no stack trace, server up
@@ -128,6 +133,7 @@ expect verb=place placed=true state="?minecraft:oak_leaves\[
 count verb=place done=1 == 2
 
 ## SQ-TX-03 | inv (two faces), tank, energy on the chest
+@family server/data/pack
 @group A
 @commands After -02: `item replace block 900 -60 900 container.0 with minecraft:apple 5`; `cdevtest inv 900 -60 900`; `cdevtest inv 900 -60 900 face=up`; `cdevtest tank 900 -60 900`; `cdevtest energy 900 -60 900`
 @pass `slot=0 item=minecraft:apple*5` then `via=item_handler slots=27 filled=1` (both calls); `tanks=0`; `energy=none`
@@ -236,6 +242,7 @@ expect verb=watch t=40 .*1:minecraft:bread\*2
 count verb=watch t=(0|10|20|30|40) == 5
 
 ## SQ-TX-09 | data verbs against /zq
+@family server/data/pack
 @group A
 @commands Data verbs (the `/zq` side passed in r1116 and `zq_probe.js` is retired, so the row now checks known vanilla values): `cdevtest recipes minecraft:bread`; `cdevtest food minecraft:bread`; `cdevtest tag item minecraft:logs`; `cdevtest states`; `cdevtest rdetail create:crushing/`; `cdevtest bytype minecraft:smelting`; `cdevtest uses minecraft:wheat`; `cdevtest makes minecraft:bread`; `cdevtest tagsof minecraft:oak_log`; `cdevtest attrs minecraft:diamond_sword`; `cdevtest reg item ^minecraft:wheat`; `cdevtest potion minecraft:awkward minecraft:sugar,minecraft:spider_eye`; `cdevtest item minecraft:bread`
 @pass bread recipe listed, bread `nutrition=5 modifier=0.6`, logs tag `n=` over 20, `states=` with `headroom=`; rdetail has `part=results` lines; bytype `n=` over 100; attrs `n=` 2 or more on mainhand; potion `output="minecraft:potion minecraft:swiftness"` and `minecraft:potion minecraft:poison` for the eye (vanilla; r1116); every call `done=1`
@@ -270,6 +277,7 @@ expect verb=attrs item=minecraft:diamond_sword\*1\S* n=([2-9]|\d\d)
 look spider eye gives awkward or nothing (the potion line for it)
 
 ## SQ-TX-10 | break, use, loot, useair as the fake player
+@family server/player/pack
 @group A
 @commands `setblock 940 -60 900 minecraft:oak_log`; `cdevtest break 940 -60 900 held=minecraft:iron_axe`; `cdevtest use 941 -61 900 held=minecraft:iron_hoe`; `setblock 942 -60 900 minecraft:oak_leaves[persistent=true]`; `cdevtest loot 942 -60 900 tool=minecraft:shears rolls=10`; `cdevtest useair held=minecraft:ender_pearl`
 @pass break `who=fake broken=true before=minecraft:oak_log[axis=y] after=minecraft:air` then `drops=minecraft:oak_log:1`; use `result=CONSUME` (or SUCCESS) and `state="minecraft:farmland[moisture=0]"`; loot `drops=minecraft:oak_leaves:10`; useair `result=` CONSUME or SUCCESS
@@ -291,6 +299,7 @@ expect verb=loot .*drops=minecraft:oak_leaves:10
 expect verb=useair .*result=(CONSUME|SUCCESS)
 
 ## SQ-TX-11 | kill cows (sword, then fire)
+@family server/entities/pack
 @group A
 @commands `cdevtest kill 950 -60 900 minecraft:cow n=5 held=minecraft:diamond_sword`; `cdevtest kill 950 -60 905 minecraft:cow n=5 fire`
 @pass `n=5 killed=5` and `drops=` with minecraft:leather and minecraft:beef (cooked beef with fire); `xp=` about 10 (1.19.2 drops the orbs in `die()`; r1116)
@@ -305,6 +314,7 @@ expect verb=kill drops=.*minecraft:cooked_beef
 expect verb=kill .*xp=[1-9]
 
 ## SQ-TX-12 | Loading Protection exemption and attack
+@family server/player/pack
 @group A
 @commands Loading Protection and attack: `summon minecraft:iron_golem 961 -60 900 {NoAI:1b}`; `pbot spawn A 960 -60 900 minecraft:overworld survival`; `sleep 1`; `pbot inv A set 0 minecraft:iron_sword`; `pbot attack A @e[type=minecraft:iron_golem,limit=1,sort=nearest]`; `pbot attack A @e[type=minecraft:iron_golem,limit=1,sort=nearest] weak`; `pbot remove A`; `pbot spawn A 960 -60 900 minecraft:overworld survival`; `sleep 1`; `pbot attack A @e[type=minecraft:iron_golem,limit=1,sort=nearest]`
 @pass log has Loading Protection's "Player A logged in, protection active for 150 seconds"; each attack within 2 s of a spawn: `strength=1 ... health_after` below `health_before`; the weak one `strength=` under 0.3; the respawn at the same spot also hits (the exemption, gotchas "Loading Protection")
@@ -328,6 +338,7 @@ expect verb=pbot.attack bot=A target=minecraft:iron_golem strength=0\.[0-2]\d*\b
 look each attack line health_after below health_before (respawned bot included)
 
 ## SQ-TX-13 | vulnerable toggle, interact
+@family server/player/pack
 @group A
 @commands After -12: `effect give A minecraft:instant_damage 1 0`; `cdevtest player A`; `pbot vulnerable A on`; `effect give A minecraft:instant_damage 1 0`; `cdevtest player A`; `pbot vulnerable A off`; `pbot interact A @e[type=minecraft:iron_golem,limit=1,sort=nearest]` after `pbot inv A set 0 minecraft:iron_ingot`
 @pass first player line `health=20 invulnerable=true`; after vulnerable on `health=` under 20 and `invulnerable=false`; interact `result=SUCCESS` (or CONSUME) and `held_after=minecraft:iron_ingot*0` or empty (golem repaired)
@@ -354,6 +365,7 @@ expect verb=pbot.vulnerable bot=A invulnerable=false
 expect verb=pbot.interact bot=A .*result=(SUCCESS|CONSUME) held_after=(minecraft:air|-|empty|minecraft:iron_ingot\*0)\b
 
 ## SQ-TX-14 | eat bread, shoot a bow
+@family server/player/pack
 @group A
 @commands `pbot hunger A 10`; `pbot inv A set 0 minecraft:bread 2`; `pbot inv A select 0`; `pbot eat A`; `sleep 3`; `cdevtest food minecraft:bread`; `pbot inv A set 0 minecraft:bow`; `pbot inv A set 9 minecraft:arrow 16`; `pbot look A 0 0`; `pbot useitem A main 20`; `sleep 2`; `cdevtest entities 960 -60 900 40 type=minecraft:arrow`
 @pass eat `result=CONSUME using=true use_ticks=32 food=10`; within 3 s `verb=pbot.useitem bot=A end=finish item=minecraft:bread result=minecraft:bread food=` 10 + bread nutrition and `sat=` equal to `cdevtest food` saturation (start 0), finish `tick` 32 after the eat line's; bow `using=true release_after=20`, then `end=released`, entities `n=1`
@@ -386,6 +398,7 @@ expect verb=entities n=1
 look finish line food = 10 + bread nutrition and sat = cdevtest food saturation; finish tick 32 after the eat line's tick
 
 ## SQ-TX-15 | sneak, look, break, punch
+@family server/player/pack
 @group A
 @commands `pbot sneak A on`; `sleep 1`; `cdevtest player A`; `pbot sneak A off`; `pbot look A 90 30`; `cdevtest player A`; `pbot break A 961 -61 901`; `pbot punch A 962 -61 901`
 @pass `shift=true pose=CROUCHING`; then `yaw=90 pitch=30`; break `broken=true`; punch `after=` the same grass block (survival click aborted)
@@ -411,6 +424,7 @@ expect verb=pbot.punch bot=A before=(\S+) after=\1
 look punch after= is the same grass block as before=
 
 ## SQ-TX-16 | walk, sprint, wall, pickup off
+@family server/player/pack
 @group A
 @commands Walk (H2): `fill 960 -60 905 1000 -60 905 minecraft:air`; `pbot spawn W 960 -60 905 minecraft:overworld survival`; `sleep 1`; `pbot moveto W 990 905`; `sleep 10`; `pbot moveto W 960 905 sprint`; `sleep 10`; `setblock 975 -60 905 minecraft:stone`; `setblock 975 -59 905 minecraft:stone`; `pbot moveto W 990 905`; `sleep 10`; `pbot pickup W off`; `summon minecraft:item 960 -60 905 {Item:{id:"minecraft:apple",Count:1b}}`; `pbot moveto W 960 905`; `sleep 10`; `pbot inv W get`; `cdevtest items 960 -60 905 3`
 @pass walk `end=reached ticks=` about 139 `speed_bps=` 4.1 to 4.4 (vanilla walk 4.317); sprint `speed_bps=` 5.3 to 5.8; the 2-high wall `end=stuck`; with pickup off the apple stays: `inv` has no apple, items `minecraft:apple:1`
@@ -441,6 +455,7 @@ expect verb=items .*minecraft:apple:1
 look walk ticks about 139, speeds in range (pack walk-speed changes are expected)
 
 ## SQ-TX-17 | D0 layer dump
+@family server/load/pack
 @group A
 @commands D0 layer dump (plan_post_scratch_1115b.md D0), Creative Compat build 15:42 or newer swapped in: `cdevtest layerdump`; then `cp OUT/srv/kubejs/exported/passthrough_layers_dump.json kubejs/exported/`
 @pass `verb=layerdump ... done=1`; `class=in_tag` for minecraft:snow (1-8), the 9 IW leaf piles and azalea_flower_pile (0-8), IW ash, sand and red sand layers, supplementaries:ash and fodder (1-8), twigs:bamboo_leaves (`max=4`), immersiveengineering:sawdust (`max=9`); `class=d1_out` for the 7 createdeco coin stacks and controlengineering:logic_cabinet; summary `tag_without_property=0`; snow `collision_px=1:0,2:2,...,8:14` (vanilla snow collides one layer lower). Every `class=new` line (Copycats layers by their code-defined property, anything code-only) goes to the owner as a D1 question
@@ -454,6 +469,7 @@ expect tag_without_property=0
 look dump json: class=in_tag for snow 1-8, the IW leaf piles + azalea_flower_pile 0-8, twigs bamboo_leaves max=4; class=d1_out for 7 createdeco coin stacks, logic_cabinet and the Copycats layers; the F1 outs (IW ash/sand/red sand layers, supplementaries ash and fodder, IE sawdust max=9; plan_post_scratch_1115b.md D1, 2026-11-17) show class=new until TestLayers learns them; snow collision_px; any other class=new line goes to the owner (judge-13, 2026-11-18)
 
 ## SQ-TX-18 | cdevreload compat with Compat loaded (boot 1 part)
+@family server/load/pack
 @group A
 @commands Compat swapped in: `cdevreload compat`; then SQ-PS15B-12 uses it. A second boot with `SKIPSWAP` and, from `OUT/srv/mods/`, the Compat jar plus the 8 Creative jars that require it (creativebrewing, creativecalendar, creativedelight, creativeengineering, creativeequipment, creativeloot, creativemagic, creativeworldgen; their mods.toml list `creativecompat` as mandatory, so Forge refuses the boot while any stays): `cdevreload compat`, `cdevtest help`
 @pass first boot: log line `[cdevreload] compat: ` followed by CompatConfigReload's result (not "not loaded yet"); second boot: `Unknown or incomplete command` for cdevreload, no ERROR or NoClassDefFoundError naming `creativecompat` at load, `cdevtest help` works
@@ -465,6 +481,7 @@ expect \[cdevreload\] compat:
 reject not loaded yet
 
 ## SQ-TX-19 | season (moved from /zq, Creative Calendar read reflectively)
+@family server/data/pack
 @reviewed 2026-11-17
 @group A
 @jars creativedevtools creativecalendar
@@ -505,6 +522,7 @@ expect verb=floating n=0 shown=0 skipped_columns=25
 reject Exception|\tat
 
 ## SQ-TX-21 | under: arguments and output form (moved from /zq)
+@family server/load/pack
 @reviewed 2026-11-17
 @group A
 @commands `cdevtest under 985 900 1 -`; `cdevtest under 985 900 1 village`; `cdevtest under 985 900 40`; `cdevtest under 985 900 1 - minecraft:the_nether`; `cdevtest under 985 900 1 - minecraft:overworld dim=minecraft:the_end`
@@ -525,6 +543,7 @@ expect verb=under error="dim given twice"
 reject Exception|\tat
 
 ## SQ-TX-22 | nbt (moved from /zq)
+@family server/load/pack
 @reviewed 2026-11-17
 @group A
 @commands `cdevtest nbt minecraft:potion`; `cdevtest nbt minecraft:potion{Potion:'minecraft:swiftness'}`; `cdevtest nbt minecraft:stick`
@@ -539,6 +558,7 @@ expect verb=nbt item=minecraft:stick has_tag=true .*potion=minecraft:water
 reject Exception|\tat
 
 ## SQ-TX-23 | under and floating on natural starts, efb_judge reads the new lines
+@family server/worldgen/features
 @reviewed 2026-11-17
 @group B (normal world, seed 8675309; second boot `prep_srv.sh OUT txb B`)
 @commands `cdevtest under 0 0 4 -`; `cdevtest floating 0 0 48`; then `python3 tools/scratch_query/efb_judge.py under OUT/srv/logs/latest.log`

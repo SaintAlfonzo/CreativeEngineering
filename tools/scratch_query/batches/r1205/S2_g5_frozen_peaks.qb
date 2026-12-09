@@ -3,6 +3,8 @@
 
 @@section 1
 @@title S2 G5 frozen peaks cave style (r1205, group B)
+@@family server/worldgen/features
+@@feature item_merges
 @@date 2026-12-04
 @@reviewed 2026-12-04
 @@jars creativeworldgen creativecommon creativedevtools

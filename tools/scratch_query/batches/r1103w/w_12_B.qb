@@ -4,6 +4,8 @@
 pace 2
 
 ## SQ-WGE-09 | A7: Philip ruins only in the Nether (SQ-PSW-02 rows), soul fire kept in them, ruin cluster found
+@family server/nether/load
+@feature creative_worldgen
 > save-all flush
 waitlog Saved the game 300
 shell grep -E 'SQ-PSW-0[23]' $INST/perf/runs/r1103w/w/results.md | cut -c1-200
@@ -14,6 +16,8 @@ shell echo 'NS {NS1} {NS3}'; python3 -I $INST/tools/scratch_query/region_blocks.
 look SQ-PSW-02-o1 to -o4 PASS (none in the Overworld), SQ-PSW-02 and -b to -d found in the Nether at y 5 / 12 / 33; soul fire, lanterns or torches counted in at least one ruin (no swap for Nether-owned templates); SQ-PSW-03 PASS
 
 ## SQ-WGE-10-1 | C3: place terralith:fortified_desert_village on fresh chunks at -6000 -6000
+@family server/blocks/worldgen
+@feature creative_worldgen
 > forceload add -6128 -6128 -5873 -5873
 sleep 45
 > place structure terralith:fortified_desert_village -6000 64 -6000
@@ -21,6 +25,8 @@ waitlog (Generated structure|Failed to place|not loaded|[Ii]nvalid|Unknown|Incor
 expect Generated structure
 sleep 5
 ## SQ-WGE-10-2 | C3: place betterdeserttemples:desert_temple on fresh chunks at -5600 -6000
+@family server/blocks/worldgen
+@feature creative_worldgen
 > forceload add -5728 -6128 -5473 -5873
 sleep 45
 > place structure betterdeserttemples:desert_temple -5600 64 -6000
@@ -28,6 +34,8 @@ waitlog (Generated structure|Failed to place|not loaded|[Ii]nvalid|Unknown|Incor
 expect Generated structure
 sleep 5
 ## SQ-WGE-10-3 | C3: place betterstrongholds:stronghold on fresh chunks at -5200 -6000
+@family server/blocks/worldgen
+@feature creative_worldgen
 > forceload add -5328 -6128 -5073 -5873
 sleep 45
 > place structure betterstrongholds:stronghold -5200 64 -6000
@@ -35,6 +43,8 @@ waitlog (Generated structure|Failed to place|not loaded|[Ii]nvalid|Unknown|Incor
 expect Generated structure
 sleep 5
 ## SQ-WGE-10-4 | C3: place towns_and_towers:pillager_outpost_jungle on fresh chunks at -4800 -6000
+@family server/blocks/worldgen
+@feature creative_worldgen
 > forceload add -4928 -6128 -4673 -5873
 sleep 45
 > place structure towns_and_towers:pillager_outpost_jungle -4800 64 -6000
@@ -42,6 +52,8 @@ waitlog (Generated structure|Failed to place|not loaded|[Ii]nvalid|Unknown|Incor
 expect Generated structure
 sleep 5
 ## SQ-WGE-10-5 | C3: place terralith:spire on fresh chunks at -4400 -6000
+@family server/blocks/worldgen
+@feature creative_worldgen
 > forceload add -4528 -6128 -4273 -5873
 sleep 45
 > place structure terralith:spire -4400 64 -6000
@@ -49,6 +61,8 @@ waitlog (Generated structure|Failed to place|not loaded|[Ii]nvalid|Unknown|Incor
 expect Generated structure
 sleep 5
 ## SQ-WGE-10-6 | C3: place betterdungeons:zombie_dungeon on fresh chunks at -4000 -6000
+@family server/blocks/mobs
+@feature creative_worldgen
 > forceload add -4128 -6128 -3873 -5873
 sleep 45
 > place structure betterdungeons:zombie_dungeon -4000 64 -6000
@@ -56,6 +70,8 @@ waitlog (Generated structure|Failed to place|not loaded|[Ii]nvalid|Unknown|Incor
 expect Generated structure
 sleep 5
 ## SQ-WGE-10-7 | C3: place philipsruins:ocean_ruins on fresh chunks at -3600 -6000
+@family server/blocks/worldgen
+@feature creative_worldgen
 > forceload add -3728 -6128 -3473 -5873
 sleep 45
 > place structure philipsruins:ocean_ruins -3600 64 -6000
@@ -63,6 +79,8 @@ waitlog (Generated structure|Failed to place|not loaded|[Ii]nvalid|Unknown|Incor
 expect Generated structure
 sleep 5
 ## SQ-WGE-10-8 | C3: place betterwitchhuts:witch_hut on fresh chunks at -3200 -6000
+@family server/blocks/worldgen
+@feature creative_worldgen
 > forceload add -3328 -6128 -3073 -5873
 sleep 45
 > place structure betterwitchhuts:witch_hut -3200 64 -6000
@@ -70,6 +88,8 @@ waitlog (Generated structure|Failed to place|not loaded|[Ii]nvalid|Unknown|Incor
 expect Generated structure
 sleep 5
 ## SQ-WGE-10-9 | C3: place simply_houses:taiga_forge on fresh chunks at -2800 -6000
+@family server/blocks/worldgen
+@feature creative_worldgen
 > forceload add -2928 -6128 -2673 -5873
 sleep 45
 > place structure simply_houses:taiga_forge -2800 64 -6000
@@ -77,6 +97,8 @@ waitlog (Generated structure|Failed to place|not loaded|[Ii]nvalid|Unknown|Incor
 expect Generated structure
 sleep 5
 ## SQ-WGE-10 | C3: no crimson / warped trapdoor, button, slab, plate, stairs, stripped hyphae in the 9 placed structures
+@family server/load/food
+@feature creative_worldgen
 > save-all flush
 waitlog Saved the game 300
 shell python3 -I $INST/tools/scratch_query/region_blocks.py blocks wge 'minecraft:(crimson|warped)_(trapdoor|button|slab|pressure_plate|stairs)$|minecraft:stripped_warped_hyphae$' --box -6128 -6128 -2673 -5873 | head -4
@@ -94,6 +116,8 @@ look mangrove / dark oak replacements counted above 0; facing, half, open and ax
 > forceload remove -2928 -6128 -2673 -5873
 
 ## SQ-WGE-11 | C4, C5: camp ruin metas x1.7, tower siege x0.6, meteor shower x0.66; anchors unchanged (census)
+@family server/worldgen/structures
+@feature creative_worldgen
 > celocate census 96 2144 -2592
 waitlog \[celocate\] census done 3600
 shell cp kubejs/exported/worldgen/locate_census.json $INST/perf/runs/r1103w/w/w12_census_r1031centre.json && echo copied
@@ -101,6 +125,8 @@ shell for f in $INST/perf/runs/r1103w/w/w1_census_0_0.json $INST/perf/runs/r1103
 look known/slots of meta/pillager_camp_ruin(s) about 1.7x the r1031 / r1101 share; great_tower_siege about 0.6x; meteor_shower about 0.66x; eugene:pillager_camp, the great tower and ae2:meteorite counts within 15 % (same centre file)
 
 ## SQ-WGE-12 | B2: meteorite desert pyramid with a punch shaft (SQ-CWG-06 FAIL says the meta is dropped)
+@family server/worldgen/structures
+@feature creative_worldgen
 > forceload add {DE1-246} {DE3-96} {DE1-55} {DE3+95}
 sleep 30
 > place structure creativeengineering:meta/meteorite_desert_pyramid {DE1-150} 64 {DE3}
@@ -125,6 +151,8 @@ look from the ground and the side: pyramid stands except a round shaft over the 
 > forceload remove {DE1+54} {DE3-96} {DE1+245} {DE3+95}
 
 ## SQ-WGE-13 | C6: AE2 meteorites about 40 % surface, 30 % underground, 30 % in the air 16 to 96 over the ground
+@family server/worldgen/features
+@feature creative_worldgen
 > save-all flush
 waitlog Saved the game 300
 shell python3 -I $INST/tools/scratch_query/meteor_heights.py wge --json $INST/perf/runs/r1103w/w/w12_meteor_heights.json | tail -40
@@ -141,6 +169,8 @@ shell grep -aE '\[meteorites\] could not move' logs/latest.log | head -3; ! grep
 look shares within about 10 points of 40 / 30 / 30; air bottoms 16 to 96; no crater on underground and air ones; the three meta meteorites at the surface (client look at MV, PCM, UWM)
 
 ## SQ-WGE-14 | A6: meta/waystone_ruins found 4 times, one waystone 4 to 12 blocks from the centre on the ground
+@family server/worldgen/structures
+@feature creative_worldgen
 > execute positioned 0 70 0 run locate structure creativeengineering:meta/waystone_ruins
 waitlog (nearest creativeengineering:meta/waystone_ruins.* is at|type "?creativeengineering:meta/waystone_ruins|creativeengineering:meta/waystone_ruins.*timed out|Could not find|There is no) 300
 capture WR0 nearest creativeengineering:meta/waystone_ruins.* is at \[(-?\d+), (~|-?\d+), (-?\d+)\]
@@ -177,6 +207,8 @@ look one waystone per ruin (count 1 each), stone waystone; ruin_part alone gives
 > forceload remove {WR31-48} {WR33-48} {WR31+48} {WR33+48}
 
 ## SQ-WGE-15 | B3, B4: tower siege parts all answer box meta_tower_siege (SQ-PSM-02); SQ-PSM-03 PASS r1102b
+@family server/worldgen/structures
+@feature creative_worldgen
 > locate structure creativeengineering:meta/pillager_tower_siege
 waitlog (nearest creativeengineering:meta/pillager_tower_siege.* is at|type "?creativeengineering:meta/pillager_tower_siege|creativeengineering:meta/pillager_tower_siege.*timed out|Could not find|There is no) 1800
 capture TS nearest creativeengineering:meta/pillager_tower_siege.* is at \[(-?\d+), (~|-?\d+), (-?\d+)\]
@@ -390,6 +422,8 @@ look a part box vehicles line too (the weapon part: chunk from the [meta-structu
 > forceload remove {TS1-64} {TS3-64} {TS1+64} {TS3+64}
 
 ## SQ-MOB-N5 | lone villagers: plains creature list has minecraft:villager 1 (1-1); villagers in the plains square
+@family server/load/mobs
+@feature mob_spawns
 > dumpspawns
 sleep 10
 shell python3 -c "import json; d=json.load(open('kubejs/exported/spawns.json')); b=d['biomes']; [print(k, [s for s in b[k]['spawners'].get('creature', []) if 'villager' in s['type']]) for k in ('minecraft:plains', 'minecraft:meadow')]; t=json.dumps(d.get('tuning', {})); print('lone_villagers' in t, t[t.find('lone_villagers'):t.find('lone_villagers')+160])"
@@ -398,6 +432,8 @@ shell python3 -I $INST/tools/scratch_query/region_blocks.py entities wge 'villag
 look villagers in the plains square outside villages (by_biome lines), none in caves; MCA conversion (MS-27, MS-28)
 
 ## SQ-MOB-N6 | allays: moonlight grove creature list, allays in the grove, outposts with a cage, temple box
+@family server/worldgen/structures
+@feature mob_spawns
 shell python3 -c "import json; b=json.load(open('kubejs/exported/spawns.json'))['biomes']; print([s for s in b.get('terralith:moonlight_grove', {}).get('spawners', {}).get('creature', []) if 'allay' in s['type']])"
 > locate biome terralith:moonlight_grove
 waitlog (nearest terralith:moonlight_grove.* is at|type "?terralith:moonlight_grove|terralith:moonlight_grove.*timed out|Could not find|There is no) 300
@@ -446,6 +482,8 @@ look grove creature list has minecraft:allay 3 (1-2); allays counted in the grov
 > forceload remove {AT1-32} {AT3-32} {AT1+32} {AT3+32}
 
 ## SQ-MOB-N8 | End pillagers wear the copper diving gear, Overworld ones do not
+@family server/end/entities
+@feature mob_spawns
 > execute in minecraft:the_end run forceload add 1488 -16 1519 15
 sleep 10
 > execute in minecraft:the_end run summon minecraft:pillager 1500 90 0 {NoAI:1b,PersistenceRequired:1b,Tags:["w12end"]}
@@ -466,6 +504,8 @@ look End drop chances 0 for the three pieces; Overworld pillager ArmorItems all 
 > forceload remove {S1-8} {S3-8} {S1+8} {S3+8}
 
 ## SQ-WGE-16 | N9: skylands seasons: cows and moobloom variants per biome
+@family server/worldgen/weather
+@feature creative_worldgen
 > locate biome terralith:skylands_spring
 waitlog (nearest terralith:skylands_spring.* is at|type "?terralith:skylands_spring|terralith:skylands_spring.*timed out|Could not find|There is no) 600
 capture SKSP nearest terralith:skylands_spring.* is at \[(-?\d+), (~|-?\d+), (-?\d+)\]

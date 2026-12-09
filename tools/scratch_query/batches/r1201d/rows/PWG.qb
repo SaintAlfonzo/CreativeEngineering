@@ -4,6 +4,8 @@
 
 @@section 1
 @@title SQ-PWG Power Grid performance measuring, 2026-11-12 ([power_grid.md](../power_grid.md) 5.4 H5, D14; [energy_advanced.md](../energy_advanced.md) 7; TODO `largecontent/mod-additions #74`)
+@@family server/blocks/tech
+@@feature energy_advanced power_grid
 @@date 2026-11-12
 @@jars powergrid
 @@sources feature_writeup/power_grid.md feature_writeup/energy_advanced.md
@@ -26,6 +28,7 @@
 @@text
 @@table
 ## SQ-PWG-01 | baseline: no grid, 5 min idle (perf segment)
+@family server/load/tech
 @group A
 @commands no grid; `forceload add 992 992 1100 1100`; 5 min idle; `perf_session.sh mark SQ-PWG-01`; `powergrid performance get minecraft:overworld`
 @pass baseline mean and p99 tick recorded; counter prints (near 0 us)
@@ -132,6 +135,7 @@ reject An unexpected error occurred
 look total delta recorded; about 20 x SQ-PWG-02's delta (linear in grid count)
 
 ## SQ-PWG-08 | 40 perfBot bots within 32 blocks of the SQ-PWG-03 grid (server tick only; see header caveat)
+@family server/player/tech
 @group A
 @commands SQ-PWG-03's grid, 40 perfBot bots within 32 blocks, 5 min; run twice: `syncWithDoubles = true` and `false` in `powergrid-common.toml` (client side: the bots negotiate it); then once more with `clientMirror = false`
 @pass server tick under 50 ms; network use per bot recorded for each run; with `clientMirror = false` the per-bot traffic drops to the full sync only
@@ -222,6 +226,8 @@ look server tick under 50 ms with 40 bots (perf segment mean / p99); record the 
 
 @@section 2
 @@title SQ-PWG Power Grid port, 2026-11-13 ([plan_power_grid.md](../plan_power_grid.md) P0 gate; [power_grid.md](../power_grid.md) 7; TODO `largecontent/mod-additions #74`)
+@@family server/blocks/tech
+@@feature power_grid
 @@date 2026-11-13
 @@jars powergrid
 @@sources feature_writeup/old_plans_need_execute/plan_power_grid.md feature_writeup/power_grid.md
@@ -268,6 +274,7 @@ expect Unknown item 'powergrid:wire'
 expect Unknown or incomplete command
 
 ## SQ-PWG-10 | Power Grid config files and keys
+@family server/load/tech
 @group A
 @reviewed 2026-11-20
 @commands after SQ-PWG-09: `grep -A2 -E 'clientMirror|solverBackend|splittingsTransformers|generatorCommutatorInertia|TFMG|coldSweat' OUT/srv/config/powergrid-common.toml OUT/srv/<level-name>/serverconfig/powergrid-server.toml`
@@ -278,6 +285,7 @@ shell f=config/powergrid-common.toml; s=$(ls */serverconfig/powergrid-server.tom
 look shell output: clientMirror = true with a comment above; solverBackend = "JAVA"; splittingsTransformers key; comment above generatorCommutatorInertia; TFMG counts 0; Cold Sweat counts 0; powergrid-client.toml absent
 
 ## SQ-PWG-11 | Power Grid solver runs in game (EJML from jar-in-jar)
+@family server/load/tech
 @group A
 @reviewed 2026-11-26
 @commands after SQ-PWG-09 on the `-02` jar, with `tools/scratch_query/pg_solver_probe.js` copied to `OUT/srv/kubejs/server_scripts/zz_pg_solver_probe.js`: `pgsolve` (console)
@@ -346,6 +354,7 @@ expect \[zpwg\] ns powergrid sound_event: [1-9]
 > give @p powergrid:wire
 
 ## SQ-PWG-13 | powergrid command; performance get before any solve says no measurement yet; reload re-reads wire types
+@family server/load/tech
 @group A
 @commands after SQ-PWG-12: `powergrid debug problems`; `powergrid performance get NetSolve`; `reload`; `grep -c 'Loaded 6 wire types' OUT/srv/logs/latest.log` (5 before jar -17; run r1114)
 @pass the `powergrid` command runs (no `Unknown command`); the counter prints `Last measurement: no measurement yet` before any solve and a date after one (in a run where the P2 solves ran first, as P11, a measurement is already present), then three values (fix B8: upstream threw a NullPointerException here) (fix 2026-11-13, P2 run r1113: rerun on `-04`); after `reload` the wire types line appears a second time (count 2); no ERROR line in between
@@ -564,6 +573,7 @@ look first ohm about 120 A; wire count drops; last ohm I=0 or lower
 # from r1113/pwg3.qb
 
 ## SQ-PWG-18
+@family server/jarsets/tech
 @group A
 @reviewed 2026-11-28
 @commands D4 Overheated Component: `zpwgg loop 1000 -60 1030 12 18 powergrid:iron_wire` (about 60 A through the current gauge, rated 35 W; iron wire is rated 160 A). The row sets `overheatedDropChance` to 0 (`qrun.py toml <level>/serverconfig/powergrid-server.toml electricity overheatedDropChance 0.0`, restart), runs the loop at Z 1040, waits 400 ticks, `zpwgg overheated`, `setblock ... air destroy`, `zpwgg items`; then chance 1.0 (restart, `forceload add 990 990 1060 1040` again) and the same at Z 1030
@@ -657,6 +667,7 @@ reject (Exception|/ERROR\])
 # from r1113/pwg2a.qb
 
 ## SQ-PWG-20 | after the restart: same reads, wire counts, no load errors
+@family server/jarsets/tech
 @group A
 @commands PWG-25: after SQ-PWG-14 and -16 (loops at Z 1000 and 1010; re-run SQ-PWG-14's build if SQ-PWG-15 opened it), `zpwgg read` both; `stop`; boot again with the same world; `forceload add 990 990 1060 1040`; wait 60 ticks; `zpwgg read` both; `zpwgg wires 1000 -60 1000 8`
 @pass after the restart: the same `V`, `I` (within 1 %), `R` and wire counts as before the stop; no `Failed to` / `Exception` line naming `powergrid` or `TransmissionLine`; no wire entity lost
@@ -774,6 +785,7 @@ look first and last read within 1 %; record chunk 63 blockTicking
 # from r1113/pwg2a.qb
 
 ## SQ-PWG-22 | clientMirror false: the server runs the loop the same
+@family server/jarsets/tech
 @group A
 @commands `sed -i 's/clientMirror = true/clientMirror = false/' OUT/srv/config/powergrid-common.toml`; restart; SQ-PWG-14's loop; `zpwgg read`; restore `true` afterwards
 @pass the server runs the loop as with the mirror on (same read); no ERROR; the config comment says the switch is read on the server
@@ -861,6 +873,7 @@ shell echo "recipe errors naming powergrid: $(grep -iE 'Error parsing recipe|Par
 # from r1113/pwg3.qb
 
 ## CQ-PWG-05
+@family client/world/tech
 @group A
 @commands PWG-05: two `zpwgg loop` at 2000 V, one of bare copper wire, one insulated; an iron golem in each wire, read its health
 @pass damage only from the bare wire (death message `death.attack.electrocution` if it kills); no damage from the insulated one
@@ -1429,6 +1442,7 @@ look the second fe stored above the first; record FE per tick (difference / 100)
 # from r1113/pwg8.qb
 
 ## SQ-PWG-33 | lightning magnetizes andesite alloy (not iron); electromagnet magnetizes when powered
+@family server/entities/tech
 @group A
 @commands PWG-31, Z 1100 (`forceload add 1090 1095 1130 1110`): `gamerule doFireTick false`; `zpwg3 drop 1100 -60 1100 create:andesite_alloy 64`; `summon minecraft:lightning_bolt 1100.5 -60 1100.5` five times, 20 ticks apart; `zpwg3 count 1100 -60 1100 2 powergrid:magnet`; `zpwg3 count 1100 -60 1100 2 create:andesite_alloy`; control: the same with `minecraft:iron_ingot` at Z 1104; electromagnet: `zpwg3 place 1110 -59 1100 powergrid:electromagnet`; `zpwg3 drop 1110 -60 1100 create:andesite_alloy 1`; `zpwg3 src 1114 -59 1100 0`; wires source T0 to magnet T0, magnet T1 to source T1; wait 200 ticks; `zpwg3 count 1110 -60 1100 1 powergrid:magnet`; then `zpwg3 src 1114 -59 1100 120`; `zpwg3 be 1110 -59 1100`; wait 400 ticks; count again
 @pass lightning: magnets more than 0 (about 5 % per hit per entity) and magnets + andesite alloy = 64 (struck alloy is not destroyed); the iron ingots give no magnet (upstream converts andesite alloy only; PWG-31's "iron ingots" wording is wrong, fix B7 corrects the config comment); electromagnet: no magnet while unpowered (`field 0`); powered: `field` above 0.25 and the alloy turns into 1 magnet; no ERROR
@@ -1610,6 +1624,7 @@ look first current ~10/5001 A; after the copper fill current rises and test rod 
 @@text
 @@table
 ## SQ-PWG-35 | P4 jar loads: registries, wire types, stress provider, display source, redstone converter, damage source
+@family server/data/tech
 @group A
 @reviewed 2026-11-26
 @commands copy the `-05` jar into `OUT/srv/mods/` (remove `backportedPowerGrid-*-04.jar` and older there) and the four probes (`pwg_probe.js`, `pwg_grid_probe.js`, `pwg_p3_probe.js`, `pwg_p4_probe.js` as `zz_*`) into `OUT/srv/kubejs/server_scripts/`; boot; `zpwg ns powergrid`; `zpwg mods powergrid`; `zpwg4 check`; `give @p powergrid:electric_motor`
@@ -1938,6 +1953,7 @@ look 1 ohm: current up (about EMF / 4, under 80 A), rotor rpm under 256, clutch 
 # from r1113/pwg12.qb
 
 ## SQ-PWG-40 | spinning_rotor: large induction rotor at 256 RPM kills a husk in a glass pocket, control husk unhurt
+@family server/entities/tech
 @group A
 @reviewed 2026-11-20
 @commands `spinning_rotor`, Z 1200 (Y -60): `zpwg3 place 1100 -60 1200 create:creative_motor facing=east`; `zpwg3 place 1101 -60 1200 powergrid:generator_clutch facing=west`; `zpwg3 place 1102 -60 1200 powergrid:generator_large_induction_rotor axis=x`; `zpwg3 scroll 1100 -60 1200 256`; wait 100; `zpwg4 kin 1102 -60 1200`; a glass pocket beside the rotor so the push cannot throw the mob clear: `fill 1101 -60 1201 1103 -58 1202 minecraft:glass`, `fill 1102 -60 1201 1102 -59 1201 minecraft:air`; `summon minecraft:husk 1102.5 -60 1201.5 {NoAI:1b,PersistenceRequired:1b,CustomName:'"rotortest"'}` and `summon minecraft:husk 1102.5 -60 1204.5 {NoAI:1b,PersistenceRequired:1b,CustomName:'"rotorcontrol"'}`; `zpwg4 hp rotortest` and `zpwg4 hp rotorcontrol` every 20 ticks for 200 ticks
@@ -2213,6 +2229,7 @@ expect \[zpwg4\] .*generated=0 overstressed
 look 0.5 V step: generated about +-4 within 10 ticks (2 reads), 0 after about 35 ticks, then gauge about 0.63 A; B9: unpowered read generated=0; B38: powered again generated non-zero within 15 ticks (3 reads), about 4 (within 20 %) for about 35 ticks, then idle; generated=1 or 2 = B38 missing
 
 ## SQ-PWG-44 | PWG-11 carbon pile regulator on the -38 B line at 256 RPM: 100 vs 10 ohm load without and with it
+@family server/jarsets/tech
 @group A
 @commands PWG-11 on SQ-PWG-38 B at 256 RPM (Z 1180): unregulated first: `zpwg3 res 1110 -60 1180 45` (100 ohm), wait 60, `zpwg3 be 1110 -60 1182`; `zpwg3 res 1110 -60 1180 36` (10 ohm), wait 60, `be` again. Regulator: `zpwg3 place 1097 -60 1186 powergrid:carbon_pile_coil`; `zpwg3 place 1097 -59 1186 minecraft:coal_block` (turns into a carbon pile; if not, `zpwg3 place 1097 -59 1186 powergrid:carbon_pile`); move the excitation loop through the pile: `setblock 1098 -58 1183 minecraft:air`, `zpwg3 src 1098 -58 1183 60`, wires source T0 to coil T2, coil T3 to connector 1101 -57 1180 T0, connector 1101 -59 1180 T1 to source T1 (the connector-to-connector wire stays); sense: `zpwg3 place 1100 -60 1186 powergrid:creative_resistor`, `res ... 54` (1 k), wires commutator 1104 -58 1180 T0 to that resistor T0, its T1 to coil T0, coil T1 to commutator T1; `zpwg3 res 1110 -60 1180 45`, wait 100, `be 1110 -60 1182`, `zpwg3 be 1097 -60 1186`; `zpwg3 res 1110 -60 1180 36`, wait 100, the same reads
 @pass record the load voltage at 100 and 10 ohm without and with the regulator; the change between the two loads is smaller with the regulator (PWG-11: within a few volts; record the two differences and the pile resistance from the coil's goggle lines); no ERROR
@@ -2394,6 +2411,7 @@ reject \[zpwg\d?\] error
 reject ^(?!.*RuntimeDistCleaner).*(Exception|/ERROR\]).*(powergrid|patryk)
 
 ## CQ-PWG-14
+@family client/world/tech
 @group client
 @commands PWG-32: `/create ponder <component>` for each Power Grid component of the first scenes, a shot at the end of each scene
 @pass every component opens its Ponder scenes; the scenes look whole
@@ -2709,6 +2727,7 @@ reject ^(?!.*RuntimeDistCleaner).*(Exception|/ERROR\]).*(powergrid|patryk)
 look entities= for electric_fan (4 in the file), factory_light/factory_light (2), factory_light/factory_light_tall (2), solar_panel/solar_panel_power_creation (4); generator/generator_3 clean or quirk (record); no Error / Exception line of any mod between nbtall and its done
 
 ## SQ-PWG-48 | PWG-20 heater fan processing (blasting 50 V, smoking 38 V, cold), backstops in the streams, Dragon Breathing kept, Create fan through a 45 V coil, electric fan + dragon head
+@family server/entities/tech
 @group A
 @commands PWG-20 and the pack's Dragon Breathing hook (memory `create-fan-processing-type`). Check `fanProcessingTime` in `OUT/srv/<level-name>/serverconfig/create-server.toml` (default 150). Heater line, Z 1400: `zpwg3 place 1100 -60 1400 powergrid:electric_fan facing=east`; `zpwg3 src 1100 -60 1402 40`; wires source T0 to fan T0, fan T1 to source T1; `zpwg3 place 1102 -60 1400 powergrid:heating_coil facing=north`; `zpwg3 src 1102 -60 1403 50`; wires source T0 to coil T0, coil T1 to source T1; backstops so the items rest inside the streams (r1113 pwg10: they were blown past the stream end): `zpwg3 place 1109 -60 1400 minecraft:stone`, `zpwg3 place 1106 -60 1406 minecraft:stone`, `zpwg3 place 1105 -60 1410 minecraft:stone`; wait 600 ticks; `zpwg6 heater 1102 -60 1400`; `zpwg6 fan 1100 -60 1400` (if `flow=west`: `zpwg3 src 1100 -60 1402 -40`); `zpwg6 fantype 1102 -60 1400`; `zpwg3 drop 1104 -60 1400 minecraft:raw_iron 1`; `cdevtest entities 1106 -60 1400 4 type=minecraft:item nbt` (the item rests at about 1108.7, against the stone) every 5 ticks for 30 ticks, then every 40 ticks for 240 ticks (the probe reads Create's processing data from the saved entity, `ForgeData/CreateData`: KubeJS's `getPersistentData` is its own tag). Smoking: `zpwg3 src 1102 -60 1403 38`, wait 600, `heater`, `fan`, `zpwg3 drop 1104 -60 1400 minecraft:beef 1`, `items` as before. Cold: `zpwg3 src 1102 -60 1403 0`, wait 600, `heater`, `fan`. Dragon line, Z 1406: `zpwg3 place 1098 -60 1406 create:creative_motor facing=east`; `zpwg3 scroll 1098 -60 1406 64` (the 16 RPM default reaches about 1.25 blocks); `zpwg3 place 1099 -60 1406 create:encased_fan facing=east`; `zpwg3 place 1100 -60 1406 minecraft:dragon_wall_head facing=east`; `zpwg6 fan 1099 -60 1406` (if `flow=west`: `zpwg3 scroll 1098 -60 1406 -64`); `zpwg6 fantype 1100 -60 1406`; `zpwg3 drop 1103 -60 1406 minecraft:apple 1`; `items 1104 -60 1406 4` every 40 ticks for 240 ticks. Create fan through a coil, Z 1410: creative motor (scrolled to 64 RPM) and encased fan as above at 1098 / 1099, `zpwg3 place 1101 -60 1410 powergrid:heating_coil facing=north`, `zpwg3 src 1101 -60 1413 45` wired to it; wait 600; `zpwg6 fan 1099 -60 1410`; `zpwg6 heater 1101 -60 1410`; `zpwg3 drop 1103 -60 1410 minecraft:raw_iron 1`, `items 1104 -60 1410 3` with the apple reads. Electric fan with a dragon head, Z 1414: electric fan at 1100 (40 V source at 1100 -60 1416 as above), `zpwg3 place 1101 -60 1414 minecraft:dragon_wall_head facing=east`; `zpwg6 fan 1100 -60 1414`
 @pass heater line: coil `state=BLASTING`, `thermal T=` about 460 at 50 V (100 W; a fan's air current cools the coil by a factor 1 + 0.01 x RPM: 2.28 at 128 RPM, 1.64 at 64 RPM, steady T = 20 + P / (0.1 x factor), BLASTING needs T >= 400; upstream-same: upstream defines `IGNORE_EXTRA_COOLING` but no block sets it); `fan` speed 128 (reads 127.98), the stream after the coil `powergrid:heater_blasting`; `fantype` `powergrid:heater_blasting`; the raw iron rests against the stone inside the stream, shows `processing=powergrid:heater_blasting time=` at most 113 from the first read (151 x 0.75: `FanProcessingMixin`, entity path; without it up to 151) and turns into `minecraft:iron_ingot` within about 120 ticks (the Z 1410 raw iron too); smoking: `state=SMOKING`, T about 270 at 38 V (58 W), stream `powergrid:heater_smoking`, beef to `minecraft:cooked_beef`, time at most 113; cold: `state=COLD`, stream `none` after the coil; dragon line: stream `creativeengineering:dragon_breathing` after the head, the apple turns into `minecraft:chorus_fruit` (the pack's recipe), so the heater types did not displace the pack's type; Create fan through a coil: `state=BLASTING` (45 V, 81 W, T about 510) and stream `powergrid:heater_blasting` after the coil (upstream: heating coils serve Create fans too); electric fan with a dragon head: record the stream (the pack's type requires `create:encased_fan` behind the head, so `none` is expected; integration note); no ERROR
@@ -2956,6 +2975,7 @@ look waitlog timeout on the first mixer kin = the mixer did not join the motor's
 # from r1113/pwg10p6.qb
 
 ## SQ-PWG-50 | PWG-33 electric fan speed by voltage, pushes an item; chute push and pull (ChuteBlockEntityMixin)
+@family server/entities/tech
 @group A
 @commands PWG-33 fan and `ChuteBlockEntityMixin`, Z 1440. `zpwg3 place 1100 -60 1440 powergrid:electric_fan facing=east`; `zpwg3 src 1100 -60 1442 20` wired (T0 to T0, T1 to T1); wait 20; `zpwg6 fan 1100 -60 1440`; the same at 40 and 80 V; at 80 V `zpwg3 drop 1103 -60 1440 minecraft:cobblestone 1`, `cdevtest entities 1103 -60 1440 12 type=minecraft:item` now and after 40 ticks. Chute push: `zpwg3 place 1106 -60 1440 powergrid:electric_fan facing=up`, `zpwg3 place 1106 -59 1440 create:chute`, `zpwg3 src 1106 -60 1443 40` wired; `zpwg6 chute 1106 -59 1440`; `zpwg3 src 1106 -60 1443 0`, wait 20, `chute` again. Chute pull: `zpwg3 place 1109 -59 1440 create:chute`, `zpwg3 place 1109 -58 1440 powergrid:electric_fan facing=down`, `zpwg3 src 1109 -60 1443 40` wired to the fan; `zpwg6 chute 1109 -59 1440`
 @pass `fan` speed 64 at 20 V, 128 at 40 V, 256 at 80 V (reads with decimals, e.g. 63.99 / 127.98 / 255.96; speed = current x 64, capped at 256; 20 ohm), `reach=` grows with speed, `flow=east` (or west with reversed polarity); the cobblestone moves east between the two reads (pushed by the electric fan's air current); chute push: `motion=` non-zero (upward, 0.1) while powered, no push unpowered (-0.2: the item falls; the HEAD inject in `calculatePush`); chute pull: `motion=` non-zero; no ERROR
@@ -3377,6 +3397,7 @@ look panel A noon terminals about 18 to 21 V across 7 ohm (pwg10 60 W), sky 15; 
 # dropped it as a boot row), so the chain source board at 1140 -60 1858 was never built and -78 to -82 cascaded.
 
 ## CQ-PWG-15
+@family client/world/tech
 @group client
 @commands PWG-32: the same for the gauges, heating coil, wires, lights, fan, solar panels, basin heater and switches
 @pass every component opens its Ponder scenes; heating coil: smoke and the item swap; the bulb lights and takes the dye; the bearing turns its panels; switches stand in a sensible rotation
@@ -3609,6 +3630,7 @@ reject ^(?!.*RuntimeDistCleaner).*(Exception|/ERROR\]).*(powergrid|patryk)
 look shell output: mixin lines name no failure, none naming SheepMixin, PlayerDrillMixin or DrillBreakActionMixin; movement behaviour none or another class: record which (PowerGridImpl.commonSetup or a pack mod)
 
 ## SQ-PWG-56 | PWG-34 portable battery block: place (charge and Capacity carried), charge at 40 V to max, comparator, drop keeps Charge
+@family server/player/tech
 @group A
 @commands PWG-34 (block side), Z 1530. `zpwg7 fp 1100 -60 1527`; `zpwg7 holdbat 0`; `zpwg7 place 1100 -60 1530`; `zpwg3 src 1100 -60 1533 40`; `zpwg3 w 1100 -60 1533 0 1100 -60 1530 0`; `zpwg3 w 1100 -60 1530 1 1100 -60 1533 1`; `zpwg7 pbat 1100 -60 1530` now, after 100 ticks and after 300 ticks; `zpwg7 pick 1100 -60 1530`; `cdevtest break 1100 -60 1530 held=minecraft:iron_pickaxe keep`; `cdevtest entities 1100 -60 1530 3 type=minecraft:item nbt`. Capacity: `zpwg7 holdbat 30000 1`; `zpwg7 place 1104 -60 1530`; `zpwg3 src 1104 -60 1533 40` wired the same; `zpwg7 pbat 1104 -60 1530` now and after 200 ticks
 @pass place: `result=SUCCESS` (or `CONSUME`), `block=powergrid:portable_battery`, the held battery used up; `pbat charge=0 capacityLevel=0`; charging at 40 V across the 25 ohm switch: the charge rises about 80 FE per tick (2 FE per volt; record the 100-tick value, about 8 000) and stops at 20 000 (the switch opens; 64 W, under the 100 W rating: no overheat); comparator follows charge / max x 15 (15 when full); `cloneCharge` equals the charge; `pick result=PASS` (fake players never pick the battery up; upstream-same: CQ-PWG-18 does it by hand); the dig breaks it and `drops` shows `drop powergrid:portable_battery x1 Charge=20000 capacityLevel=0`; Capacity: `pbat charge=30000 capacityLevel=1` at once (placement carries charge and enchantment), then up to 40 000; no ERROR
@@ -3746,6 +3768,7 @@ look B20 rerun (-10 failed: held=ae2:wireless_terminal fe 0/3200000 -> 0/3200000
 # from r1113/pwg12r.qb
 
 ## SQ-PWG-58 | PWG-35 drill (speed climb, mining flag via DrillBreakActionMixin, wear without power) and saw (tree felling when sneaking)
+@family server/worldgen/features
 @phase worldgen
 @group A
 @commands PWG-35, Z 1550. `fill 1100 -60 1550 1106 -60 1550 minecraft:stone`; `setblock 1100 -60 1552 minecraft:obsidian`; `setblock 1101 -60 1552 minecraft:dirt`; `setblock 1102 -60 1552 minecraft:oak_planks`. Drill: `zpwg7 fp 1100 -60 1547`; `zpwg7 wear 20000`; `zpwg7 hold powergrid:portable_drill`; `zpwg7 dig 1100 -60 1550`, then 1101, 1102, 1103, 1104 (same Y and Z); `cdevtest items 1102 -60 1550 4`; `zpwg7 dig 1100 -60 1552`; `cdevtest items 1100 -60 1552 1`; `zpwg7 dig 1101 -60 1552`; `zpwg7 dig 1102 -60 1552`. Mining flag: `zpwg7 action 1105 -60 1550 start`, `zpwg7 action 1105 -60 1550 abort`, `zpwg7 action 1105 -60 1550 start`, `zpwg7 action 1105 -60 1550 stop`; `zpwg7 hold minecraft:stick`, `zpwg7 action 1105 -60 1550 start`. Empty battery: `zpwg7 hold powergrid:portable_drill`; `zpwg7 wear 0`; `zpwg7 dig 1105 -60 1550`; no battery: `zpwg7 fp 1100 -60 1547` (clears the chest), `zpwg7 hold powergrid:portable_drill`, `zpwg7 dig 1106 -60 1550`. Saw, Z 1555: `place feature minecraft:oak 1110 -60 1557` (1.19.2 `/place`; or a 5-high `minecraft:oak_log` column with `minecraft:oak_leaves` around its top); `zpwg7 fp 1110 -60 1553`; `zpwg7 wear 20000`; `zpwg7 hold powergrid:portable_saw`; `zpwg7 dig 1110 -60 1557`; `zpwg7 sneak on`; `zpwg7 dig 1110 -59 1557`; `cdevtest items 1110 -56 1557 6`; `setblock 1112 -60 1557 minecraft:stone`; `zpwg7 dig 1112 -60 1557`
@@ -3825,6 +3848,7 @@ look digSpeed / digSpeedNow climb 6, 8.5, 11, 13.5, 16 and stay 16; charge -25 p
 # from r1113/pwg10b.qb
 
 ## SQ-PWG-59 | PWG-36 Electro-Baton: modifiers, stun by output (10 / 8 / none), 250 FE per hit, wear only when empty, golem not stunned
+@family server/entities/tech
 @group A
 @commands PWG-36 (baton), Z 1562. `summon minecraft:villager 1100 -60 1562 {NoAI:1b}`; `summon minecraft:iron_golem 1104 -60 1562 {NoAI:1b}`; `zpwg7 fp 1100 -60 1560`; `zpwg7 hold powergrid:electrobaton`; `zpwg7 wear 20000`; `zpwg7 baton 2`; `effect clear @e[type=minecraft:villager]`; `zpwg7 wear 8000`; `zpwg7 baton 2`; `effect clear @e[type=minecraft:villager]`; `zpwg7 wear 2000`; `zpwg7 baton 2`; `zpwg7 wear 0`; `zpwg7 baton 2`; `zpwg7 fp 1104 -60 1560`; `zpwg7 hold powergrid:electrobaton`; `zpwg7 wear 20000`; `zpwg7 baton 2`
 @pass modifiers `attack_damage=0.5 attack_speed=-2.6 attack_knockback=1` (sword of the zinc tier: -1 + 1.5; knockback +1); full battery on the villager (20 health): `slowness amp=10 dur=60` (stun = (30 - max health) x output, capped at 10), `charge 20000 -> 19750`, `dur 20/20 -> 20/20`; at 8 000 (output 0.8): `amp=8`; at 2 000 (output 0.25, not above 0.3): no slowness, charge still -250; empty (`wear 0`): no slowness, `dur 20/20 -> 19/20` (fix B14: upstream never wore a player's baton); iron golem (100 health): no slowness at full charge; no ERROR
@@ -3888,6 +3912,7 @@ look slowness at 2000 (output 0.25) and 0 is none (effect clear ran after the 20
 # from r1113/pwg10b.qb
 
 ## SQ-PWG-60 | PWG-36 Electro-Zapper: projectile, 8 damage, chain share above 0.6 power, 0.6 and empty (0.5 floor, wear)
+@family server/jarsets/tech
 @group A
 @commands PWG-36 (zapper), Z 1575. Single: `summon minecraft:villager 1100 -60 1575 {NoAI:1b}`; `zpwg7 fp 1100 -60 1568`; `zpwg7 hold powergrid:electrozapper`; `zpwg7 wear 20000`; `zpwg7 zap 10`; wait 20 ticks; `zpwg7 hp 1100 -60 1575 2`. Chain: `summon minecraft:villager 1110 -60 1575 {NoAI:1b}`, the same at 1111 -60 1575 and 1110 -60 1576; `zpwg7 fp 1110 -60 1568`; `zpwg7 hold powergrid:electrozapper`; `zpwg7 wear 20000`; `zpwg7 zap 10`; wait 20; `zpwg7 hp 1110 -60 1575 3`; low power: `zpwg7 hp 1110 -60 1575 3`; `zpwg7 wear 6000`; `zpwg7 zap 10`; wait 20; `hp` again. Empty: `kill @e[type=!minecraft:player,x=1090,y=-64,z=1560,dx=30,dy=10,dz=25]` (a box over this spot: summoned villagers become MCA villagers, which `type=minecraft:villager` misses; or `distance=..N` from a positioned `execute`); `summon minecraft:villager 1100 -60 1575 {NoAI:1b}`; `zpwg7 fp 1100 -60 1568`; `zpwg7 hold powergrid:electrozapper`; `zpwg7 wear 0`; `zpwg7 zap 10`; wait 20; `hp 1100 -60 1575 2`
 @pass single: `use=SUCCESS` (or `CONSUME`), `projectiles 0 -> 1`, `zap projectile power=1` with a motion of length 4, `charge 20000 -> 19500`, `dur 50/50` unchanged, `cooldown=true`; the villager at 12/20 (8 damage, armor 0); health as deltas from the read just before each zap (MCA villagers regenerate about 1 health per 190 ticks, so absolute values drift): chain: each of the three villagers loses about 2.667 (8 / 3: the hit is shared with up to 2 neighbors within 2 blocks, power above 0.6); low power (6 000: output 0.6, not above 0.6): `power=0.6`, only the target loses about 1.6 (8 x 0.6 / 3) from the `hp` read before that zap, the neighbors unchanged; empty: `power=0.5` (floor), the single villager in the box loses 4 (20 -> 16), `dur 50/50 -> 49/50`; the projectile is gone after the hit; no ERROR (an error line from the use after `projectiles ... -> 1` is the fake player's missing connection, not the port: record it)
@@ -3960,6 +3985,7 @@ look health as deltas (MCA villagers regenerate about 1 per 190 ticks): chain, e
 # from r1113/pwg16.qb
 
 ## SQ-PWG-61 | PWG-37 wire cutters shear a sheep (SheepMixin): string not wool, 1 damage; second try CONSUME; saw does not cut; no advancement
+@family server/entities/tech
 @group A, `spawn-animals=true`
 @commands PWG-37. A boot with `spawn-animals=true` (prep_srv.sh `spawn-animals=true`; the group A default discards the sheep); the jar and probes as SQ-PWG-55; `forceload add 1095 1580 1115 1590`; `summon minecraft:sheep 1100 -60 1585 {NoAI:1b}`; `zpwg7 fp 1100 -60 1583`; `zpwg7 hold powergrid:wire_cutter`; `zpwg7 shear 4`; again `zpwg7 shear 4`; `summon minecraft:sheep 1104 -60 1585 {NoAI:1b}`; `zpwg7 fp 1104 -60 1583`; `zpwg7 hold powergrid:portable_saw`; `zpwg7 shear 4`; `grep -n -i 'advancement' logs/latest.log \| grep -i powergrid`
 @pass wire cutters: `result=SUCCESS`, `sheared false -> true`, `health 8 -> 7` (the cut hurts the sheep for 1), `strings` up by 0 to 2 (string, not wool); second try: `result=CONSUME`, nothing changes; saw: `result` not SUCCESS and the sheep stays unsheared (only `#powergrid:wire_cutters`, the wire cutter, cuts; PWG-37's "or saw" was a wording error, power_grid.md history); no advancement line naming powergrid (the award is removed); no ERROR
@@ -4224,6 +4250,7 @@ reject ^(?!.*RuntimeDistCleaner).*(Exception|/ERROR\]).*(powergrid|patryk)
 look modules in slots 0 and 1 (not 3) now that the display's use gets the probe's hit; if a module still lands in slot 3 with the direct call, it is the port's ModularDisplayBlock.use slot pick (client check); value box use (empty hand, not sneaking): nothing in the md lines changes; burnout reads: temp rising past 125, then slot 0 empty and temp=22; drops of the 1600 display (record the module count)
 
 ## SQ-PWG-64 | PWG-38 CRT electron gun (anode current by grid and heater), encasing with andesite and brass, dye, sneak-wrench back
+@family server/data/tech
 @group A
 @commands PWG-38 (CRT), Z 1615. `zpwg3 place 1100 -60 1615 powergrid:crt facing=north`. Heater (T1) to cathode (T0): `zpwg3 src 1103 -60 1615 12`; `zpwg3 w 1103 -60 1615 0 1100 -60 1615 1`; `zpwg3 w 1103 -60 1615 1 1100 -60 1615 0`. Anode (T3) through a current gauge: `zpwg3 place 1100 -60 1619 powergrid:current_gauge facing=north`; `zpwg3 src 1100 -60 1622 1000`; `zpwg3 w 1100 -60 1622 0 1100 -60 1619 0`; `zpwg3 w 1100 -60 1619 1 1100 -60 1615 3`; `zpwg3 w 1100 -60 1622 1 1100 -60 1615 0`. Grid (T2): `zpwg3 src 1097 -60 1615 0`; `zpwg3 w 1097 -60 1615 0 1100 -60 1615 2`; `zpwg3 w 1097 -60 1615 1 1100 -60 1615 0`. Wait 40 ticks, then after each change (wait 40): `zpwg8 crt 1100 -60 1615`, `zpwg3 be 1100 -60 1619`; changes: grid `zpwg3 src 1097 -60 1615 -5`, then `-10`, then `0`; heater `zpwg3 src 1103 -60 1615 8`, then `13`. Encasing, Z 1625: `zpwg3 place 1106 -60 1625 powergrid:crt facing=north`; `zpwg8 fp 1106 -60 1623`; `zpwg8 hold create:andesite_casing`; `zpwg8 use 1106 -60 1625 up 0.5 0.6875 0.5`; `zpwg8 hold minecraft:lime_dye`; `zpwg8 use 1106 -60 1625 north 0.5 0.5 0.0`; `zpwg8 crt 1106 -60 1625`; `zpwg8 hold create:wrench`; `zpwg8 sneak on`; `zpwg8 use 1106 -60 1625 north 0.5 0.5 0.0`; `zpwg8 sneak off`; `zpwg8 crt 1106 -60 1625`; `zpwg8 hold create:brass_casing`; `zpwg8 use 1106 -60 1625 up 0.5 0.6875 0.5`; `crt` again
 @pass electron gun (current gauge value, the anode current): heater 12 V (1 A), grid 0: about 0.1 A (1000 V / (10 x 0.01 x 1) = 10 kohm); grid -5 V: about 0.05 A; grid -10 V: about 0 (cut off); grid 0, heater 8 V (0.67 A, below the 0.8 A minimum): about 0; heater 13 V (1.08 A): about 0.117 A; `crt terminals` T1 - T0 = the heater voltage, T3 - T0 about 1000 minus the gauge drop; encasing: block after `powergrid:andesite_encased_crt[facing=north]`; dye: `color=5` (lime) on the encased CRT; sneak wrench: back to `powergrid:crt[facing=north]` (record whether the casing comes back: upstream sets the block only); brass casing: `powergrid:brass_encased_crt` with `color=14` (red: every case change replaces the block entity, so the color resets; upstream-same; the sneak-wrench step also reads `color=14`); no ERROR
@@ -4317,6 +4344,7 @@ look the five [zpwg3] gauge values in order (anode current): about 0.1 (grid 0, 
 # from r1113/pwg12r.qb
 
 ## SQ-PWG-65 | PWG-39 plotter (buffer by RPM, samples, 16 RPM floor, dye), punch card reader (angle, bits, comparator, side insert, hopper), alarm bell, B15 card dropped
+@family server/entities/tech
 @group A
 @commands PWG-39. Plotter, Z 1630: `zpwg3 place 1098 -60 1630 create:creative_motor facing=east`; `zpwg3 place 1099 -60 1630 create:shaft axis=x`; `zpwg3 place 1100 -60 1630 powergrid:plotter facing=north`; `zpwg3 scroll 1098 -60 1630 64`; `zpwg3 scroll 1100 -60 1630 1` (20 V range); `zpwg3 src 1100 -60 1633 10`; `zpwg3 w 1100 -60 1633 0 1100 -60 1630 0`; `zpwg3 w 1100 -60 1633 1 1100 -60 1630 1`; wait 100 ticks; `zpwg8 plot 1100 -60 1630 10`; `zpwg3 src 1100 -60 1633 -10`, wait 40, `plot`; `zpwg3 src 1100 -60 1633 30`, wait 40, `plot`; `zpwg3 scroll 1098 -60 1630 32`, wait 20, `plot`; `zpwg3 scroll 1098 -60 1630 8`, `plot` twice 20 ticks apart; `zpwg8 fp 1100 -60 1628`; `zpwg8 hold minecraft:red_dye`; `zpwg8 use 1100 -60 1630 up 0.5 0.75 0.5`; `plot`. Reader and bell, Z 1645: `zpwg3 place 1098 -60 1645 create:creative_motor facing=east`; `zpwg3 place 1099 -60 1645 create:shaft axis=x`; `zpwg3 place 1100 -60 1645 powergrid:punch_card_reader facing=north`; `zpwg3 scroll 1098 -60 1645 -16`; `zpwg3 place 1103 -60 1645 powergrid:alarm_bell facing=north`; `zpwg3 src 1100 -60 1649 10`; `zpwg3 w 1100 -60 1649 0 1100 -60 1645 0` (common); `zpwg3 w 1100 -60 1649 1 1103 -60 1645 1`; `zpwg3 w 1103 -60 1645 0 1100 -60 1645 1` (bit 1); `zpwg8 reader 1100 -60 1645`; `zpwg8 card 1100 -60 1645 01000100010001000100010001000100`; then every 8 ticks for 80 ticks `zpwg8 reader 1100 -60 1645` and `zpwg8 bell 1103 -60 1645`; after 300 ticks `reader`; `zpwg8 extract 1100 -60 1645`; side insert: `zpwg3 scroll 1098 -60 1645 16` (the other direction), `zpwg8 card 1100 -60 1645 ff000000000000000000000000000080 side`, `reader` every 16 ticks for 80. Hopper: `zpwg8 extract 1100 -60 1645`; `setblock 1100 -59 1645 minecraft:hopper[facing=down]{Items:[{Slot:0b,id:"powergrid:punch_card",Count:1b,tag:{Data:[B;1b,0b,1b,0b,1b,0b,1b,0b,1b,0b,1b,0b,1b,0b,1b,0b]}}]}`; wait 20, `reader`. B15: `setblock 1100 -59 1645 minecraft:air`; `setblock 1100 -60 1645 minecraft:air destroy`; `zpwg8 drops 1100 -60 1645 2`
 @pass plotter: `speed=64` (or -64) `fulfilled=true`, `range=1`, `buffer=80` (128 / 64 x 40), `head` moves between calls; samples about 0.5 at +10 V, about -0.5 at -10 V, 1 at 30 V (clamped to the 20 V range); 32 RPM: `buffer=160`; 8 RPM: `fulfilled=false` and `head` unchanged between the two calls (no recording under 16 RPM); dye: `color=14`; reader: before the card `card=none redstone=0`; after `card` (from the top, `ok=true`) `angle=0`, then rising about 1 per 16 ticks at 16 RPM (if it stays 0, the motor sign is wrong for this facing: set +16 and repeat; record), `comparator` and `redstone` = floor(angle), `reader terminals` T1 near T0 (bit 1 closed) on even columns and not on odd ones, `bell volume=` about 0.95 (`volume=0\.9\d+`) `pitch=0.75` on even columns (about 0.476 A through 20 ohm: the reader's closed switch drops about 0.48 V; volume = 2 x current) and `volume=0` on odd ones; after 300 ticks `angle=16`, `redstone=15`; `extract` returns the card with `data=0100...`; side insert: `angle=16` at once and falling (reading backwards), column 15 (0x80: bit 8, T8 near T0) first and column 0 (0xff: every bit) last; `reader class=PunchCardReaderBlockEntityImpl` (forge substitute); hopper: the card goes in from above (`card=powergrid:punch_card`, `angle=0`); B15: `drop powergrid:punch_card_reader x1` and `drop powergrid:punch_card x1 data=01000100...` (port fix: upstream lost the card); no ERROR
@@ -4520,6 +4548,7 @@ look periph maxRange / rangePercentage = 12 / range; current gauge current= the 
 @fails missing model: shipped `models/block/plotter/*`, `punch_card_reader/*`, `crt_background`, `modular_display/block` and the `ModdedPartialModels` P8 entries; no CRT trace: `CRTRenderer` (`ModdedRenderLayers.getAdditiveCrt`), client config `crtPointCount`; graph or paper scroll missing: `PlotterRenderer` (`PAPER_SHIFT`: Create 0.5.1 `SpriteShifter`, the `plotter_paper_shift` texture must be stitched); screen issues: `PunchCardScreen`, `PunchCardButton` (`renderButton`); module digits missing: `ModularDisplayBlockEntityRenderer` (`RenderType.text` on `textures/block/modular_display/*`); raw keys on the board: `ModularDisplayBlockEntity` option board override
 @superseded hand check in feature_writeup/testing/user_checks.md
 ## CQ-PWG-20
+@family client/world/tech
 @group client
 @commands PWG-32: the same for plotter, cathode ray tube, punch card reader, modular display and alarm bell
 @pass every component opens its Ponder scene; plotter: graph and red dye; tube: the dot circles; punch card: the bulb follows the holes; display: modules with wires, a red letter; the bell shows
@@ -5570,6 +5599,7 @@ look gauge about 0.01 A after the creative edit (be line); survival bedit left t
 @@text
 @@table
 ## SQ-PWG-76 | (added r1114 phase 5: the chain source board for -78 to -82; missing in the first pwgr1 run) setup again (passed in pwg17): P9c forceload, zpwg9c check, chain source board for SQ-PWG-78 to -82
+@family server/jarsets/tech
 @group A
 @commands copy the `-15` jar into `OUT/srv/mods/` (remove `backportedPowerGrid-*-14.jar` and older there) and the eleven probes (`pwg_probe.js`, `pwg_grid_probe.js`, `pwg_p3_probe.js` to `pwg_p8_probe.js`, `pwg_p9a_probe.js`, `pwg_p9b_probe.js`, `pwg_p9c_probe.js` as `zz_*`) into `OUT/srv/kubejs/server_scripts/`; the ponder datapack as in SQ-PWG-67 (from the `-15` jar); boot; `forceload add 1135 1855 1200 1915`; `zpwg mods powergrid`; `zpwg ns powergrid`; `zpwg3 recipes powergrid`; `zpwg9b check`; `zpwg9c check`; `grep -n -E 'powergrid\.mixins\.json\|Mixin apply failed\|InvalidInjection\|BeltDeployer\|RecipeApplier\|ArmInteractionPoint\|ArmBlockEntity' logs/latest.log`; `zpwg9 board 1140 -60 1858 resistor` (the chain's source design); `zpwg9 bmap 1140 -60 1858`
 @pass `Done (`; `[zpwg] mod powergrid 0.6.2-ce-19.2-15`; log `(1.19.2 port, phase 9.3)`; `[zpwg] ns powergrid block: 69` (+ `acid`), `item: 112` (+ `acid_bucket`, `empty_circuit`, `unetched_circuit`, `incomplete_unetched_circuit`, `incomplete_circuit`), `fluid: 2`, `block_entity_type: 56`, `menu: 7`, `recipe_type: 1`; `[zpwg3] recipes 100` (still absent: `crafting/circuit_design_table`, `crafting/solar_panel_bearing` and the other P10 ones, `sequenced_assembly/electrical_gizmo`, the four `deploying/*_boosting`); `zpwg9b check`: `items of P9c and P9d registered=acid_bucket,empty_circuit,unetched_circuit,incomplete_circuit,incomplete_unetched_circuit` (P9c now; `integrated_circuit` and `incomplete_electrical_gizmo` absent), the rest as SQ-PWG-72; `zpwg9c check`: `fluids acid=true flowing_acid=true block acid=true fluid type=powergrid:acid description=fluid.powergrid.acid`, `acid source=powergrid:acid isSource=true flowing=powergrid:flowing_acid bucket=powergrid:acid_bucket block=powergrid:acid`, items `acid_bucket ... maxStack=1`, `empty_circuit maxStack=64`, `unetched_circuit maxStack=64`, `incomplete_unetched_circuit ... sequencedAssemblyItem=true`, `incomplete_circuit maxStack=1 incompleteCircuitItem=true`; `acid_bucket contains powergrid:acid 1000`; `circuit_schematic_holder` all five `=true`; `fluid tag powergrid:acid source=true flowing=true`; `recipes P9c` all six `=true`, `recipes P9d (absent)` all `=false`; `mixin RecipeApplier powergrid:incomplete_circuit x1 Schematic components=0 schematicCopied=true`; `damage acid source=acid acidSource=true`; no mixin error lines; `bmap` two bundles as SQ-PWG-68's resistor board; no ERROR with `powergrid`
@@ -5683,6 +5713,7 @@ look count line: flowing about 112 farthest=7 (record both); hurt lines: entity 
 # from r1113/pwg16.qb
 
 ## SQ-PWG-78 | survival chain 1 (passed in pwg16 and pwg17; run again: the chain below takes its schematic): deployer copies the held design onto a blank on a depot
+@family server/jarsets/tech
 @group A
 @commands Survival chain 1 (BeltDeployerMixin, `deploying/schematic_copy`), Z 1866, after SQ-PWG-76 (board at 1140 -60 1858). `zpwg9c depot 1142 -60 1866 create:empty_schematic 1`; `zpwg9c deployer 1142 -58 1866 none`; wait 5; `zpwg9c schem 1142 -58 1866 1140 -60 1858 hand`; wait 120; `zpwg9c show 1142 -60 1866`; `zpwg9c same 1142 -60 1866 1140 -60 1858`; `zpwg9c show 1142 -58 1866`; negative: `zpwg9c depot 1144 -60 1866 create:empty_schematic 1`; `zpwg9c deployer 1144 -58 1866 powergrid:circuit_schematic 1`; wait 120; `zpwg9c show 1144 -60 1866`
 @pass `deployer Block{create:deployer}[...]` and `hold deployer 1142 -58 1866 hand powergrid:circuit_schematic x1 Schematic components=3`; depot: `items 0:powergrid:circuit_schematic x1 Schematic components=3`; `same ... design=true`; deployer hand keeps its schematic (`keepHeldItem`) and `speed=` not 0; negative (a blank circuit schematic held): the depot gets `powergrid:circuit_schematic x1` without `Schematic` (no design to copy); no ERROR with `powergrid`
@@ -5731,6 +5762,7 @@ reject \[zpwg\w*\] (error|unknown subcommand)
 reject ^(?!.*RuntimeDistCleaner).*(Exception|/ERROR\]).*(powergrid|patryk)
 
 ## SQ-PWG-79 | again (passed in pwg17; makes the unetched circuit SQ-PWG-80 etches): survival chain 2, unetched circuit sequenced assembly (deployers with the IE copper plate, press; RecipeApplierMixin keeps the design)
+@family server/jarsets/tech
 @group A
 @commands Survival chain 2 (unetched circuit sequenced assembly, RecipeApplierMixin on deployers and the press), Z 1874, after SQ-PWG-78. `zpwg9c line 1142 -60 1874 unetched`; wait 10; `zpwg9c lineck 1142 -60 1874` (once more after 5 ticks if it flipped the motor); `zpwg9c take 1142 -60 1866 1142 -60 1874` (SQ-PWG-78's copied schematic from its depot onto the belt start, through the belt's item handler); `zpwg9c loop 1142 -60 1874 on`; wait until `loop done` (about 600 ticks; poll `grep '\[zpwg9c\] loop' logs/latest.log`); `zpwg9c show 1152 -60 1874`; `zpwg9c same 1152 -60 1874 1140 -60 1858`; `zpwg9c show 1144 -58 1874`; `zpwg9c show 1146 -58 1874`; `zpwg9c show 1148 -58 1874`
 @pass `line unetched belt Block{create:belt}[...]`, three `hold deployer ... hand` lines (`powergrid:empty_circuit x16`, `create:dough x16`, `create:copper_sheet x16`); `lineck belt facing=east speed=` not 0, the three deployers and the press `speed=` not 0; `put powergrid:circuit_schematic x1 Schematic components=3 -> 1142 -60 1874 rest=empty`; `loop 1 back to start: powergrid:incomplete_unetched_circuit x1 Schematic components=3 SequencedAssembly step=4 progress=0.5`; `loop done powergrid:unetched_circuit x1 Schematic components=3 cycles=1`; `same ... design=true`; each deployer used 2 (`x14` left)
@@ -5862,6 +5894,7 @@ reject ^(?!.*RuntimeDistCleaner).*(Exception|/ERROR\]).*(powergrid|patryk)
 look acid basin: no items left (all three consumed), water 750 + acid 250, no salt; speeds of mixer / cog / motor non-zero
 
 ## SQ-PWG-81 | rerun: survival chain 4, the arm (driven by a cogwheel east of it, motor on the cog) inserts parts into the incomplete circuit on a depot (ArmInteractionPointMixin)
+@family server/jarsets/tech
 @group A
 @commands Survival chain 4 (ArmInteractionPointMixin: arm puts parts into the incomplete circuit on a depot; PWG-42 survival part), Z 1898, after SQ-PWG-80. `zpwg9c depot 1146 -60 1898`; `zpwg9c take 1146 -60 1890 1146 -60 1898`; `zpwg9c show 1146 -60 1898`; `zpwg9c depot 1144 -60 1898 powergrid:wire_connector 8`; `zpwg9c depot 1148 -60 1898 powergrid:resistor 8`; `zpwg9c armunit 1146 -60 1898 powergrid:resistor 2`; `zpwg9c armunit 1146 -60 1898 minecraft:stone 2`; `zpwg9c arm 1146 -60 1900 1146 -60 1898 1144 -60 1898 1148 -60 1898`; wait 400; `zpwg9c show 1146 -60 1898`; `zpwg9c same 1146 -60 1898 1140 -60 1858`; `zpwg9c show 1144 -60 1898`; `zpwg9c show 1148 -60 1898`; `zpwg9c show 1146 -60 1900`
 @pass depot: `powergrid:incomplete_circuit x1 Schematic components=3`; `armunit powergrid:resistor x2 simulate remainder=powergrid:resistor x1` (the mixin takes one), `armunit minecraft:stone x2 simulate remainder=minecraft:stone x2` (refused); `arm point` lines (two `Mode:"TAKE"`, one `Mode:"DEPOSIT"`), `arm ... points=3`; after 400 ticks the depot holds `powergrid:circuit_board x1 Schematic components=3` (no `Assembly` left), `same ... design=true`; inputs `powergrid:wire_connector x6` and `powergrid:resistor x7` (one part per arm trip); the arm holds nothing (`show` of the arm: `speed=` 64)
@@ -6335,6 +6368,7 @@ look drill charge -50 per boosted block (SQ-PWG-58: -25), dur 250/250; the dig a
 # from r1113/pwg16.qb
 
 ## SQ-PWG-88 | rerun on pigs: boosted Electro-Baton (20 and 26 max health) and Electro-Zapper (single, chain, low power, empty) against SQ-PWG-59 / -60
+@family server/jarsets/tech
 @group A
 @commands Boosted Electro-Baton and Electro-Zapper against SQ-PWG-59 / -60, Z 1965 and 1975, after SQ-PWG-84. Baton: `summon minecraft:villager 1100 -60 1965 {NoAI:1b}`; `summon minecraft:witch 1104 -60 1965 {NoAI:1b}`; `zpwg7 fp 1100 -60 1963`; `zpwg7 hold powergrid:electrobaton`; `zpwg7 wear 20000`; `zpwg9d boost`; `zpwg7 baton 2`; `zpwg9d boosted`; witch: `zpwg7 fp 1104 -60 1963`; `zpwg7 hold powergrid:electrobaton`; `zpwg7 wear 20000`; `zpwg7 baton 2`; `effect clear @e[type=minecraft:witch]`; `zpwg9d boost`; `zpwg7 baton 2`. Zapper single: `summon minecraft:villager 1100 -60 1975 {NoAI:1b}`; `zpwg7 fp 1100 -60 1968`; `zpwg7 hold powergrid:electrozapper`; `zpwg7 wear 20000`; `zpwg9d boost`; `zpwg7 hp 1100 -60 1975 2`; `zpwg7 zap 10`; wait 20; `zpwg7 hp 1100 -60 1975 2`. Chain: `summon minecraft:villager 1110 -60 1975 {NoAI:1b}`, the same at 1111 -60 1975 and 1110 -60 1976; `zpwg7 fp 1110 -60 1968`; `zpwg7 hold powergrid:electrozapper`; `zpwg7 wear 20000`; `zpwg9d boost`; `zpwg7 hp 1110 -60 1975 3`; `zpwg7 zap 10`; wait 20; `zpwg7 hp 1110 -60 1975 3`; low power: `zpwg7 wear 6000`; `zpwg7 zap 10`; wait 20; `zpwg7 hp 1110 -60 1975 3`. Empty: `kill @e[type=!minecraft:player,x=1090,y=-64,z=1960,dx=30,dy=10,dz=25]`; `summon minecraft:villager 1100 -60 1975 {NoAI:1b}`; `zpwg7 fp 1100 -60 1968`; `zpwg7 hold powergrid:electrozapper`; `zpwg7 wear 0`; `zpwg9d boost`; `zpwg7 hp 1100 -60 1975 2`; `zpwg7 zap 10`; wait 20; `zpwg7 hp 1100 -60 1975 2`; `zpwg9d boosted`
 @pass baton, villager (20 health): `slowness amp=10 dur=120` (SQ-PWG-59: `amp=10 dur=60`), `charge 20000 -> 19750` (unchanged per hit), `boosted ... Boosted=5`; witch (26 health): unboosted `amp=4 dur=60` ((30 - 26) x 1), boosted `amp=10 dur=120` ((60 - 26) x 1, capped at 10); zapper single: `zap projectile power=2` (SQ-PWG-60: 1), `charge 20000 -> 19500` (unchanged), the villager loses 16 (20 -> 4; SQ-PWG-60: 8); chain (deltas from the `hp` read before each zap): each of the three loses about 5.333 (SQ-PWG-60: 2.667); low power (6 000, output 0.6): `power=1.2`, now above 0.6, so all three lose 3.2 (SQ-PWG-60: only the target, 1.6); empty: `power=1` (SQ-PWG-60: 0.5), the villager loses 8 (SQ-PWG-60: 4), `dur 50/50 -> 49/50`, `boosted ... Boosted=14`; no ERROR (the fake player's missing connection line after a zap, as SQ-PWG-60)
@@ -7094,6 +7128,7 @@ look the items ride unchanged: the deployer speed (show of the deployer) or the 
 @fails crash or purple-black: the models (`models/block/ceiling_tile/*`, plating) or the CT sprite shift (`ModdedPartialModels.COPPER_PLATING`, `CeilingTileSolarBlockCTBehaviour`); no bulbs on the cord: `StringLightCordRenderer.segmentRenderHook` / texture `entity/bulb`; no light along a lit cord: server SQ-PWG-95 (light blocks); no lamp glow: `CeilingTileLampRenderer` (`ModdedPartialModels.CEILING_LIGHT`, additive layer)
 @superseded hand check in feature_writeup/testing/user_checks.md
 ## CQ-PWG-29
+@family client/world/tech
 @group client
 @commands PWG-32: the same for the ceiling tile and the string light cord
 @pass ceiling tile: the tile turns into the lamp, four attachments drop in; string lights: the cord lights warm, then a red / green / blue cord
@@ -7124,6 +7159,8 @@ do {"macro": "clean_shot_end"}
 
 @@section 3
 @@title SQ-PWG Power Grid P11 fixes, 2026-11-14 ([plan_bugfix_1114.md](../plan_bugfix_1114.md) 8, [plan_power_grid.md](../plan_power_grid.md) P11; TODO `largecontent/mod-additions #78`, `#79`, `#82` to `#87`)
+@@family server/blocks/tech
+@@feature power_grid
 @@date 2026-11-14
 @@jars powergrid
 @@sources feature_writeup/old_plans_need_execute/plan_bugfix_1114.md feature_writeup/old_plans_need_execute/plan_power_grid.md
@@ -7250,6 +7287,7 @@ reject ^(?!.*RuntimeDistCleaner).*(Exception|/ERROR\]).*(powergrid|patryk)
 look RECORD which recipe ran: salt (water_salt) with the three items left, or acid 250 / water 750; basin settled; mixer speed
 
 ## SQ-PWG-54r | solar contraption after a restart: re-attaches on its first tick in a forceloaded chunk
+@family server/jarsets/tech
 @group A
 @commands Solar contraption after a restart (TODO `#87`, matches upstream: re-attachment is not saved, the contraption entity re-attaches on its first tick). After SQ-PWG-54 passed; BX = the X of its bearing (1100, or 1340 when the section ran shifted as in r1114). Read before: `zpwg6 contraptions all BX -60 1510`. Stop the server cleanly, boot it again; `forceload add BX 1500 BX+15 1515` (entity-ticking chunks); wait 100; `zpwg6 contraptions all BX -60 1510`; `zpwg6 solar BX -60 1510`
 @pass after the restart: one `controlled ... removed=false ... type=powergrid:solar_panel blocks=2 ... attachedToBearing=true` (the probe prints `controller=none` before and after the restart, r1115; not a criterion), `bearing ... movedContraption=set`, `solar` output non-zero at noon (`time set 6000` if the clock moved); no ERROR
@@ -7312,6 +7350,8 @@ look solar output non-zero at noon; one controlled entity; record controller= (p
 
 @@section 4
 @@title SQ-PWG Power Grid arm belt fix, 2026-11-17 ([plan_post_scratch_1115b.md](../plan_post_scratch_1115b.md); TODO `tooling/scratch-1115-follow-ups-2 #14`)
+@@family server/jarsets/tech
+@@feature power_grid
 @@date 2026-11-17
 @@jars powergrid
 @@sources development/backportedPowerGrid/PORT_NOTES.md

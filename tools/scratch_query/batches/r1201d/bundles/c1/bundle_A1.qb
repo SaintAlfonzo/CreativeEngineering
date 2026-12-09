@@ -1,11 +1,15 @@
 @@section 1
 @@title bundle A1 (run batch, not queue rows): BBQ2.qb CBM.qb CDJ.qb CEN.qb CEQ.qb FO.qb GLD.qb JFP.qb LOOT.qb NDM.qb NSM.qb OR1120.qb OXD.qb PF16.qb POT.qb RE.qb RFX.qb SHB.qb SPF.qb STK.qb TN.qb
+@@family server/data/food
+@@feature mixed_jars
 @@date 2026-11-21
 @@phase server
 @@text Run-only copy of plan rows that share one group A boot (qbundle.py); the queue rows stay in rows/*.qb.
 @@table
 
 ## SQ-SHB-04 | Output full: payout buffered, selling waits (SHB-06)
+@family server/blocks/farming
+@feature farming_for_blockheads
 @group A
 @commands Bin with 32 wheat and all 6 output slots full of 64 emeralds; 3 s; read it; empty slot 6; 7 s; read it
 @pass First read: wheat gone, `Buffer` holds 1 emerald; a second load (another 32 wheat) does not sell while the buffer is full; after slot 6 is emptied the buffer moves in and the next sale runs
@@ -21,6 +25,8 @@ sleep 3
 expect has the following block data: .*Buffer: \[\{.*minecraft:emerald
 
 ## SQ-SHB-06 | Courier modes, walk distance, spawn point, no path, timeout (SHB-13 to SHB-18, SHB-27)
+@family server/load/farming
+@feature farming_for_blockheads
 @group A
 @commands `courierMode` walk_out and at_bin; `courierWalkDistance` 4 and 20; a Courier Spawn Point 10, 90 and 100 blocks off; a bin walled in; a maze with `courierWalkTimeoutTicks` 200
 @pass As SHB-13 to SHB-18 and SHB-27 in the writeup: the courier appears beside the bin and walks off / drinks there; its start moves with the distance; it starts on a spawn point in range (not at 100) and walks back to it; walled in: it appears beside the bin; maze: Enderman teleport to the bin after 10 s
@@ -32,6 +38,8 @@ expect has the following block data: .*Buffer: \[\{.*minecraft:emerald
 > say draft
 
 ## SQ-SPF-11 | Compat item physics: stick in lava, log in fire
+@family server/entities/farming
+@feature creative_split
 @group A
 @commands Compat, item physics: RERUN SQ-IP-15, -16; drop a stick in lava and a log in fire (bot), count burn outputs
 @pass Allurement curses behave as SQ-IP; burn transform outputs as the baseline (`physics/` item tags filled)
@@ -57,6 +65,8 @@ expect verb=tag kind=item tag=creativecompat:physics/fireproof n=[1-9]
 reject \[cdevtest\] verb=\S+ .*error=
 
 ## SQ-SPF-14 | Compat cats and storage: feather on a stick
+@family server/player/mobs
+@feature creative_split
 @group A
 @commands Compat, cats and storage QoL: `/summon minecraft:cat` (Cozy's Improved Cats converts it: select the converted entity by position, not `type=minecraft:cat`), give the bot a Feather on a Stick and use it (`/zq useitem bot`); Quark sort on a chest of 30 mixed stacks via the bot (or `/zq` sort probe if present), count items before and after
 @pass cat targets the feather (FeatherAttackGoal log line or goal in `/data get`); item count unchanged after sort (Quark safe sort)
@@ -85,6 +95,7 @@ expect verb=useair who=\S+ hand=main result=
 reject \[cdevtest\] verb=\S+ .*error=
 
 ## SQ-JFP-05 | jar holding cookies is not filled by a pump
+@family server/entities/food
 @group same
 @commands Jar with 3 cookies (one in each of slots 0 to 2), pump water at it
 @pass Jar unchanged: 3 cookies in every reading and no water; vacuous while the pump moves nothing anywhere (TODO `jars #15`): the tank must also still read 4000 after the pump half of SQ-JFP-01, recheck this row after that fix
@@ -128,6 +139,7 @@ reject (Unknown (item|block|block type|entity)|does not (have|accept)|Incorrect 
 look the jar holds the 3 cookies in every reading and no water (FluidHolder empty or absent); tank stays 4000
 
 ## SQ-JFP-04 | potion fluid keeps its NBT into the jar
+@family server/entities/food
 @group same
 @commands Fill a tank with `create:potion` NBT `{Potion:"minecraft:swiftness",Bottle:"REGULAR"}`, pump into an empty jar
 @pass Jar fluid `minecraft:potion` (soft fluid), tank NBT Potion swiftness
@@ -166,6 +178,7 @@ reject (Unknown (item|block|block type|entity)|does not (have|accept)|Incorrect 
 look in the filling phase the jar FluidHolder is minecraft:potion (soft fluid) with Potion swiftness, the tank TankContent keeps Potion swiftness / Bottle REGULAR
 
 ## SQ-JFP-01 | pump water from a Create tank into a Supplementaries jar (both pump directions tried)
+@family server/entities/food
 @group A
 @commands Place `supplementaries:jar`; `/setblock` a `create:fluid_tank` beside it with `/data merge block` 4000 mB water (or a creative fluid tank), mechanical pump + pipe from the tank to the jar, creative motor 64 RPM; wait 20 s; `/data get block <jar>`
 @pass `FluidHolder` water, count 12; no `Error occurred` in latest.log
@@ -212,6 +225,7 @@ reject (Unknown (item|block|block type|entity)|does not (have|accept)|Incorrect 
 look phase 1 or phase 2 (next row) ends with the jar FluidHolder water, count 12, and the tank down to 1000 mB; no Error occurred line
 
 ## SQ-JFP-01b | diagnostic: pump with a pipe segment between it and the jar moves water (plan_scratch_findings_1121 F7)
+@family server/entities/food
 @group A
 @commands Tank T (4000 mB water), mechanical pump P, one fluid pipe, jar J along +x at x+410; cogwheel above P, creative motor above T at 64 RPM; pump east 40 s, then west 40 s; `/data get block` the jar and the tank after each
 @pass after one direction the jar `FluidHolder` holds water and the tank is below 4000 mB; after the other the jar is empty again
@@ -253,6 +267,7 @@ reject (Unknown (item|block|block type|entity)|does not (have|accept)|Incorrect 
 look one phase ends with jar FluidHolder water (count up to 12) and the tank below 4000; the other drains the jar; note which pump facing fills
 
 ## SQ-JFP-02 | reverse the pump: the jar drains back into the tank
+@family server/blocks/food
 @group same
 @commands Reverse the pump; empty tank on the far side
 @pass Tank 3000 mB water, jar `FluidHolder` empty, `ForgeCaps` has no PendingMb
@@ -276,6 +291,7 @@ shell ! grep -n 'Error occurred' logs/latest.log | grep -iE 'jar|fluid|supplemen
 look across phases 1-3: one direction fills the jar to water 12 from the tank, the other empties the jar and the tank gets the water back (row: tank 3000 mB from an empty far-side tank; here the same tank holds 4000 again); after a drain the jar FluidHolder is empty and ForgeCaps has no PendingMb
 
 ## SQ-JFP-03 | motor stopped mid-fill: PendingMb kept over a chunk unload and reload
+@family server/entities/food
 @group same
 @commands Stop the motor mid-fill (between bottles); `/data get block <jar>`
 @pass `ForgeCaps.creativecompat:jar_fluid_pipes.PendingMb` 1-249; after a save and reload it is still there
@@ -334,6 +350,8 @@ reject (Unknown (item|block|block type|entity)|does not (have|accept)|Incorrect 
 look the filling-direction jar shows ForgeCaps creativecompat:jar_fluid_pipes PendingMb 1-249 before the unload and the same value after it (the other jar pulled nothing)
 
 ## SQ-TN-11 | a TNT minecart burst no longer breaks nearby minecarts and armor stands; mobs still take hits
+@family server/entities/gameplay
+@feature tnt_shrapnel
 @group A
 @commands Ring of 8 minecarts, 8 armor stands and 8 NoAI zombies 10 blocks from a TNT minecart at X 2000 (outside the blast, inside the 12-block shrapnel reach); the cart explodes (`TNTFuse:1`); count the survivors
 @pass 8 minecarts and 8 armor stands left; LOOK: some zombies below 20 health (hit); no `creativecompat:shrapnel` left after 2 s
@@ -381,6 +399,8 @@ look the zombie line: a count of 1 or more (hit zombies below 20 health); "Test 
 > kill @e[x=1984,y=-64,z=-16,dx=32,dy=20,dz=32,type=!minecraft:player]
 
 ## SQ-TN-12 | chain cap: five TNT going off in one tick fly at most 32 shrapnel pieces
+@family server/jarsets/gameplay
+@feature tnt_shrapnel
 @group A
 @commands Five primed TNT summoned in one tick 20 blocks up at X 2100 (open air, so no piece stops on a block at once); count `creativecompat:shrapnel` while the pieces fly
 @pass every count reads 32 or fewer; at least one count above 24 (more than one burst fired, so the cap was what held it)
@@ -409,6 +429,8 @@ count Test passed, count: (2[5-9]|3[0-2])$ >= 1
 > kill @e[x=2084,y=-64,z=-16,dx=32,dy=60,dz=32,type=!minecraft:player]
 
 ## SQ-FO-18 | Whale Oil Lamp oil tank: block entity, loot keeps the oil, config section
+@family server/load/food
+@feature food
 @group A
 @commands reg probe of the block entity type `creativedelight:whale_oil_lamp`; loot table probe of `creativedelight:blocks/whale_oil_lamp`; grep the config file for `[whale_oil_lamp]`
 @pass the block entity type exists; the loot entry has a `copy_nbt` from the block entity `Oil` to `BlockEntityTag.Oil`; `config/creativedelight-common.toml` has `[whale_oil_lamp]` with tankMb 1000, burnTicks 24, burnMb 1, bottleMb 250, bucketMb 1000
@@ -424,6 +446,8 @@ shell unzip -p mods/creativedelight-*.jar data/creativedelight/loot_tables/block
 look the config block lists the five values; the loot JSON has the copy_nbt Oil -> BlockEntityTag.Oil
 
 ## SQ-GLD-17 | removed golden honey bottle and milk bucket sets: old stacks gone without warnings; /give fails; other golden foods intact
+@family server/jarsets/food
+@feature golden_food
 @group A (no old save)
 @commands A chest written with `goldenfood:golden_honey_bottle`, `goldenfood:enchanted_golden_milk_bucket`, `creativedelight:canned_golden_honey_bottle` (removed ids in the NBT) next to `goldenfood:golden_bread`, `minecraft:honey_bottle` and `minecraft:milk_bucket`; `/give @p goldenfood:golden_milk_bucket`; JEI search `golden honey`, `golden milk`, `canned golden`
 @pass the removed stacks are gone from the chest with no missing-registry warning, the other three stay; `/give` fails (unknown item); JEI shows no golden or gilded honey bottle or milk bucket and no matching can; latest.log has no KubeJS error from `goldenfood` scripts; the other golden foods and cans still eat and can; plain honey and milk still work
@@ -438,6 +462,8 @@ bootreject (?i)^(?!.*MinecraftServer/\]: unknown item).*(missing|unidentified|un
 bootreject (?i)^(?!.*MinecraftServer/\]: unknown item).*(missing|unidentified|unknown).*creativedelight:canned_(enchanted_)?golden_(honey_bottle|milk_bucket)
 
 ## SQ-LOOT-05 | the tuning tables load from the jar when the pack-folder copies are gone
+@family server/load/loot
+@feature creative_loot
 @group A
 @commands Scratch copy: move `kubejs/data/creativeloot/kubejs/loot/loot_config.json` and `loot_index.json` away; boot
 @pass Tuning loads from the jar (`CLResources`); the `[loot-tuning]` line equals SQ-LOOT-01's
@@ -451,6 +477,7 @@ kjsreject \[loot-tuning\] (could not read|disabled: missing)
 kjsexpect \[loot-tuning\] \d+ rules -> rewrote \d+ tables
 
 ## SQ-BBQ2-04 | 18 raw skewers in barbequesdelight:raw_skewers (seasoning craft: client)
+@feature item_merges
 @group A
 @commands `/dumptags` item `barbequesdelight:raw_skewers`; bot crafts a raw pack skewer with a cumin powder, then with a barbeque sauce
 @pass 18 raws in the tag; powder craft works, sauce refused (BBQ-36)
@@ -465,6 +492,8 @@ look the powder vs sauce craft needs a crafting grid (client part of the row, CQ
 reject \[cdevtest\] verb=\S+ .*error=
 
 ## SQ-SHB-11 | Unattended catches: biome tables, no catch in an empty biome, passive spacing (SHB-24, SHB-25, SHB-28, D12)
+@family server/load/farming
+@feature farming_for_blockheads
 @group A
 @commands `rabbitTrapFullChanceTicks` 1200 in creativedelight-common.toml (restart); no player within 64; traps in a plains, a desert and a deep ocean (`fillbiome` 1.19.3+ is missing: use spots of a normal world or `/cdevplace`); a cluster of 5 traps 3 blocks from a center trap and one 12 blocks off; leave 3 minutes; read them
 @pass Plains traps hold chicken, raccoon or duck; desert jerboa, rain frog, roadrunner or rabbit; ocean empty; of the 5-trap cluster exactly one holds a catch, the far trap may hold its own; with `rabbitTrapPassiveSpacing` 2 every close trap can catch
@@ -477,6 +506,8 @@ reject \[cdevtest\] verb=\S+ .*error=
 > say draft
 
 ## SQ-RFX-34 | old save from the release jars: Ender's 1.1.4 blocks and items stay, the config file and members switch carry over
+@family server/jarsets/food
+@feature creative_compat
 @group A (old save, two boots)
 @commands Boot 1 on the release jars (`deploy/latest/mods/`, mod id `enders_additions`): fresh superflat; set `growth.chorusflameGrowthSlow = 0.05` in `config/enders_additions-common.toml` and `members.enders_additions = false` in `config/creativedelight-common.toml` (stop, edit, start); `> setblock 0 -61 0 minecraft:end_stone`, `> setblock 0 -60 0 endersdelight:chorus_flame_block`, `> setblock 2 -61 0 minecraft:end_stone`, `> setblock 2 -60 0 endersdelight:amberveil_mushroom`; `> setblock 0 -61 4 chest{Items:[{Slot:0b,id:"endersdelight:voidpepper",Count:3b},{Slot:1b,id:"endersdelight:chicken_curry",Count:1b}]}`; `> save-all`; stop. Boot 2 on the current Common and Delight jars, SAME world; grep latest.log, read both tomls
 @pass boot 2 log: `[swaps] config enders_additions-common.toml carried over to endersadditions-common.toml` and `[creativedelight] [members] enders_additions carried to endersadditions (false)`; `endersadditions` in the mod list, no `enders_additions`; no missing-id line naming `endersdelight:`; both blocks still in place and the chest holds 3 Void Pepper and 1 Chicken Curry; `config/endersadditions-common.toml` has `chorusflameGrowthSlow = 0.05` and `config/enders_additions-common.toml` is gone; `creativedelight-common.toml` has `endersadditions = false` and no `enders_additions` key
@@ -496,6 +527,7 @@ expect endersdelight:voidpepper
 look the two `say` lines, the chest list and the toml values above
 
 ## SQ-STK-06 | Syrup stacks to 64; 3 cucumbers + 2 zucchini + salt pickle; cabbage cutting gives 4 leaves
+@feature stack_sizes
 @group A
 @commands `/kubejs hand` on Rustic Delight Syrup; in the Pickling Jar put 3 cucumbers + 2 zucchini + salt
 @pass Syrup max stack 64; the jar offers 5 Pickles (zucchini accepted in every cucumber slot); cabbage on a board gives 4 leaves
@@ -514,6 +546,8 @@ reject \[cdevtest\] .*done=0
 look the jar half (3 cucumbers + 2 zucchini + salt in the jar at 1000 -60 1009) is judged in SQ-VTD8-03's check row below
 
 ## SQ-NSM-10 | camera bags written under the old ids keep contents and dye
+@family server/jarsets/pack
+@feature namespace_move
 @group A (no old save)
 @commands Chest holding a leather bag with a camera and film in its `CameraBag` tag, a dyed iron bag, a netherite bag, under `exposure_extras:` ids, and one iron bag under `creativeengineering:iron_camera_bag`; `cdevtest inv` on the chest
 @pass Bags read `exposureextras:*_camera_bag` with the same `CameraBag` contents and dye; no `exposure_extras:` or `creativeengineering:` bag left; bags accept `#exposureextras:camera_equipment` items (client half: CQ). The `exposure_extras-common.toml` carry (`leatherSlots`) is the 1.2.02 upgrade section's
@@ -540,6 +574,7 @@ reject (Unknown (block|block type|entity)|Incorrect argument for command|Unknown
 look the leather bag accepts #exposureextras:camera_equipment items (client half: CQ)
 
 ## SQ-RE-46 | milk recipes take any milk: heated coffee mixing, Kettle once per milk, wooden buckets in milk recipes, no Golden Milk Bucket recipe
+@feature creative_delight_drinks
 @group A
 @commands `/cdevtest rdetail creativedelight:createmixing/milk_coffee`; `rdetail` the three hot cocoa Kettle ids (`farmersrespitebrewing/hot_cocoa`, `_goat_milk`, `_nut_milk`); `/cdevtest uses creativedelight:wooden_milk_bucket`, the same for the wooden goat milk bucket; `/cdevtest uses minecraft:milk_bucket`; `rdetail hostiledelight:mbutterrecp`
 @pass milk coffee is a heated `create:mixing` taking `#forge:milk`; three `farmersrespite:brewing` hot cocoa recipes; the wooden milk buckets are used by Farmer's Delight cooking recipes, Hostile Delight's magical butter and Canned Powdered Milk; no recipe uses either milk bucket to make a Golden Milk Bucket (the golden and gilded Milk Bucket were removed 2026-11-22, owner; changelog "Removed: Golden and gilded Honey Bottle and Milk Bucket")
@@ -570,6 +605,8 @@ reject \[cdevtest\] .*done=0
 look milk_coffee's part=fields (or the ingredients) names the `forge:milk` fluid tag and the heat requirement `heated`; the three hot cocoa recipes differ only in the base fluid (milk, goat milk, nut milk)
 
 ## SQ-OXD-16 | staged and waxed items work as the plain item in recipes (R15)
+@family server/player/tech
+@feature create_oxidized
 @group A
 @commands Encase a Fluid Pipe by `cdevtest use` with an oxidized Copper Casing stack; `cdevtest uses create:fluid_pipe` lists its recipes; LOOK: craft a Mechanical Pump from a weathered waxed Fluid Pipe and a cogwheel at a crafting table, and a Mechanical Crafter recipe with an oxidized Copper Casing
 @pass the pipe becomes `create:encased_fluid_pipe` and the casing is used up; crafting and mechanical crafting accept the staged items (LOOK)
@@ -588,6 +625,8 @@ expect verb=uses item=create:fluid_pipe
 look craft a Mechanical Pump from a weathered waxed Fluid Pipe (`/give @p create:fluid_pipe{CreativeOxidationStage:"weathered",CreativeOxidationWaxed:1b}`) and a cogwheel at a crafting table; feed an oxidized Copper Casing to a Mechanical Crafter recipe that takes Copper Casing: both craft as with plain items
 
 ## SQ-CBM-06 | tool and armor effects
+@family server/data/gear
+@feature creative_brewing
 @group A
 @commands Same boot: hold a dragon sword (tool effects) and wear the echo armor set (armor effects) for 5 s; `/data get entity @p ActiveEffects`
 @pass Held and set effects applied as before
@@ -606,6 +645,8 @@ sleep 8
 look held and set effects present (compare tool_effects / armor_effects rows for the two)
 
 ## SQ-CEN-05 | 
+@family server/entities/farming
+@feature creative_engineering creative_split
 @group A
 @commands `/summon minecraft:tnt ~ ~ ~ {Fuse:1}`, then count `creativecompat:shrapnel` entities over 5 ticks. The chest half (wooden water bucket, sawblade, sawdust carried from the 1.1.09 save) is dropped: it needs the carried save, and old-id carry-over tests are dropped (owner, 2026-11-30; as SQ-CEN-02, superseded 2026-11-18)
 @pass Shrapnel pieces per TNT = `[shrapnel] count` in `creativecompat-common.toml` (24 in the pack config; 12 when the save prep set it)
@@ -632,6 +673,8 @@ reject \[cdevtest\] .*(done=0|error=)
 # r1130w2 (2026-11-30): the carried-chest look is gone (fresh world, no 1.1.09 save; owner 2026-11-30 dropped old-id carry-over tests)
 
 ## SQ-CP-04 | Organic Compost recipes take any compost dirt block in the dirt slot
+@family server/data/farming
+@feature composting recipes_metal recipes_wood
 @group A
 @commands rdetail the four Organic Compost ids; client: JEI recipes for Organic Compost
 @pass the two crafting and two Create mixing recipes exist; their dirt slot cycles dirt, coarse dirt, rooted dirt, podzol, moss block, mud, humus and silt in JEI; crafting one with podzol works
@@ -653,6 +696,8 @@ reject verb=\S+ .*done=0
 look hand: JEI dirt slot cycles the 8 blocks; craft one with podzol
 
 ## SQ-CEQ-04 | Equipment recipes under creativeequipment:, felsic assembly reads its potion mB from the Equipment toml
+@family server/data/gear
+@feature creative_equipment creative_magic
 @group A
 @commands Recipe dump: `grep -c "creativeequipment:" ` in the recipe list; check felsic assembly, End gear, shield, stepstool, archery, bullets, camera bag, backpack skin recipes
 @pass All present under `creativeequipment:` ids; felsic assembly reads its potion mB from `creativeequipment-common.toml`: the helmet's two filling steps print `fluids=in:...@500mB` and the sword's `@250mB` (the toml's `[crafting.felsic_helmet]` / `[crafting.felsic_sword]` `reachPotionMb` and `potionMb`, same as `configs_edited/root_config/` on 2026-11-30)
@@ -679,6 +724,7 @@ look count about 167 (r1106 SPF-50); end gear, shields, stepstools, archery, bul
 reject verb=\S+ .*done=0
 
 ## SQ-HTD-04 | Frozen Flesh removed: no recipe, no food type tag
+@feature hostile_delight ocean_delight
 @group A
 @commands `cdevtest recipes hostiledelight:ffleshrecp`; tag probe `creativedelight:food_type/hazard`
 @pass the recipe is absent; the hazard tag does not hold Frozen Flesh and still holds Rotten Ham
@@ -695,6 +741,8 @@ reject verb=tag kind=item tag=creativedelight:food_type/hazard .*hostiledelight:
 reject verb=\S+ .*done=0
 
 ## SQ-NDM-05 | fungus colony survival on dirt by daylight (262 open, 268 boxed, 274 rich soul soil)
+@family server/player/food
+@feature nethers_delight
 @group A
 @commands `/time set noon`; `/setblock` dirt, then `nethersdelight:crimson_fungus_colony` on it under open sky, then `/setblock` a block beside it; repeat under a 3-block roof in the dark; repeat on `nethersdelight:rich_soul_soil` in daylight; bot tries to place a colony item on dirt at noon
 @pass open-sky colony on dirt breaks on the neighbor update (drops the item); the roofed one and the rich soul soil one stay; placing on dirt in daylight is refused
@@ -736,6 +784,8 @@ expect NDM05 placing on dirt in daylight refused
 look the broken open-sky colony dropped its item (an item entity at 262 -59 500)
 
 ## SQ-POT-04v | hand check: vanilla flower pot with Gossypium and IE hemp seed gives the plant back on a survival break
+@family server/player/farming
+@feature flower_pots
 @group A
 @commands Survival: place a flower pot, plant `miners_delight:gossypium`, break it by hand; same with `immersiveengineering:seed` (makes `immersiveengineering:potted_hemp`); also one explosion (`/summon tnt`) next to a third potted one
 @pass Each break drops `minecraft:flower_pot` plus the plant (gossypium, or the IE hemp seed); the explosion drops what survives it, not air
@@ -767,6 +817,8 @@ reject \[cdevtest\] .*(done=0|error=)
 look the two `verb=state` lines: does each pot hold the plant (a potted_* id) or stay minecraft:flower_pot (refused, then nothing to lose)? A held plant must come back in the `verb=break drops=` line (flower_pot:1 plus the plant); flower_pot:1 alone on a filled pot = item loss. The explosion half of the row text is not automated
 
 ## SQ-PF16-02 | whistling arrow still pulls animals
+@family server/perf
+@feature perf
 @group A
 @commands Summon cows and sheep near the player, shoot a whistling arrow (`/give @p nock_enough_arrows:whistling_arrow`, bow) into the ground 6 to 10 blocks from them
 @pass Mobs within 12 blocks walk to the arrow as before; after it is picked up or despawns they stop following
@@ -792,6 +844,7 @@ look cows and sheep walk to the arrow (second check passes); after the kill they
 reject (?i)unknown entity
 
 ## SQ-RFX-02 | recipe ids: count unchanged, moves exactly the Compat, Magic and Labels sets
+@feature creative_compat
 @group A
 @commands `/dumpall`; `python3 $INST/tools/dump_diff.py recipes $INST/kubejs/exported/baseline_rules_p3a_2026-11-17 kubejs/exported --move creativeengineering=creativecompat --move creativeengineering=creativemagic --move creativeengineering=creativelabels`
 @pass `RECIPES_SAME` (same count, no unexplained id); `moved creativeengineering -> creativecompat` about 380 (feature ports 377, misc mods, flower pots, the Fertile Soil pot soil), `-> creativemagic: 14` (dragon breathing), `-> creativelabels: 7` (3 shaped, 4 note specials); Equipment, Devtools, Worldgen, Loot and Engineering ids unchanged (they were already bound by their `recipes(...)` wrappers)
@@ -810,6 +863,8 @@ shell B="$INST/kubejs/exported/baseline_rules_p3a_2026-11-17"; d() { python3 "$I
 look only the lines of the pack-dump comparison (< pack dump only, > scratch server only) need an explanation; a few from jars built after 2026-11-19 are expected
 
 ## SQ-RFX-03 | tags: dump equal to the baseline after the loot tag rename
+@family server/load/food
+@feature creative_compat
 @group A
 @commands Same `/dumpall` as SQ-RFX-02; `python3 $INST/tools/dump_diff.py tags $INST/kubejs/exported/baseline_rules_p3a_2026-11-17 kubejs/exported --rename creativeworldgen:loot/=creativeloot:loot/`
 @pass `TAGS_SAME`: the mining tags of Layered Obsidian, the Weathered Cardboard Box and the 10 coil blocks (from the builders' `tagBlock` to the tag scripts, V-32), the Creative Compat BlockRunner hook tags, `creativeequipment:bottled_air/fire_sources` and the WTHIT Silk Touch tags (into their jars, V-41) and the 611 swapped literals change nothing
@@ -825,6 +880,7 @@ shell B="$INST/kubejs/exported/baseline_rules_p3a_2026-11-17"; d() { python3 "$I
 look only the lines of the pack-dump comparison (< pack dump only, > scratch server only) need an explanation; a few from jars built after 2026-11-19 are expected; moved or new ids of the wave 2 carve, the Weathered Cardboard Box return and the 2026-11-22 to 2026-11-24 food and storage waves count (composters, box, smoothies, half cabinets)
 
 ## SQ-RFX-08 | recipe ids: Delight recipes unchanged
+@feature creative_compat
 @group A
 @commands `/dumpall`; `python3 $INST/tools/dump_diff.py recipes $INST/kubejs/exported/baseline_rules_p3a_2026-11-17 kubejs/exported --move creativeengineering=creativecompat --move creativeengineering=creativemagic --move creativeengineering=creativelabels`
 @pass `RECIPES_SAME`; no `ONLY_` line in the `creativedelight:` namespace apart from content added since 2026-11-17 (wood composters moved from Common, smoothies, new bakes and assemblies; Delight's old ids were already bound by `global.CD.recipes`); `tmted:crusher/wheat_flour` and `wheat_flour_from_bale` absent from `recipes/all.csv` as before (now `R.remove` in `create/recipes.js`, was a `forge:false` override); no recipe names `tmted:wheat_flour`
@@ -844,6 +900,8 @@ shell B="$INST/kubejs/exported/baseline_rules_p3a_2026-11-17"; d() { python3 "$I
 look only the lines of the pack-dump comparison (< pack dump only, > scratch server only) need an explanation; a few from jars built after 2026-11-19 are expected; moved or new ids of the wave 2 carve, the Weathered Cardboard Box return and the 2026-11-22 to 2026-11-24 food and storage waves count (composters, box, smoothies, half cabinets)
 
 ## SQ-RFX-11 | tags: Delight tags unchanged after the literal swap
+@family server/load/farming
+@feature creative_compat
 @group A
 @commands After SQ-RFX-08's `/dumpall`: `python3 $INST/tools/dump_diff.py tags $INST/kubejs/exported/baseline_rules_p3a_2026-11-17 kubejs/exported --rename creativeworldgen:loot/=creativeloot:loot/`
 @pass `TAGS_SAME` (Hearth and Harvest crow, salt lick, butchering and pitchfork tags, the patty and bread tags, Display Delight mineable tags)
@@ -859,6 +917,8 @@ shell B="$INST/kubejs/exported/baseline_rules_p3a_2026-11-17"; d() { python3 "$I
 look only the lines of the pack-dump comparison (< pack dump only, > scratch server only) need an explanation; a few from jars built after 2026-11-19 are expected; moved or new ids of the wave 2 carve, the Weathered Cardboard Box return and the 2026-11-22 to 2026-11-24 food and storage waves count (composters, box, smoothies, half cabinets)
 
 ## SQ-VTD8-01 (rewritten, I2) | 
+@family server/entities/food
+@feature creative_delight display_delight vintage_delight
 @group A
 @commands CD `[vintage.pickling_jar] remainderBuffer = true`, `stallWhenFull = true` (the defaults); place a jar; `/data merge block` slots 0-3 with 3 garlic cloves each (`Count:3b`; fermented garlic honey is 4 cloves + 1 honey bottle) and slot 4 with 3 honey bottles; tick warp one recipe time (600) at a time; `/data get block` after each
 @pass three batches finish: 3 fermented garlic honey in slot 7; slots 0-3 lose exactly 1 each per batch (3, 2, 1, 0); slot 4 loses 1 honey per batch; 3 glass bottles in slot 9
@@ -898,6 +958,8 @@ look the three inv lines: stage 1 slots 0-3 hold 2 each and slot 4 holds 2; stag
 > forceload remove {H1} {H3+32} {H1+8} {H3+48}
 
 ## SQ-VTD8-02 (new, I2) | 
+@family server/jarsets/food
+@feature creative_delight display_delight vintage_delight
 @group A
 @commands (b) one jar with slot 0 = 4 cloves and slot 1 = 1 honey, one with slots 0-1 = 2 cloves each and slot 2 = 1 honey; tick warp two recipe times. (c) slot 9 pre-filled with 64 glass bottles (full), `stallWhenFull = false` (set in the row, restart), 3 batches with one honey bottle each
 @pass (b) (strict per slot, flipped 2026-11-04) neither starts: both inventories unchanged after 1300 ticks; (c) slot 9 stays 64 and 3 more bottles lie as items on top of the jar after 2400 ticks (none doubled)
@@ -952,6 +1014,8 @@ edit python3 "$INST/tools/scratch_query/qrun.py" toml config/creativedelight-com
 restart
 
 ## SQ-CDJ-09 | CD jar nests 20 members; five port items exist
+@family server/entities/farming
+@feature creative_delight display_delight vintage_delight
 @group A (Boot 1)
 @commands Boot; `grep -nE "\[creativedelight\] members:\|NOT loaded\|not from the Creative Delight jar\|not nested" logs/latest.log`; `grep -ciE "error\|exception" logs/latest.log` against the last r1101 boot; `ls OUT/srv/mods \| grep -i backported` (must be empty); `/give @p` one item each: `veggiesdelight:cauliflower`, `vintagedelight:cheese_slice`, `fungidelight:inky_cap_mushroom`, `miners_delight:cave_carrot`, `displaydelight:abd_duck_noodles`; after `/dumpall` count `OUT/srv/kubejs/exported/items_by_mod/<ns>.json` items
 @pass `Done (`; `members:` line lists 20 ids with no `(NOT loaded: ...)`; no not-nested line; no `backported*` jar in the srv `mods/`; all five `/give` work; item counts at least the 2026-10-24 dump: displaydelight 212, fungidelight 32, veggiesdelight 89, vintagedelight 134 (higher is fine: later port builds added items); miners_delight exactly 51 (50 `MDItems` + CD's `raw_improvised_barbecue_stick`; 69 before the copper cup family was removed 2026-11-02, [miners_delight.md](../miners_delight.md))
@@ -991,6 +1055,7 @@ reject Unknown item|No player was found
 look item counts per namespace (displaydelight 212, fungidelight 32, veggiesdelight 89, vintagedelight 134 or more; miners_delight exactly 51) are SQ-CDJ-09b after /dumpall; error count in rows/SQ-CDJ-09.shell.txt against the last r1101 boot
 
 ## SQ-RFX-19 | recipes, tags and foods unchanged after the Brewing swap and the Compat JEI tag move
+@feature creative_compat
 @group A
 @commands `/dumpall`; `dump_diff.py recipes`, `tags` (as SQ-RFX-08, -11) and `food` (as SQ-RFX-09) against the baselines
 @pass `RECIPES_SAME` with the P3a moves only; `TAGS_SAME` apart from the P3a renames (the `creativecompat:jei/*` tags are filled from Compat's pack now, same members); `FOOD_SAME` (the 44 alcoholic drinks through absolute rows: hunger 1, saturation 0, always edible, Intoxication hidden, Nausea unless Tipsy)

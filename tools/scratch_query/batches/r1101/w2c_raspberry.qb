@@ -1,5 +1,7 @@
 pace 2
 ## SQ-HR-05c | natural raspberry patches, 256 forest/plains chunks fully loaded
+@family server/blocks/farming
+@feature hearth_and_harvest
 > forceload add -384 -160 -129 95
 sleep 150
 > zq count -384 40 -160 -129 200 95 hearthandharvest:raspberry_bush

@@ -6,6 +6,8 @@
 
 @@section 1
 @@title S3b mooblooms, play rows on the superflat (r1205w)
+@@family server/entities/mobs
+@@feature mooblooms
 @@date 2026-12-04
 @@reviewed 2026-12-04
 @@jars creativeworldgen creativecommon creativedevtools
@@ -157,6 +159,7 @@ reject \] SQ-MB-12 zombie has effects$
 reject (\[cdevtest\] .*(done=0|error=)|Unknown (item|block|block type|entity)|Incorrect argument for command|Unknown or incomplete command|That position is not loaded|No player was found)
 
 ## SQ-MB-13 | Supplementaries: fodder feeds a moobloom, a calf fits in a cage
+@family server/player/mobs
 @group A
 @commands tags `supplementaries:eats_fodder` and `cage_baby_catchable` read; a moobloom beside a fodder block for 600 ticks (`InLove` read); a bot with a cage right-clicks a calf
 @pass MB-32: both tags list `moremooblooms:moobloom`; LOOK `InLove` above 0 or the fodder layer lower after the wait; the cage interact gives `result=SUCCESS` and a cage holding the calf
@@ -229,6 +232,7 @@ look no moremooblooms:moobloom line, or its health below 10 (the tiger hunted it
 reject (\[cdevtest\] .*(done=0|error=)|Unknown (item|block|block type|entity)|Incorrect argument for command|Unknown or incomplete command|That position is not loaded|No player was found)
 
 ## SQ-MB-15 | Milk tag: a moobloom is milkable; a bucket still milks it
+@family server/player/mobs
 @group A
 @commands tag `forge:milkable` read; a bot with a bucket right-clicks a moobloom
 @pass MB-34: the tag lists `moremooblooms:moobloom`; the interact turns the bucket into `minecraft:milk_bucket`
@@ -328,6 +332,7 @@ reject verb=trades offer=\d+ .*result=buzzier_bees:buttercup
 reject (\[cdevtest\] .*(done=0|error=)|Unknown (item|block|block type|entity)|Incorrect argument for command|Unknown or incomplete command|That position is not loaded|No player was found)
 
 ## SQ-MB-18 | With Buzzier Bees: its moobloom cannot be summoned or hatched; the sub-packs are on
+@family server/player/mobs
 @group A
 @commands `/datapack list enabled`; `/summon buzzier_bees:moobloom`; Buzzier Bees' spawn egg used on the ground
 @pass MB-60: after each, `/cdevtest entities` finds no `buzzier_bees:moobloom` (n=0); LOOK the datapack list holds the More Mooblooms `buzzier_bees` sub-packs
@@ -356,6 +361,7 @@ look the `datapack list` reply names More Mooblooms' `buzzier_bees` sub-packs (d
 reject (\[cdevtest\] .*(done=0|error=)|Unknown (item|block|block type|entity)|Incorrect argument for command|Unknown or incomplete command|That position is not loaded|No player was found)
 
 ## SQ-MB-19 | Config: removeMooblooms off lets Buzzier Bees' moobloom in; removeButtercupRecipes off brings the yellow dye recipe back
+@family server/jarsets/mobs
 @group A
 @commands control reads (summon, `makes minecraft:yellow_dye`); `[buzzier_bees] removeMooblooms` and `removeButtercupRecipes` set false, restart, the same reads; both set back true, restart, summon again
 @pass MB-66: control: no `buzzier_bees:moobloom`, no buttercup yellow dye recipe; switched off: the BB moobloom is there (entities n=1) and `makes minecraft:yellow_dye` lists a recipe with `buzzier_bees` in its id; switched back on: the BB moobloom is removed again
@@ -399,6 +405,8 @@ reject (\[cdevtest\] .*(done=0|error=)|Unknown (item|block|block type|entity)|In
 
 @@section 2
 @@title S3b mooblooms, natural spawns in a normal world (r1205w)
+@@family server/worldgen/features
+@@feature mooblooms
 @@date 2026-12-04
 @@reviewed 2026-12-04
 @@jars creativeworldgen creativecommon creativedevtools
@@ -576,6 +584,8 @@ reject (\[cdevtest\] .*(done=0|error=)|Unknown (item|block|block type|entity)|In
 
 @@section 3
 @@title S3b mooblooms, rareChance 1.0 (r1205w)
+@@family server/worldgen/biomes
+@@feature mooblooms
 @@date 2026-12-04
 @@reviewed 2026-12-04
 @@jars creativeworldgen creativecommon creativedevtools
@@ -617,6 +627,8 @@ reject (\[cdevtest\] .*(done=0|error=)|Unknown (item|block|block type|entity)|In
 
 @@section 4
 @@title S3b mooblooms, witherbloomSpawns off on a fresh world (r1205w)
+@@family server/worldgen/features
+@@feature mooblooms
 @@date 2026-12-04
 @@reviewed 2026-12-04
 @@jars creativeworldgen creativecommon creativedevtools

@@ -4,6 +4,8 @@
 
 @@section 1
 @@title SQ-CSN Creative Common namespace and moves out (wave 9), 2026-11-04 ([creative_split.md](../creative_split.md) 7.14)
+@@family server/load/pack
+@@feature creative_split
 @@date 2026-11-04
 @@jars creativebrewing creativecommon creativedelight creativedevtools creativeengineering creativemagic
 @@sources feature_writeup/creative_split.md
@@ -30,6 +32,7 @@ shell test "$(ls "$INST"/development/creativeCommon/src/main/resources/data/crea
 look the boot log names no unknown damage tag and no `#creativeengineering:` reference; the Common damage tag folder holds at least 32 files, none naming the old namespace (the fire / magic tagging by a live hit is covered by the effect rows, not here)
 
 ## SQ-CSN-02 | WTHIT and JEI order tag scripts load; glass pane matches wthit/needs_silk_touch
+@family server/blocks/food
 @group A
 @reviewed 2026-11-26
 @commands Same boot: `/execute if block <glass pane> #creativecommon:wthit/needs_silk_touch` on a placed glass pane (plain glass is in `silk_touch_differs`); `grep -iE "jei_order_tags\|wthittags" logs/kubejs/server.log`
@@ -51,6 +54,7 @@ shell ! grep -hiE "(jei_order|wthittags).*(rror|xception)" logs/kubejs/server.lo
 @superseded covered by SQ-SWP-01 and SQ-SWP-06 (item merges live in the world, stamp respected)
 
 ## SQ-CSN-04 | no Compat / CD / Common mixin failures; Curios hands, face, feet slots registered by Equipment
+@family server/load/gear
 @group A
 @commands Same boot: `grep -E "creativecompat.mixins.json\|creativedelight.mixins.json\|creativecommon.mixins.json" logs/latest.log \| grep -iE "fail\|error\|could not"`; `/curios list @p` (or the Curios screen on the bot)
 @pass No mixin failures (Compat's Jetpack and falling-block mixins, CD's two Central Kitchen mixins on the client config only); the hands, face and feet slots exist (now registered by Equipment)
@@ -66,6 +70,7 @@ expect (?i)feet
 look the curios list output names the slot types hands, face and feet (registered by Equipment)
 
 ## SQ-CSN-05 | Common's JFR events (creativecommon.ServerTick, LevelTick) are recorded
+@family server/load/food
 @group A
 @commands Short JFR recording on boot 2 (perf suite settings, `server/perf/ce-server.jfc`), then `java tools/perf/PerfParse.java <file>`
 @pass `creativecommon.ServerTick` and `creativecommon.LevelTick` events counted
@@ -76,6 +81,7 @@ shell rm -rf perf/c2_cns05_parse; java $INST/tools/perf/PerfParse.java perf/c2_c
 look both counts above 0 (event type names as written in events.jsonl; if both 0, grep the file for "creativecommon." to see the real names before calling FAIL). If no JFR (CE_PERF=0 at setup) the dump line says no recording: not judged
 
 ## CQ-CSN-01
+@family client/world/farming
 @group client
 @commands Client on boot 2: WTHIT on a flower pot, a Supplementaries jar, a beehive, a sheared grass block, a glass block, a cake; WTHIT config screen; JEI world tabs (Weathering and Growth, Lightning, Salt) and a cycling crafting page; armor bar with dragon armor; What's New from the menu; hover a Curios item and a Create Central Kitchen cooking guide's meal slot; drop sand into water; open the creative search tab with D&D loaded
 @pass Every line reads as text (no raw `creativecommon.` keys), the plugin group is "Creative Common"; tabs have titles and rows; tinted armor bar; the changelog shows; "Slot:" line and the meal tooltip show; the sand splashes; no crash

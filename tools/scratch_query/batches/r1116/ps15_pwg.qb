@@ -5,6 +5,8 @@
 pace 1
 
 ## SQ-PWG-P11B | boot check on -19 (not a row): version, recipes, probe checks, mixins
+@family server/blocks/tech
+@feature power_grid
 bootexpect Done \(
 bootexpect Power grid starting, prepare to be electrocuted
 bootreject InvalidInjectionException|InjectionError|Critical injection failure|Mixin apply failed
@@ -33,10 +35,14 @@ reject \[zpwg\w*\] (error|config error|\S+ error)
 look recipe count vs 116 on -17 (acid replaced by the pack script); zpwg9c recipes line mixing/acid= (pack script removes it)
 
 ## SQ-PWG-SETUP9 | clear the animals generated in the forceloaded chunks (not a row)
+@family server/load/tech
+@feature power_grid
 > kill @e[type=!minecraft:player]
 sleep 2
 
 ## SQ-PWG-76 | (added r1114 phase 5: the chain source board for -78 to -82; missing in the first pwgr1 run) setup again (passed in pwg17): P9c forceload, zpwg9c check, chain source board for SQ-PWG-78 to -82
+@family server/jarsets/tech
+@feature power_grid
 > forceload add 1135 1855 1200 1915
 sleep 8
 > zpwg9c check
@@ -67,12 +73,16 @@ reject ^(?!.*RuntimeDistCleaner).*(Exception|/ERROR\]).*(powergrid|patryk)
 look the "recipes P9d (absent)" label is P9c's, all three =true since -16; shell: no mixin error line
 
 ## SQ-PWG-SETUP15 | P9c area (forceloaded in SQ-PWG-76): clear its generated animals (not a row)
+@family server/load/tech
+@feature power_grid
 > kill @e[type=!minecraft:player,x=1135,y=-64,z=1855,dx=65,dy=40,dz=60]
 sleep 2
 
 # from r1113/pwg16.qb
 
 ## SQ-PS15-15 | acid in water (D4): unheated basin, water first, rotten flesh + spider eye -> 250 mB acid; heated basin water first (SQ-PWG-80b) recorded; both acid recipes listed
+@family server/blocks/gameplay
+@feature melting
 > zpwg3 recipes powergrid
 waitlog \[zpwg3\] recipes \d+ 30
 > cdevtest recipes powergrid_acid
@@ -110,6 +120,8 @@ reject ^(?!.*RuntimeDistCleaner).*(Exception|/ERROR\]).*(powergrid|patryk)
 look unheated 1150: tanks water 750 + powergrid:acid 250, no items left, no salt; heated 1142 (water first): record what ran (expected salt from water_salt, flesh and eye left, no acid; not a FAIL); recipes list both acid recipes; mixer speed non-zero
 
 ## SQ-PS15-14 | SQ-PWG-82 rerun on -19 (D3): the arm takes 1 circuit component per grab; circuit locks, 1/3 -> 3/3, board at the end depot; part depots lose only what went in; stone x64
+@family server/data/gameplay
+@feature melting
 > zpwg9c line 1142 -60 1906 plain
 waitlog \[zpwg9c\] done 20
 sleep 0.5

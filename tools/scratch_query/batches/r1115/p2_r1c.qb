@@ -4,6 +4,8 @@
 pace 1
 
 ## SQ-PWG-82r | Z 1926 rerun: 11-14 row: arm on a belt, depots filled first (B25 depot output first, lock), circuit finishes on the belt; loose parts PASS-as-upstream
+@family server/blocks/tech
+@feature power_grid
 > forceload add 1135 1916 1200 1935
 sleep 4
 > zpwg9c line 1142 -60 1926 plain

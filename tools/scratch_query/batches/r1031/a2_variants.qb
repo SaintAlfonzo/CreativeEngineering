@@ -5,6 +5,7 @@
 pace 2
 
 ## SQ-A2-BOOT | reboot clean
+@family server/setup
 bootexpect Done \(
 bootreject (Mixin apply failed|InvalidInjectionException).*(creativeengineering|creativedelight)
 > pbot spawn qa 0 -60 0
@@ -14,6 +15,8 @@ bootreject (Mixin apply failed|InvalidInjectionException).*(creativeengineering|
 expect ceperfbot ok
 
 ## SQ-MB-07 | vaultMode off: box breaks after spawning (Quark behaviour)
+@family server/blocks/mobs
+@feature mooblooms
 > setblock 20 -60 -24 quark:monster_box
 > tp qa 18 -60 -24
 sleep 5
@@ -22,6 +25,8 @@ expect Test failed
 > execute positioned 20 -60 -24 run kill @e[type=!minecraft:player,distance=..24]
 
 ## SQ-DM-02 | richSoilTicks 0: a Rich Soil dandelion stays plain
+@family server/blocks/food
+@feature veggies_delight
 > setblock -10 -61 14 farmersdelight:rich_soil
 > setblock -10 -60 14 minecraft:dandelion
 > tp qa -10 -60 11
@@ -32,6 +37,8 @@ sleep 60
 expect Test passed
 
 ## SQ-MCL-02 | one player at night: level 0, about 289 chunks
+@family server/perf
+@feature perf
 > tp qa 0 -60 0
 > time set 18000
 sleep 90
@@ -39,6 +46,8 @@ sleep 90
 look overworld about 289 spawnable chunks, level 0; monster count climbing toward vanilla 70
 
 ## SQ-MCL-03 | two players 600 apart: level 1, back to 0 together
+@family server/perf
+@feature perf
 > pbot spawn qb 600 -60 0
 sleep 20
 > ceperf mobcap
@@ -49,6 +58,8 @@ look apart about 578 chunks and level 1; together back to level 0 once below 400
 > pbot remove qb
 
 ## SQ-MCL-04 | forced level 2: hostiles settle near 25, none far out
+@family server/perf
+@feature perf
 # needs [perf] mobCapForceLevel = 2 set in the toml BEFORE the boot (a running server does not reload the toml);
 # run on its own restart (A2: after a2_variants; B1: on the B1b boot), then set it back to -1
 sleep 10
@@ -67,6 +78,8 @@ sleep 120
 look the four counts sum to about 25 (not 70); the farthest monster within about 90 blocks of 0 0 (perf.md 17); the toml switch is read live (if the level line still says auto, it is not)
 
 ## SQ-PF16-02 | whistling arrow still pulls animals
+@family server/perf
+@feature perf
 > kill @e[type=!minecraft:player]
 > time set noon
 > summon minecraft:cow 6 -60 6
@@ -81,6 +94,8 @@ look cows and sheep walk to the arrow (second check passes); after the kill they
 reject (?i)unknown entity
 
 ## SQ-CS-03 | winter: open field behind the glass-roofed field; spring: ahead
+@family server/blocks/farming
+@feature crops
 # measure = mean wheat age per field (`zq ages`), first line open field (x 100), second glass field (x 120);
 # 2 min at randomTickSpeed 30 ripens almost nothing, so ripe counts were noise (10-31 first run)
 > kill @e[type=!minecraft:player]
@@ -115,6 +130,8 @@ sleep 120
 look winter: open mean below glass mean (about 3/4 of the growth); spring: open mean above glass mean (about 5/4)
 
 ## SQ-CS-04 | spring field ahead of a summer field (same timing)
+@family server/blocks/farming
+@feature crops
 > fill 100 -60 0 108 -60 8 minecraft:wheat[age=0]
 > fill 120 -60 0 128 -60 8 minecraft:wheat[age=0]
 > setblock 104 -60 4 minecraft:air
@@ -139,6 +156,8 @@ look open field (first line of each pair): spring growth about 5/4 of the summer
 > season set MID_SPRING
 
 ## SQ-CS-05 | off-season crops still grow (mid_winter, randomTickSpeed 100, 1 min)
+@family server/blocks/farming
+@feature crops
 > season set MID_WINTER
 > fill 100 -61 12 112 -61 12 minecraft:farmland[moisture=7]
 > setblock 100 -60 12 immersiveengineering:hemp

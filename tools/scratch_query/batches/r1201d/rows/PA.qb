@@ -4,6 +4,8 @@
 
 @@section 1
 @@title SQ-PA Immersive Paintings built from the installed jars, 2026-11-05 ([writeup](../immersive_paintings.md) section 3, TODO `licence/compat #1`)
+@@family server/load/gameplay
+@@feature immersive_paintings
 @@date 2026-11-05
 @@jars creativecompat
 @@sources feature_writeup/immersive_paintings.md
@@ -46,6 +48,7 @@ reject Couldn't load painting
 look path moved: kubejs/data/creativecompat/paintings/minecraft (row said creativeengineering); no `[paintings] ... built` line in this row's segment (cached)
 
 ## SQ-PA-03 | extraSources: art for toomanypaintings:afternoon from pa_test.zip; WARN for no_such.zip; still N of N built
+@family server/jarsets/gameplay
 @group A
 @commands Stop; `python3 tools/scratch_query/painting_test_zip.py OUT/srv/pa_test.zip`; `qrun.py toml` set `[paintings] extraSources = ["pa_test.zip", "no_such.zip"]` in `srv/config/creativecompat-common.toml`; boot
 @pass `[paintings] art for toomanypaintings:afternoon from pa_test.zip (over toomanypaintings-...jar)`; WARN `extraSources no_such.zip: no such file or folder`; still 445 built
@@ -64,6 +67,7 @@ bootexpect \[paintings\] (\d+) of \1 modded painting variants built
 look WARN text is "extraSources no_such.zip: no such file or folder (<path>)" in the current jar (row text without the path)
 
 ## SQ-PA-04 | [paintings] enabled = false: no built line, boots clean
+@family server/jarsets/gameplay
 @group A
 @commands Stop; set `[paintings] enabled = false`; boot
 @pass no `[paintings] ... built` line; boots clean

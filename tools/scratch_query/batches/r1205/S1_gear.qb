@@ -4,6 +4,8 @@
 
 @@section 1
 @@title S1 gear tuning (r1205)
+@@family server/blocks/gear
+@@feature gear_tuning
 @@date 2026-12-04
 @@reviewed 2026-12-04
 @@jars creativeequipment creativeengineering creativedevtools
@@ -11,6 +13,7 @@
 @@code development/creativeEquipment/src/main/java/com/SaintAlfonzo/creativeequipment/CEQConfig.java kubejs/data/creativeequipment/kubejs
 
 ## SQ-GR-46 | Echo pickaxe on a needs-netherite block
+@family server/player/gear
 @group A
 @commands the first block of `#forge:needs_netherite_tool` placed and broken by a bot holding the echo pickaxe
 @pass GR-05 (finding F4) is an observation: LOOK whether the block dropped (the break line's drops) and record it
@@ -35,6 +38,7 @@ look GR-05: drops of the break line above (none = the echo pickaxe is below neth
 reject (\[cdevtest\] .*(done=0|error=)|Unknown or incomplete command|Incorrect argument for command)
 
 ## SQ-GR-47 | Felsic shield config section line on /reload
+@family server/load/gear
 @group A
 @commands `/reload`; grep the KubeJS log for `[NCH.cfg] no CEConfig.CRAFTING.FELSIC_SHIELD section`
 @pass GR-09 (finding F1): LOOK whether the line is there (before the fix) or not (after it); the shell step prints it
@@ -65,6 +69,7 @@ count \[zsa\] result \S+ enchantments=true name=true == 3
 reject \[zsa\] (error|no step recipe)
 
 ## SQ-GR-49 | Armor enchantability: echo boots out-roll netherite at 30 levels; an override of 40 rolls higher still
+@family server/load/gear
 @group A
 @commands `/sa enchtable` 200 rolls at level 30 on netherite, echo and felsic boots; then `[armor_enchantability] overrides` with `echo_armor:40` (the config watcher applies it), 200 echo rolls again; override restored
 @pass GR-16: mean summed enchantment levels per roll echo above netherite, felsic above echo (printed); GR-17: echo at 40 above echo at 18

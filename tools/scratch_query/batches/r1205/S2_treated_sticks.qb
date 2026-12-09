@@ -3,6 +3,8 @@
 
 @@section 1
 @@title S2 treated stick vines: climbing across stick kinds, die-back (r1205)
+@@family server/blocks/farming
+@@feature treated_sticks
 @@date 2026-12-04
 @@jars creativedelight
 @@sources feature_writeup/treated_sticks.md

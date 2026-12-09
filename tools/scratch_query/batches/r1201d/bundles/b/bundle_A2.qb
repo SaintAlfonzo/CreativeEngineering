@@ -1,5 +1,7 @@
 @@section 1
 @@title bundle A2 (run batch, not queue rows): EN.qb RB.qb
+@@family server/entities/food
+@@feature remainder_buffer
 @@date 2026-11-21
 @@phase server
 @@text Run-only copy of plan rows that share one group A boot (qbundle.py); the queue rows stay in rows/*.qb.
@@ -96,6 +98,8 @@ sleep 20
 shell L=$(grep -m1 '^level-name=' server.properties | cut -d= -f2); rm -rf "$L/datapacks/rb22test"
 
 ## SQ-EN-25 | 211 IE sawmill recipes written and loaded; log, stripped stage, scales and roots, slabs, button and vertical slab blades; Create saw twisted button and pressure plate; kept over /reload
+@family server/data/tech
+@feature engineering
 @group A
 @commands boot logs; `/cdevtest bytype immersiveengineering:sawmill max=1000`; `/cdevtest rdetail` on `sawmill/oak_log-oak_planks`, `crimson_stem-crimson_planks`, `ancient_planks-ancient_planks_slab`, `twisted_planks-twisted_button`, `oak_planks-oak_vertical_slab`; `/cdevtest makes architects_palette:twisted_button` and `twisted_pressure_plate`; `/reload`; `bytype` again
 @pass KubeJS server log has `[wood] 211 IE sawmill recipes written`, no `[NCH]` error naming `sawmillRaw`; at least 211 `creativeengineering:sawmill/` recipes before and after the reload; the five named ones exist (fields: oak log -> 6 oak planks, bark and sawdust secondaries, stripped oak log stage; crimson stem -> crimson scales and crimson roots; ancient planks -> 2 slabs; twisted planks -> twisted button with the button blade; oak planks -> 2 oak vertical slabs with the vertical slab blade); Create cutting makes the twisted button and pressure plate from twisted planks

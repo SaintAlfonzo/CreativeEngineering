@@ -2,6 +2,8 @@
 pace 1
 
 ## SQ-PWG-82w | arm held item and loose part entities of -82 (Z 1906) and -82r (Z 1926)
+@family server/data/tech
+@feature power_grid
 > data get block 1146 -60 1908 HeldItem
 > data get block 1146 -60 1928 HeldItem
 > zpwg3 count 1147 -60 1906 12 powergrid:resistor

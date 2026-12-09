@@ -4,6 +4,8 @@
 
 @@section 1
 @@title SQ-CBM Creative Brewing phase 1 script moves, 2026-11-01 ([creative_brewing.md](../creative_brewing.md) 4.2, 4.5, TODO `creativesplit/cdcb #7`)
+@@family server/load/food
+@@feature creative_brewing
 @@date 2026-11-01
 @@sources feature_writeup/creative_brewing.md
 @@code development/creativeBrewing/src/main/resources/kubejs_startup kubejs/data/creativebrewing/kubejs development/creativeBrewing/src/main/java/com/SaintAlfonzo/creativebrewing/potion development/creativeBrewing/src/main/java/com/SaintAlfonzo/creativebrewing/trader development/creativeBrewing/src/main/java/com/SaintAlfonzo/creativebrewing/fluidbrewing development/creativeBrewing/src/main/java/com/SaintAlfonzo/creativebrewing/alcohol development/creativeCommon/src/main/resources/kubejs_startup/creativecommon/effects kubejs/data/creativecommon/kubejs/effects
@@ -15,6 +17,7 @@
 @@text
 @@table
 ## SQ-CBM-01 | CB startup pack
+@family server/load/farming
 @group A
 @commands `grep -E "Error\|creativebrewing\|potion_area\|Tool Effects\|\[alcohol\]\|\[food values\]\|CE potions" logs/kubejs/startup.log \| head -40`
 @pass CB pack lists `creativebrewing/potions.js` ... `vinery/winemaker_trades.js` (the files are under `kubejs_startup/creativebrewing/`, `brewinandchewin/` and `vinery/` in the jar); `[alcohol] food values set on 51 of 51 drinks`; `[food values] N effect swaps` (12 before the move, 15 on 2026-11-23: a changed N is not a fault); no `could not install dispenser handler`; no `global.trades missing`
@@ -28,6 +31,7 @@ bootexpect \[alcohol\] food values set on 51 of 51 drinks|food values set on \d+
 look CB pack lists its startup files; [alcohol] food values set on 51 of 51 drinks (Kippers were removed 2026-11-23 and stay out of the count of 51); [food values] N effect swaps with N at least 12
 
 ## SQ-CBM-02 | CB-registered items, effect, potion
+@family server/player/food
 @group A
 @commands Same boot: `/give` `creativeengineering:potion_bucket`, `creativeengineering:magic_resistance` via `/effect give`, a `minecraft:potion{Potion:"creativeengineering:long_reach"}`
 @pass Items, effect and potion exist (registered from the CB startup pack)
@@ -46,6 +50,7 @@ expect Applied effect
 expect Gave 1 +\[.*\] to qa
 
 ## SQ-CBM-03 | CB recipes and ids
+@family server/data/food
 @group A
 @commands Same boot: `grep -E "potion bottling done\|tipped arrow\|alcohol recipes\|jeed_providers.js:" logs/kubejs/server.log`; `/kubejs dump_recipes`-style check or `/recipe` count of `creativebrewing:` ids
 @pass Same recipe counts as before the move; recipe ids now `creativebrewing:<type>/...` (were `creativeengineering:`); Brewin' upstream ids (`brewinandchewin:fermenting/beer_from_water` ...) still removed
@@ -89,6 +94,7 @@ shell python3 -c "import json;d=json.load(open('kubejs/exported/tags/fluid_tags.
 look create:potion in forge:fluid/potion, IE potion fluid not; dragon's breath in the second
 
 ## SQ-CBM-06 | tool and armor effects
+@family server/player/gear
 @group A
 @commands Same boot: hold a dragon sword (tool effects) and wear the echo armor set (armor effects) for 5 s; `/data get entity @p ActiveEffects`
 @pass Held and set effects applied as before

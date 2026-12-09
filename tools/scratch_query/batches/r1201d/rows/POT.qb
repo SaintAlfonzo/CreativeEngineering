@@ -4,6 +4,8 @@
 
 @@section 1
 @@title Flower potting audit, 2026-10-27 ([flower_pots.md](../flower_pots.md), TODO `blocks/framed-and-decor #6`)
+@@family server/load/farming
+@@feature flower_pots
 @@date 2026-10-27
 @@jars creativebrewing creativecompat
 @@sources feature_writeup/flower_pots.md
@@ -81,6 +83,7 @@ reject \[pottest\] FAIL PP-04: floralench:large_pot .*\[(?!1x floralench:large_\
 count \[pottest\] PASS PP-04: >= 1
 
 ## SQ-POT-04v | hand check: vanilla flower pot with Gossypium and IE hemp seed gives the plant back on a survival break
+@family server/player/farming
 @group A
 @commands Survival: place a flower pot, plant `miners_delight:gossypium`, break it by hand; same with `immersiveengineering:seed` (makes `immersiveengineering:potted_hemp`); also one explosion (`/summon tnt`) next to a third potted one
 @pass Each break drops `minecraft:flower_pot` plus the plant (gossypium, or the IE hemp seed); the explosion drops what survives it, not air
@@ -165,6 +168,8 @@ look planter column: wheat seeds, cactus, sugar cane, nether wart, oak sapling, 
 
 @@section 2
 @@title SQ-POT whole blocks out of flower boxes, wall-hung Rich Hanging Pot column, 2026-11-16 ([plan_small_fixes_1116.md](../plan_small_fixes_1116.md) P6, P7 R11, R12; [flower_pots.md](../flower_pots.md) 3.3, POT-18, POT-19; TODO `blocks/flower-pots #9`, `#10`)
+@@family server/player/farming
+@@feature flower_pots
 @@date 2026-11-16
 @@jars creativecompat creativebrewing creativedevtools
 @@sources feature_writeup/flower_pots.md kubejs/data/creativecompat/kubejs/tags/misctags.js kubejs/data/creativedevtools/kubejs/flowerworld/flower_world.js
@@ -203,6 +208,7 @@ reject verb=be .*minecraft:melon
 look the three tag lines; no melon in any box BE; the poppy uses end with main=empty (taken) on each box
 
 ## CQ-POT-03 | Flower Test world: the wall lantern column after the Rich Hanging Pot holds the same plants (owner review)
+@family client/world/farming
 @group client
 @commands dev instance with Creative Devtools; Create New World, World Type "Flower Test"; walk the row after `beautify:hanging_pot`
 @pass each row where the Rich Hanging Pot took a plant has a wall lantern on glass holding the same plant; latest.log has no `wall lantern did not place` or `wall lantern refused`; the owner rules keep (a wall placement for the pot) or remove (POT-19)
@@ -227,6 +233,8 @@ look the three shots: the wall lantern column (x 10) right of the Rich Hanging P
 
 @@section 3
 @@title SQ-POT two flower pots in one block, 2026-11-22 ([plan_unblocked_batch_1121.md](../plan_unblocked_batch_1121.md) P1 R3, R4; [flower_pots.md](../flower_pots.md) 3.4, POT-20; TODO `blocks/flower-pots #1`)
+@@family server/player/farming
+@@feature flower_pots
 @@date 2026-11-22
 @@jars creativecompat creativedevtools
 @@sources feature_writeup/flower_pots.md development/creativeCompat/src/main/java/com/SaintAlfonzo/creativecompat/compat/DoublePot.java development/creativeCompat/src/main/java/com/SaintAlfonzo/creativecompat/compat/DoublePotBlock.java
@@ -262,6 +270,7 @@ expect verb=break drops=(?=.*minecraft:flower_pot:2)(?=.*minecraft:dandelion:1)
 look the be lines; the sneak use left 882 a plain empty flower pot; latest.log has no exception naming DoublePot
 
 ## CQ-POT-04 | look-check: the two-pot model (short vanilla pot and a pot 2 px taller), plants on both, in all lighting
+@family client/world/farming
 @group client
 @commands client with Creative Compat 2026-11-22 (and Creative Common 1.3.0); place a flower pot with a poppy, use a flower pot on it, put a fern in the tall pot; F3+T; screenshot from the four sides and from above
 @pass two clay pots in one block on a diagonal, the second 2 px taller on a base of the same clay; no missing-texture or see-through faces; dirt on top of each; the poppy in the short pot, the fern (green) in the tall pot, each centered on its pot; F3+T keeps both; the owner rules the look (R4 is an agent default: keep, retune `DoublePot.TALL_RISE_PX` and the model, or new art)

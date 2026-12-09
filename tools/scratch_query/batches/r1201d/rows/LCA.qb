@@ -4,6 +4,8 @@
 
 @@section 1
 @@title CQ-LCA License fixes: compartment art built on the client, vanilla Resistance icon, 2026-11-05 ([creative_delight.md](../creative_delight.md) 40, [creative_brewing.md](../creative_brewing.md) 9.1)
+@@family client/world/food
+@@feature creative_brewing creative_delight
 @@date 2026-11-05
 @@jars creativecommon creativedelight
 @@sources feature_writeup/creative_delight.md feature_writeup/creative_brewing.md
@@ -24,6 +26,7 @@ bootexpect \[compartment art\] 68 textures built from installed mods
 bootreject \[compartment art\].*sources not found
 shell grep -n "\[compartment art\]" logs/latest.log | cut -c1-240
 ## CQ-LCA-02
+@family client/world/gear
 @group client
 @commands Place or JEI-view the 19 spice racks, 19 tool racks, 19 fruit baskets (one of each wood: oak, crimson, twisted, dreamwood, smoked, treated wood, vertical treated wood, rubberwood, ancient, driftwood)
 @pass textured like before (the art in `textureswapper/rack/`), no missing texture; tool rack hooks gray
@@ -68,6 +71,7 @@ shot vertical_tool_rack_item
 bootreject (?i)missing texture.*creativedelight:(\w+_)?(spice_rack|tool_rack|fruit_basket)
 look textured like the art in textureswapper/rack/ (one row per kind, 10 woods), no purple-black; tool rack hooks grey
 ## CQ-LCA-03
+@family client/world/farming
 @group client
 @commands Duck nest, goose nest (block and item), emu nest with eggs, duck and goose egg crates (top and side), duck and goose eggs in nests
 @pass as before (nests.md 4 table), no missing texture

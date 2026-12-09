@@ -4,6 +4,8 @@
 
 @@section 1
 @@title SQ-AV No recipe unlocks, 2026-11-17 ([advancements.md](../advancements.md) 3.3, AV-06 to AV-08; [plan_rules_fixes.md](../plan_rules_fixes.md) section 12e, D23, TODO `conventions #27`)
+@@family server/player/gameplay
+@@feature advancements
 @@date 2026-11-17
 @@reviewed 2026-11-17
 @@jars creativecommon creativedelight
@@ -13,6 +15,7 @@
 @@text `NoRecipeUnlockMixin` makes ServerPlayer.awardRecipes and awardRecipesByKey do nothing. Needs the Creative Common jar of 2026-11-17 or later. The Oven and Copper Pot rows are SQ-AV-02 and -03 (Creative Delight, P3b 2026-11-17: their award calls are gone, the XP pop stays); the Keg follows in P3c.
 @@table
 ## SQ-AV-01 | /recipe give learns nothing; the book stays empty
+@family server/load/gameplay
 @group A
 @commands Fake player: `/recipe give rbk1 *`, then `/recipe give rbk1 minecraft:stick`, then `/recipe take rbk1 *`
 @pass both gives answer "No new recipes were learned"; the take answers "No recipes could be forgotten" (nothing was added); boot log has no mixin error naming NoRecipeUnlockMixin

@@ -4,12 +4,15 @@
 
 @@section 1
 @@title S2 vine shearing, server halves (r1205)
+@@family server/player/farming
+@@feature vine_shearing
 @@date 2026-12-04
 @@jars creativecompat creativebrewing
 @@sources feature_writeup/vine_shearing.md
 @@code development/creativeCompat/src/main/java/com/SaintAlfonzo/creativecompat/block/VineShearing.java development/creativeCompat/src/main/java/com/SaintAlfonzo/creativecompat/mixin/VineBlockShearMixin.java development/creativeBrewing/members/vinery/src/main/java/net/satisfy/vinery/core/block/GrapeVineBlock.java
 
 ## SQ-VS-09 | A sheared flower vine does not spread; an unsheared one does
+@family server/blocks/farming
 @group A
 @commands a sheared `floralench:poppy_vine[fertile=false]` and an unsheared `floralench:allium_vine` on a stone wall; `/cdevtest randomtick` 200 rounds over both
 @pass the poppy vine is still 1 block; the allium vine is 2 or more (VS-02)

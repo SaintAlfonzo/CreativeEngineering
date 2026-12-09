@@ -5,6 +5,8 @@
 
 @@section 1
 @@title C2 What's New screen from the pause menu (r1205w)
+@@family client/screens/interface
+@@feature changelog
 @@date 2026-12-04
 @@reviewed 2026-12-04
 @@jars creativecommon creativedevtools

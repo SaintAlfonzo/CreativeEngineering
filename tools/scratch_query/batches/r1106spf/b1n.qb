@@ -1,6 +1,8 @@
 # r1106spf boot 1n: same save without creativedevtools-*.jar (SQ-SPF-31).
 pace 1
 ## SQ-SPF-31 | Devtools absent
+@family server/jarsets/pack
+@feature creative_split
 bootexpect Done \(
 bootreject (?i)ERROR.*creativedevtools
 bootreject (NoClassDefFoundError|ClassNotFoundException).*(creativedevtools|ceperfbot|BlockStateLookupHook)

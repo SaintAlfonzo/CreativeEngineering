@@ -3,6 +3,8 @@
 
 @@section 1
 @@title CQ-ST converted structure mods in a client ([structure_tuning.md](../../../../feature_writeup/structure_tuning.md) 3.11)
+@@family client/world/worldgen
+@@feature structure_tuning
 @@date 2026-12-04
 @@reviewed 2026-12-04
 @@jars creativedevtools creativeworldgen

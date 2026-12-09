@@ -2,10 +2,13 @@
 pace 1
 
 ## P11-killmobs | earlier mobs of these rows removed (not a test row)
+@family server/setup
 > kill @e[tag=pth]
 sleep 2
 
 ## SQ-PTH-02 | cobweb tier: lone web -0.5, cube centre -0.65, keeps moving, barbed wire hurts (razor wire added)
+@family server/entities/gameplay
+@feature blockrunner
 > setblock 1000 -60 1070 minecraft:cobweb
 > fill 1004 -60 1069 1006 -58 1071 minecraft:cobweb
 > setblock 1010 -60 1070 immersiveengineering:razor_wire
@@ -37,6 +40,8 @@ look z02m crosses x 1010..1011 without stopping (horizontal motion about half, n
 
 
 ## SQ-PTH-03 | fall 20 blocks: plain, lone web, 3 stacked webs, cube (zombies, bots are invulnerable)
+@family server/entities/gameplay
+@feature blockrunner
 > setblock 1004 -60 1090 minecraft:cobweb
 > fill 1008 -60 1090 1008 -58 1090 minecraft:cobweb
 > fill 1012 -60 1089 1014 -58 1091 minecraft:cobweb
@@ -54,6 +59,8 @@ look damage (100 - hp): web about 0.85x and stack about 0.61x of plain; cube 0 a
 
 
 ## SQ-PTH-17 | leaf piles: 3 layers none, 4 layers -0.55 (oak and Twigs bamboo leaves), Depth Strider none
+@family server/entities/gameplay
+@feature blockrunner
 > setblock 1000 -60 1140 immersive_weathering:oak_leaf_pile[layers=3]
 > setblock 1004 -60 1140 immersive_weathering:oak_leaf_pile[layers=4]
 > setblock 1008 -60 1140 twigs:bamboo_leaves[layers=3]
@@ -78,6 +85,8 @@ expect \[zpth\] mod z17e .* mod=none
 
 
 ## SQ-PTH-18 | IW thorns in 6 and 7 layer spruce piles (moving zombies, no leggings vs leather leggings), modifier -0.55
+@family server/entities/gameplay
+@feature blockrunner
 shell grep -n 'leaf_piles_slow' config/immersive_weathering*.toml config/immersive_weathering/*.json* 2>/dev/null | head -3
 > setblock 1000 -60 1150 immersive_weathering:spruce_leaf_pile[layers=6]
 > setblock 1004 -60 1150 immersive_weathering:spruce_leaf_pile[layers=7]
@@ -104,6 +113,8 @@ look z18a hp 20 -> lower (0.5 per hit), z18b (1.0 per hit), z18c/z18d 20; all mo
 
 
 ## SQ-PTH-22 | rope tomatoes 3x3 age 0 centre -0.5; budding age 1 none, age 2 -0.25; coffee stem age 0 -0.25; taiga grape bush -0.64
+@family server/entities/gameplay
+@feature blockrunner
 > fill 999 -61 1159 1020 -61 1161 minecraft:farmland
 > fill 1000 -60 1159 1002 -60 1161 supplementaries:rope_tomatoes[age=0]
 > setblock 1006 -60 1160 farmersdelight:budding_tomatoes[age=1]
@@ -133,6 +144,8 @@ expect \[zpth\] mod z22e .* mod=-0\.640
 
 
 ## SQ-PTH-23 | spider exempt in reinforced cobweb and barbed wire (wire still hurts); zombie -0.5; fox none in berry bush; poppy bush no modifier, stuck kept
+@family server/entities/gameplay
+@feature blockrunner
 > setblock 1000 -60 1170 securitycraft:reinforced_cobweb
 > setblock 1004 -60 1170 createaddition:barbed_wire
 > setblock 1008 -60 1170 securitycraft:reinforced_cobweb
@@ -170,6 +183,8 @@ look s23b hp drops (barbed wire still hurts a spider); z23m slows hard in the po
 
 
 ## SQ-PTH-08r | orbs fall into a lone web with the bot 12 blocks away, then the bot stands 4 blocks away: held, no homing; touch collects
+@family server/player/gameplay
+@feature blockrunner
 > setblock 1000 -60 1134 minecraft:cobweb
 > tag P remove bP
 > tp P 1012.5 -60 1134.5
@@ -198,6 +213,8 @@ look orbs in x 1000..1001 y -60..-59 z 1134..1135 at all three reads, same posit
 
 
 ## SQ-PTH-09r | jump from the bottom of the cube: climbs about 0.07 b/t
+@family server/blocks/gameplay
+@feature blockrunner
 > tag P add bP
 > tp P 1001.5 -59.9 1110.5
 > zpth input P none
@@ -210,6 +227,8 @@ look y rises about 0.07 per tick from -59.9 until the top
 
 
 ## SQ-PTH-24r | IE revolver shot with its motion in the summon (it discards itself when summoned still)
+@family server/entities/gameplay
+@feature blockrunner
 > fill 1010 -60 1179 1012 -58 1181 minecraft:cobweb
 > zpth watchnew immersiveengineering:revolver_shot m24r 40 1 1009 -58.5 1180.5 8
 > summon immersiveengineering:revolver_shot 1003.5 -58.5 1180.5 {Motion:[1.5d,0d,0d]}

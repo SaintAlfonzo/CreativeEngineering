@@ -3,6 +3,8 @@
 
 @@section 1
 @@title CQ-PWG Power Grid JEI pages, 2026-12-04 ([power_grid.md](../../../../feature_writeup/power_grid.md) 20)
+@@family client/jei/tech
+@@feature power_grid
 @@date 2026-12-04
 @@reviewed 2026-12-04
 @@jars powergrid

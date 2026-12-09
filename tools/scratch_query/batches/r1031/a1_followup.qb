@@ -3,29 +3,41 @@
 pace 2
 
 ## SQ-RW-23b | smoked planks: all smoking recipes with inputs (decides SQ-RW-23; zq recipes stopped at 80 lines)
+@family server/blocks/tech
+@feature recipes_wood
 > zq rdetail creativeengineering:smoking/
 look 13 recipes, one per smoked shape; inputs oak / spruce, no botania and no driftwood
 
 ## SQ-BJ-01b | removed jam / relish bottles are made by nothing (decides SQ-BJ-01)
+@family server/blocks/food
+@feature food
 > zq makes jam_bottle
 > zq makes relish_bottle
 look no recipe makes one of the 6 removed jam / relish bottle items (vintagedelight); the jar recipes are the A1 half
 
 ## SQ-BJ-02b | canned bread keeps its own input; More Delight sandwiches use #forge:bread (decides SQ-BJ-02)
+@family server/blocks/food
+@feature food
 > zq rdetail canned_goods:canned_bread
 > zq rdetail moredelight:
 look canned_bread input unchanged; every moredelight sandwich lists bread through #forge:bread (first 3 breads)
 
 ## SQ-PS-05b | powdered sugar: vacuum inputs, milling / crushing second results (decides SQ-PS-05)
+@family server/blocks/food
+@feature food
 > zq uses minecraft:sugar
 > zq makes powdered_sugar
 look vacuum: bucket + 4 sugar; milling and crushing list a second result at 0.5 (zq makes prints the first result only: OPEN stays for the client JEI check if the second result is not shown)
 
 ## SQ-RW-27b | bark recipes (decides SQ-RW-27)
+@family server/blocks/tech
+@feature recipes_wood
 > zq rdetail bark
 look 4 bark + salt, 2400 ticks where shown
 
 ## SQ-EFX-08b | oxidized copper armor: Poison duration, read each second (decides SQ-EFX-08)
+@family server/data/effects
+@feature effects
 # bots do not survive a restart; effects still apply to an invulnerable bot
 > pbot spawn qe -50 -60 -50
 sleep 3
@@ -46,6 +58,8 @@ look largest Poison Duration about 200 ticks (4 + 3 x 2 s); intervalSeconds 10 i
 > effect clear qe
 
 ## SQ-DM-03b | mature dandelion drop rate: count drops on the ground and in the inventory (decides SQ-DM-03)
+@family server/player/food
+@feature veggies_delight
 > clear qa
 > kill @e[type=minecraft:item]
 > tp qa -24 -60 10

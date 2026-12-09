@@ -6,6 +6,8 @@
 pace 2
 
 ## SQ-CCO-15 | Common startup files loaded, Common tags exist, dict keys of absent mods do not throw
+@family server/jarsets/tech
+@feature creative_engineering
 shell grep -E "creativecommon: .* files loaded" logs/kubejs/startup.log
 shell cp "$INST/tools/scratch_query/s5_probe.js" kubejs/server_scripts/zz_s5_probe.js && cp "$INST/tools/scratch_query/cc_phantom_probe.js" kubejs/server_scripts/zz_cc_phantom_probe.js && cp "$INST/tools/scratch_query/cc_dict_probe.js" kubejs/server_scripts/zz_cc_dict_probe.js && echo probes copied
 > reload
@@ -19,6 +21,8 @@ reject Unknown or incomplete command
 look startup line says creativecommon N of N files loaded; both tags list items (or the zq line says empty for a tag whose items are all from absent mods); [ccdict] lines show skip values, no exception
 
 ## SQ-CCO-05 | Immersive Weathering fast random tick: no ASM warning, moss still spreads
+@family server/player/tech
+@feature creative_engineering
 bootreject (?i)unknown signature|handler not found
 bootexpect \[perf\] Immersive Weathering callTick handler .* now calls IwGrowthFast\.blockTick
 > pbot remove-all
@@ -39,6 +43,8 @@ sleep 60
 look mossy_cobblestone count after 60 s at randomTickSpeed 300 is higher than the first count (growth happens with the fast path)
 
 ## SQ-CCO-06 | Armor Trims item list cache survives two reloads
+@family server/data/tech
+@feature creative_engineering
 > give s5pb1 minecraft:diamond_chestplate
 > reload
 sleep 20
@@ -49,6 +55,8 @@ reject (?i)/ERROR\].*(trim)
 shell grep -iE "armor_?trims|ArmorTrimsItemCache" logs/latest.log | grep -viE "loading|found mod|Mixing|\.mixins\.json" | head -5
 
 ## SQ-CCO-07 | Quark Spiral Spires teleport hook skipped outside the End: /tp into new terrain is quick
+@family server/end/load
+@feature creative_engineering
 > say CCO07 start
 > tp s5pb1 50000 100 50000
 > say CCO07 arrived
@@ -58,6 +66,8 @@ look seconds between the CCO07 start and arrived lines (vanilla /tp does not wai
 > tp s5pb1 0 70 0
 
 ## SQ-CCO-08 | Create Gravity per-entity logic runs in the End only (gravityLimitDimensions = true)
+@family server/end/entities
+@feature creative_engineering
 # Gravity adds its low-gravity modifier only while the entity falls (removed on landing): read it mid-fall from y 200.
 # NoAI mobs do not move at all in 1.19, so these zombies have AI
 bootreject (?i)CreateGravityDimensionMixin.*(error|fail)
@@ -75,6 +85,8 @@ look End zombie is higher after the same time (slower fall) and carries the Low 
 > kill @e[tag=cco08]
 
 ## SQ-CCO-09 | Nock Enough Arrows whistle goal: no mixin error, mobs with no whistling arrow do not search
+@family server/entities/tech
+@feature creative_engineering
 bootreject (?i)NeaWhistle.*(error|fail)
 > summon minecraft:pig 5 70 5 {NoAI:0b,PersistenceRequired:1b,Tags:["cco09"]}
 > summon minecraft:cow 6 70 5 {PersistenceRequired:1b,Tags:["cco09"]}
@@ -85,6 +97,8 @@ reject (?i)/ERROR\].*(nock|whistl)
 look no NEA error with mobs ticking and a whistling arrow summoned (if the entity id is unknown the console says so: note it). Tick cost is a JFR / client check (CQ-CCO-03)
 
 ## SQ-CCO-10 | Better Beacons Phantom Bane on the first player skips only that player (/zph, fresh spawner passes)
+@family server/player/tech
+@feature creative_engineering
 > pbot remove-all
 sleep 2
 > effect clear s5pb1
@@ -123,6 +137,8 @@ reject CCO10 phantom near bot 1
 reject (No player was found|no such bot|Unknown or incomplete command)
 
 ## SQ-CCO-11 | Immersive Portals + Serene Seasons + Heartstone on a server: conform line once, Nether trip
+@family server/nether/load
+@feature creative_engineering
 shell grep -c "overwrites conform" logs/latest.log; grep -c "cannot reduce visibility\|Static binding violation" logs/latest.log
 > pbot spawn s5pb1 0 70 0 minecraft:overworld survival
 sleep 2
@@ -136,6 +152,8 @@ bootreject ^(?!.*Static binding violation).*cannot reduce visibilit|InvalidMixin
 look conform count 1, Static binding violation count 1 (designed, MixinChunkMap_C upgraded); the Heartstone priority line is client-only (CQ-CCO-01)
 
 ## SQ-CCO-16 | trader offers and advancements on Common's defaults
+@family server/player/tech
+@feature creative_engineering
 > summon minecraft:wandering_trader 4 71 4 {NoAI:1b,Tags:["cco16"]}
 sleep 2
 > data get entity @e[tag=cco16,limit=1] Offers.Recipes

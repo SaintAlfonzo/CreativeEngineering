@@ -4,6 +4,8 @@
 
 @@section 1
 @@title SQ-CBA Creative Brewing chain on its own (CEPortTesting), 2026-11-06 ([creative_brewing.md](../creative_brewing.md) 6, [plan_cb_publish.md](../plan_cb_publish.md) 1.2 and 14, TODO `creativebrewing/publish #3`)
+@@family server/jarsets/food
+@@feature creative_brewing
 @@date 2026-11-06
 @@jars creativebrewing creativecommon
 @@sources feature_writeup/creative_brewing.md feature_writeup/old_plans_need_execute/plan_cb_publish.md
@@ -52,6 +54,7 @@ bootreject NOT loaded:|is loaded from .*not from the Creative Brewing jar|Missin
 bootreject Mixin apply failed|InvalidMixinException|creativebrewing.*(NoClassDefFoundError|ClassNotFoundException)
 
 ## SQ-CBA-03 | startup script order and script errors
+@family server/jarsets/farming
 @group A (chain)
 @commands same boot: `shell grep -q "\[jar-startup\] startup script packs in order: .*creativedelight.*creativebrewing" logs/kubejs/startup.log`; `shell grep -q "\[creativebrewing\] core finished, members: vinery, brewinandchewin" logs/kubejs/startup.log`; `shell ! grep -nE "ReferenceError\|TypeError\|EvaluatorException\|is not defined\|global.trades missing" logs/kubejs/startup.log logs/kubejs/server.log`; `kjsexpect Skipped creativebrewing:kubejs/alexsmobs/lava_vision.js: Mod alexsmobs is not loaded`; `kjsexpect Loaded script creativebrewing:kubejs/vinery/wandering_trades.js`
 @pass all shell steps exit 0; with PneumaticCraft or Lightman's absent the log has at most one INFO line per absent mod (two here) `[loot-tuning] ban <name>: <mod> not loaded, switch check skipped` and no WARN; only `alexsmobs/lava_vision.js` is skipped among the 12 `creativebrewing:kubejs/` server scripts
@@ -120,6 +123,7 @@ reject \[cdevtest\] verb=\S+ done=0
 reject ERROR
 
 ## SQ-CBA-07 | Magic Resistance reduces instant damage and negates Poison I
+@family server/jarsets/mobs
 @group A (chain)
 @commands `> forceload add 0 0` (no player: entities stop ticking 300 ticks after start); `> summon minecraft:iron_golem 0 -60 5 {Tags:["cbaA"],NoAI:1b}`; `> summon minecraft:iron_golem 3 -60 5 {Tags:["cbaB"],NoAI:1b}`; `> effect give @e[tag=cbaA] creativecommon:magic_resistance 120 0` (the effect moved to Common 2026-11-06); `> effect give @e[tag=cbaA] minecraft:instant_damage 1 0`; `> effect give @e[tag=cbaB] minecraft:instant_damage 1 0`; `sleep 2`; `> data get entity @e[tag=cbaA,limit=1] Health`; `> data get entity @e[tag=cbaB,limit=1] Health`; `> effect give @e[tag=cbaA] minecraft:poison 10 0`; `sleep 5`; `> data get entity @e[tag=cbaA,limit=1] Health`; `> kill @e[tag=cbaA]`; `> kill @e[tag=cbaB]`
 @pass `expect Applied effect Magic Resistance`; golem A 95.2 after the instant damage (6 x 0.8, `reductionPerLevel` 0.2), golem B 94.0; golem A still 95.2 after the poison (Poison I negated by Magic Resistance I)
@@ -163,6 +167,7 @@ expect Test passed
 reject dispensed with no KubeJS handler installed
 
 ## SQ-CBA-09 | Vinery and Brewin' recipes, CB recipe ids
+@family server/jarsets/farming
 @group A (chain)
 @commands `> zq bytype brewinandchewin:fermenting`; `> zq bytype brewinandchewin:keg_pouring`; `> zq bytype vinery:wine_fermentation`; `> zq bytype vinery:apple_mashing`; `> zq recipes creativebrewing:`
 @pass Brewin' fermenting and keg pouring `: ` counts of 20 or more each; both Vinery counts 1 or more (the full pack's counts from the last `/dumpall` are the reference); `creativebrewing:` recipe ids listed (NCH writes CB's rows under its namespace); no `errored recipe` / `Couldn't parse` line in the segment
@@ -202,6 +207,7 @@ kjsexpect \[wandering trades\] winemaker [1-9]
 bootreject (PackTime|WineTime).*(Exception|Error)
 
 ## SQ-CBA-11 | Vinery member off: scripts skip, member data stays
+@family server/jarsets/farming
 @group A (chain)
 @commands boot 2 (`@@prep boot=2:` sets `[members] vinery = false`)
 @pass `bootexpect \[creativebrewing\] members: \[vinery, brewinandchewin\]` (the mod stays loaded); `kjsexpect server scripts ready, members on: brewinandchewin$` (the startup "core finished, members:" line lists the members whatever their switch); `kjsreject \[wandering trades\] winemaker`; `shell ! grep -nE "ReferenceError\|TypeError\|is not defined" logs/kubejs/*.log`; `> zq bytype vinery:wine_fermentation` still 1 or more (the member's own data stays)
@@ -233,6 +239,7 @@ expect verb=bytype serializer=brewinandchewin:fermenting n=([2-9]\d|\d{3,})$
 reject \[cdevtest\] verb=\S+ done=0
 
 ## SQ-CBA-13 | Vinery donor folder missing: startup stops with the message
+@family server/jarsets/farming
 @group A (chain)
 @commands own step (`@modset ... noupstream=vinery_upstream`, was `NOUPSTREAM=vinery_upstream port_chain.sh server OUT cba13 A chain`); boot; wait for `Stopping\|crash` instead of `Done (`
 @pass `bootexpect missing: .*vinery_upstream/letsdo-vinery`; `bootexpect get it from`; `bootreject Done \(` (the server stops with the message, no world)
@@ -261,6 +268,7 @@ bootexpect morejs
 shell grep -nE "Missing or unsupported|Mod ID: '(kubejsdelight|sereneseasons|morejs)'|Requested by: '|kubejsdelight|sereneseasons|morejs" logs/latest.log | head -30
 
 ## SQ-CBA-15 | instance boot: SQ-CBA-01 to -03 again
+@family server/worldgen/features
 @group B (instance)
 @commands own step (`@modset port_chain instance`, was `port_chain.sh server OUT cba15 B instance`); boot; the SQ-CBA-01 to -03 checks again (`lava_vision.js` still the only skip)
 @pass as SQ-CBA-01 to -03
@@ -278,6 +286,7 @@ shell grep -E "Skipped creativebrewing:kubejs/" logs/kubejs/server.log | sed 's/
 shell test "$(grep -c 'Skipped creativebrewing:kubejs/' logs/kubejs/server.log)" -le 1
 
 ## SQ-CBA-16 | instance: same brews, mix count compared with the chain boot
+@family server/worldgen/features
 @group B (instance)
 @commands `> zq potion minecraft:mundane minecraft:wither_rose`; `> zq potion minecraft:thick minecraft:amethyst_shard`; capture the `added N item-agnostic potion mixes` count and compare with SQ-CBA-06's
 @pass same brews as SQ-CBA-06; the mix count equal or higher (the Quark-guarded mixes are in)
@@ -294,6 +303,7 @@ reject \[cdevtest\] verb=\S+ done=0
 look compare the mix count above with SQ-CBA-06's shell output (equal or higher)
 
 ## SQ-CBA-17 | instance: winemaker trade count compared with the chain boot
+@family server/worldgen/features
 @group B (instance)
 @commands `kjsexpect \[wandering trades\] winemaker [1-9]`; capture the count and compare with SQ-CBA-10's
 @pass count higher than in the chain boot (the Fruits Delight rows are in)
@@ -305,6 +315,7 @@ shell grep -oE "\[wandering trades\] winemaker [0-9]+[^\"]*" logs/kubejs/server.
 look compare with SQ-CBA-10's winemaker count (higher)
 
 ## SQ-CBA-18 | instance: absent-mods list and CB errors
+@family server/worldgen/features
 @group B (instance)
 @commands `shell grep -h "absent mods" logs/kubejs/server.log \| head -20`
 @pass LOOK: the list names only mods CEPortTesting lacks (no `quark`, `fruitsdelight`, `supplementaries`); no `creativebrewing` error line in `latest.log` (`bootreject ERROR.*creativebrewing`)
@@ -316,6 +327,7 @@ bootreject ERROR.*creativebrewing
 look the absent list names only mods CEPortTesting lacks (no quark, fruitsdelight, supplementaries)
 
 ## CQ-CBA-01
+@family client/world/farming
 @group client
 @commands Capture client on the section's mod set; Mods screen; `/give @s creativebrewing:potion_bucket{Potion:"minecraft:swiftness"}`, same for `splash_potion_bucket` and `lingering_potion_bucket`; `/effect give @s creativecommon:magic_resistance 60`; place a beef culture block and a cookie dough block; `grep -E "Using missing texture.*(creativebrewing\|vinery\|brewinandchewin\|foundation\|_culture_block\|dough_block)" logs/latest.log`
 @pass "Creative Brewing", "Vinery (Creative Brewing)", "Brewin' & Chewin' (Creative Brewing)", "Foundation (Creative Brewing)" listed; the three buckets show the bucket with the potion's tint; Magic Resistance shows its own HUD and inventory icon; the culture and dough blocks show their own textures in hand and placed; the grep prints nothing (Vinery's 14 `#missing` wine-box warnings are also in the full pack, not counted)
@@ -359,6 +371,7 @@ look buckets tinted (inventory shot), Magic Resistance has its own icon (HUD and
 @superseded hand check in feature_writeup/testing/user_checks.md
 @reviewed 2026-11-16
 ## CQ-CBA-04
+@family client/world/food
 @group client
 @commands Capture client on the full pack; JEI: search `@creativebrewing`, open the brewing-stand page of Magic Resistance, Create's mixing and Automatic Brewing pages, the potion bucket page; `grep -n "Found a broken recipe" logs/latest.log`
 @pass LOOK: the buckets, the CB potions and Magic Resistance listed under "Creative Brewing"; the brewing mixes show; Create's JEI pages open (no crash); the grep prints nothing naming `creativebrewing`

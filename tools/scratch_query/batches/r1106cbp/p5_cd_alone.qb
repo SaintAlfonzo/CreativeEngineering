@@ -1,5 +1,7 @@
 # r1106cbp: Creative Delight alone (cooking set without Creative Brewing), group A (SQ-CDFL-01, -02)
 ## SQ-CDFL-01 | CD alone: creativedelight: fluids, startup folder, swaps, effect swaps
+@family server/load/food
+@feature creative_delight
 bootreject Missing or unsupported mandatory|Mixin apply failed|InvalidMixinException|Encountered an unexpected exception
 shell grep -h "jar-startup\]\|\[swaps\]" logs/latest.log logs/kubejs/startup.log | sed -E 's/^\[[^]]*\] \[[^]]*\]: //' | sort | uniq -c
 shell grep -h "jar-startup\] creativedelight" logs/latest.log logs/kubejs/startup.log | head -3
@@ -19,6 +21,8 @@ shell grep -h "\[food values\].*effect swaps" logs/kubejs/*.log logs/latest.log 
 shell grep -h "\[food values\] [0-9]* effect swaps" logs/kubejs/*.log logs/latest.log | head -1 | grep -q .
 shell ! grep -nE "ReferenceError|TypeError|EvaluatorException|is not defined" logs/kubejs/startup.log logs/kubejs/server.log
 ## SQ-CDFL-02 | CD alone: filling, emptying, kettle, mixing name creativedelight: fluids
+@family server/blocks/food
+@feature creative_delight
 > zq bytype create:filling
 > zq bytype create:emptying
 sleep 3

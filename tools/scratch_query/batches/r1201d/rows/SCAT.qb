@@ -4,6 +4,8 @@
 
 @@section 1
 @@title SQ-SCAT Structure Catalog world type, 2026-11-09 ([plan_structure_catalogue.md](../plan_structure_catalogue.md) 7, TODO `tooling/generators-and-tests #13`)
+@@family server/worldgen/structures
+@@feature structure_tuning
 @@phase worldgen
 @@date 2026-11-09
 @@jars creativedevtools
@@ -40,6 +42,7 @@ shell grep -E "^(level-type|level-name)" server.properties
 look gamerules false; build started; spawn checked from level.dat after the stop (0 65 0)
 
 ## SQ-SCAT-08 | build finishes; record time, refusals, heap
+@family server/load/worldgen
 @phase long
 @group Catalog preset, fresh level
 @commands Same boot as SQ-SCAT-06; watch `/cdevplace catalogue status`; on finish read the report

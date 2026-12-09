@@ -4,6 +4,8 @@
 
 @@section 1
 @@title Biome tuner disk cache, 2026-10-27
+@@family server/worldgen/biomes
+@@feature biome_tuning
 @@code development/creativeWorldgen/src/main/java/com/SaintAlfonzo/creativeworldgen/worldgen/BiomeLayoutTuner.java kubejs/data/creativeworldgen/kubejs/worldgen/biome_overrides.js kubejs/generation_scripts/worldgen/biome_config.json kubejs/generation_scripts/worldgen/biome_traits.json kubejs/generation_scripts/worldgen/biome_baselines
 @@phase worldgen
 @@date 2026-10-27

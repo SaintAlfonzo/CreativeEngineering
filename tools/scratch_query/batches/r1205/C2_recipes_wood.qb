@@ -3,6 +3,8 @@
 
 @@section 1
 @@title SQ-RW / CQ-RW driftwood bark, Quark stairs, Mulberry leaves and names, 2026-12-04 ([recipes_wood.md](../../../../feature_writeup/recipes_wood.md))
+@@family server/data/tech
+@@feature recipes_wood
 @@date 2026-12-04
 @@reviewed 2026-12-04
 @@jars creativecommon creativeengineering creativeworldgen
@@ -37,6 +39,7 @@ look RW-21: the part=results lines give the bark chance (about 0.5 for the log, 
 reject \[cdevtest\] .*(done=0|error=)
 
 ## SQ-RW-34 | Mulberry leaves on the oak trunk stay; one broken leaf leaves the rest; the trunk gone, they decay (RW-30)
+@family server/blocks/tech
 @group A
 @commands `/place feature upgrade_aquatic:river_tree` on grass; leaves counted; 600 random-tick rounds (`randomtick`, about 2 game minutes at speed 3 x 4); one leaf next to the trunk set to air, more random ticks; the trunk filled away, wait 15 s
 @pass RW-30: the `upgrade_aquatic:river_leaves` count is the same after the random ticks; after the broken leaf it is one less and stays; after the trunk is gone it reaches 0 within 15 s
@@ -73,6 +76,7 @@ reject (\[cdevtest\] .*(done=0|error=)|Unknown (item|block|block type|entity|fea
 > forceload remove 7104 6400 7135 6431
 
 ## CQ-RW-29 | Mulberry names in hand, JEI and WTHIT; no "River" left (RW-19)
+@family client/jei/tech
 @group client
 @commands tooltips of the river leaves, sapling, leaf pile, leaf carpet, hedge and the IW leaf pile; JEI search `river` and `mulberry`; the blocks placed (sapling in a pot too), WTHIT shots
 @pass RW-19: tooltips read "Mulberry Leaves", "Mulberry Sapling", "Mulberry Leaf Pile", "Mulberry Leaf Carpet", "Mulberry Hedge" and the IW pile a Mulberry name, none "River"; `jei_search "river"` lists none of these ids; LOOK WTHIT names Mulberry on each placed block and "Potted Mulberry Sapling"

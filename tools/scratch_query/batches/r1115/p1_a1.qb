@@ -6,6 +6,8 @@
 pace 2
 
 ## SQ-TPF-00 | boot with both jars and the shipped configs: Debugify Enabled N/.., no mixin errors, packetfixer file
+@family server/load/pack
+@feature thirdparty_fixes
 bootreject Mixin apply failed|InvalidMixinException|InvalidInjectionException|MixinTransformerError
 bootexpect (?i)debugify
 bootexpect (?i)packetfixer
@@ -23,6 +25,8 @@ sleep 8
 look Enabled N/M with N the server-side count of the 9 shipped fixes; packetfixer named and its file present
 
 ## SQ-TPF-01 | shipped debugify.json: boot Done, no MC-121706 crash, 9 fixes applied; file unchanged by the boot
+@family server/load/pack
+@feature thirdparty_fixes
 bootexpect Done \(
 bootreject mc121706|BowAttackGoalMixin
 shell sha1sum config/debugify.json $INST/configs_edited/root_config/debugify.json $INST/config/debugify.json
@@ -30,6 +34,8 @@ shell diff config/debugify.json $INST/configs_edited/root_config/debugify.json &
 shell grep -hiE "debugify" logs/latest.log | grep -iE "MC-[0-9]+|unknown|invalid|enabled" | cut -c1-220 | head -20; true
 look Enabled line recorded; diff empty (the post-stop diff is in the run notes); TPF-11 to -17 below carry the fix verdicts
 ## SQ-TPF-11 | MC-84873 a dead cow with DeathTime 25 is removed (fixed) or stays forever (bug)
+@family server/entities/pack
+@feature thirdparty_fixes
 # @e and @e[tag=] skip dead entities (EntitySelector adds Entity::isAlive): select the dead cow by UUID (r1114)
 > summon minecraft:cow 1400 -60 1000 {DeathTime:25s,Health:0f,UUID:[I;84873,1,2,3]}
 sleep 5
@@ -37,6 +43,8 @@ sleep 5
 expect No entity was found
 
 ## SQ-TPF-12 | MC-200418 a cured baby zombie villager on a chicken: the villager is not left riding (fixed)
+@family server/entities/pack
+@feature thirdparty_fixes
 > fill 1198 -60 998 1202 -56 1002 minecraft:glass hollow
 > summon minecraft:chicken 1200 -59 1000 {Tags:["c200418"],Passengers:[{id:"mca:male_zombie_villager",IsBaby:1b,Age:-24000,ConversionTime:60,PersistenceRequired:1b,ArmorItems:[{},{},{},{id:"minecraft:leather_helmet",Count:1b}]}]}
 sleep 8
@@ -48,6 +56,8 @@ expect Test passed, count: 1
 expect (?i)no elements matching Passengers
 
 ## SQ-TPF-13 | MC-214147 a skeleton in leather armor stays a skeleton in powder snow (fixed) or turns stray (bug)
+@family server/entities/pack
+@feature thirdparty_fixes
 > fill 1099 -60 999 1101 -57 1001 minecraft:glass
 > fill 1100 -59 1000 1100 -58 1000 minecraft:powder_snow
 > summon minecraft:skeleton 1100 -59 1000 {PersistenceRequired:1b,ArmorItems:[{},{},{id:"minecraft:leather_chestplate",Count:1b},{id:"minecraft:leather_helmet",Count:1b}]}
@@ -58,6 +68,8 @@ expect Test failed
 expect Test passed, count: 1
 
 ## SQ-TPF-14 | MC-72151 a snow golem's snowball does not hurt a wolf (fixed: 8.0 health) or takes 0.5 (bug: 7.5)
+@family server/entities/pack
+@feature thirdparty_fixes
 > summon minecraft:snow_golem 1500 -60 1014 {NoAI:1b,UUID:[I;72151,1,2,3]}
 > summon minecraft:wolf 1500 -60 1010 {Health:8f,NoAI:1b,Tags:["w72151"]}
 sleep 1
@@ -67,16 +79,22 @@ sleep 3
 expect entity data: 8\.0f
 
 ## SQ-TPF-16 | MC-223153 Block of Raw Copper uses the copper sound type (fixed) or stone (bug)
+@family server/blocks/pack
+@feature thirdparty_fixes
 > ztpf sound
 expect \[ztpf\] raw_copper_block sound=copper
 
 ## SQ-TPF-17 | MC-121903 a command block minecart saves its LastExecuted cooldown (fixed) or not (bug)
+@family server/entities/pack
+@feature thirdparty_fixes
 > summon minecraft:command_block_minecart 1450 -60 1000 {Tags:["m121903"]}
 sleep 1
 > data get entity @e[tag=m121903,limit=1] LastExecuted
 expect has the following entity data
 
 ## SQ-TPF-15 | MC-232869 adult striders summoned in Peaceful never carry a saddle (fixed; bug: about 1 in 30)
+@family server/entities/pack
+@feature thirdparty_fixes
 > difficulty peaceful
 pace 0
 repeat 150
@@ -93,6 +111,8 @@ expect Test failed
 
 
 ## SQ-PG-01a | server side: no PortalGunExitLift class or mixin; gun portals carry portalgun's own flag, unchanged
+@family server/blocks/gameplay
+@feature immersive_portals
 bootreject PortalGunExitLift|IPExitLiftMixin.*(fail|error)
 shell grep -hE "IPExitLiftMixin|PortalGunExitLift" logs/latest.log | cut -c1-200 | head; echo "lines $(grep -cE 'IPExitLiftMixin|PortalGunExitLift' logs/latest.log)"; true
 shell unzip -l mods/creativecompat-*.jar | grep -iE "ExitLift|portalgun" ; unzip -p mods/creativecompat-*.jar creativecompat.mixins.json | tr -d ' \n' | head -c 1500; echo; true
@@ -120,6 +140,8 @@ reject \[c3\] error
 look no ExitLift class/mixin in the jar or log; the flag values are portalgun's own (no recompute by colour/geometry); old-save half needs a fixture world (none kept)
 
 ## SQ-GAP-04 | rose gold in gold plate/wire/block tags; gold-input recipes and golden apple/pickaxe/chestplate/carrot take the tag; gold ingot and block literal
+@family server/blocks/food
+@feature creative_common
 > zq itemtag forge:plates/gold
 > zq itemtag forge:wires/gold
 > zq blocktag forge:storage_blocks/gold
@@ -140,6 +162,7 @@ expect blocktag forge:storage_blocks/gold \(\d+\): .*rose_gold
 look clock, rail, crafter, golden apple/pickaxe/chestplate/carrot: gold ingredient is a tag holding rose gold; gold ingot (nuggets) and gold block recipes take literal gold only
 
 ## SQ-T1-04 | tag probe and recipe probes: gold components and golden pickaxe/apple take the gold tag; gold block and bars literal
+@family server/blocks/food
 > zq itemtag forge:plates/gold
 > zq itemtag forge:wires/gold
 waitlog \[zq\] itemtag forge:wires/gold 30
@@ -157,6 +180,8 @@ waitlog \[zq\] uses vintageimprovements:rose_gold_sheet: 60
 look component_gold craft takes the plate or wire tag; gold block and gold bars not in the rose gold uses
 
 ## SQ-LGM-13 | food families of Large Meals dishes (generated catalog) and the whole-block tags live
+@family server/blocks/food
+@feature large_meals
 shell python3 $INST/tools/scratch_query/c2_famcheck.py families largemeals:mushroom_pot_pie largemeals:mushroom_pot_pie_block largemeals:omurice largemeals:omurice_block largemeals:tomato_egg_soup largemeals:cod_deluxe largemeals:hearty_lunch
 > kubejs list_tag minecraft:item creativedelight:food_family/feast/whole
 > kubejs list_tag minecraft:item creativedelight:food_family/cake/whole

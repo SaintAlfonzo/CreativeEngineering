@@ -6,6 +6,8 @@
 pace 2
 
 ## SQ-WCD-01 | wild crops at boot: modifier counts, tag check, unclassified warning
+@family server/load/farming
+@feature crops
 bootexpect Done \(
 bootexpect \[wild-crops\] \d+ crop modifiers added, \d+ mod modifiers off, \d+ biome-file patches removed
 bootexpect \[wild-crops\] \d+ crop/biome pairs in \d+ crop tags
@@ -14,9 +16,13 @@ shell grep -E "\[wild-crops\]" logs/latest.log | cut -c1-400
 look the counts (62 / 49 / 12 on 2026-10-25; each missing mod named in a "mod not loaded, skipped" line); no "problems" error lines; the Terralith cave biomes warning names biome_traits.json
 
 ## SQ-WCD-03 | no wild-crops tag problems
+@family server/load/farming
+@feature crops
 bootreject \[wild-crops\] .*(no such biome|is not in #creativedelight:wild_crops/|could not read)
 
 ## SQ-RD-10 | village farm crops: log line; savanna farms grow cotton, plains unchanged
+@family server/worldgen/structures
+@feature rustic_delight
 # stale queue text: the line now reads "added to N pool elements of M listed farm templates" (VillageFarmCrops.java)
 bootexpect \[creativedelight\] village farm crops added to [1-9]\d* pool elements of \d+ listed farm templates$
 bootreject village farm crops .*failed
@@ -42,6 +48,8 @@ sleep 45
 look savanna box: cotton among the vanilla crops (about 25%); plains box: cotton 0 (the second cotton count line); a count of 0 crops at all = the box missed the village (judge against the wheat count)
 
 ## SQ-WCD-07 | savanna village farms read the renamed cotton tag
+@family server/blocks/farming
+@feature crops
 > zq count {VS1-56} 40 {VS3-56} {VS1+56} 160 {VS3+56} rusticdelight:cotton
 waitlog \[zq\] count rusticdelight:cotton 300
 expect \[zq\] count rusticdelight:cotton: [1-9]\d*
@@ -49,6 +57,8 @@ expect \[zq\] count rusticdelight:cotton: [1-9]\d*
 expect biometag creativedelight:wild_crops/cotton \(\d+\): .*minecraft:savanna
 
 ## SQ-RD-27 | crops in desert, snowy and taiga village farms (savanna and plains: SQ-RD-10)
+@family server/worldgen/structures
+@feature rustic_delight
 > locate structure minecraft:village_desert
 waitlog The nearest minecraft:village_desert 600
 capture VD The nearest minecraft:village_desert is at \[(-?\d+), (~|-?\d+), (-?\d+)\]
@@ -77,6 +87,8 @@ sleep 30
 look per type (desert, snowy, taiga) cotton 0 and only vanilla crops; record the per-type lists for the farm audit (farming/crops #16): add carrots / beetroots counts by hand if wanted
 
 ## SQ-WCD-02 | jungle: cocoa and melons; beach: wild cabbages on sand
+@family server/worldgen/features
+@feature crops
 > locate biome minecraft:jungle
 waitlog The nearest minecraft:jungle 600
 capture JG The nearest minecraft:jungle is at \[(-?\d+), (~|-?\d+), (-?\d+)\]
@@ -99,6 +111,8 @@ expect \[zq\] count farmersdelight:wild_cabbages: [1-9]\d*; on: .*minecraft:sand
 look 7 x 7 chunks per biome; a 0 on a small beach strip is not a fail by itself: rerun with another beach (execute positioned X 70 Z run locate biome minecraft:beach)
 
 ## SQ-RD-26 | Rustic wilds by climate; giant peppers rare, warm dry grassy only; none in the jungle
+@family server/worldgen/features
+@feature rustic_delight
 > zq count {JG1-56} 40 {JG3-56} {JG1+56} 200 {JG3+56} rusticdelight:wild_bell_peppers
 waitlog \[zq\] count rusticdelight:wild_bell_peppers 300
 > zq count {JG1-56} 40 {JG3-56} {JG1+56} 200 {JG3+56} rusticdelight:wild_coffee
@@ -123,6 +137,8 @@ sleep 30
 look jungle box: wild bell peppers and wild coffee present, no giant pepper; savanna box (9 x 9 chunks): wild cotton present, giant peppers rare (about 1 patch per 64 chunks: 0 or 1 patch here is normal); the biometag lines show warm wet (peppers, coffee) and warm dry grassy (giant pepper) lists only
 
 ## SQ-DW-01 | deadwood metas staged, report lists group/deadwood
+@family server/load/worldgen
+@feature structure_tuning
 bootreject (?i)deadwood.*(does not exist|staging error|unknown)
 bootexpect \[meta-structures\]
 shell grep -n -A12 "group/deadwood" kubejs/generation_scripts/worldgen/structure_tag_report.md | head -16
@@ -131,6 +147,8 @@ shell grep -iE "deadwood|\[meta-structures\]" logs/latest.log | head -10
 look report: Grid spacing 16, separation 5, 6 members (acacia, birch, cherry, jungle, oak, spruce)
 
 ## SQ-DW-02 | acacia deadwood near a savanna: own wood only
+@family server/worldgen/features
+@feature structure_tuning
 > execute positioned {SV1} 80 {SV3} run locate structure creativeengineering:meta/deadwood_acacia
 waitlog The nearest creativeengineering:meta/deadwood_acacia|Could not find 900
 capture DA The nearest creativeengineering:meta/deadwood_acacia is at \[(-?\d+), (~|-?\d+), (-?\d+)\]
@@ -144,6 +162,8 @@ expect \[zq\] count minecraft:acacia_log: ([5-9]|\d\d+)
 look found within about 30 chunks of the savanna hit (blocks away in the locate line); oak count near 0 (savanna trees are acacia; an oak count from nearby trees is not a fail on its own)
 
 ## SQ-DW-03 | spruce deadwood from a taiga, oak from a forest
+@family server/worldgen/features
+@feature structure_tuning
 > locate biome minecraft:taiga
 waitlog The nearest minecraft:taiga 600
 capture TG The nearest minecraft:taiga is at \[(-?\d+), (~|-?\d+), (-?\d+)\]
@@ -168,6 +188,8 @@ expect \[zq\] count minecraft:oak_log: [1-9]
 look both found near their biome; the logs counted are the patch's own wood (trees nearby add to it: judge the "on:" part and the box size)
 
 ## SQ-INV-06 | End: nullscape biomes found or tuned out
+@family server/end/worldgen
+@feature creative_common
 > execute in minecraft:the_end run forceload add -64 -64 64 64
 sleep 30
 > execute in minecraft:the_end run locate biome nullscape:crystal_peaks

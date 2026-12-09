@@ -5,6 +5,8 @@
 
 @@section 1
 @@title CQ-SB sacks as bundles on a client: place 1, insert, 16-kind limit, creative inventory, placed sack screen ([storage_audit.md](../../../../feature_writeup/storage_audit.md) 6)
+@@family client/screens/gameplay
+@@feature storage_audit
 @@date 2026-12-04
 @@reviewed 2026-12-04
 @@jars creativecommon creativecompat

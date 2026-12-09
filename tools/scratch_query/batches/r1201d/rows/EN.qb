@@ -4,6 +4,8 @@
 
 @@section 1
 @@title End's and Ender's Delight, 2026-10-25 ([ends_delight.md](../ends_delight.md) 5.6)
+@@family server/load/food
+@@feature ends_delight
 @@date 2026-10-25
 @@jars creativecommon creativecompat creativedelight creativeequipment creativeworldgen
 @@sources feature_writeup/ends_delight.md
@@ -51,6 +53,7 @@ shell python3 -c "import json,re,sys;d=json.load(open('kubejs/exported/villager_
 look the shell line: cashier in dump True, NEA hits 0; whether cashiers offer enchanted books at all is in the same dump
 
 ## SQ-EDL-03 | void pepper half: sprout count stays 1, origin fruits; fruiting sprout drops 3, plain sprout 1 (soils / growth passed in r1102b s3)
+@family server/player/food
 @group A
 @commands Place the 4 plants on end stone, tilled end stone, dirt, farmland (EDL-03); random tick speed 100 on both soils (EDL-04, EDL-05)
 @pass Only the two soils; faster on tilled; void pepper does not spread (sprout count stays 1) and the origin fruits, 3 / 1 drops
@@ -96,6 +99,7 @@ expect \[cbetest\] PASS dragon dragon bare: 5-7 meat, 2 legs, 1-2 teeth per kill
 count \[cbetest\] PASS dragon dragon (knife|machete): \+2 meat, \+1 tooth per kill == 2
 
 ## SQ-EDL-05 | End dishes, Dragon Tooth Knife, crushed Void Pepper and crate recipes
+@family server/end/data
 @group A
 @commands `/cdevtest rdetail`, `makes` and `recipes` on the knife, the 6 pot dishes, the crate and crushed Void Pepper
 @pass the knife has 1 recipe (smithing); 6 pot dishes; 5 heatless grid meals; the crate gives 9 chorus fruit; crushed Void Pepper by knife, millstone and mortar
@@ -140,6 +144,7 @@ waitlog \[cbetest\] done anvil 60
 expect \[cbetest\] PASS anvil dragon tooth knife repairs with a dragon tooth
 
 ## SQ-EDL-07 | the 4 wild End plants and the Chorus Succulent generate in End Highlands
+@family server/end/worldgen
 @group A
 @commands Locate End Highlands, generate 16 x 16 chunks, count the 5 plants in the region files (the End House is SQ-DNR-E-02)
 @pass each of the 5 plants is found
@@ -172,6 +177,8 @@ shell python3 -I -c "import json,sys; d=json.load(open('edl07.json'))['by_id']; 
 
 @@section 2
 @@title SQ-EN Sawmill recipes written at load through NCH sawmillRaw, 2026-11-21 ([engineering.md](../engineering.md) EN-25, F1; [plan_wood_bucket_batch_1121.md](../plan_wood_bucket_batch_1121.md) P2 item 4; TODO `engineering/sawmill-and-components #2`)
+@@family server/data/tech
+@@feature engineering
 @@date 2026-11-21
 @@jars creativecommon creativeengineering
 @@sources feature_writeup/engineering.md kubejs/data/creativeengineering/kubejs/wood/wood_types.js development/creativeCommon/src/main/resources/kubejs_startup/creativecommon/func/neoCraftHelper.js

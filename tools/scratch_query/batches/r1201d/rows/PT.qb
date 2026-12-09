@@ -4,6 +4,8 @@
 
 @@section 1
 @@title Plantable item lines, 2026-11-01 ([plantable.md](../plantable.md))
+@@family server/data/farming
+@@feature plantable
 @@date 2026-11-01
 @@jars creativecommon
 @@sources feature_writeup/plantable.md
@@ -34,6 +36,7 @@ shell grep -h "\[plantable\]" logs/latest.log | head -3; true
 look counts near seed 49, crop 14, sapling 37, fungi_sapling 23, water 11, vine 23, vertical 5 (plantable.md 2)
 
 ## CQ-PT-01
+@family client/world/farming
 @group client
 @commands Tooltip text of 13 plants (PT-01 to PT-05 in plantable.md 4)
 @pass each shows its plant line; the items of PT-06 without one are checked by SQ-PT-01

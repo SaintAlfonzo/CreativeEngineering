@@ -6,6 +6,8 @@
 pace 1
 
 ## SQ-HOP-11-fixture | old jar: place H&H hops (age 4 and 2, stone behind) and H&H tilled end stone, then save
+@family server/blocks/farming
+@feature hearth_and_harvest
 bootexpect Done \(
 > forceload add 576 496 671 559
 > gamerule doDaylightCycle false

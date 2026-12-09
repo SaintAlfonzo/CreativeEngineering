@@ -20,6 +20,8 @@
 pace 2
 
 ## SQ-PWG-01 | baseline: no grid, 5 min idle (perf segment)
+@family server/load/tech
+@feature power_grid
 > forceload add 992 992 1100 1100
 > gamerule doMobSpawning false
 > weather clear
@@ -33,6 +35,8 @@ reject An unexpected error occurred
 look record mean / p99 tick of this segment from the perf session (baseline for -02 to -07); counter near 0 us or "no measurement"
 
 ## SQ-PWG-02 | ladder 25 (about 50 nodes), 5 min
+@family server/blocks/tech
+@feature power_grid
 > zpwgg ladder 1000 -60 1000 25
 waitlog \[zpwgg\] ladder built n=25 30
 sleep 10
@@ -49,6 +53,8 @@ reject Converged after
 look mean tick delta against SQ-PWG-01 under 0.1 ms; networkNodes about 50; record the three counters (min / max / avg us)
 
 ## SQ-PWG-03 | ladder 100 (about 200 nodes), 5 min; -02's area unloaded first
+@family server/blocks/tech
+@feature power_grid
 > forceload remove 992 992 1100 1100
 > forceload add 992 1095 1050 1120
 sleep 5
@@ -67,6 +73,8 @@ reject An unexpected error occurred
 look mean tick delta under 1 ms; about 200 nodes; record the counters
 
 ## SQ-PWG-04 | ladder 500 (about 1000 nodes), 5 min
+@family server/blocks/tech
+@feature power_grid
 > forceload remove 992 1095 1050 1120
 > forceload add 992 1195 1050 1280
 sleep 5
@@ -85,6 +93,8 @@ reject An unexpected error occurred
 look recorded (scaling curve, no pass line); compare with the offline harness (0.11 ms per changed solve, 9 ms first solve, 1000-node ladder)
 
 ## SQ-PWG-05 | 20 separate 50-node grids, 5 min
+@family server/blocks/tech
+@feature power_grid
 > forceload remove 992 1195 1050 1280
 > forceload add 992 1395 2000 1410
 sleep 10
@@ -101,6 +111,8 @@ reject An unexpected error occurred
 look total delta recorded; about 20 x SQ-PWG-02's delta (linear in grid count)
 
 ## SQ-PWG-07pre | forceload P4 area; unload -05; build SQ-PWG-38 A (motor, 4 presses) (setup, from r1113/pwg5.qb SQ-PWG-38)
+@family server/blocks/tech
+@feature power_grid
 > forceload remove 992 1395 2000 1410
 > forceload add 1090 1140 1140 1260
 sleep 10
@@ -145,12 +157,16 @@ reject ^(?!.*RuntimeDistCleaner).*(Exception|/ERROR\]).*(powergrid|patryk)
 look record RPM, SU, V, A per step: 0 presses about 0.50 A at 258 V; 4 presses stressSU = 4 x k x 255 (8160 at k = 8), current = Vm / (25.6 / (4k / 64)) (about 5.0 A, 10 %); 9 presses overstressed, current about Vm / 25.6 (about 10 A)
 
 ## SQ-PWG-SETUP12P4 | forceload the P4 area X 1090 to 1130, Z 1170 to 1220; clear its generated animals (not a row)
+@family server/load/tech
+@feature power_grid
 > forceload add 1090 1170 1130 1220
 sleep 5
 > kill @e[type=!minecraft:player,x=1090,y=-64,z=1170,dx=40,dy=40,dz=50]
 sleep 2
 
 ## SQ-PWG-38B | PWG-08 part B: generator line fed by a creative motor at 64, 128, 256 RPM, 30 V excitation, 10 ohm load
+@family server/blocks/tech
+@feature power_grid
 > zpwg3 place 1100 -58 1180 create:creative_motor facing=east
 waitlog \[zpwg3\] done 20
 > zpwg3 place 1101 -58 1180 powergrid:generator_clutch facing=west
@@ -212,6 +228,8 @@ reject ^(?!.*RuntimeDistCleaner).*(Exception|/ERROR\]).*(powergrid|patryk)
 look as on -06 (pwg6b): winding I about 1.0 A, field = f(I) (6.60 at 1.0 A, 5 %); rotor induction field = winding field / 2; rotor rpm within 5 % of clutch speed; commutator V 0.6 to 1.0 of 2 x field x RPM x pi / 30 (about 44 / 88 / 177 V at 1 A); gauge A = gauge V / 10 (5 %); compare with perf/runs/r1113/pwg6b
 
 ## SQ-PWG-07 | generator set at 256 RPM with a 10 ohm load and the motor line: 5 min, rotor steadiness, load steps
+@family server/blocks/tech
+@feature power_grid
 > zpwg3 res 1110 -60 1180 36
 sleep 10
 > forge tps
@@ -242,6 +260,8 @@ reject \[zpwg\w*\] error
 look mean tick delta against SQ-PWG-01 under 0.2 ms; the 10 rpm= samples within 2 %; after each load step the rotor settles (kin 3 s later) and never passes 272 RPM; record the counters
 
 ## SQ-PWG-08 | 40 perfBot bots within 32 blocks of the SQ-PWG-03 grid (server tick only; see header caveat)
+@family server/player/tech
+@feature power_grid
 > forceload add 992 1095 1050 1120
 sleep 10
 > zpwgg net 1002 -60 1100

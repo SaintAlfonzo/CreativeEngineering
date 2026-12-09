@@ -5,6 +5,8 @@
 pace 1
 
 ## SQ-TP-03 | locations and Teleport app after a restart
+@family server/player/gameplay
+@feature immersive_portals
 bootexpect Done \(
 > pbot spawn qa 0.5 -60 0.5 minecraft:overworld survival
 sleep 3
@@ -20,6 +22,8 @@ waitlog \[ztp\] menu 20
 expect \[ztp\] menu tempad:teleport
 
 ## SQ-TP-05 | pinned location + default macro, after restart and after a death
+@family server/blocks/gameplay
+@feature immersive_portals
 > ztp pdata qa
 waitlog \[ztp\] pdata 20
 expect pinned_location:\{locationId:\[I;-191329597,-100384576,-1821537137,2007787117\],providerId:"tempad:default"\}
@@ -47,6 +51,8 @@ count \[ztp\] door minecraft:overworld .* target minecraft:overworld \(30\.5, -6
 look perfBot relogs a dead bot (no PlayerEvent.Clone): the death half covers save/load only; Clone (copyFrom) needs a client death (CQ note)
 
 ## SQ-TP-07 | chronon generator charges a carried Tempad
+@family server/data/gameplay
+@feature immersive_portals
 > kill @e[type=tempad:timedoor]
 > clear qa
 > give qa tempad:tempad

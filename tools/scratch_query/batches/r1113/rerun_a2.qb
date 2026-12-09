@@ -9,6 +9,8 @@
 pace 1
 
 ## SQ-HH-1551b | part 2: with hopsRequireFarmland false the same hops on dirt grow (HNH-76)
+@family server/load/farming
+@feature hearth_and_harvest
 bootexpect Done \(
 > forceload add 30980 29980 31080 30060
 sleep 10
@@ -23,6 +25,8 @@ count Test passed >= 2
 reject Test failed
 
 ## SQ-HH-1555h | hops column stops at height 5: a 7th lattice stays empty
+@family server/blocks/farming
+@feature hearth_and_harvest
 > setblock 31076 -61 30050 minecraft:dirt
 > fill 31076 -60 30051 31076 -53 30051 minecraft:stone
 > setblock 31076 -60 30050 hearthandharvest:hops[age=4,facing=north]

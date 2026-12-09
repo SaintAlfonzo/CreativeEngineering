@@ -3,6 +3,7 @@
 pace 2
 
 ## S5B2-00 | setup (not a queue row)
+@family server/setup
 bootexpect Done \(
 > time set noon
 > difficulty normal
@@ -10,6 +11,8 @@ bootexpect Done \(
 reject (Unknown (item|block|block type|entity)|does not (have|accept)|Incorrect argument for command|Unknown or incomplete command|That position is not loaded|No player was found|no such bot|no such item|Invalid (block state|tag)|\[(zq|s5)\] (error|no player))
 
 ## SQ-PSM-06 | struck monument after a restart: 3 elder guardians, rooms, spawn_overrides box
+@family server/blocks/mobs
+@feature mob_spawns
 > forceload add {S5SM1-48} {S5SM3-48} {S5SM1+48} {S5SM3+48}
 > pbot spawn s5mstruck {S5SM1} 60 {S5SM3} minecraft:overworld survival
 sleep 20
@@ -29,6 +32,8 @@ look prismarine brick count well above 0 = interior rooms present (compare with 
 > pbot remove s5mstruck
 
 ## SQ-PSM-06b | control: lone monument after a restart
+@family server/blocks/mobs
+@feature mob_spawns
 > forceload add {S5LM1-48} {S5LM3-48} {S5LM1+48} {S5LM3+48}
 > pbot spawn s5mlone {S5LM1} 60 {S5LM3} minecraft:overworld survival
 sleep 20
@@ -47,6 +52,8 @@ expect \[spawn-boxes\] .*no box .*-> vanilla \[minecraft:guardian 1 \(2-4\)\]
 > pbot remove s5mlone
 
 ## SQ-PSM-07 | lone monument: guardians respawn within 240 s
+@family server/blocks/mobs
+@feature mob_spawns
 > forceload add {S5LM1-48} {S5LM3-48} {S5LM1+48} {S5LM3+48}
 > execute positioned {S5LM1} 50 {S5LM3} run kill @e[type=minecraft:guardian,distance=..64]
 > setblock {S5LM1} 66 {S5LM3} minecraft:glass

@@ -4,6 +4,8 @@
 
 @@section 1
 @@title Farmer's Structures donor (farmers_structures.md section 5)
+@@family server/worldgen/structures
+@@feature farmers_structures
 @@phase worldgen
 @@jars creativecommon
 @@code development/creativeWorldgen/src/main/java/com/SaintAlfonzo/creativeworldgen/worldgen/donor development/creativeWorldgen/src/main/java/com/SaintAlfonzo/creativeworldgen/CreativeWorldgen.java kubejs/generation_scripts/worldgen/structure_config.json kubejs/generation_scripts/worldgen/structure_groups.json kubejs/generation_scripts/worldgen/pool_config.json kubejs/generation_scripts/worldgen/structure_tags.json kubejs/generation_scripts/worldgen/meta_structures.json tools/gen_structure_config.py tools/gen_structure_groups.py kubejs/data/creativeworldgen development/creativeDelight/members/hearth/src/main

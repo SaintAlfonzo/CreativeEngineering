@@ -4,6 +4,8 @@
 pace 2
 
 ## W-G1-MF | mushroom fields interior: locate, then the best r 150 square by the live biome source
+@family server/worldgen/structures
+@feature creative_worldgen
 bootexpect Done \(
 > locate biome minecraft:mushroom_fields
 waitlog (nearest minecraft:mushroom_fields is at|Could not find) 900
@@ -15,6 +17,8 @@ shell echo "mushroom square centre {MF1} {MF2}: {MF3} of {MF4} chunk points"; [ 
 # MF1 = x, MF2 = z (this capture has no y group)
 
 ## W-G1-GEN | Chunky r 150: mushroom fields, dark forest, mangrove swamp
+@family server/worldgen/features
+@feature creative_worldgen
 > chunky shape square
 > chunky world minecraft:overworld
 > chunky center {MF1} {MF2}
@@ -23,6 +27,8 @@ shell echo "mushroom square centre {MF1} {MF2}: {MF3} of {MF4} chunk points"; [ 
 waitlog Task finished 5400
 
 ## W-G1-DF | dark forest square r 150
+@family server/worldgen/features
+@feature creative_worldgen
 > locate biome minecraft:dark_forest
 waitlog (nearest minecraft:dark_forest is at|Could not find) 600
 capture DF nearest minecraft:dark_forest is at \[(-?\d+), (~|-?\d+), (-?\d+)\]
@@ -33,6 +39,8 @@ capture DF nearest minecraft:dark_forest is at \[(-?\d+), (~|-?\d+), (-?\d+)\]
 waitlog Task finished 5400
 
 ## W-G1-MG | mangrove swamp square r 150
+@family server/worldgen/features
+@feature creative_worldgen
 > locate biome minecraft:mangrove_swamp
 waitlog (nearest minecraft:mangrove_swamp is at|Could not find) 600
 capture MG nearest minecraft:mangrove_swamp is at \[(-?\d+), (~|-?\d+), (-?\d+)\]
@@ -45,6 +53,8 @@ waitlog Task finished 5400
 waitlog Saved the game 300
 
 ## SQ-FGD-12m | mushroom fields: 300+ chunks; huge inky 1 in 3, huge morel 1 in 4; singles at the surface; colonies on dirt
+@family server/load/food
+@feature fungi_delight
 shell python3 -I $INST/tools/scratch_query/region_blocks.py blocks cdj5c 'fungidelight:(inky_cap|morel)_mushroom_block$' --box {MF1-150} {MF2-150} {MF1+150} {MF2+150}
 shell python3 -I $INST/tools/scratch_query/region_blocks.py blocks cdj5c '(fungidelight:(inky_cap|morel)_mushroom|minecraft:(brown|red)_mushroom)$' --box {MF1-150} {MF2-150} {MF1+150} {MF2+150}
 shell python3 -I $INST/tools/scratch_query/region_blocks.py blocks cdj5c 'fungidelight:[a-z_]+_colony$' --near 'minecraft:(dirt|coarse_dirt|podzol|rooted_dirt|grass_block|mycelium|moss_block)$' --box {MF1-150} {MF2-150} {MF1+150} {MF2+150}
@@ -53,9 +63,13 @@ bootreject (?i)(error|exception).*mushroom-spawns
 look "chunks with a match by surface biome": mushroom_fields at least 300 chunks; huge inky about 1 of 3 chunks, huge morel 1 of 4; inky and morel singles at depth 0..1; colonies next to dirt / podzol
 
 ## SQ-FGD-15c-nat | natural animals before any summon (by biome and Type)
+@family server/load/food
+@feature fungi_delight
 shell for b in "MF {MF1} {MF2}" "DF {DF1} {DF3}" "MG {MG1} {MG3}"; do set -- $b; echo "== $1 square (natural)"; python3 -I $INST/tools/scratch_query/region_blocks.py entities cdj5c '^(minecraft:mooshroom|fungidelight:[a-z_]+_cow)$' --field Type --box $(($2-150)) $(($3-150)) $(($2+150)) $(($3+150)); done
 
 ## SQ-FGD-15c | animal census with enough animals; summoned and egg mooshrooms all red
+@family server/player/food
+@feature fungi_delight
 > forceload add {MF1-24} {MF2-24} {MF1+24} {MF2+24}
 sleep 10
 pace 0.3

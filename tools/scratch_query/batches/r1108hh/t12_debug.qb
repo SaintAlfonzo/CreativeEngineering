@@ -1,6 +1,8 @@
 # r1108hh debugging repros (not queue rows)
 pace 1
 ## DBG-1 | pluck: where does the feather go
+@family server/player/farming
+@feature hearth_and_harvest
 > forceload add 6100 6100
 > pbot spawn bot1 6100 -60 6100 minecraft:overworld survival
 > clear bot1
@@ -14,6 +16,8 @@ sleep 1
 > data get entity bot1 Inventory
 look feather on the ground or in the bot inventory
 ## DBG-2 | cutting board: knife vs cleaver, corn and a control
+@family server/player/food
+@feature hearth_and_harvest
 > forceload add 6200 6100
 > pbot spawn bot1 6200 -60 6100 minecraft:overworld survival
 > clear bot1
@@ -39,6 +43,8 @@ sleep 1
 > zhh1 drops 6200 -60 6101 6
 look which one drops anything
 ## DBG-3 | Create tank control: water bucket vs sap bucket, on the block and from the side
+@family server/player/farming
+@feature hearth_and_harvest
 > forceload add 6300 6100
 > pbot spawn bot1 6300 -60 6100 minecraft:overworld survival
 > clear bot1

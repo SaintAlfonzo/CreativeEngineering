@@ -5,6 +5,8 @@
 pace 1
 
 ## SQ-CIF-04b | Common + Compat + Equipment boot: no Equipment class asked for by Compat, none missing
+@family server/load/pack
+@feature creative_split
 bootexpect Done \(
 bootreject NoClassDefFoundError|ClassNotFoundException|Mixin apply failed|InvalidMixinException
 shell ls mods

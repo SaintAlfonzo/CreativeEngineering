@@ -45,6 +45,8 @@
 pace 1
 
 ## SQ-PWG-67 | -12 loads (phase 9.1): version, registries, 94 recipes, zpwg9 check (board, 19 items, 28 components, component_items, packets), ponder structures, reload
+@family server/blocks/tech
+@feature power_grid
 bootexpect Power grid starting, prepare to be electrocuted \(1\.19\.2 port, phase 9\.1\)
 bootexpect Done \(
 bootexpect Loaded 28 component items
@@ -141,6 +143,8 @@ reject ^(?!.*RuntimeDistCleaner).*(Exception|/ERROR\]).*(powergrid|patryk)
 look ns entity_type (P8: 4; record); packets ordinals consecutive; shell 1: one `Loaded 28 component items` at boot, no parse failure or mixin error; shell 2: a second `Loaded 28` after the reload; zpwg5 clean/quirk split as SQ-PWG-62 on -10 (40 / 15)
 
 ## SQ-PWG-SETUP12A | P9a area (forceloaded in SQ-PWG-67): clear its generated animals; no mob spawning, no fire spread (not a row)
+@family server/load/tech
+@feature power_grid
 > gamerule doMobSpawning false
 > gamerule doFireTick false
 > weather clear
@@ -148,6 +152,8 @@ look ns entity_type (P8: 4; record); packets ordinals consecutive; shell 1: one 
 sleep 2
 
 ## SQ-PWG-71 | B19 regression: windings placed twice over a parallel set, a joining third winding, break and re-place (no StackOverflowError)
+@family server/blocks/tech
+@feature power_grid
 > zpwg4 wind 1110 -57 1798 1111 -57 1798 y
 waitlog \[zpwg4\] done 20
 > zpwg4 wind 1110 -59 1798 1111 -59 1798 y
@@ -184,12 +190,16 @@ reject ^(?!.*RuntimeDistCleaner).*(Exception|/ERROR\]).*(powergrid|patryk)
 look the server answered the last zpwg (no crash report in OUT/srv/crash-reports); every kin shows a winding with a terminals line, the same voltages on all three (non-owners proxy their owner); Prevented recursive add warnings: a few at most (only with logsEnabled true)
 
 ## SQ-PWG-SETUP12P4 | forceload the P4 area X 1090 to 1130, Z 1170 to 1220; clear its generated animals (not a row)
+@family server/load/tech
+@feature power_grid
 > forceload add 1090 1170 1130 1220
 sleep 5
 > kill @e[type=!minecraft:player,x=1090,y=-64,z=1170,dx=40,dy=40,dz=50]
 sleep 2
 
 ## SQ-PWG-38B | PWG-08 part B: generator line fed by a creative motor at 64, 128, 256 RPM, 30 V excitation, 10 ohm load
+@family server/blocks/tech
+@feature power_grid
 > zpwg3 place 1100 -58 1180 create:creative_motor facing=east
 waitlog \[zpwg3\] done 20
 > zpwg3 place 1101 -58 1180 powergrid:generator_clutch facing=west
@@ -251,6 +261,8 @@ reject ^(?!.*RuntimeDistCleaner).*(Exception|/ERROR\]).*(powergrid|patryk)
 look as on -06 (pwg6b): winding I about 1.0 A, field = f(I) (6.60 at 1.0 A, 5 %); rotor induction field = winding field / 2; rotor rpm within 5 % of clutch speed; commutator V 0.6 to 1.0 of 2 x field x RPM x pi / 30 (about 44 / 88 / 177 V at 1 A); gauge A = gauge V / 10 (5 %); compare with perf/runs/r1113/pwg6b
 
 ## SQ-PWG-39 | PWG-10 generator load on the -38 B line at 256 RPM: 1 ohm, redstone 15 decouples, back to 10 ohm
+@family server/blocks/tech
+@feature power_grid
 > zpwg3 res 1110 -60 1180 27
 waitlog \[zpwg3\] done 20
 sleep 3
@@ -283,6 +295,8 @@ reject ^(?!.*RuntimeDistCleaner).*(Exception|/ERROR\]).*(powergrid|patryk)
 look 1 ohm: current up (about EMF / 4, under 80 A), rotor rpm under 256, clutch load toward 1 and redstoneOut up, stressSU stays 26624; redstone: clutch impact 0, stressSU 0, rotor rpm and commutator V fall; last reads back at the SQ-PWG-38B 256 RPM values
 
 ## SQ-PWG-41 | clutch motor mode on the -38 B line: 60 V on the commutator turns the rotor and a press; back to generator
+@family server/blocks/tech
+@feature power_grid
 > setblock 1100 -58 1180 minecraft:air
 > zpwg3 place 1100 -58 1180 create:shaft axis=x
 waitlog \[zpwg3\] done 20
@@ -315,6 +329,8 @@ reject ^(?!.*RuntimeDistCleaner).*(Exception|/ERROR\]).*(powergrid|patryk)
 look motor mode: rotor rpm settles (about 87 at 1 A field), clutch generated = rotor RPM = press speed, capacitySU = 104 x RPM, current gauge non-zero; generator mode: clutch generated=0, press speed 0
 
 ## SQ-PWG-42 | PWG-09 self-excited generator at Z 1210: field loop from the commutator through 100 ohm, 128 then 256 RPM
+@family server/blocks/tech
+@feature power_grid
 > zpwg3 place 1100 -58 1210 create:creative_motor facing=east
 waitlog \[zpwg3\] done 20
 > zpwg3 place 1101 -58 1210 powergrid:generator_clutch facing=west
@@ -348,6 +364,8 @@ reject ^(?!.*RuntimeDistCleaner).*(Exception|/ERROR\]).*(powergrid|patryk)
 look 128 RPM: winding I near 0 (residual); 256 RPM: winding I near 2 A and commutator V near 250 V, or residual (then -42s decides); winding thermal well under overheat
 
 ## SQ-PWG-42s | SQ-PWG-42 with the two commutator wires swapped (other polarity; always run, records both)
+@family server/blocks/tech
+@feature power_grid
 > setblock 1104 -58 1210 minecraft:air
 > zpwg3 place 1104 -58 1210 powergrid:generator_commutator facing=east
 waitlog \[zpwg3\] done 20
@@ -363,6 +381,8 @@ reject ^(?!.*RuntimeDistCleaner).*(Exception|/ERROR\]).*(powergrid|patryk)
 look 256 RPM, swapped polarity: winding I and commutator V; exactly one of -42 / -42s builds up (I near 2 A, V near 250 V); record which (pwg6b: compare)
 
 ## SQ-PWG-44pre | restore the -38 B line after -41: creative motor 256 RPM, 10 ohm load with its gauge (not a row)
+@family server/blocks/tech
+@feature power_grid
 > setblock 1099 -58 1180 minecraft:air
 > setblock 1100 -58 1180 minecraft:air
 > zpwg3 place 1100 -58 1180 create:creative_motor facing=east
@@ -386,6 +406,8 @@ reject \[zpwg\w*\] error
 look rotor near 256 and gauge near the SQ-PWG-38B 256 RPM value before SQ-PWG-44
 
 ## SQ-PWG-44 | PWG-11 carbon pile regulator on the -38 B line at 256 RPM: 100 vs 10 ohm load without and with it
+@family server/jarsets/tech
+@feature power_grid
 > zpwg3 res 1110 -60 1180 45
 waitlog \[zpwg3\] done 20
 sleep 3
@@ -423,6 +445,8 @@ reject ^(?!.*RuntimeDistCleaner).*(Exception|/ERROR\]).*(powergrid|patryk)
 look load V at 100 and 10 ohm without (first two gauge reads) and with the regulator (last two); the with-regulator difference is smaller (a few volts); record both differences and the pile resistance
 
 ## SQ-PWG-B19N | B19 on the -10 crash path: zpwg5 nbtall twice more over the spot SQ-PWG-67 filled (generator ponder windings placed over windings); a summary each time, no crash (not a queue row)
+@family server/blocks/tech
+@feature power_grid
 > zpwg5 nbtall 1300 -60 1300
 waitlog \[zpwg5\] nbt summary 300
 sleep 5
@@ -441,12 +465,16 @@ reject ^(?!.*RuntimeDistCleaner).*(Exception|/ERROR\]).*(powergrid|patryk)
 look no crash report in OUT/srv/crash-reports; the server answered after the second run; the two summaries match SQ-PWG-67's (a winding file turning quirk on a re-place: record which)
 
 ## SQ-PWG-SETUP12P6 | forceload the P6 area X 1085 to 1125, Z 1385 to 1520 (40 chunks); clear its generated animals (not a row)
+@family server/load/tech
+@feature power_grid
 > forceload add 1085 1385 1125 1520
 sleep 6
 > kill @e[type=!minecraft:player,x=1085,y=-64,z=1385,dx=40,dy=40,dz=135]
 sleep 2
 
 ## SQ-PWG-48 | PWG-20 heater fan processing (blasting 50 V, smoking 38 V, cold), backstops in the streams, Dragon Breathing kept, Create fan through a 45 V coil, electric fan + dragon head
+@family server/blocks/tech
+@feature power_grid
 shell grep -n -E 'fanProcessingTime|fanPushDistance' pwg12/serverconfig/create-server.toml | head
 > zpwg3 place 1100 -60 1400 powergrid:electric_fan facing=east
 waitlog \[zpwg3\] done 20
@@ -552,6 +580,8 @@ reject ^(?!.*RuntimeDistCleaner).*(Exception|/ERROR\]).*(powergrid|patryk)
 look heater line T about 460 at 50 V, about 270 at 38 V; Z 1410 coil about 510 (BLASTING, stream heater_blasting after it); fan reach shorter than pwg10 (the stones end the streams at 1108 / 1105 / 1104); items rest just west of each stone (x about 1108.7 / 1105.7 / 1104.7); first processing time at most 113 and falling; record ticks to iron ingot (both lines), cooked beef, chorus fruit; cold: stream none after the coil; electric fan with a dragon head (Z 1414): record the stream (none expected); shell: fanProcessingTime (default 150)
 
 ## SQ-PWG-49 | PWG-21 basin heater: FD cooking pot heat levels, skillet cooks, basin heated mixing (FLR-05 build order: mixer, then motor at 64 by NBT) and its 0 V control
+@family server/blocks/tech
+@feature power_grid
 > zpwg3 place 1100 -60 1420 powergrid:basin_heater
 waitlog \[zpwg3\] done 20
 > zpwg3 src 1100 -60 1423 0
@@ -643,6 +673,8 @@ reject ^(?!.*RuntimeDistCleaner).*(Exception|/ERROR\]).*(powergrid|patryk)
 look waitlog timeout on the first mixer kin = the mixer did not join the motor's network (Create kinetics, not PG; then the basin part is void); pot T about 400 / 800 / 1250 at 140 / 200 / 250 V (pwg10: 403 / 804 / 1246); mixer speed 64 on all its kin reads; basin at 0 V: no second brass; no brass at 200 V with the mixer turning: BasinRecipeMixin or the basin's heat read
 
 ## SQ-PWG-51 | PWG-33 electric pump: tank to tank, the pipe placed after the pump starts is picked up (FluidPropagatorMixin); fill diagnostics
+@family server/blocks/tech
+@feature power_grid
 > zpwg3 place 1100 -60 1450 create:fluid_tank
 waitlog \[zpwg3\] done 20
 > zpwg3 place 1104 -60 1450 create:fluid_tank
@@ -687,6 +719,8 @@ reject ^(?!.*RuntimeDistCleaner).*(Exception|/ERROR\]).*(powergrid|patryk)
 look fill lines: amount, handler class, isFluidValid and the route (capability, or the tank / controller inventory when the capability took 0: record which); pump speed at 120 V vs 240 V (pwg10: 64 / 256); the 1104 tank fills after the last pipe, faster at 240 V, flat at 0 V; fill 0 on every route: record the fill lines (probe fault, not PG)
 
 ## SQ-PWG-53 | PWG-22 growth lamp at noon with the daylight cycle off: lamp patch ahead of the open patch in summer and in winter (no season gate upstream)
+@family server/blocks/tech
+@feature power_grid
 > fill 1098 -61 1478 1102 -61 1482 minecraft:farmland[moisture=7]
 > setblock 1100 -61 1480 minecraft:water
 > fill 1098 -60 1478 1102 -60 1482 minecraft:wheat
@@ -738,6 +772,8 @@ reject ^(?!.*RuntimeDistCleaner).*(Exception|/ERROR\]).*(powergrid|patryk)
 look reads alternate lamp (Z 1480) / open (Z 1490); lamp patch mean about 3.6 after 1200 ticks (pwg10: 3.1; 24 lamp ticks per block x about 0.15 growth chance; mean 7 is not reachable), about 3 stages ahead of the open patch; open patch now grows a little in daylight (record; pwg10 0 at night); winter: lamp still ripens (record vs summer), open slower than summer; no season gate upstream (PWG-22 not met, record)
 
 ## SQ-PWG-54 | PWG-23 solar panel at noon, 4-panel series multiblock at 30 ohm, biome overrides (fix B10), night, solar panel bearing (lastException, contraptions all after assemble and 100 ticks later)
+@family server/blocks/tech
+@feature power_grid
 > time set 6000
 > weather clear
 > zpwg3 place 1100 -60 1500 powergrid:solar_panel facing=down
@@ -822,6 +858,8 @@ reject ^(?!.*RuntimeDistCleaner).*(Exception|/ERROR\]).*(powergrid|patryk)
 look panel A noon terminals about 18 to 21 V across 7 ohm (pwg10 60 W), sky 15; 4-panel series string at 30 ohm: P = V^2 / 30 about 3.5 to 4 x panel A (current near one panel's 3.5 A, V about 4 x; record); panel B lower power than A, panel A still override=none after reload; night: B terminals 0; bearing: the two `contraptions all` reads (right after assemble, 100 ticks later): controlled count, the entity's removed / alive / controller, the bearing's movedContraption (null, set to a listed entity, or set to an entity not in the level) and how it was read (field or isAttachedTo); output non-zero at noon; record the box types line
 
 ## SQ-PWG-68 | PWG-42 (P9a part): resistor board through a current gauge, bset to 1 k, upstream's resistor and thyratron boards
+@family server/blocks/tech
+@feature power_grid
 > zpwg9 board 1100 -60 1700 resistor
 waitlog \[zpwg9\] done 20
 > zpwg3 place 1100 -60 1706 powergrid:current_gauge facing=north
@@ -859,6 +897,8 @@ reject ^(?!.*RuntimeDistCleaner).*(Exception|/ERROR\]).*(powergrid|patryk)
 look gauge about 0.1 A at 100 ohm, about 0.01 A after bset (be lines; 2 %); thermal one unit above ambient, T0 - T1 about 10; networkNodes about 7; upstream resistor board: bundles to resistor@6,6, T0 - T1 = 10 V; thyratron board: bundles listed with the two voltage gauges
 
 ## SQ-PWG-06 | non-linear convergence on boards: diode, NPN, PNP, triode, pentode, regulator tube, thyratron (watch firstConverged / settledAt; values vs BoardComponentTests)
+@family server/blocks/tech
+@feature power_grid
 # diode, Z 1710
 > zpwg9 board 1100 -60 1710 diode
 waitlog \[zpwg9\] done 20
@@ -1017,6 +1057,8 @@ reject ^(?!.*RuntimeDistCleaner).*(Exception|/ERROR\]).*(powergrid|patryk)
 look watch ends in order: diode fwd, diode rev, NPN 100 k, NPN 5 k, PNP 100 k, PNP 5 k, triode warm, triode -4, triode heater off, pentode warm, pentode -4, regulator 150, regulator 200, thyratron -30, thyratron 0; firstConverged 1 to 5 and settledAt under 40 except the heater warm-ups (record); diode drop T0 - T1 0.55 to 0.75 V (harness 0.617), reverse about -5 V; NPN Vbe 0.4 to 0.8, Vce about 4.1, Ic / Ib 18 to 22; 5 k: Vce under 0.4; PNP mirrored; triode about 14.4 mA at grid 0 (10 k drop), 13.0 mA at -4 (settledAt up to about 35, B18), about 0 heater off; pentode 21.5 / 17.7 mA; regulator 60.7 / 61.1 V; thyratron off at -30 (T4 - T1 near 200), fires at 0 (T4 - T1 near 12, record); a burnt thyratron heater wire: record (row fallback golden wire); Solution possibly not converged warnings: one or two per step at most
 
 ## SQ-PWG-69 | board parts with state: redstone relay (south input), switch used twice, capacitor charging through 10 k
+@family server/blocks/tech
+@feature power_grid
 > zpwg9 board 1100 -60 1780 relay_rs
 waitlog \[zpwg9\] done 20
 > zpwg3 place 1100 -60 1786 powergrid:current_gauge facing=north
@@ -1082,6 +1124,8 @@ reject ^(?!.*RuntimeDistCleaner).*(Exception|/ERROR\]).*(powergrid|patryk)
 look relay gauge about 0 open, about 0.1 A with the redstone block, about 0 after; relay never closes: try the other sides by hand (record); switch gauge 0, 0.1 A after the first use, 0 after the second; capacitor T0 - T1 about 0, 6.3 (backward Euler about 6.2), 8.6, 10 V across the four bmap reads (spacing approximate: record)
 
 ## SQ-PWG-70 | board as an item: pick-block copy, plain board removes itself, drops, overheat and repair, creative sneak repair, fan cooling
+@family server/blocks/tech
+@feature power_grid
 > zpwg9 board 1100 -60 1790 triode
 waitlog \[zpwg9\] done 20
 > zpwg9 pick 1100 -60 1790

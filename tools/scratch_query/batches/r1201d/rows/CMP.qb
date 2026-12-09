@@ -4,6 +4,8 @@
 
 @@section 1
 @@title SQ-CMP Creative Compat carve, 2026-11-01 ([creative_compat.md](../creative_compat.md) 4, TODO `creativesplit/compat #5`)
+@@family server/load/food
+@@feature creative_compat
 @@date 2026-11-01
 @@jars creativecommon creativecompat
 @@sources feature_writeup/creative_compat.md
@@ -17,6 +19,7 @@
 @@text
 @@table
 ## SQ-CMP-01 | Compat loads, mixins apply once
+@family server/entities/food
 @group A
 @commands `grep -E "\[creativecompat\]\|creativecompat.mixins.json" logs/latest.log`; `grep -c "from creativecompat.mixins.json" logs/debug.log`; `python3 $INST/tools/scratch_query/cmp_mixin_check.py` (listed vs applied, no count typed in)
 @pass Compat core line; no mixin apply error; every common mixin in the jar list applies on the server except those its gate skips (mod absent or out of range; `CompatMixinPlugin`); none applied twice to the same target class (a mixin with several targets logs one line per target) or also from Creative Engineering
@@ -59,6 +62,7 @@ kjsreject global\.itemPhysics missing|ItemPhysicSplit not on classpath
 look pack creativecompat loads; [item_physics] summary line as before
 
 ## SQ-CMP-04 | /dumpphysics
+@family server/load/pack
 @group A
 @commands Same boot: `/dumpphysics` (Devtools)
 @pass Runs and lists rules (it loads `com.SaintAlfonzo.creativecompat.itemphysic.ItemPhysicSplit`)
@@ -73,6 +77,7 @@ reject (Error|Exception)
 look rules listed
 
 ## SQ-CMP-05 | TNT item in fire, fireproof item in lava
+@family server/entities/pack
 @group A
 @commands Same boot: throw a TNT-tagged item into fire (an item burn rule with shrapnel); throw a fireproof item into lava
 @pass Blast plus shrapnel as before; fireproof item survives
@@ -106,6 +111,7 @@ shell grep -iE "shrapnel|burnExplode|BurnBursts" logs/latest.log | tail -3 | cut
 look the blast itself is not visible on a console; the TNT item is consumed and the netherite stays
 
 ## SQ-CMP-06 | weathered cardboard box, monster box loot, physics tags
+@family server/player/pack
 @group A
 @commands Same boot: `/give` a weathered cardboard box and place it; `/loot` the monster box reward table; check `#creativeengineering:...` physics tags with `/dumptags`
 @pass Block and item exist (`creativeengineering:weathered_cardboard_box`); loot table resolves; physics tags present
@@ -137,6 +143,7 @@ reject \[cdevtest\] .*done=0
 look block, item and loot resolve; the block carries the BlockRunner soft surface tag and mineable/axe (the physics item tags of the box are not asserted: the family file names a creativecompat id that does not exist)
 
 ## SQ-CMP-07 | paintings
+@family server/load/pack
 @group A
 @commands Same boot: `grep -ciE "paintings" logs/latest.log`; Immersive Paintings painting list count (445 variants built, immersive_paintings.md)
 @pass 445 of 445 painting variants built (2026-11-23); no painting load error
@@ -193,6 +200,8 @@ expect Changed the block
 
 @@section 3
 @@title SQ-CMP Corpse decay on world time, 2026-11-18 ([plan_corpses.md](../plan_corpses.md) 3.1, TODO `corpses #1`, `corpses #6`)
+@@family client/world/gear
+@@feature creative_compat
 @@date 2026-11-18
 @@jars creativecompat
 @@sources feature_writeup/old_plans_need_execute/plan_corpses.md
@@ -203,6 +212,7 @@ expect Changed the block
 @@text
 @@table
 ## SQ-CMP-10 | Corpse mixins apply; the config section exists
+@family server/load/food
 @group A
 @commands Any boot with Corpse and the current Compat jar; read `config/creativecompat-common.toml`
 @pass `CorpseDecayMixin` applies (no mixin error); the file has `[corpses]` with `skeletonTime = 168000`, `emptySkeletonTime = 600`, `emptyDespawnTime = 6000`, the four Nether times and both dimension lists
@@ -216,6 +226,7 @@ look the [corpses] section with the default values
 @reviewed 2026-11-22
 
 ## SQ-CMP-11 | A full corpse turns skeleton 7 days after death, caught up on load
+@family server/jarsets/pack
 @group A
 @commands Shortened `[corpses] skeletonTime = 200` and a restart (stands in for 7 days); `forceload add 0 0`; advance the clock 300 ticks; `summon corpse:corpse 2 -60 2 {Tags:["c11a"],Death:{PlayerName:"Test",MainInventory:[{Slot:0b,id:"minecraft:stone",Count:1b}]},"creativecompat:corpse":{DeathTime:1L}}` and a second with `Tags:["c11b"]` and no `creativecompat:corpse`; wait 3 s; read each `Stage`
 @pass c11a: `Stage: 1b` (skeleton; its death was more than skeletonTime ticks of game time ago); c11b: `Stage: 0b` with a `DeathTime` near the current game time
@@ -250,6 +261,7 @@ shell python3 "$INST/tools/scratch_query/qrun.py" toml config/creativecompat-com
 reject (Unknown or incomplete command|Incorrect argument for command|No entity was found|\[cdevtest\] verb=tickwarp .*done=0)
 
 ## SQ-CMP-12 | An empty corpse: skeleton after 30 s, gone after 5 min
+@family server/entities/pack
 @group A
 @commands `summon corpse:corpse 6 -60 2 {Tags:["c12"],Death:{PlayerName:"Test"}}`; read `Stage` at 10 s and 35 s; check the entity at 4 min 50 s and 5 min 10 s
 @pass Stage 0b at 10 s, 1b at 35 s; still there at 4 min 50 s; gone at 5 min 10 s (no item drops: it was empty)
@@ -275,6 +287,7 @@ expect Test failed
 @phase long
 
 ## SQ-CMP-13 | Nether: skeleton after 1 day, wither skeleton after 2; End: never
+@family server/nether/jarsets
 @group A
 @commands Shortened Nether times (`netherSkeletonTime = 200`, `netherWitherTime = 1000`: wither 1000 ticks after the skeleton) and a restart; advance the clock 1200 ticks; in the Nether a corpse holding stone (`c13a`) with `DeathTime` 300 ticks ago, a second (`c13b`) with `DeathTime:1L`; in the End a third (`c13c`) with `DeathTime:1L`; forceload each spot; wait 3 s; read each `Stage`
 @pass c13a 1b, c13b 2b, c13c 0b
@@ -315,6 +328,7 @@ look c13a must read 1b (its death {GT}-300 lies between the skeleton at 200 and 
 reject (Unknown or incomplete command|Incorrect argument for command|No entity was found|\[cdevtest\] verb=tickwarp .*done=0)
 
 ## SQ-CMP-16 | Skeleton corpses sink in water, player-model corpses float
+@family server/entities/pack
 @group A
 @commands `forceload add 16 16`; fill two water columns (`fill 20 -59 20 22 -50 22 minecraft:water`, `fill 26 -59 20 28 -50 22 minecraft:water`); summon a skeleton corpse (`Stage:1b`) at the top of the first and a player-model corpse (`Stage:0b`) at the bottom of the second, both holding a stone; wait 15 s; read both `Pos`
 @pass c16a (skeleton) at the bottom of its column (y about -59); c16b (player model) at the water surface (y about -50); `config/creativecompat-common.toml` has `skeletonsSink = true`, `sinkSpeed = 0.1`
@@ -493,6 +507,7 @@ look the player line in the row log: botania:dodge_ring sits in the Curios ring 
 # owner 2026-11-30: hand check only, no shots
 
 ## SQ-CMP-17 | Corpse sections: mixins apply, config keys, a corpse holding only section items is not empty
+@family server/entities/food
 @group A
 @commands Any boot with Corpse, Curios and the current Compat jar; read `config/creativecompat-common.toml`; `forceload add 0 0`; summon a corpse whose only items are one curio-tagged and one cosmetic-tagged stack in its additional items (`Items`); wait 40 s (past the 30 s empty skeleton time); read its `Stage` and `EmptiedAt`
 @pass the five common section mixins apply (no mixin error); `[corpses]` has `sectionedScreen = true`, `curioCap = 24`; c17: `Stage: 0b`, `EmptiedAt: -1L` (it holds items, so neither the empty skeleton nor the 5 min rule runs)
@@ -511,6 +526,7 @@ sleep 40
 look Stage: 0b and EmptiedAt: -1L
 
 ## CQ-CMP-18 | Corpse screen sections look-check (screenshot)
+@family client/screens/gear
 @group client
 @owner true
 @commands Survival client with a few curios worn (a ring, a necklace, a belt, a back item) and a cosmetic helmet and boots (Cosmetic Armor Reworked); die; open the corpse; take a screenshot (F2) with nothing hovered and one with a curio hovered; for the two-column case summon or die with more than 12 curios (or set `curioCap` and use a Curios slot-heavy kit)
@@ -808,6 +824,7 @@ sleep 1
 look corpse_gold: the corpse wears the gold helmet (its own cosmetic stack), not the leather one; corpse_iron: after the gold helmet was taken it shows the iron helmet; self_third_person: the living player still wears the leather cosmetic helmet and the corpse beyond it the iron one
 
 ## CQ-CMP-21 | Corpse player model wears the corpse's curios and an Elytra Slot elytra (look-check with CQ-CMP-18)
+@family client/input/gear
 @group client
 @owner true
 @commands Survival client, same kit as CQ-CMP-18 plus an elytra in the Elytra Slot back slot and one curio with its render toggled off (the eye button on its Curios slot); die; look at the corpse from the front and the back, take a screenshot (F2); then take the elytra and one visible curio out of the corpse and look again after a second; done together with the CQ-CMP-18 screenshot look-check
@@ -889,6 +906,7 @@ sleep 1
 look (with the CQ-CMP-18 shots; owner review 2026-11-28: the old shots were 4 blocks out, front and side only, so the belt and elytra could not be judged, now 2 blocks out with a back view) model_front: the necklace and the belt at the waist; model_back: the elytra over the iron chestplate (and the belt buckle); model_side: both in profile; *_taken: elytra and belt gone in all three views, necklace still shown. Hand: one curio with its render toggled off does not show
 
 ## CQ-CMP-22 | Corpse skeleton wears its curios, an Elytra Slot elytra and its cosmetic armor (look-check with CQ-CMP-18)
+@family client/input/gear
 @group client
 @owner true
 @commands Survival client, the CQ-CMP-21 kit plus a cosmetic gold helmet over an iron helmet; die; set `[corpses] skeletonTime = 200` in `config/creativecompat-common.toml` before the death (or wait 7 days) so the corpse turns skeleton; look at it, screenshot (F2); take the gold cosmetic helmet and the elytra out, look again; repeat once in the Nether so the corpse turns wither skeleton
@@ -997,6 +1015,8 @@ look (with the CQ-CMP-18 shots) skeleton_dressed: the skeleton wears the gold he
 
 @@section 4
 @@title SQ-CMP Compat publish pass, 2026-11-22 ([publish_readiness.md](../publish_readiness.md) 4, TODO `creative-compat-publish #1` to `#6`; [plan_corpses.md](../plan_corpses.md) rulings 36 to 38)
+@@family server/load/gear
+@@feature creative_compat publish_readiness
 @@date 2026-11-22
 @@jars creativecommon creativecompat
 @@sources feature_writeup/creative_compat.md feature_writeup/publish_readiness.md development/creativeCompat/src/main/java/com/SaintAlfonzo/creativecompat/compat/CompatMixinPlugin.java development/creativeCompat/src/main/java/com/SaintAlfonzo/creativecompat/compat/MixinSwitches.java
@@ -1025,6 +1045,7 @@ shell grep -c "SupplementariesBreezyCompatMixin" logs/debug.log; python3 $INST/t
 look 36 true keys; no Breezy gate warning; cmp_mixin_check skips only absent-mod mixins and the client-only Breezy one
 
 ## SQ-CMP-38 | With Snow! Real Magic loaded its fall handles snow; salt layers keep the pack's fall
+@family server/blocks/pack
 @group A
 @commands Boot 1 (full pack, Snow! Real Magic 6.5.4 in it); two stone pillars at y 115 to 116 with a snow 3 and a salt 3 on top; remove the upper stones; read the landed blocks and the log
 @pass log line `Snow! Real Magic loaded: snow falls by its snowGravity` once; the snow lands as `minecraft:snow` at y 116; the salt lands as `vintagedelight:salt[layers=3]` at y 116 (never snow); no `creativecompat:falling_layer` entity for the snow
@@ -1055,6 +1076,7 @@ look the hand-over line once (logged at mod construction); both layers landed at
 > fill 0 115 0 3 117 0 minecraft:air
 
 ## SQ-CMP-25 | Pack balance runs from the pack folder; crop recipes and dimension tags from the jar
+@family server/load/farming
 @group A
 @commands Boot 1; grep the KubeJS server log for the moved scripts; check one rebuilt recipe id; list the jar
 @pass `misc mods starting`, `feature ports (tier 1) starting`, `dead recipe removal starting`, `Coin starting` each once (from `server_scripts`, not the jar); no script error; recipe `creativecompat:` AE2 cable recipes still listed (`/kubejs` dump or JEI count unchanged); the jar lists `data/creativecompat/recipes/botanypots/crop/` (every file of the pack folder's crop tree, 39 on 2026-11-23) and both `tags/items/botany_pots/` tags
@@ -1070,6 +1092,8 @@ shell n=$(ls $INST/kubejs/data/creativecompat/recipes/botanypots/crop/*.json | w
 look 4 script lines; jar crop recipes = pack folder count, 2 tags
 
 ## CQ-CMP-26 | Corpse skeleton shows a Customizable Elytra elytra's dye and banner (look-check with CQ-CMP-18)
+@family client/input/pack
+@feature publish_readiness
 @group client
 @owner true
 @commands Survival client; craft a Customizable Elytra elytra dyed one color with a banner on the other wing (split wings) and wear it in the Elytra Slot back slot; set `[corpses] skeletonTime = 200`; die; wait for the skeleton; screenshot (F2) from behind; then repeat with a plain vanilla elytra
@@ -1149,6 +1173,8 @@ look (with the CQ-CMP-18 shots; owner review 2026-11-28: the skeleton shots now 
 
 @@section 5
 @@title SQ-CMP Compat and Common naming, 2026-11-23 ([creative_compat.md](../creative_compat.md) 3, TODO `creative-compat-publish #7`, `publish-readiness #6`; [plan_ready_now_1123.md](../plan_ready_now_1123.md) 4)
+@@family server/blocks/farming
+@@feature creative_compat
 @@date 2026-11-23
 @@jars creativecommon creativecompat creativedelight creativebrewing creativeloot
 @@sources feature_writeup/creative_compat.md development/creativeCompat/src/main/java/com/SaintAlfonzo/creativecompat/JeiPageKeys.java development/creativeDelight/src/main/java/com/SaintAlfonzo/creativedelight/compat/CompatRegistrations.java development/creativeBrewing/src/main/java/com/SaintAlfonzo/creativebrewing/compat/WineTooltipEffects.java
@@ -1163,6 +1189,7 @@ look (with the CQ-CMP-18 shots; owner review 2026-11-28: the skeleton shots now 
 @@table
 
 ## SQ-CMP-27 | The four old [jei] page switches carry over into [jei] pagesOff
+@family server/jarsets/pack
 @group A
 @commands Boot 1 (prep writes `seasoningCategory = false`, `canCategories = true`, `potionBucketCategory = true`, `tippedArrowCategory = false`); read `config/creativecompat-common.toml`; restart and read again
 @pass log `[jei] page switches carried over to pagesOff = [seasoning, tipped_arrows]` once; the file has `pagesOff = ["seasoning", "tipped_arrows"]` and none of the four old keys; after the restart no second carry-over line and the list is unchanged
@@ -1219,6 +1246,7 @@ expect verb=state pos=1294,-59,1200 state="?creativedelight:treated_stick_tomato
 reject \[cdevtest\] .*done=0
 
 ## CQ-CMP-30 | JEI grouped pages follow [jei] pagesOff
+@family client/jei/food
 @group client
 @commands Client on the SQ-CMP-27 config (`pagesOff = ["seasoning", "tipped_arrows"]`); open JEI on salt, an empty can, a potion bucket and a tipped arrow; then set `pagesOff = []` and `/reload`
 @pass with the list: no Seasoning or Tipped Arrows page (their recipes on Crafting / Mixing / Spout pages), Canning, Using Cans and Potion Buckets pages shown; with the empty list all six pages shown
@@ -1259,6 +1287,7 @@ look salt_uses_off: no Seasoning page (salt's seasoning crafts on the Crafting /
 do {"macro": "clean_shot_end"}
 
 ## CQ-CMP-31 | Powdered sugar block still shows its slowdown in the WTHIT speed line
+@family client/tooltips/pack
 @group client
 @commands Client; stand inside a placed powdered sugar block (`creativedelight:powdered_sugar_block`) and look at it with WTHIT
 @pass the run speed line shows the 0.43x stuck multiplier (owner, 2026-11-25: 0.43x is correct) as before (StuckInBlock rule registered by Creative Delight)
@@ -1283,6 +1312,7 @@ look the WTHIT run speed line on the powdered sugar block shows the 0.43x stuck 
 do {"macro": "clean_shot_end"}
 
 ## CQ-CMP-32 | A wine still lists its compound effect's parts under When Applied
+@family client/world/food
 @group client
 @commands Client; hover a Vinery wine whose effect is a compound effect (see Creative Common `CompoundEffects`)
 @pass the effect's parts are listed under "When Applied:" as before (Creative Brewing registers `WineTooltipEffects` with `CompoundEffectTooltip.addEffectSource`)
@@ -1303,6 +1333,7 @@ look the parts (Jump Boost and the mid-air jump line) listed under "When Applied
 do {"macro": "clean_shot_end"}
 
 ## CQ-CMP-33 | Ancient corpses keep their names; mixed jars and the Sample Syringe tab unchanged
+@family client/tooltips/food
 @group client
 @commands Client; look at an ancient corpse (`/locate` or SQ-LOOT-07's setup); put two cookie-family items in one Supplementaries jar; open the JEI world tab Sample Syringe
 @pass the corpse reads "Ancient Corpse" (or "Ancient Remains") in the kill reply and in the WTHIT tooltip name (shots); the two cookies share the jar (Creative Delight's `jar_family/` tags still count); the Sample Syringe tab shows the syringe as icon and catalyst
@@ -1354,6 +1385,8 @@ do {"macro": "clean_shot_end"}
 
 @@section 6
 @@title SQ-CMP Item Trash Can screen, 2026-11-23 ([creative_compat.md](../creative_compat.md) 1, TODO `storage-and-item-loss #17`; [plan_ready_now_1123.md](../plan_ready_now_1123.md) 8, R1)
+@@family client/screens/food
+@@feature creative_compat
 @@date 2026-11-23
 @@jars creativecompat
 @@sources feature_writeup/creative_compat.md development/creativeCompat/src/main/java/com/SaintAlfonzo/creativecompat/mixin/TrashCansItemCanUseMixin.java development/creativeCompat/src/main/java/com/SaintAlfonzo/creativecompat/compat/TrashCanScreen.java
@@ -1365,6 +1398,7 @@ do {"macro": "clean_shot_end"}
 @@text
 @@table
 ## SQ-CMP-34 | Trash Cans mixin applies; hopper insertion into the Item Trash Can still deletes
+@family server/blocks/food
 @group A
 @commands `grep TrashCansItemCanUseMixin logs/debug.log`; a hopper holding 5 cobblestone and 3 apples on top of `trashcans:item_trash_can`; wait 3 s; `/cdevtest inv` the hopper and `/cdevtest items` around it
 @pass the mixin applies from creativecompat.mixins.json with no error; after the wait the hopper is empty and no item entity lies near the can
@@ -1501,6 +1535,8 @@ look item_can_sneak: the mod's own filter screen (one item filter slot, whitelis
 
 @@section 7
 @@title SQ-CMP Trash Cans absent, 2026-11-23 ([creative_compat.md](../creative_compat.md) 1, TODO `storage-and-item-loss #17`; split from section 6 on 2026-11-24 for its own boot)
+@@family server/jarsets/food
+@@feature creative_compat
 @@date 2026-11-23
 @@jars creativecompat
 @@sources feature_writeup/creative_compat.md development/creativeCompat/src/main/java/com/SaintAlfonzo/creativecompat/mixin/TrashCansItemCanUseMixin.java development/creativeCompat/src/main/java/com/SaintAlfonzo/creativecompat/compat/TrashCanScreen.java
@@ -1528,6 +1564,8 @@ look first shell line 0 (no Trash Cans jar), second 0 (no mixin or Trash Cans cl
 
 @@section 8
 @@title SQ-CMP Switched-off [mixins] keys without Snow! Real Magic, 2026-11-24 ([creative_compat.md](../creative_compat.md) 3, TODO `creative-compat-publish #2`; moved from section 4, [snow_real_magic.md](../snow_real_magic.md) R3)
+@@family server/jarsets/worldgen
+@@feature creative_compat snow_real_magic
 @@date 2026-11-24
 @@jars creativecommon creativecompat
 @@sources feature_writeup/creative_compat.md development/creativeCompat/src/main/java/com/SaintAlfonzo/creativecompat/compat/CompatMixinPlugin.java development/creativeCompat/src/main/java/com/SaintAlfonzo/creativecompat/surface/FallingLayers.java
@@ -1564,6 +1602,8 @@ look no cast errors; snow layer stayed; first shell line 0 (no Snow! Real Magic 
 
 @@section 9
 @@title SQ-CMP Neutral jar: pack tuning in the pack folder, Nether fog switch, mixin helper moved, 2026-11-25 ([creative_compat.md](../creative_compat.md) 3, TODO `creative-compat-publish #13`, `#25`)
+@@family server/data/farming
+@@feature creative_compat
 @@date 2026-11-25
 @@jars creativecommon creativecompat
 @@sources feature_writeup/creative_compat.md development/creativeCompat/src/main/java/com/SaintAlfonzo/creativecompat/CompatConfig.java development/creativeCompat/src/main/java/com/SaintAlfonzo/creativecompat/corpse/LooseAdditionalItems.java kubejs/server_scripts/other/botany_pots.js kubejs/server_scripts/other/flowers.js kubejs/server_scripts/tags/flower_tags.js
@@ -1600,6 +1640,7 @@ shell unzip -Z1 mods/creativecompat-1.0.0.jar | grep -cE "data/creativecompat/ku
 look 3 script lines (one each); the jar line prints 0
 
 ## SQ-CMP-40 | No mixin-package helper class; the Nether fog section and class are gone
+@family server/nether/load
 @group A
 @commands Boot 1; list the jar's mixin package and fog class; read `config/creativecompat-common.toml` for `[nether_fog]` and `[immersive_portals.fog.nether]`
 @pass no `mixin/...$...` class in the jar; `com/SaintAlfonzo/creativecompat/corpse/LooseAdditionalItems.class` present; no `NetherFogColour` class; no `[nether_fog]` section in the config after the boot; `[immersive_portals.fog.nether]` present; no `IllegalClassLoadError` in the log
@@ -1615,6 +1656,7 @@ bootreject IllegalClassLoadError
 look the jar lines print 0, 1, 0; the config lines print 0, 1
 
 ## CQ-CMP-41 | Nether fog: each biome its own color, through a Nether portal too
+@family client/world/worldgen
 @group client
 @owner true
 @commands Creative client, pack config; `/execute in minecraft:the_nether run tp @s 0 70 0`, then a warped forest (`/locate biome minecraft:warped_forest`, tp there); screenshot each; back in the Overworld, a 4x5 obsidian frame lit with Dark Fire; look through the portal from 6 blocks (a stone platform at y 100: the capture world is a void world); screenshot
@@ -1663,6 +1705,7 @@ look fog_start and fog_warped: each its own biome's fog color, the warped forest
 do {"macro": "clean_shot_end"}
 
 ## CQ-CMP-42 | Corpse Additional Items opens without IllegalClassLoadError
+@family client/world/gear
 @group client
 @commands Capture client: summon a corpse with 3 diamonds (loose) and a curio ring in its additional items, open it, open Additional Items, take the diamonds, close
 @pass the page opens and shows only the diamonds; they reach the inventory; no `IllegalClassLoadError` or `LooseAdditionalItems` error in `logs/latest.log`
@@ -1699,6 +1742,8 @@ reject IllegalClassLoadError|LooseAdditionalItems.*(Error|Exception)
 
 @@section 10
 @@title SQ-CMP Compat fills its tags itself; Cozy changes only with Creative Delight, 2026-11-28 ([creative_compat.md](../creative_compat.md), TODO `creative-compat-publish #27`, owner ruling N3)
+@@family server/worldgen/features
+@@feature creative_compat
 @@date 2026-11-28
 @@jars creativecommon creativecompat
 @@sources feature_writeup/creative_compat.md kubejs/data/creativecompat/kubejs/tags/blocktags.js kubejs/assets/creativecompat/kubejs/names.js development/creativeCompat/src/main/java/com/SaintAlfonzo/creativecompat/CreativeCompat.java
@@ -1738,6 +1783,7 @@ expect verb=tag kind=block tag=creativecompat:sinking n=\d+ ids=.*minecraft:hone
 look each tag line lists the vanilla blocks named in the pass cell
 
 ## SQ-CMP-44 | full pack: the moved tier tags hold what they held before the move
+@family server/data/pack
 @group A
 @commands Boot 1; read all 28 surface tiers and `creativecompat:vein_undo_denied`; compare each count with the last dump (`kubejs/exported/tags/block_tags.json`, taken before the move)
 @pass every tier and the deny tag have the dump's member count, or a difference that a later pack change explains (name it); `t.overlaps` logs no new `BlockRunner tier` overlap; no KubeJS script error

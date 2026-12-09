@@ -2,12 +2,15 @@
 pace 1
 
 ## RELOAD | /reload for the zp9 probe fix
+@family server/setup
 > reload
 sleep 45
 > zp9 nothing
 waitlog \[zp9\] unknown subcommand nothing 120
 
 ## SQ-FDI-04 | (rerun, probe describe fixed) eat out of each lunchbox tier: the food is tasted in both books, the lunchbox is not; one queue entry per bite
+@family server/blocks/food
+@feature food_dictionary
 > pbot spawn fd5 18 -60 1000 minecraft:overworld survival
 sleep 3
 > clear fd5
@@ -62,6 +65,8 @@ look per box: the food line carrotHas=true applepieHas=true, the lunchbox line c
 
 
 ## SQ-FDI-04x | isolate the netherite box: netherite with cooked beef (a food the other boxes passed), golden box with pumpkin pie
+@family server/blocks/food
+@feature food_dictionary
 > pbot spawn fd6 22 -60 1004 minecraft:overworld survival
 sleep 3
 > clear fd6
@@ -82,6 +87,8 @@ waitlog \[zc4\] sol fd6 20
 look netherite + beef: beef tasted in both? golden + pumpkin pie: pie tasted in both?
 
 ## SQ-BREED-01 | breeding dump: Animal.isFood x every item, flower blocks and the F-B7 candidates by class
+@family server/blocks/mobs
+@feature breeding_audit
 > zp9 breed
 waitlog \[zp9\] breed done 900
 shell ls -l kubejs/exported/breeding_dump.json; python3 -c "import json;d=json.load(open('kubejs/exported/breeding_dump.json'));print('animals',len(d['animals']),'flowers',len(d['flowers']),'cands',len(d['candidates']))"

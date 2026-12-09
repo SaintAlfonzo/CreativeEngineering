@@ -10,6 +10,8 @@
 
 @@section 1
 @@title r1206cs snow server rows, superflat (S1 to S4 of plan_cold_sweat.md)
+@@family server/player/gameplay
+@@feature blockrunner snow_real_magic
 @@phase server
 @@date 2026-12-06
 @@reviewed 2026-12-06
@@ -19,6 +21,7 @@
 @@table world
 
 ## SRM-01 | Boot with Snow! Real Magic: the mixins apply, Serene Seasons keeps its melt
+@family server/load/gameplay
 @group A
 @commands boot 1; grep the boot log
 @pass `SereneSeasons detected. Overriding melting behavior.`; the Calendar `Snow! Real Magic loaded: Serene Seasons still melts snow and ice` line; the Elements (or Compat) `Snow! Real Magic loaded: snow layers melt by its rules` line; no injection failure
@@ -35,6 +38,7 @@ bootreject Snow! Real Magic's Serene Seasons callback not found
 expect verb=season biome=minecraft:snowy_plains type=\S+
 
 ## SRM-12 | Spring: Serene Seasons melts ice and a snowy poppy; a sea lantern does not melt snow in winter
+@family server/blocks/gameplay
 @group A
 @commands Calendar MID_SPRING, open ice and a snowy poppy, 60 s at randomTickSpeed 1000; MID_WINTER, a snowy poppy beside a sea lantern 30 s at 300
 @pass spring: the ice is water and the poppy is left; winter: the snowy poppy stays snow
@@ -131,6 +135,7 @@ look SRM-07: the snowy-bush lane: no stop-and-go in the moveto ticks (the old 0.
 reject (\[cdevtest\] .*(done=0|error=)|Unknown (item|block|block type|entity)|Incorrect argument for command|Unknown or incomplete command|That position is not loaded|No player was found)
 
 ## SRM-17 | A snow-topped oak stair walks like wood: the BlockRunner modifier equals a plain oak stair's
+@family server/blocks/gameplay
 @group A
 @commands a plain oak stair and a snow-topped one (`snowrealmagic:stairs{Block:"minecraft:oak_stairs"}`), a bot spawned on each, BlockRunner modifier read
 @pass both bots read the same nonzero BlockRunner modifier (Wood 1.10x); WTHIT "Wood 1.10x" is the client half (snow_client.qb SRM-30)
@@ -505,6 +510,7 @@ look BR-104: jump climbs back at 0.1176 a tick (no bot jump verb; owner or clien
 reject (\[cdevtest\] .*(done=0|error=)|Unknown (item|block|block type|entity)|Incorrect argument for command|Unknown or incomplete command|That position is not loaded|No player was found)
 
 ## BR-105 | A snow block stays solid: a bot stands on it at its top, an item rests on top; it is in the sinking tag
+@family server/entities/gameplay
 @group A
 @commands a snow block floor; a bot spawned on it, y read; an item dropped on it, y read; `cdevtest tagsof minecraft:snow_block`
 @pass bot y -60 and item y -60.0 (full collision); block tags hold `creativecompat:sinking`; the 2 px view sink is the client half (snow_client.qb BR-105c)
@@ -534,6 +540,7 @@ expect has the following entity data: -60\.0d
 reject (\[cdevtest\] .*(done=0|error=)|Unknown (item|block|block type|entity)|Incorrect argument for command|Unknown or incomplete command|That position is not loaded|No player was found|Found no elements matching)
 
 ## BR-106 | Warm clothing tags: the audited items and mobs are freeze immune, sun hats and metal are not
+@family server/data/gameplay
 @group A
 @commands `cdevtest tag item minecraft:freeze_immune_wearables`, `cdevtest tag entity minecraft:freeze_immune_entity_types`
 @pass items hold leather boots, wardrobe:fox_hat_helmet, immersive_armors:robe_chestplate and robe_boots; not minecraft:iron_helmet, vinery:straw_hat, minecraft:leather; mobs hold goat, sheep, fox, llama; the tooltip and JEI page are the client half (snow_client.qb BR-106c)
@@ -653,6 +660,7 @@ reject verb=state pos=159(10|14),-59,15006 state="?minecraft:snow
 reject (\[cdevtest\] .*(done=0|error=)|Unknown (item|block|block type|entity)|Incorrect argument for command|Unknown or incomplete command|That position is not loaded|No player was found)
 
 ## SRM-37 | Snow recipes: 9 snowballs make a snow block, 3 snow blocks 24 layers, a layer and a snowball craft into each other
+@family server/data/gameplay
 @group A
 @commands `cdevtest makes` for snow block, snow layer and snowball; `cdevtest rdetail` on the pack's snow block recipe
 @pass a creativeelements shaped recipe makes `minecraft:snow_block*1` from 9 snowballs; a creativeelements shaped recipe makes `minecraft:snow*24`; shapeless snowball -> layer and layer -> snowball (each *1); the vanilla `minecraft:snow_block` and `minecraft:snow` recipes are gone; Vintage Improvements' vibrating table makes 1 snowball from a layer
@@ -705,6 +713,7 @@ reject verb=makes id=create_dd:freezing/snow result=
 reject (\[cdevtest\] .*(done=0|error=)|Unknown (item|block|block type|entity)|Incorrect argument for command|Unknown or incomplete command|That position is not loaded)
 
 ## SRM-27 | Falling snow into water turns it to ice about 1 time in 5
+@family server/entities/gameplay
 @group A
 @commands a 10 x 5 still-water pool 4 deep in glass; 50 `snowrealmagic:snow` falling snow entities summoned 20 blocks above, one per column; 10 s; ice in the pool counted (replaced by glass)
 @pass 3 to 20 of the 50 columns turned to ice (20% roll: 10)
@@ -949,6 +958,8 @@ reject (\[cdevtest\] .*(done=0|error=)|Unknown (item|block|block type|entity)|In
 
 @@section 2
 @@title r1206cs snow server rows, snowy plains in a normal world (storms, rain, magma, ice, spawning)
+@@family server/worldgen/weather
+@@feature blockrunner snow_real_magic
 @@phase worldgen
 @@date 2026-12-06
 @@reviewed 2026-12-06

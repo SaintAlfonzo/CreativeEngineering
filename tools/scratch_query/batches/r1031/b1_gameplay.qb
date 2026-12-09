@@ -5,6 +5,7 @@
 pace 2
 
 ## SQ-B1-BOOT | boot clean, bot up
+@family server/setup
 bootexpect Done \(
 bootreject (Mixin apply failed|InvalidInjectionException).*(creativeengineering|creativedelight)
 bootreject \[named_mobs\].*(?i)warn
@@ -13,6 +14,7 @@ bootreject \[named_mobs\].*(?i)warn
 expect ceperfbot ok
 
 ## SQ-GF31-04 | fresh world: next year is Year 2 at the first Early Spring (TI-37 server half, new row)
+@family server/load/food
 > cetime date
 > cetime date next year
 > cetime date
@@ -20,6 +22,8 @@ expect Year 2, Early Spring, day 1
 > cetime date reset
 
 ## SQ-TD-01 | reset
+@family server/load/gameplay
+@feature time
 > cetime date
 # units are singular (day, month, season, year): `40 days` is refused (TI-32 and the queue wrote days)
 > cetime date add 40 day
@@ -31,6 +35,8 @@ expect The time is [0-9]{1,2}$
 expect (?i)early spring
 
 ## SQ-TD-02 | next / previous / restart
+@family server/load/gameplay
+@feature time
 > cetime date next month
 > cetime date
 > cetime date next month
@@ -50,6 +56,8 @@ expect Early Spring, day 4
 look order of the /cetime date answers: Mid Spring, Late Spring, Early Summer day 1 6:00 am, Early Spring day 1, Early Spring day 4, Early Spring day 1
 
 ## SQ-TD-03 | set an exact date, no double step
+@family server/load/gameplay
+@feature time
 > cetime date set 3 mid_autumn 5 7:30 pm
 > cetime date
 > season
@@ -60,6 +68,8 @@ count Mid Autumn, day 5 >= 2
 expect (?i)mid autumn
 
 ## SQ-TD-04 | wine clock follows
+@family server/load/gameplay
+@feature time
 > wine clock set 0 days
 > cetime date add 1 month
 > wine time
@@ -69,9 +79,13 @@ reject (?i)WARN.*(VintageClock|wine)
 look wine time reads 8 days after the forward step and about 0 after the backward one; the chat line "wine clock moved back" goes to the console too
 
 ## SQ-TD-05 | every /cetime date change is logged
+@family server/load/gameplay
+@feature time
 shell test "$(grep -c "\[time\] /cetime date" logs/latest.log)" -ge 8
 
 ## SQ-NM-01 | naturally spawned cows, sheep, pigs get names (chance 1.0)
+@family server/worldgen/features
+@feature names
 > execute positioned 3000 70 3000 run locate biome minecraft:plains
 waitlog nearest minecraft:plains is at 300
 capture PL is at \[(-?\d+), (~|-?\d+), (-?\d+)\]
@@ -87,17 +101,23 @@ expect creativeengineering:named_mob": 2b
 look every cow/sheep/pig answer is a name ("has the following entity data"); rabbits "Found no elements"; no animals at all = locate plains from another far origin
 
 ## SQ-NM-02 | command spawns never roll
+@family server/entities/interface
+@feature names
 # a failed `data get` inside `execute as` prints nothing: tag the cow and read it directly
 > execute at qa run summon minecraft:cow ~ ~ ~ {Tags:["qnm2"]}
 > data get entity @e[tag=qnm2,limit=1] CustomName
 expect Found no elements matching CustomName
 
 ## SQ-NM-03 | a named cow dies cleanly
+@family server/load/interface
+@feature names
 > execute at qa run kill @e[type=minecraft:cow,limit=1,sort=furthest,distance=..96]
 reject (?i)NamedMobs.*(exception|error)
 expect (?i)named entity|died|was killed
 
 ## SQ-MG-18 | no chimpanzees in a jungle; gorillas forage Neapolitan bananas
+@family server/worldgen/features
+@feature item_merges
 > execute positioned 0 70 0 run locate biome minecraft:jungle
 waitlog nearest minecraft:jungle is at 300
 capture JG is at \[(-?\d+), (~|-?\d+), (-?\d+)\]
@@ -130,6 +150,8 @@ look at least one neapolitan:banana among the item ids or hands; banana_stalk co
 sleep 3
 
 ## SQ-MG-19 | sugar gliders drop Neapolitan bananas
+@family server/entities/food
+@feature item_merges
 > execute at qa run summon alexsmobs:sugar_glider ~1 ~ ~1
 > execute at qa run summon alexsmobs:sugar_glider ~-1 ~ ~1
 > execute at qa run summon alexsmobs:sugar_glider ~1 ~ ~-1
@@ -149,6 +171,8 @@ look at least one neapolitan:banana among the item ids or hands; banana_stalk co
 sleep 3
 
 ## SQ-CS-09 | Fruits Delight apple sapling merges into Vinery's; no Fruits Delight apple trees
+@family server/worldgen/features
+@feature crops
 > give qa fruitsdelight:apple_sapling
 > data get entity qa Inventory
 > execute positioned 0 70 0 run locate biome minecraft:flower_forest
@@ -162,6 +186,8 @@ bootexpect \[itemMerges\]
 look the inventory shows the Vinery apple sapling id; the leaves count is 0; the [itemMerges] boot line count includes the creativedelight pairs
 
 ## CQ-FF-01 | firefly bushes in savanna, shrubland, brushland, mangrove and orchid swamps
+@family client/world/food
+@feature food_families
 > execute positioned 0 70 0 run locate biome minecraft:savanna
 waitlog nearest minecraft:savanna is at 300
 capture SV is at \[(-?\d+), (~|-?\d+), (-?\d+)\]
@@ -201,6 +227,8 @@ look all five counts above 0
 sleep 3
 
 ## SQ-PF16-03 | an underground bee hovers while no player is near
+@family server/perf
+@feature perf
 > tp qa {PL1} 150 {PL3}
 sleep 10
 > fill {PL1-4} 20 {PL3-4} {PL1+4} 24 {PL3+4} minecraft:air
@@ -223,6 +251,8 @@ sleep 5
 look reads 1-2 differ (qa near), reads 3-4 equal (qa 128 blocks above, same chunk, still entity-ticking), reads 5-6 differ
 
 ## SQ-MCL-05 | forced level 2: no new monster more than 32 blocks above or below the player
+@family server/perf
+@feature perf
 # needs [perf] mobCapForceLevel = 2 set in the toml BEFORE the boot (a running server does not reload the toml);
 # run on its own restart (A2: after a2_variants; B1: on the B1b boot), then set it back to -1
 > pbot spawn qm {PL1} 120 {PL3} minecraft:overworld survival
@@ -238,6 +268,8 @@ look every monster Y within 32 of qm's Y; qm stands in plains over caves
 > time set noon
 
 ## SQ-UC-02 | acan coral grows in a warm ocean, dead one does not
+@family server/worldgen/biomes
+@feature fixes_compat
 > execute positioned 0 70 0 run locate biome minecraft:warm_ocean
 waitlog nearest minecraft:warm_ocean is at 300
 capture WO is at \[(-?\d+), (~|-?\d+), (-?\d+)\]
@@ -263,6 +295,8 @@ sleep 240
 look counts 1-4 above 0 in total (about 2.9 growths expected); counts 5-7 all 0
 
 ## SQ-UC-03 | prismarine coral grows in a cold ocean; elder prismarine and acan do not
+@family server/worldgen/biomes
+@feature fixes_compat
 > execute positioned 0 70 0 run locate biome minecraft:cold_ocean
 waitlog nearest minecraft:cold_ocean is at 300
 capture CO is at \[(-?\d+), (~|-?\d+), (-?\d+)\]
@@ -289,6 +323,8 @@ sleep 240
 look counts 1-3 above 0 in total; counts 4-7 all 0
 
 ## SQ-UC-02c | acan vs vanilla brain coral side by side (control for SQ-UC-02; added 10-31)
+@family server/blocks/gameplay
+@feature fixes_compat
 > tp qa {WO1} 70 {WO3+10}
 sleep 15
 > fill {WO1-8} 54 {WO3+7} {WO1+14} 60 {WO3+13} minecraft:water
@@ -315,6 +351,8 @@ look acan total (first three) about the brain total (last three); brain above 0 
 sleep 3
 
 ## SQ-IWF-02 | grass, flowers and leaf piles grow (fast path on; repeated on boot B1b with it off)
+@family server/perf
+@feature perf
 > tp qa {PL1} 150 {PL3}
 sleep 20
 > fill {PL1-8} 160 {PL3-8} {PL1+8} 160 {PL3+8} minecraft:grass_block
@@ -333,6 +371,8 @@ sleep 60
 look grass/tall grass above 0 on the floor and leaf piles above 0 (about 10 expected: 72 leaves x 1000/4096 x 1200 x 0.0005); leaves still about 72 (the log keeps them from decaying, so the piles come from IW's block-tick growth, the fast path, not from decay); record the numbers for B1b
 
 ## SQ-IWF-03 | snowy stone or icicles in a snowy biome in thunder
+@family server/perf
+@feature perf
 > execute positioned 0 70 0 run locate biome minecraft:snowy_plains
 waitlog nearest minecraft:snowy_plains is at 300
 capture SN is at \[(-?\d+), (~|-?\d+), (-?\d+)\]

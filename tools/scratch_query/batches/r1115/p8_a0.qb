@@ -4,12 +4,16 @@
 pace 1
 
 ## SQ-QN-00 | config read: Quark statics nerfMending and enableDimensionLockedElytra false
+@family server/blocks/interface
+@feature loading_tips_audit
 shell grep -nE '"Nerf Mending"|"Enable Dimension Locked Elytra"' config/quark-common.toml
 > zqn state
 waitlog \[zqn\] done 20
 expect \[zqn\] state nerfMending false enableDimensionLockedElytra false
 
 ## SQ-QN-01 | Mending repairs from XP orbs (bot, survival)
+@family server/entities/interface
+@feature loading_tips_audit
 > pbot spawn qn 105 -60 105 minecraft:overworld survival
 sleep 2
 > xp set qn 0 points
@@ -27,6 +31,8 @@ expect \[zqn\] hand qn minecraft:diamond_pickaxe damage [0-4]\d\d
 look damage after the orb below 500 (Mending: 2 durability per point, 50 points = 100 durability); xpTotal under 50
 
 ## SQ-QN-02 | Overworld elytra: the start-fall-flying packet path starts and keeps gliding
+@family server/data/interface
+@feature loading_tips_audit
 > item replace entity qn armor.chest with minecraft:elytra
 > item replace entity qn weapon.mainhand with minecraft:air
 > tp qn 105 240 105

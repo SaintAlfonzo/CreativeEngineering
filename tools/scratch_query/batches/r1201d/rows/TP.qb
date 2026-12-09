@@ -4,6 +4,8 @@
 
 @@section 1
 @@title SQ-TP Tempad port phase 1: core Tempad, chronons, timedoors, three apps, 2026-11-07 ([immersive_portals.md](../immersive_portals.md) 2.1.1, member notes `development/creativeCompat/members/tempad/PORT_NOTES.md` 9)
+@@family server/player/gameplay
+@@feature immersive_portals
 @@date 2026-11-07
 @@jars creativecompat tempad
 @@sources feature_writeup/immersive_portals.md
@@ -16,6 +18,7 @@
 @@text
 @@table
 ## SQ-TP-01
+@family server/load/gameplay
 @group A
 @commands boot with the donor present; second boot with `tempad_upstream/` renamed away
 @pass first boot reaches `Done (`, no `tempad` errors in latest.log, `/datapack list` shows `tempad_upstream_data`; second boot stops with a message naming `tempad_upstream/` and the jar
@@ -28,6 +31,7 @@ sleep 2
 expect tempad_upstream
 look shell output errlines=0 (no tempad error lines); the second boot (tempad_upstream/ renamed away) is its own boot: its latest.log must stop with a message naming tempad_upstream/ and the jar
 ## SQ-TP-02 | phase 1 recipes, forge tags, new-location upgrade absent
+@family server/jarsets/gameplay
 @group A
 @commands `/cdevtest rdetail tempad:tempad`, the same for `chronon_cell`, `chronon_battery`, `chronon_generator`, `chronometer`, `time_steel_shaped`; `/cdevtest rdetail tempad:upgrades/new_location`
 @pass each recipe loads with `forge:` tags (ender pearls, quartz, tinted glass); the new-location upgrade recipe is absent while `require_location_upgrade=false`
@@ -115,6 +119,7 @@ reject verb=\S+ .*done=0
 look the bot walked through the Far East door (player x near 30.5)
 
 ## SQ-TP-03 | locations and Teleport app after a restart
+@family server/jarsets/gameplay
 @group A
 @commands `/give` a Tempad and a Creative Chronometer; use the Tempad; save a location with the New Location app; restart; open Teleport
 @pass the Teleport app opens; the location is listed after the restart
@@ -140,6 +145,7 @@ waitlog \[ztp\] menu 20
 expect \[ztp\] menu tempad:teleport
 reject verb=\S+ .*done=0
 ## SQ-TP-05 | pinned location + default macro, after restart and after a death
+@family server/jarsets/gameplay
 @group A
 @commands pin a location, set it as default macro in Settings, shift-use the Tempad; die and respawn, shift-use again
 @pass the macro opens a door to the pinned location both times
@@ -186,6 +192,7 @@ count \[ztp\] door minecraft:overworld .* target minecraft:overworld \(30\.5, -6
 look perfBot relogs a dead bot (no PlayerEvent.Clone): the death half covers save/load only; Clone (copyFrom) needs a client death (CQ note)
 
 ## SQ-TP-06 | require_location_upgrade = true
+@family server/jarsets/gameplay
 @group A
 @commands set `require_location_upgrade = true` in `tempad-common.toml`, restart; open the Tempad without and with the upgrade (craft it into the Tempad)
 @pass New Location is missing without the upgrade, present with it; the upgrade item is in the creative tab and has its recipe
@@ -222,6 +229,7 @@ edit sed -i -E 's/^(require_location_upgrade[[:space:]]*=[[:space:]]*).*/\1false
 restart
 
 ## SQ-TP-07 | chronon generator charges a carried Tempad
+@family server/blocks/gameplay
 @group A
 @commands put a Chronon Generator and a Tempad in the inventory, wait 2 minutes
 @pass the Tempad's chronon count rises
@@ -410,6 +418,7 @@ reject \[ztp\] (error|unknown subcommand)
 reject verb=\S+ .*done=0
 
 ## SQ-TP-10 | phase 2 recipes and items
+@family server/data/gameplay
 @group A
 @commands phase 2: `/cdevtest rdetail` card_cheap, card_expensive, location_card_clean, card_wallet, location_broadcaster, screening_device, player_teleport_upgrade; `/give` each of the four items; check creative tab order
 @pass every recipe loads (card wallet with `forge:leather`); no `tempad` recipe or tag errors in latest.log; tab: card and wallet first, broadcaster after chronon generator, screening device before creative chronometer
@@ -739,6 +748,7 @@ reject \[ztp\] (error|unknown subcommand)
 reject verb=\S+ .*done=0
 
 ## SQ-TP-17
+@family client/world/gameplay
 @group client + server (pair)
 @commands dedicated server with a joined client (`qrun.py pair`): the five Tempad blocks in view, a workstation placed and the twister used by the client
 @pass server reaches `Done (` with no client-class errors (projector arm pose, marker tooltip, s2c packets 18-20)
@@ -778,6 +788,7 @@ look the five blocks are drawn
 @fails `MetronomeScreen`, `TimeTwisterScreen`, `TimelineScreen` / `TimelineWidget`, `ModKeybinds`
 @superseded hand check in feature_writeup/testing/user_checks.md
 ## SQ-TP-18
+@family server/data/gameplay
 @group A
 @commands phase 4: boot with Curios, FTB Teams and WTHIT; second boot with the three jars moved out; `/cdevtest rdetail` knowledge_projector, knowledge_repository_upgrade, upgrades/knowledge_repository
 @pass both boots reach `Done (` with no tempad compat errors or ClassNotFound; recipes load; debug log drops `data/tempad/curios/` but keeps `data/curios/tags`
@@ -898,6 +909,8 @@ reject verb=\S+ .*done=0
 
 @@section 2
 @@title SQ-TP Tempad port: upstream bug fixes and whole-mod checks, 2026-11-07 ([immersive_portals.md](../immersive_portals.md) 2.1.1, TODO `gameplay/tnt-and-portal #9`, member notes `development/creativeCompat/members/tempad/PORT_NOTES.md` 6.12, 6.16.15)
+@@family server/jarsets/gameplay
+@@feature immersive_portals
 @@date 2026-11-07
 @@jars creativecompat tempad
 @@sources feature_writeup/immersive_portals.md
@@ -973,6 +986,7 @@ reject \[ztp\] (error|unknown subcommand)
 reject verb=\S+ .*done=0
 
 ## SQ-TP-22
+@family server/blocks/gameplay
 @group A
 @commands fixes 2 and 2b: `qrun.py toml` `tempad-common.toml` `allow_intradimensional_travel=false`, restart, Teleport to a same-dimension location; set it back, add a scratch datapack tag `data/tempad/tags/dimension_type/intradimensional_travel_not_supported.json` with `minecraft:overworld`, `/reload`, try again; set `allow_interdimensional_travel=false`, try a Nether location; give the scratch tag file to `leaving_not_supported` and then `entering_not_supported` and try the Nether location each time
 @pass no door opens in any of the five cases, chronons unchanged; latest.log has no exception; the message text is checked in CQ-TP-12
@@ -1038,6 +1052,7 @@ reject \[ztp\] (error|unknown subcommand)
 reject (?i)exception.*tempad
 look if the first two cases open a door (message none), the config watcher missed the in-place write: rerun them with the toml set before a boot (r1107tp a4 / a5)
 ## SQ-TP-23
+@family server/player/gameplay
 @group A
 @commands an east-facing door to a location saved facing north; an item flies into it
 @pass the item leaves the exit door moving north
@@ -1092,6 +1107,7 @@ reject verb=\S+ .*done=0
 @superseded checked in SQ-TP-37
 
 ## SQ-TP-26
+@family server/player/gameplay
 @group A
 @commands a stack of 64 items and a minecart go through one same-dimension door
 @pass both arrive whole, none is doubled
@@ -1138,6 +1154,7 @@ reject \[ztp\] (error|unknown subcommand)
 reject verb=\S+ .*done=0
 
 ## SQ-TP-27
+@family server/data/gameplay
 @group A
 @commands whole mod: `/cdevtest rdetail tempad:` (every `tempad:` recipe); `/give` every `tempad:` item; check the creative tab; `allow_location_saving=false`, restart, open New Location
 @pass every recipe loads, none with a missing tag; every item has a name (no `item.tempad.` key in a hover on the client, CQ-TP-15); with saving off the New Location app is gone from the app bar (and its hotkey opens nothing)
@@ -1194,6 +1211,7 @@ shell f=config/tempad-common.toml; sed 's/^allow_location_saving = false/allow_l
 reject \[ztp\] (error|unknown subcommand)
 look shell: 0 recipe parse errors; reg n= equals the 21 given items plus any block-only ids; a give count under 21 names a missing item; if apps still lists tempad:new_location the watcher missed the write: set allow_location_saving = false before a boot (r1107tp a4)
 ## SQ-TP-28
+@family server/blocks/gameplay
 @group A
 @commands whole mod: Chronon Cell, Battery and Creative Chronometer: carry a generator with an empty cell, then the charged cell (and a battery) with an empty Tempad; carry the Creative Chronometer and open 5 doors; add `tempad:tempad` to a scratch `tempad:auto_charge_blacklist` tag, `/reload`, carry it with a charged cell
 @pass the cell fills from the generator, then the Tempad fills from the cell / battery (cell drains); Creative Chronometer doors cost nothing and the bar shows infinite; the blacklisted Tempad stays empty
@@ -1348,6 +1366,8 @@ restart
 
 @@section 3
 @@title SQ-TP Tempad port: loot tables, marker anchor id, creative workstation break, 2026-11-07 ([immersive_portals.md](../immersive_portals.md) 2.1.1, TODO `gameplay/tnt-and-portal #10`, `#11`, `#12`, findings in [scratch_run_2026-11-07.md](scratch_run_2026-11-07.md) 1)
+@@family server/player/gameplay
+@@feature immersive_portals
 @@date 2026-11-07
 @@jars creativecompat tempad
 @@sources feature_writeup/immersive_portals.md feature_writeup/testing/scratch_run_2026-11-07.md
@@ -1362,6 +1382,7 @@ restart
 @@text
 @@table
 ## SQ-TP-31
+@family server/data/gameplay
 @group A
 @commands #10 loot tables load: boot; `grep "Tempad upstream data dropped" logs/debug.log`; `/loot spawn 0 -59 10 loot tempad:blocks/<x>` for workstation, timedoor_marker, chronomark, metronome, timedoor_projector; `kill @e[type=item]`
 @pass debug.log names no `loot_table` file (only the NeoForge loot modifier list, the two curios files, advancements); each `/loot spawn` "Dropped 1" of that block; no `Couldn't parse loot table tempad` in latest.log
@@ -1477,6 +1498,7 @@ reject verb=\S+ .*done=0
 @superseded checked in SQ-TP-37
 
 ## SQ-TP-37
+@family server/jarsets/gameplay
 @group A
 @commands a named Timedoor Marker; restart; a bot breaks it, picks it up and places it 16 blocks away; `ztp anchors` after each step
 @pass the anchor id survives the restart, its entry goes with the break and comes back at the new place
@@ -1583,6 +1605,7 @@ reject \[ztp\] (error|unknown subcommand)
 reject verb=\S+ .*done=0
 
 ## SQ-TP-41 | the Tempad macro (item use path) opens a door and starts the 40-tick cooldown; a second use during it opens nothing
+@family server/blocks/gameplay
 @group A
 @commands Bot with a Tempad and 6000 chronons saves a location, pins it, sets the pinned-location macro; `/ztp macro` twice at once, then again after 45 ticks
 @pass first macro: a door to the pinned location (a linked pair of timedoor entities, one with original true and one with false: `doors total 2`), `[ztp] cd true`; second macro at once: still `doors total 2`; after the cooldown: a second door (API opens through `/ztp open` also start the cooldown, owner ruling 2026-11-18, SQ-TP-04)
@@ -1635,6 +1658,8 @@ look the macro reply lines; the pinned id in the settings reply
 
 @@section 4
 @@title SQ-TP Tempad fixes: chronometers, timeline time, marker screen, 2026-11-18 ([plan_bugfix_1117.md](../plan_bugfix_1117.md) A4 to A6, TODO `gameplay/tnt-and-portal #29`, `#31`)
+@@family server/blocks/gameplay
+@@feature immersive_portals
 @@date 2026-11-18
 @@jars tempad
 @@sources development/backportedTempad/PORT_NOTES.md

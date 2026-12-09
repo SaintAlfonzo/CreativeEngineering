@@ -4,6 +4,8 @@
 
 @@section 1
 @@title SQ-GR felsic sword config and echo pickaxe mining (r1205 row writer C2)
+@@family server/player/gear
+@@feature gear_tuning
 @@date 2026-12-04
 @@jars creativeequipment creativecommon creativedevtools
 @@sources feature_writeup/gear_tuning.md
@@ -39,6 +41,8 @@ look rdetail of the felsic sword assembly: the hammering step repeats 6 times (o
 
 @@section 2
 @@title CQ-GR gear by hand: felsic and dragon armor stats, tooltips, echo tools in JEI, rocket takeoff and air brake (r1205 row writer C2)
+@@family client/jei/gear
+@@feature gear_tuning
 @@date 2026-12-04
 @@jars creativeequipment creativecommon creativedevtools
 @@sources feature_writeup/gear_tuning.md

@@ -4,6 +4,8 @@
 
 @@section 1
 @@title SQ-DNR Oceanic and Ender's donor jars, 2026-11-01 ([creative_delight.md](../creative_delight.md) 36, [ocean_delight.md](../ocean_delight.md) 5.6, [ends_delight.md](../ends_delight.md) 5.3; TODO `creativedelight/framework #3`, `members #6`, `members #9`)
+@@family server/worldgen/biomes
+@@feature creative_delight ends_delight ocean_delight
 @@date 2026-11-01
 @@jars creativedelight
 @@sources feature_writeup/creative_delight.md feature_writeup/ocean_delight.md feature_writeup/ends_delight.md
@@ -22,6 +24,7 @@
 @superseded one-off migration of a 1.1.03 world; no jar set can build one any more
 
 ## SQ-DNR-O-02
+@family server/player/farming
 @group A
 @commands Eat Shrimp Stew, Bowl of Paella, Sea Grape, Sea Grape Juice and Nautilus Juice; use the paella and pufferfish with and without a bowl; knife the sponge cake, then eat from it; bone meal a sea grape plant; brew Awkward + Elder Guardian Eye, then + redstone, + glowstone
 @pass Bowls, bottle and shell come back; Comfort 4:00 (paella), Nourishment 4:00 (shrimp stew) by the pack rule (upstream 5:00), Instant Breath (air full) apply, with blue tooltip lines; no bowl gives "You need a Bowl to eat this."; the empty paella pan is picked up (pan + skillet); a slice drops; bone meal adds a plant; the three Mining Fatigue potions brew and JEI shows them
@@ -196,6 +199,8 @@ look the chorus flame drops as in EDL-01; the fruiting voidpepper_block half (it
 
 @@section 2
 @@title SQ-DNR Oceanic donor jar missing, 2026-11-20 (own failed-boot step; [creative_delight.md](../creative_delight.md) 36, [ocean_delight.md](../ocean_delight.md))
+@@family server/load/food
+@@feature creative_delight ends_delight ocean_delight
 @@date 2026-11-01
 @@jars creativedelight
 @@sources feature_writeup/creative_delight.md feature_writeup/ocean_delight.md feature_writeup/ends_delight.md
@@ -225,6 +230,8 @@ look the wrong-file half ("wrong file ... expected 91fd8842") is not run here: s
 
 @@section 3
 @@title SQ-DNR Ender's donor jar missing, 2026-11-20 (own failed-boot step; [creative_delight.md](../creative_delight.md) 36, [ends_delight.md](../ends_delight.md))
+@@family server/load/food
+@@feature creative_delight ends_delight ocean_delight
 @@date 2026-11-01
 @@jars creativedelight
 @@sources feature_writeup/creative_delight.md feature_writeup/ocean_delight.md feature_writeup/ends_delight.md
@@ -250,6 +257,8 @@ bootreject Done \(
 
 @@section 4
 @@title SQ-DNR Ender's donor jar wrong file, 2026-11-20 (own failed-boot step; [creative_delight.md](../creative_delight.md) 36, [ends_delight.md](../ends_delight.md))
+@@family server/load/food
+@@feature creative_delight ends_delight ocean_delight
 @@date 2026-11-01
 @@jars creativedelight
 @@sources feature_writeup/creative_delight.md feature_writeup/ocean_delight.md feature_writeup/ends_delight.md

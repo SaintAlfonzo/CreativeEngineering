@@ -6,6 +6,8 @@
 pace 2
 
 ## SQ-CCO-05b | IW fast path off: the off line is logged and moss still spreads
+@family server/player/tech
+@feature creative_engineering
 bootexpect (?i)random-tick fast path off
 bootreject (?i)unknown signature|handler not found
 > pbot remove-all
@@ -24,6 +26,8 @@ sleep 60
 look mossy_cobblestone count after 60 s is higher than the first count (growth without the fast path; compare with b2's 1 -> 83)
 
 ## SQ-CCO-08b | Create Gravity with gravityLimitDimensions = false (the mod's own behaviour): control for SQ-CCO-08
+@family server/entities/tech
+@feature creative_engineering
 > kill @e[tag=cco08]
 > execute in minecraft:the_end run forceload add 0 0
 > time set 18000
@@ -44,6 +48,8 @@ pace 2
 look with Common's limit off: does the End zombie fall slower / carry the Low Gravity Biome modifier? If not, Gravity itself does not apply it here and SQ-CCO-08's End half cannot show Common's effect
 
 ## SQ-CCO-16b | [effects] removed = ["minecraft:slowness"]: Slowness refused, Speed applies
+@family server/player/tech
+@feature creative_engineering
 > effect give s5pb1 minecraft:slowness 30 0
 > effect give s5pb1 minecraft:speed 30 0
 > data get entity s5pb1 ActiveEffects

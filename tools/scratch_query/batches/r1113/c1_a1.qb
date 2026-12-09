@@ -22,6 +22,7 @@
 pace 1
 
 ## C1A-00 | setup: forceload, clock, bots, start the four pickling jars (not a queue row)
+@family server/setup
 bootexpect Done \(
 > forceload add 990 990 1100 1100
 > execute in minecraft:the_nether run forceload add 0 0 15 15
@@ -52,6 +53,8 @@ expect ceperfbot|spawned|c1rt
 reject (Unknown (item|block|block type|entity)|Incorrect argument for command|Unknown or incomplete command)
 
 ## SQ-SALT2-08 | an edited salt-common.toml is carried into creativedelight-common.toml once, renamed .moved, not recreated
+@family server/load/food
+@feature salt
 bootexpect \[creativedelight\] config/salt-common.toml carried into config/creativedelight-common.toml \(\d+ values\)
 bootreject could not carry|could not rename
 shell grep -h "salt-common.toml carried" logs/latest.log | cut -c1-300
@@ -60,6 +63,8 @@ shell awk '/^[[:space:]]*\[/{s=$0} s ~ /^[[:space:]]*\[salt\.Evaporation\][[:spa
 look carried line says 19 values; ls shows salt-client.toml and salt-common.toml.moved only, then SALT2-08-FILES-OK; [salt.Evaporation] EvaporationChance = 0.5. Not covered here (client / no probe): a SaltingFoodValues food value in AppleSkin, and a /reload after editing [salt] applying (CQ / client run)
 
 ## SQ-SALT2-05 | Create salting log line; calamari roll mix present; three create__the_salt mixes absent, baconandeggs present
+@family server/jarsets/food
+@feature salt
 kjsexpect \[salt\] Create salting: [1-9]\d{2,} mixes added, [1-9]\d*
 shell grep -h "\[salt\] Create salting" logs/kubejs/server.log logs/latest.log | head -3 | cut -c1-300
 > zq makes rusticdelight:calamari_roll
@@ -71,6 +76,8 @@ reject create__the_salt:[a-z_]*(bone_broth|cooked_rice|tomato_sauce)[a-z_]* ->
 look the makes list has a mixing id (create__the_salt: or the CD salting namespace) making rusticdelight:calamari_roll; the shell line shows N > 100 added and M > 0 removed
 
 ## SQ-CM-33 | (server half) no tag error naming the Storage Delight JEI tag; the tag holds the 140 blocks
+@family server/blocks/farming
+@feature composting
 # id fix: the tag is creativecompat:jei/storage_delight since the 11-09 namespace move (row says creativecommon:)
 bootreject (?i)(error|fail|unknown|invalid|missing).*(creativecompat|creativecommon|creativeengineering):jei/storage_delight
 > zq itemtag creativecompat:jei/storage_delight
@@ -79,6 +86,8 @@ expect itemtag creativecompat:jei/storage_delight \(140\)
 look client half (JEI item list in wood order) stays open: CQ row / client run
 
 ## SQ-SNF-02 | (recheck after the namespace move) the five season recipes, type creativedelight:seasoning
+@family server/blocks/food
+@feature food
 # id fix: serializer creativeengineering:seasoning -> creativedelight:seasoning (row text predates 11-09)
 > zq bytype creativedelight:seasoning
 waitlog \[zq\] bytype creativedelight:seasoning: \d+ 30
@@ -92,12 +101,16 @@ reject shapeless/season/[a-z_]*sugar
 look already PASS 2026-10-26 (queue Run log): this only rechecks it on the current jars
 
 ## SQ-PS-02 | (recheck) powdered sugar is in #forge:sugar
+@family server/blocks/food
+@feature food
 # id fix: creativeengineering:powdered_sugar -> creativedelight:powdered_sugar
 > zq itemtag forge:sugar
 waitlog \[zq\] itemtag forge:sugar 30
 expect itemtag forge:sugar \(\d+\): .*creativedelight:powdered_sugar
 
 ## SQ-MG-16 | (server half) Old and Weathered Cardboard Box made only by washing; weathered box tags
+@family server/blocks/food
+@feature item_merges
 # ids: Old box = design_decor:cardboard_box, Weathered = creativecompat:weathered_cardboard_box (Common item_dict),
 # Dustrial box = dustrial_decor:cardboard_box
 > zq makes design_decor:cardboard_box
@@ -117,6 +130,8 @@ expect block tags of creativecompat:weathered_cardboard_box: .*blockrunner:surfa
 look client half (textures, names, JEI, walking feel, sinking) stays open; the two makes lines are the splashing recipes only
 
 ## SQ-STK-06 | Syrup stacks to 64; 3 cucumbers + 2 zucchini + salt pickle; cabbage cutting gives 4 leaves
+@family server/blocks/food
+@feature stack_sizes
 > zq item rusticdelight:syrup
 waitlog \[zq\] item rusticdelight:syrup 30
 expect item rusticdelight:syrup: .*max stack 64
@@ -129,6 +144,8 @@ expect cabbage_leaves \{farmersdelight:cutting\} -> 4 cabbage_leaf
 look the jar half (3 cucumbers + 2 zucchini + salt in the jar at 1000 -60 1009) is judged in SQ-VTD8-03's check row below
 
 ## SQ-SY-09 | wheat on farmland / Rich Farmland / Fertile Soil: about 1.00 / 1.33 / 1.66 wheat, never above 2; seeds the same
+@family server/blocks/farming
+@feature crop_yields
 # soils: minecraft:farmland, farmersdelight:rich_soil_farmland, Fertile Soil = immersive_weathering:mulch_block (Common dicts)
 > setblock 1010 -61 1020 minecraft:farmland
 > setblock 1012 -61 1020 farmersdelight:rich_soil_farmland
@@ -146,6 +163,8 @@ reject \[syt\] error
 look wheat means about 1.00 / 1.33 / 1.66 (farmland, rich farmland, mulch_block), max 2; wheat_seeds mean the same on all three
 
 ## SQ-SY-10 | carrots on the three soils: about 3.71 / 4.93 / 6.16 per plant
+@family server/blocks/farming
+@feature crop_yields
 > setblock 1016 -61 1020 minecraft:farmland
 > setblock 1018 -61 1020 farmersdelight:rich_soil_farmland
 > setblock 1020 -61 1020 immersive_weathering:mulch_block
@@ -161,6 +180,8 @@ reject \[syt\] error
 look carrot means about 3.71 / 4.93 / 6.16 (farmland, rich farmland, mulch_block); same on every soil = base missing
 
 ## SQ-SY-11 | tobacco and adzuki on the three soils, adzuki also on untilled Rich Soil
+@family server/blocks/farming
+@feature crop_yields
 # tobacco block = the_dirty_stuff:tobacco_seeds, ripe blockstate=7; adzuki = neapolitan:adzuki_sprouts, ripe age=6,
 # flowering=true (soil_yield.js ripe states, loot dump)
 > setblock 1022 -61 1020 minecraft:farmland
@@ -191,6 +212,8 @@ reject \[syt\] error
 look tobacco_leafs means about 6.71 / 8.92 / 11.14; adzuki_beans about 2.50 / 3.33 / 4.15 and 3.33 on rich_soil (the "over" field names the soil)
 
 ## SQ-SY-12 | Ender Crop: same drops on farmland, Rich Farmland and Fertile Soil (not in the soil-yield list)
+@family server/blocks/farming
+@feature crop_yields
 > setblock 1036 -61 1020 minecraft:farmland
 > setblock 1038 -61 1020 farmersdelight:rich_soil_farmland
 > setblock 1040 -61 1020 immersive_weathering:mulch_block
@@ -207,6 +230,8 @@ shell grep -h "\[soil-yield\]" logs/kubejs/server.log logs/latest.log | head -3 
 look ender_pearl (and seed) means equal within noise on the three soils; the shell line's [soil-yield] crop list has no ender_crop
 
 ## SQ-SY-13 | 20000 ripe peanut rolls on farmland: about 10 Magic Peanuts (0.05 %), not about 200
+@family server/blocks/farming
+@feature crop_yields
 > setblock 1042 -61 1020 minecraft:farmland
 > setblock 1042 -60 1020 vintagedelight:peanut_crop[age=7]
 > syt roll 1042 -60 1020 10000 none
@@ -218,6 +243,8 @@ reject \[syt\] error
 look sum the two "vintagedelight:magic_peanut ... total N" values: about 10 (3 to 20 is fine at this n); about 200 = Vintage's 1 % still in force
 
 ## SQ-SALT2-02 | heated water cauldrons at 3, 2, 1 levels evaporate; harvests give 8, 5, 3 salt dust
+@family server/player/food
+@feature salt
 > setblock 1060 -60 1030 minecraft:campfire[lit=true]
 > setblock 1063 -60 1030 minecraft:campfire[lit=true]
 > setblock 1066 -60 1030 minecraft:campfire[lit=true]
@@ -251,6 +278,8 @@ count \[zcount\] entities .*item:vintagedelight:salt_dust == 3
 look the three zcount lines: salt dust x8, x5, x3 in that order (split stacks add up); "Test failed" on a level = the water did not turn into a salt cauldron of the same level (rerun with a longer sleep before judging the loot)
 
 ## SQ-SALT2-03 | water_salt mixing, raw rock salt crushing / milling / hammering, no knife cutting
+@family server/blocks/food
+@feature salt
 > zq rdetail water_salt
 waitlog \[zq\] rdetail matching water_salt: \d+ 30
 > zq rdetail raw_rock_salt_salt
@@ -263,6 +292,8 @@ expect raw_rock_salt_salt\S* \{create:milling\}
 look mixing: heated, 1000 mB water -> 2 salt dust; crushing and milling rdetail+ results 4 salt dust + 1 at 0.5; hammering 4 on the board (tool = Engineer's Hammer) and in the grid; no other farmersdelight:cutting recipe for raw rock salt (knife)
 
 ## SQ-SALT2-04 | raw rock salt block in natural_rough, not soft; Salt Block in soft
+@family server/blocks/food
+@feature salt
 > zq tagsof salt:raw_rock_salt_block
 waitlog \[zq\] block tags of salt:raw_rock_salt_block 30
 > zq tagsof salt:salt_block
@@ -272,6 +303,8 @@ reject block tags of salt:raw_rock_salt_block: .*blockrunner:surface/soft\b
 expect block tags of salt:salt_block: .*blockrunner:surface/soft\b
 
 ## SQ-SALT2-06 | Salt Block melts ice to a water source and snow to air in the overworld; both to air in the Nether
+@family server/nether/blocks
+@feature salt
 # c1rt (overworld) and c1nb (Nether) keep both case sites random-ticking. Vanilla ice only melts by block light > 11
 # (none here), so a change is the salt's.
 > setblock 1080 -59 1040 minecraft:stone
@@ -297,6 +330,8 @@ count Test passed == 4
 look a "Test failed": name which case (order: overworld ice -> water source, overworld snow -> air, Nether ice -> air, Nether snow -> air)
 
 ## SQ-SALT2-07 | butchers: 12 emeralds -> 64 salt dust, 4 uses; never a salt:salt trade
+@family server/entities/food
+@feature salt
 # MCA replaces minecraft:villager (r1103): summon both kinds; a level-1 butcher rolls 2 of its level-1 trades
 pace 0.3
 repeat 12
@@ -314,6 +349,8 @@ reject \[sa\] error
 look every salt-dust offer reads 12 emerald -> 64 salt dust, maxUses 4; none at 0 is not a FAIL if few butchers rolled it (summon more)
 
 ## SQ-VTD8-03 | Pickling Jar strict per slot (a) one batch (b) no batch (c) three batches; with SQ-STK-06's zucchini jar
+@family server/data/food
+@feature display_delight
 # The jars started in C1A-00; pickle time 2400 t: (c) needs 3 x 120 s. This row waits so that 6.5+ min have passed.
 sleep 240
 > data get block 1000 -60 1000 inventory

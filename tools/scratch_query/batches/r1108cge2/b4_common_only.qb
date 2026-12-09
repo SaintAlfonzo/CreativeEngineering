@@ -3,6 +3,8 @@
 pace 2
 
 ## SQ-CGE-15 | Common without Compat: no helper pack, low gravity for every type, Create Gravity's own tags only
+@family server/jarsets/tech
+@feature creative_engineering
 bootreject Mixin apply failed|InvalidMixinException|InjectionError|InvalidInjectionException
 shell grep -E "packs in order" logs/kubejs/startup.log | grep -v "_helpers" | grep -q "creativecommon, startup_scripts" && echo "order ok"
 shell test "$(grep -c '\[ERROR\]' logs/kubejs/startup.log)" = 0 && echo "0 startup errors"

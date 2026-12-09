@@ -4,6 +4,8 @@
 
 @@section 1
 @@title SQ-CBO Creative Brewing with and without its optional dependencies, 2026-11-06 ([creative_brewing.md](../creative_brewing.md) 2.4, 2.5 and 6, [plan_cb_publish.md](../plan_cb_publish.md) M2, TODO `creativebrewing/publish #10`)
+@@family server/jarsets/food
+@@feature creative_brewing
 @@date 2026-11-06
 @@jars creativebrewing creativecommon
 @@sources feature_writeup/creative_brewing.md feature_writeup/old_plans_need_execute/plan_cb_publish.md
@@ -63,6 +65,7 @@ expect verb=potion potion=quark:resilience registered=false
 reject \[cdevtest\] .*done=0
 
 ## SQ-CBO-02 | chain: potion, swap, alcohol, bottling, JEED counts (reference)
+@family server/jarsets/farming
 @group A (chain)
 @commands same boot: `shell grep -h "\[CE potions\]\|\[food values\].*effect swaps\|\[alcohol\] food values\|tipped arrow tipping done\|potion bottling done\|jeed_providers.js:\|\[fluid_jei\]" logs/kubejs/startup.log logs/kubejs/server.log`; `bootreject Lingerification:`; `bootreject registered [0-9]+ dragon-breath`
 @pass record every count (reference for -10 and the single boots); `better_beacons not present - skipping` for long_reach and phantom_bane; `re-added 0 dragon-breath`; no Lingerification line (needs Immersive Engineering); no `[CE potions] mix skipped` or `effect .* not registered` WARN (a guarded mix that still ran); the strong Bad Omen -> `buzzier_bees:strong_luck` mix is only added with Buzzier Bees loaded, so no WARN naming strong_luck here
@@ -91,6 +94,7 @@ shell grep -c "failed and was skipped" logs/kubejs/server.log logs/kubejs/startu
 look the [absent mods] lines name only mods missing from the chain; failure count recorded
 
 ## SQ-CBO-04 | chain: Poison applies, reload with absent-mod config ids
+@family server/jarsets/farming
 @group A (chain)
 @commands same boot: golem check with `minecraft:poison` (the remap list's `from` ids are all absent); `> reload`; `kjsexpect server scripts ready, members on: vinery, brewinandchewin`; checks S script grep again; `> cbo effects`
 @pass Poison applies (`forge:id": "minecraft:poison"`); no `Exception` in `latest.log` after the `reload` line (CBConfig `remap` / `removed` / `categoryOverrides` name absent mods and must be ignored); leaks still 0
@@ -216,6 +220,7 @@ expect verb=potion potion=\S*lava_vision ingredient=minecraft:redstone output="?
 reject \[cdevtest\] .*done=0
 
 ## SQ-CBO-13 | optional: effect remaps and removals
+@family server/jarsets/farming
 @group A (optional)
 @commands golem checks: `neapolitan:agility`, `fruitsdelight:chorus`, `quark:resilience` (remap), then `upgrade_aquatic:restfulness`, `upgrade_aquatic:insomnia`, `alexsmobs:power_down` (removed)
 @pass remaps: `vinery:climbing_effect`, `vinery:teleport`, `alexsmobs:knockback_resistance` in ActiveEffects, the `from` id absent; removed: none of the three in ActiveEffects
@@ -273,6 +278,7 @@ shell awk '/verb=bytype serializer=brewinandchewin:fermenting n=/{on=1;n=0;next}
 reject \[cdevtest\] .*done=0
 
 ## SQ-CBO-15 | optional: Magic Resistance golems and potion bucket dispenser
+@family server/jarsets/mobs
 @group A (optional)
 @commands the SQ-CBA-07 and -08 checks (Magic Resistance golems, potion bucket dispenser)
 @pass as SQ-CBA-07, -08
@@ -336,6 +342,7 @@ waitlog \[cbo\] done 30
 expect effects leaks 0
 
 ## SQ-CBO-18 | optional, both members off
+@family server/jarsets/farming
 @group A (optional)
 @commands boot 2 of the optional step (`@@prep boot=2:` sets `vinery = false`, `brewinandchewin = false`)
 @pass `kjsexpect server scripts ready, members on: $` (both off); no script error; `> cbo effects` leaks 0 (with every optional mod present, member rows off)
