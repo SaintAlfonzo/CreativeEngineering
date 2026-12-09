@@ -10,9 +10,7 @@ minecraft:dead_bush,Dead Bush,Minecraft,biome_signature,"desert, badlands, ashen
 minecraft:coal,Coal,Minecraft,biome_signature,volcanic;mountains,3,common,no,cheap fuel
 minecraft:flint,Flint,Minecraft,biome_signature,gravel_beach;stony_shore;gravel_desert;mountains,5,common,no,gravel areas
 minecraft:gunpowder,Gunpowder,Minecraft,biome_signature,volcanic;desert,2,uncommon,no,creeper drop; mild
-minecraft:magma_cream,Magma Cream,Minecraft,biome_signature,volcanic (terralith:volcanic_crater;volcanic_peaks),1,rare,no,nether-like; also brewing
 minecraft:basalt,Basalt,Minecraft,biome_signature,terralith:basalt_cliffs;volcanic_peaks;caldera,3,uncommon,no,block item; small stone
-create:cinder_flour,Cinder Flour,Create,biome_signature,volcanic;nether-like,2,uncommon,yes,Create material; flagged strong (progression item)
 alexsmobs:cockroach_ootheca,Cockroach Ootheca,Alex's Mobs,biome_signature,infested_caves; volcanic; underground,2,uncommon,no,cockroach loot; cave-ish
 minecraft:bamboo,Bamboo,Minecraft,biome_signature,bamboo_jungle;jungle,5,common,no,signature plant
 minecraft:cocoa_beans,Cocoa Beans,Minecraft,biome_signature,jungle;bamboo_jungle;sparse_jungle;tropical_jungle,4,common,no,jungle crop
@@ -51,17 +49,13 @@ alexsmobs:crocodile_scute,Crocodile Scute,Alex's Mobs,biome_signature,swamp;mang
 alexsmobs:moose_antler,Moose Antler,Alex's Mobs,biome_signature,snowy_taiga;snowy_plains;wintry_forest,1,rare,no,moose spawns
 alexsmobs:gazelle_horn,Gazelle Horn,Alex's Mobs,biome_signature,savanna family,1,rare,no,gazelle spawns
 alexsmobs:froststalker_horn,Froststalker Horn,Alex's Mobs,biome_signature,frozen_peaks;ice_spikes;glacial_chasm,1,rare,no,froststalker spawns
-alexsmobs:elastic_tendon,Elastic Tendon,Alex's Mobs,biome_signature,jungle;mangrove_swamp,1,rare,no,kangaroo/gorilla-style drops unverified
 alexsmobs:ambergris,Ambergris,Alex's Mobs,biome_signature,ocean;beach,1,rare,no,cachalot whale loot; beach wash-up flavor
 alexsmobs:komodo_spit,Komodo Spit,Alex's Mobs,biome_signature,jungle;terralith:amethyst_canyon,1,rare,no,komodo spawns
-alexsmobs:mosquito_larva,Mosquito Larva,Alex's Mobs,biome_signature,swamp;mangrove_swamp,2,uncommon,no,mosquitoes; swampy
-alexsmobs:mosquito_proboscis,Mosquito Proboscis,Alex's Mobs,biome_signature,swamp;mangrove_swamp,1,rare,no,mosquito drop (crimson mosquito spawns 2 nether-like)
 alexsmobs:rocky_shell,Rocky Shell,Alex's Mobs,biome_signature,stony_peaks;stony_shore;mountains,2,uncommon,no,rocky roller drop
 minecraft:amethyst_shard,Amethyst Shard,Minecraft,biome_signature,terralith:amethyst_canyon;amethyst_rainforest;dripstone_caves,1,rare,yes,gem; modest
 minecraft:pointed_dripstone,Pointed Dripstone,Minecraft,biome_signature,dripstone_caves;stony_peaks,3,common,no,stone dripstone
 minecraft:echo_shard,Echo Shard,Minecraft,biome_signature,deep_dark,1,rare,yes,deep dark loot; progression (recovery compass)
 minecraft:sculk,Sculk,Minecraft,biome_signature,deep_dark,1,rare,no,deep dark block
-create_deep_dark:sculk_flour,Sculk Flour,Create Deep Dark,biome_signature,deep_dark,1,rare,yes,Create material
 minecraft:sunflower,Sunflower,Minecraft,biome_signature,sunflower_plains,4,common,no,signature flower
 minecraft:cornflower,Cornflower,Minecraft,biome_signature,flower_forest;plains;meadow,3,common,no,flower
 minecraft:azure_bluet,Azure Bluet,Minecraft,biome_signature,flower_forest;plains;meadow,3,common,no,flower
@@ -73,9 +67,6 @@ minecraft:lilac,Lilac,Minecraft,biome_signature,flower_forest;forest,2,common,no
 minecraft:peony,Peony,Minecraft,biome_signature,flower_forest;forest,2,common,no,flower
 immersive_weathering:azalea_flowers,Azalea Flowers,Immersive Weathering,biome_signature,lush_caves;terralith:sakura_grove,2,uncommon,no,flower item exists
 immersive_weathering:moss_clump,Moss Clump,Immersive Weathering,biome_signature,lush_caves;swamp;jungle,3,common,no,moss
-botania:pink_petal,Pink Petal,Botania,biome_signature,terralith:sakura_grove;sakura_valley;blooming_valley;lavender_forest,3,uncommon,no,petal dye; cherry-like families
-botania:white_petal,White Petal,Botania,biome_signature,flower forests; meadow,3,uncommon,no,petal
-botania:red_petal,Red Petal,Botania,trinket,any flowery,3,uncommon,no,petal; botania core
 hearthandharvest:blue_mum,Blue Mum,Hearth and Harvest,biome_signature,flower biomes,2,uncommon,no,mum flower
 hearthandharvest:sunflower_seeds,Sunflower Seeds,Hearth and Harvest,biome_signature,sunflower_plains;plains,3,common,no,seed snack
 minecraft:wheat_seeds,Wheat Seeds,Minecraft,biome_signature,plains;meadow;savanna,6,common,no,seed
@@ -100,45 +91,25 @@ minecraft:raw_copper,Raw Copper,Minecraft,trinket,mountains;caves,2,uncommon,yes
 minecraft:raw_iron,Raw Iron,Minecraft,trinket,mountains;caves,1,rare,yes,raw ore; skips a mining step
 salt:salt,Salt,Salt,trinket,beach;desert;ocean,3,common,no,salt crystal; also desert
 salt:raw_rock_salt,Raw Rock Salt,Salt,underground,caves,2,uncommon,no,salt ore drop
-geode:celestite_shard,Celestite Shard,Geode,underground,caves,1,rare,yes,gem from geode mod
-geode:galcite,Galcite,Geode,underground,caves,1,rare,yes,geode mod gem
-lightmanscurrency:coin_copper,Copper Coin,Lightman's Currency,trinket,any,3,uncommon,yes,currency; economy impact
-lightmanscurrency:coin_iron,Iron Coin,Lightman's Currency,trinket,any,2,rare,yes,currency; economy impact
-lightmanscurrency:coin_gold,Gold Coin,Lightman's Currency,trinket,any,1,rare,yes,currency; economy impact
-lightmanscurrency:coin_chocolate_copper,Chocolate Copper Coin,Lightman's Currency,trinket,any,3,uncommon,no,edible novelty coin; likely not currency
-lightmanscurrency:ticket_stub,Ticket Stub,Lightman's Currency,trinket,any,3,uncommon,no,worthless stub; fits litter
-lightmanscurrency:golden_ticket_stub,Golden Ticket Stub,Lightman's Currency,trinket,any,1,rare,no,worthless stub
 alexsmobs:shark_tooth,Shark Tooth,Alex's Mobs,trinket,beach;ocean,2,uncommon,no,shark loot
 alexsmobs:cachalot_whale_tooth,Cachalot Whale Tooth,Alex's Mobs,trinket,ocean,1,rare,no,whale loot
 alexsmobs:fish_bones,Fish Bones,Alex's Mobs,trinket,any near water,3,common,no,prior doc listed it unverified; plausible cat find
-heartstone:heartstone,Heartstone,Heartstone,trinket,any,1,rare,yes,unknown power; check before use
 minecraft:honeycomb,Honeycomb,Minecraft,trinket,meadow;flower_forest;forest,3,uncommon,no,bees nearby
 minecraft:cobweb,Cobweb,Minecraft,underground,caves;infested_caves,3,uncommon,no,cave decoration
 alexsmobs:centipede_leg,Cave Centipede Leg,Alex's Mobs,underground,any cave; centipede spawns 132 biomes,2,uncommon,no,"centipede_head spawns in 132 overworld biomes (spawns.json); hostile, but bed-side cat prey is a stretch"
 minecraft:glistering_melon_slice,Glistering Melon Slice,Minecraft,brewing,any,1,uncommon,no,healing potion base
-minecraft:golden_carrot,Golden Carrot,Minecraft,brewing,any,1,uncommon,no,night vision base
 minecraft:sugar_cane,Sugar Cane,Minecraft,brewing,swamp;river;beach;jungle,4,common,no,sugar source
 minecraft:glow_lichen,Glow Lichen,Minecraft,brewing,lush_caves;caves,2,uncommon,no,cave plant
-minecraft:crimson_fungus,Crimson Fungus,Minecraft,brewing,crimson_forest;volcanic,1,rare,no,nether flora
-minecraft:warped_fungus,Warped Fungus,Minecraft,brewing,warped_forest;warped_mesa,1,rare,no,nether flora
-minecraft:soul_sand,Soul Sand,Minecraft,brewing,soul_sand_valley,1,rare,no,nether block
-minecraft:wither_rose,Wither Rose,Minecraft,brewing,any,1,rare,yes,rare flower; effect-grade
+minecraft:crimson_fungus,Crimson Fungus,Minecraft,brewing,the_nether dimension only,1,rare,no,nether flora
+minecraft:warped_fungus,Warped Fungus,Minecraft,brewing,the_nether dimension only,1,rare,no,nether flora
+minecraft:soul_sand,Soul Sand,Minecraft,brewing,the_nether dimension only,1,rare,no,nether block
 minecraft:poisonous_potato,Poisonous Potato,Minecraft,brewing,any farmland,2,common,no,cheap
-alexsmobs:blobfish,Blobfish,Alex's Mobs,fish,deep_ocean;deep_cold_ocean;deep_frozen_ocean;deep_lukewarm_ocean,2,uncommon,no,spawns.json blobfish 4 deep ocean biomes
 oceanic_delight:shrimp,Shrimp,Oceanic Delight,fish,warm_ocean;mangrove_swamp,3,common,no,mantis shrimp spawns 2 biomes; item id verified; drop source unverified
 oceanic_delight:squid_tentacles,Squid Tentacles,Oceanic Delight,fish,ocean;river;swamp,3,common,no,squid in 17 biomes
 oceanic_delight:salmon_eggs,Salmon Eggs,Oceanic Delight,fish,river;cold_ocean;frozen_river,2,uncommon,no,salmon biomes
 oceanic_delight:ancient_fish_eggs,Ancient Fish Eggs,Oceanic Delight,fish,ocean,1,rare,no,cozy ancient fish theme; unverified source
 miners_delight:squid,Squid,Miners Delight,fish,cave water; glow squid biomes,2,uncommon,no,glow squid spawns 143 biomes underground water
 alexsmobs:lost_tentacle,Lost Tentacle,Alex's Mobs,fish,deep_ocean,1,rare,no,giant squid spawns in 4 deep biomes
-alexsmobs:cosmic_cod,Cosmic Cod,Alex's Mobs,fish,end only,0,rare,yes,end fish; do not add to overworld cats
-fungidelight:morel_mushroom,Morel Mushroom,Fungi Delight,biome_signature,mushroom_fields;dark_forest;forest,4,common,no,fungi delight crop
-fungidelight:inky_cap_mushroom,Inky Cap Mushroom,Fungi Delight,biome_signature,mushroom_fields;dark_forest;swamp,4,common,no,fungi delight crop
-fungidelight:truffle,Truffle,Fungi Delight,biome_signature,mushroom_fields;dark_forest,1,rare,no,valuable fungus
-buzzier_bees:four_leaf_clover,Four-Leaf Clover,Buzzier Bees,trinket,plains;meadow;flower_forest,1,rare,no,lucky charm; fits cat luck theme; effect unverified
-buzzier_bees:white_clover,White Clover,Buzzier Bees,biome_signature,plains;meadow,3,common,no,flower
-buzzier_bees:buttercup,Buttercup,Buzzier Bees,biome_signature,plains;meadow;flower_forest,3,common,no,flower
-buzzier_bees:pink_clover,Pink Clover,Buzzier Bees,biome_signature,plains;meadow;flower_forest,3,common,no,flower
 farmersrespite:rose_hips,Rose Hips,Farmers Respite,biome_signature,forest;taiga;meadow,3,common,no,wild shrub berry
 farmersrespite:green_tea_leaves,Green Tea Leaves,Farmers Respite,biome_signature,forest;taiga;jungle,3,common,no,wild tea; also brewing
 farmersrespite:coffee_berries,Coffee Berries,Farmers Respite,biome_signature,jungle;savanna,2,uncommon,no,coffee crop
