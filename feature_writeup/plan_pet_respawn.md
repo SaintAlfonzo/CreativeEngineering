@@ -32,6 +32,7 @@ extensive testing will be needed for these respawn/lantern mechanics".
 | PET-16 | "right away for lost, next morning only applies to death" | A lost pet returns as soon as the owner is at a lantern; a dead one from the next morning | 2026-12-08 | AskUserQuestion 2026-12-08 |
 | PET-17 | "wayward lantern should return up to 3 pets at once, with a 15 second cooldown between pet returns for a single owner (2 different owners bypass this)" | Up to 3 pets per return, then 15 s before that owner's next return; each owner has their own cooldown | 2026-12-08 | AskUserQuestion 2026-12-08 |
 | PET-18 | "the 'hotbar message handler' in compat will be built later, but build a way to sent the pet hotbar messages to a future handler"; "build a tiny sender now" | Pet lines are sent through Creative Common's `HotbarMessages.send(player, "pet", type, text)`; the later handler in Creative Compat reads the tag and orders them | 2026-12-08 | chat and AskUserQuestion 2026-12-08 |
+| PET-19 | "allow wayward lanterns to be worn in the charm slot of curios" | The Wayward Lantern fits the Curios charm slot; what it does there is D2 | 2026-12-08 | chat 2026-12-08 |
 
 ## Current behavior (code read 2026-12-08, not run in game)
 
@@ -54,6 +55,7 @@ extensive testing will be needed for these respawn/lantern mechanics".
 | 1 Bed revival with full data, collar off | `mod-integration #129` | agent | no | not run | none |
 | 2 Lantern fallback and persistence | `mod-integration #130` | agent | no | not run | step 1 |
 | 3 Hotbar lines and chat | `mod-integration #131` | agent | no | not run | none |
+| 3b Worn lantern | `mod-integration #134` | agent | no | not run | D2 |
 | 4 Pet hover card, share | `mod-integration #132`, `mod-integration #133` | agent | no | not run | low priority |
 
 ## Respawn safety cases the tests must cover
@@ -69,3 +71,4 @@ used while the same cat is in the DI queue.
 - 2026-12-08: plan written from chat and two rounds of prompts; nothing built.
 - 2026-12-08: PET-14 to PET-18; sender `creativecommon/util/HotbarMessages.java` written and compiled (nothing calls it
   yet, jar not built or installed).
+- 2026-12-08: PET-19 added (`mod-integration #134`); edge case fixes proposed as D2 to D6.
