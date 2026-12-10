@@ -692,6 +692,15 @@ From [plan_batch_faults_perf_1129.md](old_plans_need_execute/plan_batch_faults_p
   [toxin_icon](renders/toxin_icon/README.md), [antidote_icon](renders/antidote_icon/README.md) (`ocean-foods #1`)
   (owner, 2026-12-09)
 
+### 4.22 2026-12-09: Yuushya stonecutter and backport defaults
+
+- **DF31**: Yuushya primitive stonecutting (CQ-YMB-09, 31 vs 32 uses) -> Any of the 32 primitives cuts into any other
+  in the stonecutter, not only `cube_0` into the 31 others (`decor-and-framed-blocks #7`) (owner, 2026-12-09)
+- **DF32**: Yuushya backport agent defaults R8 to R11
+  ([plan_yuushya_backport.md](old_plans_need_execute/plan_yuushya_backport.md) section 1) -> All four confirmed as
+  built: folder and jar name, item names through the names.md audit, History List bounded in memory, no `shape_item`
+  (owner, 2026-12-09)
+
 ## 5. Merged from
 
 Records only, not edited any more: the plans linked in section 4, plus
@@ -717,3 +726,14 @@ questions, failures and looks moved here.
 - 2026-12-09: step 10a and the 4.20 rulings built and installed (Worldgen, Compat, Elements, Delight, Yuushya 06; iceboatnerf jar out of mods/); `server-stability #5` closed (DF18); new row `interface #34` (loading tip 88 false without iceboatnerf). Rows say what to retest; changelog bullets added at this milestone.
 - 2026-12-09: bug row breakdown (owner: all + d): 11 rows closed on passing tests, 7 to Testing for reruns; built gear-tuning #1 (Equipment guards), jei/jei-coverage #8 (armor trims lists, audit armor_trims_audit.csv), pack/server #37 (Separated Leaves overrides, baseline rows); test rows fixed for earth-fill #1, hearth-and-harvest #2, #7, hostile-delight #2; HH-1273 split to hearth-and-harvest #14. No changelog bullet yet (trims change goes in at plan finish).
 - 2026-12-09: group 2 build: hearth-and-harvest #14, #9, mod-integration #103, #104, ui/wthit #14 built and installed; ocean-foods #2 Toxin built (Common not installed: other sessions' Common edits); wild-crops #15 data and review CSV; oven #9 no clashes (recipe_clash.py); process #12 cdevtest cmd; texture-tooling #4 render tool and #3 renders; performance-and-server #29 cut list for the owner; process #14 closed. performance-and-server #24 held (Oxidation work in another session).
+- 2026-12-09: DF31 and DF32 (Yuushya stonecutter, backport defaults R8 to R11) answered (owner), rulings in section 4.22; `decor-and-framed-blocks #7` is now the build row. No changelog bullet (nothing built).
+- 2026-12-10: build pass (orchestrator build agent, owner away). Built: `decor-and-framed-blocks #7` (Yuushya `-07`, DF31),
+  `mob-and-block-tweaks #6` (the popped bush was Buzzier Bees' flower fertilizing, not Bushier Flowers: grown bushes on
+  its blacklist, flowers.js). To Testing with reruns only: `hearth-and-harvest #2`, `structures/earthfill #18`,
+  `generators-and-tests #54`. Audit for the owner: `crops #65` ([crop_season_review.csv](crop_season_review.csv), DF33).
+  Asked: DF33, DF34 (courier recipe). Findings logged, not fixed: `worldgen/biomes #9` (SQ-WGE-04b false negatives are
+  all Terralith underground starts in mantle caves or deep dark), `performance-and-server #42` (Workspace census done;
+  the cut needs a registration hook in Every Compat's `SimpleEntrySet.registerBlocks` and a boot to verify). Held:
+  `performance-and-server #24` (owner 2026-12-10: with the Oxidation rework), owner looks and picks (`process #11`,
+  `terrain-adaptation #2`, `blocks/flower-pots #10`, `mod-integration #8`), `item-physics #20` (DF16 client check
+  first), `creativebrewing/publish #3` (T-OJ7 recheck is a doc review). Changelog bullets: Yuushya Modelling, Flowers.

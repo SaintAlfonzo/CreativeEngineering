@@ -14,6 +14,9 @@ agent proposal.
   Rec: the 12 `mismatch` rows as their `proposal` column says (pumpkin autumn_fruit; tomato, corn, zucchini warm_dry;
   vanilla, lemon, orange warm_wet; cranberry cold; peach temperate; fig warm_dry; kiwi and sugar cane by their wild
   rule), the 4 `missing` rows typed, the `minor` rows left as they are. Alt: pick rows by name.
+- **DF34** Courier Spawn Point final recipe (`mod-integration #9`; today a chest surrounded by 8 trapdoors of any kind,
+  [farming_for_blockheads.md](farming_for_blockheads.md)). Rec: keep it as the final recipe. Alt: name another one.
+  Its final texture (`mod-integration #8`) also waits on your art or tool source pick.
 
 ## For you to do
 
