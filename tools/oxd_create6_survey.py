@@ -5,7 +5,9 @@ Create: Oxidized 1.0.0 aged sprites nothing in the pack would use, and which Cre
 since the pack's Create 0.5.1. Writes CSVs and contact sheets under feature_writeup/renders/oxidation_compare/.
 
     python3 tools/oxd_create6_survey.py [--px 64]
-    python3 tools/oxd_create6_survey.py --family        copper_family.png only
+    python3 tools/oxd_create6_survey.py --family [--game DIR]   copper_family.png only; DIR: the game instance whose
+        resource packs (options.txt, in its order), kubejs/ and mods/ draw "pack now" (default: the owner's player
+        instance ../CreativeEngineeringClient)
 
 copper_family.png: the pack's copper metal set (every item in a forge:<kind>/copper or /raw_copper tag, plus Create's
 copper items) as the pack draws it now, next to Create 0.5.1's and Create 6.0.10's texture for the same role.
@@ -193,8 +195,31 @@ CREATE_ROLE = {'ingots': 'create:item/copper_ingot', 'nuggets': 'create:item/cop
 	'plates': 'create:item/copper_sheet', 'crushed': 'create:item/crushed_raw_copper'}
 
 
-def family(px, vanilla):
+def game_sources(game):
+	"""render_recipe.sources() for another instance: its enabled file resource packs (highest first), kubejs/, mods/."""
+	game = Path(game)
+	m = re.search(r'^resourcePacks:(.*)$', (game / 'options.txt').read_text(errors='replace'), re.M)
+	out = []
+	for name in reversed(json.loads(m.group(1)) if m else []):
+		if name.startswith('file/'):
+			p = game / 'resourcepacks' / name[5:]
+			src = R._zip_source(p) if p.is_file() else (R.Source(p.name, folder=p) if p.is_dir() else None)
+			if src:
+				out.append(src)
+	out.append(R.Source('kubejs', folder=game / 'kubejs'))
+	for j in sorted((game / 'mods').glob('*.jar')):
+		out += R._jar_and_nested(j)
+	v = R.P.vanilla_jar()
+	if v:
+		out.append(R._zip_source(v, 'vanilla'))
+	return [x for x in out if x]
+
+
+def family(px, vanilla, game=None):
 	asset0, tex0 = R.asset, R.texture  # the pack's own sources (render_recipe defaults)
+	if game:
+		gs = C.Column(game_sources(game))
+		asset0, tex0 = gs.asset, gs.texture
 	tags = json.loads((ROOT / 'kubejs/exported/tags/item_tags.json').read_text())
 	items = {}
 	for k, v in tags.items():
@@ -212,21 +237,23 @@ def family(px, vanilla):
 	rows = []
 	for it, role in sorted(items.items(), key=lambda a: (order.index(a[1]) if a[1] in order else 99, a[0])):
 		R.asset, R.texture = asset0, tex0
-		pack = R.render_item(it, px)
+		there = asset0(R.res_path(R.item_model_id(it), 'models', 'json'))[0] is not None
+		pack = R.render_item(it, px) if there else None
 		ct = CREATE_ROLE.get(role)
-		rows.append((f'{it}\n{role}', [pack, tile([c5] + vanilla, ct, px) if ct else None, tile([c6] + vanilla, ct, px) if ct else None]))
+		rows.append((f'{it}\n{role}' + ('' if there else '\nnot in this instance'), [pack, tile([c5] + vanilla, ct, px) if ct else None, tile([c6] + vanilla, ct, px) if ct else None]))
 	return contact(rows, ['pack now', 'Create 0.5.1', 'Create 6.0.10'], px, OUT / 'copper_family.png',
-		'Copper metal set: the pack now vs Create 0.5.1 and Create 6.0.10 (Create columns: its texture for that role)')
+		'Copper metal set: the pack now (player instance resource packs) vs Create 0.5.1 and Create 6.0.10 (its texture for that role)')
 
 
 def main():
 	ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
 	ap.add_argument('--px', type=int, default=64)
 	ap.add_argument('--family', action='store_true', help='copper_family.png only')
+	ap.add_argument('--game', default=str(ROOT / '..' / 'CreativeEngineeringClient'), help='instance drawing "pack now"')
 	a = ap.parse_args()
 	if a.family:
 		vanilla = [R._zip_source(R.P.vanilla_jar(), 'vanilla')] if R.P.vanilla_jar() else []
-		print(family(a.px, vanilla).relative_to(ROOT))
+		print(family(a.px, vanilla, a.game).relative_to(ROOT))
 		return 0
 	OUT.mkdir(parents=True, exist_ok=True)
 	up = R._zip_source(ROOT / C.UPSTREAM, 'createoxidized')
