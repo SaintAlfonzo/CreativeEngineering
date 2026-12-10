@@ -394,7 +394,7 @@ reject (\[cdevtest\] .*(done=0|error=)|Unknown (item|block|block type|entity)|In
 @pass Ghost Charcoal: Wither I 0:05, Fire Resistance 3:00; Ender Substance: 8 damage, Resistance IV 0:30; Blazing Apple: Fire Resistance I, Absorption III 0:30; Dioxide hurts only in water without Water Breathing
 @fails the item food properties, the Hostile Delight procedures
 @jars creativecommon creativedelight
-@reviewed 2026-12-03
+@reviewed 2026-12-09
 @from VTD-67 HTD-11 HTD-18 HTD-20
 > forceload add 880 800 895 831
 sleep 2
@@ -438,12 +438,18 @@ sleep 3
 > tp w2wa 885.5 -60 818.5
 > tp w2wb 889.5 -60 818.5
 > effect give w2wb minecraft:water_breathing 60 0
+# 2026-12-09 (hostile-delight #2): r1206 read w2wa about 20 s after its Dioxide: health 20, air -17, no effects, yet a drown hit
+# landed 1.1 s after the effect. Dioxide caps air at 2, so a bot under water drowns (2 damage) about every second and dies within
+# about 10 s; perfBot respawns a dead bot in place with full health and no effects, without a latest.log line. So w2wa gets its
+# Dioxide last and is read about 4 s later (air passed -20 two or three times: health 14 to 16, effect still on); the land and
+# Water Breathing bots are read later
 > effect give w2di hostiledelight:dioxide 60 0
-> effect give w2wa hostiledelight:dioxide 60 0
 > effect give w2wb hostiledelight:dioxide 60 0
-sleep 14
-> cdevtest player w2di
+> effect give w2wa hostiledelight:dioxide 60 0
+sleep 2
 > cdevtest player w2wa
+sleep 8
+> cdevtest player w2di
 > cdevtest player w2wb
 > pbot remove w2ch
 > pbot remove w2es
@@ -460,7 +466,8 @@ expect verb=player name=w2ba effects=(\S*,)?minecraft:fire_resistance:0:5\d\d\b
 expect verb=player name=w2ba effects=(\S*,)?minecraft:absorption:2:5\d\d\b
 expect verb=player name=w2di .* health=20\b
 reject verb=player name=w2wa .* health=20\b
-expect verb=player name=w2wa .* health=[\d.]+
+expect verb=player name=w2wa .* health=1?\d(\.\d+)? .* air=-?\d+
+expect verb=player name=w2wa effects=(\S*,)?hostiledelight:dioxide:0:\d+
 expect verb=player name=w2wb .* health=20\b
 reject (\[cdevtest\] .*(done=0|error=)|Unknown (item|block|block type|entity)|Incorrect argument for command|Unknown or incomplete command|That position is not loaded|No player was found|no such bot|no such item)
 

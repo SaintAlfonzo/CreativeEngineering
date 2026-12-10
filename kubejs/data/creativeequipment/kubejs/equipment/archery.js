@@ -275,11 +275,14 @@ R.ieBlueprint({ item: i.drill_arrow, count: 64 }, [i.drillhead_steel, i.heavy_ar
 // ============================================================
 // Split Arrow
 // ============================================================
-//Shaped
-R.shaped(Item.of(i.split_arrow, 2),['a a', 'awa', 'a a'],{a: i.arrow,w: [i.wire_electrum, i.wire_brass]},e);
-//IE Blueprint
-R.ieBlueprint({ item: i.split_arrow, count: 2 }, [i.arrow, i.arrow, i.arrow, i.arrow, i.wire_electrum], 'archery', e, 'split_arrow_electrum');
-R.ieBlueprint({ item: i.split_arrow, count: 2 }, [i.arrow, i.arrow, i.arrow, i.arrow, i.wire_brass], 'archery', e, 'split_arrow_brass');
+// Nock Enough Arrows' Split Arrow (gear-tuning #1): only with the mod loaded
+if (global.has(i.split_arrow)) {
+	//Shaped
+	R.shaped(Item.of(i.split_arrow, 2),['a a', 'awa', 'a a'],{a: i.arrow,w: [i.wire_electrum, i.wire_brass]},e);
+	//IE Blueprint
+	R.ieBlueprint({ item: i.split_arrow, count: 2 }, [i.arrow, i.arrow, i.arrow, i.arrow, i.wire_electrum], 'archery', e, 'split_arrow_electrum');
+	R.ieBlueprint({ item: i.split_arrow, count: 2 }, [i.arrow, i.arrow, i.arrow, i.arrow, i.wire_brass], 'archery', e, 'split_arrow_brass');
+}
 
 // ============================================================
 // Balloon Arrow
@@ -292,10 +295,13 @@ R.bulk('shapeless', [
 // Related
 // ============================================================
 
-//Quiver recipe
-R.shaped(Item.of(i.quiver, 1), ['TCT', 'TCT', ' T '], {T: [i.leather, i.hemp_fabric, i.canvas], C: i.ingot_copper}, e)
-//Swap rabbit hide in slingshot
-R.replaceInput({ id: 'supplementaries:slingshot' },i.rabbit_hide, [i.leather, i.hemp_fabric, i.canvas], e)
+// Supplementaries' quiver and slingshot (gear-tuning #1): only with the mod loaded
+if (global.has(i.quiver)) {
+	//Quiver recipe
+	R.shaped(Item.of(i.quiver, 1), ['TCT', 'TCT', ' T '], {T: [i.leather, i.hemp_fabric, i.canvas], C: i.ingot_copper}, e)
+	//Swap rabbit hide in slingshot
+	R.replaceInput({ id: 'supplementaries:slingshot' },i.rabbit_hide, [i.leather, i.hemp_fabric, i.canvas], e)
+}
 
 console.log('The archery event has finished!')
 })

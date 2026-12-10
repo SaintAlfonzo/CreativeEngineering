@@ -1,0 +1,228 @@
+item,mod,slot,included,reason
+create:copper_diving_boots,create,feet,yes,diving gear; standard humanoid armor model and full 64x32 armor layer texture
+create:copper_diving_helmet,create,head,yes,diving gear; standard humanoid armor model and full 64x32 armor layer texture
+create:netherite_diving_boots,create,feet,yes,diving gear; standard humanoid armor model and full 64x32 armor layer texture
+create:netherite_diving_helmet,create,head,yes,diving gear; standard humanoid armor model and full 64x32 armor layer texture
+create_deep_dark:echo_armor_boots,create_deep_dark,feet,yes,standard humanoid armor model and full 64x32 armor layer texture
+create_deep_dark:echo_armor_chestplate,create_deep_dark,chest,yes,standard humanoid armor model and full 64x32 armor layer texture
+create_deep_dark:echo_armor_helmet,create_deep_dark,head,yes,standard humanoid armor model and full 64x32 armor layer texture
+create_deep_dark:echo_armor_leggings,create_deep_dark,legs,yes,standard humanoid armor model and full 64x32 armor layer texture
+dragonloot:dragon_boots,dragonloot,feet,yes,standard humanoid armor model and full 64x32 armor layer texture
+dragonloot:dragon_chestplate,dragonloot,chest,yes,standard humanoid armor model and full 64x32 armor layer texture
+dragonloot:dragon_helmet,dragonloot,head,yes,standard humanoid armor model and full 64x32 armor layer texture
+dragonloot:dragon_leggings,dragonloot,legs,yes,standard humanoid armor model and full 64x32 armor layer texture
+dragonloot:upgraded_dragon_chestplate,dragonloot,chest,yes,standard humanoid armor model and full 64x32 armor layer texture
+dustrial_decor:cardboard_boots,dustrial_decor,feet,yes,standard humanoid armor model and full 64x32 armor layer texture
+dustrial_decor:cardboard_chestplate,dustrial_decor,chest,yes,standard humanoid armor model and full 64x32 armor layer texture
+dustrial_decor:cardboard_helmet,dustrial_decor,head,yes,standard humanoid armor model and full 64x32 armor layer texture
+dustrial_decor:cardboard_leggings,dustrial_decor,legs,yes,standard humanoid armor model and full 64x32 armor layer texture
+everythingcopper:copper_boots,everythingcopper,feet,yes,standard humanoid armor model and full 64x32 armor layer texture
+everythingcopper:copper_chestplate,everythingcopper,chest,yes,standard humanoid armor model and full 64x32 armor layer texture
+everythingcopper:copper_helmet,everythingcopper,head,yes,standard humanoid armor model and full 64x32 armor layer texture
+everythingcopper:copper_leggings,everythingcopper,legs,yes,standard humanoid armor model and full 64x32 armor layer texture
+felsic_gear:felsic_boots,felsic_gear,feet,yes,standard humanoid armor model and full 64x32 armor layer texture
+felsic_gear:felsic_chestplate,felsic_gear,chest,yes,standard humanoid armor model and full 64x32 armor layer texture
+felsic_gear:felsic_helmet,felsic_gear,head,yes,standard humanoid armor model and full 64x32 armor layer texture
+felsic_gear:felsic_leggings,felsic_gear,legs,yes,standard humanoid armor model and full 64x32 armor layer texture
+immersiveengineering:armor_faraday_chest,immersiveengineering,chest,yes,standard humanoid armor model and full 64x32 armor layer texture (getArmorTexture only)
+immersiveengineering:armor_faraday_feet,immersiveengineering,feet,yes,standard humanoid armor model and full 64x32 armor layer texture (getArmorTexture only)
+immersiveengineering:armor_faraday_head,immersiveengineering,head,yes,standard humanoid armor model and full 64x32 armor layer texture (getArmorTexture only)
+immersiveengineering:armor_faraday_legs,immersiveengineering,legs,yes,standard humanoid armor model and full 64x32 armor layer texture (getArmorTexture only)
+immersiveengineering:armor_steel_chest,immersiveengineering,chest,yes,standard humanoid armor model and full 64x32 armor layer texture (getArmorTexture only)
+immersiveengineering:armor_steel_feet,immersiveengineering,feet,yes,standard humanoid armor model and full 64x32 armor layer texture (getArmorTexture only)
+immersiveengineering:armor_steel_head,immersiveengineering,head,yes,standard humanoid armor model and full 64x32 armor layer texture (getArmorTexture only)
+immersiveengineering:armor_steel_legs,immersiveengineering,legs,yes,standard humanoid armor model and full 64x32 armor layer texture (getArmorTexture only)
+minecraft:chainmail_boots,minecraft,feet,yes,vanilla armor; standard humanoid armor model and full 64x32 armor layer texture
+minecraft:chainmail_chestplate,minecraft,chest,yes,vanilla armor; standard humanoid armor model and full 64x32 armor layer texture
+minecraft:chainmail_helmet,minecraft,head,yes,vanilla armor; standard humanoid armor model and full 64x32 armor layer texture
+minecraft:chainmail_leggings,minecraft,legs,yes,vanilla armor; standard humanoid armor model and full 64x32 armor layer texture
+minecraft:diamond_boots,minecraft,feet,yes,vanilla armor; standard humanoid armor model and full 64x32 armor layer texture
+minecraft:diamond_chestplate,minecraft,chest,yes,vanilla armor; standard humanoid armor model and full 64x32 armor layer texture
+minecraft:diamond_helmet,minecraft,head,yes,vanilla armor; standard humanoid armor model and full 64x32 armor layer texture
+minecraft:diamond_leggings,minecraft,legs,yes,vanilla armor; standard humanoid armor model and full 64x32 armor layer texture
+minecraft:golden_boots,minecraft,feet,yes,vanilla armor; standard humanoid armor model and full 64x32 armor layer texture
+minecraft:golden_chestplate,minecraft,chest,yes,vanilla armor; standard humanoid armor model and full 64x32 armor layer texture
+minecraft:golden_helmet,minecraft,head,yes,vanilla armor; standard humanoid armor model and full 64x32 armor layer texture
+minecraft:golden_leggings,minecraft,legs,yes,vanilla armor; standard humanoid armor model and full 64x32 armor layer texture
+minecraft:iron_boots,minecraft,feet,yes,vanilla armor; standard humanoid armor model and full 64x32 armor layer texture
+minecraft:iron_chestplate,minecraft,chest,yes,vanilla armor; standard humanoid armor model and full 64x32 armor layer texture
+minecraft:iron_helmet,minecraft,head,yes,vanilla armor; standard humanoid armor model and full 64x32 armor layer texture
+minecraft:iron_leggings,minecraft,legs,yes,vanilla armor; standard humanoid armor model and full 64x32 armor layer texture
+minecraft:leather_boots,minecraft,feet,yes,vanilla armor; standard humanoid armor model and full 64x32 armor layer texture
+minecraft:leather_chestplate,minecraft,chest,yes,vanilla armor; standard humanoid armor model and full 64x32 armor layer texture
+minecraft:leather_helmet,minecraft,head,yes,vanilla armor; standard humanoid armor model and full 64x32 armor layer texture
+minecraft:leather_leggings,minecraft,legs,yes,vanilla armor; standard humanoid armor model and full 64x32 armor layer texture
+minecraft:netherite_boots,minecraft,feet,yes,vanilla armor; standard humanoid armor model and full 64x32 armor layer texture
+minecraft:netherite_chestplate,minecraft,chest,yes,vanilla armor; standard humanoid armor model and full 64x32 armor layer texture
+minecraft:netherite_helmet,minecraft,head,yes,vanilla armor; standard humanoid armor model and full 64x32 armor layer texture
+minecraft:netherite_leggings,minecraft,legs,yes,vanilla armor; standard humanoid armor model and full 64x32 armor layer texture
+minecraft:turtle_helmet,minecraft,head,yes,vanilla armor; standard humanoid armor model and full 64x32 armor layer texture
+pneumaticcraft:compressed_iron_boots,pneumaticcraft,feet,yes,standard humanoid armor model and full 64x32 armor layer texture (getArmorTexture only)
+pneumaticcraft:compressed_iron_chestplate,pneumaticcraft,chest,yes,standard humanoid armor model and full 64x32 armor layer texture (getArmorTexture only)
+pneumaticcraft:compressed_iron_helmet,pneumaticcraft,head,yes,standard humanoid armor model and full 64x32 armor layer texture (getArmorTexture only)
+pneumaticcraft:compressed_iron_leggings,pneumaticcraft,legs,yes,standard humanoid armor model and full 64x32 armor layer texture (getArmorTexture only)
+alexsmobs:centipede_leggings,alexsmobs,legs,no,"partial or custom-model mob armor (CustomArmorRenderProperties, or belt/back-piece texture)"
+alexsmobs:crocodile_chestplate,alexsmobs,chest,no,"partial or custom-model mob armor (CustomArmorRenderProperties, or belt/back-piece texture)"
+alexsmobs:emu_leggings,alexsmobs,legs,no,"partial or custom-model mob armor (CustomArmorRenderProperties, or belt/back-piece texture)"
+alexsmobs:fedora,alexsmobs,head,no,"partial or custom-model mob armor (CustomArmorRenderProperties, or belt/back-piece texture)"
+alexsmobs:flying_fish_boots,alexsmobs,feet,no,"partial or custom-model mob armor (CustomArmorRenderProperties, or belt/back-piece texture)"
+alexsmobs:frontier_cap,alexsmobs,head,no,"partial or custom-model mob armor (CustomArmorRenderProperties, or belt/back-piece texture)"
+alexsmobs:froststalker_helmet,alexsmobs,head,no,"partial or custom-model mob armor (CustomArmorRenderProperties, or belt/back-piece texture)"
+alexsmobs:moose_headgear,alexsmobs,head,no,"partial or custom-model mob armor (CustomArmorRenderProperties, or belt/back-piece texture)"
+alexsmobs:novelty_hat,alexsmobs,head,no,"partial or custom-model mob armor (CustomArmorRenderProperties, or belt/back-piece texture)"
+alexsmobs:roadrunner_boots,alexsmobs,feet,no,"partial or custom-model mob armor (CustomArmorRenderProperties, or belt/back-piece texture)"
+alexsmobs:rocky_chestplate,alexsmobs,chest,no,"partial or custom-model mob armor (CustomArmorRenderProperties, or belt/back-piece texture)"
+alexsmobs:sombrero,alexsmobs,head,no,"partial or custom-model mob armor (CustomArmorRenderProperties, or belt/back-piece texture)"
+alexsmobs:spiked_turtle_shell,alexsmobs,head,no,"partial or custom-model mob armor (CustomArmorRenderProperties, or belt/back-piece texture)"
+alexsmobs:tarantula_hawk_elytra,alexsmobs,chest,no,"partial or custom-model mob armor (CustomArmorRenderProperties, or belt/back-piece texture)"
+alexsmobs:unsettling_kimono,alexsmobs,chest,no,"partial or custom-model mob armor (CustomArmorRenderProperties, or belt/back-piece texture)"
+botania:elementium_boots,botania,feet,no,custom armor models (ItemManasteelArmorForgeMixin client extension)
+botania:elementium_chestplate,botania,chest,no,custom armor models (ItemManasteelArmorForgeMixin client extension)
+botania:elementium_helmet,botania,head,no,custom armor models (ItemManasteelArmorForgeMixin client extension)
+botania:elementium_leggings,botania,legs,no,custom armor models (ItemManasteelArmorForgeMixin client extension)
+botania:manasteel_boots,botania,feet,no,custom armor models (ItemManasteelArmorForgeMixin client extension)
+botania:manasteel_chestplate,botania,chest,no,custom armor models (ItemManasteelArmorForgeMixin client extension)
+botania:manasteel_helmet,botania,head,no,custom armor models (ItemManasteelArmorForgeMixin client extension)
+botania:manasteel_leggings,botania,legs,no,custom armor models (ItemManasteelArmorForgeMixin client extension)
+botania:manaweave_boots,botania,feet,no,custom armor models (ItemManasteelArmorForgeMixin client extension)
+botania:manaweave_chestplate,botania,chest,no,custom armor models (ItemManasteelArmorForgeMixin client extension)
+botania:manaweave_helmet,botania,head,no,custom armor models (ItemManasteelArmorForgeMixin client extension)
+botania:manaweave_leggings,botania,legs,no,custom armor models (ItemManasteelArmorForgeMixin client extension)
+botania:terrasteel_boots,botania,feet,no,custom armor models (ItemManasteelArmorForgeMixin client extension)
+botania:terrasteel_chestplate,botania,chest,no,custom armor models (ItemManasteelArmorForgeMixin client extension)
+botania:terrasteel_helmet,botania,head,no,custom armor models (ItemManasteelArmorForgeMixin client extension)
+botania:terrasteel_leggings,botania,legs,no,custom armor models (ItemManasteelArmorForgeMixin client extension)
+canned_goods:mysterious_beanie_helmet,canned_goods,head,no,"beanie hat, not helmet-shaped"
+cloudstorage:propeller_hat,cloudstorage,head,no,propeller hat: own client model
+create:copper_backtank,create,chest,no,backtank: custom 3D render layer
+create:netherite_backtank,create,chest,no,backtank: custom 3D render layer
+create_dd:jetpack,create_dd,chest,no,"partial layer (visor, jetpack straps); jetpack has JetpackArmorLayer"
+create_dd:visor_helmet,create_dd,head,no,"partial layer (visor, jetpack straps); jetpack has JetpackArmorLayer"
+create_things_and_misc:sticky_boots_boots,create_things_and_misc,feet,no,sticky boots: partial sole texture
+creategbd:beam_reactor_helmet,creategbd,head,no,beam reactor helmet: partial layer texture
+creategoggles:chainmail_backtank,creategoggles,chest,no,composite: backtank render layer
+creategoggles:diamond_backtank,creategoggles,chest,no,composite: backtank render layer
+creategoggles:goggle_chainmail_helmet,creategoggles,head,no,composite: goggles drawn over the helmet; item icon not vanilla-shaped
+creategoggles:goggle_diamond_helmet,creategoggles,head,no,composite: goggles drawn over the helmet; item icon not vanilla-shaped
+creategoggles:goggle_diving_helmet,creategoggles,head,no,composite: goggles drawn over the helmet; item icon not vanilla-shaped
+creategoggles:goggle_golden_helmet,creategoggles,head,no,composite: goggles drawn over the helmet; item icon not vanilla-shaped
+creategoggles:goggle_iron_helmet,creategoggles,head,no,composite: goggles drawn over the helmet; item icon not vanilla-shaped
+creategoggles:goggle_leather_helmet,creategoggles,head,no,composite: goggles drawn over the helmet; item icon not vanilla-shaped
+creategoggles:goggle_netherite_diving_helmet,creategoggles,head,no,composite: goggles drawn over the helmet; item icon not vanilla-shaped
+creategoggles:goggle_netherite_helmet,creategoggles,head,no,composite: goggles drawn over the helmet; item icon not vanilla-shaped
+creategoggles:goggle_turtle_helmet,creategoggles,head,no,composite: goggles drawn over the helmet; item icon not vanilla-shaped
+creategoggles:golden_backtank,creategoggles,chest,no,composite: backtank render layer
+creategoggles:iron_backtank,creategoggles,chest,no,composite: backtank render layer
+creategoggles:leather_backtank,creategoggles,chest,no,composite: backtank render layer
+floralench:black_crown,floralench,head,no,"flower crown: crown texture on the helmet layer, not helmet-shaped"
+floralench:blue_crown,floralench,head,no,"flower crown: crown texture on the helmet layer, not helmet-shaped"
+floralench:pink_crown,floralench,head,no,"flower crown: crown texture on the helmet layer, not helmet-shaped"
+floralench:red_crown,floralench,head,no,"flower crown: crown texture on the helmet layer, not helmet-shaped"
+floralench:tulips_crown,floralench,head,no,"flower crown: crown texture on the helmet layer, not helmet-shaped"
+floralench:white_crown,floralench,head,no,"flower crown: crown texture on the helmet layer, not helmet-shaped"
+floralench:yellow_crown,floralench,head,no,"flower crown: crown texture on the helmet layer, not helmet-shaped"
+immersive_armors:bone_boots,immersive_armors,feet,no,custom part-based 3D armor models (body_upper/middle/lower textures)
+immersive_armors:bone_chestplate,immersive_armors,chest,no,custom part-based 3D armor models (body_upper/middle/lower textures)
+immersive_armors:bone_helmet,immersive_armors,head,no,custom part-based 3D armor models (body_upper/middle/lower textures)
+immersive_armors:bone_leggings,immersive_armors,legs,no,custom part-based 3D armor models (body_upper/middle/lower textures)
+immersive_armors:divine_boots,immersive_armors,feet,no,custom part-based 3D armor models (body_upper/middle/lower textures)
+immersive_armors:divine_chestplate,immersive_armors,chest,no,custom part-based 3D armor models (body_upper/middle/lower textures)
+immersive_armors:divine_helmet,immersive_armors,head,no,custom part-based 3D armor models (body_upper/middle/lower textures)
+immersive_armors:divine_leggings,immersive_armors,legs,no,custom part-based 3D armor models (body_upper/middle/lower textures)
+immersive_armors:heavy_boots,immersive_armors,feet,no,custom part-based 3D armor models (body_upper/middle/lower textures)
+immersive_armors:heavy_chestplate,immersive_armors,chest,no,custom part-based 3D armor models (body_upper/middle/lower textures)
+immersive_armors:heavy_helmet,immersive_armors,head,no,custom part-based 3D armor models (body_upper/middle/lower textures)
+immersive_armors:heavy_leggings,immersive_armors,legs,no,custom part-based 3D armor models (body_upper/middle/lower textures)
+immersive_armors:prismarine_boots,immersive_armors,feet,no,custom part-based 3D armor models (body_upper/middle/lower textures)
+immersive_armors:prismarine_chestplate,immersive_armors,chest,no,custom part-based 3D armor models (body_upper/middle/lower textures)
+immersive_armors:prismarine_helmet,immersive_armors,head,no,custom part-based 3D armor models (body_upper/middle/lower textures)
+immersive_armors:prismarine_leggings,immersive_armors,legs,no,custom part-based 3D armor models (body_upper/middle/lower textures)
+immersive_armors:robe_boots,immersive_armors,feet,no,custom part-based 3D armor models (body_upper/middle/lower textures)
+immersive_armors:robe_chestplate,immersive_armors,chest,no,custom part-based 3D armor models (body_upper/middle/lower textures)
+immersive_armors:robe_helmet,immersive_armors,head,no,custom part-based 3D armor models (body_upper/middle/lower textures)
+immersive_armors:robe_leggings,immersive_armors,legs,no,custom part-based 3D armor models (body_upper/middle/lower textures)
+immersive_armors:slime_boots,immersive_armors,feet,no,custom part-based 3D armor models (body_upper/middle/lower textures)
+immersive_armors:slime_chestplate,immersive_armors,chest,no,custom part-based 3D armor models (body_upper/middle/lower textures)
+immersive_armors:slime_helmet,immersive_armors,head,no,custom part-based 3D armor models (body_upper/middle/lower textures)
+immersive_armors:slime_leggings,immersive_armors,legs,no,custom part-based 3D armor models (body_upper/middle/lower textures)
+immersive_armors:steampunk_boots,immersive_armors,feet,no,custom part-based 3D armor models (body_upper/middle/lower textures)
+immersive_armors:steampunk_chestplate,immersive_armors,chest,no,custom part-based 3D armor models (body_upper/middle/lower textures)
+immersive_armors:steampunk_helmet,immersive_armors,head,no,custom part-based 3D armor models (body_upper/middle/lower textures)
+immersive_armors:steampunk_leggings,immersive_armors,legs,no,custom part-based 3D armor models (body_upper/middle/lower textures)
+immersive_armors:warrior_boots,immersive_armors,feet,no,custom part-based 3D armor models (body_upper/middle/lower textures)
+immersive_armors:warrior_chestplate,immersive_armors,chest,no,custom part-based 3D armor models (body_upper/middle/lower textures)
+immersive_armors:warrior_helmet,immersive_armors,head,no,custom part-based 3D armor models (body_upper/middle/lower textures)
+immersive_armors:warrior_leggings,immersive_armors,legs,no,custom part-based 3D armor models (body_upper/middle/lower textures)
+immersive_armors:wither_boots,immersive_armors,feet,no,custom part-based 3D armor models (body_upper/middle/lower textures)
+immersive_armors:wither_chestplate,immersive_armors,chest,no,custom part-based 3D armor models (body_upper/middle/lower textures)
+immersive_armors:wither_helmet,immersive_armors,head,no,custom part-based 3D armor models (body_upper/middle/lower textures)
+immersive_armors:wither_leggings,immersive_armors,legs,no,custom part-based 3D armor models (body_upper/middle/lower textures)
+immersive_armors:wooden_boots,immersive_armors,feet,no,custom part-based 3D armor models (body_upper/middle/lower textures)
+immersive_armors:wooden_chestplate,immersive_armors,chest,no,custom part-based 3D armor models (body_upper/middle/lower textures)
+immersive_armors:wooden_helmet,immersive_armors,head,no,custom part-based 3D armor models (body_upper/middle/lower textures)
+immersive_armors:wooden_leggings,immersive_armors,legs,no,custom part-based 3D armor models (body_upper/middle/lower textures)
+immersive_weathering:flower_crown,immersive_weathering,head,no,"flower crown: crown texture on the helmet layer, not helmet-shaped (JEI freeze item, jei/jei-coverage #8)"
+minecraft:shulker_shell,minecraft,head,no,not an armor piece (shulker shell made wearable); no armor layer shape
+oldguns:horsemans_pot_helm,oldguns,head,no,hat or pot helm: own client model
+oldguns:musketeer_hat,oldguns,head,no,hat or pot helm: own client model
+pneumaticcraft:pneumatic_boots,pneumaticcraft,feet,no,pneumatic armor: own client model and PneumaticArmorLayer
+pneumaticcraft:pneumatic_chestplate,pneumaticcraft,chest,no,pneumatic armor: own client model and PneumaticArmorLayer
+pneumaticcraft:pneumatic_helmet,pneumaticcraft,head,no,pneumatic armor: own client model and PneumaticArmorLayer
+pneumaticcraft:pneumatic_leggings,pneumaticcraft,legs,no,pneumatic armor: own client model and PneumaticArmorLayer
+powergrid:portable_battery,powergrid,chest,no,"portable battery: harness straps texture, not a chestplate"
+quark:backpack,quark,unknown,no,forgotten hat or backpack: own client model
+quark:forgotten_hat,quark,head,no,forgotten hat or backpack: own client model
+railways:black_conductor_cap,railways,head,no,conductor cap: own client model
+railways:blue_conductor_cap,railways,head,no,conductor cap: own client model
+railways:brown_conductor_cap,railways,head,no,conductor cap: own client model
+railways:cyan_conductor_cap,railways,head,no,conductor cap: own client model
+railways:gray_conductor_cap,railways,head,no,conductor cap: own client model
+railways:green_conductor_cap,railways,head,no,conductor cap: own client model
+railways:light_blue_conductor_cap,railways,head,no,conductor cap: own client model
+railways:light_gray_conductor_cap,railways,head,no,conductor cap: own client model
+railways:lime_conductor_cap,railways,head,no,conductor cap: own client model
+railways:magenta_conductor_cap,railways,head,no,conductor cap: own client model
+railways:orange_conductor_cap,railways,head,no,conductor cap: own client model
+railways:pink_conductor_cap,railways,head,no,conductor cap: own client model
+railways:purple_conductor_cap,railways,head,no,conductor cap: own client model
+railways:red_conductor_cap,railways,head,no,conductor cap: own client model
+railways:white_conductor_cap,railways,head,no,conductor cap: own client model
+railways:yellow_conductor_cap,railways,head,no,conductor cap: own client model
+vinery:straw_hat,vinery,head,no,straw hat or winemaker clothing: own armor models (ArmorModels.register)
+vinery:vinemaker_apron,vinery,chest,no,straw hat or winemaker clothing: own armor models (ArmorModels.register)
+vinery:vinemaker_boots,vinery,feet,no,straw hat or winemaker clothing: own armor models (ArmorModels.register)
+vinery:vinemaker_leggings,vinery,legs,no,straw hat or winemaker clothing: own armor models (ArmorModels.register)
+wardrobe:broken_barrel_chestplate,wardrobe,chest,no,MCreator custom humanoid armor model per piece
+wardrobe:cake_hat_helmet,wardrobe,head,no,MCreator custom humanoid armor model per piece
+wardrobe:desert_boots,wardrobe,feet,no,MCreator custom humanoid armor model per piece
+wardrobe:desert_chestplate,wardrobe,chest,no,MCreator custom humanoid armor model per piece
+wardrobe:desert_helmet,wardrobe,head,no,MCreator custom humanoid armor model per piece
+wardrobe:desert_leggings,wardrobe,legs,no,MCreator custom humanoid armor model per piece
+wardrobe:farmers_hat_helmet,wardrobe,head,no,MCreator custom humanoid armor model per piece
+wardrobe:fletchers_hat_helmet,wardrobe,head,no,MCreator custom humanoid armor model per piece
+wardrobe:fox_hat_helmet,wardrobe,head,no,MCreator custom humanoid armor model per piece
+wardrobe:hat_helmet,wardrobe,head,no,MCreator custom humanoid armor model per piece
+wardrobe:jungle_boots,wardrobe,feet,no,MCreator custom humanoid armor model per piece
+wardrobe:jungle_chestplate,wardrobe,chest,no,MCreator custom humanoid armor model per piece
+wardrobe:jungle_leggings,wardrobe,legs,no,MCreator custom humanoid armor model per piece
+wardrobe:leather_top_hat_helmet,wardrobe,head,no,MCreator custom humanoid armor model per piece
+wardrobe:newsboy_cap_helmet,wardrobe,head,no,MCreator custom humanoid armor model per piece
+wardrobe:savanna_boots,wardrobe,feet,no,MCreator custom humanoid armor model per piece
+wardrobe:savanna_chestplate,wardrobe,chest,no,MCreator custom humanoid armor model per piece
+wardrobe:savanna_leggings,wardrobe,legs,no,MCreator custom humanoid armor model per piece
+wardrobe:snow_fox_hat_helmet,wardrobe,head,no,MCreator custom humanoid armor model per piece
+wardrobe:snowy_boots,wardrobe,feet,no,MCreator custom humanoid armor model per piece
+wardrobe:snowy_chestplate,wardrobe,chest,no,MCreator custom humanoid armor model per piece
+wardrobe:snowy_helmet,wardrobe,head,no,MCreator custom humanoid armor model per piece
+wardrobe:snowy_hood_covered_helmet,wardrobe,head,no,MCreator custom humanoid armor model per piece
+wardrobe:snowy_leggings,wardrobe,legs,no,MCreator custom humanoid armor model per piece
+wardrobe:taiga_boots,wardrobe,feet,no,MCreator custom humanoid armor model per piece
+wardrobe:taiga_chestplate,wardrobe,chest,no,MCreator custom humanoid armor model per piece
+wardrobe:taiga_helmet,wardrobe,head,no,MCreator custom humanoid armor model per piece
+wardrobe:taiga_leggings,wardrobe,legs,no,MCreator custom humanoid armor model per piece
+wardrobe:wool_vest_chestplate,wardrobe,chest,no,MCreator custom humanoid armor model per piece
+witchmobility:amethyst_witch_hat,witchmobility,head,no,"witch hat or robe: hat/robe texture, not standard armor shape"
+witchmobility:apprentice_witch_hat,witchmobility,head,no,"witch hat or robe: hat/robe texture, not standard armor shape"
+witchmobility:diamond_witch_hat,witchmobility,head,no,"witch hat or robe: hat/robe texture, not standard armor shape"
+witchmobility:gold_witch_hat,witchmobility,head,no,"witch hat or robe: hat/robe texture, not standard armor shape"
+witchmobility:witch_suit,witchmobility,chest,no,"witch hat or robe: hat/robe texture, not standard armor shape"
