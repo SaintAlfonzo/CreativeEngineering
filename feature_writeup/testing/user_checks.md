@@ -498,7 +498,7 @@ writeup's test list and here, under its family. Ids: writeup tests `PREFIX-NN`, 
 - **FDI-03** Open the Food Dictionary, eat a new food -> it moves to Already Tasted; no chat message, particles, sound or tooltip line; max health stays 10 hearts after 20 foods | [food_dictionary.md](../food_dictionary.md)
 - **FO-06** JEI: search `$creativedelight:food_type/meal/feast` -> the 10 feast servings; `$creativedelight:food_type/meal` -> 75 items. | [food.md](../food.md)
 - **FO-09** food cans gone: after `/reload`, JEI shows no crafting recipe for any Canned Goods food can (e.g. Canned Steak, Canned Apples, Hot Hot Hotpot); Soda and Reef-Cola still have theirs. | [food.md](../food.md)
-- **FO-15** tooltip: a Canned Beef shows `Servings: 2 / 2` under its name; a Soda shows no servings line. | [food.md](../food.md)
+- **FO-15** tooltip: a Canned Beef shows `Servings: 3 / 3` under its name; a Soda shows no servings line. | [food.md](../food.md)
 - **FO-21** config: set `[canning] emptyCanChance = 0`, `crushedCanChance = 1` in the Configs screen, empty a can: always a crushed can. `enabled = false`: no tooltip line, no bar, eating gives an empty can every time (Canned Goods behavior). Put both back. | [food.md](../food.md)
 - **FO-25** cooking pot: 3 cotton seeds + 3 pumpkin seeds in a heated Cooking Pot -> 2 Cooking Oil, one bottle per oil. JEI lists one Cooking Pot recipe for Cooking Oil (`cooking_oil_manual_only`). | [food.md](../food.md)
 - **FO-26** mixer: a heated basin with 3 pumpkin seeds + 1 glass bottle -> 1 Cooking Oil. JEI lists one mixing recipe for Cooking Oil (3 seeds, 1 bottle), no `sliceanddice:` one. | [food.md](../food.md)
@@ -674,6 +674,7 @@ writeup's test list and here, under its family. Ids: writeup tests `PREFIX-NN`, 
 - **EF-30** Oxidized copper: wear four oxidized copper pieces for 20 min -> poisoned at least once; tooltip-free, Poison icon only. | [effects.md](../effects.md)
 - **EF-33** Level caps: hover Pond Water, an Ice Sickle and an aged Cristel Wine -> Blindness, Fire Resistance and Water Breathing show no level number (level I); a Strong Swiftness potion still shows Speed II. Drink the wine -> inventory list shows Water Breathing with no level number. | [effects.md](../effects.md)
 - **EF-34** Description edits (2026-11-29): after a restart, the JEI effect pages read: Dolphin's Grace names sprint swimming near a dolphin; Shocked says it is applied after Tesla coil electric damage; Horse Boost names no item; Power Outage has no page. | [effects.md](../effects.md)
+- **EF-36** Toxin JEI page and tooltip (`ocean-foods #1`): JEI -> Toxin effect page -> the description, then "Damage over Time, like Wither", Slowness IV and Nausea as its parts; the icon is vanilla Poison's. With `/effect give @s creativecommon:toxin 20 0` the hearts turn poison green (EF-35). | [effects.md](../effects.md)
 
 ## Interface (interface_and_jei)
 
@@ -841,7 +842,8 @@ writeup's test list and here, under its family. Ids: writeup tests `PREFIX-NN`, 
 
 - **IP-40** Glint on the lava surface: drop an enchanted iron sword and an enchanted book into lava -> they rest on top, without sinking or jittering. | `item-physics #13`
 - **IP-42** Heavy blocks on lava: drop obsidian and a netherite block into lava from 2 blocks -> each dips a short way, rises and rests still on the surface. | `item-physics #14`
-- **IP-45** JEI: furnace and blast furnace pages for glass, stained glass and shards give 1 item each; uses of dirty glass show no recipe back to glass. | `item-physics #17`
+- **IP-45** JEI: furnace and blast furnace pages for glass, stained glass, panes and shards give 1 dirty shard each; no smoker page takes glass; uses of dirty glass show no furnace or kiln recipe back to glass. | `item-physics #17`
+- **IP-54** JEI: Create washing shows dirty glass -> glass, dirty pane -> glass pane, dirty shard -> clear shard; the Clayworks kiln page shows glass, stained glass, panes and shards -> their dirty forms. | `item-physics #17`
 - **IP-46** JEI and creative search "gilded rose", "excavation drill" -> no gilded rose tool and no excavation drill. | `item-physics #19`
 - **IP-47** Lava Swimmer: hover the potion, splash, lingering and arrow, open the effect's JEI description -> named Lava Swimmer, description names fire and lava immunity. | `items/item-physics #7`
 - **IP-48** Lava Swimmer feel: swim in deep lava with only that effect -> moves as in water, lava fog stays clear. | `items/item-physics #7`
