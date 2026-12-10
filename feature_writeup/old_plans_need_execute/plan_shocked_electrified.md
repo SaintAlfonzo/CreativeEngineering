@@ -113,6 +113,58 @@ Push direction: ruled in R37.
 | R68 (SE-4) | Rubber-covered pylon face | Sheet option B: the whole pylon side recolored in rubber. `textureswapper/palette_swap.py` (defaults), source `pylon_lv_side.png`, palette Create: Dreams & Desires `textures/item/rubber.png`; one texture for all three tiers (owner, 2026-12-05) |
 | R69 | "pylons transfer power losslessly up/down, can be placed sideways, make length 64" | conflict (R50) | Pylons place upward and sideways, carry power 8 blocks, and are lossless inside the pylon; replaces the R50 loss rate (`electrified-blocks #4`) | 2026-12-05 | AskUserQuestion 2026-12-05 |
 | R70 (SE-30) | Live wire hold: stuck until a jump, thrown back by hold time | Basic mode too, a fixed chance per voltage tier (`electrified-blocks #8`) | 2026-12-06 | AskUserQuestion 2026-12-06 |
+| R71 (SE-24) | Touch damage scaling | Damage and energy drawn scale with what the source holds, up to 16, 40 and 120 (LV, MV, HV) | 2026-12-06 | AskUserQuestion 2026-12-06 |
+| R72 (SE-25) | Shock immunity trigger (amends R61) | Unbroken Shocked only, and the threshold is 5 s of touching a wire (replaces 15 s consecutive; no reset-after-1 s rule) | 2026-12-06 | AskUserQuestion 2026-12-06 |
+| R73 (SE-26) | Merged embed model | Visual only, for every shape (fence, bars, door, trapdoor, gate ends): the connector block stays, drawn sunk into the end block. Owner asked if this matches wire passthrough; agent reading: yes, R59's look-alike model, not a true single block; confirm against the code | 2026-12-06 | AskUserQuestion 2026-12-06 |
+| R74 (SE-27) | Holding the button on a live block | Shocking continues while the button is held; the mining swing animation freezes at its farthest point until the button is released | 2026-12-06 | AskUserQuestion 2026-12-06 |
+| R75 (SE-28) | Knockback "back along the approach" | Use the change of position over the last ticks, not the look direction | 2026-12-06 | AskUserQuestion 2026-12-06 |
+| R76 (SE-29) | Built defaults | A one-block row between two connectors defaults to IE's Feedthrough (owner: fine). Owner asked to define "a row ending at a pylon cannot be hammered free": agent definition, a pylon end has no loose connector to hammer, so the row is freed only by covering the face or breaking a block (R52 unhammering applies to connector ends). Agent definition and code check wait on the owner | 2026-12-06 | AskUserQuestion 2026-12-06 |
+| R77 (SE-19) | Row conductivity | Two tiers. Top tier (1.0): silver, copper, gold, aluminum, electrum, and any other pack or logically conductive metals; the rest 0.5. The agent builds the top-tier list for the owner to confirm | 2026-12-06 | AskUserQuestion 2026-12-06 |
+
+### Rulings of 2026-12-09 (follow-ups and build prompts)
+
+| # | Item | Ruling |
+|---|---|---|
+| R78 (SE-19, completes R77) | Top-tier metals | Silver, copper, gold, aluminum, electrum, rose gold, brass and zinc at 1.0; every other metal 0.5 (owner, 2026-12-09) |
+| R79 (SE-26, completes R73) | Embed look | Identical to the IE Feedthrough look: the connector block stays, drawn as the Feedthrough draws its connector in the end block, and the wire end follows it (owner, 2026-12-09) |
+| R80 (SE-29, replaces the R76 pylon-end definition) | Hammer on a pylon row | Hammering the connector end of a row that ends at a pylon frees it; the pylon skips that row until its connector is hammered again (owner, 2026-12-09) |
+| R81 (completes R69) | Pylon length | 8 blocks by default, configurable up to 64 (owner, 2026-12-09) |
+| R82 (completes R72) | Immunity sources | Any live contact counts toward the 5 s: Immersive Engineering and Power Grid wires, electrified rows and pylons; lightning, the revolver, the Tesla coil and entity contact do not (owner, 2026-12-09) |
+| R83 (completes R70) | Live wire hold | Wires only. Chance per contact LV 10 %, MV 25 %, HV 50 % (server config). Faraday boots stop the hold at LV, boots and leggings up to MV, the full set at HV (owner, 2026-12-09) |
+| R84 | Phase splitter | `electrified-blocks #9` stays out of this plan; its own intake later (owner, 2026-12-09) |
+| R85 (replaces R61, R72, R82) | Shock immunity | Only a hold that reaches its maximum throw gives the 3 s of immunity: the entity is thrown at the maximum and then immune. The 5 s unbroken Shocked rule is gone (owner, 2026-12-09) |
+| R86 (R71 vs R55) | Energy per shock | Basic mode drains what the sources hold, as IE wires do; `energyPerShock` stays removed. Advanced mode: undetermined, pinned to the advanced build (owner, 2026-12-09) |
+| R87 (completes R74, R70) | Breaking a hold | The mining swing freezes halfway. Jumping or switching items breaks a hold when the Shocked level allows that action (switching is blocked from Shocked II), with the throw built up so far; a hold not broken throws at the maximum once it is reached (owner, 2026-12-09) |
+| R88 (replaces the 0.4 row push) | Row and pylon push | Matches IE wires: damage / 10, up to 12 (owner, 2026-12-09) |
+| R89 | Item hold | Swinging any item not tagged insulated at a live row or pylon block has the wire hold chance (R83), in the air too; Faraday protection as for wires and gloves (R38, R83) (owner, 2026-12-09) |
+| R90 (replaces the ground check of R70) | Holds in basic mode | Any contact with a live source or wire shocks and can hold, airborne or standing on insulation (owner, 2026-12-09) |
+| R91 (replaces the 0.2 per second rate) | Throw build-up | The maximum throw is reached after 4 s of holding (owner, 2026-12-09) |
+| R92 | Mob holds | Mobs can be held too; they never break free, so they are thrown at the maximum after 4 s and get the immunity (owner, 2026-12-09) |
+| R93 | Body on a row side | Wires and swung or used items hold; a body touching a live row or pylon side is shocked and pushed, never held (owner, 2026-12-09) |
+| R94 (completes R87) | Jump and crouch | Jumping and crouching break a hold, in the air too; both stop working at high voltage (an HV hold runs to the maximum throw) (owner, 2026-12-09) |
+| R95 (replaces R88) | Push and drain in basic mode | Everything matches IE: wires, rows and pylons push damage / 10, up to 12, and drain the connected circuit as IE does. Advanced push strength: undetermined (owner, 2026-12-09) |
+| R96 (completes R89) | Hands and lift | An item in either hand counts. A throw lifts about a jump at LV, a Jump Boost I jump at MV, a Jump Boost II jump at HV (owner, 2026-12-09) |
+| R97 | What counts as touching | Only interactions that reach the block: mining, using the block (when that part of the row is live), placing a block against it (refused, shocked just before) and a fishing rod line; aiming a bow or trident does not (owner, 2026-12-09) |
+| R98 | Lines and live sources | Fishing rod and feather on a stick (`domesticationinnovation:feather_on_a_stick`) lines touching a live wire or block: LV holds and zaps the player, and when the hold time is up the line breaks instead of a throw; MV and HV break the line at once with an MV shock and no throw. A broken line costs the rod 20 % durability. Bolts from a crossbow with Allurement Reeling act the same toward the crossbow. Switching items breaks the line with no durability loss and stops the shocks (owner, 2026-12-09) |
+| R99 | Squid grapple, vine lasso, leads | Get the line rules too; collision logic and its performance cost to be laid out first (SE-31) (owner, 2026-12-09) |
+| R100 (SE-31) | Line collisions | Player lines are straight segments checked every 4 ticks (no sag); power line sag is respected (IE's catenary collision data, Power Grid wire segments). A hook, bolt or other projectile whose line back to the player crosses a live power line after a check is pulled back onto that line, visibly stuck, and the shock starts. A grappling projectile looks for live lines or blocks in nearby chunks at launch and stops checking as soon as there are none. Early outs are aggressive: checks run only while the projectile is in a 16 x 16 x 16 chunk section with live power, but then test the whole line. Leads are checked only while a player holds one; the rest only while a player is using the item; other instances never check (owner, 2026-12-09) |
+| R101 (SE-31) | Line breaks | R98 rules for every line, and 20 % durability on items that have it. A lead burns out at LV (breaks, drops the lead, shocks both ends slightly) and is destroyed at MV and above. A squid grapple's line is cut and zaps the player. Vine lasso: SE-33 (owner, 2026-12-09) |
+| R102 (SE-32) | Open hinged blocks | The row splits at an open door: the hinge side stays live, the far side is cut. A row analyzes and bakes a model of its makeup when it is created and on any block update in it. A door can be part of two rows and updates both when toggled. A sideways fence gate stops a row from forming. Fence gates and center-folding doors shock only when both sides are live (owner, 2026-12-09) |
+| R103 (SE-33) | Vine lasso | Before it ties a mob: the rod rules (R98). After it ties a mob: the lead rules (R101), still taking durability and burning out at LV (owner, 2026-12-09) |
+| R104 (completes R102) | Sideways gate | A fence gate perpendicular to the row stops it; a parallel gate is part of the row (owner, 2026-12-09) |
+| R105 (completes R101) | Lead at MV and above | Destroyed; the holder gets an MV shock, the held mob a slight one (owner, 2026-12-09) |
+| R106 | Wire burn-out | LV, MV and HV wire shocks never burn a wire out, unless the shock's discharge drains the energy source to 0 (owner, 2026-12-09) |
+| R107 | Death messages | Deaths from electricity, and deaths that can be blamed on a shock (as vanilla's "was doomed to fall by"), say so in chat (owner, 2026-12-09) |
+| R108 | Death through a line | Dying from a live wire touched through a thrown or shot line reads "... discovered the dangers of electricity" (owner, 2026-12-09) |
+| R109 (completes R89) | Insulated items | The tag `creativeengineering:insulated` starts with rubber, ersatz leather, plastic, Dragon Loot gear, glass and ceramics, slag glass and the other insulators IE uses (insulating glass, duroplast, hempcrete), plus anything whose crafting recipe has one of them as its main input (recipe scan at tag build, a CSV of overrides) (owner, 2026-12-09; IE list found by the agent; hemp fabric, hemp fiber and the insulated wire coils dropped by the owner the same day) |
+| R110 (extends R38) | Dragon armor | Dragon Loot armor counts as Faraday armor: the full set blocks every electric source, the boots and leggings stop holds as R83, and the chestplate (plain and upgraded) gives the glove effect as R39 (owner, 2026-12-09) |
+| R111 (completes R109) | Bottles and nether bricks | Glass bottles and bottled items are not insulated; nether bricks and their blocks are (owner, 2026-12-09) |
+| R112 (completes R107) | Row and pylon deaths | Default message "%1$s was electrocuted" (and a "while fighting" form); witty electricity death messages are a later row (`electrified-blocks #11`) (owner, 2026-12-09) |
+| R113 (amends R109, R111) | Ceramics | Clay bricks and what is made from them are not insulated; nether bricks, red nether (wart) bricks and all their derivatives stay insulated. Pure fired ceramics are insulated: terracotta and glazed terracotta and their derivatives (Clayworks terracotta blocks and chiseled bricks, Handcrafted terracotta crockery, Botany Pots terracotta pots, SecurityCraft reinforced terracotta, Sooty Chimneys terracotta chimneys) and glass. Raw clay and the flower pot (made of bricks) are out (owner, 2026-12-10) |
+| R114 (completes R98) | Line damage | Line zaps and the MV shock deal the touched source's IE damage scaled by its stored energy (R71, R95); a slight shock is Shocked I for 1 s with no damage (owner, 2026-12-10) |
+| R115 (completes R98) | Line holds | An LV line on live power always holds (no chance roll) (owner, 2026-12-10) |
+| R116 (completes R98) | Breaking a line hold | Jumping or crouching snaps the line and costs the 20 % durability; only switching items is free (owner, 2026-12-10) |
+| R117 (completes R98, R83) | Faraday and lines | When Faraday pieces stop an LV line hold, the hook stays stuck on the wire with no hold and no zap; reeling in frees it at no cost (owner, 2026-12-10) |
 
 ## 3. Development plan
 
@@ -132,7 +184,7 @@ Each phase gets its feature writeup, test list, queue rows and changelog bullets
 
 ## 4. Open items still waiting on the owner
 
-Basic mode: [plan_shocked_electrified_decisions.md](../plan_shocked_electrified_decisions.md) (SE-19, SE-24 to SE-29).
+Basic mode: no open items (R78 to R80 closed SE-19, SE-26 and SE-29 on 2026-12-09; R85 to R117 ruled and built by 2026-12-10, R114 to R117 being finished); [plan_shocked_electrified_decisions.md](../plan_shocked_electrified_decisions.md) stays empty for testing and fixes.
 S7 and every advanced version of these mechanics (R62 to R67, SE-5, SE-13 to SE-18, SE-20 to SE-23) are pinned to the
 advanced mode build (owner, 2026-12-05): [energy_advanced.md](../energy_advanced.md) section 6 step A10 and
 [plan_energy_advanced_decisions.md](../plan_energy_advanced_decisions.md).
@@ -169,3 +221,14 @@ S1 `effects #29`, S2 `effects #30`, S2b `effects #31`, S3 `electrified-blocks #1
   added SE-24 to SE-29.
 - 2026-12-05: scratchpad intake: R69 (pylons) ruled; live wire hold row `electrified-blocks #8` added (SE-30); shock physics note on `electrified-blocks #5`.
 - 2026-12-06: SE-30 ruled (R70).
+- 2026-12-06: SE-24 to SE-29 and SE-19 ruled (R71 to R77); SE-19, SE-26, SE-29 keep a follow-up check in the decisions file.
+- 2026-12-09: follow-ups and build prompts ruled (R78 to R84); build of the remaining basic-mode rulings (R58 to R61, R68 to R83, `electrified-blocks #8`) started.
+- 2026-12-09: build prompts round 2 (R85 to R92): holds by item contact and in the air, immunity only after a full hold, IE push on rows; advanced notes of the same answer pinned in plan_energy_advanced_decisions.md.
+- 2026-12-09: build prompts round 3 (R93 to R99); SE-31 (line collisions) and SE-32 (open door and gate potentials) opened.
+- 2026-12-09: SE-31 and SE-32 answered (R100 to R102); SE-33 (vine lasso) opened.
+- 2026-12-09: SE-33 and the last follow-ups answered (R103 to R105); decisions file empty again.
+- 2026-12-09: owner notes R106 to R108 (burn-out, death messages); insulated materials prompt.
+- 2026-12-09: insulated materials and dragon armor ruled (R109, R110); door split (R102, R104) built.
+- 2026-12-09: R111, R112 ruled; insulated tag, dragon armor, burn-out and death messages built (R106, R107, R109, R110).
+- 2026-12-10: R113 (ceramics) ruled; insulated materials CSV and scan regenerated.
+- 2026-12-10: line collisions built (R98 to R101, R103, R105, R108, R112); line follow-ups ruled (R114 to R117).

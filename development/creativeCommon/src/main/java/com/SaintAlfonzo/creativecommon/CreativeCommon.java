@@ -94,6 +94,10 @@ public class CreativeCommon
 		com.SaintAlfonzo.creativecommon.effect.Shocked.register(modEventBus);
 		MinecraftForge.EVENT_BUS.register(com.SaintAlfonzo.creativecommon.effect.Shocked.class);
 		com.SaintAlfonzo.creativecommon.effect.ShockedUse.register();
+		com.SaintAlfonzo.creativecommon.effect.WireHold.register();
+		// player lines touching live power (electrified-blocks #8, R98 to R105): sources come from Engineering and Compat
+		com.SaintAlfonzo.creativecommon.effect.LineShocks.register();
+		MinecraftForge.EVENT_BUS.register(com.SaintAlfonzo.creativecommon.effect.LineShocks.class);
 		MinecraftForge.EVENT_BUS.register(com.SaintAlfonzo.creativecommon.effect.ShockedUse.class);
 		// Toxin (the MobEffect is Java, effect/Toxin; TODO ocean-foods #1, #2)
 		com.SaintAlfonzo.creativecommon.effect.Toxin.register(modEventBus);

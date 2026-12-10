@@ -53,6 +53,7 @@
     "OreExcavationMiningAgentMixin",
     "OreExcavationSchedulerMixin",
     "IeWirePushMixin",
+    "IeWireBurnMixin",
     "IeFaradaySetMixin",
     "PowerGridWirePushMixin",
     "VillagerSleepCacheMixin",

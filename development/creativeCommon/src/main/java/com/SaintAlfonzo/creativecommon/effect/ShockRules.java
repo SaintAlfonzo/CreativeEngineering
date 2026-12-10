@@ -60,6 +60,124 @@ public final class ShockRules {
 		return sum[0] == 0 && sum[1] == 0 ? away : sum;
 	}
 
+	// ---------------------------------------------------------------- immunity (R85)
+
+	/** True while an immunity that ends at {@code until} (exclusive) still holds. */
+	public static boolean immune(long until, long now) {
+		return now < until;
+	}
+
+	/** Create: Power Grid wires carry no tier: the damage is the current through the body, 1.33 at 500 V. */
+	public static int powerGridLevel(float damage) {
+		return damage < 1.33F ? 2 : 3;
+	}
+
+	// ---------------------------------------------------------------- live wire hold (R70, R83, R87, R90, R91)
+
+	/** Ticks without wire contact after which the next touch is a new contact (and rolls for a hold again). */
+	public static final int CONTACT_GAP = 10;
+
+	/** True when a touch {@code sinceLast} ticks after the previous one is a new contact. */
+	public static boolean newContact(long sinceLast) {
+		return sinceLast > CONTACT_GAP;
+	}
+
+	/** The hold chance of a wire of {@code tier} (1 LV, 2 MV, 3 HV) from the per-tier list; 0 when missing. */
+	public static double holdChance(int tier, java.util.List<? extends Number> chances) {
+		return tier < 1 || tier > chances.size() ? 0 : chances.get(tier - 1).doubleValue();
+	}
+
+	/** Faraday pieces against the hold: boots stop it at LV, boots and leggings up to MV, the full set at any tier. */
+	public static boolean holdBlocked(int tier, boolean boots, boolean leggings, boolean fullSet) {
+		return fullSet || boots && tier <= 1 || boots && leggings && tier <= 2;
+	}
+
+	/**
+	 * Throw on release after {@code heldTicks}: from {@code base} at once up to {@code max} at {@code maxTicks} (R91), then
+	 * no more.
+	 */
+	public static double throwStrength(long heldTicks, double base, double max, int maxTicks) {
+		double part = maxTicks <= 0 ? 1 : Math.min(1, Math.max(0, heldTicks) / (double) maxTicks);
+		return base + (max - base) * part;
+	}
+
+	/** True once a hold has lasted {@code maxTicks}: it throws at the maximum and immunity starts (R85, R91). */
+	public static boolean holdMaxed(long heldTicks, int maxTicks) {
+		return heldTicks >= maxTicks;
+	}
+
+	/** True when switching the selected item at acting level {@code acting} breaks a hold: blocked from II (R87). */
+	public static boolean switchBreaksHold(int acting) {
+		return acting < LOOK;
+	}
+
+	/** True when jumping or crouching breaks a hold of a source of {@code tier}: not at HV, which runs to the maximum throw (R94). */
+	public static boolean jumpBreaksHold(int tier) {
+		return tier < 3;
+	}
+
+	/**
+	 * Upward speed of a throw from a source of {@code tier} (R96): a jump at LV, a Jump Boost I jump at MV, a Jump Boost II
+	 * jump at HV (vanilla jump power 0.42 plus 0.1 per Jump Boost level).
+	 */
+	public static double throwLift(int tier) {
+		return 0.42 + 0.1 * (Math.max(1, Math.min(3, tier)) - 1);
+	}
+
+	/** Push of a live wire, row or pylon, as Immersive Engineering's live wires: a tenth of the damage, up to 12 (R95). */
+	public static double wirePush(double damage) {
+		return Math.min(12, Math.max(0, damage) / 10);
+	}
+
+	/** True when a held player's move to height {@code y} from {@code heldY} is a jump. */
+	public static boolean jumped(double heldY, double y) {
+		return y > heldY + 0.05;
+	}
+
+	/** True when a held player's step ({@code dx}, {@code dy}, {@code dz}) leaves the spot, in any direction (R90). */
+	public static boolean leavesHold(double dx, double dy, double dz) {
+		return dx * dx + dz * dz > 1.0E-4 || Math.abs(dy) > 1.0E-3;
+	}
+
+	/**
+	 * True when a shock's discharge counts toward the transfer on the wires to its source, which can burn them out: only
+	 * when it drained the source to 0 ({@code leftAfter}, what the source still holds), R106.
+	 */
+	public static boolean burnsWires(int leftAfter) {
+		return leftAfter <= 0;
+	}
+
+	// ---------------------------------------------------------------- death messages (R107)
+
+	/** Ticks after the last shock, push, hold or throw in which a death can still be blamed on it. */
+	public static final int BLAME_TICKS = 100;
+
+	/** True when a death can be blamed on a shock: still Shocked or held, or shocked at most 5 s ago. */
+	public static boolean blamed(boolean shockedOrHeld, long sinceShock) {
+		return shockedOrHeld || sinceShock >= 0 && sinceShock <= BLAME_TICKS;
+	}
+
+	/**
+	 * The death message a shock takes the blame for, by the killing damage's id (vanilla's message ids), as
+	 * {@code death.creativecommon.shocked.<suffix>}; null for a death the shock does not explain (an attack, electricity
+	 * itself, starving, magic).
+	 */
+	public static String blameKey(String msgId) {
+		String suffix = switch (msgId) {
+			case "fall" -> "fall";
+			case "outOfWorld" -> "void";
+			case "lava" -> "lava";
+			case "inFire", "onFire", "hotFloor" -> "fire";
+			case "drown" -> "drown";
+			case "cactus", "sweetBerryBush", "stalagmite" -> "spikes";
+			case "inWall", "cramming" -> "wall";
+			case "flyIntoWall" -> "fly_into_wall";
+			case "freeze" -> "freeze";
+			default -> null;
+		};
+		return suffix == null ? null : "death.creativecommon.shocked." + suffix;
+	}
+
 	private static double[] unit(double x, double z) {
 		double length = Math.sqrt(x * x + z * z);
 		return length < 1.0E-4 ? new double[] {0, 0} : new double[] {x / length, z / length};

@@ -1,4 +1,6 @@
 {
+  "death.attack.creativeengineering.electrocuted": "%1$s was electrocuted",
+  "death.attack.creativeengineering.electrocuted.player": "%1$s was electrocuted while fighting %2$s",
   "create.recipe.fan_dragon_breathing": "Dragon Breathing",
   "create.recipe.fan_dragon_breathing.fan": "Fan behind Dragon Head",
   "creativeengineering.jei.result_pool.one": "1 pick from this group",
@@ -18,6 +20,7 @@
   "block.creativeengineering.insulated_fence_gate": "Insulated Fence Gate",
   "message.creativeengineering.row_embedded": "Row electrified",
   "message.creativeengineering.row_freed": "Row taken apart",
+  "message.creativeengineering.row_unfreed": "Connector can join a pylon row again",
   "creativeengineering.wthit.electrified": "Electrified",
   "creativeengineering.wthit.voltage": "Voltage Level",
   "creativeengineering.wthit.circuit": "Circuit",
@@ -29,5 +32,5 @@
   "creativeengineering.wthit.tier.3": "HV",
   "creativeengineering.wthit.circuit.live": "Live",
   "creativeengineering.wthit.circuit.dead": "Dead",
-  "creativeengineering.wthit.circuit.broken": "Broken"
+  "creativeengineering.wthit.circuit.cut": "Cut"
 }

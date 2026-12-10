@@ -301,6 +301,14 @@
 			"apply": "/reload (block tag for the WTHIT Silk Touch icon)"
 		},
 		{
+			"id": "insulated_scan",
+			"script": "tools/gen_insulated_scan.py",
+			"groups": ["tags"],
+			"dumps": ["dumptags"],
+			"outputs": ["kubejs/generation_scripts/electrified/insulated_scan.csv"],
+			"apply": "/reload (item tag creativeengineering:insulated); rebuild Creative Engineering before a release"
+		},
+		{
 			"id": "loot_breakdown",
 			"script": "tools/loot_breakdown.py",
 			"groups": ["reports", "loot", "slow"],

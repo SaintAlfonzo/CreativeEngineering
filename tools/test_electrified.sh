@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-# Offline check of the electrified row rules (TODO electrified-blocks #1, #4): Creative Engineering's electrified/RowRules (plain Java, no game
+# Offline check of the electrified row rules (TODO electrified-blocks #1, #4; R102 split rows, R104 gates): Creative Engineering's electrified/RowRules (plain Java, no game
 # classes) against tools/electrified_test/RowRulesTest.java. Build first: ./gradlew :creativeEngineering:compileJava --offline
 set -euo pipefail
 ROOT="$(cd "$(dirname "$0")/.." && pwd)"

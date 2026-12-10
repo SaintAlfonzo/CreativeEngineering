@@ -595,7 +595,7 @@ instant effect `creativecommon:antidote` (`effect/AntidoteEffect`, pale green `#
 parts) and Poison; splash, lingering and tipped-arrow forms come from the vanilla container mixes like every potion, and
 the mixes are item-agnostic, so Create's Automatic Brewing, the Mechanical Mixer and the IE Mixer brew them too. The
 Antidote effect has no icon texture yet (an instant effect never shows in the HUD; JEED's page shows a missing sprite).
-Tests EF-35 to EF-42.
+Tests EF-35 to EF-43.
 
 ## 3. What the pack changes
 
@@ -653,6 +653,19 @@ Tests EF-35 to EF-42.
   duration. Client and server, read live.
 - **Category overrides** (2.4): CEConfig `[effects] categoryOverrides`, Creative Common `potion/EffectCategories` +
   `mixin/MobEffectCategoryMixin` (`getCategory()` and `isBeneficial()`). It is a common config, read live.
+- **Shocked** (built 2026-12-09 and 2026-12-10, rulings in [plan_shocked_electrified.md](old_plans_need_execute/plan_shocked_electrified.md); full
+  description in [electrified_blocks.md](electrified_blocks.md)): `[shocked]` in `creativecommon-common.toml` has
+  `immunitySeconds` 3 (R85: only a live hold that reaches its maximum throw, after `wireHoldMaxSeconds` 4, throws at the
+  maximum and gives 3 s of immunity to electricity, and Shocked ends; no immunity from long Shocked),
+  `wireHoldChance` 0.1, 0.25, 0.5 with `wireHoldThrowBase` 0.4 and `wireHoldThrowMax` 2.0 (R70, R83, R87 to R96: wires,
+  and items swung at live rows and pylons, hold mobs and players in the air too; jump or crouch breaks a hold except at
+  HV; switching items breaks it below Shocked II; the throw lifts by tier; Faraday boots stop it at LV, boots and
+  leggings up to MV, the full set at HV; `WireHold`), line holds and breaks for rods, leads, bolts, grapples and lassos
+  (R98 to R105, R114 to R117; `LineShocks`, `LineRules`), IE-matched push (damage / 10, up to 12) and drain (R88, R95,
+  R106: no burn-out unless the source is drained to 0), Dragon Loot armor as Faraday armor (R110), and death messages
+  ("was electrocuted", shock-blamed deaths, "discovered the dangers of electricity" for lines; R107, R108, R112,
+  `ShockDeaths`). The push of a wire or row follows the change of position, not the look direction (R75). Shock damage
+  defaults 16, 40, 120 at full power; the energy per shock setting is gone. Tests ELB-19 to ELB-44, EF-43.
 - **Effects on gear:** [armor_effects.md](armor_effects.md) (set bonuses, Night Vision + Phantom Bane on echo armor,
   dragon gear).
 
@@ -959,6 +972,7 @@ ingredient type.
   rattlesnake's Poison III is gone). A cave spider and a bee still give vanilla Poison. A zombie in water next to a
   pufferfish (puffed) gets neither. A villager next to a puffed pufferfish gets Toxin, not Poison
   (`/data get entity @e[type=villager,limit=1,sort=nearest] ActiveEffects` lists `creativecommon:toxin`, 300 ticks).
+- [ ] **EF-43 Shocked immunity, holds and lines (R75, R85 to R117):** hold a live LV wire for 4 s (chance 1.0) -> thrown at the maximum, Shocked ends, 3 s of immunity; jump out of a hold early -> a smaller throw, no immunity; lightning and a Tesla coil never start immunity. Walk into a live side face backward -> pushed back along the approach, not the look direction. A fishing line across a live LV wire holds and zaps, breaks after 4 s. Full list: ELB-19 to ELB-44.
 
 ## 9. History
 

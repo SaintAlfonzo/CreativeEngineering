@@ -22,6 +22,7 @@ import net.minecraftforge.common.MinecraftForge;
 import net.minecraftforge.eventbus.api.IEventBus;
 import net.minecraftforge.fml.ModLoadingContext;
 import net.minecraftforge.fml.config.ModConfig;
+import net.minecraftforge.fml.loading.FMLEnvironment;
 import net.minecraftforge.registries.DeferredRegister;
 import net.minecraftforge.registries.ForgeRegistries;
 
@@ -56,6 +57,9 @@ public final class Electrified {
 		RowSync.register();
 		MinecraftForge.EVENT_BUS.register(Rows.class);
 		MinecraftForge.EVENT_BUS.register(RowSync.class);
+		// player lines touching live rows, pylons and wires (electrified-blocks #8, R100)
+		com.SaintAlfonzo.creativecommon.effect.LineShocks.addSource(new RowLines());
+		if (FMLEnvironment.dist.isClient()) EmbedClient.register(modBus);
 	}
 
 	private static BlockBehaviour.Properties metal() {

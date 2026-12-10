@@ -21,7 +21,9 @@ import net.minecraft.world.entity.LivingEntity;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.item.Item;
 import net.minecraft.world.phys.Vec3;
+import net.minecraftforge.event.TickEvent;
 import net.minecraftforge.event.entity.living.LivingAttackEvent;
+import net.minecraftforge.event.entity.living.LivingEvent;
 import net.minecraftforge.event.entity.living.LivingHurtEvent;
 import net.minecraftforge.event.entity.living.MobEffectEvent;
 import net.minecraftforge.eventbus.api.Event;
@@ -39,7 +41,10 @@ import net.minecraftforge.registries.RegistryObject;
  * {@code mixin/ServerGamePacketListenerShockedMixin}, for mobs by {@code mixin/MobShockedMixin}; the numbers are
  * {@link ShockRules}.
  * <p>
- * Common API: {@link #shock}, {@link #push}, {@link #fullFaraday}.
+ * Common API: {@link #shock}, {@link #push}, {@link #fullFaraday}, {@link #immune}; death messages {@link ShockDeaths}.
+ * <p>
+ * Immunity (plan_shocked_electrified.md R85): a live wire hold that reaches its largest throw ({@link WireHold}) gives
+ * 3 s in which nothing electric acts: no Shocked, no electric damage, no push, no hold.
  */
 public final class Shocked {
 
@@ -58,6 +63,12 @@ public final class Shocked {
 	private static final Map<LivingEntity, Long> RECEIVED = new WeakHashMap<>();
 	/** Game time an entity was last pushed by contact, so an overlap does not push every tick. Server thread. */
 	private static final Map<LivingEntity, Long> PUSHED = new WeakHashMap<>();
+
+	/** Game time an entity's immunity to electricity ends. Server thread. */
+	private static final Map<LivingEntity, Long> IMMUNE = new WeakHashMap<>();
+	/** Recent positions of each player (the server does not know their movement), for the approach (R75). */
+	private static final Map<Player, double[]> TRAIL = new WeakHashMap<>();
+	private static final int TRAIL_TICKS = 5;
 
 	private static boolean immersive;
 
@@ -93,22 +104,61 @@ public final class Shocked {
 		return true;
 	}
 
-	/** Gives Shocked at {@code level} for {@code ticks}. The full Faraday set refuses it ({@link #onApplicable}). */
-	public static boolean shock(LivingEntity entity, int level, int ticks) {
-		return level > 0 && ticks > 0 && entity.addEffect(new MobEffectInstance(EFFECT.get(), ticks, level - 1));
+	/** True when the worn piece in {@code slot} is Faraday armor. */
+	public static boolean faraday(LivingEntity entity, EquipmentSlot slot) {
+		return entity.getItemBySlot(slot).is(FARADAY_ARMOR);
 	}
 
 	/**
-	 * Pushes {@code entity} horizontally, away from ({@code fromX}, {@code fromZ}) and back the way it came. A player's
-	 * movement is not known on the server, so their look direction stands in for it.
+	 * Gives Shocked at {@code level} for {@code ticks}. The full Faraday set and immunity refuse it
+	 * ({@link #onApplicable}).
+	 */
+	public static boolean shock(LivingEntity entity, int level, int ticks) {
+		if (level <= 0 || ticks <= 0 || immune(entity) || !entity.addEffect(new MobEffectInstance(EFFECT.get(), ticks, level - 1))) return false;
+		ShockDeaths.mark(entity);
+		return true;
+	}
+
+	/** Starts the immunity to electricity (R85) and ends Shocked. */
+	static void startImmunity(LivingEntity entity) {
+		IMMUNE.put(entity, entity.level.getGameTime() + CommonConfig.SHOCKED.immunitySeconds.get() * 20L);
+		ShockDeaths.mark(entity);
+		entity.removeEffect(EFFECT.get());
+	}
+
+	/** True while {@code entity} is immune to electricity: no Shocked, no electric damage, no push. */
+	public static boolean immune(LivingEntity entity) {
+		Long until = IMMUNE.get(entity);
+		return until != null && ShockRules.immune(until, entity.level.getGameTime());
+	}
+
+	/**
+	 * Pushes {@code entity} horizontally, away from ({@code fromX}, {@code fromZ}) and back the way it came (its change
+	 * of position over the last few ticks, R75). Immunity stops it.
 	 */
 	public static void push(LivingEntity entity, double fromX, double fromZ, double strength) {
-		Vec3 approach = entity instanceof Player ? entity.getLookAngle() : entity.getDeltaMovement();
-		double[] d = ShockRules.pushDirection(entity.getX() - fromX, entity.getZ() - fromZ, approach.x, approach.z);
+		if (immune(entity)) return;
+		double[] d = direction(entity, fromX, fromZ);
 		Vec3 old = entity.getDeltaMovement();
 		entity.setDeltaMovement(d[0] * strength, old.y, d[1] * strength);
 		entity.hurtMarked = true;
+		ShockDeaths.mark(entity);
 		if (entity instanceof ServerPlayer player) ShockedMoves.allow(player);
+	}
+
+	/** Horizontal unit direction away from ({@code fromX}, {@code fromZ}) and back along the approach (R37, R75). */
+	public static double[] direction(LivingEntity entity, double fromX, double fromZ) {
+		double ax, az;
+		double[] trail = entity instanceof Player player ? TRAIL.get(player) : null;
+		if (trail != null) {
+			int oldest = (int) trail[0]; // the slot written next holds the oldest position
+			ax = entity.getX() - trail[1 + 2 * oldest];
+			az = entity.getZ() - trail[2 + 2 * oldest];
+		} else {
+			ax = entity.getX() - entity.xo;
+			az = entity.getZ() - entity.zo;
+		}
+		return ShockRules.pushDirection(entity.getX() - fromX, entity.getZ() - fromZ, ax, az);
 	}
 
 	// ---------------------------------------------------------------- shocked entities, every server tick
@@ -141,9 +191,35 @@ public final class Shocked {
 
 	@SubscribeEvent
 	public static void onApplicable(MobEffectEvent.Applicable event) {
-		if (event.getEffectInstance().getEffect() == EFFECT.get() && fullFaraday(event.getEntity())) {
+		if (event.getEffectInstance().getEffect() == EFFECT.get() && (fullFaraday(event.getEntity()) || immune(event.getEntity()))) {
 			event.setResult(Event.Result.DENY);
 		}
+	}
+
+	/** Runs the live wire holds of mobs and players (R90, R92). */
+	@SubscribeEvent
+	public static void onLivingTick(LivingEvent.LivingTickEvent event) {
+		LivingEntity entity = event.getEntity();
+		if (!entity.level.isClientSide) WireHold.tick(entity);
+	}
+
+	/** Records each player's recent positions for the approach of a push. */
+	@SubscribeEvent
+	public static void onPlayerTick(TickEvent.PlayerTickEvent event) {
+		if (event.phase != TickEvent.Phase.END || !(event.player instanceof ServerPlayer player)) return;
+		double[] trail = TRAIL.get(player);
+		if (trail == null) {
+			trail = new double[1 + 2 * TRAIL_TICKS];
+			for (int i = 0; i < TRAIL_TICKS; i++) {
+				trail[1 + 2 * i] = player.getX();
+				trail[2 + 2 * i] = player.getZ();
+			}
+			TRAIL.put(player, trail);
+		}
+		int slot = (int) trail[0];
+		trail[1 + 2 * slot] = player.getX();
+		trail[2 + 2 * slot] = player.getZ();
+		trail[0] = (slot + 1) % TRAIL_TICKS;
 	}
 
 	/** III closes an open container once; it can be opened again. The client closes its own inventory screen. */
@@ -162,7 +238,9 @@ public final class Shocked {
 	@SubscribeEvent
 	public static void onAttack(LivingAttackEvent event) {
 		if (event.getEntity().level.isClientSide) return;
-		if (DamageTags.is(event.getSource(), ELECTRIC) && fullFaraday(event.getEntity())) event.setCanceled(true);
+		if (DamageTags.is(event.getSource(), ELECTRIC) && (fullFaraday(event.getEntity()) || immune(event.getEntity()))) {
+			event.setCanceled(true);
+		}
 	}
 
 	@SubscribeEvent(priority = EventPriority.LOWEST)
@@ -170,12 +248,14 @@ public final class Shocked {
 		LivingEntity entity = event.getEntity();
 		if (entity.level.isClientSide || event.getAmount() <= 0) return;
 		DamageSource source = event.getSource();
+		// a fall or the like right after any electric hit is blamed on it (R107)
+		if (DamageTags.is(source, ELECTRIC)) ShockDeaths.mark(entity);
 		CommonConfig.ShockedConfig config = CommonConfig.SHOCKED;
 		switch (source.getMsgId()) {
 			case "lightningBolt" -> shock(entity, 3, config.lightningSeconds.get() * 20);
 			// Create: Power Grid wires carry no tier: the damage is the current through the body, 1.33 at 500 V
 			case "electrocution", "live_wire_cutting" ->
-					shock(entity, event.getAmount() < 1.33F ? 2 : 3, config.wireSeconds.get() * 20);
+					shock(entity, ShockRules.powerGridLevel(event.getAmount()), config.wireSeconds.get() * 20);
 			default -> {
 				if (!immersive) return;
 				int wire = IeShocks.wireLevel(source);

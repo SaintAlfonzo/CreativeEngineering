@@ -25,6 +25,8 @@ public class EngineeringMixinPlugin extends GatedMixinPlugin {
 			Map.entry("IETagUtilsMixin", IE),
 			// Electrified rows (electrified/)
 			Map.entry("ServerLevelBlockChangeMixin", IE),
+			Map.entry("ServerPlayerGameModeRowUseMixin", IE),
+			Map.entry("EnergyConnectorOffsetMixin", IE),
 			Map.entry("IEConcreteSetTimeMixin", IE),
 			Map.entry("SawmillRecipeMixin", IE),
 			Map.entry("SawmillRecipeSerializerMixin", IE),

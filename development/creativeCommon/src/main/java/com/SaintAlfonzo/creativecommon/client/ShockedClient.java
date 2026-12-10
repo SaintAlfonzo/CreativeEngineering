@@ -5,6 +5,7 @@ import java.util.List;
 
 import com.SaintAlfonzo.creativecommon.CommonClientConfig;
 import com.SaintAlfonzo.creativecommon.effect.ShockRules;
+import com.SaintAlfonzo.creativecommon.effect.WireHold;
 import com.SaintAlfonzo.creativecommon.effect.Shocked;
 
 import net.minecraft.client.KeyMapping;
@@ -26,6 +27,10 @@ public final class ShockedClient {
 
 	private static int lastLevel;
 	private static float zoom = 1, lastZoom = 1;
+	/** Tier of the live wire hold on the local player (effect/WireHold), 0 when free. */
+	private static int holdTier;
+	/** Jump and crouch keys were down last tick: only a new press breaks a hold (R94). */
+	private static boolean jumpWasDown, crouchWasDown;
 
 	private ShockedClient() {}
 
@@ -33,6 +38,12 @@ public final class ShockedClient {
 	public static boolean blocks(int from) {
 		LocalPlayer player = Minecraft.getInstance().player;
 		return player != null && Shocked.acting(player) >= from;
+	}
+
+	/** The server held the local player at {@code tier} (1 to 3), or freed it (0). A key already down must be pressed again. */
+	public static void held(int tier) {
+		holdTier = tier;
+		jumpWasDown = crouchWasDown = true;
 	}
 
 	/** Closes an open container or inventory screen. False when none is open. */
@@ -68,6 +79,16 @@ public final class ShockedClient {
 	public static void onTick(TickEvent.ClientTickEvent event) {
 		if (event.phase != TickEvent.Phase.START) return;
 		Minecraft minecraft = Minecraft.getInstance();
+		if (minecraft.player == null) holdTier = 0;
+		if (holdTier > 0) {
+			// raw keys: Shocked may stop the crouch itself, but a press still breaks the hold, in the air too (R94)
+			boolean jump = minecraft.options.keyJump.isDown(), crouch = minecraft.options.keyShift.isDown();
+			if (jump && !jumpWasDown || crouch && !crouchWasDown) {
+				if (ShockRules.jumpBreaksHold(holdTier)) WireHold.sendFree();
+			}
+			jumpWasDown = jump;
+			crouchWasDown = crouch;
+		}
 		int level = minecraft.player == null ? 0 : Shocked.level(minecraft.player);
 		if (level >= ShockRules.USE && lastLevel < ShockRules.USE) closeContainerScreen();
 		lastLevel = level;

@@ -86,6 +86,8 @@ public class CreativeCompat {
 		if (ModList.get().isLoaded("alexsmobs")) {
 			MinecraftForge.EVENT_BUS.addListener(com.SaintAlfonzo.creativecompat.mobs.SquidsAndWhales::onJoin);
 		}
+		// Power Grid wires as live power for player lines (electrified-blocks #8, R100; Common effect/LineShocks)
+		if (ModList.get().isLoaded("powergrid")) com.SaintAlfonzo.creativecompat.compat.PowerGridLines.register();
 		// golem farm cooldown (plan_small_fixes_1116.md R2)
 		MinecraftForge.EVENT_BUS.addListener(com.SaintAlfonzo.creativecompat.mobs.GolemCooldown::onDeath);
 
