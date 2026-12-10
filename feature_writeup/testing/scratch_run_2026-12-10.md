@@ -224,3 +224,23 @@ Run notes:
 | CQ-ELB-16 | BATCH-FAULT | setup cmd only; shots for the owner (test_captures/judgement/qrun_r1206_client_res/) |
 
 Run totals now (latest per id): PASS 41, FAIL 10, LOOK 10 (owner shots), BATCH-FAULT 1 (CQ-ELB-16).
+
+## 10. Last rerun (after 525cafac4: RowLines cache fix, prep_srv keeps Power Grid)
+
+Run notes:
+- 05:27 drive r1210pb4 (perf/runs/r1210pb4), elb_lines.qb: SQ-ELB-31 PASS (LV rod hold), SQ-ELB-33 PASS (leads).
+  SQ-ELB-32: MV PASS (line broke, Shocked II, health 12, rod Damage 13); HV FAIL: the line crossed the HV row
+  (`cross=20330,-59,20070=minecraft:waxed_copper_block`), broke and cost the rod (Damage 13), but the bot got no shock
+  (`shocked=0 health=20 immune=false`); ELB-32 wants an MV shock at HV as well (logged on electrified-blocks #15).
+  No other r1210 server rows use IE wire lines (the wire hold rows SQ-ELB-19 to -21 passed before), so none rerun.
+- 05:31 pair SQ-OXD-15 on a plain `prep_srv.sh` (no PGJAR): prep printed `power grid: kept`, PASS.
+  game_jvms.sh empty, RUNNER released.
+
+| ID | Result | Evidence |
+|---|---|---|
+| SQ-ELB-31 | PASS | r1210pb4, all checks |
+| SQ-ELB-32 | FAIL | HV line broke without the MV shock (MV half passed) |
+| SQ-ELB-33 | PASS | r1210pb4, all checks |
+| SQ-OXD-15 | PASS | pair4_res, default prep keeps Power Grid |
+
+Run totals now (latest per id): PASS 43, FAIL 8, LOOK 10 (owner shots), BATCH-FAULT 1.
