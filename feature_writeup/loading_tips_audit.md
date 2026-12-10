@@ -148,7 +148,7 @@ The first tip keeps its id and takes the new text; the others go to `remove`.
 | 76 | Potions of Water Breathing are for diving | Potions of Water Breathing let you breathe underwater | not informative |
 | 82 | Cartography tables zoom out your maps | Cartography tables zoom out, copy and lock maps; a cauldron of water wipes one clean | sister uses, Quark Map Washing |
 | 83 | Loom tables make custom banner designs | Looms put patterns on banners; banner pattern items unlock the rare ones | name ('Loom tables') and the rest of the feature |
-| 88 | Blue ice is the slipperiest block | Blue ice is the slipperiest block to walk on; boats get no extra speed on any ice | Quark Disable Ice Roads and iceboatnerf |
+| 88 | Blue ice is the slipperiest block | Blue ice is the slipperiest block to walk on. Boats have 3 speeds on ice, each slower than in vanilla: blue ice is fastest (as fast as vanilla ice), then packed ice, then plain ice | Quark Disable Ice Roads; Compat boat ice tiers (blue 0.98, packed 0.96, ice 0.94; vanilla 0.989, 0.98, 0.98) |
 | 99 | Fireworks boost your elytra flight | Fireworks boost elytra flight; a campfire below lifts you and a soul campfire pulls you down | Quark Campfires Boost Elytra |
 | 114 | Ravagers can be stunned by shields | Blocking a Ravager's bite with a shield stuns it, and it roars to knock you back when it recovers | what 'stunned' does |
 | 118 | Villagers change jobs based on blocks | Villagers take the job of a free workstation nearby and keep it once you have traded with them | counter case |

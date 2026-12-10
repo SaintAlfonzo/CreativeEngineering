@@ -1,5 +1,6 @@
 package com.SaintAlfonzo.creativecommon.effect;
 
+import java.util.ArrayList;
 import java.util.LinkedHashMap;
 import java.util.List;
 import java.util.Map;
@@ -15,8 +16,9 @@ import net.minecraftforge.registries.ForgeRegistries;
 /**
  * Effects that hold other effects as real parts (listed in {@link CompoundEffects}): Botania's Emptiness holds Better
  * Beacons' Patrol Nullifier and Phantom Bane ({@code food-tuning #57}), Alex's Mobs' Fleet-Footed holds Botania's
- * Feather Feet, Toxin holds Slowness IV and Nausea ({@code ocean-foods #1}). Adding the holder adds each part, hidden,
- * for the same time and at the part's own level, as Caffeinated does with Phantom Bane. When the holder is removed early (milk, a cure, the diet ladder taking it away), the hidden parts
+ * Feather Feet, Toxin holds Slowness II, Weakness II and Nausea ({@code ocean-foods #2}). Adding the holder adds each part,
+ * hidden, for the same time and at the part's own level, as Caffeinated does with Phantom Bane. A hidden part takes the
+ * holder's curative items, so a cure the holder ignores (milk on Toxin) leaves its parts on too. When the holder is removed early (milk, a cure, the diet ladder taking it away), the hidden parts
  * it added go with it. Effects are looked up lazily by id; a missing mod's holder or part is skipped.
  */
 public final class HeldEffectParts {
@@ -43,7 +45,7 @@ public final class HeldEffectParts {
 				PartId.of("better_beacons:patrol_nullifier"), PartId.of("better_beacons:phantom_bane")));
 		PART_IDS.put(new ResourceLocation("alexsmobs", "fleet_footed"), List.of(PartId.of("botania:feather_feet")));
 		PART_IDS.put(new ResourceLocation("creativecommon", "toxin"), List.of(
-				PartId.of("minecraft:slowness", 3), PartId.of("minecraft:nausea")));
+				PartId.of("minecraft:slowness", 1), PartId.of("minecraft:weakness", 1), PartId.of("minecraft:nausea")));
 	}
 
 	private static final Map<MobEffect, List<Part>> PARTS = new LinkedHashMap<>();
@@ -77,7 +79,9 @@ public final class HeldEffectParts {
 			MobEffectInstance held = entity.getEffect(part);
 			if (held != null && held.isVisible() && held.getDuration() >= added.getDuration()
 					&& held.getAmplifier() >= p.amplifier()) continue;
-			entity.addEffect(new MobEffectInstance(part, added.getDuration(), p.amplifier(), added.isAmbient(), false, false));
+			MobEffectInstance hidden = new MobEffectInstance(part, added.getDuration(), p.amplifier(), added.isAmbient(), false, false);
+			hidden.setCurativeItems(new ArrayList<>(added.getCurativeItems()));
+			entity.addEffect(hidden);
 		}
 	}
 

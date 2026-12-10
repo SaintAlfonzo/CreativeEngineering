@@ -35,7 +35,8 @@ import net.minecraftforge.registries.ForgeRegistries;
  *       Wither) is canceled in {@code LivingAttackEvent}, before the hurt sound and flash, when the
  *       ticking effect's level is at most the Magic Resistance level. Shields never block these
  *       ticks ({@code [shields].unblockableEffectTicks}), so this is the cover for them. Recognized
- *       through {@link EffectTickContext}, since poison ticks share Instant Damage's source.</li>
+ *       through {@link EffectTickContext}, since poison ticks share Instant Damage's source. Toxin ({@link Toxin})
+ *       always counts as listed (ruling DF22, {@code ocean-foods #2}), whatever the config says.</li>
  *   <li>Everything else in the {@code creativecommon:magic} damage tag ({@link DamageTags}, the
  *       same tag the shields' MAGIC column reads: vanilla-flagged magic plus thorns, sonic boom,
  *       psychic and life drain) and those ticks above the Magic Resistance level lose 20% per level
@@ -102,8 +103,9 @@ public final class MagicResistanceEffect {
 		event.setAmount(event.getAmount() * (1.0f - reduction));
 	}
 
-	/** True when {@code effect} is listed in {@code [magic_resistance].negatedEffectTicks}. */
+	/** True when {@code effect} is Toxin or listed in {@code [magic_resistance].negatedEffectTicks}. */
 	private static boolean negated(MobEffect effect) {
+		if (Toxin.EFFECT.isPresent() && effect == Toxin.EFFECT.get()) return true;
 		String raw;
 		try {
 			raw = CommonConfig.MAGIC_RESISTANCE.negatedEffectTicks.get();

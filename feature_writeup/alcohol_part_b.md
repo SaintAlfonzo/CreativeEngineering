@@ -1348,7 +1348,7 @@ Audited 2026-10-19 with bottle sizes and racks: [storage_audit.md](storage_audit
 - [ ] **VB-14 Lattice connect:** 3 in a row -> left/middle/right models
 - [ ] **VB-15 Taiga bush soil:** taiga bush with no podzol/coarse dirt/grass within 4 -> doesn't grow
 - [ ] **VB-16 Fox:** fox eats ripe grapes from a bush
-- [ ] **VB-17 Fruit leaves:** variant apple leaves on a tree fruit and drop 1-3 apples; cherry leaves sometimes drop a rotten cherry (D10); placed leaves never fruit (Silk Touch move: VN-22)
+- [ ] **VB-17 Fruit leaves:** variant apple leaves on a tree fruit and drop 1-3 apples; cherry leaves sometimes drop a rotten cherry (D10); placed leaves never fruit, Silk Touch drops included (VN-18)
 - [ ] **VB-18 Stackable log:** light with flint and steel, cook 4 raw beef, refuel with a log, put out with a shovel
 - [ ] **VB-19 Wine aging in a cellar:** wine in a rack with no sky light ages x2.5 (`/wine info`; was x1.5 before 7.8)
 - [ ] ~~**VB-20 Aging pace:**~~ superseded 2026-10-18 by the sun clock in months (7.8; time.md TI-18, TI-19). default settings -> `/wine time` shows about 28 h per year and 16 days per year; `/wine info` on a new wine says level up after 32 days

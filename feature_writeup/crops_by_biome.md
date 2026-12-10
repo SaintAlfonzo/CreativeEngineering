@@ -15,24 +15,24 @@ Overworld patch attempts per 1000 chunks, all of the crop's features together (c
 
 | Crop | Biomes now | Per 1000 now | Mod default | Change |
 |---|---|---|---|---|
-| Adzuki Beans | 18 | 1.2 | 0.7 | x1.62 |
+| Adzuki Beans | 17 | 1.2 | 0.7 | x1.61 |
 | Amberveils | 5 | 0.0 | 0.0 | - |
-| Apple (Vinery tree) | 6 | 0.3 | 0.7 | x0.47 |
+| Apple (Vinery tree) | 7 | 0.3 | 0.7 | x0.48 |
 | Bamboo | 9 | 3.4 | 3.4 | x1.00 |
 | Banana | 9 | 9.7 | 6.3 | x1.54 |
 | Bayberry (tree) | 3 | 1.3 | 1.6 | x0.78 |
 | Beetroot (Sea Beet) | 7 | 1.0 | 0.4 | x2.38 |
-| Bell Pepper | 12 | 4.5 | 0.0 | new |
+| Bell Pepper | 13 | 4.5 | 0.0 | new |
 | Blueberry | 18 | 1.9 | 3.3 | x0.57 |
-| Broccoli | 25 | 0.5 | 0.0 | new |
+| Broccoli | 23 | 0.5 | 0.0 | new |
 | Brown Mushroom Colony | 146 | 41.3 | 0.6 | x65.84 |
-| Cabbage | 7 | 1.0 | 0.4 | x2.38 |
-| Cactus | 15 | 577.2 | 577.2 | x1.00 |
+| Cabbage | 8 | 1.0 | 0.4 | x2.39 |
+| Cactus | 14 | 575.6 | 575.6 | x1.00 |
 | Cantaloupe | 15 | 3.7 | 0.4 | x9.07 |
-| Carrot | 25 | 1.9 | 3.9 | x0.50 |
-| Cauliflower | 25 | 0.5 | 0.0 | new |
+| Carrot | 23 | 1.9 | 3.9 | x0.49 |
+| Cauliflower | 23 | 0.5 | 0.0 | new |
 | Cave Carrot | 146 | 3931.9 | 0.0 | new |
-| Cherry (Vinery tree) | 15 | 0.4 | 0.7 | x0.52 |
+| Cherry (Vinery tree) | 16 | 0.4 | 0.7 | x0.52 |
 | Chorus Fruit | 1 | 0.0 | 0.0 | - |
 | Chorus Succulent | 1 | 0.0 | 0.0 | - |
 | Chorusflame | 5 | 0.0 | 0.0 | - |
@@ -42,30 +42,30 @@ Overworld patch attempts per 1000 chunks, all of the crop's features together (c
 | Corn | 12 | 2.2 | 7.8 | x0.28 |
 | Cotton | 12 | 0.7 | 0.0 | new |
 | Cranberry | 5 | 1.9 | 1.4 | x1.32 |
-| Cucumbers | 54 | 3.8 | 0.0 | new |
+| Cucumbers | 51 | 3.8 | 0.0 | new |
 | Durian (tree) | 3 | 0.1 | 0.2 | x0.52 |
 | Ethereal Saffron | 5 | 0.0 | 0.0 | - |
-| Fig (tree) | 10 | 4.5 | 2.0 | x2.28 |
-| Garlic | 25 | 0.5 | 0.0 | new |
+| Fig (tree) | 11 | 4.5 | 2.0 | x2.28 |
+| Garlic | 23 | 0.5 | 0.0 | new |
 | Giant Bell Peppers | 12 | 1.0 | 0.0 | new |
-| Glow Berries | 3 | 18.4 | 18.4 | x1.00 |
-| Grapes: jungle red | 11 | 3.2 | 1.5 | x2.19 |
-| Grapes: jungle white | 11 | 3.2 | 1.5 | x2.19 |
-| Grapes: red | 23 | 4.3 | 3.7 | x1.17 |
+| Glow Berries | 2 | 0.0 | 0.0 | - |
+| Grapes: jungle red | 10 | 3.2 | 1.5 | x2.17 |
+| Grapes: jungle white | 10 | 3.2 | 1.5 | x2.17 |
+| Grapes: red | 22 | 4.3 | 3.7 | x1.17 |
 | Grapes: savanna red | 12 | 3.0 | 1.2 | x2.59 |
 | Grapes: savanna white | 12 | 3.0 | 1.2 | x2.59 |
-| Grapes: taiga red | 10 | 4.1 | 1.4 | x2.87 |
-| Grapes: taiga white | 10 | 4.1 | 1.4 | x2.87 |
-| Grapes: white | 23 | 4.3 | 3.7 | x1.17 |
+| Grapes: taiga red | 11 | 4.1 | 1.4 | x2.87 |
+| Grapes: taiga white | 11 | 4.1 | 1.4 | x2.87 |
+| Grapes: white | 22 | 4.3 | 3.7 | x1.17 |
 | Hamimelon | 0 | 0.0 | 0.4 | gone |
 | Hawberry (tree) | 10 | 4.5 | 3.6 | x1.25 |
 | Huge Inky Cap | 2 | 4.9 | 0.0 | new |
 | Huge Morel | 6 | 7.7 | 0.0 | new |
 | Inky Cap | 146 | 45.7 | 0.0 | new |
 | Inky Cap Colony | 146 | 40.5 | 0.0 | new |
-| Kiwi (tree) | 9 | 1.1 | 2.0 | x0.55 |
-| Lemon | 9 | 0.7 | 1.4 | x0.50 |
-| Lychee (tree) | 9 | 5.4 | 4.7 | x1.15 |
+| Kiwi (tree) | 8 | 1.1 | 2.0 | x0.55 |
+| Lemon | 8 | 0.7 | 1.4 | x0.49 |
+| Lychee (tree) | 8 | 5.4 | 4.7 | x1.14 |
 | Mango (tree) | 9 | 5.4 | 4.7 | x1.15 |
 | Mangosteen (tree) | 3 | 0.5 | 0.8 | x0.62 |
 | Melon | 11 | 5.4 | 2.7 | x2.02 |
@@ -74,44 +74,44 @@ Overworld patch attempts per 1000 chunks, all of the crop's features together (c
 | Mint | 11 | 13.1 | 4.1 | x3.20 |
 | Morel | 146 | 46.3 | 0.0 | new |
 | Morel Colony | 146 | 40.9 | 0.0 | new |
-| Oats | 59 | 3.0 | 0.0 | new |
-| Onion | 25 | 1.0 | 2.0 | x0.50 |
-| Orange (tree) | 9 | 1.1 | 2.0 | x0.55 |
+| Oats | 57 | 3.0 | 0.0 | new |
+| Onion | 24 | 1.0 | 2.0 | x0.49 |
+| Orange (tree) | 8 | 1.1 | 2.0 | x0.55 |
 | Peach (tree) | 9 | 2.7 | 2.3 | x1.19 |
 | Peanuts | 12 | 0.7 | 0.0 | new |
 | Pear (tree) | 3 | 0.6 | 1.5 | x0.41 |
-| Persimmon (tree) | 13 | 0.5 | 1.3 | x0.37 |
+| Persimmon (tree) | 12 | 0.5 | 1.3 | x0.37 |
 | Pineapple | 4 | 0.6 | 0.4 | x1.60 |
-| Potato | 15 | 1.2 | 1.2 | x0.94 |
+| Potato | 16 | 1.2 | 1.2 | x0.95 |
 | Propelplant | 1 | 0.0 | 0.0 | - |
 | Pumpkin | 11 | 0.3 | 1.8 | x0.19 |
-| Raspberry | 44 | 3.0 | 0.0 | new |
+| Raspberry | 41 | 3.0 | 0.0 | new |
 | Red Mushroom Colony | 146 | 41.3 | 0.6 | x65.84 |
 | Rice | 11 | 1.6 | 6.8 | x0.24 |
 | Rooted Dirt (truffle ground) | 27 | 47.5 | 0.0 | new |
-| Rubber tree | 9 | 5.4 | 0.0 | new |
+| Rubber tree | 8 | 5.4 | 0.0 | new |
 | Salmonberries | 15 | 3.4 | 1.5 | x2.24 |
 | Sea Grape | 3 | 4.2 | 0.0 | new |
-| Strawberries | 6 | 0.6 | 0.3 | x1.90 |
+| Strawberries | 7 | 0.6 | 0.3 | x1.90 |
 | Sugar Cane | 6 | 9.3 | 132.2 | x0.07 |
 | Sweet Berries | 33 | 5.6 | 3.6 | x1.54 |
 | Sweet Potato | 12 | 0.7 | 0.0 | new |
-| Tea | 20 | 75.8 | 8.4 | x9.02 |
+| Tea | 19 | 75.6 | 8.4 | x8.99 |
 | Tomato | 12 | 0.7 | 1.3 | x0.50 |
 | Truffle Dirt | 27 | 712.2 | 0.0 | new |
 | Turnip | 7 | 1.0 | 0.0 | new |
-| Vanilla | 11 | 0.5 | 0.4 | x1.37 |
+| Vanilla | 10 | 0.5 | 0.4 | x1.37 |
 | Void Pepper | 5 | 0.0 | 0.0 | - |
-| Wild Hops | 18 | 0.8 | 0.0 | new |
+| Wild Hops | 17 | 0.8 | 0.0 | new |
 | Zucchini | 12 | 0.7 | 0.0 | new |
 
 ## 2. Summary per feature
 
 | Crop | Feature | Rate | Height | Biomes | Share | Per 1000 chunks |
 |---|---|---|---|---|---|---|
-| Adzuki Beans | `neapolitan:patch_adzuki_sprouts` | 1 in 64 chunks | surface | 18 | overworld 7.5% | 1.2 |
+| Adzuki Beans | `neapolitan:patch_adzuki_sprouts` | 1 in 64 chunks | surface | 17 | overworld 7.5% | 1.2 |
 | Amberveils | `creativedelight:wild/end_amberveil` | 1 in 10 chunks | surface | 5 | the_end 90.1% | 90.1 |
-| Apple (Vinery tree) | `vinery:tree_apple` | 1 in 100 chunks | surface or sea floor | 6 | overworld 3.3% | 0.3 |
+| Apple (Vinery tree) | `vinery:tree_apple` | 1 in 100 chunks | surface or sea floor | 7 | overworld 3.3% | 0.3 |
 | Bamboo | `minecraft:bamboo` | variable | surface (feature finds it) | 1 | overworld 0.2% | - |
 | Bamboo | `minecraft:bamboo_light` | 1 in 4.0 chunks | surface (feature finds it) | 6 | overworld 1.3% | 3.4 |
 | Bamboo | `terralith:cherry/bamboo` | variable | surface (feature finds it) | 2 | overworld 0.6% | - |
@@ -119,25 +119,24 @@ Overworld patch attempts per 1000 chunks, all of the crop's features together (c
 | Banana | `neapolitan:banana_plant_uncommon` | 1 in 10 chunks | surface (feature finds it) | 5 | overworld 1.0% | 1.0 |
 | Bayberry (tree) | `fruitsdelight:tree/bayberry_tree` | 1 in 15 chunks | surface or sea floor | 3 | overworld 1.9% | 1.3 |
 | Beetroot (Sea Beet) | `creativedelight:wild/beetroots` | 1 in 30 chunks | surface | 7 | overworld 3.1% | 1.0 |
-| Bell Pepper | `rusticdelight:wild_bell_peppers_placed` | 1 in 15 chunks | surface | 12 | overworld 6.7% | 4.5 |
+| Bell Pepper | `rusticdelight:wild_bell_peppers_placed` | 1 in 15 chunks | surface | 13 | overworld 6.7% | 4.5 |
 | Blueberry | `fruitsdelight:blueberry_bush` | 1 in 32 chunks | surface | 18 | overworld 6.1% | 1.9 |
-| Broccoli | `veggiesdelight:patch_wild_broccoli` | 1 in 240 chunks | surface | 25 | overworld 11.6% | 0.5 |
+| Broccoli | `veggiesdelight:patch_wild_broccoli` | 1 in 240 chunks | surface | 23 | overworld 11.6% | 0.5 |
 | Brown Mushroom Colony | `creativeworldgen:wild/brown_mushroom_colonies` | 1 in 15 chunks | surface | 2 | overworld 2.3% | 1.5 |
 | Brown Mushroom Colony | `creativeworldgen:wild/mushrooms/brown_colonies_cave` | 1 in 15 chunks | Y bottom to 62 | 146 | overworld 59.6% | 39.7 |
-| Cabbage | `creativedelight:wild/cabbages` | 1 in 30 chunks | surface | 7 | overworld 3.1% | 1.0 |
+| Cabbage | `creativedelight:wild/cabbages` | 1 in 30 chunks | surface | 8 | overworld 3.1% | 1.0 |
 | Cactus | `immersive_weathering:sand_patch` | 16 per chunk | Y bottom+64 to 64 | 6 | overworld 2.7% | 432.0 |
 | Cactus | `minecraft:patch_cactus_decorated` | 1 in 13 chunks | surface (feature finds it) | 7 | overworld 2.4% | 1.9 |
 | Cactus | `minecraft:patch_cactus_desert` | 1 in 6.0 chunks | surface (feature finds it) | 7 | overworld 3.7% | 6.2 |
 | Cactus | `terralith:desert/lush/cacti` | 10 per chunk | surface | 1 | overworld 1.4% | 135.5 |
-| Cactus | `terralith:skylands/summer/cactus` | 8 per chunk | WORLD_SURFACE | 1 | overworld 0.0% | 1.6 |
 | Cantaloupe | `creativedelight:wild/hamimelon` | 1 in 64 chunks | surface | 15 | overworld 6.4% | 1.0 |
 | Cantaloupe | `creativedelight:wild/hamimelon_common` | 1 in 24 chunks | surface | 15 | overworld 6.4% | 2.7 |
-| Carrot | `farmersdelight:patch_wild_carrots` | 1 in 60 chunks | surface | 25 | overworld 11.6% | 1.9 |
-| Cauliflower | `veggiesdelight:patch_wild_cauliflowers` | 1 in 240 chunks | surface | 25 | overworld 11.6% | 0.5 |
+| Carrot | `farmersdelight:patch_wild_carrots` | 1 in 60 chunks | surface | 23 | overworld 11.6% | 1.9 |
+| Cauliflower | `veggiesdelight:patch_wild_cauliflowers` | 1 in 240 chunks | surface | 23 | overworld 11.6% | 0.5 |
 | Cave Carrot | `creativeworldgen:wild/cave_carrots/core` | 4 per chunk | Y -24 to 24 | 146 | overworld 59.6% | 2383.0 |
 | Cave Carrot | `creativeworldgen:wild/cave_carrots/deep` | 1.6 per chunk | Y -64 to -25 | 146 | overworld 59.6% | 953.2 |
 | Cave Carrot | `creativeworldgen:wild/cave_carrots/high` | 1 per chunk | Y 25 to 44 | 146 | overworld 59.6% | 595.7 |
-| Cherry (Vinery tree) | `vinery:tree_cherry` | 1 in 100 chunks | surface or sea floor | 15 | overworld 3.6% | 0.4 |
+| Cherry (Vinery tree) | `vinery:tree_cherry` | 1 in 100 chunks | surface or sea floor | 16 | overworld 3.6% | 0.4 |
 | Chorus Fruit | `nullscape:chorus_quadratic` | variable | surface (feature finds it) | 1 | the_end 61.1% | - |
 | Chorus Fruit | `nullscape:chorus_variation` | variable | surface (feature finds it) | 1 | the_end 61.1% | - |
 | Chorus Succulent | `creativedelight:wild/chorus_succulent` | 1 in 8.0 chunks | surface | 1 | the_end 61.1% | 76.3 |
@@ -153,23 +152,22 @@ Overworld patch attempts per 1000 chunks, all of the crop's features together (c
 | Corn | `corn_delight:patch_wild_corn` | 1 in 30 chunks | surface | 12 | overworld 6.7% | 2.2 |
 | Cotton | `rusticdelight:wild_cotton_placed` | 1 in 96 chunks | surface | 12 | overworld 6.7% | 0.7 |
 | Cranberry | `fruitsdelight:cranberry_bush` | 1 in 32 chunks | surface | 5 | overworld 6.0% | 1.9 |
-| Cucumbers | `vintagedelight:patch_wild_cucumbers` | 1 in 75 chunks | surface | 54 | overworld 28.5% | 3.8 |
+| Cucumbers | `vintagedelight:patch_wild_cucumbers` | 1 in 75 chunks | surface | 51 | overworld 28.4% | 3.8 |
 | Durian (tree) | `fruitsdelight:tree/durian_tree` | 1 in 200 chunks | surface or sea floor | 3 | overworld 1.9% | 0.1 |
 | Ethereal Saffron | `creativedelight:wild/end_saffron` | 1 in 25 chunks | surface | 5 | the_end 90.1% | 36.0 |
-| Fig (tree) | `fruitsdelight:tree/fig_tree` | 1 in 20 chunks | surface or sea floor | 10 | overworld 9.0% | 4.5 |
-| Garlic | `veggiesdelight:patch_wild_garlic` | 1 in 240 chunks | surface | 25 | overworld 11.6% | 0.5 |
+| Fig (tree) | `fruitsdelight:tree/fig_tree` | 1 in 20 chunks | surface or sea floor | 11 | overworld 9.0% | 4.5 |
+| Garlic | `veggiesdelight:patch_wild_garlic` | 1 in 240 chunks | surface | 23 | overworld 11.6% | 0.5 |
 | Giant Bell Peppers | `rusticdelight:bell_pepper_block_patch_placed` | 1 in 64 chunks | surface | 12 | overworld 6.7% | 1.0 |
 | Glow Berries | `minecraft:cave_vines` | 188 per chunk | Y bottom to 256 | 1 | no area data | - |
 | Glow Berries | `terralith:cave/jungle/ceiling_moss` | 125 per chunk | Y bottom to 256 | 1 | no area data | - |
-| Glow Berries | `terralith:skylands/summer/glowberries` | 92 per chunk | Y 130 to 160 | 1 | overworld 0.0% | 18.4 |
-| Grapes: jungle red | `vinery:jungle_red_grape_bush_chance` | 1 in 10 chunks | surface | 11 | overworld 3.2% | 3.2 |
-| Grapes: jungle white | `vinery:jungle_white_grape_bush_chance` | 1 in 10 chunks | surface | 11 | overworld 3.2% | 3.2 |
-| Grapes: red | `vinery:red_grape_bush_chance` | 1 in 22 chunks | surface | 23 | overworld 9.5% | 4.3 |
+| Grapes: jungle red | `vinery:jungle_red_grape_bush_chance` | 1 in 10 chunks | surface | 10 | overworld 3.2% | 3.2 |
+| Grapes: jungle white | `vinery:jungle_white_grape_bush_chance` | 1 in 10 chunks | surface | 10 | overworld 3.2% | 3.2 |
+| Grapes: red | `vinery:red_grape_bush_chance` | 1 in 22 chunks | surface | 22 | overworld 9.5% | 4.3 |
 | Grapes: savanna red | `vinery:savanna_red_grape_bush_chance` | 1 in 22 chunks | surface | 12 | overworld 6.7% | 3.0 |
 | Grapes: savanna white | `vinery:savanna_white_grape_bush_chance` | 1 in 22 chunks | surface | 12 | overworld 6.7% | 3.0 |
-| Grapes: taiga red | `vinery:taiga_red_grape_bush_chance` | 1 in 22 chunks | surface | 10 | overworld 9.0% | 4.1 |
-| Grapes: taiga white | `vinery:taiga_white_grape_bush_chance` | 1 in 22 chunks | surface | 10 | overworld 9.0% | 4.1 |
-| Grapes: white | `vinery:white_grape_bush_chance` | 1 in 22 chunks | surface | 23 | overworld 9.5% | 4.3 |
+| Grapes: taiga red | `vinery:taiga_red_grape_bush_chance` | 1 in 22 chunks | surface | 11 | overworld 9.0% | 4.1 |
+| Grapes: taiga white | `vinery:taiga_white_grape_bush_chance` | 1 in 22 chunks | surface | 11 | overworld 9.0% | 4.1 |
+| Grapes: white | `vinery:white_grape_bush_chance` | 1 in 22 chunks | surface | 22 | overworld 9.5% | 4.3 |
 | Hawberry (tree) | `fruitsdelight:tree/hawberry_tree` | 1 in 20 chunks | surface or sea floor | 10 | overworld 9.0% | 4.5 |
 | Huge Inky Cap | `creativeworldgen:wild/mushrooms/huge_inky_cap_fields` | 1 in 3.0 chunks | surface | 1 | overworld 0.8% | 2.8 |
 | Huge Inky Cap | `creativeworldgen:wild/mushrooms/huge_inky_cap_sparse` | 1 in 7.0 chunks | surface | 1 | overworld 1.5% | 2.1 |
@@ -184,9 +182,9 @@ Overworld patch attempts per 1000 chunks, all of the crop's features together (c
 | Inky Cap Colony | `creativeworldgen:wild/mushrooms/inky_cap_colonies_cave` | 1 in 15 chunks | Y bottom to 62 | 146 | overworld 59.6% | 39.7 |
 | Inky Cap Colony | `creativeworldgen:wild/mushrooms/inky_cap_colonies_fields` | 1 in 15 chunks | surface | 1 | overworld 0.8% | 0.5 |
 | Inky Cap Colony | `creativeworldgen:wild/mushrooms/inky_cap_colonies_sparse` | 1 in 60 chunks | surface | 1 | overworld 1.5% | 0.2 |
-| Kiwi (tree) | `fruitsdelight:tree/kiwi_tree` | 1 in 20 chunks | surface or sea floor | 9 | overworld 2.2% | 1.1 |
-| Lemon | `fruitsdelight:lemon_tree` | 1 in 32 chunks | surface | 9 | overworld 2.2% | 0.7 |
-| Lychee (tree) | `fruitsdelight:tree/lychee_tree` | 1 in 4.0 chunks | surface or sea floor | 9 | overworld 2.2% | 5.4 |
+| Kiwi (tree) | `fruitsdelight:tree/kiwi_tree` | 1 in 20 chunks | surface or sea floor | 8 | overworld 2.1% | 1.1 |
+| Lemon | `fruitsdelight:lemon_tree` | 1 in 32 chunks | surface | 8 | overworld 2.1% | 0.7 |
+| Lychee (tree) | `fruitsdelight:tree/lychee_tree` | 1 in 4.0 chunks | surface or sea floor | 8 | overworld 2.1% | 5.4 |
 | Mango (tree) | `fruitsdelight:tree/mango_tree` | 1 in 4.0 chunks | surface or sea floor | 9 | overworld 2.2% | 5.4 |
 | Mangosteen (tree) | `fruitsdelight:tree/mangosteen_tree` | 1 in 40 chunks | surface or sea floor | 3 | overworld 1.9% | 0.5 |
 | Melon | `creativedelight:wild/melon` | 1 in 6.0 chunks | surface or sea floor | 11 | overworld 3.2% | 5.4 |
@@ -203,65 +201,65 @@ Overworld patch attempts per 1000 chunks, all of the crop's features together (c
 | Morel Colony | `creativeworldgen:wild/mushrooms/morel_colonies_cave` | 1 in 15 chunks | Y bottom to 62 | 146 | overworld 59.6% | 39.7 |
 | Morel Colony | `creativeworldgen:wild/mushrooms/morel_colonies_fields` | 1 in 15 chunks | surface | 1 | overworld 0.8% | 0.5 |
 | Morel Colony | `creativeworldgen:wild/mushrooms/morel_colonies_sparse` | 1 in 60 chunks | surface | 5 | overworld 3.9% | 0.7 |
-| Oats | `vintagedelight:patch_wild_oats` | 1 in 100 chunks | surface | 59 | overworld 30.3% | 3.0 |
-| Onion | `farmersdelight:patch_wild_onions` | 1 in 120 chunks | surface | 25 | overworld 11.6% | 1.0 |
-| Orange (tree) | `fruitsdelight:tree/orange_tree` | 1 in 20 chunks | surface or sea floor | 9 | overworld 2.2% | 1.1 |
+| Oats | `vintagedelight:patch_wild_oats` | 1 in 100 chunks | surface | 57 | overworld 30.3% | 3.0 |
+| Onion | `farmersdelight:patch_wild_onions` | 1 in 120 chunks | surface | 24 | overworld 11.6% | 1.0 |
+| Orange (tree) | `fruitsdelight:tree/orange_tree` | 1 in 20 chunks | surface or sea floor | 8 | overworld 2.1% | 1.1 |
 | Peach (tree) | `fruitsdelight:tree/peach_tree` | 1 in 8.0 chunks | surface or sea floor | 9 | overworld 2.2% | 2.7 |
 | Peanuts | `vintagedelight:patch_wild_peanuts` | 1 in 100 chunks | surface | 12 | overworld 6.7% | 0.7 |
 | Pear (tree) | `fruitsdelight:tree/pear_tree` | 1 in 15 chunks | surface or sea floor | 3 | overworld 0.9% | 0.6 |
-| Persimmon (tree) | `fruitsdelight:tree/persimmon_tree` | 1 in 50 chunks | surface or sea floor | 13 | overworld 2.5% | 0.5 |
+| Persimmon (tree) | `fruitsdelight:tree/persimmon_tree` | 1 in 50 chunks | surface or sea floor | 12 | overworld 2.5% | 0.5 |
 | Pineapple | `fruitsdelight:pineapple` | 1 in 32 chunks | surface | 4 | overworld 2.1% | 0.6 |
-| Potato | `farmersdelight:patch_wild_potatoes` | 1 in 100 chunks | surface | 15 | overworld 11.8% | 1.2 |
+| Potato | `farmersdelight:patch_wild_potatoes` | 1 in 100 chunks | surface | 16 | overworld 11.8% | 1.2 |
 | Propelplant | `nethersdelight:patch_propelplant` | 8 per chunk | Y bottom to top | 1 | the_nether 15.0% | 1200.0 |
-| Pumpkin | `creativedelight:wild/pumpkin` | 1 in 300 chunks | surface | 11 | overworld 9.0% | 0.3 |
+| Pumpkin | `creativedelight:wild/pumpkin` | 1 in 300 chunks | surface | 10 | overworld 9.0% | 0.3 |
 | Pumpkin | `terralith:skylands/patch_pumpkin` | 1 in 4.0 chunks | surface | 1 | overworld 0.0% | 0.1 |
-| Raspberry | `creativedelight:wild/raspberry_bush` | 1 in 62 chunks | surface | 44 | overworld 18.5% | 3.0 |
+| Raspberry | `creativedelight:wild/raspberry_bush` | 1 in 62 chunks | surface | 41 | overworld 18.5% | 3.0 |
 | Red Mushroom Colony | `creativeworldgen:wild/mushrooms/red_colonies_cave` | 1 in 15 chunks | Y bottom to 62 | 146 | overworld 59.6% | 39.7 |
 | Red Mushroom Colony | `creativeworldgen:wild/red_mushroom_colonies` | 1 in 15 chunks | surface | 2 | overworld 2.3% | 1.5 |
 | Rice | `farmersdelight:patch_wild_rice` | 1 in 20 chunks | surface | 11 | overworld 3.2% | 1.6 |
 | Rooted Dirt (truffle ground) | `creativedelight:wild/rooted_dirt_blob` | 1 in 3.0 chunks | surface | 27 | overworld 14.2% | 47.5 |
-| Rubber tree | `creativedelight:wild/rubber_tree` | 1 in 4.0 chunks | surface | 9 | overworld 2.2% | 5.4 |
+| Rubber tree | `creativedelight:wild/rubber_tree` | 1 in 4.0 chunks | surface | 8 | overworld 2.1% | 5.4 |
 | Salmonberries | `delightful:patch_wild_salmonberries` | 1 in 35 chunks | surface | 15 | overworld 11.8% | 3.4 |
 | Sea Grape | `creativedelight:wild/sea_grape` | 1 in 30 chunks | surface or sea floor | 3 | overworld 12.5% | 4.2 |
-| Strawberries | `neapolitan:patch_strawberry_bush` | 1 in 64 chunks | surface | 6 | overworld 3.7% | 0.6 |
+| Strawberries | `neapolitan:patch_strawberry_bush` | 1 in 64 chunks | surface | 7 | overworld 3.8% | 0.6 |
 | Sugar Cane | `creativedelight:wild/sugar_cane` | 1 in 6.0 chunks | surface | 6 | overworld 5.6% | 9.3 |
 | Sweet Berries | `creativedelight:wild/sweet_berries` | 1 in 32 chunks | surface | 33 | overworld 17.8% | 5.6 |
 | Sweet Potato | `veggiesdelight:patch_wild_sweet_potatoes` | 1 in 100 chunks | surface | 12 | overworld 6.7% | 0.7 |
-| Tea | `farmersrespite:patch_wild_tea_bush` | 1 per chunk | surface | 20 | overworld 7.6% | 75.8 |
+| Tea | `farmersrespite:patch_wild_tea_bush` | 1 per chunk | surface | 19 | overworld 7.6% | 75.6 |
 | Tomato | `farmersdelight:patch_wild_tomatoes` | 1 in 100 chunks | surface | 12 | overworld 6.7% | 0.7 |
 | Truffle Dirt | `creativedelight:wild/truffle_dirt_ore` | 5 per chunk | surface | 27 | overworld 14.2% | 712.2 |
 | Turnip | `veggiesdelight:patch_wild_turnips` | 1 in 30 chunks | surface | 7 | overworld 3.1% | 1.0 |
-| Vanilla | `neapolitan:patch_vanilla_vine` | 1 in 64 chunks | surface | 11 | overworld 3.2% | 0.5 |
+| Vanilla | `neapolitan:patch_vanilla_vine` | 1 in 64 chunks | surface | 10 | overworld 3.2% | 0.5 |
 | Void Pepper | `creativedelight:wild/end_voidpepper` | 1 in 15 chunks | surface | 5 | the_end 90.1% | 60.1 |
-| Wild Hops | `creativedelight:wild/wild_hops` | 1 in 96 chunks | surface | 18 | overworld 7.5% | 0.8 |
+| Wild Hops | `creativedelight:wild/wild_hops` | 1 in 96 chunks | surface | 17 | overworld 7.5% | 0.8 |
 | Zucchini | `veggiesdelight:patch_wild_zucchinis` | 1 in 100 chunks | surface | 12 | overworld 6.7% | 0.7 |
 
 ## 3. wild_crops.json rules
 
 | Key | Crop | Rule | Biomes |
 |---|---|---|---|
-| cabbage | Cabbage | `sandy beach` or `cliff` | 7: beach, snowy_beach, stony_shore, terralith:basalt_cliffs, terralith:frozen_cliffs, terralith:granite_cliffs, terralith:white_cliffs |
+| cabbage | Cabbage | `sandy beach` or `cliff` + add terralith:skylands_spring | 8: beach, snowy_beach, stony_shore, terralith:basalt_cliffs, terralith:frozen_cliffs, terralith:granite_cliffs, terralith:skylands_spring, terralith:white_cliffs |
 | beetroot | Beetroot (Sea Beet) | `sandy beach` or `cliff` | 7: beach, snowy_beach, stony_shore, terralith:basalt_cliffs, terralith:frozen_cliffs, terralith:granite_cliffs, terralith:white_cliffs |
 | turnip | Turnip | `sandy beach` or `cliff` | 7: beach, snowy_beach, stony_shore, terralith:basalt_cliffs, terralith:frozen_cliffs, terralith:granite_cliffs, terralith:white_cliffs |
-| carrot | Carrot | `temperate grassy !swamp` | 26: birch_forest, dark_forest, flower_forest, forest, meadow, old_growth_birch_forest, plains, sunflower_plains, terralith:alpha_islands, terralith:blooming_plateau, terralith:blooming_valley, terralith:lavender_forest, terralith:lavender_valley, terralith:mirage_isles, terralith:moonlight_grove, terralith:moonlight_valley, terralith:sakura_grove, terralith:sakura_valley, terralith:skylands, terralith:skylands_autumn, terralith:skylands_spring, terralith:steppe, terralith:temperate_highlands, terralith:valley_clearing, terralith:yosemite_cliffs, terralith:yosemite_lowlands |
-| onion | Onion | `temperate grassy !swamp` | 26: birch_forest, dark_forest, flower_forest, forest, meadow, old_growth_birch_forest, plains, sunflower_plains, terralith:alpha_islands, terralith:blooming_plateau, terralith:blooming_valley, terralith:lavender_forest, terralith:lavender_valley, terralith:mirage_isles, terralith:moonlight_grove, terralith:moonlight_valley, terralith:sakura_grove, terralith:sakura_valley, terralith:skylands, terralith:skylands_autumn, terralith:skylands_spring, terralith:steppe, terralith:temperate_highlands, terralith:valley_clearing, terralith:yosemite_cliffs, terralith:yosemite_lowlands |
-| broccoli | Broccoli | `temperate grassy !swamp` | 26: birch_forest, dark_forest, flower_forest, forest, meadow, old_growth_birch_forest, plains, sunflower_plains, terralith:alpha_islands, terralith:blooming_plateau, terralith:blooming_valley, terralith:lavender_forest, terralith:lavender_valley, terralith:mirage_isles, terralith:moonlight_grove, terralith:moonlight_valley, terralith:sakura_grove, terralith:sakura_valley, terralith:skylands, terralith:skylands_autumn, terralith:skylands_spring, terralith:steppe, terralith:temperate_highlands, terralith:valley_clearing, terralith:yosemite_cliffs, terralith:yosemite_lowlands |
-| cauliflower | Cauliflower | `temperate grassy !swamp` | 26: birch_forest, dark_forest, flower_forest, forest, meadow, old_growth_birch_forest, plains, sunflower_plains, terralith:alpha_islands, terralith:blooming_plateau, terralith:blooming_valley, terralith:lavender_forest, terralith:lavender_valley, terralith:mirage_isles, terralith:moonlight_grove, terralith:moonlight_valley, terralith:sakura_grove, terralith:sakura_valley, terralith:skylands, terralith:skylands_autumn, terralith:skylands_spring, terralith:steppe, terralith:temperate_highlands, terralith:valley_clearing, terralith:yosemite_cliffs, terralith:yosemite_lowlands |
-| garlic | Garlic | `temperate grassy !swamp` | 26: birch_forest, dark_forest, flower_forest, forest, meadow, old_growth_birch_forest, plains, sunflower_plains, terralith:alpha_islands, terralith:blooming_plateau, terralith:blooming_valley, terralith:lavender_forest, terralith:lavender_valley, terralith:mirage_isles, terralith:moonlight_grove, terralith:moonlight_valley, terralith:sakura_grove, terralith:sakura_valley, terralith:skylands, terralith:skylands_autumn, terralith:skylands_spring, terralith:steppe, terralith:temperate_highlands, terralith:valley_clearing, terralith:yosemite_cliffs, terralith:yosemite_lowlands |
-| oats | Oats | `cold grassy` or `temperate grassy` | 60: every classified biome but badlands, bamboo_jungle, beach, cold_ocean, deep_cold_ocean, deep_dark, deep_frozen_ocean, deep_lukewarm_ocean, deep_ocean, desert, dripstone_caves, eroded_badlands, frozen_ocean, frozen_peaks, frozen_river, ice_spikes, jagged_peaks, jungle, lukewarm_ocean, lush_caves, mangrove_swamp, mushroom_fields, ocean, river, savanna, savanna_plateau, snowy_beach, snowy_slopes, sparse_jungle, stony_peaks, stony_shore, warm_ocean, windswept_gravelly_hills, windswept_savanna, wooded_badlands, quark:glimmering_weald, terralith:amethyst_canyon, terralith:amethyst_rainforest, terralith:ancient_sands, terralith:arid_highlands, terralith:ashen_savanna, terralith:basalt_cliffs, terralith:brushland, terralith:bryce_canyon, terralith:cave/andesite_caves, terralith:cave/deep_caves, terralith:cave/diorite_caves, terralith:cave/frostfire_caves, terralith:cave/fungal_caves, terralith:cave/granite_caves, terralith:cave/infested_caves, terralith:cave/mantle_caves, terralith:cave/thermal_caves, terralith:cave/tuff_caves, terralith:cave/underground_jungle, terralith:desert_canyon, terralith:desert_oasis, terralith:desert_spires, terralith:emerald_peaks, terralith:fractured_savanna, terralith:frozen_cliffs, terralith:glacial_chasm, terralith:granite_cliffs, terralith:gravel_beach, terralith:gravel_desert, terralith:hot_shrubland, terralith:jungle_mountains, terralith:lush_desert, terralith:orchid_swamp, terralith:painted_mountains, terralith:red_oasis, terralith:rocky_jungle, terralith:sandstone_valley, terralith:savanna_badlands, terralith:savanna_slopes, terralith:shrubland, terralith:skylands_summer, terralith:snowy_badlands, terralith:stony_spires, terralith:tropical_jungle, terralith:volcanic_crater, terralith:volcanic_peaks, terralith:warm_river, terralith:warped_mesa, terralith:white_cliffs, terralith:white_mesa, terralith:windswept_spires |
+| carrot | Carrot | `temperate grassy !swamp` | 24: birch_forest, dark_forest, flower_forest, forest, meadow, old_growth_birch_forest, plains, sunflower_plains, terralith:alpha_islands, terralith:blooming_plateau, terralith:blooming_valley, terralith:lavender_forest, terralith:lavender_valley, terralith:mirage_isles, terralith:moonlight_grove, terralith:moonlight_valley, terralith:sakura_grove, terralith:sakura_valley, terralith:skylands, terralith:steppe, terralith:temperate_highlands, terralith:valley_clearing, terralith:yosemite_cliffs, terralith:yosemite_lowlands |
+| onion | Onion | `temperate grassy !swamp` + add terralith:skylands_spring | 25: birch_forest, dark_forest, flower_forest, forest, meadow, old_growth_birch_forest, plains, sunflower_plains, terralith:alpha_islands, terralith:blooming_plateau, terralith:blooming_valley, terralith:lavender_forest, terralith:lavender_valley, terralith:mirage_isles, terralith:moonlight_grove, terralith:moonlight_valley, terralith:sakura_grove, terralith:sakura_valley, terralith:skylands, terralith:skylands_spring, terralith:steppe, terralith:temperate_highlands, terralith:valley_clearing, terralith:yosemite_cliffs, terralith:yosemite_lowlands |
+| broccoli | Broccoli | `temperate grassy !swamp` | 24: birch_forest, dark_forest, flower_forest, forest, meadow, old_growth_birch_forest, plains, sunflower_plains, terralith:alpha_islands, terralith:blooming_plateau, terralith:blooming_valley, terralith:lavender_forest, terralith:lavender_valley, terralith:mirage_isles, terralith:moonlight_grove, terralith:moonlight_valley, terralith:sakura_grove, terralith:sakura_valley, terralith:skylands, terralith:steppe, terralith:temperate_highlands, terralith:valley_clearing, terralith:yosemite_cliffs, terralith:yosemite_lowlands |
+| cauliflower | Cauliflower | `temperate grassy !swamp` | 24: birch_forest, dark_forest, flower_forest, forest, meadow, old_growth_birch_forest, plains, sunflower_plains, terralith:alpha_islands, terralith:blooming_plateau, terralith:blooming_valley, terralith:lavender_forest, terralith:lavender_valley, terralith:mirage_isles, terralith:moonlight_grove, terralith:moonlight_valley, terralith:sakura_grove, terralith:sakura_valley, terralith:skylands, terralith:steppe, terralith:temperate_highlands, terralith:valley_clearing, terralith:yosemite_cliffs, terralith:yosemite_lowlands |
+| garlic | Garlic | `temperate grassy !swamp` | 24: birch_forest, dark_forest, flower_forest, forest, meadow, old_growth_birch_forest, plains, sunflower_plains, terralith:alpha_islands, terralith:blooming_plateau, terralith:blooming_valley, terralith:lavender_forest, terralith:lavender_valley, terralith:mirage_isles, terralith:moonlight_grove, terralith:moonlight_valley, terralith:sakura_grove, terralith:sakura_valley, terralith:skylands, terralith:steppe, terralith:temperate_highlands, terralith:valley_clearing, terralith:yosemite_cliffs, terralith:yosemite_lowlands |
+| oats | Oats | `cold grassy` or `temperate grassy` + add terralith:skylands_autumn | 58: every classified biome but badlands, bamboo_jungle, beach, cold_ocean, deep_cold_ocean, deep_dark, deep_frozen_ocean, deep_lukewarm_ocean, deep_ocean, desert, dripstone_caves, eroded_badlands, frozen_ocean, frozen_peaks, frozen_river, ice_spikes, jagged_peaks, jungle, lukewarm_ocean, lush_caves, mangrove_swamp, mushroom_fields, ocean, river, savanna, savanna_plateau, snowy_beach, snowy_slopes, sparse_jungle, stony_peaks, stony_shore, warm_ocean, windswept_gravelly_hills, windswept_savanna, wooded_badlands, quark:glimmering_weald, terralith:amethyst_canyon, terralith:amethyst_rainforest, terralith:ancient_sands, terralith:arid_highlands, terralith:ashen_savanna, terralith:basalt_cliffs, terralith:brushland, terralith:bryce_canyon, terralith:cave/andesite_caves, terralith:cave/deep_caves, terralith:cave/diorite_caves, terralith:cave/frostfire_caves, terralith:cave/fungal_caves, terralith:cave/granite_caves, terralith:cave/infested_caves, terralith:cave/mantle_caves, terralith:cave/thermal_caves, terralith:cave/tuff_caves, terralith:cave/underground_jungle, terralith:desert_canyon, terralith:desert_oasis, terralith:desert_spires, terralith:emerald_peaks, terralith:fractured_savanna, terralith:frozen_cliffs, terralith:glacial_chasm, terralith:granite_cliffs, terralith:gravel_beach, terralith:gravel_desert, terralith:hot_shrubland, terralith:jungle_mountains, terralith:lush_desert, terralith:orchid_swamp, terralith:painted_mountains, terralith:red_oasis, terralith:rocky_jungle, terralith:sandstone_valley, terralith:savanna_badlands, terralith:savanna_slopes, terralith:shrubland, terralith:skylands_spring, terralith:skylands_summer, terralith:skylands_winter, terralith:snowy_badlands, terralith:stony_spires, terralith:tropical_jungle, terralith:volcanic_crater, terralith:volcanic_peaks, terralith:warm_river, terralith:warped_mesa, terralith:white_cliffs, terralith:white_mesa, terralith:windswept_spires |
 | peanuts | Peanuts | `warm dry grassy` | 12: savanna, savanna_plateau, windswept_savanna, wooded_badlands, terralith:arid_highlands, terralith:ashen_savanna, terralith:brushland, terralith:fractured_savanna, terralith:hot_shrubland, terralith:savanna_badlands, terralith:savanna_slopes, terralith:shrubland |
-| cucumbers | Cucumbers | `wet grassy` or `wet muddy` or `swamp` or `cold grassy !snowy` or `temperate grassy` | 55: every classified biome but badlands, beach, cold_ocean, deep_cold_ocean, deep_dark, deep_frozen_ocean, deep_lukewarm_ocean, deep_ocean, desert, dripstone_caves, eroded_badlands, frozen_ocean, frozen_peaks, frozen_river, grove, ice_spikes, jagged_peaks, lukewarm_ocean, lush_caves, mushroom_fields, ocean, river, savanna, savanna_plateau, snowy_beach, snowy_plains, snowy_slopes, snowy_taiga, stony_peaks, stony_shore, warm_ocean, windswept_gravelly_hills, windswept_savanna, wooded_badlands, quark:glimmering_weald, terralith:alpha_islands_winter, terralith:alpine_grove, terralith:ancient_sands, terralith:arid_highlands, terralith:ashen_savanna, terralith:basalt_cliffs, terralith:birch_taiga, terralith:brushland, terralith:bryce_canyon, terralith:cave/andesite_caves, terralith:cave/deep_caves, terralith:cave/diorite_caves, terralith:cave/frostfire_caves, terralith:cave/fungal_caves, terralith:cave/granite_caves, terralith:cave/infested_caves, terralith:cave/mantle_caves, terralith:cave/thermal_caves, terralith:cave/tuff_caves, terralith:cave/underground_jungle, terralith:cold_shrubland, terralith:desert_canyon, terralith:desert_oasis, terralith:desert_spires, terralith:emerald_peaks, terralith:fractured_savanna, terralith:frozen_cliffs, terralith:glacial_chasm, terralith:granite_cliffs, terralith:gravel_beach, terralith:gravel_desert, terralith:hot_shrubland, terralith:lush_desert, terralith:painted_mountains, terralith:red_oasis, terralith:rocky_mountains, terralith:rocky_shrubland, terralith:sandstone_valley, terralith:savanna_badlands, terralith:savanna_slopes, terralith:scarlet_mountains, terralith:shrubland, terralith:siberian_grove, terralith:skylands_winter, terralith:snowy_badlands, terralith:snowy_maple_forest, terralith:snowy_shield, terralith:stony_spires, terralith:volcanic_crater, terralith:volcanic_peaks, terralith:warm_river, terralith:warped_mesa, terralith:white_cliffs, terralith:white_mesa, terralith:windswept_spires, terralith:wintry_forest, terralith:wintry_lowlands |
-| sweet_berries | Sweet Berries | `cold grassy` | 33: grove, old_growth_pine_taiga, old_growth_spruce_taiga, snowy_plains, snowy_taiga, taiga, windswept_forest, windswept_hills, terralith:alpha_islands_winter, terralith:alpine_grove, terralith:alpine_highlands, terralith:birch_taiga, terralith:caldera, terralith:cloud_forest, terralith:cold_shrubland, terralith:forested_highlands, terralith:haze_mountain, terralith:highlands, terralith:ice_marsh, terralith:lush_valley, terralith:rocky_mountains, terralith:rocky_shrubland, terralith:scarlet_mountains, terralith:shield, terralith:shield_clearing, terralith:siberian_grove, terralith:siberian_taiga, terralith:skylands_winter, terralith:snowy_maple_forest, terralith:snowy_shield, terralith:wintry_forest, terralith:wintry_lowlands, terralith:yellowstone |
-| pumpkin | Pumpkin | `cold grassy forest !snowy` or `autumn` | 11: old_growth_pine_taiga, old_growth_spruce_taiga, taiga, windswept_forest, terralith:cloud_forest, terralith:forested_highlands, terralith:haze_mountain, terralith:lush_valley, terralith:shield, terralith:skylands_autumn, terralith:yellowstone |
-| melon | Melon | `warm wet !cliff` | 11: bamboo_jungle, jungle, mangrove_swamp, sparse_jungle, terralith:amethyst_canyon, terralith:amethyst_rainforest, terralith:jungle_mountains, terralith:orchid_swamp, terralith:rocky_jungle, terralith:skylands_summer, terralith:tropical_jungle |
-| mini_melon | Mini Melon | `warm wet !cliff` | 11: bamboo_jungle, jungle, mangrove_swamp, sparse_jungle, terralith:amethyst_canyon, terralith:amethyst_rainforest, terralith:jungle_mountains, terralith:orchid_swamp, terralith:rocky_jungle, terralith:skylands_summer, terralith:tropical_jungle |
+| cucumbers | Cucumbers | `wet grassy` or `wet muddy` or `swamp` or `cold grassy !snowy` or `temperate grassy` | 52: every classified biome but badlands, beach, cold_ocean, deep_cold_ocean, deep_dark, deep_frozen_ocean, deep_lukewarm_ocean, deep_ocean, desert, dripstone_caves, eroded_badlands, frozen_ocean, frozen_peaks, frozen_river, grove, ice_spikes, jagged_peaks, lukewarm_ocean, lush_caves, mushroom_fields, ocean, river, savanna, savanna_plateau, snowy_beach, snowy_plains, snowy_slopes, snowy_taiga, stony_peaks, stony_shore, warm_ocean, windswept_gravelly_hills, windswept_savanna, wooded_badlands, quark:glimmering_weald, terralith:alpha_islands_winter, terralith:alpine_grove, terralith:ancient_sands, terralith:arid_highlands, terralith:ashen_savanna, terralith:basalt_cliffs, terralith:birch_taiga, terralith:brushland, terralith:bryce_canyon, terralith:cave/andesite_caves, terralith:cave/deep_caves, terralith:cave/diorite_caves, terralith:cave/frostfire_caves, terralith:cave/fungal_caves, terralith:cave/granite_caves, terralith:cave/infested_caves, terralith:cave/mantle_caves, terralith:cave/thermal_caves, terralith:cave/tuff_caves, terralith:cave/underground_jungle, terralith:cold_shrubland, terralith:desert_canyon, terralith:desert_oasis, terralith:desert_spires, terralith:emerald_peaks, terralith:fractured_savanna, terralith:frozen_cliffs, terralith:glacial_chasm, terralith:granite_cliffs, terralith:gravel_beach, terralith:gravel_desert, terralith:hot_shrubland, terralith:lush_desert, terralith:painted_mountains, terralith:red_oasis, terralith:rocky_mountains, terralith:rocky_shrubland, terralith:sandstone_valley, terralith:savanna_badlands, terralith:savanna_slopes, terralith:scarlet_mountains, terralith:shrubland, terralith:siberian_grove, terralith:skylands_autumn, terralith:skylands_spring, terralith:skylands_summer, terralith:skylands_winter, terralith:snowy_badlands, terralith:snowy_maple_forest, terralith:snowy_shield, terralith:stony_spires, terralith:volcanic_crater, terralith:volcanic_peaks, terralith:warm_river, terralith:warped_mesa, terralith:white_cliffs, terralith:white_mesa, terralith:windswept_spires, terralith:wintry_forest, terralith:wintry_lowlands |
+| sweet_berries | Sweet Berries | `cold grassy` + add terralith:skylands_winter | 33: grove, old_growth_pine_taiga, old_growth_spruce_taiga, snowy_plains, snowy_taiga, taiga, windswept_forest, windswept_hills, terralith:alpha_islands_winter, terralith:alpine_grove, terralith:alpine_highlands, terralith:birch_taiga, terralith:caldera, terralith:cloud_forest, terralith:cold_shrubland, terralith:forested_highlands, terralith:haze_mountain, terralith:highlands, terralith:ice_marsh, terralith:lush_valley, terralith:rocky_mountains, terralith:rocky_shrubland, terralith:scarlet_mountains, terralith:shield, terralith:shield_clearing, terralith:siberian_grove, terralith:siberian_taiga, terralith:skylands_winter, terralith:snowy_maple_forest, terralith:snowy_shield, terralith:wintry_forest, terralith:wintry_lowlands, terralith:yellowstone |
+| pumpkin | Pumpkin | `cold grassy forest !snowy` | 10: old_growth_pine_taiga, old_growth_spruce_taiga, taiga, windswept_forest, terralith:cloud_forest, terralith:forested_highlands, terralith:haze_mountain, terralith:lush_valley, terralith:shield, terralith:yellowstone |
+| melon | Melon | `warm wet !cliff` + add terralith:skylands_summer | 11: bamboo_jungle, jungle, mangrove_swamp, sparse_jungle, terralith:amethyst_canyon, terralith:amethyst_rainforest, terralith:jungle_mountains, terralith:orchid_swamp, terralith:rocky_jungle, terralith:skylands_summer, terralith:tropical_jungle |
+| mini_melon | Mini Melon | `warm wet !cliff` + add terralith:skylands_summer | 11: bamboo_jungle, jungle, mangrove_swamp, sparse_jungle, terralith:amethyst_canyon, terralith:amethyst_rainforest, terralith:jungle_mountains, terralith:orchid_swamp, terralith:rocky_jungle, terralith:skylands_summer, terralith:tropical_jungle |
 | cocoa | Cocoa | `warm wet !cliff` except jungle, sparse_jungle, terralith:amethyst_canyon, terralith:amethyst_rainforest, terralith:jungle_mountains, terralith:rocky_jungle, terralith:skylands_summer, terralith:tropical_jungle | 3: bamboo_jungle, mangrove_swamp, terralith:orchid_swamp |
-| vanilla | Vanilla | `warm wet !cliff` | 11: bamboo_jungle, jungle, mangrove_swamp, sparse_jungle, terralith:amethyst_canyon, terralith:amethyst_rainforest, terralith:jungle_mountains, terralith:orchid_swamp, terralith:rocky_jungle, terralith:skylands_summer, terralith:tropical_jungle |
-| potato | Potato | `cold grassy !snowy` | 15: old_growth_pine_taiga, old_growth_spruce_taiga, taiga, windswept_forest, windswept_hills, terralith:alpine_highlands, terralith:caldera, terralith:cloud_forest, terralith:forested_highlands, terralith:haze_mountain, terralith:highlands, terralith:lush_valley, terralith:shield, terralith:shield_clearing, terralith:yellowstone |
+| vanilla | Vanilla | `warm wet !cliff` | 10: bamboo_jungle, jungle, mangrove_swamp, sparse_jungle, terralith:amethyst_canyon, terralith:amethyst_rainforest, terralith:jungle_mountains, terralith:orchid_swamp, terralith:rocky_jungle, terralith:tropical_jungle |
+| potato | Potato | `cold grassy !snowy` + add terralith:skylands_autumn | 16: old_growth_pine_taiga, old_growth_spruce_taiga, taiga, windswept_forest, windswept_hills, terralith:alpine_highlands, terralith:caldera, terralith:cloud_forest, terralith:forested_highlands, terralith:haze_mountain, terralith:highlands, terralith:lush_valley, terralith:shield, terralith:shield_clearing, terralith:skylands_autumn, terralith:yellowstone |
 | salmonberry | Salmonberries | `cold grassy !snowy` | 15: old_growth_pine_taiga, old_growth_spruce_taiga, taiga, windswept_forest, windswept_hills, terralith:alpine_highlands, terralith:caldera, terralith:cloud_forest, terralith:forested_highlands, terralith:haze_mountain, terralith:highlands, terralith:lush_valley, terralith:shield, terralith:shield_clearing, terralith:yellowstone |
-| raspberry | Raspberry | `temperate grassy` or `cold grassy snowy` | 45: every classified biome but badlands, bamboo_jungle, beach, cold_ocean, deep_cold_ocean, deep_dark, deep_frozen_ocean, deep_lukewarm_ocean, deep_ocean, desert, dripstone_caves, eroded_badlands, frozen_ocean, frozen_peaks, frozen_river, ice_spikes, jagged_peaks, jungle, lukewarm_ocean, lush_caves, mangrove_swamp, mushroom_fields, ocean, old_growth_pine_taiga, old_growth_spruce_taiga, river, savanna, savanna_plateau, snowy_beach, snowy_slopes, sparse_jungle, stony_peaks, stony_shore, taiga, warm_ocean, windswept_forest, windswept_gravelly_hills, windswept_hills, windswept_savanna, wooded_badlands, quark:glimmering_weald, terralith:alpine_highlands, terralith:amethyst_canyon, terralith:amethyst_rainforest, terralith:ancient_sands, terralith:arid_highlands, terralith:ashen_savanna, terralith:basalt_cliffs, terralith:brushland, terralith:bryce_canyon, terralith:caldera, terralith:cave/andesite_caves, terralith:cave/deep_caves, terralith:cave/diorite_caves, terralith:cave/frostfire_caves, terralith:cave/fungal_caves, terralith:cave/granite_caves, terralith:cave/infested_caves, terralith:cave/mantle_caves, terralith:cave/thermal_caves, terralith:cave/tuff_caves, terralith:cave/underground_jungle, terralith:cloud_forest, terralith:desert_canyon, terralith:desert_oasis, terralith:desert_spires, terralith:emerald_peaks, terralith:forested_highlands, terralith:fractured_savanna, terralith:frozen_cliffs, terralith:glacial_chasm, terralith:granite_cliffs, terralith:gravel_beach, terralith:gravel_desert, terralith:haze_mountain, terralith:highlands, terralith:hot_shrubland, terralith:jungle_mountains, terralith:lush_desert, terralith:lush_valley, terralith:orchid_swamp, terralith:painted_mountains, terralith:red_oasis, terralith:rocky_jungle, terralith:sandstone_valley, terralith:savanna_badlands, terralith:savanna_slopes, terralith:shield, terralith:shield_clearing, terralith:shrubland, terralith:skylands_summer, terralith:snowy_badlands, terralith:stony_spires, terralith:tropical_jungle, terralith:volcanic_crater, terralith:volcanic_peaks, terralith:warm_river, terralith:warped_mesa, terralith:white_cliffs, terralith:white_mesa, terralith:windswept_spires, terralith:yellowstone |
-| wild_hops | Wild Hops | `temperate grassy forest` | 19: birch_forest, dark_forest, flower_forest, forest, old_growth_birch_forest, terralith:alpha_islands, terralith:blooming_valley, terralith:lavender_forest, terralith:lavender_valley, terralith:mirage_isles, terralith:moonlight_grove, terralith:moonlight_valley, terralith:sakura_grove, terralith:sakura_valley, terralith:skylands, terralith:skylands_autumn, terralith:skylands_spring, terralith:temperate_highlands, terralith:yosemite_lowlands |
-| blueberry | Blueberry | `cold grassy snowy` | 18: grove, snowy_plains, snowy_taiga, terralith:alpha_islands_winter, terralith:alpine_grove, terralith:birch_taiga, terralith:cold_shrubland, terralith:ice_marsh, terralith:rocky_mountains, terralith:rocky_shrubland, terralith:scarlet_mountains, terralith:siberian_grove, terralith:siberian_taiga, terralith:skylands_winter, terralith:snowy_maple_forest, terralith:snowy_shield, terralith:wintry_forest, terralith:wintry_lowlands |
+| raspberry | Raspberry | `temperate grassy` or `cold grassy snowy` | 42: every classified biome but badlands, bamboo_jungle, beach, cold_ocean, deep_cold_ocean, deep_dark, deep_frozen_ocean, deep_lukewarm_ocean, deep_ocean, desert, dripstone_caves, eroded_badlands, frozen_ocean, frozen_peaks, frozen_river, ice_spikes, jagged_peaks, jungle, lukewarm_ocean, lush_caves, mangrove_swamp, mushroom_fields, ocean, old_growth_pine_taiga, old_growth_spruce_taiga, river, savanna, savanna_plateau, snowy_beach, snowy_slopes, sparse_jungle, stony_peaks, stony_shore, taiga, warm_ocean, windswept_forest, windswept_gravelly_hills, windswept_hills, windswept_savanna, wooded_badlands, quark:glimmering_weald, terralith:alpine_highlands, terralith:amethyst_canyon, terralith:amethyst_rainforest, terralith:ancient_sands, terralith:arid_highlands, terralith:ashen_savanna, terralith:basalt_cliffs, terralith:brushland, terralith:bryce_canyon, terralith:caldera, terralith:cave/andesite_caves, terralith:cave/deep_caves, terralith:cave/diorite_caves, terralith:cave/frostfire_caves, terralith:cave/fungal_caves, terralith:cave/granite_caves, terralith:cave/infested_caves, terralith:cave/mantle_caves, terralith:cave/thermal_caves, terralith:cave/tuff_caves, terralith:cave/underground_jungle, terralith:cloud_forest, terralith:desert_canyon, terralith:desert_oasis, terralith:desert_spires, terralith:emerald_peaks, terralith:forested_highlands, terralith:fractured_savanna, terralith:frozen_cliffs, terralith:glacial_chasm, terralith:granite_cliffs, terralith:gravel_beach, terralith:gravel_desert, terralith:haze_mountain, terralith:highlands, terralith:hot_shrubland, terralith:jungle_mountains, terralith:lush_desert, terralith:lush_valley, terralith:orchid_swamp, terralith:painted_mountains, terralith:red_oasis, terralith:rocky_jungle, terralith:sandstone_valley, terralith:savanna_badlands, terralith:savanna_slopes, terralith:shield, terralith:shield_clearing, terralith:shrubland, terralith:skylands_autumn, terralith:skylands_spring, terralith:skylands_summer, terralith:skylands_winter, terralith:snowy_badlands, terralith:stony_spires, terralith:tropical_jungle, terralith:volcanic_crater, terralith:volcanic_peaks, terralith:warm_river, terralith:warped_mesa, terralith:white_cliffs, terralith:white_mesa, terralith:windswept_spires, terralith:yellowstone |
+| wild_hops | Wild Hops | `temperate grassy forest` + add terralith:skylands_autumn | 18: birch_forest, dark_forest, flower_forest, forest, old_growth_birch_forest, terralith:alpha_islands, terralith:blooming_valley, terralith:lavender_forest, terralith:lavender_valley, terralith:mirage_isles, terralith:moonlight_grove, terralith:moonlight_valley, terralith:sakura_grove, terralith:sakura_valley, terralith:skylands, terralith:skylands_autumn, terralith:temperate_highlands, terralith:yosemite_lowlands |
+| blueberry | Blueberry | `cold grassy snowy` + add terralith:skylands_winter | 18: grove, snowy_plains, snowy_taiga, terralith:alpha_islands_winter, terralith:alpine_grove, terralith:birch_taiga, terralith:cold_shrubland, terralith:ice_marsh, terralith:rocky_mountains, terralith:rocky_shrubland, terralith:scarlet_mountains, terralith:siberian_grove, terralith:siberian_taiga, terralith:skylands_winter, terralith:snowy_maple_forest, terralith:snowy_shield, terralith:wintry_forest, terralith:wintry_lowlands |
 | sugar_cane | Sugar Cane | `river` or `beach` | 6: beach, frozen_river, river, snowy_beach, terralith:gravel_beach, terralith:warm_river |
 | tomato | Tomato | `warm dry grassy` | 12: savanna, savanna_plateau, windswept_savanna, wooded_badlands, terralith:arid_highlands, terralith:ashen_savanna, terralith:brushland, terralith:fractured_savanna, terralith:hot_shrubland, terralith:savanna_badlands, terralith:savanna_slopes, terralith:shrubland |
 | cotton | Cotton | `warm dry grassy` | 12: savanna, savanna_plateau, windswept_savanna, wooded_badlands, terralith:arid_highlands, terralith:ashen_savanna, terralith:brushland, terralith:fractured_savanna, terralith:hot_shrubland, terralith:savanna_badlands, terralith:savanna_slopes, terralith:shrubland |
@@ -269,42 +267,42 @@ Overworld patch attempts per 1000 chunks, all of the crop's features together (c
 | zucchini | Zucchini | `warm dry grassy` | 12: savanna, savanna_plateau, windswept_savanna, wooded_badlands, terralith:arid_highlands, terralith:ashen_savanna, terralith:brushland, terralith:fractured_savanna, terralith:hot_shrubland, terralith:savanna_badlands, terralith:savanna_slopes, terralith:shrubland |
 | cantaloupe | Mini Cantaloupe | `warm desert` or `warm badlands` | 15: badlands, desert, eroded_badlands, wooded_badlands, terralith:ancient_sands, terralith:bryce_canyon, terralith:desert_canyon, terralith:desert_oasis, terralith:desert_spires, terralith:lush_desert, terralith:painted_mountains, terralith:red_oasis, terralith:sandstone_valley, terralith:warped_mesa, terralith:white_mesa |
 | corn | Corn | `warm dry grassy` | 12: savanna, savanna_plateau, windswept_savanna, wooded_badlands, terralith:arid_highlands, terralith:ashen_savanna, terralith:brushland, terralith:fractured_savanna, terralith:hot_shrubland, terralith:savanna_badlands, terralith:savanna_slopes, terralith:shrubland |
-| rice | Rice | `warm wet !cliff` | 11: bamboo_jungle, jungle, mangrove_swamp, sparse_jungle, terralith:amethyst_canyon, terralith:amethyst_rainforest, terralith:jungle_mountains, terralith:orchid_swamp, terralith:rocky_jungle, terralith:skylands_summer, terralith:tropical_jungle |
-| bell_pepper | Bell Pepper | `warm dry grassy` | 12: savanna, savanna_plateau, windswept_savanna, wooded_badlands, terralith:arid_highlands, terralith:ashen_savanna, terralith:brushland, terralith:fractured_savanna, terralith:hot_shrubland, terralith:savanna_badlands, terralith:savanna_slopes, terralith:shrubland |
+| rice | Rice | `warm wet !cliff` + add terralith:skylands_summer | 11: bamboo_jungle, jungle, mangrove_swamp, sparse_jungle, terralith:amethyst_canyon, terralith:amethyst_rainforest, terralith:jungle_mountains, terralith:orchid_swamp, terralith:rocky_jungle, terralith:skylands_summer, terralith:tropical_jungle |
+| bell_pepper | Bell Pepper | `warm dry grassy` + add terralith:skylands_summer | 13: savanna, savanna_plateau, windswept_savanna, wooded_badlands, terralith:arid_highlands, terralith:ashen_savanna, terralith:brushland, terralith:fractured_savanna, terralith:hot_shrubland, terralith:savanna_badlands, terralith:savanna_slopes, terralith:shrubland, terralith:skylands_summer |
 | giant_bell_pepper | Giant Bell Peppers | `warm dry grassy` | 12: savanna, savanna_plateau, windswept_savanna, wooded_badlands, terralith:arid_highlands, terralith:ashen_savanna, terralith:brushland, terralith:fractured_savanna, terralith:hot_shrubland, terralith:savanna_badlands, terralith:savanna_slopes, terralith:shrubland |
 | coffee | Coffee (Rustic Delight) | `warm dry grassy` | 12: savanna, savanna_plateau, windswept_savanna, wooded_badlands, terralith:arid_highlands, terralith:ashen_savanna, terralith:brushland, terralith:fractured_savanna, terralith:hot_shrubland, terralith:savanna_badlands, terralith:savanna_slopes, terralith:shrubland |
-| tea | Tea | `temperate wet grassy` or `swamp` or `jungle` or `cherry` + add dark_forest, terralith:lush_valley, terralith:cloud_forest | 20: bamboo_jungle, dark_forest, jungle, mangrove_swamp, sparse_jungle, swamp, terralith:amethyst_canyon, terralith:amethyst_rainforest, terralith:blooming_valley, terralith:cloud_forest, terralith:ice_marsh, terralith:jungle_mountains, terralith:lush_valley, terralith:mirage_isles, terralith:orchid_swamp, terralith:rocky_jungle, terralith:sakura_grove, terralith:sakura_valley, terralith:skylands_summer, terralith:tropical_jungle |
+| tea | Tea | `temperate wet grassy` or `swamp` or `jungle` or `cherry` + add dark_forest, terralith:lush_valley, terralith:cloud_forest | 19: bamboo_jungle, dark_forest, jungle, mangrove_swamp, sparse_jungle, swamp, terralith:amethyst_canyon, terralith:amethyst_rainforest, terralith:blooming_valley, terralith:cloud_forest, terralith:ice_marsh, terralith:jungle_mountains, terralith:lush_valley, terralith:mirage_isles, terralith:orchid_swamp, terralith:rocky_jungle, terralith:sakura_grove, terralith:sakura_valley, terralith:tropical_jungle |
 | flax | Flax (off) |  | 0:  |
-| strawberry | Strawberries | `cold grassy mountain !snowy` | 6: terralith:alpine_highlands, terralith:caldera, terralith:cloud_forest, terralith:forested_highlands, terralith:haze_mountain, terralith:highlands |
-| adzuki | Adzuki Beans | `temperate grassy forest` | 19: birch_forest, dark_forest, flower_forest, forest, old_growth_birch_forest, terralith:alpha_islands, terralith:blooming_valley, terralith:lavender_forest, terralith:lavender_valley, terralith:mirage_isles, terralith:moonlight_grove, terralith:moonlight_valley, terralith:sakura_grove, terralith:sakura_valley, terralith:skylands, terralith:skylands_autumn, terralith:skylands_spring, terralith:temperate_highlands, terralith:yosemite_lowlands |
+| strawberry | Strawberries | `cold grassy mountain !snowy` + add terralith:skylands_spring | 7: terralith:alpine_highlands, terralith:caldera, terralith:cloud_forest, terralith:forested_highlands, terralith:haze_mountain, terralith:highlands, terralith:skylands_spring |
+| adzuki | Adzuki Beans | `temperate grassy forest` + add terralith:skylands_spring | 18: birch_forest, dark_forest, flower_forest, forest, old_growth_birch_forest, terralith:alpha_islands, terralith:blooming_valley, terralith:lavender_forest, terralith:lavender_valley, terralith:mirage_isles, terralith:moonlight_grove, terralith:moonlight_valley, terralith:sakura_grove, terralith:sakura_valley, terralith:skylands, terralith:skylands_spring, terralith:temperate_highlands, terralith:yosemite_lowlands |
 | mint | Mint | `cold grassy mountain` | 11: grove, terralith:alpine_grove, terralith:alpine_highlands, terralith:caldera, terralith:cloud_forest, terralith:forested_highlands, terralith:haze_mountain, terralith:highlands, terralith:rocky_mountains, terralith:scarlet_mountains, terralith:siberian_grove |
 | banana | Banana | add jungle, bamboo_jungle, terralith:tropical_jungle, terralith:amethyst_rainforest | 4: bamboo_jungle, jungle, terralith:amethyst_rainforest, terralith:tropical_jungle |
-| banana_sparse | Banana | `warm wet forest` except jungle, bamboo_jungle, terralith:tropical_jungle, terralith:amethyst_rainforest | 5: sparse_jungle, terralith:amethyst_canyon, terralith:jungle_mountains, terralith:rocky_jungle, terralith:skylands_summer |
-| lemon | Lemon | `warm wet forest` | 9: bamboo_jungle, jungle, sparse_jungle, terralith:amethyst_canyon, terralith:amethyst_rainforest, terralith:jungle_mountains, terralith:rocky_jungle, terralith:skylands_summer, terralith:tropical_jungle |
+| banana_sparse | Banana | `warm wet forest` + add terralith:skylands_summer except jungle, bamboo_jungle, terralith:tropical_jungle, terralith:amethyst_rainforest | 5: sparse_jungle, terralith:amethyst_canyon, terralith:jungle_mountains, terralith:rocky_jungle, terralith:skylands_summer |
+| lemon | Lemon | `warm wet forest` | 8: bamboo_jungle, jungle, sparse_jungle, terralith:amethyst_canyon, terralith:amethyst_rainforest, terralith:jungle_mountains, terralith:rocky_jungle, terralith:tropical_jungle |
 | cranberry | Cranberry | `cold wet grassy` | 5: terralith:caldera, terralith:cloud_forest, terralith:ice_marsh, terralith:siberian_taiga, terralith:yellowstone |
 | pineapple | Pineapple | `warm beach` or `warm wet coastal` | 4: beach, mangrove_swamp, terralith:granite_cliffs, terralith:tropical_jungle |
 | hamimelon | Cantaloupe | `warm desert` or `warm badlands` | 15: badlands, desert, eroded_badlands, wooded_badlands, terralith:ancient_sands, terralith:bryce_canyon, terralith:desert_canyon, terralith:desert_oasis, terralith:desert_spires, terralith:lush_desert, terralith:painted_mountains, terralith:red_oasis, terralith:sandstone_valley, terralith:warped_mesa, terralith:white_mesa |
-| lychee | Lychee (tree) | `jungle` | 9: bamboo_jungle, jungle, sparse_jungle, terralith:amethyst_canyon, terralith:amethyst_rainforest, terralith:jungle_mountains, terralith:rocky_jungle, terralith:skylands_summer, terralith:tropical_jungle |
-| mango | Mango (tree) | `jungle` | 9: bamboo_jungle, jungle, sparse_jungle, terralith:amethyst_canyon, terralith:amethyst_rainforest, terralith:jungle_mountains, terralith:rocky_jungle, terralith:skylands_summer, terralith:tropical_jungle |
-| peach | Peach (tree) | `jungle` | 9: bamboo_jungle, jungle, sparse_jungle, terralith:amethyst_canyon, terralith:amethyst_rainforest, terralith:jungle_mountains, terralith:rocky_jungle, terralith:skylands_summer, terralith:tropical_jungle |
-| orange | Orange (tree) | `jungle` | 9: bamboo_jungle, jungle, sparse_jungle, terralith:amethyst_canyon, terralith:amethyst_rainforest, terralith:jungle_mountains, terralith:rocky_jungle, terralith:skylands_summer, terralith:tropical_jungle |
-| kiwi | Kiwi (tree) | `jungle` | 9: bamboo_jungle, jungle, sparse_jungle, terralith:amethyst_canyon, terralith:amethyst_rainforest, terralith:jungle_mountains, terralith:rocky_jungle, terralith:skylands_summer, terralith:tropical_jungle |
+| lychee | Lychee (tree) | `jungle` | 8: bamboo_jungle, jungle, sparse_jungle, terralith:amethyst_canyon, terralith:amethyst_rainforest, terralith:jungle_mountains, terralith:rocky_jungle, terralith:tropical_jungle |
+| mango | Mango (tree) | `jungle` + add terralith:skylands_summer | 9: bamboo_jungle, jungle, sparse_jungle, terralith:amethyst_canyon, terralith:amethyst_rainforest, terralith:jungle_mountains, terralith:rocky_jungle, terralith:skylands_summer, terralith:tropical_jungle |
+| peach | Peach (tree) | `jungle` + add terralith:skylands_summer | 9: bamboo_jungle, jungle, sparse_jungle, terralith:amethyst_canyon, terralith:amethyst_rainforest, terralith:jungle_mountains, terralith:rocky_jungle, terralith:skylands_summer, terralith:tropical_jungle |
+| orange | Orange (tree) | `jungle` | 8: bamboo_jungle, jungle, sparse_jungle, terralith:amethyst_canyon, terralith:amethyst_rainforest, terralith:jungle_mountains, terralith:rocky_jungle, terralith:tropical_jungle |
+| kiwi | Kiwi (tree) | `jungle` | 8: bamboo_jungle, jungle, sparse_jungle, terralith:amethyst_canyon, terralith:amethyst_rainforest, terralith:jungle_mountains, terralith:rocky_jungle, terralith:tropical_jungle |
 | bayberry | Bayberry (tree) | `swamp !cold` | 3: mangrove_swamp, swamp, terralith:orchid_swamp |
 | mangosteen | Mangosteen (tree) | `swamp !cold` | 3: mangrove_swamp, swamp, terralith:orchid_swamp |
 | durian | Durian (tree) | `swamp !cold` | 3: mangrove_swamp, swamp, terralith:orchid_swamp |
 | pear | Pear (tree) | `birch` | 3: birch_forest, old_growth_birch_forest, terralith:birch_taiga |
-| apple | Apple (tree) | `oak forest` | 6: flower_forest, forest, terralith:alpha_islands, terralith:alpha_islands_winter, terralith:temperate_highlands, terralith:yosemite_lowlands |
-| grape | Grapes (red and white bushes) | `temperate grassy !swamp !dark_oak` | 24: birch_forest, flower_forest, forest, meadow, old_growth_birch_forest, plains, sunflower_plains, terralith:alpha_islands, terralith:blooming_plateau, terralith:blooming_valley, terralith:lavender_forest, terralith:lavender_valley, terralith:mirage_isles, terralith:moonlight_grove, terralith:moonlight_valley, terralith:sakura_grove, terralith:sakura_valley, terralith:skylands, terralith:skylands_autumn, terralith:skylands_spring, terralith:steppe, terralith:valley_clearing, terralith:yosemite_cliffs, terralith:yosemite_lowlands |
+| apple | Apple (tree) | `oak forest` + add terralith:skylands_autumn | 7: flower_forest, forest, terralith:alpha_islands, terralith:alpha_islands_winter, terralith:skylands_autumn, terralith:temperate_highlands, terralith:yosemite_lowlands |
+| grape | Grapes (red and white bushes) | `temperate grassy !swamp !dark_oak` + add terralith:skylands_autumn | 23: birch_forest, flower_forest, forest, meadow, old_growth_birch_forest, plains, sunflower_plains, terralith:alpha_islands, terralith:blooming_plateau, terralith:blooming_valley, terralith:lavender_forest, terralith:lavender_valley, terralith:mirage_isles, terralith:moonlight_grove, terralith:moonlight_valley, terralith:sakura_grove, terralith:sakura_valley, terralith:skylands, terralith:skylands_autumn, terralith:steppe, terralith:valley_clearing, terralith:yosemite_cliffs, terralith:yosemite_lowlands |
 | grape_savanna | Grapes (savanna bushes) | `warm dry grassy` | 12: savanna, savanna_plateau, windswept_savanna, wooded_badlands, terralith:arid_highlands, terralith:ashen_savanna, terralith:brushland, terralith:fractured_savanna, terralith:hot_shrubland, terralith:savanna_badlands, terralith:savanna_slopes, terralith:shrubland |
-| grape_taiga | Grapes (taiga bushes) | `cold grassy forest !snowy` | 10: old_growth_pine_taiga, old_growth_spruce_taiga, taiga, windswept_forest, terralith:cloud_forest, terralith:forested_highlands, terralith:haze_mountain, terralith:lush_valley, terralith:shield, terralith:yellowstone |
-| grape_jungle | Grapes (jungle vines) | `jungle` or `warm wet swamp` | 11: bamboo_jungle, jungle, mangrove_swamp, sparse_jungle, terralith:amethyst_canyon, terralith:amethyst_rainforest, terralith:jungle_mountains, terralith:orchid_swamp, terralith:rocky_jungle, terralith:skylands_summer, terralith:tropical_jungle |
-| cherry | Cherry (tree) | `mountain forest` | 15: grove, terralith:alpine_grove, terralith:amethyst_canyon, terralith:blooming_valley, terralith:cloud_forest, terralith:forested_highlands, terralith:haze_mountain, terralith:jungle_mountains, terralith:lavender_valley, terralith:moonlight_valley, terralith:rocky_jungle, terralith:sakura_valley, terralith:scarlet_mountains, terralith:siberian_grove, terralith:temperate_highlands |
-| rubber | Rubber tree | `jungle` | 9: bamboo_jungle, jungle, sparse_jungle, terralith:amethyst_canyon, terralith:amethyst_rainforest, terralith:jungle_mountains, terralith:rocky_jungle, terralith:skylands_summer, terralith:tropical_jungle |
-| fig | Fig (tree) | `cold forest !snowy` | 10: old_growth_pine_taiga, old_growth_spruce_taiga, taiga, windswept_forest, terralith:cloud_forest, terralith:forested_highlands, terralith:haze_mountain, terralith:lush_valley, terralith:shield, terralith:yellowstone |
+| grape_taiga | Grapes (taiga bushes) | `cold grassy forest !snowy` + add terralith:skylands_winter | 11: old_growth_pine_taiga, old_growth_spruce_taiga, taiga, windswept_forest, terralith:cloud_forest, terralith:forested_highlands, terralith:haze_mountain, terralith:lush_valley, terralith:shield, terralith:skylands_winter, terralith:yellowstone |
+| grape_jungle | Grapes (jungle vines) | `jungle` or `warm wet swamp` | 10: bamboo_jungle, jungle, mangrove_swamp, sparse_jungle, terralith:amethyst_canyon, terralith:amethyst_rainforest, terralith:jungle_mountains, terralith:orchid_swamp, terralith:rocky_jungle, terralith:tropical_jungle |
+| cherry | Cherry (tree) | `mountain forest` + add terralith:skylands_spring | 16: grove, terralith:alpine_grove, terralith:amethyst_canyon, terralith:blooming_valley, terralith:cloud_forest, terralith:forested_highlands, terralith:haze_mountain, terralith:jungle_mountains, terralith:lavender_valley, terralith:moonlight_valley, terralith:rocky_jungle, terralith:sakura_valley, terralith:scarlet_mountains, terralith:siberian_grove, terralith:skylands_spring, terralith:temperate_highlands |
+| rubber | Rubber tree | `jungle` | 8: bamboo_jungle, jungle, sparse_jungle, terralith:amethyst_canyon, terralith:amethyst_rainforest, terralith:jungle_mountains, terralith:rocky_jungle, terralith:tropical_jungle |
+| fig | Fig (tree) | `cold forest !snowy` + add terralith:skylands_winter | 11: old_growth_pine_taiga, old_growth_spruce_taiga, taiga, windswept_forest, terralith:cloud_forest, terralith:forested_highlands, terralith:haze_mountain, terralith:lush_valley, terralith:shield, terralith:skylands_winter, terralith:yellowstone |
 | sea_grape | Sea Grape | add warm_ocean, lukewarm_ocean, deep_lukewarm_ocean | 3: deep_lukewarm_ocean, lukewarm_ocean, warm_ocean |
 | hawberry | Hawberry (tree) | `cold forest !snowy` | 10: old_growth_pine_taiga, old_growth_spruce_taiga, taiga, windswept_forest, terralith:cloud_forest, terralith:forested_highlands, terralith:haze_mountain, terralith:lush_valley, terralith:shield, terralith:yellowstone |
-| persimmon | Persimmon (tree) | `snowy forest` | 13: grove, snowy_taiga, terralith:alpha_islands_winter, terralith:alpine_grove, terralith:birch_taiga, terralith:scarlet_mountains, terralith:siberian_grove, terralith:siberian_taiga, terralith:skylands_winter, terralith:snowy_maple_forest, terralith:snowy_shield, terralith:wintry_forest, terralith:wintry_lowlands |
-| rooted_dirt | Rooted Dirt and Truffle Dirt (truffle ground) (underground_ores) | `dark_oak` or `cold forest` or `birch` | 27: birch_forest, dark_forest, grove, old_growth_birch_forest, old_growth_pine_taiga, old_growth_spruce_taiga, snowy_taiga, taiga, windswept_forest, terralith:alpha_islands_winter, terralith:alpine_grove, terralith:birch_taiga, terralith:cloud_forest, terralith:forested_highlands, terralith:haze_mountain, terralith:lush_valley, terralith:scarlet_mountains, terralith:shield, terralith:siberian_grove, terralith:siberian_taiga, terralith:skylands_winter, terralith:snowy_maple_forest, terralith:snowy_shield, terralith:temperate_highlands, terralith:wintry_forest, terralith:wintry_lowlands, terralith:yellowstone |
+| persimmon | Persimmon (tree) | `snowy forest` | 12: grove, snowy_taiga, terralith:alpha_islands_winter, terralith:alpine_grove, terralith:birch_taiga, terralith:scarlet_mountains, terralith:siberian_grove, terralith:siberian_taiga, terralith:snowy_maple_forest, terralith:snowy_shield, terralith:wintry_forest, terralith:wintry_lowlands |
+| rooted_dirt | Rooted Dirt and Truffle Dirt (truffle ground) (underground_ores) | `dark_oak` or `cold forest` or `birch` + add terralith:skylands_winter | 27: birch_forest, dark_forest, grove, old_growth_birch_forest, old_growth_pine_taiga, old_growth_spruce_taiga, snowy_taiga, taiga, windswept_forest, terralith:alpha_islands_winter, terralith:alpine_grove, terralith:birch_taiga, terralith:cloud_forest, terralith:forested_highlands, terralith:haze_mountain, terralith:lush_valley, terralith:scarlet_mountains, terralith:shield, terralith:siberian_grove, terralith:siberian_taiga, terralith:skylands_winter, terralith:snowy_maple_forest, terralith:snowy_shield, terralith:temperate_highlands, terralith:wintry_forest, terralith:wintry_lowlands, terralith:yellowstone |
 | end_amberveil | Amberveils (End) | add end_highlands, end_midlands, end_barrens, small_end_islands, nullscape:crystal_peaks, nullscape:shadowlands, nullscape:void_barrens | 7: end_barrens, end_highlands, end_midlands, small_end_islands, nullscape:crystal_peaks, nullscape:shadowlands, nullscape:void_barrens |
 | end_chorusflame | Chorusflame (End) | add end_highlands, end_midlands, end_barrens, small_end_islands, nullscape:crystal_peaks, nullscape:shadowlands, nullscape:void_barrens | 7: end_barrens, end_highlands, end_midlands, small_end_islands, nullscape:crystal_peaks, nullscape:shadowlands, nullscape:void_barrens |
 | end_saffron | Ethereal Saffron (End) | add end_highlands, end_midlands, end_barrens, small_end_islands, nullscape:crystal_peaks, nullscape:shadowlands, nullscape:void_barrens | 7: end_barrens, end_highlands, end_midlands, small_end_islands, nullscape:crystal_peaks, nullscape:shadowlands, nullscape:void_barrens |
@@ -333,7 +331,7 @@ Same biome words and clause rules; `surface` mode skips ocean and cave biomes, `
 
 - Rate 1 in 64 chunks, height: surface
 - Added by: wild_crops.json adzuki
-- 18 biomes: birch_forest (0.26%), dark_forest (1.49%), flower_forest (0.17%), forest (2.29%), old_growth_birch_forest (0.45%), terralith:alpha_islands (0.13%), terralith:blooming_valley (0.22%), terralith:lavender_forest (0.45%), terralith:lavender_valley (0.14%), terralith:mirage_isles (0.12%), terralith:moonlight_grove (0.21%), terralith:moonlight_valley (0.18%), terralith:sakura_grove (0.48%), terralith:sakura_valley (0.16%), terralith:skylands_autumn (0.02%), terralith:skylands_spring (0.01%), terralith:temperate_highlands (0.61%), terralith:yosemite_lowlands (0.12%)
+- 17 biomes: birch_forest (0.26%), dark_forest (1.49%), flower_forest (0.17%), forest (2.29%), old_growth_birch_forest (0.45%), terralith:alpha_islands (0.13%), terralith:blooming_valley (0.22%), terralith:lavender_forest (0.45%), terralith:lavender_valley (0.14%), terralith:mirage_isles (0.12%), terralith:moonlight_grove (0.21%), terralith:moonlight_valley (0.18%), terralith:sakura_grove (0.48%), terralith:sakura_valley (0.16%), terralith:skylands_spring (0.01%), terralith:temperate_highlands (0.61%), terralith:yosemite_lowlands (0.12%)
 
 ### `creativedelight:wild/end_amberveil` (Amberveils)
 
@@ -347,7 +345,7 @@ Same biome words and clause rules; `surface` mode skips ocean and cave biomes, `
 - Rate 1 in 100 chunks, height: surface or sea floor
 - dry land; Vinery apple tree. Oak/dark oak leaves no longer drop apples (loot/08_leaf_apples.js).
 - Added by: wild_crops.json apple
-- 6 biomes: flower_forest (0.17%), forest (2.29%), terralith:alpha_islands (0.13%), terralith:alpha_islands_winter (not sampled), terralith:temperate_highlands (0.61%), terralith:yosemite_lowlands (0.12%)
+- 7 biomes: flower_forest (0.17%), forest (2.29%), terralith:alpha_islands (0.13%), terralith:alpha_islands_winter (not sampled), terralith:skylands_autumn (0.02%), terralith:temperate_highlands (0.61%), terralith:yosemite_lowlands (0.12%)
 
 ### `minecraft:bamboo` (Bamboo)
 
@@ -400,7 +398,7 @@ Same biome words and clause rules; `surface` mode skips ocean and cave biomes, `
 
 - Rate 1 in 15 chunks, height: surface
 - Added by: wild_crops.json bell_pepper
-- 12 biomes: savanna (1.02%), savanna_plateau (0.71%), windswept_savanna (0.62%), wooded_badlands (0.23%), terralith:arid_highlands (0.77%), terralith:ashen_savanna (0.26%), terralith:brushland (1.32%), terralith:fractured_savanna (0.28%), terralith:hot_shrubland (0.56%), terralith:savanna_badlands (0.29%), terralith:savanna_slopes (0.29%), terralith:shrubland (0.33%)
+- 13 biomes: savanna (1.02%), savanna_plateau (0.71%), windswept_savanna (0.62%), wooded_badlands (0.23%), terralith:arid_highlands (0.77%), terralith:ashen_savanna (0.26%), terralith:brushland (1.32%), terralith:fractured_savanna (0.28%), terralith:hot_shrubland (0.56%), terralith:savanna_badlands (0.29%), terralith:savanna_slopes (0.29%), terralith:shrubland (0.33%), terralith:skylands_summer (0.02%)
 
 ### `fruitsdelight:blueberry_bush` (Blueberry)
 
@@ -414,7 +412,7 @@ Same biome words and clause rules; `surface` mode skips ocean and cave biomes, `
 - Rate 1 in 240 chunks, height: surface
 - Veggies Delight backport: the port ships the feature with its rarity and no biome modifier. 1 in 240 chunks, half the carrot and onion rate.
 - Added by: wild_crops.json broccoli
-- 25 biomes: birch_forest (0.26%), dark_forest (1.49%), flower_forest (0.17%), forest (2.29%), meadow (0.79%), old_growth_birch_forest (0.45%), plains (1.98%), sunflower_plains (0.11%), terralith:alpha_islands (0.13%), terralith:blooming_plateau (0.27%), terralith:blooming_valley (0.22%), terralith:lavender_forest (0.45%), terralith:lavender_valley (0.14%), terralith:mirage_isles (0.12%), terralith:moonlight_grove (0.21%), terralith:moonlight_valley (0.18%), terralith:sakura_grove (0.48%), terralith:sakura_valley (0.16%), terralith:skylands_autumn (0.02%), terralith:skylands_spring (0.01%), terralith:steppe (0.49%), terralith:temperate_highlands (0.61%), terralith:valley_clearing (0.30%), terralith:yosemite_cliffs (0.19%), terralith:yosemite_lowlands (0.12%)
+- 23 biomes: birch_forest (0.26%), dark_forest (1.49%), flower_forest (0.17%), forest (2.29%), meadow (0.79%), old_growth_birch_forest (0.45%), plains (1.98%), sunflower_plains (0.11%), terralith:alpha_islands (0.13%), terralith:blooming_plateau (0.27%), terralith:blooming_valley (0.22%), terralith:lavender_forest (0.45%), terralith:lavender_valley (0.14%), terralith:mirage_isles (0.12%), terralith:moonlight_grove (0.21%), terralith:moonlight_valley (0.18%), terralith:sakura_grove (0.48%), terralith:sakura_valley (0.16%), terralith:steppe (0.49%), terralith:temperate_highlands (0.61%), terralith:valley_clearing (0.30%), terralith:yosemite_cliffs (0.19%), terralith:yosemite_lowlands (0.12%)
 
 ### `creativeworldgen:wild/brown_mushroom_colonies` (Brown Mushroom Colony)
 
@@ -435,7 +433,7 @@ Same biome words and clause rules; `surface` mode skips ocean and cave biomes, `
 - Rate 1 in 30 chunks, height: surface
 - Pack feature: FD's own only tests for sand below; this one also takes dirt/grass (cliff tops).
 - Added by: wild_crops.json cabbage
-- 7 biomes: beach (1.28%), snowy_beach (0.27%), stony_shore (0.30%), terralith:basalt_cliffs (0.30%), terralith:frozen_cliffs (0.30%), terralith:granite_cliffs (0.30%), terralith:white_cliffs (0.30%)
+- 8 biomes: beach (1.28%), snowy_beach (0.27%), stony_shore (0.30%), terralith:basalt_cliffs (0.30%), terralith:frozen_cliffs (0.30%), terralith:granite_cliffs (0.30%), terralith:skylands_spring (0.01%), terralith:white_cliffs (0.30%)
 
 ### `immersive_weathering:sand_patch` (Cactus)
 
@@ -461,12 +459,6 @@ Same biome words and clause rules; `surface` mode skips ocean and cave biomes, `
 - Added by: biome json (Terralith)
 - 1 biomes: terralith:lush_desert (1.35%)
 
-### `terralith:skylands/summer/cactus` (Cactus)
-
-- Rate 8 per chunk, height: WORLD_SURFACE
-- Added by: biome json (Terralith)
-- 1 biomes: terralith:skylands_summer (0.02%)
-
 ### `creativedelight:wild/hamimelon` (Cantaloupe)
 
 - Rate 1 in 64 chunks, height: surface
@@ -486,14 +478,14 @@ Same biome words and clause rules; `surface` mode skips ocean and cave biomes, `
 - Rate 1 in 60 chunks, height: surface; ground: #minecraft:dirt
 - companion: Grass; turns the dirt floor of the patch to Coarse Dirt
 - Added by: wild_crops.json carrot
-- 25 biomes: birch_forest (0.26%), dark_forest (1.49%), flower_forest (0.17%), forest (2.29%), meadow (0.79%), old_growth_birch_forest (0.45%), plains (1.98%), sunflower_plains (0.11%), terralith:alpha_islands (0.13%), terralith:blooming_plateau (0.27%), terralith:blooming_valley (0.22%), terralith:lavender_forest (0.45%), terralith:lavender_valley (0.14%), terralith:mirage_isles (0.12%), terralith:moonlight_grove (0.21%), terralith:moonlight_valley (0.18%), terralith:sakura_grove (0.48%), terralith:sakura_valley (0.16%), terralith:skylands_autumn (0.02%), terralith:skylands_spring (0.01%), terralith:steppe (0.49%), terralith:temperate_highlands (0.61%), terralith:valley_clearing (0.30%), terralith:yosemite_cliffs (0.19%), terralith:yosemite_lowlands (0.12%)
+- 23 biomes: birch_forest (0.26%), dark_forest (1.49%), flower_forest (0.17%), forest (2.29%), meadow (0.79%), old_growth_birch_forest (0.45%), plains (1.98%), sunflower_plains (0.11%), terralith:alpha_islands (0.13%), terralith:blooming_plateau (0.27%), terralith:blooming_valley (0.22%), terralith:lavender_forest (0.45%), terralith:lavender_valley (0.14%), terralith:mirage_isles (0.12%), terralith:moonlight_grove (0.21%), terralith:moonlight_valley (0.18%), terralith:sakura_grove (0.48%), terralith:sakura_valley (0.16%), terralith:steppe (0.49%), terralith:temperate_highlands (0.61%), terralith:valley_clearing (0.30%), terralith:yosemite_cliffs (0.19%), terralith:yosemite_lowlands (0.12%)
 
 ### `veggiesdelight:patch_wild_cauliflowers` (Cauliflower)
 
 - Rate 1 in 240 chunks, height: surface
 - 1 in 240 chunks.
 - Added by: wild_crops.json cauliflower
-- 25 biomes: birch_forest (0.26%), dark_forest (1.49%), flower_forest (0.17%), forest (2.29%), meadow (0.79%), old_growth_birch_forest (0.45%), plains (1.98%), sunflower_plains (0.11%), terralith:alpha_islands (0.13%), terralith:blooming_plateau (0.27%), terralith:blooming_valley (0.22%), terralith:lavender_forest (0.45%), terralith:lavender_valley (0.14%), terralith:mirage_isles (0.12%), terralith:moonlight_grove (0.21%), terralith:moonlight_valley (0.18%), terralith:sakura_grove (0.48%), terralith:sakura_valley (0.16%), terralith:skylands_autumn (0.02%), terralith:skylands_spring (0.01%), terralith:steppe (0.49%), terralith:temperate_highlands (0.61%), terralith:valley_clearing (0.30%), terralith:yosemite_cliffs (0.19%), terralith:yosemite_lowlands (0.12%)
+- 23 biomes: birch_forest (0.26%), dark_forest (1.49%), flower_forest (0.17%), forest (2.29%), meadow (0.79%), old_growth_birch_forest (0.45%), plains (1.98%), sunflower_plains (0.11%), terralith:alpha_islands (0.13%), terralith:blooming_plateau (0.27%), terralith:blooming_valley (0.22%), terralith:lavender_forest (0.45%), terralith:lavender_valley (0.14%), terralith:mirage_isles (0.12%), terralith:moonlight_grove (0.21%), terralith:moonlight_valley (0.18%), terralith:sakura_grove (0.48%), terralith:sakura_valley (0.16%), terralith:steppe (0.49%), terralith:temperate_highlands (0.61%), terralith:valley_clearing (0.30%), terralith:yosemite_cliffs (0.19%), terralith:yosemite_lowlands (0.12%)
 
 ### `creativeworldgen:wild/cave_carrots/core` (Cave Carrot)
 
@@ -521,7 +513,7 @@ Same biome words and clause rules; `surface` mode skips ocean and cave biomes, `
 - Rate 1 in 100 chunks, height: surface or sea floor
 - dry land
 - Added by: wild_crops.json cherry
-- 15 biomes: grove (0.12%), terralith:alpine_grove (0.09%), terralith:amethyst_canyon (0.07%), terralith:blooming_valley (0.22%), terralith:cloud_forest (0.41%), terralith:forested_highlands (0.64%), terralith:haze_mountain (0.35%), terralith:jungle_mountains (0.03%), terralith:lavender_valley (0.14%), terralith:moonlight_valley (0.18%), terralith:rocky_jungle (0.30%), terralith:sakura_valley (0.16%), terralith:scarlet_mountains (0.25%), terralith:siberian_grove (0.06%), terralith:temperate_highlands (0.61%)
+- 16 biomes: grove (0.12%), terralith:alpine_grove (0.09%), terralith:amethyst_canyon (0.07%), terralith:blooming_valley (0.22%), terralith:cloud_forest (0.41%), terralith:forested_highlands (0.64%), terralith:haze_mountain (0.35%), terralith:jungle_mountains (0.03%), terralith:lavender_valley (0.14%), terralith:moonlight_valley (0.18%), terralith:rocky_jungle (0.30%), terralith:sakura_valley (0.16%), terralith:scarlet_mountains (0.25%), terralith:siberian_grove (0.06%), terralith:skylands_spring (0.01%), terralith:temperate_highlands (0.61%)
 
 ### `nullscape:chorus_quadratic` (Chorus Fruit)
 
@@ -632,7 +624,7 @@ Same biome words and clause rules; `surface` mode skips ocean and cave biomes, `
 - Rate 1 in 75 chunks, height: surface
 - Vintage's filter was #forge:is_wet (swamps, jungles, mangroves); the pack adds the cold and temperate grassy biomes (owner, 2026-10-23). The port's patch takes any dirt soil (sand dropped).
 - Added by: wild_crops.json cucumbers
-- 54 biomes: bamboo_jungle (0.20%), birch_forest (0.26%), dark_forest (1.49%), flower_forest (0.17%), forest (2.29%), jungle (0.45%), mangrove_swamp (0.38%), meadow (0.79%), old_growth_birch_forest (0.45%), old_growth_pine_taiga (0.77%), old_growth_spruce_taiga (0.73%), plains (1.98%), sparse_jungle (0.60%), sunflower_plains (0.11%), swamp (0.84%), taiga (0.91%), windswept_forest (0.10%), windswept_hills (0.29%), terralith:alpha_islands (0.13%), terralith:alpine_highlands (0.73%), terralith:amethyst_canyon (0.07%), terralith:amethyst_rainforest (0.41%), terralith:blooming_plateau (0.27%), terralith:blooming_valley (0.22%), terralith:caldera (0.30%), terralith:cloud_forest (0.41%), terralith:forested_highlands (0.64%), terralith:haze_mountain (0.35%), terralith:highlands (1.30%), terralith:ice_marsh (0.54%), terralith:jungle_mountains (0.03%), terralith:lavender_forest (0.45%), terralith:lavender_valley (0.14%), terralith:lush_valley (0.09%), terralith:mirage_isles (0.12%), terralith:moonlight_grove (0.21%), terralith:moonlight_valley (0.18%), terralith:orchid_swamp (0.69%), terralith:rocky_jungle (0.30%), terralith:sakura_grove (0.48%), terralith:sakura_valley (0.16%), terralith:shield (0.68%), terralith:shield_clearing (0.15%), terralith:siberian_taiga (0.51%), terralith:skylands_autumn (0.02%), terralith:skylands_spring (0.01%), terralith:skylands_summer (0.02%), terralith:steppe (0.49%), terralith:temperate_highlands (0.61%), terralith:tropical_jungle (0.10%), terralith:valley_clearing (0.30%), terralith:yellowstone (4.28%), terralith:yosemite_cliffs (0.19%), terralith:yosemite_lowlands (0.12%)
+- 51 biomes: bamboo_jungle (0.20%), birch_forest (0.26%), dark_forest (1.49%), flower_forest (0.17%), forest (2.29%), jungle (0.45%), mangrove_swamp (0.38%), meadow (0.79%), old_growth_birch_forest (0.45%), old_growth_pine_taiga (0.77%), old_growth_spruce_taiga (0.73%), plains (1.98%), sparse_jungle (0.60%), sunflower_plains (0.11%), swamp (0.84%), taiga (0.91%), windswept_forest (0.10%), windswept_hills (0.29%), terralith:alpha_islands (0.13%), terralith:alpine_highlands (0.73%), terralith:amethyst_canyon (0.07%), terralith:amethyst_rainforest (0.41%), terralith:blooming_plateau (0.27%), terralith:blooming_valley (0.22%), terralith:caldera (0.30%), terralith:cloud_forest (0.41%), terralith:forested_highlands (0.64%), terralith:haze_mountain (0.35%), terralith:highlands (1.30%), terralith:ice_marsh (0.54%), terralith:jungle_mountains (0.03%), terralith:lavender_forest (0.45%), terralith:lavender_valley (0.14%), terralith:lush_valley (0.09%), terralith:mirage_isles (0.12%), terralith:moonlight_grove (0.21%), terralith:moonlight_valley (0.18%), terralith:orchid_swamp (0.69%), terralith:rocky_jungle (0.30%), terralith:sakura_grove (0.48%), terralith:sakura_valley (0.16%), terralith:shield (0.68%), terralith:shield_clearing (0.15%), terralith:siberian_taiga (0.51%), terralith:steppe (0.49%), terralith:temperate_highlands (0.61%), terralith:tropical_jungle (0.10%), terralith:valley_clearing (0.30%), terralith:yellowstone (4.28%), terralith:yosemite_cliffs (0.19%), terralith:yosemite_lowlands (0.12%)
 
 ### `fruitsdelight:tree/durian_tree` (Durian (tree))
 
@@ -653,14 +645,14 @@ Same biome words and clause rules; `surface` mode skips ocean and cave biomes, `
 - Rate 1 in 20 chunks, height: surface or sea floor; ground: sapling soil, no water above
 - 1 tree per 20 chunks; natural leaves flower and fruit
 - Added by: wild_crops.json fig
-- 10 biomes: old_growth_pine_taiga (0.77%), old_growth_spruce_taiga (0.73%), taiga (0.91%), windswept_forest (0.10%), terralith:cloud_forest (0.41%), terralith:forested_highlands (0.64%), terralith:haze_mountain (0.35%), terralith:lush_valley (0.09%), terralith:shield (0.68%), terralith:yellowstone (4.28%)
+- 11 biomes: old_growth_pine_taiga (0.77%), old_growth_spruce_taiga (0.73%), taiga (0.91%), windswept_forest (0.10%), terralith:cloud_forest (0.41%), terralith:forested_highlands (0.64%), terralith:haze_mountain (0.35%), terralith:lush_valley (0.09%), terralith:shield (0.68%), terralith:skylands_winter (0.01%), terralith:yellowstone (4.28%)
 
 ### `veggiesdelight:patch_wild_garlic` (Garlic)
 
 - Rate 1 in 240 chunks, height: surface
 - 1 in 240 chunks.
 - Added by: wild_crops.json garlic
-- 25 biomes: birch_forest (0.26%), dark_forest (1.49%), flower_forest (0.17%), forest (2.29%), meadow (0.79%), old_growth_birch_forest (0.45%), plains (1.98%), sunflower_plains (0.11%), terralith:alpha_islands (0.13%), terralith:blooming_plateau (0.27%), terralith:blooming_valley (0.22%), terralith:lavender_forest (0.45%), terralith:lavender_valley (0.14%), terralith:mirage_isles (0.12%), terralith:moonlight_grove (0.21%), terralith:moonlight_valley (0.18%), terralith:sakura_grove (0.48%), terralith:sakura_valley (0.16%), terralith:skylands_autumn (0.02%), terralith:skylands_spring (0.01%), terralith:steppe (0.49%), terralith:temperate_highlands (0.61%), terralith:valley_clearing (0.30%), terralith:yosemite_cliffs (0.19%), terralith:yosemite_lowlands (0.12%)
+- 23 biomes: birch_forest (0.26%), dark_forest (1.49%), flower_forest (0.17%), forest (2.29%), meadow (0.79%), old_growth_birch_forest (0.45%), plains (1.98%), sunflower_plains (0.11%), terralith:alpha_islands (0.13%), terralith:blooming_plateau (0.27%), terralith:blooming_valley (0.22%), terralith:lavender_forest (0.45%), terralith:lavender_valley (0.14%), terralith:mirage_isles (0.12%), terralith:moonlight_grove (0.21%), terralith:moonlight_valley (0.18%), terralith:sakura_grove (0.48%), terralith:sakura_valley (0.16%), terralith:steppe (0.49%), terralith:temperate_highlands (0.61%), terralith:valley_clearing (0.30%), terralith:yosemite_cliffs (0.19%), terralith:yosemite_lowlands (0.12%)
 
 ### `rusticdelight:bell_pepper_block_patch_placed` (Giant Bell Peppers)
 
@@ -683,33 +675,26 @@ Same biome words and clause rules; `surface` mode skips ocean and cave biomes, `
 - Added by: biome json (Terralith)
 - 1 biomes: terralith:cave/underground_jungle (underground)
 
-### `terralith:skylands/summer/glowberries` (Glow Berries)
-
-- Rate 92 per chunk, height: Y 130 to 160
-- scans for a ceiling/floor
-- Added by: biome json (Terralith)
-- 1 biomes: terralith:skylands_summer (0.02%)
-
 ### `vinery:jungle_red_grape_bush_chance` (Grapes: jungle red)
 
 - Rate 1 in 10 chunks, height: surface
 - Vines hang off tree trunks and walls, so only tree-covered warm wet biomes (1 chunk in 10 each, Vinery's rate).
 - Added by: wild_crops.json grape_jungle
-- 11 biomes: bamboo_jungle (0.20%), jungle (0.45%), mangrove_swamp (0.38%), sparse_jungle (0.60%), terralith:amethyst_canyon (0.07%), terralith:amethyst_rainforest (0.41%), terralith:jungle_mountains (0.03%), terralith:orchid_swamp (0.69%), terralith:rocky_jungle (0.30%), terralith:skylands_summer (0.02%), terralith:tropical_jungle (0.10%)
+- 10 biomes: bamboo_jungle (0.20%), jungle (0.45%), mangrove_swamp (0.38%), sparse_jungle (0.60%), terralith:amethyst_canyon (0.07%), terralith:amethyst_rainforest (0.41%), terralith:jungle_mountains (0.03%), terralith:orchid_swamp (0.69%), terralith:rocky_jungle (0.30%), terralith:tropical_jungle (0.10%)
 
 ### `vinery:jungle_white_grape_bush_chance` (Grapes: jungle white)
 
 - Rate 1 in 10 chunks, height: surface
 - Vines hang off tree trunks and walls, so only tree-covered warm wet biomes (1 chunk in 10 each, Vinery's rate).
 - Added by: wild_crops.json grape_jungle
-- 11 biomes: bamboo_jungle (0.20%), jungle (0.45%), mangrove_swamp (0.38%), sparse_jungle (0.60%), terralith:amethyst_canyon (0.07%), terralith:amethyst_rainforest (0.41%), terralith:jungle_mountains (0.03%), terralith:orchid_swamp (0.69%), terralith:rocky_jungle (0.30%), terralith:skylands_summer (0.02%), terralith:tropical_jungle (0.10%)
+- 10 biomes: bamboo_jungle (0.20%), jungle (0.45%), mangrove_swamp (0.38%), sparse_jungle (0.60%), terralith:amethyst_canyon (0.07%), terralith:amethyst_rainforest (0.41%), terralith:jungle_mountains (0.03%), terralith:orchid_swamp (0.69%), terralith:rocky_jungle (0.30%), terralith:tropical_jungle (0.10%)
 
 ### `vinery:red_grape_bush_chance` (Grapes: red)
 
 - Rate 1 in 22 chunks, height: surface
 - Vinery's rate (1 chunk in 22 each). Vinery's own lists were vanilla tags only (forests, rivers, mountains, plains).
 - Added by: wild_crops.json grape
-- 23 biomes: birch_forest (0.26%), flower_forest (0.17%), forest (2.29%), meadow (0.79%), old_growth_birch_forest (0.45%), plains (1.98%), sunflower_plains (0.11%), terralith:alpha_islands (0.13%), terralith:blooming_plateau (0.27%), terralith:blooming_valley (0.22%), terralith:lavender_forest (0.45%), terralith:lavender_valley (0.14%), terralith:mirage_isles (0.12%), terralith:moonlight_grove (0.21%), terralith:moonlight_valley (0.18%), terralith:sakura_grove (0.48%), terralith:sakura_valley (0.16%), terralith:skylands_autumn (0.02%), terralith:skylands_spring (0.01%), terralith:steppe (0.49%), terralith:valley_clearing (0.30%), terralith:yosemite_cliffs (0.19%), terralith:yosemite_lowlands (0.12%)
+- 22 biomes: birch_forest (0.26%), flower_forest (0.17%), forest (2.29%), meadow (0.79%), old_growth_birch_forest (0.45%), plains (1.98%), sunflower_plains (0.11%), terralith:alpha_islands (0.13%), terralith:blooming_plateau (0.27%), terralith:blooming_valley (0.22%), terralith:lavender_forest (0.45%), terralith:lavender_valley (0.14%), terralith:mirage_isles (0.12%), terralith:moonlight_grove (0.21%), terralith:moonlight_valley (0.18%), terralith:sakura_grove (0.48%), terralith:sakura_valley (0.16%), terralith:skylands_autumn (0.02%), terralith:steppe (0.49%), terralith:valley_clearing (0.30%), terralith:yosemite_cliffs (0.19%), terralith:yosemite_lowlands (0.12%)
 
 ### `vinery:savanna_red_grape_bush_chance` (Grapes: savanna red)
 
@@ -727,20 +712,20 @@ Same biome words and clause rules; `surface` mode skips ocean and cave biomes, `
 
 - Rate 1 in 22 chunks, height: surface
 - Added by: wild_crops.json grape_taiga
-- 10 biomes: old_growth_pine_taiga (0.77%), old_growth_spruce_taiga (0.73%), taiga (0.91%), windswept_forest (0.10%), terralith:cloud_forest (0.41%), terralith:forested_highlands (0.64%), terralith:haze_mountain (0.35%), terralith:lush_valley (0.09%), terralith:shield (0.68%), terralith:yellowstone (4.28%)
+- 11 biomes: old_growth_pine_taiga (0.77%), old_growth_spruce_taiga (0.73%), taiga (0.91%), windswept_forest (0.10%), terralith:cloud_forest (0.41%), terralith:forested_highlands (0.64%), terralith:haze_mountain (0.35%), terralith:lush_valley (0.09%), terralith:shield (0.68%), terralith:skylands_winter (0.01%), terralith:yellowstone (4.28%)
 
 ### `vinery:taiga_white_grape_bush_chance` (Grapes: taiga white)
 
 - Rate 1 in 22 chunks, height: surface
 - Added by: wild_crops.json grape_taiga
-- 10 biomes: old_growth_pine_taiga (0.77%), old_growth_spruce_taiga (0.73%), taiga (0.91%), windswept_forest (0.10%), terralith:cloud_forest (0.41%), terralith:forested_highlands (0.64%), terralith:haze_mountain (0.35%), terralith:lush_valley (0.09%), terralith:shield (0.68%), terralith:yellowstone (4.28%)
+- 11 biomes: old_growth_pine_taiga (0.77%), old_growth_spruce_taiga (0.73%), taiga (0.91%), windswept_forest (0.10%), terralith:cloud_forest (0.41%), terralith:forested_highlands (0.64%), terralith:haze_mountain (0.35%), terralith:lush_valley (0.09%), terralith:shield (0.68%), terralith:skylands_winter (0.01%), terralith:yellowstone (4.28%)
 
 ### `vinery:white_grape_bush_chance` (Grapes: white)
 
 - Rate 1 in 22 chunks, height: surface
 - Vinery's rate (1 chunk in 22 each). Vinery's own lists were vanilla tags only (forests, rivers, mountains, plains).
 - Added by: wild_crops.json grape
-- 23 biomes: birch_forest (0.26%), flower_forest (0.17%), forest (2.29%), meadow (0.79%), old_growth_birch_forest (0.45%), plains (1.98%), sunflower_plains (0.11%), terralith:alpha_islands (0.13%), terralith:blooming_plateau (0.27%), terralith:blooming_valley (0.22%), terralith:lavender_forest (0.45%), terralith:lavender_valley (0.14%), terralith:mirage_isles (0.12%), terralith:moonlight_grove (0.21%), terralith:moonlight_valley (0.18%), terralith:sakura_grove (0.48%), terralith:sakura_valley (0.16%), terralith:skylands_autumn (0.02%), terralith:skylands_spring (0.01%), terralith:steppe (0.49%), terralith:valley_clearing (0.30%), terralith:yosemite_cliffs (0.19%), terralith:yosemite_lowlands (0.12%)
+- 22 biomes: birch_forest (0.26%), flower_forest (0.17%), forest (2.29%), meadow (0.79%), old_growth_birch_forest (0.45%), plains (1.98%), sunflower_plains (0.11%), terralith:alpha_islands (0.13%), terralith:blooming_plateau (0.27%), terralith:blooming_valley (0.22%), terralith:lavender_forest (0.45%), terralith:lavender_valley (0.14%), terralith:mirage_isles (0.12%), terralith:moonlight_grove (0.21%), terralith:moonlight_valley (0.18%), terralith:sakura_grove (0.48%), terralith:sakura_valley (0.16%), terralith:skylands_autumn (0.02%), terralith:steppe (0.49%), terralith:valley_clearing (0.30%), terralith:yosemite_cliffs (0.19%), terralith:yosemite_lowlands (0.12%)
 
 ### `fruitsdelight:tree/hawberry_tree` (Hawberry (tree))
 
@@ -824,21 +809,21 @@ Same biome words and clause rules; `surface` mode skips ocean and cave biomes, `
 - Rate 1 in 20 chunks, height: surface or sea floor; ground: sapling soil, no water above
 - 1 tree per 20 chunks; natural leaves flower and fruit
 - Added by: wild_crops.json kiwi
-- 9 biomes: bamboo_jungle (0.20%), jungle (0.45%), sparse_jungle (0.60%), terralith:amethyst_canyon (0.07%), terralith:amethyst_rainforest (0.41%), terralith:jungle_mountains (0.03%), terralith:rocky_jungle (0.30%), terralith:skylands_summer (0.02%), terralith:tropical_jungle (0.10%)
+- 8 biomes: bamboo_jungle (0.20%), jungle (0.45%), sparse_jungle (0.60%), terralith:amethyst_canyon (0.07%), terralith:amethyst_rainforest (0.41%), terralith:jungle_mountains (0.03%), terralith:rocky_jungle (0.30%), terralith:tropical_jungle (0.10%)
 
 ### `fruitsdelight:lemon_tree` (Lemon)
 
 - Rate 1 in 32 chunks, height: surface; ground: grass block
 - 20 tries, ripe two-high bush
 - Added by: wild_crops.json lemon
-- 9 biomes: bamboo_jungle (0.20%), jungle (0.45%), sparse_jungle (0.60%), terralith:amethyst_canyon (0.07%), terralith:amethyst_rainforest (0.41%), terralith:jungle_mountains (0.03%), terralith:rocky_jungle (0.30%), terralith:skylands_summer (0.02%), terralith:tropical_jungle (0.10%)
+- 8 biomes: bamboo_jungle (0.20%), jungle (0.45%), sparse_jungle (0.60%), terralith:amethyst_canyon (0.07%), terralith:amethyst_rainforest (0.41%), terralith:jungle_mountains (0.03%), terralith:rocky_jungle (0.30%), terralith:tropical_jungle (0.10%)
 
 ### `fruitsdelight:tree/lychee_tree` (Lychee (tree))
 
 - Rate 1 in 4.0 chunks, height: surface or sea floor; ground: sapling soil, no water above
 - 1 tree per 4 chunks; natural leaves flower and fruit
 - Added by: wild_crops.json lychee
-- 9 biomes: bamboo_jungle (0.20%), jungle (0.45%), sparse_jungle (0.60%), terralith:amethyst_canyon (0.07%), terralith:amethyst_rainforest (0.41%), terralith:jungle_mountains (0.03%), terralith:rocky_jungle (0.30%), terralith:skylands_summer (0.02%), terralith:tropical_jungle (0.10%)
+- 8 biomes: bamboo_jungle (0.20%), jungle (0.45%), sparse_jungle (0.60%), terralith:amethyst_canyon (0.07%), terralith:amethyst_rainforest (0.41%), terralith:jungle_mountains (0.03%), terralith:rocky_jungle (0.30%), terralith:tropical_jungle (0.10%)
 
 ### `fruitsdelight:tree/mango_tree` (Mango (tree))
 
@@ -935,21 +920,21 @@ Same biome words and clause rules; `surface` mode skips ocean and cave biomes, `
 - Rate 1 in 100 chunks, height: surface
 - Vintage Delight backport: the port ships the feature and no biome modifier. Vintage's own filter was overworld 0.4 to 0.9 temperature (the temperate band, swamps included); the pack adds the cold grassy biomes (owner, 2026-10-23). Grows on any dirt soil.
 - Added by: wild_crops.json oats
-- 59 biomes: birch_forest (0.26%), dark_forest (1.49%), flower_forest (0.17%), forest (2.29%), grove (0.12%), meadow (0.79%), old_growth_birch_forest (0.45%), old_growth_pine_taiga (0.77%), old_growth_spruce_taiga (0.73%), plains (1.98%), snowy_plains (1.06%), snowy_taiga (0.71%), sunflower_plains (0.11%), swamp (0.84%), taiga (0.91%), windswept_forest (0.10%), windswept_hills (0.29%), terralith:alpha_islands (0.13%), terralith:alpha_islands_winter (not sampled), terralith:alpine_grove (0.09%), terralith:alpine_highlands (0.73%), terralith:birch_taiga (0.20%), terralith:blooming_plateau (0.27%), terralith:blooming_valley (0.22%), terralith:caldera (0.30%), terralith:cloud_forest (0.41%), terralith:cold_shrubland (0.73%), terralith:forested_highlands (0.64%), terralith:haze_mountain (0.35%), terralith:highlands (1.30%), terralith:ice_marsh (0.54%), terralith:lavender_forest (0.45%), terralith:lavender_valley (0.14%), terralith:lush_valley (0.09%), terralith:mirage_isles (0.12%), terralith:moonlight_grove (0.21%), terralith:moonlight_valley (0.18%), terralith:rocky_mountains (1.00%), terralith:rocky_shrubland (0.26%), terralith:sakura_grove (0.48%), terralith:sakura_valley (0.16%), terralith:scarlet_mountains (0.25%), terralith:shield (0.68%), terralith:shield_clearing (0.15%), terralith:siberian_grove (0.06%), terralith:siberian_taiga (0.51%), terralith:skylands_autumn (0.02%), terralith:skylands_spring (0.01%), terralith:skylands_winter (0.01%), terralith:snowy_maple_forest (0.15%), terralith:snowy_shield (0.07%), terralith:steppe (0.49%), terralith:temperate_highlands (0.61%), terralith:valley_clearing (0.30%), terralith:wintry_forest (0.29%), terralith:wintry_lowlands (0.04%), terralith:yellowstone (4.28%), terralith:yosemite_cliffs (0.19%), terralith:yosemite_lowlands (0.12%)
+- 57 biomes: birch_forest (0.26%), dark_forest (1.49%), flower_forest (0.17%), forest (2.29%), grove (0.12%), meadow (0.79%), old_growth_birch_forest (0.45%), old_growth_pine_taiga (0.77%), old_growth_spruce_taiga (0.73%), plains (1.98%), snowy_plains (1.06%), snowy_taiga (0.71%), sunflower_plains (0.11%), swamp (0.84%), taiga (0.91%), windswept_forest (0.10%), windswept_hills (0.29%), terralith:alpha_islands (0.13%), terralith:alpha_islands_winter (not sampled), terralith:alpine_grove (0.09%), terralith:alpine_highlands (0.73%), terralith:birch_taiga (0.20%), terralith:blooming_plateau (0.27%), terralith:blooming_valley (0.22%), terralith:caldera (0.30%), terralith:cloud_forest (0.41%), terralith:cold_shrubland (0.73%), terralith:forested_highlands (0.64%), terralith:haze_mountain (0.35%), terralith:highlands (1.30%), terralith:ice_marsh (0.54%), terralith:lavender_forest (0.45%), terralith:lavender_valley (0.14%), terralith:lush_valley (0.09%), terralith:mirage_isles (0.12%), terralith:moonlight_grove (0.21%), terralith:moonlight_valley (0.18%), terralith:rocky_mountains (1.00%), terralith:rocky_shrubland (0.26%), terralith:sakura_grove (0.48%), terralith:sakura_valley (0.16%), terralith:scarlet_mountains (0.25%), terralith:shield (0.68%), terralith:shield_clearing (0.15%), terralith:siberian_grove (0.06%), terralith:siberian_taiga (0.51%), terralith:skylands_autumn (0.02%), terralith:snowy_maple_forest (0.15%), terralith:snowy_shield (0.07%), terralith:steppe (0.49%), terralith:temperate_highlands (0.61%), terralith:valley_clearing (0.30%), terralith:wintry_forest (0.29%), terralith:wintry_lowlands (0.04%), terralith:yellowstone (4.28%), terralith:yosemite_cliffs (0.19%), terralith:yosemite_lowlands (0.12%)
 
 ### `farmersdelight:patch_wild_onions` (Onion)
 
 - Rate 1 in 120 chunks, height: surface; ground: #minecraft:dirt
 - companion: Allium
 - Added by: wild_crops.json onion
-- 25 biomes: birch_forest (0.26%), dark_forest (1.49%), flower_forest (0.17%), forest (2.29%), meadow (0.79%), old_growth_birch_forest (0.45%), plains (1.98%), sunflower_plains (0.11%), terralith:alpha_islands (0.13%), terralith:blooming_plateau (0.27%), terralith:blooming_valley (0.22%), terralith:lavender_forest (0.45%), terralith:lavender_valley (0.14%), terralith:mirage_isles (0.12%), terralith:moonlight_grove (0.21%), terralith:moonlight_valley (0.18%), terralith:sakura_grove (0.48%), terralith:sakura_valley (0.16%), terralith:skylands_autumn (0.02%), terralith:skylands_spring (0.01%), terralith:steppe (0.49%), terralith:temperate_highlands (0.61%), terralith:valley_clearing (0.30%), terralith:yosemite_cliffs (0.19%), terralith:yosemite_lowlands (0.12%)
+- 24 biomes: birch_forest (0.26%), dark_forest (1.49%), flower_forest (0.17%), forest (2.29%), meadow (0.79%), old_growth_birch_forest (0.45%), plains (1.98%), sunflower_plains (0.11%), terralith:alpha_islands (0.13%), terralith:blooming_plateau (0.27%), terralith:blooming_valley (0.22%), terralith:lavender_forest (0.45%), terralith:lavender_valley (0.14%), terralith:mirage_isles (0.12%), terralith:moonlight_grove (0.21%), terralith:moonlight_valley (0.18%), terralith:sakura_grove (0.48%), terralith:sakura_valley (0.16%), terralith:skylands_spring (0.01%), terralith:steppe (0.49%), terralith:temperate_highlands (0.61%), terralith:valley_clearing (0.30%), terralith:yosemite_cliffs (0.19%), terralith:yosemite_lowlands (0.12%)
 
 ### `fruitsdelight:tree/orange_tree` (Orange (tree))
 
 - Rate 1 in 20 chunks, height: surface or sea floor; ground: sapling soil, no water above
 - 1 tree per 20 chunks; natural leaves flower and fruit
 - Added by: wild_crops.json orange
-- 9 biomes: bamboo_jungle (0.20%), jungle (0.45%), sparse_jungle (0.60%), terralith:amethyst_canyon (0.07%), terralith:amethyst_rainforest (0.41%), terralith:jungle_mountains (0.03%), terralith:rocky_jungle (0.30%), terralith:skylands_summer (0.02%), terralith:tropical_jungle (0.10%)
+- 8 biomes: bamboo_jungle (0.20%), jungle (0.45%), sparse_jungle (0.60%), terralith:amethyst_canyon (0.07%), terralith:amethyst_rainforest (0.41%), terralith:jungle_mountains (0.03%), terralith:rocky_jungle (0.30%), terralith:tropical_jungle (0.10%)
 
 ### `fruitsdelight:tree/peach_tree` (Peach (tree))
 
@@ -977,7 +962,7 @@ Same biome words and clause rules; `surface` mode skips ocean and cave biomes, `
 - Rate 1 in 50 chunks, height: surface or sea floor; ground: sapling soil, no water above
 - 1 tree per 50 chunks; natural leaves flower and fruit
 - Added by: wild_crops.json persimmon
-- 13 biomes: grove (0.12%), snowy_taiga (0.71%), terralith:alpha_islands_winter (not sampled), terralith:alpine_grove (0.09%), terralith:birch_taiga (0.20%), terralith:scarlet_mountains (0.25%), terralith:siberian_grove (0.06%), terralith:siberian_taiga (0.51%), terralith:skylands_winter (0.01%), terralith:snowy_maple_forest (0.15%), terralith:snowy_shield (0.07%), terralith:wintry_forest (0.29%), terralith:wintry_lowlands (0.04%)
+- 12 biomes: grove (0.12%), snowy_taiga (0.71%), terralith:alpha_islands_winter (not sampled), terralith:alpine_grove (0.09%), terralith:birch_taiga (0.20%), terralith:scarlet_mountains (0.25%), terralith:siberian_grove (0.06%), terralith:siberian_taiga (0.51%), terralith:snowy_maple_forest (0.15%), terralith:snowy_shield (0.07%), terralith:wintry_forest (0.29%), terralith:wintry_lowlands (0.04%)
 
 ### `fruitsdelight:pineapple` (Pineapple)
 
@@ -991,7 +976,7 @@ Same biome words and clause rules; `surface` mode skips ocean and cave biomes, `
 - Rate 1 in 100 chunks, height: surface; ground: #minecraft:dirt
 - companion: Fern
 - Added by: wild_crops.json potato
-- 15 biomes: old_growth_pine_taiga (0.77%), old_growth_spruce_taiga (0.73%), taiga (0.91%), windswept_forest (0.10%), windswept_hills (0.29%), terralith:alpine_highlands (0.73%), terralith:caldera (0.30%), terralith:cloud_forest (0.41%), terralith:forested_highlands (0.64%), terralith:haze_mountain (0.35%), terralith:highlands (1.30%), terralith:lush_valley (0.09%), terralith:shield (0.68%), terralith:shield_clearing (0.15%), terralith:yellowstone (4.28%)
+- 16 biomes: old_growth_pine_taiga (0.77%), old_growth_spruce_taiga (0.73%), taiga (0.91%), windswept_forest (0.10%), windswept_hills (0.29%), terralith:alpine_highlands (0.73%), terralith:caldera (0.30%), terralith:cloud_forest (0.41%), terralith:forested_highlands (0.64%), terralith:haze_mountain (0.35%), terralith:highlands (1.30%), terralith:lush_valley (0.09%), terralith:shield (0.68%), terralith:shield_clearing (0.15%), terralith:skylands_autumn (0.02%), terralith:yellowstone (4.28%)
 
 ### `nethersdelight:patch_propelplant` (Propelplant)
 
@@ -1003,9 +988,9 @@ Same biome words and clause rules; `surface` mode skips ocean and cave biomes, `
 ### `creativedelight:wild/pumpkin` (Pumpkin)
 
 - Rate 1 in 300 chunks, height: surface
-- No orchard biome exists in the pack; 'autumn' = Terralith Skylands Autumn, which also keeps its own pumpkin patch.
+- Skylands Autumn has Terralith's own pumpkin patch (terralith:skylands/patch_pumpkin) in place of this rule (DF28).
 - Added by: wild_crops.json pumpkin
-- 11 biomes: old_growth_pine_taiga (0.77%), old_growth_spruce_taiga (0.73%), taiga (0.91%), windswept_forest (0.10%), terralith:cloud_forest (0.41%), terralith:forested_highlands (0.64%), terralith:haze_mountain (0.35%), terralith:lush_valley (0.09%), terralith:shield (0.68%), terralith:skylands_autumn (0.02%), terralith:yellowstone (4.28%)
+- 10 biomes: old_growth_pine_taiga (0.77%), old_growth_spruce_taiga (0.73%), taiga (0.91%), windswept_forest (0.10%), terralith:cloud_forest (0.41%), terralith:forested_highlands (0.64%), terralith:haze_mountain (0.35%), terralith:lush_valley (0.09%), terralith:shield (0.68%), terralith:yellowstone (4.28%)
 
 ### `terralith:skylands/patch_pumpkin` (Pumpkin)
 
@@ -1018,7 +1003,7 @@ Same biome words and clause rules; `surface` mode skips ocean and cave biomes, `
 - Rate 1 in 62 chunks, height: surface
 - Hearth and Harvest 1.4.1's patch (Farmer's Delight wild crop: ripe bushes on dirt with grass and coarse dirt, 1 in 62 chunks), as Creative Delight's copy. 1.4.1 placed it in every overworld biome of temperature 0.4 to 0.9; here the temperate grassy biomes, plus the blueberry biomes (cold grassy snowy; owner 2026-11-02, farming/wild-crops #7).
 - Added by: wild_crops.json raspberry
-- 44 biomes: birch_forest (0.26%), dark_forest (1.49%), flower_forest (0.17%), forest (2.29%), grove (0.12%), meadow (0.79%), old_growth_birch_forest (0.45%), plains (1.98%), snowy_plains (1.06%), snowy_taiga (0.71%), sunflower_plains (0.11%), swamp (0.84%), terralith:alpha_islands (0.13%), terralith:alpha_islands_winter (not sampled), terralith:alpine_grove (0.09%), terralith:birch_taiga (0.20%), terralith:blooming_plateau (0.27%), terralith:blooming_valley (0.22%), terralith:cold_shrubland (0.73%), terralith:ice_marsh (0.54%), terralith:lavender_forest (0.45%), terralith:lavender_valley (0.14%), terralith:mirage_isles (0.12%), terralith:moonlight_grove (0.21%), terralith:moonlight_valley (0.18%), terralith:rocky_mountains (1.00%), terralith:rocky_shrubland (0.26%), terralith:sakura_grove (0.48%), terralith:sakura_valley (0.16%), terralith:scarlet_mountains (0.25%), terralith:siberian_grove (0.06%), terralith:siberian_taiga (0.51%), terralith:skylands_autumn (0.02%), terralith:skylands_spring (0.01%), terralith:skylands_winter (0.01%), terralith:snowy_maple_forest (0.15%), terralith:snowy_shield (0.07%), terralith:steppe (0.49%), terralith:temperate_highlands (0.61%), terralith:valley_clearing (0.30%), terralith:wintry_forest (0.29%), terralith:wintry_lowlands (0.04%), terralith:yosemite_cliffs (0.19%), terralith:yosemite_lowlands (0.12%)
+- 41 biomes: birch_forest (0.26%), dark_forest (1.49%), flower_forest (0.17%), forest (2.29%), grove (0.12%), meadow (0.79%), old_growth_birch_forest (0.45%), plains (1.98%), snowy_plains (1.06%), snowy_taiga (0.71%), sunflower_plains (0.11%), swamp (0.84%), terralith:alpha_islands (0.13%), terralith:alpha_islands_winter (not sampled), terralith:alpine_grove (0.09%), terralith:birch_taiga (0.20%), terralith:blooming_plateau (0.27%), terralith:blooming_valley (0.22%), terralith:cold_shrubland (0.73%), terralith:ice_marsh (0.54%), terralith:lavender_forest (0.45%), terralith:lavender_valley (0.14%), terralith:mirage_isles (0.12%), terralith:moonlight_grove (0.21%), terralith:moonlight_valley (0.18%), terralith:rocky_mountains (1.00%), terralith:rocky_shrubland (0.26%), terralith:sakura_grove (0.48%), terralith:sakura_valley (0.16%), terralith:scarlet_mountains (0.25%), terralith:siberian_grove (0.06%), terralith:siberian_taiga (0.51%), terralith:snowy_maple_forest (0.15%), terralith:snowy_shield (0.07%), terralith:steppe (0.49%), terralith:temperate_highlands (0.61%), terralith:valley_clearing (0.30%), terralith:wintry_forest (0.29%), terralith:wintry_lowlands (0.04%), terralith:yosemite_cliffs (0.19%), terralith:yosemite_lowlands (0.12%)
 
 ### `creativeworldgen:wild/mushrooms/red_colonies_cave` (Red Mushroom Colony)
 
@@ -1043,7 +1028,7 @@ Same biome words and clause rules; `surface` mode skips ocean and cave biomes, `
 ### `creativedelight:wild/rooted_dirt_blob` (Rooted Dirt (truffle ground))
 
 - Rate 1 in 3.0 chunks, height: surface
-- Fungi Delight's blob (size 20, turns dirt near the surface into rooted dirt), 1 in 3 chunks, then its truffle ore (size 6, replaces rooted dirt only): every chunk, 5 tries near the surface, so it only lands where a blob is. One rule, so one modifier adds both in this order and the blob is always placed first (two rules gave no truffle dirt at all, scratch r1102 SQ-FGD-14; creativedelight members #42). Fungi's own biomes were every taiga and the dark forest; the pack keeps the dark forest and the cold forests and adds birch forests (owner, 2026-11-02; fungi_delight.md 5.1.3). The port ships no biome modifier.
+- Fungi Delight's blob (size 20, turns dirt near the surface into rooted dirt), 1 in 3 chunks, then its truffle ore (size 6, replaces rooted dirt only): every chunk, 5 tries near the surface, so it only lands where a blob is. One rule, so one modifier adds both in this order and the blob is always placed first (two rules gave no truffle dirt at all, scratch r1102 SQ-FGD-14; creativedelight members #42). Fungi's own biomes were every taiga and the dark forest; the pack keeps the dark forest and the cold forests and adds birch forests (owner, 2026-11-02; fungi_delight.md 5.1.3), and Skylands Winter by add (DF28). The port ships no biome modifier.
 - Added by: wild_crops.json rooted_dirt
 - 27 biomes: birch_forest (0.26%), dark_forest (1.49%), grove (0.12%), old_growth_birch_forest (0.45%), old_growth_pine_taiga (0.77%), old_growth_spruce_taiga (0.73%), snowy_taiga (0.71%), taiga (0.91%), windswept_forest (0.10%), terralith:alpha_islands_winter (not sampled), terralith:alpine_grove (0.09%), terralith:birch_taiga (0.20%), terralith:cloud_forest (0.41%), terralith:forested_highlands (0.64%), terralith:haze_mountain (0.35%), terralith:lush_valley (0.09%), terralith:scarlet_mountains (0.25%), terralith:shield (0.68%), terralith:siberian_grove (0.06%), terralith:siberian_taiga (0.51%), terralith:skylands_winter (0.01%), terralith:snowy_maple_forest (0.15%), terralith:snowy_shield (0.07%), terralith:temperate_highlands (0.61%), terralith:wintry_forest (0.29%), terralith:wintry_lowlands (0.04%), terralith:yellowstone (4.28%)
 
@@ -1052,7 +1037,7 @@ Same biome words and clause rules; `surface` mode skips ocean and cave biomes, `
 - Rate 1 in 4.0 chunks, height: surface
 - dry land; Myrtrees adds its tree from Java (Architectury biome modification, id minecraft:rubber_tree_placement; 1% of chunks x 5 trees, any forest/taiga/jungle). Removed everywhere, pack copy in 1 chunk of 4 in jungles.
 - Added by: wild_crops.json rubber
-- 9 biomes: bamboo_jungle (0.20%), jungle (0.45%), sparse_jungle (0.60%), terralith:amethyst_canyon (0.07%), terralith:amethyst_rainforest (0.41%), terralith:jungle_mountains (0.03%), terralith:rocky_jungle (0.30%), terralith:skylands_summer (0.02%), terralith:tropical_jungle (0.10%)
+- 8 biomes: bamboo_jungle (0.20%), jungle (0.45%), sparse_jungle (0.60%), terralith:amethyst_canyon (0.07%), terralith:amethyst_rainforest (0.41%), terralith:jungle_mountains (0.03%), terralith:rocky_jungle (0.30%), terralith:tropical_jungle (0.10%)
 
 ### `delightful:patch_wild_salmonberries` (Salmonberries)
 
@@ -1073,7 +1058,7 @@ Same biome words and clause rules; `surface` mode skips ocean and cave biomes, `
 - Rate 1 in 64 chunks, height: surface; ground: grass block or coarse dirt
 - 512 tries within 5; 90% red bushes at age 6, 10% unripe on Coarse Dirt; turns nearby ground to Coarse Dirt
 - Added by: wild_crops.json strawberry
-- 6 biomes: terralith:alpine_highlands (0.73%), terralith:caldera (0.30%), terralith:cloud_forest (0.41%), terralith:forested_highlands (0.64%), terralith:haze_mountain (0.35%), terralith:highlands (1.30%)
+- 7 biomes: terralith:alpine_highlands (0.73%), terralith:caldera (0.30%), terralith:cloud_forest (0.41%), terralith:forested_highlands (0.64%), terralith:haze_mountain (0.35%), terralith:highlands (1.30%), terralith:skylands_spring (0.01%)
 
 ### `creativedelight:wild/sugar_cane` (Sugar Cane)
 
@@ -1099,7 +1084,7 @@ Same biome words and clause rules; `surface` mode skips ocean and cave biomes, `
 - Rate 1 per chunk, height: surface; ground: #minecraft:dirt
 - only 3 tries (crop within 3 xz, Fern within 5): a bush or two; Wet and misty ground: every swamp and jungle, the sakura biomes, plus the damp forests (downfall 0.8 or cloud cover). The bush needs #minecraft:dirt, which holds mud.
 - Added by: wild_crops.json tea
-- 20 biomes: bamboo_jungle (0.20%), dark_forest (1.49%), jungle (0.45%), mangrove_swamp (0.38%), sparse_jungle (0.60%), swamp (0.84%), terralith:amethyst_canyon (0.07%), terralith:amethyst_rainforest (0.41%), terralith:blooming_valley (0.22%), terralith:cloud_forest (0.41%), terralith:ice_marsh (0.54%), terralith:jungle_mountains (0.03%), terralith:lush_valley (0.09%), terralith:mirage_isles (0.12%), terralith:orchid_swamp (0.69%), terralith:rocky_jungle (0.30%), terralith:sakura_grove (0.48%), terralith:sakura_valley (0.16%), terralith:skylands_summer (0.02%), terralith:tropical_jungle (0.10%)
+- 19 biomes: bamboo_jungle (0.20%), dark_forest (1.49%), jungle (0.45%), mangrove_swamp (0.38%), sparse_jungle (0.60%), swamp (0.84%), terralith:amethyst_canyon (0.07%), terralith:amethyst_rainforest (0.41%), terralith:blooming_valley (0.22%), terralith:cloud_forest (0.41%), terralith:ice_marsh (0.54%), terralith:jungle_mountains (0.03%), terralith:lush_valley (0.09%), terralith:mirage_isles (0.12%), terralith:orchid_swamp (0.69%), terralith:rocky_jungle (0.30%), terralith:sakura_grove (0.48%), terralith:sakura_valley (0.16%), terralith:tropical_jungle (0.10%)
 
 ### `farmersdelight:patch_wild_tomatoes` (Tomato)
 
@@ -1111,7 +1096,7 @@ Same biome words and clause rules; `surface` mode skips ocean and cave biomes, `
 ### `creativedelight:wild/truffle_dirt_ore` (Truffle Dirt)
 
 - Rate 5 per chunk, height: surface
-- Fungi Delight's blob (size 20, turns dirt near the surface into rooted dirt), 1 in 3 chunks, then its truffle ore (size 6, replaces rooted dirt only): every chunk, 5 tries near the surface, so it only lands where a blob is. One rule, so one modifier adds both in this order and the blob is always placed first (two rules gave no truffle dirt at all, scratch r1102 SQ-FGD-14; creativedelight members #42). Fungi's own biomes were every taiga and the dark forest; the pack keeps the dark forest and the cold forests and adds birch forests (owner, 2026-11-02; fungi_delight.md 5.1.3). The port ships no biome modifier.
+- Fungi Delight's blob (size 20, turns dirt near the surface into rooted dirt), 1 in 3 chunks, then its truffle ore (size 6, replaces rooted dirt only): every chunk, 5 tries near the surface, so it only lands where a blob is. One rule, so one modifier adds both in this order and the blob is always placed first (two rules gave no truffle dirt at all, scratch r1102 SQ-FGD-14; creativedelight members #42). Fungi's own biomes were every taiga and the dark forest; the pack keeps the dark forest and the cold forests and adds birch forests (owner, 2026-11-02; fungi_delight.md 5.1.3), and Skylands Winter by add (DF28). The port ships no biome modifier.
 - Added by: wild_crops.json rooted_dirt
 - 27 biomes: birch_forest (0.26%), dark_forest (1.49%), grove (0.12%), old_growth_birch_forest (0.45%), old_growth_pine_taiga (0.77%), old_growth_spruce_taiga (0.73%), snowy_taiga (0.71%), taiga (0.91%), windswept_forest (0.10%), terralith:alpha_islands_winter (not sampled), terralith:alpine_grove (0.09%), terralith:birch_taiga (0.20%), terralith:cloud_forest (0.41%), terralith:forested_highlands (0.64%), terralith:haze_mountain (0.35%), terralith:lush_valley (0.09%), terralith:scarlet_mountains (0.25%), terralith:shield (0.68%), terralith:siberian_grove (0.06%), terralith:siberian_taiga (0.51%), terralith:skylands_winter (0.01%), terralith:snowy_maple_forest (0.15%), terralith:snowy_shield (0.07%), terralith:temperate_highlands (0.61%), terralith:wintry_forest (0.29%), terralith:wintry_lowlands (0.04%), terralith:yellowstone (4.28%)
 
@@ -1127,7 +1112,7 @@ Same biome words and clause rules; `surface` mode skips ocean and cave biomes, `
 - Rate 1 in 64 chunks, height: surface; ground: side of #neapolitan:vanilla_plantable_on (logs, leaves, dirt)
 - 64 tries per direction within 7
 - Added by: wild_crops.json vanilla
-- 11 biomes: bamboo_jungle (0.20%), jungle (0.45%), mangrove_swamp (0.38%), sparse_jungle (0.60%), terralith:amethyst_canyon (0.07%), terralith:amethyst_rainforest (0.41%), terralith:jungle_mountains (0.03%), terralith:orchid_swamp (0.69%), terralith:rocky_jungle (0.30%), terralith:skylands_summer (0.02%), terralith:tropical_jungle (0.10%)
+- 10 biomes: bamboo_jungle (0.20%), jungle (0.45%), mangrove_swamp (0.38%), sparse_jungle (0.60%), terralith:amethyst_canyon (0.07%), terralith:amethyst_rainforest (0.41%), terralith:jungle_mountains (0.03%), terralith:orchid_swamp (0.69%), terralith:rocky_jungle (0.30%), terralith:tropical_jungle (0.10%)
 
 ### `creativedelight:wild/end_voidpepper` (Void Pepper)
 
@@ -1141,7 +1126,7 @@ Same biome words and clause rules; `surface` mode skips ocean and cave biomes, `
 - Rate 1 in 96 chunks, height: surface
 - Hops vines hanging on one tree trunk per hit (hearthandharvest:trunk_vine, modelled on Vinery's jungle grape vines), 1 in 96 chunks, rarer than a typical wild crop (plan_bugfix_1114 3.1, owner 2026-11-14). Hops exist only with Vinery (Creative Brewing): the feature names the vine by id and places nothing without it. The rule stays gated on hearthandharvest, which owns the feature type (a vinery-gated pack would fail to load with the Hearth and Harvest member off). Was Hearth and Harvest 1.4.1's ground patch of wild hops, 1 in 120 chunks, which almost never placed under a forest canopy. 1.4.1 placed it in #is_forest; here the temperate forests, Terralith's included (N10).
 - Added by: wild_crops.json wild_hops
-- 18 biomes: birch_forest (0.26%), dark_forest (1.49%), flower_forest (0.17%), forest (2.29%), old_growth_birch_forest (0.45%), terralith:alpha_islands (0.13%), terralith:blooming_valley (0.22%), terralith:lavender_forest (0.45%), terralith:lavender_valley (0.14%), terralith:mirage_isles (0.12%), terralith:moonlight_grove (0.21%), terralith:moonlight_valley (0.18%), terralith:sakura_grove (0.48%), terralith:sakura_valley (0.16%), terralith:skylands_autumn (0.02%), terralith:skylands_spring (0.01%), terralith:temperate_highlands (0.61%), terralith:yosemite_lowlands (0.12%)
+- 17 biomes: birch_forest (0.26%), dark_forest (1.49%), flower_forest (0.17%), forest (2.29%), old_growth_birch_forest (0.45%), terralith:alpha_islands (0.13%), terralith:blooming_valley (0.22%), terralith:lavender_forest (0.45%), terralith:lavender_valley (0.14%), terralith:mirage_isles (0.12%), terralith:moonlight_grove (0.21%), terralith:moonlight_valley (0.18%), terralith:sakura_grove (0.48%), terralith:sakura_valley (0.16%), terralith:skylands_autumn (0.02%), terralith:temperate_highlands (0.61%), terralith:yosemite_lowlands (0.12%)
 
 ### `veggiesdelight:patch_wild_zucchinis` (Zucchini)
 
@@ -1278,10 +1263,10 @@ Every overworld land biome, with its traits from `biome_traits.json`, plus other
 | terralith:shrubland | overworld 0.33% | dry grassy savanna shrubland warm | Bell Pepper (1 in 15 chunks), Brown Mushroom Colony (1 in 15 chunks), Cave Carrot (1 per chunk), Cave Carrot (1.6 per chunk), Cave Carrot (4 per chunk), Coffee (Rustic Delight) (1 in 15 chunks), Corn (1 in 30 chunks), Cotton (1 in 96 chunks), Giant Bell Peppers (1 in 64 chunks), Grapes: savanna red (1 in 22 chunks), Grapes: savanna white (1 in 22 chunks), Inky Cap (1 in 128 chunks), Inky Cap (1 in 15 chunks), Inky Cap Colony (1 in 15 chunks), Morel (1 in 128 chunks), Morel (1 in 15 chunks), Morel Colony (1 in 15 chunks), Peanuts (1 in 100 chunks), Red Mushroom Colony (1 in 15 chunks), Sweet Potato (1 in 100 chunks), Tomato (1 in 100 chunks), Zucchini (1 in 100 chunks) |
 | terralith:siberian_grove | overworld 0.06% | cold coniferous forest grassy mountain snowy | Blueberry (1 in 32 chunks), Brown Mushroom Colony (1 in 15 chunks), Cave Carrot (1 per chunk), Cave Carrot (1.6 per chunk), Cave Carrot (4 per chunk), Cherry (Vinery tree) (1 in 100 chunks), Inky Cap (1 in 128 chunks), Inky Cap (1 in 15 chunks), Inky Cap Colony (1 in 15 chunks), Mint (1 in 4.0 chunks), Morel (1 in 128 chunks), Morel (1 in 15 chunks), Morel Colony (1 in 15 chunks), Oats (1 in 100 chunks), Persimmon (tree) (1 in 50 chunks), Raspberry (1 in 62 chunks), Red Mushroom Colony (1 in 15 chunks), Rooted Dirt (truffle ground) (1 in 3.0 chunks), Sweet Berries (1 in 32 chunks), Truffle Dirt (5 per chunk) |
 | terralith:siberian_taiga | overworld 0.51% | cold coniferous forest grassy snowy wet | Blueberry (1 in 32 chunks), Brown Mushroom Colony (1 in 15 chunks), Cave Carrot (1 per chunk), Cave Carrot (1.6 per chunk), Cave Carrot (4 per chunk), Cranberry (1 in 32 chunks), Cucumbers (1 in 75 chunks), Inky Cap (1 in 128 chunks), Inky Cap (1 in 15 chunks), Inky Cap Colony (1 in 15 chunks), Morel (1 in 128 chunks), Morel (1 in 15 chunks), Morel Colony (1 in 15 chunks), Oats (1 in 100 chunks), Persimmon (tree) (1 in 50 chunks), Raspberry (1 in 62 chunks), Red Mushroom Colony (1 in 15 chunks), Rooted Dirt (truffle ground) (1 in 3.0 chunks), Sweet Berries (1 in 32 chunks), Truffle Dirt (5 per chunk) |
-| terralith:skylands_autumn | overworld 0.02% | autumn forest grassy sky temperate | Adzuki Beans (1 in 64 chunks), Broccoli (1 in 240 chunks), Brown Mushroom Colony (1 in 15 chunks), Carrot (1 in 60 chunks), Cauliflower (1 in 240 chunks), Cave Carrot (1 per chunk), Cave Carrot (1.6 per chunk), Cave Carrot (4 per chunk), Cucumbers (1 in 75 chunks), Garlic (1 in 240 chunks), Grapes: red (1 in 22 chunks), Grapes: white (1 in 22 chunks), Inky Cap (1 in 128 chunks), Inky Cap (1 in 15 chunks), Inky Cap Colony (1 in 15 chunks), Morel (1 in 128 chunks), Morel (1 in 15 chunks), Morel Colony (1 in 15 chunks), Oats (1 in 100 chunks), Onion (1 in 120 chunks), Pumpkin (1 in 300 chunks), Pumpkin (1 in 4.0 chunks), Raspberry (1 in 62 chunks), Red Mushroom Colony (1 in 15 chunks), Wild Hops (1 in 96 chunks) |
-| terralith:skylands_spring | overworld 0.01% | flower forest grassy sky temperate | Adzuki Beans (1 in 64 chunks), Broccoli (1 in 240 chunks), Brown Mushroom Colony (1 in 15 chunks), Carrot (1 in 60 chunks), Cauliflower (1 in 240 chunks), Cave Carrot (1 per chunk), Cave Carrot (1.6 per chunk), Cave Carrot (4 per chunk), Cucumbers (1 in 75 chunks), Garlic (1 in 240 chunks), Grapes: red (1 in 22 chunks), Grapes: white (1 in 22 chunks), Inky Cap (1 in 128 chunks), Inky Cap (1 in 15 chunks), Inky Cap Colony (1 in 15 chunks), Morel (1 in 128 chunks), Morel (1 in 15 chunks), Morel Colony (1 in 15 chunks), Oats (1 in 100 chunks), Onion (1 in 120 chunks), Raspberry (1 in 62 chunks), Red Mushroom Colony (1 in 15 chunks), Wild Hops (1 in 96 chunks) |
-| terralith:skylands_summer | overworld 0.02% | forest grassy jungle sky warm wet | Banana (1 in 10 chunks), Brown Mushroom Colony (1 in 15 chunks), Cactus (8 per chunk), Cave Carrot (1 per chunk), Cave Carrot (1.6 per chunk), Cave Carrot (4 per chunk), Cocoa (15.1 per chunk), Cucumbers (1 in 75 chunks), Glow Berries (92 per chunk), Grapes: jungle red (1 in 10 chunks), Grapes: jungle white (1 in 10 chunks), Inky Cap (1 in 128 chunks), Inky Cap (1 in 15 chunks), Inky Cap Colony (1 in 15 chunks), Kiwi (tree) (1 in 20 chunks), Lemon (1 in 32 chunks), Lychee (tree) (1 in 4.0 chunks), Mango (tree) (1 in 4.0 chunks), Melon (1 in 6.0 chunks), Mini Melon (1 in 35 chunks), Morel (1 in 128 chunks), Morel (1 in 15 chunks), Morel Colony (1 in 15 chunks), Orange (tree) (1 in 20 chunks), Peach (tree) (1 in 8.0 chunks), Red Mushroom Colony (1 in 15 chunks), Rice (1 in 20 chunks), Rubber tree (1 in 4.0 chunks), Tea (1 per chunk), Vanilla (1 in 64 chunks) |
-| terralith:skylands_winter | overworld 0.01% | cold coniferous forest grassy sky snowy | Blueberry (1 in 32 chunks), Brown Mushroom Colony (1 in 15 chunks), Cave Carrot (1 per chunk), Cave Carrot (1.6 per chunk), Cave Carrot (4 per chunk), Inky Cap (1 in 128 chunks), Inky Cap (1 in 15 chunks), Inky Cap Colony (1 in 15 chunks), Morel (1 in 128 chunks), Morel (1 in 15 chunks), Morel Colony (1 in 15 chunks), Oats (1 in 100 chunks), Persimmon (tree) (1 in 50 chunks), Raspberry (1 in 62 chunks), Red Mushroom Colony (1 in 15 chunks), Rooted Dirt (truffle ground) (1 in 3.0 chunks), Sweet Berries (1 in 32 chunks), Truffle Dirt (5 per chunk) |
+| terralith:skylands_autumn | overworld 0.02% | autumn forest grassy sky sky_season temperate | Apple (Vinery tree) (1 in 100 chunks), Brown Mushroom Colony (1 in 15 chunks), Cave Carrot (1 per chunk), Cave Carrot (1.6 per chunk), Cave Carrot (4 per chunk), Grapes: red (1 in 22 chunks), Grapes: white (1 in 22 chunks), Inky Cap (1 in 128 chunks), Inky Cap (1 in 15 chunks), Inky Cap Colony (1 in 15 chunks), Morel (1 in 128 chunks), Morel (1 in 15 chunks), Morel Colony (1 in 15 chunks), Oats (1 in 100 chunks), Potato (1 in 100 chunks), Pumpkin (1 in 4.0 chunks), Red Mushroom Colony (1 in 15 chunks), Wild Hops (1 in 96 chunks) |
+| terralith:skylands_spring | overworld 0.01% | flower forest grassy sky sky_season temperate | Adzuki Beans (1 in 64 chunks), Brown Mushroom Colony (1 in 15 chunks), Cabbage (1 in 30 chunks), Cave Carrot (1 per chunk), Cave Carrot (1.6 per chunk), Cave Carrot (4 per chunk), Cherry (Vinery tree) (1 in 100 chunks), Inky Cap (1 in 128 chunks), Inky Cap (1 in 15 chunks), Inky Cap Colony (1 in 15 chunks), Morel (1 in 128 chunks), Morel (1 in 15 chunks), Morel Colony (1 in 15 chunks), Onion (1 in 120 chunks), Red Mushroom Colony (1 in 15 chunks), Strawberries (1 in 64 chunks) |
+| terralith:skylands_summer | overworld 0.02% | forest grassy jungle sky sky_season warm wet | Banana (1 in 10 chunks), Bell Pepper (1 in 15 chunks), Brown Mushroom Colony (1 in 15 chunks), Cave Carrot (1 per chunk), Cave Carrot (1.6 per chunk), Cave Carrot (4 per chunk), Cocoa (15.1 per chunk), Inky Cap (1 in 128 chunks), Inky Cap (1 in 15 chunks), Inky Cap Colony (1 in 15 chunks), Mango (tree) (1 in 4.0 chunks), Melon (1 in 6.0 chunks), Mini Melon (1 in 35 chunks), Morel (1 in 128 chunks), Morel (1 in 15 chunks), Morel Colony (1 in 15 chunks), Peach (tree) (1 in 8.0 chunks), Red Mushroom Colony (1 in 15 chunks), Rice (1 in 20 chunks) |
+| terralith:skylands_winter | overworld 0.01% | cold coniferous forest grassy sky sky_season snowy | Blueberry (1 in 32 chunks), Brown Mushroom Colony (1 in 15 chunks), Cave Carrot (1 per chunk), Cave Carrot (1.6 per chunk), Cave Carrot (4 per chunk), Fig (tree) (1 in 20 chunks), Grapes: taiga red (1 in 22 chunks), Grapes: taiga white (1 in 22 chunks), Inky Cap (1 in 128 chunks), Inky Cap (1 in 15 chunks), Inky Cap Colony (1 in 15 chunks), Morel (1 in 128 chunks), Morel (1 in 15 chunks), Morel Colony (1 in 15 chunks), Red Mushroom Colony (1 in 15 chunks), Rooted Dirt (truffle ground) (1 in 3.0 chunks), Sweet Berries (1 in 32 chunks), Truffle Dirt (5 per chunk) |
 | terralith:snowy_badlands | overworld 0.52% | badlands cold dry snowy terracotta | Brown Mushroom Colony (1 in 15 chunks), Cactus (1 in 13 chunks), Cave Carrot (1 per chunk), Cave Carrot (1.6 per chunk), Cave Carrot (4 per chunk), Inky Cap (1 in 128 chunks), Inky Cap (1 in 15 chunks), Inky Cap Colony (1 in 15 chunks), Morel (1 in 128 chunks), Morel (1 in 15 chunks), Morel Colony (1 in 15 chunks), Red Mushroom Colony (1 in 15 chunks) |
 | terralith:snowy_maple_forest | overworld 0.15% | cold forest grassy snowy | Blueberry (1 in 32 chunks), Brown Mushroom Colony (1 in 15 chunks), Cave Carrot (1 per chunk), Cave Carrot (1.6 per chunk), Cave Carrot (4 per chunk), Inky Cap (1 in 128 chunks), Inky Cap (1 in 15 chunks), Inky Cap Colony (1 in 15 chunks), Morel (1 in 128 chunks), Morel (1 in 15 chunks), Morel Colony (1 in 15 chunks), Oats (1 in 100 chunks), Persimmon (tree) (1 in 50 chunks), Raspberry (1 in 62 chunks), Red Mushroom Colony (1 in 15 chunks), Rooted Dirt (truffle ground) (1 in 3.0 chunks), Sweet Berries (1 in 32 chunks), Truffle Dirt (5 per chunk) |
 | terralith:snowy_shield | overworld 0.07% | cold coniferous forest grassy snowy | Blueberry (1 in 32 chunks), Brown Mushroom Colony (1 in 15 chunks), Cave Carrot (1 per chunk), Cave Carrot (1.6 per chunk), Cave Carrot (4 per chunk), Inky Cap (1 in 128 chunks), Inky Cap (1 in 15 chunks), Inky Cap Colony (1 in 15 chunks), Morel (1 in 128 chunks), Morel (1 in 15 chunks), Morel Colony (1 in 15 chunks), Oats (1 in 100 chunks), Persimmon (tree) (1 in 50 chunks), Raspberry (1 in 62 chunks), Red Mushroom Colony (1 in 15 chunks), Rooted Dirt (truffle ground) (1 in 3.0 chunks), Sweet Berries (1 in 32 chunks), Truffle Dirt (5 per chunk) |

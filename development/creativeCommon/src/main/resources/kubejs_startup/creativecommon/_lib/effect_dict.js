@@ -67,6 +67,8 @@ ef.brain_freeze = 'creativecommon:brain_freeze';
 ef.shocked = 'creativecommon:shocked';
 // Toxin (TODO ocean-foods #1): Creative Common's own, registered in Java (effect/Toxin)
 ef.toxin = 'creativecommon:toxin';
+// Antidote (TODO ocean-foods #2, DF23): instant, removes Toxin and Poison; registered in Java (effect/Toxin)
+ef.antidote = 'creativecommon:antidote';
 
 // ############################## Keys added by tools/literal_id_swap.py ##############################
 // Ids used two or more times as literals in scripts (plan_rules_fixes.md section 7).

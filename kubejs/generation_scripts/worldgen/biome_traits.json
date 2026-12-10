@@ -9,9 +9,11 @@
     "  climate: cold | temperate | warm.  moisture: wet | dry (neither = moderate).  snowy.",
     "  ground: grassy sandy terracotta gravelly rocky icy muddy mycelium.",
     "  shape: forest plains mountain peak beach cliff coastal river swamp jungle desert badlands savanna shrubland",
-    "         oasis mushroom sky.  trees: oak birch dark_oak coniferous cherry.  other: flower autumn.",
+    "         oasis mushroom sky.  trees: oak birch dark_oak coniferous cherry.  other: flower autumn sky_season.",
     "  A biome missing from this list (new mod) is reported by tools/gen_crop_worldgen_table.py and by the wild crop",
-    "  script at world load; it matches no rule."
+    "  script at world load; it matches no rule.",
+    "  sky_season: the four season Skylands. The wild crop rules skip them like ocean and cave; their crops are named",
+    "  biome by biome in the rules' add lists (ruling DF20, plan_dated_fixes.md 4.21)."
   ],
 
   "biomes": {
@@ -140,10 +142,10 @@
     "terralith:siberian_grove": "cold snowy grassy forest coniferous mountain",
     "terralith:siberian_taiga": "cold wet snowy grassy forest coniferous",
     "terralith:skylands": "temperate grassy forest sky",
-    "terralith:skylands_autumn": "temperate grassy forest sky autumn",
-    "terralith:skylands_spring": "temperate grassy forest sky flower",
-    "terralith:skylands_summer": "warm wet grassy jungle forest sky",
-    "terralith:skylands_winter": "cold snowy grassy forest coniferous sky",
+    "terralith:skylands_autumn": "temperate grassy forest sky autumn sky_season",
+    "terralith:skylands_spring": "temperate grassy forest sky flower sky_season",
+    "terralith:skylands_summer": "warm wet grassy jungle forest sky sky_season",
+    "terralith:skylands_winter": "cold snowy grassy forest coniferous sky sky_season",
     "terralith:snowy_badlands": "cold snowy dry terracotta badlands",
     "terralith:snowy_maple_forest": "cold snowy grassy forest",
     "terralith:snowy_shield": "cold snowy grassy forest coniferous",

@@ -1,0 +1,12 @@
+entity_id,mod,how_it_poisons,poison_level_duration,notes
+minecraft:cave_spider,Minecraft,hit,"Poison I; Easy none, Normal 7s, Hard 15s",Classic poison mob; vanilla CaveSpider.doHurtTarget
+minecraft:bee,Minecraft,sting,"Poison I; Easy none, Normal 10s, Hard 18s",Only when angered; bee dies after stinging
+minecraft:pufferfish,Minecraft,contact,"Poison I; 3s half puffed, 6s fully puffed (60 ticks x puff state)",Touch while puffed; also poisons other mobs nearby when puffed
+minecraft:witch,Minecraft,potion,"Poison I; splash potion of poison (45s base, splash falloff by distance)","Thrown only when target health >= 8 and not already poisoned; also throws slowness, weakness, harming"
+alexsmobs:rattlesnake,Alex's Mobs,hit,"Adult Poison III 15s; baby Poison V 15s (from bytecode: 300 ticks, amplifier 2 x (baby ? 2 : 1))",Venomous bite; immune to poison itself
+alexsmobs:centipede_head,Alex's Mobs,hit,"Poison II; Easy 3s, Normal 10s, Hard 20s",Cave centipede bite
+alexsmobs:komodo_dragon,Alex's Mobs,hit,"Poison I; Easy 5s, Normal 10s, Hard 20s",Venomous bite; immune to poison itself
+alexsmobs:mimic_octopus,Alex's Mobs,contact,Poison III 20s (400 ticks),Only while mimicking a pufferfish (contact attack)
+alexsmobs:platypus,Alex's Mobs,contact,Poison I 5s (100 ticks),"Retaliation: poisons the entity that hurts it (venom spur), not an attack"
+upgrade_aquatic:box_jellyfish,Upgrade Aquatic,sting,Poison II 30s (600 ticks),Jellyfish sting on contact; cassiopea and immortal jellyfish apply no poison
+upgrade_aquatic:lionfish,Upgrade Aquatic,contact,Poison II 3.5s (70 ticks),Spines poison on attack and touch

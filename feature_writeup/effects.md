@@ -557,15 +557,45 @@ Cost: one game-time compare per player per second; the 14-stack scan only at a r
 
 `creativecommon:toxin` (Creative Common, Java `effect/Toxin`): Wither's damage (1 every `40 >> amplifier` ticks, through
 armor, can kill) under its own damage source `creativecommon.toxin` (death messages "succumbed to toxin"; damage tag
-`creativecommon:chemical`), with Slowness IV and Nausea as hidden held parts (`HeldEffectParts`, listed as compound parts
-in tooltips and JEED). Hearts draw as vanilla's poisoned hearts (`ToxinHeartsMixin`). Undead are immune; milk cures it.
-Icon: a placeholder copy of vanilla Poison's.
+`creativecommon:chemical`), with Slowness II, Weakness II and Nausea as hidden held parts (`HeldEffectParts`, listed as
+compound parts in tooltips and JEED; ruling DF22). Hearts draw as vanilla's poisoned hearts (`ToxinHeartsMixin`). Undead
+are immune. Milk does not cure it: Toxin has no curative items, and its hidden parts take the holder's (none), so milk
+leaves the slowness, weakness and warp on too; the description says so. Magic Resistance stops its damage ticks the way
+it stops Poison's (a tick deals nothing while Toxin's level is at most Magic Resistance's, above it the per-level cut):
+`MagicResistanceEffect` counts Toxin as listed in `[magic_resistance].negatedEffectTicks` whatever the config says.
+Icon: a placeholder copy of vanilla Poison's (DF22 asks for palette swaps for the owner to pick).
 
-Food (ruling OC1): eating an item in `#creativecommon:toxin/raw` gives Toxin I for 10 s at 25%, one in
+Food (rulings OC1, DF22): eating an item in `#creativecommon:toxin/raw` gives Toxin I for 30 s at 25%, one in
 `#creativecommon:toxin/cooked` at 0.5%; the food's own effects stay. Creative Delight fills the tags
 (`creativedelight/toxin_tags.js`): raw Pufferfish, Fugu Slice, Lionfish, Blobfish and their raw cans; Cooked Lionfish and
-its can, Fugu Roll, Pufferfish Broth and its can, Plate of Stuffed Pufferfish. Mobs, the antidote and foods that take a
-generic fish tag are not covered. Tests EF-35 to EF-37.
+its can, Fugu Roll, Pufferfish Broth and its can, Plate of Stuffed Pufferfish. Foods that take a generic fish tag are not
+covered.
+
+Mobs (rulings DF26, DF27; audit `toxin_mob_audit.csv`): Toxin is always level I. Poison from a mob in
+`#creativecommon:toxin/strong` (Alex's Mobs komodo dragon, centipede head, mimic octopus; Upgrade Aquatic box jellyfish)
+becomes Toxin I for 30 s, from one in `#creativecommon:toxin/weak` (pufferfish; Upgrade Aquatic lionfish; Alex's Mobs
+rattlesnake) Toxin I for 15 s, whatever level, length or difficulty the mob used. The Poison is replaced, not added to
+(agent reading of "apply Toxin": the owner picked these mobs as Toxin sources). The mimic octopus only poisons while it
+mimics a pufferfish, so only that attack gives Toxin. Tag entries are optional (a removed mod drops out); other
+poisoners (cave spider, bee, witch, platypus) keep Poison. Targets immune to Poison stay immune to this Toxin: undead, the
+mobs that refuse Poison themselves (komodo dragon, rattlesnake), and spiders and cave spiders (they ask the event, so the
+handler skips them). How (`Toxin.onMobPoison`, low priority on
+`MobEffectEvent.Applicable`, so a Poison another handler refused stays refused): the mods call `addEffect` with no source
+entity, so the poisoner is the target's last attacker (`getLastHurtByMob`) when that hit was at most 10 ticks ago. Each
+of these mobs hurts the target just before poisoning it; 10 ticks also covers a bite the target's hurt cooldown swallowed
+(the rattlesnake and mimic octopus poison even then), as the earlier hit's attacker stays recorded. Limit: Poison from
+another source (a witch's splash, a tipped arrow) within 10 ticks of such a mob's hit also becomes Toxin; and a bite
+swallowed by the cooldown of another attacker's hit keeps the mob's Poison.
+
+Potions (ruling DF23; Creative Common `effect/CommonPotions`, mixes in Creative Brewing's `potions.js`
+`TOXIN_POTION_MIXES`): Potion of Toxin (`creativecommon:toxin`, Toxin I for 30 s) = Potion of Poison II + Fugu Slice
+(with Ocean's Delight). Antidote (`creativecommon:antidote`) = Potion of Toxin + Fermented Spider Eye (with Ocean's
+Delight), or Awkward Potion + raw Lionfish (with Upgrade Aquatic). No long or strong forms. The Antidote holds the
+instant effect `creativecommon:antidote` (`effect/AntidoteEffect`, pale green `#C8E6B4`), which removes Toxin (and its
+parts) and Poison; splash, lingering and tipped-arrow forms come from the vanilla container mixes like every potion, and
+the mixes are item-agnostic, so Create's Automatic Brewing, the Mechanical Mixer and the IE Mixer brew them too. The
+Antidote effect has no icon texture yet (an instant effect never shows in the HUD; JEED's page shows a missing sprite).
+Tests EF-35 to EF-42.
 
 ## 3. What the pack changes
 
@@ -897,16 +927,38 @@ ingredient type.
 - [ ] **EF-34 Description edits (2026-11-29):** after a restart, the JEI effect pages read: Dolphin's Grace names sprint
   swimming near a dolphin; Shocked says it is applied after Tesla coil electric damage; Horse Boost names no item;
   Power Outage has no page.
-- [ ] **EF-35 Toxin effect (`ocean-foods #1`):** survival, full armor, `/effect give @s creativecommon:toxin 20 0` ->
-  hearts turn poison green, 1 damage every 2 s through the armor, no Slowness or Nausea icon but walking is very slow
-  and the screen warps; at 1 HP it keeps hurting and kills, the death message reads "<name> succumbed to toxin". Milk
-  clears Toxin, the slowness and the warp. A zombie given Toxin keeps no effect.
-- [ ] **EF-36 Toxin JEI page and tooltip:** JEI -> Toxin effect page -> the description, then "Damage over Time, like
-  Wither", Slowness IV and Nausea as its parts; the icon is vanilla Poison's.
+- [ ] **EF-35 Toxin effect (`ocean-foods #1`, `#2`):** survival, full armor, `/effect give @s creativecommon:toxin 20 0`
+  -> hearts turn poison green, 1 damage every 2 s through the armor, no Slowness, Weakness or Nausea icon but walking is
+  slower (Slowness II), a punch does less damage (Weakness II) and the screen warps; at 1 HP it keeps hurting and kills,
+  the death message reads "<name> succumbed to toxin". A zombie given Toxin keeps no effect.
+- [ ] **EF-36 Toxin JEI page and tooltip:** JEI -> Toxin effect page -> the description says milk does not cure it and an
+  Antidote does, then "Damage over Time, like Wither", Slowness II, Weakness II and Nausea as its parts; the icon is
+  vanilla Poison's. The Antidote effect page reads "Instantly cures Toxin and Poison."
 - [ ] **EF-37 Toxin from raw fish (`ocean-foods #2`):** eat 20 raw Pufferfish (or Lionfish, Fugu Slice, Blobfish) with
-  `/effect clear @s` between -> about 5 give Toxin (10 s) besides the fish's own effects. Eat 20 Cooked Lionfish or Fugu
+  `/effect clear @s` between -> about 5 give Toxin (30 s) besides the fish's own effects. Eat 20 Cooked Lionfish or Fugu
   Rolls -> no Toxin (0.5% each). `/kubejs hand` holding a Pufferfish lists `#creativecommon:toxin/raw`; holding a
   Fugu Roll, `#creativecommon:toxin/cooked`.
+- [ ] **EF-38 Milk and Magic Resistance against Toxin (DF22):** `/effect give @s creativecommon:toxin 30 0`, drink milk
+  -> Toxin, the slowness and the warp stay. `/effect give @s creativecommon:magic_resistance 60 0`, then Toxin I again ->
+  no damage ticks (no hurt flash) while both last; Toxin II (`... toxin 30 1`) under Magic Resistance I -> ticks hurt
+  for less (20% cut).
+- [ ] **EF-39 Toxin and Antidote brewing (DF23):** brewing stand: Potion of Poison II + Fugu Slice -> Potion of Toxin;
+  Potion of Toxin + Fermented Spider Eye -> Antidote (pale green); Awkward Potion + raw Lionfish -> Antidote. Gunpowder
+  and Dragon's Breath give Splash and Lingering forms of both. JEI lists the same brews in Create's Automatic Brewing.
+  Drink a Potion of Toxin -> Toxin I for 30 s.
+- [ ] **EF-40 Antidote cures (DF23):** with Toxin (`/effect give @s creativecommon:toxin 30 0`) and Poison
+  (`/effect give @s minecraft:poison 30 0`), drink an Antidote -> both gone, and the slowness, weakness and warp with them.
+  Throw a Splash Antidote at a poisoned villager -> its Poison is gone. A Lingering Antidote cloud cures a player who
+  walks in.
+- [ ] **EF-41 Toxin from strong mobs (DF26, DF27):** survival, Normal difficulty, no armor. Let a komodo dragon, a
+  centipede (Alex's Mobs, in caves), a box jellyfish and a mimic octopus mimicking a pufferfish (scare it with a fish-eater
+  nearby, or wait for it to puff) each hit you, with `/effect clear @s` between -> each gives Toxin I for 30 s (inventory
+  shows "Toxin" with no level number, 0:30) and no Poison. On Hard the length stays 30 s.
+- [ ] **EF-42 Toxin from weak mobs and the rest (DF26, DF27):** touch a puffed pufferfish, get stung by a lionfish (in
+  water) and bitten by a rattlesnake, `/effect clear @s` between -> each gives Toxin I for 15 s and no Poison (the
+  rattlesnake's Poison III is gone). A cave spider and a bee still give vanilla Poison. A zombie in water next to a
+  pufferfish (puffed) gets neither. A villager next to a puffed pufferfish gets Toxin, not Poison
+  (`/data get entity @e[type=villager,limit=1,sort=nearest] ActiveEffects` lists `creativecommon:toxin`, 300 ticks).
 
 ## 9. History
 

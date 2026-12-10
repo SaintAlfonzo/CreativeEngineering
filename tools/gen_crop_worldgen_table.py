@@ -514,6 +514,8 @@ def load_wild_crops():
     its crops also carry mushroom_spawns.json's rules, keys prefixed 'mushroom_spawns:' and marked '_mushroom': both
     systems share the biome table and the clause rules."""
 	cfg = loads_lenient(WILD_CROPS.read_text())
+	for rule in cfg['crops'].values():
+		rule['_wild'] = True      # rule_never: only wild crop rules skip the season Skylands
 	cfg['biomes'] = loads_lenient(BIOME_TRAITS.read_text())['biomes']
 	if MUSHROOM_SPAWNS.exists():
 		for key, rule in loads_lenient(MUSHROOM_SPAWNS.read_text()).get('rules', {}).items():
@@ -522,8 +524,12 @@ def load_wild_crops():
 
 
 def rule_never(crop):
-	"""Traits that keep a biome out of a rule: none for a mushroom rule in cave mode."""
-	return set() if crop.get('mode') == 'cave' else NEVER
+	"""Traits that keep a biome out of a rule: none for a mushroom rule in cave mode. Wild crop rules (_wild, set by
+	load_wild_crops) also skip the season Skylands (sky_season, DF20): their crops come only from add lists, as in
+	wild_crops.js never()."""
+	if crop.get('mode') == 'cave':
+		return set()
+	return NEVER | {'sky_season'} if crop.get('_wild') else NEVER
 
 
 def clause_matches(traits, clause):

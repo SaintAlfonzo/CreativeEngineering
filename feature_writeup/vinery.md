@@ -150,9 +150,8 @@ Vinery's per-variant flavor lines on grapes and seeds are removed by the pack (Â
 - **Which leaves fruit:** only the "variant" leaves (`can_have_apples` / `can_have_cherries` = true) ever fruit.
   - Saplings pick the variant tree 50% of the time. Worldgen trees come from the same feature files.
   - **Leaves you place never fruit.** Bone meal only works on variant leaves, so it can't turn placed leaves into fruiting ones.
-- **Moving fruiting leaves:** Silk Touch on a variant leaf drops a "Fruiting leaves" item (the tooltip says so). It carries
-  the leaf's fruit state, so placed again it is the same variant, with any fruit still on it, and keeps fruiting.
-  - Silk Touch on plain leaves, and shears on any leaf, drop plain leaves as before. Fruiting and plain leaf items don't stack.
+  - Silk Touch or shears on a variant leaf drop plain leaves, which never fruit when placed: only leaves grown naturally
+    on a tree fruit (owner ruling DF29, 2026-12-09).
 - **Growth:** a variant leaf without fruit has a 40% chance per random tick to grow fruit (about 2.8 min on average).
 - **Picking:** right-click gives 1-3 fruit half the time and exactly 1 otherwise, popped from the clicked face.
   - Cherry leaves have a 1-in-8 chance that the whole drop is rotten cherries instead.
@@ -342,8 +341,7 @@ any more (TODO `alcohol/vineryport #8`).
 - [ ] **VN-15 Savanna light:** savanna seeds under a 1-block roof at night with no torches -> can't be planted.
 - [ ] **VN-16 Bush seed drop:** break a stage-1 bush -> nothing. Break a stage-3 bush -> 1 seed.
 - [ ] **VN-17 Sterilized vine:** shear a jungle grape vine -> it stops ripening and spreading (watch several minutes). Shear again -> it resumes.
-- [ ] **VN-18 Placed leaves:** place apple leaves (survival or creative) and wait -> no apples ever; bone meal does nothing on them. Fruiting leaves on a sapling-grown variant tree regrow apples after picking.
-- [ ] **VN-22 Silk Touch moves fruiting leaves:** break a fruiting apple leaf (with apples) and a cherry leaf on a variant tree with a Silk Touch tool -> each drops one leaves item with a "Fruiting leaves" tooltip; placed by a log, the apple leaf still has its apples and the cherry leaf regrows cherries after picking. Silk Touch on a plain leaf and shears on a fruiting leaf -> plain leaves, no tooltip line.
+- [ ] **VN-18 Placed leaves:** place apple leaves (survival or creative) and wait -> no apples ever; bone meal does nothing on them. Silk-touch a fruiting leaf and place it -> plain leaves, no fruit. Fruiting leaves on a sapling-grown variant tree regrow apples after picking.
 
 **Aging and utility**
 - [ ] **VN-19 Aging:** take a fresh wine and note its potency, then `/time add 1536000` (64 days) -> its tooltip potency is one level higher.
