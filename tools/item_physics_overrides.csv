@@ -5,7 +5,7 @@ minecraft:armor_stand,heavy_wood,R7: sinks and burns
 minecraft:sea_lantern,crystal,prismarine family (R6)
 minecraft:target,packed,hay bale with redstone (R13)
 minecraft:end_crystal,lavaproof,R31: vanilla lavaproof list
-minecraft:ghast_tear,lavaproof,R31: vanilla lavaproof list
+minecraft:ghast_tear,ethereal,"R41: ethereal, skims and survives lava (was lavaproof: R31: vanilla lavaproof list)"
 minecraft:magma_cream,lavaproof,R31: vanilla lavaproof list
 minecraft:shulker_shell,lavaproof,R31: vanilla lavaproof list
 supplementaries:ash,earth,audit: ash is earth
@@ -39,7 +39,7 @@ minecraft:nether_wart_block,packed,floats as before (R13)
 minecraft:warped_wart_block,packed,floats as before (R13)
 minecraft:shroomlight,packed,floats as before (R13)
 minecraft:moss_block,packed,floats as before (R13)
-minecraft:lead,fibre,rope (name hit lead the metal)
+minecraft:lead,fiber,rope (name hit lead the metal)
 minecraft:painting,wood,canvas on a wooden frame: floats as before
 minecraft:bundle,organic,leather: floats as before
 minecraft:flint,crystal,fireproof as before
@@ -87,12 +87,12 @@ minecraft:recovery_compass,metal,R31: compasses sink and are fireproof
 minecraft:elytra,lavaproof_float,"R34: high-tier special, lavaproof; floats as before"
 customizableelytra:customizable_elytra,lavaproof_float,"R34: high-tier special, lavaproof; floats as before"
 customizableelytra:elytra_wing,lavaproof_float,"R34: high-tier special, lavaproof; floats as before"
-alexsmobs:soul_heart,lavaproof_float,"R34: high-tier special, lavaproof; floats as before"
+alexsmobs:soul_heart,ethereal,"R45: ethereal, skims and survives lava (was lavaproof_float: R34: high-tier special, lavaproof; floats as before)"
 alexsmobs:void_worm_eye,lavaproof_float,"R34: high-tier special, lavaproof; floats as before"
 alexsmobs:void_worm_beak,lavaproof_float,"R34: high-tier special, lavaproof; floats as before"
 alexsmobs:guster_eye,lavaproof_float,"R34: high-tier special, lavaproof; floats as before"
 oceanic_delight:elder_guardian_eye,lavaproof_float,"R34: high-tier special, lavaproof; floats as before"
-quark:soul_bead,lavaproof,"R34: high-tier special, lavaproof"
+quark:soul_bead,ethereal,"R45: ethereal, skims and survives lava (was lavaproof: R34: high-tier special, lavaproof)"
 quark:echorang,lavaproof,"R34: high-tier special, lavaproof"
 quark:ancient_tome,lavaproof,"R34: high-tier special, lavaproof"
 xpbook:xp_tome,lavaproof,"R34: high-tier special, lavaproof"
@@ -194,3 +194,17 @@ minecraft:budding_amethyst,gem,"P11, P20: gem block"
 minecraft:diamond_block,gem,"P11, P20: gem block"
 minecraft:emerald_block,gem,"P11, P20: gem block"
 minecraft:lapis_block,gem,"P11, P20: gem block"
+minecraft:phantom_membrane,ethereal,"R41: ethereal, skims and survives lava"
+botania:pixie_dust,ethereal,"R41: ethereal, skims and survives lava"
+botania:mana_powder,ethereal,"R41: ethereal, skims and survives lava"
+botania:mana_string,ethereal,"R41: ethereal, skims and survives lava"
+alexsmobs:halo,ethereal,"R41: ethereal, skims and survives lava"
+alexsmobs:skreecher_soul,ethereal,"R45: ethereal, skims and survives lava"
+botania:life_essence,ethereal,"R45: ethereal, skims and survives lava"
+botania:phantom_ink,ethereal,"R45: ethereal, skims and survives lava"
+endersdelight:ethereal_saffron,ethereal,"R45: ethereal, skims and survives lava"
+waystones:warp_dust,ethereal,"R45: ethereal, skims and survives lava"
+quark:cloud,light_powder,R45: cloud block
+cloudstorage:cloud,light_powder,R45: cloud block
+cloudstorage:static_cloud,light_powder,R45: cloud block
+quark:bottled_cloud,container,R45: like a water bottle

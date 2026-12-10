@@ -275,7 +275,7 @@ replant, hoe area replant, hoe area break. Follow the §2.6 checklist (crops.md 
   Creative Common jar, never while the game runs.
 
 ### Tests
-- **CR-new1 Hemp right-click** (proposed, numbered when queued; was "CR-70", taken by bell peppers): right-click a grown hemp top -> fibre + seeds drop, the bottom stays at full growth and
+- **CR-new1 Hemp right-click** (proposed, numbered when queued; was "CR-70", taken by bell peppers): right-click a grown hemp top -> fiber + seeds drop, the bottom stays at full growth and
   grows a new top. Iron hoe right-click on a row -> every top in the 3x3 harvested.
 - **CR-new2 Grapes on farmland:** red grape seeds on Rich Farmland and Fertile Soil plant and grow; on plain dirt still
   plant (full block); taiga seeds still need podzol / coarse dirt / grass within 4 to grow.

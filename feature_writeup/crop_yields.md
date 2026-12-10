@@ -61,7 +61,7 @@ soil columns are that mean with the soil yield at the default values (section 2.
 | Ender Crop | `ender_crop` | n/a | 1 Ender Pearl, 10% one more | 1 seed, 10% one more (1.1) | 1.10 | out | out | out |
 | Tobacco | `tobacco` | multi | 4 + 1 to 4 Tobacco Leaves (5 to 8) | 1 to 2 seeds (1.57) | 6.71 (base 6.5) | 8.86 | 11.00 | can't grow |
 | Flax (lower half) | `flax` | single | 1 Flax | 1 to 3 seeds (2.14) | 1.00 | 1.33 | 1.66 | can't grow |
-| Hemp (top) | `hemp` | multi | top: 1 to 4 Hemp Fibre (2.88); grown bottom: 1 to 4 (2.5) | 1 seed from each half | 2.88 (base 3) | 3.87 | 4.86 | can't grow |
+| Hemp (top) | `hemp` | multi | top: 1 to 4 Hemp Fiber (2.88); grown bottom: 1 to 4 (2.5) | 1 seed from each half | 2.88 (base 3) | 3.87 | 4.86 | can't grow |
 | Corn (lower half) | `corn` | single | 1 Corn per half (2 per plant) | 1 to 4 seeds per half (2.71) | 1.00 | 1.33 | 1.66 | can't grow |
 | Cave Carrots | `cave_carrots` | multi | 2 to 4 Cave Carrots | (the carrot is the seed) | 3.00 | 3.99 | 4.98 | can't grow |
 | Broccoli | `broccoli` | single | 1 Broccoli | 1 to 4 seeds (2.71) | 1.00 | 1.33 | 1.66 | can't grow |

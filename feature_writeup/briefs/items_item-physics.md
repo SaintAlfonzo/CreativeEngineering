@@ -25,7 +25,7 @@ SRG names. "Verified" means read from one of them.
 
 Build order:
 
-1. **#2 first**: it decides which items skim (foliage, fibre, light_powder) and which float on lava (refractory), so #6
+1. **#2 first**: it decides which items skim (foliage, fiber, light_powder) and which float on lava (refractory), so #6
    reads its tags. #5 rides along (one manual override or the `organic` family).
 2. **#6** in one Creative Common build; **#7** can share that build if its investigation is done by then.
 
@@ -107,7 +107,7 @@ fixes its water and fire behavior through the existing four physics tags. Nothin
 Status **Planned** / Work Creative Common / TODO `items/item-physics #6` (item_physics.md 10)
 
 ### Goal
-Light items (foliage, fibre, light powder) land on water and stay on the surface (dip about 0.1 block, no bob); the
+Light items (foliage, fiber, light powder) land on water and stay on the surface (dip about 0.1 block, no bob); the
 other floaters settle without bobbing forever; items that survive lava float on top of it instead of sinking.
 
 ### Now
@@ -135,7 +135,7 @@ other floaters settle without bobbing forever; items that survive lava float on 
 3. CEConfig `[itemphysic]`: `skimDrag`, `skimSpring`, `skimRestDepth`, `dampedFloat` (bool, default true) with its three,
    `lavaFloat` (bool) with its three; cached `DoubleValue`s (read every item tick). Run the jar once, then copy the toml
    to `configs_edited/root_config/creativeengineering-common.toml`.
-4. KubeJS: fill `physics/skims` from the foliage / fibre / light_powder families (#2) or, if #2 is not in yet, from the
+4. KubeJS: fill `physics/skims` from the foliage / fiber / light_powder families (#2) or, if #2 is not in yet, from the
    leaves / flowers / wool / paper / feathers lines of the floats list, through `global.tags`.
 5. Writeup: item_physics.md 10 (built), 2.1 (third water behavior), 5 (file map).
 

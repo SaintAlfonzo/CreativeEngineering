@@ -62,7 +62,7 @@
 			{ key: 'cotton', block: b.cotton_crop, ripe: { age: '3' }, produce: [i.cotton_boll] },
 			{ key: 'tobacco', block: b.tobacco_crop, ripe: { blockstate: '7' }, produce: [i.tobacco_leafs] },
 			{ key: 'flax', block: b.flax_crop, ripe: { age: '7', half: 'lower' }, produce: [i.flax] },
-			// Fibre drops from the grown bottom and from the top; the pool goes on the top (the part players cut).
+			// Fiber drops from the grown bottom and from the top; the pool goes on the top (the part players cut).
 			{ key: 'hemp', block: b.hemp, ripe: { growth: 'top0' }, produce: [i.hemp_fiber], below: 2 },
 			// Both halves drop corn; the pool goes on the lower half only.
 			{ key: 'corn', block: b.corn_crop, ripe: { age: '7', upper: 'false' }, produce: [i.corn] },

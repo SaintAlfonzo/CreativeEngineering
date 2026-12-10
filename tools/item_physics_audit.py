@@ -73,16 +73,17 @@ FAMILIES = collections.OrderedDict([
 	('organic',    dict(water='float', fire='burn',      note='mob drops: bone, flesh, hide, leather gear, slime, shell, horn; belts (R12, D1)')),
 	('packed',     dict(water='float', fire='burn',      note='storage forms of skim items: bales, sacks, petal blocks (R13, R27)')),
 	('foliage',    dict(water='skim',  fire='burn',      note='leaves, flowers, petals, seeds, grass, saplings, vines')),
-	('fibre',      dict(water='skim',  fire='burn',      note='wool, cloth, string, paper, books, feathers, hats')),
+	('fiber',      dict(water='skim',  fire='burn',      note='wool, cloth, string, paper, books, feathers, hats')),
 	('light_powder', dict(water='skim', fire='burn',     note='flour, sugar, bone meal, sawdust, pollen')),
+	('ethereal',   dict(water='skim',  fire='lavaproof', note='light magic: ectoplasm, phantom membrane, pixie dust, ghast tear, souls (R41, R45)')),
 	('technical',  dict(water='sink',  fire='burn',      note='spawn eggs, debug and creative-only items')),
 	('unclassified', dict(water='sink', fire='burn',     note='no rung matched: listed for the owner (R20)')),
 ])
 # skim families: the physics/skims tag. LAVAPROOF_FAMILIES: survive lava. physics/lava_sinks (P8: heavy lava survivors
 # that dip, then rise and rest on the surface) = the block items of the lavaproof and gem families plus every block item fire
 # resistant by its own code (R29; the netherite block too).
-SKIM_FAMILIES = ('foliage', 'fibre', 'light_powder')
-LAVAPROOF_FAMILIES = ('lavaproof', 'lavaproof_float', 'nether_wood', 'gem')
+SKIM_FAMILIES = ('foliage', 'fiber', 'light_powder', 'ethereal')
+LAVAPROOF_FAMILIES = ('lavaproof', 'lavaproof_float', 'nether_wood', 'gem', 'ethereal')
 
 # ---- P7: which stony and mineral blocks survive lava ------------------------------------------------------
 # Block items: only obsidian (and crying), nether stone (netherrack, basalt, blackstone, nether bricks, quartz blocks),
@@ -159,7 +160,7 @@ TAG_RULES = [
 	('metal',      ['minecraft:music_discs']),
 	('foliage',    ['minecraft:leaves', 'minecraft:saplings', 'minecraft:flowers', 'forge:seeds', 'minecraft:small_flowers',
 					'minecraft:tall_flowers']),
-	('fibre',      ['minecraft:wool', 'forge:wool', 'minecraft:wool_carpets', 'minecraft:beds', 'forge:string',
+	('fiber',      ['minecraft:wool', 'forge:wool', 'minecraft:wool_carpets', 'minecraft:beds', 'forge:string',
 					'minecraft:banners', 'forge:feathers', 'forge:paper', 'forge:books', 'minecraft:candles',
 					'forge:fabric_hemp', 'forge:cloth']),
 	('organic',    ['forge:leather', 'forge:bones', 'forge:slimeballs', 'forge:eggs', 'minecraft:fishes',
@@ -178,7 +179,7 @@ MATERIAL_RULES = {
 	'SAND': 'earth', 'DIRT': 'earth', 'CLAY': 'earth', 'GRASS': 'earth',
 	'ICE': 'ice', 'ICE_SOLID': 'ice', 'SNOW': 'ice', 'TOP_SNOW': 'ice', 'POWDER_SNOW': 'ice',
 	'WOOD': 'wood', 'BAMBOO': 'wood', 'NETHER_WOOD': 'nether_wood',
-	'WOOL': 'fibre', 'CLOTH_DECORATION': 'fibre', 'WEB': 'fibre',
+	'WOOL': 'fiber', 'CLOTH_DECORATION': 'fiber', 'WEB': 'fiber',
 	'PLANT': 'foliage', 'REPLACEABLE_PLANT': 'foliage', 'REPLACEABLE_FIREPROOF_PLANT': 'foliage',
 	'WATER_PLANT': 'foliage', 'REPLACEABLE_WATER_PLANT': 'foliage', 'LEAVES': 'foliage', 'MOSS': 'foliage',
 	'BAMBOO_SAPLING': 'foliage', 'VEGETABLE': 'produce', 'CACTUS': 'produce', 'SPONGE': 'organic', 'EGG': 'organic',
@@ -189,7 +190,7 @@ SOUND_RULES = {
 	'METAL': 'metal', 'COPPER': 'metal', 'ANVIL': 'metal', 'CHAIN': 'metal', 'LANTERN': 'metal',
 	'NETHERITE_BLOCK': 'metal', 'ANCIENT_DEBRIS': 'lavaproof', 'LODESTONE': 'lavaproof',
 	'GLASS': 'glass', 'WOOD': 'wood', 'LADDER': 'wood', 'SCAFFOLDING': 'wood', 'BAMBOO': 'wood',
-	'WOOL': 'fibre', 'CANDLE': 'fibre', 'GRASS': 'foliage', 'CROP': 'produce', 'SAND': 'earth', 'GRAVEL': 'earth',
+	'WOOL': 'fiber', 'CANDLE': 'fiber', 'GRASS': 'foliage', 'CROP': 'produce', 'SAND': 'earth', 'GRAVEL': 'earth',
 	'MUD': 'earth', 'ROOTED_DIRT': 'earth', 'SOUL_SAND': 'earth', 'SOUL_SOIL': 'earth', 'SNOW': 'ice',
 	'AMETHYST': 'crystal', 'MUD_BRICKS': 'masonry', 'PACKED_MUD': 'masonry',
 }
@@ -265,7 +266,7 @@ NAME_RULES = [
 							  'shrimp crab squid tentacle hide leather pelt fur feather slime membrane scale scute '
 							  'shell claw tooth teeth fang horn antler egg eye heart gland sac tongue tail wing beak '
 							  'hoof wax honeycomb silk web coral belt saddle elytra skull head', parts='')),
-	('fibre',      dict(words='wool carpet cloth fabric canvas cotton linen string rope thread twine hemp flax jute '
+	('fiber',      dict(words='wool carpet cloth fabric canvas cotton linen string rope thread twine hemp flax jute '
 							  'sail banner flag curtain rug blanket quilt pillow cushion hammock tapestry bedspread '
 							  'sheet hat cap hood scarf bandana paper book scroll map letter note label ticket '
 							  'envelope parchment candle wick tag ribbon bed present sack bag', parts='')),
@@ -299,7 +300,7 @@ MOD_DEFAULTS = {
 	'lightmanscurrency': 'metal', 'blocky_siege': 'metal', 'immersive_armors': 'metal', 'iron_fishing_rods': 'metal',
 	'create_tweaked_controllers': 'metal', 'create_mechanical_extruder': 'metal', 'littlecontraptions': 'metal',
 	'enderstorage': 'lavaproof', 'dragonloot': 'lavaproof', 'felsic_gear': 'lavaproof',
-	'simplehats': 'fibre', 'comforts': 'fibre', 'bedspreads': 'fibre', 'scholar': 'fibre',
+	'simplehats': 'fiber', 'comforts': 'fiber', 'bedspreads': 'fiber', 'scholar': 'fiber',
 	'fantasyfurniture': 'wood', 'handcrafted': 'wood', 'another_furniture': 'wood',
 	'storagedrawers': 'wood', 'everycomp': 'wood', 'dramaticdoors': 'wood', 'boatload': 'wood', 'astikorcarts': 'wood',
 	'decorative_blocks': 'wood', 'storagedelight': 'wood', 'interiors': 'wood', 'domum_ornamentum': 'wood',
@@ -316,7 +317,7 @@ MOD_DEFAULTS = {
 	'colored_water': 'container', 'ppfluids': 'container', 'splash_milk': 'container', 'potionbundles': 'container',
 	'floralench': 'foliage', 'bushierflowers': 'foliage', 'buzzier_bees': 'organic', 'alexsmobs': 'organic',
 	'alexsabnormalities': 'organic', 'untitledduckmod': 'organic', 'upgrade_aquatic': 'organic',
-	'exposure': 'machine', 'exposure_expanded': 'machine', 'exposure_polaroid': 'fibre', 'exposureextras': 'fibre',
+	'exposure': 'machine', 'exposure_expanded': 'machine', 'exposure_polaroid': 'fiber', 'exposureextras': 'fiber',
 	'geode': 'crystal', 'create_crystal_clear': 'glass', 'glow_ink_plus': 'organic',
 }
 
@@ -333,7 +334,7 @@ MOD_RULINGS = {
 		(r'^manaweave_(helmet|chestplate|leggings|boots)$', 'lavaproof_float'),
 		(r'^((aura|magnet|mana|dodge|mining|pixie|reach|swap|water)_ring|(cloud|lava|blood)_pendant|'
 		 r'(diva|goddess)_charm|itemfinder|monocle|[a-z_]+_rod)$', 'metal'),                  # other baubles and rods
-		(r'^(cosmetic_.*|invisibility_cloak|lexicon|pattern_.*|phantom_ink)$', 'fibre'),
+		(r'^(cosmetic_.*|invisibility_cloak|lexicon|pattern_.*|phantom_ink)$', 'fiber'),
 		(r'^(living_root|black_lotus|blacker_lotus|twig_wand)$', 'foliage'),
 		(r'^virus_.*$', 'organic'),
 		(r'^pebble$', 'earth'),
@@ -343,32 +344,32 @@ MOD_RULINGS = {
 	'powergrid': ('machine', []),
 	'mca': (None, [
 		(r'ring', 'metal'), (r'baby', 'organic'), (r'^bouquet$', 'foliage'),
-		(r'^(blueprint|civil_registry|family_tree)$', 'fibre'), (r'^(comb|whistle|staff_of_life)$', 'wood'),
+		(r'^(blueprint|civil_registry|family_tree)$', 'fiber'), (r'^(comb|whistle|staff_of_life)$', 'wood'),
 	]),
 	'creativeequipment': (None, [(r'stepstool$', 'wood'), (r'^air_brake$', 'lavaproof_float')]),   # Air Brake: dragon gear
-	'yuushya': (None, [(r'_item$', 'technical'), (r'^shimmering_pearl$', 'crystal'), (r'^the_encyclopedia$', 'fibre')]),
+	'yuushya': (None, [(r'_item$', 'technical'), (r'^shimmering_pearl$', 'crystal'), (r'^the_encyclopedia$', 'fiber')]),
 	# R36
 	'refinedstorage': ('machine', []),
 	'projectred_core': ('machine', []), 'projectred_illumination': ('machine', []),
 	'projectred_integration': ('machine', []), 'projectred_fabrication': ('machine', []),
 	'projectred_transmission': ('machine', []),
-	'ae2': ('machine', [(r'paint_ball$', 'organic'), (r'^(guide|[a-z_]*pattern)$', 'fibre'),
+	'ae2': ('machine', [(r'paint_ball$', 'organic'), (r'^(guide|[a-z_]*pattern)$', 'fiber'),
 						(r'^(formation|annihilation)_core$', 'lavaproof')]),                        # cores: R34
-	'pneumaticcraft': ('machine', [(r'^bandage$', 'fibre'), (r'^sourdough$', 'food'), (r'^glycerol$', 'container'),
+	'pneumaticcraft': ('machine', [(r'^bandage$', 'fiber'), (r'^sourdough$', 'food'), (r'^glycerol$', 'container'),
 								   (r'^crop_support$', 'wood'), (r'^spawner_core$', 'lavaproof')]),   # core: R34
-	'securitycraft': ('machine', [(r'^(sc_manual|briefcase)$', 'fibre')]),
-	'itemfilters': ('fibre', []),
+	'securitycraft': ('machine', [(r'^(sc_manual|briefcase)$', 'fiber')]),
+	'itemfilters': ('fiber', []),
 	'littlelogistics': ('metal', []),
-	'immersiveengineering': ('metal', [(r'^(bannerpattern_.*|blueprint|earmuffs|glider)$', 'fibre'),
+	'immersiveengineering': ('metal', [(r'^(bannerpattern_.*|blueprint|earmuffs|glider)$', 'fiber'),
 									   (r'^fake_icon_', 'technical'), (r'^fertilizer$', 'light_powder'),
 									   (r'^graphite_electrode$', 'lavaproof')]),
-	'oldguns': ('metal', [(r'^(long_match|fuse)$', 'fibre'), (r'^gunners_quadrant$', 'wood')]),
+	'oldguns': ('metal', [(r'^(long_match|fuse)$', 'fiber'), (r'^gunners_quadrant$', 'wood')]),
 	'vintageimprovements': ('metal', []),
 	'create_dd': ('metal', [(r'rubber$', 'organic'), (r'^(refined_radiance|chromatic_compound)$', 'crystal')]),
 	'create': (None, [(r'^(refined_radiance|chromatic_compound)$', 'crystal')]),
-	'immersive_armors': (None, [(r'^(heavy|warrior|steampunk)_', 'metal'), (r'^robe_', 'fibre'),
+	'immersive_armors': (None, [(r'^(heavy|warrior|steampunk)_', 'metal'), (r'^robe_', 'fiber'),
 								(r'^(divine|wither)_', 'lavaproof')]),
-	'alexsmobs': ('organic', [(r'dimensional_carver', 'lavaproof'), (r'^(animal_dictionary|falconry_glove.*)$', 'fibre'),
+	'alexsmobs': ('organic', [(r'dimensional_carver', 'lavaproof'), (r'^(animal_dictionary|falconry_glove.*)$', 'fiber'),
 							  (r'^blood_sprayer$', 'container'),
 							  (r'^(void_worm_mandible|skreecher_soul)$', 'lavaproof_float')]),     # R34 relics
 	# Delightful knives by material (R14, R28): fire knives (delightful:fire_knives) and dragon / End metals lavaproof,
@@ -380,13 +381,13 @@ MOD_RULINGS = {
 		(r'_knife$', 'metal'),
 		(r'^matcha$', 'light_powder'),
 	]),
-	'wardrobe': ('fibre', []),
-	'fairylights': ('fibre', []),
+	'wardrobe': ('fiber', []),
+	'fairylights': ('fiber', []),
 	'chalk': ('masonry', []),
-	'redeco': (None, [(r'upholstery$', 'fibre'), (r'^hammer$', 'metal')]),
-	'exposure': (None, [(r'(film|slide)$', 'fibre')]),
-	'exposure_expanded': ('fibre', []),                                 # every leftover is a film or a slide
-	'exposure_polaroid': (None, [(r'(film|slide)$', 'fibre')]),
+	'redeco': (None, [(r'upholstery$', 'fiber'), (r'^hammer$', 'metal')]),
+	'exposure': (None, [(r'(film|slide)$', 'fiber')]),
+	'exposure_expanded': ('fiber', []),                                 # every leftover is a film or a slide
+	'exposure_polaroid': (None, [(r'(film|slide)$', 'fiber')]),
 }
 MOD_RULINGS_RX = {m: (d, [(re.compile(rx), f) for rx, f in rules]) for m, (d, rules) in MOD_RULINGS.items()}
 
@@ -614,7 +615,7 @@ def mod_ruling(item_id):
 
 # R27: storage forms (block items) follow the item they store; a skim content makes them packed (float). Only organic,
 # plant, food and fuel contents carry over: mineral blocks keep their own family (P7: gem and metal blocks burn in lava).
-R27_CONTENT_FAMILIES = ('produce', 'food', 'organic', 'packed', 'foliage', 'fibre', 'light_powder', 'wood', 'nether_wood',
+R27_CONTENT_FAMILIES = ('produce', 'food', 'organic', 'packed', 'foliage', 'fiber', 'light_powder', 'wood', 'nether_wood',
 						'ice', 'explosive', 'fuel', 'container', 'coral', 'sculk')
 STORAGE_WORDS = set('crate crates sack sacks bag bags bale bales basket baskets bundle compressed compacted block'.split())
 
