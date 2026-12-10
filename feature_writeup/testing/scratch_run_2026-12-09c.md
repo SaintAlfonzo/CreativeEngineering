@@ -1,7 +1,7 @@
 <!-- SPDX-License-Identifier: GPL-3.0-only -->
-# Scratch run r1209oxdb: Creative Oxidation fixes after r1209oxd (2026-12-09), queued
+# Scratch run r1209oxdb: Creative Oxidation fixes after r1209oxd (2026-12-09)
 
-Status: prepared, not run (owner, 2026-12-09: queue client testing, do not run). A runner claims RUNNER.md and follows
+Status: finished 2026-12-09 22:20 (owner, 2026-12-09 21:07: execute the client testing); 30 rows LOOK, all for the owner. Queued earlier the same day. A runner claims RUNNER.md and follows
 skill `scratch-test` part B; method as r1209oxd ([scratch_run_2026-12-09.md](scratch_run_2026-12-09.md) sections 2 and 7).
 
 ## 1. Scope
@@ -38,8 +38,53 @@ Creative Engineering 2.0.0 with Creative Oxidation 1.0.0-ce-19.2-11 nested and C
 
 ## 4. Run notes
 
-(none: not run)
+- 2026-12-09 21:09 claim (Creative Oxidation client-test session); preflight: game_jvms empty; 25 GB free; jar in
+  `mods/` nests `creativeoxidation-1.0.0-ce-19.2-11`; `jarstamp.py pending` 1 built jar not installed (Creative Common
+  1.3.0, b44977e20 build), not needed by these rows. Lint: CQ-OXD-CAP 0 E, 34 W (all `stale`: OxidationItemData.java
+  changed 2026-12-09 for R19; generated capture rows, steps unaffected, run as they are); CQ-OXD-JEI 0 E 0 W.
+  Short targeted client run: no perf session (run default 4). World JEI data (`jei_world/*/generated.json`
+  2026-11-20, `tool_pairs.json` 2026-12-05) still has the coin stack: regenerate before CQ-OXD-03 as section 3 says.
+  `check_all.py --fast` exit 0 with 4 FAIL, none from tooling this run uses: `test_lines` (10 off-form test lines,
+  another session's docs), `test_perf_gen` and `test_perf_hooks` (timing measures), `test_rp_ladder` (stale Raspberry
+  Pie generator output); a tree under edit by another session (electrified). Logged for the hand-over; run goes on.
+- 2026-12-09 21:17 client launch: `run_captures.py serve --world oxdcap --xmx 6G` (pid 3055608, log
+  `perf/runs/r1209oxdb/serve.out`), served. Capture game jars: Creative Engineering byte-equal to `mods/` (Oxidation
+  -11); Creative Compat 1.1.0+35b4cefd3 and Common c8478e525 builds, because another session installed newer Common and
+  Compat (b44977e20) into `mods/` at 21:19, after this launch. Capture rows need only Creative Engineering.
+- 2026-12-09 21:22 `qrun.py client ... CQ-OXD-CAP.qb perf/runs/r1209oxdb/r1209oxdb_cap_res --rows` the 27 ids (log
+  `perf/runs/r1209oxdb/qrun_cap.out`).
+- 2026-12-09 22:00 captures done: 27 LOOK, 0 crash, 242 shots, no `cdevtest` error, `capture_drift.py` 0 of 242 over
+  0.2 blocks, no `creativeoxidation` missing-texture line in the client log (`perf/runs/r1209oxdb/client_cap.log`).
+  Pixel count (as r1209oxd): **0 magenta** in all 242 shots; near-black in 36 shots of 8 rows. Hose pulley (CQ-OXD-19)
+  about 290 px each in the exposed and weathered columns only: the dark hole on the back face (dark red in plain,
+  dark green in the aged columns), art, not a black face. Blue copper lamp (CQ-OXD-28) dark in every column including
+  plain: art. CQ-OXD-22, -27, -29 to -31, -44: under 30 px per column. Runner's look, not a verdict: the hose pulley's
+  front face (round port) keeps the plain copper color at weathered and oxidized while its sides age (sheet
+  CQ-OXD-19). Item drain (CQ-OXD-20): framed panel sides at all four stages, no black faces.
+  Shots copied to `test_captures/oxidation_2026-12-09b/shots/`, one sheet per row in
+  `test_captures/oxidation_2026-12-09b/sheets/` (`shot_sheet.py`).
+- 2026-12-09 22:08 `/dumpworldjei` in the capture client (channel `cmd`), dumps copied to `kubejs/exported/world_jei/`
+  (`creativeoxidation` section: no coin), `python3 tools/gen_jei_world.py` (3444 rows, 13 tabs): waxing 18
+  `creativeoxidation` rows (4 + 7 + 7), soaping 7, lightning 3, no coin stack. The generator also rewrote dyeing,
+  soaping, jar, stripping, block growth and grass drops tabs (first rerun since 2026-11-20; 9 files, +14387 -10424):
+  generator output from content changed since, left uncommitted for the owner.
+- 2026-12-09 22:09 client stopped and relaunched (pid 3184048, `serve2.out`): jars byte-equal to `mods/` now (Common
+  and Compat b44977e20), new JEI data copied. `[jei order] definition: 4 types, 46 nodes`, no `bad definition`.
+- 2026-12-09 22:12 `qrun.py client ... CQ-OXD-JEI.qb perf/runs/r1209oxdb/r1209oxdb_jei_res`: 3 LOOK.
+  BF-FIX CQ-OXD-04: search shots showed the world with no JEI overlay (no screen open) -> `do {"screen": "inventory"}`
+  before the searches and `close` after (as other batches); lint clean; rerun LOOK, overlay shown. Text readback:
+  `copper coinstack` n 1 (`createdeco:copper_coinstack` only: no coin variants, R19); `fluid pipe` n 20 with
+  `create:fluid_pipe` repeated (variants); `copper casing` n 13 (plain plus 7 tinted in the shot).
+- 2026-12-09 22:19 client stopped through the driver; game_jvms empty. Shots of the JEI rows in
+  `test_captures/oxidation_2026-12-09b/jei/`.
 
 ## 5. Final verdicts
 
-(none: not run)
+All 30 rows are LOOK, for the owner (shot rows get PASS or FAIL from the owner only). Text facts above.
+
+| ID | Result | Evidence |
+|---|---|---|
+| CQ-OXD-10, -17 to -22, -24 to -35, -37 to -44 (27) | LOOK (owner) | sheets `test_captures/oxidation_2026-12-09b/sheets/`; 0 magenta; near-black only art (notes) |
+| CQ-OXD-04 | LOOK (owner) | shots `jei/CQ-OXD-04_*`; coin search plain only (text); hand step: page the unfiltered list to its end, family last |
+| CQ-OXD-03 | LOOK (owner) | shots `jei/CQ-OXD-03_*` (uses, page 1); hand step: page to Waxing and Scraping, Lightning Conversion, Soap Washing |
+| CQ-OXD-05 | LOOK (owner) | hand step only: WTHIT on the five casings |

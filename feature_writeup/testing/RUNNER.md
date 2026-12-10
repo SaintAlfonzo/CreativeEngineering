@@ -1,12 +1,13 @@
 # Scratch runner claim
 
 One session runs scratch servers or clients at a time (skill `scratch-test`, part B1). Claim this file before
-Updated: 2026-12-09 09:09
+Updated: 2026-12-09 22:22
 State: idle
 Runner: none
 ETA: none
 Phase: none
 Run: none
+Previous: r1209oxdb finished 2026-12-09 22:20: Creative Oxidation client retest, 27 capture rows (242 shots, 0 magenta) + CQ-OXD-03, -04, -05; 30 LOOK (owner), JEI world data regenerated (uncommitted); [scratch_run_2026-12-09c.md](scratch_run_2026-12-09c.md) 4
 Previous: r1209ff finished 2026-12-09 09:05: never-run food and farming rows, server drive 41 steps + reruns (server PASS 118, FAIL 35, BATCH-FAULT 15), client pass 7 launches ended early on dead-player rows and a damaged capture world (client PASS 15, FAIL 42, BATCH-FAULT 64, LOOK 107 owner shots); [scratch_run_2026-12-09b.md](scratch_run_2026-12-09b.md) 8
 Previous: r1209oxd finished 2026-12-09 01:35: Creative Oxidation captures after the art rebuild, CQ-OXD-11 to -16, -20, -23, -44, 76 shots, 9 LOOK (owner), 0 black, 0 magenta (mod-integration #141); [scratch_run_2026-12-09.md](scratch_run_2026-12-09.md) 7
 Previous: r1208oxd fix reruns finished 2026-12-08 23:24: CQ-OXD-11,-14,-15,-16,-23 after the pipe-art fix, CQ-OXD-44 item frames after the item render fix (mod-integration #139, #140); [scratch_run_2026-12-08b.md](scratch_run_2026-12-08b.md) 7

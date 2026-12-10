@@ -303,7 +303,8 @@ P7 (P7c needs P1's ingredient type, P7a with the jar removal in one install) -> 
   sorted right after Storage Delight (placed before unplaced), so it sat near the top; new node option `atEnd` puts it
   after every unplaced item (`jei-ordering #10` merged into `#9`). Rows `mod-integration #122` and `jei-coverage #36`
   closed (owner: fixed in the r1209oxd shots). The large chain item does tint (CQ-OXD-44, small sprite); no change.
-  Client retest queued, not run: [scratch_run_2026-12-09c.md](../testing/scratch_run_2026-12-09c.md).
+  Client retest run 2026-12-09 (r1209oxdb, [scratch_run_2026-12-09c.md](../testing/scratch_run_2026-12-09c.md)): 30 rows
+  LOOK for the owner, sheets in `test_captures/oxidation_2026-12-09b/`.
 
 ## 7. History
 

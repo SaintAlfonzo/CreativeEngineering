@@ -14,6 +14,7 @@
 @pass latest.log `[jei order] definition: 4 types` with no `bad definition`; `fluid pipe` search n counts the plain pipe plus 7 variants (other pipe ids aside); `copper coinstack` search shows only plain coin stacks (R19); LOOK: the last pages of the unfiltered list are the Oxidized Copper family, per item Exposed, Weathered, Oxidized, Waxed, Waxed Exposed, Waxed Weathered, Waxed Oxidized, in the plain items' order; plain copper items where they were
 @fails family not at the end: `atEnd` lost in jei_order.js `_nodes` or PackIngredientOrder Node parse (Key.atEnd); one stack per item: OxidationJEI subtype interpreter not registered; coin variants: an old Creative Oxidation jar (check the nested version)
 do {"wait": "jei"}
+do {"screen": "inventory"}
 do {"jei_search": "fluid pipe"}
 shot jei_fluid_pipe
 do {"jei_search": "copper casing"}
@@ -21,6 +22,7 @@ shot jei_copper_casing
 do {"jei_search": "copper coinstack"}
 shot jei_coinstack
 do {"jei_search": ""}
+do {"screen": "close"}
 look jei_fluid_pipe and jei_copper_casing: plain item plus 7 tinted variants each; jei_coinstack: plain only; then by hand page the unfiltered list to the end: the Oxidized Copper family is last
 
 ## CQ-OXD-03 | JEI: Waxing and Scraping, Lightning Conversion, Soap Washing rows for staged blocks (P8)
