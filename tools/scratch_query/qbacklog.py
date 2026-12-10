@@ -2,9 +2,9 @@
 # SPDX-License-Identifier: GPL-3.0-only
 """Backlog run planner: open TODO rows of some plans -> test ids -> drive steps, cheapest rows cleared first.
 
-    qbacklog.py RUN PLAN [PLAN ...] [--status Testing,In Progress,Bug] [--boot-secs 240] [--row-secs 90]
+    qbacklog.py RUN PLAN [PLAN ...] [--no-plan] [--status Testing,In Progress,Bug] [--boot-secs 240] [--row-secs 90]
 
-PLAN is a todo.csv `plan` value (plan_food_farming.md). A TODO row is taken when its status is in --status and its
+PLAN is a todo.csv `plan` value (plan_food_farming.md); `--no-plan` adds the rows whose `plan` is empty. A TODO row is taken when its status is in --status and its
 `tests` field has an open S or C tier (S, S~, C, C~). Its test ids are read from the row's own fields (tests, log,
 details, change) and from the lines of its linked writeups that name the row (`family #N`). Each id is looked up in the
 row library (qrows.all_files, QROWS_DIR) plus every batch under tools/scratch_query/batches/; superseded and draft rows
@@ -109,7 +109,7 @@ def ids_for(r, cache):
 def main(argv):
 	if len(argv) < 2:
 		sys.exit(__doc__)
-	run, plans = argv[0], [a for a in argv[1:] if a.endswith('.md')]
+	run, plans = argv[0], [a for a in argv[1:] if a.endswith('.md')] + ([''] if '--no-plan' in argv else [])
 	status = set(opt(argv, '--status', 'Testing,In Progress,Bug').split(','))
 	boot, rowdef = float(opt(argv, '--boot-secs', '240')), float(opt(argv, '--row-secs', '90'))
 	out = INST / 'perf/runs' / run / 'backlog'
