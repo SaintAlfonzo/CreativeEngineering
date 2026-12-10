@@ -1,0 +1,255 @@
+# SPDX-License-Identifier: GPL-3.0-only
+# Scratch run r1210pb (2026-12-10), row writer ipdf: dated fixes server rows (plan_dated_fixes.md). The SF-D10 confirms
+# (`generators-and-tests #54`: confirm in this run, the owner rules after) VB-12, NE-17, VN-18, NP-06, and the DF31
+# server check of `decor-and-framed-blocks #7` (Yuushya primitives cut into any other). Rows reused unchanged are listed
+# in reuse_rows.txt. Group A superflat (grass top y -61); own areas at x 22000 + 40 k, z 22000 to 22031.
+# SQ-VB-12, SQ-NP-06 copy the steps of r1205 SQ-VB-47 (FAIL r1209ff: lone stem refused, no leaves on the planted
+# stem) and SQ-NP-02 (never run) at new coordinates; SQ-NE-17 adds the torch, flower and rail half SQ-NE-09 left out.
+# Section prep goldenEggChance 1 only matters to geese; no other row here summons one.
+
+@@section 1
+@@title r1210 dated fixes: SF-D10 confirms and DF31 Yuushya stonecutting
+@@family server/player/food
+@@date 2026-12-10
+@@jars creativebrewing creativedelight creativemagic creativecommon creativedevtools
+@@sources feature_writeup/plan_dated_fixes.md
+@@prep difficulty=normal spawn-monsters=false spawn-animals=true spawn-npcs=true
+@@prep toml loadingprotection-common.toml '"Loading Protection Configuration"' protectionDuration 1
+@@prep toml creativedelight-common.toml incubation goldenEggChance 1
+@@table world
+
+## SQ-VB-12 | Grapevine leaves (SF-D10 confirm): red seeds planted on a stem on dirt grow leaves around it within 4800-9600 ticks
+@feature alcohol_part_b
+@group A
+@commands A: one stem on dirt, red seeds used on it; B: a stem on a stem on dirt, red seeds used on the top one; C (control): a stem placed already planted with red; `/cdevtest tickwarp` 4790 then 4820; count `vinery:grapevine_leaves` in the 5 x 5 around each
+@pass VB-12: no leaves anywhere after 4790 ticks; after 9610 at least one leaf block around A or B (the test's path) and around C; the planted stem reads `leaves_done=true`
+@fails r1209ff (as SQ-VB-47): A refused the seeds (lone stem), B never grew leaves. `PaleStemBlock.useItemOn`: planting needs `hasTrunk` (a stem below) while the leaves are only scheduled when the block below is NOT a stem; `grapevineLeavesEnabled` in vinery-common.toml [blocks]. Owner rules after this confirm (SF-D10)
+@jars creativebrewing
+@code development/creativeBrewing/members/vinery/src/main/java/net/satisfy/vinery/core/block/PaleStemBlock.java development/creativeBrewing/members/vinery/src/main/java/net/satisfy/vinery/core/block/StemBlock.java
+@sources feature_writeup/alcohol_part_b.md
+@from VB-12
+pace 0.5
+> gamerule doMobSpawning false
+> gamerule doDaylightCycle false
+> time set noon
+> weather clear 1000000
+> forceload add 22000 22000 22031 22031
+sleep 2
+> setblock 22004 -61 22004 minecraft:dirt
+> setblock 22004 -60 22004 vinery:grapevine_stem[age=0,grape=none,leaves_done=false,leaves_pending=false]
+> setblock 22014 -61 22004 minecraft:dirt
+> setblock 22014 -60 22004 vinery:grapevine_stem[age=0,grape=none,leaves_done=false,leaves_pending=false]
+> setblock 22014 -59 22004 vinery:grapevine_stem[age=0,grape=none,leaves_done=false,leaves_pending=false]
+> setblock 22024 -61 22004 minecraft:dirt
+> setblock 22024 -60 22004 vinery:grapevine_stem[age=1,grape=red,leaves_done=false,leaves_pending=false]
+> cdevtest use 22004 -60 22004 held=vinery:red_grape_seeds*2 face=up hand=main
+> cdevtest use 22014 -59 22004 held=vinery:red_grape_seeds*2 face=up hand=main
+> cdevtest state 22004 -60 22004
+> cdevtest state 22014 -59 22004
+> cdevtest state 22024 -60 22004
+> cdevtest tickwarp 4790
+waitlog verb=tickwarp end=done 300
+> cdevtest count 22000 -60 22000 22031 -58 22012 vinery:grapevine_leaves
+expect verb=count block=vinery:grapevine_leaves n=0\b
+> cdevtest tickwarp 4820
+waitlog verb=tickwarp end=done 300
+> cdevtest count 22002 -60 22002 22006 -59 22006 vinery:grapevine_leaves
+> cdevtest count 22012 -60 22002 22016 -59 22006 vinery:grapevine_leaves
+> cdevtest count 22022 -60 22002 22026 -59 22006 vinery:grapevine_leaves
+> cdevtest state 22004 -60 22004
+> cdevtest state 22014 -59 22004
+> cdevtest state 22024 -60 22004
+> execute if block 22024 -60 22004 vinery:grapevine_stem[leaves_done=true] run say VBB V12C
+expect \] VBB V12C\s*$
+> execute if block 22004 -60 22004 vinery:grapevine_stem[grape=red,leaves_done=true] run say VBB V12A
+> execute if block 22014 -59 22004 vinery:grapevine_stem[grape=red,leaves_done=true] run say VBB V12B
+expect \] VBB V12[AB]\s*$
+> forceload remove 22000 22000 22031 22031
+reject (\[cdevtest\] .*(done=0|error=)|Unknown (item|block|block type|entity)|Incorrect argument for command|Unknown or incomplete command|That position is not loaded|No player was found)
+look the three count lines after 9610 ticks and the use replies: C (control) shows the leaves mechanism works; A `result=FAIL` = a lone stem refuses seeds; A and B n=0 while C has leaves = planting never schedules the leaves (the r1209ff finding again)
+
+## SQ-VN-18 | Placed apple leaves (SF-D10 confirm): never fruit, bone meal does nothing, a silk-touched fruiting leaf drops plain leaves; fruiting leaves regrow
+@feature vinery
+@group A
+@commands place `vinery:apple_leaves` with `/cdevtest use` (BlockItem path), 200 random ticks, bone meal; break a fruiting leaf with a Silk Touch pickaxe (`keep`), read the dropped item's NBT; a fruiting leaf picked and random-ticked (as SQ-VN-09)
+@pass placed leaves read `can_grow_apples=false`, `has_apples=false` after the ticks and after bone meal (bone meal not used up); the silk-touch drop is `vinery:apple_leaves` with no `BlockStateTag`, so placing it is the first case; the picked fruiting leaf drops apples and is `has_apples=true` again after the ticks
+@fails fruit on placed leaves: `FruitLeavesBlock.getStateForPlacement` (DF29: no fruiting roll); bone meal worked: `isValidBonemealTarget`; a BlockStateTag on the drop: the apple_leaves loot table copies state; no regrowth: `growthChance`, crop seasons (`onCropsGrowPre`)
+@jars creativebrewing
+@code development/creativeBrewing/members/vinery/src/main/java/net/satisfy/foundation/block/FruitLeavesBlock.java development/creativeBrewing/members/vinery/src/main/java/net/satisfy/vinery/core/block/AppleLeavesBlock.java
+@sources feature_writeup/vinery.md
+@from VN-18
+pace 0.3
+> gamerule doDaylightCycle false
+> time set noon
+> forceload add 22040 22000 22071 22031
+sleep 1
+> fill 22040 -60 22000 22071 -55 22031 minecraft:air
+> setblock 22044 -61 22004 minecraft:stone
+> cdevtest use 22044 -61 22004 held=vinery:apple_leaves face=up
+> cdevtest state 22044 -60 22004
+> execute if block 22044 -60 22004 vinery:apple_leaves[can_grow_apples=false,has_apples=false,age=0,persistent=true] run say VN18 PLACED_STATE
+expect \] VN18 PLACED_STATE\s*$
+> cdevtest randomtick 22044 -60 22004 22044 -60 22004 200
+> cdevtest use 22044 -60 22004 held=minecraft:bone_meal*4 face=up
+expect verb=use main=minecraft:bone_meal\*4 off=empty
+> execute if block 22044 -60 22004 vinery:apple_leaves[can_grow_apples=false,has_apples=false,age=0] run say VN18 PLACED_PLAIN
+expect \] VN18 PLACED_PLAIN\s*$
+> setblock 22050 -58 22004 vinery:apple_leaves[persistent=true,can_grow_apples=true,has_apples=true,age=3]
+> cdevtest break 22050 -58 22004 held=minecraft:diamond_pickaxe{Enchantments:[{id:'minecraft:silk_touch',lvl:1s}]} keep
+expect verb=break drops=\S*vinery:apple_leaves:1\b
+> execute as @e[type=minecraft:item,x=22050,y=-58,z=22004,distance=..3] run data get entity @s Item
+expect has the following entity data: .*vinery:apple_leaves
+reject has the following entity data: .*vinery:apple_leaves.*BlockStateTag
+> kill @e[type=minecraft:item,x=22050,y=-58,z=22004,distance=..4]
+> setblock 22060 -58 22004 vinery:apple_leaves[persistent=true,can_grow_apples=true,has_apples=true,age=3]
+> cdevtest use 22060 -58 22004 face=down stand=22060,-61,22004
+> cdevtest items 22060 -58 22004 4
+expect verb=items .*minecraft:apple
+> execute if block 22060 -58 22004 vinery:apple_leaves[has_apples=false] run say VN18 PICKED
+expect \] VN18 PICKED\s*$
+> cdevtest randomtick 22060 -58 22004 22060 -58 22004 60
+> execute if block 22060 -58 22004 vinery:apple_leaves[has_apples=true] run say VN18 REGROWN
+expect \] VN18 REGROWN\s*$
+> fill 22040 -60 22000 22071 -55 22031 minecraft:air
+> forceload remove 22040 22000 22071 22031
+reject (\[cdevtest\] .*(done=0|error=)|Unknown (item|block|block type|entity)|Incorrect argument for command|Unknown or incomplete command|That position is not loaded|No player was found)
+
+## SQ-NP-06 | Smaller frame (SF-D10 confirm): the smallest frame Smaller Nether Portals allows lights by Dark Fire and ruins by flint and steel
+@family server/nether/player
+@feature nether_portal
+@group A
+@commands two 3 x 3 obsidian frames (1 x 1 inside); Flint and Terrasteel on one, flint and steel on the other (bot dnp6)
+@pass NP-06: the first holds 1 portal block; the second none, its 4 side blocks crying obsidian
+@fails PortalFailureHandler's flood fill (1-cell interior) or Smaller Nether Portals' minimum (if 1 x 1 is refused, the next run tries 1 x 2 and notes the minimum)
+@jars creativemagic creativecommon
+@code development/creativeMagic/src/main/java/com/SaintAlfonzo/creativemagic/dimension development/creativeMagic/src/main/java/com/SaintAlfonzo/creativemagic/block/DarkFireBlock.java development/creativeMagic/src/main/java/com/SaintAlfonzo/creativemagic/item/FlintAndTerraSteelItem.java
+@sources feature_writeup/nether_portal.md
+@from NP-06
+pace 0.5
+> gamerule doMobSpawning false
+> forceload add 22080 22000 22111 22031
+sleep 3
+> fill 22080 -61 22000 22111 -61 22031 minecraft:stone
+> fill 22080 -60 22000 22111 -55 22031 minecraft:air
+> fill 22090 -60 22008 22092 -58 22008 minecraft:obsidian
+> setblock 22091 -59 22008 minecraft:air
+> fill 22100 -60 22008 22102 -58 22008 minecraft:obsidian
+> setblock 22101 -59 22008 minecraft:air
+> pbot spawn dnp6 22091.5 -60 22011.5 minecraft:overworld survival
+sleep 5
+> clear dnp6
+> effect clear dnp6
+> cdevtest use 22091 -60 22008 as=dnp6 held=creativemagic:flint_and_terrasteel face=up
+> tp dnp6 22101.5 -60 22011.5
+> cdevtest use 22101 -60 22008 as=dnp6 held=minecraft:flint_and_steel face=up
+sleep 25
+> cdevtest count 22090 -60 22008 22092 -58 22008 imm_ptl_core:nether_portal_block
+expect verb=count block=imm_ptl_core:nether_portal_block n=1\b
+> cdevtest count 22100 -60 22008 22102 -58 22008 minecraft:crying_obsidian
+expect verb=count block=minecraft:crying_obsidian n=4\b
+> cdevtest count 22100 -60 22008 22102 -58 22008 imm_ptl_core:nether_portal_block
+expect verb=count block=imm_ptl_core:nether_portal_block n=0\b
+> pbot remove dnp6
+> fill 22080 -60 22000 22111 -55 22031 minecraft:air
+> forceload remove 22080 22000 22111 22031
+reject (\[cdevtest\] .*(done=0|error=)|Unknown or incomplete command|Incorrect argument for command)
+
+## SQ-NE-17 | Golden egg block (SF-D10 confirm): never on the goose, never replaces a torch, flower or rail (that spot is skipped), falls like sand, drops its loot table
+@family server/entities/farming
+@feature nests
+@group A
+@commands three NoAI geese (lay time 60) on grass, the four cells beside each holding torches, poppies or rails; `tickwarp 200`; then a Golden Egg block set on stone whose stone is removed; `/cdevtest loot` without and with Silk Touch
+@pass every torch, poppy and rail still stands; each goose has one Golden Egg block within 3 blocks and none on its own cell (the test: the decorated spot is skipped, the egg block lands on the next free spot); the set block falls one down; plain loot has gold nuggets and gold ingots and no egg, Silk Touch gives the egg
+@fails egg as an item instead of a block: `GoldenGooseEgg.lay` takes `DropSpot.pickBlock`'s first candidate (a cardinal cell, score 0) and, when that cell is not replaceable (torch, flower, rail), falls back to the item drop instead of trying the next candidate; a decoration replaced: the isReplaceable guard; loot: `loot_tables/blocks/golden_egg.json`. Owner rules after this confirm (SF-D10)
+@jars creativedelight
+@code development/creativeDelight/src/main/java/com/SaintAlfonzo/creativedelight/compat/incubation/goldenegg development/creativeDelight/members/vintage/src/main/java/net/ribs/vintagedelight/block/custom/GoldenEggBlock.java development/creativeDelight/members/vintage/src/main/resources/data/vintagedelight/loot_tables/blocks/golden_egg.json
+@sources feature_writeup/nests.md
+@from NE-17
+pace 0.3
+> gamerule doMobSpawning false
+> gamerule doDaylightCycle false
+> time set noon
+> weather clear 1000000
+> forceload add 22120 22000 22151 22031
+sleep 1
+> fill 22120 -60 22000 22151 -55 22031 minecraft:air
+> fill 22120 -61 22000 22151 -61 22031 minecraft:grass_block
+> kill @e[type=item,x=22120,y=-64,z=22000,dx=31,dy=20,dz=31]
+> setblock 22124 -60 22005 minecraft:torch
+> setblock 22126 -60 22005 minecraft:torch
+> setblock 22125 -60 22004 minecraft:torch
+> setblock 22125 -60 22006 minecraft:torch
+> setblock 22134 -60 22005 minecraft:poppy
+> setblock 22136 -60 22005 minecraft:poppy
+> setblock 22135 -60 22004 minecraft:poppy
+> setblock 22135 -60 22006 minecraft:poppy
+> setblock 22144 -60 22005 minecraft:rail
+> setblock 22146 -60 22005 minecraft:rail
+> setblock 22145 -60 22004 minecraft:rail
+> setblock 22145 -60 22006 minecraft:rail
+> summon untitledduckmod:goose 22125.5 -60 22005.5 {NoAI:1b,PersistenceRequired:1b,gooseEggLayTime:60,Tags:["ne17"]}
+> summon untitledduckmod:goose 22135.5 -60 22005.5 {NoAI:1b,PersistenceRequired:1b,gooseEggLayTime:60,Tags:["ne17"]}
+> summon untitledduckmod:goose 22145.5 -60 22005.5 {NoAI:1b,PersistenceRequired:1b,gooseEggLayTime:60,Tags:["ne17"]}
+sleep 1
+> cdevtest tickwarp 200
+waitlog verb=tickwarp end=done 60
+> execute if block 22124 -60 22005 minecraft:torch if block 22126 -60 22005 minecraft:torch if block 22125 -60 22004 minecraft:torch if block 22125 -60 22006 minecraft:torch run say NE17 TORCHES_KEPT
+> execute if block 22134 -60 22005 minecraft:poppy if block 22136 -60 22005 minecraft:poppy if block 22135 -60 22004 minecraft:poppy if block 22135 -60 22006 minecraft:poppy run say NE17 POPPIES_KEPT
+> execute if block 22144 -60 22005 minecraft:rail if block 22146 -60 22005 minecraft:rail if block 22145 -60 22004 minecraft:rail if block 22145 -60 22006 minecraft:rail run say NE17 RAILS_KEPT
+expect \] NE17 TORCHES_KEPT\s*$
+expect \] NE17 POPPIES_KEPT\s*$
+expect \] NE17 RAILS_KEPT\s*$
+> execute unless block 22125 -60 22005 vintagedelight:golden_egg unless block 22135 -60 22005 vintagedelight:golden_egg unless block 22145 -60 22005 vintagedelight:golden_egg run say NE17 NOT_ON_GOOSE
+expect \] NE17 NOT_ON_GOOSE\s*$
+> cdevtest count 22122 -61 22002 22128 -59 22008 vintagedelight:golden_egg
+> cdevtest count 22132 -61 22002 22138 -59 22008 vintagedelight:golden_egg
+> cdevtest count 22142 -61 22002 22148 -59 22008 vintagedelight:golden_egg
+count verb=count block=vintagedelight:golden_egg n=1\b == 3
+> cdevtest items 22125 -60 22005 4 keep
+> cdevtest items 22135 -60 22005 4 keep
+> cdevtest items 22145 -60 22005 4 keep
+> setblock 22140 -60 22020 minecraft:stone
+> setblock 22140 -59 22020 vintagedelight:golden_egg
+> setblock 22140 -60 22020 minecraft:air
+sleep 2
+> execute if block 22140 -60 22020 vintagedelight:golden_egg if block 22140 -59 22020 minecraft:air run say NE17 FELL
+expect \] NE17 FELL\s*$
+> cdevtest loot 22140 -60 22020 rolls=10
+expect verb=loot state="?vintagedelight:golden_egg.* drops=.*minecraft:gold_ingot:
+expect verb=loot state="?vintagedelight:golden_egg.* drops=.*minecraft:gold_nugget:
+reject verb=loot .*tool=empty rolls=10 drops=.*vintagedelight:golden_egg
+> cdevtest loot 22140 -60 22020 tool=minecraft:diamond_pickaxe{Enchantments:[{id:'minecraft:silk_touch',lvl:1s}]} rolls=1
+expect verb=loot state="?vintagedelight:golden_egg.* drops=.*vintagedelight:golden_egg:1\b
+> kill @e[tag=ne17]
+> kill @e[type=item,x=22120,y=-64,z=22000,dx=31,dy=20,dz=31]
+> fill 22120 -60 22000 22151 -55 22031 minecraft:air
+> forceload remove 22120 22000 22151 22031
+reject (\[cdevtest\] .*(done=0|error=)|Unknown (item|block|block type|entity)|Incorrect argument for command|Unknown or incomplete command|That position is not loaded|No player was found)
+look the three `cdevtest items` reads: a `vintagedelight:golden_egg:1` item beside a goose with n=0 blocks = the item fallback named in @fails (code finding for the owner's ruling, not a batch fault)
+
+## SQ-YMB-09 | Yuushya stonecutter (DF31): each of the 32 primitives cuts into the 31 others, never into itself
+@family server/data/gameplay
+@feature yuushya_modelling
+@group A
+@commands `cdevtest rdetail yuushya:primitive_ max=60`, `rdetail yuushya:cube_0_stonecutting`; `cdevtest uses` on cube_0, chibi_3, triangle_1, anatomy_0_alt; `cdevtest makes yuushya:cube_0`
+@pass 32 stonecutting recipes (31 `primitive_N` plus `cube_0_stonecutting`), each with a 31-item ingredient (3 shown, `/+28`); each of the four primitives is in 31 stonecutting recipes, all shared (no single-item cut left); cube_0 is made by `yuushya:cube_0_stonecutting` only
+@fails fewer recipes or a 32-item ingredient (self-cut): the build's recipe files `data/yuushya/recipes/primitive_*.json`, `cube_0_stonecutting.json` (backportedYuushyaModelling -07; `tools/yuushya_data_check.py`); an `alone=true` line: an old single-input recipe still loaded
+@jars yuushya_modelling
+@code development/backportedYuushyaModelling/src/main/resources/data
+@sources feature_writeup/yuushya_modelling.md
+@from YMB-09
+pace 0.3
+> cdevtest rdetail yuushya:primitive_ max=60
+> cdevtest rdetail yuushya:cube_0_stonecutting
+count \[cdevtest\] verb=rdetail id=yuushya:(primitive_\d+|cube_0_stonecutting) serializer=minecraft:stonecutting result=yuushya:\S+ ingredients=yuushya:\w+/yuushya:\w+/yuushya:\w+/\+28$ == 32
+count \[cdevtest\] verb=rdetail id=yuushya:(primitive_\d+|cube_0_stonecutting) serializer=minecraft:stonecutting == 32
+> cdevtest uses yuushya:cube_0
+> cdevtest uses yuushya:chibi_3
+> cdevtest uses yuushya:triangle_1
+> cdevtest uses yuushya:anatomy_0_alt
+count \[cdevtest\] verb=uses id=\S+ alone=false serializer=minecraft:stonecutting == 124
+reject \[cdevtest\] verb=uses id=\S+ alone=true serializer=minecraft:stonecutting
+> cdevtest makes yuushya:cube_0
+expect \[cdevtest\] verb=makes id=yuushya:cube_0_stonecutting result=yuushya:cube_0\S* serializer=minecraft:stonecutting
+count \[cdevtest\] verb=makes id=\S+ result=yuushya:cube_0\S* serializer=minecraft:stonecutting == 1
+reject (\[cdevtest\] .*(done=0|error=)|Unknown or incomplete command|Incorrect argument for command)

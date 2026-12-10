@@ -65,7 +65,7 @@ import qwatch  # noqa: E402
 SRV_BOOT = 'bash "$INST/tools/creative_labels_test/scratch_server.sh" boot {OUT}'
 SRV_STOP = 'bash "$INST/tools/scratch_query/stop_wait.sh" {OUT}'
 CLI_LAUNCH = ('python3 "$INST/tools/client_capture/run_captures.py" serve --game {GAME} --join 127.0.0.1:{PORT} '
-			  '--ownsrv {SRVPID} {JARARGS}')
+			  '--ownsrv {SRVPID} --xmx ' + os.environ.get('CE_PAIR_XMX', '6G') + ' {JARARGS}')  # 4G never joined (r1209ff); r1210pb
 PREP = 'NOSWAP=1 bash "$INST/tools/scratch_query/prep_srv.sh" {OUT} txp A'
 GAME_DEFAULT = os.path.expanduser("~/.cache/ce_capture/game")
 # refusal text: Forge 1.19.2-43.3.9 strings (see the docstring); client log first, then the disconnect screen texts

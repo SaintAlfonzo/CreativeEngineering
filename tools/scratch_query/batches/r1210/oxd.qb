@@ -1,0 +1,56 @@
+# SPDX-License-Identifier: GPL-3.0-only
+# Scratch run r1210pb (2026-12-10): Creative Oxidation server rows still open on TODO mod-integration #28 (OXD-11).
+# Group A superflat (ground top y -61), own area x 23000-23400 z 23000-23400. Each row forceloads and builds its own area.
+
+@@section 1
+@@title SQ-OXD Creative Oxidation: stage and wax across contraptions and schematics, 2026-12-10 ([plan_creative_oxidation.md](../../../../feature_writeup/old_plans_need_execute/plan_creative_oxidation.md), [creative_oxidation.md](../../../../feature_writeup/creative_oxidation.md) OXD-11; TODO `mod-integration #28`)
+@@family server/blocks/tech
+@@feature creative_oxidation
+@@date 2026-12-10
+@@jars creativeengineering creativedevtools
+@@sources feature_writeup/creative_oxidation.md
+@@code development/creativeEngineering/members/creativeoxidation/src
+@@text
+@@text Creative Engineering 2.0.0 with Creative Oxidation nested (33 targets). A Mechanical Bearing assembles the block on its face when it gets rotation and places it back when the rotation stops (default mode: rotate, place when stopped); the creative motor under each bearing gives 16 rpm.
+@@table
+## SQ-OXD-11 | contraption keeps stage and wax: bearing moves a weathered Fluid Tank and a waxed oxidized Fluid Pipe (OXD-11, first half)
+@group A
+@commands two creative motor + Mechanical Bearing stacks at 23012 and 23016 -60 23012; a weathered Fluid Tank and a waxed oxidized Fluid Pipe on the bearings; motors placed, 3 s, motors removed, 4 s; `execute if block` marks and `cdevtest state`
+@pass OXD11 TANKMOVED and PIPEMOVED (the blocks left the world: assembled); after the stop OXD11 TANKKEPT (`creativeoxidation_stage=weathered,creativeoxidation_waxed=false`) and PIPEKEPT (`oxidized`, `waxed=true`); no cdevtest error
+@fails MOVED missing: the bearing did not assemble (motor or bearing facing, creative motor speed 0); KEPT missing with the block back at another stage: Create's contraption copies only part of the state (StructureBlockInfo kept, the placing path drops the custom properties), see ConversionStage and the BlockBuilder state thread-local in the member
+pace 0.3
+> forceload add 23008 23008 23039 23039
+sleep 1
+> fill 23010 -60 23010 23020 -56 23014 minecraft:air
+> setblock 23012 -59 23012 create:mechanical_bearing[facing=up]
+> setblock 23012 -58 23012 create:fluid_tank[creativeoxidation_stage=weathered]
+> setblock 23016 -59 23012 create:mechanical_bearing[facing=up]
+> setblock 23016 -58 23012 create:fluid_pipe[creativeoxidation_stage=oxidized,creativeoxidation_waxed=true]
+> cdevtest state 23012 -58 23012
+> cdevtest state 23016 -58 23012
+> setblock 23012 -60 23012 create:creative_motor[facing=up]
+> setblock 23016 -60 23012 create:creative_motor[facing=up]
+sleep 3
+> execute if block 23012 -58 23012 minecraft:air run say OXD11 TANKMOVED
+expect \] OXD11 TANKMOVED\s*$
+> execute if block 23016 -58 23012 minecraft:air run say OXD11 PIPEMOVED
+expect \] OXD11 PIPEMOVED\s*$
+> setblock 23012 -60 23012 minecraft:air
+> setblock 23016 -60 23012 minecraft:air
+sleep 4
+> cdevtest state 23012 -58 23012
+> cdevtest state 23016 -58 23012
+> execute if block 23012 -58 23012 create:fluid_tank[creativeoxidation_stage=weathered,creativeoxidation_waxed=false] run say OXD11 TANKKEPT
+expect \] OXD11 TANKKEPT\s*$
+> execute if block 23016 -58 23012 create:fluid_pipe[creativeoxidation_stage=oxidized,creativeoxidation_waxed=true] run say OXD11 PIPEKEPT
+expect \] OXD11 PIPEKEPT\s*$
+reject (\[cdevtest\] .*(done=0|error=)|Unknown (item|block|block type|entity)|Incorrect argument for command|Unknown or incomplete command|That position is not loaded)
+> fill 23010 -60 23010 23020 -56 23014 minecraft:air
+> forceload remove 23008 23008 23039 23039
+
+## SQ-OXD-18 | schematic print keeps stage and wax: a Schematicannon prints waxed pipes (OXD-11, second half)
+@group A
+@commands save a schematic of a waxed exposed Fluid Pipe run and a weathered Copper Casing, load it into a Schematicannon fed with the staged items, print
+@pass printed blocks carry the saved `creativeoxidation_stage` and `creativeoxidation_waxed`
+@fails stage lost on print: the cannon places the item's default state, or takes only a plain item (the staged item NBT not matched); see OxidationItemData and the place restore in the member
+@draft no verb uploads a schematic file or starts a Schematicannon (both go through client packets and the cannon screen); needs a probe that writes schematics/uploaded/<player>/<name>.nbt and sets the cannon running, or the owner's hand check (user_checks.md SQ-OXD-11)

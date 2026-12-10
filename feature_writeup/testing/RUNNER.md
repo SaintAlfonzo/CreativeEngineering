@@ -1,12 +1,13 @@
 # Scratch runner claim
 
 One session runs scratch servers or clients at a time (skill `scratch-test`, part B1). Claim this file before
-Updated: 2026-12-10 01:55
+Updated: 2026-12-10 04:33
 State: idle
-Runner: none
-ETA: none
-Phase: none
+Runner: scratch runner subagent of the orchestrator session (four plan builds, 2026-12-10)
+ETA: -
+Phase: done
 Run: none
+Previous: r1210pb finished 2026-12-10 04:35: four plans' tests (Shocked and electrified, Item physics 3, Dated fixes, Creative Oxidation), drives r1210pb, r1210pbr, r1210pbe + client block; PASS 35, FAIL 13, LOOK 8 owner, BATCH-FAULT 1; client join blocked by creative-brewing #4; [scratch_run_2026-12-10.md](scratch_run_2026-12-10.md) 8
 Previous: r1210ipd finished 2026-12-10 01:50: Item physics 3 step C, one throwaway server: /dumpitemsbymod, /dumptags, /dumpphysics (20,989 items, 228 mods) copied into kubejs/exported/; first boot found the Creative Elements dedicated-server crash (item-physics #24, fixed); world deleted
 Previous: r1209oxdb finished 2026-12-09 22:20: Creative Oxidation client retest, 27 capture rows (242 shots, 0 magenta) + CQ-OXD-03, -04, -05; 30 LOOK (owner), JEI world data regenerated (uncommitted); [scratch_run_2026-12-09c.md](scratch_run_2026-12-09c.md) 4
 Previous: r1209ff finished 2026-12-09 09:05: never-run food and farming rows, server drive 41 steps + reruns (server PASS 118, FAIL 35, BATCH-FAULT 15), client pass 7 launches ended early on dead-player rows and a damaged capture world (client PASS 15, FAIL 42, BATCH-FAULT 64, LOOK 107 owner shots); [scratch_run_2026-12-09b.md](scratch_run_2026-12-09b.md) 8
@@ -32,7 +33,8 @@ Previous: r1129g finished 2026-11-29 03:55: wave 1 gate finish, 8 server rows PA
 Previous: r1126gp finished 2026-11-26 01:07: SQ-CMP-39, -40, SQ-IP-15, CQ-RPS-14, CQ-CMP-37, -41 PASS (scratch_run_2026-11-24.md 10)
 ```
 
-Last run: 2026-12-09 r1209ff DONE (main session, 02:04 to 09:10: plan_scratch_food_farming.md, never-run food and farming rows; server 169 rows + reruns, client 228 rows in 7 launches); [scratch_run_2026-12-09b.md](scratch_run_2026-12-09b.md) 8.
+Last run: 2026-12-10 r1210pb DONE (scratch runner subagent of the plan-build orchestrator, 02:24 to 04:35: four plans' rows; PASS 35, FAIL 13, LOOK 8, BATCH-FAULT 1; findings electrified-blocks #12 to #14, item-physics #25, creative-brewing #4); [scratch_run_2026-12-10.md](scratch_run_2026-12-10.md) 8.
+Run before that: 2026-12-09 r1209ff DONE (main session, 02:04 to 09:10: plan_scratch_food_farming.md, never-run food and farming rows; server 169 rows + reruns, client 228 rows in 7 launches); [scratch_run_2026-12-09b.md](scratch_run_2026-12-09b.md) 8.
 Run before that: 2026-12-06 r1206cs DONE (main session, 17:12 to 22:06: Cold Sweat plan rows, 6 drives + client block; findings temperature #37 to #48, corpses #10, #11, biomes #23, blockrunner #33, mod-integration #127, #128); [scratch_run_2026-12-06c.md](scratch_run_2026-12-06c.md) 8.
 Run before that: 2026-12-06 r1206ps DONE (session creativeengineering2-68, 06:35 to 14:50, performance stress, plan_performance.md): worldgen and per-mod ramps; findings performance-and-server #33, #34, #35; [scratch_run_2026-12-06b.md](scratch_run_2026-12-06b.md) 8.
 Run before that: 2026-12-06 r1206 STOPPED (owner wrap-up 05:05): latest changes 2026-12-04 to -05, 54 rows PASS 39, FAIL 5, BATCH-FAULT 8, LOOK 1; worldgen rows, reruns and client rows deferred, resumable; [scratch_run_2026-12-06.md](scratch_run_2026-12-06.md) section 5.

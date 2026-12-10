@@ -1,0 +1,3 @@
+# Creative Oxidation rows reused for r1210pb (oxd writer, 2026-12-10): file:section:id; lint --rows clean of E.
+# SQ-OXD-15: pair row (qrun.py pair, superflat server + client); W stale only (OxidationItemData changed 2026-12-09 for R19, coin stack; the row uses pipe and casing).
+tools/scratch_query/batches/r1201d/rows/OXD.qb:1:SQ-OXD-15

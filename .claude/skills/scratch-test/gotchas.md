@@ -776,3 +776,5 @@ the removed `feature_writeup/testing/scratch_queue.md` under "World groups" (git
 - (r1208oxd) A `look` teleport can be followed by a drift of a few blocks before the shot (2.5 blocks on CQ-OXD-28):
   repeat the look 2 ticks before `shot`, and check the sidecars with `tools/scratch_query/capture_drift.py BATCH SHOTDIR`.
   `shot NAME hide=hud` keeps the hand and crosshair out (qrun passes the list to the driver's capture).
+- (r1210pb) `qrun.py pair` clients now launch with `--xmx 6G` (`CE_PAIR_XMX` overrides). A pair client that sits at "Connecting to 127.0.0.1" with a silent log has usually been dropped by the server: read the server's `lost connection: Internal Exception` line first (r1210pb: a custom Ingredient without a serializer broke the recipe sync, creative-brewing #4) and stop your own pids; qpair keeps waiting.
+- (r1210pb) NBT of an effect prints `"forge:id": "<effect>"` before `Amplifier`, and `cdevtest break` / `state` replies are unquoted for plain blocks (`before=minecraft:x`, `state=minecraft:air`): write `\"?` and order-free lookaheads.

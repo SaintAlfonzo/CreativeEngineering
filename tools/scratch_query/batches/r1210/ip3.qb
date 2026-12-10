@@ -1,0 +1,198 @@
+# SPDX-License-Identifier: GPL-3.0-only
+# Scratch run r1210pb (2026-12-10), row writer ipdf: item physics 3 server rows (plan_item_physics_3.md, item_physics.md
+# IP-58 to IP-61, IP-63 server half). Group A superflat (grass top y -61). Each row loads its own strip at
+# x 21000 + 40 k, z 21000 to 21014: a 3 deep water pool (y -63 to -61, surface about -60.11), a 3 deep lava pool
+# (same depth), fire on netherrack (fire at y -60) and, where needed, a lit campfire at y -60. Items are summoned
+# over each and read 8 s later: floats = inside y -60.5 to -59.9, sinks = inside y -63.05 to -62.55, fire and
+# campfire reads with `cdevtest items X -60 Z 2 keep` (format as r1206/ip2.qb, real replies there).
+# IP-61's audit half (`item_physics_audit.py --check`) is offline and rewrites tracked outputs, so it is not a row
+# step: run 2026-12-10 by the row writer, exit 1 with 13 unclassified items (plan Q5) and nothing else.
+
+@@section 1
+@@title r1210 item physics 3 (families fiber, ethereal, clouds, long tail; dedicated server boot)
+@@family server/entities/gameplay
+@@feature item_physics
+@@phase server
+@@date 2026-12-10
+@@jars creativecompat creativeelements
+@@sources feature_writeup/item_physics.md feature_writeup/plan_item_physics_3.md
+@@code kubejs/data/creativecompat/tags/items/physics kubejs/data/creativeelements/kubejs/tags/item_physics_tags.js tools/item_physics_overrides.csv development/creativeElements/src/main/java/com/SaintAlfonzo/creativeelements/itemphysic development/creativeElements/src/main/java/com/SaintAlfonzo/creativeelements/compat/jei/BurnRows.java
+@@table world
+
+## SQ-IP-58 | Fiber family: the tag is spelled fiber and holds white wool, fibre is empty; white wool floats on water and burns in fire
+@group A
+@commands `cdevtest tag item creativecompat:physics/family/fiber` and `.../fibre`, `cdevtest tagsof minecraft:white_wool`; white wool summoned over water and into fire
+@pass fiber tag lists minecraft:white_wool, fibre tag n=0; white wool's item tags name physics/family/fiber, never fibre; the water wool rests at the surface after 8 s; the fire wool is gone
+@fails R39 rename missed a file: item_physics_audit.py family names, generated tags under kubejs/data/creativecompat/tags/items/physics/family, item_physics_tags.js
+@from IP-58
+pace 0.3
+> cdevtest tag item creativecompat:physics/family/fiber
+expect \[cdevtest\] verb=tag kind=item tag=creativecompat:physics/family/fiber n=[1-9]\d* ids=(\S*,)?minecraft:white_wool(,|$)
+> cdevtest tag item creativecompat:physics/family/fibre
+expect \[cdevtest\] verb=tag kind=item tag=creativecompat:physics/family/fibre n=0 ids=-
+> cdevtest tagsof minecraft:white_wool
+expect \[cdevtest\] verb=tagsof id=minecraft:white_wool .*item_tags=\S*creativecompat:physics/family/fiber\b
+reject \[cdevtest\] verb=tagsof id=minecraft:white_wool .*item_tags=\S*physics/family/fibre\b
+> forceload add 20998 20998 21034 21014
+sleep 2
+> gamerule doFireTick false
+> fill 20999 -64 20999 21033 -55 21013 minecraft:air
+> fill 20999 -65 20999 21033 -61 21013 minecraft:stone
+> fill 21002 -63 21001 21004 -61 21003 minecraft:water
+> setblock 21010 -61 21002 minecraft:netherrack
+> setblock 21010 -60 21002 minecraft:fire
+sleep 1
+> summon minecraft:item 21003.5 -59 21002.5 {Tags:["f58w"],PickupDelay:32767,Item:{id:"minecraft:white_wool",Count:1b}}
+> summon minecraft:item 21010.5 -59.9 21002.5 {Tags:["f58f"],PickupDelay:32767,Item:{id:"minecraft:white_wool",Count:1b}}
+sleep 8
+> execute as @e[tag=f58w] at @s if entity @s[y=-60.5,dy=0.6] run say IP3 F58 wool floats
+> execute unless entity @e[tag=f58f] run say IP3 F58 wool burned
+expect \] IP3 F58 wool floats$
+expect \] IP3 F58 wool burned$
+> kill @e[type=minecraft:item,x=20998,y=-66,z=20998,dx=36,dy=12,dz=16]
+> gamerule doFireTick true
+> forceload remove 20998 20998 21034 21014
+reject (\[cdevtest\] .*(done=0|error=)|Unknown (item|block|entity)|Incorrect argument for command|Unknown or incomplete command|That position is not loaded|No player was found)
+
+## SQ-IP-59 | Ethereal: a ghast tear and a phantom membrane float on water, survive a campfire, survive lava at its surface
+@group A
+@commands ghast tear and phantom membrane summoned over water, onto a lit campfire and over 3 deep lava; reads after 8 s
+@pass both water items at the surface; the campfire read lists both items; both lava items at the lava surface (y -60.5 to -59.9)
+@fails R41 / R45 ethereal family (skims, lavaproof): tools/item_physics_overrides.csv rows, physics/family/ethereal.json, the skim + lavaproof pair in Creative Elements itemphysic
+@from IP-59
+pace 0.3
+> forceload add 21038 20998 21074 21014
+sleep 2
+> gamerule doFireTick false
+> fill 21039 -64 20999 21073 -55 21013 minecraft:air
+> fill 21039 -65 20999 21073 -61 21013 minecraft:stone
+> fill 21042 -63 21001 21044 -61 21003 minecraft:water
+> fill 21042 -63 21007 21044 -61 21009 minecraft:water
+> setblock 21050 -60 21002 minecraft:campfire[lit=true]
+> fill 21056 -63 21001 21062 -61 21003 minecraft:lava
+sleep 1
+> summon minecraft:item 21043.5 -59 21002.5 {Tags:["e59tw"],PickupDelay:32767,Item:{id:"minecraft:ghast_tear",Count:1b}}
+> summon minecraft:item 21043.5 -59 21008.5 {Tags:["e59mw"],PickupDelay:32767,Item:{id:"minecraft:phantom_membrane",Count:1b}}
+> summon minecraft:item 21050.5 -59.5 21002.5 {Tags:["e59c"],PickupDelay:32767,Item:{id:"minecraft:ghast_tear",Count:1b}}
+> summon minecraft:item 21050.5 -59.5 21002.5 {Tags:["e59c"],PickupDelay:32767,Item:{id:"minecraft:phantom_membrane",Count:1b}}
+> summon minecraft:item 21057.5 -59 21002.5 {Tags:["e59tl"],PickupDelay:32767,Item:{id:"minecraft:ghast_tear",Count:1b}}
+> summon minecraft:item 21061.5 -59 21002.5 {Tags:["e59ml"],PickupDelay:32767,Item:{id:"minecraft:phantom_membrane",Count:1b}}
+sleep 8
+> execute as @e[tag=e59tw] at @s if entity @s[y=-60.5,dy=0.6] run say IP3 E59 tear floats
+> execute as @e[tag=e59mw] at @s if entity @s[y=-60.5,dy=0.6] run say IP3 E59 membrane floats
+> cdevtest items 21050 -60 21002 2 keep
+> say IPR E59campfire read
+> execute as @e[tag=e59tl] at @s if entity @s[y=-60.5,dy=0.6] run say IP3 E59 tear on the lava
+> execute as @e[tag=e59ml] at @s if entity @s[y=-60.5,dy=0.6] run say IP3 E59 membrane on the lava
+expect \] IP3 E59 tear floats$
+expect \] IP3 E59 membrane floats$
+expect \[cdevtest\] verb=items items=minecraft:ghast_tear:1,minecraft:phantom_membrane:1 stacks=
+expect \] IP3 E59 tear on the lava$
+expect \] IP3 E59 membrane on the lava$
+> kill @e[type=minecraft:item,x=21038,y=-66,z=20998,dx=36,dy=12,dz=16]
+> gamerule doFireTick true
+> forceload remove 21038 20998 21074 21014
+reject (\[cdevtest\] .*(done=0|error=)|Unknown (item|block|entity)|Incorrect argument for command|Unknown or incomplete command|That position is not loaded|No player was found)
+
+## SQ-IP-60 | Clouds: a Quark cloud floats on water and burns in fire; a bottled cloud sinks in water and survives fire
+@group A
+@commands quark:cloud and quark:bottled_cloud summoned over two water pools and into two fires; reads after 8 s
+@pass cloud at the water surface and gone from its fire; bottled cloud at the pool bottom (y -63.05 to -62.55) and still in its fire (items read)
+@fails R45 override rows (quark:cloud light_powder, quark:bottled_cloud container) in tools/item_physics_overrides.csv and the generated family tags
+@from IP-60
+pace 0.3
+> forceload add 21078 20998 21114 21014
+sleep 2
+> gamerule doFireTick false
+> fill 21079 -64 20999 21113 -55 21013 minecraft:air
+> fill 21079 -65 20999 21113 -61 21013 minecraft:stone
+> fill 21082 -63 21001 21084 -61 21003 minecraft:water
+> fill 21088 -63 21001 21090 -61 21003 minecraft:water
+> setblock 21096 -61 21002 minecraft:netherrack
+> setblock 21096 -60 21002 minecraft:fire
+> setblock 21102 -61 21002 minecraft:netherrack
+> setblock 21102 -60 21002 minecraft:fire
+sleep 1
+> summon minecraft:item 21083.5 -59 21002.5 {Tags:["c60w"],PickupDelay:32767,Item:{id:"quark:cloud",Count:1b}}
+> summon minecraft:item 21089.5 -59 21002.5 {Tags:["b60w"],PickupDelay:32767,Item:{id:"quark:bottled_cloud",Count:1b}}
+> summon minecraft:item 21096.5 -59.9 21002.5 {Tags:["c60f"],PickupDelay:32767,Item:{id:"quark:cloud",Count:1b}}
+> summon minecraft:item 21102.5 -59.9 21002.5 {Tags:["b60f"],PickupDelay:32767,Item:{id:"quark:bottled_cloud",Count:1b}}
+sleep 8
+> execute as @e[tag=c60w] at @s if entity @s[y=-60.5,dy=0.6] run say IP3 C60 cloud floats
+> execute unless entity @e[tag=c60f] run say IP3 C60 cloud burned
+> data get entity @e[tag=b60w,limit=1] Pos[1]
+> execute as @e[tag=b60w] at @s if entity @s[y=-63.05,dy=0.5] run say IP3 C60 bottled cloud sank
+> cdevtest items 21102 -60 21002 2 keep
+> say IPR C60bottlefire read
+expect \] IP3 C60 cloud floats$
+expect \] IP3 C60 cloud burned$
+expect \] IP3 C60 bottled cloud sank$
+expect \[cdevtest\] verb=items items=quark:bottled_cloud:1 stacks=
+> kill @e[type=minecraft:item,x=21078,y=-66,z=20998,dx=36,dy=12,dz=16]
+> gamerule doFireTick true
+> forceload remove 21078 20998 21114 21014
+reject (\[cdevtest\] .*(done=0|error=)|Unknown (item|block|entity)|Incorrect argument for command|Unknown or incomplete command|That position is not loaded|No player was found)
+
+## SQ-IP-61 | Long tail: worldshaper and wand of symmetry survive lava; Handcrafted hammer floats; FTB Quests loot crate sinks; Etched boombox survives fire
+@group A
+@commands create:handheld_worldshaper and create:wand_of_symmetry over 3 deep lava; handcrafted:hammer and ftbquests:lootcrate over two water pools; etched:boombox into fire; reads after 8 s
+@pass both lava items still exist; hammer at the water surface; loot crate at the pool bottom; the fire read lists etched:boombox:1. The audit half (`item_physics_audit.py --check` lists only the Q5 items) is offline, see the file header
+@fails R40 long-tail override rows (tools/item_physics_overrides.csv: lavaproof, wood, technical, machine) or the generated family tags
+@from IP-61
+pace 0.3
+> forceload add 21118 20998 21154 21014
+sleep 2
+> gamerule doFireTick false
+> fill 21119 -64 20999 21153 -55 21013 minecraft:air
+> fill 21119 -65 20999 21153 -61 21013 minecraft:stone
+> fill 21122 -63 21001 21128 -61 21003 minecraft:lava
+> fill 21134 -63 21001 21136 -61 21003 minecraft:water
+> fill 21140 -63 21001 21142 -61 21003 minecraft:water
+> setblock 21148 -61 21002 minecraft:netherrack
+> setblock 21148 -60 21002 minecraft:fire
+sleep 1
+> summon minecraft:item 21123.5 -59 21002.5 {Tags:["l61ws"],PickupDelay:32767,Item:{id:"create:handheld_worldshaper",Count:1b}}
+> summon minecraft:item 21127.5 -59 21002.5 {Tags:["l61wd"],PickupDelay:32767,Item:{id:"create:wand_of_symmetry",Count:1b}}
+> summon minecraft:item 21135.5 -59 21002.5 {Tags:["l61hm"],PickupDelay:32767,Item:{id:"handcrafted:hammer",Count:1b}}
+> summon minecraft:item 21141.5 -59 21002.5 {Tags:["l61lc"],PickupDelay:32767,Item:{id:"ftbquests:lootcrate",Count:1b}}
+> summon minecraft:item 21148.5 -59.9 21002.5 {Tags:["l61bb"],PickupDelay:32767,Item:{id:"etched:boombox",Count:1b}}
+sleep 8
+> execute if entity @e[tag=l61ws] run say IP3 L61 worldshaper kept
+> execute if entity @e[tag=l61wd] run say IP3 L61 wand kept
+> execute as @e[tag=l61hm] at @s if entity @s[y=-60.5,dy=0.6] run say IP3 L61 hammer floats
+> data get entity @e[tag=l61lc,limit=1] Pos[1]
+> data get entity @e[tag=l61hm,limit=1] Pos[1]
+> execute as @e[tag=l61lc] at @s if entity @s[y=-63.05,dy=0.5] run say IP3 L61 loot crate sank
+> cdevtest items 21148 -60 21002 2 keep
+> say IPR L61boomboxfire read
+expect \] IP3 L61 worldshaper kept$
+expect \] IP3 L61 wand kept$
+expect \] IP3 L61 hammer floats$
+expect \] IP3 L61 loot crate sank$
+expect \[cdevtest\] verb=items items=etched:boombox:1 stacks=
+> kill @e[type=minecraft:item,x=21118,y=-66,z=20998,dx=36,dy=12,dz=16]
+> gamerule doFireTick true
+> forceload remove 21118 20998 21154 21014
+reject (\[cdevtest\] .*(done=0|error=)|Unknown (item|block|entity)|Incorrect argument for command|Unknown or incomplete command|That position is not loaded|No player was found)
+
+## SQ-IP-63 | Dedicated server boot with Creative Elements: Done, no invalid dist, removed mods absent
+@family server/load/gameplay
+@group A
+@commands boot checks; `cdevtest reg item` and `reg block` for the dimpaintings, witchmobility and domum_ornamentum namespaces; `cdevtest reg effect` for creativeelements; mods/ listing in the shell file
+@pass boot reached `Done (`; no ERROR or FATAL line naming Creative Elements; n=0 items and blocks in the three removed namespaces; Creative Elements effects registered (n 1 or more). LOOK: the shell file's `invalid dist DEDICATED_SERVER` class counts match the r1209ffr2 baseline (Flywheel CrumblingRenderer 2, PoseStack 30, HumanoidModel 12, HumanoidModel$ArmPose 8, ClientLevel 2, AbstractClientPlayer 15, RenderType 4; every boot prints these, so the line itself is not a fail) and name no creativeelements class
+@fails an Elements ERROR or a new class in the invalid dist counts: a client class reached from common code in Creative Elements (item-physics #24: the JEI Burning rows provider must be client only); removed namespaces present: a jar back in mods/ (jar_archive/removed holds them)
+@from IP-63
+bootexpect Done \(
+# every boot prints 'Attempted to load class ... for invalid dist DEDICATED_SERVER' for 7 client classes (r1209ffr2: ClientLevel included), so the
+# test's literal check cannot be a reject; the row rejects Creative Elements errors and lists the class counts for the look
+bootreject ^(?=.*/(ERROR|FATAL)\]).*([Cc]reative ?[Ee]lements|creativeelements)
+> cdevtest reg item ^(dimpaintings|witchmobility|domum_ornamentum):
+> cdevtest reg block ^(dimpaintings|witchmobility|domum_ornamentum):
+> cdevtest reg effect ^creativeelements:
+expect \[cdevtest\] verb=reg kind=item regex=\S+ n=0$
+expect \[cdevtest\] verb=reg kind=block regex=\S+ n=0$
+expect \[cdevtest\] verb=reg kind=effect regex=\S+ n=[1-9]\d*$
+shell ls mods | grep -iE 'dimensional|dimpaint|witchmobility|domum' || echo "no removed jar in mods/"
+shell grep -a 'invalid dist DEDICATED_SERVER' logs/latest.log | sed -E 's/.*load class ([^ ]+) for.*/\1/' | sort | uniq -c; true
+look IP-63: invalid dist class counts in the shell file against the baseline in @pass (a new class or more ClientLevel lines = item-physics #24 again)
+reject (\[cdevtest\] .*(done=0|error=)|Unknown or incomplete command|Incorrect argument for command)
