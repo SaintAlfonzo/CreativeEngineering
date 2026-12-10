@@ -41,10 +41,11 @@ the removed `feature_writeup/testing/scratch_queue.md` under "World groups" (git
 - prep_srv's SWAPS table has to follow jar renames: after the 2026-11-04 Common swap the `creativeengineering-*` glob is
   the Engineering jar. Rows pick the newest build jar per project (`newest()`); read the `swap:` lines before booting
   (r1106cbb).
-- Power Grid: prep_srv.sh drops any `backportedPowerGrid-*.jar` unless PGJAR names one (2026-11-13: the -17 jar sat in the
-  instance `mods/` with no mod_sides.md row). PGJAR before r1115 needed an absolute path; a relative one silently booted
-  without Power Grid (a client with Power Grid then crashes on join). prep_srv.sh now resolves it and prints "PGJAR NOT
-  FOUND".
+- Power Grid: since 2026-12-10 prep_srv.sh KEEPS the installed `mods/backportedPowerGrid-*.jar` (a 'both' mod_sides.md
+  row since 2026-11-16) and prints "power grid: kept ...". Before, it dropped it unless PGJAR named one, and a `qrun.py
+  pair` client (which has it) crashed on join with `Registry entry not present: powergrid:thermometer` (r1210pb3).
+  PGJAR=<path> replaces it, PGJAR=1 takes the newest build jar, PGJAR=0 boots without it; a pair matrix case that wants
+  the mismatch uses `srv_drop`. PGJAR paths resolve against the instance root ("PGJAR NOT FOUND" when missing).
 - No server boots without Creative Compat: 8 own jars, Devtools included, declare it mandatory (FML refuses at once)
   (r1116). The full pack cannot boot without Creative Delight (Farmer's Delight is nested in it), so a jar-out row for
   CD, Calendar or Compat belongs on the port chain, not the full pack (r1106spfx).
