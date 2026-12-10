@@ -1,0 +1,5 @@
+{
+  "_comment": "Overrides the rule Separated Leaves ships for Biomes O' Plenty: the pack registers only the Visceral Heap blocks of BOP (Creative Worldgen containment), so the BOP leaves named there do not exist and each logged a boot ERROR.",
+  "leaves": [],
+  "logs": []
+}

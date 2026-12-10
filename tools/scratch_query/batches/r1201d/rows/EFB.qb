@@ -585,10 +585,11 @@ look the `stilts` lines: water under the hut (and under the mangrove tower when 
 @phase long
 @group B
 @commands desert square with Philip's ruins and villages (`/locate biome minecraft:desert`; `/place structure philipsruins:ancient_ruins` twice on sand), Chunky r 300; `/cdevtest under` tiles; `/cdevtest count <box> minecraft:grass` and `minecraft:tall_grass` over each probed box
-@pass `foreign: none` on every start that is not in `ground_match/exempt` (base earth is sand / sandstone, no grass block or dirt in the bottom 3 layers); no grass plants standing on sand (`count` 0 or on `minecraft:grass_block` only)
+@pass `foreign: none` on every start that is not in `ground_match/exempt` (base earth is sand / sandstone, no grass block or dirt in the bottom 3 layers); the two placed ruins add no grass plant standing on sand: grass and tall grass on sand in the probed boxes after `/place` is not above the count before it (the shell line prints both)
+# 2026-12-09 (earth-fill #1): the boxes reach natural Terralith lush_desert / desert_oasis ground, whose own grass stands on sand (r1203d, r1204e: 17 on sand, not GroundMatch), so the row compares the boxes before and after the placement instead of rejecting any grass on sand. towns_and_towers pillager_outpost_oriental is excepted from foreign: its base_plate template holds 55 gravel in its bottom layer, the template's own (ruling DF3 keeps template gravel)
 @fails grass or dirt under a desert ruin: ground match did not see the chunk as non-native (`nativeShare`, sampling skipped columns under pieces), note the ring counts
 @absent philipsruins:ancient_ruins (structure ids: listed in kubejs/exported/structures.json worldgen, not in the registry dump)
-@reviewed 2026-11-20
+@reviewed 2026-12-09
 shell grep -cE "nearest minecraft:desert is at|Could not find" logs/latest.log > ../efb_loc_ds.n || true
 > execute positioned 0 70 0 run locate biome minecraft:desert
 shell n=$(cat ../efb_loc_ds.n 2>/dev/null || echo 0); for i in $(seq 600); do [ "$(grep -cE "nearest minecraft:desert is at|Could not find" logs/latest.log)" -gt "$n" ] && exit 0; sleep 1; done; echo "no new line /nearest minecraft:desert is at|Could not find/ in 600 s"; exit 1
@@ -603,17 +604,23 @@ shell n=$(cat ../efb_ck_ds.n 2>/dev/null || echo 0); for i in $(seq 1800); do [ 
 > forceload add {DS1+52} {DS3-48} {DS1+148} {DS3+48}
 > forceload add {DS1-148} {DS3+52} {DS1-52} {DS3+148}
 sleep 15
+> say EFB08 before
+> cdevtest count {DS1+60} 60 {DS3-40} {DS1+140} 98 {DS3+40} minecraft:grass
+> cdevtest count {DS1+60} 60 {DS3-40} {DS1+140} 98 {DS3+40} minecraft:tall_grass
+> cdevtest count {DS1-140} 60 {DS3+60} {DS1-60} 98 {DS3+140} minecraft:grass
+> cdevtest count {DS1-140} 60 {DS3+60} {DS1-60} 98 {DS3+140} minecraft:tall_grass
 > place structure philipsruins:ancient_ruins {DS1+100} 70 {DS3}
 > place structure philipsruins:ancient_ruins {DS1-100} 70 {DS3+100}
 sleep 10
+> say EFB08 after
 > cdevtest count {DS1+60} 60 {DS3-40} {DS1+140} 98 {DS3+40} minecraft:grass
 > cdevtest count {DS1+60} 60 {DS3-40} {DS1+140} 98 {DS3+40} minecraft:tall_grass
 > cdevtest count {DS1-140} 60 {DS3+60} {DS1-60} 98 {DS3+140} minecraft:grass
 > cdevtest count {DS1-140} 60 {DS3+60} {DS1-60} 98 {DS3+140} minecraft:tall_grass
 > forceload remove {DS1+52} {DS3-48} {DS1+148} {DS3+48}
 > forceload remove {DS1-148} {DS3+52} {DS1-52} {DS3+148}
-count \[cdevtest\] verb=count block=minecraft:(tall_)?grass n=\d+ >= 4
-reject \[cdevtest\] verb=count block=minecraft:(tall_)?grass n=\d+ on=\S*minecraft:(red_)?sand:
+count \[cdevtest\] verb=count block=minecraft:(tall_)?grass n=\d+ >= 8
+shell python3 -I -c 'import re,sys; t=open("logs/latest.log",errors="replace").read(); t=t[t.rfind("[Server] EFB08 before"):]; a,b=t.split("[Server] EFB08 after",1); f=lambda s: sum(int(v) for o in re.findall(r"verb=count block=minecraft:(?:tall_)?grass n=\d+ on=(\S+)",s) for k,v in re.findall(r"([\w:]+):(\d+)",o) if k in ("minecraft:sand","minecraft:red_sand")); print("grass on sand before",f(a),"after",f(b)); sys.exit(1 if f(b)>f(a) else 0)'
 reject \[cdevtest\] verb=count .*done=0
 > forceload add {DS1-296} {DS3-296} {DS1-104} {DS3-104}
 sleep 15
@@ -653,7 +660,7 @@ sleep 15
 > forceload remove {DS1+104} {DS3+104} {DS1+296} {DS3+296}
 count \[cdevtest\] verb=under done=1 >= 9
 reject \[cdevtest\] verb=under .*done=0
-shell python3 -I $INST/tools/scratch_query/efb_judge.py under logs/latest.log --box {DS1-304} {DS3-304} {DS1+304} {DS3+304} --except 'mineshaft|stronghold|ancient_city|buried_treasure|monument|shipwreck|ocean_ruin|sunken_ruin_cluster|underwater|fortress|dungeon|trial|catacomb|cave|ratatouilles|squids|mansion|balloon|sky|meteorite|ship|[^c]raft|village_ocean|outpost_ocean|wreckage|sushis|voyager|underground|subterrestrial' --fail foreign
+shell python3 -I $INST/tools/scratch_query/efb_judge.py under logs/latest.log --box {DS1-304} {DS3-304} {DS1+304} {DS3+304} --except 'mineshaft|stronghold|ancient_city|buried_treasure|monument|shipwreck|ocean_ruin|sunken_ruin_cluster|underwater|fortress|dungeon|trial|catacomb|cave|pillager_outpost_oriental|ratatouilles|squids|mansion|balloon|sky|meteorite|ship|[^c]raft|village_ocean|outpost_ocean|wreckage|sushis|voyager|underground|subterrestrial' --fail foreign
 ## SQ-EFB-09 (earth, other grounds)
 @phase long
 @group B

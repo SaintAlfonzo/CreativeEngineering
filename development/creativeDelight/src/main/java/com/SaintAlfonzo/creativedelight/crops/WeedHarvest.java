@@ -19,7 +19,7 @@ import net.minecraftforge.registries.ForgeRegistries;
 
 /**
  * Weeds (Immersive Weathering's {@code immersive_weathering:weeds}) are never replanted: any harvest of a weed, at any age
- * and from any source, removes it and drops its loot (owner, 2026-12-05, SF-D2; crops #61; crops.md CR-16, CR-108).
+ * and from any source, removes it and drops its loot (ruling SF-D2; crops #61; crops.md CR-16, CR-108).
  * <ul>
  * <li>Right-click with an empty main hand or a hoe: the weed is broken with drops, at any age ({@link #onRightClickBlock};
  * Quark's own right-click harvest skips weeds through {@code #quark:simple_harvest_blacklisted}).</li>

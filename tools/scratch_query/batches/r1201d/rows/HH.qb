@@ -5225,11 +5225,16 @@ look `Test failed` (none in love: 16 animals in the 20x8x20 box stop it); Items 
 @pass `Test passed, count: 3` (a calf was born; both adults stayed in love for the Breed goal) (HNH-74 food breeds)
 @fails `animal.setInLove(null)`, vanilla Breed goal; count 2 after 20 s can mean the cows wandered apart, widen the wait
 @from batches/r1111/hh_mach.qb
-@reviewed 2026-11-21
+@reviewed 2026-12-09
 # judge-6, 2026-11-21: self-contained for a lone rerun (forceload and bot hb1 come from SQ-HH-201 otherwise)
 > forceload add 192 64 224 96
 > execute unless entity hb1 run pbot spawn hb1 8 -60 8 minecraft:overworld survival
 sleep 3
+# 2026-12-09 (hearth-and-harvest #2): rain filled the trough with water (a trough holds water or food, never both), so the wheat never went in, and the cows wandered off; clear weather and a 7 x 7 fence pen around the trough (the trough's love area reaches 5 blocks)
+> weather clear 600
+> kill @e[type=minecraft:cow,x=200,y=-62,z=72,dx=16,dy=8,dz=16]
+> fill 204 -60 76 212 -59 84 minecraft:oak_fence
+> fill 205 -60 77 211 -59 83 minecraft:air
 > setblock 208 -60 80 hearthandharvest:trough
 > summon minecraft:cow 209 -60 80
 > summon minecraft:cow 207 -60 80
@@ -11234,9 +11239,12 @@ reject \[cdevtest\] verb=(\S+ done=0|pbot\.\S+ .*error=)
 @pass both "Test passed" (HNH-76; farmland may dry to dirt: both are valid ground). In-season date needed (`warm_dry`, J row)
 @fails `SunflowerStemBlock.grow`; `placeAt`
 @from batches/r1111/hh_gear_b.qb
-@reviewed 2026-11-26
+@reviewed 2026-12-09
 # r1203d batch fault: 504 530 was not loaded ('That position is not loaded'); the row loads its own chunk
+# 2026-12-09 (hearth-and-harvest #7): with no player online the forceloaded chunk gets no random ticks (r1204 FAIL), so a bot stands beside the stem for the whole wait
 > forceload add 500 526 508 534
+sleep 3
+> pbot spawn hh1563 504 -60 534 minecraft:overworld survival
 sleep 3
 > time set noon
 > season set MID_SUMMER
@@ -11247,6 +11255,7 @@ sleep 15
 > gamerule randomTickSpeed 3
 > execute if block 504 -60 530 minecraft:sunflower[half=lower]
 > execute if block 504 -59 530 minecraft:sunflower[half=upper]
+> pbot remove hh1563
 look both "Test passed" (HNH-76; farmland may dry to dirt: both are valid ground). In-season date needed (`warm_dry`, J row)
 
 ## SQ-HH-1564 | "Test passed": in the dark it does not grow (light below 9)
