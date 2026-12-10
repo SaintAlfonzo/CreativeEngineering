@@ -38,7 +38,7 @@ STAGES = ('exposed', 'weathered', 'oxidized')
 UPSTREAM = 'DecompiledMods/createoxidized-forge-1.20.1-1.0.0.jar'
 OLD_JARS = ('create-1.19.2-0.5.1.i.jar', 'createdeco-1.3.3-1.19.2.jar', 'design_decor-0.4-1.19.2.jar')
 NEW_JARS = ('create-1.21.1-6.0.10.jar', 'createdeco-2.1.3.jar', 'Design-n-Decor-1.21.1-2.2b.jar')
-NEW_ID = {'design_decor:copper_large_chain': 'dndecor:large_copper_chain', 'design_decor:copper_light': 'dndecor:copper_frontlight'}
+NEW_ID = {'design_decor:copper_large_chain': 'dndecor:large_copper_chain', 'design_decor:copper_light': 'dndecor:copper_lamp'}  # member art: upstream dndecor/lamps/copper_lit
 # extra model views per target (beyond the item model), as (label, model id under the block's namespace)
 VIEWS = {
 	'create:fluid_tank': [('top', 'create:block/fluid_tank/block_top'), ('single', 'create:block/fluid_tank/block_single')],
@@ -204,7 +204,7 @@ def main():
 		made.append(sheet(rest[k:k + 12], a.px, out / f'targets_{k // 12 + 1}.png',
 			'Pack clean vs newest upstream clean (Create 6.0.10, Create Deco 2.1.3, Design n\' Decor 2.2b), member aged on pack model, upstream aged on new model'))
 	for m in made:
-		print(m.relative_to(ROOT))
+		print(m.relative_to(ROOT) if m.is_relative_to(ROOT) else m)
 	return 0
 
 
