@@ -1,0 +1,69 @@
+crop,blocks,type,wild_rule,real_world,verdict,proposal
+wheat,minecraft:wheat,temperate,"(vanilla, no wild rule)",cool season; sown autumn or spring,ok,
+carrot,minecraft:carrots,temperate,temperate grassy !swamp,"cool season, spring and autumn",ok,
+beetroot,minecraft:beetroots,temperate,"sandy beach, cliff",cool season; sea beet is a temperate coastal plant,ok,
+pumpkin,"minecraft:pumpkin_stem, attached_pumpkin_stem",temperate,cold grassy forest !snowy,"warm season, frost tender; grows in summer, harvested in autumn",mismatch,"autumn_fruit (autumn fertile, as DF28 puts pumpkins in Skylands Autumn) or warm_dry; today spring fertile"
+cabbage,farmersdelight:cabbages,temperate,"sandy beach, cliff",cool season,ok,
+onion,farmersdelight:onions,temperate,temperate grassy !swamp,cool season,ok,
+tomato,"farmersdelight:budding_tomatoes, tomatoes, supplementaries:rope_tomatoes, stick_tomatoes",temperate,warm dry grassy,"warm season, frost tender, summer",mismatch,warm_dry (matches the wild rule and the real season)
+tomato on a treated stick,creativedelight:treated_stick_tomatoes,none (untyped),(placed only),as tomato,missing,same type as the other tomatoes
+flax,supplementaries:flax,temperate,(no wild rule),"cool season, spring sown",ok,
+corn,corn_delight:corn_crop,temperate,warm dry grassy,"warm season, summer",mismatch,warm_dry
+salmonberry,delightful:salmonberry_bush,temperate,cold grassy !snowy,"cool Pacific coast, fruits late spring",minor,"temperate fits the real season; wild rule is cold: leave, or type cold"
+raspberry,hearthandharvest:raspberry_bush,temperate,"temperate grassy, cold grassy snowy","temperate, summer fruit",ok,
+hemp,immersiveengineering:hemp,temperate,(seeds from grass),warm season annual,ok,
+strawberry,neapolitan:strawberry_bush,temperate,cold grassy mountain !snowy,"spring fruit, temperate",minor,"temperate fits the real season; wild rule cold mountain: leave, or move the wild rule to temperate"
+adzuki bean,neapolitan:adzuki_sprouts,temperate,temperate grassy forest,"warm season legume, summer",minor,warm_wet would be closer; temperate is acceptable
+cranberry,fruitsdelight:cranberry_bush,temperate,cold wet grassy,"cold bogs, autumn harvest",mismatch,cold (matches the wild rule) or autumn_fruit
+lemon,"fruitsdelight:lemon_tree, item lemon",temperate,warm wet forest,"subtropical, frost tender",mismatch,warm_wet
+orange,"fruitsdelight:orange_leaves, sapling, fruit",temperate,jungle,"subtropical, frost tender",mismatch,warm_wet
+pear,"fruitsdelight:pear_leaves, sapling, fruit",temperate,birch,"temperate tree, autumn fruit",minor,temperate ok; autumn_fruit would match apples
+kiwi,"fruitsdelight:kiwi_leaves, sapling, fruit",temperate,jungle,"temperate vine (New Zealand, China), autumn fruit",mismatch,"type ok for the real plant; the wild rule (jungle) is the odd one: move it to temperate forest, or type warm_wet"
+broccoli,veggiesdelight:broccoli_crop,temperate,temperate grassy !swamp,cool season,ok,
+cauliflower,veggiesdelight:cauliflower_crop,temperate,temperate grassy !swamp,cool season,ok,
+garlic,veggiesdelight:garlic_crop,temperate,temperate grassy !swamp,"cool season, overwinters",ok,
+turnip,veggiesdelight:turnip_crop,temperate,"sandy beach, cliff",cool season,ok,
+zucchini,veggiesdelight:zucchini_crop,temperate,warm dry grassy,"warm season, frost tender, summer",mismatch,warm_dry
+cucumber,vintagedelight:cucumber_crop,temperate,"wet grassy, wet muddy, swamp, cold grassy !snowy, temperate grassy","warm season, frost tender, summer",minor,warm_wet would be closer; the wild rule reaches cold biomes
+oat,vintagedelight:oat_crop,temperate,"cold grassy, temperate grassy",cool season,ok,
+cherry,"vinery:cherry_leaves, sapling, fruit",temperate,mountain forest,"temperate, spring blossom, early summer fruit",ok,
+potato,minecraft:potatoes,temperate,cold grassy !snowy,cool season,minor,temperate fits; wild rule cold: leave
+flower bushes,floralench:*_bush (17),temperate,(placed only),"flowers, spring and summer",ok,sunflower bush could be warm_dry like hearthandharvest:sunflower_stem
+sweet berries,minecraft:sweet_berry_bush,cold,cold grassy,"taiga shrub, summer fruit",ok,"cold type is winter fertile; fits the pack climate idea, not the fruiting season"
+blueberry,fruitsdelight:blueberry_bush,cold,cold grassy snowy,"cold climate, summer fruit",ok,as sweet berries
+fig,"fruitsdelight:fig_leaves, sapling, fruit",cold,cold forest !snowy,"Mediterranean, warm and dry, summer and autumn fruit",mismatch,warm_dry with a warm dry wild rule; note DF20 puts fig trees in Skylands Winter
+hawberry,"fruitsdelight:hawberry_leaves, sapling, fruit",cold,cold forest !snowy,"hawthorn, cold temperate, autumn fruit",ok,autumn_fruit also fits
+persimmon,"fruitsdelight:persimmon_leaves, sapling, fruit",cold,snowy forest,"temperate East Asia, late autumn fruit",minor,autumn_fruit
+mint,neapolitan:mint,cold,cold grassy mountain,"temperate perennial, spring and summer",minor,temperate
+mulberry,upgrade_aquatic:mulberry_vine,cold,(Upgrade Aquatic own),"temperate tree, early summer fruit",minor,temperate
+sunflower,hearthandharvest:sunflower_stem,warm_dry,(no wild rule),"warm season, summer",ok,
+cactus,minecraft:cactus,warm_dry,(vanilla desert),desert,ok,
+hami melon,"fruitsdelight:hamimelon_stem, attached",warm_dry,"warm desert, warm badlands","warm dry, summer",ok,
+bell pepper,"rusticdelight:bell_peppers, dark_, pale_",warm_dry,warm dry grassy,"warm season, summer",ok,
+cotton,rusticdelight:cotton,warm_dry,warm dry grassy,"warm, long summer",ok,
+coffee,"rusticdelight:coffee, farmersrespite:coffee_bush, coffee_stem*",warm_dry,warm dry grassy,"tropical highland, wet season flowering",minor,warm_wet is closer to the real plant; the wild rule is savanna
+peanut,vintagedelight:peanut_crop,warm_dry,warm dry grassy,warm season,ok,
+sweet potato,veggiesdelight:sweet_potato_crop,warm_dry,warm dry grassy,"warm season, tropical origin",ok,
+tobacco,the_dirty_stuff:tobacco_seeds,warm_dry,(no wild rule),warm season,ok,
+cantaloupe,delightful:cantaloupe_plant,warm_dry,"warm desert, warm badlands","warm season, summer",ok,
+vanilla,neapolitan:vanilla_vine,warm_dry,warm wet !cliff,tropical wet orchid,mismatch,warm_wet (matches the wild rule)
+melon,"minecraft:melon_stem, attached",warm_wet,warm wet !cliff,"warm season, summer",ok,
+mini melon,delightful:patch_mini_melon (wild feature),none (untyped),warm wet !cliff,"warm season, summer",missing,"warm_wet like melon, if the plant has a growing block (none in the growth dump)"
+cocoa,minecraft:cocoa,warm_wet,warm wet !cliff,tropical wet,ok,
+sugar cane,minecraft:sugar_cane,warm_wet,"river, beach",tropical and subtropical,mismatch,"the wild rule (river, beach) reaches cold rivers; limit it to warm biomes, or type the cane temperate"
+bamboo,minecraft:bamboo,warm_wet,(vanilla jungle),warm wet,ok,
+rice,"farmersdelight:rice, rice_panicles",warm_wet,warm wet !cliff,"warm wet, summer",ok,
+tea,"farmersrespite:tea_bush, small_tea_bush",warm_wet,"temperate wet grassy, swamp, jungle, cherry, dark forest, lush valley, cloud forest","subtropical, wet, spring picking",ok,
+pineapple,fruitsdelight:pineapple,warm_wet,"warm beach, warm wet coastal",tropical,ok,
+"lychee, mango, bayberry, mangosteen, durian","fruitsdelight:*_leaves, saplings, fruits",warm_wet,jungle; swamp !cold,tropical and subtropical,ok,
+peach,"fruitsdelight:peach_leaves, sapling, fruit",warm_wet,jungle,"temperate tree, spring blossom, summer fruit",mismatch,temperate with a temperate wild rule; note DF20 puts peach trees in Skylands Summer
+banana,"neapolitan:banana_plant_common, banana_plant_uncommon (wild); Neapolitan banana stalk",none (untyped),jungles (add list); warm wet forest,tropical,missing,"warm_wet, if the stalk growth fires the crop-grow event (Creative Calendar hook needed otherwise)"
+rubber tree,"myrtrees:rubberwood_sapling, rubberwood_leaves",none (untyped),jungle,tropical,missing,warm_wet for the sapling item tooltip; tree growth runs no crop event
+apple,"vinery:apple_leaves, fruitsdelight:apple_leaves, saplings, minecraft:apple",autumn_fruit,oak forest,"temperate, autumn fruit",ok,
+hops,"hearthandharvest:hops, hops_vine",autumn_fruit,temperate grassy forest,"temperate perennial, late summer and autumn harvest",ok,
+grapes,"vinery grape bushes, stems, lattices",grape_*,by grape family,by family,ok,
+cave carrot,miners_delight:cave_carrots,cave,(caves),underground,minor,"off above y 128, so caves in sky islands are always off; consider neutral above y 128"
+cave vines,minecraft:cave_vines,cave,(caves),underground,ok,
+nether and End crops,"nether 6, end 4","nether, end",(their dimension),,ok,
+mushroom colonies,farmersdelight and fungidelight colonies,mushroom,(mushroom_spawns.json),,ok,
+"kelp, sea grape, sea pickle",none 7,none,oceans,,ok,

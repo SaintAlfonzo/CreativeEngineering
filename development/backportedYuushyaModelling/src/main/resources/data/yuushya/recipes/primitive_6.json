@@ -1,8 +1,100 @@
 {
   "type": "minecraft:stonecutting",
-  "ingredient": {
-    "item": "yuushya:cube_0"
-  },
+  "ingredient": [
+    {
+      "item": "yuushya:anatomy_0"
+    },
+    {
+      "item": "yuushya:anatomy_0_alt"
+    },
+    {
+      "item": "yuushya:anatomy_1"
+    },
+    {
+      "item": "yuushya:anatomy_2"
+    },
+    {
+      "item": "yuushya:chibi_0"
+    },
+    {
+      "item": "yuushya:chibi_0_alt"
+    },
+    {
+      "item": "yuushya:chibi_1"
+    },
+    {
+      "item": "yuushya:chibi_2"
+    },
+    {
+      "item": "yuushya:chibi_3"
+    },
+    {
+      "item": "yuushya:chibi_4"
+    },
+    {
+      "item": "yuushya:chibi_5"
+    },
+    {
+      "item": "yuushya:chibi_6"
+    },
+    {
+      "item": "yuushya:circle_0"
+    },
+    {
+      "item": "yuushya:circle_1"
+    },
+    {
+      "item": "yuushya:circle_hollow_0"
+    },
+    {
+      "item": "yuushya:circle_hollow_1"
+    },
+    {
+      "item": "yuushya:cube_0"
+    },
+    {
+      "item": "yuushya:cube_1"
+    },
+    {
+      "item": "yuushya:cube_10"
+    },
+    {
+      "item": "yuushya:cube_11"
+    },
+    {
+      "item": "yuushya:cube_2"
+    },
+    {
+      "item": "yuushya:cube_3"
+    },
+    {
+      "item": "yuushya:cube_4"
+    },
+    {
+      "item": "yuushya:cube_6"
+    },
+    {
+      "item": "yuushya:cube_7"
+    },
+    {
+      "item": "yuushya:cube_8"
+    },
+    {
+      "item": "yuushya:cube_9"
+    },
+    {
+      "item": "yuushya:cylinder_0"
+    },
+    {
+      "item": "yuushya:cylinder_1"
+    },
+    {
+      "item": "yuushya:triangle_0"
+    },
+    {
+      "item": "yuushya:triangle_1"
+    }
+  ],
   "result": "yuushya:cube_5",
   "count": 1
 }

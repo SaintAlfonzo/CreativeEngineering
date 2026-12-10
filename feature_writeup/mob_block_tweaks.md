@@ -23,7 +23,7 @@ listed here in the backlog, are in [gear_tuning.md](gear_tuning.md).
   now in `disabledmods/`). MT-01 to MT-25 untested in game (BR-28 stays in its writeup). Findings F1 to F7 (section 4);
   F6 (diagonal-only leaves) is a possible follow-up.
 - **Files to open:** [BubbleColumnImmunityMixin](../development/creativeCommon/src/main/java/com/SaintAlfonzo/creativecommon/mixin/BubbleColumnImmunityMixin.java),
-  [BushierFlowersDisableMixin](../development/creativeCommon/src/main/java/com/SaintAlfonzo/creativecommon/mixin/BushierFlowersDisableMixin.java),
+  [BushierFlowersDisableMixin](../development/creativeWorldgen/src/main/java/com/SaintAlfonzo/creativeworldgen/mixin/BushierFlowersDisableMixin.java),
   [FeedingTroughModuleMixin](../development/creativeCommon/src/main/java/com/SaintAlfonzo/creativecommon/mixin/FeedingTroughModuleMixin.java),
   [block_properties.js](../kubejs/startup_scripts/changes/block_properties.js),
   [LeafDecayRange](../development/creativeCommon/src/main/java/com/SaintAlfonzo/creativecommon/block/LeafDecayRange.java),
@@ -329,7 +329,9 @@ Farms (iron golems would drop no iron; 2.11 limits farms instead), Disable Ice R
 - **Bushier Flowers:** `BushierFlowersDisableMixin` empties `ModBlocks.validFlowers` and `grownFlowers` after the class
   initializes, so both of the mod's growth paths miss every check and fall through to vanilla. Worldgen: the mod's 5
   biome modifier files are overridden with `{"type": "creativeworldgen:off"}` in `kubejs/data/bushierflowers/forge/biome_modifier/`.
-  Recipes: [flowers.js](../kubejs/server_scripts/other/flowers.js).
+  Recipes: [flowers.js](../kubejs/server_scripts/other/flowers.js). Buzzier Bees' short flower fertilizing (bone meal pops
+  a copy of any flower block) would pop a grown bush, so the 13 grown bushes are on `buzzier_bees:flower_blacklist`
+  (flowers.js, 2026-12-10, `mob-and-block-tweaks #6`); loose flowers still pop a copy.
 - **Trough:** `FeedingTroughModuleMixin` (head and return of `FeedingTroughModule#temptWithTroughs`) with the stamp on
   `TemptGoal` added by `TemptGoalTroughRetryMixin` through the `compat/TroughRetryAccess` interface.
 - **Block properties:** `BlockEvents.modification` in [block_properties.js](../kubejs/startup_scripts/changes/block_properties.js).
@@ -423,7 +425,7 @@ Farms (iron golems would drop no iron; 2.11 limits farms instead), Disable Ice R
 
 ## 5. File map
 
-- patcherMod mixins: [BubbleColumnImmunityMixin](../development/creativeCommon/src/main/java/com/SaintAlfonzo/creativecommon/mixin/BubbleColumnImmunityMixin.java), [BushierFlowersDisableMixin](../development/creativeCommon/src/main/java/com/SaintAlfonzo/creativecommon/mixin/BushierFlowersDisableMixin.java), [FeedingTroughModuleMixin](../development/creativeCommon/src/main/java/com/SaintAlfonzo/creativecommon/mixin/FeedingTroughModuleMixin.java), [TemptGoalTroughRetryMixin](../development/creativeCommon/src/main/java/com/SaintAlfonzo/creativecommon/mixin/TemptGoalTroughRetryMixin.java); [compat/TroughRetryAccess.java](../development/creativeCommon/src/main/java/com/SaintAlfonzo/creativecommon/compat/TroughRetryAccess.java); `CEConfig.Perf.troughMissCooldownTicks`.
+- patcherMod mixins: [BubbleColumnImmunityMixin](../development/creativeCommon/src/main/java/com/SaintAlfonzo/creativecommon/mixin/BubbleColumnImmunityMixin.java), [BushierFlowersDisableMixin](../development/creativeWorldgen/src/main/java/com/SaintAlfonzo/creativeworldgen/mixin/BushierFlowersDisableMixin.java), [FeedingTroughModuleMixin](../development/creativeCommon/src/main/java/com/SaintAlfonzo/creativecommon/mixin/FeedingTroughModuleMixin.java), [TemptGoalTroughRetryMixin](../development/creativeCommon/src/main/java/com/SaintAlfonzo/creativecommon/mixin/TemptGoalTroughRetryMixin.java); [compat/TroughRetryAccess.java](../development/creativeCommon/src/main/java/com/SaintAlfonzo/creativecommon/compat/TroughRetryAccess.java); `CEConfig.Perf.troughMissCooldownTicks`.
 - Leaf decay: [LeavesDecayRangeMixin](../development/creativeCommon/src/main/java/com/SaintAlfonzo/creativecommon/mixin/LeavesDecayRangeMixin.java), [block/LeafDecayRange.java](../development/creativeCommon/src/main/java/com/SaintAlfonzo/creativecommon/block/LeafDecayRange.java), [block/FastLeafDecayPort.java](../development/creativeCommon/src/main/java/com/SaintAlfonzo/creativecommon/block/FastLeafDecayPort.java) (registered in `CreativeEngineering`), `CEConfig.LeafDecay`; tools [leaf_path_scan.py](../tools/leaf_path_scan.py), [leaf_path_probe.js](../tools/leaf_path_probe.js), [leaf_decay_probe.js](../tools/leaf_decay_probe.js). `disabledmods/FastLeafDecay-30.jar` (removed, row gone from [mod_sides.md](../mod_sides.md)).
 - MCA eyes: [McaCombEyeColourMixin](../development/creativeCommon/src/main/java/com/SaintAlfonzo/creativecommon/mixin/McaCombEyeColourMixin.java) (client), lang `creativeengineering.mca_eyes.*`; how MCA picks eyes: [briefs/mobs_tweaks.md](briefs/mobs_tweaks.md) tweaks #12.
 - Named mobs: [mobs/NamedMobs.java](../development/creativeCommon/src/main/java/com/SaintAlfonzo/creativecommon/mobs/NamedMobs.java) (registered in `CreativeEngineering`), `CEConfig.NamedMobs`, patcherMod lang `chat.creativeengineering.named_mob.title`.

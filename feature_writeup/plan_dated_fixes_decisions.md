@@ -7,8 +7,13 @@ Answer by id in chat ("DF1 rec, DF3 alt") or after `Answer:`; "rec" takes the re
 becomes a ruling in the plan and leaves this file. When it is empty it stays, with a note saying so, for reuse by testing and fixes. Every recommendation is an
 agent proposal.
 
-No open questions (2026-12-09): DF14 to DF19 are answered, rulings in [plan_dated_fixes.md](plan_dated_fixes.md) 4.20. This file
-stays for reuse by testing and fixes.
+## Open (2026-12-10)
+
+- **DF33** Crop seasons audit (`crops #65`): [crop_season_review.csv](crop_season_review.csv) lists every crop's
+  season type against its wild rule and real-world season: 12 mismatches, 11 minor, 4 untyped. Which to change?
+  Rec: the 12 `mismatch` rows as their `proposal` column says (pumpkin autumn_fruit; tomato, corn, zucchini warm_dry;
+  vanilla, lemon, orange warm_wet; cranberry cold; peach temperate; fig warm_dry; kiwi and sugar cane by their wild
+  rule), the 4 `missing` rows typed, the `minor` rows left as they are. Alt: pick rows by name.
 
 ## For you to do
 

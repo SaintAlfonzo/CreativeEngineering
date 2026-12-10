@@ -35,3 +35,14 @@ ServerEvents.recipes(e => {
 	R.remove({ id: 'floralench:large_pot' }, e)
 	R.shaped(i.rich_hanging_pot, ['A', 'B', 'C'], { A: i.beautify_rope, B: i.flower_pot, C: i.rich_soil }, e)
 })
+
+// Buzzier Bees' "Short flower fertilizing" pops a copy of any FlowerBlock hit with bone meal; the grown bushes are
+// FlowerBlocks, so bone meal on one popped a bush (MT-07, mob-and-block-tweaks #6). Grown bushes are craft-only, so
+// they go on Buzzier's blacklist; loose flowers keep the feature.
+ServerEvents.tags('block', e => {
+	const i = global.item
+	if (!global.has('buzzier_bees') || !global.has(i.grown_poppy)) return
+	global.tags.add(e, 'buzzier_bees:flower_blacklist', [i.grown_allium, i.grown_azure_bluet, i.grown_blue_orchid,
+		i.grown_cornflower, i.grown_dandelion, i.grown_lily, i.grown_orange_tulip, i.grown_oxeye_daisy, i.grown_pink_tulip,
+		i.grown_poppy, i.grown_red_tulip, i.grown_white_tulip, i.grown_wither_rose])
+})
