@@ -80,6 +80,19 @@ if (global.has('better_beacons')) {
 	}
 }
 
+// Toxin and the Antidote (ruling DF23, ocean-foods #2): both potions are Creative Common's (effect/CommonPotions), one
+// each, no long or strong step. Toxin from Poison II + fugu slice (Ocean's Delight); the Antidote from Toxin + fermented
+// spider eye, or awkward + raw lionfish (Upgrade Aquatic). [reagent, fromPotion, toPotion]
+const TOXIN_POTION_MIXES = []
+if (global.has(global.item.fugu_slice)) {
+	TOXIN_POTION_MIXES.push(
+	[global.item.fugu_slice,           'minecraft:strong_poison', 'creativecommon:toxin'],
+	[global.item.fermented_spider_eye, 'creativecommon:toxin',    'creativecommon:antidote'])
+}
+if (global.has(global.item.lionfish)) {
+	TOXIN_POTION_MIXES.push([global.item.lionfish, 'minecraft:awkward', 'creativecommon:antidote'])
+}
+
 const LENGTHEN_REAGENT = global.item.redstone
 const AMPLIFY_REAGENT = global.item.glowstone
 
@@ -272,6 +285,9 @@ MoreJSEvents.registerPotionBrewing(event => {
 
 	// Freezing — Frostbitten Backport's 26.4 potions
 	FB_POTION_MIXES.forEach(row => mix(row[0], row[1], row[2]))
+
+	// Toxin and the Antidote — Creative Common's potions
+	TOXIN_POTION_MIXES.forEach(row => mix(row[0], row[1], row[2]))
 
 	console.log(`[CE potions] added ${added} item-agnostic potion mixes`)
 })

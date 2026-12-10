@@ -723,6 +723,20 @@ tagged wet). The rest of the cold biomes are moderate (taiga downfall 0.8) or dr
 - Mirage Isles is tagged `forge:is_mushroom` but has no mycelium, so it counts as a temperate wet forest, not a mushroom
   biome. Fungal Caves and the Glimmering Weald are caves, where a surface feature never lands.
 
+**Season Skylands (DF20, `wild-crops #16`, 2026-12-09).** Each of the four season Skylands spawns exactly the owner's
+list, in place of the crops and fruit trees the general rules gave it (this replaces the "skylands" mentions in the
+table above and the Skylands Autumn pumpkin stand-in of V16). The four carry the trait `sky_season`, which the wild
+crop rules skip like `ocean` and `cave`; each listed crop's rule names its Skylands in `add`. Spring: cherry trees,
+onion, adzuki beans, cabbage, strawberries. Summer: mango and peach trees, melon, mini melon, banana, rice, bell
+peppers. Autumn: Vinery apple tree, wild hops, plain red and white grapes, potato, oats, and pumpkins from Terralith's
+own Skylands pumpkin patch in place of the wild crops pumpkin rule (DF28). Winter: fig tree, sweet berries,
+blueberries, red and white taiga grapes, and truffle ground (rooted and truffle dirt; the rule names Skylands Winter in
+`add`, DF28). Kept as they are: the mushroom and cave rules every biome has (mushroom colonies, inky caps, morels, cave
+carrots) and the cocoa on Skylands Summer's jungle trees (a Terralith biome feature, not a wild crop rule). Terralith's
+cactus and the glow berries under the islands of Skylands Summer are removed by a `forge:remove_features` modifier
+for that biome only, in Creative Worldgen (`creativeworldgen:skylands_summer_extras`, DF28). Per-season list:
+[wild_crops_skylands_review.csv](wild_crops_skylands_review.csv).
+
 #### 2.8.1 Immersive Weathering soils (`tools/gen_soil_compat.py`)
 
 **Cause.** Immersive Weathering lays its soils at `raw_generation`, before any vegetation: humus in Dark Forest, fluvisol

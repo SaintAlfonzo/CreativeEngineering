@@ -655,6 +655,38 @@ From [plan_batch_faults_perf_1129.md](old_plans_need_execute/plan_batch_faults_p
 - **DF16**: Lava speed with Fire Resistance -> Check with a real player on a client first; fix only if it holds
   (`item-physics #20`) (owner, 2026-12-09)
 
+### 4.21 2026-12-09: Skylands, leaves, Toxin, tip 88
+
+- **DF20**: Skylands season crops -> Each season Skylands spawns exactly this list (replaces today's crops; cave rules
+  every biome has stay): spring cherry trees, onion, adzuki beans, cabbage, strawberries; summer mango and peach trees,
+  melon, mini melon, banana, rice, bell peppers; autumn apple tree, wild hops, plain red and white grapes, pumpkin,
+  potato, oats; winter fig tree, sweet berries, blueberries, red and white taiga grapes (`wild-crops #16`) (owner, 2026-12-09)
+- **DF21**: Fruit leaves -> Player-placed leaves never fruit; Silk Touch moves flowering or fruiting leaves with their
+  state; bone meal works only on leaves that can already fruit (kept); Fruits Delight leaves get the same Silk Touch
+  move through a Compat mixin (`vinery-port #6`) (owner, 2026-12-09)
+- **DF22**: Toxin values -> 1 damage every 2 s, 30 s at level I, Slowness II, Weakness II, Nausea, poison-green hearts;
+  milk does not clear it and the effect text says so; Magic Resistance blocks its damage ticks; icon: palette swaps of
+  the vanilla Poison icon into dark greens and blacks or grays, rendered for the owner to pick (`ocean-foods #2`) (owner, 2026-12-09)
+- **DF23**: Toxin brewing -> Potion of Toxin = Potion of Poison II + fugu slice; Antidote = Potion of Toxin + fermented
+  spider eye, or awkward potion + raw lionfish; the Antidote cures Toxin and Poison (`ocean-foods #2`) (owner, 2026-12-09)
+- **DF24**: Toxin from mobs -> Audit every pack mob that poisons today first; the owner picks from the list (owner, 2026-12-09)
+- **DF25**: Loading tip 88 -> Name the 3 boat speed tiers on ice (blue, packed, plain) and how they compare with vanilla
+  (`interface #34`) (owner, 2026-12-09)
+
+- **DF26**: Toxin mobs (from the DF24 audit, feature_writeup/toxin_mob_audit.csv) -> Rattlesnake, komodo dragon,
+  centipede, box jellyfish, pufferfish, lionfish and mimic octopus apply Toxin; pufferfish, lionfish and rattlesnake give
+  level I, the rest level II; mob Toxin lasts 15 s per level (I 15 s, II 30 s, III 45 s, and so on) (`ocean-foods #2`) (owner, 2026-12-09)
+
+- **DF27**: Toxin length (replaces the levels of DF26) -> Toxin has no strong version: always level I, only the length
+  changes. Food, the Toxin potion and the strong mobs (komodo dragon, centipede, box jellyfish, mimic octopus) give 30 s;
+  the weak mobs (pufferfish, lionfish, rattlesnake) give 15 s (`ocean-foods #2`) (owner, 2026-12-09)
+- **DF28**: Skylands extras -> Skylands Winter keeps rooted and truffle dirt; Skylands Summer loses Terralith's cactus
+  and the glow berries under the islands (cocoa stays); Skylands Autumn uses Terralith's existing pumpkin patch in place
+  of the wild crops pumpkin rule (`wild-crops #16`) (owner, 2026-12-09)
+- **DF29**: Fruit leaves, revised (replaces the Silk Touch half of DF21) -> Silk Touch does not move fruiting leaves;
+  only leaves grown naturally on a tree fruit. Placed leaves never fruit, and bone meal stays limited to leaves that can
+  already fruit. The Fruits Delight Silk Touch mixin is dropped (`vinery-port #6`) (owner, 2026-12-09)
+
 ## 5. Merged from
 
 Records only, not edited any more: the plans linked in section 4, plus

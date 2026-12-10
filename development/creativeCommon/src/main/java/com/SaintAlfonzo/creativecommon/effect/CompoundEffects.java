@@ -61,9 +61,9 @@ public final class CompoundEffects {
 		// Fleet-Footed holds Feather Feet; HeldEffectParts applies it.
 		add("alexsmobs:fleet_footed", Part.effect("botania:feather_feet", false));
 		add("alexsmobs:sunbird_blessing", Part.effect("minecraft:slow_falling", false), Part.text("elytra_lift"));
-		// Toxin holds Slowness IV and Nausea (ocean-foods #1); HeldEffectParts applies them.
-		add("creativecommon:toxin", Part.text("wither_damage"), Part.fixed("minecraft:slowness", 3),
-				Part.effect("minecraft:nausea", false));
+		// Toxin holds Slowness II, Weakness II and Nausea (ocean-foods #2); HeldEffectParts applies them.
+		add("creativecommon:toxin", Part.text("wither_damage"), Part.fixed("minecraft:slowness", 1),
+				Part.fixed("minecraft:weakness", 1), Part.effect("minecraft:nausea", false));
 	}
 
 	private CompoundEffects() {}

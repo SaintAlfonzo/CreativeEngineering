@@ -453,7 +453,7 @@
     },
     {
       "id": "loading_tips:blue_ice_is_the_slipperiest_block",
-      "text": "Blue ice is the slipperiest block to walk on; boats get no extra speed on any ice"
+      "text": "Blue ice is the slipperiest block to walk on. Boats have 3 speeds on ice, each slower than in vanilla: blue ice is fastest (as fast as vanilla ice), then packed ice, then plain ice"
     },
     {
       "id": "loading_tips:lava_flows_further_in_the_nether",

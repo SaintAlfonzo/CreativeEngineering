@@ -64,7 +64,6 @@ writeup's test list and here, under its family. Ids: writeup tests `PREFIX-NN`, 
 - **VJ-06** grape stomping: R on any grape juice -> 6 matching grapes + 2 wine bottles -> 2 juice, "Jump on the pot 3 times"; grape tooltip mentions the first grape; 8 pages total. | [vinery_jei.md](../vinery_jei.md)
 - **VJ-09** aging arrows: hover the first arrow -> "Aging Barrel writes NBT Year: N" (current year); hover the second -> "20 years later (320 days)". | [vinery_jei.md](../vinery_jei.md)
 - **VJ-10** aging matches real wine: take a wine fresh from a barrel -> its tooltip year equals the page's fresh-wine year. | [vinery_jei.md](../vinery_jei.md)
-- **VN-22** Fruiting leaves tooltip: a Silk Touch drop from a fruiting apple or cherry leaf shows "Fruiting leaves: keeps growing fruit when placed"; plain leaves show no such line and don't stack with it | [vinery.md](../vinery.md)
 - **VN-19** Aging: take a fresh wine and note its potency, then `/time add 1536000` (64 days) -> its tooltip potency is one level higher. | [vinery.md](../vinery.md)
 
 ## Brewin Port (alcohol)
@@ -675,7 +674,8 @@ writeup's test list and here, under its family. Ids: writeup tests `PREFIX-NN`, 
 - **EF-30** Oxidized copper: wear four oxidized copper pieces for 20 min -> poisoned at least once; tooltip-free, Poison icon only. | [effects.md](../effects.md)
 - **EF-33** Level caps: hover Pond Water, an Ice Sickle and an aged Cristel Wine -> Blindness, Fire Resistance and Water Breathing show no level number (level I); a Strong Swiftness potion still shows Speed II. Drink the wine -> inventory list shows Water Breathing with no level number. | [effects.md](../effects.md)
 - **EF-34** Description edits (2026-11-29): after a restart, the JEI effect pages read: Dolphin's Grace names sprint swimming near a dolphin; Shocked says it is applied after Tesla coil electric damage; Horse Boost names no item; Power Outage has no page. | [effects.md](../effects.md)
-- **EF-36** Toxin JEI page and tooltip (`ocean-foods #1`): JEI -> Toxin effect page -> the description, then "Damage over Time, like Wither", Slowness IV and Nausea as its parts; the icon is vanilla Poison's. With `/effect give @s creativecommon:toxin 20 0` the hearts turn poison green (EF-35). | [effects.md](../effects.md)
+- **EF-36** Toxin JEI page and tooltip (`ocean-foods #1`, `#2`): JEI -> Toxin effect page -> the description says milk does not cure it and an Antidote does, then "Damage over Time, like Wither", Slowness II, Weakness II and Nausea as its parts; the icon is vanilla Poison's. The Antidote effect page reads "Instantly cures Toxin and Poison." With `/effect give @s creativecommon:toxin 20 0` the hearts turn poison green (EF-35). | [effects.md](../effects.md)
+- **EF-39** Toxin and Antidote potions (`ocean-foods #2`): Potion of Toxin, Antidote (pale green), their Splash and Lingering forms and tipped arrows show those names in JEI and in hand. | [effects.md](../effects.md)
 
 ## Interface (interface_and_jei)
 

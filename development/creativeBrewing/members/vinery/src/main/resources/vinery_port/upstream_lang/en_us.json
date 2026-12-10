@@ -4,7 +4,6 @@
   "rei.vinery.fermentation_barrel_category": "Cask",
   "emi.category.vinery.wine_fermentation": "Cask",
   "tooltip.vinery.fermentation_barrel.empty": "The cask is empty.",
-  "tooltip.vinery.fruit_leaves.fruiting": "Fruiting leaves: keeps growing fruit when placed",
   "advancement.vinery.the_magic_of_the_barrel": "The Magic of the Cask",
   "advancement.vinery.the_magic_of_the_barrel.desc": "Place a Cask.",
   "gui.vinery.recipe_book.fluid": "Cask: %s / %s",

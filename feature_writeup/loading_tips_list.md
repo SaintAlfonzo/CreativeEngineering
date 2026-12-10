@@ -739,7 +739,7 @@ Creative Tips: Creative Engineering tips for the world loading screen (pack-held
 64. `loading_tips:fireballs_can_be_hit_back_at_ghasts` Fireballs can be hit back at Ghasts *(replacement)*
 65. `loading_tips:magma_blocks_deal_damage_when_stepped_on` Magma blocks hurt anything on them unless it crouches or wears Frost Walker boots *(replacement)*
 66. `loading_tips:ice_blocks_melt_near_light_sources` Ice melts near bright light, but packed and blue ice never do *(replacement)*
-67. `loading_tips:blue_ice_is_the_slipperiest_block` Blue ice is the slipperiest block to walk on; boats get no extra speed on any ice *(replacement)*
+67. `loading_tips:blue_ice_is_the_slipperiest_block` Blue ice is the slipperiest block to walk on. Boats have 3 speeds on ice, each slower than in vanilla: blue ice is fastest (as fast as vanilla ice), then packed ice, then plain ice *(replacement)*
 68. `loading_tips:lava_flows_further_in_the_nether` Lava flows further in the Nether *(replacement)*
 69. `loading_tips:water_cannot_be_placed_in_the_nether` Water cannot be placed in the Nether, except in a cauldron *(replacement)*
 70. `loading_tips:sponge_blocks_soak_up_nearby_water` A sponge soaks up to 256 water blocks; dry a wet one in a furnace or by placing it in the Nether *(replacement)*
