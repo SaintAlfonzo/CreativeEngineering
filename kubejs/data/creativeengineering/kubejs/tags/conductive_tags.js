@@ -47,7 +47,8 @@
 	// them, and the overrides; all three are CSVs in kubejs/generation_scripts/electrified/ (shipped in this jar):
 	// insulated_materials.csv (entry: id, #tag or * glob), insulated_scan.csv (written by tools/gen_insulated_scan.py,
 	// rerun after a mod or recipe change), insulated_overrides.csv (entry, action add|remove; a remove also drops the
-	// item from a listed #tag).
+	// item from a listed #tag). The entry is never the first column: genCsv and the scan skip a line that starts with
+	// '#' as a comment, so a '#tag' entry there was dropped (electrified-blocks #13).
 	const GEN = 'kubejs/generation_scripts/electrified/'
 	const rows = file => {
 		const r = global.genCsv ? global.genCsv(GEN + file) : null // null: an older Creative Common jar or no file
