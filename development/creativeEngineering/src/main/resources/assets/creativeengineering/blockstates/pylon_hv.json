@@ -2,174 +2,536 @@
   "multipart": [
     {
       "when": {
-        "index": "1|2|3|4|5|6|7|8|9|10|11|12|13|14|15"
+        "axis": "x",
+        "index": "1|2|3|4|5|6|7|8|9|10|11|12|13|14|15|16|17|18|19|20|21|22|23|24|25|26|27|28|29|30|31|32|33|34|35|36|37|38|39|40|41|42|43|44|45|46|47|48|49|50|51|52|53|54|55|56|57|58|59|60|61|62|63"
       },
       "apply": {
-        "model": "creativeengineering:block/pylon_hv_core"
+        "model": "creativeengineering:block/pylon/hv_core_x"
       }
     },
     {
       "when": {
-        "index": "1|2|3|4|5|6|7|8|9|10|11|12|13|14|15",
+        "axis": "x",
+        "index": "1|2|3|4|5|6|7|8|9|10|11|12|13|14|15|16|17|18|19|20|21|22|23|24|25|26|27|28|29|30|31|32|33|34|35|36|37|38|39|40|41|42|43|44|45|46|47|48|49|50|51|52|53|54|55|56|57|58|59|60|61|62|63",
         "insulated_north": "false"
       },
       "apply": {
-        "model": "creativeengineering:block/pylon_hv_side"
+        "model": "creativeengineering:block/pylon/hv_north_x"
       }
     },
     {
       "when": {
-        "index": "1|2|3|4|5|6|7|8|9|10|11|12|13|14|15",
+        "axis": "x",
+        "index": "1|2|3|4|5|6|7|8|9|10|11|12|13|14|15|16|17|18|19|20|21|22|23|24|25|26|27|28|29|30|31|32|33|34|35|36|37|38|39|40|41|42|43|44|45|46|47|48|49|50|51|52|53|54|55|56|57|58|59|60|61|62|63",
         "insulated_north": "true"
       },
       "apply": {
-        "model": "creativeengineering:block/pylon_insulated"
+        "model": "creativeengineering:block/pylon/rubber_north_x"
       }
     },
     {
       "when": {
-        "index": "1|2|3|4|5|6|7|8|9|10|11|12|13|14|15",
+        "axis": "x",
+        "index": "1|2|3|4|5|6|7|8|9|10|11|12|13|14|15|16|17|18|19|20|21|22|23|24|25|26|27|28|29|30|31|32|33|34|35|36|37|38|39|40|41|42|43|44|45|46|47|48|49|50|51|52|53|54|55|56|57|58|59|60|61|62|63",
         "insulated_east": "false"
       },
       "apply": {
-        "model": "creativeengineering:block/pylon_hv_side",
-        "y": 90
+        "model": "creativeengineering:block/pylon/hv_up_x"
       }
     },
     {
       "when": {
-        "index": "1|2|3|4|5|6|7|8|9|10|11|12|13|14|15",
+        "axis": "x",
+        "index": "1|2|3|4|5|6|7|8|9|10|11|12|13|14|15|16|17|18|19|20|21|22|23|24|25|26|27|28|29|30|31|32|33|34|35|36|37|38|39|40|41|42|43|44|45|46|47|48|49|50|51|52|53|54|55|56|57|58|59|60|61|62|63",
         "insulated_east": "true"
       },
       "apply": {
-        "model": "creativeengineering:block/pylon_insulated",
-        "y": 90
+        "model": "creativeengineering:block/pylon/rubber_up_x"
       }
     },
     {
       "when": {
-        "index": "1|2|3|4|5|6|7|8|9|10|11|12|13|14|15",
+        "axis": "x",
+        "index": "1|2|3|4|5|6|7|8|9|10|11|12|13|14|15|16|17|18|19|20|21|22|23|24|25|26|27|28|29|30|31|32|33|34|35|36|37|38|39|40|41|42|43|44|45|46|47|48|49|50|51|52|53|54|55|56|57|58|59|60|61|62|63",
         "insulated_south": "false"
       },
       "apply": {
-        "model": "creativeengineering:block/pylon_hv_side",
-        "y": 180
+        "model": "creativeengineering:block/pylon/hv_south_x"
       }
     },
     {
       "when": {
-        "index": "1|2|3|4|5|6|7|8|9|10|11|12|13|14|15",
+        "axis": "x",
+        "index": "1|2|3|4|5|6|7|8|9|10|11|12|13|14|15|16|17|18|19|20|21|22|23|24|25|26|27|28|29|30|31|32|33|34|35|36|37|38|39|40|41|42|43|44|45|46|47|48|49|50|51|52|53|54|55|56|57|58|59|60|61|62|63",
         "insulated_south": "true"
       },
       "apply": {
-        "model": "creativeengineering:block/pylon_insulated",
-        "y": 180
+        "model": "creativeengineering:block/pylon/rubber_south_x"
       }
     },
     {
       "when": {
-        "index": "1|2|3|4|5|6|7|8|9|10|11|12|13|14|15",
+        "axis": "x",
+        "index": "1|2|3|4|5|6|7|8|9|10|11|12|13|14|15|16|17|18|19|20|21|22|23|24|25|26|27|28|29|30|31|32|33|34|35|36|37|38|39|40|41|42|43|44|45|46|47|48|49|50|51|52|53|54|55|56|57|58|59|60|61|62|63",
         "insulated_west": "false"
       },
       "apply": {
-        "model": "creativeengineering:block/pylon_hv_side",
-        "y": 270
+        "model": "creativeengineering:block/pylon/hv_down_x"
       }
     },
     {
       "when": {
-        "index": "1|2|3|4|5|6|7|8|9|10|11|12|13|14|15",
+        "axis": "x",
+        "index": "1|2|3|4|5|6|7|8|9|10|11|12|13|14|15|16|17|18|19|20|21|22|23|24|25|26|27|28|29|30|31|32|33|34|35|36|37|38|39|40|41|42|43|44|45|46|47|48|49|50|51|52|53|54|55|56|57|58|59|60|61|62|63",
         "insulated_west": "true"
       },
       "apply": {
-        "model": "creativeengineering:block/pylon_insulated",
-        "y": 270
+        "model": "creativeengineering:block/pylon/rubber_down_x"
       }
     },
     {
       "when": {
+        "axis": "x",
         "index": "0"
       },
       "apply": {
-        "model": "creativeengineering:block/pylon_hv_core_gap"
+        "model": "creativeengineering:block/pylon/hv_core_x_gap"
       }
     },
     {
       "when": {
+        "axis": "x",
         "index": "0",
         "insulated_north": "false"
       },
       "apply": {
-        "model": "creativeengineering:block/pylon_hv_side_gap"
+        "model": "creativeengineering:block/pylon/hv_north_x_gap"
       }
     },
     {
       "when": {
+        "axis": "x",
         "index": "0",
         "insulated_north": "true"
       },
       "apply": {
-        "model": "creativeengineering:block/pylon_insulated_gap"
+        "model": "creativeengineering:block/pylon/rubber_north_x_gap"
       }
     },
     {
       "when": {
+        "axis": "x",
         "index": "0",
         "insulated_east": "false"
       },
       "apply": {
-        "model": "creativeengineering:block/pylon_hv_side_gap",
-        "y": 90
+        "model": "creativeengineering:block/pylon/hv_up_x_gap"
       }
     },
     {
       "when": {
+        "axis": "x",
         "index": "0",
         "insulated_east": "true"
       },
       "apply": {
-        "model": "creativeengineering:block/pylon_insulated_gap",
-        "y": 90
+        "model": "creativeengineering:block/pylon/rubber_up_x_gap"
       }
     },
     {
       "when": {
+        "axis": "x",
         "index": "0",
         "insulated_south": "false"
       },
       "apply": {
-        "model": "creativeengineering:block/pylon_hv_side_gap",
-        "y": 180
+        "model": "creativeengineering:block/pylon/hv_south_x_gap"
       }
     },
     {
       "when": {
+        "axis": "x",
         "index": "0",
         "insulated_south": "true"
       },
       "apply": {
-        "model": "creativeengineering:block/pylon_insulated_gap",
-        "y": 180
+        "model": "creativeengineering:block/pylon/rubber_south_x_gap"
       }
     },
     {
       "when": {
+        "axis": "x",
         "index": "0",
         "insulated_west": "false"
       },
       "apply": {
-        "model": "creativeengineering:block/pylon_hv_side_gap",
-        "y": 270
+        "model": "creativeengineering:block/pylon/hv_down_x_gap"
       }
     },
     {
       "when": {
+        "axis": "x",
         "index": "0",
         "insulated_west": "true"
       },
       "apply": {
-        "model": "creativeengineering:block/pylon_insulated_gap",
-        "y": 270
+        "model": "creativeengineering:block/pylon/rubber_down_x_gap"
+      }
+    },
+    {
+      "when": {
+        "axis": "y",
+        "index": "1|2|3|4|5|6|7|8|9|10|11|12|13|14|15|16|17|18|19|20|21|22|23|24|25|26|27|28|29|30|31|32|33|34|35|36|37|38|39|40|41|42|43|44|45|46|47|48|49|50|51|52|53|54|55|56|57|58|59|60|61|62|63"
+      },
+      "apply": {
+        "model": "creativeengineering:block/pylon/hv_core_y"
+      }
+    },
+    {
+      "when": {
+        "axis": "y",
+        "index": "1|2|3|4|5|6|7|8|9|10|11|12|13|14|15|16|17|18|19|20|21|22|23|24|25|26|27|28|29|30|31|32|33|34|35|36|37|38|39|40|41|42|43|44|45|46|47|48|49|50|51|52|53|54|55|56|57|58|59|60|61|62|63",
+        "insulated_north": "false"
+      },
+      "apply": {
+        "model": "creativeengineering:block/pylon/hv_north_y"
+      }
+    },
+    {
+      "when": {
+        "axis": "y",
+        "index": "1|2|3|4|5|6|7|8|9|10|11|12|13|14|15|16|17|18|19|20|21|22|23|24|25|26|27|28|29|30|31|32|33|34|35|36|37|38|39|40|41|42|43|44|45|46|47|48|49|50|51|52|53|54|55|56|57|58|59|60|61|62|63",
+        "insulated_north": "true"
+      },
+      "apply": {
+        "model": "creativeengineering:block/pylon/rubber_north_y"
+      }
+    },
+    {
+      "when": {
+        "axis": "y",
+        "index": "1|2|3|4|5|6|7|8|9|10|11|12|13|14|15|16|17|18|19|20|21|22|23|24|25|26|27|28|29|30|31|32|33|34|35|36|37|38|39|40|41|42|43|44|45|46|47|48|49|50|51|52|53|54|55|56|57|58|59|60|61|62|63",
+        "insulated_east": "false"
+      },
+      "apply": {
+        "model": "creativeengineering:block/pylon/hv_east_y"
+      }
+    },
+    {
+      "when": {
+        "axis": "y",
+        "index": "1|2|3|4|5|6|7|8|9|10|11|12|13|14|15|16|17|18|19|20|21|22|23|24|25|26|27|28|29|30|31|32|33|34|35|36|37|38|39|40|41|42|43|44|45|46|47|48|49|50|51|52|53|54|55|56|57|58|59|60|61|62|63",
+        "insulated_east": "true"
+      },
+      "apply": {
+        "model": "creativeengineering:block/pylon/rubber_east_y"
+      }
+    },
+    {
+      "when": {
+        "axis": "y",
+        "index": "1|2|3|4|5|6|7|8|9|10|11|12|13|14|15|16|17|18|19|20|21|22|23|24|25|26|27|28|29|30|31|32|33|34|35|36|37|38|39|40|41|42|43|44|45|46|47|48|49|50|51|52|53|54|55|56|57|58|59|60|61|62|63",
+        "insulated_south": "false"
+      },
+      "apply": {
+        "model": "creativeengineering:block/pylon/hv_south_y"
+      }
+    },
+    {
+      "when": {
+        "axis": "y",
+        "index": "1|2|3|4|5|6|7|8|9|10|11|12|13|14|15|16|17|18|19|20|21|22|23|24|25|26|27|28|29|30|31|32|33|34|35|36|37|38|39|40|41|42|43|44|45|46|47|48|49|50|51|52|53|54|55|56|57|58|59|60|61|62|63",
+        "insulated_south": "true"
+      },
+      "apply": {
+        "model": "creativeengineering:block/pylon/rubber_south_y"
+      }
+    },
+    {
+      "when": {
+        "axis": "y",
+        "index": "1|2|3|4|5|6|7|8|9|10|11|12|13|14|15|16|17|18|19|20|21|22|23|24|25|26|27|28|29|30|31|32|33|34|35|36|37|38|39|40|41|42|43|44|45|46|47|48|49|50|51|52|53|54|55|56|57|58|59|60|61|62|63",
+        "insulated_west": "false"
+      },
+      "apply": {
+        "model": "creativeengineering:block/pylon/hv_west_y"
+      }
+    },
+    {
+      "when": {
+        "axis": "y",
+        "index": "1|2|3|4|5|6|7|8|9|10|11|12|13|14|15|16|17|18|19|20|21|22|23|24|25|26|27|28|29|30|31|32|33|34|35|36|37|38|39|40|41|42|43|44|45|46|47|48|49|50|51|52|53|54|55|56|57|58|59|60|61|62|63",
+        "insulated_west": "true"
+      },
+      "apply": {
+        "model": "creativeengineering:block/pylon/rubber_west_y"
+      }
+    },
+    {
+      "when": {
+        "axis": "y",
+        "index": "0"
+      },
+      "apply": {
+        "model": "creativeengineering:block/pylon/hv_core_y_gap"
+      }
+    },
+    {
+      "when": {
+        "axis": "y",
+        "index": "0",
+        "insulated_north": "false"
+      },
+      "apply": {
+        "model": "creativeengineering:block/pylon/hv_north_y_gap"
+      }
+    },
+    {
+      "when": {
+        "axis": "y",
+        "index": "0",
+        "insulated_north": "true"
+      },
+      "apply": {
+        "model": "creativeengineering:block/pylon/rubber_north_y_gap"
+      }
+    },
+    {
+      "when": {
+        "axis": "y",
+        "index": "0",
+        "insulated_east": "false"
+      },
+      "apply": {
+        "model": "creativeengineering:block/pylon/hv_east_y_gap"
+      }
+    },
+    {
+      "when": {
+        "axis": "y",
+        "index": "0",
+        "insulated_east": "true"
+      },
+      "apply": {
+        "model": "creativeengineering:block/pylon/rubber_east_y_gap"
+      }
+    },
+    {
+      "when": {
+        "axis": "y",
+        "index": "0",
+        "insulated_south": "false"
+      },
+      "apply": {
+        "model": "creativeengineering:block/pylon/hv_south_y_gap"
+      }
+    },
+    {
+      "when": {
+        "axis": "y",
+        "index": "0",
+        "insulated_south": "true"
+      },
+      "apply": {
+        "model": "creativeengineering:block/pylon/rubber_south_y_gap"
+      }
+    },
+    {
+      "when": {
+        "axis": "y",
+        "index": "0",
+        "insulated_west": "false"
+      },
+      "apply": {
+        "model": "creativeengineering:block/pylon/hv_west_y_gap"
+      }
+    },
+    {
+      "when": {
+        "axis": "y",
+        "index": "0",
+        "insulated_west": "true"
+      },
+      "apply": {
+        "model": "creativeengineering:block/pylon/rubber_west_y_gap"
+      }
+    },
+    {
+      "when": {
+        "axis": "z",
+        "index": "1|2|3|4|5|6|7|8|9|10|11|12|13|14|15|16|17|18|19|20|21|22|23|24|25|26|27|28|29|30|31|32|33|34|35|36|37|38|39|40|41|42|43|44|45|46|47|48|49|50|51|52|53|54|55|56|57|58|59|60|61|62|63"
+      },
+      "apply": {
+        "model": "creativeengineering:block/pylon/hv_core_z"
+      }
+    },
+    {
+      "when": {
+        "axis": "z",
+        "index": "1|2|3|4|5|6|7|8|9|10|11|12|13|14|15|16|17|18|19|20|21|22|23|24|25|26|27|28|29|30|31|32|33|34|35|36|37|38|39|40|41|42|43|44|45|46|47|48|49|50|51|52|53|54|55|56|57|58|59|60|61|62|63",
+        "insulated_north": "false"
+      },
+      "apply": {
+        "model": "creativeengineering:block/pylon/hv_up_z"
+      }
+    },
+    {
+      "when": {
+        "axis": "z",
+        "index": "1|2|3|4|5|6|7|8|9|10|11|12|13|14|15|16|17|18|19|20|21|22|23|24|25|26|27|28|29|30|31|32|33|34|35|36|37|38|39|40|41|42|43|44|45|46|47|48|49|50|51|52|53|54|55|56|57|58|59|60|61|62|63",
+        "insulated_north": "true"
+      },
+      "apply": {
+        "model": "creativeengineering:block/pylon/rubber_up_z"
+      }
+    },
+    {
+      "when": {
+        "axis": "z",
+        "index": "1|2|3|4|5|6|7|8|9|10|11|12|13|14|15|16|17|18|19|20|21|22|23|24|25|26|27|28|29|30|31|32|33|34|35|36|37|38|39|40|41|42|43|44|45|46|47|48|49|50|51|52|53|54|55|56|57|58|59|60|61|62|63",
+        "insulated_east": "false"
+      },
+      "apply": {
+        "model": "creativeengineering:block/pylon/hv_east_z"
+      }
+    },
+    {
+      "when": {
+        "axis": "z",
+        "index": "1|2|3|4|5|6|7|8|9|10|11|12|13|14|15|16|17|18|19|20|21|22|23|24|25|26|27|28|29|30|31|32|33|34|35|36|37|38|39|40|41|42|43|44|45|46|47|48|49|50|51|52|53|54|55|56|57|58|59|60|61|62|63",
+        "insulated_east": "true"
+      },
+      "apply": {
+        "model": "creativeengineering:block/pylon/rubber_east_z"
+      }
+    },
+    {
+      "when": {
+        "axis": "z",
+        "index": "1|2|3|4|5|6|7|8|9|10|11|12|13|14|15|16|17|18|19|20|21|22|23|24|25|26|27|28|29|30|31|32|33|34|35|36|37|38|39|40|41|42|43|44|45|46|47|48|49|50|51|52|53|54|55|56|57|58|59|60|61|62|63",
+        "insulated_south": "false"
+      },
+      "apply": {
+        "model": "creativeengineering:block/pylon/hv_down_z"
+      }
+    },
+    {
+      "when": {
+        "axis": "z",
+        "index": "1|2|3|4|5|6|7|8|9|10|11|12|13|14|15|16|17|18|19|20|21|22|23|24|25|26|27|28|29|30|31|32|33|34|35|36|37|38|39|40|41|42|43|44|45|46|47|48|49|50|51|52|53|54|55|56|57|58|59|60|61|62|63",
+        "insulated_south": "true"
+      },
+      "apply": {
+        "model": "creativeengineering:block/pylon/rubber_down_z"
+      }
+    },
+    {
+      "when": {
+        "axis": "z",
+        "index": "1|2|3|4|5|6|7|8|9|10|11|12|13|14|15|16|17|18|19|20|21|22|23|24|25|26|27|28|29|30|31|32|33|34|35|36|37|38|39|40|41|42|43|44|45|46|47|48|49|50|51|52|53|54|55|56|57|58|59|60|61|62|63",
+        "insulated_west": "false"
+      },
+      "apply": {
+        "model": "creativeengineering:block/pylon/hv_west_z"
+      }
+    },
+    {
+      "when": {
+        "axis": "z",
+        "index": "1|2|3|4|5|6|7|8|9|10|11|12|13|14|15|16|17|18|19|20|21|22|23|24|25|26|27|28|29|30|31|32|33|34|35|36|37|38|39|40|41|42|43|44|45|46|47|48|49|50|51|52|53|54|55|56|57|58|59|60|61|62|63",
+        "insulated_west": "true"
+      },
+      "apply": {
+        "model": "creativeengineering:block/pylon/rubber_west_z"
+      }
+    },
+    {
+      "when": {
+        "axis": "z",
+        "index": "0"
+      },
+      "apply": {
+        "model": "creativeengineering:block/pylon/hv_core_z_gap"
+      }
+    },
+    {
+      "when": {
+        "axis": "z",
+        "index": "0",
+        "insulated_north": "false"
+      },
+      "apply": {
+        "model": "creativeengineering:block/pylon/hv_up_z_gap"
+      }
+    },
+    {
+      "when": {
+        "axis": "z",
+        "index": "0",
+        "insulated_north": "true"
+      },
+      "apply": {
+        "model": "creativeengineering:block/pylon/rubber_up_z_gap"
+      }
+    },
+    {
+      "when": {
+        "axis": "z",
+        "index": "0",
+        "insulated_east": "false"
+      },
+      "apply": {
+        "model": "creativeengineering:block/pylon/hv_east_z_gap"
+      }
+    },
+    {
+      "when": {
+        "axis": "z",
+        "index": "0",
+        "insulated_east": "true"
+      },
+      "apply": {
+        "model": "creativeengineering:block/pylon/rubber_east_z_gap"
+      }
+    },
+    {
+      "when": {
+        "axis": "z",
+        "index": "0",
+        "insulated_south": "false"
+      },
+      "apply": {
+        "model": "creativeengineering:block/pylon/hv_down_z_gap"
+      }
+    },
+    {
+      "when": {
+        "axis": "z",
+        "index": "0",
+        "insulated_south": "true"
+      },
+      "apply": {
+        "model": "creativeengineering:block/pylon/rubber_down_z_gap"
+      }
+    },
+    {
+      "when": {
+        "axis": "z",
+        "index": "0",
+        "insulated_west": "false"
+      },
+      "apply": {
+        "model": "creativeengineering:block/pylon/hv_west_z_gap"
+      }
+    },
+    {
+      "when": {
+        "axis": "z",
+        "index": "0",
+        "insulated_west": "true"
+      },
+      "apply": {
+        "model": "creativeengineering:block/pylon/rubber_west_z_gap"
       }
     }
   ]
