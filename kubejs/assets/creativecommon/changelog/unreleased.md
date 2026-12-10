@@ -45,6 +45,7 @@
 
 - **Changed:** Yuushya Modelling updated to 2.4.1 [2.2.0]: Entity Block collision shapes, ambient occlusion, Fine Tune and Input modes; new Item Block, Text Block, Color Picker, History List and modeling primitives; old builds are kept.
 - **New:** Text Block recipe: Paper, Ink Sac and Kelp make 8; it drops itself when broken (not when exploded).
+- **Changed:** Any modeling primitive cuts into any other in the Stonecutter [only Cube (Full Block) could be cut].
 - **Fixed:** Yuushya screens:
   - Hidden Text Block layers are hidden on the block and the item [stayed visible].
   - A hex color field sits under the color picker [was missing]; picking a color with nothing selected styles the next typed text [ignored].
@@ -66,6 +67,10 @@
 ## Dyeing <!-- icon: minecraft:red_dye -->
 
 - **Fixed:** Soap no longer changes Botania mystical flowers placed in the world [turned them white].
+
+## Flowers <!-- icon: minecraft:poppy -->
+
+- **Fixed:** Bone meal on a grown flower bush no longer drops a copy of the bush [dropped one each time]; loose flowers still drop a copy.
 
 ## TNT <!-- icon: minecraft:tnt -->
 
