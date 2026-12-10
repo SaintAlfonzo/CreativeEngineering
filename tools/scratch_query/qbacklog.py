@@ -13,7 +13,7 @@ are left out.
 Cost: a row id costs the median wall time of its earlier verdicts (perf/runs/*/*_res/verdicts/ID.json), else
 --row-secs; a drive step (rows file, section, world group) adds --boot-secs once. Steps are picked greedily by
 (TODO rows whose server ids are then all planned, plus a quarter per row partly covered) per minute, so the rows that
-clear for the least time go first. Client ids (CQ-, @client true) are listed apart, in the same greedy order by TODO row.
+clear for the least time go first. Client ids (CQ-, @client true, a client @phase) are listed apart, in the same greedy order by TODO row.
 
 Writes perf/runs/RUN/backlog/: rows.csv (TODO row, status, tests, server ids, client ids, ids not found, cost),
 plan.json (for `qrun.py drive start RUN --plan-json`), client_ids.txt, unmapped.txt (open rows with no runnable id).
@@ -147,7 +147,7 @@ def main(argv):
 			if not hit[4]:
 				if not sup:
 					miss.add(i)
-			elif hit[3].get('client') == 'true' or i.startswith('CQ-'):
+			elif hit[3].get('client') == 'true' or i.startswith('CQ-') or (hit[3].get('phase') or '').startswith('client'):
 				if tiers & {'C', 'C~'}:
 					cli.add(i)
 			elif tiers & {'S', 'S~'}:
