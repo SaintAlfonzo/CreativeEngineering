@@ -1,0 +1,52 @@
+# SPDX-License-Identifier: GPL-3.0-only
+# Scratch run r1210pb (2026-12-10), row writer ipdf: dated fixes client row (plan_dated_fixes.md DF16, `item-physics #20`):
+# a real player with Fire Resistance walks 2 deep lava and 2 deep water; the owner fixes lava speed only if the r1206
+# bot finding (lava as fast as water, 0.0777 against 0.0707 blocks a tick) holds for a real player. Capture driver
+# (run_captures.py serve, `qrun.py client`). CQ-YMB-09 (r1205/C2_vintage_client.qb) is reused, see reuse_rows.txt.
+
+@@section 1
+@@title r1210 dated fixes, client (DF16 lava speed)
+@@family client/input/gameplay
+@@feature item_physics
+@@phase client
+@@date 2026-12-10
+@@jars creativecommon
+@@sources feature_writeup/item_physics.md feature_writeup/plan_dated_fixes.md
+@@code development/creativeCommon/src/main/java/com/SaintAlfonzo/creativecommon/effect/LavaMovement.java
+@@table world
+
+## CQ-IP-49 | Lava speed with Fire Resistance (DF16): a real survival player walks 2 deep lava about a quarter as fast as 2 deep water
+@group client
+@commands two 1 wide channels 40 long at x 40 and x 44 (floor y 99), 2 deep water and 2 deep lava; survival, Fire Resistance 300 s; walk forward 60 ticks in each from the channel start; READ walk lines; the shell prints the lava / water distance ratio
+@pass both walks run 60 ticks (READ walk lines); IP-49: lava distance under 0.5 of the water distance (test: about a quarter); LOOK: the ratio in the shell file (r1206 bot: 1.1, the finding DF16 checks)
+@fails ratio near 1: Fire Resistance does not slow lava walking for a real player either (LavaMovement lavaSpeed 0.25, LivingEntityLavaTravelMixin): `item-physics #20` gets its fix; ratio under 0.5 here while the bot read 1.1: the bot path differs (no client input), close #20 as a bot artifact
+@from IP-49
+do {"macro": "clean_shot"}
+> forceload add 32 -16 63 63
+sleep 2
+> fill 36 98 -2 48 104 44 minecraft:stone
+> fill 37 105 -2 47 110 44 minecraft:air
+> fill 40 100 0 40 103 42 minecraft:air
+> fill 44 100 0 44 103 42 minecraft:air
+> fill 40 100 1 40 101 41 minecraft:water
+> fill 44 100 1 44 101 41 minecraft:lava
+do {"cmd": "gamemode survival"}
+do {"cmd": "effect give @s minecraft:fire_resistance 300 0 true"}
+do {"look": {"from": "40 101.62 1", "yaw": 0, "pitch": 0}}
+do {"fly": false}
+do {"wait": 20}
+do {"walk": 60, "keys": "forward", "after": 5, "expect": "READ walk ticks 60 dist"}
+do {"player_pos": true}
+do {"look": {"from": "44 101.62 1", "yaw": 0, "pitch": 0}}
+do {"fly": false}
+do {"wait": 20}
+do {"effects": true, "expect": "minecraft:fire_resistance amp 0"}
+do {"walk": 60, "keys": "forward", "after": 5, "expect": "READ walk ticks 60 dist"}
+do {"player_pos": true}
+shell python3 -I -c 'import re; t=open("logs/latest.log",errors="replace").read(); w=re.findall(r"READ walk ticks (\d+) dist ([\d.]+)",t)[-2:]; print("walks (water, lava):",w); print("lava/water ratio:", round(float(w[1][1])/float(w[0][1]),3) if len(w)==2 and float(w[0][1])>0 else "n/a")'; true
+do {"cmd": "gamemode creative"}
+do {"look": {"from": "42 106.62 -1", "yaw": 0, "pitch": 0}}
+# the stone block stays (a creative player over a cleared area would stand above the void; capture world is throwaway)
+> forceload remove 32 -16 63 63
+do {"macro": "clean_shot_end"}
+look IP-49 / DF16: the two READ walk lines (water first, lava second) and the shell ratio; under 0.5 passes the test's "clearly slower", near 1 confirms the r1206 bot finding
