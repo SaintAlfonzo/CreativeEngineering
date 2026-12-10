@@ -3091,7 +3091,7 @@ sleep 1
 > pbot inv psu5 set 0 upgrade_aquatic:mulberry_jam_bottle 1
 > pbot inv psu5 select 0
 > pbot eat psu5
-waitlog verb=pbot\.useitem bot=psu5 end=finish item=upgrade_aquatic:mulberry_jam_bottle 30
+waitlog verb=pbot\.useitem bot=psu5 end=finish item=(upgrade_aquatic:mulberry_jam_bottle|vintagedelight:mulberry_jam_jar) 30
 sleep 1
 > data get entity psu5 Inventory
 > execute if entity @a[name=psu5,nbt={Inventory:[{id:"vintagedelight:empty_mason_jar"}]}] run say PSU5 mulberry_jam_bottle

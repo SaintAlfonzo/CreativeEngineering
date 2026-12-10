@@ -10067,7 +10067,7 @@ reject has the following block data: .*minecraft:gold_ingot
 @fails `CrowSaltJeiPlugin`, `SaltEvents.onTooltip` (client only), `en_us.json` keys `hearthandharvest.salt_lick.hint`, `jei.info.*`.
 @reviewed 2026-11-20
 # setup: client through run_captures.py serve (creative superflat); every position is relative to the player (~), so a row runs wherever the last one left the player
-do {"tooltip_text": "salt:salt_block", "expect": "Animals lick this"}
+do {"tooltip_text": "salt:raw_rock_salt_block", "expect": "Animals lick this"}
 do {"tooltip_text": "hearthandharvest:lightly_licked_salt_block", "expect": "Animals lick this"}
 do {"tooltip_text": "hearthandharvest:well_licked_salt_block", "expect": "Animals lick this"}
 do {"tooltip_text": "hearthandharvest:heavily_licked_salt_block", "expect": "Animals lick this"}
@@ -10076,7 +10076,7 @@ do {"tooltip_text": "hearthandharvest:waxed_lightly_licked_salt_block", "reject"
 do {"tooltip_text": "hearthandharvest:waxed_well_licked_salt_block", "reject": "Animals lick this"}
 do {"tooltip_text": "hearthandharvest:waxed_heavily_licked_salt_block", "reject": "Animals lick this"}
 do {"wait": "jei"}
-do {"screen": "jei_recipes:salt:salt_block"}
+do {"screen": "jei_recipes:salt:raw_rock_salt_block"}
 shot jei_salt_block
 do {"screen": "close"}
 do {"screen": "jei_recipes:hearthandharvest:lightly_licked_salt_block"}

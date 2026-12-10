@@ -1,12 +1,13 @@
 # Scratch runner claim
 
 One session runs scratch servers or clients at a time (skill `scratch-test`, part B1). Claim this file before
-Updated: 2026-12-10 12:25
+Updated: 2026-12-10 14:55
 State: idle
-Runner: scratch runner subagent (wave 1) of the orchestrator session (never-run backlog, 2026-12-10)
+Runner: scratch runner subagent (wave 2) of the orchestrator session (never-run backlog, 2026-12-10)
 ETA: -
 Phase: done
 Run: none
+Previous: r1210c finished 2026-12-10 14:55: never-run backlog wave 2, client ids (3 capture launches, 5 pairs, server drive r1210cs + r1210csr for 8 CQ server rows): 118 ids PASS 17, FAIL 5, BATCH-FAULT 21, LOOK 75; 68 ids with earlier results not taken; [scratch_run_2026-12-10.md](scratch_run_2026-12-10.md) 12
 Previous: r1210u finished 2026-12-10 12:23: never-run backlog wave 1, 43 server ids (drive r1210u 36 steps + reruns r1210ur 7 steps): PASS 29, FAIL 7, BATCH-FAULT 5, LOOK 2 owner; 6 CSW client ids deferred; [scratch_run_2026-12-10.md](scratch_run_2026-12-10.md) 11
 Previous: r1210pb last rerun finished 2026-12-10 05:35: SQ-ELB-31, -33 PASS, -32 HV FAIL (no shock on break), SQ-OXD-15 pair PASS on default prep; [scratch_run_2026-12-10.md](scratch_run_2026-12-10.md) 10
 Previous: r1210pb fix round finished 2026-12-10 05:20: SQ-ELB-09, -41, SQ-IP-60, -61, SQ-OXD-15 pair PASS (join fixed); SQ-ELB-31 to -33 FAIL with aim proven (electrified-blocks #15); [scratch_run_2026-12-10.md](scratch_run_2026-12-10.md) 9

@@ -759,6 +759,19 @@ the removed `feature_writeup/testing/scratch_queue.md` under "World groups" (git
 - Capture driver heartbeat is 60 s: a `/reload` after F3+T keeps the client busy longer and the driver aborts the row (r1209ff CQ-CR-07); restart the client before reruns that follow an F3+T batch.
 - The driver `eat` step only sees a stack-count drop, so multi-serving cans read "nothing eaten" (generators-and-tests #57); capture world spawn area was damaged by the void falls, a fresh capture world is needed (#59) (r1209ff).
 
+- (r1210c) Capture batches: `tools/scratch_query/batches/r1210c/reset.qb` (respawn if dead, creative on the floor,
+  clean_shot, `gamerule fallDamage false`, loose entities killed, origin cleared) between every `qclient_list.py`
+  line kept a whole client pass alive; without fallDamage off, survival rows still died of fall damage inside the row
+  on their y 100 platforms and the client crashed on the dead player (generators-and-tests #58).
+- (r1210c) `look.at` adds 0.5 to y as well as x and z: an `at` y of 101 on a block whose top is 101 aims half a block
+  over it, so `use` and `target` hit the floor or the block behind (CM-10, CQ-FF-10, FF-16, CQ-PL-10, CQ-WL-08).
+  `look.from` y is the eye: on a y 100 floor top use about 101.6 (FBB-01b, -07b, -10b).
+- (r1210c) Client id lists: some `CQ-` rows are server rows (`@client false`, pbot verbs, `@group A`: CQ-PSU-05,
+  CQ-WC-06, CQ-SINK-*, CQ-RPI-01, -39, CQ-OB-04, CQ-SLT-02); check `@client` before planning a client launch. Client
+  RES dirs sit one level deeper (`perf/runs/RUN/client/*_res/`): a "never run" filter on `perf/runs/*/*_res/` misses them.
+- (r1210c) Pair rows: lines logged during the join (`[trade sync] applied`, `sent N trade list(s)`) come before the row
+  window opens; `waitlog` / `expect` miss them, use `cli:bootexpect` / `srv:bootexpect` (CQ-TSY-01).
+
 ## Perf and timing
 
 - Boot-to-boot time spread is about 9 s: compare means of 3+ boots for A/B timing (`bench_boot.sh`).
