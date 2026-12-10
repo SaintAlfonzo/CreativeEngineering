@@ -102,6 +102,9 @@ Listed so nothing is assumed covered. No art means no oxidation (texture rule: n
 | R27 | "d4: add back as oxidation targets with create 6 textures and shapes" | conflict | Reverses R18's cut: Design n' Decor copper boiler, bolt, catwalk and floodlight become targets with the Design n' Decor 2.2b art and shape and upstream's aged art (`mod-integration #147`) | 2026-12-09 | chat 2026-12-09 |
 | R28 | "deco copper coins should be implemented as decorative copper coins, and also be an oxidation target" | conflict | Reverses R19: Create Deco's Decorative Copper Coin and Coinstack (already named so, namechanges.js) are targets again, coinstack with upstream's aged art; the loose coin has no upstream aged art, its look waits on the preview (D5, `mod-integration #157`) | 2026-12-09 | chat 2026-12-09 |
 | R29 | "update all of adjacent.png minus copper item, nugget, sheet, and crushed for now" | clear | Create 6.0.10 art for the cam linkage, drain top, Create copper door item, worn copper diving armor and creative fluid tank; "copper item" read as the copper ingot (agent reading) (`mod-integration #158`) | 2026-12-09 | chat 2026-12-09 |
+| R30 | "use -0.08 on the copper coins" (D5) | clear | Loose coin: Create Deco 2.1.3 coin through `palette_swap.py --copper`, palette per stage upstream's aged coinstack item; then every aged coin and pile item has its outline colors darkened with `palette_swap.py` (its own outline colors as a `colors:` swatch, `--val-shift -0.08`, every other color kept); the pile is no longer an exact upstream copy (`mod-integration #157`) | 2026-12-10 | chat 2026-12-10 |
+| R31 | "use the create 6 ingot, nugget, and crushed copper" | conflict | Narrows R29's exclusion: Create 6.0.10 art for the copper ingot (now Create 0.5.1's art through the Create Tweaks Compats resource pack), Create's copper nugget and crushed raw copper; the sheet stays (`mod-integration #159`) | 2026-12-10 | chat 2026-12-10 |
+| R32 | "only use creates nugget w/ create 6 texture as the only copper nugget" | clear | Create's copper nugget is the pack's only copper nugget; Immersive Engineering's and Everything Copper's are unified away (`metal-and-materials #2`) | 2026-12-10 | AskUserQuestion 2026-12-10 |
 
 ## 4. Phases (build order)
 
@@ -170,7 +173,7 @@ commit, and its TODO row logged.
 - **P10 Owner notes on r1209oxdb (2026-12-09; R20 to R23).** Rows `mod-integration #147` to `#155`,
   `generators-and-tests #66`, `mod-integration #156` (R24). First the comparison renders (`#155`); the hose pulley, drain and spout fix method
   (`#149` to `#151`) waited on them; R25 folded `#148` to `#151` and `#154` into `#147` (Create 6 era art, models and
-  upstream's full aged set on every target). Then `#147` (with R27), `#157` (coins, R28), `#158` (R29), the lamp light (`#153`), the door capture check (`#152`) and the preset (`generators-and-tests #66`),
+  upstream's full aged set on every target). Then `#147` (with R27), `#157` (coins, R28), `#158` (R29), `#159` (R31), `metal-and-materials #2` (R32), the lamp light (`#153`), the door capture check (`#152`) and the preset (`generators-and-tests #66`),
   then the `breakDrops` option (R24), then a client retest.
 
 Order: P0 -> P1 -> P2 (before any live test: P2 changes state ids, so test on fresh worlds only) -> P3, P4 -> P6 ->
@@ -335,3 +338,4 @@ P7 (P7c needs P1's ingredient type, P7a with the jar removal in one install) -> 
 - 2026-12-09: R25 (Create 6 texture and shape for every target) answered D1 and D2; non-target copper blocks marked and rendered (`others_1.png`), D3 open.
 - 2026-12-09: R26 answered D3 (all of them); copper light maps to `dndecor:copper_lamp` (the member's art is upstream's `lamps/copper_lit`). No open decisions.
 - 2026-12-09: D4 answered (R27); coins back as targets (R28, D5 open on the loose coin's art); adjacent textures (R29); copper metal set render `copper_family.png`.
+- 2026-12-10: D5 answered (R30, outline -0.08); Create 6 ingot, nugget, crushed copper (R31); one copper nugget (R32). No open decisions.
