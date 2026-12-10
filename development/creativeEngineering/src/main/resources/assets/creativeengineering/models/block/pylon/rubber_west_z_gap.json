@@ -1,15 +1,15 @@
 {
   "parent": "block/block",
   "textures": {
-    "side": "creativeengineering:block/insulated/insulated_block",
-    "particle": "creativeengineering:block/insulated/insulated_block"
+    "side": "creativeengineering:block/pylon/pylon_rubber_side",
+    "particle": "creativeengineering:block/pylon/pylon_rubber_side"
   },
   "elements": [
     {
       "from": [
         0,
         0,
-        0
+        1
       ],
       "to": [
         16,
@@ -17,15 +17,16 @@
         16
       ],
       "faces": {
-        "north": {
+        "west": {
           "uv": [
             0,
             0,
             16,
-            16
+            15
           ],
           "texture": "#side",
-          "cullface": "north"
+          "cullface": "west",
+          "rotation": 90
         }
       }
     }
