@@ -72,9 +72,9 @@ Create Crafts & Additions' own effect is remapped to Creative Common's, so the T
   Allurement's Reeling, Alex's Mobs' squid grapple and vine lasso (before and after it ties a mob), and a lead a player
   holds.
   - Rod, feather, bolt and lasso before tying: at LV the line sticks to the power line and always holds the player
-    (R115), with a 1 damage zap each second; when the hold time is up the line breaks instead of a throw. At MV and HV
+    (R115), with a zap each second; when the hold time is up the line breaks instead of a throw. At MV and HV
     the line breaks at once with an MV shock, no hold, no throw. Line zaps and MV shocks deal the touched source's damage
-    scaled by what it holds; a slight shock is Shocked I for 1 s with no damage (R114, ruled; being built).
+    scaled by what it holds; a slight shock is Shocked I for 1 s with no damage (R114).
   - A broken line costs the rod or crossbow 20 % of its durability. Jumping or crouching snaps the line and costs it
     too (R116); switching items is free and stops the shocks; a Faraday-protected LV hold leaves the hook stuck on the
     wire with no hold and no zap, and reeling in frees it at no cost (R117).
@@ -149,7 +149,7 @@ Create Crafts & Additions' own effect is remapped to Creative Common's, so the T
 - [ ] **ELB-36 Reeling bolt:** shoot a crossbow with Reeling so the bolt's line crosses a live LV wire -> the bolt sticks to it and the shooter is held; the crossbow takes the 20 % durability when the line breaks. MV and HV break it at once.
 - [ ] **ELB-37 Faraday and lines:** repeat ELB-31 in Faraday boots -> the hook stays stuck on the LV wire with no hold and no zap; reeling in frees it at no durability cost. The full set gives no shock at all.
 - [ ] **ELB-38 Switching free:** in every line test hold the line, then switch hotbar items -> the line breaks (or frees) with no durability loss and the shocks stop; at Shocked II or III switching is blocked and the hold runs on.
-- [ ] **ELB-39 Line damage (R114, being built):** touch a live LV, MV and HV source through a line with a full and then a nearly empty source -> zaps and the MV shock scale with the energy it holds; a slight shock is Shocked I for 1 s and no damage.
+- [ ] **ELB-39 Line damage (R114):** touch a live LV, MV and HV source through a line with a full and then a nearly empty source -> zaps and the MV shock scale with the energy it holds; a slight shock is Shocked I for 1 s and no damage.
 - [ ] **ELB-40 Doors, trapdoors and gates in a row:** a copper row with a door open on its hinge side, closed, and a double-width case (a center-folding door or fence gate open) -> hinge side live and far side cut when open; the center-folding door and the fence gate shock only when both sides are live. A fence gate across the row stops it from forming (hammering says so); a gate parallel to it is part of the row.
 - [ ] **ELB-41 Insulated items:** with chance 1.0 swing rubber, glass, terracotta, a nether brick, plastic, duroplast and a Dragon Loot sword at a live row -> never held; clay brick, a glass bottle, hemp fabric and an insulated wire coil -> held. A new modded item crafted from rubber is insulated after the tag is rebuilt; an entry in `insulated_overrides.csv` with `remove` takes an item out, `add` puts one in.
 - [ ] **ELB-42 Dragon armor:** wear the full Dragon Loot set (plain, then upgraded chestplate) -> no shock from any source; boots and leggings alone stop holds at LV and MV; only the chestplate -> mining and using a live block is safe, walking into it shocks.
