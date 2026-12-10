@@ -1,5 +1,26 @@
 # Unreleased
 
+## Item Physics <!-- icon: minecraft:lava_bucket -->
+
+- **Changed:** Dropped items in fire and lava:
+  - Items burn after a short time in fire instead of at once: wood after 1 s, drinks after 3 s, glass after 5 s; ash and dirty shards survive fire.
+  - Drinks leave their empty container, splash and lingering potions burst, canned sodas pop, stews leave ash [vanished].
+  - Glass in fire turns into dirty glass or breaks into shards, then into dirty shards; lava destroys glass, drinks and glass containers outright.
+  - Tools below diamond salvage into their material by durability in fire; diamond tools survive fire and salvage into diamonds in lava.
+  - Enchanted items survive fire and lava and rest on lava; items renamed in an anvil survive fire.
+  - Gems and gem blocks survive lava and rest on it [burned]; overworld stone, metal blocks and masonry burn in lava [survived]; heavy blocks that survive lava sink a little, then rise and rest on the surface [sank].
+  - Cactus, mobs and other damage no longer destroy dropped items; fire, lava, explosions, lightning and the void still do.
+  - JEI's Burning tab shows what each item leaves behind.
+- **Changed:** Glass in machines:
+  - Furnaces and blast furnaces turn glass, panes and shards into 1 Dirty Shard [glass became Dirty Glass or Clear Shards].
+  - Only the Clayworks Kiln makes Dirty Glass; Create fans that smoke items run every Kiln recipe.
+  - Create fans that blast glass give about 3 Dirty Shards per block; Create washing cleans Dirty Glass, panes and shards [only Soap].
+- **Changed:** Lava movement:
+  - Players and mobs move through lava at a quarter of water speed [two fifths].
+  - Lava Swimmer (was Lava Vision) lets you swim in lava as in water and grants fire and lava immunity.
+  - Fire-immune mobs swim in lava like water; blazes, small magma cubes, warped toads, straddlers, stradpoles, soul vultures, crimson mosquitoes and warped moscos stand on it.
+- **Removed:** Create: Dreams & Desires gilded rose tools and the excavation drill.
+
 ## Copper and Iron Aging <!-- icon: create:fluid_pipe -->
 
 - **Changed:** Looking at an aged or waxed copper block shows its stage and wax, and pipes keep both when wrenched or encased [they reset].
