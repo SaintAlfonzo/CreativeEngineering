@@ -19,8 +19,11 @@
   {"id": "ae2:fluix_sword", "required": false},
   {"id": "ae2:fluix_wall", "required": false},
   {"id": "appbot:fluix_mana_pool", "required": false},
+  {"id": "architects_palette:entwine_rod", "required": false},
   {"id": "biomancy:gem_fragments", "required": false},
   {"id": "botania:crystal_bow", "required": false},
+  {"id": "constructionwand:core_angel", "required": false},
+  {"id": "constructionwand:core_destruction", "required": false},
   {"id": "create:chromatic_compound", "required": false},
   {"id": "create_confectionery:full_ruby_chocolate_bar", "required": false},
   {"id": "create_dd:amethyst_block_pillar", "required": false},
@@ -53,6 +56,10 @@
   {"id": "delightful:large_amethyst_knife", "required": false},
   {"id": "delightful:onyx_knife", "required": false},
   {"id": "delightful:utherium_knife", "required": false},
+  {"id": "endersdelight:ender_shard", "required": false},
+  {"id": "endersdelight:enderman_sight", "required": false},
+  {"id": "endersdelight:sight_fragment", "required": false},
+  {"id": "ends_delight:ender_pearl_grain", "required": false},
   {"id": "geode:budding_basalt_ancient_debris", "required": false},
   {"id": "geode:budding_basalt_glowstone", "required": false},
   {"id": "geode:budding_basalt_gold_nugget", "required": false},
@@ -107,6 +114,7 @@
   {"id": "minecraft:dark_prismarine", "required": false},
   {"id": "minecraft:dark_prismarine_slab", "required": false},
   {"id": "minecraft:dark_prismarine_stairs", "required": false},
+  {"id": "minecraft:ender_pearl", "required": false},
   {"id": "minecraft:flint", "required": false},
   {"id": "minecraft:prismarine", "required": false},
   {"id": "minecraft:prismarine_brick_slab", "required": false},
@@ -184,6 +192,7 @@
   {"id": "upgrade_aquatic:prismarine_rod", "required": false},
   {"id": "upgrade_aquatic:prismarine_rod_bundle", "required": false},
   {"id": "vintageimprovements:sulfur", "required": false},
+  {"id": "waystones:attuned_shard", "required": false},
   {"id": "yuushya:shimmering_pearl", "required": false}
  ]
 }

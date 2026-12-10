@@ -1,0 +1,19 @@
+{
+ "replace": false,
+ "values": [
+  {"id": "alexsmobs:halo", "required": false},
+  {"id": "alexsmobs:skreecher_soul", "required": false},
+  {"id": "alexsmobs:soul_heart", "required": false},
+  {"id": "botania:life_essence", "required": false},
+  {"id": "botania:mana_powder", "required": false},
+  {"id": "botania:mana_string", "required": false},
+  {"id": "botania:phantom_ink", "required": false},
+  {"id": "botania:pixie_dust", "required": false},
+  {"id": "create_netherless:ectoplasm", "required": false},
+  {"id": "endersdelight:ethereal_saffron", "required": false},
+  {"id": "minecraft:ghast_tear", "required": false},
+  {"id": "minecraft:phantom_membrane", "required": false},
+  {"id": "quark:soul_bead", "required": false},
+  {"id": "waystones:warp_dust", "required": false}
+ ]
+}

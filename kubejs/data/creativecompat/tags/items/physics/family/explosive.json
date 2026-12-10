@@ -43,6 +43,8 @@
   {"id": "botania:mana_bomb", "required": false},
   {"id": "everythingcopper:tnt_copper_minecart", "required": false},
   {"id": "immersiveengineering:gunpowder_barrel", "required": false},
+  {"id": "immersivepetroleum:molotov", "required": false},
+  {"id": "immersivepetroleum:molotov_lit", "required": false},
   {"id": "minecraft:fire_charge", "required": false},
   {"id": "minecraft:firework_rocket", "required": false},
   {"id": "minecraft:firework_star", "required": false},
