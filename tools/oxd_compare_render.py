@@ -4,9 +4,14 @@
 aged sprites on both models (mod-integration #155, plan_creative_oxidation.md P10, decision D1).
 
     python3 tools/oxd_compare_render.py [--px 96] [--only ID,ID] [-o DIR]
+    python3 tools/oxd_compare_render.py --others        non-target Create blocks with a copper texture Create 6 also has
+
+Writes gaps.csv (others_gaps.csv): per target and view, the textures of the new model with no upstream aged sprite.
 
 One line per target block (from the member's oxidizable_blocks tag), one tile per model view:
-  pack clean | new clean | pack model + member exposed, weathered, oxidized | new model + member exposed, weathered, oxidized
+  pack clean | new clean | pack model + member exposed, weathered, oxidized | new model + upstream exposed, weathered,
+  oxidized (the full Create: Oxidized 1.0.0 set, DecompiledMods/createoxidized-forge-1.20.1-1.0.0.jar, which follows
+  the Create 6 era layouts; the member ships only the 62 sprites per stage that fit Create 0.5.1)
 Under each aged tile: aged/total textures the model uses (a part whose sprite has no aged copy stays clean).
 Old art: Create 0.5.1.i, Create Deco 1.3.3, Design n' Decor 0.4 (the pack's versions). New art: Create 6.0.10, Create
 Deco 2.1.3, Design n' Decor 2.2b (ids renamed to `dndecor:`). Jars are read from the launcher's downloads folder.
@@ -30,9 +35,10 @@ MEMBER = ROOT / 'development/creativeEngineering/members/creativeoxidation/src/m
 TAG = MEMBER / 'data/creativeoxidation/tags/blocks/oxidizable_blocks.json'
 OUT = ROOT / 'feature_writeup/renders/oxidation_compare'
 STAGES = ('exposed', 'weathered', 'oxidized')
+UPSTREAM = 'DecompiledMods/createoxidized-forge-1.20.1-1.0.0.jar'
 OLD_JARS = ('create-1.19.2-0.5.1.i.jar', 'createdeco-1.3.3-1.19.2.jar', 'design_decor-0.4-1.19.2.jar')
 NEW_JARS = ('create-1.21.1-6.0.10.jar', 'createdeco-2.1.3.jar', 'Design-n-Decor-1.21.1-2.2b.jar')
-NEW_ID = {'design_decor:copper_large_chain': 'dndecor:large_copper_chain', 'design_decor:copper_light': 'dndecor:copper_lamp'}
+NEW_ID = {'design_decor:copper_large_chain': 'dndecor:large_copper_chain', 'design_decor:copper_light': 'dndecor:copper_frontlight'}
 # extra model views per target (beyond the item model), as (label, model id under the block's namespace)
 VIEWS = {
 	'create:fluid_tank': [('top', 'create:block/fluid_tank/block_top'), ('single', 'create:block/fluid_tank/block_single')],
@@ -46,8 +52,9 @@ D1 = ('create:hose_pulley', 'create:item_drain', 'create:spout')
 class Column:
 	"""One art set: model and texture sources, plus an optional aged stage to remap textures to."""
 
-	def __init__(self, sources, stage=None):
+	def __init__(self, sources, stage=None, aged=None, prefix='creativeoxidation'):
 		self.sources, self.stage, self.hit, self.total = sources, stage, set(), set()
+		self.aged, self.prefix = aged, prefix
 
 	def asset(self, path):
 		for s in self.sources:
@@ -61,7 +68,7 @@ class Column:
 		if self.stage and rid.split(':')[1].startswith('block/'):
 			ns, p = rid.split(':', 1)
 			sub = p[len('block/'):] if ns == 'create' else f'compat/{ns}/{p[len("block/"):]}'
-			b = MEMBER_SRC.get(f'assets/creativeoxidation/textures/block/{self.stage}/{sub}.png')
+			b = self.aged.get(f'assets/{self.prefix}/textures/block/{self.stage}/{sub}.png')
 			self.total.add(rid)
 			if b is not None:
 				self.hit.add(rid)
@@ -97,8 +104,33 @@ def views(bid, new):
 	return out
 
 
+def other_ids(targets, old, new):
+	"""Create blocks (a blockstate in the pack's Create jar) not in the targets whose item model uses a texture with
+	`copper` in its path that Create 6 also has. Create's copper shingles and tiles weather natively (their own stage
+	blocks); they are listed too, one row per stage, waxed copies, slabs and stairs left out."""
+	col, newcol = Column(old), Column(new)
+	src = old[0]
+	out = []
+	for n in sorted(src.zf.namelist()):
+		if not (n.startswith('assets/create/models/item/') and n.endswith('.json')):
+			continue
+		p = n[len('assets/create/models/item/'):-5]
+		bid = f'create:{p}'
+		# waxed copies and slabs or stairs share their block's textures: one row per texture family
+		if p.startswith('waxed_') or p.endswith(('_slab', '_stairs')):
+			continue
+		if bid in targets or src.get(f'assets/create/blockstates/{p}.json') is None:
+			continue
+		R.asset = col.asset
+		textures, *_ = R.load_model(f'create:item/{p}')
+		texs = {R.resolve_tex(textures, v) for v in textures.values()} - {None}
+		if any('copper' in t and newcol.asset(R.res_path(t, 'textures', 'png'))[0] for t in texs):
+			out.append(bid)
+	return out
+
+
 def sheet(rows, px, path, title):
-	cols = ['pack clean', 'new clean'] + [f'pack {s}' for s in STAGES] + [f'new {s}' for s in STAGES]
+	cols = ['pack clean', 'new clean'] + [f'pack {s}' for s in STAGES] + [f'new+up {s}' for s in STAGES]
 	lab, pad, head = 230, 6, 28
 	w = lab + len(cols) * (px + pad)
 	h = head + len(rows) * (px + 18 + pad)
@@ -126,35 +158,51 @@ def main():
 	ap.add_argument('--px', type=int, default=96)
 	ap.add_argument('--only', help='comma list of block ids')
 	ap.add_argument('-o', '--out', default=str(OUT))
+	ap.add_argument('--others', action='store_true', help='non-target Create blocks with a copper texture also in Create 6')
 	a = ap.parse_args()
 	global MEMBER_SRC
 	MEMBER_SRC = R.Source('member', folder=MEMBER)
+	up = R._zip_source(ROOT / UPSTREAM, 'createoxidized')
 	vanilla = [s for s in [R._zip_source(R.P.vanilla_jar(), 'vanilla')] if s] if R.P.vanilla_jar() else []
 	old = [R._zip_source(DL / j, j) for j in OLD_JARS] + vanilla
 	new = [R._zip_source(DL / j, j) for j in NEW_JARS] + vanilla
 	ids = [v['id'] for v in json.loads(TAG.read_text())['values']]
+	if a.others:
+		ids = other_ids(ids, old, new)
 	if a.only:
 		ids = [i for i in ids if i in a.only.split(',')]
-	rows = {}
+	rows, gaps = {}, []
 	for bid in ids:
 		for (label, om), (_, nm) in zip(views(bid, False), views(bid, True)):
 			tiles = [(render(Column(old), om, a.px), ''), (render(Column(new), nm, a.px), '')]
-			for src, m in ((old, om), (new, nm)):
+			for src, m, ag, pre in ((old, om, MEMBER_SRC, 'creativeoxidation'), (new, nm, up, 'createoxidized')):
 				for st in STAGES:
-					c = Column(src, st)
+					c = Column(src, st, ag, pre)
 					t = render(c, m, a.px)
 					tiles.append((t, f'{len(c.hit)}/{len(c.total)} aged'))
+					if ag is up and st == 'exposed':
+						gaps.append((bid, label, len(c.hit), len(c.total), ' '.join(sorted(c.total - c.hit))))
 			rows.setdefault(bid in D1, []).append((f'{bid}\n{label}', tiles))
 	out = Path(a.out)
 	out.mkdir(parents=True, exist_ok=True)
 	made = []
+	import csv
+	with open(out / ('others_gaps.csv' if a.others else 'gaps.csv'), 'w', newline='') as f:
+		w = csv.writer(f)
+		w.writerow(['block', 'view', 'aged', 'textures', 'no upstream aged sprite (new model)'])
+		w.writerows(gaps)
+	if a.others:
+		for k in range(0, len(rows.get(False, [])), 12):
+			made.append(sheet(rows[False][k:k + 12], a.px, out / f'others_{k // 12 + 1}.png',
+				'Not oxidizable: pack clean vs Create 6 clean; member and upstream aged shown where a sprite exists'))
+		rows = {}
 	if rows.get(True):
 		made.append(sheet(rows[True], a.px, out / 'd1_hose_drain_spout.png',
-			'D1: Create 5 clean vs Create 6 clean, member aged sprites on both models'))
+			'Create 5 clean vs Create 6 clean; member aged on the pack model, upstream aged on the Create 6 model'))
 	rest = rows.get(False, [])
 	for k in range(0, len(rest), 12):
 		made.append(sheet(rest[k:k + 12], a.px, out / f'targets_{k // 12 + 1}.png',
-			'Pack clean vs newest upstream clean (Create 6.0.10, Create Deco 2.1.3, Design n\' Decor 2.2b), aged on both'))
+			'Pack clean vs newest upstream clean (Create 6.0.10, Create Deco 2.1.3, Design n\' Decor 2.2b), member aged on pack model, upstream aged on new model'))
 	for m in made:
 		print(m.relative_to(ROOT))
 	return 0
