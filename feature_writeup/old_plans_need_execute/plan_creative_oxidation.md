@@ -99,6 +99,9 @@ Listed so nothing is assumed covered. No art means no oxidation (texture rule: n
 | R24 | "add a config option to preserve oxidation state w/o silk touch, and to preserve oxidation state at all when broken (oxidation becomes purely visual component of block, not obtainable in item form)" | premise | No silk touch check existed (keepStageOnBreak kept the stage on any break). One option `breakDrops` ALWAYS / SILK_TOUCH / NEVER replaces keepStageOnBreak (R8, R12), default ALWAYS; NEVER also stops item spout and fan aging and hides staged items from the creative tab and JEI (R16 then applies only to ALWAYS and SILK_TOUCH) | 2026-12-09 | AskUserQuestion 2026-12-09 |
 | R25 | "for every copper block that is oxidizable with create oxidation, use the create 6 copper texture and target the create 6 copper shape" | clear | Answers D1 and D2, widens R20 and R21: every target takes the Create 6 era clean art and model (Create 6.0.10; Create Deco 2.1.3; Design n' Decor 2.2b), and the aged stages come from upstream Create: Oxidized 1.0.0's full sprite set, which follows those layouts (the member had copied only the 62 per stage that fit Create 0.5.1). Renders: [oxidation_compare/](../renders/oxidation_compare/), gaps only on non-copper parts (gaps.csv) | 2026-12-09 | chat 2026-12-09 |
 | R26 | "target all of other as well" (D3) | clear | The non-target Create copper blocks with Create 6 art move too: copper backtank, steam whistle, and Create's copper shingles and tiles at every stage (with their waxed, slab and stair copies). With R25 every Creative Oxidation sprite is an exact upstream copy (Create 6.0.10, Create Deco 2.1.3, Design n' Decor 2.2b, Create: Oxidized 1.0.0), renamed only where the pack's ids differ; the 6 tool-built sprites (fluid valve, engine, pump, drain side, pipes, pipes connected) are dropped with their sources.csv rows | 2026-12-09 | chat 2026-12-09 |
+| R27 | "d4: add back as oxidation targets with create 6 textures and shapes" | conflict | Reverses R18's cut: Design n' Decor copper boiler, bolt, catwalk and floodlight become targets with the Design n' Decor 2.2b art and shape and upstream's aged art (`mod-integration #147`) | 2026-12-09 | chat 2026-12-09 |
+| R28 | "deco copper coins should be implemented as decorative copper coins, and also be an oxidation target" | conflict | Reverses R19: Create Deco's Decorative Copper Coin and Coinstack (already named so, namechanges.js) are targets again, coinstack with upstream's aged art; the loose coin has no upstream aged art, its look waits on the preview (D5, `mod-integration #157`) | 2026-12-09 | chat 2026-12-09 |
+| R29 | "update all of adjacent.png minus copper item, nugget, sheet, and crushed for now" | clear | Create 6.0.10 art for the cam linkage, drain top, Create copper door item, worn copper diving armor and creative fluid tank; "copper item" read as the copper ingot (agent reading) (`mod-integration #158`) | 2026-12-09 | chat 2026-12-09 |
 
 ## 4. Phases (build order)
 
@@ -167,7 +170,7 @@ commit, and its TODO row logged.
 - **P10 Owner notes on r1209oxdb (2026-12-09; R20 to R23).** Rows `mod-integration #147` to `#155`,
   `generators-and-tests #66`, `mod-integration #156` (R24). First the comparison renders (`#155`); the hose pulley, drain and spout fix method
   (`#149` to `#151`) waited on them; R25 folded `#148` to `#151` and `#154` into `#147` (Create 6 era art, models and
-  upstream's full aged set on every target). Then `#147`, the lamp light (`#153`), the door capture check (`#152`) and the preset (`generators-and-tests #66`),
+  upstream's full aged set on every target). Then `#147` (with R27), `#157` (coins, R28), `#158` (R29), the lamp light (`#153`), the door capture check (`#152`) and the preset (`generators-and-tests #66`),
   then the `breakDrops` option (R24), then a client retest.
 
 Order: P0 -> P1 -> P2 (before any live test: P2 changes state ids, so test on fresh worlds only) -> P3, P4 -> P6 ->
@@ -331,3 +334,4 @@ P7 (P7c needs P1's ingredient type, P7a with the jar removal in one install) -> 
 - 2026-12-09: owner notes on the r1209oxdb captures taken in as P10 (R20 to R23); D1 open until the Create 5 vs Create 6 render.
 - 2026-12-09: R25 (Create 6 texture and shape for every target) answered D1 and D2; non-target copper blocks marked and rendered (`others_1.png`), D3 open.
 - 2026-12-09: R26 answered D3 (all of them); copper light maps to `dndecor:copper_lamp` (the member's art is upstream's `lamps/copper_lit`). No open decisions.
+- 2026-12-09: D4 answered (R27); coins back as targets (R28, D5 open on the loose coin's art); adjacent textures (R29); copper metal set render `copper_family.png`.

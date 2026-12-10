@@ -5,6 +5,10 @@ Create: Oxidized 1.0.0 aged sprites nothing in the pack would use, and which Cre
 since the pack's Create 0.5.1. Writes CSVs and contact sheets under feature_writeup/renders/oxidation_compare/.
 
     python3 tools/oxd_create6_survey.py [--px 64]
+    python3 tools/oxd_create6_survey.py --family        copper_family.png only
+
+copper_family.png: the pack's copper metal set (every item in a forge:<kind>/copper or /raw_copper tag, plus Create's
+copper items) as the pack draws it now, next to Create 0.5.1's and Create 6.0.10's texture for the same role.
 
 unused.csv / unused_*.png: every upstream aged sprite, with the pack block(s) that would use it. A sprite is used when
 its clean texture is referenced by a model of a block the pack has (the block id exists in the pack's jar of that
@@ -164,7 +168,7 @@ def tile(src_list, rid, px):
 
 def contact(rows, cols, px, path, title, label_w=330):
 	pad, head = 6, 30
-	w = label_w + len(cols) * (px + pad)
+	w = max(label_w + len(cols) * (px + pad), 7 * len(title) + 12)
 	h = head + len(rows) * (px + pad)
 	im = Image.new('RGBA', (w, h), (40, 40, 44, 255))
 	d = ImageDraw.Draw(im)
@@ -183,10 +187,47 @@ def contact(rows, cols, px, path, title, label_w=330):
 	return path
 
 
+FAMILY_EXTRA = ['create:copper_nugget', 'create:copper_sheet', 'create:crushed_raw_copper']
+# role (forge tag kind) -> Create's texture for it
+CREATE_ROLE = {'ingots': 'create:item/copper_ingot', 'nuggets': 'create:item/copper_nugget',
+	'plates': 'create:item/copper_sheet', 'crushed': 'create:item/crushed_raw_copper'}
+
+
+def family(px, vanilla):
+	asset0, tex0 = R.asset, R.texture  # the pack's own sources (render_recipe defaults)
+	tags = json.loads((ROOT / 'kubejs/exported/tags/item_tags.json').read_text())
+	items = {}
+	for k, v in tags.items():
+		m = re.match(r'forge:([a-z_]+)/(raw_)?copper$', k)
+		if not m:
+			continue
+		for x in (v if isinstance(v, list) else v.get('values', v)):
+			x = x.get('id') if isinstance(x, dict) else x
+			items.setdefault(x, m.group(1))
+	for x, role in (('create:copper_nugget', 'nuggets'), ('create:copper_sheet', 'plates'), ('create:crushed_raw_copper', 'crushed')):
+		items.setdefault(x, role)
+	c5, c6 = zsrc(MODS['create'][1]), zsrc(MODS['create'][0])
+	order = ['ingots', 'nuggets', 'plates', 'crushed', 'dusts', 'raw_materials', 'storage_blocks', 'ores', 'rods',
+		'wires', 'wire_coils', 'coil_blocks', 'sheetmetals', 'springs', 'components']
+	rows = []
+	for it, role in sorted(items.items(), key=lambda a: (order.index(a[1]) if a[1] in order else 99, a[0])):
+		R.asset, R.texture = asset0, tex0
+		pack = R.render_item(it, px)
+		ct = CREATE_ROLE.get(role)
+		rows.append((f'{it}\n{role}', [pack, tile([c5] + vanilla, ct, px) if ct else None, tile([c6] + vanilla, ct, px) if ct else None]))
+	return contact(rows, ['pack now', 'Create 0.5.1', 'Create 6.0.10'], px, OUT / 'copper_family.png',
+		'Copper metal set: the pack now vs Create 0.5.1 and Create 6.0.10 (Create columns: its texture for that role)')
+
+
 def main():
 	ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
 	ap.add_argument('--px', type=int, default=64)
+	ap.add_argument('--family', action='store_true', help='copper_family.png only')
 	a = ap.parse_args()
+	if a.family:
+		vanilla = [R._zip_source(R.P.vanilla_jar(), 'vanilla')] if R.P.vanilla_jar() else []
+		print(family(a.px, vanilla).relative_to(ROOT))
+		return 0
 	OUT.mkdir(parents=True, exist_ok=True)
 	up = R._zip_source(ROOT / C.UPSTREAM, 'createoxidized')
 	vanilla = [R._zip_source(R.P.vanilla_jar(), 'vanilla')] if R.P.vanilla_jar() else []
