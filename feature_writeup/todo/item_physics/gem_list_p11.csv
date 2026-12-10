@@ -1,0 +1,184 @@
+id,kind,group,covered,current_family
+ae2:certus_quartz_crystal,item,core gem item,yes,crystal
+ae2:charged_certus_quartz_crystal,item,core gem item,yes,crystal
+ae2:fluix_crystal,item,core gem item,yes,crystal
+ae2:fluix_pearl,item,core gem item,yes,crystal
+botania:dragonstone,item,core gem item,yes,lavaproof
+botania:mana_diamond,item,core gem item,yes,crystal
+create:polished_rose_quartz,item,core gem item,yes,lavaproof
+create:rose_quartz,item,core gem item,yes,lavaproof
+create_crush_everything:diamond_shard,item,core gem item,yes,lavaproof
+create_dd:diamond_shard,item,core gem item,yes,metal
+create_dd:lapis_lazuli_shard,item,core gem item,yes,metal
+geode:celestite_shard,item,core gem item,yes,crystal
+geode:diamond_crystal,item,core gem item,yes,crystal
+geode:echo_crystal,item,core gem item,yes,lavaproof
+geode:redstone_crystal,item,core gem item,yes,crystal
+geode:wrappist_shard,item,core gem item,yes,crystal
+minecraft:amethyst_shard,item,core gem item,yes,crystal
+minecraft:diamond,item,core gem item,yes,lavaproof
+minecraft:echo_shard,item,core gem item,yes,lavaproof
+minecraft:emerald,item,core gem item,yes,crystal
+minecraft:lapis_lazuli,item,core gem item,yes,crystal
+projectred_core:peridot,item,core gem item,yes,crystal
+projectred_core:ruby,item,core gem item,yes,crystal
+projectred_core:sapphire,item,core gem item,yes,crystal
+geode:celestite_cluster,item,core gem item (cluster or bud),yes,crystal
+geode:emerald_cluster,item,core gem item (cluster or bud),yes,crystal
+geode:lapis_cluster,item,core gem item (cluster or bud),yes,crystal
+geode:large_celestite_bud,item,core gem item (cluster or bud),yes,crystal
+geode:large_diamond_bud,item,core gem item (cluster or bud),yes,crystal
+geode:large_echo_bud,item,core gem item (cluster or bud),yes,crystal
+geode:large_emerald_bud,item,core gem item (cluster or bud),yes,crystal
+geode:large_lapis_bud,item,core gem item (cluster or bud),yes,crystal
+geode:large_nether_quartz_bud,item,core gem item (cluster or bud),yes,lavaproof
+geode:large_wrappist_bud,item,core gem item (cluster or bud),yes,crystal
+geode:medium_celestite_bud,item,core gem item (cluster or bud),yes,crystal
+geode:medium_diamond_bud,item,core gem item (cluster or bud),yes,crystal
+geode:medium_echo_bud,item,core gem item (cluster or bud),yes,crystal
+geode:medium_emerald_bud,item,core gem item (cluster or bud),yes,crystal
+geode:medium_lapis_bud,item,core gem item (cluster or bud),yes,crystal
+geode:medium_nether_quartz_bud,item,core gem item (cluster or bud),yes,lavaproof
+geode:medium_wrappist_bud,item,core gem item (cluster or bud),yes,crystal
+geode:small_celestite_bud,item,core gem item (cluster or bud),yes,crystal
+geode:small_diamond_bud,item,core gem item (cluster or bud),yes,crystal
+geode:small_echo_bud,item,core gem item (cluster or bud),yes,crystal
+geode:small_emerald_bud,item,core gem item (cluster or bud),yes,crystal
+geode:small_lapis_bud,item,core gem item (cluster or bud),yes,crystal
+geode:small_nether_quartz_bud,item,core gem item (cluster or bud),yes,lavaproof
+geode:small_wrappist_bud,item,core gem item (cluster or bud),yes,crystal
+geode:wrappist_cluster,item,core gem item (cluster or bud),yes,crystal
+minecraft:amethyst_cluster,item,core gem item (cluster or bud),yes,crystal
+minecraft:large_amethyst_bud,item,core gem item (cluster or bud),yes,crystal
+minecraft:medium_amethyst_bud,item,core gem item (cluster or bud),yes,crystal
+minecraft:small_amethyst_bud,item,core gem item (cluster or bud),yes,crystal
+ae2:fluix_block,block,core gem block,yes,crystal
+botania:dragonstone_block,block,core gem block,yes,metal
+botania:mana_diamond_block,block,core gem block,yes,metal
+create_deep_dark:echo_block,block,core gem block,yes,metal
+geode:budding_basalt_quartz,block,core gem block,yes,lavaproof
+geode:budding_blackstone_quartz,block,core gem block,yes,lavaproof
+geode:budding_celestite,block,core gem block,yes,crystal
+geode:budding_deepslate_diamond,block,core gem block,yes,crystal
+geode:budding_deepslate_emerald,block,core gem block,yes,crystal
+geode:budding_deepslate_lapis,block,core gem block,yes,crystal
+geode:budding_diamond,block,core gem block,yes,crystal
+geode:budding_echo,block,core gem block,yes,crystal
+geode:budding_emerald,block,core gem block,yes,crystal
+geode:budding_lapis,block,core gem block,yes,crystal
+geode:budding_nether_quartz,block,core gem block,yes,lavaproof
+geode:budding_sculk_diamond,block,core gem block,yes,crystal
+geode:budding_sculk_emerald,block,core gem block,yes,crystal
+geode:budding_sculk_lapis,block,core gem block,yes,crystal
+geode:budding_wrappist,block,core gem block,yes,crystal
+geode:celestite_block,block,core gem block,yes,crystal
+geode:diamond_crystal_block,block,core gem block,yes,stone
+geode:emerald_cluster_block,block,core gem block,yes,crystal
+geode:lapis_cluster_block,block,core gem block,yes,stone
+geode:wrappist_block,block,core gem block,yes,crystal
+minecraft:amethyst_block,block,core gem block,yes,crystal
+minecraft:budding_amethyst,block,core gem block,yes,crystal
+minecraft:diamond_block,block,core gem block,yes,crystal
+minecraft:emerald_block,block,core gem block,yes,crystal
+minecraft:lapis_block,block,core gem block,yes,metal
+geode:large_nether_ancient_debris_bud,item,nether mineral geode crystal,ask,crystal
+geode:large_nether_glowstone_bud,item,nether mineral geode crystal,ask,crystal
+geode:large_nether_gold_nugget_bud,item,nether mineral geode crystal,ask,crystal
+geode:large_redstone_bud,item,nether mineral geode crystal,ask,crystal
+geode:medium_nether_ancient_debris_bud,item,nether mineral geode crystal,ask,crystal
+geode:medium_nether_glowstone_bud,item,nether mineral geode crystal,ask,crystal
+geode:medium_nether_gold_nugget_bud,item,nether mineral geode crystal,ask,crystal
+geode:medium_redstone_bud,item,nether mineral geode crystal,ask,crystal
+geode:nether_ancient_debris_cluster,item,nether mineral geode crystal,ask,crystal
+geode:nether_glowstone_cluster,item,nether mineral geode crystal,ask,crystal
+geode:nether_gold_nugget_cluster,item,nether mineral geode crystal,ask,crystal
+geode:small_nether_ancient_debris_bud,item,nether mineral geode crystal,ask,crystal
+geode:small_nether_glowstone_bud,item,nether mineral geode crystal,ask,crystal
+geode:small_nether_gold_nugget_bud,item,nether mineral geode crystal,ask,crystal
+geode:small_redstone_bud,item,nether mineral geode crystal,ask,crystal
+geode:budding_basalt_ancient_debris,block,nether mineral geode crystal,ask,crystal
+geode:budding_basalt_glowstone,block,nether mineral geode crystal,ask,crystal
+geode:budding_basalt_gold_nugget,block,nether mineral geode crystal,ask,crystal
+geode:budding_blackstone_ancient_debris,block,nether mineral geode crystal,ask,crystal
+geode:budding_blackstone_glowstone,block,nether mineral geode crystal,ask,crystal
+geode:budding_blackstone_gold_nugget,block,nether mineral geode crystal,ask,crystal
+geode:budding_deepslate_redstone,block,nether mineral geode crystal,ask,crystal
+geode:budding_nether_ancient_debris,block,nether mineral geode crystal,ask,crystal
+geode:budding_nether_glowstone,block,nether mineral geode crystal,ask,crystal
+geode:budding_nether_gold_nugget,block,nether mineral geode crystal,ask,crystal
+geode:budding_redstone,block,nether mineral geode crystal,ask,crystal
+geode:budding_sculk_redstone,block,nether mineral geode crystal,ask,crystal
+geode:budding_prismarine,mixed,prismarine,ask,crystal
+geode:large_prismarine_bud,mixed,prismarine,ask,crystal
+geode:medium_prismarine_bud,mixed,prismarine,ask,crystal
+geode:prismarine_cluster,mixed,prismarine,ask,crystal
+geode:prismarine_cluster_block,mixed,prismarine,ask,crystal
+geode:small_prismarine_bud,mixed,prismarine,ask,crystal
+minecraft:prismarine_crystals,mixed,prismarine,ask,crystal
+minecraft:prismarine_shard,mixed,prismarine,ask,crystal
+philipsruins:frozen_prismarine_crystals,mixed,prismarine,ask,crystal
+philipsruins:frozen_prismarine_shard,mixed,prismarine,ask,crystal
+create_dd:amethyst_block_pillar,block,gem decor block,ask,crystal
+create_dd:cut_amethyst_block,block,gem decor block,ask,crystal
+create_dd:cut_amethyst_block_brick_slab,block,gem decor block,ask,crystal
+create_dd:cut_amethyst_block_brick_stairs,block,gem decor block,ask,crystal
+create_dd:cut_amethyst_block_brick_wall,block,gem decor block,ask,crystal
+create_dd:cut_amethyst_block_bricks,block,gem decor block,ask,crystal
+create_dd:cut_amethyst_block_slab,block,gem decor block,ask,crystal
+create_dd:cut_amethyst_block_stairs,block,gem decor block,ask,crystal
+create_dd:cut_amethyst_block_wall,block,gem decor block,ask,crystal
+create_dd:layered_amethyst_block,block,gem decor block,ask,crystal
+create_dd:polished_cut_amethyst_block,block,gem decor block,ask,crystal
+create_dd:polished_cut_amethyst_block_slab,block,gem decor block,ask,crystal
+create_dd:polished_cut_amethyst_block_stairs,block,gem decor block,ask,crystal
+create_dd:polished_cut_amethyst_block_wall,block,gem decor block,ask,crystal
+create_dd:small_amethyst_block_brick_slab,block,gem decor block,ask,crystal
+create_dd:small_amethyst_block_brick_stairs,block,gem decor block,ask,crystal
+create_dd:small_amethyst_block_brick_wall,block,gem decor block,ask,crystal
+create_dd:small_amethyst_block_bricks,block,gem decor block,ask,crystal
+immersive_weathering:chiseled_prismarine_bricks,block,gem decor block,ask,crystal
+immersive_weathering:cracked_prismarine_brick_slab,block,gem decor block,ask,crystal
+immersive_weathering:cracked_prismarine_brick_stairs,block,gem decor block,ask,crystal
+immersive_weathering:cracked_prismarine_brick_vertical_slab,block,gem decor block,ask,crystal
+immersive_weathering:cracked_prismarine_brick_wall,block,gem decor block,ask,crystal
+immersive_weathering:cracked_prismarine_bricks,block,gem decor block,ask,crystal
+immersive_weathering:dark_prismarine_wall,block,gem decor block,ask,crystal
+immersive_weathering:prismarine_brick,block,gem decor block,ask,crystal
+immersive_weathering:prismarine_brick_wall,block,gem decor block,ask,crystal
+minecraft:dark_prismarine,block,gem decor block,ask,crystal
+minecraft:dark_prismarine_slab,block,gem decor block,ask,crystal
+minecraft:dark_prismarine_stairs,block,gem decor block,ask,crystal
+minecraft:prismarine,block,gem decor block,ask,crystal
+minecraft:prismarine_brick_slab,block,gem decor block,ask,crystal
+minecraft:prismarine_brick_stairs,block,gem decor block,ask,crystal
+minecraft:prismarine_bricks,block,gem decor block,ask,crystal
+minecraft:prismarine_slab,block,gem decor block,ask,crystal
+minecraft:prismarine_stairs,block,gem decor block,ask,crystal
+minecraft:prismarine_wall,block,gem decor block,ask,crystal
+philipsruins:frozen_dark_prismarine,block,gem decor block,ask,crystal
+philipsruins:frozen_prismarine_bricks,block,gem decor block,ask,crystal
+quark:dark_prismarine_vertical_slab,block,gem decor block,ask,crystal
+quark:prismarine_brick_vertical_slab,block,gem decor block,ask,crystal
+quark:prismarine_vertical_slab,block,gem decor block,ask,crystal
+securitycraft:reinforced_dark_prismarine,block,gem decor block,ask,crystal
+securitycraft:reinforced_dark_prismarine_slab,block,gem decor block,ask,crystal
+securitycraft:reinforced_dark_prismarine_stairs,block,gem decor block,ask,crystal
+securitycraft:reinforced_prismarine_brick_slab,block,gem decor block,ask,crystal
+securitycraft:reinforced_prismarine_brick_stairs,block,gem decor block,ask,crystal
+securitycraft:reinforced_prismarine_bricks,block,gem decor block,ask,crystal
+securitycraft:reinforced_prismarine_slab,block,gem decor block,ask,crystal
+securitycraft:reinforced_prismarine_stairs,block,gem decor block,ask,crystal
+securitycraft:reinforced_prismarine_wall,block,gem decor block,ask,crystal
+twigs:cut_amethyst,block,gem decor block,ask,crystal
+twigs:polished_amethyst,block,gem decor block,ask,crystal
+upgrade_aquatic:elder_prismarine_coralstone_slab,block,gem decor block,ask,crystal
+upgrade_aquatic:elder_prismarine_coralstone_stairs,block,gem decor block,ask,crystal
+upgrade_aquatic:elder_prismarine_coralstone_vertical_slab,block,gem decor block,ask,crystal
+upgrade_aquatic:elder_prismarine_coralstone_wall,block,gem decor block,ask,crystal
+upgrade_aquatic:luminous_prismarine_slab,block,gem decor block,ask,crystal
+upgrade_aquatic:luminous_prismarine_stairs,block,gem decor block,ask,crystal
+upgrade_aquatic:luminous_prismarine_vertical_slab,block,gem decor block,ask,crystal
+upgrade_aquatic:prismarine_coralstone_slab,block,gem decor block,ask,crystal
+upgrade_aquatic:prismarine_coralstone_stairs,block,gem decor block,ask,crystal
+upgrade_aquatic:prismarine_coralstone_vertical_slab,block,gem decor block,ask,crystal
+upgrade_aquatic:prismarine_coralstone_wall,block,gem decor block,ask,crystal

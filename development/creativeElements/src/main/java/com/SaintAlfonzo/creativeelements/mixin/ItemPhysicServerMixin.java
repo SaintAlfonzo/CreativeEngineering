@@ -2,6 +2,7 @@ package com.SaintAlfonzo.creativeelements.mixin;
 
 import com.SaintAlfonzo.creativeelements.itemphysic.AllurementItemCurses;
 import com.SaintAlfonzo.creativecompat.compat.HookFaults;
+import com.SaintAlfonzo.creativeelements.ElementsConfig;
 import com.SaintAlfonzo.creativeelements.itemphysic.ItemBurnTransform;
 import com.SaintAlfonzo.creativeelements.itemphysic.ItemFireBurn;
 import com.SaintAlfonzo.creativeelements.itemphysic.ItemPhysicSplit;
@@ -67,6 +68,23 @@ public class ItemPhysicServerMixin {
 	@Inject(method = "updatePre", at = @At("HEAD"), remap = false)
 	private static void creativecompat$surfaceFloatBefore(ItemEntity item, RandomSource rand, CallbackInfo ci) {
 		ItemSurfaceFloat.before(item);
+	}
+
+	/**
+	 * P22 (plan_item_physics_2.md): only fire, lava, explosions, lightning and the void hurt a dropped item; cactus and
+	 * every other source do nothing. ItemPhysic's hurt replaces ItemEntity#hurt for every source.
+	 */
+	@Inject(method = "hurt", at = @At("HEAD"), cancellable = true, remap = false)
+	private static void creativeelements$onlyHazards(ItemEntity item, DamageSource source, float amount,
+													 CallbackInfoReturnable<Boolean> cir) {
+		try {
+			if (source == null || !ElementsConfig.ITEM_PHYSICS.onlyHazardDamage.get()) return;
+			if (source.isFire() || source.isExplosion() || source == DamageSource.LIGHTNING_BOLT
+					|| source == DamageSource.OUT_OF_WORLD || source.isBypassInvul()) return;
+			cir.setReturnValue(false);
+		} catch (Throwable t) {
+			HookFaults.once("ItemPhysicServerMixin.onlyHazards", t);
+		}
 	}
 
 	/**

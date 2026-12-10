@@ -18,7 +18,8 @@ Rows: `python3 tools/todo.py find --plan plan_item_physics_2.md --open`. Open de
 | D | Remove the D&D gilded rose tools and excavation drill (P6) | `item-physics #19` | agent (KubeJS) | 2026-12-04 | not run | none |
 | E | Compat and Common rebuild, install, checks, commit | all | agent | 2026-12-04 | not run | A to D |
 | F | Owner edits the long-tail CSV; overrides and a rerun | `item-physics #15` | owner, then agent | proposals 2026-12-04 | not run | owner edits the CSV |
-| G | Writeup, tests, changelog bullet | all | agent | no | not run | E |
+| G | Writeup, tests, changelog bullet | all | agent | no | not run | E, H |
+| H | P11, P13, P16 to P24: `gem` family, lava walkers, item damage sources, glass recipes (furnace, smoker, kiln, washing), fan blasting count | `item-physics #13`, `#14`, `#17`, `items/item-physics #7` | agent (tools, Java, KubeJS) | no | not run | none |
 
 ## 2. Rulings (owner, 2026-12-04, AskUserQuestion)
 
@@ -36,8 +37,22 @@ Earlier rulings R1 to R38 are in item_physics.md 9.6 and 9.6.1; where these diff
 | P8 | Heavy blocks that survive lava sink a short way, then rise and rest on the surface (replaces "heavy blocks sink in lava", R17, R29) |
 | P9 | Bowl foods (stews, soups) burn to 1 to 2 ash (not a bowl). Wooden containers burn after 1 s, drinks after 3 s (replaces 5 s for drinks) |
 | P10 | Fire-immune mobs move through lava like water (no base slow); light ones (small magma cube) stand on lava as a surface |
+| P11 (Q1) | Gems in lava (amends P7) | Gem items and gem blocks do not burn: items skim, blocks float. The agent lists every gem and crystal this covers for the owner to confirm (owner, 2026-12-06) |
+| P12 (Q2) | Bowl foods in water | They keep the food family (float) (owner, 2026-12-06) |
+| P13 (Q3) | Lava mobs (P10) | Entity tag `creativecommon:lava_walkers`; blazes walk, rest on lava and treat it as full blocks; small magma cube by width; striders already walk. Other fire-immune mobs swim at water speed. The agent lists other fire and flame mobs that could walk on lava (owner, 2026-12-06) |
+| P14 (Q4) | R29 literal | All reinforced blocks (SecurityCraft) are lavaproof and float for now; Simple Hats skim instead of floating (owner, 2026-12-06) |
+| P15 (Q5) | Relics and stones | As the reading (scoria and scorchia lavaproof, Delightful fire knives lavaproof, living knife wood, AE2 quartz glass lavaproof), except small relics skim instead of float (owner, 2026-12-06) |
+| P16 (Q6) | Glint and renamed items | As the reading; glint grants fire and lava resistance. Vanilla destruction methods such as cactus are disabled; the agent verifies this (owner, 2026-12-06) |
+| P17 (Q7) | Tool salvage scope | Every digger or sword below tier 4 that is not diamond, no stick-handle check (owner, 2026-12-06) |
+| P18 (Q8) | Glass paths | Dirty or shard path rolled once per stack; Clayworks' clean glass recipe removed along with Quark's. The agent lists the recipe removals and the dirty-to-clean options that remain, and ensures a washing recipe exists for dirty shards and dirty glass (owner, 2026-12-06) |
+| P19 | Furnace glass (amends `item-physics #17`, IP-45) | Furnace, smelter and blast furnace all take only the dirty route: glass -> dirty glass (same count) -> dirty shards in fire amounts (block 1 to 4, pane 0 to 2), never the clear-shard branch; no furnace makes clear shards, fire still can (owner, 2026-12-06) |
+| P20 (Q1 list) | Gems in lava, scope | The 82 core entries in [gem_list_p11.csv](todo/item_physics/gem_list_p11.csv) (diamond, emerald, lapis, amethyst, echo, certus and fluix, mana diamond, dragonstone, ruby, sapphire, peridot, rose quartz, celestite, wrappist: shards, clusters, buds, storage and budding blocks) are family `gem`. Prismarine items and prismarine decor stay fire immune and burn in lava (crystal); nether geode crystals and amethyst decor stay crystal (owner, 2026-12-09) |
+| P21 (Q3 list) | Lava walkers | Tag `creativecommon:lava_walkers`: blaze, small magma cube (by width), AM warped toad, straddler, stradpole, soul vulture, crimson mosquito, warped mosco; striders walk by vanilla code. Every other fire-immune mob (ghast included) swims at water speed (owner, 2026-12-09) |
+| P22 (Q6 check) | Item destruction | Checked 2026-12-09: cactus was not disabled (ItemPhysic's undestroyable list holds only the nether star, bedrock and obsidian; Survivality's `safe_cactus` covers cactus items only). Ruling: only fire, lava, explosions, lightning and the void hurt dropped items; cactus and every other source are ignored (owner, 2026-12-09) |
+| P23 (Q8 audit) | Glass cleaning | Removed: Quark's furnace clean glass, Clayworks' kiln copy. Left: Supplementaries soap (dirty shard -> clear shard, dirty glass -> glass, dirty pane -> pane), kept. Added: Create washing for the same three (owner, 2026-12-09) |
+| P24 | Glass in furnaces (replaces P19) | Furnace and blast furnace (blasting mirrors smelting exactly): clear and stained glass, their panes, dirty glass and pane, clear and colored shards -> 1 dirty shard. Create fan blasting gives about 0.75 of the input's shard content (glass block 4 -> 3, pane 1.5 -> 1 or 2, shard 1 -> 1). The Clayworks kiln only (no smoker recipe; owner, 2026-12-09 follow-up): glass and stained glass -> dirty glass, panes -> dirty pane, clear and colored shards -> dirty shard. Create fan smoking runs every kiln recipe (all `clayworks:baking` recipes, not only glass). No machine makes clear or colored shards (owner, 2026-12-09) |
 
-Agent readings (confirm in the decisions file): see [plan_item_physics_2_decisions.md](plan_item_physics_2_decisions.md).
+Agent readings: none open ([plan_item_physics_2_decisions.md](plan_item_physics_2_decisions.md) is empty).
 
 ## 3. Interfaces between the steps
 
@@ -88,3 +103,9 @@ Agent readings (confirm in the decisions file): see [plan_item_physics_2_decisio
   the Shocked mixin's enum switch (synthetic `$1` in the mixin package) is an if-chain; LavaMovement checks
   `isLoaded("alexsmobs")`. `#17` also removes Clayworks' clean glass recipe. Startup: `canned_goods:mini_fizz` has
   no item_dict entry, so it does not pop yet. Not built: JEI rows for the built-in burn transforms. Restart needed.
+- 2026-12-09: the four deliverables of 2026-12-06 asked and answered (P20 to P24); decisions file empty. Step H opened.
+- 2026-12-09 18:50: step H built and installed (Creative Common, Creative Elements; `-PskipChecks`: the check_all
+  failures are other sessions' files: a memory file's date, plan_cold_sweat.md test lines, perf timing under load,
+  the remainder-buffer harness). New: `gem` family and 82 overrides, `lava_walkers` P21 list, item damage filter
+  (`onlyHazardDamage`), glass recipes in misc_mods.js (NCH `kilnBaking`), `FanGlass` with the Create fan blasting and
+  smoking mixins (`fanShardFactor`). JEI does not list kiln recipes under fan smoking. Restart needed. Left: step G.

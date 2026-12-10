@@ -1453,6 +1453,28 @@ global.NCH = {
 		}).id(`${global.NCH.ns()}:smoking/${idSuffix}`)
 	},
 
+	// Clayworks kiln (clayworks:baking, the smelting JSON shape). Creative Elements lets Create fan smoking run every
+	// baking recipe (plan_item_physics_2.md P24).
+	kilnBaking(output, input, e, idOverride, xp, cookingtime) {
+		if (!global.has('clayworks')) return global.NCH._skip('clayworks')
+		if (!e) throw new Error('kilnBaking called without event object!')
+		xp = xp ?? 0
+		cookingtime = global.NCH._or(cookingtime, 100)
+		var idSuffix = idOverride ?? global.NCH.toId(output, input, "baking")
+		var ctx = 'kilnBaking ' + idSuffix
+
+		var resolvedOutput = global.NCH._resolveIdCount(output)
+		global.NCH._checkItem(resolvedOutput.id, ctx + ' output')
+
+		e.custom({
+			type: 'clayworks:baking',
+			ingredient: global.NCH._itemJson(input, { countMode: 'none', context: ctx + ' input' }),
+			result: resolvedOutput.id,
+			experience: xp,
+			cookingtime: cookingtime
+		}).id(`${global.NCH.ns()}:baking/${idSuffix}`)
+	},
+
 	fletching(arrowhead, shaft, fin, result, e, idOverride) {
 		if (!global.has('nock_enough_arrows')) return global.NCH._skip('nock_enough_arrows')
 		if (!e) throw new Error('fletching called without event object!')
