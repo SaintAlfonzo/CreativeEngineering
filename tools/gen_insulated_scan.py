@@ -10,6 +10,8 @@ insulated_overrides.csv, minus its 'remove' rows; the scan repeats until nothing
 -> brick vertical slab). An ingredient with alternatives (a tag or a list) is insulated when every alternative is.
 A material's 'scan' column: yes (default) as described; direct: what is crafted from it counts, but does not count in
 turn (glass bottle -> honey bottle, but not honey bottle -> sugar); no: in the tag, never a recipe's insulated input.
+insulated_materials.csv keeps 'family' as its first column: a line starting with '#' is a comment here and in
+global.genCsv, so a '#tag' entry in the first column was dropped (electrified-blocks #13).
 
 Reads:  kubejs/exported/tags/item_tags.json and item_tags_by_item.json (the /dumptags dump: tag members, item ids),
         the crafting_shaped / crafting_shapeless recipe JSONs in the vanilla jar (tools/pack_paths.py), mods/*.jar

@@ -71,6 +71,9 @@ public class CreativeBrewing {
 
 		IEventBus modEventBus = FMLJavaModLoadingContext.get().getModEventBus();
 		modEventBus.addListener(CreativeBrewing::commonSetup);
+		// Network serializer of the Fortune horseshoe brewing ingredients: IE copies every Forge BrewingRecipe into a synced
+		// Mixer recipe, so a dedicated server writes them to each joining client (creative-brewing #4).
+		modEventBus.addListener(FortuneHorseshoeBrewing::onRegister);
 		// Wine effects in Creative Compat's compound effect tooltip lines (client only)
 		if (net.minecraftforge.fml.loading.FMLEnvironment.dist == net.minecraftforge.api.distmarker.Dist.CLIENT) {
 			com.SaintAlfonzo.creativecompat.compat.CompoundEffectTooltip.addEffectSource(

@@ -37,7 +37,7 @@ reject \[cdevtest\] verb=tagsof id=minecraft:white_wool .*item_tags=\S*physics/f
 sleep 2
 > gamerule doFireTick false
 > fill 20999 -64 20999 21033 -55 21013 minecraft:air
-> fill 20999 -65 20999 21033 -61 21013 minecraft:stone
+> fill 20999 -64 20999 21033 -61 21013 minecraft:stone
 > fill 21002 -63 21001 21004 -61 21003 minecraft:water
 > setblock 21010 -61 21002 minecraft:netherrack
 > setblock 21010 -60 21002 minecraft:fire
@@ -65,7 +65,7 @@ pace 0.3
 sleep 2
 > gamerule doFireTick false
 > fill 21039 -64 20999 21073 -55 21013 minecraft:air
-> fill 21039 -65 20999 21073 -61 21013 minecraft:stone
+> fill 21039 -64 20999 21073 -61 21013 minecraft:stone
 > fill 21042 -63 21001 21044 -61 21003 minecraft:water
 > fill 21042 -63 21007 21044 -61 21009 minecraft:water
 > setblock 21050 -60 21002 minecraft:campfire[lit=true]
@@ -105,7 +105,7 @@ pace 0.3
 sleep 2
 > gamerule doFireTick false
 > fill 21079 -64 20999 21113 -55 21013 minecraft:air
-> fill 21079 -65 20999 21113 -61 21013 minecraft:stone
+> fill 21079 -64 20999 21113 -61 21013 minecraft:stone
 > fill 21082 -63 21001 21084 -61 21003 minecraft:water
 > fill 21088 -63 21001 21090 -61 21003 minecraft:water
 > setblock 21096 -61 21002 minecraft:netherrack
@@ -144,7 +144,7 @@ pace 0.3
 sleep 2
 > gamerule doFireTick false
 > fill 21119 -64 20999 21153 -55 21013 minecraft:air
-> fill 21119 -65 20999 21153 -61 21013 minecraft:stone
+> fill 21119 -64 20999 21153 -61 21013 minecraft:stone
 > fill 21122 -63 21001 21128 -61 21003 minecraft:lava
 > fill 21134 -63 21001 21136 -61 21003 minecraft:water
 > fill 21140 -63 21001 21142 -61 21003 minecraft:water

@@ -251,15 +251,16 @@ do {"macro": "clean_shot_end"}
 ## CQ-YMB-09 | Any primitive cuts into the 31 others in the stonecutter (YMB-09, DF31)
 @group client
 @commands `/cdevtest uses yuushya:cube_0` and `/cdevtest uses yuushya:chibi_3` (stonecutting lines); place a stonecutter, hold cube_0, open it, shot
-@pass 31 stonecutting recipes take `yuushya:cube_0` and 31 take `yuushya:chibi_3` (DF31: any primitive -> any other, no self-cut); LOOK: the stonecutter screen lists 31 options. JEI's list of the 32 items passed in r1204y (row YMB-09); placing a primitive into an Item Block is covered by YMB-08's Item Block layers
+@pass 31 stonecutting recipes take `yuushya:cube_0` and 31 take `yuushya:chibi_3` (per call: the server's `uses` summary line; 62 server lines in all, the capture STEP echo lines not counted, fix agent 2026-12-10) (DF31: any primitive -> any other, no self-cut); LOOK: the stonecutter screen lists 31 options. JEI's list of the 32 items passed in r1204y (row YMB-09); placing a primitive into an Item Block is covered by YMB-08's Item Block layers
 @fails fewer recipes: the B1 recipe conversion (`data/yuushya/recipes` stonecutting files)
 @jars yuushya_modelling
 @code development/backportedYuushyaModelling/src/main/resources/data
 @from YMB-09
 > cdevtest uses yuushya:cube_0
-count verb=uses id=\S+ .*serializer=minecraft:stonecutting == 31
+expect \[Server thread/INFO\]: \[cdevtest\] verb=uses item=yuushya:cube_0 alone=0 shared=31$
 > cdevtest uses yuushya:chibi_3
-count verb=uses id=\S+ .*serializer=minecraft:stonecutting == 31
+expect \[Server thread/INFO\]: \[cdevtest\] verb=uses item=yuushya:chibi_3 alone=0 shared=31$
+count \[Server thread/INFO\]: \[cdevtest\] verb=uses id=\S+ .*serializer=minecraft:stonecutting == 62
 do {"macro": "clean_shot"}
 > forceload add 6848 0 6863 15
 sleep 2

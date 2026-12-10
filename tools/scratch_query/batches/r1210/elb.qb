@@ -118,7 +118,7 @@ reject \[elbq\] .*error
 
 ## SQ-ELB-09 | Open door or trapdoor in a live row: one side stays live, the other is cut; closed again: all live
 @group A
-@commands two 5-block waxed copper rows, both ends wired: one with an Everything Copper waxed copper door (facing north, along the row) at index 2, one with a waxed copper trapdoor (facing east); doors opened and closed by `cdevtest place` of the open state; zombies against the north side of the first and last block, fresh ones after closing
+@commands two 5-block waxed copper rows, only the west end wired (fix agent 2026-12-10: both ends wired fed the far side from its own end, R102 / RowRules.flow, as SQ-ELB-40): one with an Everything Copper waxed copper door (facing north, along the row) at index 2, one with a waxed copper trapdoor (facing east); doors opened and closed by `cdevtest place` of the open state; zombies against the north side of the first and last block, fresh ones after closing
 @pass ELB-09 server part: both rows stored through the door and trapdoor; opened: in each row exactly one of the two end zombies keeps 1000 health (the far side is cut, the hinge side live); closed again: all four fresh zombies are hurt. WTHIT per block: client; the door in two rows: not covered
 @fails RowData.changed (bake on toggle), Conductors.makeup (hinge from closed and open outlines), RowRules.flow; both zombies hurt while open = the open door still conducts; neither = the whole row was cut
 @family server/blocks/effects
@@ -139,9 +139,6 @@ sleep 2
 > setblock 20068 -60 20006 createaddition:creative_energy
 > setblock 20068 -59 20006 immersiveengineering:connector_lv[facing=down]
 > cdevtest use 20071 -60 20006 held=immersiveengineering:wirecoil_copper{linkingPos:{X:20068,Y:-59,Z:20006,index:0},linkingDim:'minecraft:overworld',linkingOffset:{X:0,Y:0,Z:0},linkingTarget:{side:1,hitX:0.5f,hitY:0.5f,hitZ:0.5f}} face=west
-> setblock 20080 -60 20006 createaddition:creative_energy
-> setblock 20080 -59 20006 immersiveengineering:connector_lv[facing=down]
-> cdevtest use 20077 -60 20006 held=immersiveengineering:wirecoil_copper{linkingPos:{X:20080,Y:-59,Z:20006,index:0},linkingDim:'minecraft:overworld',linkingOffset:{X:0,Y:0,Z:0},linkingTarget:{side:1,hitX:0.5f,hitY:0.5f,hitZ:0.5f}} face=east
 > cdevtest use 20071 -60 20006 held=immersiveengineering:hammer face=west
 > setblock 20071 -60 20014 immersiveengineering:connector_lv[facing=east]
 > fill 20072 -60 20014 20076 -60 20014 minecraft:waxed_copper_block
@@ -150,9 +147,6 @@ sleep 2
 > setblock 20068 -60 20014 createaddition:creative_energy
 > setblock 20068 -59 20014 immersiveengineering:connector_lv[facing=down]
 > cdevtest use 20071 -60 20014 held=immersiveengineering:wirecoil_copper{linkingPos:{X:20068,Y:-59,Z:20014,index:0},linkingDim:'minecraft:overworld',linkingOffset:{X:0,Y:0,Z:0},linkingTarget:{side:1,hitX:0.5f,hitY:0.5f,hitZ:0.5f}} face=west
-> setblock 20080 -60 20014 createaddition:creative_energy
-> setblock 20080 -59 20014 immersiveengineering:connector_lv[facing=down]
-> cdevtest use 20077 -60 20014 held=immersiveengineering:wirecoil_copper{linkingPos:{X:20080,Y:-59,Z:20014,index:0},linkingDim:'minecraft:overworld',linkingOffset:{X:0,Y:0,Z:0},linkingTarget:{side:1,hitX:0.5f,hitY:0.5f,hitZ:0.5f}} face=east
 > cdevtest use 20071 -60 20014 held=immersiveengineering:hammer face=west
 sleep 1
 > save-all flush
@@ -198,7 +192,7 @@ sleep 3
 > data get entity @e[tag=z9d,limit=1] Health
 > data get entity @e[tag=z9g,limit=1] Health
 > data get entity @e[tag=z9h,limit=1] Health
-count verb=use main=empty off=empty state="immersiveengineering:connector_(lv|mv|hv)\[ >= 4
+count verb=use main=empty off=empty state="immersiveengineering:connector_(lv|mv|hv)\[ >= 2
 expect \bz9c has the following entity data: (?!1000\.0f)\d
 expect \bz9d has the following entity data: (?!1000\.0f)\d
 expect \bz9g has the following entity data: (?!1000\.0f)\d
