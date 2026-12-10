@@ -186,7 +186,7 @@ except chorus (10), creepers crush (100) and mellohi (1).
 | Grapevine stem | ages 0-4; shears prune it | same, plus **grapevine leaves**: a red or white stem on a non-stem block grows up to 11 leaf blocks around it 4800-9600 ticks after planting (`grapevineLeavesEnabled`) |
 | Lattice | one `grapevine_lattice` | 10 woods; block entity; connects left/right, floor or wall placement, an axe toggles the support post, shears prune, hanging-grape model on 15%; leaf particles |
 | Wild bushes | grow by vanilla random tick | growth chance 0.5 x `grapeGrowthMultiplier`; min light 10 (savanna 14, taiga 5 and needs podzol / coarse dirt / grass within 4); foxes eat ripe grapes (mixin) |
-| Apple / cherry leaves | `can_have_*` / `has_*` properties; rotten cherry chance | Foundation `FruitLeavesBlock`: `can_grow_*` / `has_*` / `age` 0-3, 30% of placed leaves can fruit, growth chance 0.4 each; picking drops 1-3 fruit. **No rotten cherry source anywhere in 1.5.5** (no loot table, recipe or code) |
+| Apple / cherry leaves | `can_have_*` / `has_*` properties; rotten cherry chance | Foundation `FruitLeavesBlock`: `can_grow_*` / `has_*` / `age` 0-3, 30% of placed leaves can fruit, growth chance 0.4 each; picking drops 1-3 fruit. **No rotten cherry source anywhere in 1.5.5** (no loot table, recipe or code). **Pack ([vinery.md](vinery.md) 2.9):** placed leaves never fruit and bone meal needs a fruiting leaf; Silk Touch on a fruiting leaf drops it with its state, so it keeps fruiting where it is placed |
 | Grape juice | drink | drinking it also **cures Poison** and gives the wine bottle back |
 | Stackable log | stack of logs that can be lit | a campfire: 4 food slots, campfire recipes, burns 12000 ticks, refuel with burnable logs, put out with a shovel or water bottle, lit by flint and steel / fire charge / burning projectiles, hurts entities on it, light 13 |
 | Grass / dirt slabs | `grass_slab`, `dirt_slab` | grass slab spreads to dirt (mixin on vanilla grass spreading), plants can't sit on a bottom grass slab, shovels can't path a slab, `dirt_path_slab` added |
@@ -1348,7 +1348,7 @@ Audited 2026-10-19 with bottle sizes and racks: [storage_audit.md](storage_audit
 - [ ] **VB-14 Lattice connect:** 3 in a row -> left/middle/right models
 - [ ] **VB-15 Taiga bush soil:** taiga bush with no podzol/coarse dirt/grass within 4 -> doesn't grow
 - [ ] **VB-16 Fox:** fox eats ripe grapes from a bush
-- [ ] **VB-17 Fruit leaves:** apple leaves fruit and drop 1-3 apples; cherry leaves sometimes drop a rotten cherry (D10)
+- [ ] **VB-17 Fruit leaves:** variant apple leaves on a tree fruit and drop 1-3 apples; cherry leaves sometimes drop a rotten cherry (D10); placed leaves never fruit (Silk Touch move: VN-22)
 - [ ] **VB-18 Stackable log:** light with flint and steel, cook 4 raw beef, refuel with a log, put out with a shovel
 - [ ] **VB-19 Wine aging in a cellar:** wine in a rack with no sky light ages x2.5 (`/wine info`; was x1.5 before 7.8)
 - [ ] ~~**VB-20 Aging pace:**~~ superseded 2026-10-18 by the sun clock in months (7.8; time.md TI-18, TI-19). default settings -> `/wine time` shows about 28 h per year and 16 days per year; `/wine info` on a new wine says level up after 32 days

@@ -147,3 +147,24 @@ features, loot tables other than the block's own, and pack files outside generat
   jar is cut (for example Twigs: 2,234 of 4,722 listed states are proposed duplicates).
 - Prior ruling: Create Deco and Immersive Weathering stayed as they are on 2026-10-27 (`pack/server #21`); their
   rows are here for completeness and carry `owner`.
+
+## Owner marks (2026-12-09)
+
+Marked `cut (owner, 2026-12-09)` in the CSV: the Every Compat furniture of these woods. Counted states are blockstate-JSON
+lower bounds; Every Compat runs about 2x (25,123 counted against about 50,000 real).
+
+| Wood | Every Compat module | Blocks | Counted states |
+|---|---|---|---|
+| River | Upgrade Aquatic | 62 | 1,572 |
+| Cactus, all Domum Ornamentum | Domum Ornamentum | 116 | 2,490 |
+| Bamboo | Quark | 50 | 1,156 |
+| Rubber | Create: Dreams & Desires | 65 | 1,708 |
+| Rubberwood | MyrTrees | 60 | 1,278 |
+| Spirit | Create: Dreams & Desires | 65 | 1,708 |
+| Rose | Create: Dreams & Desires | 65 | 1,708 |
+| All furniture | Botania | 130 | 3,416 |
+| **Total** | | **613** | **15,036 (about 30,000 real)** |
+
+Rose wood is removed entirely (owner): also Create: Dreams & Desires' own 13 rose wood blocks (logs, wood, stripped,
+planks, stairs, slab, fence, gate, door, trapdoor, button, pressure plate; about 410 states, not in the CSV). Neither
+mod can switch these off by config, so the cut is a registration mixin plus save swaps: `performance-and-server #42`.

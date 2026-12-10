@@ -1026,26 +1026,25 @@ FO-14 to FO-22 cans ran as SQ-OF-00 to -03 (PASS 2026-10-22); FO-23 to FO-27 fri
   from 4 IE iron plates; an Empty Can in a furnace or blast furnace no longer smelts to an iron ingot.
 
 - [ ] **FO-14 restart and tags:** after deploying the jar and restarting, `logs/kubejs/server.log` has
-  `[can servings] 247 cans: 3 x 1, 25 x 2, 46 x 3, 67 x 4, 12 x 5, 9 x 6, 35 x 8, 50 x 10` (was `39 cans: 3 x 1,
-  36 x 2` before the generated cans) and no `[can servings]` warning. `/kubejs hand` on a Canned Beef lists
+  `[can servings] 338 cans: 3 x 1, 20 x 2, 52 x 3, 105 x 4, 13 x 5, 31 x 6, 68 x 8, 46 x 10` (scratch server log
+  2026-12-09 06:08; was `247 cans` earlier and `39 cans: 3 x 1, 36 x 2` before the generated cans) and no `[can servings]` warning. `/kubejs hand` on a Canned Beef lists
   `creativedelight:cans/servings/3`, `creativedelight:cans/servings` and `creativedelight:cans`.
-  Canned Beef holds 3 servings since 1.0.6 (a cooked meat can): read FO-15 to FO-22's `2 / 2` and `1 / 2` as 3 / 3
-  and 2 / 3, or run them with Canned Carrot (`creativeengineering:canned_carrot`, 2 servings).
-- [ ] **FO-15 tooltip:** a Canned Beef shows `Servings: 2 / 2` under its name; a Soda shows no servings line.
+  Canned Beef holds 3 servings (since 1.0.6, a cooked meat can; `can_servings.json`).
+- [ ] **FO-15 tooltip:** a Canned Beef shows `Servings: 3 / 3` under its name; a Soda shows no servings line.
 - [ ] **FO-16 first serving:** hold one Canned Beef (survival), eat it. You get the food, the can stays in hand
-  with a bar at half width (yellow) and `Servings: 1 / 2`; no empty can appears.
-- [ ] **FO-17 last serving:** eat it again. The can is replaced by an empty can, a crushed can or nothing.
+  with a bar at two thirds width and `Servings: 2 / 3`; no empty can appears.
+- [ ] **FO-17 last serving:** eat it twice more. The can is replaced by an empty can, a crushed can or nothing.
   Repeat with 20 or so cans (`/give @s canned_goods:canned_beef 20`): roughly 14 empty, 5 crushed, 1 nothing.
 - [ ] **FO-18 stack and open cans first:** hold 5 full Canned Beef and eat once: 4 stay in hand, an opened can
-  (1 / 2) goes to the inventory. Eat again from the stack: the opened can empties (roll) and the hand still has 4.
-- [ ] **FO-19 stacking:** full cans stack with new full cans; two opened cans at 1 / 2 stack together; an opened
+  (2 / 3) goes to the inventory. Eat again from the stack: the opened can drops to 1 / 3 and the hand still has 4.
+- [ ] **FO-19 stacking:** full cans stack with new full cans; two opened cans at 2 / 3 stack together; an opened
   can doesn't stack with a full one.
 - [ ] **FO-20 effects per serving:** eat a Canned Golden Apples twice: its effects apply both times.
 - [ ] **FO-21 config:** set `[canning] emptyCanChance = 0`, `crushedCanChance = 1` in the Configs screen, empty a
   can: always a crushed can. `enabled = false`: no tooltip line, no bar, eating gives an empty can every time
   (Canned Goods behavior). Put both back.
 - [ ] **FO-22 crafting:** add the `uncan_beef` example from canning.js's header comment as a real line (or any recipe with `cans`),
-  `/reload`. One full Canned Beef in the grid -> cooked beef, and the grid keeps the can at 1 / 2; craft again ->
+  `/reload`. One full Canned Beef in the grid -> cooked beef, and the grid keeps the can at 2 / 3; craft again ->
   cooked beef and the rolled return in the grid. No `[NCH] ... KubeJSCanAction not available` warning in the log.
 
 Cooking oil and fried eggs (3.7), after a restart:

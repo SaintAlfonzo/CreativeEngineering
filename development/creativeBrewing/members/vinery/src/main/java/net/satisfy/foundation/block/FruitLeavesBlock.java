@@ -12,6 +12,10 @@ import net.minecraft.world.InteractionResult;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.item.Item;
 import net.minecraft.world.item.ItemStack;
+import net.minecraft.world.item.TooltipFlag;
+import net.minecraft.ChatFormatting;
+import net.minecraft.nbt.CompoundTag;
+import net.minecraft.network.chat.Component;
 import net.minecraft.world.item.context.BlockPlaceContext;
 import net.minecraft.world.level.BlockGetter;
 import net.minecraft.world.level.Level;
@@ -29,12 +33,18 @@ import net.minecraft.world.phys.BlockHitResult;
 import org.jetbrains.annotations.NotNull;
 import org.jetbrains.annotations.Nullable;
 
+import java.util.List;
+
 import static net.satisfy.foundation.util.LibUtil.popResourceFromFace;
 import net.minecraftforge.common.ForgeHooks;
 
 /**
- * Leaves that grow fruit over time (apples, cherries ...). Only some leaves can carry fruit,
- * rolled on placement. Ripe fruit (age 3) is picked with an empty hand, bone meal speeds it up.
+ * Leaves that grow fruit over time (apples, cherries ...). Only some leaves can carry fruit: worldgen and sapling trees
+ * pick them. Ripe fruit (age 3) is picked with an empty hand, bone meal speeds it up on those leaves.
+ * <p>
+ * Port (vinery.md 2.9): placed leaves are never a fruiting variant. A fruiting leaf broken with Silk Touch keeps its
+ * state on the item (the loot table's copy_state, UpstreamTranslator), and the vanilla block item puts that state back
+ * on placement, so the moved leaf keeps fruiting.
  * <p>
  * Subclasses name the two boolean properties themselves (keeps existing blockstates/worlds intact)
  * and say which item drops and how fast it grows. Leaf distance stays vanilla: neighbour updates
@@ -100,10 +110,10 @@ public abstract class FruitLeavesBlock extends LeavesBlock implements Bonemealab
 
     @Override
     public @Nullable BlockState getStateForPlacement(BlockPlaceContext context) {
-        boolean canGrow = context.getLevel().random.nextFloat() < 0.3f;
+        // Port: no 30% fruiting roll (owner ruling); a silk-touched fruiting leaf gets its state back from BlockStateTag
         return updateDistance(defaultBlockState()
                 .setValue(PERSISTENT, true)
-                .setValue(canGrowFruitProperty(), canGrow)
+                .setValue(canGrowFruitProperty(), false)
                 .setValue(AGE, 0)
                 .setValue(hasFruitProperty(), false)
                 .setValue(WATERLOGGED, false), context.getLevel(), context.getClickedPos());
@@ -159,7 +169,8 @@ public abstract class FruitLeavesBlock extends LeavesBlock implements Bonemealab
     public boolean isValidBonemealTarget(@NotNull BlockGetter level, @NotNull BlockPos pos, BlockState state, boolean isClient) {
         int age = state.getValue(AGE);
         boolean has = state.getValue(hasFruitProperty());
-        return (age < 2 && !has) || (age == 2 && has);
+        // Port: only fruiting leaves take bone meal (upstream turned any leaf into a fruiting one)
+        return (age < 2 && !has && state.getValue(canGrowFruitProperty())) || (age == 2 && has);
     }
 
     @Override
@@ -169,7 +180,17 @@ public abstract class FruitLeavesBlock extends LeavesBlock implements Bonemealab
 
     @Override
     public void performBonemeal(@NotNull ServerLevel level, @NotNull RandomSource random, @NotNull BlockPos pos, BlockState state) {
-        grow(level, pos, state.setValue(canGrowFruitProperty(), true));
+        grow(level, pos, state);
+    }
+
+    /** Port: names the fruiting leaves item a silk-touched fruiting leaf drops (its BlockStateTag). */
+    @Override
+    public void appendHoverText(@NotNull ItemStack stack, @Nullable BlockGetter level, @NotNull List<Component> tooltip, @NotNull TooltipFlag flag) {
+        super.appendHoverText(stack, level, tooltip, flag);
+        CompoundTag states = stack.getTagElement("BlockStateTag");
+        if (states != null && "true".equals(states.getString(canGrowFruitProperty().getName()))) {
+            tooltip.add(Component.translatable("tooltip.vinery.fruit_leaves.fruiting").withStyle(ChatFormatting.GRAY));
+        }
     }
 
     @Override
