@@ -18,8 +18,10 @@
 #   - DROPJARS="glob ...": remove matching jars from srv/mods before the pin (unlisted jars another session added)
 #   - OVERRIDEJARS="path ...": copy each jar into srv/mods over the jar of the same file name (after the swaps), e.g. the
 #     last good build of a non-target own jar whose installed build breaks the boot (r1125pub: Creative Delight)
-#   - PGJAR=<path>: also copy that Power Grid jar (never in mods/; the orchestrator names it in jar_archive/pwg_gate/);
-#     PGJAR=1 takes the newest development/backportedPowerGrid build jar instead
+#   - Power Grid: the installed mods/ jar is kept (a 'both' mod_sides.md row; a pair client has it, and a
+#     server without it crashes the join with 'Registry entry not present: powergrid:thermometer', r1210pb3).
+#     PGJAR=<path>: that Power Grid jar replaces it (e.g. one in jar_archive/pwg_gate/); PGJAR=1: the newest
+#     development/backportedPowerGrid build jar; PGJAR=0: no Power Grid on the server
 # Refuses while any game JVM is up (one game JVM at a time).
 set -euo pipefail
 INST="$(cd "$(dirname "$0")/../.." && pwd)"
@@ -85,9 +87,11 @@ for cd in mods/creativedelight-*.jar; do
     if unzip -l "$cd" | grep -q "META-INF/jarjar/$m-"; then rm -f mods/$m-*.jar; echo "nested in CD: dropped standalone $m"; fi
   done
 done
-# Power Grid: only by PGJAR. A copy in the instance mods/ has no mod_sides.md row (r1113 section 11):
-# drop any copy prep linked in, so queue servers never carry an unlisted port jar.
-rm -f mods/backportedPowerGrid-*.jar
+# Power Grid: the installed copy stays (it has a 'both' mod_sides.md row now; the r1113 rule that dropped
+# it predates that, and a pair client that has it cannot join a server without it, r1210pb3). PGJAR replaces or drops it.
+if [ -n "${PGJAR:-}" ]; then rm -f mods/backportedPowerGrid-*.jar; fi
+[ "${PGJAR:-}" = 0 ] && { echo "power grid: off (PGJAR=0)"; PGJAR=; }
+[ -z "${PGJAR:-}" ] && { pgk=$(ls mods/backportedPowerGrid-*.jar 2>/dev/null | head -1 || true); echo "power grid: ${pgk:+kept $(basename "$pgk")}${pgk:-none installed}"; }
 # PGJAR is resolved against the instance root (the script runs in OUT/srv by now; r1115 a relative path was skipped silently)
 case "${PGJAR:-}" in ""|1|/*) ;; *) PGJAR="$INST/$PGJAR" ;; esac
 if [ -n "${PGJAR:-}" ] && [ "$PGJAR" != 1 ] && [ ! -f "$PGJAR" ]; then echo "power grid: PGJAR NOT FOUND: $PGJAR"; fi

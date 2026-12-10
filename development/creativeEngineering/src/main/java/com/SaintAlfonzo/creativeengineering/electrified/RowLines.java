@@ -107,7 +107,9 @@ final class RowLines implements LineShocks.Source {
 	private Cache cache(ServerLevel level) {
 		Cache cache = caches.computeIfAbsent(level, k -> new Cache());
 		long now = level.getGameTime();
-		if (now >= cache.built && now - cache.built < STALE) return cache;
+		// a new cache (built == MIN_VALUE) is always built: now - MIN_VALUE overflows to a negative number, which read as
+		// fresh and kept every cache empty, so no line ever met a row or wire (electrified-blocks #15)
+		if (cache.built != Long.MIN_VALUE && now >= cache.built && now - cache.built < STALE) return cache;
 		cache.built = now;
 		cache.rows.clear();
 		cache.wires.clear();
