@@ -15,21 +15,21 @@ physics tags. "Differs" = the family's behavior is not what the item does now.
 
 | Items | In a physics tag now | Differs from family | Mod default only | Unclassified |
 |---|---|---|---|---|
-| 21111 | 18496 | 3927 | 189 | 208 |
+| 21122 | 18766 | 1490 | 188 | 209 |
 
 | Rung | Items |
 |---|---|
-| material | 9499 |
-| tag | 3338 |
-| name | 2675 |
-| material+name | 1245 |
+| material | 9461 |
+| tag | 3322 |
+| name | 2671 |
+| material+name | 1242 |
 | mod_ruling | 971 |
 | fire_resistant | 823 |
-| override | 721 |
+| override | 793 |
 | ruling | 341 |
-| none | 208 |
+| none | 209 |
 | R35 | 191 |
-| mod_default | 189 |
+| mod_default | 188 |
 | material+P7 | 186 |
 | gear_name | 167 |
 | R27 | 167 |
@@ -49,14 +49,15 @@ physics tags. "Differs" = the family's behavior is not what the item does now.
 | Family | Water | Fire | Items | Note |
 |---|---|---|---|---|
 | explosive | sink | burn | 77 | burn transform: explodes, blast 1.0, no block damage (R19, D3) |
-| lavaproof | sink | lavaproof | 1085 | obsidian, nether and end stone, quartz, diamond, netherite, code fire-resistant blocks (R29), specials (R31, R34); was refractory (R33); stony blocks narrowed by P7 |
+| lavaproof | sink | lavaproof | 1071 | obsidian, nether and end stone, quartz, diamond, netherite, code fire-resistant blocks (R29), specials (R31, R34); was refractory (R33); stony blocks narrowed by P7 |
 | lavaproof_float | float | lavaproof | 455 | code fire-resistant non-block items (R29), purpur (R31), manaweave (R35), floating specials (R34) |
-| stone | sink | fireproof | 1909 | overworld stone, cobblestone, deepslate, overworld ores, stone tools, dead coral (P7, R31) |
-| metal | sink | fireproof | 4247 | ingots, plates, metal blocks, metal parts and tools, Create components (R12), compasses (R31) |
+| stone | sink | fireproof | 1907 | overworld stone, cobblestone, deepslate, overworld ores, stone tools, dead coral (P7, R31) |
+| metal | sink | fireproof | 4251 | ingots, plates, metal blocks, metal parts and tools, Create components (R12), compasses (R31) |
 | machine | sink | fireproof | 1125 | composite devices: circuits, storage, computers, electronics, redstone components (R3) |
 | masonry | sink | fireproof | 1345 | fired clay, bricks, terracotta, concrete, tiles, plaster, sandstone, smooth stone (R6) |
 | earth | sink | fireproof | 407 | sand, gravel, dirt, mud, clay, ash, soot, soul sand, loose mineral |
-| crystal | sink | fireproof | 246 | gems and crystals other than diamond, gem blocks (P7), prismarine (R6) |
+| gem | sink | lavaproof | 84 | gems, their shards, clusters, buds, storage and budding blocks: items skim on lava, blocks dip then rise (P11, P20) |
+| crystal | sink | fireproof | 184 | other crystals, gem tools and decor, nether geode crystals, prismarine (R6, P20) |
 | glass | sink | burn | 611 | burn transform: dirty glass |
 | container | sink | fireproof | 777 | bottles, potions, buckets, jars, cans, bottled drinks, empty ones too (R9) |
 | powder | sink | fireproof | 60 | dense powders: redstone, glowstone, metal dusts (D4) |
@@ -75,7 +76,7 @@ physics tags. "Differs" = the family's behavior is not what the item does now.
 | fibre | skim | burn | 880 | wool, cloth, string, paper, books, feathers, hats |
 | light_powder | skim | burn | 30 | flour, sugar, bone meal, sawdust, pollen |
 | technical | sink | burn | 295 | spawn eggs, debug and creative-only items |
-| unclassified | sink | burn | 208 | no rung matched: listed for the owner (R20) |
+| unclassified | sink | burn | 209 | no rung matched: listed for the owner (R20) |
 
 ## 3. By mod
 
@@ -84,167 +85,142 @@ Sorted by items needing attention (unclassified + mod default + differs).
 | Mod | Items | Manual | Unclassified | Mod default | Differs | Top families |
 |---|---|---|---|---|---|---|
 | refinedstorage | 333 | 0 | 0 | 0 | 309 | machine 304, technical 24, lavaproof 4 |
-| botania | 846 | 696 | 14 | 0 | 257 | foliage 141, stone 118, lavaproof 105 |
-| quark | 844 | 721 | 5 | 0 | 262 | stone 223, wood 214, glass 105 |
-| upgrade_aquatic | 396 | 348 | 0 | 2 | 252 | coral 126, stone 100, wood 56 |
-| create | 614 | 585 | 0 | 18 | 226 | metal 276, stone 223, lavaproof 44 |
 | everycomp | 854 | 595 | 0 | 4 | 229 | wood 786, fibre 33, glass 30 |
-| create_dd | 460 | 417 | 0 | 0 | 222 | stone 175, wood 63, lavaproof 54 |
-| architects_palette | 510 | 495 | 0 | 3 | 181 | stone 178, masonry 121, metal 71 |
-| twigs | 256 | 255 | 0 | 0 | 157 | stone 155, masonry 46, lavaproof 16 |
-| minecraft | 1151 | 1018 | 1 | 0 | 155 | wood 148, metal 123, stone 116 |
-| design_decor | 479 | 476 | 0 | 0 | 121 | metal 224, stone 121, wood 108 |
-| biomancy | 116 | 0 | 43 | 0 | 68 | unclassified 43, organic 38, metal 8 |
 | domum_ornamentum | 91 | 0 | 0 | 20 | 91 | wood 30, masonry 23, fibre 18 |
-| kubejs | 221 | 182 | 4 | 0 | 96 | food 104, metal 48, lavaproof_float 31 |
-| storagedelight | 230 | 140 | 0 | 0 | 90 | wood 230 |
-| floralench | 121 | 90 | 0 | 6 | 65 | foliage 42, stone 34, masonry 31 |
-| creativedelight | 501 | 434 | 12 | 0 | 57 | container 342, wood 65, food 23 |
-| securitycraft | 562 | 557 | 0 | 0 | 69 | lavaproof 422, machine 35, metal 34 |
-| immersive_weathering | 280 | 271 | 1 | 0 | 67 | metal 90, stone 59, foliage 42 |
-| ae2 | 381 | 350 | 0 | 0 | 60 | machine 181, lavaproof 47, metal 36 |
+| creativedelight | 501 | 482 | 12 | 0 | 60 | container 342, wood 65, food 23 |
 | tobacconistmod | 48 | 0 | 0 | 2 | 48 | foliage 29, container 18, fibre 1 |
-| davebuildingmod | 584 | 546 | 0 | 0 | 38 | metal 417, wood 47, stone 38 |
-| powergrid | 119 | 91 | 0 | 0 | 38 | metal 53, machine 39, stone 12 |
-| supplementaries | 241 | 212 | 10 | 0 | 27 | wood 70, metal 53, fibre 36 |
-| yuushya | 55 | 5 | 33 | 0 | 3 | unclassified 33, technical 14, metal 2 |
-| immersiveengineering | 473 | 441 | 0 | 0 | 32 | metal 306, masonry 31, fibre 21 |
-| delightful | 136 | 132 | 0 | 0 | 29 | food 42, metal 33, lavaproof 14 |
-| mca | 57 | 34 | 2 | 0 | 27 | fibre 16, stone 11, metal 9 |
-| simplehats | 310 | 304 | 0 | 17 | 12 | lavaproof_float 293, fibre 17 |
-| alexsmobs | 270 | 176 | 0 | 0 | 28 | technical 86, organic 76, container 19 |
-| fruitsdelight | 274 | 270 | 0 | 2 | 26 | food 126, metal 67, produce 32 |
-| cookingforblockheads | 36 | 31 | 0 | 2 | 25 | stone 22, metal 6, fibre 3 |
+| biomancy | 116 | 67 | 43 | 0 | 5 | unclassified 43, organic 38, metal 8 |
+| create_dd | 460 | 417 | 0 | 0 | 46 | stone 175, wood 63, lavaproof 54 |
+| delightful | 136 | 132 | 0 | 0 | 46 | food 42, metal 33, lavaproof 14 |
+| minecraft | 1151 | 1003 | 1 | 0 | 44 | wood 148, metal 122, stone 116 |
+| fruitsdelight | 274 | 270 | 0 | 2 | 41 | food 126, metal 67, produce 32 |
+| geode | 96 | 95 | 0 | 0 | 43 | gem 50, crystal 34, lavaproof 7 |
+| floralench | 121 | 90 | 0 | 6 | 31 | foliage 42, stone 34, masonry 31 |
+| vinery | 151 | 147 | 0 | 0 | 35 | wood 63, container 35, foliage 14 |
+| farmersrespite | 50 | 43 | 0 | 3 | 31 | container 20, food 15, foliage 8 |
+| yuushya | 56 | 8 | 33 | 0 | 1 | unclassified 33, technical 14, metal 3 |
+| colored_water | 64 | 64 | 0 | 0 | 32 | container 64 |
+| upgrade_aquatic | 396 | 222 | 0 | 2 | 30 | coral 126, stone 100, wood 56 |
+| securitycraft | 562 | 559 | 0 | 0 | 31 | lavaproof 422, machine 35, metal 34 |
 | physics_gun_mod | 23 | 0 | 0 | 3 | 23 | metal 20, machine 3 |
-| redeco | 333 | 316 | 0 | 0 | 26 | wood 189, fibre 99, metal 18 |
-| createdeco | 612 | 612 | 0 | 0 | 25 | masonry 416, metal 186, lavaproof 8 |
-| creativeequipment | 30 | 13 | 0 | 0 | 25 | wood 17, lavaproof_float 9, metal 2 |
-| handcrafted | 260 | 247 | 0 | 2 | 21 | wood 126, fibre 42, nether_wood 30 |
-| waystones | 28 | 27 | 1 | 0 | 22 | stone 22, fibre 3, unclassified 1 |
-| oldguns | 197 | 179 | 0 | 0 | 22 | metal 124, stone 19, wood 18 |
-| railways | 529 | 510 | 0 | 2 | 20 | metal 484, fibre 32, nether_wood 6 |
-| alexsabnormalities | 63 | 63 | 0 | 0 | 21 | masonry 35, stone 17, organic 8 |
-| dragonloot | 16 | 16 | 0 | 0 | 15 | lavaproof_float 15, metal 1 |
-| itemfilters | 16 | 16 | 0 | 0 | 15 | fibre 16 |
-| pneumaticcraft | 306 | 300 | 0 | 0 | 15 | metal 153, machine 96, container 16 |
-| dustrial_decor | 101 | 91 | 0 | 12 | 2 | metal 78, glass 10, masonry 4 |
-| exposure_expanded | 32 | 30 | 0 | 0 | 14 | machine 16, fibre 14, glass 2 |
+| botania | 846 | 788 | 14 | 0 | 8 | foliage 141, stone 118, lavaproof 104 |
+| hearthandharvest | 132 | 129 | 2 | 0 | 20 | food 34, container 23, wood 17 |
+| hostiledelight | 70 | 67 | 0 | 2 | 20 | food 62, container 6, lavaproof_float 1 |
+| create | 614 | 585 | 0 | 18 | 3 | metal 276, stone 223, lavaproof 42 |
+| railways | 529 | 510 | 0 | 2 | 18 | metal 484, fibre 32, nether_wood 6 |
+| brewinandchewin | 44 | 41 | 0 | 0 | 19 | food 22, container 17, wood 2 |
+| goldenfood | 37 | 37 | 0 | 0 | 19 | food 35, fibre 2 |
+| supplementaries | 241 | 212 | 10 | 0 | 9 | wood 70, metal 53, fibre 36 |
+| simplehats | 310 | 310 | 0 | 17 | 0 | lavaproof_float 293, fibre 17 |
+| ae2 | 381 | 350 | 0 | 0 | 15 | machine 181, lavaproof 47, metal 36 |
 | vintagedelight | 207 | 174 | 0 | 1 | 13 | food 73, metal 31, glass 21 |
-| exposure | 19 | 18 | 0 | 7 | 6 | machine 9, fibre 7, wood 2 |
-| computercraft | 22 | 22 | 0 | 4 | 8 | machine 13, stone 8, fibre 1 |
-| immersive_armors | 40 | 40 | 0 | 0 | 12 | metal 12, organic 8, lavaproof 8 |
-| storagedrawers | 92 | 90 | 0 | 5 | 7 | wood 70, stone 7, machine 7 |
-| create_compressed | 25 | 25 | 0 | 0 | 11 | stone 9, metal 7, wood 3 |
-| farmersrespite | 50 | 43 | 0 | 3 | 8 | container 20, food 15, foliage 8 |
-| immersivepetroleum | 46 | 45 | 0 | 7 | 4 | metal 17, container 16, stone 4 |
-| tempad | 21 | 14 | 6 | 0 | 5 | machine 8, unclassified 6, stone 5 |
+| dustrial_decor | 101 | 91 | 0 | 12 | 0 | metal 78, glass 10, masonry 4 |
+| create_things_and_misc | 90 | 89 | 0 | 7 | 4 | metal 56, wood 16, lavaproof 4 |
+| creativeengineering | 91 | 79 | 2 | 0 | 9 | metal 76, powder 3, lavaproof 3 |
 | controlengineering | 27 | 27 | 0 | 10 | 0 | machine 14, metal 13 |
-| create_things_and_misc | 90 | 89 | 0 | 7 | 3 | metal 56, wood 16, lavaproof 4 |
-| felsic_gear | 11 | 11 | 0 | 0 | 10 | lavaproof_float 9, stone 1, lavaproof 1 |
-| sculktransporting | 11 | 4 | 7 | 0 | 3 | unclassified 7, sculk 3, wood 1 |
-| vintageimprovements | 59 | 59 | 0 | 0 | 10 | metal 37, stone 9, organic 5 |
-| engineersdecor | 99 | 94 | 0 | 0 | 9 | metal 41, masonry 23, wood 18 |
-| fantasyfurniture | 294 | 289 | 0 | 0 | 9 | wood 215, fibre 35, metal 13 |
+| farmersdelight | 175 | 175 | 0 | 1 | 9 | food 78, wood 39, foliage 14 |
+| rusticdelight | 152 | 152 | 0 | 0 | 10 | food 92, produce 39, foliage 10 |
+| cozys-improved-cats | 11 | 3 | 4 | 0 | 5 | unclassified 4, organic 2, food 2 |
+| ends_delight | 64 | 62 | 0 | 1 | 8 | food 47, lavaproof 6, container 5 |
+| neapolitan | 91 | 88 | 0 | 1 | 8 | food 41, wood 17, earth 10 |
 | structurize | 9 | 0 | 8 | 0 | 1 | unclassified 8, metal 1 |
 | cloudstorage | 21 | 17 | 0 | 8 | 0 | machine 8, container 2, earth 2 |
-| cozys-improved-cats | 11 | 3 | 4 | 0 | 4 | unclassified 4, organic 2, food 2 |
-| dramaticdoors | 155 | 147 | 0 | 0 | 8 | wood 87, metal 44, lavaproof 18 |
-| hearthandharvest | 132 | 129 | 2 | 0 | 6 | food 34, container 23, wood 17 |
-| create_confectionery | 74 | 73 | 0 | 3 | 4 | food 43, masonry 18, container 6 |
-| farmersdelight | 175 | 175 | 0 | 1 | 6 | food 78, wood 39, foliage 14 |
-| lightmanscurrency | 601 | 600 | 0 | 2 | 5 | wood 481, metal 91, machine 11 |
-| mosaic_masonry | 9 | 9 | 0 | 0 | 7 | stone 7, crystal 1, lavaproof 1 |
+| exposure | 19 | 18 | 0 | 7 | 1 | machine 9, fibre 7, wood 2 |
+| veggiesdelight | 90 | 86 | 0 | 0 | 8 | food 59, produce 16, foliage 11 |
+| immersivepetroleum | 46 | 45 | 0 | 7 | 0 | metal 17, container 16, stone 4 |
 | ricksportalgun | 6 | 0 | 0 | 1 | 6 | metal 3, container 2, machine 1 |
-| advancedperipherals | 22 | 22 | 0 | 0 | 6 | metal 13, lavaproof 6, machine 3 |
-| ends_delight | 64 | 62 | 0 | 1 | 5 | food 47, lavaproof 6, container 5 |
-| geode | 96 | 95 | 0 | 1 | 5 | crystal 75, lavaproof 14, stone 4 |
-| philipsruins | 34 | 33 | 0 | 0 | 6 | masonry 13, organic 5, crystal 5 |
-| salt | 12 | 11 | 0 | 0 | 6 | earth 7, stone 5 |
+| sculktransporting | 11 | 4 | 7 | 0 | 0 | unclassified 7, sculk 3, wood 1 |
+| alexsmobs | 270 | 176 | 0 | 0 | 6 | technical 86, organic 76, container 19 |
+| endersdelight | 34 | 34 | 0 | 3 | 3 | food 24, foliage 4, wood 2 |
+| immersive_weathering | 280 | 271 | 1 | 0 | 5 | metal 90, stone 59, foliage 42 |
+| mca | 57 | 50 | 2 | 0 | 4 | fibre 16, stone 11, metal 9 |
+| quark | 844 | 724 | 5 | 0 | 1 | stone 223, wood 214, glass 105 |
+| tempad | 21 | 14 | 6 | 0 | 0 | machine 8, unclassified 6, stone 5 |
 | wares | 7 | 1 | 6 | 0 | 0 | unclassified 6, wood 1 |
-| create_deep_dark | 11 | 11 | 0 | 0 | 5 | lavaproof_float 5, lavaproof 3, metal 1 |
-| hostiledelight | 70 | 67 | 0 | 2 | 3 | food 62, container 6, lavaproof_float 1 |
+| canned_goods | 45 | 44 | 0 | 2 | 3 | container 42, metal 2, technical 1 |
+| cookingforblockheads | 36 | 31 | 0 | 2 | 3 | stone 22, metal 6, fibre 3 |
+| create_confectionery | 74 | 73 | 0 | 3 | 2 | food 43, masonry 18, container 6 |
+| everythingcopper | 153 | 152 | 0 | 0 | 5 | metal 143, wood 9, explosive 1 |
+| immersiveengineering | 473 | 436 | 0 | 0 | 5 | metal 306, masonry 31, fibre 21 |
 | incubation_additions | 5 | 0 | 1 | 0 | 4 | wood 2, organic 2, unclassified 1 |
-| prettypipes | 37 | 37 | 0 | 3 | 2 | machine 33, metal 2, stone 2 |
+| kubejs | 221 | 215 | 4 | 0 | 1 | food 104, metal 48, lavaproof_float 31 |
+| oceanic_delight | 45 | 43 | 0 | 1 | 4 | food 36, foliage 3, container 2 |
 | refinedcooking | 3 | 0 | 0 | 2 | 3 | food 2, machine 1 |
-| suppsquared | 70 | 66 | 0 | 0 | 5 | metal 24, wood 23, packed 15 |
+| storagedrawers | 92 | 90 | 0 | 5 | 0 | wood 70, stone 7, machine 7 |
 | witchmobility | 15 | 10 | 5 | 0 | 0 | unclassified 5, lavaproof 3, organic 2 |
-| compressedcreativity | 33 | 33 | 0 | 0 | 4 | wood 16, metal 10, stone 4 |
-| constructionwand | 6 | 4 | 2 | 0 | 2 | unclassified 2, lavaproof 1, lavaproof_float 1 |
-| creativeengineering | 82 | 78 | 2 | 0 | 2 | metal 67, powder 3, lavaproof 3 |
+| abnormals_delight | 40 | 39 | 0 | 1 | 3 | food 20, wood 16, organic 2 |
+| computercraft | 22 | 22 | 0 | 4 | 0 | machine 13, stone 8, fibre 1 |
+| create_enchantment_industry | 6 | 6 | 0 | 2 | 2 | metal 4, container 2 |
 | ftbquests | 13 | 7 | 4 | 0 | 0 | unclassified 4, metal 4, technical 2 |
 | immersive_paintings | 4 | 0 | 4 | 0 | 0 | unclassified 4 |
 | nethersdelight | 34 | 33 | 0 | 1 | 3 | food 15, lavaproof 6, foliage 4 |
-| oceanic_delight | 45 | 43 | 0 | 1 | 3 | food 36, foliage 3, container 2 |
-| projectred_fabrication | 12 | 12 | 0 | 0 | 4 | machine 8, stone 4 |
-| sootychimneys | 14 | 14 | 0 | 0 | 4 | masonry 6, stone 4, metal 4 |
-| veggiesdelight | 90 | 86 | 0 | 0 | 4 | food 59, produce 16, foliage 11 |
-| brewinandchewin | 44 | 41 | 0 | 0 | 3 | food 22, container 17, wood 2 |
+| pneumaticcraft | 306 | 300 | 0 | 0 | 4 | metal 153, machine 96, container 16 |
+| suppsquared | 70 | 66 | 0 | 0 | 4 | metal 24, wood 23, packed 15 |
+| architects_palette | 510 | 495 | 0 | 3 | 0 | stone 178, masonry 121, metal 71 |
 | citadel | 5 | 1 | 3 | 0 | 0 | unclassified 3, fibre 1, technical 1 |
 | create_central_kitchen | 32 | 31 | 0 | 3 | 0 | food 28, technical 1, produce 1 |
-| createaddition | 24 | 24 | 0 | 2 | 1 | metal 11, food 4, container 2 |
-| createappliedkinetics | 13 | 13 | 0 | 1 | 2 | machine 11, stone 2 |
-| creategoggles | 20 | 20 | 0 | 1 | 2 | metal 13, organic 3, lavaproof 2 |
 | creative_labels | 3 | 0 | 1 | 0 | 2 | fibre 2, unclassified 1 |
-| decorative_blocks | 46 | 45 | 0 | 1 | 2 | wood 32, nether_wood 8, metal 4 |
 | dimpaintings | 3 | 0 | 3 | 0 | 0 | unclassified 3 |
-| endersdelight | 34 | 34 | 0 | 3 | 0 | food 24, foliage 4, wood 2 |
 | etched | 11 | 8 | 3 | 0 | 0 | wood 4, unclassified 3, fibre 2 |
 | exposure_extras | 3 | 0 | 0 | 0 | 3 | metal 1, machine 1, lavaproof 1 |
-| farmingforblockheads | 3 | 0 | 0 | 0 | 3 | wood 3 |
 | moredelight | 33 | 31 | 0 | 0 | 3 | food 29, produce 2, stone 1 |
-| neapolitan | 91 | 88 | 0 | 1 | 2 | food 41, wood 17, earth 10 |
 | oceansdelight | 18 | 16 | 0 | 1 | 2 | food 16, metal 1, organic 1 |
-| sophisticatedbackpacks | 49 | 46 | 1 | 0 | 2 | machine 35, metal 8, explosive 2 |
-| abnormals_delight | 40 | 39 | 0 | 1 | 1 | food 20, wood 16, organic 2 |
+| potionbundles | 3 | 3 | 0 | 0 | 3 | container 3 |
+| powergrid | 119 | 117 | 0 | 0 | 3 | metal 53, machine 39, stone 12 |
+| prettypipes | 37 | 37 | 0 | 3 | 0 | machine 33, metal 2, stone 2 |
+| projectred_core | 45 | 44 | 0 | 0 | 3 | machine 32, metal 8, gem 3 |
+| waystones | 28 | 27 | 1 | 0 | 2 | stone 22, fibre 3, unclassified 1 |
 | barbequesdelight | 46 | 44 | 2 | 0 | 0 | food 20, wood 14, nether_wood 4 |
-| canned_goods | 45 | 44 | 0 | 2 | 0 | container 42, metal 2, technical 1 |
-| create_enchantment_industry | 6 | 6 | 0 | 2 | 0 | metal 4, container 2 |
-| create_netherless | 4 | 2 | 1 | 0 | 1 | fuel 1, unclassified 1, lavaproof 1 |
-| customizableelytra | 2 | 2 | 0 | 0 | 2 | lavaproof_float 2 |
+| constructionwand | 6 | 4 | 2 | 0 | 0 | unclassified 2, lavaproof 1, lavaproof_float 1 |
+| createaddition | 24 | 24 | 0 | 2 | 0 | metal 11, food 4, container 2 |
+| decorative_blocks | 46 | 45 | 0 | 1 | 1 | wood 32, nether_wood 8, metal 4 |
 | domesticationinnovation | 25 | 22 | 2 | 0 | 0 | fibre 17, unclassified 2, wood 2 |
-| enderstorage | 3 | 3 | 0 | 1 | 1 | stone 1, lavaproof 1, metal 1 |
-| flesh_that_hates | 14 | 0 | 0 | 0 | 2 | technical 12, food 2 |
+| dramaticdoors | 155 | 153 | 0 | 0 | 2 | wood 87, metal 44, lavaproof 18 |
+| handcrafted | 260 | 247 | 0 | 2 | 0 | wood 126, fibre 42, nether_wood 30 |
+| lightmanscurrency | 601 | 600 | 0 | 2 | 0 | wood 481, metal 91, machine 11 |
 | littlelogistics | 33 | 30 | 0 | 0 | 2 | metal 29, machine 2, wood 1 |
-| portalgun | 3 | 3 | 0 | 0 | 2 | lavaproof_float 3 |
 | sereneseasons | 3 | 1 | 2 | 0 | 0 | unclassified 2, machine 1 |
 | solraspberrypie | 3 | 1 | 2 | 0 | 0 | unclassified 2, wood 1 |
+| tmted | 2 | 1 | 0 | 0 | 2 | container 1, light_powder 1 |
 | appbot | 14 | 13 | 0 | 1 | 0 | machine 12, technical 1, crystal 1 |
 | astikorcarts | 4 | 4 | 0 | 1 | 0 | wood 4 |
-| bellsandwhistles | 36 | 35 | 0 | 0 | 1 | metal 34, glass 1, stone 1 |
 | biomesoplenty | 9 | 8 | 1 | 0 | 0 | organic 6, unclassified 1, container 1 |
 | breezy | 2 | 1 | 1 | 0 | 0 | metal 1, unclassified 1 |
 | buzzier_bees | 27 | 25 | 0 | 0 | 1 | earth 13, foliage 4, container 3 |
-| cccbridge | 5 | 5 | 0 | 0 | 1 | metal 4, stone 1 |
-| create_mechanical_extruder | 1 | 1 | 0 | 0 | 1 | stone 1 |
+| corn_delight | 24 | 24 | 0 | 0 | 1 | food 17, produce 2, foliage 2 |
+| create_deep_dark | 11 | 11 | 0 | 0 | 1 | lavaproof_float 5, lavaproof 3, gem 1 |
+| create_netherless | 4 | 2 | 1 | 0 | 0 | fuel 1, unclassified 1, lavaproof 1 |
 | create_questing | 1 | 0 | 1 | 0 | 0 | unclassified 1 |
+| createappliedkinetics | 13 | 13 | 0 | 1 | 0 | machine 11, stone 2 |
+| creategoggles | 20 | 20 | 0 | 1 | 0 | metal 13, organic 3, lavaproof 2 |
 | creativecompat | 1 | 0 | 1 | 0 | 0 | unclassified 1 |
+| creativeequipment | 31 | 30 | 1 | 0 | 0 | wood 17, lavaproof_float 9, metal 2 |
 | creativelabels | 3 | 2 | 1 | 0 | 0 | fibre 2, unclassified 1 |
-| dreamcatcher | 1 | 1 | 0 | 0 | 1 | lavaproof_float 1 |
 | dummmmmmy | 1 | 0 | 1 | 0 | 0 | unclassified 1 |
-| endportal | 1 | 1 | 0 | 0 | 1 | lavaproof_float 1 |
+| enderstorage | 3 | 3 | 0 | 1 | 0 | stone 1, lavaproof 1, metal 1 |
 | explorerscompass | 1 | 0 | 1 | 0 | 0 | unclassified 1 |
-| exposureextras | 3 | 3 | 0 | 0 | 1 | metal 1, machine 1, lavaproof_float 1 |
-| fortuneonneterite_i_ig_z | 3 | 3 | 0 | 0 | 1 | metal 1, lavaproof_float 1, lavaproof 1 |
-| framedblocks | 139 | 136 | 0 | 0 | 1 | wood 134, fuel 3, machine 1 |
 | immersiveposts | 18 | 18 | 0 | 1 | 0 | metal 18 |
 | littlecontraptions | 2 | 2 | 0 | 1 | 0 | metal 2 |
 | monobank | 2 | 1 | 1 | 0 | 0 | lavaproof 1, unclassified 1 |
-| moyai | 1 | 1 | 0 | 0 | 1 | stone 1 |
 | multipiston | 1 | 0 | 1 | 0 | 0 | unclassified 1 |
 | naturescompass | 1 | 0 | 1 | 0 | 0 | unclassified 1 |
-| netherite_horse_armor | 1 | 1 | 0 | 0 | 1 | lavaproof_float 1 |
 | ppfluids | 11 | 11 | 0 | 1 | 0 | machine 9, container 1, metal 1 |
+| quarkdelight | 10 | 10 | 0 | 0 | 1 | food 9, container 1 |
 | roll_delight | 17 | 16 | 1 | 0 | 0 | food 15, unclassified 1, wood 1 |
-| sliceanddice | 3 | 3 | 0 | 0 | 1 | container 1, stone 1, metal 1 |
-| tmted | 2 | 1 | 0 | 0 | 1 | container 1, light_powder 1 |
-| vinery | 151 | 147 | 0 | 0 | 1 | wood 63, container 35, foliage 14 |
-| xpbook | 2 | 1 | 0 | 0 | 1 | fibre 1, lavaproof 1 |
+| salt | 12 | 11 | 0 | 0 | 1 | earth 7, stone 5 |
+| sophisticatedbackpacks | 49 | 46 | 1 | 0 | 0 | machine 35, metal 8, explosive 2 |
+| splash_milk | 3 | 3 | 0 | 0 | 1 | container 3 |
+| twigs | 256 | 255 | 0 | 0 | 1 | stone 155, masonry 46, lavaproof 16 |
+| xpbook | 2 | 2 | 0 | 0 | 1 | fibre 1, lavaproof 1 |
+| advancedperipherals | 22 | 22 | 0 | 0 | 0 | metal 13, lavaproof 6, machine 3 |
+| alexsabnormalities | 63 | 63 | 0 | 0 | 0 | masonry 35, stone 17, organic 8 |
 | alexsdelight | 23 | 23 | 0 | 0 | 0 | food 23 |
 | another_furniture | 145 | 145 | 0 | 0 | 0 | wood 114, fibre 16, nether_wood 14 |
 | appliedcooking | 1 | 1 | 0 | 0 | 0 | metal 1 |
 | armor_trims | 17 | 17 | 0 | 0 | 0 | metal 16, lavaproof 1 |
 | beautify | 53 | 52 | 0 | 0 | 0 | wood 29, metal 19, fibre 2 |
 | bedspreads | 1 | 1 | 0 | 0 | 0 | fibre 1 |
+| bellsandwhistles | 36 | 35 | 0 | 0 | 0 | metal 34, glass 1, stone 1 |
 | berry_good | 8 | 8 | 0 | 0 | 0 | food 3, wood 2, foliage 2 |
 | blocky_siege | 97 | 61 | 0 | 0 | 0 | metal 55, explosive 36, wood 3 |
 | boatload | 22 | 22 | 0 | 0 | 0 | nether_wood 15, wood 7 |
@@ -253,39 +229,57 @@ Sorted by items needing attention (unclassified + mod default + differs).
 | brickhopper | 1 | 1 | 0 | 0 | 0 | masonry 1 |
 | bushierflowers | 13 | 13 | 0 | 0 | 0 | foliage 13 |
 | campsite_structures | 1 | 0 | 0 | 0 | 0 | technical 1 |
+| cccbridge | 5 | 5 | 0 | 0 | 0 | metal 4, stone 1 |
 | chalk | 17 | 17 | 0 | 0 | 0 | masonry 17 |
 | chimes | 6 | 5 | 0 | 0 | 0 | metal 3, wood 2, glass 1 |
 | clayworks | 173 | 173 | 0 | 0 | 0 | masonry 173 |
-| colored_water | 64 | 64 | 0 | 0 | 0 | container 64 |
 | comforts | 33 | 33 | 0 | 0 | 0 | fibre 17, packed 16 |
+| compressedcreativity | 33 | 33 | 0 | 0 | 0 | wood 16, metal 10, stone 4 |
 | copycats | 45 | 45 | 0 | 0 | 0 | metal 41, wood 4 |
-| corn_delight | 24 | 24 | 0 | 0 | 0 | food 17, produce 2, foliage 2 |
-| create_crush_everything | 3 | 3 | 0 | 0 | 0 | lavaproof 2, organic 1 |
+| create_compressed | 25 | 25 | 0 | 0 | 0 | stone 9, metal 7, wood 3 |
+| create_crush_everything | 3 | 3 | 0 | 0 | 0 | gem 1, organic 1, lavaproof 1 |
 | create_crystal_clear | 26 | 8 | 0 | 0 | 0 | glass 18, metal 8 |
 | create_factory | 21 | 21 | 0 | 0 | 0 | food 21 |
+| create_mechanical_extruder | 1 | 1 | 0 | 0 | 0 | stone 1 |
 | create_power_loader | 4 | 0 | 0 | 0 | 0 | glass 4 |
 | create_tweaked_controllers | 1 | 1 | 0 | 0 | 0 | machine 1 |
+| createdeco | 612 | 612 | 0 | 0 | 0 | masonry 416, metal 186, lavaproof 8 |
 | createframed | 170 | 34 | 0 | 0 | 0 | glass 136, wood 17, metal 17 |
 | creategbd | 5 | 5 | 0 | 0 | 0 | machine 4, lavaproof_float 1 |
 | creativebrewing | 3 | 3 | 0 | 0 | 0 | container 3 |
 | creativemagic | 1 | 1 | 0 | 0 | 0 | metal 1 |
+| customizableelytra | 2 | 2 | 0 | 0 | 0 | lavaproof_float 2 |
+| davebuildingmod | 584 | 546 | 0 | 0 | 0 | metal 417, wood 47, stone 38 |
+| design_decor | 479 | 476 | 0 | 0 | 0 | metal 224, stone 121, wood 108 |
 | displaydelight | 223 | 223 | 0 | 0 | 0 | wood 209, food 14 |
+| dragonloot | 16 | 16 | 0 | 0 | 0 | lavaproof_float 15, metal 1 |
+| dreamcatcher | 1 | 1 | 0 | 0 | 0 | lavaproof_float 1 |
 | endercrop | 2 | 2 | 0 | 0 | 0 | foliage 1, lavaproof 1 |
-| everythingcopper | 153 | 152 | 0 | 0 | 0 | metal 143, wood 9, explosive 1 |
+| endportal | 1 | 1 | 0 | 0 | 0 | lavaproof_float 1 |
+| engineersdecor | 99 | 94 | 0 | 0 | 0 | metal 41, masonry 23, wood 18 |
+| exposure_expanded | 32 | 30 | 0 | 0 | 0 | machine 16, fibre 14, glass 2 |
 | exposure_polaroid | 5 | 5 | 0 | 0 | 0 | fibre 4, machine 1 |
+| exposureextras | 3 | 3 | 0 | 0 | 0 | metal 1, machine 1, lavaproof_float 1 |
 | extendedgears | 4 | 4 | 0 | 0 | 0 | wood 4 |
 | fairylights | 29 | 29 | 0 | 0 | 0 | fibre 19, metal 7, organic 2 |
+| fantasyfurniture | 294 | 289 | 0 | 0 | 0 | wood 215, fibre 35, metal 13 |
+| farmingforblockheads | 3 | 3 | 0 | 0 | 0 | wood 3 |
+| felsic_gear | 11 | 11 | 0 | 0 | 0 | lavaproof_float 9, stone 1, lavaproof 1 |
 | fireflybushport | 1 | 1 | 0 | 0 | 0 | foliage 1 |
+| flesh_that_hates | 14 | 2 | 0 | 0 | 0 | technical 12, food 2 |
+| fortuneonneterite_i_ig_z | 3 | 3 | 0 | 0 | 0 | metal 1, lavaproof_float 1, lavaproof 1 |
+| framedblocks | 139 | 136 | 0 | 0 | 0 | wood 134, fuel 3, machine 1 |
 | fulleng | 7 | 7 | 0 | 0 | 0 | metal 7 |
 | fungidelight | 32 | 30 | 0 | 0 | 0 | produce 15, food 10, wood 3 |
 | gates | 14 | 14 | 0 | 0 | 0 | wood 9, metal 3, machine 2 |
 | glow_ink_plus | 32 | 32 | 0 | 0 | 0 | fibre 32 |
-| goldenfood | 37 | 37 | 0 | 0 | 0 | food 35, fibre 2 |
 | heartstone | 1 | 1 | 0 | 0 | 0 | lavaproof 1 |
+| immersive_armors | 40 | 40 | 0 | 0 | 0 | metal 12, organic 8, lavaproof 8 |
 | immersive_portals | 2 | 1 | 0 | 0 | 0 | technical 1, metal 1 |
 | incubation | 5 | 5 | 0 | 0 | 0 | wood 1, packed 1, food 1 |
 | interiors | 37 | 37 | 0 | 0 | 0 | wood 37 |
 | iron_fishing_rods | 7 | 7 | 0 | 0 | 0 | metal 4, lavaproof 3 |
+| itemfilters | 16 | 16 | 0 | 0 | 0 | fibre 16 |
 | jrftl | 1 | 1 | 0 | 0 | 0 | organic 1 |
 | largemeals | 18 | 18 | 0 | 0 | 0 | food 18 |
 | lootr | 6 | 6 | 0 | 0 | 0 | wood 4, lavaproof 1, metal 1 |
@@ -294,31 +288,38 @@ Sorted by items needing attention (unclassified + mod default + differs).
 | more_immersive_wires | 10 | 10 | 0 | 0 | 0 | metal 10 |
 | more_mooblooms | 1 | 0 | 0 | 0 | 0 | technical 1 |
 | moremooblooms | 1 | 0 | 0 | 0 | 0 | technical 1 |
+| mosaic_masonry | 9 | 9 | 0 | 0 | 0 | stone 7, crystal 1, lavaproof 1 |
+| moyai | 1 | 1 | 0 | 0 | 0 | stone 1 |
 | myrtrees | 7 | 7 | 0 | 0 | 0 | wood 3, foliage 2, organic 1 |
 | mysticaloaktree | 1 | 1 | 0 | 0 | 0 | wood 1 |
+| netherite_horse_armor | 1 | 1 | 0 | 0 | 0 | lavaproof_float 1 |
 | nock_enough_arrows | 25 | 22 | 0 | 0 | 0 | wood 20, fuel 2, explosive 1 |
 | nocubescreateexp | 1 | 1 | 0 | 0 | 0 | crystal 1 |
+| oldguns | 197 | 179 | 0 | 0 | 0 | metal 124, stone 19, wood 18 |
 | patchouli | 1 | 1 | 0 | 0 | 0 | fibre 1 |
+| philipsruins | 34 | 33 | 0 | 0 | 0 | masonry 13, organic 5, crystal 5 |
 | portablemobs | 2 | 2 | 0 | 0 | 0 | machine 2 |
 | portablewardrobe | 3 | 3 | 0 | 0 | 0 | lavaproof 1, metal 1, wood 1 |
-| potionbundles | 3 | 3 | 0 | 0 | 0 | container 3 |
-| projectred_core | 45 | 44 | 0 | 0 | 0 | machine 32, metal 8, crystal 3 |
+| portalgun | 3 | 3 | 0 | 0 | 0 | lavaproof_float 3 |
+| projectred_fabrication | 12 | 12 | 0 | 0 | 0 | machine 8, stone 4 |
 | projectred_illumination | 161 | 128 | 0 | 0 | 0 | machine 96, glass 33, metal 32 |
 | projectred_integration | 34 | 34 | 0 | 0 | 0 | machine 33, wood 1 |
 | projectred_transmission | 70 | 70 | 0 | 0 | 0 | metal 70 |
-| quarkdelight | 10 | 10 | 0 | 0 | 0 | food 9, container 1 |
 | questsadditions | 1 | 1 | 0 | 0 | 0 | wood 1 |
-| rusticdelight | 152 | 152 | 0 | 0 | 0 | food 92, produce 39, foliage 10 |
+| redeco | 333 | 316 | 0 | 0 | 0 | wood 189, fibre 99, metal 18 |
 | scholar | 32 | 32 | 0 | 0 | 0 | fibre 32 |
+| sliceanddice | 3 | 3 | 0 | 0 | 0 | container 1, stone 1, metal 1 |
 | solapplepie | 4 | 4 | 0 | 0 | 0 | food 3, fibre 1 |
 | solcarrot | 1 | 1 | 0 | 0 | 0 | fibre 1 |
-| splash_milk | 3 | 3 | 0 | 0 | 0 | container 3 |
+| sootychimneys | 14 | 14 | 0 | 0 | 0 | masonry 6, stone 4, metal 4 |
+| storagedelight | 230 | 230 | 0 | 0 | 0 | wood 230 |
 | takesapillage | 5 | 2 | 0 | 0 | 0 | technical 3, metal 1, organic 1 |
 | the_dirty_stuff | 38 | 38 | 0 | 0 | 0 | foliage 37, metal 1 |
 | tintedcampfires | 16 | 0 | 0 | 0 | 0 | fuel 16 |
 | trashcans | 4 | 4 | 0 | 0 | 0 | metal 4 |
 | untitledduckmod | 12 | 10 | 0 | 0 | 0 | organic 5, food 4, technical 2 |
 | villagersellanimals | 18 | 18 | 0 | 0 | 0 | wood 18 |
+| vintageimprovements | 59 | 59 | 0 | 0 | 0 | metal 37, stone 9, organic 5 |
 | wardrobe | 71 | 71 | 0 | 0 | 0 | fibre 47, organic 9, wood 6 |
 | well | 17 | 17 | 0 | 0 | 0 | masonry 17 |
 
@@ -330,360 +331,277 @@ Source: /dumpphysics (live: tags, rules, fire-resistant items, ItemPhysic undest
 
 | Reason | Items |
 |---|---|
-| fire_resistant_item | 394 |
-| fire_resistant_item + split_lavaproof | 479 |
-| itemphysic_undestroyable + split_lavaproof | 3 |
-| split_lavaproof | 2590 |
+| fire_resistant_item | 30 |
+| fire_resistant_item + split_lavaproof | 843 |
+| itemphysic_undestroyable | 1 |
+| itemphysic_undestroyable + split_lavaproof | 2 |
+| split_lavaproof | 950 |
 
-By mod: securitycraft 473, simplehats 293, create 270, quark 262, minecraft 248, create_dd 235, architects_palette 209, twigs 176, botania 174, design_decor 142, immersive_weathering 70, ae2 67, upgrade_aquatic 66, handcrafted 55, kubejs 42, davebuildingmod 38, floralench 34, createdeco 33, supplementaries 33, redeco 27, dramaticdoors 24, cookingforblockheads 22, waystones 22, alexsabnormalities 21, immersiveengineering 21, oldguns 21, geode 17, alexsmobs 15, boatload 15, dragonloot 15, another_furniture 14, powergrid 13, create_compressed 12, felsic_gear 11, mca 11, railways 11, creativeequipment 10, philipsruins 10, pneumaticcraft 10, vintageimprovements 10, decorative_blocks 9, engineersdecor 9, fantasyfurniture 9, lightmanscurrency 9, nethersdelight 9, storagedrawers 9, computercraft 8, create_deep_dark 8, create_things_and_misc 8, ends_delight 8, farmersdelight 8, mosaic_masonry 8, delightful 7, hearthandharvest 5, salt 5, tempad 5, barbequesdelight 4, compressedcreativity 4, create_confectionery 4, creategoggles 4, immersivepetroleum 4, projectred_fabrication 4, sootychimneys 4, constructionwand 3, creativedelight 3, creativeengineering 3, iron_fishing_rods 3, portalgun 3, sophisticatedbackpacks 3, witchmobility 3, create_crush_everything 2, create_netherless 2, createaddition 2, createappliedkinetics 2, dustrial_decor 2, enderstorage 2, fortuneonneterite_i_ig_z 2, prettypipes 2, vintagedelight 2, abnormals_delight 1, armor_trims 1, beautify 1, bellsandwhistles 1, cccbridge 1, create_mechanical_extruder 1, creategbd 1, dreamcatcher 1, endercrop 1, endersdelight 1, exposureextras 1, framedblocks 1, heartstone 1, hostiledelight 1, lootr 1, monobank 1, moredelight 1, moyai 1, netherite_horse_armor 1, portablewardrobe 1, sliceanddice 1, suppsquared 1, vinery 1.
+By mod: securitycraft 453, simplehats 293, minecraft 148, botania 122, quark 72, create_dd 57, ae2 52, create 49, kubejs 40, handcrafted 34, colored_water 32, alexsmobs 30, architects_palette 30, creativedelight 30, dramaticdoors 24, design_decor 21, twigs 21, goldenfood 19, immersive_weathering 16, boatload 15, delightful 15, dragonloot 15, supplementaries 15, another_furniture 14, geode 14, creativeequipment 11, createdeco 10, felsic_gear 10, railways 9, create_deep_dark 8, create_things_and_misc 8, decorative_blocks 8, immersive_armors 8, ends_delight 7, nethersdelight 7, advancedperipherals 6, cozys-improved-cats 6, lightmanscurrency 6, barbequesdelight 4, creategoggles 4, philipsruins 4, pneumaticcraft 4, creativeengineering 3, farmersdelight 3, hearthandharvest 3, iron_fishing_rods 3, mca 3, portalgun 3, witchmobility 3, biomancy 2, constructionwand 2, create_compressed 2, create_crush_everything 2, create_enchantment_industry 2, create_netherless 2, customizableelytra 2, fortuneonneterite_i_ig_z 2, hostiledelight 2, immersiveengineering 2, oldguns 2, sophisticatedbackpacks 2, storagedrawers 2, waystones 2, xpbook 2, abnormals_delight 1, armor_trims 1, beautify 1, createaddition 1, creategbd 1, dreamcatcher 1, endercrop 1, endersdelight 1, enderstorage 1, endportal 1, exposure 1, exposureextras 1, heartstone 1, immersive_portals 1, lootr 1, monobank 1, mosaic_masonry 1, netherite_horse_armor 1, oceanic_delight 1, portablewardrobe 1, redeco 1, suppsquared 1, upgrade_aquatic 1, vintageimprovements 1.
 
-Survivors whose family is not lavaproof (check each: an over-broad lavaproof entry, or a family rule to fix): 1942.
+Survivors whose family is not lavaproof (check each: an over-broad lavaproof entry, or a family rule to fix): 145.
 
-- `ae2:redstone_card` (stone, name)
-- `ae2:redstone_p2p_tunnel` (stone, name)
-- `ae2:sky_stone_block` (stone, material)
-- `ae2:sky_stone_brick` (stone, material)
-- `ae2:sky_stone_brick_slab` (stone, material)
-- `ae2:sky_stone_brick_stairs` (stone, material)
-- `ae2:sky_stone_brick_wall` (stone, material)
-- `ae2:sky_stone_chest` (stone, material)
-- `ae2:sky_stone_slab` (stone, material)
-- `ae2:sky_stone_small_brick` (stone, material)
-- `ae2:sky_stone_small_brick_slab` (stone, material)
-- `ae2:sky_stone_small_brick_stairs` (stone, material)
-- `ae2:sky_stone_small_brick_wall` (stone, material)
-- `ae2:sky_stone_stairs` (stone, material)
-- `ae2:sky_stone_tank` (stone, material)
-- `ae2:sky_stone_wall` (stone, material)
-- `ae2:smooth_sky_stone_block` (stone, material)
-- `ae2:smooth_sky_stone_chest` (stone, material)
-- `ae2:smooth_sky_stone_slab` (stone, material)
-- `ae2:smooth_sky_stone_stairs` (stone, material)
-- `ae2:smooth_sky_stone_wall` (stone, material)
-- `ae2:stonecutting_pattern` (stone, name)
-- `alexsabnormalities:bone_serpent_tooth_block` (stone, material)
-- `alexsabnormalities:bone_serpent_tooth_door` (stone, material)
-- `alexsabnormalities:bone_serpent_tooth_trapdoor` (stone, material)
-- `alexsabnormalities:cachalot_whale_tooth_block` (organic, R27)
-- `alexsabnormalities:cachalot_whale_tooth_door` (stone, material)
-- `alexsabnormalities:cachalot_whale_tooth_trapdoor` (stone, material)
-- `alexsabnormalities:chiseled_crocodile_scute_shingles` (stone, material)
-- `alexsabnormalities:chiseled_spiked_scute_shingles` (stone, material)
-- `alexsabnormalities:crocodile_scute_block` (organic, R27)
-- `alexsabnormalities:crocodile_scute_shingle_slab` (stone, material)
-- `alexsabnormalities:crocodile_scute_shingle_stairs` (stone, material)
-- `alexsabnormalities:crocodile_scute_shingle_wall` (stone, material)
-- `alexsabnormalities:crocodile_scute_shingles` (stone, material)
-- `alexsabnormalities:shark_tooth_block` (organic, R27)
-- `alexsabnormalities:shark_tooth_door` (stone, material)
-- `alexsabnormalities:shark_tooth_trapdoor` (stone, material)
-- `alexsabnormalities:spiked_scute_block` (organic, R27)
-- `alexsabnormalities:spiked_scute_shingle_slab` (stone, material)
-- `alexsabnormalities:spiked_scute_shingle_stairs` (stone, material)
-- `alexsabnormalities:spiked_scute_shingle_wall` (stone, material)
-- `alexsabnormalities:spiked_scute_shingles` (stone, material)
-- `alexsmobs:gustmaker` (stone, material)
-- `alexsmobs:rocky_chestplate` (stone, name)
-- `alexsmobs:rocky_shell` (stone, name)
-- `alexsmobs:void_worm_effigy` (stone, material)
-- `architects_palette:abyssaline` (stone, material)
-- `architects_palette:abyssaline_pillar` (stone, material)
-- `architects_palette:abyssaline_plating` (stone, material)
-- `architects_palette:algal_blend` (stone, mod_default)
-- `architects_palette:andesite_nub` (stone, material)
-- `architects_palette:bone_nub` (stone, material)
-- `architects_palette:bordered_moonshale` (stone, material)
-- `architects_palette:calcite_brick_slab` (stone, material)
-- `architects_palette:calcite_brick_stairs` (stone, material)
-- `architects_palette:calcite_brick_vertical_slab` (stone, material)
-- `architects_palette:calcite_brick_wall` (stone, material)
-- `architects_palette:calcite_bricks` (stone, material)
-- `architects_palette:calcite_lamp` (stone, material)
-- `architects_palette:calcite_pillar` (stone, material)
-- `architects_palette:cerebral_block` (stone, material)
-- `architects_palette:cerebral_pillar` (stone, material)
-- `architects_palette:cerebral_slab` (stone, material)
-- `architects_palette:cerebral_stairs` (stone, material)
-- `architects_palette:cerebral_vertical_slab` (stone, material)
-- `architects_palette:cerebral_wall` (stone, material)
-- `architects_palette:chiseled_calcite` (stone, material)
-- `architects_palette:chiseled_diamond_ore_bricks` (stone, material)
-- `architects_palette:chiseled_dripstone` (stone, material)
-- `architects_palette:chiseled_entwine` (stone, material)
-- `architects_palette:chiseled_moonshale` (stone, material)
-- `architects_palette:chiseled_olivestone` (stone, material)
-- `architects_palette:chiseled_redstone_ore_bricks` (stone, material)
-- `architects_palette:chiseled_tuff` (stone, material)
-- `architects_palette:chiseled_wardstone` (stone, material)
-- `architects_palette:cracked_diamond_ore_bricks` (stone, material)
-- `architects_palette:cracked_olivestone_bricks` (stone, material)
-- `architects_palette:cracked_olivestone_tiles` (stone, material)
-- `architects_palette:cracked_redstone_ore_bricks` (stone, material)
-- `architects_palette:craterstone` (stone, material)
-- `architects_palette:craterstone_slab` (stone, material)
-- `architects_palette:craterstone_stairs` (stone, material)
-- `architects_palette:craterstone_vertical_slab` (stone, material)
-- `architects_palette:craterstone_wall` (stone, material)
-- `architects_palette:deepslate_nub` (stone, material)
-- `architects_palette:diamond_ore_brick_slab` (stone, material)
-- `architects_palette:diamond_ore_brick_stairs` (stone, material)
-- `architects_palette:diamond_ore_brick_vertical_slab` (stone, material)
-- `architects_palette:diamond_ore_brick_wall` (stone, material)
-- `architects_palette:diamond_ore_bricks` (stone, material)
-- `architects_palette:diorite_nub` (stone, material)
-- `architects_palette:dripstone_brick_slab` (stone, material)
-- `architects_palette:dripstone_brick_stairs` (stone, material)
-- `architects_palette:dripstone_brick_vertical_slab` (stone, material)
-- `architects_palette:dripstone_brick_wall` (stone, material)
-- `architects_palette:dripstone_bricks` (stone, material)
-- `architects_palette:dripstone_lamp` (stone, material)
-- `architects_palette:dripstone_pillar` (stone, material)
-- `architects_palette:ender_pearl_block` (stone, material)
-- `architects_palette:entwine_block` (stone, material)
-- `architects_palette:entwine_pillar` (stone, material)
-- `architects_palette:entwine_rod` (stone, mod_default)
-- `architects_palette:entwine_slab` (stone, material)
-- `architects_palette:entwine_stairs` (stone, material)
-- `architects_palette:entwine_vertical_slab` (stone, material)
-- `architects_palette:esoterrack` (stone, material)
-- `architects_palette:esoterrack_pillar` (stone, material)
-- `architects_palette:esoterrack_slab` (stone, material)
-- `architects_palette:esoterrack_stairs` (stone, material)
-- `architects_palette:esoterrack_vertical_slab` (stone, material)
-- `architects_palette:esoterrack_wall` (stone, material)
-- `architects_palette:flint_block` (stone, material)
-- `architects_palette:flint_pillar` (stone, material)
-- `architects_palette:framed_oracle_block` (stone, material)
-- `architects_palette:granite_nub` (stone, material)
-- `architects_palette:hadaline` (stone, material)
-- `architects_palette:hadaline_pillar` (stone, material)
-- `architects_palette:hadaline_plating` (stone, material)
-- `architects_palette:hazard_block` (stone, material)
-- `architects_palette:hazard_slab` (stone, material)
-- `architects_palette:hazard_vertical_slab` (stone, material)
-- `architects_palette:hazard_wall` (stone, material)
-- `architects_palette:heavy_calcite_bricks` (stone, material)
-- `architects_palette:heavy_cracked_stone_bricks` (stone, material)
-- `architects_palette:heavy_dripstone_bricks` (stone, material)
-- `architects_palette:heavy_mossy_stone_bricks` (stone, material)
-- `architects_palette:heavy_stone_bricks` (stone, material)
-- `architects_palette:heavy_tuff_bricks` (stone, material)
-- `architects_palette:illuminated_olivestone` (stone, material)
-- `architects_palette:lit_osseous_skull` (stone, material)
-- `architects_palette:lit_withered_osseous_skull` (stone, material)
-- `architects_palette:moonshale` (stone, material)
-- `architects_palette:moonshale_flagstone` (stone, material)
-- `architects_palette:moonshale_slab` (stone, material)
-- `architects_palette:moonshale_stairs` (stone, material)
-- `architects_palette:moonshale_vertical_slab` (stone, material)
-- `architects_palette:moonshale_wall` (stone, material)
-- `architects_palette:moonstone` (stone, material)
-- `architects_palette:mushy_myonite_brick_slab` (stone, material)
-- `architects_palette:mushy_myonite_brick_stairs` (stone, material)
-- `architects_palette:mushy_myonite_brick_vertical_slab` (stone, material)
-- `architects_palette:mushy_myonite_brick_wall` (stone, material)
-- `architects_palette:mushy_myonite_bricks` (stone, material)
-- `architects_palette:myonite` (stone, tag)
-- `architects_palette:myonite_brick_slab` (stone, material)
-- `architects_palette:myonite_brick_stairs` (stone, material)
-- `architects_palette:myonite_brick_vertical_slab` (stone, material)
-- `architects_palette:myonite_brick_wall` (stone, material)
-- `architects_palette:myonite_bricks` (stone, material)
-- `architects_palette:myonite_slab` (stone, material)
-- `architects_palette:myonite_stairs` (stone, material)
-- `architects_palette:myonite_vertical_slab` (stone, material)
-- `architects_palette:myonite_wall` (stone, material)
-- `architects_palette:nebulite` (stone, material)
-- `architects_palette:nebulite_slab` (stone, material)
-- `architects_palette:nebulite_stairs` (stone, material)
-- `architects_palette:nebulite_vertical_slab` (stone, material)
-- `architects_palette:nebulite_wall` (stone, material)
-- `architects_palette:nub_of_ender` (stone, material)
-- `architects_palette:olivestone_brick_slab` (stone, material)
-- `architects_palette:olivestone_brick_stairs` (stone, material)
-- `architects_palette:olivestone_brick_vertical_slab` (stone, material)
-- `architects_palette:olivestone_brick_wall` (stone, material)
-- `architects_palette:olivestone_bricks` (stone, material)
-- `architects_palette:olivestone_pillar` (stone, material)
-- `architects_palette:olivestone_tile_slab` (stone, material)
-- `architects_palette:olivestone_tile_stairs` (stone, material)
-- `architects_palette:olivestone_tile_vertical_slab` (stone, material)
-- `architects_palette:olivestone_tile_wall` (stone, material)
-- `architects_palette:olivestone_tiles` (stone, material)
-- `architects_palette:onyx` (stone, material)
-- `architects_palette:onyx_pillar` (stone, material)
-- `architects_palette:onyx_slab` (stone, material)
-- `architects_palette:onyx_stairs` (stone, material)
-- `architects_palette:onyx_vertical_slab` (stone, material)
-- `architects_palette:onyx_wall` (stone, material)
-- `architects_palette:oracle_block` (stone, material)
-- `architects_palette:oracle_pillar` (stone, material)
-- `architects_palette:oracle_slab` (stone, material)
-- `architects_palette:oracle_stairs` (stone, material)
-- `architects_palette:oracle_vertical_slab` (stone, material)
-- `architects_palette:osseous_pillar` (stone, material)
-- `architects_palette:osseous_skull` (stone, material)
-- `architects_palette:polished_nebulite` (stone, material)
-- `architects_palette:polished_nebulite_slab` (stone, material)
-- `architects_palette:polished_nebulite_stairs` (stone, material)
-- `architects_palette:polished_nebulite_vertical_slab` (stone, material)
-- `architects_palette:redstone_ore_brick_slab` (stone, material)
-- `architects_palette:redstone_ore_brick_stairs` (stone, material)
-- `architects_palette:redstone_ore_brick_vertical_slab` (stone, material)
-- `architects_palette:redstone_ore_brick_wall` (stone, material)
-- `architects_palette:redstone_ore_bricks` (stone, material)
-- `architects_palette:scute_block` (organic, R27)
-- `architects_palette:smooth_stone_nub` (stone, material)
-- `architects_palette:stone_nub` (stone, material)
-- `architects_palette:sunstone` (stone, material)
-- `architects_palette:tuff_brick_slab` (stone, material)
-- `architects_palette:tuff_brick_stairs` (stone, material)
-- `architects_palette:tuff_brick_vertical_slab` (stone, material)
-- ... 1742 more in the JSON
+- `ae2:fluix_axe` (crystal, gear_name)
+- `ae2:fluix_hoe` (crystal, gear_name)
+- `ae2:fluix_pickaxe` (crystal, gear_name)
+- `ae2:fluix_shovel` (crystal, gear_name)
+- `ae2:fluix_sword` (crystal, gear_name)
+- `biomancy:fertilizer` (unclassified, none)
+- `botania:blacker_lotus` (foliage, mod_ruling)
+- `colored_water:luminous_black_water_bucket` (container, name)
+- `colored_water:luminous_blue_water_bucket` (container, name)
+- `colored_water:luminous_brown_water_bucket` (container, name)
+- `colored_water:luminous_condense_black_water_bucket` (container, name)
+- `colored_water:luminous_condense_blue_water_bucket` (container, name)
+- `colored_water:luminous_condense_brown_water_bucket` (container, name)
+- `colored_water:luminous_condense_cyan_water_bucket` (container, name)
+- `colored_water:luminous_condense_gray_water_bucket` (container, name)
+- `colored_water:luminous_condense_green_water_bucket` (container, name)
+- `colored_water:luminous_condense_light_blue_water_bucket` (container, name)
+- `colored_water:luminous_condense_light_gray_water_bucket` (container, name)
+- `colored_water:luminous_condense_lime_water_bucket` (container, name)
+- `colored_water:luminous_condense_magenta_water_bucket` (container, name)
+- `colored_water:luminous_condense_orange_water_bucket` (container, name)
+- `colored_water:luminous_condense_pink_water_bucket` (container, name)
+- `colored_water:luminous_condense_purple_water_bucket` (container, name)
+- `colored_water:luminous_condense_red_water_bucket` (container, name)
+- `colored_water:luminous_condense_white_water_bucket` (container, name)
+- `colored_water:luminous_condense_yellow_water_bucket` (container, name)
+- `colored_water:luminous_cyan_water_bucket` (container, name)
+- `colored_water:luminous_gray_water_bucket` (container, name)
+- `colored_water:luminous_green_water_bucket` (container, name)
+- `colored_water:luminous_light_blue_water_bucket` (container, name)
+- `colored_water:luminous_light_gray_water_bucket` (container, name)
+- `colored_water:luminous_lime_water_bucket` (container, name)
+- `colored_water:luminous_magenta_water_bucket` (container, name)
+- `colored_water:luminous_orange_water_bucket` (container, name)
+- `colored_water:luminous_pink_water_bucket` (container, name)
+- `colored_water:luminous_purple_water_bucket` (container, name)
+- `colored_water:luminous_red_water_bucket` (container, name)
+- `colored_water:luminous_white_water_bucket` (container, name)
+- `colored_water:luminous_yellow_water_bucket` (container, name)
+- `cozys-improved-cats:ancient_cod` (organic, edible+name)
+- `cozys-improved-cats:ancient_cooked_cod` (food, edible)
+- `cozys-improved-cats:ancient_cooked_salmon` (food, edible)
+- `cozys-improved-cats:ancient_salmon` (organic, edible+name)
+- `cozys-improved-cats:cat_collar` (unclassified, none)
+- `cozys-improved-cats:training_string` (fibre, name)
+- `create:experience_nugget` (metal, tag)
+- `create:refined_radiance` (metal, tag)
+- `create_enchantment_industry:experience_rotor` (metal, mod_default)
+- `create_enchantment_industry:hyper_experience_bottle` (container, name)
+- `create_things_and_misc:experience_sheet` (fibre, name)
+- `create_things_and_misc:mending_rune` (masonry, name)
+- `creativedelight:canned_enchanted_golden_apple` (container, tag)
+- `creativedelight:canned_enchanted_golden_baked_potato` (container, tag)
+- `creativedelight:canned_enchanted_golden_beetroot` (container, tag)
+- `creativedelight:canned_enchanted_golden_bread` (container, tag)
+- `creativedelight:canned_enchanted_golden_carrot` (container, tag)
+- `creativedelight:canned_enchanted_golden_chorus_fruit` (container, tag)
+- `creativedelight:canned_enchanted_golden_cooked_beef` (container, tag)
+- `creativedelight:canned_enchanted_golden_cooked_chicken` (container, tag)
+- `creativedelight:canned_enchanted_golden_cooked_cod` (container, tag)
+- `creativedelight:canned_enchanted_golden_cooked_mutton` (container, tag)
+- `creativedelight:canned_enchanted_golden_cooked_porkchop` (container, tag)
+- `creativedelight:canned_enchanted_golden_cooked_rabbit` (container, tag)
+- `creativedelight:canned_enchanted_golden_cooked_salmon` (container, tag)
+- `creativedelight:canned_enchanted_golden_cookie` (container, tag)
+- `creativedelight:canned_enchanted_golden_dried_kelp` (container, tag)
+- `creativedelight:canned_enchanted_golden_glow_berries` (container, tag)
+- `creativedelight:canned_enchanted_golden_melon_slice` (container, tag)
+- `creativedelight:canned_enchanted_golden_moss_clump` (container, tag)
+- `creativedelight:canned_enchanted_golden_pumpkin_pie` (container, tag)
+- `creativedelight:canned_enchanted_golden_sweet_berries` (container, tag)
+- `creativedelight:chicken_sample_syringe` (organic, name)
+- `creativedelight:cod_sample_syringe` (organic, name)
+- `creativedelight:cow_sample_syringe` (unclassified, none)
+- `creativedelight:pig_sample_syringe` (unclassified, none)
+- `creativedelight:rabbit_sample_syringe` (unclassified, none)
+- `creativedelight:salmon_sample_syringe` (organic, name)
+- `creativedelight:sheep_sample_syringe` (unclassified, none)
+- `delightful:experience_knife` (crystal, mod_ruling)
+- `exposure:signed_album` (machine, mod_default)
+- `goldenfood:enchanted_golden_baked_potato` (food, tag)
+- `goldenfood:enchanted_golden_beetroot` (food, tag)
+- `goldenfood:enchanted_golden_bread` (food, tag)
+- `goldenfood:enchanted_golden_cake` (fibre, material)
+- `goldenfood:enchanted_golden_carrot` (food, tag)
+- `goldenfood:enchanted_golden_chorus_fruit` (food, tag)
+- `goldenfood:enchanted_golden_cooked_beef` (food, tag)
+- `goldenfood:enchanted_golden_cooked_chicken` (food, tag)
+- `goldenfood:enchanted_golden_cooked_cod` (food, tag)
+- `goldenfood:enchanted_golden_cooked_mutton` (food, tag)
+- `goldenfood:enchanted_golden_cooked_porkchop` (food, tag)
+- `goldenfood:enchanted_golden_cooked_rabbit` (food, tag)
+- `goldenfood:enchanted_golden_cooked_salmon` (food, tag)
+- `goldenfood:enchanted_golden_cookie` (food, tag)
+- `goldenfood:enchanted_golden_dried_kelp` (food, tag)
+- `goldenfood:enchanted_golden_glow_berries` (food, tag)
+- `goldenfood:enchanted_golden_melon_slice` (food, tag)
+- `goldenfood:enchanted_golden_pumpkin_pie` (food, ruling)
+- `goldenfood:enchanted_golden_sweet_berries` (food, tag)
+- `hostiledelight:dragontonic` (container, tag)
+- `immersive_portals:command_stick` (technical, name)
+- `immersive_weathering:enchanted_golden_moss_clump` (food, tag)
+- `mca:sirben_baby_boy` (organic, mod_ruling)
+- `mca:sirben_baby_girl` (organic, mod_ruling)
+- `mca:staff_of_life` (wood, mod_ruling)
+- `minecraft:bedrock` (stone, material)
+- `minecraft:debug_stick` (technical, name)
+- `minecraft:enchanted_book` (fibre, tag)
+- `minecraft:enchanted_golden_apple` (food, tag)
+- `minecraft:experience_bottle` (container, name)
+- `securitycraft:codebreaker` (machine, mod_ruling)
+- `securitycraft:reinforced_chiseled_red_sandstone` (masonry, override)
+- `securitycraft:reinforced_chiseled_sandstone` (masonry, override)
+- `securitycraft:reinforced_cut_red_sandstone` (masonry, override)
+- `securitycraft:reinforced_cut_red_sandstone_slab` (masonry, override)
+- `securitycraft:reinforced_cut_sandstone` (masonry, override)
+- `securitycraft:reinforced_cut_sandstone_slab` (masonry, override)
+- `securitycraft:reinforced_dark_prismarine` (crystal, override)
+- `securitycraft:reinforced_dark_prismarine_slab` (crystal, override)
+- `securitycraft:reinforced_dark_prismarine_stairs` (crystal, override)
+- `securitycraft:reinforced_prismarine` (crystal, override)
+- `securitycraft:reinforced_prismarine_brick_slab` (crystal, override)
+- `securitycraft:reinforced_prismarine_brick_stairs` (crystal, override)
+- `securitycraft:reinforced_prismarine_bricks` (crystal, override)
+- `securitycraft:reinforced_prismarine_slab` (crystal, override)
+- `securitycraft:reinforced_prismarine_stairs` (crystal, override)
+- `securitycraft:reinforced_prismarine_wall` (crystal, override)
+- `securitycraft:reinforced_red_sandstone` (masonry, override)
+- `securitycraft:reinforced_red_sandstone_slab` (masonry, override)
+- `securitycraft:reinforced_red_sandstone_stairs` (masonry, override)
+- `securitycraft:reinforced_red_sandstone_wall` (masonry, override)
+- `securitycraft:reinforced_sandstone` (masonry, override)
+- `securitycraft:reinforced_sandstone_slab` (masonry, override)
+- `securitycraft:reinforced_sandstone_stairs` (masonry, override)
+- `securitycraft:reinforced_sandstone_wall` (masonry, override)
+- `securitycraft:reinforced_smooth_red_sandstone` (masonry, override)
+- `securitycraft:reinforced_smooth_red_sandstone_slab` (masonry, override)
+- `securitycraft:reinforced_smooth_red_sandstone_stairs` (masonry, override)
+- `securitycraft:reinforced_smooth_sandstone` (masonry, override)
+- `securitycraft:reinforced_smooth_sandstone_slab` (masonry, override)
+- `securitycraft:reinforced_smooth_sandstone_stairs` (masonry, override)
+- `supplementaries:bomb_blue` (explosive, ruling)
+- `waystones:warp_scroll` (fibre, name)
+- `waystones:warp_stone` (stone, name)
+- `xpbook:xp_book` (fibre, name)
 
 ## 5. Gaps by mod
 
 Unclassified and mod-default items, at most 25 per mod (all of them in `kubejs/generation_scripts/physics/item_physics_families.json`).
 
-### botania (14)
-
-`bauble_box`, `clip`, `corporea_spark`, `corporea_spark_master`, `ender_hand`, `flare_chakram`, `mana_mirror`, `mana_tablet`, `pinkinator`, `placeholder`, `sextant`, `slingshot`, `spark`, `thorn_chakram`
-
-### quark (5)
-
-`abacus`, `hammer`, `pathfinders_quill`, `pickarang`, `trowel`
-
-### upgrade_aquatic (2)
-
-`disc_fragment_atlantis` (organic), `music_disc_atlantis` (organic)
-
-### create (18)
-
-`crafter_slot_cover` (metal), `crafting_blueprint` (metal), `electron_tube` (metal), `empty_schematic` (metal), `extendo_grip` (metal), `goggles` (metal), `handheld_worldshaper` (metal), `incomplete_precision_mechanism` (metal), `precision_mechanism` (metal), `propeller` (metal), `schedule` (metal), `schematic` (metal), `schematic_and_quill` (metal), `super_glue` (metal), `tree_fertilizer` (metal), `wand_of_symmetry` (metal), `whisk` (metal), `wrench` (metal)
-
 ### everycomp (4)
 
 `hc/architects_palette/twisted_board` (wood), `hc/create_dd/rubber_board` (wood), `hc/create_dd/spirit_board` (wood), `hc/quark/ancient_board` (wood)
-
-### architects_palette (3)
-
-`algal_blend` (stone), `entwine_rod` (stone), `unobtanium` (stone)
-
-### minecraft (1)
-
-`ender_pearl`
-
-### biomancy (43)
-
-`absorption_boost`, `ageing_serum`, `bile`, `bile_spitter`, `bio_extractor`, `bio_forge`, `bio_lab`, `bio_lumens`, `bloomlight`, `breeding_stimulant`, `cleansing_serum`, `corrosive_additive`, `creator_mix`, `decomposer`, `digester`, `elastic_fibers`, `enlargement_serum`, `essence`, `exotic_compound`, `fertilizer`, `genetic_compound`, `healing_additive`, `hormone_secretion`, `injector`, `insomnia_cure` ...
 
 ### domum_ornamentum (20)
 
 `architectscutter` (wood), `blockbarreldeco_onside` (wood), `blockbarreldeco_standing` (wood), `blockpaperwall` (wood), `blockpillar` (wood), `blockypillar` (wood), `center_light` (wood), `crossed_light` (wood), `double_crossed` (wood), `down_gated` (wood), `fancy_light` (wood), `four_light` (wood), `horizontal_light` (wood), `horizontal_plain` (wood), `one_crossed_lr` (wood), `one_crossed_rl` (wood), `plain` (wood), `squarepillar` (wood), `up_gated` (wood), `vertical_light` (wood)
 
-### kubejs (4)
-
-`incomplete_item`, `incomplete_ll_spring`, `incomplete_spool`, `incomplete_wirecoil_hv`
-
-### floralench (6)
-
-`black_crown` (foliage), `blue_crown` (foliage), `pink_crown` (foliage), `red_crown` (foliage), `white_crown` (foliage), `yellow_crown` (foliage)
-
 ### creativedelight (12)
 
 `blubber`, `corncob`, `cow_sample_syringe`, `culture_poultry`, `culture_rabbit`, `frosting`, `mortar_and_pestle`, `pig_sample_syringe`, `rabbit_sample_syringe`, `sample_syringe`, `sheep_sample_syringe`, `whale_oil`
-
-### immersive_weathering (1)
-
-`tallow`
 
 ### tobacconistmod (2)
 
 `hookah_block` (foliage), `hookah_hose` (foliage)
 
-### supplementaries (10)
+### biomancy (43)
 
-`altimeter`, `antique_ink`, `bubble_block`, `bubble_blower`, `cartographers_quill`, `flute`, `key`, `quiver`, `slingshot`, `wrench`
+`absorption_boost`, `ageing_serum`, `bile`, `bile_spitter`, `bio_extractor`, `bio_forge`, `bio_lab`, `bio_lumens`, `bloomlight`, `breeding_stimulant`, `cleansing_serum`, `corrosive_additive`, `creator_mix`, `decomposer`, `digester`, `elastic_fibers`, `enlargement_serum`, `essence`, `exotic_compound`, `fertilizer`, `genetic_compound`, `healing_additive`, `hormone_secretion`, `injector`, `insomnia_cure` ...
 
-### yuushya (33)
+### minecraft (1)
 
-`anatomy_0`, `anatomy_0_alt`, `anatomy_1`, `anatomy_2`, `chibi_0`, `chibi_0_alt`, `chibi_1`, `chibi_2`, `chibi_3`, `chibi_4`, `chibi_5`, `chibi_6`, `circle_0`, `circle_1`, `circle_hollow_0`, `circle_hollow_1`, `cube_0`, `cube_1`, `cube_10`, `cube_11`, `cube_2`, `cube_3`, `cube_4`, `cube_5`, `cube_6` ...
-
-### mca (2)
-
-`villager_editor`, `villager_tracker`
-
-### simplehats (17)
-
-`hatbag_common` (fibre), `hatbag_easter` (fibre), `hatbag_epic` (fibre), `hatbag_festive` (fibre), `hatbag_halloween` (fibre), `hatbag_rare` (fibre), `hatbag_summer` (fibre), `hatbag_uncommon` (fibre), `hatdisplay` (fibre), `haticon` (fibre), `hatscraps_common` (fibre), `hatscraps_easter` (fibre), `hatscraps_festive` (fibre), `hatscraps_halloween` (fibre), `hatscraps_rare` (fibre), `hatscraps_summer` (fibre), `hatscraps_uncommon` (fibre)
+`ender_pearl`
 
 ### fruitsdelight (2)
 
 `dummy_cauldron` (food), `durian_helmet` (food)
 
-### cookingforblockheads (2)
+### floralench (6)
 
-`heating_unit` (metal), `preservation_chamber` (metal)
-
-### physics_gun_mod (3)
-
-`energy_pellet` (machine), `no_texture` (machine), `portal_thrower` (machine)
-
-### handcrafted (2)
-
-`fancy_painting` (wood), `hammer` (wood)
-
-### waystones (1)
-
-`attuned_shard`
-
-### railways (2)
-
-`benchcart` (metal), `jukeboxcart` (metal)
-
-### dustrial_decor (12)
-
-`cardboard` (metal), `cardboard_boots` (metal), `cardboard_box` (metal), `cardboard_chestplate` (metal), `cardboard_helmet` (metal), `cardboard_leggings` (metal), `cardboard_scrap` (metal), `folded_cardboard` (metal), `smooth_cardboard` (metal), `smooth_cardboard_slab` (metal), `smooth_cardboard_stairs` (metal), `smooth_cardboard_vertical_slab` (metal)
-
-### vintagedelight (1)
-
-`organic_mash` (food)
-
-### exposure (7)
-
-`aged_photograph` (machine), `album` (machine), `broken_interplanar_projector` (machine), `interplanar_projector` (machine), `photograph` (machine), `signed_album` (machine), `stacked_photographs` (machine)
-
-### computercraft (4)
-
-`disk` (machine), `printed_page` (machine), `printed_pages` (machine), `treasure_disk` (machine)
-
-### storagedrawers (5)
-
-`keyring` (wood), `keyring_quantify` (wood), `keyring_shroud` (wood), `quantify_key` (wood), `shroud_key` (wood)
+`black_crown` (foliage), `blue_crown` (foliage), `pink_crown` (foliage), `red_crown` (foliage), `white_crown` (foliage), `yellow_crown` (foliage)
 
 ### farmersrespite (3)
 
 `gamblers_tea` (food), `long_gamblers_tea` (food), `strong_gamblers_tea` (food)
 
-### immersivepetroleum (7)
+### yuushya (33)
 
-`bitumen` (metal), `molotov` (metal), `molotov_lit` (metal), `petcoke` (metal), `projector` (metal), `speedboat` (metal), `survey_result` (metal)
+`anatomy_0`, `anatomy_0_alt`, `anatomy_1`, `anatomy_2`, `chibi_0`, `chibi_0_alt`, `chibi_1`, `chibi_2`, `chibi_3`, `chibi_4`, `chibi_5`, `chibi_6`, `circle_0`, `circle_1`, `circle_hollow_0`, `circle_hollow_1`, `cube_0`, `cube_1`, `cube_10`, `cube_11`, `cube_2`, `cube_3`, `cube_4`, `cube_5`, `cube_6` ...
 
-### tempad (6)
+### upgrade_aquatic (2)
 
-`chronometer`, `knowledge_projector`, `location_broadcaster`, `screening_device`, `tempad`, `time_twister`
+`disc_fragment_atlantis` (organic), `music_disc_atlantis` (organic)
 
-### controlengineering (10)
+### physics_gun_mod (3)
 
-`clock_edge` (machine), `clock_free` (machine), `clock_state` (machine), `crt_tube` (machine), `empty_tape` (machine), `key` (machine), `lock` (machine), `logic_schematic` (machine), `pcb_stack` (machine), `punched_tape` (machine)
+`energy_pellet` (machine), `no_texture` (machine), `portal_thrower` (machine)
+
+### botania (14)
+
+`bauble_box`, `clip`, `corporea_spark`, `corporea_spark_master`, `ender_hand`, `flare_chakram`, `mana_mirror`, `mana_tablet`, `pinkinator`, `placeholder`, `sextant`, `slingshot`, `spark`, `thorn_chakram`
+
+### hearthandharvest (2)
+
+`horseshoe`, `pitchfork`
+
+### hostiledelight (2)
+
+`dimluminary` (food), `raw_caveskewer` (food)
+
+### create (18)
+
+`crafter_slot_cover` (metal), `crafting_blueprint` (metal), `electron_tube` (metal), `empty_schematic` (metal), `extendo_grip` (metal), `goggles` (metal), `handheld_worldshaper` (metal), `incomplete_precision_mechanism` (metal), `precision_mechanism` (metal), `propeller` (metal), `schedule` (metal), `schematic` (metal), `schematic_and_quill` (metal), `super_glue` (metal), `tree_fertilizer` (metal), `wand_of_symmetry` (metal), `whisk` (metal), `wrench` (metal)
+
+### railways (2)
+
+`benchcart` (metal), `jukeboxcart` (metal)
+
+### supplementaries (10)
+
+`altimeter`, `antique_ink`, `bubble_block`, `bubble_blower`, `cartographers_quill`, `flute`, `key`, `quiver`, `slingshot`, `wrench`
+
+### simplehats (17)
+
+`hatbag_common` (fibre), `hatbag_easter` (fibre), `hatbag_epic` (fibre), `hatbag_festive` (fibre), `hatbag_halloween` (fibre), `hatbag_rare` (fibre), `hatbag_summer` (fibre), `hatbag_uncommon` (fibre), `hatdisplay` (fibre), `haticon` (fibre), `hatscraps_common` (fibre), `hatscraps_easter` (fibre), `hatscraps_festive` (fibre), `hatscraps_halloween` (fibre), `hatscraps_rare` (fibre), `hatscraps_summer` (fibre), `hatscraps_uncommon` (fibre)
+
+### vintagedelight (1)
+
+`organic_mash` (food)
+
+### dustrial_decor (12)
+
+`cardboard` (metal), `cardboard_boots` (metal), `cardboard_box` (metal), `cardboard_chestplate` (metal), `cardboard_helmet` (metal), `cardboard_leggings` (metal), `cardboard_scrap` (metal), `folded_cardboard` (metal), `smooth_cardboard` (metal), `smooth_cardboard_slab` (metal), `smooth_cardboard_stairs` (metal), `smooth_cardboard_vertical_slab` (metal)
 
 ### create_things_and_misc (7)
 
 `glue_packaging` (metal), `incomplete_vibration_mechanism` (metal), `neon_tube` (metal), `portable_whistle` (metal), `radar` (metal), `sticky_boots_boots` (metal), `vibration_mechanism` (metal)
 
-### sculktransporting (7)
+### creativeengineering (2)
 
-`quantity_modifier_tier_1`, `quantity_modifier_tier_2`, `quantity_modifier_tier_3`, `speed_modifier_tier_1`, `speed_modifier_tier_2`, `speed_modifier_tier_3`, `speed_modifier_tier_4`
+`precision_sawblade`, `spool`
+
+### controlengineering (10)
+
+`clock_edge` (machine), `clock_free` (machine), `clock_state` (machine), `crt_tube` (machine), `empty_tape` (machine), `key` (machine), `lock` (machine), `logic_schematic` (machine), `pcb_stack` (machine), `punched_tape` (machine)
+
+### farmersdelight (1)
+
+`horse_feed` (food)
+
+### cozys-improved-cats (4)
+
+`cat_collar`, `cat_guidebook`, `cat_treat`, `yarn_ball`
+
+### ends_delight (1)
+
+`ender_pearl_grain` (food)
+
+### neapolitan (1)
+
+`bananarrow` (food)
 
 ### structurize (8)
 
@@ -693,69 +611,93 @@ Unclassified and mod-default items, at most 25 per mod (all of them in `kubejs/g
 
 `balloon` (machine), `balloon_bit` (machine), `balloon_buddy` (machine), `balloon_buddy_inventory` (machine), `balloon_inventory` (machine), `cloud_blower` (machine), `cloud_blower_inventory` (machine), `music_disc_drift` (machine)
 
-### cozys-improved-cats (4)
+### exposure (7)
 
-`cat_collar`, `cat_guidebook`, `cat_treat`, `yarn_ball`
+`aged_photograph` (machine), `album` (machine), `broken_interplanar_projector` (machine), `interplanar_projector` (machine), `photograph` (machine), `signed_album` (machine), `stacked_photographs` (machine)
 
-### hearthandharvest (2)
+### immersivepetroleum (7)
 
-`horseshoe`, `pitchfork`
-
-### create_confectionery (3)
-
-`create_confectionery_icon` (food), `gingerdough` (food), `the_bright_side` (food)
-
-### farmersdelight (1)
-
-`horse_feed` (food)
-
-### lightmanscurrency (2)
-
-`portable_atm` (metal), `trading_core` (metal)
+`bitumen` (metal), `molotov` (metal), `molotov_lit` (metal), `petcoke` (metal), `projector` (metal), `speedboat` (metal), `survey_result` (metal)
 
 ### ricksportalgun (1)
 
 `quantum_leap_elixir` (machine)
 
-### ends_delight (1)
+### sculktransporting (7)
 
-`ender_pearl_grain` (food)
+`quantity_modifier_tier_1`, `quantity_modifier_tier_2`, `quantity_modifier_tier_3`, `speed_modifier_tier_1`, `speed_modifier_tier_2`, `speed_modifier_tier_3`, `speed_modifier_tier_4`
 
-### geode (1)
+### endersdelight (3)
 
-`wrappist_shard` (crystal)
+`ender_shard` (food), `enderman_sight` (food), `sight_fragment` (food)
+
+### immersive_weathering (1)
+
+`tallow`
+
+### mca (2)
+
+`villager_editor`, `villager_tracker`
+
+### quark (5)
+
+`abacus`, `hammer`, `pathfinders_quill`, `pickarang`, `trowel`
+
+### tempad (6)
+
+`chronometer`, `knowledge_projector`, `location_broadcaster`, `screening_device`, `tempad`, `time_twister`
 
 ### wares (6)
 
 `cardboard_box`, `completed_delivery_agreement`, `delivery_agreement`, `expired_delivery_agreement`, `package`, `sealed_delivery_agreement`
 
-### hostiledelight (2)
+### canned_goods (2)
 
-`dimluminary` (food), `raw_caveskewer` (food)
+`mini_fizz` (container), `mysterious_beanie_helmet` (container)
+
+### cookingforblockheads (2)
+
+`heating_unit` (metal), `preservation_chamber` (metal)
+
+### create_confectionery (3)
+
+`create_confectionery_icon` (food), `gingerdough` (food), `the_bright_side` (food)
 
 ### incubation_additions (1)
 
 `emu_nest`
 
-### prettypipes (3)
+### kubejs (4)
 
-`random_sorting_modifier` (machine), `round_robin_sorting_modifier` (machine), `wrench` (machine)
+`incomplete_item`, `incomplete_ll_spring`, `incomplete_spool`, `incomplete_wirecoil_hv`
+
+### oceanic_delight (1)
+
+`fishing_net` (food)
 
 ### refinedcooking (2)
 
 `kitchen_access_point` (food), `kitchen_station` (food)
 
+### storagedrawers (5)
+
+`keyring` (wood), `keyring_quantify` (wood), `keyring_shroud` (wood), `quantify_key` (wood), `shroud_key` (wood)
+
 ### witchmobility (5)
 
 `basic_broom_item`, `firebolt_broom_item`, `leafshade_broom_item`, `snowair_broom_item`, `swiftstick_broom_item`
 
-### constructionwand (2)
+### abnormals_delight (1)
 
-`core_angel`, `core_destruction`
+`pickerelweed_juice` (food)
 
-### creativeengineering (2)
+### computercraft (4)
 
-`precision_sawblade`, `spool`
+`disk` (machine), `printed_page` (machine), `printed_pages` (machine), `treasure_disk` (machine)
+
+### create_enchantment_industry (2)
+
+`enchanting_guide` (metal), `experience_rotor` (metal)
 
 ### ftbquests (4)
 
@@ -769,9 +711,9 @@ Unclassified and mod-default items, at most 25 per mod (all of them in `kubejs/g
 
 `raw_stuffed_hoglin` (food)
 
-### oceanic_delight (1)
+### architects_palette (3)
 
-`fishing_net` (food)
+`algal_blend` (stone), `entwine_rod` (stone), `unobtanium` (stone)
 
 ### citadel (3)
 
@@ -781,77 +723,57 @@ Unclassified and mod-default items, at most 25 per mod (all of them in `kubejs/g
 
 `brewing_guide` (food), `cooking_guide` (food), `miners_cooking_guide` (food)
 
-### createaddition (2)
-
-`biomass` (metal), `biomass_pellet` (metal)
-
-### createappliedkinetics (1)
-
-`incomplete_silicon_print` (machine)
-
-### creategoggles (1)
-
-`modifier_remover` (metal)
-
 ### creative_labels (1)
 
 `eraser`
-
-### decorative_blocks (1)
-
-`blockstate_copy_item` (wood)
 
 ### dimpaintings (3)
 
 `end_painting`, `nether_painting`, `overworld_painting`
 
-### endersdelight (3)
-
-`ender_shard` (food), `enderman_sight` (food), `sight_fragment` (food)
-
 ### etched (3)
 
 `album_cover`, `blank_music_disc`, `boombox`
-
-### neapolitan (1)
-
-`bananarrow` (food)
 
 ### oceansdelight (1)
 
 `guardian` (food)
 
-### sophisticatedbackpacks (1)
+### prettypipes (3)
 
-`backpack`
+`random_sorting_modifier` (machine), `round_robin_sorting_modifier` (machine), `wrench` (machine)
 
-### abnormals_delight (1)
+### waystones (1)
 
-`pickerelweed_juice` (food)
+`attuned_shard`
 
 ### barbequesdelight (2)
 
 `barbeque_sauce`, `buffalo_sauce`
 
-### canned_goods (2)
+### constructionwand (2)
 
-`mini_fizz` (container), `mysterious_beanie_helmet` (container)
+`core_angel`, `core_destruction`
 
-### create_enchantment_industry (2)
+### createaddition (2)
 
-`enchanting_guide` (metal), `experience_rotor` (metal)
+`biomass` (metal), `biomass_pellet` (metal)
 
-### create_netherless (1)
+### decorative_blocks (1)
 
-`ectoplasm`
+`blockstate_copy_item` (wood)
 
 ### domesticationinnovation (2)
 
 `deed_of_ownership`, `magnet`
 
-### enderstorage (1)
+### handcrafted (2)
 
-`ender_pouch` (lavaproof)
+`fancy_painting` (wood), `hammer` (wood)
+
+### lightmanscurrency (2)
+
+`portable_atm` (metal), `trading_core` (metal)
 
 ### sereneseasons (2)
 
@@ -877,13 +799,29 @@ Unclassified and mod-default items, at most 25 per mod (all of them in `kubejs/g
 
 `hot_air_balloon`
 
+### create_netherless (1)
+
+`ectoplasm`
+
 ### create_questing (1)
 
 `blueprint`
 
+### createappliedkinetics (1)
+
+`incomplete_silicon_print` (machine)
+
+### creategoggles (1)
+
+`modifier_remover` (metal)
+
 ### creativecompat (1)
 
 `weathered_cardboard_box`
+
+### creativeequipment (1)
+
+`faraday_glove`
 
 ### creativelabels (1)
 
@@ -892,6 +830,10 @@ Unclassified and mod-default items, at most 25 per mod (all of them in `kubejs/g
 ### dummmmmmy (1)
 
 `target_dummy`
+
+### enderstorage (1)
+
+`ender_pouch` (lavaproof)
 
 ### explorerscompass (1)
 
@@ -924,6 +866,10 @@ Unclassified and mod-default items, at most 25 per mod (all of them in `kubejs/g
 ### roll_delight (1)
 
 `chopsticks`
+
+### sophisticatedbackpacks (1)
+
+`backpack`
 
 ## 6. Differs from family, by mod
 
@@ -961,130 +907,6 @@ the family is wrong for the item or the tag is. At most 25 per mod.
 | `advanced_processor` | machine (name) | sink/burn | sink/fireproof |
 | ... 284 more | | | |
 
-### botania (257)
-
-| Item | Family (rung) | Now | Family says |
-|---|---|---|---|
-| `alchemy_catalyst` | stone (material) | sink/lavaproof | sink/fireproof |
-| `ancient_will_ahrim` | lavaproof (mod_ruling) | sink/burn | sink/lavaproof |
-| `ancient_will_dharok` | lavaproof (mod_ruling) | sink/burn | sink/lavaproof |
-| `ancient_will_guthan` | lavaproof (mod_ruling) | sink/burn | sink/lavaproof |
-| `ancient_will_karil` | lavaproof (mod_ruling) | sink/burn | sink/lavaproof |
-| `ancient_will_torag` | lavaproof (mod_ruling) | sink/burn | sink/lavaproof |
-| `ancient_will_verac` | lavaproof (mod_ruling) | sink/burn | sink/lavaproof |
-| `apothecary_deepslate` | stone (material) | sink/lavaproof | sink/fireproof |
-| `apothecary_default` | stone (material) | sink/lavaproof | sink/fireproof |
-| `apothecary_desert` | stone (material) | sink/lavaproof | sink/fireproof |
-| `apothecary_forest` | stone (material) | sink/lavaproof | sink/fireproof |
-| `apothecary_fungal` | stone (material) | sink/lavaproof | sink/fireproof |
-| `apothecary_livingrock` | stone (material) | sink/lavaproof | sink/fireproof |
-| `apothecary_mesa` | stone (material) | sink/lavaproof | sink/fireproof |
-| `apothecary_mossy` | stone (material) | sink/lavaproof | sink/fireproof |
-| `apothecary_mountain` | stone (material) | sink/lavaproof | sink/fireproof |
-| `apothecary_plains` | stone (material) | sink/lavaproof | sink/fireproof |
-| `apothecary_swamp` | stone (material) | sink/lavaproof | sink/fireproof |
-| `apothecary_taiga` | stone (material) | sink/lavaproof | sink/fireproof |
-| `astrolabe` | lavaproof (mod_ruling) | sink/burn | sink/lavaproof |
-| `aura_ring` | metal (mod_ruling) | sink/burn | sink/fireproof |
-| `aura_ring_greater` | lavaproof (mod_ruling) | sink/burn | sink/lavaproof |
-| `auto_crafting_halo` | lavaproof (mod_ruling) | sink/burn | sink/lavaproof |
-| `balance_cloak` | lavaproof (mod_ruling) | sink/burn | sink/lavaproof |
-| `black_hole_talisman` | lavaproof (mod_ruling) | sink/burn | sink/lavaproof |
-| ... 232 more | | | |
-
-### quark (262)
-
-| Item | Family (rung) | Now | Family says |
-|---|---|---|---|
-| `ancient_tome` | lavaproof (override) | sink/burn | sink/lavaproof |
-| `andesite_bricks` | stone (material) | sink/lavaproof | sink/fireproof |
-| `andesite_bricks_slab` | stone (material) | sink/lavaproof | sink/fireproof |
-| `andesite_bricks_stairs` | stone (material) | sink/lavaproof | sink/fireproof |
-| `andesite_bricks_vertical_slab` | stone (material) | sink/lavaproof | sink/fireproof |
-| `andesite_bricks_wall` | stone (material) | sink/lavaproof | sink/fireproof |
-| `andesite_pillar` | stone (material) | sink/lavaproof | sink/fireproof |
-| `andesite_vertical_slab` | stone (material) | sink/lavaproof | sink/fireproof |
-| `black_rune` | lavaproof (override) | sink/fireproof | sink/lavaproof |
-| `black_shingles` | stone (material) | sink/lavaproof | sink/fireproof |
-| `black_shingles_slab` | stone (material) | sink/lavaproof | sink/fireproof |
-| `black_shingles_stairs` | stone (material) | sink/lavaproof | sink/fireproof |
-| `black_shingles_vertical_slab` | stone (material) | sink/lavaproof | sink/fireproof |
-| `blank_rune` | lavaproof (override) | sink/fireproof | sink/lavaproof |
-| `blue_nether_bricks` | lavaproof (material+name+P7) | sink/fireproof | sink/lavaproof |
-| `blue_nether_bricks_slab` | lavaproof (material+name+P7) | sink/fireproof | sink/lavaproof |
-| `blue_nether_bricks_stairs` | lavaproof (material+name+P7) | sink/fireproof | sink/lavaproof |
-| `blue_nether_bricks_vertical_slab` | lavaproof (material+name+P7) | sink/fireproof | sink/lavaproof |
-| `blue_nether_bricks_wall` | lavaproof (material+name+P7) | sink/fireproof | sink/lavaproof |
-| `blue_rune` | lavaproof (override) | sink/fireproof | sink/lavaproof |
-| `blue_shingles` | stone (material) | sink/lavaproof | sink/fireproof |
-| `blue_shingles_slab` | stone (material) | sink/lavaproof | sink/fireproof |
-| `blue_shingles_stairs` | stone (material) | sink/lavaproof | sink/fireproof |
-| `blue_shingles_vertical_slab` | stone (material) | sink/lavaproof | sink/fireproof |
-| `brown_rune` | lavaproof (override) | sink/fireproof | sink/lavaproof |
-| ... 237 more | | | |
-
-### upgrade_aquatic (252)
-
-| Item | Family (rung) | Now | Family says |
-|---|---|---|---|
-| `acan_coral` | coral (override) | float/burn | sink/burn |
-| `acan_coral_block` | coral (override) | sink/fireproof | sink/burn |
-| `acan_coral_fan` | coral (override) | float/burn | sink/burn |
-| `acan_coralstone` | coral (override) | float/burn | sink/burn |
-| `acan_coralstone_slab` | coral (override) | float/burn | sink/burn |
-| `acan_coralstone_stairs` | coral (override) | float/burn | sink/burn |
-| `acan_coralstone_vertical_slab` | coral (override) | float/burn | sink/burn |
-| `acan_coralstone_wall` | coral (override) | float/burn | sink/burn |
-| `brain_coralstone` | coral (override) | float/burn | sink/burn |
-| `brain_coralstone_slab` | coral (override) | float/burn | sink/burn |
-| `brain_coralstone_stairs` | coral (override) | float/burn | sink/burn |
-| `brain_coralstone_vertical_slab` | coral (override) | float/burn | sink/burn |
-| `brain_coralstone_wall` | coral (override) | float/burn | sink/burn |
-| `branch_coral` | coral (override) | float/burn | sink/burn |
-| `branch_coral_block` | coral (override) | sink/fireproof | sink/burn |
-| `branch_coral_fan` | coral (override) | float/burn | sink/burn |
-| `branch_coralstone` | coral (override) | float/burn | sink/burn |
-| `branch_coralstone_slab` | coral (override) | float/burn | sink/burn |
-| `branch_coralstone_stairs` | coral (override) | float/burn | sink/burn |
-| `branch_coralstone_vertical_slab` | coral (override) | float/burn | sink/burn |
-| `branch_coralstone_wall` | coral (override) | float/burn | sink/burn |
-| `bubble_coralstone` | coral (override) | float/burn | sink/burn |
-| `bubble_coralstone_slab` | coral (override) | float/burn | sink/burn |
-| `bubble_coralstone_stairs` | coral (override) | float/burn | sink/burn |
-| `bubble_coralstone_vertical_slab` | coral (override) | float/burn | sink/burn |
-| ... 227 more | | | |
-
-### create (226)
-
-| Item | Family (rung) | Now | Family says |
-|---|---|---|---|
-| `andesite_pillar` | stone (tag) | sink/lavaproof | sink/fireproof |
-| `asurine` | stone (tag) | sink/lavaproof | sink/fireproof |
-| `asurine_pillar` | stone (tag) | sink/lavaproof | sink/fireproof |
-| `calcite_pillar` | stone (tag) | sink/lavaproof | sink/fireproof |
-| `crimsite` | stone (tag) | sink/lavaproof | sink/fireproof |
-| `crimsite_pillar` | stone (tag) | sink/lavaproof | sink/fireproof |
-| `cut_andesite` | stone (tag) | sink/lavaproof | sink/fireproof |
-| `cut_andesite_brick_slab` | stone (material) | sink/lavaproof | sink/fireproof |
-| `cut_andesite_brick_stairs` | stone (tag) | sink/lavaproof | sink/fireproof |
-| `cut_andesite_brick_wall` | stone (tag) | sink/lavaproof | sink/fireproof |
-| `cut_andesite_bricks` | stone (tag) | sink/lavaproof | sink/fireproof |
-| `cut_andesite_slab` | stone (material) | sink/lavaproof | sink/fireproof |
-| `cut_andesite_stairs` | stone (tag) | sink/lavaproof | sink/fireproof |
-| `cut_andesite_wall` | stone (tag) | sink/lavaproof | sink/fireproof |
-| `cut_asurine` | stone (tag) | sink/lavaproof | sink/fireproof |
-| `cut_asurine_brick_slab` | stone (material) | sink/lavaproof | sink/fireproof |
-| `cut_asurine_brick_stairs` | stone (tag) | sink/lavaproof | sink/fireproof |
-| `cut_asurine_brick_wall` | stone (tag) | sink/lavaproof | sink/fireproof |
-| `cut_asurine_bricks` | stone (tag) | sink/lavaproof | sink/fireproof |
-| `cut_asurine_slab` | stone (material) | sink/lavaproof | sink/fireproof |
-| `cut_asurine_stairs` | stone (tag) | sink/lavaproof | sink/fireproof |
-| `cut_asurine_wall` | stone (tag) | sink/lavaproof | sink/fireproof |
-| `cut_calcite` | stone (tag) | sink/lavaproof | sink/fireproof |
-| `cut_calcite_brick_slab` | stone (material) | sink/lavaproof | sink/fireproof |
-| `cut_calcite_brick_stairs` | stone (tag) | sink/lavaproof | sink/fireproof |
-| ... 201 more | | | |
-
 ### everycomp (229)
 
 | Item | Family (rung) | Now | Family says |
@@ -1115,192 +937,6 @@ the family is wrong for the item or the tag is. At most 25 per mod.
 | `af/upgrade_aquatic/river_drawer` | wood (material) | sink/burn | float/burn |
 | `af/upgrade_aquatic/river_planter_box` | wood (material) | sink/burn | float/burn |
 | ... 204 more | | | |
-
-### create_dd (222)
-
-| Item | Family (rung) | Now | Family says |
-|---|---|---|---|
-| `black_asphalt_block` | stone (material) | sink/lavaproof | sink/fireproof |
-| `black_padded_rubber` | stone (material) | sink/lavaproof | sink/fireproof |
-| `black_padded_rubber_slab` | stone (material) | sink/lavaproof | sink/fireproof |
-| `black_padded_rubber_stairs` | stone (material) | sink/lavaproof | sink/fireproof |
-| `black_padded_tiled_rubber` | stone (material) | sink/lavaproof | sink/fireproof |
-| `blue_asphalt_block` | stone (material) | sink/lavaproof | sink/fireproof |
-| `blue_padded_rubber` | stone (material) | sink/lavaproof | sink/fireproof |
-| `blue_padded_rubber_slab` | stone (material) | sink/lavaproof | sink/fireproof |
-| `blue_padded_rubber_stairs` | stone (material) | sink/lavaproof | sink/fireproof |
-| `blue_padded_tiled_rubber` | stone (material) | sink/lavaproof | sink/fireproof |
-| `bore_block` | stone (material) | sink/lavaproof | sink/fireproof |
-| `breccia` | stone (material) | sink/lavaproof | sink/fireproof |
-| `breccia_pillar` | stone (material) | sink/lavaproof | sink/fireproof |
-| `brown_asphalt_block` | stone (material) | sink/lavaproof | sink/fireproof |
-| `brown_padded_rubber` | stone (material) | sink/lavaproof | sink/fireproof |
-| `brown_padded_rubber_slab` | stone (material) | sink/lavaproof | sink/fireproof |
-| `brown_padded_rubber_stairs` | stone (material) | sink/lavaproof | sink/fireproof |
-| `brown_padded_tiled_rubber` | stone (material) | sink/lavaproof | sink/fireproof |
-| `chromatic_compound` | lavaproof_float (fire_resistant) | sink/lavaproof | float/lavaproof |
-| `cut_breccia` | stone (material) | sink/lavaproof | sink/fireproof |
-| `cut_breccia_slab` | stone (material) | sink/lavaproof | sink/fireproof |
-| `cut_breccia_stairs` | stone (material) | sink/lavaproof | sink/fireproof |
-| `cut_breccia_wall` | stone (material) | sink/lavaproof | sink/fireproof |
-| `cut_dolomite` | stone (material) | sink/lavaproof | sink/fireproof |
-| `cut_dolomite_slab` | stone (material) | sink/lavaproof | sink/fireproof |
-| ... 197 more | | | |
-
-### architects_palette (181)
-
-| Item | Family (rung) | Now | Family says |
-|---|---|---|---|
-| `abyssaline` | stone (material) | sink/lavaproof | sink/fireproof |
-| `abyssaline_pillar` | stone (material) | sink/lavaproof | sink/fireproof |
-| `abyssaline_plating` | stone (material) | sink/lavaproof | sink/fireproof |
-| `algal_blend` | stone (mod_default) | sink/lavaproof | sink/fireproof |
-| `andesite_nub` | stone (material) | sink/lavaproof | sink/fireproof |
-| `bone_nub` | stone (material) | sink/lavaproof | sink/fireproof |
-| `bordered_moonshale` | stone (material) | sink/lavaproof | sink/fireproof |
-| `calcite_brick_slab` | stone (material) | sink/lavaproof | sink/fireproof |
-| `calcite_brick_stairs` | stone (material) | sink/lavaproof | sink/fireproof |
-| `calcite_brick_vertical_slab` | stone (material) | sink/lavaproof | sink/fireproof |
-| `calcite_brick_wall` | stone (material) | sink/lavaproof | sink/fireproof |
-| `calcite_bricks` | stone (material) | sink/lavaproof | sink/fireproof |
-| `calcite_lamp` | stone (material) | sink/lavaproof | sink/fireproof |
-| `calcite_pillar` | stone (material) | sink/lavaproof | sink/fireproof |
-| `cerebral_block` | stone (material) | sink/lavaproof | sink/fireproof |
-| `cerebral_pillar` | stone (material) | sink/lavaproof | sink/fireproof |
-| `cerebral_slab` | stone (material) | sink/lavaproof | sink/fireproof |
-| `cerebral_stairs` | stone (material) | sink/lavaproof | sink/fireproof |
-| `cerebral_vertical_slab` | stone (material) | sink/lavaproof | sink/fireproof |
-| `cerebral_wall` | stone (material) | sink/lavaproof | sink/fireproof |
-| `chiseled_calcite` | stone (material) | sink/lavaproof | sink/fireproof |
-| `chiseled_diamond_ore_bricks` | stone (material) | sink/lavaproof | sink/fireproof |
-| `chiseled_dripstone` | stone (material) | sink/lavaproof | sink/fireproof |
-| `chiseled_entwine` | stone (material) | sink/lavaproof | sink/fireproof |
-| `chiseled_moonshale` | stone (material) | sink/lavaproof | sink/fireproof |
-| ... 156 more | | | |
-
-### twigs (157)
-
-| Item | Family (rung) | Now | Family says |
-|---|---|---|---|
-| `azalea_flowers` | foliage (material) | sink/burn | skim/burn |
-| `black_packed_silt` | stone (material) | sink/lavaproof | sink/fireproof |
-| `black_silt_shingle_slab` | stone (material) | sink/lavaproof | sink/fireproof |
-| `black_silt_shingle_stairs` | stone (material) | sink/lavaproof | sink/fireproof |
-| `black_silt_shingle_wall` | stone (material) | sink/lavaproof | sink/fireproof |
-| `black_silt_shingles` | stone (material) | sink/lavaproof | sink/fireproof |
-| `bloodstone` | stone (material) | sink/lavaproof | sink/fireproof |
-| `bloodstone_slab` | stone (material) | sink/lavaproof | sink/fireproof |
-| `bloodstone_stairs` | stone (material) | sink/lavaproof | sink/fireproof |
-| `bloodstone_wall` | stone (material) | sink/lavaproof | sink/fireproof |
-| `blue_packed_silt` | stone (material) | sink/lavaproof | sink/fireproof |
-| `blue_silt_shingle_slab` | stone (material) | sink/lavaproof | sink/fireproof |
-| `blue_silt_shingle_stairs` | stone (material) | sink/lavaproof | sink/fireproof |
-| `blue_silt_shingle_wall` | stone (material) | sink/lavaproof | sink/fireproof |
-| `blue_silt_shingles` | stone (material) | sink/lavaproof | sink/fireproof |
-| `bronzed_seashell` | stone (material) | sink/lavaproof | sink/fireproof |
-| `brown_packed_silt` | stone (material) | sink/lavaproof | sink/fireproof |
-| `brown_silt_shingle_slab` | stone (material) | sink/lavaproof | sink/fireproof |
-| `brown_silt_shingle_stairs` | stone (material) | sink/lavaproof | sink/fireproof |
-| `brown_silt_shingle_wall` | stone (material) | sink/lavaproof | sink/fireproof |
-| `brown_silt_shingles` | stone (material) | sink/lavaproof | sink/fireproof |
-| `calcite_slab` | stone (material) | sink/lavaproof | sink/fireproof |
-| `calcite_stairs` | stone (material) | sink/lavaproof | sink/fireproof |
-| `calcite_wall` | stone (material) | sink/lavaproof | sink/fireproof |
-| `cobblestone_brick_slab` | stone (material) | sink/lavaproof | sink/fireproof |
-| ... 132 more | | | |
-
-### minecraft (155)
-
-| Item | Family (rung) | Now | Family says |
-|---|---|---|---|
-| `andesite` | stone (tag) | sink/lavaproof | sink/fireproof |
-| `andesite_slab` | stone (material) | sink/lavaproof | sink/fireproof |
-| `andesite_stairs` | stone (material) | sink/lavaproof | sink/fireproof |
-| `andesite_wall` | stone (material) | sink/lavaproof | sink/fireproof |
-| `bedrock` | stone (material) | sink/lavaproof | sink/fireproof |
-| `brain_coral` | coral (override) | float/burn | sink/burn |
-| `brain_coral_block` | coral (override) | sink/fireproof | sink/burn |
-| `brain_coral_fan` | coral (override) | float/burn | sink/burn |
-| `bubble_coral` | coral (override) | float/burn | sink/burn |
-| `bubble_coral_block` | coral (override) | sink/fireproof | sink/burn |
-| `bubble_coral_fan` | coral (override) | float/burn | sink/burn |
-| `calcite` | stone (tag) | sink/lavaproof | sink/fireproof |
-| `chiseled_deepslate` | stone (material) | sink/lavaproof | sink/fireproof |
-| `chiseled_stone_bricks` | stone (material) | sink/lavaproof | sink/fireproof |
-| `coal_ore` | stone (tag) | sink/lavaproof | sink/fireproof |
-| `cobbled_deepslate` | stone (tag) | sink/lavaproof | sink/fireproof |
-| `cobbled_deepslate_slab` | stone (material) | sink/lavaproof | sink/fireproof |
-| `cobbled_deepslate_stairs` | stone (material) | sink/lavaproof | sink/fireproof |
-| `cobbled_deepslate_wall` | stone (material) | sink/lavaproof | sink/fireproof |
-| `cobblestone` | stone (tag) | sink/lavaproof | sink/fireproof |
-| `cobblestone_slab` | stone (material) | sink/lavaproof | sink/fireproof |
-| `cobblestone_stairs` | stone (material) | sink/lavaproof | sink/fireproof |
-| `cobblestone_wall` | stone (material) | sink/lavaproof | sink/fireproof |
-| `compass` | metal (override) | sink/lavaproof | sink/fireproof |
-| `copper_ore` | stone (tag) | sink/lavaproof | sink/fireproof |
-| ... 130 more | | | |
-
-### design_decor (121)
-
-| Item | Family (rung) | Now | Family says |
-|---|---|---|---|
-| `andesite_castel_brick_slab` | stone (material) | sink/lavaproof | sink/fireproof |
-| `andesite_castel_brick_stairs` | stone (tag) | sink/lavaproof | sink/fireproof |
-| `andesite_castel_brick_wall` | stone (tag) | sink/lavaproof | sink/fireproof |
-| `andesite_castel_bricks` | stone (tag) | sink/lavaproof | sink/fireproof |
-| `andesite_castel_tile_slab` | stone (material) | sink/lavaproof | sink/fireproof |
-| `andesite_castel_tile_stairs` | stone (tag) | sink/lavaproof | sink/fireproof |
-| `andesite_castel_tile_wall` | stone (tag) | sink/lavaproof | sink/fireproof |
-| `andesite_castel_tiles` | stone (tag) | sink/lavaproof | sink/fireproof |
-| `andesite_large_chain` | stone (material) | sink/lavaproof | sink/fireproof |
-| `asurine_castel_brick_slab` | stone (material) | sink/lavaproof | sink/fireproof |
-| `asurine_castel_brick_stairs` | stone (tag) | sink/lavaproof | sink/fireproof |
-| `asurine_castel_brick_wall` | stone (tag) | sink/lavaproof | sink/fireproof |
-| `asurine_castel_bricks` | stone (tag) | sink/lavaproof | sink/fireproof |
-| `asurine_castel_tile_slab` | stone (material) | sink/lavaproof | sink/fireproof |
-| `asurine_castel_tile_stairs` | stone (tag) | sink/lavaproof | sink/fireproof |
-| `asurine_castel_tile_wall` | stone (tag) | sink/lavaproof | sink/fireproof |
-| `asurine_castel_tiles` | stone (tag) | sink/lavaproof | sink/fireproof |
-| `asurine_crushing_wheel` | stone (material) | sink/lavaproof | sink/fireproof |
-| `asurine_millstone` | stone (material) | sink/lavaproof | sink/fireproof |
-| `calcite_castel_brick_slab` | stone (material) | sink/lavaproof | sink/fireproof |
-| `calcite_castel_brick_stairs` | stone (tag) | sink/lavaproof | sink/fireproof |
-| `calcite_castel_brick_wall` | stone (tag) | sink/lavaproof | sink/fireproof |
-| `calcite_castel_bricks` | stone (tag) | sink/lavaproof | sink/fireproof |
-| `calcite_castel_tile_slab` | stone (material) | sink/lavaproof | sink/fireproof |
-| `calcite_castel_tile_stairs` | stone (tag) | sink/lavaproof | sink/fireproof |
-| ... 96 more | | | |
-
-### biomancy (68)
-
-| Item | Family (rung) | Now | Family says |
-|---|---|---|---|
-| `acid_bucket` | container (name) | sink/burn | sink/fireproof |
-| `adult_permeable_membrane` | organic (name) | sink/burn | float/burn |
-| `baby_permeable_membrane` | organic (name) | sink/burn | float/burn |
-| `bio_lantern_blue` | metal (name) | sink/burn | sink/fireproof |
-| `bio_lantern_yellow` | metal (name) | sink/burn | sink/fireproof |
-| `bloomberry` | produce (edible+name) | sink/burn | float/burn |
-| `bone_fragments` | organic (name) | sink/burn | float/burn |
-| `chiseled_flesh` | organic (name) | sink/burn | float/burn |
-| `despoil_sickle` | metal (gear) | sink/burn | sink/fireproof |
-| `dev_arm_cannon` | metal (name) | sink/burn | sink/fireproof |
-| `exotic_dust` | powder (name) | sink/burn | sink/fireproof |
-| `fibrous_flesh` | organic (name) | sink/burn | float/burn |
-| `flesh` | organic (name) | sink/burn | float/burn |
-| `flesh_bits` | organic (name) | sink/burn | float/burn |
-| `flesh_door` | wood (name) | sink/burn | float/burn |
-| `flesh_fence` | wood (name) | sink/burn | float/burn |
-| `flesh_fence_gate` | wood (name) | sink/burn | float/burn |
-| `flesh_iris_door` | wood (name) | sink/burn | float/burn |
-| `flesh_ladder` | wood (name) | sink/burn | float/burn |
-| `flesh_pillar` | organic (name) | sink/burn | float/burn |
-| `flesh_slab` | organic (name) | sink/burn | float/burn |
-| `flesh_spike` | organic (name) | sink/burn | float/burn |
-| `flesh_stairs` | organic (name) | sink/burn | float/burn |
-| `flesh_wall` | organic (name) | sink/burn | float/burn |
-| `fleshkin_chest` | wood (name) | sink/burn | float/burn |
-| ... 43 more | | | |
 
 ### domum_ornamentum (91)
 
@@ -1333,221 +969,35 @@ the family is wrong for the item or the tag is. At most 25 per mod.
 | `cyan_brick_extra` | masonry (name) | sink/burn | sink/fireproof |
 | ... 66 more | | | |
 
-### kubejs (96)
+### creativedelight (60)
 
 | Item | Family (rung) | Now | Family says |
 |---|---|---|---|
-| `incomplete_air_brake` | lavaproof_float (R35) | sink/burn | float/lavaproof |
-| `incomplete_ancient_roll` | food (R35) | sink/burn | float/burn |
-| `incomplete_bell_pepper_roll_black` | food (R35) | sink/fireproof | float/burn |
-| `incomplete_bell_pepper_roll_blue` | food (R35) | sink/fireproof | float/burn |
-| `incomplete_bell_pepper_roll_green` | food (R35) | sink/fireproof | float/burn |
-| `incomplete_bell_pepper_roll_orange` | food (R35) | sink/fireproof | float/burn |
-| `incomplete_bell_pepper_roll_pink` | food (R35) | sink/fireproof | float/burn |
-| `incomplete_bell_pepper_roll_purple` | food (R35) | sink/fireproof | float/burn |
-| `incomplete_bell_pepper_roll_red` | food (R35) | sink/fireproof | float/burn |
-| `incomplete_bell_pepper_roll_white` | food (R35) | sink/fireproof | float/burn |
-| `incomplete_bell_pepper_roll_yellow` | food (R35) | sink/fireproof | float/burn |
-| `incomplete_blueberry_muffin` | food (R35) | sink/burn | float/burn |
-| `incomplete_calamari_roll` | food (R35) | sink/burn | float/burn |
-| `incomplete_carrot_muffin` | produce (R35) | sink/burn | float/burn |
-| `incomplete_cheese_pizza` | food (R35) | sink/burn | float/burn |
-| `incomplete_cheeseburger` | food (R35) | sink/burn | float/burn |
-| `incomplete_crab_bars` | food (R35) | sink/fireproof | float/burn |
-| `incomplete_cranberry_muffin` | food (R35) | sink/burn | float/burn |
-| `incomplete_deluxe_cheeseburger` | food (R35) | sink/burn | float/burn |
-| `incomplete_dragon_anvil` | metal (R35) | sink/lavaproof | sink/fireproof |
-| `incomplete_dragon_axe` | lavaproof_float (R35) | sink/lavaproof | float/lavaproof |
-| `incomplete_dragon_boots` | lavaproof_float (R35) | sink/lavaproof | float/lavaproof |
-| `incomplete_dragon_bow` | lavaproof_float (R35) | sink/lavaproof | float/lavaproof |
-| `incomplete_dragon_chestplate` | lavaproof_float (R35) | sink/lavaproof | float/lavaproof |
-| `incomplete_dragon_crossbow` | lavaproof_float (R35) | sink/lavaproof | float/lavaproof |
-| ... 71 more | | | |
-
-### storagedelight (90)
-
-| Item | Family (rung) | Now | Family says |
-|---|---|---|---|
-| `acacia_half_cabinet_with_glass_doors` | wood (material) | sink/burn | float/burn |
-| `acacia_half_cabinet_with_polished_andesite_countertop` | wood (material) | sink/burn | float/burn |
-| `acacia_half_cabinet_with_polished_blackstone_countertop` | wood (material) | sink/burn | float/burn |
-| `acacia_half_cabinet_with_polished_deepslate_countertop` | wood (material) | sink/burn | float/burn |
-| `acacia_half_cabinet_with_polished_diorite_countertop` | wood (material) | sink/burn | float/burn |
-| `acacia_half_cabinet_with_polished_tuff_countertop` | wood (material) | sink/burn | float/burn |
-| `acacia_half_cabinet_with_stone_bricks_countertop` | wood (material) | sink/burn | float/burn |
-| `acacia_single_door_half_cabinet` | wood (material) | sink/burn | float/burn |
-| `bamboo_half_cabinet_with_glass_doors` | wood (material) | sink/burn | float/burn |
-| `bamboo_half_cabinet_with_polished_andesite_countertop` | wood (material) | sink/burn | float/burn |
-| `bamboo_half_cabinet_with_polished_blackstone_countertop` | wood (material) | sink/burn | float/burn |
-| `bamboo_half_cabinet_with_polished_deepslate_countertop` | wood (material) | sink/burn | float/burn |
-| `bamboo_half_cabinet_with_polished_diorite_countertop` | wood (material) | sink/burn | float/burn |
-| `bamboo_half_cabinet_with_polished_tuff_countertop` | wood (material) | sink/burn | float/burn |
-| `bamboo_half_cabinet_with_stone_bricks_countertop` | wood (material) | sink/burn | float/burn |
-| `bamboo_single_door_half_cabinet` | wood (material) | sink/burn | float/burn |
-| `birch_half_cabinet_with_glass_doors` | wood (material) | sink/burn | float/burn |
-| `birch_half_cabinet_with_polished_andesite_countertop` | wood (material) | sink/burn | float/burn |
-| `birch_half_cabinet_with_polished_blackstone_countertop` | wood (material) | sink/burn | float/burn |
-| `birch_half_cabinet_with_polished_deepslate_countertop` | wood (material) | sink/burn | float/burn |
-| `birch_half_cabinet_with_polished_diorite_countertop` | wood (material) | sink/burn | float/burn |
-| `birch_half_cabinet_with_polished_tuff_countertop` | wood (material) | sink/burn | float/burn |
-| `birch_half_cabinet_with_stone_bricks_countertop` | wood (material) | sink/burn | float/burn |
-| `birch_single_door_half_cabinet` | wood (material) | sink/burn | float/burn |
-| `crimson_half_cabinet_with_glass_doors` | wood (material) | sink/burn | float/burn |
-| ... 65 more | | | |
-
-### floralench (65)
-
-| Item | Family (rung) | Now | Family says |
-|---|---|---|---|
-| `allium_mossy_cobblestone` | stone (material) | sink/lavaproof | sink/fireproof |
-| `allium_mossy_stone_brick` | stone (material) | sink/lavaproof | sink/fireproof |
-| `azure_bluet_mossy_cobblestone` | stone (material) | sink/lavaproof | sink/fireproof |
-| `azure_bluet_mossy_stone_brick` | stone (material) | sink/lavaproof | sink/fireproof |
-| `blue_orchid_mossy_cobblestone` | stone (material) | sink/lavaproof | sink/fireproof |
-| `blue_orchid_mossy_stone_brick` | stone (material) | sink/lavaproof | sink/fireproof |
-| `cornflower_mossy_cobblestone` | stone (material) | sink/lavaproof | sink/fireproof |
-| `cornflower_mossy_stone_brick` | stone (material) | sink/lavaproof | sink/fireproof |
-| `dandelion_mossy_cobblestone` | stone (material) | sink/lavaproof | sink/fireproof |
-| `dandelion_mossy_stone_brick` | stone (material) | sink/lavaproof | sink/fireproof |
-| `large_allium_pot` | masonry (name) | sink/burn | sink/fireproof |
-| `large_azure_bluet_pot` | masonry (name) | sink/burn | sink/fireproof |
-| `large_blue_orchid_pot` | masonry (name) | sink/burn | sink/fireproof |
-| `large_cornflower_pot` | masonry (name) | sink/burn | sink/fireproof |
-| `large_dandelion_pot` | masonry (name) | sink/burn | sink/fireproof |
-| `large_double_allium_pot` | masonry (name) | sink/burn | sink/fireproof |
-| `large_double_azure_bluet_pot` | masonry (name) | sink/burn | sink/fireproof |
-| `large_double_blue_orchid_pot` | masonry (name) | sink/burn | sink/fireproof |
-| `large_double_cornflower_pot` | masonry (name) | sink/burn | sink/fireproof |
-| `large_double_dandelion_pot` | masonry (name) | sink/burn | sink/fireproof |
-| `large_double_lily_of_the_valley_pot` | masonry (name) | sink/burn | sink/fireproof |
-| `large_double_orange_tulip_pot` | masonry (name) | sink/burn | sink/fireproof |
-| `large_double_oxeye_daisy_pot` | masonry (name) | sink/burn | sink/fireproof |
-| `large_double_pink_tulip_pot` | masonry (name) | sink/burn | sink/fireproof |
-| `large_double_poppy_pot` | masonry (name) | sink/burn | sink/fireproof |
-| ... 40 more | | | |
-
-### creativedelight (57)
-
-| Item | Family (rung) | Now | Family says |
-|---|---|---|---|
-| `apple_scone` | produce (edible+name) | sink/burn | float/burn |
-| `baking_dish` | food (name) | sink/burn | float/burn |
+| `bayberry_tea` | container (tag) | sink/burn | sink/fireproof |
 | `blue_lemonade` | container (tag) | sink/burn | sink/fireproof |
 | `blueberry_lemon_smoothie` | container (tag) | sink/burn | sink/fireproof |
-| `blueberry_scone` | produce (edible+name) | sink/burn | float/burn |
-| `boxed_raw_pasta` | wood (material) | sink/burn | float/burn |
+| `canned_enchanted_golden_apple` | container (tag) | sink/lavaproof | sink/fireproof |
+| `canned_enchanted_golden_baked_potato` | container (tag) | sink/lavaproof | sink/fireproof |
+| `canned_enchanted_golden_beetroot` | container (tag) | sink/lavaproof | sink/fireproof |
+| `canned_enchanted_golden_bread` | container (tag) | sink/lavaproof | sink/fireproof |
+| `canned_enchanted_golden_carrot` | container (tag) | sink/lavaproof | sink/fireproof |
+| `canned_enchanted_golden_chorus_fruit` | container (tag) | sink/lavaproof | sink/fireproof |
+| `canned_enchanted_golden_cooked_beef` | container (tag) | sink/lavaproof | sink/fireproof |
+| `canned_enchanted_golden_cooked_chicken` | container (tag) | sink/lavaproof | sink/fireproof |
+| `canned_enchanted_golden_cooked_cod` | container (tag) | sink/lavaproof | sink/fireproof |
+| `canned_enchanted_golden_cooked_mutton` | container (tag) | sink/lavaproof | sink/fireproof |
+| `canned_enchanted_golden_cooked_porkchop` | container (tag) | sink/lavaproof | sink/fireproof |
+| `canned_enchanted_golden_cooked_rabbit` | container (tag) | sink/lavaproof | sink/fireproof |
+| `canned_enchanted_golden_cooked_salmon` | container (tag) | sink/lavaproof | sink/fireproof |
+| `canned_enchanted_golden_cookie` | container (tag) | sink/lavaproof | sink/fireproof |
+| `canned_enchanted_golden_dried_kelp` | container (tag) | sink/lavaproof | sink/fireproof |
+| `canned_enchanted_golden_glow_berries` | container (tag) | sink/lavaproof | sink/fireproof |
+| `canned_enchanted_golden_melon_slice` | container (tag) | sink/lavaproof | sink/fireproof |
+| `canned_enchanted_golden_moss_clump` | container (tag) | sink/lavaproof | sink/fireproof |
+| `canned_enchanted_golden_pumpkin_pie` | container (tag) | sink/lavaproof | sink/fireproof |
+| `canned_enchanted_golden_sweet_berries` | container (tag) | sink/lavaproof | sink/fireproof |
 | `canned_hamimelon` | container (edible+name) | sink/burn | sink/fireproof |
-| `carrot_muffin` | produce (edible+name) | sink/burn | float/burn |
-| `cheese_popcorn_box` | fibre (material) | sink/burn | skim/burn |
-| `cherry_lemon_smoothie` | container (tag) | sink/burn | sink/fireproof |
-| `cherry_scone` | food (edible) | sink/burn | float/burn |
-| `cherry_smoothie` | container (tag) | sink/burn | sink/fireproof |
-| `chorus_smoothie` | container (tag) | sink/burn | sink/fireproof |
-| `cookie_dough_block` | food (R27) | sink/fireproof | float/burn |
-| `cran_apple_smoothie` | container (tag) | sink/burn | sink/fireproof |
-| `cranberry_scone` | produce (edible+name) | sink/burn | float/burn |
-| `cucumber_dough_block` | food (R27) | sink/fireproof | float/burn |
-| `garlic_popcorn_box` | fibre (material) | sink/burn | skim/burn |
-| `ghost_pepper_popcorn_box` | fibre (material) | sink/burn | skim/burn |
-| `gingerdough_block` | food (R27) | sink/fireproof | float/burn |
-| `glowberry_smoothie` | container (tag) | sink/burn | sink/fireproof |
-| `hawberry_smoothie` | container (tag) | sink/burn | sink/fireproof |
-| `kiwi_strawberry_smoothie` | container (tag) | sink/burn | sink/fireproof |
-| `lemon_poppy_muffin` | food (edible) | sink/burn | float/burn |
-| `lemon_scone` | produce (edible+name) | sink/burn | float/burn |
-| ... 32 more | | | |
-
-### securitycraft (69)
-
-| Item | Family (rung) | Now | Family says |
-|---|---|---|---|
-| `block_pocket_manager` | stone (material) | sink/lavaproof | sink/fireproof |
-| `block_pocket_wall` | stone (material) | sink/lavaproof | sink/fireproof |
-| `briefcase` | fibre (mod_ruling) | sink/fireproof | skim/burn |
-| `cobbled_deepslate_mine` | stone (material) | sink/lavaproof | sink/fireproof |
-| `cobblestone_mine` | stone (material) | sink/lavaproof | sink/fireproof |
-| `deepslate_copper_mine` | stone (material) | sink/lavaproof | sink/fireproof |
-| `deepslate_diamond_mine` | stone (material) | sink/lavaproof | sink/fireproof |
-| `deepslate_emerald_mine` | stone (material) | sink/lavaproof | sink/fireproof |
-| `deepslate_gold_mine` | stone (material) | sink/lavaproof | sink/fireproof |
-| `deepslate_iron_mine` | stone (material) | sink/lavaproof | sink/fireproof |
-| `deepslate_lapis_mine` | stone (material) | sink/lavaproof | sink/fireproof |
-| `deepslate_mine` | stone (material) | sink/lavaproof | sink/fireproof |
-| `deepslate_redstone_mine` | stone (material) | sink/lavaproof | sink/fireproof |
-| `diamond_mine` | stone (material) | sink/lavaproof | sink/fireproof |
-| `lapis_mine` | stone (material) | sink/lavaproof | sink/fireproof |
-| `laser_block` | stone (material) | sink/lavaproof | sink/fireproof |
-| `panic_button` | stone (material) | sink/lavaproof | sink/fireproof |
-| `redstone_mine` | stone (material) | sink/lavaproof | sink/fireproof |
-| `redstone_module` | stone (name) | sink/lavaproof | sink/fireproof |
-| `reinforced_black_carpet` | lavaproof (fire_resistant) | float/lavaproof | sink/lavaproof |
-| `reinforced_blue_carpet` | lavaproof (fire_resistant) | float/lavaproof | sink/lavaproof |
-| `reinforced_brown_carpet` | lavaproof (fire_resistant) | float/lavaproof | sink/lavaproof |
-| `reinforced_chiseled_red_sandstone` | masonry (override) | sink/lavaproof | sink/fireproof |
-| `reinforced_chiseled_sandstone` | masonry (override) | sink/lavaproof | sink/fireproof |
-| `reinforced_cut_red_sandstone` | masonry (override) | sink/lavaproof | sink/fireproof |
-| ... 44 more | | | |
-
-### immersive_weathering (67)
-
-| Item | Family (rung) | Now | Family says |
-|---|---|---|---|
-| `charred_fence` | stone (material) | sink/lavaproof | sink/fireproof |
-| `charred_fence_gate` | stone (material) | sink/lavaproof | sink/fireproof |
-| `charred_log` | stone (material) | sink/lavaproof | sink/fireproof |
-| `charred_planks` | stone (material) | sink/lavaproof | sink/fireproof |
-| `charred_slab` | stone (material) | sink/lavaproof | sink/fireproof |
-| `charred_stairs` | stone (material) | sink/lavaproof | sink/fireproof |
-| `charred_vertical_slab` | stone (material) | sink/lavaproof | sink/fireproof |
-| `cracked_deepslate_brick_slab` | stone (material) | sink/lavaproof | sink/fireproof |
-| `cracked_deepslate_brick_stairs` | stone (material) | sink/lavaproof | sink/fireproof |
-| `cracked_deepslate_brick_vertical_slab` | stone (material) | sink/lavaproof | sink/fireproof |
-| `cracked_deepslate_brick_wall` | stone (material) | sink/lavaproof | sink/fireproof |
-| `cracked_deepslate_tile_slab` | stone (material) | sink/lavaproof | sink/fireproof |
-| `cracked_deepslate_tile_stairs` | stone (material) | sink/lavaproof | sink/fireproof |
-| `cracked_deepslate_tile_vertical_slab` | stone (material) | sink/lavaproof | sink/fireproof |
-| `cracked_deepslate_tile_wall` | stone (material) | sink/lavaproof | sink/fireproof |
-| `cracked_nether_brick_slab` | lavaproof (material+name+P7) | sink/fireproof | sink/lavaproof |
-| `cracked_nether_brick_stairs` | lavaproof (material+name+P7) | sink/fireproof | sink/lavaproof |
-| `cracked_nether_brick_vertical_slab` | lavaproof (material+name+P7) | sink/fireproof | sink/lavaproof |
-| `cracked_nether_brick_wall` | lavaproof (material+name+P7) | sink/fireproof | sink/lavaproof |
-| `cracked_stone_brick_slab` | stone (material) | sink/lavaproof | sink/fireproof |
-| `cracked_stone_brick_stairs` | stone (material) | sink/lavaproof | sink/fireproof |
-| `cracked_stone_brick_vertical_slab` | stone (material) | sink/lavaproof | sink/fireproof |
-| `cracked_stone_brick_wall` | stone (material) | sink/lavaproof | sink/fireproof |
-| `create_dd/rose_bark` | wood (name) | sink/burn | float/burn |
-| `create_dd/rubber_bark` | wood (name) | sink/burn | float/burn |
-| ... 42 more | | | |
-
-### ae2 (60)
-
-| Item | Family (rung) | Now | Family says |
-|---|---|---|---|
-| `annihilation_core` | lavaproof (mod_ruling) | sink/fireproof | sink/lavaproof |
-| `black_lumen_paint_ball` | organic (mod_ruling) | sink/fireproof | float/burn |
-| `black_paint_ball` | organic (mod_ruling) | sink/fireproof | float/burn |
-| `blank_pattern` | fibre (mod_ruling) | sink/fireproof | skim/burn |
-| `blue_lumen_paint_ball` | organic (mod_ruling) | sink/fireproof | float/burn |
-| `blue_paint_ball` | organic (mod_ruling) | sink/fireproof | float/burn |
-| `brown_lumen_paint_ball` | organic (mod_ruling) | sink/fireproof | float/burn |
-| `brown_paint_ball` | organic (mod_ruling) | sink/fireproof | float/burn |
-| `crafting_pattern` | fibre (mod_ruling) | sink/fireproof | skim/burn |
-| `cyan_lumen_paint_ball` | organic (mod_ruling) | sink/fireproof | float/burn |
-| `cyan_paint_ball` | organic (mod_ruling) | sink/fireproof | float/burn |
-| `formation_core` | lavaproof (mod_ruling) | sink/fireproof | sink/lavaproof |
-| `gray_lumen_paint_ball` | organic (mod_ruling) | sink/fireproof | float/burn |
-| `gray_paint_ball` | organic (mod_ruling) | sink/fireproof | float/burn |
-| `green_lumen_paint_ball` | organic (mod_ruling) | sink/fireproof | float/burn |
-| `green_paint_ball` | organic (mod_ruling) | sink/fireproof | float/burn |
-| `guide` | fibre (mod_ruling) | sink/fireproof | skim/burn |
-| `light_blue_lumen_paint_ball` | organic (mod_ruling) | sink/fireproof | float/burn |
-| `light_blue_paint_ball` | organic (mod_ruling) | sink/fireproof | float/burn |
-| `light_gray_lumen_paint_ball` | organic (mod_ruling) | sink/fireproof | float/burn |
-| `light_gray_paint_ball` | organic (mod_ruling) | sink/fireproof | float/burn |
-| `lime_lumen_paint_ball` | organic (mod_ruling) | sink/fireproof | float/burn |
-| `lime_paint_ball` | organic (mod_ruling) | sink/fireproof | float/burn |
-| `magenta_lumen_paint_ball` | organic (mod_ruling) | sink/fireproof | float/burn |
-| `magenta_paint_ball` | organic (mod_ruling) | sink/fireproof | float/burn |
+| `carrot_tea` | container (tag) | sink/burn | sink/fireproof |
 | ... 35 more | | | |
 
 ### tobacconistmod (48)
@@ -1581,308 +1031,362 @@ the family is wrong for the item or the tag is. At most 25 per mod.
 | `tobacco_leaf_burley` | foliage (name) | sink/burn | skim/burn |
 | ... 23 more | | | |
 
-### davebuildingmod (38)
+### biomancy (5)
 
 | Item | Family (rung) | Now | Family says |
 |---|---|---|---|
-| `biohazard_block` | stone (material) | sink/lavaproof | sink/fireproof |
-| `blue_screen` | stone (material) | sink/lavaproof | sink/fireproof |
-| `brown_screen` | stone (material) | sink/lavaproof | sink/fireproof |
-| `cross_block` | stone (material) | sink/lavaproof | sink/fireproof |
-| `cyan_screen` | stone (material) | sink/lavaproof | sink/fireproof |
-| `dark_green_screen` | stone (material) | sink/lavaproof | sink/fireproof |
-| `death_block` | stone (material) | sink/lavaproof | sink/fireproof |
-| `electricity_block` | stone (material) | sink/lavaproof | sink/fireproof |
-| `gray_screen` | stone (material) | sink/lavaproof | sink/fireproof |
-| `green_screen` | stone (material) | sink/lavaproof | sink/fireproof |
-| `half_lumber_border` | stone (material) | sink/lavaproof | sink/fireproof |
-| `half_lumber_diagonal_left` | stone (material) | sink/lavaproof | sink/fireproof |
-| `half_lumber_diagonal_right` | stone (material) | sink/lavaproof | sink/fireproof |
-| `half_lumber_horizontal` | stone (material) | sink/lavaproof | sink/fireproof |
-| `half_lumber_vertical` | stone (material) | sink/lavaproof | sink/fireproof |
-| `light_blue_screen` | stone (material) | sink/lavaproof | sink/fireproof |
-| `light_gray_screen` | stone (material) | sink/lavaproof | sink/fireproof |
-| `magenta_screen` | stone (material) | sink/lavaproof | sink/fireproof |
-| `orange_screen` | stone (material) | sink/lavaproof | sink/fireproof |
-| `pink_screen` | stone (material) | sink/lavaproof | sink/fireproof |
-| `purple_screen` | stone (material) | sink/lavaproof | sink/fireproof |
-| `radiation_block` | stone (material) | sink/lavaproof | sink/fireproof |
-| `red_screen` | stone (material) | sink/lavaproof | sink/fireproof |
-| `skeleton_1` | stone (material) | sink/lavaproof | sink/fireproof |
-| `skeleton_2` | stone (material) | sink/lavaproof | sink/fireproof |
-| ... 13 more | | | |
+| `despoil_sickle` | metal (gear) | sink/burn | sink/fireproof |
+| `flesh_bits` | organic (name) | sink/burn | float/burn |
+| `mob_marrow` | food (edible) | sink/burn | float/burn |
+| `toxicus` | metal (gear) | sink/burn | sink/fireproof |
+| `withered_mob_marrow` | food (edible) | sink/burn | float/burn |
 
-### powergrid (38)
+### create_dd (46)
 
 | Item | Family (rung) | Now | Family says |
 |---|---|---|---|
-| `barretter_tube` | machine (mod_ruling) | sink/burn | sink/fireproof |
-| `bjt_npn` | machine (mod_ruling) | sink/burn | sink/fireproof |
-| `bjt_pnp` | machine (mod_ruling) | sink/burn | sink/fireproof |
-| `creative_current_source` | stone (material) | sink/lavaproof | sink/fireproof |
-| `creative_resistor` | stone (material) | sink/lavaproof | sink/fireproof |
-| `creative_voltage_source` | stone (material) | sink/lavaproof | sink/fireproof |
-| `device_connector` | stone (material) | sink/lavaproof | sink/fireproof |
-| `diode` | machine (mod_ruling) | sink/burn | sink/fireproof |
-| `electric_fan` | stone (material) | sink/lavaproof | sink/fireproof |
-| `electrical_gizmo` | machine (mod_ruling) | sink/burn | sink/fireproof |
-| `electrozapper` | machine (mod_ruling) | sink/burn | sink/fireproof |
-| `fe_inverter` | stone (material) | sink/lavaproof | sink/fireproof |
-| `hv_switch` | stone (material) | sink/lavaproof | sink/fireproof |
-| `incomplete_bjt_npn` | machine (mod_ruling) | sink/burn | sink/fireproof |
-| `incomplete_bjt_pnp` | machine (mod_ruling) | sink/burn | sink/fireproof |
-| `incomplete_electrical_gizmo` | machine (mod_ruling) | sink/burn | sink/fireproof |
-| `incomplete_transformer_core` | machine (mod_ruling) | sink/burn | sink/fireproof |
-| `light_bulb` | machine (mod_ruling) | sink/burn | sink/fireproof |
-| `lv_light_bulb` | machine (mod_ruling) | sink/burn | sink/fireproof |
-| `magnet` | machine (mod_ruling) | sink/burn | sink/fireproof |
-| `modular_display` | stone (material) | sink/lavaproof | sink/fireproof |
-| `multimeter` | machine (mod_ruling) | sink/burn | sink/fireproof |
-| `neon_bulb` | machine (mod_ruling) | sink/burn | sink/fireproof |
-| `pentode` | machine (mod_ruling) | sink/burn | sink/fireproof |
-| `pins` | machine (mod_ruling) | sink/burn | sink/fireproof |
-| ... 13 more | | | |
+| `deforester_saw` | metal (mod_ruling) | sink/burn | sink/fireproof |
+| `diamond_shard` | gem (override) | sink/fireproof | sink/lavaproof |
+| `drill_crusher_head` | stone (gear) | sink/burn | sink/fireproof |
+| `drill_enchantable_head` | stone (gear) | sink/burn | sink/fireproof |
+| `drill_smelting_head` | stone (gear) | sink/burn | sink/fireproof |
+| `drill_vein_head` | stone (gear) | sink/burn | sink/fireproof |
+| `lapis_lazuli_shard` | gem (override) | sink/fireproof | sink/lavaproof |
+| `rose_button` | wood (material) | sink/burn | float/burn |
+| `rose_door` | wood (material) | sink/burn | float/burn |
+| `rose_fence` | wood (material) | sink/burn | float/burn |
+| `rose_fence_gate` | wood (material) | sink/burn | float/burn |
+| `rose_log` | wood (material) | sink/burn | float/burn |
+| `rose_planks` | wood (material) | sink/burn | float/burn |
+| `rose_pressure_plate` | wood (material) | sink/burn | float/burn |
+| `rose_slab` | wood (material) | sink/burn | float/burn |
+| `rose_stairs` | wood (material) | sink/burn | float/burn |
+| `rose_trapdoor` | wood (material) | sink/burn | float/burn |
+| `rose_wood` | wood (material) | sink/burn | float/burn |
+| `rubber_button` | wood (material) | sink/burn | float/burn |
+| `rubber_door` | wood (material) | sink/burn | float/burn |
+| `rubber_fence` | wood (material) | sink/burn | float/burn |
+| `rubber_fence_gate` | wood (material) | sink/burn | float/burn |
+| `rubber_log` | wood (material) | sink/burn | float/burn |
+| `rubber_planks` | wood (material) | sink/burn | float/burn |
+| `rubber_pressure_plate` | wood (material) | sink/burn | float/burn |
+| ... 21 more | | | |
 
-### supplementaries (27)
-
-| Item | Family (rung) | Now | Family says |
-|---|---|---|---|
-| `checker_block` | stone (material) | sink/lavaproof | sink/fireproof |
-| `checker_slab` | stone (material) | sink/lavaproof | sink/fireproof |
-| `checker_vertical_slab` | stone (material) | sink/lavaproof | sink/fireproof |
-| `create_dd/hanging_sign_rose` | wood (material) | sink/burn | float/burn |
-| `create_dd/hanging_sign_rubber` | wood (material) | sink/burn | float/burn |
-| `create_dd/hanging_sign_spirit` | wood (material) | sink/burn | float/burn |
-| `create_dd/sign_post_rose` | wood (name) | sink/burn | float/burn |
-| `create_dd/sign_post_rubber` | wood (name) | sink/burn | float/burn |
-| `create_dd/sign_post_spirit` | wood (name) | sink/burn | float/burn |
-| `deepslate_lamp` | stone (material) | sink/lavaproof | sink/fireproof |
-| `flint_block` | stone (material) | sink/lavaproof | sink/fireproof |
-| `pedestal` | stone (material) | sink/lavaproof | sink/fireproof |
-| `placeable_item` | stone (material) | sink/lavaproof | sink/fireproof |
-| `planter` | stone (material) | sink/lavaproof | sink/fireproof |
-| `planter_rich` | stone (material) | sink/lavaproof | sink/fireproof |
-| `relayer` | stone (material) | sink/lavaproof | sink/fireproof |
-| `soap_block` | food (R27) | sink/lavaproof | float/burn |
-| `statue` | stone (material) | sink/lavaproof | sink/fireproof |
-| `stone_lamp` | stone (material) | sink/lavaproof | sink/fireproof |
-| `stone_tile` | stone (material) | sink/lavaproof | sink/fireproof |
-| `stone_tile_slab` | stone (material) | sink/lavaproof | sink/fireproof |
-| `stone_tile_stairs` | stone (material) | sink/lavaproof | sink/fireproof |
-| `stone_tile_vertical_slab` | stone (material) | sink/lavaproof | sink/fireproof |
-| `stone_tile_wall` | stone (material) | sink/lavaproof | sink/fireproof |
-| `turn_table` | stone (material) | sink/lavaproof | sink/fireproof |
-| ... 2 more | | | |
-
-### yuushya (3)
+### delightful (46)
 
 | Item | Family (rung) | Now | Family says |
 |---|---|---|---|
-| `itemblock` | metal (material) | sink/burn | sink/fireproof |
-| `shimmering_pearl` | crystal (mod_ruling) | sink/burn | sink/fireproof |
-| `the_encyclopedia` | fibre (mod_ruling) | sink/burn | skim/burn |
-
-### immersiveengineering (32)
-
-| Item | Family (rung) | Now | Family says |
-|---|---|---|---|
-| `alloy_smelter` | stone (material) | sink/lavaproof | sink/fireproof |
-| `bannerpattern_bevels` | fibre (mod_ruling) | sink/fireproof | skim/burn |
-| `bannerpattern_hammer` | fibre (mod_ruling) | sink/fireproof | skim/burn |
-| `bannerpattern_ornate` | fibre (mod_ruling) | sink/fireproof | skim/burn |
-| `bannerpattern_windmill` | fibre (mod_ruling) | sink/fireproof | skim/burn |
-| `bannerpattern_wolf` | fibre (mod_ruling) | sink/fireproof | skim/burn |
-| `bannerpattern_wolf_l` | fibre (mod_ruling) | sink/fireproof | skim/burn |
-| `bannerpattern_wolf_r` | fibre (mod_ruling) | sink/fireproof | skim/burn |
-| `blueprint` | fibre (mod_ruling) | sink/fireproof | skim/burn |
-| `deepslate_ore_aluminum` | stone (tag) | sink/lavaproof | sink/fireproof |
-| `deepslate_ore_lead` | stone (tag) | sink/lavaproof | sink/fireproof |
-| `deepslate_ore_nickel` | stone (tag) | sink/lavaproof | sink/fireproof |
-| `deepslate_ore_silver` | stone (tag) | sink/lavaproof | sink/fireproof |
-| `deepslate_ore_uranium` | stone (tag) | sink/lavaproof | sink/fireproof |
-| `duroplast` | stone (material) | sink/lavaproof | sink/fireproof |
-| `earmuffs` | fibre (mod_ruling) | sink/fireproof | skim/burn |
-| `fertilizer` | light_powder (mod_ruling) | sink/fireproof | skim/burn |
-| `glider` | fibre (mod_ruling) | sink/fireproof | skim/burn |
-| `graphite_electrode` | lavaproof (mod_ruling) | sink/fireproof | sink/lavaproof |
-| `hempcrete` | stone (material) | sink/lavaproof | sink/fireproof |
-| `hempcrete_chiseled` | stone (material) | sink/lavaproof | sink/fireproof |
-| `hempcrete_pillar` | stone (material) | sink/lavaproof | sink/fireproof |
-| `ore_aluminum` | stone (tag) | sink/lavaproof | sink/fireproof |
-| `ore_lead` | stone (tag) | sink/lavaproof | sink/fireproof |
-| `ore_nickel` | stone (tag) | sink/lavaproof | sink/fireproof |
-| ... 7 more | | | |
-
-### delightful (29)
-
-| Item | Family (rung) | Now | Family says |
-|---|---|---|---|
-| `adamantite_knife` | metal (mod_ruling) | float/burn | sink/fireproof |
-| `adamantium_knife` | metal (mod_ruling) | float/burn | sink/fireproof |
-| `allthemodium_knife` | metal (mod_ruling) | float/burn | sink/fireproof |
+| `adamantium_knife` | metal (mod_ruling) | sink/burn | sink/fireproof |
+| `aluminum_knife` | metal (gear_name) | sink/burn | sink/fireproof |
+| `amethyst_knife` | crystal (gear_name) | sink/burn | sink/fireproof |
 | `animal_oil_bottle` | container (name) | sink/burn | sink/fireproof |
-| `blazing_knife` | lavaproof (gear_name) | float/burn | sink/lavaproof |
-| `cloggrum_knife` | metal (mod_ruling) | float/burn | sink/fireproof |
-| `deorum_knife` | metal (mod_ruling) | float/burn | sink/fireproof |
-| `draco_arcanus_knife` | lavaproof (gear_name) | float/burn | sink/lavaproof |
-| `elementium_knife` | lavaproof (override) | sink/fireproof | sink/lavaproof |
-| `enderite_knife` | lavaproof (gear_name) | float/burn | sink/lavaproof |
-| `experience_knife` | crystal (mod_ruling) | float/burn | sink/fireproof |
-| `fiery_knife` | lavaproof (mod_ruling) | float/burn | sink/lavaproof |
-| `forgotten_knife` | metal (mod_ruling) | float/burn | sink/fireproof |
-| `kiwano_knife` | lavaproof (mod_ruling) | float/burn | sink/lavaproof |
-| `lapis_lazuli_knife` | crystal (mod_ruling) | float/burn | sink/fireproof |
-| `manasteel_knife` | lavaproof (override) | sink/fireproof | sink/lavaproof |
-| `mythril_knife` | metal (mod_ruling) | float/burn | sink/fireproof |
-| `necronium_knife` | metal (mod_ruling) | float/burn | sink/fireproof |
-| `nut_butter_and_jelly_sandwich` | produce (edible+name) | sink/burn | float/burn |
-| `nut_butter_bottle` | container (edible+name) | sink/burn | sink/fireproof |
-| `nut_dough` | produce (edible+name) | sink/burn | float/burn |
-| `onyx_knife` | crystal (mod_ruling) | float/burn | sink/fireproof |
-| `pendorite_knife` | metal (mod_ruling) | float/burn | sink/fireproof |
-| `refined_glowstone_knife` | stone (gear_name) | sink/lavaproof | sink/fireproof |
-| `sinisite_knife` | metal (mod_ruling) | float/burn | sink/fireproof |
-| ... 4 more | | | |
+| `azalea_tea` | container (tag) | sink/burn | sink/fireproof |
+| `berry_matcha_latte` | container (tag) | sink/burn | sink/fireproof |
+| `brass_knife` | metal (gear_name) | sink/burn | sink/fireproof |
+| `bronze_knife` | metal (gear_name) | sink/burn | sink/fireproof |
+| `certus_quartz_knife` | crystal (gear_name) | sink/burn | sink/fireproof |
+| `cloggrum_knife` | metal (mod_ruling) | sink/burn | sink/fireproof |
+| `constantan_knife` | metal (gear_name) | sink/burn | sink/fireproof |
+| `copper_knife` | metal (gear_name) | sink/burn | sink/fireproof |
+| `crystalline_knife` | crystal (gear_name) | sink/burn | sink/fireproof |
+| `deorum_knife` | metal (mod_ruling) | sink/burn | sink/fireproof |
+| `electrum_knife` | metal (gear_name) | sink/burn | sink/fireproof |
+| `emerald_knife` | crystal (gear_name) | sink/burn | sink/fireproof |
+| `ender_nectar` | container (tag) | sink/burn | sink/fireproof |
+| `experience_knife` | crystal (mod_ruling) | sink/lavaproof | sink/fireproof |
+| `fluix_knife` | crystal (gear_name) | sink/burn | sink/fireproof |
+| `froststeel_knife` | metal (gear_name) | sink/burn | sink/fireproof |
+| `invar_knife` | metal (gear_name) | sink/burn | sink/fireproof |
+| `knightmetal_knife` | metal (gear_name) | sink/burn | sink/fireproof |
+| `lapis_lazuli_knife` | crystal (mod_ruling) | sink/burn | sink/fireproof |
+| `lavender_tea` | container (tag) | sink/burn | sink/fireproof |
+| `lead_knife` | metal (gear_name) | sink/burn | sink/fireproof |
+| ... 21 more | | | |
 
-### mca (27)
-
-| Item | Family (rung) | Now | Family says |
-|---|---|---|---|
-| `baby_boy` | organic (mod_ruling) | sink/burn | float/burn |
-| `baby_girl` | organic (mod_ruling) | sink/burn | float/burn |
-| `blueprint` | fibre (mod_ruling) | sink/burn | skim/burn |
-| `bouquet` | foliage (mod_ruling) | sink/burn | skim/burn |
-| `civil_registry` | fibre (mod_ruling) | sink/burn | skim/burn |
-| `cobblestone_slanted_headstone` | stone (material) | sink/lavaproof | sink/fireproof |
-| `cobblestone_upright_headstone` | stone (material) | sink/lavaproof | sink/fireproof |
-| `comb` | wood (mod_ruling) | sink/burn | float/burn |
-| `cross_headstone` | stone (material) | sink/lavaproof | sink/fireproof |
-| `deepslate_slanted_headstone` | stone (material) | sink/lavaproof | sink/fireproof |
-| `deepslate_upright_headstone` | stone (material) | sink/lavaproof | sink/fireproof |
-| `engagement_ring` | metal (mod_ruling) | sink/burn | sink/fireproof |
-| `engagement_ring_rg` | metal (mod_ruling) | sink/burn | sink/fireproof |
-| `family_tree` | fibre (mod_ruling) | sink/burn | skim/burn |
-| `golden_slanted_headstone` | stone (material) | sink/lavaproof | sink/fireproof |
-| `golden_upright_headstone` | stone (material) | sink/lavaproof | sink/fireproof |
-| `gravelling_headstone` | stone (material) | sink/lavaproof | sink/fireproof |
-| `matchmakers_ring` | metal (mod_ruling) | sink/burn | sink/fireproof |
-| `sirben_baby_boy` | organic (mod_ruling) | sink/burn | float/burn |
-| `sirben_baby_girl` | organic (mod_ruling) | sink/burn | float/burn |
-| `slanted_headstone` | stone (material) | sink/lavaproof | sink/fireproof |
-| `staff_of_life` | wood (mod_ruling) | sink/burn | float/burn |
-| `upright_headstone` | stone (material) | sink/lavaproof | sink/fireproof |
-| `wall_headstone` | stone (material) | sink/lavaproof | sink/fireproof |
-| `wedding_ring` | metal (mod_ruling) | sink/burn | sink/fireproof |
-| ... 2 more | | | |
-
-### simplehats (12)
+### minecraft (44)
 
 | Item | Family (rung) | Now | Family says |
 |---|---|---|---|
-| `brownbrick` | lavaproof_float (fire_resistant) | sink/lavaproof | float/lavaproof |
-| `bucket` | lavaproof_float (fire_resistant) | sink/lavaproof | float/lavaproof |
-| `camera` | lavaproof_float (fire_resistant) | sink/lavaproof | float/lavaproof |
-| `circular_glasses` | lavaproof_float (fire_resistant) | sink/lavaproof | float/lavaproof |
-| `crystal_horns` | lavaproof_float (fire_resistant) | sink/lavaproof | float/lavaproof |
-| `dorkglassesandteeth` | lavaproof_float (fire_resistant) | sink/lavaproof | float/lavaproof |
-| `mimic_head_gold` | lavaproof_float (fire_resistant) | sink/lavaproof | float/lavaproof |
-| `rgbsunglasses` | lavaproof_float (fire_resistant) | sink/lavaproof | float/lavaproof |
-| `rock` | lavaproof_float (fire_resistant) | sink/lavaproof | float/lavaproof |
-| `sport_sunglasses` | lavaproof_float (fire_resistant) | sink/lavaproof | float/lavaproof |
-| `sunglasses` | lavaproof_float (fire_resistant) | sink/lavaproof | float/lavaproof |
-| `sunglassesbig` | lavaproof_float (fire_resistant) | sink/lavaproof | float/lavaproof |
+| `amethyst_block` | gem (override) | sink/fireproof | sink/lavaproof |
+| `amethyst_cluster` | gem (override) | sink/fireproof | sink/lavaproof |
+| `amethyst_shard` | gem (override) | sink/fireproof | sink/lavaproof |
+| `bedrock` | stone (material) | sink/lavaproof | sink/fireproof |
+| `budding_amethyst` | gem (override) | sink/fireproof | sink/lavaproof |
+| `diamond_axe` | lavaproof (gear_name) | sink/fireproof | sink/lavaproof |
+| `diamond_block` | gem (override) | sink/fireproof | sink/lavaproof |
+| `diamond_hoe` | lavaproof (gear_name) | sink/fireproof | sink/lavaproof |
+| `diamond_pickaxe` | lavaproof (gear_name) | sink/fireproof | sink/lavaproof |
+| `diamond_shovel` | lavaproof (gear_name) | sink/fireproof | sink/lavaproof |
+| `diamond_sword` | lavaproof (gear_name) | sink/fireproof | sink/lavaproof |
+| `emerald` | gem (override) | sink/fireproof | sink/lavaproof |
+| `emerald_block` | gem (override) | sink/fireproof | sink/lavaproof |
+| `enchanted_book` | fibre (tag) | float/lavaproof | skim/burn |
+| `enchanted_golden_apple` | food (tag) | float/lavaproof | float/burn |
+| `ender_eye` | organic (name) | sink/burn | float/burn |
+| `experience_bottle` | container (name) | sink/lavaproof | sink/fireproof |
+| `glass_bottle` | container (name) | sink/burn | sink/fireproof |
+| `golden_axe` | metal (gear_name) | sink/burn | sink/fireproof |
+| `golden_hoe` | metal (gear_name) | sink/burn | sink/fireproof |
+| `golden_pickaxe` | metal (gear_name) | sink/burn | sink/fireproof |
+| `golden_shovel` | metal (gear_name) | sink/burn | sink/fireproof |
+| `golden_sword` | metal (gear_name) | sink/burn | sink/fireproof |
+| `honey_bottle` | container (tag) | sink/burn | sink/fireproof |
+| `iron_axe` | metal (gear_name) | sink/burn | sink/fireproof |
+| ... 19 more | | | |
 
-### alexsmobs (28)
-
-| Item | Family (rung) | Now | Family says |
-|---|---|---|---|
-| `banana` | produce (edible+name) | sink/burn | float/burn |
-| `banana_slug_slime_block` | produce (R27) | sink/fireproof | float/burn |
-| `blood_sprayer` | container (mod_ruling) | float/burn | sink/fireproof |
-| `dimensional_carver` | lavaproof (mod_ruling) | float/burn | sink/lavaproof |
-| `dimensional_carver_shard_0` | lavaproof (mod_ruling) | float/burn | sink/lavaproof |
-| `dimensional_carver_shard_1` | lavaproof (mod_ruling) | float/burn | sink/lavaproof |
-| `dimensional_carver_shard_10` | lavaproof (mod_ruling) | float/burn | sink/lavaproof |
-| `dimensional_carver_shard_2` | lavaproof (mod_ruling) | float/burn | sink/lavaproof |
-| `dimensional_carver_shard_3` | lavaproof (mod_ruling) | float/burn | sink/lavaproof |
-| `dimensional_carver_shard_4` | lavaproof (mod_ruling) | float/burn | sink/lavaproof |
-| `dimensional_carver_shard_5` | lavaproof (mod_ruling) | float/burn | sink/lavaproof |
-| `dimensional_carver_shard_6` | lavaproof (mod_ruling) | float/burn | sink/lavaproof |
-| `dimensional_carver_shard_7` | lavaproof (mod_ruling) | float/burn | sink/lavaproof |
-| `dimensional_carver_shard_8` | lavaproof (mod_ruling) | float/burn | sink/lavaproof |
-| `dimensional_carver_shard_9` | lavaproof (mod_ruling) | float/burn | sink/lavaproof |
-| `elastic_tendon` | organic (mod_ruling) | sink/burn | float/burn |
-| `guster_eye` | lavaproof_float (override) | float/burn | float/lavaproof |
-| `gustmaker` | stone (material) | sink/lavaproof | sink/fireproof |
-| `rocky_chestplate` | stone (name) | sink/lavaproof | sink/fireproof |
-| `rocky_shell` | stone (name) | sink/lavaproof | sink/fireproof |
-| `sculk_boomer` | sculk (material) | float/burn | float/fireproof |
-| `shattered_dimensional_carver` | lavaproof (mod_ruling) | float/burn | sink/lavaproof |
-| `skreecher_soul` | lavaproof_float (mod_ruling) | float/burn | float/lavaproof |
-| `soul_heart` | lavaproof_float (override) | float/burn | float/lavaproof |
-| `void_worm_beak` | lavaproof_float (override) | float/burn | float/lavaproof |
-| ... 3 more | | | |
-
-### fruitsdelight (26)
+### fruitsdelight (41)
 
 | Item | Family (rung) | Now | Family says |
 |---|---|---|---|
-| `apple_jelly_block` | food (R27) | sink/fireproof | float/burn |
+| `apple_jelly` | food (tag) | sink/burn | float/burn |
 | `apple_leaves` | foliage (material) | sink/burn | skim/burn |
 | `apple_sapling` | foliage (material) | sink/burn | skim/burn |
-| `bayberry_jelly_block` | food (R27) | sink/fireproof | float/burn |
-| `blueberry_jelly_block` | food (R27) | sink/fireproof | float/burn |
-| `chorus_jelly_block` | food (R27) | sink/fireproof | float/burn |
-| `cranberry_jelly_block` | food (R27) | sink/fireproof | float/burn |
-| `durian_jelly_block` | food (R27) | sink/fireproof | float/burn |
-| `fig_jelly_block` | food (R27) | sink/fireproof | float/burn |
-| `glowberry_jelly_block` | food (R27) | sink/fireproof | float/burn |
-| `hamimelon_jelly_block` | food (R27) | sink/fireproof | float/burn |
+| `bayberry_jelly` | food (tag) | sink/burn | float/burn |
+| `bayberry_soup` | container (tag) | sink/burn | sink/fireproof |
+| `bellini_cocktail` | container (tag) | sink/burn | sink/fireproof |
+| `blueberry_custard` | food (tag) | sink/burn | float/burn |
+| `blueberry_jelly` | food (tag) | sink/burn | float/burn |
+| `chorus_jelly` | food (tag) | sink/burn | float/burn |
+| `cranberry_jelly` | food (tag) | sink/burn | float/burn |
+| `durian_jelly` | food (tag) | sink/burn | float/burn |
+| `fig_jelly` | food (tag) | sink/burn | float/burn |
+| `glowberry_jelly` | food (tag) | sink/burn | float/burn |
+| `hamimelon_jelly` | food (tag) | sink/burn | float/burn |
+| `hamimelon_juice` | container (tag) | sink/burn | sink/fireproof |
 | `hamimelon_popsicle` | food (edible) | sink/burn | float/burn |
+| `hamimelon_shaved_ice` | food (tag) | sink/burn | float/burn |
 | `hamimelon_slice` | food (edible) | sink/burn | float/burn |
-| `hawberry_jelly_block` | food (R27) | sink/fireproof | float/burn |
-| `kiwi_jelly_block` | food (R27) | sink/fireproof | float/burn |
-| `lemon_jelly_block` | food (R27) | sink/fireproof | float/burn |
-| `lychee_jelly_block` | food (R27) | sink/fireproof | float/burn |
-| `mango_jelly_block` | food (R27) | sink/fireproof | float/burn |
-| `mangosteen_jelly_block` | food (R27) | sink/fireproof | float/burn |
-| `melon_jelly_block` | food (R27) | sink/fireproof | float/burn |
-| `orange_jelly_block` | food (R27) | sink/fireproof | float/burn |
-| `peach_jelly_block` | food (R27) | sink/fireproof | float/burn |
-| `pear_jelly_block` | food (R27) | sink/fireproof | float/burn |
-| `persimmon_jelly_block` | food (R27) | sink/fireproof | float/burn |
-| `pineapple_jelly_block` | food (R27) | sink/fireproof | float/burn |
-| ... 1 more | | | |
+| `hawberry_jelly` | food (tag) | sink/burn | float/burn |
+| `hawberry_tea` | container (tag) | sink/burn | sink/fireproof |
+| `kiwi_jelly` | food (tag) | sink/burn | float/burn |
+| `kiwi_juice` | container (tag) | sink/burn | sink/fireproof |
+| `lemon_jelly` | food (tag) | sink/burn | float/burn |
+| `lemon_juice` | container (tag) | sink/burn | sink/fireproof |
+| `lychee_cherry_tea` | container (tag) | sink/burn | sink/fireproof |
+| ... 16 more | | | |
 
-### cookingforblockheads (25)
+### geode (43)
 
 | Item | Family (rung) | Now | Family says |
 |---|---|---|---|
-| `black_kitchen_floor` | stone (material) | sink/lavaproof | sink/fireproof |
-| `blue_kitchen_floor` | stone (material) | sink/lavaproof | sink/fireproof |
-| `brown_kitchen_floor` | stone (material) | sink/lavaproof | sink/fireproof |
-| `cabinet` | stone (material) | sink/lavaproof | sink/fireproof |
-| `cooking_table` | stone (material) | sink/lavaproof | sink/fireproof |
-| `corner` | stone (material) | sink/lavaproof | sink/fireproof |
-| `counter` | stone (material) | sink/lavaproof | sink/fireproof |
-| `cyan_kitchen_floor` | stone (material) | sink/lavaproof | sink/fireproof |
-| `fruit_basket` | wood (material) | sink/burn | float/burn |
-| `gray_kitchen_floor` | stone (material) | sink/lavaproof | sink/fireproof |
-| `green_kitchen_floor` | stone (material) | sink/lavaproof | sink/fireproof |
-| `hanging_corner` | stone (material) | sink/lavaproof | sink/fireproof |
-| `light_blue_kitchen_floor` | stone (material) | sink/lavaproof | sink/fireproof |
-| `light_gray_kitchen_floor` | stone (material) | sink/lavaproof | sink/fireproof |
-| `lime_kitchen_floor` | stone (material) | sink/lavaproof | sink/fireproof |
-| `magenta_kitchen_floor` | stone (material) | sink/lavaproof | sink/fireproof |
-| `orange_kitchen_floor` | stone (material) | sink/lavaproof | sink/fireproof |
-| `pink_kitchen_floor` | stone (material) | sink/lavaproof | sink/fireproof |
-| `purple_kitchen_floor` | stone (material) | sink/lavaproof | sink/fireproof |
-| `red_kitchen_floor` | stone (material) | sink/lavaproof | sink/fireproof |
-| `sink` | stone (material) | sink/lavaproof | sink/fireproof |
-| `spice_rack` | wood (material) | sink/burn | float/burn |
-| `tool_rack` | wood (material) | sink/burn | float/burn |
-| `white_kitchen_floor` | stone (material) | sink/lavaproof | sink/fireproof |
-| `yellow_kitchen_floor` | stone (material) | sink/lavaproof | sink/fireproof |
+| `budding_celestite` | gem (override) | sink/fireproof | sink/lavaproof |
+| `budding_deepslate_diamond` | gem (override) | sink/fireproof | sink/lavaproof |
+| `budding_deepslate_emerald` | gem (override) | sink/fireproof | sink/lavaproof |
+| `budding_deepslate_lapis` | gem (override) | sink/fireproof | sink/lavaproof |
+| `budding_diamond` | gem (override) | sink/fireproof | sink/lavaproof |
+| `budding_echo` | gem (override) | sink/fireproof | sink/lavaproof |
+| `budding_emerald` | gem (override) | sink/fireproof | sink/lavaproof |
+| `budding_lapis` | gem (override) | sink/fireproof | sink/lavaproof |
+| `budding_sculk_diamond` | gem (override) | sink/fireproof | sink/lavaproof |
+| `budding_sculk_emerald` | gem (override) | sink/fireproof | sink/lavaproof |
+| `budding_sculk_lapis` | gem (override) | sink/fireproof | sink/lavaproof |
+| `budding_wrappist` | gem (override) | sink/fireproof | sink/lavaproof |
+| `celestite_block` | gem (override) | sink/fireproof | sink/lavaproof |
+| `celestite_cluster` | gem (override) | sink/fireproof | sink/lavaproof |
+| `celestite_shard` | gem (override) | sink/fireproof | sink/lavaproof |
+| `diamond_crystal` | gem (override) | sink/fireproof | sink/lavaproof |
+| `diamond_crystal_block` | gem (override) | sink/fireproof | sink/lavaproof |
+| `emerald_cluster` | gem (override) | sink/fireproof | sink/lavaproof |
+| `emerald_cluster_block` | gem (override) | sink/fireproof | sink/lavaproof |
+| `lapis_cluster` | gem (override) | sink/fireproof | sink/lavaproof |
+| `lapis_cluster_block` | gem (override) | sink/fireproof | sink/lavaproof |
+| `large_celestite_bud` | gem (override) | sink/fireproof | sink/lavaproof |
+| `large_diamond_bud` | gem (override) | sink/fireproof | sink/lavaproof |
+| `large_echo_bud` | gem (override) | sink/fireproof | sink/lavaproof |
+| `large_emerald_bud` | gem (override) | sink/fireproof | sink/lavaproof |
+| ... 18 more | | | |
+
+### floralench (31)
+
+| Item | Family (rung) | Now | Family says |
+|---|---|---|---|
+| `large_allium_pot` | masonry (name) | sink/burn | sink/fireproof |
+| `large_azure_bluet_pot` | masonry (name) | sink/burn | sink/fireproof |
+| `large_blue_orchid_pot` | masonry (name) | sink/burn | sink/fireproof |
+| `large_cornflower_pot` | masonry (name) | sink/burn | sink/fireproof |
+| `large_dandelion_pot` | masonry (name) | sink/burn | sink/fireproof |
+| `large_double_allium_pot` | masonry (name) | sink/burn | sink/fireproof |
+| `large_double_azure_bluet_pot` | masonry (name) | sink/burn | sink/fireproof |
+| `large_double_blue_orchid_pot` | masonry (name) | sink/burn | sink/fireproof |
+| `large_double_cornflower_pot` | masonry (name) | sink/burn | sink/fireproof |
+| `large_double_dandelion_pot` | masonry (name) | sink/burn | sink/fireproof |
+| `large_double_lily_of_the_valley_pot` | masonry (name) | sink/burn | sink/fireproof |
+| `large_double_orange_tulip_pot` | masonry (name) | sink/burn | sink/fireproof |
+| `large_double_oxeye_daisy_pot` | masonry (name) | sink/burn | sink/fireproof |
+| `large_double_pink_tulip_pot` | masonry (name) | sink/burn | sink/fireproof |
+| `large_double_poppy_pot` | masonry (name) | sink/burn | sink/fireproof |
+| `large_double_red_tulip_pot` | masonry (name) | sink/burn | sink/fireproof |
+| `large_double_white_tulip_pot` | masonry (name) | sink/burn | sink/fireproof |
+| `large_double_wither_rose_pot` | masonry (name) | sink/burn | sink/fireproof |
+| `large_lilac_pot` | masonry (name) | sink/burn | sink/fireproof |
+| `large_lily_of_the_valley_pot` | masonry (name) | sink/burn | sink/fireproof |
+| `large_orange_tulip_pot` | masonry (name) | sink/burn | sink/fireproof |
+| `large_oxeye_daisy_pot` | masonry (name) | sink/burn | sink/fireproof |
+| `large_peony_pot` | masonry (name) | sink/burn | sink/fireproof |
+| `large_pink_tulip_pot` | masonry (name) | sink/burn | sink/fireproof |
+| `large_poppy_pot` | masonry (name) | sink/burn | sink/fireproof |
+| ... 6 more | | | |
+
+### vinery (35)
+
+| Item | Family (rung) | Now | Family says |
+|---|---|---|---|
+| `aegis_wine` | container (tag) | sink/burn | sink/fireproof |
+| `apple_cider` | container (tag) | sink/burn | sink/fireproof |
+| `apple_juice` | produce (name) | sink/burn | float/burn |
+| `apple_wine` | container (tag) | sink/burn | sink/fireproof |
+| `bolvar_wine` | container (tag) | sink/burn | sink/fireproof |
+| `bottle_mojang_noir` | container (tag) | sink/burn | sink/fireproof |
+| `chenet_wine` | container (tag) | sink/burn | sink/fireproof |
+| `cherry_wine` | container (tag) | sink/burn | sink/fireproof |
+| `chorus_wine` | container (tag) | sink/burn | sink/fireproof |
+| `clark_wine` | container (tag) | sink/burn | sink/fireproof |
+| `creepers_crush` | container (tag) | sink/burn | sink/fireproof |
+| `cristel_wine` | container (tag) | sink/burn | sink/fireproof |
+| `eiswein` | container (tag) | sink/burn | sink/fireproof |
+| `glowing_wine` | container (tag) | sink/burn | sink/fireproof |
+| `jellie_wine` | container (tag) | sink/burn | sink/fireproof |
+| `jo_special_mixture` | container (tag) | sink/burn | sink/fireproof |
+| `jungle_red_grapejuice_bottle` | container (name) | sink/burn | sink/fireproof |
+| `jungle_white_grapejuice_bottle` | container (name) | sink/burn | sink/fireproof |
+| `kelp_cider` | container (tag) | sink/burn | sink/fireproof |
+| `lilitu_wine` | container (tag) | sink/burn | sink/fireproof |
+| `magnetic_wine` | container (tag) | sink/burn | sink/fireproof |
+| `mellohi_wine` | container (tag) | sink/burn | sink/fireproof |
+| `noir_wine` | container (tag) | sink/burn | sink/fireproof |
+| `praetorian_wine` | container (tag) | sink/burn | sink/fireproof |
+| `red_grapejuice_wine_bottle` | container (name) | sink/burn | sink/fireproof |
+| ... 10 more | | | |
+
+### farmersrespite (31)
+
+| Item | Family (rung) | Now | Family says |
+|---|---|---|---|
+| `black_tea` | container (tag) | sink/burn | sink/fireproof |
+| `coffee` | food (edible) | sink/burn | float/burn |
+| `coffee_beans` | foliage (material) | sink/burn | skim/burn |
+| `coffee_beans_sack` | packed (material+R13) | sink/burn | float/burn |
+| `coffee_berries` | produce (edible+name) | sink/burn | float/burn |
+| `dandelion_tea` | container (tag) | sink/burn | sink/fireproof |
+| `gamblers_tea` | food (mod_default) | sink/burn | float/burn |
+| `green_tea` | container (tag) | sink/burn | sink/fireproof |
+| `long_apple_cider` | container (tag) | sink/burn | sink/fireproof |
+| `long_black_tea` | container (tag) | sink/burn | sink/fireproof |
+| `long_coffee` | food (edible) | sink/burn | float/burn |
+| `long_dandelion_tea` | container (tag) | sink/burn | sink/fireproof |
+| `long_gamblers_tea` | food (mod_default) | sink/burn | float/burn |
+| `long_green_tea` | container (tag) | sink/burn | sink/fireproof |
+| `long_purulent_tea` | container (tag) | sink/burn | sink/fireproof |
+| `long_rose_hip_tea` | container (tag) | sink/burn | sink/fireproof |
+| `long_yellow_tea` | container (tag) | sink/burn | sink/fireproof |
+| `purulent_tea` | container (tag) | sink/burn | sink/fireproof |
+| `rose_hip_tea` | container (tag) | sink/burn | sink/fireproof |
+| `strong_apple_cider` | container (tag) | sink/burn | sink/fireproof |
+| `strong_black_tea` | container (tag) | sink/burn | sink/fireproof |
+| `strong_coffee` | food (edible) | sink/burn | float/burn |
+| `strong_gamblers_tea` | food (mod_default) | sink/burn | float/burn |
+| `strong_green_tea` | container (tag) | sink/burn | sink/fireproof |
+| `strong_hot_cocoa` | container (tag) | sink/burn | sink/fireproof |
+| ... 6 more | | | |
+
+### yuushya (1)
+
+| Item | Family (rung) | Now | Family says |
+|---|---|---|---|
+| `textblock` | metal (material) | sink/burn | sink/fireproof |
+
+### colored_water (32)
+
+| Item | Family (rung) | Now | Family says |
+|---|---|---|---|
+| `luminous_black_water_bucket` | container (name) | sink/lavaproof | sink/fireproof |
+| `luminous_blue_water_bucket` | container (name) | sink/lavaproof | sink/fireproof |
+| `luminous_brown_water_bucket` | container (name) | sink/lavaproof | sink/fireproof |
+| `luminous_condense_black_water_bucket` | container (name) | sink/lavaproof | sink/fireproof |
+| `luminous_condense_blue_water_bucket` | container (name) | sink/lavaproof | sink/fireproof |
+| `luminous_condense_brown_water_bucket` | container (name) | sink/lavaproof | sink/fireproof |
+| `luminous_condense_cyan_water_bucket` | container (name) | sink/lavaproof | sink/fireproof |
+| `luminous_condense_gray_water_bucket` | container (name) | sink/lavaproof | sink/fireproof |
+| `luminous_condense_green_water_bucket` | container (name) | sink/lavaproof | sink/fireproof |
+| `luminous_condense_light_blue_water_bucket` | container (name) | sink/lavaproof | sink/fireproof |
+| `luminous_condense_light_gray_water_bucket` | container (name) | sink/lavaproof | sink/fireproof |
+| `luminous_condense_lime_water_bucket` | container (name) | sink/lavaproof | sink/fireproof |
+| `luminous_condense_magenta_water_bucket` | container (name) | sink/lavaproof | sink/fireproof |
+| `luminous_condense_orange_water_bucket` | container (name) | sink/lavaproof | sink/fireproof |
+| `luminous_condense_pink_water_bucket` | container (name) | sink/lavaproof | sink/fireproof |
+| `luminous_condense_purple_water_bucket` | container (name) | sink/lavaproof | sink/fireproof |
+| `luminous_condense_red_water_bucket` | container (name) | sink/lavaproof | sink/fireproof |
+| `luminous_condense_white_water_bucket` | container (name) | sink/lavaproof | sink/fireproof |
+| `luminous_condense_yellow_water_bucket` | container (name) | sink/lavaproof | sink/fireproof |
+| `luminous_cyan_water_bucket` | container (name) | sink/lavaproof | sink/fireproof |
+| `luminous_gray_water_bucket` | container (name) | sink/lavaproof | sink/fireproof |
+| `luminous_green_water_bucket` | container (name) | sink/lavaproof | sink/fireproof |
+| `luminous_light_blue_water_bucket` | container (name) | sink/lavaproof | sink/fireproof |
+| `luminous_light_gray_water_bucket` | container (name) | sink/lavaproof | sink/fireproof |
+| `luminous_lime_water_bucket` | container (name) | sink/lavaproof | sink/fireproof |
+| ... 7 more | | | |
+
+### upgrade_aquatic (30)
+
+| Item | Family (rung) | Now | Family says |
+|---|---|---|---|
+| `large_river_boat` | wood (name) | sink/burn | float/burn |
+| `mulberry_jam_block` | earth (material) | sink/burn | sink/fireproof |
+| `mulberry_jam_bottle` | container (edible+name) | sink/burn | sink/fireproof |
+| `river_beehive` | wood (material) | sink/burn | float/burn |
+| `river_boards` | wood (material) | sink/burn | float/burn |
+| `river_boat` | wood (name) | sink/burn | float/burn |
+| `river_bookshelf` | wood (material) | sink/burn | float/burn |
+| `river_button` | wood (material) | sink/burn | float/burn |
+| `river_chest` | wood (material) | sink/burn | float/burn |
+| `river_chest_boat` | wood (name) | sink/burn | float/burn |
+| `river_door` | wood (material) | sink/burn | float/burn |
+| `river_fence` | wood (material) | sink/burn | float/burn |
+| `river_fence_gate` | wood (material) | sink/burn | float/burn |
+| `river_furnace_boat` | machine (name) | sink/burn | sink/fireproof |
+| `river_ladder` | wood (material) | sink/burn | float/burn |
+| `river_log` | wood (material) | sink/burn | float/burn |
+| `river_planks` | wood (material) | sink/burn | float/burn |
+| `river_post` | wood (material) | sink/burn | float/burn |
+| `river_pressure_plate` | wood (material) | sink/burn | float/burn |
+| `river_sign` | wood (material) | sink/burn | float/burn |
+| `river_slab` | wood (material) | sink/burn | float/burn |
+| `river_stairs` | wood (material) | sink/burn | float/burn |
+| `river_trapdoor` | wood (material) | sink/burn | float/burn |
+| `river_trapped_chest` | wood (material) | sink/burn | float/burn |
+| `river_vertical_slab` | wood (material) | sink/burn | float/burn |
+| ... 5 more | | | |
+
+### securitycraft (31)
+
+| Item | Family (rung) | Now | Family says |
+|---|---|---|---|
+| `codebreaker` | machine (mod_ruling) | sink/lavaproof | sink/fireproof |
+| `reinforced_chiseled_red_sandstone` | masonry (override) | sink/lavaproof | sink/fireproof |
+| `reinforced_chiseled_sandstone` | masonry (override) | sink/lavaproof | sink/fireproof |
+| `reinforced_cut_red_sandstone` | masonry (override) | sink/lavaproof | sink/fireproof |
+| `reinforced_cut_red_sandstone_slab` | masonry (override) | sink/lavaproof | sink/fireproof |
+| `reinforced_cut_sandstone` | masonry (override) | sink/lavaproof | sink/fireproof |
+| `reinforced_cut_sandstone_slab` | masonry (override) | sink/lavaproof | sink/fireproof |
+| `reinforced_dark_prismarine` | crystal (override) | sink/lavaproof | sink/fireproof |
+| `reinforced_dark_prismarine_slab` | crystal (override) | sink/lavaproof | sink/fireproof |
+| `reinforced_dark_prismarine_stairs` | crystal (override) | sink/lavaproof | sink/fireproof |
+| `reinforced_prismarine` | crystal (override) | sink/lavaproof | sink/fireproof |
+| `reinforced_prismarine_brick_slab` | crystal (override) | sink/lavaproof | sink/fireproof |
+| `reinforced_prismarine_brick_stairs` | crystal (override) | sink/lavaproof | sink/fireproof |
+| `reinforced_prismarine_bricks` | crystal (override) | sink/lavaproof | sink/fireproof |
+| `reinforced_prismarine_slab` | crystal (override) | sink/lavaproof | sink/fireproof |
+| `reinforced_prismarine_stairs` | crystal (override) | sink/lavaproof | sink/fireproof |
+| `reinforced_prismarine_wall` | crystal (override) | sink/lavaproof | sink/fireproof |
+| `reinforced_red_sandstone` | masonry (override) | sink/lavaproof | sink/fireproof |
+| `reinforced_red_sandstone_slab` | masonry (override) | sink/lavaproof | sink/fireproof |
+| `reinforced_red_sandstone_stairs` | masonry (override) | sink/lavaproof | sink/fireproof |
+| `reinforced_red_sandstone_wall` | masonry (override) | sink/lavaproof | sink/fireproof |
+| `reinforced_sandstone` | masonry (override) | sink/lavaproof | sink/fireproof |
+| `reinforced_sandstone_slab` | masonry (override) | sink/lavaproof | sink/fireproof |
+| `reinforced_sandstone_stairs` | masonry (override) | sink/lavaproof | sink/fireproof |
+| `reinforced_sandstone_wall` | masonry (override) | sink/lavaproof | sink/fireproof |
+| ... 6 more | | | |
 
 ### physics_gun_mod (23)
 
@@ -1912,178 +1416,78 @@ the family is wrong for the item or the tag is. At most 25 per mod.
 | `tool_gun_step_minus` | metal (name) | sink/burn | sink/fireproof |
 | `tool_gun_step_plus` | metal (name) | sink/burn | sink/fireproof |
 
-### redeco (26)
+### botania (8)
 
 | Item | Family (rung) | Now | Family says |
 |---|---|---|---|
-| `black_upholstery` | fibre (mod_ruling) | sink/lavaproof | skim/burn |
-| `blue_upholstery` | fibre (mod_ruling) | sink/lavaproof | skim/burn |
-| `brown_upholstery` | fibre (mod_ruling) | sink/lavaproof | skim/burn |
-| `calcite_stepping_stones` | stone (material) | sink/lavaproof | sink/fireproof |
-| `cobbled_deepslate_stepping_stones` | stone (material) | sink/lavaproof | sink/fireproof |
-| `cobblestone_stepping_stones` | stone (material) | sink/lavaproof | sink/fireproof |
-| `cyan_upholstery` | fibre (mod_ruling) | sink/lavaproof | skim/burn |
-| `deepslate_lantern` | stone (material) | sink/lavaproof | sink/fireproof |
-| `deepslate_stepping_stones` | stone (material) | sink/lavaproof | sink/fireproof |
-| `gray_upholstery` | fibre (mod_ruling) | sink/lavaproof | skim/burn |
-| `green_upholstery` | fibre (mod_ruling) | sink/lavaproof | skim/burn |
-| `hammer` | metal (mod_ruling) | sink/lavaproof | sink/fireproof |
-| `light_blue_upholstery` | fibre (mod_ruling) | sink/lavaproof | skim/burn |
-| `light_gray_upholstery` | fibre (mod_ruling) | sink/lavaproof | skim/burn |
-| `lime_upholstery` | fibre (mod_ruling) | sink/lavaproof | skim/burn |
-| `magenta_upholstery` | fibre (mod_ruling) | sink/lavaproof | skim/burn |
-| `mossy_cobblestone_stepping_stones` | stone (material) | sink/lavaproof | sink/fireproof |
-| `mud_brick_stepping_stones` | stone (material) | sink/lavaproof | sink/fireproof |
-| `orange_upholstery` | fibre (mod_ruling) | sink/lavaproof | skim/burn |
-| `pink_upholstery` | fibre (mod_ruling) | sink/lavaproof | skim/burn |
-| `purple_upholstery` | fibre (mod_ruling) | sink/lavaproof | skim/burn |
-| `red_upholstery` | fibre (mod_ruling) | sink/lavaproof | skim/burn |
-| `stone_lantern` | stone (material) | sink/lavaproof | sink/fireproof |
-| `stone_stepping_stones` | stone (material) | sink/lavaproof | sink/fireproof |
-| `white_upholstery` | fibre (mod_ruling) | sink/lavaproof | skim/burn |
-| ... 1 more | | | |
+| `blacker_lotus` | foliage (mod_ruling) | float/lavaproof | skim/burn |
+| `brew_flask` | container (name) | sink/burn | sink/fireproof |
+| `brew_vial` | container (name) | sink/burn | sink/fireproof |
+| `dragonstone_block` | gem (override) | sink/fireproof | sink/lavaproof |
+| `mana_bottle` | food (tag) | sink/burn | float/burn |
+| `mana_diamond` | gem (override) | sink/fireproof | sink/lavaproof |
+| `mana_diamond_block` | gem (override) | sink/fireproof | sink/lavaproof |
+| `water_bowl` | wood (name) | sink/burn | float/burn |
 
-### createdeco (25)
+### hearthandharvest (20)
 
 | Item | Family (rung) | Now | Family says |
 |---|---|---|---|
-| `andesite_bars` | metal (material) | sink/lavaproof | sink/fireproof |
-| `andesite_bars_overlay` | metal (material) | sink/lavaproof | sink/fireproof |
-| `andesite_door` | metal (material) | sink/lavaproof | sink/fireproof |
-| `andesite_hull` | metal (material) | sink/lavaproof | sink/fireproof |
-| `andesite_support` | metal (material) | sink/lavaproof | sink/fireproof |
-| `andesite_trapdoor` | metal (material) | sink/lavaproof | sink/fireproof |
-| `brass_door` | metal (material) | sink/lavaproof | sink/fireproof |
-| `brass_hull` | metal (material) | sink/lavaproof | sink/fireproof |
-| `brass_trapdoor` | metal (material) | sink/lavaproof | sink/fireproof |
-| `cast_iron_block` | metal (material) | sink/lavaproof | sink/fireproof |
-| `cast_iron_door` | metal (material) | sink/lavaproof | sink/fireproof |
-| `cast_iron_hull` | metal (material) | sink/lavaproof | sink/fireproof |
-| `cast_iron_trapdoor` | metal (material) | sink/lavaproof | sink/fireproof |
-| `copper_door` | metal (material) | sink/lavaproof | sink/fireproof |
-| `copper_hull` | metal (material) | sink/lavaproof | sink/fireproof |
-| `copper_trapdoor` | metal (material) | sink/lavaproof | sink/fireproof |
-| `gold_hull` | metal (material) | sink/lavaproof | sink/fireproof |
-| `iron_hull` | metal (material) | sink/lavaproof | sink/fireproof |
-| `netherite_coin` | lavaproof_float (fire_resistant) | sink/lavaproof | float/lavaproof |
-| `netherite_coinstack` | lavaproof_float (fire_resistant) | sink/lavaproof | float/lavaproof |
-| `netherite_hull` | metal (material) | sink/lavaproof | sink/fireproof |
-| `netherite_support` | metal (material) | sink/lavaproof | sink/fireproof |
-| `zinc_door` | metal (material) | sink/lavaproof | sink/fireproof |
-| `zinc_hull` | metal (material) | sink/lavaproof | sink/fireproof |
-| `zinc_trapdoor` | metal (material) | sink/lavaproof | sink/fireproof |
+| `blueberry_juice` | container (tag) | sink/burn | sink/fireproof |
+| `blueberry_wine` | container (tag) | sink/burn | sink/fireproof |
+| `cherry_juice` | container (tag) | sink/burn | sink/fireproof |
+| `chocolate_milk_bottle` | container (tag) | sink/burn | sink/fireproof |
+| `diamond_cleaver` | lavaproof (gear_name) | sink/fireproof | sink/lavaproof |
+| `flint_cleaver` | stone (gear_name) | sink/burn | sink/fireproof |
+| `glow_berry_juice` | container (tag) | sink/burn | sink/fireproof |
+| `glow_berry_wine` | container (tag) | sink/burn | sink/fireproof |
+| `goat_milk_bottle` | container (tag) | sink/burn | sink/fireproof |
+| `goat_milk_bucket` | container (name) | sink/burn | sink/fireproof |
+| `golden_cleaver` | metal (gear_name) | sink/burn | sink/fireproof |
+| `iron_cleaver` | metal (gear_name) | sink/burn | sink/fireproof |
+| `lemon_wine` | container (tag) | sink/burn | sink/fireproof |
+| `melon_wine` | container (tag) | sink/burn | sink/fireproof |
+| `moonshine` | container (tag) | sink/burn | sink/fireproof |
+| `raspberry_juice` | container (tag) | sink/burn | sink/fireproof |
+| `raspberry_wine` | container (tag) | sink/burn | sink/fireproof |
+| `root_beer` | container (tag) | sink/burn | sink/fireproof |
+| `sweet_berry_juice` | container (tag) | sink/burn | sink/fireproof |
+| `sweet_berry_wine` | container (tag) | sink/burn | sink/fireproof |
 
-### creativeequipment (25)
+### hostiledelight (20)
 
 | Item | Family (rung) | Now | Family says |
 |---|---|---|---|
-| `air_brake` | lavaproof_float (mod_ruling) | sink/burn | float/lavaproof |
-| `black_stepstool` | wood (mod_ruling) | sink/burn | float/burn |
-| `blue_stepstool` | wood (mod_ruling) | sink/burn | float/burn |
-| `brown_stepstool` | wood (mod_ruling) | sink/burn | float/burn |
-| `cyan_stepstool` | wood (mod_ruling) | sink/burn | float/burn |
-| `dragon_shield` | lavaproof_float (fire_resistant) | sink/lavaproof | float/lavaproof |
-| `echo_axe` | lavaproof_float (fire_resistant) | sink/lavaproof | float/lavaproof |
-| `echo_hoe` | lavaproof_float (fire_resistant) | sink/lavaproof | float/lavaproof |
-| `echo_pickaxe` | lavaproof_float (fire_resistant) | sink/lavaproof | float/lavaproof |
-| `echo_shield` | lavaproof_float (fire_resistant) | sink/lavaproof | float/lavaproof |
-| `echo_shovel` | lavaproof_float (fire_resistant) | sink/lavaproof | float/lavaproof |
-| `felsic_shield` | lavaproof_float (fire_resistant) | sink/lavaproof | float/lavaproof |
-| `gray_stepstool` | wood (mod_ruling) | sink/burn | float/burn |
-| `green_stepstool` | wood (mod_ruling) | sink/burn | float/burn |
-| `light_blue_stepstool` | wood (mod_ruling) | sink/burn | float/burn |
-| `light_gray_stepstool` | wood (mod_ruling) | sink/burn | float/burn |
-| `lime_stepstool` | wood (mod_ruling) | sink/burn | float/burn |
-| `magenta_stepstool` | wood (mod_ruling) | sink/burn | float/burn |
-| `netherite_shield` | lavaproof_float (fire_resistant) | sink/lavaproof | float/lavaproof |
-| `orange_stepstool` | wood (mod_ruling) | sink/burn | float/burn |
-| `pink_stepstool` | wood (mod_ruling) | sink/burn | float/burn |
-| `purple_stepstool` | wood (mod_ruling) | sink/burn | float/burn |
-| `red_stepstool` | wood (mod_ruling) | sink/burn | float/burn |
-| `white_stepstool` | wood (mod_ruling) | sink/burn | float/burn |
-| `yellow_stepstool` | wood (mod_ruling) | sink/burn | float/burn |
+| `ardentsauce` | food (tag) | sink/burn | float/burn |
+| `aurorasoup` | food (tag) | sink/burn | float/burn |
+| `blazingale` | lavaproof_float (fire_resistant) | sink/lavaproof | float/lavaproof |
+| `bonegelatin` | food (tag) | sink/burn | float/burn |
+| `dragontonic` | container (tag) | sink/lavaproof | sink/fireproof |
+| `frozen_flesh` | food (edible) | sink/burn | float/burn |
+| `ghastblood` | food (tag) | sink/burn | float/burn |
+| `ghastbrew` | container (tag) | sink/burn | sink/fireproof |
+| `ghastpudding` | food (tag) | sink/burn | float/burn |
+| `ghasttentacle` | food (tag) | sink/burn | float/burn |
+| `glimmeringchowder` | food (tag) | sink/burn | float/burn |
+| `glowingsauce` | food (tag) | sink/burn | float/burn |
+| `guardiansoup` | food (tag) | sink/burn | float/burn |
+| `marinecocktale` | container (tag) | sink/burn | sink/fireproof |
+| `preparedseapickle` | food (edible) | sink/burn | float/burn |
+| `seacucumbertea` | container (tag) | sink/burn | sink/fireproof |
+| `silmesyrup` | food (tag) | sink/burn | float/burn |
+| `slimestew` | food (tag) | sink/burn | float/burn |
+| `soda` | container (tag) | sink/burn | sink/fireproof |
+| `sunsetade` | container (tag) | sink/burn | sink/fireproof |
 
-### handcrafted (21)
+### create (3)
 
 | Item | Family (rung) | Now | Family says |
 |---|---|---|---|
-| `andesite_corner_trim` | stone (material) | sink/lavaproof | sink/fireproof |
-| `andesite_pillar_trim` | stone (material) | sink/lavaproof | sink/fireproof |
-| `calcite_corner_trim` | stone (material) | sink/lavaproof | sink/fireproof |
-| `calcite_pillar_trim` | stone (material) | sink/lavaproof | sink/fireproof |
-| `deepslate_corner_trim` | stone (material) | sink/lavaproof | sink/fireproof |
-| `deepslate_pillar_trim` | stone (material) | sink/lavaproof | sink/fireproof |
-| `diorite_corner_trim` | stone (material) | sink/lavaproof | sink/fireproof |
-| `diorite_pillar_trim` | stone (material) | sink/lavaproof | sink/fireproof |
-| `dripstone_corner_trim` | stone (material) | sink/lavaproof | sink/fireproof |
-| `dripstone_pillar_trim` | stone (material) | sink/lavaproof | sink/fireproof |
-| `evoker_trophy` | stone (material) | sink/lavaproof | sink/fireproof |
-| `granite_corner_trim` | stone (material) | sink/lavaproof | sink/fireproof |
-| `granite_pillar_trim` | stone (material) | sink/lavaproof | sink/fireproof |
-| `oven` | stone (material) | sink/lavaproof | sink/fireproof |
-| `pillager_trophy` | stone (material) | sink/lavaproof | sink/fireproof |
-| `stone_corner_trim` | stone (material) | sink/lavaproof | sink/fireproof |
-| `stone_pillar_trim` | stone (material) | sink/lavaproof | sink/fireproof |
-| `terracotta_crockery_combo` | stone (material) | sink/lavaproof | sink/fireproof |
-| `terracotta_cup` | stone (material) | sink/lavaproof | sink/fireproof |
-| `vindicator_trophy` | stone (material) | sink/lavaproof | sink/fireproof |
-| `witch_trophy` | stone (material) | sink/lavaproof | sink/fireproof |
+| `builders_tea` | container (override) | sink/burn | sink/fireproof |
+| `experience_nugget` | metal (tag) | sink/lavaproof | sink/fireproof |
+| `refined_radiance` | metal (tag) | sink/lavaproof | sink/fireproof |
 
-### waystones (22)
-
-| Item | Family (rung) | Now | Family says |
-|---|---|---|---|
-| `black_sharestone` | stone (material) | sink/lavaproof | sink/fireproof |
-| `blue_sharestone` | stone (material) | sink/lavaproof | sink/fireproof |
-| `brown_sharestone` | stone (material) | sink/lavaproof | sink/fireproof |
-| `cyan_sharestone` | stone (material) | sink/lavaproof | sink/fireproof |
-| `gray_sharestone` | stone (material) | sink/lavaproof | sink/fireproof |
-| `green_sharestone` | stone (material) | sink/lavaproof | sink/fireproof |
-| `light_blue_sharestone` | stone (material) | sink/lavaproof | sink/fireproof |
-| `light_gray_sharestone` | stone (material) | sink/lavaproof | sink/fireproof |
-| `lime_sharestone` | stone (material) | sink/lavaproof | sink/fireproof |
-| `magenta_sharestone` | stone (material) | sink/lavaproof | sink/fireproof |
-| `mossy_waystone` | stone (material) | sink/lavaproof | sink/fireproof |
-| `orange_sharestone` | stone (material) | sink/lavaproof | sink/fireproof |
-| `pink_sharestone` | stone (material) | sink/lavaproof | sink/fireproof |
-| `portstone` | stone (material) | sink/lavaproof | sink/fireproof |
-| `purple_sharestone` | stone (material) | sink/lavaproof | sink/fireproof |
-| `red_sharestone` | stone (material) | sink/lavaproof | sink/fireproof |
-| `sandy_waystone` | stone (material) | sink/lavaproof | sink/fireproof |
-| `sharestone` | stone (material) | sink/lavaproof | sink/fireproof |
-| `warp_stone` | stone (name) | sink/lavaproof | sink/fireproof |
-| `waystone` | stone (material) | sink/lavaproof | sink/fireproof |
-| `white_sharestone` | stone (material) | sink/lavaproof | sink/fireproof |
-| `yellow_sharestone` | stone (material) | sink/lavaproof | sink/fireproof |
-
-### oldguns (22)
-
-| Item | Family (rung) | Now | Family says |
-|---|---|---|---|
-| `fuse` | fibre (mod_ruling) | sink/fireproof | skim/burn |
-| `gunners_quadrant` | wood (mod_ruling) | sink/fireproof | float/burn |
-| `large_stone_barrel` | stone (name) | sink/lavaproof | sink/fireproof |
-| `large_stone_birdshot` | stone (name) | sink/lavaproof | sink/fireproof |
-| `large_stone_flared_barrel` | stone (name) | sink/lavaproof | sink/fireproof |
-| `large_stone_musket_ball` | stone (name) | sink/lavaproof | sink/fireproof |
-| `large_stone_musket_ball_low_grade_paper_cartridge` | stone (name) | sink/lavaproof | sink/fireproof |
-| `large_stone_musket_ball_medium_grade_paper_cartridge` | stone (name) | sink/lavaproof | sink/fireproof |
-| `long_match` | fibre (mod_ruling) | sink/fireproof | skim/burn |
-| `medium_stone_barrel` | stone (name) | sink/lavaproof | sink/fireproof |
-| `medium_stone_birdshot` | stone (name) | sink/lavaproof | sink/fireproof |
-| `medium_stone_flared_barrel` | stone (name) | sink/lavaproof | sink/fireproof |
-| `medium_stone_musket_ball` | stone (name) | sink/lavaproof | sink/fireproof |
-| `medium_stone_musket_ball_low_grade_paper_cartridge` | stone (name) | sink/lavaproof | sink/fireproof |
-| `medium_stone_musket_ball_medium_grade_paper_cartridge` | stone (name) | sink/lavaproof | sink/fireproof |
-| `small_stone_barrel` | stone (name) | sink/lavaproof | sink/fireproof |
-| `small_stone_birdshot` | stone (name) | sink/lavaproof | sink/fireproof |
-| `small_stone_flared_barrel` | stone (name) | sink/lavaproof | sink/fireproof |
-| `small_stone_musket_ball` | stone (name) | sink/lavaproof | sink/fireproof |
-| `small_stone_musket_ball_low_grade_paper_cartridge` | stone (name) | sink/lavaproof | sink/fireproof |
-| `small_stone_musket_ball_medium_grade_paper_cartridge` | stone (name) | sink/lavaproof | sink/fireproof |
-| `tiny_stone_barrel` | stone (name) | sink/lavaproof | sink/fireproof |
-
-### railways (20)
+### railways (18)
 
 | Item | Family (rung) | Now | Family says |
 |---|---|---|---|
@@ -2096,8 +1500,6 @@ the family is wrong for the item or the tag is. At most 25 per mod.
 | `track_create_dd_spirit` | metal (material) | sink/burn | sink/fireproof |
 | `track_create_dd_spirit_narrow` | metal (material) | sink/burn | sink/fireproof |
 | `track_create_dd_spirit_wide` | metal (material) | sink/burn | sink/fireproof |
-| `track_incomplete_create_andesite_narrow` | stone (name) | sink/lavaproof | sink/fireproof |
-| `track_incomplete_create_andesite_wide` | stone (name) | sink/lavaproof | sink/fireproof |
 | `track_incomplete_create_dd_rose` | metal (name) | sink/burn | sink/fireproof |
 | `track_incomplete_create_dd_rose_narrow` | metal (name) | sink/burn | sink/fireproof |
 | `track_incomplete_create_dd_rose_wide` | metal (name) | sink/burn | sink/fireproof |
@@ -2108,117 +1510,87 @@ the family is wrong for the item or the tag is. At most 25 per mod.
 | `track_incomplete_create_dd_spirit_narrow` | metal (name) | sink/burn | sink/fireproof |
 | `track_incomplete_create_dd_spirit_wide` | metal (name) | sink/burn | sink/fireproof |
 
-### alexsabnormalities (21)
+### brewinandchewin (19)
 
 | Item | Family (rung) | Now | Family says |
 |---|---|---|---|
-| `bone_serpent_tooth_block` | stone (material) | sink/lavaproof | sink/fireproof |
-| `bone_serpent_tooth_door` | stone (material) | sink/lavaproof | sink/fireproof |
-| `bone_serpent_tooth_trapdoor` | stone (material) | sink/lavaproof | sink/fireproof |
-| `cachalot_whale_tooth_block` | organic (R27) | sink/lavaproof | float/burn |
-| `cachalot_whale_tooth_door` | stone (material) | sink/lavaproof | sink/fireproof |
-| `cachalot_whale_tooth_trapdoor` | stone (material) | sink/lavaproof | sink/fireproof |
-| `chiseled_crocodile_scute_shingles` | stone (material) | sink/lavaproof | sink/fireproof |
-| `chiseled_spiked_scute_shingles` | stone (material) | sink/lavaproof | sink/fireproof |
-| `crocodile_scute_block` | organic (R27) | sink/lavaproof | float/burn |
-| `crocodile_scute_shingle_slab` | stone (material) | sink/lavaproof | sink/fireproof |
-| `crocodile_scute_shingle_stairs` | stone (material) | sink/lavaproof | sink/fireproof |
-| `crocodile_scute_shingle_wall` | stone (material) | sink/lavaproof | sink/fireproof |
-| `crocodile_scute_shingles` | stone (material) | sink/lavaproof | sink/fireproof |
-| `shark_tooth_block` | organic (R27) | sink/lavaproof | float/burn |
-| `shark_tooth_door` | stone (material) | sink/lavaproof | sink/fireproof |
-| `shark_tooth_trapdoor` | stone (material) | sink/lavaproof | sink/fireproof |
-| `spiked_scute_block` | organic (R27) | sink/lavaproof | float/burn |
-| `spiked_scute_shingle_slab` | stone (material) | sink/lavaproof | sink/fireproof |
-| `spiked_scute_shingle_stairs` | stone (material) | sink/lavaproof | sink/fireproof |
-| `spiked_scute_shingle_wall` | stone (material) | sink/lavaproof | sink/fireproof |
-| `spiked_scute_shingles` | stone (material) | sink/lavaproof | sink/fireproof |
+| `beer` | container (tag) | sink/burn | sink/fireproof |
+| `bloody_mary` | container (tag) | sink/burn | sink/fireproof |
+| `dread_nog` | container (tag) | sink/burn | sink/fireproof |
+| `egg_grog` | container (tag) | sink/burn | sink/fireproof |
+| `glittering_grenadine` | container (tag) | sink/burn | sink/fireproof |
+| `kimchi` | food (edible) | sink/burn | float/burn |
+| `kippers` | food (edible) | sink/burn | float/burn |
+| `kombucha` | container (tag) | sink/burn | sink/fireproof |
+| `mead` | container (tag) | sink/burn | sink/fireproof |
+| `pale_jane` | container (tag) | sink/burn | sink/fireproof |
+| `pickled_pickles` | food (edible) | sink/burn | float/burn |
+| `red_rum` | container (tag) | sink/burn | sink/fireproof |
+| `rice_wine` | container (tag) | sink/burn | sink/fireproof |
+| `saccharine_rum` | container (tag) | sink/burn | sink/fireproof |
+| `salty_folly` | container (tag) | sink/burn | sink/fireproof |
+| `steel_toe_stout` | container (tag) | sink/burn | sink/fireproof |
+| `strongroot_ale` | container (tag) | sink/burn | sink/fireproof |
+| `vodka` | container (tag) | sink/burn | sink/fireproof |
+| `withering_dross` | container (tag) | sink/burn | sink/fireproof |
 
-### dragonloot (15)
+### goldenfood (19)
 
 | Item | Family (rung) | Now | Family says |
 |---|---|---|---|
-| `dragon_axe` | lavaproof_float (fire_resistant) | sink/lavaproof | float/lavaproof |
-| `dragon_boots` | lavaproof_float (fire_resistant) | sink/lavaproof | float/lavaproof |
-| `dragon_bow` | lavaproof_float (fire_resistant) | sink/lavaproof | float/lavaproof |
-| `dragon_chestplate` | lavaproof_float (fire_resistant) | sink/lavaproof | float/lavaproof |
-| `dragon_crossbow` | lavaproof_float (fire_resistant) | sink/lavaproof | float/lavaproof |
-| `dragon_helmet` | lavaproof_float (fire_resistant) | sink/lavaproof | float/lavaproof |
-| `dragon_hoe` | lavaproof_float (fire_resistant) | sink/lavaproof | float/lavaproof |
-| `dragon_horse_armor` | lavaproof_float (fire_resistant) | sink/lavaproof | float/lavaproof |
-| `dragon_leggings` | lavaproof_float (fire_resistant) | sink/lavaproof | float/lavaproof |
-| `dragon_pickaxe` | lavaproof_float (fire_resistant) | sink/lavaproof | float/lavaproof |
-| `dragon_scale` | lavaproof_float (fire_resistant) | sink/lavaproof | float/lavaproof |
-| `dragon_shovel` | lavaproof_float (fire_resistant) | sink/lavaproof | float/lavaproof |
-| `dragon_sword` | lavaproof_float (fire_resistant) | sink/lavaproof | float/lavaproof |
-| `dragon_trident` | lavaproof_float (fire_resistant) | sink/lavaproof | float/lavaproof |
-| `upgraded_dragon_chestplate` | lavaproof_float (fire_resistant) | sink/lavaproof | float/lavaproof |
+| `enchanted_golden_baked_potato` | food (tag) | float/lavaproof | float/burn |
+| `enchanted_golden_beetroot` | food (tag) | float/lavaproof | float/burn |
+| `enchanted_golden_bread` | food (tag) | float/lavaproof | float/burn |
+| `enchanted_golden_cake` | fibre (material) | float/lavaproof | skim/burn |
+| `enchanted_golden_carrot` | food (tag) | float/lavaproof | float/burn |
+| `enchanted_golden_chorus_fruit` | food (tag) | float/lavaproof | float/burn |
+| `enchanted_golden_cooked_beef` | food (tag) | float/lavaproof | float/burn |
+| `enchanted_golden_cooked_chicken` | food (tag) | float/lavaproof | float/burn |
+| `enchanted_golden_cooked_cod` | food (tag) | float/lavaproof | float/burn |
+| `enchanted_golden_cooked_mutton` | food (tag) | float/lavaproof | float/burn |
+| `enchanted_golden_cooked_porkchop` | food (tag) | float/lavaproof | float/burn |
+| `enchanted_golden_cooked_rabbit` | food (tag) | float/lavaproof | float/burn |
+| `enchanted_golden_cooked_salmon` | food (tag) | float/lavaproof | float/burn |
+| `enchanted_golden_cookie` | food (tag) | float/lavaproof | float/burn |
+| `enchanted_golden_dried_kelp` | food (tag) | float/lavaproof | float/burn |
+| `enchanted_golden_glow_berries` | food (tag) | float/lavaproof | float/burn |
+| `enchanted_golden_melon_slice` | food (tag) | float/lavaproof | float/burn |
+| `enchanted_golden_pumpkin_pie` | food (ruling) | float/lavaproof | float/burn |
+| `enchanted_golden_sweet_berries` | food (tag) | float/lavaproof | float/burn |
 
-### itemfilters (15)
-
-| Item | Family (rung) | Now | Family says |
-|---|---|---|---|
-| `always_false` | fibre (mod_ruling) | sink/fireproof | skim/burn |
-| `always_true` | fibre (mod_ruling) | sink/fireproof | skim/burn |
-| `and` | fibre (mod_ruling) | sink/fireproof | skim/burn |
-| `block` | fibre (mod_ruling) | sink/fireproof | skim/burn |
-| `custom` | fibre (mod_ruling) | sink/fireproof | skim/burn |
-| `damage` | fibre (mod_ruling) | sink/fireproof | skim/burn |
-| `id_regex` | fibre (mod_ruling) | sink/fireproof | skim/burn |
-| `item_group` | fibre (mod_ruling) | sink/fireproof | skim/burn |
-| `max_count` | fibre (mod_ruling) | sink/fireproof | skim/burn |
-| `mod` | fibre (mod_ruling) | sink/fireproof | skim/burn |
-| `not` | fibre (mod_ruling) | sink/fireproof | skim/burn |
-| `or` | fibre (mod_ruling) | sink/fireproof | skim/burn |
-| `strong_nbt` | fibre (mod_ruling) | sink/fireproof | skim/burn |
-| `weak_nbt` | fibre (mod_ruling) | sink/fireproof | skim/burn |
-| `xor` | fibre (mod_ruling) | sink/fireproof | skim/burn |
-
-### pneumaticcraft (15)
+### supplementaries (9)
 
 | Item | Family (rung) | Now | Family says |
 |---|---|---|---|
-| `bandage` | fibre (mod_ruling) | sink/fireproof | skim/burn |
-| `chips` | food (edible) | sink/burn | float/burn |
-| `cod_n_chips` | food (edible) | sink/burn | float/burn |
-| `compressed_stone` | stone (tag) | sink/lavaproof | sink/fireproof |
-| `compressed_stone_slab` | stone (material) | sink/lavaproof | sink/fireproof |
-| `crop_support` | wood (mod_ruling) | sink/fireproof | float/burn |
-| `raw_salmon_tempura` | organic (name) | sink/burn | float/burn |
-| `redstone_module` | stone (name) | sink/lavaproof | sink/fireproof |
-| `reinforced_stone` | stone (tag) | sink/lavaproof | sink/fireproof |
-| `reinforced_stone_slab` | stone (material) | sink/lavaproof | sink/fireproof |
-| `salmon_tempura` | organic (edible+name) | sink/burn | float/burn |
-| `smart_chest` | stone (material) | sink/lavaproof | sink/fireproof |
-| `sourdough` | food (mod_ruling) | sink/fireproof | float/burn |
-| `spawner_core` | lavaproof (mod_ruling) | sink/fireproof | sink/lavaproof |
-| `stone_base` | stone (name) | sink/lavaproof | sink/fireproof |
+| `bomb_blue` | explosive (ruling) | sink/lavaproof | sink/burn |
+| `create_dd/hanging_sign_rose` | wood (material) | sink/burn | float/burn |
+| `create_dd/hanging_sign_rubber` | wood (material) | sink/burn | float/burn |
+| `create_dd/hanging_sign_spirit` | wood (material) | sink/burn | float/burn |
+| `create_dd/sign_post_rose` | wood (name) | sink/burn | float/burn |
+| `create_dd/sign_post_rubber` | wood (name) | sink/burn | float/burn |
+| `create_dd/sign_post_spirit` | wood (name) | sink/burn | float/burn |
+| `upgrade_aquatic/hanging_sign_river` | wood (material) | sink/burn | float/burn |
+| `upgrade_aquatic/sign_post_river` | machine (name) | sink/burn | sink/fireproof |
 
-### dustrial_decor (2)
+### ae2 (15)
 
 | Item | Family (rung) | Now | Family says |
 |---|---|---|---|
-| `cinder_block` | stone (material) | sink/lavaproof | sink/fireproof |
-| `polished_cinder_block` | stone (material) | sink/lavaproof | sink/fireproof |
-
-### exposure_expanded (14)
-
-| Item | Family (rung) | Now | Family says |
-|---|---|---|---|
-| `c64_film` | fibre (mod_ruling) | sink/fireproof | skim/burn |
-| `cga_film` | fibre (mod_ruling) | sink/fireproof | skim/burn |
-| `gameboy_film` | fibre (mod_ruling) | sink/fireproof | skim/burn |
-| `hicap_black_and_white_film` | fibre (mod_ruling) | sink/fireproof | skim/burn |
-| `hicap_color_film` | fibre (mod_ruling) | sink/fireproof | skim/burn |
-| `hires_black_and_white_film` | fibre (mod_ruling) | sink/fireproof | skim/burn |
-| `hires_color_film` | fibre (mod_ruling) | sink/fireproof | skim/burn |
-| `instant_c64_slide` | fibre (mod_ruling) | sink/fireproof | skim/burn |
-| `instant_cga_slide` | fibre (mod_ruling) | sink/fireproof | skim/burn |
-| `instant_gameboy_slide` | fibre (mod_ruling) | sink/fireproof | skim/burn |
-| `instant_hires_black_and_white_slide` | fibre (mod_ruling) | sink/fireproof | skim/burn |
-| `instant_hires_color_slide` | fibre (mod_ruling) | sink/fireproof | skim/burn |
-| `instant_nes_slide` | fibre (mod_ruling) | sink/fireproof | skim/burn |
-| `nes_film` | fibre (mod_ruling) | sink/fireproof | skim/burn |
+| `certus_quartz_axe` | crystal (gear_name) | sink/burn | sink/fireproof |
+| `certus_quartz_crystal` | gem (override) | sink/fireproof | sink/lavaproof |
+| `certus_quartz_hoe` | crystal (gear_name) | sink/burn | sink/fireproof |
+| `certus_quartz_pickaxe` | crystal (gear_name) | sink/burn | sink/fireproof |
+| `certus_quartz_shovel` | crystal (gear_name) | sink/burn | sink/fireproof |
+| `certus_quartz_sword` | crystal (gear_name) | sink/burn | sink/fireproof |
+| `charged_certus_quartz_crystal` | gem (override) | sink/fireproof | sink/lavaproof |
+| `fluix_axe` | crystal (gear_name) | sink/lavaproof | sink/fireproof |
+| `fluix_block` | gem (override) | sink/fireproof | sink/lavaproof |
+| `fluix_crystal` | gem (override) | sink/fireproof | sink/lavaproof |
+| `fluix_hoe` | crystal (gear_name) | sink/lavaproof | sink/fireproof |
+| `fluix_pearl` | gem (override) | sink/fireproof | sink/lavaproof |
+| `fluix_pickaxe` | crystal (gear_name) | sink/lavaproof | sink/fireproof |
+| `fluix_shovel` | crystal (gear_name) | sink/lavaproof | sink/fireproof |
+| `fluix_sword` | crystal (gear_name) | sink/lavaproof | sink/fireproof |
 
 ### vintagedelight (13)
 
@@ -2227,191 +1599,104 @@ the family is wrong for the item or the tag is. At most 25 per mod.
 | `apple_sauce_bottle` | container (edible+name) | sink/burn | sink/fireproof |
 | `glow_berry_jam_bottle` | container (edible+name) | sink/burn | sink/fireproof |
 | `nut_mash_bottle` | container (edible+name) | sink/burn | sink/fireproof |
+| `nut_milk_bottle` | container (tag) | sink/burn | sink/fireproof |
+| `nut_milk_jar` | container (tag) | sink/burn | sink/fireproof |
 | `pepper_jam_bottle` | container (edible+name) | sink/burn | sink/fireproof |
 | `relish_bottle` | container (edible+name) | sink/burn | sink/fireproof |
 | `salt_block` | earth (material) | sink/burn | sink/fireproof |
 | `salt_bucket` | container (name) | sink/burn | sink/fireproof |
-| `salt_pillar` | stone (material) | sink/lavaproof | sink/fireproof |
 | `salted_cod` | organic (edible+name) | sink/burn | float/burn |
 | `salted_salmon` | organic (edible+name) | sink/burn | float/burn |
-| `smooth_salt_block` | stone (material) | sink/lavaproof | sink/fireproof |
 | `sweet_berry_jam_bottle` | container (edible+name) | sink/burn | sink/fireproof |
 | `vinegar_bottle` | container (edible+name) | sink/burn | sink/fireproof |
 
-### exposure (6)
+### create_things_and_misc (4)
 
 | Item | Family (rung) | Now | Family says |
 |---|---|---|---|
-| `black_and_white_film` | fibre (mod_ruling) | sink/fireproof | skim/burn |
-| `color_film` | fibre (mod_ruling) | sink/fireproof | skim/burn |
-| `developed_black_and_white_film` | fibre (mod_ruling) | sink/fireproof | skim/burn |
-| `developed_color_film` | fibre (mod_ruling) | sink/fireproof | skim/burn |
-| `high_sensitivity_black_and_white_film` | fibre (mod_ruling) | sink/fireproof | skim/burn |
-| `high_sensitivity_color_film` | fibre (mod_ruling) | sink/fireproof | skim/burn |
+| `copper_knife` | metal (gear_name) | sink/burn | sink/fireproof |
+| `experience_sheet` | fibre (name) | float/lavaproof | skim/burn |
+| `mending_rune` | masonry (name) | sink/lavaproof | sink/fireproof |
+| `slime_cake` | food (name) | sink/burn | float/burn |
 
-### computercraft (8)
+### creativeengineering (9)
 
 | Item | Family (rung) | Now | Family says |
 |---|---|---|---|
-| `computer_command` | stone (material) | sink/lavaproof | sink/fireproof |
-| `speaker` | stone (material) | sink/lavaproof | sink/fireproof |
-| `turtle_advanced` | stone (material) | sink/lavaproof | sink/fireproof |
-| `turtle_normal` | stone (material) | sink/lavaproof | sink/fireproof |
-| `wired_modem` | stone (material) | sink/lavaproof | sink/fireproof |
-| `wired_modem_full` | stone (material) | sink/lavaproof | sink/fireproof |
-| `wireless_modem_advanced` | stone (material) | sink/lavaproof | sink/fireproof |
-| `wireless_modem_normal` | stone (material) | sink/lavaproof | sink/fireproof |
+| `insulated_bars` | metal (material) | sink/burn | sink/fireproof |
+| `insulated_block` | metal (material) | sink/burn | sink/fireproof |
+| `insulated_door` | metal (material) | sink/burn | sink/fireproof |
+| `insulated_fence` | metal (material) | sink/burn | sink/fireproof |
+| `insulated_fence_gate` | metal (material) | sink/burn | sink/fireproof |
+| `insulated_trapdoor` | metal (material) | sink/burn | sink/fireproof |
+| `pylon_hv` | metal (material) | sink/burn | sink/fireproof |
+| `pylon_lv` | metal (material) | sink/burn | sink/fireproof |
+| `pylon_mv` | metal (material) | sink/burn | sink/fireproof |
 
-### immersive_armors (12)
-
-| Item | Family (rung) | Now | Family says |
-|---|---|---|---|
-| `divine_boots` | lavaproof (mod_ruling) | sink/fireproof | sink/lavaproof |
-| `divine_chestplate` | lavaproof (mod_ruling) | sink/fireproof | sink/lavaproof |
-| `divine_helmet` | lavaproof (mod_ruling) | sink/fireproof | sink/lavaproof |
-| `divine_leggings` | lavaproof (mod_ruling) | sink/fireproof | sink/lavaproof |
-| `robe_boots` | fibre (mod_ruling) | sink/fireproof | skim/burn |
-| `robe_chestplate` | fibre (mod_ruling) | sink/fireproof | skim/burn |
-| `robe_helmet` | fibre (mod_ruling) | sink/fireproof | skim/burn |
-| `robe_leggings` | fibre (mod_ruling) | sink/fireproof | skim/burn |
-| `wither_boots` | lavaproof (mod_ruling) | sink/fireproof | sink/lavaproof |
-| `wither_chestplate` | lavaproof (mod_ruling) | sink/fireproof | sink/lavaproof |
-| `wither_helmet` | lavaproof (mod_ruling) | sink/fireproof | sink/lavaproof |
-| `wither_leggings` | lavaproof (mod_ruling) | sink/fireproof | sink/lavaproof |
-
-### storagedrawers (7)
+### farmersdelight (9)
 
 | Item | Family (rung) | Now | Family says |
 |---|---|---|---|
-| `compacting_drawers_3` | stone (material) | sink/lavaproof | sink/fireproof |
-| `keybutton_concealment` | stone (material) | sink/lavaproof | sink/fireproof |
-| `keybutton_drawer` | stone (material) | sink/lavaproof | sink/fireproof |
-| `keybutton_quantify` | stone (material) | sink/lavaproof | sink/fireproof |
-| `max_redstone_upgrade` | stone (name) | sink/lavaproof | sink/fireproof |
-| `min_redstone_upgrade` | stone (name) | sink/lavaproof | sink/fireproof |
-| `redstone_upgrade` | stone (name) | sink/lavaproof | sink/fireproof |
+| `apple_cider` | container (tag) | sink/burn | sink/fireproof |
+| `bone_broth` | food (tag) | sink/burn | float/burn |
+| `diamond_knife` | lavaproof (gear_name) | sink/fireproof | sink/lavaproof |
+| `flint_knife` | stone (gear_name) | sink/burn | sink/fireproof |
+| `golden_knife` | metal (gear_name) | sink/burn | sink/fireproof |
+| `hot_cocoa` | container (tag) | sink/burn | sink/fireproof |
+| `iron_knife` | metal (gear_name) | sink/burn | sink/fireproof |
+| `melon_juice` | produce (name) | sink/burn | float/burn |
+| `milk_bottle` | container (tag) | sink/burn | sink/fireproof |
 
-### create_compressed (11)
-
-| Item | Family (rung) | Now | Family says |
-|---|---|---|---|
-| `crushed_aluminium_pile` | stone (material) | sink/lavaproof | sink/fireproof |
-| `crushed_copper_pile` | stone (material) | sink/lavaproof | sink/fireproof |
-| `crushed_gold_pile` | stone (material) | sink/lavaproof | sink/fireproof |
-| `crushed_iron_pile` | stone (material) | sink/lavaproof | sink/fireproof |
-| `crushed_lead_pile` | stone (material) | sink/lavaproof | sink/fireproof |
-| `crushed_nickel_pile` | stone (material) | sink/lavaproof | sink/fireproof |
-| `crushed_silver_pile` | stone (material) | sink/lavaproof | sink/fireproof |
-| `crushed_uranium_pile` | stone (material) | sink/lavaproof | sink/fireproof |
-| `crushed_zinc_pile` | stone (material) | sink/lavaproof | sink/fireproof |
-| `dough_block` | food (R27) | sink/fireproof | float/burn |
-| `sturdy_sheet_block` | metal (material) | sink/lavaproof | sink/fireproof |
-
-### farmersrespite (8)
+### rusticdelight (10)
 
 | Item | Family (rung) | Now | Family says |
 |---|---|---|---|
-| `coffee` | food (edible) | sink/burn | float/burn |
-| `coffee_beans` | foliage (material) | sink/burn | skim/burn |
-| `coffee_beans_sack` | packed (material+R13) | sink/burn | float/burn |
-| `coffee_berries` | produce (edible+name) | sink/burn | float/burn |
-| `long_coffee` | food (edible) | sink/burn | float/burn |
-| `strong_coffee` | food (edible) | sink/burn | float/burn |
-| `strong_hot_cocoa` | container (tag) | float/burn | sink/fireproof |
-| `wild_coffee_bush` | foliage (material) | sink/burn | skim/burn |
+| `cherry_blossom_coffee` | food (override) | sink/burn | float/burn |
+| `chocolate_coffee` | food (override) | sink/burn | float/burn |
+| `coffee` | food (override) | sink/burn | float/burn |
+| `cooking_oil` | food (tag) | sink/burn | float/burn |
+| `dark_coffee` | food (override) | sink/burn | float/burn |
+| `honey_coffee` | food (override) | sink/burn | float/burn |
+| `milk_coffee` | food (override) | sink/burn | float/burn |
+| `pumpkin_coffee` | food (override) | sink/burn | float/burn |
+| `syrup` | container (tag) | sink/burn | sink/fireproof |
+| `syrup_coffee` | food (override) | sink/burn | float/burn |
 
-### immersivepetroleum (4)
-
-| Item | Family (rung) | Now | Family says |
-|---|---|---|---|
-| `asphalt` | stone (material) | sink/lavaproof | sink/fireproof |
-| `asphalt_slab` | stone (material) | sink/lavaproof | sink/fireproof |
-| `asphalt_stair` | stone (material) | sink/lavaproof | sink/fireproof |
-| `petcoke_block` | stone (material) | sink/lavaproof | sink/fireproof |
-
-### tempad (5)
+### cozys-improved-cats (5)
 
 | Item | Family (rung) | Now | Family says |
 |---|---|---|---|
-| `chronomark` | stone (material) | sink/lavaproof | sink/fireproof |
-| `metronome` | stone (material) | sink/lavaproof | sink/fireproof |
-| `timedoor_marker` | stone (material) | sink/lavaproof | sink/fireproof |
-| `timedoor_projector` | stone (material) | sink/lavaproof | sink/fireproof |
-| `workstation` | stone (material) | sink/lavaproof | sink/fireproof |
+| `ancient_cod` | organic (edible+name) | sink/lavaproof | float/burn |
+| `ancient_cooked_cod` | food (edible) | sink/lavaproof | float/burn |
+| `ancient_cooked_salmon` | food (edible) | sink/lavaproof | float/burn |
+| `ancient_salmon` | organic (edible+name) | sink/lavaproof | float/burn |
+| `training_string` | fibre (name) | float/lavaproof | skim/burn |
 
-### create_things_and_misc (3)
-
-| Item | Family (rung) | Now | Family says |
-|---|---|---|---|
-| `empty_card` | lavaproof_float (fire_resistant) | sink/lavaproof | float/lavaproof |
-| `train_buffer` | metal (material) | sink/lavaproof | sink/fireproof |
-| `train_stop` | stone (material) | sink/lavaproof | sink/fireproof |
-
-### felsic_gear (10)
+### ends_delight (8)
 
 | Item | Family (rung) | Now | Family says |
 |---|---|---|---|
-| `felsic_axe` | lavaproof_float (fire_resistant) | sink/lavaproof | float/lavaproof |
-| `felsic_block` | stone (material) | sink/lavaproof | sink/fireproof |
-| `felsic_boots` | lavaproof_float (fire_resistant) | sink/lavaproof | float/lavaproof |
-| `felsic_chestplate` | lavaproof_float (fire_resistant) | sink/lavaproof | float/lavaproof |
-| `felsic_helmet` | lavaproof_float (fire_resistant) | sink/lavaproof | float/lavaproof |
-| `felsic_hoe` | lavaproof_float (fire_resistant) | sink/lavaproof | float/lavaproof |
-| `felsic_leggings` | lavaproof_float (fire_resistant) | sink/lavaproof | float/lavaproof |
-| `felsic_pickaxe` | lavaproof_float (fire_resistant) | sink/lavaproof | float/lavaproof |
-| `felsic_shovel` | lavaproof_float (fire_resistant) | sink/lavaproof | float/lavaproof |
-| `felsic_sword` | lavaproof_float (fire_resistant) | sink/lavaproof | float/lavaproof |
+| `bubble_tea` | container (tag) | sink/burn | sink/fireproof |
+| `chorus_flower_tea` | container (tag) | sink/burn | sink/fireproof |
+| `chorus_fruit_milk_tea` | container (tag) | sink/burn | sink/fireproof |
+| `chorus_fruit_wine` | container (tag) | sink/burn | sink/fireproof |
+| `dragon_breath_soda` | container (tag) | sink/burn | sink/fireproof |
+| `end_stone_knife` | stone (gear_name) | sink/burn | sink/fireproof |
+| `shulker_meat` | organic (edible+name) | sink/burn | float/burn |
+| `shulker_meat_slice` | food (edible) | sink/burn | float/burn |
 
-### sculktransporting (3)
+### neapolitan (8)
 
 | Item | Family (rung) | Now | Family says |
 |---|---|---|---|
-| `sculk_emitter` | sculk (material) | float/burn | float/fireproof |
-| `sculk_receiver` | sculk (material) | float/burn | float/fireproof |
-| `sculk_transmitter` | sculk (material) | float/burn | float/fireproof |
-
-### vintageimprovements (10)
-
-| Item | Family (rung) | Now | Family says |
-|---|---|---|---|
-| `belt_grinder` | stone (material) | sink/lavaproof | sink/fireproof |
-| `centrifuge` | stone (material) | sink/lavaproof | sink/fireproof |
-| `helve_hammer` | stone (material) | sink/lavaproof | sink/fireproof |
-| `incomplete_redstone_module` | stone (name) | sink/lavaproof | sink/fireproof |
-| `laser` | stone (material) | sink/lavaproof | sink/fireproof |
-| `lathe` | stone (material) | sink/lavaproof | sink/fireproof |
-| `netherite_sheet` | lavaproof_float (fire_resistant) | sink/lavaproof | float/lavaproof |
-| `redstone_module` | stone (name) | sink/lavaproof | sink/fireproof |
-| `vacuum_chamber` | stone (material) | sink/lavaproof | sink/fireproof |
-| `vibrating_table` | stone (material) | sink/lavaproof | sink/fireproof |
-
-### engineersdecor (9)
-
-| Item | Family (rung) | Now | Family says |
-|---|---|---|---|
-| `dark_shingle_roof` | stone (material) | sink/lavaproof | sink/fireproof |
-| `dark_shingle_roof_block` | stone (material) | sink/lavaproof | sink/fireproof |
-| `dark_shingle_roof_chimney` | stone (material) | sink/lavaproof | sink/fireproof |
-| `dark_shingle_roof_chimneytrunk` | stone (material) | sink/lavaproof | sink/fireproof |
-| `dark_shingle_roof_metallized` | stone (material) | sink/lavaproof | sink/fireproof |
-| `dark_shingle_roof_skylight` | stone (material) | sink/lavaproof | sink/fireproof |
-| `dark_shingle_roof_slab` | stone (material) | sink/lavaproof | sink/fireproof |
-| `dark_shingle_roof_slabslice` | stone (material) | sink/lavaproof | sink/fireproof |
-| `dark_shingle_roof_wireconduit` | stone (material) | sink/lavaproof | sink/fireproof |
-
-### fantasyfurniture (9)
-
-| Item | Family (rung) | Now | Family says |
-|---|---|---|---|
-| `bone/skeleton/oven` | stone (material) | sink/lavaproof | sink/fireproof |
-| `bone/wither/oven` | stone (material) | sink/lavaproof | sink/fireproof |
-| `decorations/brewing_cauldron` | stone (material) | sink/lavaproof | sink/fireproof |
-| `decorations/gravestone` | stone (material) | sink/lavaproof | sink/fireproof |
-| `dunmer/oven` | stone (material) | sink/lavaproof | sink/fireproof |
-| `necrolord/oven` | stone (material) | sink/lavaproof | sink/fireproof |
-| `nordic/oven` | stone (material) | sink/lavaproof | sink/fireproof |
-| `royal/oven` | stone (material) | sink/lavaproof | sink/fireproof |
-| `venthyr/oven` | stone (material) | sink/lavaproof | sink/fireproof |
+| `adzuki_milkshake` | container (tag) | sink/burn | sink/fireproof |
+| `banana_milkshake` | container (tag) | sink/burn | sink/fireproof |
+| `chocolate_cake` | food (material) | sink/burn | float/burn |
+| `chocolate_milkshake` | container (tag) | sink/burn | sink/fireproof |
+| `milk_bottle` | container (name) | sink/burn | sink/fireproof |
+| `mint_milkshake` | container (tag) | sink/burn | sink/fireproof |
+| `strawberry_milkshake` | container (tag) | sink/burn | sink/fireproof |
+| `vanilla_milkshake` | container (tag) | sink/burn | sink/fireproof |
 
 ### structurize (1)
 
@@ -2419,80 +1704,24 @@ the family is wrong for the item or the tag is. At most 25 per mod.
 |---|---|---|---|
 | `sceptersteel` | metal (name) | sink/burn | sink/fireproof |
 
-### cozys-improved-cats (4)
+### exposure (1)
 
 | Item | Family (rung) | Now | Family says |
 |---|---|---|---|
-| `ancient_cod` | organic (edible+name) | sink/burn | float/burn |
-| `ancient_cooked_cod` | food (edible) | sink/burn | float/burn |
-| `ancient_cooked_salmon` | food (edible) | sink/burn | float/burn |
-| `ancient_salmon` | organic (edible+name) | sink/burn | float/burn |
+| `signed_album` | machine (mod_default) | sink/lavaproof | sink/fireproof |
 
-### dramaticdoors (8)
+### veggiesdelight (8)
 
 | Item | Family (rung) | Now | Family says |
 |---|---|---|---|
-| `short_flesh_door` | wood (material) | sink/burn | float/burn |
-| `short_fleshkin_door` | wood (material) | sink/burn | float/burn |
-| `short_full_flesh_door` | wood (material) | sink/burn | float/burn |
-| `short_river_door` | wood (material) | sink/burn | float/burn |
-| `tall_flesh_door` | wood (material) | sink/burn | float/burn |
-| `tall_fleshkin_door` | wood (material) | sink/burn | float/burn |
-| `tall_full_flesh_door` | wood (material) | sink/burn | float/burn |
-| `tall_river_door` | wood (material) | sink/burn | float/burn |
-
-### hearthandharvest (6)
-
-| Item | Family (rung) | Now | Family says |
-|---|---|---|---|
-| `corn_husk_bundle` | produce (R27) | sink/fireproof | float/burn |
-| `dragon_watering_can` | lavaproof_float (fire_resistant) | sink/lavaproof | float/lavaproof |
-| `flint_cleaver` | stone (gear_name) | sink/lavaproof | sink/fireproof |
-| `manure_block` | wood (R27) | sink/fireproof | float/burn |
-| `netherite_cleaver` | lavaproof_float (fire_resistant) | sink/lavaproof | float/lavaproof |
-| `netherite_watering_can` | lavaproof_float (fire_resistant) | sink/lavaproof | float/lavaproof |
-
-### create_confectionery (4)
-
-| Item | Family (rung) | Now | Family says |
-|---|---|---|---|
-| `candy_cane_block` | food (R27) | sink/lavaproof | float/burn |
-| `gingerbread_block` | food (R27) | sink/lavaproof | float/burn |
-| `gingerbread_slab` | stone (material) | sink/lavaproof | sink/fireproof |
-| `gingerbread_stairs` | stone (material) | sink/lavaproof | sink/fireproof |
-
-### farmersdelight (6)
-
-| Item | Family (rung) | Now | Family says |
-|---|---|---|---|
-| `andesite_cutting_board` | stone (material) | sink/lavaproof | sink/fireproof |
-| `diorite_cutting_board` | stone (material) | sink/lavaproof | sink/fireproof |
-| `flint_knife` | stone (gear_name) | sink/lavaproof | sink/fireproof |
-| `granite_cutting_board` | stone (material) | sink/lavaproof | sink/fireproof |
-| `hot_cocoa` | container (tag) | float/burn | sink/fireproof |
-| `netherite_knife` | lavaproof_float (fire_resistant) | sink/lavaproof | float/lavaproof |
-
-### lightmanscurrency (5)
-
-| Item | Family (rung) | Now | Family says |
-|---|---|---|---|
-| `coin_netherite` | lavaproof_float (fire_resistant) | sink/lavaproof | float/lavaproof |
-| `coinjar_blue` | stone (material) | sink/lavaproof | sink/fireproof |
-| `piggy_bank` | stone (material) | sink/lavaproof | sink/fireproof |
-| `sus_jar` | stone (material) | sink/lavaproof | sink/fireproof |
-| `wallet_netherite` | lavaproof_float (fire_resistant) | sink/lavaproof | float/lavaproof |
-
-### mosaic_masonry (7)
-
-| Item | Family (rung) | Now | Family says |
-|---|---|---|---|
-| `common_bond` | stone (material) | sink/lavaproof | sink/fireproof |
-| `english_bond` | stone (material) | sink/lavaproof | sink/fireproof |
-| `flemish_bond` | stone (material) | sink/lavaproof | sink/fireproof |
-| `header_bond` | stone (material) | sink/lavaproof | sink/fireproof |
-| `mud_bond` | stone (material) | sink/lavaproof | sink/fireproof |
-| `stack_bond` | stone (material) | sink/lavaproof | sink/fireproof |
-| `stone_bond` | stone (material) | sink/lavaproof | sink/fireproof |
+| `carrot_juice` | container (tag) | sink/burn | sink/fireproof |
+| `dandelion_juice` | container (tag) | sink/burn | sink/fireproof |
+| `fermented_garlic_honey` | container (tag) | sink/burn | sink/fireproof |
+| `mhadjeb` | food (edible) | sink/burn | float/burn |
+| `stuffed_bellpepper` | food (edible) | sink/burn | float/burn |
+| `stuffed_bellpeppers_block` | food (material) | sink/burn | float/burn |
+| `turnip_water` | container (tag) | sink/burn | sink/fireproof |
+| `uncooked_mhadjeb` | food (edible) | sink/burn | float/burn |
 
 ### ricksportalgun (6)
 
@@ -2505,76 +1734,92 @@ the family is wrong for the item or the tag is. At most 25 per mod.
 | `prime_portal_gun` | metal (name) | sink/burn | sink/fireproof |
 | `quantum_leap_elixir` | machine (mod_default) | sink/burn | sink/fireproof |
 
-### advancedperipherals (6)
+### alexsmobs (6)
 
 | Item | Family (rung) | Now | Family says |
 |---|---|---|---|
-| `end_automata_core` | lavaproof (override) | sink/fireproof | sink/lavaproof |
-| `husbandry_automata_core` | lavaproof (override) | sink/fireproof | sink/lavaproof |
-| `overpowered_end_automata_core` | lavaproof (override) | sink/fireproof | sink/lavaproof |
-| `overpowered_husbandry_automata_core` | lavaproof (override) | sink/fireproof | sink/lavaproof |
-| `overpowered_weak_automata_core` | lavaproof (override) | sink/fireproof | sink/lavaproof |
-| `weak_automata_core` | lavaproof (override) | sink/fireproof | sink/lavaproof |
+| `banana` | produce (edible+name) | sink/burn | float/burn |
+| `elastic_tendon` | organic (mod_ruling) | sink/burn | float/burn |
+| `fish_oil` | food (tag) | sink/burn | float/burn |
+| `ghostly_pickaxe` | metal (gear) | sink/burn | sink/fireproof |
+| `skelewag_sword` | metal (gear) | sink/burn | sink/fireproof |
+| `tendon_whip` | metal (gear) | sink/burn | sink/fireproof |
 
-### ends_delight (5)
-
-| Item | Family (rung) | Now | Family says |
-|---|---|---|---|
-| `end_stone_knife` | stone (gear_name) | sink/lavaproof | sink/fireproof |
-| `grilled_shulker_block` | food (R27) | sink/lavaproof | float/burn |
-| `purpur_knife` | lavaproof_float (override) | float/burn | float/lavaproof |
-| `shulker_meat` | organic (edible+name) | sink/burn | float/burn |
-| `shulker_meat_slice` | food (edible) | sink/burn | float/burn |
-
-### geode (5)
+### endersdelight (3)
 
 | Item | Family (rung) | Now | Family says |
 |---|---|---|---|
-| `diamond_crystal_block` | stone (material) | sink/lavaproof | sink/fireproof |
-| `echo_crystal` | lavaproof (override) | sink/fireproof | sink/lavaproof |
-| `galcite` | stone (material) | sink/lavaproof | sink/fireproof |
-| `lapis_cluster_block` | stone (material) | sink/lavaproof | sink/fireproof |
-| `redstone_crystal_block` | stone (material) | sink/lavaproof | sink/fireproof |
+| `chorus_juice` | container (tag) | sink/burn | sink/fireproof |
+| `chorus_stew` | food (tag) | sink/burn | float/burn |
+| `endermite_stew` | food (tag) | sink/burn | float/burn |
 
-### philipsruins (6)
+### immersive_weathering (5)
 
 | Item | Family (rung) | Now | Family says |
 |---|---|---|---|
-| `bone_chunk_block` | organic (R27) | sink/lavaproof | float/burn |
-| `cracked_bone` | stone (material) | sink/lavaproof | sink/fireproof |
-| `red_sand_stone_brick` | stone (material) | sink/lavaproof | sink/fireproof |
-| `red_sand_stone_tiles` | stone (material) | sink/lavaproof | sink/fireproof |
-| `sand_stone_brick` | stone (material) | sink/lavaproof | sink/fireproof |
-| `sculk_bone_block` | organic (R27) | sink/lavaproof | float/burn |
+| `create_dd/rose_bark` | wood (name) | sink/burn | float/burn |
+| `create_dd/rubber_bark` | wood (name) | sink/burn | float/burn |
+| `create_dd/spirit_bark` | wood (name) | sink/burn | float/burn |
+| `enchanted_golden_moss_clump` | food (tag) | float/lavaproof | float/burn |
+| `upgrade_aquatic/river_bark` | machine (name) | sink/burn | sink/fireproof |
 
-### salt (6)
-
-| Item | Family (rung) | Now | Family says |
-|---|---|---|---|
-| `deepslate_rock_salt_ore` | stone (material) | sink/lavaproof | sink/fireproof |
-| `raw_rock_salt` | stone (name) | sink/lavaproof | sink/fireproof |
-| `raw_rock_salt_block` | stone (material) | sink/lavaproof | sink/fireproof |
-| `rock_salt_ore` | stone (material) | sink/lavaproof | sink/fireproof |
-| `salt` | earth (name) | sink/burn | sink/fireproof |
-| `salt_lamp` | stone (material) | sink/lavaproof | sink/fireproof |
-
-### create_deep_dark (5)
+### mca (4)
 
 | Item | Family (rung) | Now | Family says |
 |---|---|---|---|
-| `echo_armor_boots` | lavaproof_float (fire_resistant) | sink/lavaproof | float/lavaproof |
-| `echo_armor_chestplate` | lavaproof_float (fire_resistant) | sink/lavaproof | float/lavaproof |
-| `echo_armor_helmet` | lavaproof_float (fire_resistant) | sink/lavaproof | float/lavaproof |
-| `echo_armor_leggings` | lavaproof_float (fire_resistant) | sink/lavaproof | float/lavaproof |
-| `echo_sword` | lavaproof_float (fire_resistant) | sink/lavaproof | float/lavaproof |
+| `scythe` | metal (gear) | sink/burn | sink/fireproof |
+| `sirben_baby_boy` | organic (mod_ruling) | float/lavaproof | float/burn |
+| `sirben_baby_girl` | organic (mod_ruling) | float/lavaproof | float/burn |
+| `staff_of_life` | wood (mod_ruling) | float/lavaproof | float/burn |
 
-### hostiledelight (3)
+### quark (1)
 
 | Item | Family (rung) | Now | Family says |
 |---|---|---|---|
-| `blazingale` | lavaproof_float (fire_resistant) | sink/lavaproof | float/lavaproof |
-| `frozen_flesh` | food (edible) | sink/burn | float/burn |
-| `preparedseapickle` | food (edible) | sink/burn | float/burn |
+| `dirty_shard` | glass (tag) | sink/fireproof | sink/burn |
+
+### canned_goods (3)
+
+| Item | Family (rung) | Now | Family says |
+|---|---|---|---|
+| `oculemonade` | container (tag) | sink/burn | sink/fireproof |
+| `reef_cola` | container (tag) | sink/burn | sink/fireproof |
+| `soda` | container (tag) | sink/burn | sink/fireproof |
+
+### cookingforblockheads (3)
+
+| Item | Family (rung) | Now | Family says |
+|---|---|---|---|
+| `fruit_basket` | wood (material) | sink/burn | float/burn |
+| `spice_rack` | wood (material) | sink/burn | float/burn |
+| `tool_rack` | wood (material) | sink/burn | float/burn |
+
+### create_confectionery (2)
+
+| Item | Family (rung) | Now | Family says |
+|---|---|---|---|
+| `hot_chocolate_bottle` | container (tag) | sink/burn | sink/fireproof |
+| `soothing_hot_chocolate` | container (tag) | sink/burn | sink/fireproof |
+
+### everythingcopper (5)
+
+| Item | Family (rung) | Now | Family says |
+|---|---|---|---|
+| `copper_axe` | metal (gear_name) | sink/burn | sink/fireproof |
+| `copper_hoe` | metal (gear_name) | sink/burn | sink/fireproof |
+| `copper_pickaxe` | metal (gear_name) | sink/burn | sink/fireproof |
+| `copper_shovel` | metal (gear_name) | sink/burn | sink/fireproof |
+| `copper_sword` | metal (gear_name) | sink/burn | sink/fireproof |
+
+### immersiveengineering (5)
+
+| Item | Family (rung) | Now | Family says |
+|---|---|---|---|
+| `axe_steel` | metal (gear_name) | sink/burn | sink/fireproof |
+| `hoe_steel` | metal (gear_name) | sink/burn | sink/fireproof |
+| `pickaxe_steel` | metal (gear_name) | sink/burn | sink/fireproof |
+| `shovel_steel` | metal (gear_name) | sink/burn | sink/fireproof |
+| `sword_steel` | metal (gear_name) | sink/burn | sink/fireproof |
 
 ### incubation_additions (4)
 
@@ -2585,12 +1830,20 @@ the family is wrong for the item or the tag is. At most 25 per mod.
 | `goose_egg_crate` | wood (name) | sink/burn | float/burn |
 | `goose_nest` | organic (name) | sink/burn | float/burn |
 
-### prettypipes (2)
+### kubejs (1)
 
 | Item | Family (rung) | Now | Family says |
 |---|---|---|---|
-| `pressurizer` | stone (material) | sink/lavaproof | sink/fireproof |
-| `redstone_module` | stone (name) | sink/lavaproof | sink/fireproof |
+| `incomplete_budding_amethyst` | gem (R35) | sink/fireproof | sink/lavaproof |
+
+### oceanic_delight (4)
+
+| Item | Family (rung) | Now | Family says |
+|---|---|---|---|
+| `caesar_salad` | food (edible) | sink/burn | float/burn |
+| `nautilus_juice` | container (tag) | sink/burn | sink/fireproof |
+| `potato_salad` | produce (edible+name) | sink/burn | float/burn |
+| `sea_grape_juice` | container (tag) | sink/burn | sink/fireproof |
 
 ### refinedcooking (3)
 
@@ -2600,109 +1853,46 @@ the family is wrong for the item or the tag is. At most 25 per mod.
 | `kitchen_network_card` | machine (name) | sink/burn | sink/fireproof |
 | `kitchen_station` | food (mod_default) | sink/burn | float/burn |
 
-### suppsquared (5)
+### abnormals_delight (3)
+
+| Item | Family (rung) | Now | Family says |
+|---|---|---|---|
+| `pickerelweed_juice` | food (mod_default) | sink/burn | float/burn |
+| `river_cabinet` | wood (material) | sink/burn | float/burn |
+| `silver_knife` | metal (gear_name) | sink/burn | sink/fireproof |
+
+### create_enchantment_industry (2)
+
+| Item | Family (rung) | Now | Family says |
+|---|---|---|---|
+| `experience_rotor` | metal (mod_default) | sink/lavaproof | sink/fireproof |
+| `hyper_experience_bottle` | container (name) | sink/lavaproof | sink/fireproof |
+
+### nethersdelight (3)
+
+| Item | Family (rung) | Now | Family says |
+|---|---|---|---|
+| `diamond_machete` | lavaproof (gear) | sink/fireproof | sink/lavaproof |
+| `golden_machete` | metal (gear) | sink/burn | sink/fireproof |
+| `iron_machete` | metal (gear) | sink/burn | sink/fireproof |
+
+### pneumaticcraft (4)
+
+| Item | Family (rung) | Now | Family says |
+|---|---|---|---|
+| `chips` | food (edible) | sink/burn | float/burn |
+| `cod_n_chips` | food (edible) | sink/burn | float/burn |
+| `raw_salmon_tempura` | organic (name) | sink/burn | float/burn |
+| `salmon_tempura` | organic (edible+name) | sink/burn | float/burn |
+
+### suppsquared (4)
 
 | Item | Family (rung) | Now | Family says |
 |---|---|---|---|
 | `create_dd/item_shelf_rose` | wood (material) | sink/burn | float/burn |
 | `create_dd/item_shelf_rubber` | wood (material) | sink/burn | float/burn |
 | `create_dd/item_shelf_spirit` | wood (material) | sink/burn | float/burn |
-| `heavy_key` | lavaproof_float (fire_resistant) | sink/lavaproof | float/lavaproof |
 | `upgrade_aquatic/item_shelf_river` | wood (material) | sink/burn | float/burn |
-
-### compressedcreativity (4)
-
-| Item | Family (rung) | Now | Family says |
-|---|---|---|---|
-| `air_blower` | stone (material) | sink/lavaproof | sink/fireproof |
-| `heater` | stone (material) | sink/lavaproof | sink/fireproof |
-| `industrial_air_blower` | stone (material) | sink/lavaproof | sink/fireproof |
-| `rotational_compressor` | stone (material) | sink/lavaproof | sink/fireproof |
-
-### constructionwand (2)
-
-| Item | Family (rung) | Now | Family says |
-|---|---|---|---|
-| `infinity_wand` | lavaproof_float (fire_resistant) | sink/lavaproof | float/lavaproof |
-| `stone_wand` | stone (name) | sink/lavaproof | sink/fireproof |
-
-### creativeengineering (2)
-
-| Item | Family (rung) | Now | Family says |
-|---|---|---|---|
-| `prepared_flesh_block` | organic (R27) | sink/fireproof | float/burn |
-| `weathered_cardboard_box` | wood (material) | sink/burn | float/burn |
-
-### nethersdelight (3)
-
-| Item | Family (rung) | Now | Family says |
-|---|---|---|---|
-| `nether_brick_smoker` | lavaproof (material+name+P7) | sink/fireproof | sink/lavaproof |
-| `rich_soul_soil` | earth (tag) | sink/lavaproof | sink/fireproof |
-| `soul_compost` | earth (tag) | sink/lavaproof | sink/fireproof |
-
-### oceanic_delight (3)
-
-| Item | Family (rung) | Now | Family says |
-|---|---|---|---|
-| `caesar_salad` | food (edible) | sink/burn | float/burn |
-| `elder_guardian_eye` | lavaproof_float (override) | float/burn | float/lavaproof |
-| `potato_salad` | produce (edible+name) | sink/burn | float/burn |
-
-### projectred_fabrication (4)
-
-| Item | Family (rung) | Now | Family says |
-|---|---|---|---|
-| `ic_workbench` | stone (material) | sink/lavaproof | sink/fireproof |
-| `lithography_table` | stone (material) | sink/lavaproof | sink/fireproof |
-| `packaging_table` | stone (material) | sink/lavaproof | sink/fireproof |
-| `plotting_table` | stone (material) | sink/lavaproof | sink/fireproof |
-
-### sootychimneys (4)
-
-| Item | Family (rung) | Now | Family says |
-|---|---|---|---|
-| `cobblestone_chimney` | stone (material) | sink/lavaproof | sink/fireproof |
-| `dirty_cobblestone_chimney` | stone (material) | sink/lavaproof | sink/fireproof |
-| `dirty_stone_brick_chimney` | stone (material) | sink/lavaproof | sink/fireproof |
-| `stone_brick_chimney` | stone (material) | sink/lavaproof | sink/fireproof |
-
-### veggiesdelight (4)
-
-| Item | Family (rung) | Now | Family says |
-|---|---|---|---|
-| `mhadjeb` | food (edible) | sink/burn | float/burn |
-| `stuffed_bellpepper` | food (edible) | sink/burn | float/burn |
-| `stuffed_bellpeppers_block` | food (material) | sink/burn | float/burn |
-| `uncooked_mhadjeb` | food (edible) | sink/burn | float/burn |
-
-### brewinandchewin (3)
-
-| Item | Family (rung) | Now | Family says |
-|---|---|---|---|
-| `kimchi` | food (edible) | sink/burn | float/burn |
-| `kippers` | food (edible) | sink/burn | float/burn |
-| `pickled_pickles` | food (edible) | sink/burn | float/burn |
-
-### createaddition (1)
-
-| Item | Family (rung) | Now | Family says |
-|---|---|---|---|
-| `rolling_mill` | stone (material) | sink/lavaproof | sink/fireproof |
-
-### createappliedkinetics (2)
-
-| Item | Family (rung) | Now | Family says |
-|---|---|---|---|
-| `energy_provider` | stone (material) | sink/lavaproof | sink/fireproof |
-| `me_proxy` | stone (material) | sink/lavaproof | sink/fireproof |
-
-### creategoggles (2)
-
-| Item | Family (rung) | Now | Family says |
-|---|---|---|---|
-| `goggle_netherite_diving_helmet` | lavaproof_float (fire_resistant) | sink/lavaproof | float/lavaproof |
-| `goggle_netherite_helmet` | lavaproof_float (fire_resistant) | sink/lavaproof | float/lavaproof |
 
 ### creative_labels (2)
 
@@ -2710,13 +1900,6 @@ the family is wrong for the item or the tag is. At most 25 per mod.
 |---|---|---|---|
 | `label` | fibre (name) | sink/burn | skim/burn |
 | `sticky_note` | fibre (name) | sink/burn | skim/burn |
-
-### decorative_blocks (2)
-
-| Item | Family (rung) | Now | Family says |
-|---|---|---|---|
-| `rocky_dirt` | earth (material) | sink/burn | sink/fireproof |
-| `stone_pillar` | stone (material) | sink/lavaproof | sink/fireproof |
 
 ### exposure_extras (3)
 
@@ -2726,28 +1909,13 @@ the family is wrong for the item or the tag is. At most 25 per mod.
 | `leather_camera_bag` | machine (name) | sink/burn | sink/fireproof |
 | `netherite_camera_bag` | lavaproof (name) | sink/burn | sink/lavaproof |
 
-### farmingforblockheads (3)
-
-| Item | Family (rung) | Now | Family says |
-|---|---|---|---|
-| `courier_spawn` | wood (material) | sink/burn | float/burn |
-| `rabbit_trap` | wood (material) | sink/burn | float/burn |
-| `shipping_bin` | wood (material) | sink/burn | float/burn |
-
 ### moredelight (3)
 
 | Item | Family (rung) | Now | Family says |
 |---|---|---|---|
 | `diced_potatoes` | produce (edible+name) | sink/burn | float/burn |
 | `potato_salad` | produce (edible+name) | sink/burn | float/burn |
-| `stone_knife` | stone (gear_name) | sink/lavaproof | sink/fireproof |
-
-### neapolitan (2)
-
-| Item | Family (rung) | Now | Family says |
-|---|---|---|---|
-| `chocolate_cake` | food (material) | sink/burn | float/burn |
-| `milk_bottle` | container (name) | sink/burn | sink/fireproof |
+| `stone_knife` | stone (gear_name) | sink/burn | sink/fireproof |
 
 ### oceansdelight (2)
 
@@ -2756,44 +1924,49 @@ the family is wrong for the item or the tag is. At most 25 per mod.
 | `cooked_guardian_tail` | food (edible) | sink/burn | float/burn |
 | `guardian_tail` | organic (edible+name) | sink/burn | float/burn |
 
-### sophisticatedbackpacks (2)
+### potionbundles (3)
 
 | Item | Family (rung) | Now | Family says |
 |---|---|---|---|
-| `netherite_backpack` | lavaproof_float (fire_resistant) | sink/lavaproof | float/lavaproof |
-| `stonecutter_upgrade` | stone (name) | sink/lavaproof | sink/fireproof |
+| `lingering_potion_bundle` | container (name) | sink/burn | sink/fireproof |
+| `potion_bundle` | container (name) | sink/burn | sink/fireproof |
+| `splash_potion_bundle` | container (name) | sink/burn | sink/fireproof |
 
-### abnormals_delight (1)
-
-| Item | Family (rung) | Now | Family says |
-|---|---|---|---|
-| `river_cabinet` | wood (material) | sink/burn | float/burn |
-
-### create_netherless (1)
+### powergrid (3)
 
 | Item | Family (rung) | Now | Family says |
 |---|---|---|---|
-| `netherite_fragment` | lavaproof_float (fire_resistant) | sink/lavaproof | float/lavaproof |
+| `electrobaton` | metal (gear) | sink/burn | sink/fireproof |
+| `portable_drill` | lavaproof (gear) | sink/fireproof | sink/lavaproof |
+| `portable_saw` | metal (gear) | sink/burn | sink/fireproof |
 
-### customizableelytra (2)
-
-| Item | Family (rung) | Now | Family says |
-|---|---|---|---|
-| `customizable_elytra` | lavaproof_float (override) | float/burn | float/lavaproof |
-| `elytra_wing` | lavaproof_float (override) | float/burn | float/lavaproof |
-
-### enderstorage (1)
+### projectred_core (3)
 
 | Item | Family (rung) | Now | Family says |
 |---|---|---|---|
-| `ender_chest` | stone (material) | sink/lavaproof | sink/fireproof |
+| `peridot` | gem (override) | sink/fireproof | sink/lavaproof |
+| `ruby` | gem (override) | sink/fireproof | sink/lavaproof |
+| `sapphire` | gem (override) | sink/fireproof | sink/lavaproof |
 
-### flesh_that_hates (2)
+### waystones (2)
 
 | Item | Family (rung) | Now | Family says |
 |---|---|---|---|
-| `cooked_flesh` | food (tag) | sink/burn | float/burn |
-| `flesh` | food (tag) | sink/burn | float/burn |
+| `warp_scroll` | fibre (name) | float/lavaproof | skim/burn |
+| `warp_stone` | stone (name) | sink/lavaproof | sink/fireproof |
+
+### decorative_blocks (1)
+
+| Item | Family (rung) | Now | Family says |
+|---|---|---|---|
+| `rocky_dirt` | earth (material) | sink/burn | sink/fireproof |
+
+### dramaticdoors (2)
+
+| Item | Family (rung) | Now | Family says |
+|---|---|---|---|
+| `short_river_door` | wood (material) | sink/burn | float/burn |
+| `tall_river_door` | wood (material) | sink/burn | float/burn |
 
 ### littlelogistics (2)
 
@@ -2802,18 +1975,12 @@ the family is wrong for the item or the tag is. At most 25 per mod.
 | `receiver_component` | machine (name) | sink/burn | sink/fireproof |
 | `transmitter_component` | machine (name) | sink/burn | sink/fireproof |
 
-### portalgun (2)
+### tmted (2)
 
 | Item | Family (rung) | Now | Family says |
 |---|---|---|---|
-| `portal_gun` | lavaproof_float (fire_resistant) | sink/lavaproof | float/lavaproof |
-| `portalgun_body` | lavaproof_float (fire_resistant) | sink/lavaproof | float/lavaproof |
-
-### bellsandwhistles (1)
-
-| Item | Family (rung) | Now | Family says |
-|---|---|---|---|
-| `station_platform` | stone (material) | sink/lavaproof | sink/fireproof |
+| `bottle_of_wodka` | container (tag) | sink/burn | sink/fireproof |
+| `wheat_flour` | light_powder (name) | sink/burn | skim/burn |
 
 ### buzzier_bees (1)
 
@@ -2821,80 +1988,44 @@ the family is wrong for the item or the tag is. At most 25 per mod.
 |---|---|---|---|
 | `buttercup` | foliage (material) | sink/burn | skim/burn |
 
-### cccbridge (1)
+### corn_delight (1)
 
 | Item | Family (rung) | Now | Family says |
 |---|---|---|---|
-| `redrouter_block` | stone (material) | sink/lavaproof | sink/fireproof |
+| `creamy_corn_drink` | container (tag) | sink/burn | sink/fireproof |
 
-### create_mechanical_extruder (1)
-
-| Item | Family (rung) | Now | Family says |
-|---|---|---|---|
-| `mechanical_extruder` | stone (material) | sink/lavaproof | sink/fireproof |
-
-### dreamcatcher (1)
+### create_deep_dark (1)
 
 | Item | Family (rung) | Now | Family says |
 |---|---|---|---|
-| `dreamcatcher` | lavaproof_float (fire_resistant) | sink/lavaproof | float/lavaproof |
+| `echo_block` | gem (override) | sink/fireproof | sink/lavaproof |
 
-### endportal (1)
-
-| Item | Family (rung) | Now | Family says |
-|---|---|---|---|
-| `purpur_eye` | lavaproof_float (override) | float/burn | float/lavaproof |
-
-### exposureextras (1)
+### quarkdelight (1)
 
 | Item | Family (rung) | Now | Family says |
 |---|---|---|---|
-| `netherite_camera_bag` | lavaproof_float (fire_resistant) | sink/lavaproof | float/lavaproof |
+| `cloud_latte` | container (tag) | sink/burn | sink/fireproof |
 
-### fortuneonneterite_i_ig_z (1)
-
-| Item | Family (rung) | Now | Family says |
-|---|---|---|---|
-| `raw_debris` | lavaproof_float (fire_resistant) | sink/lavaproof | float/lavaproof |
-
-### framedblocks (1)
+### salt (1)
 
 | Item | Family (rung) | Now | Family says |
 |---|---|---|---|
-| `framing_saw` | stone (material) | sink/lavaproof | sink/fireproof |
+| `salt` | earth (name) | sink/burn | sink/fireproof |
 
-### moyai (1)
-
-| Item | Family (rung) | Now | Family says |
-|---|---|---|---|
-| `moyai` | stone (material) | sink/lavaproof | sink/fireproof |
-
-### netherite_horse_armor (1)
+### splash_milk (1)
 
 | Item | Family (rung) | Now | Family says |
 |---|---|---|---|
-| `netherite_horse_armor` | lavaproof_float (fire_resistant) | sink/lavaproof | float/lavaproof |
+| `milk_bottle` | container (name) | sink/burn | sink/fireproof |
 
-### sliceanddice (1)
-
-| Item | Family (rung) | Now | Family says |
-|---|---|---|---|
-| `slicer` | stone (material) | sink/lavaproof | sink/fireproof |
-
-### tmted (1)
+### twigs (1)
 
 | Item | Family (rung) | Now | Family says |
 |---|---|---|---|
-| `wheat_flour` | light_powder (name) | sink/burn | skim/burn |
-
-### vinery (1)
-
-| Item | Family (rung) | Now | Family says |
-|---|---|---|---|
-| `big_table` | stone (material) | sink/lavaproof | sink/fireproof |
+| `azalea_flowers` | foliage (material) | sink/burn | skim/burn |
 
 ### xpbook (1)
 
 | Item | Family (rung) | Now | Family says |
 |---|---|---|---|
-| `xp_tome` | lavaproof (override) | sink/burn | sink/lavaproof |
+| `xp_book` | fibre (name) | float/lavaproof | skim/burn |

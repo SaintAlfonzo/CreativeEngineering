@@ -89,6 +89,7 @@
   {"id": "creativedelight:whale_oil", "required": false},
   {"id": "creativeengineering:precision_sawblade", "required": false},
   {"id": "creativeengineering:spool", "required": false},
+  {"id": "creativeequipment:faraday_glove", "required": false},
   {"id": "creativelabels:eraser", "required": false},
   {"id": "dimpaintings:end_painting", "required": false},
   {"id": "dimpaintings:nether_painting", "required": false},
