@@ -17,7 +17,7 @@ import net.minecraft.world.entity.LivingEntity;
 public final class AntidoteEffect extends InstantenousMobEffect {
 
 	AntidoteEffect() {
-		super(MobEffectCategory.BENEFICIAL, 0xC8E6B4); // pale green
+		super(MobEffectCategory.BENEFICIAL, 0x246D31); // dark green (palette G): Antidote potion liquid (ruling DF30, plan_dated_fixes.md)
 	}
 
 	@Override

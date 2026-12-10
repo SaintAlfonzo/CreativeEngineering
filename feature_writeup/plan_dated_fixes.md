@@ -686,6 +686,11 @@ From [plan_batch_faults_perf_1129.md](old_plans_need_execute/plan_batch_faults_p
 - **DF29**: Fruit leaves, revised (replaces the Silk Touch half of DF21) -> Silk Touch does not move fruiting leaves;
   only leaves grown naturally on a tree fruit. Placed leaves never fruit, and bone meal stays limited to leaves that can
   already fruit. The Fruits Delight Silk Touch mixin is dropped (`vinery-port #6`) (owner, 2026-12-09)
+- **DF30**: Toxin and Antidote icons and colors -> Toxin effect icon is palette E (green-black two-tone) of vanilla
+  Poison; Toxin potion liquid is black (effect color 0x141414). Antidote effect icon is Alex's Mobs `poison_bottle`
+  with its liquid swapped to palette G (deep emerald); Antidote potion liquid is dark green (0x246D31). Renders:
+  [toxin_icon](renders/toxin_icon/README.md), [antidote_icon](renders/antidote_icon/README.md) (`ocean-foods #1`)
+  (owner, 2026-12-09)
 
 ## 5. Merged from
 

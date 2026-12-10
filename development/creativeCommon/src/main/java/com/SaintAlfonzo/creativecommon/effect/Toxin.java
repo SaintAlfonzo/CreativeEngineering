@@ -81,7 +81,7 @@ public final class Toxin {
 		EFFECTS.register(modBus);
 	}
 
-	/** Gives {@code entity} Toxin; false when it cannot have it (undead, a cancelled add). */
+	/** Gives {@code entity} Toxin; false when it cannot have it (undead, a canceled add). */
 	public static boolean poison(LivingEntity entity, int ticks, int amplifier) {
 		return entity.addEffect(new MobEffectInstance(EFFECT.get(), ticks, amplifier));
 	}

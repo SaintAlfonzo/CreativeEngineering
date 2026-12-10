@@ -19,7 +19,7 @@ import net.minecraft.world.item.ItemStack;
 public final class ToxinEffect extends MobEffect {
 
 	ToxinEffect() {
-		super(MobEffectCategory.HARMFUL, 0x4E9331); // vanilla Poison's green
+		super(MobEffectCategory.HARMFUL, 0x141414); // black: Toxin potion liquid and particles (ruling DF30, plan_dated_fixes.md)
 	}
 
 	@Override

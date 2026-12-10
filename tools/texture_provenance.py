@@ -22,7 +22,10 @@ With --write, writes feature_writeup/texture_sources/ledger.csv; without it, a c
 how many ledger rows would change, and writes nothing (plan_process_overhaul.md P3.4 d). Ties between equal sources
 break the same way every run: shortest path, then name.
 
-    python3 tools/texture_provenance.py [--write] [--transcripts DIR]
+    python3 tools/texture_provenance.py [--write] [--no-cache] [--transcripts DIR]
+
+The third-party index is cached per archive (and per top folder of loose PNGs) in tools/.cache/texture_index,
+keyed by path, size and mtime; a rerun decodes only what changed. --no-cache rebuilds without it.
     python3 tools/texture_provenance.py --commits [BASE]   # FAIL: a texture added or changed since BASE has no row
     python3 tools/texture_provenance.py --backlog          # own-mod textures with no row, from the ledger
     python3 tools/texture_provenance.py --sheet swap,redo OUT.png              # contact sheet from the ledger
@@ -74,41 +77,97 @@ def words(name):
 	return {w for w in re.split(r'[_\-\d]+', name) if len(w) > 2 and w not in STOP}
 
 
+CACHE_DIR = os.path.join(ROOT, 'tools', '.cache', 'texture_index')   # untracked; --no-cache skips it
+CACHE_VERSION = 1   # bump when record() changes
+USE_CACHE = True
+
+
+def record(label, data):
+	"""One third-party texture as the index keeps it: (label, pixel sha1, size, RGBA bytes or None, mask keys)."""
+	im = rgba(data)
+	if im is None:
+		return None
+	sha = hashlib.sha1(im.tobytes()).hexdigest()
+	if im.size[0] * im.size[1] > 65536:
+		return (label, sha, im.size, None, ())
+	frames = [im]
+	w, h = im.size
+	if h > w and h % w == 0:
+		frames.append(im.crop((0, 0, w, w)))
+	masks = tuple(k for k, n in map(mask_key, frames) if n > 8)
+	return (label, sha, im.size, im.tobytes(), masks)
+
+
 class Index:
 	def __init__(self):
 		self.pix, self.mask, self.img, self.by_word = {}, {}, {}, {}
 
 	def add(self, label, data):
-		im = rgba(data)
-		if im is None:
+		self.add_record(record(label, data))
+
+	def add_record(self, rec):
+		if rec is None:
 			return
-		self.pix.setdefault(hashlib.sha1(im.tobytes()).hexdigest(), []).append(label)
-		if im.size[0] * im.size[1] > 65536:
+		label, sha, size, raw, masks = rec
+		self.pix.setdefault(sha, []).append(label)
+		if raw is None:
 			return
-		self.img[label] = im
-		frames = [im]
-		w, h = im.size
-		if h > w and h % w == 0:
-			frames.append(im.crop((0, 0, w, w)))
-		for f in frames:
-			k, n = mask_key(f)
-			if n > 8:
-				self.mask.setdefault(k, []).append(label)
+		self.img[label] = Image.frombytes('RGBA', size, raw)
+		for k in masks:
+			self.mask.setdefault(k, []).append(label)
 		for wd in words(os.path.basename(label)[:-4]):
 			self.by_word.setdefault(wd, []).append(label)
 
-	def walk_zip(self, z, label, depth=0):
+	def zip_records(self, z, label, depth=0):
+		out = []
 		for n in z.namelist():
 			if n.endswith('.png') and '/textures/' in n:
-				self.add(f'{label}!{n}', z.read(n))
+				out.append(record(f'{label}!{n}', z.read(n)))
 			elif n.endswith('.jar') and depth < 2:
 				try:
-					self.walk_zip(zipfile.ZipFile(io.BytesIO(z.read(n))), f'{label}!{os.path.basename(n)}', depth + 1)
+					out += self.zip_records(zipfile.ZipFile(io.BytesIO(z.read(n))), f'{label}!{os.path.basename(n)}',
+											depth + 1)
 				except Exception:
 					pass
+		return out
+
+	def walk_zip(self, z, label, depth=0):
+		for rec in self.zip_records(z, label, depth):
+			self.add_record(rec)
+
+
+def stat_key(path):
+	st = os.stat(path)
+	return '%d:%s:%d:%d' % (CACHE_VERSION, path, st.st_size, st.st_mtime_ns)
+
+
+def cached(key, make):
+	"""make() unless the cache holds key's result; a cache file per key, named by its hash."""
+	import gzip, pickle
+	if not USE_CACHE:
+		return make()
+	f = os.path.join(CACHE_DIR, hashlib.sha1(key.encode()).hexdigest() + '.pkl.gz')
+	cached.used.add(f)
+	if os.path.isfile(f):
+		try:
+			with gzip.open(f, 'rb') as fh:
+				return pickle.load(fh)
+		except Exception:
+			pass
+	val = make()
+	os.makedirs(CACHE_DIR, exist_ok=True)
+	with gzip.open(f + '.tmp', 'wb', compresslevel=1) as fh:
+		pickle.dump(val, fh, protocol=pickle.HIGHEST_PROTOCOL)
+	os.replace(f + '.tmp', f)
+	return val
+
+
+cached.used = set()
 
 
 def build_index():
+	"""Every third-party texture on disk. Each archive's records are cached by path, size and mtime (CACHE_DIR), so
+	a rerun decodes only jars that changed; cache files no run used any more are deleted."""
 	idx = Index()
 	jars = []
 	for d in ['mods', 'server_mods', 'client_mods', 'disabledmods', 'devmods', 'jar_archive', 'DecompiledMods',
@@ -122,13 +181,27 @@ def build_index():
 	for j in sorted(set(jars)):
 		if OWN_JAR.match(os.path.basename(j)) or not os.path.isfile(j):
 			continue
+		rel = os.path.relpath(j, ROOT)
 		try:
-			idx.walk_zip(zipfile.ZipFile(j), os.path.relpath(j, ROOT))
+			recs = cached(stat_key(j), lambda: idx.zip_records(zipfile.ZipFile(j), rel))
 		except Exception as e:
 			print('skip', j, e, file=sys.stderr)
+			continue
+		for rec in recs:
+			idx.add_record(rec)
 	for d in ['DecompiledMods'] + [os.path.basename(p) for p in glob.glob(os.path.join(ROOT, '*_upstream'))]:
-		for p in glob.glob(os.path.join(ROOT, d, '**', 'textures', '**', '*.png'), recursive=True):
-			idx.add(os.path.relpath(p, ROOT), open(p, 'rb').read())
+		groups = {}   # one cache file per top folder (DecompiledMods/<mod>, <x>_upstream/<y>)
+		for p in sorted(glob.glob(os.path.join(ROOT, d, '**', 'textures', '**', '*.png'), recursive=True)):
+			groups.setdefault('/'.join(os.path.relpath(p, ROOT).split('/')[:2]), []).append(p)
+		for g, ps in groups.items():
+			key = '\n'.join(stat_key(p) for p in ps)
+			recs = cached(key, lambda: [record(os.path.relpath(p, ROOT), open(p, 'rb').read()) for p in ps])
+			for rec in recs:
+				idx.add_record(rec)
+	if USE_CACHE and os.path.isdir(CACHE_DIR):
+		for f in os.listdir(CACHE_DIR):
+			if os.path.join(CACHE_DIR, f) not in cached.used:
+				os.remove(os.path.join(CACHE_DIR, f))
 	return idx
 
 
@@ -225,8 +298,18 @@ def own_texture(rp):
 	return bool(TEX.match(rp)) and not re.search(r'/(build|bin|run|jar_archive)/', rp)
 
 
+_PATTERNS = {}
+
+
 def covered(rp, src):
-	return next((r for r in src if fnmatch.fnmatch(rp, r[0])), None)
+	# patterns compiled once: fnmatch's own cache holds 256 and sources.csv has more, so it recompiled every call
+	for r in src:
+		m = _PATTERNS.get(r[0])
+		if m is None:
+			m = _PATTERNS[r[0]] = re.compile(fnmatch.translate(os.path.normcase(r[0]))).match
+		if m(os.path.normcase(rp)):
+			return r
+	return None
 
 
 def unknown_list():
@@ -293,10 +376,13 @@ def main():
 		re.sub(r'[^A-Za-z0-9]', '-', os.path.dirname(os.path.dirname(os.path.abspath(__file__))))))
 	ap.add_argument('--sheet', nargs=2, metavar=('STATUS', 'OUT'))
 	ap.add_argument('--write', action='store_true', help='write the ledger (default: check only)')
+	ap.add_argument('--no-cache', action='store_true', help='decode every third-party jar again, without the index cache')
 	ap.add_argument('--commits', nargs='?', const=BASELINE, metavar='BASE',
 					help='FAIL when a texture added or changed since BASE has no sources.csv row (git only, fast)')
 	ap.add_argument('--backlog', action='store_true', help='list own textures with no row, from the ledger (fast)')
 	a = ap.parse_args()
+	global USE_CACHE
+	USE_CACHE = not a.no_cache
 
 	if a.commits:
 		return check_commits(a.commits)
