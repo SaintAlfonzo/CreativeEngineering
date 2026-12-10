@@ -1,0 +1,41 @@
+block,view,aged,textures,no upstream aged sprite (new model)
+create:copper_casing,item,1,1,
+create:fluid_pipe,item,1,1,
+create:encased_fluid_pipe,item,0,0,
+create:glass_fluid_pipe,item,0,0,
+create:mechanical_pump,item,1,1,
+create:smart_fluid_pipe,item,4,4,
+create:fluid_valve,item,2,4,create:block/axis create:block/axis_top
+create:copper_valve_handle,item,1,1,
+create:fluid_tank,item,4,4,
+create:fluid_tank,top,2,2,
+create:fluid_tank,single,3,3,
+create:hose_pulley,item,1,3,create:block/axis create:block/hose_pulley_coil
+create:hose_pulley,magnet,1,1,
+create:hose_pulley,rope,1,1,
+create:item_drain,item,1,2,create:block/item_drain_top
+create:spout,item,3,3,
+create:spout,bottom,1,1,
+create:spout,top,1,1,
+create:portable_fluid_interface,item,1,2,create:block/fluid_chute_unpowered
+create:portable_fluid_interface,top,1,1,
+create:steam_engine,item,1,2,create:block/cam_linkage
+create:copper_ladder,item,1,1,
+create:copper_bars,item,1,1,
+create:copper_scaffolding,item,3,3,
+create:copper_door,item,0,0,
+createdeco:blue_copper_lamp,item,1,2,createdeco:block/palettes/cage_lamp/light_soul
+createdeco:copper_bars,item,1,1,
+createdeco:copper_bars_overlay,item,1,1,
+createdeco:copper_catwalk,item,1,1,
+createdeco:copper_catwalk_stairs,item,2,2,
+createdeco:copper_hull,item,2,2,
+createdeco:copper_mesh_fence,item,1,1,
+createdeco:copper_sheet_metal,item,2,2,
+createdeco:copper_support,item,1,1,
+createdeco:green_copper_lamp,item,1,2,createdeco:block/palettes/cage_lamp/light_green
+createdeco:locked_copper_door,item,0,0,
+createdeco:red_copper_lamp,item,1,2,createdeco:block/palettes/cage_lamp/light_redstone
+createdeco:yellow_copper_lamp,item,1,2,createdeco:block/palettes/cage_lamp/light_default
+design_decor:copper_large_chain,item,1,1,
+design_decor:copper_light,item,1,1,
