@@ -89,7 +89,9 @@
     "SteadyWeightedPlateMixin",
     "LeafPiercingTrailMixin",
     "MobShockedMixin",
+    "MobLeashLineMixin",
     "ServerGamePacketListenerShockedMixin",
+    "CombatTrackerShockMixin",
     "LivingEntityLavaTravelMixin"
   ],
   "client": [

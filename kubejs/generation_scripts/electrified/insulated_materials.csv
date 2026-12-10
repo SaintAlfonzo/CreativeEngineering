@@ -1,0 +1,44 @@
+entry,family,scan,note
+create_dd:rubber,rubber,yes,Dreams and Desires rubber and padded rubber
+create_dd:raw_rubber,rubber,yes,Dreams and Desires rubber and padded rubber
+create_dd:rubber_block,rubber,yes,Dreams and Desires rubber and padded rubber
+create_dd:raw_rubber_block,rubber,yes,Dreams and Desires rubber and padded rubber
+create_dd:*padded*rubber*,rubber,yes,Dreams and Desires rubber and padded rubber
+myrtrees:latex,rubber,yes,Myrtrees latex and rubberwood
+myrtrees:rubberwood_log,rubber,yes,Myrtrees latex and rubberwood
+myrtrees:rubberwood_planks,rubber,yes,Myrtrees latex and rubberwood
+immersiveengineering:ersatz_leather,ie,yes,
+pneumaticcraft:plastic,plastic,yes,
+pneumaticcraft:*plastic_brick_*,plastic,yes,
+compressedcreativity:*_plastic_bracket,plastic,yes,
+dragonloot:dragon_helmet,dragon,yes,Dragon Loot gear
+dragonloot:dragon_chestplate,dragon,yes,Dragon Loot gear
+dragonloot:upgraded_dragon_chestplate,dragon,yes,Dragon Loot gear
+dragonloot:dragon_leggings,dragon,yes,Dragon Loot gear
+dragonloot:dragon_boots,dragon,yes,Dragon Loot gear
+dragonloot:dragon_sword,dragon,yes,Dragon Loot gear
+dragonloot:dragon_axe,dragon,yes,Dragon Loot gear
+dragonloot:dragon_pickaxe,dragon,yes,Dragon Loot gear
+dragonloot:dragon_shovel,dragon,yes,Dragon Loot gear
+dragonloot:dragon_hoe,dragon,yes,Dragon Loot gear
+dragonloot:dragon_bow,dragon,yes,Dragon Loot gear
+dragonloot:dragon_crossbow,dragon,yes,Dragon Loot gear
+dragonloot:dragon_trident,dragon,yes,Dragon Loot gear
+dragonloot:dragon_horse_armor,dragon,yes,Dragon Loot gear
+#forge:glass,ceramic,yes,glass and ceramics
+#forge:glass_panes,ceramic,yes,glass and ceramics
+#minecraft:terracotta,ceramic,yes,glass and ceramics
+minecraft:*_glazed_terracotta,ceramic,yes,glass and ceramics
+clayworks:*terracotta*,ceramic,yes,fired ceramics, not clay bricks (owner, 2026-12-10)
+handcrafted:terracotta_*,ceramic,yes,fired ceramics, not clay bricks (owner, 2026-12-10)
+botanypots:*terracotta*,ceramic,yes,fired ceramics, not clay bricks (owner, 2026-12-10)
+securitycraft:reinforced_*terracotta,ceramic,yes,fired ceramics, not clay bricks (owner, 2026-12-10)
+sootychimneys:*terracotta_chimney,ceramic,yes,fired ceramics, not clay bricks (owner, 2026-12-10)
+minecraft:nether_brick,ceramic,yes,nether bricks (owner, 2026-12-09)
+minecraft:nether_bricks,ceramic,yes,nether bricks (owner, 2026-12-09)
+minecraft:red_nether_bricks,ceramic,yes,nether bricks (owner, 2026-12-09)
+immersiveengineering:slag_glass,ie,yes,insulators Immersive Engineering uses
+immersiveengineering:*insulating_glass,ie,yes,insulators Immersive Engineering uses
+immersiveengineering:duroplast,ie,yes,insulators Immersive Engineering uses
+immersiveengineering:plate_duroplast,ie,yes,insulators Immersive Engineering uses
+immersiveengineering:*hempcrete*,ie,yes,insulators Immersive Engineering uses

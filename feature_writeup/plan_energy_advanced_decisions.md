@@ -46,3 +46,14 @@ Answer by id in chat or after `Answer:`; "rec" takes the recommended option. Eve
 - **SE-23** (Power Grid, 9.10): wire current limits. Copper (80 A) and insulated copper (70 A) are realistic; iron and gold
   (160 A each) are about twice what their resistance allows (about 70 A and 90 A). **rec:** iron 70 A, gold 90 A. **alt:**
   keep 160 A (gameplay: iron for long spans, gold for high current). Answer:
+
+### Owner notes for advanced mode (2026-12-09, given with R85 to R92 of plan_shocked_electrified.md)
+
+Not questions yet; to fold into the SE-13 to SE-23 review when the advanced build starts:
+- A shock needs a path from a higher to a lower potential; every block not tagged insulated counts as ground for this.
+- A slight contact (graze) with a wire zaps and pushes lightly; a fuller contact (falling or sprinting into it) zaps and
+  holds, then pushes. Airborne contact follows the same graze/full split.
+- Every item not tagged insulated holds on contact with a live block.
+- Energy drawn per shock: undetermined (basic mode drains like IE, R86).
+- Flavor: the player is always more conductive than the materials of the world; earth blocks (dirts, cobblestones,
+  gravels, sands, stones) act as large neutral charges at the center of one block, so a single block can ground.

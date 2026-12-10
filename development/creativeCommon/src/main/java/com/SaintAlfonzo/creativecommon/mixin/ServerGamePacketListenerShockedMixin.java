@@ -4,6 +4,7 @@ package com.SaintAlfonzo.creativecommon.mixin;
 import com.SaintAlfonzo.creativecommon.effect.ShockRules;
 import com.SaintAlfonzo.creativecommon.effect.Shocked;
 import com.SaintAlfonzo.creativecommon.effect.ShockedMoves;
+import com.SaintAlfonzo.creativecommon.effect.WireHold;
 
 import net.minecraft.network.protocol.game.ClientboundSetCarriedItemPacket;
 import net.minecraft.network.protocol.game.ServerboundContainerClickPacket;
@@ -48,8 +49,10 @@ public abstract class ServerGamePacketListenerShockedMixin {
 	@Inject(method = "m_7185_", at = @At("HEAD"), cancellable = true)
 	private void creativecommon$shockedMove(ServerboundMovePlayerPacket packet, CallbackInfo ci) {
 		ServerPlayer player = creativecommon$player();
-		if (!packet.hasPosition() || !player.server.isSameThread()
-				|| ShockedMoves.mayMove(player, packet.getX(player.getX()), packet.getZ(player.getZ()))) return;
+		if (!packet.hasPosition() || !player.server.isSameThread()) return;
+		double x = packet.getX(player.getX()), z = packet.getZ(player.getZ());
+		// a live wire hold first: its jump release lets the move through; a held player stays put, in the air too (R90)
+		if (WireHold.mayMove(player, x, packet.getY(player.getY()), z) && ShockedMoves.mayMove(player, x, z)) return;
 		player.connection.teleport(player.getX(), player.getY(), player.getZ(), player.getYRot(), player.getXRot());
 		ci.cancel();
 	}
@@ -63,8 +66,12 @@ public abstract class ServerGamePacketListenerShockedMixin {
 
 	@Inject(method = "m_7798_", at = @At("HEAD"), cancellable = true)
 	private void creativecommon$shockedSlot(ServerboundSetCarriedItemPacket packet, CallbackInfo ci) {
-		if (!creativecommon$blocked(ShockRules.LOOK)) return;
 		ServerPlayer player = creativecommon$player();
+		if (!creativecommon$blocked(ShockRules.LOOK)) {
+			// an allowed switch to another slot breaks a live wire hold (R87)
+			if (player.server.isSameThread() && packet.getSlot() != player.getInventory().selected) WireHold.switched(player);
+			return;
+		}
 		player.connection.send(new ClientboundSetCarriedItemPacket(player.getInventory().selected));
 		ci.cancel();
 	}
@@ -108,6 +115,10 @@ public abstract class ServerGamePacketListenerShockedMixin {
 	@Inject(method = "m_5681_", at = @At("HEAD"), cancellable = true)
 	private void creativecommon$shockedSneak(ServerboundPlayerCommandPacket packet, CallbackInfo ci) {
 		ServerboundPlayerCommandPacket.Action action = packet.getAction();
+		// a crouch breaks a live wire hold below HV, whatever the Shocked level (R94)
+		if (action == ServerboundPlayerCommandPacket.Action.PRESS_SHIFT_KEY && creativecommon$player().server.isSameThread()) {
+			WireHold.jumpOrCrouch(creativecommon$player());
+		}
 		if ((action == ServerboundPlayerCommandPacket.Action.PRESS_SHIFT_KEY
 				|| action == ServerboundPlayerCommandPacket.Action.START_SPRINTING) && creativecommon$blocked(ShockRules.WALK)) {
 			ci.cancel();

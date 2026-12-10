@@ -9,8 +9,8 @@ import net.minecraft.network.FriendlyByteBuf;
 import net.minecraft.world.phys.AABB;
 
 /**
- * A straight run of conducting blocks between two ends: a row of one metal, or a pylon (metal {@link #PYLON}, always
- * upward). Its ends are the positions before the first and after the last block; {@code dir} points along the positive
+ * A straight run of conducting blocks between two ends: a row of one metal, or a pylon (metal {@link #PYLON}, along
+ * its axis). Its ends are the positions before the first and after the last block; {@code dir} points along the positive
  * axis, so a row found from either end is equal.
  */
 record Row(BlockPos first, Direction dir, int length, int tier, String metal) {

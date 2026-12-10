@@ -541,9 +541,13 @@ public final class CommonConfig {
 		public final ForgeConfigSpec.IntValue revolverSeconds;
 		public final ForgeConfigSpec.IntValue wireSeconds;
 		public final ForgeConfigSpec.DoubleValue contactPush;
-		public final ForgeConfigSpec.DoubleValue wirePush;
 		public final ForgeConfigSpec.BooleanValue useItemsWhenShocked;
 		public final ForgeConfigSpec.ConfigValue<List<? extends Double>> usesPerSecond;
+		public final ForgeConfigSpec.IntValue immunitySeconds;
+		public final ForgeConfigSpec.ConfigValue<List<? extends Double>> wireHoldChance;
+		public final ForgeConfigSpec.DoubleValue wireHoldThrowBase;
+		public final ForgeConfigSpec.IntValue wireHoldMaxSeconds;
+		public final ForgeConfigSpec.DoubleValue wireHoldThrowMax;
 
 		private ShockedConfig(ForgeConfigSpec.Builder b) {
 			b.comment("Shocked: how long each source lasts, the push of a shocked mob or player, random item use.").push("shocked");
@@ -552,13 +556,24 @@ public final class CommonConfig {
 			revolverSeconds = b.comment("Seconds of Shocked II from a revolver with Amplifier Electron Tubes.").defineInRange("revolverSeconds", 3, 0, 600);
 			wireSeconds = b.comment("Seconds of Shocked from a live wire (the level follows the wire).").defineInRange("wireSeconds", 2, 0, 600);
 			contactPush = b.comment("Push when something touches a shocked mob or player.").defineInRange("contactPush", 0.2, 0.0, 4.0);
-			wirePush = b.comment("Push of a live wire.").defineInRange("wirePush", 0.4, 0.0, 4.0);
 			useItemsWhenShocked = b.comment(
 					"Shocked players use and attack at random with the items in both hands. Never breaks or places a",
 					"block; while a container or inventory is open it only closes it."
 			).define("useItemsWhenShocked", false);
 			usesPerSecond = b.comment("Average random uses per second at Shocked I, II and III.")
 					.defineList("usesPerSecond", List.of(0.5, 1.0, 2.0), o -> o instanceof Number n && n.doubleValue() >= 0 && n.doubleValue() <= 20);
+			immunitySeconds = b.comment("Seconds of immunity to electricity after a live wire hold reaches its largest throw: no Shocked, no electric",
+						"damage, no push, no hold. Shocked ends when it starts.")
+					.defineInRange("immunitySeconds", 3, 0, 600);
+			wireHoldChance = b.comment(
+					"Chance per contact that a live wire holds a mob or player in place, on the ground or in the air, for LV, MV and",
+					"HV wires. Swinging an item that is not creativeengineering:insulated at a live electrified row or pylon has the",
+					"same chance. Faraday boots stop it at LV, boots and leggings up to MV, the full set at HV."
+			).defineList("wireHoldChance", List.of(0.1, 0.25, 0.5), o -> o instanceof Number n && n.doubleValue() >= 0 && n.doubleValue() <= 1);
+			wireHoldThrowBase = b.comment("Throw back from the wire when a hold is broken at once (a jump, or switching items below Shocked II).").defineInRange("wireHoldThrowBase", 0.4, 0.0, 4.0);
+			wireHoldMaxSeconds = b.comment("Seconds of holding until the throw reaches wireHoldThrowMax; a hold not broken by then throws",
+					"at the largest throw and gives the immunity.").defineInRange("wireHoldMaxSeconds", 4, 1, 600);
+			wireHoldThrowMax = b.comment("Largest throw.").defineInRange("wireHoldThrowMax", 2.0, 0.0, 8.0);
 
 			b.pop(); // shocked
 		}

@@ -56,6 +56,7 @@ public class CompatMixinPlugin extends GatedMixinPlugin {
 			Map.entry("SiltPotSoilMixin", List.of("twigs")),
 			// Shocked: wire push, full Faraday set (Common effect/Shocked; plan_shocked_electrified.md)
 			Map.entry("IeWirePushMixin", List.of("immersiveengineering")),
+			Map.entry("IeWireBurnMixin", List.of("immersiveengineering")),
 			Map.entry("IeFaradaySetMixin", List.of("immersiveengineering")),
 			Map.entry("PowerGridWirePushMixin", List.of("powergrid")),
 			// cached villager sleeping flag behind Room For Two's bounding box hook (plan_load_tick_perf.md P3)

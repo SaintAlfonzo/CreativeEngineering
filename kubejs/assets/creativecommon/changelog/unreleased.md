@@ -29,7 +29,10 @@
 
 ## Electricity <!-- icon: creativeengineering:pylon_lv -->
 
-- **New:** Electric shocks have three levels by voltage, metal rows and pylons can be electrified, insulated metal blocks never conduct, and Faraday Gloves and armor protect from shocks.
+- **New:** Electric shocks have three levels by voltage; metal rows and pylons can be electrified, insulated blocks never conduct, and Faraday Gloves, Faraday armor and Dragon Loot armor protect from shocks.
+  - Live wires, and tools swung at live rows, can hold mobs and players for up to 4 seconds (10 %, 25 %, 50 % by voltage). Jump, crouch or switch items to break free; Faraday boots, boots with leggings, or the full set stop it. A full hold ends in a throw and 3 seconds of immunity.
+  - Fishing lines, leads, grappling lines and crossbow bolts that touch live wires stick, break or burn out.
+  - Shock damage and push follow the energy held, open doors cut a row, electric deaths have their own messages, and pylons place sideways and carry 8 blocks (up to 64) without loss.
 
 ## Yuushya Modelling <!-- icon: yuushya:showblock -->
 

@@ -28,7 +28,15 @@ dependencies {
 
 def scriptTrees = ['data/creativeengineering/kubejs', 'assets/creativeengineering/kubejs']
 
+// Generated data the jar's scripts read (instance kubejs/generation_scripts/ first, this copy second; Creative Common
+// WorldgenFiles / global.genCsv): the insulated item tag's CSVs (data/creativeengineering/kubejs/tags/conductive_tags.js).
+def genData = ['electrified/insulated_materials.csv', 'electrified/insulated_overrides.csv', 'electrified/insulated_scan.csv']
+
 tasks.named('processResources', ProcessResources).configure {
+	from(rootProject.file('kubejs/generation_scripts')) {
+		into 'generation_scripts'
+		include genData
+	}
 	scriptTrees.each { tree ->
 		from(rootProject.file("kubejs/${tree}")) {
 			into tree
@@ -41,6 +49,9 @@ tasks.named('processResources', ProcessResources).configure {
 tasks.named('jar', Jar).configure {
 	doLast {
 		def entries = new java.util.zip.ZipFile(archiveFile.get().asFile).withCloseable { z -> z.entries().collect { it.name } }
+		genData.each { f ->
+			if (!entries.contains('generation_scripts/' + f)) throw new GradleException("creativeengineering jar has no generation_scripts/${f}")
+		}
 		['kubejs_startup/creativeengineering/', 'data/creativeengineering/kubejs/', 'assets/creativeengineering/kubejs/'].each { dir ->
 			if (!entries.any { it.startsWith(dir) && it.endsWith('.js') }) {
 				throw new GradleException("creativeengineering jar has no scripts under ${dir}")

@@ -14,7 +14,7 @@ import mcp.mobius.waila.api.component.PairComponent;
 import net.minecraft.network.chat.Component;
 import net.minecraft.world.level.block.Block;
 
-/** WTHIT lines of electrified rows and pylons: voltage, circuit, conductivity and longest row ({@link RowSync}). */
+/** WTHIT lines of electrified rows and pylons: voltage and circuit of the looked-at block, conductivity and longest row ({@link RowSync}). */
 public final class WthitRows implements IWailaClientPlugin, IBlockComponentProvider {
 
 	@Override
@@ -24,13 +24,14 @@ public final class WthitRows implements IWailaClientPlugin, IBlockComponentProvi
 
 	@Override
 	public void appendBody(ITooltip tooltip, IBlockAccessor accessor, IPluginConfig config) {
-		RowSync.Seen seen = RowSync.at(accessor.getPosition());
+		// the looked-at block's own part: an open door splits a row into live and cut sides (R102)
+		RowSync.Spot seen = RowSync.at(accessor.getPosition());
 		if (seen == null) return;
 		Row row = seen.row();
-		boolean live = seen.circuit() == RowRules.Circuit.LIVE;
+		boolean live = seen.part() == RowRules.Part.LIVE;
 		line(tooltip, "electrified", Component.translatable("creativeengineering.wthit.tier." + row.tier()));
 		line(tooltip, "voltage", Component.literal(Integer.toString(live ? row.tier() : 0)));
-		line(tooltip, "circuit", Component.translatable("creativeengineering.wthit.circuit." + seen.circuit().name().toLowerCase(java.util.Locale.ROOT)));
+		line(tooltip, "circuit", Component.translatable("creativeengineering.wthit.circuit." + seen.part().name().toLowerCase(java.util.Locale.ROOT)));
 		if (row.pylon()) return;
 		line(tooltip, "conductivity", Component.literal(Double.toString(ElectrifiedConfig.conductivity(row.metal()))));
 		line(tooltip, "max_length", Component.translatable("creativeengineering.wthit.blocks", ElectrifiedConfig.maxLength(row.metal())));
