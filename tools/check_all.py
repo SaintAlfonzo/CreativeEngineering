@@ -118,6 +118,12 @@ LINTS = {
 	'mixin_audit': (['python3', 'tools/mixin_audit.py', 'creativeFlesh', '-q'], ['development/creativeFlesh/src/main/java/', 'mods/'], 4, False),
 	# a *.mixins.json package holds only mixin classes; a helper there throws IllegalClassLoadError (plan_serious_fixes.md D2)
 	'mixin_package': (['python3', 'tools/mixin_package_check.py', '-q'], ['development/'], 4, False),
+	# the oven and bakeware crafts match no other crafting recipe's grid (oven.md 4, ruling CK1); reads the dumps
+	'oven_recipe_clash': (['python3', 'tools/recipe_clash.py', '--check', '--id', 'creativedelight:shaped/oven',
+						   '--id', 'creativedelight:shapeless/*_hammering'],
+						  ['tools/recipe_clash.py', 'kubejs/exported/recipes/', 'kubejs/exported/food/recipes.json',
+						   'kubejs/exported/tags/item_tags.json', 'kubejs/data/creativedelight/kubejs/creativedelight/baking.js'],
+						  1, False),
 	'todo_rows': (['python3', 'tools/todo.py', 'lint', '--changed'], ['feature_writeup/todo/todo.csv', 'feature_writeup/briefs/',
 																	 'tools/todo.py', 'tools/todo_rows.py'], 2, False),
 }

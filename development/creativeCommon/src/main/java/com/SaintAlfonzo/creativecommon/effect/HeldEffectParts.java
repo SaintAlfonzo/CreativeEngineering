@@ -15,23 +15,38 @@ import net.minecraftforge.registries.ForgeRegistries;
 /**
  * Effects that hold other effects as real parts (listed in {@link CompoundEffects}): Botania's Emptiness holds Better
  * Beacons' Patrol Nullifier and Phantom Bane ({@code food-tuning #57}), Alex's Mobs' Fleet-Footed holds Botania's
- * Feather Feet. Adding the holder adds each part, hidden, for the same time, as Caffeinated does
- * with Phantom Bane. When the holder is removed early (milk, a cure, the diet ladder taking it away), the hidden parts
+ * Feather Feet, Toxin holds Slowness IV and Nausea ({@code ocean-foods #1}). Adding the holder adds each part, hidden,
+ * for the same time and at the part's own level, as Caffeinated does with Phantom Bane. When the holder is removed early (milk, a cure, the diet ladder taking it away), the hidden parts
  * it added go with it. Effects are looked up lazily by id; a missing mod's holder or part is skipped.
  */
 public final class HeldEffectParts {
 
-	private static final Map<ResourceLocation, List<ResourceLocation>> PART_IDS = new LinkedHashMap<>();
+	/** One held part: an effect id and the amplifier it is added at. */
+	private record PartId(ResourceLocation id, int amplifier) {
+		static PartId of(String id) {
+			return new PartId(new ResourceLocation(id), 0);
+		}
+
+		static PartId of(String id, int amplifier) {
+			return new PartId(new ResourceLocation(id), amplifier);
+		}
+	}
+
+	/** A looked-up part. */
+	private record Part(MobEffect effect, int amplifier) {
+	}
+
+	private static final Map<ResourceLocation, List<PartId>> PART_IDS = new LinkedHashMap<>();
 
 	static {
 		PART_IDS.put(new ResourceLocation("botania", "emptiness"), List.of(
-				new ResourceLocation("better_beacons", "patrol_nullifier"),
-				new ResourceLocation("better_beacons", "phantom_bane")));
-		PART_IDS.put(new ResourceLocation("alexsmobs", "fleet_footed"), List.of(
-				new ResourceLocation("botania", "feather_feet")));
+				PartId.of("better_beacons:patrol_nullifier"), PartId.of("better_beacons:phantom_bane")));
+		PART_IDS.put(new ResourceLocation("alexsmobs", "fleet_footed"), List.of(PartId.of("botania:feather_feet")));
+		PART_IDS.put(new ResourceLocation("creativecommon", "toxin"), List.of(
+				PartId.of("minecraft:slowness", 3), PartId.of("minecraft:nausea")));
 	}
 
-	private static final Map<MobEffect, List<MobEffect>> PARTS = new LinkedHashMap<>();
+	private static final Map<MobEffect, List<Part>> PARTS = new LinkedHashMap<>();
 	private static boolean lookedUp;
 
 	private HeldEffectParts() {}
@@ -40,7 +55,9 @@ public final class HeldEffectParts {
 		if (lookedUp) return;
 		PART_IDS.forEach((holder, ids) -> {
 			MobEffect h = ForgeRegistries.MOB_EFFECTS.getValue(holder);
-			List<MobEffect> parts = ids.stream().map(ForgeRegistries.MOB_EFFECTS::getValue).filter(e -> e != null).toList();
+			List<Part> parts = ids.stream()
+					.map(p -> new Part(ForgeRegistries.MOB_EFFECTS.getValue(p.id()), p.amplifier()))
+					.filter(p -> p.effect() != null).toList();
 			if (h != null && !parts.isEmpty()) PARTS.put(h, parts);
 		});
 		lookedUp = true;
@@ -51,14 +68,16 @@ public final class HeldEffectParts {
 		lookUp();
 		MobEffectInstance added = event.getEffectInstance();
 		LivingEntity entity = event.getEntity();
-		List<MobEffect> parts = PARTS.get(added.getEffect());
+		List<Part> parts = PARTS.get(added.getEffect());
 		if (parts == null || entity.level.isClientSide) return;
-		for (MobEffect part : parts) {
+		for (Part p : parts) {
+			MobEffect part = p.effect();
 			// a visible copy from another source (beacon, ladder) that lasts at least as long stays as it is; adding a
 			// hidden one over it would hide its icon (MobEffectInstance.update copies visibility)
 			MobEffectInstance held = entity.getEffect(part);
-			if (held != null && held.isVisible() && held.getDuration() >= added.getDuration()) continue;
-			entity.addEffect(new MobEffectInstance(part, added.getDuration(), 0, added.isAmbient(), false, false));
+			if (held != null && held.isVisible() && held.getDuration() >= added.getDuration()
+					&& held.getAmplifier() >= p.amplifier()) continue;
+			entity.addEffect(new MobEffectInstance(part, added.getDuration(), p.amplifier(), added.isAmbient(), false, false));
 		}
 	}
 
@@ -66,9 +85,10 @@ public final class HeldEffectParts {
 	public static void onRemove(MobEffectEvent.Remove event) {
 		lookUp();
 		LivingEntity entity = event.getEntity();
-		List<MobEffect> parts = event.getEffect() == null ? null : PARTS.get(event.getEffect());
+		List<Part> parts = event.getEffect() == null ? null : PARTS.get(event.getEffect());
 		if (parts == null || entity.level.isClientSide) return;
-		for (MobEffect part : parts) {
+		for (Part p : parts) {
+			MobEffect part = p.effect();
 			MobEffectInstance held = entity.getEffect(part);
 			// only the hidden copy the holder added; a visible copy from another source stays
 			if (held != null && !held.isVisible() && !held.showIcon()) entity.removeEffect(part);

@@ -12,7 +12,7 @@ Key findings:
 - 1.20 content: suspicious gravel/sand, decorated pot, chiseled bookshelf, hanging sign, Diagonal Fences/Windows blocks, a snout trim template in loot. `ride`/`damage` (1.19.4) break tick.mcfunction entirely on 1.19.2.
 - port_structure_jars.py mod_id regex fails on single-quoted Modrinth tomls and can't read directories.
 - The piglin camp starts at a fixed y 33 with no heightmap, so it can sit over the lava sea. Check whether earth fill treats lava as non-ground.
-- Campsite Structures 1.0.3 places MCreator FEATURES in forge:any on OCEAN_FLOOR_WG. They are live and bypass every rule; the fix is forge:none overrides plus real structures, keeping the jar for CamperEntity.
+- Campsite Structures 1.0.3 places MCreator FEATURES in forge:any on OCEAN_FLOOR_WG. They are live and bypass every rule; the fix is `creativeworldgen:off` overrides (was `forge:none`) plus real structures, keeping the jar for CamperEntity.
 - D1 DECIDED (user, final): fortified_camps 0.20 / fortified_ruins 0.20 / town_villages 0.40 (sum 0.8, 20% plain towns; shares stack in id order, cut at 1).
 
 **Why:** the user said correctness comes first (biome, peaceful radius, earth/water fill). Balance waits for the audit.

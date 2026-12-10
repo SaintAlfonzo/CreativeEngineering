@@ -80,7 +80,7 @@ for them. Players, items, boats and every other mob are unchanged.
 | Bone meal on a vanilla flower | grown bush | vanilla bone meal (Flower Patch's behavior) |
 | Bone meal on a grown bush | pops a loose flower | vanilla bone meal |
 | Dispenser with bone meal | same as above | vanilla |
-| Worldgen | grown bushes in plains, meadow, flower forest, swamp, default | none (5 biome modifiers replaced by `forge:none`) |
+| Worldgen | grown bushes in plains, meadow, flower forest, swamp, default | none (5 biome modifiers replaced by `creativeworldgen:off`) |
 | Crafting | | 4 of a flower -> its grown bush, shapeless (13 bushes: allium, azure bluet, blue orchid, cornflower, dandelion, lily of the valley, orange / pink / red / white tulip, oxeye daisy, poppy, wither rose) |
 
 Existing bushes, their dye recipes and potted versions stay.
@@ -328,7 +328,7 @@ Farms (iron golems would drop no iron; 2.11 limits farms instead), Disable Ice R
   mobs that override those without calling super.
 - **Bushier Flowers:** `BushierFlowersDisableMixin` empties `ModBlocks.validFlowers` and `grownFlowers` after the class
   initializes, so both of the mod's growth paths miss every check and fall through to vanilla. Worldgen: the mod's 5
-  biome modifier files are overridden with `{"type": "forge:none"}` in `kubejs/data/bushierflowers/forge/biome_modifier/`.
+  biome modifier files are overridden with `{"type": "creativeworldgen:off"}` in `kubejs/data/bushierflowers/forge/biome_modifier/`.
   Recipes: [flowers.js](../kubejs/server_scripts/other/flowers.js).
 - **Trough:** `FeedingTroughModuleMixin` (head and return of `FeedingTroughModule#temptWithTroughs`) with the stamp on
   `TemptGoal` added by `TemptGoalTroughRetryMixin` through the `compat/TroughRetryAccess` interface.

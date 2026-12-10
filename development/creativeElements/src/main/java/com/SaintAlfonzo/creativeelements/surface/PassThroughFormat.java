@@ -85,6 +85,18 @@ public final class PassThroughFormat {
 		return out;
 	}
 
+	/**
+	 * The one line of a walk-through block that does not slow you: a tier whose values change nothing (short grass,
+	 * {@link PassTier.Values#inert()}) or leaf layers below {@code minLayers}. Shown at 1.00 too (never hidden by
+	 * {@code hideNormal}), so walk-through plants and piles still say so; the value is the soil's speed.
+	 * {@code layers} of {@code layersMax} as in {@link #lines} (0, 0 for a block without layers).
+	 */
+	public static Line plainWalk(PassTier.Values v, double soil, int layers, int layersMax) {
+		boolean layered = layersMax > 0;
+		return new Line(Kind.WALK, soil, false, false, v.walkOnlyMoving(), !isNormal(soil),
+				layered ? layersMax : 0, layered ? layers : 0);
+	}
+
 	public static boolean isNormal(double factor) {
 		return Math.abs(factor - 1.0) < EPSILON;
 	}

@@ -112,7 +112,7 @@ the goose golden egg
 ### 1.3 Fungi Delight (Backported Fungi)
 
 - **Content:** inky cap and morel (with colonies, huge forms, mushroom cows), truffles from truffle dirt, Weak Stomach and
-  Burrowing effects and potions, 32 items, 17 blocks, 34 recipes, 10 dishes, 5 crates. No cheese.
+  Burrowing effects and potions, 32 items, 16 blocks, 34 recipes, 10 dishes, 5 crates. No cheese.
 - **Dropped from the port:** config, sniffer, advancements, Botany Pots, compost hook, biome modifiers and placed features
   (8 configured features ship), `has_*` biome tags.
 - **Pack-owned systems it introduced:** the **mushroom spawn system** (`mushroom_spawns.json`, surface and cave modes,
@@ -1361,7 +1361,7 @@ The hamimelon feature keeps reading the pack's block tag `#creativeengineering:w
   it exists (dev) and otherwise the jar copy through `CDResources.text(path)` (new class). Same precedence as the scripts (10.4).
 - The switch is read with `global.CD.worldgen('wildCrops')` (no older-jar fallback since 2026-10-27).
 - Stale ids dropped on the way: Rustic's `add_wild_cotton`, `add_wild_bell_peppers`, `add_wild_coffee` and Miner's `cave_carrots`
-  (mushroom_spawns.json) in `disable_modifiers`; neither port ships biome modifiers, so the `forge:none` files did nothing.
+  (mushroom_spawns.json) in `disable_modifiers`; neither port ships biome modifiers, so the `creativeworldgen:off` files (`forge:none` then) did nothing.
 - `tools/gen_crop_worldgen_table.py` now also reads the members nested under `META-INF/jarjar/` of a bundle jar (it missed
   Farmer's Delight and Rustic since the CD install and reported their modifiers as unshipped).
 
@@ -1369,10 +1369,10 @@ The hamimelon feature keeps reading the pack's block tag `#creativeengineering:w
 
 2026-11-03: rule `sea_grape` added (wild sea grape on the sea floor of the warm, lukewarm and deep lukewarm oceans, pack feature
 `creativedelight:wild/sea_grape`, the Oceanic modifier off; ocean_delight.md 8, `farming/wild-crops #6`). `test_wild_crops.sh`
-passes again (69 crop tags match; 68 add modifiers, 51 `forge:none`); its Rhino harness now loads `_biome_rules.js` and the
+passes again (69 crop tags match; 68 add modifiers, 51 `creativeworldgen:off`; `forge:none` when run); its Rhino harness now loads `_biome_rules.js` and the
 mushroom script from `kubejs/data/creativeworldgen/kubejs/worldgen/` (it still pointed at the old server_scripts path).
 
-Offline 2026-10-25: `tools/test_wild_crops.sh` passes (63 crop tags match the generator; 62 add modifiers, 49 `forge:none`,
+Offline 2026-10-25: `tools/test_wild_crops.sh` passes (63 crop tags match the generator; 62 add modifiers, 49 `creativeworldgen:off` (`forge:none` when run),
 1 remove modifier; switch off: nothing; Neapolitan missing: its rows skipped); `test_mushroom_spawns.sh`, `test_wild_flowers.sh`,
 `test_bee_nests.sh` pass on `biome_traits.json`; Creative Common and CD build; the CD jar holds the script, the rules, the 15 features and
 `CDResources`. Live checks are queued (scratch_queue.md SQ-WCD).

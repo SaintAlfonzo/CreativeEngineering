@@ -50,7 +50,7 @@ This file has three parts, as asked:
 A food mod built around hostile and odd mobs: ghast tentacles, guardian fillets and endermites become meats, and slime,
 blaze powder, magma cream, glow ink, rotten flesh and turtle eggs become dishes, cookies, sauces and drinks. Almost
 every item gives effects on eating, all through MCreator procedures (code), not food properties. Two own effects:
-Dioxide (you cannot hold your breath: air is set to 2 every tick) and Collapsing (unused: nothing applies it). One
+Dioxide (you cannot hold your breath: air is capped at 2 every tick) and Collapsing (unused: nothing applies it). One
 potion, Dioxiding (awkward potion + raw guardian fillet), with splash, lingering and arrow forms. One block, the
 Candied Slime Block (9 candied slime). Raw meat comes from three replaced vanilla mob loot tables.
 
@@ -192,7 +192,7 @@ nutrition / saturation modifier. Stack is the item's own max stack. "Returns" is
 
 | Effect | Category, color | What it does | Sources |
 |---|---|---|---|
-| Dioxide (`hostiledelight:dioxide`) | harmful | Sets air to 2 every tick. On land: the air bar shows empty, no damage. In water: drowning damage within about a second. Water Breathing stops the damage (air never drops below 2) | raw fillet 30 s, patty 3 s, Dioxiding potion 3:00 (splash, lingering, arrow) |
+| Dioxide (`hostiledelight:dioxide`) | harmful | Caps air at 2 every tick (`DioxideDrownMixin`; the original set it to 2, which stopped drowning). On land: the air bar shows nearly empty, no damage. In water: drowning damage within about a second. Water Breathing stops the damage (air stays at 2) | raw fillet 30 s, patty 3 s, Dioxiding potion 3:00 (splash, lingering, arrow) |
 | Collapsing (`hostiledelight:collapsing`) | harmful, `#333333` | A global `LivingHurtEvent` handler: while it lasts, every hit also sets health to health - 3 (B4) | none: nothing applies it; only `/effect` |
 
 Dioxiding: awkward potion (bottle, splash or lingering) + raw Guardian Fillet, through a Forge `IBrewingRecipe`.

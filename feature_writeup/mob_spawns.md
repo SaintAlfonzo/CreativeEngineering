@@ -148,14 +148,14 @@ since the last restart), a WARNING says so.
 | `action` | `set`: spawn at `weight` (and `min`/`max` when given). Where the mob already spawns, its entries become one, in place, keeping its group unless given; where it doesn't, it is added to `category` (default the mob's own), group 1-1 unless given. Weight 0 = remove. `scale`: every existing weight x `factor`, rounded half up, at least 1; 0 = remove; never adds. `remove`: every entry, every category |
 | `where` / `add` / `except` | as `wild_crops.json`: `where` clauses OR'ed, traits in a clause AND'ed, `!trait` negated, traits from the `biomes` table in `wild_crops.json` (overworld only). `add`: biome ids or `#tags` (Nether, End). `except`: ids; it can't take members out of an added `#tag`. Unlike crops, ocean and cave biomes match |
 | `category`, `min`, `max` | for `set` |
-| `disable_modifiers` | a mod's own biome modifiers this rule replaces, each written as `forge:none` |
+| `disable_modifiers` | a mod's own biome modifiers this rule replaces, each written as `creativeworldgen:off` (Forge's `forge:none` logs a duplicate ERROR per file after the first) |
 | `label`, `notes` | shown in the report |
 
 **How it is applied:** `kubejs/server_scripts/worldgen/mob_spawns.js` (pattern of `wild_crops.js`):
 - `ServerEvents.tags('worldgen/biome')`: one biome tag per rule with the matched ids and `#tag` references
   (`global.tags`).
 - `ServerEvents.highPriorityData`: ONE biome modifier, `creativeengineering:forge/biome_modifier/mob_spawns.json`,
-  of type `creativeengineering:tune_spawns`, holding every usable rule in file order; plus `forge:none` over each
+  of type `creativeengineering:tune_spawns`, holding every usable rule in file order; plus `creativeworldgen:off` over each
   `disable_modifiers` id of a loaded mod. Numbers written JS-style (no Gson `2.0`). Nothing is written when CEConfig
   `mobSpawns` is off or the jar has no `SpawnTuning` (logged as an error when rules exist).
 - `ServerEvents.loaded`: checks the live tags against the rules and logs `SpawnTuning.summary()`: rules, biomes
@@ -286,7 +286,7 @@ Trader, patrols, phantoms and villages don't use biome lists (section 4).
    lines must match. Covers set/scale/remove, add with and without category, weight/factor 0, rounding, duplicates,
    remove-then-add, unchanged sets.
 2. **Rhino:** `mob_spawns.js` in the pack's Rhino fork with the fixture rules: every tag equals the generator's
-   selection, the modifier holds every rule in order with the right fields and JS-style numbers, `forge:none` for
+   selection, the modifier holds every rule in order with the right fields and JS-style numbers, `creativeworldgen:off` for
    `disable_modifiers`.
 3. **Rhino edge cases:** bad rules (id, action, missing weight, duplicate id, trait typo, tag in `except`, bad
    category) are reported and left out; switch off and a missing mod write nothing

@@ -9,7 +9,7 @@ then mid-build: Flower Patch spawning must also be configurable by density/frequ
 
 - Config `kubejs/generation_scripts/worldgen/wild_flowers.json`; traits come from wild_crops.json `biomes` (shared
   table). Runtime `kubejs/server_scripts/worldgen/wild_flowers.js` (highPriorityData: generates configured/placed
-  features + modifiers + forge:none; tags via global.tags). About 100 Botania palette+tier features, 378 files.
+  features + modifiers + creativeworldgen:off; tags via global.tags). About 100 Botania palette+tier features, 378 files.
 - Existing Terralith flower features are rewritten from a generated snapshot `flower_features.json`
   (`tools/gen_wild_flowers.py`, /cdevgen id `wild_flowers`); KubeJS can't read jars. Regenerate after mod updates or
   gen_soil_compat.py (the snapshot embeds soil-compat overrides); the test fails when stale.

@@ -78,5 +78,7 @@ public final class HHMachines {
             StompingBasinBlock.clearAirborneTracking();
             TroughFoods.clear();
         });
+        MinecraftForge.EVENT_BUS.addListener((net.minecraftforge.event.entity.living.LivingFallEvent event) ->
+                StompingBasinBlock.onLanding(event.getEntity(), event.getDistance()));
     }
 }

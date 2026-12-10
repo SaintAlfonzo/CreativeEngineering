@@ -65,6 +65,8 @@ ef.appetizing = 'fruitsdelight:appetizing';
 ef.brain_freeze = 'creativecommon:brain_freeze';
 // Shocked (TODO effects #29): Creative Common's own, registered in Java (effect/Shocked)
 ef.shocked = 'creativecommon:shocked';
+// Toxin (TODO ocean-foods #1): Creative Common's own, registered in Java (effect/Toxin)
+ef.toxin = 'creativecommon:toxin';
 
 // ############################## Keys added by tools/literal_id_swap.py ##############################
 // Ids used two or more times as literals in scripts (plan_rules_fixes.md section 7).
