@@ -1,7 +1,12 @@
 {
  "replace": false,
  "values": [
+  {"id": "biomancy:fertilizer", "required": false},
+  {"id": "biomancy:nutrients", "required": false},
   {"id": "botania:fertilizer", "required": false},
+  {"id": "cloudstorage:cloud", "required": false},
+  {"id": "cloudstorage:static_cloud", "required": false},
+  {"id": "create:tree_fertilizer", "required": false},
   {"id": "create_confectionery:cocoa_butter", "required": false},
   {"id": "create_confectionery:cocoa_powder", "required": false},
   {"id": "create_confectionery:crushed_cocoa", "required": false},
@@ -29,6 +34,8 @@
   {"id": "minecraft:sugar", "required": false},
   {"id": "minecraft:white_dye", "required": false},
   {"id": "minecraft:yellow_dye", "required": false},
+  {"id": "quark:cloud", "required": false},
+  {"id": "supplementaries:bubble_block", "required": false},
   {"id": "tmted:wheat_flour", "required": false},
   {"id": "vintagedelight:salt_dust", "required": false}
  ]

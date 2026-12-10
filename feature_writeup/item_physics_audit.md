@@ -15,68 +15,67 @@ physics tags. "Differs" = the family's behavior is not what the item does now.
 
 | Items | In a physics tag now | Differs from family | Mod default only | Unclassified |
 |---|---|---|---|---|
-| 21122 | 18766 | 1490 | 188 | 209 |
+| 20622 | 18765 | 1153 | 0 | 13 |
 
 | Rung | Items |
 |---|---|
-| material | 9461 |
+| material | 9474 |
 | tag | 3322 |
-| name | 2671 |
+| name | 2345 |
 | material+name | 1242 |
-| mod_ruling | 971 |
-| fire_resistant | 823 |
-| override | 793 |
-| ruling | 341 |
-| none | 209 |
+| override | 1153 |
+| fire_resistant | 824 |
+| mod_ruling | 811 |
+| ruling | 342 |
 | R35 | 191 |
-| mod_default | 188 |
 | material+P7 | 186 |
+| R27 | 168 |
 | gear_name | 167 |
-| R27 | 167 |
-| material+R13 | 98 |
+| material+R13 | 99 |
 | material+R12 | 96 |
-| gear | 53 |
+| gear | 48 |
 | tag+P7 | 42 |
 | edible+name | 39 |
 | edible | 38 |
 | material+name+P7 | 18 |
+| none | 13 |
 | name+R12 | 3 |
-| fuel | 2 |
 | tag+R12 | 1 |
 
 ## 2. Families
 
 | Family | Water | Fire | Items | Note |
 |---|---|---|---|---|
-| explosive | sink | burn | 77 | burn transform: explodes, blast 1.0, no block damage (R19, D3) |
-| lavaproof | sink | lavaproof | 1071 | obsidian, nether and end stone, quartz, diamond, netherite, code fire-resistant blocks (R29), specials (R31, R34); was refractory (R33); stony blocks narrowed by P7 |
-| lavaproof_float | float | lavaproof | 455 | code fire-resistant non-block items (R29), purpur (R31), manaweave (R35), floating specials (R34) |
-| stone | sink | fireproof | 1907 | overworld stone, cobblestone, deepslate, overworld ores, stone tools, dead coral (P7, R31) |
-| metal | sink | fireproof | 4251 | ingots, plates, metal blocks, metal parts and tools, Create components (R12), compasses (R31) |
-| machine | sink | fireproof | 1125 | composite devices: circuits, storage, computers, electronics, redstone components (R3) |
-| masonry | sink | fireproof | 1345 | fired clay, bricks, terracotta, concrete, tiles, plaster, sandstone, smooth stone (R6) |
-| earth | sink | fireproof | 407 | sand, gravel, dirt, mud, clay, ash, soot, soul sand, loose mineral |
+| explosive | sink | burn | 79 | burn transform: explodes, blast 1.0, no block damage (R19, D3) |
+| lavaproof | sink | lavaproof | 1064 | obsidian, nether and end stone, quartz, diamond, netherite, code fire-resistant blocks (R29), specials (R31, R34); was refractory (R33); stony blocks narrowed by P7 |
+| lavaproof_float | float | lavaproof | 456 | code fire-resistant non-block items (R29), purpur (R31), manaweave (R35), floating specials (R34) |
+| stone | sink | fireproof | 1895 | overworld stone, cobblestone, deepslate, overworld ores, stone tools, dead coral (P7, R31) |
+| metal | sink | fireproof | 4228 | ingots, plates, metal blocks, metal parts and tools, Create components (R12), compasses (R31) |
+| machine | sink | fireproof | 824 | composite devices: circuits, storage, computers, electronics, redstone components (R3) |
+| masonry | sink | fireproof | 1322 | fired clay, bricks, terracotta, concrete, tiles, plaster, sandstone, smooth stone (R6) |
+| earth | sink | fireproof | 406 | sand, gravel, dirt, mud, clay, ash, soot, soul sand, loose mineral |
 | gem | sink | lavaproof | 84 | gems, their shards, clusters, buds, storage and budding blocks: items skim on lava, blocks dip then rise (P11, P20) |
-| crystal | sink | fireproof | 184 | other crystals, gem tools and decor, nether geode crystals, prismarine (R6, P20) |
+| crystal | sink | fireproof | 193 | other crystals, gem tools and decor, nether geode crystals, prismarine (R6, P20) |
 | glass | sink | burn | 611 | burn transform: dirty glass |
-| container | sink | fireproof | 777 | bottles, potions, buckets, jars, cans, bottled drinks, empty ones too (R9) |
-| powder | sink | fireproof | 60 | dense powders: redstone, glowstone, metal dusts (D4) |
-| fuel | sink | burn | 55 | coal, charcoal, torches, campfires, redstone lamps (R10) |
-| heavy_wood | sink | burn | 36 | treated wood (R11, no ash D2), crossbow, wooden shield, armor stand (R7) |
+| container | sink | fireproof | 790 | bottles, potions, buckets, jars, cans, bottled drinks, empty ones too (R9) |
+| powder | sink | fireproof | 57 | dense powders: redstone, glowstone, metal dusts (D4) |
+| fuel | sink | burn | 61 | coal, charcoal, torches, campfires, redstone lamps (R10) |
+| heavy_wood | sink | burn | 37 | treated wood (R11, no ash D2), crossbow, wooden shield, armor stand (R7) |
 | coral | sink | burn | 141 | living coral blocks, fans and plants: burn into their dead form (R31) |
-| ice | float | burn | 30 | ice and snow (R2) |
+| ice | float | burn | 43 | ice and snow (R2) |
 | sculk | float | fireproof | 9 | sculk blocks (R31) |
-| wood | float | burn | 4234 | burn transform: ash (R18); wooden and leather-free tools (R14) |
+| wood | float | burn | 4205 | burn transform: ash (R18); wooden and leather-free tools (R14) |
 | nether_wood | float | lavaproof | 155 | crimson and warped wood (R1); skims on lava (R17) |
-| produce | float | burn | 247 | crops, fruit, vegetables, mushrooms, kelp, gourds |
-| food | float | burn | 1388 | prepared food not in a container: jello, ice cream, feasts, pies (R15) |
-| organic | float | burn | 354 | mob drops: bone, flesh, hide, leather gear, slime, shell, horn; belts (R12, D1) |
-| packed | float | burn | 130 | storage forms of skim items: bales, sacks, petal blocks (R13, R27) |
-| foliage | skim | burn | 575 | leaves, flowers, petals, seeds, grass, saplings, vines |
-| fibre | skim | burn | 880 | wool, cloth, string, paper, books, feathers, hats |
-| light_powder | skim | burn | 30 | flour, sugar, bone meal, sawdust, pollen |
-| technical | sink | burn | 295 | spawn eggs, debug and creative-only items |
-| unclassified | sink | burn | 209 | no rung matched: listed for the owner (R20) |
+| produce | float | burn | 242 | crops, fruit, vegetables, mushrooms, kelp, gourds |
+| food | float | burn | 1374 | prepared food not in a container: jello, ice cream, feasts, pies (R15) |
+| organic | float | burn | 373 | mob drops: bone, flesh, hide, leather gear, slime, shell, horn; belts (R12, D1) |
+| packed | float | burn | 132 | storage forms of skim items: bales, sacks, petal blocks (R13, R27) |
+| foliage | skim | burn | 546 | leaves, flowers, petals, seeds, grass, saplings, vines |
+| fiber | skim | burn | 911 | wool, cloth, string, paper, books, feathers, hats |
+| light_powder | skim | burn | 37 | flour, sugar, bone meal, sawdust, pollen |
+| ethereal | skim | lavaproof | 14 | light magic: ectoplasm, phantom membrane, pixie dust, ghast tear, souls (R41, R45) |
+| technical | sink | burn | 320 | spawn eggs, debug and creative-only items |
+| unclassified | sink | burn | 13 | no rung matched: listed for the owner (R20) |
 
 ## 3. By mod
 
@@ -84,142 +83,112 @@ Sorted by items needing attention (unclassified + mod default + differs).
 
 | Mod | Items | Manual | Unclassified | Mod default | Differs | Top families |
 |---|---|---|---|---|---|---|
-| refinedstorage | 333 | 0 | 0 | 0 | 309 | machine 304, technical 24, lavaproof 4 |
-| everycomp | 854 | 595 | 0 | 4 | 229 | wood 786, fibre 33, glass 30 |
-| domum_ornamentum | 91 | 0 | 0 | 20 | 91 | wood 30, masonry 23, fibre 18 |
-| creativedelight | 501 | 482 | 12 | 0 | 60 | container 342, wood 65, food 23 |
-| tobacconistmod | 48 | 0 | 0 | 2 | 48 | foliage 29, container 18, fibre 1 |
-| biomancy | 116 | 67 | 43 | 0 | 5 | unclassified 43, organic 38, metal 8 |
-| create_dd | 460 | 417 | 0 | 0 | 46 | stone 175, wood 63, lavaproof 54 |
+| everycomp | 854 | 595 | 0 | 0 | 229 | wood 786, fiber 33, glass 30 |
+| creativedelight | 501 | 482 | 0 | 0 | 72 | container 348, wood 65, food 26 |
+| biomancy | 116 | 67 | 0 | 0 | 48 | organic 47, container 23, machine 11 |
 | delightful | 136 | 132 | 0 | 0 | 46 | food 42, metal 33, lavaproof 14 |
-| minecraft | 1151 | 1003 | 1 | 0 | 44 | wood 148, metal 122, stone 116 |
-| fruitsdelight | 274 | 270 | 0 | 2 | 41 | food 126, metal 67, produce 32 |
-| geode | 96 | 95 | 0 | 0 | 43 | gem 50, crystal 34, lavaproof 7 |
-| floralench | 121 | 90 | 0 | 6 | 31 | foliage 42, stone 34, masonry 31 |
+| create_dd | 460 | 417 | 0 | 0 | 45 | stone 175, wood 63, lavaproof 54 |
+| fruitsdelight | 274 | 270 | 0 | 0 | 41 | food 124, metal 67, produce 32 |
 | vinery | 151 | 147 | 0 | 0 | 35 | wood 63, container 35, foliage 14 |
-| farmersrespite | 50 | 43 | 0 | 3 | 31 | container 20, food 15, foliage 8 |
-| yuushya | 56 | 8 | 33 | 0 | 1 | unclassified 33, technical 14, metal 3 |
+| minecraft | 1151 | 1003 | 0 | 0 | 33 | wood 148, metal 122, stone 116 |
 | colored_water | 64 | 64 | 0 | 0 | 32 | container 64 |
-| upgrade_aquatic | 396 | 222 | 0 | 2 | 30 | coral 126, stone 100, wood 56 |
+| upgrade_aquatic | 396 | 222 | 0 | 0 | 32 | coral 126, stone 100, wood 56 |
+| farmersrespite | 50 | 43 | 0 | 0 | 31 | container 23, food 12, foliage 8 |
+| floralench | 121 | 90 | 0 | 0 | 31 | foliage 42, stone 34, masonry 31 |
 | securitycraft | 562 | 559 | 0 | 0 | 31 | lavaproof 422, machine 35, metal 34 |
-| physics_gun_mod | 23 | 0 | 0 | 3 | 23 | metal 20, machine 3 |
-| botania | 846 | 788 | 14 | 0 | 8 | foliage 141, stone 118, lavaproof 104 |
-| hearthandharvest | 132 | 129 | 2 | 0 | 20 | food 34, container 23, wood 17 |
-| hostiledelight | 70 | 67 | 0 | 2 | 20 | food 62, container 6, lavaproof_float 1 |
-| create | 614 | 585 | 0 | 18 | 3 | metal 276, stone 223, lavaproof 42 |
-| railways | 529 | 510 | 0 | 2 | 18 | metal 484, fibre 32, nether_wood 6 |
+| cold_sweat | 30 | 0 | 12 | 0 | 17 | unclassified 12, organic 6, stone 4 |
+| hearthandharvest | 132 | 129 | 0 | 0 | 24 | food 34, container 23, wood 15 |
+| hostiledelight | 70 | 67 | 0 | 0 | 20 | food 62, container 6, lavaproof_float 1 |
 | brewinandchewin | 44 | 41 | 0 | 0 | 19 | food 22, container 17, wood 2 |
-| goldenfood | 37 | 37 | 0 | 0 | 19 | food 35, fibre 2 |
-| supplementaries | 241 | 212 | 10 | 0 | 9 | wood 70, metal 53, fibre 36 |
-| simplehats | 310 | 310 | 0 | 17 | 0 | lavaproof_float 293, fibre 17 |
-| ae2 | 381 | 350 | 0 | 0 | 15 | machine 181, lavaproof 47, metal 36 |
-| vintagedelight | 207 | 174 | 0 | 1 | 13 | food 73, metal 31, glass 21 |
-| dustrial_decor | 101 | 91 | 0 | 12 | 0 | metal 78, glass 10, masonry 4 |
-| create_things_and_misc | 90 | 89 | 0 | 7 | 4 | metal 56, wood 16, lavaproof 4 |
-| creativeengineering | 91 | 79 | 2 | 0 | 9 | metal 76, powder 3, lavaproof 3 |
-| controlengineering | 27 | 27 | 0 | 10 | 0 | machine 14, metal 13 |
-| farmersdelight | 175 | 175 | 0 | 1 | 9 | food 78, wood 39, foliage 14 |
+| goldenfood | 37 | 37 | 0 | 0 | 19 | food 35, fiber 2 |
+| supplementaries | 241 | 212 | 0 | 0 | 19 | wood 72, metal 57, fiber 37 |
+| botania | 846 | 788 | 0 | 0 | 18 | foliage 141, stone 118, lavaproof 103 |
+| railways | 529 | 510 | 0 | 0 | 18 | metal 484, fiber 32, nether_wood 6 |
+| frostbittenbackport | 15 | 0 | 1 | 0 | 13 | ice 13, technical 1, unclassified 1 |
+| vintagedelight | 207 | 174 | 0 | 0 | 13 | food 73, metal 31, glass 21 |
+| dustrial_decor | 101 | 91 | 0 | 0 | 12 | metal 66, fiber 15, glass 10 |
+| create | 614 | 585 | 0 | 0 | 11 | metal 268, stone 223, lavaproof 44 |
+| ae2 | 381 | 350 | 0 | 0 | 10 | machine 181, lavaproof 47, metal 36 |
 | rusticdelight | 152 | 152 | 0 | 0 | 10 | food 92, produce 39, foliage 10 |
-| cozys-improved-cats | 11 | 3 | 4 | 0 | 5 | unclassified 4, organic 2, food 2 |
-| ends_delight | 64 | 62 | 0 | 1 | 8 | food 47, lavaproof 6, container 5 |
-| neapolitan | 91 | 88 | 0 | 1 | 8 | food 41, wood 17, earth 10 |
-| structurize | 9 | 0 | 8 | 0 | 1 | unclassified 8, metal 1 |
-| cloudstorage | 21 | 17 | 0 | 8 | 0 | machine 8, container 2, earth 2 |
-| exposure | 19 | 18 | 0 | 7 | 1 | machine 9, fibre 7, wood 2 |
+| cozys-improved-cats | 11 | 3 | 0 | 0 | 9 | organic 3, food 3, fiber 3 |
+| ends_delight | 64 | 62 | 0 | 0 | 9 | food 46, lavaproof 6, container 5 |
+| farmersdelight | 175 | 175 | 0 | 0 | 9 | food 78, wood 39, foliage 14 |
+| neapolitan | 91 | 88 | 0 | 0 | 8 | food 40, wood 18, earth 10 |
 | veggiesdelight | 90 | 86 | 0 | 0 | 8 | food 59, produce 16, foliage 11 |
-| immersivepetroleum | 46 | 45 | 0 | 7 | 0 | metal 17, container 16, stone 4 |
-| ricksportalgun | 6 | 0 | 0 | 1 | 6 | metal 3, container 2, machine 1 |
-| sculktransporting | 11 | 4 | 7 | 0 | 0 | unclassified 7, sculk 3, wood 1 |
-| alexsmobs | 270 | 176 | 0 | 0 | 6 | technical 86, organic 76, container 19 |
-| endersdelight | 34 | 34 | 0 | 3 | 3 | food 24, foliage 4, wood 2 |
-| immersive_weathering | 280 | 271 | 1 | 0 | 5 | metal 90, stone 59, foliage 42 |
-| mca | 57 | 50 | 2 | 0 | 4 | fibre 16, stone 11, metal 9 |
-| quark | 844 | 724 | 5 | 0 | 1 | stone 223, wood 214, glass 105 |
-| tempad | 21 | 14 | 6 | 0 | 0 | machine 8, unclassified 6, stone 5 |
-| wares | 7 | 1 | 6 | 0 | 0 | unclassified 6, wood 1 |
-| canned_goods | 45 | 44 | 0 | 2 | 3 | container 42, metal 2, technical 1 |
-| cookingforblockheads | 36 | 31 | 0 | 2 | 3 | stone 22, metal 6, fibre 3 |
-| create_confectionery | 74 | 73 | 0 | 3 | 2 | food 43, masonry 18, container 6 |
+| sculktransporting | 11 | 4 | 0 | 0 | 7 | machine 7, sculk 3, wood 1 |
+| alexsmobs | 270 | 176 | 0 | 0 | 6 | technical 86, organic 75, container 19 |
+| endersdelight | 34 | 34 | 0 | 0 | 6 | food 21, foliage 3, crystal 3 |
+| immersive_weathering | 280 | 271 | 0 | 0 | 6 | metal 90, stone 59, foliage 42 |
+| immersivepetroleum | 46 | 45 | 0 | 0 | 6 | container 16, metal 11, machine 5 |
+| mca | 57 | 50 | 0 | 0 | 6 | fiber 18, stone 11, metal 9 |
+| quark | 844 | 724 | 0 | 0 | 6 | stone 223, wood 216, glass 105 |
+| tempad | 21 | 14 | 0 | 0 | 6 | machine 14, stone 5, technical 1 |
+| wares | 7 | 1 | 0 | 0 | 6 | fiber 6, wood 1 |
+| canned_goods | 45 | 44 | 0 | 0 | 5 | container 41, metal 2, technical 1 |
+| cloudstorage | 21 | 17 | 0 | 0 | 5 | organic 5, container 2, metal 2 |
 | everythingcopper | 153 | 152 | 0 | 0 | 5 | metal 143, wood 9, explosive 1 |
-| immersiveengineering | 473 | 436 | 0 | 0 | 5 | metal 306, masonry 31, fibre 21 |
-| incubation_additions | 5 | 0 | 1 | 0 | 4 | wood 2, organic 2, unclassified 1 |
-| kubejs | 221 | 215 | 4 | 0 | 1 | food 104, metal 48, lavaproof_float 31 |
-| oceanic_delight | 45 | 43 | 0 | 1 | 4 | food 36, foliage 3, container 2 |
-| refinedcooking | 3 | 0 | 0 | 2 | 3 | food 2, machine 1 |
-| storagedrawers | 92 | 90 | 0 | 5 | 0 | wood 70, stone 7, machine 7 |
-| witchmobility | 15 | 10 | 5 | 0 | 0 | unclassified 5, lavaproof 3, organic 2 |
-| abnormals_delight | 40 | 39 | 0 | 1 | 3 | food 20, wood 16, organic 2 |
-| computercraft | 22 | 22 | 0 | 4 | 0 | machine 13, stone 8, fibre 1 |
-| create_enchantment_industry | 6 | 6 | 0 | 2 | 2 | metal 4, container 2 |
-| ftbquests | 13 | 7 | 4 | 0 | 0 | unclassified 4, metal 4, technical 2 |
-| immersive_paintings | 4 | 0 | 4 | 0 | 0 | unclassified 4 |
-| nethersdelight | 34 | 33 | 0 | 1 | 3 | food 15, lavaproof 6, foliage 4 |
+| exposure | 19 | 18 | 0 | 0 | 5 | fiber 12, machine 4, wood 2 |
+| immersiveengineering | 473 | 436 | 0 | 0 | 5 | metal 306, masonry 31, fiber 21 |
+| storagedrawers | 92 | 90 | 0 | 0 | 5 | wood 65, metal 8, stone 7 |
+| immersive_paintings | 4 | 0 | 0 | 0 | 4 | fiber 2, wood 2 |
+| oceanic_delight | 45 | 43 | 0 | 0 | 4 | food 35, foliage 3, container 2 |
 | pneumaticcraft | 306 | 300 | 0 | 0 | 4 | metal 153, machine 96, container 16 |
 | suppsquared | 70 | 66 | 0 | 0 | 4 | metal 24, wood 23, packed 15 |
-| architects_palette | 510 | 495 | 0 | 3 | 0 | stone 178, masonry 121, metal 71 |
-| citadel | 5 | 1 | 3 | 0 | 0 | unclassified 3, fibre 1, technical 1 |
-| create_central_kitchen | 32 | 31 | 0 | 3 | 0 | food 28, technical 1, produce 1 |
-| creative_labels | 3 | 0 | 1 | 0 | 2 | fibre 2, unclassified 1 |
-| dimpaintings | 3 | 0 | 3 | 0 | 0 | unclassified 3 |
-| etched | 11 | 8 | 3 | 0 | 0 | wood 4, unclassified 3, fibre 2 |
-| exposure_extras | 3 | 0 | 0 | 0 | 3 | metal 1, machine 1, lavaproof 1 |
+| abnormals_delight | 40 | 39 | 0 | 0 | 3 | food 19, wood 16, organic 2 |
+| controlengineering | 27 | 27 | 0 | 0 | 3 | metal 13, machine 11, fiber 3 |
+| cookingforblockheads | 36 | 31 | 0 | 0 | 3 | stone 22, metal 6, fiber 3 |
+| create_enchantment_industry | 6 | 6 | 0 | 0 | 3 | metal 2, container 2, fiber 1 |
+| create_things_and_misc | 90 | 89 | 0 | 0 | 3 | metal 55, wood 16, lavaproof 4 |
+| createaddition | 24 | 24 | 0 | 0 | 3 | metal 9, food 4, fuel 3 |
+| etched | 11 | 8 | 0 | 0 | 3 | wood 4, fiber 3, metal 3 |
+| kubejs | 221 | 215 | 0 | 0 | 3 | food 104, metal 51, lavaproof_float 31 |
 | moredelight | 33 | 31 | 0 | 0 | 3 | food 29, produce 2, stone 1 |
-| oceansdelight | 18 | 16 | 0 | 1 | 2 | food 16, metal 1, organic 1 |
+| nethersdelight | 34 | 33 | 0 | 0 | 3 | food 15, lavaproof 6, foliage 4 |
 | potionbundles | 3 | 3 | 0 | 0 | 3 | container 3 |
 | powergrid | 119 | 117 | 0 | 0 | 3 | metal 53, machine 39, stone 12 |
-| prettypipes | 37 | 37 | 0 | 3 | 0 | machine 33, metal 2, stone 2 |
-| projectred_core | 45 | 44 | 0 | 0 | 3 | machine 32, metal 8, gem 3 |
-| waystones | 28 | 27 | 1 | 0 | 2 | stone 22, fibre 3, unclassified 1 |
-| barbequesdelight | 46 | 44 | 2 | 0 | 0 | food 20, wood 14, nether_wood 4 |
-| constructionwand | 6 | 4 | 2 | 0 | 0 | unclassified 2, lavaproof 1, lavaproof_float 1 |
-| createaddition | 24 | 24 | 0 | 2 | 0 | metal 11, food 4, container 2 |
-| decorative_blocks | 46 | 45 | 0 | 1 | 1 | wood 32, nether_wood 8, metal 4 |
-| domesticationinnovation | 25 | 22 | 2 | 0 | 0 | fibre 17, unclassified 2, wood 2 |
+| barbequesdelight | 46 | 44 | 0 | 0 | 2 | food 20, wood 14, nether_wood 4 |
+| computercraft | 22 | 22 | 0 | 0 | 2 | machine 11, stone 8, fiber 3 |
+| constructionwand | 6 | 4 | 0 | 0 | 2 | crystal 2, lavaproof 1, lavaproof_float 1 |
+| create_confectionery | 74 | 73 | 0 | 0 | 2 | food 42, masonry 18, container 6 |
+| creativeengineering | 91 | 88 | 0 | 0 | 2 | metal 77, powder 3, lavaproof 3 |
+| domesticationinnovation | 25 | 22 | 0 | 0 | 2 | fiber 18, wood 2, metal 2 |
 | dramaticdoors | 155 | 153 | 0 | 0 | 2 | wood 87, metal 44, lavaproof 18 |
-| handcrafted | 260 | 247 | 0 | 2 | 0 | wood 126, fibre 42, nether_wood 30 |
-| lightmanscurrency | 601 | 600 | 0 | 2 | 0 | wood 481, metal 91, machine 11 |
 | littlelogistics | 33 | 30 | 0 | 0 | 2 | metal 29, machine 2, wood 1 |
-| sereneseasons | 3 | 1 | 2 | 0 | 0 | unclassified 2, machine 1 |
-| solraspberrypie | 3 | 1 | 2 | 0 | 0 | unclassified 2, wood 1 |
+| oceansdelight | 18 | 16 | 0 | 0 | 2 | food 16, metal 1, organic 1 |
 | tmted | 2 | 1 | 0 | 0 | 2 | container 1, light_powder 1 |
-| appbot | 14 | 13 | 0 | 1 | 0 | machine 12, technical 1, crystal 1 |
-| astikorcarts | 4 | 4 | 0 | 1 | 0 | wood 4 |
-| biomesoplenty | 9 | 8 | 1 | 0 | 0 | organic 6, unclassified 1, container 1 |
-| breezy | 2 | 1 | 1 | 0 | 0 | metal 1, unclassified 1 |
+| waystones | 28 | 27 | 0 | 0 | 2 | stone 22, fiber 3, crystal 1 |
+| architects_palette | 510 | 495 | 0 | 0 | 1 | stone 175, masonry 121, metal 71 |
+| biomesoplenty | 9 | 8 | 0 | 0 | 1 | organic 6, container 2, fiber 1 |
+| breezy | 2 | 1 | 0 | 0 | 1 | metal 1, fiber 1 |
 | buzzier_bees | 27 | 25 | 0 | 0 | 1 | earth 13, foliage 4, container 3 |
 | corn_delight | 24 | 24 | 0 | 0 | 1 | food 17, produce 2, foliage 2 |
-| create_deep_dark | 11 | 11 | 0 | 0 | 1 | lavaproof_float 5, lavaproof 3, gem 1 |
-| create_netherless | 4 | 2 | 1 | 0 | 0 | fuel 1, unclassified 1, lavaproof 1 |
-| create_questing | 1 | 0 | 1 | 0 | 0 | unclassified 1 |
-| createappliedkinetics | 13 | 13 | 0 | 1 | 0 | machine 11, stone 2 |
-| creategoggles | 20 | 20 | 0 | 1 | 0 | metal 13, organic 3, lavaproof 2 |
-| creativecompat | 1 | 0 | 1 | 0 | 0 | unclassified 1 |
-| creativeequipment | 31 | 30 | 1 | 0 | 0 | wood 17, lavaproof_float 9, metal 2 |
-| creativelabels | 3 | 2 | 1 | 0 | 0 | fibre 2, unclassified 1 |
-| dummmmmmy | 1 | 0 | 1 | 0 | 0 | unclassified 1 |
-| enderstorage | 3 | 3 | 0 | 1 | 0 | stone 1, lavaproof 1, metal 1 |
-| explorerscompass | 1 | 0 | 1 | 0 | 0 | unclassified 1 |
-| immersiveposts | 18 | 18 | 0 | 1 | 0 | metal 18 |
-| littlecontraptions | 2 | 2 | 0 | 1 | 0 | metal 2 |
-| monobank | 2 | 1 | 1 | 0 | 0 | lavaproof 1, unclassified 1 |
-| multipiston | 1 | 0 | 1 | 0 | 0 | unclassified 1 |
-| naturescompass | 1 | 0 | 1 | 0 | 0 | unclassified 1 |
-| ppfluids | 11 | 11 | 0 | 1 | 0 | machine 9, container 1, metal 1 |
+| create_netherless | 4 | 2 | 0 | 0 | 1 | fuel 1, ethereal 1, lavaproof 1 |
+| creativeequipment | 31 | 30 | 0 | 0 | 1 | wood 17, lavaproof_float 9, metal 3 |
+| creativelabels | 3 | 2 | 0 | 0 | 1 | fiber 2, organic 1 |
+| decorative_blocks | 46 | 45 | 0 | 0 | 1 | wood 31, nether_wood 8, metal 4 |
+| dummmmmmy | 1 | 0 | 0 | 0 | 1 | wood 1 |
+| explorerscompass | 1 | 0 | 0 | 0 | 1 | metal 1 |
+| monobank | 2 | 1 | 0 | 0 | 1 | lavaproof 1, metal 1 |
+| naturescompass | 1 | 0 | 0 | 0 | 1 | metal 1 |
 | quarkdelight | 10 | 10 | 0 | 0 | 1 | food 9, container 1 |
-| roll_delight | 17 | 16 | 1 | 0 | 0 | food 15, unclassified 1, wood 1 |
+| roll_delight | 17 | 16 | 0 | 0 | 1 | food 15, wood 2 |
 | salt | 12 | 11 | 0 | 0 | 1 | earth 7, stone 5 |
-| sophisticatedbackpacks | 49 | 46 | 1 | 0 | 0 | machine 35, metal 8, explosive 2 |
+| sereneseasons | 3 | 1 | 0 | 0 | 1 | fiber 1, machine 1, technical 1 |
+| sophisticatedbackpacks | 49 | 46 | 0 | 0 | 1 | machine 35, metal 8, explosive 2 |
 | splash_milk | 3 | 3 | 0 | 0 | 1 | container 3 |
 | twigs | 256 | 255 | 0 | 0 | 1 | stone 155, masonry 46, lavaproof 16 |
-| xpbook | 2 | 2 | 0 | 0 | 1 | fibre 1, lavaproof 1 |
+| wardrobe | 71 | 70 | 0 | 0 | 1 | fiber 47, organic 9, wood 6 |
+| xpbook | 2 | 2 | 0 | 0 | 1 | fiber 1, lavaproof 1 |
 | advancedperipherals | 22 | 22 | 0 | 0 | 0 | metal 13, lavaproof 6, machine 3 |
 | alexsabnormalities | 63 | 63 | 0 | 0 | 0 | masonry 35, stone 17, organic 8 |
 | alexsdelight | 23 | 23 | 0 | 0 | 0 | food 23 |
-| another_furniture | 145 | 145 | 0 | 0 | 0 | wood 114, fibre 16, nether_wood 14 |
+| another_furniture | 145 | 145 | 0 | 0 | 0 | wood 114, fiber 16, nether_wood 14 |
+| appbot | 14 | 13 | 0 | 0 | 0 | machine 12, technical 1, crystal 1 |
 | appliedcooking | 1 | 1 | 0 | 0 | 0 | metal 1 |
 | armor_trims | 17 | 17 | 0 | 0 | 0 | metal 16, lavaproof 1 |
-| beautify | 53 | 52 | 0 | 0 | 0 | wood 29, metal 19, fibre 2 |
-| bedspreads | 1 | 1 | 0 | 0 | 0 | fibre 1 |
+| astikorcarts | 4 | 4 | 0 | 0 | 0 | wood 4 |
+| beautify | 53 | 52 | 0 | 0 | 0 | wood 29, metal 19, fiber 2 |
+| bedspreads | 1 | 1 | 0 | 0 | 0 | fiber 1 |
 | bellsandwhistles | 36 | 35 | 0 | 0 | 0 | metal 34, glass 1, stone 1 |
 | berry_good | 8 | 8 | 0 | 0 | 0 | food 3, wood 2, foliage 2 |
 | blocky_siege | 97 | 61 | 0 | 0 | 0 | metal 55, explosive 36, wood 3 |
@@ -232,21 +201,27 @@ Sorted by items needing attention (unclassified + mod default + differs).
 | cccbridge | 5 | 5 | 0 | 0 | 0 | metal 4, stone 1 |
 | chalk | 17 | 17 | 0 | 0 | 0 | masonry 17 |
 | chimes | 6 | 5 | 0 | 0 | 0 | metal 3, wood 2, glass 1 |
+| citadel | 5 | 1 | 0 | 0 | 0 | technical 4, fiber 1 |
 | clayworks | 173 | 173 | 0 | 0 | 0 | masonry 173 |
-| comforts | 33 | 33 | 0 | 0 | 0 | fibre 17, packed 16 |
+| comforts | 33 | 33 | 0 | 0 | 0 | fiber 17, packed 16 |
 | compressedcreativity | 33 | 33 | 0 | 0 | 0 | wood 16, metal 10, stone 4 |
 | copycats | 45 | 45 | 0 | 0 | 0 | metal 41, wood 4 |
+| create_central_kitchen | 32 | 31 | 0 | 0 | 0 | food 25, fiber 3, technical 1 |
 | create_compressed | 25 | 25 | 0 | 0 | 0 | stone 9, metal 7, wood 3 |
 | create_crush_everything | 3 | 3 | 0 | 0 | 0 | gem 1, organic 1, lavaproof 1 |
 | create_crystal_clear | 26 | 8 | 0 | 0 | 0 | glass 18, metal 8 |
+| create_deep_dark | 11 | 11 | 0 | 0 | 0 | lavaproof_float 5, lavaproof 3, gem 1 |
 | create_factory | 21 | 21 | 0 | 0 | 0 | food 21 |
 | create_mechanical_extruder | 1 | 1 | 0 | 0 | 0 | stone 1 |
 | create_power_loader | 4 | 0 | 0 | 0 | 0 | glass 4 |
 | create_tweaked_controllers | 1 | 1 | 0 | 0 | 0 | machine 1 |
+| createappliedkinetics | 13 | 13 | 0 | 0 | 0 | machine 11, stone 2 |
 | createdeco | 612 | 612 | 0 | 0 | 0 | masonry 416, metal 186, lavaproof 8 |
 | createframed | 170 | 34 | 0 | 0 | 0 | glass 136, wood 17, metal 17 |
 | creategbd | 5 | 5 | 0 | 0 | 0 | machine 4, lavaproof_float 1 |
+| creategoggles | 20 | 20 | 0 | 0 | 0 | metal 13, organic 3, lavaproof 2 |
 | creativebrewing | 3 | 3 | 0 | 0 | 0 | container 3 |
+| creativeelements | 1 | 0 | 0 | 0 | 0 | heavy_wood 1 |
 | creativemagic | 1 | 1 | 0 | 0 | 0 | metal 1 |
 | customizableelytra | 2 | 2 | 0 | 0 | 0 | lavaproof_float 2 |
 | davebuildingmod | 584 | 546 | 0 | 0 | 0 | metal 417, wood 47, stone 38 |
@@ -255,38 +230,44 @@ Sorted by items needing attention (unclassified + mod default + differs).
 | dragonloot | 16 | 16 | 0 | 0 | 0 | lavaproof_float 15, metal 1 |
 | dreamcatcher | 1 | 1 | 0 | 0 | 0 | lavaproof_float 1 |
 | endercrop | 2 | 2 | 0 | 0 | 0 | foliage 1, lavaproof 1 |
+| enderstorage | 3 | 3 | 0 | 0 | 0 | stone 1, lavaproof 1, metal 1 |
 | endportal | 1 | 1 | 0 | 0 | 0 | lavaproof_float 1 |
 | engineersdecor | 99 | 94 | 0 | 0 | 0 | metal 41, masonry 23, wood 18 |
-| exposure_expanded | 32 | 30 | 0 | 0 | 0 | machine 16, fibre 14, glass 2 |
-| exposure_polaroid | 5 | 5 | 0 | 0 | 0 | fibre 4, machine 1 |
+| exposure_expanded | 32 | 30 | 0 | 0 | 0 | machine 16, fiber 14, glass 2 |
+| exposure_polaroid | 5 | 5 | 0 | 0 | 0 | fiber 4, machine 1 |
 | exposureextras | 3 | 3 | 0 | 0 | 0 | metal 1, machine 1, lavaproof_float 1 |
 | extendedgears | 4 | 4 | 0 | 0 | 0 | wood 4 |
-| fairylights | 29 | 29 | 0 | 0 | 0 | fibre 19, metal 7, organic 2 |
-| fantasyfurniture | 294 | 289 | 0 | 0 | 0 | wood 215, fibre 35, metal 13 |
+| fairylights | 29 | 29 | 0 | 0 | 0 | fiber 19, metal 7, organic 2 |
+| fantasyfurniture | 294 | 289 | 0 | 0 | 0 | wood 215, fiber 35, metal 13 |
 | farmingforblockheads | 3 | 3 | 0 | 0 | 0 | wood 3 |
 | felsic_gear | 11 | 11 | 0 | 0 | 0 | lavaproof_float 9, stone 1, lavaproof 1 |
 | fireflybushport | 1 | 1 | 0 | 0 | 0 | foliage 1 |
 | flesh_that_hates | 14 | 2 | 0 | 0 | 0 | technical 12, food 2 |
 | fortuneonneterite_i_ig_z | 3 | 3 | 0 | 0 | 0 | metal 1, lavaproof_float 1, lavaproof 1 |
 | framedblocks | 139 | 136 | 0 | 0 | 0 | wood 134, fuel 3, machine 1 |
+| ftbquests | 13 | 7 | 0 | 0 | 0 | technical 6, metal 4, fiber 1 |
 | fulleng | 7 | 7 | 0 | 0 | 0 | metal 7 |
 | fungidelight | 32 | 30 | 0 | 0 | 0 | produce 15, food 10, wood 3 |
 | gates | 14 | 14 | 0 | 0 | 0 | wood 9, metal 3, machine 2 |
-| glow_ink_plus | 32 | 32 | 0 | 0 | 0 | fibre 32 |
+| geode | 96 | 95 | 0 | 0 | 0 | gem 50, crystal 34, lavaproof 7 |
+| glow_ink_plus | 32 | 32 | 0 | 0 | 0 | fiber 32 |
+| handcrafted | 260 | 247 | 0 | 0 | 0 | wood 126, fiber 42, nether_wood 30 |
 | heartstone | 1 | 1 | 0 | 0 | 0 | lavaproof 1 |
 | immersive_armors | 40 | 40 | 0 | 0 | 0 | metal 12, organic 8, lavaproof 8 |
 | immersive_portals | 2 | 1 | 0 | 0 | 0 | technical 1, metal 1 |
+| immersiveposts | 18 | 18 | 0 | 0 | 0 | metal 18 |
 | incubation | 5 | 5 | 0 | 0 | 0 | wood 1, packed 1, food 1 |
 | interiors | 37 | 37 | 0 | 0 | 0 | wood 37 |
 | iron_fishing_rods | 7 | 7 | 0 | 0 | 0 | metal 4, lavaproof 3 |
-| itemfilters | 16 | 16 | 0 | 0 | 0 | fibre 16 |
+| itemfilters | 16 | 16 | 0 | 0 | 0 | fiber 16 |
 | jrftl | 1 | 1 | 0 | 0 | 0 | organic 1 |
 | largemeals | 18 | 18 | 0 | 0 | 0 | food 18 |
+| lightmanscurrency | 601 | 600 | 0 | 0 | 0 | wood 481, metal 89, machine 13 |
+| littlecontraptions | 2 | 2 | 0 | 0 | 0 | metal 2 |
 | lootr | 6 | 6 | 0 | 0 | 0 | wood 4, lavaproof 1, metal 1 |
 | metalfences | 18 | 18 | 0 | 0 | 0 | metal 18 |
 | miners_delight | 48 | 48 | 0 | 0 | 0 | food 38, organic 3, produce 2 |
 | more_immersive_wires | 10 | 10 | 0 | 0 | 0 | metal 10 |
-| more_mooblooms | 1 | 0 | 0 | 0 | 0 | technical 1 |
 | moremooblooms | 1 | 0 | 0 | 0 | 0 | technical 1 |
 | mosaic_masonry | 9 | 9 | 0 | 0 | 0 | stone 7, crystal 1, lavaproof 1 |
 | moyai | 1 | 1 | 0 | 0 | 0 | stone 1 |
@@ -296,21 +277,26 @@ Sorted by items needing attention (unclassified + mod default + differs).
 | nock_enough_arrows | 25 | 22 | 0 | 0 | 0 | wood 20, fuel 2, explosive 1 |
 | nocubescreateexp | 1 | 1 | 0 | 0 | 0 | crystal 1 |
 | oldguns | 197 | 179 | 0 | 0 | 0 | metal 124, stone 19, wood 18 |
-| patchouli | 1 | 1 | 0 | 0 | 0 | fibre 1 |
+| patchouli | 1 | 1 | 0 | 0 | 0 | fiber 1 |
 | philipsruins | 34 | 33 | 0 | 0 | 0 | masonry 13, organic 5, crystal 5 |
 | portablemobs | 2 | 2 | 0 | 0 | 0 | machine 2 |
 | portablewardrobe | 3 | 3 | 0 | 0 | 0 | lavaproof 1, metal 1, wood 1 |
 | portalgun | 3 | 3 | 0 | 0 | 0 | lavaproof_float 3 |
+| ppfluids | 11 | 11 | 0 | 0 | 0 | machine 9, container 1, metal 1 |
+| prettypipes | 37 | 37 | 0 | 0 | 0 | machine 32, metal 3, stone 2 |
+| projectred_core | 45 | 44 | 0 | 0 | 0 | machine 32, metal 8, gem 3 |
 | projectred_fabrication | 12 | 12 | 0 | 0 | 0 | machine 8, stone 4 |
 | projectred_illumination | 161 | 128 | 0 | 0 | 0 | machine 96, glass 33, metal 32 |
 | projectred_integration | 34 | 34 | 0 | 0 | 0 | machine 33, wood 1 |
 | projectred_transmission | 70 | 70 | 0 | 0 | 0 | metal 70 |
 | questsadditions | 1 | 1 | 0 | 0 | 0 | wood 1 |
-| redeco | 333 | 316 | 0 | 0 | 0 | wood 189, fibre 99, metal 18 |
-| scholar | 32 | 32 | 0 | 0 | 0 | fibre 32 |
+| redeco | 333 | 316 | 0 | 0 | 0 | wood 189, fiber 99, metal 18 |
+| scholar | 32 | 32 | 0 | 0 | 0 | fiber 32 |
+| simplehats | 310 | 310 | 0 | 0 | 0 | lavaproof_float 293, fiber 17 |
 | sliceanddice | 3 | 3 | 0 | 0 | 0 | container 1, stone 1, metal 1 |
-| solapplepie | 4 | 4 | 0 | 0 | 0 | food 3, fibre 1 |
-| solcarrot | 1 | 1 | 0 | 0 | 0 | fibre 1 |
+| solapplepie | 4 | 4 | 0 | 0 | 0 | food 3, fiber 1 |
+| solcarrot | 1 | 1 | 0 | 0 | 0 | fiber 1 |
+| solraspberrypie | 3 | 1 | 0 | 0 | 0 | technical 2, wood 1 |
 | sootychimneys | 14 | 14 | 0 | 0 | 0 | masonry 6, stone 4, metal 4 |
 | storagedelight | 230 | 230 | 0 | 0 | 0 | wood 230 |
 | takesapillage | 5 | 2 | 0 | 0 | 0 | technical 3, metal 1, organic 1 |
@@ -320,10 +306,10 @@ Sorted by items needing attention (unclassified + mod default + differs).
 | untitledduckmod | 12 | 10 | 0 | 0 | 0 | organic 5, food 4, technical 2 |
 | villagersellanimals | 18 | 18 | 0 | 0 | 0 | wood 18 |
 | vintageimprovements | 59 | 59 | 0 | 0 | 0 | metal 37, stone 9, organic 5 |
-| wardrobe | 71 | 71 | 0 | 0 | 0 | fibre 47, organic 9, wood 6 |
 | well | 17 | 17 | 0 | 0 | 0 | masonry 17 |
+| yuushya | 56 | 9 | 0 | 0 | 0 | technical 47, metal 3, wood 1 |
 
-Mods with no mod default (an unmatched item from these goes to unclassified): 109.
+Mods with no mod default (an unmatched item from these goes to unclassified): 102.
 
 ## 4. Lava survivors today
 
@@ -331,22 +317,22 @@ Source: /dumpphysics (live: tags, rules, fire-resistant items, ItemPhysic undest
 
 | Reason | Items |
 |---|---|
-| fire_resistant_item | 30 |
+| fire_resistant_item | 31 |
 | fire_resistant_item + split_lavaproof | 843 |
 | itemphysic_undestroyable | 1 |
 | itemphysic_undestroyable + split_lavaproof | 2 |
-| split_lavaproof | 950 |
+| split_lavaproof | 1021 |
 
-By mod: securitycraft 453, simplehats 293, minecraft 148, botania 122, quark 72, create_dd 57, ae2 52, create 49, kubejs 40, handcrafted 34, colored_water 32, alexsmobs 30, architects_palette 30, creativedelight 30, dramaticdoors 24, design_decor 21, twigs 21, goldenfood 19, immersive_weathering 16, boatload 15, delightful 15, dragonloot 15, supplementaries 15, another_furniture 14, geode 14, creativeequipment 11, createdeco 10, felsic_gear 10, railways 9, create_deep_dark 8, create_things_and_misc 8, decorative_blocks 8, immersive_armors 8, ends_delight 7, nethersdelight 7, advancedperipherals 6, cozys-improved-cats 6, lightmanscurrency 6, barbequesdelight 4, creategoggles 4, philipsruins 4, pneumaticcraft 4, creativeengineering 3, farmersdelight 3, hearthandharvest 3, iron_fishing_rods 3, mca 3, portalgun 3, witchmobility 3, biomancy 2, constructionwand 2, create_compressed 2, create_crush_everything 2, create_enchantment_industry 2, create_netherless 2, customizableelytra 2, fortuneonneterite_i_ig_z 2, hostiledelight 2, immersiveengineering 2, oldguns 2, sophisticatedbackpacks 2, storagedrawers 2, waystones 2, xpbook 2, abnormals_delight 1, armor_trims 1, beautify 1, createaddition 1, creategbd 1, dreamcatcher 1, endercrop 1, endersdelight 1, enderstorage 1, endportal 1, exposure 1, exposureextras 1, heartstone 1, immersive_portals 1, lootr 1, monobank 1, mosaic_masonry 1, netherite_horse_armor 1, oceanic_delight 1, portablewardrobe 1, redeco 1, suppsquared 1, upgrade_aquatic 1, vintageimprovements 1.
+By mod: securitycraft 453, simplehats 293, minecraft 161, botania 129, quark 72, create_dd 59, ae2 57, geode 57, create 49, kubejs 41, handcrafted 34, colored_water 32, alexsmobs 31, architects_palette 30, creativedelight 30, dramaticdoors 24, design_decor 21, twigs 21, goldenfood 19, immersive_weathering 16, boatload 15, delightful 15, dragonloot 15, supplementaries 15, another_furniture 14, creativeequipment 11, createdeco 10, felsic_gear 10, create_deep_dark 9, railways 9, decorative_blocks 8, immersive_armors 8, ends_delight 7, nethersdelight 7, advancedperipherals 6, cozys-improved-cats 6, create_things_and_misc 6, lightmanscurrency 6, barbequesdelight 4, creategoggles 4, philipsruins 4, pneumaticcraft 4, creativeengineering 3, farmersdelight 3, hearthandharvest 3, iron_fishing_rods 3, mca 3, portalgun 3, projectred_core 3, biomancy 2, constructionwand 2, create_compressed 2, create_crush_everything 2, create_enchantment_industry 2, create_netherless 2, customizableelytra 2, endersdelight 2, fortuneonneterite_i_ig_z 2, immersiveengineering 2, oldguns 2, sophisticatedbackpacks 2, storagedrawers 2, waystones 2, xpbook 2, abnormals_delight 1, armor_trims 1, beautify 1, cold_sweat 1, createaddition 1, creategbd 1, dreamcatcher 1, endercrop 1, enderstorage 1, endportal 1, exposure 1, exposureextras 1, heartstone 1, hostiledelight 1, immersive_portals 1, lootr 1, monobank 1, mosaic_masonry 1, netherite_horse_armor 1, oceanic_delight 1, portablewardrobe 1, redeco 1, suppsquared 1, upgrade_aquatic 1, vintageimprovements 1.
 
-Survivors whose family is not lavaproof (check each: an over-broad lavaproof entry, or a family rule to fix): 145.
+Survivors whose family is not lavaproof (check each: an over-broad lavaproof entry, or a family rule to fix): 140.
 
 - `ae2:fluix_axe` (crystal, gear_name)
 - `ae2:fluix_hoe` (crystal, gear_name)
 - `ae2:fluix_pickaxe` (crystal, gear_name)
 - `ae2:fluix_shovel` (crystal, gear_name)
 - `ae2:fluix_sword` (crystal, gear_name)
-- `biomancy:fertilizer` (unclassified, none)
+- `biomancy:fertilizer` (light_powder, override)
 - `botania:blacker_lotus` (foliage, mod_ruling)
 - `colored_water:luminous_black_water_bucket` (container, name)
 - `colored_water:luminous_blue_water_bucket` (container, name)
@@ -384,14 +370,11 @@ Survivors whose family is not lavaproof (check each: an over-broad lavaproof ent
 - `cozys-improved-cats:ancient_cooked_cod` (food, edible)
 - `cozys-improved-cats:ancient_cooked_salmon` (food, edible)
 - `cozys-improved-cats:ancient_salmon` (organic, edible+name)
-- `cozys-improved-cats:cat_collar` (unclassified, none)
-- `cozys-improved-cats:training_string` (fibre, name)
+- `cozys-improved-cats:cat_collar` (organic, override)
+- `cozys-improved-cats:training_string` (fiber, name)
 - `create:experience_nugget` (metal, tag)
 - `create:refined_radiance` (metal, tag)
-- `create_enchantment_industry:experience_rotor` (metal, mod_default)
 - `create_enchantment_industry:hyper_experience_bottle` (container, name)
-- `create_things_and_misc:experience_sheet` (fibre, name)
-- `create_things_and_misc:mending_rune` (masonry, name)
 - `creativedelight:canned_enchanted_golden_apple` (container, tag)
 - `creativedelight:canned_enchanted_golden_baked_potato` (container, tag)
 - `creativedelight:canned_enchanted_golden_beetroot` (container, tag)
@@ -414,17 +397,17 @@ Survivors whose family is not lavaproof (check each: an over-broad lavaproof ent
 - `creativedelight:canned_enchanted_golden_sweet_berries` (container, tag)
 - `creativedelight:chicken_sample_syringe` (organic, name)
 - `creativedelight:cod_sample_syringe` (organic, name)
-- `creativedelight:cow_sample_syringe` (unclassified, none)
-- `creativedelight:pig_sample_syringe` (unclassified, none)
-- `creativedelight:rabbit_sample_syringe` (unclassified, none)
+- `creativedelight:cow_sample_syringe` (container, override)
+- `creativedelight:pig_sample_syringe` (container, override)
+- `creativedelight:rabbit_sample_syringe` (container, override)
 - `creativedelight:salmon_sample_syringe` (organic, name)
-- `creativedelight:sheep_sample_syringe` (unclassified, none)
+- `creativedelight:sheep_sample_syringe` (container, override)
 - `delightful:experience_knife` (crystal, mod_ruling)
-- `exposure:signed_album` (machine, mod_default)
+- `exposure:signed_album` (fiber, override)
 - `goldenfood:enchanted_golden_baked_potato` (food, tag)
 - `goldenfood:enchanted_golden_beetroot` (food, tag)
 - `goldenfood:enchanted_golden_bread` (food, tag)
-- `goldenfood:enchanted_golden_cake` (fibre, material)
+- `goldenfood:enchanted_golden_cake` (fiber, material)
 - `goldenfood:enchanted_golden_carrot` (food, tag)
 - `goldenfood:enchanted_golden_chorus_fruit` (food, tag)
 - `goldenfood:enchanted_golden_cooked_beef` (food, tag)
@@ -440,7 +423,6 @@ Survivors whose family is not lavaproof (check each: an over-broad lavaproof ent
 - `goldenfood:enchanted_golden_melon_slice` (food, tag)
 - `goldenfood:enchanted_golden_pumpkin_pie` (food, ruling)
 - `goldenfood:enchanted_golden_sweet_berries` (food, tag)
-- `hostiledelight:dragontonic` (container, tag)
 - `immersive_portals:command_stick` (technical, name)
 - `immersive_weathering:enchanted_golden_moss_clump` (food, tag)
 - `mca:sirben_baby_boy` (organic, mod_ruling)
@@ -448,7 +430,7 @@ Survivors whose family is not lavaproof (check each: an over-broad lavaproof ent
 - `mca:staff_of_life` (wood, mod_ruling)
 - `minecraft:bedrock` (stone, material)
 - `minecraft:debug_stick` (technical, name)
-- `minecraft:enchanted_book` (fibre, tag)
+- `minecraft:enchanted_book` (fiber, tag)
 - `minecraft:enchanted_golden_apple` (food, tag)
 - `minecraft:experience_bottle` (container, name)
 - `securitycraft:codebreaker` (machine, mod_ruling)
@@ -483,429 +465,25 @@ Survivors whose family is not lavaproof (check each: an over-broad lavaproof ent
 - `securitycraft:reinforced_smooth_sandstone_slab` (masonry, override)
 - `securitycraft:reinforced_smooth_sandstone_stairs` (masonry, override)
 - `supplementaries:bomb_blue` (explosive, ruling)
-- `waystones:warp_scroll` (fibre, name)
-- `waystones:warp_stone` (stone, name)
-- `xpbook:xp_book` (fibre, name)
+- `waystones:warp_scroll` (fiber, name)
+- `xpbook:xp_book` (fiber, name)
 
 ## 5. Gaps by mod
 
 Unclassified and mod-default items, at most 25 per mod (all of them in `kubejs/generation_scripts/physics/item_physics_families.json`).
 
-### everycomp (4)
+### cold_sweat (12)
 
-`hc/architects_palette/twisted_board` (wood), `hc/create_dd/rubber_board` (wood), `hc/create_dd/spirit_board` (wood), `hc/quark/ancient_board` (wood)
+`chameleon_boots`, `chameleon_chestplate`, `chameleon_helmet`, `chameleon_leggings`, `chameleon_molt`, `filled_waterskin`, `hoglin_boots`, `hoglin_chestplate`, `hoglin_helmet`, `hoglin_leggings`, `thermometer`, `waterskin`
 
-### domum_ornamentum (20)
+### frostbittenbackport (1)
 
-`architectscutter` (wood), `blockbarreldeco_onside` (wood), `blockbarreldeco_standing` (wood), `blockpaperwall` (wood), `blockpillar` (wood), `blockypillar` (wood), `center_light` (wood), `crossed_light` (wood), `double_crossed` (wood), `down_gated` (wood), `fancy_light` (wood), `four_light` (wood), `horizontal_light` (wood), `horizontal_plain` (wood), `one_crossed_lr` (wood), `one_crossed_rl` (wood), `plain` (wood), `squarepillar` (wood), `up_gated` (wood), `vertical_light` (wood)
-
-### creativedelight (12)
-
-`blubber`, `corncob`, `cow_sample_syringe`, `culture_poultry`, `culture_rabbit`, `frosting`, `mortar_and_pestle`, `pig_sample_syringe`, `rabbit_sample_syringe`, `sample_syringe`, `sheep_sample_syringe`, `whale_oil`
-
-### tobacconistmod (2)
-
-`hookah_block` (foliage), `hookah_hose` (foliage)
-
-### biomancy (43)
-
-`absorption_boost`, `ageing_serum`, `bile`, `bile_spitter`, `bio_extractor`, `bio_forge`, `bio_lab`, `bio_lumens`, `bloomlight`, `breeding_stimulant`, `cleansing_serum`, `corrosive_additive`, `creator_mix`, `decomposer`, `digester`, `elastic_fibers`, `enlargement_serum`, `essence`, `exotic_compound`, `fertilizer`, `genetic_compound`, `healing_additive`, `hormone_secretion`, `injector`, `insomnia_cure` ...
-
-### minecraft (1)
-
-`ender_pearl`
-
-### fruitsdelight (2)
-
-`dummy_cauldron` (food), `durian_helmet` (food)
-
-### floralench (6)
-
-`black_crown` (foliage), `blue_crown` (foliage), `pink_crown` (foliage), `red_crown` (foliage), `white_crown` (foliage), `yellow_crown` (foliage)
-
-### farmersrespite (3)
-
-`gamblers_tea` (food), `long_gamblers_tea` (food), `strong_gamblers_tea` (food)
-
-### yuushya (33)
-
-`anatomy_0`, `anatomy_0_alt`, `anatomy_1`, `anatomy_2`, `chibi_0`, `chibi_0_alt`, `chibi_1`, `chibi_2`, `chibi_3`, `chibi_4`, `chibi_5`, `chibi_6`, `circle_0`, `circle_1`, `circle_hollow_0`, `circle_hollow_1`, `cube_0`, `cube_1`, `cube_10`, `cube_11`, `cube_2`, `cube_3`, `cube_4`, `cube_5`, `cube_6` ...
-
-### upgrade_aquatic (2)
-
-`disc_fragment_atlantis` (organic), `music_disc_atlantis` (organic)
-
-### physics_gun_mod (3)
-
-`energy_pellet` (machine), `no_texture` (machine), `portal_thrower` (machine)
-
-### botania (14)
-
-`bauble_box`, `clip`, `corporea_spark`, `corporea_spark_master`, `ender_hand`, `flare_chakram`, `mana_mirror`, `mana_tablet`, `pinkinator`, `placeholder`, `sextant`, `slingshot`, `spark`, `thorn_chakram`
-
-### hearthandharvest (2)
-
-`horseshoe`, `pitchfork`
-
-### hostiledelight (2)
-
-`dimluminary` (food), `raw_caveskewer` (food)
-
-### create (18)
-
-`crafter_slot_cover` (metal), `crafting_blueprint` (metal), `electron_tube` (metal), `empty_schematic` (metal), `extendo_grip` (metal), `goggles` (metal), `handheld_worldshaper` (metal), `incomplete_precision_mechanism` (metal), `precision_mechanism` (metal), `propeller` (metal), `schedule` (metal), `schematic` (metal), `schematic_and_quill` (metal), `super_glue` (metal), `tree_fertilizer` (metal), `wand_of_symmetry` (metal), `whisk` (metal), `wrench` (metal)
-
-### railways (2)
-
-`benchcart` (metal), `jukeboxcart` (metal)
-
-### supplementaries (10)
-
-`altimeter`, `antique_ink`, `bubble_block`, `bubble_blower`, `cartographers_quill`, `flute`, `key`, `quiver`, `slingshot`, `wrench`
-
-### simplehats (17)
-
-`hatbag_common` (fibre), `hatbag_easter` (fibre), `hatbag_epic` (fibre), `hatbag_festive` (fibre), `hatbag_halloween` (fibre), `hatbag_rare` (fibre), `hatbag_summer` (fibre), `hatbag_uncommon` (fibre), `hatdisplay` (fibre), `haticon` (fibre), `hatscraps_common` (fibre), `hatscraps_easter` (fibre), `hatscraps_festive` (fibre), `hatscraps_halloween` (fibre), `hatscraps_rare` (fibre), `hatscraps_summer` (fibre), `hatscraps_uncommon` (fibre)
-
-### vintagedelight (1)
-
-`organic_mash` (food)
-
-### dustrial_decor (12)
-
-`cardboard` (metal), `cardboard_boots` (metal), `cardboard_box` (metal), `cardboard_chestplate` (metal), `cardboard_helmet` (metal), `cardboard_leggings` (metal), `cardboard_scrap` (metal), `folded_cardboard` (metal), `smooth_cardboard` (metal), `smooth_cardboard_slab` (metal), `smooth_cardboard_stairs` (metal), `smooth_cardboard_vertical_slab` (metal)
-
-### create_things_and_misc (7)
-
-`glue_packaging` (metal), `incomplete_vibration_mechanism` (metal), `neon_tube` (metal), `portable_whistle` (metal), `radar` (metal), `sticky_boots_boots` (metal), `vibration_mechanism` (metal)
-
-### creativeengineering (2)
-
-`precision_sawblade`, `spool`
-
-### controlengineering (10)
-
-`clock_edge` (machine), `clock_free` (machine), `clock_state` (machine), `crt_tube` (machine), `empty_tape` (machine), `key` (machine), `lock` (machine), `logic_schematic` (machine), `pcb_stack` (machine), `punched_tape` (machine)
-
-### farmersdelight (1)
-
-`horse_feed` (food)
-
-### cozys-improved-cats (4)
-
-`cat_collar`, `cat_guidebook`, `cat_treat`, `yarn_ball`
-
-### ends_delight (1)
-
-`ender_pearl_grain` (food)
-
-### neapolitan (1)
-
-`bananarrow` (food)
-
-### structurize (8)
-
-`blockfluidsubstitution`, `blocksolidsubstitution`, `blocksubstitution`, `blocktagsubstitution`, `caliper`, `sceptergold`, `sceptertag`, `shapetool`
-
-### cloudstorage (8)
-
-`balloon` (machine), `balloon_bit` (machine), `balloon_buddy` (machine), `balloon_buddy_inventory` (machine), `balloon_inventory` (machine), `cloud_blower` (machine), `cloud_blower_inventory` (machine), `music_disc_drift` (machine)
-
-### exposure (7)
-
-`aged_photograph` (machine), `album` (machine), `broken_interplanar_projector` (machine), `interplanar_projector` (machine), `photograph` (machine), `signed_album` (machine), `stacked_photographs` (machine)
-
-### immersivepetroleum (7)
-
-`bitumen` (metal), `molotov` (metal), `molotov_lit` (metal), `petcoke` (metal), `projector` (metal), `speedboat` (metal), `survey_result` (metal)
-
-### ricksportalgun (1)
-
-`quantum_leap_elixir` (machine)
-
-### sculktransporting (7)
-
-`quantity_modifier_tier_1`, `quantity_modifier_tier_2`, `quantity_modifier_tier_3`, `speed_modifier_tier_1`, `speed_modifier_tier_2`, `speed_modifier_tier_3`, `speed_modifier_tier_4`
-
-### endersdelight (3)
-
-`ender_shard` (food), `enderman_sight` (food), `sight_fragment` (food)
-
-### immersive_weathering (1)
-
-`tallow`
-
-### mca (2)
-
-`villager_editor`, `villager_tracker`
-
-### quark (5)
-
-`abacus`, `hammer`, `pathfinders_quill`, `pickarang`, `trowel`
-
-### tempad (6)
-
-`chronometer`, `knowledge_projector`, `location_broadcaster`, `screening_device`, `tempad`, `time_twister`
-
-### wares (6)
-
-`cardboard_box`, `completed_delivery_agreement`, `delivery_agreement`, `expired_delivery_agreement`, `package`, `sealed_delivery_agreement`
-
-### canned_goods (2)
-
-`mini_fizz` (container), `mysterious_beanie_helmet` (container)
-
-### cookingforblockheads (2)
-
-`heating_unit` (metal), `preservation_chamber` (metal)
-
-### create_confectionery (3)
-
-`create_confectionery_icon` (food), `gingerdough` (food), `the_bright_side` (food)
-
-### incubation_additions (1)
-
-`emu_nest`
-
-### kubejs (4)
-
-`incomplete_item`, `incomplete_ll_spring`, `incomplete_spool`, `incomplete_wirecoil_hv`
-
-### oceanic_delight (1)
-
-`fishing_net` (food)
-
-### refinedcooking (2)
-
-`kitchen_access_point` (food), `kitchen_station` (food)
-
-### storagedrawers (5)
-
-`keyring` (wood), `keyring_quantify` (wood), `keyring_shroud` (wood), `quantify_key` (wood), `shroud_key` (wood)
-
-### witchmobility (5)
-
-`basic_broom_item`, `firebolt_broom_item`, `leafshade_broom_item`, `snowair_broom_item`, `swiftstick_broom_item`
-
-### abnormals_delight (1)
-
-`pickerelweed_juice` (food)
-
-### computercraft (4)
-
-`disk` (machine), `printed_page` (machine), `printed_pages` (machine), `treasure_disk` (machine)
-
-### create_enchantment_industry (2)
-
-`enchanting_guide` (metal), `experience_rotor` (metal)
-
-### ftbquests (4)
-
-`custom_icon`, `lootcrate`, `missing_item`, `task_screen_configurator`
-
-### immersive_paintings (4)
-
-`glow_graffiti`, `glow_painting`, `graffiti`, `painting`
-
-### nethersdelight (1)
-
-`raw_stuffed_hoglin` (food)
-
-### architects_palette (3)
-
-`algal_blend` (stone), `entwine_rod` (stone), `unobtanium` (stone)
-
-### citadel (3)
-
-`effect_item`, `fancy_item`, `icon_item`
-
-### create_central_kitchen (3)
-
-`brewing_guide` (food), `cooking_guide` (food), `miners_cooking_guide` (food)
-
-### creative_labels (1)
-
-`eraser`
-
-### dimpaintings (3)
-
-`end_painting`, `nether_painting`, `overworld_painting`
-
-### etched (3)
-
-`album_cover`, `blank_music_disc`, `boombox`
-
-### oceansdelight (1)
-
-`guardian` (food)
-
-### prettypipes (3)
-
-`random_sorting_modifier` (machine), `round_robin_sorting_modifier` (machine), `wrench` (machine)
-
-### waystones (1)
-
-`attuned_shard`
-
-### barbequesdelight (2)
-
-`barbeque_sauce`, `buffalo_sauce`
-
-### constructionwand (2)
-
-`core_angel`, `core_destruction`
-
-### createaddition (2)
-
-`biomass` (metal), `biomass_pellet` (metal)
-
-### decorative_blocks (1)
-
-`blockstate_copy_item` (wood)
-
-### domesticationinnovation (2)
-
-`deed_of_ownership`, `magnet`
-
-### handcrafted (2)
-
-`fancy_painting` (wood), `hammer` (wood)
-
-### lightmanscurrency (2)
-
-`portable_atm` (metal), `trading_core` (metal)
-
-### sereneseasons (2)
-
-`calendar`, `ss_icon`
-
-### solraspberrypie (2)
-
-`diet_adjustment`, `diet_marker`
-
-### appbot (1)
-
-`mana_p2p_tunnel` (machine)
-
-### astikorcarts (1)
-
-`plow` (wood)
-
-### biomesoplenty (1)
-
-`blood`
-
-### breezy (1)
-
-`hot_air_balloon`
-
-### create_netherless (1)
-
-`ectoplasm`
-
-### create_questing (1)
-
-`blueprint`
-
-### createappliedkinetics (1)
-
-`incomplete_silicon_print` (machine)
-
-### creategoggles (1)
-
-`modifier_remover` (metal)
-
-### creativecompat (1)
-
-`weathered_cardboard_box`
-
-### creativeequipment (1)
-
-`faraday_glove`
-
-### creativelabels (1)
-
-`eraser`
-
-### dummmmmmy (1)
-
-`target_dummy`
-
-### enderstorage (1)
-
-`ender_pouch` (lavaproof)
-
-### explorerscompass (1)
-
-`explorerscompass`
-
-### immersiveposts (1)
-
-`postbase` (metal)
-
-### littlecontraptions (1)
-
-`contraption_barge` (metal)
-
-### monobank (1)
-
-`replacement_lock`
-
-### multipiston (1)
-
-`multipistonblock`
-
-### naturescompass (1)
-
-`naturescompass`
-
-### ppfluids (1)
-
-`fluid_item` (container)
-
-### roll_delight (1)
-
-`chopsticks`
-
-### sophisticatedbackpacks (1)
-
-`backpack`
+`sharp_icicle`
 
 ## 6. Differs from family, by mod
 
 Items whose current behavior (water/fire) is not their family's. Manual tag choices show here too: either
 the family is wrong for the item or the tag is. At most 25 per mod.
-
-### refinedstorage (309)
-
-| Item | Family (rung) | Now | Family says |
-|---|---|---|---|
-| `1024k_fluid_storage_block` | machine (name) | sink/burn | sink/fireproof |
-| `1024k_fluid_storage_disk` | machine (name) | sink/burn | sink/fireproof |
-| `1024k_fluid_storage_part` | machine (name) | sink/burn | sink/fireproof |
-| `16k_storage_block` | machine (name) | sink/burn | sink/fireproof |
-| `16k_storage_disk` | machine (name) | sink/burn | sink/fireproof |
-| `16k_storage_part` | machine (name) | sink/burn | sink/fireproof |
-| `1k_storage_block` | machine (name) | sink/burn | sink/fireproof |
-| `1k_storage_disk` | machine (name) | sink/burn | sink/fireproof |
-| `1k_storage_part` | machine (name) | sink/burn | sink/fireproof |
-| `256k_fluid_storage_block` | machine (name) | sink/burn | sink/fireproof |
-| `256k_fluid_storage_disk` | machine (name) | sink/burn | sink/fireproof |
-| `256k_fluid_storage_part` | machine (name) | sink/burn | sink/fireproof |
-| `4096k_fluid_storage_block` | machine (name) | sink/burn | sink/fireproof |
-| `4096k_fluid_storage_disk` | machine (name) | sink/burn | sink/fireproof |
-| `4096k_fluid_storage_part` | machine (name) | sink/burn | sink/fireproof |
-| `4k_storage_block` | machine (name) | sink/burn | sink/fireproof |
-| `4k_storage_disk` | machine (name) | sink/burn | sink/fireproof |
-| `4k_storage_part` | machine (name) | sink/burn | sink/fireproof |
-| `64k_fluid_storage_block` | machine (name) | sink/burn | sink/fireproof |
-| `64k_fluid_storage_disk` | machine (name) | sink/burn | sink/fireproof |
-| `64k_fluid_storage_part` | machine (name) | sink/burn | sink/fireproof |
-| `64k_storage_block` | machine (name) | sink/burn | sink/fireproof |
-| `64k_storage_disk` | machine (name) | sink/burn | sink/fireproof |
-| `64k_storage_part` | machine (name) | sink/burn | sink/fireproof |
-| `advanced_processor` | machine (name) | sink/burn | sink/fireproof |
-| ... 284 more | | | |
 
 ### everycomp (229)
 
@@ -938,42 +516,12 @@ the family is wrong for the item or the tag is. At most 25 per mod.
 | `af/upgrade_aquatic/river_planter_box` | wood (material) | sink/burn | float/burn |
 | ... 204 more | | | |
 
-### domum_ornamentum (91)
-
-| Item | Family (rung) | Now | Family says |
-|---|---|---|---|
-| `architectscutter` | wood (mod_default) | sink/burn | float/burn |
-| `beige_bricks` | masonry (name) | sink/burn | sink/fireproof |
-| `beige_stone_bricks` | stone (name) | sink/burn | sink/fireproof |
-| `black_brick_extra` | masonry (name) | sink/burn | sink/fireproof |
-| `black_floating_carpet` | fibre (name) | sink/burn | skim/burn |
-| `blockbarreldeco_onside` | wood (mod_default) | sink/burn | float/burn |
-| `blockbarreldeco_standing` | wood (mod_default) | sink/burn | float/burn |
-| `blockpaperwall` | wood (mod_default) | sink/burn | float/burn |
-| `blockpillar` | wood (mod_default) | sink/burn | float/burn |
-| `blockypillar` | wood (mod_default) | sink/burn | float/burn |
-| `blue_brick_extra` | masonry (name) | sink/burn | sink/fireproof |
-| `blue_cobblestone_extra` | stone (name) | sink/burn | sink/fireproof |
-| `blue_floating_carpet` | fibre (name) | sink/burn | skim/burn |
-| `brick_extra` | masonry (name) | sink/burn | sink/fireproof |
-| `brown_brick_extra` | masonry (name) | sink/burn | sink/fireproof |
-| `brown_bricks` | masonry (name) | sink/burn | sink/fireproof |
-| `brown_floating_carpet` | fibre (name) | sink/burn | skim/burn |
-| `brown_stone_bricks` | stone (name) | sink/burn | sink/fireproof |
-| `cactus_extra` | produce (name) | sink/burn | float/burn |
-| `center_light` | wood (mod_default) | sink/burn | float/burn |
-| `cobblestone_extra` | stone (name) | sink/burn | sink/fireproof |
-| `cream_bricks` | masonry (name) | sink/burn | sink/fireproof |
-| `cream_stone_bricks` | stone (name) | sink/burn | sink/fireproof |
-| `crossed_light` | wood (mod_default) | sink/burn | float/burn |
-| `cyan_brick_extra` | masonry (name) | sink/burn | sink/fireproof |
-| ... 66 more | | | |
-
-### creativedelight (60)
+### creativedelight (72)
 
 | Item | Family (rung) | Now | Family says |
 |---|---|---|---|
 | `bayberry_tea` | container (tag) | sink/burn | sink/fireproof |
+| `blubber` | organic (override) | sink/burn | float/burn |
 | `blue_lemonade` | container (tag) | sink/burn | sink/fireproof |
 | `blueberry_lemon_smoothie` | container (tag) | sink/burn | sink/fireproof |
 | `canned_enchanted_golden_apple` | container (tag) | sink/lavaproof | sink/fireproof |
@@ -997,80 +545,38 @@ the family is wrong for the item or the tag is. At most 25 per mod.
 | `canned_enchanted_golden_pumpkin_pie` | container (tag) | sink/lavaproof | sink/fireproof |
 | `canned_enchanted_golden_sweet_berries` | container (tag) | sink/lavaproof | sink/fireproof |
 | `canned_hamimelon` | container (edible+name) | sink/burn | sink/fireproof |
-| `carrot_tea` | container (tag) | sink/burn | sink/fireproof |
-| ... 35 more | | | |
+| ... 47 more | | | |
 
-### tobacconistmod (48)
-
-| Item | Family (rung) | Now | Family says |
-|---|---|---|---|
-| `bottled_molasses_apple_flavor` | container (name) | sink/burn | sink/fireproof |
-| `bottled_molasses_berry_flavor` | container (name) | sink/burn | sink/fireproof |
-| `bottled_molasses_cake_flavor` | container (name) | sink/burn | sink/fireproof |
-| `bottled_molasses_cookies_flavor` | container (name) | sink/burn | sink/fireproof |
-| `bottled_molasses_cream_flavor` | container (name) | sink/burn | sink/fireproof |
-| `bottled_molasses_glowberry_flavor` | container (name) | sink/burn | sink/fireproof |
-| `bottled_molasses_goldenapple_flavor` | container (name) | sink/burn | sink/fireproof |
-| `bottled_molasses_grapefruit_flavor` | container (name) | sink/burn | sink/fireproof |
-| `bottled_molasses_lemon_flavor` | container (name) | sink/burn | sink/fireproof |
-| `bottled_molasses_lime_flavor` | container (name) | sink/burn | sink/fireproof |
-| `bottled_molasses_melon_flavor` | container (name) | sink/burn | sink/fireproof |
-| `bottled_molasses_mint_flavor` | container (name) | sink/burn | sink/fireproof |
-| `bottled_molasses_orange_flavor` | container (name) | sink/burn | sink/fireproof |
-| `bottled_molasses_plain` | container (name) | sink/burn | sink/fireproof |
-| `bottled_molasses_royalapple_flavor` | container (name) | sink/burn | sink/fireproof |
-| `bottled_molasses_strawberry_flavor` | container (name) | sink/burn | sink/fireproof |
-| `bottled_molasses_two_apples_flavor` | container (name) | sink/burn | sink/fireproof |
-| `bottled_molasses_two_goldenapples_flavor` | container (name) | sink/burn | sink/fireproof |
-| `cigar` | foliage (name) | sink/burn | skim/burn |
-| `cigarette` | foliage (name) | sink/burn | skim/burn |
-| `hookah_block` | foliage (mod_default) | sink/burn | skim/burn |
-| `hookah_hose` | foliage (mod_default) | sink/burn | skim/burn |
-| `rolling_paper` | fibre (name) | sink/burn | skim/burn |
-| `shisha_tobacco` | foliage (name) | sink/burn | skim/burn |
-| `tobacco_leaf_burley` | foliage (name) | sink/burn | skim/burn |
-| ... 23 more | | | |
-
-### biomancy (5)
+### biomancy (48)
 
 | Item | Family (rung) | Now | Family says |
 |---|---|---|---|
+| `absorption_boost` | organic (override) | sink/burn | float/burn |
+| `ageing_serum` | container (override) | sink/burn | sink/fireproof |
+| `bile` | container (override) | sink/burn | sink/fireproof |
+| `bile_spitter` | machine (override) | sink/burn | sink/fireproof |
+| `bio_extractor` | machine (override) | sink/burn | sink/fireproof |
+| `bio_forge` | machine (override) | sink/burn | sink/fireproof |
+| `bio_lab` | machine (override) | sink/burn | sink/fireproof |
+| `bio_lumens` | organic (override) | sink/burn | float/burn |
+| `bloomlight` | organic (override) | sink/burn | float/burn |
+| `breeding_stimulant` | container (override) | sink/burn | sink/fireproof |
+| `cleansing_serum` | container (override) | sink/burn | sink/fireproof |
+| `corrosive_additive` | container (override) | sink/burn | sink/fireproof |
+| `creator_mix` | organic (override) | sink/burn | float/burn |
+| `decomposer` | machine (override) | sink/burn | sink/fireproof |
 | `despoil_sickle` | metal (gear) | sink/burn | sink/fireproof |
+| `digester` | machine (override) | sink/burn | sink/fireproof |
+| `elastic_fibers` | organic (override) | sink/burn | float/burn |
+| `enlargement_serum` | container (override) | sink/burn | sink/fireproof |
+| `essence` | container (override) | sink/burn | sink/fireproof |
+| `exotic_compound` | container (override) | sink/burn | sink/fireproof |
+| `fertilizer` | light_powder (override) | sink/lavaproof | skim/burn |
 | `flesh_bits` | organic (name) | sink/burn | float/burn |
-| `mob_marrow` | food (edible) | sink/burn | float/burn |
-| `toxicus` | metal (gear) | sink/burn | sink/fireproof |
-| `withered_mob_marrow` | food (edible) | sink/burn | float/burn |
-
-### create_dd (46)
-
-| Item | Family (rung) | Now | Family says |
-|---|---|---|---|
-| `deforester_saw` | metal (mod_ruling) | sink/burn | sink/fireproof |
-| `diamond_shard` | gem (override) | sink/fireproof | sink/lavaproof |
-| `drill_crusher_head` | stone (gear) | sink/burn | sink/fireproof |
-| `drill_enchantable_head` | stone (gear) | sink/burn | sink/fireproof |
-| `drill_smelting_head` | stone (gear) | sink/burn | sink/fireproof |
-| `drill_vein_head` | stone (gear) | sink/burn | sink/fireproof |
-| `lapis_lazuli_shard` | gem (override) | sink/fireproof | sink/lavaproof |
-| `rose_button` | wood (material) | sink/burn | float/burn |
-| `rose_door` | wood (material) | sink/burn | float/burn |
-| `rose_fence` | wood (material) | sink/burn | float/burn |
-| `rose_fence_gate` | wood (material) | sink/burn | float/burn |
-| `rose_log` | wood (material) | sink/burn | float/burn |
-| `rose_planks` | wood (material) | sink/burn | float/burn |
-| `rose_pressure_plate` | wood (material) | sink/burn | float/burn |
-| `rose_slab` | wood (material) | sink/burn | float/burn |
-| `rose_stairs` | wood (material) | sink/burn | float/burn |
-| `rose_trapdoor` | wood (material) | sink/burn | float/burn |
-| `rose_wood` | wood (material) | sink/burn | float/burn |
-| `rubber_button` | wood (material) | sink/burn | float/burn |
-| `rubber_door` | wood (material) | sink/burn | float/burn |
-| `rubber_fence` | wood (material) | sink/burn | float/burn |
-| `rubber_fence_gate` | wood (material) | sink/burn | float/burn |
-| `rubber_log` | wood (material) | sink/burn | float/burn |
-| `rubber_planks` | wood (material) | sink/burn | float/burn |
-| `rubber_pressure_plate` | wood (material) | sink/burn | float/burn |
-| ... 21 more | | | |
+| `genetic_compound` | container (override) | sink/burn | sink/fireproof |
+| `healing_additive` | container (override) | sink/burn | sink/fireproof |
+| `hormone_secretion` | container (override) | sink/burn | sink/fireproof |
+| ... 23 more | | | |
 
 ### delightful (46)
 
@@ -1103,36 +609,36 @@ the family is wrong for the item or the tag is. At most 25 per mod.
 | `lead_knife` | metal (gear_name) | sink/burn | sink/fireproof |
 | ... 21 more | | | |
 
-### minecraft (44)
+### create_dd (45)
 
 | Item | Family (rung) | Now | Family says |
 |---|---|---|---|
-| `amethyst_block` | gem (override) | sink/fireproof | sink/lavaproof |
-| `amethyst_cluster` | gem (override) | sink/fireproof | sink/lavaproof |
-| `amethyst_shard` | gem (override) | sink/fireproof | sink/lavaproof |
-| `bedrock` | stone (material) | sink/lavaproof | sink/fireproof |
-| `budding_amethyst` | gem (override) | sink/fireproof | sink/lavaproof |
-| `diamond_axe` | lavaproof (gear_name) | sink/fireproof | sink/lavaproof |
-| `diamond_block` | gem (override) | sink/fireproof | sink/lavaproof |
-| `diamond_hoe` | lavaproof (gear_name) | sink/fireproof | sink/lavaproof |
-| `diamond_pickaxe` | lavaproof (gear_name) | sink/fireproof | sink/lavaproof |
-| `diamond_shovel` | lavaproof (gear_name) | sink/fireproof | sink/lavaproof |
-| `diamond_sword` | lavaproof (gear_name) | sink/fireproof | sink/lavaproof |
-| `emerald` | gem (override) | sink/fireproof | sink/lavaproof |
-| `emerald_block` | gem (override) | sink/fireproof | sink/lavaproof |
-| `enchanted_book` | fibre (tag) | float/lavaproof | skim/burn |
-| `enchanted_golden_apple` | food (tag) | float/lavaproof | float/burn |
-| `ender_eye` | organic (name) | sink/burn | float/burn |
-| `experience_bottle` | container (name) | sink/lavaproof | sink/fireproof |
-| `glass_bottle` | container (name) | sink/burn | sink/fireproof |
-| `golden_axe` | metal (gear_name) | sink/burn | sink/fireproof |
-| `golden_hoe` | metal (gear_name) | sink/burn | sink/fireproof |
-| `golden_pickaxe` | metal (gear_name) | sink/burn | sink/fireproof |
-| `golden_shovel` | metal (gear_name) | sink/burn | sink/fireproof |
-| `golden_sword` | metal (gear_name) | sink/burn | sink/fireproof |
-| `honey_bottle` | container (tag) | sink/burn | sink/fireproof |
-| `iron_axe` | metal (gear_name) | sink/burn | sink/fireproof |
-| ... 19 more | | | |
+| `blueprint_block` | packed (R27) | sink/fireproof | float/burn |
+| `deforester_saw` | metal (mod_ruling) | sink/burn | sink/fireproof |
+| `drill_crusher_head` | stone (gear) | sink/burn | sink/fireproof |
+| `drill_enchantable_head` | stone (gear) | sink/burn | sink/fireproof |
+| `drill_smelting_head` | stone (gear) | sink/burn | sink/fireproof |
+| `drill_vein_head` | stone (gear) | sink/burn | sink/fireproof |
+| `rose_button` | wood (material) | sink/burn | float/burn |
+| `rose_door` | wood (material) | sink/burn | float/burn |
+| `rose_fence` | wood (material) | sink/burn | float/burn |
+| `rose_fence_gate` | wood (material) | sink/burn | float/burn |
+| `rose_log` | wood (material) | sink/burn | float/burn |
+| `rose_planks` | wood (material) | sink/burn | float/burn |
+| `rose_pressure_plate` | wood (material) | sink/burn | float/burn |
+| `rose_slab` | wood (material) | sink/burn | float/burn |
+| `rose_stairs` | wood (material) | sink/burn | float/burn |
+| `rose_trapdoor` | wood (material) | sink/burn | float/burn |
+| `rose_wood` | wood (material) | sink/burn | float/burn |
+| `rubber_button` | wood (material) | sink/burn | float/burn |
+| `rubber_door` | wood (material) | sink/burn | float/burn |
+| `rubber_fence` | wood (material) | sink/burn | float/burn |
+| `rubber_fence_gate` | wood (material) | sink/burn | float/burn |
+| `rubber_log` | wood (material) | sink/burn | float/burn |
+| `rubber_planks` | wood (material) | sink/burn | float/burn |
+| `rubber_pressure_plate` | wood (material) | sink/burn | float/burn |
+| `rubber_slab` | wood (material) | sink/burn | float/burn |
+| ... 20 more | | | |
 
 ### fruitsdelight (41)
 
@@ -1165,68 +671,6 @@ the family is wrong for the item or the tag is. At most 25 per mod.
 | `lychee_cherry_tea` | container (tag) | sink/burn | sink/fireproof |
 | ... 16 more | | | |
 
-### geode (43)
-
-| Item | Family (rung) | Now | Family says |
-|---|---|---|---|
-| `budding_celestite` | gem (override) | sink/fireproof | sink/lavaproof |
-| `budding_deepslate_diamond` | gem (override) | sink/fireproof | sink/lavaproof |
-| `budding_deepslate_emerald` | gem (override) | sink/fireproof | sink/lavaproof |
-| `budding_deepslate_lapis` | gem (override) | sink/fireproof | sink/lavaproof |
-| `budding_diamond` | gem (override) | sink/fireproof | sink/lavaproof |
-| `budding_echo` | gem (override) | sink/fireproof | sink/lavaproof |
-| `budding_emerald` | gem (override) | sink/fireproof | sink/lavaproof |
-| `budding_lapis` | gem (override) | sink/fireproof | sink/lavaproof |
-| `budding_sculk_diamond` | gem (override) | sink/fireproof | sink/lavaproof |
-| `budding_sculk_emerald` | gem (override) | sink/fireproof | sink/lavaproof |
-| `budding_sculk_lapis` | gem (override) | sink/fireproof | sink/lavaproof |
-| `budding_wrappist` | gem (override) | sink/fireproof | sink/lavaproof |
-| `celestite_block` | gem (override) | sink/fireproof | sink/lavaproof |
-| `celestite_cluster` | gem (override) | sink/fireproof | sink/lavaproof |
-| `celestite_shard` | gem (override) | sink/fireproof | sink/lavaproof |
-| `diamond_crystal` | gem (override) | sink/fireproof | sink/lavaproof |
-| `diamond_crystal_block` | gem (override) | sink/fireproof | sink/lavaproof |
-| `emerald_cluster` | gem (override) | sink/fireproof | sink/lavaproof |
-| `emerald_cluster_block` | gem (override) | sink/fireproof | sink/lavaproof |
-| `lapis_cluster` | gem (override) | sink/fireproof | sink/lavaproof |
-| `lapis_cluster_block` | gem (override) | sink/fireproof | sink/lavaproof |
-| `large_celestite_bud` | gem (override) | sink/fireproof | sink/lavaproof |
-| `large_diamond_bud` | gem (override) | sink/fireproof | sink/lavaproof |
-| `large_echo_bud` | gem (override) | sink/fireproof | sink/lavaproof |
-| `large_emerald_bud` | gem (override) | sink/fireproof | sink/lavaproof |
-| ... 18 more | | | |
-
-### floralench (31)
-
-| Item | Family (rung) | Now | Family says |
-|---|---|---|---|
-| `large_allium_pot` | masonry (name) | sink/burn | sink/fireproof |
-| `large_azure_bluet_pot` | masonry (name) | sink/burn | sink/fireproof |
-| `large_blue_orchid_pot` | masonry (name) | sink/burn | sink/fireproof |
-| `large_cornflower_pot` | masonry (name) | sink/burn | sink/fireproof |
-| `large_dandelion_pot` | masonry (name) | sink/burn | sink/fireproof |
-| `large_double_allium_pot` | masonry (name) | sink/burn | sink/fireproof |
-| `large_double_azure_bluet_pot` | masonry (name) | sink/burn | sink/fireproof |
-| `large_double_blue_orchid_pot` | masonry (name) | sink/burn | sink/fireproof |
-| `large_double_cornflower_pot` | masonry (name) | sink/burn | sink/fireproof |
-| `large_double_dandelion_pot` | masonry (name) | sink/burn | sink/fireproof |
-| `large_double_lily_of_the_valley_pot` | masonry (name) | sink/burn | sink/fireproof |
-| `large_double_orange_tulip_pot` | masonry (name) | sink/burn | sink/fireproof |
-| `large_double_oxeye_daisy_pot` | masonry (name) | sink/burn | sink/fireproof |
-| `large_double_pink_tulip_pot` | masonry (name) | sink/burn | sink/fireproof |
-| `large_double_poppy_pot` | masonry (name) | sink/burn | sink/fireproof |
-| `large_double_red_tulip_pot` | masonry (name) | sink/burn | sink/fireproof |
-| `large_double_white_tulip_pot` | masonry (name) | sink/burn | sink/fireproof |
-| `large_double_wither_rose_pot` | masonry (name) | sink/burn | sink/fireproof |
-| `large_lilac_pot` | masonry (name) | sink/burn | sink/fireproof |
-| `large_lily_of_the_valley_pot` | masonry (name) | sink/burn | sink/fireproof |
-| `large_orange_tulip_pot` | masonry (name) | sink/burn | sink/fireproof |
-| `large_oxeye_daisy_pot` | masonry (name) | sink/burn | sink/fireproof |
-| `large_peony_pot` | masonry (name) | sink/burn | sink/fireproof |
-| `large_pink_tulip_pot` | masonry (name) | sink/burn | sink/fireproof |
-| `large_poppy_pot` | masonry (name) | sink/burn | sink/fireproof |
-| ... 6 more | | | |
-
 ### vinery (35)
 
 | Item | Family (rung) | Now | Family says |
@@ -1258,42 +702,36 @@ the family is wrong for the item or the tag is. At most 25 per mod.
 | `red_grapejuice_wine_bottle` | container (name) | sink/burn | sink/fireproof |
 | ... 10 more | | | |
 
-### farmersrespite (31)
+### minecraft (33)
 
 | Item | Family (rung) | Now | Family says |
 |---|---|---|---|
-| `black_tea` | container (tag) | sink/burn | sink/fireproof |
-| `coffee` | food (edible) | sink/burn | float/burn |
-| `coffee_beans` | foliage (material) | sink/burn | skim/burn |
-| `coffee_beans_sack` | packed (material+R13) | sink/burn | float/burn |
-| `coffee_berries` | produce (edible+name) | sink/burn | float/burn |
-| `dandelion_tea` | container (tag) | sink/burn | sink/fireproof |
-| `gamblers_tea` | food (mod_default) | sink/burn | float/burn |
-| `green_tea` | container (tag) | sink/burn | sink/fireproof |
-| `long_apple_cider` | container (tag) | sink/burn | sink/fireproof |
-| `long_black_tea` | container (tag) | sink/burn | sink/fireproof |
-| `long_coffee` | food (edible) | sink/burn | float/burn |
-| `long_dandelion_tea` | container (tag) | sink/burn | sink/fireproof |
-| `long_gamblers_tea` | food (mod_default) | sink/burn | float/burn |
-| `long_green_tea` | container (tag) | sink/burn | sink/fireproof |
-| `long_purulent_tea` | container (tag) | sink/burn | sink/fireproof |
-| `long_rose_hip_tea` | container (tag) | sink/burn | sink/fireproof |
-| `long_yellow_tea` | container (tag) | sink/burn | sink/fireproof |
-| `purulent_tea` | container (tag) | sink/burn | sink/fireproof |
-| `rose_hip_tea` | container (tag) | sink/burn | sink/fireproof |
-| `strong_apple_cider` | container (tag) | sink/burn | sink/fireproof |
-| `strong_black_tea` | container (tag) | sink/burn | sink/fireproof |
-| `strong_coffee` | food (edible) | sink/burn | float/burn |
-| `strong_gamblers_tea` | food (mod_default) | sink/burn | float/burn |
-| `strong_green_tea` | container (tag) | sink/burn | sink/fireproof |
-| `strong_hot_cocoa` | container (tag) | sink/burn | sink/fireproof |
-| ... 6 more | | | |
-
-### yuushya (1)
-
-| Item | Family (rung) | Now | Family says |
-|---|---|---|---|
-| `textblock` | metal (material) | sink/burn | sink/fireproof |
+| `bedrock` | stone (material) | sink/lavaproof | sink/fireproof |
+| `diamond_axe` | lavaproof (gear_name) | sink/fireproof | sink/lavaproof |
+| `diamond_hoe` | lavaproof (gear_name) | sink/fireproof | sink/lavaproof |
+| `diamond_pickaxe` | lavaproof (gear_name) | sink/fireproof | sink/lavaproof |
+| `diamond_shovel` | lavaproof (gear_name) | sink/fireproof | sink/lavaproof |
+| `diamond_sword` | lavaproof (gear_name) | sink/fireproof | sink/lavaproof |
+| `enchanted_book` | fiber (tag) | float/lavaproof | skim/burn |
+| `enchanted_golden_apple` | food (tag) | float/lavaproof | float/burn |
+| `ender_eye` | organic (name) | sink/burn | float/burn |
+| `ender_pearl` | crystal (override) | sink/burn | sink/fireproof |
+| `experience_bottle` | container (name) | sink/lavaproof | sink/fireproof |
+| `glass_bottle` | container (name) | sink/burn | sink/fireproof |
+| `golden_axe` | metal (gear_name) | sink/burn | sink/fireproof |
+| `golden_hoe` | metal (gear_name) | sink/burn | sink/fireproof |
+| `golden_pickaxe` | metal (gear_name) | sink/burn | sink/fireproof |
+| `golden_shovel` | metal (gear_name) | sink/burn | sink/fireproof |
+| `golden_sword` | metal (gear_name) | sink/burn | sink/fireproof |
+| `honey_bottle` | container (tag) | sink/burn | sink/fireproof |
+| `iron_axe` | metal (gear_name) | sink/burn | sink/fireproof |
+| `iron_hoe` | metal (gear_name) | sink/burn | sink/fireproof |
+| `iron_pickaxe` | metal (gear_name) | sink/burn | sink/fireproof |
+| `iron_shovel` | metal (gear_name) | sink/burn | sink/fireproof |
+| `iron_sword` | metal (gear_name) | sink/burn | sink/fireproof |
+| `lingering_potion` | container (name) | sink/burn | sink/fireproof |
+| `milk_bucket` | container (tag) | sink/burn | sink/fireproof |
+| ... 8 more | | | |
 
 ### colored_water (32)
 
@@ -1326,13 +764,15 @@ the family is wrong for the item or the tag is. At most 25 per mod.
 | `luminous_lime_water_bucket` | container (name) | sink/lavaproof | sink/fireproof |
 | ... 7 more | | | |
 
-### upgrade_aquatic (30)
+### upgrade_aquatic (32)
 
 | Item | Family (rung) | Now | Family says |
 |---|---|---|---|
+| `disc_fragment_atlantis` | metal (override) | float/burn | sink/fireproof |
 | `large_river_boat` | wood (name) | sink/burn | float/burn |
 | `mulberry_jam_block` | earth (material) | sink/burn | sink/fireproof |
 | `mulberry_jam_bottle` | container (edible+name) | sink/burn | sink/fireproof |
+| `music_disc_atlantis` | metal (override) | float/burn | sink/fireproof |
 | `river_beehive` | wood (material) | sink/burn | float/burn |
 | `river_boards` | wood (material) | sink/burn | float/burn |
 | `river_boat` | wood (name) | sink/burn | float/burn |
@@ -1353,9 +793,69 @@ the family is wrong for the item or the tag is. At most 25 per mod.
 | `river_slab` | wood (material) | sink/burn | float/burn |
 | `river_stairs` | wood (material) | sink/burn | float/burn |
 | `river_trapdoor` | wood (material) | sink/burn | float/burn |
-| `river_trapped_chest` | wood (material) | sink/burn | float/burn |
-| `river_vertical_slab` | wood (material) | sink/burn | float/burn |
-| ... 5 more | | | |
+| ... 7 more | | | |
+
+### farmersrespite (31)
+
+| Item | Family (rung) | Now | Family says |
+|---|---|---|---|
+| `black_tea` | container (tag) | sink/burn | sink/fireproof |
+| `coffee` | food (edible) | sink/burn | float/burn |
+| `coffee_beans` | foliage (material) | sink/burn | skim/burn |
+| `coffee_beans_sack` | packed (material+R13) | sink/burn | float/burn |
+| `coffee_berries` | produce (edible+name) | sink/burn | float/burn |
+| `dandelion_tea` | container (tag) | sink/burn | sink/fireproof |
+| `gamblers_tea` | container (override) | sink/burn | sink/fireproof |
+| `green_tea` | container (tag) | sink/burn | sink/fireproof |
+| `long_apple_cider` | container (tag) | sink/burn | sink/fireproof |
+| `long_black_tea` | container (tag) | sink/burn | sink/fireproof |
+| `long_coffee` | food (edible) | sink/burn | float/burn |
+| `long_dandelion_tea` | container (tag) | sink/burn | sink/fireproof |
+| `long_gamblers_tea` | container (override) | sink/burn | sink/fireproof |
+| `long_green_tea` | container (tag) | sink/burn | sink/fireproof |
+| `long_purulent_tea` | container (tag) | sink/burn | sink/fireproof |
+| `long_rose_hip_tea` | container (tag) | sink/burn | sink/fireproof |
+| `long_yellow_tea` | container (tag) | sink/burn | sink/fireproof |
+| `purulent_tea` | container (tag) | sink/burn | sink/fireproof |
+| `rose_hip_tea` | container (tag) | sink/burn | sink/fireproof |
+| `strong_apple_cider` | container (tag) | sink/burn | sink/fireproof |
+| `strong_black_tea` | container (tag) | sink/burn | sink/fireproof |
+| `strong_coffee` | food (edible) | sink/burn | float/burn |
+| `strong_gamblers_tea` | container (override) | sink/burn | sink/fireproof |
+| `strong_green_tea` | container (tag) | sink/burn | sink/fireproof |
+| `strong_hot_cocoa` | container (tag) | sink/burn | sink/fireproof |
+| ... 6 more | | | |
+
+### floralench (31)
+
+| Item | Family (rung) | Now | Family says |
+|---|---|---|---|
+| `large_allium_pot` | masonry (name) | sink/burn | sink/fireproof |
+| `large_azure_bluet_pot` | masonry (name) | sink/burn | sink/fireproof |
+| `large_blue_orchid_pot` | masonry (name) | sink/burn | sink/fireproof |
+| `large_cornflower_pot` | masonry (name) | sink/burn | sink/fireproof |
+| `large_dandelion_pot` | masonry (name) | sink/burn | sink/fireproof |
+| `large_double_allium_pot` | masonry (name) | sink/burn | sink/fireproof |
+| `large_double_azure_bluet_pot` | masonry (name) | sink/burn | sink/fireproof |
+| `large_double_blue_orchid_pot` | masonry (name) | sink/burn | sink/fireproof |
+| `large_double_cornflower_pot` | masonry (name) | sink/burn | sink/fireproof |
+| `large_double_dandelion_pot` | masonry (name) | sink/burn | sink/fireproof |
+| `large_double_lily_of_the_valley_pot` | masonry (name) | sink/burn | sink/fireproof |
+| `large_double_orange_tulip_pot` | masonry (name) | sink/burn | sink/fireproof |
+| `large_double_oxeye_daisy_pot` | masonry (name) | sink/burn | sink/fireproof |
+| `large_double_pink_tulip_pot` | masonry (name) | sink/burn | sink/fireproof |
+| `large_double_poppy_pot` | masonry (name) | sink/burn | sink/fireproof |
+| `large_double_red_tulip_pot` | masonry (name) | sink/burn | sink/fireproof |
+| `large_double_white_tulip_pot` | masonry (name) | sink/burn | sink/fireproof |
+| `large_double_wither_rose_pot` | masonry (name) | sink/burn | sink/fireproof |
+| `large_lilac_pot` | masonry (name) | sink/burn | sink/fireproof |
+| `large_lily_of_the_valley_pot` | masonry (name) | sink/burn | sink/fireproof |
+| `large_orange_tulip_pot` | masonry (name) | sink/burn | sink/fireproof |
+| `large_oxeye_daisy_pot` | masonry (name) | sink/burn | sink/fireproof |
+| `large_peony_pot` | masonry (name) | sink/burn | sink/fireproof |
+| `large_pink_tulip_pot` | masonry (name) | sink/burn | sink/fireproof |
+| `large_poppy_pot` | masonry (name) | sink/burn | sink/fireproof |
+| ... 6 more | | | |
 
 ### securitycraft (31)
 
@@ -1388,48 +888,29 @@ the family is wrong for the item or the tag is. At most 25 per mod.
 | `reinforced_sandstone_wall` | masonry (override) | sink/lavaproof | sink/fireproof |
 | ... 6 more | | | |
 
-### physics_gun_mod (23)
+### cold_sweat (17)
 
 | Item | Family (rung) | Now | Family says |
 |---|---|---|---|
-| `displacer_cannon` | metal (name) | sink/burn | sink/fireproof |
-| `energy_pellet` | machine (mod_default) | sink/burn | sink/fireproof |
-| `no_texture` | machine (mod_default) | sink/burn | sink/fireproof |
-| `physics_gun` | metal (name) | sink/burn | sink/fireproof |
-| `physics_gun_replacement` | metal (name) | sink/burn | sink/fireproof |
-| `portal_thrower` | machine (mod_default) | sink/burn | sink/fireproof |
-| `supercharged_gravity_gun` | metal (name) | sink/burn | sink/fireproof |
-| `supercharged_gravity_gun_replacement` | metal (name) | sink/burn | sink/fireproof |
-| `tool_gun` | metal (name) | sink/burn | sink/fireproof |
-| `tool_gun_damage_minus` | metal (name) | sink/burn | sink/fireproof |
-| `tool_gun_damage_plus` | metal (name) | sink/burn | sink/fireproof |
-| `tool_gun_delete` | metal (name) | sink/burn | sink/fireproof |
-| `tool_gun_explode` | metal (name) | sink/burn | sink/fireproof |
-| `tool_gun_health_minus` | metal (name) | sink/burn | sink/fireproof |
-| `tool_gun_health_plus` | metal (name) | sink/burn | sink/fireproof |
-| `tool_gun_leader` | metal (name) | sink/burn | sink/fireproof |
-| `tool_gun_minion` | metal (name) | sink/burn | sink/fireproof |
-| `tool_gun_p` | metal (name) | sink/burn | sink/fireproof |
-| `tool_gun_push` | metal (name) | sink/burn | sink/fireproof |
-| `tool_gun_speed_minus` | metal (name) | sink/burn | sink/fireproof |
-| `tool_gun_speed_plus` | metal (name) | sink/burn | sink/fireproof |
-| `tool_gun_step_minus` | metal (name) | sink/burn | sink/fireproof |
-| `tool_gun_step_plus` | metal (name) | sink/burn | sink/fireproof |
+| `boiler` | stone (material) | sink/burn | sink/fireproof |
+| `goat_fur` | organic (name) | sink/burn | float/burn |
+| `goat_fur_boots` | organic (name) | sink/burn | float/burn |
+| `goat_fur_chestplate` | organic (name) | sink/burn | float/burn |
+| `goat_fur_helmet` | organic (name) | sink/burn | float/burn |
+| `goat_fur_leggings` | organic (name) | sink/burn | float/burn |
+| `hearth` | stone (material) | sink/burn | sink/fireproof |
+| `hoglin_hide` | organic (name) | sink/burn | float/burn |
+| `icebox` | wood (material) | sink/burn | float/burn |
+| `insulated_minecart` | metal (name) | sink/burn | sink/fireproof |
+| `minecart_insulation` | metal (name) | sink/burn | sink/fireproof |
+| `sewing_table` | wood (material) | sink/burn | float/burn |
+| `slush_bucket` | container (name) | sink/burn | sink/fireproof |
+| `smokestack` | stone (material) | sink/burn | sink/fireproof |
+| `soul_sprout` | foliage (material) | sink/burn | skim/burn |
+| `soulspring_lamp` | lavaproof_float (fire_resistant) | sink/lavaproof | float/lavaproof |
+| `thermolith` | stone (material) | sink/burn | sink/fireproof |
 
-### botania (8)
-
-| Item | Family (rung) | Now | Family says |
-|---|---|---|---|
-| `blacker_lotus` | foliage (mod_ruling) | float/lavaproof | skim/burn |
-| `brew_flask` | container (name) | sink/burn | sink/fireproof |
-| `brew_vial` | container (name) | sink/burn | sink/fireproof |
-| `dragonstone_block` | gem (override) | sink/fireproof | sink/lavaproof |
-| `mana_bottle` | food (tag) | sink/burn | float/burn |
-| `mana_diamond` | gem (override) | sink/fireproof | sink/lavaproof |
-| `mana_diamond_block` | gem (override) | sink/fireproof | sink/lavaproof |
-| `water_bowl` | wood (name) | sink/burn | float/burn |
-
-### hearthandharvest (20)
+### hearthandharvest (24)
 
 | Item | Family (rung) | Now | Family says |
 |---|---|---|---|
@@ -1444,10 +925,14 @@ the family is wrong for the item or the tag is. At most 25 per mod.
 | `goat_milk_bottle` | container (tag) | sink/burn | sink/fireproof |
 | `goat_milk_bucket` | container (name) | sink/burn | sink/fireproof |
 | `golden_cleaver` | metal (gear_name) | sink/burn | sink/fireproof |
+| `horseshoe` | metal (override) | sink/burn | sink/fireproof |
 | `iron_cleaver` | metal (gear_name) | sink/burn | sink/fireproof |
 | `lemon_wine` | container (tag) | sink/burn | sink/fireproof |
+| `manure` | earth (override) | float/burn | sink/fireproof |
+| `manure_block` | earth (material) | float/burn | sink/fireproof |
 | `melon_wine` | container (tag) | sink/burn | sink/fireproof |
 | `moonshine` | container (tag) | sink/burn | sink/fireproof |
+| `pitchfork` | wood (override) | sink/burn | float/burn |
 | `raspberry_juice` | container (tag) | sink/burn | sink/fireproof |
 | `raspberry_wine` | container (tag) | sink/burn | sink/fireproof |
 | `root_beer` | container (tag) | sink/burn | sink/fireproof |
@@ -1462,7 +947,7 @@ the family is wrong for the item or the tag is. At most 25 per mod.
 | `aurorasoup` | food (tag) | sink/burn | float/burn |
 | `blazingale` | lavaproof_float (fire_resistant) | sink/lavaproof | float/lavaproof |
 | `bonegelatin` | food (tag) | sink/burn | float/burn |
-| `dragontonic` | container (tag) | sink/lavaproof | sink/fireproof |
+| `dragontonic` | container (tag) | sink/burn | sink/fireproof |
 | `frozen_flesh` | food (edible) | sink/burn | float/burn |
 | `ghastblood` | food (tag) | sink/burn | float/burn |
 | `ghastbrew` | container (tag) | sink/burn | sink/fireproof |
@@ -1478,37 +963,6 @@ the family is wrong for the item or the tag is. At most 25 per mod.
 | `slimestew` | food (tag) | sink/burn | float/burn |
 | `soda` | container (tag) | sink/burn | sink/fireproof |
 | `sunsetade` | container (tag) | sink/burn | sink/fireproof |
-
-### create (3)
-
-| Item | Family (rung) | Now | Family says |
-|---|---|---|---|
-| `builders_tea` | container (override) | sink/burn | sink/fireproof |
-| `experience_nugget` | metal (tag) | sink/lavaproof | sink/fireproof |
-| `refined_radiance` | metal (tag) | sink/lavaproof | sink/fireproof |
-
-### railways (18)
-
-| Item | Family (rung) | Now | Family says |
-|---|---|---|---|
-| `track_create_dd_rose` | metal (material) | sink/burn | sink/fireproof |
-| `track_create_dd_rose_narrow` | metal (material) | sink/burn | sink/fireproof |
-| `track_create_dd_rose_wide` | metal (material) | sink/burn | sink/fireproof |
-| `track_create_dd_rubber` | metal (material) | sink/burn | sink/fireproof |
-| `track_create_dd_rubber_narrow` | metal (material) | sink/burn | sink/fireproof |
-| `track_create_dd_rubber_wide` | metal (material) | sink/burn | sink/fireproof |
-| `track_create_dd_spirit` | metal (material) | sink/burn | sink/fireproof |
-| `track_create_dd_spirit_narrow` | metal (material) | sink/burn | sink/fireproof |
-| `track_create_dd_spirit_wide` | metal (material) | sink/burn | sink/fireproof |
-| `track_incomplete_create_dd_rose` | metal (name) | sink/burn | sink/fireproof |
-| `track_incomplete_create_dd_rose_narrow` | metal (name) | sink/burn | sink/fireproof |
-| `track_incomplete_create_dd_rose_wide` | metal (name) | sink/burn | sink/fireproof |
-| `track_incomplete_create_dd_rubber` | metal (name) | sink/burn | sink/fireproof |
-| `track_incomplete_create_dd_rubber_narrow` | metal (name) | sink/burn | sink/fireproof |
-| `track_incomplete_create_dd_rubber_wide` | metal (name) | sink/burn | sink/fireproof |
-| `track_incomplete_create_dd_spirit` | metal (name) | sink/burn | sink/fireproof |
-| `track_incomplete_create_dd_spirit_narrow` | metal (name) | sink/burn | sink/fireproof |
-| `track_incomplete_create_dd_spirit_wide` | metal (name) | sink/burn | sink/fireproof |
 
 ### brewinandchewin (19)
 
@@ -1541,7 +995,7 @@ the family is wrong for the item or the tag is. At most 25 per mod.
 | `enchanted_golden_baked_potato` | food (tag) | float/lavaproof | float/burn |
 | `enchanted_golden_beetroot` | food (tag) | float/lavaproof | float/burn |
 | `enchanted_golden_bread` | food (tag) | float/lavaproof | float/burn |
-| `enchanted_golden_cake` | fibre (material) | float/lavaproof | skim/burn |
+| `enchanted_golden_cake` | fiber (material) | float/lavaproof | skim/burn |
 | `enchanted_golden_carrot` | food (tag) | float/lavaproof | float/burn |
 | `enchanted_golden_chorus_fruit` | food (tag) | float/lavaproof | float/burn |
 | `enchanted_golden_cooked_beef` | food (tag) | float/lavaproof | float/burn |
@@ -1558,39 +1012,93 @@ the family is wrong for the item or the tag is. At most 25 per mod.
 | `enchanted_golden_pumpkin_pie` | food (ruling) | float/lavaproof | float/burn |
 | `enchanted_golden_sweet_berries` | food (tag) | float/lavaproof | float/burn |
 
-### supplementaries (9)
+### supplementaries (19)
 
 | Item | Family (rung) | Now | Family says |
 |---|---|---|---|
+| `altimeter` | metal (override) | sink/burn | sink/fireproof |
+| `antique_ink` | container (override) | sink/burn | sink/fireproof |
 | `bomb_blue` | explosive (ruling) | sink/lavaproof | sink/burn |
+| `bubble_block` | light_powder (override) | sink/burn | skim/burn |
+| `bubble_blower` | metal (override) | sink/burn | sink/fireproof |
+| `cartographers_quill` | fiber (override) | sink/burn | skim/burn |
 | `create_dd/hanging_sign_rose` | wood (material) | sink/burn | float/burn |
 | `create_dd/hanging_sign_rubber` | wood (material) | sink/burn | float/burn |
 | `create_dd/hanging_sign_spirit` | wood (material) | sink/burn | float/burn |
 | `create_dd/sign_post_rose` | wood (name) | sink/burn | float/burn |
 | `create_dd/sign_post_rubber` | wood (name) | sink/burn | float/burn |
 | `create_dd/sign_post_spirit` | wood (name) | sink/burn | float/burn |
+| `flute` | wood (override) | sink/burn | float/burn |
+| `key` | metal (override) | sink/burn | sink/fireproof |
+| `quiver` | organic (override) | sink/burn | float/burn |
+| `slingshot` | wood (override) | sink/burn | float/burn |
 | `upgrade_aquatic/hanging_sign_river` | wood (material) | sink/burn | float/burn |
 | `upgrade_aquatic/sign_post_river` | machine (name) | sink/burn | sink/fireproof |
+| `wrench` | metal (override) | sink/burn | sink/fireproof |
 
-### ae2 (15)
+### botania (18)
 
 | Item | Family (rung) | Now | Family says |
 |---|---|---|---|
-| `certus_quartz_axe` | crystal (gear_name) | sink/burn | sink/fireproof |
-| `certus_quartz_crystal` | gem (override) | sink/fireproof | sink/lavaproof |
-| `certus_quartz_hoe` | crystal (gear_name) | sink/burn | sink/fireproof |
-| `certus_quartz_pickaxe` | crystal (gear_name) | sink/burn | sink/fireproof |
-| `certus_quartz_shovel` | crystal (gear_name) | sink/burn | sink/fireproof |
-| `certus_quartz_sword` | crystal (gear_name) | sink/burn | sink/fireproof |
-| `charged_certus_quartz_crystal` | gem (override) | sink/fireproof | sink/lavaproof |
-| `fluix_axe` | crystal (gear_name) | sink/lavaproof | sink/fireproof |
-| `fluix_block` | gem (override) | sink/fireproof | sink/lavaproof |
-| `fluix_crystal` | gem (override) | sink/fireproof | sink/lavaproof |
-| `fluix_hoe` | crystal (gear_name) | sink/lavaproof | sink/fireproof |
-| `fluix_pearl` | gem (override) | sink/fireproof | sink/lavaproof |
-| `fluix_pickaxe` | crystal (gear_name) | sink/lavaproof | sink/fireproof |
-| `fluix_shovel` | crystal (gear_name) | sink/lavaproof | sink/fireproof |
-| `fluix_sword` | crystal (gear_name) | sink/lavaproof | sink/fireproof |
+| `bauble_box` | lavaproof_float (override) | sink/burn | float/lavaproof |
+| `blacker_lotus` | foliage (mod_ruling) | float/lavaproof | skim/burn |
+| `brew_flask` | container (name) | sink/burn | sink/fireproof |
+| `brew_vial` | container (name) | sink/burn | sink/fireproof |
+| `clip` | metal (override) | sink/burn | sink/fireproof |
+| `corporea_spark` | metal (override) | sink/burn | sink/fireproof |
+| `corporea_spark_master` | metal (override) | sink/burn | sink/fireproof |
+| `ender_hand` | metal (override) | sink/burn | sink/fireproof |
+| `flare_chakram` | metal (override) | sink/burn | sink/fireproof |
+| `mana_bottle` | food (tag) | sink/burn | float/burn |
+| `mana_mirror` | metal (override) | sink/burn | sink/fireproof |
+| `mana_tablet` | metal (override) | sink/burn | sink/fireproof |
+| `pinkinator` | metal (override) | sink/burn | sink/fireproof |
+| `sextant` | metal (override) | sink/burn | sink/fireproof |
+| `slingshot` | wood (override) | sink/burn | float/burn |
+| `spark` | metal (override) | sink/burn | sink/fireproof |
+| `thorn_chakram` | metal (override) | sink/burn | sink/fireproof |
+| `water_bowl` | wood (name) | sink/burn | float/burn |
+
+### railways (18)
+
+| Item | Family (rung) | Now | Family says |
+|---|---|---|---|
+| `track_create_dd_rose` | metal (material) | sink/burn | sink/fireproof |
+| `track_create_dd_rose_narrow` | metal (material) | sink/burn | sink/fireproof |
+| `track_create_dd_rose_wide` | metal (material) | sink/burn | sink/fireproof |
+| `track_create_dd_rubber` | metal (material) | sink/burn | sink/fireproof |
+| `track_create_dd_rubber_narrow` | metal (material) | sink/burn | sink/fireproof |
+| `track_create_dd_rubber_wide` | metal (material) | sink/burn | sink/fireproof |
+| `track_create_dd_spirit` | metal (material) | sink/burn | sink/fireproof |
+| `track_create_dd_spirit_narrow` | metal (material) | sink/burn | sink/fireproof |
+| `track_create_dd_spirit_wide` | metal (material) | sink/burn | sink/fireproof |
+| `track_incomplete_create_dd_rose` | metal (name) | sink/burn | sink/fireproof |
+| `track_incomplete_create_dd_rose_narrow` | metal (name) | sink/burn | sink/fireproof |
+| `track_incomplete_create_dd_rose_wide` | metal (name) | sink/burn | sink/fireproof |
+| `track_incomplete_create_dd_rubber` | metal (name) | sink/burn | sink/fireproof |
+| `track_incomplete_create_dd_rubber_narrow` | metal (name) | sink/burn | sink/fireproof |
+| `track_incomplete_create_dd_rubber_wide` | metal (name) | sink/burn | sink/fireproof |
+| `track_incomplete_create_dd_spirit` | metal (name) | sink/burn | sink/fireproof |
+| `track_incomplete_create_dd_spirit_narrow` | metal (name) | sink/burn | sink/fireproof |
+| `track_incomplete_create_dd_spirit_wide` | metal (name) | sink/burn | sink/fireproof |
+
+### frostbittenbackport (13)
+
+| Item | Family (rung) | Now | Family says |
+|---|---|---|---|
+| `brittle_ice` | ice (material) | sink/burn | float/burn |
+| `chiseled_packed_ice` | ice (material) | sink/burn | float/burn |
+| `ice_ball` | ice (name) | sink/burn | float/burn |
+| `ice_crystal` | ice (material) | sink/burn | float/burn |
+| `icicle` | ice (material) | sink/burn | float/burn |
+| `packed_ice_brick_slab` | ice (material) | sink/burn | float/burn |
+| `packed_ice_brick_stairs` | ice (material) | sink/burn | float/burn |
+| `packed_ice_brick_wall` | ice (material) | sink/burn | float/burn |
+| `packed_ice_bricks` | ice (material) | sink/burn | float/burn |
+| `snow_brick_slab` | ice (material) | sink/burn | float/burn |
+| `snow_brick_stairs` | ice (material) | sink/burn | float/burn |
+| `snow_brick_wall` | ice (material) | sink/burn | float/burn |
+| `snow_bricks` | ice (material) | sink/burn | float/burn |
 
 ### vintagedelight (13)
 
@@ -1610,42 +1118,53 @@ the family is wrong for the item or the tag is. At most 25 per mod.
 | `sweet_berry_jam_bottle` | container (edible+name) | sink/burn | sink/fireproof |
 | `vinegar_bottle` | container (edible+name) | sink/burn | sink/fireproof |
 
-### create_things_and_misc (4)
+### dustrial_decor (12)
 
 | Item | Family (rung) | Now | Family says |
 |---|---|---|---|
-| `copper_knife` | metal (gear_name) | sink/burn | sink/fireproof |
-| `experience_sheet` | fibre (name) | float/lavaproof | skim/burn |
-| `mending_rune` | masonry (name) | sink/lavaproof | sink/fireproof |
-| `slime_cake` | food (name) | sink/burn | float/burn |
+| `cardboard` | fiber (override) | sink/fireproof | skim/burn |
+| `cardboard_boots` | fiber (override) | sink/fireproof | skim/burn |
+| `cardboard_box` | fiber (override) | sink/fireproof | skim/burn |
+| `cardboard_chestplate` | fiber (override) | sink/fireproof | skim/burn |
+| `cardboard_helmet` | fiber (override) | sink/fireproof | skim/burn |
+| `cardboard_leggings` | fiber (override) | sink/fireproof | skim/burn |
+| `cardboard_scrap` | fiber (override) | sink/fireproof | skim/burn |
+| `folded_cardboard` | fiber (override) | sink/fireproof | skim/burn |
+| `smooth_cardboard` | fiber (override) | sink/fireproof | skim/burn |
+| `smooth_cardboard_slab` | fiber (override) | sink/fireproof | skim/burn |
+| `smooth_cardboard_stairs` | fiber (override) | sink/fireproof | skim/burn |
+| `smooth_cardboard_vertical_slab` | fiber (override) | sink/fireproof | skim/burn |
 
-### creativeengineering (9)
-
-| Item | Family (rung) | Now | Family says |
-|---|---|---|---|
-| `insulated_bars` | metal (material) | sink/burn | sink/fireproof |
-| `insulated_block` | metal (material) | sink/burn | sink/fireproof |
-| `insulated_door` | metal (material) | sink/burn | sink/fireproof |
-| `insulated_fence` | metal (material) | sink/burn | sink/fireproof |
-| `insulated_fence_gate` | metal (material) | sink/burn | sink/fireproof |
-| `insulated_trapdoor` | metal (material) | sink/burn | sink/fireproof |
-| `pylon_hv` | metal (material) | sink/burn | sink/fireproof |
-| `pylon_lv` | metal (material) | sink/burn | sink/fireproof |
-| `pylon_mv` | metal (material) | sink/burn | sink/fireproof |
-
-### farmersdelight (9)
+### create (11)
 
 | Item | Family (rung) | Now | Family says |
 |---|---|---|---|
-| `apple_cider` | container (tag) | sink/burn | sink/fireproof |
-| `bone_broth` | food (tag) | sink/burn | float/burn |
-| `diamond_knife` | lavaproof (gear_name) | sink/fireproof | sink/lavaproof |
-| `flint_knife` | stone (gear_name) | sink/burn | sink/fireproof |
-| `golden_knife` | metal (gear_name) | sink/burn | sink/fireproof |
-| `hot_cocoa` | container (tag) | sink/burn | sink/fireproof |
-| `iron_knife` | metal (gear_name) | sink/burn | sink/fireproof |
-| `melon_juice` | produce (name) | sink/burn | float/burn |
-| `milk_bottle` | container (tag) | sink/burn | sink/fireproof |
+| `builders_tea` | container (override) | sink/burn | sink/fireproof |
+| `crafting_blueprint` | fiber (override) | sink/fireproof | skim/burn |
+| `empty_schematic` | fiber (override) | sink/fireproof | skim/burn |
+| `experience_nugget` | metal (tag) | sink/lavaproof | sink/fireproof |
+| `handheld_worldshaper` | lavaproof (override) | sink/fireproof | sink/lavaproof |
+| `refined_radiance` | metal (tag) | sink/lavaproof | sink/fireproof |
+| `schedule` | fiber (override) | sink/fireproof | skim/burn |
+| `schematic` | fiber (override) | sink/fireproof | skim/burn |
+| `schematic_and_quill` | fiber (override) | sink/fireproof | skim/burn |
+| `tree_fertilizer` | light_powder (override) | sink/fireproof | skim/burn |
+| `wand_of_symmetry` | lavaproof (override) | sink/fireproof | sink/lavaproof |
+
+### ae2 (10)
+
+| Item | Family (rung) | Now | Family says |
+|---|---|---|---|
+| `certus_quartz_axe` | crystal (gear_name) | sink/burn | sink/fireproof |
+| `certus_quartz_hoe` | crystal (gear_name) | sink/burn | sink/fireproof |
+| `certus_quartz_pickaxe` | crystal (gear_name) | sink/burn | sink/fireproof |
+| `certus_quartz_shovel` | crystal (gear_name) | sink/burn | sink/fireproof |
+| `certus_quartz_sword` | crystal (gear_name) | sink/burn | sink/fireproof |
+| `fluix_axe` | crystal (gear_name) | sink/lavaproof | sink/fireproof |
+| `fluix_hoe` | crystal (gear_name) | sink/lavaproof | sink/fireproof |
+| `fluix_pickaxe` | crystal (gear_name) | sink/lavaproof | sink/fireproof |
+| `fluix_shovel` | crystal (gear_name) | sink/lavaproof | sink/fireproof |
+| `fluix_sword` | crystal (gear_name) | sink/lavaproof | sink/fireproof |
 
 ### rusticdelight (10)
 
@@ -1662,7 +1181,7 @@ the family is wrong for the item or the tag is. At most 25 per mod.
 | `syrup` | container (tag) | sink/burn | sink/fireproof |
 | `syrup_coffee` | food (override) | sink/burn | float/burn |
 
-### cozys-improved-cats (5)
+### cozys-improved-cats (9)
 
 | Item | Family (rung) | Now | Family says |
 |---|---|---|---|
@@ -1670,9 +1189,13 @@ the family is wrong for the item or the tag is. At most 25 per mod.
 | `ancient_cooked_cod` | food (edible) | sink/lavaproof | float/burn |
 | `ancient_cooked_salmon` | food (edible) | sink/lavaproof | float/burn |
 | `ancient_salmon` | organic (edible+name) | sink/lavaproof | float/burn |
-| `training_string` | fibre (name) | float/lavaproof | skim/burn |
+| `cat_collar` | organic (override) | sink/lavaproof | float/burn |
+| `cat_guidebook` | fiber (override) | sink/burn | skim/burn |
+| `cat_treat` | food (override) | sink/burn | float/burn |
+| `training_string` | fiber (name) | float/lavaproof | skim/burn |
+| `yarn_ball` | fiber (override) | sink/burn | skim/burn |
 
-### ends_delight (8)
+### ends_delight (9)
 
 | Item | Family (rung) | Now | Family says |
 |---|---|---|---|
@@ -1682,8 +1205,23 @@ the family is wrong for the item or the tag is. At most 25 per mod.
 | `chorus_fruit_wine` | container (tag) | sink/burn | sink/fireproof |
 | `dragon_breath_soda` | container (tag) | sink/burn | sink/fireproof |
 | `end_stone_knife` | stone (gear_name) | sink/burn | sink/fireproof |
+| `ender_pearl_grain` | crystal (override) | float/burn | sink/fireproof |
 | `shulker_meat` | organic (edible+name) | sink/burn | float/burn |
 | `shulker_meat_slice` | food (edible) | sink/burn | float/burn |
+
+### farmersdelight (9)
+
+| Item | Family (rung) | Now | Family says |
+|---|---|---|---|
+| `apple_cider` | container (tag) | sink/burn | sink/fireproof |
+| `bone_broth` | food (tag) | sink/burn | float/burn |
+| `diamond_knife` | lavaproof (gear_name) | sink/fireproof | sink/lavaproof |
+| `flint_knife` | stone (gear_name) | sink/burn | sink/fireproof |
+| `golden_knife` | metal (gear_name) | sink/burn | sink/fireproof |
+| `hot_cocoa` | container (tag) | sink/burn | sink/fireproof |
+| `iron_knife` | metal (gear_name) | sink/burn | sink/fireproof |
+| `melon_juice` | produce (name) | sink/burn | float/burn |
+| `milk_bottle` | container (tag) | sink/burn | sink/fireproof |
 
 ### neapolitan (8)
 
@@ -1698,18 +1236,6 @@ the family is wrong for the item or the tag is. At most 25 per mod.
 | `strawberry_milkshake` | container (tag) | sink/burn | sink/fireproof |
 | `vanilla_milkshake` | container (tag) | sink/burn | sink/fireproof |
 
-### structurize (1)
-
-| Item | Family (rung) | Now | Family says |
-|---|---|---|---|
-| `sceptersteel` | metal (name) | sink/burn | sink/fireproof |
-
-### exposure (1)
-
-| Item | Family (rung) | Now | Family says |
-|---|---|---|---|
-| `signed_album` | machine (mod_default) | sink/lavaproof | sink/fireproof |
-
 ### veggiesdelight (8)
 
 | Item | Family (rung) | Now | Family says |
@@ -1723,16 +1249,17 @@ the family is wrong for the item or the tag is. At most 25 per mod.
 | `turnip_water` | container (tag) | sink/burn | sink/fireproof |
 | `uncooked_mhadjeb` | food (edible) | sink/burn | float/burn |
 
-### ricksportalgun (6)
+### sculktransporting (7)
 
 | Item | Family (rung) | Now | Family says |
 |---|---|---|---|
-| `bootleg_portal_fluid_bottle` | container (name) | sink/burn | sink/fireproof |
-| `golden_portal_gun` | metal (name) | sink/burn | sink/fireproof |
-| `portal_fluid_bottle` | container (name) | sink/burn | sink/fireproof |
-| `portal_gun` | metal (name) | sink/burn | sink/fireproof |
-| `prime_portal_gun` | metal (name) | sink/burn | sink/fireproof |
-| `quantum_leap_elixir` | machine (mod_default) | sink/burn | sink/fireproof |
+| `quantity_modifier_tier_1` | machine (override) | sink/burn | sink/fireproof |
+| `quantity_modifier_tier_2` | machine (override) | sink/burn | sink/fireproof |
+| `quantity_modifier_tier_3` | machine (override) | sink/burn | sink/fireproof |
+| `speed_modifier_tier_1` | machine (override) | sink/burn | sink/fireproof |
+| `speed_modifier_tier_2` | machine (override) | sink/burn | sink/fireproof |
+| `speed_modifier_tier_3` | machine (override) | sink/burn | sink/fireproof |
+| `speed_modifier_tier_4` | machine (override) | sink/burn | sink/fireproof |
 
 ### alexsmobs (6)
 
@@ -1745,15 +1272,18 @@ the family is wrong for the item or the tag is. At most 25 per mod.
 | `skelewag_sword` | metal (gear) | sink/burn | sink/fireproof |
 | `tendon_whip` | metal (gear) | sink/burn | sink/fireproof |
 
-### endersdelight (3)
+### endersdelight (6)
 
 | Item | Family (rung) | Now | Family says |
 |---|---|---|---|
 | `chorus_juice` | container (tag) | sink/burn | sink/fireproof |
 | `chorus_stew` | food (tag) | sink/burn | float/burn |
+| `ender_shard` | crystal (override) | float/burn | sink/fireproof |
+| `enderman_sight` | crystal (override) | float/burn | sink/fireproof |
 | `endermite_stew` | food (tag) | sink/burn | float/burn |
+| `sight_fragment` | crystal (override) | float/burn | sink/fireproof |
 
-### immersive_weathering (5)
+### immersive_weathering (6)
 
 | Item | Family (rung) | Now | Family says |
 |---|---|---|---|
@@ -1761,9 +1291,21 @@ the family is wrong for the item or the tag is. At most 25 per mod.
 | `create_dd/rubber_bark` | wood (name) | sink/burn | float/burn |
 | `create_dd/spirit_bark` | wood (name) | sink/burn | float/burn |
 | `enchanted_golden_moss_clump` | food (tag) | float/lavaproof | float/burn |
+| `tallow` | organic (override) | sink/burn | float/burn |
 | `upgrade_aquatic/river_bark` | machine (name) | sink/burn | sink/fireproof |
 
-### mca (4)
+### immersivepetroleum (6)
+
+| Item | Family (rung) | Now | Family says |
+|---|---|---|---|
+| `bitumen` | fuel (override) | sink/fireproof | sink/burn |
+| `molotov` | explosive (override) | sink/fireproof | sink/burn |
+| `molotov_lit` | explosive (override) | sink/fireproof | sink/burn |
+| `petcoke` | fuel (override) | sink/fireproof | sink/burn |
+| `petcoke_block` | fuel (R27) | sink/fireproof | sink/burn |
+| `survey_result` | fiber (override) | sink/fireproof | skim/burn |
+
+### mca (6)
 
 | Item | Family (rung) | Now | Family says |
 |---|---|---|---|
@@ -1771,35 +1313,61 @@ the family is wrong for the item or the tag is. At most 25 per mod.
 | `sirben_baby_boy` | organic (mod_ruling) | float/lavaproof | float/burn |
 | `sirben_baby_girl` | organic (mod_ruling) | float/lavaproof | float/burn |
 | `staff_of_life` | wood (mod_ruling) | float/lavaproof | float/burn |
+| `villager_editor` | fiber (override) | sink/burn | skim/burn |
+| `villager_tracker` | fiber (override) | sink/burn | skim/burn |
 
-### quark (1)
+### quark (6)
 
 | Item | Family (rung) | Now | Family says |
 |---|---|---|---|
+| `abacus` | wood (override) | sink/burn | float/burn |
 | `dirty_shard` | glass (tag) | sink/fireproof | sink/burn |
+| `hammer` | metal (override) | sink/burn | sink/fireproof |
+| `pathfinders_quill` | fiber (override) | sink/burn | skim/burn |
+| `pickarang` | lavaproof (override) | sink/burn | sink/lavaproof |
+| `trowel` | wood (override) | sink/burn | float/burn |
 
-### canned_goods (3)
+### tempad (6)
 
 | Item | Family (rung) | Now | Family says |
 |---|---|---|---|
+| `chronometer` | machine (override) | sink/burn | sink/fireproof |
+| `knowledge_projector` | machine (override) | sink/burn | sink/fireproof |
+| `location_broadcaster` | machine (override) | sink/burn | sink/fireproof |
+| `screening_device` | machine (override) | sink/burn | sink/fireproof |
+| `tempad` | machine (override) | sink/burn | sink/fireproof |
+| `time_twister` | machine (override) | sink/burn | sink/fireproof |
+
+### wares (6)
+
+| Item | Family (rung) | Now | Family says |
+|---|---|---|---|
+| `cardboard_box` | fiber (override) | sink/burn | skim/burn |
+| `completed_delivery_agreement` | fiber (override) | sink/burn | skim/burn |
+| `delivery_agreement` | fiber (override) | sink/burn | skim/burn |
+| `expired_delivery_agreement` | fiber (override) | sink/burn | skim/burn |
+| `package` | fiber (override) | sink/burn | skim/burn |
+| `sealed_delivery_agreement` | fiber (override) | sink/burn | skim/burn |
+
+### canned_goods (5)
+
+| Item | Family (rung) | Now | Family says |
+|---|---|---|---|
+| `mini_fizz` | container (override) | sink/burn | sink/fireproof |
+| `mysterious_beanie_helmet` | fiber (override) | sink/fireproof | skim/burn |
 | `oculemonade` | container (tag) | sink/burn | sink/fireproof |
 | `reef_cola` | container (tag) | sink/burn | sink/fireproof |
 | `soda` | container (tag) | sink/burn | sink/fireproof |
 
-### cookingforblockheads (3)
+### cloudstorage (5)
 
 | Item | Family (rung) | Now | Family says |
 |---|---|---|---|
-| `fruit_basket` | wood (material) | sink/burn | float/burn |
-| `spice_rack` | wood (material) | sink/burn | float/burn |
-| `tool_rack` | wood (material) | sink/burn | float/burn |
-
-### create_confectionery (2)
-
-| Item | Family (rung) | Now | Family says |
-|---|---|---|---|
-| `hot_chocolate_bottle` | container (tag) | sink/burn | sink/fireproof |
-| `soothing_hot_chocolate` | container (tag) | sink/burn | sink/fireproof |
+| `balloon` | organic (override) | sink/fireproof | float/burn |
+| `balloon_bit` | organic (override) | sink/fireproof | float/burn |
+| `balloon_buddy` | organic (override) | sink/fireproof | float/burn |
+| `balloon_buddy_inventory` | organic (override) | sink/fireproof | float/burn |
+| `balloon_inventory` | organic (override) | sink/fireproof | float/burn |
 
 ### everythingcopper (5)
 
@@ -1811,6 +1379,16 @@ the family is wrong for the item or the tag is. At most 25 per mod.
 | `copper_shovel` | metal (gear_name) | sink/burn | sink/fireproof |
 | `copper_sword` | metal (gear_name) | sink/burn | sink/fireproof |
 
+### exposure (5)
+
+| Item | Family (rung) | Now | Family says |
+|---|---|---|---|
+| `aged_photograph` | fiber (override) | sink/fireproof | skim/burn |
+| `album` | fiber (override) | sink/fireproof | skim/burn |
+| `photograph` | fiber (override) | sink/fireproof | skim/burn |
+| `signed_album` | fiber (override) | sink/lavaproof | skim/burn |
+| `stacked_photographs` | fiber (override) | sink/fireproof | skim/burn |
+
 ### immersiveengineering (5)
 
 | Item | Family (rung) | Now | Family says |
@@ -1821,20 +1399,24 @@ the family is wrong for the item or the tag is. At most 25 per mod.
 | `shovel_steel` | metal (gear_name) | sink/burn | sink/fireproof |
 | `sword_steel` | metal (gear_name) | sink/burn | sink/fireproof |
 
-### incubation_additions (4)
+### storagedrawers (5)
 
 | Item | Family (rung) | Now | Family says |
 |---|---|---|---|
-| `duck_egg_crate` | wood (name) | sink/burn | float/burn |
-| `duck_nest` | organic (name) | sink/burn | float/burn |
-| `goose_egg_crate` | wood (name) | sink/burn | float/burn |
-| `goose_nest` | organic (name) | sink/burn | float/burn |
+| `keyring` | metal (override) | float/burn | sink/fireproof |
+| `keyring_quantify` | metal (override) | float/burn | sink/fireproof |
+| `keyring_shroud` | metal (override) | float/burn | sink/fireproof |
+| `quantify_key` | metal (override) | float/burn | sink/fireproof |
+| `shroud_key` | metal (override) | float/burn | sink/fireproof |
 
-### kubejs (1)
+### immersive_paintings (4)
 
 | Item | Family (rung) | Now | Family says |
 |---|---|---|---|
-| `incomplete_budding_amethyst` | gem (R35) | sink/fireproof | sink/lavaproof |
+| `glow_graffiti` | fiber (override) | sink/burn | skim/burn |
+| `glow_painting` | wood (override) | sink/burn | float/burn |
+| `graffiti` | fiber (override) | sink/burn | skim/burn |
+| `painting` | wood (override) | sink/burn | float/burn |
 
 ### oceanic_delight (4)
 
@@ -1844,37 +1426,6 @@ the family is wrong for the item or the tag is. At most 25 per mod.
 | `nautilus_juice` | container (tag) | sink/burn | sink/fireproof |
 | `potato_salad` | produce (edible+name) | sink/burn | float/burn |
 | `sea_grape_juice` | container (tag) | sink/burn | sink/fireproof |
-
-### refinedcooking (3)
-
-| Item | Family (rung) | Now | Family says |
-|---|---|---|---|
-| `kitchen_access_point` | food (mod_default) | sink/burn | float/burn |
-| `kitchen_network_card` | machine (name) | sink/burn | sink/fireproof |
-| `kitchen_station` | food (mod_default) | sink/burn | float/burn |
-
-### abnormals_delight (3)
-
-| Item | Family (rung) | Now | Family says |
-|---|---|---|---|
-| `pickerelweed_juice` | food (mod_default) | sink/burn | float/burn |
-| `river_cabinet` | wood (material) | sink/burn | float/burn |
-| `silver_knife` | metal (gear_name) | sink/burn | sink/fireproof |
-
-### create_enchantment_industry (2)
-
-| Item | Family (rung) | Now | Family says |
-|---|---|---|---|
-| `experience_rotor` | metal (mod_default) | sink/lavaproof | sink/fireproof |
-| `hyper_experience_bottle` | container (name) | sink/lavaproof | sink/fireproof |
-
-### nethersdelight (3)
-
-| Item | Family (rung) | Now | Family says |
-|---|---|---|---|
-| `diamond_machete` | lavaproof (gear) | sink/fireproof | sink/lavaproof |
-| `golden_machete` | metal (gear) | sink/burn | sink/fireproof |
-| `iron_machete` | metal (gear) | sink/burn | sink/fireproof |
 
 ### pneumaticcraft (4)
 
@@ -1894,20 +1445,69 @@ the family is wrong for the item or the tag is. At most 25 per mod.
 | `create_dd/item_shelf_spirit` | wood (material) | sink/burn | float/burn |
 | `upgrade_aquatic/item_shelf_river` | wood (material) | sink/burn | float/burn |
 
-### creative_labels (2)
+### abnormals_delight (3)
 
 | Item | Family (rung) | Now | Family says |
 |---|---|---|---|
-| `label` | fibre (name) | sink/burn | skim/burn |
-| `sticky_note` | fibre (name) | sink/burn | skim/burn |
+| `pickerelweed_juice` | container (override) | sink/burn | sink/fireproof |
+| `river_cabinet` | wood (material) | sink/burn | float/burn |
+| `silver_knife` | metal (gear_name) | sink/burn | sink/fireproof |
 
-### exposure_extras (3)
+### controlengineering (3)
 
 | Item | Family (rung) | Now | Family says |
 |---|---|---|---|
-| `iron_camera_bag` | metal (name) | sink/burn | sink/fireproof |
-| `leather_camera_bag` | machine (name) | sink/burn | sink/fireproof |
-| `netherite_camera_bag` | lavaproof (name) | sink/burn | sink/lavaproof |
+| `empty_tape` | fiber (override) | sink/fireproof | skim/burn |
+| `logic_schematic` | fiber (override) | sink/fireproof | skim/burn |
+| `punched_tape` | fiber (override) | sink/fireproof | skim/burn |
+
+### cookingforblockheads (3)
+
+| Item | Family (rung) | Now | Family says |
+|---|---|---|---|
+| `fruit_basket` | wood (material) | sink/burn | float/burn |
+| `spice_rack` | wood (material) | sink/burn | float/burn |
+| `tool_rack` | wood (material) | sink/burn | float/burn |
+
+### create_enchantment_industry (3)
+
+| Item | Family (rung) | Now | Family says |
+|---|---|---|---|
+| `enchanting_guide` | fiber (override) | sink/fireproof | skim/burn |
+| `experience_rotor` | lavaproof_float (override) | sink/lavaproof | float/lavaproof |
+| `hyper_experience_bottle` | container (name) | sink/lavaproof | sink/fireproof |
+
+### create_things_and_misc (3)
+
+| Item | Family (rung) | Now | Family says |
+|---|---|---|---|
+| `copper_knife` | metal (gear_name) | sink/burn | sink/fireproof |
+| `glue_packaging` | fiber (override) | sink/fireproof | skim/burn |
+| `slime_cake` | food (name) | sink/burn | float/burn |
+
+### createaddition (3)
+
+| Item | Family (rung) | Now | Family says |
+|---|---|---|---|
+| `biomass` | fuel (override) | sink/fireproof | sink/burn |
+| `biomass_pellet` | fuel (override) | sink/fireproof | sink/burn |
+| `biomass_pellet_block` | fuel (R27) | sink/fireproof | sink/burn |
+
+### etched (3)
+
+| Item | Family (rung) | Now | Family says |
+|---|---|---|---|
+| `album_cover` | fiber (override) | sink/burn | skim/burn |
+| `blank_music_disc` | metal (override) | sink/burn | sink/fireproof |
+| `boombox` | machine (override) | sink/burn | sink/fireproof |
+
+### kubejs (3)
+
+| Item | Family (rung) | Now | Family says |
+|---|---|---|---|
+| `incomplete_ll_spring` | metal (override) | sink/burn | sink/fireproof |
+| `incomplete_spool` | metal (override) | sink/burn | sink/fireproof |
+| `incomplete_wirecoil_hv` | metal (override) | sink/burn | sink/fireproof |
 
 ### moredelight (3)
 
@@ -1917,12 +1517,13 @@ the family is wrong for the item or the tag is. At most 25 per mod.
 | `potato_salad` | produce (edible+name) | sink/burn | float/burn |
 | `stone_knife` | stone (gear_name) | sink/burn | sink/fireproof |
 
-### oceansdelight (2)
+### nethersdelight (3)
 
 | Item | Family (rung) | Now | Family says |
 |---|---|---|---|
-| `cooked_guardian_tail` | food (edible) | sink/burn | float/burn |
-| `guardian_tail` | organic (edible+name) | sink/burn | float/burn |
+| `diamond_machete` | lavaproof (gear) | sink/fireproof | sink/lavaproof |
+| `golden_machete` | metal (gear) | sink/burn | sink/fireproof |
+| `iron_machete` | metal (gear) | sink/burn | sink/fireproof |
 
 ### potionbundles (3)
 
@@ -1940,26 +1541,47 @@ the family is wrong for the item or the tag is. At most 25 per mod.
 | `portable_drill` | lavaproof (gear) | sink/fireproof | sink/lavaproof |
 | `portable_saw` | metal (gear) | sink/burn | sink/fireproof |
 
-### projectred_core (3)
+### barbequesdelight (2)
 
 | Item | Family (rung) | Now | Family says |
 |---|---|---|---|
-| `peridot` | gem (override) | sink/fireproof | sink/lavaproof |
-| `ruby` | gem (override) | sink/fireproof | sink/lavaproof |
-| `sapphire` | gem (override) | sink/fireproof | sink/lavaproof |
+| `barbeque_sauce` | container (override) | sink/burn | sink/fireproof |
+| `buffalo_sauce` | container (override) | sink/burn | sink/fireproof |
 
-### waystones (2)
-
-| Item | Family (rung) | Now | Family says |
-|---|---|---|---|
-| `warp_scroll` | fibre (name) | float/lavaproof | skim/burn |
-| `warp_stone` | stone (name) | sink/lavaproof | sink/fireproof |
-
-### decorative_blocks (1)
+### computercraft (2)
 
 | Item | Family (rung) | Now | Family says |
 |---|---|---|---|
-| `rocky_dirt` | earth (material) | sink/burn | sink/fireproof |
+| `printed_page` | fiber (override) | sink/fireproof | skim/burn |
+| `printed_pages` | fiber (override) | sink/fireproof | skim/burn |
+
+### constructionwand (2)
+
+| Item | Family (rung) | Now | Family says |
+|---|---|---|---|
+| `core_angel` | crystal (override) | sink/burn | sink/fireproof |
+| `core_destruction` | crystal (override) | sink/burn | sink/fireproof |
+
+### create_confectionery (2)
+
+| Item | Family (rung) | Now | Family says |
+|---|---|---|---|
+| `hot_chocolate_bottle` | container (tag) | sink/burn | sink/fireproof |
+| `soothing_hot_chocolate` | container (tag) | sink/burn | sink/fireproof |
+
+### creativeengineering (2)
+
+| Item | Family (rung) | Now | Family says |
+|---|---|---|---|
+| `precision_sawblade` | metal (override) | sink/burn | sink/fireproof |
+| `spool` | wood (override) | sink/burn | float/burn |
+
+### domesticationinnovation (2)
+
+| Item | Family (rung) | Now | Family says |
+|---|---|---|---|
+| `deed_of_ownership` | fiber (override) | sink/burn | skim/burn |
+| `magnet` | metal (override) | sink/burn | sink/fireproof |
 
 ### dramaticdoors (2)
 
@@ -1975,12 +1597,44 @@ the family is wrong for the item or the tag is. At most 25 per mod.
 | `receiver_component` | machine (name) | sink/burn | sink/fireproof |
 | `transmitter_component` | machine (name) | sink/burn | sink/fireproof |
 
+### oceansdelight (2)
+
+| Item | Family (rung) | Now | Family says |
+|---|---|---|---|
+| `cooked_guardian_tail` | food (edible) | sink/burn | float/burn |
+| `guardian_tail` | organic (edible+name) | sink/burn | float/burn |
+
 ### tmted (2)
 
 | Item | Family (rung) | Now | Family says |
 |---|---|---|---|
 | `bottle_of_wodka` | container (tag) | sink/burn | sink/fireproof |
 | `wheat_flour` | light_powder (name) | sink/burn | skim/burn |
+
+### waystones (2)
+
+| Item | Family (rung) | Now | Family says |
+|---|---|---|---|
+| `attuned_shard` | crystal (override) | sink/burn | sink/fireproof |
+| `warp_scroll` | fiber (name) | float/lavaproof | skim/burn |
+
+### architects_palette (1)
+
+| Item | Family (rung) | Now | Family says |
+|---|---|---|---|
+| `unobtanium` | lavaproof (override) | sink/fireproof | sink/lavaproof |
+
+### biomesoplenty (1)
+
+| Item | Family (rung) | Now | Family says |
+|---|---|---|---|
+| `blood` | container (override) | sink/burn | sink/fireproof |
+
+### breezy (1)
+
+| Item | Family (rung) | Now | Family says |
+|---|---|---|---|
+| `hot_air_balloon` | fiber (override) | sink/burn | skim/burn |
 
 ### buzzier_bees (1)
 
@@ -1994,11 +1648,53 @@ the family is wrong for the item or the tag is. At most 25 per mod.
 |---|---|---|---|
 | `creamy_corn_drink` | container (tag) | sink/burn | sink/fireproof |
 
-### create_deep_dark (1)
+### create_netherless (1)
 
 | Item | Family (rung) | Now | Family says |
 |---|---|---|---|
-| `echo_block` | gem (override) | sink/fireproof | sink/lavaproof |
+| `ectoplasm` | ethereal (override) | sink/burn | skim/lavaproof |
+
+### creativeequipment (1)
+
+| Item | Family (rung) | Now | Family says |
+|---|---|---|---|
+| `faraday_glove` | metal (override) | sink/burn | sink/fireproof |
+
+### creativelabels (1)
+
+| Item | Family (rung) | Now | Family says |
+|---|---|---|---|
+| `eraser` | organic (override) | sink/burn | float/burn |
+
+### decorative_blocks (1)
+
+| Item | Family (rung) | Now | Family says |
+|---|---|---|---|
+| `rocky_dirt` | earth (material) | sink/burn | sink/fireproof |
+
+### dummmmmmy (1)
+
+| Item | Family (rung) | Now | Family says |
+|---|---|---|---|
+| `target_dummy` | wood (override) | sink/burn | float/burn |
+
+### explorerscompass (1)
+
+| Item | Family (rung) | Now | Family says |
+|---|---|---|---|
+| `explorerscompass` | metal (override) | sink/burn | sink/fireproof |
+
+### monobank (1)
+
+| Item | Family (rung) | Now | Family says |
+|---|---|---|---|
+| `replacement_lock` | metal (override) | sink/burn | sink/fireproof |
+
+### naturescompass (1)
+
+| Item | Family (rung) | Now | Family says |
+|---|---|---|---|
+| `naturescompass` | metal (override) | sink/burn | sink/fireproof |
 
 ### quarkdelight (1)
 
@@ -2006,11 +1702,29 @@ the family is wrong for the item or the tag is. At most 25 per mod.
 |---|---|---|---|
 | `cloud_latte` | container (tag) | sink/burn | sink/fireproof |
 
+### roll_delight (1)
+
+| Item | Family (rung) | Now | Family says |
+|---|---|---|---|
+| `chopsticks` | wood (override) | sink/burn | float/burn |
+
 ### salt (1)
 
 | Item | Family (rung) | Now | Family says |
 |---|---|---|---|
 | `salt` | earth (name) | sink/burn | sink/fireproof |
+
+### sereneseasons (1)
+
+| Item | Family (rung) | Now | Family says |
+|---|---|---|---|
+| `calendar` | fiber (override) | sink/burn | skim/burn |
+
+### sophisticatedbackpacks (1)
+
+| Item | Family (rung) | Now | Family says |
+|---|---|---|---|
+| `backpack` | organic (override) | sink/burn | float/burn |
 
 ### splash_milk (1)
 
@@ -2024,8 +1738,14 @@ the family is wrong for the item or the tag is. At most 25 per mod.
 |---|---|---|---|
 | `azalea_flowers` | foliage (material) | sink/burn | skim/burn |
 
+### wardrobe (1)
+
+| Item | Family (rung) | Now | Family says |
+|---|---|---|---|
+| `goat_fur` | organic (name) | sink/burn | float/burn |
+
 ### xpbook (1)
 
 | Item | Family (rung) | Now | Family says |
 |---|---|---|---|
-| `xp_book` | fibre (name) | float/lavaproof | skim/burn |
+| `xp_book` | fiber (name) | float/lavaproof | skim/burn |

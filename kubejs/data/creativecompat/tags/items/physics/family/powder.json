@@ -10,8 +10,6 @@
   {"id": "barbequesdelight:cumin_powder", "required": false},
   {"id": "barbequesdelight:pepper_powder", "required": false},
   {"id": "biomancy:exotic_dust", "required": false},
-  {"id": "botania:mana_powder", "required": false},
-  {"id": "botania:pixie_dust", "required": false},
   {"id": "create:crushed_raw_aluminum", "required": false},
   {"id": "create:crushed_raw_copper", "required": false},
   {"id": "create:crushed_raw_gold", "required": false},
@@ -59,7 +57,6 @@
   {"id": "oldguns:percussion_powder", "required": false},
   {"id": "oldguns:powder_horn", "required": false},
   {"id": "oldguns:sulfur", "required": false},
-  {"id": "projectred_core:electrotine_dust", "required": false},
-  {"id": "waystones:warp_dust", "required": false}
+  {"id": "projectred_core:electrotine_dust", "required": false}
  ]
 }

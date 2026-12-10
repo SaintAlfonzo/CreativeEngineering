@@ -10,6 +10,7 @@
   {"id": "creativedelight:vertical_treated_wood_fruit_basket", "required": false},
   {"id": "creativedelight:vertical_treated_wood_spice_rack", "required": false},
   {"id": "creativedelight:vertical_treated_wood_tool_rack", "required": false},
+  {"id": "creativeelements:heat_treated_glass", "required": false},
   {"id": "domesticationinnovation:deflection_shield", "required": false},
   {"id": "engineersdecor:treated_wood_pole", "required": false},
   {"id": "engineersdecor:treated_wood_pole_head", "required": false},
