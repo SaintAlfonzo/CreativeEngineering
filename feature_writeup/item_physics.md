@@ -29,8 +29,9 @@ Tag namespace: `creativecompat:physics/*` and `creativecompat:burn/*` since 2026
 | Create: Dreams & Desires gilded rose tools and excavation drill removed (`item-physics #19`) | BUILT 2026-12-04; not tested |
 
 - **Pending:** [plan_item_physics_2.md](plan_item_physics_2.md) (rulings of 2026-11-28 to 2026-12-09, built
-  2026-12-04 and 2026-12-09, all jars installed 2026-12-09): the owner's edit of the long-tail proposals in
-  [item_physics_leftovers.csv](item_physics_leftovers.csv) and the overrides rerun (`item-physics #15`); tests IP-28
+  2026-12-04 and 2026-12-09, all jars installed 2026-12-09): the long-tail families the owner set on 2026-12-09
+  (9.6.2) in [item_physics_leftovers.csv](item_physics_leftovers.csv) wait on the fiber rename, the ethereal family, a
+  fresh dump and the overrides rerun ([plan_item_physics_3.md](plan_item_physics_3.md)); tests IP-28
   to IP-57 and the unchecked older tests (section 7). No open decisions; `#15` is now outside the plan. Findings F1 to F9 and known limits
   (section 4).
 - **Home:** since 2026-12-06 the item-physics code lives in Creative Elements (split out of Creative Compat,
@@ -115,8 +116,8 @@ Creative Elements jar. [item_physics_tags.js](../kubejs/data/creativeelements/ku
 
 | Behavior tag | Families |
 |---|---|
-| `physics/floats` | ice, wood, nether_wood, produce, food, organic, packed, foliage, fibre, light_powder, lavaproof_float, sculk |
-| `physics/skims` | foliage, fibre, light_powder |
+| `physics/floats` | ice, wood, nether_wood, produce, food, organic, packed, foliage, fiber, light_powder, lavaproof_float, sculk |
+| `physics/skims` | foliage, fiber, light_powder |
 | `physics/fireproof` | metal, machine, masonry, earth, crystal, container, powder, stone, sculk |
 | `physics/lavaproof` | lavaproof, lavaproof_float, nether_wood, gem |
 | `physics/sinks` | no family: gunpowder, redstone, glowstone dust, blaze powder and rod (D4), poisonous potato, ender pearl and eye |
@@ -474,7 +475,7 @@ Design table of 2026-10-28. The families in use are in 2.2 and the audit; `refra
 | food | float | burn | prepared food not in a container | partly |
 | organic | float | burn | bone, flesh, hide, leather, slime, shell, horn, eggs, coral | partly |
 | foliage | **skim** (10) | burn | leaves, flowers, petals, seeds, grass, saplings, vines, tobacco | floats |
-| fibre | **skim** | burn | wool, carpet, cloth, string, rope, paper, books, feathers, hats, beds, candles | floats |
+| fiber | **skim** | burn | wool, carpet, cloth, string, rope, paper, books, feathers, hats, beds, candles | floats |
 | light_powder | **skim** | burn | flour, sugar, bone meal, dyes, sawdust, pollen, cocoa | mixed |
 | technical | sink | burn | spawn eggs, debug and creative-only items | not audited |
 | unclassified | sink | burn | no rule matched | listed by the audit |
@@ -494,13 +495,13 @@ in one table, and each maps to a material a player would recognise.
    `creativedelight:food_type/*`, ...). The most reliable signal, and modded items usually carry Forge tags.
 3. **Fire resistance:** `Item#isFireResistant` -> refractory (it survives lava anyway, F5).
 4. **Block material and sound** (block items, from `/dumpphysics`): `Material.WOOD` -> wood, `STONE` -> refractory unless
-   the id says brick / machine / metal, `METAL` -> metal, `WOOL` -> fibre, `PLANT` / `LEAVES` -> foliage, and so on. A
+   the id says brick / machine / metal, `METAL` -> metal, `WOOL` -> fiber, `PLANT` / `LEAVES` -> foliage, and so on. A
    metal-sounding block on stone material is metal.
 5. **Gear:** tool tier / armor material name (iron -> metal, diamond / netherite -> refractory, leather / wood -> wood).
 6. **Edible:** food, unless the name says container (bottled drinks), produce or organic.
 7. **Name token:** whole tokens of the id path (`oak`, `brick`, `copper`, `flour`, ...), with a few compound parts
    (`stone`, `glass`, `flower`).
-8. **Mod default:** one family per mod for what is left (AE2 -> machine, Create -> metal, Simple Hats -> fibre, ...).
+8. **Mod default:** one family per mod for what is left (AE2 -> machine, Create -> metal, Simple Hats -> fiber, ...).
 9. **None:** `unclassified`. The audit lists every one by mod and `--check` exits 1.
 
 ### 9.4 Audit results (tag-only run, 2026-10-28; rerun after `/dumpphysics`)
@@ -544,7 +545,7 @@ marked `open` was asked by AskUserQuestion on 2026-11-24.
 | R1 | Nether wood fire behavior | open | Crimson and warped wood: float in water and **lavaproof** | 2026-11-24 | AskUserQuestion |
 | R2 | Ice and snow | open | Float, and burn (loses today's fireproof) | 2026-11-24 | AskUserQuestion |
 | R3 | Machines and electronics | open | Sink, fireproof | 2026-11-24 | AskUserQuestion |
-| R4 | Skim | open | Build it with this work (section 10; foliage, fibre, light powder; sugar is a light powder) | 2026-11-24 | AskUserQuestion |
+| R4 | Skim | open | Build it with this work (section 10; foliage, fiber, light powder; sugar is a light powder) | 2026-11-24 | AskUserQuestion |
 | R5 | Stone scope | open | All natural stone stays lavaproof, extended to modded stone | 2026-11-24 | AskUserQuestion |
 | R6 | Gray areas | open | Lavaproof: nether brick, quartz. Fireproof: prismarine (blocks, shards, crystals; lavaproof today), sandstone and smooth stone | 2026-11-24 | AskUserQuestion |
 | R7 | Totem, crossbow, armor stand, shields (script note; all float today) | premise | Sink, modded shields included. Fire by material: totem fireproof; wooden shield, crossbow and armor stand burn; metal and diamond shields follow their material | 2026-11-24 | AskUserQuestion |
@@ -579,10 +580,10 @@ Agent defaults taken while building (2026-11-25, not yet confirmed by the owner)
   `packed`: float, burn); wool blocks and leaf blocks stay in their skim family.
 - D6: stone and flint tools are refractory (lavaproof) by R14's "by material" with R5; they were fireproof.
 - D7: a fire-resistant block item is refractory; a fire-resistant non-block item keeps the family its other rungs give
-  (Simple Hats are fibre and skim), since its own fire resistance already makes it survive fire and lava (F5).
+  (Simple Hats are fiber and skim), since its own fire resistance already makes it survive fire and lava (F5).
 - D8: R12 covers the `create` namespace: Create items that would float, or that are refractory by block material, are
   metal; Create's stone decoration keeps refractory; Create add-ons follow their own rules (D&D is metal by mod default).
-- D9: enchanted and written books are fibre (skim, burn; were float, fireproof); goat horn organic (burns); the firework
+- D9: enchanted and written books are fiber (skim, burn; were float, fireproof); goat horn organic (burns); the firework
   rocket, firework star and fire charge are explosives (R19 rockets and charges).
 - D10: `physics/sinks` keeps D4's powders and the earlier owner picks (poisonous potato, ender pearl and eye) as forced
   sinks; the families alone decide everything else.
@@ -622,10 +623,28 @@ plan_item_physics_2.md`.
 | R32 | Enchanted and renamed items | open | An enchanted item (tools, armor, enchanted books, Quark Ancient Tome) or an item renamed in an anvil survives fire and burns in lava; an item already lavaproof keeps lavaproof. Enchanted books leave the burnable set | 2026-11-28 | AskUserQuestion |
 | R33 | Lavaproof family name | open | `refractory` is renamed `lavaproof` (family tag `physics/family/lavaproof`, docs, CSVs) | 2026-11-28 | AskUserQuestion |
 | R34 | High-tier specials -> lavaproof | open | Quark and Botania runes (not the Create Things mending rune); Botania endgame (terrasteel, Gaia ingot, elementium and terrasteel gear, Gaia head, ancient wills, life essence, mana pearl, dragonstone, black hole talisman); boss and mob relics (totem of undying, elytra and customizable elytra, Alex's Mobs soul heart, void worm eye / mandible / beak, skreecher soul, guster eye, elder guardian eye, Quark soul bead and echorang, warden knife); tomes and cores (Quark Ancient Tome, XP Book tome, AE2 formation and annihilation cores, RS construction and destruction cores, PNC spawner core, Advanced Peripherals automata cores, Geode echo crystal). Already lavaproof: Heartstone, Heart of Diamond, dragon scales, dragon egg shell | 2026-11-28 | AskUserQuestion |
-| R35 | Leftovers by mod (R20 review) | open | Botania: endgame lavaproof (R34 plus flight tiara, greater rings, super pendants, laputa shard, astrolabe, tiny planet, halos, spawner mover, holy / unholy / balance cloaks); other baubles and rods metal; cosmetics, other cloaks, lexicon, patterns, phantom ink fibre; manaweave armor lavaproof and floats; living root, lotuses, twig wand, viruses organic or foliage, pebble earth, fertilizer light powder, cacophonium wood. Power Grid machine. KubeJS incompletes follow their output. MCA: rings metal, babies organic, bouquet foliage, paper items fibre, comb / whistle / staff wood. Creative Equipment stepstools wood; Air Brake follows dragon gear. Yuushya tools technical, shimmering pearl crystal, encyclopedia fibre | 2026-11-28 | AskUserQuestion |
-| R36 | Leftovers by mod, defaults | open | Refined Storage and Project Red machine (illumar powder). AE2 machine; paint balls organic; guide and patterns fibre. PNC machine; bandage fibre, sourdough food, glycerol container, crop support wood. SecurityCraft machine (manual, briefcase fibre); Item Filters fibre; Little Logistics metal. IE metal; banner patterns, blueprint, earmuffs, glider fibre; fake icons technical; fertilizer light powder; graphite electrode lavaproof. Old Guns metal; long match, fuse fibre; gunner's quadrant wood. Vintage Improvements metal; D&D metal, rubber organic, refined radiance and chromatic compound (Create's too) crystal. Immersive Armors: heavy, warrior, steampunk metal; robe fibre; divine, wither lavaproof. Alex's Mobs organic; dimensional carver and shards lavaproof; animal dictionary, falconry glove fibre; blood sprayer container. Delightful knives by material (R14, R28); matcha light powder. Wardrobe fibre. Fairy Lights fibre. Chalk masonry. Redeco upholstery fibre, hammer metal. Exposure films and slides fibre | 2026-11-28 | AskUserQuestion |
+| R35 | Leftovers by mod (R20 review) | open | Botania: endgame lavaproof (R34 plus flight tiara, greater rings, super pendants, laputa shard, astrolabe, tiny planet, halos, spawner mover, holy / unholy / balance cloaks); other baubles and rods metal; cosmetics, other cloaks, lexicon, patterns, phantom ink fiber; manaweave armor lavaproof and floats; living root, lotuses, twig wand, viruses organic or foliage, pebble earth, fertilizer light powder, cacophonium wood. Power Grid machine. KubeJS incompletes follow their output. MCA: rings metal, babies organic, bouquet foliage, paper items fiber, comb / whistle / staff wood. Creative Equipment stepstools wood; Air Brake follows dragon gear. Yuushya tools technical, shimmering pearl crystal, encyclopedia fiber | 2026-11-28 | AskUserQuestion |
+| R36 | Leftovers by mod, defaults | open | Refined Storage and Project Red machine (illumar powder). AE2 machine; paint balls organic; guide and patterns fiber. PNC machine; bandage fiber, sourdough food, glycerol container, crop support wood. SecurityCraft machine (manual, briefcase fiber); Item Filters fiber; Little Logistics metal. IE metal; banner patterns, blueprint, earmuffs, glider fiber; fake icons technical; fertilizer light powder; graphite electrode lavaproof. Old Guns metal; long match, fuse fiber; gunner's quadrant wood. Vintage Improvements metal; D&D metal, rubber organic, refined radiance and chromatic compound (Create's too) crystal. Immersive Armors: heavy, warrior, steampunk metal; robe fiber; divine, wither lavaproof. Alex's Mobs organic; dimensional carver and shards lavaproof; animal dictionary, falconry glove fiber; blood sprayer container. Delightful knives by material (R14, R28); matcha light powder. Wardrobe fiber. Fairy Lights fiber. Chalk masonry. Redeco upholstery fiber, hammer metal. Exposure films and slides fiber | 2026-11-28 | AskUserQuestion |
 | R37 | Domum Ornamentum | open | Remove the mod from the pack (add-mod removal route) | 2026-11-28 | AskUserQuestion |
 | R38 | Long tail (283 items, 94 mods) | open | Agent fills `owner_family` in the leftovers CSV with a proposal per item from these rulings; the owner edits the CSV; then overrides and a rerun | 2026-11-28 | AskUserQuestion |
+
+### 9.6.2 Owner rulings (2026-12-09)
+
+The owner's review of the long-tail proposals (R38, `item-physics #15`), asked by AskUserQuestion in groups of similar
+items. The per-item result is `owner_family` in [item_physics_leftovers.csv](item_physics_leftovers.csv); these win
+over R35, R36 and the proposals where they differ.
+
+| # | Item | Class | Ruling | Date | Source |
+|---|---|---|---|---|---|
+| R39 | Family spelling | open | `fibre` is spelled `fiber` everywhere (family id, tag `physics/family/fiber`, tools, docs, CSVs) | 2026-12-09 | AskUserQuestion |
+| R40 | Long tail approved as grouped | open | Paper, books, photographs, cardboard, cloth and hats fiber (quills with feathers); components, tools, keys, discs and vehicles metal; bottled fluids and syringes container; Biomancy materials organic; leather and rubber organic; boards, paintings and wooden tools wood; small sets (crystal, fuel, earth, light powder, lavaproof, explosive, stone) as proposed. Changes: Create worldshaper and wand of symmetry lavaproof (like netherite tools); Enchantment Industry experience rotor lavaproof_float (enchanted); Handcrafted hammer, Hearth & Harvest pitchfork and the target dummy wood; Etched boombox machine; Biomancy flesh machines and Sculk Transporting modifiers machine; Tempad items lavaproof; ender pouch lavaproof; Botania bauble box lavaproof_float; FTB Quests loot crate technical; graffiti fiber; bubble block light_powder; CD cultures, dimluminary and raw guardian food; durian helmet organic; Biomancy bio lumens and bloomlight organic; End drops (ender shards, enderman sight, sight fragment, ender pearl, ender pearl grain) crystal; blubber and tallow organic; Faraday Gloves metal | 2026-12-09 | AskUserQuestion |
+| R41 | Ethereal family | open | New family `ethereal`: skims on water, lavaproof. Members: Create Netherless ectoplasm, phantom membrane, Botania pixie dust, mana powder and mana string, Alex's Mobs halo, ghast tear; agent lists further light magic fits for the owner | 2026-12-09 | AskUserQuestion |
+| R42 | Technical items hidden | open | Every technical-family item that is not a real player item is hidden from JEI; all Yuushya modelling templates are technical | 2026-12-09 | AskUserQuestion |
+| R43 | Mods leaving | open | Remove Dimensional Paintings and Witch Mobility from the pack (add-mod removal route); their leftover rows get no family | 2026-12-09 | AskUserQuestion |
+| R44 | Uninstalled namespaces | open | Leftover rows of mods no longer installed (Domum Ornamentum, Rick's Portal Gun, Physics Gun, Multi Piston, Refined Cooking, Structurize, Tobacconist, Incubation Additions, old `creative_labels`) get no family; a fresh `/dumpphysics` drops them | 2026-12-09 | AskUserQuestion |
+| R45 | Ethereal members, round 2 (plan_item_physics_3.md Q1) | open | Also ethereal: Alex's Mobs soul heart and skreecher soul, Quark soul bead, Botania life essence, Botania phantom ink, Ender's Delight ethereal saffron, Waystones warp dust. Not: Construction Wand angel core (stays crystal), Biomancy exotic dust and Alex's Mobs bear dust (stay powder). Cloud blocks (Quark cloud, Cloud Storage cloud and static cloud) light_powder; Quark bottled cloud is treated like a water bottle | 2026-12-09 | AskUserQuestion |
+| R46 | JEI hiding split (Q2) | open | Approved reading: spawn eggs, the FTB Quests loot crate and any technical item with a survival recipe or loot source stay visible; icons, placeholders, dummies, substitution blocks and Yuushya templates are hidden; the agent records the split in the plan log before hiding | 2026-12-09 | AskUserQuestion |
+| R47 | Fresh dump first (Q3) | open | A throwaway-server `/dumpphysics` runs before the overrides rerun (owner said so: the scratch run for it is authorized) | 2026-12-09 | AskUserQuestion |
 
 ### 9.7 Results and leftovers for the owner (2026-11-25, R20)
 
@@ -642,7 +661,7 @@ and R13 (packed).
 |---|---|---|---|---|---|
 | metal | 4,460 | wood | 4,225 | refractory | 2,971 |
 | masonry | 1,400 | food | 1,312 | machine | 1,195 |
-| fibre | 1,042 | container | 773 | glass | 617 |
+| fiber | 1,042 | container | 773 | glass | 617 |
 | foliage | 577 | earth | 494 | organic | 489 |
 | unclassified | 321 | technical | 263 | crystal | 246 |
 | produce | 194 | nether_wood | 153 | packed | 128 |
@@ -658,7 +677,7 @@ family, rung, evidence, and an empty `owner_family` column to fill in); a correc
 
 | Mod | Leftovers | Unclassified | Mod default given |
 |---|---|---|---|
-| simplehats | 260 | 0 | fibre 260 |
+| simplehats | 260 | 0 | fiber 260 |
 | refinedstorage | 158 | 0 | machine 158 |
 | botania | 106 | 106 |  |
 | projectred_illumination | 96 | 0 | machine 96 |
@@ -678,7 +697,7 @@ family, rung, evidence, and an empty `owner_family` column to fill in); a correc
 | domum_ornamentum | 20 | 0 | wood 20 |
 | projectred_integration | 20 | 0 | machine 20 |
 | create | 19 | 0 | metal 19 |
-| fairylights | 18 | 0 | fibre 18 |
+| fairylights | 18 | 0 | fiber 18 |
 | mca | 18 | 18 |  |
 | chalk | 17 | 0 | earth 17 |
 | creativeequipment | 17 | 17 |  |
@@ -725,7 +744,7 @@ Simulated (scratchpad `float_sim.py`, the same tick order as ItemPhysic):
 | skim + entry look-ahead | same | about 0.1 (estimated: the overshoot is what remains) | 0 |
 | lava float (lavaproof in lava) | 0.35 / 0.10 / 0.08 | 0.23 from a 2-block drop | 0 |
 
-Water: skim for foliage, fibre and light powder; damped float (an optional upgrade) for the other float families,
+Water: skim for foliage, fiber and light powder; damped float (an optional upgrade) for the other float families,
 which keeps the dip-and-rise of heavier wood and food but stops the endless bob. Lava: everything in the
 `lavaproof` tag (refractory family) floats on top, since lava is dense; everything else keeps sinking and burning.
 

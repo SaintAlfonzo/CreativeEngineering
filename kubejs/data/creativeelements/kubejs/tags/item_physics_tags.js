@@ -23,11 +23,11 @@ console.log('item physics tags starting')
 // unclassified) keep the default: sink, burn (coral burns into its dead form in Creative Elements, R31).
 const PHYSICS_FAMILIES = {
 	'creativecompat:physics/floats': ['ice', 'wood', 'nether_wood', 'produce', 'food', 'organic', 'packed',
-		'foliage', 'fibre', 'light_powder', 'lavaproof_float', 'sculk'],                                // R29, R31
-	'creativecompat:physics/skims': ['foliage', 'fibre', 'light_powder'],                                  // R4
+		'foliage', 'fiber', 'light_powder', 'lavaproof_float', 'sculk', 'ethereal'],                    // R29, R31, R41
+	'creativecompat:physics/skims': ['foliage', 'fiber', 'light_powder', 'ethereal'],                      // R4, R41
 	'creativecompat:physics/fireproof': ['metal', 'machine', 'masonry', 'earth', 'crystal', 'container', 'powder',
 		'stone', 'sculk'],                                                                                // P7, R31
-	'creativecompat:physics/lavaproof': ['lavaproof', 'lavaproof_float', 'nether_wood', 'gem'],           // R1, R29, R33, P11
+	'creativecompat:physics/lavaproof': ['lavaproof', 'lavaproof_float', 'nether_wood', 'gem', 'ethereal'], // R1, R29, R33, P11, R41
 	// burn transforms, consumed by Creative Elements ItemBurnTransform (outcomes: startup script
 	// creativecompat/item_physics.js): to_ash leaves supplementaries:ash (25% per item), explosive a blast of 1.0 with
 	// no block damage

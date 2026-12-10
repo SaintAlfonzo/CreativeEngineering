@@ -3,7 +3,7 @@
 // Hemp right-click harvest (TODO farming/crops #37, crops.md 2.1). Immersive Engineering's hemp is a two-block BushBlock
 // (growth bottom0..bottom4, then a top0 block above bottom4) with no right-click of its own, and Quark's harvest search
 // skips it (not a CropBlock, and a Harvestable Blocks line cannot express "break the top": the replant state would
-// have to be air). Here an empty hand or a hoe on a ripe plant (either half) breaks the top for its loot (hemp fibre,
+// have to be air). Here an empty hand or a hoe on a ripe plant (either half) breaks the top for its loot (hemp fiber,
 // plus soil yield); the bottom stays at bottom4 and grows a new top. A hoe covers the per-hoe area of Creative Delight's
 // HoeHarvestArea (the same square as Quark's hoe harvest of other crops) and costs 1 durability per click when anything
 // was harvested, like Quark's.

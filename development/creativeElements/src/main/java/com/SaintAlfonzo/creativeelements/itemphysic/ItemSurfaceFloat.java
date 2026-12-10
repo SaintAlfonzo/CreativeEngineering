@@ -39,7 +39,7 @@ import java.util.Set;
  * R23). ItemPhysic's floaters dive about 2.8 blocks from a 3-block drop and bob for good, and nothing floats in lava.
  * This replaces ItemPhysic's vertical force with a damped surface spring for three kinds of item:
  * <ul>
- *   <li><b>skim</b> ({@code physics/skims}: foliage, fibre, light powder) rests on the water surface;</li>
+ *   <li><b>skim</b> ({@code physics/skims}: foliage, fiber, light powder) rests on the water surface;</li>
  *   <li><b>float</b> (every other floater, with {@code damping} on) dips once, then rests just below it;</li>
  *   <li><b>lava</b> ({@link ItemPhysicSplit#lavaSkims}: lavaproof, fire resistant or glint, not a heavy block) rests on
  *       the lava surface;</li>

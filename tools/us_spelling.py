@@ -42,8 +42,8 @@ STEMS = {
 	'centre': 'center', 'metre': 'meter', 'litre': 'liter', 'theatre': 'theater', 'calibre': 'caliber',
 	'licence': 'license', 'defence': 'defense', 'offence': 'offense',
 	'catalogue': 'catalog', 'programme': 'program', 'analogue': 'analog',
-	'grey': 'gray', 'mould': 'mold', 'plough': 'plow', 'sceptre': 'scepter',
-	# not here: aluminium (Immersive Engineering's item names say Aluminium), fibre (an item physics family key)
+	'grey': 'gray', 'mould': 'mold', 'plough': 'plow', 'sceptre': 'scepter', 'fibre': 'fiber',
+	# not here: aluminium (Immersive Engineering's item names say Aluminium); fibre joined 2026-12-10 (item physics R39)
 }
 STEM_END = r'(s|ed|ing|ings|ful|ish|ist|ists|ite|ites|less|y|ness|able)?'
 # -ise verbs (explicit list: advertise, exercise, surprise, otherwise and the like never change)
