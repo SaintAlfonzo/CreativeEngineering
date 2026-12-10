@@ -53,7 +53,7 @@ The system, applied at world load like [wild crops](crops.md) (section 2.8):
 | Upgrade Aquatic searockets, pickerelweed, flowering rush | Java features on beach / river / swamp | not touched (aquatic) |
 | Twigs azalea flowers | modifier `#twigs:azalea_flowers_generate` | not touched (azalea floor litter) |
 | Flower Patch | no worldgen of its own | `flower_patch` |
-| Bushier Flowers | off (pack, `forge:none`) | see bushier-flowers memory / mob tweaks backlog |
+| Bushier Flowers | off (pack, `creativeworldgen:off`) | see bushier-flowers memory / mob tweaks backlog |
 
 ### 2.2 Rules
 
@@ -80,7 +80,7 @@ At world load into KubeJS's top-priority datapack (above jars and kubejs/data):
 | biome tag | `#creativeengineering:wild_flowers/lavender/c1` = lavender forest + lavender valley |
 | modifier | `creativeengineering:wild_flowers/lavender/c1`: `forge:add_features`, `vegetal_decoration` |
 | Botania | `wild_flowers/botania/<n>` (one per palette+tier, about 100) |
-| mod modifiers off | `botania:add_mystical_flowers`, the two Buzzier Bees clover modifiers -> `forge:none` |
+| mod modifiers off | `botania:add_mystical_flowers`, the two Buzzier Bees clover modifiers -> `creativeworldgen:off` |
 | existing rewrite | `minecraft:flower_default` configured feature with patch blocks; `minecraft:flower_swamp` placed at rarity 16 |
 | existing removal | `wild_flowers/remove/minecraft/flower_default`: `forge:remove_features` over its tag |
 
@@ -169,7 +169,7 @@ First pass (2026-10-07), numbers from [flowers_by_biome.md](flowers_by_biome.md)
 1. Generator: no config problems, every Botania color generates somewhere, snapshot already current.
 2. The real script in the pack's Rhino: every biome tag equals the generator's plan; every modifier points at a filled
    tag and an existing feature; weights are positive integers; each Flower Patch rewrite (configured and inline) is
-   identical to the generator's conversion; forge:none count matches.
+   identical to the generator's conversion; `creativeworldgen:off` count matches.
 3. Switch off: no tags, no files.
 4. Botania missing: its features and modifier are skipped, everything else still written.
 
@@ -192,7 +192,7 @@ both ids in `kubejs/data/minecraft/worldgen/`:
 
 Use a new world (or new chunks). `/locate biome` then fly over.
 
-- [ ] **FL-01 Load:** join a new world -> log has `[wild-flowers] 99 Botania palette features, 19 flower features ...` and `... flower/biome pairs in 119 tags` with no problems; no datapack error screen
+- [ ] **FL-01 Load:** join a new world -> log has `[wild-flowers] 99 Botania palette features, 23 flower features ...` and `382 flower/biome pairs in 123 tags` (2026-12-09 scratch server, 390 files) with no problems; no datapack error screen
 - [ ] **FL-02 Lavender:** lavender forest/valley -> alliums carpet the ground, some allium patches, lilacs; Botania flowers purple/magenta/light blue (pink in the valley)
 - [ ] **FL-03 Dark forest:** black Botania flowers are the most common color; lily of the valley and alliums under the canopy
 - [ ] **FL-04 Taiga / Yellowstone:** cornflowers and lily of the valley on the floor (were nearly bare); Botania green/blue/brown/orange

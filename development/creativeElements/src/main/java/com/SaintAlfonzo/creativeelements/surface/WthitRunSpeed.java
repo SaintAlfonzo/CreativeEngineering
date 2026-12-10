@@ -114,15 +114,23 @@ public final class WthitRunSpeed implements IWailaClientPlugin, IBlockComponentP
 		PassTier tier = PassThrough.tierOf(state);
 		if (tier == null) return false;
 		PassTier.Values v = values.tier(tier);
-		if (v.inert()) return false;
 		Level level = accessor.getLevel();
 		BlockPos pos = accessor.getPosition();
 		Player player = accessor.getPlayer();
+		// a tier that changes nothing (short grass): still walk-through, so the plain Walk Through line
+		if (v.inert()) return plainWalk(tooltip, accessor, cfg, v, 0, 0);
 		// snow layers seen in leather boots: the player stands on top, so the surface Run Speed line (snow tier)
 		if (tier.layered() && player != null && SnowLayers.viewedFromTop(state, player, values)) return false;
 		PassRule.Cell cell = PassThrough.cellAt(level, pos, state, values);
-		// a layer height block too high (acts whole) or too low to walk through: the normal Run Speed line
-		if (cell == null && tier.layered()) return false;
+		if (cell == null && tier.layered()) {
+			// leaf layers below minLayers: walked through without slowing
+			if (PassThrough.openLayers(state)) {
+				int[] l = PassThrough.layers(state);
+				return plainWalk(tooltip, accessor, cfg, v, l[0], l[1]);
+			}
+			// snow too high (acts whole) or too low to walk through: the normal Run Speed line
+			return false;
+		}
 		if (player != null && (PassThrough.exempt(player, tier, v, state) || PassOwner.ownerPasses(level, pos, state, player))) {
 			return true;
 		}
@@ -140,19 +148,7 @@ public final class WthitRunSpeed implements IWailaClientPlugin, IBlockComponentP
 		for (PassThroughFormat.Line l : PassThroughFormat.lines(cell, v, soilFactor, cfg.hideNormal.get(),
 				layers[0], layers[1])) {
 			switch (l.kind()) {
-				case WALK -> {
-					MutableComponent line = Component.translatable(KEY + "walk", RunSpeed.format(l.value(), format));
-					notes(line, l);
-					if (l.soil() && soil != null) {
-						MutableComponent on = Component.translatable(KEY + "on_soil", soil.state().getBlock().getName());
-						if (cfg.showTier.get() && soil.info().tier() != null) {
-							on.append(" (").append(Component.translatable(
-									"creativeengineering.surface.tier." + soil.info().tier().key())).append(")");
-						}
-						line.append(Component.literal(" ").append(on).withStyle(ChatFormatting.GRAY));
-					}
-					tooltip.setLine(WALK, line);
-				}
+				case WALK -> walkLine(tooltip, l, soil, cfg);
 				case FALL -> {
 					MutableComponent line = Component.translatable(KEY + "fall", l.stopped()
 							? Component.translatable(KEY + "stopped").withStyle(ChatFormatting.RED)
@@ -165,6 +161,34 @@ public final class WthitRunSpeed implements IWailaClientPlugin, IBlockComponentP
 			}
 		}
 		return true;
+	}
+
+	/**
+	 * The Walk Through line of a walk-through block that does not slow you ({@link PassThroughFormat#plainWalk}):
+	 * the soil's speed, 1.00 on plain ground. Always true (the block gets this line, never the Run Speed line).
+	 */
+	private static boolean plainWalk(ITooltip tooltip, IBlockAccessor accessor, ElementsConfig.Surface.Wthit cfg,
+									 PassTier.Values v, int layers, int layersMax) {
+		RunSpeed.Soil soil = RunSpeed.soil(accessor.getLevel(), accessor.getPosition(), accessor.getPlayer());
+		double soilFactor = soil != null ? soil.info().factor() : 1.0;
+		walkLine(tooltip, PassThroughFormat.plainWalk(v, soilFactor, layers, layersMax), soil, cfg);
+		return true;
+	}
+
+	/** "Walk Through: 0.75× (notes) on Farmland (Tilled)". */
+	private static void walkLine(ITooltip tooltip, PassThroughFormat.Line l, RunSpeed.Soil soil,
+								 ElementsConfig.Surface.Wthit cfg) {
+		MutableComponent line = Component.translatable(KEY + "walk", RunSpeed.format(l.value(), cfg.format.get()));
+		notes(line, l);
+		if (l.soil() && soil != null) {
+			MutableComponent on = Component.translatable(KEY + "on_soil", soil.state().getBlock().getName());
+			if (cfg.showTier.get() && soil.info().tier() != null) {
+				on.append(" (").append(Component.translatable(
+						"creativeengineering.surface.tier." + soil.info().tier().key())).append(")");
+			}
+			line.append(Component.literal(" ").append(on).withStyle(ChatFormatting.GRAY));
+		}
+		tooltip.setLine(WALK, line);
 	}
 
 	/** " (Dense neighbors, while moving through, 3 of 8 layers)" in gray, when any applies. */

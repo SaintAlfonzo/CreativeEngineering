@@ -8,7 +8,8 @@
 //   food_blocks.json   placed food: cakes, pies, feasts (the block item is not edible itself)
 //   drinks.json        drinkable items with no food value (potions, milk, some mod drinks)
 //   recipes.json       every recipe with at least one item output: type, raw ingredient JSON (keeps
-//                      tags), item and fluid outputs with chances, fluid inputs, heat, cook time
+//                      tags), item and fluid outputs with chances, fluid inputs, heat, cook time;
+//                      shaped recipes add w, h and grid (row-major, '' for a blank slot)
 //
 // tools/food_catalog.py reads all of it and builds feature_writeup/food_catalog.md.
 // Everything that touches a mod class goes through guardThrowable (java_guard.js): a java.lang.Error
@@ -237,6 +238,20 @@ function dumpFood() {
 					var j = guardThrowable(() => String(ing.toJson()))
 					row.in.push(j.ok ? j.value : '?')
 				})
+				// shaped recipes also keep the grid (blanks as ''), for tools/render_recipe.py
+				var gw = guardThrowable(() => recipe.getRecipeWidth())
+				var gh = guardThrowable(() => recipe.getRecipeHeight())
+				if (gw.ok && gh.ok && gw.value > 0 && gh.value > 0 && ings.ok && ings.value) {
+					row.w = gw.value
+					row.h = gh.value
+					row.grid = []
+					each(ings.value, ing => {
+						var blank = false
+						try { blank = !!ing.isEmpty() } catch (e) {}
+						var j = blank ? null : guardThrowable(() => String(ing.toJson()))
+						row.grid.push(blank ? '' : (j.ok ? j.value : '?'))
+					})
+				}
 				var fin = guardThrowable(() => recipe.getFluidIngredients())
 				if (fin.ok && fin.value) {
 					row.fin = []

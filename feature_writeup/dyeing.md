@@ -49,8 +49,8 @@ D1 plus S1 work on every color set below; a set marked "white" washes to its whi
 | Building | Clayworks terracotta shapes and bricks (9); Quark shingles (4), framed glass and pane; Twigs packed silt, silt shingles (5); IE colored sheet metal and slab (white); PneumaticCraft plastic bricks and smooth plastic bricks (white); Create D&D padded rubber (5) and velvet, asphalt (white); Design Decor metal plate / sheet shapes (8), wallpapers (3, white); Create Framed stained framed and tiled glass, panes, trapdoor; Create Deco decals (white); CfB kitchen floor (white) |
 | Rail and steam | Steam Rails locometal (13 sets, incl. boilers and wrapped variants); Dave's Building steel shapes (17), boilers, buffers, funnels, cow catchers, quilted wool (white) |
 | Furniture | Another Furniture curtain, lamp, sofa, stool, tall stool; Redeco fluffy carpet, lamp, ottoman, paper lantern, pet bed, sofa; Interiors chair and floor chair; Handcrafted cushion; Quark stool; Create seats (D2) and sails (D2) (white) |
-| Light and misc | Supplementaries candle holders, Supp Squared gold candle holders; Beautify candelabra; Vintage Delight salt lamps; PneumaticCraft wall lamps (2); Compressed Creativity plastic brackets; Chalk marks (white); Colored Water fluid block (white) and water cauldron; Farmer's Respite and Neapolitan candle cakes (7) |
-| Botania | mystical, shiny, double flowers, buried petals, mushrooms, petal blocks (white) |
+| Light and misc | Supplementaries candle holders, Supp Squared gold candle holders; Beautify candelabra; Vintage Delight salt lamps; PneumaticCraft wall lamps (2); Compressed Creativity plastic brackets; Chalk marks (soap removes the mark, `UndyedLook`); Colored Water fluid block (white) and water cauldron; Farmer's Respite and Neapolitan candle cakes (7) |
+| Botania | none: mystical, shiny, double flowers, buried petals, mushrooms and petal blocks are in `#creativecompat:no_world_dye`, so neither dye nor soap changes them (dyeing #8, #9) |
 
 Other pairs that work both ways: sign text (D4 dye, S3 wipe), Creative Labels notes (own dye, eraser), sheep (vanilla
 dye, S4), wolf collar (vanilla dye, S4).
@@ -71,7 +71,7 @@ washes them and copies the block entity.
 | Create Framed stained framed glass doors | none | white |
 | Botania floating flowers | none | white |
 | Farmer's Delight canvas signs | dye goes to the text (D4) | plain canvas sign |
-| Create toolboxes, valve handles | Create's own (D2) | white, see 2.5 |
+| Create toolboxes, valve handles | Create's own (D2) | brown toolbox, copper valve handle (`UndyedLook`, DF2) |
 
 Bringing in-world dye back for these needs a dye path that carries the block entity over (as S1 does); the owner
 asked about shulker boxes, banners and presents in the TODO row.
@@ -98,11 +98,11 @@ asked about shulker boxes, banners and presents in the TODO row.
    Furniture venthyr and bone candles, Buzzier Bees soul candle, Supplementaries soul candle holder, and the Farmer's
    Respite coffee candle cakes in the vanilla candle cake set. Soap leaves them alone (no pair). Likely fix: put
    them in `#creativecompat:no_world_dye` (DY-01, DY-02).
-2. **Valve handles wash to the white handle**, not the undyed copper valve handle (S1 has no base for the set).
-3. **Toolboxes wash to the white toolbox**; Create's crafted toolbox is brown.
+2. **Valve handles** wash to the copper valve handle (fixed: `UndyedLook`, DF2; before it was the white handle).
+3. **Toolboxes** wash to the brown toolbox, Create's crafted one (fixed the same way; before it was white).
 4. **Rusted iron does not wash, oxidized copper does.** S2 takes exposed and weathered Immersive Weathering iron
    back to clean, but not rusted (11 blocks). Waxed rusted only loses the wax.
-5. **Chalk marks wash to a white mark** instead of coming off.
+5. **Chalk marks** come off with soap (fixed in `UndyedLook`; before they washed to a white mark).
 6. Canvas signs are both a color set (S1) and a text holder (S3); which one soap runs first is not read (DY-04).
 7. Create sails: soap gives the white sail; shears already cut any sail back to the sail frame (Create), so no fix needed.
 
@@ -165,8 +165,8 @@ Not soap cases: Botania mossy apothecary (its own block), sandy waystone (a styl
 - [ ] **DY-03:** dye a Create belt, then right-click it with a water bucket (W1). Record whether the color clears and the
   bucket stays full.
 - [ ] **DY-04:** write on a dyed canvas sign, use soap. Record whether the text is wiped, the sign turns plain, or both.
-- [ ] **DY-05:** soap a brown Create toolbox holding items, and a red valve handle. Expected: white toolbox, contents kept;
-  white valve handle. *2026-12-04 scratch server (r1204, SQ-W2G-09): the result matches this text (white toolbox and valve handle), but `dyeing.md` section 3 says brown toolbox and copper valve handle (owner question 16).*
+- [ ] **DY-05:** soap a brown Create toolbox holding items, and a red valve handle. Expected: brown toolbox, contents kept;
+  copper valve handle. *2026-12-06 scratch server (r1206, SQ-W2G-09): PASS. The text said white toolbox and valve handle until 2026-12-09; section 3.3 and the code (`UndyedLook`) give brown and copper.*
 - [ ] **DY-06:** shear a Create Deco mossy brick, a Quark mossy cobblestone brick and a SecurityCraft reinforced mossy
   cobblestone. Record which lose their moss (IW shears coverage, 2.7).
 
@@ -321,11 +321,11 @@ glow chalk marks wash off with soap like plain marks (assumed yes, to nothing).
 - [ ] **DY-08:** dye and soap a plain banner in world (works), then a banner with a pattern (nothing happens); both still work in the
   crafting table.
 - [ ] **DY-09:** right-click an IW sandy stone brick with a shovel (steps down), and with soap (clean stone).
-- [ ] **DY-10:** soap a dyed Create Framed glass, a stained glass and a Quark framed glass: each becomes clear glass, not white. *2026-12-04 scratch server FAILED (r1204, SQ-W2G-09): soap on a red `createframed` stained framed glass gives `createframed:white_stained_framed_glass`, not `create:framed_glass` (vanilla and Quark glass give clear glass).*
+- [ ] **DY-10:** soap a dyed Create Framed glass, a stained glass and a Quark framed glass: each becomes clear glass, not white. *2026-12-04 scratch server FAILED (r1204, SQ-W2G-09): soap on a red `createframed` stained framed glass gave `createframed:white_stained_framed_glass`; fixed by `UndyedLook` (Create's clear `create:framed_glass`), PASS in r1206 (2026-12-06).*
 - [ ] **DY-11:** soap a colored glow wool: white glow wool; soap again: plain wool; glow ink on wool: glow wool.
 - [ ] **DY-12:** dye a Botania flower with dye and soap: nothing. Colored water: dye interaction off. Turtle with a water bucket:
   dye stays. *2026-12-04 scratch server FAILED (r1204, SQ-W2G-09): blue dye turns `botania:red_mystical_flower` into `botania:blue_mystical_flower` in the world.*
-  *Soap half fixed 2026-12-09 (`dyeing #9`): soap now honors `#creativecompat:no_world_dye` like dye (`SupplementariesSoapUndyedMixin`); retest both halves.*
+  *Dye half PASS in r1206 (2026-12-06). Soap half fixed 2026-12-09 (`dyeing #9`): soap now honors `#creativecompat:no_world_dye` like dye (`SupplementariesSoapUndyedMixin`); retest both halves.*
 - [ ] **DY-14:** crushed glow ink dye on white wool and carpet: glow version in the dye colour. Chalk on wool and carpet dyes it; glow chalk gives the glow version; glow ink costs 1 per block.
 - [ ] **DY-13:** shears on overgrown algal bricks and floral mossy cobblestone; hoe on muddy mangrove roots; soap on one of each of
   the 3.6 states.

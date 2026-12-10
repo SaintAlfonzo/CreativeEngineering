@@ -109,6 +109,7 @@
     "EffectColumnsMixin",
     "EntityTurnShockedMixin",
     "MultiPlayerGameModeShockedMixin",
+    "ToxinHeartsMixin",
     "MojangUserApiOfflineMixin",
     "ProfileKeyNoSigningMixin",
     "ChatNotSecureTagMixin",

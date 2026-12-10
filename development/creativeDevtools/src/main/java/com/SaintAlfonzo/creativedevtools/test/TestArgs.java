@@ -25,6 +25,7 @@ public final class TestArgs {
 	private final List<String> pos = new ArrayList<>();
 	private final Map<String, String> opts = new LinkedHashMap<>();
 	private int next;
+	private String raw = "";
 
 	private TestArgs() {
 	}
@@ -33,6 +34,7 @@ public final class TestArgs {
 	 * {@code flags} are options, everything else without '=' is positional. */
 	public static TestArgs parse(String raw, String... flags) {
 		TestArgs a = new TestArgs();
+		a.raw = raw == null ? "" : raw.trim();
 		for (String tok : tokens(raw == null ? "" : raw)) {
 			int eq = tok.indexOf('=');
 			// "id[age=7]" and "{a:1}" carry '=' or ':' inside brackets: only a key made of word characters is an option
@@ -113,6 +115,14 @@ public final class TestArgs {
 	/** Three integers (a block position). */
 	public int[] xyz(String what) {
 		return new int[]{integer(what + " x"), integer(what + " y"), integer(what + " z")};
+	}
+
+	/** The whole argument string as typed (for a verb that passes it on, such as a command line); consumes every
+	 * positional token and option. */
+	public String rest() {
+		next = pos.size();
+		opts.clear();
+		return raw;
 	}
 
 	/** Positional tokens left over: a call with extra words is refused, so a typo does not pass silently. */

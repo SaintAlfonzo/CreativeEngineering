@@ -728,7 +728,9 @@ def coverage_checks(world, wild, crop_set, area, oceans, rows):
 				problems.append(f'{key}: disable_modifiers names {m}, which no jar ships')
 		if crop.get('features') and not resolve_crop(traits, crop):
 			problems.append(f'{key}: the rule matches no biome')
+	# a biome in no dimension's biome source (terralith:skylands) never generates, so it can't be bare
 	land = [b for b in sorted(traits) if not traits[b] & NEVER and b in bdata
+			and (bdata[b].get('dimensions') or b in area)
 			and area.get(b, ('', 'surface', 0))[1] == 'surface' and b not in oceans]
 	covered = {b for r in rows for b in r['biomes']}
 	return dict(problems=problems, bare=[b for b in land if b not in covered], land=land)

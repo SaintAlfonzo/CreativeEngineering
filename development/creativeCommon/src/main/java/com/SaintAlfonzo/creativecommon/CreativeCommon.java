@@ -95,6 +95,9 @@ public class CreativeCommon
 		MinecraftForge.EVENT_BUS.register(com.SaintAlfonzo.creativecommon.effect.Shocked.class);
 		com.SaintAlfonzo.creativecommon.effect.ShockedUse.register();
 		MinecraftForge.EVENT_BUS.register(com.SaintAlfonzo.creativecommon.effect.ShockedUse.class);
+		// Toxin (the MobEffect is Java, effect/Toxin; TODO ocean-foods #1, #2)
+		com.SaintAlfonzo.creativecommon.effect.Toxin.register(modEventBus);
+		MinecraftForge.EVENT_BUS.register(com.SaintAlfonzo.creativecommon.effect.Toxin.class);
 		MinecraftForge.EVENT_BUS.register(com.SaintAlfonzo.creativecommon.effect.PhantomBaneRules.class);
 		// Movement in lava and Lava Swimmer's fire immunity (mixin LivingEntityLavaTravelMixin; [lava]; TODO items/item-physics #7)
 		MinecraftForge.EVENT_BUS.register(com.SaintAlfonzo.creativecommon.effect.LavaMovement.class);

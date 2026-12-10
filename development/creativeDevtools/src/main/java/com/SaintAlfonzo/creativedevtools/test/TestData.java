@@ -2,7 +2,10 @@ package com.SaintAlfonzo.creativedevtools.test;
 
 import com.google.common.collect.Multimap;
 import com.mojang.datafixers.util.Pair;
+import net.minecraft.commands.CommandSource;
 import net.minecraft.core.Registry;
+import net.minecraft.network.chat.Component;
+import net.minecraft.network.chat.contents.TranslatableContents;
 import net.minecraft.resources.ResourceKey;
 import net.minecraft.resources.ResourceLocation;
 import net.minecraft.tags.TagKey;
@@ -37,7 +40,7 @@ import java.util.regex.PatternSyntaxException;
 
 /**
  * Data verbs of {@code /cdevtest} (owner decision D4):
- * recipes, rdetail, bytype, uses, makes, food, item, attrs, reg, potion, tag, tagsof, states. Recipe reads go through
+ * recipes, rdetail, bytype, uses, makes, food, item, attrs, reg, potion, tag, tagsof, states, cmd. Recipe reads go through
  * the serializer's registry id, never {@code Recipe.getType()} (Mechanical Extruder throws AbstractMethodError, r1113),
  * and each recipe is read inside its own catch.
  */
@@ -60,6 +63,69 @@ final class TestData {
 		TestCommand.add("tag", TestData::tag);
 		TestCommand.add("tagsof", TestData::tagsof);
 		TestCommand.add("states", TestData::states);
+		TestCommand.add("cmd", TestData::cmd);
+	}
+
+	/** cmd COMMAND...: runs the command as the caller and prints each message it sends as a translation key plus its
+	 * arguments. A dedicated server has no mod lang files, so its log shows a mod's translatable reply as the bare key
+	 * with the values lost (SQ-RFX-24, /wine time); this keeps them. One line per message:
+	 * {@code n=<i> key=<key or -> args=<a|b|...> text=<the message with nested keys as key(args)>}, then
+	 * {@code result=<command return value> messages=<count>}. */
+	private static void cmd(TestCtx c) {
+		String line = c.args.rest();
+		if (line.isEmpty()) throw new TestArgs.Bad("missing command");
+		List<String[]> got = new ArrayList<>();
+		CommandSource capture = new CommandSource() {
+			@Override
+			public void sendSystemMessage(Component message) {
+				got.add(new String[]{key(message), argsOf(message), flat(message)});
+			}
+
+			@Override
+			public boolean acceptsSuccess() {
+				return true;
+			}
+
+			@Override
+			public boolean acceptsFailure() {
+				return true;
+			}
+
+			@Override
+			public boolean shouldInformAdmins() {
+				return false;
+			}
+		};
+		int result = c.server.getCommands().performPrefixedCommand(c.source.withSource(capture), line);
+		int i = 0;
+		for (String[] m : got) {
+			c.emit(c.line().kv("n", i++).kv("key", m[0]).kv("args", m[1]).kv("text", m[2]));
+		}
+		c.emit(c.line().kv("result", result).kv("messages", got.size()));
+	}
+
+	private static String key(Component m) {
+		return m.getContents() instanceof TranslatableContents t ? t.getKey() : "-";
+	}
+
+	private static String argsOf(Component m) {
+		if (!(m.getContents() instanceof TranslatableContents t)) return "-";
+		List<String> out = new ArrayList<>();
+		for (Object a : t.getArgs()) out.add(a instanceof Component ac ? flat(ac) : String.valueOf(a));
+		return out.isEmpty() ? "-" : String.join("|", out);
+	}
+
+	/** The message text with every translatable part written as key(arg|arg), literal parts as they are. */
+	private static String flat(Component m) {
+		StringBuilder sb = new StringBuilder();
+		if (m.getContents() instanceof TranslatableContents t) {
+			sb.append(t.getKey());
+			if (t.getArgs().length > 0) sb.append('(').append(argsOf(m)).append(')');
+		} else {
+			sb.append(m.plainCopy().getString());
+		}
+		for (Component sib : m.getSiblings()) sb.append(flat(sib));
+		return sb.toString();
 	}
 
 	private static Collection<Recipe<?>> recipeList(TestCtx c) {

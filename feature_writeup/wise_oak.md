@@ -99,7 +99,7 @@ tree remembers everyone. Without silk touch it drops an oak log.
    The client shows a `hurt` line.
 3. Trust minus 20.
 
-While BLOWING or THICC, each tick the attacker is pushed away from the tree if they are within 11 blocks and in line
+While BLOWING or THICC, each tick the attacker is pushed away from the tree if they are within its reach (11 blocks for an untouched tree; each hit adds 0.25x, cap 2.5x after 6 hits, so 27.5 blocks; each sleep takes 0.25x off, floor 1.0x; ruling DF5) and in line
 of sight. The push falls off with distance, is reduced by Knockback Resistance, is horizontal only, and keeps their vertical
 motion. Another hit during the blow restarts the 34 ticks. When the counter ends the state becomes **ANGRY**.
 
@@ -203,7 +203,8 @@ Rules:
 - **Hitting** keeps the stock blow (BLOWING or THICC for 34 ticks, the push, trust minus 20) and ends in ANGRY for
   `angerDuration` instead of the 1 in 3 calm roll. A hit on a sleeping tree starts the blow as in stock.
 - **Blinking is untouched** (every `randomTick` that reaches it, 5 ticks, ANGRY blinks as ANGRY_BLINKING).
-- **Trust, blowing, THICC, dialogues, enchant power, loot and lightning growth are untouched.**
+- **Blow reach grows with hits (DF5):** each hit adds 0.25x to the stock 11-block reach of the push and the line-of-sight check (cap 2.5x after 6 hits); each time the tree goes to sleep the bonus drops 0.25x (floor 1.0x). The hit count is saved in the tile (`creativeworldgen_blow_hits`) and sent to the client in the update tag.
+- **Trust, THICC, dialogues, enchant power, loot and lightning growth are untouched**, and so is the blow itself apart from its reach.
 
 ### 4.2 Clock
 
@@ -306,6 +307,7 @@ Nothing else is open.
   - injects before the ticker's `getGameTime` call, which only the server reaches and only with no blow running, and checks the timers every 23 game ticks. A timer change cancels the rest of that tick;
   - clears both timers at the head of `wakeUp`, sets ANGRY after the stock wake in `onInteract`, starts the anger timer at the tail of `stopBlowing`;
   - `@Unique` long fields `creativeworldgen$sleepUntil` and `creativeworldgen$angryUntil`, saved as NBT `creativeworldgen_sleep_until` and `creativeworldgen_angry_until` (only when set; missing loads as 0).
+  - counts hits in `onAttack` (reach 1.0x + 0.25x per hit, max 6 hits), takes one off in `goToSleep`, and scales the squared reach of the line-of-sight check and the push; saved as `creativeworldgen_blow_hits`;
 - `TreeLoreManagerMixin` (4.6).
 - A dawn wake stays on the `randomTick` cadence, so trees wake staggered as in stock; a timed sleep that ends by day wakes at the next 23-tick check.
 - Mixins target SRG names with `remap = false`. No code is copied from the jar. The stock jar is in `development/creativeCommon/libs/` (git-ignored) for compiling.

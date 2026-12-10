@@ -59,6 +59,9 @@ public final class FleshConversions {
 	public static final ResourceLocation FLESH_ANIMAL = fth("scp_6102");
 	public static final ResourceLocation PINCHER = fth("scp_6103");
 
+	/** Tolerance for the float hitbox width against the double largeAnimalWidth setting. */
+	private static final double WIDTH_EPSILON = 1.0E-4;
+
 	private FleshConversions() {}
 
 	/** The flesh mob a victim of this type turns into, or null when it does not convert (FTH plan 4.2). */
@@ -70,7 +73,8 @@ public final class FleshConversions {
 		if (type.is(LARGE)) return FLESH_ANIMAL;
 		if (type.is(SMALL)) return PINCHER;
 		if (victim instanceof Animal) {
-			return victim.getBbWidth() >= CFConfig.CONVERSION.largeAnimalWidth.get() ? FLESH_ANIMAL : PINCHER;
+			// Entity widths are floats (0.9f reads 0.8999999 as a double), so compare with a small tolerance.
+			return victim.getBbWidth() + WIDTH_EPSILON >= CFConfig.CONVERSION.largeAnimalWidth.get() ? FLESH_ANIMAL : PINCHER;
 		}
 		return null;
 	}

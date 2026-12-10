@@ -135,7 +135,7 @@ From `development/backportedVinery/.../core/wine/VintageClock.java` and `WineYea
   (`dayUnit = WORLD`): `worldDayMinutes`, or measured from the `dayTime` pace when that is 0.
 - Effect level = years / `yearsPerEffectLevel`, at most `maxLevel`.
 - **The one boost today:** a wine in a storage block with **no sky light** at its position ages at
-  `cellarAgingMultiplier` (1.5). The rate is fixed when the bottle goes in (`storageRate` in the `WineYear` NBT).
+  `cellarAgingMultiplier` (2.0). The rate is fixed when the bottle goes in (`storageRate` in the `WineYear` NBT).
 - Clients get the clock and settings in `VintageClockPacket` (on login and every 5 s), so tooltips, JEI and WTHIT
   use the server's numbers.
 

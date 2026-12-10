@@ -553,6 +553,20 @@ give 1 - 0.85^n (4 pieces: 48%). A hit: Poison I for `baseSeconds` (4) + `second
 first, capped at `maxSeconds` (20). Creative and spectator players are skipped. All CEConfig `[copper_poisoning]`.
 Cost: one game-time compare per player per second; the 14-stack scan only at a roll. Chance numbers are first guesses.
 
+### 2.9 Toxin (TODO `ocean-foods #1`, `#2`, built 2026-12-09)
+
+`creativecommon:toxin` (Creative Common, Java `effect/Toxin`): Wither's damage (1 every `40 >> amplifier` ticks, through
+armor, can kill) under its own damage source `creativecommon.toxin` (death messages "succumbed to toxin"; damage tag
+`creativecommon:chemical`), with Slowness IV and Nausea as hidden held parts (`HeldEffectParts`, listed as compound parts
+in tooltips and JEED). Hearts draw as vanilla's poisoned hearts (`ToxinHeartsMixin`). Undead are immune; milk cures it.
+Icon: a placeholder copy of vanilla Poison's.
+
+Food (ruling OC1): eating an item in `#creativecommon:toxin/raw` gives Toxin I for 10 s at 25%, one in
+`#creativecommon:toxin/cooked` at 0.5%; the food's own effects stay. Creative Delight fills the tags
+(`creativedelight/toxin_tags.js`): raw Pufferfish, Fugu Slice, Lionfish, Blobfish and their raw cans; Cooked Lionfish and
+its can, Fugu Roll, Pufferfish Broth and its can, Plate of Stuffed Pufferfish. Mobs, the antidote and foods that take a
+generic fish tag are not covered. Tests EF-35 to EF-37.
+
 ## 3. What the pack changes
 
 - **Potions for effects that had none** ([potions.md](potions.md) 2.1, 2.2): 12 vanilla effects (`kubejs:*`), Long Reach,
@@ -883,6 +897,16 @@ ingredient type.
 - [ ] **EF-34 Description edits (2026-11-29):** after a restart, the JEI effect pages read: Dolphin's Grace names sprint
   swimming near a dolphin; Shocked says it is applied after Tesla coil electric damage; Horse Boost names no item;
   Power Outage has no page.
+- [ ] **EF-35 Toxin effect (`ocean-foods #1`):** survival, full armor, `/effect give @s creativecommon:toxin 20 0` ->
+  hearts turn poison green, 1 damage every 2 s through the armor, no Slowness or Nausea icon but walking is very slow
+  and the screen warps; at 1 HP it keeps hurting and kills, the death message reads "<name> succumbed to toxin". Milk
+  clears Toxin, the slowness and the warp. A zombie given Toxin keeps no effect.
+- [ ] **EF-36 Toxin JEI page and tooltip:** JEI -> Toxin effect page -> the description, then "Damage over Time, like
+  Wither", Slowness IV and Nausea as its parts; the icon is vanilla Poison's.
+- [ ] **EF-37 Toxin from raw fish (`ocean-foods #2`):** eat 20 raw Pufferfish (or Lionfish, Fugu Slice, Blobfish) with
+  `/effect clear @s` between -> about 5 give Toxin (10 s) besides the fish's own effects. Eat 20 Cooked Lionfish or Fugu
+  Rolls -> no Toxin (0.5% each). `/kubejs hand` holding a Pufferfish lists `#creativecommon:toxin/raw`; holding a
+  Fugu Roll, `#creativecommon:toxin/cooked`.
 
 ## 9. History
 

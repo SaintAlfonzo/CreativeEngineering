@@ -14,21 +14,21 @@ Every color must stay findable: petals of all 16 are crafting inputs.
 
 | Color | Before per 1000 chunks | After | Biomes after | Main biomes (by area) |
 |---|---|---|---|---|
-| white | 4.7 | 7.9 | 56 | meadow, plains, forest, terralith:highlands, terralith:sakura_grove |
+| white | 4.7 | 7.9 | 57 | meadow, plains, forest, terralith:highlands, terralith:sakura_grove |
 | orange | 4.7 | 5.3 | 39 | terralith:yellowstone, terralith:brushland, savanna, taiga, old_growth_pine_taiga |
 | magenta | 4.7 | 3.3 | 16 | terralith:orchid_swamp, meadow, terralith:temperate_highlands, terralith:sakura_grove, terralith:lavender_forest |
 | light_blue | 4.7 | 4.1 | 28 | terralith:orchid_swamp, meadow, terralith:lavender_forest, snowy_plains, river |
-| yellow | 4.7 | 7.2 | 40 | terralith:yellowstone, meadow, terralith:brushland, plains, terralith:temperate_highlands |
+| yellow | 4.7 | 7.2 | 41 | terralith:yellowstone, meadow, terralith:brushland, plains, terralith:temperate_highlands |
 | lime | 4.7 | 2.8 | 23 | plains, forest, terralith:warm_river, terralith:lush_desert, sparse_jungle |
 | pink | 4.7 | 3.6 | 13 | terralith:sakura_grove, terralith:orchid_swamp, meadow, plains, forest |
 | gray | 4.7 | 3.2 | 22 | dark_forest, mushroom_fields, terralith:rocky_mountains, windswept_savanna, terralith:gravel_beach |
 | light_gray | 4.7 | 3.3 | 27 | snowy_plains, terralith:rocky_mountains, terralith:cold_shrubland, terralith:alpine_highlands, terralith:steppe |
 | cyan | 4.7 | 3.8 | 19 | terralith:yellowstone, terralith:orchid_swamp, terralith:warm_river, river, terralith:ice_marsh |
 | purple | 4.7 | 3.8 | 16 | terralith:lavender_forest, dark_forest, mushroom_fields, terralith:temperate_highlands, terralith:lavender_valley |
-| blue | 4.7 | 5.0 | 28 | meadow, plains, terralith:highlands, snowy_plains, terralith:rocky_mountains |
+| blue | 4.7 | 5.0 | 29 | meadow, plains, terralith:highlands, snowy_plains, terralith:rocky_mountains |
 | brown | 4.7 | 7.1 | 33 | terralith:yellowstone, dark_forest, mushroom_fields, terralith:brushland, forest |
 | green | 4.7 | 5.5 | 26 | terralith:yellowstone, dark_forest, terralith:temperate_highlands, forest, taiga |
-| red | 4.7 | 5.6 | 34 | mushroom_fields, terralith:brushland, plains, terralith:temperate_highlands, forest |
+| red | 4.7 | 5.6 | 35 | mushroom_fields, terralith:brushland, plains, terralith:temperate_highlands, forest |
 | black | 4.7 | 3.2 | 8 | dark_forest, mushroom_fields, old_growth_spruce_taiga, terralith:caldera, terralith:volcanic_peaks |
 
 ## 2. Other flowers
@@ -50,19 +50,19 @@ Every color must stay findable: petals of all 16 are crafting inputs.
 | minecraft:azure_bluet | white | 3.4 | 11.9 | 39 |
 | minecraft:blue_orchid | light_blue | 13.7 | 20.1 | 14 |
 | minecraft:cornflower | blue | 14.4 | 33.2 | 35 |
-| minecraft:dandelion | yellow | 15.3 | 18.2 | 61 |
+| minecraft:dandelion | yellow | 15.3 | 18.2 | 62 |
 | minecraft:lilac | magenta | 16.4 | 17.9 | 9 |
 | minecraft:lily_of_the_valley | white | 4.3 | 22.8 | 43 |
 | minecraft:orange_tulip | orange | 6.9 | 13.0 | 33 |
 | minecraft:oxeye_daisy | white | 4.9 | 11.6 | 45 |
 | minecraft:peony | pink | 5.8 | 6.7 | 17 |
 | minecraft:pink_tulip | pink | 10.5 | 12.1 | 14 |
-| minecraft:poppy | red | 13.2 | 21.5 | 67 |
+| minecraft:poppy | red | 13.2 | 21.5 | 68 |
 | minecraft:red_tulip | red | 3.1 | 6.4 | 25 |
 | minecraft:rose_bush | red | 2.8 | 3.7 | 17 |
 | minecraft:sunflower | yellow | 1.5 | 3.9 | 11 |
 | minecraft:white_tulip | white | 13.3 | 15.9 | 33 |
-| veggiesdelight:mature_dandelion | yellow | 0.0 | 42.9 | 61 |
+| veggiesdelight:mature_dandelion | yellow | 0.0 | 42.9 | 62 |
 
 ## 3. Gaps
 
@@ -175,6 +175,7 @@ Total = all flower patches per chunk (Botania included). Colors after = share of
 | terralith:shrubland | 0.33 | 1/8.0 | 1/2.0 | 1/8.0 | yellow 53%, orange 24%, red 15%, brown 8% | brown orange yellow |
 | terralith:siberian_grove | 0.06 | 1/6.4 | 1/3.4 | 1/8.0 | white 71%, blue 14%, light_blue 14% | blue light_blue white |
 | terralith:siberian_taiga | 0.51 | 1/6.4 | 1/3.4 | 1/8.0 | white 71%, blue 14%, green 14% | blue green white |
+| terralith:skylands | 0.00 | 1/6.4 | 1/3.6 | 1/8.0 | yellow 59%, red 19%, blue 11%, white 11% | blue red white yellow |
 | terralith:skylands_autumn | 0.02 | 1/6.4 | 1/2.1 | 1/8.0 | yellow 45%, red 26%, orange 22%, brown 6% | brown orange red yellow |
 | terralith:skylands_spring | 0.01 | 1.16 | 1.57 | 1/3.0 | pink 20%, yellow 18%, magenta 14%, red 10%, blue 9%, white 9%, orange 9%, light_blue 5%, lime 5% | light_blue lime magenta pink |
 | terralith:skylands_summer | 0.02 | 8.12 | 8.25 | 1/8.0 | yellow 90%, white 9% | lime orange yellow |
@@ -207,7 +208,7 @@ patch blocks; dual-noise providers (meadow) cannot be converted and are counted 
 
 | Placed feature | Biomes | Rate | Scale | Patch share | Converted / skipped |
 |---|---|---|---|---|---|
-| minecraft:flower_default | 59 | 1/32 | 1 | 0.15 | 2 / 0 |
+| minecraft:flower_default | 60 | 1/32 | 1 | 0.15 | 2 / 0 |
 | minecraft:flower_forest | 3 | 1/2.0 | 1 | 0.15 | 2 / 0 |
 | minecraft:flower_meadow | 1 | 1 | 1 | 0.15 | 0 / 2 |
 | minecraft:flower_plain_decorated | 8 | 1/3.4 | 1 | 0.15 | 1 / 0 |
@@ -265,7 +266,7 @@ patch blocks; dual-noise providers (meadow) cannot be converted and are counted 
 | wild_flowers/botania/22 (botania blue light_blue white) | 1/8.0 | terralith:alpine_grove, terralith:siberian_grove |
 | wild_flowers/botania/23 (botania blue light_gray white yellow) | 1/8.0 | terralith:alpine_highlands, terralith:birch_taiga |
 | wild_flowers/botania/24 (botania blue lime pink red white yellow) | 1/8.0 | plains |
-| wild_flowers/botania/25 (botania blue red white yellow) | 1/8.0 | terralith:highlands |
+| wild_flowers/botania/25 (botania blue red white yellow) | 1/8.0 | terralith:highlands, terralith:skylands |
 | wild_flowers/botania/26 (botania blue white yellow) | 1/8.0 | terralith:shield_clearing |
 | wild_flowers/botania/27 (botania blue white) | 1/8.0 | terralith:snowy_shield |
 | wild_flowers/botania/28 (botania brown cyan green lime magenta purple) | 1/8.0 | swamp |
@@ -339,7 +340,7 @@ patch blocks; dual-noise providers (meadow) cannot be converted and are counted 
 | wild_flowers/botania/96 (botania orange red) | 1/24 | terralith:bryce_canyon |
 | wild_flowers/botania/97 (botania orange white yellow yellow) | 1/3.0 | sunflower_plains |
 | wild_flowers/botania/98 (botania orange yellow) | 1/24 | terralith:desert_spires |
-| wild_flowers/mature_dandelion/r8 (mature_dandelion) | 1/8.0 | bamboo_jungle, beach, dark_forest, flower_forest, forest, jungle, meadow, old_growth_birch_forest, old_growth_pine_taiga, old_growth_spruce_taiga, plains, river, savanna, savanna_plateau, sparse_jungle, stony_shore, sunflower_plains, taiga, windswept_forest, windswept_gravelly_hills, windswept_hills, windswept_savanna, wooded_badlands, terralith:alpha_islands, terralith:alpha_islands_winter, terralith:amethyst_canyon, terralith:amethyst_rainforest, terralith:arid_highlands, terralith:ashen_savanna, terralith:basalt_cliffs, terralith:blooming_plateau, terralith:blooming_valley, terralith:brushland, terralith:caldera, terralith:cold_shrubland, terralith:fractured_savanna, terralith:granite_cliffs, terralith:gravel_beach, terralith:haze_mountain, terralith:hot_shrubland, terralith:jungle_mountains, terralith:lavender_forest, terralith:lavender_valley, terralith:lush_valley, terralith:mirage_isles, terralith:orchid_swamp, terralith:rocky_jungle, terralith:rocky_shrubland, terralith:savanna_badlands, terralith:savanna_slopes, terralith:shield, terralith:shrubland, terralith:skylands_autumn, terralith:skylands_spring, terralith:skylands_summer, terralith:tropical_jungle, terralith:warm_river, terralith:white_cliffs, terralith:windswept_spires, terralith:yellowstone, terralith:yosemite_lowlands |
+| wild_flowers/mature_dandelion/r8 (mature_dandelion) | 1/8.0 | bamboo_jungle, beach, dark_forest, flower_forest, forest, jungle, meadow, old_growth_birch_forest, old_growth_pine_taiga, old_growth_spruce_taiga, plains, river, savanna, savanna_plateau, sparse_jungle, stony_shore, sunflower_plains, taiga, windswept_forest, windswept_gravelly_hills, windswept_hills, windswept_savanna, wooded_badlands, terralith:alpha_islands, terralith:alpha_islands_winter, terralith:amethyst_canyon, terralith:amethyst_rainforest, terralith:arid_highlands, terralith:ashen_savanna, terralith:basalt_cliffs, terralith:blooming_plateau, terralith:blooming_valley, terralith:brushland, terralith:caldera, terralith:cold_shrubland, terralith:fractured_savanna, terralith:granite_cliffs, terralith:gravel_beach, terralith:haze_mountain, terralith:hot_shrubland, terralith:jungle_mountains, terralith:lavender_forest, terralith:lavender_valley, terralith:lush_valley, terralith:mirage_isles, terralith:orchid_swamp, terralith:rocky_jungle, terralith:rocky_shrubland, terralith:savanna_badlands, terralith:savanna_slopes, terralith:shield, terralith:shrubland, terralith:skylands, terralith:skylands_autumn, terralith:skylands_spring, terralith:skylands_summer, terralith:tropical_jungle, terralith:warm_river, terralith:white_cliffs, terralith:windswept_spires, terralith:yellowstone, terralith:yosemite_lowlands |
 | wild_flowers/taiga_floor/r3 (taiga_floor) | 1/3.0 | terralith:yellowstone |
 | wild_flowers/taiga_floor/r4 (taiga_floor) | 1/4.0 | old_growth_pine_taiga, old_growth_spruce_taiga, taiga, windswept_forest, terralith:cloud_forest, terralith:forested_highlands, terralith:haze_mountain, terralith:lush_valley, terralith:shield, terralith:yosemite_lowlands |
 | wild_flowers/snow_flowers/r6 (snow_flowers) | 1/6.0 | grove, snowy_plains, snowy_taiga, terralith:alpha_islands_winter, terralith:alpine_grove, terralith:birch_taiga, terralith:cold_shrubland, terralith:ice_marsh, terralith:rocky_mountains, terralith:rocky_shrubland, terralith:scarlet_mountains, terralith:siberian_grove, terralith:siberian_taiga, terralith:skylands_winter, terralith:snowy_maple_forest, terralith:snowy_shield, terralith:wintry_forest, terralith:wintry_lowlands |

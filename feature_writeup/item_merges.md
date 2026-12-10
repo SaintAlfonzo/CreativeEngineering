@@ -182,8 +182,9 @@ bricks and the 17 lamps stay.
 - Loot: cauldron evaporation (`kubejs/data/salt/loot_tables/cauldron_evaporation/salt_{full,level_1,level_2}.json`)
   gives salt dust, same chances. Everything else (butcher trades, mod code) through the loot and inventory swaps.
 - Worldgen: Vintage's beach salt patch lays The Salt's raw rock salt block under its layers (owner, 2026-10-26; was
-  The Salt's Salt Block, which dissolved by the sea) (`tools/gen_soil_compat.py` `STATE_SWAPS`,
-  `kubejs/data/vintagedelight/worldgen/configured_feature/patch_salt.json`).
+  The Salt's Salt Block, which dissolved by the sea) (set in the Vintage member's own
+  `development/creativeDelight/members/vintage/src/main/resources/data/vintagedelight/worldgen/configured_feature/patch_salt.json`;
+  no `kubejs/data` override exists any more, `tools/gen_soil_compat.py` `STATE_SWAPS` only lists the swap).
 - Large Salt Lamp: The Salt's lamp, renamed (`namechanges.js`). Recipe `large_salt_lamp` (CD `salt.js`): Vintage's
   default lamp outline without its salt on top, every other slot a Salt Block: `SSS / SGS / SDS`, S Salt Block, G
   glowstone, D deepslate tiles (Vintage's lamp uses tiles). Was raw rock salt block, torch, wooden slab.

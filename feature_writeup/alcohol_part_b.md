@@ -186,7 +186,7 @@ except chorus (10), creepers crush (100) and mellohi (1).
 | Grapevine stem | ages 0-4; shears prune it | same, plus **grapevine leaves**: a red or white stem on a non-stem block grows up to 11 leaf blocks around it 4800-9600 ticks after planting (`grapevineLeavesEnabled`) |
 | Lattice | one `grapevine_lattice` | 10 woods; block entity; connects left/right, floor or wall placement, an axe toggles the support post, shears prune, hanging-grape model on 15%; leaf particles |
 | Wild bushes | grow by vanilla random tick | growth chance 0.5 x `grapeGrowthMultiplier`; min light 10 (savanna 14, taiga 5 and needs podzol / coarse dirt / grass within 4); foxes eat ripe grapes (mixin) |
-| Apple / cherry leaves | `can_have_*` / `has_*` properties; rotten cherry chance | Foundation `FruitLeavesBlock`: `can_grow_*` / `has_*` / `age` 0-3, 30% of placed leaves can fruit, growth chance 0.4 each; picking drops 1-4 fruit. **No rotten cherry source anywhere in 1.5.5** (no loot table, recipe or code) |
+| Apple / cherry leaves | `can_have_*` / `has_*` properties; rotten cherry chance | Foundation `FruitLeavesBlock`: `can_grow_*` / `has_*` / `age` 0-3, 30% of placed leaves can fruit, growth chance 0.4 each; picking drops 1-3 fruit. **No rotten cherry source anywhere in 1.5.5** (no loot table, recipe or code) |
 | Grape juice | drink | drinking it also **cures Poison** and gives the wine bottle back |
 | Stackable log | stack of logs that can be lit | a campfire: 4 food slots, campfire recipes, burns 12000 ticks, refuel with burnable logs, put out with a shovel or water bottle, lit by flint and steel / fire charge / burning projectiles, hurts entities on it, light 13 |
 | Grass / dirt slabs | `grass_slab`, `dirt_slab` | grass slab spreads to dirt (mixin on vanilla grass spreading), plants can't sit on a bottom grass slab, shovels can't path a slab, `dirt_path_slab` added |
@@ -199,7 +199,7 @@ except chorus (10), creepers crush (100) and mellohi (1).
 | Year length | 16 days (pack) | `daysPerYear` 24 |
 | Years per level | 2 (pack) | `yearsPerEffectLevel` 6; `maxLevel` 5 |
 | Duration | fixed per wine | 1800 + 200 per year, max 15000 (`durationPerYear`, `maxDuration`) |
-| Storage | ages anywhere | ages anywhere, or only in storage (`ageOnlyInStorage`). In any storage block with **no sky light** it ages x1.5 (`cellarAgingMultiplier`) |
+| Storage | ages anywhere | ages anywhere, or only in storage (`ageOnlyInStorage`). In any storage block with **no sky light** it ages x2.0 (`cellarAgingMultiplier`) |
 | Tooltip | year | effect + level + duration, age in years, days to the next level, "fully aged" |
 | Placing | sneak to place | same; the placed bottle keeps the stack in a `vinery:storage` block entity |
 | Old stacks | - | the 1.5.5 codec reads a legacy `year` field as `brewedDay = year x daysPerYear` |
@@ -661,7 +661,7 @@ clients get the clock in `VintageClockPacket`.
 | `worldDayMinutes` | 0 (auto) | for `dayUnit = WORLD`: the length of one world day in real minutes; 0 = measure it |
 | `yearsPerEffectLevel` | 2 (kept) | as today |
 | `maxLevel` | 5 | as 1.5.5 |
-| `cellarAgingMultiplier` | 1.5 | 1.5.5 storage bonus with no sky light, applied to clock ticks |
+| `cellarAgingMultiplier` | 2.0 | 1.5.5 storage bonus with no sky light, applied to clock ticks |
 | `ageOnlyInStorage` | false | 1.5.5 setting, kept |
 | `durationPerYear`, `maxDuration` | 200, 15000 | 1.5.5 effect length growth, kept |
 
@@ -709,7 +709,7 @@ clients get the clock in `VintageClockPacket`.
 - "Age: 1 year, 3 days".
 - "Next level in 4 days (about 1 h 20 min of play; 53 min in a cellar)".
 - "Fully aged".
-- "In storage: cellar ×1.5" while it's in a rack.
+- "In storage: cellar ×2.0" while it's in a rack.
 
 **Later, not now:** a `SEASONS` mode that ties the wine year to the Serene Seasons year.
 
@@ -722,7 +722,7 @@ These go in Creative Common's WTHIT plugin (next to Run Speed and Growth), not F
 | Grapevine Pot | grape type and count; stomps done / needed (heavy-armor bonus shown when it applies); juice bottles left |
 | Aging Barrel | juice type and level (x / 100); current recipe and progress %; bottles in the bottle slot |
 | Apple Press | mashing % and fermenting %, each with its input |
-| Racks, shelves, wine box, placed wine bottle, storage pot | contents. Wines also show their age, level, and "cellar ×1.5" when there's no sky light |
+| Racks, shelves, wine box, placed wine bottle, storage pot | contents. Wines also show their age, level, and "cellar ×2.0" when there's no sky light |
 | Stackable log | lit or not; burn time left; cooking slots |
 | Grapevine stem / lattice | growth already comes from the crop-growth line (`crop_growth.json`, I8); add "leaves pending" for stems |
 
@@ -1348,7 +1348,7 @@ Audited 2026-10-19 with bottle sizes and racks: [storage_audit.md](storage_audit
 - [ ] **VB-14 Lattice connect:** 3 in a row -> left/middle/right models
 - [ ] **VB-15 Taiga bush soil:** taiga bush with no podzol/coarse dirt/grass within 4 -> doesn't grow
 - [ ] **VB-16 Fox:** fox eats ripe grapes from a bush
-- [ ] **VB-17 Fruit leaves:** apple leaves fruit and drop 1-4 apples; cherry leaves sometimes drop a rotten cherry (D10)
+- [ ] **VB-17 Fruit leaves:** apple leaves fruit and drop 1-3 apples; cherry leaves sometimes drop a rotten cherry (D10)
 - [ ] **VB-18 Stackable log:** light with flint and steel, cook 4 raw beef, refuel with a log, put out with a shovel
 - [ ] **VB-19 Wine aging in a cellar:** wine in a rack with no sky light ages x2.5 (`/wine info`; was x1.5 before 7.8)
 - [ ] ~~**VB-20 Aging pace:**~~ superseded 2026-10-18 by the sun clock in months (7.8; time.md TI-18, TI-19). default settings -> `/wine time` shows about 28 h per year and 16 days per year; `/wine info` on a new wine says level up after 32 days
@@ -1368,7 +1368,7 @@ Audited 2026-10-19 with bottle sizes and racks: [storage_audit.md](storage_audit
 - [ ] ~~**VB-34 Today's pace measured:**~~ superseded 2026-10-18 (7.8): play through one full world day with `dayUnit = WORLD`, `worldDayMinutes = 0` -> the measured day length is about 106 min, close to the 28.2 h-per-year default
 - [ ] ~~**VB-35 Sleep and /time don't age:**~~ reversed 2026-10-18: sleeping ages wine (time.md TI-17): `/wine info` on a wine, sleep through a night and `/time add 24000` -> the age is unchanged
 - [ ] ~~**VB-36 Rescale:**~~ superseded 2026-10-18 (keys are months now, 7.8): set `playtimeHoursPerYear` 5, `daysPerYear` 15, reload -> an existing wine's age and level change at once; `/wine clock add 5h` -> exactly 1 more year
-- [ ] **VB-37 Cellar:** two fresh wines, one in a rack in a dark cellar, one in a rack under sky; after the same time the cellar one is about 2.5x older
+- [ ] **VB-37 Cellar:** two fresh wines, one in a rack in a dark cellar, one in a rack under sky; after the same time the cellar one is about 2.0x older
 - [ ] **VB-38 Old and new blocks side by side:** place old chair / table / crate / barrel / wine_rack_1 next to their new counterparts -> both work; note any look-alikes to hide
 - [ ] **VB-39 WTHIT lines:** look at a pot mid-stomp, a cask mid-ferment, a press, a rack of wines in a cellar -> lines per 4.6
 - [ ] **VB-40 Winemaker set settings:** `damageMode = NONE` -> 50 bone meal uses, no durability lost; `ONE_PIECE` + `damageAmount 3` -> one piece loses 3 per damaging use

@@ -26,14 +26,21 @@ import net.minecraftforge.registries.ForgeRegistries;
  */
 public final class CompoundEffects {
 
-	/** One part: an effect id, or a lang key ({@code effect == null}). */
-	public record Part(@Nullable ResourceLocation effect, @Nullable String textKey, boolean levelled) {
+	/**
+	 * One part: an effect id, or a lang key ({@code effect == null}). {@code fixedAmplifier} (0 or more) names the part at
+	 * that level whatever the compound's; -1 when unused.
+	 */
+	public record Part(@Nullable ResourceLocation effect, @Nullable String textKey, boolean levelled, int fixedAmplifier) {
 		static Part effect(String id, boolean levelled) {
-			return new Part(new ResourceLocation(id), null, levelled);
+			return new Part(new ResourceLocation(id), null, levelled, -1);
+		}
+
+		static Part fixed(String id, int amplifier) {
+			return new Part(new ResourceLocation(id), null, false, amplifier);
 		}
 
 		static Part text(String key) {
-			return new Part(null, "effect.creativecommon.part." + key, false);
+			return new Part(null, "effect.creativecommon.part." + key, false, -1);
 		}
 	}
 
@@ -54,6 +61,9 @@ public final class CompoundEffects {
 		// Fleet-Footed holds Feather Feet; HeldEffectParts applies it.
 		add("alexsmobs:fleet_footed", Part.effect("botania:feather_feet", false));
 		add("alexsmobs:sunbird_blessing", Part.effect("minecraft:slow_falling", false), Part.text("elytra_lift"));
+		// Toxin holds Slowness IV and Nausea (ocean-foods #1); HeldEffectParts applies them.
+		add("creativecommon:toxin", Part.text("wither_damage"), Part.fixed("minecraft:slowness", 3),
+				Part.effect("minecraft:nausea", false));
 	}
 
 	private CompoundEffects() {}
@@ -104,7 +114,8 @@ public final class CompoundEffects {
 		MobEffect effect = ForgeRegistries.MOB_EFFECTS.getValue(part.effect());
 		if (effect == null) return null;
 		MutableComponent name = effect.getDisplayName().copy();
-		if (part.levelled() && amplifier > 0) {
+		if (part.fixedAmplifier() >= 0) amplifier = part.fixedAmplifier();
+		if ((part.levelled() || part.fixedAmplifier() > 0) && amplifier > 0) {
 			name = Component.translatable("potion.withAmplifier", name, Component.translatable("potion.potency." + amplifier));
 		}
 		return name.withStyle(effect.getCategory().getTooltipFormatting());

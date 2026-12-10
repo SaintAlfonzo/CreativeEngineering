@@ -473,13 +473,26 @@ reject \[cdevtest\] .*done=0
 @commands `[time.wine] clock = SUN`; `/wine time`; `/ccaltime date add 10 days`; `/ccaltime date set 1 early_spring 1 6:00 am`; `/wine time`
 @pass the date command's output ends with `wine clock moved back` (not `no wine clock registered`); the second `/wine time` shows the clock moved back by the same days
 @fails `no wine clock registered`: the Vinery port's `PackTime.registerDateMoves` did not run (Creative Brewing older than 2026-11-17)
-@reviewed 2026-11-24
-> wine time
+@reviewed 2026-12-09
+@jars creativedevtools
+# a dedicated server prints the Vinery port's replies as bare lang keys; cdevtest cmd keeps each message's key and
+# args (day|month|days per month|months per effect level, then clock ticks|clock time|mode|day unit)
+> cdevtest cmd wine time
+capture d0 verb=cmd n=0 key=command\.vinery\.wine\.time args=(-?\d+)\|
+capture t0 verb=cmd n=1 key=command\.vinerybackport\.wine\.time\.clock args="?(-?\d+)\|
 > ccaltime date add 10 day
+expect wine clock follows
+> cdevtest cmd wine time
+capture d1 verb=cmd n=0 key=command\.vinery\.wine\.time args=(-?\d+)\|
+capture t1 verb=cmd n=1 key=command\.vinerybackport\.wine\.time\.clock args="?(-?\d+)\|
 > ccaltime date set 1 early_spring 1 6:00 am
 expect wine clock moved back
-> wine time
-look the two `/wine time` outputs are bare lang keys on a dedicated server (SPF.qb SQ-SPF-22 note), so the move is read from the `[time]` lines: `+10.0 days; wine clock follows`, then `-10.3 days; wine clock moved back`
+> cdevtest cmd wine time
+capture d2 verb=cmd n=0 key=command\.vinery\.wine\.time args=(-?\d+)\|
+capture t2 verb=cmd n=1 key=command\.vinerybackport\.wine\.time\.clock args="?(-?\d+)\|
+shell echo "wine day {d0} -> {d1} -> {d2}; clock ticks {t0} -> {t1} -> {t2}"
+look the shell line (RES/rows/SQ-RFX-24.shell.txt): wine day and clock ticks rise with the 10-day add and fall with the set by the days the `[time]` lines give (`+10.0 days; wine clock follows`, then `-10.3 days; wine clock moved back`)
+reject verb=cmd .*(done=0|error=)
 reject (Unknown (item|block|block type|entity)|does not (have|accept)|Incorrect argument for command|Unknown or incomplete command|no wine clock registered|Unknown unit)
 
 
