@@ -92,6 +92,11 @@ Listed so nothing is assumed covered. No art means no oxidation (texture rule: n
 | R17 | "jei families: unoxidized unwaxed items sit where that block logically sits, and all oxidized states sit in another family" | premise | The plain item stays at its place in the JEI order tree; every staged or waxed variant goes to a separate family (name "Oxidized Copper", ordered by block, then stage, then waxed). Checked: the order tree places by item id and NBT variants follow their item (jei_ordering.md:235, 411), so the tree definition needs an NBT-aware entry (item id + stage predicate) | 2026-11-25 | chat 2026-11-25 |
 | R18 | "drop the unmatched oxidized textures" (after the comparison sheets `dndecor_oxidation_compare*.png`) | clear | R4 narrowed: Design n' Decor gets oxidation only on Copper Light and Large Copper Chain, the two blocks whose upstream dndecor art matches the layout; the other 11 (boilers, boiler structure, bolt, screw, catwalk, railing, floodlight, floor, gas tank, lamp) stay plain. Nothing unmatched was shipped, so no file changes | 2026-11-25 | chat 2026-11-25 |
 | R19 | "no copper coins age, item or block" (answer on the coin item not tinting in CQ-OXD-44) | clear | Create Deco's copper coin stack leaves the targets (33 blocks, 31 items); its staged recipes and art go; CQ-OXD-36 retired, row numbers kept | 2026-12-09 | AskUserQuestion 2026-12-09 |
+| R20 | "port newer create copper tank textures to untouched copper tank in pack"; "port newer clean fluid interface" | clear | Create 6.0.10's clean fluid tank and portable fluid interface art replaces the pack's unaged Create 0.5.1 art (copy, sources.csv rows) | 2026-12-09 | chat 2026-12-09 |
+| R21 | "use new create clean floor (34) waterlogged scaffold (40), copper door(41), copper lamp (43), and block (39)" | clear | Newest upstream clean art (createdeco 2.1.3, Design n' Decor 2.2b) on the unaged catwalk, copper support, locked copper door, sheet metal and copper light; the owner's names read as the CQ-OXD row ids they cite | 2026-12-09 | chat 2026-12-09 |
+| R22 | "ensure the oxidized lamps give less light like a copper bulb" | open | All copper lamps (4 createdeco cage lamps, Design n' Decor copper light): clean light x 15, 12, 8, 4 over 15 by stage; waxed keeps its stage's level | 2026-12-09 | AskUserQuestion 2026-12-09 |
+| R23 | "create a world preset option called oxidized test" | open | In Creative Devtools (dev only); one line per target block, sets plain, exposed, weathered, oxidized, then the 3 waxed stages, each set every facing and property state | 2026-12-09 | AskUserQuestion 2026-12-09 |
+| R24 | "add a config option to preserve oxidation state w/o silk touch, and to preserve oxidation state at all when broken (oxidation becomes purely visual component of block, not obtainable in item form)" | premise | No silk touch check existed (keepStageOnBreak kept the stage on any break). One option `breakDrops` ALWAYS / SILK_TOUCH / NEVER replaces keepStageOnBreak (R8, R12), default ALWAYS; NEVER also stops item spout and fan aging and hides staged items from the creative tab and JEI (R16 then applies only to ALWAYS and SILK_TOUCH) | 2026-12-09 | AskUserQuestion 2026-12-09 |
 
 ## 4. Phases (build order)
 
@@ -156,6 +161,12 @@ commit, and its TODO row logged.
   [creative_engineering.md](creative_engineering.md) member line, `features.csv`, changelog family `## Copper and Iron
   Aging` (Create copper machines age; spout and fan aging; iron rusting by spout and fan; old jar removed),
   `python3 tools/changelog_lint.py`.
+
+- **P10 Owner notes on r1209oxdb (2026-12-09; R20 to R23).** Rows `mod-integration #147` to `#155`,
+  `generators-and-tests #66`, `mod-integration #156` (R24). First the comparison renders (`#155`); the hose pulley, drain and spout fix method
+  (`#149` to `#151`) waits on them ([decisions](plan_creative_oxidation_decisions.md) D1). Then the art ports (`#147`,
+  `#148`, `#154`), the lamp light (`#153`), the door capture check (`#152`) and the preset (`generators-and-tests #66`),
+  then the `breakDrops` option (R24), then a client retest.
 
 Order: P0 -> P1 -> P2 (before any live test: P2 changes state ids, so test on fresh worlds only) -> P3, P4 -> P6 ->
 P7 (P7c needs P1's ingredient type, P7a with the jar removal in one install) -> P8 (after install and
@@ -315,3 +326,4 @@ P7 (P7c needs P1's ingredient type, P7a with the jar removal in one install) -> 
 - 2026-11-25: owner confirmed R10 to R12, ruled R14 (WTHIT shows stage and wax), and named the JEI family "Oxidized Copper"; it will eventually hold all oxidized copper, not only these machines.
 - 2026-11-25: open for the owner: confirm the R4 deviation (Design n' Decor in the first build shipped with 2 of 13 blocks, because the other 11 have no upstream sprite with a matching layout and the texture rule forbids new art). Until answered, R4 stays as ruled and the cut stands.
 - 2026-11-25: owner reviewed the per-block comparison sheets and ruled R18: drop the unmatched textures; the cut to 2 Design n' Decor blocks is final.
+- 2026-12-09: owner notes on the r1209oxdb captures taken in as P10 (R20 to R23); D1 open until the Create 5 vs Create 6 render.
