@@ -161,12 +161,18 @@ look at least half the eugene:undead_castle lines end "-> kept" across both squa
 @fails meta still `not placed`: `keepShortParts` false in the toml; error on load: `MetaStructure.withParts` index ranges
 @from batches/r1031/w1_earthfill.qb
 # seed 8675309: x -80..-40 z -16..100 is ocean / beach (r1031); inland = plains near 1762 -3249, beach near 1792 -2208
+# r1210u: /place structure needs the chunks loaded (prescreen: unloaded)
+> forceload add 1632 -3296 1888 -3104
+> forceload add 1744 -2256 1840 -2160
+sleep 20
 > execute positioned 1840 100 -3249 run place structure creativeworldgen:meta/farmers_camp
 > execute positioned 1762 100 -3150 run place structure creativeworldgen:meta/house_camp
 > execute positioned 1680 100 -3249 run place structure creativeworldgen:meta/ruin_scatter
 > execute positioned 1792 100 -2208 run place structure creativeworldgen:meta/farmers_camp
+# r1210u: the row ended 34 s in with worldgen still running and no beach result; wait, and accept the keepShort wording
+sleep 60
 bootexpect (?i)\[meta.*short:
-expect not placed, no anchor fits
+expect not placed, no (anchor fits|satellite fitted)
 look after this batch: save-all, stop, boot, then "locate structure creativeworldgen:meta/farmers_camp" finds a naturally built one (a /place structure start is never locatable, vanilla) and the boot log has no MetaStructure error (ST-241); any "dropped K of N parts" line names satellite ids
 
 ## SQ-EF-09 | non-village jigsaws at water lose wet parts only

@@ -90,7 +90,8 @@ sleep 1
 > cdevtest be 22422 -60 22038
 > cdevtest state 22422 -59 22038
 > pbot inv dy3 get
-expect verb=count n=5
+# r1210u: the reply is `verb=count block=create:belt n=5 on=...`
+expect verb=count .*\bn=5\b
 look the second be line (after the dye) carries a color field (e.g. `Dye:"red"`), the third (after the water bucket) has none or still has it; the state line above the belt is air (no water placed); the inv line shows water_bucket*1 (bucket kept) or bucket*1 (emptied). Record both answers in dyeing.md W1
 reject (Unknown (item|block|block type|entity)|Incorrect argument for command|no such bot|\[cdevtest\] .*(done=0|error=))
 > pbot remove dy3

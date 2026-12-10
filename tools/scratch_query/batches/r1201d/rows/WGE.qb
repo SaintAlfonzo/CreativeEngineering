@@ -572,13 +572,17 @@ look the "decides" lines (row shell output): which of the three shares the sampl
 @reviewed 2026-12-04
 edit python3 "$INST/tools/scratch_query/qrun.py" toml config/creativeworldgen-common.toml worldgen.meta_structures log true
 restart 900
-> execute positioned -864 70 -1376 run forceload add ~-64 ~-64 ~64 ~64
+# r1210u: -864 -1376 is not desert on this world (meta log: core part minecraft:desert_pyramid placed 0); locate a desert
+> execute positioned -864 70 -1376 run locate biome minecraft:desert
+waitlog (nearest minecraft:desert is at \[|Could not find a biome of type "?minecraft:desert) 300
+capture D nearest minecraft:desert is at \[(-?\d+), (~|-?\d+), (-?\d+)\]
+> forceload add {D1-64} {D3-64} {D1+64} {D3+64}
 sleep 30
-> place structure creativeworldgen:meta/meteorite_desert_pyramid -864 70 -1376
+> place structure creativeworldgen:meta/meteorite_desert_pyramid {D1} 70 {D3}
 sleep 10
 expect \[meta-structures\] creativeworldgen:meta/meteorite_desert_pyramid .*punch r \d+ column
 reject could not rebuild an AE2 meteorite piece
-> forceload remove -928 -1440 -800 -1312
+> forceload remove {D1-64} {D3-64} {D1+64} {D3+64}
 edit python3 "$INST/tools/scratch_query/qrun.py" toml config/creativeworldgen-common.toml worldgen.meta_structures log false
 restart 900
 reject (\[cdevtest\] .*(done=0|error=)|Unknown (item|block|block type|entity)|Incorrect argument for command|Unknown or incomplete command|That position is not loaded|No player was found)
