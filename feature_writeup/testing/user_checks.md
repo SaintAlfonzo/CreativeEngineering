@@ -643,6 +643,7 @@ writeup's test list and here, under its family. Ids: writeup tests `PREFIX-NN`, 
 - **JC-33** orphan items shown (2026-11-20, `jei/jei-coverage #29`): restart with the new Creative Common jar. JEI and the Farmer's Delight creative tab show Maple Glazed Bacon, Cherry Cookie, Duck Fillet, Cooked Duck Fillet and Duck Noodles; Escargot and Maple Cookie are in neither. Queue: CQ-JC-02. | `jei/jei-coverage #29`
 - **JC-34** `/dumpnotab` (2026-11-20): writes `kubejs/exported/items/no_tab.json`; the five above have `listed` true and a tab; `python3 tools/no_tab_report.py` rewrites section 5.4's table from it. Queue: SQ-JC-01. | [jei_coverage.md](../jei_coverage.md)
 - **SQ-CDQ-08** JEI info tab of truffle, morel and cleaned cap; set `jeiInfoPages = false`, F3+T -> the three pages first; none after. | [creative_delight.md](../creative_delight.md)
+- **IP-62** JEI hiding: JEI search `@yuushya` shows the Yuushya tools but no shape templates; `fake_icon` and `ss_icon` find nothing; spawn eggs, the FTB Quests loot crate and Botania's placeholder are listed | `jei-coverage #38`
 
 ## Effect Text (interface_and_jei)
 

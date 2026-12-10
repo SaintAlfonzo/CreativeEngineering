@@ -27,12 +27,13 @@ Tag namespace: `creativecompat:physics/*` and `creativecompat:burn/*` since 2026
 | Dropped items hurt only by fire, lava, explosions, lightning and the void; cactus no longer destroys them (`item-physics #13`, P22) | BUILT 2026-12-09, Creative Elements; not tested |
 | Lava movement and Lava Swimmer, Creative Common `effect/LavaMovement` (10.6; `items/item-physics #7`) | BUILT 2026-12-04, Creative Common installed 2026-12-04 20:55; lava walkers widened 2026-12-09 (P21); not tested |
 | Create: Dreams & Desires gilded rose tools and excavation drill removed (`item-physics #19`) | BUILT 2026-12-04; not tested |
+| Long tail classified (R40 to R45, 352 override rows), `fibre` family spelled fiber (R39), ethereal family (R41, R45), technical non-player items hidden from JEI (R42, R46), Creative Elements loads on a dedicated server again (`item-physics #24`) | BUILT 2026-12-10, Creative Elements installed 2026-12-10; not tested |
 
-- **Pending:** [plan_item_physics_2.md](plan_item_physics_2.md) (rulings of 2026-11-28 to 2026-12-09, built
-  2026-12-04 and 2026-12-09, all jars installed 2026-12-09): the long-tail families the owner set on 2026-12-09
-  (9.6.2) in [item_physics_leftovers.csv](item_physics_leftovers.csv) wait on the fiber rename, the ethereal family, a
-  fresh dump and the overrides rerun ([plan_item_physics_3.md](plan_item_physics_3.md)); tests IP-28
-  to IP-57 and the unchecked older tests (section 7). No open decisions; `#15` is now outside the plan. Findings F1 to F9 and known limits
+- **Pending:** [plan_item_physics_3.md](plan_item_physics_3.md) (rulings R39 to R47, built 2026-12-10, Creative
+  Elements installed 2026-12-10): tests IP-58 to IP-63; tests IP-28 to IP-57 of
+  [plan_item_physics_2.md](plan_item_physics_2.md) and the unchecked older tests (section 7). Open decisions Q4
+  (creative and admin items in JEI) and Q5 (13 new Cold Sweat and Frostbitten items, unclassified) in
+  [plan_item_physics_3_decisions.md](plan_item_physics_3_decisions.md). Findings F1 to F9 and known limits
   (section 4).
 - **Home:** since 2026-12-06 the item-physics code lives in Creative Elements (split out of Creative Compat,
   [creative-elements-split](agent_notes/creative-elements-split.md)); tag ids keep the `creativecompat:` namespace.
@@ -116,10 +117,10 @@ Creative Elements jar. [item_physics_tags.js](../kubejs/data/creativeelements/ku
 
 | Behavior tag | Families |
 |---|---|
-| `physics/floats` | ice, wood, nether_wood, produce, food, organic, packed, foliage, fiber, light_powder, lavaproof_float, sculk |
-| `physics/skims` | foliage, fiber, light_powder |
+| `physics/floats` | ice, wood, nether_wood, produce, food, organic, packed, foliage, fiber, light_powder, lavaproof_float, sculk, ethereal |
+| `physics/skims` | foliage, fiber, light_powder, ethereal |
 | `physics/fireproof` | metal, machine, masonry, earth, crystal, container, powder, stone, sculk |
-| `physics/lavaproof` | lavaproof, lavaproof_float, nether_wood, gem |
+| `physics/lavaproof` | lavaproof, lavaproof_float, nether_wood, gem, ethereal |
 | `physics/sinks` | no family: gunpowder, redstone, glowstone dust, blaze powder and rod (D4), poisonous potato, ender pearl and eye |
 | `burn/to_ash` | wood (R18; not treated wood, D2) |
 | `burn/explosive` | explosive (R19) |
@@ -134,6 +135,7 @@ The families added or renamed on 2026-12-04 (`item-physics #14`):
 | stone | sinks; survives fire, destroyed in lava | overworld stone, cobblestone, deepslate, overworld ores, stone tools, dead coral (P7, R31) |
 | coral | sinks; fire turns it into the dead form, destroyed in lava | living coral blocks, fans and plants (R31) |
 | sculk | floats; survives fire, destroyed in lava | sculk blocks (R31) |
+| ethereal (2026-12-10, R41, R45) | skims on water; survives fire and lava, skims on lava | Create Netherless ectoplasm, phantom membrane, ghast tear, Botania pixie dust, mana powder, mana string, life essence and phantom ink, Alex's Mobs halo, soul heart and skreecher soul, Quark soul bead, Ender's Delight ethereal saffron, Waystones warp dust |
 | gem (2026-12-09) | sinks; survives fire and lava; items skim on lava, blocks dip then rise | the 82 entries of [gem_list_p11.csv](todo/item_physics/gem_list_p11.csv): diamond, emerald, lapis, amethyst, echo, certus and fluix, mana diamond, dragonstone, ruby, sapphire, peridot, rose quartz, celestite, wrappist, their shards, clusters, buds, storage and budding blocks (P11, P20) |
 
 Under P7 metal blocks burn in lava; gems and gem blocks are the `gem` family (P11, P20). Prismarine, gem tools and
@@ -401,10 +403,23 @@ Item physics 2 (2026-12-04). "Fire" is a fire block or a lit campfire.
 - [ ] **IP-55 Lava walkers:** summon a blaze, an Alex's Mobs warped toad, straddler and soul vulture over a lava pool -> each stands on the surface (the vulture when it lands); a ghast and a zombified piglin in lava swim. (`items/item-physics #7`)
 - [ ] **IP-56 Fan smoking kiln recipes:** stone bricks through fan smoking -> cracked stone bricks (a kiln recipe); sand -> glass, which a second pass turns into dirty glass; raw beef -> cooked beef as before. (`item-physics #17`)
 - [ ] **IP-57 JEI burn rows:** JEI uses of a water bottle, glass, a glass pane, mushroom stew, a tube coral block, an iron pickaxe and a diamond pickaxe -> Burning tab rows: bottle -> glass bottle after 3 s; glass -> dirty glass or clear shards; pane -> dirty pane or shards; stew -> ash, no bowl; coral -> dead coral; iron pickaxe -> 3 iron ingots, iron nuggets, ash chance; diamond pickaxe in lava -> 3 diamonds. A mini fizz in fire -> pops with a hiss after about 3 s. (`item-physics #21`, `#16`)
+- [ ] **IP-58 Fiber family:** `/cdevtest` tag read (or `/dumptags`): `creativecompat:physics/family/fiber` holds white wool and `physics/family/fibre` is gone; white wool dropped in water rests on the surface; in fire -> burns. (`item-physics #22`, R39)
+- [ ] **IP-59 Ethereal:** a ghast tear and a phantom membrane dropped in water rest on the surface (no dive); into a campfire and into lava -> both survive and rest on the lava surface. (`item-physics #23`, R41, R45)
+- [ ] **IP-60 Clouds:** a Quark cloud in water rests on the surface, in fire -> burns; a Quark bottled cloud in water -> sinks, in fire -> survives (like a water bottle). (`item-physics #23`, R45)
+- [ ] **IP-61 Long tail:** a Create handheld worldshaper and a wand of symmetry into lava -> survive; a Handcrafted hammer in water -> floats; an FTB Quests loot crate in water -> sinks; an Etched boombox in fire -> survives. `python3 tools/item_physics_audit.py --check` lists only the Q5 items. (`item-physics #15`, R40)
+- [ ] **IP-62 JEI hiding (client, owner's eyes):** JEI search `@yuushya` shows the Yuushya tools but no shape templates (cube, chibi, anatomy, circle, cylinder, triangle); `fake_icon` and `ss_icon` find nothing; spawn eggs and the FTB Quests loot crate are listed; Botania's placeholder is listed. (`jei-coverage #38`, R42, R46)
+- [ ] **IP-63 Dedicated server boot:** a dedicated server with Creative Elements boots (`Done (`), no `invalid dist DEDICATED_SERVER` in the log, and no Dimensional Paintings, Witch Mobility or Domum Ornamentum in the mod list; on the client the JEI Burning rows of IP-57 still show. (`item-physics #24`, `mod-integration #144`, `#145`, `#45`)
 - [ ] **IP-50 Magma cube on lava:** summon a size 0 magma cube (`{Size:0}`) and a size 1 one over a lava pool -> the small one stands and hops on the surface; the larger one swims. (`items/item-physics #7`)
 
 ## 8. History
 
+- 2026-12-10: [plan_item_physics_3.md](plan_item_physics_3.md) built, Creative Elements installed: `fibre` renamed
+  fiber (R39), ethereal family (R41, R45), clouds light_powder and the bottled cloud container (R45), the owner's long
+  tail as 352 override rows (R40), a fresh dump on a throwaway server (R47: 20,622 items classified, uninstalled
+  namespaces gone, 13 new items left for Q5), technical non-player items hidden from JEI by the generated
+  `jei_hidden_technical.js` (R42, R46; 50 items), Dimensional Paintings and Witch Mobility removed (R43). The dump
+  boot found that Creative Elements failed on a dedicated server since the JEI Burning rows (`item-physics #24`,
+  fixed). Tests IP-58 to IP-63.
 - 2026-12-09: plan step H built and installed (Creative Common, Creative Elements): `gem` family and 82 overrides
   (P11, P20), lava walkers widened (P21), item damage filter (P22: cactus was not disabled before), glass in machines
   (P23, P24: furnace and blast furnace 1 dirty shard, Clayworks kiln only, Create washing, fan blasting count, fan

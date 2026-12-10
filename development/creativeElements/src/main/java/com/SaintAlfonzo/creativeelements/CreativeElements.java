@@ -174,8 +174,10 @@ public class CreativeElements {
 			com.SaintAlfonzo.creativeelements.temperature.client.TempClient.init(modEventBus);
 		}
 
-		if (ModList.get().isLoaded("jei")) {
-			// JEI World Interactions: Burning rows (Creative Compat's WorldRows is JEI-free; JEI loads its plugin later)
+		if (FMLEnvironment.dist == Dist.CLIENT && ModList.get().isLoaded("jei")) {
+			// JEI World Interactions: Burning rows (Creative Compat's WorldRows is JEI-free; JEI loads its plugin later).
+			// Client only: BurnRows reads Minecraft#level, and verifying it on a dedicated server loads ClientLevel and
+			// fails the mod (item-physics #24)
 			WorldRows.provider(WorldTab.BURNING, BurnRows::rows);
 		}
 
