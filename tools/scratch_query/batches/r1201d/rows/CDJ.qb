@@ -252,7 +252,7 @@ look the cdevtest state after the takeAll-true sneak: the plate stays (an empty 
 @fails Bottles in slot 9: the switch is read from the wrong key (`vintage.pickling_jar.remainderBuffer` in CD's config); nothing finishes: the jar is not in a ticking chunk (forceload) or `FermentingRecipe.assignSlots` does not fit the batch
 @jars creativedelight
 @from batches/r1102/b1_main.qb
-@reviewed 2026-11-26
+@reviewed 2026-12-10
 # r1126q (2026-11-26): the config-carry half (vintagedelight-common.toml moved into CD's file) is the legacy migration, shipped 1.2.00 and already ran
 # (SQ-DDP-06 superseded, owner 2026-11-18); the row sets the key in CD's own file and restarts. r1124fx had no pre-boot prep for it and warped only 2000
 # ticks: three batches of 600 ticks need 1800 plus the first start, so the warp is 2400 and the jar chunk is forceloaded
@@ -289,7 +289,7 @@ restart
 @commands own step (`@modset port_chain chain +creativedevtools-*.jar noupstream=miners_upstream`: the step's server has no `miners_upstream` symlink; a drive step keeps it and reaches `Done`, r1123cd); boot; `grep -n -A6 "reads its textures" logs/latest.log` or the crash report
 @pass Startup stops with `Miner's Delight (Creative Delight) reads its textures, models and recipes from the original Miner's Delight jar, which must be in the folder 'miners_upstream' of the game directory (not in mods/):` followed by both missing jars with their links (MND-04); no other mod named as the cause
 @fails Old wording "(Backport)": the nested Miner's jar is older than `-03`; no stop: `UpstreamJars.verifyOrFail` not reached (member init order)
-@reviewed 2026-11-26
+@reviewed 2026-12-10
 @jars creativedelight creativeworldgen
 @modset port_chain chain +creativedevtools-*.jar noupstream=miners_upstream
 @from batches/r1102/b3_nodonor.qb

@@ -150,7 +150,7 @@ look seconds between the CCO07 start and arrived lines (vanilla /tp does not wai
 
 ## SQ-CCO-08 | Create Gravity per-entity logic runs in the End only (gravityLimitDimensions = true)
 @family server/end/jarsets
-@reviewed 2026-11-28
+@reviewed 2026-12-10
 @absent forge:entity_gravity (Forge attribute; the registry dump does not list attributes)
 @group -
 @commands Create Gravity: `grep -iE "gravity" logs/latest.log \| head -5`; falling block or item entity in the overworld vs the End (`/execute in minecraft:the_end run summon minecraft:falling_block ~ 120 ~ {BlockState:{Name:"minecraft:sand"}}`)

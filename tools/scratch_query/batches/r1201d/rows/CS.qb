@@ -23,6 +23,7 @@
 @pass No mixin apply error; no `[crop-seasons]` error line (an info line about unregistered ids is fine)
 @fails SRG name or target class changed (IE, The Dirty Stuff, Nether's Delight updated); json typo
 @from batches/r1106spf/b1.qb passed
+@reviewed 2026-12-10
 bootreject (Mixin apply failed|InvalidInjectionException).*CropSeasonGrowHookMixin
 bootreject \[crop-seasons\].*(ERROR|error|Error)
 
@@ -138,7 +139,7 @@ look verb=ages means (open x 92..108 first, glass x 120..136 second; n about 285
 @pass spring mean age about 5/4 of the summer mean (`fertileBonus = 0.25`; noise on each mean about 0.09 at n=320, so 1.15 or more passes)
 @fails fertile bonus not queued / extra tick not run
 @from batches/r1031/a2_variants.qb
-@reviewed 2026-11-26
+@reviewed 2026-12-10
 # r1118 R6 (2026-11-18): n=80 gave 1.07 against 1.25 with noise about 0.18 (judge-6), so four fields measured as one box
 # (n=320); self-contained (its own fields at x 100..108, z 0..68; it used CS-03's field); randomtick replaces 2 min at
 # randomTickSpeed 30 (2400 ticks x 30 / 4096 = about 18 random ticks per block); the tick warp runs queued season extra ticks

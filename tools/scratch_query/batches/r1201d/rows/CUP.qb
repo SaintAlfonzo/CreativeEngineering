@@ -20,7 +20,7 @@
 @pass `Done (`; `Miner's Delight upstream data:` line present (count lower than 182: cup recipes, Create fill/empty recipes, cup advancement and cup conversion gone); no `Cup conversions` line; no line naming a cup id; no `Unknown item` from `item_dict.js`, `food_dict.js`, `tool_dict.js`, `stack_sizes.js` or comfort_nourishment
 @fails a cup id still in `MinersTranslator.REMOVED`'s miss list, or a script key (`i.copper_cup` etc.) left in a dict or recipe script
 @from batches/r1103/sB_2.qb
-@reviewed 2026-11-20
+@reviewed 2026-12-10
 bootexpect Miner's Delight upstream data: \d+ files
 bootreject Cup conversions
 bootreject (?i)\bminers_delight:(copper|water|milk|powder_snow|beef_stew|onion_soup|[a-z_]+)_cup\b

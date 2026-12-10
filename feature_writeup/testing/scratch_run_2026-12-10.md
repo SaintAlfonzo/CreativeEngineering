@@ -575,3 +575,73 @@ Final verdicts r1210c (latest per id; client RES `perf/runs/r1210c/client1/`, `c
 | FF-18 | LOOK | open look 1: FF-18: potato_dough shows the two shapeless recipes (3 dough), potato_dough_uses the knife cut to 2 gnocchi; tofu the Cooking Pot recipe (2 mushrooms + nu... |
 
 Totals (118 driven ids): PASS 17, FAIL 5, BATCH-FAULT 21, LOOK 75 (owner shots or hand checks). Not taken: 68 ids with an earlier PASS / LOOK / OWNER (`perf/runs/r1210c/scope_skipped.txt`).
+
+## 13. r1210s1 stalest wave
+
+Owner request 2026-12-10 (via the orchestrator session): after the never-run waves, keep running the stalest rows until
+the owner says stop. Wave 3 = the 60 server test ids of the open-tier TODO rows whose newest verdict (any
+`perf/runs/**/verdicts/ID.json`) is oldest, 2026-11-20 to 2026-11-29: `perf/runs/r1210s1/plan.json` (from the
+`qbacklog.py` backlog `perf/runs/r1210bk/backlog/plan.json`, ordered oldest verdict first; ids in
+`perf/runs/r1210s1/ids.txt`). 51 server, 6 worldgen, 2 long (SQ-EF-02, -06), 1 priority (SQ-PRI-02); 38 drive steps.
+Targeted run: no perf session (run default 4; sections 11 and 12 did the same).
+
+- Jars (`jarstamp.py pending`, 14:58): the same 6 build jars newer than `mods/` as section 11 (backportedPowerGrid,
+  creativeCalendar, creativeCommon, creativeCompat, creativeElements, creativeLoot), swapped in and pinned by prep_srv.sh.
+- Rehearsal: `qrehearse.py` picked 1 row (SQ-GLD-03, last FAIL); not run apart (one extra boot for one row), it runs in
+  the drive.
+- Preflight: check_all --fast not rerun (orchestrator's 08:15 run, section 11; no tools/ code changed here).
+
+Prescreen (`qprescreen.py --plan-json`, 38 steps; `perf/runs/r1210s1/prescreen*.txt`): 74 likely findings on 10 rows,
+4 risk, 37 stale.
+- Dead `@code` / `@@code` / `@@sources` paths (BBQ, GAP, MT, PS15B, PTH): the pass-through, boat friction and item
+  physics code moved from Creative Compat to Creative Elements in the split (de498278c, 2026-12-06, creative-split #1),
+  after every last verdict of this wave. Paths rewritten to the Elements files that exist (metadata only).
+- SQ-MT-01 rewritten: `[boat_friction]` is read from `config/creativeelements-common.toml` (MovedKeys carries
+  `fleet_footed`, `boat_friction`, `shrapnel`, `item_physics`, `surface`, `melting`, `debug`, `mixins`); `[golems]`
+  stays in Compat's file. Lint clean.
+- SQ-PTH-07: its section's `@@prep toml creativecompat-common.toml surface.passthrough ...` lines are kept: they apply
+  before boot 1, and Elements copies the moved sections into its new file at that boot. NBT key `CreativeCompatPass` and
+  the tag namespace `creativecompat:` are unchanged in Elements.
+- 37 stale rows (sources changed after `@reviewed`): diffs read; they are file moves to `old_plans_need_execute/`,
+  generated open-work tables dropped from writeups, link fixes and rulings that do not touch the rows' steps (Bibimbap
+  hidden but still registered with its compost entry, SQ-BBQ-04). All set `@reviewed 2026-12-10`
+  (`perf/runs/r1210s1/stale_ids.txt`).
+- False positives: SQ-EF-06 (`locate`), SQ-PF-03 (the bot's own tp loads the chunks), SQ-HH-218 and SQ-PTH-07 (bot,
+  forceload and marker come from earlier section rows the drive adds as setup, qneeds).
+
+Run notes:
+- 14:58 RUNNER.md claimed; game_jvms.sh empty; 26 GB free (need about 13 GB + 10 margin: no cleanup).
+- 15:01 `qrun.py drive start r1210s1 --plan-json perf/runs/r1210s1/plan.json` (detached, driver pid 1824958): 39 steps,
+  63 rows (setup only: SQ-HH-209 for bot hb1, SQ-EF-05 for a forceload, SQ-PTH-06 for the i06 marker); scratch_timer started.
+- 15:02 to 17:13 steps 1 to 37 ran without a stall event (37 boots, about 3.5 min each).
+- 16:50 owner asked to wrap up gently (via the orchestrator). 17:13 `qrun.py drive stop r1210s1`: step 38 (PS15B.qb,
+  SQ-PTH-25c) was booting, its wait was cut (`failed: server not ready`, a stop artifact, gotchas.md), step 39 (PTH.qb
+  section 2, SQ-PTH-07 with setup SQ-PTH-06) never started. Both ids deferred (owner wrap-up); resumable `qrun.py drive
+  resume r1210s1`. No reruns. 17:14 game_jvms.sh empty; scratch_timer stopped.
+- 17:15 judges (3 scratch-judge agents: s00 to s10, s11 to s22, s23 to s36) filled the LOOKs; no reruns.
+  - BF SQ-MDP-17: boot refused, `creativedelight requires creativeelements 1.0.0`: `modsets/port_chain.toml` had no
+    Elements jar since the split. Fixed (chain group gets `creativeelements-*.jar`; qtests 29/29), not rerun. The fix
+    reaches every `port_chain` row.
+  - BF SQ-GAP-04: every rdetail as expected, but the row never read the gold ingot (nuggets) and gold block recipes, so
+    the "literal gold only" half was unchecked; rdetail of both added to the row, not rerun.
+  - BF SQ-GLD-03: golden honey bottle and milk bucket were removed 2026-11-22 (food/types-and-tuning #26); GLD.qb
+    already marks the row superseded by SQ-GLD-17: drop it from run lists.
+  - SQ-LE-00 PASS with stale row text: startup.log now says `[jeiRemove] 398 removed items registered`; the row's
+    "+22" expectation is stale (rewrite pass).
+  - SQ-PS15-16 PASS: the look text says "mulberry leaves"; the override uses `upgrade_aquatic:river_leaves` (wording).
+
+Verdicts (latest per id; RES `perf/runs/r1210s1/sNN_res`; `perf/runs/r1210s1/final_verdicts.json`):
+
+| ID | Result | Evidence |
+|---|---|---|
+| SQ-LGM-01, -10, SQ-ENC-01, -02, SQ-LBS-00, -03, -04, SQ-PF-03, SQ-PJL-01, SQ-FN-01, -04, SQ-TI-01, SQ-LE-00, SQ-MDP-14, -16, SQ-VP-00, SQ-RDX-03, SQ-EFB-00, SQ-EFB-17, SQ-BBQ-04, -06, -07, -10, SQ-BBQ2-01 | PASS | checks, looks filled from text |
+| SQ-CS-01, -04, SQ-CUP-01, SQ-PST-01, -08, SQ-PRI-02, SQ-BREED-02, SQ-VTD8-01, SQ-CDS-02, SQ-HH-228, -448 | PASS | CS-04 spring/summer 1.289 |
+| SQ-PS15-16, -24, -30, SQ-RPS-01, SQ-RDB-02, SQ-PROC-01, -10, SQ-PWG-98, SQ-VTD9-01, SQ-SALT2-19, SQ-CCO-08, SQ-CDV-03, SQ-MT-01, SQ-OXD-01, SQ-RD-01, SQ-GAP-04 rdetail half | PASS | MT-01 on the Elements toml |
+| SQ-HH-218 | FAIL | water bucket on a trough: PASS, Tank 8, bucket kept; bottle half fine (hearth-and-harvest #16) |
+| SQ-HH-1300 | FAIL | Tempting on bot1, cow goals 0, 13.87 blocks away (hearth-and-harvest #17) |
+| SQ-MDP-17, SQ-GAP-04, SQ-GLD-03 | BATCH-FAULT | above; MDP-17 and GAP-04 fixed, need a rerun |
+| SQ-EF-02, SQ-EF-06, SQ-META31-04 | LOOK | owner: text halves pass (EF-06 sample 1 castle, kept); tp / client look needed |
+| SQ-PTH-25c, SQ-PTH-07 | deferred | owner wrap-up |
+
+Totals (60 ids): PASS 50, FAIL 2, BATCH-FAULT 3, LOOK 3 (owner), deferred 2. Write-back: 56 TODO rows logged, `S+` on
+30 rows whose every server id now has a latest PASS; new rows hearth-and-harvest #16, #17. 17:20 released.

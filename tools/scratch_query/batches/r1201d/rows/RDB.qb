@@ -24,7 +24,7 @@
 @pass Same recipe ids (270, 267 in the 2026-11-19 pack dump), same loot tables and items; tag members equal except the intended differences: baseline-only `rusticdelight:raw_cooked_eggs` entries, `powergrid:affected_by_lamp` rustic crops and `diet_log_foods` entries (plan_ready_now_1123.md); now-only the Rustic crates in `creativecompat:burn/to_ash` (12, owner R7) and all eight Rustic coffees in `creativecompat:physics/family/food`, none in `creativecompat:physics/family/container` (R8; owner, 2026-11-28); entries of the pack tag families `creativecompat:physics/*`, `creativedelight:flavorable/*` and `blockrunner:surface/*` (newer than the baseline) on either side
 @fails Diff names the file; check its `bake_manifest.json` rules
 @from batches/r1113/c4_a.qb
-@reviewed 2026-11-28
+@reviewed 2026-12-10
 # rewritten 2026-11-26 (r1126q writer-5): r1120nv's compare exited 1 on two intended tag changes (the baseline is the instance's older dump, taken before D19's egg tag and Power Grid's lamp tag). The new shell steps count the three bake-owned kinds SAME and allow only those two baseline-only tag groups
 shell rm -rf rdb_base && cp -r kubejs/exported rdb_base && echo "baseline copied: $(grep -c '^rusticdelight:' rdb_base/recipes/all.csv) rusticdelight recipes"
 > dumpall

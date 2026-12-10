@@ -856,7 +856,7 @@ reject (Unknown (item|block|block type|entity)|Incorrect argument for command|Un
 @jars creativecommon creativedelight creativeworldgen
 @sources feature_writeup/plan_creative_delight.md
 @tier T2
-@reviewed 2026-11-20
+@reviewed 2026-12-10
 @from batches/r1103/sA_2.qb
 # r1120nv fix (2026-11-20): golden stews removed 2026-11-10 (golden_food.md 0); honey stacks to 16; fresh bot so no diet effects
 > execute unless entity @e[type=minecraft:marker,tag=sahome] run summon minecraft:marker ~ ~ ~ {Tags:["sahome"]}

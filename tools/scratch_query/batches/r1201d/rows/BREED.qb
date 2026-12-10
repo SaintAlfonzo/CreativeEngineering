@@ -31,7 +31,7 @@ look rows in breeding_audit.md 3 and 4 (maned wolf, duck, goose, crab, toretoise
 @commands after the Creative Compat and Creative Delight jars are installed: `/reload`, then `/dumptags item,block`; JEI, Just Enough Breeding pages
 @pass `#minecraft:flowers` items have no `wild_` item, no `botania:special_flowers` member, no flower crown or leaf pile; block flowers hold `wild_onions`, `wild_carrots`, `wild_potatoes` and no other `wild_`; `blueprint:pig_food` 3 items, `cat_food` and `ocelot_food` 2; no `alexmobs:bison_breedables`; JEI shows breeding pages for duck, goose, BB grizzly bear, both Fungi cows and the Cozy cat; latest.log has `[jei] Just Enough Breeding: 6 extra breeding page(s)`
 @fails wild list: `flower_tags.js` / `animal_tags.js` regex; page missing: entity id in `BreedingPagesJEI`
-@reviewed 2026-11-26
+@reviewed 2026-12-10
 @from batches/r1113/c4_a.qb
 > cdevtest tag item minecraft:flowers
 > cdevtest tag block minecraft:flowers

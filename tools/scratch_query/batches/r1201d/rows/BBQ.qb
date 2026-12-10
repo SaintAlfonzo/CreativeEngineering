@@ -9,7 +9,7 @@
 @@date 2026-11-01
 @@jars creativedelight
 @@sources feature_writeup/barbeques_delight.md
-@@code development/creativeDelight/members/barbeques development/creativeDelight/src/main/resources/kubejs_startup/barbequesdelight kubejs/data/creativedelight/kubejs/barbequesdelight development/creativeDelight/src/main/java/com/SaintAlfonzo/creativedelight/food development/creativeDelight/src/main/java/com/SaintAlfonzo/creativedelight/CDConfig.java development/creativeDelight/src/main/resources/kubejs_startup/creativedelight kubejs/data/creativedelight/kubejs/_core kubejs/data/creativedelight/kubejs/creativedelight development/creativeCommon/src/main/resources/kubejs_startup/creativecommon kubejs/data/creativecommon/kubejs/_lib development/creativeDelight/src/main/java/com/SaintAlfonzo/creativedelight/campfire development/creativeDelight/src/main/java/com/SaintAlfonzo/creativedelight/mixin/minecraft/CampfireRainMixin.java development/creativeDelight/src/main/resources/creativedelight.mixins.json kubejs/data/creativecompat/kubejs/tags/blocktags.js kubejs/data/creativecompat/kubejs/tags/passthrough_tags.js
+@@code development/creativeDelight/members/barbeques development/creativeDelight/src/main/resources/kubejs_startup/barbequesdelight kubejs/data/creativedelight/kubejs/barbequesdelight development/creativeDelight/src/main/java/com/SaintAlfonzo/creativedelight/food development/creativeDelight/src/main/java/com/SaintAlfonzo/creativedelight/CDConfig.java development/creativeDelight/src/main/resources/kubejs_startup/creativedelight kubejs/data/creativedelight/kubejs/_core kubejs/data/creativedelight/kubejs/creativedelight development/creativeCommon/src/main/resources/kubejs_startup/creativecommon kubejs/data/creativecommon/kubejs/_lib development/creativeDelight/src/main/java/com/SaintAlfonzo/creativedelight/campfire development/creativeDelight/src/main/java/com/SaintAlfonzo/creativedelight/mixin/minecraft/CampfireRainMixin.java development/creativeDelight/src/main/resources/creativedelight.mixins.json kubejs/data/creativecompat/kubejs/tags/blocktags.js kubejs/data/creativeelements/kubejs/tags/passthrough_tags.js
 @@owns development/creativeCommon/src/main/resources/kubejs_startup/creativecommon/func/neoCraftHelper.js
 @@text
 @@text Needs the Creative Delight jar with the `backportedBarbeques` member (built 2026-11-01) and the Creative Common jar with the
@@ -95,7 +95,7 @@ reject \[cdevtest\] verb=\S+ .*error=
 @pass raw 25 %, cooked 50 %, burnt 25 %, wrap 50 %, sandwich 75 %, bibimbap 100 %; the seasonings and blocks have no row
 @fails CD startup `barbequesdelight/compost.js` not in the jar
 @from batches/r1102b/s3_A.qb
-@reviewed 2026-11-20
+@reviewed 2026-12-10
 > dumpcompost
 waitlog Dumped compost table 300
 shell python3 -I $INST/tools/scratch_query/dumpq.py compost barbequesdelight:raw_beef_skewer=0.25 barbequesdelight:grilled_beef_skewer=0.5 barbequesdelight:burnt_skewer=0.25 barbequesdelight:kebab_wrap=0.5 barbequesdelight:kebab_sandwich=0.75 barbequesdelight:bibimbap=1 barbequesdelight:chili_powder=absent barbequesdelight:barbeque_sauce=absent barbequesdelight:grill=absent barbequesdelight:basin=absent barbequesdelight:tray=absent
@@ -158,7 +158,7 @@ reject \[cdevtest\] verb=\S+ .*error=
 @pass flip allowed at 160; Cooked Beef Skewer at 320; the unflipped one becomes Burnt Skewer at 640; the burnt entry's Time keeps counting between reads (after the B1 fix) and no block update spam
 @fails tick order; entry time not saved
 @from batches/r1102b/s3_A.qb
-@reviewed 2026-11-26
+@reviewed 2026-12-10
 # r1120lr batch fault: lane z 500 was not loaded; the row loads its own chunks
 > forceload add 208 496 232 506
 # r1126q2a (judge-2a1): the skewer entry fell back to Time 0 after the 2nd read (a cold grill erases progress, B5b): rain on a fresh world douses the grill (gotchas: fresh world can start in rain); clear it and wait
@@ -194,7 +194,7 @@ look the two last reads (20 ticks apart) are the same burnt entry; no block-upda
 @pass right-click seasoning does nothing on the grill or the cutting board (use retired, BBQ-28), seasonings stack to 64; the shapeless craft gives the "Chili Flavored" skewer and the grilled one keeps the prefix
 @fails shapeless season recipes missing (seasoning framework fold, barbeques_delight.md 4.5); member `GrillBlock` still handling the click
 @from batches/r1102b/s3_A.qb
-@reviewed 2026-11-26
+@reviewed 2026-12-10
 # r1120lr batch fault: lane z 500 was not loaded; the row loads its own chunks
 > forceload add 208 496 232 506
 sleep 3

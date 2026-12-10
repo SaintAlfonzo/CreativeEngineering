@@ -211,6 +211,9 @@ the removed `feature_writeup/testing/scratch_queue.md` under "World groups" (git
 - The driver loop claims RUNNER.md itself: `drive start` refuses while RUNNER.md says running, so set it idle first (the runner re-claims after), then `drive resume` (r1209ff).
 - `tools/scratch_query/qclient_list.py PLAN GAME RESDIR [--skip-pair] [--pid]` (new, r1209ff) runs one `qrun.py client` per batch line of a plan file against one serving capture client; it stops when the client pid is gone or the driver answers "not serving" (the cdev_channel dir outlives a dead client). Pair batches (`srv>` lines) are skipped with `--skip-pair` and need the client's own server (r1209ff).
 
+- `qrun.py drive stop RUN` while a step is booting ends that step `failed: server not ready in 600 s` within
+  seconds: the stop flag cuts the boot wait. Not a boot fault; the step stays resumable (r1210s1).
+
 ## Configs and /reload
 
 - Live toml edits are not picked up on scratch servers: the Forge config watcher thread is parked in ModernFix's
@@ -309,6 +312,12 @@ the removed `feature_writeup/testing/scratch_queue.md` under "World groups" (git
 - Rows' `$OUT` is unset in the row shell: a stamp written to `$OUT/...` lands cwd-relative; take the path from the row's own prep or a literal run dir (r1209ff SQ-CM-44).
 - Block-entity ids differ from block ids: `vinery:storage` for the Vinery storage blocks, `another_furniture:planter_box` for planter boxes; a `data get` or `expect` on the block id finds nothing (r1209ff).
 - Capture-driver `look`: the string is "x y z" (a JSON array gives "bad step: null"); the driver adds +0.5 to `at` y and doubles an x.5, so give whole-block x/z and an eye y a block clear of the platform (102.6 on a y 101 platform), not the block top; worth a lint (r1209ff, generators-and-tests #61).
+- Since the Creative Elements split (de498278c, 2026-12-06) the `[fleet_footed]`, `[boat_friction]`, `[shrapnel]`,
+  `[item_physics]`, `[surface]`, `[melting]`, `[debug]`, `[mixins]` sections live in `creativeelements-common.toml`.
+  A boot-1 `@@prep toml creativecompat-common.toml ...` still works (MovedKeys copies the sections into the new file at
+  that boot); a read or a mid-run `qrun.py toml` of the Compat file does not. Tags (`creativecompat:physics/*`,
+  `passthrough/*`) and the `CreativeCompatPass` NBT key kept their names. `@@modset port_chain` needed
+  `creativeelements-*.jar` (Creative Delight requires it; added r1210s1) (r1210s1).
 
 ## Regexes and log matching
 - (r1210u) `cdevtest count` replies `verb=count block=<id> n=N on=...`: write `verb=count .*\bn=N\b`, never

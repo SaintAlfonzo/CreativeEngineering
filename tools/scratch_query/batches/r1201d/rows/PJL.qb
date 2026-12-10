@@ -22,7 +22,7 @@
 @pass 10 jam blocks, 10 jello blocks, 10 jellos, 30 cauldrons, 22 `fd_*_jam_jar`, 5 new jars, 19 fluids; no missing model
 @fails Vintage `jam/PackJams.java`, `tools/gen_pack_jams.py` (rerun it and `port_resources.py`)
 @from batches/r1113/c2_a1.qb
-@reviewed 2026-11-20
+@reviewed 2026-12-10
 shell grep -niE "vintagedelight" logs/latest.log | grep -iE "error|exception|missing|unknown" | head -20 | cut -c1-260; true
 > cdevtest reg block ^vintagedelight:[a-z_]+_jam_block$
 > cdevtest reg block ^vintagedelight:[a-z_]+_jello_block$
