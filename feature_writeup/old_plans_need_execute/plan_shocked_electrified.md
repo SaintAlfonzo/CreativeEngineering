@@ -185,7 +185,7 @@ Each phase gets its feature writeup, test list, queue rows and changelog bullets
 
 ## 4. Open items still waiting on the owner
 
-Basic mode: no open items (R78 to R80 closed SE-19, SE-26 and SE-29 on 2026-12-09; R85 to R117 ruled and built by 2026-12-10, R114 to R117 being finished); [plan_shocked_electrified_decisions.md](../plan_shocked_electrified_decisions.md) stays empty for testing and fixes.
+Basic mode: no open items (R78 to R80 closed SE-19, SE-26 and SE-29 on 2026-12-09; R85 to R118 ruled and built by 2026-12-10); [plan_shocked_electrified_decisions.md](../plan_shocked_electrified_decisions.md) holds SE-34 (witty death message set, `electrified-blocks #11`) and otherwise stays for testing and fixes.
 S7 and every advanced version of these mechanics (R62 to R67, SE-5, SE-13 to SE-18, SE-20 to SE-23) are pinned to the
 advanced mode build (owner, 2026-12-05): [energy_advanced.md](../energy_advanced.md) section 6 step A10 and
 [plan_energy_advanced_decisions.md](../plan_energy_advanced_decisions.md).
@@ -234,3 +234,4 @@ S1 `effects #29`, S2 `effects #30`, S2b `effects #31`, S3 `electrified-blocks #1
 - 2026-12-10: R113 (ceramics) ruled; insulated materials CSV and scan regenerated.
 - 2026-12-10: line collisions built (R98 to R101, R103, R105, R108, R112); line follow-ups ruled (R114 to R117).
 - 2026-12-10: unruled build calls confirmed (R118).
+- 2026-12-10: build check against the code: R85 to R118 all built (R114 to R117 in Creative Common `LineShocks`, `LineRules`, `WireHold`); jars current; S1, S3, S6 rows to Testing. `electrified-blocks #11` needs its message set ruled: SE-34.

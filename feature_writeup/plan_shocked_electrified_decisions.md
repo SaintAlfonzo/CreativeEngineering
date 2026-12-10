@@ -12,6 +12,22 @@ becomes a ruling in the plan and leaves this file. Every recommendation is an ag
 SE-19, SE-26 and SE-29 were answered 2026-12-09 (R78 to R80 in the plan). Empty again since 2026-12-09: SE-31 to SE-33 answered (R100 to R105 in the plan). The SE-31 breakdown below stays as
 the build reference for the line collisions; the file stays for questions from testing and fixes.
 
+### SE-34 witty electricity death messages (`electrified-blocks #11`, completes R112)
+
+Opened 2026-12-10 by the build agent: the row needs the message set and how a message is picked; neither is ruled.
+
+- **rec:** each electric death cause (row or pylon, wire, line, shock-blamed fall) gets 4 to 6 variants, one picked at
+  random per death (server side, a lang key per variant, each with its "while fighting" form); the plain default stays
+  as one of the variants. Draft set for the owner to strike or reword:
+  - "%1$s was electrocuted" (default kept), "%1$s found out what the sparks were for", "%1$s became a conductor",
+    "%1$s completed the circuit", "%1$s took the path of least resistance", "%1$s was grounded permanently".
+  - Lines: "%1$s discovered the dangers of electricity" (R108, kept), "%1$s caught a live one",
+    "%1$s went fishing for volts".
+  - Blamed falls: "%1$s was shocked off a ledge", "%1$s let go of the wire the hard way".
+- **alt:** one fixed witty message per cause, no random pick.
+
+Answer:
+
 ### SE-31 line collisions: breakdown
 
 What counts as a line, and its two ends (server side; the client only draws the sag):
