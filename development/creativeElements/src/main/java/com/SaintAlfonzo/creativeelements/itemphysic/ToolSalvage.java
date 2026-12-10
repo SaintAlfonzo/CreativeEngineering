@@ -85,6 +85,19 @@ public final class ToolSalvage {
 		return out;
 	}
 
+	/** JEI (BurnRows): the fire transform kind of a tool, and its material {item or null, units} and nugget. */
+	public static ItemFireBurn.Kind kindOf(ItemStack stack) {
+		return kind(stack, ForgeRegistries.ITEMS.getKey(stack.getItem()));
+	}
+
+	public static Object[] materialOf(Level level, Item tool) {
+		return material(level, tool);
+	}
+
+	public static Item nuggetOf(Item material) {
+		return material == null ? null : nugget(material);
+	}
+
 	/** {material item or null, unit count}: from the crafting recipe, else the tier's repair item and the class count. */
 	private static Object[] material(Level level, Item tool) {
 		RecipeManager rm = level.getRecipeManager();

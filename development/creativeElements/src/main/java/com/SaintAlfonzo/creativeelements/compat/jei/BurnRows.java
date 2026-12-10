@@ -9,6 +9,8 @@ import java.util.Map;
 import java.util.Objects;
 
 import com.SaintAlfonzo.creativeelements.itemphysic.ItemBurnTransform;
+import com.SaintAlfonzo.creativeelements.itemphysic.ItemFireBurn;
+import com.SaintAlfonzo.creativeelements.itemphysic.ToolSalvage;
 import com.SaintAlfonzo.creativeelements.itemphysic.ItemPhysicSplit;
 import com.electronwill.nightconfig.core.file.CommentedFileConfig;
 import com.google.gson.JsonArray;
@@ -16,13 +18,20 @@ import com.google.gson.JsonObject;
 
 import net.minecraft.resources.ResourceLocation;
 import net.minecraft.world.item.Item;
+import net.minecraft.world.item.BlockItem;
 import net.minecraft.world.item.ItemStack;
+import net.minecraft.world.item.Items;
+import net.minecraft.world.item.PotionItem;
+import net.minecraft.world.level.Level;
+import net.minecraft.world.level.block.BeaconBeamBlock;
 import net.minecraftforge.fml.ModList;
 import net.minecraftforge.fml.loading.FMLPaths;
 import net.minecraftforge.registries.ForgeRegistries;
 
 /**
- * Burning tab: what a dropped item leaves behind when fire or lava destroys it ({@link ItemBurnTransform} REPLACE rules,
+ * Burning tab: what a dropped item leaves behind when fire or lava destroys it: the built-in kinds of
+ * {@link ItemFireBurn} (drinks, glass, bowl foods, coral, end products, tool salvage; item-physics #16, #12), the
+ * {@link ItemBurnTransform} REPLACE rules
  * set by kubejs/startup_scripts/func/item_physics.js {@code burnReplace}; the burnExplode rules are not shown), plus
  * which items survive fire or lava ({@link ItemPhysicSplit} tags) and Supplementaries' ash from burned blocks.
  *
@@ -35,6 +44,7 @@ public final class BurnRows {
 
 	public static List<JsonObject> rows() {
 		List<JsonObject> rows = new ArrayList<>();
+		rows.addAll(builtInRows());
 		rows.addAll(transformRows());
 		rows.addAll(survivalRows());
 		JsonObject ash = ashRow();
@@ -54,6 +64,8 @@ public final class BurnRows {
 			ItemStack stack = new ItemStack(item);
 			ItemBurnTransform.Rule rule = ItemBurnTransform.ruleFor(stack);
 			if (rule == null || rule.kind != ItemBurnTransform.Kind.REPLACE) continue;
+			ItemFireBurn.Kind built = ItemFireBurn.kind(stack);
+			if (built != ItemFireBurn.Kind.NONE && built != ItemFireBurn.Kind.RULE) continue;   // a built-in row shows it
 			// null = no pack rule: ItemPhysic's own list decides, and the pack's config burns everything (blacklist, empty)
 			boolean fire = !Boolean.FALSE.equals(ItemPhysicSplit.burnDecision(stack, false));
 			boolean lava = !Boolean.FALSE.equals(ItemPhysicSplit.burnDecision(stack, true));
@@ -90,6 +102,175 @@ public final class BurnRows {
 			rows.add(row(List.of(input), action, List.of(output), notes, false));
 		}
 		return rows;
+	}
+
+	// ------------------------------------------------------------------------------------------------------------
+	// Built-in fire transforms (ItemFireBurn, ToolSalvage; item_physics.md 2.3): drinks, glass paths, bowl foods, coral,
+	// end products, tool salvage. One row per kind, product and delay.
+
+	/** Items of one built-in row: kind, product key (container, shard, dead coral, material) and fire delay. */
+	private record Built(ItemFireBurn.Kind kind, String product, int delay) {}
+
+	private static List<JsonObject> builtInRows() {
+		Map<Built, List<ItemStack>> groups = new LinkedHashMap<>();
+		Level level = clientLevel();
+		for (Item item : ForgeRegistries.ITEMS) {
+			ItemStack stack = new ItemStack(item);
+			ItemFireBurn.Kind kind;
+			try {
+				kind = ItemFireBurn.kind(stack);
+			} catch (RuntimeException e) {
+				continue;
+			}
+			if (kind == ItemFireBurn.Kind.NONE || kind == ItemFireBurn.Kind.RULE) continue;
+			String product = "";
+			if (kind == ItemFireBurn.Kind.DRINK) {
+				ItemStack c = stack.getCraftingRemainingItem();
+				if (c.isEmpty() && item instanceof PotionItem) c = new ItemStack(Items.GLASS_BOTTLE);
+				product = c.isEmpty() ? "" : String.valueOf(ForgeRegistries.ITEMS.getKey(c.getItem()));
+			} else if (kind == ItemFireBurn.Kind.GLASS_BLOCK || kind == ItemFireBurn.Kind.GLASS_PANE) {
+				product = shardOf(stack);
+			} else if (kind == ItemFireBurn.Kind.CORAL) {
+				product = String.valueOf(ForgeRegistries.ITEMS.getKey(item));
+			} else if (kind == ItemFireBurn.Kind.TOOL_SALVAGE || kind == ItemFireBurn.Kind.TOOL_DIAMOND) {
+				Object[] mat = level == null ? null : ToolSalvage.materialOf(level, item);
+				if (mat == null || mat[0] == null) continue;
+				product = ForgeRegistries.ITEMS.getKey((Item) mat[0]) + "|" + mat[1];
+			}
+			int delay = ItemFireBurn.delayTicks(stack, kind);
+			groups.computeIfAbsent(new Built(kind, product, delay), k -> new ArrayList<>()).add(stack);
+		}
+		List<JsonObject> rows = new ArrayList<>();
+		for (Map.Entry<Built, List<ItemStack>> entry : groups.entrySet()) {
+			JsonObject row = builtRow(entry.getKey(), entry.getValue());
+			if (row != null) rows.add(row);
+		}
+		return rows;
+	}
+
+	private static JsonObject builtRow(Built b, List<ItemStack> stacks) {
+		List<String> ids = new ArrayList<>();
+		for (ItemStack s : stacks) ids.add(String.valueOf(ForgeRegistries.ITEMS.getKey(s.getItem())));
+		JsonObject input = new JsonObject();
+		input.add("items", array(ids));
+		JsonObject fire = ing("block", "minecraft:fire", "Open fire");
+		String after = b.delay > 0 ? "After " + seconds(b.delay) + " in fire" : "In fire";
+		String lava = ItemFireBurn.lavaDestroys(b.kind) ? "Lava destroys it at once, nothing left." : null;
+		List<JsonObject> out = new ArrayList<>();
+		List<String> notes = new ArrayList<>();
+		ItemFireBurn.Kind k = b.kind;
+		// if-chains, not enum switches (ItemPhysicSplit F1)
+		if (k == ItemFireBurn.Kind.END_PRODUCT) {
+			out.add(input.deepCopy());
+			notes.add("The last product of a burn: survives open fire.");
+		} else if (k == ItemFireBurn.Kind.DRINK) {
+			if (b.product.isEmpty()) out.add(ing("block", "minecraft:fire", "Nothing left"));
+			else out.add(ing("item", b.product, "The empty container"));
+			notes.add(after + ": leaves its empty container.");
+		} else if (k == ItemFireBurn.Kind.BURST) {
+			out.add(withLabel(input.deepCopy(), "Bursts where it lies"));
+			notes.add(after + ": bursts, applying its splash or cloud.");
+		} else if (k == ItemFireBurn.Kind.POP) {
+			out.add(ing("block", "minecraft:fire", "Pops with a hiss; nothing left"));
+			notes.add(after + ": pops with a hiss, nothing left.");
+		} else if (k == ItemFireBurn.Kind.GLASS_BLOCK || k == ItemFireBurn.Kind.GLASS_PANE) {
+			boolean pane = k == ItemFireBurn.Kind.GLASS_PANE;
+			double dirty = configDirtyChance();
+			JsonObject d = ing("item", pane ? "quark:dirty_glass_pane" : "quark:dirty_glass", "Same count");
+			d.addProperty("chance", dirty);
+			JsonObject sh = ing("item", b.product, pane ? "0 to 2 per pane" : "1 to 4 per block");
+			sh.addProperty("chance", 1.0 - dirty);
+			out.add(d);
+			out.add(sh);
+			notes.add(after + ": dirty glass or shards, rolled once per stack.");
+		} else if (k == ItemFireBurn.Kind.DIRTY_GLASS || k == ItemFireBurn.Kind.DIRTY_PANE) {
+			out.add(ing("item", "quark:dirty_shard", k == ItemFireBurn.Kind.DIRTY_PANE ? "0 to 2 each" : "1 to 4 each"));
+			notes.add(after + ": breaks into dirty shards.");
+		} else if (k == ItemFireBurn.Kind.SHARD) {
+			out.add(ing("item", "quark:dirty_shard", "1 each"));
+			notes.add(after + ": turns into dirty shards.");
+		} else if (k == ItemFireBurn.Kind.GLASS_CONTAINER) {
+			out.add(ing("item", "quark:clear_shard", "0 to 2 each"));
+			notes.add(after + ": breaks into clear shards.");
+		} else if (k == ItemFireBurn.Kind.BOWL_FOOD) {
+			out.add(ing("item", "supplementaries:ash", "1 to 2 each; no bowl"));
+			notes.add(after + ": burns to ash, bowl and all.");
+		} else if (k == ItemFireBurn.Kind.CORAL) {
+			String id = b.product;
+			int colon = id.indexOf(':');
+			out.add(ing("item", id.substring(0, colon + 1) + "dead_" + id.substring(colon + 1), "Its dead form"));
+			notes.add("In fire: dies, and the dead form survives fire.");
+		} else if (k == ItemFireBurn.Kind.TOOL_WOOD) {
+			JsonObject ash = ing("item", "supplementaries:ash", "Per tool");
+			ash.addProperty("chance", configDouble("woodToolAshChance", 0.25));
+			out.add(ash);
+			notes.add(after + ": a wooden tool burns, sometimes leaving ash.");
+		} else if (k == ItemFireBurn.Kind.TOOL_SALVAGE || k == ItemFireBurn.Kind.TOOL_DIAMOND) {
+			String[] mat = b.product.split("\\|");
+			int units = Integer.parseInt(mat[1]);
+			JsonObject m = ing("item", mat[0], "Full durability: " + units + "; less as it wears");
+			m.addProperty("count", units);
+			out.add(m);
+			Item nugget = ToolSalvage.nuggetOf(ForgeRegistries.ITEMS.getValue(new ResourceLocation(mat[0])));
+			if (nugget != null) out.add(ing("item", String.valueOf(ForgeRegistries.ITEMS.getKey(nugget)), "Below 1/3 durability: 1 to 3"));
+			if (k == ItemFireBurn.Kind.TOOL_DIAMOND) {
+				notes.add("Survives open fire.");
+				notes.add("Lava salvages it into its material, no ash.");
+				return row(List.of(input), ing("fluid", "minecraft:lava", "Lava"), out, notes, false);
+			}
+			JsonObject ash = ing("item", "supplementaries:ash", "Per tool");
+			ash.addProperty("chance", configDouble("salvageAshChance", 0.1));
+			out.add(ash);
+			notes.add("In fire: salvaged into its crafting material by durability.");
+		} else {
+			return null;
+		}
+		if (lava != null) notes.add(lava);
+		return row(List.of(input), fire, out, notes, false);
+	}
+
+	private static JsonObject withLabel(JsonObject o, String label) {
+		o.addProperty("label", label);
+		return o;
+	}
+
+	private static String seconds(int ticks) {
+		double s = ticks / 20.0;
+		return (s == Math.floor(s) ? String.valueOf((int) s) : String.valueOf(s)) + " s";
+	}
+
+	/** Clear shard, or Quark's colored shard of stained glass (ItemFireBurn.shardFor). */
+	private static String shardOf(ItemStack stack) {
+		if (stack.getItem() instanceof BlockItem bi && bi.getBlock() instanceof BeaconBeamBlock beam) {
+			String colored = "quark:" + beam.getColor().getName() + "_shard";
+			if (ForgeRegistries.ITEMS.containsKey(new ResourceLocation(colored))) return colored;
+		}
+		return "quark:clear_shard";
+	}
+
+	private static double configDirtyChance() {
+		return configDouble("glassDirtyChance", 0.5);
+	}
+
+	private static double configDouble(String key, double fallback) {
+		try {
+			var cfg = com.SaintAlfonzo.creativeelements.ElementsConfig.ITEM_PHYSICS;
+			if (key.equals("glassDirtyChance")) return cfg.glassDirtyChance.get();
+			if (key.equals("woodToolAshChance")) return cfg.woodToolAshChance.get();
+			if (key.equals("salvageAshChance")) return cfg.salvageAshChance.get();
+		} catch (RuntimeException e) {
+			// config not loaded
+		}
+		return fallback;
+	}
+
+	/** The client's level (JEI builds rows after joining a world), for the crafting recipes tool salvage reads. */
+	private static Level clientLevel() {
+		try {
+			return net.minecraft.client.Minecraft.getInstance().level;
+		} catch (Throwable t) {
+			return null;
+		}
 	}
 
 	// ------------------------------------------------------------------------------------------------------------

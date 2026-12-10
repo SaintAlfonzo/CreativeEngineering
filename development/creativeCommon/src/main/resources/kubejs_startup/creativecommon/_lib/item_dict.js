@@ -13044,6 +13044,7 @@ i.canned_tropical_fish     = 'canned_goods:canned_tropical_fish';
 i.crushed_empty_can        = 'canned_goods:crushed_empty_can';
 i.empty_can                = 'canned_goods:empty_can';
 i.hot_hot_hotpot           = 'canned_goods:hot_hot_hotpot';
+i.mini_fizz                = 'canned_goods:mini_fizz';
 i.oculemonade              = 'canned_goods:oculemonade';
 i.reef_cola                = 'canned_goods:reef_cola';
 i.soda                     = 'canned_goods:soda';

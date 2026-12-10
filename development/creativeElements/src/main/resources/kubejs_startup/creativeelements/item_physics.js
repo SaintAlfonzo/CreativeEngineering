@@ -162,7 +162,7 @@ console.log('Item Physics (fire/lava split) starting')
 
 	// glass, drinks, bowl foods, coral and tools are built in (ItemFireBurn); delays in config [item_physics]
 	api.burnReplace(global.item.tankard, global.item.ash, 1.0, true)   // empty tankard -> ash (after woodDelay)
-	api.burnPop(global.item.soda, global.item.reef_cola, global.item.oculemonade)   // canned sodas pop
+	api.burnPop(global.item.soda, global.item.reef_cola, global.item.oculemonade, global.item.mini_fizz)   // canned sodas pop
 	api.burnReplace('#creativecompat:burn/to_ash', global.item.ash, 0.25, true) // wood -> ~1-in-4 ash per plank/log
 
 	api.burnExplode(global.item.tnt,          2.0, 1.0, true)   // shrapnel — see CEConfig.Shrapnel
