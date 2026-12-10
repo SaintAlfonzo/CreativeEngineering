@@ -20,6 +20,13 @@
   - Lava Swimmer (was Lava Vision) lets you swim in lava as in water and grants fire and lava immunity.
   - Fire-immune mobs swim in lava like water; blazes, small magma cubes, warped toads, straddlers, stradpoles, soul vultures, crimson mosquitoes and warped moscos stand on it.
 - **Removed:** Create: Dreams & Desires gilded rose tools and the excavation drill.
+- **Changed:** Dropped items by material:
+  - Ghast tears, phantom membranes, ectoplasm, souls, pixie dust, mana powder and string, life essence, phantom ink, ethereal saffron and warp dust rest on water and survive fire and lava.
+  - Clouds rest on water and burn; bottled clouds act like water bottles.
+  - About 350 more modded items have a material: paper, cloth and hats rest on water, metal parts and tools sink and survive fire, bottled fluids act like bottles [sank and burned, or followed their mod].
+  - Placeholder, icon and dummy items and the Yuushya modelling templates are hidden from JEI.
+- **Fixed:** Dedicated servers failed to start with the pack's world physics mod.
+- **Removed:** Dimensional Paintings and Witch Mobility; their items and brooms are gone from worlds.
 
 ## Copper and Iron Aging <!-- icon: create:fluid_pipe -->
 

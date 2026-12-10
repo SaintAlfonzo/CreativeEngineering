@@ -410,7 +410,6 @@ Mods are matched by **mod id**, so updating a mod to a new version needs no edit
 | both | Pretty Rain | `particlerain` | `Pretty Rain-1.19.2-Forge-1.1.1.jar` | Rain/snow/fog particles; no channel, but registers particle types (synced registry), so a server without it strips them and the client crashes on `particlerain:rain` when it rains (2026-10-27). Requires Cloth Config. Creative Common's PrettyRainSeasonMixin is in the mixin config's client list |
 | both | Cycle Paintings | `cyclepaintings` | `cyclepaintings-1.19.2-3.5.jar` | Right-click a placed painting with a painting to cycle same-size variants (sneak = backwards); server event logic only (Serilum). Cycles everything in `#minecraft:placeable`, which all the painting packs fill. Requires Collective. Added 2026-10-14 |
 | both | DarkPaintings | `darkpaintings` | `DarkPaintings-Forge-1.19.2-13.1.5.jar` | Painting variants (Forge registry, synced). Requires Bookshelf. Added 2026-10-13 |
-| both | Dimensional Paintings | `dimpaintings` | `Dimensional-Paintings-1.19.2-1.4.1.jar` | Painting items + recipes. Added 2026-10-13 |
 | both | Firefly Bush (port) | `fireflybushport` | `fireflybush-1.19.2.jar` | Firefly bush block + particles, worldgen biome modifier. Added 2026-10-13 |
 | both | Jess' Painting Collection | `paintings_pack1` | `FORGE_PaintingPack_1.19.2.jar` | Painting variants (Forge registry, synced). Added 2026-10-13 |
 | both | Fortune on Netherite | `fortuneonneterite_i_ig_z` | `fortune_on_netherite_1.1.0_forge_1.19.2.jar` | MCreator mod: blocks/items, recipes, loot table edits. Added 2026-10-13 |
@@ -427,7 +426,6 @@ Mods are matched by **mod id**, so updating a mod to a new version needs no edit
 | both | Too Many Paintings! | `toomanypaintings` | `toomanypaintings-26.08.16-1.19-forge.jar` | Painting variants (Forge registry, synced). Added 2026-10-13 |
 | both | Underground Bunkers | `underground_bunkers` | `UndergroundBunkers-1.0.4-1.19.2-1.20.4-forge.jar` | Structures only (data-only jar) Added 2026-10-13 |
 | both | Volcanic Caverns | `volcanic_caverns` | `volcanic_caverns-1.19.2-1.2.2.jar` | Worldgen: lava cavern carver + features via biome modifier. Added 2026-10-13 |
-| both | Witch Mobility | `witchmobility` | `witchmobility-1.3.2-1.19.2.jar` | Broom entities, witch armor, items (GeckoLib). Added 2026-10-13 |
 | both | Campsite Structures | `campsite_structures` | `campsite_structures-1.19.2-FORGE-1.0.3.jar` | MCreator: camper entity + camp features (features overridden to forge:none by the structure work, jar kept for CamperEntity). Added 2026-10-14 |
 | both | restApi | `restapi` | `restApi - 0.7 - 1.19.2 - Forge.jar` | Library by restonic4 (registry/sound/tool-tier helpers). Added 2026-10-14 |
 | both | Unlit Campfire | `unlitcampfire` | `unlitcampfire-forge-1.19-1.7.1.0.jar` | Campfires placed unlit / burn out; block mixins + config, Jade/TOP compat. Added 2026-10-14 |

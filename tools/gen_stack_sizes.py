@@ -35,7 +35,7 @@ ITEM_DICT = pack_paths.ITEM_DICT
 OUT = INSTANCE / 'kubejs/generation_scripts/stacks/stack_sizes.json'
 
 # Namespaces whose items_by_mod file is left over from a removed mod.
-STALE_NAMESPACES = {'refinedstorage', 'domum_ornamentum', 'tobacconistmod', 'structurize'}
+STALE_NAMESPACES = {'refinedstorage', 'domum_ornamentum', 'tobacconistmod', 'structurize', 'dimpaintings', 'witchmobility'}
 
 # --- food ------------------------------------------------------------------------------------------------------
 

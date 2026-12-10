@@ -378,7 +378,7 @@ item and block name is checked for Title Case. Sections 9 and 10 above are the o
   and a rerun on that dump writes the same `name_fixes.json` (fixes carried forward). PASSED 2026-10-20 16:05 (scratch
   client: `[name fixes] 436 names in 59 namespaces`; missing keys down to block 2, item 48, all of them names built in
   code: IE cartridges, armor trim templates, Everything Copper tools, Supplementaries chandeliers).
-- [ ] **NM-12 In game:** JEI search `witchmobility` shows "Goldenwood Broom" (was `item.witchmobility.goldenwood_broom_item`);
+- [ ] **NM-12 In game:** (Witch Mobility left the pack 2026-12-10, `mod-integration #145`: its broom check is dropped)
   `@floralench lily` shows "Lily of the Valley Bush"; WTHIT on an Upgrade Aquatic wall coral fan shows "Acan Coral
   Fan"; a sconce on a wall shows "Ender Sconce".
 
