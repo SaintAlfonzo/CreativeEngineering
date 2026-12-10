@@ -379,6 +379,51 @@ public final class UpstreamTranslator {
             recipe.add("bottle", bottle);
             out.put(honey, bytes(recipe));
         }
+
+        // vinery.md 2.9: Silk Touch on a fruiting leaf keeps its state on the item, so the moved leaf keeps fruiting
+        silkTouchKeepsFruit(out, "apple_leaves", "apples");
+        silkTouchKeepsFruit(out, "cherry_leaves", "cherries");
+    }
+
+    /**
+     * Puts a Silk Touch entry first in the leaves' alternatives: a fruiting leaf ({@code can_grow_<fruit>}) drops itself
+     * with {@code copy_state}, so the block item restores the state on placement. Plain leaves and shears fall through to
+     * upstream's entries unchanged.
+     */
+    private static void silkTouchKeepsFruit(Map<String, byte[]> out, String leaves, String fruit) {
+        String path = "data/vinery/loot_tables/blocks/" + leaves + ".json";
+        JsonObject table = out.containsKey(path) ? parseObject(out.get(path)) : null;
+        if (table == null || !table.has("pools")) {
+            Vinery.LOGGER.warn("[vinery] no loot table {} for the silk touch fruit leaves entry", path);
+            return;
+        }
+        String block = "vinery:" + leaves;
+        String canGrow = "can_grow_" + fruit;
+        for (JsonElement pool : table.getAsJsonArray("pools")) {
+            for (JsonElement entry : pool.getAsJsonObject().getAsJsonArray("entries")) {
+                JsonObject alternatives = entry.getAsJsonObject();
+                if (!alternatives.has("children")) {
+                    continue;
+                }
+                JsonArray children = alternatives.getAsJsonArray("children");
+                if (children.isEmpty() || !children.get(0).getAsJsonObject().has("name")
+                        || !block.equals(children.get(0).getAsJsonObject().get("name").getAsString())) {
+                    continue;
+                }
+                JsonObject silk = parseObject(("{\"type\":\"minecraft:item\",\"name\":\"" + block + "\",\"conditions\":["
+                        + "{\"condition\":\"minecraft:match_tool\",\"predicate\":{\"enchantments\":[{\"enchantment\":\"minecraft:silk_touch\",\"levels\":{\"min\":1}}]}},"
+                        + "{\"condition\":\"minecraft:block_state_property\",\"block\":\"" + block + "\",\"properties\":{\"" + canGrow + "\":\"true\"}}],"
+                        + "\"functions\":[{\"function\":\"minecraft:copy_state\",\"block\":\"" + block + "\",\"properties\":[\""
+                        + canGrow + "\",\"has_" + fruit + "\",\"age\"]}]}").getBytes(StandardCharsets.UTF_8));
+                JsonArray withSilk = new JsonArray();
+                withSilk.add(silk);
+                withSilk.addAll(children);
+                alternatives.add("children", withSilk);
+                out.put(path, bytes(table));
+                return;
+            }
+        }
+        Vinery.LOGGER.warn("[vinery] loot table {} has no {} entry to put the silk touch fruit leaves entry before", path, block);
     }
 
 

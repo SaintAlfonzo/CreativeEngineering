@@ -64,6 +64,7 @@ writeup's test list and here, under its family. Ids: writeup tests `PREFIX-NN`, 
 - **VJ-06** grape stomping: R on any grape juice -> 6 matching grapes + 2 wine bottles -> 2 juice, "Jump on the pot 3 times"; grape tooltip mentions the first grape; 8 pages total. | [vinery_jei.md](../vinery_jei.md)
 - **VJ-09** aging arrows: hover the first arrow -> "Aging Barrel writes NBT Year: N" (current year); hover the second -> "20 years later (320 days)". | [vinery_jei.md](../vinery_jei.md)
 - **VJ-10** aging matches real wine: take a wine fresh from a barrel -> its tooltip year equals the page's fresh-wine year. | [vinery_jei.md](../vinery_jei.md)
+- **VN-22** Fruiting leaves tooltip: a Silk Touch drop from a fruiting apple or cherry leaf shows "Fruiting leaves: keeps growing fruit when placed"; plain leaves show no such line and don't stack with it | [vinery.md](../vinery.md)
 - **VN-19** Aging: take a fresh wine and note its potency, then `/time add 1536000` (64 days) -> its tooltip potency is one level higher. | [vinery.md](../vinery.md)
 
 ## Brewin Port (alcohol)
