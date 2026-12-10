@@ -31,7 +31,7 @@ Tag namespace: `creativecompat:physics/*` and `creativecompat:burn/*` since 2026
 - **Pending:** [plan_item_physics_2.md](plan_item_physics_2.md) (rulings of 2026-11-28 to 2026-12-09, built
   2026-12-04 and 2026-12-09, all jars installed 2026-12-09): the owner's edit of the long-tail proposals in
   [item_physics_leftovers.csv](item_physics_leftovers.csv) and the overrides rerun (`item-physics #15`); tests IP-28
-  to IP-56 and the unchecked older tests (section 7). No open decisions. Findings F1 to F9 and known limits
+  to IP-57 and the unchecked older tests (section 7). No open decisions; `#15` is now outside the plan. Findings F1 to F9 and known limits
   (section 4).
 - **Home:** since 2026-12-06 the item-physics code lives in Creative Elements (split out of Creative Compat,
   [creative-elements-split](agent_notes/creative-elements-split.md)); tag ids keep the `creativecompat:` namespace.
@@ -159,7 +159,7 @@ out of fire. In lava there is no delay.
 | wooden containers: bowl, tankard | the tankard leaves ash | 1 s | |
 | drinks (potions, drink use animation) | the empty container (potion: glass bottle) | 3 s | destroyed, nothing left |
 | splash and lingering potions | burst, applying the splash or cloud | 3 s | destroyed, no burst |
-| canned sodas: soda, reef cola, oculemonade | pop with a hiss, nothing left | 3 s | destroyed |
+| canned sodas: soda, reef cola, oculemonade, mini fizz | pop with a hiss, nothing left | 3 s | destroyed |
 | bowl foods (stews, soups) | 1 to 2 ash each, no bowl (P9) | 1 s | destroyed |
 | glass blocks | 50%: dirty glass, same count; else 1 to 4 shards each (stained glass: its color) | 5 s | destroyed (P2) |
 | glass panes | 50%: dirty glass pane; else 0 to 2 shards each (P3) | 5 s | destroyed |
@@ -268,9 +268,8 @@ out of fire. In lava there is no delay.
 
 - **ItemPhysic only:** items in a hopper, on a belt or in a container are not affected; only dropped item entities.
 - **Instant rules fire on the kill:** an item that survives (lavaproof) never transforms.
-- **JEI** has no rows for the built-in fire transforms (not built, 2026-12-04), and does not list kiln recipes under
-  Create fan smoking, nor the larger fan blasting shard count (JEI shows the 1-shard recipe).
-- `canned_goods:mini_fizz` has no item dictionary entry, so it does not pop.
+- **JEI** does not list kiln recipes under Create fan smoking, nor the larger fan blasting shard count (it shows the
+  1-shard recipe). The built-in fire transforms have Burning tab rows since 2026-12-09 (`item-physics #21`).
 - Only blocks in `physics/lava_sinks` dip and rise: a glint block outside that tag (an enchanted iron block) skims
   straight away, unlike P4's wording for heavy blocks.
 - **Explosions** from burning TNT hurt entities but never break blocks.
@@ -400,6 +399,7 @@ Item physics 2 (2026-12-04). "Fire" is a fire block or a lit campfire.
 - [ ] **IP-54 Create fans and washing:** 16 glass on a belt through a fan blasting (lava behind) -> about 48 dirty shards; 16 glass panes -> 16 to 32; 16 glass through fan smoking (fire behind) -> 16 dirty glass; then through fan washing (water) -> 16 glass; dirty panes and dirty shards wash into glass panes and clear shards. Soap + dirty glass in a crafting grid -> glass. (`item-physics #17`)
 - [ ] **IP-55 Lava walkers:** summon a blaze, an Alex's Mobs warped toad, straddler and soul vulture over a lava pool -> each stands on the surface (the vulture when it lands); a ghast and a zombified piglin in lava swim. (`items/item-physics #7`)
 - [ ] **IP-56 Fan smoking kiln recipes:** stone bricks through fan smoking -> cracked stone bricks (a kiln recipe); sand -> glass, which a second pass turns into dirty glass; raw beef -> cooked beef as before. (`item-physics #17`)
+- [ ] **IP-57 JEI burn rows:** JEI uses of a water bottle, glass, a glass pane, mushroom stew, a tube coral block, an iron pickaxe and a diamond pickaxe -> Burning tab rows: bottle -> glass bottle after 3 s; glass -> dirty glass or clear shards; pane -> dirty pane or shards; stew -> ash, no bowl; coral -> dead coral; iron pickaxe -> 3 iron ingots, iron nuggets, ash chance; diamond pickaxe in lava -> 3 diamonds. A mini fizz in fire -> pops with a hiss after about 3 s. (`item-physics #21`, `#16`)
 - [ ] **IP-50 Magma cube on lava:** summon a size 0 magma cube (`{Size:0}`) and a size 1 one over a lava pool -> the small one stands and hops on the surface; the larger one swims. (`items/item-physics #7`)
 
 ## 8. History
@@ -408,6 +408,8 @@ Item physics 2 (2026-12-04). "Fire" is a fire block or a lit campfire.
   (P11, P20), lava walkers widened (P21), item damage filter (P22: cactus was not disabled before), glass in machines
   (P23, P24: furnace and blast furnace 1 dirty shard, Clayworks kiln only, Create washing, fan blasting count, fan
   smoking runs kiln recipes), NCH `kilnBaking`. Tests IP-51 to IP-56 written, IP-42 and IP-45 rewritten; none run.
+  Later the same day: JEI Burning tab rows for the built-in transforms (`item-physics #21`), mini fizz pops, the
+  Lava Swimmer tagline; the long-tail CSV (`item-physics #15`) left the plan. Test IP-57.
 - 2026-12-04: [plan_item_physics_2.md](plan_item_physics_2.md) steps A to E built and installed (Creative Compat and
   Creative Common, 2026-12-04 20:55): family rework (`item-physics #14`), timed burns, drinks and glass paths (`#16`),
   tool salvage (`#12`), glint and renamed items (`#13`), glass furnace recipes (`#17`), D&D tool removal (`#19`),
@@ -784,4 +786,4 @@ Creative Common, `effect/LavaMovement` with `LivingEntityLavaTravelMixin` on the
   (P13, P21): blazes, Alex's Mobs warped toads, straddlers, stradpoles, soul vultures, crimson mosquitoes and warped
   moscos, and magma cubes no wider than `lavaWalkerMaxWidth` (a small one). Striders walk by vanilla code; ghasts and
   the other fire-immune mobs swim.
-- The Spice of Life unlock tagline for the effect still reads "See clearly in lava".
+- The Spice of Life unlock tagline reads "Swim in lava as in water; fire and lava immunity" (2026-12-09).

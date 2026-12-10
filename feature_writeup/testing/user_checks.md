@@ -845,6 +845,7 @@ writeup's test list and here, under its family. Ids: writeup tests `PREFIX-NN`, 
 - **IP-42** Heavy blocks on lava: drop obsidian and a netherite block into lava from 2 blocks -> each dips a short way, rises and rests still on the surface. | `item-physics #14`
 - **IP-45** JEI: furnace and blast furnace pages for glass, stained glass, panes and shards give 1 dirty shard each; no smoker page takes glass; uses of dirty glass show no furnace or kiln recipe back to glass. | `item-physics #17`
 - **IP-54** JEI: Create washing shows dirty glass -> glass, dirty pane -> glass pane, dirty shard -> clear shard; the Clayworks kiln page shows glass, stained glass, panes and shards -> their dirty forms. | `item-physics #17`
+- **IP-57** JEI Burning tab: uses of a water bottle, glass, a glass pane, mushroom stew, a tube coral block, an iron pickaxe and a diamond pickaxe each show a row with the product, the fire delay and the lava note. | `item-physics #21`
 - **IP-46** JEI and creative search "gilded rose", "excavation drill" -> no gilded rose tool and no excavation drill. | `item-physics #19`
 - **IP-47** Lava Swimmer: hover the potion, splash, lingering and arrow, open the effect's JEI description -> named Lava Swimmer, description names fire and lava immunity. | `items/item-physics #7`
 - **IP-48** Lava Swimmer feel: swim in deep lava with only that effect -> moves as in water, lava fog stays clear. | `items/item-physics #7`
