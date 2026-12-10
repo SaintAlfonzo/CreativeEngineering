@@ -114,8 +114,8 @@ look the 19 World tabs right after Tipped Arrows, the four Delight tabs where th
 @fails TitlePlaques still not subscribed (mod id)
 @reviewed 2026-11-16
 > setblock 0 101 1 minecraft:chest{CustomName:'{"text":"A chest with a forty character long name"}'}
-do {"look": {"from": "0.5 102.6 -1", "at": "0.5 101.5 1.5"}}
-do {"use": true}
+do {"look": {"from": "0 102.6 -1", "at": "0 101.5 1"}}
+do {"use": "block"}
 do {"wait": "screen:ContainerScreen"}
 do {"screen_info": true, "expect": "forty character"}
 shot chest_title

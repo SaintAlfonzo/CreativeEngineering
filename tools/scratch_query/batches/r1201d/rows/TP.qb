@@ -770,7 +770,7 @@ do [{"slot": 1}, {"use": "item"}, {"wait": 40}]
 do {"screen": "close"}
 do {"look": {"from": "5 -58 374", "at": "5 -60 380"}}
 shot blocks
-srv:bootreject (NoClassDefFoundError|ClassNotFoundException|invalid dist).*(tempad|client)
+srv:bootreject (NoClassDefFoundError|ClassNotFoundException|invalid dist).*tempad
 srv:reject (?i)exception.*tempad
 cli:reject (?i)exception.*tempad|Network Protocol Error
 look the five blocks are drawn

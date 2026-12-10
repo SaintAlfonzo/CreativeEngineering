@@ -431,19 +431,19 @@ do {"cmd": "execute in minecraft:overworld run setblock 484 100 3 minecraft:blue
 do {"cmd": "execute in minecraft:overworld run setblock 486 100 3 minecraft:soul_torch", "allow_fail": true}
 do {"cmd": "execute in minecraft:overworld run setblock 488 100 3 minecraft:furnace", "allow_fail": true}
 do {"cmd": "execute in minecraft:overworld run setblock 490 100 3 brewinandchewin:keg", "allow_fail": true}
-do {"look": {"from": "482.5 101.6 5.5", "at": [482.5, 100.3, 3.5]}}
+do {"look": {"from": "482 101.6 5", "at": "482 100.3 3"}}
 do {"wait": 10}
 shot wthit_campfire
-do {"look": {"from": "484.5 101.6 5.5", "at": [484.5, 100.5, 3.5]}}
+do {"look": {"from": "484 101.6 5", "at": "484 100.5 3"}}
 do {"wait": 10}
 shot wthit_blue_ice
-do {"look": {"from": "486.5 101.6 5.5", "at": [486.5, 100.3, 3.5]}}
+do {"look": {"from": "486 101.6 5", "at": "486 100.3 3"}}
 do {"wait": 10}
 shot wthit_soul_torch
-do {"look": {"from": "488.5 101.6 5.5", "at": [488.5, 100.5, 3.5]}}
+do {"look": {"from": "488 101.6 5", "at": "488 100.5 3"}}
 do {"wait": 10}
 shot wthit_furnace
-do {"look": {"from": "490.5 101.6 5.5", "at": [490.5, 100.5, 3.5]}}
+do {"look": {"from": "490 101.6 5", "at": "490 100.5 3"}}
 do {"wait": 10}
 shot wthit_keg
 do {"macro": "clean_shot_end"}

@@ -1,0 +1,37 @@
+# SPDX-License-Identifier: GPL-3.0-only
+# Scratch run r1210c (2026-12-10): capture-client reset, run between batch lines and after every survival row
+# (r1209ff: a fall death with no respawn cascaded into later rows and crashed the client; generators-and-tests #58).
+# Setup rows, not tests. RESPAWN fails harmlessly when no death screen is open; RESET puts the player back in
+# creative on the superflat floor (feet y -60) so the fall distance resets, clears effects, inventory and loose
+# entities, fixes day and clear weather, and clears the area around the origin. fallDamage off (r1210c launch 2:
+# survival rows died of fall damage inside the row on their y 100 platforms, then the client crashed on the dead
+# player's Spice of Life screen); no planned row tests fall damage.
+
+@@section 1
+@@title r1210c capture client reset between batch lines
+@@family client/load/pack
+@@phase client
+@@date 2026-12-10
+@@reviewed 2026-12-10
+@@feature client_capture
+
+## CQ-R1210C-RESPAWN | respawn the client player if the death screen is open (setup)
+@family client/load/pack
+@group client
+do {"click_widget": "Respawn"}
+do {"wait": 40}
+
+## CQ-R1210C-RESET | creative on the floor, clean effects, inventory, day and weather (setup)
+@family client/load/pack
+@group client
+do {"screen": "close"}
+do {"cmd": "gamemode creative @s", "allow_fail": true}
+do {"cmd": "tp @s 0 -60 0", "allow_fail": true}
+do {"wait": 20}
+do {"macro": "clean_shot"}
+do {"cmd": "gamerule fallDamage false", "allow_fail": true}
+do {"cmd": "kill @e[type=!minecraft:player]", "allow_fail": true}
+do {"cmd": "fill -16 -60 -16 16 -41 16 minecraft:air", "allow_fail": true}
+do {"cmd": "fill -16 -61 -16 16 -61 16 minecraft:grass_block", "allow_fail": true}
+do {"cmd": "tp @s 0 -60 0", "allow_fail": true}
+do {"wait": 10}

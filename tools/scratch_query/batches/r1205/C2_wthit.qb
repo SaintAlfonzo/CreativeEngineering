@@ -286,16 +286,16 @@ sleep 2
 > cdevtest use 6669 100 4 held=minecraft:shears face=up stand=6669,101,6
 > cdevtest state 6666 100 4
 > cdevtest state 6669 100 4
-do {"look": {"from": "6666 102 6", "at": "6666 100 4"}}
+do {"look": {"from": "6666 103 6", "at": "6666 101 4"}}
 do {"wait": "chunks"}
 do {"wait": 20}
 do {"target": true, "expect": "minecraft:grass_block"}
 shot grass_sheared
-do {"look": {"from": "6669 102 6", "at": "6669 100 4"}}
+do {"look": {"from": "6669 103 6", "at": "6669 101 4"}}
 do {"wait": 20}
 do {"target": true, "expect": "minecraft:mycelium"}
 shot mycelium_sheared
-do {"look": {"from": "6672 102 6", "at": "6672 100 4"}}
+do {"look": {"from": "6672 103 6", "at": "6672 101 4"}}
 do {"wait": 20}
 shot grass_plain
 look the two sheared blocks show the Sheared line, the plain grass none

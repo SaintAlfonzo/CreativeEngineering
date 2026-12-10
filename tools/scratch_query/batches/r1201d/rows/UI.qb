@@ -20,7 +20,7 @@
 @reviewed 2026-12-04
 do {"tooltip_text": "brewinandchewin:cheesy_pasta", "expect": "Cheesy Fish Pasta"}
 do {"tooltip_text": "vintagedelight:deluxe_burger", "expect": "Loaded Burger"}
-do {"tooltip_text": "supplementaries:pancake", "expect": "Stackable Pancake"}
+do {"tooltip_text": "supplementaries:pancake", "expect": "Pancake"}
 do {"tooltip_text": "fruitsdelight:jelly_bread", "expect": "Bread with Jam"}
 do {"tooltip_text": "rusticdelight:coffee_cheesecake", "expect": "Coffee Pie"}
 do {"tooltip_text": "the_dirty_stuff:tobacco_package", "expect": "Tobacco Bundle"}

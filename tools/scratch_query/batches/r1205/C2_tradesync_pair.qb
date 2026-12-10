@@ -20,8 +20,8 @@
 @fails no applied line: channel `creativeengineering:trade_sync` not registered on one side (both need the new Creative Common); pages vanilla: JER read the table before the packet (order against `[jei]` lines)
 @from TSY-01 TSY-02
 srv:bootexpect \[trade sync\] built \d+ trade list\(s\)
-cli:waitlog \[trade sync\] applied the server's villager and wandering trader trades 120
-srv:expect \[trade sync\] sent \d+ trade list\(s\) to 1 player\(s\)
+cli:bootexpect \[trade sync\] applied the server's villager and wandering trader trades
+srv:bootexpect \[trade sync\] sent \d+ trade list\(s\) to 1 player\(s\)
 do {"wait": "jei"}
 do {"screen": "jei_category:jeresources:villager"}
 do {"wait": 10}

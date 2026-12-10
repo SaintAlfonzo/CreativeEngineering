@@ -348,8 +348,8 @@ do {"jump": 20}
 do {"wait": "30"}
 do {"player_motion": true}
 > gamemode creative
-expect -0\.04\b
-expect -0\.055\b
+expect is -0\.04\d*
+expect is -0\.055\d*
 look jump height on porous flesh about half (the jump READ lines: dy); no bounce after the 5-block drop (the after ticks: dy stays 0 once on ground)
 ## CQ-VH-05
 @group client, survival, 2026-11-10 Compat jar

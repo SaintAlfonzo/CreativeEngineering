@@ -54,7 +54,7 @@ shot skin_held
 > summon item_frame 12008 102 12071 {Facing:2b,Item:{id:"sophisticatedbackpacks:backpack",Count:1b,tag:{CESkin:"berry_good:sweet_berry_basket"}}}
 do {"look": {"from": "12007 102.6 12066", "at": "12007 101.5 12070"}}
 shot skin_dropped_and_frame
-do {"look": {"from": "12004 103 12068", "at": "12004 101.5 12072"}}
+do {"look": {"from": "12004 103 12069", "at": "12004 101 12072"}}
 do {"use": "block"}
 > cdevtest state 12004 101 12072
 > cdevtest be 12004 101 12072
