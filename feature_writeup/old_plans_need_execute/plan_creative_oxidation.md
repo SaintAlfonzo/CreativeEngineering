@@ -339,3 +339,4 @@ P7 (P7c needs P1's ingredient type, P7a with the jar removal in one install) -> 
 - 2026-12-09: R26 answered D3 (all of them); copper light maps to `dndecor:copper_lamp` (the member's art is upstream's `lamps/copper_lit`). No open decisions.
 - 2026-12-09: D4 answered (R27); coins back as targets (R28, D5 open on the loose coin's art); adjacent textures (R29); copper metal set render `copper_family.png`.
 - 2026-12-10: D5 answered (R30, outline -0.08); Create 6 ingot, nugget, crushed copper (R31); one copper nugget (R32). No open decisions.
+- 2026-12-10: rows #148 to #151, #154, #155 closed (folded or built); #139, #141, #142, #143 closed as superseded by #147. Owner: build `performance-and-server #24` (property cache) with #147, keep `mod-integration #62` planned after it; `#106` wording confirmed.
