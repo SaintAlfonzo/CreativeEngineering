@@ -1,0 +1,108 @@
+kind,ns,path,mod_in_pack,upstream_blocks,pack_blocks,used,clean_src
+block,create,bars/copper_bars,yes,copper_bars,create:copper_bars,yes,create-1.21.1-6.0.10.jar
+block,create,bars/copper_bars_edge,yes,copper_bars,create:copper_bars,yes,create-1.21.1-6.0.10.jar
+block,create,boiler_gauge,yes,steam_engine,create:steam_engine,yes,create-1.21.1-6.0.10.jar
+block,create_connected,fluid_container_window,no,,,no,
+block,create_connected,fluid_container_window_single,no,,,no,
+block,createdeco,copper_coinstack_bottom,yes,copper_coinstack,,no,createdeco-2.1.3.jar
+block,createdeco,copper_coinstack_side,yes,copper_coinstack,,no,createdeco-2.1.3.jar
+block,createdeco,copper_coinstack_top,yes,copper_coinstack,,no,createdeco-2.1.3.jar
+block,createdeco,palettes/cage_lamp/copper_lamp,yes,blue_copper_lamp green_copper_lamp red_copper_lamp yellow_copper_lamp,createdeco:blue_copper_lamp createdeco:green_copper_lamp createdeco:red_copper_lamp createdeco:yellow_copper_lamp,yes,createdeco-2.1.3.jar
+block,createdeco,palettes/catwalks/copper_catwalk,yes,copper_catwalk,createdeco:copper_catwalk,yes,createdeco-2.1.3.jar
+block,createdeco,palettes/catwalks/copper_catwalk_connected,yes,copper_catwalk,createdeco:copper_catwalk,yes,createdeco-2.1.3.jar
+block,createdeco,palettes/catwalks/copper_catwalk_rail,yes,copper_catwalk_railing copper_catwalk_stairs,createdeco:copper_catwalk_stairs,yes,createdeco-2.1.3.jar
+block,createdeco,palettes/catwalks/copper_catwalk_stairs,yes,copper_catwalk_stairs,createdeco:copper_catwalk_stairs,yes,createdeco-2.1.3.jar
+block,createdeco,palettes/chain_link_fence/copper_chain_link,yes,copper_mesh_fence,createdeco:copper_mesh_fence,yes,createdeco-2.1.3.jar
+block,createdeco,palettes/doors/locked_copper_door_bottom,yes,locked_copper_door,createdeco:locked_copper_door,yes,createdeco-2.1.3.jar
+block,createdeco,palettes/doors/locked_copper_door_top,yes,locked_copper_door,createdeco:locked_copper_door,yes,createdeco-2.1.3.jar
+block,createdeco,palettes/hull/copper_hull_front,yes,copper_hull,createdeco:copper_hull,yes,createdeco-2.1.3.jar
+block,createdeco,palettes/hull/copper_hull_side,yes,copper_hull,createdeco:copper_hull,yes,createdeco-2.1.3.jar
+block,createdeco,palettes/metal_bars/copper_bars,yes,copper_bars copper_bars_overlay,createdeco:copper_bars createdeco:copper_bars_overlay,yes,createdeco-2.1.3.jar
+block,createdeco,palettes/metal_bars/copper_bars_overlay,yes,copper_bars_overlay,createdeco:copper_bars_overlay,yes,createdeco-2.1.3.jar
+block,createdeco,palettes/sheet_metal/copper_sheet_metal,yes,copper_mesh_fence copper_sheet_metal,createdeco:copper_mesh_fence createdeco:copper_sheet_metal,yes,createdeco-2.1.3.jar
+block,createdeco,palettes/sheet_metal/copper_sheet_metal_connected,yes,copper_mesh_fence copper_sheet_metal,createdeco:copper_mesh_fence createdeco:copper_sheet_metal,yes,createdeco-2.1.3.jar
+block,createdeco,palettes/sheet_metal/copper_sheet_metal_top,yes,copper_sheet_metal,createdeco:copper_sheet_metal,yes,createdeco-2.1.3.jar
+block,createdeco,palettes/support/copper_support,yes,copper_catwalk copper_support,createdeco:copper_catwalk createdeco:copper_support,yes,createdeco-2.1.3.jar
+block,createdeco,palettes/support_wedges/copper_support_wedge,yes,copper_support_wedge,,no,createdeco-2.1.3.jar
+block,createdeco,palettes/windows/copper_window,yes,copper_window copper_window_pane,,no,createdeco-2.1.3.jar
+block,createdeco,palettes/windows/copper_window_connected,yes,copper_window copper_window_pane,,no,createdeco-2.1.3.jar
+block,createdeco,palettes/windows/copper_window_end,yes,copper_window_pane,,no,createdeco-2.1.3.jar
+block,createdieselgenerators,chemical_sprayer_turret,no,,,no,
+block,createdieselgenerators,diesel_engine_base,no,,,no,
+block,createdieselgenerators,distillation_tower/distillation_tank,no,,,no,
+block,createdieselgenerators,distillation_tower/distillation_tank_connected,no,,,no,
+block,createdieselgenerators,distillation_tower/distillation_tank_pipes_connected,no,,,no,
+block,createdieselgenerators,distillation_tower/distillation_tank_top,no,,,no,
+block,createdieselgenerators,distillation_tower/distillation_tank_top_connected,no,,,no,
+block,createdieselgenerators,pumpjack_hole_base,no,,,no,
+block,createdieselgenerators,pumpjack_hole_pipe,no,,,no,
+block,dndecor,boilers/copper,yes,copper_boiler,,no,Design-n-Decor-1.21.1-2.2b.jar
+block,dndecor,boilers/copper_large,yes,copper_boiler,,no,Design-n-Decor-1.21.1-2.2b.jar
+block,dndecor,boilers/copper_medium,yes,copper_boiler,,no,Design-n-Decor-1.21.1-2.2b.jar
+block,dndecor,boilers/copper_small,yes,copper_boiler,,no,Design-n-Decor-1.21.1-2.2b.jar
+block,dndecor,bolts/copper,yes,copper_cross_bolt copper_dash_bolt copper_dot_bolt copper_flat_bolt,,no,Design-n-Decor-1.21.1-2.2b.jar
+block,dndecor,catwalks/copper_catwalk,yes,copper_catwalk,,no,Design-n-Decor-1.21.1-2.2b.jar
+block,dndecor,catwalks/copper_catwalk_bottom,yes,copper_catwalk,,no,Design-n-Decor-1.21.1-2.2b.jar
+block,dndecor,catwalks/copper_catwalk_bottom_connected,yes,copper_catwalk,,no,Design-n-Decor-1.21.1-2.2b.jar
+block,dndecor,catwalks/copper_catwalk_connected,yes,copper_catwalk,,no,Design-n-Decor-1.21.1-2.2b.jar
+block,dndecor,catwalks/copper_catwalk_inner,yes,copper_catwalk,,no,Design-n-Decor-1.21.1-2.2b.jar
+block,dndecor,catwalks/copper_catwalk_inner_connected,yes,copper_catwalk,,no,Design-n-Decor-1.21.1-2.2b.jar
+block,dndecor,catwalks/copper_catwalk_side,yes,copper_catwalk,,no,Design-n-Decor-1.21.1-2.2b.jar
+block,dndecor,frontlight/copper,yes,copper_frontlight,,no,Design-n-Decor-1.21.1-2.2b.jar
+block,dndecor,lamps/copper,yes,copper_lamp,design_decor:copper_light,yes,Design-n-Decor-1.21.1-2.2b.jar
+block,dndecor,lamps/copper_lit,yes,copper_lamp,design_decor:copper_light,yes,Design-n-Decor-1.21.1-2.2b.jar
+block,dndecor,large_chains/copper,yes,large_copper_chain,design_decor:copper_large_chain,yes,Design-n-Decor-1.21.1-2.2b.jar
+block,dndecor,sheet_metals/copper,yes,copper_sheet_metal,,no,Design-n-Decor-1.21.1-2.2b.jar
+block,dndecor,sheet_metals/copper_connected,yes,copper_sheet_metal,,no,Design-n-Decor-1.21.1-2.2b.jar
+block,dndecor,sheet_metals/copper_top,yes,copper_sheet_metal,,no,Design-n-Decor-1.21.1-2.2b.jar
+block,dndecor,sheet_metals/copper_top_connected,yes,copper_sheet_metal,,no,Design-n-Decor-1.21.1-2.2b.jar
+block,dndesires,hatch,yes,,,no,Create-DnDesire-1.19.2-1.2c.Beta Mid-Dev.jar
+block,dndesires,hatch_closed,yes,,,no,Create-DnDesire-1.19.2-1.2c.Beta Mid-Dev.jar
+block,dndesires,hatch_open,yes,,,no,Create-DnDesire-1.19.2-1.2c.Beta Mid-Dev.jar
+block,dndesires,spud_sentry,yes,,,no,Create-DnDesire-1.19.2-1.2c.Beta Mid-Dev.jar
+block,create,copper_casing,yes,copper_casing copper_door copper_scaffolding encased_fluid_pipe portable_fluid_interface,create:copper_casing create:copper_door create:copper_scaffolding create:encased_fluid_pipe create:portable_fluid_interface,yes,create-1.21.1-6.0.10.jar
+block,create,copper_casing_connected,yes,copper_casing copper_door copper_scaffolding encased_fluid_pipe portable_fluid_interface,create:copper_casing create:copper_door create:copper_scaffolding create:encased_fluid_pipe create:portable_fluid_interface,yes,create-1.21.1-6.0.10.jar
+block,create,copper_door_bottom,yes,copper_door,create:copper_door,yes,create-1.21.1-6.0.10.jar
+block,create,copper_door_side,yes,copper_door,create:copper_door,yes,create-1.21.1-6.0.10.jar
+block,create,copper_door_top,yes,copper_door,create:copper_door,yes,create-1.21.1-6.0.10.jar
+block,create,copper_redstone_plate,yes,steam_whistle,create:steam_whistle,yes,create-1.21.1-6.0.10.jar
+block,create,copper_redstone_plate_powered,yes,steam_whistle,create:steam_whistle,yes,create-1.21.1-6.0.10.jar
+block,create,copper_underside,yes,fluid_valve item_drain portable_fluid_interface spout steam_engine,create:fluid_valve create:item_drain create:portable_fluid_interface create:spout create:steam_engine,yes,create-1.21.1-6.0.10.jar
+block,create,encased_pipe,yes,encased_fluid_pipe spout,create:encased_fluid_pipe create:spout,yes,create-1.21.1-6.0.10.jar
+block,create,engine,yes,steam_engine steam_whistle,create:steam_engine create:steam_whistle,yes,create-1.21.1-6.0.10.jar
+block,create,fluid_tank,yes,fluid_tank,create:fluid_tank,yes,create-1.21.1-6.0.10.jar
+block,create,fluid_tank_connected,yes,fluid_tank,create:fluid_tank,yes,create-1.21.1-6.0.10.jar
+block,create,fluid_tank_inner,yes,fluid_tank hose_pulley,create:fluid_tank create:hose_pulley,yes,create-1.21.1-6.0.10.jar
+block,create,fluid_tank_inner_connected,yes,fluid_tank hose_pulley,create:fluid_tank create:hose_pulley,yes,create-1.21.1-6.0.10.jar
+block,create,fluid_tank_top,yes,fluid_tank,create:fluid_tank,yes,create-1.21.1-6.0.10.jar
+block,create,fluid_tank_top_connected,yes,fluid_tank,create:fluid_tank,yes,create-1.21.1-6.0.10.jar
+block,create,fluid_tank_window,yes,fluid_tank,create:fluid_tank,yes,create-1.21.1-6.0.10.jar
+block,create,fluid_tank_window_single,yes,fluid_tank,create:fluid_tank,yes,create-1.21.1-6.0.10.jar
+block,create,fluid_valve,yes,fluid_valve,create:fluid_valve,yes,create-1.21.1-6.0.10.jar
+block,create,funnel/copper_funnel_frame,yes,copper_scaffolding,create:copper_scaffolding,yes,create-1.21.1-6.0.10.jar
+block,create,glass_fluid_pipe,yes,fluid_pipe glass_fluid_pipe,create:fluid_pipe create:glass_fluid_pipe,yes,create-1.21.1-6.0.10.jar
+block,create,hose,yes,hose_pulley,create:hose_pulley,yes,create-1.21.1-6.0.10.jar
+block,create,hose_pulley,yes,hose_pulley,create:hose_pulley,yes,create-1.21.1-6.0.10.jar
+block,create,item_drain_side,yes,item_drain,create:item_drain,yes,create-1.21.1-6.0.10.jar
+block,create,ladder_copper,yes,copper_ladder,create:copper_ladder,yes,create-1.21.1-6.0.10.jar
+block,create,ladder_copper_hoop,yes,copper_ladder,create:copper_ladder,yes,create-1.21.1-6.0.10.jar
+block,create,pipes,yes,fluid_pipe smart_fluid_pipe,create:fluid_pipe create:smart_fluid_pipe,yes,create-1.21.1-6.0.10.jar
+block,create,pipes_connected,yes,fluid_pipe,create:fluid_pipe,yes,create-1.21.1-6.0.10.jar
+block,create,portable_fluid_interface,yes,portable_fluid_interface,create:portable_fluid_interface,yes,create-1.21.1-6.0.10.jar
+block,create,pump,yes,hose_pulley item_drain mechanical_pump,create:hose_pulley create:item_drain create:mechanical_pump,yes,create-1.21.1-6.0.10.jar
+block,create,scaffold/copper_scaffold,yes,copper_scaffolding,create:copper_scaffolding,yes,create-1.21.1-6.0.10.jar
+block,create,scaffold/copper_scaffold_connected,yes,copper_scaffolding,create:copper_scaffolding,yes,create-1.21.1-6.0.10.jar
+block,create,scaffold/copper_scaffold_inside,yes,copper_scaffolding,create:copper_scaffolding,yes,create-1.21.1-6.0.10.jar
+block,create,scaffold/copper_scaffold_inside_connected,yes,copper_scaffolding,create:copper_scaffolding,yes,create-1.21.1-6.0.10.jar
+block,create,smart_pipe_1,yes,smart_fluid_pipe,create:smart_fluid_pipe,yes,create-1.21.1-6.0.10.jar
+block,create,smart_pipe_2,yes,smart_fluid_pipe,create:smart_fluid_pipe,yes,create-1.21.1-6.0.10.jar
+block,create,smart_pipe_3,yes,smart_fluid_pipe,create:smart_fluid_pipe,yes,create-1.21.1-6.0.10.jar
+block,create,spout,yes,spout,create:spout,yes,create-1.21.1-6.0.10.jar
+block,create,spout_nozzle,yes,spout,create:spout,yes,create-1.21.1-6.0.10.jar
+block,create,table_cloth/copper,yes,copper_table_cloth,,no,create-1.21.1-6.0.10.jar
+block,create,valve_closed,yes,fluid_valve,create:fluid_valve,yes,create-1.21.1-6.0.10.jar
+block,create,valve_handle/valve_handle_copper,yes,copper_valve_handle,create:copper_valve_handle,yes,create-1.21.1-6.0.10.jar
+block,create,valve_open,yes,fluid_valve,create:fluid_valve,yes,create-1.21.1-6.0.10.jar
+item,createdeco,copper_coinstack,yes,,,no,createdeco-2.1.3.jar
+item,createdeco,locked_copper_door,yes,,createdeco:locked_copper_door,yes,createdeco-2.1.3.jar
+item,create,copper_door,yes,,create:copper_door,yes,create-1.21.1-6.0.10.jar
