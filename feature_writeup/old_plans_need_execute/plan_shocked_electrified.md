@@ -165,6 +165,7 @@ Push direction: ruled in R37.
 | R115 (completes R98) | Line holds | An LV line on live power always holds (no chance roll) (owner, 2026-12-10) |
 | R116 (completes R98) | Breaking a line hold | Jumping or crouching snaps the line and costs the 20 % durability; only switching items is free (owner, 2026-12-10) |
 | R117 (completes R98, R83) | Faraday and lines | When Faraday pieces stop an LV line hold, the hook stays stuck on the wire with no hold and no zap; reeling in frees it at no cost (owner, 2026-12-10) |
+| R118 | Build calls confirmed | The owner confirmed the agents' unruled build calls (2026-12-10): a gate in a vertical row always stops the row; a hinge running along the row still conducts; clicking the top of a row needs both ends powered; with Faraday gloves placing against a live block does nothing; a row shock drains everything the sources hold; a line on Power Grid wires drains nothing; a Faraday-stuck line comes free once the source goes dead; ties made before a restart are not tracked |
 
 ## 3. Development plan
 
@@ -232,3 +233,4 @@ S1 `effects #29`, S2 `effects #30`, S2b `effects #31`, S3 `electrified-blocks #1
 - 2026-12-09: R111, R112 ruled; insulated tag, dragon armor, burn-out and death messages built (R106, R107, R109, R110).
 - 2026-12-10: R113 (ceramics) ruled; insulated materials CSV and scan regenerated.
 - 2026-12-10: line collisions built (R98 to R101, R103, R105, R108, R112); line follow-ups ruled (R114 to R117).
+- 2026-12-10: unruled build calls confirmed (R118).
