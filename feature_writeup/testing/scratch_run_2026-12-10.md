@@ -244,3 +244,129 @@ Run notes:
 | SQ-OXD-15 | PASS | pair4_res, default prep keeps Power Grid |
 
 Run totals now (latest per id): PASS 43, FAIL 8, LOOK 10 (owner shots), BATCH-FAULT 1.
+
+## 11. r1210u never-run backlog (wave 1)
+
+Owner request 2026-12-10 (via the orchestrator session): run the largest backlogs of never-run scratch rows, then the
+stalest, until the owner says stop. Wave 1 = every never-run server test id of the open-tier TODO rows: 49 ids in 33
+file-sections, `perf/runs/r1210u/plan.json` (from `qbacklog.py` r1210bk / r1210bkn, ids with no verdict anywhere under
+`perf/runs/*/*_res/verdicts/`). Targeted run: no perf session (run default 4; section 0 above did the same).
+
+- Driven: `perf/runs/r1210u/plan_srv.json`, 43 ids (the drive brings 2 lower-boot rows along: 36 steps, 45 rows).
+- Not driven: the 6 ids of `r1206cs/csw_client.qb` (CSW-30, -32b, -33, -40b, -44, -53b). That file is `@@phase client`
+  (run through `run_captures.py serve` + `qrun.py client`, shots for the owner), but the ids lack the `CQ-` prefix, so
+  `qbacklog.py` listed them as server rows (`client: False`). Deferred to a client block.
+- Rehearsal skipped: every row is never-run, so `qrehearse.py` picked 20 rows in 18 sections, nearly every step of the
+  drive twice; the prescreen fixes below cover its likely faults.
+- Jars (`jarstamp.py pending`, 08:20): built newer than `mods/`, swapped in and pinned by prep_srv.sh: backportedPowerGrid
+  0.6.2-ce-19.2-20+a923ec06c, creativeCalendar 1.0.0+94e2ac28e, creativeCommon 1.3.0+a923ec06c.dirty-e83722, creativeCompat
+  1.1.0+a923ec06c, creativeElements 1.0.0+94e2ac28e, creativeLoot 1.0.0+94e2ac28e.
+- Results: `perf/runs/r1210u/sNN/` (one RES per step), drive state `perf/runs/r1210u/drive/`.
+
+Preflight findings (check_all --fast, run by the orchestrator 08:2x): 4 FAIL, none scratch tooling: `comment_dates`,
+`tab_indent`, `test_lines`, `test_rp_ladder` (stale). Logged here for the hand-over; the run went on.
+
+Prescreen (`qprescreen.py --plan-json`, 33 steps): 10 likely findings on 10 rows, 4 risk, 26 stale.
+- SQ-EF-08: `/place structure` at 1840 -3249 etc. with no forceload -> forceloads of both sites added before the places.
+- SQ-TN-13: section stale since the Creative Elements split (creative-split #1): `@@prep` wrote
+  `creativecompat-common.toml [shrapnel]`; now `creativeelements-common.toml`, `@@jars` / `@@code` to Elements. The entity
+  id stays `creativecompat:shrapnel` (`CreativeElements.NS`). SQ-TN-14 (not in this run) still edits the Compat toml with
+  `/cdevreload compat`: stale, rewrite before it runs.
+- False positives: SQ-EDL-07, SQ-SVA-06 (`locate`, no load needed), SQ-WGE-12 (`execute positioned ... forceload ~`).
+- CSW-*: not driven (above).
+
+Run notes:
+- 08:20 RUNNER.md claimed; game_jvms.sh empty; 31.6 GB free (`qclean --old --need 25`: nothing needed).
+- 08:21 `qrun.py drive start r1210u --plan-json perf/runs/r1210u/plan_srv.json`: 36 steps, ETA 18:36; scratch_timer started.
+- 08:25 step 1 SQ-TN-13 FAIL: all three `entities type=creativecompat:shrapnel` reads n=0. Config fine (Elements toml
+  `speed = 0.2` kept). First read came 6.9 s after the light (`sleep 5` plus pacing), about 2.9 s after the blast, when
+  pieces at 0.2 blocks a tick are near the 12-block stop. Row fixed (`sleep 3`, plus an untyped entities read), queued
+  in `perf/runs/r1210u/rerun.txt`; cause not yet proven (shrapnel may not fire at all).
+- 08:33 step 2 SQ-PS15-29 HARNESS (shell exit 1): 0 `rusticdelight:wild_bell_peppers` with the switch off and 0 with it
+  on, 676 chunks each of the all-jungle scratch dimension `zztest:ps15_jungle`. Vanilla jungle features are there
+  (40,624 jungle logs, 812 bamboo, 528 melons, 651 cocoa in the off square) but no Rustic Delight or Farmer's Delight
+  wild crop at all. crops.md: bell peppers 1/15 per chunk in `#minecraft:is_jungle` (about 45 patches expected). Product
+  or scratch-dimension question, not a timing fault; for the judge.
+- 08:56 step 3 SQ-SVA-06 PASS (21 checks; SQ-SVA-03 ran along as its setup). 09:03 step 4 SQ-PS15-11 PASS.
+- 09:53 step 5 (WGE.qb group B): SQ-WGE-05c LOOK (judge); SQ-WGE-12 (B2) FAIL -> batch fault: the meta log says
+  `meteorite_desert_pyramid at chunk [-54, -86]: not placed, core part [minecraft:desert_pyramid] placed 0`; ocean ruins
+  and shipwrecks start 230 blocks away, so -864 -1376 is not desert on this world. BF-FIX: the row now locates
+  `minecraft:desert` from there and places at the capture; queued in rerun.txt. SQ-WGE-13 HARNESS (shell exit 1): chunky
+  finished the 2000 x 2000 square, `AeMeteoriteHeightMixin` applied (debug.log), but `meteor_heights.py` found only 2
+  meteorites (5648 6676 and 6926 5483, both surface); the row wants 8 or more with surface, underground and air kinds.
+  Environment sound: product finding (meteorite count or height spread).
+- 09:56 step 6 (MIN.qb): SQ-CDW-01, SQ-CDW-03b FAIL -> batch fault: the rows need a boot without myrtrees and
+  fruitsdelight but nothing removed them (packs line `off (mod not loaded): none`, `jar gone` check empty). BF-FIX:
+  SQ-CDW-01 now unlinks both jars from srv/mods, renames the level and restarts; SQ-CDW-03b (`@needs SQ-CDW-01`) reads
+  that boot and puts the jars and level back with a restart. Queued in rerun.txt.
+- 10:12 steps 7 to 12: SQ-PS15-15 LOOK, SQ-PWG-80b LOOK (judge), SQ-WCT-05, SQ-CIC-03, SQ-WGE-10 (C3) PASS. SQ-PB-01
+  FAIL -> batch fault: the three potion remainders passed; `cdevtest reg recipe_serializer tipped_arrow` gave n=0, the
+  vanilla id is `crafting_special_tippedarrow`. BF-FIX: regex `tipped_?arrow`; queued.
+- 10:22 steps 13 to 15: SQ-CDJ-05 / SQ-DDP-01 rerun (I1) LOOK (judge), SQ-MDP-01 PASS, SQ-EDL-07 PASS. SQ-EDL-05 FAIL:
+  every check but one passed; no `stuffed_shulker_cooked_manual_only` recipe (the 4 other Ender's Delight heatless
+  meals are there, `endersdelight:cooking/stuffed_shulker` exists). Stuffed Shulker is a placed feast block
+  (can_parity.md), so the row's "5 heatless grid meals" may be stale: question for the judge / owner, not edited.
+- 10:39 steps 16 to 18: SQ-EF-12 PASS, SQ-EF-01 LOOK (judge). SQ-DY-01 FAIL -> batch fault: `expect verb=count n=5`
+  vs the reply `verb=count block=create:belt n=5 on=minecraft:stone:5`. The look data is in the log (dye gives
+  `Dye:"RED"`, the water bucket clears it, no water placed, bucket kept: creative bot). BF-FIX: regex
+  `verb=count .*\bn=5\b`; queued.
+- 10:49 steps 19 to 21: SQ-LT-03 PASS, SQ-CS-09 LOOK (judge). SQ-NP-01 FAIL -> batch fault, not simple: the Terrasteel
+  flint lit the frame (`imm_ptl_core:nether_portal_block n=6`), the bot walked into the portal plane (z 11010.4) and
+  stayed in the Overworld. Immersive Portals moves a player when its client reports the crossing; a fake player has no
+  client, so no bot row can pass through an Immersive Portals portal (no earlier row did). Needs a client or the
+  owner (portal walk-through); not rerun.
+- 10:53 steps 22, 23: SQ-RE-16 LOOK (judge). SQ-MS-01 FAIL: `/dumpall` ran 22 dumps without `/dumpspawns`.
+  `kubejs/data/creativedevtools/kubejs/dump/dump_all.js` (2026-11-22) lists `dumpspawns` in `WORLDGEN_COMMANDS`, run
+  only by `/dumpall full`; the row and the writeup test MS-02 expect plain `/dumpall`. Docs and code disagree: judged
+  BATCH-FAULT (stale row; rewrite to `/dumpall full` or `/dumpspawns` and update MS-02), not rerun (the full dumps
+  are slow).
+- 11:00 steps 24, 25: SQ-WG-01 LOOK (judge), SQ-AE-01, SQ-AV-05 PASS. SQ-CB-01 FAIL: the blue-dyed Leather Camera Bag
+  crafts (`display:{color:...}`), but `cdevtest use` on a level-3 water cauldron returns `result=PASS`, the bag keeps
+  `display:{color:3949738}` and the cauldron stays level 3 (no wash). No earlier row proves a fake-player cauldron wash,
+  so a leather-armor control is the next check; for now a
+  product finding (no cauldron interaction for the camera bag).
+- 11:06 SQ-CB-01: a dyed leather helmet control wash (say S3A CB1CONTROL, read by hand) added before the bag; queued.
+- 11:09 step 26 SQ-EF-08 FAIL, cause unproven: the `short:` boot check passed, `not placed, no anchor fits` missing,
+  but neither latest.log nor console.log holds a reply to the new forceloads or the four `place structure` commands
+  (no `Marked`, no `Generated new structure`, no error), although qrun reports the 2 forceload boxes released; the JVM
+  ended `Killed` at the step's stop. Queued for one rerun to get clean evidence.
+- 11:12 step 27 (S3_b_nether): SQ-NW-01 LOOK (judge). SQ-NW-05 HARNESS: `locate` found `eugene:red_roof_castle` at
+  -442 507, but `cdevtest under -442 507 2 eugene:red_roof_castle` replied `starts=0 skipped_chunks=0`, so the NEB
+  capture stayed unset and the counts never ran. No drop line for the castle in the log; a locate can name a start
+  that later fails to build, so cause unproven (batch: radius or timing; or product). For the judge.
+- 11:45 main drive done (36/36 steps, 11:44). Judges (3 scratch-judge agents over 12 RES dirs, grouped instead of one per dir to keep context small) filled the LOOKs. Rerun drive r1210ur started from rerun.txt (8 rows, 7 sections).
+- 11:51 r1210ur: SQ-PB-01 PASS (BF-FIX held). SQ-DY-01 PASS (look filled: dye gives `Dye:"RED"`, the water bucket
+  clears it, no water placed, bucket kept by the creative bot). SQ-CB-01 FAIL confirmed: the control dyed leather
+  helmet washes (`result=CONSUME`, cauldron level 2, `display:{}`), the camera bag does not (`result=PASS`, level 3,
+  color kept): product finding.
+- 11:54 r1210ur SQ-TN-13: shrapnel does fire (the new untyped read: 17 `creativecompat:shrapnel` + 6 items about 1 s
+  after the blast), but the primed TNT falls the 20 blocks and blows up on the superflat floor (pieces at y -60), so
+  the typed reads at y -40 r 16 see none. Second fault on the row: BATCH-FAULT, rewrite (TNT on a support block or
+  reads at the floor), not rerun again.
+- 12:02 r1210ur SQ-EF-08 BATCH-FAULT again: with the 60 s wait and the looser regex, still no reply anywhere to the
+  forceloads or the `place structure` commands. Same fault twice: deferred (hand-driven check needed).
+- 12:10 r1210ur SQ-CDW-01, SQ-CDW-03b PASS (BF-FIX held: packs line off fruitsdelight, myrtrees; 17 quiet needs-fruitsdelight skips).
+- 12:23 r1210ur SQ-WGE-12 (B2) FAIL: my batch-fault reading was wrong. `locate biome minecraft:desert` from -864
+  -1376 answers "0 blocks away", and the meta log again says `core part [minecraft:desert_pyramid] placed 0 of at
+  least 1`: product finding (the locate step stays in the row, harmless). Rerun drive done 12:22, 7/7 steps;
+  game_jvms.sh empty.
+
+Verdicts (latest per id; RES `perf/runs/r1210u/sNN_res`, reruns `perf/runs/r1210ur/sNN_res`):
+
+| ID | Result | Evidence |
+|---|---|---|
+| SQ-SVA-06, SQ-PS15-11, SQ-WCT-05, SQ-CIC-03, SQ-WGE-10 (C3), SQ-MDP-01, SQ-EDL-07, SQ-EF-12, SQ-LT-03, SQ-AE-01, SQ-AV-05, SQ-RDB-01, SQ-MT-12, SQ-HCS-01 | PASS | all checks |
+| SQ-WGE-05c, SQ-PWG-80b, SQ-CDJ-05 / SQ-DDP-01 rerun (I1), SQ-EF-01, SQ-CS-09, SQ-RE-16, SQ-NW-01, SQ-CBC-06, SQ-FGD-07, SQ-MD-01, SQ-PF-19 | PASS | looks filled from text (CDJ-05: fresh-world half only; RE-16: IE half is RE-16b) |
+| SQ-PB-01, SQ-DY-01, SQ-CDW-01, SQ-CDW-03b | PASS | r1210ur after BF-FIX |
+| SQ-WGE-13 | FAIL | 2 meteorites in 2000 x 2000, both surface (biomes #24) |
+| SQ-PS15-29 | FAIL (HARNESS) | 0 wild bell peppers either way in the jungle scratch dimension (wild-crops #17) |
+| SQ-PS15-15 | FAIL | water + redstone made a mundane potion, no acid (hearth-and-harvest #15) |
+| SQ-EDL-05 | FAIL | no stuffed_shulker manual_only recipe (creative-delight-members #7) |
+| SQ-CB-01 | FAIL | camera bag does not wash; leather helmet control does (camera-bags #6) |
+| SQ-PF-17 | FAIL | no Saved-data files line or Data fixes in the report (performance-and-server #43) |
+| SQ-WGE-12 (B2) | FAIL | desert pyramid core placed 0 in a desert, twice (meta-structures #3) |
+| SQ-TN-13, SQ-NP-01, SQ-MS-01, SQ-EF-08, SQ-NW-05 | BATCH-FAULT | causes in the notes above; rewrites needed |
+| SQ-WG-01, SQ-TER-05 | LOOK | owner (world creation time; earth-fill calibration) |
+| CSW-30, -32b, -33, -40b, -44, -53b | deferred | client rows (csw_client.qb), not driven |
+
+Totals (43 driven ids): PASS 29, FAIL 7, BATCH-FAULT 5, LOOK 2; 6 client ids deferred.

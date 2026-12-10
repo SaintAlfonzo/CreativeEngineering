@@ -1,12 +1,13 @@
 # Scratch runner claim
 
 One session runs scratch servers or clients at a time (skill `scratch-test`, part B1). Claim this file before
-Updated: 2026-12-10 05:35
+Updated: 2026-12-10 12:25
 State: idle
-Runner: scratch runner subagent of the orchestrator session (four plan builds, 2026-12-10)
+Runner: scratch runner subagent (wave 1) of the orchestrator session (never-run backlog, 2026-12-10)
 ETA: -
 Phase: done
 Run: none
+Previous: r1210u finished 2026-12-10 12:23: never-run backlog wave 1, 43 server ids (drive r1210u 36 steps + reruns r1210ur 7 steps): PASS 29, FAIL 7, BATCH-FAULT 5, LOOK 2 owner; 6 CSW client ids deferred; [scratch_run_2026-12-10.md](scratch_run_2026-12-10.md) 11
 Previous: r1210pb last rerun finished 2026-12-10 05:35: SQ-ELB-31, -33 PASS, -32 HV FAIL (no shock on break), SQ-OXD-15 pair PASS on default prep; [scratch_run_2026-12-10.md](scratch_run_2026-12-10.md) 10
 Previous: r1210pb fix round finished 2026-12-10 05:20: SQ-ELB-09, -41, SQ-IP-60, -61, SQ-OXD-15 pair PASS (join fixed); SQ-ELB-31 to -33 FAIL with aim proven (electrified-blocks #15); [scratch_run_2026-12-10.md](scratch_run_2026-12-10.md) 9
 Previous: r1210pb finished 2026-12-10 04:35: four plans' tests (Shocked and electrified, Item physics 3, Dated fixes, Creative Oxidation), drives r1210pb, r1210pbr, r1210pbe + client block; PASS 35, FAIL 13, LOOK 8 owner, BATCH-FAULT 1; client join blocked by creative-brewing #4; [scratch_run_2026-12-10.md](scratch_run_2026-12-10.md) 8

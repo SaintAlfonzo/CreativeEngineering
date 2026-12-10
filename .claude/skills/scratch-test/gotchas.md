@@ -311,6 +311,8 @@ the removed `feature_writeup/testing/scratch_queue.md` under "World groups" (git
 - Capture-driver `look`: the string is "x y z" (a JSON array gives "bad step: null"); the driver adds +0.5 to `at` y and doubles an x.5, so give whole-block x/z and an eye y a block clear of the platform (102.6 on a y 101 platform), not the block top; worth a lint (r1209ff, generators-and-tests #61).
 
 ## Regexes and log matching
+- (r1210u) `cdevtest count` replies `verb=count block=<id> n=N on=...`: write `verb=count .*\bn=N\b`, never
+  `verb=count n=N` (SQ-DY-01). The vanilla tipped arrow serializer is `crafting_special_tippedarrow` (no underscore).
 
 - Enforced: a regex that does not compile, or with `(?i)` after its start (Python 3.10 warns and applies it to the whole
   regex; r1107cco): `qrun.py lint` E regex, and `qrun.py run` marks the row HARNESS.
@@ -366,6 +368,10 @@ the removed `feature_writeup/testing/scratch_queue.md` under "World groups" (git
 - Breaking a JSON fixture by deleting "the first comma" can hit a comma inside a string (`_comment`) and leave valid JSON: truncate the file instead (SQ-RPI-04, r1123rp).
 
 ## World, chunks and ticking
+- (r1210u) TNT set in open air falls when lit: the primed entity drops to the floor and blows up there, so reads at the
+  block's height miss the blast (SQ-TN-13). Put the TNT on a support block, or read at the floor.
+- (r1210u) `/dumpall` skips the worldgen dumps (`dumpbiomes`, `dumpspawns`, `dumpstructures`, climate) unless it is
+  `/dumpall full` (dump_all.js, 2026-11-22).
 
 - Forceloaded chunks with no player get no random ticks (`/cdevtest randomtick BOX N` gives them without one). To force
   a leaf decay check, `fill` stone next to the leaves then air. After a restart wait about 30 s after `forceload add`
@@ -444,6 +450,9 @@ the removed `feature_writeup/testing/scratch_queue.md` under "World groups" (git
   then `clear` for a bare body (r1206cs).
 
 ## Bots and fake players
+- (r1210u) A fake player cannot pass through an Immersive Portals portal: IP moves a player when its client reports the
+  crossing, and a bot has no client (SQ-NP-01 walked into the lit portal and stayed in the Overworld). Portal travel
+  rows need a client, or `execute in ... run tp` for the arrival half.
 
 - perfBot (`/pbot spawn NAME X Y Z`, `hold`, `use`) gives rows that "need a player". Bots are invulnerable unless `pbot
   vulnerable NAME on` (kept across a respawn). Since 2026-11-15 the jar has test verbs (attack, interact, punch, break,

@@ -27,6 +27,10 @@
 @fails the error names a `creativedelight:wild/*` file: its rule in `wild_crops.json` lacks `"requires"` and the build guard missed it (`splitWorldgen` namespace regex); error names a pack id `creativedelight:worldgen/<mod>`: that pack's mcmeta
 @jars creativedelight powergrid
 @from batches/r1115/p1_cdw1.qb
+# r1210u: the drive boots the full pack; the row removes myrtrees and fruitsdelight itself (srv/mods entries are links
+# or pinned copies: rm only unlinks) and makes a new level, then SQ-CDW-03b reads the same boot and puts both back
+edit rm -f mods/myrtrees-*.jar mods/fruitsdelight-*.jar && sed -i 's/^level-name=.*/&_cdw01/' server.properties
+restart 900
 bootexpect Done \(
 bootreject ^(?!.*json id corn_delight:).*(Failed to validate datapack|Unknown registry key|Errors in currently selected datapacks)
 bootexpect \[creativedelight\] wild crop worldgen packs on: \[.*\]; off \(mod not loaded\): \[[^]]*myrtrees[^]]*\]
@@ -81,11 +85,15 @@ look exactly the one line `rubber: needs myrtrees`; other [wild-flowers] / mob s
 @fails a fruitsdelight rule without `requires`: `grep -n fruitsdelight kubejs/data/creativedelight/kubejs/_worldgen/wild_crops.json`; `_biome_rules.js` `requires` handling
 @jars creativedelight powergrid
 @from batches/r1115/p7_d_fruitsdelight.qb
+@needs SQ-CDW-01
 shell echo "skip lines $(grep -c '\[wild-crops\] mod not loaded, skipped' logs/kubejs/server.log), needs-fruitsdelight $(grep -c '\[wild-crops\] mod not loaded, skipped .*: needs fruitsdelight' logs/kubejs/server.log), naming a fruitsdelight feature $(grep -c '\[wild-crops\] mod not loaded, skipped .*: fruitsdelight:' logs/kubejs/server.log)"
 shell test "$(grep -c '\[wild-crops\] mod not loaded, skipped .*: fruitsdelight:' logs/kubejs/server.log)" = 0
 shell test "$(grep -c '\[wild-crops\] mod not loaded, skipped .*: needs fruitsdelight' logs/kubejs/server.log)" = 17
 shell grep -h "\[wild-crops\] mod not loaded, skipped" logs/kubejs/server.log | grep -i apple | head -3; true
 look 17 "<rule>: needs fruitsdelight" lines, none naming a fruitsdelight: feature; no apple skip line
+# r1210u: put the two jars back (hard links, as prep_srv makes them) and the level name, for the rows after
+edit for j in "$INST"/mods/myrtrees-*.jar "$INST"/mods/fruitsdelight-*.jar; do ln -f "$j" mods/ || exit 1; done && sed -i 's/_cdw01$//' server.properties
+restart 900
 
 ## SQ-CDW-04 | client without myrtrees: a new world opens, no datapack error
 @family client/world/food

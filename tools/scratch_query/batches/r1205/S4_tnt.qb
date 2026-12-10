@@ -8,12 +8,13 @@
 @@feature tnt_shrapnel
 @@date 2026-12-04
 @@reviewed 2026-12-04
-@@jars creativecompat creativedevtools
+@@jars creativeelements creativedevtools
 @@sources feature_writeup/tnt_shrapnel.md
-@@code development/creativeCompat/src/main/java/com/SaintAlfonzo/creativecompat/shrapnel development/creativeCompat/src/main/java/com/SaintAlfonzo/creativecompat/CompatConfig.java#shrapnel
+@@code development/creativeElements/src/main/java/com/SaintAlfonzo/creativeelements/shrapnel development/creativeElements/src/main/java/com/SaintAlfonzo/creativeelements/ElementsConfig.java#shrapnel
+# r1210u: shrapnel moved to Creative Elements (creative-split #1); entity id stays creativecompat:shrapnel (CreativeElements.NS), config is creativeelements-common.toml [shrapnel]. SQ-TN-14 still edits the Compat toml + /cdevreload compat: stale, rewrite before running it
 @@prep difficulty=normal spawn-monsters=false
-@@prep toml creativecompat-common.toml shrapnel speed 0.2
-@@prep toml creativecompat-common.toml shrapnel speedVariance 0.0
+@@prep toml creativeelements-common.toml shrapnel speed 0.2
+@@prep toml creativeelements-common.toml shrapnel speedVariance 0.0
 
 ## SQ-TN-13 | Burst: TNT lit with flint and steel throws a level ring of iron-nugget pieces that stop at about 12 blocks
 @group A
@@ -21,14 +22,17 @@
 @pass 24 pieces (`count` 24) in the first read; pieces within 12.5 blocks of the TNT and within about 3.5 blocks of its height; none left 6 s later
 @fails `ShrapnelSpawner.burst` (count, ring spacing, pitch), `ShrapnelEntity` max distance stop
 @from TN-01
+@reviewed 2026-12-10
 > gamerule doMobSpawning false
 > forceload add 53000 53000 53031 53031
 sleep 2
 > setblock 53016 -40 53016 minecraft:tnt
 > cdevtest use 53016 -40 53016 held=minecraft:flint_and_steel face=up
 pace 0
-sleep 5
+# r1210u: sleep 5 read 6.9 s after the light (2.9 s after the blast, pieces near maxDistance): read at about 1 s
+sleep 3
 > cdevtest entities 53016 -40 53016 16 type=creativecompat:shrapnel
+> cdevtest entities 53016 -40 53016 24
 sleep 1
 > cdevtest entities 53016 -40 53016 16 type=creativecompat:shrapnel
 pace 2

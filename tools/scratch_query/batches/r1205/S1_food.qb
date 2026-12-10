@@ -157,8 +157,9 @@ expect \[zsb\] remitem minecraft:lingering_potion => minecraft:glass_bottle
 expect \[zsb\] remitem minecraft:splash_potion => minecraft:glass_bottle
 > zsb remitem minecraft:potion
 expect \[zsb\] remitem minecraft:potion => minecraft:glass_bottle
-> cdevtest reg recipe_serializer tipped_arrow
-expect verb=reg kind=recipe_serializer regex=tipped_arrow n=[1-9]
+# r1210u: the vanilla serializer is minecraft:crafting_special_tippedarrow (no underscore)
+> cdevtest reg recipe_serializer tipped_?arrow
+expect verb=reg kind=recipe_serializer regex=tipped_\?arrow n=[1-9]
 reject (\[cdevtest\] .*(done=0|error=)|Unknown or incomplete command|Incorrect argument for command)
 
 ## SQ-FDI-06 | Diet Tracker: seven different foods still give the diet benefit

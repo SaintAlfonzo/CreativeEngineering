@@ -138,6 +138,10 @@ sleep 3
 > zc3 craft cb1g exposureextras:leather_camera_bag|minecraft:blue_dye|-|-|-|-|-|-|-
 waitlog \[c3\] (craft|done) 10
 expect \[c3\] craft: recipe \S+ -> 1 exposureextras:leather_camera_bag nbt \{.*display:\{color:\d+
+# r1210u control: vanilla dyed leather armor washed the same way (proves the verb drives a cauldron wash)
+> setblock 9712 -60 9610 minecraft:water_cauldron[level=3]
+> cdevtest use 9712 -60 9610 held=minecraft:leather_helmet{display:{color:3949738}} face=up stand=9712,-60,9612
+> execute if block 9712 -60 9610 minecraft:water_cauldron[level=2] run say S3A CB1CONTROL
 > setblock 9708 -60 9610 minecraft:water_cauldron[level=3]
 > cdevtest use 9708 -60 9610 held=exposureextras:leather_camera_bag{display:{color:3949738}} face=up stand=9708,-60,9612
 expect verb=use main=exposureextras:leather_camera_bag\*1 off=
