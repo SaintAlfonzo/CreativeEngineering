@@ -41,7 +41,7 @@
 @commands Boot with `rps only`. `grep -nE "Diet ladder|Raspberry Pie|solapplepie|solcarrot|Mixin apply|Missing or unsupported" logs/latest.log` (RPS-01)
 @pass exactly one `Diet ladder: 44 rungs, 4 slots, 8 pool effects` info line; no `Diet ladder (` warning line (V12 included); no `APPLE PIE SETTINGS RASPBERRY PIE CANNOT WORK WITH` block; no missing-dependency, mixin or injection error; `Done (` reached
 @fails nested jar metadata or version range in `mods.toml` / `ce.forge-bundle.gradle` (P1); default ladder file (P2); a mixin target that needs a mod the standalone set lacks (P4, P6)
-@reviewed 2026-11-28
+@reviewed 2026-12-10
 @from plan_rp_standalone.md section 6
 bootexpect Diet ladder: 44 rungs, 4 slots, 8 pool effects
 bootreject Diet ladder \(

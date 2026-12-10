@@ -61,7 +61,7 @@ look every command answered; /recipescan summary line; spawns.json written now; 
 @commands `/dumpall` (about 5 min, includes dumpclimate); then `grep -E "ReferenceError\|guardThrowable\|writeExportJson" logs/kubejs/server.log`
 @pass `[dumpall] all 22 dumps done` (plain `/dumpall`; `full` adds the 6 worldgen dumps); no ReferenceError: the Devtools wrappers reach `global.guardThrowable` / `global.writeExportJson` from the pack's `_lib`
 @fails `java_guard.js` / `export_io.js` not exporting their globals
-@reviewed 2026-11-22
+@reviewed 2026-12-10
 @from batches/r1106spf/b1.qb passed
 @code kubejs/data/creativedevtools/kubejs/dump kubejs/data/creativedevtools/kubejs/_core/cdv_server.js kubejs/data/creativecommon/kubejs/_lib/java_guard.js kubejs/data/creativecommon/kubejs/_lib/export_io.js
 @owns kubejs/data/creativecommon/kubejs/_lib/java_guard.js kubejs/data/creativecommon/kubejs/_lib/export_io.js

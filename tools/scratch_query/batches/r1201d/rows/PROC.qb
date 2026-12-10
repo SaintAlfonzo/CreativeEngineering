@@ -46,7 +46,7 @@ look the shell line: every stamped own jar of srv/mods has its stamp in the buil
 @commands After `prep_srv.sh OUT LEVEL A`: `python3 tools/scratch_query/qpin.py verify OUT`; `python3 tools/scratch_query/qpin.py show OUT`
 @pass verify prints `qpin: OK`; `pinned.json` lists every own jar of `srv/mods` (Creative jars, exposure, power grid only with PGJAR) with its stamp, or `sha1:` for a jar built before stamping; no own jar in `srv/mods` has a link count above 1
 @fails a link left: the pin step in prep_srv.sh did not run (prep output has no `pin:` line); an unlisted jar: a jar in mods/ with no mod_sides.md row (remove it or add the row)
-@reviewed 2026-11-26
+@reviewed 2026-12-10
 shell python3 "$INST/tools/scratch_query/qpin.py" verify ..
 shell python3 "$INST/tools/scratch_query/qpin.py" show ..
 

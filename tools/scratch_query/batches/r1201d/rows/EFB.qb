@@ -42,6 +42,7 @@
 @pass GroundMatchTest, EarthFillTest (113 or more checks) and MetaTest print `ALL` and no FAIL
 @fails the failing test names the method; nothing to boot until it passes
 @from batches/r1103w/w_1_B.qb passed
+@reviewed 2026-12-10
 shell bash $INST/tools/test_worldgen_tools.sh > ../twt.txt 2>&1; grep -nE "^==|ALL|FAIL|error:|Could not find" ../twt.txt | head -60; ! grep -qE "FAIL|error:|Could not find or load main class" ../twt.txt
 
 ## SQ-EFB-01 | probe: /zq under at spawn prints full lines; earth-fill log has lines (log = ALL)
@@ -1059,7 +1060,7 @@ look no meta part over the water (dropped parts are not in the world)
 @commands `bash tools/test_worldgen_tools.sh`, EarthFillTest
 @pass the new checks pass: `water reach 2 ... (x 3..12 = 10)`, `no water reach ... beard's reach 6 as before`, `water reach leaves air at the beard's reach`, `bury: water reach 2 too`, `water reach above the beard's reach is capped at it`, and the three `withBases` checks (`no base tag`, `sand base`, `stone + sand`); `ALL` for the test
 @fails `EarthFill.Reach.ofWater` / `countEarth`'s water branch; `withBases` cache
-@reviewed 2026-11-20
+@reviewed 2026-12-10
 shell bash $INST/tools/test_worldgen_tools.sh > ../twt17.txt 2>&1; grep -nE "water reach|withBases|no base tag|sand base|stone \+ sand|EarthFillTest|ALL|FAIL" ../twt17.txt | head -40; ! grep -qE "FAIL|error:|Could not find or load main class" ../twt17.txt
 look the shell output lists the water reach checks and the three withBases checks, and EarthFillTest prints ALL
 ## SQ-EFB-18 (water reach, config)

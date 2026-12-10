@@ -22,8 +22,9 @@ copy = [["tools/scratch_query/zq_probe.js", "kubejs/server_scripts/zz_zq_probe.j
 chain = ["rhino-forge-*.jar", "architectury-*-forge.jar", "kubejs-forge-*.jar",
          "create-1.19.2-*.jar", "kubejs-create-forge-*.jar", "kubejsdelight-*.jar", "lootjs-forge-*.jar",
          "morejs-forge-*.jar", "SereneSeasons-*.jar",
-         "creativecommon-*.jar", "creativecompat-*.jar", "creativecalendar-*.jar", "creativedelight-*.jar",
+         "creativecommon-*.jar", "creativecompat-*.jar", "creativeelements-*.jar", "creativecalendar-*.jar", "creativedelight-*.jar",
          "creativebrewing-*.jar", "creativeloot-*.jar"]
+# creativeelements added 2026-12-10 (r1210s1 SQ-MDP-17): Creative Delight requires it since the 2026-12-06 split.
 # creativeloot added 2026-11-20 (r1120nv): Creative Delight and Creative Brewing declare it mandatory since the Loot carve.
 # Cooking mods CD / CB integrate with but do not nest or repack (optional dependencies in creativedelight's
 # mods.toml), then their own required mods. Applied Cooking (AE2) is left out: no CD/CB rows use it.

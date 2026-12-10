@@ -41,7 +41,7 @@ expect oxd07-pipe-ok
 reject \[Server\] oxd07-bad-
 ## SQ-OXD-01 | aging at speedFactor 100: pipe and casing reach oxidized (OXD-01)
 @group A
-@reviewed 2026-11-28
+@reviewed 2026-12-10
 @commands Fluid Pipe and Copper Casing 12 blocks apart in a force-loaded chunk; `randomTickSpeed` 4096 for 30 s
 @pass both report `creativeoxidation_stage=oxidized`
 @fails still unaffected: `BlockStateBaseMixin.isRandomlyTicking` not forcing true, the tag not bound, or `enabled` false; partly aged: raise the wait

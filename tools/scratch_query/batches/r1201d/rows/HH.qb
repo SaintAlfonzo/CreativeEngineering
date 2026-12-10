@@ -3939,6 +3939,7 @@ expect goals epg4: 0
 @pass log matches `goals etp1: 1`; log matches `dist etp1 bot1: [0-3]\.\d\d`
 @fails `effect/EffectAuras.java`: cow walks to the holder (radius 8, stops at 1.5 blocks)
 @from batches/r1108hh/t12_a.qb passed
+@reviewed 2026-12-10
 > kill @e[tag=etp1]
 > forceload add 3432 3336
 > pbot spawn bot1 3432 -60 3336 minecraft:overworld survival
@@ -5034,6 +5035,7 @@ reject \[cdevtest\] verb=(\S+ done=0|pbot\.\S+ .*error=)
 @pass bucket: Amount `: 1000`, hand `minecraft:bucket`; bottle: Amount `: 250`, hand `minecraft:glass_bottle` (HNH-74 water in)
 @fails `TroughBlock.use`, `MachineFluids.useOnTank` / `isWaterBottle`
 @from batches/r1111/hh_mach.qb
+@reviewed 2026-12-10
 > weather clear
 > setblock 240 -60 48 hearthandharvest:trough
 > pbot hold hb1 minecraft:water_bucket
@@ -5252,7 +5254,7 @@ reject \[cdevtest\] verb=(\S+ done=0|pbot\.\S+ .*error=)
 @pass `Test passed` (one manure 30 to 60 s after the trough feed, J46 schedule)
 @fails `ManureDrops.schedule` from the trough, `canDrop`
 @from batches/r1111/hh_mach.qb
-@reviewed 2026-11-20
+@reviewed 2026-12-10
 # forceload added (r1124fx runner-1, 2026-11-24): SQ-HH-201 (forceload 0 0 319 255) is not in the selection
 > forceload add 232 72 248 88
 > execute unless entity hb1 run pbot spawn hb1 8 -60 8 minecraft:overworld survival
@@ -8436,7 +8438,7 @@ reject \[cdevtest\] verb=(\S+ done=0|pbot\.\S+ .*error=)
 @pass `expect verb=ages block=minecraft:wheat prop=age n=25 .*hist=(\S*,)?0:[1-9]`; `expect verb=ages block=minecraft:wheat prop=age n=24 mean=7\.000 hist=7:24\b`
 @fails `CrowLogic.isGuarded` (cube of `scareRadius` 6 around the candidate), `CrowEatCropsGoal.findCrop`.
 @from batches/r1111/hh_crow_d.qb passed
-@reviewed 2026-11-20
+@reviewed 2026-12-10
 > forceload add 14807 -13 14833 13
 sleep 3
 > fill 14807 -61 -13 14833 -47 13 minecraft:glass hollow

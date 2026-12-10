@@ -432,7 +432,7 @@ look boards: cdevtest items drops plus s5cb Inventory = 2; the zq uses lines sho
 @fails gate in CalendarMixinPlugin, SRG name m_56823_ / m_213898_, or TYPES in cropseasontags.js
 @jars creativecommon
 @from batches/r1102b/s5_A.qb passed
-@reviewed 2026-11-20
+@reviewed 2026-12-10
 @code development/creativeCalendar/src/main/java/com/SaintAlfonzo/creativecalendar/mixin/GrassSpreadSeasonMixin.java development/creativeCalendar/src/main/java/com/SaintAlfonzo/creativecalendar/mixin/IWGrowthSeasonMixin.java development/creativeCalendar/src/main/java/com/SaintAlfonzo/creativecalendar/compat/CalendarMixinPlugin.java#GrassSpreadSeasonMixin,IWGrowthSeasonMixin,SERENE kubejs/data/creativecalendar/kubejs/sereneseasons/cropseasontags.js kubejs/generation_scripts/worldgen/crop_seasons.json#grass
 @owns development/creativeCalendar/src/main/java/com/SaintAlfonzo/creativecalendar/compat/CalendarMixinPlugin.java
 shell grep -E 'GrassSpreadSeasonMixin|IWGrowthSeasonMixin' logs/debug.log | head -4
@@ -588,7 +588,7 @@ reject (Unknown (item|block|block type|entity)|does not (have|accept)|Incorrect 
 @fails `BotaniaGrassSeasonMixin` (HEAD of `m_213897_`) missing: boot fails with an injection error since require = 1; or the block is untyped
 @jars creativecommon
 @from batches/r1102b/s5_R_A.qb
-@reviewed 2026-11-25
+@reviewed 2026-12-10
 @code development/creativeCalendar/src/main/java/com/SaintAlfonzo/creativecalendar/mixin/BotaniaGrassSeasonMixin.java development/creativeCalendar/src/main/java/com/SaintAlfonzo/creativecalendar/seasons/GrassSeasonHook.java development/creativeCalendar/src/main/java/com/SaintAlfonzo/creativecalendar/seasons/CropSeasons.java development/creativeCalendar/src/main/java/com/SaintAlfonzo/creativecalendar/CalendarConfig.java#grassOffPenalty development/creativeCalendar/src/main/java/com/SaintAlfonzo/creativecalendar/compat/CalendarMixinPlugin.java#BotaniaGrassSeasonMixin kubejs/data/creativecalendar/kubejs/sereneseasons/cropseasontags.js kubejs/generation_scripts/worldgen/crop_seasons.json#grass
 @owns development/creativeCalendar/src/main/java/com/SaintAlfonzo/creativecalendar/CalendarConfig.java
 # own home (r1120fix 2026-11-20): the s5home marker at spawn, captured here because rows run alone

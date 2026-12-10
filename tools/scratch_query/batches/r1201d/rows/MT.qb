@@ -8,8 +8,8 @@
 @@feature mob_block_tweaks
 @@date 2026-11-16
 @@jars creativecompat
-@@sources feature_writeup/mob_block_tweaks.md development/creativeCompat/src/main/java/com/SaintAlfonzo/creativecompat/mobs/GolemCooldown.java development/creativeCompat/src/main/java/com/SaintAlfonzo/creativecompat/surface/BoatFriction.java configs_edited/root_config/quark-common.toml
-@@code development/creativeCompat/src/main/java/com/SaintAlfonzo/creativecompat/mobs/GolemCooldown.java development/creativeCompat/src/main/java/com/SaintAlfonzo/creativecompat/surface/BoatFriction.java config/quark-common.toml configs_edited/root_config/quark-common.toml development/creativeCompat/src/main/java/com/SaintAlfonzo/creativecompat/CreativeCompat.java development/creativeCompat/src/main/java/com/SaintAlfonzo/creativecompat/CompatConfig.java development/creativeCompat/src/main/java/com/SaintAlfonzo/creativecompat/compat/CompatMixinPlugin.java development/creativeCompat/src/main/java/com/SaintAlfonzo/creativecompat/compat/MixinSwitches.java development/creativeCompat/src/main/resources/creativecompat.mixins.json development/creativeCompat/src/main/resources/META-INF/mods.toml development/creativeCompat/src/main/java/com/SaintAlfonzo/creativecompat/mixin/VillagerGolemCooldownMixin.java development/creativeCompat/src/main/java/com/SaintAlfonzo/creativecompat/mixin/BoatIceFrictionMixin.java
+@@sources feature_writeup/mob_block_tweaks.md development/creativeCompat/src/main/java/com/SaintAlfonzo/creativecompat/mobs/GolemCooldown.java development/creativeElements/src/main/java/com/SaintAlfonzo/creativeelements/surface/BoatFriction.java configs_edited/root_config/quark-common.toml
+@@code development/creativeCompat/src/main/java/com/SaintAlfonzo/creativecompat/mobs/GolemCooldown.java development/creativeElements/src/main/java/com/SaintAlfonzo/creativeelements/surface/BoatFriction.java config/quark-common.toml configs_edited/root_config/quark-common.toml development/creativeCompat/src/main/java/com/SaintAlfonzo/creativecompat/CreativeCompat.java development/creativeCompat/src/main/java/com/SaintAlfonzo/creativecompat/CompatConfig.java development/creativeCompat/src/main/java/com/SaintAlfonzo/creativecompat/compat/CompatMixinPlugin.java development/creativeCompat/src/main/java/com/SaintAlfonzo/creativecompat/compat/MixinSwitches.java development/creativeCompat/src/main/resources/creativecompat.mixins.json development/creativeCompat/src/main/resources/META-INF/mods.toml development/creativeCompat/src/main/java/com/SaintAlfonzo/creativecompat/mixin/VillagerGolemCooldownMixin.java development/creativeElements/src/main/java/com/SaintAlfonzo/creativeelements/mixin/BoatIceFrictionMixin.java
 @@owns development/creativeCompat/src/main/java/com/SaintAlfonzo/creativecompat/CompatConfig.java
 @@text
 @@text Targets the Creative Compat jar installed 2026-11-16 and the instance's `config/quark-common.toml` (copy into the
@@ -18,16 +18,17 @@
 @@table
 ## SQ-MT-01 | config: [golems] and [boat_friction] written with their defaults; Quark Game Nerfs on with the ruled values; both mixins applied
 @group A
-@commands boot; read `config/creativecompat-common.toml` `[golems]`, `[boat_friction]`; `config/quark-common.toml` `[experimental.game_nerfs]`; grep debug.log for the two mixins
+@commands boot; read `config/creativecompat-common.toml` `[golems]`, `config/creativeelements-common.toml` `[boat_friction]`; `config/quark-common.toml` `[experimental.game_nerfs]`; grep debug.log for the two mixins
 @pass `[golems]` enabled true, deaths 5, window 12000, cooldown 24000; `[boat_friction]` blocks blue ice 0.98, packed ice 0.96, ice 0.94; no `[boat_friction] skipped`; Quark `"Game Nerfs" = true`, `Disable Iron Farms` false, `Disable Ice Roads` false, `Non Griefing Entities` only the enderman; `VillagerGolemCooldownMixin` and `BoatIceFrictionMixin` applied, no mixin error
 @fails `CompatConfig` spec; Quark config not copied; mixin target names (`m_35397_`, `m_38377_`)
-@reviewed 2026-11-20
-@code development/creativeCompat/src/main/java/com/SaintAlfonzo/creativecompat/mobs/GolemCooldown.java development/creativeCompat/src/main/java/com/SaintAlfonzo/creativecompat/surface/BoatFriction.java development/creativeCompat/src/main/java/com/SaintAlfonzo/creativecompat/mixin/VillagerGolemCooldownMixin.java development/creativeCompat/src/main/java/com/SaintAlfonzo/creativecompat/mixin/BoatIceFrictionMixin.java config/quark-common.toml#Nerfs,Iron_Farms,Farms,Roads,Griefing,Wool development/creativeCompat/src/main/java/com/SaintAlfonzo/creativecompat/CompatConfig.java#Golems,golems,GOLEMS,deaths,window,cooldown,BoatFriction,boat_friction,BOAT_FRICTION,_ice
+@reviewed 2026-12-10
+@code development/creativeCompat/src/main/java/com/SaintAlfonzo/creativecompat/mobs/GolemCooldown.java development/creativeElements/src/main/java/com/SaintAlfonzo/creativeelements/surface/BoatFriction.java development/creativeCompat/src/main/java/com/SaintAlfonzo/creativecompat/mixin/VillagerGolemCooldownMixin.java development/creativeElements/src/main/java/com/SaintAlfonzo/creativeelements/mixin/BoatIceFrictionMixin.java config/quark-common.toml#Nerfs,Iron_Farms,Farms,Roads,Griefing,Wool development/creativeCompat/src/main/java/com/SaintAlfonzo/creativecompat/CompatConfig.java#Golems,golems,GOLEMS,deaths,window,cooldown,BoatFriction,boat_friction,BOAT_FRICTION,_ice
 @owns development/creativeCompat/src/main/java/com/SaintAlfonzo/creativecompat/CompatConfig.java
 bootreject \[boat_friction\] skipped
 bootreject (Mixin apply.*failed|InvalidInjectionException).*(VillagerGolemCooldownMixin|BoatIceFrictionMixin)
 shell grep -A12 '^\[golems\]' config/creativecompat-common.toml | grep -E 'enabled|deaths|window|cooldown'
-shell grep -A12 '^\[boat_friction\]' config/creativecompat-common.toml | grep -E 'enabled|blocks'
+# r1210s1 (2026-12-10): [boat_friction] moved to Creative Elements' file in the split (creative-split #1, MovedKeys)
+shell grep -A12 '^\[boat_friction\]' config/creativeelements-common.toml | grep -E 'enabled|blocks'
 shell grep -nE '"Game Nerfs"|"Disable Iron Farms"|"Disable Ice Roads"|"Non Griefing Entities"|"Disable Wool Drops"' config/quark-common.toml
 shell grep -cE 'VillagerGolemCooldownMixin|BoatIceFrictionMixin' logs/debug.log; true
 look the values as in the pass cell; the debug.log count is at least 2

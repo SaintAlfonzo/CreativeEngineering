@@ -181,7 +181,7 @@ reject \[cdevtest\] verb=\S+ .*error=
 @pass no script error; all 8 raw skewers exist under their mods' namespaces
 @fails `PackRawSkewers` not registered
 @from batches/r1113/c2_a1.qb
-@reviewed 2026-11-20
+@reviewed 2026-12-10
 > cdevtest reg item ^(farmersdelight:raw_barbecue_stick|hostiledelight:raw_caveskewer|endersdelight:raw_crispy_skewer|ends_delight:raw_end_barbecue_stick|miners_delight:raw_improvised_barbecue_stick|nethersdelight:raw_nether_skewer|oceanic_delight:raw_seafood_skewer|veggiesdelight:raw_turnip_mutton_skewer)$
 > reload
 sleep 25

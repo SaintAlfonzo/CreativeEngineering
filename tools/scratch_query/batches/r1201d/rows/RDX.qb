@@ -51,7 +51,7 @@ look JEI half (client): no Rustic plain Pancake or Fried Dough in a "Pancake" / 
 @pass 6 Supplementaries Pancakes + Bowl -> plate; plate -> 6; knife -> 6 + Bowl; right-click gives `supplementaries:pancake`; sneak-use puts one back; broken plate drops Supplementaries pancakes
 @fails REPLACED not applied (recipes missing), PancakeStackBlock serving lookup
 @from batches/r1113/c4_a.qb passed
-@reviewed 2026-11-16
+@reviewed 2026-12-10
 > cdevtest rdetail pancakes_from_pancake
 > cdevtest rdetail pancake_from_pancakes
 > cdevtest rdetail cutting/pancakes

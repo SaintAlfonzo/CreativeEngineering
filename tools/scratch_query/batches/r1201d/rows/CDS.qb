@@ -43,7 +43,7 @@ kjsreject sample_syringe.*(?i:error)
 @commands `/cdevtest tag block creativedelight:oven_heat_sources`, `block farmersdelight:heat_sources` (has the oven), `block minecraft:mineable/shovel` (the six dough blocks), `block creativedelight:crops/farmland_soils`; `item creativedelight:hoe_harvest/5x5`, `item forge:storage_blocks/sourdough`
 @pass oven_heat_sources lists campfires, fire and lava; farmersdelight:heat_sources lists `creativedelight:oven`; the shovel tag lists the six Creative Delight dough blocks; farmland_soils has farmland, rich soil farmland and mulch; the 5x5 hoe tag is not empty; the sourdough storage tag holds `creativedelight:sourdough_block` (Creative Delight's tag scripts loaded)
 @fails CD tag script not loaded (`creativedelight` `kubejs_startup` tag scripts), or a pack tag script naming the old `creativeengineering:` tag ids
-@reviewed 2026-11-26
+@reviewed 2026-12-10
 # rewritten 2026-11-26 (r1126q writer-5): the old boot-2 baseline dumps (perf/runs/rcs234) are gone and the ids moved to creativedelight: on 2026-11-09, so the row reads the live tags with /cdevtest tag instead of diffing dumps
 > cdevtest tag block creativedelight:oven_heat_sources
 > cdevtest tag block farmersdelight:heat_sources

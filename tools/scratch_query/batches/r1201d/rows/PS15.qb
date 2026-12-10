@@ -886,6 +886,7 @@ look recipes powergrid_acid: exactly the one heated recipe (id contains powergri
 @pass boot 1: `upgrade_aquatic` in the `on` list; the tree has an oak trunk and mulberry leaves (the override still wins over UA's Java registration); boot 2: `Done (`, no `Unknown registry key ... upgrade_aquatic:river_tree`, no other ERR naming upgrade_aquatic; `upgrade_aquatic` in the `off` list
 @fails boot 1 tree has a river log trunk: the pack override lost (pack position); boot 2 fails on another file: grep the error's path and move that file too
 @from batches/r1116/ps15_a.qb
+@reviewed 2026-12-10
 shell grep -n "mod data packs on" logs/latest.log | cut -c1-300
 > forceload add 400 400 420 420
 sleep 2
@@ -1230,7 +1231,7 @@ look the layer stack: 8 -> 4 after the first fire (saltMeltSnowLayers 4, melting
 @@table
 ## SQ-PS15-24 | a torch lights an unlit campfire and is used up; a soul torch only a soul campfire
 @group A
-@reviewed 2026-11-26
+@reviewed 2026-12-10
 @commands Survival player with 2 torches and 2 soul torches. Under a roof: place a campfire and a soul campfire (both unlit, Unlit Campfire). Right click the campfire with a soul torch; then with a torch. Right click the soul campfire with a torch; then with a soul torch. A third campfire waterlogged: right click with a torch
 @pass soul torch on the campfire: nothing, nothing used; torch: campfire lit, 1 torch used; torch on the soul campfire: nothing; soul torch: lit, 1 used; waterlogged campfire stays unlit, nothing used
 @fails lit by the wrong torch: `soulflameRule` off or `isSoul` path check; torch kept: `torchConsumed` off or creative mode
@@ -1409,7 +1410,7 @@ reject (\[cdevtest\] .*(done=0|error=)|Unknown (item|block|block type|entity)|In
 ## SQ-PS15-30 | the End: campfires cannot be lit by torch, flint and steel or fire charge; soul campfires can
 @family server/end/player
 @group A
-@reviewed 2026-11-26
+@reviewed 2026-12-10
 @commands `/execute in minecraft:the_end run tp @p 100 50 0` onto a platform; survival player with torch, flint and steel (note durability), fire charge, soul torch. Place an unlit campfire and an unlit soul campfire; right click the campfire with each of torch, flint and steel, fire charge; then the soul campfire with flint and steel, then a second soul campfire with a soul torch
 @pass campfire: stays unlit each time, extinguish (fizz) sound, torch and fire charge kept, flint and steel durability unchanged; soul campfires light (flint and steel used, soul torch used)
 @fails campfire lights: `CampfireEnd` not registered or `endUnlightable` off; flint and steel durability lost: event not canceled before the item use; soul campfire refused: `isSoul` path check
