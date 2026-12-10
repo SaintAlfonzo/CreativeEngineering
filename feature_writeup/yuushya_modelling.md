@@ -66,7 +66,7 @@ Modelling Chisel templates).
 |---|---|---|
 | `yuushya:color_picker_item` | Color Picker | Right click a block: color to clipboard and stored; left click: stored color to clipboard. Recipe: The Encyclopedia + cauldron. |
 | `yuushya:history_item` | History List | Opens a list of model blocks the player broke recently (menu `yuushya:history`); off hand picks Entity or Item Block list. |
-| 32 primitives | `cube_0` to `cube_11`, `cylinder_0/1`, `circle_0/1`, `circle_hollow_0/1`, `triangle_0/1`, `chibi_0` to `chibi_6`, `chibi_0_alt`, `anatomy_0` to `anatomy_2`, `anatomy_0_alt` | Model shapes for Item Block layers (cubes, prisms, slab, pillar, cylinders, circles, triangles, chibi figure parts). Stack 16, rare. New creative tab "Yuushya - Modeling Primitive". `cube_0` has a recipe; 31 stonecutting recipes cut the rest from `cube_0`. |
+| 32 primitives | `cube_0` to `cube_11`, `cylinder_0/1`, `circle_0/1`, `circle_hollow_0/1`, `triangle_0/1`, `chibi_0` to `chibi_6`, `chibi_0_alt`, `anatomy_0` to `anatomy_2`, `anatomy_0_alt` | Model shapes for Item Block layers (cubes, prisms, slab, pillar, cylinders, circles, triangles, chibi figure parts). Stack 16, rare. New creative tab "Yuushya - Modeling Primitive". `cube_0` has a crafting recipe; in the stonecutter any primitive cuts into any of the other 31 (32 stonecutting recipes, each taking the other 31 as input; DF31, `decor-and-framed-blocks #7`). |
 
 Lang has `item.yuushya.cube_12` (Small Pillar) with no item registered; harmless (B4).
 
@@ -86,7 +86,7 @@ Lang has `item.yuushya.cube_12` (Small Pillar) with no item registered; harmless
 - **Removed**: Architectury dependency (2.4 is Forge-only; Architectury stays in the pack for its other users, see
   [mod_sides.md](../mod_sides.md)), the Patchouli guide book and its join advancement (the pack drops advancements
   anyway), the optional `yuushya` content mod dependency.
-- **Recipes**: 17 -> 52 (6 shaped, 15 shapeless, 31 stonecutting); the 17 old ids keep their names.
+- **Recipes**: 17 -> 52 (6 shaped, 15 shapeless, 31 stonecutting); the 17 old ids keep their names. Since build `-07` (2026-12-10, DF31): 54 recipes, the Text Block (`#111`) and `cube_0_stonecutting` added, and every primitive cut takes any other primitive.
 - **Loot**: `blocks/showblock` (was in 2.2) and new `blocks/itemblock` (self drop, survives explosion). `blocks/textblock` (self drop, survives
   explosion; built 2026-12-09, `mod-integration #111`). The owner ruled 2026-12-05 to add a recipe and a loot table, fix `isShown`
   (an upstream bug), show the hex color field and fix color and font pick with nothing selected (`#111` to `#114`); Item Block
@@ -219,7 +219,7 @@ Drafted for the build; queue rows (`SQ-YMB-`, `CQ-YMB-`) are written when it is 
 - [x] **YMB-08 Item Block:** place, add 3 item layers, set position, rotation, scale, color, brightness, AO, full-block
   AO, mirror; relog; break with the Destroy item -> everything kept; with full-block AO on, standing inside does
   suffocate on a dedicated server the same as in single player (B3).
-- [x] **YMB-09 Primitives:** stonecutter on `cube_0` -> 31 options; primitives place into an Item Block and render;
+- [ ] **YMB-09 Primitives:** stonecutter on `cube_0` (or any other primitive) -> 31 options, never the held one (DF31); primitives place into an Item Block and render;
   JEI lists the 32 items and the Modeling Primitive tab.
 - [x] **YMB-10 Recipes and loot (B1):** JEI shows all 52 Yuushya recipes; mining an Entity Block and an Item Block by
   hand drops the block. *2026-12-04 scratch server PASSED (r1204, SQ-RFX-17).*
@@ -244,3 +244,4 @@ Drafted for the build; queue rows (`SQ-YMB-`, `CQ-YMB-`) are written when it is 
 - 2026-11-25: A11 look-check: port faults P1 to P3 fixed in build 02 (section 1.5b), upstream bug B7 and three
   upstream behaviors recorded (section 1.5).
 - 2026-12-04: phase B built (plan B0 to B6): Text Block with its screen, two-line text, fonts and item transforms, builds `2.4.1-ce-19.2-03` to `-05`, 05 installed; run r1204y in [scratch_run_2026-12-03b.md](testing/scratch_run_2026-12-03b.md) section 7 (YMB-02 and YMB-14 single client PASS; YMB-09 and the font shots left to the owner). Rows `mod-integration #29` and `#36`.
+- 2026-12-10: build `2.4.1-ce-19.2-07` installed: DF31, any of the 32 primitives cuts into any other in the stonecutter (`decor-and-framed-blocks #7`); `tools/yuushya_data_check.py` checks the 32 x 31 inputs; CQ-YMB-09 counts a second input.

@@ -1166,7 +1166,7 @@ writeup's test list and here, under its family. Ids: writeup tests `PREFIX-NN`, 
 - **SHB-26** Tooltip: hover the trap item -> three behavior lines; with Shift the catch list by name. | [farming_for_blockheads.md](../farming_for_blockheads.md)
 - **YMB-05** Face count: press the face count button on a 3-layer block -> a count shows, no lag spike. | [yuushya_modelling.md](../yuushya_modelling.md)
 - **YMB-07** Item model cache (B2): a hotbar of 9 configured Entity and Item Block items, open and close the inventory and JEI for 5 minutes -> client heap after GC does not keep growing (JFR or F3 memory). | [yuushya_modelling.md](../yuushya_modelling.md)
-- **YMB-09** Primitives: stonecutter on `cube_0` -> 31 options; primitives place into an Item Block and render; JEI lists the 32 items and the Modeling Primitive tab. | [yuushya_modelling.md](../yuushya_modelling.md)
+- **YMB-09** Primitives: stonecutter on `cube_0` (or any other primitive, DF31) -> 31 options, never the held one; primitives place into an Item Block and render; JEI lists the 32 items and the Modeling Primitive tab. | [yuushya_modelling.md](../yuushya_modelling.md)
 - **YMB-10** Recipes and loot (B1): JEI shows all 52 Yuushya recipes; mining an Entity Block and an Item Block by hand drops the block. | [yuushya_modelling.md](../yuushya_modelling.md)
 - **YMB-14** Text Block screen, fonts: open a Text Block, pick a font from the font list -> the text on the block is drawn in that font. | [yuushya_modelling.md](../yuushya_modelling.md)
 - **YMB-14** Text Block styles: select text, press B, I, U, S, O in turn and C -> each style shows in the box and on the block. | [yuushya_modelling.md](../yuushya_modelling.md)
