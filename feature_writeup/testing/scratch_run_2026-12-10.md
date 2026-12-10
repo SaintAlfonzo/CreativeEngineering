@@ -187,3 +187,40 @@ EFB (drive r1210pbe, perf/runs/r1210pbe):
 
 Totals over the run (latest per id): PASS 35, FAIL 13, LOOK 8 (owner shots), BATCH-FAULT 1; not run: 7 ELB drafts,
 SQ-OXD-18 draft.
+
+## 9. Fix round (after commits 45d080b9f, 97cf245bb; creativebrewing and creativeengineering installed)
+
+Run notes:
+- 04:54 drive r1210pb2 (perf/runs/r1210pb2): SQ-ELB-09, -41, SQ-IP-60, -61 all PASS (rows fixed by the
+  orchestrator: one wired end, insulated tag, pool floor at y -64). item-physics #25 was a batch cause (open pool floor).
+- 04:55 to 05:01 row writer added `/elbq line WHO` to tools/scratch_query/elbq_probe.js (hook and lead endpoints, cells
+  crossed) and rows SQ-ELB-31, -32, -33 in tools/scratch_query/batches/r1210/elb_lines.qb (landing shelf behind each
+  rod row, cow on a pedestal so the lead runs through the row band). 05:01 drive r1210pb3: all three FAIL with aim
+  proven: SETUP and AIM checks pass (landed hook line from 20298.5,-58.83,20040.5 to 20298.5,-58.0,20049.77 crosses
+  the copper cell 20298,-59,20044; the pedestal lead crosses 20362,-59,20038), yet no stuck hook (nograv=false), no
+  hold, no Shocked, rods at Damage 0. Product: electrified-blocks #15 (rows missed by LineShocks, or a bot cast not
+  counted as using the item).
+- 05:06 pair SQ-OXD-15: the client joined (the creative-brewing #4 fix works) but crashed at 05:09 on
+  `Registry entry not present: powergrid:thermometer` (the pair server had no Power Grid: prep_srv drops it unless
+  PGJAR; environment). 05:12 re-prep with `PGJAR=mods/backportedPowerGrid-0.6.2-ce-19.2-20.jar`: SQ-OXD-15 PASS.
+- 05:15 capture client (`serve --world r1210cap2 --xmx 6G`): CQ-YMB-09 count checks pass (per-call rewrite), LOOK
+  stonecutter shot. CQ-ELB-16 (electrified-blocks #2, widening): BF-FIX look `from` array -> string, fills
+  `allow_fail`; rerun: shots taken, only a `gamemode survival` setup cmd failed (now `allow_fail`), BATCH-FAULT, LOOK
+  for the owner. Client stopped; game_jvms.sh empty.
+- Widening: no other existing pair (client + server) rows cover the four plans; new pair rows (for example the
+  ELB-26 relog and restart embed look) would be new row writing, left for a later run.
+
+| ID | Result | Evidence |
+|---|---|---|
+| SQ-ELB-09 | PASS | r1210pb2, all checks |
+| SQ-ELB-41 | PASS | r1210pb2, all checks |
+| SQ-IP-60 | PASS | r1210pb2, all checks |
+| SQ-IP-61 | PASS | r1210pb2, all checks |
+| SQ-ELB-31 | FAIL | r1210pb3: aim proven by /elbq line, no stuck hook, no hold, rod Damage 0 (electrified-blocks #15) |
+| SQ-ELB-32 | FAIL | r1210pb3: MV and HV lines cross, no break or shock (electrified-blocks #15) |
+| SQ-ELB-33 | FAIL | r1210pb3: leads cross the rows, no burn-out or shock (electrified-blocks #15) |
+| SQ-OXD-15 | PASS | pair3_res: client joined and stayed (creative-brewing #4 fixed) |
+| CQ-YMB-09 | LOOK | counts pass; stonecutter shot for the owner |
+| CQ-ELB-16 | BATCH-FAULT | setup cmd only; shots for the owner (test_captures/judgement/qrun_r1206_client_res/) |
+
+Run totals now (latest per id): PASS 41, FAIL 10, LOOK 10 (owner shots), BATCH-FAULT 1 (CQ-ELB-16).

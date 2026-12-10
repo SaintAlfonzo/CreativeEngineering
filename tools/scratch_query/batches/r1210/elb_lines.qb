@@ -1,0 +1,280 @@
+# SPDX-License-Identifier: GPL-3.0-only
+# Scratch run r1210pb fix round (2026-12-10), row writer elb-lines: SQ-ELB-31, -32, -33 again (copies of the elb.qb
+# rows, same ids), now with a line reader so a miss of the aim is told from a product fault. In r1210pb (rows logs
+# perf/runs/r1210pb/s00_res/rows/SQ-ELB-31.log, -32.log, perf/runs/r1210pbr/s00_res/rows/SQ-ELB-33.log) every bot read
+# held=false, shocked=0 and rods Damage 0, with no read of where the hook or lead was.
+# Rules: electrified_blocks.md section 2 "Lines" (straight segment hand -> end, checked every 4 ticks; a lead only while a
+# player holds it and an end moved a block; a rod only while the player uses it); code Creative Common effect/LineShocks
+# (Line.from = hand at eye y - 0.45, Line.to = hook position or the mob's middle), LineRules, Creative Engineering
+# electrified/RowLines (a crossed row block is hit where the segment enters its collision box).
+# Aim found wrong in r1210pb (geometry from the code, not a product reading):
+#   rods: the hand is at y -58.83 (bot feet -60), a 15-degree-up cast flies over the 1-block-up row (top y -58) and lands on
+#   the ground (hook y -60) about 9 blocks out, so the line passes 3.5 blocks out at y -59.2: under the row (cell y -59
+#   spans -59 to -58). Fix: a 2-high stone landing shelf (top y -58) behind the row, 1 block gap, so the landed hook sits
+#   at y -58 and the whole line stays inside the row's y band (it must cross the row block).
+#   leads: hand y -58.83 to the cow's middle y -59.3 at 6 blocks gave y -59.1 at the row: under it. Fix: the cow is moved
+#   onto a 1-block stone pedestal (middle y -58.3), and the bot stands 1 block nearer (lead 5.1 blocks, under the 6-block
+#   pull distance).
+# Reader: tools/scratch_query/elbq_probe.js `/elbq line WHO` (see its header). Checks named (?P<AIM_...>) or
+# (?P<SETUP_...>) fail on the aim or the cast/tie, not on the product; the rest are the product. Group A superflat
+# (ground y -61), own area x 20288-20375, z 20032-20087.
+
+@@section 1
+@@title elb lines: rod and lead lines across live rows with a line reader (r1210pb fix round, 2026-12-10)
+@@family server/blocks/effects
+@@feature electrified_blocks effects shock_faraday
+@@phase server
+@@date 2026-12-10
+@@reviewed 2026-12-10
+@@jars creativecommon creativeengineering creativecompat creativeequipment creativedevtools
+@@sources feature_writeup/electrified_blocks.md feature_writeup/effects.md feature_writeup/old_plans_need_execute/plan_shocked_electrified.md
+@@code development/creativeEngineering/src/main/java/com/SaintAlfonzo/creativeengineering/electrified development/creativeCommon/src/main/java/com/SaintAlfonzo/creativecommon/effect
+@@prep difficulty=normal spawn-monsters=true spawn-animals=true spawn-npcs=true
+
+## SQ-ELB-31 | Rod line across a live LV row: held and zapped, the line breaks after 4 s, the rod loses 20 %
+@group A
+@commands a 5-copper LV row one block up (y -59), both ends wired; a stone landing shelf (top y -58) 2 to 8 blocks south of it; a vulnerable bot 3.5 blocks north, facing south 15 degrees up, casts a fishing rod (`pbot useitem`), the hook lands on the shelf so the line crosses the row; `/elbq line` at cast, `/elbq` and `/elbq line` at 1.5 s and 6.5 s; the rod's Damage
+@pass ELB-31 server part: the cast read shows a rod line (SETUP); no landed hook whose line misses the row (AIM); at 1.5 s held, the hook stuck (nograv=true) on the row; at 6.5 s free and the line gone (lines=0); rod Damage 12 or 13 of 64 (20 %). An AIM or SETUP failure is a BATCH-FAULT. Wire part, jump, crouch and feather on a stick: not covered
+@fails LineShocks (RodLine, onLevelTick, touch -> WireHold.lineContact), LineRules.durabilityCost, the row source RowLines (LineShocks.SOURCES)
+@family server/player/effects
+@code development/creativeCommon/src/main/java/com/SaintAlfonzo/creativecommon/effect development/creativeEngineering/src/main/java/com/SaintAlfonzo/creativeengineering/electrified
+pace 0.3
+> gamerule doMobSpawning false
+> time set midnight
+> forceload add 20288 20032 20311 20055
+sleep 2
+> kill @e[type=!minecraft:player,x=20288,y=-64,z=20032,dx=23,dy=80,dz=23]
+> fill 20288 -61 20032 20311 -61 20055 minecraft:stone
+> fill 20288 -60 20032 20311 -50 20055 minecraft:air
+> setblock 20295 -59 20044 immersiveengineering:connector_lv[facing=east]
+> fill 20296 -59 20044 20300 -59 20044 minecraft:waxed_copper_block
+> setblock 20301 -59 20044 immersiveengineering:connector_lv[facing=west]
+> setblock 20292 -60 20044 createaddition:creative_energy
+> setblock 20292 -59 20044 immersiveengineering:connector_lv[facing=down]
+> cdevtest use 20295 -59 20044 held=immersiveengineering:wirecoil_copper{linkingPos:{X:20292,Y:-59,Z:20044,index:0},linkingDim:'minecraft:overworld',linkingOffset:{X:0,Y:0,Z:0},linkingTarget:{side:1,hitX:0.5f,hitY:0.5f,hitZ:0.5f}} face=west
+> setblock 20304 -60 20044 createaddition:creative_energy
+> setblock 20304 -59 20044 immersiveengineering:connector_lv[facing=down]
+> cdevtest use 20301 -59 20044 held=immersiveengineering:wirecoil_copper{linkingPos:{X:20304,Y:-59,Z:20044,index:0},linkingDim:'minecraft:overworld',linkingOffset:{X:0,Y:0,Z:0},linkingTarget:{side:1,hitX:0.5f,hitY:0.5f,hitZ:0.5f}} face=east
+> cdevtest use 20295 -59 20044 held=immersiveengineering:hammer face=west
+# landing shelf after the hammer (not next to the row: z 20045 stays air); a -15 pitch cast lands about 9.2 blocks out (z ~20049.7)
+> fill 20296 -60 20046 20300 -59 20052 minecraft:stone
+> pbot spawn b31 20298.5 -60 20040.5 minecraft:overworld survival
+sleep 5
+> clear b31
+> effect clear b31
+> pbot vulnerable b31 on
+> pbot pickup b31 off
+> pbot inv b31 set 0 minecraft:fishing_rod 1
+> pbot inv b31 select 0
+> pbot look b31 0 -15
+sleep 1
+> pbot useitem b31 main
+> elbq line b31
+sleep 1.2
+> elbq b31
+> elbq line b31
+sleep 5
+> elbq b31
+> elbq line b31
+> pbot inv b31 get
+count verb=use main=empty off=empty state="immersiveengineering:connector_(lv|mv|hv)\[ >= 2
+expect (?P<SETUP_cast_rod_line_read>\[elbq\] line who=b31 kind=rod end=hook )
+count (?P<AIM_landed_hook_line_misses_row>\[elbq\] line who=b31 kind=rod (?=.*ground=true)(?!.*cross=\S*(?:2029[6-9]|20300),-59,20044=)) == 0
+expect \[elbq\] who=b31 held=true
+expect \[elbq\] line who=b31 kind=rod (?=.*nograv=true)(?=.*cross=\S*(?:2029[6-9]|20300),-59,20044=)
+expect \[elbq\] who=b31 held=false
+expect \[elbq\] line who=b31 lines=0$
+expect verb=pbot\.inv bot=b31 slot=0 item=minecraft:fishing_rod\*1\{Damage:1[23]\}
+> pbot remove b31
+> kill @e[type=!minecraft:player,x=20288,y=-64,z=20032,dx=23,dy=80,dz=23]
+> forceload remove 20288 20032 20311 20055
+reject Unknown or incomplete command|Incorrect argument for command|Unknown item|Unknown block
+reject verb=(use|break|state|items|energy|place|makes|tagsof) .*error=
+reject \[elbq\] .*error
+
+## SQ-ELB-32 | Rod line across live MV and HV rows: breaks at once with an MV shock, no hold, 20 % durability
+@group A
+@commands MV and HV 5-copper rows one block up, both ends wired (electrum, steel), each with a stone landing shelf behind it as in SQ-ELB-31 (the HV row moved to z 20070 so its shelf fits); a bot casts across each; `/elbq line` at cast, `/elbq` and `/elbq line` at 1.5 s; rod Damage
+@pass ELB-32: both cast reads show a rod line (SETUP); no landed hook whose line misses its row (AIM); neither bot held, both Shocked II (an MV shock), both lines gone at 1.5 s (lines=0), both rods Damage 12 or 13. A landed hook whose line crosses the row and no shock is a product fault. An AIM or SETUP failure is a BATCH-FAULT
+@fails LineRules.effect / holderLevel / breaksAtOnce, LineShocks.breakLine and wear
+@family server/player/effects
+@code development/creativeCommon/src/main/java/com/SaintAlfonzo/creativecommon/effect development/creativeEngineering/src/main/java/com/SaintAlfonzo/creativeengineering/electrified
+pace 0.3
+> gamerule doMobSpawning false
+> time set midnight
+> forceload add 20320 20032 20343 20087
+sleep 2
+> kill @e[type=!minecraft:player,x=20320,y=-64,z=20032,dx=23,dy=80,dz=55]
+> fill 20320 -61 20032 20343 -61 20087 minecraft:stone
+> fill 20320 -60 20032 20343 -50 20087 minecraft:air
+> setblock 20327 -59 20038 immersiveengineering:connector_mv[facing=east]
+> fill 20328 -59 20038 20332 -59 20038 minecraft:waxed_copper_block
+> setblock 20333 -59 20038 immersiveengineering:connector_mv[facing=west]
+> setblock 20324 -60 20038 createaddition:creative_energy
+> setblock 20324 -59 20038 immersiveengineering:connector_mv[facing=down]
+> cdevtest use 20327 -59 20038 held=immersiveengineering:wirecoil_electrum{linkingPos:{X:20324,Y:-59,Z:20038,index:0},linkingDim:'minecraft:overworld',linkingOffset:{X:0,Y:0,Z:0},linkingTarget:{side:1,hitX:0.5f,hitY:0.5f,hitZ:0.5f}} face=west
+> setblock 20336 -60 20038 createaddition:creative_energy
+> setblock 20336 -59 20038 immersiveengineering:connector_mv[facing=down]
+> cdevtest use 20333 -59 20038 held=immersiveengineering:wirecoil_electrum{linkingPos:{X:20336,Y:-59,Z:20038,index:0},linkingDim:'minecraft:overworld',linkingOffset:{X:0,Y:0,Z:0},linkingTarget:{side:1,hitX:0.5f,hitY:0.5f,hitZ:0.5f}} face=east
+> cdevtest use 20327 -59 20038 held=immersiveengineering:hammer face=west
+> setblock 20327 -59 20070 immersiveengineering:connector_hv[facing=east]
+> fill 20328 -59 20070 20332 -59 20070 minecraft:waxed_copper_block
+> setblock 20333 -59 20070 immersiveengineering:connector_hv[facing=west]
+> setblock 20324 -60 20070 createaddition:creative_energy
+> setblock 20324 -59 20070 immersiveengineering:connector_hv[facing=down]
+> cdevtest use 20327 -59 20070 held=immersiveengineering:wirecoil_steel{linkingPos:{X:20324,Y:-59,Z:20070,index:0},linkingDim:'minecraft:overworld',linkingOffset:{X:0,Y:0,Z:0},linkingTarget:{side:1,hitX:0.5f,hitY:0.5f,hitZ:0.5f}} face=west
+> setblock 20336 -60 20070 createaddition:creative_energy
+> setblock 20336 -59 20070 immersiveengineering:connector_hv[facing=down]
+> cdevtest use 20333 -59 20070 held=immersiveengineering:wirecoil_steel{linkingPos:{X:20336,Y:-59,Z:20070,index:0},linkingDim:'minecraft:overworld',linkingOffset:{X:0,Y:0,Z:0},linkingTarget:{side:1,hitX:0.5f,hitY:0.5f,hitZ:0.5f}} face=east
+> cdevtest use 20327 -59 20070 held=immersiveengineering:hammer face=west
+# landing shelves after the hammers (1 block gap behind each row); casts land about 9.2 blocks out (z ~20043.7, ~20075.7)
+> fill 20328 -60 20040 20332 -59 20046 minecraft:stone
+> fill 20328 -60 20072 20332 -59 20078 minecraft:stone
+> pbot spawn b32m 20330.5 -60 20034.5 minecraft:overworld survival
+> pbot spawn b32h 20330.5 -60 20066.5 minecraft:overworld survival
+sleep 5
+> clear b32m
+> effect clear b32m
+> pbot vulnerable b32m on
+> pbot pickup b32m off
+> clear b32h
+> effect clear b32h
+> pbot vulnerable b32h on
+> pbot pickup b32h off
+> pbot inv b32m set 0 minecraft:fishing_rod 1
+> pbot inv b32m select 0
+> pbot look b32m 0 -15
+> pbot inv b32h set 0 minecraft:fishing_rod 1
+> pbot inv b32h select 0
+> pbot look b32h 0 -15
+sleep 1
+pace 0
+> pbot useitem b32m main
+> elbq line b32m
+pace 0.3
+> pbot useitem b32h main
+> elbq line b32h
+sleep 1.2
+> elbq b32m
+> elbq line b32m
+> elbq b32h
+> elbq line b32h
+> pbot inv b32m get
+> pbot inv b32h get
+count verb=use main=empty off=empty state="immersiveengineering:connector_(lv|mv|hv)\[ >= 4
+expect (?P<SETUP_cast_rod_line_read_mv>\[elbq\] line who=b32m kind=rod end=hook )
+expect (?P<SETUP_cast_rod_line_read_hv>\[elbq\] line who=b32h kind=rod end=hook )
+count (?P<AIM_landed_hook_line_misses_mv_row>\[elbq\] line who=b32m kind=rod (?=.*ground=true)(?!.*cross=\S*(?:2032[89]|2033[012]),-59,20038=)) == 0
+count (?P<AIM_landed_hook_line_misses_hv_row>\[elbq\] line who=b32h kind=rod (?=.*ground=true)(?!.*cross=\S*(?:2032[89]|2033[012]),-59,20070=)) == 0
+expect \[elbq\] who=b32m held=false immune=false shocked=2
+expect \[elbq\] who=b32h held=false immune=false shocked=2
+count \[elbq\] line who=b32m lines=0$ >= 1
+count \[elbq\] line who=b32h lines=0$ >= 1
+expect verb=pbot\.inv bot=b32m slot=0 item=minecraft:fishing_rod\*1\{Damage:1[23]\}
+expect verb=pbot\.inv bot=b32h slot=0 item=minecraft:fishing_rod\*1\{Damage:1[23]\}
+> pbot remove b32m
+> pbot remove b32h
+> kill @e[type=!minecraft:player,x=20320,y=-64,z=20032,dx=23,dy=80,dz=55]
+> forceload remove 20320 20032 20343 20087
+reject Unknown or incomplete command|Incorrect argument for command|Unknown item|Unknown block
+reject verb=(use|break|state|items|energy|place|makes|tagsof) .*error=
+reject \[elbq\] .*error
+
+## SQ-ELB-33 | Lead across a live row: burns out at LV (drops the lead, both slightly shocked), destroyed at MV (no drop, MV shock)
+@group A
+@commands LV and MV 5-copper rows one block up, both ends wired; a bot 2.5 blocks north of each row leashes a cow (speed 0) between it and the row (`pbot hold lead`, `pbot interact`); `/elbq line` at tie; the cow is teleported onto a 1-block stone pedestal south of the row so the lead (hand y -58.83 to cow middle y -58.3) crosses the row block; `/elbq line` and `/elbq` right after and 1 s later, the cows' effects and Leash, items around
+@pass ELB-33: both tie reads show a lead line (SETUP); no lead to a cow on its pedestal whose line misses the row (AIM); after the crossing the LV holder has Shocked I (slight), the MV holder Shocked II, both cows Shocked I; neither cow still leashed, both lead lines gone (lines=0); exactly one lead item on the ground (the LV one). A lead read crossing the row with no shock is a product fault; an AIM or SETUP failure is a BATCH-FAULT. A fence-knot lead: not covered
+@fails MobLeashLineMixin (track), LineShocks lead line (tied: checked when an end moved a block), LineRules.dropsItem / holderLevel
+@family server/player/effects
+@code development/creativeCommon/src/main/java/com/SaintAlfonzo/creativecommon/effect development/creativeEngineering/src/main/java/com/SaintAlfonzo/creativeengineering/electrified
+pace 0.3
+> gamerule doMobSpawning false
+> time set midnight
+> forceload add 20352 20032 20375 20055
+sleep 2
+> kill @e[type=!minecraft:player,x=20352,y=-64,z=20032,dx=23,dy=80,dz=23]
+> fill 20352 -61 20032 20375 -61 20055 minecraft:stone
+> fill 20352 -60 20032 20375 -50 20055 minecraft:air
+> setblock 20359 -59 20038 immersiveengineering:connector_lv[facing=east]
+> fill 20360 -59 20038 20364 -59 20038 minecraft:waxed_copper_block
+> setblock 20365 -59 20038 immersiveengineering:connector_lv[facing=west]
+> setblock 20356 -60 20038 createaddition:creative_energy
+> setblock 20356 -59 20038 immersiveengineering:connector_lv[facing=down]
+> cdevtest use 20359 -59 20038 held=immersiveengineering:wirecoil_copper{linkingPos:{X:20356,Y:-59,Z:20038,index:0},linkingDim:'minecraft:overworld',linkingOffset:{X:0,Y:0,Z:0},linkingTarget:{side:1,hitX:0.5f,hitY:0.5f,hitZ:0.5f}} face=west
+> setblock 20368 -60 20038 createaddition:creative_energy
+> setblock 20368 -59 20038 immersiveengineering:connector_lv[facing=down]
+> cdevtest use 20365 -59 20038 held=immersiveengineering:wirecoil_copper{linkingPos:{X:20368,Y:-59,Z:20038,index:0},linkingDim:'minecraft:overworld',linkingOffset:{X:0,Y:0,Z:0},linkingTarget:{side:1,hitX:0.5f,hitY:0.5f,hitZ:0.5f}} face=east
+> cdevtest use 20359 -59 20038 held=immersiveengineering:hammer face=west
+> setblock 20359 -59 20049 immersiveengineering:connector_mv[facing=east]
+> fill 20360 -59 20049 20364 -59 20049 minecraft:waxed_copper_block
+> setblock 20365 -59 20049 immersiveengineering:connector_mv[facing=west]
+> setblock 20356 -60 20049 createaddition:creative_energy
+> setblock 20356 -59 20049 immersiveengineering:connector_mv[facing=down]
+> cdevtest use 20359 -59 20049 held=immersiveengineering:wirecoil_electrum{linkingPos:{X:20356,Y:-59,Z:20049,index:0},linkingDim:'minecraft:overworld',linkingOffset:{X:0,Y:0,Z:0},linkingTarget:{side:1,hitX:0.5f,hitY:0.5f,hitZ:0.5f}} face=west
+> setblock 20368 -60 20049 createaddition:creative_energy
+> setblock 20368 -59 20049 immersiveengineering:connector_mv[facing=down]
+> cdevtest use 20365 -59 20049 held=immersiveengineering:wirecoil_electrum{linkingPos:{X:20368,Y:-59,Z:20049,index:0},linkingDim:'minecraft:overworld',linkingOffset:{X:0,Y:0,Z:0},linkingTarget:{side:1,hitX:0.5f,hitY:0.5f,hitZ:0.5f}} face=east
+> cdevtest use 20359 -59 20049 held=immersiveengineering:hammer face=west
+# pedestals 2 blocks south of each row (after the hammers): a cow on one has its middle at y -58.3, inside the row's y band
+> setblock 20362 -60 20040 minecraft:stone
+> setblock 20362 -60 20051 minecraft:stone
+> pbot spawn b33 20362.5 -60 20035.5 minecraft:overworld survival
+> summon minecraft:cow 20362.5 -60 20037.0 {PersistenceRequired:1b,Silent:1b,CustomName:'"c33"',Tags:["c33"],Health:10.0f,Attributes:[{Name:"minecraft:generic.movement_speed",Base:0.0d}]}
+> pbot spawn b33m 20362.5 -60 20046.5 minecraft:overworld survival
+> summon minecraft:cow 20362.5 -60 20048.0 {PersistenceRequired:1b,Silent:1b,CustomName:'"c33m"',Tags:["c33m"],Health:10.0f,Attributes:[{Name:"minecraft:generic.movement_speed",Base:0.0d}]}
+sleep 5
+> clear b33
+> effect clear b33
+> pbot vulnerable b33 on
+> pbot pickup b33 off
+> clear b33m
+> effect clear b33m
+> pbot vulnerable b33m on
+> pbot pickup b33m off
+> pbot hold b33 minecraft:lead
+> pbot interact b33 @e[tag=c33,limit=1] main
+> data get entity @e[tag=c33,limit=1] Leash
+> elbq line b33
+> pbot hold b33m minecraft:lead
+> pbot interact b33m @e[tag=c33m,limit=1] main
+> data get entity @e[tag=c33m,limit=1] Leash
+> elbq line b33m
+pace 0
+> tp @e[tag=c33,limit=1] 20362.5 -59 20040.5
+> elbq line b33
+> tp @e[tag=c33m,limit=1] 20362.5 -59 20051.5
+> elbq line b33m
+sleep 0.6
+> elbq b33
+> elbq b33m
+> data get entity @e[tag=c33,limit=1] ActiveEffects
+> data get entity @e[tag=c33m,limit=1] ActiveEffects
+pace 0.3
+sleep 1
+> data get entity @e[tag=c33,limit=1] Leash
+> data get entity @e[tag=c33m,limit=1] Leash
+> elbq line b33
+> elbq line b33m
+> cdevtest items 20362 -60 20038 6
+> cdevtest items 20362 -60 20049 6
+count verb=use main=empty off=empty state="immersiveengineering:connector_(lv|mv|hv)\[ >= 4
+count \bc33m? has the following entity data: \{UUID: ?\[I; >= 2
+expect (?P<SETUP_tie_lead_line_read_lv>\[elbq\] line who=b33 kind=lead end=c33 )
+expect (?P<SETUP_tie_lead_line_read_mv>\[elbq\] line who=b33m kind=lead end=c33m )
+count (?P<AIM_pedestal_lead_misses_lv_row>\[elbq\] line who=b33 kind=lead end=c33 (?=.*ez=20040\.50)(?!.*cross=\S*(?:2036[0-4]),-59,20038=)) == 0
+count (?P<AIM_pedestal_lead_misses_mv_row>\[elbq\] line who=b33m kind=lead end=c33m (?=.*ez=20051\.50)(?!.*cross=\S*(?:2036[0-4]),-59,20049=)) == 0
+expect \[elbq\] who=b33 held=false immune=false shocked=1
+expect \[elbq\] who=b33m held=false immune=false shocked=2
+expect \bc33 has the following entity data: (?=.*creativecommon:shocked)(?=.*Amplifier: ?0b)
+expect \bc33m has the following entity data: (?=.*creativecommon:shocked)(?=.*Amplifier: ?0b)
+count \bc33m? has the following entity data: \{UUID <= 2
+count \[elbq\] line who=b33m? lines=0$ >= 2
+expect verb=items items=\S*minecraft:lead:1\b
+count verb=items items=\S*minecraft:lead:1\b == 1
+> pbot remove b33
+> pbot remove b33m
+> kill @e[type=!minecraft:player,x=20352,y=-64,z=20032,dx=23,dy=80,dz=23]
+> forceload remove 20352 20032 20375 20055
+reject Unknown or incomplete command|Incorrect argument for command|Unknown item|Unknown block
+reject verb=(use|break|state|items|energy|place|makes|tagsof) .*error=
+reject \[elbq\] .*error

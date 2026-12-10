@@ -1,12 +1,13 @@
 # Scratch runner claim
 
 One session runs scratch servers or clients at a time (skill `scratch-test`, part B1). Claim this file before
-Updated: 2026-12-10 04:33
+Updated: 2026-12-10 05:20
 State: idle
 Runner: scratch runner subagent of the orchestrator session (four plan builds, 2026-12-10)
 ETA: -
 Phase: done
 Run: none
+Previous: r1210pb fix round finished 2026-12-10 05:20: SQ-ELB-09, -41, SQ-IP-60, -61, SQ-OXD-15 pair PASS (join fixed); SQ-ELB-31 to -33 FAIL with aim proven (electrified-blocks #15); [scratch_run_2026-12-10.md](scratch_run_2026-12-10.md) 9
 Previous: r1210pb finished 2026-12-10 04:35: four plans' tests (Shocked and electrified, Item physics 3, Dated fixes, Creative Oxidation), drives r1210pb, r1210pbr, r1210pbe + client block; PASS 35, FAIL 13, LOOK 8 owner, BATCH-FAULT 1; client join blocked by creative-brewing #4; [scratch_run_2026-12-10.md](scratch_run_2026-12-10.md) 8
 Previous: r1210ipd finished 2026-12-10 01:50: Item physics 3 step C, one throwaway server: /dumpitemsbymod, /dumptags, /dumpphysics (20,989 items, 228 mods) copied into kubejs/exported/; first boot found the Creative Elements dedicated-server crash (item-physics #24, fixed); world deleted
 Previous: r1209oxdb finished 2026-12-09 22:20: Creative Oxidation client retest, 27 capture rows (242 shots, 0 magenta) + CQ-OXD-03, -04, -05; 30 LOOK (owner), JEI world data regenerated (uncommitted); [scratch_run_2026-12-09c.md](scratch_run_2026-12-09c.md) 4
