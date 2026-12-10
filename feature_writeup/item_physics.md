@@ -22,28 +22,33 @@ Tag namespace: `creativecompat:physics/*` and `creativecompat:burn/*` since 2026
 | Allurement Curse of Ascension / Fleeting on dropped items (`AllurementItemCurses`, history 2026-10-27) | DEPLOYED to the client with 1.1.04 (changelog Fixed bullet); same cause as TODO `items/item-physics #3` (forced `isNoGravity` skips the gravity branch), so that row is fixed, not open; IP-15 / SQ-IP not run |
 | Timed fire transforms: drinks, glass paths, bowl foods, coral, end products, lava destruction (`ItemFireBurn`, 2.3; `item-physics #16`) | BUILT 2026-12-04, Creative Compat installed 2026-12-04 20:55; not tested |
 | Tool salvage (`item-physics #12`), glint and anvil-renamed items (`item-physics #13`) | BUILT 2026-12-04, same jar; not tested |
-| Glass furnace and blast furnace recipes (`item-physics #17`) | BUILT 2026-12-04 (server script); not tested |
-| Lava movement and Lava Swimmer, Creative Common `effect/LavaMovement` (10.6; `items/item-physics #7`) | BUILT 2026-12-04, Creative Common installed 2026-12-04 20:55; not tested |
+| Glass in machines: furnace and blast furnace -> 1 dirty shard, Clayworks kiln -> dirty forms, Create washing cleans, fan blasting gives more shards, fan smoking runs kiln recipes (`item-physics #17`, P23, P24) | BUILT 2026-12-09 (server script, Creative Elements `FanGlass`); installed 2026-12-09; not tested |
+| Gem family: gems and gem blocks survive lava, items skim, blocks dip then rise (`item-physics #14`, P11, P20) | BUILT 2026-12-09; not tested |
+| Dropped items hurt only by fire, lava, explosions, lightning and the void; cactus no longer destroys them (`item-physics #13`, P22) | BUILT 2026-12-09, Creative Elements; not tested |
+| Lava movement and Lava Swimmer, Creative Common `effect/LavaMovement` (10.6; `items/item-physics #7`) | BUILT 2026-12-04, Creative Common installed 2026-12-04 20:55; lava walkers widened 2026-12-09 (P21); not tested |
 | Create: Dreams & Desires gilded rose tools and excavation drill removed (`item-physics #19`) | BUILT 2026-12-04; not tested |
 
-- **Pending:** [plan_item_physics_2.md](plan_item_physics_2.md) (2026-11-28 and 2026-12-04 rulings, built
-  2026-12-04): the owner's edit of the long-tail proposals in
-  [item_physics_leftovers.csv](item_physics_leftovers.csv) and the overrides rerun (`item-physics #15`); the open
-  readings in [plan_item_physics_2_decisions.md](plan_item_physics_2_decisions.md); tests IP-28 to IP-50 and the
-  unchecked older tests (section 7). Findings F1 to F9 and known limits (section 4).
-- **Files to open:** [item_physics_tags.js](../kubejs/data/creativecompat/kubejs/tags/item_physics_tags.js) (families
+- **Pending:** [plan_item_physics_2.md](plan_item_physics_2.md) (rulings of 2026-11-28 to 2026-12-09, built
+  2026-12-04 and 2026-12-09, all jars installed 2026-12-09): the owner's edit of the long-tail proposals in
+  [item_physics_leftovers.csv](item_physics_leftovers.csv) and the overrides rerun (`item-physics #15`); tests IP-28
+  to IP-56 and the unchecked older tests (section 7). No open decisions. Findings F1 to F9 and known limits
+  (section 4).
+- **Home:** since 2026-12-06 the item-physics code lives in Creative Elements (split out of Creative Compat,
+  [creative-elements-split](agent_notes/creative-elements-split.md)); tag ids keep the `creativecompat:` namespace.
+- **Files to open:** [item_physics_tags.js](../kubejs/data/creativeelements/kubejs/tags/item_physics_tags.js) (families
   -> behavior), [tools/item_physics_overrides.csv](../tools/item_physics_overrides.csv) (family overrides),
   [tools/item_physics_audit.py](../tools/item_physics_audit.py) (classifier and generator),
-  [item_physics.js](../development/creativeCompat/src/main/resources/kubejs_startup/creativecompat/item_physics.js)
-  (burn transforms), [itemphysic/](../development/creativeCompat/src/main/java/com/SaintAlfonzo/creativecompat/itemphysic/)
-  (`ItemPhysicSplit`, `ItemFireBurn`, `ToolSalvage`, `ItemSurfaceFloat`),
-  [mixin/ItemPhysicServerMixin.java](../development/creativeCompat/src/main/java/com/SaintAlfonzo/creativecompat/mixin/ItemPhysicServerMixin.java),
+  [item_physics.js](../development/creativeElements/src/main/resources/kubejs_startup/creativeelements/item_physics.js)
+  (burn transforms), [itemphysic/](../development/creativeElements/src/main/java/com/SaintAlfonzo/creativeelements/itemphysic/)
+  (`ItemPhysicSplit`, `ItemFireBurn`, `ToolSalvage`, `ItemSurfaceFloat`, `FanGlass`),
+  [mixin/ItemPhysicServerMixin.java](../development/creativeElements/src/main/java/com/SaintAlfonzo/creativeelements/mixin/ItemPhysicServerMixin.java),
   [LavaMovement.java](../development/creativeCommon/src/main/java/com/SaintAlfonzo/creativecommon/effect/LavaMovement.java).
 - **Knobs:** the behavior tags (`/reload`); a family decision: a row in the overrides CSV, then `/cdevgen run
-  item_physics_audit` and a Compat rebuild (or `/reload`, the tags are also in the pack folder); the burn-transform
+  item_physics_audit` and an Elements rebuild (or `/reload`, the tags are also in the pack folder); the burn-transform
   rules (startup, restart); ItemPhysic's own `config/itemphysic.json`; TNT shrapnel in `[shrapnel]`
   ([tnt_shrapnel.md](tnt_shrapnel.md)).
-- **`[item_physics]`** in creativecompat-common.toml (defaults in brackets):
+- **`[item_physics]`** in creativeelements-common.toml (defaults in brackets; creativecompat-common.toml before the
+  2026-12-06 split):
   - motion: `surfaceFloat`, `damping`, `skimOnLayers` (true), the `skim`, `float`, `lava` and `lavaRise`
     (0.8 / 0.03 / 0.10) springs (drag / spring / depth), `maxPush`, `skimSurfaces` (soul sand, mud, honey block);
   - timed burns: `timedBurn` (true; off = the old instant burn), `woodDelay` (1 s), `drinkDelay` (3 s),
@@ -53,10 +58,11 @@ Tag namespace: `creativecompat:physics/*` and `creativecompat:burn/*` since 2026
     `endProducts` (ash, dirty shard);
   - rules: `glassDirtyChance` (0.5), `drinksSink`, `glintLavaproof`, `renamedFireproof`, `toolSalvage` (all true),
     `salvageAshChance` (0.1), `woodToolAshChance` (0.25), `salvageExempt` (`botania:*` and the Delightful
-    manasteel, elementium and terra knives).
+    manasteel, elementium and terra knives), `onlyHazardDamage` (true, P22), `fanShardFactor` (0.75, P24).
 - **`[lava]`** in creativecommon-common.toml (speeds as a fraction of water's top speed): `lavaSpeed` (0.25),
   `lavaSwimmerSpeed` (1.0), `fireImmuneSpeed` (1.0), `lavaWalkerMaxWidth` (0.6); entity type tag
-  `creativecommon:lava_walkers` (magma cube).
+  `creativecommon:lava_walkers` (blaze, magma cube, and Alex's Mobs warped toad, straddler, stradpole, soul vulture,
+  crimson mosquito, warped mosco; P21).
 
 ## 1. Overview
 
@@ -94,7 +100,8 @@ Stack and item rules sit on top of the tags (`ItemPhysicSplit.burnDecision`, fir
    fire transform decides.
 5. `physics/fireproof`, then the programmatic rules, then ItemPhysic's own list.
 
-Items fire resistant by their own code never reach these rules (F5). Drinks (potions and anything with the drink
+Items fire resistant by their own code never reach these rules (F5). Only fire, lava, explosions, lightning and
+the void hurt a dropped item; cactus, mobs and every other source do nothing (P22, `onlyHazardDamage`). Drinks (potions and anything with the drink
 use animation) sink in water whatever their family.
 
 "In lava" means the item entity's eyes or body are in lava, or the block it's in or the one below is lava (so items
@@ -104,14 +111,14 @@ resting in a shallow pool count); anything else burning it is fire.
 
 Every item is in exactly one family tag, `creativecompat:physics/family/<family>`, generated by
 `tools/item_physics_audit.py` (9.3, 9.7) into `kubejs/data/creativecompat/tags/items/physics/` and copied into the
-Creative Compat jar. [item_physics_tags.js](../kubejs/data/creativecompat/kubejs/tags/item_physics_tags.js) maps them:
+Creative Elements jar. [item_physics_tags.js](../kubejs/data/creativeelements/kubejs/tags/item_physics_tags.js) maps them:
 
 | Behavior tag | Families |
 |---|---|
 | `physics/floats` | ice, wood, nether_wood, produce, food, organic, packed, foliage, fibre, light_powder, lavaproof_float, sculk |
 | `physics/skims` | foliage, fibre, light_powder |
 | `physics/fireproof` | metal, machine, masonry, earth, crystal, container, powder, stone, sculk |
-| `physics/lavaproof` | lavaproof, lavaproof_float, nether_wood |
+| `physics/lavaproof` | lavaproof, lavaproof_float, nether_wood, gem |
 | `physics/sinks` | no family: gunpowder, redstone, glowstone dust, blaze powder and rod (D4), poisonous potato, ender pearl and eye |
 | `burn/to_ash` | wood (R18; not treated wood, D2) |
 | `burn/explosive` | explosive (R19) |
@@ -126,12 +133,14 @@ The families added or renamed on 2026-12-04 (`item-physics #14`):
 | stone | sinks; survives fire, destroyed in lava | overworld stone, cobblestone, deepslate, overworld ores, stone tools, dead coral (P7, R31) |
 | coral | sinks; fire turns it into the dead form, destroyed in lava | living coral blocks, fans and plants (R31) |
 | sculk | floats; survives fire, destroyed in lava | sculk blocks (R31) |
+| gem (2026-12-09) | sinks; survives fire and lava; items skim on lava, blocks dip then rise | the 82 entries of [gem_list_p11.csv](todo/item_physics/gem_list_p11.csv): diamond, emerald, lapis, amethyst, echo, certus and fluix, mana diamond, dragonstone, ruby, sapphire, peridot, rose quartz, celestite, wrappist, their shards, clusters, buds, storage and budding blocks (P11, P20) |
 
-Under P7, gem blocks and metal blocks burn in lava; loose gems keep their own family (decisions Q1). Storage forms
+Under P7 metal blocks burn in lava; gems and gem blocks are the `gem` family (P11, P20). Prismarine, gem tools and
+decor, and the nether geode crystals stay `crystal` (survive fire, burn in lava). Storage forms
 follow their contents, a skim content becoming `packed` (R27). Botania tools are lavaproof (P5). Family sizes:
 [item_physics_audit.md](item_physics_audit.md) section 2.
 
-The generator also writes `physics/lava_sinks`: the block items of the lavaproof family and every block item fire
+The generator also writes `physics/lava_sinks`: the block items of the lavaproof and gem families and every block item fire
 resistant by its own code (netherite block included). A hand decision that differs from its family is a row in
 [tools/item_physics_overrides.csv](../tools/item_physics_overrides.csv). Flower tags (flower_tags.js) still add the
 wild flowers to `floats`.
@@ -173,9 +182,16 @@ out of fire. In lava there is no delay.
   fire-resistant tools and `salvageExempt` (Botania) are left alone. Armor follows its family.
 - **Glint (P4):** any foil item but potions (enchanted gear and books, enchanted golden apple, bottle o' enchanting)
   is lavaproof. Water behavior is unchanged. **Renamed in an anvil:** survives fire, burns in lava.
-- **Furnaces** (`item-physics #17`, server script): smelting gives glass -> dirty glass -> dirty shard; blasting gives
-  glass -> clear shard, stained glass -> colored shard, any shard -> dirty shard. One item per recipe. Quark's dirty
-  glass -> glass and the Clayworks copy are removed.
+- **Glass in machines** (`item-physics #17`, P23, P24; server script and Creative Elements `FanGlass`):
+  - furnace and blast furnace (the same list): clear and stained glass, their panes, dirty glass and pane, clear and
+    colored shards -> 1 dirty shard;
+  - Create fan blasting: `fanShardFactor` (0.75) x the input's shard content (glass block 4, pane 1.5, shard 1),
+    rounded at random, at least 1: a glass block gives 3, a pane 1 or 2;
+  - Clayworks kiln only (no smoker recipe): glass and stained glass -> dirty glass, panes -> dirty pane, clear and
+    colored shards -> dirty shard. Create fan smoking runs every kiln recipe when no smoking recipe matches;
+  - cleaning: Create washing (dirty glass -> glass, dirty pane -> glass pane, dirty shard -> clear shard) and
+    Supplementaries soap (the same three, crafting). Quark's dirty glass -> glass and the Clayworks copy are removed.
+  No machine makes clear or colored shards; fire still can.
 - Explosions don't break blocks and hurt on every difficulty (`BurnBlastDamage`: an explosion source without
   difficulty scaling, so Peaceful players take damage too; Blast Protection applies).
 - Products of a startup replace rule are tagged so they don't transform again in the same fire; dirty shards and ash
@@ -252,7 +268,8 @@ out of fire. In lava there is no delay.
 
 - **ItemPhysic only:** items in a hopper, on a belt or in a container are not affected; only dropped item entities.
 - **Instant rules fire on the kill:** an item that survives (lavaproof) never transforms.
-- **JEI** has no rows for the built-in fire transforms (not built, 2026-12-04).
+- **JEI** has no rows for the built-in fire transforms (not built, 2026-12-04), and does not list kiln recipes under
+  Create fan smoking, nor the larger fan blasting shard count (JEI shows the 1-shard recipe).
 - `canned_goods:mini_fizz` has no item dictionary entry, so it does not pop.
 - Only blocks in `physics/lava_sinks` dip and rise: a glint block outside that tag (an enchanted iron block) skims
   straight away, unlike P4's wording for heavy blocks.
@@ -279,14 +296,15 @@ blocks and panes as well as drinks and glass containers. Rows `item-physics #16`
 
 ## 5. File map
 
-- Creative Compat: [itemphysic/](../development/creativeCompat/src/main/java/com/SaintAlfonzo/creativecompat/itemphysic/)
+- Creative Elements (Creative Compat before 2026-12-06): [itemphysic/](../development/creativeElements/src/main/java/com/SaintAlfonzo/creativeelements/itemphysic/)
   (`ItemPhysicSplit`, `ItemFireBurn`, `ToolSalvage`, `BurnMath`, `ItemSurfaceFloat`, `ItemBurnTransform`,
-  `AllurementItemCurses`),
-  [mixin/ItemPhysicServerMixin.java](../development/creativeCompat/src/main/java/com/SaintAlfonzo/creativecompat/mixin/ItemPhysicServerMixin.java),
-  `CompatConfig` `[item_physics]`, startup script
-  [item_physics.js](../development/creativeCompat/src/main/resources/kubejs_startup/creativecompat/item_physics.js)
+  `AllurementItemCurses`, `FanGlass`),
+  [mixin/ItemPhysicServerMixin.java](../development/creativeElements/src/main/java/com/SaintAlfonzo/creativeelements/mixin/ItemPhysicServerMixin.java),
+  `CreateFanGlassMixin` and `CreateFanKilnMixin` (Create fan blasting and smoking), `ElementsConfig` `[item_physics]`,
+  startup script
+  [item_physics.js](../development/creativeElements/src/main/resources/kubejs_startup/creativeelements/item_physics.js)
   (`global.itemPhysics`).
-- KubeJS (copied into the Compat jar): [tags/item_physics_tags.js](../kubejs/data/creativecompat/kubejs/tags/item_physics_tags.js);
+- KubeJS (copied into the Elements jar): [tags/item_physics_tags.js](../kubejs/data/creativeelements/kubejs/tags/item_physics_tags.js);
   generated `kubejs/data/creativecompat/tags/items/physics/family/*.json` and `physics/lava_sinks.json`.
 - Generator and audit: [tools/item_physics_audit.py](../tools/item_physics_audit.py) (`/cdevgen run item_physics_audit`),
   [tools/item_physics_overrides.csv](../tools/item_physics_overrides.csv); outputs the family tags,
@@ -295,8 +313,9 @@ blocks and panes as well as drinks and glass containers. Rows `item-physics #16`
 - Creative Common: `effect/LavaMovement`, `mixin/LivingEntityLavaTravelMixin`, `CommonConfig` `[lava]`,
   `data/creativecommon/tags/entity_types/lava_walkers.json`; Lava Swimmer names in
   [effect_names.js](../kubejs/assets/creativecommon/kubejs/effects/effect_names.js).
-- Glass recipes: [misc_mods.js](../kubejs/server_scripts/other/misc_mods.js) (Quark section).
-- Config: `config/itemphysic.json`, `config/creativecompat-common.toml` `[item_physics]`,
+- Glass recipes: [misc_mods.js](../kubejs/server_scripts/other/misc_mods.js) (Quark section; NCH `kilnBaking` for the
+  Clayworks kiln).
+- Config: `config/itemphysic.json`, `config/creativeelements-common.toml` `[item_physics]`,
   `config/creativecommon-common.toml` `[lava]`.
 - Related: shrapnel ([tnt_shrapnel.md](tnt_shrapnel.md)).
 
@@ -367,18 +386,28 @@ Item physics 2 (2026-12-04). "Fire" is a fire block or a lit campfire.
 - [ ] **IP-39 Diamond and exempt tools:** a new diamond pickaxe in fire -> survives; into lava -> 3 diamonds that survive. A netherite pickaxe and a Botania manasteel pickaxe into lava -> survive unchanged. (`item-physics #12`)
 - [ ] **IP-40 Glint:** an enchanted iron sword, an enchanted book and an enchanted golden apple into fire and lava -> survive and rest on the lava surface; a splash potion still burns. (`item-physics #13`)
 - [ ] **IP-41 Renamed:** paper renamed in an anvil -> survives fire, destroyed in lava; a renamed netherite ingot survives lava. (`item-physics #13`)
-- [ ] **IP-42 Stone in lava:** cobblestone, an iron block and a diamond block into lava -> destroyed; obsidian, netherrack and a netherite block -> sink a short way, then rise and rest on the surface; cobblestone in fire -> survives. (`item-physics #14`)
+- [ ] **IP-42 Stone in lava:** cobblestone and an iron block into lava -> destroyed; obsidian, netherrack and a netherite block -> sink a short way, then rise and rest on the surface; cobblestone in fire -> survives. (`item-physics #14`)
 - [ ] **IP-43 Coral:** a tube coral block and a tube coral fan into fire -> dead tube coral block and dead fan, which survive the fire; living coral into lava -> destroyed. (`item-physics #14`)
 - [ ] **IP-44 Skim surfaces:** oak leaves and oak planks dropped on soul sand, mud and a honey block -> the leaves rest on top of the full outline; the planks settle at the collision height. (`item-physics #14`)
-- [ ] **IP-45 Furnace glass:** furnace: glass -> dirty glass -> 1 dirty shard; blast furnace: glass -> 1 clear shard, red stained glass -> 1 red shard, either shard -> 1 dirty shard. JEI uses of dirty glass -> no recipe back to glass (Quark or Clayworks). (`item-physics #17`)
+- [ ] **IP-45 Furnace glass:** in a furnace and in a blast furnace, glass, red stained glass, a glass pane, dirty glass and a red shard -> 1 dirty shard each; a smoker takes none of them. JEI uses of dirty glass -> no furnace or kiln recipe back to glass. (`item-physics #17`)
 - [ ] **IP-46 D&D tools gone:** search JEI and the creative inventory for "gilded rose" and "excavation drill" -> none of the five tools or the drill, and no recipe makes them. (`item-physics #19`)
 - [ ] **IP-47 Lava Swimmer name and tooltip:** JEI "Lava Swimmer"; hover the potion, splash, lingering and arrow; open the effect's description -> all say Lava Swimmer, and the description names fire and lava immunity. (`items/item-physics #7`)
 - [ ] **IP-48 Lava Swimmer movement:** survival, Lava Swimmer and no Fire Immunity, swim in a deep lava pool and stand in fire -> speed as in water, jump rises, sneak sinks, no damage, lava fog stays clear. (`items/item-physics #7`)
 - [ ] **IP-49 Lava speed:** survival player with Fire Immunity only, and a cow with Fire Immunity -> in lava clearly slower than before (about a quarter of water speed); a zombified piglin in lava moves about as fast as in water. (`items/item-physics #7`)
+- [ ] **IP-51 Gems in lava:** a diamond, an emerald, an amethyst shard and a Geode celestite shard into lava -> survive and rest on the surface; a diamond block and an amethyst block -> sink a short way, then rise and rest; a prismarine shard, a prismarine brick block and an emerald knife -> destroyed; all of them in fire -> survive. (`item-physics #14`)
+- [ ] **IP-52 Cactus and other damage:** drop oak planks, paper and an iron ingot against a cactus, and hit dropped items with a sword -> nothing is destroyed; creeper or TNT blast on dropped paper -> destroyed; paper in fire -> burns. (`item-physics #13`)
+- [ ] **IP-53 Kiln glass:** in a Clayworks kiln: glass and red stained glass -> dirty glass; a glass pane -> dirty pane; a red shard -> dirty shard. (`item-physics #17`)
+- [ ] **IP-54 Create fans and washing:** 16 glass on a belt through a fan blasting (lava behind) -> about 48 dirty shards; 16 glass panes -> 16 to 32; 16 glass through fan smoking (fire behind) -> 16 dirty glass; then through fan washing (water) -> 16 glass; dirty panes and dirty shards wash into glass panes and clear shards. Soap + dirty glass in a crafting grid -> glass. (`item-physics #17`)
+- [ ] **IP-55 Lava walkers:** summon a blaze, an Alex's Mobs warped toad, straddler and soul vulture over a lava pool -> each stands on the surface (the vulture when it lands); a ghast and a zombified piglin in lava swim. (`items/item-physics #7`)
+- [ ] **IP-56 Fan smoking kiln recipes:** stone bricks through fan smoking -> cracked stone bricks (a kiln recipe); sand -> glass, which a second pass turns into dirty glass; raw beef -> cooked beef as before. (`item-physics #17`)
 - [ ] **IP-50 Magma cube on lava:** summon a size 0 magma cube (`{Size:0}`) and a size 1 one over a lava pool -> the small one stands and hops on the surface; the larger one swims. (`items/item-physics #7`)
 
 ## 8. History
 
+- 2026-12-09: plan step H built and installed (Creative Common, Creative Elements): `gem` family and 82 overrides
+  (P11, P20), lava walkers widened (P21), item damage filter (P22: cactus was not disabled before), glass in machines
+  (P23, P24: furnace and blast furnace 1 dirty shard, Clayworks kiln only, Create washing, fan blasting count, fan
+  smoking runs kiln recipes), NCH `kilnBaking`. Tests IP-51 to IP-56 written, IP-42 and IP-45 rewritten; none run.
 - 2026-12-04: [plan_item_physics_2.md](plan_item_physics_2.md) steps A to E built and installed (Creative Compat and
   Creative Common, 2026-12-04 20:55): family rework (`item-physics #14`), timed burns, drinks and glass paths (`#16`),
   tool salvage (`#12`), glint and renamed items (`#13`), glass furnace recipes (`#17`), D&D tool removal (`#19`),
@@ -751,6 +780,8 @@ Creative Common, `effect/LavaMovement` with `LivingEntityLavaTravelMixin` on the
 - **Lava Swimmer** is the display name of `alexsmobs:lava_vision` (effect, potions, arrow, description; the id and the
   clear lava fog stay). It moves as in water (jump rises, sneak sinks, depth strider and Dolphin's Grace count) and
   cancels every fire damage source, with no Fire Immunity needed.
-- **Fire-immune mobs** move through lava as in water (P10). Mobs in `creativecommon:lava_walkers` no wider than
-  `lavaWalkerMaxWidth` (a small magma cube) stand on lava.
+- **Fire-immune mobs** move through lava as in water (P10). Mobs in `creativecommon:lava_walkers` stand on lava
+  (P13, P21): blazes, Alex's Mobs warped toads, straddlers, stradpoles, soul vultures, crimson mosquitoes and warped
+  moscos, and magma cubes no wider than `lavaWalkerMaxWidth` (a small one). Striders walk by vanilla code; ghasts and
+  the other fire-immune mobs swim.
 - The Spice of Life unlock tagline for the effect still reads "See clearly in lava".
