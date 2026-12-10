@@ -1,6 +1,31 @@
 {
   "replace": false,
   "values": [
-    "minecraft:magma_cube"
+    "minecraft:magma_cube",
+    "minecraft:blaze",
+    {
+      "id": "alexsmobs:warped_toad",
+      "required": false
+    },
+    {
+      "id": "alexsmobs:straddler",
+      "required": false
+    },
+    {
+      "id": "alexsmobs:stradpole",
+      "required": false
+    },
+    {
+      "id": "alexsmobs:soul_vulture",
+      "required": false
+    },
+    {
+      "id": "alexsmobs:crimson_mosquito",
+      "required": false
+    },
+    {
+      "id": "alexsmobs:warped_mosco",
+      "required": false
+    }
   ]
 }

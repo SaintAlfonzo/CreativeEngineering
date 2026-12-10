@@ -139,6 +139,10 @@ public final class ElementsConfig {
 			salvageExempt = b.comment("Tools never salvaged (ids, #tags or namespace:*); lavaproof and fire-resistant tools are exempt anyway.")
 					.defineList("salvageExempt", List.of("botania:*", "delightful:manasteel_knife", "delightful:elementium_knife",
 							"delightful:terra_knife"), o -> o instanceof String);
+			onlyHazardDamage = b.comment("Dropped items take damage only from fire, lava, explosions, lightning and the void;",
+					"cactus and every other source are ignored (P22).").define("onlyHazardDamage", true);
+			fanShardFactor = b.comment("Create fan blasting: dirty shards = this x the input's shard content (glass block 4, pane",
+					"1.5, shard 1), rounded at random, at least 1 (furnaces give 1; P24).").defineInRange("fanShardFactor", 0.75, 0.0, 4.0);
 
 			b.pop(); // item_physics
 		}
@@ -161,6 +165,8 @@ public final class ElementsConfig {
 		public final ForgeConfigSpec.DoubleValue salvageAshChance;
 		public final ForgeConfigSpec.DoubleValue woodToolAshChance;
 		public final ForgeConfigSpec.ConfigValue<List<? extends String>> salvageExempt;
+		public final ForgeConfigSpec.BooleanValue onlyHazardDamage;
+		public final ForgeConfigSpec.DoubleValue fanShardFactor;
 
 		/** One surface spring: vertical speed = speed x drag + (rest height - height) x spring. */
 		public static final class Motion {

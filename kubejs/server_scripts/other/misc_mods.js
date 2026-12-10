@@ -85,19 +85,28 @@ R.remove({id: 'quarkdelight:cutting/knife/bamboo_mat_carpet'}, e)
 //Create tree fertilizer dead recipe, missing tag input but doesnt want to remove
 R.remove({id: 'create:crafting/tree_fertilizer'}, e)
 
-// Glass in furnaces (item-physics #17, item_physics.md 4): the furnace dirties glass, the blast furnace breaks it into
-// shards; every shard recipe gives 1. Quark's dirty glass -> glass (and Clayworks' kiln copy of it) is gone.
+// Glass in machines (item-physics #17, plan_item_physics_2.md P23, P24). Furnace and blast furnace (the same list):
+// every glass, pane and shard form -> 1 dirty shard (Creative Elements raises the Create fan blasting count). The
+// Clayworks kiln only (no smoker; fan smoking runs kiln recipes): glass -> dirty glass, pane -> dirty pane, shard ->
+// dirty shard. No machine makes clear or colored shards. Cleaning: Create washing, and Supplementaries soap (kept).
 R.remove({id: 'quark:tweaks/smelting/clean_glass'}, e)
 R.remove({id: 'clayworks:quark/clean_glass_from_baking'}, e)
-R.smelting(i.dirty_glass, i.glass, e, 'dirty_glass_from_glass', 0.1)
-R.smelting(i.dirty_shard, i.dirty_glass, e, 'dirty_shard_from_dirty_glass', 0.1)
-R.blasting(i.clear_shard, i.glass, e, 'clear_shard_from_glass', 0.1)
-R.blasting(i.dirty_shard, i.clear_shard, e, 'dirty_shard_from_clear_shard', 0.1)
-;['white', 'orange', 'magenta', 'light_blue', 'yellow', 'lime', 'pink', 'gray', 'light_gray', 'cyan', 'purple', 'blue',
-	'brown', 'green', 'red', 'black'].forEach(c => {
-	R.blasting(i[c + '_shard'], i[c + '_stained_glass'], e, c + '_shard_from_stained_glass', 0.1)
-	R.blasting(i.dirty_shard, i[c + '_shard'], e, 'dirty_shard_from_' + c + '_shard', 0.1)
+var GLASS_COLORS = ['white', 'orange', 'magenta', 'light_blue', 'yellow', 'lime', 'pink', 'gray', 'light_gray', 'cyan',
+	'purple', 'blue', 'brown', 'green', 'red', 'black']
+var GLASS_BLOCKS = [i.glass].concat(GLASS_COLORS.map(c => i[c + '_stained_glass']))
+var GLASS_PANES = [i.glass_pane].concat(GLASS_COLORS.map(c => i[c + '_stained_glass_pane']))
+var GLASS_SHARDS = [i.clear_shard].concat(GLASS_COLORS.map(c => i[c + '_shard']))
+;[[GLASS_BLOCKS.concat([i.dirty_glass]), 'glass'], [GLASS_PANES.concat([i.dirty_glass_pane]), 'pane'],
+	[GLASS_SHARDS, 'shard']].forEach(([inputs, kind]) => {
+	R.smelting(i.dirty_shard, inputs, e, 'dirty_shard_from_' + kind, 0.1)
+	R.blasting(i.dirty_shard, inputs, e, 'dirty_shard_from_' + kind, 0.1)
 })
+R.kilnBaking(i.dirty_glass, GLASS_BLOCKS, e, 'dirty_glass_from_glass', 0.1)
+R.kilnBaking(i.dirty_glass_pane, GLASS_PANES, e, 'dirty_glass_pane_from_pane', 0.1)
+R.kilnBaking(i.dirty_shard, GLASS_SHARDS, e, 'dirty_shard_from_shard', 0.1)
+R.createSplashing(i.glass, i.dirty_glass, e, 'glass_from_dirty_glass')
+R.createSplashing(i.glass_pane, i.dirty_glass_pane, e, 'glass_pane_from_dirty_glass_pane')
+R.createSplashing(i.clear_shard, i.dirty_shard, e, 'clear_shard_from_dirty_shard')
 
 // ============================================================
 // Upgrade Aquatic

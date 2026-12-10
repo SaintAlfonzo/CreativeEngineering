@@ -586,11 +586,11 @@ public final class CommonConfig {
 					"Top speed in lava with Lava Swimmer (Alex's Mobs' Lava Vision). Moves like water, up and down",
 					"included (jump to rise, sneak to sink)."
 			).defineInRange("lavaSwimmerSpeed", 1.0, 0.0, 2.0);
-			fireImmuneSpeed = b.comment("Top speed in lava of fire-immune mobs (zombified piglins, blazes, magma cubes), which move like in water.")
+			fireImmuneSpeed = b.comment("Top speed in lava of fire-immune mobs (zombified piglins, ghasts, large magma cubes), which move like in water.")
 					.defineInRange("fireImmuneSpeed", 1.0, 0.0, 2.0);
 			lavaWalkerMaxWidth = b.comment(
-					"Mobs in the entity type tag creativecommon:lava_walkers stand on lava as a surface when at most this",
-					"wide (a small magma cube is 0.52 wide, a medium one 1.04)."
+					"Mobs in the entity type tag creativecommon:lava_walkers stand on lava as a surface; magma cubes only",
+					"when at most this wide (a small one is 0.52 wide, a medium one 1.04)."
 			).defineInRange("lavaWalkerMaxWidth", 0.6, 0.0, 8.0);
 
 			b.pop(); // lava

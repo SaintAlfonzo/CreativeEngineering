@@ -56,7 +56,8 @@ FAMILIES = collections.OrderedDict([
 	('machine',    dict(water='sink',  fire='fireproof', note='composite devices: circuits, storage, computers, electronics, redstone components (R3)')),
 	('masonry',    dict(water='sink',  fire='fireproof', note='fired clay, bricks, terracotta, concrete, tiles, plaster, sandstone, smooth stone (R6)')),
 	('earth',      dict(water='sink',  fire='fireproof', note='sand, gravel, dirt, mud, clay, ash, soot, soul sand, loose mineral')),
-	('crystal',    dict(water='sink',  fire='fireproof', note='gems and crystals other than diamond, gem blocks (P7), prismarine (R6)')),
+	('gem',        dict(water='sink',  fire='lavaproof', note='gems, their shards, clusters, buds, storage and budding blocks: items skim on lava, blocks dip then rise (P11, P20)')),
+	('crystal',    dict(water='sink',  fire='fireproof', note='other crystals, gem tools and decor, nether geode crystals, prismarine (R6, P20)')),
 	('glass',      dict(water='sink',  fire='burn',      note='burn transform: dirty glass')),
 	('container',  dict(water='sink',  fire='fireproof', note='bottles, potions, buckets, jars, cans, bottled drinks, empty ones too (R9)')),
 	('powder',     dict(water='sink',  fire='fireproof', note='dense powders: redstone, glowstone, metal dusts (D4)')),
@@ -78,10 +79,10 @@ FAMILIES = collections.OrderedDict([
 	('unclassified', dict(water='sink', fire='burn',     note='no rung matched: listed for the owner (R20)')),
 ])
 # skim families: the physics/skims tag. LAVAPROOF_FAMILIES: survive lava. physics/lava_sinks (P8: heavy lava survivors
-# that dip, then rise and rest on the surface) = the block items of the lavaproof family plus every block item fire
+# that dip, then rise and rest on the surface) = the block items of the lavaproof and gem families plus every block item fire
 # resistant by its own code (R29; the netherite block too).
 SKIM_FAMILIES = ('foliage', 'fibre', 'light_powder')
-LAVAPROOF_FAMILIES = ('lavaproof', 'lavaproof_float', 'nether_wood')
+LAVAPROOF_FAMILIES = ('lavaproof', 'lavaproof_float', 'nether_wood', 'gem')
 
 # ---- P7: which stony and mineral blocks survive lava ------------------------------------------------------
 # Block items: only obsidian (and crying), nether stone (netherrack, basalt, blackstone, nether bricks, quartz blocks),
@@ -817,7 +818,7 @@ def write_tags(results, fire_res):
 	heavy = []
 	for iid, r in results.items():
 		fams[r['family']].append(iid)
-		if r['block'] and (r['family'] == 'lavaproof' or iid in fire_res):
+		if r['block'] and (r['family'] in ('lavaproof', 'gem') or iid in fire_res):
 			heavy.append(iid)
 	fam_dir = os.path.join(TAG_DIR, 'family')
 	for f in FAMILIES:

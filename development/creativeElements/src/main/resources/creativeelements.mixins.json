@@ -83,7 +83,9 @@
     "ColdSweatTempEffectMixin",
     "DeepSnowFrostMixin",
     "SoulFireColdMixin",
-    "CreateWashingWetMixin"
+    "CreateWashingWetMixin",
+    "CreateFanGlassMixin",
+    "CreateFanKilnMixin"
   ],
   "client": [
     "SrmRenderMixin",

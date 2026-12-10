@@ -34,7 +34,7 @@ import net.minecraftforge.registries.ForgeRegistries;
  *   <li>Lava Swimmer ({@code alexsmobs:lava_vision}, shown as Lava Swimmer) and fire-immune mobs: the water branch
  *       instead (drag, depth strider, Dolphin's Grace, swim speed attribute, water gravity; a player sneaks to sink),
  *       so jumping rises as in water. Lava Swimmer also cancels every fire damage source (fire and lava immunity).</li>
- *   <li>Light mobs in {@link #LAVA_WALKERS} (small magma cubes) stand on still lava like a strider: a mixin on
+ *   <li>Mobs in {@link #LAVA_WALKERS} (blazes, small magma cubes, the Alex's Mobs nether mobs of P21) stand on still lava like a strider: a mixin on
  *       {@code LivingEntity#canStandOnFluid}, and while in lava they float up the way a strider does.</li>
  * </ul>
  */
@@ -66,9 +66,13 @@ public final class LavaMovement {
 		return e != null && entity.hasEffect(e);
 	}
 
-	/** Light lava walkers: in the tag and no wider than {@code lavaWalkerMaxWidth}. */
+	/**
+	 * Lava walkers (P13, P21): in the tag; a sized slime (magma cube) also no wider than {@code lavaWalkerMaxWidth}.
+	 */
 	public static boolean isLavaWalker(LivingEntity entity) {
-		return entity.getType().is(LAVA_WALKERS) && entity.getBbWidth() <= CommonConfig.LAVA.lavaWalkerMaxWidth.get();
+		if (!entity.getType().is(LAVA_WALKERS)) return false;
+		return !(entity instanceof net.minecraft.world.entity.monster.Slime)
+				|| entity.getBbWidth() <= CommonConfig.LAVA.lavaWalkerMaxWidth.get();
 	}
 
 	/** Factor for the lava branch's acceleration (0.02F), for entities left on the vanilla branch. */

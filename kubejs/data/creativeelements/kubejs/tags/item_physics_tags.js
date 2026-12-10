@@ -27,7 +27,7 @@ const PHYSICS_FAMILIES = {
 	'creativecompat:physics/skims': ['foliage', 'fibre', 'light_powder'],                                  // R4
 	'creativecompat:physics/fireproof': ['metal', 'machine', 'masonry', 'earth', 'crystal', 'container', 'powder',
 		'stone', 'sculk'],                                                                                // P7, R31
-	'creativecompat:physics/lavaproof': ['lavaproof', 'lavaproof_float', 'nether_wood'],                  // R1, R29, R33
+	'creativecompat:physics/lavaproof': ['lavaproof', 'lavaproof_float', 'nether_wood', 'gem'],           // R1, R29, R33, P11
 	// burn transforms, consumed by Creative Elements ItemBurnTransform (outcomes: startup script
 	// creativecompat/item_physics.js): to_ash leaves supplementaries:ash (25% per item), explosive a blast of 1.0 with
 	// no block damage
