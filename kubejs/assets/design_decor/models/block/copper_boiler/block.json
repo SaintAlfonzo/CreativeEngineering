@@ -1,0 +1,7 @@
+{
+  "parent": "design_decor:block/boilers/base_boiler",
+  "textures": {
+    "0": "design_decor:block/boilers/copper",
+    "particle": "design_decor:block/boilers/copper"
+  }
+}

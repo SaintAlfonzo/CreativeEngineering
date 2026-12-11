@@ -1,0 +1,7 @@
+{
+  "parent": "design_decor:block/frontlight/frontlight",
+  "textures": {
+    "0": "design_decor:block/frontlight/copper",
+    "particle": "design_decor:block/frontlight/copper"
+  }
+}
