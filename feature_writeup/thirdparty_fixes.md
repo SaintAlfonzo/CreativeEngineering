@@ -11,7 +11,7 @@ when so many Debugify fixes end up off that a port is cleaner (owner, 2026-11-13
 | Part | Status |
 |---|---|
 | Packet Fixer 3.3.2 (MIT) | **Both sides: DEPLOYED 2026-11-13** (owner): `mod_sides.md` row `both`, one bounded config in `config/packetfixer.properties` and `configs_edited/root_config/` (section 4.2 client values; the generated default was `allSizesUnlimited=true`), changelog bullet. Untested: the scratch run measures how effective each side is (client only, server only, both) and whether the server needs lower values than the client (4.7); CQ-TPF-35 to -36 first. Rows SQ-TPF-30 to CQ-TPF-39 |
-| Debugify Reforged 1.1.0 (LGPLv3, both sides, needs Cloth Config, installed) | **BUILT 2026-11-14 (plan_bugfix_1114 2), untested**: `mod_sides.md` row `both`; `config/debugify.json` (+ `configs_edited/root_config/`) written by `tools/scratch_query/tpf_debugify_cfg.py` with `default_disabled` and `opt_out_updater` true and 9 fixes on: MC-84873, MC-200418, MC-214147, MC-232869, MC-223153, MC-121903, MC-72151, MC-206922 (partial: only items with tickCount <= 8 are spared, section 7 SQ-TPF-10), MC-237493 (forced). Off: MC-2025 and MC-224729 (not reproduced), MC-121706 (crashes the boot), every client fix (CQ-TPF-31 to -91 untested). The first boot diffs the file in case Debugify rewrites it (SQ-TPF-00, -01) |
+| Debugify Reforged 1.1.0 (LGPLv3, both sides, needs Cloth Config, installed) | **BUILT 2026-11-14 (plan_bugfix_1114 2), untested**: `mod_sides.md` row `both`; `config/debugify.json` (+ `configs_edited/root_config/`) written by `tools/scratch_query/tpf_debugify_cfg.py` with `default_disabled` and `opt_out_updater` true and 9 fixes on (MC-214147 off since 2026-12-11, CS-171): MC-84873, MC-200418, MC-214147, MC-232869, MC-223153, MC-121903, MC-72151, MC-206922 (partial: only items with tickCount <= 8 are spared, section 7 SQ-TPF-10), MC-237493 (forced). Off: MC-2025 and MC-224729 (not reproduced), MC-121706 (crashes the boot), every client fix (CQ-TPF-31 to -91 untested). The first boot diffs the file in case Debugify rewrites it (SQ-TPF-00, -01) |
 | MC-122477 overlap with Creative Common 2.33 | PLANNED: comparison rows CQ-TPF-60 to -64 (section 4.1) |
 | Packet Fixer vs a Creative Common client-side fix | PLANNED: decided by CQ-TPF-35 (section 4.2) |
 
@@ -65,7 +65,7 @@ reason given.
 | MC-206922 | Drops of mobs killed by lightning vanish | server | s1 | SQ-TPF-10 | test (item loss) |
 | MC-84873 | DeathTime 20+ leaves a dead mob forever | server | s1 | SQ-TPF-11 | test |
 | MC-200418 | Cured baby zombie villager stays a jockey | server | s1 | SQ-TPF-12 | test |
-| MC-214147 | Skeleton in leather armor still turns stray | server | s1 | SQ-TPF-13 | test |
+| MC-214147 | Skeleton in leather armor still turns stray | server | s1 | SQ-TPF-13 | off 2026-12-11 (CS-171): its wrap asks `canFreeze()`, which vanilla `Skeleton` overrides to false, so no skeleton ever turned stray (FBB-05); Frostbitten Backport's SkeletonFreezeMixin keeps the leather rule |
 | MC-72151 | Snow golem snowballs hurt wolves | server | s1 | SQ-TPF-14 | test |
 | MC-232869 | Adult striders spawn saddled in Peaceful | server | s1 | SQ-TPF-15 | test |
 | MC-223153 | Raw copper block uses stone sounds | server | s1 | SQ-TPF-16 | test |

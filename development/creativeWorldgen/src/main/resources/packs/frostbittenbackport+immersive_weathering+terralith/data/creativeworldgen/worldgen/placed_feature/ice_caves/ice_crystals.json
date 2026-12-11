@@ -1,5 +1,5 @@
 {
-  "__comment": "26.4's ice_crystals placement (48 to 64 spots, 2 crystals each, on packed ice under air). Terralith's ice caves floor is packed ice, ice and snow, so all three count here.",
+  "__comment": "26.4's ice_crystals placement (48 to 64 spots, 2 crystals each, on a floor under air). 26.4 grows them on packed ice; Terralith 2.3.12's ice caves have no ice floors (its surface rules never name the biome; FBB-13 census: stone, deepslate, tuff, calcite, no ice), so overworld stone and calcite count too (CS-172).",
   "feature": "frostbittenbackport:ice_crystal",
   "placement": [
     {
@@ -54,12 +54,22 @@
         ]
       },
       "target_condition": {
-        "type": "minecraft:matching_blocks",
-        "blocks": [
-          "minecraft:packed_ice",
-          "minecraft:ice",
-          "minecraft:blue_ice",
-          "minecraft:snow_block"
+        "type": "minecraft:any_of",
+        "predicates": [
+          {
+            "type": "minecraft:matching_blocks",
+            "blocks": [
+              "minecraft:packed_ice",
+              "minecraft:ice",
+              "minecraft:blue_ice",
+              "minecraft:snow_block",
+              "minecraft:calcite"
+            ]
+          },
+          {
+            "type": "minecraft:matching_block_tag",
+            "tag": "minecraft:base_stone_overworld"
+          }
         ]
       }
     },
