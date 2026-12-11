@@ -131,6 +131,7 @@
   {"id": "flesh_that_hates:scp_6109_spawn_egg", "required": false},
   {"id": "flesh_that_hates:small_scp_6106_spawn_egg", "required": false},
   {"id": "frostbittenbackport:frostbitten_spawn_egg", "required": false},
+  {"id": "frostbittenbackport:parched_spawn_egg", "required": false},
   {"id": "fruitsdelight:dummy_cauldron", "required": false},
   {"id": "ftbquests:barrier", "required": false},
   {"id": "ftbquests:custom_icon", "required": false},
