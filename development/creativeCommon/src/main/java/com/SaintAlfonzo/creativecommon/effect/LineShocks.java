@@ -26,6 +26,7 @@ import net.minecraft.util.Mth;
 import net.minecraft.world.InteractionHand;
 import net.minecraft.world.damagesource.DamageSource;
 import net.minecraft.world.entity.Entity;
+import net.minecraft.world.entity.EntityType;
 import net.minecraft.world.entity.LivingEntity;
 import net.minecraft.world.entity.Mob;
 import net.minecraft.world.entity.player.Player;
@@ -65,7 +66,7 @@ import net.minecraftforge.registries.ForgeRegistries;
  * cost (R117). MV and HV break the line at once with an MV shock. A zap and an MV shock deal the touched source's own
  * damage, scaled by the energy it holds, and drain it as its own touches do ({@link Discharge}, R114). A broken line
  * costs its item 20 % durability. Leads and tied lassos burn out at LV and are destroyed above. A death from a line
- * shock reads "discovered the dangers of electricity" (R108).
+ * shock reads a message from the electric pool, a fishing rod's also "went fishing for volts" (R108, R119).
  * <p>
  * Sources: Creative Engineering's rows, pylons and Immersive Engineering wires, Creative Compat's Power Grid wires
  * ({@link #addSource}). Without a source nothing is tracked. Server thread.
@@ -74,8 +75,6 @@ public final class LineShocks {
 
 	private static final Logger LOGGER = LogUtils.getLogger();
 
-	/** Death message of a shock through a line (R108). */
-	public static final String DEATH_KEY = "death.creativecommon.shocked.line";
 	/** Electric (damage tag creativecommon:electric), so the full Faraday set and the immunity stop it. */
 	private static final DamageSource SOURCE = new DamageSource("creativecommon.line_shock").bypassArmor();
 
@@ -300,7 +299,7 @@ public final class LineShocks {
 			return;
 		}
 		if (LineRules.zapDue(time - line.stuckAt)) {
-			shock(line.holder, 1, line.hit.discharge(), false);
+			shock(line.holder, 1, line.hit.discharge(), false, fishing(line));
 			sparks(level, line.stuck);
 		}
 		// a live source keeps the hold; a dead one lets it end (WireHold), and the line comes free unbroken
@@ -380,11 +379,11 @@ public final class LineShocks {
 		if (effect == LineRules.Effect.HOLD
 				&& WireHold.lineContact(holder, hit.tier(), hit.x(), hit.z(), release -> released(line, release))) {
 			stick(level, line, hit, at);
-			shock(holder, 1, hit.discharge(), false);
+			shock(holder, 1, hit.discharge(), false, fishing(line));
 			return;
 		}
 		// MV and HV, or an LV hold that cannot start (already held): the line breaks at once
-		shock(holder, LineRules.holderLevel(effect, hit.tier()), hit.discharge(), LineRules.holderSlight(effect));
+		shock(holder, LineRules.holderLevel(effect, hit.tier()), hit.discharge(), LineRules.holderSlight(effect), fishing(line));
 		int mob = LineRules.heldLevel(effect);
 		if (mob > 0 && line.end instanceof LivingEntity living) shock(living, mob, null, true);
 		breakLine(line, effect, true);
@@ -433,6 +432,11 @@ public final class LineShocks {
 	 * electric damage ({@code discharge}, R114), which drains the source once it lands.
 	 */
 	private static void shock(LivingEntity entity, int level, @Nullable Discharge discharge, boolean slight) {
+		shock(entity, level, discharge, slight, false);
+	}
+
+	/** As above; {@code fishing}: the line is a fishing rod's, whose deaths also draw "went fishing for volts" (R119). */
+	private static void shock(LivingEntity entity, int level, @Nullable Discharge discharge, boolean slight, boolean fishing) {
 		if (level <= 0 || !entity.isAlive() || Shocked.immune(entity)) return;
 		if (entity instanceof Player player && player.getAbilities().invulnerable) return;
 		Shocked.shock(entity, level, slight ? LineRules.SLIGHT_TICKS : CommonConfig.SHOCKED.wireSeconds.get() * 20);
@@ -440,8 +444,13 @@ public final class LineShocks {
 		if (discharge == null) return;
 		float damage = LineRules.damage(slight, discharge.damage(entity));
 		if (damage <= 0) return;
-		ShockDeaths.blame(entity, DEATH_KEY, 1);
+		ShockDeaths.blame(entity, fishing ? ShockRules.POOL_FISHING : ShockRules.POOL, 1);
 		if (entity.hurt(SOURCE, damage)) discharge.drain();
+	}
+
+	/** True for a vanilla fishing rod's line (not a feather on a stick, whose FeatherEntity is a FishingHook too). */
+	private static boolean fishing(Line line) {
+		return line.kind == LineRules.Kind.ROD && line.end.getType() == EntityType.FISHING_BOBBER;
 	}
 
 	private static void sparks(ServerLevel level, Vec3 at) {

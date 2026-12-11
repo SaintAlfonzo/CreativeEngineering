@@ -1,6 +1,10 @@
 // SPDX-License-Identifier: GPL-3.0-only
 package com.SaintAlfonzo.creativeengineering.electrified;
 
+import net.minecraft.ChatFormatting;
+import net.minecraft.network.chat.Component;
+import net.minecraft.world.item.TooltipFlag;
+import org.jetbrains.annotations.Nullable;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
 import net.minecraft.resources.ResourceLocation;
@@ -36,7 +40,8 @@ import java.util.List;
 /**
  * A pylon block (LV, MV or HV), placed upward or sideways ({@link #AXIS}). Up to {@code pylonLength} ({@link ElectrifiedConfig})
  * blocks of one tier in a line on one axis are one pylon; {@link #INDEX} is the place in it, counted from the negative end,
- * and index 0 shows a gap there. The four faces around the axis can each be covered with rubber; the connectors on the
+ * and index 0 shows a gap there. The four faces around the axis of an LV or MV pylon can each be covered with rubber (an
+ * HV pylon cannot, R120); the connectors on the
  * two axis ends power it.
  *
  * <p>The four rubber properties keep their names from the upright pylon; on a sideways one they stand for the faces the
@@ -66,6 +71,16 @@ public final class PylonBlock extends Block {
 
 	int tier() {
 		return tier;
+	}
+
+	/** True when rubber can cover this pylon's faces: LV and MV, not HV (R120 amends R23, R68). */
+	boolean insulatable() {
+		return tier < 3;
+	}
+
+	@Override
+	public void appendHoverText(ItemStack stack, @Nullable BlockGetter level, List<Component> tooltip, TooltipFlag flag) {
+		if (!insulatable()) tooltip.add(Component.translatable("tooltip.creativeengineering.pylon.no_rubber").withStyle(ChatFormatting.GRAY));
 	}
 
 	@Override
@@ -180,7 +195,8 @@ public final class PylonBlock extends Block {
 		if (face == null) return InteractionResult.PASS;
 		ItemStack held = player.getItemInHand(hand);
 		boolean covered = state.getValue(face);
-		if (!covered && held.is(rubberItem())) {
+		// HV pylons cannot be insulated (R120); an axe still scrapes rubber off any face that has it
+		if (!covered && insulatable() && held.is(rubberItem())) {
 			if (!level.isClientSide) {
 				level.setBlock(pos, state.setValue(face, true), 3);
 				level.playSound(null, pos, SoundEvents.SLIME_BLOCK_PLACE, SoundSource.BLOCKS, 1, 1);

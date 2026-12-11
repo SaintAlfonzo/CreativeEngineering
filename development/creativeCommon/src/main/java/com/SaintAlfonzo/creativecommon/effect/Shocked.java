@@ -115,7 +115,7 @@ public final class Shocked {
 	 */
 	public static boolean shock(LivingEntity entity, int level, int ticks) {
 		if (level <= 0 || ticks <= 0 || immune(entity) || !entity.addEffect(new MobEffectInstance(EFFECT.get(), ticks, level - 1))) return false;
-		ShockDeaths.mark(entity);
+		ShockDeaths.mark(entity, ticks);
 		return true;
 	}
 

@@ -54,7 +54,7 @@ Class per the intake skill: clear / open / conflict / premise.
 | R25 | "blocks part of an active pylon ... and blocks part of an electrified row ... should show the blocks as electrified and the voltage level in wthit, even if voltage is 0" | clear | WTHIT per R15 on every pylon and lane block once built | 2026-11-29 | chat 2026-11-29 |
 | R26 | "metal blocks can be crafted with rubber into an single insulated block set mirroring metal blocks, not craftable back to metal, prevents shocks" | clear | Metal block + `create_dd:rubber` -> insulated block; no reverse recipe; never conducts or shocks. An axe does not scrape it (unlike pylon rubber, R23) | 2026-11-29 | chat 2026-11-29 |
 | R27 | Insulated set shapes and art | open | Every lane shape (full block, fence, bars, door, trapdoor, fence gate). All metals behave the same, so one insulated block per shape (the recipe accepts any metal of that shape). Textures by `palette_swap.py`; source and palette to be picked by the owner at S5 | 2026-11-29 | AskUserQuestion 2026-11-29 |
-| R28 | Pylon art | open | Owner picks from a preview sheet of IE steel scaffold / post and other scaffolds, posts and industrial pillars (copied art, `combine_tex.py`) | 2026-11-29 | AskUserQuestion 2026-11-29 |
+| R28 | Pylon art | clear | Ruled (owner, 2026-12-10): base = pillar 36 (Architect's Palette nether brass pillar) in copper, electrum and steel palettes; the 3 px side border comes from the pylon top's outline (Quark mud_pillar_top, rubber recolor), picked and tweaked from a border preview. The other 2026-11-29 candidates (29, 38, 26, 25) are not used. Art rounds: section 6; build: feature_writeup/texture_sources/pylon/build_pylon_textures.py | 2026-11-29 | AskUserQuestion 2026-11-29; closed 2026-12-10 |
 | R29 | "advanced mode will require voltage to be applied to the blocks, different calculations for damage based on conductivity, and block below entity touching side/bottom matter" | clear | Advanced: real voltage needed; damage from conductivity; the block under the entity (grounding) changes side and bottom shocks. Numbers from the S7 physics review | 2026-11-29 | chat 2026-11-29 |
 | R30 | "make a note to add electrified blocks" | clear | Electrified blocks (S3 to S6) are planned as notes and rows; the Shocked rework (S1, S2) comes first | 2026-11-29 | chat 2026-11-29 |
 
@@ -166,6 +166,9 @@ Push direction: ruled in R37.
 | R116 (completes R98) | Breaking a line hold | Jumping or crouching snaps the line and costs the 20 % durability; only switching items is free (owner, 2026-12-10) |
 | R117 (completes R98, R83) | Faraday and lines | When Faraday pieces stop an LV line hold, the hook stays stuck on the wire with no hold and no zap; reeling in frees it at no cost (owner, 2026-12-10) |
 | R118 | Build calls confirmed | The owner confirmed the agents' unruled build calls (2026-12-10): a gate in a vertical row always stops the row; a hinge running along the row still conducts; clicking the top of a row needs both ends powered; with Faraday gloves placing against a live block does nothing; a row shock drains everything the sources hold; a line on Power Grid wires drains nothing; a Faraday-stuck line comes free once the source goes dead; ties made before a restart are not tracked |
+| R119 (SE-34, completes R107, R108, R112) | Witty death messages | One message picked at random per death from a pool, each with its "while fighting" form. Every electric cause: "%1$s was electrocuted" (default, kept), "%1$s discovered the dangers of electricity" (R108, kept), "%1$s completed the circuit", "%1$s acted as a conductor", "%1$s measured their electrical resistance". Fishing-rod line deaths also: "%1$s went fishing for volts". Shock-blamed falls: "%1$s was shocked off a ledge". The other drafted lines are dropped (owner, 2026-12-10) |
+| R120 (amends R23, R68) | HV pylons | HV pylons cannot be insulated (no rubber on any face), and their tooltip says so; LV and MV keep R23 (owner, 2026-12-10) |
+| R121 (amends R107) | Shock-blamed deaths | Only a real shock (row, wire or line) blames a later death on the shock; Shocked from a potion or command alone gives the generic death message (owner, 2026-12-11, relayed by the scratch fixes 1210 session; `electrified-blocks #14`) |
 
 ## 3. Development plan
 
@@ -185,7 +188,7 @@ Each phase gets its feature writeup, test list, queue rows and changelog bullets
 
 ## 4. Open items still waiting on the owner
 
-Basic mode: no open items (R78 to R80 closed SE-19, SE-26 and SE-29 on 2026-12-09; R85 to R118 ruled and built by 2026-12-10); [plan_shocked_electrified_decisions.md](../plan_shocked_electrified_decisions.md) holds SE-34 (witty death message set, `electrified-blocks #11`) and otherwise stays for testing and fixes.
+Basic mode: no open items (R78 to R80 closed SE-19, SE-26 and SE-29 on 2026-12-09; R85 to R118 ruled and built by 2026-12-10; SE-34 ruled as R119 on 2026-12-10, built 2026-12-11 in `electrified-blocks #11`); [plan_shocked_electrified_decisions.md](../plan_shocked_electrified_decisions.md) holds SE-35 to SE-38, build defaults of `electrified-blocks #11`, `#14`, `#16` (2026-12-11), and otherwise stays for testing and fixes.
 S7 and every advanced version of these mechanics (R62 to R67, SE-5, SE-13 to SE-18, SE-20 to SE-23) are pinned to the
 advanced mode build (owner, 2026-12-05): [energy_advanced.md](../energy_advanced.md) section 6 step A10 and
 [plan_energy_advanced_decisions.md](../plan_energy_advanced_decisions.md).
@@ -235,3 +238,6 @@ S1 `effects #29`, S2 `effects #30`, S2b `effects #31`, S3 `electrified-blocks #1
 - 2026-12-10: line collisions built (R98 to R101, R103, R105, R108, R112); line follow-ups ruled (R114 to R117).
 - 2026-12-10: unruled build calls confirmed (R118).
 - 2026-12-10: build check against the code: R85 to R118 all built (R114 to R117 in Creative Common `LineShocks`, `LineRules`, `WireHold`); jars current; S1, S3, S6 rows to Testing. `electrified-blocks #11` needs its message set ruled: SE-34.
+- 2026-12-10: SE-34 answered (R119, witty death message pool); decisions file empty again.
+- 2026-12-10: R28 closed with the 2026-11-29 picks (owner); R120 ruled (HV pylons cannot be insulated, tooltip), build row `electrified-blocks #16`.
+- 2026-12-11: R121 ruled (owner, relayed by the scratch fixes 1210 session). Built unattended: R119 (`electrified-blocks #11`), R120 (`#16`), R121 (`#14`) in Creative Common `ShockDeaths`, `ShockRules`, `LineShocks` and Creative Engineering `PylonBlock`; build defaults SE-35 to SE-38.

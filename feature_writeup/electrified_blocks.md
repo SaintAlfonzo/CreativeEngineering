@@ -46,7 +46,8 @@ Create Crafts & Additions' own effect is remapped to Creative Common's, so the T
 - A pylon looks for rows on its open faces every 2 seconds. A pylon is placed upward or sideways (R69), carries power
   `pylonLength` blocks (default 8, up to 64, R81) and is lossless inside itself; a longer pillar starts a new pylon.
   The recipe makes 1 pylon (R60). A rubber-covered face shows the pylon side recolored in rubber (R68, one texture for
-  all tiers).
+  all tiers). HV pylons cannot be insulated (R120, `electrified-blocks #16`): rubber does nothing on them, their tooltip
+  says "Cannot be insulated with rubber", and an axe still scrapes off rubber already there.
 - What counts as touching a row or pylon (R93, R97): mining it, using it (when that part of the row is live; the top
   needs both ends feeding it), placing a block against it (refused, the player shocked just before) and a fishing rod
   line. Aiming a bow or trident does not. A body against a live side is shocked and pushed, never held.
@@ -85,12 +86,18 @@ Create Crafts & Additions' own effect is remapped to Creative Common's, so the T
     is checked only while an end is in a 16 x 16 x 16 section that may hold live power (then the whole line is tested);
     a lead only while a player holds it and an end moved a block; the rest only while a player uses the item; a squid
     grapple is tracked only when its launch has live power within 2 chunks. Without a source nothing is tracked.
-  - A death from a line shock reads "discovered the dangers of electricity" (R108).
-- Death messages (R107, R108, R112; `electrified-blocks #10`, `ShockDeaths`): a death from a row or pylon reads "was
-  electrocuted" (with a "while fighting" form); wires and other sources keep their own electricity messages. A death
-  that can be blamed on a shock, while Shocked or held or up to 5 s after the last shock, push, hold or throw, reads
-  "was shocked off a ledge" for a fall, and the same pattern for the void, lava, fire, drowning, spikes, a wall, flying
-  into a wall and freezing. Witty variants are a later row (`electrified-blocks #11`).
+  - A death from a line shock reads a message from the electric pool below; a fishing rod's also "went fishing for
+    volts" (R108, R119).
+- Death messages (R107, R108, R112, R119; `electrified-blocks #10`, `#11`, `#14`, `ShockDeaths`): a death from any
+  electric damage (damage tag `creativecommon:electric`: rows, pylons, Immersive Engineering, Create Crafts and
+  Additions, Power Grid, SecurityCraft, lines) reads one message picked at random: "was electrocuted", "discovered the
+  dangers of electricity", "completed the circuit", "acted as a conductor", "measured their electrical resistance";
+  fishing-rod line deaths also draw "went fishing for volts". Each has a "while fighting" form. Lightning keeps
+  vanilla's "was struck by lightning" (build default 2026-12-11). A death that can be blamed on a real shock (a row,
+  wire, line or other source, a push, a hold or throw) while held, up to 5 s after it, or while still Shocked from it,
+  reads "was shocked off a ledge" for a fall, and the same pattern for the void, lava, fire, drowning, spikes, a wall,
+  flying into a wall and freezing. Shocked from a potion or `/effect` alone gives the generic message (owner,
+  2026-12-11).
 - Open hinged blocks (R102, R104): a row bakes a model of its makeup when it is created and on any block update in it.
   At an open door or trapdoor the row splits: the hinge side stays live, the far side is cut; a door can be part of two
   rows and updates both when toggled. A fence gate parallel to the row is part of it; a gate across it stops the row from
@@ -153,5 +160,6 @@ Create Crafts & Additions' own effect is remapped to Creative Common's, so the T
 - [ ] **ELB-40 Doors, trapdoors and gates in a row:** a copper row with a door open on its hinge side, closed, and a double-width case (a center-folding door or fence gate open) -> hinge side live and far side cut when open; the center-folding door and the fence gate shock only when both sides are live. A fence gate across the row stops it from forming (hammering says so); a gate parallel to it is part of the row.
 - [ ] **ELB-41 Insulated items:** with chance 1.0 swing rubber, glass, terracotta, a nether brick, plastic, duroplast and a Dragon Loot sword at a live row -> never held; clay brick, a glass bottle, hemp fabric and an insulated wire coil -> held. A new modded item crafted from rubber is insulated after the tag is rebuilt; an entry in `insulated_overrides.csv` with `remove` takes an item out, `add` puts one in.
 - [ ] **ELB-42 Dragon armor:** wear the full Dragon Loot set (plain, then upgraded chestplate) -> no shock from any source; boots and leggings alone stop holds at LV and MV; only the chestplate -> mining and using a live block is safe, walking into it shocks.
-- [ ] **ELB-43 Death messages:** die on a live row and pylon -> "was electrocuted" (and "... while fighting <name>" with a mob nearby); die on an IE wire -> Immersive Engineering's own message; fall to death while Shocked or within 5 s of a shock -> "was shocked off a ledge"; the same for lava, the void, fire and drowning; die from a shock through a rod, lead or grapple line -> "discovered the dangers of electricity".
+- [ ] **ELB-43 Death messages:** die several times on a live row, a pylon and an IE wire -> each death reads one of "was electrocuted", "discovered the dangers of electricity", "completed the circuit", "acted as a conductor", "measured their electrical resistance" (and "... while fighting <name>" with a mob nearby), varying between deaths; die from lightning -> "was struck by lightning". Fall to death within 5 s of a row shock, or while still Shocked from it -> "was shocked off a ledge"; the same for lava, the void, fire and drowning. Give Shocked with `/effect` only (no shock), then fall, burn, enter lava, the void and water -> vanilla's messages. Die from a shock through a lead or grapple line -> a pool message, never "went fishing for volts"; through a fishing rod line, several deaths -> "went fishing for volts" among them.
 - [ ] **ELB-44 Burn-out:** put a copper IE wire on an LV source, shock a mob or yourself on a row or wire many times with a source that stays above 0 -> the wire never burns out; drain a small source to 0 with one shock -> that discharge counts toward the wire's transfer and may burn it out.
+- [ ] **ELB-45 HV pylon rubber:** use rubber on each side face of an HV pylon -> nothing happens, the rubber stays in hand; the same on LV and MV -> covered as in ELB-14. HV pylon item tooltip -> "Cannot be insulated with rubber"; LV and MV show no such line. The JEI info page of pylons says HV pylons cannot be insulated.

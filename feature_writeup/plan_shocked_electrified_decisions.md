@@ -9,24 +9,25 @@ becomes a ruling in the plan and leaves this file. Every recommendation is an ag
 
 ## Basic mode
 
-SE-19, SE-26 and SE-29 were answered 2026-12-09 (R78 to R80 in the plan). Empty again since 2026-12-09: SE-31 to SE-33 answered (R100 to R105 in the plan). The SE-31 breakdown below stays as
+SE-19, SE-26 and SE-29 were answered 2026-12-09 (R78 to R80 in the plan). SE-31 to SE-33 answered 2026-12-09 (R100 to R105 in the plan). SE-34 answered 2026-12-10 (R119 in the plan). SE-35 to SE-38 opened 2026-12-11 as build defaults. The SE-31 breakdown below stays as
 the build reference for the line collisions; the file stays for questions from testing and fixes.
 
-### SE-34 witty electricity death messages (`electrified-blocks #11`, completes R112)
+### SE-35 to SE-38: build defaults of `electrified-blocks #11`, `#14`, `#16` (2026-12-11, unattended build)
 
-Opened 2026-12-10 by the build agent: the row needs the message set and how a message is picked; neither is ruled.
+Built with the default; answer "rec" to keep it, or the alternative to rebuild.
 
-- **rec:** each electric death cause (row or pylon, wire, line, shock-blamed fall) gets 4 to 6 variants, one picked at
-  random per death (server side, a lang key per variant, each with its "while fighting" form); the plain default stays
-  as one of the variants. Draft set for the owner to strike or reword:
-  - "%1$s was electrocuted" (default kept), "%1$s found out what the sparks were for", "%1$s became a conductor",
-    "%1$s completed the circuit", "%1$s took the path of least resistance", "%1$s was grounded permanently".
-  - Lines: "%1$s discovered the dangers of electricity" (R108, kept), "%1$s caught a live one",
-    "%1$s went fishing for volts".
-  - Blamed falls: "%1$s was shocked off a ledge", "%1$s let go of the wire the hard way".
-- **alt:** one fixed witty message per cause, no random pick.
-
-Answer:
+- **SE-35 Lightning deaths (`#11`, R119).** Lightning is in damage tag `creativecommon:electric`, but the row lists
+  rows, pylons, wires, lines and falls. **Default (built):** lightning keeps vanilla's "was struck by lightning".
+  **Alt:** lightning deaths draw from the electric pool too.
+- **SE-36 Feather on a stick (`#11`).** Its line runs as a fishing rod's (`FeatherEntity` is a fishing hook).
+  **Default (built):** only the vanilla fishing rod adds "went fishing for volts"; the feather draws the plain pool.
+  **Alt:** the feather also adds it.
+- **SE-37 Rubber on an HV pylon (`#16`, R120).** **Default (built):** nothing happens and the rubber stays in hand; the
+  tooltip and JEI info page explain. **Alt:** also an action-bar line "HV pylons cannot be insulated".
+- **SE-38 "Still Shocked" after a real shock (`#14`, R121).** **Default (built):** a death counts while Shocked only up
+  to the end of the Shocked the real shock gave (later potion Shocked does not extend it), plus 5 s after the shock;
+  Shocked passed on by touching a shocked entity counts as a real shock (it is one). **Alt:** passed-on Shocked counts
+  only when the giver's own Shocked came from a real shock.
 
 ### SE-31 line collisions: breakdown
 

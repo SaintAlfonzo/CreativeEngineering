@@ -112,11 +112,29 @@ public class ShockRulesTest {
 		check("drained burns", true, burnsWires(0));
 		check("left energy no burn", false, burnsWires(1));
 		// death messages (R107): shocked or held, or within 5 s of the last shock
-		check("blamed while shocked", true, blamed(true, Long.MAX_VALUE));
-		check("blamed at once", true, blamed(false, 0));
-		check("blamed at 5 s", true, blamed(false, 100));
-		check("not blamed after 5 s", false, blamed(false, 101));
-		check("never shocked", false, blamed(false, Long.MIN_VALUE / 2));
+		// a real shock blames for 5 s, or while still Shocked from it; Shocked alone (potion, command) never (#14)
+		check("held always", true, blamed(true, false, 1000, NEVER, NEVER));
+		check("effect only, still shocked", false, blamed(false, true, 1000, NEVER, NEVER));
+		check("blamed at once", true, blamed(false, false, 1000, 1000, NEVER));
+		check("blamed at 5 s", true, blamed(false, false, 1100, 1000, NEVER));
+		check("not blamed after 5 s", false, blamed(false, false, 1101, 1000, NEVER));
+		check("still shocked from the shock", true, blamed(false, true, 1500, 1000, 1600));
+		check("shocked by a later potion", false, blamed(false, true, 1700, 1000, 1600));
+		check("shock ended early (milk)", false, blamed(false, false, 1500, 1000, 1600));
+		// electric pool (R119)
+		java.util.Set<String> plain = new java.util.HashSet<>(), fish = new java.util.HashSet<>();
+		for (int r = -20; r < 20; r++) {
+			plain.add(electricKey(r, false));
+			fish.add(electricKey(r, true));
+		}
+		check("pool size", 5, plain.size());
+		check("fishing pool size", 6, fish.size());
+		check("fishing only on rods", false, plain.contains(FISHING_DEATH));
+		check("fishing line draws it", true, fish.contains(FISHING_DEATH));
+		check("default kept", true, plain.contains("death.creativecommon.electric.electrocuted"));
+		check("IE wire pooled", true, pooled(true, "ieWireShock"));
+		check("lightning keeps vanilla", false, pooled(true, "lightningBolt"));
+		check("not electric", false, pooled(false, "fall"));
 		check("fall", "death.creativecommon.shocked.fall", blameKey("fall"));
 		check("void", "death.creativecommon.shocked.void", blameKey("outOfWorld"));
 		check("burning", "death.creativecommon.shocked.fire", blameKey("onFire"));

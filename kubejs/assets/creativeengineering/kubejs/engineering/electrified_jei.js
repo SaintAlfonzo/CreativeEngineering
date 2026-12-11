@@ -18,6 +18,6 @@ JEIEvents.information(e => {
 	if (pylons.length) e.addItem(pylons, [
 		Text.of('Stacked pylons act as one pylon. A connector of the same tier on the top or bottom powers it, and every side without rubber powers a metal row that ends at another pylon or connector.'),
 		Text.of('Each pylon needs its own wire. A connector on a side takes power out.'),
-		Text.of('Use rubber on a side to insulate it, an axe to scrape it off.'),
+		Text.of('Use rubber on a side of an LV or MV pylon to insulate it, an axe to scrape it off. HV pylons cannot be insulated.'),
 	])
 })
