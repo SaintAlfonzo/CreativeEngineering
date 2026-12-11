@@ -629,6 +629,12 @@ Cold Sweat's Ice Resistance snowflake and vanilla's Fire Resistance flame; no bu
   put a normal waterskin in a Cooking for Blockheads fridge, open it, wait 5 minutes, open it again -> the skin reads
   supercooled; drink it below warm -> Freezing 10 s and soaked with freezing water; drink one at warm body -> soaked,
   no Freezing. (`temperature #88`, CS-141)
+- [ ] **CSW-89 Kegs and Vinery on the new scale:** a keg fermenting a long recipe at comfortable; light a campfire beside
+  it just after the start -> WTHIT heat rises within 4 s but the speed line keeps the old value until the ferment
+  passes a quarter, then changes; `kegHeatReads = 1` in `brewinandchewin-common.toml` -> the speed holds for the whole
+  ferment. Keg item tooltip and Vinery wine rack tooltip end with the "takes time" line. A wine rack in a cold spot
+  (`/elementstemp` cold) shows the cold rate; warm the spot -> the stored bottle's rate changes at the next aging day,
+  not before. Headless: `tools/test_brewing_heat.sh` (CSW-H34). (`temperature #75`, CS-73)
 
 ## 9. History
 

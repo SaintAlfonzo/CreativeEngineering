@@ -22,6 +22,14 @@ import org.jetbrains.annotations.NotNull;
  * show what the server will use.
  */
 public final class VintageClock {
+    /** Row temperature #75 (CS-73): whether now is on a later aging day than since (tick counts on the vintage clock). */
+    public static boolean isNewDay(long since, long now, double ticksPerDay) {
+        if (ticksPerDay <= 0) {
+            return false;
+        }
+        return (long) Math.floor(now / ticksPerDay) > (long) Math.floor(since / ticksPerDay);
+    }
+
     private static final String NAME = "vinery_aging";
     private static final int SYNC_INTERVAL = 100;
     /** dayTime advances of more than this per tick are sleeps or commands, not the day passing. */

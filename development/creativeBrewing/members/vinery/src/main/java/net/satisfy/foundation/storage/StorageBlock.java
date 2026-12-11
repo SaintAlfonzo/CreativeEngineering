@@ -149,6 +149,21 @@ public abstract class StorageBlock extends FacingBlock implements EntityBlock {
 
     public abstract boolean canInsertStack(ItemStack stack);
 
+    /** Port (row temperature #75): server ticker for the stored stacks' periodic check (StorageBlockEntity.serverTick). */
+    @Override
+    @SuppressWarnings("unchecked")
+    public <T extends BlockEntity> @Nullable net.minecraft.world.level.block.entity.BlockEntityTicker<T> getTicker(
+            @NotNull net.minecraft.world.level.Level level, @NotNull BlockState state, @NotNull net.minecraft.world.level.block.entity.BlockEntityType<T> type) {
+        if (level.isClientSide()) {
+            return null;
+        }
+        return (lvl, pos, st, be) -> {
+            if (be instanceof StorageBlockEntity storage) {
+                StorageBlockEntity.serverTick(lvl, pos, st, storage);
+            }
+        };
+    }
+
     @Override
     public @Nullable BlockEntity newBlockEntity(@NotNull BlockPos pos, @NotNull BlockState state) {
         return new StorageBlockEntity(this.blockEntityType(), pos, state, this.size());

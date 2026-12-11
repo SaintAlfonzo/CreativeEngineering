@@ -32,6 +32,33 @@ public class StorageBlockEntity extends BlockEntity implements Clearable {
         void onInsert(ItemStack stack, Level level, BlockPos pos);
 
         void onRemove(ItemStack stack, Level level);
+
+        /**
+         * Port (row temperature #75, ruling CS-73): a stored stack's periodic check (every 100 ticks per block, server
+         * only). True when the stack changed, so the block syncs.
+         */
+        default boolean onStoredTick(ItemStack stack, Level level, BlockPos pos) {
+            return false;
+        }
+    }
+
+    /** Port: the server ticker of every storage block; runs the listeners' onStoredTick, staggered by position. */
+    public static void serverTick(Level level, BlockPos pos, BlockState state, StorageBlockEntity entity) {
+        if (LISTENERS.isEmpty() || Math.floorMod(level.getGameTime() + pos.asLong(), 100L) != 0L) {
+            return;
+        }
+        boolean changed = false;
+        for (ItemStack stack : entity.inventory) {
+            if (stack.isEmpty()) {
+                continue;
+            }
+            for (Listener listener : LISTENERS) {
+                changed |= listener.onStoredTick(stack, level, pos);
+            }
+        }
+        if (changed) {
+            entity.setChanged();
+        }
     }
 
     private static final List<Listener> LISTENERS = new CopyOnWriteArrayList<>();
