@@ -1,19 +1,29 @@
 // SPDX-License-Identifier: GPL-3.0-only
 package com.SaintAlfonzo.creativeworldgen.worldgen.drift;
 
+import net.minecraft.core.BlockPos;
+import net.minecraft.core.Holder;
+import net.minecraft.core.Registry;
 import net.minecraft.nbt.CompoundTag;
 import net.minecraft.nbt.ListTag;
-import net.minecraft.core.BlockPos;
+import net.minecraft.resources.ResourceLocation;
+import net.minecraft.tags.ItemTags;
+import net.minecraft.tags.TagKey;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.util.RandomSource;
 import net.minecraft.world.entity.Entity;
 import net.minecraft.world.entity.EntityType;
 import net.minecraft.world.entity.EquipmentSlot;
+import net.minecraft.world.item.ArmorItem;
+import net.minecraft.world.item.Item;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.Items;
 import net.minecraft.world.level.WorldGenLevel;
 import net.minecraftforge.fml.ModList;
+import net.minecraftforge.registries.ForgeRegistries;
 
+import java.util.ArrayList;
+import java.util.List;
 import java.util.UUID;
 
 /**
@@ -24,7 +34,8 @@ import java.util.UUID;
  * <li>Creative Compat's {@code creativecompat:corpse} compound with {@code Frozen} = 1 (a disrobed stray), 2 (a
  * Frostbitten without its frost layer) or 3 (with it); Compat draws the look, names it "Frozen Corpse" and raises the
  * empty corpse as a stray or a Frostbitten (corpse/FrozenCorpses). Looks 2 and 3 need Frostbitten Backport.</li>
- * <li>A stray corpse may wear boots and a chestplate (leather or iron, worn), which carry its frost (legs, upper arms);
+ * <li>A stray corpse may wear boots and a chestplate (iron, or leather, chain, copper, wood or warming clothing, worn;
+ * CS-100), which carry its frost (legs, upper arms);
  * the frost goes when the piece is taken. Frostbitten corpses wear nothing.</li>
  * <li>Forge persistent data {@code creativeloot:corpse_loot} = {@code creativeloot:corpse/frozen}: Creative Loot rolls
  * the cold equipment loot into the corpse when it is first opened.</li>
@@ -49,11 +60,45 @@ final class FrozenCorpse {
 		return roll < a ? STRAY : roll < a + b ? FROSTBITTEN : FROSTBITTEN_FROST;
 	}
 
+	/** Warming clothing (Creative Elements' clothing families that warm, CS-52) joins the armor pool (CS-100). */
+	static final List<TagKey<Item>> WARMING = List.of(
+			ItemTags.create(new ResourceLocation("creativeelements", "clothing/clothing_cold")),
+			ItemTags.create(new ResourceLocation("creativeelements", "clothing/clothes_chilly")));
+
+	/**
+	 * A worn piece for the slot: iron at the {@code iron} share, otherwise one of leather, chain, copper (Everything
+	 * Copper), wood (Immersive Armors) or a warming clothing piece that fits the slot (CS-100), each as likely; missing
+	 * mods drop out of the pool.
+	 */
 	static ItemStack worn(boolean iron, boolean boots, RandomSource r) {
-		ItemStack s = new ItemStack(boots ? (iron ? Items.IRON_BOOTS : Items.LEATHER_BOOTS) : (iron ? Items.IRON_CHESTPLATE : Items.LEATHER_CHESTPLATE));
+		EquipmentSlot slot = boots ? EquipmentSlot.FEET : EquipmentSlot.CHEST;
+		Item pick;
+		if (iron) {
+			pick = boots ? Items.IRON_BOOTS : Items.IRON_CHESTPLATE;
+		} else {
+			List<Item> pool = new ArrayList<>();
+			pool.add(boots ? Items.LEATHER_BOOTS : Items.LEATHER_CHESTPLATE);
+			pool.add(boots ? Items.CHAINMAIL_BOOTS : Items.CHAINMAIL_CHESTPLATE);
+			addItem(pool, boots ? "everythingcopper:copper_boots" : "everythingcopper:copper_chestplate");
+			addItem(pool, boots ? "immersive_armors:wooden_boots" : "immersive_armors:wooden_chestplate");
+			List<Item> warm = new ArrayList<>();
+			for (TagKey<Item> tag : WARMING) {
+				for (Holder<Item> h : Registry.ITEM.getTagOrEmpty(tag)) {
+					if (h.value() instanceof ArmorItem a && a.getSlot() == slot && !warm.contains(h.value())) warm.add(h.value());
+				}
+			}
+			if (!warm.isEmpty()) pool.add(warm.get(r.nextInt(warm.size())));
+			pick = pool.get(r.nextInt(pool.size()));
+		}
+		ItemStack s = new ItemStack(pick);
 		int max = s.getMaxDamage();
 		if (max > 0) s.setDamageValue((int) Math.round(max * (0.2 + 0.6 * r.nextDouble())));
 		return s;
+	}
+
+	private static void addItem(List<Item> pool, String id) {
+		Item item = ForgeRegistries.ITEMS.getValue(new ResourceLocation(id));
+		if (item != null && item != Items.AIR) pool.add(item);
 	}
 
 	private static CompoundTag slotted(ItemStack stack, int slot) {
