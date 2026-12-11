@@ -1202,7 +1202,11 @@ Backport (`creative-split #7`; the `#82` hot skeleton hook is live); witch hats 
 (`#81`, CS-147, CS-148; Creative Common rebuild for the dict keys). R5 part 3 (eleventh agent): the pack icicle as
 a weapon, Sharp Icicle merged into it, Frostbitten and stray icicles (`#85`, CS-149), pillager, illager and witch cold
 gear (`#80`, CS-150; the CS-121 render is client check CSW-98) built; R5 done. R6 part 1 (eleventh
-agent): the 26.4 effect named Frost in the pack (`#86`, pack lang in `namechanges.js`) built. Next: `#84` (freezing on
-water random ticks: needs a mixin making source water random-tick, then `Freezing` drops the ice-face spread and the
-chunk look; open water freezes at cold 25, covered at freezing 10, ice touching water thaws above each), then `#87`,
-`biomes #26`, `creative-split #8`.
+agent): the 26.4 effect named Frost in the pack (`#86`, pack lang in `namechanges.js`) built. R6 part 2 (twelfth
+agent): freezing on water random ticks (`#84`, CS-151; `WaterRandomTickMixin`, the chunk look removed), the thick
+icicle base (`#87`, CS-152; Creative Compat), crevasse air gap 0 to 3 and thin ice that holds its water (`biomes #26`,
+CS-153; Frostbitten Backport, Creative Compat, Creative Worldgen) built. Next: `creative-split #8` (Frostbitten
+Backport ships 26.4's ice cave content: read the 26.4-rc-1 client jar with Vineflower per
+[frostbitten-backport](agent_notes/frostbitten-backport.md), re-implement, not translate; large icicle feature, ore
+variants, the ice band surface rule, and a jar-own biome source placing `frostbittenbackport:ice_caves` without
+TerraBlender, all behind one config key off by default in the pack; no in-game ice cave test by CS-93), then R7.

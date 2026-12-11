@@ -83,8 +83,9 @@ Behavior is written on Forge 1.19.2 from what 26.4 does; textures and sounds are
   Weathering's own, CS-95).
 - **Terralith's ice caves** (Creative Worldgen `packs/frostbittenbackport+immersive_weathering+terralith/`): 26.4's
   ice crystals (on packed ice, ice, blue ice, snow block) and crevasses with Immersive Weathering's thin ice for a lid
-  (FB-2, FB-3): water up to the lid, and at the edges of large crevasses 1 or 2 more lid layers already cracked twice
-  (FB-4, CS-92). Strays at 26.4's weight 10 (`mob_spawns.json` rule `stray_ice_caves`); the Frostbitten rule is part
+  (FB-2, FB-3): one flat water level 0 to 3 blocks under the lids (`air_gap`, CS-92), and at the edges of large
+  crevasses 1 or 2 more lid layers already cracked twice (FB-4). Thin ice holds its water over air (Creative Compat
+  `IwThinIceNoSpillMixin`: water never spreads out of a thin ice block). 26.4's brittle ice stays removed in the pack. Strays at 26.4's weight 10 (`mob_spawns.json` rule `stray_ice_caves`); the Frostbitten rule is part
   A's. No snow patches (EX-14).
 - **Recipes** (CS-94): Immersive Weathering's snow bricks and Architects Palette's polished packed ice lose their square
   recipe (26.4's bricks have it); both sets, the pillar and Architects Palette's chiseled packed ice come from the 26.4
@@ -153,8 +154,11 @@ In game, part B (`temperature #31`, `#32`; UI checks also in [user_checks.md](te
   stage by stage (crack sound, "Brittle Ice cracks" subtitle) until it breaks into nothing and cracks its neighbors;
   a summoned stray or Frostbitten walks on it without cracking; with Silk Touch it drops itself.
 - [ ] **FBB-13 Terralith ice caves:** a new world, `/locate biome terralith:cave/ice_caves` -> ice crystals on the
-  floors, crevasses lidded with thin ice over water, some edges 2 or 3 layers deep that take several cracks to break
-  through; strays among the spawns; no snow layers from 26.4; `logs/latest.log` has no worldgen errors.
+  floors, crevasses lidded with thin ice over 0 to 3 blocks of air and then flat water (no flowing water under the
+  lids), some edges 2 or 3 layers deep that take several cracks to break through; strays among the spawns; no snow
+  layers from 26.4; `logs/latest.log` has no worldgen errors. Thin ice set over air (`/setblock` a thin ice block on a
+  2-high pillar) -> no water falls out; break it fully -> it turns to water as before. (`temperature #32`,
+  `biomes #26`, CS-92)
 - [ ] **FBB-14 Icy biome icicles:** a new world in Immersive Weathering's icy biomes (snowy slopes, frozen peaks) ->
   icicle clusters under overhangs of both types; `/locate biome frostbittenbackport:ice_caves` finds none (not
   generated).
