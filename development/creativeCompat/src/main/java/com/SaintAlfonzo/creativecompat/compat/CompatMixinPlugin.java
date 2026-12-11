@@ -62,6 +62,7 @@ public class CompatMixinPlugin extends GatedMixinPlugin {
 			// cached villager sleeping flag behind Room For Two's bounding box hook (plan_load_tick_perf.md P3)
 			Map.entry("VillagerSleepCacheMixin", List.of("roomfortwo")),
 			Map.entry("QuarkSortingHandlerMixin", QUARK),
+			Map.entry("QuarkCutVineSupportMixin", QUARK),
 			Map.entry("MonsterBoxBlockEntityMixin", QUARK),
 			// old placed paintings move to the creativecompat painting ids (namespace_move.md D-PAINT)
 			Map.entry("ImmersivePaintingMotiveAliasMixin", List.of("immersive_paintings")),

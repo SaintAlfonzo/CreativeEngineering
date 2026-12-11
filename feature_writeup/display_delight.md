@@ -78,7 +78,7 @@ Kept although nothing links to them today: 5 Ender's and 8 Delightful blocks for
 | Wandering trader sells display items whose source mod is missing | **not ported**: those blocks are not in the port (section 4) |
 | Creative tab "Display Delight" with every display item; `DisableCreativeTabItems` empties it | ported (1.2.0 had no tab for food items; JEI lists them either way) |
 | Flame particles on spicy foods (`block/fiery`), steam on hot drinks (`HotDrinkBlock`) | ported (client); in the port: Blazing Chili (the other 7 fiery blocks are My Nether's Delight) and 15 hot drinks |
-| A display block placed on something that is not a full top face (fence, slab top edge, another display block, open trapdoor) stays and grows a wooden leg (`support` state, `wood_support` model); 1.2.0 needed a sturdy top face | ported; `#displaydelight:support_exceptions` also holds `#creativedelight:counter_supports`, so on a Kitchen Counter the plate sits on the worktop with no leg |
+| A display block placed on something without a sturdy top center (bottom slab, another display block, open trapdoor; a fence post counts as sturdy, so no leg there) stays and grows a wooden leg (`support` state, `wood_support` model); 1.2.0 needed a sturdy top face | ported; `#displaydelight:support_exceptions` also holds `#creativedelight:counter_supports`, so on a Kitchen Counter the plate sits on the worktop with no leg |
 | Pistons destroy display blocks (1.20 `PushReaction.DESTROY`) | ported as a block override (1.19.2 has no property for it) |
 | 1.2.0's client mixin adding "Placeable" lines to food tooltips | gone upstream; the pack's own placeable lines ([tooltips.md](tooltips.md)) are unaffected |
 | `Tooltips` and `WanderingTraderSellFoodBlock` config keys | dropped (unused); Forge rewrites `config/displaydelight-common.toml` on first load |
@@ -195,8 +195,8 @@ queue section SQ-CDJ5.
   inventory, the plate stays.
 - [ ] **DDP-06 Silk touch:** break a placed Beef Stew with a silk-touch pickaxe. -> Drops the "Placed Beef Stew" item.
 - [ ] **DDP-07 Particles:** place Blazing Chili and Hot Cocoa. -> Flames above the chili, steam above the cocoa.
-- [ ] **DDP-08 Legs:** place a stew on a fence and on a slab. -> Wooden leg under it. On a Kitchen Counter. -> No leg,
-  sits on the worktop.
+- [ ] **DDP-08 Legs:** place a stew on a bottom slab. -> Wooden leg under it. On a fence post or a Kitchen Counter. -> No
+  leg (fence: sturdy top center, as upstream 1.7.0), sits on the post or the worktop.
 - [ ] **DDP-09 Pack dishes:** place Shakshouka and Omelette (Creative Common dishes), break each. -> Bowl and tray textures
   (no purple / black), one food each.
 - [ ] **DDP-10 Pistons:** push a plated food with a piston. -> It breaks and drops.

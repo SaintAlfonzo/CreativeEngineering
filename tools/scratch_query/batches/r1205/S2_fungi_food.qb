@@ -33,11 +33,10 @@ bootreject ^(?!.*Error parsing recipe ).*/(ERROR|FATAL)\].*fungidelight
 > cdevtest reg potion ^fungidelight:
 sleep 1
 expect verb=reg kind=item regex=\S+ n=32\b
-expect verb=reg kind=block regex=\S+ n=1[67]\b
+expect verb=reg kind=block regex=\S+ n=16\b
 expect verb=reg kind=entity regex=\S+ n=2\b
 expect verb=reg kind=effect regex=\S+ n=2\b
 expect verb=reg kind=potion regex=\S+ n=3\b
-look the block count line: 16 (code) or 17 (writeup FGD-01); a 17th block names what it is
 reject (\[cdevtest\] .*(done=0|error=)|Unknown or incomplete command|Incorrect argument for command)
 
 ## SQ-FGD-17 | Bone meal on an inky cap and a morel in the dark grows the huge forms; the inky cap gets its veil
@@ -195,10 +194,10 @@ expect verb=loot state=fungidelight:truffle_dirt tool="?minecraft:iron_shovel\S*
 > setblock 56068 -61 52006 minecraft:grass_block
 reject (\[cdevtest\] .*(done=0|error=)|Unknown (item|block|block type|entity)|Incorrect argument for command|Unknown or incomplete command|That position is not loaded)
 
-## SQ-FGD-20 | A tamed wolf fed a truffle walks to buried truffle dirt and stays at it; the truffle is kept
+## SQ-FGD-20 | A tamed wolf fed a truffle walks to buried truffle dirt and barks there (then stops and may wander); the truffle is kept
 @group A
-@commands truffle dirt in the floor 9 blocks from a tamed wolf (any owner id); a bot holding one truffle interacts with the wolf; read the wolf's ForgeData; `cdevtest tickwarp 300`; `cdevtest entities` at the truffle dirt
-@pass the interact answers SUCCESS or CONSUME with the truffle still held (1); the wolf carries `fungidelight.dog_hunting_timer`; after 300 ticks the wolf stands within 2 blocks of the spot above the truffle dirt; the truffle dirt is still there (FGD-08). LOOK (client, CQ): the bark and scratch particles
+@commands truffle dirt in the floor 9 blocks from a tamed wolf (any owner id); a bot holding one truffle interacts with the wolf; read the wolf's ForgeData; `cdevtest tickwarp 15` and `cdevtest entities` at the truffle dirt, 10 times (150 ticks)
+@pass the interact answers SUCCESS or CONSUME with the truffle still held (1); the wolf carries `fungidelight.dog_hunting_timer`; within 150 ticks one read finds the wolf within 2 blocks of the spot above the truffle dirt (it barks 2 s, ends the hunt and may wander off: fungi_delight.md 2.3); the truffle dirt is still there (FGD-08). LOOK (client, CQ): the bark and scratch particles
 @fails `ModEntitiesEvents.onDogInteract` (`fungidelight:truffles` tag), `DogTruffleHuntGoal` (12 x 4 search, goal 6 added on join)
 @jars creativedelight
 @sources feature_writeup/fungi_delight.md
@@ -228,8 +227,35 @@ expect verb=pbot\.interact bot=fg20 target=minecraft:wolf hand=main held_before=
 > data get entity @e[type=minecraft:wolf,tag=fg20w,limit=1] ForgeData
 expect has the following entity data: .*dog_hunting_timer
 > tp fg20 56120.5 -60 52028.5
-> cdevtest tickwarp 300
-waitlog verb=tickwarp .*end=done 300
+> cdevtest tickwarp 15
+waitlog verb=tickwarp .*end=done 60
+> cdevtest entities 56108 -60 52008 2 type=minecraft:wolf
+> cdevtest tickwarp 15
+waitlog verb=tickwarp .*end=done 60
+> cdevtest entities 56108 -60 52008 2 type=minecraft:wolf
+> cdevtest tickwarp 15
+waitlog verb=tickwarp .*end=done 60
+> cdevtest entities 56108 -60 52008 2 type=minecraft:wolf
+> cdevtest tickwarp 15
+waitlog verb=tickwarp .*end=done 60
+> cdevtest entities 56108 -60 52008 2 type=minecraft:wolf
+> cdevtest tickwarp 15
+waitlog verb=tickwarp .*end=done 60
+> cdevtest entities 56108 -60 52008 2 type=minecraft:wolf
+> cdevtest tickwarp 15
+waitlog verb=tickwarp .*end=done 60
+> cdevtest entities 56108 -60 52008 2 type=minecraft:wolf
+> cdevtest tickwarp 15
+waitlog verb=tickwarp .*end=done 60
+> cdevtest entities 56108 -60 52008 2 type=minecraft:wolf
+> cdevtest tickwarp 15
+waitlog verb=tickwarp .*end=done 60
+> cdevtest entities 56108 -60 52008 2 type=minecraft:wolf
+> cdevtest tickwarp 15
+waitlog verb=tickwarp .*end=done 60
+> cdevtest entities 56108 -60 52008 2 type=minecraft:wolf
+> cdevtest tickwarp 15
+waitlog verb=tickwarp .*end=done 60
 > cdevtest entities 56108 -60 52008 2 type=minecraft:wolf
 expect verb=entities n=1 by_type=minecraft:wolf:1\b
 > execute if block 56108 -61 52008 fungidelight:truffle_dirt run say S2F FGD08DIRT
@@ -679,11 +705,11 @@ expect verb=items items=\S*oceanic_delight:sea_pickle_slices:\d+
 > setblock 56324 -60 52006 minecraft:air
 reject (\[cdevtest\] .*(done=0|error=)|Unknown (item|block|block type|entity)|Incorrect argument for command|Unknown or incomplete command|That position is not loaded)
 
-## SQ-FF-35 | A placed egg dish on a Cooking for Blockheads counter sits on it and breaks with it
+## SQ-FF-35 | A placed egg dish on a Cooking for Blockheads counter sits on it and stays with a leg when it breaks
 @feature food_families
 @group A
 @commands a counter; a sneaking fake player uses Shakshouka on its top; `cdevtest state` of the dish; a survival break of the counter (its drops line takes in drops within 3); read the dish cell
-@pass `creativedelight:placed_shakshouka` stands on the counter (y + 1) with its shape top under 1; after the counter breaks the cell is air and a Shakshouka lies there (FF-08). LOOK (client, CQ): the dish sits on the worktop, not floating
+@pass `creativedelight:placed_shakshouka` stands on the counter (y + 1) with its shape top under 1; after the counter breaks the dish still stands, `support=true` (FF-08; display blocks always survive, display_delight.md). LOOK (client, CQ): the dish sits on the worktop, not floating
 @fails `DisplayDelightDishes` / `DisplayDelightDishBlocks` (Creative Delight compat), Display Delight `InterationManager.placeItemless` (canSurvive on the counter), Display Delight `FoodBlock` survival
 @jars creativedelight
 @sources feature_writeup/food_families.md
@@ -702,9 +728,7 @@ expect verb=state pos=56356,-59,52006 state="?creativedelight:placed_shakshouka
 > cdevtest break 56356 -60 52006 held=minecraft:iron_pickaxe
 expect verb=break drops=cookingforblockheads:counter:1
 sleep 3
-> cdevtest items 56356 -59 52006 2
-expect verb=items items=\S*veggiesdelight:shakshouka:1\b
-> execute if block 56356 -59 52006 minecraft:air run say S2F FF08GONE
-expect \] S2F FF08GONE\s*$
+> cdevtest state 56356 -59 52006
+expect verb=state pos=56356,-59,52006 state="?creativedelight:placed_shakshouka\[[^\]]*support=true
 > fill 56352 -60 52000 56383 -59 52031 minecraft:air
 reject (\[cdevtest\] .*(done=0|error=)|Unknown (item|block|block type|entity)|Incorrect argument for command|Unknown or incomplete command|That position is not loaded)

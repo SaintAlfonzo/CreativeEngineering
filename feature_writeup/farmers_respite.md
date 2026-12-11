@@ -169,7 +169,7 @@ Scratch (deep scan 2026-11-02): SQ-RSP-01 PASS (r1101 boot), -09 PASS (r1101), -
 - [ ] **RSP-14 Slice of Coffee Cake:** Caffeinated 0:30, no Speed; Rose Hip Pie Slice: Regeneration only.
 - [ ] **RSP-15 Wither Roots death message:** "while gardening", and the "whilst fighting" version when a mob hit you.
 - [ ] **RSP-16:** A world with a 2.0 Kettle at 3 water: unchanged and brews.
-- [ ] **RSP-17:** A heated Kettle with water and 2 black tea leaves takes 10 s (not 1 tick) to make one Black Tea.
+- [ ] **RSP-17:** A heated Kettle with water and 2 black tea leaves takes 30 s (`kettleBrewTicks` 600; not 1 tick) to make one Black Tea.
 
 ## Owner drink rules (2026-11-02)
 

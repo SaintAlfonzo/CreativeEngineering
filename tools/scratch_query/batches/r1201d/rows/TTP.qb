@@ -40,11 +40,11 @@ look the Slot line is gold, under the name (stepstool shot); Simple Hats mask, F
 ## CQ-TTP-03
 @group same
 @commands TT-41: hover Air Canister, Pressure Gauge Module, Glycerol without Shift, then with Shift
-@pass Without Shift: the description in plain gray, wrapped, no "Hold Shift" line, no blue/aqua; Glycerol "Tastes sweet!"; with Shift: PNC's aqua text
+@pass Without Shift: the description in plain gray, wrapped, no "Hold Shift" line, no blue/aqua; Glycerol has no "Tastes sweet!" line; with Shift: PNC's aqua text
 @fails `grep -n "pnc_tooltips" logs/kubejs/startup.log` (a Rhino error naming `getTranslationKey`, `I18n.get` or `splitString`)
 @reviewed 2026-11-16
 do {"tooltip_text": "pneumaticcraft:air_canister", "reject": "Hold .*Shift"}
-do {"tooltip_text": "pneumaticcraft:glycerol", "expect": "Tastes sweet!", "reject": "Hold .*Shift"}
+do {"tooltip_text": "pneumaticcraft:glycerol", "reject": "Hold .*Shift|Tastes sweet"}
 do {"tooltip_text": "pneumaticcraft:glycerol", "shift": true}
 do {"tooltip": "pneumaticcraft:air_canister"}
 shot canister_plain

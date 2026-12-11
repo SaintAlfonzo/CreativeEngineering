@@ -474,7 +474,7 @@ Run by the runner itself on a first group (CQ-NEW is small and covers a block co
       is the hotbar only.
 - [ ] **CC-04:** `tooltip` + `auto`: the whole Legendary Tooltips frame is inside the crop, with no background margin
       over `pad`.
-- [ ] **CC-05:** `shift` capture shows the shift-only tooltip lines (glycerol: "Tastes sweet!" once).
+- [ ] **CC-05:** `shift` capture shows the shift-only tooltip lines (glycerol: PNC's aqua description once).
 - [ ] **CC-06:** `jei_recipes` + `gui` crops to the JEI page, and `frames` gives cycled ingredients.
 - [ ] **CC-07:** `use` on a placed pickling jar opens its GUI; `gui` crop; `hover` on a slot shows that slot's tooltip.
 - [ ] **CC-08:** A failing `cmd` fails only its own test (`__failed.png`, manifest status, log lines) and the run goes on.

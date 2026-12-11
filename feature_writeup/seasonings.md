@@ -154,7 +154,7 @@ Owner rulings R3 to R7, R20, R24.
   baked good: the `cookie` and `baked/misc` families minus their cans, plus the Creative Delight plain donut, oatmeal
   raisin cookie and seven fruit scones until the next food_families run files them. Test SQ-FF-32.
 - **Ice** (`#3` leftovers, R26): Neapolitan's Ice Cubes (`#forge:ice_cubes`) as the Ice flavor on `drink/juice` and
-  `drink/soda`; +2 saturation like every flavor, no overlay icon yet (art list). Dill, cream and onion and placeable
+  `drink/soda`; +2 saturation like every flavor; its icon uses Salt's overlay until it has art (owner, 2026-12-10). Dill, cream and onion and placeable
   popcorn variants are still open on the row. Test SQ-FF-30.
 - **Powders** (`#28`): Onion Powder, Garlic Powder, Ghost Pepper Powder (`creativedelight:*_powder`), 2 from one crop by
   the pack's food grinding (crushing wheels, millstone, mortar). Onion and garlic powder put on the onion and garlic

@@ -193,13 +193,14 @@ the plant is caught by the area break when you break a plant with a hoe (breaks 
 
 | Crop | Block | Grows on | Right-click | Hoe RC | Hoe break |
 |---|---|---|---|---|---|
-| Coffee (plant Coffee Beans) | `farmersrespite:coffee_bush`, grows into `coffee_stem` + `coffee_bush_top`, later `coffee_stem_double` / `_middle` | basalt, polished basalt, smooth basalt, magma block | own pick from a stem at stage 2: 1 coffee berry (back to 0) | pick | yes |
+| Coffee (Farmer's Respite; removed by the coffee merge, an old plant breaks on its next random tick, see Coffee below) | `farmersrespite:coffee_bush`, grows into `coffee_stem` + `coffee_bush_top`, later `coffee_stem_double` / `_middle` | basalt, polished basalt, smooth basalt, magma block | own pick from a stem at stage 2: 1 coffee berry (back to 0) | pick | yes |
 | Pineapple (plant a Pineapple Sapling) | `fruitsdelight:pineapple` | **sand, red sand, coarse dirt** (`#fruitsdelight:pineapple_grows_on`) | none (break at stage 4) | no | yes |
 | Fruit trees: apple, bayberry, durian, fig, hawberry, kiwi, lychee, mango, mangosteen, orange, peach, pear, persimmon | `fruitsdelight:*_sapling`, fruit on `fruitsdelight:*_leaves` | sapling: vanilla sapling soils | right-click (or walk into) fruiting leaves: drops the fruit, back to plain leaves | no | no (leaves aren't plants) |
 
-- **Coffee drains crops (G14).** Outside the Nether a coffee plant only grows by eating a `CropBlock` within 2
-  blocks: each growth step turns that crop into Wither Roots or a Wild Coffee Bush. In an ultrawarm dimension (the
-  Nether) it grows without that. Bone meal is off (`enableBoneMealCoffeeBush = false`).
+- **Coffee (G14, resolved by the coffee merge):** Farmer's Respite's coffee plant is removed ([item_merges.md
+  2.8](item_merges.md), owner, 2026-10-22): its beans are Rustic Delight's, so it cannot be planted, and a plant
+  already in a world breaks on its next random tick (`CoffeeBushRemovedMixin`), dropping Rustic's coffee items, so it
+  never drains a crop into Wither Roots. Rustic Delight's coffee bush is the pack's coffee crop.
 - **Fruit trees:** only natural leaves (`persistent=false`) flower and fruit; leaves you place never do. Flowers
   spread leaf to leaf and some decay (Fruits Delight config `flowerDecayChance`). Ripe durians also drop on their
   own as falling blocks.
@@ -1545,7 +1546,7 @@ Everything in §2 was read from decompiled classes (2026-10-02). To re-check aft
 - [ ] **CR-31 Corn replant:** right-click the lower half of ripe corn -> corn drops, the lower half is back at stage 0 and the top half breaks and drops its corn. Right-click the top half (empty hand, then an iron hoe) -> the same harvest of the lower half (G13 fixed 2026-11-07).
 - [x] **CR-32 Corn soils:** corn seeds plant on Farmland, Rich Farmland and Fertile Soil; refused on dirt and Rich Soil. *2026-12-04 scratch server PASSED (r1204, SQ-W2G-03).*
 - [ ] **CR-33 Tea:** tea seeds plant on grass, Rich Soil, Farmland, Rich Farmland and Fertile Soil (G12 fixed 2026-11-07); a grown two-high bush on Farmland survives a neighbor update (place and break a block beside it). Shears on a grown bush -> leaves + sticks, back to a small bush; empty hand and iron hoe right-click -> nothing.
-- [ ] **CR-34 Coffee drain:** coffee beans on basalt next to a wheat patch in the Overworld -> as the coffee grows, wheat within 2 blocks turns into Wither Roots / Wild Coffee Bush. A stem at stage 2 gives 1 berry on an empty-hand click.
+- [ ] **CR-34 Coffee drain gone:** a Farmer's Respite coffee bush set beside wheat (`/setblock`) -> it breaks on its next random tick, the wheat stays, no Wither Roots or Wild Coffee Bush. A stage-2 stem gives 1 Rustic coffee bean on an empty-hand click.
 - [ ] **CR-35 Fruit bushes:** blueberry bush at stage 4 -> right-click gives 1-2 berries and it drops to stage 2; iron hoe right-click on a ripe patch picks 3x3. Lemon: right-click the top half of a ripe lemon tree -> lemons drop. *2026-12-04 scratch server (r1204, SQ-W3G-01): the recipe, tag, data or server half only passed; the rest needs the game.*
 - [ ] **CR-36 Pineapple:** pineapple sapling plants on sand and coarse dirt, refused on grass and farmland.
 - [ ] **CR-37 Fruit tree:** grow an orange tree from a sapling, wait for fruit -> right-click a fruiting leaf drops an orange and the leaf turns plain. Leaves placed by hand never flower.
