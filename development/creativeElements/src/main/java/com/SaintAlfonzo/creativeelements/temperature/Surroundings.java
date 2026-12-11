@@ -27,12 +27,28 @@ public final class Surroundings {
 	@Nullable public static volatile Held held;
 
 	public static double of(ServerPlayer player, BlockPos eyes, double world) {
+		return of(player, eyes, world, 0);
+	}
+
+	/**
+	 * The rain line of a world reading: its weather share when rain falls there (thunder's share in a rain storm
+	 * included), else 0. Prismarine cuts it (CSW-69, row temperature #54).
+	 */
+	public static double rainShare(WorldTemperature.Reading r) {
+		TempCurves.Inputs in = r.inputs;
+		if (in == null || !in.sky || in.rain <= 0 || in.precip != TempCurves.Precip.RAIN) return 0;
+		return r.breakdown.weather;
+	}
+
+	/** As {@link #of(ServerPlayer, BlockPos, double)}; {@code rain} is the rain line already in {@code world}. */
+	public static double of(ServerPlayer player, BlockPos eyes, double world, double rain) {
 		TempParams p = WorldTemperature.params();
 		HeatParams h = BlockHeat.heat();
 		Level level = player.level;
-		double s = world;
 		// armor families that change these steps: prismarine (water and rain), metal (radiant heat); CS-107
 		ClothingRules.Family[] worn = Clothing.worn(player);
+		// 3: the rain line of the world value, which prismarine cuts like the water steps below
+		double s = rain == 0 ? world : ClothingRules.prismarine(world - rain, world, worn, p);
 		// 4: the fluid the player is in
 		boolean water = false;
 		if (player.isInLava()) {

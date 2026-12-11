@@ -103,6 +103,7 @@ public final class StormSnow extends SavedData {
 		p[0] = 0;
 		if (p[3] == 0) return;
 		p[3] = 0;
+		if (TICK.get()[0] != 0) return; // inside a snow random tick: beforeTick / afterTick count the whole tick
 		if (!(level instanceof ServerLevel sl)) return;
 		BlockPos ground = BlockPos.of(p[1]);
 		int added = SnowPiles.layersOn(sl, ground) - (int) p[2];
@@ -110,6 +111,54 @@ public final class StormSnow extends SavedData {
 		StormSnow d = get(sl);
 		d.columns.addTo(ground.asLong(), added);
 		d.setDirty();
+	}
+
+	/** Snow random tick state on this thread: {active, then ground and layers before for the column and its 4 sides}. */
+	private static final ThreadLocal<long[]> TICK = ThreadLocal.withInitial(() -> new long[11]);
+
+	/**
+	 * HEAD of SRM's snow random tick ({@code Hooks.randomTick}) during a thunder storm: remembers the layers of the
+	 * column and its four neighbors. Storm piling grows a layer block one layer at a time in that tick (SRM's
+	 * {@code accumulate}, which may level onto a lower neighbor), outside placeLayersOn, so only counting the whole tick
+	 * records every storm layer (SRM-36, r1211w2b: half the pile stayed after the melt).
+	 */
+	public static void beforeTick(Level level, BlockPos pos) {
+		long[] t = TICK.get();
+		t[0] = 0;
+		if (!(level instanceof ServerLevel sl) || !sl.isThundering()) return;
+		BlockPos ground = ground(sl, pos.above());
+		for (int k = 0; k < 5; k++) {
+			BlockPos g = k == 0 ? ground : columnGround(sl, ground.relative(net.minecraft.core.Direction.from2DDataValue(k - 1)));
+			t[1 + 2 * k] = g.asLong();
+			t[2 + 2 * k] = SnowPiles.layersOn(sl, g);
+		}
+		t[0] = 1;
+	}
+
+	/** RETURN of the same random tick: the layers it added to those columns are storm snow. */
+	public static void afterTick(Level level) {
+		long[] t = TICK.get();
+		if (t[0] == 0) return;
+		t[0] = 0;
+		if (!(level instanceof ServerLevel sl)) return;
+		StormSnow d = null;
+		for (int k = 0; k < 5; k++) {
+			BlockPos g = BlockPos.of(t[1 + 2 * k]);
+			int added = SnowPiles.layersOn(sl, g) - (int) t[2 + 2 * k];
+			if (added <= 0) continue;
+			if (d == null) d = get(sl);
+			d.columns.addTo(g.asLong(), added);
+		}
+		if (d != null) d.setDirty();
+	}
+
+	/** The ground of the column at {@code side}, a block beside a column's ground: down through snow from its top. */
+	static BlockPos columnGround(Level level, BlockPos side) {
+		BlockPos.MutableBlockPos g = side.mutable();
+		// climb to the first free cell (at most 8 blocks of snow), then down through the column's snow
+		for (int i = 0; i < 8 && SnowPiles.isCell(level, g, level.getBlockState(g)); i++) g.move(0, 1, 0);
+		g.move(0, 1, 0);
+		return ground(level, g);
 	}
 
 	/** The block a column's snow rests on, from a cell of it or the free cell above it. */

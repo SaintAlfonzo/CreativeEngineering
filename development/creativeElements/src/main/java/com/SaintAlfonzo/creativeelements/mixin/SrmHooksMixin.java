@@ -32,7 +32,8 @@ import org.spongepowered.asm.mixin.injection.callback.CallbackInfoReturnable;
  *       CS-39).</li>
  *   <li>{@code canSnowSurvive}: snow lies on a snow-holding block whose snow reaches its top (CS-39).</li>
  *   <li>{@code randomTick} (SRM's replacement of every snow-layer block's random tick): only snow and SRM's snowy
- *       plant pile up in storms; a salt layer keeps its own rules (B3).</li>
+ *       plant pile up in storms; a salt layer keeps its own rules (B3). In a storm the layers a tick grows are
+ *       recorded as storm snow ({@code StormSnow#beforeTick}, SRM-36).</li>
  * </ul>
  * Gated on {@code snowrealmagic}; {@code require = 0}.
  */
@@ -105,6 +106,25 @@ public abstract class SrmHooksMixin {
 	@Inject(method = "randomTick", at = @At("HEAD"), cancellable = true, remap = false, require = 0)
 	private static void creativecompat$snowOnly(BlockState state, ServerLevel level, BlockPos pos, RandomSource random,
 												CallbackInfo ci) {
-		if (SnowRealMagic.notSnowLayer(state)) ci.cancel();
+		if (SnowRealMagic.notSnowLayer(state)) {
+			ci.cancel();
+			return;
+		}
+		try {
+			StormSnow.beforeTick(level, pos);
+		} catch (Throwable t) {
+			HookFaults.once("SrmHooksMixin#randomTick", t);
+		}
+	}
+
+	/** Storm layers a random tick grew are recorded as storm snow (SRM-36, {@code mod-integration #128}). */
+	@Inject(method = "randomTick", at = @At("RETURN"), remap = false, require = 0)
+	private static void creativeelements$stormTick(BlockState state, ServerLevel level, BlockPos pos, RandomSource random,
+												  CallbackInfo ci) {
+		try {
+			StormSnow.afterTick(level);
+		} catch (Throwable t) {
+			HookFaults.once("SrmHooksMixin#stormTick", t);
+		}
 	}
 }

@@ -210,11 +210,22 @@ public final class TempEffects {
 		if (event.getEntity() instanceof ServerPlayer sp) SWAPS.remove(sp.getUUID());
 	}
 
-	/** A gamemode switch: evaluated one tick later, once the new mode is set. */
+	/**
+	 * A gamemode switch: evaluated once the new mode is set. The event fires before the change, and
+	 * MinecraftServer#execute on the server thread runs at once (CSW-78: no level effect right after survival), so the
+	 * task is queued with {@link #later}.
+	 */
 	static void onGameMode(PlayerEvent.PlayerChangeGameModeEvent event) {
 		if (event.getEntity() instanceof ServerPlayer sp && sp.getServer() != null) {
-			sp.getServer().execute(() -> reevaluate(sp));
+			later(sp, () -> reevaluate(sp));
 		}
+	}
+
+	/** Runs {@code task} after the current server task (never inline, unlike MinecraftServer#execute on its thread). */
+	static void later(ServerPlayer sp, Runnable task) {
+		net.minecraft.server.MinecraftServer server = sp.getServer();
+		if (server == null) return;
+		server.tell(new net.minecraft.server.TickTask(server.getTickCount(), task));
 	}
 
 	/** /reload (and a player's datapack sync on join): every player affected is evaluated again. */
@@ -237,7 +248,7 @@ public final class TempEffects {
 		BodyTemperature.set(sp, EffectRules.bodyForLevel(le.level, body, felt, WorldTemperature.params()));
 		SwapState st = SWAPS.computeIfAbsent(sp.getUUID(), u -> new SwapState());
 		// the other level effects come off next tick (not inside the add)
-		sp.getServer().execute(() -> {
+		later(sp, () -> {
 			st.applied = le.level;
 			st.lastSwap = sp.level.getGameTime();
 			// a timed /effect give becomes the permanent effect

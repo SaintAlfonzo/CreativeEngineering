@@ -105,7 +105,7 @@ public class Frostbitten extends Zombie implements RangedAttackMob {
 	}
 
 	/** {@code icicleItem} of the config (a pack may hand out its own icicle); the sharp icicle when unknown. */
-	private static net.minecraft.world.item.Item heldIcicle() {
+	public static net.minecraft.world.item.Item heldIcicle() {
 		var id = net.minecraft.resources.ResourceLocation.tryParse(FBConfig.ICICLE_ITEM.get());
 		var item = id == null ? null : net.minecraftforge.registries.ForgeRegistries.ITEMS.getValue(id);
 		return item == null || item == net.minecraft.world.item.Items.AIR ? FBRegistry.SHARP_ICICLE.get() : item;
