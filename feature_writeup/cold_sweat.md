@@ -666,6 +666,12 @@ Cold Sweat's Ice Resistance snowflake and vanilla's Fire Resistance flame; no bu
   its new level effect; once beside the lava, on snow or 2 levels out its effect follows changes within 3 s. Headless
   CSW-H37.
   (`temperature #83`, CS-78)
+- [ ] **CSW-96 Witch hats:** JEI lists the Apprentice, Gold, Amethyst and Diamond Witch Hats (Creative Elements) with
+  smithing recipes (apprentice hat + gold ingot, amethyst shard or diamond) and no crafting recipe; worn in third person
+  each shows Witch Mobility's pointed hat in its colors; tooltips "10% less magic damage" (apprentice) and "25% less
+  magic damage" (master), armor 2; splash a Potion of Harming on yourself with and without the hat -> less damage with
+  it. Kill witches with Looting III -> an apprentice hat now and then. An old world with Witch Mobility hats in a chest
+  loads them as these hats. Headless: MobRulesTest witchHats (CSW-H36). (`temperature #81`, CS-75, CS-147, CS-148)
 
 ## 9. History
 
