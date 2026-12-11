@@ -2651,6 +2651,7 @@
    "minecraft:dripstone_caves",
    "minecraft:plains",
    "minecraft:sunflower_plains",
+   "terralith:cave/desert_caves",
    "terralith:cave/frostfire_caves",
    "terralith:cave/mantle_caves",
    "terralith:cold_shrubland",
