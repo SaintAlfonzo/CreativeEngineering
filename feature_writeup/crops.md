@@ -446,8 +446,8 @@ companion plant within 6, y ±3. Chances are in `farmersdelight-common.toml` `[w
 | Tea (Farmer's Respite) | `farmersrespite:wild_tea_bush` | vanilla **Swamp only** | every chunk, but only 3 tries, so a bush or two | `#minecraft:dirt` | Fern |
 | Coffee (Farmer's Respite) | `farmersrespite:wild_coffee_bush` | **Basalt Deltas** (Nether) | every chunk, 64 tries at a random height (y ±6) | basalt | **Wither Roots** |
 | Cotton (Rustic Delight) | `rusticdelight:wild_cotton` | `#minecraft:is_forest`: forest, birch, old-growth birch, flower forest, dark forest, grove, Terralith Alpine Grove and Cloud Forest | 1/96 (`wild_cotton_chance`) | `#minecraft:dirt` | 32 tries within 6 |
-| Bell Pepper (Rustic Delight) | `rusticdelight:wild_bell_peppers` | `#minecraft:is_jungle`: 3 vanilla jungles + 5 Terralith jungles | 1/15 (`wild_bell_peppers_chance`) | `#minecraft:dirt` | 48 tries within 4 |
-| Coffee (Rustic Delight) | `rusticdelight:wild_coffee` | same 8 jungles | 1/15 (`wild_coffee_chance`) | `#minecraft:dirt` | 48 tries within 6. A different coffee item from Farmer's Respite's |
+| Bell Pepper (Rustic Delight) | `rusticdelight:wild_bell_peppers` | `warm dry grassy` (13 biomes: savannas, wooded badlands and 8 Terralith dry warm biomes, plus Terralith Skylands Summer; moved out of the jungles 2026-12-02) | 1/15 (`wild_bell_peppers_chance`) | `#minecraft:dirt` | 48 tries within 4 |
+| Coffee (Rustic Delight) | `rusticdelight:wild_coffee` | `warm dry grassy` (12 biomes: the bell pepper list without Skylands Summer) | 1/15 (`wild_coffee_chance`) | `#minecraft:dirt` | 48 tries within 6. A different coffee item from Farmer's Respite's |
 | Salmonberries (Delightful) | `delightful:wild_salmonberries` | `#delightful:salmonberry_spawns`: the same 8 forests as cotton | 1/35 | `#minecraft:dirt` | Grass |
 | Mini Melon (Delightful) | `delightful:mini_melon` | plains, sunflower plains, meadow, snowy plains, Terralith Highlands, Alpine Highlands, Rocky Shrubland | 1/35 | `#minecraft:dirt` | 64 tries within 4 |
 | Cantaloupe (Delightful) | `delightful:cantaloupe` | beach, snowy beach, Terralith Gravel Beach | 1/55 | `#delightful:cantaloupe_spawns` (dirt, grass, sand...) | 64 tries within 3 |
@@ -1701,7 +1701,7 @@ Wild generation (§2.7). Use a new world, or chunks nobody has explored. `/locat
 - [ ] **CR-39 Temperate wild crops:** in a forest or plains -> wild carrot patches with a Coarse Dirt floor and Grass, wild onions with Alliums, and wild corn (about four times as common as the other two).
 - [ ] **CR-40 Strawberries and adzuki:** vanilla `plains` -> strawberry patches, most bushes red and ripe, a few unripe on Coarse Dirt. Vanilla `forest` -> adzuki sprouts on plain Dirt. Break a ripe sprout -> the dirt under it becomes Adzuki Soil and a new sprout appears later.
 - [ ] **CR-41 Mint pond:** `windswept_hills` -> a small pond ringed by mint, usually with one spruce beside it.
-- [ ] **CR-42 Jungle:** `jungle` -> banana plants on gravel patches (sometimes with chimpanzees), wild bell peppers, Rustic Delight wild coffee, melons, cocoa on jungle trees, lychee or mango trees.
+- [ ] **CR-42 Jungle:** `jungle` -> banana plants on gravel patches (sometimes with chimpanzees), melons, cocoa on jungle trees, lychee or mango trees.
 - [ ] **CR-43 Bone meal flowers:** bone-meal a big grass area in a `jungle` several times -> flowers only, never a wild bell pepper or wild coffee (V7, plain patches since 2026-10-22).
 - [ ] **CR-44 Swamp and Nether:** vanilla `swamp` -> one or two wild tea bushes with ferns in most chunks. `basalt_deltas` -> wild coffee bushes and Wither Roots on basalt. `crimson_forest` -> propelplant on nylium.
 - [ ] **CR-45 River trees:** `river` -> small river trees on the banks, some with mulberry vines hanging from the leaves.
@@ -1712,8 +1712,8 @@ CR-38 to CR-45 describe the mods' own spawns: since §2.8 they only hold with `c
 Pack wild-crop placement (§2.8). Needs Creative Common 1.0.4 rebuilt 2026-10-03 in `mods/` for CR-58 (the scripts default to on
 without it). New world, or unexplored chunks; `/locate biome <id>`.
 
-- [ ] **CR-47 Loads:** create a world -> it loads. `logs/latest.log` has `[wild-crops] 46 crop modifiers added, 44 mod modifiers
-  off, 11 biome-file patches removed` and, after the world loads, `[wild-crops] <n> crop/biome pairs in 46 crop tags` with no
+- [ ] **CR-47 Loads:** create a world -> it loads. `logs/latest.log` has `[wild-crops] 69 crop modifiers added, 51 mod modifiers
+  off, 12 biome-file patches removed` and, after the world loads, `[wild-crops] <n> crop/biome pairs in 70 crop tags` with no
   `problems` and no "not in" warnings. `[leaf-apples] apples removed from 2 of 2 leaf tables`. *2026-12-04 scratch server FAILED (r1204, SQ-W3D-13): 5 overworld biomes match no rule (terralith cave/crystal_caves, cave/desert_caves, cave/ice_caves, mountain_steppe, skylands).*
 - [ ] **CR-48 Coast:** `beach` -> wild cabbages, sea beets, pineapples, sugar cane. `terralith:white_cliffs` or `granite_cliffs`
   -> cabbages and sea beets on grassy cliff tops (no Sandy Shrub off sand). No cantaloupes on beaches any more.
@@ -1722,7 +1722,7 @@ without it). New world, or unexplored chunks; `/locate biome <id>`.
 - [ ] **CR-50 Cold:** `taiga` -> sweet berries, wild potatoes, salmonberries, pumpkins, fig and hawberry trees (no
   blueberries or strawberries since the 2026-10-10 rules). `snowy_taiga` -> sweet berries, blueberries and persimmon trees.
 - [ ] **CR-51 Cold wet:** `terralith:ice_marsh` or `yellowstone` -> cranberry bushes. Jungles and swamps have none.
-- [ ] **CR-52 Warm wet:** `jungle` -> melons, mini melons, vanilla vines, wild rice in shallow water, bell peppers, RD wild coffee,
+- [ ] **CR-52 Warm wet:** `jungle` -> melons, mini melons, vanilla vines, wild rice in shallow water,
   bananas, lemon bushes and the five fruit trees (lychee, mango, peach, orange, kiwi). `mangrove_swamp` -> a few jungle trees
   with cocoa, bayberry/mangosteen/durian trees.
 - [ ] **CR-53 Warm dry:** `savanna` -> wild tomatoes, cotton, cantaloupes and corn. `desert` -> none of those; hamimelons on
