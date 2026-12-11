@@ -14,21 +14,21 @@ Every color must stay findable: petals of all 16 are crafting inputs.
 
 | Color | Before per 1000 chunks | After | Biomes after | Main biomes (by area) |
 |---|---|---|---|---|
-| white | 4.7 | 7.9 | 57 | meadow, plains, forest, terralith:highlands, terralith:sakura_grove |
+| white | 4.7 | 7.9 | 58 | meadow, plains, forest, terralith:highlands, terralith:sakura_grove |
 | orange | 4.7 | 5.3 | 39 | terralith:yellowstone, terralith:brushland, savanna, taiga, old_growth_pine_taiga |
 | magenta | 4.7 | 3.3 | 16 | terralith:orchid_swamp, meadow, terralith:temperate_highlands, terralith:sakura_grove, terralith:lavender_forest |
 | light_blue | 4.7 | 4.1 | 28 | terralith:orchid_swamp, meadow, terralith:lavender_forest, snowy_plains, river |
-| yellow | 4.7 | 7.2 | 41 | terralith:yellowstone, meadow, terralith:brushland, plains, terralith:temperate_highlands |
+| yellow | 4.7 | 7.2 | 42 | terralith:yellowstone, meadow, terralith:brushland, plains, terralith:temperate_highlands |
 | lime | 4.7 | 2.8 | 23 | plains, forest, terralith:warm_river, terralith:lush_desert, sparse_jungle |
 | pink | 4.7 | 3.6 | 13 | terralith:sakura_grove, terralith:orchid_swamp, meadow, plains, forest |
 | gray | 4.7 | 3.2 | 22 | dark_forest, mushroom_fields, terralith:rocky_mountains, windswept_savanna, terralith:gravel_beach |
 | light_gray | 4.7 | 3.3 | 27 | snowy_plains, terralith:rocky_mountains, terralith:cold_shrubland, terralith:alpine_highlands, terralith:steppe |
 | cyan | 4.7 | 3.8 | 19 | terralith:yellowstone, terralith:orchid_swamp, terralith:warm_river, river, terralith:ice_marsh |
 | purple | 4.7 | 3.8 | 16 | terralith:lavender_forest, dark_forest, mushroom_fields, terralith:temperate_highlands, terralith:lavender_valley |
-| blue | 4.7 | 5.0 | 29 | meadow, plains, terralith:highlands, snowy_plains, terralith:rocky_mountains |
+| blue | 4.7 | 5.0 | 30 | meadow, plains, terralith:highlands, snowy_plains, terralith:rocky_mountains |
 | brown | 4.7 | 7.1 | 33 | terralith:yellowstone, dark_forest, mushroom_fields, terralith:brushland, forest |
 | green | 4.7 | 5.5 | 26 | terralith:yellowstone, dark_forest, terralith:temperate_highlands, forest, taiga |
-| red | 4.7 | 5.6 | 35 | mushroom_fields, terralith:brushland, plains, terralith:temperate_highlands, forest |
+| red | 4.7 | 5.6 | 36 | mushroom_fields, terralith:brushland, plains, terralith:temperate_highlands, forest |
 | black | 4.7 | 3.2 | 8 | dark_forest, mushroom_fields, old_growth_spruce_taiga, terralith:caldera, terralith:volcanic_peaks |
 
 ## 2. Other flowers
@@ -36,7 +36,7 @@ Every color must stay findable: petals of all 16 are crafting inputs.
 | Flower | Color | Before per 1000 chunks | After | Biomes after |
 |---|---|---|---|---|
 | buzzier_bees:pink_clover | pink | 0.1 | 4.6 | 15 |
-| buzzier_bees:white_clover | white | 0.4 | 4.2 | 20 |
+| buzzier_bees:white_clover | white | 0.4 | 4.2 | 21 |
 | hearthandharvest:blue_mum | blue | 0.0 | 1.7 | 10 |
 | hearthandharvest:four_leaf_clover | green | 0.0 | 0.5 | 10 |
 | hearthandharvest:light_blue_mum | light_blue | 0.0 | 1.7 | 10 |
@@ -46,18 +46,18 @@ Every color must stay findable: petals of all 16 are crafting inputs.
 | hearthandharvest:red_mum | red | 0.0 | 1.7 | 10 |
 | hearthandharvest:white_mum | white | 0.0 | 1.7 | 10 |
 | hearthandharvest:yellow_mum | yellow | 0.0 | 1.7 | 10 |
-| minecraft:allium | magenta | 7.2 | 14.9 | 20 |
-| minecraft:azure_bluet | white | 3.4 | 11.9 | 39 |
+| minecraft:allium | magenta | 7.2 | 14.9 | 21 |
+| minecraft:azure_bluet | white | 3.4 | 11.9 | 40 |
 | minecraft:blue_orchid | light_blue | 13.7 | 20.1 | 14 |
-| minecraft:cornflower | blue | 14.4 | 33.2 | 35 |
+| minecraft:cornflower | blue | 14.4 | 33.2 | 36 |
 | minecraft:dandelion | yellow | 15.3 | 18.2 | 62 |
 | minecraft:lilac | magenta | 16.4 | 17.9 | 9 |
 | minecraft:lily_of_the_valley | white | 4.3 | 22.8 | 43 |
 | minecraft:orange_tulip | orange | 6.9 | 13.0 | 33 |
-| minecraft:oxeye_daisy | white | 4.9 | 11.6 | 45 |
+| minecraft:oxeye_daisy | white | 4.9 | 11.6 | 46 |
 | minecraft:peony | pink | 5.8 | 6.7 | 17 |
 | minecraft:pink_tulip | pink | 10.5 | 12.1 | 14 |
-| minecraft:poppy | red | 13.2 | 21.5 | 68 |
+| minecraft:poppy | red | 13.2 | 21.5 | 69 |
 | minecraft:red_tulip | red | 3.1 | 6.4 | 25 |
 | minecraft:rose_bush | red | 2.8 | 3.7 | 17 |
 | minecraft:sunflower | yellow | 1.5 | 3.9 | 11 |
@@ -158,6 +158,7 @@ Total = all flower patches per chunk (Botania included). Colors after = share of
 | terralith:mirage_isles | 0.12 | 1/3.3 | 1/2.4 | 1/8.0 | yellow 32%, magenta 16%, white 16%, red 13%, pink 8%, cyan 7%, light_blue 7% | cyan light_blue magenta white |
 | terralith:moonlight_grove | 0.21 | 1/1.3 | 1.59 | 1/3.0 | blue 42%, white 29%, light_blue 17%, pink 6%, purple 5% | blue light_blue purple white |
 | terralith:moonlight_valley | 0.18 | 2.64 | 3.47 | 1/3.0 | orange 54%, blue 19%, white 14%, light_blue 8% | blue light_blue purple white |
+| terralith:mountain_steppe | 0.00 | 1/8.0 | 1/1.9 | 1/8.0 | white 48%, blue 29%, red 11%, magenta 6%, yellow 6% | blue red white yellow |
 | terralith:orchid_swamp | 0.69 | 3.12 | 3.63 | 1/3.0 | light_blue 56%, yellow 20%, blue 17%, magenta 3% | cyan light_blue magenta pink |
 | terralith:painted_mountains | 0.60 | 1/8.0 | 1/24 | 1/24 | orange 25%, purple 25%, red 25%, yellow 25% | orange purple red yellow |
 | terralith:red_oasis | 1.01 | 1/6.4 | 1/24 | 1/24 | cyan 25%, lime 25%, orange 25%, red 25% | cyan lime orange red |
@@ -211,7 +212,7 @@ patch blocks; dual-noise providers (meadow) cannot be converted and are counted 
 | minecraft:flower_default | 60 | 1/32 | 1 | 0.15 | 2 / 0 |
 | minecraft:flower_forest | 3 | 1/2.0 | 1 | 0.15 | 2 / 0 |
 | minecraft:flower_meadow | 1 | 1 | 1 | 0.15 | 0 / 2 |
-| minecraft:flower_plain_decorated | 8 | 1/3.4 | 1 | 0.15 | 1 / 0 |
+| minecraft:flower_plain_decorated | 9 | 1/3.4 | 1 | 0.15 | 1 / 0 |
 | minecraft:flower_swamp | 2 | 1/32 | 2 | 0.15 | 2 / 0 |
 | minecraft:flower_warm | 16 | 1/16 | 1 | 0.15 | 2 / 0 |
 | minecraft:forest_flower_vegetation | 5 | 1/7.0 | 1 | 0.15 | 2 / 0 |
@@ -266,7 +267,7 @@ patch blocks; dual-noise providers (meadow) cannot be converted and are counted 
 | wild_flowers/botania/22 (botania blue light_blue white) | 1/8.0 | terralith:alpine_grove, terralith:siberian_grove |
 | wild_flowers/botania/23 (botania blue light_gray white yellow) | 1/8.0 | terralith:alpine_highlands, terralith:birch_taiga |
 | wild_flowers/botania/24 (botania blue lime pink red white yellow) | 1/8.0 | plains |
-| wild_flowers/botania/25 (botania blue red white yellow) | 1/8.0 | terralith:highlands, terralith:skylands |
+| wild_flowers/botania/25 (botania blue red white yellow) | 1/8.0 | terralith:highlands, terralith:mountain_steppe, terralith:skylands |
 | wild_flowers/botania/26 (botania blue white yellow) | 1/8.0 | terralith:shield_clearing |
 | wild_flowers/botania/27 (botania blue white) | 1/8.0 | terralith:snowy_shield |
 | wild_flowers/botania/28 (botania brown cyan green lime magenta purple) | 1/8.0 | swamp |
@@ -350,15 +351,15 @@ patch blocks; dual-noise providers (meadow) cannot be converted and are counted 
 | wild_flowers/jungle_roses/r16 (jungle_roses) | 1/16 | bamboo_jungle, jungle, sparse_jungle, terralith:amethyst_canyon, terralith:amethyst_rainforest, terralith:jungle_mountains, terralith:rocky_jungle, terralith:tropical_jungle |
 | wild_flowers/swamp_orchids/r6 (swamp_orchids) | 1/6.0 | mangrove_swamp, swamp, terralith:orchid_swamp |
 | wild_flowers/marsh_flowers/r8 (marsh_flowers) | 1/8.0 | terralith:ice_marsh |
-| wild_flowers/plains_wildflowers/r6 (plains_wildflowers) | 1/6.0 | plains, terralith:alpine_highlands, terralith:highlands, terralith:shield_clearing, terralith:steppe, terralith:valley_clearing |
-| wild_flowers/alpine_flowers/r5 (alpine_flowers) | 1/5.0 | windswept_forest, windswept_hills, terralith:alpine_highlands, terralith:caldera, terralith:highlands, terralith:yosemite_cliffs |
+| wild_flowers/plains_wildflowers/r6 (plains_wildflowers) | 1/6.0 | plains, terralith:alpine_highlands, terralith:highlands, terralith:mountain_steppe, terralith:shield_clearing, terralith:steppe, terralith:valley_clearing |
+| wild_flowers/alpine_flowers/r5 (alpine_flowers) | 1/5.0 | windswept_forest, windswept_hills, terralith:alpine_highlands, terralith:caldera, terralith:highlands, terralith:mountain_steppe, terralith:yosemite_cliffs |
 | wild_flowers/woodland_floor/r6 (woodland_floor) | 1/6.0 | birch_forest, forest, old_growth_birch_forest, terralith:alpha_islands, terralith:temperate_highlands, terralith:yosemite_lowlands |
 | wild_flowers/dark_forest_floor/r6 (dark_forest_floor) | 1/6.0 | dark_forest, terralith:temperate_highlands |
 | wild_flowers/lavender/c1 (lavender) | 1 | terralith:lavender_forest, terralith:lavender_valley |
 | wild_flowers/sakura/r2 (sakura) | 1/2.0 | terralith:sakura_grove, terralith:sakura_valley |
 | wild_flowers/moonlight/r2 (moonlight) | 1/2.0 | terralith:moonlight_grove, terralith:moonlight_valley |
 | wild_flowers/meadow/r3 (meadow) | 1/3.0 | meadow |
-| wild_flowers/white_clover/r24 (white_clover) | 1/24 | flower_forest, forest, meadow, plains, sunflower_plains, terralith:alpha_islands, terralith:alpine_highlands, terralith:blooming_plateau, terralith:highlands, terralith:shield_clearing, terralith:steppe, terralith:temperate_highlands, terralith:valley_clearing, terralith:yosemite_lowlands |
+| wild_flowers/white_clover/r24 (white_clover) | 1/24 | flower_forest, forest, meadow, plains, sunflower_plains, terralith:alpha_islands, terralith:alpine_highlands, terralith:blooming_plateau, terralith:highlands, terralith:mountain_steppe, terralith:shield_clearing, terralith:steppe, terralith:temperate_highlands, terralith:valley_clearing, terralith:yosemite_lowlands |
 | wild_flowers/pink_clover/r12 (pink_clover) | 1/12 | birch_forest, flower_forest, meadow, old_growth_birch_forest, sunflower_plains, terralith:blooming_plateau, terralith:blooming_valley, terralith:lavender_forest, terralith:lavender_valley, terralith:moonlight_grove, terralith:moonlight_valley, terralith:sakura_grove, terralith:sakura_valley, terralith:skylands_spring |
 | wild_flowers/mums/r5 (mums) | 1/5.0 | flower_forest, forest, meadow, plains, sunflower_plains, terralith:alpha_islands, terralith:steppe, terralith:temperate_highlands, terralith:valley_clearing, terralith:yosemite_lowlands |
 | wild_flowers/four_leaf_clover/r48 (four_leaf_clover) | 1/48 | flower_forest, meadow, sunflower_plains, terralith:blooming_plateau, terralith:blooming_valley, terralith:lavender_forest, terralith:lavender_valley, terralith:lush_valley, terralith:moonlight_grove, terralith:moonlight_valley |
