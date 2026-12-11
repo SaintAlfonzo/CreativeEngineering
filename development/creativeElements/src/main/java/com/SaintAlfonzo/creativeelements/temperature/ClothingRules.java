@@ -2,45 +2,139 @@
 package com.SaintAlfonzo.creativeelements.temperature;
 
 /**
- * Where the body drifts to (plan_cold_sweat.md 2.7, 2.13, EX-11, EX-13, CS-59; rows temperature #8, #18, #19): the
- * clothing table, Cold Sweat insulation on top, the Hearth, Boiler and Icebox, acclimation and food. Pure Java, no
- * Minecraft classes; tested by tools/test_temperature.sh. The game side is {@link Clothing}, {@link Acclimation} and
- * {@link FoodTemp}.
+ * Where the body drifts to (plan_cold_sweat.md section 9, CS-107, CS-61, CS-108, CS-59; families design table
+ * cold_sweat_clothing_families.md section 3; rows temperature #54, #58, #70, #90, #18, #19): the armor families, the
+ * insulation layer, Warmth and Frigidness, acclimation and food. Calculation order, outside in: environment and
+ * blocks (the {@code world} value given in), armor, insulation, effects, foods (foods are added later, in
+ * {@link BodyTemperature#felt}). Pure Java, no Minecraft classes; tested by tools/test_temperature.sh. The game side
+ * is {@link Clothing}, {@link Acclimation} and {@link FoodTemp}.
  */
 public final class ClothingRules {
 
 	private ClothingRules() {}
 
-	/** What one worn piece is, for the clothing table. HARD = netherite and echo. */
-	public enum Kind {
-		NONE, PLAIN, WARM, METAL, HARD, FELSIC, DRAGON;
+	/**
+	 * The armor family of one worn piece (families doc section 3). NONE = empty slot or not armor, PLAIN = armor in
+	 * no family (no temperature effect; logged at start, row temperature #50). Values are full-set levels, each piece a
+	 * {@link TempParams#slotShares} share, so partial sets act per piece (CS-61).
+	 */
+	public enum Family {
+		NONE, PLAIN, METAL, NETHERITE, EPIC, DRAGON, BONE, DIAMOND, PRISMARINE, WOODEN, CARDBOARD, SLIME,
+		CLOTHES_CHILLY, CLOTHING_COLD, CLOTHING_WARM, SUN_HAT, SHELL, HATS, ELYTRA;
 
-		/** Counts as cool clothing for the drift speed (EX-11): everything that cools in heat. */
-		public boolean cool() {
-			return this == METAL || this == HARD || this == FELSIC || this == DRAGON;
+		/** The item tag path under the family tag prefix ({@code creativeelements:clothing/<path>}). */
+		public String path() {
+			return name().toLowerCase(java.util.Locale.ROOT);
 		}
+
+		/** Worn armor of any kind (counts as a piece for the drift speed). */
+		public boolean worn() {
+			return this != NONE;
+		}
+
+		/** Warming clothing: slows the drift more (EX-11, CS-52 "warm clothing piece 15%"). */
+		public boolean warming() {
+			return this == CLOTHES_CHILLY || this == CLOTHING_COLD;
+		}
+
+		/** No temperature effect at all; the tooltip says so (cardboard, hats, elytra). */
+		public boolean noEffect() {
+			return this == CARDBOARD || this == HATS || this == ELYTRA;
+		}
+
+		/** Families with a tag (everything but NONE and PLAIN), in lookup order: specific families first. */
+		public static final Family[] TAGGED = {DRAGON, EPIC, NETHERITE, DIAMOND, METAL, PRISMARINE, BONE, SHELL, WOODEN,
+				SLIME, CLOTHING_COLD, CLOTHES_CHILLY, CLOTHING_WARM, SUN_HAT, CARDBOARD, ELYTRA, HATS};
 	}
 
 	/** Slots in {@link TempParams#slotShares} order. */
 	public static final int HEAD = 0, CHEST = 1, LEGS = 2, FEET = 3;
 
-	static double share(Kind[] slots, TempParams p, Kind... kinds) {
+	/** Share of a full set the worn pieces of {@code family} make up (0 to 1). */
+	public static double share(Family[] slots, TempParams p, Family family) {
 		double s = 0;
-		for (int i = 0; i < slots.length && i < p.slotShares.length; i++) {
-			for (Kind k : kinds) {
-				if (slots[i] == k) {
-					s += p.slotShares[i];
-					break;
-				}
-			}
-		}
+		for (int i = 0; i < slots.length && i < p.slotShares.length; i++) if (slots[i] == family) s += p.slotShares[i];
 		return s;
 	}
 
-	public static boolean fullSet(Kind[] slots, Kind kind) {
+	public static boolean fullSet(Family[] slots, Family family) {
 		if (slots.length < 4) return false;
-		for (Kind k : slots) if (k != kind) return false;
+		for (Family f : slots) if (f != family) return false;
 		return true;
+	}
+
+	/** Lower {@code t} by {@code amount}, never below {@code floor} (a value already below it stays). */
+	static double down(double t, double amount, double floor) {
+		if (amount <= 0 || t <= floor) return t;
+		return Math.max(floor, t - amount);
+	}
+
+	/** Raise {@code t} by {@code amount}, never above {@code cap} (a value already above it stays). */
+	static double up(double t, double amount, double cap) {
+		if (amount <= 0 || t >= cap) return t;
+		return Math.min(cap, t + amount);
+	}
+
+	/** Toward {@code c} by {@code amount} from either side, never past it. */
+	static double pull(double t, double amount, double c) {
+		if (t < c) return up(t, amount, c);
+		if (t > c) return down(t, amount, c);
+		return t;
+	}
+
+	/** Just under an edge: the top of the level below it. */
+	static double below(double edge) {
+		return edge - 0.01;
+	}
+
+	/** Slime's change in levels for incoming {@code x}: 1 from mid-cold, easing in 5 steps from mid-comfortable to 2 at warm's hot edge. */
+	public static double slimeLevels(double x, TempParams p) {
+		double c = TempScale.comfortableCenter(p), hotEdge = p.edges[4];
+		if (x < TempScale.center(TempScale.Level.COLD, p)) return 0;
+		if (x < c) return p.slimeLow;
+		if (x >= hotEdge) return p.slimeHigh;
+		double step = (hotEdge - c) / 5;
+		int n = (int) Math.floor((x - c) / step);
+		return p.slimeLow + (p.slimeHigh - p.slimeLow) * Math.min(5, n) / 5.0;
+	}
+
+	/**
+	 * The armor step (CS-107): reads the incoming surroundings {@code x} (environment and blocks; it cannot change them),
+	 * each family acting only while {@code x} is in its range and clamped by its cap in this step. Families apply in
+	 * table order on the running value. A full dragon set is immune: comfortable's middle.
+	 */
+	public static double armor(double x, Family[] slots, TempParams p) {
+		double c = TempScale.comfortableCenter(p), lv = p.levelPoints;
+		double[] e = p.edges;
+		if (fullSet(slots, Family.DRAGON)) return c;
+		double hotMid = TempScale.center(TempScale.Level.HOT, p);
+		double t = x, s;
+		// metal: -1 from mid-hot down to almost freezing (the freezing edge), not past it
+		if ((s = share(slots, p, Family.METAL)) > 0 && x >= e[0] && x <= hotMid) t = down(t, s * p.metalLevels * lv, e[0]);
+		// diamond: -2 from mid-hot down to the edge of freezing, not past it
+		if ((s = share(slots, p, Family.DIAMOND)) > 0 && x >= e[0] && x <= hotMid) t = down(t, s * p.diamondLevels * lv, e[0]);
+		// bone and shell: slightly cool everywhere
+		if ((s = share(slots, p, Family.BONE)) > 0) t -= s * p.boneLevels * lv;
+		if ((s = share(slots, p, Family.SHELL)) > 0) t -= s * p.shellLevels * lv;
+		// netherite and epic (partial dragon sets as epic, CS-129): toward comfortable's middle from both sides
+		if ((s = share(slots, p, Family.NETHERITE)) > 0) t = pull(t, s * p.netheriteLevels * lv, c);
+		s = share(slots, p, Family.EPIC) + share(slots, p, Family.DRAGON);
+		if (s > 0) t = pull(t, s * p.epicLevels * lv, c);
+		// wooden: from chilly's cold edge down and warm's hot edge up, toward the middle
+		if ((s = share(slots, p, Family.WOODEN)) > 0 && (x <= e[1] || x >= e[4])) t = pull(t, s * p.woodenLevels * lv, c);
+		// slime: warms from mid-cold, more the warmer it is; never into burning
+		if ((s = share(slots, p, Family.SLIME)) > 0) t = up(t, s * slimeLevels(x, p) * lv, below(e[5]));
+		// warming clothes: up to warm's hot edge (chilly-weather clothes) or hot's burning edge (cold-weather clothes)
+		if ((s = share(slots, p, Family.CLOTHES_CHILLY)) > 0) t = up(t, s * p.chillyClothesLevels * lv, below(e[4]));
+		if ((s = share(slots, p, Family.CLOTHING_COLD)) > 0) t = up(t, s * p.coldClothesLevels * lv, below(e[5]));
+		// warm-weather clothes: cool anywhere, more the hotter (CS-129), down to chilly's cold edge
+		if ((s = share(slots, p, Family.CLOTHING_WARM)) > 0) {
+			double f = x >= c ? 1 : p.warmClothesBelowShare;
+			t = down(t, s * p.warmClothesLevels * f * lv, e[1]);
+		}
+		// sun hats (CS-43): heat protection only, down to comfortable's middle
+		if ((s = share(slots, p, Family.SUN_HAT)) > 0 && x > c) t = down(t, s * p.warmClothesLevels * lv, c);
+		return TempScale.clamp(t);
 	}
 
 	/** Insulation points as an offset in points, capped (Cold Sweat 2.4.5 values: a sewn goat fur is 2, leather 1). */
@@ -48,46 +142,63 @@ public final class ClothingRules {
 		return Math.min(Math.max(0, points) * p.insulationPerPoint, p.insulationMax) * p.levelPoints;
 	}
 
-	/**
-	 * The clothing table (2.7) for the surroundings {@code world}: the temperature the body drifts to. Heat is above
-	 * comfortable's middle, cold below it. Metal cools by metalHeat levels in heat (not while in fire or lava) and
-	 * cools by metalCold levels in cold, never pushing below the freezing edge; warm clothing warms by warmCold in cold;
-	 * netherite and echo (and partial Felsic or dragon sets) and the insulation move toward the middle and never past
-	 * it. A full Felsic set is heat immune (never above the middle); a full dragon set is the middle.
-	 */
-	public static double target(double world, Kind[] slots, double coldIns, double heatIns, boolean inFire, TempParams p) {
-		double c = TempScale.comfortableCenter(p), lv = p.levelPoints;
-		if (fullSet(slots, Kind.DRAGON)) return c;
-		double metal = share(slots, p, Kind.METAL);
-		double hard = share(slots, p, Kind.HARD, Kind.FELSIC, Kind.DRAGON);
-		double warm = share(slots, p, Kind.WARM);
-		double t = world;
-		if (world > c) {
-			if (!inFire) t -= metal * p.metalHeat * lv;
-			double toward = hard * p.hardHeat * lv + insulation(heatIns, p);
-			if (t > c) t = Math.max(c, t - toward);
-			if (fullSet(slots, Kind.FELSIC)) t = Math.min(t, c);
-		} else if (world < c) {
-			double floor = p.edges[0];
-			if (t > floor) t = Math.max(floor, t - metal * p.metalCold * lv);
-			t += warm * p.warmCold * lv;
-			double toward = hard * p.hardCold * lv + insulation(coldIns, p);
-			if (t < c) t = Math.min(c, t + toward);
-		}
-		return TempScale.clamp(t);
+	/** The insulation layer, after the armor: toward comfortable's middle from the side it insulates, never past it. */
+	public static double insulate(double t, double coldIns, double heatIns, TempParams p) {
+		double c = TempScale.comfortableCenter(p);
+		if (t < c) return up(t, insulation(coldIns, p), c);
+		if (t > c) return down(t, insulation(heatIns, p), c);
+		return t;
 	}
 
 	/**
-	 * Cold Sweat's Hearth, Boiler and Icebox (its Warmth and Frigidness effects, strength = amplifier + 1, 0 = none):
-	 * like its own thermal source modifier, a share strength / 10 of the way to comfortable's middle, warming below it
-	 * and cooling above it.
+	 * Warmth and Frigidness (CS-108, row temperature #58): a flat {@link TempParams#thermalLevels} levels after armor
+	 * and insulation, whatever the effect's strength; Warmth never pushes past warm (warm's hot edge), Frigidness
+	 * never past chilly (chilly's cold edge).
 	 */
-	public static double thermal(double t, int warming, int cooling, TempParams p) {
-		double c = TempScale.comfortableCenter(p);
-		int s = t < c ? warming : t > c ? cooling : 0;
-		if (s <= 0) return t;
-		double f = Math.min(1.0, s / 10.0 * p.thermalStrength);
-		return t + (c - t) * f;
+	public static double thermal(double t, boolean warmth, boolean frigidness, TempParams p) {
+		double a = p.thermalLevels * p.levelPoints;
+		if (warmth) t = up(t, a, below(p.edges[4]));
+		if (frigidness) t = down(t, a, p.edges[1]);
+		return t;
+	}
+
+	/**
+	 * The whole drift target from the surroundings {@code world}: armor, insulation, effects; then a full Felsic set
+	 * keeps it from falling past chilly (cold immunity, row temperature #90). A full dragon set stays at the middle.
+	 */
+	public static double target(double world, Family[] slots, boolean fullFelsic, double coldIns, double heatIns,
+			boolean warmth, boolean frigidness, TempParams p) {
+		if (fullSet(slots, Family.DRAGON)) return TempScale.comfortableCenter(p);
+		double t = armor(world, slots, p);
+		t = insulate(t, coldIns, heatIns, p);
+		t = thermal(t, warmth, frigidness, p);
+		if (fullFelsic) t = Math.max(t, p.edges[1]);
+		return TempScale.clamp(t);
+	}
+
+	/** The body after a drift step, for a full Felsic set: never below chilly's cold edge (row temperature #90). */
+	public static double felsicFloor(double body, boolean fullFelsic, TempParams p) {
+		return fullFelsic ? Math.max(body, p.edges[1]) : body;
+	}
+
+	/**
+	 * Prismarine (families doc: reduces the effect of water and rain by 25% per piece): the change {@code after - before}
+	 * a water or rain step made, cut by the prismarine share.
+	 */
+	public static double prismarine(double before, double after, Family[] slots, TempParams p) {
+		double s = Math.min(1, share(slots, p, Family.PRISMARINE) * p.prismarineWater);
+		return after - (after - before) * s;
+	}
+
+	/**
+	 * Metal reflects radiant heat (families doc: x0.35 on the heat from lava and fire for a full set; CS-129 reading:
+	 * every heat source block's warming share): the warming {@code after - before} of the block-source step, scaled
+	 * by 1 - metal share x (1 - metalRadiant). Cooling sources are untouched.
+	 */
+	public static double radiant(double before, double after, Family[] slots, TempParams p) {
+		if (after <= before) return after;
+		double s = share(slots, p, Family.METAL);
+		return before + (after - before) * (1 - s * (1 - p.metalRadiant));
 	}
 
 	// ── acclimation (CS-59) ─────────────────────────────────────────────

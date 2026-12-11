@@ -98,27 +98,38 @@ public final class TempParams {
 	// ── body drift (EX-11) ──────────────────────────────────────────────
 	/** Base speed toward the surroundings: 1 level per 15 s. */
 	public double bodyPerSecond = 1.0;
-	/** Multipliers that speed it up: standing in snow, sky access, no armor at all. */
+	/** Multipliers that speed it up: standing in snow or a fluid, sky access, no armor at all (CS-52). */
 	public double snowFactor = 1.5, skyFactor = 1.25, bareFactor = 1.25;
-	/** Each worn armor piece slows it by this share: untagged (4 = 40%), warm clothing more, cool clothing less. */
-	public double armorPiece = 0.10, warmPiece = 0.15, coolPiece = 0.05;
+	/** On fire, in lava, in powder snow (row temperature #59: burning very fast, lava extremely fast, freezing fast). */
+	public double fireFactor = 6.0, lavaFactor = 12.0, powderFactor = 3.0;
+	/** Each worn armor piece slows it by this share (4 = 40%), a warming clothing piece more (CS-52). */
+	public double armorPiece = 0.10, warmPiece = 0.15;
 	/** Never slower than this share of the base. */
 	public double minFactor = 0.2;
 
 	// ── clothing (2.7, row temperature #8), in levels for a full set ────
 	/** Share of a full set per piece: head, chest, legs, feet. */
 	public double[] slotShares = {0.25, 0.25, 0.25, 0.25};
-	/** Metal: cooler in heat (not in fire or lava), colder in cold down to the freezing edge. */
-	public double metalHeat = 1.0, metalCold = 1.5;
-	/** Netherite and echo (and partial Felsic or dragon sets): toward comfortable from both sides, never past its middle. */
-	public double hardHeat = 2.0, hardCold = 2.0;
-	/** Leather, cloth and fabric (warm clothing): warmer in cold. */
-	public double warmCold = 1.0;
+	/** Armor families (families doc section 3, CS-107), full-set levels; each family acts in its own range and cap. */
+	public double metalLevels = 1.0, diamondLevels = 2.0, boneLevels = 0.5, shellLevels = 0.5;
+	/** Netherite and epic (Botania, echo, felsic, PneumaticCraft, Thermoweave): toward comfortable's middle, never past it. */
+	public double netheriteLevels = 2.0, epicLevels = 3.0;
+	/** Wooden: toward the middle from chilly's cold edge down and from warm's hot edge up. */
+	public double woodenLevels = 0.5;
+	/** Slime: +slimeLow from mid-cold, easing in 5 steps from mid-comfortable to +slimeHigh at warm's hot edge. */
+	public double slimeLow = 1.0, slimeHigh = 2.0;
+	/** Clothes for chilly weather (leather, robes; up to warm's hot edge) and for cold weather (up to hot's burning edge). */
+	public double chillyClothesLevels = 1.5, coldClothesLevels = 2.5;
+	/** Warm-weather clothes: cool by this much (sun hats too, in heat only), this share of it below comfortable's middle. */
+	public double warmClothesLevels = 1.5, warmClothesBelowShare = 0.5;
+	/** Metal: the warming of heat source blocks is scaled by this for a full set (radiant heat reflected). */
+	public double metalRadiant = 0.35;
+	/** Prismarine: share of the water and rain effect a full set takes away (25% per piece). */
+	public double prismarineWater = 1.0;
 	/** Cold Sweat insulation (sewn insulators, curios, its own insulating armor list): levels per point, and the most. */
 	public double insulationPerPoint = 0.04, insulationMax = 2.0;
-	/** Hearth, Boiler and Icebox (Cold Sweat's Warmth and Frigidness): share of the way to comfortable per strength step of 10. */
-	public double thermalStrength = 1.0;
-
+	/** Warmth and Frigidness (Hearth, Boiler, Icebox, foods; CS-108): flat levels, capped at warm and chilly. */
+	public double thermalLevels = 2.5;
 	// ── acclimation (CS-59) ─────────────────────────────────────────────
 	public boolean acclimation = true;
 	/** Most a body's level edges move toward where it lives, in points (per-entity caps can be set through the API). */

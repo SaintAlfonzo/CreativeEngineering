@@ -36,7 +36,9 @@ ServerEvents.tags('item', e => {
 	global.tags.add(e, i.t_freeze_immune_wearables, [
 		i.froststalker_helmet, i.moose_headgear, i.frontier_cap,
 		i.fox_hat_helmet, i.snow_fox_hat_helmet, i.wool_vest_chestplate, i.leather_top_hat_helmet,
-		i.mysterious_beanie_helmet, i.goggle_leather_helmet, i.leather_backtank,
+		// Vinemaker apron counts as leather; Canned Goods' beanie and Create Goggles' goggle helmets, leather goggles and
+		// leather backtank are out (CS-43, row temperature #64)
+		i.vinemaker_apron,
 		i.ia_robe_helmet, i.ia_robe_chestplate, i.ia_robe_leggings, i.ia_robe_boots,
 		// Cold Sweat's goat fur set (its own data tags it too; kept here so the warm list is in one place). Its hoglin
 		// set is heat wear and its chameleon set adapts, so neither is warm clothing.
@@ -44,7 +46,9 @@ ServerEvents.tags('item', e => {
 	])
 	// Cold Sweat's tag also lists the raw leather and goat fur items, which are not worn; out, so they get no "Warm
 	// clothing" line (clothing_tooltips.js)
-	global.tags.remove(e, i.t_freeze_immune_wearables, [i.leather, i.cs_goat_fur])
+	global.tags.remove(e, i.t_freeze_immune_wearables, [i.leather, i.cs_goat_fur, i.mysterious_beanie_helmet,
+		i.goggle_leather_helmet, i.leather_backtank, i.goggle_iron_helmet, i.goggle_chainmail_helmet, i.goggle_golden_helmet,
+		i.goggle_diamond_helmet, i.goggle_netherite_helmet, i.goggle_turtle_helmet])
 })
 
 // Cold-adapted mobs (blockrunner #30, SN-11, SN-19; CS-43): no freezing, and they stand on deep snow and may spawn on

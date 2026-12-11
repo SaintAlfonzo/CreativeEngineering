@@ -82,21 +82,22 @@ public final class BodyTemperature {
 		player.getPersistentData().putDouble(TARGET, target);
 		if (!player.isCreative() && !player.isSpectator()) Acclimation.tick(player, world, 1.0);
 		double factor = factor(player, eyes, p);
-		set(player, TempCurves.drift(get(player), target, 1.0, factor, p));
+		// a full Felsic set: the body never falls past chilly (row temperature #90)
+		set(player, ClothingRules.felsicFloor(TempCurves.drift(get(player), target, 1.0, factor, p), Clothing.fullFelsic(player), p));
 		// phase 3: the level effect, damage, grace and the HUD state follow the new value (TempEffects)
 		if (player instanceof net.minecraft.server.level.ServerPlayer sp) TempEffects.second(sp);
 	}
 
-	/** The drift speed share for the player now (EX-11). */
+	/** The drift speed share for the player now (EX-11, CS-52; rows temperature #67, #59). */
 	public static double factor(Player player, BlockPos eyes, TempParams p) {
 		Level level = player.level;
 		BlockPos feet = player.blockPosition();
-		boolean inSnow = player.isInPowderSnow || level.getBlockState(feet).is(BlockTags.SNOW)
-				|| level.getBlockState(feet.below()).is(BlockTags.SNOW);
+		boolean inSnow = level.getBlockState(feet).is(BlockTags.SNOW) || level.getBlockState(feet.below()).is(BlockTags.SNOW)
+				|| player.isInWater() || !level.getFluidState(feet).isEmpty();
 		boolean sky = level.canSeeSky(eyes);
-		// worn pieces, cosmetic slots included (Clothing; row temperature #8)
+		// worn pieces, cosmetic slots overriding (Clothing; CS-61)
 		int[] n = Clothing.pieceCounts(Clothing.worn(player));
-		return TempCurves.driftFactor(inSnow, sky, n[0], n[1], n[2], p);
+		return TempCurves.driftFactor(inSnow, player.isInPowderSnow, player.isOnFire(), player.isInLava(), sky, n[0], n[1], p);
 	}
 
 	/** Death: the new body starts comfortable (persistent data is not copied); dimension changes keep it. */

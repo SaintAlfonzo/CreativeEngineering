@@ -31,6 +31,8 @@ public final class Surroundings {
 		HeatParams h = BlockHeat.heat();
 		Level level = player.level;
 		double s = world;
+		// armor families that change these steps: prismarine (water and rain), metal (radiant heat); CS-107
+		ClothingRules.Family[] worn = Clothing.worn(player);
 		// 4: the fluid the player is in
 		boolean water = false;
 		if (player.isInLava()) {
@@ -38,7 +40,7 @@ public final class Surroundings {
 		} else if (player.isInWater()) {
 			water = true;
 			double sub = player.isEyeInFluid(FluidTags.WATER) ? 1 : 0.5;
-			s = HeatRules.inFluid(s, WaterTemp.at(level, player.blockPosition()), sub);
+			s = ClothingRules.prismarine(s, HeatRules.inFluid(s, WaterTemp.at(level, player.blockPosition()), sub), worn, p);
 		} else {
 			FluidState feet = level.getFluidState(player.blockPosition());
 			FluidState top = level.getFluidState(eyes);
@@ -49,9 +51,9 @@ public final class Surroundings {
 			}
 		}
 		// 5: sources (water: those under it heat it through blocks)
-		s = BlockHeat.forPlayer(player, water ? player.blockPosition() : eyes, s, water);
+		s = ClothingRules.radiant(s, BlockHeat.forPlayer(player, water ? player.blockPosition() : eyes, s, water), worn, p);
 		// wetness (2.9), then held waterskins
-		s = Wetness.second(player, s, p, h);
+		s = ClothingRules.prismarine(s, Wetness.second(player, s, p, h), worn, p);
 		Held hook = held;
 		if (hook != null) {
 			double[] waters = new double[10];

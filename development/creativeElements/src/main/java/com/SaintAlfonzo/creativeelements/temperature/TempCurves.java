@@ -269,17 +269,26 @@ public final class TempCurves {
 
 	// ── body drift (EX-11) ──────────────────────────────────────────────
 
+	/** Speed share for the body drift: 1 = 1 level per 15 s; {@code pieces} worn, {@code warm} of them warming clothing. */
+	public static double driftFactor(boolean inSnow, boolean sky, int pieces, int warm, TempParams p) {
+		return driftFactor(inSnow, false, false, false, sky, pieces, warm, p);
+	}
+
 	/**
-	 * Speed share for the body drift: 1 = 1 level per 15 s. {@code plain}, {@code warm}, {@code cool}: worn armor pieces
-	 * by kind (warm clothing, cool clothing, any other armor).
+	 * The drift speed share (EX-11, CS-52, row temperature #67): 1.5x standing in snow or a fluid (powder snow faster,
+	 * fire and lava much faster: row temperature #59), 1.25x with sky access, 1.25x with no armor; each worn piece
+	 * slows it by armorPiece, a warming clothing piece by warmPiece instead.
 	 */
-	public static double driftFactor(boolean inSnow, boolean sky, int plain, int warm, int cool, TempParams p) {
+	public static double driftFactor(boolean inSnowOrFluid, boolean powder, boolean fire, boolean lava, boolean sky,
+			int pieces, int warm, TempParams p) {
 		double f = 1;
-		if (inSnow) f *= p.snowFactor;
+		if (powder) f *= p.powderFactor;
+		else if (inSnowOrFluid) f *= p.snowFactor;
+		if (lava) f *= p.lavaFactor;
+		else if (fire) f *= p.fireFactor;
 		if (sky) f *= p.skyFactor;
-		int pieces = plain + warm + cool;
 		if (pieces == 0) f *= p.bareFactor;
-		else f *= Math.max(p.minFactor, 1 - plain * p.armorPiece - warm * p.warmPiece - cool * p.coolPiece);
+		else f *= Math.max(p.minFactor, 1 - (pieces - warm) * p.armorPiece - warm * p.warmPiece);
 		return f;
 	}
 

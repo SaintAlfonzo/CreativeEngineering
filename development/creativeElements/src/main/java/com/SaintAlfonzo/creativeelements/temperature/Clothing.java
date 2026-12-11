@@ -2,6 +2,10 @@
 package com.SaintAlfonzo.creativeelements.temperature;
 
 import java.lang.reflect.Method;
+import java.util.ArrayList;
+import java.util.Collections;
+import java.util.EnumMap;
+import java.util.List;
 import java.util.Map;
 import java.util.UUID;
 import java.util.concurrent.ConcurrentHashMap;
@@ -9,17 +13,17 @@ import java.util.concurrent.ConcurrentHashMap;
 import javax.annotation.Nullable;
 
 import com.SaintAlfonzo.creativeelements.ElementsConfig;
-import com.SaintAlfonzo.creativeelements.temperature.ClothingRules.Kind;
+import com.SaintAlfonzo.creativeelements.CreativeElements;
+import com.SaintAlfonzo.creativeelements.temperature.ClothingRules.Family;
 
 import net.minecraft.core.Registry;
 import net.minecraft.resources.ResourceLocation;
 import net.minecraft.world.effect.MobEffect;
-import net.minecraft.world.effect.MobEffectInstance;
-import net.minecraft.world.effect.MobEffects;
 import net.minecraft.world.entity.EquipmentSlot;
 import net.minecraft.world.entity.LivingEntity;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.item.ArmorItem;
+import net.minecraft.world.item.ElytraItem;
 import net.minecraft.world.item.Item;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.tags.TagKey;
@@ -28,11 +32,12 @@ import net.minecraftforge.items.IItemHandler;
 import net.minecraftforge.registries.ForgeRegistries;
 
 /**
- * Clothing and heat sources on the game side (plan_cold_sweat.md 2.7, 2.13, EX-11, EX-13; rows temperature #8, #18):
- * what each armor slot holds as a {@link Kind} from the item tags of {@code [temperature.clothing]}, with Cosmetic Armor
- * Reworked's cosmetic slots counting where the real slot holds no temperature clothing; Cold Sweat insulation (fed by
- * its insulation tick through the bridge); Cold Sweat's Warmth and Frigidness effects (Hearth, Boiler, Icebox); the
- * full Felsic set's Fire Resistance. The rules are {@link ClothingRules}.
+ * Armor families on the game side (plan_cold_sweat.md section 9, CS-107, CS-61, CS-108; families doc
+ * cold_sweat_clothing_families.md; rows temperature #54, #58, #70, #90, #50): what each armor slot holds as a
+ * {@link Family} from the item tags {@code <familyTagPrefix><family>} of {@code [temperature.clothing]}, a Cosmetic
+ * Armor Reworked slot overriding the real one; Cold Sweat insulation (fed by its insulation tick through the bridge);
+ * Cold Sweat's Warmth and Frigidness effects (Hearth, Boiler, Icebox); the full Felsic set's cold immunity. The rules
+ * are {@link ClothingRules}.
  */
 public final class Clothing {
 
@@ -41,7 +46,8 @@ public final class Clothing {
 	private static final EquipmentSlot[] SLOTS = {EquipmentSlot.HEAD, EquipmentSlot.CHEST, EquipmentSlot.LEGS, EquipmentSlot.FEET};
 
 	private static volatile String tagSource;
-	@Nullable private static volatile TagKey<Item> warm, cool, metal, hard, felsic, dragon;
+	private static volatile Map<Family, TagKey<Item>> familyTags = Map.of();
+	@Nullable private static volatile TagKey<Item> felsic;
 
 	private static final ResourceLocation WARMTH = new ResourceLocation("cold_sweat", "warmth");
 	private static final ResourceLocation FRIGIDNESS = new ResourceLocation("cold_sweat", "frigidness");
@@ -60,15 +66,16 @@ public final class Clothing {
 
 	private static void refreshTags() {
 		TempConfig cfg = ElementsConfig.TEMPERATURE;
-		String source = cfg.warmClothingTag.get() + "|" + cfg.coolClothingTag.get() + "|" + cfg.metalTag.get() + "|"
-				+ cfg.hardTag.get() + "|" + cfg.felsicTag.get() + "|" + cfg.dragonTag.get();
+		String prefix = cfg.familyTagPrefix.get();
+		String source = prefix + "|" + cfg.felsicTag.get();
 		if (source.equals(tagSource)) return;
-		warm = itemTag(cfg.warmClothingTag.get());
-		cool = itemTag(cfg.coolClothingTag.get());
-		metal = itemTag(cfg.metalTag.get());
-		hard = itemTag(cfg.hardTag.get());
+		Map<Family, TagKey<Item>> m = new EnumMap<>(Family.class);
+		for (Family f : Family.TAGGED) {
+			TagKey<Item> tag = itemTag(prefix + f.path());
+			if (tag != null) m.put(f, tag);
+		}
+		familyTags = m;
 		felsic = itemTag(cfg.felsicTag.get());
-		dragon = itemTag(cfg.dragonTag.get());
 		tagSource = source;
 	}
 
@@ -79,66 +86,61 @@ public final class Clothing {
 		return rl == null ? null : TagKey.create(Registry.ITEM_REGISTRY, rl);
 	}
 
-	private static boolean is(ItemStack stack, @Nullable TagKey<Item> tag) {
-		return tag != null && stack.is(tag);
+	/** Worn in an armor slot: armor, elytra, and anything else a mob would wear on its head, chest, legs or feet. */
+	public static boolean armorLike(ItemStack stack) {
+		if (stack.isEmpty()) return false;
+		if (stack.getItem() instanceof ArmorItem || stack.getItem() instanceof ElytraItem) return true;
+		EquipmentSlot slot = stack.getEquipmentSlot();
+		return slot != null && slot.getType() == EquipmentSlot.Type.ARMOR;
 	}
 
-	/** The table kind of one stack (an untagged armor item is PLAIN, anything else NONE). */
-	public static Kind kindOf(ItemStack stack) {
-		if (stack.isEmpty()) return Kind.NONE;
+	/** The family of one stack: its tagged family, PLAIN for untagged armor, NONE for anything else or empty. */
+	public static Family familyOf(ItemStack stack) {
+		if (stack.isEmpty()) return Family.NONE;
 		refreshTags();
-		if (is(stack, dragon)) return Kind.DRAGON;
-		if (is(stack, felsic)) return Kind.FELSIC;
-		if (is(stack, hard)) return Kind.HARD;
-		if (is(stack, metal)) return Kind.METAL;
-		if (is(stack, warm)) return Kind.WARM;
-		if (is(stack, cool)) return Kind.HARD;
-		return stack.getItem() instanceof ArmorItem ? Kind.PLAIN : Kind.NONE;
+		Map<Family, TagKey<Item>> tags = familyTags;
+		for (Family f : Family.TAGGED) {
+			TagKey<Item> tag = tags.get(f);
+			if (tag != null && stack.is(tag)) return f;
+		}
+		return armorLike(stack) ? Family.PLAIN : Family.NONE;
 	}
 
-	/** Head, chest, legs, feet: the real slot, or the cosmetic slot when the real one holds no temperature clothing. */
-	public static Kind[] worn(LivingEntity entity) {
-		Kind[] out = new Kind[SLOTS.length];
+	/** Head, chest, legs, feet: a filled cosmetic slot overrides the real slot's temperature values (CS-61). */
+	public static Family[] worn(LivingEntity entity) {
+		Family[] out = new Family[SLOTS.length];
 		IItemHandler cosmetic = entity instanceof Player p ? cosmetic(p) : null;
 		for (int i = 0; i < SLOTS.length; i++) {
-			Kind k = kindOf(entity.getItemBySlot(SLOTS[i]));
-			if ((k == Kind.NONE || k == Kind.PLAIN) && cosmetic != null) {
-				Kind c = kindOf(cosmeticStack(cosmetic, SLOTS[i]));
-				if (c != Kind.NONE && (k == Kind.NONE || c != Kind.PLAIN)) k = c;
-			}
-			out[i] = k;
+			ItemStack c = cosmetic != null ? cosmeticStack(cosmetic, SLOTS[i]) : ItemStack.EMPTY;
+			out[i] = familyOf(c.isEmpty() ? entity.getItemBySlot(SLOTS[i]) : c);
 		}
 		return out;
 	}
 
-	/** Pieces for the drift speed (EX-11): untagged armor, warm clothing, cool clothing. */
-	public static int[] pieceCounts(Kind[] worn) {
-		int plain = 0, w = 0, c = 0;
-		for (Kind k : worn) {
-			if (k == Kind.PLAIN) plain++;
-			else if (k == Kind.WARM) w++;
-			else if (k.cool()) c++;
+	/** Worn pieces and warming clothing pieces of them, for the drift speed (CS-52). */
+	public static int[] pieceCounts(Family[] worn) {
+		int pieces = 0, warm = 0;
+		for (Family f : worn) {
+			if (f.worn()) pieces++;
+			if (f.warming()) warm++;
 		}
-		return new int[] {plain, w, c};
+		return new int[] {pieces, warm};
 	}
 
-	/** The temperature the body drifts to from the surroundings {@code world}: clothing, insulation, Hearth and the like. */
+	/** The temperature the body drifts to from the surroundings {@code world}: armor, insulation, Warmth and Frigidness. */
 	public static double target(LivingEntity entity, double world) {
 		TempParams p = WorldTemperature.params();
 		double[] ins = INSULATION.getOrDefault(entity.getUUID(), new double[2]);
-		boolean inFire = entity.isOnFire() || entity.isInLava();
-		double t = ClothingRules.target(world, worn(entity), ins[0], ins[1], inFire, p);
-		return ClothingRules.thermal(t, strength(entity, WARMTH), strength(entity, FRIGIDNESS), p);
+		return ClothingRules.target(world, worn(entity), fullFelsic(entity), ins[0], ins[1], has(entity, WARMTH),
+				has(entity, FRIGIDNESS), p);
 	}
 
-	private static int strength(LivingEntity entity, ResourceLocation id) {
+	private static boolean has(LivingEntity entity, ResourceLocation id) {
 		MobEffect effect = ForgeRegistries.MOB_EFFECTS.getValue(id);
-		if (effect == null) return 0;
-		MobEffectInstance inst = entity.getEffect(effect);
-		return inst == null ? 0 : inst.getAmplifier() + 1;
+		return effect != null && entity.hasEffect(effect);
 	}
 
-	/** A full Felsic set in the real armor slots (EX-13: heat immune, and Fire Resistance). */
+	/** A full Felsic set in the real armor slots: the body never falls past chilly (row temperature #90). */
 	public static boolean fullFelsic(LivingEntity entity) {
 		refreshTags();
 		if (felsic == null) return false;
@@ -146,12 +148,24 @@ public final class Clothing {
 		return true;
 	}
 
-	/** Once a second (server): Fire Resistance while the full Felsic set is worn (EX-13). */
-	static void second(LivingEntity entity) {
-		if (!fullFelsic(entity)) return;
-		MobEffectInstance fr = entity.getEffect(MobEffects.FIRE_RESISTANCE);
-		if (fr == null || fr.getDuration() < 40) {
-			entity.addEffect(new MobEffectInstance(MobEffects.FIRE_RESISTANCE, 60, 0, true, false, true));
+	/**
+	 * Row temperature #50: once tags are loaded on a server, a warning listing every armor item that is in no family
+	 * (untagged armor has no temperature effect), so new armor from mods is never silently plain.
+	 */
+	public static void warnUntagged() {
+		refreshTags();
+		List<String> untagged = new ArrayList<>();
+		for (Item item : ForgeRegistries.ITEMS) {
+			ItemStack stack = new ItemStack(item);
+			if (!armorLike(stack)) continue;
+			if (familyOf(stack) == Family.PLAIN) untagged.add(String.valueOf(ForgeRegistries.ITEMS.getKey(item)));
+		}
+		if (untagged.isEmpty()) {
+			CreativeElements.LOGGER.info("[creativeelements] [temperature] every armor item is in a temperature family");
+		} else {
+			Collections.sort(untagged);
+			CreativeElements.LOGGER.warn("[creativeelements] [temperature] {} armor items are in no temperature family (no temperature effect; tag them under {}): {}",
+					untagged.size(), ElementsConfig.TEMPERATURE.familyTagPrefix.get(), String.join(", ", untagged));
 		}
 	}
 

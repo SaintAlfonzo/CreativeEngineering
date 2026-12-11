@@ -74,3 +74,34 @@ so a center under 8 layers never makes a full cell). Reading: these are the 6.6.
 - b: rarer snowfields (say 1 in 16 chunks)
 - c: deeper snowfields (center 8 to 16 layers, so each shows full cells)
 - Answer:
+
+CS-129. **Armor family readings (agent defaults 2026-12-11, built, unconfirmed).** Where the families table
+([cold_sweat_clothing_families.md](cold_sweat_clothing_families.md) section 3) leaves a gap: fewer than 4 dragon pieces
+act as epic per piece (only the full set is immune); warm-weather clothes ("cools in any place, more the hotter") cool
+the full 1.5 levels at or above comfortable's middle and half of that below it; metal's "x0.35 on radiant heat from lava
+and fire" scales the warming of every heat source block (furnaces, campfires, lava) by 1 - share x 0.65, cold sources
+untouched; ranges are read on the surroundings before armor, families apply in table order. Rows `temperature #54`,
+`#70`.
+- a: as built (rec)
+- b: partial dragon pieces do nothing; warm clothes cool 1.5 everywhere; metal scales only fire and lava blocks
+- Answer:
+
+CS-130. **Drift speed in fire, lava and powder snow (agent defaults 2026-12-11, built, unconfirmed).** Row
+`temperature #59` asked for burning "very fast" in fire, "extremely fast" in lava and freezing "fast but slower than
+fire": the drift speed is x6 on fire, x12 in lava, x3 in powder snow (in place of the x1.5 snow or fluid factor), on top
+of the CS-52 factors; `[temperature.body] fireFactor`, `lavaFactor`, `powderFactor`. The cool clothing piece factor is
+gone: every armor piece slows 10%, a leather or fur piece 15% (CS-52). Rows `temperature #67`, `#59`.
+- a: as built (rec)
+- b: other factors (say fire x4, lava x8, powder snow x2)
+- Answer:
+
+CS-131. **Armor not named in the families table (agent defaults 2026-12-11, built, unconfirmed).** Witch Mobility's
+witch suit is diamond and its four witch hats are hats; Old Guns' horseman's pot helm is metal and musketeer hat a hat;
+Quark's forgotten hat and backpack are hats (no effect); Create D&D miner visor and jetpack, the beam reactor helmet
+and the iron, chainmail and gold backtanks are metal; Vinery's apron, leggings and boots are chilly-weather clothes;
+Wardrobe's fox hat is cold-weather clothing; Simple Hats' summer hat joins the sun hats with the sombrero and straw
+hat. Power Grid's portable battery (no item dict key) stays untagged and shows in the start-up warning. Row
+`temperature #54`.
+- a: as built (rec)
+- b: a different family for some of them (name them)
+- Answer:
