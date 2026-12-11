@@ -1703,11 +1703,11 @@ reject Unknown or incomplete command|Incorrect argument for command|Unknown item
 reject verb=(use|break|state|items|energy|place|makes|tagsof) .*error=
 reject \[elbq\] .*error
 
-## SQ-ELB-43 | Death messages: electrocuted by a row and a pylon (and while fighting), IE's wire message, shocked off a ledge, into lava, out of the world, into flames, too shocked to swim
+## SQ-ELB-43 | Death messages: the electric pool (R119) for a row, a pylon (and while fighting) and an IE wire; Shocked from /effect alone gives vanilla falls, lava, void, fire and drowning (R121)
 @group A
 @commands named cows (speed 0, 2 hp) against a live row side and a live pylon side; a cow hit by a bot, then put against the row; a 2 hp zombie in a live LV wire; Shocked cows dropped 25 blocks (one Shocked for 1 s and dropped 2 s later), put in lava, below the world, in fire and in a closed water shaft; an unshocked cow dropped as control; `Named entity ... died:` log lines
-@pass ELB-43: row and pylon read was electrocuted, the hit cow ... while fighting k43, the wire IE's own message, the falls shocked off a ledge (also 2 s after a 1 s Shocked), lava, void, fire and drowning their shocked forms; the control cow fell from a high place. Line deaths: not covered (SQ-ELB-33 leads do not kill)
-@fails ShockDeaths (blame, mark, withKiller), ShockRules.blameKey / BLAME_TICKS, Rows.source (creativeengineering.electrocuted), lang en_us of Creative Common and Engineering (a raw key in the line is the dedicated server's missing lang, still a PASS)
+@pass ELB-43: row, pylon and wire deaths read one of the five pool lines (R119), the hit cow's with ... while fighting k43; every cow Shocked only by /effect reads vanilla (R121, electrified-blocks #14): fell from a high place, tried to swim in lava, fell out of the world, went up in flames, drowned; the control cow fell from a high place. Shocked forms after a real shock and line deaths: not covered here (a real row shock kills these cows; SQ-ELB-33 leads do not kill)
+@fails ShockDeaths (blame, mark, resolve, withKiller), ShockRules.blamed / blameKey / electricKey / pooled, Rows.source (creativeengineering.electrocuted), lang en_us of Creative Common and Engineering (a raw key in the line is the dedicated server's missing lang, still a PASS)
 @family server/entities/effects
 @code development/creativeCommon/src/main/java/com/SaintAlfonzo/creativecommon/effect development/creativeEngineering/src/main/java/com/SaintAlfonzo/creativeengineering/electrified
 pace 0.3
@@ -1784,17 +1784,17 @@ sleep 2
 > data merge entity @e[tag=d43d,limit=1] {Air:0s}
 sleep 8
 count verb=use main=empty off=empty state="immersiveengineering:connector_(lv|mv|hv)\[ >= 4
-expect Named entity .* died: d43r (was electrocuted|death\.attack\.creativeengineering\.electrocuted)
-expect Named entity .* died: d43k (was electrocuted while fighting k43|death\.attack\.creativeengineering\.electrocuted\.player)
-expect Named entity .* died: d43p (was electrocuted|death\.attack\.creativeengineering\.electrocuted)
-expect Named entity .* died: d43w (wasn't careful enough around live wiring|death\.attack\.ieWireShock)
-expect Named entity .* died: d43f (was shocked off a ledge|death\.creativecommon\.shocked\.fall)
+expect Named entity .* died: d43r (was electrocuted|discovered the dangers of electricity|completed the circuit|acted as a conductor|measured their electrical resistance|death\.creativecommon\.electric\.[a-z]+)
+expect Named entity .* died: d43k ((was electrocuted|discovered the dangers of electricity|completed the circuit|acted as a conductor|measured their electrical resistance) while fighting k43|death\.creativecommon\.electric\.[a-z]+\.player)
+expect Named entity .* died: d43p (was electrocuted|discovered the dangers of electricity|completed the circuit|acted as a conductor|measured their electrical resistance|death\.creativecommon\.electric\.[a-z]+)
+expect Named entity .* died: d43w (was electrocuted|discovered the dangers of electricity|completed the circuit|acted as a conductor|measured their electrical resistance|death\.creativecommon\.electric\.[a-z]+)
+expect Named entity .* died: d43f fell from a high place
 expect Named entity .* died: d43g fell from a high place
-expect Named entity .* died: d43h (was shocked off a ledge|death\.creativecommon\.shocked\.fall)
-expect Named entity .* died: d43l (was shocked into lava|death\.creativecommon\.shocked\.lava)
-expect Named entity .* died: d43v (was shocked out of the world|death\.creativecommon\.shocked\.void)
-expect Named entity .* died: d43i (was shocked into the flames|death\.creativecommon\.shocked\.fire)
-expect Named entity .* died: d43d (was too shocked to swim|death\.creativecommon\.shocked\.drown)
+expect Named entity .* died: d43h fell from a high place
+expect Named entity .* died: d43l tried to swim in lava
+expect Named entity .* died: d43v fell out of the world
+expect Named entity .* died: d43i (went up in flames|burned to death)
+expect Named entity .* died: d43d (drowned|became fish food)
 > fill 20128 -60 20080 20151 -57 20087 minecraft:air
 > pbot remove k43
 > kill @e[type=!minecraft:player,x=20128,y=-64,z=20064,dx=23,dy=80,dz=23]

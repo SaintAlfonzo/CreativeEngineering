@@ -4,40 +4,64 @@ package com.SaintAlfonzo.creativecommon.effect;
 import java.util.Map;
 import java.util.WeakHashMap;
 
+import com.SaintAlfonzo.creativecommon.damage.DamageTags;
+
 import net.minecraft.network.chat.Component;
+import net.minecraft.resources.ResourceLocation;
 import net.minecraft.world.damagesource.DamageSource;
 import net.minecraft.world.entity.LivingEntity;
 
 /**
- * Death messages of shocks (plan_shocked_electrified.md R107, TODO electrified-blocks #10). A death from electricity
- * keeps its source's own message (Immersive Engineering, Create Crafts and Additions, Power Grid, SecurityCraft, vanilla
- * lightning all name electricity). A death the shock can be blamed on, as vanilla's "was doomed to fall by": a fall,
- * the void, lava, fire, drowning and the like while Shocked or held by a live wire, or up to 5 s after the last shock,
- * push, hold or throw ({@link ShockRules#blamed}, {@link ShockRules#blameKey}), reads
- * {@code death.creativecommon.shocked.<cause>}.
+ * Death messages of shocks (plan_shocked_electrified.md R107, R119, TODO electrified-blocks #10, #11, #14).
+ * <p>
+ * A death from electricity (damage tag creativecommon:electric, lightning excepted: {@link ShockRules#pooled}) reads one
+ * message picked at random from the electric pool ({@link ShockRules#ELECTRIC_DEATHS}, R119), whatever the source:
+ * rows, pylons, Immersive Engineering, Create Crafts and Additions, Power Grid, SecurityCraft, lines.
+ * <p>
+ * A death the shock can be blamed on, as vanilla's "was doomed to fall by": a fall, the void, lava, fire, drowning and
+ * the like while held by a live wire, up to 5 s after the last real shock, push, hold or throw, or while still Shocked
+ * from that shock ({@link ShockRules#blamed}, {@link ShockRules#blameKey}), reads
+ * {@code death.creativecommon.shocked.<cause>}. Shocked from a potion or command alone records no shock and never
+ * counts (R121).
  * <p>
  * Hook for other causes (R108, deaths through a thrown or shot line): {@link #blame} sets the message a death within
- * the next ticks reads, whatever killed the entity. Read by {@code mixin/CombatTrackerShockMixin}. Server thread.
+ * the next ticks reads, whatever killed the entity; {@link ShockRules#POOL} and {@link ShockRules#POOL_FISHING} pick from
+ * the pool. Read by {@code mixin/CombatTrackerShockMixin}. Server thread.
  */
 public final class ShockDeaths {
 
-	/** Game time of each entity's last shock, push, hold or throw. */
-	private static final Map<LivingEntity, Long> LAST = new WeakHashMap<>();
+	private static final ResourceLocation ELECTRIC = DamageTags.id("electric");
+
+	/** Each entity's last real shock, push, hold or throw, and the game time the Shocked it gave lasts to. */
+	private static final Map<LivingEntity, Mark> LAST = new WeakHashMap<>();
 	/** A message set through {@link #blame}, with the game time it lapses. */
 	private static final Map<LivingEntity, Blame> BLAMED = new WeakHashMap<>();
+
+	private record Mark(long at, long shockUntil) {}
 
 	private record Blame(String key, long until) {}
 
 	private ShockDeaths() {}
 
-	/** Records a shock, push, hold or throw of {@code entity} now. */
+	/** Records a real shock, push, hold or throw of {@code entity} now. */
 	public static void mark(LivingEntity entity) {
-		if (!entity.level.isClientSide) LAST.put(entity, entity.level.getGameTime());
+		mark(entity, 0);
+	}
+
+	/** Records a real shock of {@code entity} now that gives Shocked for {@code ticks}. */
+	public static void mark(LivingEntity entity, int ticks) {
+		if (entity.level.isClientSide) return;
+		long now = entity.level.getGameTime();
+		Mark old = LAST.get(entity);
+		long until = ticks > 0 ? now + ticks : ShockRules.NEVER;
+		if (old != null && old.shockUntil() > until) until = old.shockUntil();
+		LAST.put(entity, new Mark(now, until));
 	}
 
 	/**
 	 * Makes a death of {@code entity} in the next {@code ticks} read the translation {@code key} (%1$s the entity, %2$s
-	 * the killer when there is one), instead of the killing damage's own message.
+	 * the killer when there is one), instead of the killing damage's own message; {@link ShockRules#POOL} or
+	 * {@link ShockRules#POOL_FISHING} picks from the electric pool.
 	 */
 	public static void blame(LivingEntity entity, String key, int ticks) {
 		if (!entity.level.isClientSide) BLAMED.put(entity, new Blame(key, entity.level.getGameTime() + ticks));
@@ -47,13 +71,24 @@ public final class ShockDeaths {
 	public static Component message(LivingEntity entity) {
 		long now = entity.level.getGameTime();
 		Blame forced = BLAMED.remove(entity);
-		if (forced != null && now <= forced.until()) return withKiller(forced.key(), entity);
+		if (forced != null && now <= forced.until()) return withKiller(resolve(forced.key(), entity), entity);
 		DamageSource source = entity.getLastDamageSource();
 		if (source == null) return null;
+		if (ShockRules.pooled(DamageTags.is(source, ELECTRIC), source.getMsgId())) {
+			return withKiller(resolve(ShockRules.POOL, entity), entity);
+		}
 		String key = ShockRules.blameKey(source.getMsgId());
 		if (key == null) return null;
-		long since = now - LAST.getOrDefault(entity, Long.MIN_VALUE / 2);
-		return ShockRules.blamed(Shocked.level(entity) > 0 || WireHold.held(entity), since) ? withKiller(key, entity) : null;
+		Mark mark = LAST.get(entity);
+		boolean blamed = ShockRules.blamed(WireHold.held(entity), Shocked.level(entity) > 0, now,
+				mark == null ? ShockRules.NEVER : mark.at(), mark == null ? ShockRules.NEVER : mark.shockUntil());
+		return blamed ? withKiller(key, entity) : null;
+	}
+
+	private static String resolve(String key, LivingEntity entity) {
+		if (ShockRules.POOL.equals(key)) return ShockRules.electricKey(entity.getRandom().nextInt(), false);
+		if (ShockRules.POOL_FISHING.equals(key)) return ShockRules.electricKey(entity.getRandom().nextInt(), true);
+		return key;
 	}
 
 	private static Component withKiller(String key, LivingEntity entity) {

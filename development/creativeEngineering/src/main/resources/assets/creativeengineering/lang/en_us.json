@@ -12,6 +12,7 @@
   "block.creativeengineering.pylon_lv": "LV Pylon",
   "block.creativeengineering.pylon_mv": "MV Pylon",
   "block.creativeengineering.pylon_hv": "HV Pylon",
+  "tooltip.creativeengineering.pylon.no_rubber": "Cannot be insulated with rubber",
   "block.creativeengineering.insulated_block": "Insulated Block",
   "block.creativeengineering.insulated_fence": "Insulated Fence",
   "block.creativeengineering.insulated_bars": "Insulated Bars",

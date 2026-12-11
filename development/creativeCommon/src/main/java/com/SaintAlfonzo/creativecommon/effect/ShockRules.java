@@ -152,9 +152,51 @@ public final class ShockRules {
 	/** Ticks after the last shock, push, hold or throw in which a death can still be blamed on it. */
 	public static final int BLAME_TICKS = 100;
 
-	/** True when a death can be blamed on a shock: still Shocked or held, or shocked at most 5 s ago. */
-	public static boolean blamed(boolean shockedOrHeld, long sinceShock) {
-		return shockedOrHeld || sinceShock >= 0 && sinceShock <= BLAME_TICKS;
+	/** No real shock recorded: {@link #blamed}'s {@code markAt} and {@code shockUntil} for an entity never shocked. */
+	public static final long NEVER = Long.MIN_VALUE;
+
+	/**
+	 * True when a death at {@code now} can be blamed on a shock: held by a live wire, or after a real shock (a row, wire,
+	 * line or other source that went through {@code Shocked.shock}, a push, a hold) last recorded at {@code markAt}: at
+	 * most 5 s after it, or while still Shocked ({@code shocked}) from a shock that lasts until {@code shockUntil}.
+	 * Shocked from a potion or command alone never counts (R121).
+	 */
+	public static boolean blamed(boolean held, boolean shocked, long now, long markAt, long shockUntil) {
+		if (held) return true;
+		if (markAt == NEVER) return false;
+		long since = now - markAt;
+		return since >= 0 && since <= BLAME_TICKS || shocked && shockUntil != NEVER && now <= shockUntil;
+	}
+
+	// ---------------------------------------------------------------- electric death pool (R119)
+
+	/** The death messages of every electric cause, one picked at random per death (R119); each has a ".player" form. */
+	public static final String[] ELECTRIC_DEATHS = {
+			"death.creativecommon.electric.electrocuted",
+			"death.creativecommon.electric.dangers",
+			"death.creativecommon.electric.circuit",
+			"death.creativecommon.electric.conductor",
+			"death.creativecommon.electric.resistance",
+	};
+	/** Only fishing-rod line deaths also draw this one (R119). */
+	public static final String FISHING_DEATH = "death.creativecommon.electric.fishing";
+	/** Blame keys ({@code ShockDeaths.blame}) that stand for a pick from the pool, not one message. */
+	public static final String POOL = "pool:electric";
+	public static final String POOL_FISHING = "pool:fishing";
+
+	/** The pool message for a random {@code roll} (any int); a fishing-rod line adds {@link #FISHING_DEATH}. */
+	public static String electricKey(int roll, boolean fishing) {
+		int i = Math.floorMod(roll, ELECTRIC_DEATHS.length + (fishing ? 1 : 0));
+		return i < ELECTRIC_DEATHS.length ? ELECTRIC_DEATHS[i] : FISHING_DEATH;
+	}
+
+	/**
+	 * True when a death by damage {@code msgId} draws from the electric pool: every electric damage (damage tag
+	 * creativecommon:electric, {@code electricTag}) except lightning, which keeps vanilla's "was struck by lightning"
+	 * (build default SE-35, plan_shocked_electrified_decisions.md).
+	 */
+	public static boolean pooled(boolean electricTag, String msgId) {
+		return electricTag && !"lightningBolt".equals(msgId);
 	}
 
 	/**

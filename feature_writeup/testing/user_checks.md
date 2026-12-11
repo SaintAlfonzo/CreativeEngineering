@@ -1653,4 +1653,5 @@ writeup's test list and here, under its family. Ids: writeup tests `PREFIX-NN`, 
 - **ELB-33** Lead burn-out: a lead across a live LV wire breaks and drops its item with sparks, no leftover rope drawn. | [electrified_blocks.md](../electrified_blocks.md)
 - **ELB-37** Faraday and a line: in Faraday boots the hook stays stuck on the wire with no zap, and reeling in frees it. | [electrified_blocks.md](../electrified_blocks.md)
 - **ELB-40** Open door and gate in a row: the live and cut parts match WTHIT's per-block state for an open door, a center-folding door and a parallel gate. | [electrified_blocks.md](../electrified_blocks.md)
-- **ELB-43** Death messages read correctly in chat for a row, a pylon, a shocked fall and a line death. | [electrified_blocks.md](../electrified_blocks.md)
+- **ELB-43** Death messages read correctly in chat for a row, a pylon, a shocked fall and a line death; electric deaths vary between the five pool lines, a fishing rod line also "went fishing for volts"; an `/effect` Shocked fall reads vanilla. | `electrified-blocks #11`, `#14`
+- **ELB-45** HV pylon item tooltip shows "Cannot be insulated with rubber" in gray; LV and MV show no such line; the pylons' JEI info page says HV pylons cannot be insulated. | `electrified-blocks #16`
