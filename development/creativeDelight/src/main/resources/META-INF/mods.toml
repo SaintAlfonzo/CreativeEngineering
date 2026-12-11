@@ -40,10 +40,11 @@ versionRange="[1.0.0,)"
 ordering="AFTER"
 side="BOTH"
 # Creative Elements: melting (salt dust and The Salt's melting call melting/Melting) and the powdered sugar slowdown
-# (surface/StuckInBlock), split out of Creative Compat (creative-split #1).
+# (surface/StuckInBlock), split out of Creative Compat (creative-split #1). Optional (CS-37, creative-split #6): both
+# hooks register only when it is loaded.
 [[dependencies.creativedelight]]
 modId="creativeelements"
-mandatory=true
+mandatory=false
 versionRange="[1.0.0,)"
 ordering="AFTER"
 side="BOTH"

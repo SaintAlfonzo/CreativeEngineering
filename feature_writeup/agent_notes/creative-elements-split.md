@@ -43,8 +43,9 @@ Written 2026-12-06 at the split. Row status lives in `todo.csv`; this note keeps
 - `configs_edited/` still holds only `creativecompat-common.toml` with these sections; after the first run with the new
   jars, copy `config/creativeelements-common.toml` there (CLAUDE.md hand-edited config rule).
 - Compat is 1.1.0 and Elements requires `creativecompat [1.1.0,)`: with Compat 1.0.0 the moved mixins would apply twice.
-- Creative Delight now requires `creativeelements` (salt calls `melting/Melting`, powdered sugar `StuckInBlock`; the
-  Salt member finds `com.SaintAlfonzo.creativeelements.melting.Melting` by reflection). Creative Devtools uses it
+- Creative Delight uses `creativeelements` optionally since CS-37 (`creative-split #6`): salt calls
+  `melting/Melting`, powdered sugar `StuckInBlock` (via `compat/ElementsRegistrations`), both only when it is loaded;
+  the Salt member finds `com.SaintAlfonzo.creativeelements.melting.Melting` by reflection. Creative Devtools uses it
   optionally (`/cdevbench passthrough`, `/dumpsurface`).
 - `/cdevreload elements` reloads `creativeelements-common.toml`; `/cdevreload compat` reloads both files, so older
   scratch batches that tune `[surface]` through it keep working.

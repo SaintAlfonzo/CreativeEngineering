@@ -696,6 +696,10 @@ Cold Sweat's Ice Resistance snowflake and vanilla's Fire Resistance flame; no bu
 - [ ] **CSW-99 Frost name:** `/effect give @s frostbittenbackport:freezing 10` -> the effect list says "Frost"; JEI
   search `frost` lists Potion of Frost, Splash and Lingering Potion of Frost and Arrow of Frost; at Freezing body
   temperature the pack's widget and tooltips still say "Freezing". (`temperature #86`, CS-85)
+- [ ] **CSW-101 Creative Delight without Elements:** a throwaway client or server with `creativeelements` taken out of
+  `mods/` (and Creative Delight in) -> it loads with no missing-dependency screen and no Creative Delight error in
+  `latest.log`; salt dust used on ice or snow places a salt layer (no melting step); powdered sugar still slows. With
+  Elements back -> salt dust on ice melts it one stage and spends 1 dust (CS-37, `creative-split #6`).
 
 ## 9. History
 
