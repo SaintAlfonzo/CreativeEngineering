@@ -6,7 +6,7 @@ Test prefix **BR-** · Last updated **2026-11-15** · Overall status **DEPLOYED 
 > in Creative Elements (`development/creativeElements/.../creativeelements/surface/`, config
 > `creativeelements-common.toml` `[surface]`, scripts `kubejs/data/creativeelements/kubejs/tags/`), not Creative Compat; see
 > [creative_elements.md](creative_elements.md) and [agent_notes/creative-elements-split.md](agent_notes/creative-elements-split.md). Older
-> mentions of Creative Compat paths below are history. Deep snow (BR-97 to BR-106) is plan_cold_sweat.md section 6.
+> mentions of Creative Compat paths below are history. Deep snow (BR-97 to BR-108) is plan_cold_sweat.md section 6.
 
 ## 0. At a glance
 
@@ -971,6 +971,11 @@ a1386f64-4583-4798-9b29-f040c59b8574` (the pass-through modifier: walk 0.75 read
 - [ ] **BR-104 Warm boots and crouching (SN-12, SN-13):** in a pile with warm boots, crouch -> down to the stand height of a bare player; slowdown and frost follow the current depth; releasing crouch catches at the next half-block step down. (`blockrunner #28`)
 - [ ] **BR-105 Snow block sink (SN-14):** first person, walk from grass onto snow blocks -> the view and feet sink 2 px (like wool), the block stays solid, an item dropped on it lies on top. (`blockrunner #31`)
 - [ ] **BR-106 Warm clothing (SN-H16):** hover leather boots, a Wardrobe fox hat and an Immersive Armors robe -> a gold `Warm clothing` line; an iron helmet and a straw hat -> none. JEI (U on the leather boots) -> a Warm clothing information page listing the tagged items. (`blockrunner #30`)
+- [ ] **BR-107 Long falls into deep snow (CS-109):** no warm boots, drop into an 8-block pile from 10 blocks -> no fall
+  damage, stops 3 blocks under the top; from 70 blocks -> stops 4 blocks under the top; into a 2-block pile from 10
+  blocks -> stops 1 block above the bottom snow block; under the stand height no sideways movement. (`blockrunner #35`)
+- [ ] **BR-108 Powder snow climb (CS-40):** bare feet and a zombie in a 3-deep powder snow hole -> jumping or walking into
+  the side climbs up quickly (leather boot rate); a stray and warm boots stand on top. (`blockrunner #36`)
 
 **Server side (only when the dedicated server is back)**
 - [ ] **BR-27 Server parity:** with the new Creative Common jar on the server, repeat BR-11, BR-15 and BR-17 while connected. -> Same values, and no rubber-banding when walking across camo'd frames.

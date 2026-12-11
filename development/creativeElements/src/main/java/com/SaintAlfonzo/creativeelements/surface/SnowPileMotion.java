@@ -22,7 +22,8 @@ import net.minecraft.world.phys.shapes.VoxelShape;
  * <ul>
  *   <li><b>Without warm boots</b> (SN-2, SN-4): held at the stand height, half the pile, at most 3 blocks under its
  *       top. A fall of more than 2 blocks goes on in (falling capped at the snow fall speed) down to 3 blocks under the
- *       top or the base, and takes less fall damage the deeper it sinks, none from 1 block (SN-H4). Under the stand
+ *       top, 1 block more per 64 blocks of drop, never lower than 1 block above the base (CS-109), and takes less fall
+ *       damage the deeper it sinks, none from 1 block (SN-H4). Under the stand
  *       height there is no sideways movement; holding jump, walking into a side, or any mob climbs at half the
  *       warm boot rate (SN-H3).</li>
  *   <li><b>Warm boots, light and cold-adapted mobs</b> ({@link SnowLayers#standsOn}; SN-12, SN-16, SN-H5, SN-H6): held
@@ -30,6 +31,8 @@ import net.minecraft.world.phys.shapes.VoxelShape;
  *       the next world half block down; jump climbs back at the powder snow rate. Their depth is the distance under
  *       the top.</li>
  * </ul>
+ * In powder snow, every walker without warm boots climbs up at vanilla's leather boot rate when jumping or walking into a
+ * side (CS-40).
  * Collision is only ever at or under the entity's feet in a column it already stands in (vanilla ignores a box it is
  * inside), and at the column's own height for a column next to it (a step or a wall).
  */
@@ -41,6 +44,8 @@ public final class SnowPileMotion {
 	static final float FALL_IN = 2.0F;
 	/** Falling at least this fast (blocks per tick) counts as falling in. */
 	static final double FALL_IN_SPEED = 0.1;
+	/** Climb speed up powder snow for every walker (blocks per tick; vanilla's leather boot climb, CS-40). */
+	static final double POWDER_CLIMB = 0.2;
 	/** Feet under the stand height by more than this: sunk (locked sideways, climbing). */
 	static final double SUNK_EPS = 0.02;
 
@@ -64,7 +69,7 @@ public final class SnowPileMotion {
 
 	/** Where the rules hold {@code e} in pile {@code p}, before the "never above the feet" limit. */
 	static double target(LivingEntity e, SnowPiles.Pile p) {
-		if (fallingIn(e)) return p.floor();
+		if (fallingIn(e)) return p.floor(e.fallDistance);
 		if (SnowLayers.standsOn(e)) {
 			if (e.isDescending()) return p.stand();
 			PassState st = PassThrough.state(e, false);
@@ -125,6 +130,12 @@ public final class SnowPileMotion {
 		SnowPiles.Pile p = under(e);
 		boolean boots = SnowLayers.standsOn(e);
 		if (boots) trackBoots(e, p);
+		if (!boots && !e.isPassenger() && (jumping || e.horizontalCollision) && e.getFeetBlockState().is(Blocks.POWDER_SNOW)) {
+			// every walker climbs up powder snow quickly, at vanilla's leather boot rate (CS-40); warm boots and
+			// cold-adapted mobs keep walking on top (PowderSnowWalkMixin)
+			e.resetFallDistance();
+			return new Vec3(motion.x, POWDER_CLIMB, motion.z);
+		}
 		if (p == null || e.isPassenger()) return null;
 		double feet = e.getY();
 		if (fallingIn(e)) return null;

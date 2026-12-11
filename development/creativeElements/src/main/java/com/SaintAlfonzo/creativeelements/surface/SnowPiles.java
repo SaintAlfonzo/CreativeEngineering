@@ -39,9 +39,9 @@ public final class SnowPiles {
 			return baseY + SnowPileMath.standLayers(layers) / (double) SnowPileMath.LAYERS_PER_BLOCK;
 		}
 
-		/** Absolute Y a fall into the pile stops at, at the lowest. */
-		public double floor() {
-			return baseY + SnowPileMath.floorLayers(layers) / (double) SnowPileMath.LAYERS_PER_BLOCK;
+		/** Absolute Y a fall of {@code drop} blocks into the pile stops at, at the lowest (CS-109). */
+		public double floor(double drop) {
+			return baseY + SnowPileMath.floorLayers(layers, drop) / (double) SnowPileMath.LAYERS_PER_BLOCK;
 		}
 
 		public int depth() {
