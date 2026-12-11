@@ -303,3 +303,15 @@ CSW-98). Row `temperature #80`.
 - a: as built (rec)
 - b: other slots, colors or biomes (name them)
 - Answer:
+
+CS-151. **Freezing on water random ticks (agent default 2026-12-11, built, unconfirmed).** Water sources random tick
+(flowing water does not); each tick checks by 25% (one block about every 4.6 min at randomTickSpeed 3, the old ice-face
+spread was about 27 min a neighbor). "Sky access" = the water is its column's top motion-blocking block, so leaves and
+glass count as a roof; water under deeper water never freezes. No gap between freezing and thawing (the ruling's
+"melts above"; the steady temperature has no day or night swing). Thawing stays on ice touching a water source, in
+places whose coldest season could freeze (player ice elsewhere untouched); oceans stay vanilla's with the slow warm
+patches; waterlogged blocks never freeze. Config keys `freezeAt`, `thawAt`, `minGap`, `seedOneIn`, `seedDepth` replaced
+by `openAt` (25) and `coveredAt` (10). Row `temperature #84`.
+- a: as built (rec)
+- b: other rate, or freeze oceans and waterlogged blocks too (name them)
+- Answer:

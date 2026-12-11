@@ -532,13 +532,19 @@ Cold Sweat's Ice Resistance snowflake and vanilla's Fire Resistance flame; no bu
   -> the same damage, knockback clearly weaker in the cold and much stronger in the heat. A spider in a snowy biome is
   slowed and weak, frozen it barely moves; the same spider deep underground below a desert reads the desert, not the
   depth. (`temperature #25`)
-- [ ] **CSW-61 Water below ice:** in a snowy plains or frozen river in winter, a pond with surface ice -> over in-game
-  hours the water below freezes downward, about one block per half hour (`/gamerule randomTickSpeed 300` to watch it);
-  an ocean's ice never grows down; a torch or lit campfire beside the water keeps it liquid. (`temperature #17`)
-- [ ] **CSW-62 Water under a roof:** a covered pool (stone roof, no ice) in an ice spikes biome -> one block freezes,
-  then the ice spreads sideways and down; the same pool in a plains in summer stays water; open water below the sky
-  only ice-sheets the vanilla way. In a cold biome's summer the covered ice next to water thaws back; in its spring
-  nothing changes. (`temperature #17`)
+- [ ] **CSW-61 Water below ice:** in a snowy plains or frozen river at freezing (`/elementstemp` reads 10 or less at
+  the water), a pond with surface ice -> the water below freezes downward (`/gamerule randomTickSpeed 300` to watch
+  it; at 3 each block takes about 4.6 min once allowed); at cold (11 to 25) the surface ice stays but the water below
+  it stays liquid, and ice below the top touching that water thaws; an ocean's ice never grows down; a torch or lit
+  campfire beside the water keeps it liquid. Waterlogged stairs under the ice stay. (`temperature #17`, `#84`, CS-79)
+- [ ] **CSW-62 Water under a roof:** a covered pool (stone roof, no ice) in an ice spikes biome in winter -> every
+  block of it freezes over time, not only next to ice; the same pool in a plains in summer stays water. In a cold
+  biome where `/elementstemp` reads 11 to 25 the covered water stays liquid and its ice thaws. (`temperature #17`,
+  `#84`, CS-80)
+- [ ] **CSW-100 Open water at cold:** a pond open to the sky where `/elementstemp` at the water reads 11 to 25 (a
+  cold biome's spring or a mountain) -> its top layer freezes, deeper water does not; above 25 that top ice touching
+  water thaws back; leaves above the pond count as a roof (freezes only at 10 or less). (`temperature #84`, CS-79,
+  CS-81)
 - [ ] **CSW-63 Frozen ocean patches:** a frozen ocean with open water between icebergs -> the open water closes over
   slowly from its edges (much slower than vanilla's sheet), never all at once. (`temperature #17`)
 - [ ] **CSW-64 Plains and forest seasons:** `/elementstemp` in a plains, a forest and a meadow at the surface -> the
