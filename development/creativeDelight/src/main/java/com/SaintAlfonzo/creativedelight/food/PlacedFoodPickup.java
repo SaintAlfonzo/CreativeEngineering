@@ -19,12 +19,15 @@ import net.minecraft.world.InteractionHand;
 import net.minecraft.world.InteractionResult;
 import net.minecraft.world.entity.item.ItemEntity;
 import net.minecraft.world.entity.player.Player;
+import net.minecraft.nbt.CompoundTag;
+import net.minecraft.world.item.BlockItem;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.level.Level;
 import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.block.Blocks;
 import net.minecraft.world.level.block.entity.BlockEntity;
 import net.minecraft.world.level.block.state.BlockState;
+import net.minecraft.world.level.block.state.properties.BooleanProperty;
 import net.minecraft.world.level.block.state.properties.IntegerProperty;
 import net.minecraft.world.level.block.state.properties.Property;
 import net.minecraft.world.phys.AABB;
@@ -35,7 +38,7 @@ import net.minecraftforge.fml.ModList;
 import net.minecraftforge.items.ItemHandlerHelper;
 
 /**
- * Crouch-click pickup of placed food (owner, 2026-12-10; placeable_food.md 3, row placeable-food #7, G2c).
+ * Crouch-click pickup of placed food (placeable_food.md 3, row placeable-food #7).
  *
  * <p>A sneaking right click on a placed food takes it back into the inventory (dropped at the player when full), even
  * with an item in hand, before the block's own use and before Display Delight's sneak placement. Kinds:
@@ -48,6 +51,10 @@ import net.minecraftforge.items.ItemHandlerHelper;
  * puddings); only with no bite taken, as its block item (a Supplementaries double cake gives two).</li>
  * <li>{@link Kind#STACK}: placed piles of food items (pancake stacks, wine and juice bottles, jam jars, mason jars,
  * Hearth and Harvest food stacks), any state, as what breaking it by hand would drop.</li>
+ * <li>{@link Kind#COASTER}: a Brewin' coaster with something on it: every item on it comes back and
+ * the coaster stays (an invisible coaster goes with its last item, as Brewin's own take-back does).</li>
+ * <li>{@link Kind#AGING}: unripe cheese wheels (Brewin', Hearth and Harvest), any age, as their block
+ * item; the age (a block state, no block entity) rides along in {@code BlockStateTag}, which placing restores.</li>
  * </ul>
  * Anything else, and a feast or cake that is not full, keeps its normal behavior. The rule is by class and block state
  * property, so other mods' feasts and cakes are covered without a list; placeable_food.md 3.4 lists the pack's blocks.
@@ -57,7 +64,7 @@ import net.minecraftforge.items.ItemHandlerHelper;
  */
 public final class PlacedFoodPickup {
 
-	enum Kind { NONE, DISPLAY, FEAST, CAKE, STACK }
+	enum Kind { NONE, DISPLAY, FEAST, CAKE, STACK, COASTER, AGING }
 
 	/** Placed piles: what a hand break drops, into the inventory. */
 	private static final Set<String> STACK_CLASSES = Set.of(
@@ -67,6 +74,14 @@ public final class PlacedFoodPickup {
 		"net.ribs.vintagedelight.block.custom.MasonJarBlock",
 		"dev.xkmc.fruitsdelight.content.block.JellyBottleBlock",
 		"net.satisfy.vinery.core.block.WineBottleBlock");
+
+	/** Ripening placed food: picked up at any age, the age kept on the item. */
+	private static final Set<String> AGING_CLASSES = Set.of(
+		"umpaz.brewinandchewin.common.block.UnripeCheeseWheelBlock",
+		"com.SaintAlfonzo.creativedelight.hearth.block.UnripeCheeseWheelBlock");
+
+	private static final String COASTER_CLASS = "umpaz.brewinandchewin.common.block.CoasterBlock";
+	private static final Map<Class<?>, Method> GET_ITEMS = new ConcurrentHashMap<>();
 
 	/** Not placed food although a property matches (cut from a placed melon or pumpkin, not put down as food). */
 	private static final Set<String> EXCLUDED_CLASSES = Set.of(
@@ -146,6 +161,8 @@ public final class PlacedFoodPickup {
 		if (displayLoaded() && DisplayDelightPickup.isPlacedFood(block)) return Kind.DISPLAY;
 		for (Class<?> c = block.getClass(); c != null && c != Block.class; c = c.getSuperclass()) {
 			if (STACK_CLASSES.contains(c.getName())) return Kind.STACK;
+			if (AGING_CLASSES.contains(c.getName())) return Kind.AGING;
+			if (COASTER_CLASS.equals(c.getName())) return Kind.COASTER;
 			if (FEAST_PROPERTY.containsKey(c.getName())) return Kind.FEAST;
 		}
 		if (intProperty(block, "servings") != null) return Kind.FEAST;
@@ -179,6 +196,10 @@ public final class PlacedFoodPickup {
 				IntegerProperty p = intProperty(block, "bites");
 				if (p == null) return false;
 				return state.getValue(p) == p.getPossibleValues().stream().mapToInt(Integer::intValue).min().orElse(0);
+			}
+			case COASTER: {
+				IntegerProperty p = intProperty(block, "size");
+				return p != null && state.getValue(p) > 0;
 			}
 			default:
 				return true;
@@ -242,8 +263,59 @@ public final class PlacedFoodPickup {
 				}
 				return out;
 			}
+			case AGING: {
+				ItemStack wheel = block.getCloneItemStack(level, pos, state);
+				if (wheel.isEmpty()) wheel = new ItemStack(block.asItem());
+				if (wheel.isEmpty()) return null;
+				wheel.setCount(1);
+				IntegerProperty age = intProperty(block, "age");
+				if (age != null && !state.getValue(age).equals(block.defaultBlockState().getValue(age))) {
+					CompoundTag tag = new CompoundTag();
+					tag.putString(age.getName(), age.getName(state.getValue(age)));
+					wheel.getOrCreateTag().put(BlockItem.BLOCK_STATE_TAG, tag);
+				}
+				level.setBlock(pos, Blocks.AIR.defaultBlockState(), Block.UPDATE_ALL);
+				out.add(wheel);
+				return out;
+			}
+			case COASTER:
+				return takeCoaster(state, level, pos);
 			default:
 				return null;
 		}
+	}
+
+	/** Everything on a Brewin' coaster; the coaster stays (an invisible one is removed with its items). */
+	@SuppressWarnings("unchecked")
+	private static List<ItemStack> takeCoaster(BlockState state, ServerLevel level, BlockPos pos) {
+		BlockEntity be = level.getBlockEntity(pos);
+		IntegerProperty size = intProperty(state.getBlock(), "size");
+		if (be == null || size == null) return null;
+		Method m = GET_ITEMS.computeIfAbsent(be.getClass(), c -> {
+			try {
+				return c.getMethod("getItems");
+			} catch (NoSuchMethodException e) {
+				return NO_METHOD;
+			}
+		});
+		if (m == NO_METHOD) return null;
+		List<ItemStack> items;
+		try {
+			items = (List<ItemStack>) m.invoke(be);
+		} catch (ReflectiveOperationException | RuntimeException e) {
+			return null;
+		}
+		List<ItemStack> out = new ArrayList<>();
+		for (int i = 0; i < items.size(); i++) {
+			if (!items.get(i).isEmpty()) out.add(items.get(i).copy());
+			items.set(i, ItemStack.EMPTY);
+		}
+		be.setChanged();
+		Property<?> invisible = state.getBlock().getStateDefinition().getProperty("invisible");
+		boolean hidden = invisible instanceof BooleanProperty bp && state.getValue(bp);
+		BlockState after = hidden ? Blocks.AIR.defaultBlockState() : state.setValue(size, 0);
+		level.setBlock(pos, after, Block.UPDATE_ALL);
+		if (!hidden) level.sendBlockUpdated(pos, state, after, Block.UPDATE_ALL);
+		return out;
 	}
 }
