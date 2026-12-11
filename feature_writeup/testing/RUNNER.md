@@ -1,12 +1,13 @@
 # Scratch runner claim
 
 One session runs scratch servers or clients at a time (skill `scratch-test`, part B1). Claim this file before
-Updated: 2026-12-10 17:20
+Updated: 2026-12-11 05:08
 State: idle
-Runner: scratch runner subagent (wave 3) of the orchestrator session (stalest rows, 2026-12-10)
+Runner: scratch runner subagent (wave 1) of the orchestrator session "Orchestrating feature builds and scratch tests" (2026-12-11)
 ETA: -
 Phase: done
-Run: none
+Run: -
+Previous: r1211w1 finished 2026-12-11 05:08: wave 1 (Creative Oxidation, Yuushya backport, crop and season rows), drives r1211w1 to r1211w1v, capture client, two pairs: PASS 6, FAIL 3 (CR-112, CQ-CR-112: crops #69; YMB-15: mod-integration #166), INCONCLUSIVE 1 (CR-119), BATCH-FAULT deferred 1 (WE-37), LOOK 4 owner; seasoning #37 fix retest PASS; [scratch_run_2026-12-11.md](scratch_run_2026-12-11.md) 8
 Previous: r1210s1 stopped 2026-12-10 17:14 (owner wrap-up), judged and written back 17:20: stalest wave, 60 server ids, 37/39 steps: PASS 50, FAIL 2, BATCH-FAULT 3, LOOK 3 owner, deferred 2 (SQ-PTH-25c, -07; resumable `qrun.py drive resume r1210s1`); [scratch_run_2026-12-10.md](scratch_run_2026-12-10.md) 13
 Previous: r1210c finished 2026-12-10 14:55: never-run backlog wave 2, client ids (3 capture launches, 5 pairs, server drive r1210cs + r1210csr for 8 CQ server rows): 118 ids PASS 17, FAIL 5, BATCH-FAULT 21, LOOK 75; 68 ids with earlier results not taken; [scratch_run_2026-12-10.md](scratch_run_2026-12-10.md) 12
 Previous: r1210u finished 2026-12-10 12:23: never-run backlog wave 1, 43 server ids (drive r1210u 36 steps + reruns r1210ur 7 steps): PASS 29, FAIL 7, BATCH-FAULT 5, LOOK 2 owner; 6 CSW client ids deferred; [scratch_run_2026-12-10.md](scratch_run_2026-12-10.md) 11

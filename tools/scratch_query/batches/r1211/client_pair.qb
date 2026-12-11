@@ -1,0 +1,119 @@
+# SPDX-License-Identifier: GPL-3.0-only
+# Scratch run r1211w1 (2026-12-11): client halves of CR-112, WE-37, WE-38 (crops #65, #68, seasons #4), run as
+# `qrun.py pair` on an own group B server (normal world, seed 8675309: Mushroom Fields exist, the capture client's
+# own world is a one-biome flat world) with the Creative Calendar build jar on both sides (client: serve --jar).
+
+@@section 1
+@@title CQ crop season tooltips and the fungal season on a client, 2026-12-11 ([crops.md](../../../../feature_writeup/crops.md) CR-112, [weather.md](../../../../feature_writeup/weather.md) WE-37, WE-38; TODO `crops #65`, `#68`, `seasons #4`)
+@@family client/tooltips/farming
+@@feature crops weather
+@@phase client
+@@date 2026-12-11
+@@jars creativecalendar creativedevtools
+@@sources feature_writeup/crops.md feature_writeup/weather.md
+@@code development/creativeCalendar/src/main/java/com/SaintAlfonzo/creativecalendar
+@@table
+## CQ-CR-112 | retyped crop tooltips as the client renders their text (CR-112)
+@group client
+@commands pair run; `tooltip_text` reads of pumpkin seeds, tomato seeds, cabbage seeds, bamboo, potato, Floral Enchantment poppy and sunflower bush, Hearth and Harvest sunflower seeds
+@pass READ lines: pumpkin "Fertile: Autumn" / "Offseason: Winter, Arid"; tomato "Fertile: Summer, Dry" / "Offseason: Winter"; cabbage "Fertile: Winter" / "Offseason: Summer, Wet, Dry, Arid"; bamboo "Fertile: Spring" / "Offseason: Winter, Arid"; potato "Fertile: Autumn"; poppy and sunflower bush no Fertile or Offseason line; H&H sunflower seeds "Fertile: Summer, Dry"
+@fails lang en_us.json of creativecalendar (creativeengineering.crop_season.*), CropSeasonTooltip, crop_seasons.json; the server half CR-112 reads the same lines as keys
+@from CR-112
+srv> op @a
+srv> gamemode creative @a
+sleep 3
+do {"tooltip_text": "minecraft:pumpkin_seeds"}
+do {"tooltip_text": "farmersdelight:tomato_seeds"}
+do {"tooltip_text": "farmersdelight:cabbage_seeds"}
+do {"tooltip_text": "minecraft:bamboo"}
+do {"tooltip_text": "minecraft:potato"}
+do {"tooltip_text": "floralench:poppy_bush"}
+do {"tooltip_text": "floralench:sunflower_bush"}
+do {"tooltip_text": "hearthandharvest:sunflower_seeds"}
+cli:expect READ tooltip_text minecraft:pumpkin_seeds \d+: Fertile: Autumn$
+cli:expect READ tooltip_text minecraft:pumpkin_seeds \d+: Offseason: Winter, Arid$
+cli:expect READ tooltip_text farmersdelight:tomato_seeds \d+: Fertile: Summer, Dry$
+cli:expect READ tooltip_text farmersdelight:tomato_seeds \d+: Offseason: Winter$
+cli:expect READ tooltip_text farmersdelight:cabbage_seeds \d+: Fertile: Winter$
+cli:expect READ tooltip_text farmersdelight:cabbage_seeds \d+: Offseason: Summer, Wet, Dry, Arid$
+cli:expect READ tooltip_text minecraft:bamboo \d+: Fertile: Spring$
+cli:expect READ tooltip_text minecraft:bamboo \d+: Offseason: Winter, Arid$
+cli:expect READ tooltip_text minecraft:potato \d+: Fertile: Autumn$
+cli:reject READ tooltip_text floralench:(poppy|sunflower)_bush \d+: (Fertile|Offseason):
+cli:expect READ tooltip_text hearthandharvest:sunflower_seeds \d+: Fertile: Summer, Dry$
+
+## CQ-WE-37 | fungal weather seen from the client: no rain over Mushroom Fields, muted purple-blue sky (WE-37 client half)
+@group client
+@commands pair run; locate Mushroom Fields on the server, tp the player there at y 120, `weather thunder`, `season set mid_summer` then `mid_winter`; shots looking at the island and out to the ocean; a plains shot as the sky control
+@pass LOOK (owner): no rain, snow or lightning over the island, rain over the ocean around it; the island sky a muted purple-blue next to the ocean's blue; plains keep their sky
+@fails FungalSkyColorMixin / FungalSky (sky tint, Calendar config [seasons] fungalSkyColor, fungalSkyTint); SeasonHooksTypesMixin (rain)
+@from WE-37
+srv:reject Enum constant must be one of
+srv> op @a
+srv> gamemode creative @a
+srv> gamerule doDaylightCycle false
+srv> time set noon
+srv> forceload add -4000 -4000
+srv> execute positioned -4000 64 -4000 run locate biome minecraft:mushroom_fields
+srv:waitlog (?i)(nearest minecraft:mushroom_fields is at|could not find (a biome of type .)?minecraft:mushroom_fields) 400
+srv:capture MF nearest minecraft:mushroom_fields is at \[(-?\d+), (~|-?\d+), (-?\d+)\]
+srv> locate biome minecraft:plains
+srv:waitlog (?i)(nearest minecraft:plains is at|could not find minecraft:plains) 400
+srv:capture PL nearest minecraft:plains is at \[(-?\d+), (~|-?\d+), (-?\d+)\]
+srv> fill {MF1-1} 119 {MF3-1} {MF1+1} 119 {MF3+1} minecraft:barrier
+srv> tp @a {MF1} 120 {MF3} 0 10
+do {"wait": "chunks"}
+srv> weather thunder 1000000
+srv> season set MID_SUMMER
+sleep 20
+shot island_summer
+srv> fill {MF1-1} 119 {MF3-1} {MF1+1} 119 {MF3+1} minecraft:barrier
+srv> tp @a {MF1} 120 {MF3} 0 -30
+sleep 5
+shot island_sky_summer
+srv> season set MID_WINTER
+sleep 20
+shot island_winter
+srv> fill {PL1-1} 119 {PL3-1} {PL1+1} 119 {PL3+1} minecraft:barrier
+srv> tp @a {PL1} 120 {PL3} 0 -30
+do {"wait": "chunks"}
+sleep 15
+shot plains_sky_thunder
+srv> weather clear 1000000
+srv> season set MID_SPRING
+look island shots: no rain, snow or lightning over the island while it storms over the ocean around it; island sky a muted purple-blue against the ocean's blue; plains_sky_thunder: plains sky as usual (no purple tint)
+
+## CQ-WE-38 | fungal season HUD and calendar in Mushroom Fields (WE-38)
+@group client
+@commands pair run; player in Mushroom Fields; SeasonHUD shots at mid_spring, mid_winter, mid_summer; `tooltip_text` of a held Serene Seasons calendar
+@pass calendar READ line names "Fungal"; LOOK (owner): SeasonHUD shows the red mushroom icon and "Fungal" in Autumn's color with day N / year length in every season; island grass color the same in winter and summer
+@fails SeasonHudCurrentSeasonMixin, SeasonHudHelperMixin, season_icons.json font, TimeClient calendar tooltip, lang desc.seasonhud.season.fungal
+@from WE-38
+srv:reject Enum constant must be one of
+srv> op @a
+srv> gamemode creative @a
+srv> gamerule doDaylightCycle false
+srv> time set noon
+srv> weather clear 1000000
+srv> forceload add -4000 -4000
+srv> execute positioned -4000 64 -4000 run locate biome minecraft:mushroom_fields
+srv:waitlog (?i)(nearest minecraft:mushroom_fields is at|could not find (a biome of type .)?minecraft:mushroom_fields) 400
+srv:capture MF nearest minecraft:mushroom_fields is at \[(-?\d+), (~|-?\d+), (-?\d+)\]
+srv> fill {MF1-1} 99 {MF3-1} {MF1+1} 99 {MF3+1} minecraft:barrier
+srv> tp @a {MF1} 100 {MF3} 0 30
+do {"wait": "chunks"}
+srv> item replace entity @a hotbar.0 with sereneseasons:calendar
+srv> season set MID_SPRING
+sleep 5
+do {"tooltip_text": "held"}
+cli:expect READ tooltip_text sereneseasons:calendar \d+: .*Fungal
+shot hud_spring
+srv> season set MID_WINTER
+sleep 5
+shot hud_winter
+srv> season set MID_SUMMER
+sleep 5
+shot hud_summer
+do {"tooltip_text": "held"}
+srv> season set MID_SPRING
+look hud_* shots: SeasonHUD shows the red mushroom icon and "Fungal" in Autumn's color, day N / year length, in all three seasons; the island grass color does not change between hud_winter and hud_summer

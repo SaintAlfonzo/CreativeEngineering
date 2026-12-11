@@ -1,0 +1,49 @@
+# SPDX-License-Identifier: GPL-3.0-only
+# Scratch run r1211w1 (2026-12-11): Yuushya Text Block recipe and drops, YMB-15 server half (TODO mod-integration #111).
+# Group A superflat (ground top y -61), own area x 24000-24100 z 24000-24100.
+
+@@section 1
+@@title YMB Yuushya Text Block recipe and loot, 2026-12-11 ([yuushya_modelling.md](../../../../feature_writeup/yuushya_modelling.md) YMB-15; TODO `mod-integration #111`)
+@@family server/blocks/gameplay
+@@feature yuushya_modelling
+@@phase server
+@@date 2026-12-11
+@@prep toml creativedelight-common.toml food seasonedOverlay "last"
+@@jars yuushya_modelling creativedevtools
+@@sources feature_writeup/yuushya_modelling.md
+@@code development/backportedYuushyaModelling/src/main/resources/data/yuushya
+@@table
+## YMB-15 | Text Block recipe (paper + ink sac + kelp -> 8), self drop by hand, explosion drop
+@group A
+@commands `cdevtest makes` / `rdetail` on yuushya:textblock; `cdevtest break` one placed Text Block by a fake player; five Text Blocks blown up by primed TNT, five by an ignited creeper, `cdevtest items` around each
+@pass the shapeless recipe makes 8 from paper, ink sac and kelp; the hand break drops 1 yuushya:textblock; the writeup says an exploded Text Block drops nothing (TNT and creeper: 0 yuushya:textblock items)
+@fails recipe: data/yuushya/recipes/textblock.json; drop: data/yuushya/loot_tables/blocks/textblock.json. Note: the table's only condition is minecraft:survives_explosion, which in 1.19.2 always passes for TNT (no explosion radius in the loot context) and passes 1 in radius for a creeper; drops after an explosion then mean the writeup's "drops nothing" and the table disagree (owner question), not a broken table
+pace 0.5
+> forceload add 24000 24000 24063 24063
+sleep 3
+> gamerule doTileDrops true
+> gamerule mobGriefing true
+> fill 24000 -60 24000 24060 -50 24060 minecraft:air
+reject \[cdevtest\] .*done=0
+> cdevtest makes yuushya:textblock
+expect verb=makes id=yuushya:textblock result=yuushya:textblock\*8 serializer=minecraft:crafting_shapeless
+> cdevtest rdetail yuushya:textblock
+expect verb=rdetail .*minecraft:paper
+expect verb=rdetail .*minecraft:ink_sac
+expect verb=rdetail .*minecraft:kelp
+> cdevtest place 24005 -60 24005 yuushya:textblock
+> cdevtest break 24005 -60 24005
+expect verb=break drops=yuushya:textblock:1( |$)
+> fill 24020 -60 24020 24024 -60 24020 yuushya:textblock
+> summon minecraft:tnt 24022 -59 24021 {Fuse:0}
+sleep 3
+> cdevtest items 24022 -60 24020 8
+expect verb=items items=
+capture TNTITEMS verb=items items=(\S+)
+> fill 24040 -60 24040 24044 -60 24040 yuushya:textblock
+> summon minecraft:creeper 24042 -59 24041 {Fuse:0,ignited:1b}
+sleep 3
+> cdevtest items 24042 -60 24040 8
+capture CRPITEMS verb=items items=(\S+)
+reject verb=items items=\S*yuushya:textblock
+look TNTITEMS and CRPITEMS item lists: the writeup expects no yuushya:textblock after an explosion (see @fails on survives_explosion)

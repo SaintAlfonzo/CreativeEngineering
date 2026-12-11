@@ -268,7 +268,7 @@ sleep 2
 > fill 6848 100 0 6863 100 15 minecraft:stone
 > fill 6848 101 0 6863 106 15 minecraft:air
 > setblock 6852 101 4 minecraft:stonecutter
-> item replace entity @s hotbar.0 with yuushya:cube_0 64
+> item replace entity @s hotbar.0 with yuushya:cube_0 16
 do {"slot": 0}
 do {"look": {"from": "6852 103 7", "at": "6852 101 4"}}
 do {"wait": "chunks"}
