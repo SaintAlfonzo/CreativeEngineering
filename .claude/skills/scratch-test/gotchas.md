@@ -545,6 +545,8 @@ the removed `feature_writeup/testing/scratch_queue.md` under "World groups" (git
 - `pbot inv set` echoes a `pbot.inv` line, so a count regex on the log counts every item twice; match the first line or `expect` the exact doubled count (r1209ff).
 - A bot's ActiveEffects are not readable by `data get entity`; use `cdevtest player effects=` (r1209ff SQ-AE-05, SQ-RPI-110).
 
+- `cdevtest natspawn` caps `calls` at 50000 ("calls out of range 1..50000"), and needs a bot 24 to 128 blocks from the
+  sampled chunk surface, else it reports `nearest_player=none mobs=0` (r1211w2b FBB-13, SQ-FBB-15b).
 ## Rhino and KubeJS probes
 
 - NEVER load an ungenerated chunk from a KubeJS command (`getChunkAt`, `getBiome`, `getHeight` on new land): the server
@@ -843,6 +845,15 @@ the removed `feature_writeup/testing/scratch_queue.md` under "World groups" (git
   (JEI tooltip indexing on the render thread, integrated server "Can't keep up"); `--xmx 6G --drop
   'DistantHorizons-*.jar'` served in 3 minutes (r1211w2).
 
+- `qrun.py pair` starts its client at `CE_PAIR_XMX` (default 6G): with the pair server that is about 2.5 + 7.2 GB RSS
+  and pushed swap to 9 GB with 19% IO wait on the 14 GB machine; rows then fail on "moved too quickly" kicks. Start
+  pairs with `CE_PAIR_XMX=5G` and MemAvailable >= 8 GB (r1211w2b C3_pair).
+- Captured tooltip lines can carry `[ItemModelComponent]` / `[AttributeComponent]` placeholders: the name sits on line
+  1 padded and attribute lines (`+2 Armor`, attack damage) are not in the text; check names with `\d: *Name *$` and
+  read attributes by shot or a server probe (r1211w2b CQ-CSW-76, -96, -97).
+- A world with cheats off for operator rows (IP-64): copy a stopped scratch server world unpatched and serve it with
+  `--world-src DIR --world NAME` (sp_world.py turns cheats on). Pause menu widgets read "Open to LAN", then
+  "Allow Cheats: OFF" / "Start LAN World" (r1211w2b).
 ## Perf and timing
 
 - Boot-to-boot time spread is about 9 s: compare means of 3+ boots for A/B timing (`bench_boot.sh`).
