@@ -2,6 +2,6 @@
   "parent": "create:block/portable_fluid_interface/block_top",
   "textures": {
     "0": "creativeoxidation:block/weathered/portable_fluid_interface",
-    "particle": "creativeoxidation:block/weathered/copper_casing"
+    "particle": "creativeoxidation:block/weathered/portable_fluid_interface"
   }
 }

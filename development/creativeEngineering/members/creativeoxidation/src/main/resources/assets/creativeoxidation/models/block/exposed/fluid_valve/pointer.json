@@ -2,7 +2,6 @@
   "parent": "create:block/fluid_valve/pointer",
   "textures": {
     "2": "creativeoxidation:block/exposed/fluid_valve",
-    "4": "creativeoxidation:block/exposed/pump",
     "particle": "creativeoxidation:block/exposed/fluid_valve"
   }
 }
