@@ -551,3 +551,66 @@ Snapshot 15:06 in `perf/runs/r1211w3c/jars/` (copied under orch_gradle.lock); cl
 Owner shots: `test_captures/judgement/qrun_rows_HH_res/` (CQ-HH-101, -106, -204, -206, -304, -601),
 `qrun_r1208_client_tail_res/FF-16_pancakes_placed.png`, `qrun_r1205_C2_jei_res/` (CQ-JC-06),
 `qrun_r1205_C1_gear_res/` (CQ-PB-01), `qrun_r1205_C2_potions_res/` (CQ-PO-01).
+
+## 14. Run r1211w3d (wave 3d)
+
+Runner: wave 3d scratch subagent of the orchestrator session. Scope (orchestrator brief): retests of fix agent F
+(68fd3b957, 84abbb231: CSW-04, -21, -40, -56, -66, -67, -88, SQ-FBB-15b, FBB-05 with Debugify MC-214147 off,
+FBB-13 on the newest Creative Worldgen, SQ-TPF-13) and fix agent G (3673d249e: SQ-OXD-19 on a fresh boot, CR-119
+rewritten), then the oldest unrun backlog rows wave 3c did not take. Short targeted run: no perf session. Plan
+`perf/runs/r1211w3d/server_plan.json` (qrerun.py, 14 rows in 10 steps); drive r1211w3ds. qprescreen: 2 likely
+(FBB-13, SQ-FBB-15b forceloads in their own dimensions: false hits, as in 12.1).
+
+### 14.1 Jars
+
+Snapshot 15:28 in `perf/runs/r1211w3d/jars/` (copied under orch_gradle.lock; `NOSWAP=1 COPYDEV=1 OVERRIDEJARS`).
+Creative Worldgen carries F's cave-stone crystal placement (jar copy of `ice_caves/ice_crystals.json` equals the
+source); `config/debugify.json` (MC-214147 false) reaches every scratch server through prep_srv.sh's config copy.
+
+| Jar | snapshot |
+|---|---|
+| backportedPowerGrid | 0.6.2-ce-19.2-20+3673d249e.2612111513 |
+| creativebrewing | 1.0.0+8e3161713.dirty-0ccba9.2612110508 |
+| creativecalendar | 1.0.0+f4dc679ed.2612111318 |
+| creativecommon | 1.3.0+3673d249e.dirty-e83722.2612111521 |
+| creativecompat | 1.1.0+3673d249e.2612111513 |
+| creativedelight | 1.1.0+f4dc679ed.dirty-293c01.2612111330 |
+| creativedevtools | 1.0.0+f4dc679ed.dirty-68d309.2612111327 |
+| creativeelements | 1.0.0+f4dc679ed.2612111318 |
+| creativeengineering | 2.0.0+63a03835c.dirty-40f32f.2612110444 |
+| creativeloot | 1.0.0+f4dc679ed.2612111318 |
+| creativemagic | 1.0.0+64c2898e4.dirty-699e0e.2612110652 |
+| creativeworldgen | 1.0.0+3673d249e.dirty-5734d8.2612111521 (fix F crystals) |
+| frostbittenbackport | 1.0.0+d1554b998.dirty-a91935.2612111211 |
+
+### 14.2 Run notes
+
+- 15:28 prepared while wave 3c held RUNNER.md. 16:24 RUNNER.md claimed (wave 3c released 16:19); MemAvailable
+  12.8 GB, swap free 12 GB, 25 GB disk. check_all --fast: 5 FAIL (comment_dates, optional_ref_audit, tab_indent,
+  test_perf_hooks, test_rp_ladder; not tooling, not blocking).
+- 16:25 drive r1211w3ds started (10 steps, 14 rows; snapshot jars by OVERRIDEJARS); scratch timer on.
+- 17:09 drive r1211w3ds done (10/10 steps). Judged by the runner (text evidence): CSW-21, CSW-56, CSW-88 wetness,
+  FBB-13 server half, CSW-04 fuel look PASS; CSW-40, CSW-67 looks FAIL. CR-119 HARNESS -> INCONCLUSIVE (cause in the
+  verdict: 0 cane anywhere this boot, same seed and coordinates as r1211w3b's 7 cane).
+- BF-FIX SQ-TPF-13: TPF.qb section 1 boots peaceful (no @@prep difficulty), so the summoned skeleton was removed at
+  once (`[zpth] mod k13 none found` before the warp) -> the row sets `difficulty normal` and puts peaceful back;
+  rerun in r1211w3db. SQ-SALT2-06 (backlog, before its run): dead @code path (melting moved to Creative Elements)
+  and the bot at z 2010 outside the forceload -> forceload from z 2000.
+- Hearth diagnostics (CSW-04, -40, -67): with the top placed before the bottom the Hearth still burns fuel (HotFuel
+  990, coal 32 -> 14, InsulationLevel 1200) but its bottom state stays `lit=false heating=false` after 1500 ticks
+  and no bot gets Warmth or Frigidness; placement order is not the cause.
+- CSW-88: c88b at world and body 67.5 warm (Mid Summer, elementstemp before the drink) still gets
+  `frostbittenbackport:freezing:0:170` from the supercooled skin.
+- 17:14 drive r1211w3db started: SQ-TPF-13 rerun, then the backlog `qbacklog.py r1211w3db --no-plan` ids 2 to 25
+  (id 1, SQ-RE-16, was wave 3c's batch fault; plan `perf/runs/r1211w3db/plan_all.json`, 11 steps, 26 rows). TODO
+  logs for r1211w3ds written (`perf/runs/r1211w3d/todo_writeback.py`); S+ on temperature #3, #37, #39, #40,
+  metal-and-materials #2.
+
+### 14.3 Verdicts r1211w3ds (latest per id)
+
+| Result | IDs |
+|---|---|
+| PASS | CSW-21, CSW-56, CSW-66, FBB-05, SQ-FBB-15b, SQ-OXD-19, FBB-13 (server half; lid depth owner look CS-172) |
+| FAIL product | CSW-04, CSW-40, CSW-67 (Hearth lit=false, no Warmth or Frigidness), CSW-88 (Freezing when warm) |
+| BATCH-FAULT | SQ-TPF-13 (peaceful boot; BF-FIX, rerun in r1211w3db) |
+| INCONCLUSIVE | CR-119 (0 sugar cane anywhere this boot) |
