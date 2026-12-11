@@ -82,6 +82,7 @@ RULED = {
 	'minecraft:stray': ('frozen', 'temperate', 'cold skeleton; frozen kind (CS-74)'),
 	'minecraft:husk': ('generic', 'warm', 'desert zombie (reading)'),
 	'frostbittenbackport:frostbitten': ('frozen', 'temperate', 'Frostbitten Backport: 26.4 Frostbite; frozen kind (CS-74)'),
+	'frostbittenbackport:parched': ('generic', 'warm', 'Frostbitten Backport: 26.4 Parched, desert skeleton; hot skeletons turn into it (CS-120)'),
 	# Nether (#23): fire and heat families
 	'minecraft:blaze': ('fire', 'hot', ''),
 	'minecraft:strider': ('fire', 'hot', ''),

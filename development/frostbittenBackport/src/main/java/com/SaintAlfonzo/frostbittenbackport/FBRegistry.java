@@ -4,6 +4,7 @@ package com.SaintAlfonzo.frostbittenbackport;
 import com.SaintAlfonzo.frostbittenbackport.effect.FreezingEffect;
 import com.SaintAlfonzo.frostbittenbackport.entity.Frostbitten;
 import com.SaintAlfonzo.frostbittenbackport.entity.IceBall;
+import com.SaintAlfonzo.frostbittenbackport.entity.Parched;
 import com.SaintAlfonzo.frostbittenbackport.item.IceBallItem;
 import com.SaintAlfonzo.frostbittenbackport.item.SharpIcicleItem;
 import net.minecraft.core.particles.ParticleType;
@@ -49,6 +50,11 @@ public final class FBRegistry {
 	public static final RegistryObject<EntityType<Frostbitten>> FROSTBITTEN = ENTITY_TYPES.register("frostbitten",
 			() -> EntityType.Builder.<Frostbitten>of(Frostbitten::new, MobCategory.MONSTER)
 					.sized(0.6F, 1.95F).clientTrackingRange(8).build(ID + ":frostbitten"));
+	/** 26.4's desert skeleton (creative-split #7); Creative Elements' hot skeleton conversion looks up this id
+	 * ({@code [temperature.mobs] parchedId}). */
+	public static final RegistryObject<EntityType<Parched>> PARCHED = ENTITY_TYPES.register("parched",
+			() -> EntityType.Builder.<Parched>of(Parched::new, MobCategory.MONSTER)
+					.sized(0.6F, 1.99F).clientTrackingRange(8).build(ID + ":parched"));
 	public static final RegistryObject<EntityType<IceBall>> ICE_BALL_ENTITY = ENTITY_TYPES.register("ice_ball",
 			() -> EntityType.Builder.<IceBall>of(IceBall::new, MobCategory.MISC)
 					.sized(0.25F, 0.25F).clientTrackingRange(4).updateInterval(10).build(ID + ":ice_ball"));
@@ -62,6 +68,9 @@ public final class FBRegistry {
 	/** White on white: the 26.4 egg texture is drawn untinted. */
 	public static final RegistryObject<Item> FROSTBITTEN_SPAWN_EGG = ITEMS.register("frostbitten_spawn_egg",
 			() -> new ForgeSpawnEggItem(FROSTBITTEN, 0xFFFFFF, 0xFFFFFF, new Item.Properties().tab(CreativeModeTab.TAB_MISC)));
+
+	public static final RegistryObject<Item> PARCHED_SPAWN_EGG = ITEMS.register("parched_spawn_egg",
+			() -> new ForgeSpawnEggItem(PARCHED, 0xFFFFFF, 0xFFFFFF, new Item.Properties().tab(CreativeModeTab.TAB_MISC)));
 
 	// ---------------------------------------------------------------------------------------------------- effect, potions
 
@@ -89,6 +98,11 @@ public final class FBRegistry {
 	public static final RegistryObject<SoundEvent> ICE_BALL_THROW = sound("entity.ice_ball.throw");
 	public static final RegistryObject<SoundEvent> ICE_BALL_BREAK = sound("entity.ice_ball.break");
 	public static final RegistryObject<SoundEvent> FREEZING_APPLIED = sound("event.mob_effect.freezing");
+
+	public static final RegistryObject<SoundEvent> PARCHED_AMBIENT = sound("entity.parched.ambient");
+	public static final RegistryObject<SoundEvent> PARCHED_HURT = sound("entity.parched.hurt");
+	public static final RegistryObject<SoundEvent> PARCHED_DEATH = sound("entity.parched.death");
+	public static final RegistryObject<SoundEvent> PARCHED_STEP = sound("entity.parched.step");
 
 	// 26.4 block sound sets (part B, temperature #31, #32)
 	public static final RegistryObject<SoundEvent> BRITTLE_ICE_BREAK = sound("block.brittle_ice.break");
@@ -135,10 +149,13 @@ public final class FBRegistry {
 
 	private static void attributes(EntityAttributeCreationEvent e) {
 		e.put(FROSTBITTEN.get(), Frostbitten.createAttributes().build());
+		e.put(PARCHED.get(), Parched.createAttributes().build());
 	}
 
 	private static void spawnPlacements(SpawnPlacementRegisterEvent e) {
 		e.register(FROSTBITTEN.get(), SpawnPlacements.Type.ON_GROUND, Heightmap.Types.MOTION_BLOCKING_NO_LEAVES,
+				Monster::checkMonsterSpawnRules, SpawnPlacementRegisterEvent.Operation.REPLACE);
+		e.register(PARCHED.get(), SpawnPlacements.Type.ON_GROUND, Heightmap.Types.MOTION_BLOCKING_NO_LEAVES,
 				Monster::checkMonsterSpawnRules, SpawnPlacementRegisterEvent.Operation.REPLACE);
 	}
 }

@@ -465,5 +465,38 @@
       "frostbittenbackport:block/packed_ice/step6"
     ],
     "subtitle": "subtitles.block.generic.footsteps"
+  },
+  "entity.parched.ambient": {
+    "sounds": [
+      "frostbittenbackport:mob/parched/ambient1",
+      "frostbittenbackport:mob/parched/ambient2",
+      "frostbittenbackport:mob/parched/ambient3",
+      "frostbittenbackport:mob/parched/ambient4"
+    ],
+    "subtitle": "subtitles.entity.parched.ambient"
+  },
+  "entity.parched.hurt": {
+    "sounds": [
+      "frostbittenbackport:mob/parched/hurt1",
+      "frostbittenbackport:mob/parched/hurt2",
+      "frostbittenbackport:mob/parched/hurt3",
+      "frostbittenbackport:mob/parched/hurt4"
+    ],
+    "subtitle": "subtitles.entity.parched.hurt"
+  },
+  "entity.parched.step": {
+    "sounds": [
+      "frostbittenbackport:mob/parched/step1",
+      "frostbittenbackport:mob/parched/step2",
+      "frostbittenbackport:mob/parched/step3",
+      "frostbittenbackport:mob/parched/step4"
+    ],
+    "subtitle": "subtitles.block.generic.footsteps"
+  },
+  "entity.parched.death": {
+    "sounds": [
+      "frostbittenbackport:mob/parched/death"
+    ],
+    "subtitle": "subtitles.entity.parched.death"
   }
 }

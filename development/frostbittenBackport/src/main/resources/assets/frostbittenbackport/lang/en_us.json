@@ -35,5 +35,10 @@
   "biome.frostbittenbackport.ice_caves": "Ice Caves",
   "subtitles.block.brittle_ice.crack": "Brittle Ice cracks",
   "subtitles.block.ice_crystal.ambient": "Ice Crystal chimes",
-  "subtitles.block.icicle.land": "Icicle crashes down"
+  "subtitles.block.icicle.land": "Icicle crashes down",
+  "entity.frostbittenbackport.parched": "Parched",
+  "item.frostbittenbackport.parched_spawn_egg": "Parched Spawn Egg",
+  "subtitles.entity.parched.ambient": "Parched crackles",
+  "subtitles.entity.parched.hurt": "Parched is hurt",
+  "subtitles.entity.parched.death": "Parched dies"
 }

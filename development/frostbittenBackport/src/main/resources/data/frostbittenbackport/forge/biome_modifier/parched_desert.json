@@ -1,0 +1,10 @@
+{
+  "type": "forge:add_spawns",
+  "biomes": "minecraft:desert",
+  "spawners": {
+    "type": "frostbittenbackport:parched",
+    "weight": 50,
+    "minCount": 4,
+    "maxCount": 4
+  }
+}

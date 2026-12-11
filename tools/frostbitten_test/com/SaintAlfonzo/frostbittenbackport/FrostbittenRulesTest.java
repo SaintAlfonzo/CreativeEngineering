@@ -72,6 +72,11 @@ public final class FrostbittenRulesTest {
 
 		check(FrostbittenRules.POTION_TICKS == 900 && FrostbittenRules.LONG_POTION_TICKS == 1800, "potions 45 s and 90 s");
 		check(FrostbittenRules.ICICLE_DURABILITY == 4, "icicle has 4 uses");
+		// Parched (creative-split #7): 26.4's numbers
+		check(FrostbittenRules.PARCHED_MAX_HEALTH == 16.0, "parched has 16 health");
+		check(FrostbittenRules.parchedAttackInterval(true) == 50 && FrostbittenRules.parchedAttackInterval(false) == 70,
+				"parched shoots every 50 ticks on hard, 70 otherwise");
+		check(FrostbittenRules.PARCHED_WEAKNESS_TICKS == 600, "parched arrows give 30 s of Weakness");
 
 		// Part B (FBB-H02): icicle base share, WTHIT stages, segment kinds, clusters, crevasse thick spots
 		int shown = 0, n = 30000;
