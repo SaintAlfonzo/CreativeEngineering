@@ -60,13 +60,27 @@ reject verb=\S+ .*done=0
 @family server/data/tech
 @feature recipes_engineering
 @group A
-@commands JEI uses of an amethyst shard (RE-16)
+@commands JEI uses of an amethyst shard (RE-16); server: cdevtest uses and rdetail of the three amethyst recipes
 @pass millstone and crushing wheels: one recipe each, 75 % amethyst dust; IE crusher: amethyst dust + 25 % amethyst dust; no glowstone from shards
 @fails Depends on: `recipes/engineering #2`, `dust.js`
 @from batches/r1101/p1_server.qb
-@reviewed 2026-11-16
+@reviewed 2026-12-11
+# H 2026-12-11 rewrite (r1211w3cs BATCH-FAULT): the row only listed recipe ids (no chances) and the IE crusher recipe is not in `uses` (its input is a field, not getIngredients). Now rdetail reads the rolled results with chances (Create) and the IE crusher's secondaryOutputs (rdetail part=results, creativeDevtools since fix agent H); the crusher id is from the recipe export: creativeengineering:iecrushing/amethyst_shard_to_1_amethyst_dust_by_iecrushing (dust.js)
 > cdevtest uses minecraft:amethyst_shard
-look millstone and crushing wheels: one recipe each, 75 % amethyst dust; IE crusher: dust + 25 % dust; no glowstone output from shards
+expect verb=uses id=creativeengineering:createmilling/amethyst_shard_to_amethyst_dust_by_createmilling .*serializer=create:milling
+expect verb=uses id=creativeengineering:createcrushing/amethyst_shard_to_amethyst_dust_by_createcrushing .*serializer=create:crushing
+reject verb=uses id=(?!creativeengineering:createmilling/amethyst_shard_to_amethyst_dust_by_createmilling )\S+ .*serializer=create:milling
+reject verb=uses id=(?!creativeengineering:createcrushing/amethyst_shard_to_amethyst_dust_by_createcrushing )\S+ .*serializer=create:crushing
+reject verb=uses id=\S*glowstone
+> cdevtest rdetail amethyst_shard_to_amethyst_dust_by_create
+expect verb=rdetail id=creativeengineering:createmilling/amethyst_shard_to_amethyst_dust_by_createmilling .*part=results value=creativeengineering:amethyst_dust\*1@0\.75
+expect verb=rdetail id=creativeengineering:createcrushing/amethyst_shard_to_amethyst_dust_by_createcrushing .*part=results value=creativeengineering:amethyst_dust\*1@0\.75
+> cdevtest rdetail creativeengineering:iecrushing/amethyst_shard_to_1_amethyst_dust_by_iecrushing
+expect verb=rdetail id=creativeengineering:iecrushing/amethyst_shard_to_1_amethyst_dust_by_iecrushing serializer=immersiveengineering:crusher result=creativeengineering:amethyst_dust\*1 ingredients=\S*amethyst_shard
+expect verb=rdetail id=creativeengineering:iecrushing/amethyst_shard_to_1_amethyst_dust_by_iecrushing .*part=results value=creativeengineering:amethyst_dust\*1@0\.25
+> cdevtest rdetail amethyst max=400
+reject verb=rdetail id=(?!creativeengineering:iecrushing/amethyst_shard_to_1_amethyst_dust_by_iecrushing )\S+ serializer=immersiveengineering:crusher .*ingredients=\S*amethyst_shard
+reject verb=rdetail id=\S*amethyst\S* serializer=\S+ result=minecraft:glowstone
 reject verb=\S+ .*done=0
 
 ## SQ-RW-23b | smoked planks: all smoking recipes with inputs (decides SQ-RW-23; zq recipes stopped at 80 lines)

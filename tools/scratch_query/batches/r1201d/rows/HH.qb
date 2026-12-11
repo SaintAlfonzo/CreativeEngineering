@@ -4514,10 +4514,11 @@ look log matches `ids sound hearthandharvest:entities\.fart true`; shell output 
 ## CQ-HH-101
 @family client/screens/farming
 @group client
-@commands in a client on the instance mods: `/give @s hearthandharvest:waffle 4`; place one, sneak off and on it; `/give @s rusticdelight:syrup`; use syrup on each stack size 1 to 4
+@commands in a client on the instance mods: `/give @s hearthandharvest:waffle 4`; place one, sneak off and on it; `/give @s rusticdelight:syrup`; use syrup on each stack size 1 to 4; crouch-click the full stack (takes all 4)
 @pass LOOK: stack shows 1 to 4 waffles, syrup model on every size; log has no `Unable to load model.*waffle` and no `neoforge:composite`
 @fails Waffle models in `assets/hearthandharvest/models/block/waffle_stack*` (the composite fix of 4.4)
 @reviewed 2026-12-11
+# H 2026-12-11 rewrite (r1211w3c FAIL, hearth-and-harvest #20): a crouch-click takes the whole waffle stack, by design: the placed-pile pickup of placeable-food #7 (PlacedFoodPickup lists FoodStackBlock) runs before FoodStackBlock.use; expect air and 4 waffles (plan_scratch_fixes_1210_decisions.md D1)
 # E 2026-12-11 rewrite (r1211w3a): a 1-tick sneak-use pressed use in the sneak's own tick, so the server saw a plain use and the survival player ate the waffle; walk 3 lets the driver send sneak first (the driver now stretches such holds itself)
 # G6b 2026-12-11 rewrite (r1209ff second BATCH-FAULT): `at` y 101.1 / 101.2 plus the driver's +0.5 aimed over the waffle (shape top 0.125) from two blocks back, so every use after the first missed. Now the eye stands in the next cell (z 7, eye 102.62 on the y 101 floor top) and `at` is the target block itself: the floor block 1 100 6 to place, the waffle 1 101 6 after; the steep ray hits the low shape whether the driver aims at the block center (fixed driver, generators-and-tests #61) or its corner
 > gamerule fallDamage false
@@ -4551,9 +4552,9 @@ shot hand_stack_syrup
 do {"slot": 0}
 do {"walk": 3, "keys": "sneak use", "after": 4}
 > cdevtest state 1 101 6
-expect verb=state .*state="hearthandharvest:waffle\[count=3,facing=\w+,syrup=true\]"
+expect verb=state .*state=minecraft:air
 > clear @s hearthandharvest:waffle 0
-expect Found 1 matching items
+expect Found 4 matching items
 > clear @s
 > gamemode creative
 > gamerule fallDamage true
