@@ -243,6 +243,56 @@
 					else pairs++
 				})
 			})
+			// the biome modifiers' result (wild-crops #19: 0 wild sugar cane with the tag right): each rule's features
+			// must be in the live feature list of its biomes at its step, the removed ids in no overworld biome
+			var featureMisses = 0
+			try {
+				var $Decoration = Java.loadClass('net.minecraft.world.level.levelgen.GenerationStep$Decoration')
+				var liveCache = {}
+				var liveFeatures = function (b, step) {
+					var k = b + '|' + step
+					if (liveCache[k]) return liveCache[k]
+					var out = {}
+					var biome = reg.get(new $ResourceLocation(b))
+					var lists = biome ? biome.getGenerationSettings().features() : null
+					var idx = $Decoration.valueOf(String(step).toUpperCase()).ordinal()
+					if (lists && idx < lists.size()) {
+						var it = lists.get(idx).iterator()
+						while (it.hasNext()) {
+							var id = holderId(it.next())
+							if (id) out[id] = true
+						}
+					}
+					return (liveCache[k] = out)
+				}
+				var removedIds = {}
+				Object.keys(c.rules).forEach(function (key) {
+					var rule = c.rules[key]
+					if (rule.requires && !Platform.isLoaded(rule.requires)) return
+					;(rule.remove_features || []).forEach(function (id) { removedIds[id] = true })
+					var features = (rule.features || []).filter(modLoaded)
+					if (!features.length) return
+					biomesOf(c, key).forEach(function (b) {
+						if (!known[b]) return
+						var live = liveFeatures(b, opts.step(rule))
+						features.forEach(function (f) {
+							if (!live[f]) {
+								featureMisses++
+								problems.push(key + ': ' + f + ' is not in the live ' + opts.step(rule) + ' features of ' + b)
+							}
+						})
+					})
+				})
+				Object.keys(overworld).forEach(function (b) {
+					var live = liveFeatures(b, 'vegetal_decoration')
+					Object.keys(removedIds).forEach(function (id) {
+						if (live[id]) problems.push('removed feature ' + id + ' is still in ' + b)
+					})
+				})
+				console.info(LOG + 'live biome features checked: ' + featureMisses + ' rule features missing')
+			} catch (err) {
+				console.error(LOG + 'could not read the live biome features: ' + err)
+			}
 			problems.forEach(function (p) { console.error(LOG + p) })
 			if (opts.reportUnclassified) {
 				var unclassified = Object.keys(overworld).filter(function (b) { return !c.traits[b] }).sort()
