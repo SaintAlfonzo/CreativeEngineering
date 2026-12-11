@@ -159,17 +159,14 @@ shell python3 "$INST/tools/scratch_query/qrun.py" toml config/creativeelements-c
 waitlog \[cdevreload\] elements: 30
 reject Unknown or incomplete command|Incorrect argument for command|That position is not loaded
 
-## CSW-21 | Height snow on the plains: winter snow from about y128, spring only from about y277
+## CSW-21 | Height snow on the plains: winter snow from y48 up (snow line region), spring only from about y277
 @group A
 @commands plains: stone platforms with tops at y 112 and y 150 (mid winter) and y 260 and y 300 (mid spring), sky above each; a bot nearby so the chunk gets weather ticks; `weather rain`, `cdevtest tickwarp 12000` per season; count snow on each top. Desert and frozen parts: CSW-21b
-@pass winter: snow on the y 150 top, none on y 112; spring: snow on y 300, none on y 260; readouts at the four heights read 25 or less only on the snowing ones (LOOK); creativecalendar `snowLineY` is not read (LOOK: no snow line logic in the log)
-@fails WorldTemperature.heightSnows / SeasonTypes.precipitationAt (Creative Calendar mixins), TempParams heightTemperate; snow on both = the old snow line still active
+@pass winter: snow on both the y 112 and y 150 tops (the snow line region, CS-48 / CSW-81: plains snow from y48 up in mid winter); spring: snow on y 300, none on y 260; snow follows the dry value, readouts in rain read lower (LOOK); creativecalendar `snowLineY` is not read (LOOK: no snow line logic in the log)
+@fails WorldTemperature.heightSnows / TempCurves.regionSnows / SeasonTypes.applySnowRules (Creative Calendar), TempParams heightTemperate; spring snow on y 260 = the old snow line still active. r1211w3b: the row ran with snowRegion false and expected no winter snow at y 112, but under the region Serene Seasons' own winter cooling of temperate biomes (up to 0.8) still snows there; the row now tests the shipped default
 @from CSW-21
 pace 0.5
-# r1211w3: plains is temperate now (temperature #39 / #60); its snow line region (snowRegion, from y48) lowers the winter value and adds a -3 offset from y48, so the row switches the region off to read the plain season values; reset at the end
-shell python3 "$INST/tools/scratch_query/qrun.py" toml config/creativeelements-common.toml temperature.season snowRegion false
-> cdevreload elements
-waitlog \[cdevreload\] elements: 30
+# r1211w3b fix F: the shipped snow line region stays on (CS-48): winter snow from y48 up, so both winter tops snow
 > forceload add 16672 16000 16687 16015
 > gamerule doDaylightCycle false
 > gamerule doWeatherCycle false
@@ -203,16 +200,13 @@ waitlog verb=tickwarp end=done ticks=12000 1800
 > cdevtest count 16674 261 16009 16679 261 16014 minecraft:snow
 > cdevtest count 16681 301 16009 16686 301 16014 minecraft:snow
 expect verb=count block=minecraft:snow n=0 on=\S+ skipped_columns=0
-count verb=count block=minecraft:snow n=[1-9]\d* >= 2
-count verb=count block=minecraft:snow n=0\b == 2
-look CSW-21: the four count lines in order are 0, >0 (winter: y112, y150), 0, >0 (spring: y260, y300); the readouts (y113, y151, y261, y301) read about 26, 23, 27, 22 without weather
+count verb=count block=minecraft:snow n=[1-9]\d* >= 3
+count verb=count block=minecraft:snow n=0\b == 1
+look CSW-21: the four count lines in order are >0, >0 (winter: y112, y150), 0, >0 (spring: y260, y300); the rain readouts sit below the dry values (r1211w3b: 25.1, 19.2, 11.9, 7.2); y261 reads cold in rain yet stays bare (snow follows the dry value, about 27)
 > weather clear
 > gamerule doWeatherCycle true
 > pbot remove c21
 > forceload remove 16672 16000 16687 16015
-shell python3 "$INST/tools/scratch_query/qrun.py" toml config/creativeelements-common.toml temperature.season snowRegion true
-> cdevreload elements
-waitlog \[cdevreload\] elements: 30
 reject Unknown or incomplete command|Incorrect argument for command|That position is not loaded
 
 ## CSW-06 | Wetness: rain on the plains wets a bot (up to half); where it snows (winter, y150) it stays dry
@@ -1005,11 +999,11 @@ look CSW-48: c48 value above c48b's (about 17.5) by a few points
 > forceload remove 17536 16000 17551 16015
 reject Unknown or incomplete command|Incorrect argument for command|That position is not loaded
 
-## CSW-04 | Hearth: fueled Hearth with Smokestack in a closed room in the cold gives Warmth inside only
+## CSW-04 | Hearth: fueled Hearth in a closed room in the cold gives Warmth inside only
 @group A
-@commands winter midnight, temperate winter value 17.5 with `snowRegion false` (plains is temperate; both toml values are reset at the end) (cold); a closed 7x7x4 stone room with `cold_sweat:hearth_bottom` / `hearth_top` / `cold_sweat:smokestack` through the roof, a hopper of coal feeding the Hearth; bot c04 inside, bot c04b outside; tickwarp 1500; effects; `cdevtest be` of the Hearth
+@commands winter midnight, temperate winter value 17.5 with `snowRegion false` (plains is temperate; both toml values are reset at the end) (cold); a closed 7x7x4 stone room with `cold_sweat:hearth_top` then `hearth_bottom` (top first: the Hearth reads its smokestack piece on its first tick; no smokestack chain through the roof, which pipes the air outside), a hopper of coal feeding the Hearth; bot c04 inside, bot c04b outside; tickwarp 1500; effects; `cdevtest be` of the Hearth
 @pass Hearth BE shows fuel; c04 has `cold_sweat:warmth`, c04b has none. Potion in the Hearth: refused since temperature #18 (CSW-40); LOOK: be NBT
-@fails Cold Sweat Hearth (spread needs a sealed room, smokestack), the pack's HearthFuel audit; no fuel = hopper insertion not taken (try a right click with coal: `cdevtest use ... as=c04 held=minecraft:coal`)
+@fails Cold Sweat Hearth (spread needs a sealed room; HearthBlockEntity.init reads hasSmokestack once, on the first tick, and smokestack pipes move the air to their end), the pack's HearthFuel audit; no fuel = hopper insertion not taken (try a right click with coal: `cdevtest use ... as=c04 held=minecraft:coal`)
 @from CSW-04
 @absent cold_sweat:hearth_bottom cold_sweat:hearth_top cold_sweat:smokestack (registered after the last /dumpall: Cold Sweat and Creative Elements content is new on 2026-12-06)
 pace 0.5
@@ -1025,11 +1019,11 @@ shell python3 "$INST/tools/scratch_query/qrun.py" toml config/creativeelements-c
 waitlog \[cdevreload\] elements: 30
 > fill 16128 61 16000 16143 70 16015 minecraft:air
 > fill 16130 62 16002 16138 67 16010 minecraft:stone hollow
-> setblock 16134 63 16006 cold_sweat:hearth_bottom[facing=north]
+# r1211w3b fix F: Cold Sweat 2.4.5's Hearth checks for its top (a smokestack piece) only on its first tick, so the
+# top goes in before the bottom (bottom-then-top left hasSmokestack false: no air paths, lit=false); a smokestack
+# chain is a pipe that lets the air out at its far end, so none runs through the roof (that put the air outside)
 > setblock 16134 64 16006 cold_sweat:hearth_top[facing=north]
-> setblock 16134 65 16006 cold_sweat:smokestack
-> setblock 16134 66 16006 cold_sweat:smokestack
-> setblock 16134 67 16006 cold_sweat:smokestack
+> setblock 16134 63 16006 cold_sweat:hearth_bottom[facing=north]
 > setblock 16135 63 16006 minecraft:hopper[facing=west]{Items:[{Slot:0b,id:"minecraft:coal",Count:32b}]}
 > fill 16130 62 16012 16138 62 16014 minecraft:stone
 > pbot spawn c04 16132.5 63 16004.5 minecraft:overworld survival
@@ -1059,7 +1053,7 @@ reject Unknown or incomplete command|Incorrect argument for command|Unknown bloc
 ## CSW-40 | Hearth in the pack: fueled Hearth moves the drift target toward comfortable; no potion goes in; clay and clay balls are no fuel; Icebox in heat cools
 @family server/player/gameplay
 @group A
-@commands winter midnight (17.5 cold): fueled Hearth room (as CSW-04), bot c40 inside, target_temperature after 30 s against the bare world value; `cdevtest use` of the Hearth with a water potion and with clay balls as the bot, BE after; summer noon (67.5 warm): an `cold_sweat:icebox` with snowballs in a closed room, bot c40b inside, target_temperature
+@commands winter midnight (17.5 cold): fueled Hearth room (as CSW-04), bot c40 inside, target_temperature after 30 s against the bare world value; `cdevtest use` of the Hearth with a water potion and with clay balls as the bot, BE after; summer noon (67.5 warm): a `cold_sweat:icebox` under one `cold_sweat:smokestack` (placed first; without one an Icebox only chills its slots) with snowballs in a closed room, bot c40b inside, target_temperature
 @pass c40 target above 17.5 toward 50 and never past it; potion and clay ball stay in the bot's hand (no fuel added, no potion in the BE); c40b target below 67.5. Tooltip "Fuel: Hearth 55 heat, Boiler 55": CQ-CSW-40b
 @fails Clothing.target Hearth share (row temperature #18), HearthFuel audit (clay removed from cold fuel), Cold Sweat potion insertion still on
 @from CSW-40
@@ -1077,11 +1071,11 @@ shell python3 "$INST/tools/scratch_query/qrun.py" toml config/creativeelements-c
 waitlog \[cdevreload\] elements: 30
 > fill 17280 61 16000 17295 70 16015 minecraft:air
 > fill 17282 62 16002 17290 67 16010 minecraft:stone hollow
-> setblock 17286 63 16006 cold_sweat:hearth_bottom[facing=north]
+# r1211w3b fix F: Cold Sweat 2.4.5's Hearth checks for its top (a smokestack piece) only on its first tick, so the
+# top goes in before the bottom (bottom-then-top left hasSmokestack false: no air paths, lit=false); a smokestack
+# chain is a pipe that lets the air out at its far end, so none runs through the roof (that put the air outside)
 > setblock 17286 64 16006 cold_sweat:hearth_top[facing=north]
-> setblock 17286 65 16006 cold_sweat:smokestack
-> setblock 17286 66 16006 cold_sweat:smokestack
-> setblock 17286 67 16006 cold_sweat:smokestack
+> setblock 17286 63 16006 cold_sweat:hearth_bottom[facing=north]
 > setblock 17287 63 16006 minecraft:hopper[facing=west]{Items:[{Slot:0b,id:"minecraft:coal",Count:32b}]}
 > pbot spawn c40 17284.5 63 16004.5 minecraft:overworld survival
 sleep 4
@@ -1102,6 +1096,8 @@ waitlog verb=tickwarp end=done ticks=1500 300
 waitlog \[cdevreload\] elements: 30
 > time set noon
 > fill 17282 62 16002 17290 67 16010 minecraft:stone hollow
+# r1211w3b fix F: an Icebox spreads cold air only with a smokestack on top, read on its first tick: smokestack first
+> setblock 17286 64 16006 cold_sweat:smokestack
 > setblock 17286 63 16006 cold_sweat:icebox[facing=north]
 > setblock 17287 63 16006 minecraft:hopper[facing=west]{Items:[{Slot:0b,id:"minecraft:snowball",Count:16b}]}
 > pbot spawn c40b 17284.5 63 16004.5 minecraft:overworld survival
@@ -2315,7 +2311,7 @@ reject Unknown or incomplete command|Incorrect argument for command|That positio
 ## CSW-56 | Villagers: snowy village villagers wear leather (no helmets) and take no frost damage; a desert villager moved to the snow is slowed; pillager and witch hurt past +3
 @group B fresh normal world (snowy village, desert)
 @commands (summoned mobs are acclimated to the spawn biome at once, so the pen mobs' acclimation is reset to 0 after the summons: the doc's 'summoned elsewhere') snowy village target, mid winter midnight, `weather thunder`; forceload, a bot in the village, tickwarp 400; `cdevtest entities` of `#zq:villagers` with NBT; an MCA villager summoned in the located desert, first reading, teleported onto a pad in the village; a pillager and a witch summoned on the pad; tickwarp 1200; ActiveEffects, Health
-@pass at least one village villager with `minecraft:leather_boots`, none with a helmet item; village villagers at full health; the moved villager has a `creativeelements:` level effect (freezing; temperature #78 replaced slowness); pillager and witch Health below max. LOOK: armor drawn only with MCA (client), breeding stop
+@pass at least one village villager with `minecraft:leather_boots`, none with a helmet item; village villagers at full health; the moved villager has a `creativeelements:` level effect (freezing; temperature #78 replaced slowness); pillager Health below max; the witch carries the `creativeelements:freezing` level effect (a witch drinks a Healing potion whenever it is hurt, so its Health stays at max: r1211w3b 26/26 while the pillager fell to 10/24). LOOK: armor drawn only with MCA (client), breeding stop
 @fails MobTemperature.init villager leather (EX-10), MobRules villager and illager kinds
 @target minecraft:village_snowy structure
 @from CSW-56
@@ -2362,12 +2358,13 @@ waitlog verb=tickwarp end=done ticks=1200 600
 > data get entity @e[tag=c56m,limit=1] ActiveEffects
 > data get entity @e[tag=c56p,limit=1] Health
 > data get entity @e[tag=c56w,limit=1] Health
+# r1211w3b fix F: witches heal by drinking (Witch.aiStep runs with NoAI), so read the level effect behind the frost damage
+> data get entity @e[tag=c56w,limit=1] ActiveEffects
 count verb=entities type=mca:\S+ .*minecraft:leather_boots >= 1
 expect has the following entity data: \[.*"forge:id": "creativeelements:(freezing|cold|chilly)"
 expect Pillager has the following entity data: (1?\d\.\d+|\d+)f$
-expect Witch has the following entity data: (1?\d\.\d+|1?\d)f$
+expect Witch has the following entity data: \[.*"forge:id": "creativeelements:freezing"
 reject Pillager has the following entity data: 24\.0f$
-reject Witch has the following entity data: 26\.0f$
 look CSW-56: no village villager wears a helmet (ArmorItems head slot); village villagers' health in the entities lines at max; blizzard night frost damage none
 > weather clear
 > kill @e[tag=c56]

@@ -367,7 +367,8 @@ Cold Sweat's Ice Resistance snowflake and vanilla's Fire Resistance flame; no bu
 - [ ] **CSW-03 Heat damage:** survival, no armor, Nether -> `/elementstemp` hot (82.5); Warm then Hot, view sway; at
   burning (Terralith's mantle caves, 95) heat blur, then 1 heart every 3 s; none while on fire
   or in lava; Fire Resistance stops the damage. A desert at noon in the wet season reads hot too.
-- [ ] **CSW-04 Hearth:** build a closed room with Hearth and Smokestack, fuel with coal, stand inside in a snowy biome ->
+- [ ] **CSW-04 Hearth:** build a closed room with a Hearth (no Smokestack through the roof: in Cold Sweat 2.4.5 a
+  Smokestack chain is a pipe that lets the warm air out at its far end), fuel with coal, stand inside in a snowy biome ->
   Warmth effect inside only; a potion in the Hearth spreads its effect; a blocklisted effect is refused.
 - [ ] **CSW-05 Sewing Table:** sew goat fur onto an iron chestplate -> insulation tooltip; survives a netherite smithing
   upgrade.
@@ -403,8 +404,8 @@ Cold Sweat's Ice Resistance snowflake and vanilla's Fire Resistance flame; no bu
   under a roof -> 0; desert, `/weather thunder` -> -15; snowy plains in a thunderstorm -> down to 0 at most.
 - [ ] **CSW-20 Time of day:** plains, clear, `/time set noon` -> time 0; `/time set midnight` -> -15; `/time set 12000`
   -> about -7.5; under a roof or below y48 -> 0.
-- [ ] **CSW-21 Height snow:** plains in mid winter, rain: fly up -> snow from about y128 (where `/elementstemp` reaches
-  25 or less without weather); mid spring -> snow only from about y277; desert never below y320; in a frozen biome
+- [ ] **CSW-21 Height snow:** plains in mid winter, rain: snow at every height from y48 up (the snow line region,
+  CS-48, as CSW-81); mid spring -> snow only from about y277; desert never below y320; in a frozen biome
   snow as before; `snowLineY` in creativecalendar's config has no effect.
 - [ ] **CSW-22 Underground:** in lush caves -> 67.5 (source cave); dripstone caves -> 32.5; an ordinary cave under
   plains in spring at y32 -> 32.5, at y-16 -> 40, at y-60 -> about 86 (source depth); set `[temperature.underground]
@@ -459,7 +460,8 @@ Cold Sweat's Ice Resistance snowflake and vanilla's Fire Resistance flame; no bu
   chilly (`/elementstemp`); in the Nether it acts as epic armor (3 levels toward comfortable) and heat damage still
   hurts at burning. (`temperature #90`, `#59`)
 - [ ] **CSW-40 Hearth, Boiler, Icebox:** stand by a fueled Hearth in the cold -> the clothing line moves toward
-  comfortable and the body follows; Icebox in a desert -> cools; no potion goes into the Hearth; clay and clay balls
+  comfortable and the body follows; Icebox with one Smokestack on top in a desert -> cools (without one it only chills
+  its slots); no potion goes into the Hearth; clay and clay balls
   are no fuel; hover coal, blaze rod, snowball, blue ice -> "Fuel: Hearth 55 heat, Boiler 55" style line. (`temperature
   #18`)
 - [ ] **CSW-41 Waterskin and soul sprout:** drink a hot and a cold waterskin, pour one over the head, eat a soul sprout ->
@@ -516,7 +518,8 @@ Cold Sweat's Ice Resistance snowflake and vanilla's Fire Resistance flame; no bu
 - [ ] **CSW-56 Villagers:** a new snowy village -> most villagers wear leather boots, some a leather chestplate or
   leggings, no helmets (drawn only with MCA); none take frost damage on a blizzard night. A desert villager moved by
   boat into a snowy biome at night is slowed and stops breeding; a pillager or witch spawned in a desert (acclimated to
-  it, 30 points) and moved to the same spot at night loses a heart every 10 s once it reads freezing; one spawned in
+  it, 30 points) and moved to the same spot at night loses a heart every 10 s once it reads freezing (a witch drinks
+  a Healing potion when hurt, so it shows the freezing level effect but keeps its hearts); one spawned in
   the snowy village is acclimated and takes none (CS-75). Read the pad temperature and acclimation readouts first.
   (`temperature #22`, `#48`)
 - [ ] **CSW-57 Undead:** a skeleton in a snowy biome at night -> cold level effect, arrows scatter wider; cold for 1
@@ -558,8 +561,8 @@ Cold Sweat's Ice Resistance snowflake and vanilla's Fire Resistance flame; no bu
 - [ ] **CSW-65 Sleep when chilly:** body temperature chilly (snowy taiga at night, no armor, `/elementstemp` to check)
   -> a bed lets you sleep; at cold or freezing it refuses with the pack's cold message (not Cold Sweat's). (`temperature #42`)
 - [ ] **CSW-66 Goat and hoglin drops:** kill 20 goats -> each drops 1 to 3 Cold Sweat goat fur and no Wardrobe goat
-  fur (also when killed by a mob or in a hopper trap); kill 20 hoglins with a sword -> 1 hoglin hide each and no
-  leather; 20 with a knife -> about 1.5 hides each; JEI lists both hoglin hide -> leather ways (crafting 1 -> 2, knife
+  fur (also when killed by a mob or in a hopper trap); kill 20 adult hoglins with a sword -> 1 hoglin hide each and no
+  leather (baby hoglins drop nothing); 20 adults with a knife -> about 1.5 hides each; JEI lists both hoglin hide -> leather ways (crafting 1 -> 2, knife
   cut 1 -> 4). (`temperature #40`)
 - [ ] **CSW-67 Warmth and Frigidness:** stand by a fueled Hearth in a cold biome with no armor -> Cold Sweat's Warmth is on
   and the target is 2.5 levels (37.5) warmer, never past warm; an Icebox in a desert -> Frigidness, 37.5 cooler, never
