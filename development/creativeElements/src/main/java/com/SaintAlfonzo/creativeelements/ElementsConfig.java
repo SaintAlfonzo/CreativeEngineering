@@ -994,7 +994,7 @@ public final class ElementsConfig {
 			stormMeltDelaySeconds = b.comment("Snow a storm piled above the natural height starts melting this long after the",
 					"storm ends, whatever the temperature (player-placed and worldgen snow is never touched).")
 					.defineInRange("stormMeltDelaySeconds", 300, 0, 86400);
-			stormMeltTicks = b.comment("Game ticks for the deepest storm excess to melt away (24000 = one in-game day).")
+			stormMeltTicks = b.comment("Game ticks in which every storm column melts back to its natural height, deeper excess in bigger steps (24000 = one in-game day).")
 					.defineInRange("stormMeltTicks", 24000, 20, 1_000_000);
 			winterThunder = b.comment("Thunder in winter (mod-integration #128): Serene Seasons ends every thunder storm in winter",
 					"(its change_weather_frequency); true keeps them, so winter storms pile snow and drop falling snow.",

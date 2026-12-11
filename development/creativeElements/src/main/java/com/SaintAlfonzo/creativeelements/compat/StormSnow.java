@@ -3,6 +3,7 @@ package com.SaintAlfonzo.creativeelements.compat;
 
 import com.SaintAlfonzo.creativeelements.CreativeElements;
 import com.SaintAlfonzo.creativeelements.ElementsConfig;
+import com.SaintAlfonzo.creativeelements.surface.SnowPileMath;
 import com.SaintAlfonzo.creativeelements.surface.SnowPiles;
 
 import it.unimi.dsi.fastutil.longs.Long2IntMap;
@@ -23,9 +24,10 @@ import net.minecraftforge.fml.common.Mod;
 /**
  * Storm snow (plan_cold_sweat.md 6.2, rulings SN-H10, SN-H11; {@code mod-integration #63}): the layers a thunder storm
  * piles on a column are recorded per column (its ground block), saved with the level. From
- * {@code [snow] stormMeltDelaySeconds} after the storm ends, whatever the temperature, each recorded column loses a
- * layer every {@code stormMeltTicks / stormPeak} ticks while it is above its natural height and has storm layers left,
- * so the deepest excess is gone in about an in-game day. Snow a player placed, or worldgen made, is never recorded.
+ * {@code [snow] stormMeltDelaySeconds} after the storm ends, whatever the temperature, every recorded column melts back
+ * to its natural height (at most its storm layers) within {@code stormMeltTicks} (an in-game day), whatever its excess:
+ * a pass every {@code stormMeltTicks / stormPeak} ticks takes the excess divided by the passes left, rounded up, so a
+ * deeper excess melts in bigger steps (CS-42, {@code mod-integration #164}; {@code SnowPileMath#meltSteps}). Snow a player placed, or worldgen made, is never recorded.
  * Recording happens in {@code mixin/SrmHooksMixin} ({@link #beforePlace}, {@link #afterPlace}).
  */
 @Mod.EventBusSubscriber(modid = CreativeElements.MOD_ID)
@@ -37,6 +39,8 @@ public final class StormSnow extends SavedData {
 	boolean storm;
 	long stormEnd = Long.MIN_VALUE;
 	long nextMelt;
+	/** Game time the melt of the last storm began (Long.MIN_VALUE: not yet). */
+	long meltStart = Long.MIN_VALUE;
 
 	static StormSnow get(ServerLevel level) {
 		return level.getDataStorage().computeIfAbsent(StormSnow::load, StormSnow::new, ID);
@@ -49,6 +53,7 @@ public final class StormSnow extends SavedData {
 		for (int i = 0; i < Math.min(keys.length, layers.length); i++) d.columns.put(keys[i], layers[i]);
 		d.storm = tag.getBoolean("storm");
 		d.stormEnd = tag.contains("stormEnd") ? tag.getLong("stormEnd") : Long.MIN_VALUE;
+		d.meltStart = tag.contains("meltStart") ? tag.getLong("meltStart") : Long.MIN_VALUE;
 		return d;
 	}
 
@@ -65,6 +70,7 @@ public final class StormSnow extends SavedData {
 		tag.putIntArray("layers", layers);
 		tag.putBoolean("storm", storm);
 		if (stormEnd != Long.MIN_VALUE) tag.putLong("stormEnd", stormEnd);
+		if (meltStart != Long.MIN_VALUE) tag.putLong("meltStart", meltStart);
 		return tag;
 	}
 
@@ -125,6 +131,7 @@ public final class StormSnow extends SavedData {
 		if (sl.isThundering()) {
 			if (!d.storm) {
 				d.storm = true;
+				d.meltStart = Long.MIN_VALUE;
 				d.setDirty();
 			}
 			return;
@@ -143,7 +150,9 @@ public final class StormSnow extends SavedData {
 		}
 		if (d.stormEnd != Long.MIN_VALUE && now - d.stormEnd < delay * 20L) return;
 		if (now < d.nextMelt) return;
-		d.nextMelt = now + Math.max(20, meltTicks / Math.max(1, peak));
+		int step = Math.max(20, meltTicks / Math.max(1, peak));
+		d.nextMelt = now + step;
+		if (d.meltStart == Long.MIN_VALUE) d.meltStart = now;
 		ObjectIterator<Long2IntMap.Entry> it = d.columns.long2IntEntrySet().fastIterator();
 		while (it.hasNext()) {
 			Long2IntMap.Entry e = it.next();
@@ -151,12 +160,13 @@ public final class StormSnow extends SavedData {
 			if (!sl.isLoaded(ground)) continue;
 			int pile = SnowPiles.layersOn(sl, ground);
 			int natural = SnowHeights.natural(sl, sl.getBiome(ground.above()), ground.above());
-			if (pile <= natural || e.getIntValue() <= 0 || !meltOne(sl, ground)) {
-				it.remove();
-				continue;
-			}
-			if (e.getIntValue() <= 1) it.remove();
-			else e.setValue(e.getIntValue() - 1);
+			int excess = Math.min(pile - natural, e.getIntValue());
+			int n = SnowPileMath.meltSteps(excess, now - d.meltStart, meltTicks, step);
+			int melted = 0;
+			while (melted < n && meltOne(sl, ground)) melted++;
+			int left = e.getIntValue() - melted;
+			if (melted < n || excess - melted <= 0 || left <= 0) it.remove();
+			else e.setValue(left);
 		}
 		d.setDirty();
 	}
