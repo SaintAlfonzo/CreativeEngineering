@@ -21,7 +21,8 @@ public final class MobConfig {
 			chestOnly, legsOnly, chestAndLegs, damage, netherMultiplier, fireMultiplier, aimMultiplier, aimAdd,
 			splitHot, splitBurning;
 	private final ForgeConfigSpec.ConfigValue<List<? extends Number>> slimeJump, magmaJump, creeperKnockback;
-	public final ForgeConfigSpec.ConfigValue<String> frostbittenId, parchedId;
+	public final ForgeConfigSpec.ConfigValue<String> frostbittenId, parchedId, strayIcicleItem;
+	public final ForgeConfigSpec.DoubleValue strayIcicleChance;
 	/** "entity id=kind,range[,small]" rows that replace the shipped table's row. */
 	public final ForgeConfigSpec.ConfigValue<List<? extends String>> overrides;
 
@@ -69,6 +70,9 @@ public final class MobConfig {
 				.define("frostbittenId", d.frostbittenId);
 		parchedId = b.comment("Entity a hot skeleton turns into (CS-120); skipped while that entity is not registered.")
 				.define("parchedId", d.parchedId);
+		strayIcicleChance = dbl(b, "strayIcicleChance", "Naturally spawned strays holding an icicle instead of a bow (CS-82).", 0.05, 0, 1);
+		strayIcicleItem = b.comment("That icicle's item id; skipped while it is not registered.")
+				.define("strayIcicleItem", "immersive_weathering:icicle");
 		slimeJump = nums(b, "slimeJump", "Slime jump height multipliers, freezing to burning.", d.slimeJump);
 		magmaJump = nums(b, "magmaJump", "Magma cube jump height multipliers, freezing to burning.", d.magmaJump);
 		splitHot = dbl(b, "splitHot", "Hot slimes: chance a minute to split.", d.splitHot, 0, 1);

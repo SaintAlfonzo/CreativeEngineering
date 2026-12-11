@@ -246,6 +246,13 @@ public final class MobTemperature {
 			pieces += wear(mob, EquipmentSlot.CHEST, wear[1] ? new ItemStack(Items.LEATHER_CHESTPLATE) : ItemStack.EMPTY);
 			pieces += wear(mob, EquipmentSlot.LEGS, wear[2] ? new ItemStack(Items.LEATHER_LEGGINGS) : ItemStack.EMPTY);
 		}
+		if (pr.kind() == Kind.VILLAGER && !villager && climate != null) {
+			// pillagers, illagers and witches: cold-biome clothes (CS-75, row temperature #80)
+			var id = ForgeRegistries.ENTITY_TYPES.getKey(mob.getType());
+			for (MobRules.GearPiece g : MobRules.raiderGear(String.valueOf(id), MobRules.coldClimate(climate))) {
+				pieces += wear(mob, EquipmentSlot.byName(g.slot()), gearStack(g));
+			}
+		}
 		String hot = climate == null ? null : MobRules.hotClothes(climate);
 		if (pr.kind() == Kind.VILLAGER && villager && hot != null) {
 			// Wardrobe desert or savanna clothes in hot biomes, same slot rolls as the cold leather (CS-75, row temperature #79)
@@ -258,6 +265,15 @@ public final class MobTemperature {
 			Acclimation.setMax(mob, cap);
 			Acclimation.set(mob, MobRules.spawnShift(pr, min, max, cap, pieces * mp.gearPoints, cool * mp.gearPoints, p));
 		}
+	}
+
+	/** A cold-gear piece, leather dyed its color; empty when its mod is not loaded. */
+	private static ItemStack gearStack(MobRules.GearPiece g) {
+		var item = ForgeRegistries.ITEMS.getValue(new ResourceLocation(g.item()));
+		if (item == null || item == Items.AIR) return ItemStack.EMPTY;
+		ItemStack stack = new ItemStack(item);
+		if (g.color() >= 0 && item instanceof net.minecraft.world.item.DyeableLeatherItem dye) dye.setColor(stack, g.color());
+		return stack;
 	}
 
 	/** A Wardrobe clothing piece; empty when Wardrobe is not loaded. */

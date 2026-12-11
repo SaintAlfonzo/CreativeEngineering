@@ -1199,5 +1199,6 @@ owed (EX-3, its row log lists the sizes). R5 part 1 (ninth agent): frozen kind a
 hot-biome clothes, creepers (`#79`), conversions by time at the level (`#82`; Parched hook waits on `creative-split #7`),
 the 15 s / 3 s reading interval (`#83`) built (CS-144 to CS-146); `#48` was a test fault. R5 part 2 (tenth agent): the 26.4 Parched in Frostbitten
 Backport (`creative-split #7`; the `#82` hot skeleton hook is live); witch hats in Creative Elements
-(`#81`, CS-147, CS-148; Creative Common rebuild for the dict keys). Next: `#85` (icicle), `#80` (gear; its CS-121
-renders need a scratch client).
+(`#81`, CS-147, CS-148; Creative Common rebuild for the dict keys). R5 part 3 (eleventh agent): the pack icicle as
+a weapon, Sharp Icicle merged into it, Frostbitten and stray icicles (`#85`, CS-149), pillager, illager and witch cold
+gear (`#80`, CS-150; the CS-121 render is client check CSW-98) built; R5 done. Next: R6.

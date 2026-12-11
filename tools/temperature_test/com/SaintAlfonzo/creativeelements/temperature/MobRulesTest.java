@@ -32,6 +32,7 @@ public final class MobRulesTest {
 		slimesCreepersBugs();
 		spawn();
 		witchHats();
+		raiderGear();
 		frozenAndCreepers();
 		interval();
 		if (args.length > 0) table(Path.of(args[0]));
@@ -286,6 +287,23 @@ public final class MobRulesTest {
 				com.SaintAlfonzo.creativeelements.mobs.witchhat.WitchHatRules.APPRENTICE_MAGIC_CUT));
 		near("master: 8 magic -> 6", 6.0, com.SaintAlfonzo.creativeelements.mobs.witchhat.WitchHatRules.magicDamage(8.0F,
 				com.SaintAlfonzo.creativeelements.mobs.witchhat.WitchHatRules.MASTER_MAGIC_CUT));
+	}
+
+	// CSW-H38
+	/** Raider cold gear (temperature #80, CS-75, CS-150): cloth slots and colors, robes, witches never a helmet. */
+	static void raiderGear() {
+		var p = MobRules.raiderGear("minecraft:pillager", true);
+		eq("pillager pieces", 3, p.size());
+		eq("pillager chest color", 0x391E1E, p.get(1).color());
+		eq("vindicator: no boots", 2, MobRules.raiderGear("minecraft:vindicator", true).size());
+		eq("evoker robe", "immersive_armors:robe_chestplate", MobRules.raiderGear("minecraft:evoker", true).get(0).item());
+		eq("illusioner robe legs", "immersive_armors:robe_leggings", MobRules.raiderGear("minecraft:illusioner", true).get(1).item());
+		for (var g : MobRules.raiderGear("minecraft:witch", true)) {
+			eq("witch never a helmet", false, g.slot().equals("head"));
+			eq("witch purple", 0x30174D, g.color());
+		}
+		eq("not cold: nothing", 0, MobRules.raiderGear("minecraft:pillager", false).size());
+		eq("other mob: nothing", 0, MobRules.raiderGear("minecraft:zombie", true).size());
 	}
 
 	static void table(Path csv) throws Exception {

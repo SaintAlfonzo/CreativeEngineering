@@ -1,0 +1,12 @@
+# Pack values (plan_cold_sweat.md 11.5, CS-82, CS-89, row temperature #85); Forge adds every other key with its default.
+
+[frostbitten]
+	#Chance a Frostbitten spawns holding an ice ball (it throws only while it holds one). 26.4: 0.25.
+	#Range: 0.0 ~ 1.0
+	iceBallChance = 0.25
+	#Chance a Frostbitten without an ice ball spawns holding a sharp icicle (pack addition).
+	#Pack: 0.5333, so 40% of all Frostbitten hold the pack icicle (0.75 x 0.5333).
+	#Range: 0.0 ~ 1.0
+	icicleChance = 0.5333
+	#Item id of the icicle a Frostbitten holds; an unknown id falls back to the sharp icicle.
+	icicleItem = "immersive_weathering:icicle"

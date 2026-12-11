@@ -7,14 +7,15 @@ Answer by id in chat ("CS-34 rec") or after `Answer:`; "rec" takes the recommend
 ruling in the plan and leaves this file. When it is empty it stays, with a note saying so, for reuse by testing and
 fixes. Every recommendation is an agent proposal.
 
-Status 2026-12-11: CS-122 to CS-128 are build defaults of phase R1 and CS-129 to CS-137 of phase R2, CS-138 to CS-142 of phase R3, CS-143 of R4, CS-144 to CS-146 and CS-147 to CS-148 of R5 (plan section 12). Status 2026-12-10 (second round): the GUI notes, CS-67 to CS-103 and CS-118, CS-119 were answered and are rulings in
+Status 2026-12-11: CS-122 to CS-128 are build defaults of phase R1 and CS-129 to CS-137 of phase R2, CS-138 to CS-142 of phase R3, CS-143 of R4, CS-144 to CS-146, CS-147 to CS-148 and CS-149 to CS-150 of R5 (plan section 12). Status 2026-12-10 (second round): the GUI notes, CS-67 to CS-103 and CS-118, CS-119 were answered and are rulings in
 plan section 11. Open: CS-121 (waits on a render the owner asked for). CS-120 answered 2026-12-11 (plan 11.4).
 
 Earlier: CS-34 to CS-66, CS-83, CS-104 to CS-117 are rulings in plan sections 9 and 10.
 
 CS-121. **Mob armor drop renders (plan 11.4).** Render each standard pillager type, the evoker, the illusioner and the
 witch beside the armor pieces it may drop (leather dyed its cloth color, robe pieces), for the owner to review the
-slots and colors.
+slots and colors. The render is client check CSW-98 in testing/user_checks.md (row `temperature #80` built with the CS-150
+defaults, 2026-12-11).
 - Answer: after the render.
 
 CS-122. **Which biomes CS-104 tags temperate (agent default 2026-12-11, built, unconfirmed).** Built as: the 24
@@ -278,4 +279,27 @@ master hat 0.5% (`kubejs/data/creativeelements/kubejs/witch_hats.js`). No crafti
 the mod); old worlds' Witch Mobility hats load as the new ones (`swaps/witch_hats.json`). Row `temperature #81`.
 - a: as built (rec)
 - b: other odds or tables (name them)
+- Answer:
+
+CS-149. **Pack icicle weapon numbers (agent default 2026-12-11, built, unconfirmed).** The ruling gives +2.5 attack
+damage and 8 durability; attack speed is -2.0 (the Sharp Icicle's, knife-like; 3.5 damage at speed 2). A used-up icicle
+breaks one off the stack (damage is per stack, so a damaged stack does not merge with fresh icicles). "40% of
+Frostbitten": the ice ball roll (25%) comes first, so Frostbitten Backport's `icicleChance` is 0.5333 in the pack
+(0.75 x 0.5333 = 40% of all). Frostbitten Backport alone keeps its Sharp Icicle (new key `icicleItem`); the pack points
+it at Immersive Weathering's icicle and merges Sharp Icicle stacks into it. Strays: only those passing a natural spawn
+check roll (5%). Row `temperature #85`.
+- a: as built (rec)
+- b: other speed or chance (name them)
+- Answer:
+
+CS-150. **Pillager and witch cold gear (agent default 2026-12-11, built, unconfirmed).** Only in cold climates (the same
+test as villagers' leather); every cloth slot is worn (no rolls), each drops at the vanilla 8.5%. Slots and dye colors
+are the median of the vanilla texture region: pillager boots #4F2B19, chestplate #391E1E, leggings #1E2A2A; vindicator
+chestplate #3B3734, leggings #255557 (no boots: its legs are trousers to the ground); evoker and illusioner Immersive
+Armors robe chestplate and leggings (undyed); witch boots, chestplate, leggings #30174D (its robe). "Standard pillager
+types" read as vanilla pillager and vindicator; modded illagers get nothing. Hot biomes give raiders nothing new.
+Illager and witch models have no armor layer, so none of it is drawn. Renders for the owner: CS-121 (now client check
+CSW-98). Row `temperature #80`.
+- a: as built (rec)
+- b: other slots, colors or biomes (name them)
 - Answer:
