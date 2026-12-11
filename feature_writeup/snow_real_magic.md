@@ -31,7 +31,7 @@ snow tweak integrate with Immersive Weathering, melting and the other mods that 
 | Upstream and interplay bugs B1 to B7 | 3.3 | 1 blocker, 6 others |
 | Fold-in steps | 4, 4b | part A built 2026-11-25 (steps 1 to 9, 13; config step 10 written as a plan until the first boot); part B (scoops, overlay, WTHIT name, blizzards, salt, look toggle) open |
 | Decisions D1 to D14 | 5, 5b | answered 2026-11-24 (R1 to R19) |
-| Tests SRM-01 to SRM-38 | 8 | drafted; SRM-33 to SRM-38 for the snow rules (plan_cold_sweat.md section 6) |
+| Tests SRM-01 to SRM-44 | 8 | drafted; SRM-33 to SRM-38 for the snow rules (plan_cold_sweat.md section 6); SRM-40 to SRM-44 for snowlogged partial blocks (`mod-integration #163`) |
 
 - Dependencies: Kiwi 8 (already in `mods/` for Per-Dimension Game Rules), Forge 43.2+. Optional: Jade (not in the pack;
   WTHIT is), Rubidium (in the pack: SRM's two Rubidium renderer mixins apply), Serene Seasons (in the pack: SRM's
@@ -365,6 +365,30 @@ Defaults taken where the rulings are silent:
 - Salt: storm piling and falling snow landing on salt are stopped too (B3, beyond the step 11 list).
 - R12: no `[wthit]` toggle for the name.
 
+## 4d. Snowlogged partial blocks (built 2026-12-11, `mod-integration #163`)
+
+Ruling CS-39 with the readings CS-161 and CS-162 (plan_cold_sweat_decisions.md). Creative Elements
+`compat/SrmHeldSnow` holds the rules; every SRM type stays in its `Impl`.
+
+- **Count.** SRM's snow-holding `fence`, `fence2`, `fence_gate`, `wall` hold 1 to 8 layers around the base, `slab` 1 to
+  4 on the slab's top half, `stairs` their 1-layer cap. The count is an int on `SnowBlockEntity.Options`
+  (`mixin/SrmLookOptionsMixin`, beside the R19 look flag), saved and sent to clients under `CreativeElementsLayers`
+  by `mixin/SrmLookSaveMixin`; 0 means SRM's own one layer where snow can lie (`options.renderBottom`).
+- **Shapes and look.** `mixin/SrmHeldLayersMixin` adds `layers()` and `onShovel()` to the four classes (fence covers
+  `fence2`); SRM's collision, outline, occlusion and chunk render read `layers()` through `getSnowState`, so they draw
+  and collide as a vanilla snow layer of that height. No new model or texture. The slab's fixed shapes are answered by
+  `mixin/SrmSlabShapeMixin`.
+- **Snow in and out.** `Hooks.placeLayersOn` (storm piling, snowfall, falling snow) adds to the count and spills the
+  rest onto the cell above; `Hooks.canSnowSurvive` lets snow lie on a full one; a fence SRM converts takes all the
+  layers at once. Random-tick melting, the storm melt, the 2-layer shovel scoop and the sneak hand scoop take one layer
+  at a time. `surface/SnowPiles` counts these blocks as pile cells (a slab's snow from the block floor, 4 more);
+  `SrmSnowfall` rests a column under a fence on the block below it.
+- **Breaking** (`BlockEvent.BreakEvent`): a shovel, or any tool or the hand at 5 to 8 layers, mines the snow (the bare
+  block stays, the snow drops as a snow layer of that height to that tool); otherwise the block breaks with its drops
+  and the snow stays as a plain snow layer where one can lie.
+- **Not covered.** Walk-through and sinking apply to plain snow layers only; deeper stairs snow needs a stairs-shaped
+  snow model (CS-161 option b).
+
 ## 5. Decisions for the owner
 
 | # | Question | Recommendation | Default if not answered |
@@ -502,6 +526,24 @@ Still waiting for the first boot: `config/snowrealmagic-common.toml` and `-clien
 - [ ] **SRM-38 Snow drops (SN-18, SN-H14):** 8 layers mined with Silk Touch drop 8 snow layers; a layer broken by hand drops nothing and one broken with a shovel drops 1 snowball (vanilla; crouch-collecting still gives one by hand, CS-110). (`mod-integration #64`)
 - [ ] **SRM-39 Freezing fan snow (CS-44, CS-157):** a Create: Dreams & Desires freezing fan on 64 snow layers -> about 8 snow
   blocks, the rest used up (1 in 8 per layer); 16 snowballs -> 16 layers; JEI shows the layer recipe at 12.5%. (`mod-integration #165`)
+
+**Snowlogged partial blocks built 2026-12-11 (CS-39, CS-161, CS-162; Creative Elements `SrmHeldSnow`)**
+- [ ] **SRM-40 Layers in fences (CS-39, CS-161):** snowy plains, an oak fence line, a cobblestone wall and an oak fence
+  gate on grass, `/gamerule randomTickSpeed 100`, `/weather thunder` -> each turns snowy and its snow rises around the
+  post layer by layer to 8; F3 on the column and the pile counts include it (snow then piles on top of the buried
+  fence); walking on it stands at the snow height. After the storm it melts back to the natural height one layer at a
+  time; a save and reload keeps every count. (`mod-integration #163`)
+- [ ] **SRM-41 Slab and stairs (CS-161):** the same storm on a bottom oak slab and oak stairs -> the slab's snow rises on
+  its top half to 4 layers (the block top), then snow lies on it; the stairs keep their one-layer snow cap. (`mod-integration #163`)
+- [ ] **SRM-42 Breaking (CS-39, CS-162):** a fence holding 3 layers: an axe breaks the fence (a fence drops), a 3-layer
+  snow layer stays; a fence holding 6 layers: the axe mines the snow, the bare fence stays; a shovel on a 3-layer fence
+  mines the snow (snowballs as for a 3-layer snow layer), the fence stays. Creative mode: the same, no drops. (`mod-integration #163`)
+- [ ] **SRM-43 Scoop and crouch-collect (CS-162):** a fence holding 5 layers: right-click with a shovel -> 3 layers
+  left, 2 snowballs; sneak and right-click with an empty hand -> 2 layers left, a snowball in the hand; repeat until the
+  fence is bare. (`mod-integration #163`)
+- [ ] **SRM-44 Look (client, CS-161):** fences, a wall and a gate holding 1, 4 and 8 layers and a slab holding 2 and 4
+  -> each draws a plain snow layer of that height (vanilla snow texture) around the post or on the slab, no gaps or
+  z-fighting; a second client joining sees the same heights. Screenshot each. (`mod-integration #163`)
 
 ## 9. History
 

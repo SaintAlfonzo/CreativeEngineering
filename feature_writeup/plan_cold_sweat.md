@@ -1233,4 +1233,10 @@ Delight `creative-split #6` (Creative Delight built, not installed), Rare Ice ho
 confirm; script only) built. Left: `mod-integration #163` analysed, not built (its row log has the path through SRM's
 `SnowCoveredBlockEntity` and `SnowVariant.layers()`; needs client model work, a plan part of its own), `creative-split
 #5` held (CS-34: another session's item physics files are still uncommitted in the working tree). Plan finish
-(writeup, test list pass, changelog bullet) waits on those two.
+(writeup, test list pass, changelog bullet) waits on those two. R7 part 4 (sixteenth agent): `mod-integration #163` built
+(Creative Elements `compat/SrmHeldSnow`, built, not installed): Snow! Real Magic's fences, gates and walls hold 1 to 8
+layers, its slab 1 to 4 on the slab's top half, its stairs their 1-layer cap (CS-161); the count lives on SRM's block
+entity options beside the R19 look flag; SRM's own `layers()` answers it, so its collision and its render (a vanilla
+snow layer model of that height) follow with no new model or art; piles, storm snow, snowfall and the storm melt
+count it; breaking and scooping by CS-162. Tests SRM-40 to SRM-44. R7 done; left: `creative-split #5` held (CS-34),
+then the plan finish.

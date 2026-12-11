@@ -12,9 +12,12 @@ for it by name. Upstream bugs are fixed. Cold Sweat is mostly a mechanic (body t
 Filling those tables for pack content (armor insulation, food temperatures, heat-source blocks) is configuration of the
 mod's own mechanic, but it is still a choice, so each table is a decision in section 5 and not a default.
 
-**Status (2026-12-06):** the integration is built (plan phases 0 to 7, [plan_cold_sweat.md](plan_cold_sweat.md) section 1). The
-sections below are the original report and its test list; the code that replaces Cold Sweat's temperature rules is
-described in [creative_elements.md](creative_elements.md), and its history is in section 9.
+**Status (2026-12-11):** the integration is built (plan phases 0 to 7, [plan_cold_sweat.md](plan_cold_sweat.md) section 1),
+and so is the rework of plan sections 9 to 11 (phases R1 to R8 and the loot update, plan section 12), except
+`creative-split #5` (held, CS-34) and owner art (plan section 12 lists it). The sections below are the original report
+and its test list; the code that replaces Cold Sweat's temperature rules is described in
+[creative_elements.md](creative_elements.md), the snow rules in [snow_real_magic.md](snow_real_magic.md), and the
+history is in section 9.
 
 ## 0. At a glance
 
@@ -25,7 +28,7 @@ described in [creative_elements.md](creative_elements.md), and its history is in
 | Overlap: 2 duplicate items (goat fur, hoglin hide), 1 parallel armor line (Wardrobe), seasons, water freezing, ice melting, ice drops, sleep, mob drops and spawns | section 2 | read |
 | Fold-in, 18 steps | section 4 | planned |
 | Decisions D1-D14 | section 5 | moved to the plan |
-| Tests CSW-01 to CSW-66 | section 8 | drafted; all phases built 2026-12-06, rows at Testing |
+| Tests CSW-01 to CSW-102 | section 8 | drafted; phases 0 to 7 built 2026-12-06, rework R1 to R8 built 2026-12-11, rows at Testing; snow tests SRM-33 to SRM-44 in snow_real_magic.md |
 
 - **Jar:** `ColdSweat-2.4.5.jar`, 1456 files, in `disabledmods/` since 2026-11-13. Never loaded in this instance: no
   `config/coldsweat/`, no log lines.
@@ -738,3 +741,8 @@ Cold Sweat's Ice Resistance snowflake and vanilla's Fire Resistance flame; no bu
   event-driven level effects shown only by the pack's widget, Thermoweave names, no chameleon, silk 6 string -> 2, Spicy
   and Heat Immunity: rows `temperature #57`, `#52`, `#53`, `#61`, `#62`, `#89`, `#71`; CSW-75 to CSW-80 added; headless
   CSW-H25 to H27.
+- 2026-12-11: rework finished (plan_cold_sweat.md section 12, phases R1 to R8 and the loot update; status per row,
+  decisions CS-122 to CS-162 in plan_cold_sweat_decisions.md). Last part: Snow! Real Magic's fences, gates and walls
+  hold 1 to 8 snow layers, its slab 1 to 4 and its stairs their 1-layer cap (Creative Elements `compat/SrmHeldSnow`,
+  `mod-integration #163`, CS-161, CS-162; SRM-40 to SRM-44). Changelog: family Temperature and Snow. Held:
+  `creative-split #5` (CS-34).
