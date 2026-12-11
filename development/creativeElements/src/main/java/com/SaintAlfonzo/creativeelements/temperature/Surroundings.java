@@ -51,9 +51,12 @@ public final class Surroundings {
 			}
 		}
 		// 5: sources (water: those under it heat it through blocks)
+		double before = s;
 		s = ClothingRules.radiant(s, BlockHeat.forPlayer(player, water ? player.blockPosition() : eyes, s, water), worn, p);
+		// drying reads only the sources with no wall in between (CS-68, row temperature #72)
+		double dry = ClothingRules.radiant(before, BlockHeat.dryingForPlayer(player, before), worn, p);
 		// wetness (2.9), then held waterskins
-		s = ClothingRules.prismarine(s, Wetness.second(player, s, p, h), worn, p);
+		s = ClothingRules.prismarine(s, Wetness.second(player, s, dry, p, h), worn, p);
 		Held hook = held;
 		if (hook != null) {
 			double[] waters = new double[10];

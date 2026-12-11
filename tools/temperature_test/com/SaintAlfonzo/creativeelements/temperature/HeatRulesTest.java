@@ -21,6 +21,10 @@ public final class HeatRulesTest {
 		skins();
 		soul();
 		kegs();
+		walledDrying();
+		machines();
+		heatedWater();
+		supercooled();
 		System.out.println(fails == 0 ? "ALL " + oks + " OK" : fails + " FAILED");
 		System.exit(fails == 0 ? 0 : 1);
 	}
@@ -126,6 +130,68 @@ public final class HeatRulesTest {
 		near("speed at comfortable's middle", 1.0, HeatRules.kegSpeed(50, P, H));
 		near("speed at comfortable's cold edge", 0.75, HeatRules.kegSpeed(40, P, H));
 		eq("warmer in a step is faster", true, HeatRules.kegSpeed(74, P, H) > HeatRules.kegSpeed(61, P, H));
+	}
+
+	// CSW-H29: a walled source warms (halved per wall) but does not dry (CS-68, row temperature #72)
+	static void walledDrying() {
+		double[] t = {82.5, 82.5}, w = {HeatRules.weight(2, 1, false, H), HeatRules.weight(2, 0, false, H)};
+		boolean[] open = {false, true};
+		double[] dw = HeatRules.openOnly(w, open, 2);
+		near("walled weight dropped", 0, dw[0]);
+		near("open weight kept", w[1], dw[1]);
+		double warm = HeatRules.applySources(32.5, new double[] {82.5}, new double[] {w[0]}, 1, false, false, P, H);
+		double dry = HeatRules.applySources(32.5, new double[] {82.5}, HeatRules.openOnly(new double[] {w[0]}, new boolean[] {false}, 1), 1, false, false, P, H);
+		eq("walled source still warms", true, warm > 32.5);
+		near("walled source dries as nothing", 32.5, dry);
+		near("same drying speed as no source", HeatRules.dryPerSecond(32.5, false, false, H), HeatRules.dryPerSecond(dry, false, false, H));
+	}
+
+	// CSW-H30: PneumaticCraft kelvin through the display mapping (CS-68 machines, row temperature #91)
+	static void machines() {
+		near("273.15 K = 0 C = 25", 25, HeatRules.kelvinToScale(273.15, P));
+		near("293.15 K = 20 C = 50", 50, HeatRules.kelvinToScale(293.15, P));
+		near("hot pipe clamps to 100", 100, HeatRules.kelvinToScale(800, P));
+		near("vortex cold side clamps to 0", 0, HeatRules.kelvinToScale(200, P));
+	}
+
+	// CSW-H31: heated water (CS-74, row temperature #77); a grid of water over stone with magma and lava cells
+	static void heatedWater() {
+		java.util.Map<String, Character> cells = new java.util.HashMap<>();
+		HeatRules.WaterGrid g = new HeatRules.WaterGrid() {
+			char at(int x, int y, int z) {
+				Character c = cells.get(x + "," + y + "," + z);
+				if (c != null) return c;
+				return y >= 0 ? 'w' : 's'; // water from y0 up, stone below
+			}
+			public boolean water(int x, int y, int z) { return at(x, y, z) == 'w'; }
+			public boolean magma(int x, int y, int z) { return at(x, y, z) == 'm'; }
+			public boolean lava(int x, int y, int z) { return at(x, y, z) == 'l'; }
+			public boolean solid(int x, int y, int z) { return at(x, y, z) == 's'; }
+		};
+		eq("plain water", 0, HeatRules.heatedWater(g, 0, 5, 0));
+		cells.put("0,0,0", 'm'); // a magma block in the water at the origin
+		eq("touching magma burns", 3, HeatRules.heatedWater(g, 1, 0, 0));
+		eq("1 from burning is hot", 2, HeatRules.heatedWater(g, 2, 0, 0));
+		eq("1 from hot is warm", 1, HeatRules.heatedWater(g, 3, 0, 0));
+		eq("2 from hot is warm", 1, HeatRules.heatedWater(g, 4, 0, 0));
+		eq("3 from hot is not heated", 0, HeatRules.heatedWater(g, 5, 0, 0));
+		cells.clear();
+		cells.put("20,-2,0", 'l'); // lava 2 below the water's floor: 1 solid block between (y -1)
+		eq("1 block over lava is hot", 2, HeatRules.heatedWater(g, 20, 0, 0));
+		cells.put("40,-4,0", 'm'); // 3 solid blocks between
+		eq("3 blocks over magma is warm", 1, HeatRules.heatedWater(g, 40, 0, 0));
+		cells.put("60,-5,0", 'l'); // 4 solid blocks between
+		eq("4 blocks over lava is not heated", 0, HeatRules.heatedWater(g, 60, 0, 0));
+		near("burning step", 95, HeatRules.heatedWaterTemp(3, P));
+		near("warm step", 67.5, HeatRules.heatedWaterTemp(1, P));
+	}
+
+	// CSW-H33: supercooled water is below 0 C (11.7, row temperature #88)
+	static void supercooled() {
+		eq("24.9 (just under 0 C) supercooled", true, HeatRules.supercooled(24.9, P));
+		eq("25 (0 C) not", false, HeatRules.supercooled(25, P));
+		eq("fridge water 17.5 supercooled", true, HeatRules.supercooled(17.5, P));
+		near("fridge water round trip", 17.5, HeatRules.skinWater(HeatRules.skinColdSweat(17.5), true, H));
 	}
 
 	static void eq(String what, Object want, Object got) {

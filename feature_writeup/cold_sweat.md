@@ -608,6 +608,27 @@ Cold Sweat's Ice Resistance snowflake and vanilla's Fire Resistance flame; no bu
   (`temperature #65`, `#66`, CS-48, CS-49)
 - [ ] **CSW-82 Ice marsh:** Terralith ice marsh -> the Serene Seasons HUD shows the season (not "Frozen"), it rains in
   summer, and snow builds to 3 to 6 layers in winter (not 12 to 18). (`temperature #63`, CS-119)
+- [ ] **CSW-83 Walls stop drying:** soaked, stand 2 blocks from a lit furnace with a stone wall between -> `/elementstemp`
+  still shows the furnace's pull (halved) but wetness falls at the speed of the room without it; remove the wall ->
+  it dries faster. (`temperature #72`, CS-68)
+- [ ] **CSW-84 Machine heat:** beside a formed, running Immersive Engineering coke oven -> pulled toward 75, blast furnace
+  82.5, a running arc furnace 90 (nothing while idle or unformed); a PneumaticCraft vortex tube running -> its cold or
+  hot side, whichever is further from ambient, pulls toward its own temperature; a heat sink at ambient does nothing; a
+  lit Creative Delight oven, Quark or keypad furnace -> 75. (`temperature #91`, CS-68, CS-139)
+- [ ] **CSW-85 Soul fire:** step into soul fire -> never set burning (no fire left after stepping out), a lowered blue
+  soul fire overlay in first person instead of the fire overlay, damage reads as a hot floor ("discovered the floor
+  was lava"), Fire Resistance or Heat Immunity stops it; the body still cools toward warm. (`temperature #73`, CS-70,
+  CS-140)
+- [ ] **CSW-86 Heated water:** swim beside a magma block -> `/elementstemp` water burning; one block further hot, 2 to 3
+  further warm; water with 1 stone block over lava hot, 2 to 3 blocks warm, 4 not heated; a cod in the burning water
+  gets hot or burning effects. (`temperature #77`, CS-74)
+- [ ] **CSW-87 Sticky fluids:** stand with the feet in a sticky fluid (honey) at comfortable -> `/elementstemp` target as
+  with slime leggings and boots worn; swim in it (eyes under) -> as a full slime set; with a full slime set worn it
+  adds nothing; step out -> back to normal. No recolored dripping overlay yet (owner art). (`temperature #74`, CS-71)
+- [ ] **CSW-88 Supercooled water:** a waterskin filled with water below 0 C (frozen biome) -> tooltip "Supercooled: ...";
+  put a normal waterskin in a Cooking for Blockheads fridge, open it, wait 5 minutes, open it again -> the skin reads
+  supercooled; drink it below warm -> Freezing 10 s and soaked with freezing water; drink one at warm body -> soaked,
+  no Freezing. (`temperature #88`, CS-141)
 
 ## 9. History
 

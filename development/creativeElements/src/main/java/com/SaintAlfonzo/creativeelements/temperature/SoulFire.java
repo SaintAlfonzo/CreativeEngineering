@@ -20,7 +20,8 @@ import net.minecraftforge.event.entity.player.ItemTooltipEvent;
 /**
  * Soul flames (plan_cold_sweat.md 2.11, 3.9 CSD-2; rows temperature #16, #36). As sources they pull the surroundings
  * within reach toward warm from both sides ({@link BlockHeat}, value "soul"). Soul fire burns backwards: it never sets
- * anything on fire; a player in it takes its fire damage as cold and cools {@code soulCoolPerSecond} a second, never
+ * anything on fire (never keeps a player burning, CS-70); a player in it takes heat damage as from a warm block
+ * (HOT_FLOOR, row temperature #73), shows a soul fire overlay (client/SoulFireOverlay), and cools {@code soulCoolPerSecond} a second, never
  * below warm ({@link HeatRules#soulCool}). Items that place a soul flame get an "Endothermic" tooltip.
  */
 public final class SoulFire {
@@ -37,7 +38,8 @@ public final class SoulFire {
 		}
 		entity.clearFire();
 		if (level.isClientSide) return true;
-		if (!entity.fireImmune()) entity.hurt(DamageSource.FREEZE, 2.0F);
+		// heat damage, a warm block (CS-70, row temperature #73): fire resistance and Heat Immunity stop it
+		if (!entity.fireImmune()) entity.hurt(DamageSource.HOT_FLOOR, 2.0F);
 		if (entity instanceof Player player && WorldTemperature.enabled() && entity.tickCount % 20 == 0) {
 			double body = BodyTemperature.get(player);
 			double next = HeatRules.soulCool(body, ElementsConfig.TEMPERATURE.heat.soulCoolPerSecond(), BlockHeat.heat());

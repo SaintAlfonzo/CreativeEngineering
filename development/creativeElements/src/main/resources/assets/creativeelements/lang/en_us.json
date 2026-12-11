@@ -103,6 +103,7 @@
   "block.creativeelements.heat_treated_glass": "Heat-Treated Glass",
   "effect.creativeelements.sticky": "Sticky",
   "effect.creativeelements.sticky.description": "Covered in something sweet and sticky: slower, with lower jumps, until water washes it off.",
+  "tooltip.creativeelements.supercooled": "Supercooled: this fluid is below its freezing point, smooth undisturbed conditions have prevented ice crystals from forming",
   "tooltip.creativeelements.endothermic": "Endothermic: pulls the air nearby toward warm, cooling hot places and warming cold ones",
   "creativeelements.wthit.block_heat": "Heat: %s",
   "creativeelements.wthit.block_heat.value": "%s (%s)",

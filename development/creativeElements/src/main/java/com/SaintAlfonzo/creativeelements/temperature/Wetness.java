@@ -119,10 +119,10 @@ public final class Wetness {
 	// ── once a second (from BodyTemperature) ────────────────────────────
 
 	/**
-	 * Soak, dry or stay; {@code surroundings} is the temperature before wetness (drying speed). Returns the
-	 * surroundings with wetness applied.
+	 * Soak, dry or stay; {@code surroundings} is the temperature before wetness, {@code drying} the same with only the
+	 * sources that have no wall in between (drying speed, CS-68). Returns the surroundings with wetness applied.
 	 */
-	static double second(ServerPlayer player, double surroundings, TempParams p, HeatParams h) {
+	static double second(ServerPlayer player, double surroundings, double drying, TempParams p, HeatParams h) {
 		if (!enabled()) {
 			if (player.getPersistentData().contains(WET)) set(player, 0, 0);
 			return surroundings;
@@ -143,7 +143,7 @@ public final class Wetness {
 			wet = next;
 			clearSticky(player);
 		} else if (wet > 0) {
-			wet = Math.max(0, wet - HeatRules.dryPerSecond(surroundings, nether, end, h));
+			wet = Math.max(0, wet - HeatRules.dryPerSecond(drying, nether, end, h));
 		}
 		if (diving(player)) wet = 0;
 		set(player, wet, temp);
@@ -160,6 +160,26 @@ public final class Wetness {
 		if (!feet.isEmpty() && FluidHeat.sticky(feet.getType())) return true;
 		FluidState eyes = level.getFluidState(new BlockPos(player.getEyePosition()));
 		return !eyes.isEmpty() && FluidHeat.sticky(eyes.getType());
+	}
+
+	/**
+	 * Sticky fluid contact (CS-71, row temperature #74): 2 with the eyes in one (swimming), 1 with the feet in one or
+	 * standing on one (the block under the feet), 0 none.
+	 */
+	public static int stickyContact(LivingEntity entity) {
+		try {
+			Level level = entity.level;
+			FluidState eyes = level.getFluidState(new BlockPos(entity.getEyePosition()));
+			if (!eyes.isEmpty() && FluidHeat.sticky(eyes.getType())) return 2;
+			BlockPos feet = entity.blockPosition();
+			FluidState f = level.getFluidState(feet);
+			if (!f.isEmpty() && FluidHeat.sticky(f.getType())) return 1;
+			FluidState under = level.getFluidState(feet.below());
+			if (!under.isEmpty() && FluidHeat.sticky(under.getType()) && entity.isOnGround()) return 1;
+		} catch (RuntimeException notReady) {
+			return 0;
+		}
+		return 0;
 	}
 
 	private static void clearSticky(LivingEntity entity) {

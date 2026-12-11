@@ -174,8 +174,35 @@ public final class ClothingRules {
 	 */
 	public static double target(double world, Family[] slots, boolean fullFelsic, double coldLv, double heatLv,
 			double immune, boolean warmth, boolean frigidness, TempParams p) {
+		return target(world, slots, fullFelsic, coldLv, heatLv, immune, warmth, frigidness, 0, p);
+	}
+
+	/**
+	 * Sticky fluids (CS-71, row temperature #74): the slime share a sticky fluid gives, 0 none, 1 touching or walking on
+	 * one (slime leggings and boots), 2 swimming in one (the full slime set).
+	 */
+	public static double stickyShare(int contact, TempParams p) {
+		if (contact <= 0) return 0;
+		if (contact >= 2) return 1;
+		return p.slotShares.length < 4 ? 0.5 : p.slotShares[2] + p.slotShares[3];
+	}
+
+	/**
+	 * The slime effect a sticky fluid adds on top of the worn slime pieces, together never more than a full set
+	 * (CS-71): the same warming as slime armor of that share.
+	 */
+	public static double sticky(double t, double x, Family[] slots, double stickyShare, TempParams p) {
+		double add = Math.min(stickyShare, 1 - share(slots, p, Family.SLIME));
+		if (add <= 0) return t;
+		return up(t, add * slimeLevels(x, p) * p.levelPoints, below(p.edges[5]));
+	}
+
+	/** As {@link #target}, with the slime share of a sticky fluid touched or swum in ({@link #stickyShare}). */
+	public static double target(double world, Family[] slots, boolean fullFelsic, double coldLv, double heatLv,
+			double immune, boolean warmth, boolean frigidness, double stickyShare, TempParams p) {
 		if (share(slots, p, Family.DRAGON) + immune >= 0.999) return TempScale.comfortableCenter(p);
 		double t = armor(world, slots, p);
+		if (!fullSet(slots, Family.DRAGON)) t = sticky(t, world, slots, stickyShare, p);
 		if (immune > 0) t = pull(t, immune * p.epicLevels * p.levelPoints, TempScale.comfortableCenter(p));
 		t = insulate(t, coldLv, heatLv, p);
 		t = thermal(t, warmth, frigidness, p);

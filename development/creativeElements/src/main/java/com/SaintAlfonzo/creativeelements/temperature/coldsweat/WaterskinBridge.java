@@ -54,6 +54,7 @@ public final class WaterskinBridge {
 		MinecraftForge.EVENT_BUS.addListener(WaterskinBridge::onPlayerTick);
 		Surroundings.held = WaterskinBridge::held;
 		Wetness.dryHook = player -> Temperature.removeModifiers(player, Temperature.Trait.WORLD, m -> m instanceof WaterTempModifier);
+		Supercooled.register(); // after onFinish, so its freezing soak is the last (row temperature #88)
 	}
 
 	/** The water a filled waterskin holds, 0 to 100. */
