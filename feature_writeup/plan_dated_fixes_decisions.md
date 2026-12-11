@@ -76,6 +76,14 @@ DF33 to DF35 answered 2026-12-10 (section 4.23 of the plan). Since then, from th
   have a save swap (DF42's kept wood), inert for the boards while they register; the boards stay craftable (river,
   rubber and spirit boards are already merged into Handcrafted oak by `removed_woods.js`). Rec: keep. Alt: cut the
   seven boards too (list them as cut ids in `tools/gen_block_cuts.py`; the swap then moves saved boards).
+- **DF48** Survivors the current jars do not register, and save dummies (`performance-and-server #45`, perf.md 11.4,
+  r1211w2 PF-44/PF-123). Vinery cherry has no Another Furniture drawer or Farmer's Delight cabinet in the current jars,
+  so DF42's cherry targets for those were dead. Default built: the next kept wood in DF42's order that registers the
+  block, Quark azalea (rose drawer -> azalea drawer; rose and rubberwood cabinets -> azalea cabinet); the lint now
+  rejects survivors that are cut, unregistered or on a cut set. Ids a save holds as Forge dummies (the Domum
+  Ornamentum cactus ids in `Workspace`) are taken off the save's dummied list when a swap list moves them, so they swap
+  like any missing id; ids listed only as removed keep their dummy. Alt: a block of the base mod (another color or
+  oak) for the drawer and cabinets, at the cost of the Every Compat block entity type.
 
 ## For you to do
 
