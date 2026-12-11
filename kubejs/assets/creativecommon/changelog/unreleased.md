@@ -97,3 +97,19 @@
   - Deep snow: storms pile up to about 32 layers [8], depth slows you, falling in and climbing out take time, unprotected players freeze; 8 layers stay snow layers that look and read like a snow block [became a snow block]; layers can sit on ice.
   - Snow drifts and frozen corpses with cold equipment generate in snowy biomes.
   - From Minecraft 26.4: Frostbitten, Freezing, ice balls, icicles, snow and ice brick sets, ice crystals; crystals and crevasses in ice caves.
+
+## Food and Farming Fixes <!-- icon: minecraft:cooked_beef -->
+
+- **Fixed:** Food, farming and cooking corrections:
+  - Campfires no longer burn their own cooked output.
+  - Canned sushi (rice rolls) is removed; sushi cannot be canned.
+  - Ghast tentacles and their recipes are removed from Hostile Delight; Hostile Delight items have new names.
+  - Seasoned food shows the overlay of the last seasoning added; a setting switches it to the first. Six flavors use the salt overlay.
+  - An empty hand takes back a placed Display Delight dish. Crouch-click picks up any placed dish even with a full hand, a full feast, a full cake or pie, placed piles, coaster drinks and unripe cheese wheels.
+  - A lone grape stem takes seeds, and planted grapes grow leaves. The last grape juice returns its bottle.
+  - Kegs read heat and cold blocks with body temperature on.
+  - Dyed camera bags wash in a water cauldron.
+  - The manasteel hoe tills 3x3 [4x4].
+  - The golden goose egg skips a torch, flower or rail cell.
+  - Quark cut vines stay on walls.
+  - Terralith crystal caves, desert caves, ice caves and mountain steppe get wild crops.
