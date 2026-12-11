@@ -6,7 +6,7 @@
   "plugin": "com.SaintAlfonzo.creativeelements.compat.ElementsMixinPlugin",
   "mixins": [
     "WaterFreezeBlockStateMixin",
-    "WaterFreezeChunkMixin",
+    "WaterRandomTickMixin",
     "FrozenOceanPatchMixin",
     "MobJumpMixin",
     "CreeperKnockbackMixin",
