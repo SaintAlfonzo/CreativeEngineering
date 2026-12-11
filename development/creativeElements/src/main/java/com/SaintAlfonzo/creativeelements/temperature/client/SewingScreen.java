@@ -13,7 +13,7 @@ import net.minecraft.world.entity.player.Inventory;
 
 /**
  * The sewing table screen (row temperature #56): Cold Sweat's own sewing_gui background, read from its jar (no new
- * texture, owner 2026-12-08); slots and flow are {@link SewingMenu}.
+ * texture); slots and flow are {@link SewingMenu}.
  */
 public class SewingScreen extends AbstractContainerScreen<SewingMenu> {
 

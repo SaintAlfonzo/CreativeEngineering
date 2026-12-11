@@ -8,7 +8,7 @@ package com.SaintAlfonzo.creativeelements.temperature;
  * The temperature is the steady one at the block (biome, season, height or underground; no weather or time of day, so
  * nothing flips between day and night), with heat sources. Two edges by place: water with sky access freezes at
  * {@code openAt} (cold) or colder, covered water at {@code coveredAt} (freezing) or colder; ice in the same place thaws
- * above the same edge (ruling CS-79 to CS-81, owner 2026-12-10).
+ * above the same edge (ruling CS-79 to CS-81).
  */
 public final class FreezeRules {
 

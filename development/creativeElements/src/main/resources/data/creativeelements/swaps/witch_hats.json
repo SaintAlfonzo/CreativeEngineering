@@ -1,9 +1,9 @@
 {
-  "_comment": "Witch Mobility left the pack 2026-12-10; its four witch hats are ported into Creative Elements (row temperature #81, plan_cold_sweat.md 11.4, CS-75). Old worlds load the witchmobility hats as these. Never prune.",
-  "replaces": {
-    "creativeelements:apprentice_witch_hat": ["witchmobility:apprentice_witch_hat"],
-    "creativeelements:gold_witch_hat": ["witchmobility:gold_witch_hat"],
-    "creativeelements:amethyst_witch_hat": ["witchmobility:amethyst_witch_hat"],
-    "creativeelements:diamond_witch_hat": ["witchmobility:diamond_witch_hat"]
-  }
+	"_comment": "Witch Mobility left the pack 2026-12-10; its four witch hats are ported into Creative Elements (row temperature #81, plan_cold_sweat.md 11.4, CS-75). Old worlds load the witchmobility hats as these. Never prune.",
+	"replaces": {
+		"creativeelements:apprentice_witch_hat": ["witchmobility:apprentice_witch_hat"],
+		"creativeelements:gold_witch_hat": ["witchmobility:gold_witch_hat"],
+		"creativeelements:amethyst_witch_hat": ["witchmobility:amethyst_witch_hat"],
+		"creativeelements:diamond_witch_hat": ["witchmobility:diamond_witch_hat"]
+	}
 }
