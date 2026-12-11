@@ -1201,4 +1201,8 @@ the 15 s / 3 s reading interval (`#83`) built (CS-144 to CS-146); `#48` was a te
 Backport (`creative-split #7`; the `#82` hot skeleton hook is live); witch hats in Creative Elements
 (`#81`, CS-147, CS-148; Creative Common rebuild for the dict keys). R5 part 3 (eleventh agent): the pack icicle as
 a weapon, Sharp Icicle merged into it, Frostbitten and stray icicles (`#85`, CS-149), pillager, illager and witch cold
-gear (`#80`, CS-150; the CS-121 render is client check CSW-98) built; R5 done. Next: R6.
+gear (`#80`, CS-150; the CS-121 render is client check CSW-98) built; R5 done. R6 part 1 (eleventh
+agent): the 26.4 effect named Frost in the pack (`#86`, pack lang in `namechanges.js`) built. Next: `#84` (freezing on
+water random ticks: needs a mixin making source water random-tick, then `Freezing` drops the ice-face spread and the
+chunk look; open water freezes at cold 25, covered at freezing 10, ice touching water thaws above each), then `#87`,
+`biomes #26`, `creative-split #8`.
