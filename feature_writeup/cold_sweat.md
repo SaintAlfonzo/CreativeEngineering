@@ -686,6 +686,9 @@ Cold Sweat's Ice Resistance snowflake and vanilla's Fire Resistance flame; no bu
   leggings dyed 3151693, head empty (or its hat). None of them draw the armor. Kill 30 pillagers -> a dyed piece now
   and then (8.5% a slot). In a plains biome they get nothing. Headless CSW-H38. Client check: each mob beside its dyed
   drops (CS-121, user_checks.md CSW-98). (`temperature #80`, CS-75, CS-150)
+- [ ] **CSW-99 Frost name:** `/effect give @s frostbittenbackport:freezing 10` -> the effect list says "Frost"; JEI
+  search `frost` lists Potion of Frost, Splash and Lingering Potion of Frost and Arrow of Frost; at Freezing body
+  temperature the pack's widget and tooltips still say "Freezing". (`temperature #86`, CS-85)
 
 ## 9. History
 
