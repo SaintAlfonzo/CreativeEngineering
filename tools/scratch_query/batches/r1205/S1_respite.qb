@@ -88,7 +88,7 @@ expect \] S1RSP RSP02POURED$
 > item replace entity rs2 weapon.mainhand with farmersrespite:black_tea 1
 > pbot use rs2 11172 -59 11040 north
 > data merge block 11172 -59 11040 {Inventory:{Size:5,Items:[{Slot:0,id:"farmersdelight:milk_bottle",Count:1b},{Slot:3,id:"minecraft:glass_bottle",Count:1b}]}}
-sleep 22
+sleep 32
 > data get block 11166 -59 11040 Inventory
 expect farmersrespite:strong_black_tea
 > execute if block 11166 -59 11040 farmersrespite:kettle[water_level=1] run say S1RSP RSP02LEVEL1
@@ -99,11 +99,11 @@ expect farmersrespite:long_black_tea
 > pbot remove rs2
 reject (\[cdevtest\] .*(done=0|error=)|Unknown or incomplete command|Incorrect argument for command)
 
-## SQ-RSP-18 | Kettle: a glass bottle in an ingredient slot moves to a leftover slot and the brew still plates; 2 leaves take 10 s for one Black Tea
+## SQ-RSP-18 | Kettle: a glass bottle in an ingredient slot moves to a leftover slot and the brew still plates; 2 leaves take 30 s for one Black Tea
 @family server/blocks/food
 @group A
-@commands water kettles written with bottles in slot 0, and with 2 black tea leaves + a plating bottle; reads at 8 s and 12 s of game time
-@pass RSP-05: no glass bottle left in slot 0, the tea plates from slot 3; RSP-17: `BrewTimeTotal` 200, no tea after 160 ticks, one Black Tea by 240 ticks, `water_level=3`
+@commands water kettles written with bottles in slot 0, and with 2 black tea leaves + a plating bottle; reads at about 27 s and 35 s of game time (kettleBrewTicks 600)
+@pass RSP-05: no glass bottle left in slot 0, the tea plates from slot 3; RSP-17: `BrewTimeTotal` 600 (`creativedelight-common.toml` kettleBrewTicks), no tea after about 540 ticks, one Black Tea by about 700 ticks, `water_level=3`
 @fails KettleTankMixin (ingredient slot filter, brew time) or kettle.js plain tea on water
 @reviewed 2026-12-04
 @from RSP-05 RSP-17
@@ -121,11 +121,11 @@ sleep 1
 > data merge block 11172 -59 11070 {Inventory:{Size:5,Items:[{Slot:0,id:"farmersrespite:black_tea_leaves",Count:2b},{Slot:3,id:"minecraft:glass_bottle",Count:1b}]}}
 sleep 1
 > data get block 11172 -59 11070 BrewTimeTotal
-expect has the following block data: 200$
-sleep 6
+expect has the following block data: 600$
+sleep 25
 > execute if block 11172 -59 11070 farmersrespite:kettle[water_level=4] run say S1RSP RSP17NOTYET
 expect \] S1RSP RSP17NOTYET$
-sleep 5
+sleep 8
 > data get block 11172 -59 11070 Inventory
 expect 11172, -59, 11070 has the following block data: .*farmersrespite:black_tea"
 > execute if block 11172 -59 11070 farmersrespite:kettle[water_level=3] run say S1RSP RSP17LEVEL3
@@ -184,7 +184,7 @@ reject (\[cdevtest\] .*(done=0|error=)|Unknown or incomplete command|Incorrect a
 
 ## SQ-RSP-21 | Wither Roots death: the plain message key, and the player-attacker key after a mob hit
 @group A
-@commands a vulnerable bot stands in Wither Roots until it dies; a second bot is first hit by evoker fangs owned by a NoAI evoker, then dies in the roots
+@commands a vulnerable bot at 8 health walks back and forth along a row of Wither Roots on dirt (the roots hurt only a moving entity, and need dirt below) until it dies; a second bot is first hit by evoker fangs owned by a NoAI evoker, then dies walking in the roots
 @pass RSP-15 server half: the first death prints the witherRoots message ("wasn't careful whi(l)e gardening": the dedicated server reads the jar's lang, the pack's "while" fix is a client resource); the second prints the `.player` variant (raw key `death.attack.farmersrespite.witherRoots.player` or "whilst fighting"); LOOK on a client for the wording
 @fails the Respite wither roots damage source (kill credit) or the `death.attack.farmersrespite.witherRoots.player` lang entry in kubejs/assets/farmersrespite/lang/en_us.json
 @code kubejs/assets/farmersrespite/lang/en_us.json
@@ -195,15 +195,36 @@ pace 0.5
 > forceload add 11160 11128 11191 11159
 sleep 1
 > fill 11160 -61 11128 11191 -61 11159 minecraft:stone
-> setblock 11166 -60 11134 farmersrespite:wither_roots
-> setblock 11176 -60 11134 farmersrespite:wither_roots
+> fill 11163 -61 11134 11179 -61 11134 minecraft:dirt
+> fill 11165 -60 11134 11167 -60 11134 farmersrespite:wither_roots
+> fill 11175 -60 11134 11177 -60 11134 farmersrespite:wither_roots
 > pbot spawn rs6 11166.5 -60 11134.5 minecraft:overworld survival
 sleep 5
 > clear rs6
 > effect clear rs6
 > pbot vulnerable rs6 on
-> cdevtest tickwarp 2400
-waitlog \brs6 wasn't careful whi(l)?e gardening 120
+> effect give rs6 minecraft:instant_damage 1 1
+> pbot moveto rs6 11165 11134
+sleep 2
+> pbot moveto rs6 11167 11134
+sleep 2
+> pbot moveto rs6 11165 11134
+sleep 2
+> pbot moveto rs6 11167 11134
+sleep 2
+> pbot moveto rs6 11165 11134
+sleep 2
+> pbot moveto rs6 11167 11134
+sleep 2
+> pbot moveto rs6 11165 11134
+sleep 2
+> pbot moveto rs6 11167 11134
+sleep 2
+> pbot moveto rs6 11165 11134
+sleep 2
+> pbot moveto rs6 11167 11134
+sleep 2
+waitlog \brs6 wasn't careful whi(l)?e gardening 40
 > pbot remove rs6
 > summon minecraft:evoker 11182.5 -60 11140.5 {NoAI:1b,PersistenceRequired:1b,UUID:[I;5,1205,1,16]}
 > pbot spawn rs7 11176.5 -60 11134.5 minecraft:overworld survival
@@ -211,8 +232,28 @@ sleep 5
 > clear rs7
 > effect clear rs7
 > pbot vulnerable rs7 on
+> effect give rs7 minecraft:instant_damage 1 0
 > summon minecraft:evoker_fangs 11176.5 -60 11134.5 {Owner:[I;5,1205,1,16]}
-> cdevtest tickwarp 2400
+> pbot moveto rs7 11175 11134
+sleep 2
+> pbot moveto rs7 11177 11134
+sleep 2
+> pbot moveto rs7 11175 11134
+sleep 2
+> pbot moveto rs7 11177 11134
+sleep 2
+> pbot moveto rs7 11175 11134
+sleep 2
+> pbot moveto rs7 11177 11134
+sleep 2
+> pbot moveto rs7 11175 11134
+sleep 2
+> pbot moveto rs7 11177 11134
+sleep 2
+> pbot moveto rs7 11175 11134
+sleep 2
+> pbot moveto rs7 11177 11134
+sleep 2
 waitlog \brs7 (wasn't careful .*whilst fighting|death\.attack\.farmersrespite\.witherRoots\.player) 120
 look RSP-15 wording ("wasn't careful while gardening", "... whilst fighting Evoker") on a client: the dedicated server prints the jar's text
 > pbot remove rs7
@@ -223,7 +264,7 @@ reject (\[cdevtest\] .*(done=0|error=)|Unknown or incomplete command|Incorrect a
 @family server/jarsets/food
 @group A
 @commands a kettle placed as `water_level=3` with no tank NBT (as a 2.0 world saved it) on a campfire, restart, then 2 black tea leaves and a bottle
-@pass RSP-16: after the restart `water_level=3`; a Black Tea plates within 240 ticks and the level drops to 2
+@pass RSP-16: after the restart `water_level=3`; a Black Tea plates within 640 ticks (30 s brew) and the level drops to 2
 @fails KettleTankMixin reading an old kettle with no tank NBT
 @reviewed 2026-12-04
 @from RSP-16
@@ -241,7 +282,7 @@ sleep 10
 > execute if block 11166 -59 11166 farmersrespite:kettle[water_level=3] run say S1RSP RSP16KEPT
 waitlog \] S1RSP RSP16KEPT$ 20
 > data merge block 11166 -59 11166 {Inventory:{Size:5,Items:[{Slot:0,id:"farmersrespite:black_tea_leaves",Count:2b},{Slot:3,id:"minecraft:glass_bottle",Count:1b}]}}
-sleep 13
+sleep 32
 > data get block 11166 -59 11166 Inventory
 waitlog 11166, -59, 11166 has the following block data: .*farmersrespite:black_tea" 20
 > execute if block 11166 -59 11166 farmersrespite:kettle[water_level=2] run say S1RSP RSP16BREWED

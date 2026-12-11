@@ -29,6 +29,9 @@ end: the hand-over lists the test ids to run.
 | gear-tuning #3 | Held gear effects at level II only where the effect scales with its amplifier; others level I, docs say so. |
 | watering-and-soil #2 | CQ-RFX-03 uses item_dict's `fertile_soil`. |
 | generators-and-tests #54 | Fix as bugs: SQ-VB-12 (lone stem refuses seeds), SQ-NE-17 (golden egg falls to an item when the first cell holds a torch, flower or rail). Intended: SQ-CORN-09 (villagers do not breed on corn; test changes). SQ-NP-06: the minimum portal interior is 1x2 (walkable); the test checks 1x1 makes none and 1x2 makes one. |
+| tooltips #25 | Glycerol has no Tastes sweet! line: the override was built and then dropped (glycerol is not sugar). Remove the promise from tooltips.md and fixes_compat.md N-02; CQ-TTP-03 checks the line is absent. ui/tooltips #9 keeps its own scope. |
+| food/seasoning #9 | The six flavors without art (ardent_sauce, chorus_sauce, ghost_pepper, glowing_sauce, ice, relish) use the salt seasoning overlay for now. New: a client config picks which seasoning's overlay a seasoned item shows, first or last applied, default last (new row, built in G2). |
+| fungi-delight-port #2 | The doc follows the game's block count (17), unless the 17th is a stray registration: then report it. |
 
 ## 2. Groups
 

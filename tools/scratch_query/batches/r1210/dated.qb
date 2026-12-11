@@ -160,7 +160,7 @@ reject (\[cdevtest\] .*(done=0|error=)|Unknown or incomplete command|Incorrect a
 @group A
 @commands three NoAI geese (lay time 60) on grass, the four cells beside each holding torches, poppies or rails; `tickwarp 200`; then a Golden Egg block set on stone whose stone is removed; `/cdevtest loot` without and with Silk Touch
 @pass every torch, poppy and rail still stands; each goose has one Golden Egg block within 3 blocks and none on its own cell (the test: the decorated spot is skipped, the egg block lands on the next free spot); the set block falls one down; plain loot has gold nuggets and gold ingots and no egg, Silk Touch gives the egg
-@fails egg as an item instead of a block: `GoldenGooseEgg.lay` takes `DropSpot.pickBlock`'s first candidate (a cardinal cell, score 0) and, when that cell is not replaceable (torch, flower, rail), falls back to the item drop instead of trying the next candidate; a decoration replaced: the isReplaceable guard; loot: `loot_tables/blocks/golden_egg.json`. Owner rules after this confirm (SF-D10)
+@fails egg as an item instead of a block: `DropSpot.pickBlock` not skipping cells where `Probe.placeable` is false (torch, flower, rail; fixed 2026-12-10, plan_scratch_fixes_1210 G2); a decoration replaced: the placeable probe or the isReplaceable backstop in `GoldenGooseEgg.lay`; loot: `loot_tables/blocks/golden_egg.json`
 @jars creativedelight
 @code development/creativeDelight/src/main/java/com/SaintAlfonzo/creativedelight/compat/incubation/goldenegg development/creativeDelight/members/vintage/src/main/java/net/ribs/vintagedelight/block/custom/GoldenEggBlock.java development/creativeDelight/members/vintage/src/main/resources/data/vintagedelight/loot_tables/blocks/golden_egg.json
 @sources feature_writeup/nests.md

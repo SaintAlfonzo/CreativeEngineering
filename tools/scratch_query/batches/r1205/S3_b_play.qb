@@ -218,11 +218,11 @@ look each `verb=player name=fo26` line's food and sat against the plain one befo
 > forceload remove 16096 16000 16127 16031
 reject (\[cdevtest\] .*(done=0|error=)|Unknown (item|block|block type|entity)|Incorrect argument for command|Unknown or incomplete command|That position is not loaded|No player was found)
 
-## SQ-DDP-09 | Placed Beef Stew: silk touch drops the placed item; a leg on a fence and a slab, none on a Kitchen Counter
+## SQ-DDP-09 | Placed Beef Stew: silk touch drops the placed item; a leg on a slab, none on a fence or a Kitchen Counter
 @feature display_delight
 @group A
 @commands a placed Beef Stew broken with a silk touch pickaxe; stews set over air, then a fence, a bottom slab and a Cooking for Blockheads counter set under each (the neighbor update sets `support`)
-@pass DDP-06: the silk touch break drops `displaydelight:beef_stew` (the Placed Beef Stew item); DDP-08: `support=true` on the fence and the slab, `support=false` on the counter
+@pass DDP-06: the silk touch break drops `displaydelight:beef_stew` (the Placed Beef Stew item); DDP-08: `support=true` on the slab, `support=false` on the fence (sturdy top center, upstream 1.7.0) and the counter
 @fails `AbstractItemBlock` loot (silk touch branch), `BlockHelper.needSupport` (the counter answer comes from the kitchen hook)
 @jars creativedelight creativecommon
 @code development/creativeDelight/members/display/src/main/java/com/jkvin114/displaydelight/block/AbstractItemBlock.java
@@ -238,7 +238,7 @@ expect verb=break drops=\S*displaydelight:beef_stew:1\b
 > setblock 16136 -59 16004 displaydelight:beef_stew
 > setblock 16136 -60 16004 minecraft:oak_fence
 > cdevtest state 16136 -59 16004
-expect verb=state pos=16136,-59,16004 state="?displaydelight:beef_stew\[[^\]]*support=true
+expect verb=state pos=16136,-59,16004 state="?displaydelight:beef_stew\[[^\]]*support=false
 > setblock 16140 -59 16004 displaydelight:beef_stew
 > setblock 16140 -60 16004 minecraft:oak_slab[type=bottom]
 > cdevtest state 16140 -59 16004

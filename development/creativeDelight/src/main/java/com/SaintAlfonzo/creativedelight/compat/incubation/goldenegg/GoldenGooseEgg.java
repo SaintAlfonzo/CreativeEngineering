@@ -87,7 +87,12 @@ public final class GoldenGooseEgg {
 						.getType() == HitResult.Type.MISS;
 			}
 
-			private boolean free(BlockPos pos) {
+			@Override
+			public boolean placeable(int dx, int dy, int dz) {
+				return level.getBlockState(base.offset(dx, dy, dz)).getMaterial().isReplaceable();
+			}
+
+						private boolean free(BlockPos pos) {
 				BlockState state = level.getBlockState(pos);
 				return state.getCollisionShape(level, pos).isEmpty() && state.getFluidState().isEmpty();
 			}
@@ -97,7 +102,7 @@ public final class GoldenGooseEgg {
 			int[] b = DropSpot.pickBlock(probe);
 			if (b != null) {
 				BlockPos spot = base.offset(b[0], b[1], b[2]);
-				// Free is not enough: never overwrite a torch, flower or rail.
+				// Backstop: pickBlock already skips cells that are not replaceable (torch, flower, rail).
 				if (level.getBlockState(spot).getMaterial().isReplaceable()) {
 					BlockState egg = blockItem.getBlock().defaultBlockState();
 					if (level.setBlock(spot, egg, Block.UPDATE_ALL)) {

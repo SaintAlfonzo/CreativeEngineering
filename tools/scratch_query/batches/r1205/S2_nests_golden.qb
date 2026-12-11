@@ -30,7 +30,8 @@ sleep 1
 > pbot spawn ne06 60184.5 -60 52024.5 minecraft:overworld survival
 sleep 5
 > kill @e[type=item,x=60160,y=-64,z=52000,dx=31,dy=20,dz=31]
-> fill 60162 -60 52002 60170 -60 52010 minecraft:oak_fence hollow
+> fill 60162 -60 52002 60170 -60 52010 minecraft:oak_fence
+> fill 60163 -60 52003 60169 -60 52009 minecraft:air
 > setblock 60168 -60 52006 creativedelight:goose_nest
 > summon untitledduckmod:goose 60165.5 -60 52006.5 {PersistenceRequired:1b,gooseEggLayTime:300,Tags:["ne06"]}
 sleep 1
@@ -71,7 +72,8 @@ sleep 1
 > fill 60194 -60 52014 60194 -59 52018 minecraft:stone
 > summon untitledduckmod:goose 60195.5 -60 52015.5 {NoAI:1b,PersistenceRequired:1b,gooseEggLayTime:60,Tags:["ne07"]}
 # fence ring around 60209..60211 x 52005..52007
-> fill 60208 -60 52004 60212 -60 52008 minecraft:oak_fence hollow
+> fill 60208 -60 52004 60212 -60 52008 minecraft:oak_fence
+> fill 60209 -60 52005 60211 -60 52007 minecraft:air
 > summon untitledduckmod:goose 60210.5 -60 52006.5 {NoAI:1b,PersistenceRequired:1b,gooseEggLayTime:60,Tags:["ne07"]}
 sleep 1
 > cdevtest tickwarp 200

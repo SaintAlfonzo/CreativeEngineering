@@ -157,8 +157,9 @@ the shank row; client config `[tooltips] saturationOwnLine` for AppleSkin's own 
   PNC's lang) only while Shift is held, in aqua with `§` color codes, else a "Hold Shift" line. `pnc_tooltips.js`
   (startup script, Forge listener at LOW, after PNC's NORMAL) swaps that hint for the text: wrapped by PNC's own
   `PneumaticCraftUtils.splitString` (which turns `${br}` into line breaks), color codes stripped, gray. Holding Shift
-  still shows PNC's own aqua text. Pack wording goes in `kubejs/assets/pneumaticcraft/lang/en_us.json` (glycerol:
-  "Tastes sweet!").
+  still shows PNC's own aqua text. Pack wording goes in `kubejs/assets/pneumaticcraft/lang/en_us.json`. Glycerol keeps PNC's own
+  text ("By-product of Biodiesel production"): its "Tastes sweet!" override was dropped, since glycerol is not sugar
+  (owner, 2026-12-10).
 - **Create: Deep Dark echo armor set bonus:** Creative Common `EchoArmorTooltipMixin` shows the pack's
   replacement bonus (Night Vision + Phantom Bane). See memory `echo-armor-set-bonus`.
 
@@ -349,7 +350,7 @@ Hover items in JEI or the inventory. BlockRunner's Speed Multiplier line is off 
   their slot. No item shows the "Slot:" line twice. A non-curio item (stone) has none.
 - [ ] **TT-41 PneumaticCraft:** without Shift, hover the Air Canister -> its description in gray, wrapped, no "Hold
   Shift" line; the Pressure Gauge Module -> the formula and text in gray (no blue or aqua), paragraphs on their own
-  lines; Glycerol -> "Tastes sweet!" in gray. Holding Shift -> PNC's own aqua text.
+  lines; Glycerol -> PNC's own description in gray, no "Tastes sweet!" line. Holding Shift -> PNC's own aqua text.
 - [ ] **TT-42 No Speed Multiplier line:** hover asphalt, stone and a framed cube. -> No "Speed Multiplier" line; look at the
   placed blocks with WTHIT -> the walk speed line is still there (`gameplay/blockrunner #6`).
 - [ ] **TT-43 Botany Pots:** hover a terracotta, a concrete and a hopper botany pot -> "Useful for flowers, not great for

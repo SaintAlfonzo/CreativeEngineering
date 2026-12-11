@@ -557,6 +557,7 @@ writeup's test list and here, under its family. Ids: writeup tests `PREFIX-NN`, 
 
 ## Seasoning (food_rules)
 
+- **FO-55** (six flavors, 2026-12-10) a food with Ghost Pepper, Ice, Relish, Chorus Sauce, Glowing Sauce or Ardent Sauce, in the hotbar and dropped -> Salt's white sparkle overlay, no missing-texture square | `food/seasoning #9`
 - **BBQ-04** Grill over a lit FD stove; place raw skewer; WTHIT shows countdown (see BBQ-17) -> "Ready to Flip" at half time | [barbeques_delight.md](../barbeques_delight.md)
 - **BBQ-13** Kebab wrap (on bread), sandwich, bibimbap by the upstream combine recipes -> contents tooltip; skewer effects applied on eating; sticks returned from crafting | [barbeques_delight.md](../barbeques_delight.md)
 - **BBQ-14** JEI: Skewering and Grilling categories -> pages present with times "each side"; no family mirror recipes | [barbeques_delight.md](../barbeques_delight.md)
@@ -750,7 +751,7 @@ writeup's test list and here, under its family. Ids: writeup tests `PREFIX-NN`, 
 - **CQ-LTP-16** F3+T; `grep -n "zoom in on distant things\|by hand or with a projectile" kubejs/assets/creative_tips/loading_tips/tips.json`; load a world a few times and watch the tips (or the tip list screen if it is on) -> tips.json has "Spyglasses, made from amethyst and copper, can be used to zoom in on distant things" and "Ring a bell, by hand or with a projectile, to send villagers indoors and make nearby raiders glow"; when either shows in the bar it is that text, never "Bells can be rung with arrows" | `ui/tooltips #16`
 - **CQ-TTP-01** (owner) (also TT-39, TT-39) TT-39: GUI scale 4 or a small window; hover a Logistics Module or a shulker box full of named items; then `[tooltips] keepTopOnScreen = false` in `creativeengineering-common.toml` and hover again; set it back -> Name at the top of the screen, the end cut off at the bottom; with the key off the name is cut off (vanilla); a short tooltip near the bottom still moves up | `ui/tooltips #5`
 - **CQ-TTP-02** (also TT-40) TT-40: hover a Stepstool, a Simple Hats mask, the Falconry Glove, a Sophisticated Backpack, a Lightman's wallet, stone -> Each curio item shows one gold "Slot:..." line under the name; stepstool has no "Worn in the Feet slot"; stone none | `ui/tooltips #8`
-- **CQ-TTP-03** (also TT-41) TT-41: hover Air Canister, Pressure Gauge Module, Glycerol without Shift, then with Shift -> Without Shift: the description in plain gray, wrapped, no "Hold Shift" line, no blue/aqua; Glycerol "Tastes sweet!"; with Shift: PNC's aqua text | `ui/tooltips #9`
+- **CQ-TTP-03** (also TT-41) TT-41: hover Air Canister, Pressure Gauge Module, Glycerol without Shift, then with Shift -> Without Shift: the description in plain gray, wrapped, no "Hold Shift" line, no blue/aqua; Glycerol has no "Tastes sweet!" line; with Shift: PNC's aqua text | `ui/tooltips #9`
 - **CQ-UI-03** ghost pepper tooltip -> "Requires a soul soil and the heat of the nether to grow" | `ui/tooltips #11`
 - **CS-01** The Curios screen shows a Hands and a Face slot (Face has the helmet icon, not the missing texture) on a player in an existing world. | [curios_slots.md](../curios_slots.md)
 - **CS-07** The Curios screen shows a Feet slot (boots icon, "Feet"); only stepstools go in it; `/curios list` shows `feet` from `creativeengineering`. | [curios_slots.md](../curios_slots.md)

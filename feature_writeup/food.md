@@ -635,6 +635,9 @@ others. FO-55. **Top right (2026-11-02, TODO `food/seasoning #15`):** every over
 (pack copy `kubejs/assets/salt/textures/item/salted_overlay.png`, source `textureswapper/seasoning/src/salt_overlay.png`),
 moved from the top-left to the top-right corner of the item (x 10 to 14, `SHIFT_X = 9` in make_seasoning.py); only the
 textures changed, the models and the code are the same. FO-60.
+**Flavors without art (2026-12-10, `food/seasoning #9`):** ardent sauce, chorus sauce, ghost pepper, glowing sauce,
+ice and relish have overlay models `creativedelight:item/seasoned/<id>` on Salt's `salt:item/salted_overlay` texture
+(no new texture), like the Barbeque's Delight flavors, until they get their own art (owner, 2026-12-10). FO-55.
 
 **Powdered sugar block in WTHIT (2026-11-02, TODO `food/seasoning #14`):** WTHIT's vanilla plugin shows every
 `PowderSnowBlock` as a snow block (its `override_powder_snow` option), so the powdered sugar block read "Snow Block" /
@@ -1134,7 +1137,8 @@ Cooking oil and fried eggs (3.7), after a restart:
 - [ ] **FO-55 Seasoned icons:** (restart; `salt-client.toml` overlay off) popcorn with Cheese, Onion, Garlic each shows
   the salt-shaped sparkle in yellow, tan, pale pink; salted popcorn shows Salt's white one as before; in the hotbar,
   held in hand, dropped on the ground and on the JEI Seasoning page. Plain popcorn has none. Salted cooked beef still
-  shows the salt overlay. F3+T: still shown, no missing-texture squares.
+  shows the salt overlay. A food with Ghost Pepper, Ice, Relish, Chorus, Glowing or Ardent Sauce shows Salt's white
+  sparkle. F3+T: still shown, no missing-texture squares.
 - [ ] **FO-57 Void pepper:** Popcorn + Crushed Void Pepper gives popcorn with the line "Void Pepper: +2 nutrition, +0.4
   saturation" and a dark purple sparkle; eating it at about 10 hunger gives 2 more hunger and 0.4 more saturation than
   plain popcorn, same as salted popcorn. Void pepper popcorn + Onion, + Cheese, + Garlic give nothing. Salted void pepper

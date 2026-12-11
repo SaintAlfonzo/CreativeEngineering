@@ -30,7 +30,8 @@ sleep 1
 > pbot spawn ne01 60020.5 -60 52020.5 minecraft:overworld survival
 sleep 5
 > kill @e[type=item,x=60000,y=-64,z=52000,dx=31,dy=20,dz=31]
-> fill 60002 -60 52002 60008 -60 52008 minecraft:oak_fence hollow
+> fill 60002 -60 52002 60008 -60 52008 minecraft:oak_fence
+> fill 60003 -60 52003 60007 -60 52007 minecraft:air
 > setblock 60006 -60 52005 creativedelight:duck_nest
 > summon untitledduckmod:duck 60004.5 -60 52005.5 {PersistenceRequired:1b,duckEggLayTime:300,Tags:["ne01"]}
 sleep 1
@@ -62,7 +63,8 @@ sleep 1
 > pbot spawn ne02 60052.5 -60 52020.5 minecraft:overworld survival
 sleep 5
 > kill @e[type=item,x=60032,y=-64,z=52000,dx=31,dy=20,dz=31]
-> fill 60034 -60 52002 60040 -60 52008 minecraft:oak_fence hollow
+> fill 60034 -60 52002 60040 -60 52008 minecraft:oak_fence
+> fill 60035 -60 52003 60039 -60 52007 minecraft:air
 > setblock 60038 -60 52005 creativedelight:goose_nest
 > summon untitledduckmod:goose 60036.5 -60 52005.5 {PersistenceRequired:1b,gooseEggLayTime:300,Tags:["ne02"]}
 sleep 1
@@ -96,7 +98,8 @@ sleep 1
 > pbot spawn ne03 60088.5 -60 52024.5 minecraft:overworld survival
 sleep 5
 > kill @e[type=item,x=60064,y=-64,z=52000,dx=31,dy=20,dz=31]
-> fill 60066 -60 52002 60076 -60 52012 minecraft:oak_fence hollow
+> fill 60066 -60 52002 60076 -60 52012 minecraft:oak_fence
+> fill 60067 -60 52003 60075 -60 52011 minecraft:air
 > setblock 60068 -60 52004 incubation:hay_nest
 > setblock 60074 -60 52004 creativedelight:duck_nest
 > setblock 60071 -60 52010 creativedelight:goose_nest

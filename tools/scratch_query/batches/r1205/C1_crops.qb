@@ -371,7 +371,7 @@ reject (\[cdevtest\] .*(done=0|error=)|Unknown (item|block|block type|entity)|In
 @family server/blocks/farming
 @group A
 @commands coffee on basalt beside wheat with randomtick; an orange sapling grown and a fruiting leaf clicked; red grape seeds on fertile soil and farmland; `[crop_drops.bell_peppers]` edits with `/reload`; a melon stem with one melon, restart mid-wait; winter vs summer melon growth
-@pass CR-34: wheat within 2 blocks turns to Wither Roots / Wild Coffee Bush as coffee grows, a stage-2 stem gives 1 berry; CR-37: a fruiting leaf drops an orange and turns plain, hand-placed leaves never flower; CR-13: record whether red grape seeds plant on fertile soil, farmland refused; CR-46: no wild flax by rivers or beaches (group B); CR-70: `weights 6:1:1` and `[NCH.cfg] CROP_DROPS.redWeight overridden` in the log, `enabled = false` -> `rewrote 0 of 1`; CR-77: the 2nd melon about 5 minutes after the restart (stem_fruit.dat keeps the time); CR-76: winter melons grow slower than summer, WTHIT red line by hand; CR-91: open plot later than glass in winter (eyeball, client)
+@pass CR-34: a Farmer's Respite coffee bush beside wheat breaks on its first random tick (cell air), all 24 wheat stay, no Wither Roots or Wild Coffee Bush; a stage-2 stem picked by hand gives 1 `rusticdelight:coffee_beans` (the coffee merge, item_merges.md 2.8) and goes to age 0; CR-37: a fruiting leaf drops an orange and turns plain, hand-placed leaves never flower; CR-13: record whether red grape seeds plant on fertile soil, farmland refused; CR-46: no wild flax by rivers or beaches (group B); CR-70: `weights 6:1:1` and `[NCH.cfg] CROP_DROPS.redWeight overridden` in the log, `enabled = false` -> `rewrote 0 of 1`; CR-77: the 2nd melon about 5 minutes after the restart (stem_fruit.dat keeps the time); CR-76: winter melons grow slower than summer, WTHIT red line by hand; CR-91: open plot later than glass in winter (eyeball, client)
 @code development/creativeDelight/src/main development/creativeCommon/src/main
 @from CR-13 CR-34 CR-37 CR-46 CR-70 CR-76 CR-77 CR-91
 @reviewed 2026-12-08
@@ -396,7 +396,8 @@ sleep 2
 > cdevtest state 12034 -60 12402
 > cdevtest state 12037 -60 12402
 expect verb=state pos=12037,-60,12402 state=minecraft:air
-# CR-34: coffee on basalt drains wheat within 2 blocks as it grows; a stage-2 stem gives one berry
+# CR-34: the FR coffee plant is removed by the coffee merge (CoffeeBushRemovedMixin): it breaks on a random tick and
+# never drains the wheat; a stage-2 stem picked by hand gives Rustic's coffee beans
 > fill 12038 -61 12406 12044 -61 12412 minecraft:farmland[moisture=7]
 > setblock 12041 -61 12409 minecraft:basalt
 > fill 12039 -60 12407 12043 -60 12411 minecraft:wheat[age=7]
@@ -408,13 +409,15 @@ expect verb=state pos=12037,-60,12402 state=minecraft:air
 > cdevtest count 12039 -60 12407 12043 -59 12411 farmersrespite:wither_roots
 > cdevtest count 12039 -60 12407 12043 -59 12411 farmersrespite:wild_coffee_bush
 > cdevtest state 12041 -60 12409
-count verb=count block=minecraft:wheat n=24\b == 1
+count verb=count block=minecraft:wheat n=24\b == 2
+expect verb=count block=farmersrespite:wither_roots n=0\b
+expect verb=state pos=12041,-60,12409 state=minecraft:air
 > setblock 12034 -61 12409 minecraft:basalt
 > setblock 12034 -60 12409 farmersrespite:coffee_stem[age=2,facing=north]
 > cdevtest use 12034 -60 12409 face=north stand=12034,-60,12411
 > cdevtest items 12034 -60 12409 3
 > cdevtest state 12034 -60 12409
-expect verb=items items=farmersrespite:coffee_berries:1\b
+expect verb=items items=rusticdelight:coffee_beans:1\b
 expect verb=state pos=12034,-60,12409 state="farmersrespite:coffee_stem\[(?=.*age=0)
 # CR-37: a fruiting leaf drops an orange and turns plain; a hand-placed leaf never flowers
 > setblock 12034 -58 12414 minecraft:oak_log
@@ -544,6 +547,9 @@ look SHB-01: the bin_recipe page `IWI / WEW / IGI`, the bin art facing the playe
 # steps from r1201d rows/SHB.qb SQ-SHB-02, -05, -06 and -08 (ids, bin NBT, courier tags); bin slots 0-5 inputs, 6-11
 # outputs; [shipping_bin] courierWalkTimeoutTicks in creativedelight-common.toml (CDConfig.java). A courier held by
 # Slowness 255 cannot walk, so it reaches the bin only by the timeout teleport
+# r1209ff: group A runs spawn-animals=false, which discards the summoned chickens; the row turns animals on, and off after
+edit sed -i 's/^spawn-animals=.*/spawn-animals=true/' server.properties
+restart
 pace 0.5
 > gamerule doMobSpawning false
 > time set noon
@@ -631,6 +637,8 @@ expect \] SHB52 TRAP_8TH_GONE\s*$
 > pbot remove shb52
 > kill @e[type=minecraft:chicken,x=12064,y=-64,z=12400,dx=64,dy=10,dz=16]
 > fill 12064 -60 12400 12127 -54 12415 minecraft:air
+edit sed -i 's/^spawn-animals=.*/spawn-animals=false/' server.properties
+restart
 look SHB-10: courier walk-in and invisibility drink by eye (the console shows arrival and departure only); SHB-18: the Enderman sound at the teleport by hand; SHB-21: the chicken walks in (CaughtEntity), r1126q SQ-SHB-08 failed this (TODO mod-integration #44): a FAIL here is that known bug
 reject (\[cdevtest\] .*(done=0|error=)|Unknown (item|block|block type|entity)|Incorrect argument for command|Unknown or incomplete command|That position is not loaded|No player was found)
 

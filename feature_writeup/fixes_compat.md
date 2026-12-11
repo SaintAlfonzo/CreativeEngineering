@@ -622,7 +622,7 @@ client, `/reload` is not enough. `[-]` and `[/]` are the owner's partial marks, 
 
 - [-] **N-01 Egg Fried Rice name:** Farmer's Delight's Fried Rice reads "Egg Fried Rice" in the inventory, JEI and WTHIT; the
   Display Delight placed copy reads "Placed Egg Fried Rice".
-- [-] **N-02 Glycerol tooltip:** hover Glycerol with no Shift: the aqua line "Tastes sweet!" shows and the "Hold Shift" hint is gone.
+- [-] **N-02 Glycerol tooltip:** hover Glycerol with no Shift: PNC's own description in gray, no "Tastes sweet!" line (override dropped, owner, 2026-12-10), and the "Hold Shift" hint is gone.
   Other PneumaticCraft items still show "Hold Shift"; the Liquid Experience Bucket tooltip still reads "Experience in liquid form."
 - [-] **N-03 Bedrolls gone:** search JEI and every creative tab for "bedroll": nothing. No Leatherworker offers one (check a few).
 - [-] **N-04 Abnormals Delight leftovers gone:** JEI and creative: no Passion Aloe Nectar, Cherry Cream Soda, Dune Platter,

@@ -29,6 +29,11 @@ public final class DropSpot {
 
 		/** In line of sight of the goose, so an egg never lands on the far side of a wall. */
 		boolean reachable(int dx, int dy, int dz);
+
+		/** The egg block may go there: replaceable, so never a torch, flower or rail (SQ-NE-17). */
+		default boolean placeable(int dx, int dy, int dz) {
+			return true;
+		}
 	}
 
 	/** Candidate offsets {dx, dy, dz}, nearest first, the goose's own spot left out. */
@@ -76,14 +81,16 @@ public final class DropSpot {
 
 	/**
 	 * Where to place the egg as a block: like {@link #pick} but the goose's own spot is never an option (the
-	 * block would land on the goose). Null when no candidate is standable and reachable (a closed 1x1 pen).
+	 * block would land on the goose), and a cell that is not {@link Probe#placeable} is skipped for the next one. Null
+	 * when no candidate is standable, reachable and placeable (a closed 1x1 pen).
 	 */
 	@Nullable
 	public static int[] pickBlock(Probe probe) {
 		int[] best = null;
 		int bestScore = Integer.MAX_VALUE;
 		for (int[] c : CANDIDATES) {
-			if (!probe.standable(c[0], c[1], c[2]) || !probe.reachable(c[0], c[1], c[2])) continue;
+			if (!probe.standable(c[0], c[1], c[2]) || !probe.reachable(c[0], c[1], c[2])
+					|| !probe.placeable(c[0], c[1], c[2])) continue;
 			int s = score(probe, c[0], c[1], c[2]);
 			if (s == 0) return c.clone();
 			if (s < bestScore) {
