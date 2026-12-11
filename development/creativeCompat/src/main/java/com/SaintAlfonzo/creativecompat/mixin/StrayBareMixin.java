@@ -2,7 +2,6 @@
 package com.SaintAlfonzo.creativecompat.mixin;
 
 import com.SaintAlfonzo.creativecompat.corpse.BareStray;
-import net.minecraft.nbt.CompoundTag;
 import net.minecraft.network.syncher.EntityDataAccessor;
 import net.minecraft.network.syncher.EntityDataSerializers;
 import net.minecraft.network.syncher.SynchedEntityData;
@@ -12,16 +11,19 @@ import net.minecraft.world.entity.monster.Stray;
 import net.minecraft.world.level.Level;
 import org.spongepowered.asm.mixin.Mixin;
 import org.spongepowered.asm.mixin.Unique;
+import org.spongepowered.asm.mixin.injection.At;
+import org.spongepowered.asm.mixin.injection.Inject;
+import org.spongepowered.asm.mixin.injection.callback.CallbackInfo;
 
 /**
- * The bare flag of a stray risen from a frozen corpse ({@link BareStray}; corpse/FrozenCorpses). Stray declares
- * none of these methods, so they are added as overrides that call up; reobf renames them like any Entity subclass
- * method (as CorpseNameMixin's). Saved as {@code CreativeCompatBare}. Applied only with the Corpse mod
- * (CompatMixinPlugin).
+ * The bare flag of a stray risen from a frozen corpse ({@link BareStray}; corpse/FrozenCorpses). The key is defined
+ * at the end of Stray's constructor, not in a {@code defineSynchedData} override: other mods (Supplementaries,
+ * Survivality) mix Stray too, and an override added by two mixins keeps only one of them, which left this key
+ * undefined and crashed {@code setBare} (corpses #10). Saved by {@link StrayBareSaveMixin}. Applied only with
+ * the Corpse mod (CompatMixinPlugin).
  */
 @Mixin(value = Stray.class, remap = false)
 public abstract class StrayBareMixin extends AbstractSkeleton implements BareStray {
-
 	@Unique
 	private static final EntityDataAccessor<Boolean> creativecompat$BARE = SynchedEntityData.defineId(Stray.class, EntityDataSerializers.BOOLEAN);
 
@@ -29,22 +31,9 @@ public abstract class StrayBareMixin extends AbstractSkeleton implements BareStr
 		super(type, level);
 	}
 
-	@Override
-	protected void defineSynchedData() {
-		super.defineSynchedData();
+	@Inject(method = "<init>", at = @At("RETURN"), remap = false)
+	private void creativecompat$defineBare(EntityType<?> type, Level level, CallbackInfo ci) {
 		this.entityData.define(creativecompat$BARE, false);
-	}
-
-	@Override
-	public void addAdditionalSaveData(CompoundTag tag) {
-		super.addAdditionalSaveData(tag);
-		if (creativecompat$bare()) tag.putBoolean("CreativeCompatBare", true);
-	}
-
-	@Override
-	public void readAdditionalSaveData(CompoundTag tag) {
-		super.readAdditionalSaveData(tag);
-		creativecompat$setBare(tag.getBoolean("CreativeCompatBare"));
 	}
 
 	@Override

@@ -7,7 +7,7 @@ Answer by id in chat ("CS-34 rec") or after `Answer:`; "rec" takes the recommend
 ruling in the plan and leaves this file. When it is empty it stays, with a note saying so, for reuse by testing and
 fixes. Every recommendation is an agent proposal.
 
-Status 2026-12-10 (second round): the GUI notes, CS-67 to CS-103 and CS-118, CS-119 were answered and are rulings in
+Status 2026-12-11: CS-122, CS-123 are build defaults of phase R1 (plan section 12). Status 2026-12-10 (second round): the GUI notes, CS-67 to CS-103 and CS-118, CS-119 were answered and are rulings in
 plan section 11. Open: CS-121 (waits on a render the owner asked for). CS-120 answered 2026-12-11 (plan 11.4).
 
 Earlier: CS-34 to CS-66, CS-83, CS-104 to CS-117 are rulings in plan sections 9 and 10.
@@ -16,3 +16,18 @@ CS-121. **Mob armor drop renders (plan 11.4).** Render each standard pillager ty
 witch beside the armor pieces it may drop (leather dyed its cloth color, robe pieces), for the owner to review the
 slots and colors.
 - Answer: after the render.
+
+CS-122. **Which biomes CS-104 tags temperate (agent default 2026-12-11, built, unconfirmed).** Built as: the 24
+untagged overworld land biomes (plains, sunflower plains, forest, flower, dark and birch forests, meadow and 17
+Terralith ones, base temperature 0.4 to 0.8) are listed in `season_types.json` under temperate; the three cave biomes
+stay untagged (caves set their own temperature). Rows `temperature #39`, `#60`; per-biome result in
+[weather_by_biome.md](weather_by_biome.md).
+- a: as built (rec)
+- b: a code rule instead: every untagged land biome takes temperate or tropical from its base temperature
+- Answer:
+
+CS-123. **Cold Sweat's own sleep check (agent default 2026-12-11, built, unconfirmed).** Cold Sweat's "Check Sleeping
+Conditions" (world.toml `[Misc]`) is turned off: it read Cold Sweat's world value and refused sleep at chilly; the
+pack's check (no sleep at hot, burning, cold, freezing body) stays the only one. Row `temperature #42`.
+- a: as built (rec)
+- Answer:

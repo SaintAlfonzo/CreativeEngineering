@@ -118,6 +118,7 @@ public class CompatMixinPlugin extends GatedMixinPlugin {
 			Map.entry("CorpseRendererMixin", List.of("corpse")),
 			// Frozen corpses rise as a bare stray (corpse/FrozenCorpses, snow drifts biomes #21)
 			Map.entry("StrayBareMixin", List.of("corpse")),
+			Map.entry("StrayBareSaveMixin", List.of("corpse")),
 			Map.entry("StrayClothingBareMixin", List.of("corpse")),
 			// Corpse screen sections: cosmetic armor and curio slots, Additional Items without them (plan_corpses.md 3.6)
 			Map.entry("CorpseInventoryContainerMixin", List.of("corpse")),

@@ -99,7 +99,7 @@ same pass as the renames.
 | `CR-` | [crops.md](../crops.md) |  | briefs/farming_crops.md, briefs/farming_wild-crops.md |  |
 | `CRN-` | [archive/carnivore.md](../archive/carnivore.md) |  |  |  |
 | `CS-` | [curios_slots.md](../curios_slots.md) | CQ-CS (1), SQ-CS (8) |  |  |
-| `CSW-` | [cold_sweat.md](../cold_sweat.md) |  | plan_cold_sweat.md | tests CSW-01 to CSW-63 and headless `CSW-H` ids (history of cold_sweat.md); the Creative Elements temperature code is described in [creative_elements.md](../creative_elements.md) |
+| `CSW-` | [cold_sweat.md](../cold_sweat.md) |  | plan_cold_sweat.md | tests CSW-01 to CSW-66 and headless `CSW-H` ids (history of cold_sweat.md); the Creative Elements temperature code is described in [creative_elements.md](../creative_elements.md) |
 | `CT-` | [plan_creative_tips.md](../old_plans_need_execute/plan_creative_tips.md) |  |  | not in the README index yet |
 | `CWG-` | [creative_worldgen.md](../creative_worldgen.md) | CQ-CWG (1), SQ-CWG (10) |  |  |
 | `DA-` | [ocean_delight.md](../ocean_delight.md) |  | briefs/farming_crops.md |  |

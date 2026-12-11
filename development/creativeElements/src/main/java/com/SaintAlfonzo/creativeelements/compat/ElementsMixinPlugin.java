@@ -95,7 +95,9 @@ public class ElementsMixinPlugin extends GatedMixinPlugin {
 			Map.entry("FramedDoubleCamoOrderMixin", List.of("framedblocks")),
 			Map.entry("CopycatMaterialOrderMixin", List.of("copycats")),
 			// temperature phase 3: Cold Sweat's visual effects read the pack's body temperature (ColdSweatVisuals)
-			Map.entry("ColdSweatTempEffectMixin", List.of("cold_sweat")));
+			Map.entry("ColdSweatTempEffectMixin", List.of("cold_sweat")),
+			// CS-47: goats drop only Cold Sweat's fur (temperature #40)
+			Map.entry("WardrobeGoatFurDropMixin", List.of("wardrobe")));
 
 	/**
 	 * Tested version range of every gated mod (the same rows as Creative Compat's, publish_readiness.md PR-CP-05): outside

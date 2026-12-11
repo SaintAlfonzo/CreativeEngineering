@@ -25,7 +25,7 @@ described in [creative_elements.md](creative_elements.md), and its history is in
 | Overlap: 2 duplicate items (goat fur, hoglin hide), 1 parallel armor line (Wardrobe), seasons, water freezing, ice melting, ice drops, sleep, mob drops and spawns | section 2 | read |
 | Fold-in, 18 steps | section 4 | planned |
 | Decisions D1-D14 | section 5 | moved to the plan |
-| Tests CSW-01 to CSW-63 | section 8 | drafted; all phases built 2026-12-06, rows at Testing |
+| Tests CSW-01 to CSW-66 | section 8 | drafted; all phases built 2026-12-06, rows at Testing |
 
 - **Jar:** `ColdSweat-2.4.5.jar`, 1456 files, in `disabledmods/` since 2026-11-13. Never loaded in this instance: no
   `config/coldsweat/`, no log lines.
@@ -534,6 +534,16 @@ Cold Sweat's Ice Resistance snowflake and vanilla's Fire Resistance flame; no bu
   nothing changes. (`temperature #17`)
 - [ ] **CSW-63 Frozen ocean patches:** a frozen ocean with open water between icebergs -> the open water closes over
   slowly from its edges (much slower than vanilla's sheet), never all at once. (`temperature #17`)
+- [ ] **CSW-64 Plains and forest seasons:** `/elementstemp` in a plains, a forest and a meadow at the surface -> the
+  climate reads temperate (not seasonless): chilly in mid winter, comfortable in spring and autumn, warm in summer; no
+  spring snow over plains below the height snow line; a river or beach column next to them reads the same type.
+  (`temperature #39`, `#60`)
+- [ ] **CSW-65 Sleep when chilly:** body temperature chilly (snowy taiga at night, no armor, `/elementstemp` to check)
+  -> a bed lets you sleep; at cold or freezing it refuses with the pack's cold message (not Cold Sweat's). (`temperature #42`)
+- [ ] **CSW-66 Goat and hoglin drops:** kill 20 goats -> each drops 1 to 3 Cold Sweat goat fur and no Wardrobe goat
+  fur (also when killed by a mob or in a hopper trap); kill 20 hoglins with a sword -> 1 hoglin hide each and no
+  leather; 20 with a knife -> about 1.5 hides each; JEI lists both hoglin hide -> leather ways (crafting 1 -> 2, knife
+  cut 1 -> 4). (`temperature #40`)
 
 ## 9. History
 

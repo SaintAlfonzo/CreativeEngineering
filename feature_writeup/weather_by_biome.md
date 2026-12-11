@@ -50,7 +50,7 @@ Biome tags `creativecalendar:seasons/<type>` from `kubejs/generation_scripts/wor
 | frozen | 27 | snow all year | at most 0.1, never shifts | "Frozen", day N of the year |
 | dry | 11 (savannas, shrublands) | wet/dry cycle, rain in Mid Wet only, whatever the biome declares | base, never shifts | Dry / Wet seasons |
 | tropical | 17 | wet/dry cycle, rain except in Mid Dry | base, never shifts | Dry / Wet seasons |
-| temperate | 3 | Serene Seasons' temperate rain/snow | seasonal offset, also above 0.8 | four seasons |
+| temperate | 27 | Serene Seasons' temperate rain/snow | seasonal offset, also above 0.8 | four seasons |
 | cold | 22 (taiga, windswept, highlands, cold oceans) | snow Late Autumn to Early Spring, rain the rest of the year | seasonal offset, then held at 0.1 or colder in the snow window, 0.15 or warmer outside it | four seasons |
 | permanent_spring | skylands_spring | snow in its Early Spring (the world's winter, 1/4 of the year), rain otherwise | base, no offset | "Spring": Early 1/4, Mid 1/2, Late 1/4 of the year, day within the part |
 | permanent_autumn | skylands_autumn | snow in its Late Autumn (the world's winter, 1/4 of the year), rain otherwise | base, no offset | "Autumn": Early 1/4, Mid 1/2, Late 1/4 of the year, day within the part |
@@ -94,37 +94,36 @@ No unknown ids, no biome in two lists.
 
 Serene Seasons' Mid Wet rain in a biome that declares no precipitation, outside the dry type. None left.
 
-### 2.3 Out of step with the land around it (27 biomes)
+### 2.3 Out of step with the land around it (26 biomes)
 
 Sub-seasons in which the biome snows while at least 75% of the land in the same temperature band does not (or rains while 75% snows). "Land" is every sampled surface biome that is not ocean, river or beach, dry ones counted as not snowing; the band is the climate parameter where the biome was actually sampled (`/dumpclimate`), judged band by band. Adaptive and arid biomes are left out. Peaks and slopes are cold by height as well, so snow there among rainy land is expected.
 
 | Biome | Base | Class | Bands sampled | Out of step |
 |---|---|---|---|---|
-| `minecraft:swamp` | 0.8 | tropical | temperate 53, cold 46 (n=167) | in cold: rains EWi MWi LWi (90% of cold land does not); in temperate: rains EWi MWi LWi (81% of temperate land does not) |
+| `minecraft:swamp` | 0.8 | tropical | temperate 53, cold 46 (n=167) | in cold: rains EWi MWi LWi (91% of cold land does not); in temperate: rains EWi MWi LWi (81% of temperate land does not) |
 | `minecraft:frozen_peaks` | -0.7 | frozen | temperate 60, cold 23, frozen 15 (n=147) | in cold: snows MSp LSp ESu MSu LSu EAu MAu (92% of cold land does not); in temperate: snows MSp LSp ESu MSu LSu EAu MAu (95% of temperate land does not) |
 | `terralith:volcanic_peaks` | 1 | tropical | warm 71, temperate 24 (n=138) | in temperate: rains EWi MWi LWi (81% of temperate land does not) |
-| `terralith:orchid_swamp` | 0.8 | tropical | temperate 73, cold 26 (n=138) | in cold: rains EWi MWi LWi (90% of cold land does not); in temperate: rains EWi MWi LWi (81% of temperate land does not) |
+| `terralith:orchid_swamp` | 0.8 | tropical | temperate 73, cold 26 (n=138) | in cold: rains EWi MWi LWi (91% of cold land does not); in temperate: rains EWi MWi LWi (81% of temperate land does not) |
 | `terralith:siberian_taiga` | 0.2 | frozen | frozen 85, cold 14 (n=102) | in cold: snows MSp LSp ESu MSu LSu EAu MAu (92% of cold land does not) |
-| `terralith:lavender_forest` | 0.7 | ss-temperate | cold 53, temperate 36, frozen 10 (n=90) | in frozen: rains ESp MSp LSp ESu MSu LSu EAu MAu LAu (93-98% of frozen land does not) |
+| `terralith:lavender_forest` | 0.7 | temperate | cold 53, temperate 36, frozen 10 (n=90) | in frozen: rains ESp MSp LSp ESu MSu LSu EAu MAu LAu (93-98% of frozen land does not) |
 | `minecraft:jagged_peaks` | -0.7 | frozen | temperate 71, cold 28 (n=88) | in cold: snows MSp LSp ESu MSu LSu EAu MAu (92% of cold land does not); in temperate: snows MSp LSp ESu MSu LSu EAu MAu (95% of temperate land does not) |
 | `terralith:cloud_forest` | 0.25 | cold | cold 70, frozen 20 (n=82) | in frozen: rains MSp LSp ESu MSu LSu EAu MAu (93% of frozen land does not) |
 | `terralith:amethyst_rainforest` | 0.95 | tropical | warm 80, temperate 17 (n=81) | in temperate: rains EWi MWi LWi (81% of temperate land does not) |
 | `terralith:haze_mountain` | 0.3 | cold | temperate 62, warm 34 (n=70) | in warm: snows ESp LAu EWi MWi LWi (94-99% of warm land does not) |
 | `terralith:gravel_desert` | 0.14 | frozen | frozen 72, cold 27 (n=62) | in cold: snows MSp LSp ESu MSu LSu EAu MAu (92% of cold land does not) |
 | `terralith:frozen_cliffs` | 0 | frozen | frozen 81, cold 18 (n=60) | in cold: snows MSp LSp ESu MSu LSu EAu MAu (92% of cold land does not) |
-| `terralith:basalt_cliffs` | 0.5 | ss-temperate | warm 71, temperate 18, hot 10 (n=60) | in warm: snows EWi MWi LWi (94% of warm land does not); in hot: snows EWi MWi LWi (96% of hot land does not) |
-| `terralith:granite_cliffs` | 0.4 | ss-temperate | warm 43, hot 41, temperate 15 (n=60) | in warm: snows EWi MWi LWi (94% of warm land does not); in hot: snows EWi MWi LWi (96% of hot land does not) |
-| `terralith:valley_clearing` | 0.4 | ss-temperate | temperate 66, warm 30 (n=60) | in warm: snows EWi MWi LWi (94% of warm land does not) |
+| `terralith:basalt_cliffs` | 0.5 | temperate | warm 71, temperate 18, hot 10 (n=60) | in warm: snows EWi MWi LWi (94% of warm land does not); in hot: snows EWi MWi LWi (96% of hot land does not) |
+| `terralith:granite_cliffs` | 0.4 | temperate | warm 43, hot 41, temperate 15 (n=60) | in warm: snows EWi MWi LWi (94% of warm land does not); in hot: snows EWi MWi LWi (96% of hot land does not) |
+| `terralith:valley_clearing` | 0.4 | temperate | temperate 66, warm 30 (n=60) | in warm: snows EWi MWi LWi (94% of warm land does not) |
 | `minecraft:windswept_hills` | 0.2 | cold | cold 83, frozen 11 (n=59) | in frozen: rains MSp LSp ESu MSu LSu EAu MAu (93% of frozen land does not) |
 | `minecraft:snowy_slopes` | -0.3 | frozen | frozen 56, temperate 41 (n=55) | in temperate: snows MSp LSp ESu MSu LSu EAu MAu (95% of temperate land does not) |
 | `terralith:rocky_shrubland` | 0.14 | frozen | frozen 74, cold 25 (n=51) | in cold: snows MSp LSp ESu MSu LSu EAu MAu (92% of cold land does not) |
-| `terralith:stony_spires` | 0.7 | ss-temperate | temperate 72, cold 16, warm 11 (n=43) | in warm: snows EWi MWi LWi (94% of warm land does not) |
+| `terralith:stony_spires` | 0.7 | temperate | temperate 72, cold 16, warm 11 (n=43) | in warm: snows EWi MWi LWi (94% of warm land does not) |
 | `terralith:snowy_maple_forest` | 0.1 | frozen | cold 66, temperate 20, frozen 13 (n=30) | in cold: snows MSp LSp ESu MSu LSu EAu MAu (92% of cold land does not); in temperate: snows MSp LSp ESu MSu LSu EAu MAu (95% of temperate land does not) |
 | `terralith:volcanic_crater` | 1 | tropical | warm 63, temperate 30 (n=30) | in temperate: rains EWi MWi LWi (81% of temperate land does not) |
 | `terralith:windswept_spires` | 0.2 | cold | cold 86, frozen 13 (n=30) | in frozen: rains MSp LSp ESu MSu LSu EAu MAu (93% of frozen land does not) |
-| `terralith:alpha_islands` | 0.7 | ss-temperate | temperate 65, warm 15, hot 11 (n=26) | in warm: snows EWi MWi LWi (94% of warm land does not); in hot: snows EWi MWi LWi (96% of hot land does not) |
+| `terralith:alpha_islands` | 0.7 | temperate | temperate 65, warm 15, hot 11 (n=26) | in warm: snows EWi MWi LWi (94% of warm land does not); in hot: snows EWi MWi LWi (96% of hot land does not) |
 | `minecraft:grove` | -0.2 | frozen | temperate 43, frozen 39, cold 17 (n=23) | in cold: snows MSp LSp ESu MSu LSu EAu MAu (92% of cold land does not); in temperate: snows MSp LSp ESu MSu LSu EAu MAu (95% of temperate land does not) |
-| `terralith:mirage_isles` | 0.7 | off | cold 65, temperate 26 (n=23) | in cold: rains EWi MWi LWi (90% of cold land does not); in temperate: rains EWi MWi LWi (81% of temperate land does not) |
 | `terralith:snowy_shield` | 0.1 | frozen | cold 78, frozen 14 (n=14) | in cold: snows MSp LSp ESu MSu LSu EAu MAu (92% of cold land does not) |
 | `terralith:siberian_grove` | 0.13 | frozen | cold 81, frozen 18 (n=11) | in cold: snows MSp LSp ESu MSu LSu EAu MAu (92% of cold land does not) |
 
@@ -139,7 +138,7 @@ Declared `none` and cold enough in some sub-season: no snow is drawn, yet snow l
 
 - `terralith:rocky_mountains` base 0.3, frozen: ESp, MSp, LSp, ESu, MSu, LSu, EAu, MAu, LAu, EWi, MWi, LWi
 
-### 2.6 Single-player worlds differ (13 biomes change class)
+### 2.6 Single-player worlds differ (12 biomes change class)
 
 The pack ships its Serene Seasons server config only to the dedicated server (`configs_edited/server_config/`); there is no `defaultconfigs/sereneseasons-server.toml`, so a new single-player world writes Serene Seasons' own defaults into `saves/<world>/serverconfig/`. The season tags apply on both, so only blacklisting and untagged biomes can differ.
 
@@ -157,9 +156,8 @@ The pack ships its Serene Seasons server config only to the dedicated server (`c
 | `terralith:cave/thermal_caves` | 0.8 | off | ss-temperate |
 | `terralith:cave/tuff_caves` | 1 | off | ss-tropical |
 | `terralith:cave/underground_jungle` | 0.5 | off | ss-temperate |
-| `terralith:mirage_isles` | 0.7 | off | ss-temperate |
 
-### 2.7 What the season types change (67 biomes)
+### 2.7 What the season types change (68 biomes)
 
 Cells with Serene Seasons alone (server config) against cells with the season types and snow seasons. Adaptive biomes show `~` (they take the land's row).
 
@@ -219,16 +217,17 @@ Cells with Serene Seasons alone (server config) against cells with the season ty
 | `terralith:skylands_spring` (ss-temperate -> permanent_spring) | `S.R.R.R.R.R.R.R.S.S.S.S.` | `R.R.R.R.R.R.R.R.R.S.S.S.` |
 | `terralith:skylands_summer` (ss-temperate -> permanent_summer) | `S.R.R.R.R.R.R.R.S.S.S.S.` | `R.R.R.R.R.R.R.R.R.R.R.R.` |
 | `terralith:skylands_winter` (ss-temperate -> permanent_winter) | `S.S.S.R.R.R.S.S.S.S.S.S.` | `S.S.S.S.S.S.S.S.S.S.S.S.` |
-| `minecraft:meadow` (ss-temperate -> ss-temperate) | `S.R.R.R.R.R.R.R.S.S.S.S.` | `R.R.R.R.R.R.R.R.R.S.S.S.` |
-| `terralith:basalt_cliffs` (ss-temperate -> ss-temperate) | `S.R.R.R.R.R.R.R.S.S.S.S.` | `R.R.R.R.R.R.R.R.R.S.S.S.` |
-| `terralith:blooming_plateau` (ss-temperate -> ss-temperate) | `S.R.R.R.R.R.R.R.S.S.S.S.` | `R.R.R.R.R.R.R.R.R.S.S.S.` |
-| `terralith:granite_cliffs` (ss-temperate -> ss-temperate) | `S.R.R.R.R.R.R.R.S.S.S.S.` | `R.R.R.R.R.R.R.R.R.S.S.S.` |
-| `terralith:lush_valley` (ss-temperate -> ss-temperate) | `S.R.R.R.R.R.R.R.S.S.S.S.` | `R.R.R.R.R.R.R.R.R.S.S.S.` |
-| `terralith:valley_clearing` (ss-temperate -> ss-temperate) | `S.R.R.R.R.R.R.R.S.S.S.S.` | `R.R.R.R.R.R.R.R.R.S.S.S.` |
-| `terralith:white_cliffs` (ss-temperate -> ss-temperate) | `S.R.R.R.R.R.R.R.S.S.S.S.` | `R.R.R.R.R.R.R.R.R.S.S.S.` |
 | `minecraft:deep_ocean` (off -> temperate) | `R.R.R.R.R.R.R.R.R.R.R.R.` | `R.R.R.R.R.R.R.R.R.S.S.S.` |
+| `minecraft:meadow` (ss-temperate -> temperate) | `S.R.R.R.R.R.R.R.S.S.S.S.` | `R.R.R.R.R.R.R.R.R.S.S.S.` |
 | `minecraft:ocean` (off -> temperate) | `R.R.R.R.R.R.R.R.R.R.R.R.` | `R.R.R.R.R.R.R.R.R.S.S.S.` |
+| `terralith:basalt_cliffs` (ss-temperate -> temperate) | `S.R.R.R.R.R.R.R.S.S.S.S.` | `R.R.R.R.R.R.R.R.R.S.S.S.` |
+| `terralith:blooming_plateau` (ss-temperate -> temperate) | `S.R.R.R.R.R.R.R.S.S.S.S.` | `R.R.R.R.R.R.R.R.R.S.S.S.` |
+| `terralith:granite_cliffs` (ss-temperate -> temperate) | `S.R.R.R.R.R.R.R.S.S.S.S.` | `R.R.R.R.R.R.R.R.R.S.S.S.` |
+| `terralith:lush_valley` (ss-temperate -> temperate) | `S.R.R.R.R.R.R.R.S.S.S.S.` | `R.R.R.R.R.R.R.R.R.S.S.S.` |
+| `terralith:mirage_isles` (off -> temperate) | `R.R.R.R.R.R.R.R.R.R.R.R.` | `R.R.R.R.R.R.R.R.R.S.S.S.` |
 | `terralith:temperate_highlands` (ss-tropical -> temperate) | `R.R.R.R.R.-.-.R.R.R.R.R.` | `R.R.R.R.R.R.R.R.R.S.S.S.` |
+| `terralith:valley_clearing` (ss-temperate -> temperate) | `S.R.R.R.R.R.R.R.S.S.S.S.` | `R.R.R.R.R.R.R.R.R.S.S.S.` |
+| `terralith:white_cliffs` (ss-temperate -> temperate) | `S.R.R.R.R.R.R.R.S.S.S.S.` | `R.R.R.R.R.R.R.R.R.S.S.S.` |
 | `minecraft:deep_lukewarm_ocean` (off -> tropical) | `R.R.R.R.R.R.R.R.R.R.R.R.` | `R.R.R.R.R.-.-.R.R.R.R.R.` |
 | `minecraft:lukewarm_ocean` (off -> tropical) | `R.R.R.R.R.R.R.R.R.R.R.R.` | `R.R.R.R.R.-.-.R.R.R.R.R.` |
 | `minecraft:warm_ocean` (off -> tropical) | `R.R.R.R.R.R.R.R.R.R.R.R.` | `R.R.R.R.R.-.-.R.R.R.R.R.` |
@@ -364,13 +363,37 @@ Cells: what falls during a storm (the world is raining), at sea level (y80 or be
 | `minecraft:lukewarm_ocean` | 0.5 |  | rain | warm 100 (n=647) | 3.2% | never | R | R | R | R | R | - | - | R | R | R | R | R |
 | `minecraft:warm_ocean` | 0.5 |  | rain | hot 99 (n=598) | 3.0% | never | R | R | R | R | R | - | - | R | R | R | R | R |
 
-### 3.6 Temperate (tagged) (3, 14.2%)
+### 3.6 Temperate (tagged) (27, 25.6%)
 
 | Biome | Base | Mod | Declared | Bands | Share | Snow line | ESp | MSp | LSp | ESu | MSu | LSu | EAu | MAu | LAu | EWi | MWi | LWi |
 |---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
 | `terralith:temperate_highlands` | 0.9 |  | rain | temperate 76, cold 22 (n=123) | 0.6% | y320 / all | R | R | R | R | R | R | R | R | R | S | S | S |
+| `minecraft:plains` | 0.8 |  | rain | temperate 82, cold 17 (n=395) | 2.0% | y320 / all | R | R | R | R | R | R | R | R | R | S | S | S |
+| `minecraft:sunflower_plains` | 0.8 |  | rain | temperate 95 (n=22) | 0.1% | y320 / all | R | R | R | R | R | R | R | R | R | S | S | S |
+| `minecraft:dark_forest` | 0.7 |  | rain | temperate 99 (n=298) | 1.5% | y320 / all | R | R | R | R | R | R | R | R | R | S | S | S |
+| `minecraft:flower_forest` | 0.7 |  | rain | temperate 93 (n=33) | 0.2% | y320 / all | R | R | R | R | R | R | R | R | R | S | S | S |
+| `minecraft:forest` | 0.7 |  | rain | temperate 85, cold 13 (n=458) | 2.3% | y320 / all | R | R | R | R | R | R | R | R | R | S | S | S |
+| `terralith:alpha_islands` | 0.7 |  | rain | temperate 65, warm 15, hot 11 (n=26) | 0.1% | y320 / all | R | R | R | R | R | R | R | R | R | S | S | S |
+| `terralith:blooming_valley` | 0.7 |  | rain | temperate 72, cold 20 (n=44) | 0.2% | y320 / all | R | R | R | R | R | R | R | R | R | S | S | S |
+| `terralith:lavender_forest` | 0.7 |  | rain | cold 53, temperate 36, frozen 10 (n=90) | 0.5% | y320 / all | R | R | R | R | R | R | R | R | R | S | S | S |
+| `terralith:lavender_valley` | 0.7 |  | rain | temperate 100 (n=29) | 0.1% | y320 / all | R | R | R | R | R | R | R | R | R | S | S | S |
+| `terralith:mirage_isles` | 0.7 |  | rain | cold 65, temperate 26 (n=23) | 0.1% | y320 / all | R | R | R | R | R | R | R | R | R | S | S | S |
+| `terralith:moonlight_grove` | 0.7 |  | rain | cold 100 (n=42) | 0.2% | y320 / all | R | R | R | R | R | R | R | R | R | S | S | S |
+| `terralith:moonlight_valley` | 0.7 |  | rain | cold 94 (n=37) | 0.2% | y320 / all | R | R | R | R | R | R | R | R | R | S | S | S |
+| `terralith:sakura_grove` | 0.7 |  | rain | temperate 93 (n=96) | 0.5% | y320 / all | R | R | R | R | R | R | R | R | R | S | S | S |
+| `terralith:sakura_valley` | 0.7 |  | rain | temperate 78, cold 18 (n=32) | 0.2% | y320 / all | R | R | R | R | R | R | R | R | R | S | S | S |
+| `terralith:stony_spires` | 0.7 |  | rain | temperate 72, cold 16, warm 11 (n=43) | 0.2% | y320 / all | R | R | R | R | R | R | R | R | R | S | S | S |
+| `minecraft:birch_forest` | 0.6 |  | rain | temperate 100 (n=51) | 0.3% | y320 / all | R | R | R | R | R | R | R | R | R | S | S | S |
+| `minecraft:old_growth_birch_forest` | 0.6 |  | rain | temperate 95 (n=89) | 0.4% | y320 / all | R | R | R | R | R | R | R | R | R | S | S | S |
 | `minecraft:deep_ocean` | 0.5 |  | rain | temperate 97 (n=1701) | 8.5% | y320 / all | R | R | R | R | R | R | R | R | R | S | S | S |
+| `minecraft:meadow` | 0.5 |  | rain | temperate 68, cold 31 (n=158) | 0.8% | y320 / all | R | R | R | R | R | R | R | R | R | S | S | S |
 | `minecraft:ocean` | 0.5 |  | rain | temperate 99 (n=1027) | 5.1% | y320 / all | R | R | R | R | R | R | R | R | R | S | S | S |
+| `terralith:basalt_cliffs` | 0.5 |  | rain | warm 71, temperate 18, hot 10 (n=60) | 0.3% | y320 / all | R | R | R | R | R | R | R | R | R | S | S | S |
+| `terralith:blooming_plateau` | 0.5 |  | rain | temperate 81, cold 16 (n=53) | 0.3% | y320 / all | R | R | R | R | R | R | R | R | R | S | S | S |
+| `terralith:granite_cliffs` | 0.4 |  | rain | warm 43, hot 41, temperate 15 (n=60) | 0.3% | y320 / all | R | R | R | R | R | R | R | R | R | S | S | S |
+| `terralith:lush_valley` | 0.4 |  | rain | cold 88, frozen 11 (n=18) | <0.1% | y320 / all | R | R | R | R | R | R | R | R | R | S | S | S |
+| `terralith:valley_clearing` | 0.4 |  | rain | temperate 66, warm 30 (n=60) | 0.3% | y320 / all | R | R | R | R | R | R | R | R | R | S | S | S |
+| `terralith:white_cliffs` | 0.4 |  | rain | cold 85, temperate 15 (n=60) | 0.3% | y320 / all | R | R | R | R | R | R | R | R | R | S | S | S |
 
 ### 3.7 Cold (snow Late Autumn to Early Spring) (22, 22.6%)
 
@@ -399,73 +422,45 @@ Cells: what falls during a storm (the world is raining), at sea level (y80 or be
 | `minecraft:windswept_hills` | 0.2 |  | rain | cold 83, frozen 11 (n=59) | 0.3% | y320 / all | S | R | R | R | R | R | R | R | S | S | S | S |
 | `terralith:windswept_spires` | 0.2 |  | rain | cold 86, frozen 13 (n=30) | 0.1% | y320 / all | S | R | R | R | R | R | R | R | S | S | S | S |
 
-### 3.8 Temperate by Serene Seasons' rule (untagged) (23, 11.3%)
-
-| Biome | Base | Mod | Declared | Bands | Share | Snow line | ESp | MSp | LSp | ESu | MSu | LSu | EAu | MAu | LAu | EWi | MWi | LWi |
-|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
-| `minecraft:plains` | 0.8 |  | rain | temperate 82, cold 17 (n=395) | 2.0% | y320 / all | R | R | R | R | R | R | R | R | R | S | S | S |
-| `minecraft:sunflower_plains` | 0.8 |  | rain | temperate 95 (n=22) | 0.1% | y320 / all | R | R | R | R | R | R | R | R | R | S | S | S |
-| `minecraft:dark_forest` | 0.7 |  | rain | temperate 99 (n=298) | 1.5% | y320 / all | R | R | R | R | R | R | R | R | R | S | S | S |
-| `minecraft:flower_forest` | 0.7 |  | rain | temperate 93 (n=33) | 0.2% | y320 / all | R | R | R | R | R | R | R | R | R | S | S | S |
-| `minecraft:forest` | 0.7 |  | rain | temperate 85, cold 13 (n=458) | 2.3% | y320 / all | R | R | R | R | R | R | R | R | R | S | S | S |
-| `terralith:alpha_islands` | 0.7 |  | rain | temperate 65, warm 15, hot 11 (n=26) | 0.1% | y320 / all | R | R | R | R | R | R | R | R | R | S | S | S |
-| `terralith:blooming_valley` | 0.7 |  | rain | temperate 72, cold 20 (n=44) | 0.2% | y320 / all | R | R | R | R | R | R | R | R | R | S | S | S |
-| `terralith:lavender_forest` | 0.7 |  | rain | cold 53, temperate 36, frozen 10 (n=90) | 0.5% | y320 / all | R | R | R | R | R | R | R | R | R | S | S | S |
-| `terralith:lavender_valley` | 0.7 |  | rain | temperate 100 (n=29) | 0.1% | y320 / all | R | R | R | R | R | R | R | R | R | S | S | S |
-| `terralith:moonlight_grove` | 0.7 |  | rain | cold 100 (n=42) | 0.2% | y320 / all | R | R | R | R | R | R | R | R | R | S | S | S |
-| `terralith:moonlight_valley` | 0.7 |  | rain | cold 94 (n=37) | 0.2% | y320 / all | R | R | R | R | R | R | R | R | R | S | S | S |
-| `terralith:sakura_grove` | 0.7 |  | rain | temperate 93 (n=96) | 0.5% | y320 / all | R | R | R | R | R | R | R | R | R | S | S | S |
-| `terralith:sakura_valley` | 0.7 |  | rain | temperate 78, cold 18 (n=32) | 0.2% | y320 / all | R | R | R | R | R | R | R | R | R | S | S | S |
-| `terralith:stony_spires` | 0.7 |  | rain | temperate 72, cold 16, warm 11 (n=43) | 0.2% | y320 / all | R | R | R | R | R | R | R | R | R | S | S | S |
-| `minecraft:birch_forest` | 0.6 |  | rain | temperate 100 (n=51) | 0.3% | y320 / all | R | R | R | R | R | R | R | R | R | S | S | S |
-| `minecraft:old_growth_birch_forest` | 0.6 |  | rain | temperate 95 (n=89) | 0.4% | y320 / all | R | R | R | R | R | R | R | R | R | S | S | S |
-| `minecraft:meadow` | 0.5 |  | rain | temperate 68, cold 31 (n=158) | 0.8% | y320 / all | R | R | R | R | R | R | R | R | R | S | S | S |
-| `terralith:basalt_cliffs` | 0.5 |  | rain | warm 71, temperate 18, hot 10 (n=60) | 0.3% | y320 / all | R | R | R | R | R | R | R | R | R | S | S | S |
-| `terralith:blooming_plateau` | 0.5 |  | rain | temperate 81, cold 16 (n=53) | 0.3% | y320 / all | R | R | R | R | R | R | R | R | R | S | S | S |
-| `terralith:granite_cliffs` | 0.4 |  | rain | warm 43, hot 41, temperate 15 (n=60) | 0.3% | y320 / all | R | R | R | R | R | R | R | R | R | S | S | S |
-| `terralith:lush_valley` | 0.4 |  | rain | cold 88, frozen 11 (n=18) | <0.1% | y320 / all | R | R | R | R | R | R | R | R | R | S | S | S |
-| `terralith:valley_clearing` | 0.4 |  | rain | temperate 66, warm 30 (n=60) | 0.3% | y320 / all | R | R | R | R | R | R | R | R | R | S | S | S |
-| `terralith:white_cliffs` | 0.4 |  | rain | cold 85, temperate 15 (n=60) | 0.3% | y320 / all | R | R | R | R | R | R | R | R | R | S | S | S |
-
-### 3.9 Permanent spring (1, <0.1%)
+### 3.8 Permanent spring (1, <0.1%)
 
 | Biome | Base | Mod | Declared | Bands | Share | Snow line | ESp | MSp | LSp | ESu | MSu | LSu | EAu | MAu | LAu | EWi | MWi | LWi |
 |---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
 | `terralith:skylands_spring` | 0.5 |  | rain | temperate 100 (n=3) | <0.1% | never / all | R | R | R | R | R | R | R | R | R | S | S | S |
 
-### 3.10 Permanent summer (1, <0.1%)
+### 3.9 Permanent summer (1, <0.1%)
 
 | Biome | Base | Mod | Declared | Bands | Share | Snow line | ESp | MSp | LSp | ESu | MSu | LSu | EAu | MAu | LAu | EWi | MWi | LWi |
 |---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
 | `terralith:skylands_summer` | 0.5 |  | rain | warm 100 (n=4) | <0.1% | never | R | R | R | R | R | R | R | R | R | R | R | R |
 
-### 3.11 Permanent autumn (1, <0.1%)
+### 3.10 Permanent autumn (1, <0.1%)
 
 | Biome | Base | Mod | Declared | Bands | Share | Snow line | ESp | MSp | LSp | ESu | MSu | LSu | EAu | MAu | LAu | EWi | MWi | LWi |
 |---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
 | `terralith:skylands_autumn` | 0.5 |  | rain | temperate 100 (n=4) | <0.1% | never / all | R | R | R | R | R | R | R | R | R | S | S | S |
 
-### 3.12 Permanent winter (frozen, shown as Winter) (1, <0.1%)
+### 3.11 Permanent winter (frozen, shown as Winter) (1, <0.1%)
 
 | Biome | Base | Mod | Declared | Bands | Share | Snow line | ESp | MSp | LSp | ESu | MSu | LSu | EAu | MAu | LAu | EWi | MWi | LWi |
 |---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
 | `terralith:skylands_winter` | 0.2 |  | snow | cold 100 (n=1) | <0.1% | all | S | S | S | S | S | S | S | S | S | S | S | S |
 
-### 3.13 Adaptive (rivers and beaches) (7, 5.9%)
+### 3.12 Adaptive (rivers and beaches) (7, 5.9%)
 
 Each column takes the nearest land biome's type and temperature (rings of 8 directions out to the Calendar config `[seasons] adaptiveRadius`). "Land in its bands" is what the climate samples put around it: the most common land classes in the bands where the biome was sampled.
 
 | Biome | Base | Bands | Share | Land in its bands |
 |---|---|---|---|---|
-| `minecraft:beach` | 0.8 | temperate 45, warm 28, cold 26 (n=257) | 1.3% | cold 29%, ss-temperate 27%, dry 16%, tropical 13%, frozen 7% |
-| `terralith:gravel_beach` | 0.8 | temperate 50, cold 26, warm 22 (n=132) | 0.7% | cold 31%, ss-temperate 29%, dry 14%, tropical 12%, frozen 7% |
-| `minecraft:stony_shore` | 0.6 | temperate 98 (n=60) | 0.3% | ss-temperate 46%, cold 28%, frozen 9%, tropical 7%, dry 6% |
-| `minecraft:river` | 0.5 | temperate 50, cold 25, warm 24 (n=375) | 1.9% | cold 30%, ss-temperate 29%, dry 14%, tropical 12%, frozen 7% |
+| `minecraft:beach` | 0.8 | temperate 45, warm 28, cold 26 (n=257) | 1.3% | cold 29%, temperate 29%, dry 16%, tropical 13%, frozen 7% |
+| `terralith:gravel_beach` | 0.8 | temperate 50, cold 26, warm 22 (n=132) | 0.7% | temperate 31%, cold 31%, dry 14%, tropical 12%, frozen 7% |
+| `minecraft:stony_shore` | 0.6 | temperate 98 (n=60) | 0.3% | temperate 48%, cold 28%, frozen 9%, tropical 7%, dry 6% |
+| `minecraft:river` | 0.5 | temperate 50, cold 25, warm 24 (n=375) | 1.9% | temperate 31%, cold 30%, dry 14%, tropical 12%, frozen 7% |
 | `terralith:warm_river` | 0.5 | hot 73, warm 26 (n=234) | 1.2% | arid 73%, dry 13%, tropical 9% |
 | `minecraft:snowy_beach` | 0.05 | frozen 100 (n=54) | 0.3% | frozen 93%, cold 6% |
 | `minecraft:frozen_river` | 0 | frozen 100 (n=63) | 0.3% | frozen 93%, cold 6% |
 
-### 3.14 Seasons off (blacklisted) (15, 0.1%)
+### 3.13 Seasons off (blacklisted) (14, -)
 
 | Biome | Base | Mod | Declared | Bands | Share | Snow line | ESp | MSp | LSp | ESu | MSu | LSu | EAu | MAu | LAu | EWi | MWi | LWi |
 |---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
@@ -480,7 +475,6 @@ Each column takes the nearest land biome's type and temperature (rings of 8 dire
 | `minecraft:dripstone_caves` | 0.8 |  | rain | - | - | never | R | R | R | R | R | R | R | R | R | R | R | R |
 | `terralith:cave/frostfire_caves` | 0.8 |  | rain | - | - | never | R | R | R | R | R | R | R | R | R | R | R | R |
 | `terralith:cave/thermal_caves` | 0.8 |  | rain | - | - | never | R | R | R | R | R | R | R | R | R | R | R | R |
-| `terralith:mirage_isles` | 0.7 |  | rain | cold 65, temperate 26 (n=23) | 0.1% | never | R | R | R | R | R | R | R | R | R | R | R | R |
 | `terralith:cave/deep_caves` | 0.6 |  | rain | - | - | never | R | R | R | R | R | R | R | R | R | R | R | R |
 | `minecraft:lush_caves` | 0.5 |  | rain | temperate 100 (n=1) | - | never | R | R | R | R | R | R | R | R | R | R | R | R |
 | `terralith:cave/underground_jungle` | 0.5 |  | rain | - | - | never | R | R | R | R | R | R | R | R | R | R | R | R |

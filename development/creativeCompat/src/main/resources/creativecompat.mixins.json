@@ -69,7 +69,8 @@
     "CorpseGuisMixin",
     "CorpseNameMixin",
     "CorpseTransferMessageMixin",
-    "StrayBareMixin"
+    "StrayBareMixin",
+    "StrayBareSaveMixin"
   ],
   "client": [
     "GeckoItemHudBatchMixin",
