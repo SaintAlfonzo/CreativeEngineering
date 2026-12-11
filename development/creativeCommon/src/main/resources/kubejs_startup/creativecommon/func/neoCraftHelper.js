@@ -2046,6 +2046,30 @@ global.NCH = {
 		e.custom(json).id(`${global.NCH.ns()}:ddsanding/${idSuffix}`)
 	},
 
+	// Dreams n' Desires freezing fan (create_dd:freezing, catalyst #create_dd:fan_processing_catalysts/freezing). One input
+	// item at a time, up to 12 outputs, chances allowed (each output rolls on its own).
+	//   R.ddFreezing(Item.of(i.snow_block).withChance(0.125), i.snow, e, 'snow/snow_block_from_layer')
+	ddFreezing(output, input, e, idOverride) {
+		if (!global.has('create', 'create_dd')) return global.NCH._skip('create', 'create_dd')
+		if (!e) throw new Error('ddFreezing called without event object!')
+		var idSuffix = idOverride ?? global.NCH.toId(output, input, 'ddfreezing')
+		var ctx = 'ddFreezing ' + idSuffix
+
+		global.NCH._validateAny(input, ctx + ' input')
+		var outputs = Array.isArray(output) ? output : [output]
+		if (outputs.length > 12) global.NCH._warn(ctx, 'freezing takes up to 12 outputs')
+		var results = outputs.map((o, n) => {
+			global.NCH._validateAny(o, ctx + ' output ' + n)
+			return global.NCH._itemJson(o, { countMode: 'flat', includeChance: true, context: ctx + ' output ' + n })
+		})
+
+		e.custom({
+			type: 'create_dd:freezing',
+			ingredients: [global.NCH._itemJson(input, { countMode: 'none', context: ctx + ' input' })],
+			results: results
+		}).id(`${global.NCH.ns()}:ddfreezing/${idSuffix}`)
+	},
+
 	// Flavor craft (Creative Delight food/FlavorRecipe; renamed from seasoning, food/seasoning #25): food + one of each
 	// flavor's item, shapeless, gives the same food with those flavors added as NBT (Flavors). flavors: a global.flavor
 	// key or an array of them (Creative Delight's kubejs_startup/creativedelight/flavors.js, which holds each one's item,

@@ -24,6 +24,10 @@ ServerEvents.recipes(e => {
 		R.viVibrating(i.snowball, i.snow, e, 'snow/snowball_from_layer')
 	}
 
-	// Create: Dreams & Desires' freezing fan froze 1 layer into a whole snow block (its snowball -> layer stays)
-	if (global.has('create_dd')) R.remove({ id: 'create_dd:freezing/snow' }, e)
+	// Create: Dreams & Desires' freezing fan froze 1 layer into a whole snow block (its snowball -> layer stays); now
+	// 8 layers make about 1 block: a fan recipe takes one item at a time, so 1 in 8 per layer (CS-44, CS-157)
+	if (global.has('create_dd')) {
+		R.remove({ id: 'create_dd:freezing/snow' }, e)
+		R.ddFreezing(Item.of(i.snow_block).withChance(0.125), i.snow, e, 'snow/snow_block_from_layer')
+	}
 })

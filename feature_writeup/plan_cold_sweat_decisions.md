@@ -7,7 +7,7 @@ Answer by id in chat ("CS-34 rec") or after `Answer:`; "rec" takes the recommend
 ruling in the plan and leaves this file. When it is empty it stays, with a note saying so, for reuse by testing and
 fixes. Every recommendation is an agent proposal.
 
-Status 2026-12-11: CS-122 to CS-128 are build defaults of phase R1 and CS-129 to CS-137 of phase R2, CS-138 to CS-142 of phase R3, CS-143 of R4, CS-144 to CS-146, CS-147 to CS-148 and CS-149 to CS-150 of R5, CS-151 to CS-155 of R6, CS-156 of R7 (plan section 12). Status 2026-12-10 (second round): the GUI notes, CS-67 to CS-103 and CS-118, CS-119 were answered and are rulings in
+Status 2026-12-11: CS-122 to CS-128 are build defaults of phase R1 and CS-129 to CS-137 of phase R2, CS-138 to CS-142 of phase R3, CS-143 of R4, CS-144 to CS-146, CS-147 to CS-148 and CS-149 to CS-150 of R5, CS-151 to CS-155 of R6, CS-156 to CS-157 of R7 (plan section 12). Status 2026-12-10 (second round): the GUI notes, CS-67 to CS-103 and CS-118, CS-119 were answered and are rulings in
 plan section 11. Open: CS-121 (waits on a render the owner asked for). CS-120 answered 2026-12-11 (plan 11.4).
 
 Earlier: CS-34 to CS-66, CS-83, CS-104 to CS-117 are rulings in plan sections 9 and 10.
@@ -369,4 +369,13 @@ carved: `minecraft:ice`, `packed_ice`, `blue_ice` (not frosted ice), only when n
 layer piles that were mostly natural accumulated snow, so no rate constant changed. Rows `biomes #25`, `#27`.
 - a: as built (rec)
 - b: other jitter amplitude, or the mound also capped at 1 block
+- Answer:
+
+CS-157. **D&D freezing: layer -> snow block at 1 in 8 (agent default 2026-12-11, built, owner to confirm).** CS-44 asks
+for 8 snowballs -> 1 snow block. A Create fan recipe takes one item at a time, and D&D's own snowball -> layer
+freezing recipe uses the snowball (one input, one recipe), so the block comes from the layer: each snow layer frozen
+gives a snow block 1 time in 8 and is used up otherwise (a layer and a snowball are worth the same, SN-15). Helper
+`global.NCH.ddFreezing` (Creative Common), recipe in Creative Elements' `snow_recipes.js`. Row `mod-integration #165`.
+- a: as built (rec)
+- b: snowball -> snow block at 1 in 8, dropping D&D's snowball -> layer
 - Answer:
