@@ -1,0 +1,10 @@
+{
+  "type": "frostbittenbackport:ice_cave_bands",
+  "config": {
+    "noise": "frostbittenbackport:ice_cave_gradient",
+    "biome": "frostbittenbackport:ice_caves",
+    "replaceable": "#frostbittenbackport:ice_cave_band_replaceables",
+    "thin_band": {"Name": "minecraft:calcite"},
+    "wide_band": {"Name": "minecraft:packed_ice"}
+  }
+}

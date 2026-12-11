@@ -53,3 +53,16 @@ Written 2026-12-06 at part A. Row status lives in `todo.csv`; this note keeps se
   sets it directly. Thick (Immersive Weathering) icicles get the same `attached` state from Creative Compat
   (`ThickIcicleBase`, `IwIcicleBaseStateMixin` adds it in PointedDripstoneBlock's state definition only for that
   class; `temperature #87`), drawn by the pack blockstate in `kubejs/assets/immersive_weathering/`.
+
+**Ice cave content (2026-12-11, `creative-split #8`)**
+- Data from 26.4's `worldgen/feature` and `placed_feature` through a one-off converter (not kept): inline configs get
+  1.19.2's `config` wrapper, block states `{"Name": ...}`, int and float providers 1.19.2's `value` object, own tags and
+  26.4-only types (`sequence`, `large_speleothem`, rule tests) the `frostbittenbackport` namespace.
+- 1.19.2 rule tests see only the block state: `height_match` reads a ThreadLocal set by `OreFeatureMixin` around the
+  static `OreFeature.canPlaceOre` (m_225186_, which gets the tested position) and cleared at its return.
+- `ChunkGenerator.featuresPerStep` is memoized from the biome source passed to the constructor, not the field: a biome
+  added at runtime must go into that source's own (mutable `ObjectLinkedOpenHashSet`) possible biomes before the first
+  decoration, or its features have no place in the step order. `IceCaveBiomes` does it in `ServerAboutToStartEvent`
+  (before `loadLevel`). The added biome list lives in a mixin field, so `level.dat` keeps the vanilla codec data.
+- 26.4's `ice_cave_gradient` noise (`base_amplitude` 1.1817...) is exactly the legacy (1.19.2) noise with first octave
+  -4 and amplitudes 1, 0, 1: 26.4's `createParity` base amplitude for those values.

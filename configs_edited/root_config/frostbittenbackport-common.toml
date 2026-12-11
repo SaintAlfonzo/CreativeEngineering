@@ -10,3 +10,8 @@
 	icicleChance = 0.5333
 	#Item id of the icicle a Frostbitten holds; an unknown id falls back to the sharp icicle.
 	icicleItem = "immersive_weathering:icicle"
+
+[iceCaves]
+	#26.4's ice caves biome in the overworld (Frostbitten Backport's own placement, no TerraBlender).
+	#Pack: off (CS-93); Terralith has its own ice caves.
+	generate = false

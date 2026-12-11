@@ -109,6 +109,18 @@ public final class FrostbittenRulesTest {
 		check(FrostbittenRules.crevasseGapFill(60, 62, 3, 3) == 58, "lids 2 apart: gap shrunk to 1, highest lid 3 above air");
 		check(FrostbittenRules.crevasseGapFill(60, 65, 2, 3) == 59, "lids 5 apart: gap 0, never water over the lowest lid");
 		check(FrostbittenRules.ICICLE_MAX_GROWTH == 4 && FrostbittenRules.BRITTLE_ICE_DELAY == 24, "26.4 growth cap 4, brittle ice 24 ticks");
+		// creative-split #8 (FBB-H03): large icicle profile and ice cave bands, 26.4-rc-1 values
+		check((int) FrostbittenRules.speleothemHeight(8, 8, 1.0, 0.5) == 0, "large icicle: nothing at the rim");
+		check((int) FrostbittenRules.speleothemHeight(0, 8, 1.0, 0.5) == 24, "large icicle: radius 8, scale 1 -> 24 at the axis");
+		check((int) FrostbittenRules.speleothemHeight(4, 8, 1.0, 0.5) == 6, "large icicle: half way out -> 6");
+		check((int) FrostbittenRules.speleothemHeight(0, 8, 2.0, 0.5) == 48, "large icicle: scale doubles the height");
+		check(FrostbittenRules.speleothemHeight(0, 8, 1.0, 0.5) == FrostbittenRules.speleothemHeight(0.4, 8, 1.0, 0.5),
+				"large icicle: flat top inside the bluntness");
+		check(FrostbittenRules.iceBand(-0.55) == 1 && FrostbittenRules.iceBand(0.0) == 2 && FrostbittenRules.iceBand(0.25) == 1,
+				"bands: calcite, packed ice, calcite");
+		check(FrostbittenRules.iceBand(0.4) == 2 && FrostbittenRules.iceBand(0.6) == 1, "bands: packed ice, calcite");
+		check(FrostbittenRules.iceBand(-0.7) == 0 && FrostbittenRules.iceBand(0.8) == 0, "outside -0.6 to 0.7: stone stays");
+		check(FrostbittenRules.iceBand(-0.5) == 1 && FrostbittenRules.iceBand(0.5) == 2, "edges: first band wins");
 		System.out.println(fails == 0 ? "ALL " + checks + " OK" : fails + " FAILED of " + checks);
 		System.exit(fails == 0 ? 0 : 1);
 	}

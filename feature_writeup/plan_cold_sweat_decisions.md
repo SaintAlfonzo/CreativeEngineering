@@ -7,7 +7,7 @@ Answer by id in chat ("CS-34 rec") or after `Answer:`; "rec" takes the recommend
 ruling in the plan and leaves this file. When it is empty it stays, with a note saying so, for reuse by testing and
 fixes. Every recommendation is an agent proposal.
 
-Status 2026-12-11: CS-122 to CS-128 are build defaults of phase R1 and CS-129 to CS-137 of phase R2, CS-138 to CS-142 of phase R3, CS-143 of R4, CS-144 to CS-146, CS-147 to CS-148 and CS-149 to CS-150 of R5 (plan section 12). Status 2026-12-10 (second round): the GUI notes, CS-67 to CS-103 and CS-118, CS-119 were answered and are rulings in
+Status 2026-12-11: CS-122 to CS-128 are build defaults of phase R1 and CS-129 to CS-137 of phase R2, CS-138 to CS-142 of phase R3, CS-143 of R4, CS-144 to CS-146, CS-147 to CS-148 and CS-149 to CS-150 of R5, CS-151 to CS-155 of R6 (plan section 12). Status 2026-12-10 (second round): the GUI notes, CS-67 to CS-103 and CS-118, CS-119 were answered and are rulings in
 plan section 11. Open: CS-121 (waits on a render the owner asked for). CS-120 answered 2026-12-11 (plan 11.4).
 
 Earlier: CS-34 to CS-66, CS-83, CS-104 to CS-117 are rulings in plan sections 9 and 10.
@@ -333,4 +333,27 @@ Weathering thin ice block anywhere (sideways too), not only crevasse lids; broke
 ice was already removed in the pack (`removed_items.js`). Row `biomes #26`.
 - a: as built (rec)
 - b: per-column gaps, or only downward spills stopped (name it)
+- Answer:
+
+CS-154. **Ice cave bands as a feature (agent default 2026-12-11, built, unconfirmed).** 26.4's band rule (calcite and
+packed ice by a 3D gradient noise) is a surface rule there; 1.19.2's surface rules have no 3D noise condition and their
+context is not public, so Frostbitten Backport places the same bands with a first-step feature of the ice caves biome
+(`frostbittenbackport:ice_cave_bands`): stone and deepslate in ice caves cells turn calcite or packed ice by 26.4's
+thresholds and noise (`ice_cave_gradient`, first octave -4, amplitudes 1, 0, 1, which equals 26.4's base amplitude
+1.18). It runs after carving, so cave walls are banded the same; ore veins of the noise step keep their blocks. Row
+`creative-split #8`.
+- a: as built (rec)
+- b: a surface rule through an access transformer and a mixin into the overworld's noise settings
+- Answer:
+
+CS-155. **Ice caves placed by extending the overworld's multi-noise source (agent default 2026-12-11, built,
+unconfirmed).** "Own biome source" (CS-93) is built as a runtime extension, not a new saved biome source type: before
+the levels load, with `[iceCaves] generate` on, the overworld's multi-noise source answers from its own biome points
+plus 26.4's ice caves point (nearest point wins, as in 26.4), and the biome joins its possible biomes. The world's
+saved settings keep the plain source, so a world made with it on still loads without the jar (chunks already made keep
+the biome id). A non-multi-noise overworld (flat, single biome, another mod's source) gets no ice caves; a source that
+already lists `frostbittenbackport:ice_caves` is left alone. Jar default on (26.4), pack config off. Row
+`creative-split #8`.
+- a: as built (rec)
+- b: a saved biome source type (`frostbittenbackport:ice_caves` wrapping the overworld's) through a world preset
 - Answer:

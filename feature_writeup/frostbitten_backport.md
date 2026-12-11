@@ -62,9 +62,17 @@ Behavior is written on Forge 1.19.2 from what 26.4 does; textures and sounds are
   cracking spreads to brittle ice beside a break) until it breaks into nothing; strays and Frostbitten never crack
   it (`#frostbittenbackport:does_not_break_brittle_ice`), mobs only with mobGriefing. Silk Touch drops it.
 - **Ice caves** (`temperature #32`): 26.4's biome as data (`frostbittenbackport:ice_caves`: spawns with the
-  Frostbitten at 50, colors, ice crystals on packed ice, snow patches, icicle clusters, crevasses), not generated
-  (CS-93). Feature types `frostbittenbackport:crevasse` (26.4's crevasse: a wandering pit carved in the cave floor,
+  Frostbitten at 50, colors, ice crystals on packed ice, snow patches, icicle clusters, crevasses), placed only with
+  `[iceCaves] generate` (below; CS-93). Feature types `frostbittenbackport:crevasse` (26.4's crevasse: a wandering pit carved in the cave floor,
   water at the bottom, a brittle ice lid) and `frostbittenbackport:icicle_cluster` (ceiling icicles).
+- **Ice cave content and placement** (`creative-split #8`, CS-93, CS-154, CS-155): the rest of 26.4's ice caves.
+  Large icicles (`frostbittenbackport:large_speleothem`: packed ice cones from ceiling and floor, 48 to 64 tries per
+  chunk), 26.4's 21 ice cave ore placements (each first clears a stone or deepslate blob out of the ice, then places
+  the ore in it; feature type `frostbittenbackport:sequence`, rule tests `any_of`, `all_of`, `height_match`), and the
+  calcite and packed ice bands of every stone block in the biome (`frostbittenbackport:ice_cave_bands`, 3D noise
+  `ice_cave_gradient`, CS-154). With `[iceCaves] generate` on (jar default, 26.4) the overworld's multi-noise source
+  places the biome at 26.4's climate point (cold, dry, ocean continentalness, underground, high weirdness) without
+  TerraBlender; saves keep the plain source (CS-155). Off in the pack.
 
 ### 1.1 In the pack
 
@@ -97,7 +105,9 @@ Behavior is written on Forge 1.19.2 from what 26.4 does; textures and sounds are
 (`frostbittenbackport-common.toml`), `entity/` (`Frostbitten`, `FrostbittenGoals`, `IceBall`), `item/`, `effect/`
 (`FreezingEffect`, `FreezingEvents`), `conversion/PowderSnowConversion`, `mixin/SkeletonFreezeMixin` (Mojang names,
 refmap), `client/`, `block/` (`FBBlocks`, `IcicleBlock`, `IceCrystalBlock`, `BrittleIceBlock`, `FBTags`), `worldgen/`
-(`FBFeatures`, `CrevasseFeature` and config, `IcicleClusterFeature` and config). Recipes:
+(`FBFeatures`, `CrevasseFeature` and config, `IcicleClusterFeature` and config, `LargeIcicleFeature`, `SequenceFeature`,
+`IceCaveBandsFeature` and their configs, `IceCaveBiomes`, `rule/FBRuleTests`; mixins `OreFeatureMixin`,
+`MultiNoiseBiomeSourceMixin`). Recipes:
 `kubejs/data/frostbittenbackport/kubejs/recipes.js` and `blocks.js` (copied into the jar). Worldgen data in
 `data/frostbittenbackport/worldgen/`. Agent note:
 [frostbitten-backport](agent_notes/frostbitten-backport.md).
@@ -167,6 +177,9 @@ In game, part B (`temperature #31`, `#32`; UI checks also in [user_checks.md](te
   Weakness for 30 s; kill it -> arrows and bones, sometimes a Tipped Arrow of Weakness; sounds and subtitles
   ("Parched crackles"); the spawn egg in JEI. `/locate biome minecraft:desert`, at night -> Parched among the
   spawns.
+- [ ] **FBB-17 Ice cave data loads:** (`creative-split #8`) any pack server start -> `logs/latest.log` has no error
+  naming `frostbittenbackport:` worldgen (the large icicle, ice cave ores, bands and noise load with ice caves off). Ice
+  cave generation itself is not tested (CS-93).
 - [ ] **FBB-16 Thick icicle base:** hang 12 thick (Immersive Weathering) icicle columns of 4 under a stone ceiling
   (`/setblock` or the icicle item with `sharedItemThinChance` 0) -> about 1 in 3 show Frostbitten Backport's frosty
   collar at the top segment, columns of 3 or less never; F3 on the top segment reads `attached=true` on those;
@@ -180,6 +193,9 @@ Offline (part B), `bash tools/test_frostbitten.sh`:
 - [x] **FBB-H02 Ice rules:** the base share (about 2/3 at length 4, none shorter, the 26.4
 settings, stable as a column grows), WTHIT stage names, segment kinds by length, cluster lengths and chances, crevasse
 thick spots.
+- [x] **FBB-H03 Ice cave rules:** (`creative-split #8`) the large icicle profile (radius 8: 24 at the axis, 6 half
+  way out, nothing at the rim, doubled by scale 2, flat inside the bluntness) and the five ice cave bands by noise
+  value (outside -0.6 to 0.7 stone stays, the first band wins at an edge).
 
 ## 4. History
 

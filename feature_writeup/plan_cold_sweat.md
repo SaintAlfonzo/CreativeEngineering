@@ -1209,4 +1209,7 @@ CS-153; Frostbitten Backport, Creative Compat, Creative Worldgen) built. Next: `
 Backport ships 26.4's ice cave content: read the 26.4-rc-1 client jar with Vineflower per
 [frostbitten-backport](agent_notes/frostbitten-backport.md), re-implement, not translate; large icicle feature, ore
 variants, the ice band surface rule, and a jar-own biome source placing `frostbittenbackport:ice_caves` without
-TerraBlender, all behind one config key off by default in the pack; no in-game ice cave test by CS-93), then R7.
+TerraBlender, all behind one config key off by default in the pack; no in-game ice cave test by CS-93), then R7. R6 part 3
+(thirteenth agent): `creative-split #8` built (large icicles, the 21 ice cave ore placements, the band rule as a
+feature CS-154, placement by extending the overworld's multi-noise source CS-155, `[iceCaves] generate` off in the
+pack; tests FBB-H03, FBB-17); R6 done. Next: R7.

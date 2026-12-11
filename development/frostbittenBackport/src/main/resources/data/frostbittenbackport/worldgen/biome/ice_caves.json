@@ -108,13 +108,16 @@
     ]
   },
   "features": [
-    [],
+    [
+      "frostbittenbackport:ice_cave_bands"
+    ],
     [
       "minecraft:lake_lava_underground",
       "minecraft:lake_lava_surface"
     ],
     [
-      "minecraft:amethyst_geode"
+      "minecraft:amethyst_geode",
+      "frostbittenbackport:large_icicle"
     ],
     [
       "minecraft:monster_room",
@@ -124,26 +127,27 @@
     [],
     [
       "minecraft:ore_tuff",
-      "minecraft:ore_coal_upper",
-      "minecraft:ore_coal_lower",
-      "minecraft:ore_iron_upper",
-      "minecraft:ore_iron_middle",
-      "minecraft:ore_iron_small",
-      "minecraft:ore_gold",
-      "minecraft:ore_gold_lower",
-      "minecraft:ore_redstone",
-      "minecraft:ore_redstone_lower",
-      "minecraft:ore_diamond",
-      "minecraft:ore_diamond_large",
-      "minecraft:ore_diamond_buried",
-      "minecraft:ore_lapis",
-      "minecraft:ore_lapis_buried",
-      "minecraft:ore_copper",
-      "minecraft:ore_gravel",
-      "minecraft:ore_diorite_upper",
-      "minecraft:ore_diorite_lower",
-      "minecraft:ore_andesite_upper",
-      "minecraft:ore_andesite_lower",
+      "frostbittenbackport:ice_cave_ore_coal_upper",
+      "frostbittenbackport:ice_cave_ore_coal_lower",
+      "frostbittenbackport:ice_cave_ore_iron_upper",
+      "frostbittenbackport:ice_cave_ore_iron_middle",
+      "frostbittenbackport:ice_cave_ore_iron_small",
+      "frostbittenbackport:ice_cave_ore_gold",
+      "frostbittenbackport:ice_cave_ore_gold_lower",
+      "frostbittenbackport:ice_cave_ore_redstone",
+      "frostbittenbackport:ice_cave_ore_redstone_lower",
+      "frostbittenbackport:ice_cave_ore_diamond",
+      "frostbittenbackport:ice_cave_ore_diamond_medium",
+      "frostbittenbackport:ice_cave_ore_diamond_large",
+      "frostbittenbackport:ice_cave_ore_diamond_buried",
+      "frostbittenbackport:ice_cave_ore_lapis",
+      "frostbittenbackport:ice_cave_ore_lapis_buried",
+      "frostbittenbackport:ice_cave_ore_copper",
+      "frostbittenbackport:ice_cave_ore_gravel",
+      "frostbittenbackport:ice_cave_ore_diorite_upper",
+      "frostbittenbackport:ice_cave_ore_diorite_lower",
+      "frostbittenbackport:ice_cave_ore_andesite_upper",
+      "frostbittenbackport:ice_cave_ore_andesite_lower",
       "minecraft:disk_sand",
       "minecraft:disk_clay",
       "minecraft:disk_gravel"

@@ -233,4 +233,25 @@ public final class FrostbittenRules {
 		int g = Math.max(0, Math.min(gap, maxGap - (highestLid - lowestLid)));
 		return lowestLid - 1 - g;
 	}
+	/**
+	 * Height of a large speleothem (26.4's large icicle, 1.19.2's large dripstone) at {@code dist} blocks from its axis:
+	 * a cone profile from 0 at the rim to the tallest at the axis, its tip flattened within {@code bluntness} of the
+	 * axis, stretched by {@code scale}. Same curve as 1.19.2's large dripstone.
+	 */
+	public static double speleothemHeight(double dist, double radius, double scale, double bluntness) {
+		double d = Math.max(dist, bluntness);
+		double r = d / radius * 0.384;
+		double h = scale * (0.75 * Math.pow(r, 4.0 / 3.0) - Math.pow(r, 2.0 / 3.0) - Math.log(r) / 3.0);
+		return Math.max(h, 0.0) / 0.384 * radius;
+	}
+
+	/** 26.4's ice cave bands by gradient noise value, first match wins: 0 none, 1 calcite, 2 packed ice. */
+	public static int iceBand(double noise) {
+		if (noise >= -0.6F && noise <= -0.5) return 1;
+		if (noise >= -0.5 && noise <= 0.2F) return 2;
+		if (noise >= 0.2F && noise <= 0.3F) return 1;
+		if (noise >= 0.3F && noise <= 0.5) return 2;
+		if (noise >= 0.5 && noise <= 0.7F) return 1;
+		return 0;
+	}
 }

@@ -6,6 +6,8 @@
   "refmap": "frostbittenbackport.refmap.json",
   "mixins": [
     "AbstractSkeletonAccessor",
+    "MultiNoiseBiomeSourceMixin",
+    "OreFeatureMixin",
     "SkeletonFreezeMixin"
   ],
   "client": [],
