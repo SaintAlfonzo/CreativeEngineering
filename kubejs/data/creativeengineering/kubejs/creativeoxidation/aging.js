@@ -11,7 +11,7 @@
 //      kubejs/server_scripts/other/feature_ports.js, recipes unchanged; ids were creativecompat:createsplashing/)
 //   c. Staged Create, Create Deco and Design n' Decor copper blocks: spout and fan splashing with the
 //      creativeoxidation:staged input (R10: "unaffected" matches only an item with no stage tag) and the stage in the
-//      result's NBT (CreativeOxidationStage); 32 items x 3 stages x 2 = 192 recipes
+//      result's NBT (CreativeOxidationStage); 37 items x 3 stages x 2 = 222 recipes
 //   d. Iron rusting (I11): Immersive Weathering's chain plain -> exposed -> weathered -> rusted for cut and plate iron
 //      (block, slab, stairs, vertical slab) and iron bars, door, trapdoor: spout and fan splashing, 33 x 2 = 66 recipes
 ServerEvents.recipes(e => {
