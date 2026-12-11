@@ -215,6 +215,8 @@ the removed `feature_writeup/testing/scratch_queue.md` under "World groups" (git
 
 - `qrun.py drive stop RUN` while a step is booting ends that step `failed: server not ready in 600 s` within
   seconds: the stop flag cuts the boot wait. Not a boot fault; the step stays resumable (r1210s1).
+- `qrun.py drive start RUN` refuses while RUNNER.md is claimed unless its `Run:` line starts with that RUN id: a
+  runner that claimed under a parent id sets `Run: <drive run id> ...` before each drive (r1211w2).
 
 ## Configs and /reload
 
@@ -328,6 +330,10 @@ the removed `feature_writeup/testing/scratch_queue.md` under "World groups" (git
   that boot); a read or a mid-run `qrun.py toml` of the Compat file does not. Tags (`creativecompat:physics/*`,
   `passthrough/*`) and the `CreativeCompatPass` NBT key kept their names. `@@modset port_chain` needed
   `creativeelements-*.jar` (Creative Delight requires it; added r1210s1) (r1210s1).
+- A `shell` step has `$INST` but not `$OUT` (that is set for `edit` only): use `..` for the OUT dir. Its output is
+  not in the row's log segment; lines appended to `logs/latest.log` are overwritten by log4j's random-access appender.
+  Send them to the console instead: `... | while IFS= read -r l; do echo "say [qshell] $l" > in.fifo; sleep 0.3; done`
+  (cwd is OUT/srv), then `sleep 2` and check `\[qshell\] .*key=value` (r1211w2 blockcut.qb).
 
 ## Regexes and log matching
 - (r1210u) `cdevtest count` replies `verb=count block=<id> n=N on=...`: write `verb=count .*\bn=N\b`, never
@@ -830,6 +836,12 @@ the removed `feature_writeup/testing/scratch_queue.md` under "World groups" (git
   RES dirs sit one level deeper (`perf/runs/RUN/client/*_res/`): a "never run" filter on `perf/runs/*/*_res/` misses them.
 - (r1210c) Pair rows: lines logged during the join (`[trade sync] applied`, `sent N trade list(s)`) come before the row
   window opens; `waitlog` / `expect` miss them, use `cli:bootexpect` / `srv:bootexpect` (CQ-TSY-01).
+- JEI's `@` search filter matches the mod NAME, not the mod id: `@create_dd`, `@railways`, `@immersive_weathering`
+  find nothing even for kept items; use `@dreams`, `@steam`, `@weathering`, `@squared` and add a kept-item control
+  that expects `n [1-9]` (r1211w2 PF-45).
+- A `--world-src` copy of a big real save with Distant Horizons on the client: the first join sat in JOINING over 7 minutes
+  (JEI tooltip indexing on the render thread, integrated server "Can't keep up"); `--xmx 6G --drop
+  'DistantHorizons-*.jar'` served in 3 minutes (r1211w2).
 
 ## Perf and timing
 
@@ -845,6 +857,10 @@ the removed `feature_writeup/testing/scratch_queue.md` under "World groups" (git
   (`git archive`); drop every jar not in `deploy/latest/verify/server.installed.sha1` (Biomes O' Plenty needs the
   TerraBlender stub only the new Worldgen nests; Devtools is built against the new Common).
   `tools/scratch_query/nsm_fixture.sh` does this (r1111 NSM).
+- A copy of a real save keeps the save's registry snapshot: ids it names that the jars lack are one-state Forge dummies,
+  so block-state counts on it are skewed; measure state counts on a fresh world (r1211w2 PF-43). Prune a save copy to
+  the region files the rows need (r.0.0 / r.0.-1 with entities and poi) and leave out `data/DistantHorizons.sqlite`
+  (7.3 GB -> 58 MB for Workspace).
 
 ## Disk cleanup during a live drive
 

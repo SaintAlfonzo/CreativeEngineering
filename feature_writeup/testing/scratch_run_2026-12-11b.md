@@ -100,6 +100,38 @@ this run uses this snapshot, through `edit` swaps or `OVERRIDEJARS`):
   after `[qshell]` (the lines carry the expected values: PASS by text; regex fixed). `[swaps] 116 dummied id(s) in the
   save handed back to the swap lists`, no `survivor is not registered`, the census finds none of the 9 cut ids.
   Retest line sent to the orchestrator 06:09.
+- 06:08 server drive r1211w2s (7 steps, `perf/runs/r1211w2/server_plan.json`; NOSWAP=1, COPYDEV=1, OVERRIDEJARS = the
+  snapshot with the fixed Common). The drive refused while RUNNER.md said `Run: r1211w2`: it needs the drive's own run
+  id first on the Run line (set to r1211w2s, then r1211w2sr).
+- 06:35 r1211w2s done: CR-112 PASS (Hearth and Harvest sunflower seeds now fertile summer, dry after 2360c7e92, added
+  by the orchestrator), WE-37 PASS (thunder no longer checked), SQ-ELB-45 PASS, IP-65 FAIL (569 unruled items, one WARN
+  each; item-physics #26), CR-119 HARNESS again with 0 cane in the river and beach controls (tag holds river, beach,
+  gravel beach, warm river): second run, new row wild-crops #19. Judge agent (scratch-judge) on s00 to s05:
+  SQ-ELB-43 BATCH-FAULT (Death Knell randomizes vanilla fall messages; three mobs survived their shock) -> BF-FIX in
+  r1210/elb.qb (negative lookahead for the vanilla deaths, health 4/1/1); SQ-CORN-09 (villagers picked up no corn, a
+  regression against r1209ff and r1210pb) and SQ-NP-06 (1 x 2 frame lit with Terrasteel made no portal) judged
+  product but unconfirmed: all three rerun in r1211w2sr.
+- 06:42 r1211w2sr: SQ-CORN-09 PASS (the r1211w2s miss was a flake); SQ-NP-06 FAIL again (same: no portal in the
+  Terrasteel-lit 1 x 2 frame; product, generators-and-tests #54); SQ-ELB-43 FAIL: the pylon cow now dies "was
+  electrocuted", the vanilla deaths pass with the lookahead, but the IE wire zombie dies with IE's own "wasn't careful
+  enough around live wiring" (product, electrified-blocks #11), and the "while fighting" cow d43k survived its shock
+  again (killed by the row's cleanup, "fell out of the world"; second fault on that check: left for a rewrite).
+- 06:45 perf session closed, report `perf/sessions/r1211w2/summary.md`. Wave 2 stopped here on the context budget;
+  scopes 2 (client half), 3 to 7 (client and pair rows) go to wave 2b (section 9). RUNNER.md released.
+
+## 9. Left for wave 2b
+
+- Client capture launch (default capture world, `--xmx 6G`, snapshot jars by `--jar`): `perf/runs/r1211w2/client_list.txt`
+  through `qclient_list.py` (CQ-OXD-46, -47, -48X, -51 in r1211/oxd_new.qb; the regenerated r1211/CQ-OXD-CAP.qb rows
+  CQ-OXD-10 to -44, among them -27 for the #152 door props and -36; the scope 6 client reruns). CQ-ELB-45 (HV pylon
+  tooltip and JEI info) has no row yet.
+- SQ-OXD-19 (recipescan and JEI copper nuggets): no row yet.
+- IP-64 (JEI for operators: single player with and without cheats, op/deop on a pair): no row yet.
+- Pairs: CQ-CR-112 (r1211/client_pair.qb, after 2360c7e92), SQ-TSY-02 (r1201d/rows/TSY.qb), r1205/C3_pair.qb (6 rows).
+- Scope 5, Cold Sweat: the plan_cold_sweat.md rows in Testing with a 2026-12-11 log entry (about 45 rows; list with
+  `todo.py find "" --plan plan_cold_sweat.md`, filter the log), FBB-05 rerun (temperature #37), crevasses and ice
+  crystals in Terralith ice caves (#43).
+- CR-119 needs an owner or developer answer first (wild-crops #19: no wild cane anywhere).
 
 ## 8. Final verdicts
 
@@ -115,3 +147,11 @@ Latest verdict per id (history in the notes). Shots for the owner under `test_ca
 | PF-123 | performance-and-server #44 | PASS | bc_res2 | oak planks, oak door, railways:track_oak, Supplementaries oak hanging sign, cherry counter, twisted shelf; no `survivor is not registered` (first run FAIL: #45) |
 | PF-124 | performance-and-server #44 | PASS | bc_res2 (text) | rose rows 16 -> 0, 769 states |
 | PF-45 | performance-and-server #42, #44 | LOOK | pf45_res4 | JEI checks pass (no cut item but Handcrafted boards; no rose item in five mods, controls found); chest opens; shots `test_captures/judgement/qrun_pf45_res4/` |
+| SQ-ELB-45 | electrified-blocks #16 | PASS | r1211w2s | LV and MV take rubber on four faces; HV stays uninsulated, rubber stays in hand |
+| SQ-ELB-43 | electrified-blocks #11 | FAIL | r1211w2sr | IE wire death reads IE's own message; row and pylon read the pool; vanilla deaths vanilla; "while fighting" check unproven (row fault) |
+| IP-65 | item-physics #26 | FAIL | r1211w2s | `[itemphysic-unruled] 569 unruled items`, one WARN each |
+| CR-112 | crops #69 | PASS | r1211w2s | 13 checks; sunflower seeds fertile summer, dry |
+| WE-37 | seasons #4 | PASS | r1211w2s | 14 checks |
+| CR-119 | wild-crops #18, #19 | INCONCLUSIVE | r1211w2s | 0 cane in the controls again (river, beach) |
+| SQ-CORN-09 | generators-and-tests #54 | PASS | r1211w2sr | first try (r1211w2s) no corn picked up: flake |
+| SQ-NP-06 | generators-and-tests #54 | FAIL | r1211w2sr | Terrasteel-lit 1 x 2 frame holds no portal (twice) |
