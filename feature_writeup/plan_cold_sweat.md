@@ -1226,4 +1226,11 @@ back within a day `#164`, corpse armor pool `corpses #12` built (Creative Worldg
 installed). Next: `corpses #13` (FrozenCorpse inventory, the cold equipment table in cold villages, ruins and loot
 structures through Creative Loot, rising once the inventory is cleared in Compat's FrozenCorpses), then
 `mod-integration #163` (Snow! Real Magic snow-holding partial blocks as snowlogged layers: SnowPiles.isCell, the
-break rules by tool and layer count, crouch-collect), then R8.
+break rules by tool and layer count, crouch-collect), then R8. R7 part 3, R8, later (fifteenth agent): the frozen
+corpse kit `corpses #13` (CS-158; Creative Worldgen built, not installed), Creative Elements optional for Creative
+Delight `creative-split #6` (Creative Delight built, not installed), Rare Ice hooks audited `mod-integration #162`
+(CS-159, nothing to build), clothing by temperature in cold and hot structure chests `loot-tables #6` (CS-160, owner to
+confirm; script only) built. Left: `mod-integration #163` analysed, not built (its row log has the path through SRM's
+`SnowCoveredBlockEntity` and `SnowVariant.layers()`; needs client model work, a plan part of its own), `creative-split
+#5` held (CS-34: another session's item physics files are still uncommitted in the working tree). Plan finish
+(writeup, test list pass, changelog bullet) waits on those two.
