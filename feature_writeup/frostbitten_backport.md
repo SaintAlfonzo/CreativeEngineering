@@ -26,6 +26,12 @@ Behavior is written on Forge 1.19.2 from what 26.4 does; textures and sounds are
   slopes, jagged peaks; 25: ice spikes, frozen river, frozen peaks, frozen and deep frozen ocean), groups of 4; the pack
   adds every other snowy biome at 10 and Terralith's ice caves at 50 (`mob_spawns.json` rules `frostbitten_snowy`,
   `frostbitten_ice_caves`). Creative Elements' cold zombies also turn Frostbitten (`temperature #21`).
+- **Parched** (`frostbittenbackport:parched`, `creative-split #7`, CS-120): 26.4's desert skeleton with its texture,
+  mesh (an outer wrap on one 64x64 texture), sounds and spawn egg: 16 health, bow shots every 50 ticks on hard and 70
+  otherwise (skeletons 20 and 40), arrows give Weakness for 30 s; loot as 26.4 (0 to 2 arrows, 0 to 2 bones, a
+  Weakness tipped arrow when a player kills it). Spawns in the desert at weight 50, groups of 4 (biome modifier
+  `parched_desert`). No powder snow conversion and no Camel Husk jockey. Creative Elements turns hot skeletons into it
+  (`temperature #82`).
 - **Ice ball** (stacks to 16): thrown like a snowball (by hand, dispenser, Frostbitten); deals its speed x 1.3 rounded
   up (2 from a player, 3 from a Frostbitten). Recipe 2 snow + 2 ice in an X; hammered on the cutting board (or with the
   hammer in the grid) it gives 2 ice cubes (CS-83).
@@ -97,7 +103,7 @@ refmap), `client/`, `block/` (`FBBlocks`, `IcicleBlock`, `IceCrystalBlock`, `Bri
 Offline: `bash tools/test_frostbitten.sh` (FrostbittenRulesTest):
 
 - [x] **FBB-H01 Numbers:** ice ball damage, throw intervals and spread by difficulty, throw or melee choice, the
-  conversion timer (140 then 300 ticks, cancel and restart), the Freezing frozen-tick hold, potion lengths.
+  conversion timer (140 then 300 ticks, cancel and restart), the Freezing frozen-tick hold, potion lengths; the Parched health, shot intervals and Weakness length (2026-12-11).
 
 In game (`temperature #20`, `#29`, `#30`):
 
@@ -149,6 +155,11 @@ In game, part B (`temperature #31`, `#32`; UI checks also in [user_checks.md](te
 - [ ] **FBB-14 Icy biome icicles:** a new world in Immersive Weathering's icy biomes (snowy slopes, frozen peaks) ->
   icicle clusters under overhangs of both types; `/locate biome frostbittenbackport:ice_caves` finds none (not
   generated).
+- [ ] **FBB-15 Parched:** `/summon frostbittenbackport:parched` -> a skeleton in the 26.4 Parched look (wrapped
+  limbs and head), 16 health (WTHIT); on hard it shoots about every 2.5 s (a skeleton about every 1 s); a hit gives
+  Weakness for 30 s; kill it -> arrows and bones, sometimes a Tipped Arrow of Weakness; sounds and subtitles
+  ("Parched crackles"); the spawn egg in JEI. `/locate biome minecraft:desert`, at night -> Parched among the
+  spawns.
 
 Offline (part B), `bash tools/test_frostbitten.sh`:
 

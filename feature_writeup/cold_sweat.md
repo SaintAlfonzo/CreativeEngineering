@@ -516,8 +516,8 @@ Cold Sweat's Ice Resistance snowflake and vanilla's Fire Resistance flame; no bu
   the snowy village is acclimated and takes none (CS-75). Read the pad temperature and acclimation readouts first.
   (`temperature #22`, `#48`)
 - [ ] **CSW-57 Undead:** a skeleton in a snowy biome at night -> cold level effect, arrows scatter wider; cold for 1
-  minute or freezing for 10 s -> turns into a stray with the stray sound; a skeleton hot for 1 minute turns into a
-  Parched once Frostbitten Backport has it (`creative-split #7`), until then stays a skeleton. A zombie in a desert at
+  minute or freezing for 10 s -> turns into a stray with the stray sound; a skeleton hot for 1 minute (or burning
+  for 10 s) turns into a Parched (Frostbitten Backport, `creative-split #7`). A zombie in a desert at
   noon -> hot level effect; hot for 1 minute or burning for 10 s (lava nearby or a hot source) -> turns into a husk and
   is no longer on fire; cold for 1 minute or freezing for 10 s -> Frostbitten. (`temperature #21`, `#82`, CS-76)
 - [ ] **CSW-58 Nether mobs:** bring a blaze and a piglin to a snowy plains (spawn eggs): the blaze is very slow and

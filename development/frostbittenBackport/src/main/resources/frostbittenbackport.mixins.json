@@ -5,6 +5,7 @@
   "compatibilityLevel": "JAVA_17",
   "refmap": "frostbittenbackport.refmap.json",
   "mixins": [
+    "AbstractSkeletonAccessor",
     "SkeletonFreezeMixin"
   ],
   "client": [],

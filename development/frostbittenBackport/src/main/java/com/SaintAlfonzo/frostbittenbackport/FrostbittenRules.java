@@ -38,6 +38,18 @@ public final class FrostbittenRules {
 	public static final double ICICLE_DAMAGE = 1.5;
 	public static final double ICICLE_SPEED = -2.0;
 
+	/** Parched (26.4 desert skeleton, creative-split #7): 16 health, bow shots every 50 ticks on hard and 70 otherwise
+	 * (skeletons: 20 and 40), its arrows give Weakness for 30 s. */
+	public static final double PARCHED_MAX_HEALTH = 16.0;
+	public static final int PARCHED_HARD_ATTACK_INTERVAL = 50;
+	public static final int PARCHED_ATTACK_INTERVAL = 70;
+	public static final int PARCHED_WEAKNESS_TICKS = 600;
+
+	/** Ticks between Parched bow shots on this difficulty. */
+	public static int parchedAttackInterval(boolean hard) {
+		return hard ? PARCHED_HARD_ATTACK_INTERVAL : PARCHED_ATTACK_INTERVAL;
+	}
+
 	/** Ice ball damage for a hit at this speed (blocks per tick). */
 	public static int iceBallDamage(double speed) {
 		double d = Math.max(0.0, speed * ICE_BALL_DAMAGE_PER_SPEED);
