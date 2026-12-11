@@ -36,6 +36,7 @@ public abstract class TagLoaderStripMixin<T> {
 		if (removed.isEmpty()) return;
 		int stripped = 0;
 		for (Map.Entry<ResourceLocation, Collection<T>> e : cir.getReturnValue().entrySet()) {
+			if (moremooblooms$keep(e.getKey())) continue;
 			Collection<T> values = e.getValue();
 			if (values.stream().noneMatch(v -> moremooblooms$isRemoved(v, removed))) continue;
 			ImmutableSet.Builder<T> kept = ImmutableSet.builder();
@@ -46,6 +47,15 @@ public abstract class TagLoaderStripMixin<T> {
 			stripped++;
 		}
 		if (stripped > 0) BuzzierBeesSet.logStripped(f_13449_, removed, stripped);
+	}
+
+	/**
+	 * Item physics tags ({@code creativecompat:physics/*}) keep the buttercup: they say how a dropped stack of any
+	 * item still in a world behaves, and the unruled item warning reads them (IP-65, item-physics #26).
+	 */
+	@Unique
+	private static boolean moremooblooms$keep(ResourceLocation tag) {
+		return "creativecompat".equals(tag.getNamespace()) && tag.getPath().startsWith("physics/");
 	}
 
 	@Unique
