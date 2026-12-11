@@ -251,6 +251,9 @@ public class CompatMixinPlugin extends GatedMixinPlugin {
 			Map.entry("IwIciclePlaceMixin", List.of("immersive_weathering", "frostbittenbackport")),
 			// the pack icicle is a weapon (CS-82, CS-89, temperature #85)
 			Map.entry("IwIcicleWeaponMixin", List.of("immersive_weathering")),
+			// the thick icicle's attached base (CS-88, temperature #87); its art is Frostbitten Backport's collar
+			Map.entry("IwIcicleBaseStateMixin", List.of("immersive_weathering", "frostbittenbackport")),
+			Map.entry("IwIcicleBaseMixin", List.of("immersive_weathering", "frostbittenbackport")),
 			// Transfer Items returns curios to their recorded slots (corpse/CorpseCurios, plan_corpses.md 3.6 item 4)
 			Map.entry("CorpseTransferMessageMixin", List.of("corpse", "curios")),
 			// GeckoLib item in the hotbar flushing ImmediatelyFast's HUD item batch (plan_portal_gun.md 2)

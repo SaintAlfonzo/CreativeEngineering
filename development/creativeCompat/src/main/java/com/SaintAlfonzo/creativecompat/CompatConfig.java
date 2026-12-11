@@ -78,6 +78,8 @@ public final class CompatConfig {
 		public final ForgeConfigSpec.BooleanValue wthitNames;
 		public final ForgeConfigSpec.DoubleValue weaponDamage;
 		public final ForgeConfigSpec.IntValue weaponUses;
+		public final ForgeConfigSpec.IntValue thickBaseMinLength;
+		public final ForgeConfigSpec.DoubleValue thickBaseShare;
 
 		private Icicles(ForgeConfigSpec.Builder b) {
 			b.comment(
@@ -94,6 +96,10 @@ public final class CompatConfig {
 					.defineInRange("weaponDamage", 2.5, 0.0, 20.0);
 			weaponUses = b.comment("Hits an icicle takes before it breaks off the stack (a Frostbitten never wears it). 0: not damageable.",
 					"Needs a restart.").defineInRange("weaponUses", 8, 0, 1000);
+			thickBaseMinLength = b.comment("A thick icicle column shows the attached base (Frostbitten Backport's frosty collar at its",
+					"support) only at this length and longer (the thin icicle's baseMinLength is 4).").defineInRange("thickBaseMinLength", 4, 1, 16);
+			thickBaseShare = b.comment("Share of long enough thick icicle columns that show the base, picked by the column's first segment",
+					"(plan_cold_sweat.md 11.6: 1/3).").defineInRange("thickBaseShare", 0.3333, 0.0, 1.0);
 			b.pop(); // icicles
 		}
 	}
