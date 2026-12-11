@@ -82,7 +82,8 @@ Jars below are rows of `jar_archive/installed.csv` (2026-12-10 and 2026-12-11).
 ### Open after the build
 
 Rows of this plan not at Testing or Complete (`tools/todo.py find "" --plan plan_scratch_fixes_1210.md --open`):
-- hearth-and-harvest #18: built, waits on the creativecommon install held by the other session's block-cut tests.
+- hearth-and-harvest #18: built; the block-cut retest passed (2026-12-11), so the hold is lifted and the other session
+  installs creativecommon after its wave 2 run ([orchestration_2026-12-11.md](testing/orchestration_2026-12-11.md)).
 - raspberry-pie-publish #57, tooltips #24: Bug, open.
 - blockrunner #34 (Bug), hearth-and-harvest #17 (Planned): cause not found; the next run logs each cow's death cause and the
   aura reads (CQ-SINK-07, SQ-HH-1300).
