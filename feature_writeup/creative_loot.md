@@ -143,8 +143,12 @@ decay, names and render are Creative Compat's ([creative_compat.md](creative_com
   `chests/cold_equipment` is one warm piece (any `#minecraft:freeze_immune_wearables` item 3, leather boots 4, the other
   leather pieces 1 each; leather worn 30% to 90%) and 1 to 3 cold supplies (snowballs, torches, coal, leather, rabbit
   hide, cooked rabbit, sweet berries, packed ice). `corpse/frozen` rolls it once; Creative Worldgen's snow drift corpses
-  carry it in `creativeloot:corpse_loot`, so `CorpseHooks` rolls it on first open as for ancient corpses. Not yet in any
-  structure chest of the cold biomes (CS-101).
+  carry it in `creativeloot:corpse_loot`, so `CorpseHooks` rolls it on first open as for ancient corpses. Since
+  2026-12-11 (`loot-tables #6`, CS-101, CS-111, CS-160) `07_rules.js` adds one pool of it to cold structure chests
+  (snowy and taiga village houses and Simply Houses taiga chests 15%; igloo, snowy tents, woodcutter
+  treasure 30%), and a hot clothing pool (a worn warm-weather clothing piece or a sun hat, Creative Elements' tags) to
+  desert and savanna houses and Terralith's desert generic chest 15%, pyramids and jungle temples 30%, the Better Desert
+  Temples wardrobe 60%.
 - **Lang** `assets/creativeloot/lang/en_us.json`: `entity.creativeloot.ancient_corpse`, `entity.creativeloot.ancient_remains`.
 
 ## 2d. Wandering Trader spawn and offers (2026-11-24)
@@ -195,6 +199,10 @@ in Common; what the pools hold is still `kubejs/server_scripts/economy/wandering
 - [ ] **LOOT-14 Cold equipment:** `/loot give @s loot creativeloot:chests/cold_equipment` a few times and open a frozen
   corpse (CWG-16) -> one warm piece (often leather boots) and 1 to 3 cold supplies; the corpse holds them after the
   first open, a second open rolls nothing more.
+- [ ] **LOOT-15 Clothing by temperature:** `/loot give @s loot minecraft:chests/igloo_chest` 20 times -> about 6 rolls
+  carry a warm piece and cold supplies; `minecraft:chests/village/village_snowy_house` 20 times -> about 3;
+  `minecraft:chests/desert_pyramid` 20 times -> about 6 worn warm-weather pieces or sun hats (sombrero, straw hat,
+  summer hat); `minecraft:chests/village/village_plains_house` 20 times -> none (CS-160, `loot-tables #6`).
 - [ ] **LOOT-09 Remains:** remains in the Visceral Heap -> a hit breaks them and drops bones; they never despawn. Queue
   SQ-LOOT-09.
 
