@@ -103,8 +103,10 @@ restart 900
 @fails pack only reached one side: `AddPackFindersEvent` for `SERVER_DATA` on the integrated server (BuiltInPacks.addFolder)
 @jars creativedelight powergrid
 @client true
-@reviewed 2026-12-04
-# started with: run_captures.py serve --drop "myrtrees-*.jar" (single player, fresh world)
+@reviewed 2026-12-11
+# OWN LAUNCH: run_captures.py serve --drop "myrtrees-*.jar" with a fresh single-player world, this row alone; never a
+# line of a shared capture-client list (r1209ff ran it on the full-pack client after a dead player: the boot line had
+# myrtrees on and a DeathScreen was open). The bootexpect reads that launch's boot log.
 bootreject Failed to validate datapack|Errors in currently selected datapacks
 bootexpect \[creativedelight\] wild crop worldgen packs on: \[.*\]; off \(mod not loaded\): \[[^]]*myrtrees[^]]*\]
 do {"assert_screen": "none"}

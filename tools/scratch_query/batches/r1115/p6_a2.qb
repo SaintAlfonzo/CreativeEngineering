@@ -8,6 +8,7 @@
 pace 1
 
 ## SQ-SLK-01d | SLK-01c follow-up: block id every 5 s while an 18-block cow goes to the salt (when does it step, how far)
+@superseded rerun or variant copy of SQ-SLK-01 (live row in r1201d/rows/HH.qb); old probe and world (G6b, generators-and-tests #63, 2026-12-11)
 @family server/entities/food
 @feature salt
 > forceload add 22090 3994 22150 4006

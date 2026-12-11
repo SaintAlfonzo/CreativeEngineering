@@ -1,6 +1,7 @@
 # r1106spf SQ-SPF-111: one Creative jar removed (set by the runner), same save.
 pace 1
 ## SQ-SPF-111-magic | boots without the jar
+@superseded per-jar copy of the gen.sh template; live SQ-SPFX-05 (r1201d/rows/SPFX.qb) (G6b, generators-and-tests #63, 2026-12-11)
 @family server/jarsets/food
 @feature creative_split
 bootexpect Done \(

@@ -31,6 +31,7 @@ shell grep -E "honeycombMultiplier|heartbeatSeconds|despawnDistance" config/crea
 look shell shows honeycombMultiplier = 1, heartbeatSeconds = 2, despawnDistance = 128; portals: 0 (none survived boot 2)
 
 ## SQ-FCK-13r | dispenser shears a full nest with honeycombMultiplier 1 (set before the boot): 3 honeycomb
+@superseded rerun or variant copy of SQ-FCK-13 (live row in r1201d/rows/FCK.qb); old probe and world (G6b, generators-and-tests #63, 2026-12-11)
 @family server/blocks/farming
 @feature bee_nests
 # r1114: the fix_c3a1 dispenser was still there and setblock said "Could not set the block" (no shears): air first

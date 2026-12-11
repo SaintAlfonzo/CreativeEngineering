@@ -18,6 +18,7 @@ expect S5A2 setup done
 reject (Unknown (item|block|block type|entity)|does not (have|accept)|Incorrect argument for command|Unknown or incomplete command|That position is not loaded|No player was found|no such bot|no such item|Invalid (block state|tag)|\[(zq|s5)\] (error|no player))
 
 ## SQ-PSF-08b | fertileSoilBoost = true: the mulch stem races ahead
+@superseded rerun or variant copy of SQ-PSF-08 (live row in r1201d/rows/PSU.qb); old probe and world (G6b, generators-and-tests #63, 2026-12-11)
 @family server/blocks/farming
 @feature crops
 > fill {S5H1+43} {S5H2-1} {S5H3+65} {S5H1+45} {S5H2} {S5H3+67} minecraft:stone
@@ -42,6 +43,7 @@ reject (Unknown (item|block|block type|entity)|does not (have|accept)|Incorrect 
 look 4 minutes at randomTickSpeed 3: mulch stem at age 7, farmland stem far behind
 
 ## SQ-FCB-08b | cookwarePickup = false: sneak right-click toggles the handle again, no pickup
+@superseded rerun or variant copy of SQ-FCB-08 (live row in r1201d/rows/PSU.qb); old probe and world (G6b, generators-and-tests #63, 2026-12-11)
 @family server/player/food
 @feature kitchen
 > pbot spawn s5ck2 {S5H1+60} {S5H2} {S5H3+36} minecraft:overworld survival
@@ -59,6 +61,7 @@ reject FCB08b pot picked up
 reject (Unknown (item|block|block type|entity)|does not (have|accept)|Incorrect argument for command|Unknown or incomplete command|That position is not loaded|No player was found|no such bot|no such item|Invalid (block state|tag)|\[(zq|s5)\] (error|no player))
 
 ## SQ-VTD8-02b | remainderBuffer = false: 3 batches eject exactly 3 bottles after the delay, none in slot 9
+@superseded rerun or variant copy of SQ-VTD8-02 (live row in r1102b/s5_R_A.qb); old probe and world (G6b, generators-and-tests #63, 2026-12-11)
 @family server/blocks/food
 @feature display_delight
 shell awk '/^[[:space:]]*\[/{s=$0} s ~ /^[[:space:]]*\[vintage\.pickling_jar\][[:space:]]*$/ && /^[[:space:]]*remainderBuffer[[:space:]]*=[[:space:]]*false/{f=1} END{exit !f}' config/creativedelight-common.toml
@@ -79,6 +82,7 @@ reject (Unknown (item|block|block type|entity)|does not (have|accept)|Incorrect 
 look exactly 3 glass bottles on the jar at the end (stacks may merge: x3=1 or x1=3), each appearing about 1 s after its batch, none doubled
 
 ## SQ-VTD8-02c | overflowEjectDelayTicks = 0: the bottle is thrown in the same second as the batch
+@superseded rerun or variant copy of SQ-VTD8-02 (live row in r1102b/s5_R_A.qb); old probe and world (G6b, generators-and-tests #63, 2026-12-11)
 @family server/blocks/food
 @feature display_delight
 shell python3 $INST/tools/scratch_query/qrun.py toml config/creativedelight-common.toml vintage.pickling_jar overflowEjectDelayTicks 0

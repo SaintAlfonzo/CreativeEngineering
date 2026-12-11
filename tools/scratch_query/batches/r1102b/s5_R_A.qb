@@ -31,6 +31,7 @@ expect S5RA setup done
 reject (Unknown (item|block|block type|entity)|does not (have|accept)|Incorrect argument for command|Unknown or incomplete command|That position is not loaded|No player was found|no such bot|no such item|Invalid (block state|tag)|\[(zq|s5)\] (error|no player))
 
 ## SQ-PSF-08a | start: melon stems on mulch and on farmland, fertileSoilBoost = false (read in SQ-PSF-08)
+@superseded rerun or variant copy of SQ-PSF-08 (live row in r1201d/rows/PSU.qb); old probe and world (G6b, generators-and-tests #63, 2026-12-11)
 @family server/blocks/farming
 @feature crops
 # stone on all four sides of each stem: no fruit can grow, so the stem stays melon_stem and its age is readable
@@ -94,6 +95,7 @@ reject (Unknown (item|block|block type|entity)|does not (have|accept)|Incorrect 
 look the probe's recipe (potrecipe line) takes a bowl food; slot 6 holds the plated meal; no recipe found = row N/A, not a FAIL
 
 ## SQ-RB-21b | Copper Pot, 3 meals' inputs and 1 bowl in slot 5: no bowl lost
+@superseded rerun or variant copy of SQ-RB-21 (live row in r1201d/rows/RB.qb); old probe and world (G6b, generators-and-tests #63, 2026-12-11)
 @family server/blocks/food
 @feature remainder_buffer
 > kill @e[type=minecraft:item]

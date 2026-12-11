@@ -121,7 +121,9 @@ expect Test failed
 @pass the courier starts at the spawn point; 16 blocks off; beside the walled bin; stays at the bin; walks off from it
 @fails at_bin or walk_out alone: the config save was not reloaded. The walk timeout is not covered
 @client false
-@reviewed 2026-12-04
+@reviewed 2026-12-11
+# r1209ff: each check ran once about 4 s after the bin was placed, when the courier (about 3 blocks/s) had already
+# walked on. Each check now polls every 0.1 s from the placement (3 s; at_bin 6 s; walk_out_left 8 s)
 > gamerule doMobSpawning false
 > forceload add 880 560 959 639
 sleep 5
@@ -130,9 +132,12 @@ sleep 5
 > setblock 930 -61 600 farmingforblockheads:courier_spawn
 > fill 898 -58 598 902 -58 602 minecraft:stone
 > setblock 900 -60 600 farmingforblockheads:shipping_bin[facing=north]{Items:[{Slot:0b,id:"minecraft:wheat",Count:32b}]}
-sleep 2
-> execute as @e[type=farmingforblockheads:courier] run data get entity @s Pos
+pace 0.1
+repeat 30
 > execute positioned 930 -60 600 if entity @e[type=farmingforblockheads:courier,distance=..6] run say SHB6 spawn_point
+end
+pace 2
+> execute as @e[type=farmingforblockheads:courier] run data get entity @s Pos
 > setblock 930 -61 600 minecraft:grass_block
 > kill @e[type=farmingforblockheads:courier]
 > kill @e[type=farmingforblockheads:shipping_crate]
@@ -141,9 +146,12 @@ sleep 2
 # no spawn point: 16 blocks off
 > fill 903 -58 598 907 -58 602 minecraft:stone
 > setblock 905 -60 600 farmingforblockheads:shipping_bin[facing=north]{Items:[{Slot:0b,id:"minecraft:wheat",Count:32b}]}
-sleep 2
-> execute as @e[type=farmingforblockheads:courier] run data get entity @s Pos
+pace 0.1
+repeat 30
 > execute positioned 905 -60 600 if entity @e[type=farmingforblockheads:courier,distance=9..20] run say SHB6 walk_distance
+end
+pace 2
+> execute as @e[type=farmingforblockheads:courier] run data get entity @s Pos
 > kill @e[type=farmingforblockheads:courier]
 > kill @e[type=farmingforblockheads:shipping_crate]
 > setblock 905 -60 600 minecraft:air
@@ -153,9 +161,12 @@ sleep 2
 > fill 909 -60 599 911 -59 601 minecraft:air
 > fill 908 -58 598 912 -58 602 minecraft:stone
 > setblock 910 -60 600 farmingforblockheads:shipping_bin[facing=north]{Items:[{Slot:0b,id:"minecraft:wheat",Count:32b}]}
-sleep 2
-> execute as @e[type=farmingforblockheads:courier] run data get entity @s Pos
+pace 0.1
+repeat 30
 > execute positioned 910 -60 600 if entity @e[type=farmingforblockheads:courier,distance=..4] run say SHB6 walled
+end
+pace 2
+> execute as @e[type=farmingforblockheads:courier] run data get entity @s Pos
 > fill 908 -60 598 912 -58 602 minecraft:air
 > kill @e[type=farmingforblockheads:courier]
 > kill @e[type=farmingforblockheads:shipping_crate]
@@ -165,10 +176,12 @@ shell python3 $INST/tools/scratch_query/qrun.py toml config/creativedelight-comm
 sleep 4
 > fill 913 -58 598 917 -58 602 minecraft:stone
 > setblock 915 -60 600 farmingforblockheads:shipping_bin[facing=north]{Items:[{Slot:0b,id:"minecraft:wheat",Count:32b}]}
-sleep 2
-> execute as @e[type=farmingforblockheads:courier] run data get entity @s Pos
-sleep 5
+pace 0.1
+repeat 60
 > execute positioned 915 -60 600 if entity @e[type=farmingforblockheads:courier,distance=..4,nbt={AtBin:1b}] run say SHB6 at_bin
+end
+pace 2
+> execute as @e[type=farmingforblockheads:courier] run data get entity @s Pos
 > kill @e[type=farmingforblockheads:courier]
 > kill @e[type=farmingforblockheads:shipping_crate]
 > setblock 915 -60 600 minecraft:air
@@ -177,11 +190,17 @@ shell python3 $INST/tools/scratch_query/qrun.py toml config/creativedelight-comm
 sleep 4
 > fill 918 -58 598 922 -58 602 minecraft:stone
 > setblock 920 -60 600 farmingforblockheads:shipping_bin[facing=north]{Items:[{Slot:0b,id:"minecraft:wheat",Count:32b}]}
-sleep 2
-> execute as @e[type=farmingforblockheads:courier] run data get entity @s Pos
+pace 0.1
+repeat 30
 > execute positioned 920 -60 600 if entity @e[type=farmingforblockheads:courier,distance=..8,nbt={AtBin:0b}] run say SHB6 walk_out_start
-sleep 8
+end
+pace 2
+> execute as @e[type=farmingforblockheads:courier] run data get entity @s Pos
+pace 0.1
+repeat 80
 > execute positioned 920 -60 600 if entity @e[type=farmingforblockheads:courier,distance=8..24] run say SHB6 walk_out_left
+end
+pace 2
 > kill @e[type=farmingforblockheads:courier]
 > kill @e[type=farmingforblockheads:shipping_crate]
 > setblock 920 -60 600 minecraft:air

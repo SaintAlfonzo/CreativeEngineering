@@ -164,13 +164,13 @@ reject (\[cdevtest\] .*(done=0|error=)|Unknown or incomplete command|Incorrect a
 ## SQ-FDI-06 | Diet Tracker: seven different foods still give the diet benefit
 @feature food_dictionary
 @group A
-@commands a fresh bot eats 7 different foods; `/cdevtest player`
-@pass FDI-05: the bot carries a Raspberry Pie diet effect after 7 foods (the pack ladder has a slot rung at 3 and unlocks Speed at 6 only as a slot choice, defaultconfigs/solraspberrypie/ladder.json, raspberry_pie.md 4), none before the first food
-@fails the Apple Pie / Raspberry Pie diet benefits config (solapplepie-server.toml) or the Carrot Edition mixins in solRaspberryPie
-@sources feature_writeup/food_dictionary.md
+@commands a fresh bot eats 7 different foods; `/solrp diversity get` before and after; `/cdevtest player`
+@pass FDI-05: diversity 0 before the first food; after the 7 foods the diversity is at least 3 (the ladder's first slot rung; the 7 foods sum about 10 in creativedelight's diversity table). No effect is expected: every rung under 25 is a slot or an unlock the player picks in the Diet screen (defaultconfigs/solraspberrypie/ladder.json, raspberry_pie.md 4); the first flat effect is Luck at 25
+@fails the Apple Pie / Raspberry Pie diet tracking (solRaspberryPie), the diversity table (creativeDelight solraspberrypie/diversity/creativedelight.json); a bot logs "has no Raspberry Pie data ... kept in memory only" (fake player, expected)
+@sources feature_writeup/food_dictionary.md feature_writeup/raspberry_pie.md
 @code defaultconfigs
 @jars solraspberrypie
-@reviewed 2026-12-04
+@reviewed 2026-12-11
 @from FDI-05
 pace 0.5
 > gamerule naturalRegeneration false
@@ -184,6 +184,8 @@ sleep 5
 > pbot pickup fd5 off
 > cdevtest player fd5
 expect verb=player name=fd5 .*effects=-
+> solrp diversity get fd5
+expect fd5: food diversity 0(\.0+)?, highest
 > pbot hunger fd5 2 0
 > item replace entity fd5 hotbar.0 with minecraft:bread
 > pbot eat fd5 main
@@ -213,7 +215,9 @@ waitlog verb=pbot\.useitem bot=fd5 end=finish item=minecraft:cooked_chicken 30
 > pbot eat fd5 main
 waitlog verb=pbot\.useitem bot=fd5 end=finish item=minecraft:melon_slice 30
 sleep 2
+> solrp diversity get fd5
+expect fd5: food diversity ([3-9]|[1-9]\d+)(\.\d+)?, highest
 > cdevtest player fd5
-expect verb=player name=fd5 .*effects=[a-z_]+:
+look record the diversity value and the effects line (expected none: slots and unlocks need a Diet screen choice)
 > pbot remove fd5
 reject (\[cdevtest\] .*(done=0|error=)|Unknown or incomplete command|Incorrect argument for command)

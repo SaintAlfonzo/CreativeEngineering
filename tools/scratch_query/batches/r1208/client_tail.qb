@@ -653,6 +653,7 @@ do {"macro": "clean_shot_end"}
 @pass names Spruce Composter, Birch Composter, Warped Composter; search n 13 or more (12 wood + vanilla); the result slot holds creativedelight:spruce_composter (listed first); LOOK: the Polymorph button offers Spruce Composter then Composter
 @fails CD farm/composter/WoodComposters, creativedelight/composters.js recipes; Polymorph sort by translation key
 @from CM-10 (composting.md; SQ-CM-37 is the server half)
+@reviewed 2026-12-11
 do {"macro": "clean_shot"}
 do {"wait": "jei"}
 do {"tooltip_text": "creativedelight:spruce_composter", "expect": " 0: .*Spruce Composter$"}
@@ -671,7 +672,7 @@ do {"wait": 10}
 > item replace entity @s hotbar.0 with minecraft:spruce_slab 7
 > gamemode survival
 do {"fly": false}
-do {"look": {"from": "14096 102.6 14000", "at": "14096 101.5 14002"}}
+do {"look": {"from": "14096 102.6 14000", "at": "14096 101 14002"}}
 do {"wait": 5}
 do {"use": "block"}
 do {"wait": "screen:CraftingScreen"}
@@ -702,6 +703,7 @@ look CM-10: composter_polymorph shows the Polymorph button with Spruce Composter
 @pass FF-16: the placed block is not air; the empty-hand use puts veggiesdelight:sweet_potato_pancakes in the hand; the break drops the pancakes, no bowl; LOOK: a bowl of pancakes facing the player, no missing texture
 @fails CD placed-dish blocks (FoodBlocks), placeable catalog
 @from CQ-FF-08 (r1205 C1_food.qb), CQ-PCK-01 (user_checks.md)
+@reviewed 2026-12-11
 do {"macro": "clean_shot"}
 > forceload add 14104 13992 14120 14008
 > fill 14108 100 13996 14116 100 14004 minecraft:stone
@@ -711,19 +713,19 @@ do {"fly": false}
 do {"wait": 10}
 > item replace entity @s hotbar.0 with veggiesdelight:sweet_potato_pancakes
 do {"slot": 0}
-do {"look": {"from": "14112 103 14000", "at": "14112 100.9 14002"}}
+do {"look": {"from": "14112 102.6 14000", "at": "14112 100 14002"}}
 do {"walk": 2, "keys": "sneak use"}
 do {"wait": 5}
 > cdevtest state 14112 101 14002
 reject verb=state pos=14112,101,14002 state="minecraft:air
-do {"look": {"from": "14112 102.5 14000", "at": "14112 101 14002"}}
+do {"look": {"from": "14112 102.6 14000", "at": "14112 101 14002"}}
 do {"wait": 5}
 shot pancakes_placed
 > item replace entity @s hotbar.0 with minecraft:air
 do {"use": "block"}
 do {"wait": 5}
 do {"held": true, "expect": "main veggiesdelight:sweet_potato_pancakes"}
-do {"look": {"from": "14112 103 14000", "at": "14112 100.9 14002"}}
+do {"look": {"from": "14112 102.6 14000", "at": "14112 100 14002"}}
 do {"walk": 2, "keys": "sneak use"}
 do {"wait": 5}
 > cdevtest break 14112 101 14002
@@ -977,6 +979,7 @@ look seasoning #27: each shot has a Flavor page with the sauce and a grilled ske
 @pass PL-10: Wood Cup "Placeable on a coaster", the plate no placeable line; the coaster block entity holds the four items; an empty-hand use gives one back; LOOK: each a small 3D model, not a flat sprite
 @fails COASTER_TABLEWARE, gen_coaster_models.py models, #brewinandchewin:placeable_on_coaster
 @from PL-10 (placeable_food.md), CQ-PL-02 (user_checks.md)
+@reviewed 2026-12-11
 do {"macro": "clean_shot"}
 do {"tooltip_text": "handcrafted:wood_cup", "expect": "Placeable on a coaster"}
 do {"tooltip_text": "handcrafted:white_plate", "reject": "Placeable"}
@@ -990,28 +993,28 @@ do {"wait": 10}
 > clear @s
 > item replace entity @s hotbar.0 with handcrafted:wood_cup
 do {"slot": 0}
-do {"look": {"from": "14128 102.6 14000", "at": "14128 101.05 14002"}}
+do {"look": {"from": "14128 102.6 14000", "at": "14128 101 14002"}}
 do {"use": "block"}
 do {"wait": 5}
 > item replace entity @s hotbar.0 with fantasyfurniture:decorations/tankards_milk
 do {"slot": 0}
-do {"look": {"from": "14128 102.6 14000", "at": "14128 101.05 14002"}}
+do {"look": {"from": "14128 102.6 14000", "at": "14128 101 14002"}}
 do {"use": "block"}
 do {"wait": 5}
 > item replace entity @s hotbar.0 with supplementaries:goblet
 do {"slot": 0}
-do {"look": {"from": "14128 102.6 14000", "at": "14128 101.05 14002"}}
+do {"look": {"from": "14128 102.6 14000", "at": "14128 101 14002"}}
 do {"use": "block"}
 do {"wait": 5}
 > item replace entity @s hotbar.0 with fantasyfurniture:decorations/venthyr_tea_cups
 do {"slot": 0}
-do {"look": {"from": "14128 102.6 14000", "at": "14128 101.05 14002"}}
+do {"look": {"from": "14128 102.6 14000", "at": "14128 101 14002"}}
 do {"use": "block"}
 do {"wait": 5}
 > cdevtest be 14128 101 14002
 expect verb=be .*handcrafted:wood_cup
 expect verb=be .*supplementaries:goblet
-do {"look": {"from": "14129 102.2 14000", "at": "14128 101.05 14002"}}
+do {"look": {"from": "14129 102.2 14000", "at": "14128 101 14002"}}
 do {"wait": 10}
 shot coaster_tableware
 > item replace entity @s hotbar.0 with minecraft:air

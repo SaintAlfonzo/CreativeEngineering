@@ -9,6 +9,7 @@
 pace 1
 
 ## SQ-HH-1551b | part 2: with hopsRequireFarmland false the same hops on dirt grow (HNH-76)
+@superseded H&H hops lattice diagnostic; H&H hops replaced by the Creative Delight hops vine and Vinery lattice hops (SQ-HOP-02 to -14, r1201d/rows/HOP.qb) (G6b, generators-and-tests #63, 2026-12-11)
 @family server/load/farming
 @feature hearth_and_harvest
 bootexpect Done \(
@@ -25,6 +26,7 @@ count Test passed >= 2
 reject Test failed
 
 ## SQ-HH-1555h | hops column stops at height 5: a 7th lattice stays empty
+@superseded H&H hops lattice diagnostic; H&H hops replaced by the Creative Delight hops vine and Vinery lattice hops (SQ-HOP-02 to -14, r1201d/rows/HOP.qb) (G6b, generators-and-tests #63, 2026-12-11)
 @family server/blocks/farming
 @feature hearth_and_harvest
 > setblock 31076 -61 30050 minecraft:dirt

@@ -19,6 +19,9 @@
 @pass POT-10: the poppy goes in (be has the flower), no "not valid" chat line; stone frames it and the poppy stays; the empty hand takes the poppy back. POT-12: the flower box tooltip line 0 is "Large Flower Box"; it holds glow berries and glow lichen (be), drawn as small cross plants (LOOK); the workbench holds glow lichen in its small pot (LOOK) and the empty-hand use gives it back (`main=minecraft:glow_lichen`)
 @fails POT-10: `FramedFlowerPotUnframedMixin` not applied (creativecompat.mixins.json, Framed Blocks version); POT-12: `#creativecompat:flower_box_plants` / `SuppFlowerBoxPlantsMixin`, the botanist pot block entity `creativecompat:botanist_pot`; name: Compat lang
 @from POT-10 POT-12
+@reviewed 2026-12-11
+# look.at names the pot block (driver aim fixed in generators-and-tests G6a, #61); r1209ff failed only on the dead
+# player of the CQ-FO-70 cascade (#58)
 do {"macro": "clean_shot"}
 > forceload add 4000 4000 4031 4031
 sleep 2
@@ -26,7 +29,7 @@ sleep 2
 > fill 4000 101 4000 4031 106 4031 minecraft:air
 > setblock 4004 101 4004 framedblocks:framed_flower_pot
 > item replace entity @s weapon.mainhand with minecraft:poppy
-do {"look": {"from": "4004 103 4007", "at": "4004 100.6 4004"}}
+do {"look": {"from": "4004 102.62 4006", "at": "4004 101 4004"}}
 do {"wait": "chunks"}
 do {"target": true, "expect": "framedblocks:framed_flower_pot"}
 do {"use": true}

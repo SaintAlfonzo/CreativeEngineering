@@ -244,6 +244,7 @@ expect SQ-MELT-01r-layer_air$
 expect SQ-MELT-01r-salt_kept$
 
 ## SQ-SALT2-06r | roofed rerun
+@superseded rerun or variant copy of SQ-SALT2-06 (live row in r1201d/rows/BBQF.qb); old probe and world (G6b, generators-and-tests #63, 2026-12-11)
 @family server/load/food
 @feature salt
 > execute if block 2151 -61 2024 minecraft:water[level=0] run say SQ-SALT2-06r-ow_ice_water

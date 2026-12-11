@@ -242,6 +242,7 @@ expect \[zhh5\] hand .*damage=25\b
 # r1112 order was sneak on, then tp: here the tp comes first, so a teleport that clears the flag cannot be the cause
 
 ## SQ-HH-1551a | part 1: hops on dirt do not grow while hopsRequireFarmland is true (default)
+@superseded H&H hops lattice diagnostic; H&H hops replaced by the Creative Delight hops vine and Vinery lattice hops (SQ-HOP-02 to -14, r1201d/rows/HOP.qb) (G6b, generators-and-tests #63, 2026-12-11)
 @family server/blocks/farming
 @feature hearth_and_harvest
 > setblock 31070 -61 30050 minecraft:dirt

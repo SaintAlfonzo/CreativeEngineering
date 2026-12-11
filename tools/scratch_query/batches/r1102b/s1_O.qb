@@ -9,6 +9,7 @@
 pace 2
 
 ## SQ-VTD4-05o | old world: Vintage -03, Vinery -06, Brewin' -04 load top-level; blocks placed
+@superseded rerun or variant copy of SQ-VTD4-05 (live row in r1201d/rows/RD.qb); old probe and world (G6b, generators-and-tests #63, 2026-12-11)
 @family server/jarsets/food
 @feature vintage_delight
 bootexpect Done \(

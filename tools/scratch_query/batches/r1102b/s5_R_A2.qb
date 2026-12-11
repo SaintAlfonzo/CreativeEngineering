@@ -20,6 +20,7 @@ reject (Unknown (item|block|block type|entity)|does not (have|accept)|Incorrect 
 reject Enum constant must be one of
 
 ## SQ-PSF-08b | fertileSoilBoost = true: the mulch stem races ahead
+@superseded rerun or variant copy of SQ-PSF-08 (live row in r1201d/rows/PSU.qb); old probe and world (G6b, generators-and-tests #63, 2026-12-11)
 @family server/blocks/farming
 @feature crops
 # fresh stems east of the SQ-PSF-08 pair; read every minute for 6 min, verdict on the 4 min and the last reading
@@ -120,6 +121,7 @@ reject (Unknown (item|block|block type|entity)|does not (have|accept)|Incorrect 
 look per-minute S5G lines: the row wants the mulch stem at 7 within a few minutes (4 min reading) and the farmland stem far behind; the check uses the 6 min pair
 
 ## SQ-FCB-08b | cookwarePickup = false: sneak right-click toggles the handle again, no pickup
+@superseded rerun or variant copy of SQ-FCB-08 (live row in r1201d/rows/PSU.qb); old probe and world (G6b, generators-and-tests #63, 2026-12-11)
 @family server/player/food
 @feature kitchen
 > pbot spawn s5ck2 {S5H1+60} {S5H2} {S5H3+36} minecraft:overworld survival
@@ -141,6 +143,7 @@ reject FCB08b pot picked up
 reject (Unknown (item|block|block type|entity)|does not (have|accept)|Incorrect argument for command|Unknown or incomplete command|That position is not loaded|No player was found|no such bot|no such item|Invalid (block state|tag)|\[(zq|s5)\] (error|no player))
 
 ## SQ-VTD8-02b | remainderBuffer = false: 3 batches eject exactly 3 bottles after the delay, none in slot 9
+@superseded rerun or variant copy of SQ-VTD8-02 (live row in r1102b/s5_R_A.qb); old probe and world (G6b, generators-and-tests #63, 2026-12-11)
 @family server/blocks/food
 @feature display_delight
 shell awk '/^[[:space:]]*\[/{s=$0} s ~ /^[[:space:]]*\[vintage\.pickling_jar\][[:space:]]*$/ && /^[[:space:]]*remainderBuffer[[:space:]]*=[[:space:]]*false/{f=1} END{exit !f}' config/creativedelight-common.toml

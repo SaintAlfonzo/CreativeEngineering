@@ -5,6 +5,7 @@
 # Then restore the symlink (ln -sfn "$INST/goldenfood_upstream" srv/goldenfood_upstream). Never touch $INST/goldenfood_upstream.
 
 ## SQ-GLD-10a | donor jar missing: startup stops with the folder message
+@superseded rerun or variant copy of SQ-GLD-10 (live row in r1201d/rows/GLD.qb); old probe and world (G6b, generators-and-tests #63, 2026-12-11)
 @family server/load/food
 @feature golden_food
 shell grep -rhoE "Golden Food \(Creative Delight\) reads its textures, models and recipes from the original Golden Food jar[^\"]{0,200}" logs/latest.log crash-reports/ 2>/dev/null | head -3
@@ -14,6 +15,7 @@ shell ! grep -q "Done (" logs/latest.log
 look the message names the folder goldenfood_upstream, says missing, and gives the source line
 
 ## SQ-GLD-10b | wrong jar under the donor name: startup stops with "wrong file ... expected 4109e4d6..."
+@superseded rerun or variant copy of SQ-GLD-10 (live row in r1201d/rows/GLD.qb); old probe and world (G6b, generators-and-tests #63, 2026-12-11)
 @family server/load/food
 @feature golden_food
 shell grep -rhoE "wrong file[^\"]{0,200}" logs/latest.log crash-reports/ 2>/dev/null | head -3

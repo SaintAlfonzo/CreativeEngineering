@@ -1,5 +1,6 @@
 pace 1
 ## DBG-5 | sheep ate() vs feeding wheat, then game time skip
+@superseded r1108hh one-off debug row, not a test (G6b, generators-and-tests #63, 2026-12-11)
 @family server/player/farming
 @feature hearth_and_harvest
 > forceload add 6500 6100

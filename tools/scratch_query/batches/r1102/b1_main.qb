@@ -506,6 +506,7 @@ expect \[zcount\] entities .*item:miners_delight:arthropod x
 reject \[zcount\] entities .*item:miners_delight:spider_leg x
 
 ## SQ-MDP-08e | cave spider, bare-hand kill: no arthropod
+@superseded rerun or variant copy of SQ-MDP-08, itself superseded by SQ-MDL-02 and SQ-MDL-03 (G6b, generators-and-tests #63, 2026-12-11)
 @family server/data/food
 @feature display_delight
 > kill @e[type=minecraft:item]
@@ -520,6 +521,7 @@ waitlog \[zcount\] entities 30
 reject \[zcount\] entities .*item:miners_delight:arthropod x
 
 ## SQ-MDP-08f | silverfish, knife kill: 1 arthropod always, eggs about 50 %
+@superseded rerun or variant copy of SQ-MDP-08, itself superseded by SQ-MDL-02 and SQ-MDL-03 (G6b, generators-and-tests #63, 2026-12-11)
 @family server/data/food
 @feature display_delight
 > kill @e[type=minecraft:item]
@@ -536,6 +538,7 @@ expect \[zcount\] entities .*item:miners_delight:silverfish_eggs x
 look arthropod total 300, eggs about 150
 
 ## SQ-MDP-08g | silverfish, bare-hand kill: eggs about 5 %, no arthropod
+@superseded rerun or variant copy of SQ-MDP-08, itself superseded by SQ-MDL-02 and SQ-MDL-03 (G6b, generators-and-tests #63, 2026-12-11)
 @family server/data/food
 @feature display_delight
 > kill @e[type=minecraft:item]
@@ -997,6 +1000,7 @@ waitlog \[fgdtest\] done compost 120
 count \[fgdtest\] FAIL == 0
 
 ## SQ-CDFW-11a | /dumpall after the reload
+@superseded rerun or variant copy of SQ-CDFW-11 (live row in r1201d/rows/CDJ.qb); old probe and world (G6b, generators-and-tests #63, 2026-12-11)
 @family server/data/food
 @feature creative_delight
 > dumpall
@@ -1005,6 +1009,7 @@ expect \[dumpall\] \d+/\d+ ok
 look failed dumps in the line (names, food, stacks need a client: expected on a server)
 
 ## SQ-CDJ-09b | item counts per port namespace (after /dumpall)
+@superseded rerun or variant copy of SQ-CDJ-09 (live row in r1201d/rows/CDJ.qb); old probe and world (G6b, generators-and-tests #63, 2026-12-11)
 @family server/load/food
 @feature display_delight
 shell python3 -I -c "import json,sys;m={'displaydelight':212,'fungidelight':32,'miners_delight':69,'veggiesdelight':89,'vintagedelight':134};n={k:len(json.load(open('kubejs/exported/items_by_mod/%s.json'%k))['items']) for k in m};print(n,'minimum',m);sys.exit(any(n[k]<m[k] for k in m))"

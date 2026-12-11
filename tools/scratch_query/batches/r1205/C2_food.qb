@@ -225,8 +225,11 @@ do {"macro": "clean_shot_end"}
 @commands JEI search powdered sugar, uses of Sugar, recipes of the bucket (shots); place the block from its bucket (use), shot; survival walk in (player_pos), 20 s, health; leather boots on top; 10-block fall into it; empty bucket use; break by hand (`/cdevtest break`)
 @pass FO-50 / FO-51 JEI: Powdered Sugar (white pile) and its bucket listed; Sugar uses show crushing, milling, the mortar craft; the bucket's recipes show the vacuum chamber page (no Tactical Fishing). FO-52: the bucket use leaves `creativedelight:powdered_sugar_block` and an empty bucket in hand; the player sinks (y drops below the block top), health stays 20 after 20 s (no freezing) and after the fall; with leather boots the player stands on top; the empty-bucket use gives the Powdered Sugar Bucket back; the hand break drops nothing; LOOK at the grainy sugar texture (not snow)
 @fails block: CD powdered sugar block class (powder-snow subclass: `canEntityWalkOnPowderSnow`, freeze ticks); texture: CD assets `block/powdered_sugar`
-@reviewed 2026-12-04
+@reviewed 2026-12-11
 @from FO-50 FO-51 FO-52
+# r1209ff: use on a block with a bucket returns PASS without placing (the driver has no useItem fallback): buckets
+# take "use": "item". The sink is judged on a two-high pile (one high on stone reads 101.0 either way); the
+# survival switch comes after the tp onto the floor (fall distance carried across /tp killed the player, G6a #58).
 do {"wait": "jei"}
 do {"jei_search": "powdered sugar", "expect": "n [2-9]"}
 do {"screen": "jei_uses:minecraft:sugar"}
@@ -241,36 +244,40 @@ sleep 2
 > fill 4256 101 4000 4287 115 4031 minecraft:air
 > clear @s
 > effect clear @s
+> gamemode creative
 > item replace entity @s weapon.mainhand with creativedelight:powdered_sugar_bucket
-> gamemode survival
-do {"look": {"from": "4260 103 4005", "at": "4260 100 4004"}}
+do {"look": {"from": "4260 102.62 4006", "at": "4260 100 4004"}}
 do {"wait": "chunks"}
-do {"use": true}
+do {"use": "item"}
 sleep 1
 > cdevtest state 4260 101 4004
 expect verb=state .*creativedelight:powdered_sugar_block
 do {"held": true, "expect": "main minecraft:bucket"}
 shot sugar_block
-> tp @s 4260 101 4004
+> setblock 4260 102 4004 creativedelight:powdered_sugar_block
+> tp @s 4260 103 4004
 > gamemode survival
 do {"wait": 400}
-do {"player_pos": true, "expect": "y 100\\.[0-9]+ "}
+do {"player_pos": true, "expect": "player_pos \\S+ 10[12]\\.\\d+ "}
 > data get entity @s Health
 expect CMD /data get entity @s Health -> 20
+> gamemode creative
 > item replace entity @s armor.feet with minecraft:leather_boots
-> tp @s 4260 102 4004
+> tp @s 4260 103 4004
+> gamemode survival
 do {"wait": 40}
-do {"player_pos": true, "expect": "y 102\\.0"}
+do {"player_pos": true, "expect": "player_pos \\S+ 103(\\.0+)? "}
+> gamemode creative
 > item replace entity @s armor.feet with minecraft:air
-> tp @s 4260 112 4004
+> tp @s 4260 113 4004
+> gamemode survival
 do {"wait": 80}
 > data get entity @s Health
 expect CMD /data get entity @s Health -> 20
 > gamemode creative
-> tp @s 4260 102 4007
 > item replace entity @s weapon.mainhand with minecraft:bucket
-do {"look": {"from": "4260 103 4008", "at": "4260 101 4004"}}
-do {"use": true}
+do {"look": {"from": "4260 102.62 4007", "at": "4260 102 4004"}}
+do {"use": "item"}
 sleep 1
 do {"held": true, "expect": "main creativedelight:powdered_sugar_bucket"}
 > setblock 4262 101 4004 creativedelight:powdered_sugar_block

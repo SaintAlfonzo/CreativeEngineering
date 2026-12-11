@@ -1,5 +1,6 @@
 pace 2
 ## SQ-HR-05c | natural raspberry patches, 256 forest/plains chunks fully loaded
+@superseded rerun or variant copy of SQ-HR-05 (live row in r1201d/rows/HR.qb); old probe and world (G6b, generators-and-tests #63, 2026-12-11)
 @family server/blocks/farming
 @feature hearth_and_harvest
 > forceload add -384 -160 -129 95

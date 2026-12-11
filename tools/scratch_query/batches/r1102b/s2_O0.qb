@@ -8,6 +8,7 @@
 pace 2
 
 ## SQ-RD-03a | old world: Rustic 1.3.0 and Delightful 3.4.1 standalone, blocks placed
+@superseded rerun or variant copy of SQ-RD-03 (live row in r1201d/rows/RD.qb); old probe and world (G6b, generators-and-tests #63, 2026-12-11)
 @family server/jarsets/food
 @feature rustic_delight
 bootexpect Done \(
@@ -50,6 +51,7 @@ expect RD03a potted coffee
 expect RD03a pepper crop age 4
 
 ## SQ-DF-07a | old world: Delightful 3.4.1 blocks placed
+@superseded rerun or variant copy of SQ-DF-07 (live row in r1201d/rows/RD.qb); old probe and world (G6b, generators-and-tests #63, 2026-12-11)
 @family server/jarsets/food
 @feature delightful
 > setblock {H1+2} {H2} {H3+3} delightful:salmonberry_bush[age=2]
@@ -65,6 +67,7 @@ reject Could not set the block|Unknown block|Invalid block state|Unknown block p
 expect has the following block data: .*Items: \[\{.*minecraft:apple
 
 ## SQ-RSP-14a | old world: a Kettle saved at water_level=3
+@superseded rerun or variant copy of SQ-RSP-14 (live row in r1201d/rows/RD.qb); old probe and world (G6b, generators-and-tests #63, 2026-12-11)
 @family server/jarsets/food
 @feature farmers_respite
 > setblock {H1+2} {H2} {H3+6} minecraft:campfire[lit=true]

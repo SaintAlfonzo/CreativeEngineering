@@ -12,6 +12,7 @@
 pace 1
 
 ## C1G-00 | old world: stews, cans and keepers in a chest, a jar filled with golden mushroom stew, stews on a bot (not a queue row)
+@superseded r1113 old-world fixture, not a test row; the old-jar world is gone (G6b, generators-and-tests #63, 2026-12-11)
 @family server/jarsets/food
 bootexpect Done \(
 > forceload add 1984 1984 2015 2015

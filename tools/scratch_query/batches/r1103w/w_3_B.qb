@@ -92,6 +92,7 @@ shell for w in w1 w2; do echo "== $w CANCELLED per id"; grep -a "CANCELLED" $INS
 look dry-desert counts within 10 % across the worlds; losses only at water and cliffs; two kept oasis villages from the client: houses on sand banks, no floor over water
 
 ## SQ-WGE-06d-x | same seed, two worlds: village layouts piece by piece (canonical pool order)
+@superseded one-off r1103w same-seed layout diagnostic on the deleted W1 world (w1_srv_path); worldgen determinism rows SQ-WGE-06a to -06d stay in r1103w (G6b, generators-and-tests #63, 2026-12-11)
 @family server/load/farming
 @feature creative_worldgen
 shell W1=$(cat $INST/perf/runs/r1103w/w/w1_srv_path)/wge; test -d $W1 || { echo "W1 world not found: $W1"; exit 1; }; f=0; for sq in "{RV1} {RV3}" "{CO1} {CO3}" "{DE1} {DE3}" "{BV1} {BV3}"; do set -- $sq; echo "== square $1 $2"; python3 -I $INST/tools/scratch_query/efb_judge.py layouts $W1 efb6 --id village --box $(($1-300)) $(($2-300)) $(($1+300)) $(($2+300)) | tail -6 || f=1; done; exit $f

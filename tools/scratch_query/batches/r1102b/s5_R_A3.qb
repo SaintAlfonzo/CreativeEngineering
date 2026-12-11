@@ -19,6 +19,7 @@ reject (Unknown (item|block|block type|entity)|does not (have|accept)|Incorrect 
 reject Enum constant must be one of
 
 ## SQ-VTD8-02c | overflowEjectDelayTicks = 0: the bottle is thrown in the same second as the batch
+@superseded rerun or variant copy of SQ-VTD8-02 (live row in r1102b/s5_R_A.qb); old probe and world (G6b, generators-and-tests #63, 2026-12-11)
 @family server/blocks/food
 @feature display_delight
 shell awk '/^[[:space:]]*\[/{s=$0} s ~ /^[[:space:]]*\[vintage\.pickling_jar\][[:space:]]*$/ && /^[[:space:]]*overflowEjectDelayTicks[[:space:]]*=[[:space:]]*0[[:space:]]*$/{f=1} END{exit !f}' config/creativedelight-common.toml

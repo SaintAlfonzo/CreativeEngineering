@@ -2,6 +2,7 @@
 pace 1
 
 ## P3-DISC | vine crop states, Salt Melt recipe, lunchbox ids, fire tag (not a row)
+@superseded r1116 discovery row (one-off id survey), not a test (G6b, generators-and-tests #63, 2026-12-11)
 @family server/blocks/farming
 > gamerule doMobSpawning false
 > gamerule randomTickSpeed 0

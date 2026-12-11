@@ -5,6 +5,7 @@
 pace 2
 
 ## SQ-FDI-02b | pumpkin pie: does eating it feed the player, and does either book record it (bread as control)
+@superseded rerun or variant copy of SQ-FDI-02 (live row in r1201d/rows/FDI.qb); old probe and world (G6b, generators-and-tests #63, 2026-12-11)
 @family server/blocks/food
 @feature food_dictionary
 > gamerule naturalRegeneration false

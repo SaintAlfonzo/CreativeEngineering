@@ -69,6 +69,7 @@ reject \[syt\] error|does not accept|unexpected error
 look cucumber 2.49, zucchini 2.49, ghost pepper 1.66, rope tomato 2.49 on the Fertile soils with F3
 
 ## SQ-SY-17x | lemon break on Fertile Soil came 5.67 at n 400 (row 5.81): 3000 rolls each soil
+@superseded rerun or variant copy of SQ-SY-17 (live row in r1201d/rows/SY.qb); old probe and world (G6b, generators-and-tests #63, 2026-12-11)
 @family server/blocks/farming
 @feature crop_yields
 > setblock 1030 -60 1008 fruitsdelight:lemon_tree[age=4,half=lower]

@@ -17,6 +17,7 @@ bootexpect CRAFTING.FELSIC_HELMET.reachMb overridden: default 500 -> 100
 look one 100 mB Long Reach fill and one 500 mB Magic Resistance fill
 
 ## SQ-PRI-01b | pizza topping tag, bell peppers, dishes
+@superseded rerun or variant copy of SQ-PRI-01 (live row in r1201d/rows/PRI.qb); old probe and world (G6b, generators-and-tests #63, 2026-12-11)
 @family server/blocks/food
 @feature creative_common
 > zq itemtag brewinandchewin:foods/pizza_topping
@@ -29,6 +30,7 @@ look one 100 mB Long Reach fill and one 500 mB Magic Resistance fill
 look bell peppers in the pizza topping tag; kimchi in the cooked soup-veggie tag; the dishes have recipes
 
 ## SQ-WCT-03b | Just a Well, two halves
+@superseded rerun or variant copy of SQ-WCT-03 (live row in r1201d/rows/WCT.qb); old probe and world (G6b, generators-and-tests #63, 2026-12-11)
 @family server/player/farming
 @feature hearth_and_harvest
 > setblock -36 -60 -15 well:well
@@ -43,12 +45,14 @@ sleep 20
 look WaterLevel 12 after the roof-half use; tank down 1000 mB; an empty well tank = setup (no water source), record
 
 ## SQ-WCT-05b | diamond can smithing recipe
+@superseded rerun or variant copy of SQ-WCT-05 (live row in r1201d/rows/WCT.qb); old probe and world (G6b, generators-and-tests #63, 2026-12-11)
 @family server/blocks/food
 @feature hearth_and_harvest
 > zq uses hearthandharvest:golden_watering_can
 expect diamond_watering_can
 
 ## SQ-WC-05b | mulch soaked by the golden can
+@superseded rerun or variant copy of SQ-WC-05 (live row in r1201d/rows/WC.qb); old probe and world (G6b, generators-and-tests #63, 2026-12-11)
 @family server/player/food
 @feature hearth_and_harvest
 > gamerule randomTickSpeed 0
@@ -62,6 +66,7 @@ expect diamond_watering_can
 expect Successfully filled 9 block
 
 ## SQ-HR-04b | raspberry tags; fox at night
+@superseded rerun or variant copy of SQ-HR-04 (live row in r1201d/rows/HR.qb); old probe and world (G6b, generators-and-tests #63, 2026-12-11)
 @family server/entities/farming
 @feature hearth_and_harvest
 > zq tagsof hearthandharvest:raspberry
@@ -77,6 +82,7 @@ sleep 60
 look fox empties the bush (age 1) and holds hearthandharvest:raspberry
 
 ## SQ-DM-03c | dandelions: fertile (mulch) vs rich soil
+@superseded rerun or variant copy of SQ-DM-03 (live row in r1201d/rows/TSK.qb); old probe and world (G6b, generators-and-tests #63, 2026-12-11)
 @family server/blocks/food
 @feature veggies_delight
 > gamerule randomTickSpeed 0
@@ -95,6 +101,7 @@ sleep 30
 look mulch row (z 32) about twice the rich row (z 30) at each read
 
 ## SQ-POT-08b | planter box ban tag, hanging pot recipe
+@superseded rerun or variant copy of SQ-POT-08 (live row in r1101/p1_server.qb); old probe and world (G6b, generators-and-tests #63, 2026-12-11)
 @family server/blocks/farming
 @feature flower_pots
 > zq itemtag another_furniture:planter_box_banned
@@ -105,6 +112,7 @@ expect farmersdelight:rich_soil
 look planter_box_banned has azalea; flower_box_plants has cactus, glow_berries, poppy and not azalea; one hanging_pot recipe
 
 ## SQ-PRI-02b | Floral large pot block kept
+@superseded rerun or variant copy of SQ-PRI-02 (live row in r1201d/rows/PRI.qb); old probe and world (G6b, generators-and-tests #63, 2026-12-11)
 @family server/blocks/farming
 @feature creative_common
 > setblock 60 -60 30 floralench:large_poppy_pot
@@ -131,6 +139,7 @@ look CookTimeTotal 200; slot 2 holds ash after 12 s
 look IE crusher: amethyst shard -> dust + 25 % dust; no glowstone from shards
 
 ## SQ-RSP-09b | drink filling / emptying ids
+@superseded rerun or variant copy of SQ-RSP-09 (live row in r1201d/rows/RD.qb); old probe and world (G6b, generators-and-tests #63, 2026-12-11)
 @family server/blocks/food
 @feature farmers_respite
 kjsreject Error parsing recipe creativedelight:createfilling/

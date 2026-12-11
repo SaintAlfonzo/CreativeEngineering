@@ -3,6 +3,7 @@
 pace 0.5
 
 ## SQ-SY-15e | Fortune reference after the enchant fix: sy roll on coal ore and melon with Fortune III against /loot mine
+@superseded rerun or variant copy of SQ-SY-15 (live row in r1201d/rows/SY.qb); old probe and world (G6b, generators-and-tests #63, 2026-12-11)
 @family server/data/farming
 @feature crop_yields
 shell cp "$INST/tools/soil_yield_probe/sy_probe.js" kubejs/server_scripts/zz_sy_probe.js && echo copied

@@ -113,6 +113,7 @@ expect item:farmersrespite:wild_tea_bush
 bootreject RespitePottedTeaBush.*(WARN|could not|failed)
 
 ## SQ-CN-04 | knife on mature corn: about 10 cobs in 40; hand and age 3 none (loot run as a bot: LootJS matchMainHand)
+@superseded Corn Delight queue ids renamed SQ-CORN- (live SQ-CORN-04, r1201d/rows/RD.qb); zq probe retired (G6b, generators-and-tests #63, 2026-12-11)
 @family server/blocks/food
 @feature cans
 > setblock {R1+2} {R2-1} {R3+134} minecraft:farmland[moisture=7]
@@ -186,6 +187,7 @@ expect \[ztrades\] fisherman L1 .*rusticdelight:calamari
 look farmer buys cotton, red peppers, coffee beans (some of the 10 rolls); fisherman swaps calamari (some of the 20)
 
 ## SQ-CN-07 | corn trades: farmer L1 and L2, wandering trader (more rolls)
+@superseded Corn Delight queue ids renamed SQ-CORN- (live SQ-CORN-07, r1201d/rows/RD.qb); zq probe retired (G6b, generators-and-tests #63, 2026-12-11)
 @family server/blocks/food
 @feature cans
 > ztrades farmer 1 10
@@ -396,6 +398,7 @@ look the "BM02 alive" lines name the 9 mobs (the villager as an MCA villager); i
 > kill @e[tag=bm02]
 
 ## SQ-RDX-12b | knife on Glowing Calamari: 2 slices and a bone meal (board at 250; off hand emptied first)
+@superseded rerun or variant copy of SQ-RDX-12 (live row in r1201d/rows/RDX.qb); old probe and world (G6b, generators-and-tests #63, 2026-12-11)
 @family server/player/food
 @feature rustic_delight
 > setblock 250 -60 500 farmersdelight:cutting_board

@@ -218,30 +218,47 @@ reject \[cdevtest\] verb=pbot\.\S+ .*error=
 @commands survival, 5 foods eaten, diversity 50: fill slots 1 to 3, drop slot 1; open a change panel, change the diversity behind it, press Confirm; then diversity 2 (RPI-07, RPI-21)
 @pass after the drop the old slots 2 and 3 are in slots 1 and 2, slot 3 is empty; the stale Confirm gives a fresh panel; at diversity 2 every slot is emptied
 @fails `SlotActions.simulate` drop branch (shift loop)
-@reviewed 2026-12-04
+@reviewed 2026-12-11
+# G6b 2026-12-11 rewrite (r1209ff BATCH-FAULT): 4 of 5 eats read "nothing eaten": 15 ticks of Hunger only burn the saturation buffer, the food bar stayed at 20. Now a 100-tick drain first (up to 20 saturation), a 40-tick drain before each later food, the drain cleared before eating; a stone floor under the survival player (void capture world, generators-and-tests #58); the open key is pressed with no screen up (r1209ff pressed into an open screen)
 do {"macro": "clean_shot"}
 > gamerule sendCommandFeedback true
+> gamerule fallDamage false
+> fill 0 100 0 10 100 10 minecraft:stone
+> fill 0 101 0 10 104 10 minecraft:air
+> tp @s 5 101 5
 > solrp reset @s
 > gamemode survival
 do [{"fly": false}, {"slot": 0}]
-> effect give @s minecraft:hunger 60 255
+> effect give @s minecraft:hunger 5 255
+do {"wait": 105}
+> effect clear @s minecraft:hunger
 > item replace entity @s weapon.mainhand with minecraft:apple 2
-do [{"wait": 15}, {"eat": true}]
-> effect give @s minecraft:hunger 60 255
+do {"eat": true}
+> effect give @s minecraft:hunger 2 255
+do {"wait": 45}
+> effect clear @s minecraft:hunger
 > item replace entity @s weapon.mainhand with minecraft:bread 2
-do [{"wait": 15}, {"eat": true}]
-> effect give @s minecraft:hunger 60 255
+do {"eat": true}
+> effect give @s minecraft:hunger 2 255
+do {"wait": 45}
+> effect clear @s minecraft:hunger
 > item replace entity @s weapon.mainhand with minecraft:carrot 2
-do [{"wait": 15}, {"eat": true}]
-> effect give @s minecraft:hunger 60 255
+do {"eat": true}
+> effect give @s minecraft:hunger 2 255
+do {"wait": 45}
+> effect clear @s minecraft:hunger
 > item replace entity @s weapon.mainhand with minecraft:cookie 2
-do [{"wait": 15}, {"eat": true}]
-> effect give @s minecraft:hunger 60 255
+do {"eat": true}
+> effect give @s minecraft:hunger 2 255
+do {"wait": 45}
+> effect clear @s minecraft:hunger
 > item replace entity @s weapon.mainhand with minecraft:melon_slice 2
-do [{"wait": 15}, {"eat": true}]
+do {"eat": true}
 > effect clear @s
 > solrp diversity set @s 50
 sleep 1
+expect Set the food diversity of 1 players to 50\.00
+do {"screen": "close"}
 do {"press": "key.solraspberrypie.open"}
 do {"wait": "screen:EffectScreen"}
 do {"click_widget": "Choose"}
@@ -292,6 +309,7 @@ do {"screen": "close"}
 > solrp reset @s
 > gamemode creative
 > gamerule sendCommandFeedback false
+> gamerule fallDamage true
 do {"macro": "clean_shot_end"}
 
 ## CQ-RPI-08
@@ -301,7 +319,9 @@ do {"macro": "clean_shot_end"}
 @fails `ServerEvents.effectRemoved` marker check; `EffectApplier.chainHasMarker`
 @client false
 @phase server
-@reviewed 2026-12-04
+@reviewed 2026-12-11
+@family server/player/food
+# G6b 2026-12-11: a server row (pbot); r1209ff ran it in a client pass by its CQ- id and the integrated server had no /pbot. The server family keeps client passes off it; same shape as CQ-RPI-01 and -39 (PASS r1210cs)
 > forceload add 0 990 40 1010
 > pbot spawn rp08 10 -60 1000 minecraft:overworld survival
 sleep 3
@@ -385,7 +405,9 @@ reject \[cdevtest\] verb=pbot\.\S+ .*error=
 @fails `EffectApplier.strip` (cases A, B)
 @client false
 @phase server
-@reviewed 2026-12-04
+@reviewed 2026-12-11
+@family server/player/food
+# G6b 2026-12-11: server row (pbot), faulted only in the r1209ff client pass; see CQ-RPI-08
 > forceload add 0 990 40 1010
 > pbot spawn rp13 10 -60 1000 minecraft:overworld survival
 sleep 3
@@ -518,7 +540,9 @@ reject \[cdevtest\] verb=pbot\.\S+ .*error=
 @fails `RpData.paused` checks in `DietEngine`, `SlotActions`, `ServerEvents.tick`
 @client false
 @phase server
-@reviewed 2026-12-04
+@reviewed 2026-12-11
+@family server/player/food
+# G6b 2026-12-11: server row (pbot), faulted only in the r1209ff client pass; see CQ-RPI-08
 > forceload add 0 990 40 1010
 > pbot spawn rp25 10 -60 1000 minecraft:overworld survival
 sleep 3
@@ -732,7 +756,9 @@ look rp8 (new) and rp7 (has eaten): max health 20, no Apple Pie modifier in Attr
 @fails `DietEngine.apply` clamp
 @client false
 @phase server
-@reviewed 2026-12-04
+@reviewed 2026-12-11
+@family server/player/food
+# G6b 2026-12-11: server row (pbot), faulted only in the r1209ff client pass; see CQ-RPI-08
 > forceload add 0 990 40 1010
 > pbot spawn rp37 10 -60 1000 minecraft:overworld survival
 sleep 3
@@ -798,7 +824,9 @@ reject \[cdevtest\] verb=pbot\.\S+ .*error=
 @fails `FoodListMixin` (`solrp$countUnique`, `solrp$resetUnique`), `GateFoods.count`
 @client false
 @phase server
-@reviewed 2026-12-04
+@reviewed 2026-12-11
+@family server/player/food
+# G6b 2026-12-11: server row (pbot), faulted only in the r1209ff client pass; see CQ-RPI-08
 > forceload add 0 990 40 1010
 > pbot spawn rp38 10 -60 1000 minecraft:overworld survival
 sleep 3
@@ -1576,7 +1604,10 @@ look shell output: `non-whole []`; `has` lists 18, 19, 26, 27, 49, 50 (the forme
 @fails `SolRpCommands` diversity set, `FoodInstanceMixin`, `FoodListMixin.getComplexity`, item `solraspberrypie:diet_adjustment`
 @client false
 @phase server
-@reviewed 2026-12-04
+@reviewed 2026-12-11
+@family server/player/food
+@code development/solRaspberryPie defaultconfigs/solraspberrypie defaultconfigs/solapplepie-server.toml
+# G6b 2026-12-11: server row (pbot), faulted only in the r1209ff client pass; see CQ-RPI-08. Row @code: the section's Compat paths (Fleet-Footed) are not what this row tests and two of them are gone
 > forceload add 0 990 40 1010
 > pbot spawn rp83 10 -60 1000 minecraft:overworld survival
 sleep 3
@@ -1640,7 +1671,10 @@ reject \[cdevtest\] verb=pbot\.\S+ .*error=
 @fails gate check in the diversity command
 @client false
 @phase server
-@reviewed 2026-12-04
+@reviewed 2026-12-11
+@family server/player/food
+@code development/solRaspberryPie defaultconfigs/solraspberrypie defaultconfigs/solapplepie-server.toml
+# G6b 2026-12-11: server row (pbot), faulted only in the r1209ff client pass; see CQ-RPI-08. The r1209ff client log of CQ-RPI-07 had "An unexpected error occurred" for /solrp diversity set 50 with the gate closed: this row is the server check of that branch
 > forceload add 0 990 40 1010
 > pbot spawn rp85 10 -60 1000 minecraft:overworld survival
 sleep 3
@@ -1697,7 +1731,10 @@ reject \[cdevtest\] verb=pbot\.\S+ .*error=
 @fails ladder reset command, `LadderLoader`, ladder re-send packet
 @client false
 @phase server
-@reviewed 2026-12-04
+@reviewed 2026-12-11
+@family server/load/food
+@code development/solRaspberryPie defaultconfigs/solraspberrypie
+# G6b 2026-12-11: server row (shell reads OUT/srv); r1209ff ran it in a client pass, where server.properties does not exist. Runs on a dedicated scratch server only
 > solrp ladder reset
 sleep 3
 expect Diet ladder replaced from .*; \d+ rungs, 5 slots, \d+ pool effects|solraspberrypie\.cmd\.ladder_reset

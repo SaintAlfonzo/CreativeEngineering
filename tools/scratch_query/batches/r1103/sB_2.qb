@@ -384,6 +384,7 @@ reject (Unknown (item|block|entity)|Unknown or incomplete command|Incorrect argu
 look slot 8 holds the jam (Orange Jam / Lemon Jam = orange_jelly / lemon_jelly) and the mason jar was used; on a FAIL check whether slot 6 holds the meal (no container taken) or the inputs stayed (no recipe matched)
 
 ## SQ-CN-04b | corn knife harvest by a player: corncobs from age 7 with a knife only (x 100..106)
+@superseded corn knife harvest copy of SQ-CN-04; Corn Delight queue ids renamed SQ-CORN- (live SQ-CORN-04, r1201d/rows/RD.qb) (G6b, generators-and-tests #63, 2026-12-11)
 @family server/player/food
 @feature cans
 > setblock 100 -61 500 minecraft:farmland

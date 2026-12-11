@@ -36,6 +36,7 @@ expect SAR setup done
 reject (Unknown (item|block|block type|entity)|Incorrect argument for command|Unknown or incomplete command|That position is not loaded|No player was found|no such bot|no such item|\[(zq|sa|zp)\] (error|no player))
 
 ## SQ-GLD-06-R | anvil: no golden output in any order (r1103: probe failed with "redeclaration of var $SAAnvil")
+@superseded rerun or variant copy of SQ-GLD-06 (live row in r1201d/rows/GLD.qb); old probe and world (G6b, generators-and-tests #63, 2026-12-11)
 @family server/data/food
 @feature golden_food
 > pbot spawn sagld {SAH1+10} {SAH2} {SAH3+40} minecraft:overworld survival
@@ -62,6 +63,7 @@ look the three golden pairs give empty; the sword + Sharpness control gives a sw
 reject (Unknown (item|block|block type|entity)|Incorrect argument for command|Unknown or incomplete command|No player was found|no such bot|no such item|\[(zq|sa|zp)\] (error|no player))
 
 ## SQ-GLD-07-R | golden chorus cooldowns (r1103: getGameTime not reachable, and the 2 s pace hid a 5 to 10 tick cooldown)
+@superseded rerun or variant copy of SQ-GLD-07 (live row in r1201d/rows/GLD.qb); old probe and world (G6b, generators-and-tests #63, 2026-12-11)
 @family server/player/food
 @feature golden_food
 > pbot spawn sachor {SAH1+60} {SAH2} {SAH3+70} minecraft:overworld survival
@@ -86,6 +88,7 @@ look the "ate, moved D blocks" lines: golden and enchanted both teleport (r1103 
 reject (Unknown (item|block|block type|entity)|Incorrect argument for command|Unknown or incomplete command|No player was found|no such bot|no such item|\[(zq|sa|zp)\] (error|no player))
 
 ## SQ-GLD-08-R | the 23 golden recipes (r1103 queried goldenfood:, the recipes are creativedelight:shaped/golden_*)
+@superseded rerun or variant copy of SQ-GLD-08 (live row in r1201d/rows/GLD.qb); old probe and world (G6b, generators-and-tests #63, 2026-12-11)
 @family server/blocks/food
 @feature golden_food
 > zq recipes creativedelight:shaped/golden_
@@ -96,6 +99,7 @@ look count of creativedelight:shaped/golden_* = 23 golden foods (17 foods, 3 ste
 reject (Unknown or incomplete command|\[zq\] error)
 
 ## SQ-GLD2-01-R | golden apple keeps 8 ingots, golden cake takes nuggets (r1103: rdetail matched no recipe id)
+@superseded rerun or variant copy of SQ-GLD2-01 (live row in r1201d/rows/BBQF.qb); old probe and world (G6b, generators-and-tests #63, 2026-12-11)
 @family server/blocks/food
 @feature food_families
 > zq rdetail creativedelight:shaped/golden_apple
@@ -108,6 +112,7 @@ look apple: 8 gold ingots + apple; cake: gold nuggets around the cake (golden be
 reject (Unknown or incomplete command|\[zq\] error)
 
 ## SQ-GLD-03-R | diagnostic for the r1103 FAIL: vanilla honey and milk on the same kind of bot (where does the 14 s bundle come from)
+@superseded rerun or variant copy of SQ-GLD-03 (live row in r1201d/rows/GLD.qb); old probe and world (G6b, generators-and-tests #63, 2026-12-11)
 @family server/player/food
 @feature golden_food
 > pbot spawn sagld3 {SAH1+12} {SAH2} {SAH3+40} minecraft:overworld survival
@@ -134,6 +139,7 @@ look if vanilla honey or milk also gives Haste, Speed II, Strength, Luck, Regene
 reject (Unknown (item|block|block type|entity)|Incorrect argument for command|Unknown or incomplete command|No player was found|no such bot|no such item|\[(zq|sa|zp)\] (error|no player))
 
 ## SQ-SWP-05-R | nested shulker contents (r1103 read Items[1]: the merged list puts the box at list index 0)
+@superseded rerun or variant copy of SQ-SWP-05 (live row in r1201d/rows/GLD.qb); old probe and world (G6b, generators-and-tests #63, 2026-12-11)
 @family server/blocks/farming
 @feature creative_delight
 > setblock {SAH1+22} {SAH2} {SAH3+60} minecraft:chest
@@ -147,6 +153,7 @@ reject farmersrespite:coffee
 reject (Unknown (item|block|block type|entity)|Incorrect argument for command|Unknown or incomplete command|Found no elements)
 
 ## SQ-BBQF-04-R | butcher seasoning trades (r1103: MCA replaces minecraft:villager, and data get does not build offers)
+@superseded rerun or variant copy of SQ-BBQF-04 (live row in r1201d/rows/BBQF.qb); old probe and world (G6b, generators-and-tests #63, 2026-12-11)
 @family server/entities/food
 @feature barbeques_delight
 > summon minecraft:villager {SAH1+80} {SAH2} {SAH3+80} {NoAI:1b,PersistenceRequired:1b,Tags:["sabbq"],VillagerData:{profession:"minecraft:butcher",level:1,type:"minecraft:plains"}}
@@ -162,6 +169,7 @@ look each seasoning offer: 12 emerald -> 64 powder or 16 sauce, maxUses 4, xp 4 
 reject (Unknown (item|block|block type|entity)|Incorrect argument for command|Unknown or incomplete command|\[sa\] error)
 
 ## SQ-NEST-01-R | emu nest spawns emus (r1103: no emu in the 28 x 16 box 5 s after the place; emus run)
+@superseded rerun or variant copy of SQ-NEST-01 (live row in r1201d/rows/BBQF.qb); old probe and world (G6b, generators-and-tests #63, 2026-12-11)
 @family server/blocks/farming
 @feature nests
 > place feature incubation_additions:nest_emu {SAH1+82} {SAH2} {SAH3+130}
@@ -176,6 +184,7 @@ look if no emu: check the nest feature's spawn check (Incubation BirdNestFeature
 reject (Unknown (item|block|block type|entity)|Incorrect argument for command|Unknown or incomplete command|\[zq\] error)
 
 ## SQ-SLT-03-R | the five rain lines of /salttest (r1103 ran it under "weather clear")
+@superseded rerun or variant copy of SQ-SLT-03 (live row in r1201d/rows/GLD.qb); old probe and world (G6b, generators-and-tests #63, 2026-12-11)
 @family server/load/food
 @feature salt
 > weather rain 6000
@@ -209,6 +218,7 @@ look safv caught by Forgiving Void (no "fell out of the world"), x pulled toward
 reject (Unknown (item|block|block type|entity)|Incorrect argument for command|Unknown or incomplete command|No player was found|no such bot|\[sa\] error)
 
 ## SQ-CWG-08b-R | a raid on the current jars: raiders glow (r1103: no village on the old world, no raid)
+@superseded r1103 carve follow-up on the old SAH world (captures gone); carve upgrade covered by SQ-CWG-08a / SQ-CWG-08 (r1201d/rows/CWG.qb) (G6b, generators-and-tests #63, 2026-12-11)
 @family server/jarsets/food
 @feature creative_worldgen
 > forceload add {SAH1+312} {SAH3-112} {SAH1+543} {SAH3+119}
@@ -233,6 +243,7 @@ look village placed (Generated structure / clone count of beds > 0); raid starte
 reject (Unknown (item|block|block type|entity)|Incorrect argument for command|Unknown or incomplete command|No player was found|no such bot|no such item)
 
 ## SQ-CNG-04b-R | canned golem: lightning and death drops (r1103 killed the item entities before counting them)
+@superseded r1103 rerun copy; live SQ-CNG-04 (r1201d/rows/GLD.qb) (G6b, generators-and-tests #63, 2026-12-11)
 @family server/entities/food
 @feature cans
 > summon canned_goods:canned_golem {SAH1+14} {SAH2} {SAH3+100} {PersistenceRequired:1b,Tags:["sacng4r"]}
@@ -264,6 +275,7 @@ look village placed; the bell / bed clone counts noted for SQ-CWG-08-R (forceloa
 reject (Unknown (item|block|block type|entity)|does not (have|accept)|Incorrect argument for command|Unknown or incomplete command|No player was found)
 
 ## SQ-CWG-08-R | PART 2, current jars on the world saved by SQ-CWG-08o-R: the village survives the upgrade
+@superseded rerun or variant copy of SQ-CWG-08 (live row in r1201d/rows/CWG.qb); old probe and world (G6b, generators-and-tests #63, 2026-12-11)
 @family server/load/food
 @feature creative_worldgen
 > forceload add {SAH1+56} {SAH3-112} {SAH1+287} {SAH3+119}
@@ -303,6 +315,7 @@ expect SBR setup done
 reject (Unknown (item|block|block type|entity)|Incorrect argument for command|Unknown or incomplete command|Expected (integer|double)|That position is not loaded)
 
 ## SQ-VTDA-10-R | wild ghost peppers: only the crimson nylium one survives a neighbour update (r1103: {SBH} unset)
+@superseded rerun or variant copy of SQ-VTDA-10 (live row in r1201d/rows/BBQF.qb); old probe and world (G6b, generators-and-tests #63, 2026-12-11)
 @family server/blocks/food
 @feature vintage_delight
 > setblock {SBH1+20} 200 {SBH3} minecraft:grass_block
@@ -329,6 +342,7 @@ reject SBR pepper (grass|moss|mycelium) survived
 reject (Unknown (item|block|block type|entity)|Incorrect argument for command|Unknown or incomplete command|Expected (integer|double)|Invalid (block state|tag))
 
 ## SQ-GLD-14-R | no Golden Food Enchantment from the table or librarians (r1103: old probe copy, {SBH} unset, MCA villagers)
+@superseded rerun or variant copy of SQ-GLD-14 (live row in r1201d/rows/GLD.qb); old probe and world (G6b, generators-and-tests #63, 2026-12-11)
 @family server/entities/food
 @feature golden_food
 > sa enchtable minecraft:diamond_sword 30 20
@@ -353,6 +367,7 @@ look 20 table rolls on a sword and a book name no goldenfood enchantment; the li
 reject (Unknown (item|block|block type|entity)|Incorrect argument for command|Unknown or incomplete command|Expected (integer|double)|\[sa\] error)
 
 ## SQ-GLD-09-R | village chests: no Golden Food book; Chalk / Botania / CC loot injected once (r1103: {SBH} unset)
+@superseded rerun or variant copy of SQ-GLD-09 (live row in r1201d/rows/GLD.qb); old probe and world (G6b, generators-and-tests #63, 2026-12-11)
 @family server/blocks/food
 @feature golden_food
 > fill {SBH1+36} 199 {SBH3} {SBH1+44} 199 {SBH3+8} minecraft:glass

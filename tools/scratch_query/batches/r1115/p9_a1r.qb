@@ -65,6 +65,7 @@ look per box: the food line carrotHas=true applepieHas=true, the lunchbox line c
 
 
 ## SQ-FDI-04x | isolate the netherite box: netherite with cooked beef (a food the other boxes passed), golden box with pumpkin pie
+@superseded rerun or variant copy of SQ-FDI-04 (live row in r1201d/rows/FDI.qb); old probe and world (G6b, generators-and-tests #63, 2026-12-11)
 @family server/blocks/food
 @feature food_dictionary
 > pbot spawn fd6 22 -60 1004 minecraft:overworld survival

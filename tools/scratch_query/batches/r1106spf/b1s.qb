@@ -27,6 +27,7 @@ look winter means below summer means for the warm crop; both still grow in winte
 
 
 ## SQ-SPF-60b | dragon fan with cobblestone (b1 used a glass bottle: no recipe)
+@superseded rerun or variant copy of SQ-SPF-60 (live row in r1201d/rows/SPF.qb); old probe and world (G6b, generators-and-tests #63, 2026-12-11)
 @family server/entities/food
 @feature creative_split
 > kill @e[type=minecraft:item,x=24,y=-60,z=90,distance=..5]
@@ -42,6 +43,7 @@ sleep 15
 look end_stone in either run (catalyst head in the air flow, or below it)
 
 ## SQ-SPF-80d | cooking pot: potato soup (Large Meals recipe used by SQ-LGM-03)
+@superseded rerun or variant copy of SQ-SPF-80 (live row in r1201d/rows/SPF.qb); old probe and world (G6b, generators-and-tests #63, 2026-12-11)
 @family server/blocks/farming
 @feature creative_split
 > setblock -30 -59 -60 minecraft:air

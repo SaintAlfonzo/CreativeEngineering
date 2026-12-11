@@ -3,6 +3,7 @@
 pace 1
 
 ## SQ-HH-328b | corn maze census centred on the locate point (seed 424242, maze at -3408 -639)
+@superseded rerun or variant copy of SQ-HH-328 (live row in r1201d/rows/HH.qb); old probe and world (G6b, generators-and-tests #63, 2026-12-11)
 @family server/blocks/farming
 @feature hearth_and_harvest
 > forceload add -3456 -688 -3360 -592
