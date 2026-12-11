@@ -473,10 +473,10 @@ Cold Sweat's Ice Resistance snowflake and vanilla's Fire Resistance flame; no bu
   freezing; 4-block pile -> all four needed. Powder snow 1 block deep: boots and leggings enough; 2 blocks: all four.
   A zombie with one leather piece does not freeze; a tamed wolf is slowed but takes no freeze damage; a goat stands on
   top. Warm boots on top of a pile -> no frost until crouching under the surface. (`blockrunner #29`)
-- [ ] **CSW-46 Water and wetness:** stand in a temperate river in spring, then step out -> surroundings chilly while in
+- [ ] **CSW-46 Water and wetness:** stand in water in a temperate biome (plains) in spring, then step out -> surroundings chilly while in
   it, wet after (Thermometer hover); wait in the sun -> dries in about 3 minutes; in rain -> wet up to half; light a
   campfire 3 blocks under the water -> the water reads warmer; a full Create diving set -> never wet; use a sponge while
-  wet -> dry, wet sponge given. In the Nether dries twice as fast; in the End never. (`temperature #11`, `#12`)
+  wet -> dry, wet sponge given. In the Nether dries twice as fast; in the End never. A river takes the season type of the nearest land (adaptive), so a river by a desert or jungle has warm water and may have no rain; that is intended (`temperature #44`). (`temperature #11`, `#12`, `#44`)
 - [ ] **CSW-47 Heat sources:** in a chilly plains winter, stand 1, 3 and 6 blocks from a lit campfire, then put a stone
   wall between -> warmer close, less behind the wall, nothing at 6; unlit campfire, idle Blaze Burner -> nothing; a lava
   pool -> hot; blue ice in a warm room -> cooler; a burning zombie and a fueled furnace minecart warm you; a Create tank
@@ -515,8 +515,8 @@ Cold Sweat's Ice Resistance snowflake and vanilla's Fire Resistance flame; no bu
   for 30 s (lava nearby or a hot source) -> turns into a husk and is no longer on fire; a zombie frozen for 30 s stays a
   zombie while Frostbitten Backport is not installed. (`temperature #21`)
 - [ ] **CSW-58 Nether mobs:** bring a blaze and a piglin to a snowy plains (spawn eggs): the blaze is very slow and
-  weak and loses 2 hearts every 5 s at cold; the piglin is very slow and weak; in the Nether both are fine. A flesh mob
-  (Creative Flesh) in the cold is slowed and weak, frozen it takes frost damage. (`temperature #23`)
+  weak and loses 2 hearts every 5 s at cold, 2 hearts every 2.5 s at freezing (a snowy plains winter night: dead in about 12 s); the piglin is very slow and weak; in the Nether both are fine. A flesh mob
+  (Creative Flesh) in the cold is slowed and weak, frozen it takes frost damage. (`temperature #23`, `#45`)
 - [ ] **CSW-59 Slimes and magma cubes:** a slime in a cold biome jumps half as high, at freezing not at all; beside a
   lava pool (hot) it jumps higher and now and then splits into two smaller slimes with no death puff. A magma cube in
   the Overworld at comfortable jumps half as high; frozen, a big one takes damage, the smallest does not. (`temperature

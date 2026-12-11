@@ -7,7 +7,7 @@ Answer by id in chat ("CS-34 rec") or after `Answer:`; "rec" takes the recommend
 ruling in the plan and leaves this file. When it is empty it stays, with a note saying so, for reuse by testing and
 fixes. Every recommendation is an agent proposal.
 
-Status 2026-12-11: CS-122, CS-123 are build defaults of phase R1 (plan section 12). Status 2026-12-10 (second round): the GUI notes, CS-67 to CS-103 and CS-118, CS-119 were answered and are rulings in
+Status 2026-12-11: CS-122 to CS-126 are build defaults of phase R1 (plan section 12). Status 2026-12-10 (second round): the GUI notes, CS-67 to CS-103 and CS-118, CS-119 were answered and are rulings in
 plan section 11. Open: CS-121 (waits on a render the owner asked for). CS-120 answered 2026-12-11 (plan 11.4).
 
 Earlier: CS-34 to CS-66, CS-83, CS-104 to CS-117 are rulings in plan sections 9 and 10.
@@ -30,4 +30,28 @@ CS-123. **Cold Sweat's own sleep check (agent default 2026-12-11, built, unconfi
 Conditions" (world.toml `[Misc]`) is turned off: it read Cold Sweat's world value and refused sleep at chilly; the
 pack's check (no sleep at hot, burning, cold, freezing body) stays the only one. Row `temperature #42`.
 - a: as built (rec)
+- Answer:
+
+CS-124. **Cold equipment warm piece (agent default 2026-12-11, built, unconfirmed).** The loot table's warm piece came
+from `#minecraft:freeze_immune_wearables` expanded at weight 3 per item (41 items: Pneumatic armor, the ice pendant,
+horse armor and the Create backtank among them), which swamped leather boots (12 of 200 rolls). Now a fixed list, one
+piece a roll: leather boots 8, the other leather pieces 2 each, Cold Sweat goat fur, Wardrobe snowy and taiga and
+Immersive Armors robe pieces 1 each, Alex's Mobs frontier cap 1 (boots in about 2 rolls of 5). Row `corpses #11`.
+- a: as built (rec)
+- b: a curated item tag instead, so other packs' warm wear joins by tag
+- Answer:
+
+CS-125. **Cold sources never warm (agent default 2026-12-11, built, unconfirmed).** A block source under comfortable
+(packed ice and powder snow 17.5, ice 25) pulled a colder place up toward its value, so a bare player on frozen peaks
+stalled at cold. Now a source under comfortable only cools; heat sources and soul fire are unchanged. Row
+`temperature #47`.
+- a: as built (rec)
+- Answer:
+
+CS-126. **Deep snow slowdown stacks frost (agent reading 2026-12-11).** In piles of 8 layers and more a bare player
+also freezes (SN-7), and vanilla's frozen slowdown (down to half) stacks on the pile's walk value: 8 layers 0.41x and
+16 layers 0.31x of ground walking once fully frozen (the BR-99 test now expects that). The second stacked slowdown,
+BlockRunner's Snow tier read from the lower cell of a 16-layer pile, is removed. Row `blockrunner #33`.
+- a: as built (rec)
+- b: the frozen slowdown does not apply in snow piles (the walk table holds as written)
 - Answer:

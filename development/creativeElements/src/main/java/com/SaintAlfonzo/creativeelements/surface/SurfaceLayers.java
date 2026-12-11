@@ -118,7 +118,14 @@ public final class SurfaceLayers {
 		if (!SnowLayers.sunkIn(entity)) return;
 		AttributeInstance speed = entity.getAttribute(Attributes.MOVEMENT_SPEED);
 		if (speed == null) return;
-		BlockState under = entity.level.getBlockState(entity.blockPosition().below());
+		BlockPos below = entity.blockPosition().below();
+		BlockState under = entity.level.getBlockState(below);
+		if (SnowPiles.isCell(under)) {
+			// sunk in a pile over one block deep (blockrunner #33): the block under the whole pile, not its lower
+			// snow cell, whose Snow tier (0.75) stacked on the pile's own walk value
+			SnowPiles.Pile p = SnowPiles.at(entity.level, below);
+			if (p != null) under = entity.level.getBlockState(new BlockPos(below.getX(), p.baseY() - 1, below.getZ()));
+		}
 		double factor = BlockSpeedManager.INSTANCE.getSpeedFactor(under.getBlock());
 		AttributeModifier cur = speed.getModifier(BlockSpeedManager.SPEED_MODIFIER_BLOCK_SPEED_UUID);
 		if (factor == 1.0) {

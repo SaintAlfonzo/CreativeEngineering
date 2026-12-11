@@ -1,20 +1,14 @@
 {
- "__comment": "Cold equipment (row loot-tables #4, plan_cold_sweat.md 4): warm wear (any #minecraft:freeze_immune_wearables piece, warm boots most of all) and cold biome supplies. Feeds the frozen corpse (corpse/frozen.json, biomes #21).",
+ "__comment": "Cold equipment (rows loot-tables #4, corpses #11; plan_cold_sweat.md 4, CS-124): exactly one warm piece a roll from a fixed list of cold-weather wear (leather boots most of all, about one roll in four; no powered or rare armor from #minecraft:freeze_immune_wearables, which also holds Pneumatic armor, the ice pendant and horse armor), and 1 to 3 cold biome supplies. Feeds the frozen corpse (corpse/frozen.json, biomes #21).",
  "type": "minecraft:chest",
  "pools": [
   {
    "rolls": 1,
    "entries": [
     {
-     "type": "minecraft:tag",
-     "name": "minecraft:freeze_immune_wearables",
-     "expand": true,
-     "weight": 3
-    },
-    {
      "type": "minecraft:item",
      "name": "minecraft:leather_boots",
-     "weight": 4,
+     "weight": 8,
      "functions": [
       {
        "function": "minecraft:set_damage",
@@ -29,7 +23,7 @@
     {
      "type": "minecraft:item",
      "name": "minecraft:leather_chestplate",
-     "weight": 1,
+     "weight": 2,
      "functions": [
       {
        "function": "minecraft:set_damage",
@@ -44,7 +38,7 @@
     {
      "type": "minecraft:item",
      "name": "minecraft:leather_leggings",
-     "weight": 1,
+     "weight": 2,
      "functions": [
       {
        "function": "minecraft:set_damage",
@@ -59,6 +53,261 @@
     {
      "type": "minecraft:item",
      "name": "minecraft:leather_helmet",
+     "weight": 2,
+     "functions": [
+      {
+       "function": "minecraft:set_damage",
+       "damage": {
+        "type": "minecraft:uniform",
+        "min": 0.3,
+        "max": 0.9
+       }
+      }
+     ]
+    },
+    {
+     "type": "minecraft:item",
+     "name": "cold_sweat:goat_fur_boots",
+     "weight": 1,
+     "functions": [
+      {
+       "function": "minecraft:set_damage",
+       "damage": {
+        "type": "minecraft:uniform",
+        "min": 0.3,
+        "max": 0.9
+       }
+      }
+     ]
+    },
+    {
+     "type": "minecraft:item",
+     "name": "wardrobe:snowy_boots",
+     "weight": 1,
+     "functions": [
+      {
+       "function": "minecraft:set_damage",
+       "damage": {
+        "type": "minecraft:uniform",
+        "min": 0.3,
+        "max": 0.9
+       }
+      }
+     ]
+    },
+    {
+     "type": "minecraft:item",
+     "name": "wardrobe:taiga_boots",
+     "weight": 1,
+     "functions": [
+      {
+       "function": "minecraft:set_damage",
+       "damage": {
+        "type": "minecraft:uniform",
+        "min": 0.3,
+        "max": 0.9
+       }
+      }
+     ]
+    },
+    {
+     "type": "minecraft:item",
+     "name": "immersive_armors:robe_boots",
+     "weight": 1,
+     "functions": [
+      {
+       "function": "minecraft:set_damage",
+       "damage": {
+        "type": "minecraft:uniform",
+        "min": 0.3,
+        "max": 0.9
+       }
+      }
+     ]
+    },
+    {
+     "type": "minecraft:item",
+     "name": "cold_sweat:goat_fur_chestplate",
+     "weight": 1,
+     "functions": [
+      {
+       "function": "minecraft:set_damage",
+       "damage": {
+        "type": "minecraft:uniform",
+        "min": 0.3,
+        "max": 0.9
+       }
+      }
+     ]
+    },
+    {
+     "type": "minecraft:item",
+     "name": "wardrobe:snowy_chestplate",
+     "weight": 1,
+     "functions": [
+      {
+       "function": "minecraft:set_damage",
+       "damage": {
+        "type": "minecraft:uniform",
+        "min": 0.3,
+        "max": 0.9
+       }
+      }
+     ]
+    },
+    {
+     "type": "minecraft:item",
+     "name": "wardrobe:taiga_chestplate",
+     "weight": 1,
+     "functions": [
+      {
+       "function": "minecraft:set_damage",
+       "damage": {
+        "type": "minecraft:uniform",
+        "min": 0.3,
+        "max": 0.9
+       }
+      }
+     ]
+    },
+    {
+     "type": "minecraft:item",
+     "name": "immersive_armors:robe_chestplate",
+     "weight": 1,
+     "functions": [
+      {
+       "function": "minecraft:set_damage",
+       "damage": {
+        "type": "minecraft:uniform",
+        "min": 0.3,
+        "max": 0.9
+       }
+      }
+     ]
+    },
+    {
+     "type": "minecraft:item",
+     "name": "cold_sweat:goat_fur_leggings",
+     "weight": 1,
+     "functions": [
+      {
+       "function": "minecraft:set_damage",
+       "damage": {
+        "type": "minecraft:uniform",
+        "min": 0.3,
+        "max": 0.9
+       }
+      }
+     ]
+    },
+    {
+     "type": "minecraft:item",
+     "name": "wardrobe:snowy_leggings",
+     "weight": 1,
+     "functions": [
+      {
+       "function": "minecraft:set_damage",
+       "damage": {
+        "type": "minecraft:uniform",
+        "min": 0.3,
+        "max": 0.9
+       }
+      }
+     ]
+    },
+    {
+     "type": "minecraft:item",
+     "name": "wardrobe:taiga_leggings",
+     "weight": 1,
+     "functions": [
+      {
+       "function": "minecraft:set_damage",
+       "damage": {
+        "type": "minecraft:uniform",
+        "min": 0.3,
+        "max": 0.9
+       }
+      }
+     ]
+    },
+    {
+     "type": "minecraft:item",
+     "name": "immersive_armors:robe_leggings",
+     "weight": 1,
+     "functions": [
+      {
+       "function": "minecraft:set_damage",
+       "damage": {
+        "type": "minecraft:uniform",
+        "min": 0.3,
+        "max": 0.9
+       }
+      }
+     ]
+    },
+    {
+     "type": "minecraft:item",
+     "name": "cold_sweat:goat_fur_helmet",
+     "weight": 1,
+     "functions": [
+      {
+       "function": "minecraft:set_damage",
+       "damage": {
+        "type": "minecraft:uniform",
+        "min": 0.3,
+        "max": 0.9
+       }
+      }
+     ]
+    },
+    {
+     "type": "minecraft:item",
+     "name": "wardrobe:snowy_helmet",
+     "weight": 1,
+     "functions": [
+      {
+       "function": "minecraft:set_damage",
+       "damage": {
+        "type": "minecraft:uniform",
+        "min": 0.3,
+        "max": 0.9
+       }
+      }
+     ]
+    },
+    {
+     "type": "minecraft:item",
+     "name": "wardrobe:taiga_helmet",
+     "weight": 1,
+     "functions": [
+      {
+       "function": "minecraft:set_damage",
+       "damage": {
+        "type": "minecraft:uniform",
+        "min": 0.3,
+        "max": 0.9
+       }
+      }
+     ]
+    },
+    {
+     "type": "minecraft:item",
+     "name": "immersive_armors:robe_helmet",
+     "weight": 1,
+     "functions": [
+      {
+       "function": "minecraft:set_damage",
+       "damage": {
+        "type": "minecraft:uniform",
+        "min": 0.3,
+        "max": 0.9
+       }
+      }
+     ]
+    },
+    {
+     "type": "minecraft:item",
+     "name": "alexsmobs:frontier_cap",
      "weight": 1,
      "functions": [
       {
