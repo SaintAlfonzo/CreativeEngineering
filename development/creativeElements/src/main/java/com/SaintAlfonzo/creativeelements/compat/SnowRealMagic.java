@@ -290,8 +290,9 @@ public final class SnowRealMagic {
 			snownee.snow.block.SnowVariant variant = (snownee.snow.block.SnowVariant) state.getBlock();
 			BlockState next = variant.onShovel(state, level, pos);
 			int taken = 1;
+			// a snow-holding block (CS-39) keeps its state and drops a layer of its count per onShovel
 			while (taken < SHOVEL_SCOOP_LAYERS && next.getBlock() == state.getBlock()
-					&& next.hasProperty(SnowLayerBlock.LAYERS)) {
+					&& (next.hasProperty(SnowLayerBlock.LAYERS) || SrmHeldSnow.isHolder(next))) {
 				next = variant.onShovel(next, level, pos);
 				taken++;
 			}
