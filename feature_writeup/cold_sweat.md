@@ -387,13 +387,13 @@ Cold Sweat's Ice Resistance snowflake and vanilla's Fire Resistance flame; no bu
   tipped arrow and potion bucket forms exist; powder snow does not freeze the drinker.
 - [ ] **CSW-14 Waterskin:** fill, heat on a campfire and in a Boiler, cool in an Icebox, drink in the cold and the heat
   -> body temperature moves the matching way; empty waterskin returned.
-- [ ] **CSW-15 Chameleon:** find one in a jungle, tame with a spider eye, feed a snowball -> points to a cold biome; sheds
-  molt on interaction; chameleon armor crafts.
+- [ ] **CSW-15 No chameleon:** `/summon cold_sweat:chameleon` and a jungle search -> no chameleon joins the level;
+  chameleon molt stays an item without a recipe (`temperature #62`, CS-116).
 - [ ] **CSW-16 Soul stalk and lamp:** find soul stalk in the Nether, grow it with glowstone, eat a sprout -> cools; the
   Soulspring Lamp burns sprouts and cools only in the Nether.
 - [ ] **CSW-17 Scale readout:** `/elementstemp` in plains at noon, mid spring, clear -> about 50 comfortable, shown as 0,
-  20°C, 68°F, 293.2 K; set `unit` in creativeelements-client.toml to each value -> the option saves (the HUD that uses it
-  is phase 3).
+  20°C, 68°F, 293.2 K; set `unit` in creativeelements-client.toml to each value -> the option saves and the
+  Thermometer widget shows that unit.
 - [ ] **CSW-18 Dimensions:** `/elementstemp` in the Nether (82.5 hot), in Biomes O' Plenty's visceral heap (67.5 warm)
   and in the End (17.5 cold) -> no time or weather share in any of them.
 - [ ] **CSW-19 Weather:** plains in spring, `/weather rain` -> weather -15 (35); `/weather thunder` -> -30 (20); stand
@@ -471,9 +471,10 @@ Cold Sweat's Ice Resistance snowflake and vanilla's Fire Resistance flame; no bu
 - [ ] **CSW-44 Warm and Cool clothing tooltips:** hover leather boots -> "Warm clothing" and "Works in a cosmetic armor
   slot"; iron, netherite, echo, Felsic and dragon pieces -> "Cool clothing" and the cosmetic line; a straw hat ->
   none; JEI (U) on iron boots -> the Cool clothing page. (`temperature #28`)
-- [ ] **CSW-45 Deep snow frost:** no armor, walk into a 2-block (16-layer) pile -> the powder snow frost overlay grows,
-  then freeze damage; leather boots only -> still freezes (leggings needed at depth 8); boots and leggings -> no
-  freezing; 4-block pile -> all four needed. Powder snow 1 block deep: boots and leggings enough; 2 blocks: all four.
+- [ ] **CSW-45 Deep snow frost:** spawn on top of a 2-block (16-layer) pile and let the player settle before reading.
+  No armor -> sinks to depth 8, the powder snow frost overlay grows, then freeze damage; leather boots only -> stands
+  on top, no frost (boots stand on a pile); boots, crouching under the surface at depth 8 -> freezes until leggings
+  are on too; 4-block pile, sunk -> all four needed. Powder snow 1 block deep: boots and leggings enough; 2 blocks: all four.
   A zombie with one leather piece does not freeze; a tamed wolf is slowed but takes no freeze damage; a goat stands on
   top. Warm boots on top of a pile -> no frost until crouching under the surface. (`blockrunner #29`)
 - [ ] **CSW-46 Water and wetness:** stand in water in a temperate biome (plains) in spring, then step out -> surroundings chilly while in

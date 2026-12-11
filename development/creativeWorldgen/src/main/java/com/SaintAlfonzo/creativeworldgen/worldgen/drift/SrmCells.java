@@ -12,6 +12,11 @@ import net.minecraft.world.level.block.state.BlockState;
 final class SrmCells {
 	private SrmCells() {}
 
+	/** True when Snow! Real Magic can hold the plant in a snow cell. */
+	static boolean canHold(BlockState plant) {
+		return snownee.snow.Hooks.canContainState(plant);
+	}
+
 	/** True when Snow! Real Magic took the plant into a snow cell of {@code layers} (1 to 8). */
 	static boolean hold(WorldGenLevel level, BlockPos pos, BlockState plant, int layers) {
 		if (!snownee.snow.Hooks.canContainState(plant)) return false;

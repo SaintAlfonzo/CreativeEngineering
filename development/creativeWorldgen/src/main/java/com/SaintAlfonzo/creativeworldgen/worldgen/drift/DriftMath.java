@@ -98,6 +98,21 @@ public final class DriftMath {
 		return changed;
 	}
 
+	/** Most layers a column holding a small plant keeps (CS-99: fewer than 4). */
+	public static final int PLANT_MAX = 3;
+
+	/**
+	 * Varies the top of each shape column by {@code jitter} layers (CS-98: near the edges and on top the layer counts
+	 * vary like generated snow), keeping at least one layer over the floor and at most {@code cap} (the column's highest
+	 * allowed surface: one block over its own ground for all but mounds, CS-112). Run {@link #smooth} after.
+	 */
+	public static void vary(int[] surface, int[] floor, int[] cap, boolean[] inside, int[] jitter) {
+		for (int i = 0; i < surface.length; i++) {
+			if (!inside[i] || surface[i] <= floor[i]) continue;
+			surface[i] = Math.max(floor[i] + 1, Math.min(cap[i], surface[i] + jitter[i]));
+		}
+	}
+
 	/** Cryosol up to 16 layers of pile, permafrost over 16 (WD-H6). */
 	public static boolean permafrost(int pile) {
 		return pile > 2 * LPB;

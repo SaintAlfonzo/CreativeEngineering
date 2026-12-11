@@ -132,13 +132,16 @@ Tests (live, `tests` tier S C P; headless `tools/test_snow_drifts.sh` checks Dri
 
 - [ ] **CWG-12 Drift shapes:** with `debugGlass` on, fly over snowy plains, a snowy taiga or grove, snowy slopes or
   jagged peaks and the ice marsh -> glass shapes as 6.6.1 (wide fields; small patches and buried balls; balls and
-  mounds), none inside a village or other non-ruin structure, no ball or mound within 128 blocks of spawn.
+  mounds), none inside a village or other non-ruin structure, no ball or mound within 128 blocks of spawn. Read the
+  rate from shapes that hold glass (`drift_judge.py --glass`): about 1 in 8 chunks in open snow and for mountain
+  balls; 3 to 7 layer piles without glass are mostly accumulated natural snow. Two drifts may merge (CS-156).
 - [ ] **CWG-13 Snowfield:** without debug, walk across one -> the rim is 1 or 2 layers, deeper parts sink (depth table
-  6.1), no snow wall taller than a block, cryosol under shallow and permafrost under deep columns (F3 look).
+  6.1), no snow wall taller than a block, no snow surface more than a block over its own ground (CS-112), tops
+  uneven by a layer or two (CS-98), cryosol under shallow and permafrost under deep columns (F3 look).
 - [ ] **CWG-14 Buried ball:** dig a cross-section -> flush with the ground, the depth dug out of dirt, a 1 to 2 layer
-  rim, no snow beside water or a cave opening.
+  rim, no snow beside water or a cave opening; on ice ground the ice is dug out too, never over water (CS-97).
 - [ ] **CWG-15 Plants and trees:** a snowy taiga patch -> logs and leaves untouched, grass and flowers on undug columns
-  held in snow (Snow! Real Magic).
+  held in snow (Snow! Real Magic) of at most 3 layers with nothing above (CS-99).
 - [ ] **CWG-16 Frozen corpse:** with `corpseOneIn = 1` find a ball -> a "Frozen Corpse" at its bottom; opening it rolls
   cold equipment (LOOT-14); its look and rising are CMP-53 and CMP-54.
 
