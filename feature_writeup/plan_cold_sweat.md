@@ -1198,5 +1198,6 @@ owed (EX-3, its row log lists the sizes). R5 part 1 (ninth agent): frozen kind a
 [no_spawn_mob_audit.csv](cold_sweat/no_spawn_mob_audit.csv)), the player level effect on mobs (`#78`), caps and
 hot-biome clothes, creepers (`#79`), conversions by time at the level (`#82`; Parched hook waits on `creative-split #7`),
 the 15 s / 3 s reading interval (`#83`) built (CS-144 to CS-146); `#48` was a test fault. R5 part 2 (tenth agent): the 26.4 Parched in Frostbitten
-Backport (`creative-split #7`; the `#82` hot skeleton hook is live). Next: `#81` (witch hats), `#85` (icicle), `#80`
-(gear; its CS-121 renders need a scratch client).
+Backport (`creative-split #7`; the `#82` hot skeleton hook is live); witch hats in Creative Elements
+(`#81`, CS-147, CS-148; Creative Common rebuild for the dict keys). Next: `#85` (icicle), `#80` (gear; its CS-121
+renders need a scratch client).

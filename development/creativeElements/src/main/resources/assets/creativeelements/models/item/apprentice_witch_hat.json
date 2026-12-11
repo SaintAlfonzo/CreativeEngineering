@@ -1,0 +1,6 @@
+{
+  "parent": "minecraft:item/generated",
+  "textures": {
+    "layer0": "creativeelements:item/apprentice_witch_hat"
+  }
+}

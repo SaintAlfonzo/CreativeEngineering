@@ -31,6 +31,7 @@ public final class MobRulesTest {
 		nether();
 		slimesCreepersBugs();
 		spawn();
+		witchHats();
 		frozenAndCreepers();
 		interval();
 		if (args.length > 0) table(Path.of(args[0]));
@@ -275,6 +276,18 @@ public final class MobRulesTest {
 	}
 
 	// CSW-H21
+	/** Witch hats (temperature #81, CS-75, CS-147): copper and steel helmet defense, the magic cut, enchantability. */
+	static void witchHats() {
+		eq("apprentice hat defense", 2, com.SaintAlfonzo.creativeelements.mobs.witchhat.WitchHatRules.APPRENTICE_DEFENSE);
+		eq("master hat defense", 2, com.SaintAlfonzo.creativeelements.mobs.witchhat.WitchHatRules.MASTER_DEFENSE);
+		eq("apprentice enchantability", 3, com.SaintAlfonzo.creativeelements.mobs.witchhat.WitchHatRules.APPRENTICE_ENCHANTABILITY);
+		eq("master enchantability", 8, com.SaintAlfonzo.creativeelements.mobs.witchhat.WitchHatRules.MASTER_ENCHANTABILITY);
+		near("apprentice: 10 magic -> 9", 9.0, com.SaintAlfonzo.creativeelements.mobs.witchhat.WitchHatRules.magicDamage(10.0F,
+				com.SaintAlfonzo.creativeelements.mobs.witchhat.WitchHatRules.APPRENTICE_MAGIC_CUT));
+		near("master: 8 magic -> 6", 6.0, com.SaintAlfonzo.creativeelements.mobs.witchhat.WitchHatRules.magicDamage(8.0F,
+				com.SaintAlfonzo.creativeelements.mobs.witchhat.WitchHatRules.MASTER_MAGIC_CUT));
+	}
+
 	static void table(Path csv) throws Exception {
 		List<String> lines = Files.readAllLines(csv);
 		eq("header", "entity,kind,range,size,basis,spawns,note", lines.get(0));

@@ -7,7 +7,7 @@ Answer by id in chat ("CS-34 rec") or after `Answer:`; "rec" takes the recommend
 ruling in the plan and leaves this file. When it is empty it stays, with a note saying so, for reuse by testing and
 fixes. Every recommendation is an agent proposal.
 
-Status 2026-12-11: CS-122 to CS-128 are build defaults of phase R1 and CS-129 to CS-137 of phase R2, CS-138 to CS-142 of phase R3, CS-143 of R4, CS-144 to CS-146 of R5 (plan section 12). Status 2026-12-10 (second round): the GUI notes, CS-67 to CS-103 and CS-118, CS-119 were answered and are rulings in
+Status 2026-12-11: CS-122 to CS-128 are build defaults of phase R1 and CS-129 to CS-137 of phase R2, CS-138 to CS-142 of phase R3, CS-143 of R4, CS-144 to CS-146 and CS-147 to CS-148 of R5 (plan section 12). Status 2026-12-10 (second round): the GUI notes, CS-67 to CS-103 and CS-118, CS-119 were answered and are rulings in
 plan section 11. Open: CS-121 (waits on a render the owner asked for). CS-120 answered 2026-12-11 (plan 11.4).
 
 Earlier: CS-34 to CS-66, CS-83, CS-104 to CS-117 are rulings in plan sections 9 and 10.
@@ -260,4 +260,22 @@ the mob leaves that side; the random 5% a minute is gone. A hot skeleton turns i
 (config parchedId), skipped until that entity exists (`creative-split #7`). Rows `temperature #82`, `#83`.
 - a: as built (rec)
 - b: scan the chunk's sections for lava, fire and snow instead (costlier)
+- Answer:
+
+CS-147. **Witch hat materials (agent default 2026-12-11, built, unconfirmed).** The ruling gives defense, magic cut and
+enchantability only. Durability: apprentice 55 (a leather helmet's), master 165 (an iron helmet's); repair: apprentice
+with leather, master hats with their own addition (gold ingot, amethyst shard, diamond); toughness and knockback
+resistance 0; equip sound leather. The magic cut applies to every `isMagic` hit (potions, evoker fangs, Poison and
+Wither ticks) on the wearer, mobs included. Witch Mobility's broom bonuses are dropped. Row `temperature #81`.
+- a: as built (rec)
+- b: other durability or repair items (name them)
+- Answer:
+
+CS-148. **Witch hat drops and chest odds (agent default 2026-12-11, built, unconfirmed).** "Semi-commonly": a witch
+drops the apprentice hat at 8% (+2% per Looting level); "rarely": each master hat 1% (+0.5% per level). Chests:
+YUNG's witch hut chest and Villages & Pillages' witch village attic and personal chests, apprentice 2% of a roll, each
+master hat 0.5% (`kubejs/data/creativeelements/kubejs/witch_hats.js`). No crafting recipe (Witch Mobility's left with
+the mod); old worlds' Witch Mobility hats load as the new ones (`swaps/witch_hats.json`). Row `temperature #81`.
+- a: as built (rec)
+- b: other odds or tables (name them)
 - Answer:

@@ -1,0 +1,28 @@
+// SPDX-License-Identifier: GPL-3.0-only
+package com.SaintAlfonzo.creativeelements.mobs.witchhat;
+
+/**
+ * Pure numbers of the witch hats (row {@code temperature #81}, plan_cold_sweat.md 11.4, CS-75; defaults CS-147), tested
+ * headless by {@code tools/test_temperature.sh} (MobRulesTest). No Minecraft classes.
+ */
+public final class WitchHatRules {
+	private WitchHatRules() {}
+
+	/** Apprentice hat: the defense of the pack's copper helmet (Everything Copper, 2), 10% less magic damage. */
+	public static final int APPRENTICE_DEFENSE = 2;
+	public static final float APPRENTICE_MAGIC_CUT = 0.10F;
+	public static final int APPRENTICE_ENCHANTABILITY = 3;
+	/** Leather helmet durability multiplier (5 x 11 = 55), CS-147. */
+	public static final int APPRENTICE_DURABILITY_MULT = 5;
+	/** Master hats (gold, amethyst, diamond): the defense of Immersive Engineering's steel helmet (2), 25% less. */
+	public static final int MASTER_DEFENSE = 2;
+	public static final float MASTER_MAGIC_CUT = 0.25F;
+	public static final int MASTER_ENCHANTABILITY = 8;
+	/** Iron helmet durability multiplier (15 x 11 = 165), CS-147. */
+	public static final int MASTER_DURABILITY_MULT = 15;
+
+	/** Magic damage after a worn hat with this cut (0 for no hat). */
+	public static float magicDamage(float amount, float cut) {
+		return amount * (1.0F - cut);
+	}
+}

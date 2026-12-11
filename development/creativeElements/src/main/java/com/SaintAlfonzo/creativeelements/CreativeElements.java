@@ -180,6 +180,11 @@ public class CreativeElements {
 		MinecraftForge.EVENT_BUS.addListener(com.SaintAlfonzo.creativeelements.temperature.MobTemperature::onBaby);
 		// Glass near heat, heat-treated glass, soul fire drawn downward (rows temperature #34, #35, #36; glass/)
 		com.SaintAlfonzo.creativeelements.glass.ElementsGlass.register(modEventBus);
+		// Witch hats (row temperature #81, CS-75): Witch Mobility's four hats on GeckoLib, magic damage cut
+		com.SaintAlfonzo.creativeelements.mobs.witchhat.WitchHats.register(modEventBus);
+		if (FMLEnvironment.dist == Dist.CLIENT) {
+			com.SaintAlfonzo.creativeelements.mobs.witchhat.client.WitchHatClient.register(modEventBus);
+		}
 		if (FMLEnvironment.dist == Dist.CLIENT) {
 			com.SaintAlfonzo.creativeelements.temperature.client.TempClient.init(modEventBus);
 		}

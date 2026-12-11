@@ -146,5 +146,10 @@
   "effect.creativeelements.heat_immunity": "Heat Immunity",
   "effect.creativeelements.heat_immunity.description": "From spicy food, longer than Spicy: lava, fire and other heat damage do not hurt. Spicy's own burning still does.",
   "death.attack.creativeelements.spicy_burn": "%1$s burned up from the inside",
-  "death.attack.creativeelements.spicy_burn.player": "%1$s burned up from the inside while fighting %2$s"
+  "death.attack.creativeelements.spicy_burn.player": "%1$s burned up from the inside while fighting %2$s",
+  "item.creativeelements.apprentice_witch_hat": "Apprentice Witch Hat",
+  "item.creativeelements.gold_witch_hat": "Gold Witch Hat",
+  "item.creativeelements.amethyst_witch_hat": "Amethyst Witch Hat",
+  "item.creativeelements.diamond_witch_hat": "Diamond Witch Hat",
+  "tooltip.creativeelements.witch_hat.magic": "%s%% less magic damage"
 }
