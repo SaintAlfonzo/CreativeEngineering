@@ -33,7 +33,7 @@ Behavior is written on Forge 1.19.2 from what 26.4 does; textures and sounds are
   `parched_desert`). No powder snow conversion and no Camel Husk jockey. Creative Elements turns hot skeletons into it
   (`temperature #82`).
 - **Ice ball** (stacks to 16): thrown like a snowball (by hand, dispenser, Frostbitten); deals its speed x 1.3 rounded
-  up (2 from a player, 3 from a Frostbitten). Recipe 2 snow + 2 ice in an X; hammered on the cutting board (or with the
+  up (2 from a player, 3 from a Frostbitten). Recipe 2 snowballs + 2 ice in an X (CS-110); hammered on the cutting board (or with the
   hammer in the grid) it gives 2 ice cubes (CS-83).
 - **Sharp icicle**: a weapon, +1.5 attack damage and -2.0 attack speed (a stone knife), 4 uses (CS-82).
 - **Freezing** (`frostbittenbackport:freezing`, color 0x9EEEEE): freezes the holder as powder snow does (+1 frozen tick
@@ -131,7 +131,7 @@ In game (`temperature #20`, `#29`, `#30`):
   and stays while it lasts, snowflakes fall off you, freeze damage every 2 s once fully frozen (1.5); a "starting to
   freeze" subtitle when it begins. The potions brew (awkward + ice ball, + redstone, + gunpowder, + dragon's breath) and
   tipped arrows of Freezing exist in JEI.
-- [ ] **FBB-04 Ice ball:** craft 2 snow + 2 ice in an X -> 1 ice ball; throw one at a cow -> it takes 2 damage; a
+- [ ] **FBB-04 Ice ball:** craft 2 snowballs + 2 ice in an X -> 1 ice ball (2 snow layers do not; CS-110); throw one at a cow -> it takes 2 damage; a
   dispenser shoots them; hammer one on a cutting board -> 2 ice cubes.
 - [ ] **FBB-05 Conversions:** a zombie, a husk, a drowned and a skeleton each in a powder snow pit -> after about 22 s
   they shake and turn (Frostbitten, zombie, zombie, stray) with a conversion sound; the same mobs wearing leather boots

@@ -497,9 +497,9 @@ Still waiting for the first boot: `config/snowrealmagic-common.toml` and `-clien
 - [ ] **SRM-33 8 layers (SN-1):** place 8 snow layers in one cell, look at it with WTHIT -> reads "Snow Block", looks like a snow block, stays `minecraft:snow[layers=8]` (F3), drops 8 snowballs (8 snow layers with Silk Touch). (`mod-integration #59`)
 - [ ] **SRM-34 Drip sides (SNOW-D2):** 1 snow layer on a snow block and on powder snow at a ledge -> no drip sides on them; on stone at a ledge -> drip sides as before. (`mod-integration #60`)
 - [ ] **SRM-35 Snow on ice (SNOW-D3):** place layers on ice, packed ice, reinforced ice; snowfall at `randomTickSpeed` 100 settles on an ice patch; melting the ice under a layer removes the layer, no floating snow. (`mod-integration #61`)
-- [ ] **SRM-36 Storm piling (SN-H10, SN-H11):** `/weather thunder` in a snowy plains -> snow piles to about 32 layers, paths and farmland included; after the storm it melts down to the natural height (starts after 5 real minutes, gone in about 20). Replaces the old SRM-11 cap check. (`mod-integration #63`)
+- [ ] **SRM-36 Storm piling (SN-H10, SN-H11):** `/weather thunder` in a snowy plains -> snow piles to about 32 layers, paths and farmland included; after the storm it melts down to the natural height (1 to 3 layers in temperate biomes that snow only in winter, 6 to 10 in Creative Calendar's permanent-winter and frozen-season biomes, 12 to 18 at frozen heights: `SnowHeights.range`, CS-110; starts after 5 real minutes, gone in about 20). Replaces the old SRM-11 cap check. (`mod-integration #63`)
 - [ ] **SRM-37 Snow recipes (SN-15, SN-17):** 1 snow layer and 1 snowball craft into each other; the other layer and block recipes work. (`mod-integration #64`)
-- [ ] **SRM-38 Snow drops (SN-18, SN-H14):** 8 layers mined with Silk Touch drop 8 snow layers; a layer broken by hand drops 1 snowball; a Create: Dreams & Desires freezing layer's block is removed. (`mod-integration #64`)
+- [ ] **SRM-38 Snow drops (SN-18, SN-H14):** 8 layers mined with Silk Touch drop 8 snow layers; a layer broken by hand drops nothing and one broken with a shovel drops 1 snowball (vanilla; crouch-collecting still gives one by hand, CS-110); a Create: Dreams & Desires freezing layer's block is removed. (`mod-integration #64`)
 
 ## 9. History
 
