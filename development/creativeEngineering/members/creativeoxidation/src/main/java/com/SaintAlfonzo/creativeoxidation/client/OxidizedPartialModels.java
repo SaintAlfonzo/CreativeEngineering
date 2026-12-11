@@ -45,13 +45,27 @@ public final class OxidizedPartialModels {
 		return stageModels == null ? original : stageModels.getOrDefault(part, original);
 	}
 
+	/** The staged copy of a Create partial whose model is create:block/<a Part's path>; other partials stay. */
+	public static PartialModel forOriginal(PartialModel original, BlockState state) {
+		if (original == null) return null;
+		ResourceLocation at = original.getLocation();
+		if (!"create".equals(at.getNamespace())) return original;
+		for (Part part : Part.values()) {
+			if (at.getPath().equals("block/" + part.path)) return forState(part, state, original);
+		}
+		return original;
+	}
+
 	public enum Part {
 		BOILER_GAUGE("steam_engine/gauge"),
 		BOILER_GAUGE_DIAL("steam_engine/gauge_dial"),
 		PORTABLE_INTERFACE_TOP("portable_fluid_interface/block_top"),
 		PORTABLE_INTERFACE_MIDDLE("portable_fluid_interface/block_middle"),
 		PORTABLE_INTERFACE_MIDDLE_POWERED("portable_fluid_interface/block_middle_powered"),
-		FLUID_VALVE_POINTER("fluid_valve/pointer");
+		FLUID_VALVE_POINTER("fluid_valve/pointer"),
+		/** Create's copper door is a folding door: open, its block entity draws these two panels (TODO mod-integration #152). */
+		COPPER_DOOR_FOLD_LEFT("copper_door/fold_left"),
+		COPPER_DOOR_FOLD_RIGHT("copper_door/fold_right");
 
 		private final String path;
 

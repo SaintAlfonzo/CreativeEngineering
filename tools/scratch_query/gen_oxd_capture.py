@@ -104,15 +104,18 @@ def bars():
 	return [one(conn4(s.split()), name=n) for n, s in BAR_SHAPES]
 
 
-def door(facing, hinge, opened, extra=""):
-	base = f"facing={facing},hinge={hinge},open={'true' if opened else 'false'}" + ("," + extra if extra else "")
+def door(facing, hinge, opened, extra="", sliding=False):
+	# Create's sliding and folding doors: an open door is visible=false (its block entity draws the moved panels); a
+	# visible open door drew the closed block model under the open panels (TODO mod-integration #152)
+	vis = (",visible=false" if opened else ",visible=true") if sliding else ""
+	base = f"facing={facing},hinge={hinge},open={'true' if opened else 'false'}{vis}" + ("," + extra if extra else "")
 	return V(f"{facing}-{hinge}-{'open' if opened else 'closed'}",
 			 [(0, 0, 0, base + ",half=lower"), (0, 1, 0, base + ",half=upper")])
 
 
-def doors(extra=""):
-	facing = [door(f, "left", False, extra) for f in H4]
-	props = [door("south", h, o, extra) for h in ("left", "right") for o in (False, True)]
+def doors(extra="", sliding=False):
+	facing = [door(f, "left", False, extra, sliding) for f in H4]
+	props = [door("south", h, o, extra, sliding) for h in ("left", "right") for o in (False, True)]
 	return facing, props
 
 
@@ -162,7 +165,7 @@ add("create:copper_ladder", [one(f"facing={f}", OPP[f], name=f"facing-{f}") for 
 add("create:copper_bars", bars())
 add("create:copper_scaffolding", [one()], [V("overhang", [(0, 0, 0, ""), (0, 1, 0, ""), (1, 1, 0, "")])],
 	kind="ground", flags=3, note="placed with updates; the overhang's right block computes bottom=true itself")
-f, p = doors("visible=true")
+f, p = doors(sliding=True)
 add("create:copper_door", f, p, kind="support")
 for c in ("blue", "green", "red", "yellow"):
 	f, p = lamps()
