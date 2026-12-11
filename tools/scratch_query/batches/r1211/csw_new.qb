@@ -339,6 +339,8 @@ sleep 2
 > tp c68 18184.5 62 17002.5
 sleep 2
 > execute as c68 run elementstemp
+> setblock 18184 62 17002 minecraft:water
+sleep 2
 > setblock 18184 62 17002 minecraft:stone
 > fill 18176 66 17008 18183 66 17015 minecraft:stone
 > tp c68 18179.5 63 17011.5

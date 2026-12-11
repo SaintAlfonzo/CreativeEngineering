@@ -1,12 +1,13 @@
 # Scratch runner claim
 
 One session runs scratch servers or clients at a time (skill `scratch-test`, part B1). Claim this file before
-Updated: 2026-12-11 13:22
+Updated: 2026-12-11 15:00
 State: idle
-Runner: scratch runner subagent (wave 3a) of the orchestrator session "Orchestrating feature builds and scratch tests" (2026-12-11)
+Runner: scratch runner subagent (wave 3b) of the orchestrator session "Orchestrating feature builds and scratch tests" (2026-12-11)
 ETA: -
 Phase: done
 Run: -
+Previous: r1211w3b finished 2026-12-11 15:00: wave 3b (fix C and D retests, w3 rerun list, FBB-13): drives r1211w3bs + r1211w3bsr, capture client, IP-64 own client, CQ-IP-64 pair; PASS 19, FAIL product 10, BATCH-FAULT 1, INCONCLUSIVE 1 (CR-119), LOOK owner 3; [scratch_run_2026-12-11b.md](scratch_run_2026-12-11b.md) 12
 Previous: r1211w3a finished 2026-12-11 13:22: wave 3a (eat-row rewrites, r1205 C3 pairs, 14 old client rows), 2 client launches + 2 pair runs on the wave 2b snapshot jars: PASS 3, LOOK owner 11, FAIL product 3 (FF-16, CQ-HH-204, CQ-BR-12), BATCH-FAULT 7, INCONCLUSIVE 1 (CQ-SRM-04); [scratch_run_2026-12-11b.md](scratch_run_2026-12-11b.md) 11
 Previous: r1211w2b finished 2026-12-11 12:00: wave 2b (Cold Sweat scope 5, fix retests, client capture launch, IP-64, pairs): server drive r1211w2bs + reruns r1211w2bsr, r1211w2bsr2; PASS 35, FAIL product 22, BATCH-FAULT 13, LOOK owner about 70; SQ-ELB-43, SQ-NP-06, CQ-CR-112 PASS; IP-65, SQ-OXD-19, IP-64, FBB-05, FBB-13 FAIL; [scratch_run_2026-12-11b.md](scratch_run_2026-12-11b.md) 10
 Previous: r1211w2 stopped 2026-12-11 06:46 (context budget; rest is wave 2b, [scratch_run_2026-12-11b.md](scratch_run_2026-12-11b.md) 9): block cut PF-42 to -44, -121 to -124 PASS after performance-and-server #45 (found and fixed in-run), PF-45 LOOK; server drive r1211w2s + rerun r1211w2sr: PASS SQ-ELB-45, CR-112, WE-37, SQ-CORN-09; FAIL IP-65, SQ-ELB-43, SQ-NP-06; CR-119 INCONCLUSIVE (wild-crops #19); [scratch_run_2026-12-11b.md](scratch_run_2026-12-11b.md) 8
