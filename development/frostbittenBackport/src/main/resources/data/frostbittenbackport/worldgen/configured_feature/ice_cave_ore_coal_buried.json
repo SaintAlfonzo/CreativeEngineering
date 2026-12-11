@@ -1,0 +1,141 @@
+{
+  "type": "frostbittenbackport:sequence",
+  "config": {
+    "features": [
+      {
+        "feature": {
+          "type": "minecraft:ore",
+          "config": {
+            "size": 20,
+            "discard_chance_on_air_exposure": 0.0,
+            "targets": [
+              {
+                "target": {
+                  "predicate_type": "minecraft:tag_match",
+                  "tag": "minecraft:stone_ore_replaceables"
+                },
+                "state": {
+                  "Name": "minecraft:stone"
+                }
+              },
+              {
+                "target": {
+                  "predicate_type": "minecraft:tag_match",
+                  "tag": "minecraft:deepslate_ore_replaceables"
+                },
+                "state": {
+                  "Name": "minecraft:deepslate"
+                }
+              },
+              {
+                "target": {
+                  "predicate_type": "frostbittenbackport:all_of",
+                  "rules": [
+                    {
+                      "predicate_type": "frostbittenbackport:height_match",
+                      "min_inclusive": 4,
+                      "max_inclusive": 2031
+                    },
+                    {
+                      "predicate_type": "frostbittenbackport:any_of",
+                      "rules": [
+                        {
+                          "predicate_type": "minecraft:tag_match",
+                          "tag": "frostbittenbackport:height_specific_ore_replaceables"
+                        },
+                        {
+                          "predicate_type": "minecraft:tag_match",
+                          "tag": "frostbittenbackport:ice_cave_ore_replaceables"
+                        }
+                      ]
+                    }
+                  ]
+                },
+                "state": {
+                  "Name": "minecraft:stone"
+                }
+              },
+              {
+                "target": {
+                  "predicate_type": "frostbittenbackport:any_of",
+                  "rules": [
+                    {
+                      "predicate_type": "minecraft:tag_match",
+                      "tag": "frostbittenbackport:height_specific_ore_replaceables"
+                    },
+                    {
+                      "predicate_type": "minecraft:tag_match",
+                      "tag": "frostbittenbackport:ice_cave_ore_replaceables"
+                    }
+                  ]
+                },
+                "state": {
+                  "Name": "minecraft:deepslate"
+                }
+              }
+            ]
+          }
+        },
+        "placement": []
+      },
+      {
+        "feature": {
+          "type": "minecraft:ore",
+          "config": {
+            "size": 17,
+            "discard_chance_on_air_exposure": 0.5,
+            "targets": [
+              {
+                "target": {
+                  "predicate_type": "minecraft:tag_match",
+                  "tag": "minecraft:stone_ore_replaceables"
+                },
+                "state": {
+                  "Name": "minecraft:coal_ore"
+                }
+              },
+              {
+                "target": {
+                  "predicate_type": "minecraft:tag_match",
+                  "tag": "minecraft:deepslate_ore_replaceables"
+                },
+                "state": {
+                  "Name": "minecraft:deepslate_coal_ore"
+                }
+              },
+              {
+                "target": {
+                  "predicate_type": "frostbittenbackport:all_of",
+                  "rules": [
+                    {
+                      "predicate_type": "frostbittenbackport:height_match",
+                      "min_inclusive": 4,
+                      "max_inclusive": 2031
+                    },
+                    {
+                      "predicate_type": "minecraft:tag_match",
+                      "tag": "frostbittenbackport:height_specific_ore_replaceables"
+                    }
+                  ]
+                },
+                "state": {
+                  "Name": "minecraft:coal_ore"
+                }
+              },
+              {
+                "target": {
+                  "predicate_type": "minecraft:tag_match",
+                  "tag": "frostbittenbackport:height_specific_ore_replaceables"
+                },
+                "state": {
+                  "Name": "minecraft:deepslate_coal_ore"
+                }
+              }
+            ]
+          }
+        },
+        "placement": []
+      }
+    ]
+  }
+}

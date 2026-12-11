@@ -15,6 +15,7 @@ public final class FBConfig {
 	public static final ForgeConfigSpec.BooleanValue SKELETON_LEATHER;
 	public static final ForgeConfigSpec.IntValue ICICLE_BASE_MIN_LENGTH;
 	public static final ForgeConfigSpec.DoubleValue ICICLE_BASE_SHARE;
+	public static final ForgeConfigSpec.BooleanValue ICE_CAVES;
 
 	static {
 		ForgeConfigSpec.Builder b = new ForgeConfigSpec.Builder();
@@ -42,6 +43,13 @@ public final class FBConfig {
 		ICICLE_BASE_SHARE = b.comment("Share of long enough icicle columns that show the base, picked by the column's first "
 						+ "segment. 26.4: 1.0. Pack: 2/3 (FB-7; Immersive Weathering's thick icicles have no base state).")
 				.defineInRange("baseShare", 0.6667, 0.0, 1.0);
+		b.pop();
+		b.push("iceCaves");
+		ICE_CAVES = b.comment("26.4's ice caves biome in the overworld: cold, dry places under ocean-like continentalness with "
+						+ "packed ice and calcite bands, large icicles and their own ores. Added to the overworld's multi-noise "
+						+ "biome source when a world loads (no TerraBlender); the saved world does not depend on it. "
+						+ "26.4: on. Pack: off (CS-93).")
+				.define("generate", true);
 		b.pop();
 		SPEC = b.build();
 	}

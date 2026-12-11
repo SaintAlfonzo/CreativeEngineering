@@ -138,6 +138,7 @@ public final class FBRegistry {
 		com.SaintAlfonzo.frostbittenbackport.block.FBBlocks.BLOCKS.register(bus);
 		com.SaintAlfonzo.frostbittenbackport.block.FBBlocks.init();
 		com.SaintAlfonzo.frostbittenbackport.worldgen.FBFeatures.FEATURES.register(bus);
+		com.SaintAlfonzo.frostbittenbackport.worldgen.rule.FBRuleTests.RULE_TESTS.register(bus);
 		ITEMS.register(bus);
 		EFFECTS.register(bus);
 		POTIONS.register(bus);

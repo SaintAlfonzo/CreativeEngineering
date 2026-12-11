@@ -30,6 +30,8 @@ import net.minecraftforge.fml.javafmlmod.FMLJavaModLoadingContext;
  *   <li>{@code temperature #30}: powder snow conversions with freeze-immune armor blocking.</li>
  *   <li>{@code temperature #31}: the ice and snow blocks, ice crystal and icicle ({@link com.SaintAlfonzo.frostbittenbackport.block.FBBlocks}).</li>
  *   <li>{@code temperature #32}: brittle ice, the ice caves biome (data) and its crevasse and icicle cluster features.</li>
+ *   <li>{@code creative-split #8}: the rest of 26.4's ice caves (large icicles, ice cave ores, the band rule) and their
+ *   placement in the overworld ({@link com.SaintAlfonzo.frostbittenbackport.worldgen.IceCaveBiomes}, config).</li>
  * </ul>
  */
 @Mod(FrostbittenBackport.MOD_ID)
@@ -43,6 +45,7 @@ public final class FrostbittenBackport {
 		bus.addListener(FrostbittenBackport::commonSetup);
 		MinecraftForge.EVENT_BUS.register(FreezingEvents.class);
 		MinecraftForge.EVENT_BUS.register(PowderSnowConversion.class);
+		MinecraftForge.EVENT_BUS.register(com.SaintAlfonzo.frostbittenbackport.worldgen.IceCaveBiomes.class);
 		DistExecutor.unsafeRunWhenOn(Dist.CLIENT, () -> () -> ClientSetup.init(bus));
 	}
 
