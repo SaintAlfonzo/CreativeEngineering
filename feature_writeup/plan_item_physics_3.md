@@ -20,10 +20,11 @@ Rows: `python3 tools/todo.py find --plan plan_item_physics_3.md --open`. Open de
 | E | Hide non-item technical entries from JEI (R42, R46: split logged here first) | `jei-coverage #38` | agent (KubeJS) | 2026-12-10 | not run | D (reads the rerun's technical tag) |
 | F | Remove Dimensional Paintings, Witch Mobility (R43) and Domum Ornamentum (R37), skill `add-mod` | `mod-integration #144`, `#145`, `#45` | agent | 2026-12-10 | not run | none |
 | G | Creative Elements rebuild and install if B needs code; writeup, tests, changelog bullet | all | agent | 2026-12-10 | not run | A to F |
+| H | R49 overrides; JEI for operators only (R48); unruled item lint and server-start warning (R50); writeup, tests, changelog bullet | `jei-coverage #39`, `item-physics #26` | agent (tools, Creative Elements) | 2026-12-11 | not run | none |
 
 ## 2. Rulings
 
-R39 to R47 in [item_physics.md](item_physics.md) 9.6.2; per-item families in `owner_family` of
+R39 to R50 in [item_physics.md](item_physics.md) 9.6.2; per-item families in `owner_family` of
 [item_physics_leftovers.csv](item_physics_leftovers.csv) (already spelled `fiber`).
 
 ## 3. Interfaces between the steps
@@ -61,3 +62,9 @@ R39 to R47 in [item_physics.md](item_physics.md) 9.6.2; per-item families in `ow
   Q5, `--check` exits 1 on those only); E built (50 items hidden); F done; G: Creative Elements built and installed,
   writeup 9.6.2 and section 8, tests IP-58 to IP-63, changelog bullet. All rows Testing. Open: Q4, Q5 in the
   decisions file.
+- 2026-12-10: decisions Q4 and Q5 answered (R48 to R50); decisions file empty. `owner_family` filled for the 13 new
+  items (R49); new work: `item-physics #26` (R50), `jei-coverage #39` and `jei-ordering #11` (R48).
+- 2026-12-11: H built unattended (orchestration_2026-12-11): R49's 13 override rows, audit rerun (0 unclassified);
+  tag `physics/jei_operator_only` (50 items) and Creative Elements `OperatorOnlyJEI` (`jei-coverage #39`); check_all
+  `item_physics_unruled`, tag `physics/unruled_exclude` and `UnruledItems` (`item-physics #26`). Agent readings Q6,
+  Q7 in the decisions file; tests IP-64, IP-65. Creative Elements built. Plan finished.

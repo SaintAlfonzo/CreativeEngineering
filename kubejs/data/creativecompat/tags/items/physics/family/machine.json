@@ -222,6 +222,7 @@
   {"id": "botania:spark_upgrade_recessive", "required": false},
   {"id": "cloudstorage:cloud_blower", "required": false},
   {"id": "cloudstorage:cloud_blower_inventory", "required": false},
+  {"id": "cold_sweat:thermometer", "required": false},
   {"id": "compressedcreativity:engine_rotor", "required": false},
   {"id": "compressedcreativity:mechanical_visor_upgrade", "required": false},
   {"id": "computercraft:cable", "required": false},

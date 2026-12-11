@@ -28,11 +28,11 @@ Tag namespace: `creativecompat:physics/*` and `creativecompat:burn/*` since 2026
 | Lava movement and Lava Swimmer, Creative Common `effect/LavaMovement` (10.6; `items/item-physics #7`) | BUILT 2026-12-04, Creative Common installed 2026-12-04 20:55; lava walkers widened 2026-12-09 (P21); not tested |
 | Create: Dreams & Desires gilded rose tools and excavation drill removed (`item-physics #19`) | BUILT 2026-12-04; not tested |
 | Long tail classified (R40 to R45, 352 override rows), `fibre` family spelled fiber (R39), ethereal family (R41, R45), technical non-player items hidden from JEI (R42, R46), Creative Elements loads on a dedicated server again (`item-physics #24`) | BUILT 2026-12-10, Creative Elements installed 2026-12-10; not tested |
+| Creative, debug and admin items in JEI only for operators and creative players in single player (`jei-coverage #39`, R48); unruled items warned at server start and failed by check_all `item_physics_unruled` (`item-physics #26`, R50); 13 Cold Sweat and Frostbitten items classified (R49) | BUILT 2026-12-11 (tags `physics/jei_operator_only`, `physics/unruled_exclude`, check_all `item_physics_unruled`, Creative Elements `OperatorOnlyJEI`, `UnruledItems`); not tested |
 
-- **Pending:** [plan_item_physics_3.md](plan_item_physics_3.md) (rulings R39 to R47, built 2026-12-10, Creative
-  Elements installed 2026-12-10): tests IP-58 to IP-63; tests IP-28 to IP-57 of
-  [plan_item_physics_2.md](plan_item_physics_2.md) and the unchecked older tests (section 7). Open decisions Q4
-  (creative and admin items in JEI) and Q5 (13 new Cold Sweat and Frostbitten items, unclassified) in
+- **Pending:** [plan_item_physics_3.md](plan_item_physics_3.md) (rulings R39 to R50, finished 2026-12-11): tests
+  IP-58 to IP-65; tests IP-28 to IP-57 of [plan_item_physics_2.md](plan_item_physics_2.md) and the unchecked older
+  tests (section 7). Agent readings Q6 (which items JEI shows to operators only) and Q7 (unruled warning scope) in
   [plan_item_physics_3_decisions.md](plan_item_physics_3_decisions.md). Findings F1 to F9 and known limits
   (section 4).
 - **Home:** since 2026-12-06 the item-physics code lives in Creative Elements (split out of Creative Compat,
@@ -324,7 +324,10 @@ blocks and panes as well as drinks and glass containers. Rows `item-physics #16`
 ## 6. Offline checks
 
 - `python3 tools/item_physics_audit.py` writes the family tags, `physics/lava_sinks`, the leftovers CSV, the report
-  and the JSON (`--report-only` skips the tags and the CSV; `--check` exits 1 while any item is unclassified). Reads
+  and the JSON (`--report-only` skips the tags and the CSV; `--check` exits 1 while any item is unclassified), plus
+  `physics/unruled_exclude` (removed items and [item_physics_unruled_exclude.csv](../tools/item_physics_unruled_exclude.csv))
+  and `physics/jei_operator_only` (R48). `--lint` (check_all `item_physics_unruled`, R50) writes nothing and exits 1
+  when an item of the dump is unclassified, or classified but in no generated family tag, and not excluded. Reads
   the dumps; without `kubejs/exported/physics/item_physics.json` it classifies by tag, gear and name only.
 - The surface spring was simulated with ItemPhysic's tick order before the build (2026-11-25): from a 3-block drop a
   skimmer dips 0.14 below the surface, a damped floater 0.52 (ItemPhysic's float 2.8, then a 0.35 bob), a lava
@@ -409,10 +412,17 @@ Item physics 2 (2026-12-04). "Fire" is a fire block or a lit campfire.
 - [ ] **IP-61 Long tail:** a Create handheld worldshaper and a wand of symmetry into lava -> survive; a Handcrafted hammer in water -> floats; an FTB Quests loot crate in water -> sinks; an Etched boombox in fire -> survives. `python3 tools/item_physics_audit.py --check` lists only the Q5 items. (`item-physics #15`, R40)
 - [ ] **IP-62 JEI hiding (client, owner's eyes):** JEI search `@yuushya` shows the Yuushya tools but no shape templates (cube, chibi, anatomy, circle, cylinder, triangle); `fake_icon` and `ss_icon` find nothing; spawn eggs and the FTB Quests loot crate are listed; Botania's placeholder is listed. (`jei-coverage #38`, R42, R46)
 - [ ] **IP-63 Dedicated server boot:** a dedicated server with Creative Elements boots (`Done (`), no `invalid dist DEDICATED_SERVER` in the log, and no Dimensional Paintings, Witch Mobility or Domum Ornamentum in the mod list; on the client the JEI Burning rows of IP-57 still show. (`item-physics #24`, `mod-integration #144`, `#145`, `#45`)
+- [ ] **IP-64 JEI for operators only (client, owner's eyes):** single player, cheats off, survival: JEI search `command block`, `barrier`, `creative motor`, `debug` -> nothing; spawn eggs and the FTB Quests loot crate are listed. `/gamemode creative` (via Open to LAN with cheats, or a creative world) -> within a second those items appear; back to survival with cheats on (operator) -> they stay; on a dedicated server as a non-operator in creative -> hidden, `/op` from the console -> shown, `/deop` -> hidden again. (`jei-coverage #39`, R48)
+- [ ] **IP-65 Unruled item warning:** server start: `logs/latest.log` has `[itemphysic-unruled] 0 unruled items` and no `[itemphysic-unruled]` WARN line; a Cold Sweat waterskin and a thermometer are in `creativecompat:physics/family/container` and `/machine` (R49). Dev side: `python3 tools/check_all.py --only item_physics_unruled` passes. (`item-physics #26`, R49, R50)
 - [ ] **IP-50 Magma cube on lava:** summon a size 0 magma cube (`{Size:0}`) and a size 1 one over a lava pool -> the small one stands and hops on the surface; the larger one swims. (`items/item-physics #7`)
 
 ## 8. History
 
+- 2026-12-11: [plan_item_physics_3.md](plan_item_physics_3.md) finished: R49's 13 items as override rows; creative,
+  debug and admin items (50, tag `physics/jei_operator_only`) shown in JEI only to operators and to creative players in
+  single player, switching within half a second of a game mode or operator change (Creative Elements
+  `compat/jei/OperatorOnlyJEI`, R48); unruled items reported by check_all `item_physics_unruled` and by one WARN per
+  item at server start (`itemphysic/UnruledItems`, R50). Tests IP-64, IP-65.
 - 2026-12-10: [plan_item_physics_3.md](plan_item_physics_3.md) built, Creative Elements installed: `fibre` renamed
   fiber (R39), ethereal family (R41, R45), clouds light_powder and the bottled cloud container (R45), the owner's long
   tail as 352 override rows (R40), a fresh dump on a throwaway server (R47: 20,622 items classified, uninstalled
@@ -660,6 +670,9 @@ over R35, R36 and the proposals where they differ.
 | R45 | Ethereal members, round 2 (plan_item_physics_3.md Q1) | open | Also ethereal: Alex's Mobs soul heart and skreecher soul, Quark soul bead, Botania life essence, Botania phantom ink, Ender's Delight ethereal saffron, Waystones warp dust. Not: Construction Wand angel core (stays crystal), Biomancy exotic dust and Alex's Mobs bear dust (stay powder). Cloud blocks (Quark cloud, Cloud Storage cloud and static cloud) light_powder; Quark bottled cloud is treated like a water bottle | 2026-12-09 | AskUserQuestion |
 | R46 | JEI hiding split (Q2) | open | Approved reading: spawn eggs, the FTB Quests loot crate and any technical item with a survival recipe or loot source stay visible; icons, placeholders, dummies, substitution blocks and Yuushya templates are hidden; the agent records the split in the plan log before hiding | 2026-12-09 | AskUserQuestion |
 | R47 | Fresh dump first (Q3) | open | A throwaway-server `/dumpphysics` runs before the overrides rerun (owner said so: the scratch run for it is authorized) | 2026-12-09 | AskUserQuestion |
+| R48 | Technical items in JEI (plan_item_physics_3.md Q4) | open | Technical, admin and creative items R46 leaves visible (command and structure blocks, barrier, jigsaw, debug items, creative cells, FTB Quests barriers and the like) show in JEI only to operators (any game mode, on a server or in single player with cheats) and to creative-mode players in single player; hidden for everyone else; the list updates when the game mode or operator status changes. JEI type order: items and blocks, multiblocks, technical/admin/creative items, fluids, effects | 2026-12-10 | AskUserQuestion |
+| R49 | Cold Sweat and Frostbitten leftovers (Q5) | open | The 13 items of the fresh dump as proposed: Cold Sweat chameleon and hoglin armor and the chameleon molt organic, waterskins (empty and filled) container, thermometer machine, Frostbitten backport sharp icicle ice (`owner_family` in the leftovers CSV) | 2026-12-10 | AskUserQuestion |
+| R50 | Unruled item warning (Q5) | open | Every item no physics rule reaches and not on an exclude list is reported: a check_all lint against the item dump (fails in dev) and one WARN line per such item in the game log at server start | 2026-12-10 | AskUserQuestion |
 
 ### 9.7 Results and leftovers for the owner (2026-11-25, R20)
 

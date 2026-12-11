@@ -653,6 +653,7 @@ writeup's test list and here, under its family. Ids: writeup tests `PREFIX-NN`, 
 - **JC-34** `/dumpnotab` (2026-11-20): writes `kubejs/exported/items/no_tab.json`; the five above have `listed` true and a tab; `python3 tools/no_tab_report.py` rewrites section 5.4's table from it. Queue: SQ-JC-01. | [jei_coverage.md](../jei_coverage.md)
 - **SQ-CDQ-08** JEI info tab of truffle, morel and cleaned cap; set `jeiInfoPages = false`, F3+T -> the three pages first; none after. | [creative_delight.md](../creative_delight.md)
 - **IP-62** JEI hiding: JEI search `@yuushya` shows the Yuushya tools but no shape templates; `fake_icon` and `ss_icon` find nothing; spawn eggs, the FTB Quests loot crate and Botania's placeholder are listed | `jei-coverage #38`
+- **IP-64** JEI for operators only: survival single player without cheats -> JEI shows no command block, barrier, creative motor or debug items; creative single player or an operator -> shown; on a server `/op` and `/deop` show and hide them within a second | `jei-coverage #39`
 
 ## Effect Text (interface_and_jei)
 

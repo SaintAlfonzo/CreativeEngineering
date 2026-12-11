@@ -1,18 +1,4 @@
 {
  "replace": false,
- "values": [
-  {"id": "cold_sweat:chameleon_boots", "required": false},
-  {"id": "cold_sweat:chameleon_chestplate", "required": false},
-  {"id": "cold_sweat:chameleon_helmet", "required": false},
-  {"id": "cold_sweat:chameleon_leggings", "required": false},
-  {"id": "cold_sweat:chameleon_molt", "required": false},
-  {"id": "cold_sweat:filled_waterskin", "required": false},
-  {"id": "cold_sweat:hoglin_boots", "required": false},
-  {"id": "cold_sweat:hoglin_chestplate", "required": false},
-  {"id": "cold_sweat:hoglin_helmet", "required": false},
-  {"id": "cold_sweat:hoglin_leggings", "required": false},
-  {"id": "cold_sweat:thermometer", "required": false},
-  {"id": "cold_sweat:waterskin", "required": false},
-  {"id": "frostbittenbackport:sharp_icicle", "required": false}
- ]
+ "values": []
 }

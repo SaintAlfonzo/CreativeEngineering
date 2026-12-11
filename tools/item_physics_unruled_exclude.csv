@@ -1,0 +1,2 @@
+match,reason
+"// items no physics rule needs to reach (R50, item-physics #26): an item id, '#tag', 'mod:*' or '~regex' on the full id, like item_physics_overrides.csv; the pack's removed items are excluded without a row",

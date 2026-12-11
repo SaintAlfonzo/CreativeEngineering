@@ -124,6 +124,12 @@ LINTS = {
 						  ['tools/recipe_clash.py', 'kubejs/exported/recipes/', 'kubejs/exported/food/recipes.json',
 						   'kubejs/exported/tags/item_tags.json', 'kubejs/data/creativedelight/kubejs/creativedelight/baking.js'],
 						  1, False),
+	# R50 (item-physics #26): every dumped item reached by a physics rule or on the exclude list; fails in dev
+	'item_physics_unruled': (['python3', 'tools/item_physics_audit.py', '--lint'],
+							 ['kubejs/exported/items_by_mod/', 'kubejs/exported/tags/', 'kubejs/exported/physics/',
+							  'tools/item_physics_overrides.csv', 'tools/item_physics_unruled_exclude.csv',
+							  'kubejs/data/creativecompat/tags/items/physics/', 'kubejs/startup_scripts/removed/',
+							  'development/creativeCommon/src/main/resources/kubejs_startup/creativecommon/_lib/'], 3, False),
 	'todo_rows': (['python3', 'tools/todo.py', 'lint', '--changed'], ['feature_writeup/todo/todo.csv', 'feature_writeup/briefs/',
 																	 'tools/todo.py', 'tools/todo_rows.py'], 2, False),
 }
