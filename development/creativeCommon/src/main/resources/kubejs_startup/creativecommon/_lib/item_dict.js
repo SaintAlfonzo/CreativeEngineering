@@ -176,6 +176,7 @@ i.farmers_hat = 'hearthandharvest:farmers_hat';
 i.blueberry_pips = 'hearthandharvest:blueberry_pips';
 i.t_farmers_hats = '#hearthandharvest:farmers_hats';
 i.farmerbrim = 'simplehats:farmerbrim';
+i.summerhat = 'simplehats:summerhat';
 i.t_seeds_blueberry = '#forge:seeds/blueberry';
 // Hearth and Harvest kept content (hearth_and_harvest.md 2.1, 3.1), Creative Delight member hearthandharvest
 i.hops = 'hearthandharvest:hops';
