@@ -35,9 +35,14 @@ final class SnowPileTest {
 						&& Math.abs(SnowPileMath.walk(4) - 0.8125) < 0.001 && near(SnowPileMath.walk(8), 0.625)
 						&& near(SnowPileMath.walk(12), 0.4375) && near(SnowPileMath.walk(16), 0.25)
 						&& near(SnowPileMath.walk(40), 0.25));
-		check("deep snow: sink never over 3 blocks (24 layers); fall floor 3 blocks under the top, never under the base",
+		check("deep snow: sink never over 3 blocks (24 layers); fall floor 3 blocks under the top, never under 1 block above the base (CS-109)",
 				SnowPileMath.sinkLayers(48) == 24 && SnowPileMath.sinkLayers(64) == 24 && SnowPileMath.sinkLayers(8) == 4
-						&& SnowPileMath.floorLayers(8) == 0 && SnowPileMath.floorLayers(32) == 8 && SnowPileMath.floorLayers(64) == 40);
+						&& SnowPileMath.floorLayers(8, 10) == 8 && SnowPileMath.floorLayers(4, 10) == 4
+						&& SnowPileMath.floorLayers(16, 10) == 8 && SnowPileMath.floorLayers(32, 10) == 8
+						&& SnowPileMath.floorLayers(64, 10) == 40);
+		check("deep snow: each full 64 blocks of drop sinks 1 block more, down to 1 block above the base (CS-109)",
+				SnowPileMath.floorLayers(64, 63.9) == 40 && SnowPileMath.floorLayers(64, 64) == 32
+						&& SnowPileMath.floorLayers(64, 130) == 24 && SnowPileMath.floorLayers(40, 200) == 8);
 		check("deep snow: fall damage: full at no sink, half at 0.5 blocks, none from 1 block (SN-H4)",
 				near(SnowPileMath.fallFactor(0.0), 1.0) && near(SnowPileMath.fallFactor(0.5), 0.5)
 						&& near(SnowPileMath.fallFactor(1.0), 0.0) && near(SnowPileMath.fallFactor(2.5), 0.0));

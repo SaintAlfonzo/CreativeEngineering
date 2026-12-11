@@ -70,9 +70,19 @@ public final class SnowPileMath {
 		return 1.0 - (1.0 - MAX_SLOW) * d / MAX_DEPTH;
 	}
 
-	/** Lowest point a fall into the pile reaches, in layers above its base (3 blocks under the top, never under the base). */
-	public static int floorLayers(int pile) {
-		return Math.max(0, pile - MAX_SINK_LAYERS);
+	/** Drop height that sinks a fall 1 block further past the 3-block cushion (CS-109). */
+	public static final double DROP_PER_EXTRA_BLOCK = 64.0;
+
+	/**
+	 * Lowest point a fall from {@code drop} blocks into the pile reaches, in layers above its base (CS-109): 3 blocks under
+	 * the top plus 1 block per full {@link #DROP_PER_EXTRA_BLOCK} of drop, never lower than 1 block above the base
+	 * (the top of the bottom snow block), and never above the top.
+	 */
+	public static int floorLayers(int pile, double drop) {
+		if (pile <= 0) return 0;
+		int extra = drop > 0.0 ? (int) Math.floor(drop / DROP_PER_EXTRA_BLOCK) : 0;
+		int sink = MAX_SINK_LAYERS + extra * LAYERS_PER_BLOCK;
+		return Math.max(Math.min(LAYERS_PER_BLOCK, pile), pile - sink);
 	}
 
 	/**
