@@ -487,6 +487,9 @@
     "everycomp:hc/architects_palette/twisted_bench": [
       "everycomp:hc/create_dd/spirit_bench"
     ],
+    "everycomp:hc/architects_palette/twisted_board": [
+      "everycomp:hc/create_dd/spirit_board"
+    ],
     "everycomp:hc/architects_palette/twisted_chair": [
       "everycomp:hc/create_dd/spirit_chair"
     ],
@@ -496,6 +499,9 @@
     "everycomp:hc/architects_palette/twisted_couch": [
       "everycomp:hc/create_dd/spirit_couch"
     ],
+    "everycomp:hc/architects_palette/twisted_counter": [
+      "everycomp:hc/create_dd/spirit_counter"
+    ],
     "everycomp:hc/architects_palette/twisted_counter_1": [
       "everycomp:hc/create_dd/spirit_counter_1"
     ],
@@ -504,6 +510,9 @@
     ],
     "everycomp:hc/architects_palette/twisted_counter_3": [
       "everycomp:hc/create_dd/spirit_counter_3"
+    ],
+    "everycomp:hc/architects_palette/twisted_cupboard": [
+      "everycomp:hc/create_dd/spirit_cupboard"
     ],
     "everycomp:hc/architects_palette/twisted_cupboard_1": [
       "everycomp:hc/create_dd/spirit_cupboard_1"
@@ -516,6 +525,9 @@
     ],
     "everycomp:hc/architects_palette/twisted_dining_bench": [
       "everycomp:hc/create_dd/spirit_dining_bench"
+    ],
+    "everycomp:hc/architects_palette/twisted_drawer": [
+      "everycomp:hc/create_dd/spirit_drawer"
     ],
     "everycomp:hc/architects_palette/twisted_drawer_1": [
       "everycomp:hc/create_dd/spirit_drawer_1"
@@ -538,6 +550,9 @@
     "everycomp:hc/architects_palette/twisted_pillar_trim": [
       "everycomp:hc/create_dd/spirit_pillar_trim"
     ],
+    "everycomp:hc/architects_palette/twisted_shelf": [
+      "everycomp:hc/create_dd/spirit_shelf"
+    ],
     "everycomp:hc/architects_palette/twisted_shelf_1": [
       "everycomp:hc/create_dd/spirit_shelf_1"
     ],
@@ -550,6 +565,9 @@
     "everycomp:hc/create_dd/smoked_bench": [
       "everycomp:hc/create_dd/rubber_bench"
     ],
+    "everycomp:hc/create_dd/smoked_board": [
+      "everycomp:hc/create_dd/rubber_board"
+    ],
     "everycomp:hc/create_dd/smoked_chair": [
       "everycomp:hc/create_dd/rubber_chair"
     ],
@@ -559,6 +577,9 @@
     "everycomp:hc/create_dd/smoked_couch": [
       "everycomp:hc/create_dd/rubber_couch"
     ],
+    "everycomp:hc/create_dd/smoked_counter": [
+      "everycomp:hc/create_dd/rubber_counter"
+    ],
     "everycomp:hc/create_dd/smoked_counter_1": [
       "everycomp:hc/create_dd/rubber_counter_1"
     ],
@@ -567,6 +588,9 @@
     ],
     "everycomp:hc/create_dd/smoked_counter_3": [
       "everycomp:hc/create_dd/rubber_counter_3"
+    ],
+    "everycomp:hc/create_dd/smoked_cupboard": [
+      "everycomp:hc/create_dd/rubber_cupboard"
     ],
     "everycomp:hc/create_dd/smoked_cupboard_1": [
       "everycomp:hc/create_dd/rubber_cupboard_1"
@@ -579,6 +603,9 @@
     ],
     "everycomp:hc/create_dd/smoked_dining_bench": [
       "everycomp:hc/create_dd/rubber_dining_bench"
+    ],
+    "everycomp:hc/create_dd/smoked_drawer": [
+      "everycomp:hc/create_dd/rubber_drawer"
     ],
     "everycomp:hc/create_dd/smoked_drawer_1": [
       "everycomp:hc/create_dd/rubber_drawer_1"
@@ -601,6 +628,9 @@
     "everycomp:hc/create_dd/smoked_pillar_trim": [
       "everycomp:hc/create_dd/rubber_pillar_trim"
     ],
+    "everycomp:hc/create_dd/smoked_shelf": [
+      "everycomp:hc/create_dd/rubber_shelf"
+    ],
     "everycomp:hc/create_dd/smoked_shelf_1": [
       "everycomp:hc/create_dd/rubber_shelf_1"
     ],
@@ -614,6 +644,10 @@
       "everycomp:hc/botania/dreamwood_bench",
       "everycomp:hc/botania/livingwood_bench"
     ],
+    "everycomp:hc/quark/ancient_board": [
+      "everycomp:hc/botania/dreamwood_board",
+      "everycomp:hc/botania/livingwood_board"
+    ],
     "everycomp:hc/quark/ancient_chair": [
       "everycomp:hc/botania/dreamwood_chair",
       "everycomp:hc/botania/livingwood_chair"
@@ -626,6 +660,10 @@
       "everycomp:hc/botania/dreamwood_couch",
       "everycomp:hc/botania/livingwood_couch"
     ],
+    "everycomp:hc/quark/ancient_counter": [
+      "everycomp:hc/botania/dreamwood_counter",
+      "everycomp:hc/botania/livingwood_counter"
+    ],
     "everycomp:hc/quark/ancient_counter_1": [
       "everycomp:hc/botania/dreamwood_counter_1",
       "everycomp:hc/botania/livingwood_counter_1"
@@ -637,6 +675,10 @@
     "everycomp:hc/quark/ancient_counter_3": [
       "everycomp:hc/botania/dreamwood_counter_3",
       "everycomp:hc/botania/livingwood_counter_3"
+    ],
+    "everycomp:hc/quark/ancient_cupboard": [
+      "everycomp:hc/botania/dreamwood_cupboard",
+      "everycomp:hc/botania/livingwood_cupboard"
     ],
     "everycomp:hc/quark/ancient_cupboard_1": [
       "everycomp:hc/botania/dreamwood_cupboard_1",
@@ -653,6 +695,10 @@
     "everycomp:hc/quark/ancient_dining_bench": [
       "everycomp:hc/botania/dreamwood_dining_bench",
       "everycomp:hc/botania/livingwood_dining_bench"
+    ],
+    "everycomp:hc/quark/ancient_drawer": [
+      "everycomp:hc/botania/dreamwood_drawer",
+      "everycomp:hc/botania/livingwood_drawer"
     ],
     "everycomp:hc/quark/ancient_drawer_1": [
       "everycomp:hc/botania/dreamwood_drawer_1",
@@ -682,6 +728,10 @@
       "everycomp:hc/botania/dreamwood_pillar_trim",
       "everycomp:hc/botania/livingwood_pillar_trim"
     ],
+    "everycomp:hc/quark/ancient_shelf": [
+      "everycomp:hc/botania/dreamwood_shelf",
+      "everycomp:hc/botania/livingwood_shelf"
+    ],
     "everycomp:hc/quark/ancient_shelf_1": [
       "everycomp:hc/botania/dreamwood_shelf_1",
       "everycomp:hc/botania/livingwood_shelf_1"
@@ -699,6 +749,9 @@
       "everycomp:hc/domum_ornamentum/cactus_extra_bench",
       "everycomp:hc/quark/bamboo_bench"
     ],
+    "everycomp:hc/quark/azalea_board": [
+      "everycomp:hc/quark/bamboo_board"
+    ],
     "everycomp:hc/quark/azalea_chair": [
       "everycomp:hc/domum_ornamentum/cactus_chair",
       "everycomp:hc/domum_ornamentum/cactus_extra_chair",
@@ -714,6 +767,9 @@
       "everycomp:hc/domum_ornamentum/cactus_extra_couch",
       "everycomp:hc/quark/bamboo_couch"
     ],
+    "everycomp:hc/quark/azalea_counter": [
+      "everycomp:hc/quark/bamboo_counter"
+    ],
     "everycomp:hc/quark/azalea_counter_1": [
       "everycomp:hc/domum_ornamentum/cactus_counter_1",
       "everycomp:hc/domum_ornamentum/cactus_extra_counter_1",
@@ -728,6 +784,9 @@
       "everycomp:hc/domum_ornamentum/cactus_counter_3",
       "everycomp:hc/domum_ornamentum/cactus_extra_counter_3",
       "everycomp:hc/quark/bamboo_counter_3"
+    ],
+    "everycomp:hc/quark/azalea_cupboard": [
+      "everycomp:hc/quark/bamboo_cupboard"
     ],
     "everycomp:hc/quark/azalea_cupboard_1": [
       "everycomp:hc/domum_ornamentum/cactus_cupboard_1",
@@ -748,6 +807,9 @@
       "everycomp:hc/domum_ornamentum/cactus_dining_bench",
       "everycomp:hc/domum_ornamentum/cactus_extra_dining_bench",
       "everycomp:hc/quark/bamboo_dining_bench"
+    ],
+    "everycomp:hc/quark/azalea_drawer": [
+      "everycomp:hc/quark/bamboo_drawer"
     ],
     "everycomp:hc/quark/azalea_drawer_1": [
       "everycomp:hc/domum_ornamentum/cactus_drawer_1",
@@ -784,6 +846,9 @@
       "everycomp:hc/domum_ornamentum/cactus_pillar_trim",
       "everycomp:hc/quark/bamboo_pillar_trim"
     ],
+    "everycomp:hc/quark/azalea_shelf": [
+      "everycomp:hc/quark/bamboo_shelf"
+    ],
     "everycomp:hc/quark/azalea_shelf_1": [
       "everycomp:hc/domum_ornamentum/cactus_extra_shelf_1",
       "everycomp:hc/domum_ornamentum/cactus_shelf_1",
@@ -803,6 +868,10 @@
       "everycomp:hc/myrtrees/rubberwood_bench",
       "everycomp:hc/upgrade_aquatic/river_bench"
     ],
+    "everycomp:hc/upgrade_aquatic/driftwood_board": [
+      "everycomp:hc/myrtrees/rubberwood_board",
+      "everycomp:hc/upgrade_aquatic/river_board"
+    ],
     "everycomp:hc/upgrade_aquatic/driftwood_chair": [
       "everycomp:hc/myrtrees/rubberwood_chair",
       "everycomp:hc/upgrade_aquatic/river_chair"
@@ -815,6 +884,10 @@
       "everycomp:hc/myrtrees/rubberwood_couch",
       "everycomp:hc/upgrade_aquatic/river_couch"
     ],
+    "everycomp:hc/upgrade_aquatic/driftwood_counter": [
+      "everycomp:hc/myrtrees/rubberwood_counter",
+      "everycomp:hc/upgrade_aquatic/river_counter"
+    ],
     "everycomp:hc/upgrade_aquatic/driftwood_counter_1": [
       "everycomp:hc/myrtrees/rubberwood_counter_1",
       "everycomp:hc/upgrade_aquatic/river_counter_1"
@@ -826,6 +899,10 @@
     "everycomp:hc/upgrade_aquatic/driftwood_counter_3": [
       "everycomp:hc/myrtrees/rubberwood_counter_3",
       "everycomp:hc/upgrade_aquatic/river_counter_3"
+    ],
+    "everycomp:hc/upgrade_aquatic/driftwood_cupboard": [
+      "everycomp:hc/myrtrees/rubberwood_cupboard",
+      "everycomp:hc/upgrade_aquatic/river_cupboard"
     ],
     "everycomp:hc/upgrade_aquatic/driftwood_cupboard_1": [
       "everycomp:hc/myrtrees/rubberwood_cupboard_1",
@@ -842,6 +919,10 @@
     "everycomp:hc/upgrade_aquatic/driftwood_dining_bench": [
       "everycomp:hc/myrtrees/rubberwood_dining_bench",
       "everycomp:hc/upgrade_aquatic/river_dining_bench"
+    ],
+    "everycomp:hc/upgrade_aquatic/driftwood_drawer": [
+      "everycomp:hc/myrtrees/rubberwood_drawer",
+      "everycomp:hc/upgrade_aquatic/river_drawer"
     ],
     "everycomp:hc/upgrade_aquatic/driftwood_drawer_1": [
       "everycomp:hc/myrtrees/rubberwood_drawer_1",
@@ -870,6 +951,10 @@
     "everycomp:hc/upgrade_aquatic/driftwood_pillar_trim": [
       "everycomp:hc/myrtrees/rubberwood_pillar_trim",
       "everycomp:hc/upgrade_aquatic/river_pillar_trim"
+    ],
+    "everycomp:hc/upgrade_aquatic/driftwood_shelf": [
+      "everycomp:hc/myrtrees/rubberwood_shelf",
+      "everycomp:hc/upgrade_aquatic/river_shelf"
     ],
     "everycomp:hc/upgrade_aquatic/driftwood_shelf_1": [
       "everycomp:hc/myrtrees/rubberwood_shelf_1",
