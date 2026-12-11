@@ -379,3 +379,82 @@ oxidation, sugar cane rows (wave 3b). Short targeted run: no perf session. Jars:
 Owner shots: `test_captures/judgement/qrun_r1205_C1_gear_res/`, `qrun_r1205_C2_misc_client_res/`,
 `qrun_r1208_client_tail_res/`, `qrun_r1205_C2_pots_res/`, `qrun_r1205_C2_food_res/`, `qrun_rows_HH_res/`,
 `qrun_rows_CNS_res/`, `qrun_r1205_C2_kitchen_res/`, `qrun_r1205_C2_roll_res/`, `qrun_pair_res_c3r/`.
+
+## 12. Run r1211w3b (wave 3b)
+
+Runner: wave 3b scratch subagent of the orchestrator session. Scope (orchestrator brief): retests of fix agent C
+(410025a66: CSW-66, -67, -68, -69, -78, -93, -97, SQ-FBB-15b, SRM-36, FBB-05, CQ-CSW-99; CSW-67 and FBB-05 read
+diagnostics) and fix agent D (IP-65, IP-64, CQ-IP-64, SQ-OXD-19 on a fresh boot, CR-119 with the `[wild-crops]` live
+feature lines), then the w3 rerun list rows wave 3a did not take (CSW-56, -61, -88, -96, plains climate rows CSW-11,
+-17, -19, -20, -21, -40, -42, -47, -04, -27; CQ-CSW-66, -96, -97), and FBB-13 crystals on the newest Frostbitten
+Backport jar. Short targeted run: no perf session.
+
+### 12.1 Batches and plan
+
+- Server plan `perf/runs/r1211w3b/server_plan.json` (qrerun.py, 28 rows, 12 sections); client lists
+  `perf/runs/r1211w3b/client_list.txt` (csw_client.qb), `client_ip64.txt` (own no-cheats launch); CQ-IP-64 as a pair.
+- BF-FIX IP-64: the loot crate search lists `ftbquests:loot_crate_opener` (r1211w2b); expect `ftbquests:loot_?crate`.
+- qprescreen: 2 likely (FBB-13, SQ-FBB-15b forceloads in their own dimensions: false hits).
+
+### 12.2 Jars
+
+Snapshot 12:28 in `perf/runs/r1211w3b/jars/` (under orch_gradle.lock; `NOSWAP=1 COPYDEV=1 OVERRIDEJARS`):
+
+| Jar | snapshot |
+|---|---|
+| backportedPowerGrid | 0.6.2-ce-19.2-20+b6417da57.2612111219 |
+| creativebrewing | 1.0.0+8e3161713.dirty-0ccba9.2612110508 |
+| creativecalendar | 1.0.0+b6417da57.2612111219 |
+| creativecommon | 1.3.0+b6417da57.dirty-e83722.2612111222 |
+| creativecompat | 1.1.0+b6417da57.2612111219 |
+| creativedelight | 1.1.0+6f33a9954.dirty-f8aec2.2612110722 |
+| creativedevtools | 1.0.0+f651956aa.dirty-26a5d8.2612110500 |
+| creativeelements | 1.0.0+b6417da57.dirty-eaa831.2612111215 (fix C sources, StormSnow present) |
+| creativeengineering | 2.0.0+63a03835c.dirty-40f32f.2612110444 |
+| creativeloot | 1.0.0+6f33a9954.2612110720 |
+| creativemagic | 1.0.0+64c2898e4.dirty-699e0e.2612110652 |
+| creativeworldgen | 1.0.0+b6417da57.2612111219 |
+| frostbittenbackport | 1.0.0+d1554b998.dirty-a91935.2612111211 (fix C sources; no source newer than the jar) |
+
+### 12.3 Run notes
+
+- 12:30 prepared while wave 3a held RUNNER.md. check_all --fast: 5 FAIL (output tailed; same non-blocking lint set as
+  waves 2 and 2b), not blocking.
+- 13:20 RUNNER.md claimed (wave 3a released 13:22 by its clock); MemAvailable 12.8 GB, swap free 12.8 GB, 31 GB disk.
+- 13:18 server drive r1211w3bs started (12 steps, 28 rows; snapshot jars via OVERRIDEJARS, stamps checked in
+  s00/srv/mods). 14:28 done.
+- 14:35 judge (scratch-judge) on s00 to s11 (CSW-67, FBB-05, CR-119 read by the runner). BF-FIX CSW-68: roofed reads
+  taken while the bot still burned after the lava step -> water over the lava and a 2 s wait (csw_new.qb). BF-FIX
+  CSW-61: the SY capture raced the elementstemp line -> `waitlog surface y` before it (r1206cs/csw.qb). CSW-97 queued
+  again (holder share 32/50 over the range, unproven).
+- 14:35 capture client (pid 842184, world r1211w3bcap, --xmx 5G, DistantHorizons dropped, snapshot jars by --jar):
+  CQ-CSW-66, -96, -97, -99 (`perf/runs/r1211w3b/client/`); JFR `client/client1.jfr`.
+- 14:40 IP-64 on its own client (world `ip64_w3b`, a fresh unpatched copy of `perf/runs/r1211w2b/ip64_world`, cheats
+  off): all 50 checks pass.
+- 14:41 rerun drive r1211w3bsr (CSW-68, -97, -61): all three pass. 14:55 CQ-IP-64 pair (`perf/runs/r1211w3b/pair`,
+  CE_PAIR_XMX=5G): all 25 checks pass.
+- Diagnostics. CSW-67: Hearth fueled (HotFuel 990, coal 32 -> 14, InsulationLevel 1200); bot traits WORLD -0.24 <
+  FREEZING_POINT 0.47, so Cold Sweat 2.4.5's smart `getInsulationFor(world, freezing, burning)` returns heating
+  (bytecode read: heating when world < freezing and HotFuel > 0); yet no Warmth and no hearth modifier on the bot. The
+  Icebox half is the same (WORLD 1.84 > BURNING 1.13, no Frigidness). So the bot never reaches `insulateEntity`:
+  suspects are `areaContainsEntity` (paths), `canSeeSky`, the `ticksExisted` gate, or the `lit=false` state CSW-40
+  saw. CSW-04 and CSW-40 show the same symptom (mod-integration #127). FBB-05: the pit skeleton has no TicksFrozen,
+  StrayConversionTime -1, no armor and only `creativeelements:cold`, while the zombie in the same kind of pit froze
+  (TicksFrozen 82). TicksFrozen is vanilla `LivingEntity.aiStep` (isInPowderSnow && canFreeze), outside
+  SkeletonFreezeMixin, so the skeleton either never counts as in powder snow or canFreeze() is false for it. CR-119:
+  `[wild-crops] live biome features checked: 0 rule features missing`; river 5 cane (first > 0), frozen river 0,
+  snowy beach [2, 0, 0, 0], beach 0 (the nearest beach is a y127 patch): inconclusive. SQ-OXD-19: every boot logs
+  `[merged-nugget] could not clear the food properties of everythingcopper:copper_nugget` (merged_nugget_food.js:
+  both setFoodProperties calls throw and the catch hides the error).
+- 15:00 TODO logs written (`perf/runs/r1211w3b/todo_writeback.py`). No perf session (short targeted run). RUNNER.md
+  released.
+
+### 12.4 Verdicts (latest per id)
+
+| Result | IDs |
+|---|---|
+| PASS | CSW-11, -17, -19, -20, -27, -42, -47, -61 (rerun), -68 (rerun), -69, -78, -93, -96, -97 (rerun), IP-65, SRM-36, IP-64, CQ-IP-64, CQ-CSW-99 (text) |
+| FAIL product | CSW-66 (hide swap works, 14 hides from 20 sword kills), CSW-67 (no Warmth or Frigidness; diagnostics above), FBB-05 (skeleton never freezes), SQ-OXD-19 (merged nugget still edible), CSW-04, -40 (Hearth, mod-integration #127), CSW-21 (winter snow at y112), CSW-56 (witch takes no frost damage), CSW-88 (Freezing at warm body), FBB-13 (0 ice crystals on the newest jar) |
+| BATCH-FAULT | SQ-FBB-15b (zztest:desert spawns no mob of any type; shared prep) |
+| INCONCLUSIVE | CR-119 (cane now generates along rivers; beach reads open) |
+| OWNER / LOOK | CQ-CSW-66, -96, -97 (shots in `test_captures/judgement/qrun_r1211_csw_client_res/`) |

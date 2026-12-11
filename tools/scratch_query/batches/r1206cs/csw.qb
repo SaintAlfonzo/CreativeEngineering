@@ -2066,6 +2066,8 @@ pace 0.5
 > forceload add {TX-12} {TZ-12} {TX+12} {TZ+12}
 sleep 3
 > elementstemp {TX} 300 {TZ}
+# r1211w3b: the capture did not see the line printed just before it (race, gotchas); wait for it first
+waitlog surface y-?\d+, underground below 30
 capture SY surface y(-?\d+), underground below
 > fill {TX-10} {SY+1} {TZ-10} {TX+10} {SY+6} {TZ+10} minecraft:stone
 > fill {TX-8} {SY+2} {TZ-8} {TX-4} {SY+5} {TZ-4} minecraft:water

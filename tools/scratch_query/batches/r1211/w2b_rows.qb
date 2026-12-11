@@ -108,7 +108,7 @@ do {"jei_search": "barrier", "reject": "minecraft:barrier\\b"}
 do {"jei_search": "creative motor", "reject": "create:creative_motor\\b"}
 do {"jei_search": "debug", "reject": "minecraft:debug_stick\\b"}
 do {"jei_search": "spawn egg", "expect": "n [1-9]"}
-do {"jei_search": "loot crate", "expect": "ftbquests:lootcrate"}
+do {"jei_search": "loot crate", "expect": "ftbquests:loot_?crate"}
 do {"jei_search": "command block"}
 shot survival_no_cheats
 do {"jei_search": ""}
