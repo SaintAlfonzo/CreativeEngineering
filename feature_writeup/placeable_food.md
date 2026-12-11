@@ -107,6 +107,28 @@ Data flow: `/dumpplaceable` -> `kubejs/exported/food/placeable.json` -> `tools/p
   from the list (output in the Creative Common jar: rebuild after a run). `/dumpplaceable` reads DD's live map, so they show
   in the catalog after the next dump.
 
+- **Crouch-click pickup** (owner, 2026-12-10; row `placeable-food #7`, G2c; Creative Delight
+  [PlacedFoodPickup.java](../development/creativeDelight/src/main/java/com/SaintAlfonzo/creativedelight/food/PlacedFoodPickup.java),
+  Display Delight side [DisplayDelightPickup.java](../development/creativeDelight/src/main/java/com/SaintAlfonzo/creativedelight/compat/DisplayDelightPickup.java)).
+  A sneak right click on a placed food takes it into the inventory, dropped at the player when the inventory is full,
+  even with an item in hand. It runs before the block's own use and before Display Delight's sneak placement (so a
+  sneak click with a food on an already placed food picks up; sneak-placing on any other block is unchanged). The plain
+  empty-hand take-back of Display Delight dishes (PL-12) stays. Server side: spawn protection and adventure mode block it
+  (`mayBuild`, `mayUseItemAt`, `mayInteract`); item pickup sound, arm swing. The rule is by class and block state
+  property, so another mod's feast or cake is covered without a list. The kinds and the pack's blocks (block ids from
+  the 2026-12-05 `/dumpfood` export plus registrations the export misses):
+
+  | Kind | Rule | Blocks |
+  |---|---|---|
+  | Display Delight dish | Any state. A dish or drink gives its food; a Food Plate gives every item on it and the plate stays (a Small Food Plate likewise, one item). With an empty main hand Display Delight's own take-back runs (sneak takes the whole plate). | Every `displaydelight:` food block (195; per food in [placeable_catalog.md](placeable_catalog.md)) and the 11 `creativeengineering:placed_*` dish blocks of `displaydelight_dishes.json` |
+  | Feast | Only when full (int `servings` at its top value, or Farmer's Delight's `getMaxServings()`; the Fiery Fondue Pot: `level` 3). Gives its block item. A plain click still serves. | `brewinandchewin`: fiery_fondue_pot, flaxen_cheese_wheel, pizza, scarlet_cheese_wheel; `corn_delight`: nachos_block, popcorn_box; `creativedelight`: cheese_popcorn_box, garlic_popcorn_box, ghost_pepper_popcorn_box, onion_popcorn_box, plain_popcorn_box, void_pepper_popcorn_box; `delightful`: stuffed_cantaloupe_block; `endersdelight`: stuffed_shulker_block; `ends_delight`: dragon_leg_with_sauce_block, dragon_meat_stew_block, grilled_shulker_block, steamed_dragon_egg_block; `farmersdelight`: gleaming_salad_block, honey_glazed_ham_block, rice_roll_medley_block, roast_chicken_block, shepherds_pie_block, stuffed_pumpkin_block; `fruitsdelight`: pineapple_fried_rice; `hearthandharvest`: goat_cheese_wheel; `largemeals`: mushroom_pot_pie_block, omurice_block, roasted_mutton_rack_block; `miners_delight`: fake_meatloaf, glazed_arachnid_limbs, stuffed_squid; `nethersdelight`: stuffed_hoglin; `oceanic_delight`: paella_plate, stuffed_pufferfish; `oceansdelight`: guardian_soup; `roll_delight`: legendary_roll_medley, mythical_roll_medley; `rusticdelight`: bell_pepper_medley, dark_bell_pepper_medley, pale_bell_pepper_medley, rice_roll_royale; `veggiesdelight`: lasagna_pan, stuffed_bellpeppers_block |
+  | Cake or pie | Only with no bite taken (int `bites` at 0). Gives its block item; a Supplementaries double cake gives two cakes. | `brewinandchewin`: quiche; `create_central_kitchen`: truffle_pie; `createaddition`: chocolate_cake, honey_cake; `delightful`: baklava, salmonberry_pie; `endersdelight`: chorus_pie; `ends_delight`: chorus_fruit_pie; `farmersdelight`: apple_pie, chocolate_pie, sweet_berry_cheesecake; `farmersrespite`: coffee_cake, rose_hip_pie; `fruitsdelight`: fig_pudding, mangosteen_cake; `goldenfood`: enchanted_golden_cake, golden_cake; `hearthandharvest`: grape_pie, peanut_butter_pie, raspberry_pie; `minecraft`: cake, pumpkin_pie; `neapolitan`: adzuki_cake, banana_cake, chocolate_cake, mint_cake, strawberry_cake, vanilla_cake; `oceanic_delight`: sponge_cake; `rusticdelight`: cherry_blossom_cheesecake, coffee_cheesecake, syrup_cheesecake; `supplementaries`: directional_cake, double_cake; `upgrade_aquatic`: mulberry_pie; `veggiesdelight`: beetroot_brownie_tray, carrot_cake, sweet_potato_pie, vegan_pizza, zucchini_quiche; `vintagedelight`: cheese_pizza, cheese_wheel, meat_pizza, tropical_pizza |
+  | Placed pile | Any state. Gives what breaking it by hand drops (every pancake, bottle or jar of the pile; Vinery bottles' stored contents too). | `fruitsdelight`: apple_jelly, bayberry_jelly, blueberry_jelly, chorus_jelly, cranberry_jelly, durian_jelly, fig_jelly, glowberry_jelly, hamimelon_jelly, hawberry_jelly, kiwi_jelly, lemon_jelly, lychee_jelly, mango_jelly, mangosteen_jelly, melon_jelly, orange_jelly, peach_jelly, pear_jelly, persimmon_jelly, pineapple_jelly, sweetberry_jelly; `hearthandharvest`: waffle; `rusticdelight`: cherry_blossom_pancakes, chocolate_pancakes, coffee_pancakes, honey_pancakes, pancakes, pumpkin_pancakes, vegetable_pancakes; `supplementaries`: pancake; `vinery`: aegis_wine, apple_cider, apple_wine, bolvar_wine, bottle_mojang_noir, chenet_wine, cherry_wine, chorus_wine, clark_wine, creepers_crush, cristel_wine, eiswein, glowing_wine, jellie_wine, jo_special_mixture, kelp_cider, lilitu_wine, magnetic_wine, mellohi_wine, noir_wine, praetorian_wine, red_wine, solaris_wine, stal_wine, strad_wine, villagers_fright; `vintagedelight`: ancient_fruit_jam_jar, apple_sauce_jar, banana_jam_jar, cherry_jam_jar, glow_berry_jam_jar, green_grape_jam_jar, honey_jar, mulberry_jam_jar, nut_mash_jar, nut_milk_jar, pepper_jam_jar, raspberry_jam_jar, red_grape_jam_jar, relish_jar, salmonberry_jam_jar, strawberry_jam_jar, sweet_berry_jam_jar, vinegar_jar; Vinery juice bottles (same block class) |
+
+  Not picked up (break them as before): Delightful's sliced melon and pumpkin (cut in place, not put down), candle
+  cakes, a Brewin' coaster and what sits on it, unripe cheese wheels, Fantasy Furniture food decorations, Old Guns
+  black powder cakes, the cat food bowl, Barbeques trays, planted crops.
+
 ## 4. Limits and decisions
 
 - **Placement only, not display holders.** Handcrafted plates/bowls/cups, Supplementaries item shelves and pedestals take
@@ -165,8 +187,22 @@ Restart the game (new item_dict keys, new client script). Hover items in JEI or 
   right click each with an empty hand. -> Each block is gone and the food is back in the hand (or added to a stack of it
   in the inventory). Holding a bowl or another item does nothing new; sneak-placing a food still places it. Scratch
   SQ-CORN-08, FF-07 in food_families.md.
+- [ ] **PL-13 Crouch-click dish (2026-12-10):** sneak-place Beef Stew, plate three Hamburgers on a Food Plate; holding
+  a stone block, sneak + right click each. -> Beef Stew and the three Hamburgers go to the inventory (the Food Plate
+  stays); no block is placed. With a full inventory they drop at your feet. Row `placeable-food #7`.
+- [ ] **PL-14 Feast and cake (2026-12-10):** place a Roast Chicken, a Cake and an Apple Pie. Sneak + right click each with
+  a sword in hand. -> Each is picked up as its block item. Place them again, take one serving / bite with a plain click
+  (bowl in hand for the chicken), then sneak + right click. -> Nothing is picked up; a plain click still serves.
+- [ ] **PL-15 Piles and other mods (2026-12-10):** place two Cherry Wine bottles, a Honey Jar stack of two, a Rustic
+  Delight pancakes block and a Neapolitan Chocolate Cake; sneak + right click each with an empty hand. -> Both bottles,
+  both jars, every pancake and the cake come back; no item is left on the ground.
+- [ ] **PL-16 Protection (2026-12-10):** in adventure mode, and inside spawn protection as a non-op on a server, sneak +
+  right click a placed Beef Stew and a full Cake. -> Nothing is picked up and nothing is placed.
 
 ## 8. History
+
+- **2026-12-10 (G2c):** crouch-click pickup of any placed food: Display Delight dishes even with an item in hand, full
+  feasts, whole cakes and pies, placed piles (section 3, row `placeable-food #7`). Tests PL-13 to PL-16.
 
 - **2026-12-10:** Display Delight's placed dishes (`FoodBlock`, its wide and fiery kinds, and the pack's dish blocks
   such as the corn popsicle) come back as their food on an empty-hand right click, like the plated blocks (Display

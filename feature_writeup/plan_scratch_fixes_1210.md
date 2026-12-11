@@ -35,6 +35,7 @@ end: the hand-over lists the test ids to run.
 | placeable-food #7 | Add an empty-hand take-back for every placed FoodBlock dish (G2b). Widened (owner, 2026-12-10; G2c): a plain empty-hand click still takes back a Display Delight dish. Crouch-click picks up any placed dish from any mod, even with a full hand. A feast is picked up only by crouch-click and only when full; a full cake or pie likewise. Identify every other placed food in the pack and include it. |
 | hearth-and-harvest #15 | Create mixing resolves a conflict to the most complex matching recipe first (most ingredients), falling back to simpler ones only when it cannot run; so acid wins over water + redstone -> mundane potion (G4). |
 | seasoning #36 | Seasoned foods store the first and last applied flavor in their data; the rest of the order is not kept. The client config shows the first or last one, default last (G2b). A seasoning cannot be applied to a food twice: a craft that would add a duplicate is refused (G2b checks or enforces it). |
+| brewin-port #2 | With the pack temperature on, the keg's heat and cold tags count on the pack heat scale at flat values: `#brewinandchewin:heat_sources` 82.5 (hot), `#brewinandchewin:freeze_sources` 17.5 (cold), after the blocks with their own value; they warm and chill players too (owner, 2026-12-11, after the mapping review). |
 
 ## 2. Groups
 
