@@ -1,0 +1,143 @@
+# SPDX-License-Identifier: GPL-3.0-only
+# Scratch run r1211w2 (2026-12-11): Creative Oxidation P10 client looks not covered by the generated capture batch
+# (r1211/CQ-OXD-CAP.qb): CQ-OXD-46, -47, -51 and the extras of -48 and -50. Capture driver client (qrun.py client),
+# booth at 5200 120 0 (away from the generated rows' 5000 120 0).
+@@section 1
+@@title CQ-OXD P10 looks, 2026-12-11 ([plan_creative_oxidation.md](../../../../feature_writeup/old_plans_need_execute/plan_creative_oxidation.md) section 5; TODO `mod-integration #147`, `#159`, `metal-and-materials #2`)
+@@family client/world/tech
+@@feature create_oxidized
+@@date 2026-12-11
+@@jars creativeengineering creativedevtools
+@@sources feature_writeup/old_plans_need_execute/plan_creative_oxidation.md
+@@table
+## CQ-OXD-46 | copper ingot, Create copper nugget and crushed raw copper show Create 6.0.10 art (inventory)
+@group client
+@commands clean_shot; give the three items; open the inventory; shot
+@pass LOOK: the ingot, nugget and crushed raw copper are Create 6.0.10's art (not Create 0.5.1's, not the Create Tweaks Compats ingot)
+@fails the item textures in Creative Oxidation's assets (mod-integration #159)
+do {"macro": "clean_shot"}
+> give @s minecraft:copper_ingot 1
+> give @s create:copper_nugget 1
+> give @s create:crushed_raw_copper 1
+do {"wait": 10}
+do {"screen": "inventory"}
+do {"wait": 10}
+shot inventory
+do {"screen": "close"}
+do {"macro": "clean_shot_end"}
+look the inventory shot: ingot, nugget and crushed raw copper in Create 6.0.10 art
+
+## CQ-OXD-47 | JEI search `copper nugget` lists one item (Create's)
+@group client
+@commands clean_shot; JEI search "copper nugget" in the inventory screen; shot
+@pass jei_search reports n 1, first create:copper_nugget; LOOK: Create 6 art. The FTB Quests Terrain chapter half stays for the owner
+@fails tags and hides of metal-and-materials #2 (immersiveengineering:nugget_copper, everythingcopper:copper_nugget hidden)
+do {"macro": "clean_shot"}
+do {"screen": "inventory"}
+do {"wait": 10}
+do {"jei_search": "copper nugget", "expect": "n 1 first create:copper_nugget"}
+do {"wait": 5}
+shot jei_copper_nugget
+do {"jei_search": ""}
+do {"screen": "close"}
+do {"macro": "clean_shot_end"}
+look the JEI shot: one copper nugget, Create 6 art
+
+## CQ-OXD-48X | Copper Backtank (placed) and Create's Copper Shingles and Tiles at every stage (extras of CQ-OXD-48)
+@group client
+@commands booth at 5200 120 0; four stages of the backtank, shingles, shingle slab and stairs, tiles in rows; floor shots top and 3/4
+@pass LOOK: Create 6.0.10 art and shape, the four stages tint in order, no purple-black; the worn backtank stays for the owner
+@fails staged PNG missing (OxidationClient), QuadRemapper sprite list (oxidizable_textures.txt)
+do {"macro": "clean_shot"}
+> time set noon
+> forceload add 5152 -48 5248 48
+sleep 3
+> fill 5180 119 -20 5220 140 20 minecraft:air
+pace 0.05
+> fill 5188 120 -10 5212 120 10 minecraft:white_concrete
+> cdevtest place 5194 121 -6 create:copper_backtank[creativeoxidation_stage=unaffected] flags=18
+> cdevtest place 5196 121 -6 create:copper_backtank[creativeoxidation_stage=exposed] flags=18
+> cdevtest place 5198 121 -6 create:copper_backtank[creativeoxidation_stage=weathered] flags=18
+> cdevtest place 5200 121 -6 create:copper_backtank[creativeoxidation_stage=oxidized] flags=18
+> cdevtest place 5194 121 -3 create:copper_shingles[creativeoxidation_stage=unaffected] flags=18
+> cdevtest place 5196 121 -3 create:exposed_copper_shingles flags=18
+> cdevtest place 5198 121 -3 create:weathered_copper_shingles flags=18
+> cdevtest place 5200 121 -3 create:oxidized_copper_shingles flags=18
+> cdevtest place 5194 121 0 create:copper_shingle_slab flags=18
+> cdevtest place 5196 121 0 create:exposed_copper_shingle_slab flags=18
+> cdevtest place 5198 121 0 create:weathered_copper_shingle_slab flags=18
+> cdevtest place 5200 121 0 create:oxidized_copper_shingle_slab flags=18
+> cdevtest place 5194 121 3 create:copper_shingle_stairs flags=18
+> cdevtest place 5196 121 3 create:exposed_copper_shingle_stairs flags=18
+> cdevtest place 5198 121 3 create:weathered_copper_shingle_stairs flags=18
+> cdevtest place 5200 121 3 create:oxidized_copper_shingle_stairs flags=18
+> cdevtest place 5194 121 6 create:copper_tiles flags=18
+> cdevtest place 5196 121 6 create:exposed_copper_tiles flags=18
+> cdevtest place 5198 121 6 create:weathered_copper_tiles flags=18
+> cdevtest place 5200 121 6 create:oxidized_copper_tiles flags=18
+do {"look": {"from": "5197 133 0", "yaw": 180, "pitch": 90}}
+do {"wait": "chunks"}
+do {"wait": 10}
+shot floor_top hide=hud
+do {"look": {"from": "5197 126 12", "at": "5197 121 0"}}
+do {"wait": "chunks"}
+do {"wait": 10}
+shot floor_34high hide=hud
+> fill 5180 119 -20 5220 140 20 minecraft:air
+> forceload remove 5152 -48 5248 48
+do {"macro": "clean_shot_end"}
+look both shots: rows backtank, shingles, slab, stairs, tiles; columns unaffected, exposed, weathered, oxidized (west to east)
+
+## CQ-OXD-51 | Design n' Decor copper boiler, bolt, catwalk and floodlight at every stage
+@group client
+@commands booth at 5200 120 0; boiler facing up, north and east, bolt on the floor, catwalk single and a 3 x 3 floor, floodlight off and on, each at the four stages; top, 3/4 and from below shots
+@pass LOOK: Design n' Decor 2.2b art and shape, staged ones line up with upstream's aged art, no purple-black; copper large boiler unchanged (not placed here)
+@fails staged textures of design_decor in Creative Oxidation; the bolt wrench rotation and the catwalk top/bottom need the owner's hand checks
+do {"macro": "clean_shot"}
+> time set noon
+> forceload add 5152 -48 5248 48
+sleep 3
+> fill 5180 119 -20 5220 140 20 minecraft:air
+pace 0.05
+> fill 5186 120 -12 5214 120 12 minecraft:white_concrete
+> cdevtest place 5190 121 -9 design_decor:copper_boiler[facing=up,creativeoxidation_stage=unaffected] flags=18
+> cdevtest place 5193 121 -9 design_decor:copper_boiler[facing=up,creativeoxidation_stage=exposed] flags=18
+> cdevtest place 5196 121 -9 design_decor:copper_boiler[facing=up,creativeoxidation_stage=weathered] flags=18
+> cdevtest place 5199 121 -9 design_decor:copper_boiler[facing=up,creativeoxidation_stage=oxidized] flags=18
+> cdevtest place 5190 121 -6 design_decor:copper_boiler[facing=north,creativeoxidation_stage=unaffected] flags=18
+> cdevtest place 5193 121 -6 design_decor:copper_boiler[facing=north,creativeoxidation_stage=exposed] flags=18
+> cdevtest place 5196 121 -6 design_decor:copper_boiler[facing=north,creativeoxidation_stage=weathered] flags=18
+> cdevtest place 5199 121 -6 design_decor:copper_boiler[facing=north,creativeoxidation_stage=oxidized] flags=18
+> cdevtest place 5190 121 -3 design_decor:copper_boiler[facing=east,creativeoxidation_stage=unaffected] flags=18
+> cdevtest place 5193 121 -3 design_decor:copper_boiler[facing=east,creativeoxidation_stage=exposed] flags=18
+> cdevtest place 5196 121 -3 design_decor:copper_boiler[facing=east,creativeoxidation_stage=weathered] flags=18
+> cdevtest place 5199 121 -3 design_decor:copper_boiler[facing=east,creativeoxidation_stage=oxidized] flags=18
+> cdevtest place 5190 121 0 design_decor:copper_bolt[facing=up,creativeoxidation_stage=unaffected] flags=18
+> cdevtest place 5193 121 0 design_decor:copper_bolt[facing=up,creativeoxidation_stage=exposed] flags=18
+> cdevtest place 5196 121 0 design_decor:copper_bolt[facing=up,creativeoxidation_stage=weathered] flags=18
+> cdevtest place 5199 121 0 design_decor:copper_bolt[facing=up,creativeoxidation_stage=oxidized] flags=18
+> cdevtest place 5190 121 3 design_decor:copper_floodlight[facing=up,turned_on=false,creativeoxidation_stage=unaffected] flags=18
+> cdevtest place 5193 121 3 design_decor:copper_floodlight[facing=up,turned_on=false,creativeoxidation_stage=exposed] flags=18
+> cdevtest place 5196 121 3 design_decor:copper_floodlight[facing=up,turned_on=true,creativeoxidation_stage=weathered] flags=18
+> cdevtest place 5199 121 3 design_decor:copper_floodlight[facing=up,turned_on=true,creativeoxidation_stage=oxidized] flags=18
+> cdevtest place 5190 125 7 design_decor:copper_catwalk[creativeoxidation_stage=unaffected] flags=18
+> cdevtest place 5193 125 7 design_decor:copper_catwalk[creativeoxidation_stage=exposed] flags=18
+> cdevtest place 5196 125 7 design_decor:copper_catwalk[creativeoxidation_stage=weathered] flags=18
+> cdevtest place 5199 125 7 design_decor:copper_catwalk[creativeoxidation_stage=oxidized] flags=18
+> fill 5205 125 5 5207 125 7 design_decor:copper_catwalk
+do {"look": {"from": "5195 137 0", "yaw": 180, "pitch": 90}}
+do {"wait": "chunks"}
+do {"wait": 10}
+shot floor_top hide=hud
+do {"look": {"from": "5195 128 16", "at": "5195 121 0"}}
+do {"wait": "chunks"}
+do {"wait": 10}
+shot floor_34high hide=hud
+do {"look": {"from": "5200 122 7", "at": "5202 125 6"}}
+do {"wait": "chunks"}
+do {"wait": 10}
+shot catwalk_below hide=hud
+> fill 5180 119 -20 5220 140 20 minecraft:air
+> forceload remove 5152 -48 5248 48
+do {"macro": "clean_shot_end"}
+look the three shots: rows boiler up, boiler north, boiler east, bolt, floodlight (two off, two on), catwalks (singles west, 3 x 3 floor east); columns unaffected, exposed, weathered, oxidized (west to east)

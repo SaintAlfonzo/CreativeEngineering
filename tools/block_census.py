@@ -2,6 +2,7 @@
 """Count blocks in a save's region files (feature_writeup/briefs/worldgen_biomes_netherblocks.md #4, test NW-21).
 
     python3 tools/block_census.py <world dir> <block id>... [--dim overworld|nether|end] [--max-files N] [--all-status]
+        [--pos]   (also print each hit's block position, up to 8 per chunk and block)
 
 Reads every chunk's section palettes (1.18+ `block_states`); a section whose palette lacks every listed block is
 skipped without unpacking, so a big save is quick. Only fully generated chunks count unless --all-status. Prints
@@ -90,7 +91,7 @@ def main():
 			if not all_status and d.get('Status') not in ('minecraft:full', 'full'):
 				continue
 			n_chunks += 1
-			per = collections.defaultdict(lambda: [0, 9999, -9999])
+			per = collections.defaultdict(lambda: [0, 9999, -9999, []])
 			for s in d.get('sections') or []:
 				bs = s.get('block_states') or {}
 				pal = [p.get('Name') for p in bs.get('palette') or []]
@@ -106,7 +107,11 @@ def main():
 					if v in idx:
 						r = per[pal[v]]; y = y0 + (n >> 8)
 						r[0] += 1; r[1] = min(r[1], y); r[2] = max(r[2], y)
-			for name, (c, lo, hi) in per.items():
+						if len(r[3]) < 8:
+							r[3].append((d.get('xPos') * 16 + (n & 15), y, d.get('zPos') * 16 + ((n >> 4) & 15)))
+			for name, (c, lo, hi, ps) in per.items():
+				if '--pos' in args:
+					print(f'  pos {name}: ' + ' '.join(f'{a},{b},{c2}' for a, b, c2 in ps))
 				totals[name] += c
 				hits.append((d.get('xPos'), d.get('zPos'), name, c, lo, hi))
 	print(f'{world} {dim}: {len(files)} region files, {n_chunks} chunks read')
