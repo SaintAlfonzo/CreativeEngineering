@@ -1,7 +1,7 @@
 <!-- SPDX-License-Identifier: GPL-3.0-only -->
 # Creative Oxidation (Creative Engineering member `creativeoxidation`)
 
-Written 2026-11-25 (plan [plan_creative_oxidation.md](old_plans_need_execute/plan_creative_oxidation.md), phases P0-P8b built; report on the
+Written 2026-11-25, updated 2026-12-11 at plan finish (plan [plan_creative_oxidation.md](old_plans_need_execute/plan_creative_oxidation.md), phases P0-P10 built; report on the
 upstream mod: [create_oxidized.md](create_oxidized.md)). Member of the Creative Engineering bundle
 ([creative_engineering.md](creative_engineering.md)): project `:creativeOxidation`, directory
 `development/creativeEngineering/members/creativeoxidation`, nested jar `creativeoxidation-1.0.0-ce-19.2-06`, package
@@ -14,13 +14,16 @@ generated block below.
 
 | Part | Where | Status |
 |---|---|---|
-| Target blocks (33) and items (31), properties only on those ids | section 1 | built |
+| Target blocks (38) and items (37), properties only on those ids | section 1 | built |
 | Aging, wax, scrape, lightning, soap, item stage | section 2 | built |
-| Recipes (315, in `aging.js`) | section 3 | built |
+| Recipes (351, in `aging.js`) | section 3 | built |
+| Aged lamp light (R22, R34), `breakDrops` (R24, R33) | section 2 | built |
+| Create 6, Create Deco 2.1.3, Design n' Decor 2.2b clean art; one copper nugget (R25 to R32, R37 to R44) | section 5 | built |
+| Oxidized Test world type (Creative Devtools, R23) | section 6 | built |
 | JEI: subtype interpreter, world rows, Oxidized Copper family | section 4 | built, needs game to regenerate |
 | WTHIT stage line (R14, plan P8c) | section 2 | built |
 | Quad cache bound and stage kept across Create pipe swaps (P5, B3, B4) | section 2, section 5 | built |
-| Tests OXD-01 to OXD-16 | section 6 | per test |
+| Tests OXD-01 to OXD-20 | section 6 | per test |
 
 ## 1. What it adds
 
@@ -30,18 +33,22 @@ iron bars and doors; that is fixed, B1). A block that is not a target carries no
 ticking (B2). Item variants are NBT on the existing items (`CreativeOxidationStage`, `CreativeOxidationWaxed`); a plain
 item has neither tag.
 
-**Targets: 33 blocks, 31 items.** Create (18): copper casing, fluid pipe, encased fluid pipe, glass fluid pipe,
-mechanical pump, smart fluid pipe, fluid valve, copper valve handle, fluid tank, hose pulley, item drain, spout,
-portable fluid interface, steam engine, copper ladder, copper bars, copper scaffolding, copper door. Create Deco (13):
-the four colored copper lamps, copper bars, bars overlay, catwalk, catwalk stairs, hull, mesh fence, sheet metal,
-support, locked copper door (no copper coin ages, item or block: the coin stack left the list, plan R19). Design
-n' Decor (2): copper light and copper large chain. Glass and encased fluid pipes have no item of their own (they drop
-the fluid pipe item), so 31 items. The plan counted 45 targets (32 plus 13 Design n' Decor); only two Design n' Decor
-blocks have upstream art with a matching layout, the other 11 left the list (plan section 6, P6-P7 note). Open owner
-item: confirm this cut of ruling R4 (section 7).
+**Targets: 38 blocks, 37 items** (list and order: `OxidationTargets.ORDERED_BLOCK_IDS`). Create (18): copper casing,
+fluid pipe, encased fluid pipe, glass fluid pipe, mechanical pump, smart fluid pipe, fluid valve, copper valve handle,
+fluid tank, hose pulley, item drain, spout, portable fluid interface, steam engine, copper ladder, copper bars, copper
+scaffolding, copper door. Create Deco (14): the four colored copper lamps, copper bars, bars overlay, catwalk, catwalk
+stairs, coinstack block (placed by the Decorative Copper Coinstack item, `PLACER_ITEMS`), hull, mesh fence, sheet
+metal, support, locked copper door. Design n' Decor (6): copper boiler, bolt, catwalk, floodlight (R27, R44), copper
+large chain and copper light; the large boiler and the other Design n' Decor copper blocks stay plain. Items: glass and
+encased fluid pipes have no item of their own (they drop the fluid pipe item), and the loose Decorative Copper Coin is
+an item-only target (`ITEM_TARGETS`, R28, R39), so 37. History: R19 dropped the coins, R28 brought them back; R18 cut
+Design n' Decor to two blocks, R27 added four back with Design n' Decor 2.2b art.
 
 **Config** `config/creativeoxidation-common.toml`: `oxidation.enabled` (true), `oxidation.speedFactor` (1.0, 0 to 100),
-`keepStageOnBreak` (true; false drops everything plain; replaces upstream's `clutterReducer3000`).
+`breakDrops` (`ALWAYS`, default: the drop keeps stage and wax on any break; `SILK_TOUCH`: only with Silk Touch;
+`NEVER`: always plain, and oxidation is only visual: no staged spout and fan item recipes, the Creative Oxidation tab
+stays empty, no JEI subtypes; blocks in the world still age, wax and scrape). R24, defaults R33, R35, R36; it replaced
+`keepStageOnBreak`, which replaced upstream's `clutterReducer3000`.
 
 ## 2. Interactions
 
@@ -54,7 +61,8 @@ item: confirm this cut of ruling R4 (section 7).
 | Lightning on a rod or copper | anchor block reset to unaffected, 3 to 5 walks of 1 to 8 steps, one stage each |
 | Supplementaries soap | removes wax and all oxidation (R9); hook is HEAD of `tryWashWithInterface`, gated to Supplementaries 1.19.2-2.4.20 |
 | Spout (250 mB water) and fan washing | one stage per use, waxed not accepted (R2) |
-| Break | drop keeps stage and wax when `keepStageOnBreak`; placing restores it, both door halves |
+| Break | drop keeps stage and wax per `breakDrops`; placing restores it, both door halves |
+| Light | the 4 Create Deco cage lamps and the Design n' Decor copper light give clean light x 15, 12, 8, 4 over 15 by stage, rounded; waxed keeps its stage's level (R22, R34; hook on `BlockStateBase.getLightEmission`) |
 | Looking at a block (WTHIT) | "Oxidation: Waxed Weathered" on a staged or waxed block, no line on a plain one (`compat/wthit/OxidationWthit`, the member's own `waila_plugins.json`) |
 | Name | computed from the stage on display, no stored name; an anvil rename shows (R3) |
 | Crafting and machines | staged and waxed items count as the plain item (R15); only the member's own aging recipes match the stage (R10) |
@@ -64,13 +72,13 @@ default state when it is wrenched to glass, encased or opened again; `Conversion
 hooked on `FluidTransportBehaviour.cacheFlows` and `loadFlows`, which Create calls around each of those swaps (B4). A
 tank that becomes a boiler keeps its block, so nothing is needed there.
 
-## 3. Recipes (315, `kubejs/data/creativeengineering/kubejs/creativeoxidation/aging.js`)
+## 3. Recipes (351, `kubejs/data/creativeengineering/kubejs/creativeoxidation/aging.js`)
 
 | Group | Count | Notes |
 |---|---|---|
 | Old-jar spout recipes | 30 | copper block, cut copper block, slab, stairs, Create shingles and tiles block, slab, stairs; 250 mB water, one stage |
 | Copper Splashing (fan) | 33 | moved from `feature_ports.js`; ids now `creativeoxidation:createsplashing/` (were `creativecompat:`) |
-| Staged blocks | 186 | 31 items x 3 stages x spout and fan; ids `staged/<namespace>/<path>_<stage>`; ingredient type `creativeoxidation:staged` {item, stage, waxed}; unaffected matches only items without a stage tag |
+| Staged blocks | 222 | 37 items x 3 stages x spout and fan (none under `breakDrops` NEVER); ids `staged/<namespace>/<path>_<stage>`; ingredient type `creativeoxidation:staged` {item, stage, waxed}; unaffected matches only items without a stage tag |
 | Iron rusting | 66 | IW chain base, exposed, weathered, rusted for cut iron (and slab, stairs, Quark vertical slab), plate iron (same), vanilla iron bars, iron door, iron trapdoor; 33 x spout and fan; vertical slabs guarded by `global.has` |
 
 `NCH.createFilling` and `createSplashing` route raw ingredient objects and NBT results through `e.custom`
@@ -96,7 +104,15 @@ tank that becomes a boiler keeps its block, so nothing is needed there.
 `texture_sources/sources.csv` (copy). `OxidationClient` adds every staged PNG to the atlas on `TextureStitchEvent.Pre`
 (1.19.2 stitches only sprites a model names). Staged quads are cached by sprite, UVs and stage
 (`QuadUvCache`, at most 16,384 entries), since Create's connected textures clone their quads on every chunk rebuild
-(B3). Offline checks: `tools/test_creative_oxidation.sh` (93 checks),
+(B3). Clean art (R25, R26, R29, R31): exact upstream copies as KubeJS assets, a texture where its pixels differ from the
+pack's and a model where it differs (R41): Create 6.0.10 for every Create copper target and the copper backtank, steam
+whistle, copper shingles and tiles, cam linkage, drain top, creative fluid tank, copper ingot, Create's copper nugget
+and crushed raw copper (fluid machine renames and extras R42; ingot placement R37); Create Deco 2.1.3 for the Create
+Deco family and the coins (R40, R43); Design n' Decor 2.2b art and models on the pack's Design n' Decor 0.4 blocks
+(R44). Aged coin and pile items: `palette_swap.py`, outline -0.08 (R30). Open aged Create copper doors draw staged fold
+partials (`SlidingDoorRendererMixin`, `mod-integration #152`). One copper nugget (R32, R38, `metal-and-materials #2`):
+Create's; Immersive Engineering's and Everything Copper's are unified away. Renders:
+`renders/oxidation_compare/`. Offline checks: `tools/test_creative_oxidation.sh` (93 checks at P9),
 `tools/test_nch_blueprint.sh` (17, Rhino run of `aging.js` on the real NCH).
 
 ## 6. Tests
@@ -137,11 +153,25 @@ tests.
   Create recipes work like plain items (R15). (SQ-OXD-16)
 - [ ] **OXD-16 Look-at line:** look at each stage and a waxed Copper Casing -> WTHIT shows "Oxidation: Exposed" (then
   Weathered, Oxidized, Waxed, Waxed Exposed); a plain one shows no line. (CQ-OXD-05)
+- [ ] **OXD-17 Clean and aged art:** each family at clean and every stage shows the newest upstream art and models
+  (Create 6, Create Deco 2.1.3, Design n' Decor 2.2b), the coins and coinstack age, an open aged copper door has no
+  plain panels. (CQ-OXD-48 to -51, CQ-OXD-27)
+- [ ] **OXD-18 Lamp light:** a Create Deco cage lamp and the Design n' Decor copper light at each stage, and one waxed
+  -> clean light x 15, 12, 8, 4 over 15 (rounded), waxed keeps its stage's level. (`mod-integration #153`)
+- [ ] **OXD-19 breakDrops:** ALWAYS keeps stage and wax on a pickaxe break; SILK_TOUCH only with Silk Touch; NEVER
+  drops plain, the Creative Oxidation tab is empty, no staged spout or fan recipes. (`mod-integration #156`)
+- [ ] **OXD-20 Oxidized Test world:** a dedicated server with `level-type=creativedevtools\:oxidized_test` and a fresh
+  world, Creative Devtools and Creative Engineering loaded -> log `[oxidizedtest] Oxidized Test built: 38 lines`;
+  `kubejs/exported/oxidized_test_report.json` lists 38 lines and no `skipped`; for each line, `forceload add` its box
+  (`x1 z1 x2 z2`) and `/cdevtest count x1 y z1 x2 y z2 ID` gives its `total`; each set box (x from `x1 + set index *
+  (set_width + 4)`, `set_width` wide) counts its `per_set` value; `randomTickSpeed` is 0; the plain count equals each
+  of the other six. A dev client lists the world type "Oxidized Test". (SQ-OXD-20, `generators-and-tests #66`)
 
 ## 7. Known limits and open items
 
-- **Design n' Decor:** only copper light and copper large chain age (owner ruling R18, 2026-11-25); the other 11
-  blocks have no upstream sprite with a matching layout and stay plain (no new art, texture rule).
+- **Design n' Decor:** six blocks age (copper light, large chain since R18; boiler, bolt, catwalk, floodlight since
+  R27); the large boiler and the other copper blocks stay plain (no upstream aged art with a matching layout).
+- The aging.js header comment still says 32 items and 192 recipes; the list holds 37 (222).
 - Large chain art is offset 2 px (upstream's link pattern sits 2 px lower; periodic, so it tiles).
 - Recipes built at runtime by other mods' code were not scanned for strict-NBT ingredients (R15 check covered the
   jars, `kubejs/data`, `data/` and scripts).
@@ -152,6 +182,11 @@ Needs the game (nothing run yet): `/dumpall` (recipe dumps still list `create_ox
 restart. `pack/manifest.json` regeneration is left to the owner.
 
 ## 8. History
+
+- 2026-12-11: plan finished (P10): Create 6, Create Deco 2.1.3 and Design n' Decor 2.2b clean art and models (R25 to
+  R27, R41 to R44), coins back as targets (R28, R39, R40), aged lamp light (R22, R34), `breakDrops` (R24, R33),
+  door fold partials (`#152`), one copper nugget (R32, R38), Create 6 ingot, nugget and crushed copper (R31, R37),
+  Oxidized Test world type in Creative Devtools (R23, R45).
 
 - 2026-12-04: P5 and P8c built. The owner waived P5's live checks beforehand: Create's code shows both bugs, and
   OXD-09 and OXD-10 test the fix.

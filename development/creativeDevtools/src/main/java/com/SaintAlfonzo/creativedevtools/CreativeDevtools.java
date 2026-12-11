@@ -73,6 +73,10 @@ public class CreativeDevtools {
 
 		if (ModList.get().isLoaded("immersiveengineering")) MinecraftForge.EVENT_BUS.register(IeRecyclingDiagnostics.class);
 
+		// Oxidized Test world type (generators-and-tests #66): every Creative Oxidation target in every stage and state
+		if (ModList.get().isLoaded("creativeoxidation"))
+			MinecraftForge.EVENT_BUS.register(com.SaintAlfonzo.creativedevtools.oxidizedtest.OxidizedTestWorld.class);
+
 		// /cdevtest: the scratch-test probe verbs in Java, tick warp and random ticks (creative_devtools.md, /cdevtest)
 		MinecraftForge.EVENT_BUS.addListener(com.SaintAlfonzo.creativedevtools.test.TestCommand::onRegisterCommands);
 		MinecraftForge.EVENT_BUS.addListener(com.SaintAlfonzo.creativedevtools.test.TestTicks::onServerTick);
