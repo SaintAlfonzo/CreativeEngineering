@@ -8,6 +8,7 @@ import com.SaintAlfonzo.creativecommon.damage.DamageTags;
 
 import net.minecraft.network.chat.Component;
 import net.minecraft.resources.ResourceLocation;
+import net.minecraft.world.damagesource.CombatEntry;
 import net.minecraft.world.damagesource.DamageSource;
 import net.minecraft.world.entity.LivingEntity;
 
@@ -72,7 +73,7 @@ public final class ShockDeaths {
 		long now = entity.level.getGameTime();
 		Blame forced = BLAMED.remove(entity);
 		if (forced != null && now <= forced.until()) return withKiller(resolve(forced.key(), entity), entity);
-		DamageSource source = entity.getLastDamageSource();
+		DamageSource source = killingSource(entity);
 		if (source == null) return null;
 		if (ShockRules.pooled(DamageTags.is(source, ELECTRIC), source.getMsgId())) {
 			return withKiller(resolve(ShockRules.POOL, entity), entity);
@@ -83,6 +84,16 @@ public final class ShockDeaths {
 		boolean blamed = ShockRules.blamed(WireHold.held(entity), Shocked.level(entity) > 0, now,
 				mark == null ? ShockRules.NEVER : mark.at(), mark == null ? ShockRules.NEVER : mark.shockUntil());
 		return blamed ? withKiller(key, entity) : null;
+	}
+
+	/**
+	 * The damage that killed {@code entity}: the combat tracker's last entry. Not {@code getLastDamageSource()}, which
+	 * {@code LivingEntity.hurt} sets only after {@code die}, so on the killing blow it still holds the hit before
+	 * (SQ-ELB-43: an Immersive Engineering wire kill read IE's own line, a pylon kill after a punch the default one).
+	 */
+	private static DamageSource killingSource(LivingEntity entity) {
+		CombatEntry last = entity.getCombatTracker().getLastEntry();
+		return last != null ? last.getSource() : entity.getLastDamageSource();
 	}
 
 	private static String resolve(String key, LivingEntity entity) {

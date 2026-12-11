@@ -1754,9 +1754,10 @@ sleep 5
 > pbot pickup k43 off
 pace 0
 > summon minecraft:cow 20137.5 -60 20067.55 {PersistenceRequired:1b,Silent:1b,CustomName:'"d43r"',Tags:["d43r"],Health:2.0f,Attributes:[{Name:"minecraft:generic.movement_speed",Base:0.0d}]}
-> summon minecraft:cow 20142.5 -60 20082.5 {PersistenceRequired:1b,Silent:1b,CustomName:'"d43k"',Tags:["d43k"],Health:4.0f,Attributes:[{Name:"minecraft:generic.movement_speed",Base:0.0d}]}
+> summon minecraft:cow 20142.5 -60 20082.5 {PersistenceRequired:1b,Silent:1b,CustomName:'"d43k"',Tags:["d43k"],Health:3.0f,Attributes:[{Name:"minecraft:generic.movement_speed",Base:0.0d}]}
 pace 0.3
 > pbot attack k43 @e[tag=d43k,limit=1] weak
+sleep 1
 pace 0
 > tp @e[tag=d43k,limit=1] 20139.5 -60 20067.55
 > summon minecraft:cow 20146.5 -60 20073.54 {PersistenceRequired:1b,Silent:1b,CustomName:'"d43p"',Tags:["d43p"],Health:1.0f,Attributes:[{Name:"minecraft:generic.movement_speed",Base:0.0d}]}
