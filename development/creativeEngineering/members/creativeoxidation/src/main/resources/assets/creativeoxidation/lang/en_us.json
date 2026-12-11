@@ -1,7 +1,7 @@
 {
   "creativeoxidation.config.oxidationEnabled": "Enable oxidation",
   "creativeoxidation.config.oxidationSpeedFactor": "Oxidation speed factor",
-  "creativeoxidation.config.keepStageOnBreak": "Broken blocks keep their stage",
+  "creativeoxidation.config.breakDrops": "Broken blocks drop their stage",
   "itemGroup.creativeoxidation": "Creative Oxidation",
   "item.creativeoxidation.variant.exposed": "Exposed %s",
   "item.creativeoxidation.variant.weathered": "Weathered %s",

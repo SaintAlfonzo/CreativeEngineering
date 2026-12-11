@@ -1,0 +1,13 @@
+#What a broken aged or waxed block drops. ALWAYS: an item that keeps the stage and wax, and placing it restores them.
+#SILK_TOUCH: that item only when broken with Silk Touch, otherwise the plain item.
+#NEVER: always the plain item; oxidation is only visual (spout and fan do not age items, aged items are not listed in the creative tab or JEI).
+#Allowed Values: ALWAYS, SILK_TOUCH, NEVER
+breakDrops = "ALWAYS"
+
+[oxidation]
+	#Copper machine aging, waxing, scraping and lightning cleaning on Create, Create Deco and Design n' Decor copper blocks.
+	enabled = true
+	#Multiplier on vanilla copper's aging attempt rate. 0 stops aging; 1 is vanilla speed.
+	#Range: 0.0 ~ 100.0
+	speedFactor = 1.0
+

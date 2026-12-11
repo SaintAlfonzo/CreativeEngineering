@@ -113,7 +113,7 @@ public final class OxidationManager {
 
 	/**
 	 * A staged item was placed at {@code pos} (P3): the block takes the item's stage and wax, and so does the other half
-	 * of a door. Server side only; works whatever {@code keepStageOnBreak} says (it only decides what drops carry).
+	 * of a door. Server side only; works whatever {@code breakDrops} says (it only decides what drops carry).
 	 */
 	public static void restorePlaced(Level level, BlockPos pos, OxidationItemData.StoredState stored) {
 		if (level.isClientSide) return;

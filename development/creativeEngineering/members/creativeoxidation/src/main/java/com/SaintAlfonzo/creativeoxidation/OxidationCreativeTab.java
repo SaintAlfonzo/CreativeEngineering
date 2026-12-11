@@ -19,7 +19,8 @@ import net.minecraft.world.level.block.Block;
 /**
  * "Creative Oxidation": every target block that has an item, in OxidationTargets order, as the 7 variants (exposed,
  * weathered, oxidized, and waxed unaffected to waxed oxidized). The plain items stay in their own mods' tabs. Listed
- * whatever keepStageOnBreak says (R16: every variant viewable in JEI; spout and fan still make them).
+ * under breakDrops ALWAYS and SILK_TOUCH (R16: every variant viewable in JEI); empty under NEVER (R24: staged items are
+ * not obtainable, so none are listed, and JEI lists none either).
  */
 public final class OxidationCreativeTab extends CreativeModeTab {
 	public OxidationCreativeTab() {
@@ -36,6 +37,7 @@ public final class OxidationCreativeTab extends CreativeModeTab {
 
 	@Override
 	public void fillItemList(NonNullList<ItemStack> items) {
+		if (!OxidationConfig.stagedItemsObtainable()) return;
 		for (Item item : targetItems()) {
 			ItemStack base = new ItemStack(item);
 			for (OxidationStage stage : OxidationStage.values()) {

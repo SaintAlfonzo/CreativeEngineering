@@ -49,7 +49,11 @@ ServerEvents.recipes(e => {
 		i.red_copper_lamp, i.yellow_copper_lamp,
 		i.copper_large_chain, i.copper_light]
 	var stages = ['unaffected', 'exposed', 'weathered', 'oxidized']
-	stagedItems.filter(id => global.has(id)).forEach(id => {
+	// breakDrops NEVER (plan R24): oxidation is only visual, no staged item recipes
+	// (the headless Rhino harness has no member class: ALWAYS, the default)
+	var itemsObtainable = true
+	try { itemsObtainable = Java.loadClass('com.SaintAlfonzo.creativeoxidation.OxidationConfig').stagedItemsObtainable() } catch (err) { }
+	if (itemsObtainable) stagedItems.filter(id => global.has(id)).forEach(id => {
 		// staged/<namespace>/<path>_<stage>: Create and Create Deco both have copper_bars
 		var name = id.replace(':', '/')
 		for (var s = 0; s < 3; s++) {
