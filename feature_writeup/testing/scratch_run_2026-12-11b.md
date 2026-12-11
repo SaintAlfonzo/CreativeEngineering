@@ -614,3 +614,24 @@ source); `config/debugify.json` (MC-214147 false) reaches every scratch server t
 | FAIL product | CSW-04, CSW-40, CSW-67 (Hearth lit=false, no Warmth or Frigidness), CSW-88 (Freezing when warm) |
 | BATCH-FAULT | SQ-TPF-13 (peaceful boot; BF-FIX, rerun in r1211w3db) |
 | INCONCLUSIVE | CR-119 (0 sugar cane anywhere this boot) |
+
+### 14.4 Backlog drive r1211w3db (stopped for the owner's wrap-up)
+
+- 17:20 orchestrator relayed the owner's wrap-up: `drive/STOP` written; the drive ended at the step boundary 17:25
+  after 3 of 11 steps (`stopped, resumable`: `qrun.py drive resume r1211w3db`). All three steps had finished; no step
+  was cut, so nothing is judged from a partial step. No JVM of this run left up.
+- Not judged further (wrap-up): SQ-NP-01 FAIL (timeout 20 s waiting for bot np5 in the Nether; look open), SQ-MS-01
+  FAIL (/dumpall prints no /dumpspawns and no `[dumpspawns]` export line: likely a stale row), SQ-MS-02 HARNESS
+  (shell exit 1 on the MS-09 change list; look open).
+
+| Result | IDs |
+|---|---|
+| PASS | SQ-TPF-13 (rerun after BF-FIX; skeleton in leather stays a skeleton with MC-214147 off) |
+| FAIL (unjudged) | SQ-NP-01, SQ-MS-01 |
+| HARNESS | SQ-MS-02 |
+
+Backlog ids not run (steps 4 to 11 of `perf/runs/r1211w3db/plan_all.json`): SQ-SALT2-06 (row fixed: @code path,
+forceload), SQ-CDFW-10, SQ-CDJ-05, SQ-CDJ-09, SQ-CDJ-12, SQ-DDP-07, SQ-MDP-17, SQ-VTD8-01, SQ-VTD8-02, SQ-VTD8-03,
+SQ-DDP-01, SQ-DDP-02, SQ-DF-01, SQ-NW-01, SQ-NW-05, SQ-WG-01, SQ-WGE-02a, SQ-WGE-03a, SQ-WGE-05a, SQ-EF-05, SQ-EF-08.
+Not taken from the backlog (after these 24): the rest of `perf/runs/r1211w3db/backlog/plan.json` (149 ids).
+- 17:30 TODO logs: temperature #37, gameplay/tnt-and-portal #4, mobs/spawns #1. RUNNER.md released.
