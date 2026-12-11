@@ -122,11 +122,14 @@ sleep 2
 > gamemode survival
 > effect clear @s
 > item replace entity @s weapon.mainhand with canned_goods:canned_beef 2
-repeat 6
-> effect give @s minecraft:hunger 3 255
-sleep 3
+> effect give @s minecraft:hunger 5 255
+do {"wait": 105}
 > effect clear @s
+repeat 6
 do {"eat": true}
+> effect give @s minecraft:hunger 2 255
+do {"wait": 45}
+> effect clear @s
 end
 > clear @s canned_goods:crushed_empty_can 0
 > clear @s canned_goods:empty_can 0
@@ -137,8 +140,8 @@ waitlog \[creativecommon\] creativedelight-common\.toml reloaded 30
 do {"tooltip_text": "canned_goods:canned_beef", "reject": "Servings"}
 > clear @s
 > item replace entity @s weapon.mainhand with canned_goods:canned_beef 1
-> effect give @s minecraft:hunger 3 255
-sleep 3
+> effect give @s minecraft:hunger 5 255
+do {"wait": 105}
 > effect clear @s
 do {"eat": true}
 > clear @s canned_goods:empty_can 0
@@ -318,46 +321,108 @@ do {"use": true}
 do {"screen_info": true}
 shot dictionary_before
 do {"screen": "close"}
+> gamemode survival
+> effect give @s minecraft:hunger 5 255
+do {"wait": 105}
+> effect clear @s
 > item replace entity @s weapon.mainhand with minecraft:apple
 do {"eat": true}
+> effect give @s minecraft:hunger 2 255
+do {"wait": 45}
+> effect clear @s
 > item replace entity @s weapon.mainhand with minecraft:bread
 do {"eat": true}
+> effect give @s minecraft:hunger 2 255
+do {"wait": 45}
+> effect clear @s
 > item replace entity @s weapon.mainhand with minecraft:baked_potato
 do {"eat": true}
+> effect give @s minecraft:hunger 2 255
+do {"wait": 45}
+> effect clear @s
 > item replace entity @s weapon.mainhand with minecraft:cooked_beef
 do {"eat": true}
+> effect give @s minecraft:hunger 2 255
+do {"wait": 45}
+> effect clear @s
 > item replace entity @s weapon.mainhand with minecraft:cooked_porkchop
 do {"eat": true}
+> effect give @s minecraft:hunger 2 255
+do {"wait": 45}
+> effect clear @s
 > item replace entity @s weapon.mainhand with minecraft:cooked_chicken
 do {"eat": true}
+> effect give @s minecraft:hunger 2 255
+do {"wait": 45}
+> effect clear @s
 > item replace entity @s weapon.mainhand with minecraft:cooked_mutton
 do {"eat": true}
+> effect give @s minecraft:hunger 2 255
+do {"wait": 45}
+> effect clear @s
 > item replace entity @s weapon.mainhand with minecraft:cooked_cod
 do {"eat": true}
+> effect give @s minecraft:hunger 2 255
+do {"wait": 45}
+> effect clear @s
 > item replace entity @s weapon.mainhand with minecraft:cooked_salmon
 do {"eat": true}
+> effect give @s minecraft:hunger 2 255
+do {"wait": 45}
+> effect clear @s
 > item replace entity @s weapon.mainhand with minecraft:cookie
 do {"eat": true}
+> effect give @s minecraft:hunger 2 255
+do {"wait": 45}
+> effect clear @s
 > item replace entity @s weapon.mainhand with minecraft:melon_slice
 do {"eat": true}
+> effect give @s minecraft:hunger 2 255
+do {"wait": 45}
+> effect clear @s
 > item replace entity @s weapon.mainhand with minecraft:sweet_berries
 do {"eat": true}
+> effect give @s minecraft:hunger 2 255
+do {"wait": 45}
+> effect clear @s
 > item replace entity @s weapon.mainhand with minecraft:carrot
 do {"eat": true}
+> effect give @s minecraft:hunger 2 255
+do {"wait": 45}
+> effect clear @s
 > item replace entity @s weapon.mainhand with minecraft:golden_carrot
 do {"eat": true}
+> effect give @s minecraft:hunger 2 255
+do {"wait": 45}
+> effect clear @s
 > item replace entity @s weapon.mainhand with minecraft:pumpkin_pie
 do {"eat": true}
+> effect give @s minecraft:hunger 2 255
+do {"wait": 45}
+> effect clear @s
 > item replace entity @s weapon.mainhand with minecraft:mushroom_stew
 do {"eat": true}
+> effect give @s minecraft:hunger 2 255
+do {"wait": 45}
+> effect clear @s
 > item replace entity @s weapon.mainhand with minecraft:beetroot
 do {"eat": true}
+> effect give @s minecraft:hunger 2 255
+do {"wait": 45}
+> effect clear @s
 > item replace entity @s weapon.mainhand with minecraft:beetroot_soup
 do {"eat": true}
+> effect give @s minecraft:hunger 2 255
+do {"wait": 45}
+> effect clear @s
 > item replace entity @s weapon.mainhand with minecraft:dried_kelp
 do {"eat": true}
+> effect give @s minecraft:hunger 2 255
+do {"wait": 45}
+> effect clear @s
 > item replace entity @s weapon.mainhand with minecraft:rabbit_stew
 do {"eat": true}
+> gamemode creative
 > attribute @s minecraft:generic.max_health get
 expect CMD /attribute @s minecraft:generic\.max_health get -> 20
 reject \[CHAT\].*(food|Food|tasted|milestone|heart)

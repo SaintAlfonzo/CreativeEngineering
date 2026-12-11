@@ -29,7 +29,8 @@ sleep 2
 > fill 4000 101 4000 4031 106 4031 minecraft:air
 > setblock 4004 101 4004 framedblocks:framed_flower_pot
 > item replace entity @s weapon.mainhand with minecraft:poppy
-do {"look": {"from": "4004 102.62 4006", "at": "4004 101 4004"}}
+# r1211w3: the old aim ("at" the block corner 4004 101 4004) passed over the pot (target read the stone at 4004 100 4003); the pot is 6/16 high and centered, so aim at its top face from 0.8 blocks away
+do {"look": {"from": "4004.5 102.62 4005.3", "at": "4004.5 101.2 4004.5"}}
 do {"wait": "chunks"}
 do {"target": true, "expect": "framedblocks:framed_flower_pot"}
 do {"use": true}

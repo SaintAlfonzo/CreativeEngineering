@@ -53,6 +53,10 @@ look CSW-01: rows/CSW-01.shell.txt: every coldsweat toml line `missing=0` and no
 @fails TempScale (edges, celsiusAt0 / celsiusAt100, format), TempCurves.overworld, Creative Calendar season type of plains (SeasonTypes); a time share at noon = flatTicks
 @from CSW-17
 pace 0.5
+# r1211w3: plains is temperate now (temperature #39 / #60); its snow line region (snowRegion, from y48) lowers the winter value and adds a -3 offset from y48, so the row switches the region off to read the plain season values; reset at the end
+shell python3 "$INST/tools/scratch_query/qrun.py" toml config/creativeelements-common.toml temperature.season snowRegion false
+> cdevreload elements
+waitlog \[cdevreload\] elements: 30
 > forceload add 16544 16000 16559 16015
 > gamerule doDaylightCycle false
 > gamerule doWeatherCycle false
@@ -66,6 +70,9 @@ waitlog World \S+ \w+ \| .* at 16551 64 16007: 30
 expect World 50\.0 comfortable \| 0 \| 20\S*C \| 68\S*F \| 293\.2 K at 16551 64 16007: surface$
 expect \b(temperate|seasonless) \(minecraft:plains, mid_spring\) base 50\.0, height [+-]0\.0, weather [+-]0\.0, time [+-]0\.0; surface y
 > forceload remove 16544 16000 16559 16015
+shell python3 "$INST/tools/scratch_query/qrun.py" toml config/creativeelements-common.toml temperature.season snowRegion true
+> cdevreload elements
+waitlog \[cdevreload\] elements: 30
 reject Unknown or incomplete command|Incorrect argument for command|That position is not loaded
 
 ## CSW-19 | Weather on the plains: rain -15 (35), thunder -30 (20), under a roof 0
@@ -75,6 +82,10 @@ reject Unknown or incomplete command|Incorrect argument for command|That positio
 @fails TempCurves weather rules (rain / thunderCold and their floors), canSeeSky; a zero share in rain = getRainLevel not yet up (fade) or precipitation read as none (SeasonTypes.precipitationAt)
 @from CSW-19
 pace 0.5
+# r1211w3: plains is temperate now (temperature #39 / #60); its snow line region (snowRegion, from y48) lowers the winter value and adds a -3 offset from y48, so the row switches the region off to read the plain season values; reset at the end
+shell python3 "$INST/tools/scratch_query/qrun.py" toml config/creativeelements-common.toml temperature.season snowRegion false
+> cdevreload elements
+waitlog \[cdevreload\] elements: 30
 > forceload add 16608 16000 16623 16015
 > gamerule doDaylightCycle false
 > gamerule doWeatherCycle false
@@ -100,6 +111,9 @@ expect World 50\.0 comfortable \| .* at 16615 64 16007: surface$
 > setblock 16615 66 16007 minecraft:air
 > weather clear
 > forceload remove 16608 16000 16623 16015
+shell python3 "$INST/tools/scratch_query/qrun.py" toml config/creativeelements-common.toml temperature.season snowRegion true
+> cdevreload elements
+waitlog \[cdevreload\] elements: 30
 reject Unknown or incomplete command|Incorrect argument for command|That position is not loaded
 
 ## CSW-20 | Time of day: noon 0, midnight -15, 12000 about -7.5; under a roof or below y48 -> 0
@@ -109,6 +123,10 @@ reject Unknown or incomplete command|Incorrect argument for command|That positio
 @fails TempCurves time curve (night, flatTicks, timeMinY 48), canSeeSky
 @from CSW-20
 pace 0.5
+# r1211w3: plains is temperate now (temperature #39 / #60); its snow line region (snowRegion, from y48) lowers the winter value and adds a -3 offset from y48, so the row switches the region off to read the plain season values; reset at the end
+shell python3 "$INST/tools/scratch_query/qrun.py" toml config/creativeelements-common.toml temperature.season snowRegion false
+> cdevreload elements
+waitlog \[cdevreload\] elements: 30
 > forceload add 16640 16000 16655 16015
 > gamerule doDaylightCycle false
 > gamerule doWeatherCycle false
@@ -136,6 +154,9 @@ expect World 50\.0 comfortable \| .* at 16649 40 16007
 expect World 50\.0 comfortable \| .* at 16645 64 16007
 > setblock 16645 66 16007 minecraft:air
 > forceload remove 16640 16000 16655 16015
+shell python3 "$INST/tools/scratch_query/qrun.py" toml config/creativeelements-common.toml temperature.season snowRegion true
+> cdevreload elements
+waitlog \[cdevreload\] elements: 30
 reject Unknown or incomplete command|Incorrect argument for command|That position is not loaded
 
 ## CSW-21 | Height snow on the plains: winter snow from about y128, spring only from about y277
@@ -145,6 +166,10 @@ reject Unknown or incomplete command|Incorrect argument for command|That positio
 @fails WorldTemperature.heightSnows / SeasonTypes.precipitationAt (Creative Calendar mixins), TempParams heightTemperate; snow on both = the old snow line still active
 @from CSW-21
 pace 0.5
+# r1211w3: plains is temperate now (temperature #39 / #60); its snow line region (snowRegion, from y48) lowers the winter value and adds a -3 offset from y48, so the row switches the region off to read the plain season values; reset at the end
+shell python3 "$INST/tools/scratch_query/qrun.py" toml config/creativeelements-common.toml temperature.season snowRegion false
+> cdevreload elements
+waitlog \[cdevreload\] elements: 30
 > forceload add 16672 16000 16687 16015
 > gamerule doDaylightCycle false
 > gamerule doWeatherCycle false
@@ -185,6 +210,9 @@ look CSW-21: the four count lines in order are 0, >0 (winter: y112, y150), 0, >0
 > gamerule doWeatherCycle true
 > pbot remove c21
 > forceload remove 16672 16000 16687 16015
+shell python3 "$INST/tools/scratch_query/qrun.py" toml config/creativeelements-common.toml temperature.season snowRegion true
+> cdevreload elements
+waitlog \[cdevreload\] elements: 30
 reject Unknown or incomplete command|Incorrect argument for command|That position is not loaded
 
 ## CSW-06 | Wetness: rain on the plains wets a bot (up to half); where it snows (winter, y150) it stays dry
@@ -266,7 +294,8 @@ pace 0.5
 > weather clear
 > season set MID_WINTER
 > time set midnight
-shell python3 "$INST/tools/scratch_query/qrun.py" toml config/creativeelements-common.toml temperature.climate seasonless 32.5
+# r1211w3: plains is temperate now (temperature #39 / #60); its snow line region (snowRegion, from y48) lowers the winter value and adds a -3 offset from y48, so the row switches the region off to read the plain season values; reset at the end
+shell python3 "$INST/tools/scratch_query/qrun.py" toml config/creativeelements-common.toml temperature.season snowRegion false
 > cdevreload elements
 waitlog \[cdevreload\] elements: 30
 > fill 16354 62 16002 16364 62 16012 minecraft:stone
@@ -294,7 +323,7 @@ expect verb=sleep type=minecraft:player \S+ sleeping=true refused=no
 look CSW-11: after the second sleep the night skips the creative_calendar.md way (single sleeper); the bot gets up by itself
 > cdevtest wake c11
 > pbot remove c11
-shell python3 "$INST/tools/scratch_query/qrun.py" toml config/creativeelements-common.toml temperature.climate seasonless 50.0
+shell python3 "$INST/tools/scratch_query/qrun.py" toml config/creativeelements-common.toml temperature.season snowRegion true
 > cdevreload elements
 waitlog \[cdevreload\] elements: 30
 > forceload remove 16352 16000 16367 16015
@@ -488,7 +517,8 @@ pace 0.5
 > weather clear
 > season set MID_WINTER
 > time set noon
-shell python3 "$INST/tools/scratch_query/qrun.py" toml config/creativeelements-common.toml temperature.climate seasonless 32.5
+# r1211w3: plains is temperate now (temperature #39 / #60); its snow line region (snowRegion, from y48) lowers the winter value and adds a -3 offset from y48, so the row switches the region off to read the plain season values; reset at the end
+shell python3 "$INST/tools/scratch_query/qrun.py" toml config/creativeelements-common.toml temperature.season snowRegion false
 > cdevreload elements
 waitlog \[cdevreload\] elements: 30
 > fill 16866 62 16002 16876 62 16012 minecraft:stone
@@ -509,7 +539,7 @@ expect Body (2[5-9]|3\d)\.\d chilly \|
 expect name=c27 .*\bfood=1\d sat=
 > gamerule naturalRegeneration true
 > pbot remove c27
-shell python3 "$INST/tools/scratch_query/qrun.py" toml config/creativeelements-common.toml temperature.climate seasonless 50.0
+shell python3 "$INST/tools/scratch_query/qrun.py" toml config/creativeelements-common.toml temperature.season snowRegion true
 > cdevreload elements
 waitlog \[cdevreload\] elements: 30
 > forceload remove 16864 16000 16879 16015
@@ -601,6 +631,10 @@ reject Unknown or incomplete command|Incorrect argument for command|That positio
 @fails BlockHeat / HeatRules source values and falloff, Surroundings.of; all equal = sources not read (BlockHeat cache)
 @from CSW-47
 pace 0.5
+# r1211w3: plains is temperate now (temperature #39 / #60); its snow line region (snowRegion, from y48) lowers the winter value and adds a -3 offset from y48, so the row switches the region off to read the plain season values; reset at the end
+shell python3 "$INST/tools/scratch_query/qrun.py" toml config/creativeelements-common.toml temperature.season snowRegion false
+> cdevreload elements
+waitlog \[cdevreload\] elements: 30
 > forceload add 17504 16000 17519 16015
 > gamerule doDaylightCycle false
 > gamerule doWeatherCycle false
@@ -657,6 +691,9 @@ look CSW-47: values after each mark: start about 32.5; at1 > at3 > start; at6 ab
 > pbot remove c47
 > fill 17504 62 16000 17519 70 16015 minecraft:air
 > forceload remove 17504 16000 17519 16015
+shell python3 "$INST/tools/scratch_query/qrun.py" toml config/creativeelements-common.toml temperature.season snowRegion true
+> cdevreload elements
+waitlog \[cdevreload\] elements: 30
 reject Unknown or incomplete command|Incorrect argument for command|That position is not loaded
 
 ## CSW-49 | Lava, soul fire, sticky: lava with Fire Resistance hot at once then burning; soul fire never ignites and cools to warm; honey leaves Sticky
@@ -869,7 +906,8 @@ pace 0.5
 > weather clear
 > season set MID_WINTER
 > time set midnight
-shell python3 "$INST/tools/scratch_query/qrun.py" toml config/creativeelements-common.toml temperature.climate seasonless 32.5
+# r1211w3: plains is temperate now (temperature #39 / #60); its snow line region (snowRegion, from y48) lowers the winter value and adds a -3 offset from y48, so the row switches the region off to read the plain season values; reset at the end
+shell python3 "$INST/tools/scratch_query/qrun.py" toml config/creativeelements-common.toml temperature.season snowRegion false
 > cdevreload elements
 waitlog \[cdevreload\] elements: 30
 > fill 17344 62 16000 17359 62 16015 minecraft:stone
@@ -927,7 +965,7 @@ expect name=c42c effects=\S*creativeelements:spicy:0:
 > pbot remove c42b
 > pbot remove c42c
 > fill 17344 62 16000 17359 70 16015 minecraft:air
-shell python3 "$INST/tools/scratch_query/qrun.py" toml config/creativeelements-common.toml temperature.climate seasonless 50.0
+shell python3 "$INST/tools/scratch_query/qrun.py" toml config/creativeelements-common.toml temperature.season snowRegion true
 > cdevreload elements
 waitlog \[cdevreload\] elements: 30
 > forceload remove 17344 16000 17359 16015
@@ -969,7 +1007,7 @@ reject Unknown or incomplete command|Incorrect argument for command|That positio
 
 ## CSW-04 | Hearth: fueled Hearth with Smokestack in a closed room in the cold gives Warmth inside only
 @group A
-@commands winter midnight, climate seasonless 17.5 (plains has no season type; the toml value is reset at the end) (cold); a closed 7x7x4 stone room with `cold_sweat:hearth_bottom` / `hearth_top` / `cold_sweat:smokestack` through the roof, a hopper of coal feeding the Hearth; bot c04 inside, bot c04b outside; tickwarp 1500; effects; `cdevtest be` of the Hearth
+@commands winter midnight, temperate winter value 17.5 with `snowRegion false` (plains is temperate; both toml values are reset at the end) (cold); a closed 7x7x4 stone room with `cold_sweat:hearth_bottom` / `hearth_top` / `cold_sweat:smokestack` through the roof, a hopper of coal feeding the Hearth; bot c04 inside, bot c04b outside; tickwarp 1500; effects; `cdevtest be` of the Hearth
 @pass Hearth BE shows fuel; c04 has `cold_sweat:warmth`, c04b has none. Potion in the Hearth: refused since temperature #18 (CSW-40); LOOK: be NBT
 @fails Cold Sweat Hearth (spread needs a sealed room, smokestack), the pack's HearthFuel audit; no fuel = hopper insertion not taken (try a right click with coal: `cdevtest use ... as=c04 held=minecraft:coal`)
 @from CSW-04
@@ -981,7 +1019,8 @@ pace 0.5
 > weather clear
 > season set MID_WINTER
 > time set midnight
-shell python3 "$INST/tools/scratch_query/qrun.py" toml config/creativeelements-common.toml temperature.climate seasonless 17.5
+# r1211w3: plains is temperate now (temperature #39 / #60); its snow line region (snowRegion, from y48) lowers the winter value and adds a -3 offset from y48, so the row switches the region off to read the plain season values; reset at the end
+shell python3 "$INST/tools/scratch_query/qrun.py" toml config/creativeelements-common.toml temperature.climate temperate "[50.0, 50.0, 50.0, 67.5, 67.5, 67.5, 50.0, 50.0, 50.0, 17.5, 17.5, 17.5]" && python3 "$INST/tools/scratch_query/qrun.py" toml config/creativeelements-common.toml temperature.season snowRegion false
 > cdevreload elements
 waitlog \[cdevreload\] elements: 30
 > fill 16128 61 16000 16143 70 16015 minecraft:air
@@ -1011,7 +1050,7 @@ look CSW-04: the be line shows fuel above 0
 > pbot remove c04
 > pbot remove c04b
 > fill 16128 61 16000 16143 70 16015 minecraft:air
-shell python3 "$INST/tools/scratch_query/qrun.py" toml config/creativeelements-common.toml temperature.climate seasonless 50.0
+shell python3 "$INST/tools/scratch_query/qrun.py" toml config/creativeelements-common.toml temperature.climate temperate "[50.0, 50.0, 50.0, 67.5, 67.5, 67.5, 50.0, 50.0, 50.0, 32.5, 32.5, 32.5]" && python3 "$INST/tools/scratch_query/qrun.py" toml config/creativeelements-common.toml temperature.season snowRegion true
 > cdevreload elements
 waitlog \[cdevreload\] elements: 30
 > forceload remove 16128 16000 16143 16015
@@ -1032,7 +1071,8 @@ pace 0.5
 > weather clear
 > season set MID_WINTER
 > time set midnight
-shell python3 "$INST/tools/scratch_query/qrun.py" toml config/creativeelements-common.toml temperature.climate seasonless 17.5
+# r1211w3: plains is temperate now (temperature #39 / #60); its snow line region (snowRegion, from y48) lowers the winter value and adds a -3 offset from y48, so the row switches the region off to read the plain season values; reset at the end
+shell python3 "$INST/tools/scratch_query/qrun.py" toml config/creativeelements-common.toml temperature.climate temperate "[50.0, 50.0, 50.0, 67.5, 67.5, 67.5, 50.0, 50.0, 50.0, 17.5, 17.5, 17.5]" && python3 "$INST/tools/scratch_query/qrun.py" toml config/creativeelements-common.toml temperature.season snowRegion false
 > cdevreload elements
 waitlog \[cdevreload\] elements: 30
 > fill 17280 61 16000 17295 70 16015 minecraft:air
@@ -1057,7 +1097,7 @@ waitlog verb=tickwarp end=done ticks=1500 300
 > cdevtest be 17286 63 16006
 > fill 17280 61 16000 17295 70 16015 minecraft:air
 > season set MID_SUMMER
-shell python3 "$INST/tools/scratch_query/qrun.py" toml config/creativeelements-common.toml temperature.climate seasonless 67.5
+> say CSW40 summer: the temperate summer value is 67.5 as it is
 > cdevreload elements
 waitlog \[cdevreload\] elements: 30
 > time set noon
@@ -1077,7 +1117,7 @@ look CSW-40: c40 target (2nd value) above its world value (1st) and at most 50; 
 > pbot remove c40
 > pbot remove c40b
 > fill 17280 61 16000 17295 70 16015 minecraft:air
-shell python3 "$INST/tools/scratch_query/qrun.py" toml config/creativeelements-common.toml temperature.climate seasonless 50.0
+shell python3 "$INST/tools/scratch_query/qrun.py" toml config/creativeelements-common.toml temperature.climate temperate "[50.0, 50.0, 50.0, 67.5, 67.5, 67.5, 50.0, 50.0, 50.0, 32.5, 32.5, 32.5]" && python3 "$INST/tools/scratch_query/qrun.py" toml config/creativeelements-common.toml temperature.season snowRegion true
 > cdevreload elements
 waitlog \[cdevreload\] elements: 30
 > forceload remove 17280 16000 17295 16015
@@ -2012,7 +2052,7 @@ reject Unknown or incomplete command|Incorrect argument for command|That positio
 
 ## CSW-61 | Water below ice: in a snowy plains winter a pond with surface ice freezes downward; a lit campfire beside the water keeps it liquid
 @group B fresh normal world (snowy plains)
-@commands snowy plains target, mid winter, `gamerule randomTickSpeed 300`, a bot by it; two stone basins 5x5x4 of water at y 120 with an ice top, the second with a lit campfire set into its wall at water level; tickwarp 3600; ice counts in the layer under the top
+@commands snowy plains target, mid winter, `gamerule randomTickSpeed 300`, a bot by it; the surface y read first (r1211w2b: fixed y119 sat inside the mountain, `cave` 67.5), two stone basins 5x5x4 of water on a platform from the surface y up (SY+2 to SY+5, ice top SY+6), the second with a lit campfire set into its wall at water level; tickwarp 3600; ice counts in the layer under the top
 @pass basin 1: ice in the layer under the top (above 0); basin 2: fewer than basin 1 near the campfire (LOOK). Ocean ice never growing down: CSW-63 / CSW-08
 @fails Freezing / FreezeRules (water under ice), BlockHeat campfire source; none at all = random ticks not reaching the basin (bot within range)
 @target minecraft:frozen_peaks biome
@@ -2025,22 +2065,24 @@ pace 0.5
 > time set midnight
 > forceload add {TX-12} {TZ-12} {TX+12} {TZ+12}
 sleep 3
-> fill {TX-10} 115 {TZ-10} {TX+10} 120 {TZ+10} minecraft:stone
-> fill {TX-8} 116 {TZ-8} {TX-4} 119 {TZ-4} minecraft:water
-> fill {TX-8} 120 {TZ-8} {TX-4} 120 {TZ-4} minecraft:ice
-> fill {TX+4} 116 {TZ+4} {TX+8} 119 {TZ+8} minecraft:water
-> fill {TX+4} 120 {TZ+4} {TX+8} 120 {TZ+8} minecraft:ice
-> setblock {TX+3} 119 {TZ+6} minecraft:campfire[lit=true]
-> fill {TX-10} 121 {TZ-10} {TX+10} 125 {TZ+10} minecraft:air
-> pbot spawn c61 {TX}.5 121 {TZ}.5 minecraft:overworld creative
+> elementstemp {TX} 300 {TZ}
+capture SY surface y(-?\d+), underground below
+> fill {TX-10} {SY+1} {TZ-10} {TX+10} {SY+6} {TZ+10} minecraft:stone
+> fill {TX-8} {SY+2} {TZ-8} {TX-4} {SY+5} {TZ-4} minecraft:water
+> fill {TX-8} {SY+6} {TZ-8} {TX-4} {SY+6} {TZ-4} minecraft:ice
+> fill {TX+4} {SY+2} {TZ+4} {TX+8} {SY+5} {TZ+8} minecraft:water
+> fill {TX+4} {SY+6} {TZ+4} {TX+8} {SY+6} {TZ+8} minecraft:ice
+> setblock {TX+3} {SY+5} {TZ+6} minecraft:campfire[lit=true]
+> fill {TX-10} {SY+7} {TZ-10} {TX+10} {SY+11} {TZ+10} minecraft:air
+> pbot spawn c61 {TX}.5 {SY+7} {TZ}.5 minecraft:overworld creative
 > gamerule randomTickSpeed 300
-> elementstemp {TX-6} 119 {TZ-6}
-> elementstemp {TX+6} 119 {TZ+6}
+> elementstemp {TX-6} {SY+5} {TZ-6}
+> elementstemp {TX+6} {SY+5} {TZ+6}
 > cdevtest tickwarp 3600
 waitlog verb=tickwarp end=done ticks=3600 1800
 > gamerule randomTickSpeed 3
-> cdevtest count {TX-8} 119 {TZ-8} {TX-4} 119 {TZ-4} minecraft:ice
-> cdevtest count {TX+4} 119 {TZ+4} {TX+8} 119 {TZ+8} minecraft:ice
+> cdevtest count {TX-8} {SY+5} {TZ-8} {TX-4} {SY+5} {TZ-4} minecraft:ice
+> cdevtest count {TX+4} {SY+5} {TZ+4} {TX+8} {SY+5} {TZ+8} minecraft:ice
 expect verb=count block=minecraft:ice n=[1-9]
 look CSW-61: second count (campfire basin) below the first, the cells next to the campfire still water
 > pbot remove c61
@@ -2299,7 +2341,9 @@ waitlog verb=tickwarp end=done ticks=400 300
 > tp @e[tag=c56m] {TX-2}.5 141 {TZ}.5
 > summon minecraft:pillager {TX+1}.5 141 {TZ}.5 {Tags:["c56","c56p"],PersistenceRequired:1b,NoAI:1b}
 > summon minecraft:witch {TX+2}.5 141 {TZ}.5 {Tags:["c56","c56w"],PersistenceRequired:1b,NoAI:1b}
-sleep 1
+# r1211w3 fix: MobTemperature.init runs at a mob's FIRST reading and re-dresses raiders in cold gear and resets acclimation (r1211w2b: strip before the first reading was undone, pillager acclimation -10, full health): warp 200 ticks so both have had their first reading, then strip and reset
+> cdevtest tickwarp 200
+waitlog verb=tickwarp end=done ticks=200 300
 > data modify entity @e[tag=c56p,limit=1] ForgeData."creativeelements:acclimation" set value 0d
 > data modify entity @e[tag=c56w,limit=1] ForgeData."creativeelements:acclimation" set value 0d
 # temperature #80: raiders summoned in a cold biome wear leather (freeze immune): strip it so the frost damage can land
@@ -2310,6 +2354,7 @@ waitlog verb=tickwarp end=done ticks=1200 600
 > cdevtest entities {TX} 80 {TZ} 48 type=#zq:villagers nbt
 # r1206cs6: pillager and witch stayed at full health with no explanation in the log: read the pad temperature and their acclimation
 > elementstemp {TX} 142 {TZ}
+> data get entity @e[tag=c56p,limit=1] ArmorItems
 > data get entity @e[tag=c56p,limit=1] ForgeData
 > data get entity @e[tag=c56w,limit=1] ForgeData
 > data get entity @e[tag=c56m,limit=1] ActiveEffects

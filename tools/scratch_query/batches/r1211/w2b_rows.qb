@@ -75,8 +75,9 @@ expect verb=makes id=\S+ result=create:copper_nugget\*9 serializer=minecraft:cra
 > cdevtest uses create:copper_nugget
 expect verb=uses id=\S+ alone=true serializer=minecraft:crafting_shape(d|less)
 > cdevtest rdetail veridium_to_5_copper_nugget_by_iecrushing
-expect verb=rdetail id=\S*veridium\S* part=results value=.*create:copper_nugget
-expect verb=rdetail id=\S*veridium\S* serializer=create:compacting .*create:copper_nugget
+# r1211w3: rdetail prints `serializer=... result=... ingredients=...` (no part=/value=); the compacting recipe is a line of the `uses create:copper_nugget` output above
+expect verb=rdetail id=\S*veridium\S* serializer=immersiveengineering:crusher result=create:copper_nugget\*5
+expect verb=uses id=\S*veridium_compacting alone=true serializer=create:compacting
 > cdevtest tag item forge:nuggets/copper
 expect verb=tag kind=item tag=forge:nuggets/copper n=1 ids=create:copper_nugget(\s|$)
 

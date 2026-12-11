@@ -241,21 +241,19 @@ look CQ-CSW-77: jei_silk_recipes crafting page 6 string -> 2 silk (owner)
 
 ## CQ-CSW-66 | JEI: both hoglin hide -> leather ways (crafting 1 -> 2, knife cut 1 -> 4) (client half of CSW-66)
 @group client
-@commands JEI uses of Cold Sweat's and Nether's Delight's hoglin hide; shots
+@commands JEI uses of Nether's Delight's hoglin hide (the one the pack keeps; the Cold Sweat hide is hidden); shot
 @pass LOOK: a crafting page hide -> 2 leather and a cutting board page hide -> 4 leather with a knife, on the hide the pack keeps (the other one hidden). The drop halves are server rows
 @fails kubejs server recipes for hoglin hide (temperature #40), the removed or hidden hide
 @from CSW-66
 do {"macro": "clean_shot"}
 do {"wait": "jei"}
-do {"screen": "jei_uses:cold_sweat:hoglin_hide", "allow_fail": true}
-do {"wait": 20}
-shot jei_uses_cs_hoglin_hide
+# r1211w3: only Nether's Delight's hide is kept (the Cold Sweat one is hidden; its uses screen timed out in r1211w2b)
 do {"screen": "jei_uses:nethersdelight:hoglin_hide", "allow_fail": true}
 do {"wait": 20}
 shot jei_uses_nd_hoglin_hide
 do {"screen": "close", "allow_fail": true}
 do {"macro": "clean_shot_end"}
-look CQ-CSW-66: one of the two shots shows both leather ways (owner)
+look CQ-CSW-66: jei_uses_nd_hoglin_hide shows both leather ways, crafting hide -> 2 and knife cut hide -> 4 (owner)
 
 ## CQ-CSW-80 | Spicy food: eating gives Spicy (30 s) and Heat Immunity (3 min) together; the tooltip line (client half of CSW-80)
 @group client
@@ -312,7 +310,7 @@ do {"tooltip_text": "vinery:oak_wine_rack_small", "expect": "takes time to affec
 ## CQ-CSW-96 | Witch hats: JEI lists four with smithing recipes; tooltips 10% and 25% less magic damage, armor 2; the pointed hat on an armor stand (client half of CSW-96)
 @group client
 @commands JEI search "Witch Hat"; JEI recipes of the gold hat; tooltip text of the four hats; four armor stands wearing them, shot
-@pass READ: jei_search lists creativeelements:apprentice_witch_hat (n 4 or more); apprentice `10% less magic damage`, gold, amethyst, diamond `25% less magic damage`; each `\+2 Armor`. LOOK: smithing recipes (apprentice hat + gold ingot, amethyst shard, diamond), no crafting page; Witch Mobility's pointed hat in each color on the stands
+@pass READ: jei_search lists creativeelements:apprentice_witch_hat (n 4 or more); apprentice `10% less magic damage`, gold, amethyst, diamond `25% less magic damage`; LOOK: `+2 Armor` on the apprentice hat tooltip shot (attribute lines are placeholders in the text); smithing recipes (apprentice hat + gold ingot, amethyst shard, diamond), no crafting page; Witch Mobility's pointed hat in each color on the stands
 @fails creativeelements witch hat items (temperature #81), lang tooltip.creativeelements.witch_hat.magic, server smithing recipes
 @from CSW-96
 do {"macro": "clean_shot"}
@@ -320,8 +318,10 @@ do {"tooltip_text": "creativeelements:apprentice_witch_hat", "expect": "10% less
 do {"tooltip_text": "creativeelements:gold_witch_hat", "expect": "25% less magic damage"}
 do {"tooltip_text": "creativeelements:amethyst_witch_hat", "expect": "25% less magic damage"}
 do {"tooltip_text": "creativeelements:diamond_witch_hat", "expect": "25% less magic damage"}
-do {"tooltip_text": "creativeelements:apprentice_witch_hat", "expect": "\\+2 Armor"}
-do {"tooltip_text": "creativeelements:diamond_witch_hat", "expect": "\\+2 Armor"}
+# r1211w3: attribute lines are `[AttributeComponent]` placeholders in the captured text (gotchas): the +2 Armor line is read by shot, the value by CSW-96's server `attrs`
+do {"tooltip": "creativeelements:apprentice_witch_hat"}
+shot tooltip_apprentice_hat
+do {"screen": "close", "allow_fail": true}
 do {"wait": "jei"}
 do {"screen": "inventory"}
 do {"wait": 10}
@@ -347,17 +347,15 @@ shot hats_on_stands
 do {"cmd": "kill @e[type=minecraft:armor_stand,x=958,y=99,z=0,dx=10,dy=6,dz=10]", "allow_fail": true}
 > fill 958 99 0 968 104 10 minecraft:air
 do {"macro": "clean_shot_end"}
-look CQ-CSW-96: jei_gold_hat_recipe is a smithing page; hats_on_stands shows the pointed hat in four colors (owner)
+look CQ-CSW-96: tooltip_apprentice_hat shows +2 Armor; jei_gold_hat_recipe is a smithing page; hats_on_stands shows the pointed hat in four colors (owner)
 
 ## CQ-CSW-97 | Pack icicle weapon: JEI "icicle" shows Immersive Weathering's Icicle and no Sharp Icicle; 3.5 damage, 2 speed; a given Sharp Icicle becomes the Icicle (client half of CSW-97)
 @group client
 @commands JEI search "icicle"; tooltip text of the Icicle; give frostbittenbackport:sharp_icicle, held read
-@pass READ: jei_search "icicle" lists immersive_weathering:icicle and no frostbittenbackport:sharp_icicle; tooltip `3.5 Attack Damage` and `2 Attack Speed`; held main `immersive_weathering:icicle` after the give. LOOK: durability bar after the first hit (by hand). Frostbitten and stray halves are server rows
+@pass READ: jei_search "icicle" lists immersive_weathering:icicle and no frostbittenbackport:sharp_icicle; held main `immersive_weathering:icicle` after the give. LOOK: tooltip_icicle shows 3.5 Attack Damage and 2 Attack Speed (attribute lines are placeholders in the captured text, the values are CSW-97's server `attrs`); durability bar after the first hit (by hand). Frostbitten and stray halves are server rows
 @fails Creative Compat IwIcicleWeaponMixin (damage, speed, uses), swaps/sharp_icicle.json (swap), the Sharp Icicle hide (temperature #85)
 @from CSW-97
 do {"macro": "clean_shot"}
-do {"tooltip_text": "immersive_weathering:icicle", "expect": "3\\.5 Attack Damage"}
-do {"tooltip_text": "immersive_weathering:icicle", "expect": "\\b2 Attack Speed"}
 do {"wait": "jei"}
 do {"screen": "inventory"}
 do {"wait": 10}
