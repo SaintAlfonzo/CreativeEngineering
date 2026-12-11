@@ -48,6 +48,7 @@ public final class SrmSnowfall {
 		if (!level.isAreaLoaded(pos, 1)) return;
 		pos.move(Direction.DOWN);
 		BlockPos ground = pos.immutable();
+		BlockPos column = SrmHeldSnow.isHolder(level.getBlockState(ground)) ? ground.below() : ground;
 		Holder<Biome> holder = level.getBiome(ground);
 		Biome biome = holder.value();
 		if (biome.shouldFreeze(level, ground)) level.setBlockAndUpdate(ground, Blocks.ICE.defaultBlockState());
@@ -62,26 +63,33 @@ public final class SrmSnowfall {
 			SnowRealMagic.lookOn(level, ground.above());
 		}
 		if (!cold) return;
-		BlockPos above = ground.above();
+		// a snow-holding fence, gate, wall, slab or stairs blocks motion, so the heightmap stands on it: its column
+		// rests on the block under it (CS-39)
+		BlockPos above = column.above();
 		if (Melting.magmaBlocksFreezing(level, above)) return;
 		boolean storm = level.isThundering();
-		int pile = SnowPiles.layersOn(level, ground);
+		int pile = SnowPiles.layersOn(level, column);
 		int cap = storm ? SnowHeights.stormPeak(level, above) : SnowHeights.natural(level, holder, above);
 		if (pile >= cap) return;
-		BlockPos cell = nextCell(level, ground);
+		BlockPos cell = nextCell(level, column);
 		if (cell == null || level.getBrightness(LightLayer.BLOCK, cell) >= 10) return;
 		snownee.snow.Hooks.placeLayersOn(level, cell, 1, false,
 				new DirectionalPlaceContext(level, cell, Direction.DOWN, ItemStack.EMPTY, Direction.UP), false,
 				snownee.snow.SnowCommonConfig.placeSnowInBlockNaturally);
-		if (storm) blizzard(level, ground, random);
+		if (storm) blizzard(level, column, random);
 	}
 
-	/** Where the next layer of the column on {@code ground} goes: its top snow cell while below 8, else the cell above. */
+	/**
+	 * Where the next layer of the column on {@code ground} goes: its top snow cell while below 8 (a snow-holding block
+	 * while below its most, CS-39), else the cell above.
+	 */
 	static BlockPos nextCell(ServerLevel level, BlockPos ground) {
 		BlockPos top = SnowPiles.topCell(level, ground);
 		if (top == null) return ground.above();
 		BlockState s = level.getBlockState(top);
-		if (s.getValue(net.minecraft.world.level.block.SnowLayerBlock.LAYERS) < 8) return top;
+		if (SrmHeldSnow.isHolder(s)) {
+			if (SrmHeldSnow.layers(level, top, s) < SrmHeldSnow.max(s)) return top;
+		} else if (s.getValue(net.minecraft.world.level.block.SnowLayerBlock.LAYERS) < 8) return top;
 		BlockPos up = top.above();
 		return level.getBlockState(up).isAir() ? up : null;
 	}

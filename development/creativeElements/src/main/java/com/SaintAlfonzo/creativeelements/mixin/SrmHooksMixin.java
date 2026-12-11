@@ -3,12 +3,14 @@ package com.SaintAlfonzo.creativeelements.mixin;
 
 import com.SaintAlfonzo.creativecompat.compat.HookFaults;
 import com.SaintAlfonzo.creativeelements.compat.SnowRealMagic;
+import com.SaintAlfonzo.creativeelements.compat.SrmHeldSnow;
 import com.SaintAlfonzo.creativeelements.compat.StormSnow;
 import com.SaintAlfonzo.creativeelements.melting.Melting;
 import net.minecraft.core.BlockPos;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.util.RandomSource;
 import net.minecraft.world.item.context.BlockPlaceContext;
+import net.minecraft.world.level.BlockGetter;
 import net.minecraft.world.level.Level;
 import net.minecraft.world.level.block.state.BlockState;
 import org.spongepowered.asm.mixin.Mixin;
@@ -25,7 +27,10 @@ import org.spongepowered.asm.mixin.injection.callback.CallbackInfoReturnable;
  *       block's snowy look back on (R19). Onto a layer block that is not snow (a salt layer) it adds nothing: SRM would
  *       grow the salt with snow layers (bug B3). Snow no player placed (falling snow, storm piling) is refused
  *       within {@code [melting] fireRange} of magma ({@code mod-integration #15}); in a storm it stops at
- *       the storm peak and is recorded as storm snow ({@code compat.StormSnow}, {@code mod-integration #63}).</li>
+ *       the storm peak and is recorded as storm snow ({@code compat.StormSnow}, {@code mod-integration #63}). Onto a
+ *       snow-holding fence, gate, wall, slab or stairs the layers go into its count ({@code compat.SrmHeldSnow},
+ *       CS-39).</li>
+ *   <li>{@code canSnowSurvive}: snow lies on a snow-holding block whose snow reaches its top (CS-39).</li>
  *   <li>{@code randomTick} (SRM's replacement of every snow-layer block's random tick): only snow and SRM's snowy
  *       plant pile up in storms; a salt layer keeps its own rules (B3).</li>
  * </ul>
@@ -59,8 +64,24 @@ public abstract class SrmHooksMixin {
 				placing.set(placing.get() + 1);
 			}
 			SnowRealMagic.lookOn(level, pos);
+			// snow-holding fences, gates, walls, slabs, stairs take the layers into their count (CS-39)
+			Boolean held = SrmHeldSnow.place(level, pos, layers, canConvert);
+			if (held != null) {
+				creativeelements$stormRecord(level, pos, layers, fallingEffect, context, playSound, canConvert, cir);
+				cir.setReturnValue(held);
+			}
 		} catch (Throwable t) {
 			HookFaults.once("SrmHooksMixin#placeLayersOn", t);
+		}
+	}
+
+	@Inject(method = "canSnowSurvive", at = @At("HEAD"), cancellable = true, remap = false, require = 0)
+	private static void creativeelements$onFullHeld(BlockState state, BlockGetter level, BlockPos pos,
+													CallbackInfoReturnable<Boolean> cir) {
+		try {
+			if (SrmHeldSnow.fullBelow(level, pos)) cir.setReturnValue(true);
+		} catch (Throwable t) {
+			HookFaults.once("SrmHooksMixin#canSnowSurvive", t);
 		}
 	}
 

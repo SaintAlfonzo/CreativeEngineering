@@ -115,7 +115,7 @@ public final class StormSnow extends SavedData {
 	/** The block a column's snow rests on, from a cell of it or the free cell above it. */
 	static BlockPos ground(Level level, BlockPos pos) {
 		BlockPos.MutableBlockPos g = pos.below().mutable();
-		for (int i = 0; i < 64 && SnowPiles.isCell(level.getBlockState(g)); i++) g.move(0, -1, 0);
+		for (int i = 0; i < 64 && SnowPiles.isCell(level, g, level.getBlockState(g)); i++) g.move(0, -1, 0);
 		return g.immutable();
 	}
 
@@ -175,6 +175,7 @@ public final class StormSnow extends SavedData {
 	static boolean meltOne(ServerLevel level, BlockPos ground) {
 		BlockPos top = SnowPiles.topCell(level, ground);
 		if (top == null) return false;
+		if (SrmHeldSnow.takeOne(level, top)) return true;
 		BlockState s = level.getBlockState(top);
 		int layers = s.getValue(SnowLayerBlock.LAYERS);
 		if (layers > 1) {
