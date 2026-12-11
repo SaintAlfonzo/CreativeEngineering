@@ -2,7 +2,10 @@
 package com.SaintAlfonzo.creativeelements.itemphysic;
 
 import java.util.ArrayList;
+import java.util.Collection;
+import java.util.HashSet;
 import java.util.List;
+import java.util.Set;
 
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
@@ -26,7 +29,10 @@ import net.minecraftforge.registries.ForgeRegistries;
  *
  * <p>An item is unruled when it is in no generated family tag ({@code creativecompat:physics/family/*}) or only in
  * {@code physics/family/unclassified}, and not in {@code creativecompat:physics/unruled_exclude} (the pack's removed
- * items and {@code tools/item_physics_unruled_exclude.csv}). The dev-side twin is check_all {@code item_physics_unruled}.
+ * items and {@code tools/item_physics_unruled_exclude.csv}), and not purged this session: the pack strips every tag from
+ * the ids in {@code global.removedItems} (removed items, item merges, removed woods), the exclude tag with them, so the
+ * item physics tag script hands that list over through {@link #setPurged} (IP-65: 565 purged
+ * items reported). The dev-side twin is check_all {@code item_physics_unruled}.
  */
 @Mod.EventBusSubscriber(modid = CreativeElements.MOD_ID)
 public final class UnruledItems {
@@ -37,7 +43,23 @@ public final class UnruledItems {
 	private static final String UNCLASSIFIED = FAMILY + "unclassified";
 	public static final TagKey<Item> EXCLUDE = ItemTags.create(new ResourceLocation(NS, "physics/unruled_exclude"));
 
+	/** Ids whose tags the pack strips (global.removedItems), set by the server tag script on each tag load. */
+	private static volatile Set<String> purged = Set.of();
+
 	private UnruledItems() {}
+
+	/** Called from {@code data/creativeelements/kubejs/tags/item_physics_tags.js} with {@code global.removedItems}. */
+	public static void setPurged(Collection<?> ids) {
+		Set<String> out = new HashSet<>();
+		if (ids != null) {
+			for (Object id : ids) {
+				if (id != null) {
+					out.add(String.valueOf(id));
+				}
+			}
+		}
+		purged = out;
+	}
 
 	@SubscribeEvent
 	public static void onServerStarted(ServerStartedEvent event) {
@@ -52,7 +74,7 @@ public final class UnruledItems {
 			LOGGER.warn("[itemphysic-unruled] {}: no item physics rule reaches this item (sinks and burns); add an override "
 				+ "or exclude row and rerun tools/item_physics_audit.py", id);
 		}
-		LOGGER.info("[itemphysic-unruled] {} unruled items", unruled.size());
+		LOGGER.info("[itemphysic-unruled] {} unruled items ({} purged ids skipped)", unruled.size(), purged.size());
 	}
 
 	public static List<ResourceLocation> unruled() {
@@ -63,10 +85,11 @@ public final class UnruledItems {
 			}
 			@SuppressWarnings("deprecation")
 			Holder.Reference<Item> holder = item.builtInRegistryHolder();
-			if (holder.is(EXCLUDE) || ruled(holder)) {
+			ResourceLocation id = ForgeRegistries.ITEMS.getKey(item);
+			if (holder.is(EXCLUDE) || ruled(holder) || purged.contains(String.valueOf(id))) {
 				continue;
 			}
-			out.add(ForgeRegistries.ITEMS.getKey(item));
+			out.add(id);
 		}
 		out.sort(null);
 		return out;
