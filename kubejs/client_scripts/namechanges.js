@@ -12,12 +12,14 @@ ClientEvents.lang('en_us', e => {
 	e.renameItem(global.item.cs_chameleon_leggings, 'Thermoweave Leggings')
 	e.renameItem(global.item.cs_chameleon_boots, 'Thermoweave Boots')
 	// Minecraft 26.4's freezing effect (Frostbitten Backport) is Frost in the pack; the temperature level keeps Freezing
-	// (plan_cold_sweat.md 11.6, CS-85, TODO temperature #86)
-	e.add('effect.frostbittenbackport.freezing', 'Frost')
-	e.add('item.minecraft.potion.effect.freezing', 'Potion of Frost')
-	e.add('item.minecraft.splash_potion.effect.freezing', 'Splash Potion of Frost')
-	e.add('item.minecraft.lingering_potion.effect.freezing', 'Lingering Potion of Frost')
-	e.add('item.minecraft.tipped_arrow.effect.freezing', 'Arrow of Frost')
+	// (plan_cold_sweat.md 11.6, CS-85, TODO temperature #86). Written into the frostbittenbackport namespace, where its
+	// own lang sets them: the two-argument add writes the minecraft namespace, and the language merge reads namespaces
+	// in no fixed order, so the jar's Freezing names won (CQ-CSW-99, r1211w2b)
+	e.add('frostbittenbackport', 'effect.frostbittenbackport.freezing', 'Frost')
+	e.add('frostbittenbackport', 'item.minecraft.potion.effect.freezing', 'Potion of Frost')
+	e.add('frostbittenbackport', 'item.minecraft.splash_potion.effect.freezing', 'Splash Potion of Frost')
+	e.add('frostbittenbackport', 'item.minecraft.lingering_potion.effect.freezing', 'Lingering Potion of Frost')
+	e.add('frostbittenbackport', 'item.minecraft.tipped_arrow.effect.freezing', 'Arrow of Frost')
 	// Flower pot names: Creative Compat (assets/creativecompat/kubejs/names.js).
 	// JEI info: Salt Dust Blocks do not grow salt (Creative Common block.SaltBlockTicks)
 	e.add('vintagedelight.jei.info.evaporator', 'Place next to water to grow Salt Layers on top. Salt Dust Blocks do not grow salt.')

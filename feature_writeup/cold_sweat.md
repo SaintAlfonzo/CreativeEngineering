@@ -665,7 +665,9 @@ Cold Sweat's Ice Resistance snowflake and vanilla's Fire Resistance flame; no bu
   noon -> burning level effect and a heart every 10 s. A cod in a frozen ocean is unaffected; a cod in water over
   magma (burning water) gets the burning effect and stops breeding. Headless CSW-H36. (`temperature #76`, CS-74)
 - [ ] **CSW-93 Mob level effects:** a zombie (spawn egg) at cold -> the cold level effect (slower, slower attacks, lower
-  jumps; WTHIT or `/data get entity` shows `creativeelements:cold`); at freezing -> no sprinting and a heart every 10 s;
+  jumps; WTHIT or `/data get entity` shows `creativeelements:cold`); at freezing -> no sprinting and a heart every 10 s
+  (read within 10 s, or with `[temperature.mobs] convertExtremeTicks` raised: after that it turns Frostbitten, a frozen
+  mob with no effect);
   in a desert at noon -> hot (weaker hits), burning -> heat damage; no breath or sweat particles on mobs. A creeper at
   cold acts chilly, at freezing cold, at burning comfortable (knockback table unchanged). Headless CSW-H16, CSW-H36.
   (`temperature #78`, `#79`)

@@ -71,10 +71,12 @@ public final class BodyTemperature {
 		}
 		TempParams p = WorldTemperature.params();
 		BlockPos eyes = new BlockPos(player.getEyePosition());
-		double world = WorldTemperature.at(player.level, eyes);
+		WorldTemperature.Reading reading = WorldTemperature.explain(player.level, eyes);
+		double world = reading.total();
 		// phase 5: the fluid the player is in, heat and cold sources, wetness and held waterskins (Surroundings);
 		// acclimation keeps following the world temperature itself
-		double around = player instanceof net.minecraft.server.level.ServerPlayer sp0 ? Surroundings.of(sp0, eyes, world) : world;
+		double around = player instanceof net.minecraft.server.level.ServerPlayer sp0
+				? Surroundings.of(sp0, eyes, world, Surroundings.rainShare(reading)) : world;
 		player.getPersistentData().putDouble(WORLD, around);
 		// phase 4: clothing, insulation and the Hearth move what the body drifts to (2.7, 2.13); acclimation follows
 		// the surroundings themselves (CS-59)
@@ -97,7 +99,12 @@ public final class BodyTemperature {
 		boolean sky = level.canSeeSky(eyes);
 		// worn pieces, cosmetic slots overriding (Clothing; CS-61)
 		int[] n = Clothing.pieceCounts(Clothing.worn(player));
-		return TempCurves.driftFactor(inSnow, player.isInPowderSnow, player.isOnFire(), player.isInLava(), sky, n[0], n[1], p);
+		// powder snow by the block too: isInPowderSnow is set only when the entity moves (checkInsideBlocks) and cleared
+		// every baseTick, so a player standing still in it read false most seconds (CSW-68, row temperature #67)
+		boolean powder = player.isInPowderSnow || player.wasInPowderSnow
+				|| level.getBlockState(feet).is(net.minecraft.world.level.block.Blocks.POWDER_SNOW)
+				|| level.getBlockState(eyes).is(net.minecraft.world.level.block.Blocks.POWDER_SNOW);
+		return TempCurves.driftFactor(inSnow || powder, powder, player.isOnFire(), player.isInLava(), sky, n[0], n[1], p);
 	}
 
 	/** Death: the new body starts comfortable (persistent data is not copied); dimension changes keep it. */

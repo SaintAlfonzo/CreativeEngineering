@@ -224,7 +224,7 @@ reject Unknown or incomplete command|Incorrect argument for command|That positio
 @group A
 @commands X=17.5 (cold), noon: fueled Hearth room (as CSW-40), bare bot c67 inside 75 s; effects and target_temperature; X=82.5 (hot): Icebox room fed snowballs, bare bot c67b inside 75 s
 @pass c67 effects carry `cold_sweat:warmth`, target about 55.0 (17.5 + 37.5, never past warm); c67b effects carry `cold_sweat:frigidness`, target about 45.0 (82.5 - 37.5, never past chilly). LOOK: the two target values
-@fails ClothingRules.thermal (flat 2.5 levels, temperature #58), Cold Sweat 2.4.5 smart Hearth: Warmth only while the player's WORLD trait is under its FREEZING_POINT trait (HearthBlockEntity.getInsulationFor; the 2026-12-11 log lead of temperature #41): no Warmth = check those traits
+@fails ClothingRules.thermal (flat 2.5 levels, temperature #58), Cold Sweat 2.4.5 smart Hearth: Warmth only while the player's WORLD trait is under its FREEZING_POINT trait (HearthBlockEntity.getInsulationFor; the 2026-12-11 log lead of temperature #41): no Warmth = check those traits (read from ForgeCaps."cold_sweat:temperature" since the r1211w2b fix pass) and the Hearth block entity (fuel, insulation level)
 @absent cold_sweat:hearth_bottom cold_sweat:hearth_top cold_sweat:icebox cold_sweat:smokestack
 @from CSW-67
 pace 0.5
@@ -255,6 +255,9 @@ waitlog verb=tickwarp end=done ticks=1500 300
 > cdevtest player c67
 > data get entity c67 ForgeData."creativeelements:world_temperature"
 > data get entity c67 ForgeData."creativeelements:target_temperature"
+# diagnostics (r1211w2b: no Warmth): the bot's Cold Sweat traits (WORLD under FREEZING_POINT = smart Hearth heats) and the Hearth
+> data get entity c67 ForgeCaps."cold_sweat:temperature"
+> data get block 18150 63 17006
 > pbot remove c67
 > fill 18144 61 17000 18159 70 17015 minecraft:air
 shell python3 "$INST/tools/scratch_query/qrun.py" toml config/creativeelements-common.toml temperature.climate temperate "[50.0, 50.0, 50.0, 82.5, 82.5, 82.5, 50.0, 50.0, 50.0, 0.0, 0.0, 0.0]"
@@ -272,6 +275,7 @@ waitlog verb=tickwarp end=done ticks=1500 300
 > cdevtest player c67b
 > data get entity c67b ForgeData."creativeelements:world_temperature"
 > data get entity c67b ForgeData."creativeelements:target_temperature"
+> data get entity c67b ForgeCaps."cold_sweat:temperature"
 expect name=c67 effects=\S*cold_sweat:warmth:
 expect name=c67b effects=\S*cold_sweat:frigidness:
 count (c67|c67b) has the following entity data: \d+(\.\d+)?d$ >= 4
@@ -286,9 +290,9 @@ reject Unknown or incomplete command|Incorrect argument for command|Unknown bloc
 
 ## CSW-68 | Drift speed: bare x1.56, in water x2.34, on fire x9.38, in lava x28.13, in powder snow x4.69; full iron x0.60, leather x0.40 under a roof
 @group A
-@commands X=50, noon, bot c68 (vulnerable on, Fire Resistance, Resistance 4) on the platform under the sky: `/elementstemp` as the bot dry; feet in water; in a fire block; in lava; in powder snow; under a stone roof in full iron, then full leather
+@commands X=50, noon, bot c68 (vulnerable on, Fire Resistance, Resistance 4) on the platform under the sky: `/elementstemp` as the bot dry; feet in water; in powder snow (before fire: a burning bot melts it); in a fire block; in lava; under a stone roof in full iron, then full leather
 @pass drift factors 1.56, 2.34, 9.38, 28.13, 4.69, 0.60, 0.40 (TempCurves.driftFactor with the defaults: snow or fluid 1.5, sky 1.25, bare 1.25, fire 6, lava 12 in place of fire, powder 3 in place of snow, 10% a piece, 15% a leather or fur piece). LOOK: Body moves about 1.56 a second bare (two reads 5 s apart in the cold, not driven)
-@fails TempCurves.driftFactor, BodyTemperature.factor (isOnFire, isInLava, isInPowderSnow), [temperature.body] fireFactor, lavaFactor, powderFactor; x0.75 roofed iron = sky still counted; fire 1.56 = bot never ignited (vulnerable off)
+@fails TempCurves.driftFactor, BodyTemperature.factor (isOnFire, isInLava, powder snow by flag or block), [temperature.body] fireFactor, lavaFactor, powderFactor; powder 1.56 = the block melted (bot still burning) or never set; x0.75 roofed iron = sky still counted; fire 1.56 = bot never ignited (vulnerable off)
 @from CSW-68
 pace 0.5
 > forceload add 18176 17000 18191 17015
@@ -320,6 +324,12 @@ sleep 1
 sleep 2
 > execute as c68 run elementstemp
 > setblock 18180 62 17002 minecraft:stone
+> setblock 18186 63 17002 minecraft:powder_snow
+> setblock 18186 64 17002 minecraft:air
+> tp c68 18186.5 63 17002.5
+sleep 2
+> execute as c68 run elementstemp
+> setblock 18186 63 17002 minecraft:air
 > setblock 18182 63 17002 minecraft:fire
 > tp c68 18182.5 63 17002.5
 sleep 2
@@ -330,14 +340,6 @@ sleep 2
 sleep 2
 > execute as c68 run elementstemp
 > setblock 18184 62 17002 minecraft:stone
-> tp c68 18178.5 63 17006.5
-sleep 2
-> setblock 18186 63 17002 minecraft:powder_snow
-> setblock 18186 64 17002 minecraft:air
-> tp c68 18186.5 63 17002.5
-sleep 2
-> execute as c68 run elementstemp
-> setblock 18186 63 17002 minecraft:air
 > fill 18176 66 17008 18183 66 17015 minecraft:stone
 > tp c68 18179.5 63 17011.5
 > item replace entity c68 armor.head with minecraft:iron_helmet
@@ -1032,7 +1034,7 @@ reject Unknown or incomplete command|Incorrect argument for command|That positio
 
 ## CSW-93 | Mob level effects: a zombie gets cold, freezing, hot and burning level effects; a creeper acts chilly at cold, cold at freezing, comfortable at burning
 @group A
-@commands roofed pen; NoAI zombie c93z and creeper c93c; X=17.5 (cold), 5 (freezing), 82.5 (hot), 95 (burning), 20 s each; ActiveEffects and zombie Health (at freezing twice 10 s apart)
+@commands roofed pen; NoAI zombie c93z and creeper c93c; [temperature.mobs] convertTicks and convertExtremeTicks 72000 for the row (r1211w2b: the zombie turned into a Frostbitten at freezing, 24 health, frozen kind, no effect; restored to 1200 and 200 after); X=17.5 (cold), 5 (freezing), 82.5 (hot), 95 (burning), 20 s each; ActiveEffects and zombie Health (at freezing twice 10 s apart)
 @pass zombie: `creativeelements:cold`, `creativeelements:freezing`, `creativeelements:hot`, `creativeelements:burning` each seen; creeper: `creativeelements:chilly` and `creativeelements:cold` seen, never freezing, hot or burning. LOOK: zombie Health falls at freezing (a heart every 10 s); speed, jump and sprint effects are attributes of the effect (CSW-25); no breath particles (client); at burning the zombie may turn into a husk (r1206cs CSW-57), the name stays
 @fails MobRules kinds and effective levels (temperature #78, #79), creeper rule (chilly at cold, cold at freezing, else comfortable)
 @from CSW-93
@@ -1044,6 +1046,8 @@ pace 0.5
 > weather clear
 > season set MID_SUMMER
 > time set noon
+shell python3 "$INST/tools/scratch_query/qrun.py" toml config/creativeelements-common.toml temperature.mobs convertTicks 72000
+shell python3 "$INST/tools/scratch_query/qrun.py" toml config/creativeelements-common.toml temperature.mobs convertExtremeTicks 72000
 shell python3 "$INST/tools/scratch_query/qrun.py" toml config/creativeelements-common.toml temperature.climate temperate "[50.0, 50.0, 50.0, 17.5, 17.5, 17.5, 50.0, 50.0, 50.0, 0.0, 0.0, 0.0]"
 > cdevreload elements
 waitlog \[cdevreload\] elements: 30
@@ -1096,6 +1100,8 @@ reject c93c has the following entity data: .*creativeelements:(freezing|hot|burn
 look CSW-93: the two c93z Health values at freezing 10 s apart differ by about 2
 > kill @e[name=c93z]
 > kill @e[name=c93c]
+shell python3 "$INST/tools/scratch_query/qrun.py" toml config/creativeelements-common.toml temperature.mobs convertTicks 1200
+shell python3 "$INST/tools/scratch_query/qrun.py" toml config/creativeelements-common.toml temperature.mobs convertExtremeTicks 200
 shell python3 "$INST/tools/scratch_query/qrun.py" toml config/creativeelements-common.toml temperature.climate temperate "[50.0, 50.0, 50.0, 67.5, 67.5, 67.5, 50.0, 50.0, 50.0, 32.5, 32.5, 32.5]"
 > cdevreload elements
 waitlog \[cdevreload\] elements: 30
@@ -1354,9 +1360,9 @@ reject Unknown or incomplete command|Incorrect argument for command|That positio
 
 ## CSW-97 | Pack icicle weapon: IW icicle 3.5 damage, 2 speed, 8 hits break one off a stack; sharp icicle becomes the icicle; Frostbitten hold icicles and ice balls
 @group A
-@commands `cdevtest attrs immersive_weathering:icicle`; bot c97 with 4 icicles hits a NoAI iron golem 8 times (charged), inventory; `give c97 frostbittenbackport:sharp_icicle`, inventory; midnight, 50 Frostbitten summoned without NBT (10 armor stands x 5), tag those holding an icicle and those holding an ice ball
+@commands `cdevtest attrs immersive_weathering:icicle`; bot c97 with 4 icicles hits a NoAI ravager 8 times (charged; r1211w2b: the NoAI iron golem was gone before the first hit, cause not read), inventory; `give c97 frostbittenbackport:sharp_icicle`, inventory; midnight, 50 Frostbitten summoned without NBT (10 armor stands x 5), tag those holding an icicle and those holding an ice ball
 @pass attrs mainhand `generic.attack_damage ... amount=2.5` and `generic.attack_speed ... amount=-2`; after 8 hits slot 0 `immersive_weathering:icicle*3`; no `frostbittenbackport:sharp_icicle` in the bot's inventory after the give; icicle holders 12 to 28 of 50 (about 20), ice ball holders 5 to 20 (about 12). LOOK: the durability bar (client); a Frostbitten hitting 20 times never breaks its icicle and naturally spawned strays (1 in 20 hold an icicle) are not driven
-@fails Creative Compat IwIcicleWeaponMixin (+2.5 damage, -2.0 speed, 8 uses, temperature #85), Frostbitten Backport icicleItem (pack 0.5333), swaps/sharp_icicle.json
+@fails Creative Compat IwIcicleWeaponMixin (+2.5 damage, -2.0 speed, 8 uses, temperature #85), Frostbitten Backport icicleItem (pack 0.5333), swaps/sharp_icicle.json (saved stacks), SharpIcicleItem.inventoryTick (a given or picked-up sharp icicle becomes the icicleItem)
 @from CSW-97
 pace 0.5
 > forceload add 19104 17000 19119 17015
@@ -1366,7 +1372,7 @@ pace 0.5
 > fill 19104 62 17000 19119 62 17015 minecraft:stone
 > fill 19104 63 17000 19119 70 17015 minecraft:air
 > cdevtest attrs immersive_weathering:icicle
-> summon minecraft:iron_golem 19108.5 63 17004.5 {NoAI:1b,PersistenceRequired:1b,Tags:["c97t"]}
+> summon minecraft:ravager 19108.5 63 17004.5 {NoAI:1b,PersistenceRequired:1b,Tags:["c97t"]}
 > pbot spawn c97 19108.5 63 17006.5 minecraft:overworld survival
 sleep 4
 > clear c97
@@ -1716,32 +1722,6 @@ expect c98q has the following entity data: \[\{\}, \{\}, \{\}, \{\}\]$
 > forceload remove {PL1-4} {PL3-4} {PL1+4} {PL3+4}
 reject Unknown or incomplete command|Incorrect argument for command|That position is not loaded
 
-## SQ-FBB-15b | Parched spawn in the desert at night
-@family server/worldgen/biomes
-@group B fresh normal world (desert)
-@commands desert target, midnight; forceload, `cdevtest natspawn` monster 5000 calls in the target chunk
-@pass a `verb=natspawn type=frostbittenbackport:parched n=` line with n above 0
-@fails frostbittenbackport forge/biome_modifier/parched_desert.json, Parched spawn rules (light, Creative Worldgen monster lists)
-@target minecraft:desert biome
-@absent frostbittenbackport:parched (registered after the last /dumpall)
-@from FBB-15
-pace 0.5
-> gamerule doDaylightCycle false
-> gamerule doMobSpawning false
-> time set midnight
-> forceload add {TX-8} {TZ-8} {TX+8} {TZ+8}
-# natspawn needs a bot 24 to 128 blocks from the chunk surface (gotchas.md; r1206cs5: no bot gave nearest_player=none, mobs=0)
-> pbot spawn f15b {TX}.5 100 {TZ}.5 minecraft:overworld creative
-sleep 20
-> cdevtest natspawn {TX} {TZ} monster calls=20000
-waitlog verb=natspawn done=1 300
-expect verb=natspawn type=frostbittenbackport:parched n=[1-9]
-> kill @e[type=!minecraft:player,x={TX-48},y=-64,z={TZ-48},dx=96,dy=384,dz=96]
-> pbot remove f15b
-> time set noon
-> forceload remove {TX-8} {TZ-8} {TX+8} {TZ+8}
-reject Unknown or incomplete command|Incorrect argument for command|That position is not loaded
-
 @@section 4
 @@title csw_new rows not scripted yet (r1211w2b)
 @@family server/blocks/tech
@@ -1766,3 +1746,43 @@ reject Unknown or incomplete command|Incorrect argument for command|That positio
 @pass LOOK: keg speed changes only past a quarter of the ferment (kegHeatReads 4), never with 1; the stored bottle's rate changes at the next aging day
 @fails Creative Brewing keg heat reads ([keg] kegHeatReads), Vinery storage tick (temperature #75)
 @draft the keg speed and heat step are read through WTHIT (client) and the keg block entity fields that hold them are not known yet (`cdevtest be` on a running keg first); the tooltip lines are client; headless coverage is CSW-H34 (tools/test_brewing_heat.sh)
+
+@@section 5
+@@title csw_new B: Parched spawns in a fixed-biome desert dimension (r1211w2b fix pass)
+@@family server/worldgen/biomes
+@@feature frostbitten_backport
+@@phase worldgen
+@@date 2026-12-11
+@@reviewed 2026-12-11
+@@jars frostbittenbackport creativedevtools
+@@sources feature_writeup/frostbitten_backport.md
+@@code development/frostbittenBackport/src/main/resources/data/frostbittenbackport/forge/biome_modifier/parched_desert.json
+@@prep difficulty=normal spawn-monsters=false
+@@prep B: run mkdir -p kubejs/data/zztest/dimension && printf '{"type":"minecraft:overworld","generator":{"type":"minecraft:noise","settings":"minecraft:overworld","biome_source":{"type":"minecraft:fixed","biome":"minecraft:desert"}}}' > kubejs/data/zztest/dimension/desert.json
+@@table world
+
+## SQ-FBB-15b | Parched spawn in the desert at night
+@family server/worldgen/biomes
+@group B fresh world with the fixed-biome dimension zztest:desert
+@commands zztest:desert (desert everywhere, underground too), midnight; forceload, bot 30 blocks above the surface, `cdevtest natspawn` monster 20000 calls in the chunk
+@pass a `verb=natspawn type=frostbittenbackport:parched n=` line with n above 0. Why the fixed biome: r1211w2b ran it in a normal world's desert and got 167 mobs, no Parched and no husk: biomes are 3D, so the underground spawn positions natspawn mostly picks are cave biomes; Parched (monster rules, no sky check) spawns wherever the biome is desert
+@fails frostbittenbackport forge/biome_modifier/parched_desert.json, FBRegistry spawn placement (Monster rules)
+@absent frostbittenbackport:parched (registered after the last /dumpall)
+@from FBB-15
+pace 0.5
+> gamerule doDaylightCycle false
+> gamerule doMobSpawning false
+> time set midnight
+> execute in zztest:desert run forceload add 1600 1600 1615 1615
+sleep 5
+> pbot spawn f15b 1608.5 130 1608.5 zztest:desert creative
+sleep 20
+> cdevtest natspawn 1608 1608 monster calls=20000 dim=zztest:desert
+waitlog verb=natspawn done=1 300
+expect verb=natspawn type=frostbittenbackport:parched n=[1-9]
+expect verb=natspawn calls=20000 mobs=[1-9]\d* chunk=\S+ category=monster biome=minecraft:desert
+> pbot remove f15b
+> execute in zztest:desert run kill @e[type=!minecraft:player,x=1560,y=-64,z=1560,dx=96,dy=384,dz=96]
+> time set noon
+> execute in zztest:desert run forceload remove 1600 1600 1615 1615
+reject Unknown or incomplete command|Incorrect argument for command|That position is not loaded
