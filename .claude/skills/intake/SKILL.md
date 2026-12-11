@@ -34,7 +34,10 @@ Premise checks catch "already done" and "works differently than assumed". Grep t
 
 - Every open and conflict item, before building anything that depends on it. AskUserQuestion, up to 4 questions per
   call, concrete options, the recommended one first with "(Recommended)".
-- Each question stands alone: name the item and what you found; the owner may see only the dialog.
+- Each question stands alone: name the item and what you found; the owner may see only the dialog. Quote or cite
+  the owner note it comes from, link every file or image it rests on (also in a reply text block before the call),
+  and give each option's concrete consequence (CLAUDE.md "Questions carry their own evidence"). The
+  `tools/ask_hook.py` hook blocks a question that names a file without a link.
 - Visual items (screens, books, HUD, textures, models, layout) get a preview: an ASCII layout, a screenshot of the
   current state (`tools/client_capture/run_captures.py`, client_capture.md), or a mock in the session scratchpad.
   Textures follow the CLAUDE.md texture rule: never drawn or generated; ask for source and palette.

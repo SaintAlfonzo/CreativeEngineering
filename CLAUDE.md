@@ -34,6 +34,14 @@ user asks for one, follow its skill.
 - **Define each item once.** Ids live in `global.item` / `item_dict.js` (and block/fluid dicts, all in Creative Common's
   `kubejs_startup/creativecommon/_lib/`); scripts use those keys, not literal `namespace:id` strings.
 - No emoji in any file. Own work is GPL-3.0-only (SPDX). Never publish claude.ai artifacts.
+- **ALWAYS link images** when presenting them or asking for a decision on them (owner, 2026-12-08):
+  [image-links-for-owner](feature_writeup/agent_notes/image-links-for-owner.md). Every picture or doc link is printed
+  in a real reply text block, always: not only in thinking, a tool call or result, a dialog, or a subagent report; before
+  a prompt, the text block comes before the tool call (owner, 2026-12-09, widened 2026-12-10).
+- **Questions carry their own evidence** (owner, 2026-12-10). The editor folds tool calls, results and thinking into
+  summary rows, and an open AskUserQuestion dialog can hide everything above it. Each question states the finding it
+  rests on, names the items, links files and images, and each option says its concrete consequence (`preview` for
+  values, code or tables). Evidence too long for a dialog: end the turn with a plain text message instead.
 - Dates are ISO 8601 everywhere (`YYYY-MM-DD`, times `YYYY-MM-DD HH:MM`), never year-less `11-14` or `Nov 14`; American
   spelling and `->` arrows in prose (design_rules.md DR-L4b, DR-L7).
 - **Privacy** ([privacy.md](feature_writeup/privacy.md), PV-1 to PV-9): no personal data of the owner (beyond the
@@ -57,7 +65,9 @@ user asks for one, follow its skill.
   (or `pgrep -x java` for pids only, then `readlink /proc/PID/cwd`). Never run bare `pgrep -af` / `ps -f` / `ps aux`.
 - **Agent-to-agent messages** (subagents, forks, SendMessage): the first message says you are an agent and which task
   spawned you; every message states the goal, gives pointers (paths, row ids, doc names) instead of retyped content,
-  and names the return format expected. Agent type: `scratch-judge` judges scratch results, `doc-pass` does doc and
+  and names the return format expected; that format ends with a `Links:` list (repo-relative paths of every image and
+  doc the report names, files outside the repo copied in first), which the caller prints in its own reply text,
+  since the owner never sees agent reports (owner, 2026-12-10). Agent type: `scratch-judge` judges scratch results, `doc-pass` does doc and
   TODO-row passes, `general-purpose` does Java, KubeJS and multi-file code. Delegation is provisional: when either side
   learns the brief is wrong (work already done, a false premise, a better owner), it says so in one line and the work
   is re-split.

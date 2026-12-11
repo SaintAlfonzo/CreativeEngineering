@@ -73,6 +73,18 @@
           }
         ]
       }
+    ],
+    "PreToolUse": [
+      {
+        "matcher": "AskUserQuestion",
+        "hooks": [
+          {
+            "type": "command",
+            "command": "python3 \"$CLAUDE_PROJECT_DIR\"/tools/ask_hook.py",
+            "timeout": 10
+          }
+        ]
+      }
     ]
   }
 }
