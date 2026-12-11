@@ -786,7 +786,7 @@ public final class CDConfig {
 					"Client-side, display only: a seasoned food's icon shows one seasoning overlay, the one of the",
 					"\"first\" or the \"last\" applied flavor (Salt's salting counts). Food seasoned before this",
 					"setting existed shows every overlay, as before (seasoning #36)."
-			).defineInList("seasonedOverlay", "last", List.of("first", "last"));
+			).defineInList("seasonedOverlay", "last", java.util.Arrays.asList("first", "last")); // Arrays.asList: Forge tests contains(null) on a missing key, List.of throws
 
 			b.pop(); // food
 		}
