@@ -222,9 +222,9 @@ reject Unknown or incomplete command|Incorrect argument for command|That positio
 
 ## CSW-67 | Warmth and Frigidness: a fueled Hearth gives Warmth, target 37.5 warmer; an Icebox in the heat gives Frigidness, 37.5 cooler
 @group A
-@commands X=17.5 (cold), noon: fueled Hearth room (as CSW-40), bare bot c67 inside 75 s; effects and target_temperature; X=82.5 (hot): Icebox room fed snowballs, bare bot c67b inside 75 s
+@commands X=17.5 (cold), noon: fueled Hearth room (as CSW-40: top placed before the bottom, no smokestack through the roof), bare bot c67 inside 75 s; effects and target_temperature; X=82.5 (hot): Icebox room fed snowballs, one smokestack on the Icebox (placed first), bare bot c67b inside 75 s
 @pass c67 effects carry `cold_sweat:warmth`, target about 55.0 (17.5 + 37.5, never past warm); c67b effects carry `cold_sweat:frigidness`, target about 45.0 (82.5 - 37.5, never past chilly). LOOK: the two target values
-@fails ClothingRules.thermal (flat 2.5 levels, temperature #58), Cold Sweat 2.4.5 smart Hearth: Warmth only while the player's WORLD trait is under its FREEZING_POINT trait (HearthBlockEntity.getInsulationFor; the 2026-12-11 log lead of temperature #41): no Warmth = check those traits (read from ForgeCaps."cold_sweat:temperature" since the r1211w2b fix pass) and the Hearth block entity (fuel, insulation level)
+@fails ClothingRules.thermal (flat 2.5 levels, temperature #58), Cold Sweat 2.4.5 smart Hearth: Warmth only while the player's WORLD trait is under its FREEZING_POINT trait (HearthBlockEntity.getInsulationFor; the 2026-12-11 log lead of temperature #41): no Warmth = check those traits (read from ForgeCaps."cold_sweat:temperature" since the r1211w2b fix pass) and the Hearth block entity (fuel, insulation level); r1211w3b: traits right, HotFuel 990 never drained and lit=false = no air paths (hasSmokestack false from a bottom placed before its top, or the air piped out through a roof smokestack)
 @absent cold_sweat:hearth_bottom cold_sweat:hearth_top cold_sweat:icebox cold_sweat:smokestack
 @from CSW-67
 pace 0.5
@@ -240,11 +240,11 @@ shell python3 "$INST/tools/scratch_query/qrun.py" toml config/creativeelements-c
 waitlog \[cdevreload\] elements: 30
 > fill 18144 61 17000 18159 70 17015 minecraft:air
 > fill 18146 62 17002 18154 67 17010 minecraft:stone hollow
-> setblock 18150 63 17006 cold_sweat:hearth_bottom[facing=north]
+# r1211w3b fix F: Cold Sweat 2.4.5's Hearth checks for its top (a smokestack piece) only on its first tick, so the
+# top goes in before the bottom (bottom-then-top left hasSmokestack false: no air paths, lit=false); a smokestack
+# chain is a pipe that lets the air out at its far end, so none runs through the roof (that put the air outside)
 > setblock 18150 64 17006 cold_sweat:hearth_top[facing=north]
-> setblock 18150 65 17006 cold_sweat:smokestack
-> setblock 18150 66 17006 cold_sweat:smokestack
-> setblock 18150 67 17006 cold_sweat:smokestack
+> setblock 18150 63 17006 cold_sweat:hearth_bottom[facing=north]
 > setblock 18151 63 17006 minecraft:hopper[facing=west]{Items:[{Slot:0b,id:"minecraft:coal",Count:32b}]}
 > pbot spawn c67 18148.5 63 17004.5 minecraft:overworld survival
 sleep 4
@@ -264,6 +264,8 @@ shell python3 "$INST/tools/scratch_query/qrun.py" toml config/creativeelements-c
 > cdevreload elements
 waitlog \[cdevreload\] elements: 30
 > fill 18146 62 17002 18154 67 17010 minecraft:stone hollow
+# r1211w3b fix F: an Icebox spreads cold air only with a smokestack on top, read on its first tick: smokestack first
+> setblock 18150 64 17006 cold_sweat:smokestack
 > setblock 18150 63 17006 cold_sweat:icebox[facing=north]
 > setblock 18151 63 17006 minecraft:hopper[facing=west]{Items:[{Slot:0b,id:"minecraft:snowball",Count:16b}]}
 > pbot spawn c67b 18148.5 63 17004.5 minecraft:overworld survival
@@ -907,7 +909,7 @@ reject Unknown or incomplete command|Incorrect argument for command|That positio
 
 ## CSW-88 | Supercooled water: a skin in a Cooking for Blockheads fridge is supercooled 5 minutes after an opening; drinking one below warm gives Freezing 10 s and soaks
 @group A
-@commands X=50, noon: fridge with a hopper above feeding one `cold_sweat:filled_waterskin{Temperature:50.0d}`; bot c88 opens it (`cdevtest use`), tickwarp 6100, opens it again; fridge contents; bot c88 drinks a supercooled skin (`creativeelements:water` mark, Temperature below 0), effects and wetness; bot c88b given `creativeelements:warm` (body warm), drinks one: effects and wetness
+@commands X=50, noon: fridge with a hopper above feeding one `cold_sweat:filled_waterskin{Temperature:50.0d}`; bot c88 opens it (`cdevtest use`), tickwarp 6100, opens it again; fridge contents; bot c88 drinks a supercooled skin (`creativeelements:water` mark, Temperature below 0), effects and wetness; bot c88b given `creativeelements:warm` in warm surroundings (X=67.5, 600 ticks, so the body stays warm through the drink), drinks one: effects and wetness
 @pass fridge skin after the second opening carries `creativeelements:water:1b`; c88 effects `frostbittenbackport:freezing:0:` (about 200); c88b effects without frostbittenbackport:freezing; LOOK: both wetness above 0 after the drink; the "Supercooled" tooltip and a skin filled in a frozen biome are client / worldgen (not driven)
 @fails coldsweat/Supercooled (fridge stamp on RightClickBlock, FRIDGE_TICKS 6000, FROST_TICKS 200; temperature #88), WaterskinBridge.MARK; the first inv line empty = the hopper cannot insert into the fridge (put the skin in with a bot then: batch)
 @absent cookingforblockheads:fridge creativeelements:warm creativeelements:water (warm: level effect registered after the last /dumpall; creativeelements:water is an NBT key)
@@ -945,8 +947,14 @@ waitlog verb=pbot\.useitem bot=c88 end=\S+ 30
 sleep 1
 > cdevtest player c88
 > data get entity c88 ForgeData."creativeelements:wetness"
+# r1211w3b fix F: /effect give warm only moves the body to 67.5 once, and at X=50 it drifted under warm (60) before the
+# drink finished (64.4 at the readout, Freezing given at the finish): warm surroundings (summer 67.5) keep c88b warm
+shell python3 "$INST/tools/scratch_query/qrun.py" toml config/creativeelements-common.toml temperature.climate temperate "[50.0, 50.0, 50.0, 67.5, 67.5, 67.5, 50.0, 50.0, 50.0, 0.0, 0.0, 0.0]"
+> cdevreload elements
+waitlog \[cdevreload\] elements: 30
 > effect give c88b creativeelements:warm 30
-sleep 1
+> cdevtest tickwarp 600
+waitlog verb=tickwarp end=done ticks=600 300
 > execute as c88b run elementstemp
 > pbot inv c88b set 0 cold_sweat:filled_waterskin{Temperature:-32.5d,'creativeelements:water':1b} 1
 > pbot inv c88b select 0
@@ -1231,8 +1239,8 @@ bootreject (Failed to parse|Unknown registry key|Couldn't parse element).*frostb
 ## CSW-66 | Goat and hoglin drops: goats 1 to 3 Cold Sweat goat fur, no Wardrobe fur; hoglins 1 hide, no leather; a knife about 1.5 hides
 @group A
 @commands `cdevtest kill` 20 goats; 20 hoglins with an iron sword; 20 hoglins with an iron knife; `cdevtest uses nethersdelight:hoglin_hide`
-@pass goats `cold_sweat:goat_fur:N` with N from 20 to 60, no `wardrobe:goat_fur`; sword hoglins `nethersdelight:hoglin_hide:20`, no `minecraft:leather`; knife hoglins hide 24 to 40 (about 30); hide uses: a crafting recipe to `minecraft:leather*2` and a cutting recipe to `minecraft:leather*4`. LOOK: killed by a mob or in a hopper trap (WardrobeGoatFurDropMixin cancels Wardrobe's code drop for every cause; not driven), JEI pages (client)
-@fails kubejs/data/creativeelements/kubejs/coldsweat_loot.js (L.drop, L.swapDrop, knife chance), WardrobeGoatFurDropMixin (temperature #40); hide 20 with the knife = knife condition not met by cdevtest's held item
+@pass goats `cold_sweat:goat_fur:N` with N from 20 to 60, no `wardrobe:goat_fur`; sword hoglins one hide per adult: `nethersdelight:hoglin_hide` 10 to 20 (about 16), no `minecraft:leather`; knife hoglins hide 15 to 40 (about 1.5 per adult). `cdevtest kill` runs finalizeSpawn, which makes 1 hoglin in 5 a baby, and babies drop nothing (r1211w3b: 14 hides with 30 loins, the knife run 32 hides with 19 hams = 19 adults); hide uses: a crafting recipe to `minecraft:leather*2` and a cutting recipe to `minecraft:leather*4`. LOOK: killed by a mob or in a hopper trap (WardrobeGoatFurDropMixin cancels Wardrobe's code drop for every cause; not driven), JEI pages (client)
+@fails kubejs/data/creativeelements/kubejs/coldsweat_loot.js (L.drop, L.swapDrop, knife chance), WardrobeGoatFurDropMixin (temperature #40); knife hides equal to the sword run's = knife condition not met by cdevtest's held item; sword hides well under the loin-dropping adults = swap pool condition failing
 @from CSW-66
 pace 0.5
 > forceload add 18112 17000 18127 17015
@@ -1248,9 +1256,9 @@ capture HK verb=uses id=(\S+) alone=\S+ serializer=farmersdelight:cutting
 > cdevtest rdetail {HK}
 expect verb=kill drops=\S*cold_sweat:goat_fur:([2-5]\d|60)\b
 reject verb=kill drops=\S*wardrobe:goat_fur
-expect verb=kill drops=\S*nethersdelight:hoglin_hide:20\b
+expect verb=kill drops=nethersdelight:hoglin_hide:(1\d|20),nethersdelight:hoglin_loin
 reject verb=kill drops=\S*minecraft:leather:
-expect verb=kill drops=\S*nethersdelight:hoglin_hide:(2[4-9]|3\d|40)\b
+expect verb=kill drops=\S*farmersdelight:ham:\d+,nethersdelight:hoglin_hide:(1[5-9]|[23]\d|40)\b
 expect verb=rdetail id=\S+ serializer=minecraft:crafting_shapeless result=minecraft:leather\*2
 expect verb=rdetail id=\S+ part=results value=minecraft:leather\*4
 > kill @e[type=minecraft:item,x=18112,y=60,z=17000,dx=16,dy=12,dz=16]
@@ -1766,7 +1774,7 @@ reject Unknown or incomplete command|Incorrect argument for command|That positio
 ## SQ-FBB-15b | Parched spawn in the desert at night
 @family server/worldgen/biomes
 @group B fresh world with the fixed-biome dimension zztest:desert
-@commands zztest:desert (desert everywhere, underground too), midnight; forceload, bot 30 blocks above the surface, `cdevtest natspawn` monster 20000 calls in the chunk
+@commands zztest:desert (desert everywhere, underground too), midnight; Chunky radius 96 first (a new dimension generates for minutes), forceload, bot about 60 blocks above the surface, `cdevtest natspawn` monster 20000 calls in the chunk
 @pass a `verb=natspawn type=frostbittenbackport:parched n=` line with n above 0. Why the fixed biome: r1211w2b ran it in a normal world's desert and got 167 mobs, no Parched and no husk: biomes are 3D, so the underground spawn positions natspawn mostly picks are cave biomes; Parched (monster rules, no sky check) spawns wherever the biome is desert
 @fails frostbittenbackport forge/biome_modifier/parched_desert.json, FBRegistry spawn placement (Monster rules)
 @absent frostbittenbackport:parched (registered after the last /dumpall)
@@ -1775,9 +1783,20 @@ pace 0.5
 > gamerule doDaylightCycle false
 > gamerule doMobSpawning false
 > time set midnight
+# r1211w3b fix F: 0 mobs of any type in 20000 calls: the new dimension was still generating (the server ran 505 ticks
+# behind as the bot arrived; natspawn ran 2.5 s later, the runner's sleep had passed during the stall), so chunk 100,100
+# was not entity ticking yet. Pregenerate as FBB-13 does, then wait for the bot line before the settle time.
+> chunky cancel
+> chunky world zztest:desert
+> chunky shape square
+> chunky center 1608 1608
+> chunky radius 96
+> chunky start
+waitlog Task finished for zztest:desert 900
 > execute in zztest:desert run forceload add 1600 1600 1615 1615
 sleep 5
 > pbot spawn f15b 1608.5 130 1608.5 zztest:desert creative
+waitlog bot f15b at 60
 sleep 20
 > cdevtest natspawn 1608 1608 monster calls=20000 dim=zztest:desert
 waitlog verb=natspawn done=1 300

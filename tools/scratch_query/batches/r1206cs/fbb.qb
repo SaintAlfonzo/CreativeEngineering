@@ -207,7 +207,7 @@ reject Unknown or incomplete command|Incorrect argument|Unable to summon entity
 @group A
 @commands night; seven mobs (movement speed 0) in 1x1 powder snow pits 2 deep: zombie, husk, drowned, skeleton, zombie and skeleton in leather boots, a zombie that is moved out after 200 ticks and back; tickwarp 200, move, tickwarp 300, reads; tickwarp 200, read the moved one
 @pass FBB-05: after 510 ticks the pits hold a Frostbitten, a zombie (was husk), a zombie (was drowned), a stray; the booted zombie and skeleton are unchanged; the moved zombie has no `frostbittenbackport:freeze` data right after leaving, is still a zombie 310 ticks after its return and a Frostbitten 200 ticks later
-@fails conversion/PowderSnowConversion (140 + 300 ticks, freezeImmuneArmor), mixin/SkeletonFreezeMixin (the 200-tick skeleton nbt read: TicksFrozen 0 = it never counts as in powder snow or cannot freeze, check ArmorItems and ActiveEffects such as cold_sweat:ice_resistance; TicksFrozen 140 with StrayConversionTime -1 = the conversion start is blocked: SkeletonFreezeMixin redirect or Debugify's MC-214147 canFreeze wrap); [conversions] powderSnow, skeletonLeather in frostbittenbackport-common.toml
+@fails conversion/PowderSnowConversion (140 + 300 ticks, freezeImmuneArmor), mixin/SkeletonFreezeMixin (the 200-tick skeleton nbt read: a skeleton never has TicksFrozen, vanilla Skeleton.canFreeze() is false; StrayConversionTime -1 = the conversion start is blocked: SkeletonFreezeMixin redirect, or Debugify's MC-214147 wrap, which asks that canFreeze() and so stopped every conversion until config/debugify.json turned it off 2026-12-11, CS-171); [conversions] powderSnow, skeletonLeather in frostbittenbackport-common.toml
 @absent frostbittenbackport:frostbitten (registered after the last /dumpall)
 @from FBB-05
 pace 0.5
@@ -235,7 +235,7 @@ sleep 3
 > summon minecraft:zombie 16206.5 -59 16008.5 {Tags:["fb5zc"],PersistenceRequired:1b,CanPickUpLoot:0b,Attributes:[{Name:"generic.movement_speed",Base:0.0d}]}
 > cdevtest tickwarp 200
 waitlog verb=tickwarp end=done 60
-# diagnostics (r1206cs1, r1211w2b: the skeleton never froze, 20/20 health): its TicksFrozen, StrayConversionTime, armor and effects at 200 ticks
+# diagnostics (r1206cs1, r1211w2b, r1211w3b: no stray; cause Debugify MC-214147, off since 2026-12-11): its StrayConversionTime, armor and effects at 200 ticks (no TicksFrozen is normal for a skeleton)
 > cdevtest entities 16194 -60 16008 1 type=minecraft:skeleton nbt
 > tp @e[tag=fb5zc,limit=1] 16208.5 -58 16008.5
 > cdevtest tickwarp 10

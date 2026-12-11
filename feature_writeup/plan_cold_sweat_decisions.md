@@ -500,3 +500,42 @@ storms), as on farmland.
 - a: as built (rec)
 - b: storm piles only, plain snowfall leaves paths bare (needs a placement hook)
 - Answer:
+
+CS-171. **Debugify's MC-214147 fix off (agent default 2026-12-11, config, unconfirmed; FBB-05, row `temperature #37`).**
+Debugify wraps the skeleton's stray conversion start in `canFreeze()`, but vanilla `Skeleton.canFreeze()` always
+returns false, so no skeleton in powder snow ever turned stray. `config/debugify.json` sets `MC-214147` false (and the
+`configs_edited` copy); Frostbitten Backport's SkeletonFreezeMixin already keeps a skeleton in freeze-immune armor
+(leather) from turning, which is what MC-214147 was meant to fix.
+- a: as set (rec)
+- b: keep Debugify's fix and drop skeleton -> stray conversion
+- Answer:
+
+CS-172. **Ice crystals on stone in Terralith's ice caves (agent default 2026-12-11, built, unconfirmed; FBB-13, row
+`temperature #43`). Owner look wanted.** Terralith 2.3.12's ice caves have no ice floors in this pack (its surface
+rules never name the biome; a census of 49 chunks: stone, deepslate, tuff, calcite, no packed ice, ice or snow), so the
+26.4 crystal placement, which looks down for packed ice, ice, blue ice or snow block, never found a floor: 0 crystals
+in 441 chunks. The placement now also takes overworld stone (`#minecraft:base_stone_overworld`) and calcite as the
+floor, so the crystals stand on cave stone there.
+- a: as built (rec)
+- b: no crystals in Terralith's ice caves (remove the placed feature from the biome modifier)
+- c: lay packed ice patches on those floors first (a new feature), crystals only on them
+- Answer:
+
+CS-173. **Hearth and Icebox setups in tests (agent reading 2026-12-11, test change only; CSW-04, CSW-40, CSW-67, rows
+`temperature #41`, `#58`).** Cold Sweat 2.4.5 reads the Hearth's top (a smokestack piece) and the Icebox's smokestack
+only on the block entity's first tick, and a smokestack chain is a pipe that lets the air out at its far end. The rows
+placed the Hearth bottom before its top (no air paths ever: fuel never drained, `lit=false`) and ran smokestacks
+through the roof (air outside); the Icebox had no smokestack. Rows now place the top first, no roof smokestacks, one
+smokestack on the Icebox. Upstream behavior is kept: a player-placed Hearth gets its top in the same tick.
+- a: keep upstream (rec)
+- b: a pack hook that rechecks the smokestack when a neighbor changes
+- Answer:
+
+CS-174. **CSW-21 tests the shipped snow line region (agent reading 2026-12-11, test change only).** The row ran with
+`snowRegion false` and expected no winter snow on the plains at y112, but with the region off the column falls back to
+Serene Seasons' own winter cooling of temperate biomes (up to 0.8), which snows at any height. With the region on (the
+default, CS-48) plains snow from y48 up in mid winter (as CSW-81); the row now expects snow on both winter tops and
+keeps the spring half (snow at y300, none at y260). Readouts in rain read lower than the dry value snow follows.
+- a: as changed (rec)
+- b: make plains winter snow start higher (a product change to the region numbers)
+- Answer:
