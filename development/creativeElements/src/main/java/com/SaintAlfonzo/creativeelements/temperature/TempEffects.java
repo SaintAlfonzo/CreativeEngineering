@@ -143,7 +143,6 @@ public final class TempEffects {
 			int every = EffectRules.damageInterval(level, spicy, e, WorldTemperature.params());
 			if (player.tickCount % every < 20) hurt(player, level, grace, spicy, e);
 		}
-		if (player.isAlive()) Clothing.second(player);
 		sendState(player, level, grace);
 	}
 
@@ -166,9 +165,9 @@ public final class TempEffects {
 			if (ice != null && player.hasEffect(ice)) return;
 			source = HYPOTHERMIA;
 		} else if (EffectRules.has(level, Feature.HEAT_DAMAGE)) {
-			// does not stack with fire or lava damage unless spicy food brought it (2.13); Fire Resistance (CS-57) and a
-			// full Felsic set (EX-13) keep the heat out
-			boolean resist = player.hasEffect(MobEffects.FIRE_RESISTANCE) || Clothing.fullFelsic(player);
+			// does not stack with fire or lava damage unless spicy food brought it (2.13); Fire Resistance (CS-57) keeps the
+			// heat out (the Felsic set's Fire Resistance was dropped, row temperature #90)
+			boolean resist = player.hasEffect(MobEffects.FIRE_RESISTANCE);
 			if (EffectRules.heatDamageBlocked(player.isOnFire() || player.isInLava(), spicy, resist)) return;
 			source = HEATSTROKE;
 		} else {

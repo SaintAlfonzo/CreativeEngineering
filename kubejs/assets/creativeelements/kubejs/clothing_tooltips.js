@@ -40,14 +40,14 @@ JEIEvents.information(e => {
 		Text.of('Warm clothing: wearing any piece keeps you from freezing in powder snow; deep snow and powder snow need more pieces the deeper you are, from the boots up.'),
 		Text.of('Warm boots stand on top of deep snow and powder snow. Crouch to sink, jump to climb back up; letting go of crouch stops at the next half block.'),
 		Text.of('Without them you sink into deep snow up to half its height and wade slowly.'),
-		Text.of('In the cold a full set is about 1 level warmer, and your body temperature changes more slowly. Works in a cosmetic armor slot.'),
+		Text.of('Leather and cloth warm you by 1.5 levels for a full set, cold-weather fur and wool by 2.5; your body temperature also changes more slowly. Works in a cosmetic armor slot.'),
 	])
 	e.addItem(i.t_cool_clothing, [
 		Text.of('Cool clothing: cools you in the heat; your body temperature changes a little more slowly.'),
-		Text.of('Metal: about 1 level cooler in heat (not in fire or lava), but about 1.5 levels colder in the cold.'),
-		Text.of('Netherite and echo: about 2 levels toward comfortable, from heat and cold alike, never past it.'),
-		Text.of('Felsic: as netherite, and a full set keeps all heat out and gives Fire Resistance. Dragon: a full set keeps out heat and cold.'),
-		Text.of('Values are for a full set; each piece does its share. Works in a cosmetic armor slot.'),
+		Text.of('Metal: 1 level cooler, from hot down to just above freezing, and it reflects much of the heat of fires and other hot blocks. Diamond: 2 levels cooler in the same range.'),
+		Text.of('Netherite: 2 levels toward comfortable, from heat and cold alike, never past it. Botania, echo, felsic, pneumatic and Thermoweave armor: 3 levels. A full felsic set keeps you from getting colder than chilly. A full dragon set keeps you comfortable.'),
+		Text.of('Bone and shell: half a level cooler. Wooden: half a level toward comfortable when cold or hot. Warm-weather clothes: 1.5 levels cooler (half of that when not warm). Sun hats: cooler in the heat only.'),
+		Text.of('Values are for a full set; each piece does its share. A cosmetic armor slot replaces the real one for temperature.'),
 	])
 	e.addItem(i.t_food_warm, [Text.of('Warming food: body temperature 1 level warmer for 3 minutes, never past comfortable.')])
 	e.addItem(i.t_food_cold, [Text.of('Cooling food: body temperature 1 level cooler for 3 minutes, never past comfortable.')])

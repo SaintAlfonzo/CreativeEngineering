@@ -2,14 +2,14 @@
 package com.SaintAlfonzo.creativeelements.temperature;
 
 import com.SaintAlfonzo.creativeelements.surface.SnowPileMath;
-import com.SaintAlfonzo.creativeelements.temperature.ClothingRules.Kind;
+import com.SaintAlfonzo.creativeelements.temperature.ClothingRules.Family;
 import com.SaintAlfonzo.creativeelements.temperature.EffectRules.Feature;
 import com.SaintAlfonzo.creativeelements.temperature.TempScale.Level;
 
 /**
  * Headless checks of the phase 4 rules (plan_cold_sweat.md 2.7, 2.13, EX-11, EX-13, CS-59, SN-7 to SN-9; rows
  * temperature #8, #18, #19, blockrunner #29) against the shipped defaults. Run by tools/test_temperature.sh.
- * Test ids: CSW-H01 clothing table, H02 insulation, H03 Hearth, H04 acclimation, H05 food, H06 spicy, H07 deep
+ * Test ids: CSW-H01 armor families, H02 insulation, H03 Warmth and Frigidness, H04 acclimation, H05 food, H06 spicy, H07 deep
  * snow frost pieces.
  */
 public final class ClothingRulesTest {
@@ -30,60 +30,100 @@ public final class ClothingRulesTest {
 		System.exit(fails == 0 ? 0 : 1);
 	}
 
-	static Kind[] all(Kind k) {
-		return new Kind[] {k, k, k, k};
+	static Family[] all(Family f) {
+		return new Family[] {f, f, f, f};
 	}
 
-	static double t(double world, Kind[] slots) {
-		return ClothingRules.target(world, slots, 0, 0, false, P);
+	static Family[] some(Family f, int n) {
+		Family[] out = all(Family.NONE);
+		for (int i = 0; i < n; i++) out[i] = f;
+		return out;
 	}
 
-	// CSW-H01
+	static double t(double world, Family[] slots) {
+		return ClothingRules.target(world, slots, false, 0, 0, false, false, P);
+	}
+
+	// CSW-H01: armor families (rows temperature #54, #70, #64, #90; CS-107, CS-61)
 	static void clothing() {
-		Kind[] none = all(Kind.NONE);
-		near("nothing worn, hot", 82.5, t(82.5, none));
-		near("plain armor changes nothing", 17.5, t(17.5, all(Kind.PLAIN)));
-		near("metal in heat: 1 level cooler", 67.5, t(82.5, all(Kind.METAL)));
-		near("metal in fire: no cooling", 82.5, ClothingRules.target(82.5, all(Kind.METAL), 0, 0, true, P));
-		near("metal in cold: 1.5 levels colder", 10, t(32.5, all(Kind.METAL)));
-		near("metal in cold: not past the freezing edge", 10, t(17.5, all(Kind.METAL)));
-		near("metal already freezing: no change", 5, t(5, all(Kind.METAL)));
-		near("netherite in heat: 2 levels, capped at the middle", 52.5, t(82.5, all(Kind.HARD)));
-		near("netherite in heat: never past the middle", 50, t(67.5, all(Kind.HARD)));
-		near("netherite in cold: 2 levels warmer", 47.5, t(17.5, all(Kind.HARD)));
-		near("netherite in cold: never past the middle", 50, t(32.5, all(Kind.HARD)));
-		near("leather in cold: 1 level warmer", 32.5, t(17.5, all(Kind.WARM)));
-		near("leather in heat: nothing", 82.5, t(82.5, all(Kind.WARM)));
-		near("half a leather set: half a level", 25, t(17.5, new Kind[] {Kind.WARM, Kind.WARM, Kind.NONE, Kind.NONE}));
-		near("felsic set in burning heat: immune", 50, t(95, all(Kind.FELSIC)));
-		near("felsic set in cold: as netherite", 47.5, t(17.5, all(Kind.FELSIC)));
-		near("three felsic pieces in heat: as netherite only", 95 - 22.5, t(95, new Kind[] {Kind.FELSIC, Kind.FELSIC, Kind.FELSIC, Kind.NONE}));
-		near("dragon set: immune both ways (hot)", 50, t(95, all(Kind.DRAGON)));
-		near("dragon set: immune both ways (cold)", 50, t(5, all(Kind.DRAGON)));
-		near("comfortable middle: no change", 50, t(50, all(Kind.METAL)));
-		eq("cool kinds", true, Kind.METAL.cool() && Kind.HARD.cool() && Kind.FELSIC.cool() && Kind.DRAGON.cool());
-		eq("warm and plain are not cool", false, Kind.WARM.cool() || Kind.PLAIN.cool());
+		near("no armor changes nothing", 17.5, t(17.5, all(Family.NONE)));
+		near("untagged armor changes nothing", 17.5, t(17.5, all(Family.PLAIN)));
+		near("metal in heat: 1 level cooler", 67.5, t(82.5, all(Family.METAL)));
+		near("metal in burning: out of its range", 95, t(95, all(Family.METAL)));
+		near("metal in chilly: 1 level colder", 17.5, t(32.5, all(Family.METAL)));
+		near("metal: not past the freezing edge", 10, t(17.5, all(Family.METAL)));
+		near("metal already freezing: no change", 5, t(5, all(Family.METAL)));
+		near("diamond in heat: 2 levels cooler", 52.5, t(82.5, all(Family.DIAMOND)));
+		near("diamond in chilly: not past the freezing edge", 10, t(32.5, all(Family.DIAMOND)));
+		near("bone: half a level cooler", 42.5, t(50, all(Family.BONE)));
+		near("shell: half a level cooler, even in burning", 87.5, t(95, all(Family.SHELL)));
+		near("netherite in heat: 2 levels", 52.5, t(82.5, all(Family.NETHERITE)));
+		near("netherite in heat: never past the middle", 50, t(67.5, all(Family.NETHERITE)));
+		near("netherite in cold: 2 levels warmer", 47.5, t(17.5, all(Family.NETHERITE)));
+		near("half a netherite set: 1 level (per piece, CS-61)", 67.5, t(82.5, some(Family.NETHERITE, 2)));
+		near("epic in burning: 3 levels to the middle", 50, t(95, all(Family.EPIC)));
+		near("epic in freezing: 3 levels to the middle", 50, t(5, all(Family.EPIC)));
+		near("three dragon pieces: as epic (CS-129)", 61.25, t(95, some(Family.DRAGON, 3)));
+		near("dragon set: immune (hot)", 50, t(95, all(Family.DRAGON)));
+		near("dragon set: immune (cold)", 50, t(5, all(Family.DRAGON)));
+		near("wooden in cold: half a level warmer", 25, t(17.5, all(Family.WOODEN)));
+		near("wooden in chilly: out of its range", 32.5, t(32.5, all(Family.WOODEN)));
+		near("wooden in hot: half a level cooler", 75, t(82.5, all(Family.WOODEN)));
+		near("slime in freezing: nothing", 5, t(5, all(Family.SLIME)));
+		near("slime in chilly: 1 level warmer", 47.5, t(32.5, all(Family.SLIME)));
+		near("slime at 60: 1.4 levels (step 2 of 5)", 81, t(60, all(Family.SLIME)));
+		near("slime in hot: never burning", 89.99, t(80, all(Family.SLIME)));
+		near("chilly clothes in cold: 1.5 levels", 40, t(17.5, all(Family.CLOTHES_CHILLY)));
+		near("chilly clothes: up to warm's hot edge", 74.99, t(70, all(Family.CLOTHES_CHILLY)));
+		near("chilly clothes in hot: nothing", 80, t(80, all(Family.CLOTHES_CHILLY)));
+		near("cold clothes in cold: 2.5 levels", 55, t(17.5, all(Family.CLOTHING_COLD)));
+		near("cold clothes: never burning", 89.99, t(80, all(Family.CLOTHING_COLD)));
+		near("half a leather set: 0.75 level", 28.75, t(17.5, some(Family.CLOTHES_CHILLY, 2)));
+		near("warm clothes in heat: 1.5 levels cooler", 60, t(82.5, all(Family.CLOTHING_WARM)));
+		near("warm clothes below the middle: half of it (CS-129)", 28.75, t(40, all(Family.CLOTHING_WARM)));
+		near("warm clothes: not past chilly's cold edge", 25, t(26, all(Family.CLOTHING_WARM)));
+		near("sun hats in heat: 1.5 levels cooler", 60, t(82.5, all(Family.SUN_HAT)));
+		near("sun hats: not past the middle", 50, t(55, all(Family.SUN_HAT)));
+		near("sun hats below the middle: nothing", 40, t(40, all(Family.SUN_HAT)));
+		near("cardboard: nothing", 82.5, t(82.5, all(Family.CARDBOARD)));
+		near("hats: nothing", 17.5, t(17.5, all(Family.HATS)));
+		near("elytra: nothing", 82.5, t(82.5, some(Family.ELYTRA, 2)));
+		near("comfortable middle: metal still cools", 35, t(50, all(Family.METAL)));
+		near("full felsic set: target never past chilly", 25, ClothingRules.target(5, all(Family.NONE), true, 0, 0, false, false, P));
+		near("full felsic set: body floor", 25, ClothingRules.felsicFloor(10, true, P));
+		near("no felsic set: no floor", 10, ClothingRules.felsicFloor(10, false, P));
+		eq("warming families", true, Family.CLOTHES_CHILLY.warming() && Family.CLOTHING_COLD.warming() && !Family.METAL.warming());
+		eq("no-effect families", true, Family.HATS.noEffect() && Family.CARDBOARD.noEffect() && Family.ELYTRA.noEffect()
+				&& !Family.PLAIN.noEffect());
+		eq("tag paths", "clothes_chilly", Family.CLOTHES_CHILLY.path());
+		near("prismarine set: no water effect", 50, ClothingRules.prismarine(50, 30, all(Family.PRISMARINE), P));
+		near("two prismarine pieces: half", 40, ClothingRules.prismarine(50, 30, some(Family.PRISMARINE, 2), P));
+		near("no prismarine: full water effect", 30, ClothingRules.prismarine(50, 30, all(Family.NONE), P));
+		near("metal set: x0.35 of source heat", 64, ClothingRules.radiant(50, 90, all(Family.METAL), P));
+		near("half a metal set: x0.675", 77, ClothingRules.radiant(50, 90, some(Family.METAL, 2), P));
+		near("metal: cold sources untouched", 30, ClothingRules.radiant(50, 30, all(Family.METAL), P));
 	}
 
 	// CSW-H02
 	static void insulation() {
-		near("insulation: 0.04 levels a point", 0.6, ClothingRules.insulation(1, P));
-		near("insulation capped at 2 levels", 30, ClothingRules.insulation(500, P));
-		near("goat fur sewn (38 cold) in cold", 17.5 + 38 * 0.04 * 15, ClothingRules.target(17.5, all(Kind.NONE), 38, 0, false, P));
-		near("insulation never past the middle", 50, ClothingRules.target(40, all(Kind.NONE), 100, 0, false, P));
-		near("heat insulation in heat", 82.5 - 20 * 0.6, ClothingRules.target(82.5, all(Kind.NONE), 0, 20, false, P));
-		near("cold insulation does nothing in heat", 82.5, ClothingRules.target(82.5, all(Kind.NONE), 40, 0, false, P));
-		near("on top of leather in cold", 32.5 + 10 * 0.6, ClothingRules.target(17.5, all(Kind.WARM), 10, 0, false, P));
+		near("goat fur sewn (38 cold) in cold", 17.5 + 38 * 0.04 * 15, ClothingRules.insulate(17.5, 38, 0, P));
+		near("insulation never past the middle", 50, ClothingRules.insulate(40, 100, 0, P));
+		near("heat insulation in heat", 82.5 - 20 * 0.6, ClothingRules.insulate(82.5, 0, 20, P));
+		near("cold insulation does nothing in heat", 82.5, ClothingRules.insulate(82.5, 40, 0, P));
+		near("after the armor: chilly clothes then 10 points", 40 + 10 * 0.6,
+				ClothingRules.target(17.5, all(Family.CLOTHES_CHILLY), false, 10, 0, false, false, P));
 	}
 
-	// CSW-H03 (row temperature #18: Hearth, Boiler, Icebox through Cold Sweat's Warmth and Frigidness)
+	// CSW-H03: Warmth and Frigidness, flat 2.5 levels (CS-108, row temperature #58)
 	static void thermal() {
-		near("no source", 17.5, ClothingRules.thermal(17.5, 0, 0, P));
-		near("hearth strength 5: half way", 33.75, ClothingRules.thermal(17.5, 5, 0, P));
-		near("hearth strength 10: all the way", 50, ClothingRules.thermal(17.5, 10, 0, P));
-		near("warmth does nothing in heat", 82.5, ClothingRules.thermal(82.5, 10, 0, P));
-		near("icebox cools heat", 66.25, ClothingRules.thermal(82.5, 0, 5, P));
-		near("frigidness does nothing in cold", 17.5, ClothingRules.thermal(17.5, 0, 10, P));
+		near("no effect", 17.5, ClothingRules.thermal(17.5, false, false, P));
+		near("warmth: 2.5 levels warmer", 55, ClothingRules.thermal(17.5, true, false, P));
+		near("warmth: capped at warm", 74.99, ClothingRules.thermal(50, true, false, P));
+		near("warmth does nothing in hot", 80, ClothingRules.thermal(80, true, false, P));
+		near("frigidness: 2.5 levels cooler", 45, ClothingRules.thermal(82.5, false, true, P));
+		near("frigidness: capped at chilly", 25, ClothingRules.thermal(30, false, true, P));
+		near("frigidness does nothing in cold", 20, ClothingRules.thermal(20, false, true, P));
+		near("after armor and insulation", 74.99, ClothingRules.target(17.5, all(Family.CLOTHES_CHILLY), false, 0, 0, true, false, P));
 	}
 
 	// CSW-H04 (CS-59)

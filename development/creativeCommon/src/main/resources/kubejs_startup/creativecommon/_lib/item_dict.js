@@ -43,9 +43,24 @@ i.t_freeze_immune_wearables = '#minecraft:freeze_immune_wearables'; // warm clot
 // temperature clothing table and food (Creative Elements, plan_cold_sweat.md 2.7, 2.13; rows temperature #8, #19, #28)
 i.t_cool_clothing = '#creativeelements:cool_clothing'; // cools in heat: metal, netherite, echo, Felsic, dragon ("Cool clothing" tooltip)
 i.t_clothing_metal = '#creativeelements:clothing/metal';
-i.t_clothing_netherite = '#creativeelements:clothing/netherite'; // netherite and echo
-i.t_clothing_felsic = '#creativeelements:clothing/felsic';
+i.t_clothing_netherite = '#creativeelements:clothing/netherite';
+i.t_clothing_felsic = '#creativeelements:clothing/felsic'; // felsic set: cold immunity (temperature #90); its pieces are also epic
 i.t_clothing_dragon = '#creativeelements:clothing/dragon';
+// armor families of the temperature rework (cold_sweat_clothing_families.md section 3; rows temperature #54, #64)
+i.t_clothing_epic = '#creativeelements:clothing/epic';
+i.t_clothing_bone = '#creativeelements:clothing/bone';
+i.t_clothing_diamond = '#creativeelements:clothing/diamond';
+i.t_clothing_prismarine = '#creativeelements:clothing/prismarine';
+i.t_clothing_wooden = '#creativeelements:clothing/wooden';
+i.t_clothing_cardboard = '#creativeelements:clothing/cardboard';
+i.t_clothing_slime = '#creativeelements:clothing/slime';
+i.t_clothing_clothes_chilly = '#creativeelements:clothing/clothes_chilly';
+i.t_clothing_clothing_cold = '#creativeelements:clothing/clothing_cold';
+i.t_clothing_clothing_warm = '#creativeelements:clothing/clothing_warm';
+i.t_clothing_sun_hat = '#creativeelements:clothing/sun_hat';
+i.t_clothing_shell = '#creativeelements:clothing/shell';
+i.t_clothing_hats = '#creativeelements:clothing/hats';
+i.t_clothing_elytra = '#creativeelements:clothing/elytra';
 i.t_food_warm = '#creativeelements:food/warm';
 i.t_food_cold = '#creativeelements:food/cold';
 i.t_food_spicy = '#creativeelements:food/spicy';

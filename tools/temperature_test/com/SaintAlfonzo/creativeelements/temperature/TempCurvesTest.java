@@ -183,11 +183,13 @@ public final class TempCurvesTest {
 	}
 
 	static void body() {
-		near("bare with sky", 1.5625, TempCurves.driftFactor(false, true, 0, 0, 0, P));
-		near("full plain armor 40% slower", 0.6, TempCurves.driftFactor(false, false, 4, 0, 0, P));
-		near("full warm clothing slower", 0.4, TempCurves.driftFactor(false, false, 0, 4, 0, P));
-		near("full cool clothing faster than plain", 0.8, TempCurves.driftFactor(false, false, 0, 0, 4, P));
-		near("snow speeds it", 0.9, TempCurves.driftFactor(true, false, 4, 0, 0, P));
+		near("bare with sky", 1.5625, TempCurves.driftFactor(false, true, 0, 0, P));
+		near("full armor 40% slower", 0.6, TempCurves.driftFactor(false, false, 4, 0, P));
+		near("full warm clothing slower", 0.4, TempCurves.driftFactor(false, false, 4, 4, P));
+		near("snow or fluid speeds it", 0.9, TempCurves.driftFactor(true, false, 4, 0, P));
+		near("powder snow: fast (row temperature #59)", 1.8, TempCurves.driftFactor(true, true, false, false, false, 4, 0, P));
+		near("on fire: faster", 3.6, TempCurves.driftFactor(false, false, true, false, false, 4, 0, P));
+		near("lava: fastest", 7.2, TempCurves.driftFactor(false, false, true, true, false, 4, 0, P));
 		double body = 50;
 		for (int s = 0; s < 15; s++) body = TempCurves.drift(body, 0, 1, 1, P);
 		near("1 level in 15 s", 35, body);

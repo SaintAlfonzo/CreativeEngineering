@@ -441,17 +441,20 @@ Cold Sweat's Ice Resistance snowflake and vanilla's Fire Resistance flame; no bu
   clears; with and without armor it sits flush, not bulging; a second player sees it.
 - [ ] **CSW-35 Wire Thermometer:** Power Grid's Thermometer block shows as "Wire Thermometer" in JEI, its tooltip and as
   a display source; Cold Sweat's Thermometer is still "Thermometer".
-- [ ] **CSW-36 Clothing table:** `/elementstemp` in a desert at noon (hot) and a snowy plains at night (cold), each with no
-  armor, full iron, full netherite, full leather, full Felsic, full dragon; carry a Thermometer and hover the HUD icon ->
-  the "Clothing and heat sources" line: iron about -15 in heat and -22 in cold (not below the freezing edge), netherite
-  pulls toward comfortable and stops there, leather +15 in cold only, Felsic and dragon sets keep the heat out, dragon
-  the cold too; the body drifts to that value. In lava or on fire iron does not cool. (`temperature #8`)
-- [ ] **CSW-37 Cosmetic slots:** empty armor slots, leather in the Cosmetic Armor slots -> the same +15 in the cold as
-  worn leather; iron worn with leather cosmetic -> iron counts. (`temperature #8`)
+- [ ] **CSW-36 Armor families:** `/elementstemp` in a desert at noon (hot) and a snowy plains at night (cold), each with
+  no armor, full iron, diamond, netherite, Botania manasteel, leather, Wardrobe snowy, Wardrobe desert, Immersive
+  Armors slime and wooden, a sombrero, full dragon; hover the HUD icon -> the target line: iron about -15 in heat and
+  in cold not below the freezing edge, diamond -30; netherite pulls 30 and manasteel 45 toward comfortable and stop
+  there; leather +22.5 in cold but never past warm, snowy +37.5 never into burning; desert -22.5 in heat; sombrero
+  cools in the desert only; dragon keeps comfortable. Next to a lit furnace or lava in full iron the source adds about a
+  third of the heat it adds without armor. (`temperature #54`, `#64`)
+- [ ] **CSW-37 Cosmetic slots and partial sets:** iron worn with leather in the Cosmetic Armor slots -> leather counts
+  (the cosmetic slot overrides); 2 netherite pieces in the desert -> half of the full set's pull. (`temperature #70`)
 - [ ] **CSW-38 Insulation:** sew goat fur into an iron chestplate at the Sewing Table -> the clothing line in the cold rises
   by about 0.6 per point, never past comfortable; hoglin armor cools in the Nether. (`temperature #8`)
-- [ ] **CSW-39 Felsic:** full Felsic set -> Fire Resistance stays on (ambient, no particles); in the Nether the body never
-  passes comfortable; no heat damage even when spicy food makes it burning. (`temperature #8`, EX-13)
+- [ ] **CSW-39 Felsic:** full Felsic set -> no Fire Resistance; in a frozen peaks night the body never falls below
+  chilly (`/elementstemp`); in the Nether it acts as epic armor (3 levels toward comfortable) and heat damage still
+  hurts at burning. (`temperature #90`, `#59`)
 - [ ] **CSW-40 Hearth, Boiler, Icebox:** stand by a fueled Hearth in the cold -> the clothing line moves toward
   comfortable and the body follows; Icebox in a desert -> cools; no potion goes into the Hearth; clay and clay balls
   are no fuel; hover coal, blaze rod, snowball, blue ice -> "Fuel: Hearth 55 heat, Boiler 55" style line. (`temperature
@@ -544,6 +547,17 @@ Cold Sweat's Ice Resistance snowflake and vanilla's Fire Resistance flame; no bu
   fur (also when killed by a mob or in a hopper trap); kill 20 hoglins with a sword -> 1 hoglin hide each and no
   leather; 20 with a knife -> about 1.5 hides each; JEI lists both hoglin hide -> leather ways (crafting 1 -> 2, knife
   cut 1 -> 4). (`temperature #40`)
+- [ ] **CSW-67 Warmth and Frigidness:** stand by a fueled Hearth in a cold biome with no armor -> Cold Sweat's Warmth is on
+  and the target is 2.5 levels (37.5) warmer, never past warm; an Icebox in a desert -> Frigidness, 37.5 cooler, never
+  past chilly. (`temperature #58`, `#41`)
+- [ ] **CSW-68 Drift speed:** with `/elementstemp` once a second, no armor in a cold river -> the body moves about 1.5x
+  the dry speed; set on fire in a warm biome -> it reaches burning within seconds, in lava faster still; in powder snow it
+  falls fast but slower than on fire; a full set of any armor slows it 40%, of leather or fur 60%. (`temperature #67`,
+  `#59`)
+- [ ] **CSW-69 Prismarine:** full Immersive Armors prismarine set, stand in cold water and in the rain -> the water and
+  rain lines change the surroundings by nothing; two pieces -> half. (`temperature #54`)
+- [ ] **CSW-70 Untagged armor warning:** start a server -> `logs/latest.log` has one `[creativeelements] [temperature]`
+  line: either every armor item is in a temperature family, or a warning listing the untagged ones. (`temperature #50`)
 
 ## 9. History
 

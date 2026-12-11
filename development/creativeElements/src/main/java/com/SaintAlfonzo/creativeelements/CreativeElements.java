@@ -132,6 +132,9 @@ public class CreativeElements {
 		ModLoadingContext.get().registerConfig(ModConfig.Type.CLIENT, com.SaintAlfonzo.creativeelements.temperature.TempClientConfig.SPEC,
 				MOD_ID + "-client.toml");
 		modEventBus.addListener(ElementsConfig.TEMPERATURE::onConfig);
+		// untagged armor warning once tags are loaded (row temperature #50)
+		MinecraftForge.EVENT_BUS.addListener(EventPriority.NORMAL, false, net.minecraftforge.event.server.ServerStartedEvent.class,
+				event -> com.SaintAlfonzo.creativeelements.temperature.Clothing.warnUntagged());
 		MinecraftForge.EVENT_BUS.addListener(com.SaintAlfonzo.creativeelements.temperature.SurfaceHeights::onSave);
 		MinecraftForge.EVENT_BUS.addListener(com.SaintAlfonzo.creativeelements.temperature.SurfaceHeights::onLoad);
 		MinecraftForge.EVENT_BUS.addListener(com.SaintAlfonzo.creativeelements.temperature.BodyTemperature::onPlayerTick);

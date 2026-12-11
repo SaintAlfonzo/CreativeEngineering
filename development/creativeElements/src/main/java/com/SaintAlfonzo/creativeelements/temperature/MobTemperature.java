@@ -261,7 +261,7 @@ public final class MobTemperature {
 		double reading = reading(mob, pr, mp, level);
 		int warm = 0;
 		for (ItemStack s : mob.getArmorSlots()) {
-			if (!s.isEmpty() && Clothing.kindOf(s) == ClothingRules.Kind.WARM) warm++;
+			if (Clothing.familyOf(s).warming()) warm++;
 		}
 		double felt = MobRules.felt(reading, Acclimation.get(mob), warm, mp, p);
 		TempScale.Level lv = TempScale.levelOf(felt, p);

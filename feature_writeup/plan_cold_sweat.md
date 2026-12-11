@@ -1180,4 +1180,7 @@ places, CS-125) built; `#44` and `#45` were test faults (adaptive river; blaze d
 fixed. Analysed, not fixed (leads in their row logs): `temperature #37`, `#43`. R1 part 3 (third agent):
 `mod-integration #127` (a test fault: SRM-12 rewritten over a chunk), `#128` (Serene Seasons ended winter thunder,
 CS-127), `biomes #23` (overlapping drifts lowered snow; wall cap to convergence; CS-128 reading) built. R1 left:
-`temperature #37` (rerun FBB-05 first), `#43` (crevasse check), both for the next scratch wave. Next: R2.
+`temperature #37` (rerun FBB-05 first), `#43` (crevasse check), both for the next scratch wave. R2 part 1 (fourth
+agent): armor families and the target calculation, `temperature #54`, `#70`, `#67`, `#58` with `#41`, `#90` with `#59`,
+`#64`, `#50` built (readings CS-129 to CS-131). Next: R2 part 2, the insulation kinds and sewing table from
+`temperature #55` (`#56`, `#51`), then `#57`, `#52`, `#53`, `#61`, `#62`, `#89`, `#71`.
