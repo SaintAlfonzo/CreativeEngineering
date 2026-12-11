@@ -145,6 +145,8 @@ public class CreativeElements {
 		if (ModList.get().isLoaded("cold_sweat")) {
 			com.SaintAlfonzo.creativeelements.temperature.coldsweat.ColdSweatBridge.register();
 		}
+		// Insulation kinds and the sewing table on Cold Sweat's block (rows temperature #55, #56; temperature/sewing/)
+		com.SaintAlfonzo.creativeelements.temperature.sewing.Sewing.register(modEventBus);
 		// Phase 3 (plan_cold_sweat.md 2.6; rows temperature #6, #7, #27, #33): level effects and their penalties,
 		// trade-offs, frost and heat damage, new-player grace, no sleeping when too hot or cold, the HUD state and frost
 		// overlay sync, frost on players; mixins NoSprintMixin, FrozenHeartsMixin, ColdSweatTempEffectMixin.

@@ -52,7 +52,7 @@ public final class Clothing {
 	private static final ResourceLocation WARMTH = new ResourceLocation("cold_sweat", "warmth");
 	private static final ResourceLocation FRIGIDNESS = new ResourceLocation("cold_sweat", "frigidness");
 
-	/** Cold Sweat insulation per player: [cold, heat] points (ColdSweatBridge, once a second). */
+	/** Cold Sweat curio insulation per player: [cold, heat] points (ColdSweatBridge, once a second). */
 	private static final Map<UUID, double[]> INSULATION = new ConcurrentHashMap<>();
 
 	public static void setInsulation(UUID player, double cold, double heat) {
@@ -130,9 +130,29 @@ public final class Clothing {
 	/** The temperature the body drifts to from the surroundings {@code world}: armor, insulation, Warmth and Frigidness. */
 	public static double target(LivingEntity entity, double world) {
 		TempParams p = WorldTemperature.params();
-		double[] ins = INSULATION.getOrDefault(entity.getUUID(), new double[2]);
-		return ClothingRules.target(world, worn(entity), fullFelsic(entity), ins[0], ins[1], has(entity, WARMTH),
+		double[] ins = insulation(entity, p);
+		return ClothingRules.target(world, worn(entity), fullFelsic(entity), ins[0], ins[1], ins[2], has(entity, WARMTH),
 				has(entity, FRIGIDNESS), p);
+	}
+
+	/**
+	 * [cold levels, heat levels, immune share] of the sewn insulation kinds on the worn pieces (row temperature #55; a
+	 * filled cosmetic slot's piece counts, as for the families), plus Cold Sweat curio points (ColdSweatBridge).
+	 */
+	public static double[] insulation(LivingEntity entity, TempParams p) {
+		IItemHandler cosmetic = entity instanceof Player pl ? cosmetic(pl) : null;
+		InsulationKinds.Kind[] kinds = new InsulationKinds.Kind[SLOTS.length];
+		for (int i = 0; i < SLOTS.length; i++) {
+			ItemStack c = cosmetic != null ? cosmeticStack(cosmetic, SLOTS[i]) : ItemStack.EMPTY;
+			kinds[i] = com.SaintAlfonzo.creativeelements.temperature.sewing.Sewing.insulation(c.isEmpty() ? entity.getItemBySlot(SLOTS[i]) : c);
+		}
+		double[] out = InsulationKinds.levels(kinds, p.slotShares);
+		double[] curios = INSULATION.get(entity.getUUID());
+		if (curios != null) {
+			out[0] += ClothingRules.pointsToLevels(curios[0], p);
+			out[1] += ClothingRules.pointsToLevels(curios[1], p);
+		}
+		return out;
 	}
 
 	private static boolean has(LivingEntity entity, ResourceLocation id) {

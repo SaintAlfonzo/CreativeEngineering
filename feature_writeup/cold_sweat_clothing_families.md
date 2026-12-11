@@ -101,6 +101,9 @@ Rates are TBD unless a number is given. Members are last.
   bottom-left slot shows the insulated version in the right (result) slot, which can be hovered before taking it. An
   insulated piece put into the right slot, then taking the armor or the insulation out on the left, converts it back and
   leaves both components, no losses. No new slot, so no new texture (owner, 2026-12-08).
+- Built 2026-12-11 (rows `temperature #55`, `#56`; defaults CS-132 to CS-134): the kinds below are the config list
+  `[temperature.clothing] insulationKinds` in creativeelements-common.toml; Cold Sweat's table block opens the pack's
+  menu on its own background.
 
 ### 3d. Insulation kinds, current and proposed
 
@@ -164,7 +167,7 @@ clothing_warm and epic families, plus the second-layer insulation above.
 Add a JEI category for the sewing table: for each insulation kind it shows the armor piece, the insulation items it
 takes (2, or 4 for a chestplate), the insulated result, and the set bonus with its side (heat, cold, both). It also
 shows the self-insulation rule (a piece made of a material cannot take it), feather fluff returned when feathers are
-unsewn, and that dragon armor cannot be insulated. Not designed or built yet; it needs its own TODO row.
+unsewn, and that dragon armor cannot be insulated. Built 2026-12-11 (row `temperature #51`): one page per kind and slot.
 
 ## 4. Not assigned (missed or unclear)
 

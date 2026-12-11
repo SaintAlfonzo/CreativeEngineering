@@ -105,3 +105,29 @@ hat. Power Grid's portable battery (no item dict key) stays untagged and shows i
 - a: as built (rec)
 - b: a different family for some of them (name them)
 - Answer:
+
+CS-132. **Dragon-scale pieces and partial sets (agent default 2026-12-11, built, unconfirmed).** A piece insulated with
+dragon scales counts as a dragon piece: four dragon pieces (armor or scales, mixed) keep the body at comfortable's
+middle; fewer pull toward the middle like a partial dragon set (epic levels times their share). Row `temperature #55`.
+- a: as built (rec)
+- b: one dragon-scale piece makes the wearer fully immune
+- Answer:
+
+CS-133. **Where the insulation kinds live (agent default 2026-12-11, built, unconfirmed).** The kinds table (side, set
+bonus, insulator items or tags, the armor made of the kind, the unsew return) is one config list,
+`[temperature.clothing] insulationKinds` in creativeelements-common.toml, not item tags; Cold Sweat's own insulators and
+insulating armor lists are emptied (its curios still count, as points). Armor sewn under Cold Sweat's old system keeps
+its old data but gives nothing now. Only armor items (not elytra, curios or blocks) can be insulated; a sewn piece's
+tooltip names what it was sewn with. Rows `temperature #55`, `#56`.
+- a: as built (rec)
+- b: item tags per kind through the tag helper
+- Answer:
+
+CS-134. **Sewing table flow details (agent default 2026-12-11, built, unconfirmed).** The pack's menu replaces Cold
+Sweat's on its sewing table block (same background texture, same slot places). Sewing takes 2 (chestplate 4) from the
+insulator stack; an insulated piece put into the empty result slot shows its parts on the left, taking either part
+splits it, taking the piece back cancels; shift-click works the same way. Sneak-clicking with an item in hand places
+blocks as usual. Row `temperature #56`.
+- a: as built (rec)
+- b: change a detail (name it)
+- Answer:

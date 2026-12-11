@@ -38,6 +38,7 @@ public final class TempConfig {
 			powderFactor, armorPiece, warmPiece, minFactor;
 	/** [temperature.clothing] (phase 4, row temperature #8). */
 	public final ForgeConfigSpec.ConfigValue<String> familyTagPrefix, felsicTag;
+	public final ForgeConfigSpec.ConfigValue<List<? extends String>> insulationKinds;
 	private final ForgeConfigSpec.ConfigValue<List<? extends Number>> slotShares;
 	/** [temperature.clothing] family values (rows temperature #54, #58), levels for a full set. */
 	private final ForgeConfigSpec.DoubleValue metalLevels, diamondLevels, boneLevels, shellLevels, netheriteLevels,
@@ -185,9 +186,15 @@ public final class TempConfig {
 		warmClothesLevels = dbl(b, "clothingWarm", "Warm-weather clothes: levels cooler, down to chilly's cold edge (sun hats: in heat only, down to the middle).", d.warmClothesLevels, 0, 10);
 		warmClothesBelowShare = dbl(b, "clothingWarmBelow", "Warm-weather clothes below comfortable's middle: this share of it.", d.warmClothesBelowShare, 0, 1);
 		prismarineWater = dbl(b, "prismarineWater", "Prismarine: share of the water and rain effect a full set takes away.", d.prismarineWater, 0, 1);
-		insulationPerPoint = dbl(b, "insulationPerPoint", "Cold Sweat insulation: levels per point (a sewn goat fur is 2 cold points).",
+		insulationPerPoint = dbl(b, "insulationPerPoint", "Cold Sweat curio insulation: levels per point (sewn insulation is by kind since row temperature #55).",
 				d.insulationPerPoint, 0, 10);
-		insulationMax = dbl(b, "insulationMax", "Cold Sweat insulation: most levels, toward comfortable's middle.", d.insulationMax, 0, 10);
+		insulationMax = dbl(b, "insulationMax", "Insulation: most levels per side, toward comfortable's middle.", d.insulationMax, 0, 10);
+		insulationKinds = b.comment("Insulation kinds sewn at the sewing table (row temperature #55, families doc 3d): kind|side|setBonus|insulators|madeOf|returns.",
+				"side: heat, cold, both or immune (dragon scales: the piece counts as dragon armor). setBonus: levels for four",
+				"insulated pieces, each piece its slotShares share. insulators and madeOf: item ids, #tags or namespace:prefix*,",
+				"space separated; madeOf armor cannot take its own kind. returns: the item unsewing gives back (blank: the sewn item).",
+				"Cost: 2 items, 4 for a chestplate. Dragon armor cannot be insulated.")
+				.defineList("insulationKinds", InsulationKinds.DEFAULT_LINES, InsulationKinds::valid);
 		thermalLevels = dbl(b, "thermal", "Warmth and Frigidness (Hearth, Boiler, Icebox): flat levels, capped at warm and chilly.",
 				d.thermalLevels, 0, 10);
 		b.pop();

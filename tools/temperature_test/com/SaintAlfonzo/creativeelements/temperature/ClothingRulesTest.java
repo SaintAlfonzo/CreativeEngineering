@@ -41,7 +41,7 @@ public final class ClothingRulesTest {
 	}
 
 	static double t(double world, Family[] slots) {
-		return ClothingRules.target(world, slots, false, 0, 0, false, false, P);
+		return ClothingRules.target(world, slots, false, 0, 0, 0, false, false, P);
 	}
 
 	// CSW-H01: armor families (rows temperature #54, #70, #64, #90; CS-107, CS-61)
@@ -89,7 +89,7 @@ public final class ClothingRulesTest {
 		near("hats: nothing", 17.5, t(17.5, all(Family.HATS)));
 		near("elytra: nothing", 82.5, t(82.5, some(Family.ELYTRA, 2)));
 		near("comfortable middle: metal still cools", 35, t(50, all(Family.METAL)));
-		near("full felsic set: target never past chilly", 25, ClothingRules.target(5, all(Family.NONE), true, 0, 0, false, false, P));
+		near("full felsic set: target never past chilly", 25, ClothingRules.target(5, all(Family.NONE), true, 0, 0, 0, false, false, P));
 		near("full felsic set: body floor", 25, ClothingRules.felsicFloor(10, true, P));
 		near("no felsic set: no floor", 10, ClothingRules.felsicFloor(10, false, P));
 		eq("warming families", true, Family.CLOTHES_CHILLY.warming() && Family.CLOTHING_COLD.warming() && !Family.METAL.warming());
@@ -104,14 +104,39 @@ public final class ClothingRulesTest {
 		near("metal: cold sources untouched", 30, ClothingRules.radiant(50, 30, all(Family.METAL), P));
 	}
 
-	// CSW-H02
+	// CSW-H02: insulation kinds (row temperature #55, CS-113 to CS-115, CS-132)
 	static void insulation() {
-		near("goat fur sewn (38 cold) in cold", 17.5 + 38 * 0.04 * 15, ClothingRules.insulate(17.5, 38, 0, P));
-		near("insulation never past the middle", 50, ClothingRules.insulate(40, 100, 0, P));
-		near("heat insulation in heat", 82.5 - 20 * 0.6, ClothingRules.insulate(82.5, 0, 20, P));
-		near("cold insulation does nothing in heat", 82.5, ClothingRules.insulate(82.5, 40, 0, P));
-		near("after the armor: chilly clothes then 10 points", 40 + 10 * 0.6,
-				ClothingRules.target(17.5, all(Family.CLOTHES_CHILLY), false, 10, 0, false, false, P));
+		java.util.Map<String, InsulationKinds.Kind> k = InsulationKinds.parse(InsulationKinds.DEFAULT_LINES);
+		check("every shipped kind line parses", k.size() == InsulationKinds.DEFAULT_LINES.size());
+		check("ravager hide is cold 1.75 (CS-115)", k.get("ravager_hide").side() == InsulationKinds.Side.COLD && k.get("ravager_hide").levels() == 1.75);
+		check("cotton boll is heat 1.0 (CS-115)", k.get("cotton_boll").side() == InsulationKinds.Side.HEAT && k.get("cotton_boll").levels() == 1.0);
+		check("feathers return fluff (CS-113)", k.get("feathers").returns().equals("create_crush_everything:feather_fluff"));
+		check("bad line skipped", InsulationKinds.parse(java.util.List.of("x|warm|1|a:b", "y|cold|1|")).isEmpty());
+		check("cost: chestplate 4, others 2", InsulationKinds.cost(1) == 4 && InsulationKinds.cost(0) == 2 && InsulationKinds.cost(3) == 2);
+		check("prefix matcher", InsulationKinds.idMatches("cold_sweat:goat_fur_boots", "cold_sweat:goat_fur_*")
+				&& !InsulationKinds.idMatches("cold_sweat:goat_fur", "cold_sweat:goat_fur_*"));
+		InsulationKinds.Kind wool = k.get("wool"), leather = k.get("leather"), thermo = k.get("thermoweave"), dragon = k.get("dragon_scales");
+		double[] full = InsulationKinds.levels(new InsulationKinds.Kind[] {wool, wool, wool, wool}, P.slotShares);
+		near("four wool pieces: the set bonus, cold", 0.75, full[0]);
+		near("wool: no heat side", 0, full[1]);
+		double[] one = InsulationKinds.levels(new InsulationKinds.Kind[] {null, wool, null, null}, P.slotShares);
+		near("one wool piece: 25% of the set bonus", 0.1875, one[0]);
+		double[] mixed = InsulationKinds.levels(new InsulationKinds.Kind[] {leather, leather, thermo, null}, P.slotShares);
+		near("leather both sides + thermoweave: cold", 0.25 + 0.5, mixed[0]);
+		near("leather both sides + thermoweave: heat", 0.25 + 0.5, mixed[1]);
+		near("dragon scales: immune share", 0.5, InsulationKinds.levels(new InsulationKinds.Kind[] {dragon, dragon, null, null}, P.slotShares)[2]);
+		near("full wool set in cold: 0.75 levels warmer", 17.5 + 0.75 * 15, ClothingRules.insulate(17.5, 0.75, 0, P));
+		near("insulation never past the middle", 50, ClothingRules.insulate(45, 2, 0, P));
+		near("insulation capped at insulationMax", 17.5 + 2 * 15, ClothingRules.insulate(17.5, 5, 0, P));
+		near("heat insulation in heat", 82.5 - 1.5 * 15, ClothingRules.insulate(82.5, 0, 1.5, P));
+		near("cold insulation does nothing in heat", 82.5, ClothingRules.insulate(82.5, 2, 0, P));
+		near("after the armor: chilly clothes then 0.4 levels", 40 + 0.4 * 15,
+				ClothingRules.target(17.5, all(Family.CLOTHES_CHILLY), false, 0.4, 0, 0, false, false, P));
+		near("four dragon-scale pieces: the middle", 50, ClothingRules.target(-20, all(Family.NONE), false, 0, 0, 1, false, false, P));
+		near("dragon armor + dragon scales make a full set", 50,
+				ClothingRules.target(120, some(Family.DRAGON, 2), false, 0, 0, 0.5, false, false, P));
+		check("half dragon scales: pulls toward the middle", ClothingRules.target(-20, all(Family.NONE), false, 0, 0, 0.5, false, false, P) > -20);
+		near("curio points: 0.04 levels a point", 0.4, ClothingRules.pointsToLevels(10, P));
 	}
 
 	// CSW-H03: Warmth and Frigidness, flat 2.5 levels (CS-108, row temperature #58)
@@ -123,7 +148,7 @@ public final class ClothingRulesTest {
 		near("frigidness: 2.5 levels cooler", 45, ClothingRules.thermal(82.5, false, true, P));
 		near("frigidness: capped at chilly", 25, ClothingRules.thermal(30, false, true, P));
 		near("frigidness does nothing in cold", 20, ClothingRules.thermal(20, false, true, P));
-		near("after armor and insulation", 74.99, ClothingRules.target(17.5, all(Family.CLOTHES_CHILLY), false, 0, 0, true, false, P));
+		near("after armor and insulation", 74.99, ClothingRules.target(17.5, all(Family.CLOTHES_CHILLY), false, 0, 0, 0, true, false, P));
 	}
 
 	// CSW-H04 (CS-59)
@@ -200,6 +225,11 @@ public final class ClothingRulesTest {
 	static void eq(String what, Object want, Object got) {
 		if (want.equals(got)) oks++;
 		else fail(what + ": expected " + want + ", got " + got);
+	}
+
+	static void check(String what, boolean ok) {
+		if (ok) oks++;
+		else fail(what);
 	}
 
 	static void near(String what, double want, double got) {
