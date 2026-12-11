@@ -405,7 +405,10 @@ global.removedItems.push(
 	i.gilded_rose_axe,
 	i.gilded_rose_shovel,
 	i.gilded_rose_hoe,
-	i.excavation_drill
+	i.excavation_drill,
+	// 26.4 brittle ice is ported by Frostbitten Backport but disabled in the pack (plan_cold_sweat.md CS-92,
+	// TODO temperature #46).
+	i.brittle_ice
 );
 
 // Floral Enchantment's 31 large pots (empty and filled) are hidden; a pack pot replaces them (flower_pots.md 3.2.9).

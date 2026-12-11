@@ -5,3 +5,8 @@
 [Blocks]
 	"Custom Freezing Behavior" = false
 	"Custom Ice Drops" = false
+
+# Sleep: the pack refuses sleep at hot, burning, cold and freezing body temperature (Creative Elements, plan 2.13);
+# Cold Sweat's own check read its world value and refused sleep at chilly (row temperature #42).
+[Misc]
+	"Check Sleeping Conditions" = false

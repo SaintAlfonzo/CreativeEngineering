@@ -900,18 +900,18 @@ Answers to CS-104 to CS-108 and the notes that followed. Design table, values an
 [cold_sweat_clothing_families.md](cold_sweat_clothing_families.md). Rows: `temperature #49` (rework), `#50` (log warning
 for untagged armor), `#51` (JEI sewing tab); build rows and order: section 12.
 
-- CS-104 (`temperature #39`): tag plains and forest temperate by base biome temperature; rivers and beaches stay adaptive
+- Ruling CS-104 (`temperature #39`): tag plains and forest temperate by base biome temperature; rivers and beaches stay adaptive
   and adapt to every Calendar and other-mod temperature and season change.
-- CS-105 (`temperature #40`): Cold Sweat goat fur; a goat drops fur and can be sheared for extra like a sheep (bald
+- Ruling CS-105 (`temperature #40`): Cold Sweat goat fur; a goat drops fur and can be sheared for extra like a sheep (bald
   model and texture to check, isometric render); only hoglin hide drops from hoglins; a hide-to-leather recipe must exist.
-- CS-106: level effects are event-driven, permanent, not removable by milk, shown by the pack's own HUD display and
+- Ruling CS-106: level effects are event-driven, permanent, not removable by milk, shown by the pack's own HUD display and
   inventory widget (hover lists the causes). Re-evaluated on reload, join, respawn, gamemode switch, death and level
   change; the old effect is removed first; 5 s cooldown with one queued evaluation; once-a-minute safety check; body
   temperature saved across sessions; `/effect give` of a level sets the body temperature to that level's middle.
-- CS-107: drift rate is constant; armor and insulation change only the target. Armor families, caps and values are in
+- Ruling CS-107: drift rate is constant; armor and insulation change only the target. Armor families, caps and values are in
   the families doc (full-set levels). Calculation order, outside in: environment, blocks, armor, insulation, effects,
   foods; armor acts only inside its range and is clamped in its own step.
-- CS-108 (`temperature #41`): Hearth and Icebox are heat sources plus Warmth and Frigidness (flat 2.5 levels, capped at
+- Ruling CS-108 (`temperature #41`): Hearth and Icebox are heat sources plus Warmth and Frigidness (flat 2.5 levels, capped at
   warm and chilly); no potions.
 - Insulation rework: insulation is a kind per piece (not points), cost 2 items (chestplate 4), each piece 25% of the
   set bonus, a piece cannot take its own material, dragon armor cannot be insulated, dragon scales make a piece
@@ -921,14 +921,14 @@ for untagged armor), `#51` (JEI sewing tab); build rows and order: section 12.
 - Tooltips: exact degrees or simple words by a server option (`tooltipStyle`, default exact); hats, cardboard and
   elytra say they have no temperature effect; dragon says "immune to temperature".
 - Untagged armor: log a warning at game start (`temperature #50`); JEI sewing tab (`temperature #51`).
-- CS-113: unsewing is a deliberate loss for feathers: the specific feather type is not returned, feather fluff is; sewing
+- Ruling CS-113: unsewing is a deliberate loss for feathers: the specific feather type is not returned, feather fluff is; sewing
   needs 2 (4 for a chestplate) of the same feather type.
-- CS-114: the built-in insulation values of the goat fur, hoglin and Thermoweave armor pieces are dropped; no
+- Ruling CS-114: the built-in insulation values of the goat fur, hoglin and Thermoweave armor pieces are dropped; no
   insulation of the same material.
-- CS-116: the chameleon mob is removed from the game; Thermoweave fiber stays as an orphan item; a crafting recipe is
+- Ruling CS-116: the chameleon mob is removed from the game; Thermoweave fiber stays as an orphan item; a crafting recipe is
   to be added later (row `temperature #62`).
-- CS-117: tooltip degrees use each level's width from CS-50, shown for the piece's own 25% share.
-- CS-115: the insulation table was checked against real insulation and the pack; ravager hide is cold 1.75, bear fur
+- Ruling CS-117: tooltip degrees use each level's width from CS-50, shown for the piece's own 25% share.
+- Ruling CS-115: the insulation table was checked against real insulation and the pack; ravager hide is cold 1.75, bear fur
   cold 1.5, cotton boll heat 1.0; rubber cold 1.75 and the "warm" rows (dead bush, clouds) stay as written.
 - Still open: Thermoweave texture (silk and echo or felsic answered 2026-12-11, 11.9).
 
@@ -937,74 +937,74 @@ for untagged armor), `#51` (JEI sewing tab); build rows and order: section 12.
 Answers to CS-34 to CS-112 given 2026-12-10 (AskUserQuestion). "As built" means the decisions doc's option a stands.
 Rows: section 12 (written 2026-12-11).
 
-- CS-109 (BR-100, SRM-08): a fall into a deep pile takes depth-reduced (no) fall damage and stops 3 blocks under the
+- Ruling CS-109 (BR-100, SRM-08): a fall into a deep pile takes depth-reduced (no) fall damage and stops 3 blocks under the
   top; each further 64 blocks of drop sinks 1 more block past those 3, with no fall damage. With too little snow under
   the 3-block cushion it stops at the normal 3-block depth, or 1 block above the bottom snow block if the pile is
   shallower. Under the 3-block walk layer there is no horizontal movement. BR-100 holds; SRM-08 and the code change.
-- CS-110: the ice ball recipe is 2 snowballs + 2 ice blocks in an X (also answers CS-83). A hand-broken snow layer no
+- Ruling CS-110: the ice ball recipe is 2 snowballs + 2 ice blocks in an X (also answers CS-83). A hand-broken snow layer no
   longer drops a snowball (vanilla: shovel); crouch-collecting a snowball still works. Natural heights stand: the code
   has separate ranges, "winter only" temperate biomes 1 to 3 and permanent winter or frozen season biomes 6 to 10
   (`SnowHeights.range`); the run's "winter-tagged" finding mixed the two, so only the test text changes.
-- CS-111: clothing for biomes and temperatures goes into its own loot tables in a later loot update, added to some
+- Ruling CS-111: clothing for biomes and temperatures goes into its own loot tables in a later loot update, added to some
   chests at different frequencies, scaled by difficulty. Until then the frozen corpse's cold equipment table stays as
   it is (about 0.8 warm pieces a roll).
-- CS-112: drifts 1 in 8 chunks with at most a 1-block rise, as planned; fix the generator. Stale test text (CSW-15,
+- Ruling CS-112: drifts 1 in 8 chunks with at most a 1-block rise, as planned; fix the generator. Stale test text (CSW-15,
   CSW-17, CSW-45) is fixed.
-- CS-34: rename the moved `creativecompat:` ids to `creativeelements:` with swap lists, as its own row after phase 2,
+- Ruling CS-34: rename the moved `creativecompat:` ids to `creativeelements:` with swap lists, as its own row after phase 2,
   when no other session has the item physics and surface scripts open.
-- CS-35: nothing moves into Elements. Effects (Shocked) stay in Creative Common; the IE and Power Grid wire mixins
+- Ruling CS-35: nothing moves into Elements. Effects (Shocked) stay in Creative Common; the IE and Power Grid wire mixins
   (performance) stay in Compat; the rest of power and electricity stays in Creative Engineering.
-- CS-36: write the Rare Ice row now, built after phase 7. Melting behavior stays where it is; melting, worldgen and
+- Ruling CS-36: write the Rare Ice row now, built after phase 7. Melting behavior stays where it is; melting, worldgen and
   loot each hook into Rare Ice when it is loaded.
-- CS-37: Creative Elements becomes optional for Creative Delight: salt melting (`SaltLayerMelt`) and the powdered sugar
+- Ruling CS-37: Creative Elements becomes optional for Creative Delight: salt melting (`SaltLayerMelt`) and the powdered sugar
   slowdown (`StuckInBlock.register`) go behind a loaded check (The Salt's own `Melting` already uses reflection).
-- CS-38: as built; add a refused-column debug log only if SQ-SRM-13 fails again in the end-of-plan run.
-- CS-39: snow in a partial block (Snow! Real Magic's snow-holding fences, walls, gates, slabs, stairs, vertical slabs)
+- Ruling CS-38: as built; add a refused-column debug log only if SQ-SRM-13 fails again in the end-of-plan run.
+- Ruling CS-39: snow in a partial block (Snow! Real Magic's snow-holding fences, walls, gates, slabs, stairs, vertical slabs)
   is snowlogged: it stays ordinary snow layers, only adds its own hitbox and a snowy texture, and counts as layers for
   every purpose, like waterlogging. Crouch-collecting works on it. A shovel mines the snow; any other tool breaks the
   block at 1 to 4 layers and the snow at 5 to 8.
-- CS-40: cold-adapted mobs walk on top (as built); every walker climbs up powder snow quickly.
-- CS-41: as built, except Terralith's ice marsh drops to the cold group with a natural height of 1 to 3 layers.
-- CS-42: every storm column melts back to its natural height in one in-game day whatever its excess (deeper excess,
+- Ruling CS-40: cold-adapted mobs walk on top (as built); every walker climbs up powder snow quickly.
+- Ruling CS-41: as built, except Terralith's ice marsh drops to the cold group with a natural height of 1 to 3 layers.
+- Ruling CS-42: every storm column melts back to its natural height in one in-game day whatever its excess (deeper excess,
   faster steps), from 5 minutes after the storm.
-- CS-43: as built, except: drop Canned Goods' beanie and Create Goggles' goggle helmets, leather goggles and leather
+- Ruling CS-43: as built, except: drop Canned Goods' beanie and Create Goggles' goggle helmets, leather goggles and leather
   backtank from the warm clothing tag; Vinemaker apron counts as leather (warm clothing); sombrero, sun hat and straw
   hat are heat protection (a new cool clothing tag, helping in heat only). Cold-adapted mob list as built.
-- CS-44: the vibrating table's layer -> 1 snowball stands; D&D freezing turns 8 snowballs into 1 snow block (in place of
+- Ruling CS-44: the vibrating table's layer -> 1 snowball stands; D&D freezing turns 8 snowballs into 1 snow block (in place of
   the removed layer -> block).
-- CS-45: as built (Cold Sweat's comfortable band matched to the pack's 40 to 60).
-- CS-46: keep both: Cold Sweat's craft (1 hide -> 2 leather) comes back next to Nether's Delight's knife cut.
-- CS-47: goats drop only Cold Sweat's goat fur, 1 to 3 per kill; Wardrobe's fur drop is removed (it is in Wardrobe's
+- Ruling CS-45: as built (Cold Sweat's comfortable band matched to the pack's 40 to 60).
+- Ruling CS-46: keep both: Cold Sweat's craft (1 hide -> 2 leather) comes back next to Nether's Delight's knife cut.
+- Ruling CS-47: goats drop only Cold Sweat's goat fur, 1 to 3 per kill; Wardrobe's fur drop is removed (it is in Wardrobe's
   code, so a mixin or drops hook), which also closes the hopper gap. Hoglins drop 1 hide, plus a 50% chance of 1 more
   when killed with a knife. Piglin barter as built.
-- CS-48: biomes that snow only some of the time (temperate, cold) treat y48 up to their first height snow line as one
+- Ruling CS-48: biomes that snow only some of the time (temperate, cold) treat y48 up to their first height snow line as one
   temperature region (its average). Precipitation is snow only at cold or colder, and the season's value lowers that
   region far enough to allow snow in its snow season, so a temperate winter snows from about y48 up. Above the snow
   line the height table applies as built. Nights cool earlier in the sub-season blend (CS-49), so snow falls at night
   and rain by day in the edge sub-seasons. New option, default off: a regular sine-wave fluctuation of plus or minus 2
   degrees.
-- CS-49: blend season values between sub-seasons over a few days (not one step), with nights reaching the next value
+- Ruling CS-49: blend season values between sub-seasons over a few days (not one step), with nights reaching the next value
   earlier (CS-48).
-- CS-50: as built (0 = -20 C, 100 = 60 C; edges in F: 10.4, 32, 53.6, 82.4, 104, 125.6).
-- CS-51: as built.
-- CS-52 (with CS-107: armor moves the target and also slows the drift; "constant" in CS-107 meant the same rate whatever
+- Ruling CS-50: as built (0 = -20 C, 100 = 60 C; edges in F: 10.4, 32, 53.6, 82.4, 104, 125.6).
+- Ruling CS-51: as built.
+- Ruling CS-52 (with CS-107: armor moves the target and also slows the drift; "constant" in CS-107 meant the same rate whatever
   the insulation): drift is 1.5x toward the snow's or fluid's temperature when standing in snow or a fluid, 1.25x toward
   the environment with sky access, 1.25x with no armor; each armor piece slows it 10%, a warm clothing piece 15%.
-- CS-53: as built.
-- CS-54, CS-55, CS-56, CS-57: as built.
-- CS-58: keep Cold Sweat's heat vignette and heat fog too (fed the pack's body value). Bring back Cold Sweat's body
+- Ruling CS-53: as built.
+- Ruling CS-54, CS-55, CS-56, CS-57: as built.
+- Ruling CS-58: keep Cold Sweat's heat vignette and heat fog too (fed the pack's body value). Bring back Cold Sweat's body
   icon, gauges and hotbar layout, drawn with the owner's own icons; the owner asked for a render of every gauge and GUI
   element first: Cold Sweat's own HUD per level, [coldsweat_hud_levels.png](cold_sweat/coldsweat_hud_levels.png)
   (2026-12-10, a mockup from its sprites and Overlays.java layout).
-- CS-60: as built.
-- CS-61 (inside the CS-107 rework): partial netherite and echo sets give their effect per piece too. Cosmetic slots
+- Ruling CS-60: as built.
+- Ruling CS-61 (inside the CS-107 rework): partial netherite and echo sets give their effect per piece too. Cosmetic slots
   override the worn armor's temperature values and its look on the player, and nothing else.
-- CS-62: as built.
-- CS-63: as built, except Spicy: it replaces any heat damage with burning damage at 2x for a short time, then gives
+- Ruling CS-62: as built.
+- Ruling CS-63: as built, except Spicy: it replaces any heat damage with burning damage at 2x for a short time, then gives
   heat immunity for a longer time. *Reading* (two phases, in that order) is CS-118.
-- CS-64, CS-65, CS-66: as built.
-- CS-59: closed; built as option b (acclimation), its readings answered as CS-65.
-- CS-83: closed by CS-110 (2 snowballs + 2 ice blocks in an X).
+- Ruling CS-64, CS-65, CS-66: as built.
+- Ruling CS-59: closed; built as option b (acclimation), its readings answered as CS-65.
+- Ruling CS-83: closed by CS-110 (2 snowballs + 2 ice blocks in an X).
 
 ## 11. Temperature GUI and the built defaults CS-67 to CS-103 (owner, 2026-12-10)
 
@@ -1037,21 +1037,21 @@ Owner notes: "center icon centered between hearts and food, 2nd icon centered be
 
 ### 11.2 Water, sources, waterskins, soul fire (CS-67 to CS-70)
 
-- CS-67, CS-69: as built.
-- CS-68: as built, except a wall between a heat source and the player stops that source's drying of the player fully
+- Ruling CS-67, CS-69: as built.
+- Ruling CS-68: as built, except a wall between a heat source and the player stops that source's drying of the player fully
   (its temperature pull still halves per wall). Other mods' machines are added when the owner names them.
-- CS-70: as built, except soul fire: it never keeps the player burning (no lingering fire), shows a soul fire overlay in
+- Ruling CS-70: as built, except soul fire: it never keeps the player burning (no lingering fire), shows a soul fire overlay in
   place of the fire overlay (lowered by the pack resource pack, as the fire overlay is), and its damage is heat damage
   (a warm block), not freeze damage.
 
 ### 11.3 Sticky, diving, glass, kegs (CS-71 to CS-73)
 
-- CS-71: as built, plus: walking on or touching a sticky fluid gives the temperature effect of slime boots and
+- Ruling CS-71: as built, plus: walking on or touching a sticky fluid gives the temperature effect of slime boots and
   leggings (2 pieces of the slime family, [cold_sweat_clothing_families.md](cold_sweat_clothing_families.md));
   swimming in one gives the full slime set's effect. A dripping overlay like the wet droplets, recolored to the sticky
   fluid's source color (texture rule: the owner's tools on human art).
-- CS-72: as built.
-- CS-73: as built, except kegs re-read the temperature at each quarter of progress (0, 0.25, 0.5, 0.75) and set the
+- Ruling CS-72: as built.
+- Ruling CS-73: as built, except kegs re-read the temperature at each quarter of progress (0, 0.25, 0.5, 0.75) and set the
   speed then; config option for the interval (at start, half, quarters, 8ths, 16ths; default quarters). Vinery bottles
   read their temperature at the start of each day and keep it until the next. Player-facing note on the keg item and in
   Vinery's aging text: "Any temperature change in the environment takes time to affect brewing speed" (aging for
@@ -1059,7 +1059,7 @@ Owner notes: "center icon centered between hearts and food, 2nd icon centered be
 
 ### 11.4 Mobs (CS-74 to CS-78)
 
-- CS-74: range = level shift, the 60% spawn climate and the modded fallback stand. New kind **frozen** (snow golems,
+- Ruling CS-74: range = level shift, the 60% spawn climate and the modded fallback stand. New kind **frozen** (snow golems,
   strays, Frostbitten; make sure snow golems are frozen): immune to every cold effect; chilly feels comfortable,
   comfortable feels hot, warm and above feel burning. Audit every mob in the "no natural spawns, so temperate" group
   (present the list). Water animals ignore the water's own (biome) temperature but feel heated water.
@@ -1068,7 +1068,7 @@ Owner notes: "center icon centered between hearts and food, 2nd icon centered be
   solid blocks above lava or magma, is warm.
 - Generic mob effects (replaces "+2 slowed, +3 slowed more and weak"): mobs get every player level effect at their felt
   level except the sweating and breath visuals.
-- CS-75: acclimation at spawn, never drifting after: animals and water mobs 45, villagers and traders 30, pillagers,
+- Ruling CS-75: acclimation at spawn, never drifting after: animals and water mobs 45, villagers and traders 30, pillagers,
   illagers and witches 30; clothing makes up the difference in cold and in hot biomes (Wardrobe desert and savanna
   clothes in those biomes). Creepers: high acclimation to everything except cold and freezing, which act on them as
   chilly and cold.
@@ -1082,51 +1082,51 @@ Owner notes: "center icon centered between hearts and food, 2nd icon centered be
     diamond: defense of a steel helmet, 25% less magic damage, enchantability 8). Smithing an apprentice hat with gold,
     an amethyst shard or a diamond makes the master hats. Witches drop the apprentice hat semi-commonly and the master
     hats rarely; witch chest loot tables rarely hold one. Simple Hats' zigzag witch hat is not used (it does not render).
-- CS-76, CS-77: as built, except conversions by felt level: cold skeletons turn into strays after 1 minute, freezing ones
+- Ruling CS-76, CS-77: as built, except conversions by felt level: cold skeletons turn into strays after 1 minute, freezing ones
   after 10 seconds; the same for zombies into Frostbitten; hot zombies turn into husks after 1 minute, burning ones
   after 10 seconds. Hot skeletons mirror the husk rule: they turn into
   26.4's Parched (CS-120, owner, 2026-12-11), backported into Frostbitten Backport's 26.4 set with its 26.4 desert
   spawns (weight 50, groups of 4), 16 health, slower shots and Weakness arrows (30 s) and its loot; More Mob Variants'
   sandy skeletons stay as desert flavor beside it. The Camel Husk jockey is not part of it. Survey:
   [hot_skeleton_options.png](cold_sweat/hot_skeleton_options.png).
-- CS-78: as built, except the reading interval: mobs in chunks with no lava, fire or snow are read every 15 s; mobs near
+- Ruling CS-78: as built, except the reading interval: mobs in chunks with no lava, fire or snow are read every 15 s; mobs near
   extreme temperatures every 3 s.
 
 ### 11.5 Freezing water (CS-79 to CS-82)
 
-- CS-79 to CS-81: as built, except: covered water freezes at freezing (10) and melts above freezing; water with sky
+- Ruling CS-79 to CS-81: as built, except: covered water freezes at freezing (10) and melts above freezing; water with sky
   access freezes at cold (25) and melts above cold. Freezing runs on water blocks' own random ticks (each tick checks
   sky access or cover and whether the biome's temperature allows it), in place of the ice-face and column scans.
-- CS-82 and CS-89: the recolored pack icicle (Immersive Weathering's item) is the only icicle in inventories; the Sharp
+- Ruling CS-82 and CS-89: the recolored pack icicle (Immersive Weathering's item) is the only icicle in inventories; the Sharp
   Icicle is not obtainable in survival (hidden, swaps into the pack icicle). The pack icicle is also a weapon: +2.5
   attack damage, 8 durability, unbreakable while a Frostbitten holds it, and still places icicles. 40% of Frostbitten
   hold one; 5% of naturally spawned strays hold one instead of a bow.
 
 ### 11.6 Frostbitten, 26.4 content, crevasses (CS-84 to CS-95)
 
-- CS-84, CS-86, CS-87, CS-90, CS-91, CS-94, CS-95: as built.
-- CS-85: the 26.4 potion effect is renamed "Frost" (potions follow, "Potion of Frost"); the temperature level keeps
+- Ruling CS-84, CS-86, CS-87, CS-90, CS-91, CS-94, CS-95: as built.
+- Ruling CS-85: the 26.4 potion effect is renamed "Frost" (potions follow, "Potion of Frost"); the temperature level keeps
   "Freezing".
-- CS-88: add the thick icicle base (mixin into pointed dripstone's state, pack blockstate, 1/3 of thick columns), its
+- Ruling CS-88: add the thick icicle base (mixin into pointed dripstone's state, pack blockstate, 1/3 of thick columns), its
   own row with an in-game check of Immersive Weathering growth and falling.
-- CS-92: crevasses have 0 to 3 blocks of air between the water and the lid. The lid stays Immersive Weathering thin ice,
+- Ruling CS-92: crevasses have 0 to 3 blocks of air between the water and the lid. The lid stays Immersive Weathering thin ice,
   made non-leaking by a mixin (thin ice over air does not spill). 26.4's brittle ice is still ported but disabled in
   the pack.
-- CS-93: Frostbitten Backport ports all of 26.4's ice cave content (large icicles, ore variants, ice band surface rule)
+- Ruling CS-93: Frostbitten Backport ports all of 26.4's ice cave content (large icicles, ore variants, ice band surface rule)
   because it is distributed on its own; the ice caves generate there through the jar's own biome source (no
   TerraBlender), switched off in the pack. Ice cave generation is not tested on its own (owner, 2026-12-10).
 
 ### 11.7 Snow drifts and frozen corpses (CS-96 to CS-103)
 
-- CS-96, CS-102, CS-103: as built.
-- CS-97: as built, except ice can be carved too.
-- CS-98 with CS-112: the rate stays (it aims at a drift-per-chunk ratio), but extra drifts in a chunk are not cancelled
+- Ruling CS-96, CS-102, CS-103: as built.
+- Ruling CS-97: as built, except ice can be carved too.
+- Ruling CS-98 with CS-112: the rate stays (it aims at a drift-per-chunk ratio), but extra drifts in a chunk are not cancelled
   and may merge with others (no per-chunk cap). Near drift edges and on top, layer counts vary like generated snow in
   snow biomes, up to the max snow layers.
-- CS-99: as built (undug column: small plant becomes a snowy plant; dug column or tall plant: removed), and a column
+- Ruling CS-99: as built (undug column: small plant becomes a snowy plant; dug column or tall plant: removed), and a column
   holding a plant has its snow lowered to fewer than 4 layers.
-- CS-100: as built, plus chain, wood, copper and warming clothing join the corpse's armor pool in their valid slots.
-- CS-101: the cold equipment table is common in frozen corpses and also appears in cold villages, ruins and loot
+- Ruling CS-100: as built, plus chain, wood, copper and warming clothing join the corpse's armor pool in their valid slots.
+- Ruling CS-101: the cold equipment table is common in frozen corpses and also appears in cold villages, ruins and loot
   structures (with CS-111's later loot update). A frozen corpse always holds: bread or another poor vanilla food,
   torches, wood, stone or copper tools (random durability; up to a full set, higher counts less likely), logs and
   saplings of its biome (usually spruce; spruce as fallback), a copper or rarely iron shield in the offhand (torches
@@ -1139,10 +1139,10 @@ Owner notes: "center icon centered between hearts and food, 2nd icon centered be
 
 ### 11.8 Reading answers (CS-118, CS-119)
 
-- CS-118 Spicy: both at once: a short spell where heat damage becomes 2x burning damage, and a longer heat immunity
+- Ruling CS-118 Spicy: both at once: a short spell where heat damage becomes 2x burning damage, and a longer heat immunity
   running together. Heat immunity does not stop Spicy's burning damage, but does stop lava, fire and other heat damage,
   with or without Spicy.
-- CS-119 Ice marsh: moves to the cold season type with the cold group's natural height (3 to 6 layers); the "1 to 3"
+- Ruling CS-119 Ice marsh: moves to the cold season type with the cold group's natural height (3 to 6 layers); the "1 to 3"
   of CS-41 is dropped.
 
 ### 11.9 Section 9 leftovers and CS-68 machines (owner, 2026-12-11)
@@ -1151,7 +1151,7 @@ Owner notes: "center icon centered between hearts and food, 2nd icon centered be
   silkworm tray and silverfish drops stay.
 - Echo and felsic armor: Fire Resistance is dropped from both (they stay in the epic family). Felsic gets cold
   immunity instead: the body never falls past chilly while the set is worn (the mirror of the old fire immunity).
-- CS-68 machines added as heat sources: Immersive Engineering furnaces (blast furnace, coke oven, arc furnace while
+- Ruling CS-68 machines added as heat sources: Immersive Engineering furnaces (blast furnace, coke oven, arc furnace while
   running, 75 to 90 by type), PneumaticCraft heat blocks by their own temperature (cold sides too), and other mods'
   lit cooking blocks (ovens, grills, kettles, kegs over heat) at 75 like the Farmer's Delight stove.
 - Still open: Thermoweave texture and the Thermometer level textures (art, the owner's); CS-121 (render owed).
@@ -1172,3 +1172,9 @@ Phases build in order; rows inside a phase in any order. Status lives in the row
 | R7 | Snow and drifts | `blockrunner #35`, `#36`, `mod-integration #161`, `#163`, `#164`, `#165`, `biomes #25`, `#27`, `corpses #12`, `#13` | Elements, Worldgen, Loot, KubeJS |
 | R8 | Housekeeping, after phase 7 | `creative-split #5`, `#6`, `mod-integration #162` | Elements, Compat, Delight |
 | later | Loot update (CS-111) | `loot-tables #6` | Loot |
+
+Progress 2026-12-11 (lane A agent): R1 part 1 built (`corpses #10`, `temperature #39`, `#60`, `#42`, `#46`, `#40`; defaults
+CS-122, CS-123). R1 rest next, starting with `blockrunner #33`: the measured walk ratios (0.901, 0.405, 0.149) match the
+pile walk value raised to the 2nd to 4th power (0.953^2, 0.8125^4, 0.625^4), so the slowdown likely applies once per
+touched pile column or per tick on carried motion; check how PassResult's walk reaches the motion before changing
+SnowPileMath.

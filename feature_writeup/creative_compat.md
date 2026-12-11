@@ -262,7 +262,7 @@ a stray without clothes, frost on the legs only while boots are in it and on the
 (taking a piece out takes its frost), a Frostbitten with and without the frost layer, all lying; WTHIT and the name say
 "Frozen Corpse" (user_checks.md). **CMP-54** rising: take every item from a frozen corpse -> about 1 minute later a
 stray with no bow and no clothes (it stays bare after a rejoin) or a Frostbitten stands in its place; putting an item
-back first stops it; a frozen corpse never opened never despawns.
+back first stops it; a frozen corpse never opened never despawns. **CMP-55** risen stray with Supplementaries and Survivality loaded (both mix Stray): rising never crashes the server (`corpses #10`), the stray is bare on a client, and stays bare after a server restart.
 
 Box move and squid (2026-11-24, `creative-compat-publish #8`, `#9`): SQ-CMP-09s and CQ-CMP-09 superseded by SQ-CEN-09 and
 CQ-CEN-02 (the box is Creative Engineering's, [creative_engineering.md](creative_engineering.md) 4.2); squid and whales

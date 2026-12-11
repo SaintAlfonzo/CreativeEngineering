@@ -35,9 +35,9 @@ ServerEvents.recipes(e => {
 	// Quark's is Froststone and gets IW's craft with stone for dirt. Its bricks, slabs, stairs and walls keep Quark's.
 	R.shapeless(Item.of(i.froststone, 2), [i.packed_ice, i.packed_ice, i.stone, i.stone], e, 'froststone')
 
-	// Hoglin hide (Cold Sweat's -> Nether's Delight's, plan_cold_sweat.md 2.14). Cold Sweat's 1 hide -> 2 leather
-	// craft goes; Nether's Delight's knife cut (1 hide -> 4 leather) stays the one way to leather (CS-46).
-	R.remove({ id: 'cold_sweat:hoglin_to_leather' }, e)
+	// Hoglin hide (Cold Sweat's -> Nether's Delight's, plan_cold_sweat.md 2.14). Both ways to leather stay (CS-46):
+	// Cold Sweat's 1 hide -> 2 leather craft (its ingredient swapped to Nether's Delight's hide by the
+	// merge) beside Nether's Delight's knife cut (1 hide -> 4 leather).
 })
 
 // Cold Sweat merges: the survivors join the tags Cold Sweat's recipes, armor repair and Sewing Table read. Cold Sweat's

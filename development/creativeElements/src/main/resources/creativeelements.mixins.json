@@ -86,7 +86,8 @@
     "SoulFireColdMixin",
     "CreateWashingWetMixin",
     "CreateFanGlassMixin",
-    "CreateFanKilnMixin"
+    "CreateFanKilnMixin",
+    "WardrobeGoatFurDropMixin"
   ],
   "client": [
     "SrmRenderMixin",
