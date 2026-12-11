@@ -55,3 +55,37 @@ Order: G1 to G6. Each group: fix, headless checks, build, install, rows to Testi
 ## 3. Running record
 
 Newest last. Each group adds one entry: what was built, jar versions installed, check_all result, commit.
+
+Jars below are rows of `jar_archive/installed.csv` (2026-12-10 and 2026-12-11).
+
+- **G1, Creative Delight content** (36adb3f77): campfire output no longer burned, sushi cans and ghast tentacles
+  removed, Hostile Delight renames and recipe parses, missing seasoned overlays no longer log; doc and test-text
+  rulings. Installed creativedelight 1.1.0 and creativecompat 1.1.0 (2026-12-10 22:58).
+- **G2, Creative Delight mechanics** (f9cfd9880): installed creativedelight 1.1.0 (2026-12-10 23:37).
+- **G2b, take-back and first or last flavor** (b4a6b08ad): empty-hand take-back of a placed Display Delight dish and
+  the seasoning overlay choice; carried by the 23:37 creativedelight install.
+- **G3, Creative Brewing and Raspberry Pie** (ca102a4f5): installed creativeelements 1.0.0, creativebrewing 1.0.0 and
+  solRaspberryPie 1.0.0 (2026-12-10 23:53), creativedelight 1.1.0 (2026-12-11 00:09).
+- **G2c, crouch-click pickup** (95b94748c, follow-up bf9c46837 for coaster drinks and unripe cheese): installed
+  creativedelight 1.1.0 (2026-12-11 00:19 and 00:34), exposureBackport (00:32).
+- **G4, Engineering, Common, Compat, Equipment** (ab44488e8): camera bag wash, manasteel hoe 3x3, crop tag docs,
+  batch-fault fixes; exposure jar as installed at 00:32.
+- **G5, worldgen** (b9f7136b9): cave traits for Terralith crystal, desert and ice caves, mountain steppe wild crops;
+  test fixes. Script data only, no jar.
+- **G6b, row rewrite passes** (a7bfe0b90; new rows ee3987739): old-format ids superseded, second-fault rows rewritten.
+  No jar.
+- **Boot fix** (b8d5a7876): seasoning overlay key missing no longer crashes boot; seasoning #37 closed after the
+  r1211w1 retest. Installed creativedelight 1.1.0 (2026-12-11 02:48).
+- **Summer hat** (e1611b6f4): hearth-and-harvest #18; script data in creativecommon, not installed (see below).
+- **G6a, capture driver and harness** (cf911a887): installed creativedevtools 1.0.0 (2026-12-11 04:03).
+
+### Open after the build
+
+Rows of this plan not at Testing or Complete (`tools/todo.py find "" --plan plan_scratch_fixes_1210.md --open`):
+- hearth-and-harvest #18: built, waits on the creativecommon install held by the other session's block-cut tests.
+- raspberry-pie-publish #57, tooltips #24: Bug, open.
+- blockrunner #34 (Bug), hearth-and-harvest #17 (Planned): cause not found; the next run logs each cow's death cause and the
+  aura reads (CQ-SINK-07, SQ-HH-1300).
+- Testing but waiting on a diagnostic rerun: food-tuning #54 (Lava Walker sinks; plan_raspberry_pie.md owns it), drinks #22 (kettle: campfire state and
+  NBT now logged). electrified-blocks #14 is built by the other session's Creative Engineering lane.
+- Six seasoning overlays wait on owner art (food/seasoning #9); they use the salt overlay until then.
