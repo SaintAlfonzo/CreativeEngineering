@@ -86,6 +86,19 @@ SKIP_ORIGINAL = {
 }
 
 
+# Ids the block state cut keeps from registering (performance-and-server #42, #44; perf.md 11): never a row.
+CUTS_DIR = INSTANCE / 'development/creativeCommon/src/main/resources/creativecommon'
+
+
+def cut_ids():
+	import csv
+	ids = set()
+	for name in ('block_cuts.csv', 'mod_block_cuts.csv'):
+		with open(CUTS_DIR / name, newline='', encoding='utf-8') as f:
+			ids |= {r['id'] for r in csv.DictReader(f)}
+	return ids
+
+
 def fmt(x):
 	s = ('%.3f' % x).rstrip('0').rstrip('.')
 	return s if '.' in s else s + '.0'
@@ -202,8 +215,10 @@ def main():
 		for item_id, info in table.items():
 			if info.get('source') == 'value' and item_id not in hand:
 				rows[item_id] = (info.get('category') or 'other', info['chance'])
+	cut = cut_ids()
+	rows = {k: v for k, v in rows.items() if k not in cut}
 	unlisted = sorted(i for i in d['original'] if i not in rows and i not in hand and i not in d['excluded']
-					  and i not in SKIP_ORIGINAL)
+					  and i not in SKIP_ORIGINAL and i not in cut)
 	if a.add_new:
 		for item_id in unlisted:
 			info = d['now'].get(item_id) or {}
