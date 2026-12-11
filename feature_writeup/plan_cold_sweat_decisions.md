@@ -7,7 +7,7 @@ Answer by id in chat ("CS-34 rec") or after `Answer:`; "rec" takes the recommend
 ruling in the plan and leaves this file. When it is empty it stays, with a note saying so, for reuse by testing and
 fixes. Every recommendation is an agent proposal.
 
-Status 2026-12-11: CS-122 to CS-128 are build defaults of phase R1 and CS-129 to CS-137 of phase R2, CS-138 to CS-142 of phase R3, CS-143 of R4, CS-144 to CS-146, CS-147 to CS-148 and CS-149 to CS-150 of R5, CS-151 to CS-155 of R6, CS-156 to CS-158 of R7 (plan section 12). Status 2026-12-10 (second round): the GUI notes, CS-67 to CS-103 and CS-118, CS-119 were answered and are rulings in
+Status 2026-12-11: CS-122 to CS-128 are build defaults of phase R1 and CS-129 to CS-137 of phase R2, CS-138 to CS-142 of phase R3, CS-143 of R4, CS-144 to CS-146, CS-147 to CS-148 and CS-149 to CS-150 of R5, CS-151 to CS-155 of R6, CS-156 to CS-158 of R7, CS-159 of R8 (plan section 12). Status 2026-12-10 (second round): the GUI notes, CS-67 to CS-103 and CS-118, CS-119 were answered and are rulings in
 plan section 11. Open: CS-121 (waits on a render the owner asked for). CS-120 answered 2026-12-11 (plan 11.4).
 
 Earlier: CS-34 to CS-66, CS-83, CS-104 to CS-117 are rulings in plan sections 9 and 10.
@@ -391,4 +391,14 @@ equipment table in cold villages, ruins and loot structures is built with `loot-
 loot update"). Row `corpses #13`.
 - a: as built (rec)
 - b: other amounts, or config keys for them
+- Answer:
+
+CS-159. **Rare Ice hooks read as an audit (agent reading of CS-36, 2026-12-11, unconfirmed).** Every hook into Rare
+Ice already loads only with it: melting (Elements' `RareIceLightMeltMixin` and Compat's `RareIceNoInsertMixin` through
+the mixin plugins' `rare_ice` rows; `melting_tags.js` behind `global.has`), loot (Creative Loot's `loot_config.json`
+and `loot_index.json` key `rare-ice:chests/rare_ice` by id, inert without the jar), worldgen (Rare Ice's own biome
+modifier; the pack's ice features place and carve only vanilla ice, so rare ice is never carved). Nothing moved,
+nothing new built; the row closes on the CSW-102 load check. Row `mod-integration #162`.
+- a: as read (rec)
+- b: also let the pack's ice features (crevasse, ice caves, freezing water) place rare ice at Rare Ice's chance
 - Answer:
