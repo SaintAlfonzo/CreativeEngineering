@@ -101,8 +101,14 @@
   - Covered water freezes slowly and thaws; frozen ocean patches freeze at a quarter of the normal rate.
   - Soul fire cools what it burns, down to warm; glass next to heat turns dirty; heat-treated glass resists it; Brewin' and Chewin' kegs use the new scale.
   - Deep snow: storms pile up to about 32 layers [8], depth slows you, falling in and climbing out take time, unprotected players freeze; 8 layers stay snow layers that look and read like a snow block [became a snow block]; layers can sit on ice.
+  - Snowy fences, walls and gates hold 1 to 8 snow layers around the base, snowy slabs 1 to 4 on top. A shovel mines the snow; other tools break the block at 1 to 4 layers and the snow at 5 to 8.
+  - Clothing has insulation kinds; the Sewing Table adds and removes insulation in an anvil-like menu, with a JEI tab.
+  - Temperature icons sit between the health and food bars; the Thermometer shows a gauge.
+  - Pillagers, illagers and witches in cold biomes wear cold-weather gear. Witch hats: Apprentice 10 %, Gold, Amethyst and Diamond 25 % less magic damage, +2 armor.
+  - Icicles are weapons: 3.5 attack damage, 2 attack speed, with durability; Sharp Icicle is merged into them.
+  - Cold structure chests hold cold-weather clothing; hot ones hold warm-weather clothing and sun hats.
   - Snow drifts and frozen corpses with cold equipment generate in snowy biomes.
-  - From Minecraft 26.4: Frostbitten, Freezing, ice balls, icicles, snow and ice brick sets, ice crystals; crystals and crevasses in ice caves.
+  - From Minecraft 26.4: Frostbitten, the Frost effect, ice balls, icicles, snow and ice brick sets, ice crystals; crystals and crevasses in ice caves.
 
 ## Food and Farming Fixes <!-- icon: minecraft:cooked_beef -->
 

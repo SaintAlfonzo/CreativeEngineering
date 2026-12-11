@@ -7,7 +7,7 @@ Answer by id in chat ("CS-34 rec") or after `Answer:`; "rec" takes the recommend
 ruling in the plan and leaves this file. When it is empty it stays, with a note saying so, for reuse by testing and
 fixes. Every recommendation is an agent proposal.
 
-Status 2026-12-11: CS-122 to CS-128 are build defaults of phase R1 and CS-129 to CS-137 of phase R2, CS-138 to CS-142 of phase R3, CS-143 of R4, CS-144 to CS-146, CS-147 to CS-148 and CS-149 to CS-150 of R5, CS-151 to CS-155 of R6, CS-156 to CS-158 of R7, CS-159 of R8, CS-160 of the loot update (plan section 12). Status 2026-12-10 (second round): the GUI notes, CS-67 to CS-103 and CS-118, CS-119 were answered and are rulings in
+Status 2026-12-11: CS-122 to CS-128 are build defaults of phase R1 and CS-129 to CS-137 of phase R2, CS-138 to CS-142 of phase R3, CS-143 of R4, CS-144 to CS-146, CS-147 to CS-148 and CS-149 to CS-150 of R5, CS-151 to CS-155 of R6, CS-156 to CS-158 of R7, CS-159 of R8, CS-160 of the loot update, CS-161 to CS-162 of `mod-integration #163` (plan section 12). Status 2026-12-10 (second round): the GUI notes, CS-67 to CS-103 and CS-118, CS-119 were answered and are rulings in
 plan section 11. Open: CS-121 (waits on a render the owner asked for). CS-120 answered 2026-12-11 (plan 11.4).
 
 Earlier: CS-34 to CS-66, CS-83, CS-104 to CS-117 are rulings in plan sections 9 and 10.
@@ -413,4 +413,28 @@ between (temperate) get no clothing pool. Script only (Creative Loot `07_rules.j
 - a: as built (rec)
 - b: world difficulty instead: a LootJS step drops the clothing at easy (and peaceful) half the time, keeps it at
   normal, and adds a second roll at hard
+- Answer:
+
+CS-161. **Snowlogged partial blocks: layers per shape (agent reading of CS-39, 2026-12-11, built, owner to confirm).**
+Snow! Real Magic's fences, gates and walls hold 1 to 8 layers around their base. Its slab holds 1 to 4: SRM draws a
+slab's snow on the slab's top half, so 4 layers reach the block top. Its stairs keep SRM's snow cap on the steps,
+counted as 1 layer and never deeper: deeper snow would need a stairs-shaped snow model (the snow layer model's sides
+lie on the steps' faces). Snow piles count a slab's snow from the block floor (4 more). Fresh snow lies on a fence,
+gate or wall at 8 layers and on a slab at 4. Movement keeps the block's snow solid: walk-through and sinking apply only
+to plain snow layers, not to snow in these blocks. Classes `SrmHeldSnow`, `SrmHeldLayersMixin`, `SrmSlabShapeMixin`.
+Row `mod-integration #163`.
+- a: as built (rec)
+- b: stairs hold up to 4 layers drawn by a new snow model shaped to the steps (owner art or model)
+- c: plain-snow walk-through and sinking for these blocks' snow as well
+- Answer:
+
+CS-162. **Snowlogged partial blocks: what breaking leaves (agent reading of CS-39, 2026-12-11, built, owner to
+confirm).** A shovel, or any tool or the hand at 5 to 8 layers, mines all of the block's snow at once. The block stays
+bare, and the snow drops what a plain snow layer of that height drops to that tool. At 1 to 4 layers any other tool or
+the hand breaks the block, which drops its own items. The snow stays as a plain snow layer of the same height where one
+can lie. Breaking takes as long as breaking the block (SRM's speed). Right-click with a shovel takes 2 layers; the sneak
+hand scoop takes 1 layer. Melting takes 1 layer per melting tick. Class `SrmHeldSnow`. Row `mod-integration #163`.
+- a: as built (rec)
+- b: breaking the snow takes one layer per break, like a plain snow layer
+- c: breaking the snow at 5 to 8 layers takes the time of breaking snow, not the block
 - Answer:
