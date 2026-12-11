@@ -1,0 +1,6 @@
+
+#Temperature display (plan_cold_sweat.md 2.1).
+[temperature]
+	#The gauge's unit: CELSIUS, FAHRENHEIT, KELVIN, or PACK (the 0 to 100 scale, 50 = comfortable).
+	#Allowed Values: CELSIUS, FAHRENHEIT, KELVIN, PACK
+	gaugeUnit = "FAHRENHEIT"

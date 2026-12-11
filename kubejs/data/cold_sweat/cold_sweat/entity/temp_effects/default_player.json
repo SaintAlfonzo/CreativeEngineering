@@ -20,6 +20,14 @@
     {
       "effect": "cold_sweat:heat_blur",
       "range": { "min": 70, "max": 100 }
+    },
+    {
+      "effect": "cold_sweat:heat_vignette",
+      "range": { "min": 40, "max": 100 }
+    },
+    {
+      "effect": "cold_sweat:heat_fog",
+      "range": { "min": 70, "max": 100 }
     }
   ]
 }

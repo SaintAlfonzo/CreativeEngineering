@@ -1192,4 +1192,6 @@ drying (`#72`), machine heat (`#91`, CS-139), soul fire heat damage and overlay 
 built; sticky fluids give the slime effect (`#74`, logic; its recolored dripping overlay is owner art, row stays In
 Progress), supercooled waterskins (`#88`, CS-141) built. R3 part 3 (eighth agent): kegs read the heat at
 checkpoints of progress and Vinery bottles once per aging day, on the pack scale (`#75`, CS-142; Creative Brewing
-built, not installed); R3 done but the `#74` overlay art. Next: R4 from `temperature #68`.
+built, not installed); R3 done but the `#74` overlay art. R4 (eighth agent): HUD icons between hearts and food with Cold Sweat's heat
+vignette and fog (`#68`), the Thermometer widget on Cold Sweat's gauge art (`#69`) built (CS-143); `#26` stays art
+owed (EX-3, its row log lists the sizes). Next: R5 from `temperature #76`.
