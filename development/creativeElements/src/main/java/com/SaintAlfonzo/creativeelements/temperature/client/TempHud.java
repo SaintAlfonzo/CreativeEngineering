@@ -127,6 +127,9 @@ public final class TempHud {
 		lines.add(Component.translatable("creativeelements.temperature.title"));
 		lines.add(line("creativeelements.temperature.body", TempClientState.bodyLevel(), TempClientState.body, exact, unit));
 		lines.add(line("creativeelements.temperature.world", TempClientState.worldLevel(), TempClientState.world, exact, unit));
+		// what affects the temperature now (row temperature #53, CS-106): the level effect is not in the vanilla lists
+		Component causes = causes();
+		if (causes != null) lines.add(Component.translatable("creativeelements.temperature.causes", causes).withStyle(ChatFormatting.GRAY));
 		if (exact) {
 			TempParams p = WorldTemperature.params();
 			// clothing, insulation and the Hearth (row temperature #8): what the body drifts to, when it differs
@@ -155,6 +158,43 @@ public final class TempHud {
 					Math.max(1, (TempClientState.graceTicks + 1199) / 1200)).withStyle(ChatFormatting.GREEN));
 		}
 		return lines;
+	}
+
+	private static final ResourceLocation[] CAUSE_EFFECTS = {
+			new ResourceLocation("creativeelements", "warmed"), new ResourceLocation("creativeelements", "chilled"),
+			new ResourceLocation("creativeelements", "spicy"), new ResourceLocation("cold_sweat", "warmth"),
+			new ResourceLocation("cold_sweat", "frigidness")};
+
+	/** The things moving the local player's temperature: armor, insulation, food and Hearth effects, acclimation. */
+	@javax.annotation.Nullable
+	static Component causes() {
+		Minecraft mc = Minecraft.getInstance();
+		if (mc.player == null) return null;
+		List<Component> parts = new ArrayList<>();
+		boolean armor = false, insulated = false;
+		for (ItemStack stack : mc.player.getArmorSlots()) {
+			com.SaintAlfonzo.creativeelements.temperature.ClothingRules.Family f =
+					com.SaintAlfonzo.creativeelements.temperature.Clothing.familyOf(stack);
+			if (f.worn() && f != com.SaintAlfonzo.creativeelements.temperature.ClothingRules.Family.PLAIN && !f.noEffect()) armor = true;
+			if (com.SaintAlfonzo.creativeelements.temperature.sewing.Sewing.insulation(stack) != null) insulated = true;
+		}
+		if (armor) parts.add(Component.translatable("creativeelements.temperature.cause.armor"));
+		if (insulated) parts.add(Component.translatable("creativeelements.temperature.cause.insulation"));
+		for (ResourceLocation id : CAUSE_EFFECTS) {
+			net.minecraft.world.effect.MobEffect effect = ForgeRegistries.MOB_EFFECTS.getValue(id);
+			if (effect != null && mc.player.hasEffect(effect)) parts.add(effect.getDisplayName());
+		}
+		if (Math.abs(TempClientState.target - TempClientState.world) >= 0.5 && !armor && !insulated) {
+			parts.add(Component.translatable("creativeelements.temperature.cause.sources"));
+		}
+		if (Math.abs(TempClientState.shift) >= 0.05) parts.add(Component.translatable("creativeelements.temperature.cause.acclimation"));
+		if (parts.isEmpty()) return null;
+		MutableComponent out = Component.empty();
+		for (int i = 0; i < parts.size(); i++) {
+			if (i > 0) out.append(", ");
+			out.append(parts.get(i));
+		}
+		return out;
 	}
 
 	private static Component line(String key, Level level, double value, boolean exact, TempScale.Unit unit) {

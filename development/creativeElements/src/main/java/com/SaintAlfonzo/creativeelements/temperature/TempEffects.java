@@ -91,7 +91,15 @@ public final class TempEffects {
 		MinecraftForge.EVENT_BUS.addListener(TempEffects::onSleep);
 		MinecraftForge.EVENT_BUS.addListener(TempEffects::onLogout);
 		MinecraftForge.EVENT_BUS.addListener(TempGrace::onLogin);
+		// level effects event-driven (CS-106, row temperature #52)
+		MinecraftForge.EVENT_BUS.addListener(TempEffects::onJoin);
+		MinecraftForge.EVENT_BUS.addListener(TempEffects::onRespawn);
+		MinecraftForge.EVENT_BUS.addListener(TempEffects::onDeath);
+		MinecraftForge.EVENT_BUS.addListener(TempEffects::onGameMode);
+		MinecraftForge.EVENT_BUS.addListener(TempEffects::onReload);
+		MinecraftForge.EVENT_BUS.addListener(TempEffects::onEffectAdded);
 		MinecraftForge.EVENT_BUS.addListener(FoodTemp::onFinish);
+		MinecraftForge.EVENT_BUS.addListener(FoodTemp::onAttack);
 	}
 
 	@Nullable
@@ -135,7 +143,7 @@ public final class TempEffects {
 		EffectParams e = params();
 		Level level = BodyTemperature.level(player);
 		boolean on = on() && !player.isCreative() && !player.isSpectator();
-		setLevel(player, on ? level : Level.COMFORTABLE);
+		evaluate(player, on ? level : Level.COMFORTABLE, false);
 		int grace = TempGrace.tick(player, 20, e);
 		boolean spicy = FoodTemp.spicy(player);
 		if (on && player.isAlive()) {
@@ -146,6 +154,99 @@ public final class TempEffects {
 		sendState(player, level, grace);
 	}
 
+	// ── level effect swaps, event-driven (CS-106, row temperature #52) ──
+
+	/** Per player: the level last applied, when, and the last safety check (game time). */
+	private static final class SwapState {
+		Level applied;
+		long lastSwap = Long.MIN_VALUE / 2, lastCheck;
+	}
+
+	private static final Map<UUID, SwapState> SWAPS = new ConcurrentHashMap<>();
+	/** Set while the pack itself adds a level effect, so {@link #onEffectAdded} tells it from /effect give. */
+	private static boolean applying;
+
+	/**
+	 * Puts the wanted level effect on when the level changed and the cooldown allows (EffectRules.swap), or at once when
+	 * {@code force}; once a minute (safetyCheck) a missing or wrong effect is put back.
+	 */
+	static void evaluate(ServerPlayer player, Level wanted, boolean force) {
+		long now = player.level.getGameTime();
+		EffectParams e = params();
+		SwapState st = SWAPS.computeIfAbsent(player.getUUID(), u -> new SwapState());
+		if (st.applied == null) {
+			st.applied = activeLevel(player);
+			st.lastCheck = now;
+		}
+		if (EffectRules.safetyDue(now, st.lastCheck, e)) {
+			st.lastCheck = now;
+			if (activeLevel(player) != st.applied || (st.applied != Level.COMFORTABLE && !player.hasEffect(effect(st.applied)))) force = true;
+		}
+		if (EffectRules.swap(st.applied, wanted, now, st.lastSwap, force, e) != EffectRules.Swap.APPLY) return;
+		if (st.applied != wanted) st.lastSwap = now;
+		st.applied = wanted;
+		setLevel(player, wanted);
+	}
+
+	/** Re-evaluate now (join, respawn, gamemode switch, reload). */
+	static void reevaluate(ServerPlayer player) {
+		boolean on = on() && !player.isCreative() && !player.isSpectator();
+		evaluate(player, on ? BodyTemperature.level(player) : Level.COMFORTABLE, true);
+	}
+
+	static void onJoin(PlayerEvent.PlayerLoggedInEvent event) {
+		if (event.getEntity() instanceof ServerPlayer sp) reevaluate(sp);
+	}
+
+	static void onRespawn(PlayerEvent.PlayerRespawnEvent event) {
+		if (event.getEntity() instanceof ServerPlayer sp) {
+			SWAPS.remove(sp.getUUID());
+			reevaluate(sp);
+		}
+	}
+
+	/** Death: the effect goes with the body; the respawned player is evaluated fresh. */
+	static void onDeath(net.minecraftforge.event.entity.living.LivingDeathEvent event) {
+		if (event.getEntity() instanceof ServerPlayer sp) SWAPS.remove(sp.getUUID());
+	}
+
+	/** A gamemode switch: evaluated one tick later, once the new mode is set. */
+	static void onGameMode(PlayerEvent.PlayerChangeGameModeEvent event) {
+		if (event.getEntity() instanceof ServerPlayer sp && sp.getServer() != null) {
+			sp.getServer().execute(() -> reevaluate(sp));
+		}
+	}
+
+	/** /reload (and a player's datapack sync on join): every player affected is evaluated again. */
+	static void onReload(net.minecraftforge.event.OnDatapackSyncEvent event) {
+		if (event.getPlayer() != null) {
+			reevaluate(event.getPlayer());
+		} else {
+			for (ServerPlayer sp : event.getPlayerList().getPlayers()) reevaluate(sp);
+		}
+	}
+
+	/**
+	 * {@code /effect give} (or any other mod) adding a level effect: the body moves to that level's middle (CS-106), so
+	 * the next evaluation keeps it.
+	 */
+	static void onEffectAdded(net.minecraftforge.event.entity.living.MobEffectEvent.Added event) {
+		if (applying || !(event.getEntity() instanceof ServerPlayer sp)) return;
+		if (!(event.getEffectInstance().getEffect() instanceof LevelEffect le)) return;
+		double body = BodyTemperature.get(sp), felt = BodyTemperature.felt(sp);
+		BodyTemperature.set(sp, EffectRules.bodyForLevel(le.level, body, felt, WorldTemperature.params()));
+		SwapState st = SWAPS.computeIfAbsent(sp.getUUID(), u -> new SwapState());
+		// the other level effects come off next tick (not inside the add)
+		sp.getServer().execute(() -> {
+			st.applied = le.level;
+			st.lastSwap = sp.level.getGameTime();
+			// a timed /effect give becomes the permanent effect
+			MobEffectInstance now = sp.getEffect(le);
+			if (now != null && now.getDuration() < DURATION / 2) sp.removeEffect(le);
+			setLevel(sp, le.level);
+		});
+	}
+
 	private static void setLevel(Player player, Level level) {
 		LevelEffect want = effect(level);
 		// take the others off first: they share attribute modifier ids with the new one
@@ -153,7 +254,12 @@ public final class TempEffects {
 			if (r.isPresent() && r.get() != want && player.hasEffect(r.get())) player.removeEffect(r.get());
 		}
 		if (want != null && !player.hasEffect(want)) {
-			player.addEffect(new MobEffectInstance(want, DURATION, 0, true, false, false));
+			applying = true;
+			try {
+				player.addEffect(new MobEffectInstance(want, DURATION, 0, true, false, false));
+			} finally {
+				applying = false;
+			}
 		}
 	}
 
@@ -281,6 +387,7 @@ public final class TempEffects {
 
 	private static void onLogout(PlayerEvent.PlayerLoggedOutEvent event) {
 		LAST_SENT.remove(event.getEntity().getUUID());
+		SWAPS.remove(event.getEntity().getUUID());
 		Clothing.forget(event.getEntity().getUUID());
 	}
 

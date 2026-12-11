@@ -71,11 +71,26 @@ public final class EffectRules {
 		return active(l, Feature.NO_SPRINT_COLD, spicy) || active(l, Feature.NO_SPRINT_HOT, spicy);
 	}
 
-	/** Ticks between temperature damage hits: spicy food at burning hits spicyDamageRate times as often (2.13). */
+	/** Ticks between temperature damage hits (Spicy no longer speeds them up: CS-63 replaced that with burning, row temperature #71). */
 	public static int damageInterval(Level l, boolean spicy, EffectParams e, TempParams p) {
-		int base = Math.max(20, e.damageInterval);
-		if (spicy && has(l, Feature.HEAT_DAMAGE) && p.spicyDamageRate > 1) return Math.max(20, base / p.spicyDamageRate);
-		return base;
+		return Math.max(20, e.damageInterval);
+	}
+
+	/** What happens to a hit (CS-118, row temperature #71). */
+	public enum HeatHit {
+		/** Not heat damage, or nothing changes it. */
+		NORMAL,
+		/** Heat Immunity stops it. */
+		STOPPED,
+		/** Spicy: taken as burning damage, spicyBurnFactor times as much (Heat Immunity does not stop it). */
+		BURN
+	}
+
+	/** A hit of heat damage (fire, lava, hot floor, heatstroke) while Spicy and Heat Immunity may be running. */
+	public static HeatHit heatHit(boolean heat, boolean spicy, boolean immune) {
+		if (!heat) return HeatHit.NORMAL;
+		if (spicy) return HeatHit.BURN;
+		return immune ? HeatHit.STOPPED : HeatHit.NORMAL;
 	}
 
 	/**
@@ -189,5 +204,41 @@ public final class EffectRules {
 		if (e.bowDrawSlow <= 0) return 0;
 		if (e.bowDrawSlow >= 0.5) return 1;
 		return Math.max(1, (int) Math.round((1.0 - e.bowDrawSlow) / e.bowDrawSlow));
+	}
+
+	// ── level effect swaps (CS-106, row temperature #52) ───────────────
+
+	public enum Swap {
+		/** Nothing to do: the level effect is the wanted one. */
+		NONE,
+		/** Swap now: take the old effect off, put the wanted one on. */
+		APPLY,
+		/** Inside the cooldown: wait; the next evaluation after it applies the level then wanted. */
+		WAIT
+	}
+
+	/**
+	 * Whether the level effect swaps (CS-106): a change of level swaps once {@code swapCooldown} ticks passed since the
+	 * last swap; inside it the change waits for the first evaluation after it (one queued evaluation, the level wanted
+	 * then). {@code force} (join, respawn, gamemode switch, death, reload, the safety check, an effect found missing)
+	 * applies at once.
+	 */
+	public static Swap swap(Level applied, Level wanted, long now, long lastSwap, boolean force, EffectParams e) {
+		if (force) return Swap.APPLY;
+		if (applied == wanted) return Swap.NONE;
+		return now - lastSwap >= e.swapCooldown ? Swap.APPLY : Swap.WAIT;
+	}
+
+	/** A safety check is due: {@code safetyCheck} ticks since the last one. */
+	public static boolean safetyDue(long now, long lastCheck, EffectParams e) {
+		return now - lastCheck >= e.safetyCheck;
+	}
+
+	/**
+	 * The body value that puts the felt temperature in the middle of {@code level} ({@code /effect give} of a level,
+	 * CS-106): felt = body + offset, where offset is the food and acclimation difference now.
+	 */
+	public static double bodyForLevel(Level level, double body, double felt, TempParams p) {
+		return TempScale.clamp(TempScale.center(level, p) + (body - felt));
 	}
 }

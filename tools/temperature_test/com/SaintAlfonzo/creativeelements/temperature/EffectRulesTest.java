@@ -6,7 +6,7 @@ import com.SaintAlfonzo.creativeelements.temperature.TempScale.Level;
 
 /**
  * Headless checks of the phase 3 rules (plan_cold_sweat.md 2.6, 2.13, EX-9, EX-16, CS-33; rows temperature #6, #27,
- * #33) against the shipped defaults (EffectParams.DEFAULTS = the config defaults). Run by tools/test_temperature.sh.
+ * #33, #52; CSW-H26 level effect swaps, CS-106) against the shipped defaults (EffectParams.DEFAULTS = the config defaults). Run by tools/test_temperature.sh.
  */
 public final class EffectRulesTest {
 
@@ -21,6 +21,7 @@ public final class EffectRulesTest {
 		frost();
 		coldSweat();
 		bow();
+		swaps();
 		System.out.println(fails == 0 ? "ALL " + oks + " OK" : fails + " FAILED");
 		System.exit(fails == 0 ? 0 : 1);
 	}
@@ -115,6 +116,20 @@ public final class EffectRulesTest {
 		eq("bow every 4th tick", 4, EffectRules.bowTickEvery(E));
 	}
 
+	// CSW-H26: level effect swaps (CS-106, row temperature #52)
+	static void swaps() {
+		EffectRules.Swap A = EffectRules.Swap.APPLY, N = EffectRules.Swap.NONE, W = EffectRules.Swap.WAIT;
+		eq("same level: nothing", N, EffectRules.swap(Level.COLD, Level.COLD, 1000, 0, false, E));
+		eq("change after the 5 s cooldown: swap", A, EffectRules.swap(Level.CHILLY, Level.COLD, 1000, 900, false, E));
+		eq("change inside the cooldown: waits", W, EffectRules.swap(Level.CHILLY, Level.COLD, 1000, 950, false, E));
+		eq("queued change applies on the first evaluation after it", A, EffectRules.swap(Level.CHILLY, Level.COLD, 1050, 950, false, E));
+		eq("back to the applied level inside the cooldown: nothing", N, EffectRules.swap(Level.CHILLY, Level.CHILLY, 1000, 950, false, E));
+		eq("forced (join, respawn, gamemode, reload): at once", A, EffectRules.swap(Level.CHILLY, Level.COLD, 1000, 999, true, E));
+		check("safety check due after a minute", EffectRules.safetyDue(1200, 0, E) && !EffectRules.safetyDue(1199, 0, E));
+		near("/effect give cold: body to cold's middle", 17.5, EffectRules.bodyForLevel(Level.COLD, 40, 40, P));
+		near("with a +5 food offset the body sits 5 under", 12.5, EffectRules.bodyForLevel(Level.COLD, 40, 45, P));
+	}
+
 	static void eq(String what, Object want, Object got) {
 		if (!want.equals(got)) fail(what + ": want " + want + " got " + got);
 		else oks++;
@@ -123,6 +138,11 @@ public final class EffectRulesTest {
 	static void near(String what, double want, double got) {
 		if (Math.abs(want - got) > 1e-6) fail(what + ": want " + want + " got " + got);
 		else oks++;
+	}
+
+	static void check(String what, boolean ok) {
+		if (ok) oks++;
+		else fail(what);
 	}
 
 	static void fail(String msg) {

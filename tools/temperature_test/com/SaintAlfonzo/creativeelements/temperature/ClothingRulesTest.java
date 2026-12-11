@@ -9,8 +9,8 @@ import com.SaintAlfonzo.creativeelements.temperature.TempScale.Level;
 /**
  * Headless checks of the phase 4 rules (plan_cold_sweat.md 2.7, 2.13, EX-11, EX-13, CS-59, SN-7 to SN-9; rows
  * temperature #8, #18, #19, blockrunner #29) against the shipped defaults. Run by tools/test_temperature.sh.
- * Test ids: CSW-H01 armor families, H02 insulation, H03 Warmth and Frigidness, H04 acclimation, H05 food, H06 spicy, H07 deep
- * snow frost pieces.
+ * Test ids: CSW-H01 armor families, H02 insulation, H03 Warmth and Frigidness, H04 acclimation, H05 food, H06 spicy (H27 Spicy and Heat Immunity), H07 deep
+ * snow frost pieces, H25 tooltip lines (row temperature #57, CS-117).
  */
 public final class ClothingRulesTest {
 
@@ -26,6 +26,7 @@ public final class ClothingRulesTest {
 		food();
 		spicy();
 		snowFrost();
+		tooltips();
 		System.out.println(fails == 0 ? "ALL " + oks + " OK" : fails + " FAILED");
 		System.exit(fails == 0 ? 0 : 1);
 	}
@@ -198,11 +199,22 @@ public final class ClothingRulesTest {
 		eq("spicy cancels view sway", false, EffectRules.active(Level.HOT, Feature.VIEW_SWAY, true));
 		eq("spicy cancels heat blur", false, EffectRules.active(Level.BURNING, Feature.HEAT_BLUR, true));
 		eq("damage interval plain", 60, EffectRules.damageInterval(Level.BURNING, false, E, P));
-		eq("damage interval spicy burning: 3x", 20, EffectRules.damageInterval(Level.BURNING, true, E, P));
+		eq("damage interval spicy burning: plain since CS-63 (row temperature #71)", 60, EffectRules.damageInterval(Level.BURNING, true, E, P));
 		eq("damage interval spicy freezing: plain", 60, EffectRules.damageInterval(Level.FREEZING, true, E, P));
 		eq("heat damage blocked in fire", true, EffectRules.heatDamageBlocked(true, false, false));
 		eq("spicy heat damage stacks with fire", false, EffectRules.heatDamageBlocked(true, true, false));
 		eq("fire resistance or felsic blocks", true, EffectRules.heatDamageBlocked(false, true, true));
+		// CSW-H27: Spicy and Heat Immunity (CS-118, row temperature #71)
+		EffectRules.HeatHit B = EffectRules.HeatHit.BURN, S = EffectRules.HeatHit.STOPPED, N = EffectRules.HeatHit.NORMAL;
+		eq("spicy: heat damage burns", B, EffectRules.heatHit(true, true, false));
+		eq("spicy and immunity together: still burns", B, EffectRules.heatHit(true, true, true));
+		eq("immunity alone stops heat", S, EffectRules.heatHit(true, false, true));
+		eq("immunity does not stop other damage", N, EffectRules.heatHit(false, false, true));
+		eq("nothing running: normal", N, EffectRules.heatHit(true, false, false));
+		check("spell short, immunity longer", P.spicyTicks < P.heatImmunityTicks);
+		near("burn 2x", 2.0, P.spicyBurnFactor);
+		eq("spicy tooltip durations", java.util.List.of("30 s", "+30", "3 min"),
+				TempTooltips.food(false, false, true, TempTooltips.Style.EXACT, TempScale.Unit.PLUS_MINUS, P).get(0).args());
 	}
 
 	// CSW-H07 (blockrunner #29)
@@ -220,6 +232,44 @@ public final class ClothingRulesTest {
 		eq("boots only, 2 needed", false, SnowPileMath.frostProtected(new boolean[] {true, false, false, false}, 2));
 		eq("helmet only, 1 needed (counts from the feet)", false, SnowPileMath.frostProtected(new boolean[] {false, false, false, true}, 1));
 		eq("full set, 4 needed", true, SnowPileMath.frostProtected(new boolean[] {true, true, true, true}, 4));
+	}
+
+	// CSW-H25: tooltip lines (row temperature #57, CS-117): a piece's own 25% share, one level 15 points
+	static void tooltips() {
+		TempTooltips.Style X = TempTooltips.Style.EXACT, S = TempTooltips.Style.SIMPLE;
+		TempScale.Unit PM = TempScale.Unit.PLUS_MINUS, F = TempScale.Unit.FAHRENHEIT;
+		String k = TempTooltips.PREFIX;
+		var metal = TempTooltips.armor(Family.METAL, 0, false, X, PM, P);
+		eq("metal helmet: -3.8 while warmer than freezing's edge", java.util.List.of("-3.8", "-40"), metal.get(0).args());
+		eq("metal key", k + "while_warmer", metal.get(0).key());
+		// 1 level = 15 points = 12 C = 21.6 F; a quarter of 2 levels (diamond) = 7.5 points = 10.8 F
+		eq("diamond in F", "-10.8°F", TempTooltips.armor(Family.DIAMOND, 1, false, X, F, P).get(0).args().get(0));
+		eq("clothing_cold: raises while colder than hot's burning edge",
+				java.util.List.of("+9.4", "+40"), TempTooltips.armor(Family.CLOTHING_COLD, 3, false, X, PM, P).get(0).args());
+		var epic = TempTooltips.armor(Family.EPIC, 2, false, X, PM, P).get(0);
+		eq("epic: toward the middle, unsigned", java.util.List.of("11.3", "0"), epic.args());
+		eq("epic simple", k + "comfortable", TempTooltips.armor(Family.EPIC, 2, false, S, PM, P).get(0).key());
+		eq("metal simple", k + "lowers", TempTooltips.armor(Family.METAL, 2, false, S, PM, P).get(0).key());
+		eq("dragon immune", k + "immune", TempTooltips.armor(Family.DRAGON, 0, false, X, PM, P).get(0).key());
+		for (Family f : new Family[] {Family.CARDBOARD, Family.HATS, Family.ELYTRA})
+			eq(f + " has no effect", k + "none", TempTooltips.armor(f, 0, false, X, PM, P).get(0).key());
+		check("plain armor: no line", TempTooltips.armor(Family.PLAIN, 0, false, X, PM, P).isEmpty());
+		eq("prismarine piece: 25%", "25", TempTooltips.armor(Family.PRISMARINE, 0, false, X, PM, P).get(0).args().get(0));
+		var felsic = TempTooltips.armor(Family.EPIC, 0, true, X, PM, P);
+		eq("felsic: second line, chilly's cold edge", java.util.List.of(k + "felsic", "-25"),
+				java.util.List.of(felsic.get(1).key(), felsic.get(1).args().get(0)));
+		var kinds = InsulationKinds.parse(InsulationKinds.DEFAULT_LINES);
+		var wool = TempTooltips.insulation(kinds.get("wool"), 0, X, PM, P);
+		eq("wool piece: +2.8 while colder than the middle", java.util.List.of(k + "while_colder", "+2.8", "0"),
+				java.util.List.of(wool.key(), wool.args().get(0), wool.args().get(1)));
+		eq("plastic: lowers", k + "while_warmer", TempTooltips.insulation(kinds.get("plastic"), 0, X, PM, P).key());
+		eq("thermoweave: toward", k + "toward", TempTooltips.insulation(kinds.get("thermoweave"), 0, X, PM, P).key());
+		eq("dragon scales: immune", k + "immune", TempTooltips.insulation(kinds.get("dragon_scales"), 0, X, PM, P).key());
+		var food = TempTooltips.food(true, false, false, X, PM, P);
+		eq("warm food: +15 up to comfortable's top", java.util.List.of("+15", "+10"), food.get(0).args());
+		eq("cold food simple", k + "lowers", TempTooltips.food(false, true, false, S, PM, P).get(0).key());
+		eq("style parse", TempTooltips.Style.SIMPLE, TempTooltips.Style.of("Simple"));
+		eq("style default exact", TempTooltips.Style.EXACT, TempTooltips.Style.of("x"));
 	}
 
 	static void eq(String what, Object want, Object got) {

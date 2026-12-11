@@ -12,6 +12,9 @@ import com.SaintAlfonzo.creativeelements.temperature.Clothing;
 import com.SaintAlfonzo.creativeelements.temperature.ClothingRules.Family;
 import com.SaintAlfonzo.creativeelements.temperature.InsulationKinds;
 import com.SaintAlfonzo.creativeelements.temperature.InsulationKinds.Kind;
+import com.SaintAlfonzo.creativeelements.temperature.TempTooltip;
+import com.SaintAlfonzo.creativeelements.temperature.TempTooltips;
+import com.SaintAlfonzo.creativeelements.temperature.WorldTemperature;
 
 import net.minecraft.ChatFormatting;
 import net.minecraft.core.Registry;
@@ -186,7 +189,7 @@ public final class Sewing {
 		}
 	}
 
-	/** An insulated piece names its insulation (the full temperature lines are row temperature #57's). */
+	/** An insulated piece names its insulation and its share of the set bonus (row temperature #57). */
 	private static void onTooltip(ItemTooltipEvent event) {
 		ItemStack stack = event.getItemStack();
 		if (stack.getTagElement(TAG) == null) return;
@@ -197,5 +200,14 @@ public final class Sewing {
 		event.getToolTip().add(at, Component.translatable(kind != null && kind.side() == InsulationKinds.Side.IMMUNE
 				? "creativeelements.insulation.sewn_immune" : "creativeelements.insulation.sewn", name)
 				.withStyle(ChatFormatting.GRAY));
+		// its share of the kind's set bonus (row temperature #57)
+		if (kind != null && kind.side() != InsulationKinds.Side.IMMUNE && WorldTemperature.enabled()) {
+			try {
+				event.getToolTip().add(at + 1, TempTooltip.component(TempTooltips.insulation(kind, slotIndex(stack),
+						TempTooltip.style(), TempTooltip.unit(), WorldTemperature.params())).withStyle(ChatFormatting.GRAY));
+			} catch (IllegalStateException notLoaded) {
+				// config not loaded yet
+			}
+		}
 	}
 }

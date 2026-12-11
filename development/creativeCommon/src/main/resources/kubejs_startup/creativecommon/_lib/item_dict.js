@@ -14867,6 +14867,7 @@ i.cs_sewing_table                = 'cold_sweat:sewing_table';
 i.cs_thermolith                  = 'cold_sweat:thermolith';
 i.cs_smokestack                  = 'cold_sweat:smokestack';
 i.wardrobe_goat_fur              = 'wardrobe:goat_fur';
+i.wardrobe_silk                  = 'wardrobe:silk';             // insulator (temperature #89)
 i.nethersdelight_hoglin_hide     = 'nethersdelight:hoglin_hide';
 i.t_furs_goat                    = '#forge:furs/goat';
 i.t_leather_hoglin               = '#forge:leather/hoglin';

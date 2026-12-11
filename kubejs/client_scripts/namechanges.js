@@ -5,6 +5,12 @@ ClientEvents.lang('en_us', e => {
 	e.renameItem(global.item.powder_pestle, 'Powder Pestle')
 	e.renameItem(global.item.elder_guardian_roll, 'Elder Guardian Roll')
 	e.add('block.salt.salt_lamp', 'Large Salt Lamp')  // The Salt's lamp next to Vintage Delight's (salt merge)
+	// Cold Sweat's chameleon items are Thermoweave (plan_cold_sweat.md section 9, TODO temperature #61); ids stay
+	e.renameItem(global.item.cs_chameleon_molt, 'Thermoweave Fiber')
+	e.renameItem(global.item.cs_chameleon_helmet, 'Thermoweave Helmet')
+	e.renameItem(global.item.cs_chameleon_chestplate, 'Thermoweave Chestplate')
+	e.renameItem(global.item.cs_chameleon_leggings, 'Thermoweave Leggings')
+	e.renameItem(global.item.cs_chameleon_boots, 'Thermoweave Boots')
 	// Flower pot names: Creative Compat (assets/creativecompat/kubejs/names.js).
 	// JEI info: Salt Dust Blocks do not grow salt (Creative Common block.SaltBlockTicks)
 	e.add('vintagedelight.jei.info.evaporator', 'Place next to water to grow Salt Layers on top. Salt Dust Blocks do not grow salt.')

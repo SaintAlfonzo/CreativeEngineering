@@ -22,6 +22,9 @@ public final class TempClientState {
 	/** Acclimation shift (CS-59) and the drift target after clothing and heat sources (row temperature #8). */
 	public static volatile double shift, target = 50;
 
+	/** The server's tooltip style (TempSync message 3, row temperature #57); null until a server sent it. */
+	public static volatile TempTooltips.Style tooltipStyle;
+
 	/** Player entity id -> frost overlay stage (1 feet, 2 hands, 3 shoulders; {@link PlayerFrost}). */
 	public static final Map<Integer, Integer> FROST = new ConcurrentHashMap<>();
 
@@ -42,6 +45,7 @@ public final class TempClientState {
 		thermometer = false;
 		shift = 0;
 		target = 50;
+		tooltipStyle = null;
 		FROST.clear();
 	}
 }

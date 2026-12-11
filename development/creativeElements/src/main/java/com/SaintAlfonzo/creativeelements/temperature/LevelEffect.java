@@ -25,7 +25,8 @@ import net.minecraft.world.item.ItemStack;
  * server. Its attribute changes (slowness, slower or weaker attacks, the speed trade-off) are worked out from
  * {@code [temperature.effects]} when the effect is applied, not fixed at registration; like vanilla effects they are
  * saved with the player's attributes, so a rejoin keeps them. Milk does not remove it.
- * Its tooltip is the JEED description (lang {@code effect.creativeelements.<level>.description}).
+ * Its JEI description is the JEED one (lang {@code effect.creativeelements.<level>.description}); the vanilla effect
+ * lists do not draw it (row temperature #53).
  */
 public final class LevelEffect extends MobEffect {
 
@@ -89,6 +90,25 @@ public final class LevelEffect extends MobEffect {
 	private static void remove(AttributeMap map, Attribute attribute, UUID id) {
 		AttributeInstance inst = map.getInstance(attribute);
 		if (inst != null) inst.removeModifier(id);
+	}
+
+	/**
+	 * Not drawn in the vanilla effect lists (row temperature #53, CS-106): the pack's own HUD icon and the inventory
+	 * widget show it, and hovering the widget lists what affects the temperature (client TempHud).
+	 */
+	@Override
+	public void initializeClient(java.util.function.Consumer<net.minecraftforge.client.extensions.common.IClientMobEffectExtensions> consumer) {
+		consumer.accept(new net.minecraftforge.client.extensions.common.IClientMobEffectExtensions() {
+			@Override
+			public boolean isVisibleInInventory(net.minecraft.world.effect.MobEffectInstance instance) {
+				return false;
+			}
+
+			@Override
+			public boolean isVisibleInGui(net.minecraft.world.effect.MobEffectInstance instance) {
+				return false;
+			}
+		});
 	}
 
 	/** Milk and other cures do not remove it: the body temperature sets it. */

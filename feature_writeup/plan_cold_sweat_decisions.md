@@ -7,7 +7,7 @@ Answer by id in chat ("CS-34 rec") or after `Answer:`; "rec" takes the recommend
 ruling in the plan and leaves this file. When it is empty it stays, with a note saying so, for reuse by testing and
 fixes. Every recommendation is an agent proposal.
 
-Status 2026-12-11: CS-122 to CS-128 are build defaults of phase R1 (plan section 12). Status 2026-12-10 (second round): the GUI notes, CS-67 to CS-103 and CS-118, CS-119 were answered and are rulings in
+Status 2026-12-11: CS-122 to CS-128 are build defaults of phase R1 and CS-129 to CS-137 of phase R2 (plan section 12). Status 2026-12-10 (second round): the GUI notes, CS-67 to CS-103 and CS-118, CS-119 were answered and are rulings in
 plan section 11. Open: CS-121 (waits on a render the owner asked for). CS-120 answered 2026-12-11 (plan 11.4).
 
 Earlier: CS-34 to CS-66, CS-83, CS-104 to CS-117 are rulings in plan sections 9 and 10.
@@ -130,4 +130,36 @@ splits it, taking the piece back cancels; shift-click works the same way. Sneak-
 blocks as usual. Row `temperature #56`.
 - a: as built (rec)
 - b: change a detail (name it)
+- Answer:
+
+CS-135. **Tooltip forms the families doc left open (agent default 2026-12-11, built, unconfirmed).** Section 5 gives
+four exact forms; the rest were filled in: cool clothing, metal and diamond read `[-x body temp while warmer than y]`,
+warm clothing and cold insulation the mirror `[+x body temp while colder than y]`; slime `[+x to +y body temp, more the
+warmer it is, up to y]`; wooden `[x toward y when colder than a or warmer than b]`; prismarine `[25% less effect from
+water and rain]` per piece; a Felsic piece adds `[full set: body never colder than y]`; insulator items say "Sewn into
+armor, per piece: [...]" and food "When eaten: [...]" (Spicy: its offset and that heat slows nothing, until row
+`temperature #71`). Degrees are a piece's 25% share in the player's display unit, rounded to 0.1. Untagged armor shows
+no line. Simple style uses raises, lowers, keeps comfortable, immune and no effect. Row `temperature #57`.
+- a: as built (rec)
+- b: change a form (name it)
+- Answer:
+
+CS-136. **Level effect swap details (agent default 2026-12-11, built, unconfirmed).** The body still drifts once a
+second; a level change swaps the effect when 5 s passed since the last swap, otherwise the first evaluation after the
+cooldown applies the level wanted then (one queued evaluation). Join, respawn, gamemode switch and `/reload` evaluate
+at once, past the cooldown; death drops the state and the respawn evaluates fresh. The safety check (every minute)
+puts back an effect that `/effect clear` or another mod took off. `/effect give` of a level sets the body so the felt
+value (food and acclimation in) sits in that level's middle, and a timed effect given that way becomes the permanent
+one. Both times are config (`[temperature.effects] swapCooldown`, `safetyCheck`). Row `temperature #52`.
+- a: as built (rec)
+- b: the cooldown also holds the event evaluations
+- Answer:
+
+CS-137. **Inventory widget hover causes (agent default 2026-12-11, built, unconfirmed).** The level effects no longer
+show in the vanilla effect lists (inventory and top-right HUD). The widget hover adds "Affected by:" with armor (a
+worn piece in a family with an effect), insulation, Warmed, Chilled, Spicy, Warmth, Frigidness, acclimation, and "heat
+or cold nearby" when the target differs from the surroundings with no armor or insulation worn. Wetness and exact
+shares stay with the Thermometer lines. Row `temperature #53`.
+- a: as built (rec)
+- b: list each family and source by name
 - Answer:
