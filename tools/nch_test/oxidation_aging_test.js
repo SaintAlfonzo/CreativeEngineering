@@ -20,9 +20,9 @@
 	check('b: 33 copper splashing recipes', ids.filter(function (id) { return /^creativeoxidation:createsplashing\/[a-z_]+$/.test(id) }).length === 33)
 	check('b: Copper Splashing names kept', !!byId['creativeoxidation:createsplashing/copper_block_exposed']
 		&& !!byId['creativeoxidation:createsplashing/cut_copper_vertical_slab_oxidized'])
-	// c: 33 staged items x 3 steps x (spout + fan)
-	check('c: 99 staged spout recipes', count('creativeoxidation:createfilling/staged/') === 99, count('creativeoxidation:createfilling/staged/'))
-	check('c: 99 staged splashing recipes', count('creativeoxidation:createsplashing/staged/') === 99, count('creativeoxidation:createsplashing/staged/'))
+	// c: 37 staged items x 3 steps x (spout + fan) (33 + the 4 Design n' Decor blocks of R27)
+	check('c: 111 staged spout recipes', count('creativeoxidation:createfilling/staged/') === 111, count('creativeoxidation:createfilling/staged/'))
+	check('c: 111 staged splashing recipes', count('creativeoxidation:createsplashing/staged/') === 111, count('creativeoxidation:createsplashing/staged/'))
 	// d: 11 iron chains x 3 steps x 2
 	check('d: 33 iron spout recipes', count('creativeoxidation:createfilling/iron/') === 33, count('creativeoxidation:createfilling/iron/'))
 	check('d: 33 iron splashing recipes', count('creativeoxidation:createsplashing/iron/') === 33, count('creativeoxidation:createsplashing/iron/'))

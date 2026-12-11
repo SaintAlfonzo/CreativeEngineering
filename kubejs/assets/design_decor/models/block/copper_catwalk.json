@@ -1,0 +1,10 @@
+{
+  "parent": "design_decor:block/catwalks/block_4",
+  "textures": {
+    "0": "design_decor:block/copper_catwalk",
+    "1": "design_decor:block/catwalks/copper_catwalk_bottom",
+    "2": "design_decor:block/catwalks/copper_catwalk_side",
+    "3": "design_decor:block/catwalks/copper_catwalk_inner",
+    "particle": "design_decor:block/copper_catwalk"
+  }
+}

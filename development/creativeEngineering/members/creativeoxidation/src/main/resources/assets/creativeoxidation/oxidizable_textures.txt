@@ -1,6 +1,7 @@
 # Copper sprites with staged copies under textures/<block|item>/<stage>/[compat/<namespace>/]<path>.png
 # (plan_creative_oxidation.md P6): upstream createoxidized 1.0.0 entries whose sprite exists in the pack's Create 0.5.1
 # and Create Deco 1.3.3, plus two Design n' Decor sprites mapped from upstream's dndecor set.
+# Since 2026-12-11 (R27, R44) also the Design n' Decor 2.2b boiler, bolt, catwalk and floodlight sprites (KubeJS assets).
 # Since 2026-12-11 (R41, mod-integration #147) also the Create 6.0.10 sprites the pack now carries as KubeJS assets.
 create:block/bars/copper_bars
 create:block/bars/copper_bars_edge
@@ -70,5 +71,13 @@ createdeco:block/palettes/support/copper_support
 createdeco:item/copper_coin
 createdeco:item/copper_coinstack
 createdeco:item/locked_copper_door
+design_decor:block/boilers/copper
+design_decor:block/bolts/copper
+design_decor:block/catwalks/copper_catwalk_bottom
+design_decor:block/catwalks/copper_catwalk_inner
+design_decor:block/catwalks/copper_catwalk_side
+design_decor:block/copper_catwalk
+design_decor:block/copper_catwalk_connected
+design_decor:block/frontlight/copper
 design_decor:block/copper_large_chain
 design_decor:block/copper_light

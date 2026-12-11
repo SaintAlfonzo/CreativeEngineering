@@ -47,7 +47,7 @@ ServerEvents.recipes(e => {
 		i.blue_copper_lamp, i.copper_bars, i.copper_bars_overlay, i.copper_catwalk, i.copper_catwalk_stairs, i.copper_coin, i.copper_coinstack,
 		i.copper_hull, i.copper_mesh_fence, i.copper_sheet_metal, i.copper_support, i.green_copper_lamp, i.locked_copper_door,
 		i.red_copper_lamp, i.yellow_copper_lamp,
-		i.copper_large_chain, i.copper_light]
+		i.design_decor_copper_boiler, i.copper_bolt, i.design_decor_copper_catwalk, i.copper_floodlight, i.copper_large_chain, i.copper_light]
 	var stages = ['unaffected', 'exposed', 'weathered', 'oxidized']
 	// breakDrops NEVER (plan R24): oxidation is only visual, no staged item recipes
 	// (the headless Rhino harness has no member class: ALWAYS, the default)

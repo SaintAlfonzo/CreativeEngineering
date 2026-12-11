@@ -13,7 +13,7 @@ import net.minecraft.world.level.block.Blocks;
 import net.minecraft.world.level.material.Fluids;
 
 /**
- * Headless checks of Creative Oxidation (plan_creative_oxidation.md P1, P2, P6): the 34 target ids, the staged art, the B1 decision that
+ * Headless checks of Creative Oxidation (plan_creative_oxidation.md P1, P2, P6): the 38 target ids, the staged art, the B1 decision that
  * StateDefinitionBuilderMixin asks (properties only while Registrate builds a target id; vanilla iron bars and doors,
  * built outside Registrate, and create:andesite_casing get none), the B2 random tick decisions, the aging chances, the
  * item NBT round trip and the creativeoxidation:staged matching rule (R10).
@@ -48,11 +48,11 @@ public class CreativeOxidationTest {
 
 		// target list (plan 2.1 + 2.2)
 		List<String> ids = OxidationTargets.ORDERED_BLOCK_IDS;
-		check(ids.size() == 34, "34 target ids (" + ids.size() + ")");
+		check(ids.size() == 38, "38 target ids (" + ids.size() + ")");
 		check(new HashSet<>(ids).size() == ids.size(), "no duplicate target id");
 		check(ids.stream().filter(i -> i.startsWith("create:")).count() == 18, "18 Create ids");
 		check(ids.stream().filter(i -> i.startsWith("createdeco:")).count() == 14, "14 Create Deco ids");
-		check(ids.stream().filter(i -> i.startsWith("design_decor:")).count() == 2, "2 Design n' Decor ids (the 11 without fitting upstream art left out)");
+		check(ids.stream().filter(i -> i.startsWith("design_decor:")).count() == 6, "6 Design n' Decor ids (boiler, bolt, catwalk, floodlight with 2.2b art since R27; the rest without fitting upstream art left out)");
 		String tag = java.nio.file.Files.readString(java.nio.file.Path.of(
 				"development/creativeEngineering/members/creativeoxidation/src/main/resources/data/creativeoxidation/tags/blocks/oxidizable_blocks.json"));
 		check(ids.stream().allMatch(i -> tag.contains("\"" + i + "\"")) && tag.split("\"(create|createdeco|design_decor):").length - 1 == ids.size(),
@@ -75,7 +75,7 @@ public class CreativeOxidationTest {
 				if (!java.nio.file.Files.exists(java.nio.file.Path.of(file))) missingArt.add(file);
 			}
 		}
-		check(manifest.size() == 70 && missingArt.isEmpty(), "70 manifest sprites, each with 3 staged PNGs (missing " + missingArt + ")");
+		check(manifest.size() == 78 && missingArt.isEmpty(), "78 manifest sprites, each with 3 staged PNGs (missing " + missingArt + ")");
 		long partials = 0;
 		for (String stage : List.of("exposed", "weathered", "oxidized")) {
 			for (String part : List.of("steam_engine/gauge", "steam_engine/gauge_dial", "portable_fluid_interface/block_top",
@@ -96,6 +96,8 @@ public class CreativeOxidationTest {
 		check(build("createdeco:copper_bars", Blocks.IRON_BARS), "createdeco:copper_bars: properties");
 		check(build("create:copper_door", Blocks.OAK_DOOR), "create:copper_door: properties");
 		check(build("design_decor:copper_light", Blocks.IRON_BARS), "design_decor:copper_light: properties");
+		check(build("design_decor:copper_catwalk", Blocks.IRON_BARS), "design_decor:copper_catwalk (R27): properties");
+		check(!build("design_decor:copper_boiler_large", Blocks.IRON_BARS), "design_decor:copper_boiler_large (no 2.2b counterpart, R44): no properties");
 		check(!build("design_decor:copper_screw", Blocks.IRON_BARS), "design_decor:copper_screw (no fitting art): no properties");
 
 		OxidationTargets.beginBuild("create:fluid_pipe");
