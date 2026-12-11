@@ -50,9 +50,20 @@ public final class OxidationCreativeTab extends CreativeModeTab {
 	/**
 	 * The target items in OxidationTargets order (the tab, the JEI subtype interpreter and the JEI world rows): each
 	 * target block's item, or for a block without one the placer item that places it (OxidationTargets.PLACER_ITEMS,
-	 * the Create Deco coin stack); blocks with neither (glass and encased fluid pipes) are left out.
+	 * the Create Deco coin stack); blocks with neither (glass and encased fluid pipes) are left out. Then the item-only
+	 * targets (OxidationTargets.ITEM_TARGETS, the loose copper coin).
 	 */
 	public static List<Item> targetItems() {
+		Set<Item> out = new LinkedHashSet<>(blockTargetItems());
+		for (String id : OxidationTargets.ITEM_TARGETS) {
+			ResourceLocation rl = ResourceLocation.tryParse(id);
+			if (rl != null && Registry.ITEM.containsKey(rl)) out.add(Registry.ITEM.get(rl));
+		}
+		return List.copyOf(out);
+	}
+
+	/** {@link #targetItems()} without the item-only targets: the items of the targets that age in the world. */
+	public static List<Item> blockTargetItems() {
 		Set<Item> out = new LinkedHashSet<>();
 		for (String id : OxidationTargets.ORDERED_BLOCK_IDS) {
 			Item item = item(id);

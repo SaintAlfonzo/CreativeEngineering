@@ -94,6 +94,10 @@
       "required": false
     },
     {
+      "id": "createdeco:copper_coinstack_block",
+      "required": false
+    },
+    {
       "id": "createdeco:copper_hull",
       "required": false
     },
