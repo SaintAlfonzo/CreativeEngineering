@@ -73,8 +73,9 @@ R.bulk('remove', [
 	[{ id: 'everythingcopper:copper_nugget' }, e],
 	[{ id: 'everythingcopper:copper_ingot_from_nugget' }, e],
 	[{ id: 'everythingcopper:copper_shield' }, e],
-	[{ id: 'create:crafting/materials/copper_nugget' }, e],
-	[{ id: 'create:crafting/materials/copper_ingot' }, e],
+	// metal-and-materials #2: Create's nugget is the only copper nugget, so its nugget <-> ingot recipes stay and IE's go
+	[{ id: 'immersiveengineering:crafting/copper_ingot_to_nugget_copper' }, e],
+	[{ id: 'immersiveengineering:crafting/nugget_copper_to_copper_ingot' }, e],
 	[{ id: 'create:pressing/copper_ingot' }, e],
 	[{ id: 'create_compressed:copper_sheet' }, e],
 	[{ id: 'createaddition:rolling/copper_ingot' }, e],
@@ -98,9 +99,7 @@ R.bulk('remove', [
 
 R.bulk('replaceInput', [
 	[{ mod: 'everythingcopper' }, i.nugget_copper_ec, i.nugget_copper, e],
-	[{ mod: 'create' }, i.nugget_copper_create, i.nugget_copper, e],
-	[{ mod: 'bellsandwhistles' }, i.nugget_copper_create, i.nugget_copper, e],
-	[{ mod: 'create_ultimate_factory' }, i.nugget_copper_create, i.nugget_copper, e],
+	[{ input: i.nugget_copper_ie }, i.nugget_copper_ie, i.nugget_copper, e],
 	[{ input: i.sheet_copper_create }, i.sheet_copper_create, i.plate_copper, e],
 	[{ mod: 'createaddition' }, i.spool_copper_createaddition, i.wire_coil_copper, e],
 	[{ id: 'immersiveengineering:crafting/coil_lv' }, i.ingot_iron, i.rod_iron, e],
@@ -109,9 +108,7 @@ R.bulk('replaceInput', [
 
 R.bulk('replaceOutput', [
 	[{ mod: 'everythingcopper' }, i.nugget_copper_ec, i.nugget_copper, e],
-	[{ mod: 'create' }, i.nugget_copper_create, i.nugget_copper, e],
-	[{ mod: 'create_compressed' }, i.nugget_copper_create, i.nugget_copper, e],
-	[{ mod: 'createsifter' }, i.nugget_copper_create, i.nugget_copper, e],
+	[{ output: i.nugget_copper_ie }, i.nugget_copper_ie, i.nugget_copper, e],
 	[{ input: i.sheet_copper_create }, i.sheet_copper_create, i.plate_copper, e],
 ]);
 

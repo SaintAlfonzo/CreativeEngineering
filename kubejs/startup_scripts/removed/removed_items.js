@@ -80,7 +80,7 @@ global.removedItems.push(
 	i.netherite_nugget,
 	i.netherite_sheet,
 	i.copper_shield,
-	i.nugget_copper_create,
+	i.nugget_copper_ie,
 	i.crushed_quicksilver_pile,
 	i.createaddition_spool,
 	i.creative_energy,

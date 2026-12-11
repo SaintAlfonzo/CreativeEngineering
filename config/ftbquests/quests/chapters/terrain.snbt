@@ -370,7 +370,7 @@
 				}
 				{
 					id: "325A390B69966CC2"
-					item: "immersiveengineering:nugget_copper"
+					item: "create:copper_nugget"
 					type: "item"
 				}
 				{
@@ -1212,7 +1212,7 @@
 				}
 				{
 					id: "2A70CE14D73A3AE1"
-					item: "immersiveengineering:nugget_copper"
+					item: "create:copper_nugget"
 					type: "item"
 				}
 				{
