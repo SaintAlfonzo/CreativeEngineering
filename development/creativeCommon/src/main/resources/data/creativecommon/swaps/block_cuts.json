@@ -82,6 +82,7 @@
       "everycomp:af/quark/bamboo_chair"
     ],
     "everycomp:af/quark/azalea_drawer": [
+      "everycomp:af/create_dd/rose_drawer",
       "everycomp:af/domum_ornamentum/cactus_drawer",
       "everycomp:af/domum_ornamentum/cactus_extra_drawer",
       "everycomp:af/quark/bamboo_drawer"
@@ -139,9 +140,6 @@
     ],
     "everycomp:af/vinery/cherry_chair": [
       "everycomp:af/create_dd/rose_chair"
-    ],
-    "everycomp:af/vinery/cherry_drawer": [
-      "everycomp:af/create_dd/rose_drawer"
     ],
     "everycomp:af/vinery/cherry_planter_box": [
       "everycomp:af/create_dd/rose_planter_box"
@@ -476,13 +474,11 @@
       "everycomp:fd/botania/livingwood_cabinet"
     ],
     "everycomp:fd/quark/azalea_cabinet": [
+      "everycomp:fd/create_dd/rose_cabinet",
       "everycomp:fd/domum_ornamentum/cactus_cabinet",
       "everycomp:fd/domum_ornamentum/cactus_extra_cabinet",
+      "everycomp:fd/myrtrees/rubberwood_cabinet",
       "everycomp:fd/quark/bamboo_cabinet"
-    ],
-    "everycomp:fd/vinery/cherry_cabinet": [
-      "everycomp:fd/create_dd/rose_cabinet",
-      "everycomp:fd/myrtrees/rubberwood_cabinet"
     ],
     "everycomp:hc/architects_palette/twisted_bench": [
       "everycomp:hc/create_dd/spirit_bench"
