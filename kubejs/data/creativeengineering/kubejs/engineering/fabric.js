@@ -54,13 +54,7 @@ R.replaceInput({ id: 'everycomp:bd/quark/ancient_picture_frame' },
 	i.white_wool, [i.white_wool, i.hemp_fabric, i.paper, i.canvas], e)
 R.replaceInput({ id: 'everycomp:bd/quark/blossom_picture_frame' },
 	i.white_wool, [i.white_wool, i.hemp_fabric, i.paper, i.canvas], e)
-R.replaceInput({ id: 'everycomp:bd/quark/bamboo_picture_frame' },
-	i.white_wool, [i.white_wool, i.hemp_fabric, i.paper, i.canvas], e)
 R.replaceInput({ id: 'everycomp:bd/architects_palette/twisted_picture_frame' },
-	i.white_wool, [i.white_wool, i.hemp_fabric, i.paper, i.canvas], e)
-R.replaceInput({ id: 'everycomp:bd/botania/livingwood_picture_frame' },
-	i.white_wool, [i.white_wool, i.hemp_fabric, i.paper, i.canvas], e)
-R.replaceInput({ id: 'everycomp:bd/botania/dreamwood_picture_frame' },
 	i.white_wool, [i.white_wool, i.hemp_fabric, i.paper, i.canvas], e)
 R.replaceInput({ id: 'everycomp:bd/vinery/cherry_picture_frame' },
 	i.white_wool, [i.white_wool, i.hemp_fabric, i.paper, i.canvas], e)

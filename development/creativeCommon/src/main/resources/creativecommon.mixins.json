@@ -21,6 +21,7 @@
     "WorldEditSkipStateIdInitMixin",
     "WorldEditBlockStateIdAccessMixin",
     "QuarkSpiralSpiresTeleportMixin",
+    "EveryCompatCutMixin",
     "CreateGravityDimensionMixin",
     "ServerAdvancementManagerMixin",
     "PlayerAdvancementsNullGuardMixin",

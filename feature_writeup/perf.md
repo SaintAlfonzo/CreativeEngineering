@@ -1312,6 +1312,82 @@ client JFR of the next real launch would confirm them (`tools/perf/eval/eval_cli
 Worldgen and runtime: section 10 (options 1-4 of 10.7 built, Distant Horizons decision open in TODO
 `pack/server #11`).
 
+### 11.4 Every Compat block cut (built 2026-12-11, TODO `performance-and-server #42`, decision DF11)
+
+The owner marked 613 Every Compat blocks cut in [block_state_cut_list.csv](block_state_cut_list.csv) (marks
+2026-12-09, [block_state_cut_list.md](block_state_cut_list.md) "Owner marks"). These are all the furniture and decor of
+river (Upgrade Aquatic), cactus and cactus extra (Domum Ornamentum), bamboo (Quark), rubber, spirit and rose (Create:
+Dreams & Desires), rubberwood (MyrTrees), and dreamwood and livingwood (Botania). That is 15,036 counted states,
+about 30,000 real.
+
+Every Compat 2.5.36 has no switch for it: its wood and entry config is read for tabs, tags, recipes and assets, never
+at registration. Creative Common:
+- `EveryCompatCutMixin` (on `CompatModule.isEntryAlreadyRegistered`, HEAD) answers "already registered" for a cut id.
+  Every entry set (`SimpleEntrySet`, `ItemOnlyEntrySet`, `QuarkSimpleEntrySet`) asks this before it builds a block,
+  so a cut block gets no block, no item, no place in its set's block entity type and no generated assets, tags or
+  recipes. Sets built on another set skip on their own: Quark trapped chests check the chest set, and Handcrafted
+  counter and cupboard items check `counter_1` / `cupboard_1`. The mixin needs `everycomp` in its tested range
+  (`CommonMixinPlugin`). Compiling it needs the Every Compat jar in `development/creativeCommon/libs/`.
+- `compat/BlockCuts` reads the ids from `creativecommon/block_cuts.csv` in the jar. The list is in the jar because
+  Every Compat registers before any config is read. The boot log has one line:
+  `[block cuts] 613 Every Compat blocks listed as cut`.
+- Save swaps: `data/creativecommon/swaps/block_cuts.json` (`replaces`) moves every cut id to the same Every Compat
+  block in a kept wood (decision DF42). The block kind and its block entity type carry over, so a placed chest or
+  drawer keeps its contents. Every Compat's Quark chests, Storage Drawers and Handcrafted sets have block entity types
+  of their own, so a vanilla or base-mod target would leave the saved block entity on the wrong block.
+- Both files come from `tools/gen_block_cuts.py`, which reads the owner marks. The `block_cuts` check in check_all
+  fails when they are out of date. Rerun the tool after a mark changes.
+
+`Workspace` census (`tools/block_census.py`, all statuses, 2026-12-10/11): 9 cut ids placed, 71 blocks in 4 overworld
+chunks:
+
+| Placed id | Count | Chunk | Survivor |
+|---|---|---|---|
+| `everycomp:af/create_dd/rose_drawer` | 1 | 14 5 | `everycomp:af/vinery/cherry_drawer` |
+| `everycomp:fd/botania/dreamwood_cabinet` | 1 | 14 5 | `everycomp:fd/quark/ancient_cabinet` |
+| `everycomp:q/create_dd/rose_chest` | 1 | 14 5 | `everycomp:q/vinery/cherry_chest` |
+| `everycomp:q/botania/dreamwood_ladder` | 7 | 4 7 | `everycomp:q/vinery/cherry_ladder` |
+| `everycomp:q/botania/livingwood_ladder` | 9 | 4 7 | `everycomp:q/vinery/cherry_ladder` |
+| `everycomp:q/domum_ornamentum/cactus_extra_ladder` | 7 | 4 7 | `everycomp:q/vinery/cherry_ladder` |
+| `everycomp:q/domum_ornamentum/cactus_ladder` | 43 | 4 7 | `everycomp:q/vinery/cherry_ladder` |
+| `everycomp:q/domum_ornamentum/cactus_chest` | 1 | 3 -2 | `everycomp:q/vinery/cherry_chest` |
+| `everycomp:sd/quark/bamboo_full_drawers_1` | 1 | 13 2 | `everycomp:sd/quark/azalea_full_drawers_1` |
+
+Catalogs cleaned: the 368 `item_dict.js` entries for cut ids (no script used their keys), and the three cut
+picture-frame lines in `kubejs/data/creativeengineering/kubejs/engineering/fabric.js`. Left to regenerate from the next
+dump (not hand-edited): the physics family tags (`required: false` entries, `item_physics_audit.py`), the WTHIT
+silk-touch list (`gen_silk_touch_blocks.py`) and `jei_world/stripping/generated.json`. The JEI world tab skips ids that
+are not registered.
+
+Not built yet: Create: Dreams & Desires' own 13 rose wood blocks (about 410 states, owner: rose removed entirely). D&D
+builds them in `WoodEntry.create` (Registrate). `DesiresWoodType.ROSE` is read again later by the sliding door block
+entity's valid blocks, `regStrippables` (`entry.log.get()` at common setup), the folding door partial model and
+`CuttingRecipeGen`. The jar's own tags, recipes and loot also name the blocks. A cut there needs a registration
+mixin, guards on those reads, a tag loader filter (the 11.3 crash cause) and swaps. Once D&D rose planks are gone,
+Moonlight finds no rose wood type, so Every Compat's rose sets would vanish on their own (they are cut here already).
+
+Tests:
+- [x] **PF-41 Cut list and swaps headless:** `python3 tools/gen_block_cuts.py --check` (check_all `block_cuts`): 613
+  ids, 351 survivors, outputs current. Every survivor is in the kept rows of the cut list and in the 2026-12 dumps.
+  Creative Common builds (2026-12-11).
+- [ ] **PF-42 Boot clean:** server boot with the new Creative Common -> the log has `[block cuts] 613 Every Compat
+  blocks listed as cut`. No mixin apply error for `EveryCompatCutMixin`, no `[creativecommon]` skip warning for
+  `everycomp`, and no tag or recipe load error naming an `everycomp:` id. `/give @p everycomp:q/create_dd/rose_chest`
+  fails with an unknown item, while `/give @p everycomp:q/vinery/cherry_chest` and
+  `/give @p everycomp:hc/vinery/cherry_counter` work.
+- [ ] **PF-43 State count:** turn on `[debug.block_state_sync] enabled=true` (creativedevtools-common.toml) and boot
+  once with the old Creative Common and once with the new one -> sum the state column of
+  `logs/cdev_block_state_ranges_server.txt` for both. The new file has 613 fewer `everycomp:` blocks and about 30,000
+  fewer states (record the exact drop here).
+- [ ] **PF-44 Save swap:** on a copy of `saves/Workspace` (never the original) with the new jar -> the log's
+  `[swaps]` lines show the 9 placed ids remapped and no `survivor is not registered`. After a save,
+  `block_census.py <copy> <the 9 ids>` finds 0 and the survivors are in chunks 14 5, 4 7, 3 -2 and 13 2. The cherry
+  chests and the azalea drawer hold the same items as the rose and cactus chests and the bamboo drawer did: use
+  `/data get block` on the copy before (old jar) and after.
+- [ ] **PF-45 Client look:** on a client of that copy -> the swapped chests, drawers, cabinet and ladders render with
+  their textures (no purple-black), the chests open, and JEI lists no Every Compat item of the cut woods (search
+  `rose_`, `dreamwood_`, `river_`).
+
 ## 12. Overall measurement, 2026-10-27 night (all changes together)
 
 Owner request: one overall before/after, no per-fix worlds. Same seed (-8188900049893920259), square, machine and
