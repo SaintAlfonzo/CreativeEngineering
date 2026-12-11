@@ -105,6 +105,13 @@ public final class SeasonTypes {
 	public static final TagKey<Biome> PERMANENT_AUTUMN = tag("permanent_autumn");
 	public static final TagKey<Biome> PERMANENT_WINTER = tag("permanent_winter");
 	public static final TagKey<Biome> ADAPTIVE = tag("adaptive");
+	/**
+	 * Fungal season (seasons #4, crops.md 2.12.1): mushroom biomes have one season all year, no rain, thunder or
+	 * snow, no seasonal grass tint, a purple mycelium sky tint, and their own crop column. Kept apart from
+	 * {@link Type} on purpose: other jars switch over Type (Creative Elements' climate), so a fungal biome stays
+	 * an untagged one to them.
+	 */
+	public static final TagKey<Biome> FUNGAL = tag("fungal");
 
 	/** Sub-seasons a cold biome snows in: Late Autumn to Early Spring. */
 	private static final EnumSet<Season.SubSeason> COLD_SNOW = EnumSet.of(Season.SubSeason.LATE_AUTUMN,
@@ -124,6 +131,8 @@ public final class SeasonTypes {
 	 * lookup racing the reload lands in the old map.
 	 */
 	private static volatile Map<Holder<Biome>, Object> TYPE_CACHE = new ConcurrentHashMap<>();
+	/** fungal() per biome holder; replaced on tag reload like TYPE_CACHE. */
+	private static volatile Map<Holder<Biome>, Boolean> FUNGAL_CACHE = new ConcurrentHashMap<>();
 	private static final Object UNTAGGED = new Object();
 
 	private SeasonTypes() {}
@@ -166,6 +175,25 @@ public final class SeasonTypes {
 		return null;
 	}
 
+	/** True for a biome in {@code creativecalendar:seasons/fungal} (the fungal season, {@link #FUNGAL}). */
+	public static boolean fungal(Holder<Biome> biome) {
+		if (!enabled()) return false;
+		if (biome.kind() != Holder.Kind.REFERENCE) return biome.is(FUNGAL);
+		Map<Holder<Biome>, Boolean> cache = FUNGAL_CACHE;
+		Boolean hit = cache.get(biome);
+		if (hit == null) {
+			hit = biome.is(FUNGAL);
+			cache.put(biome, hit);
+		}
+		return hit;
+	}
+
+	/** The fungal season at {@code pos} (rivers and beaches resolved), for the HUD; false outside Serene Seasons' dimensions. */
+	public static boolean fungalAt(Level level, BlockPos pos) {
+		if (!enabled() || !ServerConfig.isDimensionWhitelisted(level.dimension())) return false;
+		return fungal(resolve(level, level.getBiome(pos), pos));
+	}
+
 	/** Frozen, or permanent winter (frozen that the HUD calls Winter). */
 	public static boolean frozenLike(@Nullable Type type) {
 		return type == Type.FROZEN || type == Type.PERMANENT_WINTER;
@@ -181,9 +209,12 @@ public final class SeasonTypes {
 		return type == Type.TEMPERATE || type == Type.COLD;
 	}
 
-	/** True when any seasons tag lists the biome, adaptive included: it gets seasons even if blacklisted. */
+	/**
+	 * True when any seasons tag lists the biome, adaptive and fungal included: it gets seasons even if blacklisted
+	 * (Serene Seasons blacklists the mushroom fields; the fungal season needs them seasonal to stop their rain).
+	 */
 	public static boolean listed(Holder<Biome> biome) {
-		return enabled() && (tagged(biome) != null || biome.is(ADAPTIVE));
+		return enabled() && (tagged(biome) != null || biome.is(ADAPTIVE) || fungal(biome));
 	}
 
 	/**
@@ -199,16 +230,16 @@ public final class SeasonTypes {
 		return type == Type.TROPICAL || type == Type.DRY;
 	}
 
-	/** Arid, frozen or permanent winter: no seasonal tint. */
+	/** Arid, frozen, permanent winter or fungal: no seasonal tint. */
 	public static boolean yearRound(Holder<Biome> biome) {
 		Type t = tagged(biome);
-		return t == Type.ARID || frozenLike(t);
+		return t == Type.ARID || frozenLike(t) || fungal(biome);
 	}
 
-	/** Arid, frozen and the permanent seasons: Serene Seasons' seasonal temperature offset is skipped. */
+	/** Arid, frozen, fungal and the permanent seasons: Serene Seasons' seasonal temperature offset is skipped. */
 	public static boolean noSeasonalOffset(Holder<Biome> biome) {
 		Type t = tagged(biome);
-		return t == Type.ARID || t == Type.FROZEN || permanent(t);
+		return t == Type.ARID || t == Type.FROZEN || permanent(t) || fungal(biome);
 	}
 
 	/**
@@ -485,6 +516,7 @@ public final class SeasonTypes {
 	@SubscribeEvent
 	public static void onTagsUpdated(TagsUpdatedEvent event) {
 		TYPE_CACHE = new ConcurrentHashMap<>();
+		FUNGAL_CACHE = new ConcurrentHashMap<>();
 		SeasonAnswers.clear();
 		synchronized (CACHES) {
 			CACHES.clear();

@@ -23,7 +23,7 @@ import sereneseasons.season.SeasonHooks;
  *   column, snow layers, ice, melting, snow golems), so a river or beach is swapped for its land here, and
  *   the result passes through {@link SeasonTypes#applySnowRules} (snow line, per-biome snow seasons).
  * - isRainingAtHook (Level.isRainingAt: fire, cauldrons, endermen, riptide, lightning): same swap.
- * - shouldRainInBiomeInSeason: arid never; dry (savannas) in Mid Wet only, whatever the biome declares
+ * - shouldRainInBiomeInSeason: arid and fungal (seasons #4) never; dry (savannas) in Mid Wet only, whatever the biome declares
  *   (Serene Seasons' own result for a savanna, now also for dry biomes that declare rain). Tropical and
  *   untagged biomes keep the mod's rule.
  * - getBiomeTemperatureInSeason: arid, frozen and the permanent seasons skip the seasonal offset like
@@ -71,7 +71,7 @@ public class SeasonHooksTypesMixin {
 	@Inject(method = "shouldRainInBiomeInSeason", at = @At("HEAD"), cancellable = true, remap = false)
 	private static void creativeengineering$typedRain(Level level, Holder<Biome> biome, CallbackInfoReturnable<Boolean> cir) {
 		SeasonTypes.Type type = SeasonTypes.tagged(biome);
-		if (type == SeasonTypes.Type.ARID) {
+		if (type == SeasonTypes.Type.ARID || SeasonTypes.fungal(biome)) {
 			cir.setReturnValue(false);
 		} else if (type == SeasonTypes.Type.DRY) {
 			cir.setReturnValue(SeasonHelper.getSeasonState(level).getTropicalSeason() == Season.TropicalSeason.MID_WET);

@@ -57,6 +57,8 @@ public final class CalendarConfig {
 		public final ForgeConfigSpec.BooleanValue enabled;
 		public final ForgeConfigSpec.IntValue adaptiveRadius;
 		public final ForgeConfigSpec.IntValue snowLineY;
+		public final ForgeConfigSpec.IntValue fungalSkyColor;
+		public final ForgeConfigSpec.DoubleValue fungalSkyTint;
 
 		private Seasons(ForgeConfigSpec.Builder b) {
 			b.comment(
@@ -84,6 +86,15 @@ public final class CalendarConfig {
 					"rules. Also the ceiling for the snow_seasons lists in season_types.json. Not used while Creative",
 					"Elements is loaded: its [temperature.height] rule decides where height turns rain into snow."
 			).defineInRange("snowLineY", 320, -64, 4096);
+
+			fungalSkyColor = b.comment(
+					"Fungal season (tag creativecalendar:seasons/fungal, mushroom biomes): the color the sky is tinted",
+					"toward, as 0xRRGGBB (default 0x6F6265, the average of vanilla's mycelium top texture). Client only."
+			).defineInRange("fungalSkyColor", 0x6F6265, 0, 0xFFFFFF);
+			fungalSkyTint = b.comment(
+					"How far the fungal sky moves from the biome's own sky color toward fungalSkyColor (0 = no tint,",
+					"1 = fungalSkyColor itself)."
+			).defineInRange("fungalSkyTint", 0.5, 0.0, 1.0);
 
 			b.pop(); // seasons
 		}
@@ -129,8 +140,8 @@ public final class CalendarConfig {
 			).define("greenhouse", true);
 			caveFertileBelowY = b.comment("Cave crops (cave carrots, glow berries) are fertile below this height.")
 					.defineInRange("caveFertileBelowY", 0, -64, 320);
-			caveOffAboveY = b.comment("Cave crops are off above this height; neutral in between.")
-					.defineInRange("caveOffAboveY", 128, -64, 320);
+			caveOffAboveY = b.comment("Cave crops are off above this height; neutral in between (64 since crops #66, was 128).")
+					.defineInRange("caveOffAboveY", 64, -64, 320);
 
 			b.pop(); // crop_seasons
 		}

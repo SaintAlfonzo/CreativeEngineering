@@ -179,8 +179,9 @@
 		},
 		"sugar_cane": {
 			"label": "Sugar Cane",
-			"where": ["river", "beach"],
+			"where": ["river !cold", "beach !cold"],
 			"features": ["creativedelight:wild/sugar_cane"],
+			"notes": "No cold rivers or beaches (wild-crops #18, DF33 2026-12-10): frozen river and snowy beach are out. A river biome next to cold land is still minecraft:river (temperate) and keeps its cane.",
 			"remove_features": ["minecraft:patch_sugar_cane", "minecraft:patch_sugar_cane_swamp", "minecraft:patch_sugar_cane_desert",
 													"minecraft:patch_sugar_cane_badlands", "terralith:cherry/sugarcane"]
 		},

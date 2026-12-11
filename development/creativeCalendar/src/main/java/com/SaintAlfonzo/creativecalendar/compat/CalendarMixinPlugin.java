@@ -40,6 +40,8 @@ public class CalendarMixinPlugin extends GatedMixinPlugin {
 			Map.entry("SeasonFertilityMixin", SERENE),
 			// crop seasons for grass spread (CropSeasons reads Serene Seasons); the IW one also needs Immersive Weathering
 			Map.entry("GrassSpreadSeasonMixin", SERENE),
+			Map.entry("SaplingSeasonGrowHookMixin", SERENE),
+			Map.entry("FungalSkyColorMixin", SERENE),
 			Map.entry("IWGrowthSeasonMixin", List.of("immersive_weathering")),
 			// modded grass blocks that spread outside the vanilla random tick; Serene Seasons checked at runtime
 			Map.entry("IWGrassSpreadSeasonMixin", List.of("immersive_weathering")),

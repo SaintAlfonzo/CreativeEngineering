@@ -26,7 +26,9 @@ import org.spongepowered.asm.mixin.injection.callback.CallbackInfoReturnable;
  * - a permanent season shows its own season with SeasonHUD's normal name: permanent summer and winter as
  *   "Summer" / "Winter" with the day of the year; permanent spring and autumn as Early/Mid/Late Spring or
  *   Autumn (when the HUD shows sub-seasons) with the day within that part (Early and Late 1/4 of the year,
- *   Mid 1/2), or the day of their own year otherwise.
+ *   Mid 1/2), or the day of their own year otherwise;
+ * - in a fungal biome (seasons #4) the same as arid, with Autumn's color; the name and the mushroom icon are swapped
+ *   in {@link SeasonHudCurrentSeasonMixin}.
  */
 @Mixin(value = ForgeSeasonHelper.class, remap = false)
 public class SeasonHudHelperMixin {
@@ -40,6 +42,10 @@ public class SeasonHudHelperMixin {
 
 	@Inject(method = "getCurrentSereneSeason", at = @At("HEAD"), cancellable = true, remap = false)
 	private void creativeengineering$yearRoundSeason(Player player, CallbackInfoReturnable<Seasons> cir) {
+		if (SeasonTypes.fungalAt(player.level, player.getOnPos())) {
+			cir.setReturnValue(Seasons.AUTUMN);
+			return;
+		}
 		SeasonTypes.Type type = SeasonTypes.hudTypeAt(player.level, player.getOnPos());
 		if (type == null) return;
 		cir.setReturnValue(switch (type) {
@@ -53,6 +59,10 @@ public class SeasonHudHelperMixin {
 
 	@Inject(method = "getCurrentSereneSubSeason", at = @At("HEAD"), cancellable = true, remap = false)
 	private void creativeengineering$yearRoundSubSeason(Player player, CallbackInfoReturnable<SubSeasons> cir) {
+		if (SeasonTypes.fungalAt(player.level, player.getOnPos())) {
+			cir.setReturnValue(SubSeasons.NONE);
+			return;
+		}
 		SeasonTypes.Type type = SeasonTypes.hudTypeAt(player.level, player.getOnPos());
 		if (type == null) return;
 		if (splitYear(type)) {
@@ -68,6 +78,10 @@ public class SeasonHudHelperMixin {
 
 	@Inject(method = "getSereneDate", at = @At("HEAD"), cancellable = true, remap = false)
 	private void creativeengineering$dayOfYear(Player player, CallbackInfoReturnable<Long> cir) {
+		if (SeasonTypes.fungalAt(player.level, player.getOnPos())) {
+			cir.setReturnValue((long) SeasonTypes.dayOfYear(player.level));
+			return;
+		}
 		SeasonTypes.Type type = SeasonTypes.hudTypeAt(player.level, player.getOnPos());
 		if (type == null) return;
 		cir.setReturnValue(splitYear(type)
@@ -77,6 +91,10 @@ public class SeasonHudHelperMixin {
 
 	@Inject(method = "sereneSeasonDurationDays", at = @At("HEAD"), cancellable = true, remap = false)
 	private void creativeengineering$yearDays(Player player, CallbackInfoReturnable<Integer> cir) {
+		if (SeasonTypes.fungalAt(player.level, player.getOnPos())) {
+			cir.setReturnValue(SeasonTypes.yearDays(player.level));
+			return;
+		}
 		SeasonTypes.Type type = SeasonTypes.hudTypeAt(player.level, player.getOnPos());
 		if (type == null) return;
 		cir.setReturnValue(splitYear(type)

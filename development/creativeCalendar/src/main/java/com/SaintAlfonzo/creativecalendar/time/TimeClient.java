@@ -58,9 +58,11 @@ public final class TimeClient {
 						TimeSettings.realTime(CalendarDate.minutesLeft(level, state)))
 				.withStyle(ChatFormatting.DARK_GRAY));
 		SeasonTypes.Type type = SeasonTypes.hudTypeAt(level, player.blockPosition());
-		if (type != null) {
+		String here = SeasonTypes.fungalAt(level, player.blockPosition()) ? "fungal"
+				: type != null ? type.name().toLowerCase(Locale.ROOT) : null;
+		if (here != null) {
 			tooltip.add(Component.translatable("tooltip.creativeengineering.calendar.here",
-					Component.translatable("tooltip.creativeengineering.calendar.type." + type.name().toLowerCase(Locale.ROOT)))
+					Component.translatable("tooltip.creativeengineering.calendar.type." + here))
 					.withStyle(ChatFormatting.DARK_AQUA));
 		}
 	}

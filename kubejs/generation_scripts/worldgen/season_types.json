@@ -24,6 +24,10 @@
     "             Spring / Late Autumn, which falls in the world's winter, and rain the rest of the year.",
     "  adaptive   rivers and beaches: each column takes the type and temperature of the nearest land biome",
     "             (CEConfig [seasons] adaptiveRadius), so a river is arid in a desert and tropical in a jungle.",
+    "  fungal     mushroom biomes (seasons #4): one season all year, no rain, thunder or snow, no seasonal grass tint,",
+    "             a purple mycelium sky tint (Calendar config [seasons] fungalSkyColor, fungalSkyTint), their own crop",
+    "             column (crops.md 2.12.1). HUD: 'Fungal' with a mushroom icon, counting days through the year. Kept",
+    "             apart from the other types (a fungal biome is in no other list; other mods see it untyped).",
     "",
     "Any listed biome has seasons even if Serene Seasons' blacklist names it (the oceans are on it).",
     "Oceans get seasonal weather (rain/snow) but only frozen-listed oceans freeze over; the rest keep vanilla ice (none).",
@@ -166,6 +170,9 @@
     "minecraft:stony_shore",
     "terralith:warm_river",
     "terralith:gravel_beach"
+  ],
+  "fungal": [
+    "minecraft:mushroom_fields"
   ],
   "snow_seasons": {
     "minecraft:ocean": [
