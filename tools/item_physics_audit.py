@@ -723,6 +723,13 @@ def main():
 			items[iid] = os.path.basename(f)[:-5]
 	if not items:
 		sys.exit('no kubejs/exported/items_by_mod/ - run /dumpitemsbymod (or /dumpall)')
+	overrides = Overrides(OVERRIDES)
+	# Exact-id override rows of a dumped mod whose item is newer than the dump (the in-tree mods add items between
+	# dumps; IP-65: four witch hats, a spawn egg): ruled as if dumped, until the next /dumpall lists them.
+	mods = set(items.values())
+	for iid in overrides.ids:
+		if iid not in items and iid.split(':', 1)[0] in mods:
+			items[iid] = iid.split(':', 1)[0]
 	# items the pack removes (global.removedItems, kubejs/startup_scripts/removed/removed_items.js) get no family:
 	# not in the family tags, the JSON or the leftovers
 	removed = removed_ids()
@@ -742,7 +749,6 @@ def main():
 		for r in (load(rel, {}) or {}).get('items', []):
 			gear[r['id']] = r
 
-	overrides = Overrides(OVERRIDES)
 	results = {}
 	for iid in sorted(items):
 		tags = tags_of.get(iid, [])

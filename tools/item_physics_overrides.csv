@@ -574,3 +574,8 @@ cold_sweat:hoglin_leggings,organic,"R49: owner family, Cold Sweat and Frostbitte
 cold_sweat:thermometer,machine,"R49: owner family, Cold Sweat and Frostbitten leftovers (instrument)"
 cold_sweat:waterskin,container,"R49: owner family, Cold Sweat and Frostbitten leftovers (holds water (R9))"
 frostbittenbackport:sharp_icicle,ice,"R49: owner family, Cold Sweat and Frostbitten leftovers (ice (R2))"
+creativeelements:apprentice_witch_hat,fiber,"R40 (hats fiber): Creative Elements witch hat, newer than the 2026-12-10 dump (IP-65, plan_item_physics_3_decisions.md)"
+creativeelements:gold_witch_hat,fiber,"R40 (hats fiber): cloth master witch hat, gold trim; newer than the 2026-12-10 dump (IP-65, plan_item_physics_3_decisions.md)"
+creativeelements:amethyst_witch_hat,fiber,"R40 (hats fiber): cloth master witch hat, amethyst trim; newer than the 2026-12-10 dump (IP-65, plan_item_physics_3_decisions.md)"
+creativeelements:diamond_witch_hat,fiber,"R40 (hats fiber): cloth master witch hat, diamond trim; newer than the 2026-12-10 dump (IP-65, plan_item_physics_3_decisions.md)"
+frostbittenbackport:parched_spawn_egg,technical,"spawn eggs technical (rung 5 spawn_egg), JEI visible (R46); newer than the 2026-12-10 dump (IP-65)"
