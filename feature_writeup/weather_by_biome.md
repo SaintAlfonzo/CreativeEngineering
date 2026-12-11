@@ -42,7 +42,7 @@ The renderer, the gameplay rain check, snow layers, freezing, melting and snow g
 
 ### 1.3 The pack's season types (Creative Calendar `seasons/SeasonTypes`)
 
-Biome tags `creativeengineering:seasons/<type>` from `kubejs/generation_scripts/worldgen/season_types.json`; details and tests in [weather.md](weather.md). A tagged biome ignores Serene Seasons' tropical rule and its blacklist (oceans). Oceans that are not frozen-tagged get the seasonal weather but keep vanilla ice (they never freeze over); frozen oceans freeze with the season.
+Biome tags `creativecalendar:seasons/<type>` from `kubejs/generation_scripts/worldgen/season_types.json`; details and tests in [weather.md](weather.md). A tagged biome ignores Serene Seasons' tropical rule and its blacklist (oceans). Oceans that are not frozen-tagged get the seasonal weather but keep vanilla ice (they never freeze over); frozen oceans freeze with the season.
 
 | Type | Biomes | Weather | Temperature | HUD |
 |---|---|---|---|---|
@@ -61,7 +61,7 @@ Biome tags `creativeengineering:seasons/<type>` from `kubejs/generation_scripts/
 
 **Snow line** (`creativecalendar-common.toml` `[seasons] snowLineY` = 320, the build height is 320): below it, height alone never turns rain into snow. A column snows there only if its biome snows at y80 in the current sub-season (every dimension). At and above it, temperate and cold biomes always snow (overworld): no block can sit that high, so snow only tells a flyer they are above build height; their snow-line column reads "y320". Frozen and permanent-season biomes keep their own rules. World generation keeps vanilla snow caps, which melt in seasons warm enough to rain.
 
-**Snow seasons** (`season_types.json` `snow_seasons`, tags `creativeengineering:snow/no_<sub_season>`): the sub-seasons a biome may snow in. In any other sub-season it rains instead, however cold the season makes it (below the snow line). Frozen biomes ignore it.
+**Snow seasons** (`season_types.json` `snow_seasons`, tags `creativecalendar:snow/no_<sub_season>`): the sub-seasons a biome may snow in. In any other sub-season it rains instead, however cold the season makes it (below the snow line). Frozen biomes ignore it.
 
 | Biome | May snow in |
 |---|---|
@@ -94,14 +94,13 @@ No unknown ids, no biome in two lists.
 
 Serene Seasons' Mid Wet rain in a biome that declares no precipitation, outside the dry type. None left.
 
-### 2.3 Out of step with the land around it (28 biomes)
+### 2.3 Out of step with the land around it (27 biomes)
 
 Sub-seasons in which the biome snows while at least 75% of the land in the same temperature band does not (or rains while 75% snows). "Land" is every sampled surface biome that is not ocean, river or beach, dry ones counted as not snowing; the band is the climate parameter where the biome was actually sampled (`/dumpclimate`), judged band by band. Adaptive and arid biomes are left out. Peaks and slopes are cold by height as well, so snow there among rainy land is expected.
 
 | Biome | Base | Class | Bands sampled | Out of step |
 |---|---|---|---|---|
 | `minecraft:swamp` | 0.8 | tropical | temperate 53, cold 46 (n=167) | in cold: rains EWi MWi LWi (90% of cold land does not); in temperate: rains EWi MWi LWi (81% of temperate land does not) |
-| `minecraft:mushroom_fields` | 0.9 | off | temperate 45, warm 30, cold 15 (n=165) | in cold: rains EWi MWi LWi (90% of cold land does not); in temperate: rains EWi MWi LWi (81% of temperate land does not) |
 | `minecraft:frozen_peaks` | -0.7 | frozen | temperate 60, cold 23, frozen 15 (n=147) | in cold: snows MSp LSp ESu MSu LSu EAu MAu (92% of cold land does not); in temperate: snows MSp LSp ESu MSu LSu EAu MAu (95% of temperate land does not) |
 | `terralith:volcanic_peaks` | 1 | tropical | warm 71, temperate 24 (n=138) | in temperate: rains EWi MWi LWi (81% of temperate land does not) |
 | `terralith:orchid_swamp` | 0.8 | tropical | temperate 73, cold 26 (n=138) | in cold: rains EWi MWi LWi (90% of cold land does not); in temperate: rains EWi MWi LWi (81% of temperate land does not) |
@@ -140,14 +139,13 @@ Declared `none` and cold enough in some sub-season: no snow is drawn, yet snow l
 
 - `terralith:rocky_mountains` base 0.3, frozen: ESp, MSp, LSp, ESu, MSu, LSu, EAu, MAu, LAu, EWi, MWi, LWi
 
-### 2.6 Single-player worlds differ (14 biomes change class)
+### 2.6 Single-player worlds differ (13 biomes change class)
 
 The pack ships its Serene Seasons server config only to the dedicated server (`configs_edited/server_config/`); there is no `defaultconfigs/sereneseasons-server.toml`, so a new single-player world writes Serene Seasons' own defaults into `saves/<world>/serverconfig/`. The season tags apply on both, so only blacklisting and untagged biomes can differ.
 
 | Biome | Base | Server | Single-player |
 |---|---|---|---|
 | `minecraft:deep_dark` | 0.8 | off | ss-temperate |
-| `minecraft:mushroom_fields` | 0.9 | off | ss-tropical |
 | `terralith:cave/andesite_caves` | 1 | off | ss-tropical |
 | `terralith:cave/deep_caves` | 0.6 | off | ss-temperate |
 | `terralith:cave/diorite_caves` | 1 | off | ss-tropical |
@@ -161,7 +159,7 @@ The pack ships its Serene Seasons server config only to the dedicated server (`c
 | `terralith:cave/underground_jungle` | 0.5 | off | ss-temperate |
 | `terralith:mirage_isles` | 0.7 | off | ss-temperate |
 
-### 2.7 What the season types change (66 biomes)
+### 2.7 What the season types change (67 biomes)
 
 Cells with Serene Seasons alone (server config) against cells with the season types and snow seasons. Adaptive biomes show `~` (they take the land's row).
 
@@ -216,6 +214,7 @@ Cells with Serene Seasons alone (server config) against cells with the season ty
 | `terralith:shrubland` (ss-tropical -> dry) | `R!-.-.-.-.-.-.-.-.-.-.R!` | `R.-.-.-.-.-.-.-.-.-.-.R.` |
 | `terralith:rocky_mountains` (ss-temperate -> frozen) | `-\*-\*-.-.-.-.-.-\*-\*-\*-\*-\*` | `-\*-\*-\*-\*-\*-\*-\*-\*-\*-\*-\*-\*` |
 | `terralith:siberian_taiga` (ss-temperate -> frozen) | `S.S.S.R.R.R.S.S.S.S.S.S.` | `S.S.S.S.S.S.S.S.S.S.S.S.` |
+| `minecraft:mushroom_fields` (off -> fungal) | `R.R.R.R.R.R.R.R.R.R.R.R.` | `-.-.-.-.-.-.-.-.-.-.-.-.` |
 | `terralith:skylands_autumn` (ss-temperate -> permanent_autumn) | `S.R.R.R.R.R.R.R.S.S.S.S.` | `R.R.R.R.R.R.R.R.R.S.S.S.` |
 | `terralith:skylands_spring` (ss-temperate -> permanent_spring) | `S.R.R.R.R.R.R.R.S.S.S.S.` | `R.R.R.R.R.R.R.R.R.S.S.S.` |
 | `terralith:skylands_summer` (ss-temperate -> permanent_summer) | `S.R.R.R.R.R.R.R.S.S.S.S.` | `R.R.R.R.R.R.R.R.R.R.R.R.` |
@@ -289,7 +288,13 @@ Cells: what falls during a storm (the world is raining), at sea level (y80 or be
 | `terralith:white_mesa` | 2 |  | none | warm 83, temperate 16 (n=12) | <0.1% | - | - | - | - | - | - | - | - | - | - | - | - | - |
 | `terralith:painted_mountains` | 1 |  | rain | hot 68, warm 31 (n=120) | 0.6% | - | - | - | - | - | - | - | - | - | - | - | - | - |
 
-### 3.2 Frozen (27, 14.3%)
+### 3.2 Fungal (mushroom biomes: one season, no rain or snow) (1, 0.8%)
+
+| Biome | Base | Mod | Declared | Bands | Share | Snow line | ESp | MSp | LSp | ESu | MSu | LSu | EAu | MAu | LAu | EWi | MWi | LWi |
+|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
+| `minecraft:mushroom_fields` | 0.9 |  | rain | temperate 45, warm 30, cold 15 (n=165) | 0.8% | - | - | - | - | - | - | - | - | - | - | - | - | - |
+
+### 3.3 Frozen (27, 14.3%)
 
 | Biome | Base | Mod | Declared | Bands | Share | Snow line | ESp | MSp | LSp | ESu | MSu | LSu | EAu | MAu | LAu | EWi | MWi | LWi |
 |---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
@@ -321,7 +326,7 @@ Cells: what falls during a storm (the world is raining), at sea level (y80 or be
 | `minecraft:frozen_peaks` | -0.7 |  | snow | temperate 60, cold 23, frozen 15 (n=147) | 0.7% | all | S | S | S | S | S | S | S | S | S | S | S | S |
 | `minecraft:jagged_peaks` | -0.7 |  | snow | temperate 71, cold 28 (n=88) | 0.4% | all | S | S | S | S | S | S | S | S | S | S | S | S |
 
-### 3.3 Dry (Mid Wet rain only) (11, 6.5%)
+### 3.4 Dry (Mid Wet rain only) (11, 6.5%)
 
 | Biome | Base | Mod | Declared | Bands | Share | Snow line | ESp | MSp | LSp | ESu | MSu | LSu | EAu | MAu | LAu | EWi | MWi | LWi |
 |---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
@@ -337,7 +342,7 @@ Cells: what falls during a storm (the world is raining), at sea level (y80 or be
 | `terralith:savanna_slopes` | 1 |  | none | warm 74, temperate 25 (n=59) | 0.3% | - | R | - | - | - | - | - | - | - | - | - | - | R |
 | `terralith:hot_shrubland` | 0.8 |  | rain | warm 100 (n=113) | 0.6% | never | R | - | - | - | - | - | - | - | - | - | - | R |
 
-### 3.4 Tropical (tagged) (17, 17.8%)
+### 3.5 Tropical (tagged) (17, 17.8%)
 
 | Biome | Base | Mod | Declared | Bands | Share | Snow line | ESp | MSp | LSp | ESu | MSu | LSu | EAu | MAu | LAu | EWi | MWi | LWi |
 |---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
@@ -359,7 +364,7 @@ Cells: what falls during a storm (the world is raining), at sea level (y80 or be
 | `minecraft:lukewarm_ocean` | 0.5 |  | rain | warm 100 (n=647) | 3.2% | never | R | R | R | R | R | - | - | R | R | R | R | R |
 | `minecraft:warm_ocean` | 0.5 |  | rain | hot 99 (n=598) | 3.0% | never | R | R | R | R | R | - | - | R | R | R | R | R |
 
-### 3.5 Temperate (tagged) (3, 14.2%)
+### 3.6 Temperate (tagged) (3, 14.2%)
 
 | Biome | Base | Mod | Declared | Bands | Share | Snow line | ESp | MSp | LSp | ESu | MSu | LSu | EAu | MAu | LAu | EWi | MWi | LWi |
 |---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
@@ -367,7 +372,7 @@ Cells: what falls during a storm (the world is raining), at sea level (y80 or be
 | `minecraft:deep_ocean` | 0.5 |  | rain | temperate 97 (n=1701) | 8.5% | y320 / all | R | R | R | R | R | R | R | R | R | S | S | S |
 | `minecraft:ocean` | 0.5 |  | rain | temperate 99 (n=1027) | 5.1% | y320 / all | R | R | R | R | R | R | R | R | R | S | S | S |
 
-### 3.6 Cold (snow Late Autumn to Early Spring) (22, 22.6%)
+### 3.7 Cold (snow Late Autumn to Early Spring) (22, 22.6%)
 
 | Biome | Base | Mod | Declared | Bands | Share | Snow line | ESp | MSp | LSp | ESu | MSu | LSu | EAu | MAu | LAu | EWi | MWi | LWi |
 |---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
@@ -394,7 +399,7 @@ Cells: what falls during a storm (the world is raining), at sea level (y80 or be
 | `minecraft:windswept_hills` | 0.2 |  | rain | cold 83, frozen 11 (n=59) | 0.3% | y320 / all | S | R | R | R | R | R | R | R | S | S | S | S |
 | `terralith:windswept_spires` | 0.2 |  | rain | cold 86, frozen 13 (n=30) | 0.1% | y320 / all | S | R | R | R | R | R | R | R | S | S | S | S |
 
-### 3.7 Temperate by Serene Seasons' rule (untagged) (23, 11.3%)
+### 3.8 Temperate by Serene Seasons' rule (untagged) (23, 11.3%)
 
 | Biome | Base | Mod | Declared | Bands | Share | Snow line | ESp | MSp | LSp | ESu | MSu | LSu | EAu | MAu | LAu | EWi | MWi | LWi |
 |---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
@@ -422,31 +427,31 @@ Cells: what falls during a storm (the world is raining), at sea level (y80 or be
 | `terralith:valley_clearing` | 0.4 |  | rain | temperate 66, warm 30 (n=60) | 0.3% | y320 / all | R | R | R | R | R | R | R | R | R | S | S | S |
 | `terralith:white_cliffs` | 0.4 |  | rain | cold 85, temperate 15 (n=60) | 0.3% | y320 / all | R | R | R | R | R | R | R | R | R | S | S | S |
 
-### 3.8 Permanent spring (1, <0.1%)
+### 3.9 Permanent spring (1, <0.1%)
 
 | Biome | Base | Mod | Declared | Bands | Share | Snow line | ESp | MSp | LSp | ESu | MSu | LSu | EAu | MAu | LAu | EWi | MWi | LWi |
 |---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
 | `terralith:skylands_spring` | 0.5 |  | rain | temperate 100 (n=3) | <0.1% | never / all | R | R | R | R | R | R | R | R | R | S | S | S |
 
-### 3.9 Permanent summer (1, <0.1%)
+### 3.10 Permanent summer (1, <0.1%)
 
 | Biome | Base | Mod | Declared | Bands | Share | Snow line | ESp | MSp | LSp | ESu | MSu | LSu | EAu | MAu | LAu | EWi | MWi | LWi |
 |---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
 | `terralith:skylands_summer` | 0.5 |  | rain | warm 100 (n=4) | <0.1% | never | R | R | R | R | R | R | R | R | R | R | R | R |
 
-### 3.10 Permanent autumn (1, <0.1%)
+### 3.11 Permanent autumn (1, <0.1%)
 
 | Biome | Base | Mod | Declared | Bands | Share | Snow line | ESp | MSp | LSp | ESu | MSu | LSu | EAu | MAu | LAu | EWi | MWi | LWi |
 |---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
 | `terralith:skylands_autumn` | 0.5 |  | rain | temperate 100 (n=4) | <0.1% | never / all | R | R | R | R | R | R | R | R | R | S | S | S |
 
-### 3.11 Permanent winter (frozen, shown as Winter) (1, <0.1%)
+### 3.12 Permanent winter (frozen, shown as Winter) (1, <0.1%)
 
 | Biome | Base | Mod | Declared | Bands | Share | Snow line | ESp | MSp | LSp | ESu | MSu | LSu | EAu | MAu | LAu | EWi | MWi | LWi |
 |---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
 | `terralith:skylands_winter` | 0.2 |  | snow | cold 100 (n=1) | <0.1% | all | S | S | S | S | S | S | S | S | S | S | S | S |
 
-### 3.12 Adaptive (rivers and beaches) (7, 5.9%)
+### 3.13 Adaptive (rivers and beaches) (7, 5.9%)
 
 Each column takes the nearest land biome's type and temperature (rings of 8 directions out to the Calendar config `[seasons] adaptiveRadius`). "Land in its bands" is what the climate samples put around it: the most common land classes in the bands where the biome was sampled.
 
@@ -460,7 +465,7 @@ Each column takes the nearest land biome's type and temperature (rings of 8 dire
 | `minecraft:snowy_beach` | 0.05 | frozen 100 (n=54) | 0.3% | frozen 93%, cold 6% |
 | `minecraft:frozen_river` | 0 | frozen 100 (n=63) | 0.3% | frozen 93%, cold 6% |
 
-### 3.13 Seasons off (blacklisted) (16, 0.9%)
+### 3.14 Seasons off (blacklisted) (15, 0.1%)
 
 | Biome | Base | Mod | Declared | Bands | Share | Snow line | ESp | MSp | LSp | ESu | MSu | LSu | EAu | MAu | LAu | EWi | MWi | LWi |
 |---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
@@ -471,7 +476,6 @@ Each column takes the nearest land biome's type and temperature (rings of 8 dire
 | `terralith:cave/granite_caves` | 1 |  | rain | - | - | never | R | R | R | R | R | R | R | R | R | R | R | R |
 | `terralith:cave/infested_caves` | 1 |  | rain | - | - | never | R | R | R | R | R | R | R | R | R | R | R | R |
 | `terralith:cave/tuff_caves` | 1 |  | rain | - | - | never | R | R | R | R | R | R | R | R | R | R | R | R |
-| `minecraft:mushroom_fields` | 0.9 |  | rain | temperate 45, warm 30, cold 15 (n=165) | 0.8% | never | R | R | R | R | R | R | R | R | R | R | R | R |
 | `minecraft:deep_dark` | 0.8 |  | rain | - | - | never | R | R | R | R | R | R | R | R | R | R | R | R |
 | `minecraft:dripstone_caves` | 0.8 |  | rain | - | - | never | R | R | R | R | R | R | R | R | R | R | R | R |
 | `terralith:cave/frostfire_caves` | 0.8 |  | rain | - | - | never | R | R | R | R | R | R | R | R | R | R | R | R |
@@ -483,7 +487,7 @@ Each column takes the nearest land biome's type and temperature (rings of 8 dire
 
 ## 4. Other dimensions (no seasons, vanilla rules)
 
-Overworld biomes reused in the pack's own dimensions (`creativeengineering:*`) are in section 3; they follow vanilla rules there, since only the overworld is whitelisted (the season tags do nothing outside it).
+Overworld biomes reused in the pack's own dimensions (`creativeworldgen:*`) are in section 3; they follow vanilla rules there, since only the overworld is whitelisted (the season tags do nothing outside it).
 
 | Biome | Dimensions | Base | Declared | At sea level | Snow line |
 |---|---|---|---|---|---|
@@ -494,13 +498,14 @@ Overworld biomes reused in the pack's own dimensions (`creativeengineering:*`) a
 | `nullscape:crystal_peaks` | minecraft:the_end | 0.5 | none | nothing | - |
 | `nullscape:shadowlands` | minecraft:the_end | 2 | none | nothing | - |
 | `nullscape:void_barrens` | minecraft:the_end | 0.5 | none | nothing | - |
+| `biomesoplenty:visceral_heap` | minecraft:the_nether | 2 | none | nothing | - |
 | `minecraft:basalt_deltas` | minecraft:the_nether | 2 | none | nothing | - |
 | `minecraft:crimson_forest` | minecraft:the_nether | 2 | none | nothing | - |
 | `minecraft:nether_wastes` | minecraft:the_nether | 2 | none | nothing | - |
 | `minecraft:soul_sand_valley` | minecraft:the_nether | 2 | none | nothing | - |
 | `minecraft:warped_forest` | minecraft:the_nether | 2 | none | nothing | - |
 
-Overworld biomes also placed in: `creativeengineering:autumnsky`, `creativeengineering:desert`, `creativeengineering:flowergrove`, `creativeengineering:flowerhills`, `creativeengineering:flowerridge`, `creativeengineering:hub`, `creativeengineering:paintedmountains`, `creativeengineering:shield`, `creativeengineering:springsky`, `creativeengineering:steppe`, `creativeengineering:summersky`, `creativeengineering:vulcanus`, `creativeengineering:warped_mesa`, `creativeengineering:white_cliffs`, `creativeengineering:wintersky`, `creativeengineering:yellowstone`, `l2library:maze`.
+Overworld biomes also placed in: `creativeengineering:paintedmountains`, `creativeengineering:steppe`, `creativeengineering:vulcanus`, `creativeengineering:warped_mesa`, `creativeengineering:white_cliffs`, `creativeworldgen:autumnsky`, `creativeworldgen:desert`, `creativeworldgen:flowergrove`, `creativeworldgen:flowerhills`, `creativeworldgen:flowerridge`, `creativeworldgen:hub`, `creativeworldgen:shield`, `creativeworldgen:springsky`, `creativeworldgen:summersky`, `creativeworldgen:wintersky`, `creativeworldgen:yellowstone`, `l2library:maze`.
 
 ## 5. Calendar and local worlds
 
@@ -529,13 +534,7 @@ Sleeping skips weather (Better Days `weatherEffect = SLEEPING` runs the weather 
 
 | World | Config | Ticks | Now | Tropical | Day of sub-season |
 |---|---|---|---|---|---|
+| Structures | Serene Seasons default | 7727 | Early Spring | Mid Wet | 1 of 8 |
 | Workspace | pack | 296508 | Mid Spring | Late Wet | 5 of 8 |
-| WorldA | Serene Seasons default | 131080 | Early Spring | Mid Wet | 6 of 8 |
-| WorldB | Serene Seasons default | 33217 | Early Spring | Mid Wet | 2 of 8 |
-| WorldC | Serene Seasons default | 3662 | Early Spring | Mid Wet | 1 of 8 |
-| WorldD | Serene Seasons default | 66773 | Early Spring | Mid Wet | 3 of 8 |
-| WorldE | Serene Seasons default | 59796 | Early Spring | Mid Wet | 3 of 8 |
-| WorldF | Serene Seasons default | 40405 | Early Spring | Mid Wet | 2 of 8 |
-| WorldG | Serene Seasons default | 14850 | Early Spring | Mid Wet | 1 of 8 |
 
 The dedicated server's season lives on the server (`<world>/data/seasons.dat`) and is not read here.
