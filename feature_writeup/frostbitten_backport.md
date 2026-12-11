@@ -91,7 +91,8 @@ Behavior is written on Forge 1.19.2 from what 26.4 does; textures and sounds are
   `packs/frostbittenbackport+immersive_weathering/`; the pack's `kubejs/data/immersive_weathering/` halves Immersive
   Weathering's own, CS-95).
 - **Terralith's ice caves** (Creative Worldgen `packs/frostbittenbackport+immersive_weathering+terralith/`): 26.4's
-  ice crystals (on packed ice, ice, blue ice, snow block) and crevasses with Immersive Weathering's thin ice for a lid
+  ice crystals (on packed ice, ice, blue ice, snow block, and since 2026-12-11 cave stone and calcite, which is all
+  Terralith's ice caves have: CS-172) and crevasses with Immersive Weathering's thin ice for a lid
   (FB-2, FB-3): one flat water level 0 to 3 blocks under the lids (`air_gap`, CS-92), and at the edges of large
   crevasses 1 or 2 more lid layers already cracked twice (FB-4). Thin ice holds its water over air (Creative Compat
   `IwThinIceNoSpillMixin`: water never spreads out of a thin ice block). 26.4's brittle ice stays removed in the pack. Strays at 26.4's weight 10 (`mob_spawns.json` rule `stray_ice_caves`); the Frostbitten rule is part
