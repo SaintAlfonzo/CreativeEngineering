@@ -25,6 +25,7 @@ public final class HeatRulesTest {
 		machines();
 		heatedWater();
 		supercooled();
+		gauge();
 		System.out.println(fails == 0 ? "ALL " + oks + " OK" : fails + " FAILED");
 		System.exit(fails == 0 ? 0 : 1);
 	}
@@ -192,6 +193,25 @@ public final class HeatRulesTest {
 		eq("25 (0 C) not", false, HeatRules.supercooled(25, P));
 		eq("fridge water 17.5 supercooled", true, HeatRules.supercooled(17.5, P));
 		near("fridge water round trip", 17.5, HeatRules.skinWater(HeatRules.skinColdSweat(17.5), true, H));
+	}
+
+	// CSW-H35: the Thermometer gauge's frames and number (11.1, row temperature #69)
+	static void gauge() {
+		eq("burning large flames", 0, TempScale.gaugeFrame(TempScale.Level.BURNING));
+		eq("hot medium flames (small dropped)", 1, TempScale.gaugeFrame(TempScale.Level.HOT));
+		eq("warm plain", 3, TempScale.gaugeFrame(TempScale.Level.WARM));
+		eq("comfortable gray", 4, TempScale.gaugeFrame(TempScale.Level.COMFORTABLE));
+		eq("chilly plain", 5, TempScale.gaugeFrame(TempScale.Level.CHILLY));
+		eq("cold small icicles", 6, TempScale.gaugeFrame(TempScale.Level.COLD));
+		eq("freezing large icicles (medium dropped)", 8, TempScale.gaugeFrame(TempScale.Level.FREEZING));
+		eq("pack value 50", 50, TempScale.gaugeNumber(50, TempScale.Unit.RAW, false, P));
+		eq("pack distance +10", 10, TempScale.gaugeNumber(60, TempScale.Unit.RAW, true, P));
+		eq("comfortable middle 20 C", 20, TempScale.gaugeNumber(50, TempScale.Unit.CELSIUS, false, P));
+		eq("comfortable middle 68 F", 68, TempScale.gaugeNumber(50, TempScale.Unit.FAHRENHEIT, false, P));
+		eq("C distance at the middle 0", 0, TempScale.gaugeNumber(50, TempScale.Unit.CELSIUS, true, P));
+		eq("F distance below comfortable is negative", true, TempScale.gaugeNumber(30, TempScale.Unit.FAHRENHEIT, true, P) < 0);
+		eq("K distance equals C distance", TempScale.gaugeNumber(30, TempScale.Unit.CELSIUS, true, P),
+				TempScale.gaugeNumber(30, TempScale.Unit.KELVIN, true, P));
 	}
 
 	static void eq(String what, Object want, Object got) {

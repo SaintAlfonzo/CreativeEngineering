@@ -7,7 +7,7 @@ Answer by id in chat ("CS-34 rec") or after `Answer:`; "rec" takes the recommend
 ruling in the plan and leaves this file. When it is empty it stays, with a note saying so, for reuse by testing and
 fixes. Every recommendation is an agent proposal.
 
-Status 2026-12-11: CS-122 to CS-128 are build defaults of phase R1 and CS-129 to CS-137 of phase R2, CS-138 to CS-142 of phase R3 (plan section 12). Status 2026-12-10 (second round): the GUI notes, CS-67 to CS-103 and CS-118, CS-119 were answered and are rulings in
+Status 2026-12-11: CS-122 to CS-128 are build defaults of phase R1 and CS-129 to CS-137 of phase R2, CS-138 to CS-142 of phase R3, CS-143 of R4 (plan section 12). Status 2026-12-10 (second round): the GUI notes, CS-67 to CS-103 and CS-118, CS-119 were answered and are rulings in
 plan section 11. Open: CS-121 (waits on a render the owner asked for). CS-120 answered 2026-12-11 (plan 11.4).
 
 Earlier: CS-34 to CS-66, CS-83, CS-104 to CS-117 are rulings in plan sections 9 and 10.
@@ -212,4 +212,16 @@ bottles every 5 s and a bottle re-reads its spot on the first check of a new agi
 the keg item and on the wine storage blocks' tooltips. Row `temperature #75`.
 - a: as built (rec)
 - b: the step stays live (a keg can stop a recipe between reads); the line also on the wine bottles
+- Answer:
+
+CS-143. **HUD and Thermometer widget details (agent default 2026-12-11, built, unconfirmed).** The HUD icons draw at
+16 px (the art stays 24 px, scaled), the body icon centered on the hearts row in the 20 px gap, the surroundings icon
+17 px above it; the hudOffsetX/Y options still move both. Cold Sweat's heat vignette starts at hot (Cold Sweat value
+40) and its heat fog at burning (70). The widget is the pack's own drawing of Cold Sweat's world_temp_gauge.png in
+Cold Sweat's place (Cold Sweat's own gauge stays off), a whole number without a unit sign in Cold Sweat's readout
+colors, on/off with the client option thermometerGauge; it reads the surroundings value. The pack ships
+creativeelements-client.toml with only gaugeUnit = FAHRENHEIT (the rest fills in at defaults). Rows
+`temperature #68`, `#69`.
+- a: as built (rec)
+- b: other sizes, vignette and fog thresholds, a unit sign on the number
 - Answer:

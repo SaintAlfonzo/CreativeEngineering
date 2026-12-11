@@ -13,6 +13,24 @@ public final class TempClientConfig {
 	public static final ForgeConfigSpec.EnumValue<TempScale.Unit> UNIT;
 	public static final ForgeConfigSpec.BooleanValue HUD;
 	public static final ForgeConfigSpec.IntValue HUD_X, HUD_Y;
+	/** The Thermometer widget (plan_cold_sweat.md 11.1, row temperature #69). */
+	public static final ForgeConfigSpec.BooleanValue GAUGE;
+	public static final ForgeConfigSpec.EnumValue<GaugeUnit> GAUGE_UNIT;
+	public static final ForgeConfigSpec.EnumValue<GaugeMode> GAUGE_MODE;
+
+	/** The widget's units: Celsius, Fahrenheit, Kelvin or the pack's own 0 to 100 value. */
+	public enum GaugeUnit {
+		CELSIUS(TempScale.Unit.CELSIUS), FAHRENHEIT(TempScale.Unit.FAHRENHEIT), KELVIN(TempScale.Unit.KELVIN), PACK(TempScale.Unit.RAW);
+
+		public final TempScale.Unit unit;
+
+		GaugeUnit(TempScale.Unit unit) {
+			this.unit = unit;
+		}
+	}
+
+	/** The widget's number: the temperature itself, or its signed distance from the middle of comfortable. */
+	public enum GaugeMode { ACTUAL, DISTANCE }
 
 	static {
 		ForgeConfigSpec.Builder b = new ForgeConfigSpec.Builder();
@@ -20,10 +38,18 @@ public final class TempClientConfig {
 		UNIT = b.comment("How temperatures are shown: PLUS_MINUS (-50 to +50, 0 = the middle of comfortable), CELSIUS,",
 				"FAHRENHEIT, KELVIN, or RAW (the 0 to 100 scale itself). Only the display changes.")
 				.defineEnum("unit", TempScale.Unit.PLUS_MINUS);
-		HUD = b.comment("Show the temperature icon left of the hotbar (2.6; hidden while body and surroundings are comfortable).")
+		HUD = b.comment("Show the temperature icons between the hearts and the food bar (2.6, 11.1; hidden while body and",
+				"surroundings are comfortable).")
 				.define("hud", true);
-		HUD_X = b.comment("Move the icon right (negative: left), in GUI pixels.").defineInRange("hudOffsetX", 0, -2000, 2000);
-		HUD_Y = b.comment("Move the icon down (negative: up), in GUI pixels.").defineInRange("hudOffsetY", 0, -2000, 2000);
+		HUD_X = b.comment("Move the icons right (negative: left), in GUI pixels.").defineInRange("hudOffsetX", 0, -2000, 2000);
+		HUD_Y = b.comment("Move the icons down (negative: up), in GUI pixels.").defineInRange("hudOffsetY", 0, -2000, 2000);
+		GAUGE = b.comment("Show Cold Sweat's surroundings gauge beside the hotbar while a Thermometer is in a Curios slot, the hotbar",
+				"or the offhand (11.1).")
+				.define("thermometerGauge", true);
+		GAUGE_UNIT = b.comment("The gauge's unit: CELSIUS, FAHRENHEIT, KELVIN, or PACK (the 0 to 100 scale, 50 = comfortable).")
+				.defineEnum("gaugeUnit", GaugeUnit.PACK);
+		GAUGE_MODE = b.comment("The gauge's number: ACTUAL (the temperature) or DISTANCE (+/- from the middle of comfortable, 20 C).")
+				.defineEnum("gaugeMode", GaugeMode.ACTUAL);
 		b.pop();
 		SPEC = b.build();
 	}

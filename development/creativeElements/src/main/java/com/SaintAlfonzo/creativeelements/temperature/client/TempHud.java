@@ -33,7 +33,10 @@ import net.minecraftforge.client.gui.overlay.ForgeGui;
 import net.minecraftforge.registries.ForgeRegistries;
 
 /**
- * The temperature icon (plan_cold_sweat.md 2.6 HUD; row temperature #7), left of the hotbar. Shown whenever body or
+ * The temperature icon (plan_cold_sweat.md 2.6 HUD; row temperature #7; placed by 11.1, row temperature #68): 16 px,
+ * the body icon centered in the gap between the hearts and the food bar, the surroundings icon one icon row above it
+ * when the two differ. The pair is fixed to the hotbar, so more heart rows push the armor and air rows up but never
+ * part the icons. No number on them (the Thermometer widget, {@link TempGauge}, and the hover give numbers). Shown whenever body or
  * surroundings are not comfortable: one blank icon when both are in the same level; when they differ, one icon each,
  * the body's with the player's head (face and hat layer drawn from the loaded skin; Steve's when it is not loaded) and
  * the surroundings' with a globe; a comfortable side then shows the comfortable icon. Nothing when both are
@@ -52,7 +55,8 @@ public final class TempHud {
 
 	private static final ResourceLocation FRAME = new ResourceLocation("textures/gui/container/inventory.png");
 	private static final ResourceLocation SUN = new ResourceLocation("textures/environment/sun.png");
-	private static final int SIZE = 24, GAP = 2;
+	/** The art is drawn at 24 px (the vanilla effect frame) and scaled to ICON on screen. */
+	private static final int SIZE = 24, ICON = 16, GAP = 1;
 
 	enum Mark { NONE, HEAD, GLOBE }
 
@@ -76,13 +80,14 @@ public final class TempHud {
 		return out;
 	}
 
-	/** Left x of the first icon: left of the offhand slot, plus the player's offset. */
-	static int x0(int width, int count) {
-		return width / 2 - 91 - 29 - 4 - count * (SIZE + GAP) + TempClientConfig.HUD_X.get();
+	/** Left x of the icons: centered in the 20 px gap between the hearts and the food bar, plus the player's offset. */
+	static int x0(int width) {
+		return width / 2 - ICON / 2 + TempClientConfig.HUD_X.get();
 	}
 
-	static int y0(int height) {
-		return height - SIZE + TempClientConfig.HUD_Y.get();
+	/** Top y of the body icon (index 0), centered on the hearts row; the surroundings icon (index 1) one icon row up. */
+	static int y(int height, int index) {
+		return height - 39 + 9 / 2 - ICON / 2 - index * (ICON + GAP) + TempClientConfig.HUD_Y.get();
 	}
 
 	private static void renderHud(ForgeGui gui, PoseStack pose, float partial, int width, int height) {
@@ -94,10 +99,13 @@ public final class TempHud {
 
 	private static List<Icon> drawAll(PoseStack pose, int width, int height) {
 		List<Icon> icons = icons();
-		int x = x0(width, icons.size()), y = y0(height);
-		for (Icon icon : icons) {
-			draw(pose, x, y, icon);
-			x += SIZE + GAP;
+		int x = x0(width);
+		for (int i = 0; i < icons.size(); i++) {
+			pose.pushPose();
+			pose.translate(x, y(height, i), 0);
+			pose.scale(ICON / (float) SIZE, ICON / (float) SIZE, 1f);
+			draw(pose, 0, 0, icons.get(i));
+			pose.popPose();
 		}
 		return icons;
 	}
@@ -113,9 +121,9 @@ public final class TempHud {
 		List<Icon> icons = drawAll(pose, screen.width, screen.height);
 		pose.popPose();
 		if (icons.isEmpty()) return;
-		int x = x0(screen.width, icons.size()), y = y0(screen.height);
+		int x = x0(screen.width), top = y(screen.height, icons.size() - 1), bottom = y(screen.height, 0) + ICON;
 		int mx = event.getMouseX(), my = event.getMouseY();
-		if (mx >= x && mx < x + icons.size() * (SIZE + GAP) && my >= y && my < y + SIZE) {
+		if (mx >= x && mx < x + ICON && my >= top && my < bottom) {
 			screen.renderComponentTooltip(pose, tooltip(), mx, my);
 		}
 	}
@@ -243,7 +251,7 @@ public final class TempHud {
 		}
 		switch (icon.mark()) {
 			case HEAD -> drawHead(pose, x + SIZE - 8, y + SIZE - 8, 10);
-			case GLOBE -> drawGlobe(x + SIZE - 9, y + SIZE - 9);
+			case GLOBE -> drawGlobe(pose, x + SIZE - 9, y + SIZE - 9);
 			default -> {}
 		}
 	}
@@ -260,13 +268,14 @@ public final class TempHud {
 
 	private static ItemStack globe;
 
-	private static void drawGlobe(int x, int y) {
+	private static void drawGlobe(PoseStack pose, int x, int y) {
 		if (globe == null) {
 			Item item = ForgeRegistries.ITEMS.getValue(new ResourceLocation("supplementaries", "globe"));
 			globe = new ItemStack(item == null || item == Items.AIR ? Items.COMPASS : item);
 		}
 		PoseStack mv = RenderSystem.getModelViewStack();
 		mv.pushPose();
+		mv.mulPoseMatrix(pose.last().pose()); // the icon's scale and place
 		mv.translate(x, y, 0);
 		mv.scale(0.75f, 0.75f, 1f);
 		RenderSystem.applyModelViewMatrix();

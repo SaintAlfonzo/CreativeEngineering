@@ -98,6 +98,32 @@ public final class TempScale {
 		};
 	}
 
+	/**
+	 * The Thermometer gauge's whole number (plan_cold_sweat.md 11.1, row temperature #69): the value in the unit, or with
+	 * distance its signed distance from the middle of comfortable in that unit.
+	 */
+	public static int gaugeNumber(double t, Unit unit, boolean distance, TempParams p) {
+		double v = display(t, unit, p);
+		if (distance) v -= display(comfortableCenter(p), unit, p);
+		return (int) Math.round(v);
+	}
+
+	/**
+	 * The frame of Cold Sweat's world_temp_gauge.png (9 frames of 25x16, large flames at 0 to large icicles at 8) for a
+	 * level: 3 borders per side (11.1), so cold skips the medium icicles (7) and hot the small flames (2).
+	 */
+	public static int gaugeFrame(Level level) {
+		return switch (level) {
+			case BURNING -> 0;
+			case HOT -> 1;
+			case WARM -> 3;
+			case COMFORTABLE -> 4;
+			case CHILLY -> 5;
+			case COLD -> 6;
+			case FREEZING -> 8;
+		};
+	}
+
 	/** A value as shown to a player: "+12", "-30", "21.6°C", "70.9°F", "294.8 K", "62". */
 	public static String format(double t, Unit unit, TempParams p) {
 		double v = display(t, unit, p);

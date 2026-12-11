@@ -635,6 +635,17 @@ Cold Sweat's Ice Resistance snowflake and vanilla's Fire Resistance flame; no bu
   ferment. Keg item tooltip and Vinery wine rack tooltip end with the "takes time" line. A wine rack in a cold spot
   (`/elementstemp` cold) shows the cold rate; warm the spot -> the stored bottle's rate changes at the next aging day,
   not before. Headless: `tools/test_brewing_heat.sh` (CSW-H34). (`temperature #75`, CS-73)
+- [ ] **CSW-90 HUD icons:** at cold body in a cold place -> one blank 16 px icon centered between the hearts and the
+  food bar, on the hearts row; warm up the body with a campfire until body and surroundings differ -> the body icon
+  (head mark) stays there and the surroundings icon (globe mark) sits right above it; with absorption hearts (two
+  heart rows) the pair does not move; no number on either. Hover them in the inventory -> the level lines. Reach hot
+  body -> Cold Sweat's heat vignette; burning -> its heat fog as well. (`temperature #68`, CS-58, 11.1, CS-143)
+- [ ] **CSW-91 Thermometer widget:** a Thermometer in the hotbar -> Cold Sweat's gauge right of the hotbar with a
+  whole number in F (pack config); move it to the main inventory -> gone; offhand or a Curios slot -> back. Borders:
+  comfortable gray, chilly plain blue, cold small icicles, freezing large icicles, warm plain orange, hot medium
+  flames, burning large flames. `gaugeUnit = "PACK"` in creativeelements-client.toml -> 0 to 100; `gaugeMode =
+  "DISTANCE"` -> signed, 0 at the middle of comfortable. Left-handed main arm -> left of the hotbar. Headless:
+  CSW-H35 in `tools/test_temperature.sh`. (`temperature #69`, 11.1, CS-143)
 
 ## 9. History
 
