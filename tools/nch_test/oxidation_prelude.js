@@ -17,5 +17,7 @@ __E.recipes = { create: { filling: __kjs('create.filling'), splashing: __kjs('cr
 Java.loadClass = function (n) {
 	if (n === 'net.minecraftforge.registries.ForgeRegistries') return { FLUIDS: { containsKey: function () { return true } } };
 	if (n === 'net.minecraft.resources.ResourceLocation') return { of: function (id) { return id } };
+	// mod-integration #156: aging.js asks the member's breakDrops config (ALWAYS -> staged item recipes on)
+	if (n === 'com.SaintAlfonzo.creativeoxidation.OxidationConfig') return { stagedItemsObtainable: function () { return true } };
 	return {};
 };
