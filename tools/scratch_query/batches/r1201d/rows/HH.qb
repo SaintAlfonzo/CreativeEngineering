@@ -4551,7 +4551,8 @@ do {"slot": 0}
 do {"walk": 1, "keys": "sneak use", "after": 4}
 > cdevtest state 1 101 6
 expect verb=state .*state="hearthandharvest:waffle\[count=3,facing=\w+,syrup=true\]"
-do {"slot_item": 0, "expect": "hearthandharvest:waffle x1"}
+> clear @s hearthandharvest:waffle 0
+expect Found 1 matching items
 > clear @s
 > gamemode creative
 > gamerule fallDamage true
@@ -4666,6 +4667,7 @@ do {"screen": "close"}
 > data modify block 4 101 4 Items set value [{Slot:0b,id:"minecraft:apple",Count:1b}]
 > data get block 4 101 4 Items
 expect has the following block data: .*minecraft:apple
+do {"look": {"from": "4 102.62 0", "at": "4 101 4"}}
 > setblock 4 101 4 minecraft:air destroy
 > cdevtest items 4 101 4 2
 expect verb=items items=.*minecraft:apple:1
@@ -4698,7 +4700,7 @@ do {"use": "block"}
 expect verb=state .*state="hearthandharvest:raspberry_pie\[bites=1
 > item replace entity @s hotbar.0 with farmersdelight:flint_knife
 do {"slot": 0}
-do {"look": {"from": "4 102.62 3", "at": "4 101 4"}}
+do {"look": {"from": "4 102.62 0", "at": "4 101 4"}}
 do {"target": true, "expect": "block hearthandharvest:grape_pie at 4 101 4"}
 do {"use": "block"}
 > cdevtest items 4 101 4 3 keep
@@ -6991,7 +6993,7 @@ do {"look": {"from": "4 102.62 3", "at": "4 101 4"}}
 do {"wait": "chunks"}
 do {"target": true, "expect": "block hearthandharvest:sunflower_stem at 4 101 4"}
 shot sunflower
-do {"look": {"from": "6 102.62 3", "at": "6 101 4"}}
+do {"look": {"from": "6 102.62 3", "at": "6 101 4.03"}}
 do {"target": true, "expect": "block vinery:grapevine_lattice at 6 101 4"}
 shot hops
 look WTHIT season line: warm dry for the sunflower stem, autumn fruit for the hops lattice (J31, J32; hops sit on a Vinery lattice since 2026-11-14); no season line = the WTHIT provider block list, not the tag
@@ -7070,6 +7072,7 @@ do {"tooltip_text": "held", "expect": "Empty"}
 do {"look": {"from": "4 102.62 4", "at": "4 100 5"}}
 do {"use": "item"}
 do {"wait": 5}
+> data get entity @s Inventory
 > data get entity @s SelectedItem.tag.HHJugFluid
 expect has the following entity data: \{.*FluidName: "minecraft:water"
 do {"tooltip_text": "held", "expect": "mB"}
@@ -7137,6 +7140,7 @@ do {"wait": "chunks"}
 shot placed
 > clear @s
 do {"look": {"from": "2 102.62 3", "at": "2 101 4"}}
+do {"slot": 0}
 do {"target": true, "expect": "block hearthandharvest:crate at 2 101 4"}
 do {"walk": 2, "keys": "sneak use", "after": 2}
 do {"held": true, "expect": "main hearthandharvest:crate"}

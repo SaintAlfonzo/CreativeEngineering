@@ -854,6 +854,15 @@ the removed `feature_writeup/testing/scratch_queue.md` under "World groups" (git
 - A world with cheats off for operator rows (IP-64): copy a stopped scratch server world unpatched and serve it with
   `--world-src DIR --world NAME` (sp_world.py turns cheats on). Pause menu widgets read "Open to LAN", then
   "Allow Cheats: OFF" / "Start LAN World" (r1211w2b).
+- The capture driver's `look at X Y Z` aims at the block center (y + 0.5): thin blocks (coaster, potted plant, wall
+  lattice) are overshot and the ray hits the floor behind; give a decimal point inside the shape (`at "x 101.03 z"`).
+  An eye y of 102.6 over a y-100 floor puts the feet inside the block (use 102.62). `player_pos` and `target` READ
+  payloads carry no `player_pos ` / `target ` prefix: expect `\S+ 102(\.0+)? `, `block minecraft:oak_log`. A
+  survival row in the void capture world needs its own floor and `fallDamage false`, or a fall death crashes the client
+  on the next Spice of Life screen. `screen jei_recipes:ID` takes no NBT (ResourceLocationException) (r1211w3a).
+- A setup `tp` in a pair row is followed by server "moved too quickly! 20.2,1.0,-6.0" lines (the full tp delta);
+  a sprint reject must allow those: `moved (wrongly|too quickly! -?\d\.\d+,)` (r1211w3a CQ-SRM-04, CQ-BR-12).
+
 ## Perf and timing
 
 - Boot-to-boot time spread is about 9 s: compare means of 3+ boots for A/B timing (`bench_boot.sh`).

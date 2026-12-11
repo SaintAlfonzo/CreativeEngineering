@@ -112,7 +112,7 @@ sleep 2
 > setblock 4356 101 4004 brewinandchewin:coaster
 > setblock 4358 101 4004 brewinandchewin:coaster
 > setblock 4360 101 4004 brewinandchewin:coaster
-do {"look": {"from": "4356 103 4006", "at": "4356 101 4004"}}
+do {"look": {"from": "4356 102.62 4006", "at": "4356 101.03 4004"}}
 do {"wait": "chunks"}
 > item replace entity @s weapon.mainhand with farmersdelight:apple_cider
 do {"use": true}
@@ -123,14 +123,14 @@ do {"use": true}
 do {"use": true}
 > item replace entity @s weapon.mainhand with vinery:red_wine
 do {"use": true}
-do {"look": {"from": "4358 103 4006", "at": "4358 101 4004"}}
+do {"look": {"from": "4358 102.62 4006", "at": "4358 101.03 4004"}}
 > item replace entity @s weapon.mainhand with vinery:stal_wine
 do {"use": true}
 > item replace entity @s weapon.mainhand with vintagedelight:honey_jar
 do {"use": true}
 > item replace entity @s weapon.mainhand with goldenfood:enchanted_golden_carrot
 do {"use": true}
-do {"look": {"from": "4360 103 4006", "at": "4360 101 4004"}}
+do {"look": {"from": "4360 102.62 4006", "at": "4360 101.03 4004"}}
 > item replace entity @s weapon.mainhand with fruitsdelight:blueberry_jelly
 do {"use": true}
 > item replace entity @s weapon.mainhand with goldenfood:golden_cookie

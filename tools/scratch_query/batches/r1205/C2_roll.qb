@@ -74,7 +74,8 @@ do {"jei_search": "canned tobiko", "expect": "n 0\\b"}
 do {"jei_search": "canned nether roll", "expect": "n 0\\b"}
 do {"jei_search": "canned golden roll", "expect": "n 0\\b"}
 do {"jei_search": "canned ancient roll", "expect": "n 0\\b"}
-do {"jei_search": "canned medley", "expect": "n 0\\b"}
+do {"jei_search": "canned legendary roll", "expect": "n 0\\b"}
+do {"jei_search": "canned mythical roll", "expect": "n 0\\b"}
 do {"jei_search": "canned"}
 shot jei_canned
 do {"jei_search": ""}

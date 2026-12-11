@@ -93,7 +93,7 @@ do {"macro": "clean_shot_end"}
 @from JC-22 JC-23 JC-24 JC-25 JC-30 JC-31
 do {"macro": "clean_shot"}
 do {"wait": "jei"}
-do {"screen": "jei_recipes:minecraft:tipped_arrow"}
+do {"screen": "jei_recipes:minecraft:tipped_arrow{Potion:\"minecraft:poison\"}"}
 shot jc22_tipped_arrows
 do {"screen": "jei_recipes:creativebrewing:potion_bucket"}
 shot jc23_potion_buckets
