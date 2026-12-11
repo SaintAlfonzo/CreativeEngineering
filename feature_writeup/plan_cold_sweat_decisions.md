@@ -315,3 +315,12 @@ by `openAt` (25) and `coveredAt` (10). Row `temperature #84`.
 - a: as built (rec)
 - b: other rate, or freeze oceans and waterlogged blocks too (name them)
 - Answer:
+
+CS-152. **Thick icicle base (agent default 2026-12-11, built, unconfirmed).** "1/3 of thick columns" uses the thin
+icicle's rule with share 1/3: only columns of 4 and longer (the thin baseMinLength), picked by the first segment's
+seed (`[icicles] thickBaseMinLength` 4, `thickBaseShare` 0.3333 in creativecompat). The art is Frostbitten Backport's
+26.4 collar (its `icicle_side` and `icicle_top` textures, referenced, not copied) around Immersive Weathering's thick
+cross; a standing column shows it turned over (`x` 180) like the thin one. No new texture. Row `temperature #87`.
+- a: as built (rec)
+- b: other length or share, or own collar art (name it)
+- Answer:

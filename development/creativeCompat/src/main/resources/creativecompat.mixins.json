@@ -39,6 +39,8 @@
     "IwAzaleaFlowersPlaceMixin",
     "IwIciclePlaceMixin",
     "IwIcicleWeaponMixin",
+    "IwIcicleBaseStateMixin",
+    "IwIcicleBaseMixin",
     "MonsterBoxBlockEntityMixin",
     "CreateBreakerMonsterBoxMixin",
     "DiFeatherEntityMixin",

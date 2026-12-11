@@ -74,7 +74,10 @@ Behavior is written on Forge 1.19.2 from what 26.4 does; textures and sounds are
   are in the 26.4 palette (FB-6; the thick textures and the item icon, FB-8, are the owner's palette-swapped
   Immersive Weathering textures in `kubejs/assets/immersive_weathering/`). WTHIT names a column of 1 or 2 "Icicle",
   longer ones "Thin Icicle" or "Thick Icicle" (Creative Compat `WthitIcicles`, `[icicles] wthitNames`). Thick
-  icicles have no base yet (CS-88).
+  icicles get the attached base too, Frostbitten Backport's collar around the thick cross, on 1/3 of columns of 4
+  and longer (CS-88; Creative Compat `ThickIcicleBase`, mixins `IwIcicleBaseStateMixin` and `IwIcicleBaseMixin`,
+  pack blockstate `kubejs/assets/immersive_weathering/blockstates/icicle.json`, `[icicles] thickBaseMinLength`,
+  `thickBaseShare`).
 - **Worldgen icicles**: in Immersive Weathering's icy biomes half the icicle clusters are 26.4 ones (Creative Worldgen
   `packs/frostbittenbackport+immersive_weathering/`; the pack's `kubejs/data/immersive_weathering/` halves Immersive
   Weathering's own, CS-95).
@@ -160,6 +163,13 @@ In game, part B (`temperature #31`, `#32`; UI checks also in [user_checks.md](te
   Weakness for 30 s; kill it -> arrows and bones, sometimes a Tipped Arrow of Weakness; sounds and subtitles
   ("Parched crackles"); the spawn egg in JEI. `/locate biome minecraft:desert`, at night -> Parched among the
   spawns.
+- [ ] **FBB-16 Thick icicle base:** hang 12 thick (Immersive Weathering) icicle columns of 4 under a stone ceiling
+  (`/setblock` or the icicle item with `sharedItemThinChance` 0) -> about 1 in 3 show Frostbitten Backport's frosty
+  collar at the top segment, columns of 3 or less never; F3 on the top segment reads `attached=true` on those;
+  break the tip of a collared column -> the collar goes (now length 3); `/gamerule randomTickSpeed 300` under a
+  dripping block in the cold -> Immersive Weathering's icicles still grow and a column hit from below by a
+  projectile or with no support still falls and shatters; pointed dripstone has no `attached` in F3.
+  (`temperature #87`, CS-88, CS-152)
 
 Offline (part B), `bash tools/test_frostbitten.sh`:
 
