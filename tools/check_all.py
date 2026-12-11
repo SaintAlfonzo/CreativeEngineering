@@ -64,6 +64,8 @@ PRIVACY_INPUTS = SCRIPT_TREES + ['tools/', 'feature_writeup/', 'config/', 'confi
 LINTS = {
 	'id_owner_lint': (['python3', 'tools/id_owner_lint.py'], ['development/', 'kubejs/data/', 'kubejs/assets/'], 7, False),
 	'dict_lint': (['python3', 'tools/dict_lint.py'], ['development/creativeCommon/', 'tools/dict_lint.py'], 1, False),
+	'block_cuts': (['python3', 'tools/gen_block_cuts.py', '--check'], ['feature_writeup/block_state_cut_list.csv',
+				   'development/creativeCommon/src/main/resources/', 'tools/gen_block_cuts.py'], 1, False),
 	'trade_lint': (['python3', 'tools/design_rules_audit.py', 'trades', '--fail'], SCRIPT_TREES + ['tools/design_rules_audit.py'], 2, False),
 	'guard_check': (['python3', 'tools/guard_check.py'], SCRIPT_TREES + ['mods/'], 7, False),
 	'optional_ref_audit': (['python3', 'tools/optional_ref_audit.py'], SCRIPT_TREES, 3, False),
