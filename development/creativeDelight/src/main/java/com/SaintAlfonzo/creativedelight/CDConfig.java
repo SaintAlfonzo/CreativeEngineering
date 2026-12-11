@@ -761,6 +761,7 @@ public final class CDConfig {
 		private final ForgeConfigSpec.IntValue maxFlavors;
 		private final ForgeConfigSpec.BooleanValue grilledCountsTowardMax;
 		private final ForgeConfigSpec.IntValue grilledFlavorSlots;
+		private final ForgeConfigSpec.ConfigValue<String> seasonedOverlay;
 
 		private Food(ForgeConfigSpec.Builder b) {
 			b.comment("Pack flavors: seasonings and sauces put on food (feature_writeup/food.md 3.12; renamed from",
@@ -781,6 +782,12 @@ public final class CDConfig {
 					"no saturation of its own; plan_food_batch_1119.md R3, R20)."
 			).defineInRange("grilledFlavorSlots", 2, 0, 16);
 
+			seasonedOverlay = b.comment(
+					"Client-side, display only: a seasoned food's icon shows one seasoning overlay, the one of the",
+					"\"first\" or the \"last\" applied flavor (Salt's salting counts). Food seasoned before this",
+					"setting existed shows every overlay, as before (seasoning #36)."
+			).defineInList("seasonedOverlay", "last", List.of("first", "last"));
+
 			b.pop(); // food
 		}
 
@@ -794,6 +801,11 @@ public final class CDConfig {
 
 		public int grilledFlavorSlots() {
 			return SPEC.isLoaded() ? grilledFlavorSlots.get() : 2;
+		}
+
+		/** True when the seasoned overlay shows the first applied flavor; false (default) the last. */
+		public boolean overlayFirst() {
+			return SPEC.isLoaded() && "first".equals(seasonedOverlay.get());
 		}
 	}
 

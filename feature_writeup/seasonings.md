@@ -161,5 +161,15 @@ Owner rulings R3 to R7, R20, R24.
   flavors (the whole crops still do); ghost pepper powder is the new Ghost Pepper flavor (popcorn for now). Art:
   `palette_swap.py --invert` on Barbeque's chili powder with each crop's sprite (texture_sources/sources.csv); the
   crops' green stems came into the palettes. Pepper powder stays trade-only (R7, `#12`).
-- Tests: SQ-FO-12 to SQ-FO-15, CQ-FO-62.
+- **One of each** (owner, 2026-12-10): a flavor never goes on a food twice. A flavor craft whose flavor the food
+  already carries does not match (no output; `Flavors.canAdd`), and Salt's salting refuses an already salted food.
+  This held before seasoning #36; nothing was built for it.
+- **Overlay: first or last applied** (`seasoning #36`, owner 2026-12-10): the `Flavors` list stays sorted, and the food
+  also notes the first and the last flavor put on it (`FlavorFirst`, `FlavorLast`; Salt's salting counts, as
+  `salt:salted`). A food's icon then shows only that one flavor's overlay, picked by the client-side setting
+  creativedelight-common.toml `[food] seasonedOverlay` (`"last"` default, or `"first"`). Food seasoned before the
+  change (no notes), or whose noted flavor came off (the Grill's Grilled on a combo), shows every overlay as before.
+  The same flavors put on in a different order no longer stack together (accepted). A food that already had a flavor
+  before the notes existed gets only a last note.
+- Tests: SQ-FO-12 to SQ-FO-15, CQ-FO-62, CQ-FO-76.
 

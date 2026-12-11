@@ -1,6 +1,7 @@
 package com.jkvin114.displaydelight.events;
 
 import com.jkvin114.displaydelight.block.AbstractStackablePlatedFoodBlock;
+import com.jkvin114.displaydelight.block.FoodBlock;
 import com.jkvin114.displaydelight.block.SmallPlatedFoodBlock;
 import com.jkvin114.displaydelight.init.BlockAssociations;
 import com.jkvin114.displaydelight.init.DisplayBlocks;
@@ -162,6 +163,28 @@ public class InterationManager {
             player.swing(handy, true);
             return true;
          }
+      } else if (state.getBlock() instanceof FoodBlock food) {
+         // Pack (placeable-food #7, SQ-CORN-08): a placed dish (FoodBlock and its wide and fiery kinds, the pack's
+         // dish blocks such as the corn popsicle) comes back as its food item, as the plated blocks do. A block whose
+         // food is not installed falls back to its own block item, and is left alone when it has none.
+         Item foodItem = BlockAssociations.getItemFor(food);
+         if (foodItem == null || foodItem == Items.AIR) {
+            foodItem = food.asItem();
+         }
+         if (foodItem == Items.AIR) {
+            return false;
+         }
+         world.setBlock(pos, Blocks.AIR.defaultBlockState(), 3);
+         world.playSound(null, pos, SoundEvents.CHICKEN_EGG, SoundSource.PLAYERS, 1.0F, (float)(0.8F + Math.random() * 0.2));
+         HashSet<Item> set = new HashSet<>();
+         set.add(foodItem);
+         if (player.getInventory().hasAnyOf(set)) {
+            player.getInventory().add(new ItemStack(foodItem, 1));
+         } else {
+            player.setItemInHand(handy, new ItemStack(foodItem, 1));
+         }
+         player.swing(handy, true);
+         return true;
       } else {
          return false;
       }
