@@ -79,6 +79,27 @@ public final class TempParams {
 	/** No time of day below this y. */
 	public double timeMinY = 48;
 
+	/**
+	 * Snow line region (CS-48, row temperature #65): temperate and cold biomes treat regionY up to their first height
+	 * snow line (the lowest y where their coldest season plus height is cold) as one region at the average height
+	 * offset; in their snow season (the sub-seasons at their coldest value) the region is lowered to regionSnowValue,
+	 * so it snows from about regionY up. Off: the height table alone, as before.
+	 */
+	public boolean snowRegion = true;
+	public double regionY = 48, regionSnowValue = 25;
+	/**
+	 * Season blend (CS-49, row temperature #66): temperate and cold season values move to the next sub-season's over
+	 * blendDays around each change (half before, half after); nights run nightLeadDays ahead, so they reach the next
+	 * value earlier. 0 days: one step, as before.
+	 */
+	public double blendDays = 3, nightLeadDays = 1;
+	/** Optional sine-wave fluctuation of the season value (CS-48, default off): plus or minus amplitude over periodDays. */
+	public boolean fluctuation = false;
+	public double fluctuationAmplitude = 2, fluctuationDays = 5;
+
+	/** Per climate (ordinal): the snow line y and the region's average height offset; worked out once per snapshot. */
+	transient double[] regionLines, regionOffsets;
+
 	// ── underground (2.5) ───────────────────────────────────────────────
 	/** true: underground starts surfaceDepth below the chunk's surface; false: below lineY. */
 	public boolean fromSurface = true;

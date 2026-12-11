@@ -84,6 +84,161 @@ public final class TempCurves {
 		return values.length == 0 ? 50 : m;
 	}
 
+	// ── season blend and snow line region (CS-48, CS-49) ────────────────
+
+	/** Temperate and cold: the 12 sub-season values the blend and the region apply to; null for other climates. */
+	static double[] seasonal(Climate c, TempParams p) {
+		return c == Climate.TEMPERATE ? p.temperate : c == Climate.COLD ? p.cold : null;
+	}
+
+	/**
+	 * A season value at {@code pos}, the position in the year in sub-seasons (0 = start of Early Spring, 12 = a full
+	 * year), blended linearly over {@code width} sub-seasons centered on each change (CS-49). Width 0 is one step.
+	 */
+	public static double blended(double[] values, double pos, double width) {
+		int n = values.length;
+		if (n == 0) return 50;
+		double fl = Math.floor(pos);
+		int i = Math.floorMod((int) fl, n);
+		double frac = pos - fl;
+		double h = Math.max(0, Math.min(1, width)) / 2;
+		if (h > 0 && frac > 1 - h) return mid(values[i], values[(i + 1) % n], (frac - (1 - h)) / (2 * h));
+		if (h > 0 && frac < h) return mid(values[Math.floorMod(i - 1, n)], values[i], (frac + h) / (2 * h));
+		return values[i];
+	}
+
+	private static double mid(double a, double b, double t) {
+		return a + (b - a) * t;
+	}
+
+	/** The season position nights read (CS-49): {@code nightShare} (0 at noon, 1 at midnight) of nightLeadDays ahead. */
+	public static double nightPos(double pos, double subDays, double nightShare, TempParams p) {
+		if (subDays <= 0) return pos;
+		return pos + p.nightLeadDays / subDays * Math.max(0, Math.min(1, nightShare));
+	}
+
+	/** The share of night at {@code dayTime}: the time offset over its midnight value (0 when night is 0). */
+	public static double nightShare(long dayTime, TempParams p) {
+		return p.night == 0 ? 0 : timeOffset(dayTime, p) / p.night;
+	}
+
+	/** The optional sine-wave fluctuation (CS-48, default off), from the day time in ticks. */
+	public static double fluctuation(long dayTime, TempParams p) {
+		if (!p.fluctuation || p.fluctuationDays <= 0) return 0;
+		return p.fluctuationAmplitude * Math.sin(2 * Math.PI * dayTime / (24000.0 * p.fluctuationDays));
+	}
+
+	/**
+	 * First height snow line of a temperate or cold climate (CS-48): the lowest y where its coldest season plus the
+	 * height offset is cold or colder; heightStartY when its coldest season already is. NaN for other climates.
+	 */
+	public static double snowLine(Climate c, TempParams p) {
+		double[] v = seasonal(c, p);
+		if (v == null) return Double.NaN;
+		fillRegion(p);
+		return p.regionLines[c.ordinal()];
+	}
+
+	/** The region's height offset: the average of the height offset from regionY to the snow line (CS-48). */
+	public static double regionOffset(Climate c, TempParams p) {
+		if (seasonal(c, p) == null) return 0;
+		fillRegion(p);
+		return p.regionOffsets[c.ordinal()];
+	}
+
+	private static void fillRegion(TempParams p) {
+		if (p.regionOffsets != null) return;
+		int n = Climate.values().length;
+		double[] lines = new double[n], offs = new double[n];
+		for (Climate c : Climate.values()) {
+			double[] v = seasonal(c, p);
+			if (v == null) {
+				lines[c.ordinal()] = Double.NaN;
+				continue;
+			}
+			double coldest = min(v), top = p.edges[1];
+			double line;
+			if (coldest + heightOffset(c.row(), p.heightStartY, p) <= top) line = p.heightStartY;
+			else {
+				// the offset falls with height: bisect between heightStartY and a far ceiling
+				double lo = p.heightStartY, hi = 4096;
+				if (coldest + heightOffset(c.row(), hi, p) > top) line = hi;
+				else {
+					for (int k = 0; k < 40; k++) {
+						double m = (lo + hi) / 2;
+						if (coldest + heightOffset(c.row(), m, p) <= top) hi = m;
+						else lo = m;
+					}
+					line = Math.round(hi * 1e6) / 1e6;
+				}
+			}
+			lines[c.ordinal()] = line;
+			double from = p.regionY;
+			if (line <= from) {
+				offs[c.ordinal()] = heightOffset(c.row(), from, p);
+				continue;
+			}
+			int steps = 256;
+			double sum = 0;
+			for (int k = 0; k < steps; k++) sum += heightOffset(c.row(), from + (line - from) * (k + 0.5) / steps, p);
+			offs[c.ordinal()] = sum / steps;
+		}
+		p.regionLines = lines;
+		p.regionOffsets = offs;
+	}
+
+	/** True when {@code y} is inside the climate's snow line region (CS-48). */
+	public static boolean inRegion(Climate c, double y, TempParams p) {
+		if (!p.snowRegion || seasonal(c, p) == null) return false;
+		return y >= p.regionY && y < snowLine(c, p);
+	}
+
+	/**
+	 * The season values the region reads (CS-48): in the climate's snow season (its sub-seasons at the coldest value)
+	 * lowered so value plus the region offset is at most regionSnowValue.
+	 */
+	static double[] regionValues(Climate c, TempParams p) {
+		double[] v = seasonal(c, p);
+		double coldest = min(v), cap = p.regionSnowValue - regionOffset(c, p);
+		double[] out = v.clone();
+		for (int i = 0; i < out.length; i++) if (v[i] == coldest) out[i] = Math.min(v[i], cap);
+		return out;
+	}
+
+	/**
+	 * The biome-and-season value (blend and fluctuation included) at {@code in}: base of 2.2 for every climate, the
+	 * blended one for temperate and cold when the season position is known, the region's when {@code region}.
+	 */
+	public static double seasonBase(Inputs in, boolean region, TempParams p) {
+		double[] v = seasonal(in.climate, p);
+		double b;
+		if (v == null || Double.isNaN(in.subPos)) {
+			b = region && v != null ? regionValues(in.climate, p)[Math.floorMod(in.sub, v.length)] : base(in.climate, in.sub, in.tropical, p);
+		} else {
+			double[] vals = region ? regionValues(in.climate, p) : v;
+			double width = in.subDays > 0 ? p.blendDays / in.subDays : 0;
+			double pos = in.sky && in.y >= p.timeMinY ? nightPos(in.subPos, in.subDays, nightShare(in.dayTime, p), p) : in.subPos;
+			b = blended(vals, pos, width);
+		}
+		return b + fluctuation(in.dayTime, p);
+	}
+
+	/** Height offset at {@code y}: the region's average inside the region (CS-48), the height table elsewhere. */
+	public static double heightAt(Climate c, double y, TempParams p) {
+		return inRegion(c, y, p) ? regionOffset(c, p) : heightOffset(c.row(), y, p);
+	}
+
+	/**
+	 * Region snow (CS-48), for the height snow hook: inside a temperate or cold region, true when the region value with
+	 * the time of day is cold or colder (nights reach the next value earlier, CS-49, so edge sub-seasons snow at night).
+	 */
+	public static boolean regionSnows(Inputs in, TempParams p) {
+		if (!inRegion(in.climate, in.y, p)) return false;
+		double t = seasonBase(in, true, p) + regionOffset(in.climate, p);
+		if (in.y >= p.timeMinY) t += timeOffset(in.dayTime, p);
+		return t <= p.edges[1];
+	}
+
 	// ── height (2.4) ────────────────────────────────────────────────────
 
 	public static double[] heightPoints(HeightRow row, TempParams p) {
@@ -208,6 +363,10 @@ public final class TempCurves {
 		public long dayTime = 6000;
 		/** Value of the cave biome at the position (already looked up), or NaN when it is not a listed cave biome. */
 		public double cave = Double.NaN;
+		/** Position in the year in sub-seasons (0 = start of Early Spring), NaN when unknown (no blend, CS-49). */
+		public double subPos = Double.NaN;
+		/** Days in one sub-season (for the blend width and the night lead). */
+		public double subDays = 0;
 	}
 
 	/** Each factor's share, for the /elementstemp readout and the harness. */
@@ -228,7 +387,8 @@ public final class TempCurves {
 	/** The overworld temperature (2.2 factors 2 and 3). */
 	public static Breakdown overworld(Inputs in, TempParams p) {
 		Breakdown b = new Breakdown();
-		b.base = base(in.climate, in.sub, in.tropical, p);
+		boolean region = inRegion(in.climate, in.y, p);
+		b.base = seasonBase(in, region, p);
 		b.line = undergroundLine(in.surfaceY, p);
 		if (in.y < b.line) {
 			b.underground = true;
@@ -239,7 +399,7 @@ public final class TempCurves {
 			}
 			if (in.y >= p.depthTopY) {
 				// inside high ground above the depth curves: the biome and its height, no weather or time
-				b.height = heightOffset(in.climate.row(), in.y, p);
+				b.height = heightAt(in.climate, in.y, p);
 				b.total = TempScale.clamp(b.base + b.height);
 				return b;
 			}
@@ -247,7 +407,7 @@ public final class TempCurves {
 			b.total = TempScale.clamp(depth(in.y, b.base, p));
 			return b;
 		}
-		b.height = heightOffset(in.climate.row(), in.y, p);
+		b.height = heightAt(in.climate, in.y, p);
 		double t = b.base + b.height;
 		if (in.sky) {
 			double w = weather(t, in.climate, in.rain, in.thunder, in.precip, p);

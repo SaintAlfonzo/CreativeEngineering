@@ -153,6 +153,7 @@ public final class WorldTemperature {
 		in.sub = season.getSubSeason().ordinal();
 		in.tropical = season.getTropicalSeason().ordinal();
 		r.subSeason = season.getSubSeason().name();
+		seasonPosition(season, in);
 		in.sky = weather && level.canSeeSky(pos);
 		if (in.sky) {
 			in.rain = level.getRainLevel(1.0F);
@@ -196,12 +197,34 @@ public final class WorldTemperature {
 	public static boolean heightSnows(Level level, Holder<Biome> biome, BlockPos pos) {
 		if (!enabled()) return false;
 		TempParams p = params();
-		if (pos.getY() <= p.heightStartY) return false;
+		if (pos.getY() < p.regionY && pos.getY() <= p.heightStartY) return false;
 		Climate c = climate(biome);
+		if (TempCurves.inRegion(c, pos.getY(), p)) {
+			// snow line region (CS-48): one value from regionY to the snow line, nights earlier in the blend (CS-49)
+			ISeasonState season = SeasonHelper.getSeasonState(level);
+			TempCurves.Inputs in = new TempCurves.Inputs();
+			in.climate = c;
+			in.y = pos.getY();
+			in.sub = season.getSubSeason().ordinal();
+			in.tropical = season.getTropicalSeason().ordinal();
+			in.sky = true;
+			in.dayTime = level.getDayTime();
+			seasonPosition(season, in);
+			return TempCurves.regionSnows(in, p);
+		}
+		if (pos.getY() <= p.heightStartY) return false;
 		double off = TempCurves.heightOffset(c.row(), pos.getY(), p);
 		if (TempCurves.minBase(c, p) + off > p.edges[1]) return false;
 		ISeasonState season = SeasonHelper.getSeasonState(level);
 		return TempCurves.heightSnows(c, season.getSubSeason().ordinal(), season.getTropicalSeason().ordinal(), pos.getY(), p);
+	}
+
+	/** The season position for the blend (CS-49): sub-seasons into the year and days per sub-season. */
+	private static void seasonPosition(ISeasonState season, TempCurves.Inputs in) {
+		int sub = season.getSubSeasonDuration(), day = season.getDayDuration();
+		if (sub <= 0 || day <= 0) return;
+		in.subPos = (double) season.getSeasonCycleTicks() / sub;
+		in.subDays = (double) sub / day;
 	}
 
 	@Nullable

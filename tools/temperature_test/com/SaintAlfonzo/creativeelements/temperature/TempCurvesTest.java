@@ -24,6 +24,7 @@ public final class TempCurvesTest {
 		time();
 		depth();
 		overworld();
+		region();
 		body();
 		System.out.println(fails == 0 ? "ALL " + oks + " OK" : fails + " FAILED");
 		System.exit(fails == 0 ? 0 : 1);
@@ -134,18 +135,18 @@ public final class TempCurvesTest {
 		in.sky = true;
 		in.dayTime = 18000;
 		TempCurves.Breakdown b = TempCurves.overworld(in, P);
-		near("plains spring midnight", 50 - 15 + TempCurves.heightOffset(HeightRow.TEMPERATE, 70, P), b.total);
+		near("plains spring midnight (region, CS-48)", 50 - 15 + TempCurves.regionOffset(Climate.TEMPERATE, P), b.total);
 		in.dayTime = 6000;
 		in.rain = 1;
 		in.precip = Precip.RAIN;
-		near("plains spring noon rain", 35 + TempCurves.heightOffset(HeightRow.TEMPERATE, 70, P), TempCurves.overworld(in, P).total);
+		near("plains spring noon rain (region)", 35 + TempCurves.regionOffset(Climate.TEMPERATE, P), TempCurves.overworld(in, P).total);
 		in.rain = 0;
 		in.sky = false;
 		in.y = 49;
 		in.surfaceY = 66;
 		b = TempCurves.overworld(in, P);
 		eq("y49 under y66 surface is underground", true, b.underground);
-		near("high ground keeps the biome value", 50, b.total);
+		near("high ground keeps the biome value (region)", 50 + TempCurves.regionOffset(Climate.TEMPERATE, P), b.total);
 		in.y = 32;
 		near("depth below the line", 32.5, TempCurves.overworld(in, P).total);
 		in.cave = 67.5;
@@ -166,7 +167,7 @@ public final class TempCurvesTest {
 		in.y = 120;
 		b = TempCurves.overworld(in, P);
 		eq("inside a mountain: underground", true, b.underground);
-		near("inside a mountain: biome and height", 50 + TempCurves.heightOffset(HeightRow.TEMPERATE, 120, P), b.total);
+		near("inside a mountain: biome and region height", 50 + TempCurves.regionOffset(Climate.TEMPERATE, P), b.total);
 		in.y = 47;
 		in.sky = true;
 		in.surfaceY = 40;
@@ -198,6 +199,57 @@ public final class TempCurvesTest {
 
 	private static Level lvl(double t) {
 		return TempScale.levelOf(t, P);
+	}
+
+	/** CSW-H28: CS-48, CS-49 (rows temperature #65, #66): snow line region, season blend, night lead, fluctuation. */
+	static void region() {
+		near("snow line temperate y128", 128, TempCurves.snowLine(Climate.TEMPERATE, P));
+		near("snow line cold = heightStartY", 64, TempCurves.snowLine(Climate.COLD, P));
+		near("region offset temperate -3", -3.0, Math.round(TempCurves.regionOffset(Climate.TEMPERATE, P) * 100) / 100.0);
+		eq("in region y48", true, TempCurves.inRegion(Climate.TEMPERATE, 48, P));
+		eq("not in region y128", false, TempCurves.inRegion(Climate.TEMPERATE, 128, P));
+		eq("arid no region", false, TempCurves.inRegion(Climate.ARID, 70, P));
+		// blend: a step at each change by default 0; 3 days over 8-day sub-seasons
+		double[] v = {0, 10, 20};
+		near("blend mid sub", 10, TempCurves.blended(v, 1.5, 3.0 / 8));
+		near("blend on the change", 15, TempCurves.blended(v, 2.0, 3.0 / 8));
+		near("blend just before", 12.5, TempCurves.blended(v, 2.0 - 3.0 / 32, 3.0 / 8));
+		near("blend width 0 steps", 10, TempCurves.blended(v, 1.99, 0));
+		near("blend wraps", 10, TempCurves.blended(v, 3.0, 3.0 / 8));
+		// temperate winter in the region, noon, mid sub-season: lowered to regionSnowValue (25) with the offset
+		TempCurves.Inputs in = new TempCurves.Inputs();
+		in.climate = Climate.TEMPERATE;
+		in.y = 70;
+		in.surfaceY = 70;
+		in.sky = true;
+		in.dayTime = 6000;
+		in.sub = 10;
+		in.subPos = 10.5;
+		in.subDays = 8;
+		near("region winter noon = 25", 25, TempCurves.overworld(in, P).total);
+		eq("region winter snows by day", true, TempCurves.regionSnows(in, P));
+		// mid autumn: no snow even at night
+		in.sub = 7;
+		in.subPos = 7.5;
+		in.dayTime = 18000;
+		eq("mid autumn night rain", false, TempCurves.regionSnows(in, P));
+		// late autumn, a day before winter: night snows, noon rains (CS-48 edge sub-seasons)
+		in.sub = 8;
+		in.subPos = 9 - 1.0 / 8;
+		in.dayTime = 18000;
+		eq("late autumn last night snows", true, TempCurves.regionSnows(in, P));
+		in.dayTime = 6000;
+		eq("late autumn last noon rains", false, TempCurves.regionSnows(in, P));
+		// above the line the height table applies as built
+		in.y = 200;
+		in.sub = 4;
+		in.subPos = 4.5;
+		near("above line summer", 67.5 + TempCurves.heightOffset(HeightRow.TEMPERATE, 200, P), TempCurves.overworld(in, P).total);
+		// fluctuation off by default
+		near("fluctuation off", 0, TempCurves.fluctuation(12345, P));
+		TempParams f = new TempParams();
+		f.fluctuation = true;
+		near("fluctuation quarter wave", 2, TempCurves.fluctuation(30000, f));
 	}
 
 	private static void near(String what, double want, double got) {
