@@ -143,7 +143,9 @@ Tests (live, `tests` tier S C P; headless `tools/test_snow_drifts.sh` checks Dri
 - [ ] **CWG-15 Plants and trees:** a snowy taiga patch -> logs and leaves untouched, grass and flowers on undug columns
   held in snow (Snow! Real Magic) of at most 3 layers with nothing above (CS-99).
 - [ ] **CWG-16 Frozen corpse:** with `corpseOneIn = 1` find a ball -> a "Frozen Corpse" at its bottom; opening it rolls
-  cold equipment (LOOT-14); its look and rising are CMP-53 and CMP-54.
+  cold equipment (LOOT-14); its look and rising are CMP-53 and CMP-54. Over several corpses, a stray's boots and
+  chestplate are iron, leather, chain, copper, wood or a warming clothing piece (fox hat family, goat fur, snowy),
+  each in its own slot (CS-100, `corpses #12`).
 
 ## 5. Tests
 
