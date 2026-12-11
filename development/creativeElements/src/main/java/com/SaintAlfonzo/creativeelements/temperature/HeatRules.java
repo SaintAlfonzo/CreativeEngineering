@@ -66,7 +66,8 @@ public final class HeatRules {
 			double t = temps[i], w = weights[i];
 			if (w <= 0) continue;
 			if (t > base) {
-				if (nether) continue;
+				// a cold source (ice, powder snow, under comfortable) never warms a colder place (temperature #47)
+				if (nether || t < TempScale.comfortableCenter(p)) continue;
 				up += (t - base) * w * h.share;
 				warmest = Math.max(warmest, t);
 			} else if (t < base) {

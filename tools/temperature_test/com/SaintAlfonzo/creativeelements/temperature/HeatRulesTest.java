@@ -54,6 +54,8 @@ public final class HeatRulesTest {
 		near("nothing in the End", 32.5, HeatRules.applySources(32.5, t, w, 1, false, true, P, H));
 		near("no heat in the Nether", 82.5, HeatRules.applySources(82.5, new double[] {100}, new double[] {1}, 1, true, false, P, H));
 		near("cold source in a cold place skipped", 17.5, HeatRules.applySources(17.5, new double[] {5}, new double[] {1}, 1, false, false, P, H));
+		near("packed ice never warms a freezing peak (temperature #47)", 0, HeatRules.applySources(0, new double[] {17.5}, new double[] {1}, 1, false, false, P, H));
+		near("ice still cools a warm room past it", 25, HeatRules.applySources(67.5, new double[] {25}, new double[] {2}, 1, false, false, P, H));
 		double[] many = new double[20], ws = new double[20];
 		java.util.Arrays.fill(many, 100);
 		java.util.Arrays.fill(ws, 1);

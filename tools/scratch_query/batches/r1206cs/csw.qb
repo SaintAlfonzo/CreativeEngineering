@@ -1944,13 +1944,13 @@ look CSW-43: first value about +10 toward heat (sign per Acclimation.java), seco
 > forceload remove {SP1-4} {SP3-4} {SP1+4} {SP3+4}
 reject Unknown or incomplete command|Incorrect argument for command|That position is not loaded
 
-## CSW-46 | Water and wetness: river water in spring is chilly and soaks; dries in the sun in about 3 minutes; rain up to half; a full diving set stays dry; the End never dries
+## CSW-46 | Water and wetness: temperate (plains) water in spring is chilly and soaks; dries in the sun in about 3 minutes; rain up to half; a full diving set stays dry; the End never dries
 @family server/end/worldgen
-@group B fresh normal world (river)
-@commands river target, mid spring noon: a stone basin with water on a pad at y 120; bot c46 in the water 5 s, surroundings and wetness; out on the pad, tickwarp 3600, wetness; `weather rain` 30 s, wetness; bot c46d in the water with a Create copper diving helmet, backtank and boots; bot c46 soaked again and taken to an End platform, tickwarp 3600, wetness
+@group B fresh normal world (plains)
+@commands plains target (temperate since temperature #39; a river adapts to the nearest land type and read warm water and no rain in r1206cs5, temperature #44), mid spring noon: a stone basin with water on a pad at y 120; bot c46 in the water 5 s, surroundings and wetness; out on the pad, tickwarp 3600, wetness; `weather rain` 30 s, wetness; bot c46d in the water with a Create copper diving helmet, backtank and boots; bot c46 soaked again and taken to an End platform, tickwarp 3600, wetness
 @pass in water surroundings chilly (25 to 40) and wetness 1.0; after 3600 ticks in the sun 0; in rain above 0 and at most 0.5; c46d wetness 0; in the End wetness still 1.0. LOOK: campfire under the water warms it, sponge dries (wet sponge), the Nether dries twice as fast (not driven)
 @fails Wetness (soak, drying by temperature, End rule, diving set), WaterTemp (biome and season)
-@target minecraft:river biome
+@target minecraft:plains biome
 @from CSW-46
 pace 0.5
 > gamerule doDaylightCycle false
@@ -2386,7 +2386,7 @@ reject Unknown or incomplete command|Incorrect argument for command|That positio
 ## CSW-58 | Nether mobs in the cold: blaze very slow and weak and hurt; piglin very slow and weak; both fine in the Nether
 @family server/nether/worldgen
 @group B fresh normal world (snowy plains)
-@commands snowy plains target, mid winter midnight; a blaze and a zombification-immune piglin on a pad at y 140 (movement speed 0, NoGravity blaze); tickwarp 200 ActiveEffects; tickwarp 600 blaze Health; the same two in a Nether room at 0 100 0, ActiveEffects. Flesh mob (Creative Flesh): not driven
+@commands snowy plains target, mid winter midnight; a blaze and a zombification-immune piglin on a pad at y 140 (movement speed 0, NoGravity blaze); tickwarp 60 ActiveEffects; tickwarp 60 blaze Health (a freezing blaze takes 4 every 50 ticks, EX-10 fire family 2x hard and 2x often, so it is dead by about 250 ticks: temperature #45); the same two in a Nether room at 0 100 0, ActiveEffects. Flesh mob (Creative Flesh): not driven
 @pass snow: blaze and piglin have `minecraft:slowness` and `minecraft:weakness`; blaze Health below 20; Nether: no slowness on either
 @fails MobRules nether kinds (fire and heat families), mob_temperature.csv
 @target minecraft:snowy_plains biome
@@ -2409,14 +2409,14 @@ sleep 3
 > execute in minecraft:the_nether run summon minecraft:blaze 5.5 100 7.5 {Tags:["c58","c58nb"],PersistenceRequired:1b,NoGravity:1b,Attributes:[{Name:"minecraft:generic.movement_speed",Base:0d}]}
 > execute in minecraft:the_nether run summon minecraft:piglin 9.5 100 7.5 {Tags:["c58","c58np"],PersistenceRequired:1b,Attributes:[{Name:"minecraft:generic.movement_speed",Base:0d}]}
 > pbot spawn c58 {TX}.5 141 {TZ+4}.5 minecraft:overworld creative
-> cdevtest tickwarp 200
-waitlog verb=tickwarp end=done ticks=200 120
+> cdevtest tickwarp 60
+waitlog verb=tickwarp end=done ticks=60 120
 > data get entity @e[tag=c58b,limit=1] ActiveEffects
 > data get entity @e[tag=c58p,limit=1] ActiveEffects
 > data get entity @e[tag=c58nb,limit=1] ActiveEffects
 > data get entity @e[tag=c58np,limit=1] ActiveEffects
-> cdevtest tickwarp 600
-waitlog verb=tickwarp end=done ticks=600 300
+> cdevtest tickwarp 60
+waitlog verb=tickwarp end=done ticks=60 120
 > data get entity @e[tag=c58b,limit=1] Health
 count (Blaze|Piglin) has the following entity data: \[.*"forge:id": "minecraft:slowness" >= 2
 count (Blaze|Piglin) has the following entity data: \[.*"forge:id": "minecraft:weakness" >= 2

@@ -266,8 +266,8 @@ reject (\[cdevtest\] .*(done=0|error=)|Unknown (item|block|block type|entity)|In
 ## BR-99 | Deep snow walk table and stand height: 2, 8 and 16 layers
 @group A
 @commands lanes of 2, 8 and 16 layers (two cells of 8) beside a stone lane; bare bots spawned on each pile's top, stand height read; all four walk at once
-@pass stand y: 2 layers -59.875, 8 layers -59.5, 16 layers -59.0 (half the pile); walk ratios to stone 0.95, 0.81, 0.63 each within 0.06; WTHIT `Walk Through: 0.95x (2 layers)` etc. is the client half (snow_client.qb BR-99c)
-@fails stand on top: the pile collision (SnowPileMotion.collision) not used for players; ratios: SnowPileMath.walk / depth, or the pile not read across cells (SnowPiles.at)
+@pass stand y: 2 layers -59.875, 8 layers -59.5, 16 layers -59.0 (half the pile); walk ratios to stone 0.95, 0.41, 0.31 each within 0.06 (8 and 16 layers: the pile's 0.81 and 0.63 times vanilla's full frozen slowdown 0.5, which SN-7 stacks on it; blockrunner #33); WTHIT `Walk Through: 0.95x (2 layers)` etc. is the client half (snow_client.qb BR-99c)
+@fails stand on top: the pile collision (SnowPileMotion.collision) not used for players; 16 layers about 0.15: BlockRunner's Snow tier of the lower pile cell stacked (SurfaceLayers.sunkInSnow); ratios: SnowPileMath.walk / depth, or the pile not read across cells (SnowPiles.at)
 @code development/creativeElements/src/main/java/com/SaintAlfonzo/creativeelements/surface/SnowPileMath.java development/creativeElements/src/main/java/com/SaintAlfonzo/creativeelements/surface/SnowPileMotion.java development/creativeElements/src/main/java/com/SaintAlfonzo/creativeelements/surface/SnowPiles.java
 @reviewed 2026-12-06
 @from BR-99
@@ -308,7 +308,7 @@ waitlog verb=pbot\.moveto bot=b99b end=\w+ 90
 waitlog verb=pbot\.moveto bot=b99h end=\w+ 90
 waitlog verb=pbot\.moveto bot=b99p end=\w+ 120
 count verb=pbot\.moveto bot=b99[abhp] end=reached == 4
-shell python3 -I -c "import re,sys; L=open('logs/latest.log',errors='replace').read(); s=lambda b: float(re.findall(r'verb=pbot\.moveto bot='+b+r' end=reached .*?speed_bps=([0-9.]+)', L)[-1]); a=s('b99a'); r=[s(b)/a for b in ('b99b','b99h','b99p')]; e=[0.953,0.8125,0.625]; print('BR-99 walk ratios', ['%.3f' % x for x in r], 'want', e); sys.exit(0 if all(abs(x-y) <= 0.06 for x,y in zip(r,e)) else 1)"
+shell python3 -I -c "import re,sys; L=open('logs/latest.log',errors='replace').read(); s=lambda b: float(re.findall(r'verb=pbot\.moveto bot='+b+r' end=reached .*?speed_bps=([0-9.]+)', L)[-1]); a=s('b99a'); r=[s(b)/a for b in ('b99b','b99h','b99p')]; e=[0.953,0.406,0.3125]; print('BR-99 walk ratios', ['%.3f' % x for x in r], 'want', e); sys.exit(0 if all(abs(x-y) <= 0.06 for x,y in zip(r,e)) else 1)"
 > pbot remove b99a
 > pbot remove b99b
 > pbot remove b99h

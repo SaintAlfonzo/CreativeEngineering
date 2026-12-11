@@ -1173,8 +1173,9 @@ Phases build in order; rows inside a phase in any order. Status lives in the row
 | R8 | Housekeeping, after phase 7 | `creative-split #5`, `#6`, `mod-integration #162` | Elements, Compat, Delight |
 | later | Loot update (CS-111) | `loot-tables #6` | Loot |
 
-Progress 2026-12-11 (lane A agent): R1 part 1 built (`corpses #10`, `temperature #39`, `#60`, `#42`, `#46`, `#40`; defaults
-CS-122, CS-123). R1 rest next, starting with `blockrunner #33`: the measured walk ratios (0.901, 0.405, 0.149) match the
-pile walk value raised to the 2nd to 4th power (0.953^2, 0.8125^4, 0.625^4), so the slowdown likely applies once per
-touched pile column or per tick on carried motion; check how PassResult's walk reaches the motion before changing
-SnowPileMath.
+Progress 2026-12-11 (lane A agents): R1 part 1 built (`corpses #10`, `temperature #39`, `#60`, `#42`, `#46`, `#40`;
+defaults CS-122, CS-123). R1 part 2 (second agent): `blockrunner #33` (BlockRunner Snow tier stacked in 16-layer piles;
+frost slowdown stacks by SN-7, CS-126), `corpses #11` (CS-124), `temperature #38`, `#47` (cold sources warmed freezing
+places, CS-125) built; `#44` and `#45` were test faults (adaptive river; blaze dies in about 250 ticks by EX-10), tests
+fixed. Analysed, not fixed (leads in their row logs): `temperature #37`, `#43`. R1 next: `temperature #37` (rerun FBB-05
+first), `#43`, `mod-integration #127`, `#128`, `biomes #23`; then R2.
