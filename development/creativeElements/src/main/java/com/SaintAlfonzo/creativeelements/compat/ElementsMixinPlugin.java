@@ -70,6 +70,8 @@ public class ElementsMixinPlugin extends GatedMixinPlugin {
 			// Snow! Real Magic fold-in (snow_real_magic.md 4, rulings R6, R16, R17): magma vs its snowfall and no SRM ice
 			// melt, walk-through for its snowy plant, one pack grass spread tick
 			Map.entry("SrmWorldTickMixin", SRM),
+			// Serene Seasons ends thunder in winter; storm snow needs it (mod-integration #128)
+			Map.entry("SereneSeasonsWinterThunderMixin", List.of("sereneseasons")),
 			Map.entry("SrmSnowCollisionMixin", SRM),
 			Map.entry("SrmGrassSpreadMixin", SRM),
 			// part B (snow_real_magic.md 4c, R10 to R13, R18, R19): scoops, look off, salt guards, blizzards, ice chance,

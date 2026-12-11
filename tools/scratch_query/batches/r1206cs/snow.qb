@@ -40,8 +40,8 @@ expect verb=season biome=minecraft:snowy_plains type=\S+
 ## SRM-12 | Spring: Serene Seasons melts ice and a snowy poppy; a sea lantern does not melt snow in winter
 @family server/blocks/gameplay
 @group A
-@commands Calendar MID_SPRING, open ice and a snowy poppy, 60 s at randomTickSpeed 1000; MID_WINTER, a snowy poppy beside a sea lantern 30 s at 300
-@pass spring: the ice is water and the poppy is left; winter: the snowy poppy stays snow
+@commands Calendar MID_SPRING, a chunk of open ice and a chunk of snowy poppies (256 columns each), 60 s; MID_WINTER, a snowy poppy beside a sea lantern 30 s at 300
+@pass spring: 10 or more water and 10 or more poppies of 256 (Serene Seasons tests one random column per chunk, 1 in 12 a tick in mid spring: about 100 expected; one column alone melts in 60 s only about a third of the time, the SRM-12 fails of r1206cs2 and r1206cs4); winter: the snowy poppy stays snow
 @fails the Calendar postApply (SRM-01's line), or Snow! Real Magic's HEAD cancel still on
 @reviewed 2026-12-06
 @from SQ-SRM-06 (r1203/w1_gameplay.qb) passed
@@ -51,16 +51,14 @@ sleep 2
 > time set 6000
 > weather clear 1000000
 > fill 15064 -60 15000 15111 -55 15031 minecraft:air
-> pbot spawn s12 15080.5 -60 15016.5 minecraft:overworld survival
+> pbot spawn s12 15066.5 -60 15002.5 minecraft:overworld survival
 > season set MID_SPRING
 sleep 3
-> setblock 15068 -61 15004 minecraft:ice
-> setblock 15072 -60 15004 snowrealmagic:snow[layers=1]{Block:"minecraft:poppy"}
-> gamerule randomTickSpeed 1000
+> fill 15088 -61 15008 15103 -61 15023 minecraft:ice
+> fill 15072 -60 15008 15087 -60 15023 snowrealmagic:snow[layers=1]{Block:"minecraft:poppy"}
 sleep 60
-> gamerule randomTickSpeed 3
-> execute if block 15068 -61 15004 minecraft:water run say SRM12 water
-> execute if block 15072 -60 15004 minecraft:poppy run say SRM12 poppy
+> zcount 15072 -61 15008 15103 -60 15023
+waitlog \[zcount\] entities 30
 > season set MID_WINTER
 sleep 2
 > setblock 15080 -60 15004 snowrealmagic:snow[layers=3]{Block:"minecraft:poppy"}
@@ -69,8 +67,8 @@ sleep 2
 sleep 30
 > gamerule randomTickSpeed 3
 > execute if block 15080 -60 15004 snowrealmagic:snow run say SRM12 winter_snow
-expect \] SRM12 water\s*$
-expect \] SRM12 poppy\s*$
+expect \[zcount\] blocks .*minecraft:water=([1-9]\d|[12]\d\d)\b
+expect \[zcount\] blocks .*minecraft:poppy=([1-9]\d|[12]\d\d)\b
 expect \] SRM12 winter_snow\s*$
 > pbot remove s12
 > fill 15064 -61 15000 15111 -61 15031 minecraft:grass_block

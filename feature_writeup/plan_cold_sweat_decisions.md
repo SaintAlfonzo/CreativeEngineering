@@ -7,7 +7,7 @@ Answer by id in chat ("CS-34 rec") or after `Answer:`; "rec" takes the recommend
 ruling in the plan and leaves this file. When it is empty it stays, with a note saying so, for reuse by testing and
 fixes. Every recommendation is an agent proposal.
 
-Status 2026-12-11: CS-122 to CS-126 are build defaults of phase R1 (plan section 12). Status 2026-12-10 (second round): the GUI notes, CS-67 to CS-103 and CS-118, CS-119 were answered and are rulings in
+Status 2026-12-11: CS-122 to CS-128 are build defaults of phase R1 (plan section 12). Status 2026-12-10 (second round): the GUI notes, CS-67 to CS-103 and CS-118, CS-119 were answered and are rulings in
 plan section 11. Open: CS-121 (waits on a render the owner asked for). CS-120 answered 2026-12-11 (plan 11.4).
 
 Earlier: CS-34 to CS-66, CS-83, CS-104 to CS-117 are rulings in plan sections 9 and 10.
@@ -54,4 +54,23 @@ also freezes (SN-7), and vanilla's frozen slowdown (down to half) stacks on the 
 BlockRunner's Snow tier read from the lower cell of a 16-layer pile, is removed. Row `blockrunner #33`.
 - a: as built (rec)
 - b: the frozen slowdown does not apply in snow piles (the walk table holds as written)
+- Answer:
+
+CS-127. **Thunder in winter (agent default 2026-12-11, built, unconfirmed).** Serene Seasons ends every thunder storm
+in winter (`change_weather_frequency`, on in the pack), so storm snow piling (SN-H10) and falling snow (R13) never ran
+in winter; run r1206cs5 SRM-26 and SRM-36 saw rain-height piles only. Built: a new `[snow] winterThunder` (default true)
+keeps winter thunder; Serene Seasons' other weather changes stay. Row `mod-integration #128`.
+- a: as built (rec)
+- b: no thunder in winter (storm snow only in the other seasons, in always-cold biomes)
+- Answer:
+
+CS-128. **Snowfield rate and shallow plains piles (agent reading 2026-12-11, nothing changed).** Run r1206cs6 CWG-12:
+0.66 to 0.69 of snowy plains, grove, slopes and jagged peaks chunks hold drift snow, 0.10 in snowy taiga; 146 of 162
+snowy-plains shapes peak under 8 layers, so they carry no debug glass (a snowfield is FLAT: it rises at most a block,
+so a center under 8 layers never makes a full cell). Reading: these are the 6.6.2 snowfields (center 4 to 16 layers,
+1 per 8 chunks, 16 to 32 wide, so one spans several chunks and the chunk share is not the rate). Kept as built. Row
+`biomes #23`.
+- a: as built (rec)
+- b: rarer snowfields (say 1 in 16 chunks)
+- c: deeper snowfields (center 8 to 16 layers, so each shows full cells)
 - Answer:

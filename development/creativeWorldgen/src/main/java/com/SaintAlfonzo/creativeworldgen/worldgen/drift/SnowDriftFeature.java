@@ -351,6 +351,7 @@ public class SnowDriftFeature extends Feature<NoneFeatureConfiguration> {
 		int[] floor = new int[w * w], surface = new int[w * w];
 		boolean[] inside = new boolean[w * w];
 		int targetTop = (hc + 1) * DriftMath.LPB;
+		BlockPos.MutableBlockPos cap = new BlockPos.MutableBlockPos();
 		int maxFill = plan.shape == Shape.MOUND ? plan.rise * DriftMath.LPB : DriftMath.LPB;
 		for (int dz = -reach; dz <= reach; dz++) {
 			for (int dx = -reach; dx <= reach; dx++) {
@@ -368,10 +369,20 @@ public class SnowDriftFeature extends Feature<NoneFeatureConfiguration> {
 				int[] col = DriftMath.column(plan.shape.kind, groundTop, target, maxFill, layers, c.skyOpen ? c.diggable : 0);
 				floor[i] = col[0];
 				surface[i] = col[1];
+				// a log, leaves or a solid block above the ground stops the column (the writer below): smooth against
+				// the height the column really gets, so its neighbors stay within a block of it (biomes #23)
+				for (int y = c.ground + 1; y * DriftMath.LPB < surface[i]; y++) {
+					BlockState s = level.getBlockState(cap.set(cx + dx, y, cz + dz));
+					if (!s.isAir() && !isPlant(s)) {
+						surface[i] = y * DriftMath.LPB;
+						break;
+					}
+				}
 				inside[i] = true;
 			}
 		}
-		DriftMath.smooth(surface, inside, w, 4);
+		// until no column changes (a cap can pass back along a row; 4 passes left walls, run r1206cs5 CWG-13)
+		DriftMath.smooth(surface, inside, w, w * w);
 
 		BlockState glass = Blocks.GLASS.defaultBlockState();
 		BlockState full = Blocks.SNOW.defaultBlockState().setValue(SnowLayerBlock.LAYERS, 8);
@@ -396,6 +407,11 @@ public class SnowDriftFeature extends Feature<NoneFeatureConfiguration> {
 					int cell = Math.min(DriftMath.LPB, top - y * DriftMath.LPB);
 					m.set(x, y, z);
 					BlockState old = level.getBlockState(m);
+					if (old.is(Blocks.SNOW) && old.getValue(SnowLayerBlock.LAYERS) >= cell) {
+						// a neighbor chunk's drift got here first: never lower its snow (a lowered cell left walls)
+						written = y * DriftMath.LPB + old.getValue(SnowLayerBlock.LAYERS);
+						continue;
+					}
 					if (y > ground) {
 						if (!old.isAir() && !isPlant(old)) break; // a log, leaves or a solid block stops the column
 						if (isPlant(old) && !old.is(Blocks.SNOW)) {
