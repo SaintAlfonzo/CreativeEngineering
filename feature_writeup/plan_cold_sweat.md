@@ -1218,4 +1218,12 @@ from snowballs, it took snow layers; the hand-broken layer already dropped nothi
 `ddFreezing` helper is a shared helper edit, announced to the orchestrator first, then a Creative Common rebuild; a fan
 recipe is one item in, so "8 snowballs -> 1 block" becomes a 1/8 chance per item). Next: R7 `biomes #25` with `#27`
 (Creative Worldgen `worldgen/drift/SnowDriftFeature`), then `blockrunner #35`, `#36`, `mod-integration #163`, `#164`,
-`corpses #12`, `#13`, `#165`.
+`corpses #12`, `#13`, `#165`. R7 part 2 (fourteenth agent): drift fixes `biomes #25`, `#27` (1-block rise cap,
+shapes roll on their own and merge, varied tops, ice carved, plant columns under 4 layers; reading CS-156; the r1206cs
+rate counted natural snow), long falls into deep snow and powder snow climbing `blockrunner #35`, `#36`,
+`global.NCH.ddFreezing` with layer -> block at 1 in 8 `mod-integration #165` (CS-157, owner to confirm), storm snow
+back within a day `#164`, corpse armor pool `corpses #12` built (Creative Worldgen, Elements, Common built, not
+installed). Next: `corpses #13` (FrozenCorpse inventory, the cold equipment table in cold villages, ruins and loot
+structures through Creative Loot, rising once the inventory is cleared in Compat's FrozenCorpses), then
+`mod-integration #163` (Snow! Real Magic snow-holding partial blocks as snowlogged layers: SnowPiles.isCell, the
+break rules by tool and layer count, crouch-collect), then R8.
