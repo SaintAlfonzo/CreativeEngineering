@@ -36,7 +36,7 @@ public final class SnowDrifts {
 	static final TagKey<Biome> MOUNTAIN = biomes("snow_drifts/mountain");
 	static final TagKey<Biome> MARSH = biomes("snow_drifts/marsh");
 
-	/** Ground a drift may turn into snow (dirts, snow blocks, powder snow, cryosol, permafrost; Worldgen blocktags.js). */
+	/** Ground a drift may turn into snow (dirts, snow blocks, powder snow, cryosol, permafrost, ice (CS-97); Worldgen blocktags.js). */
 	static final TagKey<Block> GROUND = BlockTags.create(new ResourceLocation(CreativeWorldgen.NS, "snow_drift/ground"));
 	/** Soil the support block replaces with cryosol or permafrost (the grass and dirt family). */
 	static final TagKey<Block> SOIL = BlockTags.create(new ResourceLocation(CreativeWorldgen.NS, "snow_drift/soil"));

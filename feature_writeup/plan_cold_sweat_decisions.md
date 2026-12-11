@@ -7,7 +7,7 @@ Answer by id in chat ("CS-34 rec") or after `Answer:`; "rec" takes the recommend
 ruling in the plan and leaves this file. When it is empty it stays, with a note saying so, for reuse by testing and
 fixes. Every recommendation is an agent proposal.
 
-Status 2026-12-11: CS-122 to CS-128 are build defaults of phase R1 and CS-129 to CS-137 of phase R2, CS-138 to CS-142 of phase R3, CS-143 of R4, CS-144 to CS-146, CS-147 to CS-148 and CS-149 to CS-150 of R5, CS-151 to CS-155 of R6 (plan section 12). Status 2026-12-10 (second round): the GUI notes, CS-67 to CS-103 and CS-118, CS-119 were answered and are rulings in
+Status 2026-12-11: CS-122 to CS-128 are build defaults of phase R1 and CS-129 to CS-137 of phase R2, CS-138 to CS-142 of phase R3, CS-143 of R4, CS-144 to CS-146, CS-147 to CS-148 and CS-149 to CS-150 of R5, CS-151 to CS-155 of R6, CS-156 of R7 (plan section 12). Status 2026-12-10 (second round): the GUI notes, CS-67 to CS-103 and CS-118, CS-119 were answered and are rulings in
 plan section 11. Open: CS-121 (waits on a render the owner asked for). CS-120 answered 2026-12-11 (plan 11.4).
 
 Earlier: CS-34 to CS-66, CS-83, CS-104 to CS-117 are rulings in plan sections 9 and 10.
@@ -356,4 +356,17 @@ already lists `frostbittenbackport:ice_caves` is left alone. Jar default on (26.
 `creative-split #8`.
 - a: as built (rec)
 - b: a saved biome source type (`frostbittenbackport:ice_caves` wrapping the overworld's) through a world preset
+- Answer:
+
+CS-156. **Drift fixes read from CS-112, CS-97 to CS-99 (agent reading 2026-12-11, built, unconfirmed).** Each shape
+of a biome group rolls on its own (forests: patch 1 in 12 and ball 1 in 20; mountains: ball 1 in 8 and mound 1 in 20),
+so a chunk may get two drifts and they merge (a later drift never lowers snow an earlier one wrote). "At most a
+1-block rise" caps every column's snow surface at 1 block over its own ground, buried balls' filled hollows included;
+the mound keeps its planned 1 or 2 block rise. "Layer counts vary like generated snow" is read as a random change of
+the top by up to 1 layer (rim) or 2 layers (columns of 8 layers or more), then the wall cap again. Ice that can be
+carved: `minecraft:ice`, `packed_ice`, `blue_ice` (not frosted ice), only when no fluid is under it. A plant column
+(Snow! Real Magic snowy plant) keeps at most 3 layers and nothing above. The CWG-12 rate in run r1206cs counted 3+
+layer piles that were mostly natural accumulated snow, so no rate constant changed. Rows `biomes #25`, `#27`.
+- a: as built (rec)
+- b: other jitter amplitude, or the mound also capped at 1 block
 - Answer:

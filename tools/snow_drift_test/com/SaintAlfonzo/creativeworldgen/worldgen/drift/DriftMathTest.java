@@ -121,6 +121,22 @@ public final class DriftMathTest {
 		}
 		eq("center dn", 0, Math.round(DriftMath.dn(0, 0, 10, 0.7, 1, 0, 0) * 1000));
 
+		// vary (CS-98): the top moves by the jitter, never under one layer over the floor, never over the cap (CS-112
+		// 1-block rise, CS-99 plant columns at 3 layers)
+		{
+			int[] sf = {gt + 4, gt + 1, gt + 8, gt + 2, gt};
+			int[] fl = {gt, gt, gt - 8, gt, gt};
+			int[] cp = {gt + 8, gt + 8, gt + 8, gt + DriftMath.PLANT_MAX, gt + 8};
+			boolean[] ins = {true, true, true, true, false};
+			int[] j = {2, -2, 2, 2, 2};
+			DriftMath.vary(sf, fl, cp, ins, j);
+			eq("vary: raised", gt + 6, sf[0]);
+			eq("vary: rim keeps 1 layer", gt + 1, sf[1]);
+			eq("vary: capped at a block over its ground", gt + 8, sf[2]);
+			eq("vary: plant column under 4 layers", gt + 3, sf[3]);
+			eq("vary: outside untouched", gt, sf[4]);
+		}
+
 		System.out.println("DriftMathTest: " + (checks - fails) + "/" + checks + " passed");
 		if (fails > 0) System.exit(1);
 	}

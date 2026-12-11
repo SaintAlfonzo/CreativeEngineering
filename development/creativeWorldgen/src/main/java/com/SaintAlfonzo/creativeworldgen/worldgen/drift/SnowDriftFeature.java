@@ -37,9 +37,10 @@ import net.minecraftforge.registries.ForgeRegistries;
 import java.util.Map;
 
 /**
- * One snow drift per chunk at most (plan_cold_sweat.md 6.6). The chunk's surface biome at its center picks the group
- * (6.6.1): open snow rolls a snowfield, snowy forests a small patch or a shallow buried ball, mountains a buried ball
- * or a mound with a pocket, the ice marsh a buried ball; each shape at its one-in-N-chunks rate (6.6.2, config).
+ * Snow drifts (plan_cold_sweat.md 6.6). The chunk's surface biome at its center picks the group (6.6.1): open snow
+ * rolls a snowfield, snowy forests a small patch and a shallow buried ball, mountains a buried ball and a mound with a
+ * pocket, the ice marsh a buried ball; each shape at its own one-in-N-chunks rate (6.6.2, config), so a chunk may get
+ * two, and drifts may merge (CS-98 with CS-112).
  * <ul>
  * <li><b>Spot</b>: {@code attempts} centers in the middle half of the chunk (so the largest shape stays inside the
  * 3x3 chunks a feature may write); each is scored by the share of the shape's columns at a usable height, traps also by
@@ -48,11 +49,13 @@ import java.util.Map;
  * (balls, mounds) never come within {@code spawnSafeRadius} of the world spawn (WD-H4).</li>
  * <li><b>Columns</b> ({@link DriftMath#column}): flat shapes rise at most 1 block and replace whole ground blocks for
  * the rest (6.6.3); traps keep the spot's level (hollows filled, mounds raised 1 or 2 blocks) and dig the depth out.
+ * No surface stands more than 1 block over its own ground but a mound's (CS-112). The top of each column varies by
+ * 1 or 2 layers (CS-98).
  * Ground turns into snow only in {@code #creativeworldgen:snow_drift/ground}, only under columns that see the sky
  * (SD-6), never beside a fluid or an opening. No snow wall is taller than a block ({@link DriftMath#smooth}).</li>
  * <li><b>Cells</b>: {@code minecraft:snow} layers, 8 to a full cell (SN-1); with {@code debugGlass} every full cell is
- * glass. Logs, leaves and solid blocks stop a column (WD-H3); a small plant at the bottom of a column on its own ground
- * becomes a Snow! Real Magic snowy plant, others are snowed over. The block under the snow becomes cryosol, or
+ * glass. Logs, leaves and solid blocks stop a column (WD-H3); a small plant at the bottom of an undug column on its own
+ * ground becomes a Snow! Real Magic snowy plant holding at most 3 layers (CS-99), others are snowed over. The block under the snow becomes cryosol, or
  * permafrost under more than 16 layers (WD-H6), where it is soil.</li>
  * <li><b>Corpse</b> ({@code biomes #21}): one in {@code corpseOneIn} deep traps gets a frozen corpse at the bottom of
  * its deepest middle column ({@link FrozenCorpse}).</li>
@@ -142,10 +145,17 @@ public class SnowDriftFeature extends Feature<NoneFeatureConfiguration> {
 		int x0 = ctx.origin().getX() & ~15, z0 = ctx.origin().getZ() & ~15;
 		int top = level.getHeight(Heightmap.Types.WORLD_SURFACE_WG, x0 + 8, z0 + 8);
 		Holder<Biome> biome = level.getBiome(new BlockPos(x0 + 8, top, z0 + 8));
-		Shape shape = roll(biome, cfg, r);
-		if (shape == null) return false;
-		if (shape.deepTrap() && nearSpawn(level, x0 + 8, z0 + 8, cfg.spawnSafe())) return false;
+		// every shape of the group rolls on its own: a second drift in the chunk is not canceled and may merge with
+		// the first (CS-98 with CS-112, no per-chunk cap)
+		boolean any = false;
+		for (Shape shape : roll(biome, cfg, r)) {
+			if (shape.deepTrap() && nearSpawn(level, x0 + 8, z0 + 8, cfg.spawnSafe())) continue;
+			any |= placeOne(level, r, cfg, shape, x0, z0);
+		}
+		return any;
+	}
 
+	boolean placeOne(WorldGenLevel level, RandomSource r, SnowDrifts.Cfg cfg, Shape shape, int x0, int z0) {
 		Plan plan = plan(shape, r);
 		// the wobbled rim reaches 1.2 radii at most; 20 keeps every write inside the 3x3 chunks (centers 4..11 in the chunk)
 		int reach = Math.min(20, (int) Math.ceil(plan.radius * 1.25) + 1);
@@ -177,18 +187,21 @@ public class SnowDriftFeature extends Feature<NoneFeatureConfiguration> {
 		return build(level, r, cfg, plan, bestX, bestZ, center.ground, reach, bestCols);
 	}
 
-	static Shape roll(Holder<Biome> biome, SnowDrifts.Cfg cfg, RandomSource r) {
-		if (biome.is(SnowDrifts.OPEN)) return r.nextInt(cfg.snowfield()) == 0 ? Shape.SNOWFIELD : null;
-		if (biome.is(SnowDrifts.FOREST)) {
-			if (r.nextInt(cfg.forestPatch()) == 0) return Shape.FOREST_PATCH;
-			return r.nextInt(cfg.forestBall()) == 0 ? Shape.FOREST_BALL : null;
+	/** The shapes rolled for a chunk of this biome: each of the group's shapes at its own one-in-N rate. */
+	static java.util.List<Shape> roll(Holder<Biome> biome, SnowDrifts.Cfg cfg, RandomSource r) {
+		java.util.List<Shape> out = new java.util.ArrayList<>(2);
+		if (biome.is(SnowDrifts.OPEN)) {
+			if (r.nextInt(cfg.snowfield()) == 0) out.add(Shape.SNOWFIELD);
+		} else if (biome.is(SnowDrifts.FOREST)) {
+			if (r.nextInt(cfg.forestPatch()) == 0) out.add(Shape.FOREST_PATCH);
+			if (r.nextInt(cfg.forestBall()) == 0) out.add(Shape.FOREST_BALL);
+		} else if (biome.is(SnowDrifts.MOUNTAIN)) {
+			if (r.nextInt(cfg.mountainBall()) == 0) out.add(Shape.MOUNTAIN_BALL);
+			if (r.nextInt(cfg.mound()) == 0) out.add(Shape.MOUND);
+		} else if (biome.is(SnowDrifts.MARSH)) {
+			if (r.nextInt(cfg.mountainBall()) == 0) out.add(Shape.MOUNTAIN_BALL);
 		}
-		if (biome.is(SnowDrifts.MOUNTAIN)) {
-			if (r.nextInt(cfg.mountainBall()) == 0) return Shape.MOUNTAIN_BALL;
-			return r.nextInt(cfg.mound()) == 0 ? Shape.MOUND : null;
-		}
-		if (biome.is(SnowDrifts.MARSH)) return r.nextInt(cfg.mountainBall()) == 0 ? Shape.MOUNTAIN_BALL : null;
-		return null;
+		return out;
 	}
 
 	static Plan plan(Shape shape, RandomSource r) {
@@ -348,8 +361,9 @@ public class SnowDriftFeature extends Feature<NoneFeatureConfiguration> {
 
 	boolean build(WorldGenLevel level, RandomSource r, SnowDrifts.Cfg cfg, Plan plan, int cx, int cz, int hc, int reach, Column[] cols) {
 		int w = 2 * reach + 1;
-		int[] floor = new int[w * w], surface = new int[w * w];
+		int[] floor = new int[w * w], surface = new int[w * w], capTop = new int[w * w], jitter = new int[w * w];
 		boolean[] inside = new boolean[w * w];
+		boolean srm = ModList.get().isLoaded("snowrealmagic");
 		int targetTop = (hc + 1) * DriftMath.LPB;
 		BlockPos.MutableBlockPos cap = new BlockPos.MutableBlockPos();
 		int maxFill = plan.shape == Shape.MOUND ? plan.rise * DriftMath.LPB : DriftMath.LPB;
@@ -368,19 +382,32 @@ public class SnowDriftFeature extends Feature<NoneFeatureConfiguration> {
 				}
 				int[] col = DriftMath.column(plan.shape.kind, groundTop, target, maxFill, layers, c.skyOpen ? c.diggable : 0);
 				floor[i] = col[0];
-				surface[i] = col[1];
+				// at most a 1-block rise over the column's own ground (CS-112); a mound keeps its 1 or 2 blocks
+				capTop[i] = groundTop + DriftMath.LPB + (plan.shape == Shape.MOUND ? plan.rise * DriftMath.LPB : 0);
+				// an undug column holding a small plant keeps fewer than 4 layers (CS-99)
+				if (srm && col[0] >= groundTop) {
+					BlockState first = level.getBlockState(cap.set(cx + dx, c.ground + 1, cz + dz));
+					if (isPlant(first) && !first.is(Blocks.SNOW) && !(first.getBlock() instanceof DoublePlantBlock) && SrmCells.canHold(first)) {
+						capTop[i] = Math.min(capTop[i], groundTop + DriftMath.PLANT_MAX);
+					}
+				}
 				// a log, leaves or a solid block above the ground stops the column (the writer below): smooth against
 				// the height the column really gets, so its neighbors stay within a block of it (biomes #23)
-				for (int y = c.ground + 1; y * DriftMath.LPB < surface[i]; y++) {
+				for (int y = c.ground + 1; y * DriftMath.LPB < Math.min(col[1], capTop[i]); y++) {
 					BlockState s = level.getBlockState(cap.set(cx + dx, y, cz + dz));
 					if (!s.isAir() && !isPlant(s)) {
-						surface[i] = y * DriftMath.LPB;
+						capTop[i] = Math.min(capTop[i], y * DriftMath.LPB);
 						break;
 					}
 				}
+				surface[i] = Math.min(col[1], capTop[i]);
+				// near the rim and on top the layer counts vary like snow biome snow (CS-98): 1 either way, 2 on piles
+				// of a block or more
+				jitter[i] = r.nextInt(3) - 1 + (layers >= DriftMath.LPB ? r.nextInt(3) - 1 : 0);
 				inside[i] = true;
 			}
 		}
+		DriftMath.vary(surface, floor, capTop, inside, jitter);
 		// until no column changes (a cap can pass back along a row; 4 passes left walls, run r1206cs5 CWG-13)
 		DriftMath.smooth(surface, inside, w, w * w);
 
@@ -388,7 +415,6 @@ public class SnowDriftFeature extends Feature<NoneFeatureConfiguration> {
 		BlockState full = Blocks.SNOW.defaultBlockState().setValue(SnowLayerBlock.LAYERS, 8);
 		BlockState cryosol = block("immersive_weathering:cryosol");
 		BlockState permafrost = block("immersive_weathering:permafrost");
-		boolean srm = ModList.get().isLoaded("snowrealmagic");
 		BlockPos.MutableBlockPos m = new BlockPos.MutableBlockPos();
 		int placed = 0, deepest = -1, deepestPile = 0;
 		for (int dz = -reach; dz <= reach; dz++) {
@@ -415,9 +441,10 @@ public class SnowDriftFeature extends Feature<NoneFeatureConfiguration> {
 					if (y > ground) {
 						if (!old.isAir() && !isPlant(old)) break; // a log, leaves or a solid block stops the column
 						if (isPlant(old) && !old.is(Blocks.SNOW)) {
-							if (y == ground + 1 && !dug && srm && SrmCells.hold(level, m, old, cell)) {
-								written = y * DriftMath.LPB + cell;
-								continue;
+							if (y == ground + 1 && !dug && srm && SrmCells.hold(level, m, old, Math.min(cell, DriftMath.PLANT_MAX))) {
+								// the plant's cell ends the column (CS-99: fewer than 4 layers)
+								written = y * DriftMath.LPB + Math.min(cell, DriftMath.PLANT_MAX);
+								break;
 							}
 							clearOtherHalf(level, m, old);
 						}
