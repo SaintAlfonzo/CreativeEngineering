@@ -505,7 +505,7 @@ reject Unknown or incomplete command|Incorrect argument for command|That positio
 ## CSW-78 | Level effects event-driven: milk-proof; back after /effect clear; off in creative, back in survival at once; /effect give freezing sets the body
 @group A
 @commands X=17.5 (cold), noon: bot c78 bare until Cold; drink milk; `effect clear`, wait 65 s; `gamemode creative`, then `survival`; `effect give c78 creativeelements:freezing 30`, read Body, wait 35 s
-@pass `creativeelements:cold` in the effects after the wait, after the milk, after clear plus 65 s and right after survival (4 lines or more); Body in freezing right after the give (about 5.0). LOOK: the line right after `gamemode creative` has no level effect; the last line (35 s after the give): the writeup says the effect stays past 30 s, but a body at 5.0 in a 17.5 place drifts back to cold in about 8 s, so cold there is expected (see the report); the 5 s swap cooldown and rejoin are not driven (bots relog without the client path)
+@pass `creativeelements:cold` in the effects after the wait, after the milk, after clear plus 65 s and right after survival (5 lines: wait, milk, clear + 65 s, survival, after35); Body in freezing right after the give (about 5.0). LOOK: the line right after `gamemode creative` has no level effect; the last line (35 s after the give): the writeup says the effect stays past 30 s, but a body at 5.0 in a 17.5 place drifts back to cold in about 8 s, so cold there is expected (see the report); the 5 s swap cooldown and rejoin are not driven (bots relog without the client path)
 @fails TempEffects (5 s cooldown, join/respawn/gamemode hooks, minute safety check), EffectRules.swap (temperature #52); no cold after the milk = level effect not curative-proof
 @absent creativeelements:freezing creativeelements:cold (level effects registered after the last /dumpall)
 @from CSW-78
@@ -557,7 +557,7 @@ sleep 1
 waitlog verb=tickwarp end=done ticks=700 300
 > say CSW78 after35
 > cdevtest player c78
-count name=c78 effects=\S*creativeelements:cold: >= 4
+count name=c78 effects=\S*creativeelements:cold: >= 5
 expect Body [0-9]\.\d freezing \|
 look CSW-78: line after CSW78 creative has no creativeelements level effect; line after CSW78 after35 (cold or freezing; writeup vs drift)
 > pbot remove c78
@@ -586,7 +586,7 @@ shell python3 "$INST/tools/scratch_query/qrun.py" toml config/creativeelements-c
 > cdevreload elements
 waitlog \[cdevreload\] elements: 30
 > cdevtest tag item creativeelements:food/spicy
-capture FS verb=tag kind=item tag=creativeelements:food/spicy n=[1-9]\d* ids=([^,\s]+)
+capture FS verb=tag kind=item tag=creativeelements:food/spicy n=[1-9]\d* ids=(?:\S*,)?(farmersrespite:blazing_chili)
 > fill 18560 62 17000 18575 62 17015 minecraft:stone
 > fill 18560 63 17000 18575 70 17015 minecraft:air
 > pbot spawn c80 18562.5 63 17002.5 minecraft:overworld survival
@@ -666,6 +666,10 @@ waitlog \[cdevreload\] elements: 30
 > pbot spawn c83b 18665.5 62 17010.5 minecraft:overworld survival
 > pbot spawn c83c 18671.5 62 17010.5 minecraft:overworld survival
 sleep 4
+> say CSW83 inwater a b c
+> data get entity c83a ForgeData."creativeelements:wetness"
+> data get entity c83b ForgeData."creativeelements:wetness"
+> data get entity c83c ForgeData."creativeelements:wetness"
 > clear c83a
 > clear c83b
 > clear c83c
@@ -689,8 +693,8 @@ waitlog verb=tickwarp end=done ticks=400 300
 > data get entity c83a ForgeData."creativeelements:world_temperature"
 > data get entity c83b ForgeData."creativeelements:world_temperature"
 > data get entity c83c ForgeData."creativeelements:world_temperature"
-count (c83a|c83b|c83c) has the following entity data: -?\d+(\.\d+)?d$ == 9
-look CSW-83: wet values above 0; dry20: b about a, c lowest; surroundings: a < b < c
+count (c83a|c83b|c83c) has the following entity data: -?\d+(\.\d+)?d$ >= 8
+look CSW-83: inwater wet values above 0 for all three (a missing wetness line = 0, dried); later reads: c may be missing (dried to 0, counts as lowest); dry20: b about a, c lowest; surroundings: a < b < c
 > pbot remove c83a
 > pbot remove c83b
 > pbot remove c83c
@@ -947,7 +951,7 @@ waitlog verb=pbot\.useitem bot=c88b end=\S+ 30
 sleep 1
 > cdevtest player c88b
 > data get entity c88b ForgeData."creativeelements:wetness"
-expect verb=inv .*cold_sweat:filled_waterskin\S*creativeelements:water:1b
+expect verb=inv .*cold_sweat:filled_waterskin\S*creativeelements:water\W*:1b
 expect name=c88 effects=\S*frostbittenbackport:freezing:0:
 reject name=c88b effects=\S*frostbittenbackport:freezing
 expect Body 6\d\.\d warm \|
@@ -982,7 +986,7 @@ waitlog \[cdevreload\] elements: 30
 > fill 18944 63 17000 18959 70 17015 minecraft:air
 > fill 18945 63 17001 18955 66 17007 minecraft:stone hollow
 > summon minecraft:stray 18947.5 63 17004.5 {NoAI:1b,PersistenceRequired:1b,CustomName:'"c92s"'}
-> summon minecraft:snow_golem 18950.5 63 17004.5 {NoAI:1b,PersistenceRequired:1b,CustomName:'"c92g"'}
+> summon minecraft:snow_golem 18950.5 63 17004.5 {NoAI:1b,PersistenceRequired:1b,CustomName:'"c92g"',Health:100f,Attributes:[{Name:"generic.max_health",Base:100.0d}]}
 > summon frostbittenbackport:frostbitten 18953.5 63 17004.5 {NoAI:1b,PersistenceRequired:1b,CustomName:'"c92f"'}
 > cdevtest tickwarp 400
 waitlog verb=tickwarp end=done ticks=400 300
@@ -1230,7 +1234,7 @@ pace 0.5
 > cdevtest kill 18120 63 17004 minecraft:hoglin n=20 held=minecraft:iron_sword
 > cdevtest kill 18124 63 17004 minecraft:hoglin n=20 held=farmersdelight:iron_knife
 > cdevtest uses nethersdelight:hoglin_hide
-capture HC verb=uses id=(\S+) alone=\S+ serializer=minecraft:crafting_shapeless
+capture HC verb=uses id=(cold_sweat:hoglin_to_leather) alone=\S+ serializer=minecraft:crafting_shapeless
 capture HK verb=uses id=(\S+) alone=\S+ serializer=farmersdelight:cutting
 > cdevtest rdetail {HC}
 > cdevtest rdetail {HK}
@@ -1298,6 +1302,7 @@ reject Unknown or incomplete command|Incorrect argument for command|That positio
 pace 0.5
 > forceload add 19072 17000 19087 17015
 > gamerule doMobSpawning false
+> gamerule naturalRegeneration false
 > fill 19072 62 17000 19087 62 17015 minecraft:stone
 > fill 19072 63 17000 19087 70 17015 minecraft:air
 > cdevtest makes creativeelements:gold_witch_hat
@@ -1329,9 +1334,9 @@ sleep 1
 > cdevtest player c96b
 > cdevtest player c96c
 > cdevtest kill 19084 63 17010 minecraft:witch n=100 held=minecraft:diamond_sword{Enchantments:[{id:'minecraft:looting',lvl:3s}]}
-expect verb=makes id=\S+ result=creativeelements:gold_witch_hat\*1 serializer=minecraft:smithing
-expect verb=makes id=\S+ result=creativeelements:amethyst_witch_hat\*1 serializer=minecraft:smithing
-expect verb=makes id=\S+ result=creativeelements:diamond_witch_hat\*1 serializer=minecraft:smithing
+expect verb=makes id=\S+ result=creativeelements:gold_witch_hat\*1(\{[^}]*\})? serializer=minecraft:smithing
+expect verb=makes id=\S+ result=creativeelements:amethyst_witch_hat\*1(\{[^}]*\})? serializer=minecraft:smithing
+expect verb=makes id=\S+ result=creativeelements:diamond_witch_hat\*1(\{[^}]*\})? serializer=minecraft:smithing
 reject verb=makes id=\S+ result=creativeelements:(gold|amethyst|diamond)_witch_hat\*\d+ serializer=minecraft:crafting
 expect verb=attrs slot=head attribute=minecraft:generic\.armor op=ADDITION amount=2
 expect name=c96a .* health=14(\.0)? max=20
@@ -1344,6 +1349,7 @@ look CSW-96: the witch kill drops line has creativeelements:apprentice_witch_hat
 > kill @e[type=minecraft:item,x=19072,y=60,z=17000,dx=16,dy=12,dz=16]
 > fill 19072 62 17000 19087 70 17015 minecraft:air
 > forceload remove 19072 17000 19087 17015
+> gamerule naturalRegeneration true
 reject Unknown or incomplete command|Incorrect argument for command|That position is not loaded
 
 ## CSW-97 | Pack icicle weapon: IW icicle 3.5 damage, 2 speed, 8 hits break one off a stack; sharp icicle becomes the icicle; Frostbitten hold icicles and ice balls
@@ -1367,6 +1373,7 @@ sleep 4
 > pbot inv c97 set 0 immersive_weathering:icicle 4
 > pbot inv c97 select 0
 > pbot lookat c97 19108.5 64 17004.5
+> data get entity @e[tag=c97t,limit=1] Pos
 > pbot attack c97 @e[tag=c97t,limit=1]
 sleep 1
 > pbot attack c97 @e[tag=c97t,limit=1]
@@ -1723,11 +1730,14 @@ pace 0.5
 > gamerule doMobSpawning false
 > time set midnight
 > forceload add {TX-8} {TZ-8} {TX+8} {TZ+8}
-sleep 3
-> cdevtest natspawn {TX} {TZ} monster calls=5000
+# natspawn needs a bot 24 to 128 blocks from the chunk surface (gotchas.md; r1206cs5: no bot gave nearest_player=none, mobs=0)
+> pbot spawn f15b {TX}.5 100 {TZ}.5 minecraft:overworld creative
+sleep 20
+> cdevtest natspawn {TX} {TZ} monster calls=20000
 waitlog verb=natspawn done=1 300
 expect verb=natspawn type=frostbittenbackport:parched n=[1-9]
 > kill @e[type=!minecraft:player,x={TX-48},y=-64,z={TZ-48},dx=96,dy=384,dz=96]
+> pbot remove f15b
 > time set noon
 > forceload remove {TX-8} {TZ-8} {TX+8} {TZ+8}
 reject Unknown or incomplete command|Incorrect argument for command|That position is not loaded

@@ -74,7 +74,7 @@ expect verb=uses item=everythingcopper:copper_nugget alone=0 shared=0
 expect verb=makes id=\S+ result=create:copper_nugget\*9 serializer=minecraft:crafting_shape(d|less)
 > cdevtest uses create:copper_nugget
 expect verb=uses id=\S+ alone=true serializer=minecraft:crafting_shape(d|less)
-> cdevtest rdetail veridium
+> cdevtest rdetail veridium_to_5_copper_nugget_by_iecrushing
 expect verb=rdetail id=\S*veridium\S* part=results value=.*create:copper_nugget
 expect verb=rdetail id=\S*veridium\S* serializer=create:compacting .*create:copper_nugget
 > cdevtest tag item forge:nuggets/copper

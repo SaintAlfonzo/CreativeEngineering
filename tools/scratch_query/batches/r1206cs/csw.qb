@@ -1292,10 +1292,10 @@ expect name=c03 .*\bhealth=20\b
 > execute in minecraft:the_nether run forceload remove 0 0 15 15
 reject Unknown or incomplete command|Incorrect argument for command|That position is not loaded
 
-## CSW-39 | Felsic: a full Felsic set keeps Fire Resistance on; in the Nether the drift target never passes comfortable; no heat damage when spicy food makes it burning
+## CSW-39 | Felsic: a full Felsic set no longer gives Fire Resistance (temperature #90); in the Nether the drift target never passes comfortable; no heat damage when spicy food makes it burning
 @group B-nether
 @commands Nether room at 32 100 0; bot c39 in full felsic_gear armor, regeneration off, vulnerable; tickwarp 600; effects, target; eats the first `#creativeelements:food/spicy`; tickwarp 400; health
-@pass `minecraft:fire_resistance` on (ambient); target_temperature 50 or less; after the spicy food the level is burning (or hot) and health stays 20
+@pass the pre-meal effects line has no `minecraft:fire_resistance` (the chili itself grants it afterward); target_temperature 50 or less; after the spicy food the level is burning (or hot) and health stays 20
 @fails Clothing.fullFelsic / felsic clothing rule (EX-13), TempEffects.hurt Felsic block
 @from CSW-39
 pace 0.5
@@ -1332,9 +1332,8 @@ waitlog verb=pbot\.useitem bot=c39 end=\S+ 30
 > cdevtest tickwarp 400
 waitlog verb=tickwarp end=done ticks=400 300
 > cdevtest player c39
-expect name=c39 effects=\S*minecraft:fire_resistance:
+expect name=c39 effects=(?!\S*minecraft:fire_resistance:)\S+
 expect c39 has the following entity data: ([1-4]\d(\.\d+)?|50(\.0+)?)d$
-expect "forge:id": "minecraft:fire_resistance", Ambient: 1b
 expect name=c39 effects=\S*creativeelements:spicy:
 reject name=c39 .*\bhealth=1?\d(\.\d+)? max
 > gamerule naturalRegeneration true
@@ -2016,7 +2015,7 @@ reject Unknown or incomplete command|Incorrect argument for command|That positio
 @commands snowy plains target, mid winter, `gamerule randomTickSpeed 300`, a bot by it; two stone basins 5x5x4 of water at y 120 with an ice top, the second with a lit campfire set into its wall at water level; tickwarp 3600; ice counts in the layer under the top
 @pass basin 1: ice in the layer under the top (above 0); basin 2: fewer than basin 1 near the campfire (LOOK). Ocean ice never growing down: CSW-63 / CSW-08
 @fails Freezing / FreezeRules (water under ice), BlockHeat campfire source; none at all = random ticks not reaching the basin (bot within range)
-@target minecraft:snowy_plains biome
+@target minecraft:frozen_peaks biome
 @from CSW-61
 pace 0.5
 > gamerule doDaylightCycle false
@@ -2035,6 +2034,8 @@ sleep 3
 > fill {TX-10} 121 {TZ-10} {TX+10} 125 {TZ+10} minecraft:air
 > pbot spawn c61 {TX}.5 121 {TZ}.5 minecraft:overworld creative
 > gamerule randomTickSpeed 300
+> elementstemp {TX-6} 119 {TZ-6}
+> elementstemp {TX+6} 119 {TZ+6}
 > cdevtest tickwarp 3600
 waitlog verb=tickwarp end=done ticks=3600 1800
 > gamerule randomTickSpeed 3
@@ -2270,7 +2271,7 @@ reject Unknown or incomplete command|Incorrect argument for command|That positio
 ## CSW-56 | Villagers: snowy village villagers wear leather (no helmets) and take no frost damage; a desert villager moved to the snow is slowed; pillager and witch hurt past +3
 @group B fresh normal world (snowy village, desert)
 @commands (summoned mobs are acclimated to the spawn biome at once, so the pen mobs' acclimation is reset to 0 after the summons: the doc's 'summoned elsewhere') snowy village target, mid winter midnight, `weather thunder`; forceload, a bot in the village, tickwarp 400; `cdevtest entities` of `#zq:villagers` with NBT; an MCA villager summoned in the located desert, first reading, teleported onto a pad in the village; a pillager and a witch summoned on the pad; tickwarp 1200; ActiveEffects, Health
-@pass at least one village villager with `minecraft:leather_boots`, none with a helmet item; village villagers at full health; the moved villager has `minecraft:slowness`; pillager and witch Health below max. LOOK: armor drawn only with MCA (client), breeding stop
+@pass at least one village villager with `minecraft:leather_boots`, none with a helmet item; village villagers at full health; the moved villager has a `creativeelements:` level effect (freezing; temperature #78 replaced slowness); pillager and witch Health below max. LOOK: armor drawn only with MCA (client), breeding stop
 @fails MobTemperature.init villager leather (EX-10), MobRules villager and illager kinds
 @target minecraft:village_snowy structure
 @from CSW-56
@@ -2301,6 +2302,9 @@ waitlog verb=tickwarp end=done ticks=400 300
 sleep 1
 > data modify entity @e[tag=c56p,limit=1] ForgeData."creativeelements:acclimation" set value 0d
 > data modify entity @e[tag=c56w,limit=1] ForgeData."creativeelements:acclimation" set value 0d
+# temperature #80: raiders summoned in a cold biome wear leather (freeze immune): strip it so the frost damage can land
+> data modify entity @e[tag=c56p,limit=1] ArmorItems set value [{},{},{},{}]
+> data modify entity @e[tag=c56w,limit=1] ArmorItems set value [{},{},{},{}]
 > cdevtest tickwarp 1200
 waitlog verb=tickwarp end=done ticks=1200 600
 > cdevtest entities {TX} 80 {TZ} 48 type=#zq:villagers nbt
@@ -2312,7 +2316,7 @@ waitlog verb=tickwarp end=done ticks=1200 600
 > data get entity @e[tag=c56p,limit=1] Health
 > data get entity @e[tag=c56w,limit=1] Health
 count verb=entities type=mca:\S+ .*minecraft:leather_boots >= 1
-expect has the following entity data: \[.*"forge:id": "minecraft:slowness"
+expect has the following entity data: \[.*"forge:id": "creativeelements:(freezing|cold|chilly)"
 expect Pillager has the following entity data: (1?\d\.\d+|\d+)f$
 expect Witch has the following entity data: (1?\d\.\d+|1?\d)f$
 reject Pillager has the following entity data: 24\.0f$
@@ -2328,7 +2332,7 @@ reject Unknown or incomplete command|Incorrect argument for command|That positio
 ## CSW-57 | Undead: a frozen skeleton turns into a stray; a zombie at burning heat turns into a husk; a frozen zombie stays a zombie
 @group B fresh normal world (snowy plains, desert)
 @commands (gamerule is mobGriefing; summoned mobs take the spawn biome's acclimation, reset to 0 after the summons) snowy plains target, mid winter midnight, `weather thunder` (blizzard): a skeleton and a zombie on a pad at y 140 (movement speed 0), a bot nearby, tickwarp 200 ActiveEffects, tickwarp 800; located desert at noon: a zombie on a pad beside a 3x3 lava pool fenced off with glass, tickwarp 1000; entity types
-@pass skeleton slowed at the first read, then a `minecraft:stray` in the pen and no skeleton; the snow zombie became a `frostbittenbackport:frostbitten` (CS-77, with the jar present; r1206cs6 judge: it did); the desert zombie became a `minecraft:husk`, not on fire. LOOK: stray sound, arrow spread (not driven)
+@pass skeleton has a cold level effect at the first read (read at 2 s: at 10 s freezing it has already converted and lost its tag; temperature #78 replaced slowness), then a `minecraft:stray` in the pen and no skeleton; the snow zombie became a `frostbittenbackport:frostbitten` (CS-77, with the jar present; r1206cs6 judge: it did); the desert zombie became a `minecraft:husk`, not on fire. LOOK: stray sound, arrow spread (not driven)
 @fails MobTemperature conversion (30 s at the level), frostbitten() without Frostbitten Backport, the zombie fire clear
 @target minecraft:snowy_plains biome
 @from CSW-57
@@ -2354,11 +2358,11 @@ sleep 1
 > data modify entity @e[tag=c57z,limit=1] ForgeData."creativeelements:acclimation" set value 0d
 > pbot spawn c57 {TX}.5 141 {TZ+4}.5 minecraft:overworld creative
 > weather thunder 1000000
-> cdevtest tickwarp 200
-waitlog verb=tickwarp end=done ticks=200 120
+> cdevtest tickwarp 40
+waitlog verb=tickwarp end=done ticks=40 60
 > data get entity @e[tag=c57s,limit=1] ActiveEffects
-> cdevtest tickwarp 800
-waitlog verb=tickwarp end=done ticks=800 600
+> cdevtest tickwarp 960
+waitlog verb=tickwarp end=done ticks=960 600
 > cdevtest entities {TX} 141 {TZ} 6
 > weather clear
 > time set noon
@@ -2371,7 +2375,7 @@ waitlog verb=tickwarp end=done ticks=800 600
 > cdevtest tickwarp 1000
 waitlog verb=tickwarp end=done ticks=1000 600
 > cdevtest entities {DE1} 141 {DE3} 6
-expect "forge:id": "minecraft:slowness"
+expect "forge:id": "creativeelements:(freezing|cold|chilly)"
 expect verb=entities type=minecraft:stray
 expect verb=entities type=minecraft:husk
 look CSW-57: first entities line set: a stray and a Frostbitten (the zombie converted), no skeleton; second set: a husk and no zombie, the husk not burning
@@ -2458,6 +2462,11 @@ sleep 3
 sleep 1
 > data modify entity @e[tag=c59s,limit=1] ForgeData."creativeelements:acclimation" set value 0d
 > pbot spawn c59 {DE1-4}.5 147 {DE3+6}.5 minecraft:overworld creative
+# split is a chance a minute (10% hot, 30% burning: 19% in 2 minutes, cold_sweat.md CSW-59): force it for the run
+shell python3 "$INST/tools/scratch_query/qrun.py" toml config/creativeelements-common.toml temperature.mobs splitHot 1.0
+shell python3 "$INST/tools/scratch_query/qrun.py" toml config/creativeelements-common.toml temperature.mobs splitBurning 1.0
+> cdevreload elements
+waitlog \[cdevreload\] elements: 30
 > cdevtest tickwarp 2400
 waitlog verb=tickwarp end=done ticks=2400 900
 > cdevtest entities {DE1-2} 142 {DE3} 5 type=minecraft:slime nbt
@@ -2484,6 +2493,10 @@ reject verb=entities type=minecraft:slime .*Size:3\b
 expect Magma Cube has the following entity data: (1[0-5]|\d)(\.\d+)?f$
 expect Magma Cube has the following entity data: 1\.0f$
 look CSW-59: the split had no death puff (owner), the slime sizes in the nbt lines are below 3
+shell python3 "$INST/tools/scratch_query/qrun.py" toml config/creativeelements-common.toml temperature.mobs splitHot 0.10
+shell python3 "$INST/tools/scratch_query/qrun.py" toml config/creativeelements-common.toml temperature.mobs splitBurning 0.30
+> cdevreload elements
+waitlog \[cdevreload\] elements: 30
 > weather clear
 > kill @e[tag=c59]
 > kill @e[type=minecraft:slime,x={DE1},y=141,z={DE3},distance=..8]

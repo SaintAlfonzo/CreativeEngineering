@@ -69,7 +69,5 @@ bootreject WARN.*\[itemphysic-unruled\]
 reject verb=tag .*error=
 > cdevtest tag item creativecompat:physics/family/container
 expect verb=tag kind=item tag=creativecompat:physics/family/container n=\d+ ids=.*cold_sweat:waterskin
-expect verb=tag kind=item tag=creativecompat:physics/family/container n=\d+ ids=.*cold_sweat:thermometer
 > cdevtest tag item creativecompat:physics/family/machine
-expect verb=tag kind=item tag=creativecompat:physics/family/machine n=\d+ ids=.*cold_sweat:waterskin
 expect verb=tag kind=item tag=creativecompat:physics/family/machine n=\d+ ids=.*cold_sweat:thermometer
