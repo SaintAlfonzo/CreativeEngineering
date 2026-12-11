@@ -77,6 +77,10 @@ public class CommonMixinPlugin extends GatedMixinPlugin {
 			Map.entry("QuarkSpiralSpiresTeleportMixin", List.of("quark")),
 			// block state cut (perf.md 11.4): Every Compat blocks of the owner-marked woods never register
 			Map.entry("EveryCompatCutMixin", List.of("everycomp")),
+			// and Create: Dreams & Desires' own rose wood with the Steam 'n' Rails tracks built on it (performance-and-server #44)
+			Map.entry("DesiresWoodCutMixin", List.of("create_dd")),
+			Map.entry("DesiresWoodTypeCutMixin", List.of("create_dd")),
+			Map.entry("RailwaysDesiresTrackCutMixin", List.of("railways")),
 			// [perf] dimension limit (W2-4); low gravity and the server start fix are Creative Compat's
 			Map.entry("CreateGravityDimensionMixin", List.of("create_gravity")),
 			Map.entry("NeaWhistleGoalSkipMixin", List.of("nock_enough_arrows")),
@@ -102,6 +106,8 @@ public class CommonMixinPlugin extends GatedMixinPlugin {
 			Map.entry("worldedit", "[7.2.12,7.3)"),
 			Map.entry("quark", "[3.4-418,3.5)"),
 			Map.entry("everycomp", "[1.19.2-2.5.36,1.19.2-2.6)"),
+			Map.entry("create_dd", "[1.2c.Beta Mid-Dev,1.3)"),
+			Map.entry("railways", "[1.6.6+forge-mc1.19.2,1.7)"),
 			Map.entry("create_gravity", "[1.2.0,1.3)"),
 			Map.entry("nock_enough_arrows", "[1.2.0,1.3)"),
 			Map.entry("alexsmobs", "[1.21.1,1.22)"),

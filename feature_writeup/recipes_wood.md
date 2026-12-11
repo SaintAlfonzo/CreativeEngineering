@@ -152,7 +152,9 @@ leaves or worldgen, no recipe or loot table outputs their logs, and nothing in t
 sets are merged into oak the same way as river (`removedWoods.rose / rubber / spirit`, 82 ids each): the D&D blocks, Every
 Compat variants, Supplementaries and Supp Squared signs and shelves, plus the Immersive Weathering bark (-> oak bark). Their
 Railways tracks (18 ids, no oak twin) are only hidden and their recipes removed (`global.removedWoodTracks`). Smoked wood stays
-(it has its own recipe, RW-23). Tests RW-28 and SQ-RW-28. TODO `engineering/dreams-and-desires #4`.
+(it has its own recipe, RW-23). Tests RW-28 and SQ-RW-28. TODO `engineering/dreams-and-desires #4`. Rose is cut whole
+since `performance-and-server #44` (perf.md 11.4): its blocks, tracks and the other mods' rose variants never register, so
+`removedWoods.rose` is gone and saves swap them to the same oak twins.
 
 **Finding (scratch run 2026-10-22, SQ-RW-04): river trees almost never generate.** The override works through the
 holder (UA's `trees_river` grew 90 river leaves, 21 oak logs, 0 river logs), but worldgen placed no river tree at three
@@ -261,7 +263,7 @@ None.
 - [ ] **RW-24 Create filling:** oak planks + 125 mB creosote under a spout -> treated wood; spruce planks the same; smoked planks with 100 mB -> treated wood.
 - [ ] **RW-25 IE bottling:** the same three cases in the Bottling Machine; smoked planks with 100 mB works, oak planks with 100 mB does not.
 - [ ] **RW-26 No overlap:** JEI shows smoked planks only in the 100 mB recipes, and the createaddition recipe is gone.
-- [ ] **RW-28 D&D woods gone [game]:** JEI search `rose`, `rubber`, `spirit`: no log, wood, planks, door, Every Compat furniture, sign, track or bark of those woods (rose gold, rose quartz, raw rubber and rubber blocks stay); the item list has no D&D bark. `/give @s create_dd:rose_planks 4` gives 4 oak planks. Startup log: `[removedWoods] 4 woods merged into oak`, no `[item_dict] Missing` line.
+- [ ] **RW-28 D&D woods gone [game]:** JEI search `rose`, `rubber`, `spirit`: no log, wood, planks, door, Every Compat furniture, sign, track or bark of those woods (rose gold, rose quartz, raw rubber and rubber blocks stay); the item list has no D&D bark. `/give @s create_dd:rubber_planks 4` gives 4 oak planks. Startup log: `[removedWoods] 3 woods merged into oak` (rose is cut whole, PF-121), no `[item_dict] Missing` line.
 - [ ] **RW-27 Bark leather:** 4 bark (mixed species, also crimson scales and driftwood bark) + salt in the Pickling Jar -> 1 leather after 2400 ticks; non-bark logs do nothing.
 - [ ] **RW-29 Azalea wood restored [game, after restart]:** JEI search `azalea`: Quark azalea log, wood, planks and
   shapes, door, boat, chest, sign, Every Compat furniture, Lightman's Currency displays, Railways azalea tracks,
