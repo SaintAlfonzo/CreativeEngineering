@@ -163,3 +163,15 @@ shares stay with the Thermometer lines. Row `temperature #53`.
 - a: as built (rec)
 - b: list each family and source by name
 - Answer:
+
+CS-138. **Snow line region and season blend numbers (agent default 2026-12-11, built, unconfirmed).** CS-48 region: the
+"first height snow line" is the lowest y where the coldest season plus height is cold (temperate y128; cold already
+snows at y64, so its region is y48 to y64 with no offset); the region reads the average height offset over it
+(temperate about -3); the "snow season" is the sub-seasons at the climate's coldest value (temperate winter, cold Late
+Autumn to Early Spring), where the region is capped at 25 (cold's top edge, which snows). Region snow uses the time of
+day, so edge sub-seasons snow at night only near the change. CS-49 blend: 3 days centered on each change, nights 1 day
+ahead; temperate and cold only (tropical and dry keep steps). Fluctuation: off, plus or minus 2 over 5 days. All in
+`[temperature.season]`. Rows `temperature #65`, `#66`.
+- a: as built (rec)
+- b: other numbers (name them)
+- Answer:

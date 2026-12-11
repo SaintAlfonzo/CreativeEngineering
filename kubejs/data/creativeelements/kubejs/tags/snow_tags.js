@@ -24,7 +24,8 @@ ServerEvents.tags('worldgen/biome', e => {
 	var b = global.blocks
 	global.tags.add(e, b.t_snow_height_frozen, [b.biome_frozen_peaks, b.biome_jagged_peaks, b.biome_snowy_slopes,
 		b.biome_ice_spikes, b.biome_tl_frozen_cliffs, b.biome_tl_glacial_chasm, b.biome_tl_emerald_peaks,
-		b.biome_tl_scarlet_mountains, b.biome_tl_rocky_mountains, b.biome_tl_ice_marsh])
+		b.biome_tl_scarlet_mountains, b.biome_tl_rocky_mountains])
+	// Terralith ice marsh is cold season type with the cold group's natural height, 3 to 6 layers (CS-119, temperature #63)
 })
 
 // Warm clothing audit (blockrunner #30, SN-10, SN-16, SN-H16; list in plan_cold_sweat_decisions.md CS-43): fur, wool,

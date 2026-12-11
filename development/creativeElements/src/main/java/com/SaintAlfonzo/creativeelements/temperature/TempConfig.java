@@ -30,6 +30,10 @@ public final class TempConfig {
 	private final ForgeConfigSpec.DoubleValue rain, rainFloor, snow, snowFloor, thunderCold, thunderColdFloor, blizzard,
 			blizzardFloor, thunderWarm;
 	private final ForgeConfigSpec.DoubleValue night, flatTicks, timeMinY;
+	/** [temperature.season] (CS-48, CS-49; rows temperature #65, #66). */
+	private final ForgeConfigSpec.BooleanValue snowRegion, fluctuation;
+	private final ForgeConfigSpec.DoubleValue regionY, regionSnowValue, blendDays, nightLeadDays, fluctuationAmplitude,
+			fluctuationDays;
 	private final ForgeConfigSpec.BooleanValue fromSurface;
 	private final ForgeConfigSpec.DoubleValue surfaceDepth, lineY, depthTopY, dipY, dipValue, joinY, warmJoin, coolJoin;
 	private final ForgeConfigSpec.ConfigValue<List<? extends Number>> depthShared;
@@ -131,6 +135,20 @@ public final class TempConfig {
 		night = dbl(b, "night", "Offset around midnight.", d.night, -100, 100);
 		flatTicks = dbl(b, "flatTicks", "Half of the flat stretch around noon and around midnight, in ticks.", d.flatTicks, 0, 6000);
 		timeMinY = dbl(b, "minY", "", d.timeMinY, -64, 2000);
+		b.pop();
+
+		b.comment("Season blend and the snow line region (CS-48, CS-49): temperate and cold biomes only.").push("season");
+		snowRegion = b.comment("Temperate and cold biomes treat regionY up to their first height snow line (the lowest y where",
+				"their coldest season plus height is cold) as one region at its average height offset; in their snow season",
+				"the region is lowered to regionSnowValue, so it snows from about regionY up. false: the height table alone.")
+				.define("snowRegion", d.snowRegion);
+		regionY = dbl(b, "regionY", "Bottom of the region.", d.regionY, -64, 320);
+		regionSnowValue = dbl(b, "regionSnowValue", "Most the region reads in its snow season (cold's top edge snows).", d.regionSnowValue, 0, 100);
+		blendDays = dbl(b, "blendDays", "Days over which a season value moves to the next sub-season's (centered on the change); 0 = one step.", d.blendDays, 0, 100);
+		nightLeadDays = dbl(b, "nightLeadDays", "Nights run this many days ahead in the blend, so they reach the next value earlier.", d.nightLeadDays, 0, 100);
+		fluctuation = b.comment("A regular sine-wave fluctuation of the season value.").define("fluctuation", d.fluctuation);
+		fluctuationAmplitude = dbl(b, "fluctuationAmplitude", "Plus or minus, in points.", d.fluctuationAmplitude, 0, 50);
+		fluctuationDays = dbl(b, "fluctuationDays", "One full wave, in days.", d.fluctuationDays, 0.1, 1000);
 		b.pop();
 
 		b.comment("Underground (2.5).").push("underground");
@@ -303,6 +321,14 @@ public final class TempConfig {
 		p.night = night.get();
 		p.flatTicks = flatTicks.get();
 		p.timeMinY = timeMinY.get();
+		p.snowRegion = snowRegion.get();
+		p.regionY = regionY.get();
+		p.regionSnowValue = regionSnowValue.get();
+		p.blendDays = blendDays.get();
+		p.nightLeadDays = nightLeadDays.get();
+		p.fluctuation = fluctuation.get();
+		p.fluctuationAmplitude = fluctuationAmplitude.get();
+		p.fluctuationDays = fluctuationDays.get();
 		p.fromSurface = fromSurface.get();
 		p.surfaceDepth = surfaceDepth.get();
 		p.lineY = lineY.get();

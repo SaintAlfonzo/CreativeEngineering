@@ -1186,4 +1186,6 @@ agent): armor families and the target calculation, `temperature #54`, `#70`, `#6
 table and its JEI tab, `temperature #55`, `#56`, `#51` built (defaults CS-132 to CS-134). R2 part 3 (sixth agent):
 tooltips with `tooltipStyle` (`#57`), event-driven level effects (`#52`), the effect shown only by the pack's widget
 with its causes (`#53`), Thermoweave names (`#61`), no chameleon (`#62`), silk 6 string -> 2 (`#89`), Spicy and Heat
-Immunity (`#71`) built (defaults CS-135 to CS-137); R2 done. Next: R3 from `temperature #65`.
+Immunity (`#71`) built (defaults CS-135 to CS-137); R2 done. R3 part 1 (seventh agent): snow line region and season
+blend (`#65`, `#66`, `[temperature.season]`, default CS-138), ice marsh to cold (`#63`) built. Next: R3 from
+`temperature #72`.

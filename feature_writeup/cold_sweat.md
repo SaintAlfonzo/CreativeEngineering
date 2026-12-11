@@ -600,6 +600,14 @@ Cold Sweat's Ice Resistance snowflake and vanilla's Fire Resistance flame; no bu
   step into fire during Spicy -> burning damage ("burned up from the inside" on death) about twice a normal fire hit;
   after Spicy ends, fire and lava do no damage until Heat Immunity ends; hovering the food reads "[Spicy 30 s: +... body
   temp, heat burns twice as hard; then Heat Immunity 3 min]". (`temperature #71`, CS-118)
+- [ ] **CSW-81 Snow line region and season blend:** in a plains at y70, `/elementstemp` in Mid Spring -> height
+  about -3 (the region's average), the same at y50 and y120, the height table again above y128; `/time set` to the
+  last day of Late Autumn at night -> snow falls at y64 to y128 while it rains there at noon; in Mid Winter at noon the
+  value is 25 (cold's edge) and it snows from y48 up; over the 3 days around a sub-season change the base moves in
+  steps, not in one jump; `[temperature.season] fluctuation = true` -> the value swings 2 points over 5 days.
+  (`temperature #65`, `#66`, CS-48, CS-49)
+- [ ] **CSW-82 Ice marsh:** Terralith ice marsh -> the Serene Seasons HUD shows the season (not "Frozen"), it rains in
+  summer, and snow builds to 3 to 6 layers in winter (not 12 to 18). (`temperature #63`, CS-119)
 
 ## 9. History
 
