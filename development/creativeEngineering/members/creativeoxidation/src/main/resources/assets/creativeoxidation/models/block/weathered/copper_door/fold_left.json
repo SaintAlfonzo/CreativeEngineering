@@ -1,0 +1,9 @@
+{
+  "parent": "create:block/copper_door/fold_left",
+  "textures": {
+    "0": "creativeoxidation:block/weathered/copper_door_side",
+    "2": "creativeoxidation:block/weathered/copper_door_top",
+    "3": "creativeoxidation:block/weathered/copper_door_bottom",
+    "particle": "creativeoxidation:block/weathered/copper_casing"
+  }
+}

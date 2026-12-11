@@ -20,7 +20,8 @@
     "client.FluidTankRendererMixin",
     "client.FluidValveInstanceMixin",
     "client.FluidValveRendererMixin",
-    "client.PortableStorageInterfaceRendererMixin"
+    "client.PortableStorageInterfaceRendererMixin",
+    "client.SlidingDoorRendererMixin"
   ],
   "injectors": {
     "defaultRequire": 1
