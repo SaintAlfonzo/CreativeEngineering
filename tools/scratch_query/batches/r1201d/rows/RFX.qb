@@ -327,9 +327,9 @@ look the cooked skewer entry shows Flavors ["barbequesdelight:grilled"] (checked
 @pass "Farmer villagers work it like Farmland" green on both soils (Fertile Soil was dark blue); "Placeable ..." lines gray and Display Delight's own placement lines gone; "Ender Dragon drop" gray; "Turns a horse into a zombie horse" dark purple; the Seed Pouch lines gray
 @fails a white line: a role missing from `global.tooltips.col`; Display Delight's lines back: `global.tooltips.stripTooltipKeys` missing (Common's client `_lib/tooltips.js` older than 2026-11-17)
 do {"tooltip_text": "farmersdelight:rich_soil_farmland", "expect": "Farmer villagers"}
-do {"tooltip_text": "farmersdelight:fertile_soil", "expect": "Farmer villagers"}
+do {"tooltip_text": "immersive_weathering:mulch_block", "expect": "Farmer villagers"}
 do {"tooltip_text": "ends_delight:dragon_leg", "expect": "Ender Dragon drop"}
-do {"tooltip": "farmersdelight:fertile_soil"}
+do {"tooltip": "immersive_weathering:mulch_block"}
 shot fertile_soil_hint
 do {"tooltip": "domesticationinnovation:rotten_apple"}
 shot rotten_apple_uncanny

@@ -135,7 +135,7 @@ reject (\[cdevtest\] .*(done=0|error=)|Unknown (item|block|block type|entity)|In
 ## SQ-MG-54 | Salt family melts touching ice and snow; Salt Block by water dissolves and grows nothing; rain, torch and rock salt keep
 @family server/blocks/food
 @group A
-@commands cells in 1-deep holes (y -61) so melt water stays put; `/cdevtest randomtick` on the salt cell only (60 ticks, `nofluids`); rain cells after `weather rain`; `/cdevtest makes vintagedelight:salt_bucket`
+@commands cells in 1-deep holes (y -61) so melt water stays put; `/cdevtest randomtick` on the meltable cell for MG-36, on the salt cell for MG-35 and MG-37 (60 ticks, `nofluids`); rain cells after `weather rain`; `/cdevtest makes vintagedelight:salt_bucket`
 @pass MG-36: ice beside salt bricks, a salt brick stair, a Vintage salt lamp, a Salt Layer and a raw rock salt block is gone, and a snow block beside salt bricks; MG-35: an Evaporator beside water grows a Salt Layer, a Salt Block beside water grows nothing above and is gone; MG-37: a Salt Layer and a Salt Block in rain and a torch-lit Salt Layer stay, raw rock salt beside water and in rain stays; MG-33: no recipe makes a salt bucket
 @fails `SaltBlockTicks` (random ticks switched on for the Vintage family), Salt member `Melting` / `Dissolving` (rain off: `SaltDissolvingInRain`), `SaltLayerRandomTickMixin` (light melt replaced); the evaporator is Vintage's own
 @code development/creativeDelight/src/main/java/com/SaintAlfonzo/creativedelight/salt/SaltBlockTicks.java development/creativeDelight/members/salt/src/main/java/io/github/mortuusars/salt/Melting.java development/creativeDelight/members/salt/src/main/java/io/github/mortuusars/salt/Dissolving.java kubejs/data/creativedelight/kubejs/creativedelight/salt.js
@@ -150,35 +150,37 @@ pace 0.5
 sleep 2
 > fill 58096 -60 52000 58127 -50 52031 minecraft:air
 > fill 58096 -61 52000 58127 -61 52031 minecraft:grass_block
-# MG-36: salt cell at x, the meltable at x+1, both in the ground (y -61); random ticks on the salt cell only
+# MG-36: salt cell at x, the meltable at x+1, both in the ground (y -61); random ticks on the meltable cell only: a
+# salt source's own random tick only schedules a melt tick about 5 s later (Creative Elements Melting, meltTickInterval),
+# the target's random tick rolls meltChance against its 6 neighbors at once
 > setblock 58098 -61 52004 vintagedelight:salt_bricks
 > setblock 58099 -61 52004 minecraft:ice
-> cdevtest randomtick 58098 -61 52004 58098 -61 52004 60 nofluids
+> cdevtest randomtick 58099 -61 52004 58099 -61 52004 60 nofluids
 > execute unless block 58099 -61 52004 minecraft:ice run say W5S MG36BRICK
 expect \] W5S MG36BRICK$
 > setblock 58102 -61 52004 vintagedelight:salt_brick_stairs
 > setblock 58103 -61 52004 minecraft:ice
-> cdevtest randomtick 58102 -61 52004 58102 -61 52004 60 nofluids
+> cdevtest randomtick 58103 -61 52004 58103 -61 52004 60 nofluids
 > execute unless block 58103 -61 52004 minecraft:ice run say W5S MG36STAIR
 expect \] W5S MG36STAIR$
 > setblock 58106 -61 52004 vintagedelight:salt_lamp_red
 > setblock 58107 -61 52004 minecraft:ice
-> cdevtest randomtick 58106 -61 52004 58106 -61 52004 60 nofluids
+> cdevtest randomtick 58107 -61 52004 58107 -61 52004 60 nofluids
 > execute unless block 58107 -61 52004 minecraft:ice run say W5S MG36LAMP
 expect \] W5S MG36LAMP$
 > setblock 58110 -61 52004 vintagedelight:salt[layers=1]
 > setblock 58111 -61 52004 minecraft:ice
-> cdevtest randomtick 58110 -61 52004 58110 -61 52004 60 nofluids
+> cdevtest randomtick 58111 -61 52004 58111 -61 52004 60 nofluids
 > execute unless block 58111 -61 52004 minecraft:ice run say W5S MG36LAYER
 expect \] W5S MG36LAYER$
 > setblock 58114 -61 52004 salt:raw_rock_salt_block
 > setblock 58115 -61 52004 minecraft:ice
-> cdevtest randomtick 58114 -61 52004 58114 -61 52004 60 nofluids
+> cdevtest randomtick 58115 -61 52004 58115 -61 52004 60 nofluids
 > execute unless block 58115 -61 52004 minecraft:ice run say W5S MG36ROCK
 expect \] W5S MG36ROCK$
 > setblock 58118 -61 52004 vintagedelight:salt_bricks
 > setblock 58119 -61 52004 minecraft:snow_block
-> cdevtest randomtick 58118 -61 52004 58118 -61 52004 60 nofluids
+> cdevtest randomtick 58119 -61 52004 58119 -61 52004 60 nofluids
 > execute unless block 58119 -61 52004 minecraft:snow_block run say W5S MG36SNOW
 expect \] W5S MG36SNOW$
 # MG-35: Evaporator beside water grows a layer; Salt Block beside water grows nothing and dissolves

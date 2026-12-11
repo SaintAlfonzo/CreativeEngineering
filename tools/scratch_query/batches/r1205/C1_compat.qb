@@ -232,7 +232,7 @@ look the arc furnace recycling row of the iron rod gives iron (no air / empty ou
 @feature item_merges
 @group client
 @commands tooltips of Vinery cider, apple juice, the three cider items; JEI: the cider fluids, green tea fluid, Pebble / Rocky Dirt, froststone, salt, Evaporator, Salt Layer, hamimelon / cantaloupe, cantaloupe slice uses, fish and chips; purged items (banana, coffee berries, diced potatoes, Caesar salad)
-@pass MG-13: "Hard Cider", tooltip "Apple Wine and Hard Cider"; MG-16 / MG-17: all "Apple Cider" with "Absorption (1:00)", "(1:30)", "Absorption II (0:30)" in blue; MG-20: green tea fluid effect line; MG-14: Pebble Dirt and Rocky Dirt recipes as listed, one Rocky Dirt; MG-21: froststone 10 from 2 packed ice + 2 stone, no "Permafrost"; MG-29 / MG-30 / MG-38: one salt item, one Salt Block, no Salt Bucket, 9 dust <-> block, Evaporator page and rows as listed; MG-39 / MG-43: Cantaloupe set, no Hamimelon Slice or second popsicle, slice accepted by all its uses; MG-48: one Fish and Chips, `/give` Cod 'n' Chips turns into it, eating returns a bowl; SWP-02: purged items hidden
+@pass MG-13: "Hard Cider", tooltip "Apple Wine and Hard Cider"; MG-16 / MG-17: all "Apple Cider" with "Absorption (1:00)", "(1:30)", "Absorption II (0:30)" in blue; MG-20: green tea fluid effect line; MG-14: Pebble Dirt and Rocky Dirt recipes as listed, one Rocky Dirt; MG-21: froststone 10 from 2 packed ice + 2 stone, no "Permafrost" on a Froststone block (a "permafrost" search finds Immersive Weathering's permafrost, the world's only one: item_merges.md 2.7); MG-29 / MG-30 / MG-38: one salt item, one Salt Block, no Salt Bucket, 9 dust <-> block, Evaporator page and rows as listed; MG-39 / MG-43: Cantaloupe set, no Hamimelon Slice or second popsicle, slice accepted by all its uses; MG-48: one Fish and Chips, `/give` Cod 'n' Chips turns into it, eating returns a bowl; SWP-02: purged items hidden
 @fails the merge scripts and swaps (Creative Common swap lists), tooltip fluid hook
 @sources feature_writeup/item_merges.md
 @code development/creativeCommon/src/main development/creativeDelight/src/main
@@ -244,7 +244,7 @@ do {"tooltip_text": "vinery:apple_juice"}
 do {"jei_search": "hamimelon"}
 do {"jei_search": "cantaloupe"}
 do {"jei_search": "froststone"}
-do {"jei_search": "permafrost", "expect": "n 0"}
+do {"jei_search": "permafrost", "expect": "n [1-9]"}
 do {"jei_search": "salt"}
 do {"jei_search": "salt bucket", "expect": "n 0"}
 do {"jei_search": "fish and chips", "expect": "n 1 "}

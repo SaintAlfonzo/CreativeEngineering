@@ -154,10 +154,14 @@ pace 0
 pace 0.3
 > pbot useitem b32h main
 > elbq line b32h
-sleep 1.2
-> elbq b32m
-> elbq line b32m
+# Shocked from a line lasts wireSeconds (2 s): both status reads in one tick about 1.2 s after the casts (the HV read
+# at 2.4 s in r1210pb4 came after the effect ended)
+sleep 0.9
+pace 0
 > elbq b32h
+> elbq b32m
+pace 0.3
+> elbq line b32m
 > elbq line b32h
 > pbot inv b32m get
 > pbot inv b32h get
