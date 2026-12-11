@@ -1883,8 +1883,10 @@ potato no longer off in a jungle, grapes on the family chain).
   Wet" / "Offseason: Winter, Arid"; `mid_summer` green, `mid_winter` red; an oak sapling shows no season lines.
   Speed (scratch, optional): 20 rubberwood saplings, `randomTickSpeed` 100, `mid_winter` vs `mid_summer`: winter grows
   fewer trees in the same time.
-- [ ] **CR-119 Sugar cane wild [game]:** new chunks along a frozen river and a snowy beach -> no wild sugar cane; along
-  a plains river and a warm beach -> cane as before.
+- [ ] **CR-119 Sugar cane wild [game]:** new chunks around a frozen river, a snowy beach, a river and a beach -> every
+  wild sugar cane stands in a river, beach, gravel beach or warm river (never a frozen river or snowy beach), and there
+  is some. Read the biome under each cane, not a count per square: the patch is 1 in 6 chunks, spreads 4 blocks past
+  its biome and needs a water edge at sea level, so one square can hold none (2026-12-11, `wild-crops #19`).
 - [ ] **CR-97 Reload [game]:** move `minecraft:wheat` from temperate to cold in crop_seasons.json, `/reload`: wheat seeds
   tooltip and WTHIT change to the cold lines without a restart. Put it back, `/reload`.
 

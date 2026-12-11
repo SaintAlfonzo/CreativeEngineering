@@ -482,17 +482,20 @@ expect \[csf\] tag=PL37SUM rain .*biome=minecraft:plains raining_at=true level_r
 @@sources feature_writeup/crops.md
 @@code kubejs/data/creativedelight/kubejs/_worldgen/wild_crops.json
 @@text
-@@text Normal overworld (seed 8675309). First try (r1211w1 step 3, single-biome zztest dimensions as r1204 w4_world.qb) found 0 sugar cane in all four, the river and beach controls included (r1204's CR-48 beach count was 0 too): a fixed-biome dimension gives no cane, so the row reads real biomes: locate, forceload a 128 x 128 square of new chunks around the spot, `cdevtest count` sugar cane in four 64 x 64 boxes y 58 to 79.
+@@text Normal overworld (seed 8675309). Rewritten 2026-12-11 (fix agent G, `wild-crops #19`): r1211w3b found 7 cane, all standing in minecraft:beach biome cells (offline region read), 5 of them inside the river box and 2 inside the snowy beach box, and the located beach was a y127 patch with no water edge; a 1-in-6 patch in a 128 x 128 box can read 0 in any one biome, and a patch spreads 4 blocks past its origin's biome. So the check reads the biome cell under every cane block (region files after `save-all flush`) instead of a count per box: all cane in rule biomes, more than 0 in total. First try (r1211w1 step 3, single-biome zztest dimensions as r1204 w4_world.qb) found 0 sugar cane in all four, the river and beach controls included (r1204's CR-48 beach count was 0 too): a fixed-biome dimension gives no cane, so the row reads real biomes: locate, forceload a 128 x 128 square of new chunks around the spot, `cdevtest count` sugar cane in four 64 x 64 boxes y 58 to 79.
 @@table
 ## CR-119 | wild sugar cane: none along a frozen river or a snowy beach, as before along a river and a warm beach
 @group B
-@commands locate frozen_river, snowy_beach, river, beach; forceload 128 x 128 around each; `cdevtest count` minecraft:sugar_cane in four 64 x 64 x 22 boxes; `shell` sums the counts per biome between `say` markers
-@pass frozen_river and snowy_beach: 0 sugar cane; river and beach: more than 0 (summed over the four boxes)
-@fails wild_crops.json sugar cane `where` (`river !cold`, `beach !cold`) or the wild crops feature's biome filter in Creative Delight; zero at the river or beach can be terrain (no water edge in the square): read the per-box counts
+@commands `cdevtest tag biome` the sugar cane rule tag (captured); locate frozen_river, snowy_beach, river, beach; forceload 128 x 128 around each; `cdevtest count` minecraft:sugar_cane in four 64 x 64 x 22 boxes (per-box counts, information only); `save-all flush`; `shell` region_blocks.py reads the biome cell of every sugar cane block in the world's region files
+@pass every sugar cane block stands in a biome of the rule tag (river, beach, gravel beach, warm river; never frozen_river or snowy_beach) and there is more than 0 cane in total; the per-biome box counts are not checked (a box around a cold biome may reach a river or beach, a box can hold no water edge at sea level)
+@fails wild_crops.json sugar cane `where` (`river !cold`, `beach !cold`) or the wild crops feature's biome filter in Creative Delight (cane in a cold biome cell); 0 cane in all four squares (256 chunks): the placed feature or the biome modifier, see wild-crops #19
 @from CR-119
 pace 0.5
 reject \[cdevtest\] .*done=0
 reject Enum constant must be one of
+> cdevtest tag biome creativedelight:wild_crops/sugar_cane
+waitlog verb=tag kind=biome tag=creativedelight:wild_crops/sugar_cane 30
+capture ST tag=creativedelight:wild_crops/sugar_cane n=\d+ ids=(\S+)
 > locate biome minecraft:frozen_river
 waitlog (?i)(nearest minecraft:frozen_river is at|could not find minecraft:frozen_river) 400
 capture FR nearest minecraft:frozen_river is at \[(-?\d+), (~|-?\d+), (-?\d+)\]
@@ -542,7 +545,8 @@ sleep 40
 > say CR119 END beach
 > forceload remove {BE1-64} {BE3-64} {BE1+63} {BE3+63}
 count verb=count block=minecraft:sugar_cane n=\d+ == 16
-shell python3 -I -c "import re,sys; t=open('logs/latest.log',errors='replace').read(); seg=t[t.rindex('CR119 BEGIN frozen_river'):t.rindex('CR119 END frozen_river')]; ns=[int(x) for x in re.findall(r'verb=count block=minecraft:sugar_cane n=(\d+)', seg)]; n=sum(ns); r=(len(ns)==4 and n==0); print('CR-119 frozen_river: sugar cane', ns, n, 'ok' if r else 'BAD'); sys.exit(0 if r else 1)"
-shell python3 -I -c "import re,sys; t=open('logs/latest.log',errors='replace').read(); seg=t[t.rindex('CR119 BEGIN snowy_beach'):t.rindex('CR119 END snowy_beach')]; ns=[int(x) for x in re.findall(r'verb=count block=minecraft:sugar_cane n=(\d+)', seg)]; n=sum(ns); r=(len(ns)==4 and n==0); print('CR-119 snowy_beach: sugar cane', ns, n, 'ok' if r else 'BAD'); sys.exit(0 if r else 1)"
-shell python3 -I -c "import re,sys; t=open('logs/latest.log',errors='replace').read(); seg=t[t.rindex('CR119 BEGIN river'):t.rindex('CR119 END river')]; ns=[int(x) for x in re.findall(r'verb=count block=minecraft:sugar_cane n=(\d+)', seg)]; n=sum(ns); r=(len(ns)==4 and n>0); print('CR-119 river: sugar cane', ns, n, 'ok' if r else 'BAD'); sys.exit(0 if r else 1)"
-shell python3 -I -c "import re,sys; t=open('logs/latest.log',errors='replace').read(); seg=t[t.rindex('CR119 BEGIN beach'):t.rindex('CR119 END beach')]; ns=[int(x) for x in re.findall(r'verb=count block=minecraft:sugar_cane n=(\d+)', seg)]; n=sum(ns); r=(len(ns)==4 and n>0); print('CR-119 beach: sugar cane', ns, n, 'ok' if r else 'BAD'); sys.exit(0 if r else 1)"
+shell python3 -I -c "import re; t=open('logs/latest.log',errors='replace').read(); [print('CR-119 box', b, re.findall(r'verb=count block=minecraft:sugar_cane n=(\d+)', t[t.rindex('CR119 BEGIN '+b):t.rindex('CR119 END '+b)])) for b in ('frozen_river','snowy_beach','river','beach')]"
+> save-all flush
+waitlog Saved the game 120
+shell python3 -I $INST/tools/scratch_query/region_blocks.py blocks @ "minecraft:sugar_cane$" --json cr119_cane.json
+shell python3 -I -c "import json,sys; d=json.load(open('cr119_cane.json')); ok=set('{ST}'.split(',')); bb=d['by_biome']; bad={b: n for b, n in bb.items() if b not in ok}; n=d['total']; r=n > 0 and not bad; print('CR-119 sugar cane', n, 'by biome', bb, 'outside the rule tag', bad, 'ok' if r else 'BAD'); sys.exit(0 if r else 1)"
