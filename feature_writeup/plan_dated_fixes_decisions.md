@@ -56,6 +56,26 @@ DF33 to DF35 answered 2026-12-10 (section 4.23 of the plan). Since then, from th
   shelf goes to its Vinery cherry shelf. None of these blocks is placed in `Workspace`. Alt: Vinery cherry for the D&D
   blocks too (DF42's color rule), or D&D smoked for the door (keeps the sliding door); edit `MOD_CUTS` in
   `tools/gen_block_cuts.py` and rerun.
+- **DF46** Two survivor rules for the same woods (`performance-and-server #42`, `#44`, perf.md 11.4). The pack merged
+  rose (until #44), river, rubber and spirit into oak in 2026-10 (`kubejs/startup_scripts/removed/removed_woods.js`,
+  recipes_wood.md 2.6): every id of those woods, Every Compat's included, turns into its oak twin in inventories,
+  recipes and loot. The cut's save swaps do not follow it for Every Compat: DF42 sends the cut Every Compat blocks
+  and the Handcrafted items of DF47 to a kept wood of another color (rose to Vinery cherry, river to Upgrade Aquatic
+  driftwood, rubber to D&D smoked, spirit to Architects Palette twisted), while DF45 sends D&D's own rose blocks to
+  vanilla oak. So a rose chest placed in a save loads as a cherry chest, a rose plank as an oak plank. Built (no
+  change here): that split, by owning mod. Rec: keep it. Every Compat makes no oak copy of its own blocks, and the
+  base mods' oak blocks (Quark chest, Storage Drawers, Handcrafted) have other block entity types, so an oak target
+  empties placed chests and drawers; D&D's plain blocks hold nothing, so oak matches the merge at no cost. Alt A:
+  everything to Vinery cherry (`MOD_CUTS` D&D targets in `tools/gen_block_cuts.py`; Railways has no Vinery cherry
+  track, so tracks stay oak or go to its Biomes O' Plenty cherry track). Alt B: everything to the oak twin (Every Compat to the base mods' oak blocks; chest, drawer and
+  cabinet contents are lost).
+- **DF47** Handcrafted boards of the cut woods still register (`performance-and-server #42`). Every Compat's
+  Handcrafted counter, cupboard, drawer and shelf items register only when their wood's base block is there, so they
+  vanished with the cut; the board item has no such condition, so `everycomp:hc/<wood>_board` stays for dreamwood,
+  livingwood, rubber, spirit, rubberwood, bamboo and river (rose's went with its wood). Built: all five item kinds
+  have a save swap (DF42's kept wood), inert for the boards while they register; the boards stay craftable (river,
+  rubber and spirit boards are already merged into Handcrafted oak by `removed_woods.js`). Rec: keep. Alt: cut the
+  seven boards too (list them as cut ids in `tools/gen_block_cuts.py`; the swap then moves saved boards).
 
 ## For you to do
 

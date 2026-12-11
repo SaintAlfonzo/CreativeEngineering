@@ -1335,6 +1335,13 @@ at registration. Creative Common:
   block in a kept wood (decision DF42). The block kind and its block entity type carry over, so a placed chest or
   drawer keeps its contents. Every Compat's Quark chests, Storage Drawers and Handcrafted sets have block entity types
   of their own, so a vanilla or base-mod target would leave the saved block entity on the wrong block.
+- Handcrafted item-only ids (2026-12-11, decision DF47): Every Compat's counter, cupboard, drawer and shelf items of a
+  wood register only while its base block (`counter_1`, `cupboard_1`, `shelf_1`) does, so they vanish with the cut;
+  the board item has no condition and still registers. The same swap file moves the 35 `everycomp:hc/<wood>_board`,
+  `_counter`, `_cupboard`, `_drawer` and `_shelf` ids of dreamwood, livingwood, rubber, spirit, rubberwood, bamboo
+  and river to the same item in DF42's kept wood (checked against the item dump; never cut ids, so the board swaps
+  stay inert while boards register). Rose's five are in the D&D list below. Survivor rules of the merged woods
+  versus the cut: DF46.
 - Both files come from `tools/gen_block_cuts.py`, which reads the owner marks. The `block_cuts` check in check_all
   fails when they are out of date. Rerun the tool after a mark changes.
 
@@ -1401,7 +1408,7 @@ switch; Creative Common:
 
 Tests:
 - [x] **PF-41 Cut list and swaps headless:** `python3 tools/gen_block_cuts.py --check` (check_all `block_cuts`): 613
-  ids, 351 survivors, outputs current. Every survivor is in the kept rows of the cut list and in the 2026-12 dumps.
+  ids, 351 survivors, outputs current (376 survivors since the 35 Handcrafted item swaps, 2026-12-11). Every survivor is in the kept rows of the cut list and in the 2026-12 dumps.
   Creative Common builds (2026-12-11).
 - [ ] **PF-42 Boot clean:** server boot with the new Creative Common -> the log has `[block cuts] 613 Every Compat
   blocks listed as cut`. No mixin apply error for `EveryCompatCutMixin`, no `[creativecommon]` skip warning for
@@ -1416,10 +1423,14 @@ Tests:
   `[swaps]` lines show the 9 placed ids remapped and no `survivor is not registered`. After a save,
   `block_census.py <copy> <the 9 ids>` finds 0 and the survivors are in chunks 14 5, 4 7, 3 -2 and 13 2. The cherry
   chests and the azalea drawer hold the same items as the rose and cactus chests and the bamboo drawer did: use
-  `/data get block` on the copy before (old jar) and after.
+  `/data get block` on the copy before (old jar) and after. Handcrafted items: with the old jar put
+  `everycomp:hc/botania/dreamwood_counter`, `everycomp:hc/upgrade_aquatic/river_shelf` and
+  `everycomp:hc/quark/bamboo_drawer` in a chest of the copy (`/item replace block`) -> after the new jar the chest
+  holds `everycomp:hc/quark/ancient_counter`, `everycomp:hc/upgrade_aquatic/driftwood_shelf` and
+  `everycomp:hc/quark/azalea_drawer`.
 - [ ] **PF-45 Client look:** on a client of that copy -> the swapped chests, drawers, cabinet and ladders render with
   their textures (no purple-black), the chests open, and JEI lists no Every Compat item of the cut woods (search
-  `rose_`, `dreamwood_`, `river_`).
+  `rose_`, `dreamwood_`, `river_`), except the Handcrafted boards, which still register (DF47).
 - [x] **PF-120 Rose cut list headless:** `python3 tools/gen_block_cuts.py --check` -> "other mods: 28 ids, 28
   survivors", every survivor in the item dumps. A javac harness on the built classes: `BlockCuts` cuts D&D Rose and the
   rose tracks and keeps Smoked, Rubber and Spirit, and the `create_dd:rose_logs` tag is not listed. Creative Common
@@ -1443,7 +1454,9 @@ Tests:
   a player's inventory into oak): a rose plank, rose sliding door, rose track and rose hanging sign. Then load the copy
   with the new jar -> the chest holds
   oak planks, an oak door, an oak track and a Supplementaries oak hanging sign, and the log's `[swaps]` lines name no
-  `survivor is not registered`.
+  `survivor is not registered`. Add `everycomp:hc/create_dd/rose_counter` and `everycomp:hc/create_dd/spirit_shelf`
+  (the latter from the 2026-12-11 Handcrafted swaps): they come back as `everycomp:hc/vinery/cherry_counter` and
+  `everycomp:hc/architects_palette/twisted_shelf`.
 - [ ] **PF-124 Rose state count:** with `[debug.block_state_sync] enabled=true`, sum `logs/cdev_block_state_ranges_server.txt`
   for the old and new Creative Common (PF-43's two boots can serve) -> no `create_dd:*rose*` or
   `railways:track_create_dd_rose*` row; record the drop here (expected about 770 more states than the Every Compat cut
