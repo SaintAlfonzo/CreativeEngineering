@@ -190,8 +190,9 @@ do {"screen": "close"}
 do {"tooltip_text": "creativedelight:canned_beef_stew", "expect": "Servings"}
 > clear @s
 > gamemode survival
-> effect give @s minecraft:hunger 3 100 true
-do {"wait": 80}
+> effect give @s minecraft:hunger 5 255
+do {"wait": 105}
+> effect clear @s
 > item replace entity @s weapon.mainhand with creativedelight:canned_beef_stew
 do {"eat": true}
 do {"tooltip_text": "held", "expect": "Servings"}

@@ -934,7 +934,7 @@ sleep 4
 waitlog verb=tickwarp end=done ticks=6100 900
 > cdevtest use 18820 63 17004 as=c88 face=south
 > cdevtest inv 18820 63 17004
-> pbot inv c88 set 0 cold_sweat:filled_waterskin{Temperature:-20.0d,'creativeelements:water':1b} 1
+> pbot inv c88 set 0 cold_sweat:filled_waterskin{Temperature:-32.5d,'creativeelements:water':1b} 1
 > pbot inv c88 select 0
 > pbot useitem c88 main 40
 waitlog verb=pbot\.useitem bot=c88 end=\S+ 30
@@ -944,7 +944,7 @@ sleep 1
 > effect give c88b creativeelements:warm 30
 sleep 1
 > execute as c88b run elementstemp
-> pbot inv c88b set 0 cold_sweat:filled_waterskin{Temperature:-20.0d,'creativeelements:water':1b} 1
+> pbot inv c88b set 0 cold_sweat:filled_waterskin{Temperature:-32.5d,'creativeelements:water':1b} 1
 > pbot inv c88b select 0
 > pbot useitem c88b main 40
 waitlog verb=pbot\.useitem bot=c88b end=\S+ 30
@@ -1295,7 +1295,7 @@ reject Unknown or incomplete command|Incorrect argument for command|That positio
 ## CSW-96 | Witch hats: four hats, smithing to the master hats, armor 2, 10% and 25% less magic damage; witches drop the apprentice hat with Looting
 @group A
 @commands `cdevtest makes` and `attrs` of the four hats; bots c96a bare, c96b apprentice hat, c96c diamond hat, vulnerable, `effect give minecraft:instant_damage 1 0` (6 magic damage), health; `cdevtest kill` 100 witches with a Looting III sword
-@pass gold, amethyst and diamond hats each have a `minecraft:smithing` recipe and no crafting one; the apprentice hat `generic.armor amount=2`; c96a health 14, c96b about 14.6, c96c 15.5; LOOK: apprentice hats among the witch drops (chance drop), third-person look and tooltips (client), Witch Mobility hats swapped in an old world (not driven)
+@pass gold, amethyst and diamond hats each have a `minecraft:smithing` recipe and no crafting one; the apprentice hat `generic.armor amount=2`; c96a health 14 to 14.5, c96b 14.6 to 15, c96c 15.5 to 16 (6 damage cut 0 / 10 / 25 %, plus about 0.3 of saturation regeneration that `naturalRegeneration false` does not stop; r1211w2b read 14.3 / 14.87 / 15.725); LOOK: apprentice hats among the witch drops (chance drop), third-person look and tooltips (client), Witch Mobility hats swapped in an old world (not driven)
 @fails Creative Elements witch hats (temperature #81: GeckoLib armor items, magic damage cut 10% / 25%), witch_hats.js (smithing, drops, chest loot); 14 everywhere = the damage cut hook not reached for instant damage
 @absent creativeelements:gold_witch_hat creativeelements:amethyst_witch_hat creativeelements:diamond_witch_hat creativeelements:apprentice_witch_hat (registered 2026-12-11, after the last /dumpall)
 @from CSW-96
@@ -1339,9 +1339,9 @@ expect verb=makes id=\S+ result=creativeelements:amethyst_witch_hat\*1(\{[^}]*\}
 expect verb=makes id=\S+ result=creativeelements:diamond_witch_hat\*1(\{[^}]*\})? serializer=minecraft:smithing
 reject verb=makes id=\S+ result=creativeelements:(gold|amethyst|diamond)_witch_hat\*\d+ serializer=minecraft:crafting
 expect verb=attrs slot=head attribute=minecraft:generic\.armor op=ADDITION amount=2
-expect name=c96a .* health=14(\.0)? max=20
-expect name=c96b .* health=14\.[5-7]\d* max=20
-expect name=c96c .* health=15\.[4-6]\d* max=20
+expect name=c96a .* health=14(\.[0-4]\d*)? max=20
+expect name=c96b .* health=(14\.[6-9]|15(\.0)?)\d* max=20
+expect name=c96c .* health=15\.[5-9]\d* max=20
 look CSW-96: the witch kill drops line has creativeelements:apprentice_witch_hat (chance)
 > pbot remove c96a
 > pbot remove c96b

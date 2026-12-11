@@ -492,9 +492,11 @@ do {"wait": 10}
 do {"tooltip_text": "minecraft:enchanted_golden_apple", "expect": "Diversity: 4\\.57"}
 do {"tooltip_text": "creativedelight:canned_enchanted_golden_apple", "expect": "Diversity: 3\\.65"}
 do {"tooltip_text": "create_factory:chocolate_apple", "expect": "Diversity: 2\\.22"}
-> effect give @s minecraft:hunger 60 255
+> effect give @s minecraft:hunger 5 255
+do {"wait": 105}
+> effect clear @s
 > item replace entity @s weapon.mainhand with rusticdelight:stuffed_bell_pepper_red 2
-do [{"wait": 15}, {"eat": true}]
+do {"eat": true}
 > effect clear @s
 do {"tooltip_text": "rusticdelight:stuffed_bell_pepper_green", "expect": "\\(contributes \\d+\\.\\d\\d\\)"}
 shell python3 $INST/tools/scratch_query/qrun.py toml config/solraspberrypie-client.toml foodDictionary uneatenSort '"HIGHEST_DIVERSITY"'

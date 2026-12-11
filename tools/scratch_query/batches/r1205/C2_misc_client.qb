@@ -236,12 +236,16 @@ do {"macro": "clean_shot_end"}
 > effect clear @s
 > tp @s 4068 100 4004
 > gamemode survival
-> effect give @s minecraft:hunger 3 255
-do {"wait": 80}
+> effect give @s minecraft:hunger 5 255
+do {"wait": 105}
+> effect clear @s
 > item replace entity @s hotbar.0 with creativedelight:canned_white_strawberry
 > item replace entity @s hotbar.1 with creativedelight:canned_cactus_flesh
 do {"slot": 0}
 do {"eat": true}
+> effect give @s minecraft:hunger 2 255
+do {"wait": 45}
+> effect clear @s
 do {"slot": 1}
 do {"eat": true}
 do {"wait": 10}
