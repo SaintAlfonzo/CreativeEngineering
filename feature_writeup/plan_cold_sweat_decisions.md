@@ -7,7 +7,7 @@ Answer by id in chat ("CS-34 rec") or after `Answer:`; "rec" takes the recommend
 ruling in the plan and leaves this file. When it is empty it stays, with a note saying so, for reuse by testing and
 fixes. Every recommendation is an agent proposal.
 
-Status 2026-12-11: CS-122 to CS-128 are build defaults of phase R1 and CS-129 to CS-137 of phase R2, CS-138 to CS-142 of phase R3, CS-143 of R4, CS-144 to CS-146, CS-147 to CS-148 and CS-149 to CS-150 of R5, CS-151 to CS-155 of R6, CS-156 to CS-157 of R7 (plan section 12). Status 2026-12-10 (second round): the GUI notes, CS-67 to CS-103 and CS-118, CS-119 were answered and are rulings in
+Status 2026-12-11: CS-122 to CS-128 are build defaults of phase R1 and CS-129 to CS-137 of phase R2, CS-138 to CS-142 of phase R3, CS-143 of R4, CS-144 to CS-146, CS-147 to CS-148 and CS-149 to CS-150 of R5, CS-151 to CS-155 of R6, CS-156 to CS-158 of R7 (plan section 12). Status 2026-12-10 (second round): the GUI notes, CS-67 to CS-103 and CS-118, CS-119 were answered and are rulings in
 plan section 11. Open: CS-121 (waits on a render the owner asked for). CS-120 answered 2026-12-11 (plan 11.4).
 
 Earlier: CS-34 to CS-66, CS-83, CS-104 to CS-117 are rulings in plan sections 9 and 10.
@@ -378,4 +378,17 @@ gives a snow block 1 time in 8 and is used up otherwise (a layer and a snowball 
 `global.NCH.ddFreezing` (Creative Common), recipe in Creative Elements' `snow_recipes.js`. Row `mod-integration #165`.
 - a: as built (rec)
 - b: snowball -> snow block at 1 in 8, dropping D&D's snowball -> layer
+- Answer:
+
+CS-158. **Frozen corpse kit amounts (agent reading of CS-101, 2026-12-11, built, unconfirmed).** Food: 1 to 3 of one
+poor vanilla food (bread 3 in 8, potato 2 in 8, beetroot, dried kelp, apple 1 in 8 each). Torches 2 to 6. Tools: 1 to 5
+distinct kinds (pickaxe, axe, shovel, sword, hoe), each more tool half as likely (1: 52 percent, 5: 3 percent), each
+wood, stone or copper as likely, 10 to 90 percent worn. Wood: the first of dark_oak, mangrove, jungle, acacia, birch,
+cherry, spruce, oak named in the biome id, else spruce; 2 to 6 logs and 1 to 3 saplings. One waterskin at about -6 C
+(the fridge's supercooled water). Offhand: shield 70 percent (copper, iron 15 percent of those), torches 15, food 15;
+a tool in the main hand half the time. Constants in Creative Worldgen `FrozenCorpse`, no config keys. The cold
+equipment table in cold villages, ruins and loot structures is built with `loot-tables #6` (CS-101 "with CS-111's later
+loot update"). Row `corpses #13`.
+- a: as built (rec)
+- b: other amounts, or config keys for them
 - Answer:

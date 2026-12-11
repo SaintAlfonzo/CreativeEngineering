@@ -146,6 +146,12 @@ Tests (live, `tests` tier S C P; headless `tools/test_snow_drifts.sh` checks Dri
   cold equipment (LOOT-14); its look and rising are CMP-53 and CMP-54. Over several corpses, a stray's boots and
   chestplate are iron, leather, chain, copper, wood or a warming clothing piece (fox hat family, goat fur, snowy),
   each in its own slot (CS-100, `corpses #12`).
+- [ ] **CWG-17 Frozen corpse kit:** over several corpses (`corpseOneIn = 1`), before opening -> each holds 1 to 3
+  poor food (mostly bread), 2 to 6 torches, 1 to 5 worn wood, stone or copper tools (mostly 1), logs and saplings of its
+  biome (spruce in snowy plains and taiga; birch in a birch-named biome), one supercooled waterskin (its tooltip says
+  Supercooled), and in the offhand a worn copper shield (an iron shield about 1 in 7) or the torches or food; about
+  half hold a tool in the main hand, shown in the hand. Taking only some items -> it does not rise; emptying it (the
+  cold equipment roll too) -> it rises after the wait (CS-101, CS-158, `corpses #13`).
 
 ## 5. Tests
 
