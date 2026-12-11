@@ -127,7 +127,7 @@ reject (\[cdevtest\] .*(done=0|error=)|Unknown (item|block|block type|entity)|In
 
 ## SQ-VB-45 | Apple press: apple -> mash -> apple juice, honeycomb block -> 4 honeycomb -> honey bottle; either half drops one press and the contents
 @group A
-@commands presses placed by `setblock` (lower half with NBT slots, then the upper half); `/cdevtest tickwarp` 610 and 810; `/cdevtest break` with an axe on a lower and an upper half
+@commands presses placed by `setblock` (lower half with NBT slots, then the upper half; the apple press gets a wine bottle, the honeycomb press a glass bottle, alcohol_part_b.md 7.2); `/cdevtest tickwarp` 610 and 810; `/cdevtest break` with an axe on a lower and an upper half
 @pass VB-08: V08MASH (slot 1 apple_mash, slot 1 four honeycomb after 610 ticks); V08JUICE (slot 3 apple_juice, slot 3 honey_bottle and 3 honeycomb left after 810 more); VB-09: the lower-half break drops `minecraft:apple:3,vinery:wine_press:1`, the upper-half break `minecraft:apple:2,vinery:wine_press:1` (one press each, nothing doubled)
 @fails `ApplePressBlockEntity.tick` (mashing slot 0 -> 1 in `applePressMashingTime` 600, fermenting slot 1 + bottle in slot 2 -> 3 in 800), upstream `apple_mashing/*`, `apple_fermenting/*`; `ApplePressBlock.playerWillDestroy` (pops the press and the lower inventory) against the loot table also dropping one
 @jars creativebrewing
@@ -145,7 +145,7 @@ sleep 2
 > gamerule doTileDrops true
 > setblock 52100 -60 52004 vinery:wine_press[half=lower,facing=north]{Items:[{Slot:0b,id:"minecraft:apple",Count:1b},{Slot:2b,id:"vinery:wine_bottle",Count:1b}]}
 > setblock 52100 -59 52004 vinery:wine_press[half=upper,facing=north]
-> setblock 52110 -60 52004 vinery:wine_press[half=lower,facing=north]{Items:[{Slot:0b,id:"minecraft:honeycomb_block",Count:1b},{Slot:2b,id:"vinery:wine_bottle",Count:1b}]}
+> setblock 52110 -60 52004 vinery:wine_press[half=lower,facing=north]{Items:[{Slot:0b,id:"minecraft:honeycomb_block",Count:1b},{Slot:2b,id:"minecraft:glass_bottle",Count:1b}]}
 > setblock 52110 -59 52004 vinery:wine_press[half=upper,facing=north]
 sleep 1
 > cdevtest tickwarp 610

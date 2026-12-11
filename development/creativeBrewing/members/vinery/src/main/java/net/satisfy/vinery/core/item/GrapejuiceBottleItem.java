@@ -33,15 +33,20 @@ public class GrapejuiceBottleItem extends Item {
             livingEntity.removeEffect(MobEffects.POISON);
         }
 
+        // Port fix (row vinery-port #2): the last drink returns the bottle as the hand's stack, as vanilla's honey
+        // bottle does; adding it to the inventory first put it in the emptied hand slot, which the caller then cleared.
         if (livingEntity instanceof Player player && !player.getAbilities().instabuild) {
             itemStack.shrink(1);
             ItemStack itemStack2 = new ItemStack(ObjectRegistry.WINE_BOTTLE.get());
+            if (itemStack.isEmpty()) {
+                return itemStack2;
+            }
             if (!player.getInventory().add(itemStack2)) {
                 player.drop(itemStack2, false);
             }
         }
 
-        return itemStack.isEmpty() ? ItemStack.EMPTY : itemStack;
+        return itemStack;
     }
 
     public int getUseDuration(ItemStack itemStack) {

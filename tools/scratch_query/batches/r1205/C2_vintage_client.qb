@@ -227,14 +227,15 @@ look the two READ tooltip_text held blocks: potency / effect level one higher in
 ## CQ-WT-05 | Wandering Trader section in the config screen (WT-01)
 @family client/screens/food
 @group client
-@commands the client's `config/creativeloot-common.toml` `[wandering_trader]` keys; Mods list -> Creative Loot -> Config (Create's config screen), shot of the section
-@pass the file has `enabled`, `traderIntervalTicks = 96000`, `commonTrades = 25`, `rareTrades = 5`, `winemakerEnabled`, `winemakerIntervalTicks = 96000`; LOOK: the screen shows a Wandering Trader section with those six keys
+@commands the client's `config/creativeloot-common.toml` `[wandering_trader]` keys and `config/vinery-common.toml` `[trader]` (the Winemaker timer, moved there 2026-10-27, wandering_trader.md); Mods list -> Creative Loot -> Config (Create's config screen), shot of the section
+@pass creativeloot-common.toml has `enabled`, `traderIntervalTicks = 96000`, `commonTrades = 25`, `rareTrades = 5`; vinery-common.toml `[trader]` has `ownSpawner = true`, `ownSpawnerInterval = 96000`; LOOK: the screen shows a Wandering Trader section with the four Creative Loot keys
 @fails a key missing: `LootConfig` (the section moved from Creative Engineering to Creative Loot); no config button: Creative Loot registers no config screen factory
 @jars creativeloot
-@code development/creativeLoot/src/main/java/com/SaintAlfonzo/creativeloot/LootConfig.java
+@code development/creativeLoot/src/main/java/com/SaintAlfonzo/creativeloot/LootConfig.java development/creativeBrewing/members/vinery/src/main/java/net/satisfy/vinery/forge/WinemakerSpawner.java
 @from WT-01
-shell grep -nE "^\[wandering_trader\]|^\s*(enabled|traderIntervalTicks|commonTrades|rareTrades|winemakerEnabled|winemakerIntervalTicks) =" config/creativeloot-common.toml
-shell test "$(grep -cE '^\s*(traderIntervalTicks = 96000|commonTrades = 25|rareTrades = 5|winemakerIntervalTicks = 96000)' config/creativeloot-common.toml)" = 4
+shell grep -nE "^\[wandering_trader\]|^\s*(enabled|traderIntervalTicks|commonTrades|rareTrades) =" config/creativeloot-common.toml
+shell test "$(grep -cE '^\s*(traderIntervalTicks = 96000|commonTrades = 25|rareTrades = 5)' config/creativeloot-common.toml)" = 3
+shell test "$(sed -n '/^\[trader\]/,/^\[/p' config/vinery-common.toml | grep -cE '^\s*(ownSpawner = true|ownSpawnerInterval = 96000)')" = 2
 do {"macro": "clean_shot"}
 do {"press": "escape"}
 do {"wait": 5}

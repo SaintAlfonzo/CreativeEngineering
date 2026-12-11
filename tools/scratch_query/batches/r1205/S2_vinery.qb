@@ -80,10 +80,10 @@ expect \] VN05 SAVANNA_OPEN\s*$
 > time set noon
 reject (\[cdevtest\] .*(done=0|error=)|Unknown (item|block|block type|entity)|Incorrect argument for command|Unknown or incomplete command|That position is not loaded|No player was found)
 
-## SQ-VN-07 | Grape bush break: nothing at stage 1, one seed at stage 3
+## SQ-VN-07 | Grape bush break: nothing at stage 1, 2 or 3 seeds at stage 3
 @group A
 @commands `vinery:white_grape_bush[age=1]` and `vinery:red_grape_bush[age=3]` on grass (two kinds, so the seed lines tell apart); `/cdevtest break` each
-@pass stage 1 drops no seed; stage 3 drops exactly one `vinery:red_grape_seeds` (VN-16)
+@pass stage 1 drops no seed; stage 3 drops 2 or 3 `vinery:red_grape_seeds` (VN-16; upstream loot uniform 2 to 3, kept: owner, 2026-12-10)
 @fails the bush loot table (port data) or `GrapeBushBlock` drops
 @reviewed 2026-12-04
 @from VN-16
@@ -96,7 +96,7 @@ expect verb=break who=\S+ broken=true before="?vinery:white_grape_bush
 reject verb=break drops=.*vinery:white_grape_seeds
 > setblock 60106 -60 52068 vinery:red_grape_bush[age=3]
 > cdevtest break 60106 -60 52068
-expect verb=break drops=.*vinery:red_grape_seeds:1\b
+expect verb=break drops=.*vinery:red_grape_seeds:[23]\b
 reject (\[cdevtest\] .*(done=0|error=)|Unknown (item|block|block type|entity)|Incorrect argument for command|Unknown or incomplete command|That position is not loaded|No player was found)
 
 ## SQ-VN-08 | Shears sterilize a jungle grape vine: no ripening, no spread; shears again resume it

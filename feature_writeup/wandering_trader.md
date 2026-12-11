@@ -223,9 +223,9 @@ weight, then the per-category gap check. Regenerate after any stock change: `/du
 
 ## 7. In-game test suite
 
-- [ ] **WT-01 config:** Create's config screen for Creative Engineering -> a Wandering Trader section with
-  `enabled`, `traderIntervalTicks` 96000, `commonTrades` 25, `rareTrades` 5, `winemakerEnabled`,
-  `winemakerIntervalTicks` 96000.
+- [ ] **WT-01 config:** Create's config screen for Creative Loot -> a Wandering Trader section with
+  `enabled`, `traderIntervalTicks` 96000, `commonTrades` 25, `rareTrades` 5; the Winemaker timer is
+  `config/vinery-common.toml` `[trader]` `ownSpawner` true, `ownSpawnerInterval` 96000 (moved 2026-10-27).
 - [ ] **WT-02 offer count:** summon a trader, open it -> 31 offers: the Pathfinder's Quill first, 25 common, 5 rare.
 - [ ] **WT-03 no repeats:** in WT-02's list -> no rare item twice; common items repeat only for Wares agreements.
 - [ ] **WT-04 rare count live:** set `rareTrades` to 2, summon a new trader -> 28 offers. Set it back to 5.
