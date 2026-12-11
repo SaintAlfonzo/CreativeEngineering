@@ -1212,4 +1212,10 @@ variants, the ice band surface rule, and a jar-own biome source placing `frostbi
 TerraBlender, all behind one config key off by default in the pack; no in-game ice cave test by CS-93), then R7. R6 part 3
 (thirteenth agent): `creative-split #8` built (large icicles, the 21 ice cave ore placements, the band rule as a
 feature CS-154, placement by extending the overworld's multi-noise source CS-155, `[iceCaves] generate` off in the
-pack; tests FBB-H03, FBB-17); R6 done. Next: R7.
+pack; tests FBB-H03, FBB-17); R6 done. R7 part 1 (thirteenth agent): `mod-integration #161` built (ice ball recipe
+from snowballs, it took snow layers; the hand-broken layer already dropped nothing, so SRM-38 and SRM-36 text only).
+`mod-integration #165` waits on a Creative Common helper (`global.NCH` has no D&D freezing recipe, only `ddSanding`; a
+`ddFreezing` helper is a shared helper edit, announced to the orchestrator first, then a Creative Common rebuild; a fan
+recipe is one item in, so "8 snowballs -> 1 block" becomes a 1/8 chance per item). Next: R7 `biomes #25` with `#27`
+(Creative Worldgen `worldgen/drift/SnowDriftFeature`), then `blockrunner #35`, `#36`, `mod-integration #163`, `#164`,
+`corpses #12`, `#13`, `#165`.
