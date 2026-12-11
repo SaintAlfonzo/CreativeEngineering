@@ -14,6 +14,7 @@ import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.block.Blocks;
 import net.minecraft.world.level.block.state.BlockBehaviour;
 import net.minecraft.world.level.block.state.BlockState;
+import net.minecraftforge.fml.ModList;
 import net.minecraftforge.fml.util.ObfuscationReflectionHelper;
 import net.minecraftforge.registries.ForgeRegistries;
 import org.slf4j.Logger;
@@ -75,7 +76,9 @@ public final class SaltBlockTicks {
 			melters = Set.of();
 		}
 		LOGGER.info("[salt] {} Vintage salt blocks random tick like The Salt's", melters.size());
-		SaltLayerMelt.init(); // salt layer vanish chance, salt dust dispenser (plan_post_scratch_1115 B2, B3)
+		// salt layer vanish chance, salt dust dispenser (plan_post_scratch_1115 B2, B3); Creative Elements' melting, so only
+		// with Elements loaded (CS-37, creative-split #6)
+		if (ModList.get().isLoaded("creativeelements")) SaltLayerMelt.init();
 	}
 
 	private static Set<Block> resolve(String[] ids) {

@@ -4,8 +4,8 @@ import com.SaintAlfonzo.creativecommon.perf.IdleTickRules;
 import com.SaintAlfonzo.creativecompat.block.VineShearing;
 import com.SaintAlfonzo.creativecompat.compat.JarMixing;
 import com.SaintAlfonzo.creativecompat.compat.jei.world.WorldTab;
-import com.SaintAlfonzo.creativeelements.surface.StuckInBlock;
 import com.SaintAlfonzo.creativedelight.CreativeDelight;
+import net.minecraftforge.fml.ModList;
 
 /**
  * What this jar hands to Creative Common, Creative Compat and Creative Elements, so none names it (design_rules.md DR-C7,
@@ -21,7 +21,8 @@ public final class CompatRegistrations {
 	public static void register() {
 		// Hearth and Harvest hops: shears toggle its own sterilized state, and it overrides randomTick
 		VineShearing.keepOwnHandling("com.SaintAlfonzo.creativedelight.hearth.block.HopsVineBlock");
-		StuckInBlock.register("com.SaintAlfonzo.creativedelight.food.PowderedSugarBlock", 0.9);
+		// Creative Elements is optional (CS-37, creative-split #6): its class loads only when it is there
+		if (ModList.get().isLoaded("creativeelements")) ElementsRegistrations.register();
 		JarMixing.addFamilyNamespace(CreativeDelight.MOD_ID);
 		WorldTab.addTool("sample_syringe", CreativeDelight.MOD_ID + ":sample_syringe");
 		// grown treated-stick tomatoes still climb a stick placed above later (+wake_above)
