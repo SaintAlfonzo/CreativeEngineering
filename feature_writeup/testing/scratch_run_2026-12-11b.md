@@ -249,3 +249,51 @@ Snapshot 07:14 in `perf/runs/r1211w2b/jars/` (taken under orch_gradle.lock; serv
   unfrozen below the surface ice; @target -> frozen_peaks), queued in `perf/runs/r1211w2b/rerun2.txt`.
 - 10:12 capture client served (pid 374117, world r1211w2bcap, --xmx 6G, DistantHorizons dropped, every snapshot jar by
   --jar); qclient_list on `perf/runs/r1211w2b/client_list.txt` (17 lines).
+- 11:10 client list done (17 lines, 103 rows, `perf/runs/r1211w2b/client/`); JFR dump `client/client1.jfr`. Judge
+  (scratch-judge): PASS CQ-CSW-88, CQ-CSW-89, CQ-RPI-100; FAIL product CQ-CSW-99 (tooltips read "Potion of
+  Freezing" / "Freezing (0:45)", the writeup says Frost: no rename found in lang or KubeJS; temperature #86);
+  BATCH-FAULT fixed and queued: CSW-71 (`slot_item` value), CSW-75 (`[+5.6 ...]` sign), CQ-CSW-76 (tooltip line
+  prefix); BATCH-FAULT not simple: CQ-CSW-66 (JEI uses screen of the hidden hide timed out), CQ-CSW-96, -97 (captured
+  tooltips show an `[AttributeComponent]` placeholder, no armor or damage line), CQ-POT-11 (aim ray over the pot);
+  old r1205 eat rows (CQ-FO-66, CQ-FDI-06, CQ-CN-01, CQ-CP-06, CQ-RPI-101) BATCH-FAULT: 15-tick hunger drain leaves
+  the bar at 20 after a big meal (the fix is the RP.qb line 222 drain); FAIL not diagnosed: CQ-HH-101, -105, -106,
+  -204, -206, -304, -601, CQ-CSN-01, FF-16, PL-10, CQ-KT-32, CQ-JC-06, CQ-ROLL-12, CQ-FO-70 (lead: fixed coordinates
+  reused in the void capture world). Owner LOOKs (shots in each RES dir's `shots/`): CQ-ELB-45; CSW-72, -74, -79,
+  -90, -91, CQ-CSW-77, -80, -85, FBB-07b, CQ-FBB-15, CQ-CSW-66; CQ-OXD-46, -47, -48X, -51; CQ-OXD-10 to -44 (33 rows);
+  CQ-CR-07, CQ-CORN-02, CQ-ROLL-13, CQ-RPI-07, CQ-CDFL-01, CQ-RPI-102.
+- 11:15 IP-64 on its own client (world copied unpatched from r1211w2bsr s01, cheats off; pid 411609, JFR
+  `client/client_ip64.jfr`): FAIL. Survival without cheats: command block, barrier, creative motor, debug all hidden,
+  spawn eggs 225 listed (right). Creative as a non-operator: creative motor and yuushya/powergrid debug appear, but no
+  minecraft:command_block, barrier or debug_stick. After Open to LAN with Allow Cheats ON (operator) in survival:
+  command_block still n=0 (writeup: they appear and stay). Row fault: loot crate regex wants ftbquests:lootcrate,
+  the listed id is ftbquests:loot_crate_opener. `perf/runs/r1211w2b/client_ip64/`.
+- 11:25 pair server prepped (`perf/runs/r1211w2b/pair`, group B, snapshot jars); pairs in sequence: CQ-CR-112,
+  SQ-TSY-02, r1205/C3_pair.qb (all rows), CQ-IP-64.
+- 11:44 pairs done (`perf/runs/r1211w2b/pair_res_*`): CQ-CR-112 PASS (19 checks, after 2360c7e92, crops #69);
+  SQ-TSY-02 LOOK (the `applied` line before JEI's reload, text in the client log); r1205/C3_pair.qb ran while the
+  machine swapped about 9 GB (orchestrator resource watch 11:38): CQ-VB-54 PASS; CQ-WL-20, CQ-BR-12, CQ-SRM-04,
+  CQ-STL-07, CQ-FX-06 FAIL with "moved too quickly" kicks and missed targets, not judged (likely lag; rerun at
+  `CE_PAIR_XMX=5G` once memory allows); CQ-IP-64 FAIL: deop hides command block, barrier, creative motor, debug
+  (right); op in creative shows create:creative_motor and yuushya/powergrid debug, never minecraft:command_block,
+  barrier or debug_stick (same as IP-64; jei-coverage #39).
+- 11:44 CSW-61 rerun drive r1211w2bsr2 (frozen peaks target).
+- 11:51 CSW-61 rerun BATCH-FAULT again (frozen peaks basin at y119 inside the mountain: `cave`, World 67.5); left
+  per rule 11.
+- 11:55 client rerun (`perf/runs/r1211w2b/client_rerun/`, --xmx 5G): CSW-71, CSW-75, CQ-CSW-76 now LOOK (owner shots).
+- 12:00 perf session r1211w2b closed, report `perf/sessions/r1211w2b/`. New gotchas: natspawn cap and bot range, pair
+  client heap, tooltip placeholders, no-cheats world for operator rows. RUNNER.md released.
+
+### 10.4 Verdicts (latest per id)
+
+| Result | IDs |
+|---|---|
+| PASS | SQ-ELB-43, SQ-NP-06, SQ-CR-119P, CQ-CR-112, CSW-13, -36, -39, -46, -57, -58, -59, -62, -64, -65, -70, -73, -76, -77, -80, -81, -83, -85, -92, -94, -95, -98, -100, FBB-15, -16, -17, SRM-12, CQ-CSW-88, -89, CQ-VB-54, CQ-RPI-100 |
+| FAIL product | IP-65 (6 unruled), SQ-OXD-19 (EC nugget in 2 catalog recipes), IP-64, CQ-IP-64 (op never sees vanilla operator items), FBB-05 (skeleton never freezes), FBB-13 (0 ice crystals), CSW-66 (hoglin swapDrop skipped), CSW-67 (no Warmth or Frigidness shift), CSW-68 (powder snow drift x1.56), CSW-69 (prismarine), CSW-78 (level effect after gamemode survival), CSW-86, -87 (unsure: blended values), CSW-93 (zombie at freezing), CSW-97 (`/give` sharp icicle), SQ-FBB-15b (no Parched spawns), CWG-12, CWG-13 (biomes #23), SRM-36, CQ-CSW-99 (Frost rename) |
+| BATCH-FAULT (second fault, rewrite) | CSW-56, -61, -88, -96, CQ-CSW-66, -96, -97, CQ-POT-11, r1205 eat rows (CQ-FO-66, CQ-FDI-06, CQ-CN-01, CQ-CP-06, CQ-RPI-101) |
+| FAIL not diagnosed (old client rows) | CQ-HH-101, -105, -106, -204, -206, -304, -601, CQ-CSN-01, FF-16, PL-10, CQ-KT-32, CQ-JC-06, CQ-ROLL-12, CQ-FO-70; C3_pair under swap: CQ-WL-20, CQ-BR-12, CQ-SRM-04, CQ-STL-07, CQ-FX-06 |
+| OWNER / LOOK | SRM-26, SQ-TSY-02, CQ-ELB-45, CSW-71, -72, -74, -75, -79, -90, -91, CQ-CSW-76, -77, -80, -85, FBB-07b, CQ-FBB-15, CQ-OXD-10 to -44, -46, -47, -48X, -51, CQ-CR-07, CQ-CORN-02, CQ-ROLL-13, CQ-RPI-07, CQ-CDFL-01, CQ-RPI-102 |
+| INCONCLUSIVE | CSW-82 |
+| Not run | CSW-84, CSW-89 server (`@draft`), CSW-37 (`@draft`); FBB-13 natspawn rerun (long pregen); skipped by brief: none left |
+
+Owner shots: `test_captures/judgement/qrun_r1211_csw_client_res/`, `qrun_r1211_w2b_rows_res/`,
+`qrun_r1211_oxd_new_res/`, `qrun_r1211_CQ-OXD-CAP_res/`.

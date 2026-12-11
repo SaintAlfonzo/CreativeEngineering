@@ -1,12 +1,13 @@
 # Scratch runner claim
 
 One session runs scratch servers or clients at a time (skill `scratch-test`, part B1). Claim this file before
-Updated: 2026-12-11 10:08
+Updated: 2026-12-11 12:00
 State: idle
 Runner: scratch runner subagent (wave 2b) of the orchestrator session "Orchestrating feature builds and scratch tests" (2026-12-11)
 ETA: -
-Phase: client capture launch (perf/runs/r1211w2b/client_list.txt, 17 lines), then IP-64, pairs
-Run: r1211w2bc (wave 2b client capture launch; parent r1211w2b)
+Phase: done
+Run: -
+Previous: r1211w2b finished 2026-12-11 12:00: wave 2b (Cold Sweat scope 5, fix retests, client capture launch, IP-64, pairs): server drive r1211w2bs + reruns r1211w2bsr, r1211w2bsr2; PASS 35, FAIL product 22, BATCH-FAULT 13, LOOK owner about 70; SQ-ELB-43, SQ-NP-06, CQ-CR-112 PASS; IP-65, SQ-OXD-19, IP-64, FBB-05, FBB-13 FAIL; [scratch_run_2026-12-11b.md](scratch_run_2026-12-11b.md) 10
 Previous: r1211w2 stopped 2026-12-11 06:46 (context budget; rest is wave 2b, [scratch_run_2026-12-11b.md](scratch_run_2026-12-11b.md) 9): block cut PF-42 to -44, -121 to -124 PASS after performance-and-server #45 (found and fixed in-run), PF-45 LOOK; server drive r1211w2s + rerun r1211w2sr: PASS SQ-ELB-45, CR-112, WE-37, SQ-CORN-09; FAIL IP-65, SQ-ELB-43, SQ-NP-06; CR-119 INCONCLUSIVE (wild-crops #19); [scratch_run_2026-12-11b.md](scratch_run_2026-12-11b.md) 8
 Previous: r1211w1 finished 2026-12-11 05:08: wave 1 (Creative Oxidation, Yuushya backport, crop and season rows), drives r1211w1 to r1211w1v, capture client, two pairs: PASS 6, FAIL 3 (CR-112, CQ-CR-112: crops #69; YMB-15: mod-integration #166), INCONCLUSIVE 1 (CR-119), BATCH-FAULT deferred 1 (WE-37), LOOK 4 owner; seasoning #37 fix retest PASS; [scratch_run_2026-12-11.md](scratch_run_2026-12-11.md) 8
 Previous: r1210s1 stopped 2026-12-10 17:14 (owner wrap-up), judged and written back 17:20: stalest wave, 60 server ids, 37/39 steps: PASS 50, FAIL 2, BATCH-FAULT 3, LOOK 3 owner, deferred 2 (SQ-PTH-25c, -07; resumable `qrun.py drive resume r1210s1`); [scratch_run_2026-12-10.md](scratch_run_2026-12-10.md) 13

@@ -51,7 +51,7 @@ do [{"slot": 8}, {"use": "block"}, {"wait": 10}]
 do {"screen_info": true, "expect": "SewingScreen"}
 do {"slot_item": 30, "expect": "minecraft:leather_boots"}
 do [{"click_slot": 30}, {"click_slot": 0}, {"click_slot": 31}, {"click_slot": 1}, {"wait": 5}]
-do {"slot_item": 2, "expect": "slot_item 2 empty"}
+do {"slot_item": 2, "expect": "empty"}
 do [{"click_slot": 32}, {"click_slot": 1}, {"wait": 5}]
 do {"slot_item": 1, "expect": "minecraft:white_wool x2"}
 do {"slot_item": 2, "expect": "minecraft:leather_boots x1 nbt"}
@@ -181,13 +181,13 @@ look CSW-74: the five JEI shots against the pass text (owner)
 @from CSW-75
 do {"macro": "clean_shot"}
 do {"tooltip_text": "minecraft:iron_helmet", "expect": "\\[-[\\d.]+\\S* body temp while warmer than -?[\\d.]+\\S*\\]"}
-do {"tooltip_text": "minecraft:leather_boots", "expect": "\\[\\+[\\d.]+\\S* body temp while colder than -?[\\d.]+\\S*\\]"}
+do {"tooltip_text": "minecraft:leather_boots", "expect": "\\[\\+[\\d.]+\\S* body temp while colder than [-+]?[\\d.]+\\S*\\]"}
 do {"tooltip_text": "minecraft:netherite_chestplate", "expect": "\\[[\\d.]+\\S* toward -?[\\d.]+\\S*\\]"}
 do {"tooltip_text": "minecraft:elytra", "expect": "\\[no temperature effect\\]"}
 do {"tooltip_text": "wardrobe:hat_helmet", "expect": "\\[no temperature effect\\]"}
 do {"tooltip_text": "dragonloot:dragon_helmet", "expect": "\\[immune to temperature\\]"}
-do {"tooltip_text": "felsic_gear:felsic_helmet", "expect": "\\[full set: body never colder than -?[\\d.]+\\S*\\]"}
-do {"tooltip_text": "minecraft:white_wool", "expect": "Sewn into armor, per piece: \\[\\+[\\d.]+\\S* body temp while colder than -?[\\d.]+\\S*\\]"}
+do {"tooltip_text": "felsic_gear:felsic_helmet", "expect": "\\[full set: body never colder than [-+]?[\\d.]+\\S*\\]"}
+do {"tooltip_text": "minecraft:white_wool", "expect": "Sewn into armor, per piece: \\[\\+[\\d.]+\\S* body temp while colder than [-+]?[\\d.]+\\S*\\]"}
 do {"tooltip_text": "brewinandchewin:creamy_onion_soup", "expect": "When eaten: \\["}
 do {"tooltip_text": "creativedelight:cherry_smoothie", "expect": "When eaten: \\["}
 do {"tooltip": "minecraft:iron_helmet"}
@@ -207,11 +207,11 @@ look CSW-75: the three tooltip shots read in F with the degree sign (owner)
 @fails kubejs/client_scripts/namechanges.js (global.item.cs_chameleon_*), the spawn egg hide (temperature #62)
 @from CSW-76
 do {"macro": "clean_shot"}
-do {"tooltip_text": "cold_sweat:chameleon_molt", "expect": " 0: Thermoweave Fiber$"}
-do {"tooltip_text": "cold_sweat:chameleon_helmet", "expect": " 0: Thermoweave Helmet$"}
-do {"tooltip_text": "cold_sweat:chameleon_chestplate", "expect": " 0: Thermoweave Chestplate$"}
-do {"tooltip_text": "cold_sweat:chameleon_leggings", "expect": " 0: Thermoweave Leggings$"}
-do {"tooltip_text": "cold_sweat:chameleon_boots", "expect": " 0: Thermoweave Boots$"}
+do {"tooltip_text": "cold_sweat:chameleon_molt", "expect": "\\d: *Thermoweave Fiber *$"}
+do {"tooltip_text": "cold_sweat:chameleon_helmet", "expect": "\\d: *Thermoweave Helmet *$"}
+do {"tooltip_text": "cold_sweat:chameleon_chestplate", "expect": "\\d: *Thermoweave Chestplate *$"}
+do {"tooltip_text": "cold_sweat:chameleon_leggings", "expect": "\\d: *Thermoweave Leggings *$"}
+do {"tooltip_text": "cold_sweat:chameleon_boots", "expect": "\\d: *Thermoweave Boots *$"}
 do {"wait": "jei"}
 do {"screen": "inventory"}
 do {"wait": 10}
