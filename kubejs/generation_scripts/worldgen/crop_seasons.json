@@ -1,18 +1,21 @@
 {
   "_readme": [
     "Crop growing season types. Read by kubejs/data/creativecalendar/kubejs/sereneseasons/cropseasontags.js, which fills the block tags",
-    "creativeworldgen:crop_seasons/<type> (blocks) and the item tags of the same name (items); patcherMod",
+    "creativecalendar:crop_seasons/<type> (blocks) and the item tags of the same name (items); Creative Calendar",
     "seasons/CropSeasons reads them for growth, the planting-item tooltip and WTHIT. Edit, then /reload.",
     "Reference and owner spec: feature_writeup/crops.md 2.12.1; check with python3 tools/crop_season_audit.py.",
     "",
     "Each season is fertile (growth +25 %), neutral (normal) or off (growth -25 %), from the biome's own calendar:",
-    "spring/summer/autumn/winter in temperate and cold biomes, wet/dry in tropical, dry and arid ones.",
+    "spring/summer/autumn/winter in temperate and cold biomes (frozen ones: winter all year), wet/dry in tropical and dry",
+    "ones; arid and fungal (mushroom) biomes have one column all year. Ruled 2026-12-10 (DF33, crops #66).",
     "",
-    "  temperate     spring fertile, summer and autumn neutral, winter off; wet neutral, dry off.",
-    "  cold          winter fertile, spring and autumn neutral, summer off; wet and dry off.",
-    "  warm_dry      summer fertile, spring and autumn neutral, winter off; dry fertile, wet neutral.",
-    "  warm_wet      summer fertile, spring and autumn neutral, winter off; wet fertile, dry neutral.",
-    "  autumn_fruit  autumn fertile, spring and summer neutral, winter off; wet neutral, dry off (Vinery apple trees).",
+    "  temperate     spring fertile, summer and autumn neutral, winter off; wet and dry neutral; arid off; fungal neutral.",
+    "  cold          winter fertile, spring and autumn neutral, summer off; wet and dry off; arid off; fungal neutral.",
+    "  warm_dry      summer fertile, spring and autumn neutral, winter off; dry fertile, wet neutral; arid neutral.",
+    "  warm_wet      summer fertile, spring and autumn neutral, winter off; wet fertile, dry neutral; arid off.",
+    "  autumn_fruit  autumn fertile, spring and summer neutral, winter off; otherwise as temperate.",
+    "  desert        arid fertile; summer and the dry season of dry biomes neutral; every other season off, tropical",
+    "                (wet) biomes off all year. Cactus.",
     "  grass         winter off, every other season neutral, wet and dry neutral. Grass spread runs no crop-grow event:",
     "                Creative Calendar hooks vanilla grass-block spread and Immersive Weathering growths that place the",
     "                owner's own type (grass sprouting, growing tall, ferns growing large); off skips the same share.",
@@ -20,59 +23,60 @@
     "                grasses, Vinery grass slab, Vintage lush grass) are hooked on their own random tick.",
     "  nether        fertile in the Nether, off everywhere else.",
     "  end           fertile in the End, off everywhere else.",
-    "  cave          by height, not season: fertile below y 0, off above y 128 (CEConfig [crop_seasons]).",
-    "  mushroom      fertile in mushroom biomes (#forge:is_mushroom), temperate elsewhere.",
-    "  grape_temperate, grape_cold, grape_warm_dry, grape_warm_wet  by biome family, not season: fertile in their own",
-    "                family, offseason in the opposite temperature (cold against warm dry or warm wet), else neutral.",
-    "                Temperate grapes have no opposite. Families: cold, frozen and permanent winter biomes cold; dry and",
-    "                arid warm dry; tropical warm wet; the rest temperate.",
+    "  cave          by height, not season: fertile below y 0, off above y 64 (Calendar config [crop_seasons]).",
+    "  mushroom      fertile in mushroom biomes (#forge:is_mushroom) and fungal ones; winter, frozen and arid off; else neutral.",
+    "  grape_temperate, grape_cold, grape_warm_dry, grape_warm_wet  by biome family, not season, on the chain frozen -",
+    "                cold - temperate - warm (dry, wet) - arid: fertile in their own family, neutral one step away (warm dry",
+    "                and warm wet neighbor each other), off two or more steps away; frozen and arid included, fungal neutral.",
+    "                Families: frozen and permanent winter frozen; cold cold; dry warm dry; tropical warm wet; arid arid;",
+    "                the rest temperate.",
     "  grape         the grape type of the grape the block holds (Vinery grapevine stem and lattice).",
     "  none          seasons never apply (documents the choice; same as unlisted).",
     "",
     "blocks: the block whose growth fires the crop-grow event (what growth reads; the planting item of a block",
     "shows its tooltip automatically). items: extra planting items for the tooltip (saplings of fruit leaves, tree fruits, seeds",
-    "that are not block items). A block or item in two types is an error. Ids that are not registered are skipped."
+    "that are not block items). A block or item in two types is an error. Ids that are not registered are skipped.",
+    "Untyped on purpose: the 17 Floral Enchantment flower bushes (crops #68: no growth speed for a season to change)."
   ],
   "blocks": {
     "temperate": [
-      "minecraft:wheat", "minecraft:carrots", "minecraft:beetroots", "minecraft:pumpkin_stem",
-      "minecraft:attached_pumpkin_stem", "farmersdelight:cabbages", "farmersdelight:onions",
-      "farmersdelight:budding_tomatoes", "farmersdelight:tomatoes", "supplementaries:rope_tomatoes",
-      "supplementaries:stick_tomatoes", "supplementaries:flax", "corn_delight:corn_crop",
-      "delightful:salmonberry_bush", "hearthandharvest:raspberry_bush", "immersiveengineering:hemp", "neapolitan:strawberry_bush",
-      "neapolitan:adzuki_sprouts", "fruitsdelight:cranberry_bush", "fruitsdelight:lemon_tree",
-      "fruitsdelight:orange_leaves", "fruitsdelight:pear_leaves",
-      "fruitsdelight:kiwi_leaves", "veggiesdelight:broccoli_crop", "veggiesdelight:cauliflower_crop",
-      "veggiesdelight:garlic_crop", "veggiesdelight:turnip_crop", "veggiesdelight:zucchini_crop",
-      "vintagedelight:cucumber_crop", "vintagedelight:oat_crop", "vinery:cherry_leaves", "floralench:allium_bush",
-      "floralench:azure_bluet_bush", "floralench:blue_orchid_bush", "floralench:cornflower_bush",
-      "floralench:dandelion_bush", "floralench:lilac_bush", "floralench:lily_of_the_valley_bush",
-      "floralench:orange_tulip_bush", "floralench:oxeye_daisy_bush", "floralench:peony_bush",
-      "floralench:pink_tulip_bush", "floralench:poppy_bush", "floralench:red_tulip_bush", "floralench:rose_bush_bush",
-      "floralench:sunflower_bush", "floralench:white_tulip_bush", "floralench:wither_rose_bush", "minecraft:potatoes"
+      "minecraft:wheat", "minecraft:carrots", "minecraft:beetroots", "farmersdelight:onions",
+      "immersiveengineering:hemp", "neapolitan:strawberry_bush", "neapolitan:adzuki_sprouts",
+      "fruitsdelight:cranberry_bush", "vintagedelight:cucumber_crop", "vinery:cherry_leaves",
+      "upgrade_aquatic:mulberry_vine", "minecraft:bamboo", "farmersrespite:tea_bush", "farmersrespite:small_tea_bush",
+      "fruitsdelight:peach_leaves"
     ],
     "cold": [
-      "minecraft:sweet_berry_bush", "fruitsdelight:blueberry_bush", "fruitsdelight:fig_leaves",
-      "fruitsdelight:hawberry_leaves", "fruitsdelight:persimmon_leaves", "neapolitan:mint",
-      "upgrade_aquatic:mulberry_vine"
+      "fruitsdelight:blueberry_bush", "fruitsdelight:fig_leaves", "fruitsdelight:hawberry_leaves", "neapolitan:mint",
+      "farmersdelight:cabbages", "delightful:salmonberry_bush", "veggiesdelight:broccoli_crop",
+      "veggiesdelight:turnip_crop", "vintagedelight:oat_crop"
     ],
     "warm_dry": [
-      "hearthandharvest:sunflower_stem", "minecraft:cactus", "fruitsdelight:hamimelon_stem", "fruitsdelight:attached_hamimelon_stem",
+      "hearthandharvest:sunflower_stem", "fruitsdelight:hamimelon_stem", "fruitsdelight:attached_hamimelon_stem",
       "rusticdelight:bell_peppers", "rusticdelight:dark_bell_peppers", "rusticdelight:pale_bell_peppers",
-      "rusticdelight:cotton", "rusticdelight:coffee", "farmersrespite:coffee_bush", "farmersrespite:coffee_stem",
-      "farmersrespite:coffee_stem_double", "farmersrespite:coffee_stem_middle", "vintagedelight:peanut_crop",
-      "veggiesdelight:sweet_potato_crop", "the_dirty_stuff:tobacco_seeds", "delightful:cantaloupe_plant",
-      "neapolitan:vanilla_vine"
+      "rusticdelight:coffee", "farmersrespite:coffee_bush", "farmersrespite:coffee_stem",
+      "farmersrespite:coffee_stem_double", "farmersrespite:coffee_stem_middle", "the_dirty_stuff:tobacco_seeds",
+      "delightful:cantaloupe_plant", "farmersdelight:budding_tomatoes", "farmersdelight:tomatoes",
+      "supplementaries:rope_tomatoes", "supplementaries:stick_tomatoes", "fruitsdelight:kiwi_leaves",
+      "veggiesdelight:zucchini_crop", "creativedelight:treated_stick_tomatoes"
     ],
     "warm_wet": [
       "minecraft:melon_stem", "minecraft:attached_melon_stem", "minecraft:cocoa", "minecraft:sugar_cane",
-      "minecraft:bamboo", "farmersdelight:rice", "farmersdelight:rice_panicles", "farmersrespite:tea_bush",
-      "farmersrespite:small_tea_bush", "fruitsdelight:pineapple", "fruitsdelight:lychee_leaves",
-      "fruitsdelight:mango_leaves", "fruitsdelight:peach_leaves", "fruitsdelight:bayberry_leaves",
-      "fruitsdelight:mangosteen_leaves", "fruitsdelight:durian_leaves"
+      "farmersdelight:rice", "farmersdelight:rice_panicles", "fruitsdelight:pineapple", "fruitsdelight:lychee_leaves",
+      "fruitsdelight:mango_leaves", "fruitsdelight:bayberry_leaves", "fruitsdelight:mangosteen_leaves",
+      "fruitsdelight:durian_leaves", "hearthandharvest:raspberry_bush", "fruitsdelight:lemon_tree",
+      "fruitsdelight:orange_leaves", "neapolitan:small_banana_frond", "neapolitan:banana_frond",
+      "neapolitan:large_banana_frond", "myrtrees:rubberwood_sapling"
     ],
     "autumn_fruit": [
-      "vinery:apple_leaves", "fruitsdelight:apple_leaves", "hearthandharvest:hops", "hearthandharvest:hops_vine"
+      "vinery:apple_leaves", "fruitsdelight:apple_leaves", "hearthandharvest:hops", "hearthandharvest:hops_vine",
+      "minecraft:pumpkin_stem", "minecraft:attached_pumpkin_stem", "corn_delight:corn_crop",
+      "fruitsdelight:pear_leaves", "veggiesdelight:cauliflower_crop", "veggiesdelight:garlic_crop",
+      "minecraft:potatoes", "minecraft:sweet_berry_bush", "fruitsdelight:persimmon_leaves", "rusticdelight:cotton",
+      "vintagedelight:peanut_crop", "veggiesdelight:sweet_potato_crop", "neapolitan:vanilla_vine"
+    ],
+    "desert": [
+      "minecraft:cactus"
     ],
     "grass": [
       "minecraft:grass_block", "minecraft:grass", "minecraft:tall_grass", "minecraft:fern", "minecraft:large_fern",
@@ -82,8 +86,7 @@
     ],
     "nether": [
       "minecraft:nether_wart", "minecraft:twisting_vines", "minecraft:weeping_vines",
-      "vintagedelight:ghost_pepper_crop", "nethersdelight:crimson_fungus_colony",
-      "nethersdelight:warped_fungus_colony"
+      "vintagedelight:ghost_pepper_crop", "nethersdelight:crimson_fungus_colony", "nethersdelight:warped_fungus_colony"
     ],
     "end": [
       "minecraft:chorus_flower", "endercrop:ender_crop", "endersdelight:chorus_flame_block",
@@ -137,22 +140,23 @@
   },
   "items": {
     "temperate": [
-      "fruitsdelight:orange_sapling", "fruitsdelight:pear_sapling",
-      "fruitsdelight:kiwi_sapling", "vinery:cherry_sapling", "fruitsdelight:orange", "fruitsdelight:pear",
-      "fruitsdelight:kiwi", "fruitsdelight:lemon", "vinery:cherry"
+      "vinery:cherry_sapling", "vinery:cherry", "fruitsdelight:peach_sapling", "fruitsdelight:peach"
     ],
     "cold": [
-      "fruitsdelight:fig_sapling", "fruitsdelight:hawberry_sapling", "fruitsdelight:persimmon_sapling",
-      "fruitsdelight:fig", "fruitsdelight:hawberry", "fruitsdelight:persimmon"
+      "fruitsdelight:fig_sapling", "fruitsdelight:hawberry_sapling", "fruitsdelight:fig", "fruitsdelight:hawberry"
+    ],
+    "warm_dry": [
+      "fruitsdelight:kiwi_sapling", "fruitsdelight:kiwi"
     ],
     "warm_wet": [
-      "fruitsdelight:lychee_sapling", "fruitsdelight:mango_sapling", "fruitsdelight:peach_sapling",
-      "fruitsdelight:bayberry_sapling", "fruitsdelight:mangosteen_sapling", "fruitsdelight:durian_sapling",
-      "fruitsdelight:lychee", "fruitsdelight:mango", "fruitsdelight:peach", "fruitsdelight:bayberry",
-      "fruitsdelight:mangosteen", "fruitsdelight:durian"
+      "fruitsdelight:lychee_sapling", "fruitsdelight:mango_sapling", "fruitsdelight:bayberry_sapling",
+      "fruitsdelight:mangosteen_sapling", "fruitsdelight:durian_sapling", "fruitsdelight:lychee", "fruitsdelight:mango",
+      "fruitsdelight:bayberry", "fruitsdelight:mangosteen", "fruitsdelight:durian", "fruitsdelight:orange_sapling",
+      "fruitsdelight:orange", "fruitsdelight:lemon"
     ],
     "autumn_fruit": [
-      "vinery:apple_tree_sapling", "minecraft:apple"
+      "vinery:apple_tree_sapling", "minecraft:apple", "fruitsdelight:pear_sapling", "fruitsdelight:pear",
+      "fruitsdelight:persimmon_sapling", "fruitsdelight:persimmon"
     ],
     "grape_temperate": [
       "vinery:red_grape_seeds", "vinery:white_grape_seeds"

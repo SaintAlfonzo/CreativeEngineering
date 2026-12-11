@@ -1,0 +1,13 @@
+{
+  "providers": [
+    {
+      "type": "bitmap",
+      "file": "creativecalendar:season/fungal.png",
+      "ascent": 8,
+      "height": 9,
+      "chars": [
+        "\uea07"
+      ]
+    }
+  ]
+}

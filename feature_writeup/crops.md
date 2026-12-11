@@ -663,7 +663,7 @@ rows corrected 2026-10-21 to the 2026-10-10 rules)
 | Pumpkin | cold grassy forest, not snowy + "autumn" | 11: taigas, windswept forest, birch taiga, cloud forest, forested highlands, haze mountain, shield, siberian taiga, Yellowstone, skylands autumn |
 | Melon, Mini Melon, Vanilla, Rice, Bell Pepper, Coffee (RD) | warm wet, not cliff | 11: the 8 jungles, mangrove and orchid swamps, skylands summer |
 | Cocoa | warm wet, not cliff, minus biomes that already grow cocoa trees | 3 new: bamboo jungle, mangrove swamp, orchid swamp (the 8 others keep their own trees) |
-| Sugar Cane | rivers + beaches | 6: river, warm river, frozen river, beach, snowy beach, gravel beach |
+| Sugar Cane | rivers + beaches, not cold (`wild-crops #18`, 2026-12-11) | 4: river, warm river, beach, gravel beach |
 | Tomato, Cotton, Cantaloupe, Corn | warm dry grassy | 12: savannas (plateau, windswept, slopes, ashen, fractured, badlands), wooded badlands, arid highlands, brushland, shrublands |
 | Brown/Red Mushroom Colony | mushroom + dark forest | 2: mushroom fields, dark forest |
 | Tea | temperate wet grassy + every swamp + every jungle + cherry (sakura) + dark forest, Lush Valley, Cloud Forest (2026-10-22) | 20: swamp, mangrove, orchid swamp, ice marsh, the 9 jungles, sakura grove and valley, dark forest, Lush Valley, Cloud Forest, Blooming Valley, Mirage Isles |
@@ -1141,6 +1141,150 @@ Findings (2026-10-30):
   flower, Ender crop, chorus flame and succulent End (owner confirmed 2026-10-30; the succulent grows by bone meal only,
   so its type shows in the tooltip only). Floral Enchantment "fruit-tree bushes": the jar has none (only the 17
   flower bushes), nothing to match yet.
+
+**Redesign ruled 2026-12-10 (DF33 in [plan_dated_fixes.md](plan_dated_fixes.md) 4.23; built 2026-12-11, see "As built" at
+the end of this block; Testing).** Replaces the
+rules above where they differ once built. Rows: `crops #65` (per-crop types), `crops #66` (climate rules), `seasons #4`
+(fungal season), `crops #67` (banana and rubber tree hooks), `wild-crops #18` (sugar cane wild rule), `crops #68`
+(flower bushes untyped). Audit input: [crop_season_review.csv](crop_season_review.csv).
+
+Biome climates: four-season, frozen, wet (tropical), dry, arid, and a new fungal one. Frozen is the existing permanent
+winter set (snowy plains and the like); arid is the existing arid set.
+
+| Type | Four-season biome | Tropical (wet/dry) and dry biome | Arid | Frozen | Fungal |
+|---|---|---|---|---|---|
+| temperate | as today | neutral both seasons | off | off | neutral |
+| autumn_fruit | as today | neutral both seasons | off | off | neutral |
+| cold | as today | off both seasons | off | fertile | neutral |
+| warm_dry | fertile summer, neutral spring and autumn, off winter | fertile dry, neutral wet | neutral | off | neutral |
+| warm_wet | fertile summer, neutral spring and autumn, off winter | fertile wet, neutral dry | off | off | neutral |
+| mushroom | neutral spring, summer, autumn; off winter | neutral both seasons (dry: DF35) | off | off | fertile |
+| desert (new; cactus) | neutral summer, off spring, autumn, winter | dry biomes: neutral dry, off wet; wet biomes: off | fertile | off | neutral |
+| cave | by height only: fertile below y 0, neutral y 0 to 64, off above y 64 (was off above y 128) | same | same (DF35) | same (DF35) | same |
+| grape chain | by biome family, not season (below), frozen and arid included (DF35) | | | | |
+| nether, end | unchanged | | | | |
+
+- The arid and frozen columns hold all year. In the frozen column only cold crops are fertile; in the arid column only
+  warm_dry crops are neutral (desert crops fertile); every other crop is off.
+- **Fungal season** (mushroom biomes): one all-year season. No rain, thunder or snow; a purple mycelium sky tint; every
+  crop neutral except mushroom crops, which are fertile. It needs a mushroom season icon: options are shown to the
+  owner next to the existing season icons (human art or the owner's tools only).
+- **Grapes** follow a chain of biome families: frozen - cold - temperate - warm (dry, wet) - arid. Fertile in their own
+  family, neutral one step away, off two or more steps away; warm dry and warm wet neighbor each other and temperate.
+- DF35 (owner, 2026-12-10): the cave height rule and the grape chain win over the all-year frozen and arid rules;
+  the mushroom type is neutral in dry biomes in both seasons, as in tropical ones.
+
+**As built 2026-12-11** (Creative Calendar; rows `crops #65` to `#68`, `seasons #4`, `wild-crops #18`; agent defaults
+DF36 to DF41 in [plan_dated_fixes_decisions.md](plan_dated_fixes_decisions.md)):
+- `CropSeasons.Type` carries an `arid` and a `fungal` column beside the four seasons and wet/dry; frozen and permanent
+  winter biomes read the winter column (the table's frozen column equals it for every type). New type `desert`
+  (cactus). Temperate and autumn fruit are neutral in both wet/dry seasons. Mushroom has its own table and stays
+  fertile in any `#forge:is_mushroom` biome (Fungal Caves, Glimmering Weald, Mirage Isles included, DF38). Grass keeps
+  neutral in arid biomes (DF36).
+- Grapes: `CropSeasons.grapeFertility` on the family chain (families frozen, cold, temperate, warm dry, warm wet,
+  arid); grapes are neutral in fungal biomes (DF39). Tooltip off lists: temperate grapes "Frozen biomes, Arid biomes",
+  cold grapes "Warm biomes, Arid biomes", warm grapes "Frozen biomes, Cold biomes".
+- Tooltips and WTHIT add "Arid" and "Fungal" to the fertile and offseason lists where those columns are fertile or
+  off (DF40): e.g. wheat "Offseason: Winter, Arid", cactus "Fertile: Arid" / "Offseason: Spring, Autumn, Winter, Wet",
+  mushroom colonies "Fertile: Fungal" / "Offseason: Winter, Arid".
+- Cave crops off above y 64: `caveOffAboveY` default and `config/creativecalendar-common.toml` (copy in
+  `configs_edited/root_config/`).
+- Fungal season: biome tag `creativecalendar:seasons/fungal` from season_types.json `fungal` (Mushroom Fields only,
+  DF38), kept outside `SeasonTypes.Type` so other jars that switch over the type (Creative Elements' climate) see an
+  untagged biome; details in [weather.md](weather.md) 3.1.
+- Per-crop types in crop_seasons.json as the table above; flax dropped from the json; the 17 Floral Enchantment bushes
+  untyped (`floralench:sunflower_bush` too; `hearthandharvest:sunflower_stem` stays warm_dry); tomato on a treated
+  stick (`creativedelight:treated_stick_tomatoes`) warm_dry. Mini melon: the pack registers no mini melon block (only a
+  lang key), so nothing to type (DF41).
+- Banana (`crops #67`): Neapolitan's `BananaFrondBlock` fires the crop-grow event when a frond grows a banana, so no
+  hook: the three frond blocks are typed warm_wet. Rubber tree: `SaplingSeasonGrowHookMixin` fires the crop-grow event
+  from the vanilla sapling random tick for typed sapling blocks only (`myrtrees:rubberwood_sapling`, warm_wet); untyped
+  saplings fire nothing. The fluid output part waits on `engineering/dreams-and-desires #2`.
+- Sugar cane wild rule (`wild-crops #18`): `river !cold`, `beach !cold` (frozen river and snowy beach out; 4 biomes).
+
+Per crop (68 review rows; "kept" = type unchanged; "spread pass" and "spread pass 2" = moved in the owner's two later rounds the same day, which override the first list):
+
+| Crop | Type before | Ruled type | Note |
+|---|---|---|---|
+| wheat | temperate | temperate (kept) |  |
+| carrot | temperate | temperate (kept) |  |
+| beetroot | temperate | temperate (kept) |  |
+| pumpkin | temperate | autumn_fruit |  |
+| cabbage | temperate | cold | spread pass |
+| onion | temperate | temperate (kept) |  |
+| tomato | temperate | warm_dry | all Farmer's Delight tomato blocks |
+| tomato on a treated stick | none (untyped) | warm_dry | same as tomato |
+| flax | temperate | (removed) | flax leaves the pack; no season work |
+| corn | temperate | autumn_fruit |  |
+| salmonberry | temperate | cold |  |
+| raspberry | temperate | warm_wet | spread pass |
+| hemp | temperate | temperate (kept) |  |
+| strawberry | temperate | temperate (kept) | wild rule unchanged |
+| adzuki bean | temperate | temperate (kept) |  |
+| cranberry | temperate | temperate (kept) | spread pass 2 |
+| lemon | temperate | warm_wet |  |
+| orange | temperate | warm_wet |  |
+| pear | temperate | autumn_fruit |  |
+| kiwi | temperate | warm_dry | wild rule stays jungle; spread pass 2 |
+| broccoli | temperate | cold | spread pass 2 |
+| cauliflower | temperate | autumn_fruit |  |
+| garlic | temperate | autumn_fruit |  |
+| turnip | temperate | cold | spread pass |
+| zucchini | temperate | warm_dry |  |
+| cucumber | temperate | temperate (kept) |  |
+| oat | temperate | cold | spread pass |
+| cherry | temperate | temperate (kept) |  |
+| potato | temperate | autumn_fruit |  |
+| flower bushes | temperate | untyped | no growth speed to change |
+| sweet berries | cold | autumn_fruit |  |
+| blueberry | cold | cold (kept) |  |
+| fig | cold | cold (kept) | wild rule and Skylands Winter unchanged |
+| hawberry | cold | cold (kept) |  |
+| persimmon | cold | autumn_fruit |  |
+| mint | cold | cold (kept) |  |
+| mulberry | cold | temperate | spread pass |
+| sunflower | warm_dry | warm_dry (kept) | summer, dry |
+| cactus | warm_dry | desert (new) |  |
+| hami melon | warm_dry | warm_dry (kept) |  |
+| bell pepper | warm_dry | warm_dry (kept) | all colors |
+| cotton | warm_dry | autumn_fruit | spread pass |
+| coffee | warm_dry | warm_dry (kept) |  |
+| peanut | warm_dry | autumn_fruit | spread pass |
+| sweet potato | warm_dry | autumn_fruit | spread pass |
+| tobacco | warm_dry | warm_dry (kept) |  |
+| cantaloupe | warm_dry | warm_dry (kept) |  |
+| vanilla | warm_dry | autumn_fruit | spread pass 2 |
+| melon | warm_wet | warm_wet (kept) |  |
+| mini melon | none (untyped) | warm_wet |  |
+| cocoa | warm_wet | warm_wet (kept) |  |
+| sugar cane | warm_wet | warm_wet (kept) | no wild spawns in cold biomes |
+| bamboo | warm_wet | temperate | spread pass |
+| rice | warm_wet | warm_wet (kept) |  |
+| tea | warm_wet | temperate | spread pass |
+| pineapple | warm_wet | warm_wet (kept) |  |
+| lychee, mango, bayberry, mangosteen, durian | warm_wet | warm_wet (kept) |  |
+| peach | warm_wet | temperate | spread pass |
+| banana | none (untyped) | warm_wet | Creative Calendar growth hook if stalk growth fires no grow event |
+| rubber tree | none (untyped) | warm_wet | growth hook; the season will also scale its fluid output once that integration is built |
+| apple | autumn_fruit | autumn_fruit (kept) |  |
+| hops | autumn_fruit | autumn_fruit (kept) |  |
+| grapes | grape_* | grape chain |  |
+| cave carrot | cave | cave (kept) | new heights |
+| cave vines | cave | cave (kept) | new heights |
+| nether and End crops | nether, end | nether, end (kept) | unchanged |
+| mushroom colonies | mushroom | mushroom (kept) | mushroom rules |
+| kelp, sea grape, sea pickle | none | none (kept) |  |
+
+Resulting fertile-season spread (four-season biomes, 62 seasonal crops): spring 14, summer 25, autumn 14, winter 9 (after spread pass 2).
+
+| Family | Spring | Summer | Autumn | Winter |
+|---|---|---|---|---|
+| Fruit trees | 3 | 9 | 3 | 2 |
+| Berries | 2 | 1 | 1 | 2 |
+| Grains | 1 | 1 | 1 | 1 |
+| Veggies | 5 | 3 | 6 | 3 |
+| Fruit | 0 | 5 | 0 | 0 |
+| Other | 3 | 6 | 3 | 1 |
 
 **Owner spec as given:**
 
@@ -1659,6 +1803,10 @@ Needs Creative Common 1.1.04 built 2026-10-30 after 21:40, backportedVinery `-06
 PASSED r1031 (2026-10-31; SQ-CS-03 to -05 on a plains superflat), including the CR-91 growth comparison; CQ-CS-07
 (tooltips, WTHIT) is the client half: PASSED r1101 (2026-11-01).
 
+Since crops #66 (2026-12-11) the values of CR-89, CR-94, CR-95, CR-96 and CR-98 follow the redesign: retest with
+CR-112 to CR-119 (potato is autumn fruit, glow berries off above y 64, mushroom colonies neutral in plains in spring,
+potato no longer off in a jungle, grapes on the family chain).
+
 - [ ] **CR-89 Tooltips [game]:** wheat seeds "Fertile: Spring" / "Offseason: Winter, Dry"; potato "Fertile: Winter" /
   "Offseason: Summer, Wet, Dry" on fig sapling, fig and hawberry; potato as wheat; tobacco seeds "Fertile: Summer, Dry" /
   "Offseason: Winter"; pineapple sapling and mango "Fertile: Summer, Wet" / "Offseason: Winter"; ghost pepper seeds
@@ -1711,6 +1859,32 @@ PASSED r1031 (2026-10-31; SQ-CS-03 to -05 on a plains superflat), including the 
   season; in plains it follows temperate (green spring, red winter).
 - [ ] **CR-96 Wet/dry calendar [game]:** pineapple in a jungle green in the wet (`/season set mid_winter`), nothing in
   the dry; tobacco in a desert (arid) green in the dry season, nothing in the wet; potato in a jungle red all year.
+- [ ] **CR-112 Retyped tooltips [game]:** (crops #65, #68) pumpkin seeds "Fertile: Autumn" / "Offseason: Winter, Arid";
+  tomato seeds and the tomato on a treated stick "Fertile: Summer, Dry" / "Offseason: Winter"; cabbage seeds
+  "Fertile: Winter" / "Offseason: Summer, Wet, Dry, Arid"; bamboo "Fertile: Spring" / "Offseason: Winter, Arid";
+  potato "Fertile: Autumn"; a Floral Enchantment poppy bush and sunflower bush show no season lines; Hearth and
+  Harvest sunflower seeds still "Fertile: Summer, Dry".
+- [ ] **CR-113 All-year climates [game]:** (crops #66) wheat in a desert (arid) red "Offseason here" in every season;
+  tobacco in a desert nothing; wheat in a jungle nothing in both wet and dry; cabbage in a jungle red; cabbage in snowy
+  plains green in `mid_summer`; tomato in snowy plains red.
+- [ ] **CR-114 Desert type [game]:** cactus tooltip "Fertile: Arid" / "Offseason: Spring, Autumn, Winter, Wet"; cactus
+  in a desert green in any season; in a savanna nothing in the dry season (`mid_summer`), red in the wet
+  (`mid_winter`); in a jungle red in both; in plains nothing in `mid_summer`, red in `mid_spring`.
+- [ ] **CR-115 Cave heights [game]:** glow berries "Offseason: y>64"; under a ceiling at y -10 green, y 40 nothing,
+  y 80 red; in a desert or snowy plains the same (height wins over arid and frozen).
+- [ ] **CR-116 Grape chain [game]:** red grape seeds "Fertile: Temperate biomes" / "Offseason: Frozen biomes, Arid
+  biomes"; a red grape bush in snowy plains red, in a taiga nothing, in a desert red; a taiga grape bush in snowy
+  plains nothing, in a savanna red, in a desert red; a savanna grape bush in a desert nothing, in a jungle nothing, in
+  a taiga red; any grape bush in Mushroom Fields nothing.
+- [ ] **CR-117 Mushroom and fungal [game]:** red mushroom colony tooltip "Fertile: Fungal" / "Offseason: Winter, Arid";
+  in Mushroom Fields green in every season; in plains nothing in `mid_summer`, red in `mid_winter`; in a desert red;
+  wheat in Mushroom Fields nothing in every season.
+- [ ] **CR-118 Banana and rubber [game]:** a banana frond and a rubberwood sapling in plains: WTHIT "Fertile: Summer,
+  Wet" / "Offseason: Winter, Arid"; `mid_summer` green, `mid_winter` red; an oak sapling shows no season lines.
+  Speed (scratch, optional): 20 rubberwood saplings, `randomTickSpeed` 100, `mid_winter` vs `mid_summer`: winter grows
+  fewer trees in the same time.
+- [ ] **CR-119 Sugar cane wild [game]:** new chunks along a frozen river and a snowy beach -> no wild sugar cane; along
+  a plains river and a warm beach -> cane as before.
 - [ ] **CR-97 Reload [game]:** move `minecraft:wheat` from temperate to cold in crop_seasons.json, `/reload`: wheat seeds
   tooltip and WTHIT change to the cold lines without a restart. Put it back, `/reload`.
 
@@ -1825,3 +1999,7 @@ PASSED r1031 (2026-10-31; SQ-CS-03 to -05 on a plains superflat), including the 
   (rarity 1/24) beside the 1/64 ones (`farming/wild-crops #5`); Mini melon (`farming/crops #25`) stays a note: its plant
   growth and seed shape will mirror the Mini Cantaloupe. CD tag script and worldgen data. CR-108 to CR-111.
 - 2026-11-16: crop table generator: Rustic Delight port rows (CROP_BLOCKS, RUSTIC_CHANCE from the port's ChanceFilter), dead JAVA_PLACED rows dropped, crops_by_biome.md regenerated (2.7; `farming/wild-crops #11`, plan_small_fixes_1116.md). Headless tests pass; no live test.
+- 2026-12-11 (orchestration 2026-12-11, dated fixes DF33): crop season redesign built in Creative Calendar and
+  crop_seasons.json (arid, frozen and fungal columns, desert type, cave off above y 64, grape chain, 32 crops retyped,
+  flower bushes untyped, sapling grow hook for the rubber tree, banana fronds typed); sugar cane no longer wild in cold
+  biomes. CR-112 to CR-119 (`crops #65` to `#68`, `wild-crops #18`, `seasons #4`).

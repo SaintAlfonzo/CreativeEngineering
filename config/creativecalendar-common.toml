@@ -19,6 +19,14 @@
 	#rules. Also the ceiling for the snow_seasons lists in season_types.json.
 	#Range: -64 ~ 4096
 	snowLineY = 320
+	#Fungal season (tag creativecalendar:seasons/fungal, mushroom biomes): the color the sky is tinted
+	#toward, as 0xRRGGBB (default 0x6F6265, the average of vanilla's mycelium top texture). Client only.
+	#Range: 0 ~ 16777215
+	fungalSkyColor = 7299685
+	#How far the fungal sky moves from the biome's own sky color toward fungalSkyColor (0 = no tint,
+	#1 = fungalSkyColor itself).
+	#Range: 0.0 ~ 1.0
+	fungalSkyTint = 0.5
 
 #Every crop has a type (block tags creativecalendar:crop_seasons/<type>, filled from
 #kubejs/generation_scripts/worldgen/crop_seasons.json). Each season is fertile (grows faster),
@@ -45,9 +53,9 @@
 	#Cave crops (cave carrots, glow berries) are fertile below this height.
 	#Range: -64 ~ 320
 	caveFertileBelowY = 0
-	#Cave crops are off above this height; neutral in between.
+	#Cave crops are off above this height; neutral in between (64 since crops #66, was 128).
 	#Range: -64 ~ 320
-	caveOffAboveY = 128
+	caveOffAboveY = 64
 
 #Day length, seasons and wine aging in one place (feature_writeup/time.md). While enabled, the
 #time values in betterdays-common.toml, the world's sereneseasons-server.toml and seasonhud-server.toml

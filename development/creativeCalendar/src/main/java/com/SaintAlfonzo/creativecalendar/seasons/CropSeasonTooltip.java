@@ -18,7 +18,8 @@ import java.util.Locale;
  * The crop type's seasons on its planting item (and, through {@link #summary}, on WTHIT): "Fertile: Spring" and
  * "Offseason: Winter, Dry" from the type's table (warm crops too: "Fertile: Summer, Dry"), Nether and End crops
  * "Season: Nether" / "Season: End", cave crops their heights, grapes their biome families ("Fertile: Cold biomes",
- * "Offseason: Warm biomes"). Neutral seasons are not shown.
+ * "Offseason: Warm biomes, Arid biomes"). After the seasons come the all-year climates: "Arid" where the arid column
+ * is fertile or off, "Fungal" where the fungal one is (crops #66, seasons #4). Neutral seasons are not shown.
  * feature_writeup/crops.md 2.12.1.
  */
 @Mod.EventBusSubscriber(modid = CreativeCalendar.MOD_ID, value = Dist.CLIENT)
@@ -49,14 +50,15 @@ public final class CropSeasonTooltip {
 			case GRAPE_TEMPERATE, GRAPE_COLD, GRAPE_WARM_DRY, GRAPE_WARM_WET -> {
 				out.add(line("fertile", Component.translatable(KEY + "family." + type.family.name().toLowerCase(Locale.ROOT)),
 						ChatFormatting.GREEN));
-				String opposite = switch (type.family) {
-					case COLD -> "warm";
-					case WARM_DRY, WARM_WET -> "cold";
-					default -> null;
-				};
-				if (opposite != null) {
-					out.add(line("off", Component.translatable(KEY + "family." + opposite), ChatFormatting.RED));
+				// off families along the chain; warm dry and warm wet are the same distance from every other family
+				List<Component> off = new ArrayList<>();
+				for (CropSeasons.Family f : new CropSeasons.Family[]{CropSeasons.Family.FROZEN, CropSeasons.Family.COLD,
+						CropSeasons.Family.TEMPERATE, CropSeasons.Family.WARM_DRY, CropSeasons.Family.ARID}) {
+					if (CropSeasons.grapeFertility(type.family, f) != CropSeasons.Fertility.OFF) continue;
+					String name = f == CropSeasons.Family.WARM_DRY ? "warm" : f.name().toLowerCase(Locale.ROOT);
+					off.add(Component.translatable(KEY + "family." + name));
 				}
+				if (!off.isEmpty()) out.add(line("off", list(off), ChatFormatting.RED));
 			}
 			case NETHER, END -> out.add(Component.translatable(KEY + "label." + type.id)
 					.withStyle(ChatFormatting.GOLD));
@@ -65,11 +67,6 @@ public final class CropSeasonTooltip {
 						CalendarConfig.CROP_SEASONS.caveFertileBelowY.get()), ChatFormatting.GREEN));
 				out.add(line("off", Component.translatable(KEY + "cave_off",
 						CalendarConfig.CROP_SEASONS.caveOffAboveY.get()), ChatFormatting.RED));
-			}
-			case MUSHROOM -> {
-				out.add(line("fertile", join(Component.translatable(KEY + "mushroom_fields"),
-						CropSeasons.Type.TEMPERATE, CropSeasons.Fertility.FERTILE), ChatFormatting.GREEN));
-				out.add(line("off", join(null, CropSeasons.Type.TEMPERATE, CropSeasons.Fertility.OFF), ChatFormatting.RED));
 			}
 			default -> {
 				MutableComponent fertile = join(null, type, CropSeasons.Fertility.FERTILE);
@@ -95,7 +92,13 @@ public final class CropSeasonTooltip {
 		for (int i = 0; i < 2; i++) {
 			if (type.wetDry[i] == f) parts.add(Component.translatable(KEY + WET_DRY[i]));
 		}
+		if (type.arid == f) parts.add(Component.translatable(KEY + "arid"));
+		if (type.fungal == f) parts.add(Component.translatable(KEY + "fungal"));
 		if (parts.isEmpty()) return null;
+		return list(parts);
+	}
+
+	private static MutableComponent list(List<Component> parts) {
 		MutableComponent out = Component.empty();
 		for (int i = 0; i < parts.size(); i++) {
 			if (i > 0) out.append(", ");

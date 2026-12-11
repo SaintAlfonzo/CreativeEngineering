@@ -55,8 +55,10 @@ import java.util.concurrent.ConcurrentHashMap;
  * Seasons only reach the overworld (Serene Seasons' whitelisted dimensions) and the surface: elsewhere, in a
  * blacklisted biome or below Serene Seasons' underground_fertility_level without sky, seasonal types are neutral.
  * An infertile biome (Serene Seasons' config) is off. Greenhouse glass above makes any season neutral.
+ * Arid biomes and fungal biomes ({@link SeasonTypes#fungal}) have one column all year ({@link Type#arid},
+ * {@link Type#fungal}); frozen ones count as winter (crops #66, crops.md 2.12.1 redesign).
  * Nether and End types go by dimension, cave crops by height, mushroom colonies by mushroom biome, grapes by
- * biome family ({@link #familyAt}).
+ * the chain of biome families ({@link #familyAt}, {@link #grapeFertility}).
  *
  * <p>Growth: every growth check fires Forge's CropGrowEvent.Pre. Off refuses {@code offPenalty} of them. Fertile
  * queues {@code fertileBonus} of them for a second random tick of the same block at the end of the level tick
@@ -70,57 +72,82 @@ public final class CropSeasons {
 
 	private static final Fertility F = Fertility.FERTILE, N = Fertility.NEUTRAL, O = Fertility.OFF;
 
-	/** Biome families, for the grape types (by biome, not by season). */
-	public enum Family { TEMPERATE, COLD, WARM_DRY, WARM_WET }
+	/**
+	 * Biome families, for the grape types (by biome, not by season), on the chain frozen - cold - temperate - warm
+	 * (dry, wet) - arid ({@code rank}); warm dry and warm wet share a rank and neighbor each other.
+	 */
+	public enum Family {
+		FROZEN(0), COLD(1), TEMPERATE(2), WARM_DRY(3), WARM_WET(3), ARID(4);
+
+		public final int rank;
+
+		Family(int rank) {
+			this.rank = rank;
+		}
+	}
 
 	/**
-	 * Crop types. {@code fourSeasons} = spring, summer, autumn, winter; {@code wetDry} = wet, dry. Special types
-	 * (nether, end, cave, mushroom, none) do not read the calendar, except mushroom outside mushroom biomes,
-	 * which is temperate. Grape types read the biome family instead: fertile in their own family, off in the
-	 * opposite temperature (cold against warm), neutral otherwise; {@code grape} resolves from the block's
-	 * {@code grape} property (Vinery's stem and lattice hold any grape kind).
+	 * Crop types (crops #66). {@code fourSeasons} = spring, summer, autumn, winter (frozen biomes: the winter
+	 * column); {@code wetDry} = wet, dry in tropical and dry biomes; {@code arid} all year in arid biomes;
+	 * {@code fungal} all year in fungal biomes. Desert crops in a tropical (wet) biome are off in both seasons.
+	 * Special types (nether, end, cave, none) do not read the calendar; mushroom is fertile in any mushroom
+	 * biome ({@code #forge:is_mushroom}, caves included). Grape types read the biome family instead
+	 * ({@link #grapeFertility}); {@code grape} resolves from the block's {@code grape} property (Vinery's stem
+	 * and lattice hold any grape kind).
 	 */
 	public enum Type {
-		TEMPERATE("temperate", new Fertility[]{F, N, N, O}, new Fertility[]{N, O}),
-		COLD("cold", new Fertility[]{N, O, N, F}, new Fertility[]{O, O}),
-		WARM_DRY("warm_dry", new Fertility[]{N, F, N, O}, new Fertility[]{N, F}),
-		WARM_WET("warm_wet", new Fertility[]{N, F, N, O}, new Fertility[]{F, N}),
-		/** Vinery apple trees: fertile autumn, neutral spring and summer, off winter; wet/dry as temperate. */
-		AUTUMN_FRUIT("autumn_fruit", new Fertility[]{N, N, F, O}, new Fertility[]{N, O}),
-		/** Grasses (farming/crops #28): off in winter only, neutral in every other season and in wet/dry biomes; their spread, see {@link #refuseSpread}. */
-		GRASS("grass", new Fertility[]{N, N, N, O}, new Fertility[]{N, N}),
-		NETHER("nether", null, null),
-		END("end", null, null),
-		CAVE("cave", null, null),
-		MUSHROOM("mushroom", null, null),
+		TEMPERATE("temperate", new Fertility[]{F, N, N, O}, new Fertility[]{N, N}, O, N),
+		COLD("cold", new Fertility[]{N, O, N, F}, new Fertility[]{O, O}, O, N),
+		WARM_DRY("warm_dry", new Fertility[]{N, F, N, O}, new Fertility[]{N, F}, N, N),
+		WARM_WET("warm_wet", new Fertility[]{N, F, N, O}, new Fertility[]{F, N}, O, N),
+		/** Fertile autumn, neutral spring and summer, off winter; otherwise as temperate. */
+		AUTUMN_FRUIT("autumn_fruit", new Fertility[]{N, N, F, O}, new Fertility[]{N, N}, O, N),
+		/**
+		 * Grasses (farming/crops #28): off in winter (and frozen) only, neutral everywhere else, arid included (not a
+		 * crop of the arid rule, DF36); their spread, see {@link #refuseSpread}.
+		 */
+		GRASS("grass", new Fertility[]{N, N, N, O}, new Fertility[]{N, N}, N, N),
+		/** Cactus (crops #66): fertile in arid biomes; neutral in summer and the dry season of dry biomes; else off. */
+		DESERT("desert", new Fertility[]{O, N, O, O}, new Fertility[]{O, N}, F, N),
+		NETHER("nether", null, null, null, null),
+		END("end", null, null, null, null),
+		CAVE("cave", null, null, null, null),
+		/** Mushroom colonies: fertile in mushroom biomes and fungal ones, off in winter, frozen and arid, else neutral. */
+		MUSHROOM("mushroom", new Fertility[]{N, N, N, O}, new Fertility[]{N, N}, O, F),
 		GRAPE_TEMPERATE("grape_temperate", Family.TEMPERATE),
 		GRAPE_COLD("grape_cold", Family.COLD),
 		GRAPE_WARM_DRY("grape_warm_dry", Family.WARM_DRY),
 		GRAPE_WARM_WET("grape_warm_wet", Family.WARM_WET),
 		/** The grape type of the grape the block holds (Vinery stem and lattice); none while it holds no grape. */
-		GRAPE("grape", null, null),
+		GRAPE("grape", null, null, null, null),
 		/** Listed so the json documents it: seasons never apply (kelp, sea grapes). */
-		NONE("none", null, null);
+		NONE("none", null, null, null, null);
 
 		public final String id;
 		@Nullable public final Fertility[] fourSeasons;
 		@Nullable public final Fertility[] wetDry;
+		@Nullable public final Fertility arid;
+		@Nullable public final Fertility fungal;
 		@Nullable public final Family family;
 		public final TagKey<Block> blockTag;
 		public final TagKey<Item> itemTag;
 
 		Type(String id, Family family) {
-			this(id, null, null, family);
+			this(id, null, null, null, null, family);
 		}
 
-		Type(String id, @Nullable Fertility[] fourSeasons, @Nullable Fertility[] wetDry) {
-			this(id, fourSeasons, wetDry, null);
+		Type(String id, @Nullable Fertility[] fourSeasons, @Nullable Fertility[] wetDry, @Nullable Fertility arid,
+			 @Nullable Fertility fungal) {
+			this(id, fourSeasons, wetDry, arid, fungal, null);
 		}
 
-		Type(String id, @Nullable Fertility[] fourSeasons, @Nullable Fertility[] wetDry, @Nullable Family family) {
+		Type(String id, @Nullable Fertility[] fourSeasons, @Nullable Fertility[] wetDry, @Nullable Fertility arid,
+			 @Nullable Fertility fungal, @Nullable Family family) {
 			this.id = id;
 			this.fourSeasons = fourSeasons;
 			this.wetDry = wetDry;
+			this.arid = arid;
+			this.fungal = fungal;
 			this.family = family;
 			ResourceLocation rl = new ResourceLocation(CreativeCalendar.NAMESPACE, "crop_seasons/" + id);
 			this.blockTag = TagKey.create(Registry.BLOCK_REGISTRY, rl);
@@ -231,11 +258,7 @@ public final class CropSeasons {
 				return N;
 			case GRAPE_TEMPERATE, GRAPE_COLD, GRAPE_WARM_DRY, GRAPE_WARM_WET: {
 				Family here = familyAt(level, pos);
-				if (here == null) return N;
-				if (here == type.family) return greenhouse(level, pos, F, glass);
-				boolean opposite = (type.family == Family.COLD && (here == Family.WARM_DRY || here == Family.WARM_WET))
-						|| (here == Family.COLD && (type.family == Family.WARM_DRY || type.family == Family.WARM_WET));
-				return opposite ? greenhouse(level, pos, O, glass) : N;
+				return here == null ? N : greenhouse(level, pos, grapeFertility(type.family, here), glass);
 			}
 			case NETHER:
 				return level.dimension() == Level.NETHER ? F : O;
@@ -249,7 +272,7 @@ public final class CropSeasons {
 			case MUSHROOM: {
 				Holder<Biome> biome = level.getBiome(pos);
 				if (biome.is(Biomes.MUSHROOM_FIELDS) || biome.is(Tags.Biomes.IS_MUSHROOM)) return F;
-				return greenhouse(level, pos, seasonal(level, pos, Type.TEMPERATE), glass);
+				return greenhouse(level, pos, seasonal(level, pos, type), glass);
 			}
 			default:
 				return greenhouse(level, pos, seasonal(level, pos, type), glass);
@@ -276,41 +299,66 @@ public final class CropSeasons {
 		Holder<Biome> biome = SeasonTypes.resolve(level, level.getBiome(pos), pos);
 		if (BiomeConfig.infertileBiome(biome)) return O;
 		if (!BiomeConfig.enablesSeasonalEffects(biome)) return N; // answers from the season tags (SeasonBiomeConfigMixin)
+		if (SeasonTypes.fungal(biome)) return type.fungal;
 		SeasonTypes.Type t = SeasonTypes.tagged(biome);
 		if (SeasonTypes.frozenLike(t)) return type.fourSeasons[3];
 		Season permanent = SeasonTypes.permanentSeason(t);
 		if (permanent != null) return type.fourSeasons[permanent.ordinal()];
-		if (t == SeasonTypes.Type.ARID || (t != null && SeasonTypes.wetDryCycle(t))
-				|| (t == null && BiomeConfig.usesTropicalSeasons(biome))) {
+		if (t == SeasonTypes.Type.ARID) return type.arid;
+		if ((t != null && SeasonTypes.wetDryCycle(t)) || (t == null && BiomeConfig.usesTropicalSeasons(biome))) {
+			// desert crops: only the dry season of a dry biome is neutral; a tropical (wet) biome is off all year
+			if (type == Type.DESERT && wetBiome(biome, t)) return O;
 			return type.wetDry[wet(SeasonHelper.getSeasonState(level).getTropicalSeason()) ? 0 : 1];
 		}
 		if (!biome.value().warmEnoughToRain(pos)) return type.fourSeasons[3];
 		return type.fourSeasons[SeasonHelper.getSeasonState(level).getSeason().ordinal()];
 	}
 
+	/** A wet/dry biome that is tropical (wet) rather than dry: tagged tropical, or untagged and rainy (familyAt's rule). */
+	private static boolean wetBiome(Holder<Biome> biome, @Nullable SeasonTypes.Type t) {
+		if (t != null) return t == SeasonTypes.Type.TROPICAL;
+		Biome b = biome.value();
+		return !(b.getPrecipitation() == Biome.Precipitation.NONE || b.getDownfall() < 0.4F);
+	}
+
+	/**
+	 * Grape chain (crops #66, crops.md 2.12.1): fertile in the grape's own family, neutral one step away on the chain
+	 * frozen - cold - temperate - warm (dry, wet) - arid (warm dry and warm wet neighbor each other), off two or more
+	 * steps away. Wins over the all-year frozen and arid rules (DF35).
+	 */
+	public static Fertility grapeFertility(Family grape, Family here) {
+		if (grape == here) return F;
+		int steps = Math.abs(grape.rank - here.rank);
+		if (steps == 0) steps = 1; // warm dry against warm wet
+		return steps <= 1 ? N : O;
+	}
+
 	/**
 	 * The biome family at {@code pos} (after rivers and beaches take the land's), null outside Serene Seasons'
-	 * dimensions. Tagged biomes by their season type: cold, frozen and permanent winter cold; dry and arid warm dry;
-	 * tropical warm wet; temperate and the other permanent seasons temperate. Untagged: Serene Seasons' tropical ones
-	 * warm dry when they never rain or their downfall is below 0.4, else warm wet; others cold below base
-	 * temperature 0.3, else temperate.
+	 * dimensions and in fungal biomes (every grape neutral there). Tagged biomes by their season type: frozen and
+	 * permanent winter frozen; cold cold; dry warm dry; arid arid; tropical warm wet; temperate and the other
+	 * permanent seasons temperate. Untagged: Serene Seasons' tropical ones warm dry when they never rain or their
+	 * downfall is below 0.4, else warm wet; others cold below base temperature 0.3, else temperate.
 	 */
 	@Nullable
 	public static Family familyAt(Level level, BlockPos pos) {
 		if (!ServerConfig.isDimensionWhitelisted(level.dimension())) return null;
 		Holder<Biome> biome = SeasonTypes.resolve(level, level.getBiome(pos), pos);
+		if (SeasonTypes.fungal(biome)) return null;
 		SeasonTypes.Type t = SeasonTypes.tagged(biome);
 		if (t != null) {
 			return switch (t) {
-				case COLD, FROZEN, PERMANENT_WINTER -> Family.COLD;
-				case DRY, ARID -> Family.WARM_DRY;
+				case FROZEN, PERMANENT_WINTER -> Family.FROZEN;
+				case COLD -> Family.COLD;
+				case DRY -> Family.WARM_DRY;
+				case ARID -> Family.ARID;
 				case TROPICAL -> Family.WARM_WET;
 				default -> Family.TEMPERATE;
 			};
 		}
 		Biome b = biome.value();
 		if (BiomeConfig.usesTropicalSeasons(biome)) {
-			return b.getPrecipitation() == Biome.Precipitation.NONE || b.getDownfall() < 0.4F ? Family.WARM_DRY : Family.WARM_WET;
+			return wetBiome(biome, null) ? Family.WARM_WET : Family.WARM_DRY;
 		}
 		return b.getBaseTemperature() < 0.3F ? Family.COLD : Family.TEMPERATE;
 	}
@@ -319,9 +367,9 @@ public final class CropSeasons {
 	public static boolean wetDryAt(Level level, BlockPos pos) {
 		if (!ServerConfig.isDimensionWhitelisted(level.dimension())) return false;
 		Holder<Biome> biome = SeasonTypes.resolve(level, level.getBiome(pos), pos);
+		if (SeasonTypes.fungal(biome)) return false;
 		SeasonTypes.Type t = SeasonTypes.tagged(biome);
-		return t == SeasonTypes.Type.ARID || (t != null && SeasonTypes.wetDryCycle(t))
-				|| (t == null && BiomeConfig.usesTropicalSeasons(biome));
+		return (t != null && SeasonTypes.wetDryCycle(t)) || (t == null && BiomeConfig.usesTropicalSeasons(biome));
 	}
 
 	public static boolean wet(Season.TropicalSeason s) {

@@ -186,6 +186,17 @@ beaches off the gradient onto their land.
 | tropical | wet/dry cycle, rain except Mid Dry (Serene Seasons' own rule for a biome that declares rain) | base | tropical | tropical rule | Dry / Wet |
 | temperate | Serene Seasons' temperate rain/snow by base temperature | seasonal offset, also above 0.8 | temperate | temperate rule | four seasons |
 | adaptive | the land's | the land's | unchanged (per biome, see 4) | the land's | the land's season |
+| fungal (`seasons #4`, 2026-12-11) | none, all year: no rain, thunder or snow | base, no seasonal offset | none; the sky tinted toward mycelium purple | crop seasons' fungal column (crops.md 2.12.1) | mushroom icon, Autumn's color, name "Fungal", day N of the year |
+
+Fungal (tag `creativecalendar:seasons/fungal`, season_types.json `fungal`: Mushroom Fields only) is kept apart from
+`SeasonTypes.Type`: other jars switch over the type (Creative Elements' climate reads it), so to them a fungal biome
+stays untagged. It is listed like a tagged biome, so Serene Seasons' blacklist (which names the Mushroom Fields) no
+longer turns its seasons off; `SeasonHooksTypesMixin` then answers "no rain" as for arid. The sky:
+`FungalSkyColorMixin` (client) moves the biome's sky color `fungalSkyTint` (0.5) of the way to `fungalSkyColor`
+(0x6F6265, the average of vanilla's mycelium top), Calendar config `[seasons]`. The HUD icon is Creative Calendar's
+font `creativecalendar:season_icons` (U+EA07 -> `textures/season/fungal.png`, the owner's pick: Farmer's Delight red
+mushroom colony stage 3 fitted to 9x9), swapped in by `SeasonHudCurrentSeasonMixin`; the calendar tooltip says
+"Here: Fungal".
 
 Which biomes: `season_types.json` (sand and terracotta biomes arid, judged from Terralith's surface rules, plus
 painted_mountains; every savanna and the hot, dry grasslands (shrublands, brushland, arid_highlands) dry; jungles,
@@ -576,6 +587,12 @@ Set the season with `/season set <SUB_SEASON>` (Serene Seasons takes the sub-sea
 - [ ] **WE-33 skylands winter:** `terralith:skylands_winter`, rain, `MID_SUMMER` -> snow; HUD shows "Winter" (not "Frozen") with day N of the year; grass keeps its color across `/season set`; wheat does not grow, a winter crop does
 - [ ] **WE-34 skylands spring:** HUD with sub-seasons on: `/season set EARLY_WINTER` -> "Early Spring", day 1 of 30 (24 in single-player), rain -> snow; `/season set EARLY_SPRING` -> "Mid Spring", day 1 of 60 (48), rain -> rain; `/season set EARLY_AUTUMN` -> "Late Spring", day 1 of 30 (24). Grass tint follows (Early Spring tint in world winter). Spring crops grow in world summer
 - [ ] **WE-35 skylands autumn:** `/season set EARLY_SPRING` -> "Early Autumn" day 1 of 30 (24 in single-player), rain; `EARLY_SUMMER` -> "Mid Autumn" day 1 of 60 (48); `EARLY_WINTER` -> "Late Autumn" day 1 of 30 (24), snow. HUD with sub-seasons off: "Autumn", day N of 120 (96)
+- [ ] **WE-37 fungal weather [game]:** (seasons #4) Mushroom Fields, `/weather thunder`, any `/season set` -> no rain,
+  snow or lightning over the island, rain over the ocean around it; the sky reads a muted purple-blue next to the
+  ocean's blue; plains keep their sky.
+- [ ] **WE-38 fungal HUD [game]:** SeasonHUD in Mushroom Fields -> the red mushroom icon, "Fungal" in Autumn's color,
+  day N / year length; the same through `/season set mid_winter` and `mid_summer`; a held calendar says "Fungal" for
+  here. Grass color on the island does not change with the season.
 - [ ] **WE-36 clouds:** overworld, look up from the ground and fly up: Distant Horizons' clouds at y350 (fly through them there; nothing at y520); rain particles reach the cloud layer. Turn vanilla clouds on (Video Settings) -> vanilla layer at the same height
 - [ ] **WE-17 switch off:** `[seasons] enabled = false` in creativecalendar-common.toml, rejoin -> deserts rain again in Mid Wet (Serene Seasons alone)
 
@@ -622,3 +639,5 @@ Set the season with `/season set <SUB_SEASON>` (Serene Seasons takes the sub-sea
 - 2026-11-25: Snow! Real Magic fold-in (`mod-integration #19`): Serene Seasons' melt kept under Snow! Real Magic, which
   cancels it (`SereneSeasonsSrmMeltMixin`, 3.3); Snow! Real Magic's own season melt off by its config (`snowNeverMelt`)
   and its ice melt by `SrmWorldTickMixin` (Compat), so snow and ice melt by the same rules as before it was added.
+- 2026-12-11: fungal season for mushroom biomes (`seasons #4`, dated fixes DF33): no rain, thunder or snow, no seasonal
+  tint, mycelium sky tint, HUD "Fungal" with a mushroom icon, its own crop column. WE-37, WE-38.

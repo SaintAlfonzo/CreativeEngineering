@@ -2,7 +2,8 @@
 // requires: sereneseasons
 // Creative Calendar (feature_writeup/creative_calendar.md 4.4). Season types: biome tags
 // creativecalendar:seasons/{arid,frozen,dry,tropical,temperate,cold,adaptive} and
-// creativecalendar:seasons/permanent_{spring,summer,autumn,winter}. Snow seasons: biome tags
+// creativecalendar:seasons/permanent_{spring,summer,autumn,winter}, creativecalendar:seasons/fungal (seasons #4; apart
+// from the other types, a biome in it may sit in no other list). Snow seasons: biome tags
 // creativecalendar:snow/no_<sub_season>, one per sub-season a biome may not snow in (season_types.json snow_seasons
 // lists the sub-seasons it may snow in; [] = never).
 //
@@ -19,7 +20,7 @@
 
 	var CONFIG_PATH = 'kubejs/generation_scripts/worldgen/season_types.json'
 	var TYPES = ['arid', 'frozen', 'dry', 'tropical', 'temperate', 'cold', 'adaptive',
-		'permanent_spring', 'permanent_summer', 'permanent_autumn', 'permanent_winter']
+		'permanent_spring', 'permanent_summer', 'permanent_autumn', 'permanent_winter', 'fungal']
 	var SEASONS = ['spring', 'summer', 'autumn', 'winter']
 	var SUB_SEASONS = []
 	SEASONS.forEach(function (season) {

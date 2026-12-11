@@ -7,16 +7,31 @@ Answer by id in chat ("DF1 rec, DF3 alt") or after `Answer:`; "rec" takes the re
 becomes a ruling in the plan and leaves this file. When it is empty it stays, with a note saying so, for reuse by testing and fixes. Every recommendation is an
 agent proposal.
 
-## Open (2026-12-10)
+## Open (2026-12-11)
 
-- **DF33** Crop seasons audit (`crops #65`): [crop_season_review.csv](crop_season_review.csv) lists every crop's
-  season type against its wild rule and real-world season: 12 mismatches, 11 minor, 4 untyped. Which to change?
-  Rec: the 12 `mismatch` rows as their `proposal` column says (pumpkin autumn_fruit; tomato, corn, zucchini warm_dry;
-  vanilla, lemon, orange warm_wet; cranberry cold; peach temperate; fig warm_dry; kiwi and sugar cane by their wild
-  rule), the 4 `missing` rows typed, the `minor` rows left as they are. Alt: pick rows by name.
-- **DF34** Courier Spawn Point final recipe (`mod-integration #9`; today a chest surrounded by 8 trapdoors of any kind,
-  [farming_for_blockheads.md](farming_for_blockheads.md)). Rec: keep it as the final recipe. Alt: name another one.
-  Its final texture (`mod-integration #8`) also waits on your art or tool source pick.
+DF33 to DF35 answered 2026-12-10 (section 4.23 of the plan). Since then, from the build of the crop season rows
+(2026-12-11, unattended: each default is built and testable; answer to keep or change it):
+
+- **DF36** Grass in arid biomes (`crops #66`). The arid rule says every crop but warm dry and desert is off; grass
+  (spread) is not a crop of the table. Default built: grass stays neutral in arid biomes (off in winter and frozen
+  only, as ruled for grass 2026-11). Alt: grass off in arid biomes too.
+- **DF37** Fungal season HUD color and sky (`seasons #4`). SeasonHUD colors come from its fixed season list. Default
+  built: Autumn's color (orange-brown) for "Fungal"; the sky moves half way (`fungalSkyTint` 0.5) toward the average
+  color of vanilla's mycelium top (0x6F6265), both in Calendar config `[seasons]`. Alt: another season's color, or other
+  tint values.
+- **DF38** Which biomes are fungal (`seasons #4`). `#forge:is_mushroom` also holds Terralith Mirage Isles (a grassy
+  forest that rains) and the cave biomes Fungal Caves and Glimmering Weald. Default built: the fungal season list is
+  Mushroom Fields only; mushroom colonies stay fertile in every `#forge:is_mushroom` biome as before. Alt: add Mirage
+  Isles to the fungal list (no rain there).
+- **DF39** Grapes in fungal biomes (`crops #66`). The grape chain has no fungal family. Default built: every grape is
+  neutral there (the fungal rule: every crop but mushrooms neutral). Alt: count fungal as temperate.
+- **DF40** Tooltip lines for the all-year climates (`crops #66`). Default built: "Arid" and "Fungal" join the fertile
+  and offseason lists where those columns are fertile or off (wheat "Offseason: Winter, Arid", cactus "Fertile: Arid",
+  mushroom colonies "Fertile: Fungal" in place of "Mushroom Fields, Spring"); frozen is not listed (it equals winter).
+  Alt: leave arid out of the offseason lists to keep tooltips short.
+- **DF41** Mini melon (`crops #65`, review row "missing"). The pack registers no mini melon block (Delightful's lang
+  key only; the growth dump has no mini melon plant). Default: nothing typed. Alt: type it once
+  `farming/crops #25` adds the plant.
 
 ## For you to do
 

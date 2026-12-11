@@ -93,7 +93,7 @@ BANDS = ['frozen', 'cold', 'temperate', 'warm', 'hot']
 BAND_EDGES = [-4500, -1500, 2000, 5500]
 
 PERMANENT = ['permanent_spring', 'permanent_summer', 'permanent_autumn', 'permanent_winter']
-TYPE_KEYS = ['arid', 'frozen', 'dry', 'tropical', 'temperate', 'cold', 'adaptive'] + PERMANENT
+TYPE_KEYS = ['arid', 'frozen', 'dry', 'tropical', 'temperate', 'cold', 'adaptive'] + PERMANENT + ['fungal']
 # SeasonTypes.tagged: the first list that names the biome wins
 TAGGED = ['arid', 'frozen', 'permanent_winter', 'permanent_spring', 'permanent_summer', 'permanent_autumn',
 		  'dry', 'tropical', 'cold', 'temperate']
@@ -102,7 +102,7 @@ FROZEN_LIKE = ('frozen', 'permanent_winter')
 COLD_SNOW = {8, 9, 10, 11, 0}
 # classes: off (vanilla), arid, frozen, dry, tropical and temperate (tagged), ss-tropical and ss-temperate
 # (untagged, Serene Seasons' rule), adaptive (rivers/beaches: the nearest land's class)
-CLASS_TITLES = [('arid', 'Arid'), ('frozen', 'Frozen'), ('dry', 'Dry (Mid Wet rain only)'),
+CLASS_TITLES = [('arid', 'Arid'), ('fungal', 'Fungal (mushroom biomes: one season, no rain or snow)'), ('frozen', 'Frozen'), ('dry', 'Dry (Mid Wet rain only)'),
 				('tropical', 'Tropical (tagged)'),
 				('ss-tropical', 'Tropical by Serene Seasons\' rule (untagged, warmer than 0.8 or on its list)'),
 				('temperate', 'Temperate (tagged)'), ('cold', 'Cold (snow Late Autumn to Early Spring)'),
@@ -219,6 +219,9 @@ def ss_class(b, cfg, types):
 	for t in TAGGED:
 		if types and b.id in types[t]:
 			return t
+	# SeasonTypes.fungal: apart from the tagged types, listed even when blacklisted; never rains (SeasonHooksTypesMixin)
+	if types and b.id in types['fungal']:
+		return 'fungal'
 	if b.id in cfg['blacklisted_biomes']:
 		return 'off'
 	if b.id in cfg['tropical_biomes'] or b.base > 0.8:
@@ -259,7 +262,7 @@ def cell(b, cls, sub, snow_rules=True):
     """
 	if cls == 'adaptive':
 		return '~'
-	if cls == 'arid':
+	if cls in ('arid', 'fungal'):
 		return '-'
 	t = sea_level_temp(b, cls, sub)
 	cold = t < f32(SNOW_BELOW) and not (snow_rules and snow_blocked(b, cls, sub))
@@ -553,7 +556,7 @@ def main():
 	for b, ks in sorted(twice.items()):
 		w(f'- **in two lists** `{b}`: {", ".join(ks)} (code takes arid, then frozen, then tropical)')
 	snow_unknown = [bid for bid in snow_allowed if bid not in biomes]
-	snow_idle = [bid for bid in snow_allowed if bid in biomes and (cls_of[bid] in ('arid', 'adaptive') + FROZEN_LIKE
+	snow_idle = [bid for bid in snow_allowed if bid in biomes and (cls_of[bid] in ('arid', 'fungal', 'adaptive') + FROZEN_LIKE
 																  or cls_of[bid] in PERMANENT)]
 	for bid in snow_unknown:
 		w(f'- **unknown id** `{bid}` in `snow_seasons` (not in biome_data.json)')
@@ -709,7 +712,7 @@ def main():
 					 for s in range(12)]
 			hi = max(lines, key=lambda x: {'all': -1, 'never': 1e9}.get(x, int(x[1:]) if x[1:].isdigit() else 0))
 			lo = min(lines, key=lambda x: {'all': -1, 'never': 1e9}.get(x, int(x[1:]) if x[1:].isdigit() else 0))
-			sl = (f'{hi} / {lo}' if hi != lo else hi) if b.precip != 'NONE' and cls_name != 'arid' else '-'
+			sl = (f'{hi} / {lo}' if hi != lo else hi) if b.precip != 'NONE' and cls_name not in ('arid', 'fungal') else '-'
 			w(f'| `{b.id}` | {b.base:g} | {b.modifier if b.modifier != "none" else ""} | {b.precip.lower()} | '
 			  f'{band_text(bands_of.get(b.id, Counter()))} | {pct(share(b))} | {sl} | '
 			  + ' | '.join(c.replace('*', '\\*') for c in cells) + ' |')

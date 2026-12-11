@@ -20,7 +20,8 @@
     "GrassSpreadSeasonMixin",
     "IWGrowthSeasonMixin",
     "IWGrassSpreadSeasonMixin",
-    "BotaniaGrassSeasonMixin"
+    "BotaniaGrassSeasonMixin",
+    "SaplingSeasonGrowHookMixin"
   ],
   "client": [
     "SereneSeasonsClientClockMixin",
@@ -31,7 +32,8 @@
     "SeasonHudHelperMixin",
     "SeasonHudCurrentSeasonMixin",
     "PrettyRainSeasonMixin",
-    "CoolRainSeasonMixin"
+    "CoolRainSeasonMixin",
+    "FungalSkyColorMixin"
   ],
   "server": []
 }

@@ -415,6 +415,11 @@ writeup's test list and here, under its family. Ids: writeup tests `PREFIX-NN`, 
 - **CQ-BOT-01** JEI uses of `veggiesdelight:broccoli_seeds`, `veggiesdelight:garlic_clove`, `fungidelight:morel_mushroom_colony`, `ends_delight:chorus_succulent`, `vinery:red_grape_seeds`, `endersdelight:chorusflame` on the Botany Pots page; plant each in a pot on its soil and watch one growth cycle (creative, a pot near the player) -> each JEI page shows the soils (dirt or farmland; mushroom soils for the colony; end stone for the End plants) and the drops; the pot shows the growing plant, no purple-black missing model (Vinery grape bushes, cave carrot and chorusflame have no blockstate in mods/, look at them); harvest gives the listed drops | `farming/crops #36`
 - **CQ-CORN-01** sneak right-click a Corn Popsicle on a block top, then take it with an empty hand; right-click a Cob Pipe with no helmet, again with the Face slot full, again with a helmet on; F5 -> LOOK: "Placed Corn Popsicle" on the tray and taken back; pipe goes Face, then head, then a Curios Head slot; 3D on the head from each slot, flat in the GUI; Corncob / Popsicle / Pipe icons in JEI | `farming/crops #51`
 - **CQ-CS-07** (also CR-89, CR-90) CR-89, CR-90 tooltips and WTHIT lines on the same world -> lines as in CR-89 / CR-90 | `farming/crops #5`
+- **CR-112** Hover pumpkin seeds, tomato seeds, cabbage seeds, bamboo, potato, a Floral Enchantment poppy bush -> lines as in CR-112 (bushes: no season lines) | `crops #65`, `crops #68`
+- **CR-114** Hover cactus -> "Fertile: Arid" / "Offseason: Spring, Autumn, Winter, Wet" | `crops #66`
+- **CR-116** Hover red, taiga and savanna grape seeds -> off lists "Frozen biomes, Arid biomes" / "Warm biomes, Arid biomes" / "Frozen biomes, Cold biomes" | `crops #66`
+- **CR-117** Hover a red mushroom colony -> "Fertile: Fungal" / "Offseason: Winter, Arid"; WTHIT green in Mushroom Fields | `seasons #4`
+- **CR-118** WTHIT on a banana frond and a rubberwood sapling -> "Fertile: Summer, Wet" / "Offseason: Winter, Arid"; an oak sapling shows none | `crops #67`
 - **CQ-FCK-02** Hover `vinery:red_grape_seeds`, `white_grape_seeds`, the savanna and taiga ones, a jungle seed -> the six ground seeds say "Grows on a full solid block such as grass or dirt, not on farmland"; jungle seeds do not | `farming/crops #2`
 - **CQ-PST-05** `/season set mid_winter` in a temperate biome; hover a grass block item and a fern item; look at a grass block with WTHIT; `/season set mid_spring`, look again -> tooltip "Offseason: Winter" on both; WTHIT on the grass block in winter red "Offseason here: grows slower", nothing in spring | `farming/crops #28`
 - **CR-26** Tooltips: hover each hoe. Wooden/stone -> no harvest lines. Copper/golden -> "Harvest area: 2x2, toward where you look". Iron/steel/manasteel -> "3x3". Diamond/netherite/elementium -> "4x4, toward where you look". Echo/felsic/dragon -> "5x5". Every one with an area also shows the right-click/break line. | [crops.md](../crops.md)
@@ -1586,6 +1591,7 @@ writeup's test list and here, under its family. Ids: writeup tests `PREFIX-NN`, 
 
 - **WE-12** HUD arid: SeasonHUD in a desert -> Dry icon, "Arid", with day N / year length counting up | [weather.md](../weather.md)
 - **WE-13** HUD frozen: SeasonHUD in snowy plains -> Winter icon, "Frozen", day N / year length | [weather.md](../weather.md)
+- **WE-38** fungal HUD: SeasonHUD in Mushroom Fields -> red mushroom icon, "Fungal" in Autumn's color, day N / year length; calendar tooltip "Fungal"; sky muted purple-blue (WE-37) | `seasons #4`
 - **WE-14** HUD river: stand in a river in a desert -> "Arid"; in a jungle river -> Wet/Dry | [weather.md](../weather.md)
 - **WE-18** dry grasslands: arid highlands and hot shrubland (declares rain), rain: `LATE_WINTER` -> rain; `MID_SPRING` -> none. HUD shows Wet/Dry | [weather.md](../weather.md)
 - **WE-19** painted mountains: rain, any sub-season -> nothing falls; HUD "Arid" | [weather.md](../weather.md)

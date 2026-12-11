@@ -701,6 +701,21 @@ From [plan_batch_faults_perf_1129.md](old_plans_need_execute/plan_batch_faults_p
   built: folder and jar name, item names through the names.md audit, History List bounded in memory, no `shape_item`
   (owner, 2026-12-09)
 
+### 4.23 2026-12-10: crop seasons and the courier spawn point
+
+- **DF33**: Crop seasons audit (`crops #65`, [crop_season_review.csv](crop_season_review.csv)) -> Redesigned: biome
+  climates four-season, frozen, wet, dry, arid and a new fungal one; all-year frozen and arid rules; a fungal season for
+  mushroom biomes; a new desert type (cactus); cave heights off above y 64; grapes on a frozen-to-arid chain; 32 of the
+  68 review rows retyped (the owner's two later spread passes the same day override the first list for 15 crops;
+  resulting spread spring 14, summer 25, autumn 14, winter 9), flower bushes untyped, flax out of the pack. The full rules and the per-crop table are the ruled design in
+  [crops.md](crops.md) 2.12.1 (not built). Rows: `crops #65` to `#68`, `seasons #4`, `wild-crops #18`; rubber fluid
+  output with `engineering/dreams-and-desires #2` (owner, 2026-12-10)
+- **DF35**: Frozen and arid rules vs other crop rules (`crops #66`) -> The cave height rule and the grape chain win over
+  the all-year frozen and arid rules; the mushroom type is neutral in dry biomes in both seasons ([crops.md](crops.md)
+  2.12.1) (owner, 2026-12-10)
+- **DF34**: Courier Spawn Point recipe and texture (`mod-integration #9`, `#8`) -> Both pinned: they wait on Creative
+  Loot. Not a ruling on the recipe itself (owner, 2026-12-10)
+
 ## 5. Merged from
 
 Records only, not edited any more: the plans linked in section 4, plus
@@ -737,3 +752,9 @@ questions, failures and looks moved here.
   `performance-and-server #24` (owner 2026-12-10: with the Oxidation rework), owner looks and picks (`process #11`,
   `terrain-adaptation #2`, `blocks/flower-pots #10`, `mod-integration #8`), `item-physics #20` (DF16 client check
   first), `creativebrewing/publish #3` (T-OJ7 recheck is a doc review). Changelog bullets: Yuushya Modelling, Flowers.
+- 2026-12-10: DF33 and DF34 answered (owner), rulings in section 4.23; DF35 asked (frozen and arid rules vs cave and
+  grape rules, mushroom type in dry biomes). Rows added and logged per ruling. No changelog bullet (nothing built).
+- 2026-12-10: DF35 answered (owner, recommended option), ruling in section 4.23; decisions doc empty. No changelog bullet.
+- 2026-12-11: crop season rows built (orchestration 2026-12-11, unattended): `crops #65` to `#68`, `seasons #4`,
+  `wild-crops #18` at Testing (Creative Calendar jar built; crops.md 2.12.1 "As built", CR-112 to CR-119, weather.md
+  WE-37, WE-38). Agent defaults DF36 to DF41 in the decisions doc. No changelog bullet (plan not finished).
