@@ -50,10 +50,11 @@ srv> forceload remove 71000 0 71015 15
 
 ## CQ-BR-12 | Camo speeds while connected match single player; no rubber-banding across frames (BR-27)
 @group client
-@commands pair run, survival: a sticky piston facing up, sideways and down; framed cubes camo'd with concrete, honey and wool, and a framed double slab stone then wool (BR-11, BR-15, BR-17); the client walks onto each, the server reads the speed modifier; then the client sprints across the row of frames
-@pass BR-11: piston up -0.035, sideways and down "has no modifier"; BR-15: concrete +0.04, honey -0.055, wool -0.012; BR-17: double slab the wool value; no "moved wrongly" or "moved too quickly" line on the server during the sprint
+@commands pair run, survival: a sticky piston facing up, sideways and down; framed cubes camo'd with concrete, clay and wool, and a framed double slab stone then wool (BR-11, BR-15, BR-17); the client walks onto each, the server reads the speed modifier; then the client sprints across the row of frames
+@pass BR-11: piston up -0.035, sideways and down "has no modifier"; BR-15: concrete +0.04, clay -0.04, wool -0.012; BR-17: double slab the wool value; no "moved wrongly" or "moved too quickly" line on the server during the sprint
 @fails values differ from single player: the server half reads a different camo (Creative Common or Compat jar mismatch); rubber-banding: client and server disagree on the sink or speed (CamoSpeed runs on one side only)
 @from BR-27
+# E 2026-12-11 rewrite (r1211w3a): Framed Blocks takes only solid-render or #framedblocks:frameable blocks as camo, so honey (translucent) never went in and the frame read the empty tier; clay (spongy 0.60, -0.04) stands in (blockrunner #37). The sprint reject caught the setup tp's "moved too quickly! 26.0": small deltas only, as CQ-SRM-04
 @code development/creativeElements/src/main/java/com/SaintAlfonzo/creativeelements/surface
 srv> op @a
 srv> forceload add 71032 0 71047 15
@@ -66,7 +67,7 @@ srv> setblock 71038 100 4 minecraft:sticky_piston[facing=down]
 srv> setblock 71034 100 8 framedblocks:framed_cube
 srv> cdevtest use 71034 100 8 held=minecraft:white_concrete face=up
 srv> setblock 71036 100 8 framedblocks:framed_cube
-srv> cdevtest use 71036 100 8 held=minecraft:honey_block face=up
+srv> cdevtest use 71036 100 8 held=minecraft:clay face=up
 srv> setblock 71038 100 8 framedblocks:framed_cube
 srv> cdevtest use 71038 100 8 held=minecraft:white_wool face=up
 srv> setblock 71040 100 8 framedblocks:framed_double_slab
@@ -101,12 +102,12 @@ srv> attribute @a[limit=1] minecraft:generic.movement_speed modifier value get 2
 srv:expect modifier 23237052\S* .* is -0\.0(350{4,}\d*|35|349{4,}\d*)$
 srv:count has no modifier 23237052 >= 2
 srv:expect modifier 23237052\S* .* is 0\.0(40{4,}\d*|4|39{4,}\d*)$
-srv:expect modifier 23237052\S* .* is -0\.0(550{4,}\d*|55|549{4,}\d*)$
+srv:expect modifier 23237052\S* .* is -0\.0(400{4,}\d*|4|399{4,}\d*)$
 srv:expect modifier 23237052\S* .* is -0\.0(120{4,}\d*|12|119{4,}\d*)$
 srv> tp @a 71033.5 101 12.5 -90 0
 sleep 2
 do {"walk": 40, "keys": "forward sprint", "after": 10}
-srv:reject moved (wrongly|too quickly)
+srv:reject moved (wrongly|too quickly! -?\d\.\d+,)
 look the walk's READ move lines: no backward jump in x (a server correction)
 srv> gamemode creative @a
 srv> fill 71032 100 0 71047 106 15 minecraft:air
