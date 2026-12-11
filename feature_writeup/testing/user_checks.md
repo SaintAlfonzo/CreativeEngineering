@@ -938,7 +938,7 @@ writeup's test list and here, under its family. Ids: writeup tests `PREFIX-NN`, 
 
 ## Wandering Trader (loot_and_trade)
 
-- **WT-01** config: Create's config screen for Creative Engineering -> a Wandering Trader section with `enabled`, `traderIntervalTicks` 96000, `commonTrades` 25, `rareTrades` 5, `winemakerEnabled`, `winemakerIntervalTicks` 96000. | [wandering_trader.md](../wandering_trader.md)
+- **WT-01** config: Create's config screen for Creative Loot -> a Wandering Trader section with `enabled`, `traderIntervalTicks` 96000, `commonTrades` 25, `rareTrades` 5; the Winemaker timer is `config/vinery-common.toml` `[trader]` `ownSpawner` true, `ownSpawnerInterval` 96000 (moved 2026-10-27). | [wandering_trader.md](../wandering_trader.md)
 
 ## Corpses (loot_and_trade)
 

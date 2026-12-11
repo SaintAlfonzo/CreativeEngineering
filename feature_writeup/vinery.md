@@ -339,7 +339,7 @@ any more (TODO `alcohol/vineryport #8`).
 - [x] **VN-13 Lattice bone meal:** (rewritten 2026-11-16) jungle seeds on a single lattice -> bone meal grows it (stage 1 -> 2 -> 3); a stacked lattice the same; an empty lattice takes none. Bone meal on an upper stem with no stem below still does nothing. *2026-12-04 scratch server PASSED (r1204, SQ-W2G-13).*
 - [x] **VN-14 Taiga bush grass:** taiga seeds on dirt with only grass blocks nearby (no podzol or coarse dirt) -> it can be planted. *2026-12-04 scratch server PASSED (r1204, SQ-W2G-13).*
 - [ ] **VN-15 Savanna light:** savanna seeds under a 1-block roof at night with no torches -> can't be planted.
-- [ ] **VN-16 Bush seed drop:** break a stage-1 bush -> nothing. Break a stage-3 bush -> 1 seed.
+- [ ] **VN-16 Bush seed drop:** break a stage-1 bush -> nothing. Break a stage-3 bush -> 2 or 3 seeds (upstream loot, kept: owner, 2026-12-10).
 - [ ] **VN-17 Sterilized vine:** shear a jungle grape vine -> it stops ripening and spreading (watch several minutes). Shear again -> it resumes.
 - [ ] **VN-18 Placed leaves:** place apple leaves (survival or creative) and wait -> no apples ever; bone meal does nothing on them. Silk-touch a fruiting leaf and place it -> plain leaves, no fruit. Fruiting leaves on a sapling-grown variant tree regrow apples after picking.
 

@@ -174,7 +174,7 @@ except chorus (10), creepers crush (100) and mellohi (1).
 |---|---|---|
 | Shape | 1 block | 2 blocks tall (upper and lower half) |
 | Stage 1 (mashing) | 1 apple -> 1 apple mash, hardcoded, 72 ticks | `apple_mashing` recipes: apple -> mash; honeycomb block -> 4 honeycomb. **600 ticks** (`applePressMashingTime`) |
-| Stage 2 (fermenting) | none (the barrel made apple juice) | `apple_fermenting` recipes: mash + wine bottle -> apple juice; honeycomb + wine bottle -> honey bottle. **800 ticks** (`applePressFermentationTime`) |
+| Stage 2 (fermenting) | none (the barrel made apple juice) | `apple_fermenting` recipes: mash + wine bottle -> apple juice; honeycomb + glass bottle -> honey bottle (port, 7.2). **800 ticks** (`applePressFermentationTime`) |
 | Slots | 0 in, 1 out | 0 apple, 1 mash (stage 1 output and stage 2 input), 2 bottle, 3 output |
 | Hoppers | any item into either slot (jams) | sides insert by recipe; output from the sides or bottom |
 
@@ -1339,11 +1339,11 @@ Audited 2026-10-19 with bottle sizes and racks: [storage_audit.md](storage_audit
 - [ ] **VB-05 Output stacks:** two red wines in a row stack in slot 5 (same day)
 - [ ] **VB-06 Empty juice:** sneak-right-click with an empty hand -> juice level 0, splash sound
 - [ ] **VB-07 Cask hoppers:** juice and bottles from the top, ingredients from the side, output from below; nothing jams
-- [ ] **VB-08 Apple press:** apples -> mash (600 t); mash + wine bottle -> apple juice (800 t); honeycomb block -> 4 honeycomb -> honey bottle
+- [ ] **VB-08 Apple press:** apples -> mash (600 t); mash + wine bottle -> apple juice (800 t); honeycomb block -> 4 honeycomb; honeycomb + glass bottle -> honey bottle (7.2; a wine bottle makes none)
 - [ ] **VB-09 Press is 2 tall:** breaking either half drops one press and the contents
 - [ ] **VB-10 Pot stomping:** 12 red grapes (a 13th refused; half-full look from the 6th), 4 jumps -> 4 red juice, pot empty after; JEI page and WTHIT say 12 grapes / 4 stomps
 - [ ] **VB-11 Pot one type:** red grape then white grape -> white refused
-- [ ] **VB-12 Grapevine leaves:** plant red seeds on a stem on dirt -> leaves around it within 4800-9600 ticks
+- [ ] **VB-12 Grapevine leaves:** plant red seeds on a stem on dirt -> leaves around it within 4800-9600 ticks; a lone stem takes the seeds and grows grapes (and bone meal) like the top of a two-stem vine, while the bottom stem of a taller vine stays the trunk; every planting with red or white seeds schedules the leaves once (port fix 2026-12-10, row vinery-port #3)
 - [ ] **VB-13 Lattice:** place oak lattice on a wall, plant jungle seeds, grows; axe toggles support; shears prune
 - [ ] **VB-14 Lattice connect:** 3 in a row -> left/middle/right models
 - [ ] **VB-15 Taiga bush soil:** taiga bush with no podzol/coarse dirt/grass within 4 -> doesn't grow

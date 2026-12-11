@@ -73,7 +73,8 @@ public final class HeatConfig {
 		cacheTicks = b.comment("A player who has not moved a block reuses the last reading this many ticks.")
 				.defineInRange("cacheTicks", d.cacheTicks, 0, 200);
 		blocks = b.comment("Block sources, first match wins: \"id=points\", \"#tag=points\", \"id=soul\" (soul flame),",
-				"\"id=blaze\" (Create's Blaze Burner by its heat). A block with a lit property counts only when lit.")
+				"\"id=blaze\" (Create's Blaze Burner by its heat). A block with a lit, active or on property counts only while",
+				"it is true; a block with a blaze property counts only when fueled (not none or smouldering).")
 				.defineListAllowEmpty(List.of("blocks"), HeatConfig::defaultBlocks, o -> o instanceof String);
 		b.pop();
 
@@ -113,7 +114,10 @@ public final class HeatConfig {
 				"minecraft:furnace=75", "minecraft:smoker=75", "minecraft:blast_furnace=82.5",
 				"minecraft:nether_portal=75", "farmersdelight:stove=75", "create:blaze_burner=blaze",
 				"create:lit_blaze_burner=75",
-				"minecraft:blue_ice=5", "minecraft:packed_ice=17.5", "minecraft:ice=25", "minecraft:powder_snow=17.5");
+				"minecraft:blue_ice=5", "minecraft:packed_ice=17.5", "minecraft:ice=25", "minecraft:powder_snow=17.5",
+				// last, so the entries above win: the keg's own heat and cold tags (Brewin' and Chewin' heating cask and
+				// ice crate, FD heat sources, the pack's machines and cold blocks from blocktags.js; row brewin-port #2)
+				"#brewinandchewin:heat_sources=82.5", "#brewinandchewin:freeze_sources=17.5");
 	}
 
 	private static ForgeConfigSpec.DoubleValue dbl(ForgeConfigSpec.Builder b, String key, String comment, double def,

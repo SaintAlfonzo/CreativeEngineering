@@ -21,7 +21,6 @@ import net.minecraft.world.level.Level;
 import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.block.entity.BlockEntity;
 import net.minecraft.world.level.block.state.BlockState;
-import net.minecraft.world.level.block.state.properties.BlockStateProperties;
 import net.minecraft.world.level.block.state.properties.Property;
 import net.minecraft.world.level.chunk.LevelChunk;
 import net.minecraft.world.level.chunk.LevelChunkSection;
@@ -30,7 +29,7 @@ import net.minecraftforge.registries.ForgeRegistries;
 
 /**
  * Heat and cold sources (plan_cold_sweat.md 2.11; rows temperature #14, #16, #13 for tanks and pipes): one heat value
- * per block ({@code [temperature.sources] blocks}), lit blocks only when lit, Create's Blaze Burner by its heat, soul
+ * per block ({@code [temperature.sources] blocks}), lit / active / on blocks only while running, Create's Blaze Burner by its heat, soul
  * flames toward warm; tanks, pipes and Power Grid devices through {@link FluidHeat}; burning mobs and fueled furnace
  * minecarts. Worked out only between the target and the sources within reach, walls weakening the pull
  * ({@link HeatRules#applySources}); nothing is stored in the world.
@@ -150,10 +149,33 @@ public final class BlockHeat {
 	public static double sourceTemp(BlockState state, HeatParams h) {
 		double v = rule(state);
 		if (Double.isNaN(v)) return NONE;
-		if (state.hasProperty(BlockStateProperties.LIT) && !state.getValue(BlockStateProperties.LIT)) return NONE;
+		if (!running(state)) return NONE;
 		if (v == SOUL) return h.soulTarget;
 		if (v == BLAZE) return blaze(state);
+		if (idleBlaze(state)) return NONE;
 		return v;
+	}
+
+	/** Boolean running properties, as the keg's old count (BnCHeatSources): furnaces, IE machines, PneumaticCraft compressors. */
+	private static final java.util.Set<String> RUNNING = java.util.Set.of("lit", "active", "on");
+
+	/** False while any lit / active / on property is false (row brewin-port #2). */
+	private static boolean running(BlockState state) {
+		for (Property<?> prop : state.getProperties()) {
+			if (prop instanceof net.minecraft.world.level.block.state.properties.BooleanProperty b
+					&& RUNNING.contains(prop.getName()) && !state.getValue(b)) return false;
+		}
+		return true;
+	}
+
+	/** A blaze heater without fuel (blaze none or smouldering: Liquid Blaze Burner, Blaze Enchanter) under a numeric rule. */
+	private static boolean idleBlaze(BlockState state) {
+		for (Property<?> prop : state.getProperties()) {
+			if (!prop.getName().equals("blaze")) continue;
+			String v = String.valueOf(state.getValue(prop)).toLowerCase(java.util.Locale.ROOT);
+			return v.equals("none") || v.equals("smouldering");
+		}
+		return false;
 	}
 
 	public static boolean soul(BlockState state) {

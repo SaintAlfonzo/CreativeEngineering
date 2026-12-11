@@ -95,10 +95,12 @@ public class PaleStemBlock extends StemBlock {
             level.playSound(player, pos, SoundEvents.SWEET_BERRY_BUSH_BREAK, SoundSource.AMBIENT, 1.0F, 1.0F);
             return ItemInteractionResult.sidedSuccess(level.isClientSide);
         }
-        if (stack.getItem() instanceof GrapeBushSeedItem seed && hasTrunk(level, pos)) {
+        if (stack.getItem() instanceof GrapeBushSeedItem seed && rooted(level, pos)) {
             if (age == 0) {
                 if (!seed.getType().isLattice()) {
-                    boolean schedule = (seed.getType() == GrapeTypeRegistry.WHITE || seed.getType() == GrapeTypeRegistry.RED) && PlatformHelper.shouldGrapevineLeavesGrow() && !(level.getBlockState(pos.below()).getBlock() instanceof PaleStemBlock);
+                    // Port fix (row vinery-port #3, SQ-VB-12): upstream scheduled leaves only for a stem with no stem
+                    // below, yet planting needed one, so planted vines never grew leaves; every planting schedules them now
+                    boolean schedule = (seed.getType() == GrapeTypeRegistry.WHITE || seed.getType() == GrapeTypeRegistry.RED) && PlatformHelper.shouldGrapevineLeavesGrow();
                     BlockState ns = withAge(state, 1, seed.getType());
                     if (schedule && !state.getValue(LEAVES_PENDING) && !state.getValue(LEAVES_DONE)) {
                         ns = ns.setValue(LEAVES_PENDING, true);
@@ -191,7 +193,7 @@ public class PaleStemBlock extends StemBlock {
     @Override
     public void randomTick(BlockState state, ServerLevel level, BlockPos pos, RandomSource random) {
         if (random.nextDouble() >= 0.98 * PlatformHelper.getGrapeGrowthMultiplier()) return;
-        if (!isMature(state) && hasTrunk(level, pos) && state.getValue(AGE) > 0) {
+        if (!isMature(state) && rooted(level, pos) && state.getValue(AGE) > 0) {
             final int i;
             // Port: fire Forge's crop-grow event so the pack's crop seasons apply (crops.md 2.12.1)
             if (level.getRawBrightness(pos, 0) >= MIN_LIGHT && (i = state.getValue(AGE)) < 4
@@ -200,6 +202,22 @@ public class PaleStemBlock extends StemBlock {
             }
         }
         super.randomTick(state, level, pos, random);
+    }
+
+    /**
+     * Port fix (row vinery-port #3, SQ-VB-12): where seeds take and grapes grow. Upstream: a stem on a stem (the
+     * trunk) only, so a lone stem refused seeds. Now also a lone stem: no stem below or above it (on its solid block);
+     * the bottom stem of a taller vine stays the trunk.
+     */
+    private boolean rooted(BlockGetter level, BlockPos pos) {
+        if (level.getBlockState(pos.below()).getBlock() == this) return true;
+        return level.getBlockState(pos.above()).getBlock() != this;
+    }
+
+    /** Bone meal follows {@link #rooted}, so a planted lone stem takes it too. */
+    @Override
+    public boolean isValidBonemealTarget(BlockGetter level, BlockPos pos, BlockState state, boolean isClient) {
+        return !isMature(state) && rooted(level, pos) && state.getValue(AGE) > 0;
     }
 
     @Override
