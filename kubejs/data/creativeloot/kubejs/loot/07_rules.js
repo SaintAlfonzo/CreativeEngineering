@@ -154,6 +154,52 @@
 		], fortuneHorseshoe(0.03), { name: 'fortune horseshoe (ruins)' })
 	}
 
+	// ── clothing by biome temperature (plan_cold_sweat.md CS-101, CS-111, CS-160; row loot-tables #6) ──
+	// One extra pool per chest of a cold or hot structure. Cold: one roll of the cold equipment table (a warm piece and
+	// cold supplies, the frozen corpse's table). Hot: one warm-weather clothing piece or sun hat, worn. "Scaled by
+	// difficulty" is read as the structure's difficulty (CS-160): village and inn chests least, ruins, camps and igloos
+	// more, temples and pyramids most.
+	var tagName = function (t) { return t.charAt(0) === '#' ? t.substring(1) : t }
+	var coldPool = function (chance) {
+		return {
+			rolls: 1,
+			conditions: [{ condition: 'minecraft:random_chance', chance: chance }],
+			entries: [{ type: 'minecraft:loot_table', name: 'creativeloot:chests/cold_equipment' }],
+		}
+	}
+	var worn = [{ function: 'minecraft:set_damage', damage: { type: 'minecraft:uniform', min: 0.3, max: 0.9 } }]
+	var hotPool = function (chance) {
+		return {
+			rolls: 1,
+			conditions: [{ condition: 'minecraft:random_chance', chance: chance }],
+			entries: [
+				{ type: 'minecraft:tag', name: tagName(i.t_clothing_clothing_warm), expand: true, weight: 3, functions: worn },
+				{ type: 'minecraft:tag', name: tagName(i.t_clothing_sun_hat), expand: true, weight: 2, functions: worn },
+			],
+		}
+	}
+	L.addPool([
+		'minecraft:chests/village/village_snowy_house', 'minecraft:chests/village/village_taiga_house',
+		'simply_houses:chests/taiga_house/taiga_house_normal', 'simply_houses:chests/taiga_inn/taiga_inn_normal',
+		'simply_houses:chests/taiga_woodcutter/taiga_woodcutter_normal',
+		'simply_houses:chests/taiga_forge/taiga_forge_normal',
+	], coldPool(0.15), { name: 'cold clothing (villages)' })
+	L.addPool([
+		'minecraft:chests/igloo_chest', /^snowy_tents:chests\/fixed\//,
+		'simply_houses:chests/taiga_woodcutter/taiga_woodcutter_treasure',
+	], coldPool(0.3), { name: 'cold clothing (ruins and camps)' })
+	if (Platform.isLoaded('creativeelements')) {
+		L.addPool([
+			'minecraft:chests/village/village_desert_house', 'minecraft:chests/village/village_savanna_house',
+			'terralith:village/desert/generic',
+		], hotPool(0.15), { name: 'hot clothing (villages)' })
+		L.addPool([
+			'minecraft:chests/desert_pyramid', 'minecraft:chests/jungle_temple', 'betterdeserttemples:chests/storage',
+			'betterjungletemples:chests/campsite', 'philipsruins:chest/desert_pyramid_loot',
+		], hotPool(0.3), { name: 'hot clothing (temples)' })
+		L.addPool(['betterdeserttemples:chests/wardrobe'], hotPool(0.6), { name: 'hot clothing (wardrobe)' })
+	}
+
 	// ── containers that name a table nobody ships (always empty): one roll of a sibling ───────
 	L.alias('kaisyn:village/village_birch_forest_house',                    'minecraft:chests/village/village_plains_house')
 	L.alias('kaisyn:village/village_forest_ruins/forest_ruins_butcher',     'minecraft:chests/village/village_butcher')

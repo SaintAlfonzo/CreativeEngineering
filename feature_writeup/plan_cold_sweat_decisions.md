@@ -7,7 +7,7 @@ Answer by id in chat ("CS-34 rec") or after `Answer:`; "rec" takes the recommend
 ruling in the plan and leaves this file. When it is empty it stays, with a note saying so, for reuse by testing and
 fixes. Every recommendation is an agent proposal.
 
-Status 2026-12-11: CS-122 to CS-128 are build defaults of phase R1 and CS-129 to CS-137 of phase R2, CS-138 to CS-142 of phase R3, CS-143 of R4, CS-144 to CS-146, CS-147 to CS-148 and CS-149 to CS-150 of R5, CS-151 to CS-155 of R6, CS-156 to CS-158 of R7, CS-159 of R8 (plan section 12). Status 2026-12-10 (second round): the GUI notes, CS-67 to CS-103 and CS-118, CS-119 were answered and are rulings in
+Status 2026-12-11: CS-122 to CS-128 are build defaults of phase R1 and CS-129 to CS-137 of phase R2, CS-138 to CS-142 of phase R3, CS-143 of R4, CS-144 to CS-146, CS-147 to CS-148 and CS-149 to CS-150 of R5, CS-151 to CS-155 of R6, CS-156 to CS-158 of R7, CS-159 of R8, CS-160 of the loot update (plan section 12). Status 2026-12-10 (second round): the GUI notes, CS-67 to CS-103 and CS-118, CS-119 were answered and are rulings in
 plan section 11. Open: CS-121 (waits on a render the owner asked for). CS-120 answered 2026-12-11 (plan 11.4).
 
 Earlier: CS-34 to CS-66, CS-83, CS-104 to CS-117 are rulings in plan sections 9 and 10.
@@ -401,4 +401,16 @@ modifier; the pack's ice features place and carve only vanilla ice, so rare ice 
 nothing new built; the row closes on the CSW-102 load check. Row `mod-integration #162`.
 - a: as read (rec)
 - b: also let the pack's ice features (crevasse, ice caves, freezing water) place rare ice at Rare Ice's chance
+- Answer:
+
+CS-160. **Clothing loot: "scaled by difficulty" read as the structure's difficulty (agent reading of CS-111, 2026-12-11,
+built, owner to confirm).** One extra pool per chest: cold structures roll the cold equipment table (snowy and taiga
+village houses, Simply Houses taiga chests 15%; igloo, Snowy Tents, the woodcutter treasure 30%); hot structures roll
+one worn warm-weather clothing piece (weight 3) or sun hat (weight 2) from Creative Elements' tags (desert and savanna
+village houses, Terralith's desert generic chest 15%; desert pyramid, jungle temple, Better Desert Temples storage,
+Better Jungle Temples campsite, Philip's Ruins desert pyramid 30%; the Better Desert Temples wardrobe 60%). Biomes
+between (temperate) get no clothing pool. Script only (Creative Loot `07_rules.js`, `L.addPool`). Row `loot-tables #6`.
+- a: as built (rec)
+- b: world difficulty instead: a LootJS step drops the clothing at easy (and peaceful) half the time, keeps it at
+  normal, and adds a second roll at hard
 - Answer:
