@@ -1194,4 +1194,7 @@ Progress), supercooled waterskins (`#88`, CS-141) built. R3 part 3 (eighth agent
 checkpoints of progress and Vinery bottles once per aging day, on the pack scale (`#75`, CS-142; Creative Brewing
 built, not installed); R3 done but the `#74` overlay art. R4 (eighth agent): HUD icons between hearts and food with Cold Sweat's heat
 vignette and fog (`#68`), the Thermometer widget on Cold Sweat's gauge art (`#69`) built (CS-143); `#26` stays art
-owed (EX-3, its row log lists the sizes). Next: R5 from `temperature #76`.
+owed (EX-3, its row log lists the sizes). R5 part 1 (ninth agent): frozen kind and water mobs (`#76`, audit
+[no_spawn_mob_audit.csv](cold_sweat/no_spawn_mob_audit.csv)), the player level effect on mobs (`#78`), caps and
+hot-biome clothes, creepers (`#79`), conversions by time at the level (`#82`; Parched hook waits on `creative-split #7`),
+the 15 s / 3 s reading interval (`#83`) built (CS-144 to CS-146); `#48` was a test fault. Next: `temperature #80`.

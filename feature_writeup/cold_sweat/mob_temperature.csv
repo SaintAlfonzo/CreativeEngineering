@@ -113,7 +113,7 @@ flesh_that_hates:scp_6107,flesh,warm,,ruling,,flesh mob
 flesh_that_hates:scp_6108,flesh,warm,,ruling,,flesh mob
 flesh_that_hates:scp_6109,flesh,warm,,ruling,,flesh mob
 flesh_that_hates:small_scp_6106,flesh,warm,,ruling,,flesh mob
-frostbittenbackport:frostbitten,generic,cold,,ruling,,Frostbitten Backport: 26.4 Frostbite (reading)
+frostbittenbackport:frostbitten,frozen,temperate,,ruling,,Frostbitten Backport: 26.4 Frostbite; frozen kind (CS-74)
 fungidelight:inky_cap_cow,animal,temperate,large,spawn,temperate 100%,
 fungidelight:morel_cow,animal,temperate,large,spawn,temperate 60% / warm 30% / cold 10%,
 hearthandharvest:crow,animal,temperate,small,spawn,,no natural spawns: temperate
@@ -179,10 +179,10 @@ minecraft:silverfish,bug,temperate,,ruling,,no natural spawns: temperate
 minecraft:skeleton,skeleton,temperate,,ruling,temperate 35% / cold 33% / warm 32% / nether 0%,turns into a stray
 minecraft:skeleton_horse,animal,temperate,large,spawn,,no natural spawns: temperate
 minecraft:slime,slime,temperate,,ruling,cold 35% / temperate 34% / warm 31%,
-minecraft:snow_golem,immune,none,,ruling,,golem; melts by vanilla rules
+minecraft:snow_golem,frozen,temperate,,ruling,,golem; frozen kind (CS-74); melts by vanilla rules
 minecraft:spider,bug,temperate,,ruling,cold 36% / temperate 33% / warm 31%,
 minecraft:squid,water,warm,,spawn,warm 64% / temperate 19% / cold 17%,
-minecraft:stray,generic,cold,,ruling,cold 100%,cold skeleton (reading)
+minecraft:stray,frozen,temperate,,ruling,cold 100%,cold skeleton; frozen kind (CS-74)
 minecraft:strider,fire,hot,,ruling,nether 100%,
 minecraft:tadpole,water,temperate,,spawn,,no natural spawns: temperate
 minecraft:trader_llama,animal,temperate,large,spawn,,no natural spawns: temperate

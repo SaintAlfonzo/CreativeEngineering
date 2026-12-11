@@ -25,6 +25,7 @@ import net.minecraft.core.BlockPos;
 import net.minecraft.core.Holder;
 import net.minecraft.resources.ResourceKey;
 import net.minecraft.resources.ResourceLocation;
+import net.minecraft.tags.BlockTags;
 import net.minecraft.world.Difficulty;
 import net.minecraft.world.effect.MobEffectInstance;
 import net.minecraft.world.effect.MobEffects;
@@ -55,10 +56,12 @@ import net.minecraftforge.registries.ForgeRegistries;
  * {@link MobRules}; the kinds and ranges come from the table shipped in the jar (creativeelements/mob_temperature.csv)
  * plus [temperature.mobs] overrides.
  *
- * Cost: a mob is read once every {@code interval} ticks (40), staggered by entity id, so a tick touches 1/40 of the mobs;
- * other ticks cost one modulo in the living tick listener. A reading is {@link WorldTemperature#explain} plus
+ * Cost (CS-78, row temperature #83): a mob is read every {@code intervalCalm} ticks (300) in calm places and every
+ * {@code intervalNear} ticks (60) near extreme temperatures; the first reading is staggered by entity id, other ticks
+ * cost one map lookup in the living tick listener. A reading is {@link WorldTemperature#explain} plus
  * {@link BlockHeat#withSources} (skipped when no source could change it); mobs in the same 8x8x8 cell, sky and water state
- * share one reading for the interval. Effects are re-applied for interval + 10 ticks, so they fall off by themselves.
+ * share one reading for intervalNear ticks. Effects (the player level effect, row temperature #78) last until the next
+ * reading + 10 ticks, so they fall off by themselves.
  *
  * Hooks for later phases and Frostbitten Backport: {@link #profile} (a mob's kind and range), {@link #lastLevel} (its
  * felt level at the last reading), {@link #jump}, {@link #knockback}, {@link #worseAim}.
@@ -76,7 +79,14 @@ public final class MobTemperature {
 		public TempScale.Level level = TempScale.Level.COMFORTABLE;
 		double jump = 1, knockback = 1;
 		boolean worseAim;
-		int damageTicks, extremeTicks;
+		int damageTicks;
+		/** Game time of the last reading and of the next one (CS-78). */
+		long last, next;
+		/** A source, heated water or snow changed the last reading. */
+		boolean nearSource;
+		/** Conversion progress (0 to 1) and its side: 1 cold, -1 hot (CS-76). */
+		double convert;
+		int convertSide;
 	}
 
 	private static final Map<Mob, State> STATES = new WeakHashMap<>();
@@ -84,11 +94,13 @@ public final class MobTemperature {
 	@Nullable private static Map<ResourceLocation, Profile> table;
 	@Nullable private static EntityType<?> frostbitten;
 	private static boolean frostbittenLooked;
+	@Nullable private static EntityType<?> parched;
+	private static boolean parchedLooked;
 
 	private static final class Cell {
 		long tick;
 		double total, time, height, base, water = Double.NaN;
-		boolean depth;
+		boolean depth, sourced;
 	}
 
 	private static final Map<ResourceKey<Level>, Long2ObjectOpenHashMap<Cell>> CELLS = new HashMap<>();
@@ -101,6 +113,8 @@ public final class MobTemperature {
 		}
 		frostbittenLooked = false;
 		frostbitten = null;
+		parchedLooked = false;
+		parched = null;
 	}
 
 	static MobParams params() {
@@ -186,7 +200,13 @@ public final class MobTemperature {
 	public static void onLivingTick(LivingEvent.LivingTickEvent event) {
 		if (!(event.getEntity() instanceof Mob mob) || mob.level.isClientSide || !mob.isAlive()) return;
 		MobParams mp = params();
-		if ((mob.tickCount + mob.getId()) % mp.interval != 0) return;
+		State st = STATES.get(mob);
+		long now = mob.level.getGameTime();
+		if (st == null) {
+			if ((mob.tickCount + mob.getId()) % mp.intervalNear != 0) return;
+		} else if (now < st.next && now >= st.last) {
+			return;
+		}
 		if (!on()) {
 			STATES.remove(mob);
 			return;
@@ -219,17 +239,31 @@ public final class MobTemperature {
 			min = TempCurves.minBase(climate, p);
 			max = MobRules.maxBase(climate, p);
 		}
-		int pieces = 0;
-		if (pr.kind() == Kind.VILLAGER && climate != null && MobRules.coldClimate(climate)) {
+		int pieces = 0, cool = 0;
+		if (pr.kind() == Kind.VILLAGER && villager && climate != null && MobRules.coldClimate(climate)) {
 			boolean[] wear = MobRules.villagerLeather(mob.getRandom().nextDouble(), mob.getRandom().nextDouble(), mp);
 			pieces += wear(mob, EquipmentSlot.FEET, wear[0] ? new ItemStack(Items.LEATHER_BOOTS) : ItemStack.EMPTY);
 			pieces += wear(mob, EquipmentSlot.CHEST, wear[1] ? new ItemStack(Items.LEATHER_CHESTPLATE) : ItemStack.EMPTY);
 			pieces += wear(mob, EquipmentSlot.LEGS, wear[2] ? new ItemStack(Items.LEATHER_LEGGINGS) : ItemStack.EMPTY);
 		}
+		String hot = climate == null ? null : MobRules.hotClothes(climate);
+		if (pr.kind() == Kind.VILLAGER && villager && hot != null) {
+			// Wardrobe desert or savanna clothes in hot biomes, same slot rolls as the cold leather (CS-75, row temperature #79)
+			boolean[] wear = MobRules.villagerLeather(mob.getRandom().nextDouble(), mob.getRandom().nextDouble(), mp);
+			cool += wear(mob, EquipmentSlot.FEET, wear[0] ? wardrobe(hot + "_boots") : ItemStack.EMPTY);
+			cool += wear(mob, EquipmentSlot.CHEST, wear[1] ? wardrobe(hot + "_chestplate") : ItemStack.EMPTY);
+			cool += wear(mob, EquipmentSlot.LEGS, wear[2] ? wardrobe(hot + "_leggings") : ItemStack.EMPTY);
+		}
 		if (cap > 0) {
 			Acclimation.setMax(mob, cap);
-			Acclimation.set(mob, MobRules.spawnShift(pr, min, max, cap, pieces * mp.gearPoints, p));
+			Acclimation.set(mob, MobRules.spawnShift(pr, min, max, cap, pieces * mp.gearPoints, cool * mp.gearPoints, p));
 		}
+	}
+
+	/** A Wardrobe clothing piece; empty when Wardrobe is not loaded. */
+	private static ItemStack wardrobe(String path) {
+		var item = ForgeRegistries.ITEMS.getValue(new ResourceLocation("wardrobe", path));
+		return item == null || item == Items.AIR ? ItemStack.EMPTY : new ItemStack(item);
 	}
 
 	private static int wear(Mob mob, EquipmentSlot slot, ItemStack stack) {
@@ -258,33 +292,41 @@ public final class MobTemperature {
 	static void update(Mob mob, Profile pr, MobParams mp) {
 		Level level = mob.level;
 		TempParams p = WorldTemperature.params();
-		double reading = reading(mob, pr, mp, level);
-		int warm = 0;
-		for (ItemStack s : mob.getArmorSlots()) {
-			if (Clothing.familyOf(s).warming()) warm++;
+		long now = level.getGameTime();
+		State s = STATES.computeIfAbsent(mob, m -> new State());
+		int elapsed = s.last <= 0 || now <= s.last ? mp.intervalNear : (int) Math.min(now - s.last, 2L * mp.intervalCalm);
+		s.last = now;
+		double reading = reading(mob, pr, mp, level, s);
+		int warm = 0, cool = 0;
+		for (ItemStack st : mob.getArmorSlots()) {
+			ClothingRules.Family f = Clothing.familyOf(st);
+			if (f.warming()) warm++;
+			if (f == ClothingRules.Family.CLOTHING_WARM || f == ClothingRules.Family.SUN_HAT) cool++;
 		}
-		double felt = MobRules.felt(reading, Acclimation.get(mob), warm, mp, p);
+		double felt = MobRules.felt(reading, Acclimation.get(mob), warm, cool, mp, p);
 		TempScale.Level lv = TempScale.levelOf(felt, p);
 		int size = mob instanceof Slime slime ? slime.getSize() : 0;
 		boolean pet = pet(mob);
 		Outcome o = MobRules.outcome(pr, lv, pet, size, mp);
 		if ((pr.kind() == Kind.SLIME || pr.kind() == Kind.MAGMA_CUBE) && o.jump <= 0) o.slow = Math.max(o.slow, 6);
+		int next = MobRules.nextInterval(o, s.nearSource, mp);
+		s.next = now + next;
 
-		State s = STATES.computeIfAbsent(mob, m -> new State());
 		s.level = lv;
 		s.jump = o.jump;
 		s.knockback = o.knockback;
 		s.worseAim = o.worseAim;
-		int keep = mp.interval + 10;
+		int keep = next + 10;
 		if (o.slow >= 0) mob.addEffect(new MobEffectInstance(MobEffects.MOVEMENT_SLOWDOWN, keep, o.slow, true, false));
 		if (o.weak >= 0) mob.addEffect(new MobEffectInstance(MobEffects.WEAKNESS, keep, o.weak, true, false));
+		levelEffect(mob, o.effect, keep);
 		if (o.noBreed && mob instanceof AgeableMob a && a.getAge() >= 0) {
 			if (a.getAge() < keep) a.setAge(keep);
 			if (a instanceof Animal animal && animal.isInLove()) animal.resetLove();
 		}
 		// damage: "1 heart every 10 s" counted across readings; never pets (SN-H19), never on peaceful (EX-9)
 		if (o.damageEvery > 0 && !pet && level.getDifficulty() != Difficulty.PEACEFUL) {
-			s.damageTicks += mp.interval;
+			s.damageTicks += elapsed;
 			if (s.damageTicks >= o.damageEvery) {
 				int hits = Math.min(2, s.damageTicks / o.damageEvery);
 				s.damageTicks -= hits * o.damageEvery;
@@ -295,18 +337,32 @@ public final class MobTemperature {
 			s.damageTicks = 0;
 		}
 		if (!mob.isAlive()) return;
+		// conversions by felt level (CS-76): 1 minute cold or hot, 10 s freezing or burning
 		if (o.convert != 0) {
-			s.extremeTicks = o.extreme ? s.extremeTicks + mp.interval : 0;
-			boolean now = s.extremeTicks >= mp.convertSeconds * 20
-					|| mob.getRandom().nextDouble() < MobParams.perReading(mp.convertPerMinute, mp.interval);
-			if (now) convert(mob, o.convert > 0, mp);
+			if (s.convertSide != o.convert) {
+				s.convert = 0;
+				s.convertSide = o.convert;
+			}
+			s.convert = MobRules.convertProgress(s.convert, elapsed, o.extreme, mp);
+			if (s.convert >= 1) convert(mob, o.convert > 0, mp);
 		} else {
-			s.extremeTicks = 0;
+			s.convert = 0;
+			s.convertSide = 0;
 		}
 		if (o.split > 0 && size > 1 && mob instanceof Slime slime
-				&& mob.getRandom().nextDouble() < MobParams.perReading(o.split, mp.interval)) {
+				&& mob.getRandom().nextDouble() < MobParams.perReading(o.split, elapsed)) {
 			split(slime);
 		}
+	}
+
+	/** The player level effect on a mob (row temperature #78): the others first come off (they share modifier ids). */
+	private static void levelEffect(Mob mob, @Nullable TempScale.Level want, int ticks) {
+		LevelEffect effect = want == null ? null : TempEffects.effect(want);
+		for (TempScale.Level l : TempScale.Level.values()) {
+			LevelEffect other = TempEffects.effect(l);
+			if (other != null && other != effect && mob.hasEffect(other)) mob.removeEffect(other);
+		}
+		if (effect != null) mob.addEffect(new MobEffectInstance(effect, ticks, 0, true, false, false));
 	}
 
 	private static boolean pet(Mob mob) {
@@ -319,11 +375,12 @@ public final class MobTemperature {
 	}
 
 	/** The world temperature this mob reads (2.8: animals and bugs fewer factors, water mobs only their water). */
-	static double reading(Mob mob, Profile pr, MobParams mp, Level level) {
+	static double reading(Mob mob, Profile pr, MobParams mp, Level level, State s) {
 		BlockPos pos = mob.blockPosition();
 		boolean inWater = mob.isInWater();
 		boolean sky = level.canSeeSky(pos);
 		Cell c = cell(level, pos, sky, inWater, mp);
+		s.nearSource = c.sourced || level.getBlockState(pos).is(BlockTags.SNOW) || level.getBlockState(pos.below()).is(BlockTags.SNOW);
 		if (inWater && Double.isNaN(c.water)) {
 			double w = WaterTemp.base(level, pos);
 			c.water = mp.sources ? BlockHeat.withSources(level, pos, w, true) : w;
@@ -333,8 +390,13 @@ public final class MobTemperature {
 			// heated water (CS-74, row temperature #77): per mob, not shared by the cell
 			double hw = WaterTemp.heatedWater(level, pos);
 			if (!Double.isNaN(hw) && hw > water) water = hw;
+			if (!Double.isNaN(hw)) s.nearSource = true;
+			// water mobs ignore their water's own (biome) temperature but feel heated water (CS-74, row temperature #76)
+			if (pr.kind() == Kind.WATER) {
+				double home = TempScale.comfortableCenter(WorldTemperature.params()) + pr.range().shift * WorldTemperature.params().levelPoints;
+				return Double.isNaN(hw) ? home : Math.max(home, hw);
+			}
 		}
-		if (pr.kind() == Kind.WATER && inWater) return water;
 		double t = MobRules.reading(pr, c.total, c.time, c.height, c.base, c.depth);
 		if (inWater) t = HeatRules.inFluid(t, water, mob.isUnderWater() ? 1 : 0.5);
 		return t;
@@ -348,17 +410,18 @@ public final class MobTemperature {
 			map = CELLS.computeIfAbsent(level.dimension(), k -> new Long2ObjectOpenHashMap<>());
 			Long last = SWEPT.get(level.dimension());
 			if (last == null || now - last >= 200 || now < last) {
-				map.values().removeIf(x -> now - x.tick >= mp.interval || now < x.tick);
+				map.values().removeIf(x -> now - x.tick >= mp.intervalNear || now < x.tick);
 				SWEPT.put(level.dimension(), now);
 			}
 			key = BlockPos.asLong(pos.getX() >> 3, pos.getY() >> 3, pos.getZ() >> 3) * 4 + (sky ? 1 : 0) + (water ? 2 : 0);
 			Cell c = map.get(key);
-			if (c != null && now - c.tick < mp.interval && now >= c.tick) return c;
+			if (c != null && now - c.tick < mp.intervalNear && now >= c.tick) return c;
 		}
 		Cell c = new Cell();
 		c.tick = now;
 		TempCurves.Breakdown b = WorldTemperature.explain(level, pos).breakdown;
 		c.total = mp.sources ? BlockHeat.withSources(level, pos, b.total, false) : b.total;
+		c.sourced = Math.abs(c.total - b.total) >= 1;
 		c.time = b.time;
 		c.height = b.height;
 		c.base = b.base;
@@ -369,11 +432,14 @@ public final class MobTemperature {
 
 	// ── conversions and splits ──────────────────────────────────────────
 
-	/** Skeleton -> stray when cold; zombie -> Frostbitten (when Frostbitten Backport is loaded) cold, husk hot. */
+	/**
+	 * Skeleton -> stray cold, Parched hot (CS-120, when registered); zombie -> Frostbitten (when Frostbitten Backport is
+	 * loaded) cold, husk hot.
+	 */
 	private static void convert(Mob mob, boolean cold, MobParams mp) {
 		EntityType<?> type = mob.getType();
 		EntityType<? extends Mob> to = null;
-		if (type == EntityType.SKELETON && cold) to = EntityType.STRAY;
+		if (type == EntityType.SKELETON) to = cold ? EntityType.STRAY : parched(mp);
 		else if (type == EntityType.ZOMBIE) to = cold ? frostbitten(mp) : EntityType.HUSK;
 		if (to == null || !ForgeEventFactory.canLivingConvert(mob, to, t -> {})) return;
 		Mob out;
@@ -387,6 +453,17 @@ public final class MobTemperature {
 		if (!cold) out.clearFire(); // turning puts a burning zombie out (2.8)
 		if (!mob.isSilent()) mob.level.levelEvent(null, cold ? 1048 : 1041, mob.blockPosition(), 0);
 		STATES.remove(mob);
+	}
+
+	@Nullable
+	@SuppressWarnings("unchecked")
+	private static EntityType<? extends Mob> parched(MobParams mp) {
+		if (!parchedLooked) {
+			parchedLooked = true;
+			ResourceLocation id = ResourceLocation.tryParse(mp.parchedId);
+			parched = id != null && ForgeRegistries.ENTITY_TYPES.containsKey(id) ? ForgeRegistries.ENTITY_TYPES.getValue(id) : null;
+		}
+		return (EntityType<? extends Mob>) parched;
 	}
 
 	@Nullable
