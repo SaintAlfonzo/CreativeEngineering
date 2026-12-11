@@ -161,8 +161,16 @@ Restart the game (new item_dict keys, new client script). Hover items in JEI or 
 - [ ] **PL-11 Pies once (2026-11-30):** hover Apple Pie, Chocolate Pie, Sweet Berry Pie and Pumpkin Pie. -> One
   "Placeable" line each, right under the name (Delightful's second line is gone). With `[qol] placeableTooltips` off,
   Delightful's own gray italic "Placeable" shows instead. Queue CQ-PL-03.
+- [ ] **PL-12 Empty-hand take-back (2026-12-10):** sneak-place Beef Stew and a Corn Popsicle on a block top, then
+  right click each with an empty hand. -> Each block is gone and the food is back in the hand (or added to a stack of it
+  in the inventory). Holding a bowl or another item does nothing new; sneak-placing a food still places it. Scratch
+  SQ-CORN-08, FF-07 in food_families.md.
 
 ## 8. History
+
+- **2026-12-10:** Display Delight's placed dishes (`FoodBlock`, its wide and fiery kinds, and the pack's dish blocks
+  such as the corn popsicle) come back as their food on an empty-hand right click, like the plated blocks (Display
+  Delight member `InterationManager.tryTakeItemWithBareHand`; row `placeable-food #7`). Test PL-12.
 
 - **2026-11-30:** Delightful's duplicate "Placeable" line on pies dropped (Creative Delight mixin), found by the judge of
   scratch r1130pub (CQ-TT-07). Test PL-11, queue CQ-PL-03.

@@ -32,6 +32,9 @@ end: the hand-over lists the test ids to run.
 | tooltips #25 | Glycerol has no Tastes sweet! line: the override was built and then dropped (glycerol is not sugar). Remove the promise from tooltips.md and fixes_compat.md N-02; CQ-TTP-03 checks the line is absent. ui/tooltips #9 keeps its own scope. |
 | food/seasoning #9 | The six flavors without art (ardent_sauce, chorus_sauce, ghost_pepper, glowing_sauce, ice, relish) use the salt seasoning overlay for now. New: a client config picks which seasoning's overlay a seasoned item shows, first or last applied, default last (new row, built in G2). |
 | fungi-delight-port #2 | The doc follows the game's block count (17), unless the 17th is a stray registration: then report it. |
+| placeable-food #7 | Add an empty-hand take-back for every placed FoodBlock dish (G2b). |
+| hearth-and-harvest #15 | Create mixing resolves a conflict to the most complex matching recipe first (most ingredients), falling back to simpler ones only when it cannot run; so acid wins over water + redstone -> mundane potion (G4). |
+| seasoning #36 | Seasoned foods store the first and last applied flavor in their data; the rest of the order is not kept. The client config shows the first or last one, default last (G2b). A seasoning cannot be applied to a food twice: a craft that would add a duplicate is refused (G2b checks or enforces it). |
 
 ## 2. Groups
 

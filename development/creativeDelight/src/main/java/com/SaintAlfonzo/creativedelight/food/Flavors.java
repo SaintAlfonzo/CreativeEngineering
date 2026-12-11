@@ -43,7 +43,7 @@ import net.minecraftforge.registries.ForgeRegistries;
 
 /**
  * Pack flavors: a food carries the flavors put on it as NBT {@code Flavors:["ns:id", ...]} (sorted, so the
- * order they went on doesn't split stacks), and eating it adds each one's bonus on top of the food. Definitions come
+ * order they went on doesn't split stacks; only the first and last applied are noted, {@link #FIRST} / {@link #LAST}), and eating it adds each one's bonus on top of the food. Definitions come
  * from KubeJS at startup ({@code development/creativeDelight/src/main/resources/kubejs_startup/creativedelight/flavors.js} -> {@link #define}), on both sides: the
  * server needs them to match {@link FlavorRecipe} and apply the bonus, the client for {@link FlavorTooltip}.
  * Salt's {@code Salted} is its own mechanism and untouched.
@@ -306,6 +306,15 @@ public final class Flavors {
 			return stack;
 		}
 		CompoundTag tag = stack.getTag();
+		if (tag != null) {
+			// a removed flavor is no longer the first or last applied; the model then falls back
+			if (id.toString().equals(tag.getString(FIRST))) {
+				tag.remove(FIRST);
+			}
+			if (id.toString().equals(tag.getString(LAST))) {
+				tag.remove(LAST);
+			}
+		}
 		if (ids.isEmpty()) {
 			if (tag != null) {
 				tag.remove(TAG);
@@ -402,17 +411,68 @@ public final class Flavors {
 		return out;
 	}
 
-	/** {@code stack} (modified) with {@code adding} added to its flavors, the list kept sorted. */
+	/**
+	 * {@code stack} (modified) with {@code adding} added to its flavors, the list kept sorted. The first and last
+	 * applied flavor are noted beside it ({@link #recordApplied}).
+	 */
 	public static ItemStack with(ItemStack stack, Collection<ResourceLocation> adding) {
+		List<ResourceLocation> before = of(stack);
+		boolean hadAny = !before.isEmpty() || salted(stack);
+		List<ResourceLocation> added = new ArrayList<>();
+		for (ResourceLocation id : adding) {
+			if (!before.contains(id) && !added.contains(id)) {
+				added.add(id);
+			}
+		}
 		Set<ResourceLocation> all = new TreeSet<>(Comparator.comparing(ResourceLocation::toString));
-		all.addAll(of(stack));
+		all.addAll(before);
 		all.addAll(adding);
 		ListTag list = new ListTag();
 		for (ResourceLocation id : all) {
 			list.add(StringTag.valueOf(id.toString()));
 		}
 		stack.getOrCreateTag().put(TAG, list);
+		recordApplied(stack, hadAny, added);
 		return stack;
+	}
+
+	/** NBT keys beside the sorted list: the first and the last flavor put on the food (seasoning #36). */
+	public static final String FIRST = "FlavorFirst";
+	public static final String LAST = "FlavorLast";
+
+	/** True if the stack carries Salt's {@code Salted} tag. */
+	public static boolean salted(ItemStack stack) {
+		CompoundTag tag = stack.getTag();
+		return tag != null && tag.contains("Salted");
+	}
+
+	/**
+	 * Notes {@code added} (new to the food, in the order they went on; {@link #SALTED} for Salt's salting) as the
+	 * last applied flavor, and the first one as the first applied when the food carried none before ({@code hadAny}
+	 * false). Food seasoned before these keys existed has no {@link #FIRST}; it stays without one, and
+	 * {@code FlavoredItemModel} falls back to every overlay. The same flavors put on in a
+	 * different order no longer stack.
+	 */
+	public static void recordApplied(ItemStack stack, boolean hadAny, List<ResourceLocation> added) {
+		if (added.isEmpty()) {
+			return;
+		}
+		CompoundTag tag = stack.getOrCreateTag();
+		if (!hadAny) {
+			tag.putString(FIRST, added.get(0).toString());
+		}
+		tag.putString(LAST, added.get(added.size() - 1).toString());
+	}
+
+	/** The noted first ({@code first} true) or last applied flavor, or null when not noted. */
+	@Nullable
+	public static ResourceLocation applied(ItemStack stack, boolean first) {
+		CompoundTag tag = stack.getTag();
+		String key = first ? FIRST : LAST;
+		if (tag == null || !tag.contains(key, Tag.TAG_STRING)) {
+			return null;
+		}
+		return ResourceLocation.tryParse(tag.getString(key));
 	}
 
 	/**
