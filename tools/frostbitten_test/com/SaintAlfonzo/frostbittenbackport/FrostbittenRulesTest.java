@@ -103,6 +103,11 @@ public final class FrostbittenRulesTest {
 		check(FrostbittenRules.thickSpotLayers(false, 40, 30, 0.4, 0.1, 2) == 0, "inner column: single lid");
 		check(FrostbittenRules.thickSpotLayers(true, 20, 30, 0.4, 0.1, 2) == 0, "small crevasse: single lid");
 		check(FrostbittenRules.thickSpotLayers(true, 40, 30, 0.4, 0.5, 2) == 0, "roll over the chance: single lid");
+		// CS-92 (FBB-H02): crevasse air gap, flat water 0 to 3 under the lids
+		check(FrostbittenRules.crevasseGapFill(60, 60, 0, 3) == 59, "gap 0: water right under the lid");
+		check(FrostbittenRules.crevasseGapFill(60, 60, 3, 3) == 56, "gap 3: three blocks of air");
+		check(FrostbittenRules.crevasseGapFill(60, 62, 3, 3) == 58, "lids 2 apart: gap shrunk to 1, highest lid 3 above air");
+		check(FrostbittenRules.crevasseGapFill(60, 65, 2, 3) == 59, "lids 5 apart: gap 0, never water over the lowest lid");
 		check(FrostbittenRules.ICICLE_MAX_GROWTH == 4 && FrostbittenRules.BRITTLE_ICE_DELAY == 24, "26.4 growth cap 4, brittle ice 24 ticks");
 		System.out.println(fails == 0 ? "ALL " + checks + " OK" : fails + " FAILED of " + checks);
 		System.exit(fails == 0 ? 0 : 1);

@@ -223,4 +223,14 @@ public final class FrostbittenRules {
 		if (!edge || footprint < minFootprint || roll >= chance) return 0;
 		return Math.max(0, layers);
 	}
+
+	/**
+	 * Crevasse water level with an air gap under the lid (pack, CS-92): flat, {@code gap} blocks of air under the lowest
+	 * lid, the gap shrunk so the highest lid has at most {@code maxGap} blocks of air (never below 0; a crevasse whose
+	 * lids differ by more than {@code maxGap} has more air under its highest lids).
+	 */
+	public static int crevasseGapFill(int lowestLid, int highestLid, int gap, int maxGap) {
+		int g = Math.max(0, Math.min(gap, maxGap - (highestLid - lowestLid)));
+		return lowestLid - 1 - g;
+	}
 }

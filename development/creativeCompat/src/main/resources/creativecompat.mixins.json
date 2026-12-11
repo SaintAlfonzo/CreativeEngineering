@@ -41,6 +41,7 @@
     "IwIcicleWeaponMixin",
     "IwIcicleBaseStateMixin",
     "IwIcicleBaseMixin",
+    "IwThinIceNoSpillMixin",
     "MonsterBoxBlockEntityMixin",
     "CreateBreakerMonsterBoxMixin",
     "DiFeatherEntityMixin",

@@ -324,3 +324,13 @@ cross; a standing column shows it turned over (`x` 180) like the thin one. No ne
 - a: as built (rec)
 - b: other length or share, or own collar art (name it)
 - Answer:
+
+CS-153. **Crevasse air gap and thin ice that holds water (agent default 2026-12-11, built, unconfirmed).** The air gap is
+drawn once per crevasse (uniform 0 to 3) and the water is one flat level under the lowest lid, so neighboring columns
+never spill into each other; the gap shrinks so the highest lid has at most 3 blocks of air (lids more than 3 apart:
+gap 0 under the lowest, more air under the highest). The non-leak mixin stops water spreading out of any Immersive
+Weathering thin ice block anywhere (sideways too), not only crevasse lids; broken thin ice still turns to water. Brittle
+ice was already removed in the pack (`removed_items.js`). Row `biomes #26`.
+- a: as built (rec)
+- b: per-column gaps, or only downward spills stopped (name it)
+- Answer:

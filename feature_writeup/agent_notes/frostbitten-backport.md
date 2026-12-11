@@ -43,7 +43,13 @@ Written 2026-12-06 at part A. Row status lives in `todo.csv`; this note keeps se
   Creative Worldgen packs (`frostbittenbackport+immersive_weathering[+terralith]`). The override halving Immersive
   Weathering's `icicles` placed feature is in `kubejs/data/immersive_weathering/`: Creative Worldgen's packs are added
   at `Pack.Position.BOTTOM`, below mod data, so they cannot override another mod's data JSON.
-- Immersive Weathering thin ice reports a water source as its fluid: over air it leaks, and water under it resets fall
-  distance (its fall crack needs more than 0.5 blocks). Hence `fill_to_surface` and pre-cracked lower layers (CS-92).
+- Immersive Weathering thin ice reports a water source as its fluid and schedules a fluid tick on every shape update:
+  over air it leaked until Creative Compat's `IwThinIceNoSpillMixin` (FlowingFluid.spread HEAD skip for thin ice,
+  `biomes #26`); crevasses now use `air_gap` (0 to 3 blocks, CS-92, CS-153). Water under thin ice resets fall
+  distance (its fall crack needs more than 0.5 blocks), hence the pre-cracked lower layers.
+- `CrevasseConfig` is at RecordCodecBuilder's 16-field limit: pack fields past it go into an inline `MapCodec`
+  (`PackFill`: `fill_to_surface`, `air_gap`), same JSON level.
 - `IcicleBlock` keeps the base in `onPlace` / `onRemove` (server only, walks to the column's first segment); worldgen
-  sets it directly. Thick (Immersive Weathering) icicles have no base state (CS-88).
+  sets it directly. Thick (Immersive Weathering) icicles get the same `attached` state from Creative Compat
+  (`ThickIcicleBase`, `IwIcicleBaseStateMixin` adds it in PointedDripstoneBlock's state definition only for that
+  class; `temperature #87`), drawn by the pack blockstate in `kubejs/assets/immersive_weathering/`.

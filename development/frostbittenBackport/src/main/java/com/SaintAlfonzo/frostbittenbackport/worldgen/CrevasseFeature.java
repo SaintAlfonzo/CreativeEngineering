@@ -12,6 +12,7 @@ import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
 import net.minecraft.util.Mth;
 import net.minecraft.util.RandomSource;
+import net.minecraft.util.valueproviders.IntProvider;
 import net.minecraft.world.level.ChunkPos;
 import net.minecraft.world.level.WorldGenLevel;
 import net.minecraft.world.level.block.Block;
@@ -29,7 +30,9 @@ import org.jetbrains.annotations.Nullable;
  * column is carved {@code carve_depth} deep (less toward the ends), filled with {@code fill_block} from the fill level
  * down, its outer sides and bottom sealed with the floor block it had, and capped with {@code surface_block}. 26.4
  * fills to {@code fill_depth} under the origin, leaving air under the lid; {@code fill_to_surface} fills each column to
- * just under its lid instead. Thick spots (pack, FB-4) stack more lid layers under edge columns of large crevasses.
+ * just under its lid instead; {@code air_gap} (pack, CS-92) fills to one flat level 0 to 3 blocks under the lids
+ * ({@link FrostbittenRules#crevasseGapFill}). Thick spots (pack, FB-4) stack more lid layers under edge columns of
+ * large crevasses.
  */
 public class CrevasseFeature extends Feature<CrevasseConfig> {
 	public CrevasseFeature(Codec<CrevasseConfig> codec) {
@@ -65,10 +68,15 @@ public class CrevasseFeature extends Feature<CrevasseConfig> {
 
 		int lowest = columns.values().stream().mapToInt(col -> col.surface.getY()).min().orElse(origin.getY());
 		int sharedFill = Math.min(origin.getY() - fillDepth, lowest - 1);
+		if (c.airGap().isPresent()) {
+			int highest = columns.values().stream().mapToInt(col -> col.surface.getY()).max().orElse(origin.getY());
+			IntProvider gap = c.airGap().get();
+			sharedFill = FrostbittenRules.crevasseGapFill(lowest, highest, gap.sample(random), gap.getMaxValue());
+		}
 		List<Column> sorted = columns.values().stream()
 				.sorted(Comparator.comparingInt((Column col) -> col.surface.getX()).thenComparingInt(col -> col.surface.getZ())).toList();
 		for (Column col : sorted) {
-			int fill = c.fillToSurface() ? col.surface.getY() - 1 : sharedFill;
+			int fill = c.fillToSurface() && c.airGap().isEmpty() ? col.surface.getY() - 1 : sharedFill;
 			if (carve(c, level, columns, col, fill, random)) thicken(c, level, columns, col, random);
 		}
 		return true;

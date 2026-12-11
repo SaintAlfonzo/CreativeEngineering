@@ -254,6 +254,8 @@ public class CompatMixinPlugin extends GatedMixinPlugin {
 			// the thick icicle's attached base (CS-88, temperature #87); its art is Frostbitten Backport's collar
 			Map.entry("IwIcicleBaseStateMixin", List.of("immersive_weathering", "frostbittenbackport")),
 			Map.entry("IwIcicleBaseMixin", List.of("immersive_weathering", "frostbittenbackport")),
+			// Immersive Weathering's thin ice holds its water over air (crevasse lids, CS-92, biomes #26)
+			Map.entry("IwThinIceNoSpillMixin", List.of("immersive_weathering")),
 			// Transfer Items returns curios to their recorded slots (corpse/CorpseCurios, plan_corpses.md 3.6 item 4)
 			Map.entry("CorpseTransferMessageMixin", List.of("corpse", "curios")),
 			// GeckoLib item in the hotbar flushing ImmediatelyFast's HUD item batch (plan_portal_gun.md 2)
