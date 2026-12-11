@@ -1,12 +1,12 @@
 # Scratch runner claim
 
 One session runs scratch servers or clients at a time (skill `scratch-test`, part B1). Claim this file before
-Updated: 2026-12-11 15:00
-State: idle
-Runner: scratch runner subagent (wave 3b) of the orchestrator session "Orchestrating feature builds and scratch tests" (2026-12-11)
-ETA: -
-Phase: done
-Run: -
+Updated: 2026-12-11 15:37
+State: running
+Runner: scratch runner subagent (wave 3c) of the orchestrator session "Orchestrating feature builds and scratch tests" (2026-12-11)
+ETA: 16:58 (about 81 min left)
+Phase: step 1/16 S3_a_play.qb section 1 group A (3 rows)
+Run: r1211w3cs (qrun.py drive, state perf/runs/r1211w3cs/drive/state.json)
 Previous: r1211w3b finished 2026-12-11 15:00: wave 3b (fix C and D retests, w3 rerun list, FBB-13): drives r1211w3bs + r1211w3bsr, capture client, IP-64 own client, CQ-IP-64 pair; PASS 19, FAIL product 10, BATCH-FAULT 1, INCONCLUSIVE 1 (CR-119), LOOK owner 3; [scratch_run_2026-12-11b.md](scratch_run_2026-12-11b.md) 12
 Previous: r1211w3a finished 2026-12-11 13:22: wave 3a (eat-row rewrites, r1205 C3 pairs, 14 old client rows), 2 client launches + 2 pair runs on the wave 2b snapshot jars: PASS 3, LOOK owner 11, FAIL product 3 (FF-16, CQ-HH-204, CQ-BR-12), BATCH-FAULT 7, INCONCLUSIVE 1 (CQ-SRM-04); [scratch_run_2026-12-11b.md](scratch_run_2026-12-11b.md) 11
 Previous: r1211w2b finished 2026-12-11 12:00: wave 2b (Cold Sweat scope 5, fix retests, client capture launch, IP-64, pairs): server drive r1211w2bs + reruns r1211w2bsr, r1211w2bsr2; PASS 35, FAIL product 22, BATCH-FAULT 13, LOOK owner about 70; SQ-ELB-43, SQ-NP-06, CQ-CR-112 PASS; IP-65, SQ-OXD-19, IP-64, FBB-05, FBB-13 FAIL; [scratch_run_2026-12-11b.md](scratch_run_2026-12-11b.md) 10

@@ -57,6 +57,7 @@ do {"screen": "jei_uses:minecraft:dragon_breath"}
 shot po11_dragon_breath_uses
 do {"screen": "jei_category:creativebrewing:automated_potion_mixing"}
 shot po19_automated_potion_mixing
+# W3c 2026-12-11 (r1211w3c) BATCH-FAULT, rewrite: `anchor gui` needs a container screen and a JEI recipe screen is none (3 hovers here); `jei_recipes:fungidelight:burrowing` names an effect, not an item (JEED page). The SNBT jei_recipes step works since generators-and-tests #67
 do {"hover": {"anchor": "gui", "x": 30, "y": 20}}
 shot po20_mixing_fluid_tooltip
 do {"screen": "jei_category:creativebrewing:lingerification"}

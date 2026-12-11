@@ -749,6 +749,8 @@ the removed `feature_writeup/testing/scratch_queue.md` under "World groups" (git
 - `@phase worldgen` rows with `@group A` or `C` get a superflat world from the driver, so `locate` of a structure or biome answers "Could not find" in milliseconds (SQ-PST-12, SQ-TER-01b, SQ-META31-04b in r1129cmr). Such rows need `@group B` (or a fresh normal world) or a `/place` rewrite.
 ## Clients
 
+- `run_captures.py serve --help` has no help mode: it launches a capture client (r1211w3a, r1211w3c). Read the
+  script's docstring (`sed -n 1,60p`) instead, and check `game_jvms.sh` after any run_captures call.
 - `item replace ... with ITEM 64` is refused for an item that stacks lower ("can only stack up to 16", Yuushya
   primitives): the row then shoots an empty screen; give the item's own stack size (r1211w1, CQ-YMB-09).
 - A pair client teleported to a fixed y falls (survival): put a barrier platform under it first, `srv> fill {X1-1} Y-1
