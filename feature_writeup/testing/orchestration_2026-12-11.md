@@ -29,6 +29,81 @@
   index; 2026-12-11 a commit swept up another agent's staged files); check `git diff --cached --name-only` inside it.
 - No game JVM from a build agent; scratch runs belong to the scratch agent only.
 
+## Hand-over (2026-12-11, wrap-up on owner request)
+
+Row status is in `todo.csv`; this is the owner's checklist. Scratch results: [scratch_run_2026-12-11.md](scratch_run_2026-12-11.md)
+(wave 1), [scratch_run_2026-12-11b.md](scratch_run_2026-12-11b.md) (waves 2 to 3d, sections 9 to 14).
+
+### Outcome per plan
+
+| Plan | State |
+|---|---|
+| Item physics 3 | Finished (changelog bullet). IP-64, CQ-IP-64, IP-65 PASS after fixes. |
+| Creative Oxidation | Finished (changelog family "Copper and Iron Aging"). SQ-OXD-19 merged nugget fix (startup script) in wave 3d. |
+| Cold sweat | Built through the plan finish (Temperature and Snow bullet with sub-bullets; review them in the release pass). Held: `creative-split #5` (CS-34: another session's item physics files uncommitted). Art owed: `temperature #74` dripping overlay, `#26` icons. |
+| Electrified | `#11`, `#14`, `#16` built; SQ-ELB-43, SQ-ELB-45 PASS; `#5`, `#6` pinned. |
+| Dated fixes | Buildable rows built; block cut (`performance-and-server #45`) PASS; `creativebrewing/publish #3` left (outward-facing). |
+| Yuushya | Nothing to build; YMB-15 FAIL (`mod-integration #166`, owner question). |
+
+### Owner decisions waiting (defaults are built unless marked question)
+
+- [plan_cold_sweat_decisions.md](../plan_cold_sweat_decisions.md): CS-122 to CS-148 (earlier), CS-149 to CS-162 (built
+  readings; CS-157 freeze recipe differs from the CS-44 wording, CS-160 structure difficulty, CS-161 layers per shape),
+  CS-163 to CS-167 (questions: heated water blend, honey heat, plastic 50.0 vs 41.25, iron floor 0, 30 untagged armor
+  ids), CS-168 to CS-174 (CS-172: ice crystals on bare cave stone, look wanted).
+- [plan_dated_fixes_decisions.md](../plan_dated_fixes_decisions.md): DF36 to DF51 (DF46, DF47 open questions; DF48 block
+  cut survivors; DF49 small Dark Fire frames; DF50 honey/slime camo; DF51 jug fills on click).
+- [plan_item_physics_3_decisions.md](../plan_item_physics_3_decisions.md) Q6 to Q8;
+  [plan_creative_oxidation_decisions.md](../old_plans_need_execute/plan_creative_oxidation_decisions.md) D6 (merged
+  nugget inedible); [plan_scratch_fixes_1210_decisions.md](../plan_scratch_fixes_1210_decisions.md) D1 (waffle stack
+  taken whole); electrified SE-35 to SE-38; R33 to R45.
+- Single questions: `potion-buckets #6` (tooltip 0:27 is the scaled lingering duration; recommended: fix PB-02 and
+  section 2.4 of potion_buckets.md); CQ-FDI-06 (max health 24 from the Raspberry Pie ladder vs FDI-03 "10 hearts");
+  116 Domum Ornamentum cactus ids in the cut list that the current jars do not register; CSW-21 region snow text.
+- License flags in sources.csv for owner-named sources: Create 6.0.10 assets ARR, Create Deco 2.1.3 ARR, Design n'
+  Decor MIT and ARR.
+
+### Owner looks (shots, all checks of the row passed)
+
+- Block cut PF-45: `test_captures/judgement/qrun_pf45_res4/`.
+- Cold sweat client rows: `test_captures/judgement/qrun_r1211_csw_client_res/`.
+- Oxidation: `qrun_r1211_oxd_new_res/`, `qrun_r1211_CQ-OXD-CAP_res/`, `qrun_rows_OXD_res/CQ-OXD-01_stages_1..4.png`;
+  previews `feature_writeup/renders/oxidation_compare/` (coin_final, coin_outline_preview, fluid_family_1/2,
+  createdeco_family, dndecor_family); fungal icon `feature_writeup/renders/fungal_icon/out/red_colony.png`.
+- CQ-ELB-45, IP-64: `qrun_r1211_w2b_rows_res/`. Yuushya: `qrun_ymb09_rerun_res/CQ-YMB-09_stonecutter.png`. WE:
+  `qrun_pair_res2/CQ-WE-37_*.png`, `CQ-WE-38_hud_*.png`.
+- Wave 3a/3c client rows: `qrun_rows_HH_res/`, `qrun_r1208_client_tail_res/`, `qrun_r1205_C1_gear_res/`,
+  `qrun_r1205_C2_misc_client_res/`, `qrun_r1205_C2_pots_res/`, `qrun_r1205_C2_food_res/`, `qrun_r1205_C2_jei_res/`,
+  `qrun_r1205_C2_potions_res/`, `qrun_rows_CNS_res/`, `qrun_r1205_C2_kitchen_res/`, `qrun_r1205_C2_roll_res/`,
+  `qrun_pair_res_c3r/` (all under `test_captures/judgement/`).
+
+### Jars and files
+
+- 13 jars built, not installed (`python3 tools/jarstamp.py pending`): installs were held while scratch runs used the
+  build jars, and are left for the owner. Creative Common needs a restart (item_dict keys, block cut swaps, dummy swap
+  mixin). Builds from the working tree include another session's uncommitted `ChangelogPanel.java` edit.
+- Config edits this session (each copied to `configs_edited/root_config/`): `debugify.json` (MC-214147 off),
+  `frostbittenbackport-common.toml` (ice caves off, icicle item), `creativedelight-common.toml` (seasonedOverlay),
+  `coldsweat/item.toml`, `coldsweat/world.toml`, `creativeelements-client.toml`, `creativecalendar-common.toml`.
+- Owner's enabled resource pack "Create Tweaks Compats.zip": copper_ingot.png removed (original in
+  `configs_edited/resourcepacks/original/`, R37). `server_mods/witchmobility-1.3.2-1.19.2.jar` still present (mod left
+  the pack 2026-12-10).
+- check_all FAILs not from this orchestration, still open: comment_dates, tab_indent, iso_dates_docs (todo.csv),
+  optional_ref_audit, test_perf_gen, test_perf_hooks, test_rp_ladder (rerun gen_rp_ladder.py), test_texturetools.
+- `crops #67`: 23 `removed feature minecraft:rubber_tree_placement is still in <biome>` boot errors (remove id looks
+  wrong). Third-party: redeco-1.5.0 shovel/hoe tag files fail to parse.
+
+### Testing left
+
+- Wave 3d (run doc section 14) PASS: CSW-21, CSW-56, CSW-66, FBB-05, SQ-FBB-15b (58 Parched), SQ-OXD-19, FBB-13
+  server half (1194 crystals), SQ-TPF-13. Still FAIL: Hearth/Icebox never light (CSW-04, -40, -67; HotFuel burns but
+  `lit=false`), CSW-88 (supercooled skin still freezes a warm body), CR-119 (0 cane on the same seed that gave 7 in
+  wave 3b; suspected product fault). To judge: SQ-NP-01, SQ-MS-01 (row likely stale), SQ-MS-02.
+- Retests queued, not run: CQ-HH-101, CQ-PO-01, SQ-RE-16 (new devtools jar).
+- Rows still `@draft`: CSW-84, CSW-89 (no fixture in the writeup).
+- Backlog: `qrun.py drive resume r1211w3db` runs the 21 ids it did not reach (listed in run doc section 14); about 149
+  more server ids in `perf/runs/r1211w3db/backlog/plan.json` and 74 client ids were never taken.
+
 ## Log
 
 Clock times are approximate (within about 10 minutes).
@@ -226,3 +301,62 @@ Clock times are approximate (within about 10 minutes).
   (held, CS-34) and owed art (`temperature #74`, `#26`). All build lanes idle; remaining work is scratch testing.
 - 2026-12-11 07:55: oxidation doc leftovers done (9cadb1498): OXD-17..20 in user_checks.md, aging.js header 37 items
   x 3 stages x 2 = 222 recipes.
+- 2026-12-11 11:00: wave 2b runner: server drive r1211w2bs done (18 steps), rerun drive r1211w2bsr done, client capture
+  launch r1211w2bc running (client up ~55 min, log live). Seen in the capture client log: redeco-1.5.0 jar's
+  mineable/shovel and mineable/hoe block tags fail to parse ("Not a JSON object: null"); third-party, noted for the
+  owner, not chased.
+- 2026-12-11 12:05: wave 2b runner done (eaf8cca64, ee6acf673, 529d040ae; scratch_run_2026-12-11b.md 10.4). Cold
+  sweat server 31 PASS / 18 FAIL / 4 BATCH-FAULT; retests SQ-ELB-43, SQ-NP-06, CQ-CR-112 PASS, CR-119 probe shows the
+  biome modifier is the cause; IP-65 down to 6 new items; FAIL SQ-OXD-19, IP-64, FBB-05, FBB-13 (old jar), CSW-66,
+  -67, -68, -69, -78, -93, -97, SQ-FBB-15b, SRM-36, CQ-CSW-99; ~60 client LOOKs; C3_pair fails during the 9 GB swap
+  not judged. Wave 3: fix agent C (cold sweat fails), fix agent D (IP-65, IP-64, SQ-OXD-19, CR-119), row rewrite agent
+  (failed-twice rows, climate-seasonless rows, eat rows), then a wave 3 runner.
+- 2026-12-11 12:30: row rewrite agent done (d1554b998): CSW-56, -61, -88, -96, CQ-CSW-66, -96, -97, CQ-POT-11, SQ-OXD-19
+  checks, ten plains climate rows (snowRegion off), five eat rows (RP.qb drain); CSW-84, -89 stay drafts (no fixture in
+  the writeup). Rerun list: tools/scratch_query/batches/r1211/w3_rerun_list.md. Wave 3 runner waits for fix agents C, D.
+- 2026-12-11 12:11: disk LOW alert (8 GB free at 12:01); `qclean.py --old --apply` freed 18 GB of finished, judged
+  scratch server dirs (list perf/cleanup/2026-12-11_1211_old.csv); 33 GB free. Wave 3a runner started (eat rows,
+  CQ-POT-11, C3_pair at 5G, 14 undiagnosed client rows).
+- 2026-12-11 12:40: fix agent D done: IP-65 (170750de5, fbedf1ed4; Q8), IP-64 operators see untabbed op items
+  (540962882), SQ-OXD-19 merged nugget made inedible (031cfe0b3, startup script; D6), CR-119 live-feature diagnostic in
+  _biome_rules.js (b6417da57; row stays Planned). Retests go to wave 3b with fix agent C's reruns.
+- 2026-12-11 12:55: fix agent C done (410025a66): CSW-66, -69, -78, -97, SRM-36, CQ-CSW-99 product fixes; CSW-68, -93,
+  SQ-FBB-15b test fixes; FBB-05 and CSW-67 cause not found, rows now read diagnostics; CS-163..167 owner questions,
+  CS-168..170 defaults. Wave 3b runner started; waits for the wave 3a runner to release RUNNER.md.
+- 2026-12-11 13:30: wave 3a runner done (f4dc679ed; run doc section 11): 25 rows, PASS 3, LOOK 11, FAIL 3 (FF-16
+  placeable-food #3, CQ-HH-204 -> hearth-and-harvest #19 jug, CQ-BR-12 -> blockrunner #37 honey camo), 7 second-fault
+  batch rows, CQ-SRM-04 inconclusive, CQ-FDI-06 doc conflict for the owner. Wave 3b now holds the runner slot. Fix
+  agent E started (`hearth-and-harvest #19`, `blockrunner #37`, qrun driver NBT for `jei_recipes:`, the 7 row rewrites).
+- 2026-12-11 14:00: fix agent E done (f995126d1): `hearth-and-harvest #19` jug fills from a fluid source on click,
+  sneak places (DF51; the test loss was Quark reacharound over the void); `blockrunner #37` FramedBlocks refuses honey
+  camo, tests use clay (DF50); driver `generators-and-tests #67`: SNBT in jei_recipes:/jei_uses:, creative tab list on
+  a miss, sneak held 3 ticks before use; HH-106, -304, -101, -206 rewrites. Creative Delight and Creative Devtools
+  built. Retests (CQ-HH-204, CQ-BR-12 pair, BR-15, CQ-JC-06, CQ-HH-101, -106, -206, -304, -601, FF-16) queued for
+  wave 3c after wave 3b.
+- 2026-12-11 15:00: wave 3b runner done (726b01d0e; run doc section 12): PASS 19 (CSW-68, -69, -78, -93, -97, SRM-36,
+  CQ-CSW-99, IP-64, CQ-IP-64, IP-65, CSW-11, -17, -19, -20, -27, -42, -47, -61, -96), FAIL 10 (CSW-66 hide count,
+  CSW-67/-04/-40 Hearth never insulates, FBB-05 skeleton never counts TicksFrozen, SQ-OXD-19 nugget script throws,
+  CSW-21, CSW-56, CSW-88, FBB-13), SQ-FBB-15b test dimension spawns nothing, CR-119 0 rule features missing (river 5
+  cane). Next: wave 3c runner (fix E retests), fix agent F (cold sweat), fix agent G (SQ-OXD-19, CR-119, doc 15%->40%).
+- 2026-12-11 15:15: fix agent G done (3673d249e): SQ-OXD-19 script sets `item.foodProperties = null` (Rhino overload
+  ambiguity; headless harness checked) and logs errors; CR-119 no product fault shown (all 7 cane in beach cells), row
+  rewritten to read the biome under each cane; frostbitten_backport.md icicle share corrected. Side finding logged on
+  `crops #67`: 23 `removed feature minecraft:rubber_tree_placement is still in <biome>` errors.
+- 2026-12-11 15:25: fix agent F done (68fd3b957, 84abbb231): FBB-05 Debugify MC-214147 off (config + configs_edited;
+  CS-171), FBB-13 crystals also on cave stone (Creative Worldgen; CS-172 owner look), test fixes for CSW-04, -40, -67
+  (Hearth smokestack read on its first tick; CS-173), CSW-66 (baby hoglins), CSW-21 (CS-174), CSW-56, CSW-88,
+  SQ-FBB-15b (pregen). Wave 3d queued after wave 3c: CSW-04, -21, -40, -56, -66, -67, -88, FBB-05, SQ-TPF-13, FBB-13,
+  SQ-FBB-15b, SQ-OXD-19, CR-119.
+- 2026-12-11 16:21: wave 3c runner done (a84ddb6bd, f98124773; run doc section 13): fix E holds (jug fills, clay camo -0.04, SNBT
+  jei_recipes:, CQ-BR-12 PASS); backlog drive 24 server ids PASS; owner LOOK 8; FAIL CQ-HH-101 -> `hearth-and-harvest
+  #20` (sneak + use takes a whole 4-waffle stack), CQ-PB-01 -> `potion-buckets #6` (owner: 0:27 vs doc 0:22); batch
+  CQ-PO-01, SQ-RE-16. About 171 backlog server ids left. Wave 3d runner now has the slot. Fix agent H started (#20,
+  CQ-PO-01, SQ-RE-16).
+- 2026-12-11 16:35: fix agent H done (b614a2cbb): `hearth-and-harvest #20` is the crouch-click pile pickup (placeable-food #7,
+  waffle in the pile table), kept; owner D1 in plan_scratch_fixes_1210_decisions.md; CQ-HH-101 row rewritten.
+  CQ-PO-01 and SQ-RE-16 rewritten (rdetail prints IE secondary outputs, `generators-and-tests #68`, devtools built).
+  `potion-buckets #6`: 0:27 is the scaled lingering duration (x1.2), PB-02 doc stale; owner question. Retests
+  CQ-HH-101, CQ-PO-01, SQ-RE-16 queued for the next runner.
+- 2026-12-11 17:26: wave 3d runner done (21ae6848d, 42a4ed718; run doc section 14), stopped at a step boundary on the owner's
+  wrap-up. PASS CSW-21, -56, -66, FBB-05, SQ-FBB-15b, SQ-OXD-19, FBB-13 (server), SQ-TPF-13; FAIL Hearth rows, CSW-88,
+  CR-119. Orchestration ended; hand-over section above. No jar installed; no game JVM of this orchestration running.
