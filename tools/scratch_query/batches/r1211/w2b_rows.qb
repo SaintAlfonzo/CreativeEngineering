@@ -1,0 +1,236 @@
+# SPDX-License-Identifier: GPL-3.0-only
+# Scratch run r1211w2b (2026-12-11): rows wave 2 left without one (scratch_run_2026-12-11b.md section 9):
+# CQ-ELB-45 (capture client, default capture world), SQ-OXD-19 (server, group A), IP-64 (two halves: a capture client
+# on a world WITHOUT cheats, and a pair run on a dedicated server).
+#
+# IP-64 single-player half needs its own capture launch: the default capture world has cheats on, and a single-player
+# owner of a cheats world stays an operator (level 4) whatever the Open to LAN screen says, so JEI would always show
+# the gated items. A dedicated-server world has allowCommands:0b in level.dat; copy one unpatched (never through
+# sp_world.py, which turns cheats on) and serve it with --world-src. The driver's own `cmd` steps still run at
+# permission 4 (Steps.java withPermission(4)), so the row can switch game modes without cheats.
+
+@@section 1
+@@title CQ ELB HV pylon tooltip and JEI information, 2026-12-11 ([electrified_blocks.md](../../../../feature_writeup/electrified_blocks.md) ELB-45 client half; TODO `electrified-blocks #16`)
+@@family client/tooltips/tech
+@@feature electrified_blocks
+@@phase client
+@@date 2026-12-11
+@@jars creativeengineering creativedevtools
+@@sources feature_writeup/electrified_blocks.md feature_writeup/testing/user_checks.md
+@@code development/creativeEngineering/src/main/java/com/SaintAlfonzo/creativeengineering/electrified kubejs/assets/creativeengineering/kubejs/engineering/electrified_jei.js
+@@table
+## CQ-ELB-45 | HV pylon tooltip "Cannot be insulated with rubber" (LV and MV none); the pylons' JEI information page says HV cannot be insulated
+@group client
+@commands tooltip text of the LV, MV and HV pylon items; JEI recipes page of the HV pylon (the information tab), shot
+@pass READ: HV `Cannot be insulated with rubber`; LV and MV no such line. LOOK: the line is gray; the JEI information page ends "Use rubber on a side of an LV or MV pylon to insulate it, an axe to scrape it off. HV pylons cannot be insulated."
+@fails lang tooltip.creativeengineering.pylon.no_rubber and the pylon item's appendHoverText (R120); kubejs/assets/creativeengineering/kubejs/engineering/electrified_jei.js (information page)
+@from ELB-45
+do {"macro": "clean_shot"}
+do {"tooltip_text": "creativeengineering:pylon_hv", "expect": "\\d+: Cannot be insulated with rubber$"}
+do {"tooltip_text": "creativeengineering:pylon_lv", "reject": "insulated with rubber"}
+do {"tooltip_text": "creativeengineering:pylon_mv", "reject": "insulated with rubber"}
+do {"tooltip": "creativeengineering:pylon_hv"}
+shot tooltip_hv
+do {"screen": "close", "allow_fail": true}
+do {"wait": "jei"}
+do {"screen": "jei_recipes:creativeengineering:pylon_hv"}
+do {"wait": 10}
+do {"screen_info": true, "expect": "RecipesGui"}
+shot jei_info_hv
+do {"screen": "close"}
+do {"macro": "clean_shot_end"}
+look CQ-ELB-45: tooltip_hv shows the line in gray; jei_info_hv is the pylons' information page with the HV sentence (owner)
+
+@@section 2
+@@title SQ OXD copper nuggets: recipescan, recipes and tag, 2026-12-11 ([plan_creative_oxidation.md](../../../../feature_writeup/old_plans_need_execute/plan_creative_oxidation.md) section 5 SQ-OXD-19; TODO `metal-and-materials #2`)
+@@family server/data/tech
+@@feature create_oxidized
+@@phase server
+@@date 2026-12-11
+@@jars creativecommon creativedevtools
+@@sources feature_writeup/old_plans_need_execute/plan_creative_oxidation.md
+@@code development/creativeCommon/src/main/resources/kubejs_startup/creativecommon/_lib/item_dict.js kubejs/startup_scripts/removed/removed_items.js kubejs/server_scripts
+@@table
+## SQ-OXD-19 | Create's copper nugget is the only copper nugget: no recipe names IE's or Everything Copper's, 9 <-> 1 ingot through Create's, veridium gives or takes Create's, forge:nuggets/copper holds only Create's
+@group A
+@commands `/recipescan`; `cdevtest makes` and `uses` of the three nuggets and the ingot; `cdevtest rdetail veridium`; `cdevtest tag item forge:nuggets/copper`
+@pass recipescan completes with no `[jeiRemove] immersiveengineering:nugget_copper` or `everythingcopper:copper_nugget` line; both foreign nuggets `makes ... n=0` and `uses ... alone=0 shared=0`; a crafting recipe makes `create:copper_nugget*9`; a crafting recipe uses the Create nugget alone (nuggets -> ingot); a veridium crushing result and a veridium compacting input name `create:copper_nugget`; the tag `n=1 ids=create:copper_nugget`
+@fails metal_base_materials.js (input and output swaps, IE nugget <-> ingot crafting removed), removed_items.js (nugget_copper_ie, nugget_copper_ec), item_dict nugget_copper; Creative Common jar not rebuilt (the dict is in Creative Common)
+@from SQ-OXD-19
+pace 0.5
+reject Unknown or incomplete command|Incorrect argument for command
+reject \[jeiRemove\] (immersiveengineering:nugget_copper|everythingcopper:copper_nugget) ->
+> recipescan
+waitlog \[recipe_scan\] Scan complete 300
+> cdevtest makes immersiveengineering:nugget_copper
+expect verb=makes item=immersiveengineering:nugget_copper n=0
+> cdevtest makes everythingcopper:copper_nugget
+expect verb=makes item=everythingcopper:copper_nugget n=0
+> cdevtest uses immersiveengineering:nugget_copper
+expect verb=uses item=immersiveengineering:nugget_copper alone=0 shared=0
+> cdevtest uses everythingcopper:copper_nugget
+expect verb=uses item=everythingcopper:copper_nugget alone=0 shared=0
+> cdevtest makes create:copper_nugget
+expect verb=makes id=\S+ result=create:copper_nugget\*9 serializer=minecraft:crafting_shape(d|less)
+> cdevtest uses create:copper_nugget
+expect verb=uses id=\S+ alone=true serializer=minecraft:crafting_shape(d|less)
+> cdevtest rdetail veridium
+expect verb=rdetail id=\S*veridium\S* part=results value=.*create:copper_nugget
+expect verb=rdetail id=\S*veridium\S* serializer=create:compacting .*create:copper_nugget
+> cdevtest tag item forge:nuggets/copper
+expect verb=tag kind=item tag=forge:nuggets/copper n=1 ids=create:copper_nugget(\s|$)
+
+@@section 3
+@@title IP-64 JEI for operators only, 2026-12-11 ([item_physics.md](../../../../feature_writeup/item_physics.md) IP-64; TODO `jei-coverage #39`)
+@@family client/jei/interface
+@@feature item_physics
+@@phase client
+@@date 2026-12-11
+@@jars creativeelements creativecompat creativedevtools
+@@sources feature_writeup/item_physics.md feature_writeup/testing/user_checks.md
+@@code development/creativeElements/src/main/java/com/SaintAlfonzo/creativeelements/compat/jei/OperatorOnlyJEI.java kubejs/data/creativecompat/tags/items/physics/jei_operator_only.json
+@@table
+## IP-64 | Single player without cheats: survival hides the operator-only items, creative shows them, survival hides them again; Open to LAN with cheats -> shown in survival
+@group client
+@client true
+@commands OWN LAUNCH on a no-cheats world (see the file header): survival, JEI searches; driver `gamemode creative`, searches; survival, searches; pause menu -> Open to LAN, Allow Cheats on, Start LAN World; searches
+@pass survival without cheats: `command block`, `barrier`, `creative motor`, `debug` list none of minecraft:command_block, minecraft:barrier, create:creative_motor, minecraft:debug_stick; `spawn egg` n >= 1, `loot crate` lists ftbquests:lootcrate; creative: all four back within 20 ticks; survival: gone again; after Open to LAN with cheats (operator, survival): back
+@fails OperatorOnlyJEI.allowed (hasPermissions(2) or creative on the integrated server), its 10-tick check, the tag creativecompat:physics/jei_operator_only (tools/item_physics_audit.py); a row fault when the world had cheats on (every search shows the items)
+@from IP-64
+do {"macro": "clean_shot"}
+do {"cmd": "gamemode survival", "allow_fail": true}
+do {"wait": "jei"}
+do {"screen": "inventory"}
+do {"wait": 30}
+do {"jei_search": "command block", "reject": "minecraft:command_block\\b"}
+do {"jei_search": "barrier", "reject": "minecraft:barrier\\b"}
+do {"jei_search": "creative motor", "reject": "create:creative_motor\\b"}
+do {"jei_search": "debug", "reject": "minecraft:debug_stick\\b"}
+do {"jei_search": "spawn egg", "expect": "n [1-9]"}
+do {"jei_search": "loot crate", "expect": "ftbquests:lootcrate"}
+do {"jei_search": "command block"}
+shot survival_no_cheats
+do {"jei_search": ""}
+do {"screen": "close"}
+do {"cmd": "gamemode creative"}
+do {"wait": 30}
+do {"screen": "inventory"}
+do {"wait": 10}
+do {"jei_search": "command block", "expect": "minecraft:command_block\\b"}
+do {"jei_search": "barrier", "expect": "minecraft:barrier\\b"}
+do {"jei_search": "creative motor", "expect": "create:creative_motor\\b"}
+do {"jei_search": "debug", "expect": "minecraft:debug_stick\\b"}
+shot creative_no_cheats
+do {"jei_search": ""}
+do {"screen": "close"}
+do {"cmd": "gamemode survival"}
+do {"wait": 30}
+do {"screen": "inventory"}
+do {"wait": 10}
+do {"jei_search": "command block", "reject": "minecraft:command_block\\b"}
+do {"jei_search": "debug", "reject": "minecraft:debug_stick\\b"}
+do {"jei_search": ""}
+do {"screen": "close"}
+do {"press": "escape"}
+do {"wait": 10}
+do {"widgets": true}
+do {"click_widget": "Open to LAN"}
+do {"wait": 10}
+do {"widgets": true, "expect": "Allow Cheats"}
+do {"click_widget": "Allow Cheats"}
+do {"widgets": true, "expect": "Allow Cheats: ON"}
+do {"click_widget": "Start LAN World"}
+do {"wait": 40}
+do {"screen": "close", "allow_fail": true}
+do {"screen": "inventory"}
+do {"wait": 10}
+do {"jei_search": "command block", "expect": "minecraft:command_block\\b"}
+do {"jei_search": "debug", "expect": "minecraft:debug_stick\\b"}
+shot survival_lan_cheats
+do {"jei_search": ""}
+do {"screen": "close"}
+do {"macro": "clean_shot_end"}
+look IP-64: the three shots (owner's eyes): survival_no_cheats lists no command blocks, creative_no_cheats and survival_lan_cheats list them
+
+## CQ-IP-64 | Dedicated server: a non-operator in creative sees no operator-only items; /op shows them, /deop hides them again
+@group pair
+@client true
+@commands pair run on the run's own server (client not an operator at join): `srv> deop @a`, `srv> gamemode creative @a`, JEI searches; `srv> op @a`, searches; `srv> deop @a`, searches
+@pass non-operator creative: `command block`, `barrier`, `creative motor`, `debug` list none of minecraft:command_block, minecraft:barrier, create:creative_motor, minecraft:debug_stick; after /op all four within 20 ticks; after /deop none again
+@fails OperatorOnlyJEI.allowed (hasPermissions(2); creative counts only on the integrated server), the 10-tick check; the client's permission level comes from the server's entity event on op and deop
+@from IP-64
+srv:reject Unknown or incomplete command|Incorrect argument for command
+srv> deop @a
+srv> gamemode creative @a
+sleep 3
+do {"wait": "jei"}
+do {"screen": "inventory"}
+do {"wait": 30}
+do {"jei_search": "command block", "reject": "minecraft:command_block\\b"}
+do {"jei_search": "barrier", "reject": "minecraft:barrier\\b"}
+do {"jei_search": "creative motor", "reject": "create:creative_motor\\b"}
+do {"jei_search": "debug", "reject": "minecraft:debug_stick\\b"}
+do {"jei_search": "command block"}
+shot creative_not_op
+do {"jei_search": ""}
+do {"screen": "close"}
+srv> op @a
+sleep 3
+do {"screen": "inventory"}
+do {"wait": 20}
+do {"jei_search": "command block", "expect": "minecraft:command_block\\b"}
+do {"jei_search": "barrier", "expect": "minecraft:barrier\\b"}
+do {"jei_search": "creative motor", "expect": "create:creative_motor\\b"}
+do {"jei_search": "debug", "expect": "minecraft:debug_stick\\b"}
+shot creative_op
+do {"jei_search": ""}
+do {"screen": "close"}
+srv> deop @a
+sleep 3
+do {"screen": "inventory"}
+do {"wait": 20}
+do {"jei_search": "command block", "reject": "minecraft:command_block\\b"}
+do {"jei_search": "debug", "reject": "minecraft:debug_stick\\b"}
+shot creative_deop
+do {"jei_search": ""}
+do {"screen": "close"}
+look CQ-IP-64: creative_not_op and creative_deop list no command blocks, creative_op does
+
+@@section 4
+@@title SQ CR wild sugar cane probe: does minecraft:patch_sugar_cane place cane at all, 2026-12-11 ([crops.md](../../../../feature_writeup/crops.md) CR-119 lead; TODO `wild-crops #19`, probe step 1)
+@@family server/blocks/farming
+@@feature crops
+@@phase server
+@@date 2026-12-11
+@@jars creativedelight creativedevtools
+@@sources feature_writeup/todo/todo.csv
+@@code development/creativeDelight
+@@table
+## SQ-CR-119P | probe: /place feature minecraft:patch_sugar_cane on a sand bank by water places sugar cane; a hand-set cane on the same bank stays
+@group A
+@commands sand bank 11 x 11 at y-60 with a water line down its middle; `place feature minecraft:patch_sugar_cane` on the bank (three tries); `cdevtest count` sugar cane; control `setblock` cane next to the water, `cdevtest randomtick`, count again
+@pass at least 1 sugar cane after the three place calls; the control cane is still there after the random ticks
+@fails 0 after place: a placement or survival hook on sugar cane or its ground (canSustainPlant overrides on sand, the wild crops or swap code); place OK but 0 in rivers in CR-119: the biome modifier side (creativedelight:wild/sugar_cane missing from minecraft:river vegetal_decoration, or stripped by Creative Worldgen _biome_rules.js)
+@from CR-119
+pace 0.5
+reject \[cdevtest\] .*done=0
+reject Unknown or incomplete command|Incorrect argument for command
+> forceload add 16590 15990 16620 16020
+sleep 10
+> fill 16596 -60 15996 16614 -55 16014 minecraft:air
+> fill 16600 -60 16000 16610 -60 16010 minecraft:sand
+> fill 16605 -60 16000 16605 -60 16010 minecraft:water
+> place feature minecraft:patch_sugar_cane 16603 -59 16005
+> place feature minecraft:patch_sugar_cane 16607 -59 16003
+> place feature minecraft:patch_sugar_cane 16607 -59 16008
+sleep 2
+> cdevtest count 16596 -59 15996 16614 -55 16014 minecraft:sugar_cane
+expect verb=count block=minecraft:sugar_cane n=[1-9]\d*
+> fill 16596 -59 15996 16614 -55 16014 minecraft:air
+> setblock 16604 -59 16002 minecraft:sugar_cane
+> cdevtest randomtick 16600 -61 16000 16610 -55 16010 200
+sleep 3
+> cdevtest count 16604 -59 16002 16604 -55 16002 minecraft:sugar_cane
+expect verb=count block=minecraft:sugar_cane n=[1-9]\d*
+> fill 16596 -60 15996 16614 -55 16014 minecraft:air
+> forceload remove 16590 15990 16620 16020

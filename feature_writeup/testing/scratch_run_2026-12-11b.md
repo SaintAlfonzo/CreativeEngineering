@@ -155,3 +155,53 @@ Latest verdict per id (history in the notes). Shots for the owner under `test_ca
 | CR-119 | wild-crops #18, #19 | INCONCLUSIVE | r1211w2s | 0 cane in the controls again (river, beach) |
 | SQ-CORN-09 | generators-and-tests #54 | PASS | r1211w2sr | first try (r1211w2s) no corn picked up: flake |
 | SQ-NP-06 | generators-and-tests #54 | FAIL | r1211w2sr | Terrasteel-lit 1 x 2 frame holds no portal (twice) |
+
+## 10. Run r1211w2b (wave 2b)
+
+Runner: wave 2b scratch subagent of the orchestrator session. Scope (orchestrator brief): what section 9 lists, cold
+sweat first (server rows first), then the client capture launch, the rows still to write, the pairs; added 07:10 by the
+orchestrator: retests after the fix agent (IP-65 81496cad0, SQ-ELB-43 a886d8f80, SQ-NP-06 6db3e6071) and the CR-119
+probe (`wild-crops #19`, 5623aa1fb). Perf session `r1211w2b` (collector pid 8378).
+
+### 10.1 Rows written this run
+
+- `tools/scratch_query/batches/r1211/csw_new.qb`: 33 Cold Sweat and Frostbitten Backport server rows (CSW-64 to
+  CSW-100, FBB-15 to -17, SQ-FBB-15b; CSW-84, CSW-89 `@draft`: fixtures and keg reads unknown).
+- `tools/scratch_query/batches/r1211/csw_client.qb`: 19 capture rows (CSW-71, -72, -74, -75, -79, -90, -91, FBB-07b,
+  client halves CQ-CSW-66, -76, -77, -80, -85, -88, -89, -96, -97, -99, CQ-FBB-15).
+- `tools/scratch_query/batches/r1211/w2b_rows.qb`: CQ-ELB-45, SQ-OXD-19, IP-64 (own no-cheats launch), CQ-IP-64
+  (pair), SQ-CR-119P (does `place feature minecraft:patch_sugar_cane` place cane on a sand bank at all; the live
+  dump of minecraft:river's vegetal_decoration has no verb, not run).
+- Row writer notes: the r1206cs csw.qb rows that set `temperature.climate seasonless` no longer move the superflat
+  (plains is temperate since temperature #39 / #60, with a -3 region offset from y48): CSW-11, -17, -19 to -21, -40,
+  -42, -47 need a rewrite before their next run.
+
+### 10.2 Jars
+
+Snapshot 07:14 in `perf/runs/r1211w2b/jars/` (taken under orch_gradle.lock; servers get it through
+`NOSWAP=1 COPYDEV=1 OVERRIDEJARS`):
+
+| Jar | snapshot |
+|---|---|
+| backportedPowerGrid | 0.6.2-ce-19.2-20+f41e9914f.2612110711 |
+| creativebrewing | 1.0.0+8e3161713.dirty-0ccba9.2612110508 |
+| creativecalendar | 1.0.0+86f49136f.2612110709 |
+| creativecommon | 1.3.0+f41e9914f.dirty-e83722.2612110712 (has a886d8f80, f979fe992) |
+| creativecompat | 1.1.0+f41e9914f.2612110711 |
+| creativedevtools | 1.0.0+f651956aa.dirty-26a5d8.2612110500 |
+| creativeelements | 1.0.0+86f49136f.dirty-809849.2612110710 (has 81496cad0) |
+| creativeengineering | 2.0.0+63a03835c.dirty-40f32f.2612110444 |
+| creativeloot | 1.0.0+8e3161713.2612110506 |
+| creativemagic | 1.0.0+64c2898e4.dirty-699e0e.2612110652 (NP-06 source edited 06:52, built 06:54) |
+| creativeworldgen | 1.0.0+f41e9914f.dirty-11ad6b.2612110712 |
+| frostbittenbackport | 1.0.0+0a935169b.2612110650 |
+
+### 10.3 Run notes
+
+- 07:00 RUNNER.md claimed. check_all --fast: FAIL comment_dates (incl. tools/scratch_query/elbq_probe.js:5),
+  optional_ref_audit, tab_indent, test_rp_ladder: the same four as wave 2, none blocks a run. qclean --old freed
+  6.3 GB (13.7 -> 20.0 GB free).
+- 07:15 server drive r1211w2bs started (`perf/runs/r1211w2b/server_plan.json`, 53 rows, 18 steps: the four retests,
+  SQ-CR-119P, SQ-OXD-19, csw_new.qb, the r1206cs rows of rows logged 2026-12-11: CSW-13, -36, -39, -46, -56 to -59,
+  -61, -62, FBB-05, FBB-13 (with the Terralith ice cave crystal check, temperature #43), SRM-12, -26, -36, CWG-12, -13).
+  CSW-37 is `@draft` in csw.qb (left out). qprescreen: 1 likely (FBB-13 forceload in zztest:ice_caves, a false hit).

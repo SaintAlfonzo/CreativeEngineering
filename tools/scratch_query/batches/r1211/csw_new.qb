@@ -1,0 +1,1758 @@
+# Scratch run r1211w2b (2026-12-11), row writer csw_new: server rows for the Cold Sweat tests added 2026-12-11
+# (cold_sweat.md section 8, CSW-64 to CSW-100) and Frostbitten Backport FBB-15 to FBB-17 (frostbitten_backport.md).
+# Older rows: tools/scratch_query/batches/r1206cs/csw.qb, fbb.qb (readout format and conventions in csw.qb's header).
+#
+# Not written here (client only or hand tests; their client halves go to the client runner / user_checks.md):
+#   CSW-71 sewing table menu (anvil-like screen; no menu verb for bots)
+#   CSW-72 unsewing in the sewing menu (screen)
+#   CSW-74 JEI sewing tab (JEI)
+#   CSW-75 temperature tooltips (tooltips, client unit)
+#   CSW-79 level effect display (inventory screen, widget hover)
+#   CSW-90 HUD icons (HUD, vignette, fog)
+#   CSW-91 Thermometer widget (HUD widget)
+#   CSW-99 Frost name (lang in the effect list and JEI)
+#   Client parts of rows below are named in their @pass LOOK or @commands (JEI, tooltips, third person, sounds, F3).
+#
+# Superflat values (group A): since temperature #39 / #60 (2026-12-11) minecraft:plains is temperate, so the old
+# `temperature.climate seasonless` edits of csw.qb no longer move the superflat. These rows set the temperate list
+# instead: `temperate = [50, 50, 50, X, X, X, 50, 50, 50, 0, 0, 0]` with `season set MID_SUMMER`, noon, clear. With the
+# winter entries at 0 the snow-line region (temperature #65) ends at y64, so at y64 the height share is 0 and
+# `/elementstemp X 64 Z` reads World X.0 exactly (time 0 at noon, weather 0 clear). Every row restores the default
+# `[50.0, 50.0, 50.0, 67.5, 67.5, 67.5, 50.0, 50.0, 50.0, 32.5, 32.5, 32.5]` at its end.
+# Default list on the plains (CSW-64, CSW-81): region y48 to y128, offset -3.0 (0 from y48 to y64, then down to -7.5 at
+# y128), winter capped at base 28.0 -> 25.0 chilly at y64 to y127.
+# Areas: group A x 16000 + 32 * NN, z 17000 (csw.qb rows use z 16000), platform at y 62 so a bot's eyes are at y 64.
+
+@@section 1
+@@title csw_new A: superflat temperature rows on a set temperate list (r1211w2b)
+@@family server/blocks/gameplay
+@@feature cold_sweat
+@@phase server
+@@date 2026-12-11
+@@reviewed 2026-12-11
+@@jars creativeelements creativecalendar creativedevtools
+@@sources feature_writeup/cold_sweat.md feature_writeup/plan_cold_sweat.md
+@@code development/creativeElements/src/main/java/com/SaintAlfonzo/creativeelements/temperature
+@@prep difficulty=normal spawn-monsters=false
+@@prep toml creativeelements-common.toml temperature.grace enabled false
+@@table world
+
+## CSW-100 | Open water at cold: top layer freezes at 11 to 25, deeper water does not; above 25 its ice thaws; leaves are a roof
+@group A
+@commands temperate list X=20 (World 20.0 cold), mid summer noon; an open pond 5x5x3 and a pond under oak leaves (persistent, 1 air block above the water); `cdevtest randomtick` 200 on both; ice counts top and deep; X=35 (35.0 chilly), randomtick the open pond; X=8 (8.0 freezing), randomtick the leaf pond
+@pass reads 20.0 cold, 35.0 chilly, 8.0 freezing; ice counts in order: open top >0, open deep 0, leaf top 0 (at 20), open top 0 (thawed at 35), leaf top >0 (at 8): two counts above 0, three at 0
+@fails FreezeRules / Freezing (openAt 25, coveredAt 10; FreezeConfig), WaterRandomTickMixin (no ice anywhere = water sources not random ticking), roof rule for leaves (canSeeSky); thaw 0 not reached = ice thaw above openAt not wired
+@from CSW-100
+pace 0.5
+> forceload add 19200 17000 19215 17015
+> gamerule doDaylightCycle false
+> gamerule doWeatherCycle false
+> weather clear
+> season set MID_SUMMER
+> time set noon
+shell python3 "$INST/tools/scratch_query/qrun.py" toml config/creativeelements-common.toml temperature.climate temperate "[50.0, 50.0, 50.0, 20.0, 20.0, 20.0, 50.0, 50.0, 50.0, 0.0, 0.0, 0.0]"
+> cdevreload elements
+waitlog \[cdevreload\] elements: 30
+> fill 19200 58 17000 19215 62 17015 minecraft:stone
+> fill 19200 63 17000 19215 70 17015 minecraft:air
+> fill 19202 60 17002 19206 62 17006 minecraft:water
+> fill 19209 60 17002 19213 62 17006 minecraft:water
+> fill 19208 64 17001 19214 64 17007 minecraft:oak_leaves[persistent=true]
+> elementstemp 19204 62 17004
+> cdevtest randomtick 19202 60 17002 19213 62 17006 200
+waitlog verb=randomtick rounds=200 60
+> cdevtest count 19202 62 17002 19206 62 17006 minecraft:ice
+> cdevtest count 19202 60 17002 19206 61 17006 minecraft:ice
+> cdevtest count 19209 62 17002 19213 62 17006 minecraft:ice
+shell python3 "$INST/tools/scratch_query/qrun.py" toml config/creativeelements-common.toml temperature.climate temperate "[50.0, 50.0, 50.0, 35.0, 35.0, 35.0, 50.0, 50.0, 50.0, 0.0, 0.0, 0.0]"
+> cdevreload elements
+waitlog \[cdevreload\] elements: 30
+> elementstemp 19204 62 17004
+> cdevtest randomtick 19202 60 17002 19206 62 17006 200
+waitlog verb=randomtick rounds=200 60
+> cdevtest count 19202 62 17002 19206 62 17006 minecraft:ice
+shell python3 "$INST/tools/scratch_query/qrun.py" toml config/creativeelements-common.toml temperature.climate temperate "[50.0, 50.0, 50.0, 8.0, 8.0, 8.0, 50.0, 50.0, 50.0, 0.0, 0.0, 0.0]"
+> cdevreload elements
+waitlog \[cdevreload\] elements: 30
+> elementstemp 19211 62 17004
+> cdevtest randomtick 19209 60 17002 19213 62 17006 200
+waitlog verb=randomtick rounds=200 60
+> cdevtest count 19209 62 17002 19213 62 17006 minecraft:ice
+expect World 20\.0 cold \| .* at 19204 62 17004:
+expect World 35\.0 chilly \| .* at 19204 62 17004:
+expect World 8\.0 freezing \| .* at 19211 62 17004:
+count verb=count block=minecraft:ice n=[1-9] == 2
+count verb=count block=minecraft:ice n=0\b == 3
+look CSW-100: the five count lines in order read open top >0, open deep 0, leaf top 0, open top 0 after the thaw, leaf top >0
+shell python3 "$INST/tools/scratch_query/qrun.py" toml config/creativeelements-common.toml temperature.climate temperate "[50.0, 50.0, 50.0, 67.5, 67.5, 67.5, 50.0, 50.0, 50.0, 32.5, 32.5, 32.5]"
+> cdevreload elements
+waitlog \[cdevreload\] elements: 30
+> fill 19200 58 17000 19215 70 17015 minecraft:air
+> forceload remove 19200 17000 19215 17015
+reject Unknown or incomplete command|Incorrect argument for command|That position is not loaded
+
+## CSW-64 | Plains and forest seasons: plains, forest, meadow temperate; plains chilly in mid winter, comfortable in spring and autumn, warm in summer
+@group A
+@commands default temperate list; `cdevtest season` for plains, forest, meadow, river, beach; superflat plains at y70 (open sky, no platform), noon, clear: `/elementstemp` in mid winter, mid spring, mid summer, mid autumn
+@pass plains, forest, meadow `type=TEMPERATE`; climate lines `temperate (minecraft:plains, <subseason>)`; World 25.0 chilly (winter, region cap), 47.0 comfortable (spring and autumn), 64.5 warm (summer). LOOK: river and beach type (adaptive: they follow their neighbor, so null or their own type is fine); spring snow below the snow line and the neighbor-type read of a river column need a normal world (not driven)
+@fails season_types.json temperate list (CS-122, temperature #60), SeasonTypes cache; seasonless = plains not in the list; values off by 3 = region offset (temperature #65)
+@from CSW-64
+pace 0.5
+> forceload add 18048 17000 18063 17015
+> gamerule doDaylightCycle false
+> gamerule doWeatherCycle false
+> weather clear
+> time set noon
+> cdevtest season minecraft:plains,minecraft:forest,minecraft:meadow,minecraft:river,minecraft:beach
+> season set MID_WINTER
+> elementstemp 18055 70 17007
+> season set MID_SPRING
+> elementstemp 18055 70 17007
+> season set MID_SUMMER
+> elementstemp 18055 70 17007
+> season set MID_AUTUMN
+> elementstemp 18055 70 17007
+expect verb=season biome=minecraft:plains type=TEMPERATE
+expect verb=season biome=minecraft:forest type=TEMPERATE
+expect verb=season biome=minecraft:meadow type=TEMPERATE
+expect temperate \(minecraft:plains, mid_winter\)
+expect World 25\.0 chilly \| .* at 18055 70 17007: surface
+count World 47\.0 comfortable \| .* at 18055 70 17007: surface == 2
+expect World 64\.5 warm \| .* at 18055 70 17007: surface
+look CSW-64: the river and beach season lines (adaptive)
+> season set MID_SPRING
+> forceload remove 18048 17000 18063 17015
+reject Unknown or incomplete command|Incorrect argument for command|That position is not loaded
+reject seasonless \(minecraft:plains
+
+## CSW-81 | Snow line region: plains read the region's -3.0 from y48 to y128, the height table above; mid winter capped at 25.0
+@group A
+@commands default temperate list, superflat plains (no platform), noon, clear; mid spring `/elementstemp` at y50, y70, y120, y150; mid winter at y70; then `[temperature.season] fluctuation true` and 5 reads a day apart (`time add 24000`, noon)
+@pass mid spring y50, y70, y120: `base 50.0, height -3.0`, World 47.0 comfortable; y150 height -10.1 (the table: lerp to -15 at y192); mid winter y70 `base 28.0, height -3.0`, World 25.0 chilly. LOOK: with fluctuation on the five reads swing about 2 points. Not driven: snow at night in the last days of Late Autumn and from y48 in winter (precipitation, needs a client or long weather), the 3-day blend (needs Serene Seasons day steps)
+@fails TempCurves.inRegion / regionOffset / regionValues (CS-48, temperature #65), fluctuation (temperature #66); 0.0 height at y70 = region off (snowRegion) or offsets cached from the old list
+@from CSW-81
+pace 0.5
+> forceload add 18592 17000 18607 17015
+> gamerule doDaylightCycle false
+> gamerule doWeatherCycle false
+> weather clear
+> time set noon
+> season set MID_SPRING
+> elementstemp 18599 50 17007
+> elementstemp 18599 70 17007
+> elementstemp 18599 120 17007
+> elementstemp 18599 150 17007
+> season set MID_WINTER
+> elementstemp 18599 70 17007
+count temperate \(minecraft:plains, mid_spring\) base 50\.0, height -3\.0, weather [+-]0\.0, time [+-]0\.0 == 3
+expect temperate \(minecraft:plains, mid_spring\) base 50\.0, height -10\.1
+expect temperate \(minecraft:plains, mid_winter\) base 28\.0, height -3\.0
+count World 47\.0 comfortable \| .* at 18599 (50|70|120) 17007 == 3
+expect World 25\.0 chilly \| .* at 18599 70 17007
+shell python3 "$INST/tools/scratch_query/qrun.py" toml config/creativeelements-common.toml temperature.season fluctuation true
+> cdevreload elements
+waitlog \[cdevreload\] elements: 30
+> season set MID_SPRING
+> elementstemp 18599 70 17007
+> time add 24000
+> elementstemp 18599 70 17007
+> time add 24000
+> elementstemp 18599 70 17007
+> time add 24000
+> elementstemp 18599 70 17007
+> time add 24000
+> elementstemp 18599 70 17007
+look CSW-81: the last five World values (fluctuation on) differ from 47.0 and from each other by up to about 2
+shell python3 "$INST/tools/scratch_query/qrun.py" toml config/creativeelements-common.toml temperature.season fluctuation false
+> cdevreload elements
+waitlog \[cdevreload\] elements: 30
+> time set noon
+> forceload remove 18592 17000 18607 17015
+reject Unknown or incomplete command|Incorrect argument for command|That position is not loaded
+
+## CSW-65 | Sleep when chilly: a chilly body sleeps; a cold body is refused
+@group A
+@commands temperate list X=35, mid summer midnight: bot c65 under the sky (35 - 15 time = 20.0 cold) until the body is cold; `cdevtest sleep` in a bed under a stone roof; then the bot under the roof (35.0 chilly), body back to chilly; sleep again
+@pass first `sleeping=false refused=OTHER_PROBLEM` with Body cold; second `sleeping=true refused=no` with Body chilly (Cold Sweat's own check is off in world.toml, so chilly no longer refuses). LOOK: the refusal text is the pack's ("too cold to sleep"), not Cold Sweat's: client chat, not in the server log
+@fails config/coldsweat/world.toml [Misc] sleep check (CS-123, configs_edited copy), TempEffects.onSleep / EffectRules.noSleep; refused=NOT_POSSIBLE_NOW = not night; OBSTRUCTED / TOO_FAR_AWAY = bed placement (batch)
+@from CSW-65
+pace 0.5
+> forceload add 18080 17000 18095 17015
+> gamerule doDaylightCycle false
+> gamerule doWeatherCycle false
+> gamerule doMobSpawning false
+> weather clear
+> season set MID_SUMMER
+> time set midnight
+shell python3 "$INST/tools/scratch_query/qrun.py" toml config/creativeelements-common.toml temperature.climate temperate "[50.0, 50.0, 50.0, 35.0, 35.0, 35.0, 50.0, 50.0, 50.0, 0.0, 0.0, 0.0]"
+> cdevreload elements
+waitlog \[cdevreload\] elements: 30
+> fill 18082 62 17002 18092 62 17012 minecraft:stone
+> fill 18082 63 17002 18092 70 17012 minecraft:air
+> fill 18087 66 17004 18091 66 17010 minecraft:stone
+> setblock 18088 63 17007 minecraft:red_bed[facing=north,part=foot]
+> setblock 18088 63 17006 minecraft:red_bed[facing=north,part=head]
+> pbot spawn c65 18084.5 63 17007.5 minecraft:overworld survival
+sleep 4
+> clear c65
+> effect clear c65
+> cdevtest tickwarp 800
+waitlog verb=tickwarp end=done ticks=800 300
+> execute as c65 run elementstemp
+waitlog Body \S+ \w+ \| 30
+> cdevtest sleep c65 18088 63 17007
+> tp c65 18087.5 63 17008.5
+> cdevtest tickwarp 600
+waitlog verb=tickwarp end=done ticks=600 300
+> execute as c65 run elementstemp
+> cdevtest sleep c65 18088 63 17007
+expect Body (1\d|2[0-4])\.\d cold \|
+expect verb=sleep type=minecraft:player \S+ sleeping=false refused=OTHER_PROBLEM
+expect Body (2[5-9]|3\d)\.\d chilly \|
+expect verb=sleep type=minecraft:player \S+ sleeping=true refused=no
+> cdevtest wake c65
+> pbot remove c65
+shell python3 "$INST/tools/scratch_query/qrun.py" toml config/creativeelements-common.toml temperature.climate temperate "[50.0, 50.0, 50.0, 67.5, 67.5, 67.5, 50.0, 50.0, 50.0, 32.5, 32.5, 32.5]"
+> cdevreload elements
+waitlog \[cdevreload\] elements: 30
+> time set noon
+> fill 18082 62 17002 18092 70 17012 minecraft:air
+> forceload remove 18080 17000 18095 17015
+reject Unknown or incomplete command|Incorrect argument for command|That position is not loaded
+
+## CSW-67 | Warmth and Frigidness: a fueled Hearth gives Warmth, target 37.5 warmer; an Icebox in the heat gives Frigidness, 37.5 cooler
+@group A
+@commands X=17.5 (cold), noon: fueled Hearth room (as CSW-40), bare bot c67 inside 75 s; effects and target_temperature; X=82.5 (hot): Icebox room fed snowballs, bare bot c67b inside 75 s
+@pass c67 effects carry `cold_sweat:warmth`, target about 55.0 (17.5 + 37.5, never past warm); c67b effects carry `cold_sweat:frigidness`, target about 45.0 (82.5 - 37.5, never past chilly). LOOK: the two target values
+@fails ClothingRules.thermal (flat 2.5 levels, temperature #58), Cold Sweat 2.4.5 smart Hearth: Warmth only while the player's WORLD trait is under its FREEZING_POINT trait (HearthBlockEntity.getInsulationFor; the 2026-12-11 log lead of temperature #41): no Warmth = check those traits
+@absent cold_sweat:hearth_bottom cold_sweat:hearth_top cold_sweat:icebox cold_sweat:smokestack
+@from CSW-67
+pace 0.5
+> forceload add 18144 17000 18159 17015
+> gamerule doDaylightCycle false
+> gamerule doWeatherCycle false
+> gamerule doMobSpawning false
+> weather clear
+> season set MID_SUMMER
+> time set noon
+shell python3 "$INST/tools/scratch_query/qrun.py" toml config/creativeelements-common.toml temperature.climate temperate "[50.0, 50.0, 50.0, 17.5, 17.5, 17.5, 50.0, 50.0, 50.0, 0.0, 0.0, 0.0]"
+> cdevreload elements
+waitlog \[cdevreload\] elements: 30
+> fill 18144 61 17000 18159 70 17015 minecraft:air
+> fill 18146 62 17002 18154 67 17010 minecraft:stone hollow
+> setblock 18150 63 17006 cold_sweat:hearth_bottom[facing=north]
+> setblock 18150 64 17006 cold_sweat:hearth_top[facing=north]
+> setblock 18150 65 17006 cold_sweat:smokestack
+> setblock 18150 66 17006 cold_sweat:smokestack
+> setblock 18150 67 17006 cold_sweat:smokestack
+> setblock 18151 63 17006 minecraft:hopper[facing=west]{Items:[{Slot:0b,id:"minecraft:coal",Count:32b}]}
+> pbot spawn c67 18148.5 63 17004.5 minecraft:overworld survival
+sleep 4
+> clear c67
+> effect clear c67
+> cdevtest tickwarp 1500
+waitlog verb=tickwarp end=done ticks=1500 300
+> cdevtest player c67
+> data get entity c67 ForgeData."creativeelements:world_temperature"
+> data get entity c67 ForgeData."creativeelements:target_temperature"
+> pbot remove c67
+> fill 18144 61 17000 18159 70 17015 minecraft:air
+shell python3 "$INST/tools/scratch_query/qrun.py" toml config/creativeelements-common.toml temperature.climate temperate "[50.0, 50.0, 50.0, 82.5, 82.5, 82.5, 50.0, 50.0, 50.0, 0.0, 0.0, 0.0]"
+> cdevreload elements
+waitlog \[cdevreload\] elements: 30
+> fill 18146 62 17002 18154 67 17010 minecraft:stone hollow
+> setblock 18150 63 17006 cold_sweat:icebox[facing=north]
+> setblock 18151 63 17006 minecraft:hopper[facing=west]{Items:[{Slot:0b,id:"minecraft:snowball",Count:16b}]}
+> pbot spawn c67b 18148.5 63 17004.5 minecraft:overworld survival
+sleep 4
+> clear c67b
+> effect clear c67b
+> cdevtest tickwarp 1500
+waitlog verb=tickwarp end=done ticks=1500 300
+> cdevtest player c67b
+> data get entity c67b ForgeData."creativeelements:world_temperature"
+> data get entity c67b ForgeData."creativeelements:target_temperature"
+expect name=c67 effects=\S*cold_sweat:warmth:
+expect name=c67b effects=\S*cold_sweat:frigidness:
+count (c67|c67b) has the following entity data: \d+(\.\d+)?d$ >= 4
+look CSW-67: c67 target about 55 (world about 17.5, never above 60); c67b target about 45 (world about 82.5, never below 25)
+> pbot remove c67b
+shell python3 "$INST/tools/scratch_query/qrun.py" toml config/creativeelements-common.toml temperature.climate temperate "[50.0, 50.0, 50.0, 67.5, 67.5, 67.5, 50.0, 50.0, 50.0, 32.5, 32.5, 32.5]"
+> cdevreload elements
+waitlog \[cdevreload\] elements: 30
+> fill 18144 61 17000 18159 70 17015 minecraft:air
+> forceload remove 18144 17000 18159 17015
+reject Unknown or incomplete command|Incorrect argument for command|Unknown block|That position is not loaded
+
+## CSW-68 | Drift speed: bare x1.56, in water x2.34, on fire x9.38, in lava x28.13, in powder snow x4.69; full iron x0.60, leather x0.40 under a roof
+@group A
+@commands X=50, noon, bot c68 (vulnerable on, Fire Resistance, Resistance 4) on the platform under the sky: `/elementstemp` as the bot dry; feet in water; in a fire block; in lava; in powder snow; under a stone roof in full iron, then full leather
+@pass drift factors 1.56, 2.34, 9.38, 28.13, 4.69, 0.60, 0.40 (TempCurves.driftFactor with the defaults: snow or fluid 1.5, sky 1.25, bare 1.25, fire 6, lava 12 in place of fire, powder 3 in place of snow, 10% a piece, 15% a leather or fur piece). LOOK: Body moves about 1.56 a second bare (two reads 5 s apart in the cold, not driven)
+@fails TempCurves.driftFactor, BodyTemperature.factor (isOnFire, isInLava, isInPowderSnow), [temperature.body] fireFactor, lavaFactor, powderFactor; x0.75 roofed iron = sky still counted; fire 1.56 = bot never ignited (vulnerable off)
+@from CSW-68
+pace 0.5
+> forceload add 18176 17000 18191 17015
+> gamerule doDaylightCycle false
+> gamerule doWeatherCycle false
+> gamerule doMobSpawning false
+> weather clear
+> season set MID_SUMMER
+> time set noon
+shell python3 "$INST/tools/scratch_query/qrun.py" toml config/creativeelements-common.toml temperature.climate temperate "[50.0, 50.0, 50.0, 50.0, 50.0, 50.0, 50.0, 50.0, 50.0, 0.0, 0.0, 0.0]"
+> cdevreload elements
+waitlog \[cdevreload\] elements: 30
+> fill 18176 61 17000 18191 61 17015 minecraft:stone
+> fill 18176 62 17000 18191 62 17015 minecraft:stone
+> fill 18176 63 17000 18191 70 17015 minecraft:air
+> pbot spawn c68 18178.5 63 17002.5 minecraft:overworld survival
+sleep 4
+> clear c68
+> effect clear c68
+> pbot vulnerable c68 on
+> effect give c68 minecraft:fire_resistance 600 0 true
+> effect give c68 minecraft:resistance 600 4 true
+sleep 1
+> execute as c68 run elementstemp
+> setblock 18180 62 17002 minecraft:air
+> setblock 18180 61 17002 minecraft:stone
+> setblock 18180 62 17002 minecraft:water
+> tp c68 18180.5 62 17002.5
+sleep 2
+> execute as c68 run elementstemp
+> setblock 18180 62 17002 minecraft:stone
+> setblock 18182 63 17002 minecraft:fire
+> tp c68 18182.5 63 17002.5
+sleep 2
+> execute as c68 run elementstemp
+> setblock 18182 63 17002 minecraft:air
+> setblock 18184 62 17002 minecraft:lava
+> tp c68 18184.5 62 17002.5
+sleep 2
+> execute as c68 run elementstemp
+> setblock 18184 62 17002 minecraft:stone
+> tp c68 18178.5 63 17006.5
+sleep 2
+> setblock 18186 63 17002 minecraft:powder_snow
+> setblock 18186 64 17002 minecraft:air
+> tp c68 18186.5 63 17002.5
+sleep 2
+> execute as c68 run elementstemp
+> setblock 18186 63 17002 minecraft:air
+> fill 18176 66 17008 18183 66 17015 minecraft:stone
+> tp c68 18179.5 63 17011.5
+> item replace entity c68 armor.head with minecraft:iron_helmet
+> item replace entity c68 armor.chest with minecraft:iron_chestplate
+> item replace entity c68 armor.legs with minecraft:iron_leggings
+> item replace entity c68 armor.feet with minecraft:iron_boots
+sleep 2
+> execute as c68 run elementstemp
+> item replace entity c68 armor.head with minecraft:leather_helmet
+> item replace entity c68 armor.chest with minecraft:leather_chestplate
+> item replace entity c68 armor.legs with minecraft:leather_leggings
+> item replace entity c68 armor.feet with minecraft:leather_boots
+sleep 2
+> execute as c68 run elementstemp
+expect drift x1\.56$
+expect drift x2\.34$
+expect drift x9\.38$
+expect drift x28\.13$
+expect drift x4\.69$
+expect drift x0\.60$
+expect drift x0\.40$
+> pbot remove c68
+shell python3 "$INST/tools/scratch_query/qrun.py" toml config/creativeelements-common.toml temperature.climate temperate "[50.0, 50.0, 50.0, 67.5, 67.5, 67.5, 50.0, 50.0, 50.0, 32.5, 32.5, 32.5]"
+> cdevreload elements
+waitlog \[cdevreload\] elements: 30
+> fill 18176 61 17000 18191 70 17015 minecraft:air
+> forceload remove 18176 17000 18191 17015
+reject Unknown or incomplete command|Incorrect argument for command|That position is not loaded
+
+## CSW-69 | Prismarine: a full Immersive Armors prismarine set cancels the water and rain lines of the surroundings; two pieces half
+@group A
+@commands X=35 (chilly), noon, `weather rain`: bots c69a bare, c69b full prismarine, c69c prismarine leggings and boots, all standing in water (feet) under the rain; c69d bare dry under a stone roof (the reference); surroundings (world_temperature) after 5 s each
+@pass LOOK: c69b equals c69d (water and rain change nothing); c69a below c69d; c69c halfway between c69a and c69d
+@fails ClothingRules.Family prismarine (cuts water and rain, temperature #54), Clothing tag creativeelements:clothing/prismarine; c69b = c69a = prismarine not tagged
+@from CSW-69
+pace 0.5
+> forceload add 18208 17000 18223 17015
+> gamerule doDaylightCycle false
+> gamerule doWeatherCycle false
+> gamerule doMobSpawning false
+> season set MID_SUMMER
+> time set noon
+shell python3 "$INST/tools/scratch_query/qrun.py" toml config/creativeelements-common.toml temperature.climate temperate "[50.0, 50.0, 50.0, 35.0, 35.0, 35.0, 50.0, 50.0, 50.0, 0.0, 0.0, 0.0]"
+> cdevreload elements
+waitlog \[cdevreload\] elements: 30
+> fill 18208 61 17000 18223 62 17015 minecraft:stone
+> fill 18208 63 17000 18223 70 17015 minecraft:air
+> fill 18210 62 17002 18216 62 17002 minecraft:water
+> fill 18218 66 17010 18222 66 17014 minecraft:stone
+> weather rain 1000000
+> pbot spawn c69a 18210.5 62 17002.5 minecraft:overworld survival
+> pbot spawn c69b 18213.5 62 17002.5 minecraft:overworld survival
+> pbot spawn c69c 18216.5 62 17002.5 minecraft:overworld survival
+> pbot spawn c69d 18220.5 63 17012.5 minecraft:overworld survival
+sleep 4
+> clear c69a
+> clear c69b
+> clear c69c
+> clear c69d
+> item replace entity c69b armor.head with immersive_armors:prismarine_helmet
+> item replace entity c69b armor.chest with immersive_armors:prismarine_chestplate
+> item replace entity c69b armor.legs with immersive_armors:prismarine_leggings
+> item replace entity c69b armor.feet with immersive_armors:prismarine_boots
+> item replace entity c69c armor.legs with immersive_armors:prismarine_leggings
+> item replace entity c69c armor.feet with immersive_armors:prismarine_boots
+> cdevtest tickwarp 200
+waitlog verb=tickwarp end=done ticks=200 120
+> say CSW69 a b c d
+> data get entity c69a ForgeData."creativeelements:world_temperature"
+> data get entity c69b ForgeData."creativeelements:world_temperature"
+> data get entity c69c ForgeData."creativeelements:world_temperature"
+> data get entity c69d ForgeData."creativeelements:world_temperature"
+count (c69a|c69b|c69c|c69d) has the following entity data: -?\d+(\.\d+)?d$ == 4
+look CSW-69: c69b about c69d; c69a lower; c69c halfway
+> pbot remove c69a
+> pbot remove c69b
+> pbot remove c69c
+> pbot remove c69d
+> weather clear
+shell python3 "$INST/tools/scratch_query/qrun.py" toml config/creativeelements-common.toml temperature.climate temperate "[50.0, 50.0, 50.0, 67.5, 67.5, 67.5, 50.0, 50.0, 50.0, 32.5, 32.5, 32.5]"
+> cdevreload elements
+waitlog \[cdevreload\] elements: 30
+> fill 18208 61 17000 18223 70 17015 minecraft:air
+> forceload remove 18208 17000 18223 17015
+reject Unknown or incomplete command|Incorrect argument for command|That position is not loaded
+
+## CSW-73 | Insulation kinds on the body: wool-sewn iron adds 0.75 levels in the cold, nothing in the heat; plastic cools 1.75 levels; dragon armor sits at 50
+@group A
+@commands X=17.5 (cold), noon: bots c73a plain iron, c73b iron sewn with wool (`CreativeInsulation:{kind:"wool",item:"minecraft:white_wool"}` on each piece), c73c bare; target_temperature after 5 s; X=82.5 (hot): same plus c73d iron sewn with plastic, c73e full dragonloot dragon armor
+@pass LOOK: cold: c73b target 11.25 above c73a; heat: c73b = c73a, c73d 26.25 below c73a, c73e 50.0
+@fails InsulationKinds (wool cold 0.75, plastic heat 1.75, dragon_scales immune), Sewing.TAG CreativeInsulation, ClothingRules (25% of the set bonus a piece, temperature #55); equal everywhere = insulation tag not read
+@from CSW-73
+pace 0.5
+> forceload add 18336 17000 18351 17015
+> gamerule doDaylightCycle false
+> gamerule doWeatherCycle false
+> gamerule doMobSpawning false
+> weather clear
+> season set MID_SUMMER
+> time set noon
+shell python3 "$INST/tools/scratch_query/qrun.py" toml config/creativeelements-common.toml temperature.climate temperate "[50.0, 50.0, 50.0, 17.5, 17.5, 17.5, 50.0, 50.0, 50.0, 0.0, 0.0, 0.0]"
+> cdevreload elements
+waitlog \[cdevreload\] elements: 30
+> fill 18336 62 17000 18351 62 17015 minecraft:stone
+> fill 18336 63 17000 18351 70 17015 minecraft:air
+> pbot spawn c73a 18338.5 63 17002.5 minecraft:overworld survival
+> pbot spawn c73b 18341.5 63 17002.5 minecraft:overworld survival
+> pbot spawn c73c 18344.5 63 17002.5 minecraft:overworld survival
+> pbot spawn c73d 18338.5 63 17008.5 minecraft:overworld survival
+> pbot spawn c73e 18341.5 63 17008.5 minecraft:overworld survival
+sleep 4
+> clear c73a
+> clear c73b
+> clear c73c
+> clear c73d
+> clear c73e
+> item replace entity c73a armor.head with minecraft:iron_helmet
+> item replace entity c73a armor.chest with minecraft:iron_chestplate
+> item replace entity c73a armor.legs with minecraft:iron_leggings
+> item replace entity c73a armor.feet with minecraft:iron_boots
+> item replace entity c73b armor.head with minecraft:iron_helmet{CreativeInsulation:{kind:"wool",item:"minecraft:white_wool"}}
+> item replace entity c73b armor.chest with minecraft:iron_chestplate{CreativeInsulation:{kind:"wool",item:"minecraft:white_wool"}}
+> item replace entity c73b armor.legs with minecraft:iron_leggings{CreativeInsulation:{kind:"wool",item:"minecraft:white_wool"}}
+> item replace entity c73b armor.feet with minecraft:iron_boots{CreativeInsulation:{kind:"wool",item:"minecraft:white_wool"}}
+> item replace entity c73d armor.head with minecraft:iron_helmet{CreativeInsulation:{kind:"plastic",item:"pneumaticcraft:plastic"}}
+> item replace entity c73d armor.chest with minecraft:iron_chestplate{CreativeInsulation:{kind:"plastic",item:"pneumaticcraft:plastic"}}
+> item replace entity c73d armor.legs with minecraft:iron_leggings{CreativeInsulation:{kind:"plastic",item:"pneumaticcraft:plastic"}}
+> item replace entity c73d armor.feet with minecraft:iron_boots{CreativeInsulation:{kind:"plastic",item:"pneumaticcraft:plastic"}}
+> item replace entity c73e armor.head with dragonloot:dragon_helmet
+> item replace entity c73e armor.chest with dragonloot:dragon_chestplate
+> item replace entity c73e armor.legs with dragonloot:dragon_leggings
+> item replace entity c73e armor.feet with dragonloot:dragon_boots
+> cdevtest tickwarp 100
+waitlog verb=tickwarp end=done ticks=100 120
+> say CSW73 cold a b c
+> data get entity c73a ForgeData."creativeelements:target_temperature"
+> data get entity c73b ForgeData."creativeelements:target_temperature"
+> data get entity c73c ForgeData."creativeelements:target_temperature"
+shell python3 "$INST/tools/scratch_query/qrun.py" toml config/creativeelements-common.toml temperature.climate temperate "[50.0, 50.0, 50.0, 82.5, 82.5, 82.5, 50.0, 50.0, 50.0, 0.0, 0.0, 0.0]"
+> cdevreload elements
+waitlog \[cdevreload\] elements: 30
+> cdevtest tickwarp 100
+waitlog verb=tickwarp end=done ticks=100 120
+> say CSW73 hot a b c d e
+> data get entity c73a ForgeData."creativeelements:target_temperature"
+> data get entity c73b ForgeData."creativeelements:target_temperature"
+> data get entity c73c ForgeData."creativeelements:target_temperature"
+> data get entity c73d ForgeData."creativeelements:target_temperature"
+> data get entity c73e ForgeData."creativeelements:target_temperature"
+count (c73a|c73b|c73c|c73d|c73e) has the following entity data: -?\d+(\.\d+)?d$ == 8
+expect c73e has the following entity data: 50(\.0)?d$
+look CSW-73: cold: b - a about 11.25; hot: b about a, d about a - 26.25 (never below the chilly edge), e 50.0
+> pbot remove c73a
+> pbot remove c73b
+> pbot remove c73c
+> pbot remove c73d
+> pbot remove c73e
+shell python3 "$INST/tools/scratch_query/qrun.py" toml config/creativeelements-common.toml temperature.climate temperate "[50.0, 50.0, 50.0, 67.5, 67.5, 67.5, 50.0, 50.0, 50.0, 32.5, 32.5, 32.5]"
+> cdevreload elements
+waitlog \[cdevreload\] elements: 30
+> fill 18336 62 17000 18351 70 17015 minecraft:air
+> forceload remove 18336 17000 18351 17015
+reject Unknown or incomplete command|Incorrect argument for command|That position is not loaded
+
+## CSW-78 | Level effects event-driven: milk-proof; back after /effect clear; off in creative, back in survival at once; /effect give freezing sets the body
+@group A
+@commands X=17.5 (cold), noon: bot c78 bare until Cold; drink milk; `effect clear`, wait 65 s; `gamemode creative`, then `survival`; `effect give c78 creativeelements:freezing 30`, read Body, wait 35 s
+@pass `creativeelements:cold` in the effects after the wait, after the milk, after clear plus 65 s and right after survival (4 lines or more); Body in freezing right after the give (about 5.0). LOOK: the line right after `gamemode creative` has no level effect; the last line (35 s after the give): the writeup says the effect stays past 30 s, but a body at 5.0 in a 17.5 place drifts back to cold in about 8 s, so cold there is expected (see the report); the 5 s swap cooldown and rejoin are not driven (bots relog without the client path)
+@fails TempEffects (5 s cooldown, join/respawn/gamemode hooks, minute safety check), EffectRules.swap (temperature #52); no cold after the milk = level effect not curative-proof
+@absent creativeelements:freezing creativeelements:cold (level effects registered after the last /dumpall)
+@from CSW-78
+pace 0.5
+> forceload add 18496 17000 18511 17015
+> gamerule doDaylightCycle false
+> gamerule doWeatherCycle false
+> gamerule doMobSpawning false
+> weather clear
+> season set MID_SUMMER
+> time set noon
+shell python3 "$INST/tools/scratch_query/qrun.py" toml config/creativeelements-common.toml temperature.climate temperate "[50.0, 50.0, 50.0, 17.5, 17.5, 17.5, 50.0, 50.0, 50.0, 0.0, 0.0, 0.0]"
+> cdevreload elements
+waitlog \[cdevreload\] elements: 30
+> fill 18496 62 17000 18511 62 17015 minecraft:stone
+> fill 18496 63 17000 18511 70 17015 minecraft:air
+> pbot spawn c78 18498.5 63 17002.5 minecraft:overworld survival
+sleep 4
+> clear c78
+> effect clear c78
+> cdevtest tickwarp 800
+waitlog verb=tickwarp end=done ticks=800 300
+> say CSW78 cold
+> cdevtest player c78
+> pbot inv c78 set 0 minecraft:milk_bucket 1
+> pbot inv c78 select 0
+> pbot eat c78 main
+waitlog verb=pbot\.useitem bot=c78 end=\S+ 30
+sleep 2
+> say CSW78 milk
+> cdevtest player c78
+> effect clear c78
+> cdevtest tickwarp 1300
+waitlog verb=tickwarp end=done ticks=1300 300
+> say CSW78 cleared65
+> cdevtest player c78
+> gamemode creative c78
+sleep 1
+> say CSW78 creative
+> cdevtest player c78
+> gamemode survival c78
+sleep 1
+> say CSW78 survival
+> cdevtest player c78
+> effect give c78 creativeelements:freezing 30
+sleep 1
+> execute as c78 run elementstemp
+> cdevtest tickwarp 700
+waitlog verb=tickwarp end=done ticks=700 300
+> say CSW78 after35
+> cdevtest player c78
+count name=c78 effects=\S*creativeelements:cold: >= 4
+expect Body [0-9]\.\d freezing \|
+look CSW-78: line after CSW78 creative has no creativeelements level effect; line after CSW78 after35 (cold or freezing; writeup vs drift)
+> pbot remove c78
+shell python3 "$INST/tools/scratch_query/qrun.py" toml config/creativeelements-common.toml temperature.climate temperate "[50.0, 50.0, 50.0, 67.5, 67.5, 67.5, 50.0, 50.0, 50.0, 32.5, 32.5, 32.5]"
+> cdevreload elements
+waitlog \[cdevreload\] elements: 30
+> fill 18496 62 17000 18511 70 17015 minecraft:air
+> forceload remove 18496 17000 18511 17015
+reject Unknown or incomplete command|Incorrect argument for command|That position is not loaded
+
+## CSW-80 | Spicy and Heat Immunity: spicy food gives Spicy 30 s and Heat Immunity 3 min; fire hurts twice as hard while Spicy; none after it
+@group A
+@commands X=50, noon: bot c80 eats the first item of `#creativeelements:food/spicy`; control bot c80b; both vulnerable, in a fire block 2 s, health 4 s later; tickwarp 700 (Spicy over), c80 in fire again 2 s, health
+@pass c80 effects `creativeelements:spicy:0:` (about 600) and `creativeelements:heat_immunity:0:` (about 3600); LOOK: c80 lost about twice c80b's health in the first fire; after Spicy c80 loses nothing in fire (Heat Immunity) and still has heat_immunity; "burned up from the inside" on a death and the food tooltip are not driven (death message would need a kill; tooltip is client)
+@fails FoodTemp.onAttack (spicyBurn 2), [temperature.food] spicyTicks, heatImmunityTicks (temperature #71); no heat_immunity = food tag or FoodTemp not applied
+@from CSW-80
+pace 0.5
+> forceload add 18560 17000 18575 17015
+> gamerule doDaylightCycle false
+> gamerule doWeatherCycle false
+> gamerule doMobSpawning false
+> weather clear
+> season set MID_SUMMER
+> time set noon
+shell python3 "$INST/tools/scratch_query/qrun.py" toml config/creativeelements-common.toml temperature.climate temperate "[50.0, 50.0, 50.0, 50.0, 50.0, 50.0, 50.0, 50.0, 50.0, 0.0, 0.0, 0.0]"
+> cdevreload elements
+waitlog \[cdevreload\] elements: 30
+> cdevtest tag item creativeelements:food/spicy
+capture FS verb=tag kind=item tag=creativeelements:food/spicy n=[1-9]\d* ids=([^,\s]+)
+> fill 18560 62 17000 18575 62 17015 minecraft:stone
+> fill 18560 63 17000 18575 70 17015 minecraft:air
+> pbot spawn c80 18562.5 63 17002.5 minecraft:overworld survival
+> pbot spawn c80b 18566.5 63 17002.5 minecraft:overworld survival
+sleep 4
+> clear c80
+> clear c80b
+> effect clear c80
+> effect clear c80b
+> pbot hunger c80 10
+> pbot inv c80 set 0 {FS} 1
+> pbot inv c80 select 0
+> pbot eat c80 main
+waitlog verb=pbot\.useitem bot=c80 end=\S+ 30
+> pbot vulnerable c80 on
+> pbot vulnerable c80b on
+> cdevtest player c80
+> setblock 18562 63 17006 minecraft:fire
+> setblock 18566 63 17006 minecraft:fire
+> tp c80 18562.5 63 17006.5
+> tp c80b 18566.5 63 17006.5
+sleep 2
+> tp c80 18562.5 63 17010.5
+> tp c80b 18566.5 63 17010.5
+sleep 4
+> say CSW80 fire1 c80 c80b
+> cdevtest player c80
+> cdevtest player c80b
+> effect give c80 minecraft:instant_health 1 3
+> cdevtest tickwarp 700
+waitlog verb=tickwarp end=done ticks=700 300
+> say CSW80 before2
+> cdevtest player c80
+> tp c80 18562.5 63 17006.5
+sleep 2
+> tp c80 18562.5 63 17010.5
+sleep 4
+> say CSW80 fire2
+> cdevtest player c80
+expect name=c80 effects=\S*creativeelements:spicy:0:(5\d\d|600)\b
+expect name=c80 effects=\S*creativeelements:heat_immunity:0:(3[4-6]\d\d)\b
+count name=c80 .*health= >= 4
+look CSW-80: fire1: c80 health loss about twice c80b's; fire2: c80 health the same as at before2, heat_immunity still listed, spicy gone
+> pbot remove c80
+> pbot remove c80b
+shell python3 "$INST/tools/scratch_query/qrun.py" toml config/creativeelements-common.toml temperature.climate temperate "[50.0, 50.0, 50.0, 67.5, 67.5, 67.5, 50.0, 50.0, 50.0, 32.5, 32.5, 32.5]"
+> cdevreload elements
+waitlog \[cdevreload\] elements: 30
+> fill 18560 62 17000 18575 70 17015 minecraft:air
+> forceload remove 18560 17000 18575 17015
+reject Unknown or incomplete command|Incorrect argument for command|That position is not loaded
+
+## CSW-83 | Walls stop drying: a lit furnace behind a wall still warms (halved) but does not speed drying; without the wall it does
+@group A
+@commands X=67.5 (warm), noon: bots c83a (no furnace), c83b (lit furnace 2 blocks off behind a stone wall), c83c (lit furnace 2 blocks off, open), 6 blocks apart; each soaked 3 s in a water block, then on stone; wetness and surroundings after 20 s
+@pass LOOK: wetness c83b about c83a; c83c below both; surroundings c83b above c83a but below c83c (walled source halved)
+@fails BlockHeat.dryingForPlayer, HeatRules.openOnly (temperature #72); c83b drier than c83a = walls not respected; all equal = furnace heat not read (lit state, MachineHeat lit cooking blocks)
+@from CSW-83
+pace 0.5
+> forceload add 18656 17000 18671 17015
+> gamerule doDaylightCycle false
+> gamerule doWeatherCycle false
+> gamerule doMobSpawning false
+> weather clear
+> season set MID_SUMMER
+> time set noon
+shell python3 "$INST/tools/scratch_query/qrun.py" toml config/creativeelements-common.toml temperature.climate temperate "[50.0, 50.0, 50.0, 67.5, 67.5, 67.5, 50.0, 50.0, 50.0, 0.0, 0.0, 0.0]"
+> cdevreload elements
+waitlog \[cdevreload\] elements: 30
+> fill 18656 61 17000 18671 62 17015 minecraft:stone
+> fill 18656 63 17000 18671 70 17015 minecraft:air
+> setblock 18665 63 17004 minecraft:furnace[facing=south,lit=true]{Items:[{Slot:0b,id:"minecraft:iron_ore",Count:64b},{Slot:1b,id:"minecraft:coal_block",Count:64b}]}
+> fill 18664 63 17005 18666 65 17005 minecraft:stone
+> setblock 18671 63 17004 minecraft:furnace[facing=south,lit=true]{Items:[{Slot:0b,id:"minecraft:iron_ore",Count:64b},{Slot:1b,id:"minecraft:coal_block",Count:64b}]}
+> fill 18658 62 17010 18670 62 17010 minecraft:water
+> pbot spawn c83a 18659.5 62 17010.5 minecraft:overworld survival
+> pbot spawn c83b 18665.5 62 17010.5 minecraft:overworld survival
+> pbot spawn c83c 18671.5 62 17010.5 minecraft:overworld survival
+sleep 4
+> clear c83a
+> clear c83b
+> clear c83c
+sleep 3
+> fill 18658 62 17010 18671 62 17010 minecraft:stone
+> tp c83a 18659.5 63 17006.5
+> tp c83b 18665.5 63 17006.5
+> tp c83c 18671.5 63 17006.5
+sleep 1
+> say CSW83 wet a b c
+> data get entity c83a ForgeData."creativeelements:wetness"
+> data get entity c83b ForgeData."creativeelements:wetness"
+> data get entity c83c ForgeData."creativeelements:wetness"
+> cdevtest tickwarp 400
+waitlog verb=tickwarp end=done ticks=400 300
+> say CSW83 dry20 a b c
+> data get entity c83a ForgeData."creativeelements:wetness"
+> data get entity c83b ForgeData."creativeelements:wetness"
+> data get entity c83c ForgeData."creativeelements:wetness"
+> say CSW83 surroundings a b c
+> data get entity c83a ForgeData."creativeelements:world_temperature"
+> data get entity c83b ForgeData."creativeelements:world_temperature"
+> data get entity c83c ForgeData."creativeelements:world_temperature"
+count (c83a|c83b|c83c) has the following entity data: -?\d+(\.\d+)?d$ == 9
+look CSW-83: wet values above 0; dry20: b about a, c lowest; surroundings: a < b < c
+> pbot remove c83a
+> pbot remove c83b
+> pbot remove c83c
+shell python3 "$INST/tools/scratch_query/qrun.py" toml config/creativeelements-common.toml temperature.climate temperate "[50.0, 50.0, 50.0, 67.5, 67.5, 67.5, 50.0, 50.0, 50.0, 32.5, 32.5, 32.5]"
+> cdevreload elements
+waitlog \[cdevreload\] elements: 30
+> fill 18656 61 17000 18671 70 17015 minecraft:air
+> forceload remove 18656 17000 18671 17015
+reject Unknown or incomplete command|Incorrect argument for command|That position is not loaded
+
+## CSW-85 | Soul fire: never sets burning, hurts as a hot floor ("discovered the floor was lava"); Fire Resistance stops it
+@group A
+@commands X=50, noon; soul fire on soul soil; bot c85 (vulnerable) in it 3 s then out: Fire ticks and health; bot c85c (vulnerable, Fire Resistance) in it 3 s: health; bot c85d (vulnerable) left standing in it 40 s: death message
+@pass c85 Fire 0 or below (`c85 has the following entity data: -?\d+s`, not positive); c85c health 20; log `c85d discovered the floor was lava`. LOOK: c85 lost health; Heat Immunity stopping it is CSW-80's fire2 path; the lowered soul fire overlay is client (CQ)
+@fails SoulFire (hot floor damage, never ignite, temperature #73); `c85d burned to death` / `went up in flames` = soul fire still sets burning
+@from CSW-85
+pace 0.5
+> forceload add 18720 17000 18735 17015
+> gamerule doDaylightCycle false
+> gamerule doWeatherCycle false
+> gamerule doMobSpawning false
+> gamerule showDeathMessages true
+> weather clear
+> season set MID_SUMMER
+> time set noon
+shell python3 "$INST/tools/scratch_query/qrun.py" toml config/creativeelements-common.toml temperature.climate temperate "[50.0, 50.0, 50.0, 50.0, 50.0, 50.0, 50.0, 50.0, 50.0, 0.0, 0.0, 0.0]"
+> cdevreload elements
+waitlog \[cdevreload\] elements: 30
+> fill 18720 62 17000 18735 62 17015 minecraft:stone
+> fill 18720 63 17000 18735 70 17015 minecraft:air
+> fill 18722 62 17004 18732 62 17004 minecraft:soul_soil
+> setblock 18722 63 17004 minecraft:soul_fire
+> setblock 18726 63 17004 minecraft:soul_fire
+> setblock 18730 63 17004 minecraft:soul_fire
+> pbot spawn c85 18722.5 63 17010.5 minecraft:overworld survival
+> pbot spawn c85c 18726.5 63 17010.5 minecraft:overworld survival
+> pbot spawn c85d 18730.5 63 17010.5 minecraft:overworld survival
+sleep 4
+> clear c85
+> clear c85c
+> clear c85d
+> effect clear c85
+> effect clear c85d
+> effect give c85c minecraft:fire_resistance 120 0 true
+> pbot vulnerable c85 on
+> pbot vulnerable c85c on
+> pbot vulnerable c85d on
+> tp c85 18722.5 63 17004.5
+> tp c85c 18726.5 63 17004.5
+> tp c85d 18730.5 63 17004.5
+sleep 3
+> tp c85 18722.5 63 17010.5
+> tp c85c 18726.5 63 17010.5
+sleep 1
+> data get entity c85 Fire
+> cdevtest player c85
+> cdevtest player c85c
+> cdevtest tickwarp 800
+waitlog verb=tickwarp end=done ticks=800 300
+expect c85 has the following entity data: (-\d+|0)s
+expect name=c85c .* health=20 max=20
+expect c85d discovered the floor was lava
+reject c85d (burned to death|went up in flames|was burnt to a crisp)
+look CSW-85: c85 health below 20
+> pbot remove c85
+> pbot remove c85c
+> pbot remove c85d
+shell python3 "$INST/tools/scratch_query/qrun.py" toml config/creativeelements-common.toml temperature.climate temperate "[50.0, 50.0, 50.0, 67.5, 67.5, 67.5, 50.0, 50.0, 50.0, 32.5, 32.5, 32.5]"
+> cdevreload elements
+waitlog \[cdevreload\] elements: 30
+> fill 18720 62 17000 18735 70 17015 minecraft:air
+> forceload remove 18720 17000 18735 17015
+reject Unknown or incomplete command|Incorrect argument for command|That position is not loaded
+
+## CSW-86 | Heated water: water touching magma reads burning, one block on hot, 2 to 3 warm; water 1 block over lava hot; a cod there gets the effect
+@group A
+@commands X=50, noon: a water channel 1x7 (2 deep) with a magma block in its end wall; bots c86a touching the magma, c86b one block on, c86c three blocks on; a second pool with 1 stone over lava under its floor, bot c86d in it; surroundings after 5 s; a cod (NoAI) in the burning cell, ActiveEffects after 5 s
+@pass LOOK: c86a 90 or more (burning), c86b 75 to 90 (hot), c86c 60 to 75 (warm), c86d 75 to 90 (hot); the cod's effects name `creativeelements:burning` or `creativeelements:hot` (expect)
+@fails HeatRules.heatedWater, WaterTemp.heatedWater / WaterTemp.at (temperature #77), MobTemperature water kind; all about 50 = heated water not read for players
+@from CSW-86
+pace 0.5
+> forceload add 18752 17000 18767 17015
+> gamerule doDaylightCycle false
+> gamerule doWeatherCycle false
+> gamerule doMobSpawning false
+> weather clear
+> season set MID_SUMMER
+> time set noon
+shell python3 "$INST/tools/scratch_query/qrun.py" toml config/creativeelements-common.toml temperature.climate temperate "[50.0, 50.0, 50.0, 50.0, 50.0, 50.0, 50.0, 50.0, 50.0, 0.0, 0.0, 0.0]"
+> cdevreload elements
+waitlog \[cdevreload\] elements: 30
+> fill 18752 59 17000 18767 63 17015 minecraft:stone
+> fill 18752 64 17000 18767 70 17015 minecraft:air
+> fill 18754 62 17003 18760 63 17003 minecraft:water
+> setblock 18753 62 17003 minecraft:magma_block
+> setblock 18753 63 17003 minecraft:magma_block
+> setblock 18763 60 17003 minecraft:lava
+> fill 18762 62 17002 18764 63 17004 minecraft:water
+> pbot spawn c86a 18754.5 62 17003.5 minecraft:overworld survival
+> pbot spawn c86b 18755.5 62 17003.5 minecraft:overworld survival
+> pbot spawn c86c 18757.5 62 17003.5 minecraft:overworld survival
+> pbot spawn c86d 18763.5 62 17003.5 minecraft:overworld survival
+sleep 4
+> clear c86a
+> clear c86b
+> clear c86c
+> clear c86d
+> cdevtest tickwarp 100
+waitlog verb=tickwarp end=done ticks=100 120
+> say CSW86 a b c d
+> data get entity c86a ForgeData."creativeelements:world_temperature"
+> data get entity c86b ForgeData."creativeelements:world_temperature"
+> data get entity c86c ForgeData."creativeelements:world_temperature"
+> data get entity c86d ForgeData."creativeelements:world_temperature"
+> pbot remove c86a
+> summon minecraft:cod 18754.5 62 17003.5 {NoAI:1b,PersistenceRequired:1b,CustomName:'"c86cod"'}
+> cdevtest tickwarp 200
+waitlog verb=tickwarp end=done ticks=200 120
+> data get entity @e[type=minecraft:cod,name=c86cod,limit=1] ActiveEffects
+count (c86a|c86b|c86c|c86d) has the following entity data: -?\d+(\.\d+)?d$ == 4
+expect c86cod has the following entity data: .*creativeelements:(burning|hot)
+look CSW-86: a >= 90, b 75 to 90, c 60 to 75, d 75 to 90
+> kill @e[type=minecraft:cod,name=c86cod]
+> pbot remove c86b
+> pbot remove c86c
+> pbot remove c86d
+shell python3 "$INST/tools/scratch_query/qrun.py" toml config/creativeelements-common.toml temperature.climate temperate "[50.0, 50.0, 50.0, 67.5, 67.5, 67.5, 50.0, 50.0, 50.0, 32.5, 32.5, 32.5]"
+> cdevreload elements
+waitlog \[cdevreload\] elements: 30
+> fill 18752 59 17000 18767 70 17015 minecraft:air
+> forceload remove 18752 17000 18767 17015
+reject Unknown or incomplete command|Incorrect argument for command|That position is not loaded
+
+## CSW-87 | Sticky fluids: feet in honey = slime leggings and boots; eyes in honey = a full slime set; with a full set worn it adds nothing
+@group A
+@commands X=50 (comfortable), noon; bots c87a feet in create:honey, c87b slime leggings and boots on dry stone, c87c in honey 2 deep (eyes in), c87d full slime set dry, c87e full slime set feet in honey; target_temperature after 5 s; then c87a out on stone, read again
+@pass LOOK: c87a = c87b; c87c = c87d; c87e = c87d; c87a's second read back to the bare value (about 50). The recolored dripping overlay is not built (owner art)
+@fails ClothingRules.sticky, Wetness.stickyContact (temperature #74), fluid tag creativeelements:sticky (create:honey in it); all equal = slime family not tagged
+@from CSW-87
+pace 0.5
+> forceload add 18784 17000 18799 17015
+> gamerule doDaylightCycle false
+> gamerule doWeatherCycle false
+> gamerule doMobSpawning false
+> weather clear
+> season set MID_SUMMER
+> time set noon
+shell python3 "$INST/tools/scratch_query/qrun.py" toml config/creativeelements-common.toml temperature.climate temperate "[50.0, 50.0, 50.0, 50.0, 50.0, 50.0, 50.0, 50.0, 50.0, 0.0, 0.0, 0.0]"
+> cdevreload elements
+waitlog \[cdevreload\] elements: 30
+> cdevtest tag fluid creativeelements:sticky
+> fill 18784 60 17000 18799 62 17015 minecraft:stone
+> fill 18784 63 17000 18799 70 17015 minecraft:air
+> setblock 18786 62 17002 create:honey
+> fill 18792 61 17002 18792 62 17002 create:honey
+> setblock 18796 62 17002 create:honey
+> pbot spawn c87a 18786.5 62 17002.5 minecraft:overworld survival
+> pbot spawn c87b 18789.5 63 17008.5 minecraft:overworld survival
+> pbot spawn c87c 18792.5 61 17002.5 minecraft:overworld survival
+> pbot spawn c87d 18792.5 63 17008.5 minecraft:overworld survival
+> pbot spawn c87e 18796.5 62 17002.5 minecraft:overworld survival
+sleep 4
+> clear c87a
+> clear c87b
+> clear c87c
+> clear c87d
+> clear c87e
+> effect give c87c minecraft:water_breathing 120 0 true
+> item replace entity c87b armor.legs with immersive_armors:slime_leggings
+> item replace entity c87b armor.feet with immersive_armors:slime_boots
+> item replace entity c87d armor.head with immersive_armors:slime_helmet
+> item replace entity c87d armor.chest with immersive_armors:slime_chestplate
+> item replace entity c87d armor.legs with immersive_armors:slime_leggings
+> item replace entity c87d armor.feet with immersive_armors:slime_boots
+> item replace entity c87e armor.head with immersive_armors:slime_helmet
+> item replace entity c87e armor.chest with immersive_armors:slime_chestplate
+> item replace entity c87e armor.legs with immersive_armors:slime_leggings
+> item replace entity c87e armor.feet with immersive_armors:slime_boots
+> cdevtest tickwarp 100
+waitlog verb=tickwarp end=done ticks=100 120
+> say CSW87 a b c d e
+> data get entity c87a ForgeData."creativeelements:target_temperature"
+> data get entity c87b ForgeData."creativeelements:target_temperature"
+> data get entity c87c ForgeData."creativeelements:target_temperature"
+> data get entity c87d ForgeData."creativeelements:target_temperature"
+> data get entity c87e ForgeData."creativeelements:target_temperature"
+> tp c87a 18786.5 63 17008.5
+> cdevtest tickwarp 100
+waitlog verb=tickwarp end=done ticks=100 120
+> say CSW87 a out
+> data get entity c87a ForgeData."creativeelements:target_temperature"
+expect verb=tag kind=fluid tag=creativeelements:sticky n=\d+ ids=\S*create:honey
+count (c87a|c87b|c87c|c87d|c87e) has the following entity data: -?\d+(\.\d+)?d$ == 6
+look CSW-87: a = b; c = d; e = d; a out about 50
+> pbot remove c87a
+> pbot remove c87b
+> pbot remove c87c
+> pbot remove c87d
+> pbot remove c87e
+shell python3 "$INST/tools/scratch_query/qrun.py" toml config/creativeelements-common.toml temperature.climate temperate "[50.0, 50.0, 50.0, 67.5, 67.5, 67.5, 50.0, 50.0, 50.0, 32.5, 32.5, 32.5]"
+> cdevreload elements
+waitlog \[cdevreload\] elements: 30
+> fill 18784 60 17000 18799 70 17015 minecraft:air
+> forceload remove 18784 17000 18799 17015
+reject Unknown or incomplete command|Incorrect argument for command|That position is not loaded
+
+## CSW-88 | Supercooled water: a skin in a Cooking for Blockheads fridge is supercooled 5 minutes after an opening; drinking one below warm gives Freezing 10 s and soaks
+@group A
+@commands X=50, noon: fridge with a hopper above feeding one `cold_sweat:filled_waterskin{Temperature:50.0d}`; bot c88 opens it (`cdevtest use`), tickwarp 6100, opens it again; fridge contents; bot c88 drinks a supercooled skin (`creativeelements:water` mark, Temperature below 0), effects and wetness; bot c88b given `creativeelements:warm` (body warm), drinks one: effects and wetness
+@pass fridge skin after the second opening carries `creativeelements:water:1b`; c88 effects `frostbittenbackport:freezing:0:` (about 200); c88b effects without frostbittenbackport:freezing; LOOK: both wetness above 0 after the drink; the "Supercooled" tooltip and a skin filled in a frozen biome are client / worldgen (not driven)
+@fails coldsweat/Supercooled (fridge stamp on RightClickBlock, FRIDGE_TICKS 6000, FROST_TICKS 200; temperature #88), WaterskinBridge.MARK; the first inv line empty = the hopper cannot insert into the fridge (put the skin in with a bot then: batch)
+@absent cookingforblockheads:fridge creativeelements:warm creativeelements:water (warm: level effect registered after the last /dumpall; creativeelements:water is an NBT key)
+@from CSW-88
+pace 0.5
+> forceload add 18816 17000 18831 17015
+> gamerule doDaylightCycle false
+> gamerule doWeatherCycle false
+> gamerule doMobSpawning false
+> weather clear
+> season set MID_SUMMER
+> time set noon
+shell python3 "$INST/tools/scratch_query/qrun.py" toml config/creativeelements-common.toml temperature.climate temperate "[50.0, 50.0, 50.0, 50.0, 50.0, 50.0, 50.0, 50.0, 50.0, 0.0, 0.0, 0.0]"
+> cdevreload elements
+waitlog \[cdevreload\] elements: 30
+> fill 18816 62 17000 18831 62 17015 minecraft:stone
+> fill 18816 63 17000 18831 70 17015 minecraft:air
+> setblock 18820 63 17004 cookingforblockheads:fridge[facing=south]
+> setblock 18820 64 17004 minecraft:hopper[facing=down]{Items:[{Slot:0b,id:"cold_sweat:filled_waterskin",Count:1b,tag:{Temperature:50.0d}}]}
+> pbot spawn c88 18820.5 63 17006.5 minecraft:overworld survival
+> pbot spawn c88b 18824.5 63 17006.5 minecraft:overworld survival
+sleep 4
+> clear c88
+> clear c88b
+> cdevtest inv 18820 63 17004
+> cdevtest use 18820 63 17004 as=c88 face=south
+> cdevtest tickwarp 6100
+waitlog verb=tickwarp end=done ticks=6100 900
+> cdevtest use 18820 63 17004 as=c88 face=south
+> cdevtest inv 18820 63 17004
+> pbot inv c88 set 0 cold_sweat:filled_waterskin{Temperature:-20.0d,'creativeelements:water':1b} 1
+> pbot inv c88 select 0
+> pbot useitem c88 main 40
+waitlog verb=pbot\.useitem bot=c88 end=\S+ 30
+sleep 1
+> cdevtest player c88
+> data get entity c88 ForgeData."creativeelements:wetness"
+> effect give c88b creativeelements:warm 30
+sleep 1
+> execute as c88b run elementstemp
+> pbot inv c88b set 0 cold_sweat:filled_waterskin{Temperature:-20.0d,'creativeelements:water':1b} 1
+> pbot inv c88b select 0
+> pbot useitem c88b main 40
+waitlog verb=pbot\.useitem bot=c88b end=\S+ 30
+sleep 1
+> cdevtest player c88b
+> data get entity c88b ForgeData."creativeelements:wetness"
+expect verb=inv .*cold_sweat:filled_waterskin\S*creativeelements:water:1b
+expect name=c88 effects=\S*frostbittenbackport:freezing:0:
+reject name=c88b effects=\S*frostbittenbackport:freezing
+expect Body 6\d\.\d warm \|
+look CSW-88: both wetness lines above 0
+> pbot remove c88
+> pbot remove c88b
+shell python3 "$INST/tools/scratch_query/qrun.py" toml config/creativeelements-common.toml temperature.climate temperate "[50.0, 50.0, 50.0, 67.5, 67.5, 67.5, 50.0, 50.0, 50.0, 32.5, 32.5, 32.5]"
+> cdevreload elements
+waitlog \[cdevreload\] elements: 30
+> fill 18816 62 17000 18831 70 17015 minecraft:air
+> forceload remove 18816 17000 18831 17015
+reject Unknown or incomplete command|Incorrect argument for command|Unknown block|That position is not loaded
+
+## CSW-92 | Frozen mobs: stray, snow golem, Frostbitten feel cold as comfortable, comfortable as hot, warm and above as burning
+@group A
+@commands roofed pen on the platform; NoAI stray c92s, snow golem c92g, Frostbitten c92f; X=17.5 (cold) 20 s; X=50 (comfortable) 20 s; X=82.5 (hot) 30 s; ActiveEffects and Health after each
+@pass no freezing, cold or chilly level effect on any of them at any step; `creativeelements:hot` on each at 50; `creativeelements:burning` on each at 82.5. LOOK: Health falls about a heart every 10 s at 82.5 (two reads 10 s apart); the cod parts are CSW-86 (burning water) and r1206cs CSW-55 (frozen ocean)
+@fails MobRules frozen kind (temperature #76), mob_temperature.csv rows for stray, snow_golem, frostbittenbackport:frostbitten; MobTemperature reading interval (15 s calm, temperature #83)
+@from CSW-92
+pace 0.5
+> forceload add 18944 17000 18959 17015
+> gamerule doDaylightCycle false
+> gamerule doWeatherCycle false
+> gamerule doMobSpawning false
+> weather clear
+> season set MID_SUMMER
+> time set noon
+shell python3 "$INST/tools/scratch_query/qrun.py" toml config/creativeelements-common.toml temperature.climate temperate "[50.0, 50.0, 50.0, 17.5, 17.5, 17.5, 50.0, 50.0, 50.0, 0.0, 0.0, 0.0]"
+> cdevreload elements
+waitlog \[cdevreload\] elements: 30
+> fill 18944 62 17000 18959 62 17015 minecraft:stone
+> fill 18944 63 17000 18959 70 17015 minecraft:air
+> fill 18945 63 17001 18955 66 17007 minecraft:stone hollow
+> summon minecraft:stray 18947.5 63 17004.5 {NoAI:1b,PersistenceRequired:1b,CustomName:'"c92s"'}
+> summon minecraft:snow_golem 18950.5 63 17004.5 {NoAI:1b,PersistenceRequired:1b,CustomName:'"c92g"'}
+> summon frostbittenbackport:frostbitten 18953.5 63 17004.5 {NoAI:1b,PersistenceRequired:1b,CustomName:'"c92f"'}
+> cdevtest tickwarp 400
+waitlog verb=tickwarp end=done ticks=400 300
+> say CSW92 cold
+> data get entity @e[name=c92s,limit=1] ActiveEffects
+> data get entity @e[name=c92g,limit=1] ActiveEffects
+> data get entity @e[name=c92f,limit=1] ActiveEffects
+shell python3 "$INST/tools/scratch_query/qrun.py" toml config/creativeelements-common.toml temperature.climate temperate "[50.0, 50.0, 50.0, 50.0, 50.0, 50.0, 50.0, 50.0, 50.0, 0.0, 0.0, 0.0]"
+> cdevreload elements
+waitlog \[cdevreload\] elements: 30
+> cdevtest tickwarp 400
+waitlog verb=tickwarp end=done ticks=400 300
+> say CSW92 comfortable
+> data get entity @e[name=c92s,limit=1] ActiveEffects
+> data get entity @e[name=c92g,limit=1] ActiveEffects
+> data get entity @e[name=c92f,limit=1] ActiveEffects
+shell python3 "$INST/tools/scratch_query/qrun.py" toml config/creativeelements-common.toml temperature.climate temperate "[50.0, 50.0, 50.0, 82.5, 82.5, 82.5, 50.0, 50.0, 50.0, 0.0, 0.0, 0.0]"
+> cdevreload elements
+waitlog \[cdevreload\] elements: 30
+> cdevtest tickwarp 400
+waitlog verb=tickwarp end=done ticks=400 300
+> say CSW92 hot
+> data get entity @e[name=c92s,limit=1] ActiveEffects
+> data get entity @e[name=c92g,limit=1] ActiveEffects
+> data get entity @e[name=c92f,limit=1] ActiveEffects
+> data get entity @e[name=c92s,limit=1] Health
+> cdevtest tickwarp 200
+waitlog verb=tickwarp end=done ticks=200 120
+> data get entity @e[name=c92s,limit=1] Health
+reject (c92s|c92g|c92f) has the following entity data: .*creativeelements:(freezing|cold|chilly)"
+count (c92s|c92g|c92f) has the following entity data: .*creativeelements:hot" >= 3
+count (c92s|c92g|c92f) has the following entity data: .*creativeelements:burning" >= 3
+look CSW-92: the two c92s Health values 10 s apart differ by about 2
+> kill @e[name=c92s]
+> kill @e[name=c92g]
+> kill @e[name=c92f]
+shell python3 "$INST/tools/scratch_query/qrun.py" toml config/creativeelements-common.toml temperature.climate temperate "[50.0, 50.0, 50.0, 67.5, 67.5, 67.5, 50.0, 50.0, 50.0, 32.5, 32.5, 32.5]"
+> cdevreload elements
+waitlog \[cdevreload\] elements: 30
+> fill 18944 62 17000 18959 70 17015 minecraft:air
+> forceload remove 18944 17000 18959 17015
+reject Unknown or incomplete command|Incorrect argument for command|That position is not loaded
+
+## CSW-93 | Mob level effects: a zombie gets cold, freezing, hot and burning level effects; a creeper acts chilly at cold, cold at freezing, comfortable at burning
+@group A
+@commands roofed pen; NoAI zombie c93z and creeper c93c; X=17.5 (cold), 5 (freezing), 82.5 (hot), 95 (burning), 20 s each; ActiveEffects and zombie Health (at freezing twice 10 s apart)
+@pass zombie: `creativeelements:cold`, `creativeelements:freezing`, `creativeelements:hot`, `creativeelements:burning` each seen; creeper: `creativeelements:chilly` and `creativeelements:cold` seen, never freezing, hot or burning. LOOK: zombie Health falls at freezing (a heart every 10 s); speed, jump and sprint effects are attributes of the effect (CSW-25); no breath particles (client); at burning the zombie may turn into a husk (r1206cs CSW-57), the name stays
+@fails MobRules kinds and effective levels (temperature #78, #79), creeper rule (chilly at cold, cold at freezing, else comfortable)
+@from CSW-93
+pace 0.5
+> forceload add 18976 17000 18991 17015
+> gamerule doDaylightCycle false
+> gamerule doWeatherCycle false
+> gamerule doMobSpawning false
+> weather clear
+> season set MID_SUMMER
+> time set noon
+shell python3 "$INST/tools/scratch_query/qrun.py" toml config/creativeelements-common.toml temperature.climate temperate "[50.0, 50.0, 50.0, 17.5, 17.5, 17.5, 50.0, 50.0, 50.0, 0.0, 0.0, 0.0]"
+> cdevreload elements
+waitlog \[cdevreload\] elements: 30
+> fill 18976 62 17000 18991 62 17015 minecraft:stone
+> fill 18976 63 17000 18991 70 17015 minecraft:air
+> fill 18977 63 17001 18987 66 17007 minecraft:stone hollow
+> summon minecraft:zombie 18979.5 63 17004.5 {NoAI:1b,PersistenceRequired:1b,CustomName:'"c93z"'}
+> summon minecraft:creeper 18984.5 63 17004.5 {NoAI:1b,PersistenceRequired:1b,CustomName:'"c93c"'}
+> cdevtest tickwarp 400
+waitlog verb=tickwarp end=done ticks=400 300
+> say CSW93 cold
+> data get entity @e[name=c93z,limit=1] ActiveEffects
+> data get entity @e[name=c93c,limit=1] ActiveEffects
+shell python3 "$INST/tools/scratch_query/qrun.py" toml config/creativeelements-common.toml temperature.climate temperate "[50.0, 50.0, 50.0, 5.0, 5.0, 5.0, 50.0, 50.0, 50.0, 0.0, 0.0, 0.0]"
+> cdevreload elements
+waitlog \[cdevreload\] elements: 30
+> cdevtest tickwarp 400
+waitlog verb=tickwarp end=done ticks=400 300
+> say CSW93 freezing
+> data get entity @e[name=c93z,limit=1] ActiveEffects
+> data get entity @e[name=c93c,limit=1] ActiveEffects
+> data get entity @e[name=c93z,limit=1] Health
+> cdevtest tickwarp 200
+waitlog verb=tickwarp end=done ticks=200 120
+> data get entity @e[name=c93z,limit=1] Health
+shell python3 "$INST/tools/scratch_query/qrun.py" toml config/creativeelements-common.toml temperature.climate temperate "[50.0, 50.0, 50.0, 82.5, 82.5, 82.5, 50.0, 50.0, 50.0, 0.0, 0.0, 0.0]"
+> cdevreload elements
+waitlog \[cdevreload\] elements: 30
+> effect give @e[name=c93z] minecraft:instant_damage 1 0
+> cdevtest tickwarp 400
+waitlog verb=tickwarp end=done ticks=400 300
+> say CSW93 hot
+> data get entity @e[name=c93z,limit=1] ActiveEffects
+> data get entity @e[name=c93c,limit=1] ActiveEffects
+shell python3 "$INST/tools/scratch_query/qrun.py" toml config/creativeelements-common.toml temperature.climate temperate "[50.0, 50.0, 50.0, 95.0, 95.0, 95.0, 50.0, 50.0, 50.0, 0.0, 0.0, 0.0]"
+> cdevreload elements
+waitlog \[cdevreload\] elements: 30
+> cdevtest tickwarp 400
+waitlog verb=tickwarp end=done ticks=400 300
+> say CSW93 burning
+> data get entity @e[name=c93z,limit=1] ActiveEffects
+> data get entity @e[name=c93c,limit=1] ActiveEffects
+expect c93z has the following entity data: .*creativeelements:cold"
+expect c93z has the following entity data: .*creativeelements:freezing"
+expect c93z has the following entity data: .*creativeelements:hot"
+expect c93z has the following entity data: .*creativeelements:burning"
+expect c93c has the following entity data: .*creativeelements:chilly"
+expect c93c has the following entity data: .*creativeelements:cold"
+reject c93c has the following entity data: .*creativeelements:(freezing|hot|burning)"
+look CSW-93: the two c93z Health values at freezing 10 s apart differ by about 2
+> kill @e[name=c93z]
+> kill @e[name=c93c]
+shell python3 "$INST/tools/scratch_query/qrun.py" toml config/creativeelements-common.toml temperature.climate temperate "[50.0, 50.0, 50.0, 67.5, 67.5, 67.5, 50.0, 50.0, 50.0, 32.5, 32.5, 32.5]"
+> cdevreload elements
+waitlog \[cdevreload\] elements: 30
+> fill 18976 62 17000 18991 70 17015 minecraft:air
+> forceload remove 18976 17000 18991 17015
+reject Unknown or incomplete command|Incorrect argument for command|That position is not loaded
+
+## CSW-95 | Reading interval: a zombie moved from calm comfortable ground to a lava pool's edge gets its new effect within 15 s; near the lava it follows changes within 3 s
+@group A
+@commands X=50 (comfortable), noon: NoAI zombie c95z in a roofed pen 30 s (calm); tp beside a 3x3 lava pool (inside the pen); ActiveEffects once a second for 16 s; then the lava filled with stone and read once a second for 5 s
+@pass LOOK: a hot or burning level effect appears within 15 reads of the move (calm interval 300 ticks); after the lava goes the effect changes within 3 to 4 reads (near interval 60 ticks); the `data get` lines are all there (count)
+@fails MobTemperature next-reading per mob (intervalCalm 300, intervalNear 60; temperature #83)
+@from CSW-95
+pace 0.5
+> forceload add 19040 17000 19055 17015
+> gamerule doDaylightCycle false
+> gamerule doWeatherCycle false
+> gamerule doMobSpawning false
+> weather clear
+> season set MID_SUMMER
+> time set noon
+shell python3 "$INST/tools/scratch_query/qrun.py" toml config/creativeelements-common.toml temperature.climate temperate "[50.0, 50.0, 50.0, 50.0, 50.0, 50.0, 50.0, 50.0, 50.0, 0.0, 0.0, 0.0]"
+> cdevreload elements
+waitlog \[cdevreload\] elements: 30
+> fill 19040 61 17000 19055 62 17015 minecraft:stone
+> fill 19040 63 17000 19055 70 17015 minecraft:air
+> fill 19041 62 17001 19053 66 17013 minecraft:stone hollow
+> fill 19042 63 17002 19052 65 17012 minecraft:air
+> summon minecraft:zombie 19043.5 63 17003.5 {NoAI:1b,PersistenceRequired:1b,CustomName:'"c95z"'}
+> cdevtest tickwarp 600
+waitlog verb=tickwarp end=done ticks=600 300
+> say CSW95 calm
+> data get entity @e[name=c95z,limit=1] ActiveEffects
+> fill 19048 62 17008 19050 62 17010 minecraft:lava
+> tp @e[name=c95z] 19047.5 63 17009.5
+> say CSW95 moved
+> data get entity @e[name=c95z,limit=1] ActiveEffects
+sleep 1
+> data get entity @e[name=c95z,limit=1] ActiveEffects
+sleep 1
+> data get entity @e[name=c95z,limit=1] ActiveEffects
+sleep 1
+> data get entity @e[name=c95z,limit=1] ActiveEffects
+sleep 1
+> data get entity @e[name=c95z,limit=1] ActiveEffects
+sleep 1
+> data get entity @e[name=c95z,limit=1] ActiveEffects
+sleep 1
+> data get entity @e[name=c95z,limit=1] ActiveEffects
+sleep 1
+> data get entity @e[name=c95z,limit=1] ActiveEffects
+sleep 1
+> data get entity @e[name=c95z,limit=1] ActiveEffects
+sleep 1
+> data get entity @e[name=c95z,limit=1] ActiveEffects
+sleep 1
+> data get entity @e[name=c95z,limit=1] ActiveEffects
+sleep 1
+> data get entity @e[name=c95z,limit=1] ActiveEffects
+sleep 1
+> data get entity @e[name=c95z,limit=1] ActiveEffects
+sleep 1
+> data get entity @e[name=c95z,limit=1] ActiveEffects
+sleep 1
+> data get entity @e[name=c95z,limit=1] ActiveEffects
+sleep 1
+> data get entity @e[name=c95z,limit=1] ActiveEffects
+> fill 19048 62 17008 19050 62 17010 minecraft:stone
+> say CSW95 lava gone
+sleep 1
+> data get entity @e[name=c95z,limit=1] ActiveEffects
+sleep 1
+> data get entity @e[name=c95z,limit=1] ActiveEffects
+sleep 1
+> data get entity @e[name=c95z,limit=1] ActiveEffects
+sleep 1
+> data get entity @e[name=c95z,limit=1] ActiveEffects
+sleep 1
+> data get entity @e[name=c95z,limit=1] ActiveEffects
+expect c95z has the following entity data: .*creativeelements:(hot|burning)"
+look CSW-95: after "moved" the first read with hot or burning comes within 15 reads; after "lava gone" the effect changes within 4 reads (no ActiveEffects line = "Found no elements" is also a change)
+> kill @e[name=c95z]
+shell python3 "$INST/tools/scratch_query/qrun.py" toml config/creativeelements-common.toml temperature.climate temperate "[50.0, 50.0, 50.0, 67.5, 67.5, 67.5, 50.0, 50.0, 50.0, 32.5, 32.5, 32.5]"
+> cdevreload elements
+waitlog \[cdevreload\] elements: 30
+> fill 19040 61 17000 19055 70 17015 minecraft:air
+> forceload remove 19040 17000 19055 17015
+reject Unknown or incomplete command|Incorrect argument for command|That position is not loaded
+
+@@section 2
+@@title csw_new A: drops, recipes, load lines, icicles, Parched on the superflat (r1211w2b)
+@@family server/data/gameplay
+@@feature cold_sweat frostbitten_backport
+@@phase server
+@@date 2026-12-11
+@@reviewed 2026-12-11
+@@jars creativeelements creativecompat frostbittenbackport creativeloot creativedevtools
+@@sources feature_writeup/cold_sweat.md feature_writeup/frostbitten_backport.md
+@@code development/creativeElements/src/main/java/com/SaintAlfonzo/creativeelements/temperature development/frostbittenBackport development/creativeCompat/src/main/java/com/SaintAlfonzo/creativecompat/compat
+@@prep difficulty=normal spawn-monsters=false
+@@table world
+
+## CSW-70 | Untagged armor warning: one [creativeelements] [temperature] line at server start
+@family server/load/gameplay
+@group A
+@commands boot log
+@pass the boot log has exactly one `[creativeelements] [temperature]` armor family line: `every armor item is in a temperature family` or `N armor items are in no temperature family ...: <ids>`. LOOK: the id list (each one should get a family tag or is fine untagged)
+@fails Clothing.warnUntagged (server start hook in CreativeElements, temperature #50)
+@from CSW-70
+bootexpect \[creativeelements\] \[temperature\] (every armor item is in a temperature family|\d+ armor items are in no temperature family)
+shell echo "CSW70 lines=$(grep -c '\[creativeelements\] \[temperature\] \(every armor item\|[0-9]* armor items are in no\)' logs/latest.log)"; grep -o '\[creativeelements\] \[temperature\] [0-9]* armor items are in no temperature family.*' logs/latest.log | head -1 | cut -c1-2000; true
+look CSW-70: rows/CSW-70.shell.txt `lines=1`; the listed ids
+
+## FBB-17 | Ice cave data loads: no frostbittenbackport worldgen error at server start with ice caves off
+@family server/load/worldgen
+@group A
+@commands boot log
+@pass no ERROR line naming `frostbittenbackport:` (large icicle, ice cave ores, bands, noise); `Done (` reached. Ice cave generation itself is not tested (CS-93)
+@fails Frostbitten Backport worldgen data (large_speleothem, ore placements with OreFeatureMixin, ice_cave_gradient noise, MultiNoiseBiomeSourceMixin), pack config [iceCaves] generate false (creative-split #8)
+@from FBB-17
+bootexpect Done \(
+bootreject ^(?=.*/ERROR\]).*frostbittenbackport:
+bootreject (Failed to parse|Unknown registry key|Couldn't parse element).*frostbittenbackport:
+
+## CSW-66 | Goat and hoglin drops: goats 1 to 3 Cold Sweat goat fur, no Wardrobe fur; hoglins 1 hide, no leather; a knife about 1.5 hides
+@group A
+@commands `cdevtest kill` 20 goats; 20 hoglins with an iron sword; 20 hoglins with an iron knife; `cdevtest uses nethersdelight:hoglin_hide`
+@pass goats `cold_sweat:goat_fur:N` with N from 20 to 60, no `wardrobe:goat_fur`; sword hoglins `nethersdelight:hoglin_hide:20`, no `minecraft:leather`; knife hoglins hide 24 to 40 (about 30); hide uses: a crafting recipe to `minecraft:leather*2` and a cutting recipe to `minecraft:leather*4`. LOOK: killed by a mob or in a hopper trap (WardrobeGoatFurDropMixin cancels Wardrobe's code drop for every cause; not driven), JEI pages (client)
+@fails kubejs/data/creativeelements/kubejs/coldsweat_loot.js (L.drop, L.swapDrop, knife chance), WardrobeGoatFurDropMixin (temperature #40); hide 20 with the knife = knife condition not met by cdevtest's held item
+@from CSW-66
+pace 0.5
+> forceload add 18112 17000 18127 17015
+> fill 18112 62 17000 18127 62 17015 minecraft:stone
+> fill 18112 63 17000 18127 70 17015 minecraft:air
+> cdevtest kill 18116 63 17004 minecraft:goat n=20
+> cdevtest kill 18120 63 17004 minecraft:hoglin n=20 held=minecraft:iron_sword
+> cdevtest kill 18124 63 17004 minecraft:hoglin n=20 held=farmersdelight:iron_knife
+> cdevtest uses nethersdelight:hoglin_hide
+capture HC verb=uses id=(\S+) alone=\S+ serializer=minecraft:crafting_shapeless
+capture HK verb=uses id=(\S+) alone=\S+ serializer=farmersdelight:cutting
+> cdevtest rdetail {HC}
+> cdevtest rdetail {HK}
+expect verb=kill drops=\S*cold_sweat:goat_fur:([2-5]\d|60)\b
+reject verb=kill drops=\S*wardrobe:goat_fur
+expect verb=kill drops=\S*nethersdelight:hoglin_hide:20\b
+reject verb=kill drops=\S*minecraft:leather:
+expect verb=kill drops=\S*nethersdelight:hoglin_hide:(2[4-9]|3\d|40)\b
+expect verb=rdetail id=\S+ serializer=minecraft:crafting_shapeless result=minecraft:leather\*2
+expect verb=rdetail id=\S+ part=results value=minecraft:leather\*4
+> kill @e[type=minecraft:item,x=18112,y=60,z=17000,dx=16,dy=12,dz=16]
+> fill 18112 62 17000 18127 70 17015 minecraft:air
+> forceload remove 18112 17000 18127 17015
+reject Unknown or incomplete command|Incorrect argument for command|That position is not loaded
+
+## CSW-76 | No chameleon: /summon cold_sweat:chameleon makes nothing
+@group A
+@commands `/summon cold_sweat:chameleon` on the platform, 2 s, `execute if entity`; `cdevtest reg item chameleon`
+@pass `Test failed` for the chameleon check (NoChameleon cancels the join); LOOK: the item reg line (spawn egg still registered but hidden by removed_items.js is fine). JEI names Thermoweave Fiber, Helmet, Chestplate, Leggings, Boots and no chameleon spawn egg: client (CQ); a saved chameleon in an old world: not driven
+@fails temperature/coldsweat/NoChameleon (EntityJoinLevelEvent cancel, temperature #62)
+@from CSW-76
+pace 0.5
+> forceload add 18432 17000 18447 17015
+> fill 18432 62 17000 18447 62 17015 minecraft:stone
+> fill 18432 63 17000 18447 70 17015 minecraft:air
+> summon cold_sweat:chameleon 18436.5 63 17004.5
+sleep 2
+> execute if entity @e[type=cold_sweat:chameleon,x=18432,y=60,z=17000,dx=16,dy=12,dz=16]
+> cdevtest reg item chameleon
+expect Test failed
+reject Test passed, count:
+> fill 18432 62 17000 18447 70 17015 minecraft:air
+> forceload remove 18432 17000 18447 17015
+reject Unknown or incomplete command|Incorrect argument for command|That position is not loaded
+
+## CSW-77 | Silk recipe: 6 string make 2 Wardrobe silk (not 4); silverfish still drop silk
+@group A
+@commands `cdevtest makes wardrobe:silk`, `cdevtest rdetail` of the string recipe; `cdevtest kill` 40 silverfish
+@pass a crafting recipe with `result=wardrobe:silk*2`, none with `wardrobe:silk*4`; LOOK: the rdetail ingredients are 6 string; silverfish drops include wardrobe:silk (chance drop: absent in 40 kills is a LOOK, not a FAIL); silkworm tray output and the JEI page: not driven (tray machine, client)
+@fails kubejs server_scripts/other/temperature.js (NCH replace of wardrobe:silk_recipe, temperature #89), item_dict key wardrobe_silk (Creative Common rebuild)
+@from CSW-77
+pace 0.5
+> forceload add 18464 17000 18479 17015
+> fill 18464 62 17000 18479 62 17015 minecraft:stone
+> fill 18464 63 17000 18479 70 17015 minecraft:air
+> cdevtest makes wardrobe:silk
+capture SR verb=makes id=(\S+) result=wardrobe:silk\*2 serializer=minecraft:crafting
+> cdevtest rdetail {SR}
+> cdevtest kill 18468 63 17004 minecraft:silverfish n=40
+expect verb=makes id=\S+ result=wardrobe:silk\*2 serializer=minecraft:crafting
+reject verb=makes id=\S+ result=wardrobe:silk\*4
+look CSW-77: rdetail ingredients 6 x minecraft:string (or #forge:string); the silverfish drops line
+> kill @e[type=minecraft:item,x=18464,y=60,z=17000,dx=16,dy=12,dz=16]
+> fill 18464 62 17000 18479 70 17015 minecraft:air
+> forceload remove 18464 17000 18479 17015
+reject Unknown or incomplete command|Incorrect argument for command|That position is not loaded
+
+## CSW-96 | Witch hats: four hats, smithing to the master hats, armor 2, 10% and 25% less magic damage; witches drop the apprentice hat with Looting
+@group A
+@commands `cdevtest makes` and `attrs` of the four hats; bots c96a bare, c96b apprentice hat, c96c diamond hat, vulnerable, `effect give minecraft:instant_damage 1 0` (6 magic damage), health; `cdevtest kill` 100 witches with a Looting III sword
+@pass gold, amethyst and diamond hats each have a `minecraft:smithing` recipe and no crafting one; the apprentice hat `generic.armor amount=2`; c96a health 14, c96b about 14.6, c96c 15.5; LOOK: apprentice hats among the witch drops (chance drop), third-person look and tooltips (client), Witch Mobility hats swapped in an old world (not driven)
+@fails Creative Elements witch hats (temperature #81: GeckoLib armor items, magic damage cut 10% / 25%), witch_hats.js (smithing, drops, chest loot); 14 everywhere = the damage cut hook not reached for instant damage
+@absent creativeelements:gold_witch_hat creativeelements:amethyst_witch_hat creativeelements:diamond_witch_hat creativeelements:apprentice_witch_hat (registered 2026-12-11, after the last /dumpall)
+@from CSW-96
+pace 0.5
+> forceload add 19072 17000 19087 17015
+> gamerule doMobSpawning false
+> fill 19072 62 17000 19087 62 17015 minecraft:stone
+> fill 19072 63 17000 19087 70 17015 minecraft:air
+> cdevtest makes creativeelements:gold_witch_hat
+> cdevtest makes creativeelements:amethyst_witch_hat
+> cdevtest makes creativeelements:diamond_witch_hat
+> cdevtest makes creativeelements:apprentice_witch_hat
+> cdevtest attrs creativeelements:apprentice_witch_hat
+> pbot spawn c96a 19074.5 63 17002.5 minecraft:overworld survival
+> pbot spawn c96b 19077.5 63 17002.5 minecraft:overworld survival
+> pbot spawn c96c 19080.5 63 17002.5 minecraft:overworld survival
+sleep 4
+> clear c96a
+> clear c96b
+> clear c96c
+> effect clear c96a
+> effect clear c96b
+> effect clear c96c
+> item replace entity c96b armor.head with creativeelements:apprentice_witch_hat
+> item replace entity c96c armor.head with creativeelements:diamond_witch_hat
+> pbot vulnerable c96a on
+> pbot vulnerable c96b on
+> pbot vulnerable c96c on
+sleep 1
+> effect give c96a minecraft:instant_damage 1 0
+> effect give c96b minecraft:instant_damage 1 0
+> effect give c96c minecraft:instant_damage 1 0
+sleep 1
+> cdevtest player c96a
+> cdevtest player c96b
+> cdevtest player c96c
+> cdevtest kill 19084 63 17010 minecraft:witch n=100 held=minecraft:diamond_sword{Enchantments:[{id:'minecraft:looting',lvl:3s}]}
+expect verb=makes id=\S+ result=creativeelements:gold_witch_hat\*1 serializer=minecraft:smithing
+expect verb=makes id=\S+ result=creativeelements:amethyst_witch_hat\*1 serializer=minecraft:smithing
+expect verb=makes id=\S+ result=creativeelements:diamond_witch_hat\*1 serializer=minecraft:smithing
+reject verb=makes id=\S+ result=creativeelements:(gold|amethyst|diamond)_witch_hat\*\d+ serializer=minecraft:crafting
+expect verb=attrs slot=head attribute=minecraft:generic\.armor op=ADDITION amount=2
+expect name=c96a .* health=14(\.0)? max=20
+expect name=c96b .* health=14\.[5-7]\d* max=20
+expect name=c96c .* health=15\.[4-6]\d* max=20
+look CSW-96: the witch kill drops line has creativeelements:apprentice_witch_hat (chance)
+> pbot remove c96a
+> pbot remove c96b
+> pbot remove c96c
+> kill @e[type=minecraft:item,x=19072,y=60,z=17000,dx=16,dy=12,dz=16]
+> fill 19072 62 17000 19087 70 17015 minecraft:air
+> forceload remove 19072 17000 19087 17015
+reject Unknown or incomplete command|Incorrect argument for command|That position is not loaded
+
+## CSW-97 | Pack icicle weapon: IW icicle 3.5 damage, 2 speed, 8 hits break one off a stack; sharp icicle becomes the icicle; Frostbitten hold icicles and ice balls
+@group A
+@commands `cdevtest attrs immersive_weathering:icicle`; bot c97 with 4 icicles hits a NoAI iron golem 8 times (charged), inventory; `give c97 frostbittenbackport:sharp_icicle`, inventory; midnight, 50 Frostbitten summoned without NBT (10 armor stands x 5), tag those holding an icicle and those holding an ice ball
+@pass attrs mainhand `generic.attack_damage ... amount=2.5` and `generic.attack_speed ... amount=-2`; after 8 hits slot 0 `immersive_weathering:icicle*3`; no `frostbittenbackport:sharp_icicle` in the bot's inventory after the give; icicle holders 12 to 28 of 50 (about 20), ice ball holders 5 to 20 (about 12). LOOK: the durability bar (client); a Frostbitten hitting 20 times never breaks its icicle and naturally spawned strays (1 in 20 hold an icicle) are not driven
+@fails Creative Compat IwIcicleWeaponMixin (+2.5 damage, -2.0 speed, 8 uses, temperature #85), Frostbitten Backport icicleItem (pack 0.5333), swaps/sharp_icicle.json
+@from CSW-97
+pace 0.5
+> forceload add 19104 17000 19119 17015
+> gamerule doMobSpawning false
+> gamerule doDaylightCycle false
+> time set midnight
+> fill 19104 62 17000 19119 62 17015 minecraft:stone
+> fill 19104 63 17000 19119 70 17015 minecraft:air
+> cdevtest attrs immersive_weathering:icicle
+> summon minecraft:iron_golem 19108.5 63 17004.5 {NoAI:1b,PersistenceRequired:1b,Tags:["c97t"]}
+> pbot spawn c97 19108.5 63 17006.5 minecraft:overworld survival
+sleep 4
+> clear c97
+> pbot inv c97 set 0 immersive_weathering:icicle 4
+> pbot inv c97 select 0
+> pbot lookat c97 19108.5 64 17004.5
+> pbot attack c97 @e[tag=c97t,limit=1]
+sleep 1
+> pbot attack c97 @e[tag=c97t,limit=1]
+sleep 1
+> pbot attack c97 @e[tag=c97t,limit=1]
+sleep 1
+> pbot attack c97 @e[tag=c97t,limit=1]
+sleep 1
+> pbot attack c97 @e[tag=c97t,limit=1]
+sleep 1
+> pbot attack c97 @e[tag=c97t,limit=1]
+sleep 1
+> pbot attack c97 @e[tag=c97t,limit=1]
+sleep 1
+> pbot attack c97 @e[tag=c97t,limit=1]
+sleep 1
+> pbot inv c97 get
+> give c97 frostbittenbackport:sharp_icicle 1
+sleep 2
+> pbot inv c97 get
+> kill @e[tag=c97t]
+> pbot remove c97
+> summon minecraft:armor_stand 19106.5 63 17010.5 {Tags:["c97s"],Invisible:1b,Marker:1b}
+> summon minecraft:armor_stand 19107.5 63 17010.5 {Tags:["c97s"],Invisible:1b,Marker:1b}
+> summon minecraft:armor_stand 19108.5 63 17010.5 {Tags:["c97s"],Invisible:1b,Marker:1b}
+> summon minecraft:armor_stand 19109.5 63 17010.5 {Tags:["c97s"],Invisible:1b,Marker:1b}
+> summon minecraft:armor_stand 19110.5 63 17010.5 {Tags:["c97s"],Invisible:1b,Marker:1b}
+> summon minecraft:armor_stand 19111.5 63 17010.5 {Tags:["c97s"],Invisible:1b,Marker:1b}
+> summon minecraft:armor_stand 19112.5 63 17010.5 {Tags:["c97s"],Invisible:1b,Marker:1b}
+> summon minecraft:armor_stand 19113.5 63 17010.5 {Tags:["c97s"],Invisible:1b,Marker:1b}
+> summon minecraft:armor_stand 19114.5 63 17010.5 {Tags:["c97s"],Invisible:1b,Marker:1b}
+> summon minecraft:armor_stand 19115.5 63 17010.5 {Tags:["c97s"],Invisible:1b,Marker:1b}
+> execute at @e[tag=c97s] run summon frostbittenbackport:frostbitten ~ ~ ~
+> execute at @e[tag=c97s] run summon frostbittenbackport:frostbitten ~ ~ ~
+> execute at @e[tag=c97s] run summon frostbittenbackport:frostbitten ~ ~ ~
+> execute at @e[tag=c97s] run summon frostbittenbackport:frostbitten ~ ~ ~
+> execute at @e[tag=c97s] run summon frostbittenbackport:frostbitten ~ ~ ~
+sleep 1
+> tag @e[type=frostbittenbackport:frostbitten,x=19104,y=60,z=17000,dx=16,dy=12,dz=16,nbt={HandItems:[{id:"immersive_weathering:icicle"}]}] add c97ic
+> tag @e[type=frostbittenbackport:frostbitten,x=19104,y=60,z=17000,dx=16,dy=12,dz=16,nbt={HandItems:[{id:"frostbittenbackport:ice_ball"}]}] add c97ib
+> execute if entity @e[type=frostbittenbackport:frostbitten,x=19104,y=60,z=17000,dx=16,dy=12,dz=16]
+expect verb=attrs slot=mainhand attribute=minecraft:generic\.attack_damage op=ADDITION amount=2\.5
+expect verb=attrs slot=mainhand attribute=minecraft:generic\.attack_speed op=ADDITION amount=-2(\.0)?\b
+expect verb=pbot\.inv bot=c97 slot=0 item=immersive_weathering:icicle\*3\b
+reject verb=pbot\.inv bot=c97 slot=\d+ item=frostbittenbackport:sharp_icicle
+expect Added tag 'c97ic' to (1[2-9]|2[0-8]) entities
+expect Added tag 'c97ib' to ([5-9]|1\d|20) entities
+expect Test passed, count: 50
+> kill @e[type=frostbittenbackport:frostbitten,x=19104,y=60,z=17000,dx=16,dy=12,dz=16]
+> kill @e[tag=c97s]
+> kill @e[type=minecraft:item,x=19104,y=60,z=17000,dx=16,dy=12,dz=16]
+> time set noon
+> fill 19104 62 17000 19119 70 17015 minecraft:air
+> forceload remove 19104 17000 19119 17015
+reject Unknown or incomplete command|Incorrect argument for command|That position is not loaded
+
+## FBB-15 | Parched: 16 health, a hit gives Weakness, drops arrows and bones (sometimes a Tipped Arrow of Weakness)
+@group A
+@commands `cdevtest entities` of a summoned Parched (no NBT, so it gets its bow); hard difficulty at midnight, a roofed lane: bot c15 (vulnerable, Resistance 4) 8 blocks from a Parched, 15 s; effects; `cdevtest kill` 60 Parched
+@pass `max=16`; c15 effects carry `minecraft:weakness`; kill drops include `minecraft:arrow` and `minecraft:bone`. LOOK: tipped arrows in the drops (chance), shot interval about 2.5 s against a skeleton's 1 s (not counted), sounds, subtitles, the 26.4 look and the JEI spawn egg (client); desert night spawns are SQ-FBB-15b
+@fails Frostbitten Backport Parched (entity attributes, ParchedArrow weakness, loot table entities/parched)
+@absent frostbittenbackport:parched (registered after the last /dumpall)
+@from FBB-15
+pace 0.5
+> forceload add 16480 17100 16511 17115
+> gamerule doMobSpawning false
+> gamerule doDaylightCycle false
+> time set midnight
+> difficulty hard
+> fill 16480 62 17100 16511 62 17115 minecraft:stone
+> fill 16480 63 17100 16511 70 17115 minecraft:air
+> fill 16482 63 17104 16500 66 17108 minecraft:stone hollow
+> fill 16483 64 17105 16499 65 17107 minecraft:air
+> summon frostbittenbackport:parched 16484.5 64 17106.5
+sleep 1
+> cdevtest entities 16484 64 17106 3 type=frostbittenbackport:parched
+> pbot spawn c15 16493.5 64 17106.5 minecraft:overworld survival
+sleep 4
+> clear c15
+> effect clear c15
+> effect give c15 minecraft:resistance 120 4 true
+> pbot vulnerable c15 on
+> cdevtest tickwarp 300
+waitlog verb=tickwarp end=done ticks=300 300
+> cdevtest player c15
+> pbot remove c15
+> kill @e[type=frostbittenbackport:parched,x=16480,y=60,z=17100,dx=32,dy=12,dz=16]
+> cdevtest kill 16506 63 17112 frostbittenbackport:parched n=60
+expect verb=entities type=frostbittenbackport:parched \S+ .*max=16\b
+expect name=c15 effects=\S*minecraft:weakness:
+expect verb=kill drops=\S*minecraft:arrow:\d+
+expect verb=kill drops=\S*minecraft:bone:\d+
+look FBB-15: tipped arrows in the kill drops line (minecraft:tipped_arrow), chance
+> difficulty normal
+> time set noon
+> kill @e[type=minecraft:item,x=16480,y=60,z=17100,dx=32,dy=12,dz=16]
+> kill @e[type=minecraft:arrow,x=16480,y=60,z=17100,dx=32,dy=12,dz=16]
+> fill 16480 62 17100 16511 70 17115 minecraft:air
+> forceload remove 16480 17100 16511 17115
+reject Unknown or incomplete command|Incorrect argument for command|That position is not loaded
+
+## FBB-16 | Thick icicle base: about 1 in 3 thick columns of 4 get the attached collar, columns of 3 never; breaking the tip drops it; dripstone has no attached
+@group A
+@commands a stone ceiling at y 70; 12 Immersive Weathering icicle columns of 4 and 4 of 3 set top down (`setblock` base, middle, frustum, tip); `cdevtest state` of each top segment; break the tip of one attached column; a pointed dripstone under the ceiling, state
+@pass 1 to 8 of the 12 long tops `attached=true` (about 4); no short top attached; the broken column's top turns `attached=false`; pointed dripstone state has no `attached`. LOOK: the frosty collar model (F3 and the look are client), icicle growth under a dripping block with randomTickSpeed 300 and falling icicles (IW behavior kept; not driven here)
+@fails Creative Compat IwIcicleBaseStateMixin / IwIcicleBaseMixin, ThickIcicleBase (thickBaseMinLength 4, thickBaseShare 1/3; temperature #87); attached on dripstone = the state mixin hits PointedDripstoneBlock itself
+@from FBB-16
+pace 0.5
+> forceload add 16512 17100 16543 17115
+> fill 16512 62 17100 16543 62 17115 minecraft:stone
+> fill 16512 63 17100 16543 69 17115 minecraft:air
+> fill 16512 70 17108 16543 70 17108 minecraft:stone
+> setblock 16514 69 17108 immersive_weathering:icicle[vertical_direction=down,thickness=base]
+> setblock 16514 68 17108 immersive_weathering:icicle[vertical_direction=down,thickness=middle]
+> setblock 16514 67 17108 immersive_weathering:icicle[vertical_direction=down,thickness=frustum]
+> setblock 16514 66 17108 immersive_weathering:icicle[vertical_direction=down,thickness=tip]
+> setblock 16516 69 17108 immersive_weathering:icicle[vertical_direction=down,thickness=base]
+> setblock 16516 68 17108 immersive_weathering:icicle[vertical_direction=down,thickness=middle]
+> setblock 16516 67 17108 immersive_weathering:icicle[vertical_direction=down,thickness=frustum]
+> setblock 16516 66 17108 immersive_weathering:icicle[vertical_direction=down,thickness=tip]
+> setblock 16518 69 17108 immersive_weathering:icicle[vertical_direction=down,thickness=base]
+> setblock 16518 68 17108 immersive_weathering:icicle[vertical_direction=down,thickness=middle]
+> setblock 16518 67 17108 immersive_weathering:icicle[vertical_direction=down,thickness=frustum]
+> setblock 16518 66 17108 immersive_weathering:icicle[vertical_direction=down,thickness=tip]
+> setblock 16520 69 17108 immersive_weathering:icicle[vertical_direction=down,thickness=base]
+> setblock 16520 68 17108 immersive_weathering:icicle[vertical_direction=down,thickness=middle]
+> setblock 16520 67 17108 immersive_weathering:icicle[vertical_direction=down,thickness=frustum]
+> setblock 16520 66 17108 immersive_weathering:icicle[vertical_direction=down,thickness=tip]
+> setblock 16522 69 17108 immersive_weathering:icicle[vertical_direction=down,thickness=base]
+> setblock 16522 68 17108 immersive_weathering:icicle[vertical_direction=down,thickness=middle]
+> setblock 16522 67 17108 immersive_weathering:icicle[vertical_direction=down,thickness=frustum]
+> setblock 16522 66 17108 immersive_weathering:icicle[vertical_direction=down,thickness=tip]
+> setblock 16524 69 17108 immersive_weathering:icicle[vertical_direction=down,thickness=base]
+> setblock 16524 68 17108 immersive_weathering:icicle[vertical_direction=down,thickness=middle]
+> setblock 16524 67 17108 immersive_weathering:icicle[vertical_direction=down,thickness=frustum]
+> setblock 16524 66 17108 immersive_weathering:icicle[vertical_direction=down,thickness=tip]
+> setblock 16526 69 17108 immersive_weathering:icicle[vertical_direction=down,thickness=base]
+> setblock 16526 68 17108 immersive_weathering:icicle[vertical_direction=down,thickness=middle]
+> setblock 16526 67 17108 immersive_weathering:icicle[vertical_direction=down,thickness=frustum]
+> setblock 16526 66 17108 immersive_weathering:icicle[vertical_direction=down,thickness=tip]
+> setblock 16528 69 17108 immersive_weathering:icicle[vertical_direction=down,thickness=base]
+> setblock 16528 68 17108 immersive_weathering:icicle[vertical_direction=down,thickness=middle]
+> setblock 16528 67 17108 immersive_weathering:icicle[vertical_direction=down,thickness=frustum]
+> setblock 16528 66 17108 immersive_weathering:icicle[vertical_direction=down,thickness=tip]
+> setblock 16530 69 17108 immersive_weathering:icicle[vertical_direction=down,thickness=base]
+> setblock 16530 68 17108 immersive_weathering:icicle[vertical_direction=down,thickness=middle]
+> setblock 16530 67 17108 immersive_weathering:icicle[vertical_direction=down,thickness=frustum]
+> setblock 16530 66 17108 immersive_weathering:icicle[vertical_direction=down,thickness=tip]
+> setblock 16532 69 17108 immersive_weathering:icicle[vertical_direction=down,thickness=base]
+> setblock 16532 68 17108 immersive_weathering:icicle[vertical_direction=down,thickness=middle]
+> setblock 16532 67 17108 immersive_weathering:icicle[vertical_direction=down,thickness=frustum]
+> setblock 16532 66 17108 immersive_weathering:icicle[vertical_direction=down,thickness=tip]
+> setblock 16534 69 17108 immersive_weathering:icicle[vertical_direction=down,thickness=base]
+> setblock 16534 68 17108 immersive_weathering:icicle[vertical_direction=down,thickness=middle]
+> setblock 16534 67 17108 immersive_weathering:icicle[vertical_direction=down,thickness=frustum]
+> setblock 16534 66 17108 immersive_weathering:icicle[vertical_direction=down,thickness=tip]
+> setblock 16536 69 17108 immersive_weathering:icicle[vertical_direction=down,thickness=base]
+> setblock 16536 68 17108 immersive_weathering:icicle[vertical_direction=down,thickness=middle]
+> setblock 16536 67 17108 immersive_weathering:icicle[vertical_direction=down,thickness=frustum]
+> setblock 16536 66 17108 immersive_weathering:icicle[vertical_direction=down,thickness=tip]
+> setblock 16513 69 17108 immersive_weathering:icicle[vertical_direction=down,thickness=base]
+> setblock 16513 68 17108 immersive_weathering:icicle[vertical_direction=down,thickness=frustum]
+> setblock 16513 67 17108 immersive_weathering:icicle[vertical_direction=down,thickness=tip]
+> setblock 16538 69 17108 immersive_weathering:icicle[vertical_direction=down,thickness=base]
+> setblock 16538 68 17108 immersive_weathering:icicle[vertical_direction=down,thickness=frustum]
+> setblock 16538 67 17108 immersive_weathering:icicle[vertical_direction=down,thickness=tip]
+> setblock 16540 69 17108 immersive_weathering:icicle[vertical_direction=down,thickness=base]
+> setblock 16540 68 17108 immersive_weathering:icicle[vertical_direction=down,thickness=frustum]
+> setblock 16540 67 17108 immersive_weathering:icicle[vertical_direction=down,thickness=tip]
+> setblock 16542 69 17108 immersive_weathering:icicle[vertical_direction=down,thickness=base]
+> setblock 16542 68 17108 immersive_weathering:icicle[vertical_direction=down,thickness=frustum]
+> setblock 16542 67 17108 immersive_weathering:icicle[vertical_direction=down,thickness=tip]
+> setblock 16541 69 17108 minecraft:pointed_dripstone[vertical_direction=down,thickness=tip]
+> cdevtest count 16512 66 17108 16543 69 17108 immersive_weathering:icicle
+> cdevtest state 16514 69 17108
+> cdevtest state 16516 69 17108
+> cdevtest state 16518 69 17108
+> cdevtest state 16520 69 17108
+> cdevtest state 16522 69 17108
+> cdevtest state 16524 69 17108
+> cdevtest state 16526 69 17108
+> cdevtest state 16528 69 17108
+> cdevtest state 16530 69 17108
+> cdevtest state 16532 69 17108
+> cdevtest state 16534 69 17108
+> cdevtest state 16536 69 17108
+> cdevtest state 16513 69 17108
+> cdevtest state 16538 69 17108
+> cdevtest state 16540 69 17108
+> cdevtest state 16542 69 17108
+> cdevtest state 16541 69 17108
+waitlog verb=state pos=16541,69,17108 20
+expect verb=count block=immersive_weathering:icicle n=60\b
+count verb=state pos=165(1[4-9]|2\d|3[0-6]),69,17108 state="immersive_weathering:icicle\[attached=true >= 1
+count verb=state pos=165(1[4-9]|2\d|3[0-6]),69,17108 state="immersive_weathering:icicle\[attached=true <= 8
+reject verb=state pos=165(13|38|40|42),69,17108 state="immersive_weathering:icicle\[attached=true
+reject verb=state pos=16541,69,17108 state="minecraft:pointed_dripstone\[attached
+capture CX verb=state pos=(165(?:1[4-9]|2\d|3[0-6])),69,17108 state="immersive_weathering:icicle\[attached=true
+> cdevtest break {CX} 66 17108
+> cdevtest state {CX} 69 17108
+waitlog verb=state pos={CX},69,17108 state="immersive_weathering:icicle\[attached=false 20
+> fill 16512 62 17100 16543 70 17115 minecraft:air
+> kill @e[type=minecraft:item,x=16512,y=60,z=17100,dx=32,dy=12,dz=16]
+> forceload remove 16512 17100 16543 17115
+reject Unknown or incomplete command|Incorrect argument for command|That position is not loaded
+
+@@section 3
+@@title csw_new B normal world, particular biomes and villages: ice marsh, desert village clothes, raider cold gear, Parched spawns (r1211w2b)
+@@family server/worldgen/structures
+@@feature cold_sweat frostbitten_backport
+@@phase worldgen
+@@date 2026-12-11
+@@reviewed 2026-12-11
+@@jars creativeelements creativecalendar frostbittenbackport creativedevtools
+@@sources feature_writeup/cold_sweat.md feature_writeup/frostbitten_backport.md
+@@code development/creativeElements/src/main/java/com/SaintAlfonzo/creativeelements/temperature development/frostbittenBackport
+@@prep difficulty=normal spawn-monsters=false spawn-animals=true spawn-npcs=true
+@@prep toml creativeelements-common.toml temperature.grace enabled false
+@@table world
+
+## CSW-82 | Ice marsh: Terralith ice marsh is a cold biome (seasons, summer rain), no longer frozen; winter snow builds to 3 to 6 layers
+@family server/worldgen/weather
+@group B fresh normal world (ice marsh)
+@commands `cdevtest season terralith:ice_marsh`; `cdevtest tag biome creativecompat:snow_height/frozen`; ice marsh target, mid summer noon `/elementstemp`; mid winter, `weather snow`, a bot on a 9x9 stone pad, tickwarp 6000; snow layer histogram on the pad
+@pass `type=COLD` for ice marsh; the frozen tag ids without `terralith:ice_marsh`; climate line `cold (terralith:ice_marsh, mid_summer)`; LOOK: the pad's snow layers at most 6 (3 to 6 where it settled); summer precipitation is rain and the Serene Seasons HUD shows the season (client)
+@fails season_types.json (ice_marsh frozen -> cold), snow_tags.js (snow_height/frozen), temperature #63
+@target terralith:ice_marsh biome
+@from CSW-82
+pace 0.5
+> gamerule doDaylightCycle false
+> gamerule doWeatherCycle false
+> cdevtest season terralith:ice_marsh
+> cdevtest tag biome creativecompat:snow_height/frozen
+> forceload add {TX-8} {TZ-8} {TX+8} {TZ+8}
+sleep 3
+> season set MID_SUMMER
+> time set noon
+> weather clear
+> fill {TX-4} 140 {TZ-4} {TX+4} 140 {TZ+4} minecraft:stone
+> fill {TX-4} 141 {TZ-4} {TX+4} 150 {TZ+4} minecraft:air
+> elementstemp {TX} 141 {TZ}
+> season set MID_WINTER
+> weather rain 1000000
+> pbot spawn c82 {TX}.5 141 {TZ}.5 minecraft:overworld creative
+> cdevtest tickwarp 6000
+waitlog verb=tickwarp end=done ticks=6000 1200
+> cdevtest ages {TX-4} 141 {TZ-4} {TX+4} 141 {TZ+4} minecraft:snow prop=layers
+expect verb=season biome=terralith:ice_marsh type=COLD
+reject verb=tag kind=biome tag=creativecompat:snow_height/frozen .*terralith:ice_marsh
+expect \bcold \(terralith:ice_marsh, mid_summer\)
+look CSW-82: the ages hist for minecraft:snow layers: max 6, most cells 3 to 6 (a stone pad 140 high may sit above the biome's snow line: then also look at the climate line)
+> weather clear
+> season set MID_SPRING
+> pbot remove c82
+> fill {TX-4} 140 {TZ-4} {TX+4} 150 {TZ+4} minecraft:air
+> forceload remove {TX-8} {TZ-8} {TX+8} {TZ+8}
+reject Unknown or incomplete command|Incorrect argument for command|That position is not loaded
+
+## CSW-94 | Mob acclimation and clothes: desert village villagers wear Wardrobe desert clothes, take no heat damage at noon; villager acclimation at most 30
+@group B fresh normal world (desert village)
+@commands desert village target, mid summer noon, forceload 6x6 chunks, a creative bot in the village, tickwarp 1200; `cdevtest entities` of the villagers with NBT
+@pass at least one villager line with `wardrobe:desert_(boots|chestplate|leggings)`; every villager line health equal to max; LOOK: acclimation in ForgeData (`creativeelements:acclimation`) at most 30 for villagers (animals 45: an animal's line if any); savanna village clothes: not driven
+@fails MobTemperature.init villager clothes (wardrobe(hot + "_boots"), temperature #79), MobRules caps (animals and water 45, villagers and raiders 30)
+@target minecraft:village_desert structure
+@from CSW-94
+pace 0.5
+> gamerule doDaylightCycle false
+> gamerule doWeatherCycle false
+> gamerule doMobSpawning false
+> weather clear
+> season set MID_SUMMER
+> time set noon
+> forceload add {TX-48} {TZ-48} {TX+47} {TZ+47}
+sleep 5
+> pbot spawn c94 {TX}.5 120 {TZ}.5 minecraft:overworld creative
+> cdevtest tickwarp 1200
+waitlog verb=tickwarp end=done ticks=1200 600
+> cdevtest entities {TX} 70 {TZ} 64 type=#zq:villagers nbt
+> cdevtest entities {TX} 70 {TZ} 64 type=minecraft:cat nbt
+count verb=entities type=\S+ .*wardrobe:desert_(boots|chestplate|leggings) >= 1
+look CSW-94: villager lines health = max; creativeelements:acclimation at most 30 on villagers (45 on animals)
+> pbot remove c94
+> forceload remove {TX-48} {TZ-48} {TX+47} {TZ+47}
+reject Unknown or incomplete command|Incorrect argument for command|That position is not loaded
+
+## CSW-98 | Pillager and witch cold gear: in a snowy taiga raiders get dyed leather or robes at the first reading; in plains nothing
+@group B fresh normal world (snowy taiga, plains)
+@commands snowy taiga target, a stone pen; summon pillager, vindicator, evoker, illusioner, witch (NoAI, named), tickwarp 400; `data get ... ArmorItems` each; located plains: a pillager, the same
+@pass pillager ArmorItems: boots color 5188377, leggings 1976874, chestplate 3743262, head empty; vindicator: leggings and chestplate, no boots; evoker and illusioner: `immersive_armors:robe_` leggings and chestplate; witch: leather boots, leggings, chestplate color 3151693, head empty; plains pillager: four empty slots. LOOK: drawn or not (client, user_checks.md CSW-98); 8.5% dyed drops in 30 kills (gear only comes at the first reading 15 s after a spawn, so `cdevtest kill` cannot show it)
+@fails MobRules.raiderGear / coldClimate, MobTemperature.init (temperature #80, CS-150)
+@target minecraft:snowy_taiga biome
+@from CSW-98
+pace 0.5
+> gamerule doDaylightCycle false
+> gamerule doWeatherCycle false
+> gamerule doMobSpawning false
+> weather clear
+> time set noon
+> execute positioned {TX} 70 {TZ} run locate biome minecraft:plains
+waitlog (The nearest minecraft:plains is at|Could not find a biome of type "minecraft:plains") 600
+capture PL The nearest minecraft:plains is at \[(-?\d+), (~|-?\d+), (-?\d+)\]
+> forceload add {TX-8} {TZ-8} {TX+8} {TZ+8}
+> forceload add {PL1-4} {PL3-4} {PL1+4} {PL3+4}
+sleep 3
+> fill {TX-6} 140 {TZ-6} {TX+6} 140 {TZ+6} minecraft:stone
+> fill {TX-6} 141 {TZ-6} {TX+6} 145 {TZ+6} minecraft:air
+> fill {PL1-3} 140 {PL3-3} {PL1+3} 140 {PL3+3} minecraft:stone
+> fill {PL1-3} 141 {PL3-3} {PL1+3} 145 {PL3+3} minecraft:air
+> summon minecraft:pillager {TX-4}.5 141 {TZ}.5 {NoAI:1b,PersistenceRequired:1b,CustomName:'"c98p"'}
+> summon minecraft:vindicator {TX-2}.5 141 {TZ}.5 {NoAI:1b,PersistenceRequired:1b,CustomName:'"c98v"'}
+> summon minecraft:evoker {TX}.5 141 {TZ}.5 {NoAI:1b,PersistenceRequired:1b,CustomName:'"c98e"'}
+> summon minecraft:illusioner {TX+2}.5 141 {TZ}.5 {NoAI:1b,PersistenceRequired:1b,CustomName:'"c98i"'}
+> summon minecraft:witch {TX+4}.5 141 {TZ}.5 {NoAI:1b,PersistenceRequired:1b,CustomName:'"c98w"'}
+> summon minecraft:pillager {PL1}.5 141 {PL3}.5 {NoAI:1b,PersistenceRequired:1b,CustomName:'"c98q"'}
+> pbot spawn c98 {TX}.5 141 {TZ+4}.5 minecraft:overworld creative
+> cdevtest tickwarp 400
+waitlog verb=tickwarp end=done ticks=400 300
+> data get entity @e[name=c98p,limit=1] ArmorItems
+> data get entity @e[name=c98v,limit=1] ArmorItems
+> data get entity @e[name=c98e,limit=1] ArmorItems
+> data get entity @e[name=c98i,limit=1] ArmorItems
+> data get entity @e[name=c98w,limit=1] ArmorItems
+> data get entity @e[name=c98q,limit=1] ArmorItems
+expect c98p has the following entity data: \[\{.*leather_boots.*color: 5188377.*leather_leggings.*color: 1976874.*leather_chestplate.*color: 3743262.*\}, \{\}\]$
+expect c98v has the following entity data: \[\{\}, \{.*leather_leggings.*\}, \{.*leather_chestplate.*\}, \{\}\]$
+expect c98e has the following entity data: .*immersive_armors:robe_leggings.*immersive_armors:robe_chestplate
+expect c98i has the following entity data: .*immersive_armors:robe_leggings.*immersive_armors:robe_chestplate
+expect c98w has the following entity data: \[\{.*leather_boots.*color: 3151693.*leather_leggings.*color: 3151693.*leather_chestplate.*color: 3151693.*\}, \{\}\]$
+expect c98q has the following entity data: \[\{\}, \{\}, \{\}, \{\}\]$
+> kill @e[name=c98p]
+> kill @e[name=c98v]
+> kill @e[name=c98e]
+> kill @e[name=c98i]
+> kill @e[name=c98w]
+> kill @e[name=c98q]
+> pbot remove c98
+> fill {TX-6} 140 {TZ-6} {TX+6} 145 {TZ+6} minecraft:air
+> fill {PL1-3} 140 {PL3-3} {PL1+3} 145 {PL3+3} minecraft:air
+> forceload remove {TX-8} {TZ-8} {TX+8} {TZ+8}
+> forceload remove {PL1-4} {PL3-4} {PL1+4} {PL3+4}
+reject Unknown or incomplete command|Incorrect argument for command|That position is not loaded
+
+## SQ-FBB-15b | Parched spawn in the desert at night
+@family server/worldgen/biomes
+@group B fresh normal world (desert)
+@commands desert target, midnight; forceload, `cdevtest natspawn` monster 5000 calls in the target chunk
+@pass a `verb=natspawn type=frostbittenbackport:parched n=` line with n above 0
+@fails frostbittenbackport forge/biome_modifier/parched_desert.json, Parched spawn rules (light, Creative Worldgen monster lists)
+@target minecraft:desert biome
+@absent frostbittenbackport:parched (registered after the last /dumpall)
+@from FBB-15
+pace 0.5
+> gamerule doDaylightCycle false
+> gamerule doMobSpawning false
+> time set midnight
+> forceload add {TX-8} {TZ-8} {TX+8} {TZ+8}
+sleep 3
+> cdevtest natspawn {TX} {TZ} monster calls=5000
+waitlog verb=natspawn done=1 300
+expect verb=natspawn type=frostbittenbackport:parched n=[1-9]
+> kill @e[type=!minecraft:player,x={TX-48},y=-64,z={TZ-48},dx=96,dy=384,dz=96]
+> time set noon
+> forceload remove {TX-8} {TZ-8} {TX+8} {TZ+8}
+reject Unknown or incomplete command|Incorrect argument for command|That position is not loaded
+
+@@section 4
+@@title csw_new rows not scripted yet (r1211w2b)
+@@family server/blocks/tech
+@@feature cold_sweat
+@@phase server
+@@date 2026-12-11
+@@reviewed 2026-12-11
+@@jars creativeelements creativebrewing
+@@sources feature_writeup/cold_sweat.md
+@@table world
+
+## CSW-84 | Machine heat: running IE coke oven 75, blast furnace 82.5, arc furnace 90; PneumaticCraft vortex tube by its side; lit cooking blocks 75
+@group A
+@commands formed and running IE multiblocks (hammer on the built structure, coal and iron fed), a running vortex tube on compressed air, a lit Creative Delight oven and a Quark furnace, each with a bot 2 blocks off; surroundings before and after running
+@pass LOOK: surroundings pulled toward 75 (coke oven), 82.5 (blast furnace, alloy smelter), 90 (arc furnace running), nothing while idle or unformed; vortex tube toward its further-from-ambient side; lit cooking blocks 75
+@fails MachineHeat, HeatConfig.defaultBlocks, [temperature.sources] machineHeat, pneumaticMinDelta (temperature #91)
+@draft multiblock fixtures not written: forming the IE coke oven, blast furnace and arc furnace needs their block layouts (and the arc furnace power and electrodes), the vortex tube an air supply; the next runner writes them from IE's multiblock templates or a `/cdevtest use held=immersiveengineering:hammer` on a structure placed from a template, then the lit Creative Delight oven / Quark furnace part
+
+## CSW-89 | Kegs and Vinery on the new scale: keg speed re-read at progress checkpoints; wine rack rate at the next aging day
+@group A
+@commands a Brewin' and Chewin' keg fermenting a long recipe at comfortable, campfire lit beside it after the start; `kegHeatReads = 1`; a Vinery wine rack in a cold and then a warmed spot
+@pass LOOK: keg speed changes only past a quarter of the ferment (kegHeatReads 4), never with 1; the stored bottle's rate changes at the next aging day
+@fails Creative Brewing keg heat reads ([keg] kegHeatReads), Vinery storage tick (temperature #75)
+@draft the keg speed and heat step are read through WTHIT (client) and the keg block entity fields that hold them are not known yet (`cdevtest be` on a running keg first); the tooltip lines are client; headless coverage is CSW-H34 (tools/test_brewing_heat.sh)

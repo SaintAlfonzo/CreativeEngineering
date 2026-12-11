@@ -1,0 +1,704 @@
+# SPDX-License-Identifier: GPL-3.0-only
+# Scratch run r1211w2b (2026-12-11): Cold Sweat CLIENT rows for the 2026-12-11 temperature builds (cold_sweat.md
+# CSW-64 to CSW-100; frostbitten_backport.md FBB-07b, FBB-15). Server halves and server-only tests are another
+# writer's file; ids here are the writeup id for a client-only test and CQ-CSW-NN / CQ-FBB-NN for the client half of a
+# test with a server half. Capture driver client on the default capture world (run_captures.py serve, Distant Horizons
+# dropped); shots go to test_captures/judgement/ for the owner. Each row builds its own platform at y 99 in x 900 to
+# 1300, 20 blocks apart (overworld, the End for cold, the Nether for hot). A level effect given with /effect moves the
+# body to that level's middle (TempEffects.onEffectAdded, CS-106), so rows give the level they need in a dimension that
+# holds it (the End 17.5 cold, the Nether 82.5 hot) instead of waiting for the drift.
+# Jars: creativeelements, creativecompat, creativecommon, creativebrewing, frostbittenbackport from the run's snapshot
+# (several built, not installed: tools/jarstamp.py pending).
+
+@@section 1
+@@title csw client: sewing, tooltips and JEI pages (r1211w2b; [cold_sweat.md](../../../../feature_writeup/cold_sweat.md) CSW-66 to CSW-99; TODO `temperature #40`, `#51`, `#55`, `#56`, `#57`, `#61`, `#62`, `#71`, `#75`, `#81`, `#85`, `#86`, `#88`, `#89`)
+@@family client/screens/gear
+@@feature cold_sweat
+@@phase client
+@@date 2026-12-11
+@@jars creativeelements creativecompat creativecommon creativedevtools
+@@sources feature_writeup/cold_sweat.md feature_writeup/testing/user_checks.md
+@@code development/creativeElements/src/main/java/com/SaintAlfonzo/creativeelements/temperature development/creativeElements/src/main/java/com/SaintAlfonzo/creativeelements/compat/jei kubejs/client_scripts/namechanges.js
+@@table
+## CSW-71 | Sewing table sews like an anvil: 2 wool insulate boots, 4 a chestplate; leather on leather, goat fur on goat fur, dragon and elytra give nothing
+@group client
+@client true
+@commands sewing table at 903 100 3; the pack's menu (slots 0 armor, 1 insulator, 2 result, main 3 to 29, hotbar 30 to 38); boots + 1 then 2 white wool, take; iron chestplate + 2 then 4 wool; four refusals
+@pass screen_info SewingScreen; slot 2 empty at 1 wool, `minecraft:leather_boots x1 nbt` at 2; slot 2 tooltip "Insulated with White Wool"; after taking it slots 0 and 1 empty; chestplate empty at 2 wool, a result at 4; leather boots + leather, goat fur boots + goat fur, dragon chestplate + wool, elytra + wool: slot 2 empty. LOOK: the menu on Cold Sweat's background
+@fails temperature/sewing/SewingMenu.java (slots, take), Sewing.java (costs, own-material and dragon rules), InsulationKinds, client/SewingScreen
+@from CSW-71
+do {"macro": "clean_shot"}
+do {"cmd": "execute in minecraft:overworld run tp @s 903 100 6", "allow_fail": true}
+do {"wait": 40}
+do {"cmd": "fill 900 99 0 906 99 8 minecraft:stone", "allow_fail": true}
+do {"cmd": "fill 900 100 0 906 104 8 minecraft:air", "allow_fail": true}
+do {"cmd": "setblock 903 100 3 cold_sweat:sewing_table"}
+> item replace entity @s hotbar.0 with minecraft:leather_boots 1
+> item replace entity @s hotbar.1 with minecraft:white_wool 1
+> item replace entity @s hotbar.2 with minecraft:white_wool 1
+> item replace entity @s hotbar.3 with minecraft:iron_chestplate 1
+> item replace entity @s hotbar.4 with minecraft:white_wool 2
+> item replace entity @s hotbar.5 with minecraft:white_wool 2
+> item replace entity @s hotbar.6 with minecraft:leather 2
+> item replace entity @s hotbar.7 with minecraft:elytra 1
+> item replace entity @s inventory.0 with minecraft:leather_boots 1
+> item replace entity @s inventory.1 with dragonloot:dragon_chestplate 1
+> item replace entity @s inventory.2 with minecraft:white_wool 4
+> item replace entity @s inventory.3 with cold_sweat:goat_fur_boots 1
+> item replace entity @s inventory.4 with cold_sweat:goat_fur 2
+do {"look": {"from": "903.5 101.6 5.5", "at": "903 100 3"}}
+do [{"slot": 8}, {"use": "block"}, {"wait": 10}]
+do {"screen_info": true, "expect": "SewingScreen"}
+do {"slot_item": 30, "expect": "minecraft:leather_boots"}
+do [{"click_slot": 30}, {"click_slot": 0}, {"click_slot": 31}, {"click_slot": 1}, {"wait": 5}]
+do {"slot_item": 2, "expect": "slot_item 2 empty"}
+do [{"click_slot": 32}, {"click_slot": 1}, {"wait": 5}]
+do {"slot_item": 1, "expect": "minecraft:white_wool x2"}
+do {"slot_item": 2, "expect": "minecraft:leather_boots x1 nbt"}
+do {"tooltip_text": {"slot": 2}, "expect": "Insulated with White Wool"}
+shot sewing_boots
+do [{"click_slot": 2, "shift": true}, {"wait": 5}]
+do {"slot_item": 0, "expect": "empty"}
+do {"slot_item": 1, "expect": "empty"}
+do [{"click_slot": 33}, {"click_slot": 0}, {"click_slot": 34}, {"click_slot": 1}, {"wait": 5}]
+do {"slot_item": 2, "expect": "empty"}
+do [{"click_slot": 35}, {"click_slot": 1}, {"wait": 5}]
+do {"slot_item": 2, "expect": "minecraft:iron_chestplate x1 nbt"}
+shot sewing_chestplate
+do [{"click_slot": 0, "shift": true}, {"click_slot": 1, "shift": true}, {"wait": 5}]
+do [{"click_slot": 3}, {"click_slot": 0}, {"click_slot": 36}, {"click_slot": 1}, {"wait": 5}]
+do {"slot_item": 2, "expect": "empty"}
+do [{"click_slot": 0, "shift": true}, {"click_slot": 1, "shift": true}, {"wait": 5}]
+do [{"click_slot": 6}, {"click_slot": 0}, {"click_slot": 7}, {"click_slot": 1}, {"wait": 5}]
+do {"slot_item": 2, "expect": "empty"}
+do [{"click_slot": 0, "shift": true}, {"click_slot": 1, "shift": true}, {"wait": 5}]
+do [{"click_slot": 4}, {"click_slot": 0}, {"click_slot": 5}, {"click_slot": 1}, {"wait": 5}]
+do {"slot_item": 2, "expect": "empty"}
+do [{"click_slot": 0, "shift": true}, {"wait": 5}]
+do [{"click_slot": 37}, {"click_slot": 0}, {"wait": 5}]
+do {"slot_item": 2, "expect": "empty"}
+shot sewing_elytra_refused
+do [{"click_slot": 0, "shift": true}, {"click_slot": 1, "shift": true}, {"wait": 5}]
+do {"screen": "close"}
+> fill 900 99 0 906 104 8 minecraft:air
+do {"macro": "clean_shot_end"}
+look CSW-71: sewing_boots shows the pack menu on Cold Sweat's background with the insulated boots on the right (owner)
+
+## CSW-72 | Unsewing: insulated boots in the empty right slot -> plain boots and 2 wool on the left; take wool or boots; feathers give back feather fluff
+@group client
+@client true
+@commands sewing table at 923 100 3; sew boots with 2 wool, pick the result up and put it back into slot 2; take the wool; sew again, put back, take the boots; boots with 2 feathers, unsew
+@pass after the put-back slot 0 `minecraft:leather_boots`, slot 1 `minecraft:white_wool x2`; taking the wool leaves the boots in slot 0 and slot 2 empty; the second time taking the boots leaves `white_wool x2` in slot 1; feather-sewn boots unsew to `create_crush_everything:feather_fluff x2`. LOOK: nothing lost or doubled across the closes (inventory shot)
+@fails temperature/sewing/SewingMenu.java (unsew on place, take of either side), Sewing.java (feather -> feather fluff refund, CS-113)
+@from CSW-72
+do {"macro": "clean_shot"}
+do {"cmd": "execute in minecraft:overworld run tp @s 923 100 6", "allow_fail": true}
+do {"wait": 40}
+do {"cmd": "fill 920 99 0 926 99 8 minecraft:stone", "allow_fail": true}
+do {"cmd": "fill 920 100 0 926 104 8 minecraft:air", "allow_fail": true}
+do {"cmd": "setblock 923 100 3 cold_sweat:sewing_table"}
+> item replace entity @s hotbar.0 with minecraft:leather_boots 1
+> item replace entity @s hotbar.1 with minecraft:white_wool 2
+> item replace entity @s hotbar.2 with minecraft:white_wool 2
+> item replace entity @s hotbar.3 with minecraft:feather 2
+do {"look": {"from": "923.5 101.6 5.5", "at": "923 100 3"}}
+do [{"slot": 8}, {"use": "block"}, {"wait": 10}]
+do {"screen_info": true, "expect": "SewingScreen"}
+do [{"click_slot": 30}, {"click_slot": 0}, {"click_slot": 31}, {"click_slot": 1}, {"wait": 5}]
+do {"slot_item": 2, "expect": "minecraft:leather_boots x1 nbt"}
+do [{"click_slot": 2}, {"wait": 5}]
+do {"slot_item": 0, "expect": "empty"}
+do [{"click_slot": 2}, {"wait": 5}]
+do {"slot_item": 0, "expect": "minecraft:leather_boots"}
+do {"slot_item": 1, "expect": "minecraft:white_wool x2"}
+shot unsew_view
+do [{"click_slot": 1, "shift": true}, {"wait": 5}]
+do {"slot_item": 0, "expect": "minecraft:leather_boots"}
+do {"slot_item": 2, "expect": "empty"}
+do [{"click_slot": 32}, {"click_slot": 1}, {"wait": 5}]
+do {"slot_item": 2, "expect": "minecraft:leather_boots x1 nbt"}
+do [{"click_slot": 2}, {"wait": 5}, {"click_slot": 2}, {"wait": 5}]
+do [{"click_slot": 0, "shift": true}, {"wait": 5}]
+do {"slot_item": 1, "expect": "minecraft:white_wool x2"}
+do {"slot_item": 2, "expect": "empty"}
+do [{"click_slot": 1, "shift": true}, {"wait": 5}]
+do {"screen": "close"}
+> clear @s minecraft:white_wool
+> clear @s minecraft:leather_boots
+> item replace entity @s hotbar.0 with minecraft:leather_boots 1
+do [{"slot": 8}, {"use": "block"}, {"wait": 10}]
+do [{"click_slot": 30}, {"click_slot": 0}, {"click_slot": 33}, {"click_slot": 1}, {"wait": 5}]
+do {"slot_item": 2, "expect": "minecraft:leather_boots x1 nbt"}
+do [{"click_slot": 2}, {"wait": 5}, {"click_slot": 2}, {"wait": 5}]
+do {"slot_item": 1, "expect": "create_crush_everything:feather_fluff x2"}
+shot unsew_feathers
+do {"screen": "close"}
+do {"wait": 5}
+do {"screen": "inventory"}
+do {"wait": 5}
+shot inventory_after_close
+do {"screen": "close"}
+> fill 920 99 0 926 104 8 minecraft:air
+do {"macro": "clean_shot_end"}
+look CSW-72: inventory_after_close holds one pair of leather boots and 2 feather fluff, nothing doubled (owner)
+
+## CSW-74 | JEI sewing tab "Sewing Table: Insulation": armor cycling, wool costs, cold insulation line; feathers page; no leather or dragon pages; Cold Sweat's own tab empty
+@group client
+@client true
+@commands JEI uses of white wool, of feather; the pack's sewing category; shots
+@pass screen_info RecipesGui on each page. LOOK: the tab is "Sewing Table: Insulation" with the sewing table as catalyst; boots page 2 wool, chestplate page 4; "Cold insulation: 0.75 levels for 4 pieces, 0.19 each"; the feathers page says unsewing gives back Feather Fluff; no leather armor on the leather pages, no dragon armor anywhere; Cold Sweat's own sewing tab shows no recipes
+@fails compat/jei/SewingJEI.java (pages per insulator tag, catalysts, side line), lang creativeelements.jei.sewing*
+@from CSW-74
+do {"macro": "clean_shot"}
+do {"wait": "jei"}
+do {"screen": "jei_uses:minecraft:white_wool"}
+do {"wait": 20}
+do {"screen_info": true, "expect": "RecipesGui"}
+shot jei_uses_white_wool
+do {"screen": "jei_category:creativeelements:sewing"}
+do {"wait": 20}
+do {"screen_info": true, "expect": "RecipesGui"}
+shot jei_sewing_category
+do {"screen": "jei_uses:minecraft:feather"}
+do {"wait": 20}
+shot jei_uses_feather
+do {"screen": "jei_uses:minecraft:leather"}
+do {"wait": 20}
+shot jei_uses_leather
+do {"screen": "jei_uses:cold_sweat:sewing_table"}
+do {"wait": 20}
+shot jei_sewing_table_catalyst
+do {"screen": "close"}
+do {"macro": "clean_shot_end"}
+look CSW-74: the five JEI shots against the pass text (owner)
+
+## CSW-75 | Temperature tooltips (exact style, the client unit): metal, leather, netherite, no effect, dragon, Felsic, wool, warm food, cold food
+@group client
+@client true
+@commands tooltip text of iron helmet, leather boots, netherite chestplate, elytra, a Wardrobe hat, dragon helmet, Felsic helmet, white wool, a warm soup, a cold smoothie; shots of three
+@pass READ: iron helmet `[-N body temp while warmer than N]`; leather boots `[+N body temp while colder than N]`; netherite `[N toward N]`; elytra and the Wardrobe hat `[no temperature effect]`; dragon `[immune to temperature]`; Felsic `[full set: body never colder than N]`; white wool `Sewn into armor, per piece: [+N body temp while colder than N]`; the soup and the smoothie `When eaten: [`. LOOK: degrees in F with the degree sign. The `simple` half (server config, rejoin) is not driven
+@fails temperature/TempTooltip.java, TempTooltips.java (lines per family, unit), TempClientState (style from TempSync), lang tooltip.creativeelements.temp.*
+@from CSW-75
+do {"macro": "clean_shot"}
+do {"tooltip_text": "minecraft:iron_helmet", "expect": "\\[-[\\d.]+\\S* body temp while warmer than -?[\\d.]+\\S*\\]"}
+do {"tooltip_text": "minecraft:leather_boots", "expect": "\\[\\+[\\d.]+\\S* body temp while colder than -?[\\d.]+\\S*\\]"}
+do {"tooltip_text": "minecraft:netherite_chestplate", "expect": "\\[[\\d.]+\\S* toward -?[\\d.]+\\S*\\]"}
+do {"tooltip_text": "minecraft:elytra", "expect": "\\[no temperature effect\\]"}
+do {"tooltip_text": "wardrobe:hat_helmet", "expect": "\\[no temperature effect\\]"}
+do {"tooltip_text": "dragonloot:dragon_helmet", "expect": "\\[immune to temperature\\]"}
+do {"tooltip_text": "felsic_gear:felsic_helmet", "expect": "\\[full set: body never colder than -?[\\d.]+\\S*\\]"}
+do {"tooltip_text": "minecraft:white_wool", "expect": "Sewn into armor, per piece: \\[\\+[\\d.]+\\S* body temp while colder than -?[\\d.]+\\S*\\]"}
+do {"tooltip_text": "brewinandchewin:creamy_onion_soup", "expect": "When eaten: \\["}
+do {"tooltip_text": "creativedelight:cherry_smoothie", "expect": "When eaten: \\["}
+do {"tooltip": "minecraft:iron_helmet"}
+shot tooltip_iron_helmet
+do {"tooltip": "minecraft:white_wool"}
+shot tooltip_white_wool
+do {"tooltip": "felsic_gear:felsic_helmet"}
+shot tooltip_felsic_helmet
+do {"screen": "close", "allow_fail": true}
+do {"macro": "clean_shot_end"}
+look CSW-75: the three tooltip shots read in F with the degree sign (owner)
+
+## CQ-CSW-76 | Thermoweave names in JEI and tooltips; no chameleon spawn egg (client half of CSW-76)
+@group client
+@commands JEI search "thermoweave", "chameleon"; tooltip names of the five chameleon items; shot
+@pass jei_search "thermoweave" n 5; tooltips `0: Thermoweave Fiber`, `Helmet`, `Chestplate`, `Leggings`, `Boots`; jei_search "chameleon" lists no cold_sweat:chameleon_spawn_egg. LOOK: the art (old chameleon until the owner's texture). Summon and old-world halves are server rows
+@fails kubejs/client_scripts/namechanges.js (global.item.cs_chameleon_*), the spawn egg hide (temperature #62)
+@from CSW-76
+do {"macro": "clean_shot"}
+do {"tooltip_text": "cold_sweat:chameleon_molt", "expect": " 0: Thermoweave Fiber$"}
+do {"tooltip_text": "cold_sweat:chameleon_helmet", "expect": " 0: Thermoweave Helmet$"}
+do {"tooltip_text": "cold_sweat:chameleon_chestplate", "expect": " 0: Thermoweave Chestplate$"}
+do {"tooltip_text": "cold_sweat:chameleon_leggings", "expect": " 0: Thermoweave Leggings$"}
+do {"tooltip_text": "cold_sweat:chameleon_boots", "expect": " 0: Thermoweave Boots$"}
+do {"wait": "jei"}
+do {"screen": "inventory"}
+do {"wait": 10}
+do {"jei_search": "chameleon", "reject": "cold_sweat:chameleon_spawn_egg"}
+do {"jei_search": "thermoweave", "expect": "n 5 "}
+shot jei_thermoweave
+do {"jei_search": ""}
+do {"screen": "close"}
+do {"macro": "clean_shot_end"}
+look CQ-CSW-76: jei_thermoweave lists the five Thermoweave items (owner)
+
+## CQ-CSW-77 | JEI: 6 string make 2 Wardrobe silk (client half of CSW-77)
+@group client
+@commands JEI recipes of wardrobe:silk; shot
+@pass screen_info RecipesGui. LOOK: the crafting page shows 6 string -> 2 silk (not 4); silkworm tray page present. The drop halves are server rows
+@fails kubejs/server_scripts/other/temperature.js (the NCH replacement of wardrobe:silk_recipe), item_dict wardrobe_silk (Creative Common jar)
+@from CSW-77
+do {"macro": "clean_shot"}
+do {"wait": "jei"}
+do {"screen": "jei_recipes:wardrobe:silk"}
+do {"wait": 20}
+do {"screen_info": true, "expect": "RecipesGui"}
+shot jei_silk_recipes
+do {"screen": "close"}
+do {"macro": "clean_shot_end"}
+look CQ-CSW-77: jei_silk_recipes crafting page 6 string -> 2 silk (owner)
+
+## CQ-CSW-66 | JEI: both hoglin hide -> leather ways (crafting 1 -> 2, knife cut 1 -> 4) (client half of CSW-66)
+@group client
+@commands JEI uses of Cold Sweat's and Nether's Delight's hoglin hide; shots
+@pass LOOK: a crafting page hide -> 2 leather and a cutting board page hide -> 4 leather with a knife, on the hide the pack keeps (the other one hidden). The drop halves are server rows
+@fails kubejs server recipes for hoglin hide (temperature #40), the removed or hidden hide
+@from CSW-66
+do {"macro": "clean_shot"}
+do {"wait": "jei"}
+do {"screen": "jei_uses:cold_sweat:hoglin_hide", "allow_fail": true}
+do {"wait": 20}
+shot jei_uses_cs_hoglin_hide
+do {"screen": "jei_uses:nethersdelight:hoglin_hide", "allow_fail": true}
+do {"wait": 20}
+shot jei_uses_nd_hoglin_hide
+do {"screen": "close", "allow_fail": true}
+do {"macro": "clean_shot_end"}
+look CQ-CSW-66: one of the two shots shows both leather ways (owner)
+
+## CQ-CSW-80 | Spicy food: eating gives Spicy (30 s) and Heat Immunity (3 min) together; the tooltip line (client half of CSW-80)
+@group client
+@commands tooltip text of the blazing chili; survival, hunger, eat one blazing chili; effects read; inventory shot
+@pass READ: blazing chili `[Spicy ...: +... body temp, heat burns twice as hard; then Heat Immunity ...]`; after eating `effects creativeelements:spicy amp 0 dur` 500 to 600 and `effects creativeelements:heat_immunity amp 0 dur` 3400 to 3600. LOOK: both in the inventory effect list with JEED text. Fire damage halves are server rows
+@fails FoodTemp (food/spicy tag, SPICY and heatImmunity durations), TempTooltip food line, lang tooltip.creativeelements.temp.spicy
+@from CSW-80
+do {"macro": "clean_shot"}
+do {"tooltip_text": "farmersrespite:blazing_chili", "expect": "\\[Spicy .+: \\+.*body temp, heat burns twice as hard; then Heat Immunity .+\\]"}
+do {"cmd": "execute in minecraft:overworld run tp @s 943 100 3", "allow_fail": true}
+do {"wait": 40}
+do {"cmd": "fill 940 99 0 946 99 6 minecraft:stone", "allow_fail": true}
+do {"cmd": "fill 940 100 0 946 104 6 minecraft:air", "allow_fail": true}
+do {"cmd": "tp @s 943 100 3"}
+> gamemode survival
+> effect give @s minecraft:hunger 3 255
+do {"wait": 80}
+> effect clear @s minecraft:hunger
+> item replace entity @s weapon.mainhand with farmersrespite:blazing_chili 1
+do {"eat": true}
+do {"wait": 5}
+do {"effects": true, "expect": "creativeelements:spicy amp 0 dur (5\\d\\d|600)\\b"}
+do {"effects": true, "expect": "creativeelements:heat_immunity amp 0 dur (3[4-5]\\d\\d|3600)\\b"}
+do {"screen": "inventory"}
+do {"wait": 10}
+shot inventory_spicy
+do {"screen": "close"}
+> gamemode creative
+> effect clear @s
+> fill 940 99 0 946 104 6 minecraft:air
+do {"macro": "clean_shot_end"}
+look CQ-CSW-80: inventory_spicy lists Spicy and Heat Immunity (owner)
+
+## CQ-CSW-88 | Supercooled tooltip on a waterskin of water below 0 C; none on a warm one (client half of CSW-88)
+@group client
+@commands tooltip text of cold_sweat:filled_waterskin with Temperature -32.5 marked (water 17.5, the fridge value) and with Temperature 20 marked (water 70)
+@pass READ: the cold skin has `Supercooled: this fluid is below its freezing point`; the warm one does not. Fridge and drinking halves are server rows
+@fails coldsweat/Supercooled.java (tooltip, supercooled()), WaterskinBridge.water (Temperature plus the creativeelements:water mark), HeatRules.supercooled
+@from CSW-88
+do {"tooltip_text": "cold_sweat:filled_waterskin", "nbt": "{Temperature:-32.5d,\"creativeelements:water\":1b}", "expect": "Supercooled: this fluid is below its freezing point"}
+do {"tooltip_text": "cold_sweat:filled_waterskin", "nbt": "{Temperature:20.0d,\"creativeelements:water\":1b}", "reject": "Supercooled"}
+
+## CQ-CSW-89 | Keg and wine rack tooltips end with the "takes time" line (client half of CSW-89)
+@group client
+@commands tooltip text of the keg and of an oak wine rack (big, mid, small)
+@pass READ: keg `Any temperature change in the environment takes time to affect brewing speed`; each wine rack `Any temperature change in the environment takes time to affect aging speed`. WTHIT and ferment halves are server or hand rows
+@fails Brewin' keg tooltip (brewinandchewin.tooltip.keg.temperature_delay), vinery WineYears.addStorageHint (tooltip.vinerybackport.storage_delay); Creative Brewing jar
+@from CSW-89
+do {"tooltip_text": "brewinandchewin:keg", "expect": "takes time to affect brewing speed"}
+do {"tooltip_text": "vinery:oak_wine_rack_big", "expect": "takes time to affect aging speed"}
+do {"tooltip_text": "vinery:oak_wine_rack_mid", "expect": "takes time to affect aging speed"}
+do {"tooltip_text": "vinery:oak_wine_rack_small", "expect": "takes time to affect aging speed"}
+
+## CQ-CSW-96 | Witch hats: JEI lists four with smithing recipes; tooltips 10% and 25% less magic damage, armor 2; the pointed hat on an armor stand (client half of CSW-96)
+@group client
+@commands JEI search "Witch Hat"; JEI recipes of the gold hat; tooltip text of the four hats; four armor stands wearing them, shot
+@pass READ: jei_search lists creativeelements:apprentice_witch_hat (n 4 or more); apprentice `10% less magic damage`, gold, amethyst, diamond `25% less magic damage`; each `\+2 Armor`. LOOK: smithing recipes (apprentice hat + gold ingot, amethyst shard, diamond), no crafting page; Witch Mobility's pointed hat in each color on the stands
+@fails creativeelements witch hat items (temperature #81), lang tooltip.creativeelements.witch_hat.magic, server smithing recipes
+@from CSW-96
+do {"macro": "clean_shot"}
+do {"tooltip_text": "creativeelements:apprentice_witch_hat", "expect": "10% less magic damage"}
+do {"tooltip_text": "creativeelements:gold_witch_hat", "expect": "25% less magic damage"}
+do {"tooltip_text": "creativeelements:amethyst_witch_hat", "expect": "25% less magic damage"}
+do {"tooltip_text": "creativeelements:diamond_witch_hat", "expect": "25% less magic damage"}
+do {"tooltip_text": "creativeelements:apprentice_witch_hat", "expect": "\\+2 Armor"}
+do {"tooltip_text": "creativeelements:diamond_witch_hat", "expect": "\\+2 Armor"}
+do {"wait": "jei"}
+do {"screen": "inventory"}
+do {"wait": 10}
+do {"jei_search": "Witch Hat", "expect": "creativeelements:apprentice_witch_hat"}
+shot jei_witch_hats
+do {"jei_search": ""}
+do {"screen": "jei_recipes:creativeelements:gold_witch_hat"}
+do {"wait": 20}
+shot jei_gold_hat_recipe
+do {"screen": "close"}
+do {"cmd": "execute in minecraft:overworld run tp @s 963 100 8", "allow_fail": true}
+do {"wait": 40}
+do {"cmd": "fill 958 99 0 968 99 10 minecraft:stone", "allow_fail": true}
+do {"cmd": "fill 958 100 0 968 104 10 minecraft:air", "allow_fail": true}
+do {"cmd": "kill @e[type=minecraft:armor_stand,x=958,y=99,z=0,dx=10,dy=6,dz=10]", "allow_fail": true}
+do {"cmd": "summon minecraft:armor_stand 960.5 100 3.5 {NoGravity:1b,Rotation:[180f,0f],ArmorItems:[{},{},{},{id:\"creativeelements:apprentice_witch_hat\",Count:1b}]}"}
+do {"cmd": "summon minecraft:armor_stand 962.5 100 3.5 {NoGravity:1b,Rotation:[180f,0f],ArmorItems:[{},{},{},{id:\"creativeelements:gold_witch_hat\",Count:1b}]}"}
+do {"cmd": "summon minecraft:armor_stand 964.5 100 3.5 {NoGravity:1b,Rotation:[180f,0f],ArmorItems:[{},{},{},{id:\"creativeelements:amethyst_witch_hat\",Count:1b}]}"}
+do {"cmd": "summon minecraft:armor_stand 966.5 100 3.5 {NoGravity:1b,Rotation:[180f,0f],ArmorItems:[{},{},{},{id:\"creativeelements:diamond_witch_hat\",Count:1b}]}"}
+do {"look": {"from": "963.5 102.2 8.5", "at": [963.5, 101.6, 3.5]}}
+do {"wait": 20}
+shot hats_on_stands
+do {"cmd": "kill @e[type=minecraft:armor_stand,x=958,y=99,z=0,dx=10,dy=6,dz=10]", "allow_fail": true}
+> fill 958 99 0 968 104 10 minecraft:air
+do {"macro": "clean_shot_end"}
+look CQ-CSW-96: jei_gold_hat_recipe is a smithing page; hats_on_stands shows the pointed hat in four colors (owner)
+
+## CQ-CSW-97 | Pack icicle weapon: JEI "icicle" shows Immersive Weathering's Icicle and no Sharp Icicle; 3.5 damage, 2 speed; a given Sharp Icicle becomes the Icicle (client half of CSW-97)
+@group client
+@commands JEI search "icicle"; tooltip text of the Icicle; give frostbittenbackport:sharp_icicle, held read
+@pass READ: jei_search "icicle" lists immersive_weathering:icicle and no frostbittenbackport:sharp_icicle; tooltip `3.5 Attack Damage` and `2 Attack Speed`; held main `immersive_weathering:icicle` after the give. LOOK: durability bar after the first hit (by hand). Frostbitten and stray halves are server rows
+@fails Creative Compat IwIcicleWeaponMixin (damage, speed, uses), swaps/sharp_icicle.json (swap), the Sharp Icicle hide (temperature #85)
+@from CSW-97
+do {"macro": "clean_shot"}
+do {"tooltip_text": "immersive_weathering:icicle", "expect": "3\\.5 Attack Damage"}
+do {"tooltip_text": "immersive_weathering:icicle", "expect": "\\b2 Attack Speed"}
+do {"wait": "jei"}
+do {"screen": "inventory"}
+do {"wait": 10}
+do {"jei_search": "icicle", "expect": "immersive_weathering:icicle", "reject": "frostbittenbackport:sharp_icicle"}
+shot jei_icicle
+do {"jei_search": ""}
+do {"screen": "close"}
+> item replace entity @s weapon.mainhand with minecraft:air
+> give @s frostbittenbackport:sharp_icicle 4
+do {"wait": 40}
+do {"held": true, "expect": "main immersive_weathering:icicle"}
+do {"tooltip": "immersive_weathering:icicle"}
+shot tooltip_icicle
+do {"screen": "close", "allow_fail": true}
+do {"macro": "clean_shot_end"}
+look CQ-CSW-97: tooltip_icicle shows 3.5 Attack Damage and 2 Attack Speed (owner)
+
+## CQ-CSW-99 | Frost name: the effect list says "Frost"; JEI lists Potion, Splash, Lingering Potion and Arrow of Frost; the temperature level still says Freezing (client half of CSW-99)
+@group client
+@commands effect give frostbittenbackport:freezing, effects read, inventory shot; tooltip names of the four frost items; JEI search "frost"; survival in the End with creativeelements:freezing, inventory shot
+@pass READ: `effects frostbittenbackport:freezing`; tooltips `0: Potion of Frost`, `0: Splash Potion of Frost`, `0: Lingering Potion of Frost`, `0: Arrow of Frost`; jei_search "frost" n 4 or more. LOOK: the effect list reads Frost; at Freezing body temperature the pack's widget and tooltips say Freezing
+@fails kubejs/client_scripts/namechanges.js (effect and potion lang), Frostbitten Backport potion registry (freezing, long_freezing)
+@from CSW-99
+@absent frostbittenbackport:freezing creativeelements:freezing (registered after the last /dumpall; effect.creativeelements.* and effect.frostbittenbackport.freezing are in the lang files)
+do {"macro": "clean_shot"}
+do {"tooltip_text": "minecraft:potion", "nbt": "{Potion:\"frostbittenbackport:freezing\"}", "expect": " 0: Potion of Frost$"}
+do {"tooltip_text": "minecraft:splash_potion", "nbt": "{Potion:\"frostbittenbackport:freezing\"}", "expect": " 0: Splash Potion of Frost$"}
+do {"tooltip_text": "minecraft:lingering_potion", "nbt": "{Potion:\"frostbittenbackport:freezing\"}", "expect": " 0: Lingering Potion of Frost$"}
+do {"tooltip_text": "minecraft:tipped_arrow", "nbt": "{Potion:\"frostbittenbackport:freezing\"}", "expect": " 0: Arrow of Frost$"}
+do {"wait": "jei"}
+do {"screen": "inventory"}
+do {"wait": 10}
+do {"jei_search": "frost", "expect": "n ([4-9]|\\d\\d+) "}
+shot jei_frost
+do {"jei_search": ""}
+do {"screen": "close"}
+> effect give @s frostbittenbackport:freezing 30
+do {"wait": 10}
+do {"effects": true, "expect": "frostbittenbackport:freezing amp 0"}
+do {"screen": "inventory"}
+do {"wait": 10}
+shot inventory_frost_effect
+do {"screen": "close"}
+> effect clear @s
+do {"cmd": "execute in minecraft:the_end run tp @s 983 100 3", "allow_fail": true}
+do {"wait": 40}
+do {"cmd": "execute in minecraft:the_end run fill 980 99 0 986 99 6 minecraft:obsidian", "allow_fail": true}
+do {"cmd": "execute in minecraft:the_end run fill 980 100 0 986 104 6 minecraft:air", "allow_fail": true}
+do {"cmd": "execute in minecraft:the_end run tp @s 983 100 3 0 0"}
+> gamemode survival
+> effect give @s creativeelements:freezing 60
+do {"wait": 40}
+do {"effects": true, "expect": "creativeelements:freezing"}
+shot hud_freezing
+do {"screen": "inventory"}
+do {"wait": 10}
+shot inventory_freezing_level
+do {"screen": "close"}
+> gamemode creative
+> effect clear @s
+do {"cmd": "execute in minecraft:overworld run tp @s 0 101 0", "allow_fail": true}
+do {"macro": "clean_shot_end"}
+look CQ-CSW-99: inventory_frost_effect says Frost; hud_freezing and inventory_freezing_level say Freezing (owner)
+
+@@section 2
+@@title csw client: HUD, level display, overlays (r1211w2b; [cold_sweat.md](../../../../feature_writeup/cold_sweat.md) CSW-79, CSW-85, CSW-90, CSW-91; TODO `temperature #53`, `#68`, `#69`, `#73`)
+@@family client/world/gameplay
+@@feature cold_sweat
+@@phase client
+@@date 2026-12-11
+@@jars creativeelements creativedevtools
+@@sources feature_writeup/cold_sweat.md feature_writeup/testing/user_checks.md
+@@code development/creativeElements/src/main/java/com/SaintAlfonzo/creativeelements/temperature
+@@table
+## CSW-79 | Level effect display: at Cold no vanilla Cold entry and no top-right effect icon, only the pack's widget; its hover lists what affects the body
+@group client
+@client true
+@commands survival in the End at 1003 100 3, `effect give @s creativeelements:cold 600`, iron helmet worn; HUD shot; inventory shot
+@pass READ: `effects creativeelements:cold` (held on the player). LOOK: no Cold icon top right in hud_cold; no Cold entry in the inventory effect list, only the pack's temperature widget; hovering it (by hand) adds "Affected by: armor, ..." with the worn helmet
+@fails TempHud / the level effect's isVisible and renderInventory hooks (temperature #53), creativeelements.temperature.causes
+@from CSW-79
+@absent creativeelements:cold (registered after the last /dumpall; effect.creativeelements.* and effect.frostbittenbackport.freezing are in the lang files)
+do {"macro": "clean_shot"}
+do {"cmd": "execute in minecraft:the_end run tp @s 1003 100 3", "allow_fail": true}
+do {"wait": 40}
+do {"cmd": "execute in minecraft:the_end run fill 1000 99 0 1006 99 6 minecraft:obsidian", "allow_fail": true}
+do {"cmd": "execute in minecraft:the_end run fill 1000 100 0 1006 104 6 minecraft:air", "allow_fail": true}
+do {"cmd": "execute in minecraft:the_end run tp @s 1003 100 3 0 0"}
+> item replace entity @s armor.head with minecraft:iron_helmet
+> gamemode survival
+> effect give @s creativeelements:cold 600
+do {"wait": 60}
+do {"effects": true, "expect": "creativeelements:cold amp"}
+shot hud_cold
+do {"screen": "inventory"}
+do {"wait": 10}
+shot inventory_cold
+do {"screen": "close"}
+> gamemode creative
+> effect clear @s
+do {"cmd": "execute in minecraft:overworld run tp @s 0 101 0", "allow_fail": true}
+do {"macro": "clean_shot_end"}
+look CSW-79: hud_cold has no top-right effect icon; inventory_cold no Cold entry, the pack widget only (owner; the hover by hand)
+
+## CSW-90 | HUD icons: one blank 16 px icon between hearts and food at cold; body and surroundings icons stacked when they differ; unmoved by absorption; hot vignette and burning fog
+@group client
+@client true
+@commands survival in the End at 1023 100 3 with `creativeelements:cold`, shot; overworld at once (surroundings comfortable, body still cold), shot; absorption 4, shot; the Nether with `creativeelements:hot`, shot; `creativeelements:burning`, shot
+@pass LOOK: hud_cold one blank icon centered between hearts and food on the hearts row, no number; hud_two_icons body icon (head mark) there and the globe icon right above; hud_absorption the pair unmoved; hud_hot Cold Sweat's heat vignette; hud_burning the heat fog as well
+@fails TempHud (client, temperature #68), TempSync state, Cold Sweat vignette and fog hooks fed the pack body value
+@from CSW-90
+@absent creativeelements:cold creativeelements:hot creativeelements:burning (registered after the last /dumpall; effect.creativeelements.* and effect.frostbittenbackport.freezing are in the lang files)
+do {"macro": "clean_shot"}
+do {"cmd": "execute in minecraft:the_end run tp @s 1023 100 3", "allow_fail": true}
+do {"wait": 40}
+do {"cmd": "execute in minecraft:the_end run fill 1020 99 0 1026 99 6 minecraft:obsidian", "allow_fail": true}
+do {"cmd": "execute in minecraft:the_end run fill 1020 100 0 1026 104 6 minecraft:air", "allow_fail": true}
+do {"cmd": "execute in minecraft:the_end run tp @s 1023 100 3 0 0"}
+> gamemode survival
+> effect give @s creativeelements:cold 600
+do {"wait": 60}
+shot hud_cold
+do {"cmd": "execute in minecraft:overworld run fill 1020 99 0 1026 99 6 minecraft:stone", "allow_fail": true}
+do {"cmd": "execute in minecraft:overworld run fill 1020 100 0 1026 104 6 minecraft:air", "allow_fail": true}
+do {"cmd": "execute in minecraft:overworld run tp @s 1023 100 3 0 0"}
+do {"wait": 60}
+shot hud_two_icons
+> effect give @s minecraft:absorption 60 4
+do {"wait": 10}
+shot hud_absorption
+> effect clear @s
+do {"cmd": "execute in minecraft:the_nether run tp @s 1023 100 3", "allow_fail": true}
+do {"wait": 40}
+do {"cmd": "execute in minecraft:the_nether run fill 1020 99 0 1026 99 6 minecraft:obsidian", "allow_fail": true}
+do {"cmd": "execute in minecraft:the_nether run fill 1020 100 0 1026 104 6 minecraft:air", "allow_fail": true}
+do {"cmd": "execute in minecraft:the_nether run tp @s 1023 100 3 0 0"}
+> effect give @s minecraft:fire_resistance 120
+> effect give @s creativeelements:hot 600
+do {"wait": 60}
+shot hud_hot
+> effect give @s creativeelements:burning 600
+do {"wait": 20}
+shot hud_burning
+> gamemode creative
+> effect clear @s
+do {"cmd": "execute in minecraft:overworld run tp @s 0 101 0", "allow_fail": true}
+do {"macro": "clean_shot_end"}
+look CSW-90: the five HUD shots against the pass text (owner)
+
+## CSW-91 | Thermometer widget: Cold Sweat's gauge right of the hotbar while a Thermometer is in the hotbar or offhand, gone from the main inventory; border by level
+@group client
+@client true
+@commands survival; Thermometer in hotbar slot 0 (overworld, comfortable), shot; moved to the main inventory, shot; offhand, shot; the End with chilly, cold, freezing; the Nether with warm, hot, burning; a shot each
+@pass LOOK: the gauge right of the hotbar with a whole number in F; gone with the Thermometer in the main inventory; back in the offhand; borders comfortable gray, chilly plain blue, cold small icicles, freezing large icicles, warm plain orange, hot medium flames, burning large flames. gaugeUnit PACK, gaugeMode DISTANCE and the left-handed arm are not driven (client config edits)
+@fails TempHud gauge (temperature #69), TempClientConfig gaugeUnit, the Curios and offhand check
+@from CSW-91
+@absent creativeelements:chilly creativeelements:cold creativeelements:freezing creativeelements:warm creativeelements:hot creativeelements:burning (registered after the last /dumpall; effect.creativeelements.* and effect.frostbittenbackport.freezing are in the lang files)
+do {"macro": "clean_shot"}
+do {"cmd": "execute in minecraft:overworld run tp @s 1043 100 3", "allow_fail": true}
+do {"wait": 40}
+do {"cmd": "fill 1040 99 0 1046 99 6 minecraft:stone", "allow_fail": true}
+do {"cmd": "fill 1040 100 0 1046 104 6 minecraft:air", "allow_fail": true}
+do {"cmd": "tp @s 1043 100 3 0 0"}
+> gamemode survival
+> item replace entity @s hotbar.0 with cold_sweat:thermometer
+do {"slot": 1}
+do {"wait": 40}
+shot gauge_hotbar_comfortable
+> item replace entity @s hotbar.0 with minecraft:air
+> item replace entity @s inventory.0 with cold_sweat:thermometer
+do {"wait": 20}
+shot gauge_main_inventory_none
+> item replace entity @s inventory.0 with minecraft:air
+> item replace entity @s weapon.offhand with cold_sweat:thermometer
+do {"wait": 20}
+shot gauge_offhand
+do {"cmd": "execute in minecraft:the_end run tp @s 1043 100 3", "allow_fail": true}
+do {"wait": 40}
+do {"cmd": "execute in minecraft:the_end run fill 1040 99 0 1046 99 6 minecraft:obsidian", "allow_fail": true}
+do {"cmd": "execute in minecraft:the_end run fill 1040 100 0 1046 104 6 minecraft:air", "allow_fail": true}
+do {"cmd": "execute in minecraft:the_end run tp @s 1043 100 3 0 0"}
+> effect give @s creativeelements:chilly 600
+do {"wait": 20}
+shot gauge_chilly
+> effect give @s creativeelements:cold 600
+do {"wait": 20}
+shot gauge_cold
+> effect give @s creativeelements:freezing 600
+do {"wait": 20}
+shot gauge_freezing
+> effect clear @s
+do {"cmd": "execute in minecraft:the_nether run tp @s 1043 100 3", "allow_fail": true}
+do {"wait": 40}
+do {"cmd": "execute in minecraft:the_nether run fill 1040 99 0 1046 99 6 minecraft:obsidian", "allow_fail": true}
+do {"cmd": "execute in minecraft:the_nether run fill 1040 100 0 1046 104 6 minecraft:air", "allow_fail": true}
+do {"cmd": "execute in minecraft:the_nether run tp @s 1043 100 3 0 0"}
+> effect give @s minecraft:fire_resistance 120
+> effect give @s creativeelements:warm 600
+do {"wait": 20}
+shot gauge_warm
+> effect give @s creativeelements:hot 600
+do {"wait": 20}
+shot gauge_hot
+> effect give @s creativeelements:burning 600
+do {"wait": 20}
+shot gauge_burning
+> gamemode creative
+> effect clear @s
+do {"cmd": "execute in minecraft:overworld run tp @s 0 101 0", "allow_fail": true}
+do {"macro": "clean_shot_end"}
+look CSW-91: the nine gauge shots against the pass text (owner)
+
+## CQ-CSW-85 | Soul fire in first person: a lowered blue soul fire overlay instead of the fire overlay; not left burning after stepping out (client half of CSW-85)
+@group client
+@commands survival on soul sand with soul fire at 1063 100 3; first-person shot inside; step out, shot after 2 s; regular fire control shot
+@pass LOOK: soul_fire_inside shows the lowered blue overlay, not the orange fire overlay; soul_fire_after no fire overlay (not burning); fire_control the normal fire overlay. Damage message and body halves are server rows
+@fails SoulFire (temperature #73, the overlay hook and the burning cancel)
+@from CSW-85
+do {"macro": "clean_shot"}
+do {"cmd": "execute in minecraft:overworld run tp @s 1063 101 6", "allow_fail": true}
+do {"wait": 40}
+do {"cmd": "fill 1060 99 0 1066 99 8 minecraft:soul_sand", "allow_fail": true}
+do {"cmd": "fill 1060 100 0 1066 104 8 minecraft:air", "allow_fail": true}
+do {"cmd": "setblock 1066 99 3 minecraft:netherrack"}
+do {"cmd": "tp @s 1063 100 6 180 0"}
+> gamemode survival
+> effect give @s minecraft:regeneration 60 4
+do {"cmd": "setblock 1063 100 3 minecraft:soul_fire"}
+do {"cmd": "tp @s 1063.5 100 3.5 180 20"}
+do {"wait": 15}
+shot soul_fire_inside
+do {"cmd": "tp @s 1063.5 100 6.5 180 0"}
+do {"wait": 40}
+shot soul_fire_after
+do {"cmd": "setblock 1063 100 3 minecraft:air"}
+do {"cmd": "setblock 1066 100 3 minecraft:fire"}
+do {"cmd": "tp @s 1066.5 100 3.5 180 20"}
+do {"wait": 15}
+shot fire_control
+do {"cmd": "tp @s 1063.5 100 6.5 180 0"}
+> gamemode creative
+> effect clear @s
+> fill 1060 99 0 1066 104 8 minecraft:air
+do {"macro": "clean_shot_end"}
+look CQ-CSW-85: soul_fire_inside blue lowered overlay, soul_fire_after none, fire_control orange (owner)
+
+@@section 3
+@@title fbb client: 26.4 blocks in the UI rerun and the Parched (r1211w2b; [frostbittenbackport.md](../../../../feature_writeup/frostbitten_backport.md) FBB-07b, FBB-15; TODO `temperature #46`, `creative-split #7`)
+@@family client/world/mobs
+@@feature frostbitten_backport
+@@phase client
+@@date 2026-12-11
+@@jars frostbittenbackport creativecommon creativedevtools
+@@sources feature_writeup/frostbitten_backport.md feature_writeup/testing/user_checks.md
+@@code development/frostbittenBackport kubejs/startup_scripts/removed/removed_items.js
+@@table
+## FBB-07b | 26.4 ice and snow blocks in the UI: names, JEI, WTHIT; no 26.4 icicle item and no Brittle Ice in JEI (rerun after temperature #46)
+@group client
+@client true
+@commands JEI searches; tooltip names of the ten blocks; a row of them at 1101 to 1110 100 2, WTHIT shots
+@pass READ: tooltips Snow Bricks, Snow Brick Slab, Snow Brick Stairs, Snow Brick Wall, Packed Ice Bricks, Packed Ice Brick Slab, Packed Ice Brick Stairs, Packed Ice Brick Wall, Chiseled Packed Ice, Ice Crystal; jei_search "Brittle Ice" lists no frostbittenbackport:brittle_ice; "icicle" lists no frostbittenbackport:icicle; targets read the placed blocks. LOOK: 26.4 textures, WTHIT names
+@fails assets/frostbittenbackport (lang, models, textures); removed_items.js (brittle ice, temperature #46) and the merged icicle hide (Creative Common)
+@from FBB-07
+do {"macro": "clean_shot"}
+do {"tooltip_text": "frostbittenbackport:snow_bricks", "expect": " 0: Snow Bricks$"}
+do {"tooltip_text": "frostbittenbackport:snow_brick_slab", "expect": " 0: Snow Brick Slab$"}
+do {"tooltip_text": "frostbittenbackport:snow_brick_stairs", "expect": " 0: Snow Brick Stairs$"}
+do {"tooltip_text": "frostbittenbackport:snow_brick_wall", "expect": " 0: Snow Brick Wall$"}
+do {"tooltip_text": "frostbittenbackport:packed_ice_bricks", "expect": " 0: Packed Ice Bricks$"}
+do {"tooltip_text": "frostbittenbackport:packed_ice_brick_slab", "expect": " 0: Packed Ice Brick Slab$"}
+do {"tooltip_text": "frostbittenbackport:packed_ice_brick_stairs", "expect": " 0: Packed Ice Brick Stairs$"}
+do {"tooltip_text": "frostbittenbackport:packed_ice_brick_wall", "expect": " 0: Packed Ice Brick Wall$"}
+do {"tooltip_text": "frostbittenbackport:chiseled_packed_ice", "expect": " 0: Chiseled Packed Ice$"}
+do {"tooltip_text": "frostbittenbackport:ice_crystal", "expect": " 0: Ice Crystal$"}
+do {"wait": "jei"}
+do {"screen": "inventory"}
+do {"wait": 10}
+do {"jei_search": "Brittle Ice", "reject": "frostbittenbackport:brittle_ice"}
+do {"jei_search": "icicle", "reject": "frostbittenbackport:icicle\\b"}
+do {"jei_search": "Packed Ice Brick"}
+shot jei_packed_ice_bricks
+do {"jei_search": "Snow Brick"}
+shot jei_snow_bricks
+do {"jei_search": ""}
+do {"screen": "close"}
+do {"cmd": "execute in minecraft:overworld run tp @s 1105 101 -1", "allow_fail": true}
+do {"wait": 40}
+do {"cmd": "fill 1100 99 -3 1112 99 3 minecraft:stone", "allow_fail": true}
+do {"cmd": "fill 1100 100 -3 1112 103 3 minecraft:air", "allow_fail": true}
+do {"cmd": "setblock 1101 100 2 frostbittenbackport:snow_bricks"}
+do {"cmd": "setblock 1102 100 2 frostbittenbackport:snow_brick_slab"}
+do {"cmd": "setblock 1103 100 2 frostbittenbackport:snow_brick_stairs"}
+do {"cmd": "setblock 1104 100 2 frostbittenbackport:snow_brick_wall"}
+do {"cmd": "setblock 1105 100 2 frostbittenbackport:packed_ice_bricks"}
+do {"cmd": "setblock 1106 100 2 frostbittenbackport:packed_ice_brick_slab"}
+do {"cmd": "setblock 1107 100 2 frostbittenbackport:packed_ice_brick_stairs"}
+do {"cmd": "setblock 1108 100 2 frostbittenbackport:packed_ice_brick_wall"}
+do {"cmd": "setblock 1109 100 2 frostbittenbackport:chiseled_packed_ice"}
+do {"cmd": "setblock 1110 100 2 frostbittenbackport:ice_crystal[facing=up]"}
+do {"look": {"from": "1105.5 101.6 -1.5", "yaw": 0, "pitch": 15}}
+do {"wait": 10}
+shot blocks_row
+do {"look": {"from": "1101.5 101.6 0.5", "at": "1101 100 2"}}
+do {"target": true, "expect": "block frostbittenbackport:snow_bricks"}
+shot wthit_snow_bricks
+do {"look": {"from": "1105.5 101.6 0.5", "at": "1105 100 2"}}
+do {"target": true, "expect": "block frostbittenbackport:packed_ice_bricks"}
+shot wthit_packed_ice_bricks
+do {"cmd": "fill 1100 99 -3 1112 103 3 minecraft:air", "allow_fail": true}
+do {"macro": "clean_shot_end"}
+look FBB-07b: blocks_row the 26.4 textures; the WTHIT shots name Snow Bricks and Packed Ice Bricks; jei_* list the sets (owner)
+
+## CQ-FBB-15 | Parched: the 26.4 look (wrapped limbs and head), WTHIT name and 16 health; spawn egg in JEI (client half of FBB-15)
+@group client
+@commands JEI search "Parched"; tooltip of the spawn egg; summon a Parched (NoAI) and a skeleton beside it at 1123 100 3, front shot, WTHIT target shot
+@pass READ: `0: Parched Spawn Egg`; jei_search "Parched" lists frostbittenbackport:parched_spawn_egg; target `entity frostbittenbackport:parched`. LOOK: wrapped limbs and head next to the skeleton; WTHIT "Parched" with 16 health (8 hearts). Shooting, Weakness, drops and desert spawns are server rows; sounds and subtitles by hand
+@fails frostbittenbackport Parched entity, renderer, texture and lang (creative-split #7); Frostbitten Backport jar from the snapshot (built, not installed)
+@from FBB-15
+do {"macro": "clean_shot"}
+do {"tooltip_text": "frostbittenbackport:parched_spawn_egg", "expect": " 0: Parched Spawn Egg$"}
+do {"wait": "jei"}
+do {"screen": "inventory"}
+do {"wait": 10}
+do {"jei_search": "Parched", "expect": "frostbittenbackport:parched_spawn_egg"}
+do {"jei_search": ""}
+do {"screen": "close"}
+do {"cmd": "execute in minecraft:overworld run tp @s 1123 101 8", "allow_fail": true}
+do {"wait": 40}
+do {"cmd": "fill 1118 99 0 1128 99 10 minecraft:stone", "allow_fail": true}
+do {"cmd": "fill 1118 100 0 1128 104 10 minecraft:air", "allow_fail": true}
+do {"cmd": "kill @e[type=!minecraft:player,x=1118,y=99,z=0,dx=10,dy=6,dz=10]", "allow_fail": true}
+do {"cmd": "summon frostbittenbackport:parched 1122.5 100 3.5 {NoAI:1b,PersistenceRequired:1b,Rotation:[0f,0f]}"}
+do {"cmd": "summon minecraft:skeleton 1124.5 100 3.5 {NoAI:1b,PersistenceRequired:1b,Rotation:[0f,0f]}"}
+do {"look": {"from": "1123.5 101.6 7.5", "at": [1123.5, 101.0, 3.5]}}
+do {"wait": 20}
+shot parched_and_skeleton
+do {"look": {"from": "1122.5 101.6 6.5", "at": [1122.5, 101.2, 3.5]}}
+do {"wait": 10}
+do {"target": true, "expect": "entity frostbittenbackport:parched"}
+shot wthit_parched
+do {"cmd": "kill @e[type=!minecraft:player,x=1118,y=99,z=0,dx=10,dy=6,dz=10]", "allow_fail": true}
+> fill 1118 99 0 1128 104 10 minecraft:air
+do {"macro": "clean_shot_end"}
+look CQ-FBB-15: parched_and_skeleton shows the wrapped 26.4 Parched; wthit_parched reads Parched with 8 hearts (owner)
