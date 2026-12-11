@@ -95,6 +95,12 @@ MOD_CUTS = {
 	'everycomp:hc/create_dd/rose_shelf': 'everycomp:hc/vinery/cherry_shelf',
 }
 DUMPS = ROOT / 'kubejs' / 'exported' / 'items_by_mod'
+# Handcrafted (Every Compat `hc`) item-only sets: items with no block of their own, so not in the cut list. Counter,
+# cupboard, drawer and shelf skip registering when their wood's base block set is cut (their conditions read
+# counter_1, cupboard_1, shelf_1); board has no condition and still registers for a wood that keeps its planks
+# (decision DF47). Each gets a save swap only (never a cut id): the same item in a kept wood, DF42's wood order, checked
+# against the item dump. Rose is in MOD_CUTS (whole wood gone).
+HC_ITEM_ONLY = ['board', 'counter', 'cupboard', 'drawer', 'shelf']
 OUT_MOD_IDS = COMMON / 'creativecommon' / 'mod_block_cuts.csv'
 OUT_MOD_SWAPS = COMMON / 'data' / 'creativecommon' / 'swaps' / 'mod_block_cuts.json'
 
@@ -178,8 +184,39 @@ def build():
 					 '(decision DF42). Never prune.'),
 		'replaces': {k: replaces[k] for k in sorted(replaces)},
 	}
+	for old, target in hc_item_swaps(ids):
+		replaces.setdefault(target, []).append(old)
+	for k in replaces:
+		replaces[k].sort()
+	doc['replaces'] = {k: replaces[k] for k in sorted(replaces)}
 	swaps_text = json.dumps(doc, indent=2, ensure_ascii=False) + '\n'
 	return ids_text, swaps_text, len(ids), len(replaces)
+
+
+def hc_item_swaps(cut_ids):
+	"""(old, survivor) for the Handcrafted item-only ids of every wood whose Handcrafted blocks are cut (HC_ITEM_ONLY)."""
+	dumped = dumped_ids('everycomp')
+	if dumped is None:
+		sys.exit('hc items: no everycomp item dump')
+	cut = set(cut_ids)
+	out = []
+	for wood_ns, tokens in CUT_WOODS.items():
+		for token in tokens:
+			prefix = f'everycomp:hc/{wood_ns}/{token}_'
+			if not any(i.startswith(prefix) for i in cut):
+				continue
+			for name in HC_ITEM_ONLY:
+				old = prefix + name
+				if old not in dumped or old in MOD_CUTS or old in cut:
+					continue
+				for k_ns, k_wood in [NEAREST[token]] + FALLBACK:
+					cand = f'everycomp:hc/{k_ns}/{k_wood}_{name}'
+					if cand in dumped and cand not in cut:
+						out.append((old, cand))
+						break
+				else:
+					sys.exit(f'hc items: no survivor for {old}')
+	return out
 
 
 def main():
