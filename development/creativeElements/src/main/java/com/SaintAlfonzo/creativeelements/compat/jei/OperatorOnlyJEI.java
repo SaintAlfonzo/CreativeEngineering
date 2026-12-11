@@ -1,7 +1,10 @@
 // SPDX-License-Identifier: GPL-3.0-only
 package com.SaintAlfonzo.creativeelements.compat.jei;
 
+import java.util.ArrayList;
+import java.util.HashSet;
 import java.util.List;
+import java.util.Set;
 
 import com.SaintAlfonzo.creativeelements.CreativeElements;
 
@@ -19,6 +22,7 @@ import net.minecraft.world.item.Item;
 import net.minecraft.world.item.ItemStack;
 import net.minecraftforge.common.MinecraftForge;
 import net.minecraftforge.event.TickEvent;
+import net.minecraftforge.registries.ForgeRegistries;
 
 /**
  * Technical, admin and creative items in JEI only for operators and for creative players in single player
@@ -31,6 +35,12 @@ import net.minecraftforge.event.TickEvent;
  * integrated server; hidden for everyone else. A client tick (every 10 ticks) compares the wanted state with the
  * applied one, so a game mode or operator change shows or hides them without a reload. Items hidden for good
  * (jei_hidden_technical.js, R46) are a separate list and stay hidden.
+ *
+ * <p>JEI 1.19.2 builds its item list from the creative tabs, and the vanilla operator items (command blocks, barrier,
+ * debug stick, jigsaw, light, structure block and void) are in no tab, so JEI never lists them (IP-64).
+ * The gated list is therefore every tag member: the stacks JEI lists, plus a plain stack of each tag item it does not.
+ * At runtime start the listed ones are removed and the state is "hidden"; the first check adds them all for an
+ * operator.
  */
 @JeiPlugin
 public final class OperatorOnlyJEI implements IModPlugin {
@@ -53,9 +63,21 @@ public final class OperatorOnlyJEI implements IModPlugin {
 	@Override
 	public void onRuntimeAvailable(IJeiRuntime jeiRuntime) {
 		runtime = jeiRuntime;
-		gated = jeiRuntime.getIngredientManager().getAllIngredients(VanillaTypes.ITEM_STACK).stream()
+		IIngredientManager im = jeiRuntime.getIngredientManager();
+		List<ItemStack> listed = im.getAllIngredients(VanillaTypes.ITEM_STACK).stream()
 			.filter(s -> s.is(OPERATOR_ONLY)).map(ItemStack::copy).toList();
-		shown = Boolean.TRUE;
+		Set<Item> seen = new HashSet<>();
+		listed.forEach(s -> seen.add(s.getItem()));
+		List<ItemStack> all = new ArrayList<>(listed);
+		var tags = ForgeRegistries.ITEMS.tags();
+		if (tags != null) {
+			tags.getTag(OPERATOR_ONLY).stream().filter(seen::add).forEach(item -> all.add(new ItemStack(item)));
+		}
+		gated = List.copyOf(all);
+		if (!listed.isEmpty()) {
+			im.removeIngredientsAtRuntime(VanillaTypes.ITEM_STACK, listed);
+		}
+		shown = Boolean.FALSE;
 		if (!listening) {
 			listening = true;
 			MinecraftForge.EVENT_BUS.addListener(OperatorOnlyJEI::onClientTick);
