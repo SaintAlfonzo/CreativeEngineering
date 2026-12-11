@@ -38,6 +38,8 @@ const PHYSICS_FAMILIES = {
 ServerEvents.tags('item', e => {
 	const t = global.tags
 	const i = global.item
+	// the unruled warning (UnruledItems, R50) skips the purged ids: the pack strips all their tags, the exclude tag too
+	Java.loadClass('com.SaintAlfonzo.creativeelements.itemphysic.UnruledItems').setPurged(global.removedItems || [])
 	// Creative Delight's wood composters: kept here so they float even when the generator's dump predates them
 	// (item-physics #8); tools/item_physics_overrides.csv puts the same ids in the same families
 	if (global.has('creativedelight')) {
