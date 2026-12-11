@@ -10,16 +10,15 @@ ItemEvents.modification(e => {
 	var id = global.item.nugget_copper_ec
 	if (!Item.exists(id)) return
 	e.modify(id, item => {
-		// two setFoodProperties overloads (FoodProperties, Consumer): pick the FoodProperties one by signature
-		var calls = ['setFoodProperties(net.minecraft.world.food.FoodProperties)',
-			'kjs$setFoodProperties(net.minecraft.world.food.FoodProperties)']
-		for (var n = 0; n < calls.length; n++) {
-			try {
-				item[calls[n]](null)
-				console.info('[merged-nugget] ' + id + ' is no longer edible')
-				return
-			} catch (err) {}
+		// item.setFoodProperties(null) is ambiguous (FoodProperties and Consumer overloads) and the KubeJS Rhino fork
+		// finds no 'setFoodProperties(<signature>)' explicit call on its kjs$-remapped methods; the bean property
+		// assignment picks the setter whose type matches the getter (FoodProperties), so it takes null
+		try {
+			item.foodProperties = null
+			if (item.isEdible()) console.warn('[merged-nugget] ' + id + ' is still edible after clearing its food properties')
+			else console.info('[merged-nugget] ' + id + ' is no longer edible')
+		} catch (err) {
+			console.warn('[merged-nugget] could not clear the food properties of ' + id + ': ' + err)
 		}
-		console.warn('[merged-nugget] could not clear the food properties of ' + id)
 	})
 })

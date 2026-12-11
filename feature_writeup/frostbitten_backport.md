@@ -17,8 +17,9 @@ Behavior is written on Forge 1.19.2 from what 26.4 does; textures and sounds are
 
 - **Frostbitten** (`frostbittenbackport:frostbitten`, 26.4's Frostbite renamed): a zombie with 24 health and 0.21
   speed. 25% spawn holding an ice ball (`[frostbitten] iceBallChance`) and throw ice balls from up to 16 blocks (every
-  3 s on easy, 1 to 2 s on normal, 0.75 to 1.5 s on hard; it keeps its own ball). Without one, 15% hold a sharp icicle
-  (`icicleChance`, pack addition). Melee hits come every 1.5 s and give 3 s of Freezing. It walks on powder snow and
+  3 s on easy, 1 to 2 s on normal, 0.75 to 1.5 s on hard; it keeps its own ball). Without one, 53.33% hold an icicle
+  (`icicleChance` 0.5333, Forge default 0.15; item `icicleItem`, pack value Immersive Weathering's icicle, an unknown
+  id falls back to the sharp icicle; pack addition), so 40% of all Frostbitten hold one (CS-149). Melee hits come every 1.5 s and give 3 s of Freezing. It walks on powder snow and
   through it without slowing, never freezes, is immune to Freezing, burns in daylight, and drowned it turns into a plain
   zombie. Drops 0 to 2 rotten flesh and 0 to 3 ice balls (+1 each per Looting level). Spawn egg; baby Frostbitten use
   Baby Mobs' 26.1 baby zombie mesh and the 26.4 baby texture, without the frost layer.
