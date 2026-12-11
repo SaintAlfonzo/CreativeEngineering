@@ -17,9 +17,11 @@
 @group A
 @commands a smoker and a furnace loaded with an egg and coal, a lit campfire given an egg by the fake player; `tickwarp` 700; read the furnaces and the dropped items
 @pass FO-23: the smoker's output slot holds `farmersdelight:fried_egg`; the campfire drops a fried egg; the furnace leaves the egg uncooked (no smelting recipe since 2026-11-16, FO-62)
-@fails the recipe removals of SQ-FO-07 (CD `farmersdelight` recipe scripts); a pack `minecraft:smelting` egg recipe left
+@fails the recipe removals of SQ-FO-07 (CD `farmersdelight` recipe scripts); a pack `minecraft:smelting` egg recipe left; campfire: the cooked egg burned on its own campfire (Creative Elements CampfireCookTickMixin and CampfireItemBurnMixin, rice-egg-and-sushi #2)
+@jars creativedelight creativeelements
 @reviewed 2026-12-04
 @from FO-23
+> weather clear 1000000
 > forceload add 4192 4000 4223 4031
 > fill 4192 -61 4000 4223 -61 4031 minecraft:stone
 > fill 4192 -60 4000 4223 -55 4031 minecraft:air
@@ -149,7 +151,7 @@ shell python3 $INST/tools/scratch_query/qrun.py toml config/creativedelight-comm
 
 ## CQ-FO-67 | JEI: food type tag searches, Canned Goods food cans without a crafting recipe (FO-06, FO-09)
 @group client
-@commands JEI search `$creativedelight:food_type/meal/feast` and `$creativedelight:food_type/meal`; `/cdevtest tag item` of both for the counts; recipes of Canned Beef, Canned Apples, Soda, Reef-Cola
+@commands JEI search `$food_type/meal/feast` and `$food_type/meal` (JEI 11 tag search matches the tag path only, no namespace: jei-coverage #37); `/cdevtest tag item` of both for the counts; recipes of Canned Beef, Canned Apples, Soda, Reef-Cola
 @pass FO-06: the feast search finds 10 items (the tag's count), the meal search 75 (or the tag's count today; the writeup counts are from 2026-10). FO-09: Canned Beef and Canned Apples open no Crafting page of Canned Goods' own recipe (LOOK; the pack's Canning page is fine); Soda and Reef-Cola keep their crafting recipes
 @fails food type tags: SQ-FO-02; recipe removals: CD `creativedelight/canning.js` (SQ-FO-03)
 @reviewed 2026-12-04
@@ -158,10 +160,10 @@ do {"macro": "clean_shot"}
 do {"wait": "jei"}
 > cdevtest tag item creativedelight:food_type/meal/feast
 > cdevtest tag item creativedelight:food_type/meal
-do {"jei_search": "$creativedelight:food_type/meal/feast"}
-do {"jei_search": "$creativedelight:food_type/meal"}
-expect READ jei_search "\$creativedelight:food_type/meal/feast" n [1-9]
-expect READ jei_search "\$creativedelight:food_type/meal" n [1-9]
+do {"jei_search": "$food_type/meal/feast"}
+do {"jei_search": "$food_type/meal"}
+expect READ jei_search "\$food_type/meal/feast" n [1-9]
+expect READ jei_search "\$food_type/meal" n [1-9]
 do {"jei_search": ""}
 do {"screen": "jei_recipes:canned_goods:canned_beef"}
 shot canned_beef_recipes
@@ -178,7 +180,7 @@ do {"macro": "clean_shot_end"}
 ## CQ-FO-68 | JEI: fried egg smoker and campfire only, cooking oil one pot and one mixing recipe, fried chicken mix kept, egg dishes not in a furnace (FO-23, FO-25, FO-26, FO-27, FO-62 JEI halves)
 @group client
 @commands JEI uses of Egg; recipes of Fried Egg, Cooking Oil, Fried Chicken, Omelet; grep latest.log for an NCH line on cooking_oil
-@pass FO-23: smoker (5 s) and campfire (30 s), no furnace, no Incubation page. FO-25: one Cooking Pot recipe for Cooking Oil (3 + 3 seeds -> 2). FO-26: one mixing recipe (3 pumpkin seeds + 1 bottle, heated), none from `sliceanddice:`. FO-27: the Slice & Dice mixing recipe for Fried Chicken is there; no NCH warning for `cooking_oil`. FO-62: the cooking pot fried-egg (oil + 3 eggs -> 3) and omelet (4 fried eggs -> 4) pages; no furnace page for any egg dish
+@pass FO-23: smoker (5 s) and campfire (30 s), no furnace, no Incubation page. FO-25: one Cooking Pot recipe for Cooking Oil (3 + 3 seeds -> 2). FO-26: one mixing recipe (3 pumpkin seeds + 1 bottle, heated), none from `sliceanddice:`. FO-27: the Slice & Dice mixing recipe for Fried Chicken (`rusticdelight:fried_chicken`; Slice & Dice has no item of that name, meals #71) is there; no NCH warning for `cooking_oil`. FO-62: the cooking pot fried-egg (oil + 3 eggs -> 3) and omelet (4 fried eggs -> 4) pages; no furnace page for any egg dish
 @fails recipe rows SQ-FO-04, SQ-FO-06, SQ-FO-07 (server); JEI: a hidden-recipe list in CD
 @reviewed 2026-12-04
 @from FO-23 FO-25 FO-26 FO-27 FO-62
@@ -190,7 +192,7 @@ do {"screen": "jei_recipes:farmersdelight:fried_egg"}
 shot fried_egg_recipes
 do {"screen": "jei_recipes:rusticdelight:cooking_oil"}
 shot cooking_oil_recipes
-do {"screen": "jei_recipes:sliceanddice:fried_chicken"}
+do {"screen": "jei_recipes:rusticdelight:fried_chicken"}
 shot fried_chicken_recipes
 do {"screen": "jei_recipes:moredelight:omelette"}
 shot omelet_recipes

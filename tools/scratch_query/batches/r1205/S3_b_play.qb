@@ -158,12 +158,11 @@ look both `effects=` values list regeneration and absorption
 > forceload remove 16064 16000 16095 16031
 reject (\[cdevtest\] .*(done=0|error=)|Unknown (item|block|block type|entity)|Incorrect argument for command|Unknown or incomplete command|That position is not loaded|No player was found)
 
-## SQ-FO-26 | Popcorn flavor bonuses: onion +2 hunger, cheese +2 saturation, garlic Speed, void pepper +2 / +0.4; plain none
+## SQ-FO-26 | Popcorn flavor bonuses: onion, cheese, garlic and void pepper each +2 saturation (placeholder), garlic Speed; plain none
 @group A
 @commands `/cdevtest food` on plain popcorn and popcorn with `Flavors` onion, cheese, garlic, garlic + onion, void pepper; then a bot at hunger 10 eats a plain, an onion, a cheese and a void pepper popcorn, the end values read
-@pass FO-47 / FO-57 server half: `food` lines: onion nutrition = plain + 2, void pepper nutrition = plain + 2, garlic and garlic + onion list a speed effect, plain lists `effects=-`; LOOK the eaten values: onion 2 more hunger than plain, cheese 2 more saturation (not above the hunger), void pepper 2 more hunger and 0.4 more saturation than plain
-# 2026-12-04 (S3): flavors.js gives every flavor `saturation: 2` (onion and void pepper too), food.md says onion and
-# void pepper add hunger: owner question; judge against the writeup and record what the reads show.
+@pass FO-47 / FO-57 server half: `food` lines: every flavored nutrition = plain (no hunger bonus), garlic and garlic + onion list a speed effect, plain lists `effects=-`; LOOK the eaten values: onion, cheese and void pepper each the plain hunger and 2 more saturation (not above the hunger). +2 saturation is the placeholder bonus of most flavors until the full flavor integration (owner, 2026-12-10, food-tuning #74)
+# 2026-12-10: ruled (food-tuning #74): +2 saturation for every flavor is the placeholder; food.md says so.
 @fails `Flavors` / `FlavorRecipe` food hook (stack-sensitive food properties), `flavors` definitions
 @jars creativedelight creativecommon
 @code development/creativeDelight/src/main/java/com/SaintAlfonzo/creativedelight/food/Flavors.java development/creativeDelight/src/main/java/com/SaintAlfonzo/creativedelight/food/FlavorRecipe.java development/creativeDelight/src/main/java/com/SaintAlfonzo/creativedelight/food/popcorn
@@ -184,7 +183,7 @@ capture PCN verb=food item=corn_delight:popcorn\*1 food=true nutrition=(\d+)
 expect verb=food item=corn_delight:popcorn\*1 food=true .*effects=-
 expect verb=food .*effects=\S*speed
 > say SQ-FO-26 plain nutrition {PCN}
-look the onion and void pepper `food` lines read nutrition = the plain value + 2 (`SQ-FO-26 plain nutrition N`); cheese and void pepper saturation above plain; if every flavored line equals plain, the bonus is paid at the eat event instead: judge from the eaten values below
+look the onion, cheese and void pepper `food` lines read nutrition = the plain value (`SQ-FO-26 plain nutrition N`) and saturation above plain; if every flavored line equals plain, the bonus is paid at the eat event instead: judge from the eaten values below
 > forceload add 16096 16000 16127 16031
 > pbot spawn fo26 16101 -60 16005 minecraft:overworld survival
 sleep 4
@@ -214,7 +213,7 @@ sleep 4
 sleep 4
 > cdevtest player fo26
 > say SQ-FO-26 above void pepper
-look each `verb=player name=fo26` line's food and sat against the plain one before `above plain`: onion +2 food, cheese +2 sat (sat never above food), void pepper +2 food and +0.4 sat
+look each `verb=player name=fo26` line's food and sat against the plain one before `above plain`: onion, cheese and void pepper each the same food and +2 sat (sat never above food)
 > pbot remove fo26
 > forceload remove 16096 16000 16127 16031
 reject (\[cdevtest\] .*(done=0|error=)|Unknown (item|block|block type|entity)|Incorrect argument for command|Unknown or incomplete command|That position is not loaded|No player was found)

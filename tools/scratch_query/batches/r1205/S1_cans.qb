@@ -151,7 +151,7 @@ reject Unknown or incomplete command|Incorrect argument for command
 ## SQ-CN-12 | Feast cans: a serving of Canned Cheese Pizza and Canned Bell Pepper Medley gives the serving item's food value
 @group A
 @commands `/cdevtest food` on the serving item and the can (values compared by capture); a bot at food 4 eats one serving of each
-@pass CN-11: each can's nutrition and modifier equal its serving item's (vintagedelight:cheese_pizza_slice, rusticdelight:stuffed_bell_pepper_red); food after eating 4 + nutrition (8 and 14 by can_types.json)
+@pass CN-11: each can's nutrition and modifier equal its serving item's (vintagedelight:cheese_pizza_slice, rusticdelight:stuffed_bell_pepper_red); food after eating 4 + nutrition (7 and 14 by can_types.json; the cheese pizza slice is 3 since pizza_values.js, canning #24)
 @fails gen_can_types.py feast section values or the pack's food values for the serving items (food_values.js)
 @code kubejs/generation_scripts/food/can_types.json tools/gen_can_types.py development/creativeDelight/src/main/java/com/SaintAlfonzo/creativedelight/food/CanServings.java
 @reviewed 2026-12-04
@@ -178,7 +178,7 @@ sleep 5
 > item replace entity cn5 hotbar.0 with creativedelight:canned_cheese_pizza
 > pbot inv cn5 select 0
 > pbot eat cn5 main
-waitlog verb=pbot\.useitem bot=cn5 end=finish .*food=8\b 30
+waitlog verb=pbot\.useitem bot=cn5 end=finish .*food=7\b 30
 > pbot hunger cn5 4 0
 > item replace entity cn5 hotbar.0 with creativedelight:canned_bell_pepper_medley
 > pbot inv cn5 select 0

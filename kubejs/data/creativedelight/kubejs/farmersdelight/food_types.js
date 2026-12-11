@@ -192,11 +192,6 @@ if (global.CD) global.CD.genPut('food_types', 'farmersdelight', {
   "canned_ratatouille": [
    "ratatouille"
   ],
-  "canned_rice_roll_medley": [
-   "kelp_roll_slice",
-   "cod_roll",
-   "salmon_roll"
-  ],
   "canned_roast_chicken": [
    "roast_chicken"
   ],

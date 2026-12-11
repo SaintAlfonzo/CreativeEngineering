@@ -73,6 +73,8 @@ public class CreativeElements {
 		ShrapnelEntities.register(modEventBus);
 		MinecraftForge.EVENT_BUS.register(TntShrapnelHandler.class);
 		MinecraftForge.EVENT_BUS.register(com.SaintAlfonzo.creativeelements.itemphysic.BurnBlastDamage.class);
+		// a campfire's cooked output is not burned by that campfire (CampfireCookTickMixin, CampfireItemBurnMixin)
+		MinecraftForge.EVENT_BUS.register(com.SaintAlfonzo.creativeelements.itemphysic.CampfireOutputs.class);
 		BurnBursts.register(ShrapnelSpawner::burst);
 		// Melting (melting/; [melting], mixins MeltingBlockStateMixin, BiomeMeltMixin, VanillaLightMeltMixin,
 		// RareIceLightMeltMixin, EndFireMixin; the Saltable tooltip is melting/SaltableTooltip). Create: Gravity low

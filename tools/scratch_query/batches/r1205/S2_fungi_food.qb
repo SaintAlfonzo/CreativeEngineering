@@ -593,10 +593,10 @@ reject (\[cdevtest\] .*(done=0|error=)|Unknown (item|block|block type|entity)|In
 ## SQ-FF-33 | Furnace fruit; campfire trio; Cooked Arthropod from the campfire and the smoker
 @feature food_families
 @group A
-@commands furnaces with a pear, a persimmon and durian flesh (coal fuel); a smoker with an arthropod; lit campfires take a ghast tentacle, a rotten ham, a turtle egg and an arthropod from a fake player; `cdevtest tickwarp 800`; read the furnaces' Items and the items each campfire popped
-@pass furnaces hold Baked Pear, Dried Persimmon, Baked Durian in the output slot; the smoker holds Cooked Arthropod; the campfires popped Grilled Ghast, Cooked Rotten Ham, Fried Turtle Egg and Cooked Arthropod (FF-01, FF-02)
+@commands furnaces with a pear, a persimmon and durian flesh (coal fuel); a smoker with an arthropod; lit campfires take a rotten ham, a turtle egg and an arthropod from a fake player (the ghast tentacle is out: hostile-delight #9); `cdevtest tickwarp 800`; read the furnaces' Items and the items each campfire popped
+@pass furnaces hold Baked Pear, Dried Persimmon, Baked Durian in the output slot; the smoker holds Cooked Arthropod; the campfires popped Cooked Rotten Ham, Fried Turtle Egg and Cooked Arthropod, and the outputs survive on the lit campfire (FF-01, FF-02; a campfire's own output is not burned: Creative Elements CampfireCookTickMixin, rice-egg-and-sushi #2)
 @fails the family cook calls in `kubejs/data/creativedelight/kubejs/hostiledelight/recipes.js` (`F.meatCook`, `F.eggCook`), `miners_delight/recipes.js`, the fruit cook rows of `fruitsdelight`; `CD.FOOD` campfire times
-@jars creativedelight creativecommon
+@jars creativedelight creativecommon creativeelements
 @sources feature_writeup/food_families.md
 @code kubejs/data/creativedelight/kubejs/hostiledelight/recipes.js kubejs/data/creativedelight/kubejs/miners_delight/recipes.js kubejs/data/creativedelight/kubejs development/creativeCommon/src/main/resources/kubejs_startup/creativecommon/func/neoCraftHelper.js
 @reviewed 2026-12-04
@@ -620,19 +620,15 @@ sleep 1
 > setblock 56302 -60 52004 minecraft:smoker{Items:[{Slot:1b,id:"minecraft:coal",Count:1b}]}
 > item replace block 56302 -60 52004 container.0 with miners_delight:arthropod
 # FF-02 campfires, 5 blocks apart
-> setblock 56290 -60 52014 minecraft:campfire[lit=true]
 > setblock 56295 -60 52014 minecraft:campfire[lit=true]
 > setblock 56300 -60 52014 minecraft:campfire[lit=true]
 > setblock 56305 -60 52014 minecraft:campfire[lit=true]
-> cdevtest use 56290 -60 52014 held=hostiledelight:ghasttentacle face=up stand=56290,-60,52017
 > cdevtest use 56295 -60 52014 held=hostiledelight:rottenham face=up stand=56295,-60,52017
 > cdevtest use 56300 -60 52014 held=minecraft:turtle_egg face=up stand=56300,-60,52017
 > cdevtest use 56305 -60 52014 held=miners_delight:arthropod face=up stand=56305,-60,52017
-> data get block 56290 -60 52014 Items
 > data get block 56295 -60 52014 Items
 > data get block 56300 -60 52014 Items
 > data get block 56305 -60 52014 Items
-expect 56290, -60, 52014 has the following block data: \[\{Slot: 0b?, id: "hostiledelight:ghasttentacle"
 expect 56295, -60, 52014 has the following block data: \[\{Slot: 0b?, id: "hostiledelight:rottenham"
 expect 56300, -60, 52014 has the following block data: \[\{Slot: 0b?, id: "minecraft:turtle_egg"
 expect 56305, -60, 52014 has the following block data: \[\{Slot: 0b?, id: "miners_delight:arthropod"
@@ -646,23 +642,21 @@ expect 56290, -60, 52004 has the following block data: .*Slot: 2b?, id: "fruitsd
 expect 56294, -60, 52004 has the following block data: .*Slot: 2b?, id: "fruitsdelight:dried_persimmon"
 expect 56298, -60, 52004 has the following block data: .*Slot: 2b?, id: "fruitsdelight:baked_durian"
 expect 56302, -60, 52004 has the following block data: .*Slot: 2b?, id: "miners_delight:cooked_arthropod"
-> cdevtest items 56290 -60 52014 2
 > cdevtest items 56295 -60 52014 2
 > cdevtest items 56300 -60 52014 2
 > cdevtest items 56305 -60 52014 2
-expect verb=items items=\S*hostiledelight:grilledghast:1\b
 expect verb=items items=\S*hostiledelight:cookedrottenham:1\b
 expect verb=items items=\S*hostiledelight:friedturtleegg:1\b
 expect verb=items items=\S*miners_delight:cooked_arthropod:1\b
 > fill 56288 -60 52000 56319 -60 52031 minecraft:air
 reject (\[cdevtest\] .*(done=0|error=)|Unknown (item|block|block type|entity)|Incorrect argument for command|Unknown or incomplete command|That position is not loaded)
 
-## SQ-FF-34 | A sea pickle on a cutting board with a knife gives Prepared Sea Pickle; no ppicklerecp error
+## SQ-FF-34 | A sea pickle on a cutting board with a knife gives Oceanic Delight's Sea Pickle Slices; no Prepared Sea Pickle recipe; no ppicklerecp error
 @feature food_families
 @group A
-@commands `cdevtest makes hostiledelight:preparedseapickle`; a fake player puts a sea pickle on a cutting board, then cuts it with an iron knife; `cdevtest items`; boot log
-@pass `makes` lists a `farmersdelight:cutting` recipe for it; the cut pops `hostiledelight:preparedseapickle`; no ERROR line naming `ppicklerecp` (FF-04)
-@fails the `veggie/raw_cut` board rule for Hostile's Prepared Sea Pickle (`kubejs/data/creativedelight/kubejs/hostiledelight/food_types.js`, family board generator); `R.remove({ id: 'hostiledelight:ppicklerecp' })` in `hostiledelight/recipes.js`
+@commands `cdevtest makes hostiledelight:preparedseapickle` and `oceanic_delight:sea_pickle_slices`; a fake player puts a sea pickle on a cutting board, then cuts it with an iron knife; `cdevtest items`; boot log
+@pass `makes` lists no recipe for the Prepared Sea Pickle (a removed item, dishes/pickles-and-ferments #12) and a `farmersdelight:cutting` recipe for the slices; the cut pops `oceanic_delight:sea_pickle_slices`; no ERROR line naming `ppicklerecp` (FF-04; owner, 2026-12-10, ocean-foods #3: Oceanic Delight's slices replace it)
+@fails Oceanic Delight's `sea_pickle_slices` cutting recipe removed by a pack script; the Prepared Sea Pickle removal (`hostiledelight/recipes.js`, startup `hostile_items.js`); `R.remove({ id: 'hostiledelight:ppicklerecp' })` in `hostiledelight/recipes.js`
 @jars creativedelight creativecommon
 @sources feature_writeup/food_families.md
 @code kubejs/data/creativedelight/kubejs/hostiledelight
@@ -673,13 +667,15 @@ bootreject (ERROR|Error|error).*ppicklerecp
 > forceload add 56320 52000 56351 52031
 sleep 1
 > cdevtest makes hostiledelight:preparedseapickle
-expect verb=makes id=\S+ result=hostiledelight:preparedseapickle\*\d+ serializer=farmersdelight:cutting
+expect verb=makes item=hostiledelight:preparedseapickle n=0
+> cdevtest makes oceanic_delight:sea_pickle_slices
+expect verb=makes id=\S+ result=oceanic_delight:sea_pickle_slices\*\d+ serializer=farmersdelight:cutting
 > setblock 56324 -60 52006 farmersdelight:cutting_board
 > cdevtest use 56324 -60 52006 held=minecraft:sea_pickle face=up stand=56324,-60,52009
 > cdevtest use 56324 -60 52006 held=farmersdelight:iron_knife face=up stand=56324,-60,52009
 sleep 1
 > cdevtest items 56324 -60 52006 2
-expect verb=items items=\S*hostiledelight:preparedseapickle:\d+
+expect verb=items items=\S*oceanic_delight:sea_pickle_slices:\d+
 > setblock 56324 -60 52006 minecraft:air
 reject (\[cdevtest\] .*(done=0|error=)|Unknown (item|block|block type|entity)|Incorrect argument for command|Unknown or incomplete command|That position is not loaded)
 

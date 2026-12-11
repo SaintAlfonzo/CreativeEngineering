@@ -18,6 +18,7 @@ import net.minecraft.client.resources.model.ModelManager;
 import net.minecraft.core.Direction;
 import net.minecraft.nbt.CompoundTag;
 import net.minecraft.resources.ResourceLocation;
+import net.minecraft.server.packs.resources.ResourceManager;
 import net.minecraft.util.RandomSource;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.level.block.state.BlockState;
@@ -94,8 +95,15 @@ public final class FlavoredItemModel implements BakedModel {
 	@SubscribeEvent
 	public static void onRegisterModels(ModelEvent.RegisterAdditional event) {
 		event.register(SALT_OVERLAY);
+		// Only flavors that ship an overlay model: registering one with no file logs "Unable to load model" (seasoning
+		// #32, #35, SQ-MIN-05); a flavor without one draws no overlay, as resolve() already does.
+		ResourceManager resources = Minecraft.getInstance().getResourceManager();
 		for (ResourceLocation id : Flavors.ids()) {
-			event.register(overlayModel(id));
+			ResourceLocation model = overlayModel(id);
+			ResourceLocation file = new ResourceLocation(model.getNamespace(), "models/" + model.getPath() + ".json");
+			if (resources.getResource(file).isPresent()) {
+				event.register(model);
+			}
 		}
 	}
 

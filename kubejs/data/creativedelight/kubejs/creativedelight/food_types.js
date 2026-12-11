@@ -318,8 +318,6 @@ if (global.CD) global.CD.genPut('food_types', 'creativedelight', {
    "canned_raw_rabbit",
    "canned_raw_salmon",
    "canned_red_soup",
-   "canned_rice_roll_medley",
-   "canned_rice_roll_royale",
    "canned_roast_chicken",
    "canned_roasted_adzuki_beans",
    "canned_roasted_bell_pepper",

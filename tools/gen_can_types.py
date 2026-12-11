@@ -53,6 +53,7 @@ OUT = GEN / 'can_types.json'
 SERVINGS = GEN / 'can_servings.json'
 TYPES = GEN / 'food_types.json'
 COMFORT_NOURISHMENT = GEN / 'comfort_nourishment.json'
+PIZZA_VALUES = INSTANCE / 'development/creativeDelight/src/main/resources/kubejs_startup/creativedelight/pizza_values.js'
 SPRITES = INSTANCE / 'development/creativeDelight/src/main/resources/assets/creativeengineering/textures/item'
 
 BEGIN = '// ===== BEGIN GENERATED CANS (tools/gen_can_types.py, do not edit) ====='
@@ -415,8 +416,6 @@ EXPLICIT = [
 	 dict(input=['grilled_shulker_block'])),
 	('feast', 'canned_steamed_dragon_egg', 'Canned Steamed Dragon Egg', ['steamed_dragon_egg'], False,
 	 dict(input=['steamed_dragon_egg_block'])),
-	('feast', 'canned_rice_roll_medley', 'Canned Rice Roll Medley', ['kelp_roll_slice', 'cod_roll', 'salmon_roll'], False,
-	 dict(input=['rice_medley'])),
 	('feast', 'canned_fake_meatloaf', 'Canned Fake Meatloaf', ['plate_of_fake_meatloaf'], False, dict(input=['fake_meatloaf'])),
 	('feast', 'canned_glazed_arachnid_limbs', 'Canned Glazed Arachnid Limbs', ['plate_of_glazed_arachnid_limbs'], False,
 	 dict(input=['glazed_arachnid_limbs'])),
@@ -424,6 +423,8 @@ EXPLICIT = [
 	('feast', 'canned_guardian_soup', 'Canned Guardian Soup', ['bowl_of_guardian_soup'], False, dict(input=['guardian_soup'])),
 	# No Legendary or Mythical Roll Medley can: no Roll Delight roll, slice or medley is canned (owner ruling, TODO
 	# largecontent/mod-additions #39, roll_delight.md ROLL-27); the two shipped 1.2.02 ids are in CD swaps/removed.json.
+	# Sushi is never canned (owner ruling, canning #26; can_parity.md): Canned Rice Roll Medley (Farmer's Delight
+	# rice roll medley) and Canned Rice Roll Royale (Rustic Delight) are gone, their ids in CD swaps/removed.json.
 	('feast', 'canned_bell_pepper_medley', 'Canned Bell Pepper Medley',
 	 ['stuffed_bell_pepper_red', 'stuffed_bell_pepper_green', 'stuffed_bell_pepper_yellow'], False, dict(input=['bell_pepper_medley'])),
 	('feast', 'canned_pale_bell_pepper_medley', 'Canned Pale Bell Pepper Medley',
@@ -432,8 +433,6 @@ EXPLICIT = [
 	('feast', 'canned_dark_bell_pepper_medley', 'Canned Dark Bell Pepper Medley',
 	 ['stuffed_bell_pepper_black', 'stuffed_bell_pepper_blue', 'stuffed_bell_pepper_purple'], False,
 	 dict(input=['dark_bell_pepper_medley'])),
-	('feast', 'canned_rice_roll_royale', 'Canned Rice Roll Royale',
-	 ['calamari_roll', 'cherry_blossom_roll', 'bell_pepper_roll_red', 'kelp_roll_slice'], False, dict(input=['rice_roll_royale'])),
 	('feast', 'canned_lasagna', 'Canned Lasagna', ['lasagna_slice'], False, dict(input=['lasagna_pan'])),
 	('feast', 'canned_stuffed_bell_peppers', 'Canned Stuffed Bell Peppers', ['stuffed_bellpepper'], False,
 	 dict(input=['stuffed_bellpeppers_block'])),
@@ -604,6 +603,21 @@ def apply_comfort_nourishment(foods, keymap):
 		else:
 			fx = [e for e in fx if e['effect'] != nourishment]
 		f['effects'] = fx
+
+
+def apply_pizza_values(foods, keymap):
+	"""Give every pizza slice the value Creative Delight's pizza_values.js sets at startup (absolute nutrition and
+    saturation modifier), so feast pizza cans match their slice without a fresh /dumpfood (canning #24)."""
+	if not PIZZA_VALUES.exists():
+		return
+	rows = re.findall(r"\[\s*'([a-z0-9_]+)'\s*,\s*([0-9.]+)\s*,\s*([0-9.]+)\s*\]", PIZZA_VALUES.read_text(encoding='utf-8'))
+	for key, n, mod in rows:
+		fid = keymap.get(key)
+		if fid and fid in foods:
+			f = foods[fid]
+			f['nutrition'] = int(n)
+			f['saturation'] = round(int(n) * float(mod) * 2, 4)
+			f['saturationModifier'] = float(mod)
 
 
 def build(foods, names, keymap_all, keymap_base, types):
@@ -849,6 +863,7 @@ def main():
 	types_json = load_json(TYPES)
 	types = types_json['types']
 	apply_comfort_nourishment(foods, keymap_base)
+	apply_pizza_values(foods, keymap_base)
 
 	cans, problems = build(foods, names, keymap_base, keymap_base, types)
 	if WAITING:

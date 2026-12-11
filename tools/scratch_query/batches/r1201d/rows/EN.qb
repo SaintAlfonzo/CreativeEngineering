@@ -109,7 +109,12 @@ count \[cbetest\] PASS dragon dragon (knife|machete): \+2 meat, \+1 tooth per ki
 > cdevtest makes ends_delight:dragon_tooth_knife
 > cdevtest rdetail endersdelight:cooking/
 > cdevtest rdetail creativedelight:farmersdelightcooking/steak_fries
-> cdevtest recipes _cooked_manual_only
+# one search per meal: `recipes _cooked_manual_only` lists only 80 of the pack's 119 (r1210u, creative-delight-members #7)
+> cdevtest recipes chorus_stew_cooked_manual_only
+> cdevtest recipes ender_paella_cooked_manual_only
+> cdevtest recipes endermite_stew_cooked_manual_only
+> cdevtest recipes stuffed_shulker_cooked_manual_only
+> cdevtest recipes steak_fries_cooked_manual_only
 > cdevtest rdetail creativedelight:shapeless/chorus_fruit_from_crate
 > cdevtest recipes crushed_voidpepper
 waitlog verb=recipes text=crushed_voidpepper 60

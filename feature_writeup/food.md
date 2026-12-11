@@ -586,6 +586,10 @@ Salted items keep Salt's own "Salted: +N nutrition" tooltip, so the page adds no
 - **JEI:** each seasoning recipe is a page on the Seasoning tab (3.11): food | seasoning item(s) -> seasoned food,
   food and result cycling together.
 
+**Current values (placeholder, owner 2026-12-10, `food-tuning #74`):** every flavor gives +2 saturation points and no
+nutrition or healing (flavors.js, owner R3, R20); effects (garlic Speed) and kinds stay. The +2 stands in for most
+flavors until the full flavor integration sets their real bonuses. The first test set below is history.
+
 Test set on popcorn only (2026-10-26: no family yet, popcorn by `add`; first values, not tuned): Cheese (any cheese
 wedge) +2 saturation; Onion (any onion) +2 nutrition; Garlic Speed I 10 s; Void Pepper (Ender's Delight's Crushed Void
 Pepper) +2 nutrition and +0.4 saturation, which is Salt's bonus (`SaltingNutrition` 2, modifier 0.1 x 2 x 2 hunger);
@@ -1010,8 +1014,8 @@ FO-14 to FO-22 cans ran as SQ-OF-00 to -03 (PASS 2026-10-22); FO-23 to FO-27 fri
 - [ ] **FO-04 canned source:** hold a Cooked Porkchop, `/kubejs hand` -> `creativedelight:food_type/cooked/meat` and
   `creativedelight:canned_source`. A Carrot also has `canned_source` (its generated raw veggie can, accepted 2026-11-03).
 - [ ] **FO-05 new keys:** hold Neapolitan Strawberries (a food whose key is new) -> `creativedelight:food_type/raw/fruit`.
-- [ ] **FO-06 JEI:** search `$creativedelight:food_type/meal/feast` -> the 10 feast servings;
-  `$creativedelight:food_type/meal` -> 75 items.
+- [ ] **FO-06 JEI:** search `$food_type/meal/feast` -> the 10 feast servings;
+  `$food_type/meal` -> 75 items (JEI's tag search matches the tag path, not `creativedelight:`).
 - [ ] **FO-07 startup validation:** `logs/kubejs/startup.log` has no new `[item_dict] Missing/invalid` lines for the
   food block (the pre-existing `catfish_slice`, `jei_bucket_*`, `tmted_*`, `rs_*` lines are old).
 - [ ] **FO-08 round trip:** `/dumpfood`, then `python3 tools/food_catalog.py --check` exits 0 and
@@ -1088,17 +1092,19 @@ Cooking oil and fried eggs (3.7), after a restart:
   (`/fdtest sol`).
 - [ ] **FO-45 Seasoning crafts:** (load and recipe ids: scratch SQ-SN-00, 01) Popcorn + any Cheese Wedge, Popcorn +
   Onion, Popcorn + Garlic, Popcorn + Garlic + Onion each craft one seasoned popcorn. The tooltip under the name reads
-  "Cheese: +2 saturation", "Onion: +2 nutrition", "Garlic: Speed (0:10)" (both onion and garlic lines on the last).
+  "Cheese: +2 saturation", "Onion: +2 saturation", "Garlic: +2 saturation" and "Speed (0:10)" (both onion and garlic
+  lines on the last; +2 saturation is the placeholder bonus of every flavor, `food-tuning #74`).
   Popcorn + Salt still salts it. JEI: U on Garlic shows two Seasoning pages (garlic, garlic + onion).
 - [ ] **FO-46 Combine rules:** Garlic Popcorn + Onion and Onion Popcorn + Garlic both give popcorn that stacks with the
   Garlic + Onion craft's. Garlic Popcorn + Garlic, Cheese Popcorn + Onion, Cheese Popcorn + Garlic and Onion Popcorn +
   Cheese give no result.
 - [ ] **FO-47 Bonus on eating** (survival, `/effect clear`, hunger at about 10: `/effect give @s hunger 30 100`, then
-  clear): AppleSkin's numbers before and after eating each: onion popcorn gives 2 more hunger than plain popcorn, cheese
-  popcorn 2 more saturation (never above the hunger bar), garlic popcorn gives Speed I for 10 s, garlic + onion popcorn
+  clear): AppleSkin's numbers before and after eating each: onion and cheese popcorn each give 2 more saturation than plain
+  popcorn (never above the hunger bar; the placeholder +2, no extra hunger), garlic popcorn gives Speed I for 10 s, garlic + onion popcorn
   both. Plain popcorn gives none of these.
-- [ ] **FO-49 AppleSkin:** hover plain popcorn, then onion popcorn: the onion one's hunger bar is 2 drumsticks longer; cheese
-  popcorn's saturation icon is 2 points longer; hold onion popcorn: HUD overlay previews the extra hunger. Eating it
+- [ ] **FO-49 AppleSkin:** hover plain popcorn, then onion popcorn: the same hunger bar, saturation 2 points longer (the
+  placeholder +2, `food-tuning #74`); cheese popcorn's saturation icon is 2 points longer; hold onion popcorn: HUD overlay
+  previews the extra saturation. Eating it
   fills by the amount shown. Plain popcorn unchanged.
 - [ ] **FO-48 Stacking:** 2 Garlic + Onion popcorns made in different orders stack in one slot; seasoned and plain
   popcorn don't. `logs/latest.log` has no `Seasonings` error.
@@ -1123,7 +1129,7 @@ Cooking oil and fried eggs (3.7), after a restart:
   Sugar page. Popcorn + Sugar still gives Caramel Popcorn.
 - [ ] **FO-54 AppleSkin with salt:** (restart, Creative Common with this change) hover plain popcorn, salted popcorn, onion
   popcorn and salted onion popcorn. Salted shows Salt's extra hunger and saturation; salted onion shows that plus 2
-  hunger, and its saturation is salted popcorn's plus nothing (onion adds hunger only); salted cheese popcorn shows
+  saturation (the placeholder +2); salted cheese popcorn shows
   salted popcorn's saturation plus 2. Eat each at about 10 hunger: the bars fill by what was shown.
 - [ ] **FO-55 Seasoned icons:** (restart; `salt-client.toml` overlay off) popcorn with Cheese, Onion, Garlic each shows
   the salt-shaped sparkle in yellow, tan, pale pink; salted popcorn shows Salt's white one as before; in the hotbar,

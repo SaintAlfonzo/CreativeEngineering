@@ -116,15 +116,15 @@ expect verb=entities n=([3-9]|\d{2,}) by_type=
 > kill @e[type=minecraft:item,x=11209,y=-60,z=11041,distance=..10]
 reject (\[cdevtest\] .*(done=0|error=)|Unknown or incomplete command|Incorrect argument for command)
 
-## SQ-HTD-05 | Ghasts: 10 kills without looting drop tears 0-1, gunpowder 0-2, tentacles 0-2 each
+## SQ-HTD-05 | Ghasts: 10 kills without looting drop tears 1-2 and gunpowder 1-2 each (Hostile's rates), no tentacle
 @family server/jarsets/food
 @feature hostile_delight
 @group A
 @commands `/cdevtest kill` 10 ghasts with an empty hand, drops summed
-@pass HTD-04: 1 to 20 Ghast Tentacles, at most 10 tears, at most 20 gunpowder, no other Hostile item
-@fails the vanilla ghast table override (hostile_delight.md 2.6 names kubejs/data/minecraft/loot_tables/entities/ghast.json, not found in the tree 2026-12-04) or the tentacle loot modifier (hostile_delight.md 2.6, D4)
+@pass HTD-04: no Ghast Tentacle and no other Hostile item; 10 to 20 tears and 10 to 20 gunpowder (Hostile's table; owner, 2026-12-10, hostile-delight #9: tear rate kept, tentacles and their foods dropped)
+@fails the tentacle removal (Creative Loot rule `L.remove` in kubejs/data/creativedelight/kubejs/hostiledelight/loot.js) or Hostile Delight's ghast table (tears, gunpowder)
 @sources feature_writeup/hostile_delight.md
-@code kubejs/data/creativeloot/kubejs/loot
+@code kubejs/data/creativedelight/kubejs/hostiledelight/loot.js kubejs/data/creativeloot/kubejs/loot
 @reviewed 2026-12-04
 @from HTD-04
 pace 0.5
@@ -133,10 +133,9 @@ sleep 1
 > fill 11200 -61 11064 11231 -50 11095 minecraft:air
 > fill 11200 -61 11064 11231 -61 11095 minecraft:stone
 > cdevtest kill 11215 -58 11080 minecraft:ghast n=10 held=none
-expect verb=kill drops=\S*hostiledelight:ghasttentacle:([1-9]|1\d|20)\b
-reject verb=kill drops=\S*minecraft:ghast_tear:(1[1-9]|[2-9]\d)\b
-reject verb=kill drops=\S*minecraft:gunpowder:(2[1-9]|[3-9]\d)\b
-reject verb=kill drops=\S*hostiledelight:(?!ghasttentacle:)
+expect verb=kill drops=\S*minecraft:ghast_tear:(1\d|20)\b
+expect verb=kill drops=\S*minecraft:gunpowder:(1\d|20)\b
+reject verb=kill drops=\S*hostiledelight:
 reject (\[cdevtest\] .*(done=0|error=)|Unknown or incomplete command|Incorrect argument for command)
 
 ## SQ-PB-01 | Potions: a lingering potion leaves a glass bottle in the crafting grid

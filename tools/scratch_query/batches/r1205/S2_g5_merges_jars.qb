@@ -367,8 +367,8 @@ reject (\[cdevtest\] .*(done=0|error=)|Unknown (item|block|block type|entity)|In
 
 ## SQ-MJ-06 | Every cookie of the cookies family fills an empty jar to 12; a 13th stays in the hand
 @group A
-@commands one `supplementaries:jar` per cookie (26, the `cookies` list of jar_tags.js); `/cdevtest use` 13 times each
-@pass MJ-05: 312 clicks leave an empty hand (12 per cookie), 26 leave the cookie in the hand (the 13th of each)
+@commands one `supplementaries:jar` per cookie (25, the `cookies` list of jar_tags.js; Swelling Cookie out with the ghast line, hostile-delight #9); `/cdevtest use` 13 times each
+@pass MJ-05: 300 clicks leave an empty hand (12 per cookie), 25 leave the cookie in the hand (the 13th of each)
 @fails a cookie missing from `#creativedelight:jar_family/cookies` / `#supplementaries:cookies` (jar_tags.js, an item_dict key); Supplementaries `[functional.jar]` capacity or jar_cookies
 @code kubejs/data/creativedelight/kubejs/creativedelight/jar_tags.js development/creativeCompat/src/main/java/com/SaintAlfonzo/creativecompat/mixin/SupplementariesJarTileMixin.java
 @jars creativecompat creativedelight
@@ -482,11 +482,6 @@ end
 repeat 13
 > cdevtest use 58206 -60 52008 held=hostiledelight:blazecookie face=up
 end
-# hostiledelight:ghastcookie
-> setblock 58208 -60 52008 supplementaries:jar
-repeat 13
-> cdevtest use 58208 -60 52008 held=hostiledelight:ghastcookie face=up
-end
 # hostiledelight:guardiancookie
 > setblock 58210 -60 52008 supplementaries:jar
 repeat 13
@@ -513,8 +508,8 @@ repeat 13
 > cdevtest use 58218 -60 52008 held=hostiledelight:pearlcookie face=up
 end
 pace 0.5
-count verb=use main=empty off=empty state="?supplementaries:jar >= 312
-count verb=use main=(?!empty)\S+\*1 off=empty state="?supplementaries:jar == 26
+count verb=use main=empty off=empty state="?supplementaries:jar >= 300
+count verb=use main=(?!empty)\S+\*1 off=empty state="?supplementaries:jar == 25
 reject (\[cdevtest\] .*(done=0|error=)|Unknown (item|block|block type|entity)|Incorrect argument for command|Unknown or incomplete command|That position is not loaded|No player was found|No entity was found)
 look a cookie that never leaves an empty hand is not jarable: name it from the use lines (its 13 lines all keep the cookie)
 
@@ -691,12 +686,12 @@ waitlog verb=player name=cp06 .*effects=\S*minecraft:hunger 10
 > data get entity cp06 Inventory[{Slot:1b}].tag.CanServings
 > pbot remove cp06
 reject (\[cdevtest\] .*(done=0|error=)|Unknown (item|block|block type|entity)|Incorrect argument for command|Unknown or incomplete command|That position is not loaded|No player was found|No entity was found)
-look the first CanServings read is one below the stack's starting count (4 for the pufferfish can; no tag = full); effect amplifiers as one serving (poison and hunger not doubled)
+look the first CanServings read is one below the stack's starting count (4 for the pufferfish can; no tag = full); effect amplifiers are Canned Goods' own: Poison II and Hunger III (amplifiers 1 and 2), stronger than a raw pufferfish's on purpose (owner, 2026-12-10, canning #25)
 
-## SQ-LGM-15 | Hearty Lunch gives Regeneration 5 s and Nourishment 3 min
+## SQ-LGM-15 | Hearty Lunch gives Regeneration 5 s and Nourishment 4 min
 @group A
 @commands `/cdevtest food largemeals:hearty_lunch`; a fresh bot eats one; `/cdevtest player`
-@pass LGM-15: the food line lists minecraft:regeneration for 100 ticks and farmersdelight:nourishment for 3600; the bot has both after eating
+@pass LGM-15: the food line lists minecraft:regeneration for 100 ticks and farmersdelight:nourishment for 4800 (owner, 2026-12-10, meal-rules-and-feasts #1); the bot has both after eating
 @fails Large Meals member food properties (member `largemeals`), the pack's food overrides
 @code development/creativeDelight/members
 @jars creativedelight
@@ -713,7 +708,7 @@ sleep 2
 > fill 58288 -61 52000 58319 -61 52031 minecraft:grass_block
 > cdevtest food largemeals:hearty_lunch
 expect verb=food item=largemeals:hearty_lunch\S* food=true .*effects=\S*minecraft:regeneration:\d+:100:
-expect verb=food item=largemeals:hearty_lunch\S* food=true .*effects=\S*farmersdelight:nourishment:\d+:3600:
+expect verb=food item=largemeals:hearty_lunch\S* food=true .*effects=\S*farmersdelight:nourishment:\d+:4800:
 > pbot spawn lgm15 58294.5 -60 52006.5 minecraft:overworld survival
 sleep 5
 > clear lgm15
@@ -725,7 +720,7 @@ sleep 5
 waitlog verb=pbot\.useitem bot=lgm15 end=finish 30
 > cdevtest player lgm15
 expect verb=player name=lgm15 .*effects=\S*minecraft:regeneration
-expect verb=player name=lgm15 .*effects=\S*farmersdelight:nourishment:\d+:3[0-6]\d\d
+expect verb=player name=lgm15 .*effects=\S*farmersdelight:nourishment:\d+:4[0-8]\d\d
 > pbot remove lgm15
 reject (\[cdevtest\] .*(done=0|error=)|Unknown (item|block|block type|entity)|Incorrect argument for command|Unknown or incomplete command|That position is not loaded|No player was found|No entity was found)
 look the Spice of Life complexity half of LGM-15 is gone with the diversity system (Raspberry Pie, hearty_lunch 2.95): owner question in the S2 report

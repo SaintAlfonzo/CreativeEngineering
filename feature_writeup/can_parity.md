@@ -580,6 +580,11 @@ Sweet Berry Pie is Farmer's Delight's cheesecake, renamed. Source mods of the sl
 Placeholder goal: one placed feast block + can -> 6 servings worth the feast's serving (a placed feast gives 4). The
 three stuffed hoglin plates share one Hoglin Feast can (block nethersdelight:stuffed_hoglin, valued as the ham plate).
 
+**Sushi is never canned** (owner, 2026-12-10, TODO canning #26): no rice roll, maki, kelp, cod, salmon, calamari or
+cherry blossom roll, nor a sushi feast (Farmer's Delight Rice Roll Medley, Rustic Delight Rice Roll Royale), gets a
+can. Canned Rice Roll Medley and Canned Rice Roll Royale were removed (ids in Creative Delight's swap list
+`removed`); Roll Delight rolls were already excluded (ROLL-27).
+
 | Want | Item | Can | Input (basic / +additive) | Alt input (sliced) | Impl | Texture | Recipe | Food audit | Effects | Food h/s | Craft sum h/s | Canned h/s | In -> out | Out vs target |
 |---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
 | x | Caramel Popcorn `corn_delight:caramel_popcorn` | Canned Caramel Popcorn | 1 (placed feast block) | - | x | / | x | x | none | 5 / 6 | 20 / 24 | 30 / 36 | 150% / 150% | 100% / 100% |
@@ -1078,6 +1083,7 @@ The rest of the sweet type (candy, chocolate, waffles, rolls, muffins, marshmall
 ### 2.25 Handheld <a id="handheld"></a>
 
 The handheld type (sandwiches, burgers, rolls, skewers, stuffed peppers). Added 2026-10-20, all undecided.
+Sushi rolls stay uncanned: see the sushi rule in [2.14](#feast).
 
 | Want | Item | Can | Input (basic / +additive) | Alt input (sliced) | Impl | Texture | Recipe | Food audit | Effects | Food h/s | Craft sum h/s | Canned h/s | In -> out | Out vs target |
 |---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
@@ -1833,7 +1839,8 @@ at Canned Goods' beetroot can any more (it was the fallback until 2026-10-21).
   JEI shows no recipe making a partly full can. 4 Cantaloupe Slices -> Canned Cantaloupe; a Cantaloupe Slice eats as
   3 hunger with no Resistance. Pumpkin: 3 slices + sugar -> Canned Pumpkin (3 servings).
 - [ ] **CP-10 hazard cans:** craft Canned Pufferfishs (8 pufferfish) and eat a serving -> hunger, poison and nausea from
-  Canned Goods; one Canned Tough Jerky serving -> hunger. Effects apply once per serving, not twice.
+  Canned Goods; one Canned Tough Jerky serving -> hunger. Effects apply once per serving. The pufferfish can keeps
+  Canned Goods' Poison II and Hunger III (stronger than a raw pufferfish's Poison I, Hunger II; owner, 2026-12-10).
 - [x] **CP-11 pie filling:** 4 Apple Pie Slices -> Canned Apple Pie Filling; filling + Pie Crust -> Apple Pie. 4 Durian
   Pies -> Canned Durian Pie Filling (no pie recipe). *2026-12-04 scratch server PASSED (r1204, SQ-W2D-11).*
 - [x] **CP-12 feast:** a placed-feast item (Roast Chicken block item) + can -> Canned Roast Chicken (6 servings);

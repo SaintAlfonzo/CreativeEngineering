@@ -248,19 +248,18 @@ waitlog 11166, -59, 11166 has the following block data: .*farmersrespite:black_t
 waitlog \] S1RSP RSP16BREWED$ 20
 reject Unknown or incomplete command|Incorrect argument for command
 
-## SQ-RSP-23 | Spout and Item Drain: every new drink fluid fills and drains; Water Cup and Copper Cup + 250 mB water
+## SQ-RSP-23 | Spout and Item Drain: every new drink fluid fills and drains; no cup recipe (Miner's Delight cups are not ported)
 @family server/data/food
 @group A
-@commands `/cdevtest recipes createfilling` and `createemptying` (ids and results); `rdetail` on the water cup pair
-@pass RSP-07: no `Error parsing recipe creativedelight:createfilling/` or `createemptying/` in the KubeJS log; a filling recipe gives a water cup and an emptying recipe gives a copper cup back; LOOK every new drink fluid of farmers_respite.md K9 has a filling and an emptying line
+@commands `/cdevtest recipes createfilling` and `createemptying` (ids and results)
+@pass RSP-07: no `Error parsing recipe creativedelight:createfilling/` or `createemptying/` in the KubeJS log; no recipe names a water cup or a copper cup (every Miner's Delight cup is out, TODO dishes/meals #53; drinks #24); LOOK every new drink fluid of farmers_respite.md K9 has a filling and an emptying line
 @fails NCH `createBottle` (filling + emptying) called in kettle.js and miners_delight/recipes.js
 @code kubejs/data/creativedelight/kubejs/farmersrespite/kettle.js development/creativeCommon/src/main/resources/kubejs_startup/creativecommon/func/neoCraftHelper.js
 @reviewed 2026-12-04
 @from RSP-07
 kjsreject Error parsing recipe creativedelight:create(filling|emptying)/
 > cdevtest recipes creativedelight:createfilling max=500
-expect verb=recipes id=\S*createfilling\S* result=[a-z_]+:water_cup\*1
 > cdevtest recipes creativedelight:createemptying max=500
-expect verb=recipes id=\S*createemptying\S* result=[a-z_]+:copper_cup\*1
+reject verb=recipes id=\S* result=[a-z_]+:(water|copper)_cup\*
 look RSP-07: each drink fluid of farmers_respite.md K9 (fluids.js) shows one createfilling and one createemptying line
 reject (\[cdevtest\] .*(done=0|error=)|Unknown or incomplete command|Incorrect argument for command)

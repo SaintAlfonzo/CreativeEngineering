@@ -80,9 +80,9 @@ ServerEvents.recipes(e => {
 			['cherry_cookie', i.cherry],                     // abnormals_delight, Vinery's cherry
 			['bat_cookie', i.smoked_bat_wing],               // Miner's Delight
 			// Maple Cookie (Abnormals Delight's): rusticdelight/recipes.js, syrup + honey (creativedelight/members #16)
-			['blazecookie', i.blaze_rod], ['ghastcookie', i.ghasttentacle], ['guardiancookie', i.guardianfillet],
+			['blazecookie', i.blaze_rod], ['guardiancookie', i.guardianfillet],   // no ghastcookie: ghast line out (hostile-delight #9)
 			['magicbuttercookie', i.magicalbutter], ['magmacookie', i.magma_cream], ['mitecookie', i.rawendermite],
-			['pearlcookie', i.ender_pearl],                  // Hostile Delight's seven
+			['pearlcookie', i.ender_pearl],                  // Hostile Delight's six
 			// Create Confectionery's Gingerbread Man (was pressed from gingerdough); Gingerbread itself is a bread (below)
 			['gingerbread_man', i.gingerdough, i.any_sweetener],
 

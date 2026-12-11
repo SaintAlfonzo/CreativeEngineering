@@ -106,7 +106,8 @@ ServerEvents.recipes(e => {
 		// Tactical Fishing writes a catch recipe for every bucket item. No salt bucket (removed) and no powdered sugar
 		// bucket catch.
 		R.remove({ id: 'tactical_fishing:fishing_vintagedelight_salt_bucket' }, e)
-		R.remove({ id: 'tactical_fishing:fishing_creativeengineering_powdered_sugar_bucket' }, e)
+		// The catch id follows the bucket's id (its namespace moved to creativedelight; sweeteners-and-syrups #1)
+		R.remove({ id: 'tactical_fishing:fishing_' + String(i.powdered_sugar_bucket).replace(':', '_') }, e)
 
 		//######################### Salted fish #########################
 		// Salted cod and salmon are out (vintageport #11, removed_items.js); Surstromming stays. The Salt's Salted

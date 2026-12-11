@@ -78,10 +78,10 @@ reject (\[cdevtest\] .*(done=0|error=)|Unknown (item|block|block type|entity)|In
 @@code development/creativeDelight/src/main/java/com/SaintAlfonzo/creativedelight/oven kubejs/data/creativedelight/kubejs/creativedelight/baking.js
 @@prep toml creativedelight-common.toml cooking ovenIngredientCounts true
 @@table
-## SQ-OV-02 | counts on: apple pie is 4 slots and takes exactly 1/2/1/1; 1 apple does not start; honey bottles come back (OV-18)
+## SQ-OV-02 | counts on: apple pie is 4 slots and takes exactly 1/3/1/1; 1 apple does not start; honey bottles come back (OV-18)
 @group A
-@commands boot with `[cooking] ovenIngredientCounts = true`; `rdetail creativedelight:baking/apple_pie`; three ovens over lit campfires: crust + 1 apple + sugar + sugar; crust x2 + apple x3 + sugar x2 + sugar x2; honey cake rdetail and a bake with its ingredients (2 honey bottles in one slot); `tickwarp 400`, oven data
-@pass OV-18: apple pie rdetail has 4 ingredients with the apple counted 2; the 1-apple oven has no pie and keeps its items; the second oven has one apple pie and keeps crust 1, apple 1, sugar 1, sugar 1; the honey cake oven gives the cake and 2 glass bottles in its leftover slots
+@commands boot with `[cooking] ovenIngredientCounts = true`; `rdetail creativedelight:baking/apple_pie`; three ovens over lit campfires: crust + 1 apple + sugar + sugar; crust x2 + apple x4 + sugar x2 + sugar x2; honey cake rdetail and a bake with its ingredients (2 honey bottles in one slot); `tickwarp 400`, oven data
+@pass OV-18: apple pie rdetail has 4 ingredients with the apple counted 3 (pies take 3 fruit since 2026-11-09, oven #10); the 1-apple oven has no pie and keeps its items; the second oven has one apple pie and keeps crust 1, apple 1, sugar 1, sugar 1; the honey cake oven gives the cake and 2 glass bottles in its leftover slots
 @fails 5 slots shown: the KubeJS bakes ignore the switch (`n(id, count)` in baking.js only with the switch); wrong amounts taken: `BakingRecipe` count matching, `OvenBlockEntity` consume; bottles lost: the leftover path (`Remainders`)
 @code development/creativeDelight/src/main/java/com/SaintAlfonzo/creativedelight/oven kubejs/data/creativedelight/kubejs/creativedelight/baking.js
 @jars creativedelight
@@ -98,7 +98,7 @@ expect verb=rdetail id=creativedelight:baking/apple_pie serializer=creativedelig
 > setblock 6978 -60 6404 minecraft:campfire[lit=true]
 > setblock 6978 -59 6404 creativedelight:oven[facing=north]{Inventory:{Size:10,Items:[{Slot:0,id:"farmersdelight:pie_crust",Count:1b},{Slot:1,id:"minecraft:apple",Count:1b},{Slot:2,id:"minecraft:sugar",Count:1b},{Slot:3,id:"minecraft:sugar",Count:1b},{Slot:6,id:"creativedelight:pie_tin",Count:1b}]}}
 > setblock 6982 -60 6404 minecraft:campfire[lit=true]
-> setblock 6982 -59 6404 creativedelight:oven[facing=north]{Inventory:{Size:10,Items:[{Slot:0,id:"farmersdelight:pie_crust",Count:2b},{Slot:1,id:"minecraft:apple",Count:3b},{Slot:2,id:"minecraft:sugar",Count:2b},{Slot:3,id:"minecraft:sugar",Count:2b},{Slot:6,id:"creativedelight:pie_tin",Count:1b}]}}
+> setblock 6982 -59 6404 creativedelight:oven[facing=north]{Inventory:{Size:10,Items:[{Slot:0,id:"farmersdelight:pie_crust",Count:2b},{Slot:1,id:"minecraft:apple",Count:4b},{Slot:2,id:"minecraft:sugar",Count:2b},{Slot:3,id:"minecraft:sugar",Count:2b},{Slot:6,id:"creativedelight:pie_tin",Count:1b}]}}
 > cdevtest tickwarp 400
 waitlog verb=tickwarp end=done 60
 > data get block 6978 -59 6404
@@ -110,7 +110,7 @@ expect verb=inv slot=0 item=farmersdelight:pie_crust\*1
 expect verb=inv slot=1 item=minecraft:apple\*1
 expect verb=inv slot=2 item=minecraft:sugar\*1
 expect verb=inv slot=3 item=minecraft:sugar\*1
-look OV-18: the apple_pie rdetail shows 4 ingredient entries (apple counted 2); the honey_cake rdetail line gives the slots for the hand half (2 honey bottles in one slot -> 2 glass bottles back): set it up in an oven by hand or add the setblock from this line on the next run
+look OV-18: the apple_pie rdetail shows 4 ingredient entries (apple counted 3); the honey_cake rdetail line gives the slots for the hand half (2 honey bottles in one slot -> 2 glass bottles back): set it up in an oven by hand or add the setblock from this line on the next run
 reject (\[cdevtest\] .*(done=0|error=)|Unknown (item|block|block type|entity)|Incorrect argument for command|Unknown or incomplete command|That position is not loaded)
 > fill 6976 -60 6400 7007 -55 6431 minecraft:air
 > forceload remove 6976 6400 7007 6431
