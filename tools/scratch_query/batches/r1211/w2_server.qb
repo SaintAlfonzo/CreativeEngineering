@@ -1,0 +1,75 @@
+# SPDX-License-Identifier: GPL-3.0-only
+# Scratch run r1211w2 (2026-12-11): server rows written for wave 2. Group A superflat (ground top y -61).
+# Jars: the r1211w2 snapshot (perf/runs/r1211w2/jars/, OVERRIDEJARS).
+@@section 1
+@@title ELB HV pylon rubber, 2026-12-11 ([electrified_blocks.md](../../../../feature_writeup/electrified_blocks.md) ELB-45 server half; R120)
+@@family server/blocks/effects
+@@feature electrified_blocks
+@@phase server
+@@date 2026-12-11
+@@jars creativeengineering creativedevtools
+@@sources feature_writeup/electrified_blocks.md
+@@code development/creativeEngineering/src/main/java/com/SaintAlfonzo/creativeengineering/electrified
+@@table
+## SQ-ELB-45 | Rubber on an HV pylon does nothing and stays in hand; LV and MV still take it
+@group A
+@commands one LV, MV and HV pylon each; rubber on north, east, south and west (`cdevtest use`)
+@pass ELB-45 server part: LV and MV take rubber on all four faces (rubber used up, main=empty); HV keeps every insulated_* false and the rubber stays in the main hand (main=create_dd:rubber*1) on every face. Tooltip and JEI info: CQ-ELB-45
+@fails PylonBlock.use (R120 canInsulate), PylonBlock line 76
+pace 0.3
+reject Unknown or incomplete command|Incorrect argument for command|Unknown item|Unknown block
+reject verb=(use|state) .*error=
+> forceload add 20096 20032 20119 20055
+sleep 2
+> fill 20096 -61 20032 20119 -61 20055 minecraft:stone
+> fill 20096 -60 20032 20119 -50 20055 minecraft:air
+> cdevtest use 20102 -61 20042 held=creativeengineering:pylon_lv face=up
+> cdevtest use 20102 -60 20042 held=create_dd:rubber face=north
+> cdevtest use 20102 -60 20042 held=create_dd:rubber face=east
+> cdevtest use 20102 -60 20042 held=create_dd:rubber face=south
+> cdevtest use 20102 -60 20042 held=create_dd:rubber face=west
+> cdevtest state 20102 -60 20042
+expect pos=20102,-60,20042 state="creativeengineering:pylon_lv\[(?=[^\]]*\binsulated_north=true\b)(?=[^\]]*\binsulated_east=true\b)(?=[^\]]*\binsulated_south=true\b)(?=[^\]]*\binsulated_west=true\b)
+> cdevtest use 20106 -61 20042 held=creativeengineering:pylon_mv face=up
+> cdevtest use 20106 -60 20042 held=create_dd:rubber face=north
+> cdevtest use 20106 -60 20042 held=create_dd:rubber face=east
+> cdevtest use 20106 -60 20042 held=create_dd:rubber face=south
+> cdevtest use 20106 -60 20042 held=create_dd:rubber face=west
+> cdevtest state 20106 -60 20042
+expect pos=20106,-60,20042 state="creativeengineering:pylon_mv\[(?=[^\]]*\binsulated_north=true\b)(?=[^\]]*\binsulated_east=true\b)(?=[^\]]*\binsulated_south=true\b)(?=[^\]]*\binsulated_west=true\b)
+> cdevtest use 20110 -61 20042 held=creativeengineering:pylon_hv face=up
+> cdevtest use 20110 -60 20042 held=create_dd:rubber face=north
+> cdevtest use 20110 -60 20042 held=create_dd:rubber face=east
+> cdevtest use 20110 -60 20042 held=create_dd:rubber face=south
+> cdevtest use 20110 -60 20042 held=create_dd:rubber face=west
+count verb=use main=create_dd:rubber\*1 off=\S+ state="creativeengineering:pylon_hv >= 4
+> cdevtest state 20110 -60 20042
+expect pos=20110,-60,20042 state="creativeengineering:pylon_hv\[
+reject state="creativeengineering:pylon_hv\[[^\]]*insulated_\w+=true
+> forceload remove 20096 20032 20119 20055
+
+@@section 2
+@@title IP unruled item warning, 2026-12-11 ([item_physics.md](../../../../feature_writeup/item_physics.md) IP-65; TODO `item-physics #26`, R49, R50)
+@@family server/load/pack
+@@feature item_physics
+@@phase server
+@@date 2026-12-11
+@@jars creativeelements creativecompat creativedevtools
+@@sources feature_writeup/item_physics.md
+@@code development/creativeElements/src/main/java/com/SaintAlfonzo/creativeelements/itemphysic/UnruledItems.java
+@@table
+## IP-65 | 0 unruled items at server start; waterskin and thermometer are containers and machines
+@group A
+@commands boot log read; `cdevtest tag item` of creativecompat:physics/family/container and the /machine family tag
+@pass `[itemphysic-unruled] 0 unruled items`, no `[itemphysic-unruled]` WARN line; cold_sweat:waterskin and cold_sweat:thermometer in both tags
+@fails itemphysic/UnruledItems (Creative Elements); the family tags in Creative Compat data/creativecompat/tags/items/physics
+pace 0.5
+bootexpect \[itemphysic-unruled\] 0 unruled items
+bootreject WARN.*\[itemphysic-unruled\]
+reject verb=tag .*error=
+> cdevtest tag item creativecompat:physics/family/container
+expect verb=tag kind=item tag=creativecompat:physics/family/container n=\d+ ids=.*cold_sweat:waterskin
+expect verb=tag kind=item tag=creativecompat:physics/family/container n=\d+ ids=.*cold_sweat:thermometer
+> cdevtest tag item creativecompat:physics/family/machine
+expect verb=tag kind=item tag=creativecompat:physics/family/machine n=\d+ ids=.*cold_sweat:waterskin
+expect verb=tag kind=item tag=creativecompat:physics/family/machine n=\d+ ids=.*cold_sweat:thermometer
