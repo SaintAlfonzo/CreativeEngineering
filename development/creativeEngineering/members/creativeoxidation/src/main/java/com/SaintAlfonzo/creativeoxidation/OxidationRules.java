@@ -113,10 +113,28 @@ public final class OxidationRules {
 	}
 
 	/**
-	 * Breaking a staged or waxed block (P3, R8): the drops keep the stage when {@code keepStageOnBreak} is on and the
-	 * state is not plain; only drops that are a target's own item ({@link OxidationTargets#isTargetItem}) get it.
+	 * Breaking a staged or waxed block (P3, R8, R24): the drops keep the stage under breakDrops ALWAYS, or SILK_TOUCH
+	 * with a Silk Touch tool, and only when the state is not plain; only drops that are a target's own item
+	 * ({@link OxidationTargets#isTargetItem}) get it.
 	 */
-	public static boolean dropKeepsStage(boolean keepStageOnBreak, boolean waxed, OxidationStage stage) {
-		return keepStageOnBreak && (waxed || stage != OxidationStage.UNAFFECTED);
+	public static boolean dropKeepsStage(OxidationConfig.BreakDrops mode, boolean silkTouch, boolean waxed, OxidationStage stage) {
+		boolean keep = switch (mode) {
+			case ALWAYS -> true;
+			case SILK_TOUCH -> silkTouch;
+			case NEVER -> false;
+		};
+		return keep && (waxed || stage != OxidationStage.UNAFFECTED);
+	}
+
+	/** Copper bulb light per stage over 15 (R22): unaffected 15, exposed 12, weathered 8, oxidized 4. */
+	private static final int[] BULB_LIGHT = {15, 12, 8, 4};
+
+	/**
+	 * Light of an aged copper lamp (R22, TODO mod-integration #153): the clean light x 15, 12, 8, 4 over 15 by stage, as
+	 * the copper bulb; waxed keeps its stage's level (the stage alone decides). Rounded to the nearest level.
+	 */
+	public static int agedLight(int cleanLight, OxidationStage stage) {
+		if (cleanLight <= 0) return cleanLight;
+		return (cleanLight * BULB_LIGHT[stage.ordinal()] + 7) / 15;
 	}
 }

@@ -9,7 +9,17 @@ public final class OxidationConfig {
 	public static final ForgeConfigSpec SPEC;
 	public static final ForgeConfigSpec.BooleanValue ENABLED;
 	public static final ForgeConfigSpec.DoubleValue SPEED_FACTOR;
-	public static final ForgeConfigSpec.BooleanValue KEEP_STAGE_ON_BREAK;
+	public static final ForgeConfigSpec.EnumValue<BreakDrops> BREAK_DROPS;
+
+	/** What a broken aged or waxed block drops (R24, replaces keepStageOnBreak of R8 and R12). */
+	public enum BreakDrops {
+		/** The drop keeps the stage and wax on any break. */
+		ALWAYS,
+		/** The drop keeps them only when the tool has Silk Touch; otherwise it is the plain item. */
+		SILK_TOUCH,
+		/** Always the plain item; oxidation is only visual: no staged items from spout or fan, none listed. */
+		NEVER
+	}
 
 	static {
 		ForgeConfigSpec.Builder b = new ForgeConfigSpec.Builder();
@@ -21,10 +31,12 @@ public final class OxidationConfig {
 				.translation("creativeoxidation.config.oxidationSpeedFactor")
 				.defineInRange("speedFactor", 1.0, 0.0, 100.0);
 		b.pop();
-		// R12 (plan_creative_oxidation.md): replaces upstream's clutterReducer3000, inverted
-		KEEP_STAGE_ON_BREAK = b.comment("Broken aged or waxed blocks drop an item that keeps the stage and wax, and placing it restores them. Off: they drop as the plain item.")
-				.translation("creativeoxidation.config.keepStageOnBreak")
-				.define("keepStageOnBreak", true);
+		// R24 (plan_creative_oxidation.md): replaces keepStageOnBreak (R12), which replaced upstream's clutterReducer3000
+		BREAK_DROPS = b.comment("What a broken aged or waxed block drops. ALWAYS: an item that keeps the stage and wax, and placing it restores them.",
+						"SILK_TOUCH: that item only when broken with Silk Touch, otherwise the plain item.",
+						"NEVER: always the plain item; oxidation is only visual (spout and fan do not age items, aged items are not listed in the creative tab or JEI).")
+				.translation("creativeoxidation.config.breakDrops")
+				.defineEnum("breakDrops", BreakDrops.ALWAYS);
 		SPEC = b.build();
 	}
 
@@ -39,7 +51,12 @@ public final class OxidationConfig {
 		return SPEC.isLoaded() ? Math.max(0.0, SPEED_FACTOR.get()) : 1.0;
 	}
 
-	public static boolean keepStageOnBreak() {
-		return !SPEC.isLoaded() || KEEP_STAGE_ON_BREAK.get();
+	public static BreakDrops breakDrops() {
+		return SPEC.isLoaded() ? BREAK_DROPS.get() : BreakDrops.ALWAYS;
+	}
+
+	/** False under breakDrops NEVER: no staged item routes (spout, fan, creative tab, JEI). Read by aging.js. */
+	public static boolean stagedItemsObtainable() {
+		return breakDrops() != BreakDrops.NEVER;
 	}
 }

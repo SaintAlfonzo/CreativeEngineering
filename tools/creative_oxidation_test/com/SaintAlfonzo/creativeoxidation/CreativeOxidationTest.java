@@ -168,10 +168,19 @@ public class CreativeOxidationTest {
 		check(net.minecraft.world.item.crafting.Ingredient.of(Items.IRON_BARS).test(exposedStack), "a plain item ingredient still takes a staged item (R15)");
 
 		// P3 drops, placer items, display name
-		check(OxidationRules.dropKeepsStage(true, false, OxidationStage.WEATHERED) && OxidationRules.dropKeepsStage(true, true, OxidationStage.UNAFFECTED),
-				"keepStageOnBreak on: staged or waxed drops keep the stage");
-		check(!OxidationRules.dropKeepsStage(false, true, OxidationStage.OXIDIZED), "keepStageOnBreak off: drops plain");
-		check(!OxidationRules.dropKeepsStage(true, false, OxidationStage.UNAFFECTED), "plain block: nothing written");
+		OxidationConfig.BreakDrops always = OxidationConfig.BreakDrops.ALWAYS, silk = OxidationConfig.BreakDrops.SILK_TOUCH,
+				never = OxidationConfig.BreakDrops.NEVER;
+		check(OxidationRules.dropKeepsStage(always, false, false, OxidationStage.WEATHERED) && OxidationRules.dropKeepsStage(always, false, true, OxidationStage.UNAFFECTED),
+				"breakDrops ALWAYS: staged or waxed drops keep the stage on any break");
+		check(OxidationRules.dropKeepsStage(silk, true, false, OxidationStage.EXPOSED) && !OxidationRules.dropKeepsStage(silk, false, false, OxidationStage.EXPOSED),
+				"breakDrops SILK_TOUCH: only a Silk Touch break keeps the stage");
+		check(!OxidationRules.dropKeepsStage(never, true, true, OxidationStage.OXIDIZED), "breakDrops NEVER: drops plain even with Silk Touch");
+		check(!OxidationRules.dropKeepsStage(always, true, false, OxidationStage.UNAFFECTED), "plain block: nothing written");
+		check(OxidationRules.agedLight(15, OxidationStage.UNAFFECTED) == 15 && OxidationRules.agedLight(15, OxidationStage.EXPOSED) == 12
+				&& OxidationRules.agedLight(15, OxidationStage.WEATHERED) == 8 && OxidationRules.agedLight(15, OxidationStage.OXIDIZED) == 4,
+				"aged lamp light 15 -> 15, 12, 8, 4 as the copper bulb (R22)");
+		check(OxidationRules.agedLight(0, OxidationStage.OXIDIZED) == 0 && OxidationRules.agedLight(10, OxidationStage.WEATHERED) == 5,
+				"aged lamp light: unlit stays 0, other levels scale by bulb step");
 		check(OxidationTargets.isTargetItem("create:fluid_pipe", "create:fluid_pipe"), "fluid pipe item takes the stage");
 		// no copper coin ages, item or block (plan R19)
 		check(!OxidationTargets.isTarget("createdeco:copper_coinstack_block") && !OxidationTargets.isTargetItem("createdeco:copper_coinstack", null)

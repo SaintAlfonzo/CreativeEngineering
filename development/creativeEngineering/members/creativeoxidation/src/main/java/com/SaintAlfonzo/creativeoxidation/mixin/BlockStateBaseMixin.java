@@ -6,12 +6,16 @@ import com.SaintAlfonzo.creativeoxidation.OxidationItemData;
 import com.SaintAlfonzo.creativeoxidation.OxidationManager;
 import com.SaintAlfonzo.creativeoxidation.OxidationProperties;
 import com.SaintAlfonzo.creativeoxidation.OxidationRules;
+import com.SaintAlfonzo.creativeoxidation.OxidationStage;
 import java.util.List;
 import net.minecraft.core.BlockPos;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.util.RandomSource;
 import net.minecraft.world.item.ItemStack;
+import net.minecraft.world.item.enchantment.EnchantmentHelper;
+import net.minecraft.world.item.enchantment.Enchantments;
 import net.minecraft.world.level.storage.loot.LootContext;
+import net.minecraft.world.level.storage.loot.parameters.LootContextParams;
 import net.minecraft.world.level.block.state.BlockBehaviour;
 import net.minecraft.world.level.block.state.BlockState;
 import org.spongepowered.asm.mixin.Mixin;
@@ -50,6 +54,22 @@ public abstract class BlockStateBaseMixin {
 
 	@Inject(method = "getDrops", at = @At("RETURN"))
 	private void creativeoxidation$keepStageInDrops(LootContext.Builder builder, CallbackInfoReturnable<List<ItemStack>> cir) {
-		OxidationItemData.keepStageInDrops((BlockState) (Object) this, cir.getReturnValue());
+		ItemStack tool = builder.getOptionalParameter(LootContextParams.TOOL);
+		boolean silkTouch = tool != null && EnchantmentHelper.getItemEnchantmentLevel(Enchantments.SILK_TOUCH, tool) > 0;
+		OxidationItemData.keepStageInDrops((BlockState) (Object) this, cir.getReturnValue(), silkTouch);
+	}
+
+	/**
+	 * Aged copper lamps give less light (R22, TODO mod-integration #153): the 4 Create Deco cage lamps and the Design n'
+	 * Decor copper light, any target that gives light. Only lit states pay for the property check.
+	 */
+	@Inject(method = "getLightEmission()I", at = @At("RETURN"), cancellable = true)
+	private void creativeoxidation$agedLight(CallbackInfoReturnable<Integer> cir) {
+		int clean = cir.getReturnValueI();
+		if (clean <= 0) return;
+		BlockState state = (BlockState) (Object) this;
+		if (!state.hasProperty(OxidationProperties.STAGE)) return;
+		OxidationStage stage = state.getValue(OxidationProperties.STAGE);
+		if (stage != OxidationStage.UNAFFECTED) cir.setReturnValue(OxidationRules.agedLight(clean, stage));
 	}
 }

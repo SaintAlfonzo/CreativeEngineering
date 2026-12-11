@@ -2,6 +2,7 @@
 package com.SaintAlfonzo.creativeoxidation.compat.jei;
 
 import com.SaintAlfonzo.creativeoxidation.CreativeOxidation;
+import com.SaintAlfonzo.creativeoxidation.OxidationConfig;
 import com.SaintAlfonzo.creativeoxidation.OxidationCreativeTab;
 import com.SaintAlfonzo.creativeoxidation.OxidationItemData;
 import com.mojang.logging.LogUtils;
@@ -41,6 +42,8 @@ public class OxidationJEI implements IModPlugin {
 
 	@Override
 	public void registerItemSubtypes(ISubtypeRegistration registration) {
+		// R24: under breakDrops NEVER no staged item is obtainable, so JEI keeps one stack per item
+		if (!OxidationConfig.stagedItemsObtainable()) return;
 		int n = 0;
 		for (Item item : OxidationCreativeTab.targetItems()) {
 			try {

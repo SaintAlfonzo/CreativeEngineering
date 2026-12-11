@@ -93,15 +93,15 @@ public final class OxidationItemData {
 	}
 
 	/**
-	 * Breaking a staged or waxed block (P3, R8): with keepStageOnBreak on, every drop that is a target's own item
-	 * takes the stage and wax (glass and encased fluid pipes
-	 * drop the fluid pipe). Off, drops stay plain.
+	 * Breaking a staged or waxed block (P3, R8, R24): when breakDrops lets the drop keep the stage (ALWAYS; SILK_TOUCH
+	 * with a Silk Touch tool), every drop that is a target's own item takes the stage and wax (glass and encased fluid
+	 * pipes drop the fluid pipe). Otherwise drops stay plain.
 	 */
-	public static void keepStageInDrops(BlockState state, List<ItemStack> drops) {
+	public static void keepStageInDrops(BlockState state, List<ItemStack> drops, boolean silkTouch) {
 		if (!OxidationProperties.isOxidizable(state)) return;
 		OxidationStage stage = state.getValue(OxidationProperties.STAGE);
 		boolean waxed = state.getValue(OxidationProperties.WAXED);
-		if (!OxidationRules.dropKeepsStage(OxidationConfig.keepStageOnBreak(), waxed, stage)) return;
+		if (!OxidationRules.dropKeepsStage(OxidationConfig.breakDrops(), silkTouch, waxed, stage)) return;
 		for (ItemStack drop : drops) {
 			if (!drop.isEmpty() && isTargetItem(drop)) write(drop, stage, waxed);
 		}
