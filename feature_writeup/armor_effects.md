@@ -77,6 +77,9 @@ Tooltip "When worn:" on the item.
 `onHit` effects go to the target, once per hit, for their own duration. `held` effects go to the wielder every tick
 the item is in either hand. Tooltip headers: "On hit, inflicts to target:" (with seconds) and "While held:"
 ("(infinite)"). Level = amplifier + 1.
+Held effects are above level I only where the effect scales with its amplifier (Jump Boost III, Knockback
+Resistance II: Alex's Mobs adds 0.5 knockback resistance per level, Resistance II); Soul Cross, Slow Falling and
+Invisibility do the same at any level and are given at level I (owner, 2026-12-10, gear-tuning #3).
 
 | Tool | On hit (to target) | While held (to wielder) |
 |---|---|---|
@@ -286,12 +289,12 @@ Survival, Normal difficulty. Check hidden effects with `/data get entity @s Acti
 - [ ] **AE-13 Echo tool on hit:** hit a zombie with the echo pickaxe -> it gets Weakness II and Darkness I (5 s).
   Tooltip: "On hit, inflicts to target:", both lines with "(5 sec.)". Same for axe, shovel, hoe.
 - [x] **AE-14 Off hand doesn't hit:** echo axe in the off hand, punch a zombie -> no effects. *2026-12-04 scratch server PASSED (r1204, SQ-W2E-08).*
-- [ ] **AE-15 Dragon sword:** hit a mob -> Weakness III 10 s, Exsanguination II 7.5 s. While held: Soul Cross; killing a
+- [ ] **AE-15 Dragon sword:** hit a mob -> Weakness III 10 s, Exsanguination II 7.5 s. While held: Soul Cross I; killing a
   mob heals you. *2026-12-04 scratch server FAILED (r1204, SQ-W2E-08): an effect of this test came at amplifier 0 (level I), the text said II, now I (DF19, 2026-12-09; held Soul Cross and Slow Falling, shovel Nausea, Trippy and Earthquake); `gear_effects.js` agrees with the run, `armor_effects.md` says II.*
 - [x] **AE-16 Dragon axe:** hit -> target levitates 3 s and bleeds; while held, Jump Boost III (jumps visibly
   higher). *2026-12-04 scratch server PASSED (r1204, SQ-W2E-08).*
-- [ ] **AE-17 Dragon shovel:** hit a player or mob -> all six discombobulate effects; while held, Knockback Resistance. *2026-12-04 scratch server FAILED (r1204, SQ-W2E-08): same as AE-15: amplifier 0 where the text says II.*
-- [ ] **AE-18 Dragon trident:** melee hit -> Mining Fatigue II 3 s; thrown hit -> nothing (F5). While held: Slow Falling. *2026-12-04 scratch server FAILED (r1204, SQ-W2E-08): same as AE-15: amplifier 0 where the text says II.*
+- [ ] **AE-17 Dragon shovel:** hit a player or mob -> all six discombobulate effects (Nausea, Trippy, Earthquake, Fear at I); while held, Knockback Resistance II. *2026-12-04 scratch server FAILED (r1204, SQ-W2E-08): same as AE-15: amplifier 0 where the text says II.*
+- [ ] **AE-18 Dragon trident:** melee hit -> Mining Fatigue II 3 s; thrown hit -> nothing (F5). While held: Slow Falling I. *2026-12-04 scratch server FAILED (r1204, SQ-W2E-08): same as AE-15: amplifier 0 where the text says II.*
 - [ ] **AE-19 Dragon bow (F4)** (on-hit tables and a main-hand hit: scratch server PASSED 2026-10-22, SQ-GM-02, slowness 3 + glowing 0, no Invisibility
   on the target; held effects need a real ticking player: in game): holding it -> Invisibility, no Slowness or Glowing on you. Shoot a zombie with the bow
   in the main hand -> it gets Slowness IV 2.5 s and Glowing 25 s; tooltip lists Invisibility under held.

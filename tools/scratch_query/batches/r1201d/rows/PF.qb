@@ -493,6 +493,9 @@ look rows/SQ-PF-15.shell.txt: the deep window and cost in Run conditions, the De
 @fails no measured table: the events are missing (the reason line says which: old jar, off in the .jfc, hook not applied); "Saved-data files" missing with reservoirs present: SavedDataReadPerfMixin did not apply (m_78158_); a fix time of 0 everywhere: DataFixCallerPerfMixin did not apply
 @reviewed 2026-12-04
 bootreject Mixin apply failed.*(?i:perf)
+# a fresh world has no saved-data files to read (r1210u: the saved-data and data fixer hooks never ran): restart once
+# so the measured boot reads the files the first boot wrote
+restart
 > cdevperf status
 expect recorded: .*loading: saved-data reads
 > cdevperf dump t5boot

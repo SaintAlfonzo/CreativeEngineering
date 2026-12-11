@@ -839,6 +839,9 @@ look arm show lines: HeldItem never more than 1 part; circuit locked about @4.5,
 # self-contained since r1118 (judge-10, 2026-11-18): forceload from r1116 ps15_pwg (the Power Grid jar is still needed: chain mod set)
 > forceload add 1135 1855 1200 1915
 sleep 2
+# the three items land in one tick: Create runs the first recipe that matches, so redstone alone in water starts
+# Automatic Brewing (mundane potion) before the rest arrive (r1210u); with all present it takes the recipe with the most
+# ingredients first (hearth-and-harvest #15)
 > zpwg3 recipes powergrid
 waitlog \[zpwg3\] recipes \d+ 30
 > cdevtest recipes powergrid_acid
@@ -851,9 +854,11 @@ sleep 0.5
 > cdevtest state 1150 -61 1894
 > zpwg9c bfill 1150 -60 1894 minecraft:water 1000
 sleep 0.25
+pace 0
 > zpwg9c put 1150 -60 1894 minecraft:redstone 1
 > zpwg9c put 1150 -60 1894 minecraft:blaze_powder 1
 > zpwg9c put 1150 -60 1894 minecraft:rotten_flesh 1
+pace 2
 sleep 10
 > zpwg9c show 1150 -60 1894
 > zpwg9c show 1150 -58 1894
@@ -862,9 +867,11 @@ sleep 10
 waitlog \[zpwg9c\] done 20
 > zpwg9c bfill 1142 -60 1894 minecraft:water 1000
 sleep 0.25
+pace 0
 > zpwg9c put 1142 -60 1894 minecraft:redstone 1
 > zpwg9c put 1142 -60 1894 minecraft:blaze_powder 1
 > zpwg9c put 1142 -60 1894 minecraft:rotten_flesh 1
+pace 2
 sleep 10
 > zpwg9c show 1142 -60 1894
 > zpwg9c show 1142 -58 1894

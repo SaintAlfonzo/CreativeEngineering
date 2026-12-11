@@ -207,7 +207,7 @@ count has the following entity data: == 29
 @group A
 @commands BR-92: cows fall 10.5 blocks onto 4 and 8 layers of Immersive Weathering sand, red sand and ash, Supplementaries ash and salt, and onto stone; `data get entity @s Health`
 @pass every cow has 2 of 10 health left (8 damage), on stone too
-@fails `IwLayerRulesMixin` / `IwSandLayerFallMixin` / `SuppAshRulesMixin` redirect not applied (`require = 0`: check the mixin log); `SurfaceLayers.fallDamage`
+@fails a "Named entity ... s07 ... died" line names the cause (the cows are named so a death logs; r1210cs lost all 11, the stone control too); `IwLayerRulesMixin` / `IwSandLayerFallMixin` / `SuppAshRulesMixin` redirect not applied (`require = 0`: check the mixin log); `SurfaceLayers.fallDamage`
 @client false
 @phase server
 @reviewed 2026-12-04
@@ -216,42 +216,43 @@ sleep 2
 > kill @e[type=minecraft:cow,x=9025,y=-60,z=9660,distance=..40]
 > setblock 9002 -61 9660 minecraft:stone
 > setblock 9002 -60 9660 immersive_weathering:sand_layer_block[layers=4]
-> summon minecraft:cow 9002.5 -49.0 9660.5 {Tags:["sink07"]}
+> summon minecraft:cow 9002.5 -49.0 9660.5 {Tags:["sink07"],CustomName:'"s07"'}
 > setblock 9006 -61 9660 minecraft:stone
 > setblock 9006 -60 9660 immersive_weathering:sand_layer_block[layers=8]
-> summon minecraft:cow 9006.5 -48.5 9660.5 {Tags:["sink07"]}
+> summon minecraft:cow 9006.5 -48.5 9660.5 {Tags:["sink07"],CustomName:'"s07"'}
 > setblock 9010 -61 9660 minecraft:stone
 > setblock 9010 -60 9660 immersive_weathering:red_sand_layer_block[layers=4]
-> summon minecraft:cow 9010.5 -49.0 9660.5 {Tags:["sink07"]}
+> summon minecraft:cow 9010.5 -49.0 9660.5 {Tags:["sink07"],CustomName:'"s07"'}
 > setblock 9014 -61 9660 minecraft:stone
 > setblock 9014 -60 9660 immersive_weathering:red_sand_layer_block[layers=8]
-> summon minecraft:cow 9014.5 -48.5 9660.5 {Tags:["sink07"]}
+> summon minecraft:cow 9014.5 -48.5 9660.5 {Tags:["sink07"],CustomName:'"s07"'}
 > setblock 9018 -61 9660 minecraft:stone
 > setblock 9018 -60 9660 immersive_weathering:ash_layer_block[layers=4]
-> summon minecraft:cow 9018.5 -49.0 9660.5 {Tags:["sink07"]}
+> summon minecraft:cow 9018.5 -49.0 9660.5 {Tags:["sink07"],CustomName:'"s07"'}
 > setblock 9022 -61 9660 minecraft:stone
 > setblock 9022 -60 9660 immersive_weathering:ash_layer_block[layers=8]
-> summon minecraft:cow 9022.5 -48.5 9660.5 {Tags:["sink07"]}
+> summon minecraft:cow 9022.5 -48.5 9660.5 {Tags:["sink07"],CustomName:'"s07"'}
 > setblock 9026 -61 9660 minecraft:stone
 > setblock 9026 -60 9660 supplementaries:ash[layers=4]
-> summon minecraft:cow 9026.5 -49.0 9660.5 {Tags:["sink07"]}
+> summon minecraft:cow 9026.5 -49.0 9660.5 {Tags:["sink07"],CustomName:'"s07"'}
 > setblock 9030 -61 9660 minecraft:stone
 > setblock 9030 -60 9660 supplementaries:ash[layers=8]
-> summon minecraft:cow 9030.5 -48.5 9660.5 {Tags:["sink07"]}
+> summon minecraft:cow 9030.5 -48.5 9660.5 {Tags:["sink07"],CustomName:'"s07"'}
 > setblock 9034 -61 9660 minecraft:stone
 > setblock 9034 -60 9660 vintagedelight:salt[layers=4]
-> summon minecraft:cow 9034.5 -49.0 9660.5 {Tags:["sink07"]}
+> summon minecraft:cow 9034.5 -49.0 9660.5 {Tags:["sink07"],CustomName:'"s07"'}
 > setblock 9038 -61 9660 minecraft:stone
 > setblock 9038 -60 9660 vintagedelight:salt[layers=8]
-> summon minecraft:cow 9038.5 -48.5 9660.5 {Tags:["sink07"]}
+> summon minecraft:cow 9038.5 -48.5 9660.5 {Tags:["sink07"],CustomName:'"s07"'}
 > setblock 9042 -61 9660 minecraft:stone
-> summon minecraft:cow 9042.5 -49.5 9660.5 {Tags:["sink07"]}
+> summon minecraft:cow 9042.5 -49.5 9660.5 {Tags:["sink07"],CustomName:'"s07"'}
 sleep 5
 > execute as @e[tag=sink07] run data get entity @s Health
 sleep 1
 > tp @e[tag=sink07] 9025 -200 9660
-count Cow has the following entity data: 2\.0f == 11
-count Cow has the following entity data: == 11
+count s07 has the following entity data: 2\.0f == 11
+reject Named entity .*s07.* died
+count s07 has the following entity data: == 11
 
 ## CQ-SINK-08
 @group A

@@ -194,7 +194,7 @@ the plant is caught by the area break when you break a plant with a hoe (breaks 
 | Crop | Block | Grows on | Right-click | Hoe RC | Hoe break |
 |---|---|---|---|---|---|
 | Coffee (Farmer's Respite; removed by the coffee merge, an old plant breaks on its next random tick, see Coffee below) | `farmersrespite:coffee_bush`, grows into `coffee_stem` + `coffee_bush_top`, later `coffee_stem_double` / `_middle` | basalt, polished basalt, smooth basalt, magma block | own pick from a stem at stage 2: 1 coffee berry (back to 0) | pick | yes |
-| Pineapple (plant a Pineapple Sapling) | `fruitsdelight:pineapple` | **sand, red sand, coarse dirt** (`#fruitsdelight:pineapple_grows_on`) | none (break at stage 4) | no | yes |
+| Pineapple (plant a Pineapple Sapling) | `fruitsdelight:pineapple` | **sand, red sand, coarse dirt, farmland soils** (`#fruitsdelight:pineapple_grows_on`) | none (break at stage 4) | no | yes |
 | Fruit trees: apple, bayberry, durian, fig, hawberry, kiwi, lychee, mango, mangosteen, orange, peach, pear, persimmon | `fruitsdelight:*_sapling`, fruit on `fruitsdelight:*_leaves` | sapling: vanilla sapling soils | right-click (or walk into) fruiting leaves: drops the fruit, back to plain leaves | no | no (leaves aren't plants) |
 
 - **Coffee (G14, resolved by the coffee merge):** Farmer's Respite's coffee plant is removed ([item_merges.md
@@ -265,8 +265,8 @@ includes the pack's echo hoe, Dragon Hoe and Felsic Hoe.
 |---|---|---|
 | Wooden, Stone | 1x1 (no area) | `creativedelight:hoe_harvest/1x1` |
 | Copper, Golden | 2x2 | `hoe_harvest/2x2` |
-| Iron, IE Steel | 3x3 | `hoe_harvest/3x3` |
-| Diamond, Netherite, Elementium, Manasteel | 4x4 | `hoe_harvest/4x4` |
+| Iron, IE Steel, Manasteel | 3x3 | `hoe_harvest/3x3` |
+| Diamond, Netherite, Elementium | 4x4 | `hoe_harvest/4x4` |
 | Echo, Felsic, Dragon (end gear) | 5x5 | `hoe_harvest/5x5` |
 | Any other hoe | Quark's own: 5x5 in `#quark:big_harvesting_hoes`, else 3x3 | none |
 
@@ -1692,7 +1692,7 @@ Everything in §2 was read from decompiled classes (2026-10-02). To re-check aft
 - [ ] **CR-33 Tea:** tea seeds plant on grass, Rich Soil, Farmland, Rich Farmland and Fertile Soil (G12 fixed 2026-11-07); a grown two-high bush on Farmland survives a neighbor update (place and break a block beside it). Shears on a grown bush -> leaves + sticks, back to a small bush; empty hand and iron hoe right-click -> nothing.
 - [ ] **CR-34 Coffee drain gone:** a Farmer's Respite coffee bush set beside wheat (`/setblock`) -> it breaks on its next random tick, the wheat stays, no Wither Roots or Wild Coffee Bush. A stage-2 stem gives 1 Rustic coffee bean on an empty-hand click.
 - [ ] **CR-35 Fruit bushes:** blueberry bush at stage 4 -> right-click gives 1-2 berries and it drops to stage 2; iron hoe right-click on a ripe patch picks 3x3. Lemon: right-click the top half of a ripe lemon tree -> lemons drop. *2026-12-04 scratch server (r1204, SQ-W3G-01): the recipe, tag, data or server half only passed; the rest needs the game.*
-- [ ] **CR-36 Pineapple:** pineapple sapling plants on sand and coarse dirt, refused on grass and farmland.
+- [ ] **CR-36 Pineapple:** pineapple sapling plants on sand, coarse dirt and farmland, refused on grass (farmland allowed: owner, 2026-12-10).
 - [ ] **CR-37 Fruit tree:** grow an orange tree from a sapling, wait for fruit -> right-click a fruiting leaf drops an orange and the leaf turns plain. Leaves placed by hand never flower.
 
 Wild generation (§2.7). Use a new world, or chunks nobody has explored. `/locate biome <id>` finds the biome.

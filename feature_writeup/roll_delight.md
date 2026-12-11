@@ -549,7 +549,7 @@ so nothing was eaten; rerun after the off-hand fallback in the probe.
 - [ ] **ROLL-22:** Anvil repair of damaged chopsticks with oak, spruce and a modded plank -> each repairs
 - [ ] **ROLL-23:** JEI uses of Cooked Nether Wart; `/dumptags` item `creativedelight:food_type/cooked/veggie` -> Nether Roll only (and its can); not in the cooked-vegetable tag; the can still crafts
 - [ ] **ROLL-24:** Hover the Salmon Maki slice -> "Salmon Maki Roll Slice"
-- [ ] **ROLL-25:** Eat a Golden Roll and a Golden Roll Slice (AppleSkin) -> 20 / 0.6 and 10 / 0.5, the Nourishment 2:00 effect is expected (the `comfort_nourishment` golden rule), not eaten at full hunger, stack 64
+- [ ] **ROLL-25:** Eat a Golden Roll and a Golden Roll Slice (AppleSkin) -> 20 / 0.6 and 10 / 0.5, the Nourishment 2:00 effect is expected (the `comfort_nourishment` golden rule), eaten at full hunger too (all golden food: plan_1.3.1.md R4-2), stack 64
 - [ ] **ROLL-26:** JEI uses of the Golden Roll Slice -> cutting result only; no gilding recipe with the slice as base or result
 - [ ] **ROLL-27:** JEI search "canned" for any roll, slice or medley -> none
 

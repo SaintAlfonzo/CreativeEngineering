@@ -8,6 +8,7 @@ import java.util.Map;
 import com.SaintAlfonzo.exposureextras.ExposureExtras;
 
 import net.minecraft.core.NonNullList;
+import net.minecraft.core.cauldron.CauldronInteraction;
 import net.minecraft.nbt.CompoundTag;
 import net.minecraft.nbt.ListTag;
 import net.minecraft.nbt.Tag;
@@ -22,6 +23,7 @@ import net.minecraft.world.item.Item;
 import net.minecraft.world.item.ItemStack;
 import net.minecraftforge.common.extensions.IForgeMenuType;
 import net.minecraftforge.eventbus.api.IEventBus;
+import net.minecraftforge.fml.event.lifecycle.FMLCommonSetupEvent;
 import net.minecraftforge.registries.DeferredRegister;
 import net.minecraftforge.registries.ForgeRegistries;
 import net.minecraftforge.registries.RegistryObject;
@@ -64,6 +66,12 @@ public final class CameraBag {
     public static void register(IEventBus modEventBus) {
         ITEMS.register(modEventBus);
         MENUS.register(modEventBus);
+        modEventBus.addListener(CameraBag::commonSetup);
+    }
+
+    /** A water cauldron washes a dyed bag as leather armor: vanilla keys washing on the item in its WATER map. */
+    private static void commonSetup(FMLCommonSetupEvent event) {
+        event.enqueueWork(() -> BY_TIER.values().forEach(bag -> CauldronInteraction.WATER.put(bag.get(), CauldronInteraction.DYED_ITEM)));
     }
 
     /** What a bag slot accepts. Never another bag, nor anything that refuses to go in containers (shulker boxes). */

@@ -306,11 +306,11 @@ count verb=ages block=the_dirty_stuff:tobacco_seeds prop=blockstate n=9 >= 2
 look the first ages line (soaked) has a higher mean than the second (dry); equal means with both at 0 = tobacco never ticked (raise the rounds)
 reject (\[cdevtest\] .*(done=0|error=)|Unknown (item|block|block type|entity)|Incorrect argument for command|Unknown or incomplete command|That position is not loaded|No player was found)
 
-## SQ-CR-03 | Crops: a pineapple sapling plants on sand and coarse dirt, not on grass or farmland
+## SQ-CR-03 | Crops: a pineapple sapling plants on sand, coarse dirt and farmland, not on grass
 @family server/player/farming
 @group A
 @commands the fake player uses a Pineapple Sapling on the top face of sand, coarse dirt, a grass block and farmland
-@pass CR-36: a plant stands above sand and coarse dirt; the space above grass and farmland stays air
+@pass CR-36: a plant stands above sand, coarse dirt and farmland (farmland allowed: owner, 2026-12-10); the space above grass stays air
 @fails Fruits Delight's pineapple block survival rule (`#fruitsdelight:pineapple_grows_on`) or a pack tag edit
 @jars creativedelight
 @code kubejs/server_scripts/tags/blocktags.js
@@ -332,11 +332,11 @@ sleep 1
 > execute unless block 9860 -60 9606 minecraft:air run say S3A CR03SAND
 > execute unless block 9864 -60 9606 minecraft:air run say S3A CR03COARSE
 > execute if block 9868 -60 9606 minecraft:air run say S3A CR03GRASSREFUSED
-> execute if block 9872 -60 9606 minecraft:air run say S3A CR03FARMREFUSED
+> execute unless block 9872 -60 9606 minecraft:air run say S3A CR03FARM
 expect \] S3A CR03SAND\s*$
 expect \] S3A CR03COARSE\s*$
 expect \] S3A CR03GRASSREFUSED\s*$
-expect \] S3A CR03FARMREFUSED\s*$
+expect \] S3A CR03FARM\s*$
 > cdevtest state 9860 -60 9606
 reject (\[cdevtest\] .*(done=0|error=)|Unknown (item|block|block type|entity)|Incorrect argument for command|Unknown or incomplete command|That position is not loaded|No player was found)
 

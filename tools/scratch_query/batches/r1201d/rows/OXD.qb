@@ -202,12 +202,12 @@ bootreject (Mixin apply failed|InvalidInjectionException).*SoapWashableHelperMix
 expect verb=use who=fake hand=main action=block result=(SUCCESS|CONSUME)
 > execute if block 0 100 124 create:fluid_tank[creativeoxidation_stage=unaffected,creativeoxidation_waxed=false] run say oxd05-washed
 waitlog oxd05-washed 10
-## SQ-OXD-06 | break keeps the stage (keepStageOnBreak on and off); place restores; door halves; coin stack (OXD-05, OXD-06)
+## SQ-OXD-06 | break keeps the stage (keepStageOnBreak on and off); place restores; door halves (OXD-05, OXD-06)
 @family server/jarsets/tech
 @group A
 @reviewed 2026-11-28
-@commands Break a weathered waxed Fluid Pipe with an iron pickaxe, read the dropped item's NBT; place a staged pipe, Copper Door and coin stack from NBT stacks; then `keepStageOnBreak` false, restart, break a weathered pipe
-@pass drop NBT `CreativeOxidationStage:"weathered"`, `CreativeOxidationWaxed:1b`; placed pipe `exposed,waxed=true`; both door halves `oxidized`; coin stack block `weathered`; with the option off the drop carries no `CreativeOxidation` key
+@commands Break a weathered waxed Fluid Pipe with an iron pickaxe, read the dropped item's NBT; place a staged pipe and Copper Door from NBT stacks (the coin stack is no target: plan R19); then `keepStageOnBreak` false, restart, break a weathered pipe
+@pass drop NBT `CreativeOxidationStage:"weathered"`, `CreativeOxidationWaxed:1b`; placed pipe `exposed,waxed=true`; both door halves `oxidized`; with the option off the drop carries no `CreativeOxidation` key
 @fails no NBT on the drop: the BlockStateBase.getDrops mixin did not apply or OxidationTargets.isTargetItem missed the item; placed plain: BlockItemMixin (place / placeBlock refmap); only the lower door half: OxidationManager.restorePlaced half lookup; coin stack plain: OxidationEvents.onBlockPlaced (EntityPlaceEvent not fired for CoinStackItem)
 # 2026-12-02 r1203 bf2: the drop fell from y 100 before it was read: a stone floor under both pipes
 > forceload add -16 128 16 144
@@ -232,10 +232,6 @@ waitlog oxd06-pipe-placed 10
 > execute if block 8 101 130 create:copper_door[half=upper,creativeoxidation_stage=oxidized] run say oxd06-door-upper
 waitlog oxd06-door-upper 10
 expect oxd06-door-lower
-> setblock 12 99 130 minecraft:stone
-> cdevtest use 12 99 130 held=createdeco:copper_coinstack{CreativeOxidationStage:'weathered',CreativeOxidationWaxed:0b} face=up stand=14,100,130
-> execute if block 12 100 130 createdeco:copper_coinstack_block[creativeoxidation_stage=weathered] run say oxd06-coins-placed
-waitlog oxd06-coins-placed 10
 edit python3 "$INST/tools/scratch_query/qrun.py" toml config/creativeoxidation-common.toml - keepStageOnBreak false
 restart
 > forceload add -16 128 16 144
@@ -396,11 +392,11 @@ look Spout over a Depot fed water: Cut Iron comes out Exposed Cut Iron and an Ex
 ## CQ-OXD-01 | staged textures and partial models render (OXD-07), Design n' Decor blocks included
 @family client/world/tech
 @group client
-@commands Each of the 34 targets at the four stages on a floor, four shots; boot log
+@commands Each of the 33 targets (the coin stack left them: plan R19) at the four stages on a floor, four shots; boot log
 @pass every staged block shows the matching copper tint on all its copper faces; no purple-black; no missing texture warning naming `creativeoxidation`
 @fails one stage purple-black: a staged PNG missing (oxidizable_textures.txt lists a sprite without its copy) or not stitched (OxidationClient.onTextureStitch); faces unchanged: QuadRemapper did not find the source sprite (manifest entry or UVs); a moving part plain: the staged partial model JSON or its mixin; the chain tiles with a 2 px break between a staged and a plain block (upstream's chain art sits 2 px lower, expected)
 @reviewed 2026-12-04
-# 34 targets along x, the four stages along z; placed without updates so ladders, handles and doors stay
+# 33 targets along x, the four stages along z; placed without updates so ladders, handles and doors stay
 do {"macro": "clean_shot"}
 > forceload add 4000 -16 4079 31
 sleep 3
@@ -502,10 +498,6 @@ pace 0.2
 > cdevtest place 4045 101 3 createdeco:copper_catwalk_stairs[creativeoxidation_stage=exposed] flags=18
 > cdevtest place 4045 101 6 createdeco:copper_catwalk_stairs[creativeoxidation_stage=weathered] flags=18
 > cdevtest place 4045 101 9 createdeco:copper_catwalk_stairs[creativeoxidation_stage=oxidized] flags=18
-> cdevtest place 4047 101 0 createdeco:copper_coinstack_block[creativeoxidation_stage=unaffected] flags=18
-> cdevtest place 4047 101 3 createdeco:copper_coinstack_block[creativeoxidation_stage=exposed] flags=18
-> cdevtest place 4047 101 6 createdeco:copper_coinstack_block[creativeoxidation_stage=weathered] flags=18
-> cdevtest place 4047 101 9 createdeco:copper_coinstack_block[creativeoxidation_stage=oxidized] flags=18
 > cdevtest place 4049 101 0 createdeco:copper_hull[creativeoxidation_stage=unaffected] flags=18
 > cdevtest place 4049 101 3 createdeco:copper_hull[creativeoxidation_stage=exposed] flags=18
 > cdevtest place 4049 101 6 createdeco:copper_hull[creativeoxidation_stage=weathered] flags=18
