@@ -127,12 +127,12 @@ through `cmd`.
 | Step | Does |
 |---|---|
 | `cmd` | Runs a command on the integrated server as the player (`performPrefixedCommand` with the player's source, op level 4); logs the result code; a 0 result fails the test unless `"allow_fail": true` |
-| `look` | `{"from": pos, "at": pos}` or `{"from": pos, "yaw": a, "pitch": b}`: teleports and sets rotation exactly |
+| `look` | `{"from": pos, "at": pos}` or `{"from": pos, "yaw": a, "pitch": b}`: teleports and sets rotation exactly. pos is `"x y z"` or `[x, y, z]`; `at` names the target block: a whole number aims at the block's center on that axis (+0.5), a decimal is the exact point. `from` is the eye: y exact, x and z as `at` (generators-and-tests #61) |
 | `wait` | Ticks (`20`), or `chunks` (every section in render distance compiled), `screen:<class>`, `jei` (JEI runtime ready), `resources` (no reload in progress). Always followed by 3 settle frames |
 | `slot` | Selects a hotbar slot |
 | `use` | Right-clicks the targeted block or the held item through `gameMode.useItemOn` / `useItem` (opens real GUIs: pickling jar, kettle, oven) |
 | `attack` | Left-click on the target (one swing) |
-| `screen` | `inventory`, `creative:<tab>`, `jei_recipes:<item>`, `jei_uses:<item>`, `jei_category:<uid>`, `close` |
+| `screen` | `inventory`, `creative:<tab>`, `jei_recipes:<item>`, `jei_uses:<item>`, `jei_category:<uid>`, `close`; `jei_recipes:fluid:<id>` / `jei_uses:fluid:<id>` for a fluid (an id with no item but a fluid is taken as the fluid) |
 | `tooltip` | Opens the driver's stage screen: flat `#202020` background, the item at the center, its tooltip drawn by the normal path (so Legendary Tooltips, AppleSkin, KubeJS and our tooltip lines all run). Options: `shift`, `ctrl`, `advanced` (F3+H) | Option `"at": [x, y]` places the item at that share of the screen (0 to 1), for edge cases such as a tooltip that must flip left.
 | `hover` | Puts the virtual mouse at GUI coords or on slot N of the open screen (2.7), for tooltips inside a real GUI. Relative forms (any window size, 2026-11-30): `{"anchor": "gui" \| "gui_right" \| "center" \| "screen", "x": dx, "y": dy}` (offset from the container image's top left / top right, the screen center or 0,0) and `{"effect": N}` (the icon of active effect N in an inventory screen's effect column, sorted as drawn; its tooltip shows when the column is compact, under 120 GUI px right of the image; wide, the names print the level). Math in `HoverMath`, harness `tools/client_capture/hover_math_check/run.sh` |
 | `key` | Holds a modifier (`shift`, `ctrl`, `alt`) for the next capture |
@@ -151,7 +151,7 @@ lines to the test's `reads`. Optional `"expect"` / `"reject"` (Java regex, `find
 | `{"assert_screen": "<class or simple name>" \| "none"}` | `assert_screen <open screen class>`; fails on mismatch |
 | `{"screen_info": true}` | `screen_info <class> title "<title>"` |
 | `{"slot_item": N}` | `slot_item N <id> x<count> [nbt <snbt>]` or `empty`; slot of the open container, else player inventory index |
-| `{"tooltip_text": "<id>" \| {"slot": N} \| "held", "shift", "ctrl", "alt", "advanced", "nbt", "count"}` | `tooltip_text <id> <i>: <line>` per line, from `getTooltipLines` (Forge tooltip event included, virtual modifiers held) |
+| `{"tooltip_text": "<id>" \| {"slot": N} \| "held", "shift", "ctrl", "alt", "advanced", "nbt", "count"}` | `tooltip_text <id> <i>: <line>` per line: the lines as drawn, `getTooltipLines` (Forge tooltip event) plus the tooltip image, after `RenderTooltipEvent.GatherComponents` (Quark's saturation word, render-time edits); a non-text component reads `[ClassName]`; `"gather": false` gives the `getTooltipLines` lines only (virtual modifiers held) |
 | `{"player_pos": true}` | `player_pos x y z yaw a pitch b ground <bool> dim <dim>` |
 | `{"player_motion": true}` | `player_motion v dx dy dz moved dx dy dz hspeed h bps b` (velocity, last tick's real move) |
 | `{"held": true}` | `held main <id> x<n> off <id> x<n>` |
@@ -182,7 +182,8 @@ containers flattened), never from window pixels; clicks go through the screen's 
 |---|---|
 | `{"click_slot": N, "button": 0, "shift": false}` | clicks slot N of the open container (shift-click through the virtual Shift) |
 | `{"click_widget": REF, "button": 0}` | REF: `"label"` (message, exact then substring, case-insensitive), `N` (index in `READ widgets`), `{"class": "EditBox", "n": 0}` |
-| `{"eat": true}` | holds the use key until one is eaten or drunk (an empty bottle or bucket counts); fails after 200 ticks |
+| `{"eat": true}` | holds the use key until one serving is eaten or drunk: the finish-using event, any change of the held stack, or a hunger or saturation rise (multi-serving cans and bowl foods count); fails after 200 ticks |
+| `{"respawn": true}` | respawns a dead player (creative flight after a respawn) and zeroes fall distance and fire; fails when still dead after 200 ticks. Every run_captures test and every qrun client row start with it; that failure stops the batch (generators-and-tests #58) |
 | `{"type_into": REF \| null, "text": "...", "clear": true, "enter": false}` | clicks REF (null: keep the focused widget), clears an EditBox, types each character through the screen's `charTyped`; the note has the EditBox value |
 | `{"scroll": d, "at": REF}` or `{"scroll": d, "x": gx, "y": gy}` | `mouseScrolled` there (default screen center) |
 | `{"click": {"x": gx, "y": gy} \| {"px": wx, "py": wy}, "button": 0}` | raw click in GUI coordinates or window pixels |
@@ -360,7 +361,9 @@ Item 5 (paired client + server batches) builds on it.
   `raw/`), never the client.
 - `reset: true` runs the per-test reset (close screen, release keys, creative, clear, effects, noon, clear weather)
   first. After every request the driver releases virtual modifiers, the virtual mouse and the movement keys.
-- The host treats a heartbeat older than 60 s as a dead or hung client (`ChannelError`). Log markers per request:
+- The heartbeat is written every 2 s by a daemon thread: `time` (the write) and `tick_time` (the last client tick).
+  The host treats a heartbeat file older than 60 s as a dead client and no client tick for 900 s as a hung one
+  (`ChannelError`); a reload that blocks the client thread for minutes is waited for (generators-and-tests #60). Log markers per request:
   `[cdevcapture] BEGIN <id> seq <n>`, `STEP ...`, `READ ...`, `CMD ...`, `END <id> ok|fail`.
 
 `qrun.py client GAME BATCH RES` uses the channel whenever `GAME/cdev_channel/` exists (`--xdotool` forces the window
@@ -398,9 +401,8 @@ golden egg odds), sound, anything that needs a real player's survival play over 
 - D3 (default taken): copy of the instance's `config/`; `--fresh-config` for pack-default checks.
 - D4 (open, owner): test IDs for queue rows that have no writeup test ID. The first spec set uses the queue ID with a
   letter (`CQ-NEW-04a`); alternative: give each such row a writeup test ID first.
-- D5 (open, owner): `tooltip_text` reads `getTooltipLines` (Forge tooltip event included) but not
-  `RenderTooltipEvent.GatherComponents` additions or image components (AppleSkin bars); those stay captures. Is that
-  the right split for the names / tooltip rows, or should a later TX-09 dump hook the render path too?
+- D5 (closed by [plan_scratch_fixes_1210.md](plan_scratch_fixes_1210.md) G6a): `tooltip_text` reads the gathered lines
+  (after `RenderTooltipEvent.GatherComponents`); image components read as `[ClassName]`, their pixels stay captures.
 
 ### 4.2 Decisions taken in this design
 

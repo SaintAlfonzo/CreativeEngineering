@@ -154,8 +154,8 @@ Survival, Overworld, a fresh obsidian frame (4 × 5, corners optional) each time
 - [ ] **NP-04 Z axis:** build the frame along the other axis -> same result for NP-01 and NP-03.
 - [ ] **NP-05 Travel and return:** go through the NP-03 portal -> a portal forms in the Nether; walk back through it ->
   back in the Overworld.
-- [ ] **NP-06 Smaller frame:** the smallest frame Smaller Nether Portals allows -> Dark Fire lights it; flint and steel
-  ruins it.
+- [ ] **NP-06 Smaller frame:** the minimum interior is 1 x 2 (walkable; owner, 2026-12-10, generators-and-tests #54): a
+  1 x 1 interior makes no portal; a 1 x 2 one -> Dark Fire lights it; flint and steel ruins it.
 - [x] **NP-07 Big frame:** a 23 × 23 frame (vanilla's largest) -> Dark Fire lights it; flint and steel turns it all to
   crying obsidian. *2026-12-04 scratch server PASSED (r1204, SQ-W2G-02).*
 - [x] **NP-08 Open frame:** a frame with one block missing -> flint and steel just lights fire (no portal shape, so

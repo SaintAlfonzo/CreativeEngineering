@@ -81,7 +81,7 @@ Tomato Sauce); add the 1.2.11 grid recipe, Corn Dog + Tomato Sauce, through NCH.
 | Farmer, Novice | buys corn for 1 emerald (upstream 16-32 or 32-48 a trade; default 24), through `trades.js` in CD's `corn_delight/` like the Veggies farmer trades |
 | Farmer, Apprentice | sells Cornbread and Tortillas (upstream 6-16 for 6-20 emeralds; default 8 each for 8 emeralds, adjust at build) |
 | Wandering Trader | sells Corn (the crop), and the Popcorn Box in RARE (upstream meant it as rare, it landed in the common list by a bug). Kernels are already sold in COMMON ([wandering_trades.js](../kubejs/server_scripts/economy/wandering_trades.js)). Prices follow the pack's `t.sell` conventions |
-| Villager food pool | Corn joins the food villagers pick up and share, **and counts as breeding food**: it gets a food-point value in `Villager.FOOD_POINTS` so a villager holding or being given corn becomes willing to breed (the value matching the vanilla carrot, 1, unless upstream differs). Same method as Vintage and Veggies for the pickup list (they combine with the current `Villager.WANTED_ITEMS`; see [vintage_delight.md](vintage_delight.md) 18 Mob audit); the `FOOD_POINTS` map is new for the pack, so check no other mod replaces it |
+| Villager food pool | Corn joins the food villagers pick up and share, **and counts as breeding food**: it gets a food-point value in `Villager.FOOD_POINTS` so a villager holding or being given corn becomes willing to breed (the value matching the vanilla carrot, 1, unless upstream differs). Same method as Vintage and Veggies for the pickup list (they combine with the current `Villager.WANTED_ITEMS`; see [vintage_delight.md](vintage_delight.md) 18 Mob audit); the `FOOD_POINTS` map is new for the pack, so check no other mod replaces it. In play, villagers do not breed on corn (Minecraft Comes Alive villagers; intended, owner, 2026-12-10, generators-and-tests #54) |
 
 ### 2.7 Not done here
 
@@ -120,7 +120,7 @@ breaking the corn with a knife: SQ-CORN-04b). Client half: CQ-CORN-01 (CORN-01, 
 - [x] **CORN-07:** Corn Dog + Tomato Sauce in the grid gives a Classic Corn Dog (bowl back). *2026-12-04 scratch server PASSED (r1204, SQ-W4D-01).*
 - [ ] **CORN-08:** Farmer trades (buy 24 corn; sell 8 cornbread / 8 tortillas for 8 emeralds); wandering trader corn (common) and
   Popcorn Box (rare).
-- [ ] **CORN-09:** A villager picks up corn from the ground, and two villagers with corn in reach breed.
+- [ ] **CORN-09:** A villager picks up corn from the ground. Villagers do not breed on corn (owner, 2026-12-10; generators-and-tests #54).
 - [x] **CORN-10:** `logs/latest.log` after boot: `[corn-delight] corn is villager food`, no KubeJS error from `corn_delight/`. *2026-12-04 scratch server PASSED (r1204, SQ-W3D-13).*
 - [ ] **CORN-11:** After `/dumpall`: `python3 tools/food_catalog.py --check` and `python3 tools/food_families.py` list the Corn
   Popsicle under `frozen/popsicle` (classify it there if not), then `tools/gen_can_types.py` for the family's can rule

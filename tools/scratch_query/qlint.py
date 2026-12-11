@@ -39,6 +39,9 @@ Lint codes (E = the row will fail or mislead, W = risk; exit 1 when any E):
   more codes   verb, box, reply, bot, self, odds, toml ... : qprecheck.py (`qrun.py lint` and qprescreen.py only)
   E restart    restart with an argument that is not seconds, restart in a client batch, or an edit line with no
                restart after it in the same row (qrun runs edit lines only at a restart)
+  E pair       srv> / cli> / srv:expect lines in a client lint (W in a server lint): only qrun.py pair runs them; a
+               pair batch (file name with "pair") or a row whose @group says pair is fine
+  E look       a `do` look step the capture driver refuses: from / at not "x y z" or [x, y, z], at without from
 """
 import json
 import os
@@ -145,11 +148,73 @@ def _shell_grepc(cmd):
 	return bool(re.search(r"\bgrep\b.*\s-[A-Za-z]*c|\bgrep\b.*--count", segs[-1]))
 
 
-def lint_rows(rows, all_rows, client=False, vars0=None, logs=None, perrors=()):
+def _pair_findings(r, client, pair=False):
+	"""srv> / cli> / srv:expect lines outside a pair run: only `qrun.py pair` has two sides, a client or server run
+    refuses the row (generators-and-tests #62). E in a client lint (--client), W otherwise; none for a pair batch
+    (file name with "pair") or a row whose @group says pair."""
+	sided = [ln for (w, _, _), ln in zip(r["steps"], r["lines"]) if ":" in w]
+	if not sided or pair or "pair" in r.get("meta", {}).get("group", "").lower():
+		return []
+	return [("E" if client else "W", "pair", r["id"], sided[0],
+			 "srv>/cli> lines need qrun.py pair (a client or server run refuses the row); say (pair) in its @group")]
+
+
+LOOK_TOKEN = re.compile(r"-?\d+(?:\.\d+)?|\{[A-Za-z_][A-Za-z_0-9]*(?:[+-]\d+)?\}")
+
+
+def _look_pos_err(v):
+	"""None when v is a capture-driver position: an "x y z" string or a JSON array of 3 numbers (generators-and-tests
+    #61); else the reason."""
+	if isinstance(v, list):
+		toks = v
+		if len(toks) != 3 or not all(isinstance(t, (int, float)) and not isinstance(t, bool) for t in toks):
+			return f"{json.dumps(v)} is not 3 numbers"
+		return None
+	if not isinstance(v, str):
+		return f"{json.dumps(v)} is neither \"x y z\" nor [x, y, z]"
+	toks = v.split()
+	if len(toks) != 3 or not all(LOOK_TOKEN.fullmatch(t) for t in toks):
+		return f"{v!r} is not 3 numbers"
+	return None
+
+
+def _look_findings(r):
+	"""E look: a `do` look step the capture driver refuses (bad from / at, at without from, no aim)."""
+	F = []
+	for (w, a, _), ln in zip(r["steps"], r["lines"]):
+		if w.rpartition(":")[2] != "do":
+			continue
+		try:
+			steps = json.loads(VAR_RX.sub("0", a))
+		except ValueError:
+			continue    # a do line qrun's own json check reports at run time
+		for s in steps if isinstance(steps, list) else [steps]:
+			if not isinstance(s, dict) or "look" not in s:
+				continue
+			lk = s["look"]
+			if not isinstance(lk, dict):
+				F.append(("E", "look", r["id"], ln, "look wants an object {from, at} or {yaw, pitch}"))
+				continue
+			for k in ("from", "at"):
+				if k in lk:
+					err = _look_pos_err(lk[k])
+					if err:
+						F.append(("E", "look", r["id"], ln, f"look {k}: {err}"))
+			if "at" in lk and "from" not in lk:
+				F.append(("E", "look", r["id"], ln, "look at needs a from (the eye position)"))
+			if "at" not in lk and not ("yaw" in lk and "pitch" in lk):
+				F.append(("E", "look", r["id"], ln, "look needs at, or yaw and pitch"))
+	return F
+
+
+def lint_rows(rows, all_rows, client=False, vars0=None, logs=None, perrors=(), pair=False):
 	"""Findings [(sev, code, row id or '', line, msg)]. rows: the selected rows in order; all_rows: every row
     of the batch (for messages about skipped rows). logs: {row id: [lines]} from an earlier run."""
 	F = []
 	vars0 = set(vars0 or ())
+	for r in rows:
+		F += _pair_findings(r, client, pair)
+		F += _look_findings(r)
 	# pair batches (TX-30): 'srv:expect', 'cli:cmd' ... are linted as the plain directive
 	rows = [dict(r, steps=[(w.rpartition(":")[2], a, p) for w, a, p in r["steps"]]) for r in rows]
 	all_rows = [dict(r, steps=[(w.rpartition(":")[2], a, p) for w, a, p in r["steps"]]) for r in all_rows]
@@ -422,7 +487,7 @@ def load(batch, opts):
 
 def lint(batch, opts):
 	rows, sel, vars0, logs, perr = load(batch, opts)
-	out = lint_rows(sel, rows, opts.get("client"), vars0, logs, perr)
+	out = lint_rows(sel, rows, opts.get("client"), vars0, logs, perr, pair="pair" in os.path.basename(batch).lower())
 	import qfamily
 	out += qfamily.lint_rows(sel)
 	import qprecheck

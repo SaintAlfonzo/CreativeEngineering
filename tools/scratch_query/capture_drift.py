@@ -22,7 +22,7 @@ def main(a):
 		for ln in r.splitlines():
 			m = re.match(r'do \{"look": \{"from": "([-\d. ]+)"', ln)
 			if m:
-				last = [float(x) for x in m.group(1).split()]
+				last = m.group(1).split()
 			m = re.match(r"shot (\S+)", ln)
 			if m and last:
 				want[f"{rid}_{m.group(1)}"] = last
@@ -34,7 +34,8 @@ def main(a):
 		n += 1
 		p = json.load(open(f))["player"]
 		w = want[name]
-		exp = [w[0] + 0.5, w[1] - 1.62, w[2] + 0.5]
+		# the driver centers a whole-number x / z on its block and takes a decimal one as is (Steps.Look.point)
+		exp = [float(w[0]) + (0 if "." in w[0] else 0.5), float(w[1]) - 1.62, float(w[2]) + (0 if "." in w[2] else 0.5)]
 		d = max(abs(x - y) for x, y in zip(p, exp))
 		if d > lim:
 			bad += 1

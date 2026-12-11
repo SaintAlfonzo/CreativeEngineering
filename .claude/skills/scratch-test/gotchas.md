@@ -311,7 +311,12 @@ the removed `feature_writeup/testing/scratch_queue.md` under "World groups" (git
   "likely unloaded" false positives (r1206cs).
 - Rows' `$OUT` is unset in the row shell: a stamp written to `$OUT/...` lands cwd-relative; take the path from the row's own prep or a literal run dir (r1209ff SQ-CM-44).
 - Block-entity ids differ from block ids: `vinery:storage` for the Vinery storage blocks, `another_furniture:planter_box` for planter boxes; a `data get` or `expect` on the block id finds nothing (r1209ff).
-- Capture-driver `look`: the string is "x y z" (a JSON array gives "bad step: null"); the driver adds +0.5 to `at` y and doubles an x.5, so give whole-block x/z and an eye y a block clear of the platform (102.6 on a y 101 platform), not the block top; worth a lint (r1209ff, generators-and-tests #61).
+- Capture-driver `look` (generators-and-tests #61, fixed): `from` and `at` take an `"x y z"` string or a JSON array
+  `[x, y, z]`. `at` names the target block itself (the floor block at y 100, not the air cell above it): a whole
+  number aims at that block's center on its axis (+0.5), a decimal (`101.2`, `4.5`) is the exact point and gets no
+  +0.5. `from` is the eye: y always exact, x and z follow the same rule. `qrun.py lint` reports a malformed look as
+  E look. Before the fix every `at` component got +0.5 (decimals too) and a decimal `from` x / z was doubled; rows
+  written for that (`at` y one above the block, "101.5" for a center) now aim half a block lower.
 - Since the Creative Elements split (de498278c, 2026-12-06) the `[fleet_footed]`, `[boat_friction]`, `[shrapnel]`,
   `[item_physics]`, `[surface]`, `[melting]`, `[debug]`, `[mixins]` sections live in `creativeelements-common.toml`.
   A boot-1 `@@prep toml creativecompat-common.toml ...` still works (MovedKeys copies the sections into the new file at
@@ -750,7 +755,7 @@ the removed `feature_writeup/testing/scratch_queue.md` under "World groups" (git
   are about 5 s apart, so use one `/function` for anything that must happen together (r1108cge2).
 - Client speeds: read them from client position steps; server-side motion values for a real player are not the client's
   (r1115 phase 11).
-- `do {"look": {"from": ..., "at": ...}}` takes block coordinates and adds 0.5 to x and z itself (cdevcapture `Steps.Look`): a centered `from "0.5 102.6 -1.5"` lands on the block edge (x 1.0) and the crosshair misses, so `use` uses the item and the screen wait times out. Give whole numbers (CQ-TSL-02, r1123cx 2026-11-23).
+- `do {"look": ...}` coordinates: see the Capture-driver `look` entry above (whole number = block center, decimal = exact; CQ-TSL-02, r1123cx 2026-11-23, superseded by generators-and-tests #61).
 
 - `do {"look": {"from": ...}}` `from` is the eye position: on a floor whose top is y -61 use y -58.38; `-60` puts the
   feet in the ground and a survival player suffocates. A death screen makes every later `screen` step time out (601
@@ -758,23 +763,43 @@ the removed `feature_writeup/testing/scratch_queue.md` under "World groups" (git
   player on the floor (`tp`) before `gamemode survival`, or fall damage kills it the same way (r1124w7).
 - `--config FILE:SECTION:KEY=-1` on an int key below its range is clamped to the range bound by Forge 43, not reset to
   the default; a wrong type (`KEY='"x"'`) resets it to the default (r1124w7, CQ-RPS-15).
-- Capture-driver `look` takes `from` as a string `"x y z"`; an array logs "bad step: null" and the player never turns,
-  so later `target` reads miss. `cmd` steps that legitimately change nothing (`/gamemode` to the same mode, `/fill` on
+- Capture-driver `look` takes `"x y z"` or `[x, y, z]` (arrays since generators-and-tests #61; before, "bad step:
+  null"). `cmd` steps that legitimately change nothing (`/gamemode` to the same mode, `/fill` on
   air) fail unless `"allow_fail": true`. `wait` over 600 ticks times out: split it (r1206cs).
 - Client heap: with the 2026-12-06 jars (Cold Sweat, Creative Elements, Frostbitten Backport) the 4 GB default died with
   OutOfMemoryError (Distant Horizons world gen, then JEI plugin load without it): `serve --xmx 6G --drop
   'DistantHorizons-*.jar'` (r1206cs). r1208oxd: `--xmx 6G` alone (Distant Horizons kept) joined and ran 34 rows. `qrun.py pair` launched its client at the default and never joined in 590 s.
-- Capture client, dead player (r1209ff): no batch respawns a dead player and later rows run on a removed player (position packets to a removed player, no Spice of Life capability), so food tooltips throw FoodListNotFoundException or UIElement.render NPEs and the client crashed three times; fall distance also carries across `/tp`, so a survival row can die on a platform. `doImmediateRespawn true` in the capture world (batches/r1209ff/setup.qb) keeps a death from looping on the death screen, but over a cleared spawn area it loops deaths; give survival rows a respawn and a fall-distance reset (generators-and-tests #58). The death screen also makes every later `screen close` time out.
-- Capture driver heartbeat is 60 s: a `/reload` after F3+T keeps the client busy longer and the driver aborts the row (r1209ff CQ-CR-07); restart the client before reruns that follow an F3+T batch.
-- The driver `eat` step only sees a stack-count drop, so multi-serving cans read "nothing eaten" (generators-and-tests #57); capture world spawn area was damaged by the void falls, a fresh capture world is needed (#59) (r1209ff).
+- Capture client, dead player (r1209ff; driver fix generators-and-tests #58: every run_captures test and every qrun
+  client row now starts with a `{"respawn": true}` step that respawns a dead player into creative flight and zeroes
+  fall distance and fire on both sides; a player still dead after 200 ticks stops the batch, `ABORT: player dead`.
+  A death inside a row stays allowed, so `wait screen:DeathScreen` rows work; the result gets `player_dead`). Before:
+  no batch respawned a dead player and later rows run on a removed player (position packets to a removed player, no Spice of Life capability), so food tooltips throw FoodListNotFoundException or UIElement.render NPEs and the client crashed three times; fall distance also carries across `/tp`, so a survival row can die on a platform. `doImmediateRespawn true` in the capture world (batches/r1209ff/setup.qb) keeps a death from looping on the death screen, but over a cleared spawn area it loops deaths; give survival rows a respawn and a fall-distance reset (generators-and-tests #58). The death screen also makes every later `screen close` time out.
+- Capture driver heartbeat (generators-and-tests #60, fixed): a daemon thread writes `state.json` every 2 s with `time`
+  (the write) and `tick_time` (the last client tick). chan.py gives up when `time` is over 60 s old (JVM gone) or no
+  client tick came for 900 s (hung), so a `/reload` after F3+T that blocks the client thread a few minutes is waited
+  for (r1209ff CQ-CR-07 aborted on the old 60 s tick heartbeat). A driver jar older than the fix still has the 60 s limit.
+- The driver `eat` step (generators-and-tests #57, fixed) counts a serving as eaten on Forge's finish-using event, any
+  change of the held stack (count, item, data) or a hunger or saturation rise, so multi-serving cans and foods that
+  return a bowl read as eaten; the note says which. Capture world (#59): `run_captures.py serve` deletes
+  `GAME/saves/<world>` on every launch and the driver creates a fresh flat world, so a damaged spawn area or a
+  persisted `doImmediateRespawn` lasts one launch only (not with `--world-src`, whose copy is kept).
+- `tooltip_text` reads the final lines (generators-and-tests G6a): the ItemTooltipEvent lines plus the item's tooltip
+  image, then Forge's `RenderTooltipEvent.GatherComponents`, as the screen does before drawing; so Quark's saturation
+  word (Intoxicating Drink, Disgusting Snack) and the pack's render-time edits (Raspberry Pie's Diversity line) are in.
+  A non-text component reads `[ClassName]` (Quark's `[FoodComponent]`); `"gather": false` gives the old lines.
+- JEI screens take fluids: `jei_uses:fluid:<id>` / `jei_recipes:fluid:<id>`; an id with no item but a fluid
+  (`jei_uses:create:potion`) is taken as the fluid (generators-and-tests G6a).
+- `srv>` / `cli>` / `srv:expect` lines run only in `qrun.py pair`: a plain client or server run marks the row
+  INCONCLUSIVE (HARNESS) instead of sending them to the one game, and `qrun.py lint --client` reports E pair unless the
+  file name or the row's @group says pair (generators-and-tests #62).
 
 - (r1210c) Capture batches: `tools/scratch_query/batches/r1210c/reset.qb` (respawn if dead, creative on the floor,
   clean_shot, `gamerule fallDamage false`, loose entities killed, origin cleared) between every `qclient_list.py`
   line kept a whole client pass alive; without fallDamage off, survival rows still died of fall damage inside the row
   on their y 100 platforms and the client crashed on the dead player (generators-and-tests #58).
-- (r1210c) `look.at` adds 0.5 to y as well as x and z: an `at` y of 101 on a block whose top is 101 aims half a block
-  over it, so `use` and `target` hit the floor or the block behind (CM-10, CQ-FF-10, FF-16, CQ-PL-10, CQ-WL-08).
-  `look.from` y is the eye: on a y 100 floor top use about 101.6 (FBB-01b, -07b, -10b).
+- (r1210c) `look.at` names the block itself: an `at` y of 101 on a block whose top is 101 (block y 100) aims at the
+  air cell above it, so `use` and `target` hit the floor or the block behind (CM-10, CQ-FF-10, FF-16, CQ-PL-10,
+  CQ-WL-08). `look.from` y is the eye: on a y 100 floor top use about 101.6 (FBB-01b, -07b, -10b).
 - (r1210c) Client id lists: some `CQ-` rows are server rows (`@client false`, pbot verbs, `@group A`: CQ-PSU-05,
   CQ-WC-06, CQ-SINK-*, CQ-RPI-01, -39, CQ-OB-04, CQ-SLT-02); check `@client` before planning a client launch. Client
   RES dirs sit one level deeper (`perf/runs/RUN/client/*_res/`): a "never run" filter on `perf/runs/*/*_res/` misses them.

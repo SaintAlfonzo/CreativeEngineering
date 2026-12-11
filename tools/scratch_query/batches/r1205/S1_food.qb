@@ -73,12 +73,12 @@ expect Found 1 matching items? on player cp1
 > pbot remove cp2
 reject (\[cdevtest\] .*(done=0|error=)|Unknown or incomplete command|Incorrect argument for command)
 
-## SQ-CORN-09 | Corn: a villager picks corn up from the ground; two villagers with corn and beds breed
+## SQ-CORN-09 | Corn: a villager picks corn up from the ground (corn is not breeding food: owner ruling 2026-12-10, generators-and-tests #54)
 @family server/entities/food
 @group A
-@commands two adult Minecraft Comes Alive villagers in a closed pen with 3 beds, 16 corn dropped beside them, 3 in-game days by `tickwarp`
-@pass CORN-09: corn leaves the ground and shows in a villager's inventory; at least 3 villagers in the pen at the end (a baby)
-@fails Creative Delight compat/CornDelightCompat (WANTED_ITEMS, FOOD_POINTS); if pick-up works but no baby: Minecraft Comes Alive villagers may not use vanilla food breeding (owner question)
+@commands two adult Minecraft Comes Alive villagers in a closed pen with 3 beds, 16 corn dropped beside them, 1200 ticks by `tickwarp`
+@pass CORN-09: corn leaves the ground and shows in a villager's inventory. No baby is expected: villagers do not breed on corn (owner, 2026-12-10)
+@fails Creative Delight compat/CornDelightCompat (WANTED_ITEMS)
 @sources feature_writeup/corn_delight.md
 @code development/creativeDelight/src/main/java/com/SaintAlfonzo/creativedelight/compat/CornDelightCompat.java
 @reviewed 2026-12-04
@@ -108,10 +108,6 @@ waitlog verb=tickwarp end=done 300
 > cdevtest items 11209 -60 11042 6 keep
 > execute as @e[tag=cn9v] if data entity @s Inventory[{id:"corn_delight:corn"}] run say S1CORN CN9PICKED
 expect \] S1CORN CN9PICKED$
-> cdevtest tickwarp 72000
-waitlog verb=tickwarp end=done 1800
-> cdevtest entities 11209 -59 11041 8 type=#zq:villagers
-expect verb=entities n=([3-9]|\d{2,}) by_type=
 > kill @e[type=#zq:villagers,x=11209,y=-60,z=11041,distance=..10]
 > kill @e[type=minecraft:item,x=11209,y=-60,z=11041,distance=..10]
 reject (\[cdevtest\] .*(done=0|error=)|Unknown or incomplete command|Incorrect argument for command)
