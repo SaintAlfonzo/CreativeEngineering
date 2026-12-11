@@ -1378,15 +1378,17 @@ look the five armor lines read 9, 21, 32, 40 (full set) and 40 with the upgraded
 @fails mixin error: SRG target `m_213676_` / `m_191824_` wrong; ground placements with the switch off: swap ignores the switch
 @superseded covered by SQ-PS15-29 (off half)
 
-## SQ-PS15-29 | Canopy-proof wild crops: more bell peppers reach the jungle floor with the switch on
+## SQ-PS15-29 | Canopy-proof wild crops: more jungle wild crops reach the floor with the switch on
 @family server/worldgen/features
 @group B
-@commands An all-jungle scratch dimension: 400 x 400 blocks generated with `wildCropCanopyProofHeightmap` off, another 400 x 400 with it on, wild bell peppers counted offline
-@pass on: 8 or more wild bell peppers and over twice the count with it off
+@commands An all-jungle scratch dimension: 400 x 400 blocks generated with `wildCropCanopyProofHeightmap` off, another 400 x 400 with it on, the canopy-proof jungle wild crops (wild cucumbers, mini melons, wild tea bushes) counted offline
+@pass on: 8 or more of those crops and over twice the count with it off
 @fails `HeightmapPlacementCanopyMixin`, tag `creativedelight:canopy_proof` without the placed feature. Untagged features are not covered
 @client false
 @jars creativedelight
-@reviewed 2026-12-04
+@reviewed 2026-12-11
+# r1210u fix: wild bell peppers left the jungles on 2026-12-02 (wild_crops.json: warm dry grassy), so the all-jungle dimension
+# had none; the row now counts the canopy_proof features whose rules still reach minecraft:jungle
 > chunky cancel
 > chunky world zztest:ps15_jungle
 > chunky shape square
@@ -1396,7 +1398,7 @@ look the five armor lines read 9, 21, 32, 40 (full set) and 40 with the upgraded
 waitlog Task finished for zztest:ps15_jungle 1800
 > save-all flush
 waitlog Saved the game 300
-shell L="$(sed -n 's/^level-name=//p' server.properties)/dimensions/zztest/ps15_jungle"; python3 -I $INST/tools/scratch_query/region_blocks.py blocks "$L" '^rusticdelight:wild_bell_peppers$' --box 1500 1300 1900 1700 --json ps15_off.json | sed -n 1,2p
+shell L="$(sed -n 's/^level-name=//p' server.properties)/dimensions/zztest/ps15_jungle"; python3 -I $INST/tools/scratch_query/region_blocks.py blocks "$L" '^(vintagedelight:wild_cucumbers|delightful:mini_melon|farmersrespite:wild_tea_bush)$' --box 1500 1300 1900 1700 --json ps15_off.json | sed -n 1,2p
 edit python3 $INST/tools/scratch_query/qrun.py toml config/creativedelight-common.toml worldgen wildCropCanopyProofHeightmap true
 restart 900
 > chunky cancel
@@ -1408,8 +1410,8 @@ restart 900
 waitlog Task finished for zztest:ps15_jungle 1800
 > save-all flush
 waitlog Saved the game 300
-shell L="$(sed -n 's/^level-name=//p' server.properties)/dimensions/zztest/ps15_jungle"; python3 -I $INST/tools/scratch_query/region_blocks.py blocks "$L" '^rusticdelight:wild_bell_peppers$' --box 2500 1300 2900 1700 --json ps15_on.json | sed -n 1,2p
-shell python3 -I -c "import json,sys; a,b=(json.load(open('ps15_%s.json'%k))['total'] for k in ('off','on')); print('wild bell peppers off', a, 'on', b); sys.exit(0 if b >= 8 and b > 2*a else 1)"
+shell L="$(sed -n 's/^level-name=//p' server.properties)/dimensions/zztest/ps15_jungle"; python3 -I $INST/tools/scratch_query/region_blocks.py blocks "$L" '^(vintagedelight:wild_cucumbers|delightful:mini_melon|farmersrespite:wild_tea_bush)$' --box 2500 1300 2900 1700 --json ps15_on.json | sed -n 1,2p
+shell python3 -I -c "import json,sys; a,b=(json.load(open('ps15_%s.json'%k))['total'] for k in ('off','on')); print('canopy-proof jungle crops off', a, 'on', b); sys.exit(0 if b >= 8 and b > 2*a else 1)"
 edit python3 $INST/tools/scratch_query/qrun.py toml config/creativedelight-common.toml worldgen wildCropCanopyProofHeightmap false
 restart 900
 reject (\[cdevtest\] .*(done=0|error=)|Unknown (item|block|block type|entity)|Incorrect argument for command|Unknown or incomplete command|That position is not loaded|No player was found)
