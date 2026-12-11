@@ -13,7 +13,9 @@
 	Icebox = [["minecraft:snowball", 10], ["minecraft:snow", 10], ["minecraft:snow_block", 90], ["minecraft:powder_snow_bucket", 100], ["minecraft:ice", 250], ["minecraft:packed_ice", 1000], ["minecraft:blue_ice", 2500], ["immersive_weathering:icicle", 30]]
 	Hearth = [["#minecraft:planks", 10], ["#minecraft:coals", 55], ["#minecraft:logs_that_burn", 40], ["minecraft:dried_kelp_block", 40], ["minecraft:coal_block", 500], ["minecraft:magma_block", 333], ["minecraft:lava_bucket", 1000], ["minecraft:blaze_rod", 80], ["minecraft:blaze_powder", 40], ["minecraft:fire_charge", 50], ["minecraft:magma_cream", 40], ["immersiveengineering:coal_coke", 110], ["immersiveengineering:coke", 1000], ["create:blaze_cake", 200], ["minecraft:snowball", -10], ["minecraft:snow", -10], ["minecraft:snow_block", -90], ["minecraft:powder_snow_bucket", -100], ["minecraft:ice", -250], ["minecraft:packed_ice", -1000], ["minecraft:blue_ice", -2500], ["immersive_weathering:icicle", -30]]
 
-# Insulating armor (temperature #8, CS-61): the pack's clothing table covers leather, goat fur and the other warm and cool
-# sets, so Cold Sweat's own insulation is kept only for its hoglin (heat) and chameleon (adaptive) sets; it adds on top.
+# Insulation (temperature #55, CS-114): sewing is the pack's insulation kinds ([temperature.clothing] insulationKinds in
+# creativeelements-common.toml; the sewing table opens the pack's menu), so Cold Sweat's insulators and the built-in
+# points of its insulating armor are empty. Its insulating curios still count.
 [Insulation]
-	"Insulating Armor" = [["cold_sweat:hoglin_helmet", 0, 10], ["cold_sweat:hoglin_chestplate", 0, 14], ["cold_sweat:hoglin_leggings", 0, 12], ["cold_sweat:hoglin_boots", 0, 10], ["cold_sweat:chameleon_helmet", 10, 0.0085, "adaptive"], ["cold_sweat:chameleon_chestplate", 14, 0.0085, "adaptive"], ["cold_sweat:chameleon_leggings", 12, 0.0085, "adaptive"], ["cold_sweat:chameleon_boots", 10, 0.0085, "adaptive"]]
+	"Insulation Ingredients" = []
+	"Insulating Armor" = []

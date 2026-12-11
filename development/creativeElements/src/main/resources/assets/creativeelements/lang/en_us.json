@@ -107,5 +107,15 @@
   "creativeelements.wthit.block_heat": "Heat: %s",
   "creativeelements.wthit.block_heat.value": "%s (%s)",
   "creativeelements.wthit.block_heat.soul": "Endothermic, toward %s",
-  "config.waila.plugin_creativeelements.block_heat": "Block Heat"
+  "config.waila.plugin_creativeelements.block_heat": "Block Heat",
+  "creativeelements.insulation.sewn": "Insulated with %s",
+  "creativeelements.insulation.sewn_immune": "Insulated with %s: immune to temperature",
+  "creativeelements.jei.sewing": "Sewing Table: Insulation",
+  "creativeelements.jei.sewing.side.cold": "Cold insulation: %s levels for 4 pieces, %s each",
+  "creativeelements.jei.sewing.side.heat": "Heat insulation: %s levels for 4 pieces, %s each",
+  "creativeelements.jei.sewing.side.both": "Cold and heat insulation: %s levels each side for 4 pieces, %s each",
+  "creativeelements.jei.sewing.side.immune": "Immune to temperature: counts as a dragon armor piece",
+  "creativeelements.jei.sewing.returns": "Unsewing gives back %s, not the item sewn",
+  "creativeelements.jei.sewing.split": "Put the piece in the right slot to unsew it; nothing is lost",
+  "creativeelements.jei.sewing.rules": "Costs 2, a chestplate 4. Armor made of a material cannot take it; dragon armor cannot be insulated."
 }

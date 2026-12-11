@@ -50,16 +50,13 @@ public final class ColdSweatBridge {
 	}
 
 	/**
-	 * Phase 4 (row temperature #8): Cold Sweat's insulation once a second, as points for the clothing table to add on
-	 * top: sewn insulators, insulating curios and its own insulating armor list (the pack's item.toml keeps only the
-	 * hoglin and chameleon sets there; leather and goat fur are the table's warm clothing). Its armor-point protection is
-	 * not counted (EX-11's drift speed covers armor).
+	 * Phase 4 (row temperature #8), narrowed by row temperature #55: only Cold Sweat's insulating curios still count, as
+	 * points for the clothing table. Sewn insulation is the pack's kinds (temperature/sewing/), and the built-in points
+	 * of Cold Sweat's insulating armor are dropped (CS-114); its armor-point protection is not counted (EX-11).
 	 */
 	private static void onInsulationTick(InsulationTickEvent event) {
 		Player player = event.getPlayer();
-		double cold = event.getProperty("cold_insulators") + event.getProperty("cold_curios") + event.getProperty("cold_armor");
-		double heat = event.getProperty("heat_insulators") + event.getProperty("heat_curios") + event.getProperty("heat_armor");
-		Clothing.setInsulation(player.getUUID(), cold, heat);
+		Clothing.setInsulation(player.getUUID(), event.getProperty("cold_curios"), event.getProperty("heat_curios"));
 	}
 
 	/**

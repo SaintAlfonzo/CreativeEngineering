@@ -137,16 +137,20 @@ public final class ClothingRules {
 		return TempScale.clamp(t);
 	}
 
-	/** Insulation points as an offset in points, capped (Cold Sweat 2.4.5 values: a sewn goat fur is 2, leather 1). */
-	public static double insulation(double points, TempParams p) {
-		return Math.min(Math.max(0, points) * p.insulationPerPoint, p.insulationMax) * p.levelPoints;
+	/** Cold Sweat insulation points (curios only since row temperature #55) as levels: 0.04 levels a point. */
+	public static double pointsToLevels(double points, TempParams p) {
+		return Math.max(0, points) * p.insulationPerPoint;
 	}
 
-	/** The insulation layer, after the armor: toward comfortable's middle from the side it insulates, never past it. */
-	public static double insulate(double t, double coldIns, double heatIns, TempParams p) {
+	/**
+	 * The insulation layer, after the armor (row temperature #55): {@code coldLv} levels toward comfortable's middle
+	 * from below, {@code heatLv} from above (each capped at insulationMax), never past the middle. The kinds and their
+	 * shares: {@link InsulationKinds#levels}.
+	 */
+	public static double insulate(double t, double coldLv, double heatLv, TempParams p) {
 		double c = TempScale.comfortableCenter(p);
-		if (t < c) return up(t, insulation(coldIns, p), c);
-		if (t > c) return down(t, insulation(heatIns, p), c);
+		if (t < c) return up(t, Math.min(Math.max(0, coldLv), p.insulationMax) * p.levelPoints, c);
+		if (t > c) return down(t, Math.min(Math.max(0, heatLv), p.insulationMax) * p.levelPoints, c);
 		return t;
 	}
 
@@ -164,13 +168,16 @@ public final class ClothingRules {
 
 	/**
 	 * The whole drift target from the surroundings {@code world}: armor, insulation, effects; then a full Felsic set
-	 * keeps it from falling past chilly (cold immunity, row temperature #90). A full dragon set stays at the middle.
+	 * keeps it from falling past chilly (cold immunity, row temperature #90). A full dragon set stays at the middle; a
+	 * piece insulated with dragon scales counts as a dragon piece (CS-132): {@code immune} is the share of such pieces,
+	 * a full set of dragon pieces stays at the middle and a partial share pulls like a partial dragon set (epic levels).
 	 */
-	public static double target(double world, Family[] slots, boolean fullFelsic, double coldIns, double heatIns,
-			boolean warmth, boolean frigidness, TempParams p) {
-		if (fullSet(slots, Family.DRAGON)) return TempScale.comfortableCenter(p);
+	public static double target(double world, Family[] slots, boolean fullFelsic, double coldLv, double heatLv,
+			double immune, boolean warmth, boolean frigidness, TempParams p) {
+		if (share(slots, p, Family.DRAGON) + immune >= 0.999) return TempScale.comfortableCenter(p);
 		double t = armor(world, slots, p);
-		t = insulate(t, coldIns, heatIns, p);
+		if (immune > 0) t = pull(t, immune * p.epicLevels * p.levelPoints, TempScale.comfortableCenter(p));
+		t = insulate(t, coldLv, heatLv, p);
 		t = thermal(t, warmth, frigidness, p);
 		if (fullFelsic) t = Math.max(t, p.edges[1]);
 		return TempScale.clamp(t);

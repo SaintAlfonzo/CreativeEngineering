@@ -558,6 +558,24 @@ Cold Sweat's Ice Resistance snowflake and vanilla's Fire Resistance flame; no bu
   rain lines change the surroundings by nothing; two pieces -> half. (`temperature #54`)
 - [ ] **CSW-70 Untagged armor warning:** start a server -> `logs/latest.log` has one `[creativeelements] [temperature]`
   line: either every armor item is in a temperature family, or a warning listing the untagged ones. (`temperature #50`)
+- [ ] **CSW-71 Sewing table sews like an anvil:** right-click Cold Sweat's sewing table -> the pack's menu opens on the
+  same background. Leather boots top left, 1 white wool bottom left -> no result; 2 white wool -> insulated boots on
+  the right, hover shows "Insulated with White Wool"; take them -> the boots and 2 wool are used. An iron chestplate
+  takes 4 wool. Leather boots with leather, goat fur boots with goat fur, a dragon chestplate with any insulator, and
+  elytra -> no result. (`temperature #56`, `#55`)
+- [ ] **CSW-72 Unsewing:** put the insulated boots from CSW-71 into the empty right slot -> plain boots and 2 white wool
+  show on the left; take the wool -> the boots stay top left, the right slot empties; put another pair back and take
+  the boots instead -> 2 wool stay. Boots sewn with 2 feathers -> unsewing gives 2 feather fluff, which sews again.
+  Close the menu at any step -> nothing is lost or doubled. (`temperature #56`, CS-113)
+- [ ] **CSW-73 Insulation kinds on the body:** no armor in a snowy taiga at night, note `/elementstemp` target; wear four
+  iron pieces each sewn with wool -> the target rises by 0.75 levels (11.25 points) more than plain iron; in a desert
+  at noon the wool does nothing and plastic-sewn pieces cool by 1.75 levels; four dragon-scale pieces -> the target sits
+  at comfortable's middle. (`temperature #55`, CS-132)
+- [ ] **CSW-74 JEI sewing tab:** press U on white wool -> a "Sewing Table: Insulation" tab with the sewing table as
+  catalyst: armor top left cycling with the insulated piece on the right, 2 wool (4 on the chestplate page), "Cold
+  insulation: 0.75 levels for 4 pieces, 0.19 each"; the feathers page says unsewing gives back Feather Fluff; leather
+  armor is not on the leather pages and no dragon armor is on any page. Cold Sweat's own sewing tab shows no recipes.
+  (`temperature #51`)
 
 ## 9. History
 
@@ -585,3 +603,6 @@ Cold Sweat's Ice Resistance snowflake and vanilla's Fire Resistance flame; no bu
 - 2026-12-06: phase 7 built (water freezing below ice and under roofs with a thaw edge, slow frozen ocean patches,
   `[temperature.freezing]`, `temperature/Freezing`): row `temperature #17`; CSW-61 to CSW-63 added; headless CSW-H22 to
   H24 (FreezeRulesTest) in `tools/test_temperature.sh`.
+- 2026-12-11: R2 part 2 (plan_cold_sweat.md section 12): insulation is a kind per piece (`[temperature.clothing]
+  insulationKinds`, `temperature/InsulationKinds`, `temperature/sewing/`) and Cold Sweat's sewing table opens the pack's
+  anvil-like menu: rows `temperature #55`, `#56`, and its JEI tab, `#51`; CSW-71 to CSW-74 added; headless CSW-H02 rewritten for the kinds.

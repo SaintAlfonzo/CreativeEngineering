@@ -20,5 +20,9 @@ public final class TempClient {
 		MinecraftForge.EVENT_BUS.addListener(TempHud::onScreenRender);
 		MinecraftForge.EVENT_BUS.addListener(TempClientFx::onClientTick);
 		MinecraftForge.EVENT_BUS.addListener(TempClientFx::onLoggingOut);
+		// the sewing table (row temperature #56)
+		modBus.addListener((net.minecraftforge.fml.event.lifecycle.FMLClientSetupEvent e) -> e.enqueueWork(() ->
+				net.minecraft.client.gui.screens.MenuScreens.register(
+						com.SaintAlfonzo.creativeelements.temperature.sewing.Sewing.MENU.get(), SewingScreen::new)));
 	}
 }
