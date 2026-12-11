@@ -201,7 +201,7 @@ do {"jei_search": "Canned Smoked Ham", "expect": " n 0\\b"}
 do {"jei_search": "Canned Hoglin Sirloin", "expect": " n 0\\b"}
 do {"jei_search": "Canned Cooked Kangaroo", "expect": " n 0\\b"}
 do {"jei_search": "Canned Cooked Moose", "expect": " n 0\\b"}
-do {"jei_search": "Canned Crab Leg", "expect": " n 0\\b"}
+do {"jei_search": "Canned Cooked Crab Leg", "expect": " n 0\\b"}
 do {"jei_search": "Canned Toast", "expect": " n 0\\b"}
 do {"jei_search": "Canned Tortilla", "expect": " n 0\\b"}
 do {"jei_search": "Canned Bread Slice", "expect": " n 0\\b"}

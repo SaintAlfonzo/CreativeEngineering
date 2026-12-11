@@ -14,7 +14,6 @@ if (global.CD) global.CD.genPut('can_servings', 'rusticdelight', {
   "canned_calamari_soup": 8,
   "canned_bell_pepper_medley": 6,
   "canned_pale_bell_pepper_medley": 6,
-  "canned_dark_bell_pepper_medley": 6,
-  "canned_rice_roll_royale": 6
+  "canned_dark_bell_pepper_medley": 6
  }
 })

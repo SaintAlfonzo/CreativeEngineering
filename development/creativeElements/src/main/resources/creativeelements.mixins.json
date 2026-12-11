@@ -28,6 +28,7 @@
     "BoatIceFrictionMixin",
     "ItemPhysicServerMixin",
     "CampfireItemBurnMixin",
+    "CampfireCookTickMixin",
     "BlockRunnerBlockStateMixin",
     "InsideBlocksMixin",
     "BlockStatePassMixin",

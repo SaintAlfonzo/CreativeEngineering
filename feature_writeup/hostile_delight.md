@@ -2,7 +2,7 @@
 
 Investigation written 2026-10-23; **the plan (section 4) is not built** (deep scan 2026-11-02). Pack-wide rules already touch Hostile items: soups and
 stews in jars (1.1.03), the seven cookies in the Oven (1.1.04), JEED `TODO` placeholders for Dioxide and Collapsing
-([effects.md](effects.md) F2); CD `hostiledelight/` scripts: sandwiches and burger on any bread (1.1.04), Grilled Ghast / Cooked Rotten Ham / Fried Turtle Egg in furnace, smoker and campfire (cooking trio, unreleased), B2 recipe removed, food types; since 2026-11-02 Prepared Sea Pickle is a removed item (TODO `dishes/pickles-and-ferments #12`, scratch PASSED r1102b SQ-FCB-01); the D-list below is not untouched ground. Hostile Delight 0.2.2 (`hostiledelight`, MCreator, author
+([effects.md](effects.md) F2); CD `hostiledelight/` scripts: sandwiches and burger on any bread (1.1.04), Cooked Rotten Ham / Fried Turtle Egg in furnace, smoker and campfire (the ghast line is out since 2026-12-10, 2.2) (cooking trio, unreleased), B2 recipe removed, food types; since 2026-11-02 Prepared Sea Pickle is a removed item (TODO `dishes/pickles-and-ferments #12`, scratch PASSED r1102b SQ-FCB-01); the D-list below is not untouched ground. Hostile Delight 0.2.2 (`hostiledelight`, MCreator, author
 "SAMSUNG") is a native 1.19.2 build and is already in `mods/` (added 2026-10-23, `mod_sides.md` row, TODO
 `mod-additions #6`), so no port is needed: the work is integration only. "Hostile" in this file is Hostile Delight.
 Test prefix `HTD-` (`HD` is too short to grep).
@@ -79,7 +79,10 @@ nutrition / saturation modifier. Stack is the item's own max stack. "Returns" is
 
 ### 2.2 Items by line
 
-**Ghast** (drop: 3 rolls x 1-3 tentacles per ghast, 2.6)
+**Ghast** (drop: 3 rolls x 1-3 tentacles per ghast, 2.6). **Out of the pack** (owner, 2026-12-10, TODO
+`hostile-delight #9`): the tentacle and all eight items below are removed items (startup `hostile_items.js`), no recipe
+makes or takes them, and the ghast no longer drops tentacles (`hostiledelight/loot.js`, Creative Loot `L.remove`).
+Hostile's tear 1-2 and gunpowder 1-2 per ghast stay. The table records upstream.
 
 | Item (id) | Values | Stack, returns | On eat | Recipe |
 |---|---|---|---|---|
@@ -247,7 +250,7 @@ override is checked in game (HTD-05).
 
 | # | Bug | Effect | Fix in the plan |
 |---|---|---|---|
-| B1 | `grolllrecp` (Ghast Roll) and `grollrecp` (Guardian Roll) are `crafting_shapeless` with `pattern` / `key` | Fail at load (`latest.log` line 30515-30516); both rolls have no recipe | Remove, re-add through `global.NCH` by the roll rule (step 6) |
+| B1 | `grolllrecp` (Ghast Roll) and `grollrecp` (Guardian Roll) are `crafting_shapeless` with `pattern` / `key` | Fail at load (`latest.log` line 30515-30516); both rolls have no recipe | Remove, re-add through `global.NCH` by the roll rule (step 6). Switched off 2026-12-10 by `forge:false` overrides in `kubejs/data/hostiledelight/recipes/` (no parse error at boot, `hostile-delight #4`); the Guardian Roll recipe waits on `largecontent/mod-additions #50`, the Ghast Roll is out (`hostile-delight #9`) |
 | B2 | `ppicklerecp` outputs `hostiledelight:preapredseapickle` (typo) | Prepared Sea Pickle has no working recipe | Remove, re-add with the right id. **Built 2026-10-25** (Creative Delight `hostiledelight/recipes.js`, with the campfire recipes the family rule wants; [food_families.md](food_families.md) 4.4, FF-02, FF-04) |
 | B3 | Lang key `item.hostile_delight.blazingale` (wrong namespace) beside the right one | Harmless duplicate | none |
 | B4 | Collapsing's handler calls `setHealth(health - 3)` on any hurt event | Bypasses armor, absorption and the death path (no damage source; `die()` is not called if it reaches 0) | Creative Common: cancel the handler, or route it through a real damage source (D9) |
@@ -446,7 +449,7 @@ before step 6 (recipes name the survivors).
 | D1 | Integrate now, or hold for an Unusual Delight port? | Integrate now, KubeJS + Creative Common only (AFL license, no fork). An Unusual port later merges onto these items | integrate now |
 | D2 | Which raw endermite item does an endermite drop? | One: End's `raw_ender_mite_meat` survives (knife drop, machete set, own tag), Hostile `rawendermite` merged into it; Hostile Cooked Endermite stays as its cooked form; Ender's `mite_crust` kept (knife, separate part). Decide together with `mod-additions #4` | End's survives, knife only |
 | D3 | Guardian meat | Ocean's whole `guardian` stays the drop; cutting board: guardian -> 3 Hostile fillets; Hostile's always-drop removed. Hostile Guardian Soup merged into Ocean's `guardian_soup` | as recommended |
-| D4 | Ghast tentacle rate | 0-2 + looting 0-1, no knife (ghasts are shot); tear and gunpowder back to vanilla | 0-2 + looting |
+| D4 | Ghast tentacle rate | 0-2 + looting 0-1, no knife (ghasts are shot); tear and gunpowder back to vanilla | 0-2 + looting; superseded 2026-12-10 (owner, `hostile-delight #9`): no tentacles at all, Hostile's tear and gunpowder rates kept |
 | D5 | Hostile's three whole-table replacements | Undo all three (vanilla restored in `kubejs/data`); Hostile drops as modifiers | undo |
 | D6 | XP foods (Magical Butter +5 levels, cookie +2) | Remove the XP (food only); or small XP points (for example 10 and 3 points, not levels) | remove XP |
 | D7 | Trembling cookie spawns an endermite | Keep (it is the joke); it feeds the endermite line, 8 mites per pearl | keep |
@@ -583,7 +586,8 @@ All three raw items are cabbage roll ingredients. The pack's End barbecue stick 
 - [ ] **HTD-01:** Boot -> No `Failed to parse` naming `hostiledelight`; no unknown item or tag *2026-12-04 scratch server FAILED (r1204, SQ-W4D-08): boot log `Failed to parse recipe hostiledelight:grollrecp[minecraft:crafting_shapeless]`, `ingredients` component missing; grollrecp and grolllrecp both.*
 - [ ] **HTD-02:** JEI: Ghast Roll, Guardian Roll -> roll recipes x2 and assembly x3 shown
 - [ ] **HTD-03:** JEI: Prepared Sea Pickle -> cutting board recipe gives it
-- [ ] **HTD-04:** Kill 10 ghasts (no looting) -> tears 0-1, gunpowder 0-2, tentacles 0-2 each
+- [ ] **HTD-04:** Kill 10 ghasts (no looting) -> tears 1-2 and gunpowder 1-2 each (Hostile's rates kept), no tentacle
+  (ghast line out, owner 2026-12-10, `hostile-delight #9`)
 - [x] **HTD-05:** Kill 10 guardians -> vanilla drops (shards, cod / crystals) + Ocean's guardian + Upgrade Aquatic spine; no Hostile fillet *2026-12-04 scratch server PASSED (r1204, SQ-W2FP-10).*
 - [x] **HTD-06:** Cut Ocean's Guardian Shell (the guardian item, renamed; ocean_delight.md `dishes/ocean #11`) on a cutting board -> 1 to 3 raw Guardian Fillets (Hostile's `guardianfillet`) and a 30 % Prismarine Shard *2026-12-04 scratch server PASSED (r1204, SQ-W2FR-06).*
 - [ ] **HTD-07:** Kill endermites with and without a knife -> per D2: survivor meat only with a knife; mite crust with a knife

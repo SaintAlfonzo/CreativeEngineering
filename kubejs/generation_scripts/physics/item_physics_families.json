@@ -12710,8 +12710,6 @@
   "creativedelight:canned_raw_rabbit": ["container", "tag", "#creativedelight:food_type/canned", "sink/fireproof", ["fireproof"]],
   "creativedelight:canned_raw_salmon": ["container", "tag", "#creativedelight:food_type/canned", "sink/fireproof", ["fireproof"]],
   "creativedelight:canned_red_soup": ["container", "tag", "#creativedelight:food_type/canned", "sink/fireproof", ["fireproof"]],
-  "creativedelight:canned_rice_roll_medley": ["container", "tag", "#creativedelight:food_type/canned", "sink/fireproof", ["fireproof"]],
-  "creativedelight:canned_rice_roll_royale": ["container", "tag", "#creativedelight:food_type/canned", "sink/fireproof", ["fireproof"]],
   "creativedelight:canned_roast_chicken": ["container", "tag", "#creativedelight:food_type/canned", "sink/fireproof", ["fireproof"]],
   "creativedelight:canned_roasted_adzuki_beans": ["container", "tag", "#creativedelight:food_type/canned", "sink/fireproof", ["fireproof"]],
   "creativedelight:canned_roasted_bell_pepper": ["container", "tag", "#creativedelight:food_type/canned", "sink/fireproof", ["fireproof"]],

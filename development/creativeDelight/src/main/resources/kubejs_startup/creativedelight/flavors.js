@@ -9,7 +9,8 @@
 // no flavor (owner R4: the old Seasonings NBT is not read).
 //
 // Values (owner R3, R20): every flavor gives +2 saturation points and nothing else from nutrition or healing; its
-// effects and kinds stay. Grilled gives no saturation: it adds flavor slots (creativedelight-common.toml [food]
+// effects and kinds stay. The +2 is a placeholder for most flavors: their real bonuses come with the full flavor
+// integration (owner ruling, food-tuning #74, seasoning #34). Grilled gives no saturation: it adds flavor slots (creativedelight-common.toml [food]
 // grilledFlavorSlots, default 2) past [food] maxFlavors (default 2). Pairs (global.flavorPairs) give 1 more saturation
 // point together (0.5 a flavor), so a pair is 5.
 //

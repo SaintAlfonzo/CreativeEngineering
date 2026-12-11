@@ -13582,7 +13582,7 @@ i.salt_melt                     = 'salt:salt_melt';     // 64 uses, melts ice an
 i.any_potato                    = '#forge:vegetables/potato';       // potato, potato slices
 i.any_bell_pepper               = '#forge:crops/bell_pepper';       // green, red, yellow
 // ===== BEGIN GENERATED CANS (tools/gen_can_types.py, do not edit) =====
-// 311 cans: raw veggie/fruit/meat/fish, hazard, special, cookies, cooked, bread, salad, soup, meal, pie, feast, drink, golden, dairy, preserve, dessert (kubejs/generation_scripts/food/can_types.json)
+// 309 cans: raw veggie/fruit/meat/fish, hazard, special, cookies, cooked, bread, salad, soup, meal, pie, feast, drink, golden, dairy, preserve, dessert (kubejs/generation_scripts/food/can_types.json)
 i.canned_beetroot                           = 'creativedelight:canned_beetroot';
 i.canned_cabbage                            = 'creativedelight:canned_cabbage';
 i.canned_carrot                             = 'creativedelight:canned_carrot';
@@ -13758,7 +13758,6 @@ i.canned_stuffed_cantaloupe                 = 'creativedelight:canned_stuffed_ca
 i.canned_dragon_meat_stew                   = 'creativedelight:canned_dragon_meat_stew';
 i.canned_grilled_shulker                    = 'creativedelight:canned_grilled_shulker';
 i.canned_steamed_dragon_egg                 = 'creativedelight:canned_steamed_dragon_egg';
-i.canned_rice_roll_medley                   = 'creativedelight:canned_rice_roll_medley';
 i.canned_fake_meatloaf                      = 'creativedelight:canned_fake_meatloaf';
 i.canned_glazed_arachnid_limbs              = 'creativedelight:canned_glazed_arachnid_limbs';
 i.canned_stuffed_squid                      = 'creativedelight:canned_stuffed_squid';
@@ -13766,7 +13765,6 @@ i.canned_guardian_soup                      = 'creativedelight:canned_guardian_s
 i.canned_bell_pepper_medley                 = 'creativedelight:canned_bell_pepper_medley';
 i.canned_pale_bell_pepper_medley            = 'creativedelight:canned_pale_bell_pepper_medley';
 i.canned_dark_bell_pepper_medley            = 'creativedelight:canned_dark_bell_pepper_medley';
-i.canned_rice_roll_royale                   = 'creativedelight:canned_rice_roll_royale';
 i.canned_lasagna                            = 'creativedelight:canned_lasagna';
 i.canned_stuffed_bell_peppers               = 'creativedelight:canned_stuffed_bell_peppers';
 i.canned_powdered_milk                      = 'creativedelight:canned_powdered_milk';

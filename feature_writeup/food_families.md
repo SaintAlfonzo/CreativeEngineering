@@ -703,8 +703,6 @@ Skipped on purpose (not food for these rules):
 | Canned Raw Rabbit | `creativedelight:canned_raw_rabbit` | - |
 | Canned Raw Salmon | `creativedelight:canned_raw_salmon` | - |
 | Canned Red Soup | `creativedelight:canned_red_soup` | - |
-| Canned Rice Roll Medley | `creativedelight:canned_rice_roll_medley` | - |
-| Canned Rice Roll Royale | `creativedelight:canned_rice_roll_royale` | - |
 | Canned Roast Chicken | `creativedelight:canned_roast_chicken` | - |
 | Canned Roasted Adzuki Beans | `creativedelight:canned_roasted_adzuki_beans` | - |
 | Canned Roasted Bell Pepper | `creativedelight:canned_roasted_bell_pepper` | - |
@@ -3151,7 +3149,7 @@ Changes made to bring members in line (Creative Delight script tree, so they loa
 |---|---|---|
 | Baked Durian, Baked Pear, Dried Persimmon | `fruit/cooked` trio | furnace recipe (`fruitsdelight/recipes.js`) |
 | Grilled Ghast, Cooked Rotten Ham, Fried Turtle Egg | trio | campfire recipe (`hostiledelight/recipes.js`) |
-| Prepared Sea Pickle | `veggie/raw_cut` board | Hostile's broken knife recipe (B2) replaced (`hostiledelight/recipes.js`) |
+| Prepared Sea Pickle | none (removed item) | Hostile's broken knife recipe (B2) removed (`hostiledelight/recipes.js`); Oceanic Delight's Sea Pickle Slices are the cut sea pickle (owner, 2026-12-10) |
 | Cooked Arthropod | trio | smoker and campfire (`miners_delight/recipes.js`) |
 | Raw / Cooked Duck Fillet, Duck Noodles | board, trio | wired to Untitled Duck Mod's raw duck (`abnormals_delight/recipes.js`; types-and-tuning #10) |
 | Diced Potatoes with Egg and Tomato | heatless meal rule | `_manual_only` craft (`moredelight/recipes.js`) |
@@ -3344,7 +3342,7 @@ Needs the Creative Common and Creative Delight jars from this change installed a
 - [ ] **FF-01 Furnace fruit:** a pear, a persimmon and durian flesh in a furnace -> Baked Pear, Dried Persimmon, Baked Durian
 - [ ] **FF-02 Campfire trio:** a ghast tentacle, a rotten ham and a turtle egg on a campfire -> Grilled Ghast, Cooked Rotten Ham, Fried Turtle Egg; an arthropod on a campfire and in a smoker -> Cooked Arthropod
 - [ ] **FF-03 Duck line:** Untitled Duck Mod raw duck on a cutting board with a knife -> 2 Raw Duck Fillets; a fillet in furnace, smoker and campfire -> Cooked Duck Fillet; JEI shows Duck Noodles from the Cooking Pot
-- [ ] **FF-04 Prepared Sea Pickle:** a sea pickle on a cutting board with a knife -> Prepared Sea Pickle (no error for `ppicklerecp` in `logs/latest.log`)
+- [ ] **FF-04 Sea pickle on the board:** a sea pickle on a cutting board with a knife -> Oceanic Delight's Sea Pickle Slices (the Prepared Sea Pickle is a removed item; owner, 2026-12-10, `ocean-foods #3`); no error for `ppicklerecp` in `logs/latest.log`
 - [ ] **FF-05 Removed meats:** JEI search "venison", "chevon" -> nothing (or only REMOVED entries); Diced Potatoes with Egg and Tomato has a crafting-grid recipe from 2 baked potatoes, a cooked egg, tomato sauce and an onion
 - [ ] **FF-06 Coaster, models only (changed 2026-10-25):** right click an empty coaster with an apple, a carrot and raw beef (they have coaster models) -> each goes on, with "Placeable on a coaster"; a Shrimp (no model) -> not taken, no coaster line
 - [ ] **FF-07 Egg dishes placed:** sneak + right click the top of a block with Shakshouka, an Omelet (More Delight) and a Shulker Omelette -> a placed dish (bowl or plate with the food), facing you; empty hand right click takes it back; breaking it drops the food; WTHIT names it "Placed ..."

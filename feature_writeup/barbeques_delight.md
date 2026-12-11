@@ -803,7 +803,8 @@ grill). SQ-BBQ-08 not run (bots cannot craft).
 - [x] **BBQ-19:** Tray: place, fill 3 slots, stack trays, break the support -> storage works, unsupported tray breaks (for the evaluation row) *2026-12-04 scratch server PASSED (r1204, SQ-W2FP-09).*
 - [ ] **BBQ-08:** Grill with no heat after half cooking -> progress falls back
 - [ ] **BBQ-09:** (retired 2026-11-03 by the fold, see BBQ-22, BBQ-28) -> -
-- [ ] **BBQ-10:** Eat chili, buffalo, cumin, pepper seasoned skewers -> 2 fire damage; 2 fire damage + amplifier +1; heal 2; fast eat
+- [ ] **BBQ-10:** Eat chili, buffalo, cumin, pepper seasoned skewers -> 2 fire damage; 2 fire damage + amplifier +1; cumin +2
+  saturation (no heal; the placeholder bonus of most flavors, owner 2026-12-10, `seasoning #34`); fast eat
 - [ ] **BBQ-11:** Barbeque sauce on beef skewer -> Strength 3:00
 - [ ] **BBQ-12:** Eat a cooked skewer -> stick returned
 - [ ] **BBQ-13:** Kebab wrap (on bread), sandwich, bibimbap by the upstream combine recipes -> contents tooltip; skewer effects applied on eating; sticks returned from crafting

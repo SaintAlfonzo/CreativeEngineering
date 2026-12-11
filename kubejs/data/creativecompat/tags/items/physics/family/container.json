@@ -463,8 +463,6 @@
   {"id": "creativedelight:canned_raw_rabbit", "required": false},
   {"id": "creativedelight:canned_raw_salmon", "required": false},
   {"id": "creativedelight:canned_red_soup", "required": false},
-  {"id": "creativedelight:canned_rice_roll_medley", "required": false},
-  {"id": "creativedelight:canned_rice_roll_royale", "required": false},
   {"id": "creativedelight:canned_roast_chicken", "required": false},
   {"id": "creativedelight:canned_roasted_adzuki_beans", "required": false},
   {"id": "creativedelight:canned_roasted_bell_pepper", "required": false},

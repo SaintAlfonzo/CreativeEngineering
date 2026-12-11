@@ -377,39 +377,6 @@ if (global.CD) global.CD.genPut('can_types', 'rusticdelight', {
    ],
    "texture": "canned_goods:items/canned_food"
   },
-  "canned_rice_roll_royale": {
-   "section": "feast",
-   "existing": false,
-   "name": "Canned Rice Roll Royale",
-   "servings": 6,
-   "hunger": 7,
-   "modifier": 0.6,
-   "meat": false,
-   "fast": false,
-   "always": false,
-   "glow": false,
-   "effects": [],
-   "sources": [
-    "calamari_roll",
-    "cherry_blossom_roll",
-    "bell_pepper_roll_red",
-    "kelp_roll_slice"
-   ],
-   "recipes": [
-    {
-     "suffix": "",
-     "inputs": [
-      {
-       "any": [
-        "rice_roll_royale"
-       ],
-       "n": 1
-      }
-     ]
-    }
-   ],
-   "texture": "canned_goods:items/canned_food"
-  },
   "canned_sweet_salad": {
    "section": "salad",
    "existing": false,

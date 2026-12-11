@@ -191,7 +191,7 @@ sleep 3
 expect verb=pbot\.eat bot=bq10 item=barbequesdelight:grilled_beef_skewer\S* result=CONSUME
 sleep 3
 > pbot inv bq10 get
-look the player line after `S4BBQ cumin` shows sat 2 above the one after `S4BBQ plain` (cumin's heal became +2 saturation, flavors.js R3; BBQ-10 still says "heal 2": owner question); buffalo: any Strength on the bot has amplifier 1 (`strength:1:`), the plain skewer's own effect chance permitting
+look the player line after `S4BBQ cumin` shows sat 2 above the one after `S4BBQ plain` (cumin's heal became +2 saturation, flavors.js R3; the +2 is the placeholder bonus, owner 2026-12-10, seasoning #34); buffalo: any Strength on the bot has amplifier 1 (`strength:1:`), the plain skewer's own effect chance permitting
 > pbot remove bq10
 reject (\[cdevtest\] .*(done=0|error=)|Unknown (item|block|block type|entity)|Incorrect argument for command|Unknown or incomplete command|That position is not loaded)
 

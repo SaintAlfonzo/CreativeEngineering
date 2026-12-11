@@ -89,7 +89,7 @@ Raw vegetable, herb, fungus or grain. Tag `#creativedelight:food_type/raw/veggie
 | Raw Oats | `vintagedelight:raw_oats` | 2 | 0.2 | 0.8 |  |  |  | 0.24 |  |
 | Raw Veggie Patty | `veggiesdelight:raw_vegetarian_patty` | 3 | 0.3 | 1.8 |  |  |  | 0.39 |  |
 | Red Bell Pepper | `rusticdelight:bell_pepper_red` | 2 | 0.2 | 0.8 |  |  |  | 0.24 | canned_bell_pepper |
-| Red Bell Pepper Roll | `rusticdelight:bell_pepper_roll_red` | 7 | 0.8 | 11.2 |  |  |  | 2.45 | canned_rice_roll_royale |
+| Red Bell Pepper Roll | `rusticdelight:bell_pepper_roll_red` | 7 | 0.8 | 11.2 |  |  |  | 2.45 |  |
 | Sea Grape | `oceanic_delight:sea_grape` | 2 | 0.6 | 2.4 | A |  |  | 0.32 |  |
 | Sunflower Seeds | `hearthandharvest:sunflower_seeds` | 1 | 0.25 | 0.5 | F |  |  | 0.12 |  |
 | Sweet Potato | `veggiesdelight:sweet_potato` | 2 | 0.4 | 1.6 |  |  |  | 0.28 | canned_sweet_potato |
@@ -799,7 +799,7 @@ Sandwiches, burgers, wraps, rolls, skewers, stuffed vegetables, pizza/quiche sli
 | Bread with Jam | `fruitsdelight:jelly_bread` | 8 | 0.5 | 8 |  |  |  | 2.2 |  |
 | Bunfungus Sandwich | `alexsdelight:bunfungus_sandwich` | 10 | 1 | 20 |  |  |  | 4.11 |  |
 | Cabbage Rolls | `farmersdelight:cabbage_rolls` | 5 | 0.5 | 5 |  |  |  | 0.75 |  |
-| Calamari Roll | `rusticdelight:calamari_roll` | 7 | 0.6 | 8.4 |  |  |  | 1.82 | canned_rice_roll_royale |
+| Calamari Roll | `rusticdelight:calamari_roll` | 7 | 0.6 | 8.4 |  |  |  | 1.82 |  |
 | Cave Hamburger | `miners_delight:cave_hamburger` | 12 | 0.6 | 14.4 |  |  |  | 3.99 |  |
 | Cave Skewer | `hostiledelight:caveskewer` | 6 | 0.7 | 8.4 | M |  |  | 1.17 |  |
 | Caviar Roll | `oceanic_delight:fish_egg_roll` | 11 | 0.9 | 19.8 |  |  |  | 4.24 |  |
@@ -809,7 +809,7 @@ Sandwiches, burgers, wraps, rolls, skewers, stuffed vegetables, pizza/quiche sli
 | Cheese Pizza Slice | `vintagedelight:cheese_pizza_slice` | 4 | 0.75 | 6 | F |  |  | 0.7 | canned_cheese_pizza |
 | Cheese Toast | `creativedelight:cheese_toast` | 5 | 0.7 | 7 | F |  |  | 0.85 |  |
 | Cheeseburger | `delightful:cheeseburger` | 11 | 0.85 | 18.7 |  | strength 30s |  | 4.16 |  |
-| Cherry Blossom Roll | `rusticdelight:cherry_blossom_roll` | 6 | 0.5 | 6 |  |  |  | 0.9 | canned_rice_roll_royale |
+| Cherry Blossom Roll | `rusticdelight:cherry_blossom_roll` | 6 | 0.5 | 6 |  |  |  | 0.9 |  |
 | Chicken Fajitas Wrap | `veggiesdelight:chicken_fajitas_wrap` | 10 | 0.7 | 14 |  |  |  | 3.61 |  |
 | Chicken Sandwich | `farmersdelight:chicken_sandwich` | 10 | 0.8 | 16 |  |  |  | 3.8 |  |
 | Chicken Sandwich with Egg and Tomato | `moredelight:chicken_sandwich_with_egg_and_tomato` | 11 | 0.8 | 17.6 |  |  |  | 4.08 |  |
@@ -817,7 +817,7 @@ Sandwiches, burgers, wraps, rolls, skewers, stuffed vegetables, pizza/quiche sli
 | Chunk Nugget | `delightful:chunk_nugget` | 4 | 0.4 | 3.2 |  |  |  | 0.56 |  |
 | Chunkwich | `delightful:chunkwich` | 11 | 0.4 | 8.8 |  |  |  | 3.27 |  |
 | Classic Corn Dog | `corn_delight:classic_corn_dog` | 10 | 0.9 | 18 |  |  | stick | 3.96 |  |
-| Cod Roll | `farmersdelight:cod_roll` | 7 | 0.6 | 8.4 |  |  |  | 1.82 | canned_rice_roll_medley |
+| Cod Roll | `farmersdelight:cod_roll` | 7 | 0.6 | 8.4 |  |  |  | 1.82 |  |
 | Cod Skewer | `barbequesdelight:grilled_cod_skewer` | 7 | 1 | 14 |  |  | stick | 2.91 |  |
 | Corn Dog | `corn_delight:corn_dog` | 8 | 0.9 | 14.4 |  |  | stick | 3.23 |  |
 | Crab Bars | `quarkdelight:crab_bars` | 4 | 0.7 | 5.6 |  |  |  | 0.68 |  |
@@ -853,7 +853,7 @@ Sandwiches, burgers, wraps, rolls, skewers, stuffed vegetables, pizza/quiche sli
 | Kebab Sandwich | `barbequesdelight:kebab_sandwich` | 16 | 0.6 | 19.2 |  |  |  | 4.78 |  |
 | Kebab Wrap | `barbequesdelight:kebab_wrap` | 10 | 0.6 | 12 |  |  |  | 3.41 |  |
 | Kelp Roll | `farmersdelight:kelp_roll` | 12 | 0.6 | 14.4 |  |  |  | 3.99 |  |
-| Kelp Roll Slice | `farmersdelight:kelp_roll_slice` | 6 | 0.5 | 6 | F |  |  | 0.9 | canned_rice_roll_medley, canned_rice_roll_royale |
+| Kelp Roll Slice | `farmersdelight:kelp_roll_slice` | 6 | 0.5 | 6 | F |  |  | 0.9 |  |
 | Loaded Burger | `vintagedelight:deluxe_burger` | 15 | 0.95 | 28.5 |  |  |  | 5.11 |  |
 | Loaded Hamburger | `moredelight:loaded_hamburger` | 13 | 0.8 | 20.8 |  |  |  | 4.55 |  |
 | Meat Pizza Slice | `vintagedelight:meat_pizza_slice` | 5 | 0.75 | 7.5 | F |  |  | 0.88 | canned_meat_pizza |
@@ -877,7 +877,7 @@ Sandwiches, burgers, wraps, rolls, skewers, stuffed vegetables, pizza/quiche sli
 | Rice Roll Slice | `roll_delight:rice_roll_slice` | 7 | 0.5 | 7 |  |  |  | 1.39 |  |
 | Salmon Maki Roll | `roll_delight:amazing_salmon_roll` | 13 | 0.6 | 15.6 |  |  |  | 4.22 |  |
 | Salmon Maki Roll Slice | `roll_delight:amazing_salmon_roll_slice` | 6 | 0.5 | 6 |  |  |  | 0.9 |  |
-| Salmon Roll | `farmersdelight:salmon_roll` | 7 | 0.6 | 8.4 |  |  |  | 1.82 | canned_rice_roll_medley |
+| Salmon Roll | `farmersdelight:salmon_roll` | 7 | 0.6 | 8.4 |  |  |  | 1.82 |  |
 | Salmon Skewer | `barbequesdelight:grilled_salmon_skewer` | 7 | 1 | 14 |  |  | stick | 2.91 |  |
 | Salmon Tempura | `pneumaticcraft:salmon_tempura` | 12 | 1 | 24 |  |  |  | 4.61 |  |
 | Sea Pickle Roll | `oceanic_delight:sea_pickle_roll` | 13 | 0.5 | 13 |  |  |  | 4.04 |  |
@@ -1867,8 +1867,6 @@ Canned Goods can. Tag `#creativedelight:food_type/canned`, key `i.t_food_canned`
 | Canned Raw Rabbit | `creativedelight:canned_raw_rabbit` | 5 | 0.3 | 3 | M |  |  | 0.65 |  |
 | Canned Raw Salmon | `creativedelight:canned_raw_salmon` | 4 | 0.25 | 2 |  |  |  | 0.5 |  |
 | Canned Red Soup | `creativedelight:canned_red_soup` | 13 | 0.58 | 15 |  | comfort 180s |  | 4.18 |  |
-| Canned Rice Roll Medley | `creativedelight:canned_rice_roll_medley` | 6 | 0.5 | 6 | F |  |  | 0.9 |  |
-| Canned Rice Roll Royale | `creativedelight:canned_rice_roll_royale` | 7 | 0.6 | 8.4 |  |  |  | 1.82 |  |
 | Canned Roast Chicken | `creativedelight:canned_roast_chicken` | 14 | 0.75 | 21 |  | nourishment 240s |  | 4.67 |  |
 | Canned Roasted Adzuki Beans | `creativedelight:canned_roasted_adzuki_beans` | 6 | 0.4 | 4.8 |  | harmony 5s |  | 0.84 |  |
 | Canned Roasted Bell Pepper | `creativedelight:canned_roasted_bell_pepper` | 10 | 0.8 | 16 |  |  |  | 3.8 |  |
@@ -2065,7 +2063,7 @@ One row per raw base (every raw/* food that isn't a cut, plus the inedible raw i
 | Orange Bell Pepper Roll (7/0.8) | raw/veggie |  |  |  |  |  | 1 |
 | Pink Bell Pepper Roll (7/0.8) | raw/veggie |  |  |  |  |  | 1 |
 | Purple Bell Pepper Roll (7/0.8) | raw/veggie |  |  |  |  |  | 1 |
-| Red Bell Pepper Roll (7/0.8) | raw/veggie |  |  |  |  | canned_rice_roll_royale | 2 |
+| Red Bell Pepper Roll (7/0.8) | raw/veggie |  |  |  |  |  | 2 |
 | White Bell Pepper Roll (7/0.8) | raw/veggie |  |  |  |  |  | 1 |
 | Yellow Bell Pepper Roll (7/0.8) | raw/veggie |  |  |  |  |  | 2 |
 | White Bell Pepper (2/0.2) | raw/veggie | rusticdelight:bell_pepper_white_crate (9x) | Roasted White Bell Pepper (5/0.8) | White Bell Pepper Slice (1/0.1) | Roasted White Bell Pepper Slice (3/0.6) |  | 67 |

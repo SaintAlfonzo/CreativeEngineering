@@ -115,7 +115,7 @@ Hunger / saturation modifier. Bowl meals return a bowl, stack 16 (FD `bowlFoodIt
 | Red Soup | 10 / 0.6 | Comfort 3 min | tomato, beetroot, onion | |
 | Tomato Egg Soup | 10 / 0.6 | Comfort 3 min | tomato, egg, onion | `#forge:eggs` |
 | Cod Deluxe | 12 / 0.8 | Nourishment 3 min | cod, beetroot, rice, tomato | |
-| Hearty Lunch | 12 / 0.8 | Regeneration 5 s, Nourishment 3 min | 2 bacon, rice, cabbage, carrot, onion | |
+| Hearty Lunch | 12 / 0.8 | Regeneration 5 s, Nourishment 4 min | 2 bacon, rice, cabbage, carrot, onion | |
 | Chicken Curry | 12 / 0.8 | Nourishment 3 min | raw chicken, onion, milk, tomato sauce | D2 |
 | Pasta with Mushroom Sauce | 12 / 0.8 | Nourishment 3 min | 2 brown mushroom, milk, onion, pasta | |
 | Sweet Berry Custard | 7 / 0.6, always edible, stack 16, glass bottle | Regeneration 5 s | sweet berries, milk, egg, sugar | |
@@ -326,7 +326,7 @@ crafts; Large Meals Chicken Curry has no recipe at all: `creativedelight:farmers
 - [ ] **LGM-12:** Hover both curries -> "Chicken Curry" (Large Meals) and "End Chicken Curry" (Ender's); Ender's recipes and old saves unaffected
 - [ ] **LGM-13:** Heatless crafts in JEI -> one `_manual_only` per pot meal, absent from the mechanical crafter
 - [ ] **LGM-14:** Display Delight: place a Rice Pudding -> placed block shows, picks back up
-- [ ] **LGM-15:** Eat Hearty Lunch -> Regeneration 5 s and Nourishment 3 min; Spice of Life counts complexity 6
+- [ ] **LGM-15:** Eat Hearty Lunch -> Regeneration 5 s and Nourishment 4 min (4800 ticks, the game value; owner, 2026-12-10); Spice of Life counts complexity 6
 - [ ] **LGM-16:** Eat the four complexity foods and the other 14 -> no `Item is not food` warning; SoL food list shows each once; the three feast servings count from the placed block and from the hand
 - [ ] **LGM-17:** Roasted Rack feast: both pot recipes -> raw-rack and cooked-rack recipes each give the feast; the grid craft appears as heatless only
 - [ ] **LGM-18:** Egg recipes with a duck, goose, parrot and turtle egg; a dragon egg -> the four accepted by Tomato Egg Soup, Omurice, Sweet Berry Custard; the dragon egg rejected

@@ -34,6 +34,7 @@ public class ElementsMixinPlugin extends GatedMixinPlugin {
 	private static final Map<String, List<String>> NEEDS_MOD = Map.ofEntries(
 			Map.entry("ItemPhysicServerMixin", List.of("itemphysic")),
 			Map.entry("CampfireItemBurnMixin", List.of("itemphysic")),
+			Map.entry("CampfireCookTickMixin", List.of("itemphysic")),
 			// falling and stacking layers, bamboo leaf drops (surface/FallingLayers, BambooLeafDrops; G7.5, G7.9)
 			Map.entry("TwigsBambooLeavesMixin", List.of("twigs")),
 			Map.entry("BambooLeafDropMixin", List.of("twigs")),

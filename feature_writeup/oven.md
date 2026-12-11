@@ -525,16 +525,16 @@ Needs a Creative Common build in `mods/`.
 - [ ] **OV-09 Tool slot:** only bakeware goes in, one at a time; shift-click routes it there.
 - [x] **OV-10 Automation:** a hopper or Create funnel on a side fills ingredients; another extracts only output. *2026-12-04 scratch server PASSED (r1204, SQ-W2FP-08).*
 - [ ] **OV-11 JEI:** "Baking" page lists the 48 recipes with the oven as catalyst and the bakeware left of the grid;
-  counted ingredients show their stack size (apple pie with counts on: crust, 2 apples, sugar, sugar); clicking the GUI arrow opens
+  counted ingredients show their stack size (apple pie with counts on: crust, 3 apples, sugar, sugar); clicking the GUI arrow opens
   it; "+" moves the counted amounts in.
 - [x] **OV-12 Break / burn:** breaking drops oven and contents; standing on a lit oven hurts unless sneaking. *2026-12-04 scratch server PASSED (r1204, SQ-W2FP-08).*
 - [ ] ~~**OV-13 Muffins:** blueberry and cranberry muffins cook in the pot with Create dough.~~ Dropped 2026-10-29: no pot muffins (OV-36).
 - [ ] **OV-15 Bakeware required:** no recipe bakes without its bakeware in the tool slot; the tool stays afterwards.
   No `dummy_*` recipe in JEI. *2026-12-04 scratch server (r1204, SQ-W3D-07): the recipe, tag, data or server half only passed; the rest needs the game.*
-- [ ] **OV-16 Counts off (default):** JEI's apple pie shows 5 single slots (crust, 2 apple, 2 sugar-or-honey); it bakes
+- [ ] **OV-16 Counts off (default):** JEI's apple pie shows 6 single slots (crust, 3 apple, 2 sugar-or-honey; pies take 3 fruit since 2026-11-09); it bakes
   with one item per slot and takes exactly those. The KubeJS log has no `over 6 slots, dropped` line (2.6.1). *2026-12-04 scratch server (r1204, SQ-W3D-07): the recipe, tag, data or server half only passed; the rest needs the game.*
-- [ ] **OV-18 Counts on:** set `ovenIngredientCounts = true`, `/reload`: apple pie shows 4 slots (crust, 2 apples,
-  sugar, sugar); 1 apple in the slot doesn't start, 2 does and takes exactly 1/2/1/1. Honey cake on 2 honey bottles in one
+- [ ] **OV-18 Counts on:** set `ovenIngredientCounts = true`, `/reload`: apple pie shows 4 slots (crust, 3 apples,
+  sugar, sugar); 1 apple in the slot doesn't start, 3 does and takes exactly 1/3/1/1 (TODO oven #10). Honey cake on 2 honey bottles in one
   slot gives back 2 bottles (leftover slots).
 - [x] **OV-19 cooking.md swaps:** superseded by the baking overhaul (OV-25 to OV-31). Still checks: muffins take
   Create wheat flour, not dough; no shepherd's pie in the oven's JEI page. *2026-12-04 scratch server PASSED (r1204, SQ-W2FR-03).*
@@ -559,7 +559,7 @@ Needs a Creative Common build in `mods/`.
   strawberries bakes one. Baked base + 3 frosting -> cake; baked base + 2 frosting + a cherry -> cake. Honey cake gives
   back 2 bottles. *2026-12-04 scratch server PASSED (r1204, SQ-W2FR-03).*
 - [x] **OV-28 Pies:** crust + 3 apples (pies take 3 fruit since 2026-11-09, `baking/baked-goods #41`, SQ-OB-04) + sugar + honey bottle bakes an apple pie (pie tin), the bottle lands in a
-  leftover slot. No apple pie recipe in the crafting grid. Cooking pot: 2 apples + 2 sugar + empty can in the container slot
+  leftover slot. No apple pie recipe in the crafting grid. Cooking pot: 3 apples + 2 sugar + empty can in the container slot
   -> Canned Apple Pie Filling; crust + filling bakes an apple pie, and also crafts one by hand. Cheesecake: crust + 2
   sweet berries + 2 sugar in the pie tin. *2026-12-04 scratch server PASSED (r1204, SQ-W2FR-03).*
 - [x] **OV-29 Opened can:** eat one serving of a pie filling can; crust + that can doesn't start in the oven and

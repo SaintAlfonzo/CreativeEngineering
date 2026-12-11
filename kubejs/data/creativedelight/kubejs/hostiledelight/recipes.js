@@ -27,10 +27,17 @@ ServerEvents.recipes(e => {
 		//######################### Removed items ######################### Frozen Flesh (#44)
 		R.remove({ id: 'hostiledelight:ffleshrecp' }, e)
 
+		//######################### Ghast line removed ######################### (owner ruling, hostile-delight #9)
+		// The tentacle and every food made from it (startup hostile_items.js global.hostileGhastItems): no recipe makes or
+		// takes one. Ghast tears keep their other uses.
+		;(global.hostileGhastItems || []).forEach(id => {
+			R.remove({ output: id }, e)
+			R.remove({ input: id }, e)
+		})
+
 		//######################### Cooking trio ######################### Plain cooked meat and eggs are made in all three
 		// of smoker, furnace and campfire (food_families.md 3.1 `meat/cooked`, `meat/cooked_cut`, `egg/cooked`). The
 		// family calls (CD.FOOD values) replace Hostile's smoker and furnace recipes (1 xp) with all three.
-		F.meatCook(i.ghasttentacle, i.grilledghast)
 		F.meatCook(i.rottenham, i.cookedrottenham)
 		F.eggCook(i.turtle_egg, i.friedturtleegg)
 
