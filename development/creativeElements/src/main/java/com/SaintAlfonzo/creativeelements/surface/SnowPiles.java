@@ -4,6 +4,7 @@ package com.SaintAlfonzo.creativeelements.surface;
 import javax.annotation.Nullable;
 
 import com.SaintAlfonzo.creativeelements.compat.SnowRealMagic;
+import com.SaintAlfonzo.creativeelements.compat.SrmHeldSnow;
 
 import net.minecraft.core.BlockPos;
 import net.minecraft.world.level.BlockGetter;
@@ -13,7 +14,8 @@ import net.minecraft.world.level.block.state.BlockState;
 /**
  * Snow piles in the world (plan_cold_sweat.md 6.1 and 6.2, ruling SN-H1): the unbroken column of snow layer cells
  * ({@code minecraft:snow} and Snow! Real Magic's snowy plant) above a base block; a snow block or any other block is the
- * base. Numbers from {@link SnowPileMath}.
+ * base. Snow! Real Magic's snow-holding fences, gates, walls, slabs and stairs count as cells with their layers
+ * (CS-39, {@code mod-integration #163}). Numbers from {@link SnowPileMath}.
  */
 public final class SnowPiles {
 
@@ -55,31 +57,58 @@ public final class SnowPiles {
 				&& !SnowRealMagic.notSnowLayer(state);
 	}
 
-	/** The pile holding the cell at {@code pos}, or null when that cell is not snow. */
+	/**
+	 * A cell's layers counted from its floor, or -1 when the block is no cell: a snow layer, or a Snow! Real Magic
+	 * snow-holding fence, gate, wall, slab or stairs with snow in it (CS-39, {@link SrmHeldSnow#pileLayers}).
+	 */
+	public static int cellLayers(BlockGetter level, BlockPos pos, BlockState state) {
+		if (isCell(state)) return state.getValue(SnowLayerBlock.LAYERS);
+		int held = SrmHeldSnow.pileLayers(level, pos, state);
+		return held > 0 ? held : -1;
+	}
+
+	/** {@link #isCell(BlockState)}, or a snow-holding block with snow in it (CS-39). */
+	public static boolean isCell(BlockGetter level, BlockPos pos, BlockState state) {
+		return cellLayers(level, pos, state) >= 0;
+	}
+
+	/**
+	 * The pile holding the snow layer cell at {@code pos}, or null when that cell is not a snow layer. Snow-holding
+	 * blocks in the column count with their layers; one queried itself gives null (its snow stays solid, CS-161).
+	 */
 	@Nullable
 	public static Pile at(BlockGetter level, BlockPos pos) {
 		BlockState here = level.getBlockState(pos);
 		if (!isCell(here)) return null;
+		return column(level, pos, here);
+	}
+
+	/** The column of cells through the cell at {@code pos} ({@code here} its state). */
+	static Pile column(BlockGetter level, BlockPos pos, BlockState here) {
 		BlockPos.MutableBlockPos m = pos.mutable();
 		int base = pos.getY();
 		for (int i = 0; i < MAX_CELLS; i++) {
-			if (!isCell(level.getBlockState(m.set(pos.getX(), base - 1, pos.getZ())))) break;
+			m.set(pos.getX(), base - 1, pos.getZ());
+			if (cellLayers(level, m, level.getBlockState(m)) < 0) break;
 			base--;
 		}
 		int layers = 0;
 		int y = base;
 		for (int i = 0; i < MAX_CELLS * 2; i++, y++) {
-			BlockState s = y == pos.getY() ? here : level.getBlockState(m.set(pos.getX(), y, pos.getZ()));
-			if (!isCell(s)) break;
-			layers += s.getValue(SnowLayerBlock.LAYERS);
+			m.set(pos.getX(), y, pos.getZ());
+			int n = cellLayers(level, m, y == pos.getY() ? here : level.getBlockState(m));
+			if (n < 0) break;
+			layers += n;
 		}
 		return new Pile(base, layers);
 	}
 
 	/** Layers of the pile resting on the block at {@code ground} (0 when no snow lies on it). */
 	public static int layersOn(BlockGetter level, BlockPos ground) {
-		Pile p = at(level, ground.above());
-		return p == null ? 0 : p.layers();
+		BlockPos cell = ground.above();
+		BlockState s = level.getBlockState(cell);
+		if (cellLayers(level, cell, s) < 0) return 0;
+		return column(level, cell, s).layers();
 	}
 
 	/** The highest snow cell of the pile resting on {@code ground}, or null when none. */
@@ -89,7 +118,7 @@ public final class SnowPiles {
 		BlockPos top = null;
 		for (int i = 0; i < MAX_CELLS * 2; i++) {
 			m.move(0, 1, 0);
-			if (!isCell(level.getBlockState(m))) break;
+			if (!isCell(level, m, level.getBlockState(m))) break;
 			top = m.immutable();
 		}
 		return top;
