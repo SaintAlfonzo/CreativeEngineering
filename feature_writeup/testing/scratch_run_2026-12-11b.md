@@ -523,3 +523,31 @@ Snapshot 15:06 in `perf/runs/r1211w3c/jars/` (copied under orch_gradle.lock); cl
 - Backlog: `qbacklog.py r1211w3cb --no-plan` (539 rows, 195 server ids in 87 steps, about 12.6 h); taken: its first 24
   ids (16 steps; none cold sweat, oxidation nugget or wild crops), plan `perf/runs/r1211w3cs/plan.json`; prescreen 0
   likely, 1 risk, 17 stale. Drive r1211w3cs on the snapshot jars (OVERRIDEJARS).
+- 15:36 drive r1211w3cs started (the first `drive start` refused on this run's own RUNNER.md claim: the claim's `Run:`
+  must name the drive id; resumed). Step 1 (S3_a_play): SQ-AE-01, SQ-AV-05 PASS; SQ-CB-01 FAIL on the wash check:
+  the washed bag reads `{display:{}}`, as the vanilla control helmet (`{Damage:0,display:{}}`); CB-08 says "undyed".
+  BF-FIX SQ-CB-01: expect the color gone, not the tag; queued in `perf/runs/r1211w3cs/rerun.txt`.
+- Step 2 (FCK): SQ-FCK-14 PASS; SQ-FCK-20, -21, -23 PASS (text: randomtick 0 then 7 / 3; the vine above reads
+  `ropelogged=true`).
+- Steps 3 to 16: SQ-CIF-04, SQ-WGP-01, SQ-UPG-01, -11, SQ-CP-01, SQ-HH-1613, SQ-TL-09, SQ-MBX-01, SQ-MG-16 (server half),
+  SQ-RDX-03, SQ-AV-01, SQ-CDV-04, SQ-CM-32, -35, SQ-CFR-05 PASS (LOOKs judged on text). SQ-RE-16 BATCH-FAULT (not
+  simple): the row lists recipe ids only, no chances, and no IE crusher id shows in the shard's uses; rewrite with
+  recipe output reads and the IE crusher id from the dumps. SQ-MBX-05 FAIL: no monster box at 20 -60 -20 (SQ-MBX-02
+  placed it in the original run). BF-FIX SQ-MBX-05: the row places and removes its own box. SQ-RDX-02: server checks
+  pass, its JEI half stays a client check.
+- 16:15 drive done (16/16). 16:16 rerun drive r1211w3csr (SQ-MBX-05, SQ-CB-01): both PASS. 16:20 TODO logs for 18
+  backlog rows (`perf/runs/r1211w3c/todo_writeback.py`), server tiers to S+ on 16 of them. No perf session (short
+  targeted run). All own JVMs down; RUNNER.md idle.
+
+### 13.3 Verdicts (latest per id)
+
+| Result | IDs |
+|---|---|
+| PASS | CQ-BR-12 (rerun; BR-11, BR-15 clay, BR-17, BR-27), SQ-AE-01, SQ-AV-01, -05, SQ-CB-01 (rerun), SQ-FCK-14, -20, -21, -23, SQ-CIF-04, SQ-WGP-01, SQ-UPG-01, -11, SQ-CP-01, SQ-HH-1613, SQ-TL-09, SQ-MBX-01, -05 (rerun), SQ-MG-16 (server half), SQ-RDX-03, SQ-CDV-04, SQ-CM-32, -35, SQ-CFR-05 |
+| LOOK owner (every check passed) | CQ-HH-204, CQ-HH-106 (rerun), CQ-HH-206, CQ-HH-304, CQ-HH-601 (rerun), FF-16, CQ-JC-06, SQ-RDX-02 (JEI half) |
+| FAIL product (suspected) | CQ-HH-101 (one sneak-take empties a 4-waffle stack; hearth-and-harvest #20), CQ-PB-01 (strong regeneration lingering bucket reads 0:27, PB-02 says 0:22; potion-buckets #6) |
+| BATCH-FAULT (rewrite) | CQ-PO-01 (hover anchor gui on a JEI screen; JEED effect id in jei_recipes:), SQ-RE-16 (ids only, IE crusher half unread) |
+
+Owner shots: `test_captures/judgement/qrun_rows_HH_res/` (CQ-HH-101, -106, -204, -206, -304, -601),
+`qrun_r1208_client_tail_res/FF-16_pancakes_placed.png`, `qrun_r1205_C2_jei_res/` (CQ-JC-06),
+`qrun_r1205_C1_gear_res/` (CQ-PB-01), `qrun_r1205_C2_potions_res/` (CQ-PO-01).

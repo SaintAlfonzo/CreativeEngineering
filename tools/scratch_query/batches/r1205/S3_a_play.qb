@@ -144,8 +144,9 @@ expect \[c3\] craft: recipe \S+ -> 1 exposureextras:leather_camera_bag nbt \{.*d
 > execute if block 9712 -60 9610 minecraft:water_cauldron[level=2] run say S3A CB1CONTROL
 > setblock 9708 -60 9610 minecraft:water_cauldron[level=3]
 > cdevtest use 9708 -60 9610 held=exposureextras:leather_camera_bag{display:{color:3949738}} face=up stand=9708,-60,9612
-expect verb=use main=exposureextras:leather_camera_bag\*1 off=
-reject verb=use main="?exposureextras:leather_camera_bag\*1\{display
+# W3c 2026-12-11 (r1211w3c) BF-FIX: a wash leaves an empty display compound, as on the vanilla control helmet ({Damage:0,display:{}}); CB-08 says "undyed": the color must be gone, not the tag
+expect verb=use main="?exposureextras:leather_camera_bag\*1(\{display:\{\}\})?"? off=
+reject verb=use main="?exposureextras:leather_camera_bag\*1\{display:\{color
 > execute if block 9708 -60 9610 minecraft:water_cauldron[level=2] run say S3A CB1WASHED
 expect \] S3A CB1WASHED\s*$
 > pbot remove cb1g
