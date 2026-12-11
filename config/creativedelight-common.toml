@@ -140,6 +140,11 @@
 	#Which pairs may share a food is still each flavor's combines list. Salt does not count.
 	#Range: 1 ~ 16
 	maxFlavors = 2
+	#Client-side, display only: a seasoned food's icon shows one seasoning overlay, the one of the
+	#"first" or the "last" applied flavor (Salt's salting counts). Food seasoned before this
+	#setting existed shows every overlay, as before (seasoning #36).
+	#Allowed Values: first, last
+	seasonedOverlay = "last"
 
 #One switch per Creative Delight QoL feature (feature_writeup/creative_delight.md 8). Off: that feature
 #is skipped entirely. Startup and Java parts need a restart, server scripts re-read on /reload, client

@@ -405,6 +405,8 @@
 	#On = Grilled (put on by the Barbeque's Delight Grill) counts toward maxSeasonings, and the Grill
 	#does not add it to a skewer that is already full. Off = it never counts.
 	grilledCountsTowardMax = false
+	#Allowed Values: first, last
+	seasonedOverlay = "last"
 
 #A lit campfire in #creativecommon:campfire/rain_douses (the plain campfire; not soul or
 #Tinted campfires) goes out in open rain, unless it sits on a block in
