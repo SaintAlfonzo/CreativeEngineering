@@ -3,7 +3,9 @@
 """Every Compat block cut (performance-and-server #42, perf.md 11.4): write the cut ids and their save swaps.
 
     python3 tools/gen_block_cuts.py           # write both outputs
-    python3 tools/gen_block_cuts.py --check   # check_all lint: exit 1 when an output is out of date
+    python3 tools/gen_block_cuts.py --check   # check_all lint: exit 1 when an output is out of date or a survivor is bad
+    python3 tools/gen_block_cuts.py --check --blocks perf/runs/<run>/states_new_fresh.txt   # also check survivors
+        against a block state range dump of a fresh world (cdev_block_state_ranges_server.txt format)
 
 Input: feature_writeup/block_state_cut_list.csv, rows whose `mark` starts with `cut` (the owner's marks).
 Outputs (Creative Common):
@@ -18,6 +20,13 @@ so the block kind and its block entity type carry over (Every Compat's Quark che
 furniture have block entity types of their own: a vanilla or base-mod target would leave the saved block entity on
 the wrong block). The kept wood is the cut wood's nearest color first, then a fixed fallback order; with no kept
 wood for that block, the block the cut list's note names as its base (`states: ref <id>`).
+
+Survivor validity (performance-and-server #45; the r1211w2 survivors af/vinery/cherry_drawer and fd/vinery/cherry_cabinet
+are rows of the cut list that the current jars never register): a survivor is never a cut id (block_cuts.csv or
+MOD_CUTS), must be registered on the current jars (the item dump; a Handcrafted numbered block counts when its item
+does; with --blocks, a block state range dump too), and must not hang on a cut set (Every Compat builds a Quark trapped
+chest only with its chest, a Handcrafted counter, cupboard, drawer or shelf item only with its `_1` block, and nothing
+of a wood whose planks MOD_CUTS cuts). Candidates that fail are skipped; a written survivor that fails fails --check.
 """
 import csv
 import json
@@ -105,26 +114,99 @@ OUT_MOD_IDS = COMMON / 'creativecommon' / 'mod_block_cuts.csv'
 OUT_MOD_SWAPS = COMMON / 'data' / 'creativecommon' / 'swaps' / 'mod_block_cuts.json'
 
 
+_DUMP_CACHE = {}
+BLOCK_DUMP = set()  # filled from --blocks
+HC_NUMBERED = {'counter': 3, 'cupboard': 2, 'drawer': 4, 'shelf': 1}
+
+
 def dumped_ids(ns):
 	"""Item ids of one mod in the item dump (2026-12-10); None when the mod has no dump file."""
+	if ns in _DUMP_CACHE:
+		return _DUMP_CACHE[ns]
 	p = DUMPS / f'{ns}.json'
-	if not p.exists():
-		return None
-	d = json.loads(p.read_text(encoding='utf-8'))
-	items = d.get('items', []) if isinstance(d, dict) else d
-	return {i if isinstance(i, str) else i.get('id') for i in items}
+	out = None
+	if p.exists():
+		d = json.loads(p.read_text(encoding='utf-8'))
+		items = d.get('items', []) if isinstance(d, dict) else d
+		out = {i if isinstance(i, str) else i.get('id') for i in items}
+	_DUMP_CACHE[ns] = out
+	return out
+
+
+def registered(rid):
+	"""True when the current jars register this id: in the item dump, a Handcrafted numbered block whose item is
+	there, or in the --blocks dump. None when its mod has no item dump and no --blocks dump was given."""
+	if rid in BLOCK_DUMP:
+		return True
+	ns, path = rid.split(':', 1)
+	ids = dumped_ids(ns)
+	if ids is None:
+		return None if not BLOCK_DUMP else False
+	if rid in ids:
+		return True
+	if path.startswith('hc/'):
+		# Handcrafted numbered blocks have no item of their own: they count when their wood has a Handcrafted item
+		# (the drawer item can be missing while drawer_1 to _4 register, r1211w2 fresh dump)
+		base, _, n = path.rpartition('_')
+		kind = base.rsplit('_', 1)[-1]
+		if n.isdigit() and kind in HC_NUMBERED and int(n) <= HC_NUMBERED[kind]:
+			wood_prefix = f'{ns}:{base[:-len(kind)]}'
+			if any(f'{wood_prefix}{k}' in ids for k in HC_ITEM_ONLY):
+				return True
+	return False
+
+
+def cut_planks_woods():
+	"""(namespace, wood) of every wood whose planks MOD_CUTS cuts: nothing of that wood registers."""
+	out = set()
+	for old in MOD_CUTS:
+		ns, path = old.split(':', 1)
+		if path.endswith('_planks') and '/' not in path:
+			out.add((ns, path[:-len('_planks')]))
+	return out
+
+
+def survivor_problem(rid, cut_ids):
+	"""Why rid cannot be a survivor, or None when it can (performance-and-server #45)."""
+	if rid in cut_ids or rid in MOD_CUTS:
+		return 'is cut itself'
+	ns, path = rid.split(':', 1)
+	for w_ns, wood in cut_planks_woods():
+		# the wood's own ids, Every Compat's `<module>/<ns>/<wood>_x`, Railways' `..._<ns>_<wood>[_x]`, and
+		# Supplementaries-style `<ns>/x_<wood>`
+		own = ns == w_ns and (path.startswith(wood + '_') or f'_{wood}_' in path)
+		other = (f'{w_ns}/{wood}_' in path or f'_{w_ns}_{wood}' in path + '_'
+				 or (f'{w_ns}/' in path and path.endswith('_' + wood)))
+		if own or other:
+			return f'its wood {w_ns}:{wood} is cut'
+	if ns == 'everycomp':
+		parts = path.split('/')
+		if len(parts) == 3:
+			module, wood_ns, name = parts
+			base = None
+			if module == 'q' and name.endswith('_trapped_chest'):
+				base = name[:-len('_trapped_chest')] + '_chest'
+			elif module == 'hc':
+				for kind in HC_NUMBERED:
+					if name.endswith('_' + kind):
+						base = name + '_1'
+			if base and f'everycomp:{module}/{wood_ns}/{base}' in cut_ids:
+				return f'its set base everycomp:{module}/{wood_ns}/{base} is cut'
+	reg = registered(rid)
+	if reg is False:
+		return 'not registered on the current jars (item dump' + (', block dump' if BLOCK_DUMP else '') + ')'
+	return None
 
 
 def build_mod_cuts():
 	bad = []
+	cut_ids = set(load_cut_ids())
 	for old, new in MOD_CUTS.items():
-		ids = dumped_ids(new.split(':', 1)[0])
-		if ids is not None and new not in ids:
-			bad.append(f'{old} -> {new} (survivor not in the item dump)')
-		if old.startswith('create_dd:') and new in MOD_CUTS:
-			bad.append(f'{old} -> {new} (survivor is cut too)')
+		why = survivor_problem(new, cut_ids)
+		if why:
+			bad.append(f'{old} -> {new}: {why}')
 	if bad:
-		sys.exit('mod cuts: ' + '; '.join(bad[:5]))
+		sys.exit('mod cuts, bad survivors: ' + '; '.join(bad[:5]))
 	ids_text = '\n'.join(['id'] + sorted(MOD_CUTS)) + '\n'
 	replaces = {}
 	for old in sorted(MOD_CUTS):
@@ -138,6 +220,11 @@ def build_mod_cuts():
 	return ids_text, json.dumps(doc, indent=2, ensure_ascii=False) + '\n', len(MOD_CUTS), len(replaces)
 
 
+def load_cut_ids():
+	with open(CUT_LIST, newline='', encoding='utf-8') as fh:
+		return [r['block id'] for r in csv.DictReader(fh) if r['mark'].strip().startswith('cut')]
+
+
 def load():
 	with open(CUT_LIST, newline='', encoding='utf-8') as fh:
 		rows = list(csv.DictReader(fh))
@@ -146,7 +233,7 @@ def load():
 	return cut, kept
 
 
-def survivor(row, kept):
+def survivor(row, kept, cut_ids):
 	ns, path = row['block id'].split(':', 1)
 	module, wood_ns, name = path.split('/')
 	for token in CUT_WOODS.get(wood_ns, []):
@@ -154,12 +241,14 @@ def survivor(row, kept):
 			continue
 		for k_ns, k_wood in [NEAREST[token]] + FALLBACK:
 			cand = f'{ns}:{module}/{k_ns}/{name.replace(token, k_wood, 1)}'
-			if cand in kept:
+			if cand in kept and survivor_problem(cand, cut_ids) is None:
 				return cand
 		break
 	note = row['note']
 	if 'ref ' in note:
-		return note.split('ref ', 1)[1].split()[0].strip(';,')
+		ref = note.split('ref ', 1)[1].split()[0].strip(';,')
+		if survivor_problem(ref, cut_ids) is None:
+			return ref
 	return None
 
 
@@ -172,8 +261,9 @@ def build():
 	lines = ['id'] + ids
 	ids_text = '\n'.join(lines) + '\n'
 	replaces = {}
+	cut_ids = set(ids)
 	for r in sorted(cut, key=lambda r: r['block id']):
-		target = survivor(r, kept)
+		target = survivor(r, kept, cut_ids)
 		if target is None:
 			sys.exit(f'no survivor for {r["block id"]}')
 		replaces.setdefault(target, []).append(r['block id'])
@@ -186,6 +276,9 @@ def build():
 	}
 	for old, target in hc_item_swaps(ids):
 		replaces.setdefault(target, []).append(old)
+	bad = [f'{t}: {survivor_problem(t, cut_ids)}' for t in replaces if survivor_problem(t, cut_ids)]
+	if bad:
+		sys.exit(f'block cuts, {len(bad)} bad survivor(s): ' + '; '.join(bad[:5]))
 	for k in replaces:
 		replaces[k].sort()
 	doc['replaces'] = {k: replaces[k] for k in sorted(replaces)}
@@ -211,7 +304,7 @@ def hc_item_swaps(cut_ids):
 					continue
 				for k_ns, k_wood in [NEAREST[token]] + FALLBACK:
 					cand = f'everycomp:hc/{k_ns}/{k_wood}_{name}'
-					if cand in dumped and cand not in cut:
+					if cand in dumped and survivor_problem(cand, cut) is None:
 						out.append((old, cand))
 						break
 				else:
@@ -220,6 +313,12 @@ def hc_item_swaps(cut_ids):
 
 
 def main():
+	if '--blocks' in sys.argv:
+		path = Path(sys.argv[sys.argv.index('--blocks') + 1])
+		for line in path.read_text(encoding='utf-8').splitlines():
+			if line.startswith('#') or not line.strip():
+				continue
+			BLOCK_DUMP.add(line.split('\t')[-1].strip())
 	ids_text, swaps_text, n, targets = build()
 	mod_ids_text, mod_swaps_text, mn, mtargets = build_mod_cuts()
 	outs = [(OUT_IDS, ids_text), (OUT_SWAPS, swaps_text), (OUT_MOD_IDS, mod_ids_text), (OUT_MOD_SWAPS, mod_swaps_text)]

@@ -9,6 +9,7 @@
     "SwapCapabilityKeysMixin",
     "SwapReportItemStackMixin",
     "SwapReportChunkMixin",
+    "GameDataDummySwapMixin",
     "IwBlockGrowthHandlerMixin",
     "IwBlockGrowthHolderMixin",
     "IwServerLevelTickMixin",

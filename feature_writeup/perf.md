@@ -1343,14 +1343,28 @@ at registration. Creative Common:
   stay inert while boards register). Rose's five are in the D&D list below. Survivor rules of the merged woods
   versus the cut: DF46.
 - Both files come from `tools/gen_block_cuts.py`, which reads the owner marks. The `block_cuts` check in check_all
-  fails when they are out of date. Rerun the tool after a mark changes.
+  fails when they are out of date, or when a survivor is not usable (2026-12-11, `performance-and-server #45`): a cut
+  id itself (either list), not registered on the current jars (the item dump; a Handcrafted numbered block counts when
+  its wood has a Handcrafted item; `--blocks <state range dump>` adds a block list), or hanging on a cut set (a Quark
+  trapped chest on its chest, a Handcrafted counter, cupboard, drawer or shelf item on its `_1` block, anything of a
+  wood whose planks `MOD_CUTS` cuts). Candidates that fail are skipped in the DF42 order. Some rows the cut list keeps
+  are not registered at all (`everycomp:af/vinery/cherry_drawer`, `everycomp:fd/vinery/cherry_cabinet`), so the rose
+  drawer goes to the Quark azalea drawer and the rose and rubberwood cabinets to the Quark azalea cabinet.
+  Rerun the tool after a mark changes.
+- Ids a save holds as Forge dummies: once a world loads with an id gone and no swap for it, Forge 1.19.2 keeps a
+  one-state dummy block under the id and lists it as `dummied` in the save; every later load re-creates the dummy
+  before `MissingMappingsEvent`, so no swap fires. The Domum Ornamentum cactus ids (116; the current jars register
+  none of them, cut or not) were dummies in `Workspace` this way. `GameDataDummySwapMixin` (on
+  `GameData.injectSnapshot`, HEAD) takes every dummied id a swap list moves, and whose survivor is registered, off the
+  save's dummied list, so it is missing as usual and `SwapRemapper` remaps it. Boot log:
+  `[swaps] N dummied id(s) in the save handed back to the swap lists`. Ids listed as removed keep the dummy.
 
 `Workspace` census (`tools/block_census.py`, all statuses, 2026-12-10/11): 9 cut ids placed, 71 blocks in 4 overworld
 chunks:
 
 | Placed id | Count | Chunk | Survivor |
 |---|---|---|---|
-| `everycomp:af/create_dd/rose_drawer` | 1 | 14 5 | `everycomp:af/vinery/cherry_drawer` |
+| `everycomp:af/create_dd/rose_drawer` | 1 | 14 5 | `everycomp:af/quark/azalea_drawer` |
 | `everycomp:fd/botania/dreamwood_cabinet` | 1 | 14 5 | `everycomp:fd/quark/ancient_cabinet` |
 | `everycomp:q/create_dd/rose_chest` | 1 | 14 5 | `everycomp:q/vinery/cherry_chest` |
 | `everycomp:q/botania/dreamwood_ladder` | 7 | 4 7 | `everycomp:q/vinery/cherry_ladder` |
@@ -1420,9 +1434,11 @@ Tests:
   `logs/cdev_block_state_ranges_server.txt` for both. The new file has 613 fewer `everycomp:` blocks and about 30,000
   fewer states (record the exact drop here).
 - [ ] **PF-44 Save swap:** on a copy of `saves/Workspace` (never the original) with the new jar -> the log's
-  `[swaps]` lines show the 9 placed ids remapped and no `survivor is not registered`. After a save,
-  `block_census.py <copy> <the 9 ids>` finds 0 and the survivors are in chunks 14 5, 4 7, 3 -2 and 13 2. The cherry
-  chests and the azalea drawer hold the same items as the rose and cactus chests and the bamboo drawer did: use
+  `[swaps]` lines show the 9 placed ids remapped, a `dummied id(s) in the save handed back` line (the Domum
+  Ornamentum cactus ids, dummies in `Workspace`) and no `survivor is not registered`. After a save,
+  `block_census.py <copy> <the 9 ids>` finds 0 and the survivors are in chunks 14 5, 4 7, 3 -2 and 13 2 (the rose
+  drawer as `everycomp:af/quark/azalea_drawer`, 2026-12-11). The cherry chests and the azalea drawers hold the same
+  items as the rose and cactus chests, the rose drawer and the bamboo drawer did: use
   `/data get block` on the copy before (old jar) and after. Handcrafted items: with the old jar put
   `everycomp:hc/botania/dreamwood_counter`, `everycomp:hc/upgrade_aquatic/river_shelf` and
   `everycomp:hc/quark/bamboo_drawer` in a chest of the copy (`/item replace block`) -> after the new jar the chest
