@@ -1096,10 +1096,10 @@ reject \[cdevtest\] verb=tag .*done=0
 @phase long
 @group B
 @commands a desert square with villages and a river or oasis (`/locate biome minecraft:desert`, `terralith:desert_oasis`), and a badlands square (`/locate structure towns_and_towers:village_badlands`); Chunky r 300 each; `grep -E 'village_desert\|fortified_desert\|village_badlands\|village_wooded_badlands\|pillager_outpost_desert\|pillager_outpost_badlands\|desert_structures\|badlands_start_dungeon\|village_temple' logs/latest.log`; `/cdevtest under` tiles
-@pass their lines show earth counts that include the sandstone / terracotta floor (a T&T badlands village logs hundreds of earth, not 0 to 16; size medium or larger); a house over a river or a cliff now logs over water / air and is pruned or the start canceled; kept ones: `over6 0`, water-below max 2
+@pass their lines show earth counts that include the sandstone / terracotta floor (a T&T badlands village logs hundreds of earth, not 0 to 16; size medium or larger); a house over a river or a cliff now logs over water / air and is pruned or the start canceled; kept ones: columns over 6 air within the start's own air limit (`efb_judge.py vslog`: no `air worse`), water-below max 2; foreign base earth (clay, rooted dirt from the native ground) is a note
 @fails earth still near 0: the structure tag did not load (`earth_fill.js`, `/reload`) or `withBases` not reached; check `/zq` that the structure is in `#creativeworldgen:earth_fill/sand_base`
 @absent towns_and_towers:village_badlands (structure ids: listed in kubejs/exported/structures.json worldgen, not in the registry dump)
-@reviewed 2026-12-03
+@reviewed 2026-12-11
 shell grep -cE "nearest terralith:desert_oasis is at|Could not find" logs/latest.log > ../efb_loc_oa.n || true
 > execute positioned 0 70 0 run locate biome terralith:desert_oasis
 shell n=$(cat ../efb_loc_oa.n 2>/dev/null || echo 0); for i in $(seq 600); do [ "$(grep -cE "nearest terralith:desert_oasis is at|Could not find" logs/latest.log)" -gt "$n" ] && exit 0; sleep 1; done; echo "no new line /nearest terralith:desert_oasis is at|Could not find/ in 600 s"; exit 1
@@ -1203,7 +1203,10 @@ shell grep -E '\[earth-fill\] towns_and_towers:village_badlands .*: [0-9]+\+? ea
 > save-all flush
 waitlog Saved the game 300
 # r1203 fix (2026-12-03): --level counts the base layers on the saved blocks; the live over6 also took house eaves, tree leaves and natural overhangs
-shell L=$(grep -m1 '^level-name=' server.properties | cut -d= -f2); python3 -I $INST/tools/scratch_query/efb_judge.py under logs/latest.log --level "$L" --id 'village_desert|fortified_desert|village_badlands|village_wooded_badlands|pillager_outpost_desert|pillager_outpost_badlands|desert_structures|badlands_start_dungeon|village_temple' --fail over6 --fail deepwater
+shell L=$(grep -m1 '^level-name=' server.properties | cut -d= -f2); python3 -I $INST/tools/scratch_query/efb_judge.py under logs/latest.log --level "$L" --id 'village_desert|fortified_desert|village_badlands|village_wooded_badlands|pillager_outpost_desert|pillager_outpost_badlands|desert_structures|badlands_start_dungeon|village_temple' --fail deepwater
+# r1210pbe fix: a kept start may have columns over air up to its size's air limit (huge 240, owner 2026-11-29), so over6 is judged
+# against each start's own logged limit (vslog), not as over6 0: village_badlands -227 263 logged 212 of 240 and recounts 5
+shell L=$(grep -m1 '^level-name=' server.properties | cut -d= -f2); python3 -I $INST/tools/scratch_query/efb_judge.py vslog logs/latest.log --level "$L" --id 'village_desert|fortified_desert|village_badlands|village_wooded_badlands|pillager_outpost_desert|pillager_outpost_badlands|desert_structures|badlands_start_dungeon|village_temple'
 ## SQ-EFB-16 (switch off)
 @phase long
 @group B, second fresh world (new level-name)

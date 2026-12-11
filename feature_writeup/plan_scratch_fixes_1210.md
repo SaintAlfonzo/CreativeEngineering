@@ -36,6 +36,8 @@ end: the hand-over lists the test ids to run.
 | hearth-and-harvest #15 | Create mixing resolves a conflict to the most complex matching recipe first (most ingredients), falling back to simpler ones only when it cannot run; so acid wins over water + redstone -> mundane potion (G4). |
 | seasoning #36 | Seasoned foods store the first and last applied flavor in their data; the rest of the order is not kept. The client config shows the first or last one, default last (G2b). A seasoning cannot be applied to a food twice: a craft that would add a duplicate is refused (G2b checks or enforces it). |
 | brewin-port #2 | With the pack temperature on, the keg's heat and cold tags count on the pack heat scale at flat values: `#brewinandchewin:heat_sources` 82.5 (hot), `#brewinandchewin:freeze_sources` 17.5 (cold), after the blocks with their own value; they warm and chill players too (owner, 2026-12-11, after the mapping review). |
+| electrified-blocks #14 | Only a real shock (row, wire or line) blames a later death on the shock; Shocked from a potion or command alone gives the generic death message. Fix the code, the docs and SQ-ELB-43 (owner, 2026-12-11). Built by the shocked_electrified session's Creative Engineering lane, which holds that jar. |
+| hearth-and-harvest #15 (follow-up) | No basin wait: Create already runs the recipe with the most ingredients first; ingredients go in together. Test fix only (owner, 2026-12-11). |
 
 ## 2. Groups
 

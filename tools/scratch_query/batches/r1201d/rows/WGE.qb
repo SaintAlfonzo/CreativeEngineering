@@ -565,48 +565,177 @@ shell L=$(grep -m1 '^level-name=' server.properties | cut -d= -f2); python3 -I $
 look the "decides" lines (row shell output): which of the three shares the sample proves; a share with no such line is proven by the table value and the 0 wrong starts only. Plain camp, great tower and meteorite counts within 15 % of the SQ-META31 census (needs a census from before the share change)
 ## SQ-WGE-12 (B2)
 @group B
-@commands Meta log on; a meteorite desert pyramid placed in the desert at -864 -1376
+@commands Meta log on; a meteorite desert pyramid placed on dry desert by the YUNG desert temple nearest -864 -1376 (three spots)
 @pass the log line has `punch r ... column ...`; no rebuild error. The look is in user_checks.md
 @fails crater still there: crater type not rewritten (AE2 tag keys changed: read `MeteoriteStructurePiece` save keys); no shaft: `topOver` found no box (meteorite missed the pyramid)
 @client false
 @reviewed 2026-12-04
 edit python3 "$INST/tools/scratch_query/qrun.py" toml config/creativeworldgen-common.toml worldgen.meta_structures log true
 restart 900
-# r1210u: -864 -1376 is not desert on this world (meta log: core part minecraft:desert_pyramid placed 0); locate a desert
-> execute positioned -864 70 -1376 run locate biome minecraft:desert
-waitlog (nearest minecraft:desert is at \[|Could not find a biome of type "?minecraft:desert) 300
-capture D nearest minecraft:desert is at \[(-?\d+), (~|-?\d+), (-?\d+)\]
-> forceload add {D1-64} {D3-64} {D1+64} {D3+64}
+# r1210u/r1210ur: the desert at -864 -1376 is a lake (ocean floor 51 under sea level 63), and the desert pyramid's own
+# rule (lowest corner over sea level) refuses it, as a plain /place minecraft:desert_pyramid would; so place on dry desert
+# next to a YUNG desert temple, trying three spots (a spot over water fails alone, the expect needs one placed)
+> execute positioned -864 70 -1376 run locate structure betterdeserttemples:desert_temple
+waitlog (The nearest betterdeserttemples:desert_temple is at|Could not find) 900
+capture D The nearest betterdeserttemples:desert_temple is at \[(-?\d+), (~|-?\d+), (-?\d+)\]
+> forceload add {D1-128} {D3-128} {D1-1} {D3+128}
+> forceload add {D1} {D3-128} {D1+128} {D3+128}
 sleep 30
 > place structure creativeworldgen:meta/meteorite_desert_pyramid {D1} 70 {D3}
 sleep 10
+> place structure creativeworldgen:meta/meteorite_desert_pyramid {D1+32} 70 {D3}
+sleep 10
+> place structure creativeworldgen:meta/meteorite_desert_pyramid {D1-32} 70 {D3+32}
+sleep 10
 expect \[meta-structures\] creativeworldgen:meta/meteorite_desert_pyramid .*punch r \d+ column
 reject could not rebuild an AE2 meteorite piece
-> forceload remove {D1-64} {D3-64} {D1+64} {D3+64}
+> forceload remove {D1-128} {D3-128} {D1-1} {D3+128}
+> forceload remove {D1} {D3-128} {D1+128} {D3+128}
 edit python3 "$INST/tools/scratch_query/qrun.py" toml config/creativeworldgen-common.toml worldgen.meta_structures log false
 restart 900
 reject (\[cdevtest\] .*(done=0|error=)|Unknown (item|block|block type|entity)|Incorrect argument for command|Unknown or incomplete command|That position is not loaded|No player was found)
 
 ## SQ-WGE-13 | Meteorites: some on the surface, some underground, some in the air
 @group B
-@commands 2000 x 2000 blocks generated; every sky stone sphere measured against the ground offline
-@pass 8 or more meteorites, each of the three kinds present
-@fails all at the surface: mixin not applied (`AeMeteoriteHeightMixin` in the Creative Worldgen mixin config); metas moved: `MeteoriteHeights.enterMeta` not around `generate`
+@commands 25 free-standing AE2 meteorites tried with /place on a 5 x 5 grid 160 blocks apart around 6000 6000 (AE2 keeps about half); every sky stone sphere measured against the ground offline
+@pass 6 or more meteorites, each of the three kinds present
+@fails all at the surface: mixin not applied (`AeMeteoriteHeightMixin` in the Creative Worldgen mixin config); fewer than 6: AE2 coin flip no longer half (count the `Failed to place structure` lines)
 @client false
-@reviewed 2026-12-04
-> chunky cancel
-> chunky world minecraft:overworld
-> chunky shape square
-> chunky center 6000 6000
-> chunky radius 1000
-> chunky start
-waitlog Task finished for minecraft:overworld 5400
+@reviewed 2026-12-11
+# r1210u: a 2000 x 2000 chunky square held 2 meteorites. That is the pack rate, not a fault: ae2:meteorite is one of the sky
+# group (spacing 64 chunks, weight 100 of about 505) and AE2 keeps half its starts, so about 0.4 free-standing ones per
+# 2000 x 2000 (the 2 found were surface, likely meta meteorites). /place runs the same AE2 start and height move.
+> forceload add 5584 5584 5776 5776
+sleep 10
+> place structure ae2:meteorite 5680 70 5680
+waitlog (Generated structure|Failed to place|not loaded|[Ii]nvalid|Unknown|Incorrect) 120
+> forceload remove 5584 5584 5776 5776
+> forceload add 5584 5744 5776 5936
+sleep 10
+> place structure ae2:meteorite 5680 70 5840
+waitlog (Generated structure|Failed to place|not loaded|[Ii]nvalid|Unknown|Incorrect) 120
+> forceload remove 5584 5744 5776 5936
+> forceload add 5584 5904 5776 6096
+sleep 10
+> place structure ae2:meteorite 5680 70 6000
+waitlog (Generated structure|Failed to place|not loaded|[Ii]nvalid|Unknown|Incorrect) 120
+> forceload remove 5584 5904 5776 6096
+> forceload add 5584 6064 5776 6256
+sleep 10
+> place structure ae2:meteorite 5680 70 6160
+waitlog (Generated structure|Failed to place|not loaded|[Ii]nvalid|Unknown|Incorrect) 120
+> forceload remove 5584 6064 5776 6256
+> forceload add 5584 6224 5776 6416
+sleep 10
+> place structure ae2:meteorite 5680 70 6320
+waitlog (Generated structure|Failed to place|not loaded|[Ii]nvalid|Unknown|Incorrect) 120
+> forceload remove 5584 6224 5776 6416
+> forceload add 5744 5584 5936 5776
+sleep 10
+> place structure ae2:meteorite 5840 70 5680
+waitlog (Generated structure|Failed to place|not loaded|[Ii]nvalid|Unknown|Incorrect) 120
+> forceload remove 5744 5584 5936 5776
+> forceload add 5744 5744 5936 5936
+sleep 10
+> place structure ae2:meteorite 5840 70 5840
+waitlog (Generated structure|Failed to place|not loaded|[Ii]nvalid|Unknown|Incorrect) 120
+> forceload remove 5744 5744 5936 5936
+> forceload add 5744 5904 5936 6096
+sleep 10
+> place structure ae2:meteorite 5840 70 6000
+waitlog (Generated structure|Failed to place|not loaded|[Ii]nvalid|Unknown|Incorrect) 120
+> forceload remove 5744 5904 5936 6096
+> forceload add 5744 6064 5936 6256
+sleep 10
+> place structure ae2:meteorite 5840 70 6160
+waitlog (Generated structure|Failed to place|not loaded|[Ii]nvalid|Unknown|Incorrect) 120
+> forceload remove 5744 6064 5936 6256
+> forceload add 5744 6224 5936 6416
+sleep 10
+> place structure ae2:meteorite 5840 70 6320
+waitlog (Generated structure|Failed to place|not loaded|[Ii]nvalid|Unknown|Incorrect) 120
+> forceload remove 5744 6224 5936 6416
+> forceload add 5904 5584 6096 5776
+sleep 10
+> place structure ae2:meteorite 6000 70 5680
+waitlog (Generated structure|Failed to place|not loaded|[Ii]nvalid|Unknown|Incorrect) 120
+> forceload remove 5904 5584 6096 5776
+> forceload add 5904 5744 6096 5936
+sleep 10
+> place structure ae2:meteorite 6000 70 5840
+waitlog (Generated structure|Failed to place|not loaded|[Ii]nvalid|Unknown|Incorrect) 120
+> forceload remove 5904 5744 6096 5936
+> forceload add 5904 5904 6096 6096
+sleep 10
+> place structure ae2:meteorite 6000 70 6000
+waitlog (Generated structure|Failed to place|not loaded|[Ii]nvalid|Unknown|Incorrect) 120
+> forceload remove 5904 5904 6096 6096
+> forceload add 5904 6064 6096 6256
+sleep 10
+> place structure ae2:meteorite 6000 70 6160
+waitlog (Generated structure|Failed to place|not loaded|[Ii]nvalid|Unknown|Incorrect) 120
+> forceload remove 5904 6064 6096 6256
+> forceload add 5904 6224 6096 6416
+sleep 10
+> place structure ae2:meteorite 6000 70 6320
+waitlog (Generated structure|Failed to place|not loaded|[Ii]nvalid|Unknown|Incorrect) 120
+> forceload remove 5904 6224 6096 6416
+> forceload add 6064 5584 6256 5776
+sleep 10
+> place structure ae2:meteorite 6160 70 5680
+waitlog (Generated structure|Failed to place|not loaded|[Ii]nvalid|Unknown|Incorrect) 120
+> forceload remove 6064 5584 6256 5776
+> forceload add 6064 5744 6256 5936
+sleep 10
+> place structure ae2:meteorite 6160 70 5840
+waitlog (Generated structure|Failed to place|not loaded|[Ii]nvalid|Unknown|Incorrect) 120
+> forceload remove 6064 5744 6256 5936
+> forceload add 6064 5904 6256 6096
+sleep 10
+> place structure ae2:meteorite 6160 70 6000
+waitlog (Generated structure|Failed to place|not loaded|[Ii]nvalid|Unknown|Incorrect) 120
+> forceload remove 6064 5904 6256 6096
+> forceload add 6064 6064 6256 6256
+sleep 10
+> place structure ae2:meteorite 6160 70 6160
+waitlog (Generated structure|Failed to place|not loaded|[Ii]nvalid|Unknown|Incorrect) 120
+> forceload remove 6064 6064 6256 6256
+> forceload add 6064 6224 6256 6416
+sleep 10
+> place structure ae2:meteorite 6160 70 6320
+waitlog (Generated structure|Failed to place|not loaded|[Ii]nvalid|Unknown|Incorrect) 120
+> forceload remove 6064 6224 6256 6416
+> forceload add 6224 5584 6416 5776
+sleep 10
+> place structure ae2:meteorite 6320 70 5680
+waitlog (Generated structure|Failed to place|not loaded|[Ii]nvalid|Unknown|Incorrect) 120
+> forceload remove 6224 5584 6416 5776
+> forceload add 6224 5744 6416 5936
+sleep 10
+> place structure ae2:meteorite 6320 70 5840
+waitlog (Generated structure|Failed to place|not loaded|[Ii]nvalid|Unknown|Incorrect) 120
+> forceload remove 6224 5744 6416 5936
+> forceload add 6224 5904 6416 6096
+sleep 10
+> place structure ae2:meteorite 6320 70 6000
+waitlog (Generated structure|Failed to place|not loaded|[Ii]nvalid|Unknown|Incorrect) 120
+> forceload remove 6224 5904 6416 6096
+> forceload add 6224 6064 6416 6256
+sleep 10
+> place structure ae2:meteorite 6320 70 6160
+waitlog (Generated structure|Failed to place|not loaded|[Ii]nvalid|Unknown|Incorrect) 120
+> forceload remove 6224 6064 6416 6256
+> forceload add 6224 6224 6416 6416
+sleep 10
+> place structure ae2:meteorite 6320 70 6320
+waitlog (Generated structure|Failed to place|not loaded|[Ii]nvalid|Unknown|Incorrect) 120
+> forceload remove 6224 6224 6416 6416
 > save-all flush
 waitlog Saved the game 300
-shell python3 -I $INST/tools/scratch_query/meteor_heights.py "$(sed -n 's/^level-name=//p' server.properties)" --box 5000 5000 7000 7000 | tee wge13.txt | tail -30; awk '/^meteorite /{n++; k[$(NF-2)]++} END{exit !(n>=8&&k["surface"]&&k["underground"]&&k["air"])}' wge13.txt
-expect Task finished for minecraft:overworld
+shell python3 -I $INST/tools/scratch_query/meteor_heights.py "$(sed -n 's/^level-name=//p' server.properties)" --box 5500 5500 6500 6500 | tee wge13.txt | tail -30; awk '/^meteorite /{n++; k[$NF]++} END{exit !(n>=6&&k["surface"]&&k["underground"]&&k["air"])}' wge13.txt
+expect Generated structure
 reject \[meteorites\] could not move
-look about 40 % surface, 30 % underground, 30 % in the air (16 to 96 blocks up); a few more on the surface are meta meteorites
+look about 40 % surface, 30 % underground, 30 % in the air (16 to 96 blocks up)
 reject (\[cdevtest\] .*(done=0|error=)|Unknown (item|block|block type|entity)|Incorrect argument for command|Unknown or incomplete command|That position is not loaded|No player was found)
 
 ## SQ-WGE-14 (A6)
