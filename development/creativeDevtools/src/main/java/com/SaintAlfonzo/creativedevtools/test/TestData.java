@@ -37,6 +37,7 @@ import java.util.Map;
 import java.util.TreeMap;
 import java.util.regex.Pattern;
 import java.util.regex.PatternSyntaxException;
+import java.util.function.Supplier;
 
 /**
  * Data verbs of {@code /cdevtest} (owner decision D4):
@@ -297,17 +298,24 @@ final class TestData {
 		return parts.isEmpty() ? null : String.join(",", parts);
 	}
 
-	/** "N id @chance" of each rolled result (Create ProcessingOutput, Farmer's Delight ChanceResult), or null. */
+	/** "N id @chance" of each rolled result (Create ProcessingOutput, Farmer's Delight ChanceResult; an IE crusher's or
+	 * sawmill's {@code secondaryOutputs} StackWithChance, SQ-RE-16), or null. */
 	private static String rolls(Recipe<?> r) {
 		Object list = call(r, "getRollableResults");
+		boolean ie = false;
+		if (!(list instanceof Collection<?>)) {
+			list = field(r, "secondaryOutputs");
+			ie = true;
+		}
 		if (!(list instanceof Collection<?> outs)) return null;
 		List<String> o = new ArrayList<>();
 		for (Object out : outs) {
-			Object st = call(out, "getStack");
-			Object ch = call(out, "getChance");
+			Object st = call(out, ie ? "stack" : "getStack");
+			if (st instanceof Supplier<?> lazy) st = lazy.get();
+			Object ch = call(out, ie ? "chance" : "getChance");
 			if (st instanceof ItemStack s) o.add(TestCtx.describe(s) + "@" + (ch == null ? 1 : ch));
 		}
-		return String.join(",", o);
+		return o.isEmpty() && ie ? null : String.join(",", o);
 	}
 
 	private static Object call(Object o, String name) {

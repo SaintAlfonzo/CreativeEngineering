@@ -34,7 +34,7 @@ reject \[cdevtest\] .*(done=0|error=)
 @family client/jei/effects
 @group client
 @commands JEI: uses of an iron block and of the dragon's breath fluid (Automatic Brewing), recipes of a long lava vision potion; categories Automated Potion Mixing, Lingerification, Bottling Machine, IE Mixer, IE Refinery; hover their fluid slots; search `Potion of` and `@create`; Spout and Item Drain pages of a potion bundle; JEED search Burrowing and Weak Stomach
-@pass PO-21: `jei_search "Potion of"` lists `create:potion` stacks and no `flowing_` id; LOOK PO-08: awkward + iron block -> Resistance on the Automatic Brewing page; PO-09: one recipe per bottle type for long lava vision; PO-11: splash Swiftness + dragon's breath fluid -> lingering on Automatic Brewing (heated); PO-19: "Automated Potion Mixing" with the IE Mixer as catalyst, "Lingerification" with the Refinery, no potion recipes on IE's own Mixer and Refinery pages; PO-20: fluid slot tooltips name the potion and its effect ("Resistance (3:00)"); PO-23: no Spout recipe filling a potion bundle, the Item Drain page shows 750 mB for a full bundle; PO-27: JEED shows the Burrowing and Weak Stomach descriptions; the in-world mixer brews of PO-08 and PO-11 by hand
+@pass PO-21: `jei_search "Potion of"` lists `create:potion` stacks and no `flowing_` id; LOOK PO-08: awkward + iron block -> Resistance on the Automatic Brewing page; PO-09: one recipe per bottle type for long lava vision; PO-11: splash Swiftness + dragon's breath fluid -> lingering on Automatic Brewing (heated); PO-19: "Automated Potion Mixing" with the IE Mixer as catalyst, "Lingerification" with the Refinery, no potion recipes on IE's own Mixer and Refinery pages; PO-20: hand check only (user_checks.md; fluid slot tooltips name the potion and its effect, "Resistance (3:00)"); PO-23: no Spout recipe filling a potion bundle, the Item Drain page shows 750 mB for a full bundle; PO-27: JEED shows the Burrowing and Weak Stomach descriptions; the in-world mixer brews of PO-08 and PO-11 by hand
 @fails pack potions missing on Automatic Brewing: the rebuild in Creative Brewing's potions.js (log `Automatic Brewing: rebuilt`); duplicates: the dedup in Creative Brewing `fluidbrewing/`; IE pages: `PotionRecipeGeneratorsMixin` and the Lingerification category; fluid tooltips: the JEI fluid tooltip (Creative Brewing / Common) for `create:potion`
 @jars creativebrewing creativecommon creativedelight
 @sources feature_writeup/potions.md
@@ -58,19 +58,15 @@ shot po11_dragon_breath_uses
 do {"screen": "jei_category:creativebrewing:automated_potion_mixing"}
 shot po19_automated_potion_mixing
 # W3c 2026-12-11 (r1211w3c) BATCH-FAULT, rewrite: `anchor gui` needs a container screen and a JEI recipe screen is none (3 hovers here); `jei_recipes:fungidelight:burrowing` names an effect, not an item (JEED page). The SNBT jei_recipes step works since generators-and-tests #67
-do {"hover": {"anchor": "gui", "x": 30, "y": 20}}
-shot po20_mixing_fluid_tooltip
+# H 2026-12-11 rewrite (fix agent H): the three PO-20 fluid slot hovers are gone (the driver has no JEI recipe slot locator and slot places differ per category; PO-20 stays the hand check in user_checks.md); PO-27 reads the JEI list in the inventory (JEED effect ingredients show there, the item count read does not count them) and opens the uses of a Burrowing potion, where JEED lists its Effect Info page (ingredients_list = true); the Weak Stomach description (no item gives it) stays the FGD-37 hand check
 do {"screen": "jei_category:creativebrewing:lingerification"}
 shot po19_lingerification
-do {"hover": {"anchor": "gui", "x": 30, "y": 20}}
-shot po20_lingerification_fluid_tooltip
 do {"screen": "jei_category:immersiveengineering:mixer"}
 shot po19_ie_mixer
 do {"screen": "jei_category:immersiveengineering:refinery"}
 shot po19_ie_refinery
 do {"screen": "jei_category:immersiveengineering:bottling_machine"}
-do {"hover": {"anchor": "gui", "x": 30, "y": 20}}
-shot po20_bottling_fluid_tooltip
+shot po19_bottling_machine
 do {"screen": "jei_uses:potionbundles:potion_bundle"}
 shot po23_bundle_uses
 do {"screen": "jei_category:create:spout_filling"}
@@ -78,13 +74,16 @@ shot po23_spout
 do {"screen": "jei_category:create:draining"}
 shot po23_item_drain
 do {"screen": "close"}
-do {"jei_search": "Burrowing"}
+do {"screen": "inventory"}
+do {"jei_search": "Burrowing", "expect": "n [1-9]\\d* .*minecraft:potion"}
 shot po27_jeed_burrowing_search
-do {"screen": "jei_recipes:fungidelight:burrowing"}
-shot po27_jeed_burrowing
+do {"screen": "jei_uses:minecraft:potion{Potion:\"fungidelight:burrowing\"}"}
+shot po27_jeed_burrowing_uses
 do {"screen": "close"}
+do {"screen": "inventory"}
 do {"jei_search": "Weak Stomach"}
-shot po27_jeed_weak_stomach
+shot po27_jeed_weak_stomach_list
+do {"screen": "close"}
 do {"jei_search": ""}
-look PO-08, PO-09, PO-11, PO-19, PO-20, PO-23, PO-27 as in the pass; a category uid that JEI rejects (step fail) is a batch fault: read the uid from the JEI page title and fix the row
+look PO-08, PO-09, PO-11, PO-19, PO-23 as in the pass (PO-20 fluid tooltips are the hand check); PO-27: the Burrowing and Weak Stomach effect icons in the JEI list, a JEED Effect Info tab with the Burrowing description on the potion uses page; a category uid that JEI rejects (step fail) is a batch fault: read the uid from the JEI page title and fix the row
 do {"macro": "clean_shot_end"}
