@@ -151,7 +151,10 @@ look first use: pipe in Face (curios list); second use: armor head slot holds th
 @from PB-01 PB-02 PB-20 PB-21
 do {"macro": "clean_shot"}
 do {"wait": "jei"}
-do {"tooltip_text": "creativebrewing:lingering_potion_bucket{Potion:\"minecraft:strong_regeneration\"}", "expect": "Regeneration II \\(0:22\\)"}
+# W3c 2026-12-11 (r1211w3c): tooltip_text takes no NBT (ResourceLocationException; only jei_recipes:/jei_uses: read SNBT since generators-and-tests #67): the bucket goes in hotbar.0 and the held tooltip is read
+> item replace entity @s hotbar.0 with creativebrewing:lingering_potion_bucket{Potion:"minecraft:strong_regeneration"}
+do {"slot": 0}
+do {"tooltip_text": "held", "expect": "Regeneration II \\(0:22\\)"}
 do {"tooltip_text": "creativebrewing:potion_bucket", "expect": "No Effects"}
 > item replace entity @s hotbar.0 with creativebrewing:potion_bucket{Potion:"minecraft:swiftness"}
 > item replace entity @s hotbar.1 with creativebrewing:splash_potion_bucket{Potion:"minecraft:swiftness"}

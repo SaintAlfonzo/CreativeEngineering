@@ -88,16 +88,21 @@ srv> tp @a 71038.5 101 4.5
 sleep 1
 srv> attribute @a[limit=1] minecraft:generic.movement_speed modifier value get 23237052-61ad-11eb-ae93-0242ac130002
 srv> tp @a 71034.5 101 8.5
-sleep 1
+sleep 2
 srv> attribute @a[limit=1] minecraft:generic.movement_speed modifier value get 23237052-61ad-11eb-ae93-0242ac130002
 srv> tp @a 71036.5 101 8.5
-sleep 1
+sleep 2
 srv> attribute @a[limit=1] minecraft:generic.movement_speed modifier value get 23237052-61ad-11eb-ae93-0242ac130002
 srv> tp @a 71038.5 101 8.5
-sleep 1
+sleep 2
 srv> attribute @a[limit=1] minecraft:generic.movement_speed modifier value get 23237052-61ad-11eb-ae93-0242ac130002
 srv> tp @a 71040.5 101 8.5
-sleep 1
+sleep 2
+srv> attribute @a[limit=1] minecraft:generic.movement_speed modifier value get 23237052-61ad-11eb-ae93-0242ac130002
+# W3c 2026-12-11 (r1211w3c): camo reads wait 2 s (the first run read the concrete value on the clay frame after 1 s; the rerun read -0.04 twice). Diagnostic: the clay frame read +0.04 (the concrete value) one step after the concrete frame; read its camo and step back onto it from the wool side (the second clay read is judged by order, not by the expect)
+srv> data get block 71036 100 8
+srv> tp @a 71036.5 101 8.5
+sleep 2
 srv> attribute @a[limit=1] minecraft:generic.movement_speed modifier value get 23237052-61ad-11eb-ae93-0242ac130002
 srv:expect modifier 23237052\S* .* is -0\.0(350{4,}\d*|35|349{4,}\d*)$
 srv:count has no modifier 23237052 >= 2

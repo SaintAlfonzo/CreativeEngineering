@@ -458,3 +458,68 @@ Snapshot 12:28 in `perf/runs/r1211w3b/jars/` (under orch_gradle.lock; `NOSWAP=1 
 | BATCH-FAULT | SQ-FBB-15b (zztest:desert spawns no mob of any type; shared prep) |
 | INCONCLUSIVE | CR-119 (cane now generates along rivers; beach reads open) |
 | OWNER / LOOK | CQ-CSW-66, -96, -97 (shots in `test_captures/judgement/qrun_r1211_csw_client_res/`) |
+
+## 13. Run r1211w3c (wave 3c)
+
+Runner: wave 3c scratch subagent of the orchestrator session. Scope (orchestrator brief): retests of fix agent E
+(f995126d1): CQ-HH-204 (`hearth-and-harvest #19`), CQ-BR-12 pair with BR-15 (`blockrunner #37`), CQ-JC-06 (SNBT in
+`jei_recipes:`, `generators-and-tests #67`), CQ-HH-101, -106, -206, -304, -601 (rewrites; HH-601 reads the new
+`READ creative_tab` lines), FF-16 (sneak timing, `placeable-food #3`), and the rows with the same `jei_recipes:` NBT
+form (CQ-PB-01 in r1205/C1_gear.qb lines 162, 164; CQ-PO-01 in r1205/C2_potions.qb line 54). Then, if context
+remains, the oldest unrun server rows outside cold sweat, oxidation nugget and wild crops. Short targeted run: no perf
+session. Results `perf/runs/r1211w3c/`.
+
+### 13.1 Jars
+
+Snapshot 15:06 in `perf/runs/r1211w3c/jars/` (copied under orch_gradle.lock); clients by `--jar`, pair server by
+`OVERRIDEJARS`:
+
+| Jar | snapshot |
+|---|---|
+| backportedPowerGrid | 0.6.2-ce-19.2-20+f4dc679ed.2612111318 |
+| creativebrewing | 1.0.0+8e3161713.dirty-0ccba9.2612110508 |
+| creativecalendar | 1.0.0+f4dc679ed.2612111318 |
+| creativecommon | 1.3.0+f4dc679ed.dirty-e83722.2612111329 |
+| creativecompat | 1.1.0+f4dc679ed.2612111318 |
+| creativedelight | 1.1.0+f4dc679ed.dirty-293c01.2612111330 (fix E: jug) |
+| creativedevtools | 1.0.0+f4dc679ed.dirty-68d309.2612111327 (fix E: driver SNBT, tab list, sneak) |
+| creativeelements | 1.0.0+f4dc679ed.2612111318 |
+| creativeengineering | 2.0.0+63a03835c.dirty-40f32f.2612110444 |
+| creativeloot | 1.0.0+f4dc679ed.2612111318 |
+| creativemagic | 1.0.0+64c2898e4.dirty-699e0e.2612110652 |
+| creativeworldgen | 1.0.0+b6417da57.2612111219 |
+| frostbittenbackport | 1.0.0+d1554b998.dirty-a91935.2612111211 |
+
+### 13.2 Run notes
+
+- 15:04 RUNNER.md claimed. MemAvailable 12.9 GB, swap free 12.9 GB, 28 GB disk. A `run_captures.py serve --help`
+  started a capture client (pid 914244, no rows run); killed at once (the r1211w3a slip again; gotcha added).
+- 15:08 lint clean on every row of the scope. check_all --fast: 4 FAIL (comment_dates, optional_ref_audit, tab_indent, test_rp_ladder; not tooling, not blocking). Capture client served (world r1211w3ccap, --xmx 5G, DistantHorizons
+  dropped, snapshot jars by --jar); list `perf/runs/r1211w3c/client_list.txt` (5 lines, 10 rows).
+- 15:15 client list done (`perf/runs/r1211w3c/client/`, 10 rows in 1.5 min): LOOK (checks pass) CQ-HH-204, -206,
+  -304, FF-16, CQ-JC-06; FAIL CQ-HH-101, -106, -601, CQ-PB-01, CQ-PO-01. The `jei_recipes:` SNBT steps of CQ-JC-06,
+  CQ-PB-01 (lines 162, 164) and CQ-PO-01 (line 54) all open now (generators-and-tests #67 PASS).
+- BF-FIX CQ-HH-601: the tab list (`READ creative_tab`) has no `farmersdelight` label; the tab shown as "Farmer's
+  Delight" has the label `abnormals_delight` -> `creative:abnormals_delight`; rerun LOOK (shot shows the Farmer's
+  Delight tab). BF-FIX CQ-HH-106: the slice drops beside the creative player, who picks it up at once (`items` read
+  `-`) -> read the pie at bites=2 and `clear @s hearthandharvest:grape_pie_slice 0` "Found 1"; rerun LOOK (both pass).
+  BF-FIX CQ-PB-01: `tooltip_text` with NBT throws (only `jei_recipes:` / `jei_uses:` read SNBT) -> bucket in
+  hotbar.0, `tooltip_text held`; rerun FAIL on the value: "Regeneration II (0:27)" where PB-02 says "(0:22)" (doc
+  or duration change; owner/doc question). CQ-PO-01 reclassified BATCH-FAULT (not simple): `hover anchor gui` on a
+  JEI category screen (no container screen, 3 steps) and `jei_recipes:fungidelight:burrowing` (an effect, JEED page).
+- CQ-HH-101 FAIL (suspected product): one sneak + use hold (`walk 3`, use down 1 tick after sneak) on a 4-waffle
+  stack left the block air and 4 waffles in the inventory ("Found 4 matching items"); `FoodStackBlock.use` takes one
+  per call, so either another handler (placed-food pick-up on sneak + empty hand) takes the whole stack, or the use
+  repeats. The stack-size shots and the syrup step pass.
+- 15:20 capture client stopped. 15:21 pair server prepped (`perf/runs/r1211w3c/pair`, group B, snapshot jars,
+  DistantHorizons removed by hand from srv/mods); `CE_PAIR_XMX=5G qrun.py pair` on C3_pair.qb CQ-BR-12.
+- 15:29 CQ-BR-12 pair (`pair_res/`): every check but one passes; the clay frame read +0.04 (the concrete value) 1 s
+  after the tp from the concrete frame. Diagnostic added to the row (camo NBT read, a second clay read). 15:31 rerun
+  (`pair_res_r/`): camo `minecraft:clay` on the framed tile, clay -0.04 both reads, concrete +0.04, wool -0.012, double
+  slab -0.012, piston values right; the sprint's 50 move lines never step back, the two "moved too quickly" lines are
+  55 s before the sprint (setup): PASS (text). The camo reads now wait 2 s (first-run read was lag).
+- 15:37 TODO write-back: hearth-and-harvest #19, placeable-food #3, generators-and-tests #67 (S+), #64,
+  blockrunner #37 (S+); new rows hearth-and-harvest #20 (CQ-HH-101) and potion-buckets #6 (CQ-PB-01 0:27).
+- Backlog: `qbacklog.py r1211w3cb --no-plan` (539 rows, 195 server ids in 87 steps, about 12.6 h); taken: its first 24
+  ids (16 steps; none cold sweat, oxidation nugget or wild crops), plan `perf/runs/r1211w3cs/plan.json`; prescreen 0
+  likely, 1 risk, 17 stale. Drive r1211w3cs on the snapshot jars (OVERRIDEJARS).

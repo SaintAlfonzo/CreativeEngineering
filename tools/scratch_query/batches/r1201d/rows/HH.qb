@@ -4705,8 +4705,11 @@ do {"slot": 0}
 do {"look": {"from": "4 102.62 3", "at": "4 101 4"}}
 do {"target": true, "expect": "block hearthandharvest:grape_pie at 4 101 4"}
 do {"use": "block"}
-> cdevtest items 4 101 4 3 keep
-expect verb=items items=.*hearthandharvest:grape_pie_slice:1
+# W3c 2026-12-11 (r1211w3c): the slice drops beside the creative player, who picks it up at once (items read -); read the bite and the inventory instead
+> cdevtest state 4 101 4
+expect verb=state .*state="hearthandharvest:grape_pie\[bites=2
+> clear @s hearthandharvest:grape_pie_slice 0
+expect Found 1 matching items
 look shots: each pie shows its bites. The hunger a bite and a slice restore (3 each, `HHFoods.PIE_SLICE`) is machine-checked server side (SQ-HH-1107 food values); eating a slice by hand stays a hand check
 @@text
 @@text ### Machines and worldgen (4.6)
@@ -12180,7 +12183,8 @@ look Health 10.0: never hurts (HNH-35)
 do {"tooltip_text": "hearthandharvest:watering_can", "reject": "\\w+\\.hearthandharvest\\."}
 do {"tooltip_text": "hearthandharvest:netherite_watering_can", "expect": "Area"}
 > gamemode creative
-do {"screen": "creative:farmersdelight"}
+# W3c 2026-12-11 (r1211w3c): the tab list (READ creative_tab) has no `farmersdelight` label; the tab named "Farmer's Delight" has the label `abnormals_delight`
+do {"screen": "creative:abnormals_delight"}
 shot fd_tab
 do {"screen": "close"}
 > fill 0 100 0 10 100 10 minecraft:grass_block
