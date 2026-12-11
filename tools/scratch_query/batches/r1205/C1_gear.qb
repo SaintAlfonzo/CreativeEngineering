@@ -188,8 +188,16 @@ do {"screen": "jei_recipes:creativedelight:canned_beef_stew"}
 shot canned_stew_recipe
 do {"screen": "close"}
 do {"tooltip_text": "creativedelight:canned_beef_stew", "expect": "Servings"}
+# r1211w3a BF-FIX (same cause as CQ-FDI-06 in this run: survival with no floor in the void capture world, fall death, then Spice of Life screens crash the client): a floor of its own
+> gamerule fallDamage false
+> tp @s 4313 101 4003
+do {"wait": "chunks"}
+> fill 4310 100 4000 4316 100 4006 minecraft:stone
+> fill 4310 101 4000 4316 104 4006 minecraft:air
+> tp @s 4313 101 4003
 > clear @s
 > gamemode survival
+do [{"fly": false}, {"slot": 0}]
 > effect give @s minecraft:hunger 5 255
 do {"wait": 105}
 > effect clear @s

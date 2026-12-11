@@ -710,24 +710,24 @@ do {"macro": "clean_shot"}
 > forceload add 14104 13992 14120 14008
 > fill 14108 100 13996 14116 100 14004 minecraft:stone
 > fill 14108 101 13996 14116 105 14004 minecraft:air
-do {"look": {"from": "14112 102.6 14000", "yaw": 0, "pitch": 30}}
+do {"look": {"from": "14112 102.62 14000", "yaw": 0, "pitch": 30}}
 do {"fly": false}
 do {"wait": 10}
 > item replace entity @s hotbar.0 with veggiesdelight:sweet_potato_pancakes
 do {"slot": 0}
-do {"look": {"from": "14112 102.6 14000", "at": "14112 100 14002"}}
+do {"look": {"from": "14112 102.62 14000", "at": "14112 101.0 14002.8"}}
 do {"walk": 2, "keys": "sneak use"}
 do {"wait": 5}
 > cdevtest state 14112 101 14002
 reject verb=state pos=14112,101,14002 state="minecraft:air
-do {"look": {"from": "14112 102.6 14000", "at": "14112 101 14002"}}
+do {"look": {"from": "14112 102.62 14000", "at": "14112 101.15 14002"}}
 do {"wait": 5}
 shot pancakes_placed
 > item replace entity @s hotbar.0 with minecraft:air
 do {"use": "block"}
 do {"wait": 5}
 do {"held": true, "expect": "main veggiesdelight:sweet_potato_pancakes"}
-do {"look": {"from": "14112 102.6 14000", "at": "14112 100 14002"}}
+do {"look": {"from": "14112 102.62 14000", "at": "14112 101.0 14002.8"}}
 do {"walk": 2, "keys": "sneak use"}
 do {"wait": 5}
 > cdevtest break 14112 101 14002
@@ -988,35 +988,35 @@ do {"tooltip_text": "handcrafted:white_plate", "reject": "Placeable"}
 > forceload add 14120 13992 14136 14008
 > fill 14124 100 13996 14132 100 14004 minecraft:stone
 > fill 14124 101 13996 14132 105 14004 minecraft:air
-do {"look": {"from": "14128 102.6 14000", "yaw": 0, "pitch": 30}}
+do {"look": {"from": "14128 102.62 14000", "yaw": 0, "pitch": 30}}
 do {"fly": false}
 do {"wait": 10}
 > setblock 14128 101 14002 brewinandchewin:coaster
 > clear @s
 > item replace entity @s hotbar.0 with handcrafted:wood_cup
 do {"slot": 0}
-do {"look": {"from": "14128 102.6 14000", "at": "14128 101 14002"}}
+do {"look": {"from": "14128 102.62 14000", "at": "14128 101.03 14002"}}
 do {"use": "block"}
 do {"wait": 5}
 > item replace entity @s hotbar.0 with fantasyfurniture:decorations/tankards_milk
 do {"slot": 0}
-do {"look": {"from": "14128 102.6 14000", "at": "14128 101 14002"}}
+do {"look": {"from": "14128 102.62 14000", "at": "14128 101.03 14002"}}
 do {"use": "block"}
 do {"wait": 5}
 > item replace entity @s hotbar.0 with supplementaries:goblet
 do {"slot": 0}
-do {"look": {"from": "14128 102.6 14000", "at": "14128 101 14002"}}
+do {"look": {"from": "14128 102.62 14000", "at": "14128 101.03 14002"}}
 do {"use": "block"}
 do {"wait": 5}
 > item replace entity @s hotbar.0 with fantasyfurniture:decorations/venthyr_tea_cups
 do {"slot": 0}
-do {"look": {"from": "14128 102.6 14000", "at": "14128 101 14002"}}
+do {"look": {"from": "14128 102.62 14000", "at": "14128 101.03 14002"}}
 do {"use": "block"}
 do {"wait": 5}
 > cdevtest be 14128 101 14002
 expect verb=be .*handcrafted:wood_cup
 expect verb=be .*supplementaries:goblet
-do {"look": {"from": "14129 102.2 14000", "at": "14128 101 14002"}}
+do {"look": {"from": "14129 102.62 14000", "at": "14128 101.03 14002"}}
 do {"wait": 10}
 shot coaster_tableware
 > item replace entity @s hotbar.0 with minecraft:air

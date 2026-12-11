@@ -96,7 +96,7 @@ look both counts above 0 (event type names as written in events.jsonl; if both 0
 > setblock 4 101 2 minecraft:beehive
 > setblock 6 101 2 minecraft:glass
 > setblock 8 101 2 minecraft:cake
-do {"look": {"from": "0 102.62 0", "at": "0 101 2"}}
+do {"look": {"from": "0 102.62 0", "at": "0 101.2 2"}}
 do {"wait": 5}
 do {"target": true, "expect": "block minecraft:potted_poppy"}
 shot wthit_pot

@@ -297,3 +297,85 @@ Snapshot 07:14 in `perf/runs/r1211w2b/jars/` (taken under orch_gradle.lock; serv
 
 Owner shots: `test_captures/judgement/qrun_r1211_csw_client_res/`, `qrun_r1211_w2b_rows_res/`,
 `qrun_r1211_oxd_new_res/`, `qrun_r1211_CQ-OXD-CAP_res/`.
+
+## 11. Run r1211w3a (wave 3a)
+
+Runner: wave 3a scratch subagent of the orchestrator session. Scope (orchestrator brief): non-cold-sweat reruns that
+need no new build, while fix agents C and D build: (a) the rewritten eat rows CQ-FO-66, CQ-FDI-06, CQ-CN-01, CQ-CP-06,
+CQ-RPI-101, CQ-POT-11 (`tools/scratch_query/batches/r1211/w3_rerun_list.md`); (b) r1205/C3_pair.qb CQ-WL-20,
+CQ-BR-12, CQ-SRM-04, CQ-STL-07, CQ-FX-06 at `CE_PAIR_XMX=5G`, DistantHorizons dropped (CQ-VB-54 PASS, skipped);
+(c) the 14 old client rows of section 10.4 "FAIL not diagnosed": rerun and diagnose. Not taken: Cold Sweat, IP, JEI,
+oxidation, sugar cane rows (wave 3b). Short targeted run: no perf session. Jars: the wave 2b snapshot
+`perf/runs/r1211w2b/jars/` (section 10.2), clients by `--jar`, pair server by `OVERRIDEJARS`. Results
+`perf/runs/r1211w3a/`.
+
+### 11.1 Run notes
+
+- 12:09 RUNNER.md claimed. qclean --old freed 6.4 GB (8.6 -> 15.0 GB free). A `run_captures.py serve --help` started a
+  client by mistake (pid 512580, no snapshot jars); killed at once, before any row.
+- 12:10 scratch-judge on the 14 old client rows' r1211w2b logs (before the rerun): 12 batch faults fixed in HH.qb,
+  CNS.qb, client_tail.qb, C2_kitchen.qb, C2_jei.qb, C2_roll.qb, C2_food.qb (aim at a block center overshoots thin
+  blocks: potted poppy, coaster, lattice; eye y 102.6 puts the feet inside the platform; creative player picks up the
+  drop beside it; `held` on a slot left by an earlier row; SolidBucket places by use on a block; `player_pos` expects
+  carry a prefix the line lacks; bare `tipped_arrow` has no JEI page; "canned medley" matched the bell pepper medley).
+  CQ-HH-204 (jug gone from the hand after filling) and CQ-HH-601 (no `farmersdelight` creative tab) unclear: an
+  inventory read was added to HH-204.
+- 12:25 check_all --fast: 5 failed (the known wave-2 set; none blocks a run). Capture client served 12:28 (pid 594454,
+  world r1211w3acap, --xmx 6G, DistantHorizons dropped, every snapshot jar by --jar); qclient_list on
+  `perf/runs/r1211w3a/client_list.txt` (10 lines, 20 rows).
+- 12:35 CLIENT CRASH in CQ-FDI-06 (line 1): the row turned survival with no floor under the player (void capture
+  world), the player died of fall damage at 12:31:37 ("hit the ground too hard"), the later eats read "nothing eaten"
+  and the Food Dictionary screen threw the Spice of Life `UIElement.render` NPE on the removed player (the
+  generators-and-tests #58 dead-player state). Evidence `perf/runs/r1211w3a/crash1/`. CQ-FO-70 LOOK (checks pass,
+  owner shots), CQ-FO-66 FAIL (3 of 6 eats "nothing eaten").
+- BF-FIX CQ-FDI-06: fall death -> own stone floor, `fallDamage false`, creative before the book, fly off after
+  survival (RP.qb CQ-RPI-07 pattern). BF-FIX CQ-CN-01 (same cause, before its run): own floor. BF-FIX CQ-FO-66: a
+  40-tick drain after a canned beef serving (saturation up to 20) left the bar full every second eat -> 105-tick
+  drain in the loop.
+- 12:41 capture client relaunched (pid 625594, world r1211w3acap2); qclient_list on `client_list2.txt` (FO-66,
+  FDI-06 and lines 2 to 10).
+- 12:48 client list done (19 rows, `perf/runs/r1211w3a/client2/`; client stopped 12:49, log `client2/client_latest.log`).
+  Judge (scratch-judge): CQ-FO-66 PASS (6 eats, 2 crushed cans); LOOK owner with every check passed: CQ-CN-01,
+  CQ-CP-06, CQ-RPI-101, PL-10, CQ-POT-11, CQ-HH-105, CQ-CSN-01, CQ-KT-32, CQ-ROLL-12, CQ-FO-70 (12:35 launch).
+  FAIL product (suspected): FF-16 (sneak + use with sweet potato pancakes on the stone floor places nothing, state
+  reads air; the same keys place in CQ-HH-101; placeable_catalog.md "DD: sneak + right click the top of a block"),
+  CQ-HH-204 (the jug filled on a water source is gone: `use item` SUCCESS, then `data get entity @s Inventory` -> `[]`,
+  tooltip Air; `JugBlockItem.use`). BATCH-FAULT second fault, left per rule 11: CQ-HH-101, -206 (taken item not in the
+  inventory after the sneak take: unproven, may share HH-204's cause), CQ-HH-106 (look from z 0 misses the pie: reach),
+  CQ-HH-304 (ray at z 4.03 passes the lattice), CQ-JC-06 (`jei_recipes:` takes no NBT: ResourceLocationException; same
+  dead form in C1_gear.qb 162, 164 and C2_potions.qb 54; needs a driver change or a plain id), CQ-HH-601 (no creative
+  tab labelled `farmersdelight`; the driver prints no tab list, so the merged label is unknown), CQ-FDI-06 (doc
+  conflict: the book is "Diet Log" since raspberry_pie.md, pumpkin pie is not edible, max health 24 is the Raspberry
+  Pie ladder while food_dictionary.md FDI-03 says 10 hearts).
+- 12:52 pair server prepped (`perf/runs/r1211w3a/pair`, group B, snapshot jars, DistantHorizons dropped);
+  `CE_PAIR_XMX=5G qrun.py pair` on C3_pair.qb CQ-WL-20, CQ-BR-12, CQ-SRM-04, CQ-STL-07, CQ-FX-06 (lint E dead-id
+  on CQ-BR-12's `@code` path only).
+- 13:03 pairs done (`perf/runs/r1211w3a/pair_res_c3/`): all 5 FAIL; memory fine at the start, swap peaked near 8 GB, the
+  pair server ran up to 279 ticks behind. Judge (scratch-judge): all 5 BATCH-FAULT, fixed in C3_pair.qb: CQ-WL-20
+  (keg target read before the lagging server ran the tp: waitlog on the teleport), CQ-BR-12 (both double slab uses hit
+  the same half: hit points per half; `@@code` path moved to Creative Elements; honey "no modifier" unproven, read
+  under lag), CQ-SRM-04 (the "moved too quickly" lines follow the setup tp, not the walk: reject only small deltas),
+  CQ-STL-07 (`player_pos ` prefix), CQ-FX-06 (`target ` prefix).
+- 13:07 pair rerun (`pair_res_c3r`), same server folder, `CE_PAIR_XMX=5G`.
+- 13:16 pair rerun done (`pair_res_c3r`; server kept up: one "Can't keep up" line): CQ-FX-06 PASS; CQ-STL-07 PASS
+  (text: y 102 through the wait, 101 after the hit); CQ-WL-20 LOOK (owner shots); CQ-BR-12 FAIL product (suspected):
+  honey camo reads "has no modifier" again on a calm server (concrete +0.04, wool -0.012, piston -0.035 right;
+  BR-15 says -0.055; blockrunner #37), and the sprint reject caught the setup tp's "moved too quickly 26.0" (the
+  SRM-04 small-delta reject not applied to this row: rewrite); CQ-SRM-04 INCONCLUSIVE: the client never steps onto the
+  5-layer snow strip (stops at x 71065.7, y 101), so the snowy poppy is not reached (mod-integration #16).
+- 13:20 TODO write-back (generators-and-tests #57, #64, food-tuning #32, mod-integration #16, placeable-food #3; new
+  hearth-and-harvest #19, blockrunner #37). All own JVMs down; RUNNER.md released.
+
+### 11.2 Verdicts (latest per id)
+
+| Result | IDs |
+|---|---|
+| PASS | CQ-FO-66, CQ-FX-06, CQ-STL-07 |
+| LOOK owner (every check passed) | CQ-CN-01, CQ-CP-06, CQ-RPI-101, CQ-POT-11, CQ-FO-70, PL-10, CQ-HH-105, CQ-CSN-01, CQ-KT-32, CQ-ROLL-12, CQ-WL-20 |
+| FAIL product (suspected) | FF-16 (pancakes place nothing; placeable-food #3), CQ-HH-204 (filled jug vanishes; hearth-and-harvest #19), CQ-BR-12 (honey camo no modifier; blockrunner #37) |
+| BATCH-FAULT (second fault, rewrite) | CQ-HH-101, -106, -206, -304, -601, CQ-JC-06, CQ-FDI-06 (doc conflict) |
+| INCONCLUSIVE | CQ-SRM-04 |
+
+Owner shots: `test_captures/judgement/qrun_r1205_C1_gear_res/`, `qrun_r1205_C2_misc_client_res/`,
+`qrun_r1208_client_tail_res/`, `qrun_r1205_C2_pots_res/`, `qrun_r1205_C2_food_res/`, `qrun_rows_HH_res/`,
+`qrun_rows_CNS_res/`, `qrun_r1205_C2_kitchen_res/`, `qrun_r1205_C2_roll_res/`, `qrun_pair_res_c3r/`.

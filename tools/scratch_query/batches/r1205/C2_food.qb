@@ -125,10 +125,11 @@ sleep 2
 > effect give @s minecraft:hunger 5 255
 do {"wait": 105}
 > effect clear @s
+# r1211w3a BF-FIX: a 40-tick drain after a canned beef serving (saturation up to 20) left the bar full every second eat ("nothing eaten"); 105-tick drain like the first one
 repeat 6
 do {"eat": true}
-> effect give @s minecraft:hunger 2 255
-do {"wait": 45}
+> effect give @s minecraft:hunger 5 255
+do {"wait": 105}
 > effect clear @s
 end
 > clear @s canned_goods:crushed_empty_can 0
@@ -247,11 +248,11 @@ sleep 2
 > fill 4256 101 4000 4287 115 4031 minecraft:air
 > clear @s
 > effect clear @s
-> gamemode creative
+> gamemode survival
 > item replace entity @s weapon.mainhand with creativedelight:powdered_sugar_bucket
-do {"look": {"from": "4260 102.62 4006", "at": "4260 100 4004"}}
+do {"look": {"from": "4260 102.62 4006", "at": "4260 101.0 4004"}}
 do {"wait": "chunks"}
-do {"use": "item"}
+do {"use": "block"}
 sleep 1
 > cdevtest state 4260 101 4004
 expect verb=state .*creativedelight:powdered_sugar_block
@@ -261,7 +262,7 @@ shot sugar_block
 > tp @s 4260 103 4004
 > gamemode survival
 do {"wait": 400}
-do {"player_pos": true, "expect": "player_pos \\S+ 10[12]\\.\\d+ "}
+do {"player_pos": true, "expect": "\\S+ 10[12]\\.\\d+ "}
 > data get entity @s Health
 expect CMD /data get entity @s Health -> 20
 > gamemode creative
@@ -269,7 +270,7 @@ expect CMD /data get entity @s Health -> 20
 > tp @s 4260 103 4004
 > gamemode survival
 do {"wait": 40}
-do {"player_pos": true, "expect": "player_pos \\S+ 103(\\.0+)? "}
+do {"player_pos": true, "expect": "\\S+ 103(\\.0+)? "}
 > gamemode creative
 > item replace entity @s armor.feet with minecraft:air
 > tp @s 4260 113 4004
@@ -277,7 +278,7 @@ do {"player_pos": true, "expect": "player_pos \\S+ 103(\\.0+)? "}
 do {"wait": 80}
 > data get entity @s Health
 expect CMD /data get entity @s Health -> 20
-> gamemode creative
+> gamemode survival
 > item replace entity @s weapon.mainhand with minecraft:bucket
 do {"look": {"from": "4260 102.62 4007", "at": "4260 102 4004"}}
 do {"use": "item"}
@@ -314,6 +315,13 @@ do {"press": "escape"}
 do {"press": "escape"}
 do {"press": "escape"}
 do {"screen": "close"}
+# r1211w3a BF-FIX: the player was left falling in survival (no floor in the void capture world) and died of fall damage, then the Food Dictionary crashed the client (no food capability); a floor of its own (RP.qb CQ-RPI-07 pattern)
+> gamerule fallDamage false
+> tp @s 4303 101 4003
+do {"wait": "chunks"}
+> fill 4300 100 4000 4306 100 4006 minecraft:stone
+> fill 4300 101 4000 4306 104 4006 minecraft:air
+> gamemode creative
 > clear @s
 > effect clear @s
 > item replace entity @s weapon.mainhand with solcarrot:food_book
@@ -322,6 +330,7 @@ do {"screen_info": true}
 shot dictionary_before
 do {"screen": "close"}
 > gamemode survival
+do [{"fly": false}, {"slot": 0}]
 > effect give @s minecraft:hunger 5 255
 do {"wait": 105}
 > effect clear @s

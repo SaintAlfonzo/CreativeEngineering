@@ -37,6 +37,7 @@ do {"wait": 20}
 do {"target": true, "expect": "minecraft:beehive"}
 shot hive_server
 do {"look": {"from": "71008 103 7", "at": "71008 101 4"}}
+srv:waitlog Teleported PerfEval to 71008\.500000, 101\.380000
 do {"wait": 20}
 do {"target": true, "expect": "brewinandchewin:keg"}
 shot keg_server_normal
@@ -53,7 +54,7 @@ srv> forceload remove 71000 0 71015 15
 @pass BR-11: piston up -0.035, sideways and down "has no modifier"; BR-15: concrete +0.04, honey -0.055, wool -0.012; BR-17: double slab the wool value; no "moved wrongly" or "moved too quickly" line on the server during the sprint
 @fails values differ from single player: the server half reads a different camo (Creative Common or Compat jar mismatch); rubber-banding: client and server disagree on the sink or speed (CamoSpeed runs on one side only)
 @from BR-27
-@code development/creativeCompat/src/main/java/com/SaintAlfonzo/creativecompat/surface
+@code development/creativeElements/src/main/java/com/SaintAlfonzo/creativeelements/surface
 srv> op @a
 srv> forceload add 71032 0 71047 15
 sleep 2
@@ -69,8 +70,8 @@ srv> cdevtest use 71036 100 8 held=minecraft:honey_block face=up
 srv> setblock 71038 100 8 framedblocks:framed_cube
 srv> cdevtest use 71038 100 8 held=minecraft:white_wool face=up
 srv> setblock 71040 100 8 framedblocks:framed_double_slab
-srv> cdevtest use 71040 100 8 held=minecraft:stone face=up
-srv> cdevtest use 71040 100 8 held=minecraft:white_wool face=up
+srv> cdevtest use 71040 100 8 held=minecraft:stone face=north hit=0.5,0.25,0.0
+srv> cdevtest use 71040 100 8 held=minecraft:white_wool face=north hit=0.5,0.75,0.0
 srv> fill 71033 100 12 71046 100 12 framedblocks:framed_cube
 srv> tp @a 71034 101 2 0 0
 srv> gamemode survival @a
@@ -134,7 +135,7 @@ sleep 3
 do [{"fly": false}, {"wait": 20}]
 do {"walk": 50, "keys": "forward", "after": 20}
 do {"player_pos": true}
-srv:reject moved (wrongly|too quickly)
+srv:reject moved (wrongly|too quickly! -?\d\.\d+,)
 look the client's last pos y against the state line's shape top at the poppy
 srv> gamemode creative @a
 srv> fill 71064 100 0 71079 106 15 minecraft:air
@@ -191,26 +192,26 @@ srv> curios replace feet 0 @a[limit=1] with creativeequipment:red_stepstool
 sleep 3
 do [{"fly": false}, {"wait": 20}]
 do {"walk": 12, "keys": "sprint jump", "after": 10}
-do {"player_pos": true, "expect": "player_pos \\S+ 102(\\.0+)? "}
+do {"player_pos": true, "expect": "\\S+ 102(\\.0+)? "}
 do {"wait": 220}
-do {"player_pos": true, "expect": "player_pos \\S+ 102(\\.0+)? "}
+do {"player_pos": true, "expect": "\\S+ 102(\\.0+)? "}
 srv:reject Flying is not enabled
 srv> summon minecraft:zombie 71135 101 9.5 {Tags:["c3stl07z"],IsBaby:0b}
 do {"wait": 60}
 srv> kill @e[tag=c3stl07z]
-do {"player_pos": true, "expect": "player_pos \\S+ 101(\\.0+)? "}
+do {"player_pos": true, "expect": "\\S+ 101(\\.0+)? "}
 srv> effect give @a minecraft:instant_health 1 5
 do {"wait": 10}
 do {"walk": 12, "keys": "sprint jump", "after": 10}
-do {"player_pos": true, "expect": "player_pos \\S+ 102(\\.0+)? "}
+do {"player_pos": true, "expect": "\\S+ 102(\\.0+)? "}
 srv> curios clear @a[limit=1] feet
 do {"wait": 20}
-do {"player_pos": true, "expect": "player_pos \\S+ 101(\\.0+)? "}
+do {"player_pos": true, "expect": "\\S+ 101(\\.0+)? "}
 srv> data get entity @a[limit=1] Health
 srv> curios replace feet 0 @a[limit=1] with creativeequipment:red_stepstool
 do {"wait": 10}
 do {"walk": 12, "keys": "sprint jump", "after": 10}
-do {"player_pos": true, "expect": "player_pos \\S+ 102(\\.0+)? "}
+do {"player_pos": true, "expect": "\\S+ 102(\\.0+)? "}
 srv> setblock 71135 101 8 minecraft:stone
 do {"wait": 20}
 do {"player_pos": true}
@@ -243,7 +244,7 @@ srv> item replace entity @a[limit=1] weapon.mainhand with create_dd:deforester_s
 sleep 3
 do [{"fly": false}, {"wait": 20}]
 do {"look": {"yaw": 0, "pitch": 30}}
-do {"target": true, "expect": "target block minecraft:oak_log"}
+do {"target": true, "expect": "block minecraft:oak_log"}
 do {"walk": 80, "keys": "attack", "after": 20}
 srv> cdevtest count 71166 101 8 71166 105 8 minecraft:oak_log
 srv:expect verb=count .*\bn=0\b
