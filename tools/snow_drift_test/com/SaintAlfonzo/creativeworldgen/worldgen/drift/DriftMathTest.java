@@ -83,6 +83,22 @@ public final class DriftMathTest {
 		for (int i = 1; i < 5; i++) ok("smooth step " + i, Math.abs(g[10 + i] - g[10 + i - 1]) <= 8);
 		eq("smooth middle", gt + 16, g[12]);
 
+		// a cap passed back along a row (low end at the far right) needs a pass per step: 4 passes left walls
+		// (biomes #23, run r1206cs5 CWG-13); the feature now smooths until nothing changes
+		int rw = 12;
+		int[] row = new int[rw * rw];
+		boolean[] rin = new boolean[rw * rw];
+		for (int i = 0; i < row.length; i++) {
+			int x = i % rw, z = i / rw;
+			boolean mid = z == 1 && x < rw - 1;
+			row[i] = mid ? gt + 80 : (z == 1 ? gt : gt + 80);
+			rin[i] = mid;
+		}
+		DriftMath.smooth(row, rin, rw, rw * rw);
+		boolean walls = false;
+		for (int x = 1; x < rw; x++) walls |= Math.abs(row[rw + x] - row[rw + x - 1]) > 8;
+		ok("smooth to the end: no wall along the row", !walls);
+
 		// cryosol up to 16 layers, permafrost over 16 (WD-H6)
 		ok("16 layers: cryosol", !DriftMath.permafrost(16));
 		ok("17 layers: permafrost", DriftMath.permafrost(17));

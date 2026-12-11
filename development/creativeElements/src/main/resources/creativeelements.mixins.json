@@ -46,6 +46,7 @@
     "SuppAshRulesMixin",
     "SnowLayerReplaceMixin",
     "SrmWorldTickMixin",
+    "SereneSeasonsWinterThunderMixin",
     "SrmSnowCollisionMixin",
     "SrmGrassSpreadMixin",
     "SrmUseMixin",

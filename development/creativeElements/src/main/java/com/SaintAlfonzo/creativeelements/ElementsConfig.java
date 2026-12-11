@@ -968,7 +968,7 @@ public final class ElementsConfig {
 		public final ForgeConfigSpec.ConfigValue<List<? extends Integer>> naturalWinterOnly, naturalHalfYear,
 				naturalCold, naturalFrozen;
 		public final ForgeConfigSpec.IntValue noiseScale, stormPeak, stormNoise, stormMeltDelaySeconds, stormMeltTicks;
-		public final ForgeConfigSpec.BooleanValue deepSnowFrost;
+		public final ForgeConfigSpec.BooleanValue deepSnowFrost, winterThunder;
 		public final ForgeConfigSpec.IntValue deepSnowFrostLayers;
 
 		private Snow(ForgeConfigSpec.Builder b) {
@@ -996,6 +996,10 @@ public final class ElementsConfig {
 					.defineInRange("stormMeltDelaySeconds", 300, 0, 86400);
 			stormMeltTicks = b.comment("Game ticks for the deepest storm excess to melt away (24000 = one in-game day).")
 					.defineInRange("stormMeltTicks", 24000, 20, 1_000_000);
+			winterThunder = b.comment("Thunder in winter (mod-integration #128): Serene Seasons ends every thunder storm in winter",
+					"(its change_weather_frequency); true keeps them, so winter storms pile snow and drop falling snow.",
+					"Its other weather changes (longer rain in winter) stay.")
+					.define("winterThunder", true);
 			deepSnowFrost = b.comment("Deep snow frost (blockrunner #29, SN-7 to SN-9): full vanilla freezing for anyone whose feet are",
 					"under the top of a pile of deepSnowFrostLayers or more. Players need warm clothing by depth (boots from depth 4,",
 					"leggings 8, chestplate 12, all four 16; powder snow: boots and leggings at 1 block, all four at 2); mobs are",

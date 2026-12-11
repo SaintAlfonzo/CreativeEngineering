@@ -1177,5 +1177,7 @@ Progress 2026-12-11 (lane A agents): R1 part 1 built (`corpses #10`, `temperatur
 defaults CS-122, CS-123). R1 part 2 (second agent): `blockrunner #33` (BlockRunner Snow tier stacked in 16-layer piles;
 frost slowdown stacks by SN-7, CS-126), `corpses #11` (CS-124), `temperature #38`, `#47` (cold sources warmed freezing
 places, CS-125) built; `#44` and `#45` were test faults (adaptive river; blaze dies in about 250 ticks by EX-10), tests
-fixed. Analysed, not fixed (leads in their row logs): `temperature #37`, `#43`. R1 next: `temperature #37` (rerun FBB-05
-first), `#43`, `mod-integration #127`, `#128`, `biomes #23`; then R2.
+fixed. Analysed, not fixed (leads in their row logs): `temperature #37`, `#43`. R1 part 3 (third agent):
+`mod-integration #127` (a test fault: SRM-12 rewritten over a chunk), `#128` (Serene Seasons ended winter thunder,
+CS-127), `biomes #23` (overlapping drifts lowered snow; wall cap to convergence; CS-128 reading) built. R1 left:
+`temperature #37` (rerun FBB-05 first), `#43` (crevasse check), both for the next scratch wave. Next: R2.
