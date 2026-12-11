@@ -105,6 +105,10 @@ Listed so nothing is assumed covered. No art means no oxidation (texture rule: n
 | R30 | "use -0.08 on the copper coins" (D5) | clear | Loose coin: Create Deco 2.1.3 coin through `palette_swap.py --copper`, palette per stage upstream's aged coinstack item; then every aged coin and pile item has its outline colors darkened with `palette_swap.py` (its own outline colors as a `colors:` swatch, `--val-shift -0.08`, every other color kept); the pile is no longer an exact upstream copy (`mod-integration #157`) | 2026-12-10 | chat 2026-12-10 |
 | R31 | "use the create 6 ingot, nugget, and crushed copper" | conflict | Narrows R29's exclusion: Create 6.0.10 art for the copper ingot (now Create 0.5.1's art through the Create Tweaks Compats resource pack), Create's copper nugget and crushed raw copper; the sheet stays (`mod-integration #159`) | 2026-12-10 | chat 2026-12-10 |
 | R32 | "only use creates nugget w/ create 6 texture as the only copper nugget" | clear | Create's copper nugget is the pack's only copper nugget; Immersive Engineering's and Everything Copper's are unified away (`metal-and-materials #2`) | 2026-12-10 | AskUserQuestion 2026-12-10 |
+| R33 | breakDrops default (R24) | agent default | ALWAYS: the stage stays on any break (as keepStageOnBreak true did) (`mod-integration #156`); owner may overrule | 2026-12-11 | agent, unattended run |
+| R34 | Aged lamp light rounding (R22) | agent default | Clean light x 15/12/8/4 over 15 rounded to the nearest level (`mod-integration #153`); owner may overrule | 2026-12-11 | agent, unattended run |
+| R35 | Creative Oxidation tab under breakDrops NEVER | agent default | The tab stays registered and shows nothing (no staged items to list) rather than being removed (`mod-integration #156`); owner may overrule | 2026-12-11 | agent, unattended run |
+| R36 | `aging.js` when the member class is missing | agent default | Falls back to ALWAYS (staged spout and fan recipes on), as in the headless harness (`mod-integration #156`) | 2026-12-11 | agent, unattended run |
 
 ## 4. Phases (build order)
 
