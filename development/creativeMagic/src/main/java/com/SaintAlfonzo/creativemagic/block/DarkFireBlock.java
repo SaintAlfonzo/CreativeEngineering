@@ -1,6 +1,7 @@
 package com.SaintAlfonzo.creativemagic.block;
 
 import com.SaintAlfonzo.creativemagic.dimension.IPNetherPortalBridge;
+import com.SaintAlfonzo.creativemagic.dimension.PortalFailureHandler;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
 import net.minecraft.server.level.ServerLevel;
@@ -13,6 +14,7 @@ import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.level.portal.PortalShape;
 import net.minecraftforge.event.ForgeEventFactory;
 import java.util.Optional;
+import java.util.Set;
 import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.block.Blocks;
 import net.minecraft.world.level.Level;
@@ -89,7 +91,10 @@ public class DarkFireBlock extends BaseFireBlock {
 		// seamless portal instead of vanilla portal blocks (plan_portal_changes.md 1, N1). The bridge returns false
 		// when IP's mode is vanilla/disabled, outside the Overworld and the Nether, or when IP finds no frame; the
 		// vanilla path below then runs as before. Loaded only behind the ModList check, as it touches IP classes.
-		if (optional.isPresent() && level instanceof ServerLevel serverLevel
+		// IP takes frames of any shape, so a frame smaller than vanilla's 2 x 3 goes to it as well when its interior is
+		// closed and at least 2 tall (owner ruling, generators-and-tests #54, test NP-06: a 1 x 2 lights, a
+		// 1 x 1 does not). Without IP such a frame stays unlit: vanilla's PortalShape has no shape for it.
+		if ((optional.isPresent() || walkableFrame(level, pos)) && level instanceof ServerLevel serverLevel
 				&& ModList.get().isLoaded("imm_ptl_core")
 				&& IPNetherPortalBridge.light(serverLevel, pos)) {
 			return;
@@ -101,6 +106,21 @@ public class DarkFireBlock extends BaseFireBlock {
 		// this method doesn't touch createPortalBlocks() itself, so there's
 		// only ever one place in the codebase that can spawn a portal.
 		ForgeEventFactory.onTrySpawnPortal(level, pos, optional);
+	}
+
+	/** A closed obsidian frame around {@code pos} whose interior is at least 2 blocks tall (walkable). */
+	private static boolean walkableFrame(Level level, BlockPos pos) {
+		Set<BlockPos> interior = PortalFailureHandler.enclosedInterior(level, pos);
+		if (interior == null) {
+			return false;
+		}
+		int minY = Integer.MAX_VALUE;
+		int maxY = Integer.MIN_VALUE;
+		for (BlockPos p : interior) {
+			minY = Math.min(minY, p.getY());
+			maxY = Math.max(maxY, p.getY());
+		}
+		return maxY - minY >= 1;
 	}
 
 	@Override

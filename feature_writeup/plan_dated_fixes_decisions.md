@@ -84,6 +84,11 @@ DF33 to DF35 answered 2026-12-10 (section 4.23 of the plan). Since then, from th
   Ornamentum cactus ids in `Workspace`) are taken off the save's dummied list when a swap list moves them, so they swap
   like any missing id; ids listed only as removed keep their dummy. Alt: a block of the base mod (another color or
   oak) for the drawer and cabinets, at the cost of the Every Compat block entity type.
+- **DF49** Small Dark Fire frames without Immersive Portals (`generators-and-tests #54`, NP-06). The 1 x 2 ruling is
+  built through Immersive Portals, which takes a frame of any shape; vanilla's portal shape has no frame under 2 x 3,
+  so with Immersive Portals absent or in its `vanilla` mode a 1 x 2 frame lit with Dark Fire stays unlit. Default
+  built: Dark Fire sends a closed frame whose inside is at least 2 tall to Immersive Portals; a 1 x 1 or 2 x 1 inside
+  never lights. Alt: also fill small frames with vanilla portal blocks when Immersive Portals declines.
 
 ## For you to do
 

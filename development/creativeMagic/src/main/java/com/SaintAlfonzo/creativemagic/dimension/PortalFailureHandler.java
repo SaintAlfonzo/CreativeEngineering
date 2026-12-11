@@ -132,11 +132,32 @@ public class PortalFailureHandler {
 	 */
 	@Nullable
 	private static Set<BlockPos> tryFrame(Level level, BlockPos ignitionPos, Direction.Axis axis) {
+		Set<BlockPos> interior = new HashSet<>();
+		Set<BlockPos> frame = new HashSet<>();
+		return fill(level, ignitionPos, axis, interior, frame) ? frame : null;
+	}
+
+	/**
+	 * The interior (air, fire and portal cells) of the obsidian frame closed around {@code pos}, X axis first, then Z;
+	 * null when neither axis closes. Dark Fire uses it for frames smaller than vanilla's 2 x 3 (NP-06).
+	 */
+	@Nullable
+	public static Set<BlockPos> enclosedInterior(Level level, BlockPos pos) {
+		for (Direction.Axis axis : new Direction.Axis[] { Direction.Axis.X, Direction.Axis.Z }) {
+			Set<BlockPos> interior = new HashSet<>();
+			if (fill(level, pos, axis, interior, new HashSet<>())) {
+				return interior;
+			}
+		}
+		return null;
+	}
+
+	/** Flood fill of {@link #tryFrame}: true when the region closes; {@code interior} and {@code frame} hold it. */
+	private static boolean fill(Level level, BlockPos ignitionPos, Direction.Axis axis, Set<BlockPos> interior,
+			Set<BlockPos> frame) {
 		Direction along = axis == Direction.Axis.X ? Direction.EAST : Direction.NORTH;
 		Direction[] planeDirections = { along, along.getOpposite(), Direction.UP, Direction.DOWN };
 
-		Set<BlockPos> interior = new HashSet<>();
-		Set<BlockPos> frame = new HashSet<>();
 		Deque<BlockPos> queue = new ArrayDeque<>();
 
 		interior.add(ignitionPos);
@@ -158,15 +179,15 @@ public class PortalFailureHandler {
 					interior.add(neighbor);
 					queue.add(neighbor);
 					if (interior.size() > MAX_INTERIOR_BLOCKS) {
-						return null; // leaked into open space - wrong axis, or not enclosed
+						return false; // leaked into open space - wrong axis, or not enclosed
 					}
 				} else {
-					return null; // hit something that's neither frame nor interior
+					return false; // hit something that's neither frame nor interior
 				}
 			}
 		}
 
-		return frame;
+		return true;
 	}
 
 	private static boolean isInterior(BlockState state) {
